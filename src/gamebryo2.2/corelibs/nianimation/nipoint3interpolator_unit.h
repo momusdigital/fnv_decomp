@@ -14,7 +14,7 @@ class PositionKeyInterpolator
 };
 
 
-extern "C" float DAT_011a9424;
+extern "C" float NiInterpolator_INVALID_POINT3; // src: XBOX_RETAIL_PDB 0x830439cc (old: DAT_011a9424)
 extern "C" float DAT_011a9428;
 extern "C" float DAT_011a942c;
 

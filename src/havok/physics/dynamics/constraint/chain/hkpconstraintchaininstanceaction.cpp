@@ -49,9 +49,10 @@ struct FnvMemoryRouter
 };
 extern "C" FnvMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 // @fnv 0x00e063f0
+// src: XBOX_RETAIL_PDB 0x82b0ec60
 // pdb: hkpConstraintChainInstanceAction::getEntities | hkpConstraintChainInstanceAction.obj | retail, vtable slot, high
 // pdb params: entitiesOut
-void __fastcall CopyEntityArray(hkpConstraintChainInstanceAction* self, void* unusedEdx, hkArray<hkpEntity*>* output)
+void __fastcall hkpConstraintChainInstanceAction_getEntities(hkpConstraintChainInstanceAction* self, void* unusedEdx, hkArray<hkpEntity*>* output)
 {
     hkArray<hkpEntity*>* source = &self->m_constraintInstance->m_chainedEntities;
     FnvAllocator* allocator = hkMemoryRouter_getInstance()->allocator;

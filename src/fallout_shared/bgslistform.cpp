@@ -163,10 +163,10 @@ void BGSListForm::RemoveAllScriptAddedForms()
 
 void _FUN_00485910(unsigned int, unsigned int);
 // @fnv 0x0058fcc0
-// src: XBOX_PDB 0x0058fcc0
+// src: XBOX_RETAIL_PDB 0x823a9080 (was XBOX_PDB)
 // pdb: BGSListForm::Save | BGSListForm.obj | retail, vtable slot, high
 // pdb locals: plist, tempint, pform
-void BGSListForm::Save_0058fcc0()
+void BGSListForm::BGSListForm_Save()
 {
     reinterpret_cast<TESForm*>(this)->BeginFormRecord();
     BSSimpleList<TESForm*>* pCondition = GetList();
@@ -283,29 +283,30 @@ BGSListForm::~BGSListForm()
     BGSListForm::ClearData();
 }
 
-class Member_5effc0
+class BSStringT_View80 // src: XBOX_DEBUG_PDB 0x824a5118 (old: Member_5effc0)
 {
   public:
     int unk00;
 
-    Member_5effc0();
-    ~Member_5effc0();
+    BSStringT_View80();
+    ~BSStringT_View80();
 };
 
-class FUN_005effc0 : public TESForm
+class BGSVoiceType_View : public TESForm // src: EXE 0x0104733c (old: FUN_005effc0)
 {
   public:
     virtual void v00();
     unsigned char m_18;
-    Member_5effc0 m_1c;
+    BSStringT_View80 m_1c;
 
-    FUN_005effc0();
+    BGSVoiceType_View();
 };
 
 // Initializes the form type and clears its flag.
 // @fnv 0x005effc0
+// src: XBOX_RETAIL_PDB 0x82404c78
 // pdb: BGSVoiceType::BGSVoiceType | BGSVoiceType.obj | retail, call graph, high
-FUN_005effc0::FUN_005effc0()
+BGSVoiceType_View::BGSVoiceType_View()
 {
     SetFormType((ENUM_FORM_ID)0x5d);
     m_18 = 0;

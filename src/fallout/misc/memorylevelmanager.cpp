@@ -31,11 +31,11 @@ class MemoryLevelManager
 {
   public:
     typedef ActorReferenceArray::ActorReferenceSetupData ActorReferenceSetupData;
-    static void SetupActorReferences();
+    static void MemoryLevelManager_RunNonDestructiveFree();
     unsigned int reserved;
     unsigned char actorArray[0x158];
     bool active;
-    void ResetActorReferences();
+    void ProcessLists_UpdateRadiationList();
 };
 void MemoryLevelManager_FreeReleasedObjects(bool);
 void MemoryLevelManager_EndMemoryFree(ActorReferenceArray::ActorReferenceSetupData&);
@@ -44,8 +44,8 @@ extern PlayerCharacter* g_thePlayer;
 class TESReputation;
 template <class T> class BSSimpleList;
 class BGSLoadedReferenceCollection;
-extern BGSLoadedReferenceCollection* DAT_011c95c8;
-extern bool DAT_011f12d8;
+extern BGSLoadedReferenceCollection* pLoadedReferenceCollection; // src: XBOX_RETAIL_PDB 0x83069654 (old: DAT_011c95c8)
+extern bool bRadiationExists; // src: XBOX_RETAIL_PDB 0x83089ed0 (confidence: medium) (old: DAT_011f12d8)
 
 class GameSettingCollection;
 using ::SettingT;
@@ -54,9 +54,10 @@ extern SettingT<GameSettingCollection> originalRuntimeFloatSetting292;
 float ScaleByInverseRatio(float, float, float);
 
 // @fnv 0x008782b0
+// src: XBOX_RETAIL_PDB 0x82617960
 // pdb: MemoryLevelManager::RunNonDestructiveFree | MemoryLevelManager.obj | retail, object-file run extension, low
 // pdb locals: freedata
-void MemoryLevelManager::SetupActorReferences()
+void MemoryLevelManager::MemoryLevelManager_RunNonDestructiveFree()
 {
     ActorReferenceSetupData data;
     TESObjectCELL::InitializeTESResources(data, true, true, true);
@@ -67,9 +68,10 @@ void MemoryLevelManager::SetupActorReferences()
     MemoryLevelManager_EndMemoryFree(data);
 }
 // @fnv 0x009777a0
+// src: XBOX_RETAIL_PDB 0x826ec168
 // pdb: ProcessLists::UpdateRadiationList | ProcessLists.obj | retail, call graph, medium
 // pdb locals: bclearRadiation, pheaviestRadiation, pmap, fheaviestPlayerRadiation, iter, referenceID, pextra, preference, pMob, fradius, pProcess, fdistance, fadjustedRadiation, pactor, fradiation, i, fresistance
-void MemoryLevelManager::ResetActorReferences()
+void MemoryLevelManager::ProcessLists_UpdateRadiationList()
 {
     struct Locals
     {
@@ -107,15 +109,15 @@ void MemoryLevelManager::ResetActorReferences()
     local.maximum = 0.0f;
     local.unused = 0;
     local.map = reinterpret_cast<BGSReconstructFormsInAllFilesMap*>(
-        reinterpret_cast<TESDataHandler*>(DAT_011c95c8)->GetTESReputationList());
+        reinterpret_cast<TESDataHandler*>(pLoadedReferenceCollection)->GetTESReputationList());
     if (local.map)
     {
         local.pos = local.map->GetFirstPos();
         if (local.pos)
-            DAT_011f12d8 = true;
-        else if (!local.pos && DAT_011f12d8)
+            bRadiationExists = true;
+        else if (!local.pos && bRadiationExists)
         {
-            DAT_011f12d8 = false;
+            bRadiationExists = false;
             local.reset = true;
         }
         while (local.pos)
@@ -127,7 +129,7 @@ void MemoryLevelManager::ResetActorReferences()
             if (local.extra)
             {
                 local.radius = local.extra->GetRadius();
-                local.amount = local.extra->FUN_00422450();
+                local.amount = local.extra->GetRadiation();
                 local.ref = 0;
                 local.actor = 0;
                 local.process = 0;
@@ -217,7 +219,7 @@ void __cdecl BSTexturePalette_SetMaxTexturesToPurge(int);
 void __cdecl NiGlobalStringTable_FreeUnusedStrings(void);
 void __cdecl MemoryPool_FreeUnusedPagesForAllPools_00aa7030(void);
 void __fastcall IOManager_Resume(IOManager*);
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 
 // @fnv 0x00878200
 // src: XBOX_PDB 0x00878200
@@ -236,7 +238,7 @@ void __cdecl MemoryLevelManager_EndMemoryFree(unsigned char* aFreeData)
     {
         NiXenonRenderer_GetRenderer()->FinishScene();
     }
-    IOManager_Resume(DAT_01202d98);
+    IOManager_Resume(pIOManager);
 }
 
 // pdb: class ModelLoader, size 0x30 (here 0x1), 12 members

@@ -22,7 +22,7 @@ struct FUN_00b5a9a0_List
 };
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 void* __cdecl _fnv_zlib_memset(void* ptr, int value, unsigned int count);
-struct FUN_00bb39e0_shell
+struct STLSPData_View // src: XBOX_DEBUG_PDB 0x831f5500 (old: FUN_00bb39e0_shell)
 {
     int m_00;
     int m_04;
@@ -31,14 +31,15 @@ struct FUN_00bb39e0_shell
 };
 
 #include <xmmintrin.h>
-struct FUN_004a3c90
+struct hkVector4_View3 // src: XBOX_DEBUG_PDB 0x826d4180 (confidence: medium) (old: FUN_004a3c90)
 {
     __m128 m_00;
-    FUN_004a3c90(const FUN_004a3c90& src);
+    hkVector4_View3(const hkVector4_View3& src);
 };
 
 // @fnv 0x004a3c90
-FUN_004a3c90::FUN_004a3c90(const FUN_004a3c90& src)
+// src: XBOX_DEBUG_PDB 0x826d4180 (confidence: medium)
+hkVector4_View3::hkVector4_View3(const hkVector4_View3& src)
 {
     m_00 = src.m_00;
 }

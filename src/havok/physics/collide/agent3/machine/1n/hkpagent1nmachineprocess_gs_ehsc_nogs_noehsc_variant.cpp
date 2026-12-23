@@ -17,11 +17,11 @@ struct Updater
     virtual void v04();
     virtual int update(int x, int y);
 };
-static void extractChildShapes_00da4a50(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB, Out* modifiedBodyA, Out* modifiedBodyB);
+static void extractChildShapes_2(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB, Out* modifiedBodyA, Out* modifiedBodyB);
 void S00da4a50_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y, Out* out2, Out* out1);
 
 #include <xmmintrin.h>
-struct S00da4920_Sub
+struct hkTransform_View11 // src: XBOX_RETAIL_PDB 0x829874e0 (old: S00da4920_Sub)
 {
     void hkTransform_setInverse(void* t);
 };
@@ -70,7 +70,7 @@ static void hkAgent1nMachine_flipInput(S00da4920_Blob* src, S00da4920_Blob* dst)
     dst->unk0C = src->unk0C;
     dst->unk10 = src->unk10;
     dst->m_v70 = _mm_xor_ps(src->m_v70, *(const __m128*)&DAT_010c4c00);
-    ((S00da4920_Sub*)((char*)dst + 0x20))->hkTransform_setInverse((char*)src + 0x20);
+    ((hkTransform_View11*)((char*)dst + 0x20))->hkTransform_setInverse((char*)src + 0x20);
 }
 
 void S00da4920_entry(S00da4920_Blob* src, S00da4920_Blob* dst)

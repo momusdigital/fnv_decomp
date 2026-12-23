@@ -15,8 +15,8 @@ public:
     virtual unsigned char GetFileIndex();
 
     LoadedFile* GetLoadedFile();
-    void FUN_00441d20();
-    void* FUN_00441cf0(unsigned int flags);
+    void QueuedFileLoad_Destructor();
+    void* QueuedFileLoad_ScalarDeletingDestructor(unsigned int flags);
 
     char spLoadedFile[4]; // src: XBOX_RETAIL_PDB +0x30 (old: m_pLoadedFile)
     union

@@ -43,7 +43,7 @@ struct S_00eaea50_Sphere
 
 float __cdecl DistanceSquaredToSegment(const NiPoint3& kPt, const OriginDirectionPair& kSeg, float& fParam);
 
-struct S_00eaea50
+struct NiCapsuleSphereIntersector_View2 // src: XBOX_RETAIL_PDB 0x82bd99b8 (old: S_00eaea50)
 {
     int unk00;
     int unk04;
@@ -72,7 +72,7 @@ struct S_00eaea50
 // pdb: NiCapsuleSphereIntersector::Pseudodistance | NiCapsuleSphereIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1, fTime
 // pdb locals: kMSegment, kMCenter, fPseudodistance
-float S_00eaea50::NiCapsuleSphereIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
+float NiCapsuleSphereIntersector_View2::NiCapsuleSphereIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
 {
     OriginDirectionPair kSeg = m_pkCapsule->m_kOriginDirectionPair;
     kSeg.m_kStartPoint += kV0 * fTime;
@@ -89,7 +89,7 @@ struct CapsuleGeometry : S_00eaea50_Capsule
 {
     float m_fBoundRadius;
 };
-extern const NiPoint3 DAT_011a9484;
+extern const NiPoint3 NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 inline NiPoint3 Difference(const NiPoint3& a, const NiPoint3& b)
 {
     return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -122,7 +122,7 @@ void ContactGeometry::ComputeContactPoint(const NiPoint3& velocity0, const NiPoi
         kCapsulePoint += velocity0 * m_fTime;
         kSpherePoint += velocity1 * m_fTime;
         m_kPlaneNormal = Difference(kSpherePoint, kCapsulePoint);
-        m_kPlaneNormal.Unitize_004a0c10();
+        m_kPlaneNormal.NiPoint3_Unitize_2();
         m_kPoint = kCapsulePoint + m_kPlaneNormal * m_pkCapsule->m_fBoundRadius;
     }
     else
@@ -131,9 +131,9 @@ void ContactGeometry::ComputeContactPoint(const NiPoint3& velocity0, const NiPoi
         if (kCapsulePoint != kSpherePoint)
         {
             m_kPlaneNormal = Difference(kSpherePoint, kCapsulePoint);
-            m_kPlaneNormal.Unitize_004a0c10();
+            m_kPlaneNormal.NiPoint3_Unitize_2();
         }
         else
-            m_kPlaneNormal = DAT_011a9484;
+            m_kPlaneNormal = NiPoint3_UNIT_Z;
     }
 }

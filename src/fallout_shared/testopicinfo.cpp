@@ -993,7 +993,7 @@ struct GlobalObject2_0040c150
 {
     int* Int();
 };
-extern GlobalObject2_0040c150 g_011d0dc8;
+extern GlobalObject2_0040c150 iDialogueDummySpeakThisIntOrBelow; // src: XBOX_RETAIL_PDB 0x83019310 (old: g_011d0dc8)
 int __fastcall TESTopicInfo_GetDummyNodeState(const char*);
 
 
@@ -1014,7 +1014,7 @@ bool TESTopicInfo::IsInfoValidForDialogue(bool& rbDeferred, TESQuest* apQuest, T
         pActor = 0;
         if (apListener && ((TESForm*)apListener)->IsActor())
             pActor = (Actor*)apListener;
-        if (pActor && pActor->GetActorValue(static_cast<ActorValue::Index>(9)) <= *g_011d0dc8.Int())
+        if (pActor && pActor->GetActorValue(static_cast<ActorValue::Index>(9)) <= *iDialogueDummySpeakThisIntOrBelow.Int())
         {
             if (iType == 3)
                 return false;
@@ -1127,14 +1127,15 @@ struct GROUP_PARENT_CHECK
 
 struct TopicInfoGroupCheck
 {
-    bool CheckGroupForm(FormRecordHeader*, bool, bool);
+    bool TESTopicInfo_BelongsInGroup(FormRecordHeader*, bool, bool);
 };
 
 // @fnv 0x0061d820
+// src: XBOX_RETAIL_PDB 0x82429bd0
 // pdb: TESTopicInfo::BelongsInGroup | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: apGroupFORM, abAllowParentGroups, abCurrentOnly
 // pdb locals: bretval, pparenttopic
-bool TopicInfoGroupCheck::CheckGroupForm(FormRecordHeader* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
+bool TopicInfoGroupCheck::TESTopicInfo_BelongsInGroup(FormRecordHeader* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
 {
     bool bretval;
     TESTopic* pparenttopic;
@@ -1207,7 +1208,7 @@ void TESTopicInfoData::Copy(TESTopicInfo* unused, TESTopicInfoData* source)
 
 struct DialogueFormType : TESForm
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct DialogueTopicCompare
 {
@@ -1228,27 +1229,28 @@ struct DialogueTopicCompare
     virtual void Slot14();
     virtual bool Compare(TESTopic*);
 };
-TESTopic* FindTopicByInfo(TESForm*);
+TESTopic* TESTopic_GetOwnerTopic(TESForm*);
 struct TopicInfoCompare : TESTopicInfo
 {
     bool IsLessThan(TESForm*);
-    bool CompareTopicForm(TESForm*);
+    bool TESTopicInfo_SavesBefore(TESForm*);
 };
 // @fnv 0x0061d710
+// src: XBOX_RETAIL_PDB 0x824299e0
 // pdb: TESTopicInfo::SavesBefore | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: apForm
 // pdb locals: bretval, pinfo, pothertopic, pourtopic
-bool TopicInfoCompare::CompareTopicForm(TESForm* apForm)
+bool TopicInfoCompare::TESTopicInfo_SavesBefore(TESForm* apForm)
 {
     bool bResult = false;
-    switch (static_cast<DialogueFormType*>(apForm)->FUN_00401170())
+    switch (static_cast<DialogueFormType*>(apForm)->TESForm_GetFormType())
     {
     case 0x46: {
         TESTopicInfo* pOtherInfo = dynamic_cast<TESTopicInfo*>(apForm);
         if (pOtherInfo)
         {
-            TESTopic* pSourceTopic = FindTopicByInfo(this);
-            TESTopic* otherOwner = FindTopicByInfo(pOtherInfo);
+            TESTopic* pSourceTopic = TESTopic_GetOwnerTopic(this);
+            TESTopic* otherOwner = TESTopic_GetOwnerTopic(pOtherInfo);
             if (otherOwner && pSourceTopic && otherOwner != pSourceTopic)
             {
                 bResult = reinterpret_cast<DialogueTopicCompare*>(pSourceTopic)->Compare(otherOwner);
@@ -1260,7 +1262,7 @@ bool TopicInfoCompare::CompareTopicForm(TESForm* apForm)
         TESTopic* topic = dynamic_cast<TESTopic*>(apForm);
         if (topic)
         {
-            TESTopic* owner = FindTopicByInfo(this);
+            TESTopic* owner = TESTopic_GetOwnerTopic(this);
             if (owner && owner != topic)
                 bResult = reinterpret_cast<DialogueTopicCompare*>(owner)->Compare(topic);
         }
@@ -1291,18 +1293,19 @@ struct TopicInfoGroupOutput
 
 extern TESTopicInfo* DAT_01187344;
 extern TESResponse* DAT_01187020;
-int __cdecl FindTopicByInfo(void* object);
+int __cdecl TESTopic_GetOwnerTopic(void* object);
 
 struct TopicInfoGroupData
 {
-    void GetResponseForTopicInfo(TopicInfoGroupOutput* apOutGroupFORM, TopicInfoGroupInput* apParentGroup);
+    void TESTopicInfo_CreateGroupData(TopicInfoGroupOutput* apOutGroupFORM, TopicInfoGroupInput* apParentGroup);
 };
 
 // @fnv 0x0061d8c0
+// src: XBOX_RETAIL_PDB 0x82429c88
 // pdb: TESTopicInfo::CreateGroupData | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: apOutGroupFORM, apParentGroup
 // pdb locals: pparenttopic
-void TopicInfoGroupData::GetResponseForTopicInfo(TopicInfoGroupOutput* apOutGroupFORM, TopicInfoGroupInput* apParentGroup)
+void TopicInfoGroupData::TESTopicInfo_CreateGroupData(TopicInfoGroupOutput* apOutGroupFORM, TopicInfoGroupInput* apParentGroup)
 {
     int iVar1;
 
@@ -1316,7 +1319,7 @@ void TopicInfoGroupData::GetResponseForTopicInfo(TopicInfoGroupOutput* apOutGrou
             case 0:
                 if (apParentGroup->unk08 == DAT_01187344)
                 {
-                    iVar1 = FindTopicByInfo(this);
+                    iVar1 = TESTopic_GetOwnerTopic(this);
                     if (iVar1 != 0)
                     {
                         apOutGroupFORM->pResponse = DAT_01187020;
@@ -1547,11 +1550,11 @@ Script* TESTopicInfo::GetResultScript(unsigned int aeScript)
     return &g_resultScripts[h];
 }
 
-extern GlobalObject2_0040c150 g_011cc06c;
-extern GlobalObject2_0040c150 g_011cc03c;
-extern GlobalObject2_0040c150 g_011cc058;
-extern GlobalObject2_0040c150 g_011cc024;
-extern GlobalObject2_0040c150 g_011cbf54;
+extern GlobalObject2_0040c150 iSpeechChallengeDifficultyVeryEasy; // src: XBOX_RETAIL_PDB 0x830138d0 (old: g_011cc06c)
+extern GlobalObject2_0040c150 iSpeechChallengeDifficultyEasy; // src: XBOX_RETAIL_PDB 0x830138dc (old: g_011cc03c)
+extern GlobalObject2_0040c150 iSpeechChallengeDifficultyAverage; // src: XBOX_RETAIL_PDB 0x830138e8 (old: g_011cc058)
+extern GlobalObject2_0040c150 iSpeechChallengeDifficultyHard; // src: XBOX_RETAIL_PDB 0x830138f4 (old: g_011cc024)
+extern GlobalObject2_0040c150 iSpeechChallengeDifficultyVeryHard; // src: XBOX_RETAIL_PDB 0x83013900 (old: g_011cbf54)
 
 // @fnv 0x0061f2b0
 // pdb: TESTopicInfo::GetDifficulty | TESTopicInfo.obj | debug, call graph (shared callers), high
@@ -1560,15 +1563,15 @@ int TESTopicInfo::GetDifficultyLevel()
     switch (eDifficulty)
     {
     case 1:
-        return *g_011cc06c.Int();
+        return *iSpeechChallengeDifficultyVeryEasy.Int();
     case 2:
-        return *g_011cc03c.Int();
+        return *iSpeechChallengeDifficultyEasy.Int();
     case 3:
-        return *g_011cc058.Int();
+        return *iSpeechChallengeDifficultyAverage.Int();
     case 4:
-        return *g_011cc024.Int();
+        return *iSpeechChallengeDifficultyHard.Int();
     case 5:
-        return *g_011cbf54.Int();
+        return *iSpeechChallengeDifficultyVeryHard.Int();
     }
     return -1;
 }

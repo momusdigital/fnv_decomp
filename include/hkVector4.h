@@ -23,7 +23,7 @@ class hkRotation;
 class hkMatrix3;
 class Vector4Comparison;
 class hkQuaternion;
-class GeometryQuaternionLocal_00da16d0;
+class hkQuaternion_View16;
 class Scalar;
 class SimdReal;
 class SimdScalar;
@@ -204,11 +204,11 @@ class hkVector4
     int lessZeroXYZ() const;
     int lessZero3() const;
 
-    hkVector4 FUN_00630b40() const;
+    hkVector4 hkVector4_length3() const;
     float EvaluateValue_004586d0() const;
-    void normalize3_0062aea0();
+    void hkVector4_normalize3();
     void hkVector4_mul4(const hkSimdReal& s);
-    void ComputeValues_00630df0(const hkVector4& a, const hkVector4& b);
+    void hkVector4_setCross(const hkVector4& a, const hkVector4& b);
     hkSimdReal& hkVector4_getSimdAt(hkSimdReal& value, int index) const;
     int GetTriangleEdgeSignMask(const hkVector4& vector, const hkVector4* vectors, void* data);
 
@@ -288,7 +288,7 @@ class hkVector4
     void hkVector4_setRotatedInverseDir(const hkRotation& rotation, const hkVector4& vector);
     void hkQuaternion_normalize();
     void FUN_006815c0();
-    void setTransformedPos_00c7f640(const hkTransform& transform, const hkVector4& vector);
+    void hkVector4_setTransformedPos(const hkTransform& transform, const hkVector4& vector);
     void hkVector4_setRotatedDir(const hkRotation& quat, const hkVector4& direction);
     void hkVector4_setRotatedDir(const hkRotation* quat, const hkVector4* direction);
     void hkVector4_setMul3(const hkMatrix3& matrix, const hkVector4& vector);
@@ -296,8 +296,8 @@ class hkVector4
     static void* __cdecl operator new(size_t size);
     __forceinline static const hkVector4& __cdecl getZero();
     // Explicit local quaternion call form used by the byte-matched geometry utility.
-    void SetRotatedDirection(const GeometryQuaternionLocal_00da16d0&, const hkVector4&);
-    void setRotatedCached(const GeometryQuaternionLocal_00da16d0&, const hkVector4&,
+    void SetRotatedDirection(const hkQuaternion_View16&, const hkVector4&);
+    void setRotatedCached(const hkQuaternion_View16&, const hkVector4&,
                           const __m128&, const __m128&) throw();
     // Alternate unit spellings of the same SIMD packet helpers; data and alignment are unchanged.
     __forceinline __m128 get() const { return m_vComponents; }
@@ -307,7 +307,7 @@ class hkVector4
     void sub(const hkVector4&, const hkVector4&);
     void scale(const Scalar&);
     void hkVector4_setMul3(const void*, const hkVector4*);
-    void setTransformedPos_00c7f640(const Matrix*, const hkVector4*);
+    void hkVector4_setTransformedPos(const Matrix*, const hkVector4*);
     void hkVector4_setRotatedDir(const void*, const hkVector4*);
     // Typed scalar and transform call surfaces retained from the matched hkVector4 units.
     hkVector4(float x, float y, float z);
@@ -349,13 +349,13 @@ class hkVector4
     float hkQuaternion_getAngle();
     void SetComponents(float x, float y, float z);
     hkVector4 SubtractIntoVector(const hkVector4& vector);
-    hkVector4 FUN_00439e90(const hkVector4& vector);
+    hkVector4 NiPoint3_OperatorAdd(const hkVector4& vector);
     void ScaleComponents(float value);
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     void setMul(const hkVector4* a, const hkVector4* b);
     void setMulInverse(const hkVector4* q0, const hkVector4* q1);
     void hkQuaternion_getAxis(hkVector4* axisOut);
-    void setTransformedPos_00c7f640(const Transform& transform, const hkVector4& point);
+    void hkVector4_setTransformedPos(const Transform& transform, const hkVector4& point);
     void hkQuaternion_setAxisAngle(const hkVector4* axis, float angle);
     void FUN_00cb26e0(const hkRotation* rotation);
     template <int I> void splat(const hkVector4& vector);
@@ -363,8 +363,8 @@ class hkVector4
     hkVector4* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(hkVector4* vector);
     void __thiscall SetQuaternionComponentsFromVector(const hkVector4* vector);
-    hkVector4& ComputeValue_00e531a0(int parameter);
-    hkVector4 ProcessAndReturnValue_00e53260(int parameter);
+    hkVector4& hkaNURBS_Point_OperatorAddAssign(int parameter);
+    hkVector4 hkaNURBS_Point_OperatorAdd(int parameter);
     float& At(int index);
     const float& At(int index) const;
     __m128 length3PacketCall() const;

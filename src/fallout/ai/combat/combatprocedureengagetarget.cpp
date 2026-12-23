@@ -71,9 +71,9 @@ struct CoordinateTriple
 };
 
 // Retained: TimeoutTimer.h does not declare SaveGame (0x009a5eb0).
-struct FUN_009a5eb0_shell
+struct CombatTimer_View12 // src: XBOX_RETAIL_PDB 0x82718810 (old: FUN_009a5eb0_shell)
 {
-    void FUN_009a5eb0(BGSSaveFormBuffer*);
+    void CombatTimer_SaveGame(BGSSaveFormBuffer*);
 };
 
 // @fnv 0x009d5880
@@ -88,8 +88,8 @@ void CombatProcedureEngageTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     apSaveGameBuffer->SaveData(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x18), 4, 0);
     apSaveGameBuffer->SaveData(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x1C), 4, 0);
 
-    reinterpret_cast<FUN_009a5eb0_shell*>(reinterpret_cast<char*>(this) + 0x20)->FUN_009a5eb0(apSaveGameBuffer);
-    reinterpret_cast<FUN_009a5eb0_shell*>(reinterpret_cast<char*>(this) + 0x28)->FUN_009a5eb0(apSaveGameBuffer);
+    reinterpret_cast<CombatTimer_View12*>(reinterpret_cast<char*>(this) + 0x20)->CombatTimer_SaveGame(apSaveGameBuffer);
+    reinterpret_cast<CombatTimer_View12*>(reinterpret_cast<char*>(this) + 0x28)->CombatTimer_SaveGame(apSaveGameBuffer);
 
     apSaveGameBuffer->SaveData(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x30), 1, 0);
     apSaveGameBuffer->SaveData(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x31), 1, 0);
@@ -106,7 +106,7 @@ void CombatProcedureEngageTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 namespace fnv_009d5990 {
 
-struct FUN_00527ba0_Class
+struct BGSWorldLocation_View7 // src: XBOX_RETAIL_PDB 0x8234b640 (old: FUN_00527ba0_Class)
 {
     void BGSWorldLocation_LoadGame(void* buffer);
 };
@@ -145,8 +145,8 @@ void CombatProcedureEngageTarget::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->ReadTypedData(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x32), 1u);
     apLoadGameBuffer->ReadTypedData(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x34), 12u);
 
-    reinterpret_cast<FUN_00527ba0_Class*>(reinterpret_cast<char*>(this) + 0x40)->BGSWorldLocation_LoadGame(apLoadGameBuffer);
-    reinterpret_cast<FUN_00527ba0_Class*>(reinterpret_cast<char*>(this) + 0x50)->BGSWorldLocation_LoadGame(apLoadGameBuffer);
+    reinterpret_cast<BGSWorldLocation_View7*>(reinterpret_cast<char*>(this) + 0x40)->BGSWorldLocation_LoadGame(apLoadGameBuffer);
+    reinterpret_cast<BGSWorldLocation_View7*>(reinterpret_cast<char*>(this) + 0x50)->BGSWorldLocation_LoadGame(apLoadGameBuffer);
 
     if (apLoadGameBuffer->GetVersion() >= 10)
     {
@@ -158,11 +158,11 @@ void CombatProcedureEngageTarget::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace Engage {
 extern const double DAT_01020998, DAT_01011588;
 extern const float DAT_0101e57c;
-extern bool DAT_011a5b70;
+extern bool bUseBackgroundOptimalLocationPathing; // src: XBOX_RETAIL_PDB 0x8302e0d0 (confidence: medium) (old: DAT_011a5b70)
 struct Timer
 {
     float value;
-    double FUN_00435e00();
+    double CombatTimeStamp_ElapsedTime();
 };
 struct Query
 {
@@ -238,7 +238,7 @@ struct RequestA
 struct Controller
 {
     bool CombatState_FindOptimalLocation(float, float, float, float, Query*, bool);
-    bool CombatState_CheckMovement_009a02a0(const Vec4&, bool, bool);
+    bool CombatState_CheckMovement_2(const Vec4&, bool, bool);
 };
 struct Context
 {
@@ -258,8 +258,8 @@ struct Procedure
     Vec4 point, target;
     Timer time;
     Actor* CombatProcedure_GetAttacker();
-    Actor* GetTarget_00996e00();
-    void SetMoveMode_00996e20(int);
+    Actor* CombatProcedure_GetTarget();
+    void CombatProcedure_SetMoveMode(int);
     bool CheckAndApply(bool);
 };
 // @fnv 0x009d5000
@@ -268,13 +268,13 @@ struct Procedure
 // pdb locals: request, ptarget, pattacker, optimalLocation, pcombatState
 bool Procedure::CheckAndApply(bool abOutsideAbsoluteRange)
 {
-    if (time.FUN_00435e00() < DAT_01020998)
+    if (time.CombatTimeStamp_ElapsedTime() < DAT_01020998)
         return false;
     active = true;
-    if (DAT_011a5b70)
+    if (bUseBackgroundOptimalLocationPathing)
     {
         Actor* actor = CombatProcedure_GetAttacker();
-        Actor* targetActor3 = GetTarget_00996e00();
+        Actor* targetActor3 = CombatProcedure_GetTarget();
         RequestA request;
         actor->PathToLocation(&request, static_cast<const Actor*>(targetActor3)->GetPos(), actor->FUN_008d6f30(),
                               actor->TESObjectREFR_GetWorldSpace(DAT_0101e57c), false);
@@ -285,19 +285,19 @@ bool Procedure::CheckAndApply(bool abOutsideAbsoluteRange)
         if (!actor->SetPathingRequestAvoidNodes(&request))
             return false;
         target = targetActor3->TESObjectREFR_GetWorldLocation();
-        SetMoveMode_00996e20(abOutsideAbsoluteRange ? 3 : 1);
+        CombatProcedure_SetMoveMode(abOutsideAbsoluteRange ? 3 : 1);
         active = false;
         return true;
     }
     else
     {
         Actor* actor2 = CombatProcedure_GetAttacker();
-        Actor* targetActor2 = GetTarget_00996e00();
+        Actor* targetActor2 = CombatProcedure_GetTarget();
         Query query2;
         Controller* controller5 = context->CombatController_GetCombatState();
         if (!controller5->CombatState_FindOptimalLocation(range, height, range * DAT_01011588, angle, &query2, true))
             return false;
-        if (!controller5->CombatState_CheckMovement_009a02a0(query2.FUN_006815c0(), true, false))
+        if (!controller5->CombatState_CheckMovement_2(query2.FUN_006815c0(), true, false))
             return false;
         PathRequest_combatprocedureengagetarget request2;
         actor2->PathToLocation(&request2, query2.CombatLocation_GetPoint(), actor2->FUN_008d6f30(),
@@ -306,7 +306,7 @@ bool Procedure::CheckAndApply(bool abOutsideAbsoluteRange)
             return false;
         point = query2.FUN_006815c0();
         target = targetActor2->TESObjectREFR_GetWorldLocation();
-        SetMoveMode_00996e20(abOutsideAbsoluteRange ? 3 : 1);
+        CombatProcedure_SetMoveMode(abOutsideAbsoluteRange ? 3 : 1);
         return true;
     }
 }
@@ -453,7 +453,7 @@ class RawPoint
 {
 public:
     float x, y, z;
-    void FUN_005c3420();
+    void PathingLocation_GetLocation();
 };
 
 namespace fnv_009d3b80 {
@@ -966,7 +966,7 @@ void EngageProc::UpdateEngagement()
                             reinterpret_cast<PathingRequest*>(&req34), *reinterpret_cast<const NiPoint3*>(search.GetResult()),
                             actorZ->FUN_008d6f30(), reinterpret_cast<void*>(actorZ->TESObjectREFR_GetWorldSpace()), DAT_0101e57c, 0);
                         RawPoint dir;
-                        req34.GetDirection(&dir)->FUN_005c3420();
+                        req34.GetDirection(&dir)->PathingLocation_GetLocation();
                         req34.SetDirection(&dir, dodgeDist + DAT_010231d8);
                         if (!actorZ->SetPathingRequestAvoidNodes(&req34))
                         {
@@ -1028,8 +1028,8 @@ void EngageProc::UpdateEngagement()
         if (m_timer20.Expired())
         {
             bool canDodge = true;
-            if (!reinterpret_cast<ProcessObj*>(actorZ->FUN_008d8520())->CheckFlag(5) ||
-                !reinterpret_cast<ProcessObj*>(actorZ->FUN_008d8520())->CheckFlag(6))
+            if (!reinterpret_cast<ProcessObj*>(actorZ->BSShaderNoLightingProperty_GetBaseTexture())->CheckFlag(5) ||
+                !reinterpret_cast<ProcessObj*>(actorZ->BSShaderNoLightingProperty_GetBaseTexture())->CheckFlag(6))
             {
                 canDodge = false;
             }
@@ -1054,7 +1054,7 @@ void EngageProc::UpdateEngagement()
                         reinterpret_cast<PathingRequest*>(&req62), *reinterpret_cast<const NiPoint3*>(search2.GetResult()),
                         actorZ->FUN_008d6f30(), reinterpret_cast<void*>(actorZ->TESObjectREFR_GetWorldSpace()), DAT_0101e57c, 0);
                     RawPoint dir2;
-                    req62.GetDirection(&dir2)->FUN_005c3420();
+                    req62.GetDirection(&dir2)->PathingLocation_GetLocation();
                     req62.SetDirection(&dir2, dist + DAT_010231d8);
                     if (!actorZ->SetPathingRequestAvoidNodes(&req62))
                     {
@@ -1071,7 +1071,7 @@ void EngageProc::UpdateEngagement()
             }
             if (IsAimingWeapon())
             {
-                bool moving = actorZ->FUN_004997b0();
+                bool moving = actorZ->Actor_IsSneaking();
                 if (moving)
                 {
                     if (RandChance(DAT_01016248))
@@ -1127,7 +1127,7 @@ void EngageProc::UpdateEngagement()
                 m_timer28.Reset();
             }
         }
-        if (actorZ->FUN_008b3bb0())
+        if (actorZ->Actor_IsPathingComplete())
         {
             if (IsAimingWeapon() && RandChance(DAT_01016248))
             {
@@ -1258,7 +1258,7 @@ void EngageProc::UpdateEngagement()
                 actorZ->StopMoving();
             }
         }
-        if (actorZ->FUN_008b3bb0() || done)
+        if (actorZ->Actor_IsPathingComplete() || done)
         {
             if (IsAimingWeapon() && RandChance(DAT_01016248))
             {
@@ -1282,37 +1282,37 @@ void EngageProc::UpdateEngagement()
 }
 }  // namespace fnv_009d3b80
 
-struct FUN_009ca680
+struct CombatProcedure_View5 // src: XBOX_DEBUG_PDB 0x82da0100 (confidence: medium) (old: FUN_009ca680)
 {
     virtual void v0();
     int unk04;
     int unk08;
     int unk0c;
-    FUN_009ca680();
-    ~FUN_009ca680();
+    CombatProcedure_View5();
+    ~CombatProcedure_View5();
 };
 
 // Retained: TimeoutTimer.h lacks the default constructor at 0x00906f60.
-struct FUN_00906f60
+struct CombatTimer_View5 // src: XBOX_DEBUG_PDB 0x82c8e430 (confidence: medium) (old: FUN_00906f60)
 {
     int a, b;
-    FUN_00906f60();
+    CombatTimer_View5();
 };
 
-struct FUN_0097ee20_shell
+struct CombatLocation // src: XBOX_DEBUG_PDB 0x82d2be40 (old: FUN_0097ee20_shell)
 {
     int data[4];
     void BGSWorldLocation_BGSWorldLocation();
-    FUN_0097ee20_shell()
+    CombatLocation()
     {
         BGSWorldLocation_BGSWorldLocation();
     }
 };
 
-struct FUN_00435de0_ctor
+struct CombatTimeStamp_View2 // src: XBOX_DEBUG_PDB 0x824f06f0 (old: FUN_00435de0_ctor)
 {
     int data[4];
-    FUN_00435de0_ctor(float val);
+    CombatTimeStamp_View2(float val);
 };
 
 struct NiPoint3_T
@@ -1323,25 +1323,26 @@ extern NiPoint3_T DAT_011f426c;
 extern float DAT_010914d0;
 
 // Retained: CombatProcedureEngageTarget.h lacks the constructor and member layout.
-struct FUN_009d3a00 : public FUN_009ca680
+struct CombatProcedureEngageTarget_View : public CombatProcedure_View5 // src: EXE 0x01091514 (old: FUN_009d3a00)
 {
     int unk10;
     float f14, f18, f1c;
-    FUN_00906f60 m20;
-    FUN_00906f60 m28;
+    CombatTimer_View5 m20;
+    CombatTimer_View5 m28;
     bool b30, b31, b32, b33;
     NiPoint3_T pt34;
-    FUN_0097ee20_shell m40;
-    FUN_0097ee20_shell m50;
-    FUN_00435de0_ctor m60;
+    CombatLocation m40;
+    CombatLocation m50;
+    CombatTimeStamp_View2 m60;
 
-    FUN_009d3a00();
+    CombatProcedureEngageTarget_View();
 };
 
-// Constructor for FUN_009d3a00 that initializes base class, member fields, and sets m60 to negative DAT_010914d0.
+// Constructor for CombatProcedureEngageTarget_View that initializes base class, member fields, and sets m60 to negative DAT_010914d0.
 // @fnv 0x009d3a00
+// src: XBOX_DEBUG_PDB 0x82dab5c8
 // pdb: CombatProcedureEngageTarget::CombatProcedureEngageTarget | CombatProcedureEngageTarget.obj | debug, call graph, medium
-FUN_009d3a00::FUN_009d3a00()
-    : FUN_009ca680(), unk10(0), f14(0.0f), f18(0.0f), f1c(0.0f), m20(), m28(), b30(false), b31(false), b32(false),
+CombatProcedureEngageTarget_View::CombatProcedureEngageTarget_View()
+    : CombatProcedure_View5(), unk10(0), f14(0.0f), f18(0.0f), f1c(0.0f), m20(), m28(), b30(false), b31(false), b32(false),
       b33(true), pt34(DAT_011f426c), m40(), m50(), m60(-DAT_010914d0)
 {}

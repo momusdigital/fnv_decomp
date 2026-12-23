@@ -95,7 +95,7 @@ __forceinline void hkQsTransform::SetProduct(const hkQsTransform& t1, const hkQs
     m_vScale.setMul4(t1.m_vScale, t2.m_vScale);
 }
 
-class FUN_00e401d0Owner
+class hkaInterleavedUncompressedAnimation_View4 // src: XBOX_RETAIL_PDB 0x82b55648 (old: FUN_00e401d0Owner)
 {
   public:
     int unk00;
@@ -111,14 +111,14 @@ class FUN_00e401d0Owner
     hkQsTransform* m_pkTransforms;
     int m_iNumTransforms;
 
-    void ProcessEntries_00e401d0(int iTrack, const hkQsTransform& kTransform);
+    void transformTrack(int iTrack, const hkQsTransform& kTransform);
 };
 
 // @fnv 0x00e401d0
-// src: GUESS 0x00e401d0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b55648
 // pdb: hkaInterleavedUncompressedAnimation::transformTrack | hkaInterleavedUncompressedAnimation.obj | retail, object-file run extension, low
 // pdb params: track, transform
-void FUN_00e401d0Owner::ProcessEntries_00e401d0(int iTrack, const hkQsTransform& kTransform)
+void hkaInterleavedUncompressedAnimation_View4::transformTrack(int iTrack, const hkQsTransform& kTransform)
 {
     int iTransformCountPerTrack = m_iNumTransforms / m_iNumTracks;
     for (int i = 0; i < iTransformCountPerTrack; i++)

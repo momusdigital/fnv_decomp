@@ -51,7 +51,7 @@ struct TesscriptfunctionsInterfaceView
     static bool ShowMessage(const char*, int, const char*, const char*, float, bool);
 };
 
-extern char DAT_011d424c;
+extern char sUnequipItemOnPlayer; // src: XBOX_RETAIL_PDB 0x8301a0dc (old: DAT_011d424c)
 extern Actor* g_thePlayer;
 
 void Interface_UpdateInventory();
@@ -86,7 +86,7 @@ bool Script_UnEquipItemFunction(const ScriptParameter* apParameters, const char*
                 if (pChanges)
                 {
                     ExtraDataList* pExtra = 0;
-                    pExtra = pChanges->FUN_004bfda0(pForm, 0);
+                    pExtra = pChanges->InventoryChanges_WearingObject(pForm, 0);
                     if (pExtra)
                     {
                         pExtra->ExtraDataList_SetCanNotWear(false);
@@ -95,7 +95,7 @@ bool Script_UnEquipItemFunction(const ScriptParameter* apParameters, const char*
                         {
                             BSStringT<char> str;
                             str.PrintfString("%s %s.", TESFullName::GetFullName(pForm),
-                                         ((SettingObj*)&DAT_011d424c)->String());
+                                         ((SettingObj*)&sUnequipItemOnPlayer)->String());
                             TesscriptfunctionsInterfaceView::ShowMessage(str.String(), 0,
                                                    "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
                                                    0, 2.0f, false);

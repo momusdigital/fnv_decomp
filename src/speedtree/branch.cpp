@@ -69,24 +69,24 @@ public:
     LocalVec Cross(const LocalVec& v) const;
     LocalVec ApplyScaled(float scale);
     LocalVec ApplyScaled(float scale) const;
-    void ProcessState_00acf580(unsigned n, Tok value);
+    void std_vector_resize_16(unsigned n, Tok value);
     LocalVec GetNegatedVector();
     LocalVec GetNegatedVector() const;
-    LocalVec FUN_0053d1a0(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v) const;
-    LocalVec FUN_00439e90(const LocalVec& v);
-    LocalVec FUN_00439e90(const LocalVec& v) const;
+    LocalVec NiPoint3_UnitCross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v) const;
+    LocalVec NiPoint3_OperatorAdd(const LocalVec& v);
+    LocalVec NiPoint3_OperatorAdd(const LocalVec& v) const;
     LocalVec SubtractIntoVector(const LocalVec& v);
     LocalVec SubtractIntoVector(const LocalVec& v) const;
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     void FUN_006815c0();
     void ScaleComponents(float scale);
     LocalVec& ComputeValue_0063c8a0(const LocalVec& v);
-    float FUN_004a7290();
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
     void SetQuaternionComponentsFromVector(const float* values);
     void FUN_00a38560();
     void NiQuaternion_ToRotation(void* value);
@@ -136,26 +136,26 @@ public:
     void normalize();
     void negate(const LocalVec& v);
 
-    void setTransformedPos_00c7f640(const void* matrix, const hkVector4& point);
-    void setTransformedPos_00c7f640(Mat4* matrix, void* point);
-    void setTransformedPos_00c7f640(const void* matrix, const LocalVec* point);
-    void setTransformedPos_00c7f640(const void* matrix, const void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const hkVector4& point);
+    void hkVector4_setTransformedPos(Mat4* matrix, void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const LocalVec* point);
+    void hkVector4_setTransformedPos(const void* matrix, const void* point);
     void hkVector4_setRotatedDir(Mat3* matrix, void* point);
     void hkVector4_setRotatedDir(const void* matrix, const LocalVec* point);
-    void Normalize_00b12790();
-    void Diff_00b13040(LocalVec* out, const LocalVec* v);
+    void CVec3_Normalize();
+    void CVec3_OperatorSubtract(LocalVec* out, const LocalVec* v);
     LocalVec* ScaleSwizzled(LocalVec* out, float factor);
     void AddVector(LocalVec* out, const LocalVec* v);
     float Dot(const LocalVec& v);
-    LocalVec* FUN_004a3c90(const LocalVec* v);
-    LocalVec* FUN_0062b0a0(LocalVec* out, LocalVec* v);
+    LocalVec* hkVector4_Constructor(const LocalVec* v);
+    LocalVec* hkVector4_dot3(LocalVec* out, LocalVec* v);
     LocalVec* hkVector4_lengthInverse3(LocalVec* target);
 
-    void FUN_00cf7690(Elem* value);
-    void UpdateState_00b1e970();
+    void hkpWorldOperationQueue_queueOperation(Elem* value);
+    void std_vector__Tidy_13();
     Iter begin();
     Iter end();
-    CIter UpdateState_00b33030(CIter first, CIter last);
+    CIter std_vector_erase_25(CIter first, CIter last);
     void m_vStrips_clear();
     unsigned int size() const;
     unsigned int capacity() const;
@@ -164,14 +164,14 @@ public:
     bool InitBuffer(unsigned int count);
     Elem* _Ucopy(Elem* first, Elem* last, Elem* out);
     LocalVec& CTreeEngine_SetLeafTextures(const LocalVec& v);
-    CMutIter ProcessAndReturnValue_00aceb80(CMutIter first, CMutIter last);
-    void ProcessState_00acac40();
-    LocalVec& ReleaseStorage_00ad61e0(const LocalVec& v);
+    CMutIter std_vector_erase_14(CMutIter first, CMutIter last);
+    void std_vector_clear_5();
+    LocalVec& std_vector_OperatorAssign_2(const LocalVec& v);
 };
 
 extern int DAT_011ad14c;
 
-struct FUN_00b14ae0_class
+struct CIdvBranch_View3 // src: XBOX_DEBUG_PDB 0x8308c5b8 (old: FUN_00b14ae0_class)
 {
     float CIdvBranch_ComputeHighLevelVertexWeight(int id, float a, float b);
 };
@@ -182,7 +182,7 @@ struct FUN_00b14ae0_class
 // pdb: CIdvBranch::ComputeHighLevelVertexWeight | Branch.obj | debug, call graph, high
 // pdb params: fBaseWeight, fFlexibility
 // pdb locals: fWeight
-float FUN_00b14ae0_class::CIdvBranch_ComputeHighLevelVertexWeight(int id, float a, float b)
+float CIdvBranch_View3::CIdvBranch_ComputeHighLevelVertexWeight(int id, float a, float b)
 {
     float result = 1.0f;
     if (id == DAT_011ad14c)
@@ -192,7 +192,7 @@ float FUN_00b14ae0_class::CIdvBranch_ComputeHighLevelVertexWeight(int id, float 
 
 unsigned int __cdecl FUN_00ec7c56(void);
 
-struct FUN_00b15170
+struct D3DXShader_CFragmentRegisterAllocator_View2 // src: XBOX_RETAIL_PDB 0x82c77858 (old: FUN_00b15170)
 {
     char m_00[0xc];
     char* m_0c;
@@ -204,7 +204,7 @@ struct FUN_00b15170
 // @fnv 0x00b15170
 // pdb: D3DXShader::CFragmentRegisterAllocator::GetElement | cassembler.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): szName
-char* FUN_00b15170::GetElement(unsigned int uiIndex)
+char* D3DXShader_CFragmentRegisterAllocator_View2::GetElement(unsigned int uiIndex)
 {
     if (uiIndex >= (unsigned int)(m_10 - m_0c))
         FUN_00ec7c56();
@@ -228,10 +228,10 @@ float FUN_00b2a180::Dot(const NiPoint3& point)
 double __cdecl FUN_00ec6054(double);
 // Normalizes the vector by dividing x, y and z by the square root of the sum of their squares.
 // @fnv 0x00b12790
-// src: COMMUNITY 0x00b12790
+// src: XBOX_DEBUG_PDB 0x8305a418 (was COMMUNITY)
 // pdb: CVec3::Normalize | FrondEngine.obj | debug, call graph, medium
 // pdb locals: fInvSquareRoot, fSumOfSquares
-void LocalVec::Normalize_00b12790()
+void LocalVec::CVec3_Normalize()
 {
     float fSumOfSquares;
     float fInvSquareRoot;
@@ -302,12 +302,12 @@ struct State
     float upper;
     int count;
 };
-extern State* DAT_011f8bf4;
-struct GlobalObject_00b3f100
+extern State* CIdvBranch_m_pLeafInfo; // src: XBOX_RETAIL_PDB 0x8308f414 (old: DAT_011f8bf4)
+struct CIdvRandom_View2 // src: XBOX_RETAIL_PDB 0x82845380 (old: GlobalObject_00b3f100)
 {
-    float FUN_00b3f130(float, float);
+    float CIdvRandom_GetUniform(float, float);
 };
-extern GlobalObject_00b3f100 g_011f8c05;
+extern CIdvRandom_View2 CIdvBranch_m_cRandom; // src: XBOX_RETAIL_PDB 0x8308f425 (old: g_011f8c05)
 struct Link
 {
     Link* next;
@@ -327,12 +327,12 @@ bool Owner::CIdvBranch_IsBlossom(Link* pParent, float fPercentOfParent)
     bool result = false;
     {
         float value = fPercentOfParent;
-        if (DAT_011f8bf4->count == 0)
+        if (CIdvBranch_m_pLeafInfo->count == 0)
         {
             int current = 1;
             Link* index = pParent;
             Link* next;
-            while (index != 0 && (next = index->next) != 0 && current < DAT_011f8bf4->count)
+            while (index != 0 && (next = index->next) != 0 && current < CIdvBranch_m_pLeafInfo->count)
             {
                 index = index->next;
                 ++current;
@@ -340,9 +340,9 @@ bool Owner::CIdvBranch_IsBlossom(Link* pParent, float fPercentOfParent)
             if (index != 0)
                 value = index->value;
         }
-        if (value > DAT_011f8bf4->threshold)
+        if (value > CIdvBranch_m_pLeafInfo->threshold)
         {
-            if (g_011f8c05.FUN_00b3f130(0.0f, 1.0f) <= DAT_011f8bf4->upper)
+            if (CIdvBranch_m_cRandom.CIdvRandom_GetUniform(0.0f, 1.0f) <= CIdvBranch_m_pLeafInfo->upper)
                 result = true;
         }
     }
@@ -435,7 +435,7 @@ void b14_ctx::CIdvBranch_ComputeVolume()
     }
 }
 
-struct FUN_00b14be0_cls;
+struct CIdvBranch_View4;
 
 struct SegmentEntry
 {
@@ -465,7 +465,7 @@ struct OutPair
     float t;
 };
 
-struct FUN_00b14be0_cls
+struct CIdvBranch_View4 // src: XBOX_RETAIL_PDB 0x8282fa28 (old: FUN_00b14be0_cls)
 {
     int unk00;
     int unk04;
@@ -477,11 +477,12 @@ struct FUN_00b14be0_cls
     int unk1c;
     SegmentEntry* m_20;
     int m_24;
-    void FindSegment(OutPair* out, float v);
+    void FillBranch(OutPair* out, float v);
 };
 
 // @fnv 0x00b14be0
-void FUN_00b14be0_cls::FindSegment(OutPair* out, float afValue)
+// src: XBOX_RETAIL_PDB 0x8282fa28
+void CIdvBranch_View4::FillBranch(OutPair* out, float afValue)
 {
     if (m_20 != 0 && m_24 >= 2)
     {
@@ -499,11 +500,11 @@ void FUN_00b14be0_cls::FindSegment(OutPair* out, float afValue)
 }
 
 // @fnv 0x00b15110
-// src: GUESS 0x00b15110 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8282fcb8
 // pdb: CIdvBranch::LeafVertexColorHelp | Branch.obj | retail, object-file run extension, low
 // pdb params: apBranch
 // pdb locals: fstart
-float __cdecl Branch_UpdateState_00b15110(Link* link)
+float __cdecl CIdvBranch_LeafVertexColorHelp(Link* link)
 {
     float ratio;
     Link* rest;
@@ -513,7 +514,7 @@ float __cdecl Branch_UpdateState_00b15110(Link* link)
     }
     {
         Link* next = link->next;
-        ratio = Branch_UpdateState_00b15110(next);
+        ratio = CIdvBranch_LeafVertexColorHelp(next);
         float b = link->value;
         float ret = (1.0f - ratio) * b + ratio;
         return ret;
@@ -563,9 +564,9 @@ LocalVec* MyThis::CProjectedShadow_ClosestPoint(LocalVec* out, LocalVec* a, Loca
         *out = *a;
         return out;
     }
-    pLineStart->Diff_00b13040((LocalVec*)ejne, a);
-    ((LocalVec*)ejne)->Normalize_00b12790();
-    c->Diff_00b13040((LocalVec*)z, a);
+    pLineStart->CVec3_OperatorSubtract((LocalVec*)ejne, a);
+    ((LocalVec*)ejne)->CVec3_Normalize();
+    c->CVec3_OperatorSubtract((LocalVec*)z, a);
     dir = ((LocalVec*)z)->Dot(*(LocalVec*)ejne);
     a->AddVector(out, ((LocalVec*)ejne)->ScaleSwizzled((LocalVec*)e, dir));
     return out;
@@ -652,15 +653,15 @@ bool S_00b14280_This::IsPointClearOfEntries(const NiPoint3& aPoint, unsigned int
     S_00b14280_Entry* en7;
     S_00b14280_Obj** p5;
     const NiPoint3* RunSeventhVirtualOperation;
-    a8 = &((S_00b14280_State*)DAT_011f8bf4)->m_entries;
+    a8 = &((S_00b14280_State*)CIdvBranch_m_pLeafInfo)->m_entries;
     if ((unsigned char)(((a8->m_kRayEnd - a8->m_pRayStart) == 0) ? 1 : 0) == 0)
     {
-        b = &((S_00b14280_State*)DAT_011f8bf4)->m_entries;
+        b = &((S_00b14280_State*)CIdvBranch_m_pLeafInfo)->m_entries;
         if (index >= (unsigned int)(b->m_kRayEnd - b->m_pRayStart))
             FUN_00ec7c56();
         en7 = &b->m_pRayStart[index];
         r7 = (en7->m_ucLowNibble > en7->m_ucHighNibble) ? en7->m_ucLowNibble : en7->m_ucHighNibble;
-        r7 = r7 * ((S_00b14280_State*)DAT_011f8bf4)->m_threshold;
+        r7 = r7 * ((S_00b14280_State*)CIdvBranch_m_pLeafInfo)->m_threshold;
         for (i = 0; i < (unsigned int)(list->m_kRayEnd - list->m_pRayStart) && ok5; i++)
         {
             if (i >= (unsigned int)(list->m_kRayEnd - list->m_pRayStart))
@@ -713,10 +714,10 @@ void FacingTint::CBillboardLeaf_AdjustStaticLighting(LocalVec* cTreeCenter, Loca
     float scaled[sizeof(LocalVec) / sizeof(float)];
     float dest[sizeof(LocalVec) / sizeof(float)];
     float basis[sizeof(AngleState) / sizeof(float)];
-    ((LocalVec*)((char*)this + 4))->Diff_00b13040((LocalVec*)sample, cTreeCenter);
-    ((LocalVec*)sample)->Normalize_00b12790();
-    cLightPos->Diff_00b13040((LocalVec*)goal, cTreeCenter);
-    ((LocalVec*)goal)->Normalize_00b12790();
+    ((LocalVec*)((char*)this + 4))->CVec3_OperatorSubtract((LocalVec*)sample, cTreeCenter);
+    ((LocalVec*)sample)->CVec3_Normalize();
+    cLightPos->CVec3_OperatorSubtract((LocalVec*)goal, cTreeCenter);
+    ((LocalVec*)goal)->CVec3_Normalize();
     ((AngleState*)basis)->radians = ((This*)sample)->CVec3_AngleBetween(*(NiPoint3*)goal);
     length = (float)(double)(float)FUN_00ec9f30(((AngleState*)basis)->radians);
     scale = (float)((length + 1.0) * DAT_01011588) * (1.0f - fLightScalar) + fLightScalar;

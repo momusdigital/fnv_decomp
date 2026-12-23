@@ -20,14 +20,14 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e01750();
+    void hkxTextureInplace_Destructor();
     CpuObject* DestroyIfFlagged(unsigned int flags);
 };
 // @fnv 0x00e017a0
 // pdb: hkxTextureInplace::`scalar deleting destructor' | hkxTextureInplaceClass.obj | retail, vtable slot, high
 CpuObject* CpuObject::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00e01750();
+    hkxTextureInplace_Destructor();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

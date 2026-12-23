@@ -16,7 +16,7 @@ public:
 
     virtual const NiRTTI* GetRTTI() const;
 
-    void* FUN_00661db0(unsigned int flags);
+    void* BSFaceGenMorphDataHead_ScalarDeletingDestructor(unsigned int flags);
     void ApplyMorph(int aeType, int aiIndex, int apGeom, int apBaseMorph, float afModifier);
     int GetExpressionMorph(int aiIndex);
     int GetModifierMorph(int aiIndex);

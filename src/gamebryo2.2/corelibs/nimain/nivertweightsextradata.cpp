@@ -6,7 +6,7 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nivertweightsextradata.cpp
 
 
-extern "C" char __stdcall FUN_00a7b3d0(NiObject*);
+extern "C" char __stdcall NiExtraData_IsEqual(NiObject*);
 
 // @fnv 0x00a89b00
 // src: XBOX_PDB 0x00a89b00
@@ -14,33 +14,34 @@ extern "C" char __stdcall FUN_00a7b3d0(NiObject*);
 // pdb params: pObject
 char __stdcall NiVertWeightsExtraData_IsEqual(NiObject* pObject)
 {
-    char b = FUN_00a7b3d0(pObject);
+    char b = NiExtraData_IsEqual(pObject);
     return b != 0;
 }
 
-extern "C" void* g_011f5b78;
+extern "C" void* NiVertWeightsExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107480 (old: g_011f5b78)
 
 // @fnv 0x00a89b20
 // src: COMMUNITY 0x00a89b20
 void* __cdecl NiVertWeightsExtraData_GetRTTI()
 {
-    return &g_011f5b78;
+    return &NiVertWeightsExtraData_ms_RTTI;
 }
 
 
 
-extern void* DAT_0109ee9c;
+extern void* NiVertWeightsExtraData_vftable; // src: EXE 0x0109ee9c (old: DAT_0109ee9c)
 
 // @fnv 0x00a89b80
+// src: XBOX_RETAIL_PDB 0x82c30bb8
 // pdb: NiVertWeightsExtraData::CreateObject | NiVertWeightsExtraData.obj | retail, object-file gap fill, high
 // pdb locals: pkObject
-void* __cdecl CreateNiExtraData()
+void* __cdecl NiVertWeightsExtraData_CreateObject()
 {
     NiExtraData* p = (NiExtraData*)BSFadeNode::operator new(0xc);
     if (p)
     {
-        p->FUN_00a7b2e0();
-        *reinterpret_cast<void**>(p) = &DAT_0109ee9c;
+        p->NiExtraData_Constructor();
+        *reinterpret_cast<void**>(p) = &NiVertWeightsExtraData_vftable;
     }
     else
     {
@@ -52,19 +53,20 @@ void* __cdecl CreateNiExtraData()
 // pdb: class NiVertWeightsExtraData, size 0xc, bases: NiExtraData, 0 members
 struct NiVertWeightsExtraData : NiExtraData
 {
-    void* FUN_00a89bb0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-struct FUN_00a7b300_shell
+struct NiExtraData_View12 // src: XBOX_RETAIL_PDB 0x82c0e778 (old: FUN_00a7b300_shell)
 {
-    void DestroyFields_00a7b300();
+    void NiExtraData_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x00a89bb0
+// src: XBOX_RETAIL_PDB 0x82c30c20
 // pdb: NiVertWeightsExtraData::`scalar deleting destructor' | NiVertWeightsExtraData.obj | retail, object-file gap fill, high
-void* NiVertWeightsExtraData::FUN_00a89bb0(unsigned int flags)
+void* NiVertWeightsExtraData::ScalarDeletingDestructor(unsigned int flags)
 {
-    *(void**)this = (void*)&DAT_0109ee9c;
-    ((FUN_00a7b300_shell*)this)->DestroyFields_00a7b300();
+    *(void**)this = (void*)&NiVertWeightsExtraData_vftable;
+    ((NiExtraData_View12*)this)->NiExtraData_Destructor();
     if (flags & 1)
         _delete(this, 12);
     return this;
@@ -96,12 +98,12 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(co
 typedef NiTArray<char*, NiTMallocInterface<char*> > A89C70StringArray;
 
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
-struct A89C70Base
+struct NiExtraData_View2 // src: XBOX_RETAIL_PDB 0x82c0eaf8 (old: A89C70Base)
 {
     void GetViewerStrings(A89C70StringArray* pkStrings);
 };
 
-struct A89C70Object : A89C70Base
+struct NiVertWeightsExtraData_View2 : NiExtraData_View2 // src: XBOX_RETAIL_PDB 0x82c30d40 (old: A89C70Object)
 {
     static A89C70RTTI ms_kRTTI;
 
@@ -113,16 +115,16 @@ struct A89C70Object : A89C70Base
 // src: XBOX_PDB 0x00a89c70
 // pdb: NiVertWeightsExtraData::GetViewerStrings | NiVertWeightsExtraData.obj | retail, upstream name already matches, high
 // pdb params: pStrings
-void A89C70Object::NiVertWeightsExtraData_GetViewerStrings(A89C70StringArray* pStrings)
+void NiVertWeightsExtraData_View2::NiVertWeightsExtraData_GetViewerStrings(A89C70StringArray* pStrings)
 {
-    A89C70Base::GetViewerStrings(pStrings);
+    NiExtraData_View2::GetViewerStrings(pStrings);
     char* pcString = NiViewerStrings_NiGetViewerString_Title(ms_kRTTI.GetName());
     pStrings->Add(pcString);
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
 
-struct FUN_00a89b30_cls
+struct NiVertWeightsExtraData_View // src: XBOX_RETAIL_PDB 0x82c30b58 (old: FUN_00a89b30_cls)
 {
     void* m_vtbl;
     unsigned int unk04;
@@ -136,13 +138,13 @@ struct FUN_00a89b30_cls
 // pdb: NiVertWeightsExtraData::CreateClone | NiVertWeightsExtraData.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-void* FUN_00a89b30_cls::NiVertWeightsExtraData_CreateClone(unsigned int kCloning)
+void* NiVertWeightsExtraData_View::NiVertWeightsExtraData_CreateClone(unsigned int kCloning)
 {
-    FUN_00a89b30_cls* p = (FUN_00a89b30_cls*)Object_DispatchCommandFour(0xc);
+    NiVertWeightsExtraData_View* p = (NiVertWeightsExtraData_View*)Object_DispatchCommandFour(0xc);
     if (p != 0)
     {
-        ((NiExtraData*)p)->FUN_00a7b2e0();
-        p->m_vtbl = (void*)&DAT_0109ee9c;
+        ((NiExtraData*)p)->NiExtraData_Constructor();
+        p->m_vtbl = (void*)&NiVertWeightsExtraData_vftable;
     }
     else
     {
@@ -171,7 +173,7 @@ struct S_00a89be0_Stream
     S_00a89be0_Bin* m_pBin;
 };
 
-void __stdcall FUN_00a7b4a0(S_00a89be0_Stream*);
+void __stdcall NiExtraData_LoadBinary(S_00a89be0_Stream*);
 
 static __forceinline void BinRead(S_00a89be0_Bin* b, void* v, unsigned int bytes, unsigned int n)
 {
@@ -192,7 +194,7 @@ void __stdcall NiVertWeightsExtraData_LoadBinary(S_00a89be0_Stream* kStream)
 {
     if (kStream->m_uiFormatVersion < 0x5000010)
     {
-        FUN_00a7b4a0(kStream);
+        NiExtraData_LoadBinary(kStream);
         unsigned int count;
         LoadU32(kStream, &count, 1);
         for (unsigned int i = 0; i < count; i++)

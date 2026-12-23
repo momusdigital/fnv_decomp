@@ -22,7 +22,7 @@ class BipedAnim
 {
   public:
     void SetBipedPart(TESForm*, TESModel*, BIPED_OBJECT);
-    NiNode* FUN_0043f010(BSFaceGenModel*);
+    NiNode* BipedAnim_GetRequester(BSFaceGenModel*);
 };
 // pdb: class ModelLoader, size 0x30 (here 0x1), 12 members
 class ModelLoader

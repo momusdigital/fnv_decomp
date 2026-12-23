@@ -25,7 +25,7 @@ ValueAndConditionsEffect::ValueAndConditionsEffect(void* apCaster, void* apSpell
 }
 
 extern Setting originalRuntimeFloatSetting1213;
-extern Setting originalRuntimeFloatSetting1214;
+extern Setting fMagicVACNoPartTargetedMult; // src: XBOX_RETAIL_PDB 0x83019ea0 (old: originalRuntimeFloatSetting1214)
 
 // Applies the modifier to the stored actor value (or none) and, scaled by a runtime setting, to ActorValue__Index_VALUE_NONE or actor values 25-31.
 // @fnv 0x0082b970
@@ -43,7 +43,7 @@ void ValueAndConditionsEffect::ApplyActorValueModifier(Actor* apActor, float afM
     else
     {
         ValueModifierEffect::ApplyActorValueModifier(apActor, afModifier, ActorValue::ActorValue__Index_VALUE_NONE);
-        float fScaledMagnitude = afModifier * originalRuntimeFloatSetting1214.Float()[0];
+        float fScaledMagnitude = afModifier * fMagicVACNoPartTargetedMult.Float()[0];
         for (int i = 25; i < 32; ++i)
             ValueModifierEffect::ApplyActorValueModifier(apActor, fScaledMagnitude, (ActorValue::Index)i);
     }
@@ -68,9 +68,10 @@ void ValueAndConditionsEffect::CopyData(ActiveEffect* apDestination)
 void* __cdecl operator new(unsigned int size);
 
 // @fnv 0x0082b8f0
+// src: XBOX_DEBUG_PDB 0x82b4e6d8
 // pdb: ValueAndConditionsEffect::Instantiate | ValueAndConditionsEffect.obj | debug, object-file gap fill, medium
 // pdb params: apCaster, apSpell, apEffect
-ValueAndConditionsEffect* CreateValueModifier(void* a, void* b, void* c)
+ValueAndConditionsEffect* ValueAndConditionsEffect_Instantiate(void* a, void* b, void* c)
 {
     return new ValueAndConditionsEffect(a, b, c);
 }

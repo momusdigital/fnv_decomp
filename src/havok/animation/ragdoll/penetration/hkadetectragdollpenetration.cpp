@@ -93,7 +93,7 @@ struct Desc
     int unk08;
 };
 
-extern "C" char DAT_010ce1a8[];
+extern "C" char hkaDetectRagdollPenetration_vftable[]; // src: EXE 0x010ce1a8 (old: DAT_010ce1a8)
 
 struct RefObj
 {
@@ -102,22 +102,23 @@ struct RefObj
     short m_sReferenceCount;
 };
 
-struct FUN_00d1fa50 : RefObj
+struct hkaDetectRagdollPenetration : RefObj // src: XBOX_RETAIL_PDB 0x82a06080 (old: FUN_00d1fa50)
 {
     Desc m_kCreateDesc;
     int m_uiItemCount;
     hkIntArrayLocalForm m_aiIndexedValues;
     bool m_flag;
-    FUN_00d1fa50(const Desc& d);
+    hkaDetectRagdollPenetration(const Desc& d);
 };
 
 // @fnv 0x00d1fa50
+// src: XBOX_RETAIL_PDB 0x82a06080
 // pdb: hkaDetectRagdollPenetration::hkaDetectRagdollPenetration | hkaDetectRagdollPenetration.obj | retail, object-file run extension, low
 // pdb params: setup
 // pdb locals: assertBuf, ostr
-FUN_00d1fa50::FUN_00d1fa50(const Desc& d)
+hkaDetectRagdollPenetration::hkaDetectRagdollPenetration(const Desc& d)
 {
-    m_vtbl = DAT_010ce1a8;
+    m_vtbl = hkaDetectRagdollPenetration_vftable;
     m_sReferenceCount = 1;
     m_kCreateDesc = d;
     m_aiIndexedValues.init();
@@ -241,7 +242,7 @@ struct PairTester
     virtual hkBool test(AabbSink* sink, const hkVector4& a, const hkVector4& b, hkVector4& p0, hkVector4& p1) throw();
 };
 
-void __cdecl CollectReachableNodes(IndexInfo* info, short idx, hkArray<short>* list, int flags) throw();
+void __cdecl hkaSkeletonUtils_getDescendants(IndexInfo* info, short idx, hkArray<short>* list, int flags) throw();
 
 struct PairFinder : RefObj
 {
@@ -319,7 +320,7 @@ hkBool PairFinder::hkaDetectRagdollPenetration_detectPenetration(BoxSet* ragdoll
         if (m_aiIndexedValues.m_data[c] != 2)
             m_aiIndexedValues.m_data[c] = 1;
         hkArray<short> list;
-        CollectReachableNodes(m_info, c, &list, 0);
+        hkaSkeletonUtils_getDescendants(m_info, c, &list, 0);
         for (int k = 0; k < list.m_iElementCount; k++)
         {
             short p = list.m_data[k];
@@ -332,11 +333,11 @@ hkBool PairFinder::hkaDetectRagdollPenetration_detectPenetration(BoxSet* ragdoll
 
 
 namespace fnv_00d1fe70 {
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00d1fe70_cls
+struct hkaDetectRagdollPenetration_View3 // src: XBOX_RETAIL_PDB 0x82a066c0 (old: FUN_00d1fe70_cls)
 {
     int m_vptr;
     unsigned short m_uSize;
@@ -349,14 +350,15 @@ struct FUN_00d1fe70_cls
     int m_1c;
     int m_20;
 
-    FUN_00d1fe70_cls* FUN_00d1fe70(unsigned char acFlags);
+    hkaDetectRagdollPenetration_View3* ScalarDeletingDestructor(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
 // Frees the m_p18 array, resets its state, restores the vtable, and optionally frees this when acFlags bit 0 is set.
 // @fnv 0x00d1fe70
+// src: XBOX_RETAIL_PDB 0x82a066c0
 // pdb: hkaDetectRagdollPenetration::`scalar deleting destructor' | hkaDetectRagdollPenetration.obj | retail, vtable slot, high
-FUN_00d1fe70_cls* FUN_00d1fe70_cls::FUN_00d1fe70(unsigned char acFlags)
+hkaDetectRagdollPenetration_View3* hkaDetectRagdollPenetration_View3::ScalarDeletingDestructor(unsigned char acFlags)
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -368,7 +370,7 @@ FUN_00d1fe70_cls* FUN_00d1fe70_cls::FUN_00d1fe70(unsigned char acFlags)
     }
     m_p18 = 0;
     m_20 = 0x80000000;
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vftable;
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder2 = hkMemoryRouter_getInstance();

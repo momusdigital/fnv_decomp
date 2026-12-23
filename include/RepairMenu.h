@@ -21,7 +21,7 @@ public:
     virtual int GetClass();
 
     void UpdateRepairList();
-    bool IsWellFormedMenu_007b5730();
+    bool RepairMenu_IsWellFormedMenu();
     void ApplyRepair(void*);
     void RefreshRepairMenu();
     void HandleRepairAction(int aiID, RepairTile* apTarget);

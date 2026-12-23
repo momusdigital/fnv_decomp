@@ -26,25 +26,25 @@ NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject* object)
 }
 #pragma optimize("", on)
 
-extern int DAT_0109f584;
-extern int DAT_0101dce4;
+extern int NiShader_vftable; // src: EXE 0x0109f584 (old: DAT_0109f584)
+extern int NiRefObject_vftable; // src: EXE 0x0101dce4 (old: DAT_0101dce4)
 extern char* DAT_0109b220;
-extern volatile long DAT_011f4400;
+extern volatile long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 
 // Preserve the scalar deleting destructor's register ABI using the shared layout.
 // @fnv 0x00a8f4d0
 NiShader* __fastcall DestroyShader(NiShader* shader, void*, unsigned char flags)
 {
-    *reinterpret_cast<int* volatile*>(shader) = &DAT_0109f584;
+    *reinterpret_cast<int* volatile*>(shader) = &NiShader_vftable;
     char* stringData = static_cast<volatile NiShader*>(shader)->m_kName.m_kHandle;
     if (stringData != DAT_0109b220)
         InterlockedDecrement(reinterpret_cast<volatile long*>(stringData - 8));
-    *reinterpret_cast<int* volatile*>(shader) = &DAT_0101dce4;
-    InterlockedDecrement(&DAT_011f4400);
+    *reinterpret_cast<int* volatile*>(shader) = &NiRefObject_vftable;
+    InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
-        FUN_00aa1460(shader, sizeof(NiShader));
+        NiMemObject_OperatorDelete(shader, sizeof(NiShader));
     return shader;
 }
 

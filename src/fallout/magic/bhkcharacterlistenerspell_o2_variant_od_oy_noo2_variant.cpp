@@ -255,8 +255,8 @@ class Debug807
 extern Debug807* g_pkDebug807;
 
 DebugNode807* __cdecl bhkShape_Getbhk(void* apShape);
-void __cdecl HK2NI_00624b10(Matrix807& kOut, const hkRotation& kIn);
-void __cdecl FUN_00458620(NiPoint3& kOut, const hkVector4& kIn);
+void __cdecl HK2NI_4(Matrix807& kOut, const hkRotation& kIn);
+void __cdecl HK2NI_2(NiPoint3& kOut, const hkVector4& kIn);
 void* __cdecl hkpGetPhantom(void* pvCollidable);
 void* __cdecl hkpGetRigidBody(void* pvCollidable);
 void* __cdecl bhkEntity_Getbhk(void* apEnt);
@@ -717,10 +717,10 @@ void Listener807::bhkCharacterListenerSpell_contactPointAddedCallback(Event807* 
             Color807 kColorA(1.0f, 1.0f, 1.0f);
             pkNodeA->AttachLine(pkLineA, kColorA);
             Matrix807 kRotA;
-            HK2NI_00624b10(kRotA, kCopy.m_pkBodyA->GetTransform()->getRotation());
+            HK2NI_4(kRotA, kCopy.m_pkBodyA->GetTransform()->getRotation());
             pkLineA->SetLocalRotation(kRotA);
             NiPoint3 kPosA;
-            FUN_00458620(kPosA, kCopy.m_pkBodyA->GetTransform()->getTranslation());
+            HK2NI_2(kPosA, kCopy.m_pkBodyA->GetTransform()->getTranslation());
             pkLineA->GetTransformScale(kPosA);
         }
         DebugNode807* pkNodeB = bhkShape_Getbhk(kCopy.m_pkBodyB->GetOwner());
@@ -730,15 +730,15 @@ void Listener807::bhkCharacterListenerSpell_contactPointAddedCallback(Event807* 
             Color807 kColorB(1.0f, 1.0f, 1.0f);
             pkNodeB->AttachLine(pkLineB, kColorB);
             Matrix807 kRotB;
-            HK2NI_00624b10(kRotB, kCopy.m_pkBodyB->GetTransform()->getRotation());
+            HK2NI_4(kRotB, kCopy.m_pkBodyB->GetTransform()->getRotation());
             pkLineB->SetLocalRotation(kRotB);
             NiPoint3 kPosB;
-            FUN_00458620(kPosB, kCopy.m_pkBodyB->GetTransform()->getTranslation());
+            HK2NI_2(kPosB, kCopy.m_pkBodyB->GetTransform()->getTranslation());
             pkLineB->GetTransformScale(kPosB);
         }
     }
     NiPoint3 kPos;
-    FUN_00458620(kPos, point->GetPosition());
+    HK2NI_2(kPos, point->GetPosition());
     if (*g_kDebugSetting807.Bool())
     {
         Line807* pkMarker = CreateOctahedron(5.0f, ColorA807(1.0f, 0.0f, 0.0f, 1.0f), 1);

@@ -11,9 +11,9 @@ public:
 
     CIdvCamera();
     virtual ~CIdvCamera();
-    virtual CIdvCamera& AssignFields_00b3f0c0(const CIdvCamera& other);
+    virtual CIdvCamera& OperatorAssign(const CIdvCamera& other);
 
-    CIdvCamera& UpdateState_00b402d0(const CIdvCamera& src);
+    CIdvCamera& CBillboardLeaf_OperatorAssign(const CIdvCamera& src);
     CIdvCamera& CloneCamera();
     NiPoint3 CBillboardLeaf_GetColor();
     float* CBillboardLeaf_GetColor(float* pOut);
@@ -37,7 +37,7 @@ public:
     int unk48;
 
     CIdvCameraClone();
-    CIdvCamera& UpdateState_00b402d0(const CIdvCamera& src);
+    CIdvCamera& CBillboardLeaf_OperatorAssign(const CIdvCamera& src);
     CIdvCamera& CloneCamera();
 };
 

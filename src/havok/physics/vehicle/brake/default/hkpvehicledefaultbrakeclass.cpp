@@ -26,15 +26,15 @@ struct S_00dfc080_Router
 
 S_00dfc080_Router* hkMemoryRouter_getInstance();
 
-struct S_00dfc080_RefObj
+struct hkBaseObject_View11 // src: EXE 0x0102e388 (old: S_00dfc080_RefObj)
 {
     unsigned short m_usMemSizeAndFlags;
     unsigned short m_sReferenceCount;
-    virtual ~S_00dfc080_RefObj() throw()
+    virtual ~hkBaseObject_View11() throw()
     {}
     static void operator delete(void* p, size_t)
     {
-        S_00dfc080_RefObj* b = static_cast<S_00dfc080_RefObj*>(p);
+        hkBaseObject_View11* b = static_cast<hkBaseObject_View11*>(p);
         hkMemoryRouter_getInstance()->heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
@@ -68,22 +68,22 @@ struct S_00dfc080_ArrayPolicy
     static __forceinline void destroy(hkArrayBase<T>& self) { S_00dfc080_Array_destroy(self); }
 };
 
-struct __declspec(novtable) S_00dfc080 : S_00dfc080_RefObj
+struct __declspec(novtable) hkpVehicleDefaultBrake_View3 : hkBaseObject_View11 // src: XBOX_RETAIL_PDB 0x82b01840 (old: S_00dfc080)
 {
     hkArray<S_00dfc080_Elem, S_00dfc080_ArrayPolicy> m_ppData;
-    virtual ~S_00dfc080() throw()
+    virtual ~hkpVehicleDefaultBrake_View3() throw()
     {}
-    S_00dfc080* DestroyAndFree(unsigned int flags);
+    hkpVehicleDefaultBrake_View3* DestroyAndFree(unsigned int flags);
 };
 
 // Runs the destructor and, when bit 0 of flags is set, frees the object; returns this.
 // @fnv 0x00dfc080
 // pdb: hkpVehicleDefaultBrake::`scalar deleting destructor' | hkpVehicleDefaultBrakeClass.obj | retail, vtable slot, high
-S_00dfc080* S_00dfc080::DestroyAndFree(unsigned int flags)
+hkpVehicleDefaultBrake_View3* hkpVehicleDefaultBrake_View3::DestroyAndFree(unsigned int flags)
 {
-    this->S_00dfc080::~S_00dfc080();
+    this->hkpVehicleDefaultBrake_View3::~hkpVehicleDefaultBrake_View3();
     if (flags & 1)
-        operator delete(this, sizeof(S_00dfc080));
+        operator delete(this, sizeof(hkpVehicleDefaultBrake_View3));
     return this;
 }
 

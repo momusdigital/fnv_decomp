@@ -34,12 +34,12 @@ extern unsigned int _data_011c16bc;
 void* __cdecl operator new(unsigned int);
 
 
-class FUN_0082b370 : public ActiveEffect
+class TurnUndeadEffect_View2 : public ActiveEffect // src: EXE 0x0107c53c (old: FUN_0082b370)
 {
   public:
     bool m_bEffectFlag;
 
-    FUN_0082b370(MagicCaster*, MagicItem*, EffectItem*);
+    TurnUndeadEffect_View2(MagicCaster*, MagicItem*, EffectItem*);
 
     ActiveEffect* TurnUndeadEffect_Copy();
 };
@@ -48,9 +48,9 @@ class FUN_0082b370 : public ActiveEffect
 // src: XBOX_PDB 0x0082b3b0
 // pdb: TurnUndeadEffect::Copy | TurnUndeadEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
-ActiveEffect* FUN_0082b370::TurnUndeadEffect_Copy()
+ActiveEffect* TurnUndeadEffect_View2::TurnUndeadEffect_Copy()
 {
-    FUN_0082b370* presult = new FUN_0082b370(m_pEffectInstance, pSpell, pEffect);
+    TurnUndeadEffect_View2* presult = new TurnUndeadEffect_View2(m_pEffectInstance, pSpell, pEffect);
     presult->m_bEffectFlag = m_bEffectFlag;
     CopyData(presult);
     return presult;
@@ -59,7 +59,7 @@ ActiveEffect* FUN_0082b370::TurnUndeadEffect_Copy()
 class Reference
 {
   public:
-    Actor* FUN_00822b40();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 extern char _data_011a0ef8;
 extern char _data_011a106c;
@@ -78,12 +78,12 @@ class EffectEvaluator
 // pdb locals: pactor, pcreature
 bool EffectEvaluator::TurnUndeadEffect_CheckTarget(Reference* apTarget)
 {
-    Actor* actor = apTarget ? apTarget->FUN_00822b40() : 0;
+    Actor* actor = apTarget ? apTarget->MagicTarget_GetTargetAsActor() : 0;
     if (actor != 0)
     {
         if (!actor->HasHealth(0) && !actor->GetIsDying())
         {
-            if (MagicFormulas_CheckTargetLevelMagnitude(actor->GetLevel_0087f9f0(), GetFloatAtOffset1C()))
+            if (MagicFormulas_CheckTargetLevelMagnitude(actor->Actor_GetLevel(), GetFloatAtOffset1C()))
             {
                 int result = FUN_00ec43fb(apTarget, 0, &_data_011a0ef8, &_data_011a106c, 0);
                 if (result != 0)
@@ -100,8 +100,8 @@ rejected:
 
 struct O
 {
-    int FUN_00822b40();
-    int FUN_00815410();
+    int MagicTarget_GetTargetAsActor();
+    int MagicCaster_GetCasterAsActor();
     void FUN_008d0600();
 };
 
@@ -129,8 +129,8 @@ void C::TurnUndeadEffect_Start()
 {
     int b;
     int a;
-    b = FUN_0059bb30() ? ((O*)FUN_0059bb30())->FUN_00822b40() : 0;
-    a = FUN_0045cd60() ? ((O*)FUN_0045cd60())->FUN_00815410() : 0;
+    b = FUN_0059bb30() ? ((O*)FUN_0059bb30())->MagicTarget_GetTargetAsActor() : 0;
+    a = FUN_0045cd60() ? ((O*)FUN_0045cd60())->MagicCaster_GetCasterAsActor() : 0;
     if (b != 0 && a != 0 && (*(int(__thiscall**)(int))(*(int**)b + 266))(b) != 0)
     {
         ((O*)(*(int(__thiscall**)(int, int, int))(*(int**)b + 266))(b, a, 0))->FUN_008d0600();
@@ -355,24 +355,24 @@ class B82B5E0Process
 };
 
 
-class B82B5E0ActorHandle
+class MagicTarget_View3 // src: XBOX_RETAIL_PDB 0x825d7330 (old: B82B5E0ActorHandle)
 {
   public:
     Actor* Get();
 };
 
-class B82B5E0PackageHandle
+class MagicCaster_View6 // src: XBOX_RETAIL_PDB 0x825cade8 (old: B82B5E0PackageHandle)
 {
   public:
     B82B5E0Package* Get();
 };
 
-class B82B5E0Request
+class TurnUndeadEffect_View // src: XBOX_RETAIL_PDB 0x825de700 (old: B82B5E0Request)
 {
   public:
-    B82B5E0ActorHandle* GetActorHandle();
-    B82B5E0PackageHandle* GetPackageHandle();
-    void ApplyPackageToActor();
+    MagicTarget_View3* GetActorHandle();
+    MagicCaster_View6* GetPackageHandle();
+    void TurnUndeadEffect_Finish();
 
     int unk00;
     int unk04;
@@ -397,9 +397,10 @@ class B82B5E0Request
 
 // If the request is active, resolves the actor and package handles and, when the actor passes FUN_00493bb0, sets the package and starts it on the actor's process.
 // @fnv 0x0082b5e0
+// src: XBOX_RETAIL_PDB 0x825de700
 // pdb: TurnUndeadEffect::Finish | TurnUndeadEffect.obj | retail, vtable slot, high
 // pdb locals: ptargetActor, pcasterActor
-void B82B5E0Request::ApplyPackageToActor()
+void TurnUndeadEffect_View::TurnUndeadEffect_Finish()
 {
     if (!m_bModifierActive)
         return;

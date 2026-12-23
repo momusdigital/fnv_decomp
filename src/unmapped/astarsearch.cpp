@@ -6,7 +6,7 @@ struct AlphaColor
 {
     void TESRegionPoint_SetX(float);
 };
-struct FUN_006a7d30_shell
+struct AStarSearch_View12 // src: XBOX_DEBUG_PDB 0x828fe6b8 (old: FUN_006a7d30_shell)
 {
     void AStarSearch_NavMeshSearchNode_NavMeshSearchLink_SetMaxFitness(float f);
 };
@@ -14,7 +14,7 @@ struct FUN_006a7d30_shell
 // src: COMMUNITY 0x006a7d30
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::SetMaxFitness | NavMeshSearch.obj | debug, object-file gap fill, medium
 // pdb params: afMaxFitness
-void FUN_006a7d30_shell::AStarSearch_NavMeshSearchNode_NavMeshSearchLink_SetMaxFitness(float afValue)
+void AStarSearch_View12::AStarSearch_NavMeshSearchNode_NavMeshSearchLink_SetMaxFitness(float afValue)
 {
     ((AlphaColor*)((char*)this + 0x1ff4))->TESRegionPoint_SetX(afValue);
 }
@@ -26,9 +26,9 @@ float __fastcall AStarSearch_EvaluateValue_006a7f50(const CombatTargetTimestamp*
     return timestamp->fTimeStamp;
 }
 
-extern int DAT_0106b660;
+extern int BSSimpleArray_vftable_37; // src: EXE 0x0106b660 (old: DAT_0106b660)
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
     void BSSimpleArray_NavMeshStaticAvoidNode_1024_dtor();
@@ -37,9 +37,9 @@ struct GlobalObject_00869f00
 // @fnv 0x006a7f90
 // src: XBOX_DEBUG_PDB 0x006a7f90
 // pdb: BSSimpleArray<NavMeshStaticAvoidNode *,1024>::~BSSimpleArray<NavMeshStaticAvoidNode *,1024> | NavMeshSearch.obj | debug, call graph (shared callers), high
-void GlobalObject_00869f00::BSSimpleArray_NavMeshStaticAvoidNode_1024_dtor()
+void BSSimpleArray_View::BSSimpleArray_NavMeshStaticAvoidNode_1024_dtor()
 {
-    *(int*)this = (int)&DAT_0106b660;
+    *(int*)this = (int)&BSSimpleArray_vftable_37;
     this->Clear(true);
 }
 
@@ -47,16 +47,17 @@ struct AX
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
-struct FUN_006a7f60
+struct BSSimpleArray_View286 // src: XBOX_DEBUG_PDB 0x828fedb8 (confidence: medium) (old: FUN_006a7f60)
 {
     int* vtable;
-    FUN_006a7f60();
+    BSSimpleArray_View286();
 };
-// Sets the vtable pointer to DAT_0106b660 and calls FUN_006b3eb0 with 0 and 0 on this object.
+// Sets the vtable pointer to BSSimpleArray_vftable_37 and calls FUN_006b3eb0 with 0 and 0 on this object.
 // @fnv 0x006a7f60
+// src: XBOX_DEBUG_PDB 0x828fedb8 (confidence: medium)
 // pdb: BSSimpleArray<NavMeshStaticAvoidNode *,1024>::BSSimpleArray<NavMeshStaticAvoidNode *,1024> | NavMeshSearch.obj | debug, object-file run extension, low
-FUN_006a7f60::FUN_006a7f60()
+BSSimpleArray_View286::BSSimpleArray_View286()
 {
-    vtable = &DAT_0106b660;
+    vtable = &BSSimpleArray_vftable_37;
     ((AX*)this)->BSSimpleArray_float_1024_InitialSetup(0, 0);
 }

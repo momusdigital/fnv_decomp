@@ -9,6 +9,6 @@ public:
     bool m_bCheckWater;
     unsigned char layoutPadding5[3];
 
-    virtual bool IsLineOfSightClear(unsigned int, unsigned int, unsigned int,
+    virtual bool CanCrossEdge(unsigned int, unsigned int, unsigned int,
                                    unsigned int, unsigned int, unsigned int);
 };

@@ -1,13 +1,13 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/speedtree/indexedgeometry.cpp
 
-struct FUN_00b30060_shell
+struct CIndexedGeometry_View14 // src: XBOX_DEBUG_PDB 0x8307bc70 (old: FUN_00b30060_shell)
 {
-    int GetIndexedValue_00b30060(float* p);
+    int ColorFloatsToLong(float* p);
 };
 // @fnv 0x00b30060
-// src: GUESS 0x00b30060 (confidence: low)
-int FUN_00b30060_shell::GetIndexedValue_00b30060(float* p)
+// src: XBOX_DEBUG_PDB 0x8307bc70
+int CIndexedGeometry_View14::ColorFloatsToLong(float* p)
 {
     return (int)(p[0] * 255.0) + ((int)(p[1] * 255.0) << 8) + ((int)(p[2] * 255.0) << 16) - 0x1000000;
 }
@@ -17,7 +17,7 @@ struct FloatVec
     void PushBack(const float&);
 };
 
-struct FUN_00b30190_shell
+struct CIndexedGeometry_View16 // src: XBOX_RETAIL_PDB 0x82834fb8 (old: FUN_00b30190_shell)
 {
     char m_ucUnknownByte[0xb8];
     void CIndexedGeometry_AddVertexNormal(const float* pNormal);
@@ -28,7 +28,7 @@ struct FUN_00b30190_shell
 // src: XBOX_RETAIL_PDB 0x00b30190
 // pdb: CIndexedGeometry::AddVertexNormal | IndexedGeometry.obj | retail, object-file run extension, high
 // pdb params: pNormal
-void FUN_00b30190_shell::CIndexedGeometry_AddVertexNormal(const float* pNormal)
+void CIndexedGeometry_View16::CIndexedGeometry_AddVertexNormal(const float* pNormal)
 {
     char stack[0x130];
     ((FloatVec*)((char*)this + 0xb8))->PushBack(pNormal[0]);
@@ -89,7 +89,7 @@ struct SubB
     SubB();
 };
 
-struct FUN_00b10dc0
+struct CIdvBranch_View // src: XBOX_DEBUG_PDB 0x830885e8 (old: FUN_00b10dc0)
 {
     int unk00;
     float unk04;
@@ -102,19 +102,20 @@ struct FUN_00b10dc0
     float unk34;
     SubB unk38;
 
-    FUN_00b10dc0(int pParent);
+    CIdvBranch_View(int pParent);
 };
 
 // @fnv 0x00b10dc0
+// src: XBOX_DEBUG_PDB 0x830885e8
 // pdb: CIdvBranch::CIdvBranch | Branch.obj | debug, call graph, high
 // pdb params: pParent
-FUN_00b10dc0::FUN_00b10dc0(int pParent)
+CIdvBranch_View::CIdvBranch_View(int pParent)
     : unk00(pParent), unk04(0.0f), unk08(), unk20(0), unk24(-1), unk28(0), unk2c(-1), unk30(0.0f), unk34(0.0f), unk38()
 {
     unsigned int scratch[0x3c];
 }
 
-struct FUN_00b300c0_cls
+struct CIndexedGeometry_View15 // src: XBOX_RETAIL_PDB 0x82834f00 (old: FUN_00b300c0_cls)
 {
     char m_pad00[8];
     unsigned char m_flag08;
@@ -125,7 +126,7 @@ struct FUN_00b300c0_cls
     char m_pad89[0x17];
     FloatVec m_veca0;
 
-    void UpdateFields_00b300c0(const float* p);
+    void CIndexedGeometry_AddVertexCoord(const float* p);
 };
 
 struct FrameBuf
@@ -134,11 +135,11 @@ struct FrameBuf
 };
 
 // @fnv 0x00b300c0
-// src: GUESS 0x00b300c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82834f00
 // pdb: CIndexedGeometry::AddVertexCoord | IndexedGeometry.obj | retail, object-file run extension, low
 // pdb params: pCoord
 // pdb locals: afNewCoord
-void FUN_00b300c0_cls::UpdateFields_00b300c0(const float* p)
+void CIndexedGeometry_View15::CIndexedGeometry_AddVertexCoord(const float* p)
 {
     float v[3];
     v[0] = p[0];
@@ -157,7 +158,7 @@ void FUN_00b300c0_cls::UpdateFields_00b300c0(const float* p)
     }
 }
 
-struct FUN_00b304f0_cls
+struct CIndexedGeometry_View17 // src: XBOX_RETAIL_PDB 0x82835140 (old: FUN_00b304f0_cls)
 {
     int unk00;
     float m_04;
@@ -252,7 +253,7 @@ bool __cdecl CSpeedTreeRT_GetTextureFlip(void);
 // src: COMMUNITY 0x00b304f0
 // pdb: CIndexedGeometry::AddVertexTexCoord1 | IndexedGeometry.obj | retail, upstream name already matches, high
 // pdb params: pTexCoord
-void FUN_00b304f0_cls::CIndexedGeometry_AddVertexTexCoord1(const float& pTexCoord)
+void CIndexedGeometry_View17::CIndexedGeometry_AddVertexTexCoord1(const float& pTexCoord)
 {
     float f;
     unsigned int buf[75];
@@ -314,12 +315,12 @@ class FUN_00b32c60_cls
     int m_last;
     int m_kRayEnd;
     void DestroyRange(int first, int last);
-    void UpdateFields_00b32c60();
+    void std_vector__Tidy_18();
 };
 
 // @fnv 0x00b32c60
-// src: GUESS 0x00b32c60 (confidence: low)
-void FUN_00b32c60_cls::UpdateFields_00b32c60()
+// src: GUESS 0x00b32c60 (confidence: high)
+void FUN_00b32c60_cls::std_vector__Tidy_18()
 {
     unsigned int unkPad[12];
     if (m_pHeadNode != 0)
@@ -340,15 +341,15 @@ struct K
     int fC;
     int f10;
     int f14;
-    int __thiscall ForwardCall_00b33110(int, int);
-    void __thiscall ReleaseStorage_00b331c0();
+    int __thiscall std_vector__Destroy_13(int, int);
+    void __thiscall std_vector__Tidy_19();
 };
 
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 
 // @fnv 0x00b331c0
-// src: GUESS 0x00b331c0 (confidence: medium)
-void __thiscall K::ReleaseStorage_00b331c0()
+// src: GUESS 0x00b331c0 (confidence: high)
+void __thiscall K::std_vector__Tidy_19()
 {
     int u[12];
     int t2;
@@ -356,10 +357,10 @@ void __thiscall K::ReleaseStorage_00b331c0()
 
     if (fC != 0)
     {
-        ForwardCall_00b33110(fC, f10);
+        std_vector__Destroy_13(fC, f10);
         t1 = (f14 - fC) / 24;
         t2 = fC;
-        FormHeapFreeAndLog_00401030((void*)t2);
+        OperatorDelete((void*)t2);
     }
     fC = 0;
     f10 = 0;
@@ -367,7 +368,7 @@ void __thiscall K::ReleaseStorage_00b331c0()
 }
 
 unsigned int __cdecl FUN_00ec7c56(void);
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 
 struct InnerVec
 {
@@ -393,7 +394,7 @@ struct FUN_00b32350_shell
 {
     void std_vector_clear();
 };
-struct FUN_00b32120_shell
+struct std_vector_View125 // src: XBOX_DEBUG_PDB 0x8307df98 (old: FUN_00b32120_shell)
 {
     void m_vStrips_clear();
 };
@@ -468,13 +469,14 @@ struct TargetClass
     int unk50;
     int unk54;
     OuterVec m_outer;
-    void ClearOuter();
+    void CIndexedGeometry_DeleteIndexData();
 };
 
 // @fnv 0x00b30da0
+// src: XBOX_RETAIL_PDB 0x828359f8
 // pdb: CIndexedGeometry::DeleteIndexData | IndexedGeometry.obj | debug, object-file gap fill, medium
 // pdb locals: i, j
-void TargetClass::ClearOuter()
+void TargetClass::CIndexedGeometry_DeleteIndexData()
 {
     unsigned int i;
     unsigned int jL;
@@ -501,7 +503,7 @@ void TargetClass::ClearOuter()
             if (jL >= (unsigned int)(cQ->_last - cQ->_first))
                 FUN_00ec7c56();
             _v = cQ->_first[jL];
-            FormHeapFreeAndLog_00401030(_v);
+            OperatorDelete(_v);
             D5 = &m_outer;
             if (i >= (unsigned int)(D5->_last - D5->_first))
                 FUN_00ec7c56();
@@ -515,14 +517,14 @@ void TargetClass::ClearOuter()
             FUN_00ec7c56();
         ((FUN_00b32350_shell*)(r->_first + i))->std_vector_clear();
     }
-    ((FUN_00b32120_shell*)&m_outer)->m_vStrips_clear();
+    ((std_vector_View125*)&m_outer)->m_vStrips_clear();
 }
 
-struct FUN_00b32210_Class
+struct std_vector_View126 // src: XBOX_DEBUG_PDB 0x8307e030 (old: FUN_00b32210_Class)
 {
-    void __thiscall UpdateState_00b32210(void* p);
+    void __thiscall std_vector_push_back_15(void* p);
 };
-struct FUN_00b30020_Class
+struct CIndexedGeometry_View2 // src: XBOX_RETAIL_PDB 0x82834e28 (old: FUN_00b30020_Class)
 {
     int unk00;
     int unk04;
@@ -552,14 +554,14 @@ struct FUN_00b30020_Class
     int unk64;
     int unk68;
     int unk6C;
-    FUN_00b32210_Class sub;
-    int __thiscall GetIndexedValue_00b30060(float* p);
-    void __thiscall UpdateFields_00b30020(float* a);
+    std_vector_View126 sub;
+    int __thiscall ColorFloatsToLong(float* p);
+    void __thiscall CIndexedGeometry_AddVertexColor(float* a);
 };
 // Calls FUN_00b30060 with a, then passes the address of the result to sub.FUN_00b32210.
 // @fnv 0x00b30020
-// src: GUESS 0x00b30020 (confidence: low)
-void __thiscall FUN_00b30020_Class::UpdateFields_00b30020(float* a)
+// src: XBOX_RETAIL_PDB 0x82834e28
+void __thiscall CIndexedGeometry_View2::CIndexedGeometry_AddVertexColor(float* a)
 {
     int iResult;
     int CNVal;
@@ -594,8 +596,8 @@ void __thiscall FUN_00b30020_Class::UpdateFields_00b30020(float* a)
     int _draw;
     int _eb;
     int _equip;
-    iResult = GetIndexedValue_00b30060(a);
-    sub.UpdateState_00b32210((void*)&iResult);
+    iResult = ColorFloatsToLong(a);
+    sub.std_vector_push_back_15((void*)&iResult);
 }
 
 struct FUN_00b30560_data
@@ -616,7 +618,7 @@ struct FUN_00b30560_data
 
 struct FUN_00b0dae0_cls
 {
-    void UpdateFields_00b0dae0(unsigned char& value);
+    void std_vector_push_back_7(unsigned char& value);
 };
 
 class FUN_00b30560_cls
@@ -801,5 +803,5 @@ void FUN_00b30560_cls::AppendInvertedValueAndDispatchIndex(float value, unsigned
     index = (unsigned char)((unsigned int)index % aa + cc);
 
     m_160.PushBack(value);
-    m_178.UpdateFields_00b0dae0(index);
+    m_178.std_vector_push_back_7(index);
 }

@@ -21,31 +21,31 @@
 // src/fallout_shared/distant terrain system/bgsdistanttreeblock_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/distant terrain system/bgsdistanttreeblock.cpp
-extern NP DAT_012007c4;
+extern NP BSDistantTreeShader_spTextureAtlas; // src: XBOX_RETAIL_PDB 0x8309908c (old: DAT_012007c4)
 void BSDistantTreeShader_SetTextureAtlas(void* apTextureAtlas);
 void* __cdecl _Deallocate(void*);
 struct Helper8
 {
     void BSSimpleArray_BGSDistantTreeBlock_InstanceData_1024_BSSimpleArray_BGSDistantTreeBlock_InstanceData_1024();
 };
-struct FUN_006f8650
+struct BGSDistantTreeBlock_TreeGroup_View // src: XBOX_DEBUG_PDB 0x8299a358 (old: FUN_006f8650)
 {
     int unk0;
     GO unk4;
     Helper8 unk8;
-    FUN_006f8650();
+    BGSDistantTreeBlock_TreeGroup_View();
 };
-struct FUN_006b3140_shell
+struct D3DXShader_CFragmentRegisterAllocator // src: XBOX_RETAIL_PDB 0x82c781e8 (old: FUN_006b3140_shell)
 {
     void AddElement(void*);
     void* FUN_006b3140();
 };
-extern FUN_006b3140_shell g_011d85d0;
+extern D3DXShader_CFragmentRegisterAllocator BGSDistantTreeBlock_TreeTypes; // src: XBOX_RETAIL_PDB 0x83022e80 (old: g_011d85d0)
 void BuildNavMeshGeometry(void*);
 void BGSDistantTreeBlock_TreeTypes_Append(void* a1);
-struct FUN_006f8800_shell
+struct BGSDistantTreeBlock_TreeGroup // src: XBOX_DEBUG_PDB 0x8299a590 (old: FUN_006f8800_shell)
 {
-    void FUN_006f8830();
+    void BGSDistantTreeBlock_TreeGroup_Destructor();
     void* BGSDistantTreeBlock_TreeGroup_Destroy(unsigned int flags);
 };
 struct Flt
@@ -56,7 +56,7 @@ struct QIdlePtr
 {
     QIdlePtr& operator=(void*);
 };
-struct FUN_006f88e0_shell
+struct BGSDistantTreeBlock_View7 // src: XBOX_RETAIL_PDB 0x824dbe78 (confidence: medium) (old: FUN_006f88e0_shell)
 {
     void BGSDistantTreeBlock_FinishLoad();
 };
@@ -83,7 +83,7 @@ struct NavMeshSearchLOSArray
 };
 struct ShaderProp
 {
-    void __thiscall ProcessEntries_006fa090(void* a, void* b);
+    void __thiscall BSSimpleArray__DestructItems_3(void* a, void* b);
 };
 struct FUN_006f9c70_shell
 {
@@ -172,7 +172,7 @@ struct Fake076
 };
 int __cdecl BGSDistantTreeBlockLoadTask_ctor(char* a1, Fake076* a2, int a3, short a4, short a5);
 class BSSoundHandle;
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 struct InstanceDataB
 {
     unsigned char b1c;
@@ -185,13 +185,13 @@ struct FUN_006b3120_helper
 {
     unsigned char* __thiscall GetElementAt(int);
 };
-extern NP g_011d85bc;
-extern NP g_011d85c4;
+extern NP BGSDistantTreeBlock_spSharedStencil; // src: XBOX_RETAIL_PDB 0x830712d8 (old: g_011d85bc)
+extern NP BGSDistantTreeBlock_spSharedAlpha; // src: XBOX_RETAIL_PDB 0x830712ec (old: g_011d85c4)
 extern NP g_011d85e0;
 extern unsigned char DAT_011d85a0;
 void BGSDistantTreeBlock_DeallocateStaticData();
 extern const char str_0106dd30[];
-struct FUN_00bb7290_shell
+struct BSDistantTreeShaderProperty_View4 // src: XBOX_RETAIL_PDB 0x828dc410 (old: FUN_00bb7290_shell)
 {
     void BSDistantTreeShaderProperty_SetInstance(unsigned int, float, float, float, float, float);
 };
@@ -216,10 +216,10 @@ struct FUN_006f90a0_owner
 };
 struct FUN_006f90a0_params
 {
-    FUN_00bb7290_shell* renderer;
+    BSDistantTreeShaderProperty_View4* renderer;
     FUN_006f90a0_owner* owner;
 };
-struct FUN_006f90a0_shell
+struct BGSDistantTreeBlock_View8 // src: XBOX_DEBUG_PDB 0x8299b240 (old: FUN_006f90a0_shell)
 {
     void UpdateInstances(FUN_006f90a0_params params);
 };
@@ -398,11 +398,11 @@ struct TreeHost
     void ReadBytes(void* buf, unsigned int n);
 };
 void BGSDistantTreeBlock_ReadTypes(TreeHost* apInputFile);
-struct C6F9060Member
+struct NiPointer_View31 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: C6F9060Member)
 {
     int unk00;
 
-    C6F9060Member(int value);
+    NiPointer_View31(int value);
 };
 struct FUN_006f9060
 {
@@ -413,7 +413,7 @@ struct FUN_006f9060
     int unk10;
     int unk14;
     int unk18;
-    C6F9060Member m_kMember;
+    NiPointer_View31 m_kMember;
 
     FUN_006f9060();
 };
@@ -437,7 +437,7 @@ class B6F9570File
   public:
     virtual ~B6F9570File();
 };
-class B6F9570FileFinder
+class FileFinder_View2 // src: XBOX_RETAIL_PDB 0x82813a28 (old: B6F9570FileFinder)
 {
   public:
     static B6F9570File* GetFile(const char* apName, int aeMode, unsigned int aiSize, unsigned int aiArchiveType);
@@ -490,13 +490,13 @@ struct Lod77Mgr
 {
     void Load(char* apfilename, Lod77Container* aspSourceTexture, int abNoFileOK, int b);
 };
-extern Lod77Container DAT_011d85bc;
-extern Lod77Container DAT_011d85c4;
+extern Lod77Container BGSDistantTreeBlock_spSharedStencil_View; // src: XBOX_RETAIL_PDB 0x830712d8 (old: DAT_011d85bc)
+extern Lod77Container BGSDistantTreeBlock_spSharedAlpha_View; // src: XBOX_RETAIL_PDB 0x830712ec (old: DAT_011d85c4)
 extern Lod77Container DAT_011d85e0;
-extern Lod77Mgr* DAT_011dea10;
+extern Lod77Mgr* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 int __cdecl FUN_00ec8a19(const char* a, const char* b, int c);
 void* __cdecl FileFinder_GetFile_(char* path, int mode, unsigned int size);
-void __cdecl Warning_005b5e40(const char* msg);
+void __cdecl crt_Warning(const char* msg);
 void __cdecl BGSDistantTreeBlock_AllocateStaticData(Fake076* apWorld);
 struct TreeGeometry
 {
@@ -581,7 +581,7 @@ struct BoundTreeBlock
     TreePositions instances;
 };
 float __cdecl BSMIN(float, float);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 struct TreeBoundsOwner
 {
     NiBound ComputeTreeBounds(BoundTreeBlock* block);
@@ -786,7 +786,7 @@ struct OwnerX
 };
 void __cdecl SetupNode(NodeX*, int, int);
 
-struct S_00bb6050
+struct BSDistantTreeShader_View6 // src: XBOX_DEBUG_PDB 0x831f9e60 (old: S_00bb6050)
 {
     int unk00;
     int unk04;
@@ -829,7 +829,7 @@ struct S_00bb6050
 // src: XBOX_PDB 0x00bb6050
 // pdb: BSDistantTreeShader::GetShaderDecl | BSDistantTreeShader.obj | debug, upstream name already matches, high
 // pdb params: apGeometry, apProperty
-int __thiscall S_00bb6050::BSDistantTreeShader_GetShaderDecl(int apGeometry, int apProperty)
+int __thiscall BSDistantTreeShader_View6::BSDistantTreeShader_GetShaderDecl(int apGeometry, int apProperty)
 {
     return this->unk80;
 }

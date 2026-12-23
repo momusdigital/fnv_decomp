@@ -60,8 +60,8 @@ void __cdecl _hkMatrix6SetTranspose(E29250Matrix6& out, const E29250Matrix6& in)
 }
 
 // @fnv 0x00e29510
-// src: GUESS 0x00e29510 (confidence: low)
-void hkVector4_ComputeValues_00e29510(__m128* out, const __m128* aMatrix, const __m128* aVectors)
+// src: GUESS 0x00e29510 (confidence: medium)
+void MultiplyMatrix6ByVector6(__m128* out, const __m128* aMatrix, const __m128* aVectors)
 {
     __m128 v0 = aVectors[0];
     __m128 a = _mm_mul_ps(_mm_shuffle_ps(v0, v0, 0x55), aMatrix[1]);
@@ -117,8 +117,8 @@ extern "C" void __cdecl hkMatrix3_MultiplyMatrixColumns(void* out, const void* a
                                          b);
 
 // @fnv 0x00e29470
-// src: GUESS 0x00e29470 (confidence: low)
-void __cdecl hkMatrix3_ProcessEntries_00e29470(void* apDest, WrappedPointer src, WrappedPointer rhs)
+// src: GUESS 0x00e29470 (confidence: medium)
+void __cdecl MultiplyMatrix6(void* apDest, WrappedPointer src, WrappedPointer rhs)
 
 {
 

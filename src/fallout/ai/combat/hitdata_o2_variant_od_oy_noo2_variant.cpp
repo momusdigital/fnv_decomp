@@ -19,7 +19,7 @@ struct FUN_009b7040_shell
 {
     float GetField168();
 };
-struct FUN_009b73b0_shell
+struct TESObjectWEAP_View41 // src: XBOX_DEBUG_PDB 0x82d87a58 (old: FUN_009b73b0_shell)
 {
     char GetByteAtOffset() const;
 };
@@ -54,14 +54,14 @@ struct BooleanFloatQuery
     unsigned int uiFlags;
     float m_fHitValueAtOffset5C;
     int BackgroundTask;
-    void ClearData_009b4dc0();
+    void HitData_ClearData();
 };
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool a);
 };
 extern int DAT_0108f9e8;
-struct FUN_009b7970_shell
+struct BSSimpleArray_View173 // src: XBOX_RETAIL_PDB 0x82726ba0 (old: FUN_009b7970_shell)
 {
     void InitializeAndClear();
 };
@@ -273,7 +273,7 @@ class PartSet9B6
     int unk20;
 };
 
-class Ref9B6
+class Actor_View62 // src: XBOX_DEBUG_PDB 0x824c3c88 (old: Ref9B6)
 {
   public:
     virtual void v000();
@@ -694,7 +694,7 @@ class Contact9B6
 class Event9B6
 {
   public:
-    Contact9B6* FindContact(Ref9B6* pkRef);
+    Contact9B6* FindContact(Actor_View62* pkRef);
     NiPoint3 GetDirection();
 };
 
@@ -709,9 +709,9 @@ extern FloatSetting9B6 g_kCrippledScale9B6;
 bool __cdecl ActionPoints_IsMeleeAttackAction(void* pvForm);
 Query9B6* __cdecl HitCaster_GetInstance(int eSize, int abCreate);
 NiAVObject* __cdecl GetAVObjectForCollidable(Collidable9B6* aphkCol);
-Ref9B6* __cdecl TESObjectREFR_FindReferenceFor3D(NiAVObject* pkObject);
+Actor_View62* __cdecl TESObjectREFR_FindReferenceFor3D(NiAVObject* pkObject);
 Entity9B6* __cdecl hkpGetRigidBody(Collidable9B6* pkCollidable);
-void __cdecl FUN_00458620(NiPoint3& kOut, const hkVector4& kIn);
+void __cdecl HK2NI_2(NiPoint3& kOut, const hkVector4& kIn);
 void __cdecl NI2HK(hkVector4& arhkTran, const NiPoint3& arNiTran);
 Collision9B6* __cdecl bhkUtilFunctions_GetClosestBody(NiAVObject* apRoot, SpherePick9B6* arSphere, int abIgnoreHead);
 float __cdecl CombatFormulas_CalcTargetedLimbDamage(ActorValueOwner* apTarget, BodyPart9B6* apBodyPart, float afHealthDamage);
@@ -723,7 +723,7 @@ class Target9B6
     void SetChance(float afChance);
     void HitData_SetTargetedLimb(Event9B6* apProjectile);
     Attacker9B6* m_pkAttacker;
-    Ref9B6* m_pkTarget;
+    Actor_View62* m_pkTarget;
     int unk08;
     int unk0c;
     int m_iPart;
@@ -822,17 +822,17 @@ void Target9B6::HitData_SetTargetedLimb(Event9B6* apProjectile)
                 {
                     Hit9B6 kHit(*reinterpret_cast<Hit9B6*>(pkResults->GetHits()->GetEntryAt(i)));
                     NiAVObject* pkObject = GetAVObjectForCollidable(kHit.m_pkCollidable);
-                    Ref9B6* pkRef = TESObjectREFR_FindReferenceFor3D(pkObject);
+                    Actor_View62* pkRef = TESObjectREFR_FindReferenceFor3D(pkObject);
                     if (pkRef && pkRef == m_pkTarget)
                     {
-                        FUN_00458620(kHitPos, kHit.GetPosition());
+                        HK2NI_2(kHitPos, kHit.GetPosition());
                         Entity9B6* pkEntity = hkpGetRigidBody(kHit.m_pkCollidable);
                         if (pkEntity)
                         {
                             if (!bFound)
                             {
                                 bFound = true;
-                                FUN_00458620(m_kPathOffset, kHit.GetPosition());
+                                HK2NI_2(m_kPathOffset, kHit.GetPosition());
                                 m_kLightVector = kLookDir;
                             }
                             int iIndex = pkObject->IsSceneNode() ? m_pkTarget->GetPartIndex(pkObject->IsSceneNode())
@@ -852,7 +852,7 @@ void Target9B6::HitData_SetTargetedLimb(Event9B6* apProjectile)
         {
             NiPoint3 kTargetPos = *m_pkTarget->Get3D()->GetBoundingVolume().FUN_006815c0();
             NiPoint3 kAttackerPos = *m_pkAttacker->Get3D()->GetBoundingVolume().FUN_006815c0();
-            m_kPathOffset = kTargetPos + (m_pkAttacker->GetEyePosition(1) - kTargetPos).ProcessAndReturnValue_0053d280(6.0f);
+            m_kPathOffset = kTargetPos + (m_pkAttacker->GetEyePosition(1) - kTargetPos).NiPoint3_OperatorDivide(6.0f);
             m_kLightVector = kTargetPos - kAttackerPos;
             SpherePick9B6 kPick;
             hkVector4 kTargetCenter;

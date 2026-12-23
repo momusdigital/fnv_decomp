@@ -27,11 +27,11 @@ public:
 };
 
 #include <xmmintrin.h>
-extern unsigned int DAT_010ec004;
+extern unsigned int hkpMountedBallGun_vftable; // src: EXE 0x010ec004 (old: DAT_010ec004)
 extern float DAT_01011d78;
 extern float DAT_01016410;
 
-struct FUN_00e46f90_Obj
+struct hkpBallGun_View2 // src: XBOX_RETAIL_PDB 0x82b5d998 (old: FUN_00e46f90_Obj)
 {
     void hkpBallGun_ctor(int a);
 };
@@ -82,7 +82,7 @@ struct MBG
     HKVec m_vContactPosition;
 };
 
-struct FUN_00e45150_class
+struct hkpMountedBallGun_View2 // src: XBOX_RETAIL_PDB 0x82b5b1d8 (old: FUN_00e45150_class)
 {
     MBG* hkpMountedBallGun_ctor(int numBullets);
 };
@@ -92,11 +92,11 @@ struct FUN_00e45150_class
 // src: XBOX_RETAIL_PDB 0x00e45150
 // pdb: hkpMountedBallGun::hkpMountedBallGun | hkpMountedBallGun.obj | retail, string-set bridge, high
 // pdb params: flag
-MBG* FUN_00e45150_class::hkpMountedBallGun_ctor(int numBullets)
+MBG* hkpMountedBallGun_View2::hkpMountedBallGun_ctor(int numBullets)
 {
     MBG* self = (MBG*)this;
-    ((FUN_00e46f90_Obj*)this)->hkpBallGun_ctor(numBullets);
-    self->vfptr = (void*)&DAT_010ec004;
+    ((hkpBallGun_View2*)this)->hkpBallGun_ctor(numBullets);
+    self->vfptr = (void*)&hkpMountedBallGun_vftable;
     self->m_type = 4;
     self->m_name = "MountedBallGun";
     __m128 v = _mm_setr_ps(DAT_01011d78, DAT_01016410, DAT_01011d78, DAT_01011d78);

@@ -27,13 +27,13 @@ public:
     unsigned char unk10[0x20 - sizeof(MoviePlayer)];
     unsigned char field_20;
 
-    void* __thiscall FUN_00867150(unsigned int flags);
-    void __thiscall UpdateFields_00867180();
+    void* __thiscall BGSMoviePlayer_ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall BGSMoviePlayer_Destructor();
     void __thiscall PauseMusic();
     void __thiscall UnPauseMusic();
-    bool FUN_00ec1840(bool);
+    bool MoviePlayer_CheckContinuePlaying(bool);
     bool MoviePlayer_GetPlayingSequence();
-    void FUN_00ec29b0();
+    void MoviePlayer_StopSequence();
 
     bool CheckPlaybackContinue(bool allowInterruption);
     bool IsPlaying();

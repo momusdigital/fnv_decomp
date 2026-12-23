@@ -18,18 +18,19 @@ struct FnvCpu_FUN_00e4af10_CpuAllocatorHolder
     FnvCpu_FUN_00e4af10_CpuAllocator* allocator;
 };
 FnvCpu_FUN_00e4af10_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00e4af10_CpuObject
+struct hkxMaterialShaderSet_View // src: XBOX_RETAIL_PDB 0x82b629e0 (old: FnvCpu_FUN_00e4af10_CpuObject)
 {
     unsigned int unk00;
     unsigned short size;
-    void ProcessEntries_00e4ae90();
-    FnvCpu_FUN_00e4af10_CpuObject* FUN_00e4af10(unsigned int flags);
+    void hkxMaterialShaderSet_Destructor();
+    hkxMaterialShaderSet_View* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00e4af10
+// src: XBOX_RETAIL_PDB 0x82b62a80
 // pdb: hkxMaterialShaderSet::`scalar deleting destructor' | hkxMaterialShaderSet.obj | retail, vtable slot, high
-FnvCpu_FUN_00e4af10_CpuObject* FnvCpu_FUN_00e4af10_CpuObject::FUN_00e4af10(unsigned int flags)
+hkxMaterialShaderSet_View* hkxMaterialShaderSet_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    ProcessEntries_00e4ae90();
+    hkxMaterialShaderSet_Destructor();
     if (flags & 1)
     {
         FnvCpu_FUN_00e4af10_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

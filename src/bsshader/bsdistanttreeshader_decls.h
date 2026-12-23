@@ -7,7 +7,7 @@
 #include "bsdistanttreeshader_types_NiConsoleShaderDeclaration.h"
 
 class NiRenderer;
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 extern "C" unsigned int __security_cookie;
 extern "C" void* fnv_zlib_memset(void*, int, unsigned long);
 extern "C" int __cdecl sprintf_s(char*, unsigned int, const char*);

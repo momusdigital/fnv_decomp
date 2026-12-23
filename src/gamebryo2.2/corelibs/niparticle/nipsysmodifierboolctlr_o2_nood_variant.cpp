@@ -10,5 +10,5 @@ void NiPSysModifierCtlr_NiPSysModifierCtlr();
 // src: COMMUNITY 0x00c31290
 void* __cdecl NiPSysModifierCtlr_GetRTTI()
 {
-    return &DAT_012027c8;
+    return &NiPSysModifierCtlr_ms_RTTI;
 }

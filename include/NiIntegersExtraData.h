@@ -18,12 +18,12 @@ class NiIntegersExtraData : public NiExtraData
     virtual void GetViewerStrings(NiViewerStringsArray* pStrings);
 
     void AssignPointerArray(int a, int b);
-    void SetVtableAndProcessState_00a99950();
-    NiIntegersExtraData* NiIntegersExtraData_00a99980(int a, int b);
-    NiIntegersExtraData* FUN_00a99a50(int flag);
+    void NiIntegersExtraData_Destructor();
+    NiIntegersExtraData* NiIntegersExtraData_Constructor(int a, int b);
+    NiIntegersExtraData* ScalarDeletingDestructor(int flag);
     bool IsEqual_00a998e0(NiIntegersExtraData* pObject);
-    void CopyMembers_00a99870(NiIntegersExtraData* pDest, void* pCloning);
-    NiExtraData* CreateClone_00a999b0(void* kCloning);
+    void NiIntegersExtraData_CopyMembers(NiIntegersExtraData* pDest, void* pCloning);
+    NiExtraData* CreateClone(void* kCloning);
     void BaseGetViewerStrings(NiViewerStringsArray* pkStrings);
 
     union

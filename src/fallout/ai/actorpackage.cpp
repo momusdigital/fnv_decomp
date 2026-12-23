@@ -40,7 +40,7 @@
 class Calendar
 {
   public:
-    float GetGameTime();
+    float Calendar_GetHour();
 };
 
 extern PlayerCharacter* g_thePlayer;
@@ -109,7 +109,7 @@ void ActorPackageContext::ActorPackage_InitFromPackage(TESPackage* apPackage, TE
     if (apPackage)
     {
         apPackage->AddRef();
-        m_fPackageValue = g_calendar.GetGameTime();
+        m_fPackageValue = g_calendar.Calendar_GetHour();
         pPackage = apPackage;
         pData = ActorPackageData::CreateActorPackageData((PTYPE)apPackage->GetPackType());
         m_iPackageValue = 0;
@@ -449,7 +449,7 @@ void ActorPackageContext::TESSaveLoadGame_SaveGameDataOLDEndian(unsigned int aui
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&m_fPackageValue, 4);
 }
 
-extern "C" void __cdecl Warning_005b5e40(const char* apFormat, ...);
+extern "C" void __cdecl crt_Warning(const char* apFormat, ...);
 
 // @fnv 0x008c6320
 // pdb: TESSaveLoadGame::LoadGameDataOLDEndian | TESSaveLoadGame.obj | retail, call graph (shared callers), low
@@ -461,7 +461,7 @@ void ActorPackageContext::LoadGame(unsigned int aiFlags, unsigned int aiUnused)
     unsigned int auiFormId;
     // The legacy caller consumes AL from LoadNumericID despite the shared void return.
     typedef bool (TESSaveLoadGame::*LoadNumericIDResult)(unsigned int*, int);
-    bool bRead = (g_TESSaveLoadGame->*reinterpret_cast<LoadNumericIDResult>(static_cast<void (TESSaveLoadGame::*)(unsigned int*, int)>(&TESSaveLoadGame::FUN_00857aa0)))(&auiFormId, 4);
+    bool bRead = (g_TESSaveLoadGame->*reinterpret_cast<LoadNumericIDResult>(static_cast<void (TESSaveLoadGame::*)(unsigned int*, int)>(&TESSaveLoadGame::TESSaveLoadGame_LoadNumericID)))(&auiFormId, 4);
     Clear();
     bool bFailed = false;
     if (auiFormId)
@@ -509,11 +509,11 @@ void ActorPackageContext::LoadGame(unsigned int aiFlags, unsigned int aiUnused)
     {
         if (auiFormId)
         {
-            Warning_005b5e40("AI: Couldn't find package %08X while loading and will try to choose a new one.", auiFormId);
+            crt_Warning("AI: Couldn't find package %08X while loading and will try to choose a new one.", auiFormId);
         }
         else
         {
-            Warning_005b5e40("AI: Couldn't find a plugin package while loading and will try to choose a new one.");
+            crt_Warning("AI: Couldn't find a plugin package while loading and will try to choose a new one.");
         }
         SetPackageInfoState(-1);
     }

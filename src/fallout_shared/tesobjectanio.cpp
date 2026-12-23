@@ -81,17 +81,18 @@ struct B2_4fe
     unsigned char pad[0x1c];
 };
 
-struct FUN_00511950 : public TESForm, public B2_4fe
+struct TESObjectANIO_View3 : public TESForm, public B2_4fe // src: XBOX_RETAIL_PDB 0x823388c0 (old: FUN_00511950)
 {
     int pAnim;
-    FUN_00511950();
-    virtual ~FUN_00511950();
+    TESObjectANIO_View3();
+    virtual ~TESObjectANIO_View3();
 };
 
 // Sets the form type to 0x4d and initializes pAnim to 0.
 // @fnv 0x00511950
+// src: XBOX_RETAIL_PDB 0x823388c0
 // pdb: TESObjectANIO::TESObjectANIO | TESObjectANIO.obj | retail, call graph, high
-FUN_00511950::FUN_00511950()
+TESObjectANIO_View3::TESObjectANIO_View3()
 {
     ((SFTX*)this)->SetFormType(0x4d);
     pAnim = 0;
@@ -99,42 +100,42 @@ FUN_00511950::FUN_00511950()
 
 void operator delete(void*);
 
-struct FUN_005119e0_obj
+struct TESObjectANIO_View // src: XBOX_RETAIL_PDB 0x82338d18 (old: FUN_005119e0_obj)
 {
-    void FUN_00511a10();
+    void TESObjectANIO_Destructor();
     void* Destroy(unsigned int flags);
 };
 
-// Calls FUN_00511a10, then deletes this if flags has bit 0 set, and returns this.
+// Calls TESObjectANIO_Destructor, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x005119e0
 // pdb: TESObjectANIO::`scalar deleting destructor' | TESObjectANIO.obj | retail, vtable slot, high
-void* FUN_005119e0_obj::Destroy(unsigned int flags)
+void* TESObjectANIO_View::Destroy(unsigned int flags)
 {
-    FUN_00511a10();
+    TESObjectANIO_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void __thiscall M();
 };
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void __thiscall M();
 };
-struct S_0048a520
+struct TESModelTextureSwap_View7 // src: XBOX_RETAIL_PDB 0x822d1968 (old: S_0048a520)
 {
     void __thiscall ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct _ref_0084e3a0_t
+struct TESForm_View126 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: _ref_0084e3a0_t)
 {
     unsigned int __thiscall _ref_0084e3a0();
 };
 unsigned int __cdecl _FUN_00485910(unsigned int, unsigned int);
 
-struct FUN_00511d10_shell
+struct TESObjectANIO_View4 // src: XBOX_RETAIL_PDB 0x82338bb0 (old: FUN_00511d10_shell)
 {
     void __thiscall TESObjectANIO_Save();
 };
@@ -143,22 +144,22 @@ struct FUN_00511d10_shell
 // src: XBOX_PDB 0x00511d10
 // pdb: TESObjectANIO::Save | TESObjectANIO.obj | retail, upstream name already matches, high
 // pdb locals: iid
-void __thiscall FUN_00511d10_shell::TESObjectANIO_Save()
+void __thiscall TESObjectANIO_View4::TESObjectANIO_Save()
 {
-    ((FUN_004855a0*)this)->M();
-    ((S_0048a520*)((char*)this + 0x18))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    ((TESForm_View70*)this)->M();
+    ((TESModelTextureSwap_View7*)((char*)this + 0x18))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
     if (((int*)this)[0x38 / 4])
     {
-        unsigned int iid = ((_ref_0084e3a0_t*)(((int*)this)[0x38 / 4]))->_ref_0084e3a0();
+        unsigned int iid = ((TESForm_View126*)(((int*)this)[0x38 / 4]))->_ref_0084e3a0();
         _FUN_00485910(0x41544144, iid);
     }
-    ((FUN_00485680*)this)->M();
+    ((TESForm_View71*)this)->M();
 }
 
-class B511A10Form
+class TESForm_View20 // src: XBOX_RETAIL_PDB 0x822cd648 (old: B511A10Form)
 {
   public:
-    virtual ~B511A10Form();
+    virtual ~TESForm_View20();
 
     unsigned char m_cFormType;
     unsigned int m_iFormFlags;
@@ -167,10 +168,10 @@ class B511A10Form
     void* m_pkNextSourceFile;
 };
 
-class B511A10TextureSwap
+class TESModelTextureSwap_View // src: XBOX_RETAIL_PDB 0x822d2340 (old: B511A10TextureSwap)
 {
   public:
-    virtual ~B511A10TextureSwap();
+    virtual ~TESModelTextureSwap_View();
 
     const char* m_pcModel;
     unsigned short m_usLength;
@@ -182,16 +183,17 @@ class B511A10TextureSwap
     void* m_pkSwapNext;
 };
 
-class FUN_00511a10_cls : public B511A10Form, public B511A10TextureSwap
+class TESObjectANIO_View2 : public TESForm_View20, public TESModelTextureSwap_View // src: XBOX_DEBUG_PDB 0x82672428 (old: FUN_00511a10_cls)
 {
   public:
-    virtual ~FUN_00511a10_cls();
+    virtual ~TESObjectANIO_View2();
     void ClearData();
 };
 
 // @fnv 0x00511a10
+// src: XBOX_DEBUG_PDB 0x82672428
 // pdb: TESObjectANIO::~TESObjectANIO | TESObjectANIO.obj | debug, object-file gap fill, medium
-FUN_00511a10_cls::~FUN_00511a10_cls()
+TESObjectANIO_View2::~TESObjectANIO_View2()
 {
     ClearData();
 }

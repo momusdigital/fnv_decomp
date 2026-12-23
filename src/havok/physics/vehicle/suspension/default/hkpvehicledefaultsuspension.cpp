@@ -3,24 +3,24 @@
 
 #include "../../../../../../include/hkArray.h"
 
-class FUN_00c86430_s
+class hkpMotion_View5 // src: XBOX_RETAIL_PDB 0x82958588 (confidence: medium) (old: FUN_00c86430_s)
 {
   public:
-    float FUN_00c86430() const;
+    float hkpMotion_getMass() const;
 };
 
 struct EntityE397
 {
     int unk00[0xe0 / 4];
-    FUN_00c86430_s m_pMotionState;
+    hkpMotion_View5 m_pMotionState;
 
-    const FUN_00c86430_s* getMotion() const
+    const hkpMotion_View5* getMotion() const
     {
         return &m_pMotionState;
     }
     float GetMassValue() const
     {
-        return getMotion()->FUN_00c86430();
+        return getMotion()->hkpMotion_getMass();
     }
 };
 
@@ -70,15 +70,16 @@ class SuspensionE397
     hkArray<SuspensionWheelParamsE397> m_kWheelParams;
     hkArray<WheelSpringParamsE397> m_kWheelSpringSuspensionParameters;
 
-    void CalculateSuspensionForces(const void* deltaTime, const VehicleE397* vehicle,
+    void hkpVehicleDefaultSuspension_calcSuspension(const void* deltaTime, const VehicleE397* vehicle,
                                    const CdWheelOutputE397* cdInfo, float* suspensionForceOut);
 };
 
 // Computes per-wheel suspension forces from spring and damping parameters, scaled by chassis mass, and writes them to pfSuspensionForceOut.
 // @fnv 0x00e397f0
+// src: XBOX_RETAIL_PDB 0x82b4cfe8
 // pdb: hkpVehicleDefaultSuspension::calcSuspension | hkpVehicleDefaultSuspension.obj | retail, vtable slot, high
 // pdb params: deltaTime, vehicle, cdInfo, suspensionForceOut
-void SuspensionE397::CalculateSuspensionForces(const void* deltaTime, const VehicleE397* vehicle,
+void SuspensionE397::hkpVehicleDefaultSuspension_calcSuspension(const void* deltaTime, const VehicleE397* vehicle,
                                                const CdWheelOutputE397* cdInfo, float* suspensionForceOut)
 {
     const float fChassisMass = vehicle->m_pEntity->GetMassValue();

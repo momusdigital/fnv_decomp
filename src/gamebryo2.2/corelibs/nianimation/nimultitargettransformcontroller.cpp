@@ -74,12 +74,13 @@ char* __fastcall NiMultiTargetTransformController_GetInterpolatorID(NiMultiTarge
 }
 
 void __fastcall DestroyInterpolatorArray(void* pThis);
-void __cdecl FUN_00aa1460(void* ptr, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* ptr, unsigned int size);
 void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* ptr, unsigned int size);
 
 // @fnv 0x00a2ff70
+// src: XBOX_RETAIL_PDB 0x82b91e48
 // pdb: NiBlendTransformInterpolator::`vector deleting destructor' | NiMultiTargetTransformController.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a2ff70(char* pThis, int, unsigned int flags)
+void* __fastcall NiBlendTransformInterpolator_VectorDeletingDestructor(char* pThis, int, unsigned int flags)
 {
     if (flags & 2)
     {
@@ -100,7 +101,7 @@ void* __fastcall FUN_00a2ff70(char* pThis, int, unsigned int flags)
     DestroyInterpolatorArray(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x30);
+        NiMemObject_OperatorDelete(pThis, 0x30);
     }
     return pThis;
 }
@@ -176,12 +177,13 @@ void __fastcall DestroyMultiTargetController(NiMultiTargetTransformController* s
 
 // Destroys the controller and optionally frees its storage.
 // @fnv 0x00a30280
-void* __fastcall FUN_00a30280(void* pThis, int, unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82b92320
+void* __fastcall NiMultiTargetTransformController_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     DestroyMultiTargetController(static_cast<NiMultiTargetTransformController*>(pThis));
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x40);
+        NiMemObject_OperatorDelete(pThis, 0x40);
     }
     return pThis;
 }
@@ -211,12 +213,12 @@ void __fastcall NiMultiTargetTransformController_GuaranteeTimeRange(NiMultiTarge
         self->m_pkBlendInterpolators[us].SetActiveTimeRange(afValueA, afValueB);
 }
 
-extern int DAT_011f36bc;
+extern int NiMultiTargetTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c44 (old: DAT_011f36bc)
 // @fnv 0x00a2fbd0
 // src: COMMUNITY 0x00a2fbd0
 int* __cdecl NiMultiTargetTransformController_GetRTTI()
 {
-    return &DAT_011f36bc;
+    return &NiMultiTargetTransformController_ms_RTTI;
 }
 
 // @fnv 0x00a30240
@@ -371,11 +373,12 @@ extern double DAT_010231b0;
 extern double DAT_010241b0;
 
 // @fnv 0x00a2fde0
+// src: XBOX_RETAIL_PDB 0x82b91c50
 // pdb: NiMultiTargetTransformController::ResetTimeExtrema | NiMultiTargetTransformController.obj | retail, object-file run extension, high
 // pdb locals: us, fHi, fLo
-void __fastcall ResetIfFlagClear(NiTimeController*);
+void __fastcall NiInterpController_ResetTimeExtrema(NiTimeController*);
 
-void __fastcall UpdateTimeRange(NiMultiTargetTransformController* self)
+void __fastcall NiMultiTargetTransformController_ResetTimeExtrema(NiMultiTargetTransformController* self)
 {
     if (!self->GetManagerControlled())
     {
@@ -392,7 +395,7 @@ void __fastcall UpdateTimeRange(NiMultiTargetTransformController* self)
                 self->m_fHiKeyTime = endTime;
         }
         if (self->m_fLoKeyTime == DAT_010231b0 && self->m_fHiKeyTime == DAT_010241b0)
-            ResetIfFlagClear(self);
+            NiInterpController_ResetTimeExtrema(self);
     }
 }
 
@@ -446,7 +449,7 @@ void __fastcall SaveMultiTargetBinary(NiMultiTargetTransformController* self, in
         kStream.SaveLinkID(reinterpret_cast<const NiObject*>(self->m_ppTargetObjects[us]));
 }
 
-struct FUN_00a304b0_arr
+struct NiTArray_View30 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: FUN_00a304b0_arr)
 {
     char pad00[8];
     unsigned short m_usCapacity;
@@ -454,35 +457,35 @@ struct FUN_00a304b0_arr
     unsigned short m_usPad0c;
     unsigned short m_usGrow;
 
-    void FUN_0096ad30(unsigned int ItemUpdateArray);
+    void NiTArray_SetSize_2(unsigned int ItemUpdateArray);
     void FUN_0096ae90(unsigned int uiIndex, void** ppItem);
 };
 
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(int);
-void* __cdecl NiGetViewerString_00a7d490(const char*, unsigned short);
-extern int DAT_011f36bc;
+void* __cdecl NiGetViewerString_6(const char*, unsigned short);
+extern int NiMultiTargetTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c44 (old: DAT_011f36bc)
 
-void __fastcall WriteManagerControlledFlag(NiMultiTargetTransformController*, int, FUN_00a304b0_arr*);
+void __fastcall NiInterpController_GetViewerStrings(NiMultiTargetTransformController*, int, NiTArray_View30*);
 
 // @fnv 0x00a304b0
 // pdb: NiMultiTargetTransformController::GetViewerStrings | NiMultiTargetTransformController.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall GetMultiTargetViewerStrings(NiMultiTargetTransformController* self, int, FUN_00a304b0_arr* pArr)
+void __fastcall GetMultiTargetViewerStrings(NiMultiTargetTransformController* self, int, NiTArray_View30* pArr)
 {
-    reinterpret_cast<void (__thiscall*)(NiMultiTargetTransformController*, FUN_00a304b0_arr*)>(&WriteManagerControlledFlag)(self, pArr);
-    void* pItem = NiViewerStrings_NiGetViewerString_Title(DAT_011f36bc);
+    reinterpret_cast<void (__thiscall*)(NiMultiTargetTransformController*, NiTArray_View30*)>(&NiInterpController_GetViewerStrings)(self, pArr);
+    void* pItem = NiViewerStrings_NiGetViewerString_Title(NiMultiTargetTransformController_ms_RTTI);
     unsigned int usIndex = pArr->m_usElementCount;
     if (usIndex >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(usIndex + pArr->m_usGrow);
+        pArr->NiTArray_SetSize_2(usIndex + pArr->m_usGrow);
     }
     pArr->FUN_0096ae90(usIndex, &pItem);
 
-    pItem = NiGetViewerString_00a7d490("m_usNumInterps", self->m_usNumInterps);
+    pItem = NiGetViewerString_6("m_usNumInterps", self->m_usNumInterps);
     usIndex = pArr->m_usElementCount;
     if (usIndex >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(usIndex + pArr->m_usGrow);
+        pArr->NiTArray_SetSize_2(usIndex + pArr->m_usGrow);
     }
     pArr->FUN_0096ae90(usIndex, &pItem);
 }
@@ -523,11 +526,12 @@ inline void ReadBinaryValue(NiStream& kStream, unsigned short& usValue)
 
 // Calls FUN_00a2f910, reads m_usNumInterps, passes it to FUN_00a2feb0, then assigns returned pointers to m_ppTargetObjects.
 // @fnv 0x00a303d0
+// src: XBOX_RETAIL_PDB 0x82b92460
 // pdb: NiMultiTargetTransformController::LoadBinary | NiMultiTargetTransformController.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiTObjectArray<FurnitureMark>::`scalar deleting destructor'
 // pdb params: kStream
 // pdb locals: us
-void __fastcall LoadMultiTargetBinary(NiMultiTargetTransformController* self, int, NiStream& kStream)
+void __fastcall NiMultiTargetTransformController_LoadBinary(NiMultiTargetTransformController* self, int, NiStream& kStream)
 {
     self->NiInterpController::LoadBinary(kStream);
     ReadBinaryValue(kStream, self->m_usNumInterps);

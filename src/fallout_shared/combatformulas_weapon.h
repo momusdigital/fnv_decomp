@@ -864,7 +864,7 @@ class TESObjectWEAP : public TESBoundObject,
     // base BGSMessageIcon at +0xD0, size 16
     // base BGSBipedModelList at +0xE0, size 8
     // base BGSPickupPutdownSounds at +0xE8, size 12
-    int FUN_00446390();
+    int TESObjectWEAP_GetWeaponType();
     unsigned short GetShortAtOffset1C0();
     float GetField14C();
     float GetField150Float();

@@ -157,17 +157,17 @@ FloatIntPair* Normal::vf05(FloatIntPair* p)
     return p;
 }
 
-struct Dummy44a3a0
+struct std_logic_error_View // src: XBOX_RETAIL_PDB 0x82846f10 (old: Dummy44a3a0)
 {
-    void __thiscall SetVtableAndProcessState_0044a3d0();
+    void __thiscall std_logic_error_Destructor();
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 void __cdecl _Deallocate(void*);
 // Calls FUN_0044a3d0, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0044a3a0
-void* __thiscall Dummy44a3a0::DestroyIfFlagged(unsigned int flags)
+void* __thiscall std_logic_error_View::DestroyIfFlagged(unsigned int flags)
 {
-    this->SetVtableAndProcessState_0044a3d0();
+    this->std_logic_error_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -318,8 +318,8 @@ struct S_00b42f40_Er
 
 // Copies n elements from src into the array at p, rethrowing on exception after walking local up to p.
 // @fnv 0x00b42f40
-// src: GUESS 0x00b42f40 (confidence: medium)
-void __cdecl Object_CopyElementRange_00b42f40(S_00b42f40_Er* pDest, unsigned int n, S_00b42f40_Er* pSource)
+// src: GUESS 0x00b42f40 (confidence: high)
+void __cdecl std__Uninit_fill_n_23(S_00b42f40_Er* pDest, unsigned int n, S_00b42f40_Er* pSource)
 {
     S_00b42f40_Er* pStart = pDest;
     try
@@ -372,7 +372,7 @@ struct TagUndefinedMove
 {
 };
 
-Elem8* __cdecl RobertdaviesRandom_ProcessEntries_00b43230(Elem8* _First, Elem8* _Last, Elem8* _Dest, Alloc8& _Al, TagNonscalar _Tag0,
+Elem8* __cdecl std__Uninit_copy_20(Elem8* _First, Elem8* _Last, Elem8* _Dest, Alloc8& _Al, TagNonscalar _Tag0,
                             TagRangeChecked _Tag1);
 
 inline TagUndefinedMove MoveCat(Elem8* const& _Iter)
@@ -400,7 +400,7 @@ inline Elem8* CheckedBase(Elem8*& _It)
 
 inline Elem8* unchecked_uninitialized_copy(Elem8* _First, Elem8* _Last, Elem8* _Dest, Alloc8& _Al)
 {
-    return RobertdaviesRandom_ProcessEntries_00b43230(CheckedBase(_First), CheckedBase(_Last), _Dest, _Al, PtrCat(_First, _Dest), TagRangeChecked());
+    return std__Uninit_copy_20(CheckedBase(_First), CheckedBase(_Last), _Dest, _Al, PtrCat(_First, _Dest), TagRangeChecked());
 }
 
 template <class _MoveCatTy>
@@ -522,16 +522,16 @@ struct CopyElement
     unsigned int second;
 };
 
-CopyElement* __cdecl RobertdaviesRandom_ProcessEntries_00b43230(CopyElement* first, CopyElement* last, CopyElement* destination,
+CopyElement* __cdecl std__Uninit_copy_20(CopyElement* first, CopyElement* last, CopyElement* destination,
                                   std::allocator<CopyElement>& allocator, std::_Nonscalar_ptr_iterator_tag,
                                   std::_Range_checked_iterator_tag);
 
 // @fnv 0x00b431e0
-// src: GUESS 0x00b431e0 (confidence: low)
-CopyElement* __cdecl Object_ProcessAndReturnValue_00b431e0(CopyElement* _First, CopyElement* _Last, CopyElement* _Dest,
+// src: GUESS 0x00b431e0 (confidence: medium)
+CopyElement* __cdecl stdext_unchecked_uninitialized_copy_32(CopyElement* _First, CopyElement* _Last, CopyElement* _Dest,
                                   std::allocator<CopyElement>& _Al)
 {
-    return RobertdaviesRandom_ProcessEntries_00b43230(std::_Checked_base(_First), std::_Checked_base(_Last), _Dest, _Al, std::_Ptr_cat(_First, _Dest),
+    return std__Uninit_copy_20(std::_Checked_base(_First), std::_Checked_base(_Last), _Dest, _Al, std::_Ptr_cat(_First, _Dest),
                         std::_Range_checked_iterator_tag());
 }
 
@@ -553,8 +553,8 @@ inline void Destroy(SpawnedPair* p)
 }
 
 // @fnv 0x00b43230
-// src: GUESS 0x00b43230 (confidence: low)
-SpawnedPair* __cdecl RobertdaviesRandom_ProcessEntries_00b43230(const SpawnedPair* apSource, const SpawnedPair* apSourceEnd, SpawnedPair* apDest)
+// src: GUESS 0x00b43230 (confidence: high)
+SpawnedPair* __cdecl std__Uninit_copy_20(const SpawnedPair* apSource, const SpawnedPair* apSourceEnd, SpawnedPair* apDest)
 {
     SpawnedPair* pConstructed = apDest;
     try

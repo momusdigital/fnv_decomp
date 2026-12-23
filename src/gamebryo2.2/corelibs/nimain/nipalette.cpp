@@ -15,27 +15,27 @@ void* __cdecl NiPalette_GetRTTI()
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-extern NiPalette* DAT_011f5c00;
-extern NiPalette* DAT_011f5c04;
-extern int DAT_011f5c80;
+extern NiPalette* NiPalette_ms_pkHead; // src: XBOX_RETAIL_PDB 0x83107500 (old: DAT_011f5c00)
+extern NiPalette* NiPalette_ms_pkTail; // src: XBOX_RETAIL_PDB 0x83107504 (old: DAT_011f5c04)
+extern int NiPalette_ms_kPaletteListCriticalSection; // src: XBOX_RETAIL_PDB 0x83107580 (old: DAT_011f5c80)
 // Under a critical section, removes this node from the doubly linked list, updating the head, tail and neighbouring links.
 // @fnv 0x00a8b010
 // pdb: NiPalette::RemovePaletteFromList | NiPalette.obj | retail, object-file run extension, low
 void __fastcall UnlinkPalette(NiPalette* self)
 {
-    EnterCriticalSection(&DAT_011f5c80);
-    if (DAT_011f5c00 == self)
-        DAT_011f5c00 = reinterpret_cast<NiPalette*>(self->m_pkNext);
-    if (DAT_011f5c04 == self)
-        DAT_011f5c04 = reinterpret_cast<NiPalette*>(self->m_pkPrev);
+    EnterCriticalSection(&NiPalette_ms_kPaletteListCriticalSection);
+    if (NiPalette_ms_pkHead == self)
+        NiPalette_ms_pkHead = reinterpret_cast<NiPalette*>(self->m_pkNext);
+    if (NiPalette_ms_pkTail == self)
+        NiPalette_ms_pkTail = reinterpret_cast<NiPalette*>(self->m_pkPrev);
     if (reinterpret_cast<NiPalette*>(self->m_pkPrev))
         reinterpret_cast<NiPalette*>(self->m_pkPrev)->m_pkNext = self->m_pkNext;
     if (reinterpret_cast<NiPalette*>(self->m_pkNext))
         reinterpret_cast<NiPalette*>(self->m_pkNext)->m_pkPrev = self->m_pkPrev;
-    LeaveCriticalSection(&DAT_011f5c80);
+    LeaveCriticalSection(&NiPalette_ms_kPaletteListCriticalSection);
 }
 
-extern int DAT_0109f3fc;
+extern int NiPalette_vftable; // src: EXE 0x0109f3fc (old: DAT_0109f3fc)
 void __fastcall _Call_a5d3a0(void*);
 void __fastcall NiPalette_AddPaletteToList(void*);
 // @fnv 0x00a8b220
@@ -48,7 +48,7 @@ void* NiPalette_CreateObject()
     if (p)
     {
         _Call_a5d3a0(p);
-        *(void**)p = (void*)&DAT_0109f3fc;
+        *(void**)p = (void*)&NiPalette_vftable;
         *(unsigned char*)&p->m_bAlpha = 0;
         p->m_uiEntries = 0;
         p->m_pkPalette = 0;
@@ -70,13 +70,13 @@ struct MM
     void _DeallocateAlias(void*);
 };
 extern MM g_memoryManager;
-extern int DAT_0109f3fc;
+extern int NiPalette_vftable; // src: EXE 0x0109f3fc (old: DAT_0109f3fc)
 void _delete(void*, unsigned int);
 // @fnv 0x00a8b270
 // pdb: NiPalette::`scalar deleting destructor' | NiPalette.obj | retail, object-file gap fill, high
 void* NiPalette::DestroyPalette(unsigned int auiFlags)
 {
-    *(void**)this = (void*)&DAT_0109f3fc;
+    *(void**)this = (void*)&NiPalette_vftable;
     g_memoryManager._DeallocateAlias((void*)m_pkPalette);
     delete (NipaletteRendererDataView*)m_pkRendererData;
     UnlinkPalette(this);
@@ -95,7 +95,7 @@ template <class T, class A> struct PaletteStringArray
     void SetAt(unsigned int, T&);
 };
 void __stdcall AppendCameraPathEntries(PaletteStringArray<char*, PaletteStringAllocator<char*> >*);
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_2(void*);
 // @fnv 0x00a8b460
 // src: XBOX_PDB 0x00a8b460
 // pdb: NiPalette::GetViewerStrings | NiPalette.obj | retail, upstream name already matches, high
@@ -103,7 +103,7 @@ char* __cdecl _FUN_00a7d330(void*);
 void __stdcall NiPalette_GetViewerStrings(PaletteStringArray<char*, PaletteStringAllocator<char*> >* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
-    char* pszString = _FUN_00a7d330(NiPalette_ms_RTTI);
+    char* pszString = NiGetViewerString_2(NiPalette_ms_RTTI);
     unsigned int uiSize = *(unsigned short*)((char*)pkStrings + 10);
     unsigned int uiCapacity = *(unsigned short*)((char*)pkStrings + 8);
     if (uiSize >= uiCapacity)
@@ -274,27 +274,27 @@ struct A8b110Listener
     virtual void v53();
     virtual void v54(void* p);
 };
-extern A8b110Listener* DAT_011f4748;
+extern A8b110Listener* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 void __cdecl FUN_00ec44d0(void* dst, void* src, unsigned int size);
 
 
-// Initializes the owner: stores the byte and count, allocates an element array, copies count*4 bytes from a3, and notifies DAT_011f4748.
+// Initializes the owner: stores the byte and count, allocates an element array, copies count*4 bytes from a3, and notifies NiRenderer_ms_pkRenderer.
 // @fnv 0x00a8b110
-// src: EXE 0x00a8b110
+// src: XBOX_RETAIL_PDB 0x82c328d0 (was EXE)
 // pdb: NiPalette::NiPalette | NiPalette.obj | retail, call graph, high
-void* __fastcall NiPalette_NiPalette_00a8b110(NiPalette* self, void*, unsigned char a1, unsigned int a2, void* pSrc)
+void* __fastcall NiPalette_Constructor(NiPalette* self, void*, unsigned char a1, unsigned int a2, void* pSrc)
 {
     _Call_a5d3a0(self);
     *(unsigned char*)&self->m_bAlpha = a1;
     self->m_uiEntries = a2;
-    *(void**)self = (void*)&DAT_0109f3fc;
+    *(void**)self = (void*)&NiPalette_vftable;
     self->m_uiRevID = 1;
     self->m_pkPalette = (unsigned int)(new A8b110Elem[a2]);
     FUN_00ec44d0((void*)self->m_pkPalette, pSrc, self->m_uiEntries * 4);
     self->m_pkRendererData = 0;
-    if (DAT_011f4748)
+    if (NiRenderer_ms_pkRenderer)
     {
-        DAT_011f4748->v54(self);
+        NiRenderer_ms_pkRenderer->v54(self);
     }
     NiPalette_AddPaletteToList(self);
     return self;
@@ -342,13 +342,14 @@ struct Observer
 {
     void** vtable;
 };
-extern Observer* DAT_011f4748;
+extern Observer* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 // Reads an enabled flag and element count from the source's reader, reallocates values if the count changed, reads the values, then notifies the observer.
 // @fnv 0x00a8b2c0
+// src: XBOX_RETAIL_PDB 0x82c32c38
 // pdb: NiPalette::LoadBinary | NiPalette.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: bAlpha, uiEntries
-void __fastcall ReadPaletteFromSource(NiPalette* self, void*, DataSource* source)
+void __fastcall NiPalette_LoadBinary(NiPalette* self, void*, DataSource* source)
 {
     ReadGroup(source);
     ReadState readState;
@@ -369,7 +370,7 @@ void __fastcall ReadPaletteFromSource(NiPalette* self, void*, DataSource* source
 
     reader = source->reader();
     reader->readBlock((void*)self->m_pkPalette, self->m_uiEntries * sizeof(MemoryBlock), 1);
-    Observer* observer = DAT_011f4748;
+    Observer* observer = NiRenderer_ms_pkRenderer;
     if (observer)
     {
         typedef void(__thiscall * OnRead)(Observer*, NiPalette*);
@@ -599,15 +600,15 @@ struct PaletteElement : A8b110Elem
 void* __fastcall NiPalette_NiPalette(NiPalette* self, void*, const NiPalette& src)
 {
     _Call_a5d3a0(self);
-    *(void**)self = &DAT_0109f3fc;
+    *(void**)self = &NiPalette_vftable;
     *(unsigned char*)&self->m_bAlpha = *(const unsigned char*)&src.m_bAlpha;
     self->m_uiEntries = src.m_uiEntries;
     self->m_uiRevID = 1;
     self->m_pkPalette = (unsigned int)(new PaletteElement[self->m_uiEntries]);
     FUN_00ec44d0((void*)self->m_pkPalette, (void*)src.m_pkPalette, src.m_uiEntries * 4);
     self->m_pkRendererData = 0;
-    if (DAT_011f4748)
-        DAT_011f4748->v54(self);
+    if (NiRenderer_ms_pkRenderer)
+        NiRenderer_ms_pkRenderer->v54(self);
     NiPalette_AddPaletteToList(self);
     return self;
 }
@@ -658,19 +659,19 @@ NiPalette* __fastcall NiPalette_Replace(NiPalette* self, void*, const NiPalette*
 void __fastcall NiPalette_AddPaletteToList(void* apNode)
 {
     NiPalette* node = static_cast<NiPalette*>(apNode);
-    EnterCriticalSection(&DAT_011f5c80);
-    if (DAT_011f5c00 == 0)
-        DAT_011f5c00 = node;
-    if (DAT_011f5c04 != 0)
+    EnterCriticalSection(&NiPalette_ms_kPaletteListCriticalSection);
+    if (NiPalette_ms_pkHead == 0)
+        NiPalette_ms_pkHead = node;
+    if (NiPalette_ms_pkTail != 0)
     {
-        DAT_011f5c04->m_pkNext = (unsigned int)node;
-        node->m_pkPrev = (unsigned int)DAT_011f5c04;
+        NiPalette_ms_pkTail->m_pkNext = (unsigned int)node;
+        node->m_pkPrev = (unsigned int)NiPalette_ms_pkTail;
     }
     else
     {
         node->m_pkPrev = 0;
     }
-    DAT_011f5c04 = node;
+    NiPalette_ms_pkTail = node;
     node->m_pkNext = 0;
-    LeaveCriticalSection(&DAT_011f5c80);
+    LeaveCriticalSection(&NiPalette_ms_kPaletteListCriticalSection);
 }

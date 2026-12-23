@@ -34,8 +34,8 @@ public:
     void SetMultiBound(BSMultiBound* bound);
     bool CheckProcStateAndPlane(NiPoint3 viewPoint, NiCullingProcess& culler, BSOcclusionPlane* plane);
     void CopyMemberData(BSMultiBoundNode* destination, CloningProcess& cloning);
-    void CopyMembers_00c1b6f0(BSMultiBoundNode* pDest, CloningProcess& kCloning);
-    void UpdateDownwardPass_00c3a5b0(NiUpdateData& UpdateData, unsigned int uFlags);
+    void NiParticleSystem_CopyMembers(BSMultiBoundNode* pDest, CloningProcess& kCloning);
+    void BSMultiBoundNode_UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
 
 public:
     BSMultiBound* spMultiBound;

@@ -468,8 +468,8 @@ struct Row102
 };
 extern hkVector4 DAT_010ec7f0;
 extern double DAT_010c9300;
-extern hkVector4 DAT_01268370[];
-void Hkpbuildjacobianfromatoms_BuildThreeConstraintRows(const hkVector4*, const hkVector4*, const Input102*, Row102*);
+extern hkVector4 hkTransformIdentity[]; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
+void hkBallSocketConstraintBuildJacobian_noSchema(const hkVector4*, const hkVector4*, const Input102*, Row102*);
 static float DotValue(LocalM128 v, LocalM128 a)
 {
     LocalM128 p = _mm_mul_ps(v, a);
@@ -495,7 +495,7 @@ void hkStabilizedBallSocketConstraintBuildJacobian_noSchema(const hkVector4* pos
 {
     Accum_dcf880* bodyA = in->bodyA;
     Accum_dcf880* bodyB = in->bodyB;
-    Hkpbuildjacobianfromatoms_BuildThreeConstraintRows(posA, posB, in, jac);
+    hkBallSocketConstraintBuildJacobian_noSchema(posA, posB, in, jac);
     hkVector4 velocity;
     velocity.component(0) = jac[0].linear.m_vComponents.m128_f32[3];
     velocity.component(1) = jac[1].linear.m_vComponents.m128_f32[3];
@@ -524,7 +524,7 @@ void hkStabilizedBallSocketConstraintBuildJacobian_noSchema(const hkVector4* pos
         b.m_vComponents = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones, sb), bodyB->m_kCenterPosition.m_vComponents),
                                      _mm_mul_ps(posB->m_vComponents, sb));
         Row102* row = jac;
-        hkVector4* axis = DAT_01268370;
+        hkVector4* axis = hkTransformIdentity;
         int n = 0;
         do
         {

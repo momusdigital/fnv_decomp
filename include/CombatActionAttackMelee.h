@@ -11,5 +11,5 @@ public:
     CombatActionAttackMelee(COMBAT_ACTION aeType);
 
     void AddProcedureToController(CombatController* apCombatController, int aiActionValue);
-    float GetCost_0097b4a0(CombatController* apCombatController, int aiActionValue);
+    float CombatActionAttackMelee_GetCost(CombatController* apCombatController, int aiActionValue);
 };

@@ -3,24 +3,24 @@
 
 #include "havok/hkpFixedRigidMotion.h"
 
-extern int DAT_010c6cdc;
-struct FUN_00d1e160_t
+extern int hkpFixedRigidMotion_vftable; // src: EXE 0x010c6cdc (old: DAT_010c6cdc)
+struct hkpFixedRigidMotion_View // src: XBOX_RETAIL_PDB 0x82a02c28 (old: FUN_00d1e160_t)
 {
     int* vtbl;
     unsigned char m_auiShapeKeys[7];
     unsigned char m_type;
-    void FUN_00d1dfa0(int position, int rotation);
+    void hkpKeyframedRigidMotion_Constructor(int position, int rotation);
     void* hkpFixedRigidMotion_ctor(int position, int rotation);
 };
-// Calls FUN_00d1dfa0, sets vtbl to &DAT_010c6cdc, writes 5 to byte offset 8, and returns this.
+// Calls hkpKeyframedRigidMotion_Constructor, sets vtbl to &hkpFixedRigidMotion_vftable, writes 5 to byte offset 8, and returns this.
 // @fnv 0x00d1e160
 // src: XBOX_RETAIL_PDB 0x00d1e160
 // pdb: hkpFixedRigidMotion::hkpFixedRigidMotion | hkpFixedRigidMotion.obj | retail, call graph (shared callers), high
 // pdb params: position, rotation
-void* FUN_00d1e160_t::hkpFixedRigidMotion_ctor(int position, int rotation)
+void* hkpFixedRigidMotion_View::hkpFixedRigidMotion_ctor(int position, int rotation)
 {
-    FUN_00d1dfa0(position, rotation);
-    vtbl = &DAT_010c6cdc;
+    hkpKeyframedRigidMotion_Constructor(position, rotation);
+    vtbl = &hkpFixedRigidMotion_vftable;
     ((unsigned char*)this)[8] = 5;
     return this;
 }
@@ -59,7 +59,7 @@ struct FUN_00c86660_Obj
     void hkMotionState_Copy(int* a);
 };
 
-struct FUN_00d1e190_Obj
+struct hkpFixedRigidMotion_View2 // src: XBOX_RETAIL_PDB 0x82a02c70 (old: FUN_00d1e190_Obj)
 {
     void hkpFixedRigidMotion_getPositionAndVelocities(int* motionOut);
 };
@@ -69,7 +69,7 @@ struct FUN_00d1e190_Obj
 // src: HAVOK_SRC 0x00d1e190
 // pdb: hkpFixedRigidMotion::getPositionAndVelocities | hkpFixedRigidMotion.obj | retail, upstream name already matches, high
 // pdb params: motionOut
-void FUN_00d1e190_Obj::hkpFixedRigidMotion_getPositionAndVelocities(int* motionOut)
+void hkpFixedRigidMotion_View2::hkpFixedRigidMotion_getPositionAndVelocities(int* motionOut)
 {
     reinterpret_cast<FUN_00c86660_Obj*>(reinterpret_cast<char*>(motionOut) + 0x10)
         ->hkMotionState_Copy(reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x10));

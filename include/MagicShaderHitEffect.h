@@ -42,13 +42,13 @@ class MagicShaderHitEffect : public MagicHitEffect
     void ApplyAndCleanup();
     unsigned short GetEffectSaveSize(ActiveEffect* apEffect, TESObjectREFR* apTarget);
     unsigned short GetReferenceSaveSize();
-    bool CheckShouldSave_00822010();
+    bool BSSimpleArray_Destructor_38();
     void SaveGameTES_008220c0();
     bool LoadGame_00822130();
-    void SaveGame_00821e40(ActiveEffect* apEffect, TESObjectREFR* apTarget);
-    void LoadGame_00821ed0(ActiveEffect* apEffect, TESObjectREFR* apTarget);
-    void SaveGameBGS_00822250(BGSSaveFormBuffer* apBuffer);
-    void LoadGame_008222f0(BGSLoadGameBuffer* apBuffer);
+    void MagicShaderHitEffect_SaveGame(ActiveEffect* apEffect, TESObjectREFR* apTarget);
+    void MagicShaderHitEffect_LoadGame(ActiveEffect* apEffect, TESObjectREFR* apTarget);
+    void MagicShaderHitEffect_SaveGame_2(BGSSaveFormBuffer* apBuffer);
+    void MagicShaderHitEffect_LoadGame_2(BGSLoadGameBuffer* apBuffer);
     void LoadPreservingPlaybackState(unsigned int a1);
 
     ActiveEffect* GetEffect();

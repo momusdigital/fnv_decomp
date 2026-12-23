@@ -7,8 +7,9 @@
 extern void _delete(void* p, unsigned int size);
 
 // @fnv 0x006e5d70
+// src: XBOX_RETAIL_PDB 0x824cc058
 // pdb: PathingRequestOptimalLocation::`scalar deleting destructor' | PathingRequestOptimalLocation.obj | retail, vtable slot, high
-void* PathingRequestOptimalLocation::FUN_006e5d70(unsigned int flags)
+void* PathingRequestOptimalLocation::PathingRequestOptimalLocation_ScalarDeletingDestructor(unsigned int flags)
 {
     this->PathingRequest::DestroyPathingRequest();
     if (flags & 1)
@@ -16,7 +17,7 @@ void* PathingRequestOptimalLocation::FUN_006e5d70(unsigned int flags)
     return this;
 }
 
-extern float g_011c7b14_arg1;
+extern float TESWaterSystem_fSurfaceTileSize_arg1;
 
 // Initializes the PathingRequest base and the four optimal-location values.
 // @fnv 0x006e5d10
@@ -24,9 +25,9 @@ extern float g_011c7b14_arg1;
 PathingRequestOptimalLocation::PathingRequestOptimalLocation() : PathingRequest()
 {
     fPointHeight = 128.0f;
-    m_fUnknownValue2 = g_011c7b14_arg1;
+    m_fUnknownValue2 = TESWaterSystem_fSurfaceTileSize_arg1;
     m_fUnknownValue3 = 128.0f;
-    m_fUnknownValue4 = g_011c7b14_arg1;
+    m_fUnknownValue4 = TESWaterSystem_fSurfaceTileSize_arg1;
 }
 
 // @fnv 0x006e5e60

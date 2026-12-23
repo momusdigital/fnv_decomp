@@ -43,7 +43,7 @@ bool ReferencePlacementData::GetLocationCellAndWorld(TESObjectCELL*& arpCell, TE
 {
     bool bResult;
     TESForm* apForm = TESForm::GetFormByID(m_uiLocationFormID);
-    bResult = GetCellAndWorldspaceForForm(apForm, arpCell, arpWorld);
+    bResult = GetLocationCellOrWorld(apForm, arpCell, arpWorld);
     if (arpWorld)
     {
         int x = TruncateFloatToInt(Location.x) >> 12;
@@ -261,7 +261,7 @@ struct BGSNumericIDIndex3
     BGSNumericIDIndex3* CreatedReferenceInitialData_CreatedReferenceInitialData();
     void ReferenceLocationInitialData_ReferenceLocationInitialData();
 };
-struct Dummy84eaf0
+struct BGSNumericIDIndex // src: XBOX_DEBUG_PDB 0x82b83b40 (old: Dummy84eaf0)
 {
     void ClearNumericIDIndex();
 };
@@ -273,7 +273,7 @@ struct Dummy84eaf0
 BGSNumericIDIndex3* __thiscall BGSNumericIDIndex3::CreatedReferenceInitialData_CreatedReferenceInitialData()
 {
     ReferenceLocationInitialData_ReferenceLocationInitialData();
-    ((Dummy84eaf0*)((char*)this + 0x1C))->ClearNumericIDIndex();
+    ((BGSNumericIDIndex*)((char*)this + 0x1C))->ClearNumericIDIndex();
     return this;
 }
 }  // namespace fnv_0084eb20
@@ -295,7 +295,7 @@ void TESObjectREFR::Actor_SetEditorLocationForm(TESForm* value)
     ((Actor*)this)->pEditorLocForm = value;
 }
 
-struct FUN_0084e6a0_shell
+struct ReferenceInitialData_View // src: XBOX_RETAIL_PDB 0x825fc098 (old: FUN_0084e6a0_shell)
 {
     int f0;
     int f4;
@@ -310,10 +310,10 @@ struct FUN_0084e6a0_shell
 // pdb: ReferenceInitialData::GetOriginalLocationCellAndWorld | BGSSaveLoadInitialData.obj | retail, upstream name already matches, high
 // pdb params: arpCell, arpWorld
 // pdb locals: plocation, bresult
-bool FUN_0084e6a0_shell::ReferenceInitialData_GetOriginalLocationCellAndWorld(TESObjectCELL*& arpCell, TESWorldSpace*& arpWorld)
+bool ReferenceInitialData_View::ReferenceInitialData_GetOriginalLocationCellAndWorld(TESObjectCELL*& arpCell, TESWorldSpace*& arpWorld)
 {
     TESForm* form = TESForm::GetFormByID(f8);
-    bool bResolved = GetCellAndWorldspaceForForm(form, arpCell, arpWorld);
+    bool bResolved = GetLocationCellOrWorld(form, arpCell, arpWorld);
     if (arpWorld)
     {
         arpCell = reinterpret_cast<TESWorldSpace*>(arpWorld)->GetCellAtGridPosition(fC, f10);
@@ -330,54 +330,54 @@ unsigned int BGSSaveLoadInitialData_GetInitialDataTypeSize(int aiIndex)
     return (unsigned char)DAT_011a2230[aiIndex * 3];
 }
 
-struct Dummy84eaf0
+struct BGSNumericIDIndex // src: XBOX_DEBUG_PDB 0x82b83b40 (old: Dummy84eaf0)
 {
     void ClearNumericIDIndex();
     char _pad[3];
 };
 
 #pragma pack(push, 1)
-struct Outer84eac0 : Dummy84eaf0
+struct ReferenceLocationInitialData_View : BGSNumericIDIndex // src: XBOX_DEBUG_PDB 0x82b83af8 (old: Outer84eac0)
 {
     NiPoint3 m1;
     NiPoint3 m2;
-    Outer84eac0* ReferenceLocationInitialData_ReferenceLocationInitialData();
+    ReferenceLocationInitialData_View* ReferenceLocationInitialData_ReferenceLocationInitialData();
 };
 #pragma pack(pop)
 // Calls ClearNumericIDIndex, then invokes FUN_006815c0 on m1 and m2, and returns this.
 // @fnv 0x0084eac0
 // src: COMMUNITY 0x0084eac0
 // pdb: ReferenceLocationInitialData::ReferenceLocationInitialData | BGSSaveLoadInitialData.obj | debug, upstream name already matches, high
-Outer84eac0* Outer84eac0::ReferenceLocationInitialData_ReferenceLocationInitialData()
+ReferenceLocationInitialData_View* ReferenceLocationInitialData_View::ReferenceLocationInitialData_ReferenceLocationInitialData()
 {
-    Dummy84eaf0::ClearNumericIDIndex();
+    BGSNumericIDIndex::ClearNumericIDIndex();
     m1.FUN_006815c0();
     m2.FUN_006815c0();
     return this;
 }
 
 namespace fnv_0084eb50 {
-struct Dummy84eaf0
+struct BGSNumericIDIndex // src: XBOX_DEBUG_PDB 0x82b83b40 (old: Dummy84eaf0)
 {
     void ClearNumericIDIndex();
 };
-struct Base84eac0
+struct ReferenceLocationInitialData // src: XBOX_DEBUG_PDB 0x82b83af8 (old: Base84eac0)
 {
     void ReferenceLocationInitialData_ReferenceLocationInitialData();
 };
-struct S84eb50
+struct MovedReferenceInitialData // src: XBOX_DEBUG_PDB 0x82b83ba8 (old: S84eb50)
 {
     char _pad[0x1B];
-    Dummy84eaf0 m;
-    S84eb50* MovedReferenceInitialData_MovedReferenceInitialData();
+    BGSNumericIDIndex m;
+    MovedReferenceInitialData* MovedReferenceInitialData_MovedReferenceInitialData();
 };
 // Calls the base FUN_0084eac0, then calls ClearNumericIDIndex on member m, and returns this.
 // @fnv 0x0084eb50
 // src: COMMUNITY 0x0084eb50
 // pdb: MovedReferenceInitialData::MovedReferenceInitialData | BGSSaveLoadInitialData.obj | debug, upstream name already matches, high
-S84eb50* S84eb50::MovedReferenceInitialData_MovedReferenceInitialData()
+MovedReferenceInitialData* MovedReferenceInitialData::MovedReferenceInitialData_MovedReferenceInitialData()
 {
-    ((Base84eac0*)this)->ReferenceLocationInitialData_ReferenceLocationInitialData();
+    ((ReferenceLocationInitialData*)this)->ReferenceLocationInitialData_ReferenceLocationInitialData();
     m.ClearNumericIDIndex();
     return this;
 }
@@ -386,7 +386,7 @@ S84eb50* S84eb50::MovedReferenceInitialData_MovedReferenceInitialData()
 class GameFileBuf
 {
   public:
-    void FUN_00846300(void* apBuffer, unsigned int aiBytes);
+    void BGSSaveLoadFile_Read(void* apBuffer, unsigned int aiBytes);
 };
 
 unsigned int __cdecl BGSSaveLoadInitialData_GetInitialDataTypeDataSize(int aeType);
@@ -405,7 +405,7 @@ unsigned int __cdecl BGSSaveLoadInitialData_LoadInitialDataStruct_0(GameFileBuf*
         return 0;
     }
     unsigned int uiModule3 = BGSSaveLoadInitialData_GetInitialDataTypeDataSize(aeType);
-    apFile->FUN_00846300(acBuffer, uiModule3);
+    apFile->BGSSaveLoadFile_Read(acBuffer, uiModule3);
     return (unsigned int)BGSSaveLoadInitialData_LoadInitialDataStruct(acBuffer, aeType, apInitialDataBuffer);
 }
 
@@ -435,7 +435,7 @@ TESForm* __cdecl BGSSaveLoadInitialData_CreateReference(unsigned int aiFormID, R
         {
             if (!form)
                 form = TESForm_GetFormByNumericID(aiFormID);
-            if (g_dataHandler->FUN_00469860(apReferenceInitialData->m_uiBaseFormID))
+            if (g_dataHandler->TESDataHandler_IsFormIDCreated(apReferenceInitialData->m_uiBaseFormID))
                 apReferenceInitialData->m_uiBaseFormID = 0;
             TESBoundObject* bound = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apReferenceInitialData->m_uiBaseFormID));
             if (!bound)
@@ -522,7 +522,7 @@ struct BGSSaveLoadGame_SubAccessor
     unsigned short AddFormID(unsigned int);
 };
 
-struct FUN_00853570_shell
+struct BGSNumericIDIndex_View2 // src: XBOX_RETAIL_PDB 0x82600f10 (old: FUN_00853570_shell)
 {
     void BGSNumericIDIndex_SetNumericID(unsigned int);
 };
@@ -621,7 +621,7 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
     case INITIAL_DATA_TYPE_INITIAL_DATA_EXTERIOR_CELL_CHAR: {
         ExteriorCellCharData data;
         TESObjectCELL* cell = (TESObjectCELL*)apForm;
-        data.worldID = ((BGSSaveLoadGame_SubAccessor*)g_BGSSaveLoadGame->GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+        data.worldID = ((BGSSaveLoadGame_SubAccessor*)g_BGSSaveLoadGame->TESForm_GetFormID())
                            ->AddFormID(cell->GetParentWorldSpace()->GetFormID());
         data.cellX = (char)cell->GetCellGridX();
         data.cellY = (char)cell->GetCellGridY();
@@ -632,7 +632,7 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
     case INITIAL_DATA_TYPE_INITIAL_DATA_EXTERIOR_CELL_SHORT: {
         ExteriorCellShortData data;
         TESObjectCELL* cell = (TESObjectCELL*)apForm;
-        data.worldID = ((BGSSaveLoadGame_SubAccessor*)g_BGSSaveLoadGame->GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+        data.worldID = ((BGSSaveLoadGame_SubAccessor*)g_BGSSaveLoadGame->TESForm_GetFormID())
                            ->AddFormID(cell->GetParentWorldSpace()->GetFormID());
         data.cellX = cell->GetCellGridX();
         data.cellY = cell->GetCellGridY();
@@ -654,7 +654,7 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
             cell = (TESForm*)pRefr->GetParentCell();
         }
         NiPoint3 pos3 = *pRefr->GetPos();
-        NiPoint3 rot_2 = *pRefr->FUN_00430830();
+        NiPoint3 rot_2 = *pRefr->TESObjectREFR_GetAngleOnReference();
         if (!cell)
         {
             if (!pRefr->GetStartingPosition(&pos3, &rot_2, &cell, 0))
@@ -665,12 +665,12 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
                     cell = (TESForm*)((TESObjectREFR*)g_thePlayer)->GetParentCell();
                 }
                 pos3 = *pRefr->GetPos();
-                rot_2 = *pRefr->FUN_00430830();
+                rot_2 = *pRefr->TESObjectREFR_GetAngleOnReference();
             }
         }
         RefLocData refData;
         refData.ReferenceLocationInitialData_ReferenceLocationInitialData();
-        ((FUN_00853570_shell*)&refData)->BGSNumericIDIndex_SetNumericID(cell->GetFormID());
+        ((BGSNumericIDIndex_View2*)&refData)->BGSNumericIDIndex_SetNumericID(cell->GetFormID());
         *(NiPoint3*)&refData.pos = pos3;
         *(NiPoint3*)&refData.rot = rot_2;
         apSaveGameBuffer->SaveData(&refData, 0x1b, 0);
@@ -685,9 +685,9 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
         }
         CreatedRefInitialData createdRefData;
         createdRefData.CreatedReferenceInitialData_CreatedReferenceInitialData();
-        ((FUN_00853570_shell*)&createdRefData)->BGSNumericIDIndex_SetNumericID(kLoc->GetFormID());
+        ((BGSNumericIDIndex_View2*)&createdRefData)->BGSNumericIDIndex_SetNumericID(kLoc->GetFormID());
         *(NiPoint3*)&createdRefData.base.pos = *((const TESObjectREFR*)pRefr)->GetPos();
-        *(NiPoint3*)&createdRefData.base.rot = *pRefr->FUN_00430830();
+        *(NiPoint3*)&createdRefData.base.rot = *pRefr->TESObjectREFR_GetAngleOnReference();
         TESBoundObject* baseObject3 = pRefr->GetObjectReference();
         if (pRefr->IsActor() && ((BGSChangeFlags*)&aiChangeFlags)->Test(0x40000))
         {
@@ -697,9 +697,9 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
                 baseObject3 = boundObj4;
             }
         }
-        ((FUN_00853570_shell*)&createdRefData.bound0)->BGSNumericIDIndex_SetNumericID(baseObject3->GetFormID());
+        ((BGSNumericIDIndex_View2*)&createdRefData.bound0)->BGSNumericIDIndex_SetNumericID(baseObject3->GetFormID());
         createdRefData.flags = 1;
-        if (pRefr->TESObjectREFR_GetRefPersists_005653d0())
+        if (pRefr->TESObjectREFR_GetRefPersists_2())
         {
             createdRefData.flags |= 2;
         }
@@ -722,7 +722,7 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
             locMain = (TESForm*)pRefr->GetParentCell();
         }
         NiPoint3 pos3 = *pRefr->GetPos();
-        NiPoint3 rot_2 = *pRefr->FUN_00430830();
+        NiPoint3 rot_2 = *pRefr->TESObjectREFR_GetAngleOnReference();
         if (!locMain)
         {
             if (!pRefr->GetStartingPosition(&pos3, &rot_2, &locMain, 0))
@@ -733,12 +733,12 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
                     locMain = (TESForm*)((TESObjectREFR*)g_thePlayer)->GetParentCell();
                 }
                 pos3 = *pRefr->GetPos();
-                rot_2 = *pRefr->FUN_00430830();
+                rot_2 = *pRefr->TESObjectREFR_GetAngleOnReference();
             }
         }
         MovedRefInitialData movedRefDataTmp;
         movedRefDataTmp.MovedReferenceInitialData_MovedReferenceInitialData();
-        ((FUN_00853570_shell*)&movedRefDataTmp)->BGSNumericIDIndex_SetNumericID(locMain->GetFormID());
+        ((BGSNumericIDIndex_View2*)&movedRefDataTmp)->BGSNumericIDIndex_SetNumericID(locMain->GetFormID());
         *(NiPoint3*)&movedRefDataTmp.base.pos = pos3;
         *(NiPoint3*)&movedRefDataTmp.base.rot = rot_2;
         NiPoint3 editorPos;
@@ -746,7 +746,7 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
         TESForm* editorCell = 0;
         if (pRefr->GetStartingPosition(&editorPos, &editorRot5, &editorCell, 0))
         {
-            ((FUN_00853570_shell*)&movedRefDataTmp.orig0)->BGSNumericIDIndex_SetNumericID(editorCell->GetFormID());
+            ((BGSNumericIDIndex_View2*)&movedRefDataTmp.orig0)->BGSNumericIDIndex_SetNumericID(editorCell->GetFormID());
             movedRefDataTmp.originalCellX = (short)(TruncateFloatToInt(editorPos.x) >> 12);
             movedRefDataTmp.originalCellY = (short)(TruncateFloatToInt(editorPos.y) >> 12);
         }
@@ -771,10 +771,10 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
         {
             unsigned int offsetBefore6;
             unsigned int bookmark8 = apSaveGameBuffer->StartVariableSizedValue();
-            offsetBefore6 = apSaveGameBuffer->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            offsetBefore6 = apSaveGameBuffer->TESForm_GetFormID();
             ((TESObjectREFRSaveAccess*)pRefr)->TESObjectREFR_SaveHavokData(apSaveGameBuffer);
-            unsigned int offsetAfter = apSaveGameBuffer->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            apSaveGameBuffer->SaveVariableSizedValue_00865ff0(offsetAfter - offsetBefore6, bookmark8);
+            unsigned int offsetAfter = apSaveGameBuffer->TESForm_GetFormID();
+            apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(offsetAfter - offsetBefore6, bookmark8);
         }
         else
         {
@@ -835,7 +835,7 @@ struct InitDataA
 };
 struct InitDataB
 {
-    void LoadFromSaveEntry(ExtCellShortData*);
+    void CellInitialData_Initialize(ExtCellShortData*);
 };
 struct InitDataC
 {
@@ -875,7 +875,7 @@ void BGSSaveLoadInitialData_LoadInitialDataStruct(BGSLoadFormBuffer* apBuffer, I
         ExtCellShortData kData;
         memcpy(&kData, apBuffer, uiSize);
         InitDataB* p = (InitDataB*)apInitialDataBuffer;
-        p->LoadFromSaveEntry(&kData);
+        p->CellInitialData_Initialize(&kData);
         break;
     }
     case INITIAL_DATA_TYPE_INITIAL_DATA_INTERIOR_CELL: {

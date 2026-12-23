@@ -116,7 +116,7 @@ public:
 
     RouletteMenu();
     void SetTile(int id, Tile* tile);
-    void __thiscall FUN_007b9020();
+    void __thiscall RouletteMenu_Destructor();
     void* __thiscall Destroy(unsigned int flags);
     bool SetBet(int);
     bool IsEyesListBelowThreshold(int);
@@ -135,11 +135,11 @@ public:
     void ResetBetChips();
     void SetBetChip();
     void DoEnter_007bed00(int, Tile*);
-    void DoIdle_007bd2a0();
+    void RouletteMenu_DoIdle();
     int GetMenuID_007b8f30();
     void DestroyFields_007b9000();
     NiNode* BlackJackMenu_SetupCamera();
     int FUN_0059bb30();
     Tile* FUN_00726070();
-    void FUN_00a1d910();
+    void Menu_StartFadeOut();
 };

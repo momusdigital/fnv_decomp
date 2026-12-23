@@ -296,9 +296,9 @@ extern __m128 DAT_010ec7f0;
 #include "../../../../../../include/hkQsTransform.h"
 
 
-struct S00e41100_LinearKeyTrack
+struct hkaDefaultAnimatedReferenceFrame_View2 // src: XBOX_RETAIL_PDB 0x82b56798 (old: S00e41100_LinearKeyTrack)
 {
-    virtual ~S00e41100_LinearKeyTrack();
+    virtual ~hkaDefaultAnimatedReferenceFrame_View2();
     hkVector4 m_kAxisEndPoints;
     hkVector4 m_unk20;
     float m_fAnimationDuration;
@@ -314,7 +314,7 @@ struct S00e41100_LinearKeyTrack
 // pdb: hkaDefaultAnimatedReferenceFrame::getReferenceFrame | hkaDefaultAnimatedReferenceFrame.obj | retail, upstream name already matches, high
 // pdb params: time, motionOut
 // pdb locals: motionOut_v, delta
-void S00e41100_LinearKeyTrack::hkaDefaultAnimatedReferenceFrame_getReferenceFrame(float time, hkQsTransform& motionOut)
+void hkaDefaultAnimatedReferenceFrame_View2::hkaDefaultAnimatedReferenceFrame_getReferenceFrame(float time, hkQsTransform& motionOut)
 {
     int last = m_numKeys - 1;
     float dt = m_fAnimationDuration / last;

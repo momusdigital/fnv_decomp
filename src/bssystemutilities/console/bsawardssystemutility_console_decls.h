@@ -61,7 +61,7 @@ FNV_STATIC_ASSERT(sizeof(IdleSystem) == 8);
 #endif
 #line 59
 
-extern DownloadableContentManager* DAT_011f7244;
+extern DownloadableContentManager* BSDLCSystemUtility_m_pInstance; // src: XBOX_RETAIL_PDB 0x8308e588 (old: DAT_011f7244)
 extern IdleSystem* DAT_011f7178;
 
 template <> __forceinline bool BSSimpleList<unsigned char*>::IsEmpty()

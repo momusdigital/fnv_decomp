@@ -11,14 +11,14 @@ struct KFModel
 struct NiPointer_KFModel
 {
     KFModel* m_pObject;
-    NiPointer_KFModel& UpdateState_0044b070(KFModel* pObject);
+    NiPointer_KFModel& NiPointer_OperatorAssign_3(KFModel* pObject);
 };
 
 // @fnv 0x0044b070
-// src: GUESS 0x0044b070 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82510f28
 // pdb: NiPointer<KFModel>::operator= | ModelLoader.obj | debug, call graph, high
 // pdb params: pObject
-NiPointer_KFModel& NiPointer_KFModel::UpdateState_0044b070(KFModel* pObject)
+NiPointer_KFModel& NiPointer_KFModel::NiPointer_OperatorAssign_3(KFModel* pObject)
 {
     if (m_pObject != pObject)
     {
@@ -41,13 +41,13 @@ struct LoadedFile
 struct NiPointer_LoadedFile
 {
     LoadedFile* m_pObject;
-    NiPointer_LoadedFile& AssignRetainedObject_0044b220(LoadedFile* pObject);
+    NiPointer_LoadedFile& NiPointer_OperatorAssign_4(LoadedFile* pObject);
 };
 // @fnv 0x0044b220
-// src: GUESS 0x0044b220 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x8229b9b8
 // pdb: NiPointer<LoadedFile>::operator= | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: pObject
-NiPointer_LoadedFile& NiPointer_LoadedFile::AssignRetainedObject_0044b220(LoadedFile* pObject)
+NiPointer_LoadedFile& NiPointer_LoadedFile::NiPointer_OperatorAssign_4(LoadedFile* pObject)
 {
     if (m_pObject != pObject)
     {
@@ -265,7 +265,7 @@ struct BSBase
     BSBase(int aePriority);
 };
 
-struct FUN_00c3c590 : BSBase
+struct QueuedFile_View8 : BSBase // src: EXE 0x010c1524 (old: FUN_00c3c590)
 {
     virtual void vfn_0();
     virtual void vfn_4();
@@ -273,13 +273,14 @@ struct FUN_00c3c590 : BSBase
     RefPtr m_1c;
     int m_20;
     int m_24;
-    FUN_00c3c590(int aePriority);
+    QueuedFile_View8(int aePriority);
 };
 
 // @fnv 0x00c3c590
+// src: XBOX_DEBUG_PDB 0x830b8be0
 // pdb: QueuedFile::QueuedFile | QueuedFiles.obj | debug, call graph, high
 // pdb params: aePriority
-FUN_00c3c590::FUN_00c3c590(int aePriority) : BSBase(aePriority)
+QueuedFile_View8::QueuedFile_View8(int aePriority) : BSBase(aePriority)
 {
     RefPtr* p;
     RefObj* kObj;

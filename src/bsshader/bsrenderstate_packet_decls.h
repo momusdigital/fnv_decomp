@@ -40,7 +40,7 @@ class GraphicsRenderer
     BSRenderStateDevice* device;
 };
 extern GraphicsRenderer* g_pkRenderer;
-extern int DAT_011ff9d8[];
+extern int g_pRenderState[]; // src: XBOX_RETAIL_PDB 0x83098974 (old: DAT_011ff9d8)
 extern unsigned int DAT_011ffa9c;
 extern unsigned int DAT_011ffcd0;
 #endif

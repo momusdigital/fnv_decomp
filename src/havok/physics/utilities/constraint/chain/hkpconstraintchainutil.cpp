@@ -5,7 +5,7 @@
 #include "../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../include/hkMemoryRouter.h"
 
-struct CallTarget_00e5c370
+struct hkArrayBase_View6 // src: XBOX_RETAIL_PDB 0x82b77f30 (old: CallTarget_00e5c370)
 {
     int InsertAndDelete(int, int, int, int, int);
 };
@@ -19,7 +19,7 @@ int SearchObject::ProcessAndReturnValue_00e5c420(unsigned int auiParam0, unsigne
                                unsigned int auiParam3)
 {
     unsigned int callResult0 =
-        (unsigned int)((CallTarget_00e5c370*)this)
+        (unsigned int)((hkArrayBase_View6*)this)
             ->InsertAndDelete((int)auiParam0, (int)auiParam1, (int)0u, (int)auiParam2, (int)auiParam3);
     return (int)callResult0;
 }
@@ -52,10 +52,10 @@ struct DispatchTarget
 
 struct OutObject
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
-struct FUN_00e5c460_cls
+struct hkpConstraintChainInstance_View2 // src: XBOX_RETAIL_PDB 0x82b78008 (old: FUN_00e5c460_cls)
 {
     int unk00;
     int unk04;
@@ -76,18 +76,18 @@ struct FUN_00e5c460_cls
     void hkpConstraintChainInstance_insertEntityAtFront(OutObject* entity);
 };
 
-// Gets an hkMemoryRouter, passes its allocator to m_38.CallWithFlag, then calls FUN_00c90510 on a1.
+// Gets an hkMemoryRouter, passes its allocator to m_38.CallWithFlag, then calls hkReferencedObject_addReference on a1.
 // @fnv 0x00e5c460
 // src: HAVOK_LIB 0x00e5c460
 // pdb: hkpConstraintChainInstance::insertEntityAtFront | hkpConstraintChainUtil.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: assertBuf, ostr
-void FUN_00e5c460_cls::hkpConstraintChainInstance_insertEntityAtFront(OutObject* entity)
+void hkpConstraintChainInstance_View2::hkpConstraintChainInstance_insertEntityAtFront(OutObject* entity)
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     void* pValue = pHolder->m_heap;
     m_38.CallWithFlag(pValue, 0, &entity);
-    entity->FUN_00c90510();
+    entity->hkReferencedObject_addReference();
 }
 
 #include <xmmintrin.h>

@@ -133,12 +133,13 @@ struct NiPSysSphericalCollider : NiRefObject
     char _pad[0x20];
     NiRefObject* m_ptr;
     char _pad2[0xB0 - 0x2C];
-    void* FUN_00c28200(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // Releases m_ptr, runs the base destructor, and frees this with _delete when flags has bit 0 set; returns this.
 // @fnv 0x00c28200
+// src: XBOX_RETAIL_PDB 0x82884fb8
 // pdb: NiPSysSphericalCollider::`scalar deleting destructor' | NiPSysSphericalCollider.obj | retail, object-file run extension, low
-void* NiPSysSphericalCollider::FUN_00c28200(unsigned int flags)
+void* NiPSysSphericalCollider::ScalarDeletingDestructor(unsigned int flags)
 {
     if (m_ptr)
         m_ptr->DecRefCount();
@@ -305,7 +306,7 @@ struct SphericalColliderReader : NiPSysCollider
     {
         return *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x30);
     }
-    void FUN_00c32900(NiStream& stream);
+    void NiPSysCollider_SaveBinary(NiStream& stream);
     void ReadSphericalCollider(NiStream& stream);
 };
 // Reads the base collider data, then reads the link id and radius float from the stream.
@@ -314,7 +315,7 @@ struct SphericalColliderReader : NiPSysCollider
 // pdb params: kStream
 void SphericalColliderReader::ReadSphericalCollider(NiStream& stream)
 {
-    FUN_00c32900(stream);
+    NiPSysCollider_SaveBinary(stream);
     stream.SaveLinkID(reinterpret_cast<const NiObject*>(linkId()));
     stream.Istr().Write(&radius());
 }
@@ -348,8 +349,8 @@ void NiPSysSphericalCollider::ResolveSphericalCollision(float fInitialTime, NiPS
 }
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const void*);
-char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
-char* __cdecl NiGetViewerString_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_11(const char*, const char*);
+char* __cdecl NiGetViewerString_9(const char*, float);
 extern const char DAT_010be8cc[];
 extern const char DAT_01015a9c[];
 extern const char DAT_0102909c[];
@@ -386,8 +387,8 @@ void ColliderInfo::NiPSysSphericalCollider_GetViewerStrings(StrArr* pkStrings)
 {
     AppendProperties(pkStrings);
     pkStrings->AppendInline(NiViewerStrings_NiGetViewerString_Title(NiPSysSphericalCollider_ms_RTTI));
-    pkStrings->AppendInline(NiGetViewerString_00a7d5e0(DAT_010be8cc, info ? info->name : DAT_0102909c));
-    pkStrings->AppendInline(NiGetViewerString_00a7d550(DAT_01015a9c, radius));
+    pkStrings->AppendInline(NiGetViewerString_11(DAT_010be8cc, info ? info->name : DAT_0102909c));
+    pkStrings->AppendInline(NiGetViewerString_9(DAT_01015a9c, radius));
 }
 
 struct SphericalColliderComparison
@@ -491,10 +492,10 @@ struct SphereCollision
     NiAVObject* node;
     float radius, scaledRadius, squaredRadius;
     CollisionVector center;
-    SphereCollision* FUN_00c32450(float, float&, CollisionParticles*, unsigned short);
+    SphereCollision* NiPSysCollider_Resolve(float, float&, CollisionParticles*, unsigned short);
     SphereCollision* TestSphereCollision(float, float&, CollisionParticles*, unsigned short);
 };
-// Tests if a particle at the given index hits this sphere, updating earliest and hitPoint if so, then delegates to FUN_00c32450.
+// Tests if a particle at the given index hits this sphere, updating earliest and hitPoint if so, then delegates to NiPSysCollider_Resolve.
 // @fnv 0x00c27b40
 // pdb: NiPSysSphericalCollider::Resolve | NiPSysSphericalCollider.obj | retail, object-file run extension, low
 // pdb params: fInitialTime, fCollisionTime, pkData, usCurParticle
@@ -535,7 +536,7 @@ SphereCollision* SphereCollision::TestSphereCollision(float time, float& earlies
             }
         }
     }
-    SphereCollision* result = FUN_00c32450(time, earliest, data, index);
+    SphereCollision* result = NiPSysCollider_Resolve(time, earliest, data, index);
     return result ? result : (hit ? this : 0);
 }
 
@@ -561,7 +562,7 @@ struct ColliderMatrix
     }
 };
 extern const NiPoint3 NiPoint3_ZERO;
-extern const ColliderMatrix DAT_011a9448;
+extern const ColliderMatrix NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 struct PlanarColliderUpdate
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
@@ -587,10 +588,10 @@ void PlanarColliderUpdate::Update()
         (node && (cachedNode != node->m_kWorld || cachedOwner != owner->GetNode()->m_kWorld)))
     {
         memcpy(&center, &NiPoint3_ZERO, sizeof(center));
-        rotation = DAT_011a9448;
+        rotation = NiMatrix3_IDENTITY;
         ColliderNormal normal = ColliderNormal::Cross(
             reinterpret_cast<const CollisionVector&>(axis2), reinterpret_cast<const CollisionVector&>(axis1));
-        reinterpret_cast<NiPoint3&>(normal).Unitize_004a0c10();
+        reinterpret_cast<NiPoint3&>(normal).NiPoint3_Unitize_2();
         float w = width;
         float h = height;
         if (node)
@@ -605,7 +606,7 @@ void PlanarColliderUpdate::Update()
             memcpy(&center, &relative.m_Translate, sizeof(center));
             rotation = reinterpret_cast<const ColliderMatrix&>(relative.m_Rotate.m_pEntry[0][0]);
             static_cast<CollisionVector&>(normal) = rotation * normal;
-            reinterpret_cast<NiPoint3&>(normal).Unitize_004a0c10();
+            reinterpret_cast<NiPoint3&>(normal).NiPoint3_Unitize_2();
             w *= relative.m_fScale;
             h *= relative.m_fScale;
             memcpy(&cachedNode, &nodeWorld, sizeof(cachedNode));
@@ -622,7 +623,7 @@ void PlanarColliderUpdate::Update()
 }
 
 extern const ColliderMatrix DAT_011f4248;
-extern const char DAT_010be834[];
+extern const char NiPSysSphericalCollider_vftable[]; // src: EXE 0x010be834 (old: DAT_010be834)
 // The shared collider has no constructor entry point for this initializer.
 extern "C" void InitializeColliderBase();
 
@@ -640,7 +641,7 @@ Collider* Collider::NiPSysSphericalCollider_NiPSysSphericalCollider(float fBounc
     p->node = (NiAVObject*)pkColliderObj;
     p->radius = 1.0f;
     p->squaredRadius = 1.0f;
-    *(const void**)this = DAT_010be834;
+    *(const void**)this = NiPSysSphericalCollider_vftable;
     p->center = reinterpret_cast<const ColliderPoint&>(NiPoint3_ZERO);
     if (fRadius >= 0.0f)
         p->radius = fRadius;

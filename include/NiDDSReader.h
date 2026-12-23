@@ -17,10 +17,10 @@ public:
     void Lock();
     void Unlock();
 
-    __declspec(noinline) bool IsValidBitDepth(unsigned int uiRedMask, unsigned int uiGreenMask,
+    __declspec(noinline) bool NiDDSReader_ValidateRGBABitmasks(unsigned int uiRedMask, unsigned int uiGreenMask,
                                             unsigned int uiBlueMask, unsigned int uiAlphaMask,
                                             unsigned int uiBitsPerPixel);
     NiPixelFormat NormalizePixelFormat(NiPixelFormat kFormat);
-    bool ReadHeader_00a8c1e0(NiBinaryStream& kIst, unsigned int& uiWidth, unsigned int& uiHeight,
+    bool NiDDSReader_ReadHeader(NiBinaryStream& kIst, unsigned int& uiWidth, unsigned int& uiHeight,
                       NiPixelFormat& kFormat, bool& bMipmap, unsigned int& uiFaces);
 };

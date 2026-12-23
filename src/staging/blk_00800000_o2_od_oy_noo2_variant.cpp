@@ -9,9 +9,9 @@
 // Read a vector property from this object into an aligned local and hand it to a setter on
 // the target passed in.
 
-void __cdecl FUN_00458620(void* apTarget, const hkVector4& arVector);
+void __cdecl HK2NI_2(void* apTarget, const hkVector4& arVector);
 
-struct VectorSourceB00
+struct bhkCharacterController_View14 // src: XBOX_DEBUG_PDB 0x82b2cde0 (old: VectorSourceB00)
 {
     void SubtractVectors(hkVector4& arPos);
     void bhkCharacterController_GetPosition(void* arPos);
@@ -24,11 +24,11 @@ struct VectorSourceB00
 // pdb: bhkCharacterController::GetPosition | MagicBoltProjectile.obj | debug, call graph, high
 // pdb params: arPos
 // pdb locals: hkp
-void VectorSourceB00::bhkCharacterController_GetPosition(void* arPos)
+void bhkCharacterController_View14::bhkCharacterController_GetPosition(void* arPos)
 {
     hkVector4 kVector;
     SubtractVectors(kVector);
-    FUN_00458620(arPos, kVector);
+    HK2NI_2(arPos, kVector);
 }
 #pragma strict_gs_check(pop)
 
@@ -131,17 +131,17 @@ struct xWorld
 };
 
 struct xCell;
-xWorld* __fastcall xFUN_004543c0(xCell*);
+xWorld* __fastcall TESObjectCELL_GetbhkWorld_2(xCell*);
 struct xOwner
 {
     xFilter bhkCharacterController_GetCollisionFilter();
 };
 struct xActor;
 float __fastcall xFUN_0070c3b0(xActor*);
-void* xFUN_004b5820(void*);
-void* xFUN_004b59f0(void*);
-void* xFUN_004b5a80(void*);
-xActor* xFUN_0056f930(void*);
+void* GetAVObjectForCollidable(void*);
+void* hkpGetRigidBody_2(void*);
+void* bhkEntity_Getbhk(void*);
+xActor* TESObjectREFR_FindReferenceFor3D_2(void*);
 struct xShooterV
 {
     virtual void v0();
@@ -354,10 +354,10 @@ struct xActor
     virtual void v192();
     virtual void FUN_304(xP3, void*, xActor*, int);
     xCell* FUN_008d6f30();
-    float TESObjectREFR_GetScale_00567400();
-    xFilter FUN_00931ed0();
-    xOwner* FUN_009306d0();
-    xShooterV* FUN_009185e0();
+    float TESObjectREFR_GetScale_2();
+    xFilter MobileObject_DeleteCurrentProcess();
+    xOwner* MobileObject_GetCharController_2();
+    xShooterV* TrespassPackage_GetWarningMaxLevel();
     void MagicProjectile_CheckShotBehindWall();
 };
 
@@ -369,7 +369,7 @@ extern xActor* xg_player_11dea3c;
 void xActor::MagicProjectile_CheckShotBehindWall()
 {
     void* EFFECT = FUN_1d0();
-    if ((FUN_009185e0() && FUN_009185e0()->FUN_2c() != xg_player_11dea3c) || !EFFECT)
+    if ((TrespassPackage_GetWarningMaxLevel() && TrespassPackage_GetWarningMaxLevel()->FUN_2c() != xg_player_11dea3c) || !EFFECT)
         return;
     xPick PICK;
     xP3 PLPOS;
@@ -377,31 +377,31 @@ void xActor::MagicProjectile_CheckShotBehindWall()
     xP3 DIR;
     MYPOS = *FUN_1f4();
     PLPOS = *xg_player_11dea3c->FUN_1f4();
-    PLPOS.z = PLPOS.z + xFUN_0070c3b0(xg_player_11dea3c) * xg_player_11dea3c->TESObjectREFR_GetScale_00567400();
+    PLPOS.z = PLPOS.z + xFUN_0070c3b0(xg_player_11dea3c) * xg_player_11dea3c->TESObjectREFR_GetScale_2();
     DIR = MYPOS - PLPOS;
-    xOwner* OWNER = FUN_009306d0();
+    xOwner* OWNER = MobileObject_GetCharController_2();
     xFilter FILTER(0);
     if (OWNER)
         FILTER = OWNER->bhkCharacterController_GetCollisionFilter();
     else
-        FILTER = xg_player_11dea3c->FUN_00931ed0();
+        FILTER = xg_player_11dea3c->MobileObject_DeleteCurrentProcess();
     PICK.bhkPickData_SetFilter(FILTER);
     PICK.bhkPickData_SetFrom(&PLPOS);
     PICK.bhkPickData_SetTo(PLPOS + DIR);
     xAllHits HITS;
     PICK.bhkPickData_SetAllCollector(&HITS);
     bool DONE = false;
-    if (xg_player_11dea3c->FUN_008d6f30() && xFUN_004543c0(xg_player_11dea3c->FUN_008d6f30())->FUN_c8(&PICK))
+    if (xg_player_11dea3c->FUN_008d6f30() && TESObjectCELL_GetbhkWorld_2(xg_player_11dea3c->FUN_008d6f30())->FUN_c8(&PICK))
     {
         bool GO = true;
         for (int I = 0; GO && I < HITS.TESDataHandler_GetWorldSpaceList()->FUN_00726070() && !DONE; I++)
         {
             xHitInfo INFO(HITS.TESDataHandler_GetWorldSpaceList()->GetEntryAt(I));
-            void* OBJ = xFUN_004b5820(INFO.m_50);
+            void* OBJ = GetAVObjectForCollidable(INFO.m_50);
             if (OBJ)
             {
-                void* FormRecordHeader = xFUN_004b5a80(xFUN_004b59f0(INFO.m_50));
-                xActor* ACTOR = xFUN_0056f930(OBJ);
+                void* FormRecordHeader = bhkEntity_Getbhk(hkpGetRigidBody_2(INFO.m_50));
+                xActor* ACTOR = TESObjectREFR_FindReferenceFor3D_2(OBJ);
                 if (ACTOR != xg_player_11dea3c && ACTOR != this && !ACTOR->FUN_100() && FormRecordHeader)
                 {
                     xP3 HITPOS = PLPOS + DIR * INFO.m_10;
@@ -416,9 +416,9 @@ void xActor::MagicProjectile_CheckShotBehindWall()
 extern const float runtimeFloatSettingDefault662;
 struct ImpactValue
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Setting_Float_2();
 };
-extern ImpactValue DAT_011ce3e4, DAT_011cecac, DAT_011cf9d4, DAT_011ce798, DAT_011cf114, DAT_011ce224;
+extern ImpactValue fProjectileKnockMultTrap, fProjectileKnockMultBiped, fProjectileKnockMultProp, DAT_011ce798, fProjectileKnockMinMass, fProjectileCollisionImpulseScale; // src: XBOX_RETAIL_PDB 0x830176b4 (old: DAT_011ce3e4)
 struct ImpactState
 {
     void __thiscall FUN_00483710();
@@ -432,8 +432,8 @@ struct __declspec(align(16)) ImpactVector
 {
     __m128 coordinates;
     void __thiscall FUN_006815c0();
-    void __thiscall FUN_005dbf20(float);
-    void __thiscall normalize3_0062aea0();
+    void __thiscall hkSimdReal_Constructor(float);
+    void __thiscall hkVector4_normalize3();
     void __thiscall hkVector4_mul4(ImpactVector*);
 };
 extern void __cdecl NI2HK(ImpactVector*, const float*);
@@ -508,33 +508,33 @@ void ImpactOwner::MagicProjectile_ApplyCollisionForce(float x, float y, float z,
         switch (type.CFilter_GetLayer())
         {
         case 14:
-            scale *= *DAT_011ce3e4.Setting_Float_00403e20();
+            scale *= *fProjectileKnockMultTrap.Setting_Float_2();
             break;
         case 8:
         case 29:
-            scale *= *DAT_011cecac.Setting_Float_00403e20();
+            scale *= *fProjectileKnockMultBiped.Setting_Float_2();
             break;
         case 2:
         case 10:
-            scale *= *DAT_011cf9d4.Setting_Float_00403e20();
+            scale *= *fProjectileKnockMultProp.Setting_Float_2();
             break;
         default:
-            scale *= *DAT_011ce798.Setting_Float_00403e20();
+            scale *= *DAT_011ce798.Setting_Float_2();
             break;
         }
         float weight = object->bhkRigidBody_GetMass();
-        if (weight < *DAT_011cf114.Setting_Float_00403e20())
-            scale = weight / *DAT_011cf114.Setting_Float_00403e20() * scale;
-        scale *= *DAT_011ce224.Setting_Float_00403e20();
+        if (weight < *fProjectileKnockMinMass.Setting_Float_2())
+            scale = weight / *fProjectileKnockMinMass.Setting_Float_2() * scale;
+        scale *= *fProjectileCollisionImpulseScale.Setting_Float_2();
         ImpactVector direction;
         direction.FUN_006815c0();
         NI2HK(&direction, &dx);
         ImpactVector position;
         position.FUN_006815c0();
         NI2HK(&position, &x);
-        direction.normalize3_0062aea0();
+        direction.hkVector4_normalize3();
         ImpactVector amount;
-        amount.FUN_005dbf20(scale);
+        amount.hkSimdReal_Constructor(scale);
         direction.hkVector4_mul4(&amount);
         state->FUN_00483710();
         object->Bipedanim_GetReferenceFlagsOrZero(&direction, &position)->ApplyVirtualCall();
@@ -562,25 +562,25 @@ struct xSound
     xSound();
     ~xSound();
     xSound& operator=(const xSound&);
-    bool FUN_00ad8ce0();
-    void FUN_00ad8d10();
+    bool BSSoundHandle_IsValid();
+    void BSSoundHandle_Release();
     int m_iWordAt00, m_iWordAt04, m_8;
 };
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 extern xFltSetting xg_11d16f8;
 extern xFltSetting xg_11d1c28;
 extern const float xg_107a510;
-void xFUN_0080fae0(float);
+void MagicProjectile_AddTrackedProjectile(float);
 struct xRadius
 {
-    float FUN_009b0bd0();
+    float BGSExplosion_GetForce();
 };
 struct xSndForm
 {
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
 };
 struct xEffect
 {
@@ -592,7 +592,7 @@ struct xCtl
 };
 struct xCell
 {
-    void FUN_00548230(void*, bool);
+    void TESObjectCELL_AddReference(void*, bool);
 };
 struct xOwner
 {
@@ -601,7 +601,7 @@ struct xOwner
 struct xA
 {
     virtual void a0();
-    virtual void FUN_00484b60(unsigned int);
+    virtual void TESForm_AddChange(unsigned int);
     int m_iWordAt04, m_8, m_iThirdValue, m_10, m_14;
 };
 struct xB
@@ -646,11 +646,11 @@ struct xProj : xBase
     void MagicProjectile_Load3D(int);
     void ResetProjectileIdleAnimation();
     void MagicBallProjectile_InitHavok();
-    xCtl* FUN_009306d0();
+    xCtl* MobileObject_GetCharController_2();
     xCell* FUN_008d6f30();
     xSound PlaySoundByFormID(void*, int, unsigned int, int);
     void MagicProjectile_CheckShotBehindWall();
-    xActorV* FUN_009185e0();
+    xActorV* TrespassPackage_GetWarningMaxLevel();
 };
 // @fnv 0x0080f810
 // pdb: MagicBallProjectile::MagicBallProjectile | MagicBallProjectile.obj | debug, call graph, high
@@ -658,7 +658,7 @@ struct xProj : xBase
 // pdb locals: initVelocity, pcaster, isoundFileID
 xProj::xProj(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, xP3 aOrigin, xP3 aRotation, void* apData3D, xOwner* apLight) : xBase(apCaster, apSpell, apDominantEffect, apAVEffect, aOrigin, aRotation)
 {
-    m_88 = ((xRadius*)GetAVEffect())->FUN_009b0bd0() * *xg_11d16f8.Setting_Float_00403e20();
+    m_88 = ((xRadius*)GetAVEffect())->BGSExplosion_GetForce() * *xg_11d16f8.Setting_Float_2();
     m_ac = 0;
     m_a8 = 0.0f;
     m_b0 = 1.0f;
@@ -670,13 +670,13 @@ xProj::xProj(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, xP
     ResetProjectileIdleAnimation();
     MagicBallProjectile_InitHavok();
     xVec4 V(-xg_107a510, 0.0f, 0.0f, 0.0f);
-    FUN_009306d0()->bhkCharacterProxy_SetLinearVelocity(&V);
-    FUN_008d6f30()->FUN_00548230(this, false);
+    MobileObject_GetCharController_2()->bhkCharacterProxy_SetLinearVelocity(&V);
+    FUN_008d6f30()->TESObjectCELL_AddReference(this, false);
     if (GetAVEffect()->BGSProjectile_GetExplosion())
     {
-        void* NAME = GetAVEffect()->BGSProjectile_GetExplosion()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        if (m_b4.FUN_00ad8ce0())
-            m_b4.FUN_00ad8d10();
+        void* NAME = GetAVEffect()->BGSProjectile_GetExplosion()->TESForm_GetFormID();
+        if (m_b4.BSSoundHandle_IsValid())
+            m_b4.BSSoundHandle_Release();
         m_b4 = PlaySoundByFormID(NAME, 1, 0x40000102, 1);
     }
     if (apLight)
@@ -685,9 +685,9 @@ xProj::xProj(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, xP
         m_c0 = apLight;
     }
     MagicProjectile_CheckShotBehindWall();
-    void* SHOOTER = FUN_009185e0() ? FUN_009185e0()->FUN_2c() : 0;
+    void* SHOOTER = TrespassPackage_GetWarningMaxLevel() ? TrespassPackage_GetWarningMaxLevel()->FUN_2c() : 0;
     if (SHOOTER != xg_player_11dea3c)
-        xFUN_0080fae0(*xg_11d1c28.Setting_Float_00403e20());
-    FUN_00484b60(0x10000000);
+        MagicProjectile_AddTrackedProjectile(*xg_11d1c28.Setting_Float_2());
+    TESForm_AddChange(0x10000000);
 }
 }  // namespace fnv_0080f810

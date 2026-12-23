@@ -9,10 +9,10 @@ class BGSTextureSet;
 void BGSTextureSet_ClearNullTextureSet();
 BGSTextureSet* __cdecl BGSTextureSet_GetNullTextureSet();
 void __cdecl _Deallocate(void*);
-struct S591140
+struct MESSAGEBOX_BUTTON // src: XBOX_DEBUG_PDB 0x82732a58 (old: S591140)
 {
-    void FUN_00591170();
-    void* FUN_00591140(unsigned int);
+    void MESSAGEBOX_BUTTON_Destructor();
+    void* MESSAGEBOX_BUTTON_ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
 struct Holder
@@ -36,10 +36,10 @@ struct Holder00592cc0
 
 float __cdecl BSMIN(float, float);
 extern float DAT_011f945c;
-extern float DAT_011f9460;
+extern float BSShaderManager_fEnvMapLODEnd; // src: XBOX_RETAIL_PDB 0x83092218 (old: DAT_011f9460)
 extern float DAT_011f9464;
-extern float DAT_011f9468;
-struct FUN_00b66c40_t
+extern float BSShaderManager_fEyeEnvMapLODEnd; // src: XBOX_RETAIL_PDB 0x83092220 (old: DAT_011f9468)
+struct BSShaderPPLightingProperty_View17 // src: XBOX_DEBUG_PDB 0x83155308 (old: FUN_00b66c40_t)
 {
     char pad00[0x20];
     unsigned int uiFlags;
@@ -52,20 +52,20 @@ struct FUN_00b66c40_t
 // src: XBOX_PDB 0x00b66c40
 // pdb: BSShaderPPLightingProperty::GetEnvMapLODFade | BSShaderPPLightingProperty.obj | debug, upstream name already matches, high
 // pdb locals: bcheckEyeEnvMap, fenvMapLODFade, bcheckEnvMap
-float FUN_00b66c40_t::BSShaderPPLightingProperty_GetEnvMapLODFade()
+float BSShaderPPLightingProperty_View17::BSShaderPPLightingProperty_GetEnvMapLODFade()
 {
-    bool bFadeInActive = (uiFlags & 0x80) > 0 && !((uiFlags2 & 0x800000) > 0) && DAT_011f9460 > 0.0f;
-    bool bFadeOut = (uiFlags & 0x20000) > 0 && !((uiFlags2 & 0x800000) > 0) && DAT_011f9468 > 0.0f;
+    bool bFadeInActive = (uiFlags & 0x80) > 0 && !((uiFlags2 & 0x800000) > 0) && BSShaderManager_fEnvMapLODEnd > 0.0f;
+    bool bFadeOut = (uiFlags & 0x20000) > 0 && !((uiFlags2 & 0x800000) > 0) && BSShaderManager_fEyeEnvMapLODEnd > 0.0f;
     float fResult = 1.0f;
     if (bFadeOut)
     {
         if (fTime < DAT_011f9464)
             fResult = 1.0f;
-        else if (fTime >= DAT_011f9468)
+        else if (fTime >= BSShaderManager_fEyeEnvMapLODEnd)
             fResult = 0.0f;
         else
         {
-            fResult = (fTime - DAT_011f9464) / (DAT_011f9468 - DAT_011f9464);
+            fResult = (fTime - DAT_011f9464) / (BSShaderManager_fEyeEnvMapLODEnd - DAT_011f9464);
             fResult = 1.0f - (1.0f < fResult ? 1.0f : fResult);
         }
     }
@@ -73,11 +73,11 @@ float FUN_00b66c40_t::BSShaderPPLightingProperty_GetEnvMapLODFade()
     {
         if (fTime < DAT_011f945c)
             fResult = 1.0f;
-        else if (fTime >= DAT_011f9460)
+        else if (fTime >= BSShaderManager_fEnvMapLODEnd)
             fResult = 0.0f;
         else
         {
-            fResult = (fTime - DAT_011f945c) / (DAT_011f9460 - DAT_011f945c);
+            fResult = (fTime - DAT_011f945c) / (BSShaderManager_fEnvMapLODEnd - DAT_011f945c);
             fResult = 1.0f - BSMIN(1.0f, fResult);
         }
     }
@@ -174,7 +174,7 @@ void FUN_00b66db0_Object::BSShaderPPLightingProperty_PrecacheTextures()
     }
 }
 
-extern float DAT_011f9458;
+extern float BSShaderManager_fSpecularLODEnd; // src: XBOX_RETAIL_PDB 0x83092210 (confidence: medium) (old: DAT_011f9458)
 extern float DAT_011f9454;
 
 class FUN_00b66b80_cls
@@ -209,17 +209,17 @@ class FUN_00b66b80_cls
 // pdb locals: balphaTest, palpha, bvertexcolors
 float FUN_00b66b80_cls::BSShaderPPLightingProperty_GetSpecularLODFade()
 {
-    bool ok = (m_20 & 1u) > 0 && !((m_24 & 0x800000u) > 0) && DAT_011f9458 > 0.0f;
+    bool ok = (m_20 & 1u) > 0 && !((m_24 & 0x800000u) > 0) && BSShaderManager_fSpecularLODEnd > 0.0f;
     float result = 1.0f;
     if (ok)
     {
         if (m_34 < DAT_011f9454)
             result = 1.0f;
-        else if (m_34 >= DAT_011f9458)
+        else if (m_34 >= BSShaderManager_fSpecularLODEnd)
             result = 0.0f;
         else
         {
-            float t = (m_34 - DAT_011f9454) / (DAT_011f9458 - DAT_011f9454);
+            float t = (m_34 - DAT_011f9454) / (BSShaderManager_fSpecularLODEnd - DAT_011f9454);
             result = 1.0f - (1.0f < t ? 1.0f : t);
         }
     }
@@ -313,7 +313,7 @@ struct FnvTarget
 
 extern "C" __declspec(dllimport) LONG __stdcall InterlockedDecrement(volatile LONG* p);
 
-struct FUN_00b66ad0_cls
+struct BSShaderPPLightingProperty_View16 // src: XBOX_RETAIL_PDB 0x8289afc0 (old: FUN_00b66ad0_cls)
 {
     int unk00;
     int unk04;
@@ -368,7 +368,7 @@ struct FUN_00b66ad0_cls
 // pdb: BSShaderPPLightingProperty::LoadTextureSet | BSShaderPPLightingProperty.obj | retail, upstream name already matches, high
 // pdb params: apcfilename, apTextureSet
 // pdb locals: ptexset, i, base, ioldMethod, psrc, pspecularfilename, ilen, pcubetex, psrctex
-void FUN_00b66ad0_cls::BSShaderPPLightingProperty_LoadTextureSet(int apcfilename, FnvTarget* apTextureSet)
+void BSShaderPPLightingProperty_View16::BSShaderPPLightingProperty_LoadTextureSet(int apcfilename, FnvTarget* apTextureSet)
 {
     if (apTextureSet == 0)
     {

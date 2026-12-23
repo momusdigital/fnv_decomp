@@ -9,7 +9,7 @@ public:
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
 
     static NiObject* __cdecl CreateObject();
 };

@@ -18,12 +18,12 @@ char* __cdecl hkString_strDup(const char* aString, void* apAllocator)
     return p;
 }
 
-extern void* g_01268358;
+extern void* s_emptyString; // src: XBOX_RETAIL_PDB 0x830feb10 (old: g_01268358)
 
 // @fnv 0x00cb0a60
 hkStringPtr::hkStringPtr() throw()
 {
-    m_stringAndFlag = static_cast<const char*>(g_01268358);
+    m_stringAndFlag = static_cast<const char*>(s_emptyString);
 }
 
 int __cdecl hkMemoryRouter_easyFree(int, int);

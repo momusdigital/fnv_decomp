@@ -59,18 +59,18 @@ void RepairMenu::UpdateRepairList()
     float y = 0.0f;
     if (reinterpret_cast<float*>(this)[0x274 / sizeof(float)] > 0.0)
     {
-        DAT_011d9e91 = true;
-        NiSinCos_004169a0(RandomFloatTwoPi(), x, y);
+        bupdate = true;
+        NiSinCos_2(RandomFloatTwoPi(), x, y);
         x *= reinterpret_cast<float*>(this)[0x274 / sizeof(float)];
         y *= reinterpret_cast<float*>(this)[0x274 / sizeof(float)];
     }
-    if (DAT_011d9e91)
+    if (bupdate)
     {
         ((Tile*)pMenu)->Set(4001, baseX + x, true);
         ((Tile*)pMenu)->Set(4002, baseY + y, true);
     }
     if (reinterpret_cast<float*>(this)[0x274 / sizeof(float)] == 0.0)
-        DAT_011d9e91 = false;
+        bupdate = false;
     reinterpret_cast<float*>(this)[0x274 / sizeof(float)] = 0.0f;
 }
 // Loads repair_menu.xml, stores the resulting RepairMenu, initializes its list and tiles, and returns the tile or null on failure.
@@ -87,37 +87,37 @@ Tile* RepairMenu::Create()
     if (pExistingMenu)
         delete pExistingMenu;
     pTile = pInterface->CombatController_GetCombatState()->ReadFile("Data\\Menus\\repair_menu.xml");
-    DAT_011da75c = (RepairMenu*)pTile->GetMenu();
-    if (DAT_011da75c && DAT_011da75c->GetClass() == RepairMenu_GetClassStatic())
+    RepairMenu_pMe = (RepairMenu*)pTile->GetMenu();
+    if (RepairMenu_pMe && RepairMenu_pMe->GetClass() == RepairMenu_GetClassStatic())
     {
-        DAT_011da75c->SetTileMenu((TileMenu*)pTile, false);
-        ((InventoryMenu*)DAT_011da75c)->Menu_SetRenderedMenu();
-        if (!DAT_011da75c->IsWellFormedMenu_007b5730())
+        RepairMenu_pMe->SetTileMenu((TileMenu*)pTile, false);
+        ((InventoryMenu*)RepairMenu_pMe)->Menu_SetRenderedMenu();
+        if (!RepairMenu_pMe->RepairMenu_IsWellFormedMenu())
         {
             Warning("MENUS: Repair Menu Creation Failed... Are your menu and art resources up to date?");
             return 0;
         }
         if (((TileListBoxCalls_repairmenu*)pTile)->GetFloat(4007) == 6006.0 || ((TileListBoxCalls_repairmenu*)pTile)->GetFloat(4007) == 102.0)
             pTile->Set(4013, Tile::GetInterfaceScale(), true);
-        DAT_011da75c->lbRepairList.Initialize(DAT_011da75c->pTiles[1], "RM_RepairListTemplate");
-        DAT_011da75c->lbRepairList.FUN_007a1930(false);
-        DAT_011da75c->pTiles[5]->SetTraitFloat(DAT_011da754, 1.0f);
-        DAT_011da75c->pTiles[10]->SetTraitFloat(DAT_011da754, 1.0f);
-        DAT_011da75c->SetMenuVisibility(true);
+        RepairMenu_pMe->lbRepairList.Initialize(RepairMenu_pMe->pTiles[1], "RM_RepairListTemplate");
+        RepairMenu_pMe->lbRepairList.FUN_007a1930(false);
+        RepairMenu_pMe->pTiles[5]->SetTraitFloat(RepairMenu_iUT_Value, 1.0f);
+        RepairMenu_pMe->pTiles[10]->SetTraitFloat(RepairMenu_iUT_Value, 1.0f);
+        RepairMenu_pMe->SetMenuVisibility(true);
         return pTile;
     }
     else
     {
-        if (DAT_011da75c && ((BSSimpleList<BGSPerkEntry*>*)DAT_011da75c)->GetNext())
-            delete DAT_011da75c;
+        if (RepairMenu_pMe && ((BSSimpleList<BGSPerkEntry*>*)RepairMenu_pMe)->GetNext())
+            delete RepairMenu_pMe;
     }
     return 0;
 }
 
 // Checks the 13 entries at offset 0x28 and returns true only if none of them is zero.
 // @fnv 0x007b5730
-// src: XBOX_PDB 0x007b5730
-bool RepairMenu::IsWellFormedMenu_007b5730()
+// src: XBOX_DEBUG_PDB 0x82a9bd98 (was XBOX_PDB)
+bool RepairMenu::RepairMenu_IsWellFormedMenu()
 {
     for (int iIndex = 0; iIndex < 13; ++iIndex)
     {
@@ -134,18 +134,18 @@ int RepairMenu_GetClassStatic()
     return 0x40b;
 }
 
-struct Box071ae60
+struct ListBox_View110 // src: XBOX_RETAIL_PDB 0x824f5c48 (old: Box071ae60)
 {
     unsigned int ListBox_ItemChange_NumUnfiltered();
 };
 // Retained: RepairMenu.h does not declare this handler (0x007b6a00).
-struct Standin007b6a00
+struct RepairMenu_View3 // src: XBOX_RETAIL_PDB 0x82579668 (old: Standin007b6a00)
 {
     char _00[0x48];
     Tile* _48;
     Tile* _4c;
     char _50[0x0C];
-    Box071ae60 _5c;
+    ListBox_View110 _5c;
     void RepairMenu_DoLeave(int aiID, Tile* apTarget);
 };
 // For ID 14, clears tile 0xFA3 on _4c and, when _5c.FUN_0071ae60() returns more than 1, also clears it on _48.
@@ -153,7 +153,7 @@ struct Standin007b6a00
 // src: XBOX_PDB 0x007b6a00
 // pdb: RepairMenu::DoLeave | RepairMenu.obj | retail, upstream name already matches, high
 // pdb params: aiID, apTarget
-void Standin007b6a00::RepairMenu_DoLeave(int aiID, Tile* apTarget)
+void RepairMenu_View3::RepairMenu_DoLeave(int aiID, Tile* apTarget)
 {
     if (aiID == 14)
     {
@@ -167,7 +167,7 @@ void Standin007b6a00::RepairMenu_DoLeave(int aiID, Tile* apTarget)
 
 void __cdecl PlayUISound(int);
 // Retained: RepairMenu.h does not declare the HandleMenuInput override.
-struct FUN_007b6a50_Host
+struct RepairMenu_View2 // src: XBOX_RETAIL_PDB 0x825785a8 (old: FUN_007b6a50_Host)
 {
     virtual void Vf0() = 0;
     virtual void Vf1() = 0;
@@ -179,7 +179,7 @@ struct FUN_007b6a50_Host
 // pdb: RepairMenu::DoGamepadUpEvent | RepairMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled
-bool FUN_007b6a50_Host::HandleButton(int aiButton, float afValue)
+bool RepairMenu_View2::HandleButton(int aiButton, float afValue)
 {
     bool bhandled = false;
     switch (aiButton)
@@ -193,13 +193,13 @@ bool FUN_007b6a50_Host::HandleButton(int aiButton, float afValue)
     return bhandled;
 }
 
-// Removes the tile with id 0xfa9 and clears DAT_011da75c.
+// Removes the tile with id 0xfa9 and clears RepairMenu_pMe.
 // @fnv 0x007b5770
 // pdb: RepairMenu::~RepairMenu | RepairMenu.obj | retail, upstream name already matches, high
 RepairMenu::~RepairMenu()
 {
     pTiles[8]->UpdateTrait(0xfa9);
-    DAT_011da75c = 0;
+    RepairMenu_pMe = 0;
 }
 
 struct HealthOwner
@@ -287,14 +287,15 @@ struct PlayerStub
 float GamePlayFormulas_GetRepairedCondition(void* aiRepairSkill, float afCondition1, float afCondition2, int* apiMinSkillNeeded);
 float BSMIN(float a, float b);
 
-extern HealthOwner* DAT_011da760;
+extern HealthOwner* RepairMenu_pBrokenItem; // src: XBOX_RETAIL_PDB 0x830731ec (old: DAT_011da760)
 extern PlayerStub* g_thePlayer;
 
 // @fnv 0x007b57f0
+// src: XBOX_RETAIL_PDB 0x825786a0
 // pdb: RepairMenu::InitFunc | RepairMenu.obj | debug, object-file gap fill, medium
 // pdb params: apTile, apItem
 // pdb locals: iminSkillNeeded, fitemHealth, fnewHealthPercent, fbrokenItemHealth
-void UpdateRepairTile(RepairTile* apTile, HealthOwner* apItem)
+void RepairMenu_InitFunc(RepairTile* apTile, HealthOwner* apItem)
 {
     if (!apTile || !apItem)
         return;
@@ -306,7 +307,7 @@ void UpdateRepairTile(RepairTile* apTile, HealthOwner* apItem)
     if (apItem->IsEquipped(false))
         apTile->children.GetAtPos(apTile->children.GetHeadPos())->SetInt(0xfa3, 1);
 
-    float fRepairHealth = DAT_011da760->GetHealthPercent(true);
+    float fRepairHealth = RepairMenu_pBrokenItem->GetHealthPercent(true);
     float fResult = 0.0f;
     int iOut = -1;
     fResult = GamePlayFormulas_GetRepairedCondition(g_thePlayer->skills.GetSkill(0x27), fRepairHealth, fHealthPercent, &iOut) / 100.0;
@@ -329,8 +330,8 @@ void RepairMenu::SetRepairMenuText(const char* astrMessage)
 }
 
 namespace fnv_007b6fb0 {
-extern RepairMenu* DAT_011da75c;
-extern int DAT_011da760;
+extern RepairMenu* RepairMenu_pMe; // src: XBOX_RETAIL_PDB 0x830731e8 (old: DAT_011da75c)
+extern int RepairMenu_pBrokenItem; // src: XBOX_RETAIL_PDB 0x830731ec (old: DAT_011da760)
 
 class RmSub
 {
@@ -353,15 +354,16 @@ class RmTile
 };
 
 // @fnv 0x007b6fb0
+// src: XBOX_RETAIL_PDB 0x82578608
 // pdb: StatsMenu::ToggleHealingMode | StatsMenu.obj | retail, call graph, low
 // pdb note: debug build links it to RepairMenu::ResetMenu
-void ResetRepairMenu()
+void RepairMenu_ResetMenu()
 {
-    reinterpret_cast<RmSub*>(&DAT_011da75c->lbRepairList)->vf1c();
-    DAT_011da760 = 0;
-    DAT_011da75c->HandleMouseoverTileAlt(0xe, 0);
-    reinterpret_cast<RmTile*>(DAT_011da75c->pTiles[8])->CallA(0xfa9);
-    reinterpret_cast<RmTile*>(DAT_011da75c->pTiles[8])->CallB(0xfa3, 0);
+    reinterpret_cast<RmSub*>(&RepairMenu_pMe->lbRepairList)->vf1c();
+    RepairMenu_pBrokenItem = 0;
+    RepairMenu_pMe->HandleMouseoverTileAlt(0xe, 0);
+    reinterpret_cast<RmTile*>(RepairMenu_pMe->pTiles[8])->CallA(0xfa9);
+    reinterpret_cast<RmTile*>(RepairMenu_pMe->pTiles[8])->CallB(0xfa3, 0);
 }
 }  // namespace fnv_007b6fb0
 
@@ -374,21 +376,21 @@ struct RepairInventory
 };
 struct RepairForm
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
     float TESObjectARMO_GetArmorRating();
     float TESObjectARMO_GetDamageThreshold();
 };
 struct RepairTile
 {
     void Tile_Set(int id, float value, int flag);
-    void FUN_00700320(int id, int value);
-    void Tile_Set_00a01350(int id, const char* apString);
-    void Tile_Set_00a01350(int id, const char* apString, int flag);
-    void Tile_Set_00a01350(int id, int apString);
+    void Tile_Set_2(int id, int value);
+    void Tile_Set_4(int id, const char* apString);
+    void Tile_Set_4(int id, const char* apString, int flag);
+    void Tile_Set_4(int id, int apString);
 };
 struct RepairString
 {
-    const char* FUN_00403df0(int);
+    const char* Setting_String_2(int);
 };
 struct RepairList
 {
@@ -405,28 +407,28 @@ struct RepairList
 };
 struct RepairHud
 {
-    int FUN_0066ef20(int);
+    int ActorValueOwner_GetClampedActorValue(int);
 };
 struct RepairManager
 {
     void InterfaceManager_SetCurrentFocusTarget();
     void InterfaceManager_TutorialManager_ShowMessage();
 };
-extern RepairInventory* DAT_011da760;
-extern int DAT_011da74c;
-extern RepairString DAT_011d2c7c;
-extern RepairString DAT_011d396c;
-extern RepairString DAT_011d20c4;
-extern RepairHud* DAT_011dea3c;
+extern RepairInventory* RepairMenu_pBrokenItem; // src: XBOX_RETAIL_PDB 0x830731ec (old: DAT_011da760)
+extern int RepairMenu_iUT_Title; // src: XBOX_RETAIL_PDB 0x830731d8 (old: DAT_011da74c)
+extern RepairString sInventoryDamage; // src: XBOX_RETAIL_PDB 0x8301a97c (old: DAT_011d2c7c)
+extern RepairString sInventoryDamageThreshold; // src: XBOX_RETAIL_PDB 0x8301a9a0 (old: DAT_011d396c)
+extern RepairString sInventoryDamageResistance; // src: XBOX_RETAIL_PDB 0x8301a994 (old: DAT_011d20c4)
+extern RepairHud* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern const double DAT_01017a40;
 extern const double DAT_01012060;
 extern const char DAT_01047008[];
-extern float __cdecl GetWeaponDamage(RepairForm*, float, int, int);
-extern float __cdecl FUN_004bd510(float, float);
-extern float __cdecl FUN_00646360(int, float);
-extern void __cdecl FUN_00406d30(char*, int, const char*);
-extern void __cdecl UpdateRepairTile();
-extern void __cdecl CompareSortEntries();
+extern float __cdecl CombatFormulas_CalcWeaponDamageForDisplay(RepairForm*, float, int, int);
+extern float __cdecl BSRoundToNearest(float, float);
+extern float __cdecl CombatFormulas_CalcArmorRating(int, float);
+extern void __cdecl BSstrcpy(char*, int, const char*);
+extern void __cdecl RepairMenu_InitFunc();
+extern void __cdecl RepairMenu_SortFunc();
 extern void __cdecl RepairMenu_Update();
 extern bool __cdecl InterfaceManager_Has360Controller();
 extern void __cdecl Interface_SetRepairMenuVisible(int, int, int);
@@ -441,80 +443,80 @@ extern int __stdcall RepairMenu_GetClassStatic(int);
 // pdb locals: pBrokenItemObject, fcondition, eFormId, pBrokenArmor, fBrokenDR, fBrokenDT, strtemp
 void __cdecl RepairMenu_InitRepairMenu(int apBrokenItem)
 {
-    if (DAT_011da75c != 0)
+    if (RepairMenu_pMe != 0)
     {
         if (apBrokenItem != 0)
         {
-            DAT_011da760 = reinterpret_cast<RepairInventory*>(apBrokenItem);
+            RepairMenu_pBrokenItem = reinterpret_cast<RepairInventory*>(apBrokenItem);
         }
-        float percent = DAT_011da760->ItemChange_GetItemHealth(1) / DAT_01017a40;
-        reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[4])->Tile_Set(0x1004, percent, 1);
-        reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[4])->FUN_00700320(0xfa3, 1);
-        RepairForm* form = DAT_011da760->FUN_0044ddc0();
-        int type = form->FUN_00401170();
+        float percent = RepairMenu_pBrokenItem->ItemChange_GetItemHealth(1) / DAT_01017a40;
+        reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[4])->Tile_Set(0x1004, percent, 1);
+        reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[4])->Tile_Set_2(0xfa3, 1);
+        RepairForm* form = RepairMenu_pBrokenItem->FUN_0044ddc0();
+        int type = form->TESForm_GetFormType();
         if (type == 0x28)
         {
-            reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])
-                ->Tile_Set_00a01350(DAT_011da74c, DAT_011d2c7c.FUN_00403df0(1));
-            reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])
-                ->FUN_00700320(DAT_011da754, (int)FUN_004bd510(GetWeaponDamage(form, percent, apBrokenItem, 0), 1.0f));
+            reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])
+                ->Tile_Set_4(RepairMenu_iUT_Title, sInventoryDamage.Setting_String_2(1));
+            reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])
+                ->Tile_Set_2(RepairMenu_iUT_Value, (int)BSRoundToNearest(CombatFormulas_CalcWeaponDamageForDisplay(form, percent, apBrokenItem, 0), 1.0f));
         }
         else if (type == 0x18)
         {
             RepairForm* branchForm = form;
-            float low = FUN_00646360((int)branchForm->TESObjectARMO_GetArmorRating(), percent);
-            float maximum = FUN_00646360((int)branchForm->TESObjectARMO_GetDamageThreshold(), percent);
+            float low = CombatFormulas_CalcArmorRating((int)branchForm->TESObjectARMO_GetArmorRating(), percent);
+            float maximum = CombatFormulas_CalcArmorRating((int)branchForm->TESObjectARMO_GetDamageThreshold(), percent);
             if (maximum > DAT_01012060)
             {
-                reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])
-                    ->Tile_Set_00a01350(DAT_011da74c, DAT_011d396c.FUN_00403df0(1));
-                reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])->FUN_00700320(DAT_011da754, (int)maximum);
+                reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])
+                    ->Tile_Set_4(RepairMenu_iUT_Title, sInventoryDamageThreshold.Setting_String_2(1));
+                reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])->Tile_Set_2(RepairMenu_iUT_Value, (int)maximum);
             }
             else if (low > DAT_01012060)
             {
-                reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])
-                    ->Tile_Set_00a01350(DAT_011da74c, DAT_011d20c4.FUN_00403df0(1));
-                reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])->FUN_00700320(DAT_011da754, (int)low);
+                reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])
+                    ->Tile_Set_4(RepairMenu_iUT_Title, sInventoryDamageResistance.Setting_String_2(1));
+                reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])->Tile_Set_2(RepairMenu_iUT_Value, (int)low);
             }
             else
             {
                 char unavailableText[128];
-                FUN_00406d30(unavailableText, 128, DAT_01047008);
-                reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])
-                    ->Tile_Set_00a01350(DAT_011da74c, DAT_011d20c4.FUN_00403df0(1));
-                reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])
-                    ->Tile_Set_00a01350(DAT_011da754, unavailableText, 1);
+                BSstrcpy(unavailableText, 128, DAT_01047008);
+                reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])
+                    ->Tile_Set_4(RepairMenu_iUT_Title, sInventoryDamageResistance.Setting_String_2(1));
+                reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])
+                    ->Tile_Set_4(RepairMenu_iUT_Value, unavailableText, 1);
             }
         }
         else
         {
             char unavailableText[128];
-            FUN_00406d30(unavailableText, 128, DAT_01047008);
-            reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])
-                ->Tile_Set_00a01350(DAT_011da74c, DAT_011d20c4.FUN_00403df0(1));
-            reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[5])->Tile_Set_00a01350(DAT_011da754, unavailableText, 1);
+            BSstrcpy(unavailableText, 128, DAT_01047008);
+            reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])
+                ->Tile_Set_4(RepairMenu_iUT_Title, sInventoryDamageResistance.Setting_String_2(1));
+            reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[5])->Tile_Set_4(RepairMenu_iUT_Value, unavailableText, 1);
         }
 
         if (apBrokenItem != 0)
         {
-            reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[3])
-                ->Tile_Set_00a01350(0xfcc, DAT_011da760->GetIconFilename(0, 1));
+            reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[3])
+                ->Tile_Set_4(0xfcc, RepairMenu_pBrokenItem->GetIconFilename(0, 1));
             RepairMenu_Update();
         }
-        reinterpret_cast<RepairList*>(&DAT_011da75c->lbRepairList)->ListBox_ItemChange_Traverse(&UpdateRepairTile, 0, 0x7fffffff);
-        reinterpret_cast<RepairList*>(&DAT_011da75c->lbRepairList)->vf20(&CompareSortEntries);
-        reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[0])
-            ->FUN_00700320(
-                DAT_011da754,
-                reinterpret_cast<RepairHud*>(reinterpret_cast<char*>(DAT_011dea3c) + 0xa4)->FUN_0066ef20(0x27));
+        reinterpret_cast<RepairList*>(&RepairMenu_pMe->lbRepairList)->ListBox_ItemChange_Traverse(&RepairMenu_InitFunc, 0, 0x7fffffff);
+        reinterpret_cast<RepairList*>(&RepairMenu_pMe->lbRepairList)->vf20(&RepairMenu_SortFunc);
+        reinterpret_cast<RepairTile*>(RepairMenu_pMe->pTiles[0])
+            ->Tile_Set_2(
+                RepairMenu_iUT_Value,
+                reinterpret_cast<RepairHud*>(reinterpret_cast<char*>(crt_pPlayer) + 0xa4)->ActorValueOwner_GetClampedActorValue(0x27));
         if (apBrokenItem && InterfaceManager_Has360Controller())
         {
             reinterpret_cast<RepairManager*>(
-                InterfaceManager_GetSingleton(reinterpret_cast<RepairList*>(&DAT_011da75c->lbRepairList)->vf14(1, 0, 0xfc3, 1)))
+                InterfaceManager_GetSingleton(reinterpret_cast<RepairList*>(&RepairMenu_pMe->lbRepairList)->vf14(1, 0, 0xfc3, 1)))
                 ->InterfaceManager_SetCurrentFocusTarget();
         }
-        DAT_011da75c
-            ->HandleMouseover(0xe, reinterpret_cast<Tile*>(reinterpret_cast<RepairList*>(&DAT_011da75c->lbRepairList)->vf04()));
+        RepairMenu_pMe
+            ->HandleMouseover(0xe, reinterpret_cast<Tile*>(reinterpret_cast<RepairList*>(&RepairMenu_pMe->lbRepairList)->vf04()));
         if (apBrokenItem != 0)
         {
             Interface_SetRepairMenuVisible(1, 0, 0);
@@ -533,7 +535,7 @@ struct ValueList_7b
 {
     ValueObj_7b** Find(int aiID);
 };
-struct FUN_004bddd0_shell
+struct ItemChange_View27 // src: XBOX_RETAIL_PDB 0x822ff028 (old: FUN_004bddd0_shell)
 {
     float GetHealth(bool abFlag);
     bool ItemChange_GetWorn(bool abFlag);
@@ -541,21 +543,22 @@ struct FUN_004bddd0_shell
 struct SortEntry_7b
 {
     Tile* pItem;
-    FUN_004bddd0_shell* pData;
+    ItemChange_View27* pData;
 };
 
-extern int DAT_011da748;
+extern int RepairMenu_iUT_IsRepairItem; // src: XBOX_RETAIL_PDB 0x830731d4 (old: DAT_011da748)
 
 // Compares two sort entries by a flag, a list value against 255, health, and a secondary predicate, returning -1, 0 or 1.
 // @fnv 0x007b5950
+// src: XBOX_RETAIL_PDB 0x82578830
 // pdb: RepairMenu::SortFunc | RepairMenu.obj | debug, object-file gap fill, medium
 // pdb params: apItem1, apItem2
 // pdb locals: bisGreyedOut1, bisGreyedOut2, bisRepairItem1, iresult, bisRepairItem2
-int CompareSortEntries(SortEntry_7b* apA, SortEntry_7b* apB)
+int RepairMenu_SortFunc(SortEntry_7b* apA, SortEntry_7b* apB)
 {
     int iResult = 0;
-    bool bHasA6 = apA->pItem->IsTraitNonZero(DAT_011da748);
-    bool bHasB = apB->pItem->IsTraitNonZero(DAT_011da748);
+    bool bHasA6 = apA->pItem->IsTraitNonZero(RepairMenu_iUT_IsRepairItem);
+    bool bHasB = apB->pItem->IsTraitNonZero(RepairMenu_iUT_IsRepairItem);
     bool bLowA = (*((ValueList_7b*)((char*)apA->pItem + 4))->Find(0xfa9))->GetValue() < 255.0;
     bool bLowB4 = (*((ValueList_7b*)((char*)apB->pItem + 4))->Find(0xfa9))->GetValue() < 255.0;
     if (bHasA6 && !bHasB)
@@ -638,13 +641,13 @@ struct AudioPlaybackHandle
 };
 AudioMgr_BSAudio* GetAudio();
 // The player singleton at 0x011dea3c uses RemoveItem (slot 0x5f) and Update (slot 0xf1).
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 void UpdateRepair(int);
 void UpdateEquip();
 void PlayMenu(int);
 void CloseMenu(int, int, int);
 // Retained: the shared HandleRepairAction symbol is bound to 0x007b7d80, not this handler.
-struct FUN_007b5b40_cls
+struct RepairMenu_View // src: XBOX_RETAIL_PDB 0x8257a140 (old: FUN_007b5b40_cls)
 {
     virtual void v0();
     virtual void v1();
@@ -654,13 +657,14 @@ struct FUN_007b5b40_cls
     ClickTile* tiles[13];
     RepairList list;
     void DoRepair(ItemStub*);
-    void HandleRepairMenuAction(int aiID, ClickTile* apTarget);
+    void DoClick(int aiID, ClickTile* apTarget);
 };
 // @fnv 0x007b5b40
+// src: XBOX_RETAIL_PDB 0x8257a140
 // pdb: RepairMenu::DoClick | RepairMenu.obj | retail, string-set bridge, high
 // pdb params: aiID, apTarget
 // pdb locals: bsearch, pspareExtra, psparePart
-void FUN_007b5b40_cls::HandleRepairMenuAction(int aiID, ClickTile* apTarget)
+void RepairMenu_View::DoClick(int aiID, ClickTile* apTarget)
 {
     bool unused4 = false;
     if (!apTarget && aiID >= 0 && aiID < 13)
@@ -673,21 +677,21 @@ void FUN_007b5b40_cls::HandleRepairMenuAction(int aiID, ClickTile* apTarget)
         }
         else
         {
-            if (list.Selected() != (ItemStub*)DAT_011da760 && tiles[9]->Enabled(0xfa3))
+            if (list.Selected() != (ItemStub*)RepairMenu_pBrokenItem && tiles[9]->Enabled(0xfa3))
             {
                 ItemStub* item5 = list.Selected();
                 int base = item5->GetForm() ? *item5->GetForm()->GetBase() : 0;
                 DoRepair(item5);
-                DAT_011dea3c->RemoveItem(reinterpret_cast<TESForm*>(item5->GetObject()), reinterpret_cast<ExtraDataList*>(base), 1, 0, 0, 0, 0, 0, 1, 0);
+                crt_pPlayer->RemoveItem(reinterpret_cast<TESForm*>(item5->GetObject()), reinterpret_cast<ExtraDataList*>(base), 1, 0, 0, 0, 0, 0, 1, 0);
                 GetAudio()->GetSoundByEditorID("UIRepairWeapon", 0x121, 0).Play();
                 list.ListBox_ItemChange_RemoveItem(list.SelectedIndex());
-                if (list.Count() == 1 || DAT_011da760->GetHealthPercent(true) >= 99.0)
+                if (list.Count() == 1 || RepairMenu_pBrokenItem->GetHealthPercent(true) >= 99.0)
                     Click(12, 0);
                 else
                     UpdateRepair(0);
                 if (item5->Equipped(false))
                 {
-                    DAT_011dea3c->Update();
+                    crt_pPlayer->Update();
                     UpdateEquip();
                 }
             }
@@ -722,10 +726,10 @@ struct RepairInventoryItem : HealthOwner
 };
 struct RepairInventoryChanges
 {
-    RepairInventoryItem* FUN_004bfba0(TESBoundObject*, bool, bool);
+    RepairInventoryItem* InventoryChanges_GetObjectInList(TESBoundObject*, bool, bool);
 };
-RepairInventoryChanges* __cdecl FUN_004bf220(PlayerStub*);
-unsigned int __cdecl FUN_004873d0(TESBoundObject*);
+RepairInventoryChanges* __cdecl InventoryChanges_GetInventoryChanges(PlayerStub*);
+unsigned int __cdecl TESHealthForm_GetFormHealth(TESBoundObject*);
 void __cdecl FUN_004d5c60(int);
 // Computes a repair amount from skill and health, applies it to the item's extra data, and merges the repaired entry into the inventory changes list.
 // @fnv 0x007b5d80
@@ -735,19 +739,19 @@ void __cdecl FUN_004d5c60(int);
 void RepairMenu::ApplyRepair(void* apSparePart)
 {
     float repairVal = 0.0f;
-    repairVal = GamePlayFormulas_GetRepairedCondition(g_thePlayer->skills.GetSkill(39), DAT_011da760->GetHealthPercent(true),
+    repairVal = GamePlayFormulas_GetRepairedCondition(g_thePlayer->skills.GetSkill(39), RepairMenu_pBrokenItem->GetHealthPercent(true),
                                     static_cast<HealthOwner*>(apSparePart)->GetHealthPercent(true), 0) /
                 100.0;
     repairVal = BSMIN(repairVal, 1.0f);
-    TESObjectWEAP* bound = dynamic_cast<TESObjectWEAP*>(((RepairInventoryItem*)DAT_011da760)->FUN_0044ddc0());
+    TESObjectWEAP* bound = dynamic_cast<TESObjectWEAP*>(((RepairInventoryItem*)RepairMenu_pBrokenItem)->FUN_0044ddc0());
     if (bound)
-        repairVal *= bound->GetModdedValue(((RepairInventoryItem*)DAT_011da760)->HasEffect(10));
+        repairVal *= bound->GetModdedValue(((RepairInventoryItem*)RepairMenu_pBrokenItem)->HasEffect(10));
     else
-        repairVal *= FUN_004873d0(((RepairInventoryItem*)DAT_011da760)->FUN_0044ddc0());
+        repairVal *= TESHealthForm_GetFormHealth(((RepairInventoryItem*)RepairMenu_pBrokenItem)->FUN_0044ddc0());
     RepairInventoryItem* entryTmp =
-        FUN_004bf220(g_thePlayer)->FUN_004bfba0(((RepairInventoryItem*)DAT_011da760)->FUN_0044ddc0(), true, false);
-    ExtraDataList* extra7 = ((RepairInventoryItem*)DAT_011da760)->Modelloader_GetReferencedThis()
-                                ? ((RepairInventoryItem*)DAT_011da760)->Modelloader_GetReferencedThis()->FUN_006815c0()
+        InventoryChanges_GetInventoryChanges(g_thePlayer)->InventoryChanges_GetObjectInList(((RepairInventoryItem*)RepairMenu_pBrokenItem)->FUN_0044ddc0(), true, false);
+    ExtraDataList* extra7 = ((RepairInventoryItem*)RepairMenu_pBrokenItem)->Modelloader_GetReferencedThis()
+                                ? ((RepairInventoryItem*)RepairMenu_pBrokenItem)->Modelloader_GetReferencedThis()->FUN_006815c0()
                                 : 0;
     ExtraDataList* repairA = new ExtraDataList;
     int count = -1;
@@ -757,7 +761,7 @@ void RepairMenu::ApplyRepair(void* apSparePart)
     repairA->ExtraDataList_SetCount(1);
     repairA->SetExtraHealth(repairVal);
     FUN_004d5c60(34);
-    ((RepairInventoryItem*)DAT_011da760)->Modelloader_GetReferencedThis()->FUN_0063f7b0();
+    ((RepairInventoryItem*)RepairMenu_pBrokenItem)->Modelloader_GetReferencedThis()->FUN_0063f7b0();
     if (count > 1)
         extra7->ExtraDataList_SetCount(count - 1);
     for (RepairExtraNode* node = entryTmp->Modelloader_GetReferencedThis(); node && node->FUN_006815c0(); node = node->FUN_00726070())
@@ -766,7 +770,7 @@ void RepairMenu::ApplyRepair(void* apSparePart)
             !repairA->ExtraDataList_CompareListForContainer(node->FUN_006815c0(), true, false))
         {
             node->FUN_006815c0()->ExtraDataList_SetCount(node->FUN_006815c0()->ExtraDataList_GetCount() + 1);
-            ((RepairInventoryItem*)DAT_011da760)->Modelloader_GetReferencedThis()->FUN_005ae3d0(node->FUN_006815c0());
+            ((RepairInventoryItem*)RepairMenu_pBrokenItem)->Modelloader_GetReferencedThis()->FUN_005ae3d0(node->FUN_006815c0());
             found9 = true;
         }
     }
@@ -775,12 +779,12 @@ void RepairMenu::ApplyRepair(void* apSparePart)
         if (count > 1)
         {
             entryTmp->Modelloader_GetReferencedThis()->FUN_005ae3d0(repairA);
-            ((RepairInventoryItem*)DAT_011da760)->Modelloader_GetReferencedThis()->FUN_005ae3d0(repairA);
+            ((RepairInventoryItem*)RepairMenu_pBrokenItem)->Modelloader_GetReferencedThis()->FUN_005ae3d0(repairA);
         }
         else
         {
             extra7->SetExtraHealth(repairVal);
-            ((RepairInventoryItem*)DAT_011da760)->Modelloader_GetReferencedThis()->FUN_005ae3d0(extra7);
+            ((RepairInventoryItem*)RepairMenu_pBrokenItem)->Modelloader_GetReferencedThis()->FUN_005ae3d0(extra7);
         }
     }
     else if (count == 1)
@@ -833,10 +837,10 @@ struct PreviewInterface
     PreviewPipboy* Pipboy();
 };
 PreviewInterface* GetPreviewInterface();
-extern PreviewSetting g_011db2f0, g_011db358, g_011d3dcc, g_011d1f2c, g_011d270c, g_011d018c, g_011d4ee8, g_011d2b20,
-    g_011d2c7c, g_011d396c, g_011d20c4;
-extern int DAT_011da7d8, DAT_011da74c;
-extern HealthOwner* DAT_011da760;
+extern PreviewSetting fScrollKnobIncrement_View, fScrollKnobRate_View, sMaintainItem, sRepairItem, sSelectItemToRepair, g_011d018c, sCantRepairPastMax, sRepairSkillTooLow,
+    sInventoryDamage_View, sInventoryDamageThreshold_View, sInventoryDamageResistance_View;
+extern int DAT_011da7d8, RepairMenu_iUT_Title; // src: XBOX_RETAIL_PDB 0x830731d8 (old: DAT_011da74c)
+extern HealthOwner* RepairMenu_pBrokenItem; // src: XBOX_RETAIL_PDB 0x830731ec (old: DAT_011da760)
 int TraitID(const char*);
 int FormatPreview(char*, unsigned int, const char*, ...);
 int CopyPreview(char*, unsigned int, const char*);
@@ -845,7 +849,7 @@ float WeaponValue(PreviewForm*, float, PreviewItem*, int);
 float AdjustWeapon(float, float);
 double ArmorValue(int, float);
 float MaxPreview(float, float);
-// Retained: RepairMenu.h does not declare UpdatePreviewComparison.
+// Retained: RepairMenu.h does not declare RepairMenu_DoEnter.
 struct PreviewMenu
 {
     int unk00;
@@ -873,14 +877,15 @@ struct PreviewMenu
     int unk58;
     PreviewList list;
     void Error(const char*);
-    void UpdatePreviewComparison(int, PreviewTile*);
+    void RepairMenu_DoEnter(int, PreviewTile*);
 };
 
 // @fnv 0x007b6120
+// src: XBOX_RETAIL_PDB 0x82578ef0
 // pdb: RepairMenu::DoEnter | RepairMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 // pdb locals: inewHighlightIndex, pcurrItem, strtemp, fMaintainValue, iminSkillNeeded, fnewHealthPercent, fhealthImprovement, fstatImprovement, fRepairedDR, pBrokenArmor, fBrokenDR, fBrokenDT, fRepairedDT, foldHealthPercent
-void PreviewMenu::UpdatePreviewComparison(int aiID, PreviewTile* apTarget)
+void PreviewMenu::RepairMenu_DoEnter(int aiID, PreviewTile* apTarget)
 {
     char text[64];
     switch (aiID)
@@ -891,22 +896,22 @@ void PreviewMenu::UpdatePreviewComparison(int aiID, PreviewTile* apTarget)
         if (DAT_011da7d8 != selection7)
         {
             GetPreviewInterface()->Pipboy()->Rotate(
-                0, DAT_011da7d8 < selection7 ? *g_011db2f0.Float() : -*g_011db2f0.Float(), *g_011db358.Float(), true);
+                0, DAT_011da7d8 < selection7 ? *fScrollKnobIncrement_View.Float() : -*fScrollKnobIncrement_View.Float(), *fScrollKnobRate_View.Float(), true);
             DAT_011da7d8 = selection7;
         }
-        if (item7 && DAT_011da760)
+        if (item7 && RepairMenu_pBrokenItem)
         {
             float limitX = 75.0f;
             if (item7->Form()->Type() == 24)
                 limitX = 50.0f;
             if (limitX <= item7->Health(true))
-                ((PreviewMenu*)DAT_011da75c)->tile54->SetString(0xfc4, g_011d3dcc.String(), true);
+                ((PreviewMenu*)RepairMenu_pMe)->tile54->SetString(0xfc4, sMaintainItem.String(), true);
             else
-                ((PreviewMenu*)DAT_011da75c)->tile54->SetString(0xfc4, g_011d1f2c.String(), true);
-            if (item7 == (PreviewItem*)DAT_011da760)
+                ((PreviewMenu*)RepairMenu_pMe)->tile54->SetString(0xfc4, sRepairItem.String(), true);
+            if (item7 == (PreviewItem*)RepairMenu_pBrokenItem)
             {
                 if (list.Count() > 1)
-                    Error(g_011d270c.String());
+                    Error(sSelectItemToRepair.String());
                 tile54->SetFloat(TraitID("_line_alpha"), 128.0f, true);
             }
             else
@@ -915,13 +920,13 @@ void PreviewMenu::UpdatePreviewComparison(int aiID, PreviewTile* apTarget)
                 int cost4 = (int)apTarget->Value(0x1005);
                 if (cost4 > 100)
                 {
-                    FormatPreview(text, 64, g_011d4ee8.String(), *g_011d018c.Float() * 10.0, "%");
+                    FormatPreview(text, 64, sCantRepairPastMax.String(), *g_011d018c.Float() * 10.0, "%");
                     Error(text);
                     tile54->SetFloat(TraitID("_line_alpha"), 128.0f, true);
                 }
                 else if (cost4 > 0)
                 {
-                    FormatPreview(text, 64, g_011d2b20.String(), cost4, "%");
+                    FormatPreview(text, 64, sRepairSkillTooLow.String(), cost4, "%");
                     Error(text);
                     tile54->SetFloat(TraitID("_line_alpha"), 128.0f, true);
                 }
@@ -931,20 +936,20 @@ void PreviewMenu::UpdatePreviewComparison(int aiID, PreviewTile* apTarget)
                     tile4c->SetFloat(0x1004, health4, true);
                     tile4c->SetInt(0xfa3, 1);
                     tile48->SetInt(0xfa3, 0);
-                    if (((PreviewItem*)DAT_011da760)->Form()->Type() == 40)
+                    if (((PreviewItem*)RepairMenu_pBrokenItem)->Form()->Type() == 40)
                     {
-                        tile50->SetString(DAT_011da74c, g_011d2c7c.String(), true);
-                        tile50->SetInt(DAT_011da754,
-                                       (int)AdjustWeapon(WeaponValue(((PreviewItem*)DAT_011da760)->Form(), health4,
-                                                                     (PreviewItem*)DAT_011da760, 0),
+                        tile50->SetString(RepairMenu_iUT_Title, sInventoryDamage_View.String(), true);
+                        tile50->SetInt(RepairMenu_iUT_Value,
+                                       (int)AdjustWeapon(WeaponValue(((PreviewItem*)RepairMenu_pBrokenItem)->Form(), health4,
+                                                                     (PreviewItem*)RepairMenu_pBrokenItem, 0),
                                                          1.0f));
                     }
                     else if (item7->Form()->Type() == 24)
                     {
                         char empty[128];
                         {
-                            PreviewForm* armor = ((PreviewItem*)DAT_011da760)->Form();
-                            float oldhealth5 = ((PreviewItem*)DAT_011da760)->Health(true) / 100.0;
+                            PreviewForm* armor = ((PreviewItem*)RepairMenu_pBrokenItem)->Form();
+                            float oldhealth5 = ((PreviewItem*)RepairMenu_pBrokenItem)->Health(true) / 100.0;
                             float oldarmor = ArmorValue((int)armor->Armor(), oldhealth5);
                             float oldthreshold3 = ArmorValue((int)armor->Threshold(), oldhealth5);
                             float newarmor3 = ArmorValue((int)armor->Armor(), health4);
@@ -952,41 +957,41 @@ void PreviewMenu::UpdatePreviewComparison(int aiID, PreviewTile* apTarget)
                             CopyPreview(empty, 128, "--");
                             if (newthreshold2 > 0.0)
                             {
-                                ((PreviewMenu*)DAT_011da75c)
-                                    ->tile3c->SetString(DAT_011da74c, g_011d396c.String(), true);
+                                ((PreviewMenu*)RepairMenu_pMe)
+                                    ->tile3c->SetString(RepairMenu_iUT_Title, sInventoryDamageThreshold_View.String(), true);
                                 if (oldthreshold3 > 0.0)
-                                    ((PreviewMenu*)DAT_011da75c)->tile3c->SetInt(DAT_011da754, (int)oldthreshold3);
+                                    ((PreviewMenu*)RepairMenu_pMe)->tile3c->SetInt(RepairMenu_iUT_Value, (int)oldthreshold3);
                                 else
-                                    ((PreviewMenu*)DAT_011da75c)->tile3c->SetString(DAT_011da754, empty, true);
-                                ((PreviewMenu*)DAT_011da75c)
-                                    ->tile50->SetString(DAT_011da74c, g_011d396c.String(), true);
-                                ((PreviewMenu*)DAT_011da75c)->tile50->SetInt(DAT_011da754, (int)newthreshold2);
+                                    ((PreviewMenu*)RepairMenu_pMe)->tile3c->SetString(RepairMenu_iUT_Value, empty, true);
+                                ((PreviewMenu*)RepairMenu_pMe)
+                                    ->tile50->SetString(RepairMenu_iUT_Title, sInventoryDamageThreshold_View.String(), true);
+                                ((PreviewMenu*)RepairMenu_pMe)->tile50->SetInt(RepairMenu_iUT_Value, (int)newthreshold2);
                             }
                             else if (newarmor3 > 0.0)
                             {
-                                ((PreviewMenu*)DAT_011da75c)
-                                    ->tile3c->SetString(DAT_011da74c, g_011d20c4.String(), true);
+                                ((PreviewMenu*)RepairMenu_pMe)
+                                    ->tile3c->SetString(RepairMenu_iUT_Title, sInventoryDamageResistance_View.String(), true);
                                 if (oldarmor > 0.0)
-                                    ((PreviewMenu*)DAT_011da75c)->tile3c->SetInt(DAT_011da754, (int)oldarmor);
+                                    ((PreviewMenu*)RepairMenu_pMe)->tile3c->SetInt(RepairMenu_iUT_Value, (int)oldarmor);
                                 else
-                                    ((PreviewMenu*)DAT_011da75c)->tile3c->SetString(DAT_011da754, empty, true);
-                                ((PreviewMenu*)DAT_011da75c)
-                                    ->tile50->SetString(DAT_011da74c, g_011d20c4.String(), true);
-                                ((PreviewMenu*)DAT_011da75c)->tile50->SetInt(DAT_011da754, (int)newarmor3);
+                                    ((PreviewMenu*)RepairMenu_pMe)->tile3c->SetString(RepairMenu_iUT_Value, empty, true);
+                                ((PreviewMenu*)RepairMenu_pMe)
+                                    ->tile50->SetString(RepairMenu_iUT_Title, sInventoryDamageResistance_View.String(), true);
+                                ((PreviewMenu*)RepairMenu_pMe)->tile50->SetInt(RepairMenu_iUT_Value, (int)newarmor3);
                             }
                             else
                             {
-                                ((PreviewMenu*)DAT_011da75c)
-                                    ->tile3c->SetString(DAT_011da74c, g_011d20c4.String(), true);
-                                ((PreviewMenu*)DAT_011da75c)->tile3c->SetString(DAT_011da754, empty, true);
-                                ((PreviewMenu*)DAT_011da75c)
-                                    ->tile50->SetString(DAT_011da74c, g_011d20c4.String(), true);
-                                ((PreviewMenu*)DAT_011da75c)->tile50->SetString(DAT_011da754, empty, true);
+                                ((PreviewMenu*)RepairMenu_pMe)
+                                    ->tile3c->SetString(RepairMenu_iUT_Title, sInventoryDamageResistance_View.String(), true);
+                                ((PreviewMenu*)RepairMenu_pMe)->tile3c->SetString(RepairMenu_iUT_Value, empty, true);
+                                ((PreviewMenu*)RepairMenu_pMe)
+                                    ->tile50->SetString(RepairMenu_iUT_Title, sInventoryDamageResistance_View.String(), true);
+                                ((PreviewMenu*)RepairMenu_pMe)->tile50->SetString(RepairMenu_iUT_Value, empty, true);
                             }
                         }
                     }
                     float healthdiff8 = (tile4c->Value(0x1004) - tile38->Value(0x1004)) * 100.0;
-                    float statdiff9 = tile50->Value(DAT_011da754) - tile3c->Value(DAT_011da754);
+                    float statdiff9 = tile50->Value(RepairMenu_iUT_Value) - tile3c->Value(RepairMenu_iUT_Value);
                     healthdiff8 = MaxPreview(0.0f, healthdiff8);
                     statdiff9 = MaxPreview(0.0f, statdiff9);
                     FormatPreview(text, 64, "+%i", (int)(healthdiff8 + 0.5));
@@ -1060,11 +1065,11 @@ struct Box
     void ListBox_ItemChange_RemoveItem(UITile*);
 };
 extern Setting gSystemLocaleState;
-extern Setting g_011d4378, g_011d4030, g_011d4da4, g_011d1f2c, g_011d29f4;
+extern Setting sInventoryItems, sRepairSkill, sInventoryCondition, sRepairItem, sCancel; // src: XBOX_RETAIL_PDB 0x8301a9f4 (old: g_011d4378)
 extern Item* selectedItem;
 extern RepairMenu* repairView;
 extern void* playerObject;
-extern int DAT_011da748, DAT_011da74c;
+extern int RepairMenu_iUT_IsRepairItem, RepairMenu_iUT_Title; // src: XBOX_RETAIL_PDB 0x830731d4 (old: DAT_011da748)
 float RoundHealth(float);
 int CompareText(const char*, const char*);
 void* operator new(unsigned int);
@@ -1119,7 +1124,7 @@ void __cdecl RepairMenu_Update()
                         if (x == list)
                         {
                             selectedItem = item;
-                            n->SetInt(DAT_011da748, 1);
+                            n->SetInt(RepairMenu_iUT_IsRepairItem, 1);
                             Value* healthValue;
                             healthValue = reinterpret_cast<UITile*>(repairView->pTiles[2])->GetValue(0xfb0);
                             Value* p;
@@ -1149,12 +1154,12 @@ void __cdecl RepairMenu_Update()
     }
     if (CompareText(gSystemLocaleState.String(), "ENGLISH"))
     {
-        reinterpret_cast<UITile*>(repairView->FUN_00726070())->Child("RM_Headline_Title")->SetString(0xfc4, g_011d4378.String(), true);
-        reinterpret_cast<UITile*>(repairView->pTiles[0])->SetString(DAT_011da74c, g_011d4030.String(), true);
-        reinterpret_cast<UITile*>(repairView->pTiles[4])->SetString(DAT_011da74c, g_011d4da4.String(), true);
-        reinterpret_cast<UITile*>(repairView->pTiles[9])->SetString(DAT_011da74c, g_011d4da4.String(), true);
-        reinterpret_cast<UITile*>(repairView->pTiles[11])->SetString(0xfc4, g_011d1f2c.String(), true);
-        reinterpret_cast<UITile*>(repairView->pTiles[12])->SetString(0xfc4, g_011d29f4.String(), true);
+        reinterpret_cast<UITile*>(repairView->FUN_00726070())->Child("RM_Headline_Title")->SetString(0xfc4, sInventoryItems.String(), true);
+        reinterpret_cast<UITile*>(repairView->pTiles[0])->SetString(RepairMenu_iUT_Title, sRepairSkill.String(), true);
+        reinterpret_cast<UITile*>(repairView->pTiles[4])->SetString(RepairMenu_iUT_Title, sInventoryCondition.String(), true);
+        reinterpret_cast<UITile*>(repairView->pTiles[9])->SetString(RepairMenu_iUT_Title, sInventoryCondition.String(), true);
+        reinterpret_cast<UITile*>(repairView->pTiles[11])->SetString(0xfc4, sRepairItem.String(), true);
+        reinterpret_cast<UITile*>(repairView->pTiles[12])->SetString(0xfc4, sCancel.String(), true);
     }
 }
 }  // namespace fnv_007b6aa0

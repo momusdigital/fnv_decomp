@@ -74,7 +74,7 @@ struct hkVertexArray
     int unk14;
     hkVertex3* m_data;
 };
-class ShapeCa36a0
+class hkPackedNiTriStripsShape_View5 // src: XBOX_RETAIL_PDB 0x82972338 (old: ShapeCa36a0)
 {
   public:
     int unk00;
@@ -101,7 +101,7 @@ class ShapeCa36a0
 // pdb: hkPackedNiTriStripsShape::CalcWorldAabb | hkPackedNiTriStripsShape.obj | retail, upstream name already matches, high
 // pdb params: localToWorld
 // pdb locals: vlocal, vworld, i, pnt1
-void ShapeCa36a0::hkPackedNiTriStripsShape_CalcWorldAabb(const hkTransform& localToWorld)
+void hkPackedNiTriStripsShape_View5::hkPackedNiTriStripsShape_CalcWorldAabb(const hkTransform& localToWorld)
 {
     m_kMotionTransform = localToWorld;
     m_cachedScale = m_vScale.getX();
@@ -117,7 +117,7 @@ void ShapeCa36a0::hkPackedNiTriStripsShape_CalcWorldAabb(const hkTransform& loca
         v.m128_f32[3] = 0.0f;
         v = _mm_mul_ps(m_vScale.m_vComponents, v);
         __m128 tv;
-        reinterpret_cast<hkVector4&>(tv).setTransformedPos_00c7f640(localToWorld, reinterpret_cast<const hkVector4&>(v));
+        reinterpret_cast<hkVector4&>(tv).hkVector4_setTransformedPos(localToWorld, reinterpret_cast<const hkVector4&>(v));
         m_cachedMin.m_vComponents = _mm_min_ps(m_cachedMin.m_vComponents, tv);
         m_cachedMax.m_vComponents = _mm_max_ps(m_cachedMax.m_vComponents, tv);
     }
@@ -149,7 +149,7 @@ struct hkShapeCache
     int unk00;
 };
 
-class ShapeCa37e0
+class hkPackedNiTriStripsShape_View6 // src: XBOX_RETAIL_PDB 0x829724c0 (old: ShapeCa37e0)
 {
   public:
     int unk00;
@@ -194,7 +194,7 @@ class ShapeCa37e0
 // pdb note: debug build links it to hkPackedNiTriStripsShape::getAabb
 // pdb params: localToWorld, tolerance, out
 // pdb locals: vlocal, vworld, tol4, i, pnt1
-void ShapeCa37e0::hkPackedNiTriStripsShape_getAabb(const hkTransform& t, float tolerance, hkAabb& out)
+void hkPackedNiTriStripsShape_View6::hkPackedNiTriStripsShape_getAabb(const hkTransform& t, float tolerance, hkAabb& out)
 {
     if (m_cachedMin.getX() != 3.402820018375656e+38 && m_pAccessManager.hkTransform_isApproximatelyEqual(t, 0.001f))
     {
@@ -217,7 +217,7 @@ void ShapeCa37e0::hkPackedNiTriStripsShape_getAabb(const hkTransform& t, float t
         v.m128_f32[3] = 0.0f;
         v = _mm_mul_ps(m_vScale.m_vComponents, v);
         __m128 tv;
-        reinterpret_cast<hkVector4&>(tv).setTransformedPos_00c7f640(t, reinterpret_cast<const hkVector4&>(v));
+        reinterpret_cast<hkVector4&>(tv).hkVector4_setTransformedPos(t, reinterpret_cast<const hkVector4&>(v));
         out.m_kMinimumCorner.m_vComponents = _mm_min_ps(out.m_kMinimumCorner.m_vComponents, tv);
         out.m_kMaximumCorner.m_vComponents = _mm_max_ps(out.m_kMaximumCorner.m_vComponents, tv);
     }
@@ -229,9 +229,9 @@ addRadius:
 }
 }  // namespace fnv_00ca37e0
 
-extern unsigned int DAT_010c74ec;
+extern unsigned int hkNormalTriangleShape_vftable; // src: EXE 0x010c74ec (old: DAT_010c74ec)
 
-class FUN_00ca39a0
+class hkNormalTriangleShape_View // src: XBOX_DEBUG_PDB 0x83331e48 (old: FUN_00ca39a0)
 {
   public:
     unsigned int m_vtbl;   // 0x00
@@ -245,13 +245,14 @@ class FUN_00ca39a0
     unsigned char m_b17;   // 0x17
     unsigned int unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C;
     __m128 m_quad50;  // 0x50
-    FUN_00ca39a0(float afRadius);
+    hkNormalTriangleShape_View(float afRadius);
 };
 
 // @fnv 0x00ca39a0
+// src: XBOX_DEBUG_PDB 0x83331e48
 // pdb: hkNormalTriangleShape::hkNormalTriangleShape | hkPackedNiTriStripsShape.obj | debug, call graph (shared callers), high
 // pdb params: afRadius
-FUN_00ca39a0::FUN_00ca39a0(float afRadius)
+hkNormalTriangleShape_View::hkNormalTriangleShape_View(float afRadius)
 {
     m_f10 = afRadius;
     m_w06 = 1;
@@ -261,7 +262,7 @@ FUN_00ca39a0::FUN_00ca39a0(float afRadius)
     m_b16 = 6;
     m_quad50 = _mm_setzero_ps();
     m_b17 = 0;
-    m_vtbl = (unsigned int)&DAT_010c74ec;
+    m_vtbl = (unsigned int)&hkNormalTriangleShape_vftable;
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -330,10 +331,10 @@ struct Ca39f0BaseB
     bool m_enabled;
 };
 
-struct Ca39f0Base : Ca39f0BaseA, Ca39f0BaseB
+struct hkpShapeCollection_View : Ca39f0BaseA, Ca39f0BaseB // src: XBOX_RETAIL_PDB 0x82a05898 (old: Ca39f0Base)
 {
-    Ca39f0Base(int type, int flags);
-    virtual ~Ca39f0Base();
+    hkpShapeCollection_View(int type, int flags);
+    virtual ~hkpShapeCollection_View();
     int unk18;
     int unk1c;
     int unk20;
@@ -354,7 +355,7 @@ struct Ca39f0Base : Ca39f0BaseA, Ca39f0BaseB
     int unk5c;
 };
 
-struct FUN_00ca39f0 : Ca39f0Base
+struct hkPackedNiTriStripsShape_View2 : hkpShapeCollection_View // src: XBOX_RETAIL_PDB 0x82972720 (confidence: medium) (old: FUN_00ca39f0)
 {
     // Raw SIMD storage preserves the original uninitialized construction.
     __m128 m_kBounds[2];
@@ -365,13 +366,14 @@ struct FUN_00ca39f0 : Ca39f0Base
     __m128 m_offset;
     float m_fSphereRadius;
 
-    FUN_00ca39f0(const Ca39f0Cinfo& info);
-    virtual ~FUN_00ca39f0();
+    hkPackedNiTriStripsShape_View2(const Ca39f0Cinfo& info);
+    virtual ~hkPackedNiTriStripsShape_View2();
     virtual void vb00();
 };
 
 // @fnv 0x00ca39f0
-FUN_00ca39f0::FUN_00ca39f0(const Ca39f0Cinfo& info) : Ca39f0Base(0x1f, 3)
+// src: XBOX_RETAIL_PDB 0x82972720 (confidence: medium)
+hkPackedNiTriStripsShape_View2::hkPackedNiTriStripsShape_View2(const Ca39f0Cinfo& info) : hkpShapeCollection_View(0x1f, 3)
 {
     m_pReferencedObject = info.m_object;
     m_fSphereRadius = info.m_fSphereRadius;
@@ -534,7 +536,7 @@ struct TriShape
     Vec4 vertex0;
     Vec4 vertex1;
     Vec4 vertex2;
-    TriShape* FUN_00ca39a0(float afRadius);
+    TriShape* hkNormalTriangleShape_Constructor(float afRadius);
 };
 
 struct TriMeshShape
@@ -592,7 +594,7 @@ TriShape* TriMeshShape::hkPackedNiTriStripsShape_getChildShape(unsigned int aKey
     if (index >= data->numTriangles)
         return 0;
     TriIndices* tri = &data->triangles[index];
-    TriShape* shape = arBuffer ? arBuffer->FUN_00ca39a0(radius) : 0;
+    TriShape* shape = arBuffer ? arBuffer->hkNormalTriangleShape_Constructor(radius) : 0;
     SetVertex(shape->vertex0, data->GetVertex(tri->a));
     SetVertex(shape->vertex1, data->GetVertex(tri->b));
     SetVertex(shape->vertex2, data->GetVertex(tri->c));
@@ -607,10 +609,10 @@ TriShape* TriMeshShape::hkPackedNiTriStripsShape_getChildShape(unsigned int aKey
     return shape;
 }
 
-struct ShapeBaseCA4B
+struct hkpShapeCollection_View6 // src: XBOX_RETAIL_PDB 0x82a05898 (old: ShapeBaseCA4B)
 {
-    ShapeBaseCA4B(int type, int subType);
-    virtual ~ShapeBaseCA4B();
+    hkpShapeCollection_View6(int type, int subType);
+    virtual ~hkpShapeCollection_View6();
     int unk04;
     int unk08;
     int unk0C;
@@ -678,11 +680,11 @@ struct ShapeInfoCA4B
     float m_fVectorX;
 };
 
-class FUN_00ca4bc0 : public ShapeBaseCA4B, public ShapeIfaceCA4B
+class hkNiTriStripsShape_View4 : public hkpShapeCollection_View6, public ShapeIfaceCA4B // src: XBOX_RETAIL_PDB 0x82971eb8 (old: FUN_00ca4bc0)
 {
   public:
-    FUN_00ca4bc0(const ShapeInfoCA4B* pkInfo);
-    virtual ~FUN_00ca4bc0();
+    hkNiTriStripsShape_View4(const ShapeInfoCA4B* pkInfo);
+    virtual ~hkNiTriStripsShape_View4();
 
     bool m_bValueAt0C;
     int unk18;
@@ -710,10 +712,11 @@ class FUN_00ca4bc0 : public ShapeBaseCA4B, public ShapeIfaceCA4B
 };
 
 // @fnv 0x00ca4bc0
+// src: XBOX_RETAIL_PDB 0x82971eb8
 // pdb: hkNiTriStripsShape::hkNiTriStripsShape | hkNiTriStripsShape.obj | retail, object-file run extension, low
 // pdb params: arInfo
 // pdb locals: hkv, I, rdata
-FUN_00ca4bc0::FUN_00ca4bc0(const ShapeInfoCA4B* pkInfo) : ShapeBaseCA4B(0x1e, 3), m_fBoundRadius(pkInfo->m_fBoundRadius)
+hkNiTriStripsShape_View4::hkNiTriStripsShape_View4(const ShapeInfoCA4B* pkInfo) : hkpShapeCollection_View6(0x1e, 3), m_fBoundRadius(pkInfo->m_fBoundRadius)
 {
     m_fBoundRadius = pkInfo->m_fBoundRadius;
     m_kCenter = _mm_setr_ps(pkInfo->m_fVectorY, pkInfo->m_fVectorZ, pkInfo->m_fScalarPart, pkInfo->m_fVectorX);
@@ -737,11 +740,11 @@ struct Shape_ca5360
 {
     void hkPackedNiTriStripsShape_CopyCinfo(MassInfo_ca5360* pkInfo);
 };
-struct Base_ca5360
+struct bhkShape_View9 // src: XBOX_DEBUG_PDB 0x832e2e68 (old: Base_ca5360)
 {
     void bhkShape_CopyCinfo(MassInfo_ca5360* arInfo);
 };
-struct FUN_00ca5360_cls : Base_ca5360
+struct bhkPackedNiTriStripsShape_View4 : bhkShape_View9 // src: XBOX_RETAIL_PDB 0x82973c68 (old: FUN_00ca5360_cls)
 {
     int unk00;
     int unk04;
@@ -753,9 +756,9 @@ struct FUN_00ca5360_cls : Base_ca5360
 // pdb: bhkPackedNiTriStripsShape::CopyCinfo | bhkPackedNiTriStripsShape.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: ps
-void FUN_00ca5360_cls::bhkPackedNiTriStripsShape_CopyCinfo(MassInfo_ca5360* arInfo)
+void bhkPackedNiTriStripsShape_View4::bhkPackedNiTriStripsShape_CopyCinfo(MassInfo_ca5360* arInfo)
 {
-    Base_ca5360::bhkShape_CopyCinfo(arInfo);
+    bhkShape_View9::bhkShape_CopyCinfo(arInfo);
     if (this != 0 && m_pShape != 0)
         m_pShape->hkPackedNiTriStripsShape_CopyCinfo(arInfo);
     else
@@ -816,17 +819,18 @@ class Ca5580Ptr
     }
 };
 
-__declspec(align(16)) struct FUN_00ca5580
+__declspec(align(16)) struct hkPackedNiTriStripsShapeCinfo
 {
     int unk00;
     Ca5580Ptr m_sp;
     float m_f;
     __m128 m_v;
-    FUN_00ca5580();
+    hkPackedNiTriStripsShapeCinfo();
 };
 
 // @fnv 0x00ca5580
-FUN_00ca5580::FUN_00ca5580() : unk00(0), m_sp(0), m_f(0.0f)
+// src: XBOX_RETAIL_PDB 0x82973f08
+hkPackedNiTriStripsShapeCinfo::hkPackedNiTriStripsShapeCinfo() : unk00(0), m_sp(0), m_f(0.0f)
 {
     m_sp = (Ca5580Ref*)0;
     m_v = _mm_set1_ps(DAT_01012068);
@@ -1272,7 +1276,7 @@ template <class T> struct LegacyArray
         ClearAndDeallocate(*reinterpret_cast<Allocator*>(router->m_heap));
     }
 };
-struct __declspec(align(16)) FUN_00ca7310
+struct __declspec(align(16)) hkpMeshShapeCinfo // src: XBOX_RETAIL_PDB 0x829758c8 (old: FUN_00ca7310)
 {
     int material;
     float radius;
@@ -1292,11 +1296,11 @@ struct __declspec(align(16)) FUN_00ca7310
     LegacyArray<unsigned> a9c;
     LegacyArray<unsigned> aa8;
     unsigned unkb4, unkb8, unkbc;
-    FUN_00ca7310();
-    void FUN_00ca73c0();
-    ~FUN_00ca7310()
+    hkpMeshShapeCinfo();
+    void hkpMeshShapeCinfo_Destructor();
+    ~hkpMeshShapeCinfo()
     {
-        FUN_00ca73c0();
+        hkpMeshShapeCinfo_Destructor();
     }
 };
 struct ReferenceObject
@@ -1343,18 +1347,18 @@ struct RuntimeMesh
     float radius;
     MaterialArray materials;
 };
-struct FUN_00cc0500
+struct hkOstream_View4 // src: XBOX_RETAIL_PDB 0x82998400 (old: FUN_00cc0500)
 {
     void* vtable;
     unsigned short unk04, references;
     void* writer;
-    FUN_00cc0500(char*, int, hkBool);
+    hkOstream_View4(char*, int, hkBool);
     void FUN_00cc00e0();
-    ~FUN_00cc0500()
+    ~hkOstream_View4()
     {
         FUN_00cc00e0();
     }
-    FUN_00cc0500& ProcessAndReturnValue_00cc01c0(const char*);
+    hkOstream_View4& ProcessAndReturnValue_00cc01c0(const char*);
 };
 struct WarningHandler
 {
@@ -1363,7 +1367,7 @@ struct WarningHandler
     virtual void unk08() = 0;
     virtual void Report(int, unsigned, const char*, const char*, int) = 0;
 };
-extern WarningHandler* DAT_01268360;
+extern WarningHandler* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 extern const float DAT_010c72c0;
 struct MeshShape
 {
@@ -1436,18 +1440,18 @@ void MeshShape::bhkNiTriStripsShape_LoadBinary(NiStream& arStream)
             name = "Please";
         {
             char message[512];
-            FUN_00cc0500 text(message, 512, true);
+            hkOstream_View4 text(message, 512, true);
             const char* path = arStream.m_acFileName;
             text.ProcessAndReturnValue_00cc01c0("File ")
                 .ProcessAndReturnValue_00cc01c0(path)
                 .ProcessAndReturnValue_00cc01c0(" contains an old bhkpMeshShape! ")
                 .ProcessAndReturnValue_00cc01c0(name)
                 .ProcessAndReturnValue_00cc01c0(" re-export\n");
-            DAT_01268360->Report(1, 0x234f2250, message,
+            hkSingleton_s_instance_2->Report(1, 0x234f2250, message,
                                  "D:\\_Fallout3\\Platforms\\Common\\Code\\BSHavok\\bhkNiTriStripsShape.cpp", 170);
         }
         ReadGroup(arStream);
-        FUN_00ca7310 old;
+        hkpMeshShapeCinfo old;
         StreamReader(arStream)->Read(&old, 0xc0, 0, 0);
         old.a24.ClearAndDeallocate();
         old.a30.ClearAndDeallocate();

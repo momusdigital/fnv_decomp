@@ -18,7 +18,7 @@ class GrenadeImpactDataLayout
     NiPoint3 normal;
 };
 
-extern TESSaveLoadGame* DAT_011de45c;
+extern TESSaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 void bhkWorld_UpdatePosition(NiAVObject*, bool, bool);
 void NiPoint3_UnitizeVector(NiPoint3*);
 void TESHavokUtilities_AddVelocity(NiAVObject*, const NiPoint3&, bool);
@@ -33,7 +33,7 @@ bool __fastcall GrenadeProjectile_ProcessBounce(GrenadeProjectile* projectile)
     {
         NiNode* node1 = projectile->GetNiNode();
         GrenadeImpactDataLayout* impact = reinterpret_cast<GrenadeImpactDataLayout*>(projectile->kImpacts.GetItem());
-        if (!DAT_011de45c->FUN_0047c850())
+        if (!pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces())
         {
             bhkWorld_UpdatePosition(node1, true, false);
             node1->NiAVObject_SetTranslate(impact->position + impact->normal * node1->GetWorldBoundRadius());

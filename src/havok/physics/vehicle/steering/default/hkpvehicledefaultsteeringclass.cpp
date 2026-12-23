@@ -11,14 +11,14 @@ struct S_00dfee20_Allocator
     virtual void ReturnMemory(void* p, int n);
 };
 
-struct S_00dfee20_Router
+struct hkMemoryRouter_View12 // src: XBOX_RETAIL_PDB 0x82953860 (old: S_00dfee20_Router)
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
     S_00dfee20_Allocator* unk10;
-    static S_00dfee20_Router& hkMemoryRouter_getInstance();
+    static hkMemoryRouter_View12& hkMemoryRouter_getInstance();
     S_00dfee20_Allocator& heap()
     {
         return *unk10;
@@ -36,7 +36,7 @@ static __forceinline void S_00dfee20_Array__clearAndDeallocate(hkArrayBase<unsig
 
 static __forceinline void S_00dfee20_Array_destroy(hkArrayBase<unsigned char>& self) throw()
 {
-        S_00dfee20_Array__clearAndDeallocate(self, S_00dfee20_Router::hkMemoryRouter_getInstance().heap());
+        S_00dfee20_Array__clearAndDeallocate(self, hkMemoryRouter_View12::hkMemoryRouter_getInstance().heap());
     }
 
 struct S_00dfee20_ArrayPolicy
@@ -44,38 +44,38 @@ struct S_00dfee20_ArrayPolicy
     static __forceinline void destroy(hkArrayBase<unsigned char>& self) { S_00dfee20_Array_destroy(self); }
 };
 
-struct S_00dfee20_Base
+struct hkBaseObject_View13 // src: EXE 0x0102e388 (old: S_00dfee20_Base)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    S_00dfee20_Base();
-    virtual ~S_00dfee20_Base() throw()
+    hkBaseObject_View13();
+    virtual ~hkBaseObject_View13() throw()
     {}
     static void operator delete(void* p)
     {
-        S_00dfee20_Base* b = static_cast<S_00dfee20_Base*>(p);
-        S_00dfee20_Router::hkMemoryRouter_getInstance().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
+        hkBaseObject_View13* b = static_cast<hkBaseObject_View13*>(p);
+        hkMemoryRouter_View12::hkMemoryRouter_getInstance().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
-struct __declspec(novtable) S_00dfee20 : S_00dfee20_Base
+struct __declspec(novtable) hkpVehicleDefaultSteering_View3 : hkBaseObject_View13 // src: XBOX_RETAIL_PDB 0x82b04fe0 (old: S_00dfee20)
 {
     int unk8;
     int unkC;
     hkArray<unsigned char, S_00dfee20_ArrayPolicy> unk10;
 
-    virtual ~S_00dfee20() throw()
+    virtual ~hkpVehicleDefaultSteering_View3() throw()
     {}
-    S_00dfee20* DestroyAndMaybeFree(unsigned int flags);
+    hkpVehicleDefaultSteering_View3* DestroyAndMaybeFree(unsigned int flags);
 };
 
 // Runs the destructor and, when bit 0 of flags is set, frees the object via operator delete; returns this.
 // @fnv 0x00dfee20
 // pdb: hkpVehicleDefaultSteering::`scalar deleting destructor' | hkpVehicleDefaultSteeringClass.obj | retail, vtable slot, high
-S_00dfee20* S_00dfee20::DestroyAndMaybeFree(unsigned int flags)
+hkpVehicleDefaultSteering_View3* hkpVehicleDefaultSteering_View3::DestroyAndMaybeFree(unsigned int flags)
 {
-    this->S_00dfee20::~S_00dfee20();
+    this->hkpVehicleDefaultSteering_View3::~hkpVehicleDefaultSteering_View3();
     if (flags & 1)
         operator delete(this);
     return this;

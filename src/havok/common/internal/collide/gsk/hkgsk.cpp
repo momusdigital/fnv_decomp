@@ -426,16 +426,16 @@ struct State
     hkVector4 direction;
     int ComputeTriangleBarycentricTerms(Shape*, Shape*, hkVector4*);
     int GetTriangleEdgeSignMask(hkVector4*, Shape*, hkVector4*);
-    int ProcessAndReturnValue_00e4bbe0(Shape*, Shape*, int*, int*, unsigned char, int);
+    int hkGsk_processEdgeTriangle(Shape*, Shape*, int*, int*, unsigned char, int);
 };
 // Branches on flag, updates shape points and anchors, writes through out1 or out2 on selected paths, and returns status values.
 // @fnv 0x00e4bbe0
-// src: GUESS 0x00e4bbe0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b63858
 // pdb: hkGsk::processEdgeTriangle | hkGsk.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGsk::handlePenetration
 // pdb params: vertexA, vertexB, dimA, dimB, comingFromEdgeEdge, supportType
 // pdb locals: edge1, edge0, result0, result1, edgeA
-int State::ProcessAndReturnValue_00e4bbe0(Shape* apShapeA, Shape* apShapeB, int* __restrict apOutCount1, int* __restrict apOutCount2,
+int State::hkGsk_processEdgeTriangle(Shape* apShapeA, Shape* apShapeB, int* __restrict apOutCount1, int* __restrict apOutCount2,
                         unsigned char flag, int val)
 {
     if (flag)

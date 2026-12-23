@@ -19,8 +19,8 @@ public:
     virtual void GenerateKey();
     virtual void ChangePriority(IO_TASK_PRIORITY priority);
 
-    void __thiscall FUN_0054ab60();
-    void* __thiscall FUN_0054ab30(unsigned int flags);
+    void __thiscall CheckWithinMultiBoundTask_Destructor();
+    void* __thiscall CheckWithinMultiBoundTask_ScalarDeletingDestructor(unsigned int flags);
 
     TESObjectREFR* pBoundRef; // src: XBOX_RETAIL_PDB +0x18 (old: unk18)
     NiPointer<NiAVObject> sp3D; // src: XBOX_RETAIL_PDB +0x1c (old: unk1c)

@@ -5,7 +5,7 @@
 
 struct FUN_00d46d40_s
 {
-    const char* FUN_00d46d40();
+    const char* hkClass_getName();
 };
 
 int __cdecl hkString_strCmp(int a, int b);
@@ -14,7 +14,7 @@ struct hkClassObj : FUN_00d46d40_s
 {
 };
 
-struct FUN_00d477a0_s
+struct hkRefVariant_View3 // src: XBOX_DEBUG_PDB 0x835517c0 (old: FUN_00d477a0_s)
 {
     void* m_object;
 
@@ -25,7 +25,7 @@ struct EntryD480
 {
     int unk00;
     unsigned int m_pcText;
-    FUN_00d477a0_s m_pReferencedResource;
+    hkRefVariant_View3 m_pReferencedResource;
 
     const void* GetUnderlyingObject() const
     {
@@ -33,7 +33,7 @@ struct EntryD480
     }
     const char* getName()
     {
-        return m_pReferencedResource.hkRefVariant_getClass() ? m_pReferencedResource.hkRefVariant_getClass()->FUN_00d46d40()
+        return m_pReferencedResource.hkRefVariant_getClass() ? m_pReferencedResource.hkRefVariant_getClass()->hkClass_getName()
                                                     : (const char*)(m_pcText & ~1u);
     }
 };
@@ -75,7 +75,7 @@ struct Ent_d48150
 
 int __cdecl hkString_strCmp(void* a, unsigned int b);
 
-struct Cls_d48150
+struct hkRootLevelContainer_View2 // src: XBOX_RETAIL_PDB 0x82a31bd8 (old: Cls_d48150)
 {
     Ent_d48150* m_data;
     int m_iElementCount;
@@ -88,12 +88,12 @@ struct Cls_d48150
         }
         return i;
     }
-    int ProcessEntries_00d48150(void* ctx, int key);
+    int findObjectByName(void* ctx, int key);
 };
 
 // @fnv 0x00d48150
-// src: GUESS 0x00d48150 (confidence: low)
-int Cls_d48150::ProcessEntries_00d48150(void* apContext, int key)
+// src: XBOX_RETAIL_PDB 0x82a31bd8
+int hkRootLevelContainer_View2::findObjectByName(void* apContext, int key)
 {
     int iIndex = idx(key);
     for (; iIndex < m_iElementCount; iIndex++)

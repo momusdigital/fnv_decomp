@@ -35,7 +35,7 @@ public:
     ScriptRunner();
     bool GetNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, unsigned int& auiDataOffset, int& aiLineSize,
                      TESObjectREFR** appRefObject, bool abSkip);
-    void SetErrorMessage(Script* script, char* message, ...);
+    void ScriptError(Script* script, char* message, ...);
     bool EvaluateLine(Script* apScript, const SCRIPT_OUTPUT aeExp, TESObjectREFR* apFunctionOwner, int& aiLineSize,
                     const unsigned int auiDataOffset, unsigned int& aiSkipLines, const unsigned int auiCurrentLine,
                     bool abEndian, bool abActionInit);

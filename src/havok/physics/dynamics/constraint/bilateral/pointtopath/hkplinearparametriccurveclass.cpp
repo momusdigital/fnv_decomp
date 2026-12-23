@@ -21,11 +21,12 @@ struct Object
     void* vtable;
     unsigned short allocationSize;
     void ReleaseBothArrays();
-    Object* FUN_00e00070(unsigned int flags);
+    Object* hkpLinearParametricCurve_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00e00070
+// src: XBOX_RETAIL_PDB 0x82b067f8
 // pdb: hkpLinearParametricCurve::`scalar deleting destructor' | hkpLinearParametricCurveClass.obj | retail, vtable slot, high
-Object* Object::FUN_00e00070(unsigned int flags)
+Object* Object::hkpLinearParametricCurve_ScalarDeletingDestructor(unsigned int flags)
 {
     ReleaseBothArrays();
     if (flags & 1)

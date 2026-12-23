@@ -7,7 +7,7 @@ bool NavMeshInfo::ResolveNavMesh(NavMeshPtr& aReturnNavMeshPtr)
 {
     if (NavMeshInfo_GetDisabled())
         return false;
-    ProcessWithScopedRef(aReturnNavMeshPtr, pNavMesh);
+    NavMeshPtr_MakeNavMeshPtr_2(aReturnNavMeshPtr, pNavMesh);
     return aReturnNavMeshPtr.Modelloader_GetReferencedThis() ? true : false;
 }
 // @fnv 0x006dd6a0

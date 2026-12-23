@@ -75,7 +75,7 @@ struct FUN_00a269f0_Class
 {
     void ReadTwoShorts(int);
 };
-struct FUN_00a257c0_Class
+struct Controls_View9 // src: XBOX_RETAIL_PDB 0x827e1ef8 (old: FUN_00a257c0_Class)
 {
     void Controls_Poll(float v);
 };
@@ -182,9 +182,9 @@ struct FUN_00a25da0_Class
     char nullsub_304();
 };
 void* _memmove(void* dst, const void* src, unsigned int count);
-struct FUN_00a25e20_Class
+struct XGamerProfile_View4 // src: XBOX_DEBUG_PDB 0x82f9b688 (old: FUN_00a25e20_Class)
 {
-    void UpdateFields_00a25e20(int* a, int* b, void* src);
+    void WriteSettingToBuffer(int* a, int* b, void* src);
 };
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 struct FUN_00a25e70_Class
@@ -201,10 +201,10 @@ struct FUN_00a25f10_Class
 {
     void CopyBytesToBuffer(int* a, int* b, void* src);
 };
-struct FUN_00a26220_Class
+struct BSSimpleList_View7 // src: XBOX_DEBUG_PDB 0x82f9be08 (confidence: medium) (old: FUN_00a26220_Class)
 {
     unsigned int ProcessAndReturnValue_00a26220();
-    unsigned int FUN_00a26240();
+    unsigned int BSSimpleList_Destructor();
 };
 extern "C" __declspec(dllimport) unsigned int __stdcall GetTickCount();
 struct FUN_00a262d0_Class
@@ -2056,7 +2056,7 @@ class A24080Property
 
     unsigned int GetFlagForType(int iType);
 };
-struct FUN_00a25180_cls
+struct Controls_View2 // src: XBOX_RETAIL_PDB 0x827e24c8 (old: FUN_00a25180_cls)
 {
     void Controls_RemoveDuplicateControls(int a, int b);
     void Controls_SetActionMapping(int a1, int a2, unsigned char a3);
@@ -3888,7 +3888,7 @@ struct InputPair
     int unk00;
     int unk04;
 };
-struct FUN_00a259b0
+struct XGamerProfile_View3 // src: XBOX_RETAIL_PDB 0x827e2fa8 (confidence: medium) (old: FUN_00a259b0)
 {
     unsigned char keys[4];
     unsigned char unk04;
@@ -3936,7 +3936,7 @@ struct FUN_00a259b0
     int unk3b4;
     unsigned char buf3b8[0x13ec0];
     int unk14278;
-    FUN_00a259b0();
+    XGamerProfile_View3();
 };
 struct FUN_00a25bc0_Class
 {
@@ -3952,10 +3952,10 @@ struct S
     void nullsub_311();
 };
 extern int* DAT_011f63a8;
-extern int DAT_011f3638;
+extern int uXenonPresenceUpdateInterval; // src: XBOX_RETAIL_PDB 0x83031f30 (old: DAT_011f3638)
 extern int DAT_011f363c;
 extern int DAT_01202800;
-struct S_00a25c80_Class
+struct XGamerProfile_View7 // src: XBOX_RETAIL_PDB 0x827e28a8 (confidence: medium) (old: S_00a25c80_Class)
 {
     int m_00;
     unsigned char m_04;
@@ -4015,7 +4015,7 @@ struct S_00a25c80_Class
     unsigned char m_85;
     unsigned char m_86;
     unsigned char m_87;
-    void ProcessAndReturnValue_00a25c80();
+    void UpdatePresence();
 };
 struct FUN_00a25d30_Class
 {
@@ -4062,7 +4062,7 @@ struct FUN_00a26410_arg
 };
 struct FUN_00a26a50_Class
 {
-    unsigned short UpdateState_00a26a50(FUN_00a26410_arg* a, unsigned int b);
+    unsigned short EvaluateSquareWave(FUN_00a26410_arg* a, unsigned int b);
 };
 struct FUN_00a26410_cls : FUN_00a26a50_Class
 {
@@ -4084,7 +4084,7 @@ extern const double DAT_01011590;
 double __cdecl FUN_00eca060(double v);
 struct FUN_00a26a50_cls
 {
-    unsigned short UpdateState_00a26a50(unsigned int* p, unsigned int angle);
+    unsigned short EvaluateSquareWave(unsigned int* p, unsigned int angle);
 };
 struct Scratch
 {
@@ -5934,7 +5934,7 @@ struct Controller
     void Controls_Rumble(float leftMotor, float rightMotor, int timeInMillis, int iWavelength, int aRumblePattern, unsigned char abAlternate, bool bOverride);
 };
 int __cdecl FUN_00ec68e4(const char* name, unsigned int a1);
-class FUN_00a261a0_cls
+class XGamerProfile_View5 // src: XBOX_RETAIL_PDB 0x827e2af0 (old: FUN_00a261a0_cls)
 {
   public:
     int XGamerProfile_GetContentBit(unsigned int cCode);

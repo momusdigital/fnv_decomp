@@ -36,7 +36,7 @@ void __cdecl hkPredGskCylinderAgent3_process(void);
 void __cdecl hkConvexListAgent3_process(void);
 void __cdecl hkListAgent3_process(void);
 void __fastcall hkBvTreeAgent3_process(void*, int, void*, int);
-void __cdecl process_00d35770(void);
+void __cdecl hkpCollectionCollectionAgent3_process(void);
 void __cdecl hkpCollectionAgent3_process(void);
 
 // @fnv 0x00dcd4d0
@@ -58,7 +58,7 @@ int __cdecl hkpSaveContactPointsUtil_getSerializedAgentType(void* p)
         return 6;
     if (p == (void*)&hkBvTreeAgent3_process)
         return 7;
-    if (p == (void*)&process_00d35770)
+    if (p == (void*)&hkpCollectionCollectionAgent3_process)
         return 8;
     return (p != (void*)&hkpCollectionAgent3_process) ? 0 : 9;
 }
@@ -117,7 +117,7 @@ struct Item
     unsigned key;
     Object* object;
 };
-struct FUN_00dcb550_class
+struct StructArrayImplementation_View2 // src: XBOX_RETAIL_PDB 0x82ac80b0 (old: FUN_00dcb550_class)
 {
     virtual void slot0();
     virtual void slot1();
@@ -137,7 +137,7 @@ struct FUN_00dcb550_class
 // pdb: StructArrayImplementation::addMember | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb params: nameIn
 // pdb locals: assertBuf, ostr
-int FUN_00dcb550_class::SetItemContextByKey(unsigned nameIn)
+int StructArrayImplementation_View2::SetItemContextByKey(unsigned nameIn)
 {
     int offset = current->Find(nameIn);
     Node* node = current;
@@ -1724,23 +1724,23 @@ int __cdecl hkpSaveContactPointsUtil_destroyOldEntry(int agentType, DCD6A0Contex
     return 0;
 }
 
-struct S_00dcdd80_RefObj
+struct hkReferencedObject_View60 // src: XBOX_RETAIL_PDB 0x8295f080 (old: S_00dcdd80_RefObj)
 {
     void* vtbl;
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     static void* operator new(unsigned int nbytes)
     {
-        S_00dcdd80_RefObj* b =
-            static_cast<S_00dcdd80_RefObj*>(fnvc_adapt::hkMemoryRouter_getInstance()->heap().blockAlloc(nbytes));
+        hkReferencedObject_View60* b =
+            static_cast<hkReferencedObject_View60*>(fnvc_adapt::hkMemoryRouter_getInstance()->heap().blockAlloc(nbytes));
         b->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return b;
     }
     static void operator delete(void*, unsigned int)
     {}
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-struct FUN_00dce930 : S_00dcdd80_RefObj
+struct hkpSerializedAgentNnEntry_View2 : hkReferencedObject_View60 // src: XBOX_RETAIL_PDB 0x82acf120 (old: FUN_00dce930)
 {
     int unk08;
     int unk0C;
@@ -1820,7 +1820,7 @@ struct FUN_00dce930 : S_00dcdd80_RefObj
     int unk134;
     int unk138;
     int unk13C;
-    FUN_00dce930() throw();
+    hkpSerializedAgentNnEntry_View2() throw();
 };
 struct S_00dcdd80_WorldObj
 {
@@ -1886,11 +1886,11 @@ struct S_00dcdd80_Item
     int unk0C;
     S_00dcdd80_Collidable* unk10;
 };
-struct S_00dcdd80_Listener
+struct hkpPhysicsSystemWithContacts_View3 // src: XBOX_RETAIL_PDB 0x82acf540 (old: S_00dcdd80_Listener)
 {
-    void addContact(FUN_00dce930* c);
+    void addContact(hkpSerializedAgentNnEntry_View2* c);
 };
-int __cdecl hkpSaveContactPointsUtil_serializeCollisionEntry(void* input, S_00dcdd80_Item* entry, int collisionInput, FUN_00dce930* serializedEntryOut);
+int __cdecl hkpSaveContactPointsUtil_serializeCollisionEntry(void* input, S_00dcdd80_Item* entry, int collisionInput, hkpSerializedAgentNnEntry_View2* serializedEntryOut);
 
 static inline S_00dcdd80_WorldObj* S_00dcdd80_getRigidBody(S_00dcdd80_Collidable* c)
 {
@@ -1899,28 +1899,28 @@ static inline S_00dcdd80_WorldObj* S_00dcdd80_getRigidBody(S_00dcdd80_Collidable
     return 0;
 }
 
-// For each item, allocates a FUN_00dce930, tests it against world->unk78 via FUN_00dcd720, notifies the listener on failure, then calls FUN_00c905b0.
+// For each item, allocates a hkpSerializedAgentNnEntry_View2, tests it against world->unk78 via FUN_00dcd720, notifies the listener on failure, then calls hkReferencedObject_removeReference.
 // @fnv 0x00dcdd80
-// src: HAVOK_LIB 0x00dcdd80
+// src: XBOX_RETAIL_PDB 0x82ace2e8 (was HAVOK_LIB)
 // pdb: hkpSaveContactPointsUtil::saveContactPoints | hkpSaveContactPointsUtil.obj | retail, object-file gap fill, high
 // pdb params: input, world, sys
 // pdb locals: islands
-void hkpSaveContactPointsUtil_saveContactPoints_00dcdd80(void* input, S_00dcdd80_Item** entries, int numEntries, S_00dcdd80_Listener* sys)
+void hkpSaveContactPointsUtil_saveContactPoints_2(void* input, S_00dcdd80_Item** entries, int numEntries, hkpPhysicsSystemWithContacts_View3* sys)
 {
     S_00dcdd80_World2* world = S_00dcdd80_getRigidBody(entries[0]->unk10)->m_pOwningWorld;
     for (int i = 0; i < numEntries; i++)
     {
-        FUN_00dce930* obj = new FUN_00dce930();
+        hkpSerializedAgentNnEntry_View2* obj = new hkpSerializedAgentNnEntry_View2();
         int iWorldValue = world->unk78;
         if (!hkpSaveContactPointsUtil_serializeCollisionEntry(input, entries[i], iWorldValue, obj))
             sys->addContact(obj);
-        obj->FUN_00c905b0();
+        obj->hkReferencedObject_removeReference();
     }
 }
 
 namespace fnv_00dcde10 {
 void* __cdecl hkString_memCpy(void*, const void*, unsigned int);
-void* __cdecl Object_ComputeValue_00d32ac0(void*, void*);
+void* __cdecl hkConvexListAgent3_getAgent1nTrack(void*, void*);
 int __cdecl hkpSaveContactPointsUtil_deserialize1nTrack(void*, void*, void*);
 // src: COMMUNITY 0x00dcd4d0
 int hkpSaveContactPointsUtil_getSerializedAgentType(void* p)
@@ -1939,7 +1939,7 @@ int hkpSaveContactPointsUtil_getSerializedAgentType(void* p)
         return 6;
     if (p == reinterpret_cast<void*>(&hkBvTreeAgent3_process))
         return 7;
-    if (p == reinterpret_cast<void*>(&process_00d35770))
+    if (p == reinterpret_cast<void*>(&hkpCollectionCollectionAgent3_process))
         return 8;
     if (p == reinterpret_cast<void*>(&hkpCollectionAgent3_process))
         return 9;
@@ -1999,7 +1999,7 @@ int hkpSaveContactPointsUtil_deserializeEntry(char* serializedEntryIn, int agent
         if (payload[11] & 32)
             return 0;
         return hkpSaveContactPointsUtil_deserialize1nTrack(serializedTrack, input,
-                                 reset(static_cast<EntryState*>(Object_ComputeValue_00d32ac0(nnEntry, payload))));
+                                 reset(static_cast<EntryState*>(hkConvexListAgent3_getAgent1nTrack(nnEntry, payload))));
     case 6:
     case 7:
     case 8:
@@ -2038,11 +2038,11 @@ struct FUN_00dce7e0_local
     int unk04;
     int unk08;
     int unk0c;
-    void __thiscall FUN_00dce840(void*, void*);
+    void __thiscall hkEntitySelectorListed_Constructor(void*, void*);
     void __thiscall ProcessArgument(int);
     void __thiscall Object_DoNothing();
 };
-// Reads a value from *p, initializes a local via FUN_00dce840, calls FUN_00dcea10, then invokes two methods on the local using a value from FUN_00c85750.
+// Reads a value from *p, initializes a local via hkEntitySelectorListed_Constructor, calls FUN_00dcea10, then invokes two methods on the local using a value from FUN_00c85750.
 // @fnv 0x00dce7e0
 // src: HAVOK_LIB 0x00dce7e0
 // pdb: hkpSaveContactPointsUtil::loadContactPoints | hkpSaveContactPointsUtil.obj | retail, object-file run extension, low
@@ -2052,7 +2052,7 @@ void __cdecl hkpSaveContactPointsUtil_loadContactPoints(int aiArg1, int aiArg2, 
 {
     FUN_00dce7e0_local local;
     int value = *(int*)(*p + 8);
-    local.FUN_00dce840(p, (void*)d);
+    local.hkEntitySelectorListed_Constructor(p, (void*)d);
     hkpSaveContactPointsUtil_loadContactPointsInternal(aiArg1, aiArg2, value, &local);
     int object = hkMemoryRouter_getInstance();
     ((FUN_00dce7e0_local*)((char*)&local + 4))->ProcessArgument(*(int*)(object + 0x10));
@@ -2079,20 +2079,21 @@ struct DCE840PointerMap
     void insert(hkMemoryAllocator& alloc, void* key, int value);
 };
 
-struct FUN_00dce840
+struct hkEntitySelectorListed // src: XBOX_RETAIL_PDB 0x82aceff8 (old: FUN_00dce840)
 {
     virtual void vfunc00();
 
     DCE840PointerMap m_map;
 
-    FUN_00dce840(void* const* keys, int numKeys);
+    hkEntitySelectorListed(void* const* keys, int numKeys);
 };
 
 // Clears m_map, reserves room for numKeys entries, then inserts each key from keys with value 1.
 // @fnv 0x00dce840
+// src: XBOX_RETAIL_PDB 0x82aceff8
 // pdb: `anonymous namespace'::hkEntitySelectorListed::hkEntitySelectorListed | hkpSaveContactPointsUtil.obj | retail, object-file run extension, low
 // pdb params: entities, numEntities
-FUN_00dce840::FUN_00dce840(void* const* keys, int numKeys)
+hkEntitySelectorListed::hkEntitySelectorListed(void* const* keys, int numKeys)
 {
     m_map.clear();
     m_map.reserve(hkMemoryRouter_getInstance().heap(), numKeys);
@@ -2421,7 +2422,7 @@ struct S_00dcda40_World
 // pdb: hkpSaveContactPointsUtil::saveContactPoints | hkpSaveContactPointsUtil.obj | retail, object-file gap fill, high
 // pdb params: input, world, sys
 // pdb locals: islands
-void __cdecl ProcessCollisionRecords(void* input, S_00dcda40_World* world, S_00dcdd80_Listener* sys)
+void __cdecl ProcessCollisionRecords(void* input, S_00dcda40_World* world, hkpPhysicsSystemWithContacts_View3* sys)
 {
     S_00dcda40_Arr mergedBlocks(world->first);
     mergedBlocks.append(world->second);
@@ -2438,12 +2439,12 @@ void __cdecl ProcessCollisionRecords(void* input, S_00dcda40_World* world, S_00d
                 end = p + 0x200;
             while (p < end)
             {
-                FUN_00dce930* r = new FUN_00dce930;
+                hkpSerializedAgentNnEntry_View2* r = new hkpSerializedAgentNnEntry_View2;
                 void* callbackArg = input;
                 int state = world->unk78;
                 if (!hkpSaveContactPointsUtil_serializeCollisionEntry(callbackArg, (S_00dcdd80_Item*)p, state, r))
                     sys->addContact(r);
-                r->FUN_00c905b0();
+                r->hkReferencedObject_removeReference();
                 p += ((CollisionRecordHeader*)p)->size;
             }
         }
@@ -2459,33 +2460,34 @@ namespace fnvc_adapt {
 void* hkMemoryRouter_getInstance();
 }
 
-class FUN_00cb1a90_out
+class hkMapBase_View27 // src: XBOX_RETAIL_PDB 0x829853a8 (confidence: medium) (old: FUN_00cb1a90_out)
 {
   public:
-    FUN_00cb1a90_out(void* p) throw();
+    hkMapBase_View27(void* p) throw();
 };
 
-class SubOfSel : public FUN_00cb1a90_out
+class SubOfSel : public hkMapBase_View27
 {
   public:
     void Object_DoNothing();
-    SubOfSel(void* p) throw() : FUN_00cb1a90_out(*(void**)((char*)fnvc_adapt::hkMemoryRouter_getInstance() + 0x10))
+    SubOfSel(void* p) throw() : hkMapBase_View27(*(void**)((char*)fnvc_adapt::hkMemoryRouter_getInstance() + 0x10))
     {
         Object_DoNothing();
     }
 };
 
-class FUN_00dce8f0 : public SubOfSel
+class hkEntitySelectorListed_View : public SubOfSel // src: XBOX_RETAIL_PDB 0x82acf0c0 (old: FUN_00dce8f0)
 {
   public:
     virtual void VF();
-    FUN_00dce8f0(unsigned char flag) throw();
+    hkEntitySelectorListed_View(unsigned char flag) throw();
 };
 
 // Initializes the SubOfSel base and, when bit 0 of flag is set, deletes this object.
 // @fnv 0x00dce8f0
+// src: XBOX_RETAIL_PDB 0x82acf0c0
 // pdb: `anonymous namespace'::hkEntitySelectorListed::`scalar deleting destructor' | hkpSaveContactPointsUtil.obj | retail, vtable slot, high
-FUN_00dce8f0::FUN_00dce8f0(unsigned char aucFlags) throw() : SubOfSel((void*)0)
+hkEntitySelectorListed_View::hkEntitySelectorListed_View(unsigned char aucFlags) throw() : SubOfSel((void*)0)
 {
     if (aucFlags & 1)
         operator delete(this);
@@ -2586,7 +2588,7 @@ template <class T> struct S00dcd720_Arr
     int m_capFlags;
     __forceinline void reserve(int n, int sz)
     {
-        hkMemoryAllocator& a = _FUN_00c85750()->heap();
+        hkMemoryAllocator& a = hkMemoryRouter_getInstance_2()->heap();
         int cap = m_capFlags & 0x3fffffff;
         if (cap < n)
         {
@@ -2612,9 +2614,9 @@ struct S00dcd720_Elem
     int u18;
     int u1c;
 };
-struct S00dcd720_Ref
+struct hkReferencedObject_View51 // src: XBOX_RETAIL_PDB 0x8295efd0 (old: S00dcd720_Ref)
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 struct S00dcd720_Out
 {
@@ -2681,7 +2683,7 @@ struct S00dcd720_Cb
     void* (*m_fn)(S00dcd720_Part*);
 };
 
-BSAudio* __cdecl _FUN_00c85750();
+BSAudio* __cdecl hkMemoryRouter_getInstance_2();
 
 extern "C"
 {
@@ -2703,7 +2705,7 @@ template <typename T> static __forceinline void reserve(hkArray<T>& a, hkMemoryA
 }
 template <typename T> static __forceinline void AddBack(hkArray<T>& a, const T& val)
 {
-    BSAudio* h = _FUN_00c85750();
+    BSAudio* h = hkMemoryRouter_getInstance_2();
     if (a.m_iElementCount == (a.m_iCapacityState & 0x3fffffff))
     {
         ResizeAudioStream(&h->heap(), &a, sizeof(T));
@@ -2846,11 +2848,11 @@ struct Block512
     {}
     static void* operator new(size_t sz)
     {
-        return _FUN_00c85750()->heap().blockAlloc(sz);
+        return hkMemoryRouter_getInstance_2()->heap().blockAlloc(sz);
     }
     static void operator delete(void* p)
     {
-        _FUN_00c85750()->heap().blockFree(p, sizeof(Block512));
+        hkMemoryRouter_getInstance_2()->heap().blockFree(p, sizeof(Block512));
     }
 };
 
@@ -2883,11 +2885,11 @@ struct Struct0x20
 
     static void* operator new(size_t sz)
     {
-        return _FUN_00c85750()->heap().blockAlloc(sz);
+        return hkMemoryRouter_getInstance_2()->heap().blockAlloc(sz);
     }
     static void operator delete(void* p)
     {
-        _FUN_00c85750()->heap().blockFree(p, sizeof(Struct0x20));
+        hkMemoryRouter_getInstance_2()->heap().blockFree(p, sizeof(Struct0x20));
     }
 };
 
@@ -2904,7 +2906,7 @@ int __cdecl hkpSaveContactPointsUtil_serialize1nTrack(const hkArray<Block512*>& 
 {
     const char* cur;
     int iNumChunks = sectorsIn.m_iElementCount;
-    reserve(trackInfoOut->arr1, _FUN_00c85750()->heap(), iNumChunks);
+    reserve(trackInfoOut->arr1, hkMemoryRouter_getInstance_2()->heap(), iNumChunks);
     for (int i = 0; i < sectorsIn.m_iElementCount; ++i)
     {
         Block512* chunk = sectorsIn.m_data[i];
@@ -2936,7 +2938,7 @@ int __cdecl hkpSaveContactPointsUtil_serialize1nTrack(const hkArray<Block512*>& 
                 return 1;
             }
         }
-        BSAudio* h = _FUN_00c85750();
+        BSAudio* h = hkMemoryRouter_getInstance_2();
         if (trackInfoOut->arr1.m_iElementCount == (trackInfoOut->arr1.m_iCapacityState & 0x3fffffff))
         {
             ResizeAudioStream(&h->heap(), &trackInfoOut->arr1, 4);
@@ -3208,16 +3210,17 @@ struct FUN_00e05d10_Base
     }
 };
 
-struct FUN_00dce9e0 : FUN_00e05d10_Base
+struct hkpSerializedAgentNnEntry_View : FUN_00e05d10_Base // src: XBOX_RETAIL_PDB 0x82acf1e0 (old: FUN_00dce9e0)
 {
-    FUN_00dce9e0(int);
-    virtual ~FUN_00dce9e0();
+    hkpSerializedAgentNnEntry_View(int);
+    virtual ~hkpSerializedAgentNnEntry_View();
 };
 
 // Constructor taking an unused int argument; the written body is empty.
 // @fnv 0x00dce9e0
+// src: XBOX_RETAIL_PDB 0x82acf1e0
 // pdb: hkpSerializedAgentNnEntry::`scalar deleting destructor' | hkpSaveContactPointsUtil.obj | retail, vtable slot, high
-FUN_00dce9e0::FUN_00dce9e0(int)
+hkpSerializedAgentNnEntry_View::hkpSerializedAgentNnEntry_View(int)
 {}
 }  // namespace fnv_00dce9e0
 
@@ -3242,11 +3245,11 @@ int __cdecl hkpSaveContactPointsUtil_getSerializedAgentType(AgentKey key)
         return 6;
     if (key.value == (void*)hkBvTreeAgent3_process)
         return 7;
-    if (key.value == (void*)process_00d35770)
+    if (key.value == (void*)hkpCollectionCollectionAgent3_process)
         return 8;
     return key.value == (void*)hkpCollectionAgent3_process ? 9 : 0;
 }
-extern "C" void* __cdecl Runtime_EvaluateValue_00d32ad0(void*, void*);
+extern "C" void* __cdecl hkConvexListAgent3_getAgent1nTrack_2(void*, void*);
 extern "C" int __cdecl hkpSaveContactPointsUtil_serialize1nTrack(void*, DCD6A0Context**, int);
 // Resolves the collision data pointer and type for a CollisionRecordHeader entry, writing results to output, size, and type out-parameters.
 // @fnv 0x00dcd550
@@ -3293,7 +3296,7 @@ int __cdecl hkpSaveContactPointsUtil_serializeEntry(CollisionRecordHeader* entry
             *sizeOfThisEntryOut = entry->size;
             if (data[11] & 32)
                 return 0;
-            *agent1nTrackOut = Runtime_EvaluateValue_00d32ad0(entry, data);
+            *agent1nTrackOut = hkConvexListAgent3_getAgent1nTrack_2(entry, data);
             return hkpSaveContactPointsUtil_serialize1nTrack(*agent1nTrackOut, input, trackInfoOut);
         case 6:
         case 7:
@@ -3316,7 +3319,7 @@ int __cdecl hkpSaveContactPointsUtil_serializeEntry(CollisionRecordHeader* entry
     }
 }
 
-BSAudio* __cdecl _FUN_00c85750();
+BSAudio* __cdecl hkMemoryRouter_getInstance_2();
 
 int hkpSaveContactPointsUtil_serializeEntry(S00dcd720_Src*, S00dcd720_Bool, int, int*, int*, void**, void*);
 extern "C" void hkString_memCpy(void*, const void*, int);
@@ -3326,7 +3329,7 @@ static inline S00dcd720_Part* S00dcd720_get(S00dcd720_Part* p)
     return (p->m_type == 1) ? (S00dcd720_Part*)((char*)p + p->m_off) : 0;
 }
 
-// Calls FUN_00dcd550 on src, then copies shape header and arrays into out and sets the part fields via cb->m_fn or by storing them and calling FUN_00c90510.
+// Calls FUN_00dcd550 on src, then copies shape header and arrays into out and sets the part fields via cb->m_fn or by storing them and calling hkReferencedObject_addReference.
 // @fnv 0x00dcd720
 // src: HAVOK_LIB 0x00dcd720
 // pdb: hkpSaveContactPointsUtil::serializeCollisionEntry | hkpSaveContactPointsUtil.obj | retail, upstream name already matches, high
@@ -3373,8 +3376,8 @@ int __cdecl hkpSaveContactPointsUtil_serializeCollisionEntry(S00dcd720_Cb* input
         {
             serializedEntryOut->m_kPointA = pPartA;
             serializedEntryOut->m_kPointB = pPartB;
-            ((S00dcd720_Ref*)pPartA)->FUN_00c90510();
-            ((S00dcd720_Ref*)serializedEntryOut->m_kPointB)->FUN_00c90510();
+            ((hkReferencedObject_View51*)pPartA)->hkReferencedObject_addReference();
+            ((hkReferencedObject_View51*)serializedEntryOut->m_kPointB)->hkReferencedObject_addReference();
         }
         return 0;
     }

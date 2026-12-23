@@ -259,7 +259,7 @@ virtual void getClosestPoints(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const 
 static void __cdecl m_pVirtualFunction2(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,hkpCdPointCollector&collector);
 virtual void linearCast(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const ShapeSweepParameters&input,hkpCdPointCollector&collector,hkpCdPointCollector*startCollector);
 static void __cdecl m_pVirtualFunction3(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const ShapeSweepParameters&input,hkpCdPointCollector&collector,hkpCdPointCollector*startCollector);
-virtual void FUN_00d2df90(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const GskAgentInput&input,WorldOperationEntry&result);
+virtual void hkpBvTreeStreamAgent_processCollision(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const GskAgentInput&input,WorldOperationEntry&result);
 virtual void cleanup(hkpConstraintOwner&info);
 static void __cdecl setUseAabbCaching(hkBool useIt);
 static hkBool __cdecl getUseAabbCaching();

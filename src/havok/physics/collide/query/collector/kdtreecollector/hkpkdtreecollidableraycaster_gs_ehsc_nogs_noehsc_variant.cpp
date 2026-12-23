@@ -114,14 +114,15 @@ struct FUN_00d979f0_cls : SpawnedBase
 };
 // Scalar deleting destructor of a small polymorphic Havok helper with an empty destructor.
 void __cdecl operator delete(void* pvMem);
-class FUN_00d979a0
+class hkKdTreeBundleCastCollector // src: EXE 0x010d4050 (old: FUN_00d979a0)
 {
 // @fnv 0x00d979a0
+// src: XBOX_RETAIL_PDB 0x82a89fe0
 // pdb: hkKdTreeBundleCastCollector::`scalar deleting destructor' | hkpKdTreeCollidableRaycaster.obj | retail, vtable slot, high
   public:
-    FUN_00d979a0()
+    hkKdTreeBundleCastCollector()
     {}
-    virtual ~FUN_00d979a0()
+    virtual ~hkKdTreeBundleCastCollector()
     {}
 
     static void* operator new(unsigned int, void* p)
@@ -135,7 +136,7 @@ class FUN_00d979a0
 };
 void* D979A0Make(void* pvMem)
 {
-    return new (pvMem) FUN_00d979a0;
+    return new (pvMem) hkKdTreeBundleCastCollector;
 }
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
@@ -152,9 +153,9 @@ struct S00d97bf0_Pool
     void* unk08;
     S00d97bf0_Rec* end;
 };
-struct S00d97bf0_Obj;
-void __cdecl hkKdTreeUtils_castRayIterative(int* p, int a, int b, int c, S00d97bf0_Obj* d);
-struct S00d97bf0_Obj
+struct hkpKdTreeCollidableRaycaster;
+void __cdecl hkKdTreeUtils_castRayIterative(int* p, int a, int b, int c, hkpKdTreeCollidableRaycaster* d);
+struct hkpKdTreeCollidableRaycaster // src: XBOX_RETAIL_PDB 0x82a8a258 (old: S00d97bf0_Obj)
 {
     virtual void v0();
     virtual void v1();
@@ -187,28 +188,28 @@ struct D98360MemoryRouter
     }
 };
 extern "C" D98360MemoryRouter& __cdecl hkMemoryRouter_getInstance();
-struct D98360Base
+struct hkKdTreeBundleCastCollector_View2 // src: EXE 0x010d4050 (old: D98360Base)
 {
-    virtual ~D98360Base()
+    virtual ~hkKdTreeBundleCastCollector_View2()
     {}
 
     int unk04;
 };
-struct FUN_00d98360 : D98360Base
+struct hkKdTreeCollidableRayBundleCaster : hkKdTreeBundleCastCollector_View2 // src: XBOX_RETAIL_PDB 0x82a8a850 (old: FUN_00d98360)
 {
     int unk08;
     int unk0C;
     int unk10;
 
-    FUN_00d98360();
-    virtual ~FUN_00d98360();
+    hkKdTreeCollidableRayBundleCaster();
+    virtual ~hkKdTreeCollidableRayBundleCaster();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
         hkMemoryRouter_getInstance().heap().ReleaseBlock(p, nbytes);
     }
 };
-FUN_00d98360::FUN_00d98360()
+hkKdTreeCollidableRayBundleCaster::hkKdTreeCollidableRayBundleCaster()
 {}
 
 #include <xmmintrin.h>

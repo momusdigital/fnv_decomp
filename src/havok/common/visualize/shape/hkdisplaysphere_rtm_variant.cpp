@@ -9,7 +9,7 @@ struct __declspec(align(16)) hkVec4f
 {
     float x, y, z, w;
 };
-extern float DAT_012683b0;
+extern float hkQuaternionIdentity; // src: XBOX_RETAIL_PDB 0x830feb20 (old: DAT_012683b0)
 struct FUN_008cd6a0_Class
 {
     hkVector4 m_kColumn0;
@@ -43,13 +43,13 @@ struct __declspec(align(16)) ShapeBase : hkReferencedObject
         m_kMotionTransform.setIdentity();
     }
 };
-struct __declspec(align(16)) FUN_00e0af50 : ShapeBase
+struct __declspec(align(16)) hkDisplaySphere_View2 : ShapeBase // src: EXE 0x010ea630 (old: FUN_00e0af50)
 {
     hkVec4f m_vec;
     int m_kPointA;
     int m_kPointB;
 
-    FUN_00e0af50(const hkVec4f& v, int a, int b);
+    hkDisplaySphere_View2(const hkVec4f& v, int a, int b);
 };
 void __stdcall nullsub_91(int a, int b);
 

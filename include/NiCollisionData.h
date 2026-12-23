@@ -30,7 +30,7 @@ class NiCollisionData : public NiCollisionObject
     void CloneCollisionData(NiCollisionData* pkDest, CloningProcess& kCloning);
     void* DestroyIfFlagged(unsigned int);
     void VirtAt64(StrArr*);
-    void FUN_00a81100(StrArr*);
+    void NiCollisionObject_GetViewerStrings(StrArr*);
     void NiCollisionObject_CopyMembers(NiCollisionData*, CloningProcess&);
     void NiCollisionData_dtor();
     void CreateWorldVertices();

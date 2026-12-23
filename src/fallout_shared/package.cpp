@@ -228,7 +228,7 @@ bool TESPackage::GetPackageSearchRadius(MobileObject* actor, float& radius)
     radius = 0.0f;
     if (GetPackType() == 12)
     {
-        radius = (float)FUN_00676280(actor);
+        radius = (float)TESPackage_GetLocationRadius(actor);
         return true;
     }
     PackageTargetRecord* target = GetTarget();
@@ -360,11 +360,11 @@ bool TESPackage::GetDialogueDoNotControlTarget()
     return bControl;
 }
 
-struct FUN_00672930_flags
+struct ItemChange_View55 // src: XBOX_DEBUG_PDB 0x824b0950 (old: FUN_00672930_flags)
 {
     int GetFlags();
 };
-struct FUN_00672930_cls
+struct TESPackage_View8 // src: XBOX_DEBUG_PDB 0x82899590 (old: FUN_00672930_cls)
 {
     PackageTargetRecord* GetTarget();
     unsigned int GetDaysPassed();
@@ -374,7 +374,7 @@ struct FUN_00672930_cls
 // src: XBOX_PDB 0x00672930
 // pdb: TESPackage::GetInitialTargetCount | Package.obj | retail, upstream name already matches, high
 // pdb locals: ptarget, count
-int FUN_00672930_cls::TESPackage_GetInitialTargetCount()
+int TESPackage_View8::TESPackage_GetInitialTargetCount()
 {
     PackageTargetRecord* ptarget = GetTarget();
     int count;
@@ -382,7 +382,7 @@ int FUN_00672930_cls::TESPackage_GetInitialTargetCount()
         return 0;
     if (ptarget->GetTargetKind() == 0 || ptarget->GetTargetKind() == 3)
         return 1;
-    count = ((FUN_00672930_flags*)ptarget)->GetFlags();
+    count = ((ItemChange_View55*)ptarget)->GetFlags();
     if (count > 0)
         return count;
     if (GetDaysPassed() == 0x1c)
@@ -709,7 +709,7 @@ struct LocationDescriptor
     bool IsLocationGeneric();
     bool GetIsValidLocation(TESForm*);
     bool IsRadiusNonZero();
-    TESObjectREFR* ResolveLocationReference(MobileObject*);
+    TESObjectREFR* PackageLocation_GetRunningPackageLocReference(MobileObject*);
     bool IsRefAtLocationTrigger(MobileObject*, TESObjectREFR*, bool*);
     unsigned short GetSaveSize();
     void SaveGame(BGSSaveFormBuffer*);
@@ -744,9 +744,9 @@ struct BGSMessageInitAccess
     unsigned int GetIconFormID();
 };
 
-extern TESObjectSTAT* DAT_011ca244;
-extern TESObjectSTAT* DAT_011ca248;
-extern Setting g_011cde98;
+extern TESObjectSTAT* pXMarker; // src: XBOX_RETAIL_PDB 0x8306a328 (old: DAT_011ca244)
+extern TESObjectSTAT* pXMarkerHeading; // src: XBOX_RETAIL_PDB 0x8306a32c (old: DAT_011ca248)
+extern Setting iAIDistanceRadiusMinLocation; // src: XBOX_RETAIL_PDB 0x83015770 (old: g_011cde98)
 
 struct TESPackage_ext
 {
@@ -891,7 +891,7 @@ struct TESObjectREFR_v
     virtual int GetSitSleepState_v214();
 };
 
-bool __fastcall Call_FUN_00568680(TESObjectREFR*);
+bool __fastcall TESObjectREFR_IsFurniture_2(TESObjectREFR*);
 float __fastcall Call_GetModelBoundSize_float(TESObjectREFR*);
 int __fastcall Call_GetModelBoundSize_int(void*);
 LocationDescriptor* __fastcall Call_GetPackageSecondLocation(TESPackage*);
@@ -915,10 +915,10 @@ float TESPackage::GetPackageLocationRadius(MobileObject* apMobileObject, bool ab
         m_iSearchRadius = ploc->GetRadius();
         if (m_iSearchRadius == 0 && ploc)
         {
-            TESObjectREFR* pRef = ploc->ResolveLocationReference(apMobileObject);
+            TESObjectREFR* pRef = ploc->PackageLocation_GetRunningPackageLocReference(apMobileObject);
             if (pRef)
             {
-                if (Call_FUN_00568680(pRef))
+                if (TESObjectREFR_IsFurniture_2(pRef))
                 {
                     m_iSearchRadius = 10;
                 }
@@ -934,7 +934,7 @@ float TESPackage::GetPackageLocationRadius(MobileObject* apMobileObject, bool ab
                         m_iSearchRadius = (int)Call_GetModelBoundSize_float(pRef) + 20;
                     }
                 }
-                else if (_FNV_GetObjectReference(pRef) == DAT_011ca248 || _FNV_GetObjectReference(pRef) == DAT_011ca244)
+                else if (_FNV_GetObjectReference(pRef) == pXMarkerHeading || _FNV_GetObjectReference(pRef) == pXMarker)
                 {
                     m_iSearchRadius = 20;
                 }
@@ -954,7 +954,7 @@ float TESPackage::GetPackageLocationRadius(MobileObject* apMobileObject, bool ab
         }
         if (m_iSearchRadius == 0)
         {
-            m_iSearchRadius = *g_011cde98.Int();
+            m_iSearchRadius = *iAIDistanceRadiusMinLocation.Int();
         }
     }
     return (float)m_iSearchRadius;
@@ -985,7 +985,7 @@ char FUN_00678ce0_shell::Main_GameReset()
     return *((char*)this + 2);
 }
 
-struct FUN_00678d00_shell : public TESPackage
+struct TESPackage_View49 : public TESPackage // src: XBOX_DEBUG_PDB 0x828a2238 (old: FUN_00678d00_shell)
 {
     bool TESPackage_GetShouldReserveTarget();
 };
@@ -1001,7 +1001,7 @@ class Calendar
 // @fnv 0x00678d00
 // src: COMMUNITY 0x00678d00
 // pdb: TESPackage::GetShouldReserveTarget | Package.obj | debug, upstream name already matches, high
-bool FUN_00678d00_shell::TESPackage_GetShouldReserveTarget()
+bool TESPackage_View49::TESPackage_GetShouldReserveTarget()
 {
     switch ((int)reinterpret_cast<Calendar*>(this)->GetDaysPassed())
     {
@@ -1025,7 +1025,7 @@ namespace fnv_00678d40 {
 class Calendar
 {
   public:
-    int GetGameDayOfWeek();
+    int GetDayOfTheWeek();
 };
 
 extern Calendar g_calendar;
@@ -1045,7 +1045,7 @@ bool TESPackage::IsScheduledForDay(bool bTestPreviousDay)
 {
     using namespace fnv_00678d40;
     DurationData* pSchedule = (DurationData*)((TESDataHandler*)this)->GetEnchantmentItemList();
-    char cDayToCheck = g_calendar.GetGameDayOfWeek();
+    char cDayToCheck = g_calendar.GetDayOfTheWeek();
     if (bTestPreviousDay)
     {
         cDayToCheck -= 1;
@@ -1107,7 +1107,7 @@ bool TESPackage::IsScheduledForDay(bool bTestPreviousDay)
 
 
 
-struct FUN_00678ec0_shell : public TESPackage
+struct TESPackage_View50 : public TESPackage // src: XBOX_RETAIL_PDB 0x82477550 (old: FUN_00678ec0_shell)
 {
     bool TESPackage_IsTargetAnActor(MobileObject*);
 };
@@ -1195,7 +1195,7 @@ struct TESObjectREFR_vtbl
 // pdb: TESPackage::IsTargetAnActor | Package.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: bflag, pTarget, etype
-bool FUN_00678ec0_shell::TESPackage_IsTargetAnActor(MobileObject* apActor)
+bool TESPackage_View50::TESPackage_IsTargetAnActor(MobileObject* apActor)
 {
     bool bHasResultObj = false;
     PackageTargetRecord* pTarget = GetTarget();
@@ -1433,13 +1433,14 @@ bool FUN_0067a700_shell::TESPackage_GetContinueDuringCombat()
     return (*(unsigned int*)((char*)this + 0x1c) & 0x4000000) ? true : false;
 }
 
-struct FUN_0067a720_shell : public TESPackage
+struct TESPackage_View56 : public TESPackage // src: XBOX_DEBUG_PDB 0x828a45b0 (old: FUN_0067a720_shell)
 {
-    void SetFlag4000000(bool);
+    void TESPackage_SetContinueDuringCombat(bool);
 };
 
 // @fnv 0x0067a720
-void FUN_0067a720_shell::SetFlag4000000(bool abVal)
+// src: XBOX_DEBUG_PDB 0x828a45b0
+void TESPackage_View56::TESPackage_SetContinueDuringCombat(bool abVal)
 {
     abVal ? *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x1c) |= 0x4000000
           : *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x1c) &= ~0x4000000;
@@ -1555,13 +1556,13 @@ struct PackedByteIntRecord
 {
     void* Endian();
 };
-struct FUN_00670b30
+struct PackageLocation_View // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_00670b30)
 {
-    ~FUN_00670b30();
+    ~PackageLocation_View();
 };
-struct FUN_00670b60
+struct BGSIdleCollection_View4 // src: XBOX_DEBUG_PDB 0x828981f0 (old: FUN_00670b60)
 {
-    ~FUN_00670b60();
+    ~BGSIdleCollection_View4();
 };
 struct FUN_00670a50_VObj
 {
@@ -1571,9 +1572,9 @@ struct FUN_00670a50_VObj
 // pdb: TESPackage::ClearData | Package.obj | retail, vtable slot, high
 void TESPackage::DestroyPackage()
 {
-    delete reinterpret_cast<FUN_00670b30*>(pPackLoc);
+    delete reinterpret_cast<PackageLocation_View*>(pPackLoc);
     delete reinterpret_cast<Date*>(pPackTarg);
-    delete reinterpret_cast<FUN_00670b60*>(pIdleCollection);
+    delete reinterpret_cast<BGSIdleCollection_View4*>(pIdleCollection);
     delete reinterpret_cast<FUN_00670a50_VObj*>(pPackData);
     ((PerkEntryConditionSet*)((PackedByteIntRecord*)this)->Endian())->InitializeConditionItems();
     ((Date*)this)->Date::~Date();
@@ -1587,12 +1588,13 @@ struct DtorStandIn
 };
 struct DelStandIn
 {
-    void* FUN_00670b30(unsigned int flags);
+    void* PackageLocation_ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor on this object, frees it when flags has bit 0 set, and returns this.
 // @fnv 0x00670b30
+// src: XBOX_DEBUG_PDB 0x82898160
 // pdb: PackageLocation::`scalar deleting destructor' | Package.obj | debug, call graph, high
-void* DelStandIn::FUN_00670b30(unsigned int flags)
+void* DelStandIn::PackageLocation_ScalarDeletingDestructor(unsigned int flags)
 {
     ((DtorStandIn*)this)->FUN_0083dec0();
     if (flags & 1)
@@ -1602,7 +1604,7 @@ void* DelStandIn::FUN_00670b30(unsigned int flags)
 }
 
 
-struct FUN_006801a0_shell
+struct PackageTarget_View2 // src: XBOX_DEBUG_PDB 0x828acb78 (old: FUN_006801a0_shell)
 {
     void PackageTarget_Copy(PackageTargetRecord*);
 };
@@ -1617,7 +1619,7 @@ void TESPackage::SetPackageTarget(PackageTargetRecord* apPackTarg)
     {
         if (!*(PackageTargetRecord**)((char*)this + 0x30))
             *(PackageTargetRecord**)((char*)this + 0x30) = new PackageTargetRecord;
-        ((FUN_006801a0_shell*)*(PackageTargetRecord**)((char*)this + 0x30))->PackageTarget_Copy(apPackTarg);
+        ((PackageTarget_View2*)*(PackageTargetRecord**)((char*)this + 0x30))->PackageTarget_Copy(apPackTarg);
     }
     else
     {
@@ -2019,18 +2021,18 @@ struct VT
 struct LocationDescriptor
 {
     unsigned int PackageLocation_GetRadius();
-    bool LookupAndStore(MobileObject*, MobileObject*, bool*);
+    bool PackageLocation_IsRefAtLocationTrigger(MobileObject*, MobileObject*, bool*);
 };
 struct BoundHolder
 {
     int GetBoundingRadius();
 };
 
-extern Setting g_011cde98;
+extern Setting iAIDistanceRadiusMinLocation; // src: XBOX_RETAIL_PDB 0x83015770 (old: g_011cde98)
 TESObjectSTAT* __fastcall _FNV_GetObjectReference(TESObjectREFR*);
 int __fastcall _FNV_GetFormType(TESForm*);
-extern TESObjectSTAT* DAT_011ca244;
-extern TESObjectSTAT* DAT_011ca248;
+extern TESObjectSTAT* pXMarker; // src: XBOX_RETAIL_PDB 0x8306a328 (old: DAT_011ca244)
+extern TESObjectSTAT* pXMarkerHeading; // src: XBOX_RETAIL_PDB 0x8306a32c (old: DAT_011ca248)
 
 struct Proc_S
 {
@@ -2138,10 +2140,10 @@ bool TESPackage::IsActorWithinPackageRadius(Actor* apMobileObject, bool bignored
     frame.btriggered = false;
     if (frame.pLoc && (double)frame.pLoc->PackageLocation_GetRadius() == _gModifierZero)
     {
-        if (frame.pLoc->LookupAndStore(apMobileObject, apMobileObject, &frame.btriggered))
+        if (frame.pLoc->PackageLocation_IsRefAtLocationTrigger(apMobileObject, apMobileObject, &frame.btriggered))
             return frame.btriggered;
     }
-    frame.m_iSearchRadius = this->FUN_00676280(apMobileObject);
+    frame.m_iSearchRadius = this->TESPackage_GetLocationRadius(apMobileObject);
     if (bignoredistance)
     {
         frame.m_iSearchRadius = 0;
@@ -2156,7 +2158,7 @@ bool TESPackage::IsActorWithinPackageRadius(Actor* apMobileObject, bool bignored
     NiPoint3 loccoord = this->GetPackageLocationPosition((MobileObject*)frame.apActor);
     frame.pRef = 0;
     if (frame.pLoc)
-        frame.pRef = this->GetLocationReference_00676140(apMobileObject);
+        frame.pRef = this->TESPackage_GetLocationReference(apMobileObject);
     if (frame.m_iSearchRadius == 0 && frame.pLoc)
     {
         if (frame.pRef)
@@ -2172,8 +2174,8 @@ bool TESPackage::IsActorWithinPackageRadius(Actor* apMobileObject, bool bignored
                 frame.m_iSearchRadius = 20;
                 locationContext.boverride = true;
             }
-            else if (_FNV_GetObjectReference(frame.pRef) == DAT_011ca248 ||
-                     _FNV_GetObjectReference(frame.pRef) == DAT_011ca244)
+            else if (_FNV_GetObjectReference(frame.pRef) == pXMarkerHeading ||
+                     _FNV_GetObjectReference(frame.pRef) == pXMarker)
             {
                 frame.m_iSearchRadius = 20;
                 locationContext.boverride = true;
@@ -2216,13 +2218,13 @@ bool TESPackage::IsActorWithinPackageRadius(Actor* apMobileObject, bool bignored
             frame.m_iSearchRadius = 10;
         }
     }
-    if (this->FUN_00676280(apMobileObject) <= 0x14 && frame.pRef)
+    if (this->TESPackage_GetLocationRadius(apMobileObject) <= 0x14 && frame.pRef)
     {
-        if (_FNV_GetObjectReference(frame.pRef) == DAT_011ca248 || _FNV_GetObjectReference(frame.pRef) == DAT_011ca244)
+        if (_FNV_GetObjectReference(frame.pRef) == pXMarkerHeading || _FNV_GetObjectReference(frame.pRef) == pXMarker)
             locationContext.boverride = true;
     }
     if (frame.m_iSearchRadius == 0)
-        frame.m_iSearchRadius = *g_011cde98.Int();
+        frame.m_iSearchRadius = *iAIDistanceRadiusMinLocation.Int();
     frame.bexactpos = false;
     frame.bGoodPt = false;
     if (bInfurniture && frame.pRef && ((RefH*)frame.pRef)->TESObjectREFR_IsFurniture() && ((TES*)apMobileObject)->GetLogDate() &&
@@ -2267,7 +2269,7 @@ struct LocationDescriptor
     bool IsLocationGeneric();
     bool GetIsValidLocation(TESForm*);
     bool IsRadiusNonZero();
-    TESObjectREFR* ResolveLocationReference(MobileObject*);
+    TESObjectREFR* PackageLocation_GetRunningPackageLocReference(MobileObject*);
     bool IsRefAtLocationTrigger(MobileObject*, TESObjectREFR*, bool*);
     unsigned short GetSaveSize();
     void SaveGame(BGSSaveFormBuffer*);
@@ -2284,9 +2286,9 @@ struct LocationDescriptor
     int eObjType;
 };
 typedef char _sizecheck_PackageLocation[sizeof(LocationDescriptor) == 12 ? 1 : -1];
-struct FUN_006777b0_shell : public TESPackage
+struct TESPackage_View47 : public TESPackage // src: XBOX_RETAIL_PDB 0x8247aba8 (old: FUN_006777b0_shell)
 {
-    void ComputePackageFlags(TESObjectREFR*);
+    void TESPackage_CalculateProcedureType(TESObjectREFR*);
 };
 
 int __fastcall _FNV_GetFormType(TESForm*);
@@ -2387,10 +2389,11 @@ const char* __cdecl PrepareScriptMessage(const char*, bool);
 int __cdecl sprintf(char*, const char*, ...);
 
 // @fnv 0x006777b0
+// src: XBOX_RETAIL_PDB 0x8247aba8
 // pdb: TESPackage::CalculateProcedureType | Package.obj | retail, string-set bridge, high
 // pdb params: apLinkedRef
 // pdb locals: bflag, etype, ploc, message
-void FUN_006777b0_shell::ComputePackageFlags(TESObjectREFR* apLinkedRef)
+void TESPackage_View47::TESPackage_CalculateProcedureType(TESObjectREFR* apLinkedRef)
 {
     switch (GetPackType())
     {
@@ -2678,7 +2681,7 @@ struct SFTX
 {
     void SetFormType(int);
 };
-struct FUN_006707c0 : public TESFormBase
+struct TESPackage_View : public TESFormBase // src: EXE 0x0106847c (old: FUN_006707c0)
 {
     DurationData m_kSchedule;
     CondS m_kConditions;
@@ -2686,12 +2689,13 @@ struct FUN_006707c0 : public TESFormBase
     FUN_0067da40 OnEnd;
     FUN_0067da40 OnChange;
     unsigned int m_uiRefCount;
-    FUN_006707c0();
-    virtual ~FUN_006707c0();
+    TESPackage_View();
+    virtual ~TESPackage_View();
 };
 // @fnv 0x006707c0
+// src: XBOX_RETAIL_PDB 0x82479a48
 // pdb: TESPackage::TESPackage | Package.obj | retail, call graph, high
-FUN_006707c0::FUN_006707c0()
+TESPackage_View::TESPackage_View()
 {
     ((SFTX*)this)->SetFormType(0x49);
     ((TESPackage*)this)->ResetFormData();
@@ -2772,11 +2776,11 @@ Actor* Interface_GetTargetREFR();
 int _FNV_Finite(double adValue);
 int sprintf(char* apBuffer, const char* apFormat, ...);
 extern PlayerCharacter* g_thePlayer;
-extern TESForm* DAT_011ca244;
-extern TESForm* DAT_011ca248;
-extern SettingFloat originalRuntimeFloatSetting804;
+extern TESForm* pXMarker; // src: XBOX_RETAIL_PDB 0x8306a328 (old: DAT_011ca244)
+extern TESForm* pXMarkerHeading; // src: XBOX_RETAIL_PDB 0x8306a32c (old: DAT_011ca248)
+extern SettingFloat fPathPointZDistanceAllowance; // src: XBOX_RETAIL_PDB 0x830180d4 (old: originalRuntimeFloatSetting804)
 
-class FUN_00676e40_Package : public TESPackage
+class TESPackage_View13 : public TESPackage // src: XBOX_RETAIL_PDB 0x82479258 (old: FUN_00676e40_Package)
 {
   public:
     float GetPackageLocationRadius(MobileObject* apMobileObject, bool abSecondLoc);
@@ -2787,7 +2791,7 @@ class FUN_00676e40_Package : public TESPackage
 // pdb: TESPackage::IsActorAtRefTarget | Package.obj | retail, string-set bridge, high
 // pdb params: apMobileObject, aiExtraRadius
 // pdb locals: apActor, iRadius, ptargworld, ptargref, bsamespace, boverride, message, dist, pactorintcell, bGoodPt, bexactpos, pactorworld, targloc, ptargintcell, pact, fdist
-bool FUN_00676e40_Package::IsActorInPackageRadius(MobileObject* apMobileObject, int aiExtraRadius)
+bool TESPackage_View13::IsActorInPackageRadius(MobileObject* apMobileObject, int aiExtraRadius)
 {
     Actor* apActor;
     int m_iSearchRadius;
@@ -2871,14 +2875,14 @@ bool FUN_00676e40_Package::IsActorInPackageRadius(MobileObject* apMobileObject, 
             m_iSearchRadius = (int)ptargref->GetBoundingRadius() + 20;
         }
     }
-    else if (ptargref->GetBaseObject() == DAT_011ca248 || ptargref->GetBaseObject() == DAT_011ca244)
+    else if (ptargref->GetBaseObject() == pXMarkerHeading || ptargref->GetBaseObject() == pXMarker)
     {
         m_iSearchRadius = 20;
         bexactpos = true;
     }
 
     m_iSearchRadius += aiExtraRadius;
-    if (std::abs(dist.z) < *originalRuntimeFloatSetting804.Float())
+    if (std::abs(dist.z) < *fPathPointZDistanceAllowance.Float())
         dist.z = 0.0f;
 
     boverride = false;
@@ -2931,7 +2935,7 @@ struct LocationDescriptor
     bool IsLocationGeneric();
     bool GetIsValidLocation(TESForm*);
     bool IsRadiusNonZero();
-    TESObjectREFR* ResolveLocationReference(MobileObject*);
+    TESObjectREFR* PackageLocation_GetRunningPackageLocReference(MobileObject*);
     bool IsRefAtLocationTrigger(MobileObject*, TESObjectREFR*, bool*);
     unsigned short GetSaveSize();
     void SaveGame(BGSSaveFormBuffer*);
@@ -2948,58 +2952,58 @@ struct LocationDescriptor
     int eObjType;
 };
 typedef char _sizecheck_PackageLocation[sizeof(LocationDescriptor) == 12 ? 1 : -1];
-struct FUN_00671e10_shell : public TESPackage
+struct TESPackage_View34 : public TESPackage // src: XBOX_RETAIL_PDB 0x82478d00 (old: FUN_00671e10_shell)
 {
     void TESPackage_SetPackageSecondLocation(LocationDescriptor*);
 };
 
 // LocationDescriptor constructor / deleting destructor (missing from the prelude struct)
-struct FUN_0067f030 : LocationDescriptor
+struct PackageLocation : LocationDescriptor // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_0067f030)
 {
-    FUN_0067f030();
+    PackageLocation();
 };
-struct FUN_00670b30 : LocationDescriptor
+struct PackageLocation_View : LocationDescriptor // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_00670b30)
 {
-    ~FUN_00670b30();
+    ~PackageLocation_View();
 };
 
 // TESDialoguePackageData
-struct FUN_0067b170 : TESPackageData
+struct TESDialoguePackageData_View2 : TESPackageData // src: XBOX_RETAIL_PDB 0x8247b820 (old: FUN_0067b170)
 {
-    FUN_0067b170();
+    TESDialoguePackageData_View2();
     TESTopic* pTopic;
     unsigned int uiFlags;
     LocationDescriptor* pLoc;
     unsigned int data[4];
 };
 // TESEatPackageData
-struct FUN_0067b950 : TESPackageData
+struct TESEatPackageData_View : TESPackageData // src: XBOX_DEBUG_PDB 0x828a5c80 (old: FUN_0067b950)
 {
-    FUN_0067b950();
+    TESEatPackageData_View();
     LocationDescriptor* pLoc;
 };
 
 // TESAmbushPackageData
-struct FUN_0067acf0 : TESPackageData
+struct TESAmbushPackageData_View : TESPackageData // src: XBOX_RETAIL_PDB 0x8247b538 (old: FUN_0067acf0)
 {
-    FUN_0067acf0();
+    TESAmbushPackageData_View();
     LocationDescriptor* pLoc;
 };
 // TESFollowPackageData
-struct FUN_0067bfd0 : TESPackageData
+struct TESFollowPackageData_View2 : TESPackageData // src: XBOX_DEBUG_PDB 0x828a6720 (old: FUN_0067bfd0)
 {
-    FUN_0067bfd0();
+    TESFollowPackageData_View2();
     LocationDescriptor* pLoc;
     float fDistance;
 };
 // TESUseItemPackageData
-struct FUN_0067c770 : TESPackageData
+struct TESUseItemPackageData_View : TESPackageData // src: XBOX_RETAIL_PDB 0x8247cd60 (old: FUN_0067c770)
 {
-    FUN_0067c770();
+    TESUseItemPackageData_View();
     LocationDescriptor* pLoc;
 };
 
-struct FUN_00672d10_shell
+struct TESPackage_View37 // src: XBOX_RETAIL_PDB 0x82473bc0 (old: FUN_00672d10_shell)
 {
     TESUseWeaponPackageData* GetOrCreateUseWeaponPackageData();
 };
@@ -3010,49 +3014,49 @@ struct FUN_00672d10_shell
 // pdb: TESPackage::SetPackageSecondLocation | Package.obj | retail, upstream name already matches, high
 // pdb params: apPackLoc
 // pdb locals: pdata
-void FUN_00671e10_shell::TESPackage_SetPackageSecondLocation(LocationDescriptor* apPackLoc)
+void TESPackage_View34::TESPackage_SetPackageSecondLocation(LocationDescriptor* apPackLoc)
 {
     if (GetPackType() == 0xf || GetPackType() == 0x1c)
     {
-        FUN_0067b170* pdata = 0;
+        TESDialoguePackageData_View2* pdata = 0;
         if (!pPackData)
         {
-            pdata = new FUN_0067b170;
+            pdata = new TESDialoguePackageData_View2;
             pPackData = (TESPatrolPackageData*)pdata;
         }
         else
-            pdata = (FUN_0067b170*)pPackData;
+            pdata = (TESDialoguePackageData_View2*)pPackData;
         if (!apPackLoc)
         {
-            delete (FUN_00670b30*)pdata->pLoc;
+            delete (PackageLocation_View*)pdata->pLoc;
             pdata->pLoc = 0;
         }
         else
         {
             if (!pdata->pLoc)
-                pdata->pLoc = new FUN_0067f030;
+                pdata->pLoc = new PackageLocation;
             pdata->pLoc->Copy(apPackLoc, false);
         }
     }
     else if (GetPackType() == 3)
     {
-        FUN_0067b950* pdata = 0;
+        TESEatPackageData_View* pdata = 0;
         if (!pPackData)
         {
-            pdata = new FUN_0067b950;
+            pdata = new TESEatPackageData_View;
             pPackData = (TESPatrolPackageData*)pdata;
         }
         else
-            pdata = (FUN_0067b950*)pPackData;
+            pdata = (TESEatPackageData_View*)pPackData;
         if (!apPackLoc)
         {
-            delete (FUN_00670b30*)pdata->pLoc;
+            delete (PackageLocation_View*)pdata->pLoc;
             pdata->pLoc = 0;
         }
         else
         {
             if (!pdata->pLoc)
-                pdata->pLoc = new FUN_0067f030;
+                pdata->pLoc = new PackageLocation;
             pdata->pLoc->Copy(apPackLoc, false);
         }
     }
@@ -3068,101 +3072,101 @@ void FUN_00671e10_shell::TESPackage_SetPackageSecondLocation(LocationDescriptor*
             pdata = (TESEscortPackageData*)pPackData;
         if (!apPackLoc)
         {
-            delete (FUN_00670b30*)pdata->pSearchLocation;
+            delete (PackageLocation_View*)pdata->pSearchLocation;
             pdata->pSearchLocation = 0;
         }
         else
         {
             if (!pdata->pSearchLocation)
-                pdata->pSearchLocation = reinterpret_cast<::LocationDescriptor*>(new FUN_0067f030);
+                pdata->pSearchLocation = reinterpret_cast<::LocationDescriptor*>(new PackageLocation);
             reinterpret_cast<LocationDescriptor*>(pdata->pSearchLocation)->Copy(apPackLoc, false);
         }
     }
     else if (GetPackType() == 9)
     {
-        FUN_0067acf0* pdata = 0;
+        TESAmbushPackageData_View* pdata = 0;
         if (!pPackData)
         {
-            pdata = new FUN_0067acf0;
+            pdata = new TESAmbushPackageData_View;
             pPackData = (TESPatrolPackageData*)pdata;
         }
         else
-            pdata = (FUN_0067acf0*)pPackData;
+            pdata = (TESAmbushPackageData_View*)pPackData;
         if (!apPackLoc)
         {
-            delete (FUN_00670b30*)pdata->pLoc;
+            delete (PackageLocation_View*)pdata->pLoc;
             pdata->pLoc = 0;
         }
         else
         {
             if (!pdata->pLoc)
-                pdata->pLoc = new FUN_0067f030;
+                pdata->pLoc = new PackageLocation;
             pdata->pLoc->Copy(apPackLoc, false);
         }
     }
     else if (GetPackType() == 1)
     {
-        FUN_0067bfd0* pdata = 0;
+        TESFollowPackageData_View2* pdata = 0;
         if (!pPackData)
         {
-            pdata = new FUN_0067bfd0;
+            pdata = new TESFollowPackageData_View2;
             pPackData = (TESPatrolPackageData*)pdata;
         }
         else
-            pdata = (FUN_0067bfd0*)pPackData;
+            pdata = (TESFollowPackageData_View2*)pPackData;
         if (!apPackLoc)
         {
-            delete (FUN_00670b30*)pdata->pLoc;
+            delete (PackageLocation_View*)pdata->pLoc;
             pdata->pLoc = 0;
         }
         else
         {
             if (!pdata->pLoc)
-                pdata->pLoc = new FUN_0067f030;
+                pdata->pLoc = new PackageLocation;
             pdata->pLoc->Copy(apPackLoc, false);
         }
     }
     else if (GetPackType() == 8)
     {
-        FUN_0067c770* pdata = 0;
+        TESUseItemPackageData_View* pdata = 0;
         if (!pPackData)
         {
-            pdata = new FUN_0067c770;
+            pdata = new TESUseItemPackageData_View;
             pPackData = (TESPatrolPackageData*)pdata;
         }
         else
-            pdata = (FUN_0067c770*)pPackData;
+            pdata = (TESUseItemPackageData_View*)pPackData;
         if (!apPackLoc)
         {
-            delete (FUN_00670b30*)pdata->pLoc;
+            delete (PackageLocation_View*)pdata->pLoc;
             pdata->pLoc = 0;
         }
         else
         {
             if (!pdata->pLoc)
-                pdata->pLoc = new FUN_0067f030;
+                pdata->pLoc = new PackageLocation;
             pdata->pLoc->Copy(apPackLoc, false);
         }
     }
     else if (GetPackType() == 0x10)
     {
-        TESUseWeaponPackageData* pdata = ((FUN_00672d10_shell*)this)->GetOrCreateUseWeaponPackageData();
+        TESUseWeaponPackageData* pdata = ((TESPackage_View37*)this)->GetOrCreateUseWeaponPackageData();
         if (apPackLoc)
         {
             if (!pdata->pTargetLocation)
-                pdata->pTargetLocation = reinterpret_cast<::LocationDescriptor*>(new FUN_0067f030);
+                pdata->pTargetLocation = reinterpret_cast<::LocationDescriptor*>(new PackageLocation);
             reinterpret_cast<LocationDescriptor*>(pdata->pTargetLocation)->Copy(apPackLoc, false);
         }
         else
         {
-            delete (FUN_00670b30*)pdata->pTargetLocation;
+            delete (PackageLocation_View*)pdata->pTargetLocation;
             pdata->pTargetLocation = 0;
         }
     }
 }
 }  // namespace fnv_00671e10
 
-class FUN_00675980_shell : public TESPackage
+class TESPackage_View46 : public TESPackage // src: XBOX_RETAIL_PDB 0x824752d8 (old: FUN_00675980_shell)
 {
   public:
     TESObjectREFR* TESPackage_GetGuardData();
@@ -3172,7 +3176,7 @@ class FUN_00675980_shell : public TESPackage
 // @fnv 0x00675980
 // src: COMMUNITY 0x00675980
 // pdb: TESPackage::GetGuardPackageData | Package.obj | debug, object-file gap fill, medium
-TESObjectREFR* FUN_00675980_shell::TESPackage_GetGuardData()
+TESObjectREFR* TESPackage_View46::TESPackage_GetGuardData()
 {
     if (GetPackType() == (PTYPE)0xe)
         return (TESObjectREFR*)*(unsigned int*)((char*)this + 0x28);
@@ -3233,7 +3237,7 @@ const TESUseWeaponPackageData* __thiscall TESPackageShell::TESPackage_GetUseWeap
 struct PackageFlagLoadState : TESPackage
 {
     void TESForm_LoadGame(unsigned int, unsigned int);
-    void ApplyFormFlags(unsigned int, unsigned int);
+    void TESPackage_LoadGame_2(unsigned int, unsigned int);
 };
 
 // src: XBOX_PDB 0x00484c50
@@ -3241,9 +3245,10 @@ void PackageFlagLoadState::TESForm_LoadGame(unsigned int, unsigned int)
 {}
 
 // @fnv 0x00679700
+// src: XBOX_RETAIL_PDB 0x82477d20
 // pdb: TESPackage::LoadGame | Package.obj | retail, vtable slot, high
 // pdb locals: istartBufferPosition, iblockSize, clocationtarget, iblockHeader, pheader, pform, icurrentBufferPosition
-void PackageFlagLoadState::ApplyFormFlags(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void PackageFlagLoadState::TESPackage_LoadGame_2(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     TESForm_LoadGame(aiFlags, aiCurrentFlags);
     if (aiFlags & 0x80000000)
@@ -3310,7 +3315,7 @@ void FUN_0067a5f0_shell::SetFlag80000(bool enabled)
     enabled ? m_1c |= 0x80000 : m_1c &= ~0x80000;
 }
 
-struct FUN_0067a640_shell
+struct TESPackage_View55 // src: XBOX_DEBUG_PDB 0x828a44a0 (old: FUN_0067a640_shell)
 {
     int m_0000;
     int m_0004;
@@ -3320,11 +3325,12 @@ struct FUN_0067a640_shell
     int m_0014;
     int m_0018;
     int m_001c;
-    void SetFlag200000(bool param_2);
+    void TESPackage_SetForceUnequipWeapon(bool param_2);
 };
 
 // @fnv 0x0067a640
-void FUN_0067a640_shell::SetFlag200000(bool abSet)
+// src: XBOX_DEBUG_PDB 0x828a44a0
+void TESPackage_View55::TESPackage_SetForceUnequipWeapon(bool abSet)
 {
     abSet ? m_001c |= 0x200000 : m_001c &= ~0x200000;
 }
@@ -3447,7 +3453,7 @@ struct LocationDescriptor
     bool IsLocationGeneric();
     bool GetIsValidLocation(TESForm*);
     bool IsRadiusNonZero();
-    TESObjectREFR* ResolveLocationReference(MobileObject*);
+    TESObjectREFR* PackageLocation_GetRunningPackageLocReference(MobileObject*);
     bool IsRefAtLocationTrigger(MobileObject*, TESObjectREFR*, bool*);
     unsigned short GetSaveSize();
     void SaveGame(BGSSaveFormBuffer*);
@@ -3467,10 +3473,10 @@ typedef char _sizecheck_PackageLocation[sizeof(LocationDescriptor) == 12 ? 1 : -
 
 void* __cdecl operator new(unsigned int);
 
-struct FUN_00670b30 : LocationDescriptor
+struct PackageLocation_View : LocationDescriptor // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_00670b30)
 {
-    FUN_00670b30();
-    ~FUN_00670b30();
+    PackageLocation_View();
+    ~PackageLocation_View();
 };
 
 // Copies apPackLoc into the package's location object at offset 0x2c, allocating it if null, or deletes and clears it when apPackLoc is null.
@@ -3487,13 +3493,13 @@ void TESPackage::SetPackageLocation(LocationDescriptor* apPackLoc)
     {
         if (!*(fnv_00671d30::LocationDescriptor**)((char*)this + 0x2c))
         {
-            *(fnv_00671d30::LocationDescriptor**)((char*)this + 0x2c) = new fnv_00671d30::FUN_00670b30;
+            *(fnv_00671d30::LocationDescriptor**)((char*)this + 0x2c) = new fnv_00671d30::PackageLocation_View;
         }
         (*(fnv_00671d30::LocationDescriptor**)((char*)this + 0x2c))->Copy(reinterpret_cast<fnv_00671d30::LocationDescriptor*>(apPackLoc), false);
     }
     else
     {
-        delete (fnv_00671d30::FUN_00670b30*)*(fnv_00671d30::LocationDescriptor**)((char*)this + 0x2c);
+        delete (fnv_00671d30::PackageLocation_View*)*(fnv_00671d30::LocationDescriptor**)((char*)this + 0x2c);
         *(fnv_00671d30::LocationDescriptor**)((char*)this + 0x2c) = 0;
     }
 }
@@ -3519,24 +3525,25 @@ void S::PACKAGE_DATA_Endian()
     BSEndian((unsigned short*)((char*)this + 8), EndianSizeTag<2>());
 }
 
-struct FUN_006708b0
+struct TESPackage_View32 // src: XBOX_RETAIL_PDB 0x82479ac8 (old: FUN_006708b0)
 {
-    ~FUN_006708b0();
+    ~TESPackage_View32();
 };
 
 void __cdecl operator delete(void*);
 
-struct FUN_00670880_shell : FUN_006708b0
+struct TESPackage_View31 : TESPackage_View32 // src: XBOX_RETAIL_PDB 0x8247b2a8 (old: FUN_00670880_shell)
 {
-    void* FUN_00670880(unsigned int flags);
+    void* TESPackage_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Runs the destructor, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00670880
+// src: XBOX_RETAIL_PDB 0x8247b2a8
 // pdb: TESPackage::`scalar deleting destructor' | Package.obj | retail, vtable slot, high
-void* FUN_00670880_shell::FUN_00670880(unsigned int flags)
+void* TESPackage_View31::TESPackage_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_006708b0::~FUN_006708b0();
+    this->TESPackage_View32::~TESPackage_View32();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -3545,15 +3552,15 @@ void* FUN_00670880_shell::FUN_00670880(unsigned int flags)
 void _Deallocate(void*);
 struct Holder
 {
-    void FUN_004797c0();
-    void* DoNothing_00670b60(unsigned int flags);
+    void BGSIdleCollection_Destructor();
+    void* BGSIdleCollection_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00670b60
-// src: GUESS 0x00670b60 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x828981f0
 // pdb: BGSIdleCollection::`scalar deleting destructor' | Package.obj | debug, call graph, medium
-void* Holder::DoNothing_00670b60(unsigned int flags)
+void* Holder::BGSIdleCollection_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004797c0();
+    BGSIdleCollection_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -3564,16 +3571,16 @@ struct LocationDescriptor
 {
     unsigned int __thiscall PackageLocation_GetRadius();
 };
-struct FUN_00675670_shell : TESPackage
+struct TESPackage_View44 : TESPackage // src: XBOX_DEBUG_PDB 0x8289d760 (old: FUN_00675670_shell)
 {
     unsigned int __thiscall TESPackage_GetSecondLocationRadius();
 };
-// Calls FUN_00672dd0 to get an object and, if non-null, returns the result of its FUN_0067f1c0; otherwise returns 0.
+// Calls TESPackage_GetPackageSecondLocation to get an object and, if non-null, returns the result of its FUN_0067f1c0; otherwise returns 0.
 // @fnv 0x00675670
 // src: COMMUNITY 0x00675670
 // pdb: TESPackage::GetSecondLocationRadius | Package.obj | debug, upstream name already matches, high
 // pdb locals: pLoc
-unsigned int __thiscall FUN_00675670_shell::TESPackage_GetSecondLocationRadius()
+unsigned int __thiscall TESPackage_View44::TESPackage_GetSecondLocationRadius()
 {
     LocationDescriptor* loc = reinterpret_cast<LocationDescriptor*>(GetPackageSecondLocation());
     if (loc)
@@ -3587,7 +3594,7 @@ struct PkgProxy
 {
     int HasSecondLocation();
 };
-struct F5670
+struct TESPackage_View27 // src: XBOX_DEBUG_PDB 0x8289d760 (old: F5670)
 {
     unsigned int TESPackage_GetSecondLocationRadius();
 };
@@ -3599,25 +3606,25 @@ struct F5670
 unsigned int TESPackage::GetSearchLocationRadius(MobileObject* apActor)
 {
     int loc = ((PkgProxy*)this)->HasSecondLocation();
-    return loc == reinterpret_cast<int>(((Script*)this)->GetText()) ? ((TESPackage*)this)->FUN_00676280(apActor)
-                                             : ((F5670*)this)->TESPackage_GetSecondLocationRadius();
+    return loc == reinterpret_cast<int>(((Script*)this)->GetText()) ? ((TESPackage*)this)->TESPackage_GetLocationRadius(apActor)
+                                             : ((TESPackage_View27*)this)->TESPackage_GetSecondLocationRadius();
 }
 
-struct FUN_00675950_host : public TESPackage
+struct TESPackage_View45 : public TESPackage // src: XBOX_RETAIL_PDB 0x824752b8 (old: FUN_00675950_host)
 {
     TESPatrolPackageData* GetPatrolData();
 };
 // Returns the package's patrol data when the pack type is 1, otherwise returns null.
 // @fnv 0x00675950
 // pdb: TESPackage::GetFollowPackageData | Package.obj | debug, object-file gap fill, medium
-TESPatrolPackageData* FUN_00675950_host::GetPatrolData()
+TESPatrolPackageData* TESPackage_View45::GetPatrolData()
 {
     if (GetPackType() == 1)
         return reinterpret_cast<TESPatrolPackageData*>(pPackData);
     return 0;
 }
 
-struct StandIn006759b0
+struct TESPackage_View68 // src: XBOX_DEBUG_PDB 0x8289dcc0 (old: StandIn006759b0)
 {
     TESPatrolPackageData* TESPackage_GetEscortPackageData();
 };
@@ -3625,7 +3632,7 @@ struct StandIn006759b0
 // @fnv 0x006759b0
 // src: XBOX_PDB 0x006759b0
 // pdb: TESPackage::GetEscortPackageData | Package.obj | debug, upstream name already matches, high
-TESPatrolPackageData* StandIn006759b0::TESPackage_GetEscortPackageData()
+TESPatrolPackageData* TESPackage_View68::TESPackage_GetEscortPackageData()
 {
     if (((TESPackage*)this)->GetPackType() == 2)
         return reinterpret_cast<TESPatrolPackageData*>(((TESPackage*)this)->pPackData);
@@ -3633,7 +3640,7 @@ TESPatrolPackageData* StandIn006759b0::TESPackage_GetEscortPackageData()
 }
 
 
-struct FUN_006784c0_shell
+struct TESPackage_View48 // src: XBOX_DEBUG_PDB 0x828a1590 (old: FUN_006784c0_shell)
 {
     int TESPackage_GetEscortFollowDistance();
 };
@@ -3641,7 +3648,7 @@ struct FUN_006784c0_shell
 // src: COMMUNITY 0x006784c0
 // pdb: TESPackage::GetEscortFollowDistance | Package.obj | debug, upstream name already matches, high
 // pdb locals: pdata
-int FUN_006784c0_shell::TESPackage_GetEscortFollowDistance()
+int TESPackage_View48::TESPackage_GetEscortFollowDistance()
 {
     TESEscortPackageData* pdata;
     if (reinterpret_cast<TESPackage*>(this)->GetPackType() != 2)
@@ -3729,97 +3736,100 @@ void FUN_0067abf0_shell::TESPackage_SetFOEnableIdleChatterBehavior(bool show)
     show ? *(unsigned short*)((char*)this + 0x22) |= 0x80 : *(unsigned short*)((char*)this + 0x22) &= ~0x80;
 }
 
-extern int DAT_01068860;
-struct FUN_0067acf0
+extern int TESAmbushPackageData_vftable; // src: EXE 0x01068860 (old: DAT_01068860)
+struct TESAmbushPackageData_View // src: XBOX_RETAIL_PDB 0x8247b538 (old: FUN_0067acf0)
 {
     void* _0;
     int _4;
     void FUN_0067ad20();
-    FUN_0067acf0();
+    TESAmbushPackageData_View();
 };
-// Calls FUN_0067ad20, then sets _0 to point at DAT_01068860 and _4 to 0.
+// Calls FUN_0067ad20, then sets _0 to point at TESAmbushPackageData_vftable and _4 to 0.
 // @fnv 0x0067acf0
-FUN_0067acf0::FUN_0067acf0()
+// src: XBOX_RETAIL_PDB 0x8247b538
+TESAmbushPackageData_View::TESAmbushPackageData_View()
 {
     FUN_0067ad20();
-    _0 = &DAT_01068860;
+    _0 = &TESAmbushPackageData_vftable;
     _4 = 0;
 }
 
 // Shared TESPackageData has no constructor declaration.
 void __fastcall InitializePackageDataBase(TESPackageData*);
-extern int DAT_01068938;
-struct FUN_0067b950
+extern int TESEatPackageData_vftable; // src: EXE 0x01068938 (old: DAT_01068938)
+struct TESEatPackageData_View // src: XBOX_DEBUG_PDB 0x828a5c80 (old: FUN_0067b950)
 {
     void* _0;
     int _4;
-    FUN_0067b950();
+    TESEatPackageData_View();
 };
-// Calls the base constructor, stores the address of DAT_01068938 in _0 and sets _4 to 0.
+// Calls the base constructor, stores the address of TESEatPackageData_vftable in _0 and sets _4 to 0.
 // @fnv 0x0067b950
+// src: XBOX_DEBUG_PDB 0x828a5c80
 // pdb: TESEatPackageData::TESEatPackageData | PackageDataEat.obj | debug, object-file run extension, low
-FUN_0067b950::FUN_0067b950()
+TESEatPackageData_View::TESEatPackageData_View()
 {
     InitializePackageDataBase(reinterpret_cast<TESPackageData*>(this));
-    _0 = (void*)&DAT_01068938;
+    _0 = (void*)&TESEatPackageData_vftable;
     _4 = 0;
 }
 
 
-extern int DAT_01068960;
+extern int TESEscortPackageData_vftable; // src: EXE 0x01068960 (old: DAT_01068960)
 // @fnv 0x0067bbf0
-// src: EXE 0x0067bbf0
-TESEscortPackageData* TESEscortPackageData::TESEscortPackageData_0067bbf0()
+// src: XBOX_RETAIL_PDB 0x8247c2a0 (was EXE)
+TESEscortPackageData* TESEscortPackageData::TESEscortPackageData_Constructor()
 {
     FUN_0067ad20();
-    *reinterpret_cast<unsigned int*>(this) = reinterpret_cast<unsigned int>(&DAT_01068960);
+    *reinterpret_cast<unsigned int*>(this) = reinterpret_cast<unsigned int>(&TESEscortPackageData_vftable);
     pSearchLocation = 0;
     iFollowPackRadius = 0xC8;
     return this;
 }
 
 
-extern int DAT_01068988;
-struct S0067bfd0
+extern int TESFollowPackageData_vftable; // src: EXE 0x01068988 (old: DAT_01068988)
+struct TESFollowPackageData_View // src: XBOX_DEBUG_PDB 0x828a6720 (old: S0067bfd0)
 {
     void FUN_0067ad20();
-    S0067bfd0* SetVtableAndProcessState_0067bfd0();
+    TESFollowPackageData_View* TESFollowPackageData_Constructor();
 };
 // @fnv 0x0067bfd0
-// src: GUESS 0x0067bfd0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x828a6720
 // pdb: TESFollowPackageData::TESFollowPackageData | PackageDataFollow.obj | debug, object-file run extension, low
-S0067bfd0* S0067bfd0::SetVtableAndProcessState_0067bfd0()
+TESFollowPackageData_View* TESFollowPackageData_View::TESFollowPackageData_Constructor()
 {
     FUN_0067ad20();
-    *reinterpret_cast<unsigned int*>(this) = reinterpret_cast<unsigned int>(&DAT_01068988);
+    *reinterpret_cast<unsigned int*>(this) = reinterpret_cast<unsigned int>(&TESFollowPackageData_vftable);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4) = 0;
     *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 8) = 0.0f;
     return this;
 }
 
-extern int DAT_01068a0c;
-struct FUN_0067c770
+extern int TESUseItemPackageData_vftable; // src: EXE 0x01068a0c (old: DAT_01068a0c)
+struct TESUseItemPackageData_View // src: XBOX_RETAIL_PDB 0x8247cd60 (old: FUN_0067c770)
 {
     void* vtable;
     int field4;
     void FUN_0067ad20();
-    FUN_0067c770();
+    TESUseItemPackageData_View();
 };
-// Calls FUN_0067ad20, sets the vtable to DAT_01068a0c and initializes field4 to 0.
+// Calls FUN_0067ad20, sets the vtable to TESUseItemPackageData_vftable and initializes field4 to 0.
 // @fnv 0x0067c770
+// src: XBOX_RETAIL_PDB 0x8247cd60
 // pdb: TESPatrolPackageData::`scalar deleting destructor' | PackageDataPatrol.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TESUseItemPackageData::TESUseItemPackageData
 // pdb params: this
-FUN_0067c770::FUN_0067c770()
+TESUseItemPackageData_View::TESUseItemPackageData_View()
 {
     FUN_0067ad20();
-    vtable = &DAT_01068a0c;
+    vtable = &TESUseItemPackageData_vftable;
     field4 = 0;
 }
 
-struct FUN_0085a290_t
+struct TESSaveLoadGame_View13 // src: XBOX_RETAIL_PDB 0x82609460 (old: FUN_0085a290_t)
 {
-    void __thiscall DeleteFormById(unsigned int);
+    void __thiscall TESSaveLoadGame_ClearFormID(unsigned int);
     TESPackage* __thiscall TESSaveLoadGame_CreatePackage(unsigned int, unsigned char);
 };
 TESPackage* __cdecl CreatePackageStandIn(PTYPE);
@@ -3901,15 +3911,15 @@ struct Helper
     virtual void f73();
     virtual void f74(unsigned int, int);
 };
-// Calls DeleteFormById with a1, creates a package from a2, sets its field via f74(a1, 1), and returns the package.
+// Calls TESSaveLoadGame_ClearFormID with a1, creates a package from a2, sets its field via f74(a1, 1), and returns the package.
 // @fnv 0x0085a240
 // src: XBOX_PDB 0x0085a240
 // pdb: TESSaveLoadGame::CreatePackage | TESSaveLoadGame.obj | retail, upstream name already matches, high
 // pdb params: aiFormID, cPackType
 // pdb locals: ppack
-TESPackage* __thiscall FUN_0085a290_t::TESSaveLoadGame_CreatePackage(unsigned int aiFormID, unsigned char cPackType)
+TESPackage* __thiscall TESSaveLoadGame_View13::TESSaveLoadGame_CreatePackage(unsigned int aiFormID, unsigned char cPackType)
 {
-    DeleteFormById(aiFormID);
+    TESSaveLoadGame_ClearFormID(aiFormID);
     TESPackage* p = CreatePackageStandIn((PTYPE)cPackType);
     ((Helper*)p)->f74(aiFormID, 1);
     return p;
@@ -3918,9 +3928,10 @@ TESPackage* __thiscall FUN_0085a290_t::TESSaveLoadGame_CreatePackage(unsigned in
 // 0x00672710 is a TESPackage query; keep its undeclared method as a file-local function.
 // __fastcall with only self preserves the original ECX receiver and empty argument stack.
 // @fnv 0x00672710
+// src: XBOX_RETAIL_PDB 0x824737e0
 // pdb: TESPackage::GetDialogueSayToFlag | Package.obj | debug, object-file gap fill, medium
 // pdb locals: bsayto, pdata
-bool __fastcall PackageHasDialogueThirdFlag(TESPackage* self)
+bool __fastcall TESPackage_GetDialogueSayToFlag(TESPackage* self)
 {
     bool bsayto = 0;
     TESDialoguePackageData* pdata;
@@ -3954,11 +3965,11 @@ struct DH
 extern DH* g_dataHandler;
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
-struct S_00970810
+struct ProcessLists_View79 // src: XBOX_RETAIL_PDB 0x826ea448 (old: S_00970810)
 {
     void ProcessLists_NullOutActorsPackage(void*);
 };
-extern S_00970810 DAT_011e0e80;
+extern ProcessLists_View79 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 struct Base5a
 {
     virtual ~Base5a();
@@ -3976,7 +3987,7 @@ struct FUN_0067da80
     unsigned int a[4];
 };
 
-struct FUN_006708b0 : Base5a
+struct TESPackage_View32 : Base5a // src: XBOX_RETAIL_PDB 0x82479ac8 (old: FUN_006708b0)
 {
     Date m_kSchedule;
     PerkEntryConditionSet m_kConditions;
@@ -3985,19 +3996,20 @@ struct FUN_006708b0 : Base5a
     FUN_0067da80 OnEnd;
     FUN_0067da80 OnChange;
     unsigned int m_uiRefCount;
-    virtual ~FUN_006708b0();
+    virtual ~TESPackage_View32();
 };
 
 // @fnv 0x006708b0
+// src: XBOX_RETAIL_PDB 0x82479ac8
 // pdb: TESPackage::~TESPackage | Package.obj | retail, call graph (shared callers), high
-FUN_006708b0::~FUN_006708b0()
+TESPackage_View32::~TESPackage_View32()
 {
     if (!g_dataHandler->TESDataHandler_GetClearingData())
     {
         m_uiRefCount++;
         if (g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading() || ((TESPackage*)this)->GetPackType() == 0x15 ||
             ((TESPackage*)this)->GetPackType() == 0x17)
-            DAT_011e0e80.ProcessLists_NullOutActorsPackage(this);
+            ReferenceProcessLists.ProcessLists_NullOutActorsPackage(this);
         m_uiRefCount--;
     }
     ((TESPackage*)this)->SetTrespassEnabled(false);
@@ -4572,7 +4584,7 @@ struct DoorH
 };
 
 
-struct FUN_0056ad30_shell
+struct TESObjectREFR_View151 // src: XBOX_RETAIL_PDB 0x8237d740 (old: FUN_0056ad30_shell)
 {
     TESWorldSpace* TESObjectREFR_GetPackageStartLocationWorld();
 };
@@ -4629,7 +4641,7 @@ TESWorldSpace* TESPackage::GetPackageWorldSpace(MobileObject* apActor)
     }
     else if (apActor)
     {
-        pretworld = ((fnv_00675a50::FUN_0056ad30_shell*)apActor)->TESObjectREFR_GetPackageStartLocationWorld();
+        pretworld = ((fnv_00675a50::TESObjectREFR_View151*)apActor)->TESObjectREFR_GetPackageStartLocationWorld();
         if (!pretworld)
         {
             ((MobileObject*)apActor)->ProcessAnimation();
@@ -4664,7 +4676,7 @@ struct LocationDescriptor
     bool IsLocationGeneric();
     bool GetIsValidLocation(TESForm*);
     bool IsRadiusNonZero();
-    TESObjectREFR* ResolveLocationReference(MobileObject*);
+    TESObjectREFR* PackageLocation_GetRunningPackageLocReference(MobileObject*);
     bool IsRefAtLocationTrigger(MobileObject*, TESObjectREFR*, bool*);
     unsigned short GetSaveSize();
     void SaveGame(BGSSaveFormBuffer*);
@@ -5017,13 +5029,14 @@ struct VProc
 };
 
 // @fnv 0x00676140
+// src: XBOX_RETAIL_PDB 0x82475a60
 // pdb: TESPackage::GetLocationReference | Package.obj | retail, call graph, high
 // pdb params: apActor
 // pdb locals: pRef, pLoc, pref
 } // namespace fnv_00676140
 
 // src: XBOX_PDB 0x00676140
-TESObjectREFR* TESPackage::GetLocationReference_00676140(MobileObject* apActor)
+TESObjectREFR* TESPackage::TESPackage_GetLocationReference(MobileObject* apActor)
 {
     using namespace fnv_00676140;
     TESObjectREFR* pRef;
@@ -5076,7 +5089,7 @@ struct DataHandler
     bool FormIDExists(unsigned int);
 };
 extern DataHandler* g_dataHandler;
-struct FUN_00674f30_shell
+struct TESPackage_View12 // src: XBOX_RETAIL_PDB 0x82474a20 (old: FUN_00674f30_shell)
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -5098,25 +5111,25 @@ struct FUN_00674f30_shell
     virtual void vfn_44();
     virtual void vfn_48(unsigned int);
     virtual void vfn_4c(unsigned int);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
     void TESPackage_SetWaiting(bool abVal);
 };
 // @fnv 0x00674f30
 // src: XBOX_RETAIL_PDB 0x00674f30
 // pdb: TESPackage::SetWaiting | Package.obj | retail, call graph (shared callers), high
 // pdb params: abVal
-void FUN_00674f30_shell::TESPackage_SetWaiting(bool abVal)
+void TESPackage_View12::TESPackage_SetWaiting(bool abVal)
 {
     if (abVal)
     {
         *(unsigned int*)((char*)this + 0x1c) |= 0x10000;
-        if (!g_dataHandler->FormIDExists(GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+        if (!g_dataHandler->FormIDExists(TESForm_GetFormID()))
             vfn_48(0x40000000);
     }
     else
     {
         *(unsigned int*)((char*)this + 0x1c) &= 0xfffeffff;
-        if (!g_dataHandler->FormIDExists(GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+        if (!g_dataHandler->FormIDExists(TESForm_GetFormID()))
             vfn_4c(0x40000000);
     }
 }
@@ -5216,13 +5229,13 @@ struct FUN_0067a6b0_shell
 {
     void SetFlag100000(bool);
 };
-struct FUN_00441b00_shell
+struct TESPackage_View30 // src: XBOX_DEBUG_PDB 0x82503d80 (old: FUN_00441b00_shell)
 {
     bool GetForceUnequipWeapon() const;
 };
-struct FUN_0067a640_shell
+struct TESPackage_View55 // src: XBOX_DEBUG_PDB 0x828a44a0 (old: FUN_0067a640_shell)
 {
-    void SetFlag200000(bool);
+    void TESPackage_SetForceUnequipWeapon(bool);
 };
 struct Struct_067A4A0
 {
@@ -5245,9 +5258,9 @@ struct FUN_0067a700_shell
 {
     bool TESPackage_GetContinueDuringCombat();
 };
-struct FUN_0067a720_shell
+struct TESPackage_View56 // src: XBOX_DEBUG_PDB 0x828a45b0 (old: FUN_0067a720_shell)
 {
-    void SetFlag4000000(bool);
+    void TESPackage_SetContinueDuringCombat(bool);
 };
 struct FUN_0067a5d0_class
 {
@@ -5292,12 +5305,12 @@ void TESPackage::CopyAllFlags(TESPackage* apCopy)
     ((fnv_0067a1b0::FUN_0067ac70_shell*)this)->SetFlag100(((fnv_0067a1b0::FUN_0067ac50_shell*)apCopy)->TESPackage_GetFOEnableAvoidRadiationBehavior());
     ((TESPackage*)this)->SetDrawWeaponFlag(((fnv_0067a1b0::FUN_0067a460_shell*)apCopy)->TESPackage_GetDrawWeaponFlag());
     ((fnv_0067a1b0::FUN_0067a6b0_shell*)this)->SetFlag100000(((fnv_0067a1b0::FUN_0067a690_shell*)apCopy)->HasFlag100000());
-    ((fnv_0067a1b0::FUN_0067a640_shell*)this)->SetFlag200000(((fnv_0067a1b0::FUN_00441b00_shell*)apCopy)->GetForceUnequipWeapon());
+    ((fnv_0067a1b0::TESPackage_View55*)this)->TESPackage_SetForceUnequipWeapon(((fnv_0067a1b0::TESPackage_View30*)apCopy)->GetForceUnequipWeapon());
     ((fnv_0067a1b0::Struct_067A4A0*)this)->TESPackage_SetAlwaysRun(((TESPackage*)apCopy)->GetAlwaysRun());
     ((fnv_0067a1b0::FUN_0067a510_shell*)this)->SetFlag20000(((fnv_0067a1b0::FUN_0067a4f0_shell*)apCopy)->TESPackage_GetAlwaysSneak());
     ((fnv_0067a1b0::Fake067a790*)this)->TESPackage_SetCombatAlert(((TESPackage*)apCopy)->IsNotFlag8000000());
     ((BGSAcousticSpace*)this)->SetRegion((::TESRegion*)((TESTopicInfo*)apCopy)->GetParentQuest());
-    ((fnv_0067a1b0::FUN_0067a720_shell*)this)->SetFlag4000000(((fnv_0067a1b0::FUN_0067a700_shell*)apCopy)->TESPackage_GetContinueDuringCombat());
+    ((fnv_0067a1b0::TESPackage_View56*)this)->TESPackage_SetContinueDuringCombat(((fnv_0067a1b0::FUN_0067a700_shell*)apCopy)->TESPackage_GetContinueDuringCombat());
     ((TESPackage*)this)->SetFlag400000(((TESPackage*)apCopy)->HasFlag400000());
     ((fnv_0067a1b0::FUN_0067a5f0_shell*)this)->SetFlag80000(((fnv_0067a1b0::FUN_0067a5d0_class*)apCopy)->TESPackage_GetAllowFalls());
     ((fnv_0067a1b0::FUN_0067a580_shell*)this)->SetFlag40000(fnv_0067a1b0::TESPackage_GetAllowsSwim((int)apCopy));
@@ -5308,7 +5321,7 @@ void TESPackage::CopyAllFlags(TESPackage* apCopy)
 
 struct ExtraFollower;
 struct ShellH;
-struct FUN_00422700_shell
+struct ExtraDataList_View340 // src: XBOX_DEBUG_PDB 0x824d12f0 (old: FUN_00422700_shell)
 {
     ExtraFollower* ExtraDataList_GetFollowerExtra();
 };
@@ -5316,13 +5329,13 @@ struct XActor
 {
     ShellH* GetExtra();
 };
-struct _ref_006815c0
+struct NiPoint3_View158 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: _ref_006815c0)
 {
     char** GetItem();
     char* GetNext();
 };
 extern XActor* g_thePlayer;
-struct FUN_00962720_shell
+struct PlayerCharacter_View136 // src: XBOX_RETAIL_PDB 0x826c82a8 (old: FUN_00962720_shell)
 {
     bool PlayerCharacter_IsPlayerFollower(char* apForm);
 };
@@ -5332,61 +5345,61 @@ struct FUN_00962720_shell
 // pdb: PlayerCharacter::IsPlayerFollower | PlayerCharacter.obj | retail, call graph (shared callers), high
 // pdb params: apActor
 // pdb locals: pfollower, plist, pact
-bool FUN_00962720_shell::PlayerCharacter_IsPlayerFollower(char* apForm)
+bool PlayerCharacter_View136::PlayerCharacter_IsPlayerFollower(char* apForm)
 {
-    ExtraFollower* pkFollower = ((FUN_00422700_shell*)g_thePlayer->GetExtra())->ExtraDataList_GetFollowerExtra();
+    ExtraFollower* pkFollower = ((ExtraDataList_View340*)g_thePlayer->GetExtra())->ExtraDataList_GetFollowerExtra();
     if (pkFollower && *(char**)((char*)pkFollower + 0xc))
     {
-        _ref_006815c0* pkNode = *(_ref_006815c0**)((char*)pkFollower + 0xc);
+        NiPoint3_View158* pkNode = *(NiPoint3_View158**)((char*)pkFollower + 0xc);
         while (pkNode && *pkNode->GetItem())
         {
             char* pkEntry = *pkNode->GetItem();
             if (pkEntry == apForm)
                 return true;
-            pkNode = (_ref_006815c0*)pkNode->GetNext();
+            pkNode = (NiPoint3_View158*)pkNode->GetNext();
         }
     }
     return false;
 }
 
 namespace fnv_006730a0 {
-struct FUN_00670b60
+struct BGSIdleCollection_View4 // src: XBOX_DEBUG_PDB 0x828981f0 (old: FUN_00670b60)
 {
     virtual void First();
     virtual void Second();
     virtual void Call(void* value);
 
-    ~FUN_00670b60();
+    ~BGSIdleCollection_View4();
 };
 
-FUN_00670b60::~FUN_00670b60()
+BGSIdleCollection_View4::~BGSIdleCollection_View4()
 {}
 
-void FUN_00670b60::First()
+void BGSIdleCollection_View4::First()
 {}
 
-void FUN_00670b60::Second()
+void BGSIdleCollection_View4::Second()
 {}
 
-void FUN_00670b60::Call(void* value)
+void BGSIdleCollection_View4::Call(void* value)
 {
     (void)value;
 }
 
-struct FUN_00479790 : public FUN_00670b60
+struct BGSIdleCollection_View2 : public BGSIdleCollection_View4 // src: XBOX_DEBUG_PDB 0x82580e48 (old: FUN_00479790)
 {
     int m_data[3];
 
-    FUN_00479790();
+    BGSIdleCollection_View2();
 };
 
-FUN_00479790::FUN_00479790()
+BGSIdleCollection_View2::BGSIdleCollection_View2()
 {}
 
-struct FUN_006730a0_shell
+struct TESPackage_View38 // src: XBOX_RETAIL_PDB 0x82473ed0 (old: FUN_006730a0_shell)
 {
     unsigned char m_auiShapeKeys[0x34];
-    FUN_00670b60* m_object;
+    BGSIdleCollection_View4* m_object;
 
     void TESPackage_SetPackageIdles(void* apIdles);
 };
@@ -5396,12 +5409,12 @@ struct FUN_006730a0_shell
 // src: XBOX_RETAIL_PDB 0x006730a0
 // pdb: TESPackage::SetPackageIdles | Package.obj | retail, object-file run extension, high
 // pdb params: apIdles
-void FUN_006730a0_shell::TESPackage_SetPackageIdles(void* apIdles)
+void TESPackage_View38::TESPackage_SetPackageIdles(void* apIdles)
 {
     if (apIdles)
     {
         if (!m_object)
-            m_object = new FUN_00479790();
+            m_object = new BGSIdleCollection_View2();
 
         m_object->Call(apIdles);
     }
@@ -5424,15 +5437,15 @@ struct CondS
     ~CondS();
 };
 
-struct FUN_00680a70_shell
+struct TESCondition_View5 // src: XBOX_RETAIL_PDB 0x82480f70 (old: FUN_00680a70_shell)
 {
     void Copy(PerkEntryConditionSet*, PerkEntryConditionSet*);
 };
 
-struct FUN_00673200_shell
+struct TESPackage_View39 // src: XBOX_RETAIL_PDB 0x82473ff0 (old: FUN_00673200_shell)
 {
     unsigned char padding[0x40];
-    FUN_00680a70_shell member;
+    TESCondition_View5 member;
 
     void TESPackage_SetPackageConditions(BGSIdleCollection*);
 };
@@ -5443,7 +5456,7 @@ struct FUN_00673200_shell
 // pdb: TESPackage::SetPackageConditions | Package.obj | retail, object-file run extension, high
 // pdb params: apPackCond
 // pdb locals: temp
-void FUN_00673200_shell::TESPackage_SetPackageConditions(BGSIdleCollection* apPackCond)
+void TESPackage_View39::TESPackage_SetPackageConditions(BGSIdleCollection* apPackCond)
 {
     if (apPackCond)
     {
@@ -5467,25 +5480,25 @@ class LocationDescriptor
     void Save(int);
 };
 
-class FUN_004799f0_shell
+class BGSIdleCollection_View3 // src: XBOX_RETAIL_PDB 0x822c1f80 (old: FUN_004799f0_shell)
 {
   public:
     void BGSIdleCollection_Save();
 };
 
-class FUN_006802f0_shell
+class PackageTarget_View3 // src: XBOX_RETAIL_PDB 0x82480138 (old: FUN_006802f0_shell)
 {
   public:
     void PackageTarget_Save(int);
 };
 
-class FUN_0067fec0_shell
+class PackageSchedule_View // src: XBOX_RETAIL_PDB 0x8247fdf8 (old: FUN_0067fec0_shell)
 {
   public:
     void Save();
 };
 
-class FUN_0067dc80
+class PackageEventAction_View // src: XBOX_RETAIL_PDB 0x8247dea0 (old: FUN_0067dc80)
 {
   public:
     void Save(int);
@@ -5526,11 +5539,11 @@ class PACKAGE_PROCEDURE_TYPEView
     {}
 };
 
-bool __cdecl _FUN_00401500();
-void __cdecl _FUN_00485990(unsigned int, void*, int);
+bool __cdecl TESForm_QEndianSwapOnSave_2();
+void __cdecl TESForm___AddChunkData(unsigned int, void*, int);
 void __cdecl _FUN_00485910(unsigned int, int);
 
-struct FUN_006738b0_shell
+struct TESPackage_View40 // src: XBOX_RETAIL_PDB 0x824743d0 (old: FUN_006738b0_shell)
 {
     char pad[0x28];
     PACKAGE_PROCEDURE_TYPEView* m_eProcedureType;
@@ -5543,16 +5556,16 @@ struct FUN_006738b0_shell
 // @fnv 0x006738b0
 // src: XBOX_PDB 0x006738b0
 // pdb: TESPackage::Save | Package.obj | retail, upstream name already matches, high
-void FUN_006738b0_shell::TESPackage_Save()
+void TESPackage_View40::TESPackage_Save()
 {
     BeginFormRecord(reinterpret_cast<TESForm*>(this));
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         reinterpret_cast<S*>(reinterpret_cast<char*>(this) + 0x1C)->PACKAGE_DATA_Endian();
 
-    _FUN_00485990(0x54444B50, reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x1C), 0x0C);
+    TESForm___AddChunkData(0x54444B50, reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x1C), 0x0C);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         reinterpret_cast<S*>(reinterpret_cast<char*>(this) + 0x1C)->PACKAGE_DATA_Endian();
 
     if (reinterpret_cast<Script*>(this)->GetText())
@@ -5562,18 +5575,18 @@ void FUN_006738b0_shell::TESPackage_Save()
         reinterpret_cast<LocationDescriptor*>(reinterpret_cast<TESPackage*>(this)->GetPackageSecondLocation())->Save(0x32444C50);
 
     if (reinterpret_cast<TESDataHandler*>(this)->GetEnchantmentItemList())
-        reinterpret_cast<FUN_0067fec0_shell*>(reinterpret_cast<TESDataHandler*>(this)->GetEnchantmentItemList())
+        reinterpret_cast<PackageSchedule_View*>(reinterpret_cast<TESDataHandler*>(this)->GetEnchantmentItemList())
             ->Save();
 
     if (reinterpret_cast<TESPackage*>(this)->GetTarget())
-        reinterpret_cast<FUN_006802f0_shell*>(reinterpret_cast<TESPackage*>(this)->GetTarget())
+        reinterpret_cast<PackageTarget_View3*>(reinterpret_cast<TESPackage*>(this)->GetTarget())
             ->PackageTarget_Save(0x54445450);
 
     if (reinterpret_cast<PackedByteIntRecord*>(this)->Endian())
         reinterpret_cast<TESConditionSave_package*>(reinterpret_cast<PackedByteIntRecord*>(this)->Endian())->Save();
 
     if (reinterpret_cast<TES*>(this)->GetPrevPath())
-        reinterpret_cast<FUN_004799f0_shell*>(reinterpret_cast<TES*>(this)->GetPrevPath())->BGSIdleCollection_Save();
+        reinterpret_cast<BGSIdleCollection_View3*>(reinterpret_cast<TES*>(this)->GetPrevPath())->BGSIdleCollection_Save();
 
     if (reinterpret_cast<TESTopicInfo*>(this)->GetParentQuest())
         _FUN_00485910(0x4D414E43, reinterpret_cast<TESTopicInfo*>(this)->GetParentQuest()->GetFormID());
@@ -5581,26 +5594,26 @@ void FUN_006738b0_shell::TESPackage_Save()
     if (m_eProcedureType)
         m_eProcedureType->FUN_4();
 
-    reinterpret_cast<FUN_0067dc80*>(reinterpret_cast<char*>(this) + 0x4C)->Save(0x41424F50);
-    reinterpret_cast<FUN_0067dc80*>(reinterpret_cast<char*>(this) + 0x5C)->Save(0x41454F50);
-    reinterpret_cast<FUN_0067dc80*>(reinterpret_cast<char*>(this) + 0x6C)->Save(0x41434F50);
+    reinterpret_cast<PackageEventAction_View*>(reinterpret_cast<char*>(this) + 0x4C)->Save(0x41424F50);
+    reinterpret_cast<PackageEventAction_View*>(reinterpret_cast<char*>(this) + 0x5C)->Save(0x41454F50);
+    reinterpret_cast<PackageEventAction_View*>(reinterpret_cast<char*>(this) + 0x6C)->Save(0x41434F50);
 
     FinishFormRecord(reinterpret_cast<TESForm*>(this));
 }
 }  // namespace fnv_006738b0
 
-extern Setting g_011de4e8;
+extern Setting bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 
-extern TESSaveLoadGame* DAT_011de45c;
+extern TESSaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 
-struct FUN_0067f990_object
+struct PackageLocation_View15 // src: XBOX_RETAIL_PDB 0x8247f858 (confidence: medium) (old: FUN_0067f990_object)
 {
     unsigned short PackageLocation_GetSaveSize();
 };
 
-struct FUN_00680520_object
+struct PackageTarget_View4 // src: XBOX_RETAIL_PDB 0x824803b0 (confidence: medium) (old: FUN_00680520_object)
 {
-    unsigned short FUN_00680520();
+    unsigned short GetSaveSize();
 };
 
 struct HitSoundData
@@ -5613,7 +5626,7 @@ struct HitSoundData
 
 
 
-TESForm* _ref_004839c0(unsigned int formID);
+TESForm* TESForm_GetFormByNumericID_2(unsigned int formID);
 
 // Exe 0x00678fd0: unit-local Interface view; declarations and layout are preserved.
 struct PackageInterfaceView
@@ -5625,7 +5638,7 @@ extern char str_010685dc[];
 extern char $SG7035[];
 extern char $SG7038[];
 
-struct FUN_00678fd0_shell
+struct TESPackage_View51 // src: XBOX_RETAIL_PDB 0x82477670 (old: FUN_00678fd0_shell)
 {
     unsigned char padding[0x2c];
     void* pObject2c;
@@ -5638,13 +5651,13 @@ struct FUN_00678fd0_shell
 // src: XBOX_PDB 0x00678fd0
 // pdb: TESPackage::GetSaveSize | Package.obj | retail, upstream name already matches, high
 // pdb locals: isize, itempStartSize, pheader, pform
-unsigned short FUN_00678fd0_shell::TESPackage_GetSaveSize()
+unsigned short TESPackage_View51::TESPackage_GetSaveSize()
 {
     unsigned short size = 0;
     {
         unsigned short start = size;
 
-        if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+        if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
         {
             size += 4;
             size += 2;
@@ -5655,26 +5668,26 @@ unsigned short FUN_00678fd0_shell::TESPackage_GetSaveSize()
 
         if (pObject2c)
         {
-            size += reinterpret_cast<FUN_0067f990_object*>(pObject2c)->PackageLocation_GetSaveSize();
+            size += reinterpret_cast<PackageLocation_View15*>(pObject2c)->PackageLocation_GetSaveSize();
         }
 
         if (pObject30)
         {
-            size += reinterpret_cast<FUN_00680520_object*>(pObject30)->FUN_00680520();
+            size += reinterpret_cast<PackageTarget_View4*>(pObject30)->GetSaveSize();
         }
 
         size += 4;
 
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
         {
             HitSoundData* hitSound;
             {
-                hitSound = reinterpret_cast<HitSoundData*>(DAT_011de45c->GetHitSound());
+                hitSound = reinterpret_cast<HitSoundData*>(pSaveLoadGameOLD->GetHitSound());
                 if (hitSound)
                 {
                     TESForm* form;
                     {
-                        form = _ref_004839c0(hitSound->id);
+                        form = TESForm_GetFormByNumericID_2(hitSound->id);
                         PackageInterfaceView::PrintDebugMessage(
                             $SG7035, size - start, hitSound->id, form->GetName(),
                             *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(hitSound) + 5), 0x1d51,
@@ -5704,7 +5717,7 @@ class DataHandler
 typedef DataHandler DH;
 extern DH* g_dataHandler;
 
-struct FUN_00679b10_shell
+struct TESPackage_View15 // src: XBOX_RETAIL_PDB 0x82478198 (old: FUN_00679b10_shell)
 {
     unsigned char padding[0x1c];
     unsigned int flags;
@@ -5717,7 +5730,7 @@ struct FUN_00679b10_shell
 // src: XBOX_PDB 0x00679b10
 // pdb: TESPackage::Revert | Package.obj | retail, vtable slot, high
 // pdb params: aiFlags
-void FUN_00679b10_shell::TESPackage_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESPackage_View15::TESPackage_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (!g_dataHandler->FormIDExists(_ref_0084e3a0()))
     {
@@ -5947,7 +5960,7 @@ TESPackage* CreatePackageByType(int aPackageType)
     return package;
 }
 
-struct FUN_006757e0_shell : TESPackage
+struct TESPackage_View3 : TESPackage // src: XBOX_RETAIL_PDB 0x82473cf8 (old: FUN_006757e0_shell)
 {
     int TESPackage_GetPackageSearchLocation();
     int FUN_0055b980();
@@ -5962,7 +5975,7 @@ struct FUN_006757e0_shell : TESPackage
 // pdb: TESPackage::GetSearchLocationCell | Package.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: ploc
-int FUN_006757e0_shell::TESPackage_GetSearchLocationCell(MobileObject* apActor)
+int TESPackage_View3::TESPackage_GetSearchLocationCell(MobileObject* apActor)
 {
     int firstResult = TESPackage_GetPackageSearchLocation();
     return firstResult == FUN_0055b980() ? TESPackage_GetLocationCell(apActor) : TESPackage_GetSecondLocationCell(apActor);
@@ -5974,7 +5987,7 @@ struct PackValue12
     unsigned int second;
     unsigned int third;
 };
-struct FUN_00675830_shell : TESPackage
+struct TESPackage_View4 : TESPackage // src: XBOX_RETAIL_PDB 0x82473cf8 (old: FUN_00675830_shell)
 {
     int TESPackage_GetPackageSearchLocation();
     int FUN_0055b980();
@@ -5987,7 +6000,7 @@ struct FUN_00675830_shell : TESPackage
 // pdb: TESPackage::GetSearchLocationCoord | Package.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: ploc
-PackValue12* FUN_00675830_shell::TESPackage_GetSearchLocationCoord(PackValue12* output, void* actor)
+PackValue12* TESPackage_View4::TESPackage_GetSearchLocationCoord(PackValue12* output, void* actor)
 {
     int packageType = TESPackage_GetPackageSearchLocation();
     PackValue12 successful;
@@ -6182,32 +6195,33 @@ struct Reference
     virtual Reference* GetPackageTarget();
     TESWorldSpace* TESObjectREFR_GetWorldSpace();
     TESObjectCELL* FUN_008d6f30();
-    float FUN_00571600();
+    float TESObjectREFR_GetModelBoundSize();
 };
 struct PackageRadiusActor : Reference
 {
 };
 struct Location
 {
-    bool LookupAndStore(PackageRadiusActor*, Reference*, bool&);
+    bool PackageLocation_IsRefAtLocationTrigger(PackageRadiusActor*, Reference*, bool&);
 };
 
-extern Setting g_011cde98;
+extern Setting iAIDistanceRadiusMinLocation; // src: XBOX_RETAIL_PDB 0x83015770 (old: g_011cde98)
 struct Package
 {
-    TESWorldSpace* FUN_00675a50(PackageRadiusActor*);
+    TESWorldSpace* TESPackage_GetLocationWorld(PackageRadiusActor*);
     TESObjectCELL* TESPackage_GetLocationCell(PackageRadiusActor*);
     Location* FUN_0055b980();
-    int FUN_00676280(PackageRadiusActor*);
-    Reference* GetLocationReference_00676140(PackageRadiusActor*);
+    int TESPackage_GetLocationRadius(PackageRadiusActor*);
+    Reference* TESPackage_GetLocationReference(PackageRadiusActor*);
     NiPoint3 TESPackage_GetLocationCoord(PackageRadiusActor*);
-    bool IsTargetWithinRadius(PackageRadiusActor*, int);
+    bool TESPackage_IsTargetAtLocation(PackageRadiusActor*, int);
 };
 // @fnv 0x006773a0
+// src: XBOX_RETAIL_PDB 0x82476820
 // pdb: TESPackage::IsTargetAtLocation | Package.obj | retail, vtable slot, high
 // pdb params: apActor, aiExtraRadius
 // pdb locals: iRadius, ptargworld, ptargref, bsamespace, dist, btriggered, plocintcell, bGoodPt, plocworld, pLoc, ptargintcell, pRef
-bool Package::IsTargetWithinRadius(PackageRadiusActor* apActor, int aiExtraRadius)
+bool Package::TESPackage_IsTargetAtLocation(PackageRadiusActor* apActor, int aiExtraRadius)
 {
     if (!apActor || !apActor->GetPackageTarget())
         return false;
@@ -6216,7 +6230,7 @@ bool Package::IsTargetWithinRadius(PackageRadiusActor* apActor, int aiExtraRadiu
     TESObjectCELL* targetCell = target2->FUN_008d6f30();
     if (targetCell && !targetCell->IsInterior())
         targetCell = 0;
-    TESWorldSpace* world7 = FUN_00675a50(apActor);
+    TESWorldSpace* world7 = TESPackage_GetLocationWorld(apActor);
     TESObjectCELL* kCell = TESPackage_GetLocationCell(apActor);
     if (kCell && !kCell->IsInterior())
         kCell = 0;
@@ -6235,17 +6249,17 @@ bool Package::IsTargetWithinRadius(PackageRadiusActor* apActor, int aiExtraRadiu
         return false;
     Location* location4 = FUN_0055b980();
     bool answer8 = false;
-    if (location4 && location4->LookupAndStore(apActor, target2, answer8))
+    if (location4 && location4->PackageLocation_IsRefAtLocationTrigger(apActor, target2, answer8))
         return answer8;
-    int radius = FUN_00676280(apActor);
+    int radius = TESPackage_GetLocationRadius(apActor);
     if (radius == 0 && location4)
     {
-        Reference* reference2 = GetLocationReference_00676140(apActor);
+        Reference* reference2 = TESPackage_GetLocationReference(apActor);
         if (reference2)
-            radius = (int)reference2->FUN_00571600();
+            radius = (int)reference2->TESObjectREFR_GetModelBoundSize();
     }
     if (radius == 0 || radius < 0)
-        radius = *g_011cde98.Setting_Int();
+        radius = *iAIDistanceRadiusMinLocation.Setting_Int();
     radius += aiExtraRadius;
     bool result4 = false;
     NiPoint3 delta7 = TESPackage_GetLocationCoord(apActor) - target2->GetPosition();
@@ -6404,9 +6418,9 @@ struct IntSetting
 {
     int* Int();
 };
-extern IntSetting g_011cde98;
+extern IntSetting iAIDistanceRadiusMinLocation; // src: XBOX_RETAIL_PDB 0x83015770 (old: g_011cde98)
 
-struct FUN_00677570_shell : public TESPackage
+struct TESPackage_View2 : public TESPackage // src: XBOX_DEBUG_PDB 0x8289a990 (old: FUN_00677570_shell)
 {
     TESWorldSpace* GetActorWorldSpace(::Actor*);
     CellStandIn* GetActorCell(::Actor*);
@@ -6421,7 +6435,7 @@ struct FUN_00677570_shell : public TESPackage
 // pdb: TESPackage::IsTargetAtSecondLocation | Package.obj | retail, object-file run extension, high
 // pdb params: apActor, aiRadius
 // pdb locals: ptargworld, ptargref, bsamespace, dist, btriggered, plocintcell, bGoodPt, plocworld, pLoc, ptargintcell, iRadius, pRef
-bool FUN_00677570_shell::IsTargetInRange(::Actor* apActor, float aiRadius)
+bool TESPackage_View2::IsTargetInRange(::Actor* apActor, float aiRadius)
 {
     RefStandIn* target = reinterpret_cast<RefStandIn*>(apActor->GetPackageTargetRef());
     if (!apActor || !target)
@@ -6463,7 +6477,7 @@ bool FUN_00677570_shell::IsTargetInRange(::Actor* apActor, float aiRadius)
                 packRadius2 = (int)source->GetRadius();
         }
         if (!packRadius2 || packRadius2 < 0)
-            packRadius2 = *g_011cde98.Int();
+            packRadius2 = *iAIDistanceRadiusMinLocation.Int();
         aiRadius = (float)packRadius2;
     }
     bool result4 = false;
@@ -6474,13 +6488,13 @@ bool FUN_00677570_shell::IsTargetInRange(::Actor* apActor, float aiRadius)
 }
 }  // namespace fnv_00677570
 
-// FUN_0067b170 : thiscall; calls the base initialiser, stores the class
+// TESDialoguePackageData_View2 : thiscall; calls the base initialiser, stores the class
 // vtable pointer, sets a float and several zero-initialised members, returns this.
 
 extern float DAT_01016410;
-extern int DAT_010688ac;
+extern int TESDialoguePackageData_vftable; // src: EXE 0x010688ac (old: DAT_010688ac)
 
-struct FUN_0067b170_cls
+struct TESDialoguePackageData_View // src: XBOX_RETAIL_PDB 0x8247b820 (old: FUN_0067b170_cls)
 {
     void* m_pVTable;
     float m_fValue04;
@@ -6495,17 +6509,17 @@ struct FUN_0067b170_cls
     int m_iValue1c;
 
     void FUN_0067ad20();
-    FUN_0067b170_cls* UpdateState_0067b170();
+    TESDialoguePackageData_View* TESDialoguePackageData_Constructor();
 };
 
 // Calls FUN_0067ad20, sets the vtable and m_fValue04 from globals, and zeroes the remaining fields before returning this.
 // @fnv 0x0067b170
-// src: GUESS 0x0067b170 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8247b820
 // pdb: TESDialoguePackageData::TESDialoguePackageData | PackageDataDialogue.obj | debug, object-file gap fill, medium
-FUN_0067b170_cls* FUN_0067b170_cls::UpdateState_0067b170()
+TESDialoguePackageData_View* TESDialoguePackageData_View::TESDialoguePackageData_Constructor()
 {
     FUN_0067ad20();
-    m_pVTable = (void*)&DAT_010688ac;
+    m_pVTable = (void*)&TESDialoguePackageData_vftable;
     m_fValue04 = DAT_01016410;
     m_iValue08 = 0;
     m_iValue0c = 0;
@@ -6518,15 +6532,15 @@ FUN_0067b170_cls* FUN_0067b170_cls::UpdateState_0067b170()
 }
 
 void* __cdecl operator new(unsigned int);
-struct FUN_0067f030
+struct PackageLocation // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_0067f030)
 {
     int kind;
     int object;
     int radius;
-    FUN_0067f030();
+    PackageLocation();
 };
 
-struct FUN_0067b170
+struct TESDialoguePackageData_View2 // src: XBOX_RETAIL_PDB 0x8247b820 (old: FUN_0067b170)
 {
     int vtable;
     float value;
@@ -6536,16 +6550,16 @@ struct FUN_0067b170
     float radius;
     int flags;
     int count;
-    FUN_0067b170();
+    TESDialoguePackageData_View2();
 };
-struct FUN_0067bfd0
+struct TESFollowPackageData_View2 // src: XBOX_DEBUG_PDB 0x828a6720 (old: FUN_0067bfd0)
 {
     int vtable;
     int value;
     int flags;
-    FUN_0067bfd0();
+    TESFollowPackageData_View2();
 };
-struct FUN_0067caa0
+struct TESUseWeaponPackageData_View2 // src: XBOX_DEBUG_PDB 0x828a7838 (old: FUN_0067caa0)
 {
     int vtable;
     int value;
@@ -6556,13 +6570,13 @@ struct FUN_0067caa0
     int state;
     int amount;
     int limit;
-    FUN_0067caa0();
+    TESUseWeaponPackageData_View2();
 };
-struct FUN_0067c3f0_Class
+struct TESPatrolPackageData_View // src: XBOX_RETAIL_PDB 0x8247c9a8 (old: FUN_0067c3f0_Class)
 {
     int vtable;
     int value;
-    FUN_0067c3f0_Class();
+    TESPatrolPackageData_View();
 };
 struct PackageDataDeletion
 {
@@ -6574,8 +6588,8 @@ struct PackageResetOps
     void TESPackage_SetPackageSecondLocation(void*);
     void SetPackageLocation(void*);
     void* FUN_0055b980();
-    void* FUN_00671d10();
-    void* FUN_00672dd0();
+    void* TESPackage_GetPackageTarget();
+    void* TESPackage_GetPackageSecondLocation();
     void SetDrawWeaponFlag(bool);
     void SandboxSetAllowEating(bool);
     void SandboxSetAllowSleeping(bool);
@@ -6588,7 +6602,7 @@ struct PackageResetOps
 struct TargetResetOps
 {
     int FUN_00519b00();
-    void FUN_006800b0(int);
+    void PackageTarget_SetTargType(int);
 };
 // @fnv 0x00670fc0
 // pdb: TESPackage::SetPackType | Package.obj | debug, call graph, medium
@@ -6634,62 +6648,62 @@ void TESPackage::SetPackageType(int newType)
         {
         case 9:
             if (!reinterpret_cast<PackageResetOps*>(this)->FUN_0055b980())
-                pPackLoc = reinterpret_cast<LocationData*>(new FUN_0067f030);
-            pPackData = reinterpret_cast<TESPatrolPackageData*>(new FUN_0067acf0);
+                pPackLoc = reinterpret_cast<LocationData*>(new PackageLocation);
+            pPackData = reinterpret_cast<TESPatrolPackageData*>(new TESAmbushPackageData_View);
             break;
         case 2:
-            if (!reinterpret_cast<PackageResetOps*>(this)->FUN_00671d10())
+            if (!reinterpret_cast<PackageResetOps*>(this)->TESPackage_GetPackageTarget())
                 pPackTarg = reinterpret_cast<TargetData*>(new PackageTargetRecord);
             if (!reinterpret_cast<PackageResetOps*>(this)->FUN_0055b980())
-                pPackLoc = reinterpret_cast<LocationData*>(new FUN_0067f030);
+                pPackLoc = reinterpret_cast<LocationData*>(new PackageLocation);
             pPackData = reinterpret_cast<TESPatrolPackageData*>(new TESEscortPackageData);
             break;
         case 15:
         case 28:
-            if (!reinterpret_cast<PackageResetOps*>(this)->FUN_00671d10())
+            if (!reinterpret_cast<PackageResetOps*>(this)->TESPackage_GetPackageTarget())
                 pPackTarg = reinterpret_cast<TargetData*>(new PackageTargetRecord);
-            pPackData = reinterpret_cast<TESPatrolPackageData*>(new FUN_0067b170);
+            pPackData = reinterpret_cast<TESPatrolPackageData*>(new TESDialoguePackageData_View2);
             break;
         case 1:
-            pPackData = reinterpret_cast<TESPatrolPackageData*>(new FUN_0067bfd0);
-            if (!reinterpret_cast<PackageResetOps*>(this)->FUN_00671d10())
+            pPackData = reinterpret_cast<TESPatrolPackageData*>(new TESFollowPackageData_View2);
+            if (!reinterpret_cast<PackageResetOps*>(this)->TESPackage_GetPackageTarget())
                 pPackTarg = reinterpret_cast<TargetData*>(new PackageTargetRecord);
             break;
         case 0:
         case 7:
         case 14:
         case 17:
-            if (!reinterpret_cast<PackageResetOps*>(this)->FUN_00671d10())
+            if (!reinterpret_cast<PackageResetOps*>(this)->TESPackage_GetPackageTarget())
                 pPackTarg = reinterpret_cast<TargetData*>(new PackageTargetRecord);
             break;
         case 8:
-            pPackData = reinterpret_cast<TESPatrolPackageData*>(new FUN_0067c770);
+            pPackData = reinterpret_cast<TESPatrolPackageData*>(new TESUseItemPackageData_View);
             if (!reinterpret_cast<PackageResetOps*>(this)->FUN_0055b980())
-                pPackLoc = reinterpret_cast<LocationData*>(new FUN_0067f030);
-            if (!reinterpret_cast<PackageResetOps*>(this)->FUN_00671d10())
+                pPackLoc = reinterpret_cast<LocationData*>(new PackageLocation);
+            if (!reinterpret_cast<PackageResetOps*>(this)->TESPackage_GetPackageTarget())
                 pPackTarg = reinterpret_cast<TargetData*>(new PackageTargetRecord);
             break;
         case 16:
             reinterpret_cast<PackageResetOps*>(this)->SetDrawWeaponFlag(true);
-            if (!reinterpret_cast<PackageResetOps*>(this)->FUN_00671d10())
+            if (!reinterpret_cast<PackageResetOps*>(this)->TESPackage_GetPackageTarget())
                 pPackTarg = reinterpret_cast<TargetData*>(new PackageTargetRecord);
-            pPackData = reinterpret_cast<TESPatrolPackageData*>(new FUN_0067caa0);
+            pPackData = reinterpret_cast<TESPatrolPackageData*>(new TESUseWeaponPackageData_View2);
             break;
         case 13:
-            pPackData = reinterpret_cast<TESPatrolPackageData*>(new FUN_0067c3f0_Class);
+            pPackData = reinterpret_cast<TESPatrolPackageData*>(new TESPatrolPackageData_View);
             break;
         case 3:
-            if (!reinterpret_cast<PackageResetOps*>(this)->FUN_00671d10())
+            if (!reinterpret_cast<PackageResetOps*>(this)->TESPackage_GetPackageTarget())
                 pPackTarg = reinterpret_cast<TargetData*>(new PackageTargetRecord);
             if (!reinterpret_cast<TargetResetOps*>(pPackTarg)->FUN_00519b00())
-                reinterpret_cast<TargetResetOps*>(pPackTarg)->FUN_006800b0(2);
-            pPackData = reinterpret_cast<TESPatrolPackageData*>(new FUN_0067b950);
+                reinterpret_cast<TargetResetOps*>(pPackTarg)->PackageTarget_SetTargType(2);
+            pPackData = reinterpret_cast<TESPatrolPackageData*>(new TESEatPackageData_View);
         case 4:
         case 5:
         case 6:
         case 12:
             if (!reinterpret_cast<PackageResetOps*>(this)->FUN_0055b980())
-                pPackLoc = reinterpret_cast<LocationData*>(new FUN_0067f030);
+                pPackLoc = reinterpret_cast<LocationData*>(new PackageLocation);
             break;
         }
         *reinterpret_cast<unsigned short*>(&specificFlags) = 0;
@@ -6708,11 +6722,11 @@ void TESPackage::SetPackageType(int newType)
         switch (newType)
         {
         case 9:
-            if (!reinterpret_cast<PackageResetOps*>(this)->FUN_00672dd0())
+            if (!reinterpret_cast<PackageResetOps*>(this)->TESPackage_GetPackageSecondLocation())
             {
-                FUN_0067f030* location = new FUN_0067f030;
+                PackageLocation* location = new PackageLocation;
                 reinterpret_cast<PackageResetOps*>(this)->TESPackage_SetPackageSecondLocation(location);
-                delete reinterpret_cast<FUN_00670b30*>(location);
+                delete reinterpret_cast<PackageLocation_View*>(location);
             }
         }
     }
@@ -6721,7 +6735,7 @@ void TESPackage::SetPackageType(int newType)
 struct PackageAccessor
 {
     int FUN_0055b980();
-    int FUN_00671d10();
+    int TESPackage_GetPackageTarget();
     int TESPackage_GetPackageSchedule();
     int FUN_00441110();
     int FUN_0087eaa0();
@@ -6739,7 +6753,7 @@ struct PackageCopy : TESPackage
     void TESForm_CopyAllComponents(TESPackage*);
     void SetPackageLocation(int);
     void SetPackageTarget(int);
-    void FUN_00673180(int);
+    void TESPackage_SetPackageSchedule(int);
     void FUN_0050f9a0(int);
     void TESPackage_SetPackageConditions(int);
     void TESPackage_SetPackageIdles(int);
@@ -6759,8 +6773,8 @@ void PackageCopy::CopyFromPackage(TESForm* apCopy)
         return;
     TESForm_CopyAllComponents(p);
     SetPackageLocation(((PackageAccessor*)p)->FUN_0055b980());
-    SetPackageTarget(((PackageAccessor*)p)->FUN_00671d10());
-    FUN_00673180(((PackageAccessor*)p)->TESPackage_GetPackageSchedule());
+    SetPackageTarget(((PackageAccessor*)p)->TESPackage_GetPackageTarget());
+    TESPackage_SetPackageSchedule(((PackageAccessor*)p)->TESPackage_GetPackageSchedule());
     FUN_0050f9a0(((PackageAccessor*)p)->FUN_00441110());
     behaviorFlags = p->behaviorFlags;
     TESPackage_SetPackageConditions(((PackageAccessor*)p)->FUN_0087eaa0());
@@ -6780,13 +6794,13 @@ extern "C" void* _alloca(size_t);
 void* ourMemset(void*, int, unsigned int);
 struct PkgFile
 {
-    unsigned char FUN_00472660();
+    unsigned char TESFile_GetTESForm_2();
     int TESFile_GetTESChunk();
     unsigned int GetField25C();
-    bool FUN_00401680();
-    void FUN_00472890(void*, unsigned int);
-    bool FUN_004726f0();
-    void ReadChunkInt(unsigned int*);
+    bool TESFile_QEndian();
+    void TESFile_GetChunkData_2(void*, unsigned int);
+    bool TESFile_NextChunk();
+    void TESFile_GetChunkData(unsigned int*);
 };
 struct PkgGeneral
 {
@@ -6905,16 +6919,16 @@ struct PkgIdle
 {
     int unk00, unk04, unk08, unk0c;
     PkgIdle();
-    void FUN_00479c40(PkgFile*);
+    void BGSIdleCollection_Load(PkgFile*);
 };
 struct PkgConditions
 {
-    void FUN_00680960(PkgFile*);
+    void TESCondition_Load(PkgFile*);
 };
 struct PkgEvent
 {
     int unk00, unk04, unk08, unk0c;
-    void FUN_0067dd20(PkgFile*);
+    void PackageEventAction_Load(PkgFile*);
 };
 struct PkgLoad
 {
@@ -7008,12 +7022,12 @@ struct PkgLoad
     PkgIdle* idle;
     int unk38, unk3c, unk40, unk44, unk48;
     PkgEvent onBegin, onEnd, onChange;
-    void CallWithThis(PkgFile*);
+    void TESForm_LoadForm(PkgFile*);
     void SetPackageType(int);
     void SetPackageLocation(const PkgLocation&);
-    int FUN_0041ca90();
+    int TESPackage_GetPackType();
     void TESPackage_SetPackageSecondLocation(const PkgLocation&);
-    void FUN_00673180(const PkgSchedule&);
+    void TESPackage_SetPackageSchedule(const PkgSchedule&);
     void SetPackageTarget(const PkgTarget&);
     void FUN_00673400(unsigned int);
     PkgConditions* FUN_0087eaa0();
@@ -7025,17 +7039,17 @@ struct PkgLoad
 // pdb locals: formid, pMessage, PData, packLocation, PLData, PEData, useWeaponData, patrolData, loc, pddata, PTData, PSData, packSchedule, packTarget, itempint
 bool PkgLoad::LoadFromFile(PkgFile* apFile)
 {
-    unsigned char type = apFile->FUN_00472660();
+    unsigned char type = apFile->TESFile_GetTESForm_2();
     if (type != 0x49)
         return false;
-    CallWithThis(apFile);
+    TESForm_LoadForm(apFile);
     do
     {
         switch (apFile->TESFile_GetTESChunk())
         {
         case 0x44494445: {
             char* editor = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(editor, 512);
+            apFile->TESFile_GetChunkData_2(editor, 512);
             SetEditorID(editor);
             break;
         }
@@ -7045,8 +7059,8 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x54444b50: {
             PkgGeneral record;
             ourMemset(&record, 0, 12);
-            apFile->FUN_00472890(&record, 12);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 12);
+            if (apFile->TESFile_QEndian())
                 record.PACKAGE_DATA_Endian();
             SetPackageType(record.type);
             general = record;
@@ -7055,8 +7069,8 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x54444c50: {
             PkgLocationRecord locationRecord2;
             ourMemset(&locationRecord2, 0, 12);
-            apFile->FUN_00472890(&locationRecord2, 12);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&locationRecord2, 12);
+            if (apFile->TESFile_QEndian())
                 locationRecord2.PACK_LOC_FILE_Endian();
             PkgLocation location2(locationRecord2);
             SetPackageLocation(location2);
@@ -7065,8 +7079,8 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x44444b50: {
             PkgDialogueRecord record;
             ourMemset(&record, 0, 24);
-            apFile->FUN_00472890(&record, 24);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 24);
+            if (apFile->TESFile_QEndian())
                 record.PACK_DIALOGUE_DATA_Endian();
             delete data;
             data = 0;
@@ -7076,8 +7090,8 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x44464b50: {
             PkgFindRecord record;
             ourMemset(&record, 0, 4);
-            apFile->FUN_00472890(&record, 4);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 4);
+            if (apFile->TESFile_QEndian())
                 record.QuestPerkEntryData_Endian();
             delete data;
             data = 0;
@@ -7087,8 +7101,8 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x32454b50: {
             PkgEscortRecord record;
             ourMemset(&record, 0, 4);
-            apFile->FUN_00472890(&record, 4);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 4);
+            if (apFile->TESFile_QEndian())
                 record.QuestPerkEntryData_Endian();
             delete data;
             data = 0;
@@ -7098,8 +7112,8 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x32574b50: {
             PkgWanderRecord2 record;
             ourMemset(&record, 0, 20);
-            apFile->FUN_00472890(&record, 20);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 20);
+            if (apFile->TESFile_QEndian())
                 record.PACK_USE_WEAPON_DATA_PKW2_Endian();
             delete data;
             data = new PkgWander(record);
@@ -7108,8 +7122,8 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x33574b50: {
             PkgWanderRecord3 record;
             ourMemset(&record, 0, 24);
-            apFile->FUN_00472890(&record, 24);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 24);
+            if (apFile->TESFile_QEndian())
                 record.PACK_USE_WEAPON_DATA_PKW2_Endian();
             delete data;
             data = new PkgWander(record);
@@ -7118,8 +7132,8 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x54504b50: {
             PkgPatrolRecord record;
             ourMemset(&record, 0, 2);
-            apFile->FUN_00472890(&record, 2);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 2);
+            if (apFile->TESFile_QEndian())
                 record.FUN_00483710();
             delete data;
             data = new PkgPatrol(record.value);
@@ -7128,10 +7142,10 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x32444c50: {
             PkgLocationRecord record;
             ourMemset(&record, 0, 12);
-            apFile->FUN_00472890(&record, 12);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 12);
+            if (apFile->TESFile_QEndian())
                 record.PACK_LOC_FILE_Endian();
-            switch (FUN_0041ca90())
+            switch (TESPackage_GetPackType())
             {
             case 15:
             case 28: {
@@ -7154,10 +7168,10 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x32445450: {
             PkgTargetRecord record;
             ourMemset(&record, 0, 16);
-            apFile->FUN_00472890(&record, 16);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 16);
+            if (apFile->TESFile_QEndian())
                 record.OBJ_WEAP_VATS_SPECIAL_Endian();
-            switch (FUN_0041ca90())
+            switch (TESPackage_GetPackType())
             {
             case 16: {
                 PkgTravelData* other = (PkgTravelData*)data;
@@ -7171,18 +7185,18 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x54445350: {
             PkgScheduleRecord scheduleRecord;
             ourMemset(&scheduleRecord, 0, 8);
-            apFile->FUN_00472890(&scheduleRecord, 8);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&scheduleRecord, 8);
+            if (apFile->TESFile_QEndian())
                 scheduleRecord.PACK_SCHED_DATA_Endian();
             PkgSchedule aSchedule(scheduleRecord);
-            FUN_00673180(aSchedule);
+            TESPackage_SetPackageSchedule(aSchedule);
             break;
         }
         case 0x54445450: {
             PkgTargetRecord record;
             ourMemset(&record, 0, 16);
-            apFile->FUN_00472890(&record, 16);
-            if (apFile->FUN_00401680())
+            apFile->TESFile_GetChunkData_2(&record, 16);
+            if (apFile->TESFile_QEndian())
                 record.OBJ_WEAP_VATS_SPECIAL_Endian();
             PkgTarget target(record);
             SetPackageTarget(target);
@@ -7190,12 +7204,12 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         }
         case 0x4d414e43: {
             unsigned int combat = 0;
-            apFile->ReadChunkInt(&combat);
+            apFile->TESFile_GetChunkData(&combat);
             FUN_00673400(combat);
             break;
         }
         case 0x41445443:
-            FUN_0087eaa0()->FUN_00680960(apFile);
+            FUN_0087eaa0()->TESCondition_Load(apFile);
             break;
         case 0x414c4449:
         case 0x424c4449:
@@ -7205,22 +7219,22 @@ bool PkgLoad::LoadFromFile(PkgFile* apFile)
         case 0x544c4449:
             if (!idle)
                 idle = new PkgIdle;
-            idle->FUN_00479c40(apFile);
+            idle->BGSIdleCollection_Load(apFile);
             break;
         case 0x41424f50:
-            apFile->FUN_004726f0();
-            onBegin.FUN_0067dd20(apFile);
+            apFile->TESFile_NextChunk();
+            onBegin.PackageEventAction_Load(apFile);
             break;
         case 0x41454f50:
-            apFile->FUN_004726f0();
-            onEnd.FUN_0067dd20(apFile);
+            apFile->TESFile_NextChunk();
+            onEnd.PackageEventAction_Load(apFile);
             break;
         case 0x41434f50:
-            apFile->FUN_004726f0();
-            onChange.FUN_0067dd20(apFile);
+            apFile->TESFile_NextChunk();
+            onChange.PackageEventAction_Load(apFile);
             break;
         }
-    } while (apFile->FUN_004726f0());
+    } while (apFile->TESFile_NextChunk());
     return true;
 }
 
@@ -7734,18 +7748,18 @@ World74* __fastcall TESObjectREFR_GetWorldSpace(Ref74*);
 
 struct Other74
 {
-    World74* FUN_0054ddd0();
+    World74* TESObjectCELL_GetWorldSpace();
 };
 struct Location74
 {
     unsigned int PackageLocation_GetLocType();
     Other74* FUN_0067f3e0();
-    Ref74* FUN_0067f390();
+    Ref74* PackageLocation_GetLocReference();
 };
 struct Package74
 {
-    Location74* FUN_00672dd0();
-    int FUN_0041ca90();
+    Location74* TESPackage_GetPackageSecondLocation();
+    int TESPackage_GetPackType();
     World74* TESPackage_GetSecondLocationWorld(Ref74* apActor);
 };
 struct PlayerPackage74 : Package74
@@ -7799,18 +7813,18 @@ struct PlayerPackage74 : Package74
 World74* Package74::TESPackage_GetSecondLocationWorld(Ref74* apActor)
 {
     World74* world = 0;
-    Location74* loc3 = FUN_00672dd0();
+    Location74* loc3 = TESPackage_GetPackageSecondLocation();
     if (loc3 && loc3->PackageLocation_GetLocType() != 2)
     {
         switch (loc3->PackageLocation_GetLocType())
         {
         case 1:
             if (loc3->FUN_0067f3e0())
-                world = loc3->FUN_0067f3e0()->FUN_0054ddd0();
+                world = loc3->FUN_0067f3e0()->TESObjectCELL_GetWorldSpace();
             break;
         case 0:
-            if (loc3->FUN_0067f390())
-                world = TESObjectREFR_GetWorldSpace(loc3->FUN_0067f390());
+            if (loc3->PackageLocation_GetLocReference())
+                world = TESObjectREFR_GetWorldSpace(loc3->PackageLocation_GetLocReference());
             break;
         case 6:
             if (apActor && apActor->GetLinkedRef())
@@ -7830,7 +7844,7 @@ World74* Package74::TESPackage_GetSecondLocationWorld(Ref74* apActor)
                 else
                     world = TESObjectREFR_GetWorldSpace(apActor);
             }
-            else if (apActor == reinterpret_cast<Ref74*>(g_thePlayer) && FUN_0041ca90() == 28)
+            else if (apActor == reinterpret_cast<Ref74*>(g_thePlayer) && TESPackage_GetPackType() == 28)
             {
                 PlayerPackage74* playerPackage = static_cast<PlayerPackage74*>(this);
                 if (playerPackage->target)
@@ -7977,7 +7991,7 @@ struct Ref
     virtual void v124();
     virtual const NiPoint3& Position();
     Ref* GetLinkedRef();
-    Proc* FUN_008d8520();
+    Proc* BSShaderNoLightingProperty_GetBaseTexture();
     const NiPoint3& Actor_GetStartLocationOrPosition();
 };
 struct Proc
@@ -8315,18 +8329,18 @@ struct Cell
 {
     Ref* TESObjectCELL_GetFirstRefr();
     bool IsInterior();
-    int FUN_00544c30();
-    int FUN_00544c60();
+    int TESObjectCELL_GetDataX();
+    int TESObjectCELL_GetDataY();
 };
 struct Loc
 {
     unsigned int PackageLocation_GetLocType();
     Cell* FUN_0067f3e0();
-    Ref* FUN_0067f390();
+    Ref* PackageLocation_GetLocReference();
 };
 struct PHost
 {
-    Loc* FUN_00672dd0();
+    Loc* TESPackage_GetPackageSecondLocation();
     int GetPackType();
     NiPoint3 TESPackage_GetSecondLocationCoord(Ref* apActor);
 };
@@ -8382,7 +8396,7 @@ extern Ref* _g_thePlayer;
 // pdb locals: pLoc, locPt, pcell, pref, ppack
 NiPoint3 PHost::TESPackage_GetSecondLocationCoord(Ref* apActor)
 {
-    Loc* location = FUN_00672dd0();
+    Loc* location = TESPackage_GetPackageSecondLocation();
     NiPoint3 position = NiPoint3_ZERO;
     if (location && location->PackageLocation_GetLocType() != 2)
     {
@@ -8397,16 +8411,16 @@ NiPoint3 PHost::TESPackage_GetSecondLocationCoord(Ref* apActor)
                     position = reference->Position();
                 else if (!cell->IsInterior())
                 {
-                    position.x = float(location->FUN_0067f3e0()->FUN_00544c30() << 12);
-                    position.y = float(location->FUN_0067f3e0()->FUN_00544c60() << 12);
+                    position.x = float(location->FUN_0067f3e0()->TESObjectCELL_GetDataX() << 12);
+                    position.y = float(location->FUN_0067f3e0()->TESObjectCELL_GetDataY() << 12);
                     position.z = 0;
                 }
             }
             break;
         }
         case 0:
-            if (location->FUN_0067f390())
-                position = location->FUN_0067f390()->Position();
+            if (location->PackageLocation_GetLocReference())
+                position = location->PackageLocation_GetLocReference()->Position();
             break;
         case 6:
             if (apActor && apActor->GetLinkedRef())
@@ -8418,9 +8432,9 @@ NiPoint3 PHost::TESPackage_GetSecondLocationCoord(Ref* apActor)
             break;
         case 4:
         case 5:
-            if (apActor && apActor->FUN_008d8520() && apActor->FUN_008d8520()->Package() == this)
+            if (apActor && apActor->BSShaderNoLightingProperty_GetBaseTexture() && apActor->BSShaderNoLightingProperty_GetBaseTexture()->Package() == this)
             {
-                Ref* target = apActor->FUN_008d8520()->Target();
+                Ref* target = apActor->BSShaderNoLightingProperty_GetBaseTexture()->Target();
                 if (target)
                     position = target->Position();
                 else
@@ -8782,7 +8796,7 @@ struct PkgLocStub
 };
 struct PkgLocShell : public TESPackage
 {
-    PkgLocStub* FUN_00672dd0();
+    PkgLocStub* TESPackage_GetPackageSecondLocation();
     TESObjectREFR* TESPackage_GetSecondLocationRef(PkgActorStub* apActor);
 };
 
@@ -8793,7 +8807,7 @@ struct PkgLocShell : public TESPackage
 // pdb locals: pRef, pLoc, pref
 TESObjectREFR* PkgLocShell::TESPackage_GetSecondLocationRef(PkgActorStub* apActor)
 {
-    PkgLocStub* loc = FUN_00672dd0();
+    PkgLocStub* loc = TESPackage_GetPackageSecondLocation();
     TESObjectREFR* result = 0;
     if (loc && loc->GetLocType() != 2)
     {
@@ -8834,9 +8848,9 @@ TESObjectREFR* PkgLocShell::TESPackage_GetSecondLocationRef(PkgActorStub* apActo
 
 // Prior C++ reconstruction credited to another contributor, 2026-10-23; unverified when retrieved.
 struct P070Process;
-struct P070Base
+struct TESForm_View108 // src: XBOX_DEBUG_PDB 0x824a0300 (old: P070Base)
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct P070Ref
 {
@@ -9023,9 +9037,9 @@ struct P070Ref
     TESWorldSpace* TESObjectREFR_GetWorldSpace();
     TESObjectCELL* FUN_008d6f30();
     bool TESObjectREFR_IsFurniture();
-    P070Process* FUN_008d8520();
-    P070Base* BGSSaveFormBuffer_GetForm();
-    float FUN_00571600();
+    P070Process* BSShaderNoLightingProperty_GetBaseTexture();
+    TESForm_View108* BGSSaveFormBuffer_GetForm();
+    float TESObjectREFR_GetModelBoundSize();
 };
 struct P070Process
 {
@@ -9344,29 +9358,30 @@ struct P070Process
 struct P070Location
 {
     int PackageLocation_GetLocType();
-    bool LookupAndStore(P070Ref*, P070Ref*, bool&);
+    bool PackageLocation_IsRefAtLocationTrigger(P070Ref*, P070Ref*, bool&);
 };
 struct P070Package
 {
-    P070Location* FUN_00672dd0();
+    P070Location* TESPackage_GetPackageSecondLocation();
     TESWorldSpace* TESPackage_GetSecondLocationWorld(P070Ref*);
     TESObjectCELL* TESPackage_GetSecondLocationCell(P070Ref*);
     int TESPackage_GetSecondLocationRadius();
     NiPoint3 TESPackage_GetSecondLocationCoord(P070Ref*);
     P070Ref* TESPackage_GetSecondLocationRef(P070Ref*);
-    int FUN_0041ca90();
-    bool IsWithinPackageLocation(P070Ref*, P070Ref*, bool, float, bool);
+    int TESPackage_GetPackType();
+    bool TESPackage_IsActorAtSecondLocation(P070Ref*, P070Ref*, bool, float, bool);
 };
-extern P070Base* DAT_011ca248;
-extern P070Base* DAT_011ca244;
+extern TESForm_View108* pXMarkerHeading; // src: XBOX_RETAIL_PDB 0x8306a32c (old: DAT_011ca248)
+extern TESForm_View108* pXMarker; // src: XBOX_RETAIL_PDB 0x8306a328 (old: DAT_011ca244)
 namespace std {
 float abs(float);
 }
 // @fnv 0x00676390
+// src: XBOX_RETAIL_PDB 0x82475c88
 // pdb: TESPackage::IsActorAtSecondLocation | Package.obj | retail, vtable slot, high
 // pdb params: apMobileObject, apPackageowner, bignoredistance, afOtherRadius, bInfurniture
 // pdb locals: apActor, iRadius, bsamespace, boverride, pRef, pactorintcell, btriggered, plocintcell, bGoodPt, plocworld, pLoc, loccoord, pactorworld, bexactpos, pact, ffudge, dist
-bool P070Package::IsWithinPackageLocation(P070Ref* apMobileObject, P070Ref* apPackageowner, bool bignoredistance, float afOtherRadius,
+bool P070Package::TESPackage_IsActorAtSecondLocation(P070Ref* apMobileObject, P070Ref* apPackageowner, bool bignoredistance, float afOtherRadius,
                                           bool bInfurniture)
 {
     if (!apMobileObject)
@@ -9374,7 +9389,7 @@ bool P070Package::IsWithinPackageLocation(P070Ref* apMobileObject, P070Ref* apPa
     P070Ref* sevenA = 0;
     if (apMobileObject->IsActor())
         sevenA = apMobileObject;
-    P070Location* loc3 = FUN_00672dd0();
+    P070Location* loc3 = TESPackage_GetPackageSecondLocation();
     if (!loc3)
         return true;
     if (loc3 && loc3->PackageLocation_GetLocType() == 3 && !apPackageowner->IsReady())
@@ -9402,7 +9417,7 @@ bool P070Package::IsWithinPackageLocation(P070Ref* apMobileObject, P070Ref* apPa
     if (!aSame)
         return false;
     bool locationResult3 = false;
-    if (loc3 && loc3->LookupAndStore(apPackageowner, apMobileObject, locationResult3))
+    if (loc3 && loc3->PackageLocation_IsRefAtLocationTrigger(apPackageowner, apMobileObject, locationResult3))
         return locationResult3;
     int radius2 = TESPackage_GetSecondLocationRadius();
     if (radius2 > 0)
@@ -9422,14 +9437,14 @@ bool P070Package::IsWithinPackageLocation(P070Ref* apMobileObject, P070Ref* apPa
     {
         if (target8)
         {
-            if (target8->TESObjectREFR_IsFurniture() && apMobileObject->FUN_008d8520() && apMobileObject->FUN_008d8520()->GetLocation())
+            if (target8->TESObjectREFR_IsFurniture() && apMobileObject->BSShaderNoLightingProperty_GetBaseTexture() && apMobileObject->BSShaderNoLightingProperty_GetBaseTexture()->GetLocation())
             {
-                if (!apPackageowner->FUN_008d8520()->FUN_0045cd60())
-                    position = *apPackageowner->FUN_008d8520()->GetLocation();
+                if (!apPackageowner->BSShaderNoLightingProperty_GetBaseTexture()->FUN_0045cd60())
+                    position = *apPackageowner->BSShaderNoLightingProperty_GetBaseTexture()->GetLocation();
                 radius2 = 20;
                 exact2 = true;
             }
-            else if (target8->BGSSaveFormBuffer_GetForm() == DAT_011ca248 || target8->BGSSaveFormBuffer_GetForm() == DAT_011ca244)
+            else if (target8->BGSSaveFormBuffer_GetForm() == pXMarkerHeading || target8->BGSSaveFormBuffer_GetForm() == pXMarker)
             {
                 radius2 = 20;
                 exact2 = true;
@@ -9443,12 +9458,12 @@ bool P070Package::IsWithinPackageLocation(P070Ref* apMobileObject, P070Ref* apPa
                     exact2 = true;
                 }
                 else
-                    radius2 = (int)target8->FUN_00571600() + 20;
+                    radius2 = (int)target8->TESObjectREFR_GetModelBoundSize() + 20;
             }
             else
             {
                 extra6 = 20.0f;
-                switch (target8->BGSSaveFormBuffer_GetForm()->FUN_00401170())
+                switch (target8->BGSSaveFormBuffer_GetForm()->TESForm_GetFormType())
                 {
                 case 21:
                 case 27:
@@ -9456,7 +9471,7 @@ bool P070Package::IsWithinPackageLocation(P070Ref* apMobileObject, P070Ref* apPa
                 case 33:
                     extra6 = 0.0f;
                 }
-                radius2 = (int)target8->FUN_00571600() + (int)extra6;
+                radius2 = (int)target8->TESObjectREFR_GetModelBoundSize() + (int)extra6;
                 if (radius2 < 0)
                     radius2 = 0;
             }
@@ -9468,21 +9483,21 @@ bool P070Package::IsWithinPackageLocation(P070Ref* apMobileObject, P070Ref* apPa
         }
     }
     if (radius2 == 0)
-        radius2 = *g_011cde98.Setting_Int();
+        radius2 = *iAIDistanceRadiusMinLocation.Setting_Int();
     bool result3 = false;
-    if (FUN_0041ca90() == 5 && objectCell4)
+    if (TESPackage_GetPackType() == 5 && objectCell4)
     {
         if (std::abs(apMobileObject->GetPosition()->z - TESPackage_GetSecondLocationCoord(apPackageowner).z) > 100.0)
             return false;
     }
     bool excluded = false;
-    if (bInfurniture && target8 && target8->TESObjectREFR_IsFurniture() && apMobileObject->FUN_008d8520() &&
-        apMobileObject->FUN_008d8520()->GetLocation())
+    if (bInfurniture && target8 && target8->TESObjectREFR_IsFurniture() && apMobileObject->BSShaderNoLightingProperty_GetBaseTexture() &&
+        apMobileObject->BSShaderNoLightingProperty_GetBaseTexture()->GetLocation())
     {
         NiPoint3 direction = position - *apMobileObject->GetPosition();
         if (sevenA && (sevenA->GetState() == 4 || sevenA->GetState() == 9))
         {
-            if (sevenA->FUN_008d8520()->GetTarget() == target8)
+            if (sevenA->BSShaderNoLightingProperty_GetBaseTexture()->GetTarget() == target8)
                 result3 = true;
         }
     }
@@ -9721,10 +9736,11 @@ struct PickContext
 extern PickForm* g_pickedForm;
 
 // @fnv 0x006784f0
+// src: XBOX_RETAIL_PDB 0x82476ce0
 // pdb: TESPackage::EvaluateEscortReference | Package.obj | debug, object-file gap fill, medium
 // pdb params: apRef, aiEnumData
 // pdb locals: pRequester, bSkipExistingFollowers, pObject, pboundObject, pcontext, pasActor, ppack
-bool IsValidPickTarget(PickForm* form, PickContext* pContext)
+bool TESPackage_EvaluateEscortReference(PickForm* form, PickContext* pContext)
 {
     if (!pContext)
         return false;
@@ -9759,11 +9775,11 @@ bool IsValidPickTarget(PickForm* form, PickContext* pContext)
     return false;
 }
 
-struct Location679120
+struct PackageLocation_View24 // src: XBOX_RETAIL_PDB 0x8247f878 (old: Location679120)
 {
-    void SaveTargetReference();
+    void PackageLocation_SaveGame_2();
 };
-struct Target679120
+struct PackageTarget_View6 // src: XBOX_RETAIL_PDB 0x824803d0 (old: Target679120)
 {
     void SaveLoad();
 };
@@ -9781,7 +9797,7 @@ extern char str_0101536c[];
 extern char str_01015318[];
 void __cdecl ProgramFlow(const char*, ...);
 void __cdecl FNV_Warning(const char*, ...);
-struct Package679120 : TESPackage
+struct TESPackage_View17 : TESPackage // src: XBOX_RETAIL_PDB 0x82477770 (old: Package679120)
 {
     void TESForm_SaveGameDataOLD(void*, int);
     void SavePackage();
@@ -9790,21 +9806,21 @@ struct Package679120 : TESPackage
 // @fnv 0x00679120
 // pdb: TESPackage::SaveGame | Package.obj | retail, string-set bridge, high
 // pdb locals: itempStartPosition, iblockSize, pblockSize, clocationtarget, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void Package679120::SavePackage()
+void TESPackage_View17::SavePackage()
 {
     unsigned short blockLength = 0;
     unsigned int start = 0;
-    unsigned int blockStart = DAT_011de45c->FUN_00825c00();
-    if (*g_011de4e8.Bool())
-        blockStart = DAT_011de45c->FUN_00825c00();
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    unsigned int blockStart = pSaveLoadGameOLD->FUN_00825c00();
+    if (*bDebugSaveBuffer.Bool())
+        blockStart = pSaveLoadGameOLD->FUN_00825c00();
+    if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int tag = 0x424c4f4b;
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&tag, 4);
-        start = DAT_011de45c->FUN_00825c00();
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&blockLength, 2);
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&tag, 4);
+        start = pSaveLoadGameOLD->FUN_00825c00();
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&blockLength, 2);
     }
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&PackData, 12);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&PackData, 12);
     unsigned char presence = 0;
     if (pPackLoc)
         presence |= 1;
@@ -9812,17 +9828,17 @@ void Package679120::SavePackage()
         presence |= 2;
     TESForm_SaveGameDataOLD(&presence, 1);
     if (pPackLoc)
-        ((Location679120*)pPackLoc)->SaveTargetReference();
+        ((PackageLocation_View24*)pPackLoc)->PackageLocation_SaveGame_2();
     if (pPackTarg)
-        ((Target679120*)pPackTarg)->SaveLoad();
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&ePROCEDURE_TYPE, 4);
-    if (*g_011de4e8.Bool())
+        ((PackageTarget_View6*)pPackTarg)->SaveLoad();
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&ePROCEDURE_TYPE, 4);
+    if (*bDebugSaveBuffer.Bool())
     {
-        unsigned int end = DAT_011de45c->FUN_00825c00();
-        Record679120* record = (Record679120*)DAT_011de45c->GetHitSound();
+        unsigned int end = pSaveLoadGameOLD->FUN_00825c00();
+        Record679120* record = (Record679120*)pSaveLoadGameOLD->GetHitSound();
         if (record)
         {
-            TESForm* form = _ref_004839c0(record->id);
+            TESForm* form = TESForm_GetFormByNumericID_2(record->id);
             ProgramFlow(str_010153a0, end - blockStart, record->id, form->GetName(), *(unsigned int*)&record->sizeLow,
                          0x1d6e, str_010685dc);
         }
@@ -9831,9 +9847,9 @@ void Package679120::SavePackage()
             ProgramFlow(str_0101536c, end - blockStart, 0x1d6e, str_010685dc);
         }
     }
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int begin = DAT_011de45c->FUN_00825c00();
+        unsigned int begin = pSaveLoadGameOLD->FUN_00825c00();
         unsigned int end = start;
         if (begin > end + 0xffff)
             FNV_Warning(str_01015318, str_010685dc, 0x1d6e);
@@ -9841,15 +9857,15 @@ void Package679120::SavePackage()
     }
 }
 
-struct FUN_006797c0_arg
+struct BGSSaveGameBuffer_View5 // src: XBOX_RETAIL_PDB 0x8260cf78 (old: FUN_006797c0_arg)
 {
-    void FUN_00865e50(void* p, unsigned int n, int z);
+    void BGSSaveGameBuffer_SaveData(void* p, unsigned int n, int z);
 };
 
 struct FUN_006797c0_sub
 {
-    void PackageLocation_SaveGame(FUN_006797c0_arg* apSaveGameBuffer);
-    void SaveToBuffer(FUN_006797c0_arg* apSaveGameBuffer);
+    void PackageLocation_SaveGame(BGSSaveGameBuffer_View5* apSaveGameBuffer);
+    void SaveToBuffer(BGSSaveGameBuffer_View5* apSaveGameBuffer);
 };
 
 struct FUN_006797c0_vt
@@ -9859,26 +9875,26 @@ struct FUN_006797c0_vt
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual void v5(FUN_006797c0_arg* a);
+    virtual void v5(BGSSaveGameBuffer_View5* a);
 };
 
-struct FUN_006797c0_shell : public TESPackage
+struct TESPackage_View53 : public TESPackage // src: XBOX_RETAIL_PDB 0x82477df0 (old: FUN_006797c0_shell)
 {
-    void TESPackage_SaveGame(FUN_006797c0_arg* apSaveGameBuffer);
+    void TESPackage_SaveGame(BGSSaveGameBuffer_View5* apSaveGameBuffer);
 };
 
 // @fnv 0x006797c0
 // src: XBOX_PDB 0x006797c0
 // pdb: TESPackage::SaveGame | Package.obj | retail, vtable slot, high
 // pdb locals: itempStartPosition, iblockSize, pblockSize, clocationtarget, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void FUN_006797c0_shell::TESPackage_SaveGame(FUN_006797c0_arg* apSaveGameBuffer)
+void TESPackage_View53::TESPackage_SaveGame(BGSSaveGameBuffer_View5* apSaveGameBuffer)
 {
     if (!g_dataHandler->FormIDExists(_ref_0084e3a0(this)))
     {
         return;
     }
     {
-        apSaveGameBuffer->FUN_00865e50(&PackData, 12, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&PackData, 12, 0);
         unsigned char bits = 0;
         if (pPackLoc != 0)
         {
@@ -9892,7 +9908,7 @@ void FUN_006797c0_shell::TESPackage_SaveGame(FUN_006797c0_arg* apSaveGameBuffer)
         {
             bits |= 4;
         }
-        apSaveGameBuffer->FUN_00865e50(&bits, 1, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bits, 1, 0);
         if (pPackLoc != 0)
         {
             ((FUN_006797c0_sub*)pPackLoc)->PackageLocation_SaveGame(apSaveGameBuffer);
@@ -9905,22 +9921,22 @@ void FUN_006797c0_shell::TESPackage_SaveGame(FUN_006797c0_arg* apSaveGameBuffer)
         {
             ((FUN_006797c0_vt*)pPackData)->v5(apSaveGameBuffer);
         }
-        apSaveGameBuffer->FUN_00865e50(&ePROCEDURE_TYPE, 4, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&ePROCEDURE_TYPE, 4, 0);
     }
 }
 
-struct PackageDataA6798c0
+struct PackageLocation_View4 // src: XBOX_RETAIL_PDB 0x8247efa8 (old: PackageDataA6798c0)
 {
-    PackageDataA6798c0();
+    PackageLocation_View4();
     void Load(BGSLoadFormBuffer* apLoadGameBuffer);
     int unk00;
     int unk04;
     int unk08;
 };
 
-struct PackageDataB6798c0
+struct PackageTarget // src: XBOX_RETAIL_PDB 0x82480640 (old: PackageDataB6798c0)
 {
-    PackageDataB6798c0();
+    PackageTarget();
     void Load(BGSLoadFormBuffer* apLoadGameBuffer);
     int unk00;
     int unk04;
@@ -9939,7 +9955,7 @@ struct PackageData6798c0
     virtual void LoadGame(BGSLoadFormBuffer* buf);
 };
 
-struct Package6798c0
+struct TESPackage_View18 // src: XBOX_RETAIL_PDB 0x82477f68 (old: Package6798c0)
 {
     int unk00;
     int unk04;
@@ -9952,17 +9968,18 @@ struct Package6798c0
     int unk20;
     int unk24;
     PackageData6798c0* data;
-    PackageDataA6798c0* dataA;
-    PackageDataB6798c0* dataB;
+    PackageLocation_View4* dataA;
+    PackageTarget* dataB;
 
     unsigned int GetFormID();
-    void LoadPackage(BGSLoadFormBuffer* apLoadGameBuffer);
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // @fnv 0x006798c0
+// src: XBOX_RETAIL_PDB 0x82477f68
 // pdb: TESPackage::LoadGame | Package.obj | retail, vtable slot, high
 // pdb locals: istartBufferPosition, iblockSize, clocationtarget, iblockHeader, pheader, pform, icurrentBufferPosition
-void Package6798c0::LoadPackage(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESPackage_View18::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (!g_dataHandler->FormIDExists(GetFormID()))
     {
@@ -9978,12 +9995,12 @@ void Package6798c0::LoadPackage(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadData(&loadFlags, 1);
         if (loadFlags & 1)
         {
-            dataA = new PackageDataA6798c0;
+            dataA = new PackageLocation_View4;
             dataA->Load(apLoadGameBuffer);
         }
         if (loadFlags & 2)
         {
-            dataB = new PackageDataB6798c0;
+            dataB = new PackageTarget;
             dataB->Load(apLoadGameBuffer);
         }
         if (loadFlags & 4)
@@ -10175,16 +10192,16 @@ bool __cdecl MatchesObjectType(TESForm* apForm, int aeType)
 
 struct A90Mgr
 {
-    bool __thiscall FUN_00469860(void* p);
+    bool __thiscall TESDataHandler_IsFormIDCreated(void* p);
 };
-extern A90Mgr* DAT_011c3f2c;
+extern A90Mgr* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 struct A90Sub1
 {
     void __thiscall PackageLocation_InitLoadGame(int apLoadGameBuffer);
 };
 struct A90Sub2
 {
-    void __thiscall FUN_00680830(int apLoadGameBuffer);
+    void __thiscall PackageTarget_InitLoadGame_2(int apLoadGameBuffer);
 };
 class A90Virt
 {
@@ -10204,40 +10221,41 @@ struct A90Cls
     A90Virt* m_28;
     A90Sub1* m_2c;
     A90Sub2* m_30;
-    void* __thiscall GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void __thiscall DispatchToSubobjects(int apLoadGameBuffer);
+    void* __thiscall TESForm_GetFormID();
+    void __thiscall TESPackage_InitLoadGame_2(int apLoadGameBuffer);
 };
 // If the manager check on FUN_0084e3a0() passes, forwards a to m_2c, m_30 and m_28 via their respective methods.
 // @fnv 0x00679a90
+// src: XBOX_RETAIL_PDB 0x824780f8
 // pdb: TESPackage::InitLoadGame | Package.obj | retail, vtable slot, high
-void A90Cls::DispatchToSubobjects(int apLoadGameBuffer)
+void A90Cls::TESPackage_InitLoadGame_2(int apLoadGameBuffer)
 {
-    if (!DAT_011c3f2c->FUN_00469860(GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+    if (!pDataHandler->TESDataHandler_IsFormIDCreated(TESForm_GetFormID()))
         return;
     if (m_2c)
         m_2c->PackageLocation_InitLoadGame(apLoadGameBuffer);
     if (m_30)
-        m_30->FUN_00680830(apLoadGameBuffer);
+        m_30->PackageTarget_InitLoadGame_2(apLoadGameBuffer);
     if (m_28)
         m_28->v1c(apLoadGameBuffer);
 }
 
 // 0x00672dd0 returns LocationDescriptor; 0x00678ca0 is its GetLocType accessor.
-struct FUN_00672f20_cls
+struct TESPackage_View6 // src: XBOX_DEBUG_PDB 0x824c9a58 (old: FUN_00672f20_cls)
 {
-    int FUN_0041ca90();
+    int TESPackage_GetPackType();
     void* FUN_0055b980();
-    fnv_006777b0::LocationDescriptor* FUN_00672dd0();
+    fnv_006777b0::LocationDescriptor* TESPackage_GetPackageSecondLocation();
     void* TESPackage_GetPackageSearchLocation();
 };
 // @fnv 0x00672f20
 // src: COMMUNITY 0x00672f20
 // pdb: TESPackage::GetPackageSearchLocation | Package.obj | retail, upstream name already matches, high
 // pdb locals: psecLoc
-void* FUN_00672f20_cls::TESPackage_GetPackageSearchLocation()
+void* TESPackage_View6::TESPackage_GetPackageSearchLocation()
 {
     fnv_006777b0::LocationDescriptor* pkSchedule;
-    switch (FUN_0041ca90())
+    switch (TESPackage_GetPackType())
     {
     case 0:
     case 12:
@@ -10249,11 +10267,11 @@ void* FUN_00672f20_cls::TESPackage_GetPackageSearchLocation()
     case 3:
     case 8:
     case 16:
-        pkSchedule = FUN_00672dd0();
+        pkSchedule = TESPackage_GetPackageSecondLocation();
         if (pkSchedule && pkSchedule->GetLocType() == 7)
             return FUN_0055b980();
         else
-            return FUN_00672dd0();
+            return TESPackage_GetPackageSecondLocation();
     }
     return 0;
 }
@@ -10263,7 +10281,7 @@ namespace fnv_006787e0 {
 
 struct Form
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 
 struct Package;
@@ -10513,29 +10531,29 @@ struct Obj : Slots64
     bool TESObjectREFR_IsFurniture();
     Form* BGSSaveFormBuffer_GetForm();
     Extra* BSFile_GetDevice();
-    float FUN_00571600();
+    float TESObjectREFR_GetModelBoundSize();
     float Actor_GetEyeLevel();
 };
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" char DAT_011ca248 __asm__("_DAT_011ca248");
+extern "C++" char pXMarkerHeading __asm__("_DAT_011ca248");
 #else
-extern "C" char DAT_011ca248;
+extern "C" char pXMarkerHeading; // src: XBOX_RETAIL_PDB 0x8306a32c (old: DAT_011ca248)
 #endif
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" char DAT_011ca244 __asm__("_DAT_011ca244");
+extern "C++" char pXMarker __asm__("_DAT_011ca244");
 #else
-extern "C" char DAT_011ca244;
+extern "C" char pXMarker; // src: XBOX_RETAIL_PDB 0x8306a328 (old: DAT_011ca244)
 #endif
-extern "C" char DAT_011cde98;
+extern "C" char iAIDistanceRadiusMinLocation_View; // src: XBOX_RETAIL_PDB 0x83015770 (old: DAT_011cde98)
 struct Package
 {
     char pad[24];
     int type;
-    void* FUN_00672dd0();
+    void* TESPackage_GetPackageSecondLocation();
     void* FUN_0055b980();
-    int FUN_0041ca90();
-    Data* FUN_00671d10();
+    int TESPackage_GetPackType();
+    Data* TESPackage_GetPackageTarget();
     float GetPackageResult(Obj*, bool);
 };
 // Computes an integer result from the target object's type, reference status and position, falling back to a setting value, and returns it as a float.
@@ -10546,7 +10564,7 @@ struct Package
 float Package::GetPackageResult(Obj* apMobileObject, bool abSecondLoc)
 {
     int result = 0;
-    void* ref = abSecondLoc ? FUN_00672dd0() : FUN_0055b980();
+    void* ref = abSecondLoc ? TESPackage_GetPackageSecondLocation() : FUN_0055b980();
     Obj* unused = 0;
     if (apMobileObject->isRef())
         unused = apMobileObject;
@@ -10555,19 +10573,19 @@ float Package::GetPackageResult(Obj* apMobileObject, bool abSecondLoc)
     {
         if (target->TESObjectREFR_IsFurniture())
             result = 10;
-        else if (target->BGSSaveFormBuffer_GetForm() == *(Form**)&DAT_011ca248 || target->BGSSaveFormBuffer_GetForm() == *(Form**)&DAT_011ca244)
+        else if (target->BGSSaveFormBuffer_GetForm() == *(Form**)&pXMarkerHeading || target->BGSSaveFormBuffer_GetForm() == *(Form**)&pXMarker)
             result = 20;
         else
         {
             Package* pPackage = unused->BSFile_GetDevice()->ExtraDataList_GetPackageExtra();
-            if (FUN_0041ca90() == 28 && pPackage && pPackage->FUN_00671d10())
-                result = pPackage->FUN_00671d10()->Radius();
-            else if (FUN_00671d10() && type != 26)
-                result = FUN_00671d10()->Radius();
+            if (TESPackage_GetPackType() == 28 && pPackage && pPackage->TESPackage_GetPackageTarget())
+                result = pPackage->TESPackage_GetPackageTarget()->Radius();
+            else if (TESPackage_GetPackageTarget() && type != 26)
+                result = TESPackage_GetPackageTarget()->Radius();
             if (!result && !target->isRef())
             {
-                result = (int)target->FUN_00571600();
-                switch (target->BGSSaveFormBuffer_GetForm()->FUN_00401170())
+                result = (int)target->TESObjectREFR_GetModelBoundSize();
+                switch (target->BGSSaveFormBuffer_GetForm()->TESForm_GetFormType())
                 {
                 case 21:
                 case 27:
@@ -10592,7 +10610,7 @@ float Package::GetPackageResult(Obj* apMobileObject, bool abSecondLoc)
         }
     }
     if (!result)
-        result = *((Setting*)&DAT_011cde98)->Setting_Int();
+        result = *((Setting*)&iAIDistanceRadiusMinLocation_View)->Setting_Int();
     return (float)result;
 }
 }  // namespace fnv_006787e0
@@ -11508,7 +11526,7 @@ class V
     virtual void f149();
     virtual void f14a();
     virtual unsigned int f14b();
-    bool FUN_00440d80();
+    bool TESForm_GetDeleted();
     V* BSFile_GetDevice();
     V* ExtraDataList_GetReferencePointer();
     V* TESObjectREFR_GetLinkedRef();
@@ -11530,12 +11548,12 @@ struct Pkg_006780e0_Ctx
 class Handler
 {
   public:
-    V* FUN_0046f280(int, int, float, int, float, void (*apfnEnumFunc)(), Pkg_006780e0_Ctx*);
+    V* TESDataHandler_EnumReferencesCloseToPoint(int, int, float, int, float, void (*apfnEnumFunc)(), Pkg_006780e0_Ctx*);
 };
 class MessageSetting
 {
   public:
-    int FUN_00403df0();
+    int Setting_String_2();
 };
 class NumberSingleton
 {
@@ -11546,23 +11564,23 @@ class TESPackageExt : public TESPackage
 {
   public:
     V* __thiscall TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipExistingFollowers);
-    bool __thiscall FUN_00674d40();
+    bool __thiscall TESPackage_GetIsCreated();
 };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
 extern "C++" V* _g_thePlayer __asm__("__g_thePlayer");
 #else
 extern "C" V* _g_thePlayer;
 #endif
-extern "C" V* DAT_011d6580;
+extern "C" V* pTempTarget; // src: XBOX_RETAIL_PDB 0x8307930c (old: DAT_011d6580)
 extern "C" Setting originalRuntimeFloatSetting1307;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
 extern "C++" Handler* g_dataHandler __asm__("_g_dataHandler");
 #else
 extern "C" Handler* g_dataHandler;
 #endif
-extern "C" NumberSingleton DAT_011cdad0;
-extern "C" MessageSetting g_011d3d54;
-extern "C" void __cdecl IsValidPickTarget();
+extern "C" NumberSingleton iNumberActorsAllowedToFollowPlayer; // src: XBOX_RETAIL_PDB 0x83015674 (old: DAT_011cdad0)
+extern "C" MessageSetting sNoMoreFollowers; // src: XBOX_RETAIL_PDB 0x8301cf68 (old: g_011d3d54)
+extern "C" void __cdecl TESPackage_EvaluateEscortReference();
 extern "C" void __cdecl QueueUIMessage(int, int, int, int, float, int);
 extern "C" float DAT_010162c0;
 // @fnv 0x006780e0
@@ -11572,9 +11590,9 @@ extern "C" float DAT_010162c0;
 // pdb locals: pTarget, etargetObjectType, etype, pobject, escortContext, pact
 V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipExistingFollowers)
 {
-    if (!reinterpret_cast<Data*>(((Script*)this)->FUN_00671d10()))
+    if (!reinterpret_cast<Data*>(((Script*)this)->TESPackage_GetPackageTarget()))
         return 0;
-    int ref = GetPackageTargetKind(((Script*)this)->FUN_00671d10());
+    int ref = GetPackageTargetKind(((Script*)this)->TESPackage_GetPackageTarget());
     V* secondary7 = 0;
     V* targType2 = 0;
     if (secondary7 == 0)
@@ -11582,10 +11600,10 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
         switch (ref)
         {
         case 0: {
-            secondary7 = reinterpret_cast<V*>(((Script*)this)->FUN_00671d10()->Target());
+            secondary7 = reinterpret_cast<V*>(((Script*)this)->TESPackage_GetPackageTarget()->Target());
             if (secondary7)
             {
-                if (secondary7->FUN_00440d80() && secondary7->BSFile_GetDevice())
+                if (secondary7->TESForm_GetDeleted() && secondary7->BSFile_GetDevice())
                     secondary7 = secondary7->BSFile_GetDevice()->ExtraDataList_GetReferencePointer();
             }
             break;
@@ -11594,7 +11612,7 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
             secondary7 = apActor->TESObjectREFR_GetLinkedRef();
             if (secondary7)
             {
-                if (secondary7->FUN_00440d80() && secondary7->BSFile_GetDevice())
+                if (secondary7->TESForm_GetDeleted() && secondary7->BSFile_GetDevice())
                     secondary7 = secondary7->BSFile_GetDevice()->ExtraDataList_GetReferencePointer();
             }
             break;
@@ -11604,11 +11622,11 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
             ctx.ref = apActor;
             ctx.opt = abSkipExistingFollowers;
             V* acoustic_ = 0;
-            if (reinterpret_cast<V*>(((Script*)this)->FUN_00671d10()->Resolve()))
+            if (reinterpret_cast<V*>(((Script*)this)->TESPackage_GetPackageTarget()->Resolve()))
             {
-                if (reinterpret_cast<V*>(((Script*)this)->FUN_00671d10()->Resolve())->f039())
+                if (reinterpret_cast<V*>(((Script*)this)->TESPackage_GetPackageTarget()->Resolve())->f039())
                 {
-                    acoustic_ = reinterpret_cast<V*>(((Script*)this)->FUN_00671d10()->Resolve());
+                    acoustic_ = reinterpret_cast<V*>(((Script*)this)->TESPackage_GetPackageTarget()->Resolve());
                     ctx.found = acoustic_;
                 }
             }
@@ -11618,11 +11636,11 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
             }
             else
             {
-                g_dataHandler->FUN_0046f280(((BSOcclusionPlane*)apActor)->GetCullResult(), (int)apActor->f07d(),
-                                            *originalRuntimeFloatSetting1307.Setting_Float_00403e20(), (int)apActor->f07d(),
-                                            *originalRuntimeFloatSetting1307.Setting_Float_00403e20(), &IsValidPickTarget, &ctx);
-                secondary7 = DAT_011d6580;
-                DAT_011d6580 = 0;
+                g_dataHandler->TESDataHandler_EnumReferencesCloseToPoint(((BSOcclusionPlane*)apActor)->GetCullResult(), (int)apActor->f07d(),
+                                            *originalRuntimeFloatSetting1307.Setting_Float_2(), (int)apActor->f07d(),
+                                            *originalRuntimeFloatSetting1307.Setting_Float_2(), &TESPackage_EvaluateEscortReference, &ctx);
+                secondary7 = pTempTarget;
+                pTempTarget = 0;
             }
             break;
         }
@@ -11630,17 +11648,17 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
             Pkg_006780e0_Ctx ctx3;
             ctx3.ref = apActor;
             ctx3.opt = abSkipExistingFollowers;
-            targType2 = GetPackageTargetObject(((Script*)this)->FUN_00671d10());
-            g_dataHandler->FUN_0046f280(((BSOcclusionPlane*)apActor)->GetCullResult(), (int)apActor->f07d(),
-                                        *originalRuntimeFloatSetting1307.Setting_Float_00403e20(), (int)apActor->f07d(),
-                                        *originalRuntimeFloatSetting1307.Setting_Float_00403e20(), &IsValidPickTarget, &ctx3);
-            secondary7 = DAT_011d6580;
-            DAT_011d6580 = 0;
+            targType2 = GetPackageTargetObject(((Script*)this)->TESPackage_GetPackageTarget());
+            g_dataHandler->TESDataHandler_EnumReferencesCloseToPoint(((BSOcclusionPlane*)apActor)->GetCullResult(), (int)apActor->f07d(),
+                                        *originalRuntimeFloatSetting1307.Setting_Float_2(), (int)apActor->f07d(),
+                                        *originalRuntimeFloatSetting1307.Setting_Float_2(), &TESPackage_EvaluateEscortReference, &ctx3);
+            secondary7 = pTempTarget;
+            pTempTarget = 0;
             break;
         }
         }
     }
-    if (secondary7 && secondary7->f040() && !FUN_00674d40())
+    if (secondary7 && secondary7->f040() && !TESPackage_GetIsCreated())
     {
         V* saved3 = secondary7;
         if (GetPackType() == (PTYPE)1 || GetPackType() == (PTYPE)7)
@@ -11648,10 +11666,10 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
             if (secondary7 == _g_thePlayer &&
                 reinterpret_cast<V*>(((BSShaderNoLightingProperty*)apActor)->GetBaseTexture())->f14b() != (unsigned int)_g_thePlayer &&
                 !_g_thePlayer->PlayerCharacter_IsPlayerFollower(apActor) &&
-                _g_thePlayer->PlayerCharacter_GetNumberOfFollowers() > *DAT_011cdad0.Setting_Int())
+                _g_thePlayer->PlayerCharacter_GetNumberOfFollowers() > *iNumberActorsAllowedToFollowPlayer.Setting_Int())
             {
                 reinterpret_cast<V*>(((BSShaderNoLightingProperty*)apActor)->GetBaseTexture())->f0a2(apActor, -1);
-                QueueUIMessage(g_011d3d54.FUN_00403df0(), 0, 0, 0, DAT_010162c0, 0);
+                QueueUIMessage(sNoMoreFollowers.Setting_String_2(), 0, 0, 0, DAT_010162c0, 0);
             }
             else
                 saved3->Actor_AddFollower(apActor);
@@ -11667,7 +11685,7 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
 }  // namespace fnv_006780e0
 
 namespace fnv_009ecbe0 {
-void Warning_005b5e40(const char* fmt, ...);
+void crt_Warning(const char* fmt, ...);
 struct FormX
 {
     virtual void v0();
@@ -11696,14 +11714,14 @@ struct ListX
 {
     int ProcessLists_GetCrimeByIndex(int iType, unsigned short usID);
 };
-extern ListX DAT_011e0e80;
+extern ListX ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 struct PackX
 {
     void TESPackage_LoadGame();
     void TESForm_LoadGameDataOLD(void* pvData, unsigned int uiSize);
     void AlarmPackage_LoadGame();
 };
-extern TESSaveLoadGame* DAT_011de45c;
+extern TESSaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 // Reads a save block header, looks up each listed type and ID, and reports whether the consumed size differs from the block size.
 // @fnv 0x009ecbe0
 // src: XBOX_PDB 0x009ecbe0
@@ -11718,56 +11736,56 @@ void PackX::AlarmPackage_LoadGame()
     TESPackage_LoadGame();
     usBlockSize_yfuyr = 0;
     uiBlockStart_u = 0;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
     {
         int iHeader;
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&iHeader, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&iHeader, 4);
         if (iHeader != 'BLOK')
         {
-            ChangeRecX* pkRec = static_cast<ChangeRecX*>(DAT_011de45c->BGSProjectile_GetExplosion());
+            ChangeRecX* pkRec = static_cast<ChangeRecX*>(pSaveLoadGameOLD->BGSProjectile_GetExplosion());
             if (pkRec)
             {
                 NamedX* pkForm = TESForm_GetFormByNumericID(pkRec->auiFormId);
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Ai\\AlarmPackage.cpp", 0x216, pkRec->auiFormId,
                     pkForm->GetName(), pkRec->ucVersion, *(unsigned int*)&pkRec->c5);
             }
             else
             {
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Current version is %i",
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Ai\\AlarmPackage.cpp", 0x216,
-                    DAT_011de45c->FUN_008df040());
+                    pSaveLoadGameOLD->FUN_008df040());
             }
         }
-        uiBlockStart_u = DAT_011de45c->FUN_00825c00();
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&usBlockSize_yfuyr, 2);
+        uiBlockStart_u = pSaveLoadGameOLD->FUN_00825c00();
+        pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&usBlockSize_yfuyr, 2);
     }
     TESForm_LoadGameDataOLD(&usCount_qu, 2);
     for (i_f = 0; i_f < usCount_qu; i_f++)
     {
         signed char cType;
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&cType, 1);
+        pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&cType, 1);
         unsigned short usID;
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&usID, 2);
-        int iResult = DAT_011e0e80.ProcessLists_GetCrimeByIndex(cType, usID);
+        pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&usID, 2);
+        int iResult = ReferenceProcessLists.ProcessLists_GetCrimeByIndex(cType, usID);
     }
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int uiBlockEnd_etwkfv = DAT_011de45c->FUN_00825c00();
-        ChangeRecX* pkRec_z = static_cast<ChangeRecX*>(DAT_011de45c->BGSProjectile_GetExplosion());
+        unsigned int uiBlockEnd_etwkfv = pSaveLoadGameOLD->FUN_00825c00();
+        ChangeRecX* pkRec_z = static_cast<ChangeRecX*>(pSaveLoadGameOLD->BGSProjectile_GetExplosion());
         if (pkRec_z)
         {
             NamedX* pkForm2 = TESForm_GetFormByNumericID(pkRec_z->auiFormId);
             if (uiBlockEnd_etwkfv > usBlockSize_yfuyr + uiBlockStart_u)
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                     uiBlockEnd_etwkfv - (usBlockSize_yfuyr + uiBlockStart_u),
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Ai\\AlarmPackage.cpp", 0x22a, pkRec_z->auiFormId,
                     pkForm2->GetName(), pkRec_z->ucVersion, *(unsigned int*)&pkRec_z->c5);
             else if (uiBlockEnd_etwkfv < usBlockSize_yfuyr + uiBlockStart_u)
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                     (usBlockSize_yfuyr + uiBlockStart_u) - uiBlockEnd_etwkfv,
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Ai\\AlarmPackage.cpp", 0x22a, pkRec_z->auiFormId,
@@ -11776,17 +11794,17 @@ void PackX::AlarmPackage_LoadGame()
         else
         {
             if (uiBlockEnd_etwkfv > usBlockSize_yfuyr + uiBlockStart_u)
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Current version is %i",
                     uiBlockEnd_etwkfv - (usBlockSize_yfuyr + uiBlockStart_u),
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Ai\\AlarmPackage.cpp", 0x22a,
-                    DAT_011de45c->FUN_008df040());
+                    pSaveLoadGameOLD->FUN_008df040());
             else if (uiBlockEnd_etwkfv < usBlockSize_yfuyr + uiBlockStart_u)
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Current version is %i",
                     (usBlockSize_yfuyr + uiBlockStart_u) - uiBlockEnd_etwkfv,
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Ai\\AlarmPackage.cpp", 0x22a,
-                    DAT_011de45c->FUN_008df040());
+                    pSaveLoadGameOLD->FUN_008df040());
         }
     }
 }
@@ -11966,10 +11984,10 @@ struct Ref
     virtual void v165();
     virtual Cell* ParentCell();
     Ref* GetLinkedRef();
-    Proc* FUN_008d8520();
+    Proc* BSShaderNoLightingProperty_GetBaseTexture();
     Cell* FUN_008d6f30();
     Cell* TESObjectREFR_GetPackageStartLocationInteriorCell();
-    void FUN_009316c0();
+    void MobileObject_SetPackageStartLocationFromCurrentLocation();
 };
 struct Proc
 {
@@ -12304,14 +12322,14 @@ struct Cell
 {
     Ref* TESObjectCELL_GetFirstRefr();
     bool IsInterior();
-    int FUN_00544c30();
-    int FUN_00544c60();
+    int TESObjectCELL_GetDataX();
+    int TESObjectCELL_GetDataY();
 };
 struct Loc
 {
     unsigned int PackageLocation_GetLocType();
     Cell* FUN_0067f3e0();
-    Ref* FUN_0067f390();
+    Ref* PackageLocation_GetLocReference();
 };
 struct PHost
 {
@@ -12338,8 +12356,8 @@ Cell* PHost::TESPackage_GetLocationCell(Ref* apActor)
             cell = location->FUN_0067f3e0();
             break;
         case 0:
-            if (location->FUN_0067f390())
-                cell = location->FUN_0067f390()->FUN_008d6f30();
+            if (location->PackageLocation_GetLocReference())
+                cell = location->PackageLocation_GetLocReference()->FUN_008d6f30();
             else if (apActor)
                 cell = apActor->FUN_008d6f30();
             break;
@@ -12355,9 +12373,9 @@ Cell* PHost::TESPackage_GetLocationCell(Ref* apActor)
             break;
         case 4:
         case 5:
-            if (apActor && apActor->FUN_008d8520() && apActor->FUN_008d8520()->Package() == this)
+            if (apActor && apActor->BSShaderNoLightingProperty_GetBaseTexture() && apActor->BSShaderNoLightingProperty_GetBaseTexture()->Package() == this)
             {
-                Ref* target = apActor->FUN_008d8520()->Target();
+                Ref* target = apActor->BSShaderNoLightingProperty_GetBaseTexture()->Target();
                 if (target)
                     cell = target->FUN_008d6f30();
                 else
@@ -12371,7 +12389,7 @@ Cell* PHost::TESPackage_GetLocationCell(Ref* apActor)
         cell = apActor->TESObjectREFR_GetPackageStartLocationInteriorCell();
         if (!cell)
         {
-            apActor->FUN_009316c0();
+            apActor->MobileObject_SetPackageStartLocationFromCurrentLocation();
             cell = apActor->FUN_008d6f30();
         }
     }
@@ -12478,13 +12496,13 @@ Form679* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl FNV_Warning(const char*, ...);
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
-class FUN_0067f030
+class PackageLocation // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_0067f030)
 {
   public:
     unsigned int type;
     unsigned int value;
     float radius;
-    FUN_0067f030();
+    PackageLocation();
     void PackageLocation_LoadGame();
 };
 class FUN_0067ff70
@@ -12495,7 +12513,7 @@ class FUN_0067ff70
     unsigned int count;
     unsigned int unknown;
     FUN_0067ff70();
-    void FUN_00680640();
+    void PackageTarget_LoadGame();
 };
 class Package679
 {
@@ -12508,7 +12526,7 @@ class Package679
     unsigned short behavior;
     unsigned int schedule;
     unsigned int packageData;
-    FUN_0067f030* location;
+    PackageLocation* location;
     FUN_0067ff70* target;
     void TESForm_LoadGameDataOLD(void*, unsigned int);
     void TESPackage_LoadGame();
@@ -12552,13 +12570,13 @@ void Package679::TESPackage_LoadGame()
         TESForm_LoadGameDataOLD(&flags, 1);
         if (flags & 1)
         {
-            location = new FUN_0067f030;
+            location = new PackageLocation;
             location->PackageLocation_LoadGame();
         }
         if (flags & 2)
         {
             target = new FUN_0067ff70;
-            target->FUN_00680640();
+            target->PackageTarget_LoadGame();
         }
         g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&flags18, 4);
         if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
@@ -12651,7 +12669,7 @@ struct FUN_00674e70_Virtuals
     {}
 };
 
-struct FUN_00674e70_Shell : public TESPackage
+struct TESPackage_View43 : public TESPackage // src: XBOX_RETAIL_PDB 0x82474970 (old: FUN_00674e70_Shell)
 {
     void TESPackage_SetNeverRun(TESObjectREFR* pref, bool abVal);
 };
@@ -12661,7 +12679,7 @@ struct FUN_00674e70_Shell : public TESPackage
 // src: XBOX_PDB 0x00674e70
 // pdb: TESPackage::SetNeverRun | Package.obj | retail, upstream name already matches, high
 // pdb params: pref, abVal
-void FUN_00674e70_Shell::TESPackage_SetNeverRun(TESObjectREFR* pref, bool abVal)
+void TESPackage_View43::TESPackage_SetNeverRun(TESObjectREFR* pref, bool abVal)
 {
     if (GetTarget() && GetTarget()->GetReferenceTarget() == pref)
     {
@@ -12698,15 +12716,15 @@ struct LocationDescriptor
 };
 struct PackageTargetComparison
 {
-    bool FUN_00680220(PackageTargetComparison*);
+    bool PackageTarget_Compare(PackageTargetComparison*);
 };
 struct PackageListComparison
 {
-    bool EvaluateValue_0067fe10(PackageListComparison*);
+    bool PackageSchedule_Compare(PackageListComparison*);
 };
 struct PackageSpellComparison
 {
-    bool FUN_00680b70(PackageSpellComparison*);
+    bool TESCondition_Compare(PackageSpellComparison*);
 };
 struct PackageQuestComparison
 {
@@ -12800,8 +12818,8 @@ struct PackageComparison : TESPackage
     unsigned int FUN_00441110();
     PackageComparisonNode* FUN_005f36f0();
     LocationDescriptor* FUN_0055b980();
-    LocationDescriptor* FUN_00672dd0();
-    PackageTargetComparison* FUN_00671d10();
+    LocationDescriptor* TESPackage_GetPackageSecondLocation();
+    PackageTargetComparison* TESPackage_GetPackageTarget();
     PackageListComparison* TESPackage_GetPackageSchedule();
     PackageSpellComparison* FUN_0087eaa0();
     PackageQuestComparison* FUN_006733e0();
@@ -12846,27 +12864,27 @@ bool PackageComparison::TESPackage_Compare(TESForm* apCompare)
     {
         return true;
     }
-    if (FUN_00672dd0())
+    if (TESPackage_GetPackageSecondLocation())
     {
-        if (FUN_00672dd0()->PackageLocation_Compare(other->FUN_00672dd0()))
+        if (TESPackage_GetPackageSecondLocation()->PackageLocation_Compare(other->TESPackage_GetPackageSecondLocation()))
             return true;
     }
-    else if (other->FUN_00672dd0())
+    else if (other->TESPackage_GetPackageSecondLocation())
     {
         return true;
     }
-    if (FUN_00671d10())
+    if (TESPackage_GetPackageTarget())
     {
-        if (FUN_00671d10()->FUN_00680220(other->FUN_00671d10()))
+        if (TESPackage_GetPackageTarget()->PackageTarget_Compare(other->TESPackage_GetPackageTarget()))
             return true;
     }
-    else if (other->FUN_00671d10())
+    else if (other->TESPackage_GetPackageTarget())
     {
         return true;
     }
     if (TESPackage_GetPackageSchedule())
     {
-        if (TESPackage_GetPackageSchedule()->EvaluateValue_0067fe10(other->TESPackage_GetPackageSchedule()))
+        if (TESPackage_GetPackageSchedule()->PackageSchedule_Compare(other->TESPackage_GetPackageSchedule()))
             return true;
     }
     else if (other->TESPackage_GetPackageSchedule())
@@ -12875,7 +12893,7 @@ bool PackageComparison::TESPackage_Compare(TESForm* apCompare)
     }
     if (FUN_0087eaa0())
     {
-        if (FUN_0087eaa0()->FUN_00680b70(other->FUN_0087eaa0()))
+        if (FUN_0087eaa0()->TESCondition_Compare(other->FUN_0087eaa0()))
             return true;
     }
     else if (other->FUN_0087eaa0())

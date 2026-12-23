@@ -63,9 +63,9 @@ public:
     virtual ~hkpMidphaseViewer() throw();
     virtual void postSimulationCallback(hkpWorld* world);
 
-    void FUN_00d6a8a0();
+    void hkpMidphaseViewer_ScalarDeletingDestructor();
     void FUN_00d6a750();
-    void* FUN_00d6a8b0(int flags);
+    void* ScalarDeletingDestructor(int flags);
 
     ElementArray m_broadPhaseDisplayGeometries; // src: XBOX_RETAIL_PDB +0x2c (old: m_elements)
 };

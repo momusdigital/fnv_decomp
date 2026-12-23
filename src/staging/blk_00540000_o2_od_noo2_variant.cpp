@@ -8,24 +8,24 @@
 
 #include "../../include/hkVector4.h"
 typedef unsigned int U32;
-struct FUN_006815c0
+struct NiPoint3_View // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_006815c0)
 {
     float x, y, z;
-    FUN_006815c0();
+    NiPoint3_View();
 
     float* FUN_00560d30(int);
 };
-struct FUN_00404eb0
+struct AutoMemContext_View3 // src: XBOX_DEBUG_PDB 0x824a7ff8 (old: FUN_00404eb0)
 {
     U32 flags;
-    FUN_00404eb0(int memContext, int overridable, const char* filename, int aiLine);
-    ~FUN_00404eb0()
+    AutoMemContext_View3(int memContext, int overridable, const char* filename, int aiLine);
+    ~AutoMemContext_View3()
     {
-        FUN_00404ee0();
+        AutoMemContext_Destructor();
     }
-    void FUN_00404ee0();
+    void AutoMemContext_Destructor();
 };
-struct __declspec(align(16)) FUN_00c681c0
+struct __declspec(align(16)) bhkWorldCinfo // src: XBOX_DEBUG_PDB 0x826d44c0 (old: FUN_00c681c0)
 {
     U32 header0, header1, header2, header3;
     hkVector4 orientation;
@@ -81,8 +81,8 @@ struct __declspec(align(16)) FUN_00c681c0
     U32 unke4;
     U32 unke8;
     U32 unkec;
-    FUN_00c681c0();
-    ~FUN_00c681c0()
+    bhkWorldCinfo();
+    ~bhkWorldCinfo()
     {
         Object_ForwardCall_00553520();
     }
@@ -209,35 +209,35 @@ struct ParticleSystem
     {
         return Object_OurMemalign_Thunk(n);
     }
-    Component* FUN_00541c80();
+    Component* bhkWorld_OperatorMultiply();
     void bhkWorld_AddEntityListener(void*);
     void bhkWorld_AddTrapListener(CurveBase*);
     void SetField(void*);
     void bhkWorld_AddAcousticSpaceListener(void*);
     void bhkWorld_AddContactListener(void*);
-    void bhkWorld_SetOrigin(FUN_006815c0*);
+    void bhkWorld_SetOrigin(NiPoint3_View*);
     void bhkWorld_SetEnabled(bool);
     void SetProcessEnabled(int);
 };
-struct FUN_00c99ff0 : ParticleSystem
+struct bhkWorldM_View3 : ParticleSystem // src: XBOX_RETAIL_PDB 0x82968e88 (confidence: medium) (old: FUN_00c99ff0)
 {
     static void operator delete(void*);
-    FUN_00c99ff0(FUN_00c681c0*, FUN_006815c0*, FUN_006815c0*);
+    bhkWorldM_View3(bhkWorldCinfo*, NiPoint3_View*, NiPoint3_View*);
 };
-struct FUN_00554590
+struct TESWindListener_View // src: XBOX_DEBUG_PDB 0x826d57f8 (old: FUN_00554590)
 {
     unsigned int field00;
     unsigned int field04;
     unsigned int field08;
     unsigned int field0c;
     unsigned int field10;
-    FUN_00554590();
+    TESWindListener_View();
 };
-struct FUN_0062d5c0 : CurveOwner, CurveBase
+struct TESTrapListener_View3 : CurveOwner, CurveBase // src: XBOX_DEBUG_PDB 0x8281eda8 (old: FUN_0062d5c0)
 {
-    FUN_0062d5c0();
+    TESTrapListener_View3();
 };
-struct FUN_0061f460
+struct BGSAcousticSpaceListener_View // src: EXE 0x0104d8e8 (old: FUN_0061f460)
 {
     unsigned int field00;
     unsigned int field04;
@@ -249,28 +249,28 @@ struct FUN_0061f460
     unsigned int field1c;
     unsigned int field20;
     unsigned int field24;
-    FUN_0061f460();
+    BGSAcousticSpaceListener_View();
 };
-struct FUN_0062a460
+struct TESArrowTargetListener // src: XBOX_DEBUG_PDB 0x82819f48 (old: FUN_0062a460)
 {
     unsigned int field00;
     unsigned int field04;
     unsigned int field08;
     unsigned int field0c;
     unsigned int field10;
-    FUN_0062a460();
+    TESArrowTargetListener();
 };
-struct FUN_00624150
+struct FOIslandActivationListener // src: XBOX_DEBUG_PDB 0x8280f310 (old: FUN_00624150)
 {
     U32 header, body;
-    FUN_00624150();
-    void NotifyActivation(Component*);
+    FOIslandActivationListener();
+    void FOIslandActivationListener_AddToWorld(Component*);
 };
 extern "C"
 {
-    extern float DAT_011ca158, DAT_0102f104, DAT_0102f100, DAT_0102f0fc;
+    extern float fGravitySC, DAT_0102f104, DAT_0102f100, DAT_0102f0fc; // src: XBOX_RETAIL_PDB 0x8302eb7c (confidence: medium) (old: DAT_011ca158)
     extern const char str_0102ed68[];
-    extern FUN_00624150* DAT_011ca088;
+    extern FOIslandActivationListener* TESObjectCELL_pIslandListener; // src: XBOX_RETAIL_PDB 0x8306a214 (old: DAT_011ca088)
 }
 extern float __cdecl NI2HK_004a3e90(float);
 extern void* __cdecl TESWaterListener_GetExteriorListener();
@@ -281,38 +281,38 @@ extern bool __cdecl TES_QCollisionDisableFlag();
 // pdb: TESObjectCELL::CreateWorld | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb params: arCenter
 // pdb locals: worldSize, hkwInfo, tempMemContext, org, pworld, borderSize
-ParticleSystem* __cdecl TESObjectCELL_CreateWorld(const FUN_006815c0* arCenter)
+ParticleSystem* __cdecl TESObjectCELL_CreateWorld(const NiPoint3_View* arCenter)
 {
-    FUN_00404eb0 context(16, 1, str_0102ed68, 0x3c1b);
-    FUN_00c681c0 source;
+    AutoMemContext_View3 context(16, 1, str_0102ed68, 0x3c1b);
+    bhkWorldCinfo source;
     __declspec(align(16)) unsigned char rotation[sizeof(hkVector4)];
-    source.orientation.SetValue(reinterpret_cast<hkVector4*>(rotation)->hkVector4_hkVector4(0.0f, 0.0f, DAT_011ca158, 0.0f));
+    source.orientation.SetValue(reinterpret_cast<hkVector4*>(rotation)->hkVector4_hkVector4(0.0f, 0.0f, fGravitySC, 0.0f));
     source.hkpWorldCinfo_setBroadPhaseWorldSize(NI2HK_004a3e90(DAT_0102f104));
-    FUN_006815c0 direction;
+    NiPoint3_View direction;
     direction = *arCenter;
     direction.z = 0.0f;
     source.alpha = 1.0f;
-    __declspec(align(16)) FUN_006815c0 velocity;
+    __declspec(align(16)) NiPoint3_View velocity;
     *velocity.FUN_00560d30(0) = NI2HK_004a3e90(DAT_0102f100);
     *velocity.FUN_00560d30(1) = NI2HK_004a3e90(DAT_0102f100);
     *velocity.FUN_00560d30(2) = NI2HK_004a3e90(DAT_0102f100);
-    __declspec(align(16)) FUN_006815c0 acceleration;
+    __declspec(align(16)) NiPoint3_View acceleration;
     *acceleration.FUN_00560d30(0) = NI2HK_004a3e90(DAT_0102f0fc);
     *acceleration.FUN_00560d30(1) = NI2HK_004a3e90(DAT_0102f0fc);
     *acceleration.FUN_00560d30(2) = NI2HK_004a3e90(DAT_0102f0fc);
-    ParticleSystem* system = new FUN_00c99ff0(&source, &velocity, &acceleration);
-    system->FUN_00541c80()->FUN_00483710();
-    system->bhkWorld_AddEntityListener(new FUN_00554590());
-    system->bhkWorld_AddTrapListener(new FUN_0062d5c0());
+    ParticleSystem* system = new bhkWorldM_View3(&source, &velocity, &acceleration);
+    system->bhkWorld_OperatorMultiply()->FUN_00483710();
+    system->bhkWorld_AddEntityListener(new TESWindListener_View());
+    system->bhkWorld_AddTrapListener(new TESTrapListener_View3());
     system->SetField(TESWaterListener_GetExteriorListener());
-    system->bhkWorld_AddAcousticSpaceListener(new FUN_0061f460());
+    system->bhkWorld_AddAcousticSpaceListener(new BGSAcousticSpaceListener_View());
     system->bhkWorld_AddContactListener(FOCollisionListener_GetSingleton());
-    system->bhkWorld_AddEntityListener(new FUN_0062a460());
-    if (!DAT_011ca088)
-        DAT_011ca088 = new FUN_00624150();
-    DAT_011ca088->NotifyActivation(system->FUN_00541c80());
+    system->bhkWorld_AddEntityListener(new TESArrowTargetListener());
+    if (!TESObjectCELL_pIslandListener)
+        TESObjectCELL_pIslandListener = new FOIslandActivationListener();
+    TESObjectCELL_pIslandListener->FOIslandActivationListener_AddToWorld(system->bhkWorld_OperatorMultiply());
     system->bhkWorld_SetOrigin(&direction);
-    system->FUN_00541c80()->FUN_00483710();
+    system->bhkWorld_OperatorMultiply()->FUN_00483710();
     system->Update();
     system->bhkWorld_SetEnabled(!TES_QCollisionDisableFlag());
     system->SetProcessEnabled(0);

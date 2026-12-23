@@ -24,8 +24,9 @@ struct P03MM
 extern P03MM g_memoryManager;
 // Calls FUN_00aa4c80, then if bit 0 of flags is set deallocates this via g_memoryManager, and returns this.
 // @fnv 0x00aa4d00
+// src: XBOX_DEBUG_PDB 0x830ef968
 // pdb: BSCoreMessage::`scalar deleting destructor' | BSCoreMessage.obj | debug, object-file run extension, low
-void* BSCoreMessage::FUN_00aa4d00(unsigned int flags)
+void* BSCoreMessage::BSCoreMessage_ScalarDeletingDestructor(unsigned int flags)
 {
     UpdateFields_00aa4c80();
     if (flags & 1)

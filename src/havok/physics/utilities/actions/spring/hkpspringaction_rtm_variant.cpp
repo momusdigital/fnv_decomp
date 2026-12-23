@@ -85,7 +85,7 @@ struct hkShape120D4F0
         m_type = 12;
     }
 };
-class FUN_00d4f000
+class hkpWheelConstraintData_Atoms // src: XBOX_DEBUG_PDB 0x837129e8 (old: FUN_00d4f000)
 {
   public:
     hkShape00D4F0 m_s00;
@@ -96,9 +96,9 @@ class FUN_00d4f000
     hkShapeB0D4F0 m_sB0;
     hkShape120D4F0 m_s120;
 
-    FUN_00d4f000() throw();
+    hkpWheelConstraintData_Atoms() throw();
 };
-struct FUN_00cf4d80
+struct hkpBinaryAction_View // src: EXE 0x010cc320 (old: FUN_00cf4d80)
 {
     int unk00;
     int unk04;
@@ -125,14 +125,14 @@ struct FUN_00cf4d80
     float m_fDamping;
     bool m_bModifierActive;
     bool m_bEnableState;
-    FUN_00cf4d80(void* entityA, void* entityB, unsigned long userData);
+    hkpBinaryAction_View(void* entityA, void* entityB, unsigned long userData);
 };
-extern int DAT_010d08f4;
+extern int hkpSpringAction_vftable; // src: EXE 0x010d08f4 (old: DAT_010d08f4)
 extern float DAT_01013974;
 extern float DAT_0101e2bc;
-struct FUN_00d4d340 : FUN_00cf4d80
+struct hkpSpringAction_View3 : hkpBinaryAction_View // src: XBOX_RETAIL_PDB 0x82a38f58 (old: FUN_00d4d340)
 {
-    FUN_00d4d340(void* entityA, void* entityB, unsigned long userData);
+    hkpSpringAction_View3(void* entityA, void* entityB, unsigned long userData);
 };
 extern "C" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
@@ -168,7 +168,7 @@ struct __declspec(align(16)) SpringVector
     {
         q = v;
     }
-    void __thiscall setTransformedPos_00c7f640(const void* transform, const hkVector4* local);
+    void __thiscall hkVector4_setTransformedPos(const void* transform, const hkVector4* local);
 };
 struct SpringMotion
 {
@@ -198,7 +198,7 @@ struct SpringMotion
 };
 inline void hkpEntity::ApplyForceAtPoint(float dt, const hkVector4& force, const SpringVector& point)
 {
-    activate_00c9c1d0();
+    hkpEntity_activate();
     reinterpret_cast<SpringMotion*>(&m_motion)->apply(dt, &force, &point);
 }
 struct SpringStep
@@ -262,8 +262,8 @@ void SpringAction::hkpSpringAction_applyAction(const SpringStep& stepInfo)
     hkpEntity* a = m_entityA;
     hkpEntity* b = m_entityB;
     SpringVector pointA, pointB, direction, velocityA, velocityB;
-    pointA.setTransformedPos_00c7f640(&a->m_motion.m_kMotionState.m_transform, &m_positionAinA);
-    pointB.setTransformedPos_00c7f640(&b->m_motion.m_kMotionState.m_transform, &m_positionBinB);
+    pointA.hkVector4_setTransformedPos(&a->m_motion.m_kMotionState.m_transform, &m_positionAinA);
+    pointB.hkVector4_setTransformedPos(&b->m_motion.m_kMotionState.m_transform, &m_positionBinB);
     float tolerance = DAT_01017d00;
     LocalM128 displacement = _mm_sub_ps(pointB.get(), pointA.get());
     float length = SpringLength3(displacement);

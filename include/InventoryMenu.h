@@ -103,7 +103,7 @@ public:
     void UpdateItemInList(MenuForm*, void*, MenuList*);
     void ContainerMenu_UpdateLists(MenuForm*);
     bool DoGamepad(int aiButton, int afValue);
-    bool IsWellFormedMenu_0077ff90();
+    bool InventoryMenu_IsWellFormedMenu();
     void Menu_SetRenderedMenu();
 
     static Tile* Create();

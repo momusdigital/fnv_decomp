@@ -78,9 +78,9 @@ struct ReflectReference554
     TESObjectREFR* m_pWorldReferenceInfo;
     unsigned int flags;
 };
-void ResolveFormID(unsigned int*, TESFile*);
+void TESForm_AddCompileIndex(unsigned int*, TESFile*);
 TESForm* TESForm_GetFormByNumericID(unsigned int);
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 void __cdecl operator delete(void*);
 struct ReflectReferences554 : BSExtraData
 {
@@ -101,14 +101,14 @@ void ReflectReferences554::ExtraReflectorRefs_InitItem(TESForm* apOwner)
         bool removed = false;
         ReflectReference554* item3 = position->GetItem();
         unsigned int formID5 = reinterpret_cast<unsigned int>(item3->m_pWorldReferenceInfo);
-        ResolveFormID(&formID5, apOwner->FUN_00484e60(-1));
+        TESForm_AddCompileIndex(&formID5, apOwner->TESForm_GetFile(-1));
         TESObjectREFR* reference_2 = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID5));
-        if (!reference_2 || !reference_2->TESObjectREFR_GetRefPersists_005653d0())
+        if (!reference_2 || !reference_2->TESObjectREFR_GetRefPersists_2())
         {
             if (!reference_2)
-                Warning_005b5e40("MASTERFILE: Unable to find water reflector reference %08X.", formID5);
+                crt_Warning("MASTERFILE: Unable to find water reflector reference %08X.", formID5);
             else
-                Warning_005b5e40(
+                crt_Warning(
                     "MASTERFILE: Reference %08X is not persistent so cannot reflect or refract other references.",
                     formID5);
             if (previous)

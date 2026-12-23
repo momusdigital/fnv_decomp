@@ -3,8 +3,8 @@
 
 #include "havok/hkpRejectChassisListener.h"
 
-extern "C" void* DAT_010c925c;
-extern "C" void* DAT_0102e388;
+extern "C" void* hkpPhantomOverlapListener_vftable; // src: EXE 0x010c925c (old: DAT_010c925c)
+extern "C" void* hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 struct FUN_00e360f0
 {
     void* m_pVTable;
@@ -15,8 +15,8 @@ struct FUN_00e360f0
 // @fnv 0x00e360f0
 FUN_00e360f0::~FUN_00e360f0()
 {
-    m_pListener = &DAT_010c925c;
-    m_pVTable = &DAT_0102e388;
+    m_pListener = &hkpPhantomOverlapListener_vftable;
+    m_pVTable = &hkBaseObject_vftable;
 }
 
 struct FUN_00e36100_StandIn
@@ -94,14 +94,14 @@ struct hkMemoryRouterXdfbd40
 
 extern "C" hkMemoryRouterXdfbd40& __cdecl hkMemoryRouter_getInstance() throw();
 
-class hkObjdfbd40 : public hkpRejectChassisListener
+class hkpRejectChassisListener_View : public hkpRejectChassisListener // src: XBOX_RETAIL_PDB 0x82b01268 (old: hkObjdfbd40)
 {
   public:
-    hkObjdfbd40* FUN_00dfbd40(unsigned int uiFlags) throw();
+    hkpRejectChassisListener_View* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
     {
-        hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkObjdfbd40*>(p)->GetAllocationSize());
+        hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkpRejectChassisListener_View*>(p)->GetAllocationSize());
     }
     int GetAllocationSize() const
     {
@@ -112,11 +112,12 @@ class hkObjdfbd40 : public hkpRejectChassisListener
 
 // Calls FUN_00e360f0, then calls operator delete on this if bit 0 of uiFlags is set, and returns this.
 // @fnv 0x00dfbd40
+// src: XBOX_RETAIL_PDB 0x82b01268
 // pdb: hkpRejectChassisListener::`scalar deleting destructor' | hkpVehicleLinearCastWheelCollideClass.obj | retail, vtable slot, high
-hkObjdfbd40* hkObjdfbd40::FUN_00dfbd40(unsigned int uiFlags) throw()
+hkpRejectChassisListener_View* hkpRejectChassisListener_View::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     this->FUN_00e360f0();
     if (uiFlags & 1)
-        hkObjdfbd40::operator delete(this);
+        hkpRejectChassisListener_View::operator delete(this);
     return this;
 }

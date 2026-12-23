@@ -258,16 +258,16 @@ void DemoralizeEffect::Finish()
 {
     if (!bTurned)
         return;
-    Actor* target = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
+    Actor* target = FUN_0059bb30() ? FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
     Actor* caster = FUN_0045cd60() ? FUN_0045cd60()->GetCasterActor() : 0;
     if (target)
     {
         if (target->Actor_IsInCombat())
         {
             target->Unk_10D(caster);
-            if (caster && target->FUN_008d8520())
+            if (caster && target->BSShaderNoLightingProperty_GetBaseTexture())
             {
-                reinterpret_cast<PackageNodeHandler*>(target->FUN_008d8520())->Restore(target, caster, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+                reinterpret_cast<PackageNodeHandler*>(target->BSShaderNoLightingProperty_GetBaseTexture())->Restore(target, caster, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
             }
         }
         else if (target->Actor_IsFleeing(0))
@@ -276,9 +276,10 @@ void DemoralizeEffect::Finish()
 }
 
 // @fnv 0x0080cc70
+// src: XBOX_DEBUG_PDB 0x82b255b8
 // pdb: DemoralizeEffect::Instantiate | DemoralizeEffect.obj | retail, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-ActiveEffect* __cdecl CreateDemoralizeEffect(MagicCaster* caster, MagicItem* item, EffectItem* effect)
+ActiveEffect* __cdecl DemoralizeEffect_Instantiate(MagicCaster* caster, MagicItem* item, EffectItem* effect)
 {
     return new DemoralizeEffect(caster, item, effect);
 }
@@ -301,7 +302,7 @@ extern float DAT_01012054;
 // pdb locals: ptargetActor, pcasterActor
 void DemoralizeEffect::Start()
 {
-    Actor* caster = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
+    Actor* caster = FUN_0059bb30() ? FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
     Actor* target2 = FUN_0045cd60() ? FUN_0045cd60()->GetCasterActor() : 0;
     if (caster && target2)
     {
@@ -336,9 +337,9 @@ int FUN_00ec43fb(MagicTarget*, int, int*, int*, int);
 // pdb locals: pactor, pcreature
 bool DemoralizeEffect::IsEffectValid(MagicTarget* apTarget)
 {
-    Actor* actor = apTarget ? apTarget->FUN_00822b40() : 0;
+    Actor* actor = apTarget ? apTarget->MagicTarget_GetTargetAsActor() : 0;
     if (actor != 0 && !actor->HasHealth(false) && !actor->GetIsDying() &&
-        MagicFormulas_CheckTargetLevelMagnitude(actor->GetLevel_0087f9f0(), this->GetFloatAtOffset1C()))
+        MagicFormulas_CheckTargetLevelMagnitude(actor->Actor_GetLevel(), this->GetFloatAtOffset1C()))
     {
         int result = FUN_00ec43fb(apTarget, 0, &DAT_011a0ef8, &DAT_011a106c, 0);
         if (result != 0)

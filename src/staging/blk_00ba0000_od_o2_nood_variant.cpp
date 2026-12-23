@@ -131,8 +131,8 @@ struct Scene
     unsigned int unk008;
     Geometry** geometries;
 };
-extern Scene* DAT_011f91e0;
-extern NiPoint3 DAT_011f474c;
+extern Scene* BSShaderManager_pCurrentRenderPass; // src: XBOX_RETAIL_PDB 0x83091fa0 (old: DAT_011f91e0)
+extern NiPoint3 NiRenderer_PosAdjust; // src: XBOX_RETAIL_PDB 0x83105cdc (old: DAT_011f474c)
 extern hkVector4 DAT_01200510, DAT_01200520, DAT_01200540, DAT_01200570;
 void __cdecl FUN_00b71a40(AlignedMatrix*, const Transform*, const NiPoint3*, float);
 Matrix* __stdcall D3DXMatrixMultiply(Matrix*, const Matrix*, const Matrix*);
@@ -269,10 +269,10 @@ void Shader::TallGrassShader_UpdateShadowLights(int apSkin, const Transform* aWo
 
     if (!apSkin)
         FUN_00b71a40(&world, aWorld, reinterpret_cast<const NiPoint3*>(&aWorld->position), aWorld->scale);
-    world.m41 += DAT_011f474c.x;
-    world.m42 += DAT_011f474c.y;
-    world.m43 += DAT_011f474c.z;
-    AlignedMatrix view = *static_cast<AlignedMatrix*>(&DAT_011f91e0->geometries[0]->view);
+    world.m41 += NiRenderer_PosAdjust.x;
+    world.m42 += NiRenderer_PosAdjust.y;
+    world.m43 += NiRenderer_PosAdjust.z;
+    AlignedMatrix view = *static_cast<AlignedMatrix*>(&BSShaderManager_pCurrentRenderPass->geometries[0]->view);
     AlignedMatrix product;
     D3DXMatrixMultiply(&product, &world, &view);
     result = product;
@@ -293,7 +293,7 @@ void Shader::TallGrassShader_UpdateShadowLights(int apSkin, const Transform* aWo
         float value[4] = {result.m41, result.m42, result.m43, result.m44};
         memcpy(&DAT_01200570, value, sizeof(value));
     }
-    Camera* camera = DAT_011f91e0->geometries[0]->camera;
+    Camera* camera = BSShaderManager_pCurrentRenderPass->geometries[0]->camera;
     NiPoint3 eye = camera->position;
     NiPoint3 forward = camera->direction;
     NiPoint3 up = camera->up;

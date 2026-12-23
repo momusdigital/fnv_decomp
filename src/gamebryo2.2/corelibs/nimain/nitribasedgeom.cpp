@@ -47,16 +47,17 @@ void __fastcall NiBillboardNode_SetUpdateControllers(DummyClass* _this, StackByt
 
 #include "../../../../include/NiMemObject.h"
 
-void __fastcall FUN_0051d1c0(void* pThis);
+void __fastcall BSShaderTextureSet_Destructor(void* pThis);
 
-struct Dummy_0051d160
+struct BSShaderTextureSet_View // src: XBOX_RETAIL_PDB 0x82342ec0 (old: Dummy_0051d160)
 {
-    // Calls FUN_0051d1c0 on this, then frees this (0x38 bytes) via NiMemObject::operator delete when bit 0 of flags is set, returning this.
+    // Calls BSShaderTextureSet_Destructor on this, then frees this (0x38 bytes) via NiMemObject::operator delete when bit 0 of flags is set, returning this.
 // @fnv 0x0051d160
+// src: XBOX_RETAIL_PDB 0x82342ec0
 // pdb: BSShaderTextureSet::`scalar deleting destructor' | TESObjectTREE.obj | retail, vtable slot, high
-    void* __thiscall FUN_0051d160(unsigned int flags)
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags)
     {
-        FUN_0051d1c0(this);
+        BSShaderTextureSet_Destructor(this);
         if ((flags & 1) != 0)
         {
             NiMemObject::operator delete(this, 0x38);
@@ -65,4 +66,4 @@ struct Dummy_0051d160
     }
 };
 
-static void* (__thiscall Dummy_0051d160::*p_0051d160)(unsigned int) = &Dummy_0051d160::FUN_0051d160;
+static void* (__thiscall BSShaderTextureSet_View::*p_0051d160)(unsigned int) = &BSShaderTextureSet_View::ScalarDeletingDestructor;

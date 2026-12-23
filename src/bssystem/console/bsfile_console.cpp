@@ -47,7 +47,7 @@ void BSFile::Seek(int aiOffset, int aiWhence)
 }
 
 // Retained until NiFile declares the write helper at 0x00aa1810.
-struct FUN_00aff950_shell
+struct BSFile_View2 // src: XBOX_RETAIL_PDB 0x82814f48 (old: FUN_00aff950_shell)
 {
     unsigned int FUN_00aa1810(void*, unsigned int);
     unsigned int BSFile_WriteF(void*, unsigned int);
@@ -57,7 +57,7 @@ struct FUN_00aff950_shell
 // pdb: BSFile::WriteF | BSFile.obj | retail, upstream name already matches, high
 // pdb params: apBuffer, aiBytes
 // pdb locals: ibytesWritten
-unsigned int FUN_00aff950_shell::BSFile_WriteF(void* apBuffer, unsigned int aiBytes)
+unsigned int BSFile_View2::BSFile_WriteF(void* apBuffer, unsigned int aiBytes)
 {
     unsigned int term = this->FUN_00aa1810(apBuffer, aiBytes);
     *(unsigned int*)((char*)this + 0x150) += term;
@@ -182,7 +182,7 @@ BSFile::BSFile(const char* pPath, int mode, unsigned int bufferSize, bool abFlag
 void* fnv_zlib_memset(void* dst, int c, int n);
 
 // Retained until BSFile declares SYSTEMTIME GetLastWriteTime().
-class B003C0File
+class BSFile_View5 // src: XBOX_RETAIL_PDB 0x82815fc0 (old: B003C0File)
 {
   public:
     virtual void vfn_00();
@@ -211,7 +211,7 @@ class B003C0File
 // pdb: BSFile::GetLastSaveTime | BSFile_Xenon.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TESFile::GetLastWriteTime
 // pdb locals: AdjustedFileTime, LocalFileTime, bSuccess, BaseFileTime
-SYSTEMTIME B003C0File::GetLastWriteTime()
+SYSTEMTIME BSFile_View5::GetLastWriteTime()
 {
     SYSTEMTIME localTime2;
     if (!(bool)(int)(m_handle != 0))

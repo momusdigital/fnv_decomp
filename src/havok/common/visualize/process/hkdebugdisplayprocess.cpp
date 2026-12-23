@@ -1,7 +1,7 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/process/hkdebugdisplayprocess.cpp
 
-extern volatile int DAT_01269cdc;
+extern volatile int hkDebugDisplayProcess_m_tag; // src: XBOX_RETAIL_PDB 0x831002bc (old: DAT_01269cdc)
 struct Target
 {
     void* volatile vptr;
@@ -17,7 +17,7 @@ void Thunk::InvokeVirtualSlot15(int a, int b, int c, int d, int e)
     Target* target = *(Target**)((char*)this - 8);
     void* volatile* table = (void* volatile*)target->vptr;
     volatile int& fifth = e;
-    fifth = DAT_01269cdc;
+    fifth = hkDebugDisplayProcess_m_tag;
     VirtualTarget call = (VirtualTarget)table[15];
     call(target, a, b, c, d, e);
 }
@@ -81,18 +81,18 @@ int Adapter::InvokeTarget(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int co
 }
 }  // namespace fnv_00ddca90
 
-extern char DAT_010d7ed0;
-extern char DAT_010d7eb0;
-extern char DAT_010d7e5c;
-extern char DAT_010d7cfc;
-extern char DAT_010d1508;
-extern char DAT_0102e388;
+extern char hkDebugDisplayProcess_vftable; // src: EXE 0x010d7ed0 (old: DAT_010d7ed0)
+extern char hkDebugDisplayProcess_vftable_8; // src: EXE 0x010d7eb0 (old: DAT_010d7eb0)
+extern char hkDebugDisplayProcess_vftable_20; // src: EXE 0x010d7e5c (old: DAT_010d7e5c)
+extern char hkDebugDisplayHandler_vftable; // src: EXE 0x010d7cfc (old: DAT_010d7cfc)
+extern char hkProcess_vftable; // src: EXE 0x010d1508 (old: DAT_010d1508)
+extern char hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 class ProcessManager
 {
   public:
     void hkDebugDisplay_removeDebugDisplayHandler(void* debugDisplay);
 };
-extern ProcessManager* DAT_012681e0;
+extern ProcessManager* g_hkSingleton_s_instance; // src: XBOX_RETAIL_PDB 0x830fe9c8 (old: DAT_012681e0)
 class Process
 {
   public:
@@ -112,13 +112,13 @@ class Process
 // pdb: hkDebugDisplayProcess::~hkDebugDisplayProcess | hkDebugDisplayProcess.obj | retail, object-file gap fill, high
 void Process::hkDebugDisplayProcess_dtor()
 {
-    vftable = &DAT_010d7ed0;
-    baseVftable = &DAT_010d7eb0;
-    listenerVftable = &DAT_010d7e5c;
-    DAT_012681e0->hkDebugDisplay_removeDebugDisplayHandler(&listenerVftable);
-    listenerVftable = &DAT_010d7cfc;
-    baseVftable = &DAT_010d1508;
-    vftable = &DAT_0102e388;
+    vftable = &hkDebugDisplayProcess_vftable;
+    baseVftable = &hkDebugDisplayProcess_vftable_8;
+    listenerVftable = &hkDebugDisplayProcess_vftable_20;
+    g_hkSingleton_s_instance->hkDebugDisplay_removeDebugDisplayHandler(&listenerVftable);
+    listenerVftable = &hkDebugDisplayHandler_vftable;
+    baseVftable = &hkProcess_vftable;
+    vftable = &hkBaseObject_vftable;
 }
 
 struct S_00ddcb90_Allocator
@@ -163,7 +163,7 @@ struct S_00ddcb90_Base2
     virtual void v0();
 };
 
-struct S_00ddcb90_Obj : S_00ddcb90_RefObj, S_00ddcb90_Base2
+struct hkDebugDisplayProcess_View : S_00ddcb90_RefObj, S_00ddcb90_Base2 // src: XBOX_RETAIL_PDB 0x82ae05b0 (old: S_00ddcb90_Obj)
 {
     int unkC;
     int unk10;
@@ -171,26 +171,26 @@ struct S_00ddcb90_Obj : S_00ddcb90_RefObj, S_00ddcb90_Base2
     int unk18;
     int unk1C;
     int unk20;
-    S_00ddcb90_Obj() throw();
+    hkDebugDisplayProcess_View() throw();
 };
 
-// Allocates and constructs a new S_00ddcb90_Obj via its operator new and returns it as S_00ddcb90_Base2.
+// Allocates and constructs a new hkDebugDisplayProcess_View via its operator new and returns it as S_00ddcb90_Base2.
 // @fnv 0x00ddcb90
 // src: HAVOK_LIB 0x00ddcb90
 // pdb: hkDebugDisplayProcess::create | hkDebugDisplayProcess.obj | retail, upstream name already matches, high
 // pdb params: contexts
 S_00ddcb90_Base2* hkDebugDisplayProcess_create()
 {
-    return new S_00ddcb90_Obj();
+    return new hkDebugDisplayProcess_View();
 }
 
 namespace fnv_00ddcbe0 {
-extern int DAT_01269cdc;
+extern int hkDebugDisplayProcess_m_tag; // src: XBOX_RETAIL_PDB 0x831002bc (old: DAT_01269cdc)
 // @fnv 0x00ddcbe0
-// src: GUESS 0x00ddcbe0 (confidence: low)
-int Object_GetDAT_01269cdc_00ddcbe0()
+// src: XBOX_RETAIL_PDB 0x82ae0770
+int hkDebugDisplayProcess_getProcessTag()
 {
-    return DAT_01269cdc;
+    return hkDebugDisplayProcess_m_tag;
 }
 }  // namespace fnv_00ddcbe0
 
@@ -235,7 +235,7 @@ Process* Process::hkDebugDisplayProcess_Destroy(unsigned char flags)
 }
 }  // namespace fnv_00ddcc10
 
-extern unsigned int g_01269cdc;
+extern unsigned int g_hkDebugDisplayProcess_m_tag; // src: XBOX_RETAIL_PDB 0x831002bc (old: g_01269cdc)
 
 struct TargetIface
 {
@@ -263,7 +263,7 @@ class S_00ddc960_cls
 int S_00ddc960_cls::ForwardToTarget(int aiArg1, int aiArg2, unsigned int c)
 {
     OwnerHolder* h = (OwnerHolder*)((char*)this - 8);
-    return h->m_target->vslot3(aiArg1, aiArg2, g_01269cdc);
+    return h->m_target->vslot3(aiArg1, aiArg2, g_hkDebugDisplayProcess_m_tag);
 }
 
 // ForwardToDelegate - a forwarding member of a secondary base.
@@ -313,7 +313,7 @@ struct Sink
 
 // The global the sixth argument is replaced with (uninitialised, so it
 // lives in .bss just like the original one at 0x1269cdc).
-int g_1269cdc;
+int g_hkDebugDisplayProcess_m_tag_View;
 
 // Primary base of the forwarding object: the delegate plus padding, so
 // that the secondary base below starts eight bytes into the object.
@@ -339,7 +339,7 @@ Sink* ForwarderInterface::ForwardToDelegate(int aiArg1, int aiArg2, int aiArg3, 
     // The delegate pointer is stored in the primary base, which ends right
     // where this secondary base sub-object begins.
     Sink* d = *(Sink**)((char*)this - sizeof(ForwarderBase));
-    return d->f10(aiArg1, aiArg2, aiArg3, aiArg4, aiArg5, g_1269cdc);
+    return d->f10(aiArg1, aiArg2, aiArg3, aiArg4, aiArg5, g_hkDebugDisplayProcess_m_tag_View);
 }
 
 // FUN_00ddcad0: thiscall forwarder. The owner pointer lives 8 bytes before this;
@@ -396,7 +396,7 @@ struct S_00ddc8e0_Cls
 int S_00ddc8e0_Cls::ForwardToOwnerVirtual(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
     S_00ddc8e0_Owner* pOwner = *(S_00ddc8e0_Owner**)((char*)this - 8);
-    return pOwner->v1(aiArg1, aiArg2, aiArg3, DAT_01269cdc);
+    return pOwner->v1(aiArg1, aiArg2, aiArg3, hkDebugDisplayProcess_m_tag);
 }
 
 struct SinkDDCA
@@ -435,7 +435,7 @@ SinkDDCA* ForwarderInterfaceDDCA::hkDebugDisplayProcess_displayPoint(int aArg1, 
 {
     SinkDDCA* pkDelegate =
         reinterpret_cast<ForwarderBaseDDCA*>(reinterpret_cast<char*>(this) - sizeof(ForwarderBaseDDCA))->m_delegate;
-    return pkDelegate->f8(aArg1, aArg2, aArg3, DAT_01269cdc);
+    return pkDelegate->f8(aArg1, aArg2, aArg3, hkDebugDisplayProcess_m_tag);
 }
 
 // FUN_00ddcbf0: MSVC adjustor thunk for a secondary base at offset 0x20.
@@ -496,7 +496,7 @@ Derived::Derived()
 }  // namespace fnv_00ddcc00
 
 namespace fnv_00ddc900 {
-extern unsigned int DAT_01269cdc;
+extern unsigned int hkDebugDisplayProcess_m_tag; // src: XBOX_RETAIL_PDB 0x831002bc (old: DAT_01269cdc)
 
 class FNVTarget
 {
@@ -524,7 +524,7 @@ void FUN_00ddc900_cls::hkDebugDisplayProcess_addGeometryInstance(int a, int b, i
     FNVHolder* h = (FNVHolder*)((char*)this - 8);
     FNVTarget* t = h->m_target;
     void* vp = *(void**)t;
-    unsigned int dat = DAT_01269cdc;
+    unsigned int dat = hkDebugDisplayProcess_m_tag;
     *(unsigned int volatile*)&d = dat;
     typedef void(__thiscall * SlotFn)(FNVTarget*, int, int, int, unsigned int);
     SlotFn fn = (SlotFn) * (void* volatile*)((char*)vp + 0x8);
@@ -533,7 +533,7 @@ void FUN_00ddc900_cls::hkDebugDisplayProcess_addGeometryInstance(int a, int b, i
 }  // namespace fnv_00ddc900
 
 namespace fnv_00ddc940 {
-extern unsigned int DAT_01269cdc;
+extern unsigned int hkDebugDisplayProcess_m_tag; // src: XBOX_RETAIL_PDB 0x831002bc (old: DAT_01269cdc)
 
 class FNVTarget
 {
@@ -573,7 +573,7 @@ void FUN_00ddc940_cls::hkDebugDisplayProcess_displayGeometry(int aiArg1, int aiA
     FNVHolder* h = (FNVHolder*)((char*)this - 8);
     FNVTarget* t = h->m_target;
     void* vp = *(void**)t;
-    unsigned int dat = DAT_01269cdc;
+    unsigned int dat = hkDebugDisplayProcess_m_tag;
     *(unsigned int volatile*)&d = dat;
     typedef void(__thiscall * SlotFn)(FNVTarget*, int, int, int, unsigned int);
     SlotFn fn = (SlotFn) * (void* volatile*)((char*)vp + 0x38);
@@ -582,7 +582,7 @@ void FUN_00ddc940_cls::hkDebugDisplayProcess_displayGeometry(int aiArg1, int aiA
 }  // namespace fnv_00ddc940
 
 namespace fnv_00ddc980 {
-extern unsigned int DAT_01269cdc;
+extern unsigned int hkDebugDisplayProcess_m_tag; // src: XBOX_RETAIL_PDB 0x831002bc (old: DAT_01269cdc)
 
 class FNVTarget
 {
@@ -612,7 +612,7 @@ void FUN_00ddc980_cls::hkDebugDisplayProcess_updateGeometry(int aArg1, int aArg2
     FNVHolder* h = (FNVHolder*)((char*)this - 8);
     FNVTarget* t = h->m_target;
     void* vp = *(void**)t;
-    unsigned int dat = DAT_01269cdc;
+    unsigned int dat = hkDebugDisplayProcess_m_tag;
     *(unsigned int volatile*)&aArg3 = dat;
     typedef void(__thiscall * SlotFn)(FNVTarget*, int, int, int);
     SlotFn fn = (SlotFn) * (void* volatile*)((char*)vp + 0x10);
@@ -621,7 +621,7 @@ void FUN_00ddc980_cls::hkDebugDisplayProcess_updateGeometry(int aArg1, int aArg2
 }  // namespace fnv_00ddc980
 
 namespace fnv_00ddc9a0 {
-extern unsigned int DAT_01269cdc;
+extern unsigned int hkDebugDisplayProcess_m_tag; // src: XBOX_RETAIL_PDB 0x831002bc (old: DAT_01269cdc)
 class FNVTarget
 {
   public:
@@ -643,7 +643,7 @@ void FUN_00ddc9a0_cls::hkDebugDisplayProcess_removeGeometry(int aiArg, unsigned 
 {
     FNVTarget* t = *(FNVTarget**)((char*)this - 8);
     void** pVTable = *(void***)t;
-    *(volatile unsigned int*)&auiParam = DAT_01269cdc;
+    *(volatile unsigned int*)&auiParam = hkDebugDisplayProcess_m_tag;
     void* volatile* slot = (void* volatile*)&pVTable[5];
     ((void(__thiscall*)(FNVTarget*, int, unsigned int)) * slot)(t, aiArg, auiParam);
 }
@@ -651,9 +651,9 @@ void FUN_00ddc9a0_cls::hkDebugDisplayProcess_removeGeometry(int aiArg, unsigned 
 
 namespace fnv_00ddca30 {
 // Thiscall container-of forwarder: the holder pointer lives at this-8, the global
-// DAT_01269cdc is written over the 5th stack argument, and the call is tail-jumped
+// hkDebugDisplayProcess_m_tag is written over the 5th stack argument, and the call is tail-jumped
 // through vtable slot +0x24 of the target object.
-extern unsigned int DAT_01269cdc;
+extern unsigned int hkDebugDisplayProcess_m_tag; // src: XBOX_RETAIL_PDB 0x831002bc (old: DAT_01269cdc)
 
 class FNVTarget
 {
@@ -688,7 +688,7 @@ void FUN_00ddca30_cls::hkDebugDisplayProcess_displayLine(int aiArg1, int aiArg2,
     FNVHolder* h = (FNVHolder*)((char*)this - 8);
     FNVTarget* t = h->m_target;
     void* vp = *(void**)t;
-    unsigned int dat = DAT_01269cdc;
+    unsigned int dat = hkDebugDisplayProcess_m_tag;
     *(unsigned int volatile*)&auArg5 = dat;
     typedef void(__thiscall * SlotFn)(FNVTarget*, int, int, int, int, unsigned int);
     SlotFn fn = (SlotFn) * (void* volatile*)((char*)vp + 0x24);
@@ -722,17 +722,17 @@ struct WrapperObject
 int WrapperObject::hkDebugDisplayProcess_displayAnnotation(int first, int second, int third)
 {
     VirtualReceiver* receiver = *(VirtualReceiver**)((char*)this - 8);
-    return receiver->method13(first, second, DAT_01269cdc);
+    return receiver->method13(first, second, hkDebugDisplayProcess_m_tag);
 }
 
 namespace fnv_00ddcaf0 {
-extern char DAT_010d1508[];
-extern char DAT_010d7cfc[];
-extern char DAT_010d7ed0[];
-extern char DAT_010d7eb0[];
-extern char DAT_010d7e5c[];
-extern char DAT_01269cdc[];
-extern char DAT_012681e0[];
+extern char hkProcess_vftable[]; // src: EXE 0x010d1508 (old: DAT_010d1508)
+extern char hkDebugDisplayHandler_vftable[]; // src: EXE 0x010d7cfc (old: DAT_010d7cfc)
+extern char hkDebugDisplayProcess_vftable[]; // src: EXE 0x010d7ed0 (old: DAT_010d7ed0)
+extern char hkDebugDisplayProcess_vftable_8[]; // src: EXE 0x010d7eb0 (old: DAT_010d7eb0)
+extern char hkDebugDisplayProcess_vftable_20[]; // src: EXE 0x010d7e5c (old: DAT_010d7e5c)
+extern char hkDebugDisplayProcess_m_tag[]; // src: XBOX_RETAIL_PDB 0x831002bc (old: DAT_01269cdc)
+extern char g_hkSingleton_s_instance[]; // src: XBOX_RETAIL_PDB 0x830fe9c8 (old: DAT_012681e0)
 
 class GlobalDispatcher
 {
@@ -740,7 +740,7 @@ class GlobalDispatcher
     void Dispatch(void* arg);
 };
 
-class FUN_00ddcaf0_cls
+class hkDebugDisplayProcess // src: XBOX_RETAIL_PDB 0x82ae05b0 (old: FUN_00ddcaf0_cls)
 {
   public:
     void* m_vtbl;
@@ -752,29 +752,29 @@ class FUN_00ddcaf0_cls
     void* m_20;
 
     void Helper();
-    FUN_00ddcaf0_cls* hkDebugDisplayProcess_hkDebugDisplayProcess();
+    hkDebugDisplayProcess* hkDebugDisplayProcess_hkDebugDisplayProcess();
 };
 
-// Initializes m_06, m_0c, m_08, m_20, and m_vtbl, calls Helper if DAT_01269cdc is zero, then dispatches m_20 via GlobalDispatcher.
+// Initializes m_06, m_0c, m_08, m_20, and m_vtbl, calls Helper if hkDebugDisplayProcess_m_tag is zero, then dispatches m_20 via GlobalDispatcher.
 // @fnv 0x00ddcaf0
 // src: HAVOK_LIB 0x00ddcaf0
 // pdb: hkDebugDisplayProcess::hkDebugDisplayProcess | hkDebugDisplayProcess.obj | retail, upstream name already matches, high
-FUN_00ddcaf0_cls* FUN_00ddcaf0_cls::hkDebugDisplayProcess_hkDebugDisplayProcess()
+hkDebugDisplayProcess* hkDebugDisplayProcess::hkDebugDisplayProcess_hkDebugDisplayProcess()
 {
     unsigned char flag = 1;
     m_06 = 1;
     unsigned char* pFlag = (unsigned char*)&m_0c;
-    *(void* volatile*)&m_08 = DAT_010d1508;
+    *(void* volatile*)&m_08 = hkProcess_vftable;
     *(unsigned char*)pFlag = flag;
-    *(void* volatile*)&m_20 = DAT_010d7cfc;
-    m_vtbl = DAT_010d7ed0;
-    m_08 = DAT_010d7eb0;
-    *(void* volatile*)&m_20 = DAT_010d7e5c;
-    if (*(int*)DAT_01269cdc == 0)
+    *(void* volatile*)&m_20 = hkDebugDisplayHandler_vftable;
+    m_vtbl = hkDebugDisplayProcess_vftable;
+    m_08 = hkDebugDisplayProcess_vftable_8;
+    *(void* volatile*)&m_20 = hkDebugDisplayProcess_vftable_20;
+    if (*(int*)hkDebugDisplayProcess_m_tag == 0)
     {
         Helper();
     }
-    ((GlobalDispatcher*)*(void**)DAT_012681e0)->Dispatch(&m_20);
+    ((GlobalDispatcher*)*(void**)g_hkSingleton_s_instance)->Dispatch(&m_20);
     return this;
 }
 }  // namespace fnv_00ddcaf0
@@ -782,16 +782,16 @@ FUN_00ddcaf0_cls* FUN_00ddcaf0_cls::hkDebugDisplayProcess_hkDebugDisplayProcess(
 namespace fnv_00ddcbc0 {
 void* __cdecl hkDebugDisplayProcess_create();
 
-struct S_00ddcbc0_Factory
+struct hkProcessFactory_View15 // src: XBOX_RETAIL_PDB 0x82adbac0 (old: S_00ddcbc0_Factory)
 {
     void* hkProcessFactory_registerProcess(const char* viewerName, void*(__cdecl* creationFunction)());
 };
 
-extern "C" S_00ddcbc0_Factory* DAT_01269cd0;
+extern "C" hkProcessFactory_View15* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" void* DAT_01269cdc __asm__("_DAT_01269cdc");
+extern "C++" void* hkDebugDisplayProcess_m_tag __asm__("_DAT_01269cdc");
 #else
-extern "C" void* DAT_01269cdc;
+extern "C" void* hkDebugDisplayProcess_m_tag; // src: XBOX_RETAIL_PDB 0x831002bc (old: DAT_01269cdc)
 #endif
 
 // @fnv 0x00ddcbc0
@@ -799,7 +799,7 @@ extern "C" void* DAT_01269cdc;
 // pdb: hkDebugDisplayProcess::registerProcess | hkDebugDisplayProcess.obj | retail, upstream name already matches, high
 void hkDebugDisplayProcess_registerProcess()
 {
-    DAT_01269cdc = DAT_01269cd0->hkProcessFactory_registerProcess("Debug Display", hkDebugDisplayProcess_create);
+    hkDebugDisplayProcess_m_tag = hkSingleton_s_instance_12->hkProcessFactory_registerProcess("Debug Display", hkDebugDisplayProcess_create);
 }
 }  // namespace fnv_00ddcbc0
 
@@ -869,7 +869,7 @@ int TextEntry::hkDebugDisplayProcess_displayText(const char* text, int color, in
     __assume(this != 0);
     TextForwarder& owner = static_cast<TextForwarder&>(*this);
     TextReceiver* receiver = static_cast<TextReceiver*>(owner.m_target);
-    return receiver->displayText(text, color, id, g_01269cdc);
+    return receiver->displayText(text, color, id, g_hkDebugDisplayProcess_m_tag);
 }
 
 struct ImmediateReceiver : TargetIface

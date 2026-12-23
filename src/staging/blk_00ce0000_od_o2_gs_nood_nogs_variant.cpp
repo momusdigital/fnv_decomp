@@ -25,8 +25,8 @@ __declspec(align(16)) struct Vec4Pod
 };
 
 // @fnv 0x00ce2ca0
-// src: GUESS 0x00ce2ca0 (confidence: low)
-void Object_UpdateFields_00ce2ca0(void* unused, __m128* dst, const __m128* a, const __m128* b)
+// src: XBOX_RETAIL_PDB 0x829bd9c0
+void hkaSkeletonMapper_setMulWithScaling_2(void* unused, __m128* dst, const __m128* a, const __m128* b)
 {
     dst[0] = _mm_add_ps(_mm_mul_ps(a[2], b[0]), a[0]);
     ((Vec4Target*)(dst + 1))->setMul(a + 1, b + 1);

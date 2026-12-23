@@ -57,10 +57,10 @@ FNV_STATIC_ASSERT(offsetof(TESImageSpaceModifier, pEffectEntryTable) == 0x654);
 extern float DAT_0118aba0[2];
 extern float DAT_0118aba8[2];
 
-extern float DAT_011c96fc;
+extern float TESImageSpaceModifier_fCurrentTime; // src: XBOX_RETAIL_PDB 0x830698cc (old: DAT_011c96fc)
 extern const float DAT_01018f98;
 void BSClamp_float(float&, float, float);
-extern TESImageSpaceModifier DAT_011c9750;
+extern TESImageSpaceModifier TESImageSpaceModifier_sDefault; // src: XBOX_RETAIL_PDB 0x83069910 (confidence: medium) (old: DAT_011c9750)
 int __cdecl Warning(const char*, ...);
 // Loads an IMAD record: reads the header, EDID/OBND/DNAM chunks and per-chunk arrays of entries, converting endianness and filling the linked lists.
 // @fnv 0x0052d510
@@ -457,7 +457,7 @@ void TESImageSpaceModifier::Apply(float afStartTime, float afStrength, NiAVObjec
 {
     float effectTime;
     if (Data.m_bOverride)
-        effectTime = (DAT_011c96fc - afStartTime) / Data.fDuration;
+        effectTime = (TESImageSpaceModifier_fCurrentTime - afStartTime) / Data.fDuration;
     else
         effectTime = 0.0f;
     BSClamp_float(effectTime, 0.0f, 1.0f);
@@ -468,21 +468,21 @@ void TESImageSpaceModifier::Apply(float afStartTime, float afStrength, NiAVObjec
         for (int j = 0; j < 2; ++j)
             m_akFloatInterpolators[i][j].UpdateFloat(effectTime, 0, pfParameterValues[j]);
         if (i >= 0 && i <= 13)
-            pManager->ApplyParamModifier_00b8cb30(1, i, pfParameterValues, afStrength);
+            pManager->ImageSpaceManager_ApplyParamModifier(1, i, pfParameterValues, afStrength);
         if (i >= 14 && i <= 16)
-            pManager->ApplyParamModifier_00b8cb30(0, i - 14, pfParameterValues, afStrength);
+            pManager->ImageSpaceManager_ApplyParamModifier(0, i - 14, pfParameterValues, afStrength);
         if (i >= 17 && i <= 20)
-            pManager->ApplyParamModifier_00b8cb30(3, i - 17, pfParameterValues, afStrength);
+            pManager->ImageSpaceManager_ApplyParamModifier(3, i - 17, pfParameterValues, afStrength);
     }
     NiColorA kCurrentColor(0.0f, 0.0f, 0.0f, 0.0f);
     TintColorInterpolator.UpdateColorA(effectTime, 0, kCurrentColor);
     kCurrentColor.a *= afStrength;
     BSClamp_float(kCurrentColor.a, 0.0f, 1.0f);
-    pManager->FUN_00b8b540(kCurrentColor);
+    pManager->ImageSpaceManager_ApplyTintColorParamModifier(kCurrentColor);
     FadeColorInterpolator.UpdateColorA(effectTime, 0, kCurrentColor);
     kCurrentColor.a *= afStrength;
     BSClamp_float(kCurrentColor.a, 0.0f, 1.0f);
-    pManager->FUN_00b8b610(kCurrentColor);
+    pManager->ApplyFadeColorParamModifier(kCurrentColor);
     float interpolatedBlur;
     BlurInterpolator.UpdateFloat(effectTime, 0, interpolatedBlur);
     float localDouble;
@@ -547,7 +547,7 @@ void TESImageSpaceModifier::EvaluateInterpolators(float startTime, float strengt
 {
     float effectTime;
     if (Data.m_bOverride)
-        effectTime = (DAT_011c96fc - startTime) / Data.fDuration;
+        effectTime = (TESImageSpaceModifier_fCurrentTime - startTime) / Data.fDuration;
     else
         effectTime = 0.0f;
     ImageSpaceManager* pManager = ImageSpaceManager::BSShaderManager_GetImageSpaceManager();
@@ -566,10 +566,10 @@ void TESImageSpaceModifier::EvaluateInterpolators(float startTime, float strengt
     NiColorA kCurrentColor(0.0f, 0.0f, 0.0f, 0.0f);
     TintColorInterpolator.UpdateColorA(effectTime, 0, kCurrentColor);
     kCurrentColor *= strength;
-    pManager->FUN_00b8b5c0(kCurrentColor);
+    pManager->ImageSpaceManager_ApplyTintColorParamModifierWeather(kCurrentColor);
     FadeColorInterpolator.UpdateColorA(effectTime, 0, kCurrentColor);
     kCurrentColor *= strength;
-    pManager->FUN_00b8b690(kCurrentColor);
+    pManager->ImageSpaceManager_ApplyFadeColorParamModifierWeather(kCurrentColor);
     float interpolatedBlur;
     BlurInterpolator.UpdateFloat(effectTime, 0, interpolatedBlur);
     float localDouble;
@@ -594,7 +594,7 @@ void TESImageSpaceModifier::EvaluateInterpolators(float startTime, float strengt
     MotionBlurStrengthInterpolator.UpdateFloat(effectTime, 0, motionBlurSample);
     pManager->ApplyBlurRadiusParamModifierWeather_00b8af40(interpolatedBlur * strength);
     pManager->AddDoubleVision(localDouble * strength);
-    pManager->FUN_00b8b6e0(interpolatedRadialBlurStrength * strength, fRadialBlurRampupResult * strength,
+    pManager->ImageSpaceManager_ApplyRadialBlurParamModifierWeather(interpolatedRadialBlurStrength * strength, fRadialBlurRampupResult * strength,
                            radialBlurStartOutput * strength, fRadialBlurRampDownSample * strength,
                            radialBlurDownStartParameter * strength, Data.m_kRadialBlurCenter * strength);
     pManager->FUN_00b8b130(sampledDepthOfFieldStrength * strength, Data.m_ucEffectMode, 0.0f,
@@ -602,7 +602,7 @@ void TESImageSpaceModifier::EvaluateInterpolators(float startTime, float strengt
     pManager->ApplyMotionBlurStrengthParamModifierWeather_00b8af90(motionBlurSample * strength);
 }
 
-// Sets the form type to IMAD, calls the initializer, and if this is the global instance DAT_011c9750 calls the second initializer.
+// Sets the form type to IMAD, calls the initializer, and if this is the global instance TESImageSpaceModifier_sDefault calls the second initializer.
 // @fnv 0x0052b8f0
 // pdb: TESImageSpaceModifier::TESImageSpaceModifier | TESImageSpaceModifier.obj | retail, upstream name already matches, high
 TESImageSpaceModifier::TESImageSpaceModifier()
@@ -613,7 +613,7 @@ TESImageSpaceModifier::TESImageSpaceModifier()
 {
     SetFormType(ENUM_FORM_ID_IMAD_ID);
     ResetFormData();
-    if (this == &DAT_011c9750)
+    if (this == &TESImageSpaceModifier_sDefault)
         NotifySaveLoadGameOfFormChange();
 }
 // @fnv 0x0052d260
@@ -675,7 +675,7 @@ bool TESImageSpaceModifier::IsExpired(float startTime)
         return false;
     if (startTime < -10000.0)
         return false;
-    return DAT_011c96fc - startTime > Data.fDuration;
+    return TESImageSpaceModifier_fCurrentTime - startTime > Data.fDuration;
 }
 // @fnv 0x005330a0
 // pdb: OBJ_LAND::Endian | TESLand.obj | debug, object-file run extension, low
@@ -715,7 +715,7 @@ NiPoint2 operator*(float scale, const NiPoint2& arPoint)
 // @fnv 0x00532ff0
 TESImageSpaceModifier* TESImageSpaceModifier::QDefault()
 {
-    return &DAT_011c9750;
+    return &TESImageSpaceModifier_sDefault;
 }
 
 struct NiStream;
@@ -730,10 +730,10 @@ struct blob64
 
 // Multiplies the point pt by the 3x3 matrix mat and stores the result in pOut, returning pOut.
 // @fnv 0x004b3ae0
-// src: GUESS 0x004b3ae0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x825e6a70
 // pdb: operator* | GlobalFunc.obj | debug, call graph, medium
 // pdb params: pt, mat
-NiPoint3* NiPoint3_TransformByMatrix3(NiPoint3* pOut, const NiPoint3& pt, const float* mat)
+NiPoint3* OperatorMultiply_2(NiPoint3* pOut, const NiPoint3& pt, const float* mat)
 {
     pOut->Set(pt.x * mat[0] + pt.y * mat[3] + pt.z * mat[6],
               pt.x * mat[1] + pt.y * mat[4] + pt.z * mat[7],
@@ -754,13 +754,14 @@ typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 struct Obj52 : NiMemObject
 {
     void FUN_00a3cc80();
-    void* FUN_0052cf90(unsigned int);
+    void* NiFloatData_ScalarDeletingDestructor(unsigned int);
     static void operator delete(void*, unsigned int);
 };
 // Calls FUN_00a3cc80, deletes this with size 0x18 when flags has bit 0 set, and returns this.
 // @fnv 0x0052cf90
+// src: XBOX_RETAIL_PDB 0x8234f060
 // pdb: NiFloatData::`scalar deleting destructor' | TESImageSpaceModifier.obj | retail, vtable slot, high
-void* Obj52::FUN_0052cf90(unsigned int flags)
+void* Obj52::NiFloatData_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00a3cc80();
     if (flags & 1)
@@ -796,16 +797,16 @@ void __cdecl BSClamp_float(float* aVal, float aMin, float aMax)
         *aVal = aMin;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiFloatData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3748 (old: g_011f3748)
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiFloatData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3748 (old: g_011f3748)
 
-struct FUN_0052cf80_shell
+struct NiFloatData_View // src: XBOX_RETAIL_PDB 0x8234f050 (old: FUN_0052cf80_shell)
 {
-    GlobalObjectO2_00a7b610* GetGlobalObject();
+    NiRTTI_View3* GetGlobalObject();
 };
 
 // @fnv 0x0052cf80
-GlobalObjectO2_00a7b610* FUN_0052cf80_shell::GetGlobalObject()
+NiRTTI_View3* NiFloatData_View::GetGlobalObject()
 {
     return &NiFloatData_ms_RTTI;
 }
@@ -1238,7 +1239,7 @@ extern "C" void __fastcall TESImageSpaceModifier_FlushData(TESImageSpaceModifier
 
 bool TESForm_QEndianSwapOnSave();
 void AppendChunk(unsigned int, void*, unsigned int);
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void TESForm_AddChunk_4(unsigned int, unsigned int);
 void* __memcpy(void*, const void*, unsigned int);
 // Serializes the image space modifier: writes a header, then each data array (endian-swapped when needed) with its tag, plus intro/outro sound form IDs.
 // @fnv 0x0052f250
@@ -1413,12 +1414,12 @@ void TESImageSpaceModifier::Save()
     if (pIntroSound)
     {
         unsigned int intro = pIntroSound->GetFormID();
-        TESForm_AddChunk_00485910(0x44534452, intro);
+        TESForm_AddChunk_4(0x44534452, intro);
     }
     if (pOutroSound)
     {
         unsigned int outro = pOutroSound->GetFormID();
-        TESForm_AddChunk_00485910(0x49534452, outro);
+        TESForm_AddChunk_4(0x49534452, outro);
     }
     TESForm::FinishFormRecord();
 }
@@ -1530,7 +1531,7 @@ struct BlendPoint
     BlendPoint Subtract(const BlendPoint&) const;
     BlendPoint AddPointComponents(const BlendPoint&) const;
 };
-BlendPoint FUN_00532fd0(float, const BlendPoint&);
+BlendPoint OperatorMultiply_3(float, const BlendPoint&);
 // Interpolates two TESImageSpaceModifiers by blend and strength and pushes the blended values into the ImageSpaceManager.
 // @fnv 0x00532220
 void TESImageSpaceModifier::BlendModifiers(float blend, TESImageSpaceModifier* pPreviousModifier,
@@ -1555,11 +1556,11 @@ void TESImageSpaceModifier::BlendModifiers(float blend, TESImageSpaceModifier* p
             values[j] = first + blend * (second6 - first);
         }
         if (i >= 0 && i <= 13)
-            manager4->ApplyParamModifier_00b8cb30(1, i, values, strength_15);
+            manager4->ImageSpaceManager_ApplyParamModifier(1, i, values, strength_15);
         if (i >= 14 && i <= 16)
-            manager4->ApplyParamModifier_00b8cb30(0, i - 14, values, strength_15);
+            manager4->ImageSpaceManager_ApplyParamModifier(0, i - 14, values, strength_15);
         if (i >= 17 && i <= 20)
-            manager4->ApplyParamModifier_00b8cb30(3, i - 17, values, strength_15);
+            manager4->ImageSpaceManager_ApplyParamModifier(3, i - 17, values, strength_15);
     }
     BlendColor color(0, 0, 0, 0), aFirstColor(0, 0, 0, 0), secondColor(0, 0, 0, 0);
     pPreviousModifier->TintColorInterpolator.UpdateColorA(time, 0, (NiColorA&)aFirstColor);
@@ -1567,13 +1568,13 @@ void TESImageSpaceModifier::BlendModifiers(float blend, TESImageSpaceModifier* p
     color = aFirstColor.AddDelta(Object_ProcessAndReturnValue_00532f40(blend, secondColor.FUN_00532ec0(aFirstColor)));
     color.a *= strength_15;
     BSClamp_float(color.a, 0.0f, 1.0f);
-    manager4->FUN_00b8b540((NiColorA&)color);
+    manager4->ImageSpaceManager_ApplyTintColorParamModifier((NiColorA&)color);
     pPreviousModifier->FadeColorInterpolator.UpdateColorA(time, 0, (NiColorA&)aFirstColor);
     pNextModifier->FadeColorInterpolator.UpdateColorA(time, 0, (NiColorA&)secondColor);
     color = aFirstColor.AddDelta(Object_ProcessAndReturnValue_00532f40(blend, secondColor.FUN_00532ec0(aFirstColor)));
     color.a *= strength_15;
     BSClamp_float(color.a, 0.0f, 1.0f);
-    manager4->FUN_00b8b610((NiColorA&)color);
+    manager4->ApplyFadeColorParamModifier((NiColorA&)color);
     float firstValue, secondValue3;
     pPreviousModifier->BlurInterpolator.UpdateFloat(time, 0, firstValue);
     pNextModifier->BlurInterpolator.UpdateFloat(time, 0, secondValue3);
@@ -1626,7 +1627,7 @@ void TESImageSpaceModifier::BlendModifiers(float blend, TESImageSpaceModifier* p
         aFirstCenter = (const BlendPoint&)pPreviousModifier->Data.m_kRadialBlurCenter;
     if (!pNextModifier->Data.m_bUseRadialBlur)
         secondCenter5 = (const BlendPoint&)pNextModifier->Data.m_kRadialBlurCenter;
-    center7 = aFirstCenter.AddPointComponents(FUN_00532fd0(blend, secondCenter5.Subtract(aFirstCenter)));
+    center7 = aFirstCenter.AddPointComponents(OperatorMultiply_3(blend, secondCenter5.Subtract(aFirstCenter)));
     manager4->SetRadialBlurParameters(kRadialStrength * strength_15, radialRampUp_19, radialStart_8, radialRampDown_15,
                                       radialDownStart_3, (const NiPoint2&)center7);
     BlendPoint firstDepthB(0, 0), secondDepth(0, 0), depth5;
@@ -1644,7 +1645,7 @@ void TESImageSpaceModifier::BlendModifiers(float blend, TESImageSpaceModifier* p
         firstDepthB = BlendPoint(firstDepthDistance_, firstDepthRange_2);
     if (!pNextModifier->Data.m_bUseEffectEntries)
         secondDepth = BlendPoint(secondDepthDistance, secondDepthRange_12);
-    depth5 = firstDepthB.AddPointComponents(FUN_00532fd0(blend, secondDepth.Subtract(firstDepthB)));
+    depth5 = firstDepthB.AddPointComponents(OperatorMultiply_3(blend, secondDepth.Subtract(firstDepthB)));
     manager4->SetDepthOfFieldParameters(depthStrength_4 * strength_15,
                                         blend < 0.5 ? pPreviousModifier->Data.m_ucEffectMode
                                                     : pNextModifier->Data.m_ucEffectMode,

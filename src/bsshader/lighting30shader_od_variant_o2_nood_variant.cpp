@@ -70,7 +70,7 @@ struct S00bbe6b0_Cam
 extern S00bbe6b0_Setting* DAT_01201098;
 extern S00bbe6b0_Setting* DAT_012010b8;
 extern S00bbe6b0_Mat DAT_01201170;
-extern float DAT_011f474c;
+extern float NiRenderer_PosAdjust; // src: XBOX_RETAIL_PDB 0x83105cdc (old: DAT_011f474c)
 extern float DAT_011f4750;
 extern float DAT_011f4754;
 extern S00bbe6b0_Mat DAT_012012b0;
@@ -80,7 +80,7 @@ S00bbe6b0_Mat* __stdcall D3DXMatrixMultiply_00ee6de0(S00bbe6b0_Mat* out, const S
 S00bbe6b0_Mat* __stdcall D3DXMatrixTranspose_00ee6dd4(S00bbe6b0_Mat* out, const S00bbe6b0_Mat* in);
 void* FUN_00ec44d0(void* dst, const void* src, unsigned int n);
 
-struct S00bbe6b0_Renderer
+struct Lighting30Shader_View16 // src: XBOX_RETAIL_PDB 0x82225490 (old: S00bbe6b0_Renderer)
 {
     int unk00;
     int unk04;
@@ -97,7 +97,7 @@ struct S00bbe6b0_Renderer
 // pdb: Lighting30Shader::SetupGeometryConstants_ObjToCubemap | Lighting30Shader.obj | retail, upstream name already matches, high
 // pdb params: apRenderPass, auiCurrentPass, apSkin, aWorldTransform
 // pdb locals: kD3DMat, kobjtoworld, rposAdj, psslight, kobjtoshadow
-void S00bbe6b0_Renderer::Lighting30Shader_SetupGeometryConstants_ObjToCubemap(S00bbe6b0_Src* apRenderPass, unsigned int auiCurrentPass, int apSkin, void* aWorldTransform)
+void Lighting30Shader_View16::Lighting30Shader_SetupGeometryConstants_ObjToCubemap(S00bbe6b0_Src* apRenderPass, unsigned int auiCurrentPass, int apSkin, void* aWorldTransform)
 {
     __declspec(align(16)) S00bbe6b0_Mat mat;
     __declspec(align(16)) S00bbe6b0_Mat world;
@@ -136,7 +136,7 @@ void S00bbe6b0_Renderer::Lighting30Shader_SetupGeometryConstants_ObjToCubemap(S0
                 S00bbe6b0_Identity(&mat);
                 if (!apSkin)
                     NiD3DUtility_GetD3DFromNi_(&world, aWorldTransform);
-                world._41 += DAT_011f474c;
+                world._41 += NiRenderer_PosAdjust;
                 world._42 += DAT_011f4750;
                 world._43 += DAT_011f4754;
                 D3DXMatrixMultiply_00ee6de0(&res, &world, &(auiCurrentPass - 0x1c4 <= 3 ? pair->first : pair->second)->world);

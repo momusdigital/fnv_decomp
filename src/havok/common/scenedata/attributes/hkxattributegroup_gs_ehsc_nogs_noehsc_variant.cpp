@@ -17,14 +17,14 @@ struct AttributeObj
     hkQuaternion* m_quaternion;
 };
 
-struct S00e5cb40_Os
+struct hkErrStream_View10 // src: XBOX_RETAIL_PDB 0x82984d30 (old: S00e5cb40_Os)
 {
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00cb1600(char* buf, int bufSize);
-    S00e5cb40_Os& ProcessAndReturnValue_00cc01c0(const char* s);
-    S00e5cb40_Os& WriteName(const hkStringPtr& s);
+    void hkErrStream_Constructor(char* buf, int bufSize);
+    hkErrStream_View10& ProcessAndReturnValue_00cc01c0(const char* s);
+    hkErrStream_View10& WriteName(const hkStringPtr& s);
     void FUN_00cc00e0();
 };
 
@@ -36,20 +36,20 @@ struct S00e5cb40_Err
     virtual void report(int level, unsigned int id, char* buf, const char* file, int line);
 };
 
-extern "C" S00e5cb40_Err* DAT_01268360;
+extern "C" S00e5cb40_Err* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
-struct S00e5cb40_Grp : hkxAttributeGroup
+struct hkxAttributeGroup_View3 : hkxAttributeGroup // src: XBOX_RETAIL_PDB 0x82b78848 (confidence: medium) (old: S00e5cb40_Grp)
 {
     AttributeObj* Runtime_ForwardCall_00e5c670(const char* name);
-    int ProcessAndReturnValue_00e5cb40(const char* name, bool warnIfNotFound, hkQuaternion* out);
+    int getQuaternionValue(const char* name, bool warnIfNotFound, hkQuaternion* out);
 };
 
 // @fnv 0x00e5cb40
-// src: GUESS 0x00e5cb40 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b78848 (confidence: medium)
 // pdb: hkxAttributeGroup::getQuaternionValue | hkxAttributeGroup.obj | retail, object-file run extension, low
 // pdb params: name, warnIfNotFound, quaternionOut
 // pdb locals: assertBuf, ostr
-int S00e5cb40_Grp::ProcessAndReturnValue_00e5cb40(const char* name, bool warnIfNotFound, hkQuaternion* out)
+int hkxAttributeGroup_View3::getQuaternionValue(const char* name, bool warnIfNotFound, hkQuaternion* out)
 {
     AttributeObj* attr = Runtime_ForwardCall_00e5c670(name);
     if (attr)
@@ -60,14 +60,14 @@ int S00e5cb40_Grp::ProcessAndReturnValue_00e5cb40(const char* name, bool warnIfN
     if (warnIfNotFound)
     {
         char buf[512];
-        S00e5cb40_Os os;
-        os.FUN_00cb1600(buf, sizeof(buf));
+        hkErrStream_View10 os;
+        os.hkErrStream_Constructor(buf, sizeof(buf));
         os.ProcessAndReturnValue_00cc01c0("Quaternion attribute ")
             .ProcessAndReturnValue_00cc01c0(name)
             .ProcessAndReturnValue_00cc01c0(" not found in ")
             .WriteName(m_name)
             .ProcessAndReturnValue_00cc01c0(" attribute group");
-        DAT_01268360->report(1, 0xabbaab81, buf, ".\\Attributes\\hkxAttributeGroup.cpp", 0xb3);
+        hkSingleton_s_instance_2->report(1, 0xabbaab81, buf, ".\\Attributes\\hkxAttributeGroup.cpp", 0xb3);
         os.FUN_00cc00e0();
     }
     return 1;

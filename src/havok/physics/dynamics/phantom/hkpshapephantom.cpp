@@ -47,13 +47,13 @@ inline void FUN_00c9ea00__VirtualObject::FUN_00c9ea00__M7(void*, float, void*)
 
 double DAT_01011588 = 0.5;
 
-struct FUN_00c9ea00__Class
+struct hkpShapePhantom_View4 // src: XBOX_DEBUG_PDB 0x83328990 (old: FUN_00c9ea00__Class)
 {
     void hkpShapePhantom_calcAabb(void*);
 };
 
 // src: HAVOK_LIB 0x00c9ea00
-void FUN_00c9ea00__Class::hkpShapePhantom_calcAabb(void* aabb)
+void hkpShapePhantom_View4::hkpShapePhantom_calcAabb(void* aabb)
 {
     unsigned char* this_base = reinterpret_cast<unsigned char*>(this);
     unsigned char* outer = *reinterpret_cast<unsigned char**>(this_base + 8);
@@ -84,10 +84,10 @@ void hkpShapePhantom_deallocateInternalArrays()
     FreeListenerArrays();
 }
 
-class FUN_00c9ea40
+class hkpShapePhantom_View5 // src: XBOX_RETAIL_PDB 0x8296fbf8 (old: FUN_00c9ea40)
 {
   public:
-    virtual ~FUN_00c9ea40() throw();
+    virtual ~hkpShapePhantom_View5() throw();
     hkUint16 m_usMemSizeAndFlags;
     hkInt16 m_sReferenceCount;
     void* m_pOwningWorld;
@@ -96,7 +96,7 @@ class FUN_00c9ea40
     // The remaining world-object, phantom, and motion-state fields start at +0x60.
     char m_pad60[0x100];
 
-    FUN_00c9ea40(const hkpShape* pkShape, const hkTransform& kTransform) throw();
+    hkpShapePhantom_View5(const hkpShape* pkShape, const hkTransform& kTransform) throw();
 };
 
 struct hkpCollisionDetailD4CE
@@ -105,30 +105,31 @@ struct hkpCollisionDetailD4CE
     void* m_pCollisionAgent;
 };
 
-class FUN_00d4ce10 : public FUN_00c9ea40
+class hkpCachingShapePhantom_View2 : public hkpShapePhantom_View5 // src: EXE 0x010d087c (old: FUN_00d4ce10)
 {
   public:
     hkArray<hkpCollisionDetailD4CE> m_kCollisionDetails;
     hkBool m_bOrderDirty;
 
-    FUN_00d4ce10(const hkpShape* shape, const hkTransform& transform,
+    hkpCachingShapePhantom_View2(const hkpShape* shape, const hkTransform& transform,
                  hkUint32 collisionFilterInfo) throw();
-    virtual ~FUN_00d4ce10() throw();
+    virtual ~hkpCachingShapePhantom_View2() throw();
 };
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 120
-typedef char fnv_check_d4ce10[(sizeof(FUN_00d4ce10) == 0x170) ? 1 : -1];
+typedef char fnv_check_d4ce10[(sizeof(hkpCachingShapePhantom_View2) == 0x170) ? 1 : -1];
 #endif
 #line 121
 
 // Constructs the object from a shape and transform, clears the bool flag, and stores the collision filter info in the collidable.
 // @fnv 0x00d4ce10
+// src: XBOX_RETAIL_PDB 0x82a38108
 // pdb: hkpCachingShapePhantom::hkpCachingShapePhantom | hkpCachingShapePhantom.obj | retail, object-file gap fill, high
 // pdb params: flag
-FUN_00d4ce10::FUN_00d4ce10(const hkpShape* shape, const hkTransform& transform,
+hkpCachingShapePhantom_View2::hkpCachingShapePhantom_View2(const hkpShape* shape, const hkTransform& transform,
                            hkUint32 collisionFilterInfo) throw()
-    : FUN_00c9ea40(shape, transform)
+    : hkpShapePhantom_View5(shape, transform)
 {
     m_bOrderDirty = false;
     m_kCollidable.m_broadPhaseHandle.m_collisionFilterInfo = collisionFilterInfo;
@@ -141,7 +142,7 @@ struct S00c9e830_Operation
     unsigned int parameter;
 };
 
-struct S00c9e830_Owner
+struct hkpWorld_View12 // src: XBOX_RETAIL_PDB 0x8295fa90 (old: S00c9e830_Owner)
 {
     void* unk00;
     void* unk04;
@@ -196,41 +197,41 @@ struct S00c9e830_Owner
     int unkA4;
 
     void hkpWorld_queueOperation(S00c9e830_Operation* operation);
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
     __forceinline void unlockAndAttemptToExecutePendingOperations()
     {
         --unk94;
         if (unk94 == 0 && unk9C == 0)
         {
             if (unk8C != 0)
-                FUN_00c91120();
+                hkpWorld_internal_executePendingOperations();
             if (unkA4 == 1 && unk90 != 0)
-                UpdateFields_00c91140();
+                hkpWorld_internal_executePendingBodyOperations();
         }
     }
 };
 
-struct S00c9e830_Shape
+struct hkReferencedObject_View7 // src: XBOX_RETAIL_PDB 0x8295efd0 (old: S00c9e830_Shape)
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 
-extern "C" void __cdecl hkpWorldOperationUtil_removePhantomBP(S00c9e830_Owner* owner, void* phantom);
-extern "C" void __cdecl hkpWorldCallbackUtil_firePhantomShapeSet(S00c9e830_Owner* owner, void* Phantom);
-extern "C" void __cdecl hkpWorldOperationUtil_addPhantomBP(S00c9e830_Owner* owner, void* phantom);
+extern "C" void __cdecl hkpWorldOperationUtil_removePhantomBP(hkpWorld_View12* owner, void* phantom);
+extern "C" void __cdecl hkpWorldCallbackUtil_firePhantomShapeSet(hkpWorld_View12* owner, void* Phantom);
+extern "C" void __cdecl hkpWorldOperationUtil_addPhantomBP(hkpWorld_View12* owner, void* phantom);
 
-struct S00c9e830_Obj
+struct hkpShapePhantom_View3 // src: XBOX_RETAIL_PDB 0x8296f970 (old: S00c9e830_Obj)
 {
     void* unk00;
     void* unk04;
-    S00c9e830_Owner* unk08;
+    hkpWorld_View12* unk08;
     void* unk0C;
-    S00c9e830_Shape* unk10;
+    hkReferencedObject_View7* unk10;
 
-    void NotifyListeners();
-    unsigned int hkpShapePhantom_setShape(S00c9e830_Shape* shape);
+    void hkpPhantom_firePhantomShapeSet();
+    unsigned int hkpShapePhantom_setShape(hkReferencedObject_View7* shape);
 };
 
 // Sets the object's shape to the given parameter, notifying listeners and the owner, or queues the operation if the owner is locked.
@@ -239,7 +240,7 @@ struct S00c9e830_Obj
 // pdb: hkpShapePhantom::setShape | hkpShapePhantom.obj | retail, upstream name already matches, high
 // pdb params: shape
 // pdb locals: assertBuf, ostr, op
-unsigned int S00c9e830_Obj::hkpShapePhantom_setShape(S00c9e830_Shape* shape)
+unsigned int hkpShapePhantom_View3::hkpShapePhantom_setShape(hkReferencedObject_View7* shape)
 {
     S00c9e830_Operation operation;
 
@@ -258,17 +259,17 @@ unsigned int S00c9e830_Obj::hkpShapePhantom_setShape(S00c9e830_Shape* shape)
         hkpWorldOperationUtil_removePhantomBP(unk08, this);
     }
 
-    shape->FUN_00c90510();
+    shape->hkReferencedObject_addReference();
 
     if (unk10 != 0)
-        unk10->FUN_00c905b0();
+        unk10->hkReferencedObject_removeReference();
 
     unk10 = shape;
 
     if (unk08 != 0)
         hkpWorldCallbackUtil_firePhantomShapeSet(unk08, this);
 
-    this->NotifyListeners();
+    this->hkpPhantom_firePhantomShapeSet();
 
     if (unk08 != 0)
     {
@@ -334,7 +335,7 @@ struct __declspec(align(16)) FUN_00c9e910_Temporary
     int unk1C;
 };
 
-class FUN_00c9e910_Class
+class hkpShapePhantom_View // src: XBOX_RETAIL_PDB 0x8296faa0 (old: FUN_00c9e910_Class)
 {
   public:
     void* m_pVtable;
@@ -396,7 +397,7 @@ class FUN_00c9e910_Class
 // pdb: hkpShapePhantom::setTransform | hkpShapePhantom.obj | retail, upstream name already matches, high
 // pdb params: transform
 // pdb locals: assertBuf, ostr, aabb
-void FUN_00c9e910_Class::hkpShapePhantom_setTransform(int transform)
+void hkpShapePhantom_View::hkpShapePhantom_setTransform(int transform)
 {
     const float* pMatrixData = reinterpret_cast<const float*>(transform);
 
@@ -477,7 +478,7 @@ struct FUN_00c9e990_VO
     virtual void v18();
     virtual void M7(void* a, float b, void* c);
 };
-struct FUN_00c9e990_cls
+struct hkpShapePhantom_View2 // src: XBOX_RETAIL_PDB 0x8296fb40 (old: FUN_00c9e990_cls)
 {
     int unk00;
     int unk04;
@@ -545,7 +546,7 @@ struct FUN_00c9e990_cls
 // pdb: hkpShapePhantom::setPosition | hkpShapePhantom.obj | retail, upstream name already matches, high
 // pdb params: position, extraTolerance
 // pdb locals: aabb
-void FUN_00c9e990_cls::hkpShapePhantom_setPosition(__m128* position, float extraTolerance)
+void hkpShapePhantom_View2::hkpShapePhantom_setPosition(__m128* position, float extraTolerance)
 {
     unkE0 = *position;
     if (m_08 != 0)

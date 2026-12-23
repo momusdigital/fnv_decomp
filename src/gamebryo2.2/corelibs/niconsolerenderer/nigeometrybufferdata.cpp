@@ -18,7 +18,7 @@ void NiGeometryBufferData::ReleaseBuffers()
 }
 
 extern void* NiGeometryBufferData_vtable;
-extern int DAT_010f0170;
+extern int NiGeometryData_RendererData_vftable; // src: EXE 0x010f0170 (old: DAT_010f0170)
 void __cdecl _NiFreeAlias(void*);
 
 struct UnknownVtable08
@@ -67,15 +67,16 @@ void __fastcall DestroyGeometryBufferData(NiGeometryBufferData* apData)
         pDecl->Release();
     }
 
-    *reinterpret_cast<void**>(apData) = &DAT_010f0170;
+    *reinterpret_cast<void**>(apData) = &NiGeometryData_RendererData_vftable;
 }
 
 namespace fnv_00e8f170 {
 extern MemoryManager g_memoryManager;
 // Calls the object's destructor, then frees the object via g_memoryManager when _flags has bit 0 set, and returns _this.
 // @fnv 0x00e8f170
+// src: XBOX_RETAIL_PDB 0x827c8108
 // pdb: D3DDevice::EndIndexedVertices | NiXenonRenderer.obj | debug, object-file run extension, low
-void* __fastcall FUN_00e8f170(void* _this, int, unsigned int auiFlags)
+void* __fastcall NiGeometryBufferData_ScalarDeletingDestructor(void* _this, int, unsigned int auiFlags)
 {
     DestroyGeometryBufferData((NiGeometryBufferData*)_this);
     if (auiFlags & 1)
@@ -85,12 +86,12 @@ void* __fastcall FUN_00e8f170(void* _this, int, unsigned int auiFlags)
 }  // namespace fnv_00e8f170
 
 extern MemoryManager g_memoryManager;
-extern int DAT_010f0170;
-// Sets the object's vtable pointer to DAT_010f0170 and, if bit 0 of a1 is set, deallocates the object via g_memoryManager, then returns this.
+extern int NiGeometryData_RendererData_vftable; // src: EXE 0x010f0170 (old: DAT_010f0170)
+// Sets the object's vtable pointer to NiGeometryData_RendererData_vftable and, if bit 0 of a1 is set, deallocates the object via g_memoryManager, then returns this.
 // @fnv 0x00e8ee80
 void* __fastcall DestroyRendererData(NiGeometryData::RendererData* apData, int, unsigned int auiFlags)
 {
-    *(void**)apData = (void*)&DAT_010f0170;
+    *(void**)apData = (void*)&NiGeometryData_RendererData_vftable;
     if (auiFlags & 1)
         g_memoryManager._DeallocateAlias(apData);
     return apData;

@@ -32,7 +32,7 @@ void SpellItem::SetValue(int value)
 // @fnv 0x0040e670
 bool MagicItem::GetNoAbsorbOrReflect()
 {
-    return ((SpellItem*)((char*)this - 0x18))->FUN_0040e210(0x40);
+    return ((SpellItem*)((char*)this - 0x18))->SpellItem_IsFlagSet(0x40);
 }
 
 struct Base5a
@@ -64,7 +64,7 @@ bool MagicItem::IsAutoCalculated()
 // @fnv 0x0040e650
 bool MagicItem::IgnoreResistance()
 {
-    return ((SpellItem*)((char*)this - 0x18))->FUN_0040e210(0x20);
+    return ((SpellItem*)((char*)this - 0x18))->SpellItem_IsFlagSet(0x20);
 }
 
 // Sets the form type to 0x14 and resets the spell data.
@@ -179,7 +179,7 @@ bool MagicItem::SpellItem_CompareMagicItemData(MagicItem* apCompare)
 
 bool TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(int iValue, void* pData, int iSize);
-struct SubE360
+struct TESRegionSound_View // src: XBOX_DEBUG_PDB 0x8263efc0 (old: SubE360)
 {
     void TESRegionSound_Endian();
 };
@@ -209,7 +209,7 @@ struct ObjE360 : PadE360, IfaceE360
     int unk14;
     int unk18;
     int unk1c;
-    SubE360 m_sub;
+    TESRegionSound_View m_sub;
     virtual void EnchantmentItem_Endian();
 };
 // @fnv 0x0040e360
@@ -235,7 +235,7 @@ struct MagicEffectKind
     virtual int GetType();
 };
 float __cdecl MagicFormulas_AdjustMagicSpellCost(float cost, int value, int adjustment);
-struct FUN_0040e520_shell
+struct SpellItem_View // src: XBOX_RETAIL_PDB 0x8226dca0 (old: FUN_0040e520_shell)
 {
     int EffectItemList_GetAssociatedSkill();
     float GetTotalCost(Actor* apActor);
@@ -246,21 +246,21 @@ struct FUN_0040e520_shell
 // pdb: SpellItem::GetCost | SpellItem.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: fcost, puseActor
-float FUN_0040e520_shell::SpellItem_GetCost(Actor* apActor)
+float SpellItem_View::SpellItem_GetCost(Actor* apActor)
 {
     float cost = 0.0f;
     Actor* effectiveCaster = (((MagicEffectKind*)((char*)this - 12))->GetType() == 2 ||
                               ((MagicEffectKind*)((char*)this - 12))->GetType() == 3)
                                  ? 0
                                  : apActor;
-    if (((SpellItem*)((char*)this - 36))->FUN_0040e210(1))
+    if (((SpellItem*)((char*)this - 36))->SpellItem_IsFlagSet(1))
     {
         cost = (float)((SpellItem*)((char*)this - 36))->GetField38();
         if (effectiveCaster)
         {
             cost =
-                MagicFormulas_AdjustMagicSpellCost(cost, ((ActorValues*)((char*)effectiveCaster + 0xa4))->FUN_0066ef20(EffectItemList_GetAssociatedSkill()),
-                                    ((ActorValues*)((char*)effectiveCaster + 0xa4))->FUN_0066ef20(11));
+                MagicFormulas_AdjustMagicSpellCost(cost, ((ActorValues*)((char*)effectiveCaster + 0xa4))->ActorValueOwner_GetClampedActorValue(EffectItemList_GetAssociatedSkill()),
+                                    ((ActorValues*)((char*)effectiveCaster + 0xa4))->ActorValueOwner_GetClampedActorValue(11));
         }
     }
     else

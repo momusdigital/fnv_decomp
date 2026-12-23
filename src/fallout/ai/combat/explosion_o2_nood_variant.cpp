@@ -26,80 +26,80 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp
 void __cdecl _Deallocate(void*);
-extern NiRTTI g_01268420;
+extern NiRTTI bhkLiquidAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830febdc (old: g_01268420)
 // src: XBOX_PDB 0x00458b50
 NavMesh* NavMeshPtr::AnimatingText_GetFullText()
 {
     return 0;
 }
-struct FUN_009afc30_shell
+struct hkpFixedBufferCdPointCollector_View4 // src: XBOX_DEBUG_PDB 0x82d7d360 (old: FUN_009afc30_shell)
 {
     NavMeshPtr m_navMeshPtr;
     NavMesh* hkpFixedBufferCdPointCollector_getHits();
 };
-struct FUN_009afbb0_shell
+struct hkpFixedBufferCdPointCollector_View // src: XBOX_RETAIL_PDB 0x8271dd20 (old: FUN_009afbb0_shell)
 {
-    virtual ~FUN_009afbb0_shell();
-    void* FUN_009afbb0(unsigned int flags);
+    virtual ~hkpFixedBufferCdPointCollector_View();
+    void* ScalarDeletingDestructor(unsigned int flags);
     void hkpFixedBufferCdPointCollector_dtor();
 };
-extern "C" void __cdecl Object_UpdateFields_009afbe0(void*);
-struct FUN_00621100_shell
+extern "C" void __cdecl hkpFixedBufferCdPointCollector_OperatorDelete(void*);
+struct hkpCdPointCollector_View5 // src: XBOX_DEBUG_PDB 0x8280a140 (old: FUN_00621100_shell)
 {
     void __thiscall SetVtable(void);
 };
-struct FUN_009afc10_shell
+struct hkpFixedBufferCdPointCollector_View3 // src: XBOX_DEBUG_PDB 0x82d7d338 (old: FUN_009afc10_shell)
 {
     void __thiscall hkpFixedBufferCdPointCollector_dtor();
 };
-struct FUN_009afc50_shell
+struct hkpFixedBufferCdPointCollector_View5 // src: XBOX_DEBUG_PDB 0x82d7d390 (old: FUN_009afc50_shell)
 {
     char m_auiShapeKeys[0x14];
     NavMeshPtr m_navMeshPtr;
     NavMesh* hkpFixedBufferCdPointCollector_getHits();
 };
-void __cdecl FUN_009ac940(void*);
-struct FUN_009ac910_shell
+void __cdecl Explosion_ExplosionTarget_Destructor(void*);
+struct Explosion_ExplosionTarget // src: XBOX_DEBUG_PDB 0x82d79f88 (old: FUN_009ac910_shell)
 {
-    void __thiscall FUN_009ac940();
-    void* __thiscall FUN_009ac910(unsigned int flags);
+    void __thiscall Explosion_ExplosionTarget_Destructor();
+    void* __thiscall Explosion_ExplosionTarget_ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00cbc920_shell
+struct bhkLiquidAction_View9 // src: XBOX_RETAIL_PDB 0x82993278 (old: FUN_00cbc920_shell)
 {
-    void __thiscall FUN_00cbc920();
+    void __thiscall bhkLiquidAction_Destructor();
 };
 struct StandIn
 {
-    void* __thiscall FUN_009ae250(unsigned int);
+    void* __thiscall bhkLiquidAction_ScalarDeletingDestructor(unsigned int);
 };
 struct Twin_0084d030
 {
     float GetStoredFloatValue();
 };
 extern GameTimerRecord g_timeGlobal;
-BSAudio* __cdecl _FUN_00c85750();
+BSAudio* __cdecl hkMemoryRouter_getInstance_2();
 struct UnkObj
 {
     virtual void f0();
     virtual void f1();
     virtual void f2(void*, int);
 };
-void __cdecl Object_UpdateFields_009afbe0(void* a1);
+void __cdecl hkpFixedBufferCdPointCollector_OperatorDelete(void* a1);
 struct H00622570
 {
     void __thiscall UpdateState_00622570(bool);
 };
-struct S009afc70
+struct hkpFixedBufferCdPointCollector_View6 // src: XBOX_DEBUG_PDB 0x82d7d3c0 (old: S009afc70)
 {
     char m_auiShapeKeys[0x14];
     NavMeshPtr m_navMeshPtr;
     void* __thiscall hkpFixedBufferCdPointCollector_hasHit(void*);
 };
 class BGSRagdoll;
-struct FUN_009b0d30_shell
+struct hkpRigidBody_View10 // src: XBOX_RETAIL_PDB 0x8271d2f8 (old: FUN_009b0d30_shell)
 {
-    void __thiscall activate_00c9c1d0();
+    void __thiscall hkpEntity_activate();
     void __thiscall hkpRigidBody_applyAngularImpulse(int);
 };
 struct RetObj
@@ -116,7 +116,7 @@ struct RetObj
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -132,7 +132,7 @@ struct RetObj
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -143,13 +143,13 @@ struct RetObj
     virtual void vf36();
     virtual bool vf37();
 };
-struct Standin77900
+struct BGSExplosion_View10 // src: XBOX_RETAIL_PDB 0x822bf4a8 (old: Standin77900)
 {
     bool __thiscall HasAnyFlags(int);
 };
 extern Setting originalRuntimeFloatSetting818;
 extern const float runtimeFloatSettingDefault247;
-struct FUN_009ae0f0
+struct hkLiquidActionCinfo // src: XBOX_DEBUG_PDB 0x82d7b920 (old: FUN_009ae0f0)
 {
     char _pad[8];
     float m8;
@@ -157,12 +157,12 @@ struct FUN_009ae0f0
     float m10;
     float m14;
     void __thiscall hkUnaryActionCinfo_hkUnaryActionCinfo();
-    FUN_009ae0f0();
+    hkLiquidActionCinfo();
 };
 void* __cdecl operator new(unsigned int);
 TESForm* GetFormByID(unsigned int);
 ActorCause* ActorCause_GetActorCauseByID(int);
-struct FUN_00825ad0
+struct NonActorMagicCaster_View5 // src: XBOX_RETAIL_PDB 0x825da078 (old: FUN_00825ad0)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -173,7 +173,7 @@ struct FUN_00825ad0
     unsigned int uiFormID18;
     unsigned int uiFormID1C;
     unsigned int uiFormID20;
-    FUN_00825ad0(void* apOwner);
+    NonActorMagicCaster_View5(void* apOwner);
 };
 struct Vec3f
 {
@@ -184,7 +184,7 @@ struct Vec3f
 extern const float g_fConst010162c0;
 void* __fastcall Callee00439e90(void* p);
 void* __fastcall Callee0053d280(void* p);
-struct FUN_005762b0_cls
+struct TESObjectREFR_View190 // src: XBOX_RETAIL_PDB 0x8237f270 (old: FUN_005762b0_cls)
 {
     virtual void vf0()
     {}
@@ -210,7 +210,7 @@ struct FUN_005762b0_cls
     {}
     virtual void vf11()
     {}
-    virtual void vf12()
+    virtual void SetMapName()
     {}
     virtual void vf13()
     {}
@@ -242,7 +242,7 @@ struct FUN_005762b0_cls
     {}
     virtual void vf27()
     {}
-    virtual void vf28()
+    virtual void NiGPUProgramCache_Clear()
     {}
     virtual void vf29()
     {}
@@ -262,7 +262,7 @@ struct FUN_005762b0_cls
     {}
     virtual void vf37()
     {}
-    virtual void vf38()
+    virtual void PrintInfo()
     {}
     virtual void vf39()
     {}
@@ -304,11 +304,11 @@ struct FUN_005762b0_cls
     {}
     virtual void vf58()
     {}
-    virtual void vf59()
+    virtual void NiBlendAccumTransformInterpolator_GetValue()
     {}
     virtual void vf60()
     {}
-    virtual void vf61()
+    virtual void NiBSplineInterpolator_GetAllocatedSize()
     {}
     virtual void vf62()
     {}
@@ -446,43 +446,43 @@ struct FUN_005762b0_cls
     }
     int TESObjectREFR_GetLookingAtLocation(int a1);
 };
-struct FUN_009ac550_cls : Standin77900
+struct BGSExplosion_View9 : BGSExplosion_View10 // src: XBOX_RETAIL_PDB 0x8271dc30 (old: FUN_009ac550_cls)
 {
     char _pad[0x8b];
     float m_8C;
     float GetEffectiveValue();
 };
 extern int g_ae140Count;
-struct Ae140Vec
+struct NiPoint3_View163 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Ae140Vec)
 {
     int unk00;
     int unk04;
     int unk08;
-    Ae140Vec();
+    NiPoint3_View163();
 };
-extern Ae140Vec g_ae140Default;
-struct Ae140Base
+extern NiPoint3_View163 g_ae140Default;
+struct bhkUnaryAction_View10 // src: XBOX_RETAIL_PDB 0x822f2268 (old: Ae140Base)
 {
-    virtual ~Ae140Base();
+    virtual ~bhkUnaryAction_View10();
     int unk04;
     int unk08;
     int unk0c;
-    Ae140Base();
+    bhkUnaryAction_View10();
 };
-struct FUN_009ae140_cls : Ae140Base
+struct bhkLiquidAction_View : bhkUnaryAction_View10 // src: EXE 0x0108f1bc (old: FUN_009ae140_cls)
 {
-    virtual ~FUN_009ae140_cls();
+    virtual ~bhkLiquidAction_View();
     int m_10;
     float m_14;
     float m_18;
     float m_1c;
     float m_20;
-    Ae140Vec m_24;
-    Ae140Vec m_30;
+    NiPoint3_View163 m_24;
+    NiPoint3_View163 m_30;
     unsigned char m_3c;
 
     void Setup(unsigned int arInfo);
-    FUN_009ae140_cls(unsigned int aArg);
+    bhkLiquidAction_View(unsigned int aArg);
 };
 struct VectorHolder
 {
@@ -504,14 +504,14 @@ struct BaseObject
         hkpCdPointCollector_hkpCdPointCollector();
     }
 };
-struct FUN_009afaf0 : BaseObject
+struct hkpFixedBufferCdPointCollector_View2 : BaseObject // src: EXE 0x0108f288 (old: FUN_009afaf0)
 {
     VectorHolder first;
     VectorHolder second;
     VectorHolder third;
     VectorHolder fourth;
-    FUN_009afaf0(unsigned int firstValue, unsigned int secondValue);
-    virtual ~FUN_009afaf0();
+    hkpFixedBufferCdPointCollector_View2(unsigned int firstValue, unsigned int secondValue);
+    virtual ~hkpFixedBufferCdPointCollector_View2();
 };
 struct FUN_009afca0_holder
 {
@@ -554,12 +554,12 @@ struct CasterData
     void* pUnk1C;
     TESObjectREFR* pRef20;
 };
-struct GlobalObject_00633c90
+struct NiPointer_View // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: GlobalObject_00633c90)
 {
-    GlobalObject_00633c90(int v);
-    ~GlobalObject_00633c90();
+    NiPointer_View(int v);
+    ~NiPointer_View();
     int m_ptr;
-    GlobalObject_00633c90& operator=(void* p);
+    NiPointer_View& operator=(void* p);
 };
 struct GlobalObject_0096a2d0
 {
@@ -568,24 +568,24 @@ struct GlobalObject_0096a2d0
     int m_item;
     int m_next;
 };
-struct GlobalObject_0041a250
+struct BSSoundHandle_View // src: XBOX_DEBUG_PDB 0x824c4938 (old: GlobalObject_0041a250)
 {
-    GlobalObject_0041a250();
-    ~GlobalObject_0041a250();
+    BSSoundHandle_View();
+    ~BSSoundHandle_View();
     int m_00;
     int m_04;
     int m_08;
 };
-struct GlobalObject_0042f730
+struct NiPointer_View19 // src: XBOX_DEBUG_PDB 0x824e28c8 (old: GlobalObject_0042f730)
 {
-    GlobalObject_0042f730(void* p);
-    ~GlobalObject_0042f730();
+    NiPointer_View19(void* p);
+    ~NiPointer_View19();
     int m_ptr;
     void AssignRetainedObject(void* p);
 };
-struct GlobalObject_006815c0
+struct NiPoint3_View217 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: GlobalObject_006815c0)
 {
-    GlobalObject_006815c0();
+    NiPoint3_View217();
     float x;
     float y;
     float z;
@@ -605,17 +605,17 @@ struct Base2_9abf30
 {
     virtual void wvtbl00();
 };
-struct FUN_0092eb50 : Base1_9abf30, Base2_9abf30
+struct MobileObject_View17 : Base1_9abf30, Base2_9abf30 // src: XBOX_RETAIL_PDB 0x826b6980 (old: FUN_0092eb50)
 {
-    FUN_0092eb50();
-    virtual ~FUN_0092eb50();
+    MobileObject_View17();
+    virtual ~MobileObject_View17();
 };
 // When the reference's 3D is loaded, run a world update on its root node with the current time.
 extern float g_fB17A0CurrentTime;
-class B17A0UpdateData
+class NiUpdateData_View // src: XBOX_DEBUG_PDB 0x824fe278 (old: B17A0UpdateData)
 {
   public:
-    B17A0UpdateData(float fTime, bool m_bUpdateEnabled, bool bIsMultiThreaded);
+    NiUpdateData_View(float fTime, bool m_bUpdateEnabled, bool bIsMultiThreaded);
 
     float m_fTime;
     bool m_bUpdate;
@@ -627,17 +627,17 @@ class B17A0UpdateData
 class B17A0Node
 {
   public:
-    void Update(const B17A0UpdateData& kData);
+    void Update(const NiUpdateData_View& kData);
 };
 // FUN_009b2790 v01 - worker7 data round
-struct Holder0042f780
+struct NiPointer_View63 // src: XBOX_DEBUG_PDB 0x824e29a8 (old: Holder0042f780)
 {
     int m_00;
-    Holder0042f780* AssignRetainedObject(ActorCause* p);
+    NiPointer_View63* AssignRetainedObject(ActorCause* p);
 };
 struct HeadW7
 {
-    void* FUN_009ac910(unsigned int flags);
+    void* Explosion_ExplosionTarget_ScalarDeletingDestructor(unsigned int flags);
 };
 struct ListW7
 {
@@ -657,7 +657,7 @@ struct MatrixWater
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
     MatrixWater();
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
 };
 struct SaveX
 {
@@ -730,7 +730,7 @@ struct SceneX
     virtual void v61();
     virtual void v62();
     virtual void v63();
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
     void BSFadeNode_TurnFadeNodeOn();
     void NiAVObject_SetTranslate(const NiPoint3&);
     void UpdateProperties();
@@ -741,21 +741,21 @@ struct IdFlagState
     IdFlagState();
     ~IdFlagState();
     void operator=(const IdFlagState&);
-    bool FUN_00ad8ce0();
-    bool FUN_00ad8b60(float, float, float);
-    bool FUN_00ad8830(bool);
+    bool BSSoundHandle_IsValid();
+    bool BSSoundHandle_SetPosition(float, float, float);
+    bool BSSoundHandle_Play(bool);
 };
 struct AudioX
 {
     IdFlagState BSAudio_GetSoundHandleByEditorName(const char*, unsigned);
 };
 AudioX* BSAudio_QInstance();
-extern Setting DAT_011d0520, DAT_011d0280, DAT_011d0da4, DAT_011d0ce4, DAT_011d0a78, DAT_011c7ae8;
+extern Setting fExplosionImageSpaceSwapPower, fCameraShakeExplosionDistMult, fExplosionSplashRadius, sExplosionSplashParticles, iExplosionDebug, TESWaterSystem_bReflectExplosions; // src: XBOX_RETAIL_PDB 0x83019184 (old: DAT_011d0520)
 struct CellX
 {
     void RemoveReference(Explosion*);
     void AddReference(Explosion*, bool);
-    SceneX* FUN_005497a0();
+    SceneX* TESObjectCELL_DynamicNode();
     float TESObjectCELL_GetWaterHeight();
 };
 struct ActorProcX
@@ -829,7 +829,7 @@ struct ActorPtrX
 {
     Actor* Modelloader_GetReferencedThis();
 };
-extern Explosion* DAT_011dea3c;
+extern Explosion* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 struct ExtraX
 {
     void ExtraDataList_SetRadius(float);
@@ -838,26 +838,26 @@ struct HandlerX
 {
     void PlaceObjectReference(void*, const NiPoint3&, const NiPoint3&, CellX*, void*, int, int, int);
 };
-extern HandlerX* DAT_011c3f2c;
-extern ProcessLists DAT_011e0e80;
+extern HandlerX* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+extern ProcessLists ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 struct ListX
 {
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead(Explosion* const&);
 };
-extern ListX DAT_011c7b8c;
+extern ListX PlaceableWaterGroup_ExplosionsList; // src: XBOX_RETAIL_PDB 0x83067b98 (old: DAT_011c7b8c)
 struct TesX
 {
-    void FUN_00458e20(SceneX*, float);
+    void TES_AddTempDebugObject(SceneX*, float);
 };
-extern TesX* DAT_011dea10;
+extern TesX* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 SceneX* CreateOctahedron(float, const NiColorA*, int);
 void* TESImageSpaceModifier_GetExplosionInFace();
-void FUN_005299a0(void*, float, SceneX*);
+void ImageSpaceModifierInstanceForm_Trigger(void*, float, SceneX*);
 float ComputeSquaredRatioComplement(float, float);
 float FindTimeForNoteKey(SceneX*, const char*, const char*);
 void ShakeCamera(float, const NiPoint3&);
 float RandomFloatTwoPi();
-void BSTempEffectParticle_Spawn_00689210(CellX*, float, const char*, MatrixWater, NiPoint3, float, int, int);
+void BSTempEffectParticle_Spawn_2(CellX*, float, const char*, MatrixWater, NiPoint3, float, int, int);
 
 extern MemoryManager g_memoryManager;
 
@@ -1082,17 +1082,17 @@ struct __declspec(align(8)) LiquidResult
     unsigned high;
 };
 
-extern const unsigned DAT_01267b70, DAT_012043f8;
+extern const unsigned bhkNiCollisionObject_ms_RTTI, bhkCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe610 (old: DAT_01267b70)
 
 LiquidResult* __cdecl bhkWorldObject_GetProperty(LiquidResult*, void*, const void*);
 
-__declspec(noalias) LiquidVec& __cdecl FUN_00458620(LiquidVec*, const LiquidFour*);
+__declspec(noalias) LiquidVec& __cdecl HK2NI_2(LiquidVec*, const LiquidFour*);
 
 LiquidVec& __cdecl HK2NINS(LiquidVec*, const LiquidFour*);
 
-extern const LiquidVec DAT_011f426c, DAT_011a9484;
+extern const LiquidVec DAT_011f426c, NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 
-extern const LiquidFour DAT_01267e30;
+extern const LiquidFour hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 extern float DAT_011b2178, DAT_011b217c, DAT_011b2180, DAT_011b2184, DAT_011b2188, DAT_011b218c;
 
@@ -1374,7 +1374,7 @@ struct LiquidRigid
 
     void __thiscall OnTrigger(const LiquidFour&);
 
-    void __thiscall activate_00c9c1d0();
+    void __thiscall hkpEntity_activate();
 
     int __thiscall getNumConstraints();
 
@@ -1384,7 +1384,7 @@ struct LiquidRigid
 struct LiquidWorld
 {
     void __thiscall OnTrigger(const LiquidFour&);
-    void __thiscall activate_00c9c1d0();
+    void __thiscall hkpEntity_activate();
 };
 
 struct LiquidBody
@@ -1506,7 +1506,7 @@ struct LiquidBody
     __forceinline void CopyPosition(LiquidVec& out)
     {
         LiquidFour v;
-        FUN_00458620(&out, &GetPosition(v));
+        HK2NI_2(&out, &GetPosition(v));
     }
 };
 
@@ -1523,7 +1523,7 @@ struct LiquidMap
     __declspec(noalias) bool __thiscall FUN_00a53c30(LiquidTarget*, LiquidNode*&);
 };
 
-extern LiquidMap DAT_011b2190;
+extern LiquidMap bhkLiquidAction_LiquidListMap; // src: XBOX_RETAIL_PDB 0x83037158 (old: DAT_011b2190)
 
 struct LiquidActionCandidate
 {
@@ -1614,12 +1614,12 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
                 LiquidRigid* obj = body->object;
 
-                LiquidCast* found = bhkWorldObject_GetProperty(&lookup, obj, &DAT_01267b70)->object;
+                LiquidCast* found = bhkWorldObject_GetProperty(&lookup, obj, &bhkNiCollisionObject_ms_RTTI)->object;
 
                 if (found)
                 {
 
-                    LiquidOwner* other = found->FUN_00653290(&DAT_012043f8);
+                    LiquidOwner* other = found->FUN_00653290(&bhkCollisionObject_ms_RTTI);
 
                     if (other && other->unk08)
                     {
@@ -1642,7 +1642,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
             bool hasNormal = false;
 
-            LiquidFour velocity = object ? object->velocity : DAT_01267e30;
+            LiquidFour velocity = object ? object->velocity : hkVector4Zero;
 
             LiquidContact contact;
 
@@ -1683,7 +1683,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
                                 if (contact.NormalZ() < 0.5f)
                                 {
 
-                                    FUN_00458620(&position, &contact.position);
+                                    HK2NI_2(&position, &contact.position);
 
                                     HK2NINS(&normal, &contact.normal);
 
@@ -1758,7 +1758,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
                 LiquidNode* node = 0;
 
-                DAT_011b2190.FUN_00a53c30(target, node);
+                bhkLiquidAction_LiquidListMap.FUN_00a53c30(target, node);
 
                 for (; node; node = node->next)
                 {
@@ -1823,7 +1823,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
             {
 
                 float neg = -impulse;
-                LiquidVec push = DAT_011a9484 * neg;
+                LiquidVec push = NiPoint3_UNIT_Z * neg;
 
                 LiquidVec rotated = {
 
@@ -1860,7 +1860,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
                     body->Object_DoNothing();
 
-                    world->activate_00c9c1d0();
+                    world->hkpEntity_activate();
 
                     body->Object_DoNothing();
                 }

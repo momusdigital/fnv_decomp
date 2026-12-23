@@ -16,7 +16,7 @@
 #include "../../include/BGSTerrainManager.h"
 double FUN_00ec6054(double value);
 float ConvertDoubleResult(float value);
-unsigned long WaitForSingleObjectEx(long* value);
+unsigned long crt_WaitForSingleObjectEx(long* value);
 class WaitableObject
 {
 public:
@@ -65,7 +65,7 @@ class SoundHandleAudioAccess : public BSAudio
 {
 public:
     BSSoundHandle GetSoundHandleByEditorID(const char*, unsigned int);
-    BSSoundHandle GetSoundHandleByFormID_00ad73b0(unsigned int, unsigned int);
+    BSSoundHandle BSAudio_GetSoundHandleByNumericID(unsigned int, unsigned int);
     BSSoundHandle BSAudio_GetSoundHandleByEditorName(const char*, unsigned int);
 };
 
@@ -289,7 +289,7 @@ BGSDehydrationStage* BGSDehydrationStage::GetStage(unsigned int index)
 // pdb locals: pmessage
 void WaitableObject::NiRefObject_DecRefCount()
 {
-    if (!WaitForSingleObjectEx(&references))
+    if (!crt_WaitForSingleObjectEx(&references))
         vfn_0004();
 }
 // @fnv 0x004019d0
@@ -318,10 +318,11 @@ float sqrt_004019b0(float value)
     return ConvertDoubleResult(value);
 }
 // @fnv 0x004019a0
+// src: XBOX_RETAIL_PDB 0x8222c808
 // pdb: WaitForSingleObjectEx | waitforsingleobjectex.obj | retail, upstream name already matches, high
 // pdb params: hHandle, dwMilliseconds, bAlertable
 // pdb locals: TimeOut
-unsigned long WaitForSingleObjectEx(long* value)
+unsigned long crt_WaitForSingleObjectEx(long* value)
 {
     return InterlockedDecrement(value);
 }
@@ -558,29 +559,31 @@ bool TESObjectLIGH::Activate_0050e4b0(unsigned int a1, unsigned int a2, bool bFl
     return InvokeAction(a1, a2, bFlag, a4, a5);
 }
 
-struct Unk515010
+struct TESObjectBOOK_View // src: XBOX_RETAIL_PDB 0x8233b5a8 (old: Unk515010)
 {
     void InvokeAction(int, int, bool, int, int);
-    void ForwardToF670(int, int, bool, int, int);
+    void Activate(int, int, bool, int, int);
 };
 // Calls InvokeAction with the same five arguments, forwarding the call unchanged.
 // @fnv 0x00515010
-void Unk515010::ForwardToF670(int aiArg1, int aiArg2, bool abFlag, int aiArg4, int aiArg5)
+// src: XBOX_RETAIL_PDB 0x8233b5a8
+void TESObjectBOOK_View::Activate(int aiArg1, int aiArg2, bool abFlag, int aiArg4, int aiArg5)
 {
     InvokeAction(aiArg1, aiArg2, abFlag, aiArg4, aiArg5);
 }
 
-struct Dummy25750
+struct TESObjectWEAP_View7 // src: XBOX_RETAIL_PDB 0x82343ba8 (old: Dummy25750)
 {
     void InvokeAction(int, TESObjectREFR*, bool, int, int);
-    void CastToActorAndCall(int, TESObjectREFR*, bool, int, int);
+    void Activate(int, TESObjectREFR*, bool, int, int);
 };
 // Casts b to Actor and forwards all arguments to InvokeAction; the cast result is unused.
 // @fnv 0x00525750
+// src: XBOX_RETAIL_PDB 0x82343ba8
 // pdb: TESObjectWEAP::Activate | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aicount
 // pdb locals: pActionActor
-void Dummy25750::CastToActorAndCall(int apItemActivated, TESObjectREFR* apActionRef, bool abIdFlag, int apObjecttoGet, int aicount)
+void TESObjectWEAP_View7::Activate(int apItemActivated, TESObjectREFR* apActionRef, bool abIdFlag, int apObjecttoGet, int aicount)
 {
     Actor* actor = dynamic_cast<Actor*>(apActionRef);
     InvokeAction(apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aicount);
@@ -643,7 +646,7 @@ typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 // Extend it locally without duplicating its fields or virtual functions.
 struct CellDisplayNameAccess : public TESObjectCELL
 {
-    char* GetCellName();
+    char* TESObjectCELL_GetFormEditorID();
 };
 
 extern StartMenu TESObjectCELL_sDefaultCellName; // src: XBOX_RETAIL_PDB 0x011ca130 (old: g_011ca130)
@@ -652,8 +655,9 @@ struct CellExtra28
     char* ExtraDataList_GetEditorID();
 };
 // @fnv 0x00551740
+// src: XBOX_RETAIL_PDB 0x82364df8
 // pdb: TESObjectCELL::GetFormEditorID | TESObjectCELL.obj | retail, vtable slot, high
-char* CellDisplayNameAccess::GetCellName()
+char* CellDisplayNameAccess::TESObjectCELL_GetFormEditorID()
 {
     if (reinterpret_cast<CellExtra28*>(reinterpret_cast<char*>(this) + 0x28)->ExtraDataList_GetEditorID())
         return reinterpret_cast<CellExtra28*>(reinterpret_cast<char*>(this) + 0x28)->ExtraDataList_GetEditorID();
@@ -748,32 +752,32 @@ void PlayerActivationAccess::SetByteAt79a(unsigned char value)
     unk799[1] = value;
 }
 
-struct FUN_0067fb20_target
+struct PackageLocation_View18 // src: XBOX_RETAIL_PDB 0x8247f9d0 (old: FUN_0067fb20_target)
 {
-    void UpdateStoredValue();
+    void InitLoadGame();
 };
 
-struct FUN_006806e0_target
+struct PackageTarget_View5 // src: XBOX_RETAIL_PDB 0x82480548 (old: FUN_006806e0_target)
 {
     void ResolveTargetForm();
 };
 
-struct FUN_006796c0_shell
+struct TESPackage_View52 // src: XBOX_RETAIL_PDB 0x82477cd8 (old: FUN_006796c0_shell)
 {
     char padding_00_2c[0x2c];
-    FUN_0067fb20_target* m_2c;
-    FUN_006806e0_target* m_30;
+    PackageLocation_View18* m_2c;
+    PackageTarget_View5* m_30;
     void TESPackage_InitLoadGame();
 };
 
-// Calls UpdateStoredValue on m_2c and ResolveTargetForm on m_30 when each pointer is non-null.
+// Calls InitLoadGame on m_2c and ResolveTargetForm on m_30 when each pointer is non-null.
 // @fnv 0x006796c0
 // src: XBOX_PDB 0x006796c0
 // pdb: TESPackage::InitLoadGame | Package.obj | retail, vtable slot, high
-void FUN_006796c0_shell::TESPackage_InitLoadGame()
+void TESPackage_View52::TESPackage_InitLoadGame()
 {
     if (m_2c)
-        m_2c->UpdateStoredValue();
+        m_2c->InitLoadGame();
     if (m_30)
         m_30->ResolveTargetForm();
 }
@@ -844,19 +848,19 @@ void FUN_00401130_cls::CallUnk08(int aiArg)
     Unk_08(aiArg);
 }
 
-class FUN_00401150_cls
+class TESForm_View12 // src: XBOX_DEBUG_PDB 0x824a02d8 (old: FUN_00401150_cls)
 {
   public:
-    void FUN_00401170();
+    void TESForm_GetFormType();
     void TESForm_GetSavedFormType();
 };
 
 // @fnv 0x00401150
 // src: XBOX_PDB 0x00401150
 // pdb: TESForm::GetSavedFormType | BGSDehydration.obj | debug, upstream name already matches, high
-void FUN_00401150_cls::TESForm_GetSavedFormType()
+void TESForm_View12::TESForm_GetSavedFormType()
 {
-    this->FUN_00401170();
+    this->TESForm_GetFormType();
 }
 
 extern "C" void* __cdecl FUN_00ec43fb(unsigned int, int, const void*, const void*, int);
@@ -1116,7 +1120,7 @@ extern PlayerCharacter* _g_thePlayer;
 
 class GameSettingCollection;
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting282;
+extern SettingT<GameSettingCollection> fKarmaModStealing; // src: XBOX_RETAIL_PDB 0x83015d40 (old: originalRuntimeFloatSetting282)
 
 unsigned int GetKarmaLevelFor(float afKarma);
 
@@ -1160,7 +1164,7 @@ bool TESActivatableItem::BGSNote_Activate(RefrAccess* apItemActivated, TESObject
             }
         }
         if (bStolen)
-            _g_thePlayer->ModifyKarmaForTheft((int)*originalRuntimeFloatSetting282.Float());
+            _g_thePlayer->ModifyKarmaForTheft((int)*fKarmaModStealing.Float());
         _g_thePlayer->ModifyKarmaForStolenItem(this, 1);
         apItemActivated->Disable();
         return true;
@@ -1428,13 +1432,13 @@ struct ActivationRef
     virtual void Slot223();
     virtual float GroundOffset();
     float Actor_GetEyeLevel();
-    ActivationProcess* FUN_008d8520();
+    ActivationProcess* BSShaderNoLightingProperty_GetBaseTexture();
     void SetByteAt79a(bool);
-    ActivationAction* FUN_00950a60(int, int);
+    ActivationAction* PlayerCharacter_GetAnimation_2(int, int);
     bool ActivateWithActorCheck(ActivationRef*, ActivationRef*, bool, int, int);
 };
-extern ActivationRef* DAT_011dea3c;
-extern ActivationRef* DAT_011e0788;
+extern ActivationRef* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern ActivationRef* pCurrentWater; // src: XBOX_RETAIL_PDB 0x830796dc (old: DAT_011e0788)
 void TESIdleManager_SetUsedItem(ActivationRef*);
 void TESIdleManager_SetUsedItemActivate(int);
 void TESIdleManager_SetUsedItemLevel(int);
@@ -1467,18 +1471,18 @@ bool ActivationRef::ActivateWithActorCheck(ActivationRef* apItemActivated, Activ
             mode = 1;
         }
         TESIdleManager_SetUsedItemLevel(mode);
-        bool permitted6 = actor->FUN_008d8520()->CanActivate(actor, 0, 3, 1, 0, 1);
+        bool permitted6 = actor->BSShaderNoLightingProperty_GetBaseTexture()->CanActivate(actor, 0, 3, 1, 0, 1);
         TESIdleManager_SetUsedItem(0);
         TESIdleManager_SetUsedItemActivate(0);
         TESIdleManager_SetUsedItemLevel(-1);
         if (!permitted6)
             return false;
-        if (apActionRef == DAT_011dea3c && permitted6)
+        if (apActionRef == crt_pPlayer && permitted6)
         {
-            DAT_011e0788 = form_;
-            DAT_011dea3c->SetByteAt79a(true);
-            DAT_011dea3c->FUN_00950a60(1, 1)->Animation_ClearGroup(0.0f);
-            DAT_011dea3c->FUN_00950a60(0, 1)->Animation_ClearGroup(0.0f);
+            pCurrentWater = form_;
+            crt_pPlayer->SetByteAt79a(true);
+            crt_pPlayer->PlayerCharacter_GetAnimation_2(1, 1)->Animation_ClearGroup(0.0f);
+            crt_pPlayer->PlayerCharacter_GetAnimation_2(0, 1)->Animation_ClearGroup(0.0f);
         }
     }
     return form_->Activate(apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aiCount);
@@ -1579,7 +1583,7 @@ struct RefLike
 
 
 
-extern Setting g_011d4810;
+extern Setting sObjectInUse; // src: XBOX_RETAIL_PDB 0x8301a184 (old: g_011d4810)
 extern float DAT_010162c0;
 
 // No shared VATS.h yet; inventorychanges.cpp identifies 0x009c8950 as the VATS reset.
@@ -1588,7 +1592,7 @@ struct VATS
 {
     void Reset(bool a1, bool a2);
 };
-extern VATS DAT_011f2250;
+extern VATS pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 
 bool QueueUIMessage(const char* apText, int aiIcon, const char* apSound, const char* apUnk, float afTime, bool abUnk);
 void Interface_QueueMenuCreate(int a1, int a2, int a3, int a4, int a5, int a6);
@@ -1648,7 +1652,7 @@ bool DialogueStarter::BGSTalkingActivator_Activate(RefLike* apItemActivated, Ref
         ExtraHolder* kPHolder = apItemActivated->GetExtraList()->ExtraDataList_GetTalkingActorExtra();
         if (kPHolder && kPHolder->unk0C)
         {
-            QueueUIMessage(g_011d4810.String(), 0, 0, 0, DAT_010162c0, 0);
+            QueueUIMessage(sObjectInUse.String(), 0, 0, 0, DAT_010162c0, 0);
             return false;
         }
     }
@@ -1677,7 +1681,7 @@ bool DialogueStarter::BGSTalkingActivator_Activate(RefLike* apItemActivated, Ref
     {
         if ((void*)apActionRef == (void*)_g_thePlayer)
         {
-            DAT_011f2250.Reset(0, 0);
+            pVATS.Reset(0, 0);
             Interface_QueueMenuCreate(4, (int)pSpeakerActor, 0, unk90, 1, 0);
         }
         else
@@ -1727,18 +1731,18 @@ struct Calendar
 {
     int Calendar_GetSeason();
 };
-extern "C" Calendar DAT_011de7b8;
+extern "C" Calendar appCalendar; // src: XBOX_RETAIL_PDB 0x83077c94 (old: DAT_011de7b8)
 
-extern "C" Setting DAT_011c856c;
-extern "C" Setting DAT_011c8590;
-extern "C" Actor* DAT_011dea3c;
+extern "C" Setting TESFlora_sFloraSuccessMessage; // src: XBOX_RETAIL_PDB 0x830010d0 (old: DAT_011c856c)
+extern "C" Setting TESFlora_sFloraFailureMessage; // src: XBOX_RETAIL_PDB 0x830010dc (old: DAT_011c8590)
+extern "C" Actor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 int BSStringT_char_SPrintF(BSStringT<char>*, const char*, ...);
 bool QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 void Interface_PlayMenuSound(int);
 struct Action
 {
     int state;
-    bool TryAddTopic(TopicInfo*, TESObjectREFR*, int, int, int);
+    bool TESFlora_Activate(TopicInfo*, TESObjectREFR*, int, int, int);
 };
 struct Prefix
 {
@@ -1754,10 +1758,11 @@ struct TopicAction : Prefix
 };
 // Checks the TopicInfo and actor, rolls a dialogue chance, adds the topic to the actor and queues a message when the actor is the player.
 // @fnv 0x00508a40
+// src: XBOX_RETAIL_PDB 0x823309a8
 // pdb: TESFlora::Activate | TESFlora.obj | retail, string-set bridge, high
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjectToGet, aiCount
 // pdb locals: pactor, bsuccess, ichance, pScript, pingr, pExtra, pref, soundHand, tempstring
-bool Action::TryAddTopic(TopicInfo* apItemActivated, TESObjectREFR* apActionRef, int abIdFlag, int apObjectToGet, int aiCount)
+bool Action::TESFlora_Activate(TopicInfo* apItemActivated, TESObjectREFR* apActionRef, int abIdFlag, int apObjectToGet, int aiCount)
 {
     Actor* actor = dynamic_cast<Actor*>(apActionRef);
     if (apItemActivated && actor)
@@ -1769,7 +1774,7 @@ bool Action::TryAddTopic(TopicInfo* apItemActivated, TESObjectREFR* apActionRef,
         {
             unsigned char chance =
                 reinterpret_cast<TopicAction*>(reinterpret_cast<char*>(this) - offsetof(TopicAction, action))
-                    ->FUN_00508d90(DAT_011de7b8.Calendar_GetSeason());
+                    ->FUN_00508d90(appCalendar.Calendar_GetSeason());
             if (chance > 0 && DialogueRandom() % 100 < chance)
                 success = true;
         }
@@ -1787,9 +1792,9 @@ bool Action::TryAddTopic(TopicInfo* apItemActivated, TESObjectREFR* apActionRef,
                 if (extra && !extra->ExtraDataList_GetScript())
                 {
                     extra->ExtraDataList_SetScript(pScript);
-                    extra->ExtraDataList_SetScriptLocals(extra->ExtraDataList_GetScript()->FUN_005abf60());
+                    extra->ExtraDataList_SetScriptLocals(extra->ExtraDataList_GetScript()->Script_CloneLocals());
                     TESObjectREFR* temporary = new TESObjectREFR;
-                    pScript->FUN_005ac1e0(temporary, extra->ExtraDataList_GetScriptLocals(), 0, false);
+                    pScript->Script_Run(temporary, extra->ExtraDataList_GetScriptLocals(), 0, false);
                 }
                 actor->AddItem(script, extra, true);
             }
@@ -1797,19 +1802,19 @@ bool Action::TryAddTopic(TopicInfo* apItemActivated, TESObjectREFR* apActionRef,
             {
                 actor->TESObjectREFR_AddBoundObjectItem(script, 0, true);
             }
-            if (actor == DAT_011dea3c)
+            if (actor == crt_pPlayer)
             {
                 BSStringT<char> sound;
-                BSStringT_char_SPrintF(&sound, DAT_011c856c.FUN_00403df0(), script->name.TESModel_GetModel());
+                BSStringT_char_SPrintF(&sound, TESFlora_sFloraSuccessMessage.Setting_String_2(), script->name.TESModel_GetModel());
                 QueueUIMessage(sound.String(), 0, 0, 0, 2.0f, false);
                 BSSoundHandle message;
                 message = static_cast<SoundHandleAudioAccess*>(BSAudio::BSAudio_QInstance())->BSAudio_GetSoundHandleByEditorName("ITMPickupOrganic", 0x120);
                 message.Play(false);
             }
         }
-        else if (actor == DAT_011dea3c)
+        else if (actor == crt_pPlayer)
         {
-            QueueUIMessage(DAT_011c8590.FUN_00403df0(), 0, 0, 0, 2.0f, false);
+            QueueUIMessage(TESFlora_sFloraFailureMessage.Setting_String_2(), 0, 0, 0, 2.0f, false);
             Interface_PlayMenuSound(29);
         }
         apItemActivated->TESForm_SetEmpty(true);
@@ -1826,9 +1831,9 @@ struct ActionData
     unsigned short count;
     unsigned char type;
     void* FurnitureMark_ctor(unsigned char);
-    unsigned int FUN_005094b0();
+    unsigned int FurnitureMark_QNumber();
 };
-bool FUN_005094f0(unsigned int);
+bool TESFurniture_IsSleepMarker(unsigned int);
 struct ActorState
 {
     bool MagicTarget_HasDamageHealthEffect();
@@ -2166,13 +2171,13 @@ struct ActionManager
     bool ProcessLists_AreHostilActorsNear(int);
     bool IsFlagged();
 };
-extern ActionManager DAT_011e0e80;
+extern ActionManager ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 struct GlobalObject_0040c150
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern GlobalObject_0040c150 g_011d2898, g_011d20ac, g_011d421c, g_011d384c, g_011d252c, g_011d1e0c;
-extern const char g_011cba18_arg1[];
+extern GlobalObject_0040c150 sNoSleepInOwnedBed, sNoWaitInCell, sNoSleepTrespass, sNoSleepHostileActorsNear, sNoSleepInRadiation, sNoSleepTakingHealthDamage; // src: XBOX_RETAIL_PDB 0x8301a178 (old: g_011d2898)
+extern const char sRepTitlePosOneNegTwoIcon_arg1[];
 extern const char DAT_0118a23c;
 bool QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 void Interface_CreateSleepMenu(int);
@@ -2199,38 +2204,38 @@ bool ActionHandler::TESFurniture_Activate(ActionReference* apItemActivated, Acti
         data.FurnitureMark_ctor(255);
         if (!apItemActivated->TESObjectREFR_GetClosestFreeMarker((unsigned int)apActionRef->GetActionEntry(), 1, 1, &data, &result, 1))
             return false;
-        if (FUN_005094f0(data.FUN_005094b0()))
+        if (TESFurniture_IsSleepMarker(data.FurnitureMark_QNumber()))
         {
             bool handled = false;
             if (apItemActivated->GetOwner() && !apItemActivated->CanBeUsed((Actor*)actor, true))
             {
                 if (actor == (ActionActor*)_g_thePlayer)
                 {
-                    QueueUIMessage(g_011d2898.FUN_00403df0(), 0, g_011cba18_arg1, 0, 2.0f, false);
+                    QueueUIMessage(sNoSleepInOwnedBed.Setting_String_2(), 0, sRepTitlePosOneNegTwoIcon_arg1, 0, 2.0f, false);
                     return false;
                 }
             }
             else if (actor == (ActionActor*)_g_thePlayer &&
                      ((ActionActor*)_g_thePlayer)->FUN_008d6f30()->TESObjectCELL_GetCantWaitHere())
             {
-                QueueUIMessage(g_011d20ac.FUN_00403df0(), 0, g_011cba18_arg1, 0, 2.0f, false);
+                QueueUIMessage(sNoWaitInCell.Setting_String_2(), 0, sRepTitlePosOneNegTwoIcon_arg1, 0, 2.0f, false);
                 return false;
             }
             else if (((ActionActor*)_g_thePlayer)->IsActionBlocked())
             {
-                QueueUIMessage(g_011d421c.FUN_00403df0(), 0, g_011cba18_arg1, 0, 2.0f, false);
+                QueueUIMessage(sNoSleepTrespass.Setting_String_2(), 0, sRepTitlePosOneNegTwoIcon_arg1, 0, 2.0f, false);
             }
-            else if (DAT_011e0e80.ProcessLists_AreHostilActorsNear(((ActionActor*)_g_thePlayer)->TESObjectREFR_GetInterior()))
+            else if (ReferenceProcessLists.ProcessLists_AreHostilActorsNear(((ActionActor*)_g_thePlayer)->TESObjectREFR_GetInterior()))
             {
-                QueueUIMessage(g_011d384c.FUN_00403df0(), 0, g_011cba18_arg1, 0, 2.0f, false);
+                QueueUIMessage(sNoSleepHostileActorsNear.Setting_String_2(), 0, sRepTitlePosOneNegTwoIcon_arg1, 0, 2.0f, false);
             }
-            else if (DAT_011e0e80.IsFlagged())
+            else if (ReferenceProcessLists.IsFlagged())
             {
-                QueueUIMessage(g_011d252c.FUN_00403df0(), 0, g_011cba18_arg1, 0, 2.0f, false);
+                QueueUIMessage(sNoSleepInRadiation.Setting_String_2(), 0, sRepTitlePosOneNegTwoIcon_arg1, 0, 2.0f, false);
             }
             else if (((ActionActor*)_g_thePlayer)->state.MagicTarget_HasDamageHealthEffect())
             {
-                QueueUIMessage(g_011d1e0c.FUN_00403df0(), 0, g_011cba18_arg1, 0, 2.0f, false);
+                QueueUIMessage(sNoSleepTakingHealthDamage.Setting_String_2(), 0, sRepTitlePosOneNegTwoIcon_arg1, 0, 2.0f, false);
             }
             else
             {
@@ -2258,14 +2263,14 @@ struct ActivateActor;
 struct ActivateReference;
 struct LockScript
 {
-    int FUN_004309e0(ActivateReference*);
-    bool FUN_00430ae0();
+    int REFR_LOCK_GetLockLevel(ActivateReference*);
+    bool REFR_LOCK_IsBroken();
 };
 struct ActivateExtra
 {
     int unk00, unk04, unk08;
     LockScript* script;
-    void FUN_00517360();
+    void ExtraLock_UnLockDoor();
 };
 struct KeyName
 {
@@ -2292,7 +2297,7 @@ struct ActivateLock
 {
     int unk00;
     ActivateKey* key;
-    bool FUN_005021a0();
+    bool REFR_LOCK_IsLocked();
 };
 struct ActivateAnimation
 {
@@ -2596,12 +2601,12 @@ struct ActivateActor
     virtual void slot133();
     virtual bool IsActor();
     bool Actor_HasObjects(ActivateKey*, int, int, int, int*);
-    ActivateActorAction* FUN_008d8520();
-    void FUN_008bfa40(ActivateReference*, int, int, int, int);
+    ActivateActorAction* BSShaderNoLightingProperty_GetBaseTexture();
+    void Actor_StealAlarm(ActivateReference*, int, int, int, int);
 };
 struct ActivateSound
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
 };
 struct ActivateComponent
 {
@@ -2650,22 +2655,22 @@ struct ActivateObject
 BSAudio* BSAudio_QInstance();
 struct ActivateMessage
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern ActivateMessage DAT_011d5110, DAT_011d276c;
-extern ActivateActor* DAT_011dea3c;
-extern ActivateReference* DAT_011c92d0;
-extern ActivateKey* DAT_011ca268;
+extern ActivateMessage sOpenWithKey, sImpossibleLock; // src: XBOX_RETAIL_PDB 0x8301c554 (old: DAT_011d5110)
+extern ActivateActor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern ActivateReference* pstaticcontainer; // src: XBOX_RETAIL_PDB 0x83069284 (confidence: medium) (old: DAT_011c92d0)
+extern ActivateKey* pLockpick; // src: XBOX_RETAIL_PDB 0x8306a34c (old: DAT_011ca268)
 extern char DAT_0102b13c[], DAT_0102b108[], DAT_0102b0d0[];
 extern float DAT_010162c0;
 int BSsprintf(char*, unsigned int, const char*, ...);
 void DispatchMessageToSink(const char*, int, const char*, int, float, int);
-void FUN_005e58f0(int, ActivateActor*, float*);
+void BGSEntryPoint_HandleEntryPoint(int, ActivateActor*, float*);
 void Interface_CreateLockPickMenu(ActivateReference*, int, int);
 void TESIdleManager_SetUsedItem(ActivateKey*);
 void TESIdleManager_SetUsedItemActivate(int);
 void TESIdleManager_SetUsedItemLevel(int);
-int FUN_0047b250(ActivateReference*);
+int BGSOpenCloseForm_GetOpenState(ActivateReference*);
 void BGSOpenCloseForm_HandleActivate(ActivateReference*, ActivateActor*, int);
 
 // @fnv 0x00516dc0
@@ -2681,44 +2686,44 @@ bool ActivateObject::TESObjectCONT_Activate(ActivateReference* apItemActivated, 
     if (actor2)
     {
         bool allowed3 = false;
-        if (apActionRef != (TESObjectREFR*)DAT_011dea3c)
+        if (apActionRef != (TESObjectREFR*)crt_pPlayer)
             allowed3 = apItemActivated->TESObjectREFR_IsAnOwner(actor2, true);
         ActivateLock* lock = apItemActivated->TESObjectREFR_GetLock();
-        if (lock && lock->FUN_005021a0() && !allowed3)
+        if (lock && lock->REFR_LOCK_IsLocked() && !allowed3)
         {
-            bool hasSkeletonKey = actor2->Actor_HasObjects(DAT_011ca268, 0, 1, 0, &found8);
+            bool hasSkeletonKey = actor2->Actor_HasObjects(pLockpick, 0, 1, 0, &found8);
             if (lock->key && actor2->Actor_HasObjects(lock->key, 0, 1, 0, &found8))
             {
-                if (!DAT_011c92d0 && actor2 == DAT_011dea3c)
+                if (!pstaticcontainer && actor2 == crt_pPlayer)
                 {
-                    DAT_011c92d0 = apItemActivated;
+                    pstaticcontainer = apItemActivated;
                     ActivateExtra* unlocked = apItemActivated->TESObjectREFR_GetExtraLock();
                     if (unlocked)
                     {
-                        unlocked->FUN_00517360();
+                        unlocked->ExtraLock_UnLockDoor();
                         apItemActivated->TESObjectREFR_AddLockChange();
                     }
                     static_cast<SoundHandleAudioAccess*>(BSAudio_QInstance())->GetSoundHandleByEditorID(DAT_0102b13c, 0x121).Play(false);
                     {
                         char message[256];
-                        BSsprintf(message, 255, DAT_011d5110.FUN_00403df0(), lock->key->name.TESModel_GetModel());
+                        BSsprintf(message, 255, sOpenWithKey.Setting_String_2(), lock->key->name.TESModel_GetModel());
                         DispatchMessageToSink(message, 0, DAT_0102b108, 0, DAT_010162c0, 0);
-                        DAT_011c92d0->TESObjectREFR_Activate(DAT_011dea3c, 0, 0, 1);
-                        DAT_011c92d0 = 0;
+                        pstaticcontainer->TESObjectREFR_Activate(crt_pPlayer, 0, 0, 1);
+                        pstaticcontainer = 0;
                         return true;
                     }
                 }
             }
-            else if (!DAT_011c92d0)
+            else if (!pstaticcontainer)
             {
-                if (actor2 == DAT_011dea3c)
+                if (actor2 == crt_pPlayer)
                 {
                     ActivateExtra* locked = apItemActivated->TESObjectREFR_GetExtraLock();
                     float level2 = 0;
-                    FUN_005e58f0(32, DAT_011dea3c, &level2);
-                    if (locked && (locked->script->FUN_004309e0(apItemActivated) == 5 || locked->script->FUN_00430ae0()))
+                    BGSEntryPoint_HandleEntryPoint(32, crt_pPlayer, &level2);
+                    if (locked && (locked->script->REFR_LOCK_GetLockLevel(apItemActivated) == 5 || locked->script->REFR_LOCK_IsBroken()))
                     {
-                        DispatchMessageToSink(DAT_011d276c.FUN_00403df0(), 0, DAT_0102b0d0, 0, DAT_010162c0, 0);
+                        DispatchMessageToSink(sImpossibleLock.Setting_String_2(), 0, DAT_0102b0d0, 0, DAT_010162c0, 0);
                     }
                     else
                         Interface_CreateLockPickMenu(apItemActivated, 0, 0);
@@ -2728,33 +2733,33 @@ bool ActivateObject::TESObjectCONT_Activate(ActivateReference* apItemActivated, 
                     ActivateAnimation* animation = actor2->GetAnimation();
                     if (animation)
                         animation->Animation_SpecialIdleFree(1, 0);
-                    TESIdleManager_SetUsedItem(DAT_011ca268);
+                    TESIdleManager_SetUsedItem(pLockpick);
                     TESIdleManager_SetUsedItemActivate(1);
                     TESIdleManager_SetUsedItemLevel(1);
-                    actor2->FUN_008d8520()->Action(actor2, 0, 2, 1, 0, 1);
+                    actor2->BSShaderNoLightingProperty_GetBaseTexture()->Action(actor2, 0, 2, 1, 0, 1);
                     TESIdleManager_SetUsedItem(0);
                     TESIdleManager_SetUsedItemActivate(0);
                     TESIdleManager_SetUsedItemLevel(-1);
                     ActivateExtra* npcLock2 = apItemActivated->TESObjectREFR_GetExtraLock();
                     if (npcLock2)
                     {
-                        npcLock2->FUN_00517360();
+                        npcLock2->ExtraLock_UnLockDoor();
                         apItemActivated->TESObjectREFR_AddLockChange();
                     }
                 }
             }
             return false;
         }
-        if (actor2 != DAT_011dea3c && FUN_008ce390() && apItemActivated && apItemActivated->GetScene())
+        if (actor2 != crt_pPlayer && FUN_008ce390() && apItemActivated && apItemActivated->GetScene())
         {
-            BSSoundHandle sound = static_cast<SoundHandleAudioAccess*>(BSAudio_QInstance())->GetSoundHandleByFormID_00ad73b0(FUN_008ce390()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x102u);
+            BSSoundHandle sound = static_cast<SoundHandleAudioAccess*>(BSAudio_QInstance())->BSAudio_GetSoundHandleByNumericID(FUN_008ce390()->TESForm_GetFormID(), 0x102u);
             ActivatePoint position = *apItemActivated->GetPosition();
             sound.SetPosition(position.x, position.y, position.z);
             sound.Play(false);
         }
-        if (actor2 == DAT_011dea3c)
+        if (actor2 == crt_pPlayer)
         {
-            if (FUN_0047b250(apItemActivated) == 1)
+            if (BGSOpenCloseForm_GetOpenState(apItemActivated) == 1)
                 activation.Activate(apItemActivated, actor2);
             else
                 BGSOpenCloseForm_HandleActivate(apItemActivated, actor2, 0);
@@ -2765,7 +2770,7 @@ bool ActivateObject::TESObjectCONT_Activate(ActivateReference* apItemActivated, 
             if (apObjecttoGet)
                 apItemActivated->Activate(apObjecttoGet, 0, aicount, 0, 0, actor2, 0, 0, 1, 0);
             if (actor2->IsActor() && !apItemActivated->TESObjectREFR_IsAnOwner(actor2, true) && apItemActivated->TESObjectREFR_GetOwner())
-                actor2->FUN_008bfa40(apItemActivated, apObjecttoGet, aicount, 1, extra);
+                actor2->Actor_StealAlarm(apItemActivated, apObjecttoGet, aicount, 1, extra);
         }
         return true;
     }
@@ -2778,7 +2783,7 @@ struct ResolveBase
     void TESPackage_InitLoadGame();
 };
 TESForm* TESForm_GetFormByNumericID(unsigned int formID);
-struct FUN_009f2220_obj : ResolveBase
+struct FleePackage_View2 : ResolveBase // src: XBOX_RETAIL_PDB 0x82758ef8 (old: FUN_009f2220_obj)
 {
     int unk00;
     int unk04;
@@ -2827,7 +2832,7 @@ struct FUN_009f2220_obj : ResolveBase
 // @fnv 0x009f2220
 // pdb: FleePackage::InitLoadGame | FleePackage.obj | retail, vtable slot, high
 // pdb locals: plist, iteleportDoorID, plastList, iactorRunToID, iactorID, pactor
-void FUN_009f2220_obj::ResolveReferences()
+void FleePackage_View2::ResolveReferences()
 {
     TESPackage_InitLoadGame();
     BSSimpleList<TESObjectREFR*>* iter5 = &refList;
@@ -2925,7 +2930,7 @@ struct Animation
 struct PlayerView
 {
     void SetByteAt79a(bool);
-    Animation* FUN_00950a60(bool);
+    Animation* PlayerCharacter_GetAnimation_2(bool);
     ExtraView* BSFile_GetDevice();
 };
 // Shared Actor supplies the layout; its 0x008c0ec0 changed-unit dispatcher is not declared yet.
@@ -2940,9 +2945,9 @@ struct RefView
 };
 int GetFlagMask(int);
 void BGSOpenCloseForm_HandleActivate(ActivationRef*, ActivationRef*, int);
-int FUN_0047b250(ActivationRef*);
+int BGSOpenCloseForm_GetOpenState(ActivationRef*);
 void FalloutRadio_ActivateRadio(ActivationRef*, bool);
-struct FUN_005113f0_shell
+struct TESObjectACTI_View // src: XBOX_RETAIL_PDB 0x82337a30 (old: FUN_005113f0_shell)
 {
     int unk00;
     int unk04;
@@ -2987,7 +2992,7 @@ struct FUN_005113f0_shell
 // pdb: TESObjectACTI::Activate | TESObjectACTI.obj | retail, upstream name already matches, high
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aicount
 // pdb locals: pActionActor, bstoreSoundLoopOnPlayer, fitemz, banim, factz, ilevel, iloopFlags, psoundNode, apos, sndHandle, bturnOn, estate
-bool FUN_005113f0_shell::TESObjectACTI_Activate(ActivationRef* apItemActivated, ActivationRef* apActionRef, bool abIdFlag, int apObjecttoGet, int aicount)
+bool TESObjectACTI_View::TESObjectACTI_Activate(ActivationRef* apItemActivated, ActivationRef* apActionRef, bool abIdFlag, int apObjecttoGet, int aicount)
 {
     ActivationRef* h = 0;
     bool p = false;
@@ -3008,19 +3013,19 @@ bool FUN_005113f0_shell::TESObjectACTI_Activate(ActivationRef* apItemActivated, 
         else
             AB = 1;
         TESIdleManager_SetUsedItemLevel(AB);
-        bool i = h->FUN_008d8520()->CanActivate(h, 0, 3, 1, 0, 1);
+        bool i = h->BSShaderNoLightingProperty_GetBaseTexture()->CanActivate(h, 0, 3, 1, 0, 1);
         TESIdleManager_SetUsedItem(0);
         TESIdleManager_SetUsedItemActivate(0);
         TESIdleManager_SetUsedItemLevel(-1);
         if (!i && unk80)
             return false;
-        if (apActionRef == DAT_011dea3c && i)
+        if (apActionRef == crt_pPlayer && i)
         {
-            DAT_011e0788 = unk80;
-            ((PlayerView*)DAT_011dea3c)->SetByteAt79a(true);
+            pCurrentWater = unk80;
+            ((PlayerView*)crt_pPlayer)->SetByteAt79a(true);
             p = true;
-            ((PlayerView*)DAT_011dea3c)->FUN_00950a60(true)->Animation_ClearGroup(true, 0.0f);
-            ((PlayerView*)DAT_011dea3c)->FUN_00950a60(false)->Animation_ClearGroup(true, 0.0f);
+            ((PlayerView*)crt_pPlayer)->PlayerCharacter_GetAnimation_2(true)->Animation_ClearGroup(true, 0.0f);
+            ((PlayerView*)crt_pPlayer)->PlayerCharacter_GetAnimation_2(false)->Animation_ClearGroup(true, 0.0f);
         }
         if (!((RefView*)apItemActivated)->TESObjectREFR_IsAnOwner(h, true))
             ((ChangedUnitDialogueDispatch*)h)->Actor_TrespassAlarm(apItemActivated, ((RefView*)apItemActivated)->TESObjectREFR_GetOwner(), -1);
@@ -3037,7 +3042,7 @@ bool FUN_005113f0_shell::TESObjectACTI_Activate(ActivationRef* apItemActivated, 
         BSSoundHandle AB =
             AudioView::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(GetEffectShader_00407820()->TESSound_GetFilename(), i | 0x40000102, GetEffectShader_00407820());
         if (p)
-            ((PlayerView*)DAT_011dea3c)->BSFile_GetDevice()->ExtraDataList_SetActivateLoopSound(&AB);
+            ((PlayerView*)crt_pPlayer)->BSFile_GetDevice()->ExtraDataList_SetActivateLoopSound(&AB);
         AB.SetPosition(h.x, h.y, h.z);
         AB.SetObjectToFollow(reinterpret_cast<NiAVObject*>(((NodeView*)apItemActivated)->Node()));
         AB.Play(false);
@@ -3048,7 +3053,7 @@ bool FUN_005113f0_shell::TESObjectACTI_Activate(ActivationRef* apItemActivated, 
     if (BGSProjectile_GetExplosion())
     {
         bool h = false;
-        int p = FUN_0047b250(apItemActivated);
+        int p = BGSOpenCloseForm_GetOpenState(apItemActivated);
         if (p == 1 || p == 2)
             h = true;
         FalloutRadio_ActivateRadio(apItemActivated, h);
@@ -3072,7 +3077,7 @@ struct AAIdle
 };  // +0x0e
 struct AAEntry
 {
-    int FUN_0041ca90();
+    int TESPackage_GetPackType();
     bool FUN_00670f90();
 };
 struct AAPackageNode
@@ -3081,18 +3086,18 @@ struct AAPackageNode
 };
 struct AAPackageData
 {
-    int FUN_0041ca90();
+    int TESPackage_GetPackType();
     AAPackageNode* TESPackage_GetPackageSchedule();
 };
 struct AAInventory
 {
     AAEntry* ExtraDataList_GetPackageExtra();
     int ExtraDataList_GetPackageExtraTarget(int iA, int iB, int iC);
-    void AllocateStorage_0041c930(AAEntry* apPack, int aiIndex, int apRef);
+    void ExtraDataList_SetPackageExtra(AAEntry* apPack, int aiIndex, int apRef);
 };
 struct AAPackage
 {
-    int FUN_0041ca90();
+    int TESPackage_GetPackType();
 };
 
 class AAProcess
@@ -3784,7 +3789,7 @@ class AAActor
     int unk[33];
     AAAnimData m_kAnim;  // +0x88
 
-    AAProcess* FUN_008d8520();
+    AAProcess* BSShaderNoLightingProperty_GetBaseTexture();
     AAInventory* BSFile_GetDevice();
     bool Actor_IsUnConscious();
     int GameSettingCollection_File();
@@ -3795,17 +3800,17 @@ class AAActor
     bool GetEssential();
     AAValueHolder* FUN_004181e0();
     bool Actor_IsInCombat();
-    bool FUN_004997b0();
+    bool Actor_IsSneaking();
     bool FUN_00566950();
-    bool GetGhost_008ace90();
+    bool Actor_GetGhost();
     bool Actor_CanTalk();
-    void StartDialog(void* pkSceneVal, int iA, int iB);
-    bool FUN_008b3bb0();
+    void TESObjectREFR_SayForceGoodbyeGreetingToPlayer(void* pkSceneVal, int iA, int iB);
+    bool Actor_IsPathingComplete();
     void Actor_StopAttack();
     void Actor_ForceIdleAnimation();
-    TESPackage* FUN_009344a0();
+    TESPackage* MobileObject_GetCurrentPackage();
     void Actor_RequestRotate(AAPoint kPos, int iFlag);
-    bool FUN_009336c0();
+    bool MobileObject_IsinDialogue();
 };
 
 struct AASceneNode
@@ -3814,9 +3819,9 @@ struct AASceneNode
 };
 struct AAScene
 {
-    AASceneNode* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    bool FUN_0083c7b0();
-    bool NextResponse_0083c7e0();
+    AASceneNode* TESForm_GetFormID();
+    bool DialogueItem_FirstResponse();
+    bool DialogueItem_NextResponse();
     ~AAScene();
 };
 struct AASceneList
@@ -3826,11 +3831,11 @@ struct AASceneList
 
 struct AAString
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 struct AAMenuMode
 {
-    bool FUN_00867d60();
+    bool Calendar_GetDay();
 };
 struct AAMusic
 {
@@ -3841,10 +3846,10 @@ struct AASound
     void FUN_00ad8780(int iFlag);
 };
 
-extern AAString DAT_011d210c;
-extern AAString DAT_011d2538;
-extern AAString DAT_011d2394;
-extern AAMenuMode DAT_011de7b8;
+extern AAString sNoTalkUnConscious; // src: XBOX_RETAIL_PDB 0x8301ced8 (old: DAT_011d210c)
+extern AAString sNoTalkFleeing; // src: XBOX_RETAIL_PDB 0x8301cee4 (old: DAT_011d2538)
+extern AAString sNoPickpocketAgain; // src: XBOX_RETAIL_PDB 0x8301cef0 (old: DAT_011d2394)
+extern AAMenuMode appCalendar; // src: XBOX_RETAIL_PDB 0x83077c94 (old: DAT_011de7b8)
 
 AASound* BSAudio_QInstance();
 int FUN_00ec623a(char* pcBuffer, const char* pcFormat, ...);
@@ -3857,7 +3862,7 @@ int Interface_GetMenuModeType();
 class AAHandler
 {
   public:
-    char FUN_0059f3a0();
+    char TESCreature_GetCreatureType();
     bool OnActivate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef, int abIdFlag, TESBoundObject* apObjecttoGet,
                     int aicount);
 };
@@ -3879,34 +3884,34 @@ bool AAHandler::OnActivate(TESObjectREFR* apItemActivated, TESObjectREFR* apActi
     AAActor* pkActorVal = (AAActor*)dynamic_cast<Actor*>(apItemActivated);
     if (!pkActorVal || !pkActivator || pkActorVal->IsInCombat())
         return false;
-    AAProcess* pkProcessRef = pkActorVal->FUN_008d8520();
+    AAProcess* pkProcessRef = pkActorVal->BSShaderNoLightingProperty_GetBaseTexture();
     if (!pkProcessRef)
         return false;
     if (pkProcessRef && pkProcessRef->StopIdleAnimation() && !pkActorVal->IsDead(0))
         return false;
     if (pkProcessRef && pkProcessRef->GetQueuedFurniture())
         return false;
-    AAPackageData* pkActivatorPackageTmp = pkActivator->FUN_008d8520()->GetPackageData();
+    AAPackageData* pkActivatorPackageTmp = pkActivator->BSShaderNoLightingProperty_GetBaseTexture()->GetPackageData();
     AAPackageData* pkPackageCur = pkProcessRef->GetPackageData();
-    if (pkActivator && pkActivator != (AAActor*)DAT_011dea3c)
+    if (pkActivator && pkActivator != (AAActor*)crt_pPlayer)
     {
         AAEntry* pkEntryCur = pkActivator->BSFile_GetDevice()->ExtraDataList_GetPackageExtra();
-        if (pkEntryCur && pkEntryCur->FUN_0041ca90() == 0xf)
+        if (pkEntryCur && pkEntryCur->TESPackage_GetPackType() == 0xf)
         {
             AAInventory* pkInventory = pkActorVal->BSFile_GetDevice();
-            pkActivator->BSFile_GetDevice()->AllocateStorage_0041c930(pkEntryCur, 4, pkInventory->ExtraDataList_GetPackageExtraTarget(0, 0, 0));
-            pkActorVal->FUN_008d8520()->GiveItem(pkActivator, pkEntryCur);
+            pkActivator->BSFile_GetDevice()->ExtraDataList_SetPackageExtra(pkEntryCur, 4, pkInventory->ExtraDataList_GetPackageExtraTarget(0, 0, 0));
+            pkActorVal->BSShaderNoLightingProperty_GetBaseTexture()->GiveItem(pkActivator, pkEntryCur);
             if (pkEntryCur->FUN_00670f90())
-                pkActivator->TakeItem(pkEntryCur, DAT_011de7b8.FUN_00867d60());
+                pkActivator->TakeItem(pkEntryCur, appCalendar.Calendar_GetDay());
             pkActorVal->SetFlag(0x80000000);
         }
     }
     int iTopic = 0;
     if (pkActorVal->Actor_IsUnConscious() || pkActorVal->IsIncapacitated() || pkActorVal->GameSettingCollection_File() == 6)
     {
-        if (FUN_0059f3a0() != 6)
+        if (TESCreature_GetCreatureType() != 6)
         {
-            FUN_00ec623a(acMessage, s_szNameFormat, pkActorVal->TESObjectREFR_GetFullName(), DAT_011d210c.FUN_00403df0());
+            FUN_00ec623a(acMessage, s_szNameFormat, pkActorVal->TESObjectREFR_GetFullName(), sNoTalkUnConscious.Setting_String_2());
             DispatchMessageToSink(acMessage, 0, s_szSurprisedIcon, 0, 2.0f, 0);
         }
         return false;
@@ -3914,80 +3919,80 @@ bool AAHandler::OnActivate(TESObjectREFR* apItemActivated, TESObjectREFR* apActi
     else if (pkActorVal->Actor_IsFleeing(0))
     {
         AAFaction* pkFaction = pkActorVal->GetCrimeFaction();
-        if (!pkFaction || !pkFaction->CombatController_IsActoraCombatTarget((AAActor*)DAT_011dea3c) || ((AAActor*)DAT_011dea3c)->GetBlocked())
+        if (!pkFaction || !pkFaction->CombatController_IsActoraCombatTarget((AAActor*)crt_pPlayer) || ((AAActor*)crt_pPlayer)->GetBlocked())
         {
-            FUN_00ec623a(acMessage, s_szNameFormat, pkActorVal->TESObjectREFR_GetFullName(), DAT_011d2538.FUN_00403df0());
+            FUN_00ec623a(acMessage, s_szNameFormat, pkActorVal->TESObjectREFR_GetFullName(), sNoTalkFleeing.Setting_String_2());
             DispatchMessageToSink(acMessage, 0, s_szSadIcon, 0, 2.0f, 0);
             return false;
         }
     }
     else if (pkActorVal->IsDead(0))
     {
-        if (pkActivator == (AAActor*)DAT_011dea3c)
+        if (pkActivator == (AAActor*)crt_pPlayer)
             Interface_QueueMenuCreate(1, apItemActivated, 0, 0, 1, 0);
         else if (apObjecttoGet && !dynamic_cast<TESNPC*>(apObjecttoGet))
             ((AAActor*)apItemActivated)->ActivateItem(apObjecttoGet, 0, aicount, 0, 0, pkActivator, 0, 0, 1, 0);
     }
-    else if (pkActivator != (AAActor*)DAT_011dea3c && pkActivator->IsHostileTo(pkActorVal, 0, &iTopic, 0))
+    else if (pkActivator != (AAActor*)crt_pPlayer && pkActivator->IsHostileTo(pkActorVal, 0, &iTopic, 0))
     {
-        pkActivator->FUN_008d8520()->SetDialogueActor(pkActivator, pkActorVal, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0);
+        pkActivator->BSShaderNoLightingProperty_GetBaseTexture()->SetDialogueActor(pkActivator, pkActorVal, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0);
     }
-    else if (pkActivator == (AAActor*)DAT_011dea3c && pkActorVal->IsIncapacitated() && pkActorVal->GetEssential())
+    else if (pkActivator == (AAActor*)crt_pPlayer && pkActorVal->IsIncapacitated() && pkActorVal->GetEssential())
     {
         return false;
     }
     else if (pkActorVal->FUN_004181e0()->m_kValues.IsEssential() && !pkActorVal->Actor_IsInCombat() &&
-             pkActivator == (AAActor*)DAT_011dea3c &&
+             pkActivator == (AAActor*)crt_pPlayer &&
              ((pkActorVal->IsIncapacitated() && !pkActorVal->GetEssential()) ||
-              (((AAActor*)DAT_011dea3c)->FUN_004997b0() && !pkActorVal->FUN_00566950())) &&
-             !pkActorVal->GetGhost_008ace90())
+              (((AAActor*)crt_pPlayer)->Actor_IsSneaking() && !pkActorVal->FUN_00566950())) &&
+             !pkActorVal->Actor_GetGhost())
     {
-        if (!pkActorVal->IsIncapacitated() && pkActorVal->FUN_008d8520()->IsArrested())
+        if (!pkActorVal->IsIncapacitated() && pkActorVal->BSShaderNoLightingProperty_GetBaseTexture()->IsArrested())
         {
-            FUN_00ec623a(acMessage, s_szNameFormat, pkActorVal->TESObjectREFR_GetFullName(), DAT_011d2394.FUN_00403df0());
+            FUN_00ec623a(acMessage, s_szNameFormat, pkActorVal->TESObjectREFR_GetFullName(), sNoPickpocketAgain.Setting_String_2());
             DispatchMessageToSink(acMessage, 0, s_szSadIcon, 0, 2.0f, 0);
             return false;
         }
         else
             Interface_QueueMenuCreate(1, apItemActivated, 0, 0, 2, 0);
     }
-    else if (pkActorVal->Actor_CanTalk() || pkActivator != (AAActor*)DAT_011dea3c)
+    else if (pkActorVal->Actor_CanTalk() || pkActivator != (AAActor*)crt_pPlayer)
     {
-        if (pkActorVal->FUN_00566950() && apActionRef == (TESObjectREFR*)DAT_011dea3c)
+        if (pkActorVal->FUN_00566950() && apActionRef == (TESObjectREFR*)crt_pPlayer)
         {
             if (CompanionWheelMenu_GetShouldCompanionWheelOpen(pkActorVal))
                 Interface_QueueMenuCreate(8, apItemActivated, 0, 0, 0, 0);
             return false;
         }
-        AASceneList* pkScenes = pkActivator == (AAActor*)DAT_011dea3c ? GetTopicSubTypeName(0, 0) : 0;
-        AAScene* pkSceneVal = pkScenes ? pkScenes->TESTopic_CreateDialogueItem(pkActorVal, (AAActor*)DAT_011dea3c, 0, 0, 0) : 0;
-        if (pkSceneVal && pkSceneVal->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESTopic_IsRemappedRumors() && pkSceneVal->FUN_0083c7b0() &&
-            !pkSceneVal->NextResponse_0083c7e0())
-            pkActorVal->StartDialog(pkScenes, 0, 0);
+        AASceneList* pkScenes = pkActivator == (AAActor*)crt_pPlayer ? GetTopicSubTypeName(0, 0) : 0;
+        AAScene* pkSceneVal = pkScenes ? pkScenes->TESTopic_CreateDialogueItem(pkActorVal, (AAActor*)crt_pPlayer, 0, 0, 0) : 0;
+        if (pkSceneVal && pkSceneVal->TESForm_GetFormID()->TESTopic_IsRemappedRumors() && pkSceneVal->DialogueItem_FirstResponse() &&
+            !pkSceneVal->DialogueItem_NextResponse())
+            pkActorVal->TESObjectREFR_SayForceGoodbyeGreetingToPlayer(pkScenes, 0, 0);
         else if (!pkSceneVal)
             return false;
-        else if (pkActorVal->Actor_IsInCombat() && pkActivator == (AAActor*)DAT_011dea3c && pkActorVal->FUN_00566950())
+        else if (pkActorVal->Actor_IsInCombat() && pkActivator == (AAActor*)crt_pPlayer && pkActorVal->FUN_00566950())
         {
-            ((AAMusic*)&DAT_011f2250)->QuitVATSPlayback(0, 0);
+            ((AAMusic*)&pVATS)->QuitVATSPlayback(0, 0);
             Interface_QueueMenuCreate(4, pkActorVal, 0, 0, 1, 0);
         }
         else if (pkActorVal && (!pkActorVal->Actor_IsInCombat() || pkActorVal->IsIncapacitated()) &&
-                 (pkActivator != (AAActor*)DAT_011dea3c || !pkActorVal->GetSitSleepState() ||
+                 (pkActivator != (AAActor*)crt_pPlayer || !pkActorVal->GetSitSleepState() ||
                   pkActorVal->GetSitSleepState() == 9 || pkActorVal->GetSitSleepState() == 4 ||
-                  (pkActorVal->FUN_008d8520()->GetCurrentIdle() &&
-                   pkActorVal->FUN_008d8520()->GetCurrentIdle()->m_ucType > 0x13)))
+                  (pkActorVal->BSShaderNoLightingProperty_GetBaseTexture()->GetCurrentIdle() &&
+                   pkActorVal->BSShaderNoLightingProperty_GetBaseTexture()->GetCurrentIdle()->m_ucType > 0x13)))
         {
             int iDialogueTopic = 0;
             TESObjectREFR* pkSpeaker = 0;
-            if (pkActivator == (AAActor*)DAT_011dea3c)
+            if (pkActivator == (AAActor*)crt_pPlayer)
             {
-                if (!pkActorVal->FUN_008b3bb0())
-                    pkActorVal->FUN_008d8520()->StopIdle(pkActorVal);
+                if (!pkActorVal->Actor_IsPathingComplete())
+                    pkActorVal->BSShaderNoLightingProperty_GetBaseTexture()->StopIdle(pkActorVal);
                 pkActivator->Actor_StopAttack();
                 pkActorVal->Actor_StopAttack();
                 pkSpeaker = apItemActivated;
-                if (pkActorVal->GetCurrentTalkTarget() == (AAActor*)DAT_011dea3c && pkPackageCur &&
-                    !pkPackageCur->FUN_0041ca90())
+                if (pkActorVal->GetCurrentTalkTarget() == (AAActor*)crt_pPlayer && pkPackageCur &&
+                    !pkPackageCur->TESPackage_GetPackType())
                 {
                     if (pkPackageCur->TESPackage_GetPackageSchedule() && !pkPackageCur->TESPackage_GetPackageSchedule()->FUN_00726070())
                         pkProcessRef->SetConversationState(pkActivator, 2);
@@ -4000,66 +4005,66 @@ bool AAHandler::OnActivate(TESObjectREFR* apItemActivated, TESObjectREFR* apActi
                 pkActivator->Actor_ForceIdleAnimation();
                 if (pkProcessRef->GetMovementState() != 9)
                 {
-                    ((AAMusic*)&DAT_011f2250)->QuitVATSPlayback(0, 0);
+                    ((AAMusic*)&pVATS)->QuitVATSPlayback(0, 0);
                     AAActor* pkTarget = pkActivator;
-                    if (pkTarget == (AAActor*)DAT_011dea3c)
+                    if (pkTarget == (AAActor*)crt_pPlayer)
                         pkTarget = pkActorVal;
                     Interface_QueueMenuCreate(4, pkTarget, iDialogueTopic, 0, 1, 0);
                 }
                 else
-                    pkActorVal->StartConversation((AAActor*)DAT_011dea3c, 0, 0, 1, 0, 0, 0, 0, 0);
+                    pkActorVal->StartConversation((AAActor*)crt_pPlayer, 0, 0, 1, 0, 0, 0, 0, 0);
             }
-            else if (Interface_GetMenuModeType() != 0x3f1 && pkActorVal == (AAActor*)DAT_011dea3c)
+            else if (Interface_GetMenuModeType() != 0x3f1 && pkActorVal == (AAActor*)crt_pPlayer)
             {
-                if (!pkActorVal->FUN_008d8520()->CanTalkTo(pkActivator))
+                if (!pkActorVal->BSShaderNoLightingProperty_GetBaseTexture()->CanTalkTo(pkActivator))
                     return false;
                 BSAudio_QInstance()->FUN_00ad8780(4);
                 pkActivator->Actor_StopAttack();
                 pkActorVal->Actor_StopAttack();
                 pkSpeaker = (TESObjectREFR*)pkActivator;
-                DialoguePackage* pkDialogueOld = dynamic_cast<DialoguePackage*>(pkActivator->FUN_009344a0());
+                DialoguePackage* pkDialogueOld = dynamic_cast<DialoguePackage*>(pkActivator->MobileObject_GetCurrentPackage());
                 if (pkDialogueOld)
                     iDialogueTopic = pkDialogueOld->topic;
                 if (pkActivatorPackageTmp->TESPackage_GetPackageSchedule() && !pkActivatorPackageTmp->TESPackage_GetPackageSchedule()->FUN_00726070())
-                    pkActivator->FUN_008d8520()->SetConversationState(pkActivator, 2);
+                    pkActivator->BSShaderNoLightingProperty_GetBaseTexture()->SetConversationState(pkActivator, 2);
                 else
-                    pkActivator->FUN_008d8520()->SetConversationState(pkActivator, 1);
+                    pkActivator->BSShaderNoLightingProperty_GetBaseTexture()->SetConversationState(pkActivator, 1);
                 pkActorVal->m_kAnim.InterruptCast();
                 pkActorVal->Actor_ForceIdleAnimation();
                 pkActivator->Actor_ForceIdleAnimation();
-                ((AAMusic*)&DAT_011f2250)->QuitVATSPlayback(0, 0);
+                ((AAMusic*)&pVATS)->QuitVATSPlayback(0, 0);
                 AAActor* pkTarget2 = pkActivator;
-                if (pkTarget2 == (AAActor*)DAT_011dea3c)
+                if (pkTarget2 == (AAActor*)crt_pPlayer)
                     pkTarget2 = pkActorVal;
                 Interface_QueueMenuCreate(4, pkTarget2, iDialogueTopic, 0, 1, 0);
             }
             else
             {
-                if (pkActorVal != pkActivator && pkActorVal->FUN_009344a0() &&
-                    ((AAPackage*)pkActorVal->FUN_009344a0())->FUN_0041ca90() != 1 &&
-                    ((AAPackage*)pkActorVal->FUN_009344a0())->FUN_0041ca90() != 2)
+                if (pkActorVal != pkActivator && pkActorVal->MobileObject_GetCurrentPackage() &&
+                    ((AAPackage*)pkActorVal->MobileObject_GetCurrentPackage())->TESPackage_GetPackType() != 1 &&
+                    ((AAPackage*)pkActorVal->MobileObject_GetCurrentPackage())->TESPackage_GetPackType() != 2)
                     pkProcessRef->SetConversationState(pkActorVal, 1);
                 if (pkActorVal != pkActivator && !pkActorVal->GetSitSleepState())
                     pkActorVal->Actor_RequestRotate(pkActivator->GetPos(), 0);
-                if (!pkActivator->FUN_009336c0())
+                if (!pkActivator->MobileObject_IsinDialogue())
                 {
                     if (pkActivatorPackageTmp->TESPackage_GetPackageSchedule() && !pkActivatorPackageTmp->TESPackage_GetPackageSchedule()->FUN_00726070())
-                        pkActivator->FUN_008d8520()->SetConversationState(pkActivator, 2);
+                        pkActivator->BSShaderNoLightingProperty_GetBaseTexture()->SetConversationState(pkActivator, 2);
                     else
-                        pkActivator->FUN_008d8520()->SetConversationState(pkActivator, 1);
+                        pkActivator->BSShaderNoLightingProperty_GetBaseTexture()->SetConversationState(pkActivator, 1);
                     if (pkActivator->StartConversation(pkActorVal, 0, 0, 1, 0, 0, 0, 0, 0))
                     {
-                        pkActivator->FUN_008d8520()->SetConversationState(pkActivator, 2);
+                        pkActivator->BSShaderNoLightingProperty_GetBaseTexture()->SetConversationState(pkActivator, 2);
                         pkProcessRef->SetConversationState(pkActorVal, 2);
                     }
                 }
                 else
-                    pkActivator->FUN_008d8520()->SetConversationState(pkActivator, 1);
+                    pkActivator->BSShaderNoLightingProperty_GetBaseTexture()->SetConversationState(pkActivator, 1);
             }
         }
         delete pkSceneVal;
     }
-    else if (pkActorVal->FUN_00566950() && apActionRef == (TESObjectREFR*)DAT_011dea3c)
+    else if (pkActorVal->FUN_00566950() && apActionRef == (TESObjectREFR*)crt_pPlayer)
     {
         if (CompanionWheelMenu_GetShouldCompanionWheelOpen(pkActorVal))
             Interface_QueueMenuCreate(8, apItemActivated, 0, 0, 0, 0);
@@ -4188,9 +4193,9 @@ struct S_005805c0_Object
     virtual void v003(StageRecordData* stageData, int value08, int value0c, float value10, int value14) = 0;
 };
 
-void __cdecl FUN_005e58f0(int value, S_005805c0_Arg* object, float* amount);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int value, S_005805c0_Arg* object, float* amount);
 
-struct S_005805c0_Owner
+struct TESWaterForm_View2 // src: XBOX_RETAIL_PDB 0x8239a078 (old: S_005805c0_Owner)
 {
     virtual void v000() = 0;
     int unk004;
@@ -4297,7 +4302,7 @@ struct S_005805c0_Owner
 // pdb: TESWaterForm::Activate | TESWaterForm.obj | retail, upstream name already matches, high
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aiCount
 // pdb locals: pmc, feffectivenessMult
-bool S_005805c0_Owner::TESWaterForm_Activate(int apItemActivated, S_005805c0_Arg* apActionRef, int abIdFlag, float apObjecttoGet, int aiCount)
+bool TESWaterForm_View2::TESWaterForm_Activate(int apItemActivated, S_005805c0_Arg* apActionRef, int abIdFlag, float apObjecttoGet, int aiCount)
 {
     if (this->unk178 != 0 && apActionRef != 0)
     {
@@ -4307,7 +4312,7 @@ bool S_005805c0_Owner::TESWaterForm_Activate(int apItemActivated, S_005805c0_Arg
             float amount = 1.0f;
             if (apActionRef->v100())
             {
-                FUN_005e58f0(0x1a, apActionRef, &amount);
+                BGSEntryPoint_HandleEntryPoint(0x1a, apActionRef, &amount);
             }
 
             target->v003(static_cast<StageRecordData*>(this->unk178), 0, 0, amount, 1);

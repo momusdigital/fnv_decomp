@@ -13,8 +13,8 @@ public:
 
     NiPoint3* GetVertices();
     unsigned int GetPointerByFlag(unsigned int);
-    void* FUN_006626f0(unsigned int flags);
-    void UpdateFields_00662720();
+    void* BSFaceGenBaseMorphExtraData_ScalarDeletingDestructor(unsigned int flags);
+    void BSFaceGenBaseMorphExtraData_Destructor();
 
     static const NiRTTI ms_kRTTI;
 

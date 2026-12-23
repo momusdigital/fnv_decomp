@@ -48,7 +48,7 @@ struct CStringArgument
     BSSimpleList<ScriptReferencedObject*>* BSFile_GetDevice();
     bool ScriptCompileData_GetReferencedObject(ScriptToken*, bool, bool);
 };
-TESForm* FUN_00483a00(const char*);
+TESForm* TESForm_GetFormByEditorID(const char*);
 TESForm* TESForm_GetFormByNumericID(unsigned int);
 unsigned int BSstrtoul(const char*, char**, int);
 void ReportScriptError(CStringArgument*, const char*, ...);
@@ -92,10 +92,10 @@ bool CStringArgument::ScriptCompileData_GetReferencedObject(ScriptToken* apCurre
             }
             if (!result)
             {
-                reference->pForm = FUN_00483a00(apCurrentWord->name);
+                reference->pForm = TESForm_GetFormByEditorID(apCurrentWord->name);
                 if (reference->pForm)
                 {
-                    if (reference->pForm->FUN_00401170() == 3)
+                    if (reference->pForm->TESForm_GetFormType() == 3)
                         reference->pForm = 0;
                     else
                         result = true;
@@ -115,7 +115,7 @@ bool CStringArgument::ScriptCompileData_GetReferencedObject(ScriptToken* apCurre
             if (result && runtimeMode != 1)
             {
                 TESObjectREFR* refr = dynamic_cast<TESObjectREFR*>(reference->pForm);
-                if (refr && !refr->TESObjectREFR_GetRefPersists_005653d0())
+                if (refr && !refr->TESObjectREFR_GetRefPersists_2())
                 {
                     ReportScriptError(this, "Non-persistent reference '%s' cannot be used in a script.", apCurrentWord->name);
                     result = false;
@@ -185,7 +185,7 @@ struct CompileVariables
 
 struct CompileScript
 {
-    signed char FUN_005ac6a0(const char*, CompileVariable*);
+    signed char Script_FindVariable(const char*, CompileVariable*);
 };
 
 struct CompileState
@@ -198,7 +198,7 @@ struct CompileState
     bool partial;
     CompileVariables* ComputeValue_005a8080();
     bool ScriptCompileData_GetReferencedObject(CompileWord*, bool, bool);
-    ScriptReferencedObject* GetNodeValue(unsigned);
+    ScriptReferencedObject* ScriptCompileData_GetReferencedObject_2(unsigned);
 };
 
 struct CompileLine
@@ -243,7 +243,7 @@ int BSstricmp(const char*, const char*);
 
 void ReportScriptError(CompileState*, const char*, ...);
 
-int FUN_00406d30(char*, unsigned, const char*);
+int BSstrcpy(char*, unsigned, const char*);
 
 void* FUN_00401460(void*, const void*, unsigned);
 
@@ -255,7 +255,7 @@ bool ScriptCompiler_CheckParentheses(const char*, unsigned);
 
 void ScriptCompiler_SkipWhiteSpace(const char*, unsigned*);
 
-CompileCommand* FUN_005b1120(int);
+CompileCommand* ScriptCompiler_GetFunctionDef(int);
 
 struct CompileOperand
 {
@@ -282,7 +282,7 @@ struct CompileExpression
     CompileOperands operands;
     CompileExpression();
     ~CompileExpression();
-    char* ConvertToPostfix(char*, int*);
+    char* CExpression_InfixToPostfix(char*, int*);
     int Modelloader_GetReferencedThis();
 };
 
@@ -368,7 +368,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
 
                         CompileLine parametersLine;
 
-                        FUN_00406d30(parametersLine.input, 512, apScriptLine->input + apScriptLine->inputOffset);
+                        BSstrcpy(parametersLine.input, 512, apScriptLine->input + apScriptLine->inputOffset);
 
                         parametersLine.outputSize = 0;
 
@@ -435,7 +435,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
 
             variableInfo0->name.Set(variableName1, 0);
 
-            if (apScript->FUN_005ac6a0(variableInfo0->name.String(), variableInfo0))
+            if (apScript->Script_FindVariable(variableInfo0->name.String(), variableInfo0))
             {
             }
             else
@@ -518,7 +518,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
             ReportScriptError(apCompileData, missingSetExpression);
             return false;
         }
-        expressionCodeVal9 = expression5.ConvertToPostfix(setText20, &setLength1);
+        expressionCodeVal9 = expression5.CExpression_InfixToPostfix(setText20, &setLength1);
 
         if (expression5.Modelloader_GetReferencedThis())
         {
@@ -553,7 +553,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
         if (!branchLength10)
             return false;
 
-        expressionCodeVal9 = expression5.ConvertToPostfix(branchText7, &branchLength10);
+        expressionCodeVal9 = expression5.CExpression_InfixToPostfix(branchText7, &branchLength10);
 
         if (expression5.Modelloader_GetReferencedThis())
         {
@@ -598,7 +598,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
         break;
 
     default: {
-        CompileCommand* command = FUN_005b1120(apScriptLine->kind);
+        CompileCommand* command = ScriptCompiler_GetFunctionDef(apScriptLine->kind);
 
         if (!command)
         {
@@ -614,7 +614,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
             }
             if (command->requiresReference && apScriptLine->refIndex > 0)
             {
-                ScriptReferencedObject* ref2 = apCompileData->GetNodeValue(apScriptLine->refIndex);
+                ScriptReferencedObject* ref2 = apCompileData->ScriptCompileData_GetReferencedObject_2(apScriptLine->refIndex);
 
                 TESObjectREFR* object = dynamic_cast<TESObjectREFR*>(ref2->pForm);
 

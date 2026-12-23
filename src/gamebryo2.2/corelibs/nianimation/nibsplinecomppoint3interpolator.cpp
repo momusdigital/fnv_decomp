@@ -73,17 +73,17 @@ bool __fastcall NiBSplineCompPoint3Interpolator_IsEqual(NiBSplineCompPoint3Inter
     return true;
 }
 
-void __stdcall FUN_00a50960(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
-// Grows the string array if it is full, then appends the string returned by _FUN_00a7d330(g_011f4014) at the current size index.
+void __stdcall NiBSplinePoint3Interpolator_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_2(const char*);
+// Grows the string array if it is full, then appends the string returned by NiGetViewerString_2(g_011f4014) at the current size index.
 // @fnv 0x00a51480
 // src: XBOX_PDB 0x00a51480
 // pdb: NiBSplineCompPoint3Interpolator::GetViewerStrings | NiBSplineCompPoint3Interpolator.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiBSplineCompPoint3Interpolator_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a50960(pkStrings);
-    char* pszStr = _FUN_00a7d330((const char*)NiBSplineCompPoint3Interpolator_ms_RTTI);
+    NiBSplinePoint3Interpolator_GetViewerStrings(pkStrings);
+    char* pszStr = NiGetViewerString_2((const char*)NiBSplineCompPoint3Interpolator_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMaxSize;
     if (uiSize >= uiMax)

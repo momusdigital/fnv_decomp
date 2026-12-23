@@ -4,9 +4,9 @@
 int __cdecl FUN_00ec3bad(int);
 // Replaces the integer pointed to by p with the result of calling FUN_00ec3bad on its current value.
 // @fnv 0x00401080
-// src: XBOX_PDB 0x00401080
+// src: XBOX_DEBUG_PDB 0x824a01a0 (was XBOX_PDB)
 // pdb: BGSDehydrationStageData::BGSDehydrationStageData | BGSDehydration.obj | debug, object-file run extension, low
-void BSEndian_00401080(int* piValue)
+void BSEndian_2(int* piValue)
 {
     int* q = piValue;
     *q = FUN_00ec3bad(*q);
@@ -55,11 +55,11 @@ struct ByteArg
     unsigned char c;
 };
 bool TESForm_QEndianSwapOnSave();
-void BSEndian_00401080(int* p, ByteArg b);
+void BSEndian_2(int* p, ByteArg b);
 void BSEndian_00407a90(short* p, ByteArg b);
 void* memcpy(void* dst, const void* src, unsigned int n);
 
-struct Owner69c4c0
+struct NavMeshBounds_View7 // src: XBOX_RETAIL_PDB 0x82495960 (old: Owner69c4c0)
 {
     Vec3i m_kPointA;
     Vec3i m_kPointB;
@@ -72,7 +72,7 @@ struct Owner69c4c0
 // pdb: NavMeshBounds::FillBoundsChunk | NavMeshBounds.obj | debug, object-file gap fill, medium
 // pdb params: apChunkBuffer
 // pdb locals: temppoint, stempshort, ptriarray, itempsize, pptarray, itempcount, i, j
-void Owner69c4c0::WriteToBuffer(char* apBuffer)
+void NavMeshBounds_View7::WriteToBuffer(char* apBuffer)
 {
     unsigned short w;
     Vec3i v;
@@ -87,18 +87,18 @@ void Owner69c4c0::WriteToBuffer(char* apBuffer)
     v = m_kPointA;
     if (TESForm_QEndianSwapOnSave())
     {
-        BSEndian_00401080(&v.x, ByteArg());
-        BSEndian_00401080(&v.y, ByteArg());
-        BSEndian_00401080(&v.z, ByteArg());
+        BSEndian_2(&v.x, ByteArg());
+        BSEndian_2(&v.y, ByteArg());
+        BSEndian_2(&v.z, ByteArg());
     }
     memcpy(apBuffer, &v, 12);
     apBuffer += 12;
     v = m_kPointB;
     if (TESForm_QEndianSwapOnSave())
     {
-        BSEndian_00401080(&v.x, ByteArg());
-        BSEndian_00401080(&v.y, ByteArg());
-        BSEndian_00401080(&v.z, ByteArg());
+        BSEndian_2(&v.x, ByteArg());
+        BSEndian_2(&v.y, ByteArg());
+        BSEndian_2(&v.z, ByteArg());
     }
     memcpy(apBuffer, &v, 12);
     apBuffer += 12;
@@ -126,9 +126,9 @@ void Owner69c4c0::WriteToBuffer(char* apBuffer)
         {
             for (i3 = 0; i3 < count2; i3++)
             {
-                BSEndian_00401080(&arr[i3].x, ByteArg());
-                BSEndian_00401080(&arr[i3].y, ByteArg());
-                BSEndian_00401080(&arr[i3].z, ByteArg());
+                BSEndian_2(&arr[i3].x, ByteArg());
+                BSEndian_2(&arr[i3].y, ByteArg());
+                BSEndian_2(&arr[i3].z, ByteArg());
             }
         }
         memcpy(apBuffer, arr, bytes5);

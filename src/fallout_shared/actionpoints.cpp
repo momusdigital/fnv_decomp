@@ -97,7 +97,7 @@ int ActionPoints_GetAttackAction(int aeWeaponType)
     return result;
 }
 
-extern StartMenu* DAT_0119bb50[];
+extern StartMenu* pActionPointsString[]; // src: XBOX_RETAIL_PDB 0x8301e0f8 (old: DAT_0119bb50)
 
 // @fnv 0x0066ddc0
 // src: COMMUNITY 0x0066ddc0
@@ -105,5 +105,5 @@ extern StartMenu* DAT_0119bb50[];
 // pdb params: aeAction
 char const* ActionPoints_GetActionPointsString(int aeAction)
 {
-    return reinterpret_cast<char const*>(DAT_0119bb50[aeAction]->GetMenuTitle());
+    return reinterpret_cast<char const*>(pActionPointsString[aeAction]->GetMenuTitle());
 }

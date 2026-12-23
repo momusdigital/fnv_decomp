@@ -6,7 +6,7 @@
 class NiPoint3InterpController : public NiSingleInterpController
 {
 public:
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
 
     using NiSingleInterpController::m_uiObjectFlags;
 };

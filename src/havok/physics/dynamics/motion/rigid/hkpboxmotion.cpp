@@ -314,7 +314,7 @@ inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
-extern const char DAT_010c6dc4[];
+extern const char hkpBoxMotion_vftable[]; // src: EXE 0x010c6dc4 (old: DAT_010c6dc4)
 extern const float DAT_01012068;
 // @fnv 0x00d1e690
 hkpBoxMotion* hkpBoxMotion::InitializeBoxMotion(int a1, int a2)
@@ -322,7 +322,7 @@ hkpBoxMotion* hkpBoxMotion::InitializeBoxMotion(int a1, int a2)
     __assume(this != 0);
     ::new (this) hkpMotion(*reinterpret_cast<const hkVector4*>(a1), *reinterpret_cast<const hkQuaternion*>(a2), false);
     *(LocalM128*)&m_inertiaAndMassInv = _mm_setr_ps(DAT_01012068, DAT_01012068, DAT_01012068, DAT_01012068);
-    *(const char**)this = DAT_010c6dc4;
+    *(const char**)this = hkpBoxMotion_vftable;
     m_type = MOTION_BOX_INERTIA;
     return this;
 }

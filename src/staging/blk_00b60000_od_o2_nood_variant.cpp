@@ -38,9 +38,9 @@ struct Group132
     unsigned short unk0a;
     Object132** objects;
 };
-extern Group132* DAT_011f91e0;
-extern NiPoint3 DAT_011f474c;
-extern Matrix132 DAT_011fecc8;
+extern Group132* BSShaderManager_pCurrentRenderPass; // src: XBOX_RETAIL_PDB 0x83091fa0 (old: DAT_011f91e0)
+extern NiPoint3 NiRenderer_PosAdjust; // src: XBOX_RETAIL_PDB 0x83105cdc (old: DAT_011f474c)
+extern Matrix132 ShadowLightShader_kObjectToWorldTranspose; // src: XBOX_RETAIL_PDB 0x83097918 (confidence: medium) (old: DAT_011fecc8)
 struct Context132
 {
     unsigned int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c;
@@ -142,10 +142,10 @@ void Owner132::ShadowLightShader_SetupGeometryConstants_ObjToCube(Group132* apRe
         (epass >= 0x244 && epass <= 0x24b) || (epass >= 0x2d8 && epass <= 0x2ef) || epass == 0xfe || epass == 0x10b)
     {
         temporary = context->transform;
-        D3DXMatrixTranspose_00ee6dd4(&DAT_011fecc8, &temporary);
+        D3DXMatrixTranspose_00ee6dd4(&ShadowLightShader_kObjectToWorldTranspose, &temporary);
         return;
     }
-    Group132* geometry = DAT_011f91e0;
+    Group132* geometry = BSShaderManager_pCurrentRenderPass;
     if (!geometry->objects || apRenderPass->count <= 0u)
         return;
     matrix.m12 = matrix.m13 = matrix.m14 = matrix.m21 = matrix.m23 = matrix.m24 = matrix.m31 = matrix.m32 = matrix.m34 =
@@ -156,13 +156,13 @@ void Owner132::ShadowLightShader_SetupGeometryConstants_ObjToCube(Group132* apRe
         result.m41 = result.m42 = result.m43 = 0.0f;
     if (!apSkin)
         NiD3DUtility_GetD3DFromNi_(&matrix, aWorld);
-    matrix.m41 += DAT_011f474c.x;
-    matrix.m42 += DAT_011f474c.y;
-    matrix.m43 += DAT_011f474c.z;
+    matrix.m41 += NiRenderer_PosAdjust.x;
+    matrix.m42 += NiRenderer_PosAdjust.y;
+    matrix.m43 += NiRenderer_PosAdjust.z;
     D3DXMatrixMultiply_00ee6de0(&temporary, &matrix, &geometry->objects[0]->transform);
     result = temporary;
     D3DXMatrixTranspose_00ee6dd4(&result, &result);
-    memmove(&DAT_011fecc8, &result, sizeof(result));
+    memmove(&ShadowLightShader_kObjectToWorldTranspose, &result, sizeof(result));
 }
 
 struct IDirect3DDevice9;
@@ -246,7 +246,7 @@ struct ClipRenderer
         }
     } wrap;
 };
-extern ClipRenderer* DAT_011f4748;
+extern ClipRenderer* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 struct ClipRenderData
 {
     unsigned int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c;
@@ -348,16 +348,16 @@ void ClipManager::ShadowLightShader_SetupGeometryConstants_SimpleShadowClipPlane
 {
     if (epass >= 0x231 && epass <= 0x234)
     {
-        ClipState* clip = (ClipState*)DAT_011f91e0->objects[0];
+        ClipState* clip = (ClipState*)BSShaderManager_pCurrentRenderPass->objects[0];
         if (!clip->cacheValid)
         {
             ClipMatrix view = renderer->view;
             ClipPlane* pSrc = clip->planes;
-            float d1 = view._11 * DAT_011f474c.x + view._21 * DAT_011f474c.y + view._31 * DAT_011f474c.z;
+            float d1 = view._11 * NiRenderer_PosAdjust.x + view._21 * NiRenderer_PosAdjust.y + view._31 * NiRenderer_PosAdjust.z;
             view._41 = -d1;
-            float d2 = view._12 * DAT_011f474c.x + view._22 * DAT_011f474c.y + view._32 * DAT_011f474c.z;
+            float d2 = view._12 * NiRenderer_PosAdjust.x + view._22 * NiRenderer_PosAdjust.y + view._32 * NiRenderer_PosAdjust.z;
             view._42 = -d2;
-            float d3 = view._13 * DAT_011f474c.x + view._23 * DAT_011f474c.y + view._33 * DAT_011f474c.z;
+            float d3 = view._13 * NiRenderer_PosAdjust.x + view._23 * NiRenderer_PosAdjust.y + view._33 * NiRenderer_PosAdjust.z;
             view._43 = -d3;
             ClipMatrix projection = renderer->projection;
             ClipMatrix transform;
@@ -383,7 +383,7 @@ void ClipManager::ShadowLightShader_SetupGeometryConstants_SimpleShadowClipPlane
                 transformed[i].z = outPlane.z;
                 transformed[i].d = outPlane.d;
             }
-            ClipRenderer* r1 = DAT_011f4748;
+            ClipRenderer* r1 = NiRenderer_ms_pkRenderer;
             int i = 0;
             ClipRenderer::DevWrap* w1 = &r1->wrap;
             for (; i < 6; ++i)
@@ -394,7 +394,7 @@ void ClipManager::ShadowLightShader_SetupGeometryConstants_SimpleShadowClipPlane
         else
         {
             ClipPlane* pCached = clip->cachedPlanes;
-            ClipRenderer* r2 = DAT_011f4748;
+            ClipRenderer* r2 = NiRenderer_ms_pkRenderer;
             int i = 0;
             ClipRenderer::DevWrap* w2 = &r2->wrap;
             for (; i < 6; ++i)
@@ -616,8 +616,8 @@ struct BlkRendererDataView
     DeviceHolder* m_pDeviceHolder;
 };
 
-extern NiShaderConstantMapEntry* DAT_011febd8[22];
-extern NiShaderConstantMapEntry* DAT_011fec30[22];
+extern NiShaderConstantMapEntry* ShadowLightShader_pVertexConstantMapEntry[22]; // src: XBOX_RETAIL_PDB 0x83097828 (confidence: medium) (old: DAT_011febd8)
+extern NiShaderConstantMapEntry* ShadowLightShader_pPixelConstantMapEntry[22]; // src: XBOX_RETAIL_PDB 0x83097880 (confidence: medium) (old: DAT_011fec30)
 extern NiShaderConstantMapEntry* DAT_011febf8;
 extern unsigned int DAT_011fcc80[];
 extern unsigned int DAT_011fc0a0[];
@@ -626,10 +626,10 @@ struct ShaderGeometryGroup
 {
     GeometryState* current;
 };
-extern BlkRendererDataView* DAT_0126f74c;
+extern BlkRendererDataView* NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
 extern D3DXVECTOR4 DAT_011fa280;
 extern D3DXVECTOR4 DAT_011fa290;
-extern D3DXVECTOR4 DAT_011a9bd0;
+extern D3DXVECTOR4 NiColorA_BLACK; // src: XBOX_RETAIL_PDB 0x83043c0c (old: DAT_011a9bd0)
 extern D3DXVECTOR4 DAT_011fd9b8;
 extern D3DXVECTOR4 DAT_011fd9c8;
 extern D3DXVECTOR4 DAT_011fd9d8;
@@ -670,13 +670,13 @@ void BSShaderPass::ShadowLightShader_SetupPassConstants(unsigned int auiCurrentP
     int i;
     for (i = 0; i < 22; i++)
     {
-        NiShaderConstantMapEntry* pkEntry = DAT_011febd8[i];
+        NiShaderConstantMapEntry* pkEntry = ShadowLightShader_pVertexConstantMapEntry[i];
         if (pkEntry)
             *reinterpret_cast<bool*>(&pkEntry->m_bEnabled) = (DAT_011fcc80[auiCurrentPass] & (1 << (i + 1))) != 0;
     }
     for (i = 0; i < 22; i++)
     {
-        NiShaderConstantMapEntry* pkEntry = DAT_011fec30[i];
+        NiShaderConstantMapEntry* pkEntry = ShadowLightShader_pPixelConstantMapEntry[i];
         if (pkEntry)
             *reinterpret_cast<bool*>(&pkEntry->m_bEnabled) = (DAT_011fc0a0[auiCurrentPass] & (1 << (i + 1))) != 0;
     }
@@ -695,7 +695,7 @@ void BSShaderPass::ShadowLightShader_SetupPassConstants(unsigned int auiCurrentP
             if (fFar == 0.0f && fNear == 0.0f)
             {
                 DAT_011fa280 = D3DXVECTOR4(500000.0f, 0.0f, 0.0f, 0.0f);
-                DAT_011fa290 = DAT_011a9bd0;
+                DAT_011fa290 = NiColorA_BLACK;
             }
             else
             {
@@ -706,18 +706,18 @@ void BSShaderPass::ShadowLightShader_SetupPassConstants(unsigned int auiCurrentP
         }
     }
 
-    if (((ShaderGeometryGroup*)DAT_011f91e0)->current->m_iShaderConstants)
+    if (((ShaderGeometryGroup*)BSShaderManager_pCurrentRenderPass)->current->m_iShaderConstants)
     {
         Matrix132 kWorld;
         D3DXMatrixTranspose_00ee6dd4(&kWorld, (Matrix132*)(m_pfConstants + 640));
-        ShaderConstantDevice* pkDevice = DAT_0126f74c->m_pDeviceHolder->m_pDirectInputDevice;
+        ShaderConstantDevice* pkDevice = NiD3DShader_m_spCurrentPass->m_pDeviceHolder->m_pDirectInputDevice;
         pkDevice->SetVertexShaderConstantF(1, &kWorld.m11, 4);
     }
 
     if (*reinterpret_cast<bool*>(&DAT_011febf8->m_bEnabled))
     {
-        DAT_011fd9b8 = DAT_011a9bd0;
-        DAT_011fd9c8 = DAT_011a9bd0;
-        DAT_011fd9d8 = DAT_011a9bd0;
+        DAT_011fd9b8 = NiColorA_BLACK;
+        DAT_011fd9c8 = NiColorA_BLACK;
+        DAT_011fd9d8 = NiColorA_BLACK;
     }
 }

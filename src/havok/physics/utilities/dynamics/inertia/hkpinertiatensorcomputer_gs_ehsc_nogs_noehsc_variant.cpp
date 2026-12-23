@@ -36,7 +36,7 @@ struct FUN_00cebe80_Struct
 };
 void __cdecl hkpInertiaTensorComputer_shiftInertiaToCom(FUN_00cebe80_Struct* pThis, float fParam2, float* pOut);
 void __cdecl AddInertiaTensor(float* param_1, float param_2, float* param_3);
-struct FUN_00cec6b0_cls
+struct InternalInertiaTensorComputer // src: XBOX_RETAIL_PDB 0x829c8bc8 (confidence: medium) (old: FUN_00cec6b0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -155,7 +155,7 @@ void __cdecl hkpInertiaTensorComputer_optimizeInertiasOfConstraintTree(unsigned 
 namespace fnv_anon_00cec3d0 {}
 using namespace fnv_anon_00cec3d0;
 namespace fnv_anon_00cec3d0 {
-struct S00cec3d0_Base
+struct InternalInertiaTensorComputer_View // src: XBOX_RETAIL_PDB 0x829c86a8 (old: S00cec3d0_Base)
 {
     int A;
     int B;
@@ -175,7 +175,7 @@ struct S00cec3d0_Base
 };
 }
 
-struct S00cec3d0_Face : S00cec3d0_Base
+struct InternalInertiaTensorComputer_View2 : InternalInertiaTensorComputer_View // src: XBOX_RETAIL_PDB 0x829c8988 (old: S00cec3d0_Face)
 {
     float Fa;
     float Fb;
@@ -200,7 +200,7 @@ static inline float S00cec3d0_Cube(float x)
     return x * x * x;
 }
 // src: HAVOK_LIB 0x00cec000
-void S00cec3d0_Base::InternalInertiaTensorComputer_compProjectionIntegrals(const float* v)
+void InternalInertiaTensorComputer_View::InternalInertiaTensorComputer_compProjectionIntegrals(const float* v)
 {
     P1 = v[A] * v[B];
     Pa = v[A];
@@ -210,7 +210,7 @@ struct Matrix
     hkVector4 c0, c1, c2;
 };
 extern const hkVector4 DAT_01017d10;
-void HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(char*, Matrix*, hkVector4*, hkVector4*, hkVector4*);
+void hkGeometryUtility_getAxesFromCovariance(char*, Matrix*, hkVector4*, hkVector4*, hkVector4*);
 struct Shape
 {
     virtual void v0();
@@ -273,11 +273,11 @@ static void hkMatrix3_mul(CE50Body* body, float scale)
     body->inertia.row2.z *= scale;
 }
 // @fnv 0x00cece50
-// src: GUESS 0x00cece50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829c9338 (confidence: medium)
 // pdb: hkpInertiaTensorComputer::computeBoxSurfaceMassProperties | hkpInertiaTensorComputer.obj | retail, object-file run extension, low
 // pdb params: halfExtents, mass, surfaceThickness, result
 // pdb locals: resultSmall, resultBig, halfExtentsSmall, assertBuf, ostr
-int __cdecl hkVector4_UpdateState_00cece50(float* src, float mass, float thickness, CE50Body* out, ...)
+int __cdecl hkpInertiaTensorComputer_computeBoxSurfaceMassProperties(float* src, float mass, float thickness, CE50Body* out, ...)
 {
     if (!(mass <= 0.0f) && src[0] > thickness && src[1] > thickness && src[2] > thickness && !(thickness <= 0.0f))
     {
@@ -387,7 +387,7 @@ __declspec(align(16)) struct Solver
     float unk60;
     float unk64;
     float unk68, unk6c, unk70, unk74, unk78, unk7c, unk80, unk84, unk88;
-    void __thiscall ProcessEntries_00ced390(State* self, float* a);
+    void __thiscall InternalInertiaTensorComputer_compVolumeIntegrals(State* self, float* a);
     void __thiscall InternalInertiaTensorComputer_computeInertialTensorInternal(float value, float ratio, float* vec, float* mat);
 };
 
@@ -466,7 +466,7 @@ struct MeshInput
 
 // Accumulate signed tetrahedron moments from the translated boundary mesh.
 // src: GUESS 0x00ced390 (confidence: low)
-void Solver::ProcessEntries_00ced390(State* self, float* shift)
+void Solver::InternalInertiaTensorComputer_compVolumeIntegrals(State* self, float* shift)
 {
     MeshInput* mesh = (MeshInput*)self;
     unk64 = unk68 = unk6c = unk70 = unk74 = unk78 = unk7c = unk80 = unk84 = unk88 = 0.0f;
@@ -515,8 +515,8 @@ inline float MaxVal(float a, float b)
 }
 
 // @fnv 0x00ced8e0
-// src: GUESS 0x00ced8e0 (confidence: low)
-int __cdecl Object_ProcessEntries_00ced8e0(State* self, float value, OutBlock* out)
+// src: XBOX_RETAIL_PDB 0x829c9f58
+int __cdecl hkpInertiaTensorComputer_computeGeometryVolumeMassPropertiesChecked(State* self, float value, OutBlock* out)
 {
     if (value <= 0.0f)
         return 1;
@@ -534,7 +534,7 @@ int __cdecl Object_ProcessEntries_00ced8e0(State* self, float value, OutBlock* o
     __m128 bv = _mm_load_ps((float*)&b);
     _mm_store_ps(&w.mat.unk00_0, bv);
     _mm_store_ps((float*)&a, _mm_xor_ps(DAT_010c44d0, bv));
-    w.solver.ProcessEntries_00ced390(self, (float*)&a);
+    w.solver.InternalInertiaTensorComputer_compVolumeIntegrals(self, (float*)&a);
     float r = w.solver.unk64;
     if (r <= 0.0f)
     {

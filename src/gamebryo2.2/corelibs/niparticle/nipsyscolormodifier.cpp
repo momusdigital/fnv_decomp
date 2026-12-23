@@ -43,13 +43,13 @@ void NiPSysColorModifier::LoadBinary(NiStream& kStream)
     kStream.ResetStreamState();
 }
 
-extern "C" void* g_01202778;
+extern "C" void* NiPSysColorModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091e70 (old: g_01202778)
 
 // @fnv 0x00c2d170
 // src: COMMUNITY 0x00c2d170
 void* __cdecl NiPSysColorModifier_GetRTTI()
 {
-    return &g_01202778;
+    return &NiPSysColorModifier_ms_RTTI;
 }
 
 // @fnv 0x00c2d0d0
@@ -96,15 +96,15 @@ void* __fastcall DestroyColorModifier(NiPSysColorModifier* pkModifier, void*, un
 void NiPSysColorModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
-    SetColorData(static_cast<NiColorData*>(kStream.FUN_00a63430()));
+    SetColorData(static_cast<NiColorData*>(kStream.NiStream_GetObjectFromLinkID()));
 }
 
-char* _FUN_00a7d330(void*);
+char* NiGetViewerString_2(void*);
 
 // The shared base does not declare its viewer-string override.
 void GetPSysModifierViewerStrings();
 
-extern void* _g_01202778;
+extern void* NiPSysColorModifier_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83091e70 (old: _g_01202778)
 
 // @fnv 0x00c2d2a0
 // pdb: NiPSysColorModifier::GetViewerStrings | NiPSysColorModifier.obj | retail, upstream name already matches, high
@@ -114,7 +114,7 @@ void NiPSysColorModifier::GetViewerStrings(NiViewerStringsArray* pkViewerStrings
     StrArr* pkStrings = reinterpret_cast<StrArr*>(pkViewerStrings);
     typedef void (__thiscall *GetViewerStringsFunction)(NiPSysModifier*, StrArr*);
     reinterpret_cast<GetViewerStringsFunction>(GetPSysModifierViewerStrings)(this, pkStrings);
-    char* str = _FUN_00a7d330(_g_01202778);
+    char* str = NiGetViewerString_2(NiPSysColorModifier_ms_RTTI_View);
     unsigned int idx = pkStrings->m_usSize;
     unsigned int size = pkStrings->m_usMaxSize;
     if (idx >= size)
@@ -188,7 +188,8 @@ inline NiPSysColorModifier::NiPSysColorModifier() throw()
 
 // Allocates and returns a new color modifier instance.
 // @fnv 0x00c2d180
-void* __cdecl CreateColorModifier()
+// src: XBOX_RETAIL_PDB 0x8288b9d0
+void* __cdecl NiPSysColorModifier_CreateObject()
 {
     return new NiPSysColorModifier;
 }

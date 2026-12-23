@@ -63,13 +63,13 @@ public:
     }
     bool IsFlag();
     // 0x00af9bf0: finds the folder and file indices of a directory/file hash pair.
-    bool FindFile_00af9bf0(int arDirHash, int arFileHash, int* apFolderIndex, int apFileIndex, int apFileName);
+    bool Archive_FindFile(int arDirHash, int arFileHash, int* apFolderIndex, int apFileIndex, int apFileName);
     // 0x00afa6e0: returns the file record of a directory/file hash pair, or 0.
     int GetFileEntryForFile(int arDirectoryHash, int arFileNameHash, int apFileName);
     ArchiveFile* GetFileByFileEntry(BSFileEntry*, unsigned int, unsigned int);
     const char* Archive_GetFileNameForFileEntry(ArchiveFileEntry* apFileEntry);
     int Archive_GetFileString(int, unsigned int);
-    void FUN_00865e50(void* apData, unsigned int aSize, int aFlags);
+    void BGSSaveGameBuffer_SaveData(void* apData, unsigned int aSize, int aFlags);
     // 0x00af8f10: (re)reads the name table; called on every archive of the global archive list (0x00af59f0).
     void ReloadFilenamesAndIndices();
     // 0x00afd020: whether the names are to be cached (global switches, archive flags 0x80/8/0x10/0x20,

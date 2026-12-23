@@ -89,7 +89,7 @@ NiMatrix3 NiMatrix3::Transpose() const {
 // pdb locals: cs, sn
 void NiMatrix3::MakeYRotation(float fAngle) {
  float s,c;
- NiSinCos_004169a0(fAngle,s,c);
+ NiSinCos_2(fAngle,s,c);
  m_pEntry[0][0]=c; m_pEntry[0][1]=0.0f; m_pEntry[0][2]=-s;
  m_pEntry[1][0]=0.0f; m_pEntry[1][1]=1.0f; m_pEntry[1][2]=0.0f;
  m_pEntry[2][0]=s; m_pEntry[2][1]=0.0f; m_pEntry[2][2]=c;
@@ -114,7 +114,7 @@ NiTransform NiTransform::operator*(const NiTransform& other) const {
 // pdb locals: omcs, xym, ysin, xzm, zsin, z2, yzm, xsin, cs, sn, x2, y2
 void NiMatrix3::MakeRotation(float fAngle,float x,float y,float z) {
  struct {float omc,xy,ys,xz,zs,z2,yz,xs,c,s,x2,y2;} v;
- NiSinCos_004169a0(fAngle,v.s,v.c);
+ NiSinCos_2(fAngle,v.s,v.c);
  v.omc=1.0f-v.c;
  v.x2=x*x; v.y2=y*y; v.z2=z*z;
  v.xy=x*y*v.omc; v.xz=x*z*v.omc; v.yz=y*z*v.omc;

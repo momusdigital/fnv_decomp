@@ -1,8 +1,8 @@
 
 #include "NiFixedString.h"
-extern int DAT_0126f74c;
-extern char* DAT_0126f750;
-extern void (*DAT_0126f738)();
+extern int NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
+extern char* NiD3DShader_ms_kNDLShaderMapName; // src: XBOX_RETAIL_PDB 0x8308d5c0 (old: DAT_0126f750)
+extern void (*NiD3DShader_ms_apfnDynEffectPackers)();
 extern void (*DAT_0126f73c)();
 extern void (*DAT_0126f740)();
 extern void (*DAT_0126f744)();

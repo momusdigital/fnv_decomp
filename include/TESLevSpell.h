@@ -18,8 +18,8 @@ public:
     virtual void CopyFrom(const TESForm* form);
     virtual bool Compare(TESForm* form);
 
-    void Copy_0050bcd0(TESForm* apCopy);
-    bool Compare_0050bd10(TESForm* apCompare);
+    void TESLevSpell_Copy(TESForm* apCopy);
+    bool TESLevSpell_Compare(TESForm* apCompare);
     SpellItem* GetLeveledSpell(void* aeSchool, unsigned short asLevel);
     void SelectLeveledSpell(void* desiredForm, unsigned short level,
                            unsigned int* outForm, unsigned short* outCount,

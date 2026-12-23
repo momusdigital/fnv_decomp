@@ -6,7 +6,7 @@
 #include "../../../include/NiPoint3.h"
 
 extern "C" void __cdecl _Deallocate(void*);
-extern int DAT_0104de10;
+extern int hkpIslandActivationListener_vftable; // src: EXE 0x0104de10 (old: DAT_0104de10)
 extern int DAT_011f942c;
 void BSShaderManager_ResetMotionBluredObject();
 struct hkVector4;
@@ -16,9 +16,9 @@ struct TopicH
     NiPoint3* GetAddTopicList();
     NiPoint3& _ref_006815c0();
 };
-void HK2NI_00624b10(NiTransform*, NiPoint3*);
+void HK2NI_4(NiTransform*, NiPoint3*);
 NiPoint3& SetNiPoint3FromHkVector4(NiPoint3&, const hkVector4&);
-NiTransform* HK2NI_00624ad0(NiTransform* arNiTran, TopicH* arhkTran);
+NiTransform* HK2NI_3(NiTransform* arNiTran, TopicH* arhkTran);
 
 // FUN_00624be0 : 8-byte MSVC this-adjusting (virtual) thunk.
 //     sub ecx, 0x4 ; jmp FUN_00624190

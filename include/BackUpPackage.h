@@ -23,14 +23,14 @@ public:
     int unk84;
     int unk88;
 
-    void __thiscall FUN_009ed330();
+    void __thiscall BackUpPackage_Destructor();
     void* __thiscall DestroyOrFree(unsigned int flags);
     void ExecuteBackupPackage(Actor* actor);
 
     void ForwardToBase(void* buffer);
-    void __thiscall SaveGame_009edb60(BGSSaveFormBuffer* buffer);
+    void __thiscall BackUpPackage_SaveGame(BGSSaveFormBuffer* buffer);
     void __thiscall LoadGameWithBackup(BGSLoadFormBuffer* buffer);
-    unsigned short __thiscall GetSaveSize_009ed5f0();
+    unsigned short __thiscall BackUpPackage_GetSaveSize();
     void SaveBackupPackage();
     void LoadPackageBlock();
 

@@ -43,10 +43,10 @@ void __thiscall SkillData::SKILL_DATA_Endian()
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
 // @fnv 0x00485910
-// src: XBOX_PDB 0x00485910
+// src: XBOX_RETAIL_PDB 0x822cd258 (was XBOX_PDB)
 // pdb: TESForm::AddChunk | TESForm.obj | debug, call graph, medium
 // pdb params: aeChunkID, afData
-void __cdecl TESForm_AddChunk_00485910(unsigned int a, int aiValue)
+void __cdecl TESForm_AddChunk_4(unsigned int a, int aiValue)
 {
     if (TESForm_QEndianSwapOnSave())
         BSEndian(&aiValue, EndianSizeTag<3>());
@@ -85,7 +85,7 @@ void __thiscall TESSkill::InitializeComponent()
 }
 
 namespace fnv_00617fc0 {
-void __cdecl TESForm_AddChunk_00485910(int, int);
+void __cdecl TESForm_AddChunk_4(int, int);
 void __cdecl TESDescription_SaveDescriptionData(void*, int);
 int __cdecl TESForm_QEndianSwapOnSave();
 }  // namespace fnv_00617fc0
@@ -95,7 +95,7 @@ int __cdecl TESForm_QEndianSwapOnSave();
 void __thiscall TESSkill::SaveForm()
 {
     ((TESForm*)this)->BeginFormRecord();
-    fnv_00617fc0::TESForm_AddChunk_00485910(0x58444e49, *(int*)((char*)this + 0x2c));
+    fnv_00617fc0::TESForm_AddChunk_4(0x58444e49, *(int*)((char*)this + 0x2c));
     ((TESDescription*)((char*)this + 0x18))->Save();
     ((TESTexture*)((char*)this + 0x20))->Save(0x4e4f4349);
     if ((unsigned char)fnv_00617fc0::TESForm_QEndianSwapOnSave())
@@ -125,7 +125,7 @@ bool TESSkill::LoadForm(TESFile* apFile)
     if ((apFile->*reinterpret_cast<int (__thiscall TESFile::*)()>(&TESFile::GetTESForm))() != 0x0F)
         return false;
 
-    this->FUN_00485110(apFile);
+    this->TESForm_LoadForm(apFile);
 
     while ((chunkID = apFile->TESFile_GetTESChunk()) != 0)
     {
@@ -133,7 +133,7 @@ bool TESSkill::LoadForm(TESFile* apFile)
         {
         case 0x44494445: {
             char* pMessage = static_cast<char*>(_alloca(apFile->GetChunkSize()));
-            apFile->FUN_00472890(pMessage, 0x200);
+            apFile->TESFile_GetChunkData_2(pMessage, 0x200);
             this->SetEditorID_AtRuntime(pMessage);
             break;
         }
@@ -185,7 +185,7 @@ bool TESSkill::LoadForm(TESFile* apFile)
             reinterpret_cast<SkillData*>(reinterpret_cast<char*>(this) + 0x2C)->SKILL_DATA_Endian();
         }
 
-        if (!apFile->FUN_004726f0())
+        if (!apFile->TESFile_NextChunk())
             break;
     }
 

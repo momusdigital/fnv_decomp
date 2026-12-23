@@ -42,7 +42,7 @@ class NiObjectNET : public NiObject
     unsigned int GetNumChildren();
     void CopyMemberData(NiObjectNET* object, CloningProcess& process);
 
-    void SetField_00439360(unsigned short, unsigned int, unsigned int);
+    void NiAlphaProperty_SetField(unsigned short, unsigned int, unsigned int);
     void NiAlphaProperty_SetSrcBlendMode(unsigned short);
     void NiAlphaProperty_SetDestBlendMode(unsigned short);
     void NiStencilProperty_SetStencilFunction(unsigned short);

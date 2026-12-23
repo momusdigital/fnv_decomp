@@ -64,11 +64,11 @@ struct __declspec(align(16)) QueryCollector
 int hkpConstraintSolverSetup_calcBufferOffsetsForSolve(void* a, int b, int c, QueryCollector* out);
 
 // @fnv 0x00d88aa0
-// src: GUESS 0x00d88aa0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a7b628
 // pdb: hkpConstraintSolverSetup_calcBufferSize | hkpConstraintSolverSetup.obj | retail, object-file gap fill, high
 // pdb params: island
 // pdb locals: taskHeader
-int Object_ProcessAndReturnValue_00d88aa0(void* island)
+int hkpConstraintSolverSetup_calcBufferSize_2(void* island)
 {
     QueryCollector collector;
     return hkpConstraintSolverSetup_calcBufferOffsetsForSolve(island, 0, 0, &collector);

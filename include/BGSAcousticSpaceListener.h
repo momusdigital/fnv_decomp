@@ -17,17 +17,17 @@ public:
     virtual void EntityDeletionCallback(hkpEntity*);
 
     virtual void UpdateAcousticSpaceRefCounts(float afTime);
-    virtual bool CheckAcousticSpaceEntered(RootContactPoint* CPoint);
-    virtual bool CheckAcousticSpaceListener(RootContactPoint* CPoint);
+    virtual bool BGSAcousticSpaceListener_contactPointAddedCallback(RootContactPoint* CPoint);
+    virtual bool BGSAcousticSpaceListener_contactPointRemovedCallback(RootContactPoint* CPoint);
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
 
-    void __thiscall FUN_0061f5d0();
+    void __thiscall BGSAcousticSpaceListener_Destructor();
     void* __thiscall Destroy(unsigned int flags);
-    void CheckPlayerReference(TESObjectREFR* apEntity);
-    void SetCopyMapEntry(TESObjectREFR* apEntity);
-    void SetCopyMapEntry(unsigned int uiKey);
+    void BGSAcousticSpaceListener_entityRemovedCallback(TESObjectREFR* apEntity);
+    void QueueRemoval(TESObjectREFR* apEntity);
+    void QueueRemoval(unsigned int uiKey);
     bool __thiscall BGSAcousticSpaceListener_DequeueRemoval(TESObjectREFR* apRef, bool abDoRemoval);
     bool __thiscall BGSAcousticSpaceListener_DequeueRemoval(NiAVObject* object, bool flag);
     void DequeueAllRemovals(bool abDoRemoval);

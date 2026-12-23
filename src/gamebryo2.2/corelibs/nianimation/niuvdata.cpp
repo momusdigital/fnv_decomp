@@ -8,19 +8,20 @@
 #include "../../../../include/NiUVData.h"
 #include "../../../../include/StrArr.h"
 
-extern const void* g_011f3f10;
+extern const void* NiUVData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105528 (old: g_011f3f10)
 
 // @fnv 0x00a45010
 // src: COMMUNITY 0x00a45010
 const void* __cdecl NiUVData_GetRTTI()
 {
-    return &g_011f3f10;
+    return &NiUVData_ms_RTTI;
 }
 
 void __cdecl _delete(void*, unsigned int);
 // Calls Destructor, then frees this with _delete when flags has bit 1 set, and returns this.
 // @fnv 0x00a45200
-void* NiUVData::FUN_00a45200(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82baeef0
+void* NiUVData::ScalarDeletingDestructor(unsigned int flags)
 {
     Destructor();
     if (flags & 1)
@@ -28,8 +29,8 @@ void* NiUVData::FUN_00a45200(unsigned int flags)
     return this;
 }
 
-extern void(__cdecl* DAT_011f38a0[])(void*);
-extern unsigned char DAT_011f3758[];
+extern void(__cdecl* NiAnimationKey_ms_deletes[])(void*);
+extern unsigned char NiAnimationKey_ms_keysizes[]; // src: XBOX_RETAIL_PDB 0x83104d08 (old: DAT_011f3758)
 // @fnv 0x00a45280
 // src: XBOX_PDB 0x00a45280
 // pdb: NiUVData::ReplaceVOffsetAnim | NiUVData.obj | retail, upstream name already matches, high
@@ -39,13 +40,13 @@ void NiUVData::ReplaceVOffsetAnim(void* pkKeys, unsigned int uiNumKeys, int eTyp
 {
     void* oldKeys = m_pkVOffsetKeys;
     if (oldKeys)
-        DAT_011f38a0[m_eVOffsetType](oldKeys);
+        NiAnimationKey_ms_deletes[m_eVOffsetType](oldKeys);
     if (pkKeys && uiNumKeys)
     {
         m_uiNumVOffsetKeys = uiNumKeys;
         m_pkVOffsetKeys = reinterpret_cast<unsigned char*>(pkKeys);
         m_eVOffsetType = eType;
-        m_ucVOffsetSize = DAT_011f3758[eType];
+        m_ucVOffsetSize = NiAnimationKey_ms_keysizes[eType];
     }
     else
     {
@@ -66,13 +67,13 @@ void NiUVData::ReplaceVOffsetAnim(void* pkKeys, unsigned int uiNumKeys, int eTyp
 void NiUVData::ReplaceVTilingAnim(void* pkKeys, unsigned int uiNumKeys, unsigned int eType)
 {
     if (m_pkVTilingKeys)
-        DAT_011f38a0[m_eVTilingType](m_pkVTilingKeys);
+        NiAnimationKey_ms_deletes[m_eVTilingType](m_pkVTilingKeys);
     if (pkKeys && uiNumKeys)
     {
         m_uiNumVTilingKeys = uiNumKeys;
         m_pkVTilingKeys = reinterpret_cast<unsigned char*>(pkKeys);
         m_eVTilingType = eType;
-        m_ucVTilingSize = DAT_011f3758[eType];
+        m_ucVTilingSize = NiAnimationKey_ms_keysizes[eType];
     }
     else
     {
@@ -93,13 +94,13 @@ void NiUVData::ReplaceVTilingAnim(void* pkKeys, unsigned int uiNumKeys, unsigned
 void NiUVData::ReplaceUOffsetAnim(TimedAnimationKey* pkKeys, unsigned int uiNumKeys, unsigned int eType)
 {
     if (m_pkUOffsetKeys)
-        DAT_011f38a0[m_eUOffsetType](m_pkUOffsetKeys);
+        NiAnimationKey_ms_deletes[m_eUOffsetType](m_pkUOffsetKeys);
     if (pkKeys && uiNumKeys)
     {
         m_uiNumUOffsetKeys = uiNumKeys;
         m_pkUOffsetKeys = reinterpret_cast<unsigned char*>(pkKeys);
         m_eUOffsetType = eType;
-        m_ucUOffsetSize = DAT_011f3758[eType];
+        m_ucUOffsetSize = NiAnimationKey_ms_keysizes[eType];
     }
     else
     {
@@ -119,13 +120,13 @@ void NiUVData::ReplaceUOffsetAnim(TimedAnimationKey* pkKeys, unsigned int uiNumK
 void NiUVData::ReplaceUTilingAnim(void* pkKeys, unsigned int uiNumKeys, unsigned int eType)
 {
     if (m_pkUTilingKeys)
-        DAT_011f38a0[m_eUTilingType](m_pkUTilingKeys);
+        NiAnimationKey_ms_deletes[m_eUTilingType](m_pkUTilingKeys);
     if (pkKeys && uiNumKeys)
     {
         m_uiNumUTilingKeys = uiNumKeys;
         m_pkUTilingKeys = reinterpret_cast<unsigned char*>(pkKeys);
         m_eUTilingType = eType;
-        m_ucUTilingSize = DAT_011f3758[eType];
+        m_ucUTilingSize = NiAnimationKey_ms_keysizes[eType];
     }
     else
     {
@@ -136,34 +137,34 @@ void NiUVData::ReplaceUTilingAnim(void* pkKeys, unsigned int uiNumKeys, unsigned
     }
 }
 
-extern int DAT_01097f84;
+extern int NiUVData_vftable; // src: EXE 0x01097f84 (old: DAT_01097f84)
 
 
-// Sets the vtable, releases the four pointer members via DAT_011f38a0 if non-null, then calls the NiRefObject destructor.
+// Sets the vtable, releases the four pointer members via NiAnimationKey_ms_deletes if non-null, then calls the NiRefObject destructor.
 // @fnv 0x00a45020
 void NiUVData::Destructor()
 {
-    *(void**)this = (void*)&DAT_01097f84;
+    *(void**)this = (void*)&NiUVData_vftable;
     void* p;
     p = m_pkUOffsetKeys;
     if (p)
-        DAT_011f38a0[m_eUOffsetType](p);
+        NiAnimationKey_ms_deletes[m_eUOffsetType](p);
     p = m_pkVOffsetKeys;
     if (p)
-        DAT_011f38a0[m_eVOffsetType](p);
+        NiAnimationKey_ms_deletes[m_eVOffsetType](p);
     p = m_pkUTilingKeys;
     if (p)
-        DAT_011f38a0[m_eUTilingType](p);
+        NiAnimationKey_ms_deletes[m_eUTilingType](p);
     p = m_pkVTilingKeys;
     if (p)
-        DAT_011f38a0[m_eVTilingType](p);
+        NiAnimationKey_ms_deletes[m_eVTilingType](p);
     ((NiRefObject*)this)->NiRefObject::~NiRefObject();
 }
 
 
 void __stdcall AppendCameraPathEntries(StrArr*);
-char* __cdecl _FUN_00a7d330(char*);
-char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
+char* __cdecl NiGetViewerString_2(char*);
+char* __cdecl NiGetViewerString_8(char const*, unsigned int);
 
 
 // @fnv 0x00a457d0
@@ -176,38 +177,38 @@ void NiUVData::AppendKeyNames(StrArr* pStrings)
 
     AppendCameraPathEntries(pStrings);
 
-    pString = _FUN_00a7d330(const_cast<char*>(static_cast<const char*>(g_011f3f10)));
+    pString = NiGetViewerString_2(const_cast<char*>(static_cast<const char*>(NiUVData_ms_RTTI)));
     nIndex = pStrings->m_usSize;
     if (nIndex >= pStrings->m_usMaxSize)
         pStrings->SetSize(pStrings->m_usGrowBy + nIndex);
     pStrings->SetAt(nIndex, pString);
 
-    pString = NiGetViewerString_00a7d510("m_uiNumUOffsetKeys", m_uiNumUOffsetKeys);
+    pString = NiGetViewerString_8("m_uiNumUOffsetKeys", m_uiNumUOffsetKeys);
     nIndex = pStrings->m_usSize;
     if (nIndex >= pStrings->m_usMaxSize)
         pStrings->SetSize(pStrings->m_usGrowBy + nIndex);
     pStrings->SetAt(nIndex, pString);
 
-    pString = NiGetViewerString_00a7d510("m_uiNumUTilingKeys", m_uiNumUTilingKeys);
+    pString = NiGetViewerString_8("m_uiNumUTilingKeys", m_uiNumUTilingKeys);
     nIndex = pStrings->m_usSize;
     if (nIndex >= pStrings->m_usMaxSize)
         pStrings->SetSize(pStrings->m_usGrowBy + nIndex);
     pStrings->SetAt(nIndex, pString);
 
-    pString = NiGetViewerString_00a7d510("m_uiNumVOffsetKeys", m_uiNumVOffsetKeys);
+    pString = NiGetViewerString_8("m_uiNumVOffsetKeys", m_uiNumVOffsetKeys);
     nIndex = pStrings->m_usSize;
     if (nIndex >= pStrings->m_usMaxSize)
         pStrings->SetSize(pStrings->m_usGrowBy + nIndex);
     pStrings->SetAt(nIndex, pString);
 
-    pString = NiGetViewerString_00a7d510("m_uiNumVTilingKeys", m_uiNumVTilingKeys);
+    pString = NiGetViewerString_8("m_uiNumVTilingKeys", m_uiNumVTilingKeys);
     nIndex = pStrings->m_usSize;
     if (nIndex >= pStrings->m_usMaxSize)
         pStrings->SetSize(pStrings->m_usGrowBy + nIndex);
     pStrings->SetAt(nIndex, pString);
 }
 
-extern bool(__cdecl* DAT_011f3ae0[])(void*, void*);
+extern bool(__cdecl* NiAnimationKey_ms_equals[])(void*, void*);
 
 
 inline unsigned char* NiUVData::GetKeyPointerByIndex(unsigned char* pk, unsigned int i, unsigned char uc)
@@ -216,8 +217,8 @@ inline unsigned char* NiUVData::GetKeyPointerByIndex(unsigned char* pk, unsigned
 }
 
 // @fnv 0x00a45090
-// src: XBOX_PDB 0x00a45090
-bool NiUVData::IsEqual_00a45090(NiUVData* pkOther)
+// src: XBOX_RETAIL_PDB 0x82baec90 (was XBOX_PDB)
+bool NiUVData::NiUVData_IsEqual(NiUVData* pkOther)
 {
     if (!NiObject::IsEqual(pkOther))
         return false;
@@ -233,7 +234,7 @@ bool NiUVData::IsEqual_00a45090(NiUVData* pkOther)
     unsigned int i;
     bool(__cdecl * pfnKeyEqual)(void*, void*);
 
-    pfnKeyEqual = DAT_011f3ae0[m_eUOffsetType];
+    pfnKeyEqual = NiAnimationKey_ms_equals[m_eUOffsetType];
     for (i = 0; i < m_uiNumUOffsetKeys; i++)
     {
         if (!pfnKeyEqual(GetKeyPointerByIndex(m_pkUOffsetKeys, i, m_ucUOffsetSize),
@@ -241,7 +242,7 @@ bool NiUVData::IsEqual_00a45090(NiUVData* pkOther)
             return false;
     }
 
-    pfnKeyEqual = DAT_011f3ae0[m_eVOffsetType];
+    pfnKeyEqual = NiAnimationKey_ms_equals[m_eVOffsetType];
     for (i = 0; i < m_uiNumVOffsetKeys; i++)
     {
         if (!pfnKeyEqual(GetKeyPointerByIndex(m_pkVOffsetKeys, i, m_ucVOffsetSize),
@@ -249,7 +250,7 @@ bool NiUVData::IsEqual_00a45090(NiUVData* pkOther)
             return false;
     }
 
-    pfnKeyEqual = DAT_011f3ae0[m_eUTilingType];
+    pfnKeyEqual = NiAnimationKey_ms_equals[m_eUTilingType];
     for (i = 0; i < m_uiNumUTilingKeys; i++)
     {
         if (!pfnKeyEqual(GetKeyPointerByIndex(m_pkUTilingKeys, i, m_ucUTilingSize),
@@ -257,7 +258,7 @@ bool NiUVData::IsEqual_00a45090(NiUVData* pkOther)
             return false;
     }
 
-    pfnKeyEqual = DAT_011f3ae0[m_eVTilingType];
+    pfnKeyEqual = NiAnimationKey_ms_equals[m_eVTilingType];
     for (i = 0; i < m_uiNumVTilingKeys; i++)
     {
         if (!pfnKeyEqual(GetKeyPointerByIndex(m_pkVTilingKeys, i, m_ucVTilingSize),
@@ -387,7 +388,7 @@ template <class T> inline unsigned int WriteBinaryValue(NiStream& kStream, T& va
     return WriteBinaryValue(*kStream.m_pkOstr, value);
 }
 
-extern void(__cdecl* DAT_011f3a50[])(NiStream& kStream, void* pkKeys, unsigned int uiNumKeys);
+extern void(__cdecl* NiAnimationKey_ms_saves[])(NiStream& kStream, void* pkKeys, unsigned int uiNumKeys);
 
 
 // Saves the base object, then writes each UV key count and any key array via the key-type saver table.
@@ -402,24 +403,24 @@ void NiUVData::SaveBinary(NiStream& kStream)
     if (m_uiNumUOffsetKeys > 0)
     {
         WriteBinaryValue(kStream, m_eUOffsetType);
-        DAT_011f3a50[m_eUOffsetType](kStream, m_pkUOffsetKeys, m_uiNumUOffsetKeys);
+        NiAnimationKey_ms_saves[m_eUOffsetType](kStream, m_pkUOffsetKeys, m_uiNumUOffsetKeys);
     }
     WriteBinaryValue(kStream, m_uiNumVOffsetKeys);
     if (m_uiNumVOffsetKeys > 0)
     {
         WriteBinaryValue(kStream, m_eVOffsetType);
-        DAT_011f3a50[m_eVOffsetType](kStream, m_pkVOffsetKeys, m_uiNumVOffsetKeys);
+        NiAnimationKey_ms_saves[m_eVOffsetType](kStream, m_pkVOffsetKeys, m_uiNumVOffsetKeys);
     }
     WriteBinaryValue(kStream, m_uiNumUTilingKeys);
     if (m_uiNumUTilingKeys > 0)
     {
         WriteBinaryValue(kStream, m_eUTilingType);
-        DAT_011f3a50[m_eUTilingType](kStream, m_pkUTilingKeys, m_uiNumUTilingKeys);
+        NiAnimationKey_ms_saves[m_eUTilingType](kStream, m_pkUTilingKeys, m_uiNumUTilingKeys);
     }
     WriteBinaryValue(kStream, m_uiNumVTilingKeys);
     if (m_uiNumVTilingKeys > 0)
     {
         WriteBinaryValue(kStream, m_eVTilingType);
-        DAT_011f3a50[m_eVTilingType](kStream, m_pkVTilingKeys, m_uiNumVTilingKeys);
+        NiAnimationKey_ms_saves[m_eVTilingType](kStream, m_pkVTilingKeys, m_uiNumVTilingKeys);
     }
 }

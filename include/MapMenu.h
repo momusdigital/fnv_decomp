@@ -117,7 +117,7 @@ public:
     void RefreshRadioList();
     void SetCurrentPage(unsigned char);
     void SetCurrentPage(int);
-    void FUN_007069f0(unsigned char);
+    void MapMenu_SetPageNumber(unsigned char);
     void UpdateCurrentPage();
     void ToggleNotesChallengeMode(bool);
     void ResetWaveform();

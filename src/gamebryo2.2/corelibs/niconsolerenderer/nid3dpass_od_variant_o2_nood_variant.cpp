@@ -160,7 +160,7 @@ struct S00b7c750_Globals
     unsigned int unk58;
     S00b7c750_Renderer* m_pOwnerShader;
 };
-extern S00b7c750_Globals* DAT_0126f74c;
+extern S00b7c750_Globals* NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
 
 class S00b7c750_Camera
 {
@@ -794,7 +794,7 @@ class S00b7c750_Camera
     S00b7c750_Matrix m_kProj;
 };
 
-class FUN_00b7c750_cls
+class ShadowLightShader_View16 // src: XBOX_RETAIL_PDB 0x828af6f8 (old: FUN_00b7c750_cls)
 {
   public:
     unsigned int unk00;
@@ -813,11 +813,11 @@ class FUN_00b7c750_cls
 // pdb: ShadowLightShader::SetupGeometryOpt_WorldViewProj | ShadowLightShader.obj | retail, upstream name already matches, high
 // pdb params: apGeometry, aWorld
 // pdb locals: mat
-long FUN_00b7c750_cls::ShadowLightShader_SetupGeometryOpt_WorldViewProj(unsigned int apGeometry, unsigned int aWorld)
+long ShadowLightShader_View16::ShadowLightShader_SetupGeometryOpt_WorldViewProj(unsigned int apGeometry, unsigned int aWorld)
 {
     m_pkAccumulationCamera->NiDX9Renderer_SetModelTransform(aWorld, 0);
     S00b7c750_Matrix kViewProj;
     D3DXMatrixMultiplyTranspose_00ee6dfe(&kViewProj, &m_pkAccumulationCamera->m_kView, &m_pkAccumulationCamera->m_kProj);
-    S00b7c750_Renderer* pkRenderer = DAT_0126f74c->m_pOwnerShader;
+    S00b7c750_Renderer* pkRenderer = NiD3DShader_m_spCurrentPass->m_pOwnerShader;
     return pkRenderer->m_pkDevice->SetVertexShaderConstantF(0, &kViewProj.m[0][0], 4);
 }

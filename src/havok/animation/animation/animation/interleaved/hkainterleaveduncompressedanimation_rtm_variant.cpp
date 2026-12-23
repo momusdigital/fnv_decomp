@@ -34,13 +34,13 @@ struct FUN_00e3f920_class
     virtual void v0c();
     virtual void hkaInterleavedUncompressedAnimation_sampleTracks(float, int, int, int);
 };
-struct S00e3fb60_Anim : public hkaInterleavedUncompressedAnimation
+struct hkaInterleavedUncompressedAnimation_View3 : public hkaInterleavedUncompressedAnimation // src: XBOX_RETAIL_PDB 0x82b54e28 (old: S00e3fb60_Anim)
 {
     void hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const;
     void hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks(float time, const short* tracks, int numTracks, float* floatTracksOut);
 };
 // src: HAVOK_LIB 0x00e2f7c0
-void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
+void hkaInterleavedUncompressedAnimation_View3::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
 {
     unsigned int numPoses = m_transforms.m_iElementCount / m_iNumTransformTracks;
     float f = (time / m_duration) * (float)(numPoses - 1);
@@ -48,7 +48,7 @@ void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, fl
     frameOut = i;
     deltaOut = f - (float)i;
 }
-struct S00e3fd20_Desc
+struct hkaInterleavedUncompressedAnimation_View6 // src: XBOX_DEBUG_PDB 0x837e6490 (old: S00e3fd20_Desc)
 {
     int m_00;
     int m_04;
@@ -113,17 +113,17 @@ class BaseAnimX
   public:
     BaseAnimX(SrcAnimX* src);
 };
-class FUN_00e402e0 : public BaseAnimX
+class hkaInterleavedUncompressedAnimation_View5 : public BaseAnimX // src: XBOX_RETAIL_PDB 0x82b55770 (old: FUN_00e402e0)
 {
   public:
-    FUN_00e402e0(SrcAnimX* src);
+    hkaInterleavedUncompressedAnimation_View5(SrcAnimX* src);
     void* m_vfptr;
     int m_unk04, m_unk08, m_unk0c, m_unk10, m_unk14, m_unk18, m_unk1c, m_unk20, m_unk24;
     XformArrayX m_kTransforms;
     FloatArrayX m_kFloats;
 };
 void* hkMemoryRouter_getInstance();
-extern int DAT_010e5474;
+extern int hkaInterleavedUncompressedAnimation_vftable; // src: EXE 0x010e5474 (old: DAT_010e5474)
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -158,11 +158,11 @@ inline SampleRec* S00e3ffc0_zero(SampleRec* recs)
     recs[2].c = 0;
     return recs;
 }
-struct FUN_00e2f7c0_Obj
+struct hkaAnimation_View5 // src: XBOX_RETAIL_PDB 0x82b401b8 (old: FUN_00e2f7c0_Obj)
 {
     void hkaAnimation_getFrameAndDelta(float a1, int* frameOut, float* deltaOut);
 };
-__forceinline int S00e3ffc0_getFrame(FUN_00e2f7c0_Obj* o, float t, float* d)
+__forceinline int S00e3ffc0_getFrame(hkaAnimation_View5* o, float t, float* d)
 {
     int f;
     o->hkaAnimation_getFrameAndDelta(t, &f, d);
@@ -228,7 +228,7 @@ struct DataChunk
 };
 
 
-struct FUN_005611c0_t
+struct hkQuaternion_View5 // src: XBOX_DEBUG_PDB 0x826eb200 (old: FUN_005611c0_t)
 {
     float x, y, z, w;
     void hkQuaternion_normalize();
@@ -324,7 +324,7 @@ void hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(unsigned in
                 invScalar = E3fda0Simd::_mm_load_ss(&oneMinus);
                 E3fda0Simd::LocalM128 signedAll = E3fda0Simd::_mm_shuffle_ps(signedScalar, signedScalar, 0);
                 E3fda0Simd::LocalM128 invAll = E3fda0Simd::_mm_shuffle_ps(invScalar, invScalar, 0);
-                FUN_005611c0_t quat;
+                hkQuaternion_View5 quat;
                 E3fda0Simd::_mm_store_ps(&quat.x,
                                          E3fda0Simd::_mm_add_ps(E3fda0Simd::_mm_mul_ps(signedAll, pose1->rotation.v),
                                                                 E3fda0Simd::_mm_mul_ps(invAll, r0)));

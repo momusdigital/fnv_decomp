@@ -209,8 +209,8 @@ struct S93ba0_Conn {
     int lockId;
 };
 
-struct S93ba0_Stager {
-    void FUN_00cf70f0(S93ba0_Pair* deletedPairs, int numDeletedPairs);
+struct hkpTypedBroadPhaseDispatcher_View2 { // src: XBOX_RETAIL_PDB 0x829d1e18 (old: S93ba0_Stager)
+    void removePairs(S93ba0_Pair* deletedPairs, int numDeletedPairs);
     void hkpTypedBroadPhaseDispatcher_addPairs(S93ba0_Pair* newPairs, int numNewPairs, void* extra);
 };
 
@@ -240,7 +240,7 @@ struct S93ba0_Device {
     int unk058;
     int unk05c;
     int unk060;
-    S93ba0_Stager* stager;
+    hkpTypedBroadPhaseDispatcher_View2* stager;
     int unk068;
     int unk06c;
     int unk070;
@@ -424,7 +424,7 @@ struct S93ba0_Device {
     void hkpWorld_unlockIslandForConstraintUpdate(int v);
 };
 
-struct S93ba0_Builder {
+struct hkpContinuousSimulation_View14 { // src: XBOX_RETAIL_PDB 0x829ebde8 (old: S93ba0_Builder)
     void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuousFindPairs(int entities, int numEntities, void* device, S93ba0_LocalArray* first, S93ba0_LocalArray* second);
 };
 
@@ -547,10 +547,10 @@ struct S93ba0_Owner {
     int unk104;
     int unk108;
     int unk10c;
-    S93ba0_Builder* builder;
+    hkpContinuousSimulation_View14* builder;
 };
 
-struct S93ba0_Output {
+struct hkJobQueue_View8 { // src: XBOX_RETAIL_PDB 0x829e2870 (old: S93ba0_Output)
     void* ProcessCallback(void* oldJob, void* jobOut, int waitStatus);
     void* hkJobQueue_finishAddAndGetNextJob(int oldJobType, int b, void* job, int c);
 };
@@ -589,7 +589,7 @@ _ReadWriteBarrier();
 // pdb: hkpSingleThreadedJobsOnIsland::cpuBroadPhaseJob | hkpCpuBroadPhaseJob.obj | retail, string-set bridge, high
 // pdb params: tl, jobQueue, nextJobOut
 // pdb locals: delPairs, newPairs, assertBuf, ostr
-void* __cdecl hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(S93ba0_Owner* tl, S93ba0_Output* jobQueue, S93ba0_Job* nextJobOut) throw()
+void* __cdecl hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(S93ba0_Owner* tl, hkJobQueue_View8* jobQueue, S93ba0_Job* nextJobOut) throw()
 {
     S93ba0_Job* job = nextJobOut;
 
@@ -664,7 +664,7 @@ void* __cdecl hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(S93ba0_Owner* tl, S
         if (first.m_iElementCount + second.m_iElementCount > 0) {
             S93ba0_timer( str_010cc5e4);
             device->FUN_00c911d0((*conn)->lockId);
-            device->stager->FUN_00cf70f0(second.m_data, second.m_iElementCount);
+            device->stager->removePairs(second.m_data, second.m_iElementCount);
             const int needed = first.m_iElementCount;
             if (!hkMemoryRouter_getInstance()->getBlockAlloc()->hasSpace(needed << 10)) {
                 device->hkpWorld_unlockIslandForConstraintUpdate((*conn)->lockId);

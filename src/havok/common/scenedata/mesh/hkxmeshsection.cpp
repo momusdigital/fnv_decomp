@@ -6,7 +6,7 @@
 #include "../../../../../include/hkArray.h"
 #include "../../../../../include/hkMemoryAllocator.h"
 
-extern int DAT_010e9b7c;
+extern int hkxMeshSection_vftable; // src: EXE 0x010e9b7c (old: DAT_010e9b7c)
 struct IndexArray
 {
     void* m_data;
@@ -15,7 +15,7 @@ struct IndexArray
     IndexArray() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 };
-struct FUN_00e61720
+struct hkxMeshSection_View2 // src: XBOX_RETAIL_PDB 0x82b7e6b8 (old: FUN_00e61720)
 {
     void* m_vptr;
     unsigned short m_usMemSizeAndFlags;
@@ -24,17 +24,18 @@ struct FUN_00e61720
     IndexArray m_kIndexBuffers;
     void* m_iMaterialIndex;
     IndexArray m_kUserChannels;
-    FUN_00e61720(void* arg);
-    void UpdateState_00e61770(void* arg);
+    hkxMeshSection_View2(void* arg);
+    void hkxMeshSection_OperatorAssign(void* arg);
 };
 // @fnv 0x00e61720
+// src: XBOX_RETAIL_PDB 0x82b7e6b8
 // pdb: hkxMeshSection::hkxMeshSection | hkxMeshSection.obj | retail, object-file run extension, low
 // pdb params: other
-FUN_00e61720::FUN_00e61720(void* arg)
-    : m_vptr(&DAT_010e9b7c), m_sReferenceCount(1), m_pMeshVertexBuffer(0), m_kIndexBuffers(), m_iMaterialIndex(0),
+hkxMeshSection_View2::hkxMeshSection_View2(void* arg)
+    : m_vptr(&hkxMeshSection_vftable), m_sReferenceCount(1), m_pMeshVertexBuffer(0), m_kIndexBuffers(), m_iMaterialIndex(0),
       m_kUserChannels()
 {
-    UpdateState_00e61770(arg);
+    hkxMeshSection_OperatorAssign(arg);
 }
 
 inline void* operator new(unsigned int, void* p)
@@ -145,7 +146,7 @@ __forceinline hkArray<T, Allocator>& hkArray<T, Allocator>::operator=(const hkAr
 class hkxMeshSectionE6 : public hkReferencedObjectE6
 {
   public:
-    hkxMeshSectionE6& UpdateState_00e61770(const hkxMeshSectionE6& o);
+    hkxMeshSectionE6& hkxMeshSection_OperatorAssign(const hkxMeshSectionE6& o);
     hkRefPtrE6<hkReferencedObjectE6> m_pMeshVertexBuffer;
     hkArray<hkRefPtrE6<hkReferencedObjectE6> > m_kIndexBuffers;
     hkRefPtrE6<hkReferencedObjectE6> m_iMaterialIndex;
@@ -153,11 +154,11 @@ class hkxMeshSectionE6 : public hkReferencedObjectE6
 };
 
 // @fnv 0x00e61770
-// src: GUESS 0x00e61770 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b7e728
 // pdb: hkxMeshSection::operator= | hkxMeshSection.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArrayBase<hkRefPtr<hkxIndexBuffer> >::copyFromArray
 // pdb params: __that
-hkxMeshSectionE6& hkxMeshSectionE6::UpdateState_00e61770(const hkxMeshSectionE6& o)
+hkxMeshSectionE6& hkxMeshSectionE6::hkxMeshSection_OperatorAssign(const hkxMeshSectionE6& o)
 {
     m_usMemSizeAndFlags = o.m_usMemSizeAndFlags;
     m_sReferenceCount = o.m_sReferenceCount;

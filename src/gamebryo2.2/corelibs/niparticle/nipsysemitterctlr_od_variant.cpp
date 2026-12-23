@@ -4,7 +4,7 @@
 #include "../../../../include/NiPSysEmitterCtlr.h"
 #include "../../../../include/NiBlendBoolInterpolator.h"
 
-struct GlobalObjectO2_00a7b610;
+struct NiRTTI_View3;
 
 // Emitter update 0x00c1c630 calls this lookup at 0x00639b60; the shared header lacks its declaration.
 struct EmitterRateLookup : NiPSysEmitterCtlr
@@ -14,8 +14,8 @@ struct EmitterRateLookup : NiPSysEmitterCtlr
 
 void* __cdecl _UseSaveGameBlocks(void* table, unsigned int key);
 extern unsigned char DAT_01096968;
-extern int g_011f3738;
-extern GlobalObjectO2_00a7b610 g_011f3e58;
+extern int NiFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104cf4 (old: g_011f3738)
+extern NiRTTI_View3 NiBlendFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105410 (old: g_011f3e58)
 
 // @fnv 0x00639b60
 // src: XBOX_PDB 0x00639b60
@@ -27,7 +27,7 @@ NiBoolInterpolator* EmitterRateLookup::NiPSysEmitterCtlr_GetBirthRateInterpolato
     NiBlendBoolInterpolator* pkBlendInterp;
 
     pkBoolInterp = reinterpret_cast<NiBoolInterpolator*>(_UseSaveGameBlocks(
-        &g_011f3738, reinterpret_cast<unsigned int>(
+        &NiFloatInterpolator_ms_RTTI, reinterpret_cast<unsigned int>(
             static_cast<const NiPointer<NiInterpolator>&>(m_spInterpolator).operator NiInterpolator*())));
 
     if (pkBoolInterp)
@@ -35,7 +35,7 @@ NiBoolInterpolator* EmitterRateLookup::NiPSysEmitterCtlr_GetBirthRateInterpolato
 
     pkBlendInterp =
         reinterpret_cast<NiBlendBoolInterpolator*>(_UseSaveGameBlocks(
-            &g_011f3e58, reinterpret_cast<unsigned int>(
+            &NiBlendFloatInterpolator_ms_RTTI, reinterpret_cast<unsigned int>(
                 static_cast<const NiPointer<NiInterpolator>&>(m_spInterpolator).operator NiInterpolator*())));
 
     if (pkBlendInterp)

@@ -31,9 +31,9 @@ struct SimplexContext
     hkVector4* pointsB;
     Scalar4* differences;
     int count;
-    int ProcessEntries_00e63770(hkVector4*);
+    int hkConvexPenetrationUtil_calculatePenetrationDepth(hkVector4*);
 };
-void __cdecl Object_CopyData_00e62740(const void*, const void*, const Transform*, hkVector4*, hkVector4*,
+void __cdecl hkCvxCvxDistByHeuristicSampling(const void*, const void*, const Transform*, hkVector4*, hkVector4*,
                           hkVector4*);
 template <class T> struct Ref
 {
@@ -55,15 +55,15 @@ struct Simplex
     hkVector4 transformedB[4];
     hkVector4 pointsB[4];
     hkVector4 result;
-    void ProcessEntries_00e4c230(const void*, const void*, const Transform*, int*, int*, hkVector4*);
+    void hkGsk_handlePenetration(const void*, const void*, const Transform*, int*, int*, hkVector4*);
 };
 // @fnv 0x00e4c230
-// src: GUESS 0x00e4c230 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b63e68
 // pdb: hkGsk::handlePenetration | hkGsk.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGsk::processEdgeTriangle
 // pdb params: shapeA, shapeB, aTb, dimA, dimB, output
 // pdb locals: penDepth, simplex
-void Simplex::ProcessEntries_00e4c230(const void* shapeA, const void* shapeB, const Transform* transform, int* countA, int* countB,
+void Simplex::hkGsk_handlePenetration(const void* shapeA, const void* shapeB, const Transform* transform, int* countA, int* countB,
                            hkVector4* output)
 {
     int simplexCount = 4;
@@ -140,9 +140,9 @@ void Simplex::ProcessEntries_00e4c230(const void* shapeA, const void* shapeB, co
     context.pointsB = pointsB;
     context.differences = &differences.d0;
     context.count = simplexCount;
-    if (context.ProcessEntries_00e63770(output) == 5)
+    if (context.hkConvexPenetrationUtil_calculatePenetrationDepth(output) == 5)
     {
-        Object_CopyData_00e62740(shapeA, shapeB, transform, pointsA, pointsB, output);
+        hkCvxCvxDistByHeuristicSampling(shapeA, shapeB, transform, pointsA, pointsB, output);
         *countA = 1;
         *countB = 1;
     }

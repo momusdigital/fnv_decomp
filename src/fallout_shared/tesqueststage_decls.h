@@ -73,7 +73,7 @@ class Calendar
 {
   public:
     unsigned int Calendar_GetYear();
-    CALENDAR_MONTH GetCurrentMonth();
+    CALENDAR_MONTH GetMonth();
     signed char GetGameHour();
 };
 

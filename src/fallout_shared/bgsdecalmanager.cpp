@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define CalculateNormals CalculateNormals_fnv_004a1ff0
+#define CalculateNormals NiTriBasedGeom_GetActiveTriangleCount
 
 // fallout_shared/bgsdecalmanager.cpp: BGSDecalManager and decal helpers (61 functions)
 
@@ -67,13 +67,13 @@ void BGSDecalManager::UpdateSimpleDecals()
                     {
                         if (decal->iCurrentOcclusionResult > 0)
                         {
-                            if (*DAT_011c5904.FUN_00408d60())
+                            if (*BGSDecalManager_bDebugDecals.Setting_Bool())
                                 Warning(DAT_0101e1c8, reinterpret_cast<FirstPointerStringView_0043b1b0*>(decal->BSTempEffectSimpleDecal_GetDecalParent()->GetLinkToList())->FUN_0043b1b0());
                             reinterpret_cast<DecalVtableCall*>(decal)->vfn_8c();
                         }
                         else
                         {
-                            if (*DAT_011c5904.FUN_00408d60())
+                            if (*BGSDecalManager_bDebugDecals.Setting_Bool())
                                 Warning(DAT_0101e19c, reinterpret_cast<FirstPointerStringView_0043b1b0*>(decal->BSTempEffectSimpleDecal_GetDecalParent()->GetLinkToList())->FUN_0043b1b0());
                             decal->bFinished = true;
                         }
@@ -91,29 +91,29 @@ void BGSDecalManager::UpdateSimpleDecals()
                 {
                     if (decal->GetByteAt2D())
                     {
-                        ++DAT_011c57ec;
-                        if (*DAT_011c5904.FUN_00408d60())
-                            Warning(DAT_0101e174, DAT_011c57ec, reinterpret_cast<FirstPointerStringView_0043b1b0*>(decal->BSTempEffectSimpleDecal_GetDecalParent()->GetLinkToList())->FUN_0043b1b0());
+                        ++BGSDecalManager_iDecalCount;
+                        if (*BGSDecalManager_bDebugDecals.Setting_Bool())
+                            Warning(DAT_0101e174, BGSDecalManager_iDecalCount, reinterpret_cast<FirstPointerStringView_0043b1b0*>(decal->BSTempEffectSimpleDecal_GetDecalParent()->GetLinkToList())->FUN_0043b1b0());
 
-                        if (DAT_011c57f4 & 1)
+                        if (BGSDecalManager_iDecalDebugFlags & 1)
                         {
                             NiColorA color(0.0f, 1.0f, 0.0f, 1.0f);
                             decal->CreateDebugBox(reinterpret_cast<NiColorA&>(color), true);
                         }
-                        if (DAT_011c57f4 & 2)
+                        if (BGSDecalManager_iDecalDebugFlags & 2)
                         {
                             NiColorA color(0.0f, 1.0f, 0.0f, 0.25f);
                             decal->CreateDebugBox(reinterpret_cast<NiColorA&>(color), false);
                         }
                     }
-                    else if (DAT_011c57f4 & 0x10)
+                    else if (BGSDecalManager_iDecalDebugFlags & 0x10)
                     {
-                        if (DAT_011c57f4 & 1)
+                        if (BGSDecalManager_iDecalDebugFlags & 1)
                         {
                             NiColorA color(1.0f, 0.0f, 0.0f, 1.0f);
                             decal->CreateDebugBox(reinterpret_cast<NiColorA&>(color), true);
                         }
-                        if (DAT_011c57f4 & 2)
+                        if (BGSDecalManager_iDecalDebugFlags & 2)
                         {
                             NiColorA color(1.0f, 0.0f, 0.0f, 0.25f);
                             decal->CreateDebugBox(reinterpret_cast<NiColorA&>(color), false);
@@ -214,7 +214,7 @@ template <> class DecalNiPointer<NiNode>
     DecalNiPointer<NiNode>& operator=(NiNode*);
 };
 
-struct FUN_004a0fd0_shell
+struct BSCullingProcess_View8 // src: XBOX_DEBUG_PDB 0x825c23f0 (old: FUN_004a0fd0_shell)
 {
     char pad[0xc4];
     DecalNiPointer<NiNode> m_pController;
@@ -225,7 +225,7 @@ struct FUN_004a0fd0_shell
 // src: COMMUNITY 0x004a0fd0
 // pdb: BSCullingProcess::SetAccumulator | BGSDecalManager.obj | debug, upstream name already matches, high
 // pdb params: apAccumulator
-void FUN_004a0fd0_shell::BSCullingProcess_SetAccumulator(NiNode* apAccumulator)
+void BSCullingProcess_View8::BSCullingProcess_SetAccumulator(NiNode* apAccumulator)
 {
     m_pController = apAccumulator;
 }
@@ -241,7 +241,7 @@ void BSA_::BSShaderAccumulator_SetShadowSceneNode(void* p)
     *(void**)((char*)this + 0x194) = p;
 }
 
-struct FUN_004a1040_Helper
+struct BSShaderAccumulator_View4 // src: XBOX_DEBUG_PDB 0x825c2488 (confidence: medium) (old: FUN_004a1040_Helper)
 {
     char pad[0x19c];
     int field_19c;
@@ -249,7 +249,7 @@ struct FUN_004a1040_Helper
 };
 
 // @fnv 0x004a1040
-void FUN_004a1040_Helper::Set(int val)
+void BSShaderAccumulator_View4::Set(int val)
 {
     field_19c = val;
 }
@@ -337,7 +337,7 @@ struct CFilter
     unsigned int iFilter;
 };
 typedef char _sizecheck_CFilter[sizeof(CFilter) == 4 ? 1 : -1];
-struct FUN_004a39f0_shell : public CFilter
+struct CFilter_View9 : public CFilter // src: XBOX_DEBUG_PDB 0x825c54f0 (old: FUN_004a39f0_shell)
 {
     void CFilter_SetLayer(int);
 };
@@ -345,7 +345,7 @@ struct FUN_004a39f0_shell : public CFilter
 // Clears the low 7 bits of iFilter and stores the low 7 bits of aeLayer into them.
 // @fnv 0x004a39f0
 // src: XBOX_PDB 0x004a39f0
-void FUN_004a39f0_shell::CFilter_SetLayer(int aeLayer)
+void CFilter_View9::CFilter_SetLayer(int aeLayer)
 {
     iFilter &= ~0x7f;
     iFilter |= (aeLayer & 0x7f);
@@ -375,14 +375,14 @@ struct CFilter
     unsigned int iFilter;
 };
 typedef char _sizecheck_CFilter[sizeof(CFilter) == 4 ? 1 : -1];
-struct FUN_004a3a20_shell : public CFilter
+struct CFilter_View10 : public CFilter // src: XBOX_DEBUG_PDB 0x825c5530 (old: FUN_004a3a20_shell)
 {
     unsigned int CFilter_GetGroup();
 };
 
 // @fnv 0x004a3a20
 // src: XBOX_PDB 0x004a3a20
-unsigned int FUN_004a3a20_shell::CFilter_GetGroup()
+unsigned int CFilter_View10::CFilter_GetGroup()
 {
     return (iFilter >> 16) & 0xFFFF;
 }
@@ -401,30 +401,31 @@ unsigned int __cdecl bhkShape_Getbhk(TESObjectREFR* apShape)
 
 void __fastcall hkpAllRayHitCollector_reset(void*);
 
-struct Base_004a3b30
+struct hkpRayHitCollector_View2 // src: XBOX_DEBUG_PDB 0x825c55f8 (old: Base_004a3b30)
 {
     int pad[3];
-    Base_004a3b30();
-    virtual ~Base_004a3b30();
+    hkpRayHitCollector_View2();
+    virtual ~hkpRayHitCollector_View2();
 };
 
-struct Member_004a4730
+struct hkInplaceArray_View11 // src: XBOX_DEBUG_PDB 0x825c72a8 (old: Member_004a4730)
 {
-    Member_004a4730(int);
-    ~Member_004a4730();
+    hkInplaceArray_View11(int);
+    ~hkInplaceArray_View11();
 };
 
-struct FUN_004a3a70 : Base_004a3b30
+struct hkpAllRayHitCollector_View2 : hkpRayHitCollector_View2 // src: EXE 0x0101e588 (old: FUN_004a3a70)
 {
-    Member_004a4730 m;
-    FUN_004a3a70();
-    virtual ~FUN_004a3a70();
+    hkInplaceArray_View11 m;
+    hkpAllRayHitCollector_View2();
+    virtual ~hkpAllRayHitCollector_View2();
 };
 
 // Initializes the base subobject, constructs member m with 0, then calls FUN_004a3b70 on this.
 // @fnv 0x004a3a70
+// src: XBOX_DEBUG_PDB 0x825c55a0
 // pdb: hkpAllRayHitCollector::hkpAllRayHitCollector | BGSDecalManager.obj | debug, call graph, high
-FUN_004a3a70::FUN_004a3a70() : m(0)
+hkpAllRayHitCollector_View2::hkpAllRayHitCollector_View2() : m(0)
 {
     hkpAllRayHitCollector_reset(this);
 }
@@ -530,15 +531,15 @@ struct BhkPickData : public WorldRayCastInput, public WorldRayCastOutput
 typedef char _sizecheck_bhkPickData[sizeof(BhkPickData) == 176 ? 1 : -1];
 #endif
 #line 525
-struct FUN_004a3da0_shell : public BhkPickData
+struct bhkPickData_View12 : public BhkPickData // src: XBOX_DEBUG_PDB 0x825c5990 (old: FUN_004a3da0_shell)
 {
     void bhkPickData_SetFrom(void*);
 };
 
 
-struct FUN_0056d340_helper
+struct hkQuaternion_View14 // src: XBOX_DEBUG_PDB 0x826fd230 (old: FUN_0056d340_helper)
 {
-    void bhkPickData_SetFrom_0056d340(hkVector4&);
+    void hkQuaternion_OperatorAssign(hkVector4&);
 };
 
 hkVector4& __cdecl NI2HK(hkVector4&, NiPoint3 const&);
@@ -549,12 +550,12 @@ hkVector4& __cdecl NI2HK(hkVector4&, NiPoint3 const&);
 // pdb: bhkPickData::SetFrom | BGSDecalManager.obj | debug, call graph, high
 // pdb params: arFrom
 // pdb locals: hkv
-void FUN_004a3da0_shell::bhkPickData_SetFrom(void* arFrom)
+void bhkPickData_View12::bhkPickData_SetFrom(void* arFrom)
 {
     // Raw storage preserves the original initialization call and stack protection.
     __declspec(align(16)) char hkv[16];
     reinterpret_cast<hkVector4*>(hkv)->FUN_006815c0();
-    ((FUN_0056d340_helper*)this)->bhkPickData_SetFrom_0056d340(NI2HK(*reinterpret_cast<hkVector4*>(hkv), *(const NiPoint3*)arFrom));
+    ((hkQuaternion_View14*)this)->hkQuaternion_OperatorAssign(NI2HK(*reinterpret_cast<hkVector4*>(hkv), *(const NiPoint3*)arFrom));
 }
 }  // namespace fnv_004a3da0
 
@@ -566,14 +567,14 @@ struct T_
 struct PD_
 {
     void bhkPickData_SetLength(void*);
-    void bhkPickData_SetTo_004a3f40(void*);
+    void bhkPickData_SetTo_2(void*);
 };
 // Calls ForwardToSubObject with the result of FUN_00458b20, then forwards p to FUN_004a3f10 on the object at this+0x10.
 // @fnv 0x004a3f40
-// src: XBOX_PDB 0x004a3f40
+// src: XBOX_DEBUG_PDB 0x825c5bd8 (was XBOX_PDB)
 // pdb: bhkPickData::SetTo | BGSDecalManager.obj | debug, call graph, high
 // pdb params: arTo
-void PD_::bhkPickData_SetTo_004a3f40(void* arTo)
+void PD_::bhkPickData_SetTo_2(void* arTo)
 {
     bhkPickData_SetLength(hkVector4_getZero());
     ((T_*)((char*)this + 0x10))->SetValue(arTo);
@@ -688,14 +689,14 @@ struct BhkPickData : public WorldRayCastInput, public WorldRayCastOutput
 typedef char _sizecheck_bhkPickData[sizeof(BhkPickData) == 176 ? 1 : -1];
 #endif
 #line 675
-struct FUN_004a3fb0_shell : public BhkPickData
+struct bhkPickData_View15 : public BhkPickData // src: XBOX_DEBUG_PDB 0x825c5ca0 (confidence: medium) (old: FUN_004a3fb0_shell)
 {
     void bhkPickData_SetAllCollector(hkpAllRayHitCollector*);
 };
 
 // @fnv 0x004a3fb0
 // src: XBOX_PDB 0x004a3fb0
-void FUN_004a3fb0_shell::bhkPickData_SetAllCollector(hkpAllRayHitCollector* apCollector)
+void bhkPickData_View15::bhkPickData_SetAllCollector(hkpAllRayHitCollector* apCollector)
 {
     m_pAllCollector = apCollector;
     m_pClosestCollector = 0;
@@ -751,14 +752,14 @@ struct ConsoleManager
 typedef char _sizecheck_MenuConsole[sizeof(ConsoleManager) == 2324 ? 1 : -1];
 #endif
 #line 734
-struct FUN_004a4020_shell : public ConsoleManager
+struct MenuConsole_View3 : public ConsoleManager // src: XBOX_DEBUG_PDB 0x825c5d38 (old: FUN_004a4020_shell)
 {
     bool MenuConsole_IsVisible();
 };
 
 // @fnv 0x004a4020
 // src: XBOX_PDB 0x004a4020
-bool FUN_004a4020_shell::MenuConsole_IsVisible()
+bool MenuConsole_View3::MenuConsole_IsVisible()
 {
     return cVisible > 0;
 }
@@ -776,13 +777,13 @@ void NiMatrix3::SetCol(unsigned int uiIndex, float afValue0, float afValue1, flo
 struct S3e60
 {
     bool GetFlag(unsigned int) const;
-    bool bhkPickData_SetFrom_0056d340(unsigned int f);
+    bool hkQuaternion_OperatorAssign(unsigned int f);
 };
 // @fnv 0x0056d340
-// src: XBOX_PDB 0x0056d340
+// src: XBOX_DEBUG_PDB 0x826fd230 (was XBOX_PDB)
 // pdb: bhkPickData::SetFrom | BGSDecalManager.obj | debug, call graph, medium
 // pdb params: arFrom
-bool S3e60::bhkPickData_SetFrom_0056d340(unsigned int auiFlag)
+bool S3e60::hkQuaternion_OperatorAssign(unsigned int auiFlag)
 {
     return GetFlag(auiFlag);
 }
@@ -916,13 +917,13 @@ struct bhkLimitedHingeConstraint;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
 
-struct FUN_00a69400
+struct NiCullingProcess_View2 // src: EXE 0x0109c28c (old: FUN_00a69400)
 {
-    FUN_00a69400(NiVisibleArray*);
-    virtual ~FUN_00a69400();
+    NiCullingProcess_View2(NiVisibleArray*);
+    virtual ~NiCullingProcess_View2();
     char pad04[0x8c];
 };
-class FUN_004a0eb0 : public FUN_00a69400
+class BSCullingProcess_View : public NiCullingProcess_View2 // src: EXE 0x0101e2ec (old: FUN_004a0eb0)
 {
   public:
     int i90;
@@ -930,36 +931,38 @@ class FUN_004a0eb0 : public FUN_00a69400
     int ibc;
     int ic0;
     GO go;
-    FUN_004a0eb0(NiVisibleArray* apVisibleSet);
-    virtual ~FUN_004a0eb0();
+    BSCullingProcess_View(NiVisibleArray* apVisibleSet);
+    virtual ~BSCullingProcess_View();
 };
 // @fnv 0x004a0eb0
+// src: XBOX_DEBUG_PDB 0x825c2230
 // pdb: BSCullingProcess::BSCullingProcess | BGSDecalManager.obj | debug, call graph, medium
 // pdb params: apVisibleSet
-FUN_004a0eb0::FUN_004a0eb0(NiVisibleArray* apVisibleSet) : FUN_00a69400(apVisibleSet), i90(0), ibc(0), ic0(0), go(0)
+BSCullingProcess_View::BSCullingProcess_View(NiVisibleArray* apVisibleSet) : NiCullingProcess_View2(apVisibleSet), i90(0), ibc(0), ic0(0), go(0)
 {}
 
-struct FUN_004a4440
+struct hkInplaceArray_View5 // src: XBOX_DEBUG_PDB 0x825c62d0 (confidence: medium) (old: FUN_004a4440)
 {
-    ~FUN_004a4440();
+    ~hkInplaceArray_View5();
 };
-struct FUN_004a3ae0
+struct hkpRayHitCollector_View // src: XBOX_DEBUG_PDB 0x825c5680 (old: FUN_004a3ae0)
 {
-    virtual ~FUN_004a3ae0();
+    virtual ~hkpRayHitCollector_View();
     char pad04[0xc];
 };
-class FUN_004a3bc0 : public FUN_004a3ae0
+class hkpAllRayHitCollector_View3 : public hkpRayHitCollector_View // src: EXE 0x0101e588 (old: FUN_004a3bc0)
 {
   public:
-    FUN_004a4440 hits;
-    virtual ~FUN_004a3bc0();
+    hkInplaceArray_View5 hits;
+    virtual ~hkpAllRayHitCollector_View3();
 };
 // @fnv 0x004a3bc0
+// src: XBOX_DEBUG_PDB 0x825c5730
 // pdb: hkpAllRayHitCollector::~hkpAllRayHitCollector | BGSDecalManager.obj | debug, call graph, high
-FUN_004a3bc0::~FUN_004a3bc0()
+hkpAllRayHitCollector_View3::~hkpAllRayHitCollector_View3()
 {}
 
-extern int g_012030a8;
+extern int BSCullingProcess_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fd98 (old: g_012030a8)
 
 struct FUN_004a0f50_shell
 {
@@ -969,37 +972,37 @@ struct FUN_004a0f50_shell
 // @fnv 0x004a0f50
 int* FUN_004a0f50_shell::GetGlobalIntPtr()
 {
-    return &g_012030a8;
+    return &BSCullingProcess_ms_RTTI;
 }
 
-struct GlobalObject_0044f440
+struct SettingT_View2 // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
     float FUN_00450410(void);
 };
 
-GlobalObject_0044f440 g_011c77a8;
+SettingT_View2 Renderer_fDecalLODStart;
 
 // @fnv 0x004a19f0
 // src: COMMUNITY 0x004a19f0
 float Display_fDecalLOD0_Get()
 {
-    return g_011c77a8.FUN_00450410();
+    return Renderer_fDecalLODStart.FUN_00450410();
 }
 
 namespace fnv_004a1a00 {
-struct GlobalObject_0044f440
+struct SettingT_View2 // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
     void FUN_00450410();
 };
 
-GlobalObject_0044f440 g_011c7588;
+SettingT_View2 Renderer_fSkinnedDecalLODStart;
 
 // @fnv 0x004a1a00
 // src: XBOX_PDB 0x004a1a00
 // pdb: Renderer::GetSkinnedDecalLODStart | BGSDecalManager.obj | debug, upstream name already matches, high
 void __cdecl Renderer_GetSkinnedDecalLODStart()
 {
-    g_011c7588.FUN_00450410();
+    Renderer_fSkinnedDecalLODStart.FUN_00450410();
 }
 }  // namespace fnv_004a1a00
 
@@ -1029,7 +1032,7 @@ struct FUN_00acbb70_shell
 void FUN_00acbb70_shell::Return_0()
 {}
 
-struct FUN_004a03a0_shell
+struct NiRenderer_View5 // src: XBOX_DEBUG_PDB 0x825c1428 (old: FUN_004a03a0_shell)
 {
     void NiRenderer_LockCount();
 };
@@ -1037,7 +1040,7 @@ struct FUN_004a03a0_shell
 // @fnv 0x004a03a0
 // src: XBOX_DEBUG_PDB 0x004a03a0
 // pdb: NiRenderer::LockCount | BGSDecalManager.obj | debug, call graph (shared callers), high
-void FUN_004a03a0_shell::NiRenderer_LockCount()
+void NiRenderer_View5::NiRenderer_LockCount()
 {
     ((FUN_00acbb70_shell*)((char*)this + 0x80))->Return_0();
 }
@@ -1065,30 +1068,31 @@ struct NiPoint3_Set
 
 // Multiplies pA and pB component-wise, stores the result into pDest via Set, and returns pDest.
 // @fnv 0x004a1f90
-NiPoint3* MultiplyComponents(NiPoint3* pResult, const NiPoint3* pLeft, const NiPoint3* pRight)
+// src: XBOX_DEBUG_PDB 0x825c3810
+NiPoint3* NiPoint3_ComponentProduct(NiPoint3* pResult, const NiPoint3* pLeft, const NiPoint3* pRight)
 {
     ((NiPoint3_Set*)pResult)->Set(pLeft->x * pRight->x, pLeft->y * pRight->y, pLeft->z * pRight->z);
     return pResult;
 }
 
-extern int DAT_0101e594;
+extern int hkpRayHitCollector_vftable; // src: EXE 0x0101e594 (old: DAT_0101e594)
 
-struct FUN_004a3ae0_shell
+struct hkpRayHitCollector_View3 // src: XBOX_DEBUG_PDB 0x825c5680 (old: FUN_004a3ae0_shell)
 {
-    void SetVirtualTable_004a3ae0();
+    void hkpRayHitCollector_Destructor();
 };
 
 // @fnv 0x004a3ae0
-// src: GUESS 0x004a3ae0 (confidence: low)
-void FUN_004a3ae0_shell::SetVirtualTable_004a3ae0()
+// src: XBOX_DEBUG_PDB 0x825c5680
+void hkpRayHitCollector_View3::hkpRayHitCollector_Destructor()
 {
-    *(int*)this = (int)&DAT_0101e594;
+    *(int*)this = (int)&hkpRayHitCollector_vftable;
 }
 
-extern int DAT_0101e594;
+extern int hkpRayHitCollector_vftable; // src: EXE 0x0101e594 (old: DAT_0101e594)
 void __fastcall hkpRayHitCollector_reset(void*);
 
-struct FUN_004a3b30_shell
+struct hkpRayHitCollector_View4 // src: XBOX_DEBUG_PDB 0x825c55f8 (old: FUN_004a3b30_shell)
 {
     int* m_vftable;
     void* InitializeVftable();
@@ -1096,9 +1100,9 @@ struct FUN_004a3b30_shell
 
 // @fnv 0x004a3b30
 // pdb: hkpRayHitCollector::hkpRayHitCollector | BGSDecalManager.obj | debug, call graph, medium
-void* __thiscall FUN_004a3b30_shell::InitializeVftable()
+void* __thiscall hkpRayHitCollector_View4::InitializeVftable()
 {
-    m_vftable = &DAT_0101e594;
+    m_vftable = &hkpRayHitCollector_vftable;
     hkpRayHitCollector_reset(this);
     return this;
 }
@@ -1140,7 +1144,7 @@ struct MersenneTwister
 };
 }
 
-struct FUN_004a3fe0_shell
+struct TESObjectCELL_View49 // src: XBOX_RETAIL_PDB 0x822e65d0 (old: FUN_004a3fe0_shell)
 {
     void __thiscall TESObjectCELL_AddDecal(void* arDecalData, int aeDecalType, char abForceAdd);
 };
@@ -1149,7 +1153,7 @@ struct FUN_004a3fe0_shell
 // src: XBOX_PDB 0x004a3fe0
 // pdb: TESObjectCELL::AddDecal | BGSDecalManager.obj | retail, upstream name already matches, high
 // pdb params: arDecalData, aeDecalType, abForceAdd
-void __thiscall FUN_004a3fe0_shell::TESObjectCELL_AddDecal(void* arDecalData, int aeDecalType, char abForceAdd)
+void __thiscall TESObjectCELL_View49::TESObjectCELL_AddDecal(void* arDecalData, int aeDecalType, char abForceAdd)
 {
     if (*(int*)((char*)arDecalData + 0x48) == 0)
     {
@@ -1174,7 +1178,7 @@ void FUN_0049f560_Holder::CallWithTwelve(int a1)
 }
 
 void __cdecl BGSDecalManager_ClearDecalsThisFrame();
-struct S004a03f0
+struct BGSDecalManager_View4 // src: XBOX_RETAIL_PDB 0x822e6e38 (old: S004a03f0)
 {
     void BGSDecalManager_UpdateDecalEmitters();
 };
@@ -1185,33 +1189,35 @@ void __fastcall BGSDecalManager_UpdateDecals(BGSDecalManager* p)
 {
     BGSDecalManager_ClearDecalsThisFrame();
     p->UpdateSimpleDecals();
-    ((S004a03f0*)p)->BGSDecalManager_UpdateDecalEmitters();
+    ((BGSDecalManager_View4*)p)->BGSDecalManager_UpdateDecalEmitters();
 }
 
 void _Deallocate(void*);
 struct StandIn
 {
-    void FUN_004a2cf0();
-    void* FUN_004a0490(unsigned int);
+    void BGSDecalEmitter_Destructor();
+    void* BGSDecalEmitter_ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_004a2cf0, then if bit 0 of flags is set calls _Deallocate on this, and returns this.
+// Calls BGSDecalEmitter_Destructor, then if bit 0 of flags is set calls _Deallocate on this, and returns this.
 // @fnv 0x004a0490
+// src: XBOX_DEBUG_PDB 0x825c1628
 // pdb: BGSDecalEmitter::`scalar deleting destructor' | BGSDecalManager.obj | debug, object-file gap fill, medium
-void* StandIn::FUN_004a0490(unsigned int flags)
+void* StandIn::BGSDecalEmitter_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004a2cf0();
+    BGSDecalEmitter_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 void _Deallocate(void*);
-// Calls FUN_004a0f60, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BSCullingProcess_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x004a0ff0
+// src: XBOX_RETAIL_PDB 0x822e3e40
 // pdb: BSCullingProcess::`scalar deleting destructor' | BGSDecalManager.obj | retail, vtable slot, high
-void* BSCullingProcess::FUN_004a0ff0(unsigned int flags)
+void* BSCullingProcess::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004a0f60();
+    BSCullingProcess_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -1233,17 +1239,17 @@ void __thiscall Unk::DecalCaster_SetCollision(int aeLayer, unsigned char abEnabl
 
 namespace fnv_004a3b00 {
 void _Deallocate(void*);
-struct FUN_004a3ae0
+struct hkpRayHitCollector_View // src: XBOX_DEBUG_PDB 0x825c5680 (old: FUN_004a3ae0)
 {
-    virtual ~FUN_004a3ae0();
+    virtual ~hkpRayHitCollector_View();
     void* DestroyAndFree(unsigned int);
 };
 // Runs the destructor and, when bit 0 of flags is set, deallocates this object; returns this.
 // @fnv 0x004a3b00
 // pdb: hkpRayHitCollector::`scalar deleting destructor' | BGSDecalManager.obj | debug, vtable slot, medium
-void* FUN_004a3ae0::DestroyAndFree(unsigned int flags)
+void* hkpRayHitCollector_View::DestroyAndFree(unsigned int flags)
 {
-    this->FUN_004a3ae0::~FUN_004a3ae0();
+    this->hkpRayHitCollector_View::~hkpRayHitCollector_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -1252,11 +1258,11 @@ void* FUN_004a3ae0::DestroyAndFree(unsigned int flags)
 
 namespace fnv_004a3b90 {
 void __cdecl _Deallocate(void*);
-struct FUN_004a3bc0
+struct hkpAllRayHitCollector_View3 // src: EXE 0x0101e588 (old: FUN_004a3bc0)
 {
-    virtual ~FUN_004a3bc0();
+    virtual ~hkpAllRayHitCollector_View3();
 };
-struct XHolder : FUN_004a3bc0
+struct XHolder : hkpAllRayHitCollector_View3
 {
     void* DestroyAndMaybeDeallocate(unsigned int);
 };
@@ -1265,31 +1271,31 @@ struct XHolder : FUN_004a3bc0
 // pdb: hkpAllRayHitCollector::`scalar deleting destructor' | BGSDecalManager.obj | retail, vtable slot, high
 void* XHolder::DestroyAndMaybeDeallocate(unsigned int flags)
 {
-    this->FUN_004a3bc0::~FUN_004a3bc0();
+    this->hkpAllRayHitCollector_View3::~hkpAllRayHitCollector_View3();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 }  // namespace fnv_004a3b90
 
-struct FUN_004a0350_shell
+struct BSTempEffectSimpleDecal_View3 // src: XBOX_DEBUG_PDB 0x825c1378 (old: FUN_004a0350_shell)
 {
     char bUnk2d;
     char GetByteAt2D();
 };
 
 // @fnv 0x004a0350
-char FUN_004a0350_shell::GetByteAt2D()
+char BSTempEffectSimpleDecal_View3::GetByteAt2D()
 {
     return *(char*)((char*)this + 0x2d);
 }
 
-struct FUN_00456630_helper
+struct NiAVObject_View3 // src: XBOX_DEBUG_PDB 0x82531c08 (old: FUN_00456630_helper)
 {
     bool NiAVObject_GetBit(unsigned int);
 };
 
-struct FUN_004a19d0_shell
+struct NiAVObject_View43 // src: XBOX_DEBUG_PDB 0x825c2f48 (old: FUN_004a19d0_shell)
 {
     void NiAVObject_GetNoDecals();
 };
@@ -1297,9 +1303,9 @@ struct FUN_004a19d0_shell
 // @fnv 0x004a19d0
 // src: XBOX_PDB 0x004a19d0
 // pdb: NiAVObject::GetNoDecals | BGSDecalManager.obj | debug, upstream name already matches, high
-void FUN_004a19d0_shell::NiAVObject_GetNoDecals()
+void NiAVObject_View43::NiAVObject_GetNoDecals()
 {
-    reinterpret_cast<FUN_00456630_helper*>(this)->NiAVObject_GetBit(0x400);
+    reinterpret_cast<NiAVObject_View3*>(this)->NiAVObject_GetBit(0x400);
 }
 
 namespace fnv_004a1a50 {
@@ -1331,7 +1337,7 @@ struct Flt
     operator unsigned int() const;
 };
 
-struct FUN_004a0330_shell
+struct BSTempEffectSimpleDecal_View2 // src: XBOX_DEBUG_PDB 0x825c1348 (old: FUN_004a0330_shell)
 {
     char pad[0x10c];
     Flt f;
@@ -1341,7 +1347,7 @@ struct FUN_004a0330_shell
 // @fnv 0x004a0330
 // src: XBOX_PDB 0x004a0330
 // pdb: BSTempEffectSimpleDecal::GetDecalParent | BGSDecalManager.obj | debug, upstream name already matches, high
-unsigned int FUN_004a0330_shell::BSTempEffectSimpleDecal_GetDecalParent()
+unsigned int BSTempEffectSimpleDecal_View2::BSTempEffectSimpleDecal_GetDecalParent()
 {
     return static_cast<unsigned int>(f);
 }
@@ -1349,6 +1355,7 @@ unsigned int FUN_004a0330_shell::BSTempEffectSimpleDecal_GetDecalParent()
 
 // Calls GetModelData and invokes the triangle data normal operation.
 // @fnv 0x004a1ff0
+// src: XBOX_DEBUG_PDB 0x825c3880
 // pdb: NiTriBasedGeom::GetActiveTriangleCount | BGSDecalManager.obj | debug, call graph, medium
 void NiGeometry::CalculateNormals()
 {
@@ -1357,7 +1364,7 @@ void NiGeometry::CalculateNormals()
 
 namespace fnv_004a2c00 {
 
-struct FUN_004a2c00_shell
+struct BSTempEffectGeometryDecal_View // src: XBOX_DEBUG_PDB 0x825c45e8 (old: FUN_004a2c00_shell)
 {
     char pad[0x34];
     GO m_go;
@@ -1367,39 +1374,40 @@ struct FUN_004a2c00_shell
 // @fnv 0x004a2c00
 // pdb: BSTempEffectGeometryDecal::SetDecalParent | BGSDecalManager.obj | debug, object-file gap fill, medium
 // pdb params: apNode
-void FUN_004a2c00_shell::AssignGo(void* arg)
+void BSTempEffectGeometryDecal_View::AssignGo(void* arg)
 {
     m_go = arg;
 }
 }  // namespace fnv_004a2c00
 
-struct FUN_004a3cc0_Class
+struct hkpWorldRayCastInput_View // src: XBOX_DEBUG_PDB 0x825c5828 (old: FUN_004a3cc0_Class)
 {
-    FUN_004a3cc0_Class* hkpWorldRayCastInput_hkpWorldRayCastInput(void);
+    hkpWorldRayCastInput_View* hkpWorldRayCastInput_hkpWorldRayCastInput(void);
 };
 
 struct Holder
 {
-    void FUN_004a3c90(Holder*);
+    void hkVector4_Constructor(Holder*);
 };
 
 void* __fastcall hkpWorldRayCastOutput_hkpWorldRayCastOutput(void*);
 void* __cdecl hkVector4_getZero(void);
 
-struct FUN_004a3c20
+struct bhkPickData // src: XBOX_DEBUG_PDB 0x825c5788 (old: FUN_004a3c20)
 {
-    FUN_004a3c20();
-    ~FUN_004a3c20();
+    bhkPickData();
+    ~bhkPickData();
 };
 
 // Constructor: initializes subobjects at offsets 0x00, 0x30 and 0x90, then zeroes fields at 0xa0, 0xa4, 0xa8 and 0xac.
 // @fnv 0x004a3c20
+// src: XBOX_DEBUG_PDB 0x825c5788
 // pdb: bhkPickData::bhkPickData | BGSDecalManager.obj | debug, call graph, high
-FUN_004a3c20::FUN_004a3c20()
+bhkPickData::bhkPickData()
 {
-    ((FUN_004a3cc0_Class*)((char*)this + 0x00))->hkpWorldRayCastInput_hkpWorldRayCastInput();
+    ((hkpWorldRayCastInput_View*)((char*)this + 0x00))->hkpWorldRayCastInput_hkpWorldRayCastInput();
     hkpWorldRayCastOutput_hkpWorldRayCastOutput((char*)this + 0x30);
-    ((Holder*)((char*)this + 0x90))->FUN_004a3c90((Holder*)hkVector4_getZero());
+    ((Holder*)((char*)this + 0x90))->hkVector4_Constructor((Holder*)hkVector4_getZero());
     *(int*)((char*)this + 0xa0) = 0;
     *(int*)((char*)this + 0xa4) = 0;
     *(int*)((char*)this + 0xa8) = 0;
@@ -1476,7 +1484,7 @@ class FUN_004a0f60_sub
     ~FUN_004a0f60_sub();
 };
 
-class FUN_004a0f60_base
+class NiCullingProcess_View3 // src: XBOX_RETAIL_PDB 0x82246d20 (confidence: medium) (old: FUN_004a0f60_base)
 {
   public:
     virtual void Update();
@@ -1528,20 +1536,21 @@ class FUN_004a0f60_base
     unsigned int unkb8;
     unsigned int unkbc;
     unsigned int unkc0;
-    virtual ~FUN_004a0f60_base();
+    virtual ~NiCullingProcess_View3();
 };
 
-class FUN_004a0f60_cls : public FUN_004a0f60_base
+class BSCullingProcess_View7 : public NiCullingProcess_View3 // src: EXE 0x0101e2ec (old: FUN_004a0f60_cls)
 {
   public:
     FUN_004a0f60_sub m_c4;
-    virtual ~FUN_004a0f60_cls();
+    virtual ~BSCullingProcess_View7();
 };
 
 // Destructor of the class; destroys the embedded m_c4 sub-object and the base.
 // @fnv 0x004a0f60
+// src: XBOX_RETAIL_PDB 0x82246d30
 // pdb: BSCullingProcess::~BSCullingProcess | BGSDecalManager.obj | retail, call graph, high
-FUN_004a0f60_cls::~FUN_004a0f60_cls()
+BSCullingProcess_View7::~BSCullingProcess_View7()
 {}
 
 namespace CameraPass {
@@ -1549,10 +1558,10 @@ struct Matrix
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
     void FUN_006815c0();
-    void FUN_004a0c90(float);
-    Matrix FUN_0043f8d0(const Matrix&);
-    void FUN_00476930(int, NiPoint3&);
-    void FUN_004769c0(int, const NiPoint3&);
+    void NiMatrix3_MakeZRotation(float);
+    Matrix NiMatrix3_OperatorMultiply(const Matrix&);
+    void NiMatrix3_GetRow(int, NiPoint3&);
+    void NiMatrix3_SetCol(int, const NiPoint3&);
 };
 void BSUtilities_GetRotationZToVector(Matrix*, NiPoint3);
 struct Frustum
@@ -1604,10 +1613,10 @@ struct Input
 struct Scene
 {
     void NiAVObject_SetTranslate(const NiPoint3&);
-    void SetRotate_0043fa80(const Matrix&);
-    void FUN_00a6faf0(const Frustum&);
+    void NiAVObject_SetRotate(const Matrix&);
+    void NiCamera_SetViewFrustum(const Frustum&);
     void NiAVObject_Update(Update*);
-    NiPoint3 FUN_0045bba0();
+    NiPoint3 NiCamera_GetWorldDirection();
     void* TESDataHandler_GetImpactDataSetList();
 };
 struct ScenePtr
@@ -1618,7 +1627,7 @@ struct ScenePtr
 struct Node
 {
     void BSShaderAccumulator_SetShadowSceneNode(void*);
-    void FUN_004a1040(int);
+    void BSShaderAccumulator_SetRenderMode(int);
 };
 struct NodePtr
 {
@@ -1627,7 +1636,7 @@ struct NodePtr
 };
 struct Render
 {
-    void* FUN_00b6b260();
+    void* BSRenderedTexture_GetGroup();
 };
 struct RenderPtr
 {
@@ -1647,7 +1656,7 @@ struct Resource
     void NiRenderer_SetScreenSpaceCameraData();
 };
 Resource* __stdcall NiXenonRenderer_GetRenderer(void*);
-void* FUN_00450b80(int);
+void* BSShaderManager_GetShadowSceneNode(int);
 struct Cull
 {
     unsigned int unk0;
@@ -1705,20 +1714,20 @@ struct Cull
     void BSCullingProcess_SetAccumulator(Node*);
 };
 void BSShaderUtil_AccumulateScene(Scene*, Ref*, Cull*);
-void FUN_00b6c0d0(Scene*, Node*, int);
+void BSShaderUtil_RenderScene(Scene*, Node*, int);
 void FUN_00b6b790();
-extern Setting DAT_011c5904;
-extern unsigned int DAT_011c57f4;
+extern Setting BGSDecalManager_bDebugDecals; // src: XBOX_RETAIL_PDB 0x82ffd234 (old: DAT_011c5904)
+extern unsigned int BGSDecalManager_iDecalDebugFlags; // src: XBOX_RETAIL_PDB 0x83066014 (old: DAT_011c57f4)
 extern float DAT_0101b268, DAT_0101e2bc, DAT_01018f5c;
 extern double DAT_01011590, DAT_0101e2c0;
 extern char DAT_0101e298, DAT_0101e274, DAT_0101e24c, DAT_0101e1f8;
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 void* MakeLine(const NiPoint3&, const Color&, const NiPoint3&, const Color&, int);
 struct World
 {
-    void FUN_00458e20(void*, float);
+    void TES_AddTempDebugObject(void*, float);
 };
-extern World* DAT_011dea10;
+extern World* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 struct Camera
 {
     RenderPtr render;
@@ -1734,25 +1743,25 @@ struct Camera
 void Camera::UpdateCamera(Input* apDecal)
 {
     NiPoint3 directionSlot1Slot0 = apDecal->BSTempEffectSimpleDecal_GetDirection();
-    directionSlot1Slot0.Unitize_004a0c10();
+    directionSlot1Slot0.NiPoint3_Unitize_2();
     directionSlot1Slot0.ScaleComponents(DAT_0101b268);
-    NiPoint3 originSlot13 = apDecal->BSTempEffectSimpleDecal_GetOrigin().FUN_00439e90(directionSlot1Slot0);
+    NiPoint3 originSlot13 = apDecal->BSTempEffectSimpleDecal_GetOrigin().NiPoint3_OperatorAdd(directionSlot1Slot0);
     Matrix rotationSlot17Slot12;
     BSUtilities_GetRotationZToVector(&rotationSlot17Slot12, directionSlot1Slot0.GetNegatedVector());
     Matrix scaleSlot22Slot0Slot10;
     scaleSlot22Slot0Slot10.FUN_006815c0();
-    scaleSlot22Slot0Slot10.FUN_004a0c90(apDecal->Animation_GetGlobalTimeMultiplier());
-    rotationSlot17Slot12 = scaleSlot22Slot0Slot10.FUN_0043f8d0(rotationSlot17Slot12);
+    scaleSlot22Slot0Slot10.NiMatrix3_MakeZRotation(apDecal->Animation_GetGlobalTimeMultiplier());
+    rotationSlot17Slot12 = scaleSlot22Slot0Slot10.NiMatrix3_OperatorMultiply(rotationSlot17Slot12);
     NiPoint3 column0Slot30Slot0;
     NiPoint3 column1Slot41Slot18;
-    rotationSlot17Slot12.FUN_00476930(0, column0Slot30Slot0);
-    rotationSlot17Slot12.FUN_00476930(1, column1Slot41Slot18);
-    rotationSlot17Slot12.FUN_00476930(2, directionSlot1Slot0);
+    rotationSlot17Slot12.NiMatrix3_GetRow(0, column0Slot30Slot0);
+    rotationSlot17Slot12.NiMatrix3_GetRow(1, column1Slot41Slot18);
+    rotationSlot17Slot12.NiMatrix3_GetRow(2, directionSlot1Slot0);
     Matrix basisSlot28Slot36;
     basisSlot28Slot36.FUN_006815c0();
-    basisSlot28Slot36.FUN_004769c0(0, directionSlot1Slot0);
-    basisSlot28Slot36.FUN_004769c0(1, column0Slot30Slot0);
-    basisSlot28Slot36.FUN_004769c0(2, column1Slot41Slot18);
+    basisSlot28Slot36.NiMatrix3_SetCol(0, directionSlot1Slot0);
+    basisSlot28Slot36.NiMatrix3_SetCol(1, column0Slot30Slot0);
+    basisSlot28Slot36.NiMatrix3_SetCol(2, column1Slot41Slot18);
     NiPoint3 startSlot14Slot30;
     NiPoint3 endSlot11;
     float widthSlot15Slot25 = (apDecal->FUN_00507b20() / DAT_01011590) * (1.0f / apDecal->BSTempEffectSimpleDecal_GetDecalParent()->NiAVObject_GetWorldScale());
@@ -1767,43 +1776,43 @@ void Camera::UpdateCamera(Input* apDecal)
     frustumSlot18Slot39.bottom = -heightSlot21;
     frustumSlot18Slot39.farValue = farPlaneSlot12Slot43;
     scene.Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(originSlot13);
-    scene.Modelloader_GetReferencedThis()->SetRotate_0043fa80(basisSlot28Slot36);
-    scene.Modelloader_GetReferencedThis()->FUN_00a6faf0(frustumSlot18Slot39);
+    scene.Modelloader_GetReferencedThis()->NiAVObject_SetRotate(basisSlot28Slot36);
+    scene.Modelloader_GetReferencedThis()->NiCamera_SetViewFrustum(frustumSlot18Slot39);
     Update updateSlot12(0.0f, 0, 0);
     scene.Modelloader_GetReferencedThis()->NiAVObject_Update(&updateSlot12);
     void* lineSlot0Slot21;
-    if (DAT_011c57f4 & 4)
+    if (BGSDecalManager_iDecalDebugFlags & 4)
     {
         startSlot14Slot30 = originSlot13;
-        endSlot11 = originSlot13.FUN_00439e90(scene.Modelloader_GetReferencedThis()->FUN_0045bba0().ApplyScaled(farPlaneSlot12Slot43));
+        endSlot11 = originSlot13.NiPoint3_OperatorAdd(scene.Modelloader_GetReferencedThis()->NiCamera_GetWorldDirection().ApplyScaled(farPlaneSlot12Slot43));
         lineSlot0Slot21 =
             MakeLine(startSlot14Slot30, Color(0.0f, 0.0f, 1.0f, 1.0f), endSlot11, Color(1.0f, 0.0f, 0.0f, 1.0f), 1);
-        DAT_011dea10->FUN_00458e20(lineSlot0Slot21, DAT_01018f5c);
+        g_tes->TES_AddTempDebugObject(lineSlot0Slot21, DAT_01018f5c);
     }
-    if (*DAT_011c5904.FUN_00408d60())
+    if (*BGSDecalManager_bDebugDecals.Setting_Bool())
     {
-        NiPoint3 look = scene.Modelloader_GetReferencedThis()->FUN_0045bba0();
-        Warning_005b5e40(&DAT_0101e298, apDecal->BSTempEffectSimpleDecal_GetDecalParent()->FUN_00413f40()->FUN_0043b1b0());
-        Warning_005b5e40(&DAT_0101e274, originSlot13.x, originSlot13.y, originSlot13.z);
-        Warning_005b5e40(&DAT_0101e24c, look.x, look.y, look.z);
-        Warning_005b5e40(&DAT_0101e1f8, farPlaneSlot12Slot43, -widthSlot15Slot25, widthSlot15Slot25, heightSlot21,
+        NiPoint3 look = scene.Modelloader_GetReferencedThis()->NiCamera_GetWorldDirection();
+        crt_Warning(&DAT_0101e298, apDecal->BSTempEffectSimpleDecal_GetDecalParent()->FUN_00413f40()->FUN_0043b1b0());
+        crt_Warning(&DAT_0101e274, originSlot13.x, originSlot13.y, originSlot13.z);
+        crt_Warning(&DAT_0101e24c, look.x, look.y, look.z);
+        crt_Warning(&DAT_0101e1f8, farPlaneSlot12Slot43, -widthSlot15Slot25, widthSlot15Slot25, heightSlot21,
                      -heightSlot21);
     }
     if (!render.Modelloader_GetReferencedThis())
         render.FUN_0066b0d0(BSShaderManager_GetTextureManager(BSShaderManager_GetRenderer(0x33), 0, 0, 0)->BSTextureManager_BorrowRenderedTexture());
     if (apDecal->alternate)
-        BSRenderedTexture_StartOffscreen(7, render.Modelloader_GetReferencedThis()->FUN_00b6b260());
+        BSRenderedTexture_StartOffscreen(7, render.Modelloader_GetReferencedThis()->BSRenderedTexture_GetGroup());
     else
-        BSRenderedTexture_StartOffscreen(0, render.Modelloader_GetReferencedThis()->FUN_00b6b260());
+        BSRenderedTexture_StartOffscreen(0, render.Modelloader_GetReferencedThis()->BSRenderedTexture_GetGroup());
     apDecal->query = new Query;
     apDecal->query->BSOcclusionQuery_Begin();
     NiXenonRenderer_GetRenderer(scene.Modelloader_GetReferencedThis()->TESDataHandler_GetImpactDataSetList())->NiRenderer_SetScreenSpaceCameraData();
     Cull cullSlot18Slot33(0);
     cullSlot18Slot33.BSCullingProcess_SetAccumulator(node.Modelloader_GetReferencedThis());
-    node.Modelloader_GetReferencedThis()->BSShaderAccumulator_SetShadowSceneNode(FUN_00450b80(0));
-    node.Modelloader_GetReferencedThis()->FUN_004a1040(15);
+    node.Modelloader_GetReferencedThis()->BSShaderAccumulator_SetShadowSceneNode(BSShaderManager_GetShadowSceneNode(0));
+    node.Modelloader_GetReferencedThis()->BSShaderAccumulator_SetRenderMode(15);
     BSShaderUtil_AccumulateScene(scene.Modelloader_GetReferencedThis(), apDecal->BSTempEffectSimpleDecal_GetDecalParent(), &cullSlot18Slot33);
-    FUN_00b6c0d0(scene.Modelloader_GetReferencedThis(), node.Modelloader_GetReferencedThis(), 0);
+    BSShaderUtil_RenderScene(scene.Modelloader_GetReferencedThis(), node.Modelloader_GetReferencedThis(), 0);
     cullSlot18Slot33.BSCullingProcess_SetAccumulator(0);
     apDecal->query->BSOcclusionQuery_End();
     FUN_00b6b790();
@@ -1844,9 +1853,9 @@ struct DecalPoint
     float x, y, z;
     void FUN_006815c0();
     DecalPoint SubtractIntoVector(const DecalPoint& arOther) const;
-    DecalPoint FUN_00439e90(const DecalPoint& arOther) const;
+    DecalPoint NiPoint3_OperatorAdd(const DecalPoint& arOther) const;
     float FUN_00457990() const;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     DecalPoint ApplyScaled(float afScale) const;
 };
 
@@ -2157,7 +2166,7 @@ struct DecalHitList
     int iData[3];
     DecalHitList();
     ~DecalHitList();
-    int FUN_0049c680(DecalNode** appNode, int aiFlags);
+    int NiTPointerListBase_FindPos(DecalNode** appNode, int aiFlags);
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead(DecalNode** appNode);
     void FUN_004ed900();
 };
@@ -2167,8 +2176,8 @@ struct DecalEmitter
     void DecalCaster_SetCollision(int aeLayer, int abEnable);
     void DecalCaster_Add(void* apWorld);
     int DecalCaster_Pick(DecalRequest* arFrom, const DecalPoint& arTo, float afRadius);
-    DecalNode* GetCollisionFlags(int aiIndex);
-    void SetTileSetValues(int aiIndex, DecalPoint* apPos, DecalPoint* apNormal);
+    DecalNode* DecalCaster_GetAVObject(int aiIndex);
+    void DecalCaster_GetCollisionData(int aiIndex, DecalPoint* apPos, DecalPoint* apNormal);
 };
 
 struct DecalMemContext
@@ -2180,29 +2189,29 @@ struct DecalMemContext
 
 struct DecalBoolSetting
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Setting_Bool();
 };
 struct DecalIntSetting
 {
     unsigned int* Setting_Int();
 };
 
-extern DecalPlayer* DAT_011dea3c;
-extern DecalBoolSetting DAT_011c5834;
-extern DecalBoolSetting DAT_011c5884;
-extern DecalBoolSetting DAT_011c58bc;
-extern DecalBoolSetting DAT_011c5904;
-extern DecalIntSetting DAT_011c58e4;
-extern unsigned int DAT_011c57f0;
-extern DecalEmitter* DAT_011c57e0;
-extern DecalRotation DAT_011a9484;
+extern DecalPlayer* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern DecalBoolSetting BGSDecalManager_bDecals; // src: XBOX_RETAIL_PDB 0x82ffd258 (old: DAT_011c5834)
+extern DecalBoolSetting BGSDecalManager_bProfileDecals; // src: XBOX_RETAIL_PDB 0x82ffd228 (old: DAT_011c5884)
+extern DecalBoolSetting BGSDecalManager_bSkinnedDecals; // src: XBOX_RETAIL_PDB 0x82ffd264 (old: DAT_011c58bc)
+extern DecalBoolSetting BGSDecalManager_bDebugDecals; // src: XBOX_RETAIL_PDB 0x82ffd234 (old: DAT_011c5904)
+extern DecalIntSetting BGSDecalManager_iMaxSkinDecals; // src: XBOX_RETAIL_PDB 0x82ffd210 (old: DAT_011c58e4)
+extern unsigned int BGSDecalManager_iSkinnedDecalCount; // src: XBOX_RETAIL_PDB 0x83066010 (old: DAT_011c57f0)
+extern DecalEmitter* BGSDecalManager_pDecalCaster; // src: XBOX_RETAIL_PDB 0x83066000 (confidence: medium) (old: DAT_011c57e0)
+extern DecalRotation NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 
 float __cdecl Display_fDecalLOD0_Get();
 float __cdecl Renderer_GetSkinnedDecalLODStart();
-int __cdecl Warning_005b5e40(const char* apFormat, ...);
+int __cdecl crt_Warning(const char* apFormat, ...);
 int __cdecl BSsprintf(char* apBuffer, unsigned int auiSize, const char* apFormat, ...);
 void __cdecl ProgramFlow(const char* apText, int aiFlags);
-float __cdecl BSMAX_00404010(float a, float b);
+float __cdecl BSMAX_2(float a, float b);
 DecalEmitter* __cdecl FUN_00622a70(float afSize, int aiFlags);
 void* __cdecl TESObjectREFR_FindReferenceFor3D(DecalNode* apNode);
 bool __cdecl BGSDecalManager_IsValidDecalImpact(void* apCollidee, int aeDecalType);
@@ -2242,16 +2251,16 @@ void DecalManager::BGSDecalManager_AddDecal(DecalRequest* arDecalData, int aeDec
     switch (aeDecalType)
     {
     case 1:
-        if (*DAT_011c5834.FUN_00408d60() && arDecalData->pTarget && !arDecalData->pTarget->NiAVObject_GetNoDecals())
+        if (*BGSDecalManager_bDecals.Setting_Bool() && arDecalData->pTarget && !arDecalData->pTarget->NiAVObject_GetNoDecals())
         {
-            kCameraIn = *DAT_011dea3c->GetPos();
+            kCameraIn = *crt_pPlayer->GetPos();
             fDistance = arDecalData->kPos.SubtractIntoVector(kCameraIn).FUN_00457990();
             dFrequency = 1000.0;
             iUnused = 0;
             kStartNext.LowPart = 0;
             char acBuffer[256];
             __int64 llTicks;
-            if (*DAT_011c5884.FUN_00408d60())
+            if (*BGSDecalManager_bProfileDecals.Setting_Bool())
             {
                 QueryPerformanceFrequency(reinterpret_cast<LARGE_INTEGER*>(&llFrequencyCount));
                 dFrequency = llFrequencyCount * 1e-06;
@@ -2259,11 +2268,11 @@ void DecalManager::BGSDecalManager_AddDecal(DecalRequest* arDecalData, int aeDec
             }
             if (Display_fDecalLOD0_Get() >= fDistance || arDecalData->bForce || abForceAdd)
             {
-                if (*DAT_011c5904.FUN_00408d60())
-                    Warning_005b5e40(s_szSimpleDecal);
+                if (*BGSDecalManager_bDebugDecals.Setting_Bool())
+                    crt_Warning(s_szSimpleDecal);
                 BGSDecalManager_AddGeometryDecalRecurse(arDecalData);
             }
-            if (*DAT_011c5884.FUN_00408d60())
+            if (*BGSDecalManager_bProfileDecals.Setting_Bool())
             {
                 QueryPerformanceCounter(reinterpret_cast<LARGE_INTEGER*>(&llEnd));
                 llTicks = llEnd - kStartNext.QuadPart;
@@ -2273,26 +2282,26 @@ void DecalManager::BGSDecalManager_AddDecal(DecalRequest* arDecalData, int aeDec
         }
         break;
     case 4:
-        if (*DAT_011c5834.FUN_00408d60() && arDecalData->pTarget && !arDecalData->pTarget->NiAVObject_GetNoDecals())
+        if (*BGSDecalManager_bDecals.Setting_Bool() && arDecalData->pTarget && !arDecalData->pTarget->NiAVObject_GetNoDecals())
         {
             arDecalData->bRefresh = 1;
             BGSDecalManager_AddGeometryDecalRecurse(arDecalData);
         }
         break;
     case 2:
-        if (*DAT_011c58bc.FUN_00408d60() && arDecalData->pTarget && !arDecalData->pTarget->NiAVObject_GetNoDecals())
+        if (*BGSDecalManager_bSkinnedDecals.Setting_Bool() && arDecalData->pTarget && !arDecalData->pTarget->NiAVObject_GetNoDecals())
         {
-            DecalPoint kEyeOut = *DAT_011dea3c->GetPos();
+            DecalPoint kEyeOut = *crt_pPlayer->GetPos();
             DecalBound kBound = *arDecalData->pTarget->NiAVObject_GetWorldBound();
             float fBoundDistance = kBound.FUN_006815c0()->SubtractIntoVector(kEyeOut).FUN_00457990() - kBound.FUN_0084d030();
-            if ((Renderer_GetSkinnedDecalLODStart() >= fBoundDistance && DAT_011c57f0 < *DAT_011c58e4.Setting_Int()) || abForceAdd)
+            if ((Renderer_GetSkinnedDecalLODStart() >= fBoundDistance && BGSDecalManager_iSkinnedDecalCount < *BGSDecalManager_iMaxSkinDecals.Setting_Int()) || abForceAdd)
                 BGSDecalManager_AddProjectedDecalRecurse(arDecalData);
-            else if (DAT_011c57f0 >= *DAT_011c58e4.Setting_Int() && *DAT_011c5904.FUN_00408d60())
-                Warning_005b5e40(s_szSkinLimit, *DAT_011c58e4.Setting_Int());
+            else if (BGSDecalManager_iSkinnedDecalCount >= *BGSDecalManager_iMaxSkinDecals.Setting_Int() && *BGSDecalManager_bDebugDecals.Setting_Bool())
+                crt_Warning(s_szSkinLimit, *BGSDecalManager_iMaxSkinDecals.Setting_Int());
         }
-        else if (*DAT_011c58bc.FUN_00408d60() && arDecalData->pHolder)
+        else if (*BGSDecalManager_bSkinnedDecals.Setting_Bool() && arDecalData->pHolder)
         {
-            DecalPoint kViewerNew = *DAT_011dea3c->GetPos();
+            DecalPoint kViewerNew = *crt_pPlayer->GetPos();
             DecalBound kHolderBoundCur = *arDecalData->pHolder->Get3D()->NiAVObject_GetWorldBound();
             float fHolderDistance = kHolderBoundCur.FUN_006815c0()->SubtractIntoVector(kViewerNew).FUN_00457990() -
                                     kHolderBoundCur.FUN_0084d030();
@@ -2301,29 +2310,29 @@ void DecalManager::BGSDecalManager_AddDecal(DecalRequest* arDecalData, int aeDec
             if (pNode && !pObject->NiAVObject_GetNoDecals())
             {
                 arDecalData->pTarget = pNode;
-                if ((Renderer_GetSkinnedDecalLODStart() >= fHolderDistance && DAT_011c57f0 < *DAT_011c58e4.Setting_Int()) || abForceAdd)
+                if ((Renderer_GetSkinnedDecalLODStart() >= fHolderDistance && BGSDecalManager_iSkinnedDecalCount < *BGSDecalManager_iMaxSkinDecals.Setting_Int()) || abForceAdd)
                     BGSDecalManager_AddProjectedDecalRecurse(arDecalData);
-                else if (DAT_011c57f0 >= *DAT_011c58e4.Setting_Int() && *DAT_011c5904.FUN_00408d60())
-                    Warning_005b5e40(s_szSkinLimit, *DAT_011c58e4.Setting_Int());
+                else if (BGSDecalManager_iSkinnedDecalCount >= *BGSDecalManager_iMaxSkinDecals.Setting_Int() && *BGSDecalManager_bDebugDecals.Setting_Bool())
+                    crt_Warning(s_szSkinLimit, *BGSDecalManager_iMaxSkinDecals.Setting_Int());
             }
         }
-        else if (*DAT_011c5834.FUN_00408d60())
+        else if (*BGSDecalManager_bDecals.Setting_Bool())
         {
-            arDecalData->kWorldPosition.Unitize_004a0c10();
-            if (!DAT_011c57e0)
-                DAT_011c57e0 = FUN_00622a70(BSMAX_00404010(arDecalData->m_fGlyphExtent, arDecalData->m_fGlyphWidthInPixels), 1);
-            DAT_011c57e0->DecalCaster_SetCollision(8, 0);
-            DAT_011c57e0->DecalCaster_SetCollision(0x1d, 0);
-            DAT_011c57e0->DecalCaster_Add(arDecalData->pParent->TESObjectCELL_GetbhkWorld());
-            int iCount = DAT_011c57e0->DecalCaster_Pick(
-                arDecalData, arDecalData->kPos.FUN_00439e90(arDecalData->kWorldPosition.ApplyScaled(80.0f)), 32.0f);
+            arDecalData->kWorldPosition.NiPoint3_Unitize_2();
+            if (!BGSDecalManager_pDecalCaster)
+                BGSDecalManager_pDecalCaster = FUN_00622a70(BSMAX_2(arDecalData->m_fGlyphExtent, arDecalData->m_fGlyphWidthInPixels), 1);
+            BGSDecalManager_pDecalCaster->DecalCaster_SetCollision(8, 0);
+            BGSDecalManager_pDecalCaster->DecalCaster_SetCollision(0x1d, 0);
+            BGSDecalManager_pDecalCaster->DecalCaster_Add(arDecalData->pParent->TESObjectCELL_GetbhkWorld());
+            int iCount = BGSDecalManager_pDecalCaster->DecalCaster_Pick(
+                arDecalData, arDecalData->kPos.NiPoint3_OperatorAdd(arDecalData->kWorldPosition.ApplyScaled(80.0f)), 32.0f);
             if (iCount == 0)
             {
                 DecalPoint kNewDir =
-                    arDecalData->kWorldPosition.FUN_00439e90(DAT_011a9484.GetNegatedVector().ApplyScaled(2.0f));
-                kNewDir.Unitize_004a0c10();
+                    arDecalData->kWorldPosition.NiPoint3_OperatorAdd(NiPoint3_UNIT_Z.GetNegatedVector().ApplyScaled(2.0f));
+                kNewDir.NiPoint3_Unitize_2();
                 arDecalData->kWorldPosition = kNewDir;
-                iCount = DAT_011c57e0->DecalCaster_Pick(arDecalData, arDecalData->kPos.FUN_00439e90(kNewDir.ApplyScaled(80.0f)),
+                iCount = BGSDecalManager_pDecalCaster->DecalCaster_Pick(arDecalData, arDecalData->kPos.NiPoint3_OperatorAdd(kNewDir.ApplyScaled(80.0f)),
                                                     32.0f);
             }
             DecalHitList kHits;
@@ -2333,16 +2342,16 @@ void DecalManager::BGSDecalManager_AddDecal(DecalRequest* arDecalData, int aeDec
                 DecalPoint kHitNormal;
                 kHitPos.FUN_006815c0();
                 kHitNormal.FUN_006815c0();
-                DecalNode* pHitTmp = DAT_011c57e0->GetCollisionFlags(i);
+                DecalNode* pHitTmp = BGSDecalManager_pDecalCaster->DecalCaster_GetAVObject(i);
                 if (pHitTmp)
                 {
-                    DAT_011c57e0->SetTileSetValues(i, &kHitPos, &kHitNormal);
-                    kHitNormal.Unitize_004a0c10();
+                    BGSDecalManager_pDecalCaster->DecalCaster_GetCollisionData(i, &kHitPos, &kHitNormal);
+                    kHitNormal.NiPoint3_Unitize_2();
                     void* m_pShaderGeometry = TESObjectREFR_FindReferenceFor3D(pHitTmp);
                     if (pHitTmp->NiAVObject_GetNoDecals() || !m_pShaderGeometry ||
                         !BGSDecalManager_IsValidDecalImpact(m_pShaderGeometry, 1))
                         continue;
-                    if (!kHits.FUN_0049c680(&pHitTmp, 0))
+                    if (!kHits.NiTPointerListBase_FindPos(&pHitTmp, 0))
                     {
                         arDecalData->kPos = kHitPos;
                         arDecalData->kWorldPosition = kHitNormal;
@@ -2362,13 +2371,13 @@ void DecalManager::BGSDecalManager_AddDecal(DecalRequest* arDecalData, int aeDec
 
 // 0x004a1a70   /MT /Od /Oy- /GS /EHsc /Gy /GF
 // thiscall (ret 4), bool return.
-extern "C" int DAT_011c57e4;
-extern "C" char DAT_011c5874;
-extern "C" char DAT_011c5890;
-extern "C" char DAT_011c58a8;
+extern "C" int BGSDecalManager_iDecalsThisFrame; // src: XBOX_RETAIL_PDB 0x83066004 (old: DAT_011c57e4)
+extern "C" char BGSDecalManager_fDecalLifetime; // src: XBOX_RETAIL_PDB 0x82ffd1e0 (old: DAT_011c5874)
+extern "C" char BGSDecalManager_iMaxDecalsPerFrame; // src: XBOX_RETAIL_PDB 0x82ffd1ec (old: DAT_011c5890)
+extern "C" char BGSDecalManager_bDecalOcclusionQuery; // src: XBOX_RETAIL_PDB 0x82ffd240 (old: DAT_011c58a8)
 extern "C" char DAT_011c5904x;
-extern "C" char DAT_011f4a20;
-extern "C" char DAT_011c7d34[];
+extern "C" char NiTriStrips_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310608c (old: DAT_011f4a20)
+extern "C" char BGSDecalNode_ms_RTTI[]; // src: XBOX_RETAIL_PDB 0x83067c6c (old: DAT_011c7d34)
 extern "C" double DAT_01012060;
 extern "C" char DAT_0101e420[];
 extern "C" char DAT_0101e450[];
@@ -2379,7 +2388,7 @@ extern "C" char DAT_0101e47c[];
 extern "C" char DAT_0101e484[];
 extern "C" char DAT_0101e490[];
 
-int Warning_005b5e40(const char* fmt, ...);
+int crt_Warning(const char* fmt, ...);
 int FUN_00ec8a19(const char* text, const char* prefix, int len);
 
 struct XObj
@@ -2412,18 +2421,18 @@ struct XNode
     virtual void v1();
     virtual void v2();
     virtual int v3();
-    bool GetAppCulled_00456610();
+    bool NiAVObject_GetAppCulled();
     XNet* FUN_0050d100();
-    unsigned int FUN_0043b480();
+    unsigned int NiNode_GetArrayCount();
     XNode* GetAt(unsigned int i);
-    unsigned short FUN_004a1ff0();
+    unsigned short NiTriBasedGeom_GetActiveTriangleCount();
     XList* GetTESPackageList();
     char pad4[0xac - 4];
     XList* m_ac;
 };
 struct XTopicInfo
 {
-    unsigned int FUN_0043b480();
+    unsigned int NiNode_GetArrayCount();
     XNode* GetAt(unsigned int i);
 };
 struct XMenuTopic
@@ -2493,7 +2502,7 @@ bool NiObject_IsExactKindOf(const void* name, XNode* obj);
 struct NiPoint3Sq : NiPoint3
 {
 };
-NiPoint3Sq MultiplyComponents(const NiPoint3& a, const NiPoint3& b);
+NiPoint3Sq NiPoint3_ComponentProduct(const NiPoint3& a, const NiPoint3& b);
 
 // Checks conditions on ref and related nodes, may construct an XDoor, and calls FUN_0057c590 when ref->m48 is non-null.
 // @fnv 0x004a1a70
@@ -2517,10 +2526,10 @@ bool XMgr::BGSDecalManager_AddGeometryDecalRecurse(XRef* arDecalData)
     XNode* hit2;
     bool foundVal;
 
-    if (DAT_011c57e4 >= *((XSetting*)&DAT_011c5890)->Int())
+    if (BGSDecalManager_iDecalsThisFrame >= *((XSetting*)&BGSDecalManager_iMaxDecalsPerFrame)->Int())
     {
         if (((XSetting*)&DAT_011c5904x)->Bool()[0])
-            Warning_005b5e40(DAT_0101e490);
+            crt_Warning(DAT_0101e490);
         return false;
     }
     if (arDecalData->m28)
@@ -2530,7 +2539,7 @@ bool XMgr::BGSDecalManager_AddGeometryDecalRecurse(XRef* arDecalData)
                             FUN_00ec8a19(pName4, DAT_0101e474, 7) == 0 || FUN_00ec8a19(pName4, DAT_0101e468, 9) == 0 ||
                             FUN_00ec8a19(pName4, DAT_0101e460, 5) == 0 || FUN_00ec8a19(pName4, DAT_0101e450, 15) == 0))
             return true;
-        if (NiObject_IsKindOf(&DAT_011f4a20, arDecalData->m28) && !arDecalData->m28->GetAppCulled_00456610())
+        if (NiObject_IsKindOf(&NiTriStrips_ms_RTTI, arDecalData->m28) && !arDecalData->m28->NiAVObject_GetAppCulled())
         {
             p9 = arDecalData->m28;
             if (p9 != 0)
@@ -2544,12 +2553,12 @@ bool XMgr::BGSDecalManager_AddGeometryDecalRecurse(XRef* arDecalData)
             foundVal = false;
             if (info2 != 0)
             {
-                for (i5 = 0; i5 < info2->FUN_0043b480(); i5++)
+                for (i5 = 0; i5 < info2->NiNode_GetArrayCount(); i5++)
                 {
                     av_ = info2->GetAt(i5);
                     if (av_ != 0)
                     {
-                        if (NiObject_IsExactKindOf(&DAT_011c7d34, av_))
+                        if (NiObject_IsExactKindOf(&BGSDecalNode_ms_RTTI, av_))
                         {
                             foundVal = true;
                             hit2 = av_;
@@ -2574,7 +2583,7 @@ bool XMgr::BGSDecalManager_AddGeometryDecalRecurse(XRef* arDecalData)
                     b_->BSTempEffectSimpleDecal_GetOrigin(*reinterpret_cast<NiPoint3*>(pt9));
                     float f9 = b_->FUN_00507b20();
                     NiPoint3 v7 = arDecalData->PtOp(*reinterpret_cast<NiPoint3*>(pt9));
-                    v7 = MultiplyComponents(v7, v7);
+                    v7 = NiPoint3_ComponentProduct(v7, v7);
                     float qA;
                     if (arDecalData->m38 > arDecalData->m3c)
                         qA = arDecalData->m38;
@@ -2586,12 +2595,12 @@ bool XMgr::BGSDecalManager_AddGeometryDecalRecurse(XRef* arDecalData)
                         return false;
                 }
             }
-            DAT_011c57e4++;
+            BGSDecalManager_iDecalsThisFrame++;
             if (((XSetting*)&DAT_011c5904x)->Bool()[0])
-                Warning_005b5e40(DAT_0101e420, DAT_011c57e4);
-            door3 = new XDoor((XObj*)hit2, ((XGA*)&DAT_011c5874)->FUN_00450410(), arDecalData);
+                crt_Warning(DAT_0101e420, BGSDecalManager_iDecalsThisFrame);
+            door3 = new XDoor((XObj*)hit2, ((XGA*)&BGSDecalManager_fDecalLifetime)->FUN_00450410(), arDecalData);
             p4 = arDecalData->m28;
-            if (p4->FUN_004a1ff0() > 0x3e8 && ((XSetting*)&DAT_011c58a8)->Bool()[0] && arDecalData->m72)
+            if (p4->NiTriBasedGeom_GetActiveTriangleCount() > 0x3e8 && ((XSetting*)&BGSDecalManager_bDecalOcclusionQuery)->Bool()[0] && arDecalData->m72)
             {
                 door3->m1a = 1;
                 door3->m1b = m4;
@@ -2605,10 +2614,10 @@ bool XMgr::BGSDecalManager_AddGeometryDecalRecurse(XRef* arDecalData)
             XNode* n2 = arDecalData->m28;
             unsigned int _i2;
             XNode* child8;
-            if (n2 != 0 && n2->GetAppCulled_00456610())
+            if (n2 != 0 && n2->NiAVObject_GetAppCulled())
                 return true;
             _i2 = 0;
-            while (_i2 < n2->FUN_0043b480())
+            while (_i2 < n2->NiNode_GetArrayCount())
             {
                 child8 = n2->GetAt(_i2);
                 if (child8 != 0)
@@ -2702,13 +2711,13 @@ struct DObj
     virtual void Unk36();
     virtual void Virtualdc(DObj*, bool);
     CStringProvider* FUN_00413f40();
-    bool GetAppCulled_00456610();
-    DProp* FUN_00a59d30(unsigned);
+    bool NiAVObject_GetAppCulled();
+    DProp* NiAVObject_GetProperty(unsigned);
     void* CombatController_GetTarget();
     void* NiGeometry_GetSkinInstance();
     DArray* NiAVObject_GetParent();
     unsigned NiNode_GetChildCount();
-    int FUN_0059e300();
+    int TESQuest_GetScriptLocals();
     void AssignGo(DObj*);
     void AssignFixedString(CStringProvider*);
     void NiAVObject_Update(DUpdate&);
@@ -2727,8 +2736,8 @@ struct DPtr
 };
 struct DArray
 {
-    unsigned FUN_0043b480();
-    DObj* FUN_0043b4a0(unsigned);
+    unsigned NiNode_GetArrayCount();
+    DObj* NiNode_GetAt(unsigned);
 };
 struct DProp
 {
@@ -2988,22 +2997,22 @@ struct DArg
 };
 struct DSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
     int* Setting_Int();
-    bool* FUN_00408d60();
+    bool* Setting_Bool();
     float FUN_00450410();
 };
-extern DSetting DAT_011c5874, DAT_011c5858, DAT_011c589c;
-extern int DAT_011c57e8, DAT_011c57f0;
-extern unsigned DAT_011f444c, DAT_011c7d34;
+extern DSetting BGSDecalManager_fDecalLifetime, BGSDecalManager_iMaxSkinDecalsPerFrame, BGSDecalManager_iMaxSkinDecalPerActor; // src: XBOX_RETAIL_PDB 0x82ffd1e0 (old: DAT_011c5874)
+extern int BGSDecalManager_iSkinnedDecalsThisFrame, BGSDecalManager_iSkinnedDecalCount; // src: XBOX_RETAIL_PDB 0x83066008 (old: DAT_011c57e8)
+extern unsigned NiSourceTexture_ms_RTTI, BGSDecalNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e8c (old: DAT_011f444c)
 struct DManager
 {
     void ProcessLists_AddTempEffect(DObj*);
 };
-extern DManager DAT_011e0e80;
+extern DManager ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 bool NiObject_IsKindOf(const void*, DObj*);
 bool NiObject_IsExactKindOf(const void*, DObj*);
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 CStringProvider* FixedStrings_QSkinnedDecalNode();
 int BSSM_ShaderPropertyIsLighting(DProp*);
 struct DWork
@@ -3018,12 +3027,12 @@ struct DWork
 // pdb locals: spdecaltexture, ptexture, sptexture, pname, pgeom, pshader, pprop, pdecal, proot, pdecalnode, bdelayed, ptemp, i, pchild, UpdateData, pclonegeom, j, pnodechild, pgchild, pcloneprop, pcloneshader, pclonebssprop, pclonedecal, pnode ...
 bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
 {
-    if (*DAT_011c5874.Setting_Float_00403e20() <= 0.0)
+    if (*BGSDecalManager_fDecalLifetime.Setting_Float_2() <= 0.0)
         return false;
-    if (DAT_011c57e8 >= *DAT_011c5858.Setting_Int())
+    if (BGSDecalManager_iSkinnedDecalsThisFrame >= *BGSDecalManager_iMaxSkinDecalsPerFrame.Setting_Int())
     {
-        if (*DAT_011c5904.FUN_00408d60())
-            Warning_005b5e40("DECAL: Reached max skinned decals per frame. Ignoring decal.");
+        if (*BGSDecalManager_bDebugDecals.Setting_Bool())
+            crt_Warning("DECAL: Reached max skinned decals per frame. Ignoring decal.");
         return true;
     }
     DPtr original(0);
@@ -3032,7 +3041,7 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
         DPtr p(0);
         arDecalData->parent->interface30.Get(0, p);
         DObj* parent = p.Modelloader_GetReferencedThis();
-        if (NiObject_IsKindOf(&DAT_011f444c, parent))
+        if (NiObject_IsKindOf(&NiSourceTexture_ms_RTTI, parent))
             original.FUN_0066b0d0(parent);
     }
     if (!original.Modelloader_GetReferencedThis())
@@ -3046,14 +3055,14 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
                 !strncmp(name, "BSFaceGen", 9) || !strncmp(name, "Hair", 4))
                 return true;
         }
-        if (arDecalData->object->GetAppCulled_00456610())
+        if (arDecalData->object->NiAVObject_GetAppCulled())
             return true;
         if (arDecalData->object->IsGeometry())
         {
             DObj* geometry = arDecalData->object;
             if (arDecalData->tries <= 0)
             {
-                DProp* data = geometry->FUN_00a59d30(3);
+                DProp* data = geometry->NiAVObject_GetProperty(3);
                 void* prop = geometry->CombatController_GetTarget();
                 if (data && prop)
                 {
@@ -3062,10 +3071,10 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
                     {
                         DArray* array = arDecalData->object->NiAVObject_GetParent();
                         DNode* selected = 0;
-                        for (unsigned i = 0; i < array->FUN_0043b480(); ++i)
+                        for (unsigned i = 0; i < array->NiNode_GetArrayCount(); ++i)
                         {
-                            DObj* child = array->FUN_0043b4a0(i);
-                            if (child && NiObject_IsExactKindOf(&DAT_011c7d34, child))
+                            DObj* child = array->NiNode_GetAt(i);
+                            if (child && NiObject_IsExactKindOf(&BGSDecalNode_ms_RTTI, child))
                             {
                                 selected = (DNode*)child;
                                 break;
@@ -3075,33 +3084,33 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
                             selected = new DNode(array, true);
                         else
                         {
-                            if (selected->NiNode_GetChildCount() >= (unsigned)*DAT_011c589c.Setting_Int())
+                            if (selected->NiNode_GetChildCount() >= (unsigned)*BGSDecalManager_iMaxSkinDecalPerActor.Setting_Int())
                                 return true;
                         }
-                        ++DAT_011c57e8;
-                        if (*DAT_011c5904.FUN_00408d60())
-                            Warning_005b5e40("DECAL: Skinned decal count this frame: #%d", DAT_011c57e8);
-                        DPtr decal(new DEffect(arDecalData->flags, DAT_011c5874.FUN_00450410(), arDecalData, geometry, arDecalData->origin,
+                        ++BGSDecalManager_iSkinnedDecalsThisFrame;
+                        if (*BGSDecalManager_bDebugDecals.Setting_Bool())
+                            crt_Warning("DECAL: Skinned decal count this frame: #%d", BGSDecalManager_iSkinnedDecalsThisFrame);
+                        DPtr decal(new DEffect(arDecalData->flags, BGSDecalManager_fDecalLifetime.FUN_00450410(), arDecalData, geometry, arDecalData->origin,
                                                arDecalData->normal, arDecalData->scale, arDecalData->rotation, arDecalData->unk6c));
                         bool accepted = false;
                         decal.Modelloader_GetReferencedThis()->Virtual8c();
-                        if (decal.Modelloader_GetReferencedThis()->FUN_0059e300() > 0)
+                        if (decal.Modelloader_GetReferencedThis()->TESQuest_GetScriptLocals() > 0)
                         {
                             if (!arDecalData->skin)
                             {
                                 arDecalData->skin = new DSkin(0);
                                 arDecalData->skin->AssignFixedString(FixedStrings_QSkinnedDecalNode());
                                 selected->Virtualdc((DObj*)arDecalData->skin, true);
-                                ++DAT_011c57f0;
-                                if (*DAT_011c5904.FUN_00408d60())
-                                    Warning_005b5e40("DECAL: Placing Skin Decal #%d", DAT_011c57f0);
+                                ++BGSDecalManager_iSkinnedDecalCount;
+                                if (*BGSDecalManager_bDebugDecals.Setting_Bool())
+                                    crt_Warning("DECAL: Placing Skin Decal #%d", BGSDecalManager_iSkinnedDecalCount);
                             }
                             arDecalData->skin->Virtualdc(decal.Modelloader_GetReferencedThis()->Virtual98(true));
                             decal.Modelloader_GetReferencedThis()->AssignGo((DObj*)arDecalData->skin);
                             selected->effects->BSSimpleList_NiPointer_bhkAction_AddHead(decal.Modelloader_GetReferencedThis());
                             DUpdate update(0.0f, false, false);
                             selected->NiAVObject_Update(update);
-                            DAT_011e0e80.ProcessLists_AddTempEffect(decal.Modelloader_GetReferencedThis());
+                            ReferenceProcessLists.ProcessLists_AddTempEffect(decal.Modelloader_GetReferencedThis());
                             effect.FUN_0066b0d0(decal.Modelloader_GetReferencedThis());
                         }
                         else
@@ -3111,9 +3120,9 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
                     {
                         DObj* a = 0;
                         unsigned found = 0;
-                        while (found < arDecalData->children->FUN_0043b480() && !a)
+                        while (found < arDecalData->children->NiNode_GetArrayCount() && !a)
                         {
-                            DObj* child = arDecalData->children->FUN_0043b4a0(found);
+                            DObj* child = arDecalData->children->NiNode_GetAt(found);
                             if (child)
                             {
                                 if (child->IsGeometry())
@@ -3122,9 +3131,9 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
                                 {
                                     DArray* uiIndex = (DArray*)child;
                                     unsigned pArray = 0;
-                                    while (pArray < uiIndex->FUN_0043b480() && !a)
+                                    while (pArray < uiIndex->NiNode_GetArrayCount() && !a)
                                     {
-                                        DObj* candidate = uiIndex->FUN_0043b4a0(pArray);
+                                        DObj* candidate = uiIndex->NiNode_GetAt(pArray);
                                         if (candidate && candidate->IsGeometry())
                                             a = candidate;
                                         ++pArray;
@@ -3135,7 +3144,7 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
                         }
                         if (a)
                         {
-                            DProp* data2 = a->FUN_00a59d30(3);
+                            DProp* data2 = a->NiAVObject_GetProperty(3);
                             void* prop2 = a->CombatController_GetTarget();
                             if (data2 && prop2)
                             {
@@ -3146,13 +3155,13 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
                                     if (geometry->NiGeometry_GetSkinInstance())
                                     {
                                         DEffect* pRawEffect =
-                                            new DEffect(arDecalData->flags, DAT_011c5874.FUN_00450410(), arDecalData, a, arDecalData->origin,
+                                            new DEffect(arDecalData->flags, BGSDecalManager_fDecalLifetime.FUN_00450410(), arDecalData, a, arDecalData->origin,
                                                         arDecalData->normal.GetNegatedVector(), 1.0f, arDecalData->rotation, arDecalData->unk6c);
                                         additional.FUN_0066b0d0(pRawEffect);
                                         pRawEffect->Virtual8c();
                                     }
                                     if (additional.Modelloader_GetReferencedThis())
-                                        DAT_011e0e80.ProcessLists_AddTempEffect(additional.Modelloader_GetReferencedThis());
+                                        ReferenceProcessLists.ProcessLists_AddTempEffect(additional.Modelloader_GetReferencedThis());
                                 }
                             }
                         }
@@ -3173,9 +3182,9 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
         {
             DArray* pArray = (DArray*)arDecalData->object;
             unsigned uiIndex = 0;
-            while (uiIndex < pArray->FUN_0043b480())
+            while (uiIndex < pArray->NiNode_GetArrayCount())
             {
-                DObj* child = pArray->FUN_0043b4a0(uiIndex);
+                DObj* child = pArray->NiNode_GetAt(uiIndex);
                 if (child)
                 {
                     arDecalData->object = child;
@@ -3186,10 +3195,10 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arDecalData)
                         {
                             DArray* array = arDecalData->object->NiAVObject_GetParent();
                             DNode* selected = 0;
-                            for (unsigned d = 0; d < array->FUN_0043b480(); ++d)
+                            for (unsigned d = 0; d < array->NiNode_GetArrayCount(); ++d)
                             {
-                                DObj* entry = array->FUN_0043b4a0(d);
-                                if (entry && NiObject_IsExactKindOf(&DAT_011c7d34, entry))
+                                DObj* entry = array->NiNode_GetAt(d);
+                                if (entry && NiObject_IsExactKindOf(&BGSDecalNode_ms_RTTI, entry))
                                 {
                                     selected = (DNode*)entry;
                                     break;

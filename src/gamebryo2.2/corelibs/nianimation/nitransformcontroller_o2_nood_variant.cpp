@@ -20,12 +20,12 @@ __forceinline void NiInterpolator::DecRefCount()
     NiRefObject::DecRefCount();
 }
 
-struct FUN_00a38e00 : NiSingleInterpController
+struct NiSingleInterpController_View2 : NiSingleInterpController // src: XBOX_RETAIL_PDB 0x82b9a540 (old: FUN_00a38e00)
 {
-    FUN_00a38e00() throw();
+    NiSingleInterpController_View2() throw();
 };
 
-class ObjectA36810 : public FUN_00a38e00
+class NiTransformController_View5 : public NiSingleInterpController_View2 // src: EXE 0x0109687c (old: ObjectA36810)
 {
   public:
     virtual void Dummy();
@@ -37,7 +37,7 @@ class ObjectA36810 : public FUN_00a38e00
 // pdb locals: pkObject
 NiObject* __cdecl NiTransformController_CreateObject()
 {
-    return new ObjectA36810;
+    return new NiTransformController_View5;
 }
 
 // FUN_00a360b0 - forwards its single argument to a helper and reports the
@@ -59,7 +59,7 @@ class NiTransformData;
 // Constructor NiTransformInterpolator::NiTransformInterpolator(NiTransformData*)
 struct NiTransformInterpolatorMem
 {
-    NiTransformInterpolator* FUN_00a3fa30(NiTransformData* pkData);
+    NiTransformInterpolator* NiTransformInterpolator_Constructor(NiTransformData* pkData);
 };
 
 // NiInterpolator virtual table up to Collapse (slot 47)
@@ -115,7 +115,7 @@ struct NiInterpolatorVirtuals
     virtual void Collapse();
 };
 
-struct FUN_00a361c0_cls : public NiSingleInterpController
+struct NiTransformController_View2 : public NiSingleInterpController // src: XBOX_RETAIL_PDB 0x82b99bf0 (old: FUN_00a361c0_cls)
 {
     void NiTransformController_LinkObject(NiStream& kStream);
 };
@@ -125,7 +125,7 @@ struct FUN_00a361c0_cls : public NiSingleInterpController
 // pdb: NiTransformController::LinkObject | NiTransformController.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: pkKeyframeData
-void FUN_00a361c0_cls::NiTransformController_LinkObject(NiStream& kStream)
+void NiTransformController_View2::NiTransformController_LinkObject(NiStream& kStream)
 {
     NiSingleInterpController::LinkObject(kStream);
 
@@ -134,14 +134,14 @@ void FUN_00a361c0_cls::NiTransformController_LinkObject(NiStream& kStream)
     {
         NiTransformData* pkData = (NiTransformData*)kStream.GetLoadedObject();
         void* pMem = NiMemObject::operator new(0x48);
-        m_spInterpolator = pMem ? ((NiTransformInterpolatorMem*)pMem)->FUN_00a3fa30(pkData) : 0;
+        m_spInterpolator = pMem ? ((NiTransformInterpolatorMem*)pMem)->NiTransformInterpolator_Constructor(pkData) : 0;
         ((NiInterpolatorVirtuals*)m_spInterpolator.m_pObject)->Collapse();
     }
 }
 
-struct FUN_00a367c0_helper
+struct NiSingleInterpController_View // src: XBOX_RETAIL_PDB 0x82b9a628 (old: FUN_00a367c0_helper)
 {
-    void NiSingleInterpController_CopyMembers(ObjectA36810* pkClone, CloningProcess& cloning);
+    void NiSingleInterpController_CopyMembers(NiTransformController_View5* pkClone, CloningProcess& cloning);
 };
 
 // @fnv 0x00a367c0
@@ -149,9 +149,9 @@ struct FUN_00a367c0_helper
 // pdb: NiTransformController::CreateClone | NiTransformController.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-ObjectA36810* __fastcall NiTransformController_CreateClone(ObjectA36810* pThis, void*, CloningProcess& cloning)
+NiTransformController_View5* __fastcall NiTransformController_CreateClone(NiTransformController_View5* pThis, void*, CloningProcess& cloning)
 {
-    ObjectA36810* pNewInstance = new ObjectA36810;
-    ((FUN_00a367c0_helper*)pThis)->NiSingleInterpController_CopyMembers(pNewInstance, cloning);
+    NiTransformController_View5* pNewInstance = new NiTransformController_View5;
+    ((NiSingleInterpController_View*)pThis)->NiSingleInterpController_CopyMembers(pNewInstance, cloning);
     return pNewInstance;
 }

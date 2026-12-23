@@ -26,10 +26,10 @@ struct A
     int f3;
     int f4;
 
-    void FUN_00d76ca0();
-    int ProcessEntries_00d774a0(void*, int, void*);
-    void ProcessState_00d76120(int, int);
-    void ReleaseStorage_00d76940();
+    void hkgpConvexHull_Constructor();
+    int hkgpConvexHull_buildFromPlanes(void*, int, void*);
+    void hkgpConvexHull_fetchPositions(int, int);
+    void hkgpConvexHull_Destructor();
 };
 int __cdecl ProcessArg(Arg* a, int second);
 
@@ -159,8 +159,8 @@ __forceinline LocalM128 Dd6380NegativeDistances(const float& x, const float& y, 
     }
 }
 // @fnv 0x00dd6380
-// src: GUESS 0x00dd6380 (confidence: low)
-int Object_ProcessAndReturnValue_00dd6380(S00dd6380_PlaneSet* set, int a, int b, int c, S00dd6380_PointResult* out)
+// src: XBOX_RETAIL_PDB 0x82ad7860
+int hkPlaneEquationUtil_findTriPlaneIntersectionPoint(S00dd6380_PlaneSet* set, int a, int b, int c, S00dd6380_PointResult* out)
 {
     const S00dd6380_hkVector4* planes = set->m_kPlaneArray;
     S00dd6380_hkMatrix3 m;

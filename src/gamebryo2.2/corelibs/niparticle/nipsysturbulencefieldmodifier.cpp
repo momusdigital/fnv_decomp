@@ -69,13 +69,13 @@ struct Point3ParameterData
     unsigned short unk1a;
 };
 
-extern const void* const g_01202698;
+extern const void* const NiPSysTurbulenceFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091d90 (old: g_01202698)
 
 // @fnv 0x00c273c0
 // src: COMMUNITY 0x00c273c0
 const void* __cdecl NiPSysTurbulenceFieldModifier_GetRTTI()
 {
-    return &g_01202698;
+    return &NiPSysTurbulenceFieldModifier_ms_RTTI;
 }
 
 struct C27A30RTTI;
@@ -99,14 +99,14 @@ struct NiPSysTurbulenceFieldModifier : NiPSysFieldModifier
     float m_fFrequency;
     float m_fFrequencyUpdateTime; // src: XBOX_RETAIL_PDB +0x34 (old: m_fFieldMagnitude)
     float m_fLastUpdateTime; // src: XBOX_RETAIL_PDB +0x38 (old: m_fFieldDistance)
-    bool __thiscall IsEqual_00c27390(NiObject* pkObject);
+    bool __thiscall NiPSysTurbulenceFieldModifier_IsEqual(NiObject* pkObject);
     static C27A30RTTI ms_kRTTI;
     void FieldViewerStrings(C27A30StringArray* pkStrings);
-    void GetViewerStrings_00c27a30(C27A30StringArray* pkStrings);
-    void __thiscall ReadFloatAndComputeInverse(void* object);
+    void NiPSysTurbulenceFieldModifier_GetViewerStrings(C27A30StringArray* pkStrings);
+    void __thiscall NiPSysTurbulenceFieldModifier_LoadBinary(void* object);
     void UpateNoAttenuation(float fTime, NiPSysData* pkData);
     void __thiscall UpdateTurbulence(float fTime, NiPSysData* pkData);
-    void __thiscall ApplyRandomOffset(float fTime, NiPSysData* pkData);
+    void __thiscall NiPSysTurbulenceFieldModifier_UpateNoAttenuationNoDistance(float fTime, NiPSysData* pkData);
 
     float ReadScalar() const
     {
@@ -115,11 +115,11 @@ struct NiPSysTurbulenceFieldModifier : NiPSysFieldModifier
 };
 
 // @fnv 0x00c27390
-// src: XBOX_PDB 0x00c27390
+// src: XBOX_RETAIL_PDB 0x82883db8 (was XBOX_PDB)
 // pdb: NiPSysTurbulenceFieldModifier::IsEqual | NiPSysTurbulenceFieldModifier.obj | retail, object-file run extension, low
 // pdb params: pkObject
 // pdb locals: pkDest
-bool __thiscall NiPSysTurbulenceFieldModifier::IsEqual_00c27390(NiObject* pkObject)
+bool __thiscall NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier_IsEqual(NiObject* pkObject)
 {
     NiPSysTurbulenceFieldModifier* pkDest;
     if (!NiPSysFieldModifier::IsEqual(pkObject))
@@ -137,12 +137,13 @@ struct CloningProcess
 extern float DAT_01015f5c;
 extern float DAT_01022958;
 extern double DAT_01032980;
-extern int DAT_010be774;
+extern int NiPSysTurbulenceFieldModifier_vftable; // src: EXE 0x010be774 (old: DAT_010be774)
 // @fnv 0x00c27670
+// src: XBOX_RETAIL_PDB 0x828842c8
 // pdb: NiPSysTurbulenceFieldModifier::CreateClone | NiPSysTurbulenceFieldModifier.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiPSysTurbulenceFieldModifier* __fastcall CloneFieldModifier(NiPSysTurbulenceFieldModifier* self, int,
+NiPSysTurbulenceFieldModifier* __fastcall NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifier* self, int,
                                                             CloningProcess* kCloning)
 {
     NiPSysTurbulenceFieldModifier* pkObject = (NiPSysTurbulenceFieldModifier*)BSFadeNode::operator new(0x3c);
@@ -150,7 +151,7 @@ NiPSysTurbulenceFieldModifier* __fastcall CloneFieldModifier(NiPSysTurbulenceFie
     {
         pkObject->NiPSysFieldModifier::NiPSysFieldModifier();
         pkObject->m_fFrequency = 0.0f;
-        *(int**)pkObject = &DAT_010be774;
+        *(int**)pkObject = &NiPSysTurbulenceFieldModifier_vftable;
         pkObject->m_fLastUpdateTime = DAT_01015f5c;
         pkObject->m_fFrequencyUpdateTime = DAT_01022958;
     }
@@ -179,19 +180,19 @@ struct C27A30RTTI
 typedef NiTArray<char*, NiTMallocInterface<char*> > C27A30StringArray;
 
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
-char* __cdecl NiGetViewerString_00a7d550(const char* pcPrefix, float fValue);
+char* __cdecl NiGetViewerString_9(const char* pcPrefix, float fValue);
 
 // Appends the RTTI name and a formatted "Frequency" string for m_fFrequency to pkStrings after calling the base handler.
 // @fnv 0x00c27a30
-// src: XBOX_PDB 0x00c27a30
+// src: XBOX_RETAIL_PDB 0x82884690 (was XBOX_PDB)
 // pdb: NiPSysTurbulenceFieldModifier::GetViewerStrings | NiPSysTurbulenceFieldModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void NiPSysTurbulenceFieldModifier::GetViewerStrings_00c27a30(C27A30StringArray* pkStrings)
+void NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier_GetViewerStrings(C27A30StringArray* pkStrings)
 {
     FieldViewerStrings(pkStrings);
     char* pcString = NiViewerStrings_NiGetViewerString_Title(ms_kRTTI.GetName());
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_00a7d550("Frequency", m_fFrequency);
+    pcString = NiGetViewerString_9("Frequency", m_fFrequency);
     pkStrings->Add(pcString);
 }
 
@@ -212,10 +213,11 @@ extern double DAT_01032980;
 extern float DAT_01022958;
 // Reads a float from the stream at object+0x24c and stores its reciprocal, or a fallback constant when the value is below DAT_01032980.
 // @fnv 0x00c27700
+// src: XBOX_RETAIL_PDB 0x82884358
 // pdb: NiPSysTurbulenceFieldModifier::LoadBinary | NiPSysTurbulenceFieldModifier.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysTurbulenceFieldModifier::CopyMembers
 // pdb params: kStream
-void __thiscall NiPSysTurbulenceFieldModifier::ReadFloatAndComputeInverse(void* object)
+void __thiscall NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier_LoadBinary(void* object)
 {
     NiPSysFieldModifier::LoadBinary(*static_cast<NiStream*>(object));
     FieldReadState* stream = *(FieldReadState**)((char*)object + 0x24c);
@@ -308,7 +310,7 @@ void __thiscall NiPSysTurbulenceFieldModifier::UpdateTurbulence(float fTime, NiP
         if (m_bUseMaxDistance)
             UpateNoAttenuation(fTime, pkData);
         else
-            ApplyRandomOffset(fTime, pkData);
+            NiPSysTurbulenceFieldModifier_UpateNoAttenuationNoDistance(fTime, pkData);
     }
     else
     {
@@ -357,10 +359,11 @@ inline float C273D0SymmetricRandom()
 
 // Adds a random 3D offset scaled by m_fInfluence to each particle's m_kValue in pkData.
 // @fnv 0x00c273d0
+// src: XBOX_RETAIL_PDB 0x82883e80
 // pdb: NiPSysTurbulenceFieldModifier::UpateNoAttenuationNoDistance | NiPSysTurbulenceFieldModifier.obj | retail, call graph, low
 // pdb params: fTime, pkData
 // pdb locals: kDeltaV, us, pkCurrentParticle
-void NiPSysTurbulenceFieldModifier::ApplyRandomOffset(float fTime, NiPSysData* pkData)
+void NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier_UpateNoAttenuationNoDistance(float fTime, NiPSysData* pkData)
 {
     for (unsigned short us = 0; us < pkData->m_usActive; us++)
     {

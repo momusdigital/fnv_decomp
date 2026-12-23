@@ -44,9 +44,10 @@ void __thiscall hkpLimitedHingeConstraintData::vf03(float v)
 
 // The shared header has no motor setter; keep its implementation as a local helper.
 // @fnv 0x00cb8ac0
+// src: XBOX_RETAIL_PDB 0x8298e818
 // pdb: hkpLimitedHingeConstraintData::setMotor | hkpLimitedHingeConstraintData.obj | debug, call graph, medium
 // pdb params: motor
-void __fastcall SetLimitedHingeMotor(hkpLimitedHingeConstraintData* self, void*, hkReferencedObject* pObject)
+void __fastcall hkpLimitedHingeConstraintData_setMotor(hkpLimitedHingeConstraintData* self, void*, hkReferencedObject* pObject)
 {
     if (pObject)
         pObject->addReference();
@@ -56,17 +57,17 @@ void __fastcall SetLimitedHingeMotor(hkpLimitedHingeConstraintData* self, void*,
     *(hkReferencedObject**)((char*)self + 0xb0) = pObject;
 }
 
-extern int DAT_010c89e4;
-extern int DAT_0102e388;
+extern int hkpLimitedHingeConstraintData_vftable; // src: EXE 0x010c89e4 (old: DAT_010c89e4)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 // @fnv 0x00cb8b40
 void __fastcall DestroyLimitedHingeMotor(hkpLimitedHingeConstraintData* self, void*)
 {
     hkReferencedObject* p = (hkReferencedObject*)*((int*)self + 44);
-    *((int*)self) = (int)&DAT_010c89e4;
+    *((int*)self) = (int)&hkpLimitedHingeConstraintData_vftable;
     if (p)
         p->removeReference();
-    *((int*)self) = (int)&DAT_0102e388;
+    *((int*)self) = (int)&hkBaseObject_vftable;
 }
 
 // Stores b at self+0xa2 and its negation at self+0xb6; if a is non-null, zeroes four floats at a->0x30->0x1c.

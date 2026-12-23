@@ -78,23 +78,23 @@ bool FUN_00d5e8a0_Class::CanAllocate(int size)
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 
-extern int DAT_010d1110;
+extern int hkSolverAllocator_vftable; // src: EXE 0x010d1110 (old: DAT_010d1110)
 
-struct FUN_00c66560_class
+struct hkMemoryAllocator_View // src: XBOX_RETAIL_PDB 0x82996f38 (confidence: medium) (old: FUN_00c66560_class)
 {
     void* m_pVftable;
 
-    __declspec(noinline) void UpdateFields_00cbf1a0();
+    __declspec(noinline) void hkMemoryAllocator_Destructor();
 };
 
 // src: GUESS 0x00cbf1a0 (confidence: low)
-void FUN_00c66560_class::UpdateFields_00cbf1a0()
+void hkMemoryAllocator_View::hkMemoryAllocator_Destructor()
 {
-    volatile int* p = &DAT_010d1110;
+    volatile int* p = &hkSolverAllocator_vftable;
     *p = *p;
 }
 
-struct FUN_00cd06a0_class : public FUN_00c66560_class
+struct hkSolverAllocator_View2 : public hkMemoryAllocator_View // src: XBOX_RETAIL_PDB 0x82a4cb48 (old: FUN_00cd06a0_class)
 {
     unsigned char m_aPadding[0x120];
     unsigned char m_CriticalSection[24];
@@ -103,12 +103,12 @@ struct FUN_00cd06a0_class : public FUN_00c66560_class
 };
 
 // @fnv 0x00d5e940
-void FUN_00cd06a0_class::ResetVftableAndDeleteCriticalSection()
+void hkSolverAllocator_View2::ResetVftableAndDeleteCriticalSection()
 {
     void* criticalSection = &m_CriticalSection;
-    m_pVftable = &DAT_010d1110;
+    m_pVftable = &hkSolverAllocator_vftable;
     DeleteCriticalSection(criticalSection);
-    UpdateFields_00cbf1a0();
+    hkMemoryAllocator_Destructor();
 }
 
 // @fnv 0x00c661c0
@@ -466,30 +466,31 @@ template <>
 __forceinline hkArray<hkPairD5E9>::~hkArray()
 {}
 
-class FUN_00cf6da0
+class hkCriticalSection_View3 // src: XBOX_RETAIL_PDB 0x829d1998 (old: FUN_00cf6da0)
 {
   public:
     int unk00;
-    FUN_00cf6da0(int flag);
+    hkCriticalSection_View3(int flag);
 };
 
-class FUN_00d5e900
+class hkSolverAllocator_View3 // src: EXE 0x010d1110 (old: FUN_00d5e900)
 {
   public:
-    virtual ~FUN_00d5e900();
+    virtual ~hkSolverAllocator_View3();
     int m_04;
     int m_08;
     int m_0C;
     int m_10;
     int m_14;
     hkInplaceArray<hkPairD5E9, 32> m_pairs;
-    FUN_00cf6da0 m_pChildAtom;
+    hkCriticalSection_View3 m_pChildAtom;
 
-    FUN_00d5e900();
+    hkSolverAllocator_View3();
 };
 
 // @fnv 0x00d5e900
-FUN_00d5e900::FUN_00d5e900() : m_04(0), m_08(0), m_0C(0), m_10(0), m_14(0), m_pChildAtom(0)
+// src: XBOX_RETAIL_PDB 0x82a4cad0
+hkSolverAllocator_View3::hkSolverAllocator_View3() : m_04(0), m_08(0), m_0C(0), m_10(0), m_14(0), m_pChildAtom(0)
 {}
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -515,7 +516,7 @@ struct S00d5eb10_CS
     int unk14;
 };
 
-struct S00d5eb10_Alloc : public FUN_00c66560_class
+struct hkSolverAllocator_View5 : public hkMemoryAllocator_View // src: XBOX_RETAIL_PDB 0x82a4cd88 (old: S00d5eb10_Alloc)
 {
     void* unk04;
     void* unk08;
@@ -534,7 +535,7 @@ struct S00d5eb10_Alloc : public FUN_00c66560_class
 // pdb: hkSolverAllocator::bufFree | hkSolverAllocator.obj | retail, upstream name already matches, high
 // pdb params: data, size
 // pdb locals: e
-void S00d5eb10_Alloc::hkSolverAllocator_bufFree(void* data, int size)
+void hkSolverAllocator_View5::hkSolverAllocator_bufFree(void* data, int size)
 {
     void* cs = &m_pWorldLock;
     EnterCriticalSection(cs);
@@ -608,17 +609,17 @@ exit:
     LeaveCriticalSection(cs);
 }
 
-struct SolverDeletingView : FUN_00cd06a0_class
+struct SolverDeletingView : hkSolverAllocator_View2
 {
-    SolverDeletingView* UpdateState_00d5ed70(unsigned int flags);
+    SolverDeletingView* hkSolverAllocator_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00d5ed70
-// src: GUESS 0x00d5ed70 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a4d0e8
 // pdb: hkSolverAllocator::`scalar deleting destructor' | hkSolverAllocator.obj | retail, vtable slot, high
-SolverDeletingView* SolverDeletingView::UpdateState_00d5ed70(unsigned int)
+SolverDeletingView* SolverDeletingView::hkSolverAllocator_ScalarDeletingDestructor(unsigned int)
 {
-    void (FUN_00cd06a0_class::*destroy)() = &FUN_00cd06a0_class::ResetVftableAndDeleteCriticalSection;
+    void (hkSolverAllocator_View2::*destroy)() = &hkSolverAllocator_View2::ResetVftableAndDeleteCriticalSection;
     (this->*destroy)();
     return this;
 }

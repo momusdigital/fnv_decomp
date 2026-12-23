@@ -50,7 +50,7 @@ public:
         kIgnoreLocks = 0
     };
 
-    bool FUN_00460340();
+    bool TESForm_GetAltered();
     NavMeshInfo* FindReferenceByFormId();
     TESObjectREFR* FindReferenceByFormId(unsigned int);
 

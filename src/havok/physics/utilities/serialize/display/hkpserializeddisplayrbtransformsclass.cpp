@@ -14,12 +14,13 @@ struct Owner
     unsigned int unk00;
     unsigned short size4, unk06;
     void FUN_00e3a3d0();
-    Owner* FUN_00dfc490(unsigned int flags);
+    Owner* hkpSerializedDisplayRbTransforms_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00e3a3d0, and if flags has bit 0 set, releases this object through the BSAudio allocator using size4 bytes, then returns this.
 // @fnv 0x00dfc490
+// src: XBOX_RETAIL_PDB 0x82b01da8
 // pdb: hkpSerializedDisplayRbTransforms::`scalar deleting destructor' | hkpSerializedDisplayRbTransformsClass.obj | retail, vtable slot, high
-Owner* Owner::FUN_00dfc490(unsigned int flags)
+Owner* Owner::hkpSerializedDisplayRbTransforms_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00e3a3d0();
     if (flags & 1u)

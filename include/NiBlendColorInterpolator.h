@@ -27,13 +27,13 @@ public:
     bool UpdateBlend(float time, NiObjectNET* target, NiColorA& value);
     bool InterpolateValue(float time, NiObjectNET* target, NiColorA& value);
     bool GetUpdateTimeForItem(float& time, NiBlendInterpolator__InterpArrayItem& item);
-    void AppendTwoEntries(ArraySource* pkStrings);
+    void NiBlendColorInterpolator_GetViewerStrings(ArraySource* pkStrings);
 
     void SaveBinary_00a56040(NiStream& stream);
     void* FUN_00a56070(unsigned int flags);
-    void* CreateClone_00a56090(CloningProcess& cloning);
+    void* NiBlendColorInterpolator_CreateClone(CloningProcess& cloning);
     void LoadBinary_00a56460(NiStream& stream);
-    bool IsEqual_00a564a0(void* other);
+    bool NiBlendColorInterpolator_IsEqual(void* other);
 
     NiColorA m_kColorValue;
     bool m_bValidValue; // src: XBOX_RETAIL_PDB +0x40 (old: m_bValueValid)

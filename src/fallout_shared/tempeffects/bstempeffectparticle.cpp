@@ -45,15 +45,15 @@ int* __cdecl FixedStrings_QWeapon()
     return DAT_011c61ec;
 }
 
-struct GlobalObject_00a7b610 : public NiRTTI
+struct NiRTTI_View : public NiRTTI // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObject_00a7b610)
 {
 };
-extern GlobalObject_00a7b610 g_011d6b84;
+extern NiRTTI_View BSTempEffectParticle_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306ea78 (old: g_011d6b84)
 
 // @fnv 0x00688f80
 const NiRTTI* __thiscall BSTempEffectParticle::GetRTTI() const
 {
-    return &g_011d6b84;
+    return &BSTempEffectParticle_ms_RTTI;
 }
 
 // Returns true when pFilename is non-null and m_flt converts to a non-zero unsigned int, otherwise false.
@@ -70,10 +70,10 @@ bool BSTempEffectParticle::CheckShouldSave()
 void __cdecl TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode*);
 // Gets the node from m_flt via f3 and, if non-null, passes it to FUN_00578170.
 // @fnv 0x006896c0
-// src: COMMUNITY 0x006896c0
+// src: XBOX_RETAIL_PDB 0x82486b90 (was COMMUNITY)
 // pdb: BSTempEffectParticle::Detach | BSTempEffectParticle.obj | retail, object-file run extension, high
 // pdb locals: pnode
-void BSTempEffectParticle::Detach_006896c0()
+void BSTempEffectParticle::BSTempEffectParticle_Detach()
 {
     NiNode* pnode = m_flt ? ((NiNode*)(unsigned int)m_flt)->IsSceneNode() : 0;
     if (pnode)
@@ -96,7 +96,7 @@ struct Model
     NiNode* GetObject3D();
 };
 
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 
 NiControllerManager* _UseSaveGameBlocks(const NiRTTI*, NiNode*);
 
@@ -108,7 +108,7 @@ NiControllerManager* _UseSaveGameBlocks(const NiRTTI*, NiNode*);
 void BSTempEffectParticle::PlaySequence(const char* apcSequenceName)
 {
     NiControllerManager* controllerManager =
-        _UseSaveGameBlocks(&DAT_011f36ac, reinterpret_cast<Model*>(m_flt.operator unsigned int())->GetObject3D());
+        _UseSaveGameBlocks(&NiControllerManager_ms_RTTI, reinterpret_cast<Model*>(m_flt.operator unsigned int())->GetObject3D());
 
     if (controllerManager)
     {
@@ -205,7 +205,7 @@ struct Mgr
 {
     void ModelLoader_ReleaseModel(Tgt*, int, int);
 };
-extern Mgr* DAT_011c3b3c;
+extern Mgr* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 struct Fn
 {
     Yv* NiAVObject_GetParent();
@@ -216,7 +216,7 @@ BSTempEffectParticle::~BSTempEffectParticle()
 {
     StopSounds();
     if ((Tgt*)pFilename)
-        DAT_011c3b3c->ModelLoader_ReleaseModel((Tgt*)pFilename, 0, 1);
+        pModelLoader->ModelLoader_ReleaseModel((Tgt*)pFilename, 0, 1);
     if (reinterpret_cast<Sub18*>(&m_flt)->Modelloader_GetReferencedThis())
     {
         if (((Fn*)reinterpret_cast<Sub18*>(&m_flt)->Modelloader_GetReferencedThis())->NiAVObject_GetParent())
@@ -228,7 +228,7 @@ BSTempEffectParticle::~BSTempEffectParticle()
 }
 
 extern const float DAT_01012054;
-float __cdecl BSMAX_00404010(float lhs, float rhs);
+float __cdecl BSMAX_2(float lhs, float rhs);
 
 struct TrailEntry
 {
@@ -245,7 +245,7 @@ struct TraversalItem
     virtual TraversalItem* v3();
     TrailEntry* NiObjectNET_GetControllers();
     int NiNode_GetChildCount();
-    TraversalItem* FUN_0043b4a0(int i);
+    TraversalItem* NiNode_GetAt(int i);
 };
 
 // @fnv 0x00689840
@@ -258,7 +258,7 @@ float BSTempEffectParticle::ComputeTraversalValue(TraversalItem* apAVObject)
     TrailEntry* pTrail = apAVObject->NiObjectNET_GetControllers();
     while (pTrail != 0)
     {
-        accumulator = BSMAX_00404010(accumulator, static_cast<float>(pTrail->FUN_004a7bd0() - pTrail->FUN_0047c860()));
+        accumulator = BSMAX_2(accumulator, static_cast<float>(pTrail->FUN_004a7bd0() - pTrail->FUN_0047c860()));
         pTrail = pTrail->NiTimeController_GetNext();
     }
 
@@ -268,9 +268,9 @@ float BSTempEffectParticle::ComputeTraversalValue(TraversalItem* apAVObject)
         int iChildCount = children->NiNode_GetChildCount();
         for (int i = 0; i < iChildCount; ++i)
         {
-            TraversalItem* child = children->FUN_0043b4a0(i);
+            TraversalItem* child = children->NiNode_GetAt(i);
             if (child != 0)
-                accumulator = BSMAX_00404010(accumulator, ComputeTraversalValue(child));
+                accumulator = BSMAX_2(accumulator, ComputeTraversalValue(child));
         }
     }
     return accumulator;
@@ -291,14 +291,14 @@ struct GlobalState
 };
 struct LoggingFlag
 {
-    unsigned char* __thiscall FUN_00408d60();
+    unsigned char* __thiscall Setting_Bool();
 };
 struct LoggingObject
 {
     void** vtable;
 };
-extern GlobalState* DAT_011de45c;
-extern LoggingFlag DAT_011de4e8;
+extern GlobalState* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+extern LoggingFlag bDebugSaveBuffer_View; // src: XBOX_RETAIL_PDB 0x83029060 (old: DAT_011de4e8)
 extern char DAT_01012c78[];
 extern char DAT_01012cb0[];
 extern char DAT_01069d20[];
@@ -315,7 +315,7 @@ unsigned short BSTempEffectParticle::GetSaveSize()
 {
     unsigned short previous = 0;
     unsigned short total = previous;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
     {
         previous += 4;
         previous += 2;
@@ -327,14 +327,14 @@ unsigned short BSTempEffectParticle::GetSaveSize()
     previous += 0xc;
     previous += 4;
     previous += 2;
-    void* active = NiObject_DynamicCast(&DAT_011f36ac, reinterpret_cast<DataHandle*>(&m_flt)->Modelloader_GetReferencedThis()->NiObjectNET_GetControllers());
+    void* active = NiObject_DynamicCast(&NiControllerManager_ms_RTTI, reinterpret_cast<DataHandle*>(&m_flt)->Modelloader_GetReferencedThis()->NiObjectNET_GetControllers());
     if (active != 0)
     {
         previous += TESObjectREFR_GetControllerManagerSaveSize(active);
     }
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_View.Setting_Bool())
     {
-        void* entry = DAT_011de45c->FUN_004fd3e0();
+        void* entry = pSaveLoadGameOLD->FUN_004fd3e0();
         if (entry)
         {
             LoggingObject* writer = TESForm_GetFormByNumericID(*(void**)entry);
@@ -352,32 +352,32 @@ unsigned short BSTempEffectParticle::GetSaveSize()
 struct Matrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    void FUN_004a0c90(float);
-    void FUN_0043f8d0(Matrix&, const Matrix&);
+    void NiMatrix3_MakeZRotation(float);
+    void NiMatrix3_OperatorMultiply(Matrix&, const Matrix&);
 };
 struct ParticleRotationMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     ParticleRotationMatrix();
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
 };
 float __cdecl RandomFloatTwoPi();
 struct Rotation
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     Rotation();
-    void FUN_0043f8d0(Matrix&, const ParticleRotationMatrix&);
+    void NiMatrix3_OperatorMultiply(Matrix&, const ParticleRotationMatrix&);
 };
 Rotation __cdecl BSUtilities_GetRotationZToVectorTranspose(NiPoint3);
 struct World
 {
-    void* FUN_00456fc0(int);
+    void* TESObjectCELL_GetChildNode(int);
 };
 struct Manager
 {
     void ProcessLists_AddTempEffect(BSTempEffectParticle*);
 };
-extern Manager DAT_011e0e80;
+extern Manager ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 // @fnv 0x006890b0
 // src: XBOX_PDB 0x006890b0
 // pdb: BSTempEffectParticle::Spawn | BSTempEffectParticle.obj | debug, call graph (shared callers), high
@@ -393,12 +393,12 @@ BSTempEffectParticle* __cdecl BSTempEffectParticle_Spawn(World* apCell, float af
                                            reinterpret_cast<const char*>(apParticleFilename), reinterpret_cast<void*>(apFollowObject));
         float node = RandomFloatTwoPi();
         ParticleRotationMatrix matrix2;
-        matrix2.FUN_004a0c90(node);
+        matrix2.NiMatrix3_MakeZRotation(node);
         Matrix a;
-        BSUtilities_GetRotationZToVectorTranspose(aVector).FUN_0043f8d0(a, matrix2);
-        void* transform = apCell->FUN_00456fc0(4);
+        BSUtilities_GetRotationZToVectorTranspose(aVector).NiMatrix3_OperatorMultiply(a, matrix2);
+        void* transform = apCell->TESObjectCELL_GetChildNode(4);
         pEffect->AttachModel(transform, a, aPosition, afScale, aiFlags);
-        DAT_011e0e80.ProcessLists_AddTempEffect(pEffect);
+        ReferenceProcessLists.ProcessLists_AddTempEffect(pEffect);
     }
     return pEffect;
 }
@@ -421,22 +421,22 @@ struct Block3
     unsigned int b;
     unsigned int c;
 };
-struct FUN_00456fc0_cls
+struct TESObjectCELL_View44 // src: XBOX_RETAIL_PDB 0x822a3858 (old: FUN_00456fc0_cls)
 {
-    void* FUN_00456fc0(unsigned int a);
+    void* TESObjectCELL_GetChildNode(unsigned int a);
 };
-struct GlobalObject_0096d020
+struct ProcessLists_View // src: XBOX_RETAIL_PDB 0x826e9698 (old: GlobalObject_0096d020)
 {
     void ProcessLists_AddTempEffect(void* apTempEffect);
 };
-extern GlobalObject_0096d020 g_011e0e80;
+extern ProcessLists_View ReferenceProcessLists_View; // src: XBOX_RETAIL_PDB 0x83079b50 (old: g_011e0e80)
 
 // @fnv 0x00689210
-// src: XBOX_PDB 0x00689210
+// src: XBOX_DEBUG_PDB 0x828baa48 (was XBOX_PDB)
 // pdb: BSTempEffectParticle::Spawn | BSTempEffectParticle.obj | debug, call graph (shared callers), high
 // pdb params: apCell, afLifetime, apParticleFilename, aRotation, aPosition, afScale, aiFlags, apFollowObject
 // pdb locals: presult, pparentnode
-void* __cdecl BSTempEffectParticle_Spawn_00689210(void* apCell, float afLifetime, unsigned int apParticleFilename, Block9 aRotation, Block3 aPosition, float afScale,
+void* __cdecl BSTempEffectParticle_Spawn_2(void* apCell, float afLifetime, unsigned int apParticleFilename, Block9 aRotation, Block3 aPosition, float afScale,
                            unsigned int aiFlags, unsigned int apFollowObject)
 {
     BSTempEffectParticle* pNewObject = 0;
@@ -444,9 +444,9 @@ void* __cdecl BSTempEffectParticle_Spawn_00689210(void* apCell, float afLifetime
     {
         pNewObject = new BSTempEffectParticle(reinterpret_cast<TESObjectCELL*>(apCell), afLifetime,
                                               reinterpret_cast<const char*>(apParticleFilename), reinterpret_cast<void*>(apFollowObject));
-        void* pArgument = ((FUN_00456fc0_cls*)apCell)->FUN_00456fc0(4);
+        void* pArgument = ((TESObjectCELL_View44*)apCell)->TESObjectCELL_GetChildNode(4);
         pNewObject->AttachModel(pArgument, aRotation, aPosition, afScale, aiFlags);
-        g_011e0e80.ProcessLists_AddTempEffect(pNewObject);
+        ReferenceProcessLists_View.ProcessLists_AddTempEffect(pNewObject);
     }
     return pNewObject;
 }
@@ -563,7 +563,7 @@ void Post(Obj*);
 // pdb locals: iresult, pnode, spmodel, cloneProcess, fcontrollerLifetime, followTransform, particleTransform, followTransInvert
 void BSTempEffectParticle::AttachModel(Parent* apParent, NiMatrix3 rotation, NiPoint3 position, float afScale, unsigned int flags)
 {
-    Ptr loaded6(((Loader*)DAT_011c3b3c)->LoadFile(pFilename, 0, true, false, false, true));
+    Ptr loaded6(((Loader*)pModelLoader)->LoadFile(pFilename, 0, true, false, false, true));
     if (!(Obj*)loaded6)
         return;
     reinterpret_cast<Ptr&>(m_flt) = (Obj*)0;
@@ -623,12 +623,12 @@ void BSTempEffectParticle::AttachModel(Parent* apParent, NiMatrix3 rotation, NiP
     }
 }
 
-extern NiRTTI DAT_012024e0;
-extern NiRTTI DAT_01202548;
+extern NiRTTI NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b00 (old: DAT_012024e0)
+extern NiRTTI NiPSysGravityModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b68 (old: DAT_01202548)
 struct NodeX
 {
-    unsigned int FUN_0043b480();
-    NiNode* FUN_0043b4a0(int);
+    unsigned int NiNode_GetArrayCount();
+    NiNode* NiNode_GetAt(int);
 };
 struct ArrP
 {
@@ -650,13 +650,13 @@ void __thiscall BSTempEffectParticle::CollectUniqueChildValues(NiNode* apNode, A
 {
     if (apNode)
     {
-        ArrP* p = (ArrP*)NiObject_DynamicCast(&DAT_012024e0, apNode);
+        ArrP* p = (ArrP*)NiObject_DynamicCast(&NiParticleSystem_ms_RTTI, apNode);
         if (p)
         {
             unsigned int i;
             for (i = 0; i < p->NiParticleSystem_GetModifierCount(); ++i)
             {
-                ObjQ* pObj = (ObjQ*)NiObject_DynamicCast(&DAT_01202548, p->GetByIndex(i));
+                ObjQ* pObj = (ObjQ*)NiObject_DynamicCast(&NiPSysGravityModifier_ms_RTTI, p->GetByIndex(i));
                 if (pObj)
                 {
                     bool bUnique = true;
@@ -678,9 +678,9 @@ void __thiscall BSTempEffectParticle::CollectUniqueChildValues(NiNode* apNode, A
         if (pChild)
         {
             unsigned int uiChildIndex;
-            for (uiChildIndex = 0; uiChildIndex < ((NodeX*)pChild)->FUN_0043b480(); ++uiChildIndex)
+            for (uiChildIndex = 0; uiChildIndex < ((NodeX*)pChild)->NiNode_GetArrayCount(); ++uiChildIndex)
             {
-                CollectUniqueChildValues(((NodeX*)pChild)->FUN_0043b4a0(uiChildIndex), apValues, apiCount);
+                CollectUniqueChildValues(((NodeX*)pChild)->NiNode_GetAt(uiChildIndex), apValues, apiCount);
             }
         }
     }
@@ -701,7 +701,7 @@ struct R01SaveReader
     unsigned int FUN_00825c00();
     R01Diagnostic* BGSProjectile_GetExplosion();
     unsigned char FUN_008df040();
-    void FUN_00857bd0(unsigned short);
+    void TESSaveLoadGame_AdvanceBuffer(unsigned short);
 };
 
 struct R01Matrix3
@@ -729,7 +729,7 @@ struct R01Node
 {
     R01Node* Modelloader_GetReferencedThis();
     void NiAVObject_SetTranslate(R01Point3*);
-    void SetRotate_0043fa80(R01Matrix3*);
+    void NiAVObject_SetRotate(R01Matrix3*);
     void NiAVObject_SetScale(float);
     void UpdateProperties();
     void* NiObjectNET_GetControllers();
@@ -744,7 +744,7 @@ struct R01NodeRef
 
 struct R01SceneRoot
 {
-    R01Node* FUN_00a5d680();
+    R01Node* NiObject_Clone_2();
 };
 
 struct R01SceneLink
@@ -823,7 +823,7 @@ struct R01CellDynamicNode
 
 struct R01Cell
 {
-    R01CellDynamicNode* FUN_005497a0();
+    R01CellDynamicNode* TESObjectCELL_DynamicNode();
 };
 
 struct R01Form
@@ -912,10 +912,10 @@ struct R01Rand
     unsigned int FUN_00825c00(int, int);
 };
 
-extern R01Rand DAT_011f6394;
+extern R01Rand appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
 extern const double DAT_01017b70;
 extern const float DAT_01012054;
-extern void __cdecl Warning_005b5e40(const char*, ...);
+extern void __cdecl crt_Warning(const char*, ...);
 extern R01Form* __cdecl TESForm_GetFormByNumericID(int);
 extern void __cdecl TESObjectREFR_LoadControllerManager(void*, R01Node*, float);
 extern void __cdecl NiTimeController_StartAnimations(R01Node*);
@@ -937,17 +937,17 @@ bool BSTempEffectParticle::LoadFromSave()
     {
         unsigned short aA2 = 0;
         unsigned int a1c2 = 0;
-        if (reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+        if (reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_UseSaveGameBlocks())
         {
             unsigned int aA1c4;
-            reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&aA1c4, 4);
+            reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&aA1c4, 4);
             if (aA1c4 != 0x424c4f4b)
             {
-                R01Diagnostic* diag = reinterpret_cast<R01SaveReader*>(DAT_011de45c)->BGSProjectile_GetExplosion();
+                R01Diagnostic* diag = reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->BGSProjectile_GetExplosion();
                 if (diag)
                 {
                     R01Form* form = TESForm_GetFormByNumericID(diag->m_formID);
-                    Warning_005b5e40(
+                    crt_Warning(
                         "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                         "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TempEffects\\BSTempEffectParticle.cpp",
                         0x1a4, diag->m_formID, form->GetDebugName(), diag->m_grade,
@@ -955,51 +955,51 @@ bool BSTempEffectParticle::LoadFromSave()
                 }
                 else
                 {
-                    Warning_005b5e40(
+                    crt_Warning(
                         "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Current version is %i",
                         "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TempEffects\\BSTempEffectParticle.cpp",
-                        0x1a4, reinterpret_cast<R01SaveReader*>(DAT_011de45c)->FUN_008df040());
+                        0x1a4, reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->FUN_008df040());
                 }
             }
-            a1c2 = reinterpret_cast<R01SaveReader*>(DAT_011de45c)->FUN_00825c00();
-            reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&aA2, 2);
+            a1c2 = reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->FUN_00825c00();
+            reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&aA2, 2);
         }
         aA4 = BSTempEffect::LoadGame();
-        reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&aAF8, 1);
+        reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&aAF8, 1);
         char aActive8[0x104];
         memset(aActive8, 0, sizeof(aActive8));
-        reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(aActive8, aAF8);
+        reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(aActive8, aAF8);
         a1c4_2.Init();
-        reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&a1c4_2, 0x10);
+        reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&a1c4_2, 0x10);
         aAccuracy5.Init();
         a1c4_2.NiQuaternion_ToRotation(&aAccuracy5);
         aAPGeom.Init();
-        reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&aAPGeom, 0xc);
-        reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&aAction2, 4);
-        reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&a3_2, 2);
+        reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&aAPGeom, 0xc);
+        reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&aAction2, 4);
+        reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&a3_2, 2);
         if (aA4)
         {
-            R01SceneRoot* a4_2 = reinterpret_cast<R01Scene*>(DAT_011c3b3c)->ModelLoader_LoadFile(aActive8, 0, 1, 0, 0, 0);
+            R01SceneRoot* a4_2 = reinterpret_cast<R01Scene*>(pModelLoader)->ModelLoader_LoadFile(aActive8, 0, 1, 0, 0, 0);
             if (a4_2)
             {
-                reinterpret_cast<R01NodeRef*>(&m_flt)->FUN_0066b0d0(a4_2->FUN_00a5d680());
+                reinterpret_cast<R01NodeRef*>(&m_flt)->FUN_0066b0d0(a4_2->NiObject_Clone_2());
                 if (reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis())
                 {
                     R01SceneLink aActorPos6(0);
-                    reinterpret_cast<R01Scene*>(DAT_011c3b3c)->ModelLoader_FindModel(aActive8, &aActorPos6);
+                    reinterpret_cast<R01Scene*>(pModelLoader)->ModelLoader_FindModel(aActive8, &aActorPos6);
                     pFilename = reinterpret_cast<const char*>(aActorPos6.Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis());
                     reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(&aAPGeom);
-                    reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis()->SetRotate_0043fa80(&aAccuracy5);
+                    reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis()->NiAVObject_SetRotate(&aAccuracy5);
                     reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis()->NiAVObject_SetScale(aAction2);
-                    R01CellDynamicNode* aAFlags = reinterpret_cast<R01Cell*>(pCell)->FUN_005497a0();
+                    R01CellDynamicNode* aAFlags = reinterpret_cast<R01Cell*>(pCell)->TESObjectCELL_DynamicNode();
                     aAFlags->AttachChildInAvailableSlot(reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis(), 1);
                     reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis()->UpdateProperties();
-                    NiUpdateData aA148((float)((double)DAT_011f6394.FUN_00825c00(1, 0) / DAT_01017b70));
+                    NiUpdateData aA148((float)((double)appTimer.FUN_00825c00(1, 0) / DAT_01017b70));
                     reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis()->NiAVObject_Update(&aA148);
                     NiTimeController_StartAnimations(reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis());
                     if (a3_2)
                     {
-                        void* a1c4 = NiObject_DynamicCast(&DAT_011f36ac, reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis()->NiObjectNET_GetControllers());
+                        void* a1c4 = NiObject_DynamicCast(&NiControllerManager_ms_RTTI, reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis()->NiObjectNET_GetControllers());
                         if (a1c4)
                         {
                             TESObjectREFR_LoadControllerManager(a1c4, reinterpret_cast<R01NodeRef*>(&m_flt)->Modelloader_GetReferencedThis(), DAT_01012054);
@@ -1022,18 +1022,18 @@ bool BSTempEffectParticle::LoadFromSave()
         }
         if (!aA4 && a3_2)
         {
-            reinterpret_cast<R01SaveReader*>(DAT_011de45c)->FUN_00857bd0(a3_2);
+            reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_AdvanceBuffer(a3_2);
         }
-        if (reinterpret_cast<R01SaveReader*>(DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+        if (reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->TESSaveLoadGame_UseSaveGameBlocks())
         {
-            unsigned int a1cTmp = reinterpret_cast<R01SaveReader*>(DAT_011de45c)->FUN_00825c00();
-            R01Diagnostic* diag = reinterpret_cast<R01SaveReader*>(DAT_011de45c)->BGSProjectile_GetExplosion();
+            unsigned int a1cTmp = reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->FUN_00825c00();
+            R01Diagnostic* diag = reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->BGSProjectile_GetExplosion();
             if (diag)
             {
                 R01Form* form = TESForm_GetFormByNumericID(diag->m_formID);
                 if (a1cTmp > a1c2 + (unsigned int)aA2)
                 {
-                    Warning_005b5e40(
+                    crt_Warning(
                         "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                         a1cTmp - (a1c2 + (unsigned int)aA2),
                         "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TempEffects\\BSTempEffectParticle.cpp",
@@ -1042,7 +1042,7 @@ bool BSTempEffectParticle::LoadFromSave()
                 }
                 else if (a1cTmp < a1c2 + (unsigned int)aA2)
                 {
-                    Warning_005b5e40(
+                    crt_Warning(
                         "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                         (a1c2 + (unsigned int)aA2) - a1cTmp,
                         "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TempEffects\\BSTempEffectParticle.cpp",
@@ -1054,19 +1054,19 @@ bool BSTempEffectParticle::LoadFromSave()
             {
                 if (a1cTmp > a1c2 + (unsigned int)aA2)
                 {
-                    Warning_005b5e40(
+                    crt_Warning(
                         "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Current version is %i",
                         a1cTmp - (a1c2 + (unsigned int)aA2),
                         "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TempEffects\\BSTempEffectParticle.cpp",
-                        0x1ec, reinterpret_cast<R01SaveReader*>(DAT_011de45c)->FUN_008df040());
+                        0x1ec, reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->FUN_008df040());
                 }
                 else if (a1cTmp < a1c2 + (unsigned int)aA2)
                 {
-                    Warning_005b5e40(
+                    crt_Warning(
                         "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Current version is %i",
                         (a1c2 + (unsigned int)aA2) - a1cTmp,
                         "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TempEffects\\BSTempEffectParticle.cpp",
-                        0x1ec, reinterpret_cast<R01SaveReader*>(DAT_011de45c)->FUN_008df040());
+                        0x1ec, reinterpret_cast<R01SaveReader*>(pSaveLoadGameOLD)->FUN_008df040());
                 }
             }
         }
@@ -1088,7 +1088,7 @@ bool BSTempEffectParticle::UpdateTransform(float afTimeDelta)
     {
         NiTransform transform = reinterpret_cast<NiPointer<NiAVObject>&>(m_20)->NiAVObject_GetWorldRotate() * m_kMotionTransform;
         reinterpret_cast<NiPointer<NiAVObject>&>(m_flt)->NiAVObject_SetTranslate(transform.m_Translate);
-        reinterpret_cast<NiPointer<NiAVObject>&>(m_flt)->SetRotate_0043fa80(transform.m_Rotate);
+        reinterpret_cast<NiPointer<NiAVObject>&>(m_flt)->NiAVObject_SetRotate(transform.m_Rotate);
         reinterpret_cast<NiPointer<NiAVObject>&>(m_flt)->NiAVObject_SetScale(transform.m_fScale);
     }
     return result;
@@ -1209,13 +1209,13 @@ struct SGSaveLoadGame
     void TESSaveLoadGame_SaveGameDataOLD(void* apData, unsigned int aiSize);
     SGChangeRecord* FUN_004fd3e0();
 };
-extern SGSaveLoadGame* DAT_011de45c;
+extern SGSaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 
 struct SGSettingBool
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Setting_Bool();
 };
-extern SGSettingBool DAT_011de4e8;
+extern SGSettingBool bDebugSaveBuffer_View; // src: XBOX_RETAIL_PDB 0x83029060 (old: DAT_011de4e8)
 
 struct SGPoint3
 {
@@ -1233,7 +1233,7 @@ struct SGQuaternion
     float y;
     float z;
     SGQuaternion();
-    void FUN_00a6df40(const SGMatrix3& rot);
+    void NiQuaternion_FromRotation(const SGMatrix3& rot);
 };
 
 struct SGObject
@@ -1260,7 +1260,7 @@ void __cdecl TESObjectREFR_SaveControllerManager(SGControllerManager* apManager,
 extern const float DAT_01012054;
 SGForm* __cdecl TESForm_GetFormByNumericID(unsigned int auiFormID);
 void __cdecl ProgramFlow(const char* apFormat, ...);
-void __cdecl Warning_005b5e40(const char* apFormat, ...);
+void __cdecl crt_Warning(const char* apFormat, ...);
 unsigned int __cdecl BSstrlen(const char* apString);
 
 static const char s_szParticleFile[] =
@@ -1277,48 +1277,48 @@ void BSTempEffectParticle::SaveGame()
     using namespace fnv_00689cb0;
     unsigned short usBlockLen = 0;
     unsigned short* pSizeLoc = 0;
-    char* pBeginPos = fnv_00689cb0::DAT_011de45c->FUN_00825c00();
-    if (*fnv_00689cb0::DAT_011de4e8.FUN_00408d60())
+    char* pBeginPos = fnv_00689cb0::pSaveLoadGameOLD->FUN_00825c00();
+    if (*fnv_00689cb0::bDebugSaveBuffer_View.Setting_Bool())
     {
-        pBeginPos = fnv_00689cb0::DAT_011de45c->FUN_00825c00();
+        pBeginPos = fnv_00689cb0::pSaveLoadGameOLD->FUN_00825c00();
     }
-    if (fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int uiMarker = 'BLOK';
-        fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&uiMarker, 4);
-        pSizeLoc = (unsigned short*)fnv_00689cb0::DAT_011de45c->FUN_00825c00();
-        fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&usBlockLen, 2);
+        fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&uiMarker, 4);
+        pSizeLoc = (unsigned short*)fnv_00689cb0::pSaveLoadGameOLD->FUN_00825c00();
+        fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&usBlockLen, 2);
     }
 
     BSTempEffect::SaveGame();
     unsigned char ucLength = (unsigned char)fnv_00689cb0::BSstrlen(pFilename);
-    fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&ucLength, 1);
-    fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD((void*)pFilename, ucLength);
+    fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&ucLength, 1);
+    fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD((void*)pFilename, ucLength);
 
     SGQuaternion kQuaternion;
-    kQuaternion.FUN_00a6df40(((SGAVObject*)reinterpret_cast<SGNodePtr&>(m_flt))->NiAVObject_GetRotate_006a9540());
-    fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&kQuaternion, 16);
+    kQuaternion.NiQuaternion_FromRotation(((SGAVObject*)reinterpret_cast<SGNodePtr&>(m_flt))->NiAVObject_GetRotate_006a9540());
+    fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&kQuaternion, 16);
     SGPoint3 kLocalTranslate = ((SGAVObject*)reinterpret_cast<SGNodePtr&>(m_flt))->GetTranslate_0043c490();
-    fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&kLocalTranslate, 12);
+    fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&kLocalTranslate, 12);
     float fLocScale = ((SGAVObject*)reinterpret_cast<SGNodePtr&>(m_flt))->GetFloatAt64();
-    fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&fLocScale, 4);
+    fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&fLocScale, 4);
 
     unsigned short usSequence = 0;
-    SGControllerManager* pController = fnv_00689cb0::NiObject_DynamicCast(&DAT_011f36ac, ((SGAVObject*)reinterpret_cast<SGNodePtr&>(m_flt))->NiObjectNET_GetControllers());
+    SGControllerManager* pController = fnv_00689cb0::NiObject_DynamicCast(&NiControllerManager_ms_RTTI, ((SGAVObject*)reinterpret_cast<SGNodePtr&>(m_flt))->NiObjectNET_GetControllers());
     if (pController)
     {
         usSequence = fnv_00689cb0::TESObjectREFR_GetControllerManagerSaveSize(pController);
     }
-    fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&usSequence, 2);
+    fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&usSequence, 2);
     if (usSequence)
     {
         fnv_00689cb0::TESObjectREFR_SaveControllerManager(pController, fnv_00689cb0::DAT_01012054);
     }
 
-    if (*fnv_00689cb0::DAT_011de4e8.FUN_00408d60())
+    if (*fnv_00689cb0::bDebugSaveBuffer_View.Setting_Bool())
     {
-        char* pDebugEnd = fnv_00689cb0::DAT_011de45c->FUN_00825c00();
-        SGChangeRecord* pChange = fnv_00689cb0::DAT_011de45c->FUN_004fd3e0();
+        char* pDebugEnd = fnv_00689cb0::pSaveLoadGameOLD->FUN_00825c00();
+        SGChangeRecord* pChange = fnv_00689cb0::pSaveLoadGameOLD->FUN_004fd3e0();
         if (pChange)
         {
             SGForm* pForm = fnv_00689cb0::TESForm_GetFormByNumericID(pChange->auiFormId);
@@ -1331,13 +1331,13 @@ void BSTempEffectParticle::SaveGame()
             fnv_00689cb0::ProgramFlow("SaveGame(): %-5i ending at line %i in file %s", pDebugEnd - pBeginPos, 411, s_szParticleFile);
         }
     }
-    if (fnv_00689cb0::DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (fnv_00689cb0::pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int uiEnd = (unsigned int)fnv_00689cb0::DAT_011de45c->FUN_00825c00();
+        unsigned int uiEnd = (unsigned int)fnv_00689cb0::pSaveLoadGameOLD->FUN_00825c00();
         unsigned int uiStart = (unsigned int)pSizeLoc;
         if (uiEnd > uiStart + 0xFFFF)
         {
-            fnv_00689cb0::Warning_005b5e40("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
+            fnv_00689cb0::crt_Warning("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
                          s_szParticleFile, 411);
         }
         *pSizeLoc = (unsigned short)(uiEnd - uiStart);

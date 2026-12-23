@@ -7,7 +7,7 @@ struct BSBatchRenderer__PassList
 {
     void ResetPassList();
 };
-struct FUN_00b65660_StandIn
+struct BSShaderAccumulator_View13 // src: XBOX_RETAIL_PDB 0x8223b978 (old: FUN_00b65660_StandIn)
 {
     void BSShaderAccumulator_ClearRenderedGeometryCache();
 };
@@ -15,7 +15,7 @@ struct FUN_00b65660_StandIn
 // src: COMMUNITY 0x00b65660
 // pdb: BSShaderAccumulator::ClearRenderedGeometryCache | BSShaderAccumulator.obj | retail, upstream name already matches, high
 // pdb locals: i
-void FUN_00b65660_StandIn::BSShaderAccumulator_ClearRenderedGeometryCache()
+void BSShaderAccumulator_View13::BSShaderAccumulator_ClearRenderedGeometryCache()
 {
     BSBatchRenderer__PassList* p = (BSBatchRenderer__PassList*)((char*)this + 0xa0);
     for (int i = 0; i < 4; ++i, p = (BSBatchRenderer__PassList*)((char*)p + 0x14))

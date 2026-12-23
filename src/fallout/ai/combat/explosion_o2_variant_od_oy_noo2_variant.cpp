@@ -36,28 +36,28 @@ public:
 // src/fallout/ai/combat/explosion_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp
 void __cdecl _Deallocate(void*);
-extern NiRTTI g_01268420;
-struct FUN_009afc30_shell
+extern NiRTTI bhkLiquidAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830febdc (old: g_01268420)
+struct hkpFixedBufferCdPointCollector_View4 // src: XBOX_DEBUG_PDB 0x82d7d360 (old: FUN_009afc30_shell)
 {
     NavMeshPtr m_navMeshPtr;
     NavMesh* hkpFixedBufferCdPointCollector_getHits();
 };
-struct FUN_009afbb0_shell
+struct hkpFixedBufferCdPointCollector_View // src: XBOX_RETAIL_PDB 0x8271dd20 (old: FUN_009afbb0_shell)
 {
-    virtual ~FUN_009afbb0_shell();
-    void* FUN_009afbb0(unsigned int flags);
+    virtual ~hkpFixedBufferCdPointCollector_View();
+    void* ScalarDeletingDestructor(unsigned int flags);
     void hkpFixedBufferCdPointCollector_dtor();
 };
-extern "C" void __cdecl Object_UpdateFields_009afbe0(void*);
-struct FUN_00621100_shell
+extern "C" void __cdecl hkpFixedBufferCdPointCollector_OperatorDelete(void*);
+struct hkpCdPointCollector_View5 // src: XBOX_DEBUG_PDB 0x8280a140 (old: FUN_00621100_shell)
 {
     void __thiscall SetVtable(void);
 };
-struct FUN_009afc10_shell
+struct hkpFixedBufferCdPointCollector_View3 // src: XBOX_DEBUG_PDB 0x82d7d338 (old: FUN_009afc10_shell)
 {
     void __thiscall hkpFixedBufferCdPointCollector_dtor();
 };
-struct FUN_009afc50_shell
+struct hkpFixedBufferCdPointCollector_View5 // src: XBOX_DEBUG_PDB 0x82d7d390 (old: FUN_009afc50_shell)
 {
     char m_auiShapeKeys[0x14];
     NavMeshPtr m_navMeshPtr;
@@ -201,7 +201,7 @@ struct FUN_00cbc650_obj
     unsigned char unk1E4;
     unsigned char m_1e5;
 };
-struct FUN_00cbc650_cls
+struct bhkLiquidAction_View2 // src: XBOX_RETAIL_PDB 0x82993130 (old: FUN_00cbc650_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -261,7 +261,7 @@ struct FUN_00cbc6a0_Data
     unsigned int unk10;
     unsigned int unk14;
 };
-struct FUN_00cbc6a0_Class
+struct bhkLiquidAction_View3 // src: XBOX_RETAIL_PDB 0x829931c0 (old: FUN_00cbc6a0_Class)
 {
     virtual void vf00();
     virtual void vf01();
@@ -275,7 +275,7 @@ struct FUN_00cbc6a0_Class
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -291,7 +291,7 @@ struct FUN_00cbc6a0_Class
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -301,7 +301,7 @@ struct FUN_00cbc6a0_Class
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -315,7 +315,7 @@ extern __declspec(thread) int g_memoryContext;
 void __cdecl bhkSerializable_CloneCritLock();
 void __cdecl bhkSerializable_CloneCritUnlock();
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-struct FUN_00cbc550_class
+struct bhkLiquidAction_View7 // src: XBOX_RETAIL_PDB 0x82993038 (old: FUN_00cbc550_class)
 {
     int unk00;
     int unk04;
@@ -337,17 +337,17 @@ struct FUN_00cbc550_class
     {
         return Object_DispatchCommandFour(size);
     }
-    FUN_00cbc550_class();
+    bhkLiquidAction_View7();
 };
-struct FUN_00cbca20_class
+struct bhkLiquidAction_View5 // src: XBOX_RETAIL_PDB 0x82993368 (old: FUN_00cbca20_class)
 {
-    void __thiscall bhkUnaryAction_CopyMembers(FUN_00cbc550_class* pDest, int arCloneData);
-    FUN_00cbc550_class* __thiscall bhkLiquidAction_CreateClone(int arCloneData);
+    void __thiscall bhkUnaryAction_CopyMembers(bhkLiquidAction_View7* pDest, int arCloneData);
+    bhkLiquidAction_View7* __thiscall bhkLiquidAction_CreateClone(int arCloneData);
 };
 
 #include <xmmintrin.h>
 #include "../../../../include/AutoMemContext.h"
-NiPoint3 __cdecl FUN_004a3760(float, const NiPoint3&);
+NiPoint3 __cdecl OperatorMultiply(float, const NiPoint3&);
 struct Color810
 {
     float r, g, b, a;
@@ -648,7 +648,7 @@ struct Filter810
     void CFilter_SetLayer(int);
     void CFilter_SetGroup(void*);
 };
-extern Setting DAT_011d1344, DAT_011d150c, DAT_011d0a78;
+extern Setting fExplosionLOSBufferDistance, fExplosionLOSBuffer, iExplosionDebug; // src: XBOX_RETAIL_PDB 0x830191b4 (old: DAT_011d1344)
 struct Position810
 {
     NiPoint3* FUN_006815c0();
@@ -660,7 +660,7 @@ struct Object810
 };
 struct Body810
 {
-    int FUN_004b2960();
+    int NiAVObject_IsVisualObject();
     Position810* NiAVObject_GetWorldBound();
 };
 struct World810
@@ -800,13 +800,13 @@ struct Host810
 };
 void __cdecl FUN_00c82870(int, unsigned __int64);
 void* __cdecl bhkCollisionFilter_GetNewSystemGroup();
-void __cdecl Warning_005b5e40(const char*);
+void __cdecl crt_Warning(const char*);
 void* __cdecl MakeLine(const NiPoint3&, const Color810&, const NiPoint3&, const Color810&, int);
 struct Debug810
 {
-    void FUN_00458e20(void*, float);
+    void TES_AddTempDebugObject(void*, float);
 };
-extern Debug810* DAT_011dea10;
+extern Debug810* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 // @fnv 0x009b1810
 // src: COMMUNITY 0x009b1810
 // pdb: Explosion::RunLOSPick | Explosion.obj | retail, upstream name already matches, high
@@ -819,8 +819,8 @@ bool Host810::Explosion_RunLOSPick(NiPoint3 aLocation, Actor* apTarget)
         return true;
     Body810* body = apTarget ? (Body810*)apTarget->GetNiNode() : 0;
     if (apTarget == pPlayer)
-        body = (Body810*)((PlayerCharacter*)pPlayer)->PlayerCharacter_Get3D_00950bb0(0);
-    if (!body || !body->FUN_004b2960())
+        body = (Body810*)((PlayerCharacter*)pPlayer)->PlayerCharacter_Get3D_2(0);
+    if (!body || !body->NiAVObject_IsVisualObject())
         return false;
     World810* world = apTarget->FUN_008d6f30() ? ((Cell810*)apTarget->FUN_008d6f30())->TESObjectCELL_GetbhkWorld() : 0;
     if (!world)
@@ -854,11 +854,11 @@ bool Host810::Explosion_RunLOSPick(NiPoint3 aLocation, Actor* apTarget)
     Filter810 filter(0);
     filter.CFilter_SetLayer(39);
     Actor* checkActor = apTarget->IsActor() ? apTarget : 0;
-    if (checkActor && checkActor->FUN_009306d0())
-        filter.CFilter_SetGroup(((Process810*)checkActor->FUN_009306d0())->bhkCharacterController_GetCollisionGroup());
+    if (checkActor && checkActor->MobileObject_GetCharController_2())
+        filter.CFilter_SetGroup(((Process810*)checkActor->MobileObject_GetCharController_2())->bhkCharacterController_GetCollisionGroup());
     else
         filter.CFilter_SetGroup(bhkCollisionFilter_GetNewSystemGroup());
-    aLocation.ComputeValue_0063c8a0(&array.ApplyScaled(*DAT_011d1344.Setting_Float_00403e20()));
+    aLocation.ComputeValue_0063c8a0(&array.ApplyScaled(*fExplosionLOSBufferDistance.Setting_Float_2()));
     query.bhkPickData_SetFilter(filter.value);
     query.bhkPickData_SetFrom(aLocation);
     query.bhkPickData_SetTo(points[0]);
@@ -870,22 +870,22 @@ bool Host810::Explosion_RunLOSPick(NiPoint3 aLocation, Actor* apTarget)
     {
         Hit810 hit(query.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(i));
         NiPoint3 dir = points[0] - aLocation;
-        NiPoint3 delta = FUN_004a3760(hit.unk10, dir);
-        if (!(array[2] < -0.98) || !(delta.FUN_00457990() < *DAT_011d150c.Setting_Float_00403e20()))
+        NiPoint3 delta = OperatorMultiply(hit.unk10, dir);
+        if (!(array[2] < -0.98) || !(delta.FUN_00457990() < *fExplosionLOSBuffer.Setting_Float_2()))
         {
             if (!GetFieldC8() || !GetFieldC8()->TESForm_GetDestructible())
             {
-                if (*DAT_011d0a78.Setting_Int() > 0)
-                    Warning_005b5e40("EXPLOSION BLOCKED");
+                if (*iExplosionDebug.Setting_Int() > 0)
+                    crt_Warning("EXPLOSION BLOCKED");
                 blocked = true;
             }
         }
     }
-    if (*DAT_011d0a78.Setting_Int() > 0)
+    if (*iExplosionDebug.Setting_Int() > 0)
     {
         Color810 color = blocked ? Color810(1, 0, 0, 1) : Color810(0, 1, 0, 1);
         void* line = MakeLine(aLocation, color, points[0], color, 1);
-        DAT_011dea10->FUN_00458e20(line, 25.0f);
+        g_tes->TES_AddTempDebugObject(line, 25.0f);
     }
     if (multiple && blocked)
     {
@@ -900,8 +900,8 @@ bool Host810::Explosion_RunLOSPick(NiPoint3 aLocation, Actor* apTarget)
             {
                 Hit810 hit(query.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(j));
                 NiPoint3 dir = points[j] - aLocation;
-                NiPoint3 delta = FUN_004a3760(hit.unk10, dir);
-                if (!(array[2] < -0.98) || !(delta.FUN_00457990() < *DAT_011d150c.Setting_Float_00403e20()))
+                NiPoint3 delta = OperatorMultiply(hit.unk10, dir);
+                if (!(array[2] < -0.98) || !(delta.FUN_00457990() < *fExplosionLOSBuffer.Setting_Float_2()))
                     blocked = true;
             }
         }
@@ -914,7 +914,7 @@ bool Host810::Explosion_RunLOSPick(NiPoint3 aLocation, Actor* apTarget)
 struct Color4
 {
     float r, g, b, a;
-    void FUN_00414430(float r, float g, float b, float a);
+    void NiColorA_Constructor(float r, float g, float b, float a);
 };
 
 struct Color3
@@ -936,7 +936,7 @@ extern int g_dummy;
 
 struct FloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 extern FloatSetting g_floatSetting;
 
@@ -996,7 +996,7 @@ struct HitInfo
     unsigned int unk5C;
     unsigned int unk60;
     unsigned int unk64;
-    HitInfo* hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(const HitInfo* o);
+    HitInfo* hkpWorldRayCastOutput_Constructor(const HitInfo* o);
 };
 
 
@@ -1035,7 +1035,7 @@ struct ProjList
     ProjList(void* a, int b);
     ~ProjList();
     Flag1Ptr* hkpFixedBufferCdPointCollector_hasHit(Flag1* out);
-    int FUN_009afc50();
+    int hkpFixedBufferCdPointCollector_getNumHits();
     Elem70* hkpFixedBufferCdPointCollector_getHits();
 };
 
@@ -1047,7 +1047,7 @@ struct Shape
 
 struct Drawer
 {
-    void FUN_00458e20(Shape* s, float t);
+    void TES_AddTempDebugObject(Shape* s, float t);
     int TES_GetLandMaterialType(const NiPoint3* aCoord);
     struct Mgr* TES_GetCellForPoint(NiPoint3 p);
 };
@@ -1281,8 +1281,8 @@ struct Snd
     unsigned int unk04;
     unsigned int unk08;
     ~Snd();
-    void FUN_00ad8b60(float afX, float afY, float afZ);
-    void FUN_00ad8830(int abLoopPlayback);
+    void BSSoundHandle_SetPosition(float afX, float afY, float afZ);
+    void BSSoundHandle_Play(int abLoopPlayback);
 };
 
 struct WeapHolder
@@ -1576,18 +1576,18 @@ struct CellPtr
 
 extern "C" void __cdecl hkpFixedBufferCdPointCollector_registerDefaultAddCdPointFunction();
 extern "C" void __cdecl hkAlgorithm_quickSort_hkpRootCdPoint(void* a, int b);
-extern "C" void __cdecl FUN_00458620(NiPoint3* out, const NiPoint3* in);
+extern "C" void __cdecl HK2NI_2(NiPoint3* out, const NiPoint3* in);
 extern "C" void __cdecl HK2NINS(NiPoint3* arNiP, const NiPoint3* arhkV);
 extern "C" Shape* __cdecl CreateOctahedron(float r, const Color4* c, int a);
 extern "C" Shape* __cdecl MakeLine(const NiPoint3* aStart, const Color4* aStartColor, const NiPoint3* aEnd, const Color4* aEndColor, int abWithNoLightingProp);
-NiPoint3 __cdecl FUN_004a3760(float f, const NiPoint3& v);
+NiPoint3 __cdecl OperatorMultiply(float f, const NiPoint3& v);
 extern "C" void* __cdecl GetAVObjectForCollidable(void* aphkCol);
 extern "C" Proc* __cdecl TESObjectREFR_FindReferenceFor3D(void* p);
 extern "C" Owner* __cdecl bhkShape_Getbhk(void* apShape);
 extern "C" PlayerX* __cdecl Main_WorldRootCamera();
 extern "C" bool __cdecl Main_GetSceneIsComplex();
 extern "C" bool __cdecl PointInFrustum(NiPoint3 aTestLocation, PlayerX* apCamera, float afDistance);
-extern "C" float __cdecl FUN_00476b70(float afMin, float afMax);
+extern "C" float __cdecl RandomFloat_2(float afMin, float afMax);
 extern "C" Query* __cdecl FUN_00622a70(float a, int b);
 extern "C" float __cdecl RandomFloatTwoPi();
 extern "C" float __cdecl FUN_00406cc0(float a);
@@ -1964,29 +1964,29 @@ void ProjCls::Explosion_ApplyImpactDecals()
         unkA0.Modelloader_GetReferencedThis()->bhkSimpleShapePhantom_GetFixedClosestPoints(&list);
         Flag1 fl;
         if (list.hkpFixedBufferCdPointCollector_hasHit(&fl)->FUN_005609f0())
-            hkAlgorithm_quickSort_hkpRootCdPoint(res.Modelloader_GetReferencedThis(), list.FUN_009afc50());
+            hkAlgorithm_quickSort_hkpRootCdPoint(res.Modelloader_GetReferencedThis(), list.hkpFixedBufferCdPointCollector_getNumHits());
         if (*g_setB.Setting_Int() > 1)
         {
-            for (int i = 0; i < list.FUN_009afc50(); i++)
+            for (int i = 0; i < list.hkpFixedBufferCdPointCollector_getNumHits(); i++)
             {
                 Elem70 e;
                 e.hkpRootCdPoint_hkpRootCdPoint(list.hkpFixedBufferCdPointCollector_getHits() + i);
                 NiPoint3 a;
-                FUN_00458620(&a, e.FUN_006815c0());
+                HK2NI_2(&a, e.FUN_006815c0());
                 NiPoint3 b;
                 HK2NINS(&b, e.TESDataHandler_GetWorldSpaceList());
                 Color4 c;
-                c.FUN_00414430(1.0f, 0.0f, 0.0f, g_f1);
+                c.NiColorA_Constructor(1.0f, 0.0f, 0.0f, g_f1);
                 Shape* s = CreateOctahedron(g_f2, &c, 1);
                 s->UpdateProperties();
                 s->NiAVObject_SetTranslate(&a);
-                g_drawer->FUN_00458e20(s, g_f3);
-                s = MakeLine(&a, &c, &a.FUN_00439e90(b.ApplyScaled(g_f3)), &c, 1);
-                g_drawer->FUN_00458e20(s, g_f3);
+                g_drawer->TES_AddTempDebugObject(s, g_f3);
+                s = MakeLine(&a, &c, &a.NiPoint3_OperatorAdd(b.ApplyScaled(g_f3)), &c, 1);
+                g_drawer->TES_AddTempDebugObject(s, g_f3);
             }
         }
         bool done = false;
-        for (int j = 0; !done && j < list.FUN_009afc50(); j++)
+        for (int j = 0; !done && j < list.hkpFixedBufferCdPointCollector_getNumHits(); j++)
         {
             Elem70 e;
             e.hkpRootCdPoint_hkpRootCdPoint(list.hkpFixedBufferCdPointCollector_getHits() + j);
@@ -1997,13 +1997,13 @@ void ProjCls::Explosion_ApplyImpactDecals()
                 if (!u || !((ProjVt*)u)->IsDead())
                 {
                     NiPoint3 pos;
-                    FUN_00458620(&pos, e.FUN_006815c0());
+                    HK2NI_2(&pos, e.FUN_006815c0());
                     NiPoint3 dir;
                     HK2NINS(&dir, e.TESDataHandler_GetWorldSpaceList());
                     Big4c0 q;
                     Big570 p;
                     NiPoint3 v = *((SelfVt*)this)->GetPos();
-                    NiPoint3 w = FUN_004a3760(g_f4, pos.SubtractIntoVector(v));
+                    NiPoint3 w = OperatorMultiply(g_f4, pos.SubtractIntoVector(v));
                     if (w.FUN_00457990() < g_maxLen)
                     {
                         v.Subtract(dir.ApplyScaled(g_f5));
@@ -2026,7 +2026,7 @@ void ProjCls::Explosion_ApplyImpactDecals()
                                  k++)
                             {
                                 HitInfo h;
-                                h.hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(p.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(k));
+                                h.hkpWorldRayCastOutput_Constructor(p.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(k));
                                 void* r2 = GetAVObjectForCollidable(h.unk50);
                                 Proc* u2 = TESObjectREFR_FindReferenceFor3D(r2);
                                 if (r == r2)
@@ -2064,13 +2064,13 @@ void ProjCls::Explosion_ApplyImpactDecals()
                         if (*g_setB.Setting_Int() > 1)
                         {
                             Color4 c;
-                            c.FUN_00414430(0.0f, 1.0f, 0.0f, g_f1);
+                            c.NiColorA_Constructor(0.0f, 1.0f, 0.0f, g_f1);
                             Shape* s = CreateOctahedron(g_f7, &c, 1);
                             s->UpdateProperties();
                             s->NiAVObject_SetTranslate(&unkE8);
-                            g_drawer->FUN_00458e20(s, g_f3);
-                            s = MakeLine(&unkE8, &c, &unkE8.FUN_00439e90(unkF4.ApplyScaled(g_f8)), &c, 1);
-                            g_drawer->FUN_00458e20(s, g_f3);
+                            g_drawer->TES_AddTempDebugObject(s, g_f3);
+                            s = MakeLine(&unkE8, &c, &unkE8.NiPoint3_OperatorAdd(unkF4.ApplyScaled(g_f8)), &c, 1);
+                            g_drawer->TES_AddTempDebugObject(s, g_f3);
                         }
                         done = true;
                         Weap* wt = FUN_004181e0(target)->BGSExplosion_GetImpactData();
@@ -2078,13 +2078,13 @@ void ProjCls::Explosion_ApplyImpactDecals()
                         {
                             bool flag = true;
                             NiPoint3 dd = pos.SubtractIntoVector(*Main_WorldRootCamera()->NiAVObject_GetWorldTranslate());
-                            if (Main_GetSceneIsComplex() || dd.FUN_00457990() > *g_floatSetting.Setting_Float_00403e20() ||
+                            if (Main_GetSceneIsComplex() || dd.FUN_00457990() > *g_floatSetting.Setting_Float_2() ||
                                 !PointInFrustum(pos, Main_WorldRootCamera(), g_f6))
                                 flag = false;
                             void* proj = wt->FUN_006733e0();
                             if (proj)
                             {
-                                float spd = FUN_00476b70(wt->BGSImpactData_GetDecalMinWidth(), wt->BGSImpactData_GetDecalMaxWidth());
+                                float spd = RandomFloat_2(wt->BGSImpactData_GetDecalMinWidth(), wt->BGSImpactData_GetDecalMaxWidth());
                                 Query* qq = FUN_00622a70(spd, 1);
                                 qq->DecalCaster_SetCustomPickCollisions(0);
                                 qq->DecalCaster_SetCollision(8, 0);
@@ -2098,7 +2098,7 @@ void ProjCls::Explosion_ApplyImpactDecals()
                                     qq->DecalCaster_GetPenetrations(&pos, &nl);
                                     int n = nl.FUN_00413f40()->FUN_00726070();
                                     float fade = RandomFloatTwoPi();
-                                    char cc = (char)FUN_00406cc0(FUN_00476b70(0.0f, g_f9));
+                                    char cc = (char)FUN_00406cc0(RandomFloat_2(0.0f, g_f9));
                                     for (int k = 0; k < n; k++)
                                     {
                                         RefObj* ref = nl.FUN_00413f40()->GetElementPointer16(k)->unk08;
@@ -2190,23 +2190,23 @@ void ProjCls::Explosion_ApplyImpactDecals()
                                     {
                                     case 0:
                                         memcpy(&dv, &dir, sizeof(dv));
-                                        dv.Unitize_004a0c10();
+                                        dv.NiPoint3_Unitize_2();
                                         break;
                                     case 1:
                                         memcpy(&dv, &((SelfVt*)this)->GetPos()->SubtractIntoVector(pos), sizeof(dv));
-                                        dv.Unitize_004a0c10();
+                                        dv.NiPoint3_Unitize_2();
                                         break;
                                     case 2: {
                                         NiPoint3 a = ((SelfVt*)this)->GetPos()->SubtractIntoVector(pos);
-                                        a.Unitize_004a0c10();
+                                        a.NiPoint3_Unitize_2();
                                         NiPoint3 b = dir;
-                                        b.Unitize_004a0c10();
-                                        memcpy(&dv, &FUN_004a3760((float)(b.DotProduct(a) * g_dmul), b).SubtractIntoVector(a), sizeof(dv));
+                                        b.NiPoint3_Unitize_2();
+                                        memcpy(&dv, &OperatorMultiply((float)(b.DotProduct(a) * g_dmul), b).SubtractIntoVector(a), sizeof(dv));
                                         break;
                                     }
                                     default:
                                         memcpy(&dv, &dir, sizeof(dv));
-                                        dv.Unitize_004a0c10();
+                                        dv.NiPoint3_Unitize_2();
                                         break;
                                     }
                                     BSTempEffectParticle_Spawn(FUN_008d6f30(), wt->GetEndKeyTime_00508100(), name, dv, pos, 1.0f, 7, 0);
@@ -2216,15 +2216,15 @@ void ProjCls::Explosion_ApplyImpactDecals()
                             if (s1)
                             {
                                 Snd snd = BSAudio_QInstance()->Make(s1->TESSound_GetFilename(0x4102), s1);
-                                snd.FUN_00ad8b60(pos.x, pos.y, pos.z);
-                                snd.FUN_00ad8830(0);
+                                snd.BSSoundHandle_SetPosition(pos.x, pos.y, pos.z);
+                                snd.BSSoundHandle_Play(0);
                             }
                             SndSrc* s2 = wt->GetGrass();
                             if (s2)
                             {
                                 Snd snd = BSAudio_QInstance()->Make(s2->TESSound_GetFilename(0x4102), s2);
-                                snd.FUN_00ad8b60(pos.x, pos.y, pos.z);
-                                snd.FUN_00ad8830(0);
+                                snd.BSSoundHandle_SetPosition(pos.x, pos.y, pos.z);
+                                snd.BSSoundHandle_Play(0);
                             }
                         }
                     }

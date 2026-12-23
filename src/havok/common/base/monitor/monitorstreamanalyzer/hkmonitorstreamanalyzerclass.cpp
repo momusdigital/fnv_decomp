@@ -21,11 +21,12 @@ struct CpuObject
     unsigned int unk00;
     unsigned short size;
     void ResetAndDestroy();
-    CpuObject* FUN_00dfe050(unsigned int flags);
+    CpuObject* hkMonitorStreamColorTable_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfe050
+// src: XBOX_RETAIL_PDB 0x82b03d88
 // pdb: hkMonitorStreamColorTable::`scalar deleting destructor' | hkMonitorStreamAnalyzerClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfe050(unsigned int flags)
+CpuObject* CpuObject::hkMonitorStreamColorTable_ScalarDeletingDestructor(unsigned int flags)
 {
     ResetAndDestroy();
     if (flags & 1)

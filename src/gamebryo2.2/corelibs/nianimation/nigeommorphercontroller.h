@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 int NiStricmp(const char* s1, const char* s2);
-extern const NiColorA DAT_011a9430;
+extern const NiColorA NiInterpolator_INVALID_COLORA; // src: XBOX_RETAIL_PDB 0x830439d8 (old: DAT_011a9430)
 extern bool DAT_011f3724;
 
 inline void NiInterpolator::IncRefCount()

@@ -35,7 +35,7 @@ DecalData::DecalData()
     Data.iColor = 0xFFFFFFFF;
 }
 
-struct FUN_005932e0_shell
+struct DecalData_View3 // src: XBOX_DEBUG_PDB 0x827364e8 (old: FUN_005932e0_shell)
 {
     bool __thiscall DecalData_Compare(void* apCompare);
 };
@@ -47,7 +47,7 @@ extern int __cdecl _memcmp(const void*, const void*, int);
 // src: XBOX_DEBUG_PDB 0x005932e0
 // pdb: DecalData::Compare | DecalData.obj | debug, call graph (shared callers), high
 // pdb params: apCompare
-bool __thiscall FUN_005932e0_shell::DecalData_Compare(void* apCompare)
+bool __thiscall DecalData_View3::DecalData_Compare(void* apCompare)
 {
     if (apCompare == 0)
         return true;
@@ -62,7 +62,7 @@ template <int N> struct EndianSizeTag
 
 void __cdecl BSEndian(int*, EndianSizeTag<4>);
 
-struct FUN_00593370_shell
+struct DECAL_DATA_DATA // src: XBOX_DEBUG_PDB 0x827365b0 (old: FUN_00593370_shell)
 {
     void DECAL_DATA_DATA_Endian();
 };
@@ -71,7 +71,7 @@ struct FUN_00593370_shell
 // @fnv 0x00593370
 // src: XBOX_DEBUG_PDB 0x00593370
 // pdb: DECAL_DATA_DATA::Endian | DecalData.obj | debug, call graph (shared callers), high
-void FUN_00593370_shell::DECAL_DATA_DATA_Endian()
+void DECAL_DATA_DATA::DECAL_DATA_DATA_Endian()
 {
     BSEndian((int*)this, EndianSizeTag<4>());
     BSEndian((int*)this + 1, EndianSizeTag<4>());
@@ -85,7 +85,7 @@ void FUN_00593370_shell::DECAL_DATA_DATA_Endian()
 
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(void*, void*, unsigned int);
-struct FUN_00593320_shell
+struct DecalData_View4 // src: XBOX_RETAIL_PDB 0x823ac448 (old: FUN_00593320_shell)
 {
     void DecalData_Save(void*);
 };
@@ -93,7 +93,7 @@ struct FUN_00593320_shell
 // src: XBOX_RETAIL_PDB 0x00593320
 // pdb: DecalData::Save | DecalData.obj | retail, call graph (shared callers), high
 // pdb params: aeChunk
-void FUN_00593320_shell::DecalData_Save(void* aeChunk)
+void DecalData_View4::DecalData_Save(void* aeChunk)
 {
     if (TESForm_QEndianSwapOnSave())
         ((DecalData*)this)->DECAL_DATA_DATA_Endian();

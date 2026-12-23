@@ -15,8 +15,8 @@ void* __cdecl NiPSysEmitterCtlrData_GetRTTI()
     return &NiPSysEmitterCtlrData_ms_RTTI;
 }
 
-extern void(__cdecl* DAT_011f38a0[])(void*);
-extern unsigned char DAT_011f3758[];
+extern void(__cdecl* NiAnimationKey_ms_deletes[])(void*);
+extern unsigned char NiAnimationKey_ms_keysizes[]; // src: XBOX_RETAIL_PDB 0x83104d08 (old: DAT_011f3758)
 // No shared NiPSysEmitterCtlrData header is available yet; all emitter methods use
 // this single layout (birth-rate keys at 0x08 and emitter-active keys at 0x18).
 // pdb: class NiPSysEmitterCtlrData, size 0x28, bases: NiObject, 8 members
@@ -35,7 +35,7 @@ class NiPSysEmitterCtlrData : public NiObject
     void ReplaceBirthRateKeys(void* pkKeys, unsigned int uiNumKeys, int eType);
     void ReplaceEmitterActiveKeys(void* pkKeys, unsigned int uiNumKeys, int eType);
     void* Destroy(unsigned int);
-    void AppendBirthRateKeys(StrArr* pkStrings);
+    void NiPSysEmitterCtlrData_GetViewerStrings(StrArr* pkStrings);
     bool Equals(NiPSysEmitterCtlrData* other);
     virtual void LoadBinary(NiStream& kStream);
     virtual void SaveBinary(NiStream& kStream);
@@ -47,10 +47,10 @@ class NiPSysEmitterCtlrData : public NiObject
 void NiPSysEmitterCtlrData::ReplaceBirthRateKeys(void* pkKeys, unsigned int uiNumKeys, int eType)
 {
     if (m_pkBirthRateKeys)
-        DAT_011f38a0[m_eBirthRateKeyType](m_pkBirthRateKeys);
+        NiAnimationKey_ms_deletes[m_eBirthRateKeyType](m_pkBirthRateKeys);
     if (pkKeys && uiNumKeys)
     {
-        m_ucBirthRateSize = DAT_011f3758[eType];
+        m_ucBirthRateSize = NiAnimationKey_ms_keysizes[eType];
         m_pkBirthRateKeys = (unsigned char*)pkKeys;
         m_uiNumBirthRateKeys = uiNumKeys;
         m_eBirthRateKeyType = eType;
@@ -65,8 +65,8 @@ void NiPSysEmitterCtlrData::ReplaceBirthRateKeys(void* pkKeys, unsigned int uiNu
 }
 
 struct NiAnimationKey;
-extern int DAT_010bfd54;
-extern void(__cdecl* DAT_011f38a0[])(void*);
+extern int NiPSysEmitterCtlrData_vftable; // src: EXE 0x010bfd54 (old: DAT_010bfd54)
+extern void(__cdecl* NiAnimationKey_ms_deletes[])(void*);
 extern void(__cdecl* DAT_011f3918[])(NiAnimationKey*);
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x00c2bc30
@@ -74,9 +74,9 @@ void __cdecl _delete(void*, unsigned int);
 void* NiPSysEmitterCtlrData::Destroy(unsigned int flags)
 {
     void* pkKeys = *(void**)((char*)this + 0xc);
-    *(void**)this = (void*)&DAT_010bfd54;
+    *(void**)this = (void*)&NiPSysEmitterCtlrData_vftable;
     if (pkKeys)
-        DAT_011f38a0[*(int*)((char*)this + 0x10)](pkKeys);
+        NiAnimationKey_ms_deletes[*(int*)((char*)this + 0x10)](pkKeys);
     pkKeys = *(void**)((char*)this + 0x1c);
     if (pkKeys)
         DAT_011f3918[*(int*)((char*)this + 0x20)]((NiAnimationKey*)pkKeys);
@@ -87,15 +87,16 @@ void* NiPSysEmitterCtlrData::Destroy(unsigned int flags)
 }
 
 void __stdcall AppendCameraPathEntries(StrArr*);
-void* __cdecl _FUN_00a7d330(void*);
-char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
-char* __cdecl NiGetViewerString_00a7d5e0(char const*, char const*);
+void* __cdecl NiGetViewerString_2(void*);
+char* __cdecl NiGetViewerString_8(char const*, unsigned int);
+char* __cdecl NiGetViewerString_11(char const*, char const*);
 
 // @fnv 0x00c2bf00
+// src: XBOX_RETAIL_PDB 0x8288a1e0
 // pdb: NiPSysEmitterCtlrData::GetViewerStrings | NiPSysEmitterCtlrData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: pcBirthRateKeyType
-void NiPSysEmitterCtlrData::AppendBirthRateKeys(StrArr* pkStrings)
+void NiPSysEmitterCtlrData::NiPSysEmitterCtlrData_GetViewerStrings(StrArr* pkStrings)
 {
     unsigned int uiIndex;
     char* pcValue;
@@ -103,7 +104,7 @@ void NiPSysEmitterCtlrData::AppendBirthRateKeys(StrArr* pkStrings)
 
     AppendCameraPathEntries(pkStrings);
 
-    pcValue = (char*)_FUN_00a7d330(NiPSysEmitterCtlrData_ms_RTTI);
+    pcValue = (char*)NiGetViewerString_2(NiPSysEmitterCtlrData_ms_RTTI);
     uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
     {
@@ -111,7 +112,7 @@ void NiPSysEmitterCtlrData::AppendBirthRateKeys(StrArr* pkStrings)
     }
     pkStrings->SetAt(uiIndex, pcValue);
 
-    pcValue = NiGetViewerString_00a7d510("Num Birth Rate Keys", m_uiNumBirthRateKeys);
+    pcValue = NiGetViewerString_8("Num Birth Rate Keys", m_uiNumBirthRateKeys);
     uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
     {
@@ -135,7 +136,7 @@ void NiPSysEmitterCtlrData::AppendBirthRateKeys(StrArr* pkStrings)
         break;
     }
 
-    pcValue = NiGetViewerString_00a7d5e0("Birth Rate Key Type", pcKeyTypeName);
+    pcValue = NiGetViewerString_11("Birth Rate Key Type", pcKeyTypeName);
     uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
     {
@@ -143,7 +144,7 @@ void NiPSysEmitterCtlrData::AppendBirthRateKeys(StrArr* pkStrings)
     }
     pkStrings->SetAt(uiIndex, pcValue);
 
-    pcValue = NiGetViewerString_00a7d510("Num Emitter Active Keys", m_uiNumEmitterActiveKeys);
+    pcValue = NiGetViewerString_8("Num Emitter Active Keys", m_uiNumEmitterActiveKeys);
     uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
     {
@@ -152,7 +153,7 @@ void NiPSysEmitterCtlrData::AppendBirthRateKeys(StrArr* pkStrings)
     pkStrings->SetAt(uiIndex, pcValue);
 }
 
-extern bool(__cdecl* DAT_011f3ae0[])(unsigned char*, unsigned char*);
+extern bool(__cdecl* NiAnimationKey_ms_equals[])(unsigned char*, unsigned char*);
 
 // @fnv 0x00c2bab0
 // pdb: NiPSysEmitterCtlrData::IsEqual | NiPSysEmitterCtlrData.obj | retail, object-file run extension, low
@@ -175,7 +176,7 @@ bool NiPSysEmitterCtlrData::Equals(NiPSysEmitterCtlrData* other)
     if (other->m_ucBirthRateSize != m_ucBirthRateSize)
         return false;
 
-    bool(__cdecl * pfnCompare)(unsigned char*, unsigned char*) = DAT_011f3ae0[m_eBirthRateKeyType];
+    bool(__cdecl * pfnCompare)(unsigned char*, unsigned char*) = NiAnimationKey_ms_equals[m_eBirthRateKeyType];
 
     for (unsigned int i = 0; i < m_uiNumBirthRateKeys; ++i)
     {
@@ -198,8 +199,8 @@ bool NiPSysEmitterCtlrData::Equals(NiPSysEmitterCtlrData* other)
     return true;
 }
 
-extern void(__cdecl* DAT_011f38a0[])(void*);
-extern unsigned char DAT_011f3758[];
+extern void(__cdecl* NiAnimationKey_ms_deletes[])(void*);
+extern unsigned char NiAnimationKey_ms_keysizes[]; // src: XBOX_RETAIL_PDB 0x83104d08 (old: DAT_011f3758)
 // @fnv 0x00c2bbd0
 // pdb: NiPSysEmitterCtlrData::ReplaceEmitterActiveKeys | NiPSysEmitterCtlrData.obj | retail, upstream name already matches, high
 // pdb params: pkKeys, uiNumKeys, eType
@@ -207,10 +208,10 @@ extern unsigned char DAT_011f3758[];
 void NiPSysEmitterCtlrData::ReplaceEmitterActiveKeys(void* pkKeys, unsigned int uiNumKeys, int eType)
 {
     if (m_pkEmitterActiveKeys)
-        DAT_011f38a0[m_eEmitterActiveKeyType](m_pkEmitterActiveKeys);
+        NiAnimationKey_ms_deletes[m_eEmitterActiveKeyType](m_pkEmitterActiveKeys);
     if (pkKeys && uiNumKeys)
     {
-        unsigned char size = DAT_011f3758[eType + 30];
+        unsigned char size = NiAnimationKey_ms_keysizes[eType + 30];
         m_ucEmitterActiveSize = size;
         m_pkEmitterActiveKeys = (unsigned char*)pkKeys;
         m_uiNumEmitterActiveKeys = uiNumKeys;
@@ -271,7 +272,7 @@ template <class T> inline void ReadBinaryValue(NiStream& kStream, T& value)
 }
 
 typedef void(__cdecl* KeyLoadFn)(NiStream& kStream, void* pkKeys, unsigned int uiNumKeys);
-extern KeyLoadFn DAT_011f3a50[];
+extern KeyLoadFn NiAnimationKey_ms_saves[]; // src: XBOX_RETAIL_PDB 0x83105000 (confidence: medium) (old: DAT_011f3a50)
 extern KeyLoadFn DAT_011f3ac8[];
 
 // Saves the emitter controller key groups through the original stream callbacks.
@@ -287,7 +288,7 @@ void NiPSysEmitterCtlrData::SaveBinary(NiStream& kStream)
     if (m_uiNumBirthRateKeys > 0)
     {
         ReadBinaryValue(kStream, m_eBirthRateKeyType);
-        DAT_011f3a50[m_eBirthRateKeyType](kStream, m_pkBirthRateKeys, m_uiNumBirthRateKeys);
+        NiAnimationKey_ms_saves[m_eBirthRateKeyType](kStream, m_pkBirthRateKeys, m_uiNumBirthRateKeys);
     }
 
     ReadBinaryValue(kStream, m_uiNumEmitterActiveKeys);
@@ -336,9 +337,9 @@ enum KeyType
 struct NiAnimationKey;
 struct TimedAnimationKey;
 
-extern void*(__cdecl* DAT_011f3db0[])(NiStream&, unsigned int);
-extern void(__cdecl* DAT_011f3780[])(void*, unsigned int, unsigned char);
-extern unsigned char DAT_011f3758[];
+extern void*(__cdecl* NiAnimationKey_ms_loaders[])(NiStream&, unsigned int);
+extern void(__cdecl* NiAnimationKey_ms_fillderived[])(void*, unsigned int, unsigned char);
+extern unsigned char NiAnimationKey_ms_keysizes[]; // src: XBOX_RETAIL_PDB 0x83104d08 (old: DAT_011f3758)
 extern void*(__cdecl* DAT_011f3e28[])(NiStream&, unsigned int);
 extern void(__cdecl* DAT_011f37f8[])(void*, unsigned int, unsigned char);
 extern unsigned char DAT_011f3776[];
@@ -347,15 +348,15 @@ typedef void*(__cdecl* CreateFunction)(NiStream&, unsigned int);
 typedef void(__cdecl* FillDerivedValsFunction)(void*, unsigned int, unsigned char);
 inline CreateFunction GetCreate1(KeyType e)
 {
-    return DAT_011f3db0[e];
+    return NiAnimationKey_ms_loaders[e];
 }
 inline FillDerivedValsFunction GetFill1(KeyType e)
 {
-    return DAT_011f3780[e];
+    return NiAnimationKey_ms_fillderived[e];
 }
 inline unsigned char GetKeySize1(KeyType e)
 {
-    return DAT_011f3758[e];
+    return NiAnimationKey_ms_keysizes[e];
 }
 inline CreateFunction GetCreate2(KeyType e)
 {

@@ -425,13 +425,13 @@ unsigned int TESFile::GetOffset()
     return m_fileoffset;
 }
 
-extern int DAT_01014210;
+extern int BSExtraData_vftable; // src: EXE 0x01014210 (old: DAT_01014210)
 
 // @fnv 0x0040ecb0
-// src: GUESS 0x0040ecb0 (confidence: low)
-void __fastcall TESForm_UpdateState_0040ecb0(int* p)
+// src: XBOX_DEBUG_PDB 0x824b8720
+void __fastcall BSExtraData_Destructor(int* p)
 {
-    *p = (int)&DAT_01014210;
+    *p = (int)&BSExtraData_vftable;
 }
 
 // @fnv 0x00471d60
@@ -448,19 +448,21 @@ bool TESFile::GetActive()
 }
 
 // @fnv 0x004835e0
-unsigned int __fastcall GetField20C(char* pThis)
+// src: XBOX_DEBUG_PDB 0x82591cd8
+unsigned int __fastcall TESDataHandler_GetActiveFile(char* pThis)
 {
     return *(unsigned int*)(pThis + 0x20c);
 }
 
-struct S00485110
+struct TESForm_View112 // src: XBOX_DEBUG_PDB 0x82594958 (old: S00485110)
 {
-    void CallWithThis(TESFile* apFile);
+    void TESForm_LoadForm(TESFile* apFile);
 };
 // @fnv 0x00485110
+// src: XBOX_DEBUG_PDB 0x82594958
 // pdb: TESForm::LoadForm | TESForm.obj | debug, call graph, high
 // pdb params: apFile
-void S00485110::CallWithThis(TESFile* apFile)
+void TESForm_View112::TESForm_LoadForm(TESFile* apFile)
 {
     apFile->LoadForm(reinterpret_cast<TESForm*>(this));
 }
@@ -484,10 +486,11 @@ extern int DAT_011c54f0;
 extern unsigned int DAT_011c54f4;
 
 // @fnv 0x00486890
+// src: XBOX_RETAIL_PDB 0x822cca90
 // pdb: TESForm::RunPostDuplicateProcess | TESForm.obj | debug, object-file gap fill, medium
 // pdb params: apCopyMap
 // pdb locals: iter, pcopy, porig
-int __cdecl FindFormEnumIndex(unsigned int aiFormString)
+int __cdecl TESForm_GetFormTypeFromFormString(unsigned int aiFormString)
 {
     if (aiFormString == DAT_011c54f4)
     {
@@ -556,17 +559,18 @@ bool FUN_00576d30_shell::TESForm_IsStillLoading()
     return (iFormFlags & 0x200000) ? true : false;
 }
 
-extern int DAT_011c54bc;
+extern int TESForm_iTotalFormCount; // src: XBOX_RETAIL_PDB 0x830654d8 (old: DAT_011c54bc)
 void __cdecl TESForm_ReleaseFormDataStructures();
-struct FUN_00483630_holder
+struct TESForm_View46 // src: EXE 0x0101c794 (old: FUN_00483630_holder)
 {
     char pad[0xc];
     BSSimpleList<TESFile*> l;
-    virtual ~FUN_00483630_holder();
+    virtual ~TESForm_View46();
 };
 // @fnv 0x00483630
+// src: XBOX_RETAIL_PDB 0x822cd648
 // pdb: TESForm::~TESForm | TESForm.obj | retail, call graph, high
-FUN_00483630_holder::~FUN_00483630_holder()
+TESForm_View46::~TESForm_View46()
 {
     ((TESForm*)this)->UpdateFormChangeFlags();
     l.RemoveAll();
@@ -577,11 +581,11 @@ FUN_00483630_holder::~FUN_00483630_holder()
     }
     if (!((TESForm*)this)->IsTemporary() && g_BGSSaveLoadGame)
         g_BGSSaveLoadGame->RemoveChanges((TESForm*)this);
-    if (--DAT_011c54bc == 0)
+    if (--TESForm_iTotalFormCount == 0)
         TESForm_ReleaseFormDataStructures();
 }
 
-struct FUN_00483c70_shell : public TESForm
+struct TESForm_View49 : public TESForm // src: XBOX_RETAIL_PDB 0x822cccd8 (old: FUN_00483c70_shell)
 {
     void TESForm_RemoveFromDataStructures();
 };
@@ -591,7 +595,7 @@ extern TESDataHandler* g_dataHandler;
 // src: XBOX_PDB 0x00483c70
 // pdb: TESForm::RemoveFromDataStructures | TESForm.obj | retail, upstream name already matches, high
 // pdb locals: iIndex
-void FUN_00483c70_shell::TESForm_RemoveFromDataStructures()
+void TESForm_View49::TESForm_RemoveFromDataStructures()
 {
     if (IsTemporary())
         return;
@@ -610,10 +614,11 @@ void FUN_00483c70_shell::TESForm_RemoveFromDataStructures()
 }
 
 // @fnv 0x00485d50
+// src: XBOX_RETAIL_PDB 0x822cc0e8
 // pdb: TESForm::AddCompileIndex | TESForm.obj | retail, call graph, high
 // pdb params: aiID, apFile
 // pdb locals: pMaster
-void ResolveFormID(unsigned int* aiID, TESFile* apFile)
+void TESForm_AddCompileIndex(unsigned int* aiID, TESFile* apFile)
 {
     if (g_TESSaveLoadGame->GetLoading())
     {
@@ -676,7 +681,7 @@ struct IdleAnimationManager
 typedef char _sizecheck_TESIdleManager[sizeof(IdleAnimationManager) == 40 ? 1 : -1];
 #endif
 #line 671
-struct FUN_005ffbf0_shell : public IdleAnimationManager
+struct TESIdleManager_View8 : public IdleAnimationManager // src: XBOX_RETAIL_PDB 0x823a51a0 (old: FUN_005ffbf0_shell)
 {
     void AddIdleToArray(TESIdleForm*);
 };
@@ -684,7 +689,7 @@ struct FUN_005ffbf0_shell : public IdleAnimationManager
 // @fnv 0x005ffbf0
 // pdb: TESIdleManager::AddLoadedIdle | TESIdleManager.obj | debug, object-file gap fill, medium
 // pdb params: apIdle
-void FUN_005ffbf0_shell::AddIdleToArray(TESIdleForm* apIdle)
+void TESIdleManager_View8::AddIdleToArray(TESIdleForm* apIdle)
 {
     if (apIdle)
         m_kIdleForms.AddFirstEmpty((const unsigned int&)apIdle);
@@ -829,14 +834,14 @@ typedef char _sizecheck_ActorValueOwner[sizeof(ActorValueOwner) == 4 ? 1 : -1];
 typedef char _sizecheck_CachedValuesOwner[sizeof(CachedValuesOwner) == 4 ? 1 : -1];
 #endif
 #line 820
-struct FUN_004011d0_shell : public TESForm
+struct TESForm_View36 : public TESForm // src: XBOX_DEBUG_PDB 0x824a03b0 (confidence: medium) (old: FUN_004011d0_shell)
 {
     bool TESForm_GetNeedToChangeProcess();
 };
 
 // @fnv 0x004011d0
 // src: COMMUNITY 0x004011d0
-bool FUN_004011d0_shell::TESForm_GetNeedToChangeProcess()
+bool TESForm_View36::TESForm_GetNeedToChangeProcess()
 {
     return (iFormFlags & 0x20000) ? true : false;
 }
@@ -1026,7 +1031,7 @@ struct Base5a
 
 void Deallocate(void* memory);
 
-struct FUN_00483600_holder : Base5a
+struct TESForm_View44 : Base5a // src: XBOX_RETAIL_PDB 0x822cd880 (old: FUN_00483600_holder)
 {
     void* DestroyHolder(unsigned int flags);
 };
@@ -1034,7 +1039,7 @@ struct FUN_00483600_holder : Base5a
 // Runs the base destructor, frees this via Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00483600
 // pdb: TESForm::`scalar deleting destructor' | TESForm.obj | retail, vtable slot, high
-void* FUN_00483600_holder::DestroyHolder(unsigned int flags)
+void* TESForm_View44::DestroyHolder(unsigned int flags)
 {
     Base5a::~Base5a();
     if (flags & 1)
@@ -1042,16 +1047,17 @@ void* FUN_00483600_holder::DestroyHolder(unsigned int flags)
     return this;
 }
 
-struct FUN_00484610_shell
+struct TESForm_View55 // src: XBOX_RETAIL_PDB 0x822cb510 (old: FUN_00484610_shell)
 {
     int _pad0;
     int _pad1;
     unsigned int iFormFlags;
-    void SetFlag2000(bool value);
+    void TESForm_SetResetDestruct(bool value);
 };
 
 // @fnv 0x00484610
-void FUN_00484610_shell::SetFlag2000(bool abSet)
+// src: XBOX_RETAIL_PDB 0x822cb510
+void TESForm_View55::TESForm_SetResetDestruct(bool abSet)
 {
     if (abSet)
         iFormFlags |= 0x2000;
@@ -1076,7 +1082,7 @@ void FUN_004849d0_shell::SetFlag200(bool abVal)
         iFormFlags &= ~0x200;
 }
 
-struct FUN_00484bf0_shell
+struct TESForm_View61 // src: XBOX_RETAIL_PDB 0x822cb7e8 (old: FUN_00484bf0_shell)
 {
     unsigned short __thiscall GetFlaggedDataSize(unsigned int aiFlags);
 };
@@ -1084,7 +1090,7 @@ struct FUN_00484bf0_shell
 // Returns 4 when bit 0 of aiFlags is set, otherwise 0.
 // @fnv 0x00484bf0
 // src: GUESS 0x00484bf0 (confidence: medium)
-unsigned short __thiscall FUN_00484bf0_shell::GetFlaggedDataSize(unsigned int aiFlags)
+unsigned short __thiscall TESForm_View61::GetFlaggedDataSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
     if (aiFlags & 1)
@@ -1094,17 +1100,18 @@ unsigned short __thiscall FUN_00484bf0_shell::GetFlaggedDataSize(unsigned int ai
 
 extern unsigned int kGroupFormType;
 
-struct FUN_004854e0_shell : TESForm
+struct TESForm_View68 : TESForm // src: XBOX_RETAIL_PDB 0x822cbd20 (old: FUN_004854e0_shell)
 {
-    bool IsGroupFormOfType(FormRecordHeader* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
+    bool TESForm_BelongsInGroup(FormRecordHeader* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
 };
 
 // Returns true if apGroupFORM is a group form with form ID 0 whose flags match the value indexed by this form's type.
 // @fnv 0x004854e0
+// src: XBOX_RETAIL_PDB 0x822cbd20
 // pdb: TESForm::BelongsInGroup | TESForm.obj | debug, object-file gap fill, medium
 // pdb params: apGroupFORM, abAllowParentGroups, abCurrentOnly
 // pdb locals: bretval
-bool FUN_004854e0_shell::IsGroupFormOfType(FormRecordHeader* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
+bool TESForm_View68::TESForm_BelongsInGroup(FormRecordHeader* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
 {
     bool bretval = false;
     if (apGroupFORM && apGroupFORM->form == kGroupFormType && apGroupFORM->iFormID == 0)
@@ -1140,10 +1147,10 @@ void __cdecl TESForm_AddChunkArray(void* aeChunkID, void* apData, void* aiSize)
 void __cdecl TESForm_AddChunkArray32(void* aeChunkID, void* apData, void* arg2);
 
 // @fnv 0x00485710
-// src: XBOX_PDB 0x00485710
+// src: XBOX_DEBUG_PDB 0x82595208 (was XBOX_PDB)
 // pdb: TESForm::AddChunkArray | TESForm.obj | debug, call graph, high
 // pdb params: aeChunkID, apData, aiCount
-void __cdecl TESForm_AddChunkArray_00485710(void* aeChunkID, void* apData, void* aiCount)
+void __cdecl TESForm_AddChunkArray_2(void* aeChunkID, void* apData, void* aiCount)
 {
     TESForm_AddChunkArray32(aeChunkID, apData, aiCount);
 }
@@ -1151,31 +1158,31 @@ void __cdecl TESForm_AddChunkArray_00485710(void* aeChunkID, void* apData, void*
 extern void __cdecl TESForm_AddChunkArray16(void*, void*, void*);
 
 // @fnv 0x00485730
-// src: GUESS 0x00485730 (confidence: low)
-void __cdecl TESForm_AddChunkArray16_ForwardCall_00485730(void* apArg1, void* apArg2, void* apArg3)
+// src: XBOX_RETAIL_PDB 0x822cd088
+void __cdecl TESForm_AddChunkArray_3(void* apArg1, void* apArg2, void* apArg3)
 {
     TESForm_AddChunkArray16(apArg1, apArg2, apArg3);
 }
 
-extern void* DAT_011c54cc;
+extern void* TESForm_pFormBuffer; // src: XBOX_RETAIL_PDB 0x830654e8 (old: DAT_011c54cc)
 void __cdecl Deallocate(void*);
 
-struct FUN_00485b30_shell
+struct TESForm_View76 // src: XBOX_RETAIL_PDB 0x822cc090 (old: FUN_00485b30_shell)
 {
     void TESForm_FreeFormBuffer();
 };
 
-// Frees the pointer stored in DAT_011c54cc and sets it to null.
+// Frees the pointer stored in TESForm_pFormBuffer and sets it to null.
 // @fnv 0x00485b30
 // src: XBOX_RETAIL_PDB 0x00485b30
 // pdb: TESForm::FreeFormBuffer | TESForm.obj | retail, call graph (shared callers), high
-void FUN_00485b30_shell::TESForm_FreeFormBuffer()
+void TESForm_View76::TESForm_FreeFormBuffer()
 {
-    Deallocate(DAT_011c54cc);
-    DAT_011c54cc = 0;
+    Deallocate(TESForm_pFormBuffer);
+    TESForm_pFormBuffer = 0;
 }
 
-struct FUN_00485e00_shell
+struct TESForm_View13 // src: XBOX_DEBUG_PDB 0x825965e0 (old: FUN_00485e00_shell)
 {
     void __thiscall TESForm___SaveData(int, int);
     void __thiscall TESForm_SaveData();
@@ -1184,7 +1191,7 @@ struct FUN_00485e00_shell
 // @fnv 0x00485e00
 // src: COMMUNITY 0x00485e00
 // pdb: TESForm::SaveData | TESForm.obj | debug, upstream name already matches, high
-void __thiscall FUN_00485e00_shell::TESForm_SaveData()
+void __thiscall TESForm_View13::TESForm_SaveData()
 {
     TESForm___SaveData(0, 0);
 }
@@ -1198,17 +1205,17 @@ NiTMapItem<unsigned int, FormChangeRecord*>* NiTPointerMap<unsigned int, FormCha
     return reinterpret_cast<NiTMapItem<unsigned int, FormChangeRecord*>*>(m_kItemCount.Allocate());
 }
 
-extern int DAT_0118a870[];
+extern int weaponTypeString[]; // src: XBOX_RETAIL_PDB 0x830026e8 (old: DAT_0118a870)
 
-struct FUN_0051dab0_shell
+struct TESObjectWEAP_View20 // src: XBOX_DEBUG_PDB 0x82682118 (old: FUN_0051dab0_shell)
 {
     int __thiscall GetIndexedValue();
 };
 
 // @fnv 0x0051dab0
-int __thiscall FUN_0051dab0_shell::GetIndexedValue()
+int __thiscall TESObjectWEAP_View20::GetIndexedValue()
 {
-    return DAT_0118a870[*(char*)(((char*)this) + 0xf4)];
+    return weaponTypeString[*(char*)(((char*)this) + 0xf4)];
 }
 
 // Exe 0x005516c0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
@@ -1217,7 +1224,7 @@ struct TesformOffset08View
     unsigned int GetFlags(void);
 };
 
-struct FUN_005516c0
+struct TESObjectCELL_View90 // src: XBOX_DEBUG_PDB 0x826d1c68 (old: FUN_005516c0)
 {
     bool IsCellPersistent();
 };
@@ -1225,7 +1232,7 @@ struct FUN_005516c0
 // Returns true if GetFlags() has bit 0x400 set, otherwise false.
 // @fnv 0x005516c0
 // pdb: TESObjectCELL::GetPersistentCell | TESObjectCELL.obj | debug, call graph, high
-bool FUN_005516c0::IsCellPersistent()
+bool TESObjectCELL_View90::IsCellPersistent()
 {
     if (((TesformOffset08View*)this)->GetFlags() & 0x400)
     {
@@ -1239,7 +1246,7 @@ bool FUN_005516c0::IsCellPersistent()
 
 extern "C" void __cdecl TESObjectCELL_IsFormTypeCellChild(int);
 
-struct FUN_00554880_shell
+struct TESObjectCELL_View98 // src: XBOX_DEBUG_PDB 0x826d5cb8 (old: FUN_00554880_shell)
 {
     void __thiscall TESObjectCELL_IsFormTypeChild(unsigned char aeType);
 };
@@ -1248,14 +1255,14 @@ struct FUN_00554880_shell
 // src: COMMUNITY 0x00554880
 // pdb: TESObjectCELL::IsFormTypeChild | TESObjectCELL.obj | debug, upstream name already matches, high
 // pdb params: aeType
-void __thiscall FUN_00554880_shell::TESObjectCELL_IsFormTypeChild(unsigned char aeType)
+void __thiscall TESObjectCELL_View98::TESObjectCELL_IsFormTypeChild(unsigned char aeType)
 {
     TESObjectCELL_IsFormTypeCellChild(aeType);
 }
 
 extern unsigned char __cdecl TESWorldSpace_IsFormTypeWorldChild(unsigned char);
 
-struct FUN_00588a40_shell
+struct TESWorldSpace_View11 // src: XBOX_DEBUG_PDB 0x82723d58 (old: FUN_00588a40_shell)
 {
     unsigned char __thiscall TESWorldSpace_IsFormTypeChild(unsigned char aeType);
 };
@@ -1264,7 +1271,7 @@ struct FUN_00588a40_shell
 // src: COMMUNITY 0x00588a40
 // pdb: TESWorldSpace::IsFormTypeChild | TESWorldSpace.obj | debug, upstream name already matches, high
 // pdb params: aeType
-unsigned char __thiscall FUN_00588a40_shell::TESWorldSpace_IsFormTypeChild(unsigned char aeType)
+unsigned char __thiscall TESWorldSpace_View11::TESWorldSpace_IsFormTypeChild(unsigned char aeType)
 {
     return TESWorldSpace_IsFormTypeWorldChild(aeType);
 }
@@ -1272,7 +1279,7 @@ unsigned char __thiscall FUN_00588a40_shell::TESWorldSpace_IsFormTypeChild(unsig
 namespace fnv_005e9690 {
 extern "C" void __cdecl TESForm_AddChunk(int);
 
-struct FUN_005e9690_shell
+struct BGSPerkEntry_View2 // src: XBOX_DEBUG_PDB 0x827b4f30 (old: FUN_005e9690_shell)
 {
     void __thiscall BGSPerkEntry_FinishPerkEntry();
 };
@@ -1280,13 +1287,13 @@ struct FUN_005e9690_shell
 // @fnv 0x005e9690
 // src: XBOX_PDB 0x005e9690
 // pdb: BGSPerkEntry::FinishPerkEntry | BGSPerk.obj | debug, upstream name already matches, high
-void __thiscall FUN_005e9690_shell::BGSPerkEntry_FinishPerkEntry()
+void __thiscall BGSPerkEntry_View2::BGSPerkEntry_FinishPerkEntry()
 {
     TESForm_AddChunk(0x464b5250);
 }
 }  // namespace fnv_005e9690
 
-struct FUN_0061bbd0_shell
+struct TESTopic_View20 // src: XBOX_DEBUG_PDB 0x82800ce8 (old: FUN_0061bbd0_shell)
 {
     unsigned char __thiscall TESTopic_IsFormTypeChild(unsigned char aeType);
 };
@@ -1297,7 +1304,7 @@ extern unsigned char __cdecl TESTopic_IsFormTypeDialogueChild(unsigned char);
 // src: COMMUNITY 0x0061bbd0
 // pdb: TESTopic::IsFormTypeChild | TESTopic.obj | debug, upstream name already matches, high
 // pdb params: aeType
-unsigned char __thiscall FUN_0061bbd0_shell::TESTopic_IsFormTypeChild(unsigned char aeType)
+unsigned char __thiscall TESTopic_View20::TESTopic_IsFormTypeChild(unsigned char aeType)
 {
     return TESTopic_IsFormTypeDialogueChild(aeType);
 }
@@ -1361,7 +1368,7 @@ bool FUN_00401250_shell::IsFlag200Set()
     return (iFormFlags & 0x200) ? true : false;
 }
 
-struct FUN_00484a70_shell
+struct TESForm_View58 // src: XBOX_RETAIL_PDB 0x822cb6a0 (old: FUN_00484a70_shell)
 {
     int m_00;
     int m_04;
@@ -1372,7 +1379,7 @@ struct FUN_00484a70_shell
 // Sets or clears bit 0x80 in m_08 according to value.
 // @fnv 0x00484a70
 // src: XBOX_PDB 0x00484a70
-void FUN_00484a70_shell::TESForm_SetFireOff(bool abSet)
+void TESForm_View58::TESForm_SetFireOff(bool abSet)
 {
     if (abSet)
         m_08 |= 0x80;
@@ -1380,71 +1387,76 @@ void FUN_00484a70_shell::TESForm_SetFireOff(bool abSet)
         m_08 &= ~0x80;
 }
 
-struct FUN_004362a0 : BSExtraData
+struct ExtraCreatureAwakeSound : BSExtraData // src: EXE 0x01015ee8 (old: FUN_004362a0)
 {
     int _c;
-    ~FUN_004362a0();
+    ~ExtraCreatureAwakeSound();
 };
 // Destructor that calls TESForm::ClearData on the _c member.
 // @fnv 0x004362a0
+// src: XBOX_DEBUG_PDB 0x824f0ee0
 // pdb: ExtraCreatureAwakeSound::~ExtraCreatureAwakeSound | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_004362a0::~FUN_004362a0()
+ExtraCreatureAwakeSound::~ExtraCreatureAwakeSound()
 {
     ((TESForm*)&_c)->TESForm::ClearData();
 }
 
 namespace fnv_004363c0 {
-struct FUN_004363c0
+struct ExtraCreatureMovementSound_View2 // src: XBOX_DEBUG_PDB 0x824f0fd8 (old: FUN_004363c0)
 {
     BSExtraData data;
     int _4;
     int _8;
     int _c;
-    ~FUN_004363c0();
+    ~ExtraCreatureMovementSound_View2();
 };
 // @fnv 0x004363c0
+// src: XBOX_DEBUG_PDB 0x824f0fd8
 // pdb: ExtraCreatureMovementSound::~ExtraCreatureMovementSound | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_004363c0::~FUN_004363c0()
+ExtraCreatureMovementSound_View2::~ExtraCreatureMovementSound_View2()
 {
     ((TESForm*)((char*)this + 12))->TESForm::ClearData();
 }
 }  // namespace fnv_004363c0
 
 namespace fnv_004364e0 {
-struct FUN_004364e0 : BSExtraData
+struct ExtraWeaponIdleSound_View2 : BSExtraData // src: XBOX_DEBUG_PDB 0x824f10c0 (old: FUN_004364e0)
 {
     BSSoundHandle m;
-    virtual ~FUN_004364e0();
+    virtual ~ExtraWeaponIdleSound_View2();
 };
 // Destructor for a BSExtraData-derived object; destroys its member and the base class.
 // @fnv 0x004364e0
+// src: XBOX_DEBUG_PDB 0x824f10c0
 // pdb: ExtraWeaponIdleSound::~ExtraWeaponIdleSound | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_004364e0::~FUN_004364e0()
+ExtraWeaponIdleSound_View2::~ExtraWeaponIdleSound_View2()
 {}
 }  // namespace fnv_004364e0
 
 namespace fnv_00436600 {
-struct FUN_00436600 : BSExtraData
+struct ExtraWeaponAttackSound_View3 : BSExtraData // src: XBOX_DEBUG_PDB 0x824f11b8 (old: FUN_00436600)
 {
-    ~FUN_00436600();
+    ~ExtraWeaponAttackSound_View3();
 };
 // @fnv 0x00436600
+// src: XBOX_DEBUG_PDB 0x824f11b8
 // pdb: ExtraWeaponAttackSound::~ExtraWeaponAttackSound | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_00436600::~FUN_00436600()
+ExtraWeaponAttackSound_View3::~ExtraWeaponAttackSound_View3()
 {
     ((TESForm*)((char*)this + 12))->TESForm::ClearData();
 }
 }  // namespace fnv_00436600
 
 namespace fnv_00436720 {
-struct FUN_00436720 : BSExtraData
+struct ExtraActivateLoopSound_View2 : BSExtraData // src: XBOX_DEBUG_PDB 0x824f12b0 (old: FUN_00436720)
 {
     int _f0c;
-    ~FUN_00436720();
+    ~ExtraActivateLoopSound_View2();
 };
 // @fnv 0x00436720
+// src: XBOX_DEBUG_PDB 0x824f12b0
 // pdb: ExtraActivateLoopSound::~ExtraActivateLoopSound | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_00436720::~FUN_00436720()
+ExtraActivateLoopSound_View2::~ExtraActivateLoopSound_View2()
 {
     ((TESForm*)&_f0c)->TESForm::ClearData();
 }
@@ -1497,7 +1509,7 @@ TESForm* TESForm_GetFormByNumericID(unsigned int aiSearchID)
         return 0;
 }
 
-struct FUN_00483d20_shell : TESForm
+struct TESForm_View50 : TESForm // src: XBOX_RETAIL_PDB 0x822cb0e8 (old: FUN_00483d20_shell)
 {
     unsigned char SaveIfNotTemporary(TESFile* apFile);
 };
@@ -1505,7 +1517,7 @@ struct FUN_00483d20_shell : TESForm
 // pdb: TESForm::Save | TESForm.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: eRetVal
-unsigned char FUN_00483d20_shell::SaveIfNotTemporary(TESFile* apFile)
+unsigned char TESForm_View50::SaveIfNotTemporary(TESFile* apFile)
 {
     TES_RETURN_CODE eRetVal;
     if (IsTemporary())
@@ -1515,14 +1527,14 @@ unsigned char FUN_00483d20_shell::SaveIfNotTemporary(TESFile* apFile)
     return eRetVal == 0;
 }
 
-struct FUN_00483fc0_shell : TESForm
+struct TESForm_View51 : TESForm // src: XBOX_RETAIL_PDB 0x822cb340 (old: FUN_00483fc0_shell)
 {
     bool WriteToFile(TESFile* apFile);
 };
 // @fnv 0x00483fc0
 // pdb: TESForm::SaveEdit | TESForm.obj | retail, vtable slot, high
 // pdb params: apFile
-bool FUN_00483fc0_shell::WriteToFile(TESFile* apFile)
+bool TESForm_View51::WriteToFile(TESFile* apFile)
 {
     if (IsTemporary())
         return false;
@@ -1535,7 +1547,7 @@ bool FUN_00483fc0_shell::WriteToFile(TESFile* apFile)
     return AppendForm(apFile);
 }
 
-struct Fake84860
+struct TESForm_View96 // src: XBOX_DEBUG_PDB 0x82593250 (old: Fake84860)
 {
     int _pad;
     unsigned int _flags;
@@ -1584,7 +1596,7 @@ struct Fake84860
 // src: XBOX_PDB 0x00484860
 // pdb: TESForm::SetQuestObject | TESForm.obj | debug, upstream name already matches, high
 // pdb params: abQuest
-void Fake84860::TESForm_SetQuestObject(bool abQuest)
+void TESForm_View96::TESForm_SetQuestObject(bool abQuest)
 {
     if (abQuest)
     {
@@ -1613,7 +1625,7 @@ void PC7d::TESForm_SaveGame(unsigned int aiFlags)
         TESForm_SaveGameDataOLD((unsigned int)((char*)this + 8), 4);
 }
 
-struct FUN_00484d40_Host
+struct TESForm_View64 // src: XBOX_DEBUG_PDB 0x82593da8 (old: FUN_00484d40_Host)
 {
     void __thiscall TESForm_LoadNumericID(unsigned int* apNumericID, int aiSize);
 };
@@ -1622,9 +1634,9 @@ struct FUN_00484d40_Host
 // src: XBOX_PDB 0x00484d40
 // pdb: TESForm::LoadNumericID | TESForm.obj | debug, upstream name already matches, high
 // pdb params: apNumericID, aiSize
-void __thiscall FUN_00484d40_Host::TESForm_LoadNumericID(unsigned int* apNumericID, int aiSize)
+void __thiscall TESForm_View64::TESForm_LoadNumericID(unsigned int* apNumericID, int aiSize)
 {
-    g_TESSaveLoadGame->FUN_00857aa0(apNumericID, aiSize);
+    g_TESSaveLoadGame->TESSaveLoadGame_LoadNumericID(apNumericID, aiSize);
 }
 
 struct FakeForm
@@ -1644,11 +1656,11 @@ void FakeForm::SaveIfChanged(BGSSaveFormBuffer* buffer)
         buffer->SaveData(&_v08, 4, 0);
 }
 
-struct FUN_00485130_shell
+struct TESForm_View66 // src: XBOX_RETAIL_PDB 0x822cb9a0 (old: FUN_00485130_shell)
 {
     void WarnCopyUnsupported(TESForm* apCopy);
 };
-struct TESForm_Proxy40e30
+struct TESForm_View123 // src: XBOX_DEBUG_PDB 0x82502e48 (old: TESForm_Proxy40e30)
 {
     char const* TESForm_GetFormTypeString();
 };
@@ -1657,18 +1669,18 @@ int _FNV_Warning(char const*, char const*, char const*);
 // @fnv 0x00485130
 // pdb: TESForm::Copy | TESForm.obj | retail, string-set bridge, high
 // pdb params: apCopy
-void FUN_00485130_shell::WarnCopyUnsupported(TESForm* apCopy)
+void TESForm_View66::WarnCopyUnsupported(TESForm* apCopy)
 {
     _FNV_Warning("FORMS: Trying to copy form \"%s\".\r\nNo copy function for %s form types.\r\n", apCopy->GetName(),
-                 ((TESForm_Proxy40e30*)apCopy)->TESForm_GetFormTypeString());
+                 ((TESForm_View123*)apCopy)->TESForm_GetFormTypeString());
 }
 
 void _FNV_Warning(const char*, ...);
-struct Fake440e30
+struct TESForm_View95 // src: XBOX_DEBUG_PDB 0x82502e48 (old: Fake440e30)
 {
     const char* TESForm_GetFormTypeString();
 };
-struct Mid485170
+struct TESForm_View107 // src: XBOX_RETAIL_PDB 0x822cba10 (old: Mid485170)
 {
     bool TESForm_Compare(TESForm*);
 };
@@ -1677,14 +1689,14 @@ struct Mid485170
 // src: XBOX_PDB 0x00485170
 // pdb: TESForm::Compare | TESForm.obj | retail, string-set bridge, high
 // pdb params: apCopy
-bool Mid485170::TESForm_Compare(TESForm* apCopy)
+bool TESForm_View107::TESForm_Compare(TESForm* apCopy)
 {
     _FNV_Warning("FORMS: Trying to compare form \"%s\".\r\nNo compare function for %s form types.\r\n",
-                 apCopy->GetName(), ((Fake440e30*)apCopy)->TESForm_GetFormTypeString());
+                 apCopy->GetName(), ((TESForm_View95*)apCopy)->TESForm_GetFormTypeString());
     return false;
 }
 
-extern void* DAT_011c54cc;
+extern void* TESForm_pFormBuffer; // src: XBOX_RETAIL_PDB 0x830654e8 (old: DAT_011c54cc)
 extern int DAT_011c54d0;
 bool TESForm_QEndianSwapOnSave();
 struct Holder : public TESForm
@@ -1700,13 +1712,13 @@ void Holder::FinishFormRecord()
     FormRecordHeader* pForm;
     if (IsTemporary())
         return;
-    pForm = (FormRecordHeader*)DAT_011c54cc;
+    pForm = (FormRecordHeader*)TESForm_pFormBuffer;
     pForm->length = DAT_011c54d0 - 0x18;
     if (TESForm_QEndianSwapOnSave())
         ConvertFormRecordEndian(pForm);
 }
 
-struct FUN_00485b60
+struct TESForm_View2 // src: XBOX_DEBUG_PDB 0x825945b0 (old: FUN_00485b60)
 {
     unsigned int TESForm_GetFormIDWithoutIndex();
     bool TESForm_FormIDMatchesWithoutIndex(unsigned int);
@@ -1716,7 +1728,7 @@ struct FUN_00485b60
 // src: XBOX_PDB 0x00485be0
 // pdb: TESForm::FormIDMatchesWithoutIndex | TESForm.obj | debug, upstream name already matches, high
 // pdb params: aiID
-bool FUN_00485b60::TESForm_FormIDMatchesWithoutIndex(unsigned int aiID)
+bool TESForm_View2::TESForm_FormIDMatchesWithoutIndex(unsigned int aiID)
 {
     if ((aiID & 0x00FFFFFF) != TESForm_GetFormIDWithoutIndex())
         return false;
@@ -1735,8 +1747,8 @@ NiTMapBase<NiTPointerAllocator<unsigned int>, unsigned int, TESForm*>::~NiTMapBa
 
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 // @fnv 0x00487010
-// src: XBOX_PDB 0x00487010
-void TESFullName::Save_00487010()
+// src: XBOX_RETAIL_PDB 0x822ce0f0 (was XBOX_PDB)
+void TESFullName::TESFullName_Save()
 {
     if (GetModelLength())
         TESForm_AddChunkArray(0x4C4C5546, (void*)GetFullName(), GetModelLength() + 1);
@@ -1780,7 +1792,7 @@ void FUN_009f87b0_shell::TrespassPackage_InitLoadGame()
         *(unsigned int*)((char*)this + 0x8c) = (unsigned int)GetFormByID(v8c);
 }
 
-struct FUN_004846e0_shell
+struct TESForm_View56 // src: XBOX_DEBUG_PDB 0x82592fe0 (old: FUN_004846e0_shell)
 {
     virtual void v00();
     virtual void v01();
@@ -1809,7 +1821,7 @@ struct FUN_004846e0_shell
 // src: COMMUNITY 0x004846e0
 // pdb: TESForm::SetVATSTargetOverride | TESForm.obj | debug, upstream name already matches, high
 // pdb params: abVal
-void FUN_004846e0_shell::TESForm_SetVATSTargetOverride(bool abVal)
+void TESForm_View56::TESForm_SetVATSTargetOverride(bool abVal)
 {
     if (abVal)
         _8 |= 0x4000000;
@@ -1874,7 +1886,7 @@ typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 #line 1855
 struct FormComponentArray
 {
-    void InitializeFromForm(TESForm*);
+    void FormComponentCollection_InitFormComponentArray(TESForm*);
     void ClearFormComponentArray();
     void InitializeDataAllComponents();
     void ClearDataAllComponents();
@@ -1883,25 +1895,25 @@ struct FormComponentArray
     char m_pComponents[152];
 };
 typedef char _sizecheck_FormComponentCollection[sizeof(FormComponentArray) == 152 ? 1 : -1];
-struct FUN_00483720_shell : public TESForm
+struct TESForm_View47 : public TESForm // src: XBOX_RETAIL_PDB 0x822caf78 (old: FUN_00483720_shell)
 {
     void ClearFormData();
 };
 
 void __fastcall ClearString(char*);
-struct FUN_0047c050
+struct FormComponentCollection // src: XBOX_RETAIL_PDB 0x822c4590 (old: FUN_0047c050)
 {
     void* m_pComponents[38];
-    FUN_0047c050();
-    ~FUN_0047c050();
-    void InitializeFromForm(TESForm*);
+    FormComponentCollection();
+    ~FormComponentCollection();
+    void FormComponentCollection_InitFormComponentArray(TESForm*);
     void FormComponentCollection_InitializeDataAllComponents();
 };
 
 // @fnv 0x00483720
 // pdb: TESForm::InitializeDataAllComponents | TESForm.obj | retail, call graph, high
 // pdb locals: pthiscell, components
-void FUN_00483720_shell::ClearFormData()
+void TESForm_View47::ClearFormData()
 {
     switch (GetFormType())
     {
@@ -1926,8 +1938,8 @@ void FUN_00483720_shell::ClearFormData()
         TESForm::ClearData();
         break;
     default: {
-        FUN_0047c050 components;
-        components.InitializeFromForm(this);
+        FormComponentCollection components;
+        components.FormComponentCollection_InitFormComponentArray(this);
         components.FormComponentCollection_InitializeDataAllComponents();
         break;
     }
@@ -1991,7 +2003,7 @@ typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 #line 1968
 struct FormComponentArray
 {
-    void InitializeFromForm(TESForm*);
+    void FormComponentCollection_InitFormComponentArray(TESForm*);
     void ClearFormComponentArray();
     void InitializeDataAllComponents();
     void ClearDataAllComponents();
@@ -2000,27 +2012,27 @@ struct FormComponentArray
     char m_pComponents[152];
 };
 typedef char _sizecheck_FormComponentCollection[sizeof(FormComponentArray) == 152 ? 1 : -1];
-struct FUN_00483870_shell : public TESForm
+struct TESForm_View48 : public TESForm // src: XBOX_RETAIL_PDB 0x822cb030 (old: FUN_00483870_shell)
 {
     void TESForm_ClearDataAllComponents();
 };
 
-struct Holder_47c5b0
+struct FormComponentCollection_View4 // src: XBOX_RETAIL_PDB 0x822c4448 (old: Holder_47c5b0)
 {
     void FormComponentCollection_ClearDataAllComponents();
 };
-struct FUN_0047c050
+struct FormComponentCollection // src: XBOX_RETAIL_PDB 0x822c4590 (old: FUN_0047c050)
 {
     int m_pComponents[38];
-    FUN_0047c050();
-    ~FUN_0047c050();
+    FormComponentCollection();
+    ~FormComponentCollection();
 };
 
 // @fnv 0x00483870
 // src: COMMUNITY 0x00483870
 // pdb: TESForm::ClearDataAllComponents | TESForm.obj | retail, upstream name already matches, high
 // pdb locals: pthiscell, components
-void FUN_00483870_shell::TESForm_ClearDataAllComponents()
+void TESForm_View48::TESForm_ClearDataAllComponents()
 {
     switch (GetFormType())
     {
@@ -2045,9 +2057,9 @@ void FUN_00483870_shell::TESForm_ClearDataAllComponents()
         TESForm::ClearData();
         break;
     default: {
-        FUN_0047c050 components;
-        ((FormComponentArray*)&components)->InitializeFromForm(this);
-        ((Holder_47c5b0*)&components)->FormComponentCollection_ClearDataAllComponents();
+        FormComponentCollection components;
+        ((FormComponentArray*)&components)->FormComponentCollection_InitFormComponentArray(this);
+        ((FormComponentCollection_View4*)&components)->FormComponentCollection_ClearDataAllComponents();
         break;
     }
     }
@@ -2065,7 +2077,7 @@ typedef char _sizecheck_TESIcon[sizeof(TESIcon) == 12 ? 1 : -1];
 typedef char _sizecheck_ActorValueInfo[sizeof(ActorValueInfo) == 196 ? 1 : -1];
 #endif
 #line 2040
-struct FUN_00484730_shell : public TESForm
+struct TESForm_View57 : public TESForm // src: XBOX_RETAIL_PDB 0x822cd8d8 (old: FUN_00484730_shell)
 {
     void TESForm_SetAltered(bool);
 };
@@ -2076,11 +2088,11 @@ struct FUN_00484730_shell : public TESForm
 // pdb: TESForm::SetAltered | TESForm.obj | retail, upstream name already matches, high
 // pdb params: abAltered
 // pdb locals: bAddToList, iIndex
-void FUN_00484730_shell::TESForm_SetAltered(bool abAltered)
+void TESForm_View57::TESForm_SetAltered(bool abAltered)
 {
     if (abAltered)
     {
-        if (!((TESForm*)this)->FUN_00460340() && !IsTemporary() && ms_pAllForms)
+        if (!((TESForm*)this)->TESForm_GetAltered() && !IsTemporary() && ms_pAllForms)
         {
             bool bAddToList = true;
             for (unsigned int iIndex = 0; iIndex < static_cast<const NiTLargePrimitiveArray<TESForm*>*>(ms_pAllForms)->GetSize(); iIndex++)
@@ -2100,7 +2112,7 @@ void FUN_00484730_shell::TESForm_SetAltered(bool abAltered)
     }
     else
     {
-        if (((TESForm*)this)->FUN_00460340() && ms_pAllForms)
+        if (((TESForm*)this)->TESForm_GetAltered() && ms_pAllForms)
         {
             for (unsigned int iIndex = 0; iIndex < static_cast<const NiTLargePrimitiveArray<TESForm*>*>(ms_pAllForms)->GetSize(); iIndex++)
             {
@@ -2125,7 +2137,7 @@ typedef char _sizecheck_TESQualityForm[sizeof(TESQualityForm) == 8 ? 1 : -1];
 typedef char _sizecheck_TESWeightForm[sizeof(TESWeightForm) == 8 ? 1 : -1];
 #endif
 #line 2096
-struct FUN_00486620_shell : public TESForm
+struct TESForm_View78 : public TESForm // src: XBOX_RETAIL_PDB 0x822cc910 (old: FUN_00486620_shell)
 {
     unsigned int TESForm_GetDataSizeAdded();
 };
@@ -2136,7 +2148,7 @@ struct FUN_00486620_shell : public TESForm
 // src: XBOX_PDB 0x00486620
 // pdb: TESForm::GetDataSizeAdded | TESForm.obj | retail, upstream name already matches, high
 // pdb locals: pAttributes, pClipRounds, pUses, pQuality, pWeight, pAttack, pValue, iretsize, pHealth
-unsigned int FUN_00486620_shell::TESForm_GetDataSizeAdded()
+unsigned int TESForm_View78::TESForm_GetDataSizeAdded()
 {
     TESAttributes* pAttributes;
     BGSClipRoundsForm* pClipRounds;
@@ -2208,7 +2220,7 @@ struct TesformOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_00485340_shell : public TESForm
+struct TESForm_View67 : public TESForm // src: XBOX_RETAIL_PDB 0x822cbb88 (old: FUN_00485340_shell)
 {
     void TESForm_CopyComponent(BaseFormComponent* apCopyFC);
 };
@@ -2218,34 +2230,35 @@ struct FUN_00485340_shell : public TESForm
 // pdb: TESForm::CopyComponent | TESForm.obj | retail, upstream name already matches, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
-void FUN_00485340_shell::TESForm_CopyComponent(BaseFormComponent* apCopyFC)
+void TESForm_View67::TESForm_CopyComponent(BaseFormComponent* apCopyFC)
 {
     TESForm* pCopy = dynamic_cast<TESForm*>(apCopyFC);
     if (!pCopy)
         return;
-    if (((TESForm*)this)->FUN_00460340() != ((TESForm*)pCopy)->FUN_00460340())
-        SetAltered(((TESForm*)pCopy)->FUN_00460340());
+    if (((TESForm*)this)->TESForm_GetAltered() != ((TESForm*)pCopy)->TESForm_GetAltered())
+        SetAltered(((TESForm*)pCopy)->TESForm_GetAltered());
     *((unsigned char*)this + 4) = pCopy->GetFormType();
     iFormFlags = ((TesformOffset08View*)pCopy)->GetFlags() & 0xffffbfff | (iFormFlags & 0x4000);
 }
 }  // namespace fnv_00485340
 
 namespace fnv_00436180 {
-struct FUN_00436180 : BSExtraData
+struct ExtraSound_View3 : BSExtraData // src: XBOX_DEBUG_PDB 0x824f0de8 (old: FUN_00436180)
 {
-    virtual ~FUN_00436180();
+    virtual ~ExtraSound_View3();
     void ClearData();
 };
 // Destructor that calls ClearData on the object at offset 0xc.
 // @fnv 0x00436180
+// src: XBOX_DEBUG_PDB 0x824f0de8
 // pdb: ExtraSound::~ExtraSound | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_00436180::~FUN_00436180()
+ExtraSound_View3::~ExtraSound_View3()
 {
-    ((FUN_00436180*)((char*)this + 0xc))->ClearData();
+    ((ExtraSound_View3*)((char*)this + 0xc))->ClearData();
 }
 }  // namespace fnv_00436180
 
-struct FUN_00484580_shell : TESForm
+struct TESForm_View54 : TESForm // src: XBOX_RETAIL_PDB 0x822cb468 (old: FUN_00484580_shell)
 {
     void TESForm_SetEmpty(bool abEmpty);
 };
@@ -2254,7 +2267,7 @@ struct FUN_00484580_shell : TESForm
 // src: XBOX_PDB 0x00484580
 // pdb: TESForm::SetEmpty | TESForm.obj | retail, upstream name already matches, high
 // pdb params: abEmpty
-void FUN_00484580_shell::TESForm_SetEmpty(bool abEmpty)
+void TESForm_View54::TESForm_SetEmpty(bool abEmpty)
 {
     if (abEmpty)
     {
@@ -2276,14 +2289,15 @@ struct GroupData
     FormRecordHeader Data;
 };
 extern unsigned int kGroupFormType;
-struct FUN_00485530_shell : TESForm
+struct TESForm_View69 : TESForm // src: XBOX_RETAIL_PDB 0x822cbd80 (old: FUN_00485530_shell)
 {
-    void InitGroupForm(FormRecordHeader* apOutGroupFORM, GroupData* apParentGroup);
+    void CreateGroupData(FormRecordHeader* apOutGroupFORM, GroupData* apParentGroup);
 };
 // @fnv 0x00485530
+// src: XBOX_RETAIL_PDB 0x822cbd80
 // pdb: TESForm::CreateGroupData | TESForm.obj | debug, object-file gap fill, medium
 // pdb params: apOutGroupFORM, apParentGroup
-void FUN_00485530_shell::InitGroupForm(FormRecordHeader* apOutGroupFORM, GroupData* apParentGroup)
+void TESForm_View69::CreateGroupData(FormRecordHeader* apOutGroupFORM, GroupData* apParentGroup)
 {
     if (apOutGroupFORM && !apParentGroup)
     {
@@ -2329,7 +2343,7 @@ class TesformOffset08View : public TESForm
     void BeginFormRecord();
 };
 
-extern void* DAT_011c54cc;
+extern void* TESForm_pFormBuffer; // src: XBOX_RETAIL_PDB 0x830654e8 (old: DAT_011c54cc)
 extern int DAT_011c54d0;
 
 struct FormEnumEntry
@@ -2354,8 +2368,8 @@ void TesformOffset08View::BeginFormRecord()
         return;
 
     DAT_011c54d0 = sizeof(FormRecordHeader);
-    DAT_011c54cc = ::operator new(DAT_011c54d0);
-    pForm = static_cast<FormRecordHeader*>(DAT_011c54cc);
+    TESForm_pFormBuffer = ::operator new(DAT_011c54d0);
+    pForm = static_cast<FormRecordHeader*>(TESForm_pFormBuffer);
     pForm->flags = GetFlags();
     if (GetFormType() != 1)
         pForm->flags = pForm->flags & 0x30032FE0;
@@ -2369,15 +2383,15 @@ void TesformOffset08View::BeginFormRecord()
 }
 }  // namespace fnv_004855a0
 
-void* DAT_011c54cc;
+void* TESForm_pFormBuffer;
 int DAT_011c54d0;
 
 void* __memcpy(void* destination, const void* source, unsigned int count);
 void* _Reallocate(void* buffer, unsigned int size);
 void _FUN_00485910(int value, int size);
-unsigned char _FUN_00401500();
+unsigned char TESForm_QEndianSwapOnSave_2();
 
-struct FUN_004141e0_class
+struct CHUNK_View // src: XBOX_DEBUG_PDB 0x8256e760 (old: FUN_004141e0_class)
 {
     unsigned int chunk;
     unsigned short length;
@@ -2404,25 +2418,25 @@ void AppendChunk(unsigned int chunk, const void* data, unsigned int size)
             {
                 unsigned char* dataDestination;
                 {
-                    FUN_004141e0_class* newChunk;
+                    CHUNK_View* newChunk;
 
                     offset = DAT_011c54d0;
                     DAT_011c54d0 = DAT_011c54d0 + size + 6;
-                    DAT_011c54cc = _Reallocate(DAT_011c54cc, DAT_011c54d0);
+                    TESForm_pFormBuffer = _Reallocate(TESForm_pFormBuffer, DAT_011c54d0);
 
                     newChunk =
-                        reinterpret_cast<FUN_004141e0_class*>(static_cast<unsigned char*>(DAT_011c54cc) + offset);
-                    chunkData = static_cast<unsigned char*>(DAT_011c54cc) + offset;
+                        reinterpret_cast<CHUNK_View*>(static_cast<unsigned char*>(TESForm_pFormBuffer) + offset);
+                    chunkData = static_cast<unsigned char*>(TESForm_pFormBuffer) + offset;
 
                     newChunk->chunk = chunk;
                     newChunk->length = length;
 
-                    if (_FUN_00401500())
+                    if (TESForm_QEndianSwapOnSave_2())
                         newChunk->CHUNK_Endian();
 
                     __memcpy(chunkData, newChunk, 6);
 
-                    dataDestination = static_cast<unsigned char*>(DAT_011c54cc) + offset + 6;
+                    dataDestination = static_cast<unsigned char*>(TESForm_pFormBuffer) + offset + 6;
                     __memcpy(dataDestination, data, size);
                 }
             }
@@ -2431,27 +2445,27 @@ void AppendChunk(unsigned int chunk, const void* data, unsigned int size)
 }
 
 namespace fnv_00485a70 {
-struct FUN_004141e0_class
+struct CHUNK_View // src: XBOX_DEBUG_PDB 0x8256e760 (old: FUN_004141e0_class)
 {
     unsigned char _padding[3];
 
     void CHUNK_Endian();
 };
 
-struct CHUNK : public FUN_004141e0_class
+struct CHUNK : public CHUNK_View
 {
     unsigned short length;
 };
 
-struct FUN_00485a70_class
+struct TESForm_View75 // src: XBOX_RETAIL_PDB 0x822cbfd8 (old: FUN_00485a70_class)
 {
     bool TESForm_ExpandChunk(CHUNK* apChunk, unsigned short asExpandSize);
 };
 
-bool _FUN_00401500();
+bool TESForm_QEndianSwapOnSave_2();
 void* __cdecl _Reallocate(void* buffer, unsigned int size);
 
-void* DAT_011c54cc;
+void* TESForm_pFormBuffer;
 int DAT_011c54d0;
 
 // @fnv 0x00485a70
@@ -2459,10 +2473,10 @@ int DAT_011c54d0;
 // pdb: TESForm::ExpandChunk | TESForm.obj | retail, upstream name already matches, high
 // pdb params: apChunk, asExpandSize
 // pdb locals: bendian
-bool FUN_00485a70_class::TESForm_ExpandChunk(CHUNK* apChunk, unsigned short asExpandSize)
+bool TESForm_View75::TESForm_ExpandChunk(CHUNK* apChunk, unsigned short asExpandSize)
 {
     bool bendian = false;
-    bendian = _FUN_00401500();
+    bendian = TESForm_QEndianSwapOnSave_2();
 
     if (bendian)
         apChunk->CHUNK_Endian();
@@ -2480,7 +2494,7 @@ bool FUN_00485a70_class::TESForm_ExpandChunk(CHUNK* apChunk, unsigned short asEx
         apChunk->CHUNK_Endian();
 
     DAT_011c54d0 += asExpandSize;
-    DAT_011c54cc = _Reallocate(DAT_011c54cc, DAT_011c54d0);
+    TESForm_pFormBuffer = _Reallocate(TESForm_pFormBuffer, DAT_011c54d0);
     return true;
 }
 }  // namespace fnv_00485a70
@@ -2499,7 +2513,7 @@ void FUN_00484a10_cls::SetFlag40(bool set)
     MarkAsModified(1);
 }
 
-struct FUN_0047c050
+struct FormComponentCollection // src: XBOX_RETAIL_PDB 0x822c4590 (old: FUN_0047c050)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -2539,10 +2553,10 @@ struct FUN_0047c050
     unsigned int unk8c;
     unsigned int unk90;
     unsigned int unk94;
-    FUN_0047c050();
-    ~FUN_0047c050();
-    void FUN_0047c070(void* apForm);
-    void FormComponentCollection_CopyAllComponents(FUN_0047c050* apFCC);
+    FormComponentCollection();
+    ~FormComponentCollection();
+    void FormComponentCollection_InitFormComponentArray(void* apForm);
+    void FormComponentCollection_CopyAllComponents(FormComponentCollection* apFCC);
 };
 struct FormCloneOperation
 {
@@ -2555,10 +2569,10 @@ struct FormCloneOperation
 // pdb locals: components, copyComponents
 void FormCloneOperation::TESForm_CopyAllComponents(void* targetForm)
 {
-    FUN_0047c050 z;
-    FUN_0047c050 a;
-    z.FUN_0047c070(this);
-    a.FUN_0047c070(targetForm);
+    FormComponentCollection z;
+    FormComponentCollection a;
+    z.FormComponentCollection_InitFormComponentArray(this);
+    a.FormComponentCollection_InitFormComponentArray(targetForm);
     z.FormComponentCollection_CopyAllComponents(&a);
 }
 
@@ -2568,7 +2582,7 @@ struct FUN_00509540_obj
 {
     FUN_00509540_obj();
     ~FUN_00509540_obj();
-    void FUN_0047c070(void* apForm);
+    void FormComponentCollection_InitFormComponentArray(void* apForm);
     bool CompareComponents(FUN_00509540_obj* apOther);
     bool TESForm_CompareAllComponents(TESForm* apCompare);
     int unk00;
@@ -2622,8 +2636,8 @@ bool FUN_00509540_obj::TESForm_CompareAllComponents(TESForm* apCompare)
         return true;
     FUN_00509540_obj p;
     FUN_00509540_obj a;
-    p.FUN_0047c070(this);
-    a.FUN_0047c070(apCompare);
+    p.FormComponentCollection_InitFormComponentArray(this);
+    a.FormComponentCollection_InitFormComponentArray(apCompare);
     return p.CompareComponents(&a);
 }
 
@@ -2753,25 +2767,25 @@ struct FUN_004867a0_vbase
     virtual void v4F(void* a);
 };
 
-struct FUN_004867a0_holder
+struct BSStringT_View9 // src: XBOX_DEBUG_PDB 0x824a7008 (old: FUN_004867a0_holder)
 {
     unsigned int unk00;
     unsigned int unk04;
-    FUN_004867a0_holder(void* p);
-    ~FUN_004867a0_holder();
+    BSStringT_View9(void* p);
+    ~BSStringT_View9();
     void* GetItem();
 };
 
-struct FUN_004867a0_cls : FUN_004867a0_vbase
+struct TESForm_View9 : FUN_004867a0_vbase // src: XBOX_DEBUG_PDB 0x824a0300 (old: FUN_004867a0_cls)
 {
     void* GetA();
     void* GetB();
     void* TESForm_CreateDuplicateForm(void* abCreateEditorID, void* apCopyMap);
 };
 
-struct FUN_004867a0_arg
+struct NiTMapBase_View102 // src: XBOX_RETAIL_PDB 0x822e9cb8 (confidence: medium) (old: FUN_004867a0_arg)
 {
-    void FUN_00844700(void* a, void* b);
+    void NiTMapBase_SetAt(void* a, void* b);
 };
 
 void* CreateFormOfType(void* aType);
@@ -2781,12 +2795,12 @@ void* CreateFormOfType(void* aType);
 // pdb: TESForm::CreateDuplicateForm | TESForm.obj | retail, upstream name already matches, high
 // pdb params: abCreateEditorID, apCopyMap
 // pdb locals: pdupform, tempstr
-void* FUN_004867a0_cls::TESForm_CreateDuplicateForm(void* abCreateEditorID, void* apCopyMap)
+void* TESForm_View9::TESForm_CreateDuplicateForm(void* abCreateEditorID, void* apCopyMap)
 {
     FUN_004867a0_vbase* obj = (FUN_004867a0_vbase*)CreateFormOfType(GetA());
     if (obj != 0)
     {
-        FUN_004867a0_holder holder(GetB());
+        BSStringT_View9 holder(GetB());
         this->v4D("");
         obj->v42(this);
         if (holder.GetItem() != 0)
@@ -2796,14 +2810,14 @@ void* FUN_004867a0_cls::TESForm_CreateDuplicateForm(void* abCreateEditorID, void
     }
     if (obj != 0 && apCopyMap != 0)
     {
-        ((FUN_004867a0_arg*)apCopyMap)->FUN_00844700(this, obj);
+        ((NiTMapBase_View102*)apCopyMap)->NiTMapBase_SetAt(this, obj);
     }
     return obj;
 }
 
-struct S4868f0_host
+struct TESForm_View4 // src: XBOX_DEBUG_PDB 0x82502e48 (old: S4868f0_host)
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
     unsigned int retn_empty_string();
     unsigned int TESForm_GetFormTypeString();
     void TESForm_GetFormDetailedString(unsigned int aString);
@@ -2815,9 +2829,9 @@ extern "C" int __cdecl BSStringT_char_SPrintF(unsigned int, const char*, unsigne
 // src: XBOX_PDB 0x004868f0
 // pdb: TESForm::GetFormDetailedString | TESForm.obj | debug, upstream name already matches, high
 // pdb params: aString
-void S4868f0_host::TESForm_GetFormDetailedString(unsigned int aString)
+void TESForm_View4::TESForm_GetFormDetailedString(unsigned int aString)
 {
-    BSStringT_char_SPrintF(aString, "%s Form '%s' (%08X)", TESForm_GetFormTypeString(), retn_empty_string(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+    BSStringT_char_SPrintF(aString, "%s Form '%s' (%08X)", TESForm_GetFormTypeString(), retn_empty_string(), TESForm_GetFormID());
 }
 
 extern char DAT_011841cc;
@@ -2852,16 +2866,17 @@ bool ActionCaller::InvokeAction(int apItemActivated, void* apActionRef, unsigned
     return false;
 }
 
-struct FUN_0050f780_Class
+struct TESBoundAnimObject_View3 // src: XBOX_DEBUG_PDB 0x8266e3f0 (old: FUN_0050f780_Class)
 {
-    void __thiscall ForwardTo008d0600(int arg1, unsigned char arg2);
+    void __thiscall Set3D(int arg1, unsigned char arg2);
     void __thiscall FUN_008d0600(int arg1, unsigned char arg2);
 };
 
 // @fnv 0x0050f780
+// src: XBOX_DEBUG_PDB 0x8266e3f0
 // pdb: TESBoundAnimObject::Set3D | TESObject.obj | debug, object-file gap fill, medium
 // pdb params: apObject, abTestProcessLevel
-void FUN_0050f780_Class::ForwardTo008d0600(int arg1, unsigned char arg2)
+void TESBoundAnimObject_View3::Set3D(int arg1, unsigned char arg2)
 {
     FUN_008d0600(arg1, arg2);
 }
@@ -2875,7 +2890,7 @@ struct Record
     unsigned char field2;
     void __thiscall FUN_00483710();
 };
-struct FUN_005e9620_class
+struct BGSPerkEntry_View // src: XBOX_DEBUG_PDB 0x827b4e98 (old: FUN_005e9620_class)
 {
     unsigned int unk00;
     unsigned char unk04;
@@ -2887,7 +2902,7 @@ struct FUN_005e9620_class
 // pdb: BGSPerkEntry::StartPerkEntry | BGSPerk.obj | debug, upstream name already matches, high
 // pdb params: aePerkEntryType
 // pdb locals: saveData
-void __thiscall FUN_005e9620_class::BGSPerkEntry_StartPerkEntry(unsigned char aePerkEntryType)
+void __thiscall BGSPerkEntry_View::BGSPerkEntry_StartPerkEntry(unsigned char aePerkEntryType)
 {
     Record data;
     data.field2 = unk05;
@@ -2906,7 +2921,7 @@ void __thiscall FUN_005e9620_class::BGSPerkEntry_StartPerkEntry(unsigned char ae
 
 extern const char* g_packageTypeNames[];
 
-struct C67ACD0Package
+struct TESPackage_View10 // src: XBOX_DEBUG_PDB 0x824c9a58 (old: C67ACD0Package)
 {
     int unk00;
 
@@ -2917,7 +2932,7 @@ struct C67ACD0Package
 // @fnv 0x0067acd0
 // pdb: GetTypeName | vdeclval.obj | debug, upstream name already matches, high
 // pdb params: Type
-const char* C67ACD0Package::GetTypeName()
+const char* TESPackage_View10::GetTypeName()
 {
     return g_packageTypeNames[GetType()];
 }
@@ -2939,9 +2954,9 @@ struct CompressionStream
     unsigned int m_ulAdler32Checksum;
     unsigned int reserved;
 };
-extern "C" int __cdecl FUN_00b46360(CompressionStream*, int, const char*, int);
+extern "C" int __cdecl deflateInit_(CompressionStream*, int, const char*, int);
 extern "C" int __cdecl deflate(CompressionStream*, int);
-extern "C" int __cdecl FUN_00b47370(CompressionStream*);
+extern "C" int __cdecl deflateEnd(CompressionStream*);
 
 // Local roles: j = write cursor, e = output buffer, c = record header,
 // l = zlib status, k = new record size, ba = compressed buffer,
@@ -2953,9 +2968,9 @@ extern "C" int __cdecl FUN_00b47370(CompressionStream*);
 // pdb locals: pbuffer, pnewformbuffer, pFORM, ret, inewbuffersize, pcompressionbuffer, itempsize, ioriginalsize, zstream, icompbuffsize, icompressedsize
 void TESForm_CompressSaveBuffer()
 {
-    if (DAT_011c54cc && (unsigned int)DAT_011c54d0 > 24)
+    if (TESForm_pFormBuffer && (unsigned int)DAT_011c54d0 > 24)
     {
-        FormRecordHeader* c = (FormRecordHeader*)DAT_011c54cc;
+        FormRecordHeader* c = (FormRecordHeader*)TESForm_pFormBuffer;
         if (TESForm_QEndianSwapOnSave())
             ConvertFormRecordEndian(c);
         if (c->flags & 0x40000)
@@ -2965,14 +2980,14 @@ void TESForm_CompressSaveBuffer()
             return;
         }
         unsigned int q = DAT_011c54d0 - 24;
-        unsigned char* j = (unsigned char*)DAT_011c54cc;
+        unsigned char* j = (unsigned char*)TESForm_pFormBuffer;
         j += 24;
         CompressionStream cf;
         cf.m_pAllocateCallback = 0;
         cf.m_pFreeCallback = 0;
         cf.opaque = 0;
         cf.state = 0;
-        int l = FUN_00b46360(&cf, -1, "1.2.1", 56);
+        int l = deflateInit_(&cf, -1, "1.2.1", 56);
         if (l != 0)
         {
             _FNV_Warning("SAVELOAD: Error initializing ZLib stream for deflate.");
@@ -3007,10 +3022,10 @@ void TESForm_CompressSaveBuffer()
         __memcpy(j, &b, 4);
         j += 4;
         __memcpy(j, ba, f);
-        Deallocate(DAT_011c54cc);
-        DAT_011c54cc = e;
+        Deallocate(TESForm_pFormBuffer);
+        TESForm_pFormBuffer = e;
         DAT_011c54d0 = k;
-        FUN_00b47370(&cf);
+        deflateEnd(&cf);
         delete[] ba;
     }
 }
@@ -3072,7 +3087,7 @@ bool TESFormSortProxy::IsLessThan(TESForm* apOther)
 struct FormMap
 {
     void RemoveKey(unsigned int);
-    void FUN_00844700(unsigned int, TESForm*);
+    void NiTMapBase_SetAt(unsigned int, TESForm*);
 };
 struct DebugTarget
 {
@@ -3115,9 +3130,9 @@ struct DebugTarget
     virtual void GetDebugInfo(BSStringT<char>*);
 };
 extern const char DAT_0101c9c8[];
-extern unsigned char DAT_011c54b9;
+extern unsigned char TESForm_bFormIDsBashed; // src: XBOX_RETAIL_PDB 0x830654d5 (old: DAT_011c54b9)
 void __cdecl MessageHandler_ForceNextWarningToDisplay();
-struct FUN_00485c10_shell : public TESForm
+struct TESForm_View8 : public TESForm // src: XBOX_DEBUG_PDB 0x824acb18 (old: FUN_00485c10_shell)
 {
     bool TESForm_GetTemporary();
     const char* TESForm_GetFormTypeString();
@@ -3128,7 +3143,7 @@ struct FUN_00485c10_shell : public TESForm
 // pdb: TESForm::SetFormID | TESForm.obj | retail, upstream name already matches, high
 // pdb params: aiID, abUpdateFile
 // pdb locals: apOldForm, forminfo
-void FUN_00485c10_shell::TESForm_SetFormID(unsigned int aiID, bool abUpdateFile)
+void TESForm_View8::TESForm_SetFormID(unsigned int aiID, bool abUpdateFile)
 {
     if (aiID == iFormID)
         return;
@@ -3146,7 +3161,7 @@ void FUN_00485c10_shell::TESForm_SetFormID(unsigned int aiID, bool abUpdateFile)
             BSStringT<char> details;
             debug->GetDebugInfo(&details);
             _FNV_Warning(DAT_0101c9c8, aiID, TESForm_GetFormTypeString(), details.String());
-            DAT_011c54b9 = 1;
+            TESForm_bFormIDsBashed = 1;
         }
         else if (abUpdateFile && iFormID != 0)
         {
@@ -3154,7 +3169,7 @@ void FUN_00485c10_shell::TESForm_SetFormID(unsigned int aiID, bool abUpdateFile)
         }
         if (aiID != 0)
         {
-            reinterpret_cast<FormMap*>(TESForm::ms_pFormIDMap)->FUN_00844700(aiID, this);
+            reinterpret_cast<FormMap*>(TESForm::ms_pFormIDMap)->NiTMapBase_SetAt(aiID, this);
         }
     }
     iFormID = aiID;
@@ -3290,10 +3305,10 @@ void SDSaveForm::TESForm___SaveData(const void* apData, unsigned int aiSize)
 }
 
 namespace fnv_00483370 {
-extern NiTPointerMap<unsigned int, TESForm*>* DAT_011c54c0;
+extern NiTPointerMap<unsigned int, TESForm*>* TESForm_pAllForms; // src: XBOX_RETAIL_PDB 0x830654dc (old: DAT_011c54c0)
 extern char DAT_0101c748, DAT_0101c6e0, DAT_0101c6a0;
-extern int DAT_011c54bc;
-extern bool DAT_011c54b8;
+extern int TESForm_iTotalFormCount; // src: XBOX_RETAIL_PDB 0x830654d8 (old: DAT_011c54bc)
+extern bool bEnumStringsChecked; // src: XBOX_RETAIL_PDB 0x830654d4 (confidence: medium) (old: DAT_011c54b8)
 struct TypeInfo
 {
     unsigned char unk00;
@@ -3304,32 +3319,33 @@ extern TypeInfo DAT_01187000[];
 void __cdecl MessageHandler_IncDisableWarningCount(bool);
 void __cdecl FNV_Warning(const char*, ...);
 void __cdecl ProgramFlow(const char*);
-void __cdecl FUN_00483a50();
-extern TESDataHandler* DAT_011c3f2c;
-TESFile* __fastcall GetField20C(char*);
+void __cdecl TESForm_InitializeFormDataStructures();
+extern TESDataHandler* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+TESFile* __fastcall TESDataHandler_GetActiveFile(char*);
 struct BaseFC
 {
     virtual void slot();
     BaseFC();
 };
-struct FUN_00483370 : BaseFC
+struct TESForm_View : BaseFC // src: XBOX_RETAIL_PDB 0x822cdf20 (old: FUN_00483370)
 {
     unsigned char cFormType;
     unsigned int iFormFlags;
     unsigned int iFormID;
     BSSimpleList<TESFile*> m_kSourceFiles;
     virtual void slot();
-    FUN_00483370();
+    TESForm_View();
 };
 // @fnv 0x00483370
+// src: XBOX_RETAIL_PDB 0x822cdf20
 // pdb: TESForm::TESForm | TESForm.obj | retail, unique string literal, high
 // pdb locals: bStop, n, m
-FUN_00483370::FUN_00483370()
+TESForm_View::TESForm_View()
 {
-    if (DAT_011c54bc == 0)
-        FUN_00483a50();
-    DAT_011c54bc++;
-    if (!DAT_011c54b8)
+    if (TESForm_iTotalFormCount == 0)
+        TESForm_InitializeFormDataStructures();
+    TESForm_iTotalFormCount++;
+    if (!bEnumStringsChecked)
     {
         bool bInvalid = false;
         MessageHandler_IncDisableWarningCount(true);
@@ -3354,30 +3370,30 @@ FUN_00483370::FUN_00483370()
         MessageHandler_IncDisableWarningCount(false);
         if (bInvalid)
             ProgramFlow((const char*)&DAT_0101c6a0);
-        DAT_011c54b8 = true;
+        bEnumStringsChecked = true;
     }
     cFormType = 0;
     iFormFlags = 8;
     iFormID = 0;
-    if (DAT_011c3f2c && !DAT_011c3f2c->FUN_00482f20())
+    if (pDataHandler && !pDataHandler->TESDataHandler_GetLoadingFiles())
     {
-        iFormID = DAT_011c3f2c->GetNextID();
-        if (GetField20C((char*)DAT_011c3f2c))
-            ((TESForm*)this)->SetFile(GetField20C((char*)DAT_011c3f2c));
+        iFormID = pDataHandler->GetNextID();
+        if (TESDataHandler_GetActiveFile((char*)pDataHandler))
+            ((TESForm*)this)->SetFile(TESDataHandler_GetActiveFile((char*)pDataHandler));
         if (iFormID <= 0x7ff)
             ((TESForm*)this)->TESForm::SetRefID(0x800, true);
     }
     if (iFormID)
-        DAT_011c54c0->SetAt(iFormID, (TESForm*)this);
+        TESForm_pAllForms->SetAt(iFormID, (TESForm*)this);
 }
 }  // namespace fnv_00483370
 
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(void*, void*, void*);
 void* __cdecl FormHeap_Allocate(unsigned int size);
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
+void __cdecl OperatorDelete(void* p);
 void* __cdecl FUN_00401460(void* dst, void* src, unsigned int size);
-void __cdecl BSEndian_00401080(void* p, bool value);
+void __cdecl BSEndian_2(void* p, bool value);
 
 struct BoolBox
 {
@@ -3393,7 +3409,7 @@ struct Slot4
     }
     static void operator delete[](void* p)
     {
-        FormHeapFreeAndLog_00401030(p);
+        OperatorDelete(p);
     }
 };
 
@@ -3416,7 +3432,7 @@ void __cdecl TESForm_AddChunkArray32(void* aeChunkID, void* apData, void* aiCoun
         for (i = 0; i < (unsigned int)aiCount; ++i)
         {
 
-            BSEndian_00401080(&p4[i], BoolBox().value);
+            BSEndian_2(&p4[i], BoolBox().value);
         }
         AppendChunk(aeChunkID, p4, (void*)bytes7);
         delete[] p4;
@@ -3433,7 +3449,7 @@ void* __cdecl _memcpy(void*, const void*, unsigned int);
 template <int N> struct EndianSizeTag
 {
 };
-void __cdecl BSEndian_00401080(int*, EndianSizeTag<0>);
+void __cdecl BSEndian_2(int*, EndianSizeTag<0>);
 void __cdecl BSEndian_00407a90(unsigned short*, EndianSizeTag<0>);
 
 class DA00694f80
@@ -3479,15 +3495,15 @@ bool TESFileRecordLoader::LoadRecord(void* src, int unused, TESFile* file)
     _memcpy(this, src, headerSize7);
     if (file->IsEndianConversionRequired())
     {
-        BSEndian_00401080(&unk00, EndianSizeTag<0>());
-        BSEndian_00401080(&unk04, EndianSizeTag<0>());
-        BSEndian_00401080(&unk08, EndianSizeTag<0>());
-        BSEndian_00401080(&unk0C, EndianSizeTag<0>());
-        BSEndian_00401080(&unk10, EndianSizeTag<0>());
-        BSEndian_00401080(&unk14, EndianSizeTag<0>());
-        BSEndian_00401080(&unk18, EndianSizeTag<0>());
-        BSEndian_00401080(&unk1C, EndianSizeTag<0>());
-        BSEndian_00401080(&unk20, EndianSizeTag<0>());
+        BSEndian_2(&unk00, EndianSizeTag<0>());
+        BSEndian_2(&unk04, EndianSizeTag<0>());
+        BSEndian_2(&unk08, EndianSizeTag<0>());
+        BSEndian_2(&unk0C, EndianSizeTag<0>());
+        BSEndian_2(&unk10, EndianSizeTag<0>());
+        BSEndian_2(&unk14, EndianSizeTag<0>());
+        BSEndian_2(&unk18, EndianSizeTag<0>());
+        BSEndian_2(&unk1C, EndianSizeTag<0>());
+        BSEndian_2(&unk20, EndianSizeTag<0>());
     }
     if (unk00 == 0)
     {
@@ -3523,9 +3539,9 @@ bool TESFileRecordLoader::LoadRecord(void* src, int unused, TESFile* file)
 }  // namespace fnv_0069da40
 
 extern unsigned int kGroupFormType;
-int __cdecl FindFormEnumIndex(unsigned int);
+int __cdecl TESForm_GetFormTypeFromFormString(unsigned int);
 
-struct FUN_00484150_shell : public TESForm
+struct TESForm_View53 : public TESForm // src: XBOX_RETAIL_PDB 0x822ccdc8 (old: FUN_00484150_shell)
 {
     bool IsFormTypeBelowThreshold(FormRecordHeader* apGroupFORM);
 };
@@ -3534,7 +3550,7 @@ struct FUN_00484150_shell : public TESForm
 // @fnv 0x00484150
 // pdb: TESForm::SavesBefore | TESForm.obj | retail, vtable slot, high
 // pdb params: apForm
-bool FUN_00484150_shell::IsFormTypeBelowThreshold(FormRecordHeader* apGroupFORM)
+bool TESForm_View53::IsFormTypeBelowThreshold(FormRecordHeader* apGroupFORM)
 {
     bool bResultTmp = false;
     unsigned int v1;
@@ -3548,7 +3564,7 @@ bool FUN_00484150_shell::IsFormTypeBelowThreshold(FormRecordHeader* apGroupFORM)
         switch (apGroupFORM->iFormID)
         {
         case 0:
-            v2 = FindFormEnumIndex(apGroupFORM->flags);
+            v2 = TESForm_GetFormTypeFromFormString(apGroupFORM->flags);
             v1 = GetFormType();
             switch (v2)
             {
@@ -3692,11 +3708,11 @@ unsigned short __cdecl MinUnsignedShort(unsigned short a, unsigned short b) thro
 struct Swap_004861f0
 {
 };
-void __cdecl BSEndian_00401080(int* p, Swap_004861f0 b) throw();
+void __cdecl BSEndian_2(int* p, Swap_004861f0 b) throw();
 void __cdecl BSEndian_00407a90(short* p, Swap_004861f0 b) throw();
 
 
-struct Form_004861f0 : TESForm
+struct TESForm_View102 : TESForm // src: XBOX_RETAIL_PDB 0x822cc530 (old: Form_004861f0)
 {
     void TESForm_LoadData(TESFile* apFile, void* apData, unsigned short asSize);
 };
@@ -3707,7 +3723,7 @@ struct Form_004861f0 : TESForm
 // pdb: TESForm::LoadData | TESForm.obj | retail, upstream name already matches, high
 // pdb params: apFile, apData, asSize
 // pdb locals: pAttributes, pClipRounds, pUses, pQuality, sOffset, pWeight, pAttack, pValue, sSize, ivalue, pData, pHealth, svalue, fvalue, pTemp
-void Form_004861f0::TESForm_LoadData(TESFile* apFile, void* apData, unsigned short asSize)
+void TESForm_View102::TESForm_LoadData(TESFile* apFile, void* apData, unsigned short asSize)
 {
     TESAttributes* pAttr9;
     BGSClipRoundsForm* pClip;
@@ -3749,7 +3765,7 @@ void Form_004861f0::TESForm_LoadData(TESFile* apFile, void* apData, unsigned sho
         val3 = *(int*)(buffer2 + pos4);
         pos4 += 4;
         if (apFile->IsEndianConversionRequired())
-            BSEndian_00401080(&val3, Swap_004861f0());
+            BSEndian_2(&val3, Swap_004861f0());
         pValue->SetFormValue(static_cast<unsigned int>(val3));
     }
     if (pHealth4 && pos4 < chunkSize3)
@@ -3757,7 +3773,7 @@ void Form_004861f0::TESForm_LoadData(TESFile* apFile, void* apData, unsigned sho
         val3 = *(int*)(buffer2 + pos4);
         pos4 += 4;
         if (apFile->IsEndianConversionRequired())
-            BSEndian_00401080(&val3, Swap_004861f0());
+            BSEndian_2(&val3, Swap_004861f0());
         pHealth4->SetFormHealth(val3);
     }
     if (pWeightFormTmp && pos4 < chunkSize3)
@@ -3767,7 +3783,7 @@ void Form_004861f0::TESForm_LoadData(TESFile* apFile, void* apData, unsigned sho
         fval = weight;
         pos4 += 4;
         if (apFile->IsEndianConversionRequired())
-            BSEndian_00401080((int*)&fval, Swap_004861f0());
+            BSEndian_2((int*)&fval, Swap_004861f0());
         pWeightFormTmp->SetFormWeight(fval);
     }
     if (pQuality && pos4 < chunkSize3)
@@ -3777,7 +3793,7 @@ void Form_004861f0::TESForm_LoadData(TESFile* apFile, void* apData, unsigned sho
         fval = quality;
         pos4 += 4;
         if (apFile->IsEndianConversionRequired())
-            BSEndian_00401080((int*)&fval, Swap_004861f0());
+            BSEndian_2((int*)&fval, Swap_004861f0());
         pQuality->SetFormQuality((unsigned char)fval);
     }
     if (pDamage5 && pos4 < chunkSize3)

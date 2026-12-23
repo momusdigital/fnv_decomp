@@ -54,10 +54,10 @@ struct FUN_00cdd3f0_s
 };
 void hkaSkeletonUtils_unlockTranslations(struct FUN_00cdd3f0_s* p);
 extern "C" void __cdecl hkaSkeletonUtils_transformLocalPoseToWorldPose(int, int, int*, int, int);
-extern int DAT_01268700;
+extern int hkQsTransformIdentity; // src: XBOX_RETAIL_PDB 0x830fedc0 (old: DAT_01268700)
 void __cdecl CallWithGlobal(int a, int b, int c, int d);
 extern "C" void __cdecl Object_ToLocal_Thunk(void* a, void* b, void* c, void* d, void* e);
-extern int DAT_01268700;
+extern int hkQsTransformIdentity; // src: XBOX_RETAIL_PDB 0x830fedc0 (old: DAT_01268700)
 void hkaSkeletonUtils_transformModelPoseToLocalPose(void* a, void* b, void* c, void* d);
 extern "C" void __cdecl Atan2(float, float);
 void __cdecl Hkaskeletonutils_ForwardCall_00ce00f0(float a, float b);
@@ -136,7 +136,7 @@ struct Logger
     virtual void v2();
     virtual void Report(int a, int code, void* msg, const char* file, int line);
 };
-extern Logger* DAT_01268360;
+extern Logger* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 struct Names
 {
     int pad[6];
@@ -208,28 +208,28 @@ unsigned char* WalkChainUntilLimit(unsigned char* pOut, ScanRec* rec, short limi
 // 2008 add a /GS stack cookie that the original does not have.
 // ---------------------------------------------------------------------------
 
-void __cdecl hkQsTransform_UpdateFields_00cde740(const hkQsTransform* a, const hkQsTransform* b, const hkVector4* t, hkQsTransform* out);
+void __cdecl blendTwoTransforms(const hkQsTransform* a, const hkQsTransform* b, const hkVector4* t, hkQsTransform* out);
 
 // @fnv 0x00cdd480
-// src: GUESS 0x00cdd480 (confidence: low)
-void hkQsTransform_ProcessEntries_00cdd480(unsigned count, hkQsTransform* a, hkQsTransform* b, float* c, hkQsTransform* d)
+// src: XBOX_RETAIL_PDB 0x829b7ca8
+void hkaSkeletonUtils_blendPartialPoses(unsigned count, hkQsTransform* a, hkQsTransform* b, float* c, hkQsTransform* d)
 {
     for (unsigned i = 0; i < count; i++)
     {
         hkVector4 t;
         _mm_store_ps((float*)&t, _mm_load_ss(&c[i]));
-        hkQsTransform_UpdateFields_00cde740(a + i, b + i, &t, d + i);
+        blendTwoTransforms(a + i, b + i, &t, d + i);
     }
 }
 
 // @fnv 0x00cdd4f0
-// src: GUESS 0x00cdd4f0 (confidence: low)
-void __cdecl hkVector4_ProcessEntries_00cdd4f0(unsigned int n, char* a, char* b, float f, char* c)
+// src: XBOX_RETAIL_PDB 0x829b7bd8
+void __cdecl hkaSkeletonUtils_blendPoses(unsigned int n, char* a, char* b, float f, char* c)
 {
     hkVector4 s;
     *(__m128*)&s = _mm_load_ss(&f);
     for (unsigned int i = 0; i < n; i++)
-        hkQsTransform_UpdateFields_00cde740(reinterpret_cast<hkQsTransform*>(a + i * 48),
+        blendTwoTransforms(reinterpret_cast<hkQsTransform*>(a + i * 48),
                      reinterpret_cast<hkQsTransform*>(b + i * 48), &s,
                      reinterpret_cast<hkQsTransform*>(c + i * 48));
 }
@@ -316,8 +316,8 @@ void __cdecl hkQsTransform_AccumulateBoneParentTransforms(int boneIndex, const s
 }
 
 // @fnv 0x00cddf20
-// src: GUESS 0x00cddf20 (confidence: low)
-void __cdecl hkQsTransform_ProcessEntries_00cddf20(int numTransforms, const hkQsTransform& transform, const hkQsTransform* transformsIn,
+// src: XBOX_RETAIL_PDB 0x829b8618
+void __cdecl hkaSkeletonUtils_transformModelPoseToWorldPose(int numTransforms, const hkQsTransform& transform, const hkQsTransform* transformsIn,
                           hkQsTransform* transformsOut)
 {
     for (int i = 0; i < numTransforms; i++)
@@ -454,8 +454,8 @@ static __forceinline __m128 blend(__m128 a, __m128 b, const hkVector4* tp)
     return _mm_add_ps(_mm_mul_ps(omt, a), _mm_mul_ps(b, t));
 }
 // @fnv 0x00cde740
-// src: GUESS 0x00cde740 (confidence: low)
-void __cdecl hkQsTransform_UpdateFields_00cde740(const hkQsTransform* a, const hkQsTransform* b, const hkVector4* tp, hkQsTransform* out)
+// src: XBOX_RETAIL_PDB 0x829b8f48
+void __cdecl blendTwoTransforms(const hkQsTransform* a, const hkQsTransform* b, const hkVector4* tp, hkQsTransform* out)
 {
     st(out->m_vTranslation, blend(ld(a->m_vTranslation), ld(b->m_vTranslation), tp));
     float dot;
@@ -482,7 +482,7 @@ void __cdecl hkQsTransform_UpdateFields_00cde740(const hkQsTransform* a, const h
     }
     else
     {
-        out->m_rotation.normalize_005611c0();
+        out->m_rotation.hkQuaternion_normalize_2();
     }
 }
 
@@ -525,8 +525,8 @@ static __forceinline __m128 rotate(__m128 a, __m128 b)
 }
 
 // @fnv 0x00cde2d0
-// src: GUESS 0x00cde2d0 (confidence: low)
-void __cdecl hkQsTransform_ProcessEntries_00cde2d0(SkinXformSet* set, const hkQsTransform* input, hkQsTransform* output)
+// src: XBOX_RETAIL_PDB 0x829b8980
+void __cdecl hkaSkeletonUtils_enforcePoseConstraintsModelSpace(SkinXformSet* set, const hkQsTransform* input, hkQsTransform* output)
 {
     int count = set->m_uiItemCount;
     for (int index = 0; index < count; ++index)

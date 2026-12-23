@@ -140,7 +140,7 @@ struct S00d52640_Writer
     hkArray<const hkReferencedObject*> m_kTrackedObjects;
 };
 
-struct FUN_00d52640_c
+struct hkpConstraintConstructionKit_View6 // src: XBOX_RETAIL_PDB 0x82a3ed68 (old: FUN_00d52640_c)
 {
     int unk00;
     S00d52640_Writer* m_pStreamWriter;
@@ -152,7 +152,7 @@ struct FUN_00d52640_c
 // pdb: hkpConstraintConstructionKit::setAngularMotor | hkpConstraintConstructionKit.obj | retail, object-file gap fill, high
 // pdb params: axis, motor
 // pdb locals: motorData, assertBuf, ostr
-int FUN_00d52640_c::hkpConstraintConstructionKit_setAngularMotor(bool axis, const hkReferencedObject* motor)
+int hkpConstraintConstructionKit_View6::hkpConstraintConstructionKit_setAngularMotor(bool axis, const hkReferencedObject* motor)
 {
     // A leading assembly label suppresses MSVC /GS parameter copies for the shared vector's union.
     // It emits no instructions and preserves the original stack layout.
@@ -188,26 +188,26 @@ inline bool equals3(const hkVector4& a, const hkVector4& b, float fEpsilon)
     return (_mm_movemask_ps(_mm_cmple_ps(kDiff, kEps)) & 7) == 7;
 }
 
-extern hkVector4 DAT_01267e30;
+extern hkVector4 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
-struct FUN_00d56470_cls
+struct hkpExtendedMeshShape_ShapesSubpart_View // src: XBOX_RETAIL_PDB 0x82a44360 (old: FUN_00d56470_cls)
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     hkQuaternion m_rotation;
     hkVector4 m_vTranslation;
 
-    FUN_00d56470_cls* hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart(int flag);
+    hkpExtendedMeshShape_ShapesSubpart_View* hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart(int flag);
 };
 
 // @fnv 0x00d56470
 // src: XBOX_PDB 0x00d56470
 // pdb: hkpExtendedMeshShape::ShapesSubpart::ShapesSubpart | hkpExtendedMeshShape.obj | retail, object-file gap fill, high
 // pdb params: flag
-FUN_00d56470_cls* FUN_00d56470_cls::hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart(int flag)
+hkpExtendedMeshShape_ShapesSubpart_View* hkpExtendedMeshShape_ShapesSubpart_View::hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart(int flag)
 {
     if (flag)
     {
-        const int iTranslated = !equals3(m_vTranslation, DAT_01267e30, DAT_01017d00);
+        const int iTranslated = !equals3(m_vTranslation, hkVector4Zero, DAT_01017d00);
         const int iRotated = (m_rotation.getAngle() < DAT_01017d00) ? 0 : 2;
         reinterpret_cast<int*>(&m_vTranslation)[3] = iRotated | iTranslated | 0x3f000000;
     }
@@ -246,9 +246,9 @@ struct Handle_d49550
 {
     int m_v;
 };
-struct __declspec(align(16)) FUN_00c9ce00
+struct __declspec(align(16)) hkpEntity_View9 // src: XBOX_RETAIL_PDB 0x8296d3e0 (old: FUN_00c9ce00)
 {
-    FUN_00c9ce00(Handle_d49550 kHandle);
+    hkpEntity_View9(Handle_d49550 kHandle);
     int unk000;
     int unk004;
     int unk008;
@@ -386,7 +386,7 @@ struct __declspec(align(16)) FUN_00c9ce00
     int unk218;
     int unk21C;
 };
-extern int DAT_010c7888;
+extern int hkpRigidBody_vftable; // src: EXE 0x010c7888 (old: DAT_010c7888)
 // @fnv 0x00d49550
 // src: HAVOK_LIB 0x00d49550
 // pdb: getVtablehkpRigidBody | hkpRigidBodyClass.obj | retail, upstream name already matches, high
@@ -394,8 +394,8 @@ extern int DAT_010c7888;
 int* __cdecl getVtablehkpRigidBody()
 {
     Handle_d49550 kHandle = {0};
-    FUN_00c9ce00 kObject(kHandle);
-    return &DAT_010c7888;
+    hkpEntity_View9 kObject(kHandle);
+    return &hkpRigidBody_vftable;
 }
 
 class __declspec(align(16)) S00d4b1a0_Object
@@ -491,7 +491,7 @@ struct __declspec(align(16)) SpawnedObject
     int unk0C0, unk0C4, unk0C8, unk0CC, unk0D0, unk0D4, unk0D8, unk0DC;
     int unk0E0, unk0E4, unk0E8, unk0EC, unk0F0, unk0F4, unk0F8, unk0FC;
     int unk100, unk104, unk108;
-    void FUN_00d4a180(W_d4a180 w);
+    void hkpStorageExtendedMeshShape_Constructor(W_d4a180 w);
 };
 
 // @fnv 0x00d4b260
@@ -501,7 +501,7 @@ struct __declspec(align(16)) SpawnedObject
 int getVtablehkpStorageExtendedMeshShape()
 {
     SpawnedObject obj;
-    obj.FUN_00d4a180(W_d4a180());
+    obj.hkpStorageExtendedMeshShape_Constructor(W_d4a180());
     return obj.unk000;
 }
 
@@ -573,7 +573,7 @@ struct __declspec(align(16)) HolderD4B
     int unkE8;
     int unkEC;
 
-    void FUN_00d56f10(ZeroD4B arg);
+    void hkpExtendedMeshShape_Constructor_2(ZeroD4B arg);
 };
 
 // @fnv 0x00d4b330
@@ -582,7 +582,7 @@ int Runtime_UpdateState_00d4b330()
 {
     HolderD4B holder;
     ZeroD4B z = {0};
-    holder.FUN_00d56f10(z);
+    holder.hkpExtendedMeshShape_Constructor_2(z);
     return *(int*)&holder.unk00;
 }
 
@@ -607,10 +607,10 @@ const void* __cdecl Object_ProcessAndReturnValue_00d4be60()
 }  // namespace fnv_00d4be60
 
 namespace fnv_00d4bec0 {
-class __declspec(align(16)) S00d4bec0_Object
+class __declspec(align(16)) hkpStorageMeshShape_View8 // src: XBOX_RETAIL_PDB 0x82a365c0 (old: S00d4bec0_Object)
 {
   public:
-    S00d4bec0_Object(FinishingFlag flag);  // FUN_00d4ba30
+    hkpStorageMeshShape_View8(FinishingFlag flag);  // FUN_00d4ba30
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -648,16 +648,16 @@ const void* __cdecl Object_GetConstructedVirtualTable_00d4bec0()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00d4bec0_Object kObject(flag);
+    hkpStorageMeshShape_View8 kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 }  // namespace fnv_00d4bec0
 
 namespace fnv_00d4bf40 {
-class __declspec(align(16)) S00d4bf40_Object
+class __declspec(align(16)) hkpMeshShape_View9 // src: XBOX_RETAIL_PDB 0x82acd458 (confidence: medium) (old: S00d4bf40_Object)
 {
   public:
-    S00d4bf40_Object(FinishingFlag flag);  // FUN_00dcd380
+    hkpMeshShape_View9(FinishingFlag flag);  // FUN_00dcd380
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -691,7 +691,7 @@ const void* __cdecl Object_GetConstructedVirtualTable_00d4bf40()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00d4bf40_Object kObject(flag);
+    hkpMeshShape_View9 kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 }  // namespace fnv_00d4bf40
@@ -702,7 +702,7 @@ struct FnvCpu_FUN_00d4f7f0_CpuData0
     __m128 field10;
     __m128 field20;
 };
-struct FnvCpu_FUN_00d4f7f0_CpuObject
+struct hkpRagdollLimitsData_View3 // src: XBOX_RETAIL_PDB 0x82a3b530 (old: FnvCpu_FUN_00d4f7f0_CpuObject)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -715,11 +715,11 @@ struct FnvCpu_FUN_00d4f7f0_CpuObject
     __m128 field20;
     __m128 field30;
     __m128 field40;
-    void UpdateState_00d4f7f0(FnvCpu_FUN_00d4f7f0_CpuData0* input0);
+    void getConstraintFrameA(FnvCpu_FUN_00d4f7f0_CpuData0* input0);
 };
 // @fnv 0x00d4f7f0
-// src: GUESS 0x00d4f7f0 (confidence: low)
-void FnvCpu_FUN_00d4f7f0_CpuObject::UpdateState_00d4f7f0(FnvCpu_FUN_00d4f7f0_CpuData0* input0)
+// src: XBOX_RETAIL_PDB 0x82a3b530
+void hkpRagdollLimitsData_View3::getConstraintFrameA(FnvCpu_FUN_00d4f7f0_CpuData0* input0)
 {
     input0->field00 = this->field20;
     input0->field10 = this->field30;
@@ -732,7 +732,7 @@ struct FnvCpu_FUN_00d4f820_CpuData0
     __m128 field10;
     __m128 field20;
 };
-struct FnvCpu_FUN_00d4f820_CpuObject
+struct hkpRagdollLimitsData_View4 // src: XBOX_RETAIL_PDB 0x82a3b558 (old: FnvCpu_FUN_00d4f820_CpuObject)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -757,11 +757,11 @@ struct FnvCpu_FUN_00d4f820_CpuObject
     __m128 field50;
     __m128 field60;
     __m128 field70;
-    void UpdateFields_00d4f820(FnvCpu_FUN_00d4f820_CpuData0* input0);
+    void getConstraintFrameB(FnvCpu_FUN_00d4f820_CpuData0* input0);
 };
 // @fnv 0x00d4f820
-// src: GUESS 0x00d4f820 (confidence: low)
-void FnvCpu_FUN_00d4f820_CpuObject::UpdateFields_00d4f820(FnvCpu_FUN_00d4f820_CpuData0* input0)
+// src: XBOX_RETAIL_PDB 0x82a3b558
+void hkpRagdollLimitsData_View4::getConstraintFrameB(FnvCpu_FUN_00d4f820_CpuData0* input0)
 {
     input0->field00 = this->field50;
     input0->field10 = this->field60;
@@ -808,14 +808,14 @@ struct HkOwnerD51
     int unk0C;
     unsigned char m_flags[4];
 
-    int UpdateState_00d51890(const hkVector4& v, int index);
+    int hkpConstraintConstructionKit_setLinearDofA(const hkVector4& v, int index);
 };
 
 // @fnv 0x00d51890
-// src: GUESS 0x00d51890 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a3d9a8
 // pdb: hkpConstraintConstructionKit::setLinearDofA | hkpConstraintConstructionKit.obj | retail, object-file run extension, low
 // pdb params: dof, axis
-int HkOwnerD51::UpdateState_00d51890(const hkVector4& v, int index)
+int HkOwnerD51::hkpConstraintConstructionKit_setLinearDofA(const hkVector4& v, int index)
 {
     HkArrD51_AddBack(m_core->m_auiHeaderValues, 3);
     HkArrD51_AddBack(m_core->m_auiHeaderValues, index);
@@ -983,7 +983,7 @@ struct D529E0_Batch
     hkArrayBase<__m128> m_kShapeVectorData;
     hkArrayBase<int> m_commands;
 };
-struct D529E0_Builder
+struct hkpConstraintConstructionKit_View // src: XBOX_RETAIL_PDB 0x82a3f270 (old: D529E0_Builder)
 {
     int unk00;
     D529E0_Batch* m_batch;
@@ -994,7 +994,7 @@ struct D529E0_Builder
 // pdb: hkpConstraintConstructionKit::setLinearFriction | hkpConstraintConstructionKit.obj | retail, object-file gap fill, high
 // pdb params: axis, maxImpulse
 // pdb locals: coef, assertBuf, ostr
-int D529E0_Builder::hkpConstraintConstructionKit_setLinearFriction(unsigned char axis, float maxImpulse)
+int hkpConstraintConstructionKit_View::hkpConstraintConstructionKit_setLinearFriction(unsigned char axis, float maxImpulse)
 {
     D51Array_AddBack(m_batch->m_commands, 0x15);
     D529E0_Array_AddBack<int>(m_batch->m_commands, axis);
@@ -1045,11 +1045,11 @@ struct BasisPair
     hkVector4 axisC;
     hkVector4 axisD;
     hkVector4 normalB;
-    const hkVector4* ProcessAndReturnValue_00d52ce0(const hkVector4* a, const hkVector4* c, const hkVector4* b, const hkVector4* d);
+    const hkVector4* hkpHingeLimitsData_setInBodySpace(const hkVector4* a, const hkVector4* c, const hkVector4* b, const hkVector4* d);
 };
 // @fnv 0x00d52ce0
-// src: GUESS 0x00d52ce0 (confidence: low)
-const hkVector4* BasisPair::ProcessAndReturnValue_00d52ce0(const hkVector4* a, const hkVector4* c, const hkVector4* b, const hkVector4* d)
+// src: XBOX_RETAIL_PDB 0x82a3f878
+const hkVector4* BasisPair::hkpHingeLimitsData_setInBodySpace(const hkVector4* a, const hkVector4* c, const hkVector4* b, const hkVector4* d)
 {
     axisA = *a;
     axisA.normalize3();
@@ -1078,7 +1078,7 @@ struct Frame172
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     Row172 row20, row30, row40, row50, row60, row70;
-    void UpdateFields_00d53060(int first, int second, const hkVector4* direction);
+    void hkpHingeLimitsData_setInWorldSpace(int first, int second, const hkVector4* direction);
 };
 static __forceinline float Absolute172(float value)
 {
@@ -1099,11 +1099,11 @@ static __forceinline __m128 Normalize172(__m128 vector)
     return _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, 0), vector);
 }
 // @fnv 0x00d53060
-// src: GUESS 0x00d53060 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a3fa28
 // pdb: hkpHingeLimitsData::setInBodySpace | hkpHingeLimitsData.obj | retail, object-file run extension, low
 // pdb params: axisA, axisB, axisAPerp, axisBPerp
 // pdb locals: assertBuf, ostr
-void Frame172::UpdateFields_00d53060(int first, int second, const hkVector4* direction)
+void Frame172::hkpHingeLimitsData_setInWorldSpace(int first, int second, const hkVector4* direction)
 {
     float ax = Absolute172(direction->m_f[0]);
     float ay = Absolute172(direction->m_f[1]);
@@ -1163,11 +1163,11 @@ __forceinline __m128 cross3(const __m128& a, const __m128& b)
 // Reuse the current source's vector layout and basis storage without redefining either.
 struct BasisPairSetup : BasisPair
 {
-    const __m128& UpdateState_00d4f5d0(const __m128&, const __m128&, const __m128&, const __m128&);
+    const __m128& hkpRagdollLimitsData_setInBodySpace(const __m128&, const __m128&, const __m128&, const __m128&);
 };
 // @fnv 0x00d4f5d0
-// src: GUESS 0x00d4f5d0 (confidence: low)
-const __m128& BasisPairSetup::UpdateState_00d4f5d0(const __m128& referenceA, const __m128& referenceB, const __m128& inputAxisA,
+// src: XBOX_RETAIL_PDB 0x82a3b3a0
+const __m128& BasisPairSetup::hkpRagdollLimitsData_setInBodySpace(const __m128& referenceA, const __m128& referenceB, const __m128& inputAxisA,
                                            const __m128& inputAxisB)
 {
     axisA.quad = normalize3(inputAxisA);
@@ -1191,14 +1191,14 @@ struct Writer
     unsigned char m_specifiedA[3];
     unsigned char m_specifiedB[3];
 
-    int UpdateState_00d51a50(const hkVector4& direction, int axis);
+    int hkpConstraintConstructionKit_setLinearDofWorld(const hkVector4& direction, int axis);
 };
 
 // @fnv 0x00d51a50
-// src: GUESS 0x00d51a50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a3dbf8
 // pdb: hkpConstraintConstructionKit::setLinearDofWorld | hkpConstraintConstructionKit.obj | retail, object-file run extension, low
 // pdb params: dof, axis
-int Writer::UpdateState_00d51a50(const hkVector4& direction, int axis)
+int Writer::hkpConstraintConstructionKit_setLinearDofWorld(const hkVector4& direction, int axis)
 {
     D51Array_AddBack(m_stream->m_commands, 5);
     D51Array_AddBack(m_stream->m_commands, axis);

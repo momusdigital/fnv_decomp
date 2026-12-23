@@ -68,7 +68,7 @@ extern const float DAT_01267bcc;
 extern float DAT_01267bc4, DAT_010181bc, DAT_01017d00;
 extern float DAT_01011d78, DAT_01012054, DAT_011b014c, DAT_01267bb0;
 extern double DAT_01032980, DAT_0103c7c8;
-extern __m128 DAT_01267e30, DAT_01017d10, DAT_010c71e0, DAT_010c44d0;
+extern __m128 hkVector4Zero, DAT_01017d10, DAT_010c71e0, DAT_010c44d0; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 __forceinline void AddMovement(NiPoint3& out,const NiPoint3& rhs){out.x=(float)(rhs.x+out.x);out.y=(float)(rhs.y+out.y);out.z=(float)(rhs.z+out.z);}
 extern NiPoint3 DAT_011f426c;
 
@@ -181,7 +181,7 @@ __forceinline void S00c73170_Vec::SetRotatedDirection(const S00c73170_Vec& quat,
     ret.addMul4(qreal, imagCrossDir);
     setAdd4(ret, ret);
 }
-__forceinline const S00c73170_Vec& S00c73170_Zero() { return reinterpret_cast<const S00c73170_Vec&>(DAT_01267e30); }
+__forceinline const S00c73170_Vec& S00c73170_Zero() { return reinterpret_cast<const S00c73170_Vec&>(hkVector4Zero); }
 __forceinline void SetInt(int& out,int v){out=v;}
 __forceinline bool EqualsV(__m128 a, __m128 b, float epsilon = 1e-3f) { S00c73170_Vec t; t.m_vComponents=_mm_sub_ps(b,a); t.setAbs4(t); S00c73170_Vec epsilon_v; epsilon_v.setAll3(epsilon); return (_mm_movemask_ps(_mm_cmple_ps(t.m_vComponents, epsilon_v.m_vComponents)) & 15) == 15; }
 __forceinline void ScaleV(float scale,NiPoint3& out,const NiPoint3& input){out.x=scale*input.x;out.y=scale*input.y;out.z=scale*input.z;}
@@ -203,16 +203,16 @@ struct Action {
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void update(void*);
 };
-struct ActionSet { Action* GetIndexedValue_00cbc510(unsigned int); };
-struct RefObj { void FUN_00c905b0(); };
-struct S00c73170_RefPtr { RefObj* m_p; __forceinline void Clear() { if(m_p) m_p->FUN_00c905b0(); m_p=0; } };
+struct ActionSet { Action* hkpCharacterStateManager_getState(unsigned int); };
+struct RefObj { void hkReferencedObject_removeReference(); };
+struct S00c73170_RefPtr { RefObj* m_p; __forceinline void Clear() { if(m_p) m_p->hkReferencedObject_removeReference(); m_p=0; } };
 struct BooleanFloatQuery {
     S00c73170_Vec normal, position;
     unsigned int material, unk24;
     struct Block32 { unsigned int a,b,c,d,e,f,g,h; } info;
     unsigned int object, unk4c;
     Block32 extra;
-    void InitializeFields_006212c0(const BooleanFloatQuery*);
+    void hkpRootCdPoint_OperatorAssign(const BooleanFloatQuery*);
 };
 struct Body {
         unsigned int unk000;
@@ -393,8 +393,8 @@ __forceinline void HitArray::Append(const BooleanFloatQuery* src) {
     }
     ++size;
 }
-void __cdecl FUN_00458620(NiPoint3*,const S00c73170_Vec*);
-bool __cdecl AreVectorsEqual(NiPoint3*,NiPoint3*,float);
+void __cdecl HK2NI_2(NiPoint3*,const S00c73170_Vec*);
+bool __cdecl CloseTo_2(NiPoint3*,NiPoint3*,float);
 void __cdecl NI2HK(S00c73170_Vec*,NiPoint3*);
 struct Inspect { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,count; };
 struct ReadyInterface {
@@ -818,7 +818,7 @@ struct MovementController {
     S00c73170_RefPtr ref638;
     HitArray hits;
     void SubtractVectors(S00c73170_Vec*);
-    void SetPosition_005620e0(NiPoint3*);
+    void bhkCharacterController_SetPosition_2(NiPoint3*);
     void ClearList();
     Inspect* bhkCharacterController_GetWorld();
     void bhkCharacterController_ClearPush();
@@ -828,7 +828,7 @@ struct MovementController {
     unsigned char bhkCharacterController_GetUseZ();
     void bhkCharacterController_ApplyPitchAndRoll(Rotation*);
     S00c73170_Vec* bhkCharacterProxy_GethkLinearVelocity();
-    Action* FUN_00933810();
+    Action* bhkCharacterController_GetCurrentState();
     void bhkCharacterProxy_SetLinearVelocity(S00c73170_Vec*);
     void bhkCharacterController_MoveAsProjectile(float);
     void bhkCharacterController_InitFrontBack();
@@ -853,11 +853,11 @@ extern "C" int __fastcall bhkCharacterController_Move(MovementController* self, 
         {
         S00c73170_Vec position;
         self->SubtractVectors(&position);
-        FUN_00458620(&temp,&position);
+        HK2NI_2(&temp,&position);
         }
         AddMovement(temp,in->displacement);
-        self->SetPosition_005620e0(&temp);
-        self->actions->GetIndexedValue_00cbc510(self->actionIndex)->update(self);
+        self->bhkCharacterController_SetPosition_2(&temp);
+        self->actions->hkpCharacterStateManager_getState(self->actionIndex)->update(self);
         NiPoint3* v;
         if(in->dt>0) {
             ScaleV(1.0f/in->dt,temp,in->displacement);
@@ -887,7 +887,7 @@ extern "C" int __fastcall bhkCharacterController_Move(MovementController* self, 
         if(self->bhkCharacterController_GetWorld()->count>0) goto done;
         self->fl.Clear(0x400000);
     }
-    bool idle=AreVectorsEqual(&in->displacement,&DAT_011f426c,DAT_010181bc);
+    bool idle=CloseTo_2(&in->displacement,&DAT_011f426c,DAT_010181bc);
     bool mode20=self->fl.Bit(20);
     bool mode19=self->fl.Bit(19);
     if(!idle) { self->bhkCharacterController_ClearPush(); self->value528=0;self->value52c=0; }
@@ -932,7 +932,7 @@ extern "C" int __fastcall bhkCharacterController_Move(MovementController* self, 
         self->velocity=*self->bhkCharacterProxy_GethkLinearVelocity();
         self->value4a0=S00c73170_Zero();
         Trace(str_010c4ad8);
-        self->FUN_00933810()->update(self);
+        self->bhkCharacterController_GetCurrentState()->update(self);
         Trace(str_010c41f8);
         self->bhkCharacterProxy_SetLinearVelocity(&self->velocity);
         self->bhkCharacterController_MoveAsProjectile(self->time4e8);
@@ -966,7 +966,7 @@ extern "C" int __fastcall bhkCharacterController_Move(MovementController* self, 
             self->fl.Set(0x100,contact);
         }
         Trace(str_010c4ad8);
-        self->actions->GetIndexedValue_00cbc510(self->actionIndex)->update(self);
+        self->actions->hkpCharacterStateManager_getState(self->actionIndex)->update(self);
         Trace(str_010c41f8);
         if(self->body) self->body->hkpCharacterProxy_setLinearVelocity(&self->velocity);
         bool changed=true;
@@ -1013,7 +1013,7 @@ extern "C" int __fastcall bhkCharacterController_Move(MovementController* self, 
         int size=savedBody->ahkpCharacterProxy_GetCdPoints()->size;
         int n=size>5?5:size;
         for(int i=0;i<n;++i) {
-            if(i<self->hits.size) self->hits.data[i].InitializeFields_006212c0(&savedBody->ahkpCharacterProxy_GetCdPoints()->data[i]);
+            if(i<self->hits.size) self->hits.data[i].hkpRootCdPoint_OperatorAssign(&savedBody->ahkpCharacterProxy_GetCdPoints()->data[i]);
             else {
                 self->hits.Append(&savedBody->ahkpCharacterProxy_GetCdPoints()->data[i]);
             }

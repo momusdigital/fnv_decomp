@@ -35,7 +35,7 @@ class NiSwitchNode : public NiNode
 
     bool __thiscall NiNode_IsEqual(NiObject* object);
     bool __thiscall IsEqual_00a94000(NiObject* object);
-    void __thiscall FUN_00a94360();
+    void __thiscall NiSwitchNode_Constructor();
 
     // flags: bit 0 update only the active child, bit 1 update controllers
     union

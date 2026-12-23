@@ -10,14 +10,14 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/missileprojectile.cpp
 extern int DAT_011c6278;
 int __cdecl FixedStrings_QPinnedLimb();
-extern char const* const g_01268310_arg1;
-struct FUN_009ba4d0_shell
+extern char const* const bhkMalleableConstraint_ms_RTTI_arg1;
+struct bhkConstraint_View18 // src: XBOX_RETAIL_PDB 0x82727cb0 (old: FUN_009ba4d0_shell)
 {
     char const* const* GetArg1Ptr();
 };
-extern "C" void __cdecl FUN_00c89640(void*);
+extern "C" void __cdecl bhkConstraint_Destructor(void*);
 extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-struct FUN_009b7c90_shell : BGSProjectile
+struct BGSProjectile_View3 : BGSProjectile // src: XBOX_DEBUG_PDB 0x82d89120 (old: FUN_009b7c90_shell)
 {
     bool BGSProjectile_GetPinsLimbs();
 };
@@ -262,7 +262,7 @@ class SpawnedObject_t : public ChainA_t
     }
 };
 
-struct FUN_00cbdd60_cls
+struct bhkHingeConstraint_View2 // src: XBOX_RETAIL_PDB 0x82996010 (old: FUN_00cbdd60_cls)
 {
     int unk00;
     int unk04;
@@ -275,7 +275,7 @@ struct FUN_00cbdd60_cls
 // pdb: bhkHingeConstraint::CreateClone | bhkHingeConstraint.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-SpawnedObject_t* FUN_00cbdd60_cls::bhkHingeConstraint_CreateClone(unsigned int arCloneData)
+SpawnedObject_t* bhkHingeConstraint_View2::bhkHingeConstraint_CreateClone(unsigned int arCloneData)
 {
     TlsGuard_t guard;
     SpawnedObject_t* result = 0;
@@ -482,7 +482,7 @@ struct S_cbde40_Pool
     void* Game_DoHeapAlloc(unsigned int n);
 };
 extern S_cbde40_Pool DAT_011f6238;
-extern int DAT_0108ff98;
+extern int hkHingeConstraintCinfo_vftable; // src: EXE 0x0108ff98 (old: DAT_0108ff98)
 struct S_cbde40_Base
 {
     int unk00;
@@ -499,7 +499,7 @@ struct S_cbde40_Obj
         return DAT_011f6238.Game_DoHeapAlloc(n);
     }
 };
-struct S_cbde40
+struct bhkHingeConstraint_View3 // src: XBOX_RETAIL_PDB 0x82996080 (old: S_cbde40)
 {
     int unk00;
     int unk04;
@@ -513,7 +513,7 @@ struct S_cbde40
 // pdb: bhkHingeConstraint::CreateCinfo | bhkHingeConstraint.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-S_cbde40_Base* S_cbde40::bhkHingeConstraint_CreateCinfo(bool* arCreated)
+S_cbde40_Base* bhkHingeConstraint_View3::bhkHingeConstraint_CreateCinfo(bool* arCreated)
 {
     S_cbde40_Guard guard;
     bool b = (unk0c == 0);
@@ -528,7 +528,7 @@ S_cbde40_Base* S_cbde40::bhkHingeConstraint_CreateCinfo(bool* arCreated)
             c->unk08 = 1;
             c->unk0c = 0;
             c->unk10 = 0;
-            c->unk00 = &DAT_0108ff98;
+            c->unk00 = &hkHingeConstraintCinfo_vftable;
             bp->unk00 = 0;
             r = bp;
         }

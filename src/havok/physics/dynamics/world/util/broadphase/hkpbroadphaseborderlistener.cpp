@@ -29,10 +29,10 @@ struct S_00cf6f10_Obj
 };
 
 // @fnv 0x00cf6f10
-// src: GUESS 0x00cf6f10 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829d1c30
 // pdb: hkpBroadPhaseBorderListener::removeCollisionPair | hkpBroadPhaseBorderListener.obj | retail, vtable slot, high
 // pdb params: pair
-int __stdcall Hkpbroadphaseborderlistener_UpdateState_00cf6f10(Pair* pair)
+int __stdcall hkpBroadPhaseBorderListener_removeCollisionPair(Pair* pair)
 {
     S_00cf6f10_Node* a = (S_00cf6f10_Node*)pair->a;
     if (a->type == 3 && ((S_00cf6f10_Node*)pair->b)->type == 3)
@@ -87,9 +87,10 @@ static inline Disp* GetDisp(Sh* s)
     return (Disp*)(p + p[0x10]);
 }
 // @fnv 0x00cf6ea0
+// src: XBOX_RETAIL_PDB 0x829d1b58
 // pdb: hkpBroadPhaseBorderListener::addCollisionPair | hkpBroadPhaseBorderListener.obj | retail, vtable slot, high
 // pdb params: pair
-void __stdcall DispatchPairByType(Pair* pair)
+void __stdcall hkpBroadPhaseBorderListener_addCollisionPair(Pair* pair)
 {
     if (((Sh*)pair->a)->type == 3 && ((Sh*)pair->b)->type == 3)
         return;

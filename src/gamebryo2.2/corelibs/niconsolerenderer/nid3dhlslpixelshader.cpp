@@ -104,7 +104,7 @@ void __thiscall NiD3DHLSLPixelShader::BuildVertexShader()
 #include <stddef.h>
 #include <windows.h>
 extern char* DAT_0109b220;
-extern int DAT_011f5fc4[];
+extern int NiShaderConstantMapEntry_ms_aeAttribType[]; // src: XBOX_RETAIL_PDB 0x83107398 (old: DAT_011f5fc4)
 
 inline void NiFixedString::Release()
 {
@@ -1409,7 +1409,7 @@ bool NiD3DHLSLPixelShader::SetShaderConstantArray(NiShaderConstantMapEntry* pkEn
     if (m_pkConstantTable == NULL || m_pkD3DDevice == NULL)
         return false;
 
-    int eType = DAT_011f5fc4[pkEntry->m_uiFlags & 0xff];
+    int eType = NiShaderConstantMapEntry_ms_aeAttribType[pkEntry->m_uiFlags & 0xff];
     if (eType != 8 && eType != 9)
         return false;
 
@@ -1492,7 +1492,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 
 extern char* DAT_0109b220;
-extern int DAT_011f5fc4[];
+extern int NiShaderConstantMapEntry_ms_aeAttribType[]; // src: XBOX_RETAIL_PDB 0x83107398 (old: DAT_011f5fc4)
 extern char DAT_010f13f0[];
 void Object_DoNothing(const char* format, ...);
 void __stdcall D3DXMatrixTranspose_00ee6dd4(void* value, int source);
@@ -2795,7 +2795,7 @@ bool NiD3DHLSLPixelShader::SetShaderConstant(NiShaderConstantMapEntry* pkEntry, 
             return false;
         }
     }
-    int type = DAT_011f5fc4[pkEntry->m_uiFlags & 0xff];
+    int type = NiShaderConstantMapEntry_ms_aeAttribType[pkEntry->m_uiFlags & 0xff];
     bool ok = false;
     if (type != 8 && type != 9)
     {

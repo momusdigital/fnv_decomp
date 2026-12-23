@@ -3,8 +3,8 @@
 #ifndef NID3DPASS_DECLS_H
 #define NID3DPASS_DECLS_H
 
-extern "C" void* DAT_0126f710;
-extern "C" void* DAT_0126f714;
+extern "C" void* NiD3DRenderStateGroup_ms_pkD3DRenderer; // src: XBOX_RETAIL_PDB 0x8308d5cc (old: DAT_0126f710)
+extern "C" void* NiD3DRenderStateGroup_ms_pkD3DRenderState; // src: XBOX_RETAIL_PDB 0x8308d5d0 (old: DAT_0126f714)
 extern "C" unsigned int DAT_0126f680[];
 class BeamStage
 {
@@ -62,7 +62,7 @@ class NiD3DPassPool
         return result;
     }
 };
-extern "C" NiD3DPassPool* DAT_0126f72c;
+extern "C" NiD3DPassPool* NiD3DPass_ms_pkPassPool; // src: XBOX_RETAIL_PDB 0x8308d498 (old: DAT_0126f72c)
 class D3DRenderStateGroup
 {
   public:

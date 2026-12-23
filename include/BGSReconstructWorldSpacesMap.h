@@ -11,6 +11,6 @@ public:
     BGSReconstructWorldSpacesMap();
     virtual ~BGSReconstructWorldSpacesMap();
     void* ScalarDeletingDestructor(unsigned int flags);
-    void FUN_00841f00();
-    void* FUN_00841ed0(unsigned int flags);
+    void BGSReconstructWorldSpacesMap_Destructor();
+    void* BGSReconstructWorldSpacesMap_ScalarDeletingDestructor(unsigned int flags);
 };

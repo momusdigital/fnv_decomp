@@ -3,30 +3,31 @@
 
 #include "havok/hkpNullCollisionFilter.h"
 
-extern int DAT_0102e388;
-extern int DAT_010c3b80;
-extern int DAT_010c3b8c;
-extern int DAT_010c3b98;
-extern int DAT_010c3bac;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkpCollidableCollidableFilter_vftable; // src: EXE 0x010c3b80 (old: DAT_010c3b80)
+extern int hkpRayCollidableFilter_vftable; // src: EXE 0x010c3b8c (old: DAT_010c3b8c)
+extern int hkpShapeCollectionFilter_vftable; // src: EXE 0x010c3b98 (old: DAT_010c3b98)
+extern int hkpRayShapeCollectionFilter_vftable; // src: EXE 0x010c3bac (old: DAT_010c3bac)
 
-struct FUN_00cfa860
+struct hkpNullCollisionFilter_View // src: XBOX_RETAIL_PDB 0x82968cd0 (old: FUN_00cfa860)
 {
     int a;
     int b;
     int c;
     int d;
     int e;
-    ~FUN_00cfa860();
+    ~hkpNullCollisionFilter_View();
 };
 
 // @fnv 0x00cfa860
-FUN_00cfa860::~FUN_00cfa860()
+// src: XBOX_RETAIL_PDB 0x829d6050 (confidence: medium)
+hkpNullCollisionFilter_View::~hkpNullCollisionFilter_View()
 {
-    *(void**)((char*)this + 0x14) = &DAT_010c3b8c;
-    *(void**)((char*)this + 0x10) = &DAT_010c3bac;
-    *(void**)((char*)this + 0x0c) = &DAT_010c3b98;
-    *(void**)((char*)this + 0x08) = &DAT_010c3b80;
-    *(void**)((char*)this + 0x00) = &DAT_0102e388;
+    *(void**)((char*)this + 0x14) = &hkpRayCollidableFilter_vftable;
+    *(void**)((char*)this + 0x10) = &hkpRayShapeCollectionFilter_vftable;
+    *(void**)((char*)this + 0x0c) = &hkpShapeCollectionFilter_vftable;
+    *(void**)((char*)this + 0x08) = &hkpCollidableCollidableFilter_vftable;
+    *(void**)((char*)this + 0x00) = &hkBaseObject_vftable;
 }
 
 extern "C" unsigned __int64 __rdtsc(void);
@@ -74,7 +75,7 @@ struct S_00cfab30_allocator
     S_00cfab30_record* end;
 };
 
-struct S_00cfab30_this;
+struct hkpSimpleWorldRayCaster_View4;
 
 struct S_00cfab30_object
 {
@@ -101,10 +102,10 @@ struct S_00cfab30_object
     virtual void v14() = 0;
     virtual void v15() = 0;
     virtual void v16() = 0;
-    virtual void target_call(S_00cfab30_local*, S_00cfab30_this*, int) = 0;
+    virtual void target_call(S_00cfab30_local*, hkpSimpleWorldRayCaster_View4*, int) = 0;
 };
 
-struct S_00cfab30_this
+struct hkpSimpleWorldRayCaster_View4 // src: XBOX_RETAIL_PDB 0x829d6340 (old: S_00cfab30_this)
 {
     void** vtable;
     void* unk04;
@@ -136,7 +137,7 @@ extern const char str_010c41f8[];
 // pdb: hkpSimpleWorldRayCaster::castRay | hkpSimpleWorldRayCaster.obj | retail, string-set bridge, high
 // pdb params: broadphase, input, filter, output
 // pdb locals: rayInput, assertBuf, ostr
-void __thiscall S_00cfab30_this::hkpSimpleWorldRayCaster_castRay(S_00cfab30_object* broadphase, S_00cfab30_arg* input, void* filter,
+void __thiscall hkpSimpleWorldRayCaster_View4::hkpSimpleWorldRayCaster_castRay(S_00cfab30_object* broadphase, S_00cfab30_arg* input, void* filter,
                                                    void* cache, void* output)
 {
     S_00cfab30_allocator* allocator;

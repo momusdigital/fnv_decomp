@@ -313,7 +313,7 @@ struct S_00d94c40_Context
     S_00d94c40_Input m_pRayCastInput;
 };
 
-struct S_00d94c40_JobQueue
+struct hkJobQueue_View20 // src: XBOX_RETAIL_PDB 0x829e2870 (old: S_00d94c40_JobQueue)
 {
     void ProcessCallback(S_00d94c40_Job* oldJob, S_00d94c40_Job& jobOut, int waitStatus);
 };
@@ -326,7 +326,7 @@ void __cdecl hkSimpleContactConstraintData_fireCallbacks(S_00d94c40_Data* data, 
 // pdb: hkpSingleThreadedJobsOnIsland::cpuFireJacobianSetupCallbackJob | hkpCpuFireJacobianSetupCallbackJob.obj | retail, string-set bridge, high
 // pdb params: tl, jobQueue, jobInOut
 // pdb locals: in, assertBuf, ostr
-void __cdecl hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(S_00d94c40_Context* tl, S_00d94c40_JobQueue* jobQueue, S_00d94c40_Job* jobInOut)
+void __cdecl hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(S_00d94c40_Context* tl, hkJobQueue_View20* jobQueue, S_00d94c40_Job* jobInOut)
 {
     S_00d94c40_TaskData* taskData = jobInOut->m_taskData;
     S_00d94c40_Input input = tl->m_pRayCastInput;

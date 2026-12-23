@@ -12,19 +12,19 @@
 #include "../../../../../../include/hkArray.h"
 #include "../../../../../../include/hkMemoryRouter.h"
 
-struct FUN_00c91120
+struct hkpWorld_View48 // src: XBOX_RETAIL_PDB 0x8295fa90 (old: FUN_00c91120)
 {
     void ExecutePendingOperations();
 };
-struct FUN_00c91140
+struct hkpWorld_View49 // src: XBOX_RETAIL_PDB 0x8295faa8 (old: FUN_00c91140)
 {
     void ExecutePendingOperationQueues();
 };
-struct FUN_00c97510
+struct hkpWorld_View77 // src: XBOX_RETAIL_PDB 0x82967978 (old: FUN_00c97510)
 {
     void ProcessPointer(void*);
 };
-struct FUN_00cb3da0
+struct hkpWorldOperationUtil // src: XBOX_RETAIL_PDB 0x829886b8 (old: FUN_00cb3da0)
 {
     static void hkpWorldOperationUtil_removeConstraintFromCriticalLockedIsland(void*, void*);
 };
@@ -34,17 +34,17 @@ struct FUN_00cb3da0
 // pdb locals: assertBuf, ostr
 void hkpConstraintChainInstance::EntityRemovedCallback(void* entity)
 {
-    FUN_00c97510* w = *(FUN_00c97510**)((char*)entity + 8);
+    hkpWorld_View77* w = *(hkpWorld_View77**)((char*)entity + 8);
     ++*(int*)((char*)w + 0x94);
-    FUN_00c97510* w2 = (FUN_00c97510*)m_action;
+    hkpWorld_View77* w2 = (hkpWorld_View77*)m_action;
     w->ProcessPointer(w2);
-    FUN_00cb3da0::hkpWorldOperationUtil_removeConstraintFromCriticalLockedIsland(w, this);
+    hkpWorldOperationUtil::hkpWorldOperationUtil_removeConstraintFromCriticalLockedIsland(w, this);
     if (--*(int*)((char*)w + 0x94) == 0 && !*(char*)((char*)w + 0x9c))
     {
         if (*(int*)((char*)w + 0x8c))
-            ((FUN_00c91120*)w)->ExecutePendingOperations();
+            ((hkpWorld_View48*)w)->ExecutePendingOperations();
         if (*(int*)((char*)w + 0xa4) == 1 && *(int*)((char*)w + 0x90))
-            ((FUN_00c91140*)w)->ExecutePendingOperationQueues();
+            ((hkpWorld_View49*)w)->ExecutePendingOperationQueues();
     }
 }
 
@@ -141,7 +141,7 @@ hkpConstraintChainInstance::hkpConstraintChainInstance(hkpConstraintChainData* d
     : hkpConstraintInstance(1)
 {
     m_data = data;
-    data->FUN_00c90510();
+    data->hkReferencedObject_addReference();
     m_entities[0] = 0;
     m_entities[1] = 0;
     m_action = new hkpConstraintChainInstanceAction(this);

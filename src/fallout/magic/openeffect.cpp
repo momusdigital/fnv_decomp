@@ -4,7 +4,7 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/magic/openeffect.cpp
 
-struct FUN_008260b0
+struct OpenEffect // src: EXE 0x0107bf1c (old: FUN_008260b0)
 {
     virtual void v00();
     virtual void v01();
@@ -23,7 +23,7 @@ struct FUN_008260b0
     virtual void v14();
     virtual void v15();
     virtual void v16();
-    virtual void Install(FUN_008260b0*);
+    virtual void Install(OpenEffect*);
     float value04;
     void* object08;
     void* object0c;
@@ -34,29 +34,30 @@ struct FUN_008260b0
     void* object28;
     int unk2c;
     int unk30, unk34, unk38, unk3c, unk40, unk44;
-    FUN_008260b0(void*, void*, void*);
-    FUN_008260b0* CloneAndInstall();
+    OpenEffect(void*, void*, void*);
+    OpenEffect* Copy();
 };
-// Allocates a new FUN_008260b0 from object28, object08 and object0c, installs it, and returns it.
+// Allocates a new OpenEffect from object28, object08 and object0c, installs it, and returns it.
 // @fnv 0x008260e0
+// src: XBOX_RETAIL_PDB 0x825da5c8
 // pdb: OpenEffect::Copy | OpenEffect.obj | retail, vtable slot, high
 // pdb locals: presult
-FUN_008260b0* FUN_008260b0::CloneAndInstall()
+OpenEffect* OpenEffect::Copy()
 {
-    FUN_008260b0* result = new FUN_008260b0(object28, object08, object0c);
+    OpenEffect* result = new OpenEffect(object28, object08, object0c);
     Install(result);
     return result;
 }
 
-int __cdecl FUN_00430b40(int value);
+int __cdecl REFR_LOCK_NumericValueToEnum(int value);
 
 // TESObjectREFR's shared header does not yet declare the lock-level accessor at 0x005691b0.
-struct S_00826190_Ref
+struct TESObjectREFR_View253 // src: XBOX_RETAIL_PDB 0x8237d3a0 (old: S_00826190_Ref)
 {
     int TESObjectREFR_GetLockLevel();
 };
 
-struct S_00826190_Effect
+struct OpenEffect_View // src: XBOX_RETAIL_PDB 0x825da658 (old: S_00826190_Effect)
 {
     MagicTarget* FUN_0059bb30();
     float GetFloatAtOffset1C();
@@ -67,7 +68,7 @@ struct S_00826190_Effect
 // src: XBOX_PDB 0x00826190
 // pdb: OpenEffect::Start | OpenEffect.obj | retail, upstream name already matches, high
 // pdb locals: plock, pnaTarget, espellLevel, elockLevel
-void S_00826190_Effect::OpenEffect_Start()
+void OpenEffect_View::OpenEffect_Start()
 {
     NonActorMagicTarget* target = dynamic_cast<NonActorMagicTarget*>(FUN_0059bb30());
     if (!target || !target->GetMagicTargetReference())
@@ -75,8 +76,8 @@ void S_00826190_Effect::OpenEffect_Start()
         return;
     }
     void* pLock = target->GetMagicTargetReference()->GetLock();
-    int a = FUN_00430b40((int)GetFloatAtOffset1C());
-    int lockLevel = FUN_00430b40(reinterpret_cast<S_00826190_Ref*>(target->GetMagicTargetReference())->TESObjectREFR_GetLockLevel());
+    int a = REFR_LOCK_NumericValueToEnum((int)GetFloatAtOffset1C());
+    int lockLevel = REFR_LOCK_NumericValueToEnum(reinterpret_cast<TESObjectREFR_View253*>(target->GetMagicTargetReference())->TESObjectREFR_GetLockLevel());
     if (pLock && a >= lockLevel)
     {
         target->GetMagicTargetReference()->Unlock();

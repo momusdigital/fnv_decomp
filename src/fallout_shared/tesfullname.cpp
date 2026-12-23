@@ -24,9 +24,9 @@ struct blob8
 {
     char b[8];
 };
-struct FUN_004870f0_shell : public TESFullName
+struct TESFullName_View3 : public TESFullName // src: XBOX_RETAIL_PDB 0x822ce3b0 (old: FUN_004870f0_shell)
 {
-    void CopyFullNameFrom(BaseFormComponent*);
+    void TESFullName_CopyComponent(BaseFormComponent*);
 };
 
 
@@ -37,10 +37,11 @@ struct FNStub
 
 // Casts apCopyFC to TESFullName and, if successful, copies its full name into this object's ::BSStringT<char> at offset 4.
 // @fnv 0x004870f0
+// src: XBOX_RETAIL_PDB 0x822ce3b0
 // pdb: TESFullName::CopyComponent | TESFullName.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
-void FUN_004870f0_shell::CopyFullNameFrom(BaseFormComponent* apCopyFC)
+void TESFullName_View3::TESFullName_CopyComponent(BaseFormComponent* apCopyFC)
 {
     TESFullName* pCopy = dynamic_cast<TESFullName*>(apCopyFC);
     if (!pCopy)
@@ -72,15 +73,16 @@ class FullNameShell487 : public TESFullName
     unsigned int GetLength() const;
     const char* GetName() const;
 
-    bool CompareFullName(BaseFormComponent* apCompareFC);
+    bool TESFullName_CompareComponent(BaseFormComponent* apCompareFC);
 };
 
 // Compares this full name with another TESFullName component: returns true if lengths differ or names differ case-insensitively, false if equal.
 // @fnv 0x00487140
+// src: XBOX_RETAIL_PDB 0x822ce190
 // pdb: TESFullName::CompareComponent | TESFullName.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare
-bool FullNameShell487::CompareFullName(BaseFormComponent* apCompareFC)
+bool FullNameShell487::TESFullName_CompareComponent(BaseFormComponent* apCompareFC)
 {
     TESFullName* pkOther = dynamic_cast<TESFullName*>(apCompareFC);
     if (!pkOther)
@@ -103,10 +105,11 @@ struct TESFullNameSetter : public TESFullName
 
 // Reads the FULL chunk from apFile and sets the name on apName via TESFullNameSetter::SetName.
 // @fnv 0x00487050
+// src: XBOX_RETAIL_PDB 0x822ce308
 // pdb: TESFullName::LoadFullNameChunk | TESFullName.obj | debug, call graph, medium
 // pdb params: apFullName, apFile
 // pdb locals: chunk, tmp, pMessage
-void ReadFullName(TESFullName* apName, TESFile* apFile)
+void TESFullName_LoadFullNameChunk(TESFullName* apName, TESFile* apFile)
 {
     if (!apFile || !apName)
     {

@@ -47,7 +47,7 @@ public:
     hkResult DiagonalizeSymmetric(hkMatrix3& eigenVec, hkVector4& eigenVal,
                                  int maxIter = 5, float epsilon = 1e-4f) const throw();
 
-    int invert_00cd4f10(float epsilon);
+    int hkMatrix3_invert(float epsilon);
     void __thiscall SetTransposeProduct(char* a, char* b);
     hkBool isOk_00cd4af0() const;
     unsigned char* CompareMatrixColumnsWithinTolerance(unsigned char* result, const hkMatrix3* other, float epsilon);

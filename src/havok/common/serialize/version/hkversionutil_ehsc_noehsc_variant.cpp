@@ -33,15 +33,15 @@ extern "C" char str_010cf830[];
 void* __cdecl hkVersionUtil_getCurrentVersion();
 struct FUN_00d86980_Class
 {
-    int FUN_00d86980();
+    int hkClassMember_getSizeInBytes();
 };
-struct FUN_00d871a0
+struct hkClassMemberAccessor_View // src: XBOX_RETAIL_PDB 0x82a79320 (old: FUN_00d871a0)
 {
     int m_00;
     int m_04;
 
-    FUN_00d871a0(void*, int);
-    bool& ComputeValue_00d871e0(bool&);
+    hkClassMemberAccessor_View(void*, int);
+    bool& hkClassMemberAccessor_isOk(bool&);
     void* GetValue();
     FUN_00d86980_Class* hkClassMemberAccessor_getClassMember();
 };
@@ -49,14 +49,14 @@ extern "C" void* __cdecl hkString_memCpy(void*, const void*, unsigned int);
 void __cdecl hkVersionUtil_renameMember(void* oldObj, int oldName, void* newObj, int newName);
 struct FUN_00d46d40_s
 {
-    const char* FUN_00d46d40() const throw();
+    const char* hkClass_getName() const throw();
 };
-class GlobalObjectO2_00d472a0 : public FUN_00d46d40_s
+class hkClass_View7 : public FUN_00d46d40_s // src: XBOX_RETAIL_PDB 0x82a2fd40 (old: GlobalObjectO2_00d472a0)
 {
   public:
     int m_00;
 };
-extern GlobalObjectO2_00d472a0 g_01268748;
+extern hkClass_View7 hkReferencedObjectClass; // src: XBOX_RETAIL_PDB 0x830fedf0 (old: g_01268748)
 int __cdecl hkString_strCmp(const char* pcA, const char* pcB) throw();
 class hkVersionCheckDC11
 {
@@ -111,7 +111,7 @@ extern "C" void __cdecl VisitObjectList(int iList, int iFlags)
         kVisitor.hkStructureLayout_computeMemberOffsetsInplace(ppvList[i], kDone, 1);
     kDone.ProcessArgument(*reinterpret_cast<hkMemoryAllocatorDC12*>((&hkMemoryRouter::getInstance())->m_heap));
 }
-class FUN_00d27520
+class hkBufferedStreamWriter_View11 // src: XBOX_RETAIL_PDB 0x82a0c970 (old: FUN_00d27520)
 {
   public:
     void FUN_00d27520_dtor() throw();
@@ -124,10 +124,10 @@ class FUN_00d27520
     int m_iCapacity;
     char m_overflowed;
 };
-class FUN_00d274c0 : public FUN_00d27520
+class hkBufferedStreamWriter_View2 : public hkBufferedStreamWriter_View11 // src: EXE 0x010ce448 (old: FUN_00d274c0)
 {
   public:
-    FUN_00d274c0(void* pvMem, int m_uiSizeAndFlags, hkBool bMemoryIsString) throw();
+    hkBufferedStreamWriter_View2(void* pvMem, int m_uiSizeAndFlags, hkBool bMemoryIsString) throw();
     int hkBufferedStreamWriter_seek(int relOffset, int whence) throw();
 };
 struct EntryDC10
@@ -147,10 +147,10 @@ class SetDC10
 class SectionsDC10
 {
   public:
-    int FUN_00d470d0() throw();
-    int FUN_00d46f00() throw();
+    int hkClass_getObjectSize() throw();
+    int hkClass_getNumMembers() throw();
     EntryDC10* getMember(int i) throw();
-    void InvokeTarget(int i, FUN_00d27520* pkWriter) throw();
+    void InvokeTarget(int i, hkBufferedStreamWriter_View11* pkWriter) throw();
 };
 void __cdecl hkVersionUtil_copyDefaults(void* obj, SetDC10* oldClass, SectionsDC10* newClass);
 struct S00dc15a0_Buffer
@@ -174,7 +174,7 @@ struct S00dc15a0_Array
 };
 extern "C" void __cdecl hkArrayUtil__reserve(S00dc15a0_Buffer* mem, int** array, int numElem, int sizeElem);
 // src: GUESS 0x00dc12c0 (confidence: low)
-static int Object_ComputeValue_00dc12c0(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
+static int copySomeObjects(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
 {
     arr->m_iElementCount = (int)&params + (int)&value + (int)&flags;
     return arr->m_capFlags;
@@ -250,7 +250,7 @@ struct ByteBufferWriter
     unsigned short flags;
     unsigned short references;
     void* writer;
-    void FUN_00cc0630(ByteBuffer*);
+    void hkOstream_Constructor_2(ByteBuffer*);
     void FUN_00cc00e0();
     ~ByteBufferWriter()
     {
@@ -260,9 +260,9 @@ struct ByteBufferWriter
 struct CopyOption
 {
     int value;
-    void FUN_00dc1680(const int*);
+    void hkStructureLayout_Constructor(const int*);
 };
-extern int DAT_011b7b88;
+extern int hkStructureLayout_HostLayoutRules; // src: XBOX_RETAIL_PDB 0x8303c3a0 (old: DAT_011b7b88)
 struct Relocation
 {
     int offset;
@@ -290,10 +290,10 @@ struct Relocations
     int globalCount;
     int globalCapacity;
     void* extra;
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
     ~Relocations()
     {
-        FUN_00e028e0();
+        hkRelocationInfo_Destructor();
     }
 };
 struct CopyWriter : Object
@@ -340,11 +340,11 @@ struct ListenerInput
     {}
 };
 // @fnv 0x00dc12c0
-// src: GUESS 0x00dc12c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82abd500
 // pdb: `anonymous namespace'::copySomeObjects | hkVersionUtil.obj | retail, object-file run extension, low
 // pdb params: objectsIn, objectsOut, objectIndices, tracker
 // pdb locals: buffer, out, relocations, overrides, copier
-static char* Object_ComputeValue_00dc12c0(IndexArray* indices, ObjectInput objectInput, OffsetInput offsetInput,
+static char* copySomeObjects(IndexArray* indices, ObjectInput objectInput, OffsetInput offsetInput,
                                                CopyListener* listener)
 {
     ByteBuffer buffer;
@@ -352,7 +352,7 @@ static char* Object_ComputeValue_00dc12c0(IndexArray* indices, ObjectInput objec
     buffer.size = 0;
     buffer.capacity = (int)0x80000000u;
     ByteBufferWriter stream;
-    stream.FUN_00cc0630(&buffer);
+    stream.hkOstream_Constructor_2(&buffer);
     Relocations fixups;
     fixups.local = 0;
     fixups.localCount = 0;
@@ -379,9 +379,9 @@ static char* Object_ComputeValue_00dc12c0(IndexArray* indices, ObjectInput objec
         int index = indices->data[i];
         ObjectEntry* object = &objectInput.p->data[index];
         CopyOption first;
-        first.FUN_00dc1680(&DAT_011b7b88);
+        first.hkStructureLayout_Constructor(&hkStructureLayout_HostLayoutRules);
         CopyOption second;
-        second.FUN_00dc1680(&DAT_011b7b88);
+        second.hkStructureLayout_Constructor(&hkStructureLayout_HostLayoutRules);
         CopyWriter writer;
         writer.FUN_00dc1040(&second, &first);
         int type = offsetInput.p->data[index].type;
@@ -420,7 +420,7 @@ static char* Object_ComputeValue_00dc12c0(IndexArray* indices, ObjectInput objec
 extern "C" IndexArray* get_indices();
 char* invoke_copy(ObjectInput a, OffsetInput b, ListenerInput c)
 {
-    return Object_ComputeValue_00dc12c0(get_indices(), a, b, c.p);
+    return copySomeObjects(get_indices(), a, b, c.p);
 }
 
 inline ByteBuffer::~ByteBuffer()

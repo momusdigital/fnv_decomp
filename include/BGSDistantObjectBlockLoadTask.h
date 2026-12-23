@@ -33,11 +33,11 @@ public:
     void BGSDistantObjectBlockLoadTask_GetWaterGeometry(void* destination);
     void QueuedFile_Cancel(void* aePreviousState, void* apTaskOwner);
     void RunOnce(void* apTaskState, void* apTaskOwner);
-    void FUN_006f6fe0();
-    void* FUN_006f6fb0(unsigned int flags);
-    void LoadDistantObjectBlock();
-    void UpdateLoadingState();
-    void QueueLODModelLoads();
+    void BGSDistantObjectBlockLoadTask_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
+    void BGSDistantObjectBlockLoadTask_Run();
+    void BGSDistantObjectBlockLoadTask_Finish();
+    void BGSDistantObjectBlockLoadTask_QueueMe();
 
     union
     {

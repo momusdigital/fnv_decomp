@@ -8,15 +8,15 @@
 void __cdecl Object_ForwardCall_00d48620(int a, int b, int c);
 void __cdecl Object_ForwardCall_00d48640(int a, int b);
 extern "C" int __cdecl hkSerializeUtil_saveTagfile(int, int, int, int, int);
-void __cdecl Object_ForwardCall_00d48660(int a, int b, int c);
-extern int DAT_0102e388;
-extern int DAT_010d7540;
-struct FUN_00dcc160_cls
+void __cdecl hkSerializeUtil_save(int a, int b, int c);
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkIstream_vftable; // src: EXE 0x010d7540 (old: DAT_010d7540)
+struct hkIstream // src: XBOX_RETAIL_PDB 0x82acc378 (old: FUN_00dcc160_cls)
 {
     void* vtbl;
     int a;
     hkReferencedObject* b;
-    void SetVirtualTable_00dcc160();
+    void hkIstream_Destructor();
 };
 struct FUN_00dbc670_storage
 {
@@ -74,12 +74,12 @@ struct FUN_00dbc670_storage
     int unkCC;
     int unkD0;
 };
-struct FUN_00dbc670_shell
+struct hkBinaryPackfileWriter // src: XBOX_RETAIL_PDB 0x82ab7348 (old: FUN_00dbc670_shell)
 {
-    void FUN_00dbc670();
+    void hkBinaryPackfileWriter_Constructor();
     void hkPackfileWriter_setContents(int, int, int);
     int ProcessPoly(int, int);
-    void SetVirtualTableAndProcessState_00dbc6e0();
+    void hkBinaryPackfileWriter_Destructor();
 };
 struct GlobalDispatch
 {
@@ -88,25 +88,25 @@ struct GlobalDispatch
     virtual int V2();
     virtual int Dispatch(int, int, int, int, int);
 };
-extern GlobalDispatch* DAT_01269b74;
+extern GlobalDispatch* hkSingleton_s_instance_11; // src: XBOX_RETAIL_PDB 0x831000f4 (old: DAT_01269b74)
 int __cdecl hkSerializeUtil_savePackfile(int object, int klass, int writer, int options, int binary, int userListener);
 extern void* hkSerializeUtil_load(void* streamIn, int errorOut, int classReg);
 struct CtorBox
 {
     CtorBox* hkIstream_ctor(void* fname);
-    void SetVirtualTable_00dcc160();
+    void hkIstream_Destructor();
 
     void* f0;
     int f4;
     void* b;
 };
-void* __cdecl hkSerializeUtil_load_00d48ec0(void* filename, int resultOut, int classReg);
-struct S_00d49310_Lock
+void* __cdecl hkSerializeUtil_load_2(void* filename, int resultOut, int classReg);
+struct hkStringPtr_View7 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: S_00d49310_Lock)
 {
     int unk0;
     int unk4;
-    S_00d49310_Lock() throw();
-    ~S_00d49310_Lock() throw();
+    hkStringPtr_View7() throw();
+    ~hkStringPtr_View7() throw();
 };
 struct S_00d49310_Result
 {
@@ -115,7 +115,7 @@ struct S_00d49310_Result
     {}
 };
 void hkSerializeUtil_detectFormat(void* reader, int* details) throw();
-S_00d49310_Result hkSerializeUtil_detectFormat_00d49310(void* reader);
+S_00d49310_Result hkSerializeUtil_detectFormat_2(void* reader);
 int hkString_strCmp(const char* a, const char* b);
 static inline int S_00d49350_Compare(const char* a, const char* b)
 {
@@ -127,7 +127,7 @@ static inline int S_00d49350_Compare(const char* a, const char* b)
     }
     return b ? -1 : 0;
 }
-struct S_00d49350
+struct hkStringPtr_View15 // src: XBOX_RETAIL_PDB 0x82a333d8 (old: S_00d49350)
 {
     unsigned int m_pcText;
 
@@ -137,7 +137,7 @@ struct S_00d49350
     }
     int Equals(const char* s) const;
 };
-struct FUN_00d493a0_cls
+struct hkStructureLayout_LayoutRules // src: XBOX_RETAIL_PDB 0x82a33458 (old: FUN_00d493a0_cls)
 {
     char m_00;
     char m_01;
@@ -146,24 +146,24 @@ struct FUN_00d493a0_cls
     bool* MatchesTag(bool* out, const char* tag);
 };
 struct D493E0Object;
-struct D493E0Ref
+struct hkDataObject_View5 // src: XBOX_RETAIL_PDB 0x82ab4658 (old: D493E0Ref)
 {
-    D493E0Ref(D493E0Object* p);
+    hkDataObject_View5(D493E0Object* p);
 
     D493E0Object* m_pRetainedObject;
 };
-struct D493E0Registry
+struct hkDataWorldNative_View2 // src: XBOX_RETAIL_PDB 0x82ab5b50 (old: D493E0Registry)
 {
     D493E0Object* find(const void* object, int klass) const;
 };
-struct D493E0Loader
+struct ForwardingPackfileListerer_View // src: XBOX_RETAIL_PDB 0x82a334a8 (old: D493E0Loader)
 {
     int unk00;
     int unk04;
     int unk08;
-    D493E0Registry* m_registry;
+    hkDataWorldNative_View2* m_registry;
 
-    D493E0Ref FindObject(const void* key, int flags) const;
+    hkDataObject_View5 FindObject(const void* key, int flags) const;
 };
 struct Vt4Obj
 {
@@ -184,13 +184,13 @@ struct GlobalObj
 struct Obj5
 {
     void* hkDataClass_getName();
-    void Object_DoNothing_00dba660();
+    void hkDataClass_Destructor();
 };
 struct Obj2
 {
     void GetObjectValue(Obj5* apOut);
     int hkDataObject_isNull();
-    void Object_DoNothing_00dba660();
+    void hkDataClass_Destructor();
     void GetSourcePair(Pair* apOut);
 };
 struct Obj1
@@ -204,8 +204,8 @@ struct PairVt
     virtual void unk08();
     virtual void unk0c(void** apFirst, void** apSecond);
 };
-extern int DAT_01268b08;
-struct FUN_00d49420_cls
+extern int hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
+struct ForwardingPackfileListerer // src: XBOX_RETAIL_PDB 0x82a334a8 (old: FUN_00d49420_cls)
 {
     int unk00;
     int unk04;
@@ -251,14 +251,14 @@ struct Proxy
     void* vtbl;
     short refs;
 };
-extern int DAT_010cf9c8;
+extern int hkBinaryTagfileWriter_vftable; // src: EXE 0x010cf9c8 (old: DAT_010cf9c8)
 int __cdecl dispatch(Proxy*, int*, int, void*);
 static __declspec(noinline) int _saveTagfile(int a, void* b, int* c) // src: XBOX_RETAIL_PDB 0x00d48560
 {
     if (!a)
         return 1;
     Proxy p;
-    p.vtbl = &DAT_010cf9c8;
+    p.vtbl = &hkBinaryTagfileWriter_vftable;
     p.refs = 1;
     return dispatch(&p, c, a, b);
 }
@@ -280,7 +280,7 @@ extern "C" int __cdecl hkSerializeUtil_saveTagfile(int object, int klass, int wr
     int* obj = world.method2(&userListener);
     int r = _saveTagfile(writer, &lister, obj);
     ((RefHolder*)&userListener)->release();
-    lister.vtbl = &DAT_0102e388;
+    lister.vtbl = &hkBaseObject_vftable;
     world.dtor();
     return r;
 }

@@ -17,12 +17,12 @@ public:
     virtual void Start();
     virtual void Finish();
 
-    void Revert_0080b1b0(Actor* apActor);
-    void Revert_0080b310(BGSLoadFormBuffer* apLoadGameBuffer);
-    void FinishInitLoadGame_0080b0c0(Actor* apActor);
+    void ChameleonEffect_Revert(Actor* apActor);
+    void ChameleonEffect_Revert_2(BGSLoadFormBuffer* apLoadGameBuffer);
+    void FinishInitLoadGame(Actor* apActor);
     void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    void Finish_0080aef0();
-    void UpdateChameleonEffect();
+    void ChameleonEffect_Finish();
+    void ChameleonEffect_Start();
     ChameleonEffect* Clone();
     void CopyTo(ChameleonEffect* pkCopy);
 };

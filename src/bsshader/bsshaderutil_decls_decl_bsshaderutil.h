@@ -87,9 +87,9 @@ class BSShaderAccumulatorView
     NiPointer<NiRefObject> texture;
 };
 
-extern NiCamera* DAT_011f917c;
-extern void* DAT_011fa050;
-extern void* DAT_011fa054;
+extern NiCamera* BSShaderManager_spCamera; // src: XBOX_RETAIL_PDB 0x83091f4c (old: DAT_011f917c)
+extern void* BSShaderUtil_pConvertedTextureName; // src: XBOX_RETAIL_PDB 0x83092d28 (old: DAT_011fa050)
+extern void* BSShaderUtil_pBGConvertedTextureName; // src: XBOX_RETAIL_PDB 0x83092d2c (confidence: medium) (old: DAT_011fa054)
 extern MemoryManager g_memoryManager;
 void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulatorView* accumulator);
 

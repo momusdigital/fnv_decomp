@@ -40,7 +40,7 @@ class ChallengeManager
                                         unsigned short specialThree);
 };
 class INISettingCollection;
-extern SettingT<INISettingCollection> DAT_011cb4d4;
+extern SettingT<INISettingCollection> bShowChallengeUpdates; // src: XBOX_RETAIL_PDB 0x8301284c (old: DAT_011cb4d4)
 class PlayerCharacter;
 extern PlayerCharacter* g_thePlayer;
 

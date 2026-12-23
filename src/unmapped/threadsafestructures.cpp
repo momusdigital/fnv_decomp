@@ -25,7 +25,7 @@ void FUN_0044b730_Class::LockFreeMap_DecrementCount()
 
 extern int __cdecl InitScriptRunLock(void*);
 
-struct FUN_0044bbc0_Class
+struct ActorCause_View4 // src: XBOX_DEBUG_PDB 0x824e2918 (old: FUN_0044bbc0_Class)
 {
     void ActorCause_IncRefCount();
 };
@@ -33,7 +33,7 @@ struct FUN_0044bbc0_Class
 // @fnv 0x0044bbc0
 // src: COMMUNITY 0x0044bbc0
 // pdb: ActorCause::IncRefCount | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0044bbc0_Class::ActorCause_IncRefCount()
+void ActorCause_View4::ActorCause_IncRefCount()
 {
     InitScriptRunLock((char*)this + 0x18);
 }
@@ -108,7 +108,7 @@ template <class T> class ThreadInterfaceManager
 };
 extern const char _kThreadSafeStructuresSourceFile[];
 
-struct FUN_0044c920 : InterfacedClass
+struct LockFreeMap_View26 : InterfacedClass // src: XBOX_RETAIL_PDB 0x82299780 (old: FUN_0044c920)
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
@@ -118,12 +118,13 @@ struct FUN_0044c920 : InterfacedClass
     int m_iArrayLength;
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
-    FUN_0044c920(unsigned int a, unsigned int buckets, int c);
+    LockFreeMap_View26(unsigned int a, unsigned int buckets, int c);
 };
 
 // Allocates bucket array, slot array and manager, and initializes the bucket count, parameter and counter fields.
 // @fnv 0x0044c920
-FUN_0044c920::FUN_0044c920(unsigned int auiSlotCount, unsigned int auiBucketCount, int aiParam)
+// src: XBOX_RETAIL_PDB 0x82299780
+LockFreeMap_View26::LockFreeMap_View26(unsigned int auiSlotCount, unsigned int auiBucketCount, int aiParam)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
@@ -136,7 +137,7 @@ FUN_0044c920::FUN_0044c920(unsigned int auiSlotCount, unsigned int auiBucketCoun
     m_pManager = new ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>(auiSlotCount);
 }
 
-struct FUN_0044c760_class : InterfacedClass
+struct LockFreeMap_View25 : InterfacedClass // src: XBOX_RETAIL_PDB 0x82299570 (old: FUN_0044c760_class)
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
@@ -147,15 +148,16 @@ struct FUN_0044c760_class : InterfacedClass
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_0044c760_class(unsigned int aiMaxThreads, unsigned int aiNumBuckets, unsigned int aiDeleteBatchSize);
+    LockFreeMap_View25(unsigned int aiMaxThreads, unsigned int aiNumBuckets, unsigned int aiDeleteBatchSize);
 };
 
 // Initializes the object: allocates bucket and slot arrays, stores the bucket count and parameter, and creates the manager.
 // @fnv 0x0044c760
+// src: XBOX_RETAIL_PDB 0x82299570
 // pdb: LockFreeMap<BSFileEntry *,NiPointer<QueuedTexture> >::LockFreeMap<BSFileEntry *,NiPointer<QueuedTexture> > | ModelLoader.obj | retail, call graph, high
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_0044c760_class::FUN_0044c760_class(unsigned int aiMaxThreads, unsigned int aiNumBuckets, unsigned int aiDeleteBatchSize)
+LockFreeMap_View25::LockFreeMap_View25(unsigned int aiMaxThreads, unsigned int aiNumBuckets, unsigned int aiDeleteBatchSize)
     : InterfacedClass()
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
@@ -172,7 +174,7 @@ FUN_0044c760_class::FUN_0044c760_class(unsigned int aiMaxThreads, unsigned int a
 
 void* __cdecl operator new(unsigned int);
 
-struct FUN_006ec660 : InterfacedClass
+struct LockFreeMap_View30 : InterfacedClass // src: XBOX_RETAIL_PDB 0x824d0468 (old: FUN_006ec660)
 {
     int* m_pSlots;
     unsigned int m_uiBuckets;
@@ -183,15 +185,16 @@ struct FUN_006ec660 : InterfacedClass
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_006ec660(unsigned int aiMaxThreads, unsigned int aiNumBuckets, int aiDeleteBatchSize);
+    LockFreeMap_View30(unsigned int aiMaxThreads, unsigned int aiNumBuckets, int aiDeleteBatchSize);
 };
 
 // Allocates the bucket array, slot array and manager from the given sizes, storing the counts and parameter.
 // @fnv 0x006ec660
+// src: XBOX_RETAIL_PDB 0x824d0468
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMap<PathingRequest *,PathingTaskData *> | PathManager.obj | retail, object-file run extension, high
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_006ec660::FUN_006ec660(unsigned int aiMaxThreads, unsigned int aiNumBuckets, int aiDeleteBatchSize)
+LockFreeMap_View30::LockFreeMap_View30(unsigned int aiMaxThreads, unsigned int aiNumBuckets, int aiDeleteBatchSize)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
@@ -211,7 +214,7 @@ typedef LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag FUN_0044b500_LockFre
 
 template <> ThreadInterfaceManager<FUN_0044b500_LockFreeQueueInterface>::ThreadInterfaceManager(unsigned int);
 
-struct FUN_0044b500 : public InterfacedClass
+struct LockFreeQueue_View12 : public InterfacedClass // src: XBOX_RETAIL_PDB 0x82298df0 (old: FUN_0044b500)
 {
     LockFreeQueue<NiPointer<QueuedReference> >::LockFreeQueueNode* m_pHead;
     LockFreeQueue<NiPointer<QueuedReference> >::LockFreeQueueNode* m_pTail;
@@ -222,14 +225,15 @@ struct FUN_0044b500 : public InterfacedClass
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_0044b500(unsigned int numBuckets, void* value);
+    LockFreeQueue_View12(unsigned int numBuckets, void* value);
 };
 
 // @fnv 0x0044b500
+// src: XBOX_RETAIL_PDB 0x82298df0
 // pdb: LockFreeQueue<NiPointer<AttachDistant3DTask> >::LockFreeQueue<NiPointer<AttachDistant3DTask> > | ModelLoader.obj | retail, call graph, medium
 // pdb params: aiMaxThreads, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_0044b500::FUN_0044b500(unsigned int numBuckets, void* value)
+LockFreeQueue_View12::LockFreeQueue_View12(unsigned int numBuckets, void* value)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
@@ -243,7 +247,7 @@ FUN_0044b500::FUN_0044b500(unsigned int numBuckets, void* value)
     m_pManager = new ThreadInterfaceManager<FUN_0044b500_LockFreeQueueInterface>(numBuckets);
 }
 
-struct FUN_00906160 : InterfacedClass
+struct LockFreeMap_View31 : InterfacedClass // src: XBOX_DEBUG_PDB 0x82c8b9a0 (old: FUN_00906160)
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
@@ -254,14 +258,15 @@ struct FUN_00906160 : InterfacedClass
     int unk1C;
     unsigned char m_kNode[8];
 
-    FUN_00906160(int a, unsigned int b, int c);
+    LockFreeMap_View31(int a, unsigned int b, int c);
 };
 
 // @fnv 0x00906160
+// src: XBOX_DEBUG_PDB 0x82c8b9a0
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMap<MobileObject *,NiPointer<LipTask> > | LipSyncBackgroundManager.obj | debug, object-file run extension, low
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_00906160::FUN_00906160(int a, unsigned int auiBucketCount, int aiParam)
+LockFreeMap_View31::LockFreeMap_View31(int a, unsigned int auiBucketCount, int aiParam)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
@@ -291,7 +296,7 @@ struct Iteration
     void FUN_0044de40(bool);
     void FUN_0044de80(bool);
 };
-struct FUN_0044b8d0_Class
+struct ItemChange_View7 // src: XBOX_DEBUG_PDB 0x824b0950 (old: FUN_0044b8d0_Class)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     RecursiveSpinLock lock;
@@ -305,7 +310,7 @@ struct FUN_0044b8d0_Class
 // pdb: LockFreeMap<TESObjectREFR *,NiPointer<QueuedReference> >::GetNext | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: arIterator, arKey, arData, abSwitchBuckets
 // pdb locals: bresult
-bool FUN_0044b8d0_Class::ProcessIteration(Iteration* pIteration, unsigned int* puiResult, unsigned int extra,
+bool ItemChange_View7::ProcessIteration(Iteration* pIteration, unsigned int* puiResult, unsigned int extra,
                                           bool retry)
 {
     lock.Lock(0);
@@ -388,7 +393,7 @@ void FUN_0044c000_cls::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockF
     InsertOrReplace(m_00->v09(uiValue, uiValue, b, c));
 }
 
-struct FUN_0044c270 : InterfacedClass
+struct LockFreeMap_View23 : InterfacedClass // src: XBOX_RETAIL_PDB 0x82299458 (confidence: medium) (old: FUN_0044c270)
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
@@ -399,12 +404,13 @@ struct FUN_0044c270 : InterfacedClass
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_0044c270(unsigned int a, unsigned int buckets, int c);
+    LockFreeMap_View23(unsigned int a, unsigned int buckets, int c);
 };
 
 // Initializes the object: allocates bucket and slot arrays, stores the bucket count and parameter, and creates the manager.
 // @fnv 0x0044c270
-FUN_0044c270::FUN_0044c270(unsigned int a, unsigned int auiBucketCount, int aiParam)
+// src: XBOX_RETAIL_PDB 0x82299458 (confidence: medium)
+LockFreeMap_View23::LockFreeMap_View23(unsigned int a, unsigned int auiBucketCount, int aiParam)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
@@ -417,18 +423,19 @@ FUN_0044c270::FUN_0044c270(unsigned int a, unsigned int auiBucketCount, int aiPa
     m_pManager = new ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>(a);
 }
 
-struct FUN_0044c3f0 : InterfacedClass
+struct LockFreeMap_View3 : InterfacedClass // src: XBOX_RETAIL_PDB 0x822a0e80 (confidence: medium) (old: FUN_0044c3f0)
 {
     void* first;
     void* unused;
     void* second;
     void ClearBucketsAndRecreateManager(int flag);
-    ~FUN_0044c3f0();
+    ~LockFreeMap_View3();
 };
 // Calls FUN_0044c480(1), then frees the second and first pointers with operator delete.
 // @fnv 0x0044c3f0
+// src: XBOX_RETAIL_PDB 0x822a0e80 (confidence: medium)
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::~LockFreeMap<PathingRequest *,PathingTaskData *> | PathManager.obj | debug, object-file run extension, low
-FUN_0044c3f0::~FUN_0044c3f0()
+LockFreeMap_View3::~LockFreeMap_View3()
 {
     ClearBucketsAndRecreateManager(1);
     void* savedSecond = second;
@@ -629,9 +636,9 @@ int C44C8E0Map::LookupBucket(int iKey, int iSize)
     return GetBucket(m_pkHasher->Hash(iKey, iKey, iSize));
 }
 
-void __cdecl FormHeapFreeAndLog_00401030(void* apMemory);
+void __cdecl OperatorDelete(void* apMemory);
 
-struct FUN_0044cae0_cls : InterfacedClass
+struct LockFreeMap_View4 : InterfacedClass // src: XBOX_RETAIL_PDB 0x822a0f70 (confidence: medium) (old: FUN_0044cae0_cls)
 {
     int m_04;
     int unk08;
@@ -639,17 +646,18 @@ struct FUN_0044cae0_cls : InterfacedClass
 
     void Shutdown(int aFlag);
 
-    ~FUN_0044cae0_cls();
+    ~LockFreeMap_View4();
 };
 
 // @fnv 0x0044cae0
-FUN_0044cae0_cls::~FUN_0044cae0_cls()
+// src: XBOX_RETAIL_PDB 0x822a0f70 (confidence: medium)
+LockFreeMap_View4::~LockFreeMap_View4()
 {
     Shutdown(1);
     void* pC_ = (void*)m_0c;
-    FormHeapFreeAndLog_00401030(pC_);
+    OperatorDelete(pC_);
     void* p4 = (void*)m_04;
-    FormHeapFreeAndLog_00401030(p4);
+    OperatorDelete(p4);
 }
 
 struct Dispatch
@@ -667,7 +675,7 @@ struct Dispatch
     virtual void Slot0A(unsigned int value);
     void LockFreeMap_DeleteNode(unsigned int* argument);
 };
-void __cdecl FormHeapFreeAndLog_00401030(void* object);
+void __cdecl OperatorDelete(void* object);
 // Calls Slot0A with the value pointed to by argument, then passes argument to FUN_00401030.
 // @fnv 0x0044dde0
 // src: COMMUNITY 0x0044dde0
@@ -675,7 +683,7 @@ void Dispatch::LockFreeMap_DeleteNode(unsigned int* puiValue)
 {
     Slot0A(*puiValue);
     void* target = puiValue;
-    FormHeapFreeAndLog_00401030(target);
+    OperatorDelete(target);
 }
 
 struct FUN_0044de20_cls
@@ -692,26 +700,27 @@ bool FUN_0044de20_cls::IsFlagSet()
     return (this->unk0C & 1) ? true : false;
 }
 
-struct FUN_006661e0 : InterfacedClass
+struct LockFreeMap_View9 : InterfacedClass // src: XBOX_DEBUG_PDB 0x82889018 (old: FUN_006661e0)
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
     CF_0081c630* m_pBuckets;
     int m_iParam;
     void ClearBucketsAndRecreateManager(int flag);
-    ~FUN_006661e0();
+    ~LockFreeMap_View9();
 };
 // Calls FUN_0044c480(1), then deletes m_pBuckets and m_pSlots.
 // @fnv 0x006661e0
+// src: XBOX_DEBUG_PDB 0x82889018
 // pdb: LockFreeMap<TESObjectREFR *,BSTreeNode *>::~LockFreeMap<TESObjectREFR *,BSTreeNode *> | BSTreeManager.obj | debug, object-file run extension, low
-FUN_006661e0::~FUN_006661e0()
+LockFreeMap_View9::~LockFreeMap_View9()
 {
     ClearBucketsAndRecreateManager(1);
     delete m_pBuckets;
     delete m_pSlots;
 }
 
-struct FUN_006ec870 : InterfacedClass
+struct LockFreeMap_View10 : InterfacedClass // src: XBOX_RETAIL_PDB 0x824d1f98 (old: FUN_006ec870)
 {
     int* m_pSlots;
     unsigned int m_uiBuckets;
@@ -719,11 +728,12 @@ struct FUN_006ec870 : InterfacedClass
     int m_iParam;
 
     void __thiscall ClearBucketsAndRecreateManager(int value);
-    ~FUN_006ec870();
+    ~LockFreeMap_View10();
 };
 
 // @fnv 0x006ec870
-FUN_006ec870::~FUN_006ec870()
+// src: XBOX_RETAIL_PDB 0x824d1f98
+LockFreeMap_View10::~LockFreeMap_View10()
 {
     ClearBucketsAndRecreateManager(1);
     delete m_pBuckets;
@@ -835,7 +845,7 @@ void FUN_0044f200_Class::FilterListByQueueData()
     ((FUN_0044f220_Class*)this)->m_iArrayLength = iCount2;
 }
 
-struct FUN_00665cb0 : InterfacedClass
+struct LockFreeMap_View29 : InterfacedClass // src: XBOX_RETAIL_PDB 0x824697d0 (old: FUN_00665cb0)
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
@@ -846,15 +856,16 @@ struct FUN_00665cb0 : InterfacedClass
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_00665cb0(unsigned int a, unsigned int buckets, int c);
+    LockFreeMap_View29(unsigned int a, unsigned int buckets, int c);
 };
 
 // Allocates bucket array, slot array and manager, and stores the bucket count and parameter.
 // @fnv 0x00665cb0
+// src: XBOX_RETAIL_PDB 0x824697d0
 // pdb: LockFreeMap<TESObjectREFR *,BSTreeNode *>::LockFreeMap<TESObjectREFR *,BSTreeNode *> | BSTreeManager.obj | retail, object-file run extension, low
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_00665cb0::FUN_00665cb0(unsigned int a, unsigned int uiBucketCount, int iParam)
+LockFreeMap_View29::LockFreeMap_View29(unsigned int a, unsigned int uiBucketCount, int iParam)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 

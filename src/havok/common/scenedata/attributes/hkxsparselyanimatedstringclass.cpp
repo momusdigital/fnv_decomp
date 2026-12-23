@@ -11,14 +11,14 @@ struct S_00e01900_Allocator
     virtual void ReturnMemory(void* p, int nbytes);
 };
 
-struct S_00e01900_Router
+struct hkMemoryRouter_View13 // src: XBOX_RETAIL_PDB 0x82953860 (old: S_00e01900_Router)
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
     S_00e01900_Allocator* m_pStreamAllocator;
-    static S_00e01900_Router& hkMemoryRouter_getInstance();
+    static hkMemoryRouter_View13& hkMemoryRouter_getInstance();
     S_00e01900_Allocator& heap()
     {
         return *m_pStreamAllocator;
@@ -37,7 +37,7 @@ struct S_00e01900_Ref
 
 template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
 {
-        { S_00e01900_Allocator& alloc = S_00e01900_Router::hkMemoryRouter_getInstance().heap();
+        { S_00e01900_Allocator& alloc = hkMemoryRouter_View13::hkMemoryRouter_getInstance().heap();
         T* p = m_data;
         int n = m_iElementCount;
         for (int i = 0; i < n; i++)
@@ -55,24 +55,25 @@ template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
     
 }
 
-struct S_00e01900_Base
+struct hkBaseObject_View15 // src: EXE 0x0102e388 (old: S_00e01900_Base)
 {
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    virtual ~S_00e01900_Base() throw()
+    virtual ~hkBaseObject_View15() throw()
     {}
 };
 
-struct __declspec(novtable) FUN_00e01900 : S_00e01900_Base
+struct __declspec(novtable) hkxSparselyAnimatedString : hkBaseObject_View15 // src: XBOX_RETAIL_PDB 0x82b088f0 (old: FUN_00e01900)
 {
     hkArray<S_00e01900_Ref> m_refs;
     hkArray<int> m_auiHeaderValues;
-    ~FUN_00e01900() throw();
+    ~hkxSparselyAnimatedString() throw();
 };
 
 // @fnv 0x00e01900
+// src: XBOX_RETAIL_PDB 0x82b088f0
 // pdb: hkxSparselyAnimatedString::~hkxSparselyAnimatedString | hkxSparselyAnimatedStringClass.obj | retail, object-file run extension, low
-FUN_00e01900::~FUN_00e01900() throw()
+hkxSparselyAnimatedString::~hkxSparselyAnimatedString() throw()
 {}
 
 struct CpuAllocator
@@ -94,15 +95,16 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e01900();
-    CpuObject* FUN_00e019a0(unsigned int flags);
+    void hkxSparselyAnimatedString_Destructor();
+    CpuObject* hkxSparselyAnimatedString_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00e01900, then if bit 0 of flags is set, invokes the allocator's virtual method on this with size, and returns this.
+// Calls hkxSparselyAnimatedString, then if bit 0 of flags is set, invokes the allocator's virtual method on this with size, and returns this.
 // @fnv 0x00e019a0
+// src: XBOX_RETAIL_PDB 0x82b089c8
 // pdb: hkxSparselyAnimatedString::`scalar deleting destructor' | hkxSparselyAnimatedStringClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00e019a0(unsigned int flags)
+CpuObject* CpuObject::hkxSparselyAnimatedString_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e01900();
+    hkxSparselyAnimatedString_Destructor();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

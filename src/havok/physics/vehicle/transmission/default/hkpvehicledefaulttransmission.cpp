@@ -15,7 +15,7 @@ struct FUN_00e43d00_arg2
     unsigned char flag;
 };
 
-struct FUN_00e43d00_class
+struct hkpVehicleDefaultTransmission_View3 // src: XBOX_RETAIL_PDB 0x82b59908 (old: FUN_00e43d00_class)
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -35,7 +35,7 @@ struct FUN_00e43d00_class
 // src: HAVOK_LIB 0x00e43d00
 // pdb: hkpVehicleDefaultTransmission::calcMainTransmittedTorque | hkpVehicleDefaultTransmission.obj | retail, upstream name already matches, high
 // pdb params: vehicle, transmissionOut
-float FUN_00e43d00_class::hkpVehicleDefaultTransmission_calcMainTransmittedTorque(FUN_00e43d00_arg1* vehicle, FUN_00e43d00_arg2* transmissionOut)
+float hkpVehicleDefaultTransmission_View3::hkpVehicleDefaultTransmission_calcMainTransmittedTorque(FUN_00e43d00_arg1* vehicle, FUN_00e43d00_arg2* transmissionOut)
 {
     if (transmissionOut->flag)
         return 0.0f;
@@ -55,7 +55,7 @@ struct FUN_00e43c30_state
     unsigned char m_reverse;
     signed char m_iGearCapacity;
 };
-struct FUN_00e43c30_class
+struct hkpVehicleDefaultTransmission_View // src: XBOX_DEBUG_PDB 0x837f1f70 (confidence: medium) (old: FUN_00e43c30_class)
 {
     char pad_00[0x10];
     float m_fPrimaryRatio;
@@ -69,7 +69,7 @@ struct FUN_00e43c30_class
 // @fnv 0x00e43c30
 // pdb: hkpVehicleDefaultTransmission::getCurrentRatio | hkpVehicleDefaultTransmission.obj | debug, vtable slot, medium
 // pdb params: vehicle, transmissionOut
-float FUN_00e43c30_class::GetGearRatio(FUN_00e43c30_arg1* pUnused, FUN_00e43c30_state* pState)
+float hkpVehicleDefaultTransmission_View::GetGearRatio(FUN_00e43c30_arg1* pUnused, FUN_00e43c30_state* pState)
 {
     if (pState->m_reverse)
     {
@@ -97,7 +97,7 @@ struct StatusResult
 {
     unsigned char value;
 };
-struct FUN_00e43c80_s
+struct hkpVehicleDefaultTransmission_View2 // src: XBOX_RETAIL_PDB 0x82b59818 (old: FUN_00e43c80_s)
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -116,7 +116,7 @@ struct FUN_00e43c80_s
 // @fnv 0x00e43c80
 // pdb: hkpVehicleDefaultTransmission::calcTransmission | hkpVehicleDefaultTransmission.obj | retail, vtable slot, high
 // pdb params: deltaTime, vehicle, transmissionOut
-void FUN_00e43c80_s::ComputeOutput(float deltaTime, E43Arg* vehicle, E43Result* transmissionOut)
+void hkpVehicleDefaultTransmission_View2::ComputeOutput(float deltaTime, E43Arg* vehicle, E43Result* transmissionOut)
 {
     transmissionOut->m_byte13 = m_compute_status(vehicle, transmissionOut).value;
     transmissionOut->m_vScale = m_scale_value(vehicle, transmissionOut);

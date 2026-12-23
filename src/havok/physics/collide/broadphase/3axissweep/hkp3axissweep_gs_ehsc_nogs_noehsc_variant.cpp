@@ -55,7 +55,7 @@ struct Entry {
     unsigned short value;
 };
 Entry* __stdcall LowerBoundEntry(Entry* first, Entry* last, unsigned short key);
-struct FUN_00d11960_cls {
+struct hkp3AxisSweep_hkpBpAxis_View { // src: XBOX_RETAIL_PDB 0x829f2410 (old: FUN_00d11960_cls)
     int* m_pEntryData;
     int m_iArrayLength;
     void hkp3AxisSweep_hkpBpAxis_remove(int minPosition, int maxPosition);
@@ -170,7 +170,7 @@ struct FUN_00d119c0_owner {
     int unk9C;
     SweepEntry* unkA0; // entry array base pointer at this+0xA0
 
-    void getAabb_00d119c0(UnkHandle* handle);
+    void hkp3AxisSweep_getAabb(UnkHandle* handle);
 };
 struct PairEntry {
     int m_pHeadNode;
@@ -231,7 +231,7 @@ struct SpawnedObject {
 };
 SpawnedObject* hk3AxisSweep16CreateBroadPhase(int worldMin, int worldMax, int numMarkers);
 int __cdecl getMinComponent(const float* v, float* out);
-extern int DAT_011b37a4[];
+extern int hkp3AxisSweep_hkpBpNode_s_memberOffsets[]; // src: XBOX_RETAIL_PDB 0x83037e04 (old: DAT_011b37a4)
 struct Endpoint {
     unsigned short value;
     unsigned short handle;
@@ -247,14 +247,14 @@ struct BpEndPoint {
 };
 struct FUN_00d19ef0_cls {
     BpEndPoint* m_pItems;
-    void ProcessEntries_00d19ef0(char* out, int n, BpEndPoint* src, int k);
+    void hkp3AxisSweep_hkpBpAxis_mergeRest(char* out, int n, BpEndPoint* src, int k);
 };
 void __cdecl hkAlgorithm_quickSortRecursive_class_hkp3AxisSweep_hkpBpEndPoint_class_hkAlgorithm_less_class_hkp3AxisSweep_hkpBpEndPoint(unsigned int* base, int lo, int hi, int unkArg);
 void __cdecl QuickSortByLowWord(unsigned int* base, int lo, int hi, int unkArg);
 static int staticIsBitSet(void* self, int index, unsigned int* bits);
 int IsBitmapBitSet(void* table, int index, unsigned int* bits);
-extern int DAT_011b37a4[];
-class FUN_00d11120_cls {
+extern int hkp3AxisSweep_hkpBpNode_s_memberOffsets[]; // src: XBOX_RETAIL_PDB 0x83037e04 (old: DAT_011b37a4)
+class hkp3AxisSweep_hkpBpAxis { // src: XBOX_RETAIL_PDB 0x829f19b8 (old: FUN_00d11120_cls)
 public:
     Endpoint* m_endpoints;
     void hkp3AxisSweep_hkpBpAxis_mergeBatch(char* nodes, int indexOfNewEps, int newNum,
@@ -281,7 +281,7 @@ static __forceinline void S_d11790_Fix(S_d11790_Node* nodes, S_d11790_Edge* edge
 
     *currentField = i;
 }
-struct S_d11790_Sweep {
+struct hkp3AxisSweep_View8 { // src: XBOX_RETAIL_PDB 0x829f2198 (old: S_d11790_Sweep)
     int unk00;
     int unk04;
     int unk08;
@@ -359,7 +359,7 @@ __forceinline void addArray(hkStatisticsCollector* collector, const char* name, 
         collector->AddMemoryChunk(3, name, arr.m_data, arr.m_iElementCount * sizeof(T), allocated);
     }
 }
-struct S_00d119e0 {
+struct hkp3AxisSweep_View7 { // src: XBOX_RETAIL_PDB 0x829f2508 (old: S_00d119e0)
     int unk00; int unk04; int unk08; int unk0C;
     int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C;
@@ -486,7 +486,7 @@ struct BroadPhasePairArray : hkArray<S_00d138a0_Pair> {
         return _expandOne(reinterpret_cast<Allocator&>((&hkMemoryRouter::getInstance())->heap()));
     }
 };
-struct C_00d13620 {
+struct hkp3AxisSweep_View2 { // src: XBOX_RETAIL_PDB 0x829f5010 (old: C_00d13620)
     int unk00;
     int unk04;
     int unk08;
@@ -682,8 +682,8 @@ struct S00d10b30_Bnd {
 };
 
 // @fnv 0x00d10b30
-// src: GUESS 0x00d10b30 (confidence: low)
-void __stdcall Hkp3axissweepGsEhscNogsNoehsc_ProcessEntries_00d10b30(S00d10b30_Node* nodes, int n, const S00d10b30_Bnd* bnd)
+// src: XBOX_RETAIL_PDB 0x829f13d0
+void __stdcall hkp3AxisSweep_updateNodesAfterInsert(S00d10b30_Node* nodes, int n, const S00d10b30_Bnd* bnd)
 {
     S00d10b30_Node r1, r2;
     r1.hi.m64_i16[1] = r1.hi.m64_i16[0] = bnd->hi0 - 1;
@@ -721,11 +721,11 @@ struct BpDeltaPair {
 };
 
 // @fnv 0x00d10c40
-// src: GUESS 0x00d10c40 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829f14f8
 // pdb: hkp3AxisSweep::updateNodesAfterInsert | hkp3AxisSweep.obj | retail, object-file run extension, low
 // pdb params: nodes, numNodes, newNode
 // pdb locals: _protectPointerMask, miNode, maNode
-void __stdcall Object_ProcessEntries_00d10c40(FourIntegerBlock* nodes, int n, int delta, const int* bound)
+void __stdcall hkp3AxisSweep_updateNodesAfterBatchTailInsert(FourIntegerBlock* nodes, int n, int delta, const int* bound)
 {
     BpRefBounds ref;
     ref.hi0 = (unsigned short)(bound[0] - 1);
@@ -803,8 +803,8 @@ void __stdcall hkp3AxisSweep_updateNodesAfterDelete(BpBoundNode* nodes, int numN
 
 int fnv_FloatToInt(float fValue);
 
-extern __m128 DAT_011b6d70;
-extern __m128 DAT_01267e30;
+extern __m128 hkVector4Util_hkAabbUint32MaxVal; // src: XBOX_RETAIL_PDB 0x8303b480 (old: DAT_011b6d70)
+extern __m128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 
 struct SweepAabb { __declspec(align(16)) Vec4 m_kMinimumCorner; Vec4 m_kMaximumCorner; };
@@ -854,12 +854,12 @@ struct SweepCls {
 int SweepCls::hkp3AxisSweep_addObject(void* object, const SweepAabb& aabbIn, int newPairs)
 {
     SweepAabbInt out;
-    const __m128 maxVal = DAT_011b6d70;
+    const __m128 maxVal = hkVector4Util_hkAabbUint32MaxVal;
     {
         __m128 v = _mm_add_ps(m_kVectorAt40.getQuad(), aabbIn.m_kMinimumCorner.getQuad());
         v = _mm_mul_ps(v, m_vScale.getQuad());
         v = _mm_min_ps(v, maxVal);
-        v = _mm_max_ps(v, DAT_01267e30);
+        v = _mm_max_ps(v, hkVector4Zero);
         __declspec(align(16)) Vec4 t(v);
         const float* f = (const float*)&t;
         out.m_min0 = fnv_FloatToInt(f[0]);
@@ -871,7 +871,7 @@ int SweepCls::hkp3AxisSweep_addObject(void* object, const SweepAabb& aabbIn, int
         __m128 v = _mm_add_ps(m_kVectorAt50.getQuad(), aabbIn.m_kMaximumCorner.getQuad());
         v = _mm_mul_ps(v, m_vScale.getQuad());
         v = _mm_min_ps(v, maxVal);
-        v = _mm_max_ps(v, DAT_01267e30);
+        v = _mm_max_ps(v, hkVector4Zero);
         __declspec(align(16)) Vec4 t(v);
         const float* f = (const float*)&t;
         out.m_max0 = fnv_FloatToInt(f[0]);
@@ -905,7 +905,7 @@ struct S_00d112c0_Marker {
     int m_uiItemCount;
     int m_iCapacityState;
 };
-struct S_00d112c0 {
+struct hkp3AxisSweep_View6 { // src: XBOX_RETAIL_PDB 0x829f1bf0 (old: S_00d112c0)
     int unk0;
     int unk4;
     int unk8;
@@ -975,7 +975,7 @@ inline void clear(hkUint32* bits, int i) {
 // src: XBOX_PDB 0x00d112c0
 // pdb: hkp3AxisSweep::setBitsBasedOnXInterval | hkp3AxisSweep.obj | retail, upstream name already matches, high
 // pdb params: numNodes, x_value, queryNode, queryNodeIndex, bitField
-void S_00d112c0::hkp3AxisSweep_setBitsBasedOnXInterval(int numNodes, int x_value, const S_00d112c0_Node* queryNode, hkUint16 queryNodeIndex, hkUint32* bitField)
+void hkp3AxisSweep_View6::hkp3AxisSweep_setBitsBasedOnXInterval(int numNodes, int x_value, const S_00d112c0_Node* queryNode, hkUint16 queryNodeIndex, hkUint32* bitField)
 {
     unsigned minX = queryNode->m_min0;
     unsigned maxX = queryNode->m_max0;
@@ -1934,7 +1934,7 @@ inline void S159a0_memClear16(void* dst, int numQuads)
         _mm_store_ps((float*)d++, zero);
 }
 
-struct S159a0_Sweep {
+struct hkp3AxisSweep_View { // src: XBOX_RETAIL_PDB 0x829f5478 (old: S159a0_Sweep)
     int unk00; int unk04; int unk08; int unk0c;
     __m128 unk10; __m128 unk20; __m128 unk30;
     __m128 m_kVectorAt40; __m128 m_kVectorAt50; __m128 m_vScale;
@@ -1953,7 +1953,7 @@ inline void S159a0_test(S159a0_Node* n, int k, const S159a0_Node& q, hkArrayBase
         arr.m_data[arr.m_iElementCount++] = &n[k];
 }
 
-__forceinline void S159a0_Sweep::querySingleAabbSub(unsigned int* handle, const unsigned int* bitField, const unsigned int* bitFieldEnd, const S159a0_Node& queryNode, hkArrayBase<S159a0_Node*>& out)
+__forceinline void hkp3AxisSweep_View::querySingleAabbSub(unsigned int* handle, const unsigned int* bitField, const unsigned int* bitFieldEnd, const S159a0_Node& queryNode, hkArrayBase<S159a0_Node*>& out)
 {
     const unsigned int* b = bitField;
     S159a0_Node* nodes = &m_kNodeCollection[0];
@@ -1980,7 +1980,7 @@ __forceinline void S159a0_Sweep::querySingleAabbSub(unsigned int* handle, const 
 // pdb: hkp3AxisSweep::calcAabbCache | hkp3AxisSweep.obj | retail, vtable slot, high
 // pdb params: aabb, AabbCacheOut
 // pdb locals: overlaps
-void S159a0_Sweep::hkp3AxisSweep_calcAabbCache(const S159a0_Aabb& aabb, PairArray& AabbCacheOut)
+void hkp3AxisSweep_View::hkp3AxisSweep_calcAabbCache(const S159a0_Aabb& aabb, PairArray& AabbCacheOut)
 {
     // Preserve the original explicit initialization without invoking the array constructor.
     void* overlappingStorage[sizeof(hkArrayBase<S159a0_Node*>) / sizeof(void*)];
@@ -2245,7 +2245,7 @@ static __forceinline void S16c50_calcCurDist(int axis, S16c50_Vec4& curDist, con
     curDist(axis) = ep->m_uiFilterValue * invDir(axis) - start(axis);
 }
 
-struct S16c50_Sweep {
+struct hkp3AxisSweep_View5 { // src: XBOX_RETAIL_PDB 0x829f9540 (old: S16c50_Sweep)
     int unk00, unk04, unk08, unk0c;
     int unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c;
@@ -2282,7 +2282,7 @@ struct S16c50_Sweep {
 // pdb: hkp3AxisSweep::castAabb | hkp3AxisSweep.obj | retail, upstream name already matches, high
 // pdb params: input, collector
 // pdb locals: fromMin, forwardFlags, invScale, invOffsetMax, curDistanceMax, aabbMax, epMin, epMax, invOffsetMin, fromMax, aabbMin, startEpMax, direction, startEpMin, reverseFlags, curDistanceMin, dummy0, assertBuf, ostr, dir, dummy, endPt
-void S16c50_Sweep::hkp3AxisSweep_castAabb(const S16c50_CastAabbInput& input, S16c50_Collector& collector) const
+void hkp3AxisSweep_View5::hkp3AxisSweep_castAabb(const S16c50_CastAabbInput& input, S16c50_Collector& collector) const
 {
     S16c50_Vec4 fromMin; fromMin.setSub4(input.m_vFrom, input.m_vHalfExtents);
     S16c50_Vec4 fromMax; fromMax.setAdd4(input.m_vFrom, input.m_vHalfExtents);
@@ -2949,7 +2949,7 @@ struct SortArr15 {
     int hkp3AxisSweep_hkpBpAxis_insertTail(void* base, int idx, void* newNodes, int numNewEndPoints);
     int MergeSortedEndpoints(void* base, int out, void* ptr, int savedN);
     int MergeEndpointRangesBackward(void* base, int out, void* ptr, int savedN);
-    int ProcessEntries_00d19ef0(void* base, int out, void* ptr, int savedN);
+    int hkp3AxisSweep_hkpBpAxis_mergeRest(void* base, int out, void* ptr, int savedN);
 };
 void* SortArr15::LowerBoundEntry(void* begin,void* end,int thresh) {
  Endpoint* first=(Endpoint*)begin;Endpoint* last=(Endpoint*)end;
@@ -3205,7 +3205,7 @@ void Sweep15::hkp3AxisSweep_addObjectBatch(In1* addObjectList, In2* addAabbList,
     }
     axes[0].MergeSortedEndpoints(baseA0, outArr[0], b1.data, endPointCount);
     axes[1].MergeEndpointRangesBackward(baseA0, outArr[1], b2.data, endPointCount);
-    axes[2].ProcessEntries_00d19ef0(baseA0, outArr[2], b3.data, endPointCount);
+    axes[2].hkp3AxisSweep_hkpBpAxis_mergeRest(baseA0, outArr[2], b3.data, endPointCount);
     if(m_iMarkerCount) {
         for(int i=0;i<m_iMarkerCount;++i) {
             SweepBatchNode& node=arrA0.data[m_pOverlappingMarkerInfo[i].node];

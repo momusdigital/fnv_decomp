@@ -3,7 +3,7 @@
 
 #include "../../../include/CalmEffect.h"
 
-// Calls ClearCasterIfMatch on the caster; if it returns true, dispels the effect and returns that result.
+// Calls ActiveEffect_RevertActiveEffectList_2 on the caster; if it returns true, dispels the effect and returns that result.
 // @fnv 0x0080ba50
 // src: XBOX_PDB 0x0080ba50
 // pdb: TurnUndeadEffect::CheckDeletedCaster | TurnUndeadEffect.obj | retail, vtable slot, high
@@ -11,7 +11,7 @@
 // pdb locals: bresult
 bool __thiscall CalmEffect::AbsorbEffect_CheckDeletedCaster(MagicCaster* apCaster)
 {
-    bool result = ClearCasterIfMatch(apCaster);
+    bool result = ActiveEffect_RevertActiveEffectList_2(apCaster);
     if (result)
         Dispel(true);
     return result;
@@ -19,17 +19,17 @@ bool __thiscall CalmEffect::AbsorbEffect_CheckDeletedCaster(MagicCaster* apCaste
 
 // Allocates a CalmEffect from the caster, spell and effect, copies its state, and returns it.
 // @fnv 0x0080a930
-// src: XBOX_PDB 0x0080a930
+// src: XBOX_RETAIL_PDB 0x825c1c60 (was XBOX_PDB)
 // pdb: CalmEffect::Copy | CalmEffect.obj | retail, vtable slot, high
 // pdb locals: presult
-CalmEffect* CalmEffect::Copy_0080a930()
+CalmEffect* CalmEffect::CalmEffect_Copy()
 {
     CalmEffect* presult = new CalmEffect(m_pEffectInstance, pSpell, pEffect);
     CopyData(presult);
     return presult;
 }
 
-struct FUN_00483710_Class
+struct TutorialMenu_View15 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: FUN_00483710_Class)
 {
     void FUN_00483710();
 };
@@ -302,24 +302,24 @@ struct FUN_0080abf0_Target
     virtual void v41c();
     virtual void v420();
     virtual void v424();
-    virtual FUN_00483710_Class* v428();
+    virtual TutorialMenu_View15* v428();
 };
 
-struct FUN_00822b40_Class
+struct MagicTarget_View10 // src: XBOX_RETAIL_PDB 0x825d7330 (old: FUN_00822b40_Class)
 {
-    FUN_0080abf0_Target* FUN_00822b40();
+    FUN_0080abf0_Target* MagicTarget_GetTargetAsActor();
 };
 
 
 
 // @fnv 0x0080abf0
-// src: XBOX_PDB 0x0080abf0
+// src: XBOX_RETAIL_PDB 0x825c1be8 (was XBOX_PDB)
 // pdb: CalmEffect::Finish | CalmEffect.obj | retail, vtable slot, high
 // pdb locals: ptarget
-void CalmEffect::Finish_0080abf0()
+void CalmEffect::CalmEffect_Finish()
 {
     ApplyEffect();
-    FUN_0080abf0_Target* target = ActiveEffect::FUN_0059bb30() ? ((FUN_00822b40_Class*)ActiveEffect::FUN_0059bb30())->FUN_00822b40() : 0;
+    FUN_0080abf0_Target* target = ActiveEffect::FUN_0059bb30() ? ((MagicTarget_View10*)ActiveEffect::FUN_0059bb30())->MagicTarget_GetTargetAsActor() : 0;
     if (target && target->v428())
     {
         target->v428()->FUN_00483710();
@@ -517,32 +517,32 @@ struct FUN_0080a9e0_Effect
     virtual bool vf0BA();
 };
 
-struct FUN_0080a9e0_Caster
+struct MagicTarget_View6 // src: XBOX_RETAIL_PDB 0x825d7330 (old: FUN_0080a9e0_Caster)
 {
-    FUN_0080a9e0_Effect* FUN_00822b40();
+    FUN_0080a9e0_Effect* MagicTarget_GetTargetAsActor();
 };
 
-struct FUN_0080a9e0_Helper
+struct Actor_View36 // src: XBOX_DEBUG_PDB 0x825ad250 (old: FUN_0080a9e0_Helper)
 {
     bool Actor_IsInCombat();
-    unsigned short GetLevel_0087f9f0();
+    unsigned short Actor_GetLevel();
 };
 
 bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned short a, float b);
 
 
 // @fnv 0x0080a9e0
-// src: XBOX_PDB 0x0080a9e0
+// src: XBOX_RETAIL_PDB 0x825c19d0 (was XBOX_PDB)
 // pdb: CalmEffect::CheckTarget | CalmEffect.obj | retail, vtable slot, high
 // pdb params: apTarget
 // pdb locals: pactor
-bool CalmEffect::CheckTarget_0080a9e0(MagicCaster* apTarget)
+bool CalmEffect::CheckTarget(MagicCaster* apTarget)
 {
     FUN_0080a9e0_Effect* pEffect;
-    pEffect = (apTarget != 0) ? ((FUN_0080a9e0_Caster*)apTarget)->FUN_00822b40() : 0;
-    if (pEffect != 0 && !pEffect->vf08B(false) && !pEffect->vf0BA() && ((FUN_0080a9e0_Helper*)pEffect)->Actor_IsInCombat())
+    pEffect = (apTarget != 0) ? ((MagicTarget_View6*)apTarget)->MagicTarget_GetTargetAsActor() : 0;
+    if (pEffect != 0 && !pEffect->vf08B(false) && !pEffect->vf0BA() && ((Actor_View36*)pEffect)->Actor_IsInCombat())
     {
-        if (MagicFormulas_CheckTargetLevelMagnitude(((FUN_0080a9e0_Helper*)pEffect)->GetLevel_0087f9f0(),
+        if (MagicFormulas_CheckTargetLevelMagnitude(((Actor_View36*)pEffect)->Actor_GetLevel(),
                          GetFloatAtOffset1C()))
         {
             return true;
@@ -551,7 +551,7 @@ bool CalmEffect::CheckTarget_0080a9e0(MagicCaster* apTarget)
     return false;
 }
 
-struct FUN_0080aa90_Ret
+struct CombatController_View10 // src: XBOX_DEBUG_PDB 0x82d2f9e0 (old: FUN_0080aa90_Ret)
 {
     void StartCalmed();
 };
@@ -824,26 +824,26 @@ struct FUN_0080aa90_Obj
     virtual void v263();
     virtual void v264();
     virtual void v265();
-    virtual FUN_0080aa90_Ret* Virt266();
+    virtual CombatController_View10* Virt266();
 };
 
-struct FUN_0080aa90_Holder
+struct MagicTarget_View7 // src: XBOX_RETAIL_PDB 0x825d7330 (old: FUN_0080aa90_Holder)
 {
-    FUN_0080aa90_Obj* FUN_00822b40();
+    FUN_0080aa90_Obj* MagicTarget_GetTargetAsActor();
 };
 
 
 // Starts the value modifier, then stops the target actor moving when its process is available.
 // @fnv 0x0080aa90
-// src: XBOX_PDB 0x0080aa90
+// src: XBOX_RETAIL_PDB 0x825c1aa0 (was XBOX_PDB)
 // pdb: CalmEffect::Start | CalmEffect.obj | retail, vtable slot, high
 // pdb locals: ptarget
-void CalmEffect::Start_0080aa90()
+void CalmEffect::CalmEffect_Start()
 {
     FUN_0080aa90_Obj* pObject;
 
     ValueModifierEffect::Start();
-    pObject = ActiveEffect::FUN_0059bb30() != 0 ? ((FUN_0080aa90_Holder*)ActiveEffect::FUN_0059bb30())->FUN_00822b40() : 0;
+    pObject = ActiveEffect::FUN_0059bb30() != 0 ? ((MagicTarget_View7*)ActiveEffect::FUN_0059bb30())->MagicTarget_GetTargetAsActor() : 0;
     if (pObject != 0)
     {
         if (pObject->Virt266() != 0)
@@ -1123,25 +1123,25 @@ struct FUN_0080ab10_obj
     virtual void v264();
     virtual void v265();
     virtual FUN_0080ab10_obj* v266();
-    unsigned char FUN_0047c850();
-    FUN_0080ab10_obj* FUN_00822b40();
+    unsigned char TESActorBaseData_GetCanBeAllRaces();
+    FUN_0080ab10_obj* MagicTarget_GetTargetAsActor();
 };
 
 
 // @fnv 0x0080ab10
-// src: XBOX_PDB 0x0080ab10
+// src: XBOX_RETAIL_PDB 0x825c1b18 (was XBOX_PDB)
 // pdb: CalmEffect::Update | CalmEffect.obj | retail, vtable slot, high
 // pdb params: afSecondsElapsed
 // pdb locals: ptarget, bcalmed
-void CalmEffect::Update_0080ab10(float afSecondsElapsed)
+void CalmEffect::CalmEffect_Update(float afSecondsElapsed)
 {
     unsigned char flag;
     FUN_0080ab10_obj* obj;
     ValueModifierEffect::Update(afSecondsElapsed);
-    obj = (ActiveEffect::FUN_0059bb30() != 0) ? ((FUN_0080ab10_obj*)ActiveEffect::FUN_0059bb30())->FUN_00822b40() : 0;
+    obj = (ActiveEffect::FUN_0059bb30() != 0) ? ((FUN_0080ab10_obj*)ActiveEffect::FUN_0059bb30())->MagicTarget_GetTargetAsActor() : 0;
     if (obj != 0)
     {
-        flag = (obj != 0 && obj->v266() != 0) ? obj->v266()->FUN_0047c850() : (unsigned char)1;
+        flag = (obj != 0 && obj->v266() != 0) ? obj->v266()->TESActorBaseData_GetCanBeAllRaces() : (unsigned char)1;
         if (obj->v139(0) || obj->v186() || !flag)
         {
             this->Dispel(false);

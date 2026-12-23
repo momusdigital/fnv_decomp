@@ -29,11 +29,11 @@ NiShaderFactory* __fastcall DestroyShaderFactory(NiShaderFactory* pkFactory, voi
     return pkFactory;
 }
 
-extern char const* const g_0126f9ac_arg1;
+extern char const* const NiD3DPixelShader_ms_RTTI_arg1;
 // @fnv 0x00e89830
 const NiRTTI* NiD3DShaderProgram::GetRTTI() const
 {
-    return (const NiRTTI*)&g_0126f9ac_arg1;
+    return (const NiRTTI*)&NiD3DPixelShader_ms_RTTI_arg1;
 }
 
 int __cdecl NiBinaryStream_DoByteSwap(void*, unsigned int, void*, void*);
@@ -149,9 +149,9 @@ struct SpawnedArgBase : public NiRefObject
     }
 };
 
-struct FUN_00e897d0 : public SpawnedArgBase
+struct NiD3DShaderProgram_View : public SpawnedArgBase // src: EXE 0x010ef73c (old: FUN_00e897d0)
 {
-    virtual ~FUN_00e897d0() throw();
+    virtual ~NiD3DShaderProgram_View() throw();
     virtual void DeleteThis();
     int m_unk0C;
     int m_unk10;
@@ -161,15 +161,16 @@ struct FUN_00e897d0 : public SpawnedArgBase
     int m_unk20;
     int m_unk24;
     int m_unk28;
-    FUN_00e897d0(int pkRenderer, int eType) throw();
+    NiD3DShaderProgram_View(int pkRenderer, int eType) throw();
     void Init(int pkD3DRenderer);
 };
 
 // Constructs the object from a base argument and a1, zeroes eight fields, then calls Init(a1).
 // @fnv 0x00e897d0
+// src: XBOX_RETAIL_PDB 0x827df9d0
 // pdb: NiD3DShaderProgram::NiD3DShaderProgram | NiD3DShaderProgram.obj | retail, call graph, high
 // pdb params: pkRenderer, eType
-FUN_00e897d0::FUN_00e897d0(int pkRenderer, int eType) throw() : SpawnedArgBase(eType)
+NiD3DShaderProgram_View::NiD3DShaderProgram_View(int pkRenderer, int eType) throw() : SpawnedArgBase(eType)
 {
     m_unk0C = 0;
     m_unk10 = 0;
@@ -270,16 +271,16 @@ int __stdcall _return0(int unk08)
     return 0;
 }
 
-extern int DAT_010a2148;
-extern int DAT_0101dce4;
+extern int NiGlobalConstantEntry_vftable; // src: EXE 0x010a2148 (old: DAT_010a2148)
+extern int NiRefObject_vftable; // src: EXE 0x0101dce4 (old: DAT_0101dce4)
 extern void* DAT_0109b220;
-extern int DAT_011f4400;
+extern int NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 
 typedef int(__stdcall* FUN_00aa0190_Decrement)(void*);
 extern FUN_00aa0190_Decrement DAT_00fdf1c4;
 
-void __cdecl _NiFree_00aa10f0(void* p);
-void __cdecl FUN_00aa1460(void* p, unsigned int size);
+void __cdecl _NiFree_2(void* p);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int size);
 
 // @fnv 0x00aa0190
 // pdb: NiGlobalConstantEntry::~NiGlobalConstantEntry | NiShaderFactory.obj | retail, object-file run extension, low
@@ -287,8 +288,8 @@ void __cdecl FUN_00aa1460(void* p, unsigned int size);
 void* __thiscall NiGlobalConstantEntry::Destroy(int aiFlags)
 {
     void* saved = m_pvDataSource;
-    *(int**)this = &DAT_010a2148;
-    _NiFree_00aa10f0(saved);
+    *(int**)this = &NiGlobalConstantEntry_vftable;
+    _NiFree_2(saved);
 
     void* head = m_kKey.m_kHandle;
     FUN_00aa0190_Decrement decrement = DAT_00fdf1c4;
@@ -297,12 +298,12 @@ void* __thiscall NiGlobalConstantEntry::Destroy(int aiFlags)
         decrement(static_cast<char*>(head) - 8);
     }
 
-    *(int**)this = &DAT_0101dce4;
-    decrement(&DAT_011f4400);
+    *(int**)this = &NiRefObject_vftable;
+    decrement(&NiRefObject_ms_uiObjects);
 
     if ((aiFlags & 1) != 0)
     {
-        FUN_00aa1460(this, 0x18);
+        NiMemObject_OperatorDelete(this, 0x18);
     }
 
     return this;

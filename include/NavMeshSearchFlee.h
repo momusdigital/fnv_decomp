@@ -24,16 +24,16 @@ class NavMeshSearchFlee : public AStarSearch<NavMeshSearchNode, NavMeshSearchLin
 public:
     virtual ~NavMeshSearchFlee();
     virtual bool ExpandNode(Node* apNode, NodeArray* apRetNodes);
-    virtual bool IsNodeValid(const SearchNode* apNode);
+    virtual bool IsGoalNode(const SearchNode* apNode);
 
     void* DestroyIfFlagged(unsigned int flags);
     const SearchNode* GetFieldAt2050();
-    void SetNodeFleeCost(SearchNode* apNode, NavMesh* apNavMesh, unsigned short aiTriangle);
-    unsigned int GetKeyForNode_006a94f0(NavMesh*, unsigned short);
-    unsigned int GetKeyForNode_006a94f0();
-    SearchNode* FUN_006a7c90(unsigned int, const FleeStartNode*, float);
-    bool FUN_006a7d60(FleePath*, unsigned int, bool);
-    SearchResult FUN_006a7e00(unsigned int, NavMesh*, unsigned short, float, Node**);
+    void NavMeshSearchFlee_SetNodeData(SearchNode* apNode, NavMesh* apNavMesh, unsigned short aiTriangle);
+    unsigned int NavMeshSearchFlee_GetKeyForNode(NavMesh*, unsigned short);
+    unsigned int NavMeshSearchFlee_GetKeyForNode();
+    SearchNode* AStarSearch_AddStartNode(unsigned int, const FleeStartNode*, float);
+    bool AStarSearch_Search(FleePath*, unsigned int, bool);
+    SearchResult AStarSearch_GetOrCreateAStarNode(unsigned int, NavMesh*, unsigned short, float, Node**);
     bool BuildNodePath(PathingRequest* apRequest, const FleeStartNode* aStartNode,
                          FleePath* apReturnNodeArray, unsigned int apReturnLinkArray);
 

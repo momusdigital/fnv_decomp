@@ -29,7 +29,7 @@ public:
     static unsigned int ms_uiSecondValue;
 
     void BSCriticalSection_Enter(unsigned int threadID);
-    void FUN_004538c0();
+    void BSCriticalSection_Leave();
     bool BSSpinLock_TryLock();
     void BSSpinLock_Unlock();
     void BSSpinLock_Lock(char* name);

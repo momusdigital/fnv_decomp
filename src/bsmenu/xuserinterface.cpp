@@ -32,12 +32,12 @@ struct Controls
 };
 
 
-extern SettingBool DAT_011deb3c;
-extern LockObj DAT_011f6394;
-extern SettingStr DAT_011d12b4;
-extern SettingStr DAT_011d0cb4;
-extern SettingStr DAT_011d06f4;
-extern OSGlobals* DAT_011dea0c;
+extern SettingBool bBlockMessageBoxes; // src: XBOX_RETAIL_PDB 0x83029f3c (old: DAT_011deb3c)
+extern LockObj appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
+extern SettingStr pYesToAllText; // src: XBOX_RETAIL_PDB 0x83018128 (old: DAT_011d12b4)
+extern SettingStr pYesText; // src: XBOX_RETAIL_PDB 0x83018110 (old: DAT_011d0cb4)
+extern SettingStr pNoText; // src: XBOX_RETAIL_PDB 0x8301811c (old: DAT_011d06f4)
+extern OSGlobals* appMain; // src: XBOX_RETAIL_PDB 0x83077ddc (old: DAT_011dea0c)
 extern unsigned char DAT_011a3015;
 
 unsigned char __cdecl TESRenderer_GetFullScreen();
@@ -58,7 +58,7 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
     {
         signed char mode;
 
-        if (*DAT_011deb3c.Bool())
+        if (*bBlockMessageBoxes.Bool())
         {
             signed char type = flags & 0xf;
             signed char ret;
@@ -74,9 +74,9 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
             return ret;
         }
 
-        DAT_011f6394.Lock();
+        appTimer.Lock();
         mode = flags & 0xf;
-        if (DAT_011a3015 && DAT_011dea0c && DAT_011dea0c->GetInputControls())
+        if (DAT_011a3015 && appMain && appMain->GetInputControls())
         {
             DAT_011a3015 = 0;
             {
@@ -90,10 +90,10 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
             switch (mode)
             {
             case 3:
-                b = DAT_011d12b4.String();
+                b = pYesToAllText.String();
             case 4:
-                c = DAT_011d0cb4.String();
-                d = DAT_011d06f4.String();
+                c = pYesText.String();
+                d = pNoText.String();
                 break;
             }
 
@@ -102,10 +102,10 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
             {
                 if (!TESRenderer_GetFullScreen() || !TESRenderer_GetHWND())
                 {
-                    if (DAT_011dea0c && GetCurrentThreadId() != DAT_011dea0c->GetThreadId() &&
-                        DAT_011dea0c->GetInputControls() && !DAT_011dea0c->GetInputControls()->Controls_IsMouseInBackground())
+                    if (appMain && GetCurrentThreadId() != appMain->GetThreadId() &&
+                        appMain->GetInputControls() && !appMain->GetInputControls()->Controls_IsMouseInBackground())
                     {
-                        DAT_011dea0c->GetInputControls()->RecreateDevice(1);
+                        appMain->GetInputControls()->RecreateDevice(1);
                     }
                     result = MessageBoxA(0, text, caption, flags);
                 }
@@ -129,17 +129,17 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
         {
             if (!TESRenderer_GetFullScreen() || !TESRenderer_GetHWND())
             {
-                if (DAT_011dea0c && GetCurrentThreadId() != DAT_011dea0c->GetThreadId() &&
-                    DAT_011dea0c->GetInputControls() && !DAT_011dea0c->GetInputControls()->Controls_IsMouseInBackground())
+                if (appMain && GetCurrentThreadId() != appMain->GetThreadId() &&
+                    appMain->GetInputControls() && !appMain->GetInputControls()->Controls_IsMouseInBackground())
                 {
-                    DAT_011dea0c->GetInputControls()->RecreateDevice(1);
+                    appMain->GetInputControls()->RecreateDevice(1);
                 }
                 result = MessageBoxA(0, text, caption, flags);
             }
         }
     }
 
-    DAT_011f6394.Unlock();
+    appTimer.Unlock();
     return result;
 }
 

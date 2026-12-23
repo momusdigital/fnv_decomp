@@ -7,7 +7,7 @@
 // pdb locals: spShaderDecl, pshader
 BSShader* VolumetricFogShader::CreateShader()
 {
-    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create(DAT_011f9508, 2, 1);
+    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create(BSShaderManager_pRenderer, 2, 1);
     unsigned int zero = 0;
     NiConsoleShaderDeclarationVTable* declarationVTable =
         reinterpret_cast<NiConsoleShaderDeclarationVTable*>(declaration);

@@ -1,58 +1,59 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/pathsmoother.cpp
 
-struct FUN_006ed4e0_shell
+struct PathSmoother_UniqueVert // src: XBOX_DEBUG_PDB 0x82986f00 (old: FUN_006ed4e0_shell)
 {
-    void ForwardCall_006ed510();
+    void PathSmoother_UniqueVert_Destructor();
     void* DestroyIfFlagged(unsigned int flags);
 };
 
 // Calls FUN_006ed510, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x006ed4e0
 // pdb: PathSmoother::UniqueVert::`scalar deleting destructor' | PathSmoother.obj | debug, object-file gap fill, medium
-void* FUN_006ed4e0_shell::DestroyIfFlagged(unsigned int flags)
+void* PathSmoother_UniqueVert::DestroyIfFlagged(unsigned int flags)
 {
-    ForwardCall_006ed510();
+    PathSmoother_UniqueVert_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_006f25d0_shell
+struct BSScrapArray_View87 // src: XBOX_DEBUG_PDB 0x8298dba8 (old: FUN_006f25d0_shell)
 {
-    void __thiscall FUN_006f25d0();
+    void __thiscall BSScrapArray_Destructor_16();
 };
 
-struct FUN_006ed510_shell
+struct PathSmoother_UniqueVert_View // src: XBOX_DEBUG_PDB 0x82986f48 (old: FUN_006ed510_shell)
 {
-    void __thiscall ForwardCall_006ed510();
+    void __thiscall PathSmoother_UniqueVert_Destructor();
 };
 
 // @fnv 0x006ed510
-// src: GUESS 0x006ed510 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82986f48
 // pdb: PathSmoother::UniqueVert::~UniqueVert | PathSmoother.obj | debug, object-file gap fill, medium
-void __thiscall FUN_006ed510_shell::ForwardCall_006ed510()
+void __thiscall PathSmoother_UniqueVert_View::PathSmoother_UniqueVert_Destructor()
 {
-    ((FUN_006f25d0_shell*)((char*)this + 0x2c))->FUN_006f25d0();
+    ((BSScrapArray_View87*)((char*)this + 0x2c))->BSScrapArray_Destructor_16();
 }
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
-    virtual ~GlobalObject_00869f00();
+    virtual ~BSSimpleArray_View();
     void Clear(bool);
 };
-struct FUN_006f25b0 : GlobalObject_00869f00
+struct BSSimpleArray_View135 : BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x8298dbf0 (old: FUN_006f25b0)
 {
-    ~FUN_006f25b0();
+    ~BSSimpleArray_View135();
 };
-struct FUN_006f25d0 : FUN_006f25b0
+struct BSScrapArray_View86 : BSSimpleArray_View135 // src: XBOX_DEBUG_PDB 0x8298dba8 (old: FUN_006f25d0)
 {
-    ~FUN_006f25d0();
+    ~BSScrapArray_View86();
 };
 // Destructor that calls Clear(true) on the global object.
 // @fnv 0x006f25d0
+// src: XBOX_DEBUG_PDB 0x8298dba8
 // pdb: BSScrapArray<PathSmoother::PathEdge *,1024>::~BSScrapArray<PathSmoother::PathEdge *,1024> | PathSmoother.obj | debug, call graph, medium
-FUN_006f25d0::~FUN_006f25d0()
+BSScrapArray_View86::~BSScrapArray_View86()
 {
     Clear(true);
 }
@@ -98,7 +99,7 @@ struct EntryTable
     ~EntryTable();
 };
 
-struct FUN_006ed220
+struct PathSmoother_View10 // src: XBOX_RETAIL_PDB 0x824d7528 (old: FUN_006ed220)
 {
     char pad00[0x30];
     EntryPool m_kEntryPool;
@@ -109,13 +110,14 @@ struct FUN_006ed220
     EntryArrayC m_kFreeC;
     EntryTable m_kTable;
 
-    ~FUN_006ed220();
+    ~PathSmoother_View10();
 };
 
 // @fnv 0x006ed220
+// src: XBOX_RETAIL_PDB 0x824d7528
 // pdb: PathSmoother::~PathSmoother | PathSmoother.obj | retail, call graph, high
 // pdb locals: i
-FUN_006ed220::~FUN_006ed220()
+PathSmoother_View10::~PathSmoother_View10()
 {
     for (unsigned int i = 0; i < m_kActive.FUN_0044ddc0(); i++)
     {
@@ -184,7 +186,7 @@ struct Gate
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
 };
 
-struct FUN_006ed530_cls
+struct PathSmoother_View // src: XBOX_RETAIL_PDB 0x824d8220 (old: FUN_006ed530_cls)
 {
     Gate* m_00;
     NodeA* m_04;
@@ -224,7 +226,7 @@ struct FUN_006ed530_cls
 // pdb: PathSmoother::SmoothPath | PathSmoother.obj | retail, upstream name already matches, high
 // pdb params: apRequest, aTriSolution, aLinks, aStartLocation, aGoalLocation, apSolution, apBadNodeArray, abAddNodesIfFail
 // pdb locals: bcanFit
-bool FUN_006ed530_cls::PathSmoother_SmoothPath(NodeA* apRequest, ArgObj* aTriSolution, ArgObj* aLinks, Triple* aStartLocation,
+bool PathSmoother_View::PathSmoother_SmoothPath(NodeA* apRequest, ArgObj* aTriSolution, ArgObj* aLinks, Triple* aStartLocation,
                                     Triple* aGoalLocation, int apSolution, Gate* apBadNodeArray, unsigned char abAddNodesIfFail)
 {
     bool bResult;

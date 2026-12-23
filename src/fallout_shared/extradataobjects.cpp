@@ -272,7 +272,7 @@ FNV_STATIC_ASSERT(offsetof(ExtraPatrolRefInUseData, User) == 12);
 // Placeholder per the approved address-naming scheme. 0x00432f30 is a
 // thiscall whose only statement invokes the BSExtraData base destructor on
 
-extern char* DAT_011c6444;
+extern char* InventoryChanges_pTempRef; // src: XBOX_RETAIL_PDB 0x83066afc (old: DAT_011c6444)
 
 
 
@@ -476,7 +476,7 @@ ExtraMultiBoundData::ExtraMultiBoundData() : BSExtraData(0x62)
 // @fnv 0x0042ce00
 char* ExtraSecuritronFace::GetPersonality()
 {
-    return DAT_011c6444;
+    return InventoryChanges_pTempRef;
 }
 // @fnv 0x00517360
 // pdb: ExtraLock::UnLockDoor | TESObjectCONT.obj | debug, call graph, medium
@@ -987,7 +987,7 @@ struct Animation
 typedef char _sizecheck_Animation[sizeof(Animation) == 316 ? 1 : -1];
 #endif
 #line 926
-struct FUN_004301b0_shell : public Animation
+struct Animation_View20 : public Animation // src: XBOX_DEBUG_PDB 0x824e7f08 (old: FUN_004301b0_shell)
 {
     unsigned short Animation_GetGroup(int);
 };
@@ -997,7 +997,7 @@ struct FUN_004301b0_shell : public Animation
 // src: XBOX_PDB 0x004301b0
 // pdb: ExtraAnimSave::ExtraAnimSave | ExtraDataObjects.obj | debug, object-file run extension, low
 // pdb params: apAnim
-unsigned short FUN_004301b0_shell::Animation_GetGroup(int aeSection)
+unsigned short Animation_View20::Animation_GetGroup(int aeSection)
 {
     int iIndex = aeSection;
     switch (aeSection)
@@ -1012,19 +1012,19 @@ unsigned short FUN_004301b0_shell::Animation_GetGroup(int aeSection)
     return ((unsigned short*)group)[iIndex];
 }
 
-extern int DAT_01015b58;
-struct FUN_004308f0_stub
+extern int ExtraLight_vftable; // src: EXE 0x01015b58 (old: DAT_01015b58)
+struct ExtraLight_View // src: XBOX_RETAIL_PDB 0x822885b8 (old: FUN_004308f0_stub)
 {
     void* ConstructExtraDataWithPointer(void* p);
 };
-// Constructs a BSExtraData with type 0x29, installs the vtable at DAT_01015b58, stores p at offset 0xc and returns this.
+// Constructs a BSExtraData with type 0x29, installs the vtable at ExtraLight_vftable, stores p at offset 0xc and returns this.
 // @fnv 0x004308f0
 // pdb: ExtraLight::ExtraLight | ExtraDataObjects.obj | debug, call graph, medium
 // pdb params: apLight
-void* FUN_004308f0_stub::ConstructExtraDataWithPointer(void* p)
+void* ExtraLight_View::ConstructExtraDataWithPointer(void* p)
 {
     reinterpret_cast<BSExtraData*>(this)->BSExtraData::BSExtraData(0x29);
-    *reinterpret_cast<int**>(this) = &DAT_01015b58;
+    *reinterpret_cast<int**>(this) = &ExtraLight_vftable;
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0xc) = p;
     return this;
 }
@@ -1061,9 +1061,9 @@ int __cdecl GetLockLevelMax(int aiDifficulty)
     return result;
 }
 
-extern int DAT_0101589c;
+extern int ExtraLock_vftable; // src: EXE 0x0101589c (old: DAT_0101589c)
 
-// Constructs a BSExtraData with type 0x2a, installs the vtable at DAT_0101589c and stores p at offset 0xc.
+// Constructs a BSExtraData with type 0x2a, installs the vtable at ExtraLock_vftable and stores p at offset 0xc.
 // @fnv 0x00430c70
 // pdb: ExtraLock::ExtraLock | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apLock
@@ -1088,7 +1088,7 @@ typedef char _sizecheck_ExtraLeveledCreature[sizeof(ExtraLeveledCreature) == 20 
 #endif
 #line 1022
 
-extern int DAT_01015b7c;
+extern int ExtraLeveledCreature_vftable; // src: EXE 0x01015b7c (old: DAT_01015b7c)
 
 // @fnv 0x004311f0
 // src: GUESS 0x004311f0 (confidence: medium)
@@ -1096,7 +1096,7 @@ extern int DAT_01015b7c;
 ExtraLeveledCreature* __fastcall BSExtraData_InitializeExtraCreatureData(ExtraLeveledCreature* pThis)
 {
     ((BSExtraData*)pThis)->BSExtraData::BSExtraData(0x2e);
-    *(void**)pThis = &DAT_01015b7c;
+    *(void**)pThis = &ExtraLeveledCreature_vftable;
     pThis->m_pCreatureBase = 0;
     pThis->pTemplate = 0;
     return pThis;
@@ -1117,7 +1117,7 @@ typedef char _sizecheck_ExtraMapMarker[sizeof(ExtraMapMarker) == 16 ? 1 : -1];
 #endif
 #line 1047
 
-extern int DAT_01015b88;
+extern int ExtraMapMarker_vftable; // src: EXE 0x01015b88 (old: DAT_01015b88)
 
 // Constructs an ExtraMapMarker: initializes the BSExtraData base with type 0x2c, sets its vtable, and stores the MapMarkerData pointer.
 // @fnv 0x00431360
@@ -1136,7 +1136,7 @@ typedef char _sizecheck_ExtraAudioMarker[sizeof(ExtraAudioMarker) == 16 ? 1 : -1
 #endif
 #line 1062
 
-extern int DAT_01015b94;
+extern int ExtraAudioMarker_vftable; // src: EXE 0x01015b94 (old: DAT_01015b94)
 
 struct PtrWrap
 {
@@ -1151,7 +1151,7 @@ struct PtrWrap
 ExtraAudioMarker* __fastcall ExtraAudioMarker_InitializeAudioData(ExtraAudioMarker* pThis, PtrWrap aData)
 {
     pThis->BSExtraData::BSExtraData(0x90);
-    *(int*)pThis = (int)&DAT_01015b94;
+    *(int*)pThis = (int)&ExtraAudioMarker_vftable;
     pThis->pAudioData = aData.p;
     return pThis;
 }
@@ -1178,7 +1178,7 @@ typedef char _sizecheck_ExtraContainerChanges[sizeof(ExtraContainerChanges) == 1
 #endif
 #line 1100
 
-extern int DAT_01015bb8;
+extern int ExtraContainerChanges_vftable; // src: EXE 0x01015bb8 (old: DAT_01015bb8)
 
 // Initializes an ExtraContainerChanges extra-data object with type 0x15, sets its vtable, and stores the given InventoryChanges pointer.
 // @fnv 0x00431830
@@ -1189,25 +1189,25 @@ ExtraContainerChanges::ExtraContainerChanges(InventoryChanges* apChanges) : BSEx
     pChanges = apChanges;
 }
 
-extern int DAT_010158e4;
-struct FUN_00431d10_stub
+extern int ExtraHealth_vftable; // src: EXE 0x010158e4 (old: DAT_010158e4)
+struct ExtraHealth_View2 // src: XBOX_RETAIL_PDB 0x82289140 (old: FUN_00431d10_stub)
 {
     void* ExtraHealth_ExtraHealth(float p);
 };
-// Constructs a BSExtraData of type 0x25, sets its vtable to DAT_010158e4 and stores the float p at offset 0xc, returning this.
+// Constructs a BSExtraData of type 0x25, sets its vtable to ExtraHealth_vftable and stores the float p at offset 0xc, returning this.
 // @fnv 0x00431d10
 // src: EXE 0x00431d10
 // pdb: ExtraHealth::ExtraHealth | ExtraDataObjects.obj | debug, call graph, medium
 // pdb params: afHealth
-void* FUN_00431d10_stub::ExtraHealth_ExtraHealth(float afValue)
+void* ExtraHealth_View2::ExtraHealth_ExtraHealth(float afValue)
 {
     reinterpret_cast<BSExtraData*>(this)->BSExtraData::BSExtraData(0x25);
-    *reinterpret_cast<int**>(this) = &DAT_010158e4;
+    *reinterpret_cast<int**>(this) = &ExtraHealth_vftable;
     *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xc) = afValue;
     return this;
 }
 
-extern int DAT_01015c54;
+extern int ExtraEncounterZone_vftable; // src: EXE 0x01015c54 (old: DAT_01015c54)
 
 
 // @fnv 0x00432e60
@@ -1217,9 +1217,9 @@ ExtraEncounterZone::ExtraEncounterZone() : BSExtraData(0x74)
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xc) = 0;
 }
 
-extern int DAT_01015c60;
+extern int ExtraUsedMarkers_vftable; // src: EXE 0x01015c60 (old: DAT_01015c60)
 
-// Constructs a BSExtraData with type 0x12, installs the vtable at DAT_01015c60, zeroes the field at offset 0xc, and returns pThis.
+// Constructs a BSExtraData with type 0x12, installs the vtable at ExtraUsedMarkers_vftable, zeroes the field at offset 0xc, and returns pThis.
 // @fnv 0x00432f00
 // pdb: ExtraUsedMarkers::ExtraUsedMarkers | ExtraDataObjects.obj | debug, upstream name already matches, high
 ExtraUsedMarkers::ExtraUsedMarkers() : BSExtraData(0x12)
@@ -1235,15 +1235,16 @@ struct BE
     virtual void v0();
 };
 
-struct FUN_004333a0 : BE
+struct ExtraEnableStateChildren_View : BE // src: EXE 0x01015c9c (old: FUN_004333a0)
 {
     SL m;
-    FUN_004333a0();
+    ExtraEnableStateChildren_View();
 };
 // Constructs the object, initializing its BE base with the value 0x38.
 // @fnv 0x004333a0
+// src: XBOX_DEBUG_PDB 0x824ecb40
 // pdb: ExtraEnableStateChildren::ExtraEnableStateChildren | ExtraDataObjects.obj | debug, call graph, high
-FUN_004333a0::FUN_004333a0() : BE(0x38)
+ExtraEnableStateChildren_View::ExtraEnableStateChildren_View() : BE(0x38)
 {}
 
 namespace fnv_00433530 {
@@ -1255,15 +1256,16 @@ struct BE
     virtual void v0();
 };
 
-struct FUN_00433530 : BE
+struct ExtraLinkedRefChildren_View : BE // src: XBOX_DEBUG_PDB 0x824ecd68 (old: FUN_00433530)
 {
     SL m;
-    FUN_00433530();
+    ExtraLinkedRefChildren_View();
 };
 // Constructs the object, initializing its BE base with the value 0x52 and default-constructing the SL member m.
 // @fnv 0x00433530
+// src: XBOX_DEBUG_PDB 0x824ecd68
 // pdb: ExtraLinkedRefChildren::ExtraLinkedRefChildren | ExtraDataObjects.obj | debug, call graph, high
-FUN_00433530::FUN_00433530() : BE(0x52)
+ExtraLinkedRefChildren_View::ExtraLinkedRefChildren_View() : BE(0x52)
 {}
 }  // namespace fnv_00433530
 
@@ -1303,7 +1305,7 @@ typedef char _sizecheck_ExtraMerchantContainer[sizeof(ExtraMerchantContainer) ==
 #endif
 #line 1217
 
-extern int DAT_01015e04;
+extern int ExtraMerchantContainer_vftable; // src: EXE 0x01015e04 (old: DAT_01015e04)
 
 // Constructs an ExtraMerchantContainer: initializes the BSExtraData base with type 0x3c, sets the vtable, and clears pContainer.
 // @fnv 0x00434fc0
@@ -1311,7 +1313,7 @@ extern int DAT_01015e04;
 ExtraMerchantContainer* __fastcall ExtraMerchantContainerCtor(ExtraMerchantContainer* pThis)
 {
     pThis->BSExtraData::BSExtraData(0x3c);
-    *(int**)pThis = &DAT_01015e04;
+    *(int**)pThis = &ExtraMerchantContainer_vftable;
     pThis->pContainer = 0;
     return pThis;
 }
@@ -1322,14 +1324,14 @@ typedef char _sizecheck_ExtraLevCreaModifier[sizeof(ExtraLevCreaModifier) == 16 
 #endif
 #line 1232
 
-extern int DAT_01015e10;
+extern int ExtraLevCreaModifier_vftable; // src: EXE 0x01015e10 (old: DAT_01015e10)
 
 // @fnv 0x00435040
 // pdb: ExtraLevCreaModifier::ExtraLevCreaModifier | ExtraDataObjects.obj | debug, call graph, medium
 ExtraLevCreaModifier* __fastcall ExtraLevCreaModifierCtor(ExtraLevCreaModifier* _this)
 {
     _this->BSExtraData::BSExtraData(0x1E);
-    *(int**)_this = &DAT_01015e10;
+    *(int**)_this = &ExtraLevCreaModifier_vftable;
     _this->m_iModifier = 4;
     return _this;
 }
@@ -1397,7 +1399,7 @@ typedef char _sizecheck_ExtraXTarget[sizeof(ExtraXTarget) == 16 ? 1 : -1];
 #endif
 #line 1295
 
-extern int DAT_01015e28;
+extern int ExtraXTarget_vftable; // src: EXE 0x01015e28 (old: DAT_01015e28)
 
 // Initializes an ExtraXTarget: constructs the BSExtraData base with type 0x44, sets its vtable, and clears pTarget.
 // @fnv 0x00435370
@@ -1405,7 +1407,7 @@ extern int DAT_01015e28;
 ExtraXTarget* __fastcall ConstructExtraXTarget(ExtraXTarget* pThis)
 {
     pThis->BSExtraData::BSExtraData(0x44);
-    *(int**)pThis = &DAT_01015e28;
+    *(int**)pThis = &ExtraXTarget_vftable;
     pThis->pTarget = 0;
     return pThis;
 }
@@ -1421,8 +1423,8 @@ typedef char _sizecheck_ExtraEmittanceSource[sizeof(ExtraEmittanceSource) == 16 
 ExtraEmittanceSource* __fastcall InitExtraEmittanceSource(ExtraEmittanceSource* this_ptr)
 {
     this_ptr->BSExtraData::BSExtraData(0x67);
-    extern int DAT_01015e34;
-    *(int**)this_ptr = &DAT_01015e34;
+    extern int ExtraEmittanceSource_vftable; // src: EXE 0x01015e34 (old: DAT_01015e34)
+    *(int**)this_ptr = &ExtraEmittanceSource_vftable;
     this_ptr->pSource = 0;
     return this_ptr;
 }
@@ -1466,10 +1468,10 @@ struct FUN_00437010_item
     int* p;
     char c;
 };
-struct FUN_00437010_node
+struct NiPoint3_View82 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_00437010_node)
 {
     FUN_00437010_item** _ref_006815c0();
-    FUN_00437010_node* _ref_00726070();
+    NiPoint3_View82* _ref_00726070();
 };
 // ExtraFactionChanges.h lacks the nonnegative-rank predicate.
 struct FactionRankPredicate : ExtraFactionChanges
@@ -1483,7 +1485,7 @@ struct FactionRankPredicate : ExtraFactionChanges
 // pdb locals: plist, pFacRank
 bool FactionRankPredicate::ContainsKey(TESFaction* key)
 {
-    FUN_00437010_node* n = reinterpret_cast<FUN_00437010_node*>(m_pFactionChanges);
+    NiPoint3_View82* n = reinterpret_cast<NiPoint3_View82*>(m_pFactionChanges);
     while (n != 0 && *n->_ref_006815c0() != 0)
     {
         FUN_00437010_item* pItem = *n->_ref_006815c0();
@@ -1494,20 +1496,20 @@ bool FactionRankPredicate::ContainsKey(TESFaction* key)
     return false;
 }
 
-struct FUN_00437240_Struct
+struct RADIO_DATA // src: XBOX_RETAIL_PDB 0x8228ae30 (old: FUN_00437240_Struct)
 {
     float f0;
     int i4;
     float f8;
     int iC;
 
-    void RADIO_DATA_Copy(FUN_00437240_Struct* other);
+    void RADIO_DATA_Copy(RADIO_DATA* other);
 };
 
 // Copies the four fields of other into this struct when other is non-null.
 // @fnv 0x00437240
 // src: XBOX_PDB 0x00437240
-void FUN_00437240_Struct::RADIO_DATA_Copy(FUN_00437240_Struct* pSource)
+void RADIO_DATA::RADIO_DATA_Copy(RADIO_DATA* pSource)
 {
     if (pSource)
     {
@@ -1526,14 +1528,14 @@ typedef char _sizecheck_ExtraSayToTopicInfo[sizeof(ExtraSayToTopicInfo) == 28 ? 
 #endif
 #line 1412
 
-extern int DAT_01015f48;
+extern int ExtraSayToTopicInfo_vftable; // src: EXE 0x01015f48 (old: DAT_01015f48)
 
 // @fnv 0x00437690
 // pdb: ExtraSayToTopicInfo::ExtraSayToTopicInfo | ExtraDataObjects.obj | debug, call graph, high
 ExtraSayToTopicInfo* __fastcall ExtraSayToTopicInfoConstructor(ExtraSayToTopicInfo* pThis)
 {
     pThis->BSExtraData::BSExtraData(0x75);
-    *(void**)pThis = &DAT_01015f48;
+    *(void**)pThis = &ExtraSayToTopicInfo_vftable;
     pThis->pInfo = 0;
     pThis->pTopic = 0;
     pThis->m_uiTopicInfoValue = 0;
@@ -1547,7 +1549,7 @@ typedef char _sizecheck_ExtraIgnoredBySandbox[sizeof(ExtraIgnoredBySandbox) == 1
 #endif
 #line 1429
 
-extern int DAT_01015f64;
+extern int ExtraIgnoredBySandbox_vftable; // src: EXE 0x01015f64 (old: DAT_01015f64)
 
 // Initializes a BSExtraData-derived object with type 0x80 and installs its vtable pointer.
 // @fnv 0x00437970
@@ -1555,7 +1557,7 @@ extern int DAT_01015f64;
 ExtraIgnoredBySandbox* ExtraIgnoredBySandbox::Initialize()
 {
     this->BSExtraData::BSExtraData(0x80);
-    *(int**)this = &DAT_01015f64;
+    *(int**)this = &ExtraIgnoredBySandbox_vftable;
     return this;
 }
 
@@ -1580,7 +1582,7 @@ bool __fastcall MobileObject_GetRunsInLow(FUN_00437bb0_Class* pThis)
     return pThis->val;
 }
 
-struct FUN_00437bd0_stub
+struct Actor_View34 // src: XBOX_DEBUG_PDB 0x824f2e40 (old: FUN_00437bd0_stub)
 {
     int GameSettingCollection_File();
     char Actor_IsUnConscious();
@@ -1588,12 +1590,12 @@ struct FUN_00437bd0_stub
 // @fnv 0x00437bd0
 // src: XBOX_PDB 0x00437bd0
 // pdb: Actor::IsUnConscious | ExtraDataObjects.obj | debug, upstream name already matches, high
-char FUN_00437bd0_stub::Actor_IsUnConscious()
+char Actor_View34::Actor_IsUnConscious()
 {
     return GameSettingCollection_File() == 3;
 }
 
-struct FUN_00437bf0_shell : public Actor
+struct Actor_View86 : public Actor // src: XBOX_DEBUG_PDB 0x824f2e78 (old: FUN_00437bf0_shell)
 {
     bool Actor_IsRestrained();
 };
@@ -1603,7 +1605,7 @@ int __fastcall GameSettingCollection_File(void*);
 // @fnv 0x00437bf0
 // src: XBOX_PDB 0x00437bf0
 // pdb: Actor::IsRestrained | ExtraDataObjects.obj | debug, upstream name already matches, high
-bool FUN_00437bf0_shell::Actor_IsRestrained()
+bool Actor_View86::Actor_IsRestrained()
 {
     return GameSettingCollection_File(this) == 5 ? true : false;
 }
@@ -1632,7 +1634,7 @@ struct PositionRotation
     NiPoint3 rot;
 };
 typedef char _sizecheck_FILE_POS_ROT[sizeof(PositionRotation) == 24 ? 1 : -1];
-struct FUN_00692710_shell : public PositionRotation
+struct FILE_POS_ROT_View : public PositionRotation // src: XBOX_DEBUG_PDB 0x824e87a0 (old: FUN_00692710_shell)
 {
     void PathingAvoidNode_PathingAvoidNode();
 };
@@ -1681,17 +1683,18 @@ struct ListX
     char d[12];
 };
 
-struct FUN_00433970_holder;
+struct ExtraActivateRef_View2;
 void __cdecl FreeActivateList(ListX*);
-struct FUN_00433970_holder : public BSExtraData
+struct ExtraActivateRef_View2 : public BSExtraData // src: EXE 0x01015ce4 (old: FUN_00433970_holder)
 {
     ListX l;
     ::BSStringT<char> s;
-    ~FUN_00433970_holder();
+    ~ExtraActivateRef_View2();
 };
 // @fnv 0x00433970
+// src: XBOX_DEBUG_PDB 0x824ed310
 // pdb: ExtraActivateRef::~ExtraActivateRef | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_00433970_holder::~FUN_00433970_holder()
+ExtraActivateRef_View2::~ExtraActivateRef_View2()
 {
     FreeActivateList(&l);
 }
@@ -1711,22 +1714,23 @@ ExtraLastFinishedSequence::ExtraLastFinishedSequence(const char* apName) : BSExt
     CopyBoundedString(name, n, apName);
 }
 
-struct NP_0081c630
+struct NiPointer_View69 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: NP_0081c630)
 {
-    NP_0081c630& operator=(void*);
+    NiPointer_View69& operator=(void*);
 };
-struct FUN_004357a0_holder : public BE
+struct ExtraOcclusionPlane_View : public BE // src: EXE 0x01015e64 (old: FUN_004357a0_holder)
 {
     GO m;
-    FUN_004357a0_holder();
+    ExtraOcclusionPlane_View();
     virtual void v0();
 };
-// Constructs the holder: initializes base BE with 0x71, constructs m with 0, then assigns 0 to m via NP_0081c630.
+// Constructs the holder: initializes base BE with 0x71, constructs m with 0, then assigns 0 to m via NiPointer_View69.
 // @fnv 0x004357a0
+// src: XBOX_RETAIL_PDB 0x8228bff0
 // pdb: ExtraOcclusionPlane::ExtraOcclusionPlane | ExtraDataObjects.obj | debug, call graph, medium
-FUN_004357a0_holder::FUN_004357a0_holder() : BE(0x71), m(0)
+ExtraOcclusionPlane_View::ExtraOcclusionPlane_View() : BE(0x71), m(0)
 {
-    ((NP_0081c630*)&m)->operator=(0);
+    ((NiPointer_View69*)&m)->operator=(0);
 }
 
 // @fnv 0x004379a0
@@ -1766,11 +1770,12 @@ struct DtorStandIn
 };
 struct DelStandIn
 {
-    void* FUN_00433940(unsigned int flags);
+    void* ExtraActivateRef_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00433940
+// src: XBOX_RETAIL_PDB 0x8228f848
 // pdb: ExtraActivateRef::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* DelStandIn::FUN_00433940(unsigned int flags)
+void* DelStandIn::ExtraActivateRef_ScalarDeletingDestructor(unsigned int flags)
 {
     ((DtorStandIn*)this)->FUN_0083dec0();
     if (flags & 1)
@@ -1787,10 +1792,10 @@ void* DelStandIn::FUN_00433940(unsigned int flags)
 // pdb params: apRef
 ExtraStartingPosition::ExtraStartingPosition(TESObjectREFR* apRef) : BSExtraData(0xf)
 {
-    reinterpret_cast<FUN_00692710_shell*>(&x)->PathingAvoidNode_PathingAvoidNode();
+    reinterpret_cast<FILE_POS_ROT_View*>(&x)->PathingAvoidNode_PathingAvoidNode();
     *reinterpret_cast<NiPoint3*>(&x) = *static_cast<const TESObjectREFR*>(apRef)->GetPos();
     // The approved header leaves the second position vector as opaque storage.
-    *reinterpret_cast<NiPoint3*>(&z + 1) = *apRef->FUN_00430830();
+    *reinterpret_cast<NiPoint3*>(&z + 1) = *apRef->TESObjectREFR_GetAngleOnReference();
 }
 
 // @fnv 0x00430dd0
@@ -1808,7 +1813,7 @@ typedef char _sizecheck_ExtraTeleport[sizeof(ExtraTeleport) == 16 ? 1 : -1];
 #endif
 #line 1682
 
-struct Dummy_00419220
+struct DoorTeleportData_View3 // src: XBOX_DEBUG_PDB 0x824c5550 (old: Dummy_00419220)
 {
     void* DeleteIfFlagged(int);
 };
@@ -1819,8 +1824,8 @@ extern unsigned int _data_011c16bc;
 // pdb: ExtraTeleport::~ExtraTeleport | ExtraDataObjects.obj | retail, upstream name already matches, high
 ExtraTeleport::~ExtraTeleport()
 {
-    Dummy_00419220* pOld = (Dummy_00419220*)data;
-    Dummy_00419220* pTemp = pOld;
+    DoorTeleportData_View3* pOld = (DoorTeleportData_View3*)data;
+    DoorTeleportData_View3* pTemp = pOld;
     pTemp ? pTemp->DeleteIfFlagged(1) : (void*)0;
 }
 
@@ -1999,29 +2004,29 @@ bool ExtraPatrolRefInUseData::GetCanBeUsedBy(void* apPotentialUser)
     return false;
 }
 
-struct FUN_0041ca90
+struct TESPackage_View29 // src: XBOX_DEBUG_PDB 0x824c9a58 (old: FUN_0041ca90)
 {
     int get();
 };
 // @fnv 0x0041ca90
-int FUN_0041ca90::get()
+int TESPackage_View29::get()
 {
     return *(signed char*)((char*)this + 0x20);
 }
 
-struct FUN_0042ff80_s
+struct BSSimpleArray_View234 // src: XBOX_DEBUG_PDB 0x824e6118 (old: FUN_0042ff80_s)
 {
     void ResetVirtualTableAndClear();
 };
-struct FUN_004303c0
+struct DismemberedLimb // src: XBOX_DEBUG_PDB 0x824e8168 (old: FUN_004303c0)
 {
     void run();
 };
 // @fnv 0x004303c0
 // pdb: DismemberedLimb::~DismemberedLimb | ExtraDataObjects.obj | debug, object-file run extension, low
-void FUN_004303c0::run()
+void DismemberedLimb::run()
 {
-    ((FUN_0042ff80_s*)((char*)this + 4))->ResetVirtualTableAndClear();
+    ((BSSimpleArray_View234*)((char*)this + 4))->ResetVirtualTableAndClear();
 }
 
 // pdb: class MapMarkerData, size 0x14 (here 0x1), 5 members
@@ -2046,13 +2051,13 @@ struct List_009e03e0
 {
     void RemoveAll();
 };
-struct FUN_00434fa0
+struct ExtraLitWaterRefs_View // src: XBOX_DEBUG_PDB 0x824ef2b0 (confidence: medium) (old: FUN_00434fa0)
 {
     void run();
 };
 // @fnv 0x00434fa0
 // pdb: ExtraLitWaterRefs::ClearReferenceData | ExtraDataObjects.obj | debug, object-file run extension, low
-void FUN_00434fa0::run()
+void ExtraLitWaterRefs_View::run()
 {
     ((List_009e03e0*)((char*)this + 0xc))->RemoveAll();
 }
@@ -2066,23 +2071,24 @@ ExtraXTarget::~ExtraXTarget()
 // pdb: ExtraEmittanceSource::~ExtraEmittanceSource | ExtraDataObjects.obj | debug, upstream name already matches, high
 ExtraEmittanceSource::~ExtraEmittanceSource()
 {
-    extern int DAT_01015e34;
-    *reinterpret_cast<int**>(this) = &DAT_01015e34;
+    extern int ExtraEmittanceSource_vftable; // src: EXE 0x01015e34 (old: DAT_01015e34)
+    *reinterpret_cast<int**>(this) = &ExtraEmittanceSource_vftable;
 }
 
 struct B006815c0
 {
     B006815c0();
 };
-struct FUN_006d5320
+struct TeleportLink_View // src: XBOX_DEBUG_PDB 0x82952170 (old: FUN_006d5320)
 {
     int a;
     B006815c0 b;
-    FUN_006d5320();
+    TeleportLink_View();
 };
 // @fnv 0x006d5320
+// src: XBOX_DEBUG_PDB 0x82952170
 // pdb: WORLD_LOCATION::WORLD_LOCATION | ExtraDataList.obj | debug, call graph, medium
-FUN_006d5320::FUN_006d5320()
+TeleportLink_View::TeleportLink_View()
 {}
 
 struct GarbageCollectorDeleteA
@@ -2100,16 +2106,17 @@ ExtraAnim::~ExtraAnim()
 namespace fnv_00430390 {
 void _Deallocate(void* p);
 
-struct FUN_004303c0
+struct DismemberedLimb // src: XBOX_DEBUG_PDB 0x824e8168 (old: FUN_004303c0)
 {
     void run();
-    void* FUN_00430390(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Runs the object's run() method, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00430390
+// src: XBOX_DEBUG_PDB 0x824e8168
 // pdb: DismemberedLimb::`scalar deleting destructor' | ExtraDataObjects.obj | debug, object-file run extension, low
-void* FUN_004303c0::FUN_00430390(unsigned int flags)
+void* DismemberedLimb::ScalarDeletingDestructor(unsigned int flags)
 {
     run();
     if (flags & 1)
@@ -2119,15 +2126,15 @@ void* FUN_004303c0::FUN_00430390(unsigned int flags)
 }  // namespace fnv_00430390
 
 
-struct FUN_00418f10
+struct REFR_LIGHT // src: XBOX_DEBUG_PDB 0x824c5220 (old: FUN_00418f10)
 {
-    ~FUN_00418f10();
+    ~REFR_LIGHT();
 };
 // @fnv 0x00430950
 // pdb: ExtraLight::~ExtraLight | ExtraDataObjects.obj | debug, upstream name already matches, high
 ExtraLight::~ExtraLight()
 {
-    delete *reinterpret_cast<FUN_00418f10**>(reinterpret_cast<char*>(this) + 0xc);
+    delete *reinterpret_cast<REFR_LIGHT**>(reinterpret_cast<char*>(this) + 0xc);
 }
 
 extern "C" void __cdecl _Deallocate(void*);
@@ -2137,8 +2144,9 @@ void __thiscall ExtraFollower::FUN_00430ea0()
 
 // Calls FUN_00430ea0, then frees this when flags has bit 0 set, and returns this.
 // @fnv 0x00430e70
+// src: XBOX_RETAIL_PDB 0x8228e780
 // pdb: ExtraFollower::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* __thiscall ExtraFollower::FUN_00430e70(unsigned int flags)
+void* __thiscall ExtraFollower::ExtraFollower_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00430ea0();
     if (flags & 1)
@@ -2159,16 +2167,16 @@ void* ExtraAudioMarker::FUN_004314f0(unsigned int flags)
     return this;
 }
 
-struct FUN_00419480
+struct AudioMarkerData_View3 // src: XBOX_DEBUG_PDB 0x824c5800 (old: FUN_00419480)
 {
-    ~FUN_00419480();
+    ~AudioMarkerData_View3();
 };
 
 // @fnv 0x00431520
 // pdb: ExtraAudioMarker::~ExtraAudioMarker | ExtraDataObjects.obj | debug, upstream name already matches, high
 ExtraAudioMarker::~ExtraAudioMarker()
 {
-    delete reinterpret_cast<FUN_00419480*>(pAudioData);
+    delete reinterpret_cast<AudioMarkerData_View3*>(pAudioData);
 }
 
 // pdb: class Date, size 0x4 (here 0x1), 2 members
@@ -2184,7 +2192,7 @@ ExtraAudioBuoyMarker::~ExtraAudioBuoyMarker()
     delete reinterpret_cast<Date*>(pData);
 }
 
-extern int DAT_01015bb8;
+extern int ExtraContainerChanges_vftable; // src: EXE 0x01015bb8 (old: DAT_01015bb8)
 
 // Destructor for a BSExtraData subclass that deletes its InventoryChanges pointer.
 // @fnv 0x00431890
@@ -2206,7 +2214,7 @@ ExtraOriginalReference::ExtraOriginalReference(TESObjectREFR* apRef) : BSExtraDa
 }
 
 namespace fnv_004322c0 {
-extern int DAT_01015bd0;
+extern int ExtraGhost_vftable; // src: EXE 0x01015bd0 (old: DAT_01015bd0)
 struct BE
 {
     BE(unsigned char);
@@ -2214,14 +2222,15 @@ struct BE
     void* pNext;
     unsigned char cType;
 };
-struct FUN_004322c0 : public BE
+struct ExtraGhost : public BE // src: XBOX_DEBUG_PDB 0x824eae90 (old: FUN_004322c0)
 {
-    FUN_004322c0();
-    virtual ~FUN_004322c0();
+    ExtraGhost();
+    virtual ~ExtraGhost();
 };
 // @fnv 0x004322c0
+// src: XBOX_DEBUG_PDB 0x824eae90
 // pdb: ExtraGhost::ExtraGhost | ExtraDataObjects.obj | debug, call graph, medium
-FUN_004322c0::FUN_004322c0() : BE(31)
+ExtraGhost::ExtraGhost() : BE(31)
 {}
 }  // namespace fnv_004322c0
 
@@ -2233,20 +2242,21 @@ struct BE
     void* pNext;
     unsigned char cType;
 };
-struct FUN_00432320 : public BE
+struct ExtraWornLeft_View : public BE // src: XBOX_RETAIL_PDB 0x82289718 (old: FUN_00432320)
 {
-    FUN_00432320();
-    virtual ~FUN_00432320();
+    ExtraWornLeft_View();
+    virtual ~ExtraWornLeft_View();
 };
 // Constructs a BE with type 23 by delegating to the BE(unsigned char) constructor.
 // @fnv 0x00432320
+// src: XBOX_RETAIL_PDB 0x82289718
 // pdb: ExtraWornLeft::ExtraWornLeft | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00432320::FUN_00432320() : BE(23)
+ExtraWornLeft_View::ExtraWornLeft_View() : BE(23)
 {}
 }  // namespace fnv_00432320
 
 namespace fnv_00432350 {
-extern int DAT_01015bf4;
+extern int ExtraCannotWear_vftable; // src: EXE 0x01015bf4 (old: DAT_01015bf4)
 
 class BE
 {
@@ -2254,22 +2264,23 @@ class BE
     BE(unsigned char);
 };
 
-struct FUN_00432350 : BE
+struct ExtraCannotWear_View : BE // src: XBOX_RETAIL_PDB 0x82289738 (old: FUN_00432350)
 {
-    FUN_00432350();
+    ExtraCannotWear_View();
 };
 
 // @fnv 0x00432350
+// src: XBOX_RETAIL_PDB 0x82289738
 // pdb: ExtraCannotWear::ExtraCannotWear | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00432350::FUN_00432350() : BE(0x3e)
+ExtraCannotWear_View::ExtraCannotWear_View() : BE(0x3e)
 {
-    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&DAT_01015bf4);
+    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&ExtraCannotWear_vftable);
 }
 }  // namespace fnv_00432350
 
-struct FUN_00425ff0
+struct MenuTopic_View2 // src: XBOX_DEBUG_PDB 0x824d5808 (old: FUN_00425ff0)
 {
-    ~FUN_00425ff0();
+    ~MenuTopic_View2();
 };
 
 // Clears the flag at offset 0x24 of pData and deletes pData.
@@ -2278,7 +2289,7 @@ struct FUN_00425ff0
 ExtraInfoGeneralTopic::~ExtraInfoGeneralTopic()
 {
     *reinterpret_cast<bool*>(reinterpret_cast<char*>(topic) + 0x24) = false;
-    delete reinterpret_cast<FUN_00425ff0*>(topic);
+    delete reinterpret_cast<MenuTopic_View2*>(topic);
 }
 
 // @fnv 0x004326c0
@@ -2300,11 +2311,11 @@ ExtraPackageStartLocation::ExtraPackageStartLocation(TESWorldSpace* apWorld, TES
 extern "C" int memcmp(const void*, const void*, size_t);
 
 // @fnv 0x00432770
-// src: XBOX_PDB 0x00432770
+// src: XBOX_RETAIL_PDB 0x82289998 (was XBOX_PDB)
 // pdb: ExtraPackageStartLocation::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraPackageStartLocation::Compare_00432770(BSExtraData* apCompare)
+bool ExtraPackageStartLocation::ExtraPackageStartLocation_Compare(BSExtraData* apCompare)
 {
     ExtraPackageStartLocation* pComp = dynamic_cast<ExtraPackageStartLocation*>(apCompare);
     if (pComp == 0)
@@ -2317,7 +2328,7 @@ bool ExtraPackageStartLocation::Compare_00432770(BSExtraData* apCompare)
 }
 
 namespace fnv_004327e0 {
-extern int DAT_01015938;
+extern int ExtraReferencePointer_vftable; // src: EXE 0x01015938 (old: DAT_01015938)
 
 class BE
 {
@@ -2325,18 +2336,19 @@ class BE
     BE(unsigned char);
 };
 
-struct FUN_004327e0 : BE
+struct ExtraReferencePointer_View2 : BE // src: XBOX_DEBUG_PDB 0x824eb760 (old: FUN_004327e0)
 {
     TESObjectREFR* pRef;
-    FUN_004327e0(TESObjectREFR*);
+    ExtraReferencePointer_View2(TESObjectREFR*);
 };
 
 // @fnv 0x004327e0
+// src: XBOX_DEBUG_PDB 0x824eb760
 // pdb: ExtraReferencePointer::ExtraReferencePointer | ExtraDataObjects.obj | debug, call graph, high
 // pdb params: apRef
-FUN_004327e0::FUN_004327e0(TESObjectREFR* a_refr) : BE(0x1c)
+ExtraReferencePointer_View2::ExtraReferencePointer_View2(TESObjectREFR* a_refr) : BE(0x1c)
 {
-    *reinterpret_cast<void**>(this) = &DAT_01015938;
+    *reinterpret_cast<void**>(this) = &ExtraReferencePointer_vftable;
     *reinterpret_cast<TESObjectREFR**>(reinterpret_cast<char*>(this) + 0xc) = a_refr;
 }
 }  // namespace fnv_004327e0
@@ -2360,19 +2372,20 @@ ExtraPlayerCrimeList::~ExtraPlayerCrimeList()
     delete *reinterpret_cast<fnv_00432b50::List_009e03e0**>(reinterpret_cast<char*>(this) + 0xC);
 }
 
-struct FUN_00432da0
+struct RagDollData_View4 // src: XBOX_DEBUG_PDB 0x824ebfa0 (old: FUN_00432da0)
 {
-    ~FUN_00432da0();
+    ~RagDollData_View4();
 };
-struct FUN_00432d10 : public BSExtraData
+struct ExtraRagDollData_View2 : public BSExtraData // src: EXE 0x01015c48 (old: FUN_00432d10)
 {
-    FUN_00432da0* pData;
-    virtual ~FUN_00432d10();
+    RagDollData_View4* pData;
+    virtual ~ExtraRagDollData_View2();
 };
 // Destructor for an extra-data object that deletes its owned pData pointer.
 // @fnv 0x00432d10
+// src: XBOX_DEBUG_PDB 0x824ebf28
 // pdb: ExtraRagDollData::~ExtraRagDollData | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_00432d10::~FUN_00432d10()
+ExtraRagDollData_View2::~ExtraRagDollData_View2()
 {
     delete pData;
 }
@@ -2444,11 +2457,11 @@ void* __thiscall ExtraLinkedRefChildren::FUN_004335a0(unsigned int flags)
 }
 
 // @fnv 0x00433670
-// src: XBOX_PDB 0x00433670
+// src: XBOX_RETAIL_PDB 0x8228a010 (was XBOX_PDB)
 // pdb: ExtraLinkedRef::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool __thiscall ExtraLinkedRef::Compare_00433670(BSExtraData* apCompare)
+bool __thiscall ExtraLinkedRef::ExtraLinkedRef_Compare(BSExtraData* apCompare)
 {
     ExtraLinkedRef* pcomp = dynamic_cast<ExtraLinkedRef*>(apCompare);
     if (!pcomp)
@@ -2460,13 +2473,14 @@ bool __thiscall ExtraLinkedRef::Compare_00433670(BSExtraData* apCompare)
 
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_00433830, then deallocates this if flags has bit 0 set, and returns this.
+// Calls ExtraActivateRefChildren_Destructor, then deallocates this if flags has bit 0 set, and returns this.
 
 // @fnv 0x00433800
+// src: XBOX_RETAIL_PDB 0x8228e9b0
 // pdb: ExtraActivateRefChildren::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* __thiscall ExtraActivateRefChildren::FUN_00433800(unsigned int flags)
+void* __thiscall ExtraActivateRefChildren::ExtraActivateRefChildren_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00433830();
+    ExtraActivateRefChildren_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -2477,7 +2491,7 @@ struct FUN_00433a00_list
     void* pHead;
 };
 void __cdecl FindContRecordByFormId(void* apArg, FUN_00433a00_list* apList);
-struct FUN_00433a00_t : public BSExtraData
+struct ExtraActivateRef_View3 : public BSExtraData // src: XBOX_DEBUG_PDB 0x824ed370 (old: FUN_00433a00_t)
 {
     FUN_00433a00_list kList;
     void ExtraActivateRef_GetData(void* apArg);
@@ -2487,7 +2501,7 @@ struct FUN_00433a00_t : public BSExtraData
 // src: COMMUNITY 0x00433a00
 // pdb: ExtraActivateRef::GetData | ExtraDataObjects.obj | debug, upstream name already matches, high
 // pdb params: apRef
-void FUN_00433a00_t::ExtraActivateRef_GetData(void* apArg)
+void ExtraActivateRef_View3::ExtraActivateRef_GetData(void* apArg)
 {
     FindContRecordByFormId(apArg, &kList);
 }
@@ -2517,11 +2531,11 @@ bool __thiscall ExtraPoison::IsDifferent(BSExtraData* apCompare)
 }
 
 // @fnv 0x00435540
-// src: XBOX_PDB 0x00435540
+// src: XBOX_RETAIL_PDB 0x8228a5c8 (was XBOX_PDB)
 // pdb: ExtraMultiBoundRef::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool ExtraMultiBoundRef::Compare_00435540(BSExtraData* apCompare)
+bool ExtraMultiBoundRef::ExtraMultiBoundRef_Compare(BSExtraData* apCompare)
 {
     ExtraMultiBoundRef* pcomp = dynamic_cast<ExtraMultiBoundRef*>(apCompare);
     if (!pcomp)
@@ -2535,8 +2549,9 @@ extern "C" void __cdecl _Deallocate(void*);
 
 // Calls FUN_004359f0, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x004359c0
+// src: XBOX_RETAIL_PDB 0x8228f000
 // pdb: ExtraDroppedItemList::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* __thiscall ExtraDroppedItemList::FUN_004359c0(unsigned int flags)
+void* __thiscall ExtraDroppedItemList::ExtraDroppedItemList_ScalarDeletingDestructor(unsigned int flags)
 {
     this->ExtraDroppedItemList::~ExtraDroppedItemList();
     if (flags & 1)
@@ -2554,46 +2569,49 @@ int ExtraFriendHits::GetFriendHitSlotCount()
 
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_004375c0, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls ExtraSayTopicInfoOnceADay_Destructor, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x004374e0
+// src: XBOX_RETAIL_PDB 0x8228f128
 // pdb: ExtraSayTopicInfoOnceADay::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* ExtraSayTopicInfoOnceADay::FUN_004374e0(unsigned int flags)
+void* ExtraSayTopicInfoOnceADay::ExtraSayTopicInfoOnceADay_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004375c0();
+    ExtraSayTopicInfoOnceADay_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 namespace fnv_00437c10 {
-struct _ref_006815c0
+struct NiPoint3_View158 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: _ref_006815c0)
 {
-    _ref_006815c0();
+    NiPoint3_View158();
     float m_vComponents[4];
 };
-struct FUN_00437c10
+struct ExtraFollowerSwimBreadcrumb // src: XBOX_DEBUG_PDB 0x824f2ec0 (old: FUN_00437c10)
 {
-    _ref_006815c0 m_kMinimumCorner;
-    _ref_006815c0 m_kMaximumCorner;
-    FUN_00437c10();
+    NiPoint3_View158 m_kMinimumCorner;
+    NiPoint3_View158 m_kMaximumCorner;
+    ExtraFollowerSwimBreadcrumb();
 };
-// Constructs the object, default-constructing its two _ref_006815c0 members.
+// Constructs the object, default-constructing its two NiPoint3_View158 members.
 // @fnv 0x00437c10
+// src: XBOX_DEBUG_PDB 0x824f2ec0
 // pdb: ExtraFollowerSwimBreadcrumb::ExtraFollowerSwimBreadcrumb | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00437c10::FUN_00437c10()
+ExtraFollowerSwimBreadcrumb::ExtraFollowerSwimBreadcrumb()
 {}
 }  // namespace fnv_00437c10
 
 extern "C" void __cdecl _Deallocate(void* ptr);
 
-void __thiscall ExtraFollowerSwimBreadcrumbs::FUN_00437d10()
+void __thiscall ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs_Destructor()
 {}
 
 // @fnv 0x00437ce0
+// src: XBOX_RETAIL_PDB 0x8228e270
 // pdb: ExtraFollowerSwimBreadcrumbs::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* __thiscall ExtraFollowerSwimBreadcrumbs::FUN_00437ce0(unsigned int flags)
+void* __thiscall ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00437d10();
+    ExtraFollowerSwimBreadcrumbs_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -2604,7 +2622,7 @@ struct Str6a70
     Str6a70& operator=(char const*);
 };
 
-struct FUN_00438280_class
+struct ExtraSecuritronFace_View6 // src: XBOX_DEBUG_PDB 0x824f36d0 (old: FUN_00438280_class)
 {
     Str6a70 m_str;  // at offset 0x14
     void ExtraSecuritronFace_SetMood(char const* s);
@@ -2614,18 +2632,18 @@ struct FUN_00438280_class
 // src: COMMUNITY 0x00438280
 // pdb: ExtraSecuritronFace::SetMood | ExtraDataObjects.obj | debug, upstream name already matches, high
 // pdb params: asMood
-void FUN_00438280_class::ExtraSecuritronFace_SetMood(char const* acString)
+void ExtraSecuritronFace_View6::ExtraSecuritronFace_SetMood(char const* acString)
 {
     *(Str6a70*)((char*)this + 0x14) = acString;
 }
 
 // Compares against another ExtraSpecialRenderFlags: returns true if the cast fails, base compare matches, form IDs differ, or the float field differs.
 // @fnv 0x004382a0
-// src: XBOX_PDB 0x004382a0
+// src: XBOX_RETAIL_PDB 0x8228b158 (was XBOX_PDB)
 // pdb: ExtraSpecialRenderFlags::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraSpecialRenderFlags::Compare_004382a0(BSExtraData* apCompare)
+bool ExtraSpecialRenderFlags::ExtraSpecialRenderFlags_Compare(BSExtraData* apCompare)
 {
     ExtraSpecialRenderFlags* pComp;
 
@@ -2705,11 +2723,11 @@ extern "C" int __cdecl _memcmp(const void*, const void*, unsigned int);
 
 // Casts apCompare to ExtraStartingPosition, returns true if the cast fails, the base Compare succeeds, or the 0x18 bytes at offset 0xC differ; otherwise false.
 // @fnv 0x00430850
-// src: XBOX_PDB 0x00430850
+// src: XBOX_RETAIL_PDB 0x822884f0 (was XBOX_PDB)
 // pdb: ExtraStartingPosition::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool __thiscall ExtraStartingPosition::Compare_00430850(BSExtraData* apCompare)
+bool __thiscall ExtraStartingPosition::ExtraStartingPosition_Compare(BSExtraData* apCompare)
 {
     ExtraStartingPosition* pComp = (ExtraStartingPosition*)dynamic_cast<ExtraStartingPosition*>(apCompare);
     if (!pComp)
@@ -2726,11 +2744,11 @@ extern char DAT_01183b2c;
 extern int DAT_011845b8;
 
 // @fnv 0x00431710
-// src: XBOX_PDB 0x00431710
+// src: XBOX_RETAIL_PDB 0x82288c18 (was XBOX_PDB)
 // pdb: ExtraAudioBuoyMarker::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraAudioBuoyMarker::Compare_00431710(BSExtraData* apCompare)
+bool ExtraAudioBuoyMarker::ExtraAudioBuoyMarker_Compare(BSExtraData* apCompare)
 {
     ExtraAudioBuoyMarker* pComp =
         (ExtraAudioBuoyMarker*)_FNV_DynamicCast(apCompare, 0, &DAT_01183b2c, &DAT_011845b8, 0);
@@ -2743,7 +2761,7 @@ bool ExtraAudioBuoyMarker::Compare_00431710(BSExtraData* apCompare)
     return false;
 }
 
-extern void* DAT_010158cc;
+extern void* ExtraRank_vftable; // src: EXE 0x010158cc (old: DAT_010158cc)
 // ExtraRank.h does not declare its value constructor.
 struct RankInitializer : ExtraRank
 {
@@ -2755,17 +2773,17 @@ struct RankInitializer : ExtraRank
 ExtraRank* RankInitializer::Initialize(int rank)
 {
     this->BSExtraData::BSExtraData(0x23);
-    *reinterpret_cast<void**>(this) = &DAT_010158cc;
+    *reinterpret_cast<void**>(this) = &ExtraRank_vftable;
     m_iRank = rank;
     return this;
 }
 
 // @fnv 0x00431db0
-// src: XBOX_PDB 0x00431db0
+// src: XBOX_RETAIL_PDB 0x822891f0 (was XBOX_PDB)
 // pdb: ExtraHealthPerc::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool __thiscall ExtraHealthPerc::Compare_00431db0(BSExtraData* apCompare)
+bool __thiscall ExtraHealthPerc::ExtraHealthPerc_Compare(BSExtraData* apCompare)
 {
     ExtraHealthPerc* pComp = dynamic_cast<ExtraHealthPerc*>(apCompare);
     if (!pComp)
@@ -2781,11 +2799,11 @@ extern char DAT_01183b2c;
 extern int DAT_01184810;
 
 // @fnv 0x00431ef0
-// src: XBOX_PDB 0x00431ef0
+// src: XBOX_RETAIL_PDB 0x82289348 (was XBOX_PDB)
 // pdb: ExtraTimeLeft::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool __thiscall ExtraTimeLeft::Compare_00431ef0(BSExtraData* apCompare)
+bool __thiscall ExtraTimeLeft::ExtraTimeLeft_Compare(BSExtraData* apCompare)
 {
     ExtraTimeLeft* pComp = dynamic_cast<ExtraTimeLeft*>(apCompare);
     if (!pComp)
@@ -2799,30 +2817,31 @@ bool __thiscall ExtraTimeLeft::Compare_00431ef0(BSExtraData* apCompare)
 
 extern "C" void __cdecl _Deallocate(void*);
 
-struct FUN_00435710_Class
+struct ExtraMultiBound_View // src: XBOX_RETAIL_PDB 0x8228dbf8 (old: FUN_00435710_Class)
 {
-    void FUN_00435740();
-    void* FUN_00435710(unsigned int flags);
+    void ExtraMultiBound_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00435740, then frees this object with _Deallocate when flags has bit 0 set, and returns this.
+// Calls ExtraMultiBound_Destructor, then frees this object with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00435710
+// src: XBOX_RETAIL_PDB 0x8228dbf8
 // pdb: ExtraMultiBound::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: this
-void* FUN_00435710_Class::FUN_00435710(unsigned int flags)
+void* ExtraMultiBound_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00435740();
+    ExtraMultiBound_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 // @fnv 0x00436bd0
-// src: XBOX_PDB 0x00436bd0
+// src: XBOX_RETAIL_PDB 0x8228ad20 (was XBOX_PDB)
 // pdb: ExtraRadius::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool __thiscall ExtraRadius::Compare_00436bd0(BSExtraData* apCompare)
+bool __thiscall ExtraRadius::ExtraRadius_Compare(BSExtraData* apCompare)
 {
     ExtraRadius* pComp;
     pComp = dynamic_cast<ExtraRadius*>(apCompare);
@@ -2866,11 +2885,11 @@ extern char DAT_01183b2c;
 
 // Casts apCompare to ExtraPrimitive and returns true if the cast fails or the primitive pointers differ, false otherwise.
 // @fnv 0x00437370
-// src: XBOX_PDB 0x00437370
+// src: XBOX_RETAIL_PDB 0x8228af80 (was XBOX_PDB)
 // pdb: ExtraPrimitive::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool __thiscall ExtraPrimitive::Compare_00437370(BSExtraData* apCompare)
+bool __thiscall ExtraPrimitive::ExtraPrimitive_Compare(BSExtraData* apCompare)
 {
     ExtraPrimitive* pcomp = dynamic_cast<ExtraPrimitive*>(apCompare);
     if (!pcomp)
@@ -2913,25 +2932,26 @@ ExtraMultiBoundRef::ExtraMultiBoundRef() : BSExtraData(0x63)
 }
 
 namespace fnv_00435920 {
-extern int DAT_01015e88;
+extern int ExtraItemDropper_vftable; // src: EXE 0x01015e88 (old: DAT_01015e88)
 struct BE
 {
     BE(unsigned char);
 };
-struct FUN_00435920 : BE
+struct ExtraItemDropper_View : BE // src: XBOX_RETAIL_PDB 0x8228a6f0 (old: FUN_00435920)
 {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
-    FUN_00435920();
+    ExtraItemDropper_View();
 };
-// Initializes the base with 0x39, stores the address of DAT_01015e88 in m_00 and zeroes m_0c.
+// Initializes the base with 0x39, stores the address of ExtraItemDropper_vftable in m_00 and zeroes m_0c.
 // @fnv 0x00435920
+// src: XBOX_RETAIL_PDB 0x8228a6f0
 // pdb: ExtraItemDropper::ExtraItemDropper | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00435920::FUN_00435920() : BE(0x39)
+ExtraItemDropper_View::ExtraItemDropper_View() : BE(0x39)
 {
-    m_00 = (int)&DAT_01015e88;
+    m_00 = (int)&ExtraItemDropper_vftable;
     m_0c = 0;
 }
 }  // namespace fnv_00435920
@@ -2984,7 +3004,7 @@ struct Str6a70
     Str6a70& operator=(const char*);
 };
 
-struct FUN_00438260
+struct ExtraSecuritronFace_View5 // src: XBOX_DEBUG_PDB 0x824f3698 (old: FUN_00438260)
 {
     int pad[3];
     Str6a70 m_str;
@@ -2994,13 +3014,13 @@ struct FUN_00438260
 // @fnv 0x00438260
 // pdb: ExtraSecuritronFace::SetPersonality | ExtraDataObjects.obj | debug, call graph, high
 // pdb params: asPersonality
-void FUN_00438260::SetStr(const char* apStr)
+void ExtraSecuritronFace_View5::SetStr(const char* apStr)
 {
     m_str = apStr;
 }
 }  // namespace fnv_00438260
 
-extern int DAT_01015ca8;
+extern int ExtraRandomTeleportMarker_vftable; // src: EXE 0x01015ca8 (old: DAT_01015ca8)
 // ExtraRandomTeleportMarker.h does not declare its default constructor.
 struct TeleportMarkerInitializer : ExtraRandomTeleportMarker
 {
@@ -3011,7 +3031,7 @@ struct TeleportMarkerInitializer : ExtraRandomTeleportMarker
 ExtraRandomTeleportMarker* TeleportMarkerInitializer::Initialize()
 {
     this->BSExtraData::BSExtraData(0x3b);
-    *reinterpret_cast<void**>(this) = &DAT_01015ca8;
+    *reinterpret_cast<void**>(this) = &ExtraRandomTeleportMarker_vftable;
     pTeleportMarker = 0;
     return this;
 }
@@ -3024,18 +3044,19 @@ struct BE
     int _08;
     BE(unsigned char);
 };
-extern int DAT_01015cc0;
-struct FUN_00433640 : BE
+extern int ExtraLinkedRef_vftable; // src: EXE 0x01015cc0 (old: DAT_01015cc0)
+struct ExtraLinkedRef_View : BE // src: XBOX_RETAIL_PDB 0x82289fe8 (old: FUN_00433640)
 {
     int unk0C;
-    FUN_00433640();
+    ExtraLinkedRef_View();
 };
-// Initialises the base with tag 0x51, installs the vtable pointer DAT_01015cc0, and zeroes unk0C.
+// Initialises the base with tag 0x51, installs the vtable pointer ExtraLinkedRef_vftable, and zeroes unk0C.
 // @fnv 0x00433640
+// src: XBOX_RETAIL_PDB 0x82289fe8
 // pdb: ExtraLinkedRef::ExtraLinkedRef | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00433640::FUN_00433640() : BE(0x51)
+ExtraLinkedRef_View::ExtraLinkedRef_View() : BE(0x51)
 {
-    *(int*)this = (int)&DAT_01015cc0;
+    *(int*)this = (int)&ExtraLinkedRef_vftable;
     unk0C = 0;
 }
 }  // namespace fnv_00433640
@@ -3054,25 +3075,26 @@ struct BE
     BE(unsigned char);
     virtual ~BE();
 };
-struct FUN_0083da50
+struct MenuTopic_View // src: XBOX_RETAIL_PDB 0x825eeae8 (old: FUN_0083da50)
 {
-    FUN_0083da50();
-    virtual ~FUN_0083da50();
+    MenuTopic_View();
+    virtual ~MenuTopic_View();
     char m_04[0x28];
 };
-struct FUN_004324a0 : public BE
+struct ExtraInfoGeneralTopic_View2 : public BE // src: XBOX_DEBUG_PDB 0x824eb2c0 (old: FUN_004324a0)
 {
-    FUN_004324a0();
-    virtual ~FUN_004324a0();
+    ExtraInfoGeneralTopic_View2();
+    virtual ~ExtraInfoGeneralTopic_View2();
     int m_04;
-    FUN_0083da50* m_0c;
+    MenuTopic_View* m_0c;
 };
-// Constructs a BE with value 0x4d and allocates a FUN_0083da50 stored in m_0c.
+// Constructs a BE with value 0x4d and allocates a MenuTopic_View stored in m_0c.
 // @fnv 0x004324a0
+// src: XBOX_DEBUG_PDB 0x824eb2c0
 // pdb: ExtraInfoGeneralTopic::ExtraInfoGeneralTopic | ExtraDataObjects.obj | debug, call graph, high
-FUN_004324a0::FUN_004324a0() : BE(0x4d)
+ExtraInfoGeneralTopic_View2::ExtraInfoGeneralTopic_View2() : BE(0x4d)
 {
-    m_0c = new FUN_0083da50;
+    m_0c = new MenuTopic_View;
 }
 }  // namespace fnv_004324a0
 
@@ -3189,11 +3211,11 @@ bool ExtraGuardedRefData::Compare(BSExtraData* apCompare)
 }
 
 // @fnv 0x004319d0
-// src: XBOX_PDB 0x004319d0
+// src: XBOX_RETAIL_PDB 0x82288da0 (was XBOX_PDB)
 // pdb: ExtraOriginalReference::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraOriginalReference::Compare_004319d0(BSExtraData* apCompare)
+bool ExtraOriginalReference::ExtraOriginalReference_Compare(BSExtraData* apCompare)
 {
     ExtraOriginalReference* pComp = dynamic_cast<ExtraOriginalReference*>(apCompare);
     if (!pComp)
@@ -3207,11 +3229,11 @@ bool ExtraOriginalReference::Compare_004319d0(BSExtraData* apCompare)
 
 
 // @fnv 0x00431a70
-// src: XBOX_PDB 0x00431a70
+// src: XBOX_RETAIL_PDB 0x82288e48 (was XBOX_PDB)
 // pdb: ExtraOwnership::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraOwnership::Compare_00431a70(BSExtraData* apCompare)
+bool ExtraOwnership::ExtraOwnership_Compare(BSExtraData* apCompare)
 {
     ExtraOwnership* pComp = dynamic_cast<ExtraOwnership*>(apCompare);
     if (!pComp)
@@ -3276,11 +3298,11 @@ bool ExtraCharge::Compare(BSExtraData* apCompare)
 }
 
 // @fnv 0x00432140
-// src: XBOX_PDB 0x00432140
+// src: XBOX_RETAIL_PDB 0x82289528 (was XBOX_PDB)
 // pdb: ExtraWeaponModFlags::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraWeaponModFlags::Compare_00432140(BSExtraData* apCompare)
+bool ExtraWeaponModFlags::ExtraWeaponModFlags_Compare(BSExtraData* apCompare)
 {
     ExtraWeaponModFlags* pComp = dynamic_cast<ExtraWeaponModFlags*>(apCompare);
     if (!pComp)
@@ -3316,8 +3338,8 @@ struct BE
     unsigned int iSize;
     BE(unsigned char);
 };
-extern "C" void* DAT_01015c24;
-struct FUN_00432870 : BE
+extern "C" void* ExtraPackage_vftable; // src: EXE 0x01015c24 (old: DAT_01015c24)
+struct ExtraPackage_View3 : BE // src: XBOX_DEBUG_PDB 0x824eb968 (old: FUN_00432870)
 {
     unsigned int iActionIndex;
     unsigned int iData;
@@ -3326,18 +3348,19 @@ struct FUN_00432870 : BE
     unsigned char cFlags;
     unsigned char cFlags2;
     unsigned char cFlags3;
-    FUN_00432870(unsigned int aiData, unsigned int aiFlags, unsigned int aiFlags2, unsigned char acFlags,
+    ExtraPackage_View3(unsigned int aiData, unsigned int aiFlags, unsigned int aiFlags2, unsigned char acFlags,
                  unsigned char acFlags2, unsigned char acFlags3);
 };
 // Initializes the object's vtable and stores the data, two flag words and three flag bytes passed to the constructor.
 // @fnv 0x00432870
+// src: XBOX_DEBUG_PDB 0x824eb968
 // pdb: ExtraPackage::ExtraPackage | ExtraDataObjects.obj | debug, call graph, high
 // pdb params: apPack, aiIndex, apTarg, abcomplete, abactivated, abdoneonce
-FUN_00432870::FUN_00432870(unsigned int aiData, unsigned int aiFlags, unsigned int aiFlags2, unsigned char acFlags,
+ExtraPackage_View3::ExtraPackage_View3(unsigned int aiData, unsigned int aiFlags, unsigned int aiFlags2, unsigned char acFlags,
                            unsigned char acFlags2, unsigned char acFlags3)
     : BE(0x19)
 {
-    pVTable = &DAT_01015c24;
+    pVTable = &ExtraPackage_vftable;
     iData = aiData;
     iFlags = aiFlags;
     iFlags2 = aiFlags2;
@@ -3393,21 +3416,22 @@ struct ListX
     int c;
     ~ListX();
 };
-struct FUN_00433d40 : BSExtraData
+struct ExtraDecalRefs_View2 : BSExtraData // src: XBOX_DEBUG_PDB 0x824ed748 (old: FUN_00433d40)
 {
     ListX refs;
-    ~FUN_00433d40();
+    ~ExtraDecalRefs_View2();
     void DeleteAllEntries();
 };
 // @fnv 0x00433d40
+// src: XBOX_DEBUG_PDB 0x824ed748
 // pdb: ExtraDecalRefs::~ExtraDecalRefs | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_00433d40::~FUN_00433d40()
+ExtraDecalRefs_View2::~ExtraDecalRefs_View2()
 {
     DeleteAllEntries();
 }
 }  // namespace fnv_00433d40
 
-struct FUN_004343c0_standin
+struct ExtraDecalRefs_View6 // src: XBOX_RETAIL_PDB 0x8228d588 (old: FUN_004343c0_standin)
 {
     char m00[0xc];
     BSSimpleList<BGSPerkEntry*> kList;
@@ -3418,7 +3442,7 @@ struct FUN_004343c0_standin
 // @fnv 0x004343c0
 // pdb: ExtraDecalRefs::ClearDecalData | ExtraDataObjects.obj | debug, object-file gap fill, medium
 // pdb locals: pdata
-void FUN_004343c0_standin::DeleteAllEntries()
+void ExtraDecalRefs_View6::DeleteAllEntries()
 {
     void* pDelete;
     BGSPerkEntry* pItem;
@@ -3469,11 +3493,11 @@ ExtraSavedHavokData::~ExtraSavedHavokData()
 
 // Casts apCompare to ExtraRadiation, returns true if the cast fails, base compare passes, or the float at offset 0xc differs; otherwise false.
 // @fnv 0x00436c40
-// src: XBOX_PDB 0x00436c40
+// src: XBOX_RETAIL_PDB 0x8228ada8 (was XBOX_PDB)
 // pdb: ExtraRadiation::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraRadiation::Compare_00436c40(BSExtraData* apCompare)
+bool ExtraRadiation::ExtraRadiation_Compare(BSExtraData* apCompare)
 {
     ExtraRadiation* pComp = dynamic_cast<ExtraRadiation*>(apCompare);
     if (!pComp)
@@ -3503,11 +3527,11 @@ ExtraFactionChanges::~ExtraFactionChanges()
 extern char DAT_01183b2c;
 
 // @fnv 0x00437300
-// src: XBOX_PDB 0x00437300
+// src: XBOX_RETAIL_PDB 0x8228af00 (was XBOX_PDB)
 // pdb: ExtraCombatStyle::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraCombatStyle::Compare_00437300(BSExtraData* apCompare)
+bool ExtraCombatStyle::ExtraCombatStyle_Compare(BSExtraData* apCompare)
 {
     ExtraCombatStyle* pComp = dynamic_cast<ExtraCombatStyle*>(apCompare);
     if (!pComp)
@@ -3520,11 +3544,11 @@ bool ExtraCombatStyle::Compare_00437300(BSExtraData* apCompare)
 }
 
 // @fnv 0x004373c0
-// src: XBOX_PDB 0x004373c0
+// src: XBOX_RETAIL_PDB 0x8228b000 (was XBOX_PDB)
 // pdb: ExtraAmmo::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraAmmo::Compare_004373c0(BSExtraData* apCompare)
+bool ExtraAmmo::ExtraAmmo_Compare(BSExtraData* apCompare)
 {
     ExtraAmmo* pComp = dynamic_cast<ExtraAmmo*>(apCompare);
     if (!pComp)
@@ -3545,38 +3569,39 @@ ExtraWaterZoneMap::ExtraWaterZoneMap() : BSExtraData(0x7e), m_map(0x25), pTarget
 
 void _Deallocate(void* p);
 
-struct FUN_00411e70
+struct ExtraSpecialRenderFlags_View // src: XBOX_DEBUG_PDB 0x824bcc88 (old: FUN_00411e70)
 {
-    void FUN_00411ea0();
+    void ExtraSpecialRenderFlags_Destructor();
     void* DeleteThis(unsigned int flags);
 };
 
-// Calls FUN_00411ea0, frees this via _Deallocate when flags has bit 0 set, and returns this.
+// Calls ExtraSpecialRenderFlags_Destructor, frees this via _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00411e70
 // pdb: ExtraSpecialRenderFlags::`scalar deleting destructor' | ExtraDataList.obj | debug, vtable slot, medium
-void* FUN_00411e70::DeleteThis(unsigned int flags)
+void* ExtraSpecialRenderFlags_View::DeleteThis(unsigned int flags)
 {
-    FUN_00411ea0();
+    ExtraSpecialRenderFlags_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-void __cdecl FUN_0042cca0();
+void __cdecl ExtraWeaponModFlags_Destructor();
 void __cdecl _Deallocate(void* p);
 
-struct FUN_0042cc70_Class
+struct ExtraWeaponModFlags_View // src: XBOX_DEBUG_PDB 0x824dce50 (old: FUN_0042cc70_Class)
 {
-    void FUN_0042cca0();
-    void* FUN_0042cc70(unsigned int flags);
+    void ExtraWeaponModFlags_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_0042cca0, then deallocates this object if bit 0 of flags is set, and returns this.
+// Calls ExtraWeaponModFlags_Destructor, then deallocates this object if bit 0 of flags is set, and returns this.
 // @fnv 0x0042cc70
+// src: XBOX_DEBUG_PDB 0x824dce50
 // pdb: ExtraWeaponModFlags::`scalar deleting destructor' | ExtraDataList.obj | debug, vtable slot, medium
-void* FUN_0042cc70_Class::FUN_0042cc70(unsigned int flags)
+void* ExtraWeaponModFlags_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0042cca0();
+    ExtraWeaponModFlags_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -3599,7 +3624,7 @@ void ExtraDismemberedLimbs::SetBit(int arg1, bool arg2)
     }
 }
 
-extern int DAT_010158c0;
+extern int ExtraGlobal_vftable; // src: EXE 0x010158c0 (old: DAT_010158c0)
 // ExtraOwnership.h does not declare the one-argument constructor.
 struct OwnershipInitializer : ExtraOwnership
 {
@@ -3611,12 +3636,12 @@ struct OwnershipInitializer : ExtraOwnership
 ExtraOwnership* OwnershipInitializer::Initialize(unsigned int value)
 {
     this->BSExtraData::BSExtraData(0x22);
-    *reinterpret_cast<void**>(this) = &DAT_010158c0;
+    *reinterpret_cast<void**>(this) = &ExtraGlobal_vftable;
     pOwner = reinterpret_cast<char*>(value);
     return this;
 }
 
-extern int DAT_010158f0;
+extern int ExtraUses_vftable; // src: EXE 0x010158f0 (old: DAT_010158f0)
 // ExtraUses.h does not declare its value constructor.
 struct UsesInitializer : ExtraUses
 {
@@ -3628,7 +3653,7 @@ struct UsesInitializer : ExtraUses
 ExtraUses* UsesInitializer::Initialize(unsigned char value)
 {
     this->BSExtraData::BSExtraData(0x26);
-    *reinterpret_cast<void**>(this) = &DAT_010158f0;
+    *reinterpret_cast<void**>(this) = &ExtraUses_vftable;
     m_ucUses = value;
     return this;
 }
@@ -3641,7 +3666,7 @@ ExtraTimeLeft::ExtraTimeLeft(float value) : BSExtraData(0x27)
     fTime = value;
 }
 
-extern int DAT_01015908;
+extern int ExtraCharge_vftable; // src: EXE 0x01015908 (old: DAT_01015908)
 // ExtraCharge.h does not declare its value constructor.
 struct ChargeInitializer : ExtraCharge
 {
@@ -3653,12 +3678,12 @@ struct ChargeInitializer : ExtraCharge
 ExtraCharge* ChargeInitializer::Initialize(float value)
 {
     this->BSExtraData::BSExtraData(0x28);
-    *reinterpret_cast<void**>(this) = &DAT_01015908;
+    *reinterpret_cast<void**>(this) = &ExtraCharge_vftable;
     m_fCharge = value;
     return this;
 }
 
-extern int DAT_01015920;
+extern int ExtraScale_vftable; // src: EXE 0x01015920 (old: DAT_01015920)
 // ExtraScale.h does not declare its value constructor.
 struct ScaleInitializer : ExtraScale
 {
@@ -3670,7 +3695,7 @@ struct ScaleInitializer : ExtraScale
 ExtraScale* ScaleInitializer::Initialize(float value)
 {
     this->BSExtraData::BSExtraData(0x30);
-    *reinterpret_cast<void**>(this) = &DAT_01015920;
+    *reinterpret_cast<void**>(this) = &ExtraScale_vftable;
     fScale = value;
     return this;
 }
@@ -3689,8 +3714,9 @@ void __cdecl _Deallocate(void* p);
 
 // Runs the base destructor, frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00432440
+// src: XBOX_RETAIL_PDB 0x8228b6c0
 // pdb: ExtraInfoGeneralTopic::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* ExtraInfoGeneralTopic::FUN_00432440(unsigned int flags)
+void* ExtraInfoGeneralTopic::ExtraInfoGeneralTopic_ScalarDeletingDestructor(unsigned int flags)
 {
     ExtraInfoGeneralTopic::~ExtraInfoGeneralTopic();
     if (flags & 1)
@@ -3699,23 +3725,24 @@ void* ExtraInfoGeneralTopic::FUN_00432440(unsigned int flags)
 }
 
 namespace fnv_00432810 {
-extern int _DAT_01015c24;
+extern int ExtraPackage_vftable_View; // src: EXE 0x01015c24 (old: _DAT_01015c24)
 
 struct BE
 {
     BE(unsigned char);
 };
 
-struct FUN_00432810 : BE
+struct ExtraPackage_View2 : BE // src: XBOX_RETAIL_PDB 0x82289a60 (old: FUN_00432810)
 {
-    FUN_00432810();
+    ExtraPackage_View2();
 };
 
 // @fnv 0x00432810
+// src: XBOX_RETAIL_PDB 0x82289a60
 // pdb: ExtraPackage::ExtraPackage | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00432810::FUN_00432810() : BE(0x19)
+ExtraPackage_View2::ExtraPackage_View2() : BE(0x19)
 {
-    *(int*)this = (int)&_DAT_01015c24;
+    *(int*)this = (int)&ExtraPackage_vftable_View;
     *(int*)((char*)this + 0xc) = 0;
     *(int*)((char*)this + 0x10) = -1;
     *(int*)((char*)this + 0x14) = 0;
@@ -3735,10 +3762,11 @@ ExtraPlayerCrimeList::ExtraPlayerCrimeList() : BSExtraData(0x35)
 void __cdecl _Deallocate(void* ptr);
 
 // @fnv 0x004330b0
+// src: XBOX_RETAIL_PDB 0x8228e888
 // pdb: ExtraRunOncePacks::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* ExtraRunOncePacks::FUN_004330b0(unsigned int flags)
+void* ExtraRunOncePacks::ExtraRunOncePacks_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004330e0();
+    ExtraRunOncePacks_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -3754,12 +3782,13 @@ ExtraEnableStateParent::ExtraEnableStateParent() : BSExtraData(0x37)
 
 void _Deallocate(void*);
 
-// Calls FUN_00433440, then deallocates this when flags has bit 0 set, and returns this.
+// Calls ExtraEnableStateChildren_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00433410
+// src: XBOX_RETAIL_PDB 0x8228e8e0
 // pdb: ExtraEnableStateChildren::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* ExtraEnableStateChildren::FUN_00433410(unsigned int flags)
+void* ExtraEnableStateChildren::ExtraEnableStateChildren_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00433440();
+    ExtraEnableStateChildren_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -3772,19 +3801,20 @@ struct BE
     BE(unsigned char);
 };
 
-extern int DAT_01015ccc;
+extern int ExtraAshPileRef_vftable; // src: EXE 0x01015ccc (old: DAT_01015ccc)
 
-struct FUN_004336c0 : BE
+struct ExtraAshPileRef_View : BE // src: XBOX_RETAIL_PDB 0x8228a090 (old: FUN_004336c0)
 {
     unsigned int DroppedItemList;
-    FUN_004336c0();
+    ExtraAshPileRef_View();
 };
 
 // @fnv 0x004336c0
+// src: XBOX_RETAIL_PDB 0x8228a090
 // pdb: ExtraAshPileRef::ExtraAshPileRef | ExtraDataObjects.obj | debug, call graph, medium
-FUN_004336c0::FUN_004336c0() : BE(0x89)
+ExtraAshPileRef_View::ExtraAshPileRef_View() : BE(0x89)
 {
-    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&DAT_01015ccc);
+    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&ExtraAshPileRef_vftable);
     DroppedItemList = 0;
 }
 }  // namespace fnv_004336c0
@@ -3825,22 +3855,23 @@ struct BE
     BE(unsigned char);
 };
 
-extern char _DAT_0101595c;
+extern char ExtraPoison_vftable; // src: EXE 0x0101595c (old: _DAT_0101595c)
 
-struct FUN_00435150 : BE
+struct ExtraPoison_View2 : BE // src: XBOX_RETAIL_PDB 0x8228a288 (old: FUN_00435150)
 {
     unsigned char padding[11];
     int value;
 
-    FUN_00435150(int);
+    ExtraPoison_View2(int);
 };
 
 // @fnv 0x00435150
+// src: XBOX_RETAIL_PDB 0x8228a288
 // pdb: ExtraPoison::ExtraPoison | ExtraDataObjects.obj | debug, call graph, medium
 // pdb params: apPoison
-FUN_00435150::FUN_00435150(int aiValue) : BE(0x3f)
+ExtraPoison_View2::ExtraPoison_View2(int aiValue) : BE(0x3f)
 {
-    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&_DAT_0101595c);
+    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&ExtraPoison_vftable);
     value = aiValue;
 }
 }  // namespace fnv_00435150
@@ -3901,10 +3932,11 @@ extern void __cdecl _Deallocate(void*);
 
 
 // @fnv 0x004377c0
+// src: XBOX_RETAIL_PDB 0x8228f288
 // pdb: ExtraWaterZoneMap::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-void* ExtraWaterZoneMap::FUN_004377c0(unsigned int flags)
+void* ExtraWaterZoneMap::ExtraWaterZoneMap_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004377f0();
+    ExtraWaterZoneMap_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -3912,7 +3944,7 @@ void* ExtraWaterZoneMap::FUN_004377c0(unsigned int flags)
 
 int __cdecl BSstrlen(void* aPtr);
 
-struct FUN_004048e0_cls
+struct BSStringT_View45 // src: XBOX_DEBUG_PDB 0x824a7358 (old: FUN_004048e0_cls)
 {
     void* m_00;
     unsigned short m_04;
@@ -3923,7 +3955,7 @@ struct FUN_004048e0_cls
 // @fnv 0x004048e0
 // src: XBOX_PDB 0x004048e0
 // pdb: BSStringT<char>::Length | EffectItem.obj | debug, call graph, medium
-int FUN_004048e0_cls::BSStringT_char_Length()
+int BSStringT_View45::BSStringT_char_Length()
 {
     return (m_04 == 0xffff) ? BSstrlen(m_00) : m_04;
 }
@@ -3935,7 +3967,7 @@ struct TESTopicInfo;
 class MenuTopic
 {
   public:
-    void __thiscall MenuTopic_FillResponseList_0083df80(TESQuest*, TESTopic*, TESTopicInfo*, MobileObject*);
+    void __thiscall MenuTopic_FillResponseList_2(TESQuest*, TESTopic*, TESTopicInfo*, MobileObject*);
     unsigned char pad[0x14];
     TESQuest* quest;
     TESTopicInfo* info;
@@ -3951,7 +3983,7 @@ class MenuTopic
 // pdb locals: lResponseList, i, presponse, pMenuResponse
 void ExtraLock::MenuTopic_FillResponseList(int pMobileObject)
 {
-    reinterpret_cast<MenuTopic*>(this)->MenuTopic_FillResponseList_0083df80(reinterpret_cast<MenuTopic*>(this)->quest,
+    reinterpret_cast<MenuTopic*>(this)->MenuTopic_FillResponseList_2(reinterpret_cast<MenuTopic*>(this)->quest,
                                                      reinterpret_cast<MenuTopic*>(this)->topic,
                                                      reinterpret_cast<MenuTopic*>(this)->info,
                                                      reinterpret_cast<MobileObject*>(pMobileObject));
@@ -3974,35 +4006,35 @@ ExtraDismemberedLimbs::~ExtraDismemberedLimbs()
     }
 }
 
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void* p);
+extern "C" void __cdecl OperatorDelete(void* p);
 
 // @fnv 0x00430ca0
 // pdb: ExtraLock::~ExtraLock | ExtraDataObjects.obj | retail, upstream name already matches, high
 ExtraLock::~ExtraLock()
 {
     void* p = pLock;
-    FormHeapFreeAndLog_00401030(p);
+    OperatorDelete(p);
 }
 
 extern char DAT_01183b2c;
 extern char DAT_011845fc;
 
-struct FUN_00431450_callee;
+struct MapMarkerData_View5;
 
-struct FUN_00431450_cls
+struct ExtraMapMarker_View // src: XBOX_RETAIL_PDB 0x82288ab8 (old: FUN_00431450_cls)
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00431450_callee* m_0c;
+    MapMarkerData_View5* m_0c;
 
     bool Probe(int a1);
     bool ExtraMapMarker_Compare(int a1);
 };
 
-struct FUN_00431450_callee
+struct MapMarkerData_View5 // src: XBOX_RETAIL_PDB 0x8228ff10 (old: FUN_00431450_callee)
 {
-    bool Check(FUN_00431450_callee* other);
+    bool Check(MapMarkerData_View5* other);
 };
 
 void* __cdecl FUN_00ec43fb(int a1, int a2, void* a3, void* a4, int a5);
@@ -4012,9 +4044,9 @@ void* __cdecl FUN_00ec43fb(int a1, int a2, void* a3, void* a4, int a5);
 // pdb: ExtraMapMarker::Compare | ExtraDataObjects.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool FUN_00431450_cls::ExtraMapMarker_Compare(int a1)
+bool ExtraMapMarker_View::ExtraMapMarker_Compare(int a1)
 {
-    FUN_00431450_cls* p = (FUN_00431450_cls*)FUN_00ec43fb(a1, 0, &DAT_01183b2c, &DAT_011845fc, 0);
+    ExtraMapMarker_View* p = (ExtraMapMarker_View*)FUN_00ec43fb(a1, 0, &DAT_01183b2c, &DAT_011845fc, 0);
     if (p == 0)
     {
         return true;
@@ -4031,11 +4063,11 @@ bool FUN_00431450_cls::ExtraMapMarker_Compare(int a1)
 }
 
 // @fnv 0x00431c50
-// src: XBOX_PDB 0x00431c50
+// src: XBOX_RETAIL_PDB 0x82289040 (was XBOX_PDB)
 // pdb: ExtraCount::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraCount::Compare_00431c50(BSExtraData* compare)
+bool ExtraCount::ExtraCount_Compare(BSExtraData* compare)
 {
     ExtraCount* other = dynamic_cast<ExtraCount*>(compare);
     if (other == 0)
@@ -4088,38 +4120,39 @@ ExtraSeed::ExtraSeed(unsigned char aucValue) : BSExtraData(0x31)
     seed = aucValue;
 }
 
-struct FNV_00432900_Data
+struct TESPackage_View28 // src: XBOX_RETAIL_PDB 0x824748c0 (old: FNV_00432900_Data)
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual ~FNV_00432900_Data();
+    virtual ~TESPackage_View28();
 
     void SetFlag800(int flag);
 };
 struct FNV_00432900_Manager
 {
-    bool FUN_0047c850();
-    void TESSaveLoadGame_DeleteForm(FNV_00432900_Data* data);
+    bool TESActorBaseData_GetCanBeAllRaces();
+    void TESSaveLoadGame_DeleteForm(TESPackage_View28* data);
 };
-extern FNV_00432900_Manager* DAT_011de45c;
+extern FNV_00432900_Manager* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 
-struct FUN_00432900 : public BSExtraData
+struct ExtraTresPassPackage_View2 : public BSExtraData // src: EXE 0x01015944 (old: FUN_00432900)
 {
-    FNV_00432900_Data* pData;
-    virtual ~FUN_00432900();
+    TESPackage_View28* pData;
+    virtual ~ExtraTresPassPackage_View2();
 };
 // @fnv 0x00432900
+// src: XBOX_RETAIL_PDB 0x82289b00
 // pdb: ExtraTresPassPackage::~ExtraTresPassPackage | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_00432900::~FUN_00432900()
+ExtraTresPassPackage_View2::~ExtraTresPassPackage_View2()
 {
     if (pData != 0)
     {
         pData->SetFlag800(1);
-        if (DAT_011de45c->FUN_0047c850())
+        if (pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces())
         {
-            DAT_011de45c->TESSaveLoadGame_DeleteForm(pData);
+            pSaveLoadGameOLD->TESSaveLoadGame_DeleteForm(pData);
         }
         else
         {
@@ -4128,16 +4161,17 @@ FUN_00432900::~FUN_00432900()
     }
 }
 
-struct FUN_00432da0_object
+struct RagDollData_View3 // src: XBOX_DEBUG_PDB 0x824ebfa0 (old: FUN_00432da0_object)
 {
     void FreeAndClear();
-    void* FUN_00432da0(unsigned int flags);
+    void* RagDollData_ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl operator delete(void*);
 // Calls FreeAndClear, then deletes this object when flags has bit 0 set, and returns this.
 // @fnv 0x00432da0
+// src: XBOX_DEBUG_PDB 0x824ebfa0
 // pdb: RagDollData::`scalar deleting destructor' | ExtraDataObjects.obj | debug, object-file gap fill, medium
-void* FUN_00432da0_object::FUN_00432da0(unsigned int flags)
+void* RagDollData_View3::RagDollData_ScalarDeletingDestructor(unsigned int flags)
 {
     FreeAndClear();
     if (flags & 1)
@@ -4207,32 +4241,34 @@ ExtraRunOncePacks::~ExtraRunOncePacks()
     delete reinterpret_cast<B4330E0List<B4330E0Effect*>*>(list);
 }
 
-struct FUN_00433ca0 : public BSExtraData
+struct ExtraDecalRefs_View5 : public BSExtraData // src: EXE 0x01015cf0 (old: FUN_00433ca0)
 {
     BSSimpleList<void*> kList;
-    FUN_00433ca0();
-    virtual ~FUN_00433ca0();
+    ExtraDecalRefs_View5();
+    virtual ~ExtraDecalRefs_View5();
 };
 
 // Initializes a BSExtraData of type 0x57 with an empty list.
 // @fnv 0x00433ca0
+// src: XBOX_DEBUG_PDB 0x824ed6b0
 // pdb: ExtraDecalRefs::ExtraDecalRefs | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00433ca0::FUN_00433ca0() : BSExtraData(0x57), kList()
+ExtraDecalRefs_View5::ExtraDecalRefs_View5() : BSExtraData(0x57), kList()
 {}
 
-struct FUN_00433d10_shell
+struct ExtraDecalRefs_View // src: XBOX_RETAIL_PDB 0x8228f8c0 (old: FUN_00433d10_shell)
 {
-    void FUN_00433d40();
+    void ExtraDecalRefs_Destructor();
     void operator delete(void*);
-    FUN_00433d10_shell* FUN_00433d10(unsigned int flags);
+    ExtraDecalRefs_View* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00433d40, then deletes this when flags has bit 0 set, and returns this.
+// Calls ExtraDecalRefs_View2, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x00433d10
+// src: XBOX_RETAIL_PDB 0x8228f8c0
 // pdb: ExtraDecalRefs::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-FUN_00433d10_shell* FUN_00433d10_shell::FUN_00433d10(unsigned int flags)
+ExtraDecalRefs_View* ExtraDecalRefs_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00433d40();
+    ExtraDecalRefs_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -4244,26 +4280,26 @@ extern char DAT_01184ea4;
 void* FUN_00ec43fb(void* a, void* b, char* c, char* d, unsigned int e);
 int FUN_00ec4835(void* a, void* b, unsigned int c);
 
-class FUN_004341e0_cls;
+class ExtraDecalRefs_View3;
 
-struct FUN_004341e0_node
+struct NiPoint3_View7 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_004341e0_node)
 {
     void* item;
-    FUN_004341e0_node* next;
+    NiPoint3_View7* next;
 
     unsigned int FUN_005ae380();
     bool FUN_008256d0();
     void** FUN_006815c0();
-    FUN_004341e0_node* FUN_00726070();
+    NiPoint3_View7* FUN_00726070();
 };
 
-class FUN_004341e0_cls
+class ExtraDecalRefs_View3 // src: XBOX_RETAIL_PDB 0x8228d430 (old: FUN_004341e0_cls)
 {
   public:
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    FUN_004341e0_node m_0c;
+    NiPoint3_View7 m_0c;
 
     void* FUN_00434410(void* a);
     bool ExtraDecalRefs_Compare(void* a1);
@@ -4275,14 +4311,14 @@ class FUN_004341e0_cls
 // pdb: ExtraDecalRefs::Compare | ExtraDataObjects.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist, pdata, pcompdata
-bool FUN_004341e0_cls::ExtraDecalRefs_Compare(void* a1)
+bool ExtraDecalRefs_View3::ExtraDecalRefs_Compare(void* a1)
 {
-    FUN_004341e0_cls* other;
-    FUN_004341e0_node* node7;
+    ExtraDecalRefs_View3* other;
+    NiPoint3_View7* node7;
     void* item8;
     void* res5;
 
-    other = (FUN_004341e0_cls*)FUN_00ec43fb(a1, 0, &DAT_01183b2c, &DAT_01184ea4, 0);
+    other = (ExtraDecalRefs_View3*)FUN_00ec43fb(a1, 0, &DAT_01183b2c, &DAT_01184ea4, 0);
     if (other == 0)
     {
         return true;
@@ -4312,7 +4348,7 @@ bool FUN_004341e0_cls::ExtraDecalRefs_Compare(void* a1)
 namespace fnv_004342b0 {
 extern char DAT_01183b2c;
 extern char DAT_01184ea4;
-struct Item_004342b0
+struct OBJ_REFR_View // src: XBOX_DEBUG_PDB 0x826e22c8 (old: Item_004342b0)
 {
     unsigned int field00;
     unsigned int field04;
@@ -4321,42 +4357,43 @@ struct Item_004342b0
     unsigned int field10;
     unsigned int field14;
     unsigned int field18;
-    Item_004342b0();
+    OBJ_REFR_View();
 };
-struct Node_004342b0
+struct NiPoint3_View56 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node_004342b0)
 {
     bool FUN_008256d0();
     void** FUN_006815c0();
-    Node_004342b0* FUN_00726070();
+    NiPoint3_View56* FUN_00726070();
 };
 struct Results_004342b0
 {
     unsigned int signature;
     unsigned int itemCount;
     unsigned int flags;
-    Node_004342b0 firstNode;
+    NiPoint3_View56 firstNode;
 };
 struct ItemList_004342b0
 {
-    void FUN_005ae3d0(Item_004342b0**);
+    void FUN_005ae3d0(OBJ_REFR_View**);
 };
-struct FUN_004342b0_shell
+struct ExtraDecalRefs_View4 // src: XBOX_RETAIL_PDB 0x8228ec30 (old: FUN_004342b0_shell)
 {
     unsigned int field00;
     unsigned int field04;
     unsigned int field08;
     ItemList_004342b0 entries;
     void DeleteAllEntries();
-    void LoadItemsFromArchive(void* archive);
+    void ExtraDecalRefs_Copy(void* archive);
 };
 Results_004342b0* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 
 // @fnv 0x004342b0
+// src: XBOX_RETAIL_PDB 0x8228ec30
 // pdb: ExtraDecalRefs::Copy | ExtraDataObjects.obj | retail, call graph, high
 // pdb params: apCopy
 // pdb locals: plist, pcopy, pdata, pcopydata
-void FUN_004342b0_shell::LoadItemsFromArchive(void* archive)
+void ExtraDecalRefs_View4::ExtraDecalRefs_Copy(void* archive)
 {
     Results_004342b0* result = FUN_00ec43fb(archive, 0, &DAT_01183b2c, &DAT_01184ea4, 0);
     if (result == 0)
@@ -4364,12 +4401,12 @@ void FUN_004342b0_shell::LoadItemsFromArchive(void* archive)
         return;
     }
     DeleteAllEntries();
-    Node_004342b0* node = &result->firstNode;
+    NiPoint3_View56* node = &result->firstNode;
     while (node != 0 && !node->FUN_008256d0())
     {
         void* pSource = *node->FUN_006815c0();
-        Item_004342b0* item = new Item_004342b0();
-        memcpy(item, pSource, sizeof(Item_004342b0));
+        OBJ_REFR_View* item = new OBJ_REFR_View();
+        memcpy(item, pSource, sizeof(OBJ_REFR_View));
         entries.FUN_005ae3d0(&item);
         node = node->FUN_00726070();
     }
@@ -4384,13 +4421,13 @@ struct FUN_00434620_key
     unsigned int FUN_005ae380();
 };
 
-struct FUN_00434620_node
+struct NiPoint3_View27 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_00434620_node)
 {
     void* item;
-    FUN_00434620_node* next;
+    NiPoint3_View27* next;
     bool FUN_008256d0();
     void* FUN_006815c0();
-    FUN_00434620_node* FUN_00726070();
+    NiPoint3_View27* FUN_00726070();
 };
 
 ExtraReflectedRefs* __cdecl FUN_00ec43fb(unsigned int a1, unsigned int a2, void* a3, void* a4, unsigned int a5);
@@ -4414,7 +4451,7 @@ bool ExtraReflectedRefs::Compare(BSExtraData* apCompare)
     {
         return true;
     }
-    FUN_00434620_node* cur = (FUN_00434620_node*)&rec->RefList;
+    NiPoint3_View27* cur = (NiPoint3_View27*)&rec->RefList;
     while (cur != 0 && !cur->FUN_008256d0())
     {
         void* x7 = *(void**)cur->FUN_006815c0();
@@ -4436,11 +4473,11 @@ int __cdecl FUN_00ec4835(const void* a, const void* b, unsigned int n);
 
 // Compares this ExtraReflectorRefs against apCompare: returns true if the cast fails, list sizes differ, or any item is missing or differs; false otherwise.
 // @fnv 0x00434bb0
-// src: XBOX_PDB 0x00434bb0
+// src: XBOX_RETAIL_PDB 0x8228da40 (was XBOX_PDB)
 // pdb: ExtraReflectorRefs::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist, pdata, pcompdata
-bool ExtraReflectorRefs::Compare_00434bb0(BSExtraData* apCompare)
+bool ExtraReflectorRefs::ExtraReflectorRefs_Compare(BSExtraData* apCompare)
 {
     ExtraReflectorRefs* other = dynamic_cast<ExtraReflectorRefs*>(apCompare);
     if (!other)
@@ -4485,7 +4522,7 @@ struct ResultContainer
 };
 
 extern "C" ResultContainer* __cdecl func_0x00ec43fb(int, int, void*, void*, int);
-extern "C" void __fastcall FUN_00434fa0(void*);
+extern "C" void __fastcall ExtraLitWaterRefs_ClearReferenceData(void*);
 extern "C" void __fastcall AddIfNotInList(void*, ValueArg);
 extern "C" bool __fastcall FUN_008256d0(LinkedNode*);
 extern "C" ValueArg* __fastcall FUN_006815c0(LinkedNode*);
@@ -4501,7 +4538,7 @@ void ExtraLitWaterRefs::Copy(BSExtraDataEx* id)
     if (container == 0)
         return;
 
-    FUN_00434fa0(this);
+    ExtraLitWaterRefs_ClearReferenceData(this);
     LinkedNode* node = &container->entries;
     while (node != 0 && !FUN_008256d0(node))
     {
@@ -4514,11 +4551,11 @@ int __cdecl BSstrcmp(char const* a, char const* b);
 
 // Returns whether the cast fails or the sequence names differ.
 // @fnv 0x00435310
-// src: XBOX_PDB 0x00435310
+// src: XBOX_RETAIL_PDB 0x8228a3b0 (was XBOX_PDB)
 // pdb: ExtraLastFinishedSequence::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool ExtraLastFinishedSequence::Compare_00435310(BSExtraData* apExtra)
+bool ExtraLastFinishedSequence::ExtraLastFinishedSequence_Compare(BSExtraData* apExtra)
 {
     ExtraLastFinishedSequence* p = dynamic_cast<ExtraLastFinishedSequence*>(apExtra);
     if (p == 0)
@@ -4528,10 +4565,10 @@ bool ExtraLastFinishedSequence::Compare_00435310(BSExtraData* apExtra)
     return false;
 }
 
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 
-extern int DAT_01015e4c;
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void*);
+extern int ExtraMultiBoundData_vftable; // src: EXE 0x01015e4c (old: DAT_01015e4c)
+extern "C" void __cdecl OperatorDelete(void*);
 
 // Sets the vtable pointer, frees ownedSource via FUN_00401030, then calls FUN_0040ecb0.
 // @fnv 0x004355f0
@@ -4539,7 +4576,7 @@ extern "C" void __cdecl FormHeapFreeAndLog_00401030(void*);
 ExtraMultiBoundData::~ExtraMultiBoundData()
 {
     void* sourceToFree = pBound;
-    FormHeapFreeAndLog_00401030(sourceToFree);
+    OperatorDelete(sourceToFree);
 }
 
 class Point3Offset
@@ -4581,16 +4618,17 @@ struct SubObject_cls
     unsigned int unk00;
 };
 
-struct FUN_00435690 : public NiObjectBase_cls
+struct ExtraMultiBound_View2 : public NiObjectBase_cls // src: EXE 0x01015e58 (old: FUN_00435690)
 {
-    FUN_00435690();
+    ExtraMultiBound_View2();
     SubObject_cls m_sub;
 };
 
 // Constructs the object with base type 0x61, initialises m_sub with 0 and calls m_sub.Do(0).
 // @fnv 0x00435690
+// src: XBOX_DEBUG_PDB 0x824efdd8
 // pdb: ExtraMultiBound::ExtraMultiBound | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00435690::FUN_00435690() : NiObjectBase_cls(0x61), m_sub(0)
+ExtraMultiBound_View2::ExtraMultiBound_View2() : NiObjectBase_cls(0x61), m_sub(0)
 {
     m_sub.Do(0);
 }
@@ -4614,18 +4652,19 @@ class List435
     int unk04;
 };
 
-class FUN_00435740 : public Base435
+class ExtraMultiBound_View3 : public Base435 // src: XBOX_RETAIL_PDB 0x8228c1d0 (old: FUN_00435740)
 {
   public:
-    ~FUN_00435740();
+    ~ExtraMultiBound_View3();
 
     List435 m_kList;
 };
 
 // Destructor for the object; the body is empty and the base and list members are destroyed implicitly.
 // @fnv 0x00435740
+// src: XBOX_RETAIL_PDB 0x8228c1d0
 // pdb: ExtraMultiBound::~ExtraMultiBound | ExtraDataObjects.obj | debug, object-file gap fill, medium
-FUN_00435740::~FUN_00435740()
+ExtraMultiBound_View3::~ExtraMultiBound_View3()
 {}
 
 // ExtraMember_extradataobjects: local type (was include/ExtraMember.h, which had no evidence of one real class); its methods are 0x0066b0d0 NiPointer<PathingSolution>::operator=
@@ -4645,18 +4684,19 @@ public:
     void Reset(int value);
 };
 
-class FUN_004358a0 : public BSExtraData
+class ExtraRoom_View : public BSExtraData // src: EXE 0x01015e7c (old: FUN_004358a0)
 {
   public:
     ExtraMember_extradataobjects member;
-    FUN_004358a0();
-    virtual ~FUN_004358a0();
+    ExtraRoom_View();
+    virtual ~ExtraRoom_View();
 };
 
 // Constructs a BSExtraData with type 0x79 and initializes member to 0 via Reset.
 // @fnv 0x004358a0
+// src: XBOX_RETAIL_PDB 0x8228c130
 // pdb: ExtraRoom::ExtraRoom | ExtraDataObjects.obj | debug, call graph, medium
-FUN_004358a0::FUN_004358a0() : BSExtraData(0x79), member(0)
+ExtraRoom_View::ExtraRoom_View() : BSExtraData(0x79), member(0)
 {
     member.Reset(0);
 }
@@ -4780,24 +4820,24 @@ ExtraSayTopicInfoOnceADay::ExtraSayTopicInfoOnceADay() : BSExtraData(0x73)
 extern char DAT_01183b2c;
 extern char DAT_01184078;
 
-struct FUN_0084e3a0_Class
+struct TESForm_View89 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: FUN_0084e3a0_Class)
 {
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
 };
 
-struct FUN_0041fd00_Class
+struct ExtraPatrolRefData_View3 // src: XBOX_DEBUG_PDB 0x824cde30 (old: FUN_0041fd00_Class)
 {
-    void FUN_0041fd00(void* aPtr);
+    void ExtraPatrolRefData_SetPatrolRefData(void* aPtr);
 };
 
 extern "C" void* __cdecl FUN_00ec43fb(BSExtraData* a1, int a2, char* a3, char* a4, int a5);
 
 // @fnv 0x00438330
-// src: XBOX_PDB 0x00438330
+// src: XBOX_RETAIL_PDB 0x8228b1f0 (was XBOX_PDB)
 // pdb: ExtraSpecialRenderFlags::Copy | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void ExtraSpecialRenderFlags::Copy_00438330(BSExtraData* pExtraData)
+void ExtraSpecialRenderFlags::ExtraSpecialRenderFlags_Copy(BSExtraData* pExtraData)
 {
     ExtraSpecialRenderFlags* pSource = (ExtraSpecialRenderFlags*)FUN_00ec43fb(pExtraData, 0, &DAT_01183b2c, &DAT_01184078, 0);
     if (pSource == 0)
@@ -4805,7 +4845,7 @@ void ExtraSpecialRenderFlags::Copy_00438330(BSExtraData* pExtraData)
     }
     else
     {
-        ((FUN_0041fd00_Class*)this)->FUN_0041fd00(((FUN_0084e3a0_Class*)pSource)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        ((ExtraPatrolRefData_View3*)this)->ExtraPatrolRefData_SetPatrolRefData(((TESForm_View89*)pSource)->TESForm_GetFormID());
         this->m_fRenderValue = pSource->m_fRenderValue;
     }
 }
@@ -4980,12 +5020,13 @@ struct LimbEntryArray
 // The shared header does not yet declare the limb-recording helper.
 struct DismemberedLimbRecorder : ExtraDismemberedLimbs
 {
-    void RecordLimb(LimbRefStub* apRef, unsigned int auiLimb, bool abExplode);
+    void ExtraDismemberedLimbs_Dismember(LimbRefStub* apRef, unsigned int auiLimb, bool abExplode);
 };
 
 // Marks the limb bit, appends a new LimbEntry, and for non-player actors with dismemberment applies limb data and flags duplicates.
 // @fnv 0x00430410
-void DismemberedLimbRecorder::RecordLimb(LimbRefStub* apRef, unsigned int auiLimb, bool abExplode)
+// src: XBOX_RETAIL_PDB 0x8228f518
+void DismemberedLimbRecorder::ExtraDismemberedLimbs_Dismember(LimbRefStub* apRef, unsigned int auiLimb, bool abExplode)
 {
     if (IsBitSet(auiLimb))
         return;
@@ -5118,7 +5159,7 @@ bool ExtraGlobal::Compare(BSExtraData* pkOther)
 
 // Extra-data compare: differs when the other is not script extra data, the base data differs, or the scripts differ.
 
-class C20D0ScriptExtra : public BSExtraData
+class ExtraScript_View : public BSExtraData // src: XBOX_RETAIL_PDB 0x822894a8 (old: C20D0ScriptExtra)
 {
   public:
     void* m_pkScript;
@@ -5131,7 +5172,7 @@ class C20D0ScriptExtra : public BSExtraData
 // pdb: ExtraScript::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool C20D0ScriptExtra::CompareScriptExtra(BSExtraData* pkOther)
+bool ExtraScript_View::CompareScriptExtra(BSExtraData* pkOther)
 {
     ExtraScript* pkScript = dynamic_cast<ExtraScript*>(pkOther);
     if (!pkScript)
@@ -5143,19 +5184,20 @@ bool C20D0ScriptExtra::CompareScriptExtra(BSExtraData* pkOther)
     return false;
 }
 
-class FUN_004328d0 : public BSExtraData
+class ExtraTresPassPackage_View : public BSExtraData // src: EXE 0x01015944 (old: FUN_004328d0)
 {
   public:
     unsigned int uiValue;
-    FUN_004328d0(unsigned int auiValue);
-    virtual ~FUN_004328d0();
+    ExtraTresPassPackage_View(unsigned int auiValue);
+    virtual ~ExtraTresPassPackage_View();
 };
 
 // Constructs a BSExtraData of type 0x1a and stores the given value in uiValue.
 // @fnv 0x004328d0
+// src: XBOX_RETAIL_PDB 0x82289ad8
 // pdb: ExtraTresPassPackage::ExtraTresPassPackage | ExtraDataObjects.obj | debug, call graph, medium
 // pdb params: apPack
-FUN_004328d0::FUN_004328d0(unsigned int auiValue) : BSExtraData(0x1a)
+ExtraTresPassPackage_View::ExtraTresPassPackage_View(unsigned int auiValue) : BSExtraData(0x1a)
 {
     uiValue = auiValue;
 }
@@ -5188,7 +5230,7 @@ class FUN_00726070_cls
     ContNode* FUN_00726070();
 };
 
-class FUN_004331c0_cls
+class ExtraRunOncePacks_View3 // src: XBOX_RETAIL_PDB 0x8228ceb0 (old: FUN_004331c0_cls)
 {
   public:
     unsigned int unk00;
@@ -5196,16 +5238,16 @@ class FUN_004331c0_cls
     unsigned int unk08;
     ContNode* m_0c;
 
-    void SetOrCreateKeyedFlag(unsigned int a1, unsigned char a2);
+    void AddRunOncePack(unsigned int a1, unsigned char a2);
 };
 
 // Searches the list at m_0c for a record whose key equals a1, creates and inserts one if missing, then sets its key and flag.
 // @fnv 0x004331c0
-// src: GUESS 0x004331c0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x8228ceb0
 // pdb: ExtraRunOncePacks::AddRunOncePack | ExtraDataObjects.obj | debug, call graph, medium
 // pdb params: apPack, acDay
 // pdb locals: plist, pRun, ptempRun
-void FUN_004331c0_cls::SetOrCreateKeyedFlag(unsigned int uiKey, unsigned char ucFlag)
+void ExtraRunOncePacks_View3::AddRunOncePack(unsigned int uiKey, unsigned char ucFlag)
 {
     FUN_004331c0_rec* item = 0;
     FUN_004331c0_rec* found = 0;
@@ -5238,11 +5280,11 @@ void FUN_004331c0_cls::SetOrCreateKeyedFlag(unsigned int uiKey, unsigned char uc
     item->flag = ucFlag;
 }
 
-class B433260Point3
+class NiPoint3_View68 // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: B433260Point3)
 {
   public:
-    B433260Point3();
-    B433260Point3(float fX, float fY, float fZ);
+    NiPoint3_View68();
+    NiPoint3_View68(float fX, float fY, float fZ);
 
     float x;
     float y;
@@ -5251,31 +5293,32 @@ class B433260Point3
 
 extern const float g_f433260DefaultZ;
 
-class B433260Form
+class BSExtraData_View3 // src: XBOX_DEBUG_PDB 0x824b86a0 (old: B433260Form)
 {
   public:
-    B433260Form(unsigned char ucType);
-    virtual ~B433260Form();
+    BSExtraData_View3(unsigned char ucType);
+    virtual ~BSExtraData_View3();
 
     int unk04;
     int unk08;
 };
 
-class FUN_00433260_cls : public B433260Form
+class ExtraDistantData_View : public BSExtraData_View3 // src: EXE 0x01015c84 (old: FUN_00433260_cls)
 {
   public:
-    FUN_00433260_cls();
-    virtual ~FUN_00433260_cls();
+    ExtraDistantData_View();
+    virtual ~ExtraDistantData_View();
 
-    B433260Point3 m_kOffset;
+    NiPoint3_View68 m_kOffset;
 };
 
-// Constructs a B433260Form with type 0x13 and initializes m_kOffset to (0, 0, g_f433260DefaultZ).
+// Constructs a BSExtraData_View3 with type 0x13 and initializes m_kOffset to (0, 0, g_f433260DefaultZ).
 // @fnv 0x00433260
+// src: XBOX_RETAIL_PDB 0x82289e30
 // pdb: ExtraDistantData::ExtraDistantData | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00433260_cls::FUN_00433260_cls() : B433260Form(0x13)
+ExtraDistantData_View::ExtraDistantData_View() : BSExtraData_View3(0x13)
 {
-    m_kOffset = B433260Point3(0.0f, 0.0f, g_f433260DefaultZ);
+    m_kOffset = NiPoint3_View68(0.0f, 0.0f, g_f433260DefaultZ);
 }
 
 // @fnv 0x004336f0
@@ -5309,11 +5352,11 @@ int __cdecl BSstrcmp(const char*, const char*);
 // Retain this class locally until the shared members declare their destructors.
 // Compares this ExtraActivateRef with another: returns true if reference lists, flags or text differ, false if equal.
 // @fnv 0x00433a20
-// src: XBOX_PDB 0x00433a20
+// src: XBOX_RETAIL_PDB 0x8228b8e8 (was XBOX_PDB)
 // pdb: ExtraActivateRef::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist, pdata, pcompdata
-bool ExtraActivateRef::Compare_00433a20(BSExtraData* pOther)
+bool ExtraActivateRef::ExtraActivateRef_Compare(BSExtraData* pOther)
 {
     ExtraActivateRef* node = dynamic_cast<ExtraActivateRef*>(pOther);
     if (!node)
@@ -5504,10 +5547,11 @@ struct WaterPriorityEntry
 };
 
 // @fnv 0x00437850
+// src: XBOX_RETAIL_PDB 0x8228c430
 // pdb: ExtraWaterZoneMap::SetInWaterZone | ExtraDataObjects.obj | debug, object-file gap fill, medium
 // pdb params: apZone, abValue
 // pdb locals: fHighestWaterHeight, icount, iter, pzone
-void ExtraWaterZoneMap::UpdatePriorityEntry(TESForm* pEntry, bool bAdd)
+void ExtraWaterZoneMap::ExtraWaterZoneMap_SetInWaterZone(TESForm* pEntry, bool bAdd)
 {
     float fTop = DAT_01015f5c;
     if (bAdd)
@@ -5569,11 +5613,11 @@ class StrList437
     void* m_pkTail;
 };
 
-class FUN_00437c40 : public ExtraData437
+class ExtraFollowerSwimBreadcrumbs_View : public ExtraData437 // src: EXE 0x01015f7c (old: FUN_00437c40)
 {
   public:
-    FUN_00437c40();
-    virtual ~FUN_00437c40();
+    ExtraFollowerSwimBreadcrumbs_View();
+    virtual ~ExtraFollowerSwimBreadcrumbs_View();
 
     int m_iValue;
     NiPoint3 m_kPos;
@@ -5583,10 +5627,11 @@ class FUN_00437c40 : public ExtraData437
 
 // Initializes an ExtraData437-derived object with type 0x8b, zero value, zero position, and zero field.
 // @fnv 0x00437c40
+// src: XBOX_RETAIL_PDB 0x8228c628
 // pdb: ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay | ExtraDataObjects.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs
 // pdb locals: plist, pinfo
-FUN_00437c40::FUN_00437c40() : ExtraData437(0x8b), m_iValue(0), m_kPos(NiPoint3::ZERO), m_iArrayLength(0)
+ExtraFollowerSwimBreadcrumbs_View::ExtraFollowerSwimBreadcrumbs_View() : ExtraData437(0x8b), m_iValue(0), m_kPos(NiPoint3::ZERO), m_iArrayLength(0)
 {}
 
 class NiTexture;
@@ -5597,7 +5642,7 @@ class NiSourceTexture;
 extern TES* g_TES;
 
 int __cdecl _sprintf_s(char* buffer, unsigned int sizeOfBuffer, const char* format, ...);
-bool __cdecl FUN_004b7240(const char* src, char* dst, unsigned int maxLen);
+bool __cdecl SwapPlatformLanguageTexturePath(const char* src, char* dst, unsigned int maxLen);
 unsigned int __cdecl NiShadeProperty_GetType();
 
 // Builds a texture path from the face strings, creates the texture image, and assigns it to the Screen01:0 object's property.
@@ -5626,7 +5671,7 @@ void ExtraSecuritronFace::ApplyFace(NiNode* pNode)
                 _sprintf_s(buffer7, 260,
                            "Textures\\creatures\\Securitron\\%s_%s.dds",
                            str6.String(), str2.String());
-                FUN_004b7240(buffer7, destBufferA, 260);
+                SwapPlatformLanguageTexturePath(buffer7, destBufferA, 260);
                 g_TES->CreateTextureImage(static_cast<const char*>(destBufferA), spTexture, false, false);
             }
 
@@ -5719,10 +5764,10 @@ struct MobileObjectBase : FormBase, ChildCellBase
     float unk8C;
 };
 
-struct FUN_0081dd00 : MobileObjectBase
+struct MagicProjectile_View6 : MobileObjectBase // src: XBOX_RETAIL_PDB 0x825d3998 (old: FUN_0081dd00)
 {
-    FUN_0081dd00(OwnerForm* owner, int arg2, int arg3, int arg4, NiPoint3 pos, NiPoint3 rot);
-    virtual ~FUN_0081dd00();
+    MagicProjectile_View6(OwnerForm* owner, int arg2, int arg3, int arg4, NiPoint3 pos, NiPoint3 rot);
+    virtual ~MagicProjectile_View6();
     float unk90;
     OwnerForm* owner;
     int unk98;
@@ -5732,10 +5777,11 @@ struct FUN_0081dd00 : MobileObjectBase
 };
 
 // @fnv 0x0081dd00
+// src: XBOX_RETAIL_PDB 0x825d3998
 // pdb: MagicProjectile::MagicProjectile | MagicProjectile.obj | debug, call graph, medium
 // pdb params: apCaster, apSpell, apDominantEffect, apAVEffect, aOrigin, aRotation
 // pdb locals: pcasterObject
-FUN_0081dd00::FUN_0081dd00(OwnerForm* owner, int arg2, int arg3, int arg4, NiPoint3 pos, NiPoint3 rot)
+MagicProjectile_View6::MagicProjectile_View6(OwnerForm* owner, int arg2, int arg3, int arg4, NiPoint3 pos, NiPoint3 rot)
 {
     unk90 = 0.0f;
     this->owner = owner;
@@ -5832,7 +5878,7 @@ bool ExtraLock::Compare(BSExtraData* other)
     return false;
 }
 
-extern char DAT_01015b28;
+extern char ExtraAnim_vftable; // src: EXE 0x01015b28 (old: DAT_01015b28)
 // @fnv 0x004300c0
 // pdb: ExtraAnim::ExtraAnim | ExtraDataObjects.obj | debug, upstream name already matches, high
 // pdb params: apAnim
@@ -6318,15 +6364,16 @@ class xQuestQ
   public:
     int m_ai[3];
     xIDArr m_kArr;
-    void NotifyQuestActors(int a, int b);
+    void ExtraGuardedRefData_NotifyGuardsAboutActivation(int a, int b);
 };
 
 // For each ID in m_kArr, looks up the form and calls its process's Notify with b and a when it is a reference and actor.
 // @fnv 0x00431120
+// src: XBOX_RETAIL_PDB 0x8228cbe0
 // pdb: ExtraGuardedRefData::NotifyGuardsAboutActivation | ExtraDataObjects.obj | retail, call graph, high
 // pdb params: apObject, apActionRef
 // pdb locals: i, numID, pform, pref, pproc, pactor
-void xQuestQ::NotifyQuestActors(int a, int b)
+void xQuestQ::ExtraGuardedRefData_NotifyGuardsAboutActivation(int a, int b)
 {
     for (unsigned int uiIndex = 0; uiIndex < m_kArr.GetSize(); uiIndex++)
     {
@@ -6346,51 +6393,53 @@ void xQuestQ::NotifyQuestActors(int a, int b)
     }
 }
 
-struct ExtraDataBase435820
+struct BSExtraData_View7 // src: XBOX_DEBUG_PDB 0x824b86a0 (old: ExtraDataBase435820)
 {
     virtual void Slot00();
     unsigned int unk04;
     void* unk08;
-    ExtraDataBase435820(unsigned char type);
-    ~ExtraDataBase435820();
+    BSExtraData_View7(unsigned char type);
+    ~BSExtraData_View7();
 };
 
-struct ObjectPointer435820
+struct NiPointer_View74 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: ObjectPointer435820)
 {
     void* m_object;
-    ObjectPointer435820(void* object);
-    ~ObjectPointer435820();
-    ObjectPointer435820& operator=(void* object);
+    NiPointer_View74(void* object);
+    ~NiPointer_View74();
+    NiPointer_View74& operator=(void* object);
 };
 
-struct FUN_00435820 : ExtraDataBase435820
+struct ExtraPortal_View : BSExtraData_View7 // src: EXE 0x01015e70 (old: FUN_00435820)
 {
-    ObjectPointer435820 m_object;
-    FUN_00435820();
+    NiPointer_View74 m_object;
+    ExtraPortal_View();
 };
 
 // Constructs an ExtraData record of type 0x78, initializing its object pointer to null.
 // @fnv 0x00435820
+// src: XBOX_RETAIL_PDB 0x8228c090
 // pdb: ExtraPortal::ExtraPortal | ExtraDataObjects.obj | debug, call graph, medium
-FUN_00435820::FUN_00435820() : ExtraDataBase435820(0x78), m_object(0)
+ExtraPortal_View::ExtraPortal_View() : BSExtraData_View7(0x78), m_object(0)
 {
     m_object = 0;
 }
 
 // Scalar deleting destructor of a small polymorphic class (destructor defined elsewhere).
 
-class FUN_0042e6a0_cls
+class ExtraModdingItem_View // src: XBOX_DEBUG_PDB 0x824def98 (old: FUN_0042e6a0_cls)
 {
   public:
-    FUN_0042e6a0_cls();
-    virtual ~FUN_0042e6a0_cls();
+    ExtraModdingItem_View();
+    virtual ~ExtraModdingItem_View();
 
     int m_iValue;
 };
 
 // @fnv 0x0042e6a0
+// src: XBOX_DEBUG_PDB 0x824def98
 // pdb: ExtraModdingItem::`scalar deleting destructor' | ExtraDataList.obj | debug, vtable slot, medium
-FUN_0042e6a0_cls::FUN_0042e6a0_cls()
+ExtraModdingItem_View::ExtraModdingItem_View()
 {}
 
 // @fnv 0x00430ea0
@@ -6409,13 +6458,14 @@ void __cdecl _Deallocate(void*);
 
 // ExtraOriginalReference emits the deleting destructor at 0x00431980.
 
-struct FUN_00432ce0
+struct ExtraRagDollData_View // src: XBOX_RETAIL_PDB 0x8228cda8 (old: FUN_00432ce0)
 {
-    virtual ~FUN_00432ce0();
+    virtual ~ExtraRagDollData_View();
 };
 // @fnv 0x00432ce0
+// src: XBOX_RETAIL_PDB 0x8228cda8
 // pdb: ExtraRagDollData::`scalar deleting destructor' | ExtraDataObjects.obj | retail, vtable slot, high
-FUN_00432ce0::~FUN_00432ce0()
+ExtraRagDollData_View::~ExtraRagDollData_View()
 {}
 
 // Scalar deleting destructor of ExtraEmittanceSource (destructor itself is FUN_004354a0).
@@ -6424,7 +6474,7 @@ FUN_00432ce0::~FUN_00432ce0()
 
 // ExtraGuardedRefData emits its scalar deleting destructor (0x00430fa0).
 
-struct FUN_00433b70_shell : ExtraActivateRef
+struct ExtraActivateRef_View4 : ExtraActivateRef // src: XBOX_RETAIL_PDB 0x8228d028 (old: FUN_00433b70_shell)
 {
     void ExtraActivateRef_Copy(BSExtraData* apSource);
 };
@@ -6435,7 +6485,7 @@ struct FUN_00433b70_shell : ExtraActivateRef
 // pdb: ExtraActivateRef::Copy | ExtraDataObjects.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: plist, pcopy, pdata, pcopydata
-void FUN_00433b70_shell::ExtraActivateRef_Copy(BSExtraData* apSource)
+void ExtraActivateRef_View4::ExtraActivateRef_Copy(BSExtraData* apSource)
 {
     ExtraActivateRef* pSource = dynamic_cast<ExtraActivateRef*>(apSource);
     if (!pSource)
@@ -6480,11 +6530,11 @@ bool ActionCompare::ExtraAction_Compare(BSExtraData* apCompare)
 
 // Returns true if the cast fails, BSExtraData::Compare returns true, or the cKey values differ.
 // @fnv 0x00432540
-// src: XBOX_PDB 0x00432540
+// src: XBOX_RETAIL_PDB 0x82289820 (was XBOX_PDB)
 // pdb: ExtraHotKey::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool ExtraHotKey::Compare_00432540(BSExtraData* apCompare)
+bool ExtraHotKey::ExtraHotKey_Compare(BSExtraData* apCompare)
 {
     ExtraHotKey* pComp = dynamic_cast<ExtraHotKey*>(apCompare);
     if (!pComp)
@@ -6498,11 +6548,11 @@ bool ExtraHotKey::Compare_00432540(BSExtraData* apCompare)
 
 // Returns true if the compared ExtraLitWaterRefs has a different ref count or any ref not present in this list.
 // @fnv 0x00434e30
-// src: XBOX_PDB 0x00434e30
+// src: XBOX_RETAIL_PDB 0x8228bd40 (was XBOX_PDB)
 // pdb: ExtraLitWaterRefs::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist
-bool ExtraLitWaterRefs::Compare_00434e30(BSExtraData* apCompare)
+bool ExtraLitWaterRefs::ExtraLitWaterRefs_Compare(BSExtraData* apCompare)
 {
     ExtraLitWaterRefs* pcomp = (ExtraLitWaterRefs*)dynamic_cast<ExtraLitWaterRefs*>(apCompare);
     if (!pcomp)
@@ -6536,11 +6586,11 @@ bool ExtraLevCreaModifier::Compare(BSExtraData* apCompare)
 
 // Returns true if the cast fails, the FUN_005ae380 results differ, or FUN_005f65d0 returns false for an item in the other list.
 // @fnv 0x004349c0
-// src: XBOX_PDB 0x004349c0
+// src: XBOX_RETAIL_PDB 0x8228bba0 (was XBOX_PDB)
 // pdb: ExtraWaterLightRefs::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist
-bool ExtraWaterLightRefs::Compare_004349c0(BSExtraData* apCompare)
+bool ExtraWaterLightRefs::ExtraWaterLightRefs_Compare(BSExtraData* apCompare)
 {
     ExtraWaterLightRefs* pOther = dynamic_cast<ExtraWaterLightRefs*>(apCompare);
     if (pOther == 0)
@@ -6605,11 +6655,11 @@ bool ExtraAudioMarker::Compare(BSExtraData* apCompare)
 
 // Returns true if the cast fails, Compare returns true, or the seed values differ.
 // @fnv 0x004325e0
-// src: XBOX_PDB 0x004325e0
+// src: XBOX_RETAIL_PDB 0x822898c8 (was XBOX_PDB)
 // pdb: ExtraSeed::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool ExtraSeed::Compare_004325e0(BSExtraData* apCompare)
+bool ExtraSeed::ExtraSeed_Compare(BSExtraData* apCompare)
 {
     ExtraSeed* pcomp = dynamic_cast<ExtraSeed*>(apCompare);
     if (!pcomp)
@@ -6623,11 +6673,11 @@ bool ExtraSeed::Compare_004325e0(BSExtraData* apCompare)
 
 // Returns true if the casted ExtraEnableStateParent differs in pParent or cFlags, or if the cast fails; returns false when both match.
 // @fnv 0x00433340
-// src: XBOX_PDB 0x00433340
+// src: XBOX_RETAIL_PDB 0x82289eb0 (was XBOX_PDB)
 // pdb: ExtraEnableStateParent::Compare | ExtraDataObjects.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool ExtraEnableStateParent::Compare_00433340(BSExtraData* apCompare)
+bool ExtraEnableStateParent::ExtraEnableStateParent_Compare(BSExtraData* apCompare)
 {
     ExtraEnableStateParent* pcomp = dynamic_cast<ExtraEnableStateParent*>(apCompare);
     if (!pcomp)

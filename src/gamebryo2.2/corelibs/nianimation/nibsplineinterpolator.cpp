@@ -41,13 +41,13 @@ void NiBSplineInterpolator::LoadBinary(NiStream& kStream)
     AssignSplineObject(m_spBasisData, kStream.DeserializeObject());
 }
 
-extern "C" const char* g_011f3fe4_arg1;
+extern "C" const char* NiBSplineTransformInterpolator_ms_RTTI_arg1;
 
 // The shared class does not yet declare this RTTI override.
 // @fnv 0x00a57f70
 const NiRTTI* __fastcall NiBSplineInterpolator_GetRTTI(const NiBSplineInterpolator*)
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011f3fe4_arg1);
+    return reinterpret_cast<const NiRTTI*>(&NiBSplineTransformInterpolator_ms_RTTI_arg1);
 }
 
 bool __fastcall RegisterInterpolatorStreamables(NiBSplineInterpolator*, void*, NiStream&);
@@ -69,14 +69,14 @@ bool __fastcall NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator*
     return true;
 }
 
-void __fastcall FUN_00a57f80(void*);
+void __fastcall NiBSplineInterpolator_Destructor(void*);
 void __cdecl _delete(void*, unsigned int);
 
 // @fnv 0x00a581e0
 // pdb: NiBSplineInterpolator::`scalar deleting destructor' | NiBSplineInterpolator.obj | retail, object-file gap fill, high
 void* __fastcall NiBSplineInterpolator_Delete(NiBSplineInterpolator* self, void* unused, unsigned int auiFlags)
 {
-    FUN_00a57f80(self);
+    NiBSplineInterpolator_Destructor(self);
     if (auiFlags & 1)
         _delete(self, 0x1c);
     return self;
@@ -99,9 +99,10 @@ void NiBSplineInterpolator::GetInterpolatorTimeRange(float& fBegin, float& fEnd)
 }
 
 // @fnv 0x00a57da0
+// src: XBOX_RETAIL_PDB 0x82bc3e10
 // pdb: NiBSplineInterpolator::GetAllocatedSize | NiBSplineInterpolator.obj | retail, object-file run extension, low
 // pdb params: usChannel
-unsigned int NiBSplineInterpolator::vf61(unsigned short channel)
+unsigned int NiBSplineInterpolator::NiBSplineInterpolator_GetAllocatedSize(unsigned short channel)
 {
     if (vf60())
         return vf57(channel) * vf56(channel) * 2;
@@ -191,7 +192,7 @@ inline unsigned int NiTArray<T, TAlloc>::Add(const T& pcElement)
 
 extern const char* g_pcA58200Name;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
-char* __cdecl NiGetViewerString_00a7d550(const char* pcName, float fValue);
+char* __cdecl NiGetViewerString_9(const char* pcName, float fValue);
 void __fastcall GetInterpolatorViewerStrings(NiBSplineInterpolator*, void*, NiViewerStringsArray*);
 
 // The shared class does not yet declare this viewer override.
@@ -202,8 +203,8 @@ void __fastcall NiBSplineInterpolator_GetViewerStrings(NiBSplineInterpolator* se
 {
     GetInterpolatorViewerStrings(self, unused, pkStrings);
     pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_pcA58200Name));
-    pkStrings->Add(NiGetViewerString_00a7d550("m_fStartTime", self->m_fStartTime));
-    pkStrings->Add(NiGetViewerString_00a7d550("m_fEndTime", self->m_fEndTime));
+    pkStrings->Add(NiGetViewerString_9("m_fStartTime", self->m_fStartTime));
+    pkStrings->Add(NiGetViewerString_9("m_fEndTime", self->m_fEndTime));
     NiObject* first = self->m_spData.m_pObject;
     if (first)
         first->GetViewerStrings(pkStrings);

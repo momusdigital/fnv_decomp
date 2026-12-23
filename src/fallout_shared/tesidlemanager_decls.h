@@ -53,7 +53,7 @@ class TESIdleManager : public NiTMap<const char*, IdleAnimationDirectoryEntry*> 
     TESIdleForm* FindIdleFormForObject(TESObjectREFR*, TESObjectREFR*);
     IdleAnimationDirectoryEntry* AddRootIdleArray(const char*, BSSimpleList<const char*>*, bool);
     void InsertOrUpdate(const char*, IdleAnimationDirectoryEntry*);
-    void ReleaseStorage_00600030();
+    void TESIdleManager_DestroyRootIdleArrayForms();
     BSSimpleList<const char*>* FindIdleArrayEntry(const char* apIdleDir, ANIM_GROUP_WEAPON_ENUM aeWeaponGroup);
     static void GetIdleDirName(const char* apInDir, char* apOutDir);
     static TESObject* GetCurrentUsedItem();
@@ -69,7 +69,7 @@ class TaskQueueInterface
   public:
     static void CopyStringToBuffer(char*, unsigned int, const char*);
 };
-char* strrchr_0040ab30(char*, int);
+char* crt_strrchr(char*, int);
 char* FUN_004812f0(const char*, const char*);
 void FUN_00406d50(char*, unsigned int, const char*);
 char* strrchr(const char* string, int character);
@@ -94,5 +94,5 @@ class ModelLoader
     BSSimpleList<const char*>* GetModelFileList(const char*, bool, bool, int);
 };
 extern ModelLoader* g_modelLoader;
-extern bool DAT_011cb71c;
+extern bool bcreatedByThisFunction; // src: XBOX_RETAIL_PDB 0x8306bebc (confidence: medium) (old: DAT_011cb71c)
 #endif

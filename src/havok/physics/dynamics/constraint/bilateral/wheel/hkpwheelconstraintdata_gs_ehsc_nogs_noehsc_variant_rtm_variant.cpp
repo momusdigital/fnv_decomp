@@ -33,8 +33,8 @@ struct WheelAngleScalar
     }
 };
 // @fnv 0x00d4e480
-// src: GUESS 0x00d4e480 (confidence: low)
-void __fastcall hkpWheelConstraintData_UpdateFields_00d4e480(hkpWheelConstraintData* self, void*, float angle)
+// src: XBOX_RETAIL_PDB 0x82a3a8d0
+void __fastcall hkpWheelConstraintData_setSteeringAngle(hkpWheelConstraintData* self, void*, float angle)
 {
     // The shared atoms header exposes padding: rotation B columns 0 and 2 are at +0xf0 and +0x110.
     __m128& steeringDirection = *reinterpret_cast<__m128*>(self->m_atoms.pad0 + 0xf0);

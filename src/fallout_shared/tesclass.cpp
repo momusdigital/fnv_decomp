@@ -193,7 +193,7 @@ template <int N> class EndianSizeTag
 
 void __cdecl BSEndian(int*, EndianSizeTag<3>);
 
-struct FUN_005f6c90_shell
+struct OLD_CLASS_DATA // src: XBOX_DEBUG_PDB 0x827c92f0 (old: FUN_005f6c90_shell)
 {
     int m_data[4];
     void SwapEndianData();
@@ -202,7 +202,7 @@ struct FUN_005f6c90_shell
 // @fnv 0x005f6c90
 // pdb: OLD_CLASS_DATA::Endian | TESClass.obj | debug, object-file gap fill, medium
 // pdb locals: n
-void FUN_005f6c90_shell::SwapEndianData()
+void OLD_CLASS_DATA::SwapEndianData()
 {
     BSEndian(&m_data[4], EndianSizeTag<3>());
     for (int i = 0; i < 3; ++i)
@@ -249,11 +249,11 @@ void __thiscall TESClass::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 extern "C"
 {
-    unsigned char __cdecl _FUN_00401500();
+    unsigned char __cdecl TESForm_QEndianSwapOnSave_2();
 }
 
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
-void __cdecl _FUN_00485990(unsigned int, void*, unsigned int);
+void __cdecl TESForm___AddChunkData(unsigned int, void*, unsigned int);
 
 // @fnv 0x005f6810
 // pdb: TESClass::Save | TESClass.obj | retail, vtable slot, high
@@ -262,15 +262,15 @@ void __thiscall TESClass::SaveForm(void)
 {
     char cAttribData[7];
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
-    TESDescription::Save_00482cb0();
+    TESFullName::TESFullName_Save();
+    TESDescription::TESDescription_Save();
     TESTexture::Save(0x4e4f4349);
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
     {
         data.CLASS_DATA_Endian();
     }
-    _FUN_00485990(0x41544144, &data, 0x1c);
-    if (_FUN_00401500())
+    TESForm___AddChunkData(0x41544144, &data, 0x1c);
+    if (TESForm_QEndianSwapOnSave_2())
     {
         data.CLASS_DATA_Endian();
     }

@@ -490,13 +490,13 @@ static __forceinline void timerEnd(const char* name)
     }
 }
 
-struct Class_00cffab0;
+struct hkpEntity_View5;
 
 struct Listener1
 {
     virtual void vfn0() = 0;
     virtual void vfn1() = 0;
-    virtual void vfn2(Class_00cffab0* obj) = 0;
+    virtual void vfn2(hkpEntity_View5* obj) = 0;
 };
 
 struct Listener2
@@ -505,7 +505,7 @@ struct Listener2
     virtual void vfn1() = 0;
     virtual void vfn2() = 0;
     virtual void vfn3() = 0;
-    virtual void vfn4(Class_00cffab0* obj) = 0;
+    virtual void vfn4(hkpEntity_View5* obj) = 0;
 };
 
 struct Listener4
@@ -516,7 +516,7 @@ struct Listener4
     virtual void vfn3() = 0;
     virtual void vfn4() = 0;
     virtual void vfn5() = 0;
-    virtual void vfn6(Class_00cffab0* obj) = 0;
+    virtual void vfn6(hkpEntity_View5* obj) = 0;
 };
 
 struct Container_00cffab0
@@ -528,7 +528,7 @@ struct Container_00cffab0
 
 
 
-struct Class_00cffab0
+struct hkpEntity_View5 // src: XBOX_RETAIL_PDB 0x8296cd38 (old: Class_00cffab0)
 {
     int unk00;
     int unk04;
@@ -670,7 +670,7 @@ struct Class_00cffab0
 // pdb: hkpEntityCallbackUtil::fireEntityRemoved | hkpEntityCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: assertBuf, ostr
-void __cdecl hkpEntityCallbackUtil_fireEntityRemoved(Class_00cffab0* entity)
+void __cdecl hkpEntityCallbackUtil_fireEntityRemoved(hkpEntity_View5* entity)
 {
     Container_00cffab0* container = entity->m_container214;
     volatile unsigned int tb;

@@ -21,7 +21,7 @@ void __thiscall FUN_00e4dd90_shell::hkKdTreeCpuBroadphaseBundleCastCollector_get
     }
 }
 
-struct FUN_00e4dde0
+struct hkKdTreeCpuBroadphaseBundleCastCollector // src: EXE 0x010ec614 (old: FUN_00e4dde0)
 {
     virtual void Vfn0();
     int unk04;
@@ -59,11 +59,12 @@ struct FUN_00e4dde0
     int unk84;
     int unk88;
     int unk8C;
-    FUN_00e4dde0();
+    hkKdTreeCpuBroadphaseBundleCastCollector();
 };
 // Constructor that zeroes unk0C, unk70, unk74, unk80, unk84, unk88 and unk8C.
 // @fnv 0x00e4dde0
-FUN_00e4dde0::FUN_00e4dde0()
+// src: XBOX_RETAIL_PDB 0x82b657c0
+hkKdTreeCpuBroadphaseBundleCastCollector::hkKdTreeCpuBroadphaseBundleCastCollector()
 {
     unk0C = 0;
     unk70 = 0;
@@ -76,7 +77,7 @@ FUN_00e4dde0::FUN_00e4dde0()
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00e4e3c0
+struct hkKdTreeBundleCastCollector_View // src: EXE 0x010d4050 (old: FUN_00e4e3c0)
 {
     int m_i04;
     int m_i08;
@@ -114,11 +115,12 @@ struct FUN_00e4e3c0
     int m_i88;
     int m_i8c;
 
-    FUN_00e4e3c0();
+    hkKdTreeBundleCastCollector_View();
 
 // @fnv 0x00e4e3c0
+// src: XBOX_RETAIL_PDB 0x82b65ca0
 // pdb: hkKdTreeCpuBroadphaseBundleCastCollector::`scalar deleting destructor' | hkpCpuKdTreeRayCastJob.obj | retail, vtable slot, high
-    virtual ~FUN_00e4e3c0()
+    virtual ~hkKdTreeBundleCastCollector_View()
     {}
 
     static void operator delete(void* apMemory)
@@ -127,11 +129,11 @@ struct FUN_00e4e3c0
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         // Free occupies vtable slot 2 in this allocator interface.
         typedef void (__thiscall* FreeFunction)(hkMemoryAllocator*, void*, unsigned int);
-        (*reinterpret_cast<FreeFunction**>(pAllocator))[2](pAllocator, apMemory, sizeof(FUN_00e4e3c0));
+        (*reinterpret_cast<FreeFunction**>(pAllocator))[2](pAllocator, apMemory, sizeof(hkKdTreeBundleCastCollector_View));
     }
 };
 
-FUN_00e4e3c0::FUN_00e4e3c0()
+hkKdTreeBundleCastCollector_View::hkKdTreeBundleCastCollector_View()
 {
     m_i04 = 0;
 }

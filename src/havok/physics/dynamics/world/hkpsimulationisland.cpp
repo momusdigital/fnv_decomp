@@ -128,7 +128,7 @@ found:
     flags = (flags & 0xdd) | 0x11;
 }
 
-struct FUN_00d07180_s
+struct hkpSimulationIsland_View8 // src: XBOX_RETAIL_PDB 0x829e5508 (confidence: medium) (old: FUN_00d07180_s)
 {
     int unk00;
     int unk04;
@@ -136,11 +136,11 @@ struct FUN_00d07180_s
     int unk0c;
     int unk10;
     int unk14;
-    int MergeFrom(FUN_00d07180_s* other);
+    int MergeFrom(hkpSimulationIsland_View8* other);
 };
 // Merges another instance into this one: takes the larger unk08, adds unk0c and unk10, adds unk14 and returns the other's unk14.
 // @fnv 0x00d07180
-int FUN_00d07180_s::MergeFrom(FUN_00d07180_s* other)
+int hkpSimulationIsland_View8::MergeFrom(hkpSimulationIsland_View8* other)
 {
     int incoming = other->unk08;
     int current = unk08;
@@ -233,7 +233,7 @@ struct S_00d071b0_Array
         m_uiCount--;
     }
 };
-struct S_00d071b0
+struct hkpSimulationIsland_View16 // src: XBOX_RETAIL_PDB 0x829e5558 (confidence: medium) (old: S_00d071b0)
 {
     int unk00;
     int unk04;
@@ -260,7 +260,7 @@ struct S_00d071b0
 };
 // Removes pItem from the item array, clears its unkCC and sets m_usIndex to 0xffff, then updates m_ucFlags.
 // @fnv 0x00d071b0
-void S_00d071b0::RemoveItem(S_00d071b0_Item* pItem)
+void hkpSimulationIsland_View16::RemoveItem(S_00d071b0_Item* pItem)
 {
     m_kUnsortedGeometryList.Remove(pItem);
     pItem->unkCC = 0;
@@ -292,15 +292,15 @@ struct D077D0LocalBuffer
     int m_iElementCount;
 };
 
-struct D077D0BitField
+struct hkUnionFind_View3 // src: XBOX_RETAIL_PDB 0x82a0d6d0 (confidence: medium) (old: D077D0BitField)
 {
     int unk00;
     int unk04;
 
-    D077D0BitField(void* const& buffer, int numBits);
+    hkUnionFind_View3(void* const& buffer, int numBits);
 };
 
-struct D077D0Object
+struct hkpSimulationIsland_View // src: XBOX_RETAIL_PDB 0x829e59b8 (old: D077D0Object)
 {
     int unk00;
     int unk04;
@@ -323,7 +323,7 @@ struct D077D0Object
     int unk48;
     int m_iCapacity;
 
-    bool CheckConnectivity(D077D0BitField& bits);
+    bool isFullyConnected(hkUnionFind_View3& bits);
     bool hkpSimulationIsland_isFullyConnected();
 };
 
@@ -332,23 +332,23 @@ struct D077D0Object
 // pdb: hkpSimulationIsland::isFullyConnected | hkpSimulationIsland.obj | retail, object-file run extension, low
 // pdb params: checkConnectivityOut
 // pdb locals: assertBuf, ostr, actionEntities
-bool D077D0Object::hkpSimulationIsland_isFullyConnected()
+bool hkpSimulationIsland_View::hkpSimulationIsland_isFullyConnected()
 {
     D077D0LocalBuffer buffer;
     buffer.m_data = hkMemoryRouter_getInstance().stackAllocInts(m_iCapacity);
-    D077D0BitField bits(buffer.m_data, m_iCapacity);
-    bool result = CheckConnectivity(bits);
+    hkUnionFind_View3 bits(buffer.m_data, m_iCapacity);
+    bool result = isFullyConnected(bits);
     hkMemoryRouter_getInstance().stackFree(buffer.m_data);
     return result;
 }
 
-struct GlobalObjectO2_00d472a0
+struct hkClass_View7 // src: XBOX_RETAIL_PDB 0x82a2fd40 (old: GlobalObjectO2_00d472a0)
 {
 };
-extern GlobalObjectO2_00d472a0 hkpSimulationIslandClass; // src: XBOX_RETAIL_PDB 0x012687cc (old: g_012687cc)
+extern hkClass_View7 hkpSimulationIslandClass; // src: XBOX_RETAIL_PDB 0x012687cc (old: g_012687cc)
 // @fnv 0x00d078d0
-// src: GUESS 0x00d078d0 (confidence: low)
-GlobalObjectO2_00d472a0* hkpSimulationIsland_GetField012687ccAddress()
+// src: XBOX_RETAIL_PDB 0x829e5fc0
+hkClass_View7* hkpSimulationIsland_getClassType()
 {
     return &hkpSimulationIslandClass;
 }
@@ -372,11 +372,11 @@ struct S_00d074c0_Heap
     virtual void v0C();
     virtual void ReturnMemory(void* p, int numBytes);
 };
-struct S_00d074c0_Router
+struct hkMemoryRouter_View5 // src: XBOX_RETAIL_PDB 0x82953860 (old: S_00d074c0_Router)
 {
     int unk00, unk04, unk08, unk0C;
     S_00d074c0_Heap* unk10;
-    static S_00d074c0_Router& GetMonitorStream();
+    static hkMemoryRouter_View5& GetMonitorStream();
     S_00d074c0_Heap& heap()
     {
         return *unk10;
@@ -421,7 +421,7 @@ struct S_00d074c0_Array
     }
     ~S_00d074c0_Array() throw()
     {
-        _clearAndDeallocate(S_00d074c0_Router::GetMonitorStream().heap());
+        _clearAndDeallocate(hkMemoryRouter_View5::GetMonitorStream().heap());
     }
 };
 
@@ -550,7 +550,7 @@ struct S_00d074c0_UnionFind
     }
 };
 
-struct S_00d074c0_Island
+struct hkpSimulationIsland_View17 // src: XBOX_RETAIL_PDB 0x829e59b8 (old: S_00d074c0_Island)
 {
     int unk00;
     int unk04;
@@ -569,15 +569,16 @@ struct S_00d074c0_Island
     S_00d074c0_Array<S_00d074c0_Action*> m_ppActions;
     int unk44;
     S_00d074c0_Array<S_00d074c0_Entity*> m_kActorEntries;
-    bool CheckConnectivity(S_00d074c0_UnionFind& checkConnectivityOut) throw();
+    bool isFullyConnected(S_00d074c0_UnionFind& checkConnectivityOut) throw();
 };
 
 // Unions entities linked by collision entries, constraints and actions in checkConnectivityOut and returns whether they form one group.
 // @fnv 0x00d074c0
+// src: XBOX_RETAIL_PDB 0x829e59b8
 // pdb: hkpSimulationIsland::isFullyConnected | hkpSimulationIsland.obj | retail, object-file run extension, low
 // pdb params: checkConnectivityOut
 // pdb locals: assertBuf, ostr, actionEntities
-bool S_00d074c0_Island::CheckConnectivity(S_00d074c0_UnionFind& aUnionFind) throw()
+bool hkpSimulationIsland_View17::isFullyConnected(S_00d074c0_UnionFind& aUnionFind) throw()
 {
     {
         for (int e = 0; e < m_kActorEntries.GetLogicalSize(); e++)
@@ -663,17 +664,17 @@ struct PointerList
     unsigned int m_uCapFlags;
 };
 
-struct FUN_00d07470_cls;
+struct hkpSimulationIsland_View11;
 
 struct ListItem
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00d07470_cls* m_pSharedOwner;
+    hkpSimulationIsland_View11* m_pSharedOwner;
 };
 
-struct FUN_00d07470_cls
+struct hkpSimulationIsland_View11 // src: XBOX_RETAIL_PDB 0x829e5950 (old: FUN_00d07470_cls)
 {
     int unk00;
     int unk04;
@@ -698,7 +699,7 @@ struct FUN_00d07470_cls
 // @fnv 0x00d07470
 // pdb: hkpSimulationIsland::addAction | hkpSimulationIsland.obj | retail, call graph, high
 // pdb params: act
-void FUN_00d07470_cls::AddItem(ListItem* act)
+void hkpSimulationIsland_View11::AddItem(ListItem* act)
 {
     PointerList* pItems = &m_kNode;
     hkMemoryRouter* pHolder = fnvc_adapt::hkMemoryRouter_getInstance();
@@ -718,10 +719,10 @@ namespace fnv_00d07720 {
 namespace fnvc_adapt {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 }
-extern int DAT_010ccf28;
-extern int DAT_0102e388;
+extern int hkpSimulationIsland_vftable; // src: EXE 0x010ccf28 (old: DAT_010ccf28)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
-struct FUN_00d07720_cls
+struct hkpSimulationIsland_View12 // src: XBOX_RETAIL_PDB 0x829e5ce0 (old: FUN_00d07720_cls)
 {
     int m_vptr00;
     int unk04;
@@ -756,9 +757,9 @@ struct FUN_00d07720_cls
 // @fnv 0x00d07720
 // pdb: hkpSimulationIsland::~hkpSimulationIsland | hkpSimulationIsland.obj | retail, object-file run extension, low
 // pdb locals: assertBuf, ostr
-void FUN_00d07720_cls::ResetArrays()
+void hkpSimulationIsland_View12::ResetArrays()
 {
-    m_vptr00 = (int)&DAT_010ccf28;
+    m_vptr00 = (int)&hkpSimulationIsland_vftable;
 
     hkMemoryRouter* pHolder = fnvc_adapt::hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -793,7 +794,7 @@ void FUN_00d07720_cls::ResetArrays()
     m_pData3 = 0;
     m_uCapBits3 = 0x80000000u;
 
-    *(volatile int*)&m_vptr00 = (int)&DAT_0102e388;
+    *(volatile int*)&m_vptr00 = (int)&hkBaseObject_vftable;
 }
 }  // namespace fnv_00d07720
 
@@ -802,7 +803,7 @@ namespace fnvc_adapt {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 }
 
-struct FUN_00d078e0_cls
+struct hkpSimulationIsland_View3 // src: XBOX_RETAIL_PDB 0x829e5ce0 (old: FUN_00d078e0_cls)
 {
     int unk00;
     unsigned short m_uSize;
@@ -810,13 +811,13 @@ struct FUN_00d078e0_cls
 
     void ResetArrays();
 
-    FUN_00d078e0_cls* Destroy(unsigned char acFlags);
+    hkpSimulationIsland_View3* Destroy(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
 // @fnv 0x00d078e0
 // pdb: hkpSimulationIsland::`scalar deleting destructor' | hkpSimulationIsland.obj | retail, vtable slot, high
-FUN_00d078e0_cls* FUN_00d078e0_cls::Destroy(unsigned char acFlags)
+hkpSimulationIsland_View3* hkpSimulationIsland_View3::Destroy(unsigned char acFlags)
 {
     ResetArrays();
     if (acFlags & 1)
@@ -835,7 +836,7 @@ FUN_00d078e0_cls* FUN_00d078e0_cls::Destroy(unsigned char acFlags)
 void nullsub_10()
 {}
 
-// SaveIsland
+// calcContentStatistics
 
 struct FUN_00d07210_Writer
 {
@@ -894,7 +895,7 @@ struct FUN_00d07210_World
     void* unk78;
 };
 
-struct FUN_00d07210_Island
+struct hkpSimulationIsland_View9 // src: XBOX_RETAIL_PDB 0x829e55c0 (old: FUN_00d07210_Island)
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14;
     FUN_00d07210_World* unk18;
@@ -904,7 +905,7 @@ struct FUN_00d07210_Island
     S_00d074c0_Array<S_00d074c0_Entity*> m_kActorEntries;
     int unk54;
     hkpAgentNnTrack m_pAgents;
-    void SaveIsland(FUN_00d07210_Writer* collector, int cls);
+    void calcContentStatistics(FUN_00d07210_Writer* collector, int cls);
 };
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
@@ -913,9 +914,10 @@ void __cdecl hkpAgentMachineUtil_calcNnStatistics(void* agents, void* world, FUN
 
 // Serializes the island's entity and action pointer arrays, per-entity constraints, agents and collision agents through the writer.
 // @fnv 0x00d07210
+// src: XBOX_RETAIL_PDB 0x829e55c0
 // pdb: hkpSimulationIsland::calcContentStatistics | hkpSimulationIsland.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void FUN_00d07210_Island::SaveIsland(FUN_00d07210_Writer* collector, int)
+void hkpSimulationIsland_View9::calcContentStatistics(FUN_00d07210_Writer* collector, int)
 {
     if ((m_kActorEntries.m_iCapacityState & 0x80000000) == 0 || collector->m_force)
     {
@@ -971,7 +973,7 @@ void FUN_00d07210_Island::SaveIsland(FUN_00d07210_Writer* collector, int)
     collector->End();
 }
 
-extern const void* DAT_010ccf28[];  // hkpSimulationIsland vftable (not in the symbols DB)
+extern const void* hkpSimulationIsland_vftable[];  // hkpSimulationIsland vftable (not in the symbols DB)
 
 
 
@@ -1006,14 +1008,14 @@ struct __declspec(novtable) IslandBaseQ : hkpConstraintOwner
     unsigned char m_bActiveMark;
     IslandBaseQ(hkpWorld* world) : m_pOwningWorld(world), m_usDirtyListIndex(0xffff)
     {
-        *(const void**)this = DAT_010ccf28;
+        *(const void**)this = hkpSimulationIsland_vftable;
         m_ucMultiThreadCheckFlags = 5;
         m_bSplitCheckRequested = 0;
         m_bActionListCleanupNeeded = 0;
     }
 };
 
-struct __declspec(novtable) FUN_00d07830 : IslandBaseQ
+struct __declspec(novtable) hkpSimulationIsland_View2 : IslandBaseQ // src: XBOX_RETAIL_PDB 0x829e58c8 (old: FUN_00d07830)
 {
     hkMultiThreadCheck m_kMultiThreadCheck;
     float m_fIslandValueBeforeActions1;
@@ -1023,12 +1025,13 @@ struct __declspec(novtable) FUN_00d07830 : IslandBaseQ
     hkInplaceArray<hkpEntity*, 1> m_kActorEntries;
     hkpAgentNnTrack m_kAgentNnTrack;
 
-    FUN_00d07830(hkpWorld* world);
+    hkpSimulationIsland_View2(hkpWorld* world);
 };
 
 // Constructs the object: sets two floats to 0 and one to -10, clears constraint info, the sparse and island-locking flags, and the constraint count.
 // @fnv 0x00d07830
-FUN_00d07830::FUN_00d07830(hkpWorld* world)
+// src: XBOX_RETAIL_PDB 0x829e5e88
+hkpSimulationIsland_View2::hkpSimulationIsland_View2(hkpWorld* world)
     : IslandBaseQ(world), m_fIslandValueBeforeActions1(0.0f), m_fIslandValueBeforeActions2(0.0f),
       m_fIslandValueBeforeEntities(-10.0f)
 {
@@ -1051,7 +1054,7 @@ struct ItemList
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, void* array, unsigned int sizeElem);
 
-struct FUN_00d07420_cls
+struct hkpSimulationIsland_View10 // src: XBOX_RETAIL_PDB 0x829e58c8 (old: FUN_00d07420_cls)
 {
     int unk00;
     int unk04;
@@ -1103,9 +1106,9 @@ struct FUN_00d07420_cls
     int unkC0;
     int unkC4;
     int unkC8;
-    FUN_00d07420_cls* m_cc;  // +0xcc
+    hkpSimulationIsland_View10* m_cc;  // +0xcc
 
-    void hkpSimulationIsland_internalAddEntity(FUN_00d07420_cls* entity);
+    void hkpSimulationIsland_internalAddEntity(hkpSimulationIsland_View10* entity);
 };
 
 // Sets item's parent to this and its index to the current count, then appends item to this object's item list, growing it via FUN_00c90940 when full.
@@ -1114,7 +1117,7 @@ struct FUN_00d07420_cls
 // pdb: hkpSimulationIsland::internalAddEntity | hkpSimulationIsland.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: assertBuf, ostr
-void FUN_00d07420_cls::hkpSimulationIsland_internalAddEntity(FUN_00d07420_cls* entity)
+void hkpSimulationIsland_View10::hkpSimulationIsland_internalAddEntity(hkpSimulationIsland_View10* entity)
 {
     entity->m_cc = this;
     entity->m_a8 = (unsigned short)m_kNode.m_uiItemCount;

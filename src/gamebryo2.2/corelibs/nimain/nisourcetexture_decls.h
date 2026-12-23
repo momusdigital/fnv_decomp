@@ -6,9 +6,9 @@
 #include "NiFixedString.h"
 #include "../../../../include/NiRenderer.h"
 
-extern unsigned int DAT_011c16bc;
-void FUN_00a47350();
-void FUN_00a5b690();
+extern unsigned int MemoryManager_s_Instance; // src: XBOX_RETAIL_PDB 0x83090f50 (old: DAT_011c16bc)
+void NiTexture_LoadBinary();
+void NiGlobalStringTable_AddString();
 bool __cdecl NiFile_Access(const char*, int);
 extern "C" void __fastcall __security_check_cookie(unsigned int);
 
@@ -16,20 +16,20 @@ extern "C" void __fastcall __security_check_cookie(unsigned int);
 #include "../../../../include/NiMemObject.h"
 
 extern NiFixedString EmptyFS;
-extern bool DAT_011f4448;
-extern bool DAT_011a9594;
-extern bool DAT_011f4780;
+extern bool NiSourceTexture_ms_bDestroyAppData; // src: XBOX_RETAIL_PDB 0x83105e88 (confidence: medium) (old: DAT_011f4448)
+extern bool NiSourceTexture_ms_bPreload; // src: XBOX_RETAIL_PDB 0x83043b64 (old: DAT_011a9594)
+extern bool NiStream_bUseDefaultPath; // src: XBOX_RETAIL_PDB 0x83105d80 (old: DAT_011f4780)
 
 void NiStandardizeFilePath(NiFixedString*);
 void NiImageConverter_ConvertFilenameToPlatformSpecific(void*, void*);
-void FUN_00a47350();
+void NiTexture_LoadBinary();
 void NiStream_LoadCStringAsFixedString();
-void FUN_00a64700();
-void FUN_00a5b690();
+void NiStream_SetNumberOfLinkIDs();
+void NiGlobalStringTable_AddString();
 void ReadLinkID();
-void FUN_00a636f0();
+void NiStream_SetFilePath();
 void GetNextSearchPath();
-void FUN_00a633d0();
+void NiStream_GetTexture();
 void FUN_00a2e750();
 void NiTexture_SetTexture();
 

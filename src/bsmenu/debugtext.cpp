@@ -22,18 +22,18 @@ void __thiscall DebugText::SetLine(DEBUGTEXT_LOCATION aeLoc, int aiLine)
     *(int*)((char*)this + 0x2284 + (int)aeLoc * 4) = aiLine;
 }
 
-struct GlobalObject_00a7b610;
+struct NiRTTI_View;
 
-extern GlobalObject_00a7b610 g_011f33d4;
+extern NiRTTI_View DebugTextExtraData_ms_RTTI; // src: XBOX_DEBUG_PDB 0x840b330c (old: g_011f33d4)
 
 struct FUN_00a11b70_shell {
-    GlobalObject_00a7b610* __thiscall GetGlobalObject();
+    NiRTTI_View* __thiscall GetGlobalObject();
 };
 
 // @fnv 0x00a11b70
-GlobalObject_00a7b610* __thiscall FUN_00a11b70_shell::GetGlobalObject()
+NiRTTI_View* __thiscall FUN_00a11b70_shell::GetGlobalObject()
 {
-    return &g_011f33d4;
+    return &DebugTextExtraData_ms_RTTI;
 }
 
 // Adds the value at this+0x2280 multiplied by b to the int at this+0x2284 indexed by a.
@@ -160,7 +160,7 @@ struct P03MM {
     void* __thiscall Allocate(unsigned int size);
 };
 extern P03MM g_memoryManager;
-struct FUN_00a11c00_Owner {
+struct NiTPointerListBase_View9 { // src: XBOX_DEBUG_PDB 0x82fa35f8 (old: FUN_00a11c00_Owner)
     void NiTList_AddTail(FUN_00a11c00_Record* element);
     void NewItem(FUN_00a11c00_Record* item);
 };
@@ -170,7 +170,7 @@ struct FUN_00a11c00_Owner {
 // pdb: NiTPointerListBase<DFALL<NiTListItem<DebugText::DebugTextData *> >,DebugText::DebugTextData *>::AddTail | DebugText.obj | debug, call graph, high
 // pdb params: element
 // pdb locals: pkNode
-void FUN_00a11c00_Owner::NiTList_AddTail(FUN_00a11c00_Record* element)
+void NiTPointerListBase_View9::NiTList_AddTail(FUN_00a11c00_Record* element)
 {
     FUN_00a11c00_Record* created = (FUN_00a11c00_Record*)g_memoryManager.Allocate(0xc);
     FUN_00a11c00_Record* temp = created;
@@ -202,7 +202,7 @@ unsigned int __thiscall BSSimpleArray<void*>::BSSimpleArray_Add(void* &aValue)
 }
 
 struct PendingObj {
-    void FUN_00a0dcc0();
+    void DebugText_Destructor();
 };
 
 struct PendingOwner {
@@ -212,7 +212,7 @@ struct PendingOwner {
 extern PendingOwner g_011f6238;
 extern PendingObj* g_011f33a8;
 
-// If g_011f33a8 is set, calls FUN_00a0dcc0 on it, passes it to g_011f6238.FUN_00aa4060, then clears g_011f33a8.
+// If g_011f33a8 is set, calls DebugText_Destructor on it, passes it to g_011f6238.FUN_00aa4060, then clears g_011f33a8.
 // @fnv 0x00a0dae0
 // pdb: DebugText::Free | DebugText.obj | debug, object-file gap fill, medium
 void __cdecl ClearPendingObject() {
@@ -221,7 +221,7 @@ void __cdecl ClearPendingObject() {
         PendingObj* a = b;
         void* r;
         if (a != 0) {
-            if ((a->FUN_00a0dcc0(), 1) & 1) {
+            if ((a->DebugText_Destructor(), 1) & 1) {
                 g_011f6238.MemoryManager_Deallocate(a);
             }
             r = a;
@@ -232,31 +232,31 @@ void __cdecl ClearPendingObject() {
     }
 }
 
-extern Setting DAT_011f33c8,DAT_011debac,DAT_011deec0;
+extern Setting iDebugTextFont,iDebugTextTopBottomOffset,iDebugTextLeftRightOffset; // src: XBOX_DEBUG_PDB 0x840b3300 (old: DAT_011f33c8)
 extern int DAT_01202800;
 struct Record { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34; float* unk38; };
-extern Record** DAT_011f33f8;
+extern Record** FontManager_pInstance; // src: XBOX_RETAIL_PDB 0x8308dac4 (old: DAT_011f33f8)
 bool Interface_GetFullHelp();
 // Computes height from a record's unk38, fills positions[3] from a margin setting, and sets left/right/center from the right margin setting.
 // @fnv 0x00a0e2a0
 // pdb: DebugText::Reset | DebugText.obj | debug, vtable slot, medium
 // pdb locals: i
 void DebugText::UpdateLayoutPositions() {
- int* c = &DAT_011f33c8 ? reinterpret_cast<int*>(&DAT_011f33c8.uValue) : (DAT_01202800=0,&DAT_01202800);
- Record** e = DAT_011f33f8;
+ int* c = &iDebugTextFont ? reinterpret_cast<int*>(&iDebugTextFont.uValue) : (DAT_01202800=0,&DAT_01202800);
+ Record** e = FontManager_pInstance;
  Record* j = e[*c-1];
  (*(int*)((char*)this + 0x2280)) = (int)((j->unk38 ? *j->unk38 : 0.0f)+3.0);
  int l;
  for (l=0;l<3;l++) {
-  int* margin = &DAT_011debac ? reinterpret_cast<int*>(&DAT_011debac.uValue) : (DAT_01202800=0,&DAT_01202800);
+  int* margin = &iDebugTextTopBottomOffset ? reinterpret_cast<int*>(&iDebugTextTopBottomOffset.uValue) : (DAT_01202800=0,&DAT_01202800);
   ((int*)((char*)this + 0x2284))[l] = *margin + (Interface_GetFullHelp() ? 4 : 1)*(*(int*)((char*)this + 0x2280));
  }
     {
- int* rightMargin = &DAT_011deec0 ? reinterpret_cast<int*>(&DAT_011deec0.uValue) : (DAT_01202800=0,&DAT_01202800);
+ int* rightMargin = &iDebugTextLeftRightOffset ? reinterpret_cast<int*>(&iDebugTextLeftRightOffset.uValue) : (DAT_01202800=0,&DAT_01202800);
  (*(int*)((char*)this + 0x2294)) = 0x500 - *rightMargin;
     }
     {
- int* fonts = &DAT_011deec0 ? reinterpret_cast<int*>(&DAT_011deec0.uValue) : (DAT_01202800=0,&DAT_01202800);
+ int* fonts = &iDebugTextLeftRightOffset ? reinterpret_cast<int*>(&iDebugTextLeftRightOffset.uValue) : (DAT_01202800=0,&DAT_01202800);
  (*(int*)((char*)this + 0x2290)) = *fonts;
     }
  (*(int*)((char*)this + 0x2298)) = (((*(int*)((char*)this + 0x2294))-(*(int*)((char*)this + 0x2290)))>>1)+(*(int*)((char*)this + 0x2290));}
@@ -298,10 +298,10 @@ struct ListNode_b5742 {
     unsigned int m_08;
 };
 
-struct FUN_00aa4060_shell {
+struct MemoryManager_View38 { // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00aa4060_shell)
     void __thiscall MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00aa4060_shell DAT_011f6238;
+extern MemoryManager_View38 DAT_011f6238;
 
 struct FUN_00a1c080_shell {
     unsigned int __thiscall PopFront();
@@ -310,7 +310,7 @@ struct FUN_00a11fa0_shell {
     unsigned int __thiscall RemoveNextNode();
 };
 
-struct FUN_00a11e10_cls {
+struct LEAPCORE_CGraphManager { // src: XBOX_RETAIL_PDB 0x82d4adc8 (old: FUN_00a11e10_cls)
     ListNode_b5742* m_00;
     ListNode_b5742* m_04;
     unsigned int m_08;
@@ -322,7 +322,7 @@ struct FUN_00a11e10_cls {
 // pdb: LEAPCORE::CGraphManager::RemoveNode | graphmgr.obj | retail, upstream name already matches, high
 // pdb params: pNode
 // pdb locals: _ScopeTrace
-unsigned int FUN_00a11e10_cls::RemoveNode(ListNode_b5742** pNode) {
+unsigned int LEAPCORE_CGraphManager::RemoveNode(ListNode_b5742** pNode) {
     unsigned int unk00[6];
     ListNode_b5742* node3 = *pNode;
     if (node3 == m_00) {
@@ -506,8 +506,9 @@ bool DebugText::GetDebugText_0(char* destination, float x, float y, int flags)
 // Releases the global critical section when the game is running in a mode that
 // still owns it.
 // @fnv 0x00a11840
+// src: XBOX_DEBUG_PDB 0x82fa3108
 // pdb: DebugText::Unlock | DebugText.obj | debug, call graph, medium
-void __cdecl ReleaseLock()
+void __cdecl DebugText_Unlock()
 {
     if (Interface_IsDebugTextVisible() != 0) {
         LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_011f33dc);

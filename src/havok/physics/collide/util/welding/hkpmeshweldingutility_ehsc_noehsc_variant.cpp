@@ -54,7 +54,7 @@ struct ComparisonResult
     }
 };
 // src: GUESS 0x00ddcda0 (confidence: low)
-ComparisonResult Object_CompareField08_00ddcda0(const Record& left, const Record& right)
+ComparisonResult OperatorLess(const Record& left, const Record& right)
 {
     return ComparisonResult(left.key > right.key);
 }
@@ -96,7 +96,7 @@ struct S_00ddecf0_Array
     int m_iElementCount;
     void ForwardCall_00ddecd0(S_00ddecf0_Heap& heap, int index, const S_00ddecf0_Key& key);
 };
-struct S_00ddecf0
+struct hkHistogram // src: XBOX_RETAIL_PDB 0x82ae2a78 (confidence: medium) (old: S_00ddecf0)
 {
     int unk0;
     S_00ddecf0_Array m_keys;
@@ -132,7 +132,7 @@ struct Mgr
     virtual void Write(unsigned int hash, FlagTag value);
     virtual void Read(bool* out, unsigned int hash);
 };
-extern Mgr* DAT_01268360;
+extern Mgr* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 __declspec(align(16)) struct QueryBuffer
 {
     unsigned int unk00;
@@ -331,7 +331,7 @@ struct hkTransformHolderDDCE
 };
 struct hkUtilDDCE
 {
-    static hkBool ForwardCall_00ddced0(const hkTransformHolderDDCE& kA, const hkTransformHolderDDCE& kB);
+    static hkBool hkAreTrianglesEqual(const hkTransformHolderDDCE& kA, const hkTransformHolderDDCE& kB);
 };
 struct FUN_00ddea00_src
 {
@@ -497,7 +497,7 @@ static inline float clamp(float x, float lo, float hi)
         return hi;
     return x;
 }
-struct Track : public S_00ddecf0
+struct Track : public hkHistogram
 {
     float hkHistogram_evaluate();
 };
@@ -833,7 +833,7 @@ struct TextFormat
     char* data;
     int size;
     int capacityFlags;
-    void FUN_00cb1600(char*, int);
+    void hkErrStream_Constructor(char*, int);
     TextFormat* ProcessAndReturnValue_00cc01c0(const char*);
     void FUN_00cc00e0();
 };
@@ -895,9 +895,9 @@ void __cdecl hkpMeshWeldingUtility_computeWeldingInfoMultiShape(const Transform&
         QueryBuffer messageStorage;
         char* message = reinterpret_cast<char*>(&messageStorage);
         TextFormat formatted;
-        formatted.FUN_00cb1600(message, 512);
+        formatted.hkErrStream_Constructor(message, 512);
         formatted.ProcessAndReturnValue_00cc01c0(&DAT_010d7f80);
-        ((ErrorManager*)DAT_01268360)->Report(1, 0x3f508c6a, message, &DAT_010d7f50, 271);
+        ((ErrorManager*)hkSingleton_s_instance_2)->Report(1, 0x3f508c6a, message, &DAT_010d7f50, 271);
         formatted.FUN_00cc00e0();
         return;
     }
@@ -956,7 +956,7 @@ void __cdecl hkpMeshWeldingUtility_computeWeldingInfoMultiShape(const Transform&
                     if (other->getType() != HK_SHAPE_TRIANGLE_W)
                         continue;
 
-                    if (hkUtilDDCE::ForwardCall_00ddced0(*(const hkTransformHolderDDCE*)triangle,
+                    if (hkUtilDDCE::hkAreTrianglesEqual(*(const hkTransformHolderDDCE*)triangle,
                                                  *(const hkTransformHolderDDCE*)other)
                             .m_cBooleanValue ||
                         Object_TestTriangleVertexProximity(b, c, other) || Object_TestTriangleVertexProximity(c, a, other))

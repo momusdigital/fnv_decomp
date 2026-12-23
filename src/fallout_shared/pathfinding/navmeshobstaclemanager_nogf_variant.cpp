@@ -8,7 +8,7 @@ struct V3
     float x, y, z;
     void FUN_006815c0();
     V3* SubtractIntoVector(V3* ret, const V3* other);
-    float FUN_004a7290();
+    float NiPoint3_SqrLength();
 };
 struct S006c4ad0_Obs
 {
@@ -27,11 +27,11 @@ struct S006c4ad0_Ptr
     ~S006c4ad0_Ptr();
 };
 struct S006c4ad0_Body;
-struct S006c4ad0_Ref2
+struct hkpRigidBody_View34 // src: XBOX_DEBUG_PDB 0x825ea268 (old: S006c4ad0_Ref2)
 {
     void* hkpRigidBody_getPosition();
 };
-struct S006c4ad0_Queue
+struct LockFreeQueue_View24 // src: XBOX_DEBUG_PDB 0x82936de8 (old: S006c4ad0_Queue)
 {
     virtual void f0();
     virtual void f1();
@@ -42,9 +42,9 @@ struct S006c4ad0_Queue
 };
 struct S006c4ad0_Body
 {
-    S006c4ad0_Ref2* GetReferenceFlags();
+    hkpRigidBody_View34* GetReferenceFlags();
 };
-struct S006c4ad0_Map
+struct NiTMapBase_View258 // src: XBOX_RETAIL_PDB 0x8236b0a0 (confidence: medium) (old: S006c4ad0_Map)
 {
     bool NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(S006c4ad0_Body* k, S006c4ad0_Ptr* out);
 };
@@ -52,12 +52,12 @@ struct S006c4ad0_List
 {
     void BSSimpleList_NiPointer_bhkAction_Remove(const S006c4ad0_Ptr* p);
 };
-__declspec(align(16)) struct S006c4ad0_Holder3
+__declspec(align(16)) struct hkVector4_View25
 {
     __m128 q;
-    void FUN_004a3c90(void* n);
+    void hkVector4_Constructor(void* n);
 };
-extern "C" void __cdecl FUN_00458620(V3* out, S006c4ad0_Holder3* in);
+extern "C" void __cdecl HK2NI_2(V3* out, hkVector4_View25* in);
 extern const float kObsDist;
 struct ObsMgr
 {
@@ -101,7 +101,7 @@ struct ObsMgr
     int unk94;
     int unk98;
     int unk9C;
-    S006c4ad0_Queue queueA0;
+    LockFreeQueue_View24 queueA0;
     int unkA4;
     int unkA8;
     int unkAC;
@@ -117,7 +117,7 @@ struct ObsMgr
     int unkD4;
     int unkD8;
     int unkDC;
-    S006c4ad0_Map mapE0;
+    NiTMapBase_View258 mapE0;
     void NavMeshObstacleManager_UpdateObstacle(S006c4ad0_Ptr* spObstacle);
     void NavMeshObstacleManager_ProcessDeactivatedObstacles();
 };
@@ -136,13 +136,13 @@ void ObsMgr::NavMeshObstacleManager_ProcessDeactivatedObstacles()
         S006c4ad0_Ptr sp(0);
         if (mapE0.NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(body, &sp))
         {
-            S006c4ad0_Holder3 h;
-            h.FUN_004a3c90(body->GetReferenceFlags()->hkpRigidBody_getPosition());
+            hkVector4_View25 h;
+            h.hkVector4_Constructor(body->GetReferenceFlags()->hkpRigidBody_getPosition());
             V3 v;
             v.FUN_006815c0();
-            FUN_00458620(&v, &h);
+            HK2NI_2(&v, &h);
             V3 tmp;
-            if (v.SubtractIntoVector(&tmp, &sp.Modelloader_GetReferencedThis()->pos)->FUN_004a7290() > kObsDist)
+            if (v.SubtractIntoVector(&tmp, &sp.Modelloader_GetReferencedThis()->pos)->NiPoint3_SqrLength() > kObsDist)
                 NavMeshObstacleManager_UpdateObstacle(&sp);
             list3C.BSSimpleList_NiPointer_bhkAction_Remove(&sp);
         }

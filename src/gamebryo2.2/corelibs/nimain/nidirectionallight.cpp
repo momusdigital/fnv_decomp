@@ -19,38 +19,38 @@ void NiDirectionalLight::CopyMemberData(NiDirectionalLight* pDest, CloningProces
     pDest->m_kSpec = m_kSpec;
 }
 
-void __fastcall FUN_00a71f60(void*);
-extern int DAT_0109d7b4;
+void __fastcall NiLight_Constructor(void*);
+extern int NiDirectionalLight_vftable; // src: EXE 0x0109d7b4 (old: DAT_0109d7b4)
 
 inline NiPoint3::NiPoint3(float a, float b, float c) : x(a), y(b), z(c)
 {}
 
-// Calls FUN_00a71f60, sets the vtable to &DAT_0109d7b4, stores NiPoint3(1,0,0) at pThis+0xf0 and byte 3 at pThis+0x9d, then returns pThis.
+// Calls NiLight_Constructor, sets the vtable to &NiDirectionalLight_vftable, stores NiPoint3(1,0,0) at pThis+0xf0 and byte 3 at pThis+0x9d, then returns pThis.
 // @fnv 0x00a75c20
 // src: EXE 0x00a75c20
 // pdb: NiDirectionalLight::NiDirectionalLight | NiDirectionalLight.obj | retail, upstream name already matches, high
 void* __fastcall NiDirectionalLight_NiDirectionalLight(char* pObject)
 {
-    FUN_00a71f60(pObject);
-    *(int**)pObject = &DAT_0109d7b4;
+    NiLight_Constructor(pObject);
+    *(int**)pObject = &NiDirectionalLight_vftable;
     NiPoint3 v(1.0f, 0.0f, 0.0f);
     memcpy(pObject + 0xf0, &v, sizeof(v));
     *(unsigned char*)(pObject + 0x9d) = 3;
     return pObject;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int dummy;
 };
 
-GlobalObjectO2_00a7b610 g_011f4a68;
+NiRTTI_View3 NiDirectionalLight_ms_RTTI;
 
 // @fnv 0x00a75c70
 // src: COMMUNITY 0x00a75c70
 void* __fastcall NiDirectionalLight_GetRTTI(NiDirectionalLight*)
 {
-    return &g_011f4a68;
+    return &NiDirectionalLight_ms_RTTI;
 }
 
 extern "C" void __cdecl FUN_00a72010(void);
@@ -58,7 +58,8 @@ extern "C" void __cdecl __Dummy_00b6fef0(void* p, int n);
 
 // Calls FUN_00a72010, then if bit 0 of n is set calls __Dummy_00b6fef0 on this with 0xfc, and returns this.
 // @fnv 0x00a75c80
-NiDirectionalLight* __fastcall FUN_00a75c80(NiDirectionalLight* light, void*, int aiFlags)
+// src: XBOX_RETAIL_PDB 0x82c119b8
+NiDirectionalLight* __fastcall NiDirectionalLight_ScalarDeletingDestructor(NiDirectionalLight* light, void*, int aiFlags)
 {
     FUN_00a72010();
     if (aiFlags & 1)
@@ -88,12 +89,12 @@ struct NiLightViewerOperations
 {
     void AppendEffectProperties(NiTPrimitiveArray<char*>*);
 };
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     const char* p;
 };
-extern GlobalObjectO2_00a7b610 g_011f4a68;
-char* _FUN_00a7d330(const char*);
+extern NiRTTI_View3 NiDirectionalLight_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831060d4 (old: g_011f4a68)
+char* NiGetViewerString_2(const char*);
 // @fnv 0x00a75d70
 // src: XBOX_PDB 0x00a75d70
 // pdb: NiDirectionalLight::GetViewerStrings | NiDirectionalLight.obj | retail, upstream name already matches, high
@@ -101,7 +102,7 @@ char* _FUN_00a7d330(const char*);
 void __fastcall NiDirectionalLight_GetViewerStrings(NiDirectionalLight* light, void*, NiTPrimitiveArray<char*>* apArray)
 {
     reinterpret_cast<NiLightViewerOperations*>(light)->AppendEffectProperties(apArray);
-    char* s = _FUN_00a7d330(g_011f4a68.p);
+    char* s = NiGetViewerString_2(NiDirectionalLight_ms_RTTI.p);
     unsigned int sz = apArray->m_usSize;
     if (sz >= apArray->m_usMaxSize)
         apArray->SetSize(sz + apArray->m_usGrowBy);
@@ -115,9 +116,10 @@ inline void* operator new(unsigned int, void* memory) throw()
     return memory;
 }
 // @fnv 0x00a75d50
+// src: XBOX_RETAIL_PDB 0x82c08170
 // pdb: NiDirectionalLight::CreateObject | NiDirectionalLight.obj | retail, object-file gap fill, high
 // pdb locals: pkObject
-NiDirectionalLight* __cdecl CreateNiDirectionalLight()
+NiDirectionalLight* __cdecl NiDirectionalLight_CreateObject()
 {
     return ::new (Object_DispatchCommandFour(sizeof(NiDirectionalLight))) NiDirectionalLight;
 }

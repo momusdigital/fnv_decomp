@@ -33,7 +33,7 @@ void __cdecl MoveProjectile();
 void __cdecl ProcessHit();
 void __cdecl SetImpactFlag();
 void __cdecl SetImpactFlagInt();
-void __cdecl SetOrientationFromDirection();
+void __cdecl Projectile_AimAtPoint();
 void __cdecl Projectile_Move();
 void __cdecl SetPosition();
 void __cdecl SetPositionAndDirection();
@@ -67,20 +67,20 @@ int __cdecl FixedStrings_QPinnedLimb()
     return DAT_011c6278;
 }
 
-extern char const* const g_01268310_arg1;
+extern char const* const bhkMalleableConstraint_ms_RTTI_arg1;
 
-struct FUN_009ba4d0_shell
+struct bhkConstraint_View18 // src: XBOX_RETAIL_PDB 0x82727cb0 (old: FUN_009ba4d0_shell)
 {
     char const* const* GetArg1Ptr();
 };
 
 // @fnv 0x009ba4d0
-char const* const* __thiscall FUN_009ba4d0_shell::GetArg1Ptr()
+char const* const* __thiscall bhkConstraint_View18::GetArg1Ptr()
 {
-    return &g_01268310_arg1;
+    return &bhkMalleableConstraint_ms_RTTI_arg1;
 }
 
-extern "C" void __cdecl FUN_00c89640(void*);
+extern "C" void __cdecl bhkConstraint_Destructor(void*);
 extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 // @fnv 0x009ba4e0
@@ -95,30 +95,30 @@ void* bhkConstraint::DestroyConstraint(unsigned int flags)
 
 // Calls the base BeamProjectile load routine, then reads 4 bytes from the load buffer into this+0x150.
 // @fnv 0x009baad0
-// src: XBOX_PDB 0x009baad0
+// src: XBOX_RETAIL_PDB 0x82727f48 (was XBOX_PDB)
 // pdb: MissileProjectile::LoadGame | MissileProjectile.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void MissileProjectile::LoadGame_009baad0(BGSLoadFormBuffer* apLoadGameBuffer)
+void MissileProjectile::MissileProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<BeamProjectile*>(this)->BeamProjectile::LoadProjectile(apLoadGameBuffer);
     apLoadGameBuffer->ReadTypedData((void*)&uiImpactResult, 4);
 }
 
 // src: COMMUNITY 0x009c58e0
-void Projectile::RevertBGS_009c58e0(BGSLoadFormBuffer* apLoadGameBuffer)
+void Projectile::Projectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {}
 
 // @fnv 0x009bab70
-// src: COMMUNITY 0x009bab70
+// src: XBOX_RETAIL_PDB 0x82727f98 (was COMMUNITY)
 // pdb: MissileProjectile::Revert | MissileProjectile.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void MissileProjectile::RevertBGS_009bab70(BGSLoadFormBuffer* apLoadGameBuffer)
+void MissileProjectile::MissileProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    RevertBGS_009c58e0(apLoadGameBuffer);
+    Projectile_Revert(apLoadGameBuffer);
     ((int*)this)[0x150 / 4] = 0;
 }
 
-struct FUN_009b7c90_shell : BGSProjectile
+struct BGSProjectile_View3 : BGSProjectile // src: XBOX_DEBUG_PDB 0x82d89120 (old: FUN_009b7c90_shell)
 {
     bool BGSProjectile_GetPinsLimbs();
 };
@@ -126,7 +126,7 @@ struct FUN_009b7c90_shell : BGSProjectile
 // @fnv 0x009b7c90
 // src: COMMUNITY 0x009b7c90
 // pdb: BGSProjectile::GetPinsLimbs | MissileProjectile.obj | debug, upstream name already matches, high
-bool FUN_009b7c90_shell::BGSProjectile_GetPinsLimbs()
+bool BGSProjectile_View3::BGSProjectile_GetPinsLimbs()
 {
     return GetFlag(0x100);
 }
@@ -135,8 +135,9 @@ extern "C" void __cdecl _delete(void*, unsigned int);
 
 // Destroys the constraint and, when flags has bit 0 set, frees the 0x10-byte object; returns this.
 // @fnv 0x009ba520
+// src: XBOX_RETAIL_PDB 0x82727db8
 // pdb: bhkHingeConstraint::`scalar deleting destructor' | MissileProjectile.obj | retail, vtable slot, high
-void* bhkHingeConstraint::FUN_009ba520(unsigned int flags)
+void* bhkHingeConstraint::bhkHingeConstraint_ScalarDeletingDestructor(unsigned int flags)
 {
     this->bhkHingeConstraint::~bhkHingeConstraint();
     if (flags & 1)
@@ -146,16 +147,17 @@ void* bhkHingeConstraint::FUN_009ba520(unsigned int flags)
 
 void __cdecl _Deallocate(void*);
 // @fnv 0x009b7a20
+// src: XBOX_RETAIL_PDB 0x82728c00
 // pdb: MissileProjectile::`scalar deleting destructor' | MissileProjectile.obj | retail, vtable slot, high
-void* MissileProjectile::FUN_009b7a20(unsigned int flags)
+void* MissileProjectile::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_009b7bc0();
+    MissileProjectile_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_009ba320_shell
+struct hkConstraintCinfo_View // src: XBOX_DEBUG_PDB 0x82d8bb08 (old: FUN_009ba320_shell)
 {
     void hkConstraintCinfo_SetEntities(unsigned int apEntityA, unsigned int apEntityB);
     void hkConstraintCinfo_SetEntityA(unsigned int);
@@ -166,7 +168,7 @@ struct FUN_009ba320_shell
 // src: XBOX_PDB 0x009ba320
 // pdb: hkConstraintCinfo::SetEntities | MissileProjectile.obj | debug, call graph, high
 // pdb params: apEntityA, apEntityB
-void FUN_009ba320_shell::hkConstraintCinfo_SetEntities(unsigned int apEntityA, unsigned int apEntityB)
+void hkConstraintCinfo_View::hkConstraintCinfo_SetEntities(unsigned int apEntityA, unsigned int apEntityB)
 {
     hkConstraintCinfo_SetEntityA(apEntityA);
     hkConstraintCinfo_SetEntityB(apEntityB);
@@ -178,7 +180,7 @@ struct NullableObjectDataAccess
     void* GetObjectData();
 };
 
-struct FUN_009ba350_shell
+struct hkConstraintCinfo_View15 // src: XBOX_DEBUG_PDB 0x82d8bb48 (old: FUN_009ba350_shell)
 {
     void* m_p;
     void hkConstraintCinfo_SetEntityA(NullableObjectDataAccess* apEntity);
@@ -187,13 +189,13 @@ struct FUN_009ba350_shell
 // src: XBOX_PDB 0x009ba350
 // pdb: hkConstraintCinfo::SetEntityA | MissileProjectile.obj | debug, upstream name already matches, high
 // pdb params: apEntity
-void FUN_009ba350_shell::hkConstraintCinfo_SetEntityA(NullableObjectDataAccess* apEntity)
+void hkConstraintCinfo_View15::hkConstraintCinfo_SetEntityA(NullableObjectDataAccess* apEntity)
 {
     *(void**)((char*)this + 0xc) = apEntity ? apEntity->GetObjectData() : 0;
 }
 
 namespace fnv_009ba390 {
-struct FUN_009ba390_shell
+struct hkConstraintCinfo_View16 // src: XBOX_DEBUG_PDB 0x82d8bba0 (old: FUN_009ba390_shell)
 {
     void hkConstraintCinfo_SetEntityB(NullableObjectDataAccess*);
 };
@@ -201,7 +203,7 @@ struct FUN_009ba390_shell
 // src: XBOX_PDB 0x009ba390
 // pdb: hkConstraintCinfo::SetEntityB | MissileProjectile.obj | debug, upstream name already matches, high
 // pdb params: apEntity
-void FUN_009ba390_shell::hkConstraintCinfo_SetEntityB(NullableObjectDataAccess* apEntity)
+void hkConstraintCinfo_View16::hkConstraintCinfo_SetEntityB(NullableObjectDataAccess* apEntity)
 {
     *(void**)((char*)this + 0x10) = apEntity ? apEntity->GetObjectData() : 0;
 }
@@ -212,7 +214,7 @@ struct FUN_00cbe240_shell
     void __thiscall SetLocalTransforms(int a, int b, int c, int d);
 };
 
-struct FUN_009ba3d0_shell
+struct hkHingeConstraintCinfo_View5 // src: XBOX_DEBUG_PDB 0x82d8bbf8 (old: FUN_009ba3d0_shell)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -225,34 +227,35 @@ struct FUN_009ba3d0_shell
 // pdb: hkHingeConstraintCinfo::SetInWorldSpace | MissileProjectile.obj | debug, upstream name already matches, high
 // pdb params: arBodyATrans, arBodyBTrans, arPivot, arAxis
 // pdb locals: pd
-void FUN_009ba3d0_shell::hkHingeConstraintCinfo_SetInWorldSpace(int arBodyATrans, int arBodyBTrans, int arPivot, int arAxis)
+void hkHingeConstraintCinfo_View5::hkHingeConstraintCinfo_SetInWorldSpace(int arBodyATrans, int arBodyBTrans, int arPivot, int arAxis)
 {
     int obj = *(int*)((char*)this + 4);
     if (obj)
         ((FUN_00cbe240_shell*)obj)->SetLocalTransforms(arBodyATrans, arBodyBTrans, arPivot, arAxis);
 }
 
-struct FUN_004b5120
+struct bhkSerializable_View5 // src: XBOX_DEBUG_PDB 0x825ea640 (old: FUN_004b5120)
 {
-    FUN_004b5120();
+    bhkSerializable_View5();
 };
-extern int DAT_0108febc;
-extern int DAT_01268188;
-struct FUN_009ba4a0 : FUN_004b5120
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
+struct bhkConstraint_View17 : bhkSerializable_View5 // src: XBOX_DEBUG_PDB 0x82d8bce0 (old: FUN_009ba4a0)
 {
     int* m_iWordAt00;
-    FUN_009ba4a0();
+    bhkConstraint_View17();
 };
-// Points the object's pointer at DAT_0108febc and increments DAT_01268188.
+// Points the object's pointer at bhkConstraint_vftable and increments bhkConstraint_iCount.
 // @fnv 0x009ba4a0
+// src: XBOX_DEBUG_PDB 0x82d8bce0
 // pdb: bhkConstraint::bhkConstraint | MissileProjectile.obj | debug, call graph, medium
-FUN_009ba4a0::FUN_009ba4a0() : FUN_004b5120()
+bhkConstraint_View17::bhkConstraint_View17() : bhkSerializable_View5()
 {
-    m_iWordAt00 = &DAT_0108febc;
-    DAT_01268188++;
+    m_iWordAt00 = &bhkConstraint_vftable;
+    bhkConstraint_iCount++;
 }
 
-extern int DAT_0108ffb4;
+extern int hkConstraintCinfo_vftable; // src: EXE 0x0108ffb4 (old: DAT_0108ffb4)
 struct BaseS
 {
     int a;
@@ -261,18 +264,19 @@ struct BaseS
     int d;
     BaseS();
 };
-struct FUN_009ba570
+struct hkConstraintCinfo_View17 // src: XBOX_DEBUG_PDB 0x82d8be40 (old: FUN_009ba570)
 {
     int v0;
     BaseS m;
-    FUN_009ba570();
+    hkConstraintCinfo_View17();
 };
-// Initializes v0 to the address of DAT_0108ffb4 and sets the embedded BaseS fields to 0, 1, 0, 0.
+// Initializes v0 to the address of hkConstraintCinfo_vftable and sets the embedded BaseS fields to 0, 1, 0, 0.
 // @fnv 0x009ba570
+// src: XBOX_DEBUG_PDB 0x82d8be40
 // pdb: hkConstraintCinfo::hkConstraintCinfo | MissileProjectile.obj | debug, object-file gap fill, medium
-FUN_009ba570::FUN_009ba570()
+hkConstraintCinfo_View17::hkConstraintCinfo_View17()
 {
-    v0 = (int)&DAT_0108ffb4;
+    v0 = (int)&hkConstraintCinfo_vftable;
     m.a = 0;
     m.b = 1;
     m.c = 0;
@@ -281,16 +285,17 @@ FUN_009ba570::FUN_009ba570()
 
 void __cdecl operator delete(void*);
 
-struct FUN_009ba5c0_shell
+struct hkConstraintCinfo_View2 // src: XBOX_DEBUG_PDB 0x82d8bec0 (old: FUN_009ba5c0_shell)
 {
     void hkConstraintCinfo_dtor();
-    void* __thiscall FUN_009ba5c0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls FUN_009ba5f0, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x009ba5c0
+// src: XBOX_DEBUG_PDB 0x82d8bec0
 // pdb: hkConstraintCinfo::`scalar deleting destructor' | MissileProjectile.obj | debug, vtable slot, medium
-void* __thiscall FUN_009ba5c0_shell::FUN_009ba5c0(unsigned int flags)
+void* __thiscall hkConstraintCinfo_View2::ScalarDeletingDestructor(unsigned int flags)
 {
     hkConstraintCinfo_dtor();
     if (flags & 1)
@@ -298,9 +303,9 @@ void* __thiscall FUN_009ba5c0_shell::FUN_009ba5c0(unsigned int flags)
     return this;
 }
 
-extern int DAT_0108ffb4;
+extern int hkConstraintCinfo_vftable; // src: EXE 0x0108ffb4 (old: DAT_0108ffb4)
 
-struct FUN_009ba5f0_shell
+struct hkHingeConstraintCinfo_View // src: XBOX_DEBUG_PDB 0x82d8bf48 (old: FUN_009ba5f0_shell)
 {
     void* p;
     void __thiscall hkConstraintCinfo_dtor();
@@ -310,14 +315,14 @@ struct FUN_009ba5f0_shell
 // @fnv 0x009ba5f0
 // src: XBOX_DEBUG_PDB 0x009ba5f0
 // pdb: hkConstraintCinfo::~hkConstraintCinfo | MissileProjectile.obj | debug, call graph (shared callers), high
-void __thiscall FUN_009ba5f0_shell::hkConstraintCinfo_dtor()
+void __thiscall hkHingeConstraintCinfo_View::hkConstraintCinfo_dtor()
 {
-    p = &DAT_0108ffb4;
+    p = &hkConstraintCinfo_vftable;
     this->SetChildObject(0);
 }
 
 namespace fnv_009ba610 {
-struct FUN_009ba5f0_shell
+struct hkHingeConstraintCinfo_View // src: XBOX_DEBUG_PDB 0x82d8bf48 (old: FUN_009ba5f0_shell)
 {
     void hkConstraintCinfo_dtor();
     void __thiscall hkHingeConstraintCinfo_dtor();
@@ -325,13 +330,13 @@ struct FUN_009ba5f0_shell
 // @fnv 0x009ba610
 // src: XBOX_DEBUG_PDB 0x009ba610
 // pdb: hkHingeConstraintCinfo::~hkHingeConstraintCinfo | MissileProjectile.obj | debug, call graph (shared callers), high
-void __thiscall FUN_009ba5f0_shell::hkHingeConstraintCinfo_dtor()
+void __thiscall hkHingeConstraintCinfo_View::hkHingeConstraintCinfo_dtor()
 {
     hkConstraintCinfo_dtor();
 }
 }  // namespace fnv_009ba610
 
-struct FUN_009ba630_shell
+struct hkHingeConstraintCinfo_View2 // src: XBOX_DEBUG_PDB 0x82d8bf48 (old: FUN_009ba630_shell)
 {
     void __thiscall hkHingeConstraintCinfo_dtor();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
@@ -339,7 +344,7 @@ struct FUN_009ba630_shell
 // Calls FUN_009ba610, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x009ba630
 // pdb: hkHingeConstraintCinfo::`scalar deleting destructor' | MissileProjectile.obj | debug, vtable slot, medium
-void* __thiscall FUN_009ba630_shell::DestroyIfFlagged(unsigned int flags)
+void* __thiscall hkHingeConstraintCinfo_View2::DestroyIfFlagged(unsigned int flags)
 {
     hkHingeConstraintCinfo_dtor();
     if (flags & 1)
@@ -349,10 +354,10 @@ void* __thiscall FUN_009ba630_shell::DestroyIfFlagged(unsigned int flags)
 
 void __cdecl SaveProjectile(BGSLoadFormBuffer*);
 // @fnv 0x009baaa0
-// src: XBOX_PDB 0x009baaa0
+// src: XBOX_RETAIL_PDB 0x82727ef8 (was XBOX_PDB)
 // pdb: MissileProjectile::SaveGame | MissileProjectile.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
-void MissileProjectile::SaveGame_009baaa0(BGSLoadFormBuffer* apSaveGameBuffer)
+void MissileProjectile::MissileProjectile_SaveGame(BGSLoadFormBuffer* apSaveGameBuffer)
 {
     reinterpret_cast<void(__thiscall*)(void*, BGSLoadFormBuffer*)>(::SaveProjectile)(this, apSaveGameBuffer);
     reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SaveData(&uiImpactResult, 4, 0);
@@ -378,13 +383,13 @@ struct MissileprojectileOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_009a7f00_obj
+struct BGSProjectile_View // src: XBOX_DEBUG_PDB 0x82d038b0 (old: FUN_009a7f00_obj)
 {
-    float GetGravity_00966980();
+    float BGSProjectile_GetGravity();
     bool GetHitScan() const;
 };
 
-int DAT_011f2250;
+int pVATS;
 extern double _DAT_01012060;
 
 // Computes flags from the actor base's pathing/target state and the global flags, then sets each beam flag via FUN_005de0a0 and calls FUN_009bda10.
@@ -393,17 +398,17 @@ extern double _DAT_01012060;
 // pdb locals: bihitscanMode, bvatsPlayback, btracer, bgravity
 void MissileProjectile::UpdateBeamFlags()
 {
-    bool bTime = reinterpret_cast<MissileprojectileOffset08View*>(&DAT_011f2250)->GetFlags() == 4;
+    bool bTime = reinterpret_cast<MissileprojectileOffset08View*>(&pVATS)->GetFlags() == 4;
 
     bool bTarget = reinterpret_cast<PathingRequest*>(FUN_004181e0())
                        ->IsRandomBelowRadiusThreshold();
 
     bool bPathing =
         bTime ? false
-              : reinterpret_cast<FUN_009a7f00_obj*>(FUN_004181e0())->GetHitScan();
+              : reinterpret_cast<BGSProjectile_View*>(FUN_004181e0())->GetHitScan();
 
     bool bNewGame =
-        reinterpret_cast<FUN_009a7f00_obj*>(FUN_004181e0())->GetGravity_00966980() > 0.0;
+        reinterpret_cast<BGSProjectile_View*>(FUN_004181e0())->BGSProjectile_GetGravity() > 0.0;
 
     reinterpret_cast<void(__thiscall*)(void*, int, bool)>(MissileLocal::SetImpactFlag)(this, 0x10, bTarget);
     reinterpret_cast<void(__thiscall*)(void*, int, bool)>(MissileLocal::SetImpactFlag)(this, 1, bPathing);
@@ -492,10 +497,10 @@ struct FUN_009babe0_impact
     FUN_009babe0_object* pObject;
 };
 
-struct FUN_009babe0_list
+struct NiPoint3_View116 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_009babe0_list)
 {
     FUN_009babe0_impact** _ref_006815c0();
-    FUN_009babe0_list* _ref_00726070();
+    NiPoint3_View116* _ref_00726070();
 };
 
 // @fnv 0x009babe0
@@ -509,12 +514,12 @@ void MissileProjectile::Initialize3D()
     if (uiImpactResult == 4 ||
         uiImpactResult == 3)
     {
-        pimpact = *reinterpret_cast<FUN_009babe0_list*>(&kImpacts)->_ref_006815c0();
+        pimpact = *reinterpret_cast<NiPoint3_View116*>(&kImpacts)->_ref_006815c0();
 
         if (uiImpactResult == 4)
         {
-            pimpact = reinterpret_cast<FUN_009babe0_list*>(&kImpacts)->_ref_00726070()
-                          ? *reinterpret_cast<FUN_009babe0_list*>(&kImpacts)
+            pimpact = reinterpret_cast<NiPoint3_View116*>(&kImpacts)->_ref_00726070()
+                          ? *reinterpret_cast<NiPoint3_View116*>(&kImpacts)
                                  ->_ref_00726070()
                                  ->_ref_006815c0()
                           : 0;
@@ -625,7 +630,7 @@ struct Obj_b9999
 MissileProjectile::~MissileProjectile()
 {
     Obj_b9999* r;
-    if (reinterpret_cast<FUN_009b7c90_shell*>(FUN_004181e0())->BGSProjectile_GetPinsLimbs())
+    if (reinterpret_cast<BGSProjectile_View3*>(FUN_004181e0())->BGSProjectile_GetPinsLimbs())
     {
         Obj_b9999* s;
         if (reinterpret_cast<void*(__thiscall*)(void*)>(MissileLocal::GetSceneObject)(this) != 0)
@@ -640,7 +645,7 @@ MissileProjectile::~MissileProjectile()
     }
 }
 
-extern NiRTTI DAT_011f4428;
+extern NiRTTI NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
 extern double _DAT_01012060;
 
 // POD snapshot: 0x009b7e40 copies four words; NiBound's declared copy constructor adds a call.
@@ -664,7 +669,7 @@ struct PathReq
 void MissileProjectile::UpdateProjectileNodeVisibility()
 {
     NiAVObject* p3D = GetNiNode();
-    if (p3D && NiObject_IsKindOf(&DAT_011f4428, p3D))
+    if (p3D && NiObject_IsKindOf(&NiNode_ms_RTTI, p3D))
     {
         NiNode* pNode5 = static_cast<NiNode*>(p3D);
         pNode5->SetAppCulled(false);
@@ -716,11 +721,11 @@ struct CF845
 bool Projectile_IsValidImpact(int, Collider890*, MissileProjectile*, void*);
 // Checks the hit list and collider state, then calls ProcessHit and FUN_009b8a20 when the kind and collider conditions pass, returning true on success.
 // @fnv 0x009b8900
-// src: XBOX_PDB 0x009b8900
+// src: XBOX_RETAIL_PDB 0x82728c58 (was XBOX_PDB)
 // pdb: MissileProjectile::AddImpact | MissileProjectile.obj | retail, vtable slot, high
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial
 // pdb locals: ebodyLayer, bimpactListEmpty
-bool MissileProjectile::AddImpact_009b8900(int apCollidee, int aContactPoint, int aContactNormal, Collider890* apTargetCollidable, int aiKey, int aeForceMaterial)
+bool MissileProjectile::MissileProjectile_AddImpact(int apCollidee, int aContactPoint, int aContactNormal, Collider890* apTargetCollidable, int aiKey, int aeForceMaterial)
 {
     bool p = reinterpret_cast<HitList*>(&kImpacts)->FUN_008256d0() || (*reinterpret_cast<HitList*>(&kImpacts)->FUN_006815c0())->flag;
     int h = apTargetCollidable ? CF845(apTargetCollidable->hkpCollidable_getCollisionFilterInfo()).CFilter_GetLayer() : 0;
@@ -734,11 +739,11 @@ bool MissileProjectile::AddImpact_009b8900(int apCollidee, int aContactPoint, in
     return false;
 }
 
-class BA410Base
+class bhkConstraint_View10 // src: XBOX_DEBUG_PDB 0x82d8bce0 (old: BA410Base)
 {
   public:
-    BA410Base();
-    virtual ~BA410Base();
+    bhkConstraint_View10();
+    virtual ~bhkConstraint_View10();
 };
 
 class BA410Interface
@@ -763,11 +768,11 @@ class BA410Target : public BA410SourceLink, public BA410Source
 {
 };
 
-class FUN_009ba410 : public BA410Base
+class bhkHingeConstraint_View : public bhkConstraint_View10 // src: EXE 0x0108fddc (old: FUN_009ba410)
 {
   public:
-    FUN_009ba410(BA410Target* arInfo);
-    virtual ~FUN_009ba410();
+    bhkHingeConstraint_View(BA410Target* arInfo);
+    virtual ~bhkHingeConstraint_View();
 
     void SetSource(BA410Source* arInfo);
 
@@ -776,9 +781,10 @@ class FUN_009ba410 : public BA410Base
 
 // Stores pkTarget as the source via SetSource and increments the static instance counter.
 // @fnv 0x009ba410
+// src: XBOX_RETAIL_PDB 0x82727d18
 // pdb: bhkHingeConstraint::bhkHingeConstraint | MissileProjectile.obj | retail, call graph, high
 // pdb params: arInfo
-FUN_009ba410::FUN_009ba410(BA410Target* arInfo)
+bhkHingeConstraint_View::bhkHingeConstraint_View(BA410Target* arInfo)
 {
     SetSource(arInfo);
     ++ms_uiInstances;
@@ -812,10 +818,10 @@ struct UpdateMatrix
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
     UpdateMatrix();
-    void FUN_00524ac0(float);
-    void FUN_0043f850(float);
-    void FUN_004a0c90(float);
-    UpdateMatrix FUN_0043f8d0(const UpdateMatrix&);
+    void NiMatrix3_MakeXRotation(float);
+    void NiMatrix3_MakeYRotation(float);
+    void NiMatrix3_MakeZRotation(float);
+    UpdateMatrix NiMatrix3_OperatorMultiply(const UpdateMatrix&);
 };
 struct UpdateTransform
 {
@@ -826,17 +832,17 @@ struct UpdateTransform
 };
 struct UpdateNode
 {
-    void SetRotate_0043fa80(const void*);
+    void NiAVObject_SetRotate(const void*);
     void NiAVObject_SetTranslate(UpdateVec*);
-    void FUN_00a68bf0();
-    void FUN_00450f90(bool);
+    void NiAVObject_UpdateWorldLoc();
+    void NiAVObject_SetAppCulled(bool);
     UpdateMatrix* NiAVObject_GetRotate_006a9540();
 };
 struct UpdateRef
 {
     void* TESDataHandler_GetWorldSpaceList();
     UpdateTransform* NiAVObject_GetWorldRotate();
-    UpdateVec GetTargetPosition();
+    UpdateVec ProjectileTarget_GetWorldLocation();
 };
 struct UpdateImpact
 {
@@ -863,40 +869,40 @@ struct UpdateBase
 };
 struct UpdateFloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 struct UpdateBoolSetting
 {
-    bool* FUN_00408d60();
+    bool* Setting_Bool();
 };
-extern UpdateFloatSetting DAT_011cff34, DAT_011f210c, DAT_011ce684;
-extern UpdateBoolSetting DAT_011f20ec;
+extern UpdateFloatSetting DAT_011cff34, fProjectileDebugDuration, fArrowAgeMax; // src: XBOX_RETAIL_PDB 0x8302dc6c (old: DAT_011f210c)
+extern UpdateBoolSetting bProjectileDebug; // src: XBOX_RETAIL_PDB 0x8302dc60 (old: DAT_011f20ec)
 struct UpdateWorld
 {
-    void FUN_00458e20(void*, float);
+    void TES_AddTempDebugObject(void*, float);
 };
-extern UpdateWorld* DAT_011dea10;
+extern UpdateWorld* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 extern const char DAT_0108fd78[];
 UpdateRef* __cdecl GetAVObjectForCollidable(void*);
 void* __cdecl MakeLine(const UpdateVec*, const void*, const UpdateVec*, const void*, int);
-void __cdecl Warning_005b5e40(int, const char*, ...);
+void __cdecl crt_Warning(int, const char*, ...);
 struct UpdateColor
 {
     float r, g, b, a;
     UpdateColor(float, float, float, float);
 };
 // @fnv 0x009b8030
-// src: EXE 0x009b8030
+// src: XBOX_RETAIL_PDB 0x8272a490 (was EXE)
 // pdb: MissileProjectile::UpdateProjectile | MissileProjectile.obj | retail, string-set bridge, high
 // pdb params: afDelta
 // pdb locals: pimpact, ptargetAV, p3d, newTrans, breorient, bimpactListEmpty, bfirstUpdate, targetDelta, pdebug, oldpos, newpos, color, mMatrixLocal, mMatrix
-void MissileProjectile::UpdateProjectile_009b8030(float afDelta)
+void MissileProjectile::MissileProjectile_UpdateProjectile(float afDelta)
 {
     if (bWaitingToInitialize3D && reinterpret_cast<UpdateNode*>(GetNiNode()))
         Initialize3D();
     if (reinterpret_cast<float(__thiscall*)(void*)>(MissileLocal::GetElapsedTime)(this) > reinterpret_cast<float(__thiscall*)(void*)>(MissileLocal::GetDetonationDelay)(this) && (reinterpret_cast<UpdateList*>(&kImpacts)->FUN_008256d0() || m_bHasImpactData))
         reinterpret_cast<void(__thiscall*)(void*)>(MissileLocal::Detonate)(this);
-    if (FUN_00440d80() || reinterpret_cast<bool(__thiscall*)(void*)>(MissileLocal::IsDeleted)(this))
+    if (TESForm_GetDeleted() || reinterpret_cast<bool(__thiscall*)(void*)>(MissileLocal::IsDeleted)(this))
         return;
     if (uiImpactResult == 4)
     {
@@ -914,7 +920,7 @@ void MissileProjectile::UpdateProjectile_009b8030(float afDelta)
             if (node && reference)
             {
                 UpdateTransform worldTransform = node->NiAVObject_GetWorldRotate()->FUN_0062c250(*reinterpret_cast<UpdateTransform*>(&m_kImpactTransform));
-                reference->SetRotate_0043fa80(&worldTransform);
+                reference->NiAVObject_SetRotate(&worldTransform);
                 reinterpret_cast<void(__thiscall*)(void*, UpdateTransform*)>(MissileLocal::SetWorldTransform)(this, &worldTransform);
                 reference->NiAVObject_SetTranslate(&worldTransform.translation);
                 reinterpret_cast<void(__thiscall*)(void*, const UpdateVec*)>(MissileLocal::SetPosition)(this, &worldTransform.translation);
@@ -928,24 +934,24 @@ void MissileProjectile::UpdateProjectile_009b8030(float afDelta)
         bool skipPosition = false;
         if (reinterpret_cast<UpdateRef*(__thiscall*)(void*)>(MissileLocal::GetTargetReference)(this))
         {
-            reinterpret_cast<void(__thiscall*)(void*, UpdateVec)>(MissileLocal::SetOrientationFromDirection)(this, reinterpret_cast<UpdateRef*(__thiscall*)(void*)>(MissileLocal::GetTargetReference)(this)->GetTargetPosition());
+            reinterpret_cast<void(__thiscall*)(void*, UpdateVec)>(MissileLocal::Projectile_AimAtPoint)(this, reinterpret_cast<UpdateRef*(__thiscall*)(void*)>(MissileLocal::GetTargetReference)(this)->ProjectileTarget_GetWorldLocation());
         }
         if (!stopped)
         {
             if (reinterpret_cast<UpdateRef*(__thiscall*)(void*)>(MissileLocal::GetTargetReference)(this))
             {
-                UpdateVec positionDelta = reinterpret_cast<UpdateRef*(__thiscall*)(void*)>(MissileLocal::GetTargetReference)(this)->GetTargetPosition() - *reinterpret_cast<UpdateVec*>(static_cast<const MissileProjectile*>(this)->GetPos());
-                if (positionDelta.FUN_00457990() > *DAT_011cff34.Setting_Float_00403e20())
+                UpdateVec positionDelta = reinterpret_cast<UpdateRef*(__thiscall*)(void*)>(MissileLocal::GetTargetReference)(this)->ProjectileTarget_GetWorldLocation() - *reinterpret_cast<UpdateVec*>(static_cast<const MissileProjectile*>(this)->GetPos());
+                if (positionDelta.FUN_00457990() > *DAT_011cff34.Setting_Float_2())
                     skipPosition = true;
             }
-            if (*DAT_011f20ec.FUN_00408d60())
+            if (*bProjectileDebug.Setting_Bool())
             {
                 UpdateVec newPosition = *reinterpret_cast<UpdateVec*>(static_cast<const MissileProjectile*>(this)->GetPos());
                 reinterpret_cast<void(__thiscall*)(void*, float)>(MissileLocal::MoveProjectile)(this, afDelta);
                 UpdateVec color = *reinterpret_cast<UpdateVec*>(static_cast<const MissileProjectile*>(this)->GetPos());
                 UpdateColor debugColor(1.0f, 1.0f, 0.0f, 1.0f);
                 void* pDebugLine = MakeLine(&newPosition, &debugColor, &color, &debugColor, 1);
-                DAT_011dea10->FUN_00458e20(pDebugLine, *DAT_011f210c.Setting_Float_00403e20());
+                g_tes->TES_AddTempDebugObject(pDebugLine, *fProjectileDebugDuration.Setting_Float_2());
             }
             else
                 reinterpret_cast<void(__thiscall*)(void*, float)>(MissileLocal::MoveProjectile)(this, afDelta);
@@ -955,42 +961,42 @@ void MissileProjectile::UpdateProjectile_009b8030(float afDelta)
             reinterpret_cast<void(__thiscall*)(void*, const UpdateVec*)>(MissileLocal::SetPosition)(this, &(*reinterpret_cast<UpdateList*>(&kImpacts)->FUN_006815c0())->position);
         reinterpret_cast<void(__thiscall*)(void*, bool, bool)>(MissileLocal::UpdateNodeTransformBool)(this, skipPosition, !stopped);
         if (reinterpret_cast<UpdateNode*>(GetNiNode()))
-            reinterpret_cast<UpdateNode*>(GetNiNode())->FUN_00a68bf0();
+            reinterpret_cast<UpdateNode*>(GetNiNode())->NiAVObject_UpdateWorldLoc();
         if (reinterpret_cast<UpdateBase*>(Projectile::FUN_004181e0())->GetHasRotation())
         {
             UpdateMatrix rotation;
             if (reinterpret_cast<UpdateBase*>(Projectile::FUN_004181e0())->GetUnka4() > 0.0)
             {
                 fUnk15C += reinterpret_cast<UpdateBase*>(Projectile::FUN_004181e0())->GetUnka4() * afDelta;
-                rotation.FUN_00524ac0(fUnk15C);
+                rotation.NiMatrix3_MakeXRotation(fUnk15C);
             }
             else if (reinterpret_cast<UpdateBase*>(Projectile::FUN_004181e0())->FUN_009b88a0() > 0.0)
             {
                 fUnk15C += reinterpret_cast<UpdateBase*>(Projectile::FUN_004181e0())->FUN_009b88a0() * afDelta;
-                rotation.FUN_0043f850(fUnk15C);
+                rotation.NiMatrix3_MakeYRotation(fUnk15C);
             }
             else if (reinterpret_cast<UpdateBase*>(Projectile::FUN_004181e0())->LowProcess_GetPlayerDamageDealt() > 0.0)
             {
                 fUnk15C += reinterpret_cast<UpdateBase*>(Projectile::FUN_004181e0())->LowProcess_GetPlayerDamageDealt() * afDelta;
-                rotation.FUN_004a0c90(fUnk15C);
+                rotation.NiMatrix3_MakeZRotation(fUnk15C);
             }
             if (reinterpret_cast<UpdateNode*>(GetNiNode()))
             {
                 UpdateMatrix matrix = *reinterpret_cast<UpdateNode*>(GetNiNode())->NiAVObject_GetRotate_006a9540();
-                matrix = matrix.FUN_0043f8d0(rotation);
-                reinterpret_cast<UpdateNode*>(GetNiNode())->SetRotate_0043fa80(&matrix);
+                matrix = matrix.NiMatrix3_OperatorMultiply(rotation);
+                reinterpret_cast<UpdateNode*>(GetNiNode())->NiAVObject_SetRotate(&matrix);
             }
             else
-                Warning_005b5e40(11, DAT_0108fd78, reinterpret_cast<const char*(__thiscall*)(void*)>(MissileLocal::GetName)(this));
+                crt_Warning(11, DAT_0108fd78, reinterpret_cast<const char*(__thiscall*)(void*)>(MissileLocal::GetName)(this));
         }
     }
     reinterpret_cast<void(__thiscall*)(void*, float)>(MissileLocal::Projectile_CheckExplosion)(this, afDelta);
-    if (reinterpret_cast<float(__thiscall*)(void*)>(MissileLocal::GetSpeed)(this) > *DAT_011ce684.Setting_Float_00403e20() && uiImpactResult != 4)
+    if (reinterpret_cast<float(__thiscall*)(void*)>(MissileLocal::GetSpeed)(this) > *fArrowAgeMax.Setting_Float_2() && uiImpactResult != 4)
         reinterpret_cast<void(__thiscall*)(void*)>(MissileLocal::Detonate)(this);
     if (reinterpret_cast<float(__thiscall*)(void*)>(MissileLocal::GetElapsedTime)(this) > reinterpret_cast<float(__thiscall*)(void*)>(MissileLocal::GetDetonationDelay)(this) && (reinterpret_cast<UpdateList*>(&kImpacts)->FUN_008256d0() || m_bHasImpactData))
     {
         if (reinterpret_cast<UpdateNode*>(GetNiNode()))
-            reinterpret_cast<UpdateNode*>(GetNiNode())->FUN_00450f90(true);
+            reinterpret_cast<UpdateNode*>(GetNiNode())->NiAVObject_SetAppCulled(true);
         reinterpret_cast<void(__thiscall*)(void*)>(MissileLocal::Detonate)(this);
     }
 }
@@ -1008,11 +1014,11 @@ struct ImpactVector
   public:
     void SetComponents(float, float, float);
     ImpactVector SubtractIntoVector(const ImpactVector&);
-    ImpactVector FUN_00439e90(const ImpactVector&);
+    ImpactVector NiPoint3_OperatorAdd(const ImpactVector&);
     void ScaleComponents(float);
     float DotProduct(const ImpactVector&);
 };
-ImpactVector FUN_004a3760(float, const ImpactVector&);
+ImpactVector OperatorMultiply(float, const ImpactVector&);
 void NiPoint3_UnitizeVector(ImpactVector&);
 double NiAbs_00408820(float);
 double SignOfFloat(float);
@@ -1030,8 +1036,8 @@ struct Matrix
     float unk1c;
     float unk20;
     Matrix();
-    void FUN_004b46a0(Matrix&);
-    ImpactVector FUN_004b4500(const ImpactVector&);
+    void NiMatrix3_Inverse_2(Matrix&);
+    ImpactVector NiMatrix3_OperatorMultiply_2(const ImpactVector&);
 };
 struct Update
 {
@@ -1068,16 +1074,16 @@ void TESHavokUtilities_AddVelocity(Node*, const ImpactVector&, int);
 void TESHavokUtilities_AddAngularVelocity(Node*, const ImpactVector&, int);
 struct Game
 {
-    bool FUN_0047c850();
+    bool TESActorBaseData_GetCanBeAllRaces();
 };
-extern Game* DAT_011de45c;
+extern Game* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 struct Selection
 {
     MissileProjectile* BGSSaveFormBuffer_GetForm();
     void SetValue(int);
 };
-extern Selection DAT_011f2250;
-extern Setting DAT_011ce1dc;
+extern Selection pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
+extern Setting fArrowBounceLinearSpeed; // src: XBOX_RETAIL_PDB 0x83017510 (old: DAT_011ce1dc)
 struct Base
 {
     float GetFloatAtOffset68();
@@ -1098,12 +1104,12 @@ bool MissileProjectile::HandleContactResponse()
     using ImpactResponse::ImpactVector;
     using ImpactResponse::Matrix;
     using ImpactResponse::Base;
-    using ImpactResponse::DAT_011f2250;
-    using ImpactResponse::DAT_011de45c;
+    using ImpactResponse::pVATS;
+    using ImpactResponse::pSaveLoadGameOLD;
     using ImpactResponse::DAT_011f426c;
     using ImpactResponse::DAT_01012054;
     using ImpactResponse::DAT_010162c0;
-    using ImpactResponse::DAT_011ce1dc;
+    using ImpactResponse::fArrowBounceLinearSpeed;
     using ImpactResponse::FindFirstCollisionObject;
     using ImpactResponse::bhkWorld_SetMotion;
     using ImpactResponse::bhkWorld_SetGroup;
@@ -1111,14 +1117,14 @@ bool MissileProjectile::HandleContactResponse()
     using ImpactResponse::bhkCollisionFilter_GetNewSystemGroup;
     using ImpactResponse::TESHavokUtilities_AddVelocity;
     using ImpactResponse::TESHavokUtilities_AddAngularVelocity;
-    using ImpactResponse::FUN_004a3760;
+    using ImpactResponse::OperatorMultiply;
     using ImpactResponse::NiPoint3_UnitizeVector;
     using ImpactResponse::NiAbs_00408820;
     using ImpactResponse::SignOfFloat;
     if (reinterpret_cast<Node*>(GetNiNode()) && !reinterpret_cast<ContactList*>(&kImpacts)->FUN_008256d0())
     {
-        if (DAT_011f2250.BGSSaveFormBuffer_GetForm() == this)
-            DAT_011f2250.SetValue(0);
+        if (pVATS.BGSSaveFormBuffer_GetForm() == this)
+            pVATS.SetValue(0);
         Node* node7 = reinterpret_cast<Node*>(GetNiNode());
         Contact* contact = *reinterpret_cast<ContactList*>(&kImpacts)->FUN_006815c0();
         reinterpret_cast<void(__thiscall*)(void*, int, int)>(MissileLocal::SetImpactFlagInt)(this, 4, 1);
@@ -1126,7 +1132,7 @@ bool MissileProjectile::HandleContactResponse()
         Physics* physics = FindFirstCollisionObject(node7);
         if (physics)
             physics->bhkNiCollisionObject_SetNotify(true);
-        if (!DAT_011de45c->FUN_0047c850() && !reinterpret_cast<int(__thiscall*)(void*)>(MissileLocal::IsImpactResponseSuppressed)(this))
+        if (!pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces() && !reinterpret_cast<int(__thiscall*)(void*)>(MissileLocal::IsImpactResponseSuppressed)(this))
         {
             node7->NiAVObject_SetTranslate(contact->position);
             Update update(0.0f, 0, 0);
@@ -1135,32 +1141,32 @@ bool MissileProjectile::HandleContactResponse()
         bhkWorld_SetMotion(node7, 1, 1, 0, 1);
         bhkWorld_SetGroup(node7, bhkCollisionFilter_GetNewSystemGroup(), 1, 0);
         bhkWorld_EnableCollision(node7, 1, 1, 0);
-        if (!DAT_011de45c->FUN_0047c850())
+        if (!pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces())
         {
             ImpactVector linear_ = DAT_011f426c;
             ImpactVector direction3;
-            direction3 = FUN_004a3760(DAT_01012054, reinterpret_cast<ProjectileDirectionAccess*>(this)->GetContactDirection());
+            direction3 = OperatorMultiply(DAT_01012054, reinterpret_cast<ProjectileDirectionAccess*>(this)->GetContactDirection());
             direction3 = direction3;
             NiPoint3_UnitizeVector(direction3);
             NiPoint3_UnitizeVector(contact->normal);
             float dot = contact->normal.DotProduct(direction3);
             ImpactVector correctionTmp =
-                FUN_004a3760(DAT_010162c0, FUN_004a3760(dot, contact->normal).SubtractIntoVector(direction3));
-            linear_ = direction3.FUN_00439e90(correctionTmp);
-            linear_.ScaleComponents(*DAT_011ce1dc.Setting_Float_00403e20() * reinterpret_cast<Base*>(Projectile::FUN_004181e0())->GetFloatAtOffset68());
+                OperatorMultiply(DAT_010162c0, OperatorMultiply(dot, contact->normal).SubtractIntoVector(direction3));
+            linear_ = direction3.NiPoint3_OperatorAdd(correctionTmp);
+            linear_.ScaleComponents(*fArrowBounceLinearSpeed.Setting_Float_2() * reinterpret_cast<Base*>(Projectile::FUN_004181e0())->GetFloatAtOffset68());
             TESHavokUtilities_AddVelocity(node7, linear_, 1);
             ImpactVector kAngular = DAT_011f426c;
             Matrix rotation;
-            reinterpret_cast<Node*>(GetNiNode())->NiAVObject_GetWorldRotate()->FUN_004b46a0(rotation);
-            ImpactVector local = rotation.FUN_004b4500(contact->normal);
+            reinterpret_cast<Node*>(GetNiNode())->NiAVObject_GetWorldRotate()->NiMatrix3_Inverse_2(rotation);
+            ImpactVector local = rotation.NiMatrix3_OperatorMultiply_2(contact->normal);
             if (NiAbs_00408820(local.y) > NiAbs_00408820(local.z))
                 local.z = NiAbs_00408820(local.y) * SignOfFloat(local.z);
             local.y = 0.0f;
             NiPoint3_UnitizeVector(local);
             ImpactVector spin2;
             spin2.SetComponents(-local.z, 0.0f, -local.x);
-            kAngular = node7->NiAVObject_GetWorldRotate()->FUN_004b4500(spin2);
-            kAngular.ScaleComponents(*DAT_011ce1dc.Setting_Float_00403e20());
+            kAngular = node7->NiAVObject_GetWorldRotate()->NiMatrix3_OperatorMultiply_2(spin2);
+            kAngular.ScaleComponents(*fArrowBounceLinearSpeed.Setting_Float_2());
             TESHavokUtilities_AddAngularVelocity(node7, kAngular, 1);
         }
     }
@@ -1171,7 +1177,7 @@ struct MissileBody;
 struct MissileVector
 {
     float x, y, z;
-    MissileVector FUN_00439e90() const;
+    MissileVector NiPoint3_OperatorAdd() const;
     MissileVector ApplyScaled(float) const;
 };
 struct MissileTransform
@@ -1209,14 +1215,14 @@ struct MissileCollision
 };
 struct MissileSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern MissileSetting DAT_011cfc8c;
+extern MissileSetting fCombatMissileStickDepth; // src: XBOX_RETAIL_PDB 0x8301652c (old: DAT_011cfc8c)
 struct MissilePause
 {
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
-extern MissilePause* DAT_011ddf38;
+extern MissilePause* pSaveLoadGame; // src: XBOX_RETAIL_PDB 0x83077260 (old: DAT_011ddf38)
 struct MissileVats
 {
     MissileProjectile* BGSSaveFormBuffer_GetForm();
@@ -1230,7 +1236,7 @@ struct MissileManager
 {
     MissileQueue* GetOffset70Ptr();
 };
-extern MissileManager DAT_011e0e80;
+extern MissileManager ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 struct MissileReference
 {
     virtual void Slot0();
@@ -1383,9 +1389,9 @@ void MissileProjectile::HandleMissileImpact()
     using fnv_009ba660::MissileUpdate;
     using fnv_009ba660::MissileQueue;
     using fnv_009ba660::MissileTransform;
-    using fnv_009ba660::DAT_011cfc8c;
-    using fnv_009ba660::DAT_011ddf38;
-    using fnv_009ba660::DAT_011e0e80;
+    using fnv_009ba660::fCombatMissileStickDepth;
+    using fnv_009ba660::pSaveLoadGame;
+    using fnv_009ba660::ReferenceProcessLists;
     using fnv_009ba660::DAT_01017b78;
     using fnv_009ba660::GetAVObjectForCollidable;
     using fnv_009ba660::bhkEntity_Getbhk;
@@ -1393,12 +1399,12 @@ void MissileProjectile::HandleMissileImpact()
     using fnv_009ba660::bhkWorld_UpdatePosition;
     using fnv_009ba660::bhkWorld_SetMotion;
     using fnv_009ba660::FixedStrings_QPinnedLimb;
-    static float impactScale = *DAT_011cfc8c.Setting_Float_00403e20();
-    bool paused = DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading();
+    static float impactScale = *fCombatMissileStickDepth.Setting_Float_2();
+    bool paused = pSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading();
     if (reinterpret_cast<MissileNode*>(GetNiNode()) && !reinterpret_cast<MissileHitHandle*>(&kImpacts)->FUN_008256d0())
     {
-        if (((MissileVats*)&DAT_011f2250)->BGSSaveFormBuffer_GetForm() == this)
-            ((MissileVats*)&DAT_011f2250)->SetValue(0);
+        if (((MissileVats*)&pVATS)->BGSSaveFormBuffer_GetForm() == this)
+            ((MissileVats*)&pVATS)->SetValue(0);
         fUnk158 = DAT_01017b78;
         MissileHit* hit31 = *reinterpret_cast<MissileHitHandle*>(&kImpacts)->FUN_006815c0();
         if (!hit31 || !hit31->node)
@@ -1420,7 +1426,7 @@ void MissileProjectile::HandleMissileImpact()
                 ownBody53->bhkWorldObject_SetCollisionFilter(handle.value);
             }
             if (!paused)
-                reinterpret_cast<void(__thiscall*)(void*, const MissileVector&, const MissileVector&)>(MissileLocal::SetPositionAndDirection)(this, hit31->position.FUN_00439e90(), reinterpret_cast<ProjectileDirectionAccess*>(this)->GetMissileDirection().ApplyScaled(impactScale));
+                reinterpret_cast<void(__thiscall*)(void*, const MissileVector&, const MissileVector&)>(MissileLocal::SetPositionAndDirection)(this, hit31->position.NiPoint3_OperatorAdd(), reinterpret_cast<ProjectileDirectionAccess*>(this)->GetMissileDirection().ApplyScaled(impactScale));
             reinterpret_cast<void(__thiscall*)(void*, int, int)>(MissileLocal::UpdateNodeTransformInt)(this, 0, 0);
             bhkWorld_UpdatePosition(node3, 1, 1);
             MissileUpdate update53(0.0f, false, false);
@@ -1433,7 +1439,7 @@ void MissileProjectile::HandleMissileImpact()
                 if (!reinterpret_cast<bool(__thiscall*)(void*, unsigned)>(MissileLocal::IsImpactFlagSet)(this, 128))
                 {
                     reinterpret_cast<void(__thiscall*)(void*, unsigned, bool)>(MissileLocal::SetImpactFlag)(this, 128, true);
-                    MissileQueue* queue = DAT_011e0e80.GetOffset70Ptr();
+                    MissileQueue* queue = ReferenceProcessLists.GetOffset70Ptr();
                     if (queue)
                         queue->FUN_005ae3d0(this);
                 }

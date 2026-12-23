@@ -272,7 +272,7 @@ class FUN_00432f30_D : public BSExtraData
     void FUN_00432f30();
 };
 
-extern char* DAT_011c6444;
+extern char* InventoryChanges_pTempRef; // src: XBOX_RETAIL_PDB 0x83066afc (old: DAT_011c6444)
 class ExtraSecuritronFace
 {
   public:

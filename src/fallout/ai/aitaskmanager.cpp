@@ -66,30 +66,30 @@ struct SoundListView
 {
     void AddTail(char* const&);
 };
-extern SoundListView g_011d970c;
+extern SoundListView QuestUpdateManager_xQuestNames; // src: XBOX_RETAIL_PDB 0x83072338 (old: g_011d970c)
 int __cdecl QuestUpdateManager_SortQuestNamesByPriorityFunction(WeatherEntry*, WeatherEntry*);
-// Appends name to g_011d970c and re-sorts the list using FUN_0076bb00 as the comparison.
+// Appends name to QuestUpdateManager_xQuestNames and re-sorts the list using FUN_0076bb00 as the comparison.
 // @fnv 0x0076bad0
 // src: XBOX_PDB 0x0076bad0
 // pdb: QuestUpdateManager::AddQuestNamesTail | HUDMainMenu.obj | debug, upstream name already matches, high
 // pdb params: pQuestUpdate
 void QuestUpdateManager_AddQuestNamesTail(char* pQuestUpdate)
 {
-    g_011d970c.AddTail(pQuestUpdate);
-    ((BSSimpleList<WeatherEntry*>*)&g_011d970c)->Sort(QuestUpdateManager_SortQuestNamesByPriorityFunction);
+    QuestUpdateManager_xQuestNames.AddTail(pQuestUpdate);
+    ((BSSimpleList<WeatherEntry*>*)&QuestUpdateManager_xQuestNames)->Sort(QuestUpdateManager_SortQuestNamesByPriorityFunction);
 }
 
-struct FUN_008c8190_shell
+struct MobileObjectMessage_View2 // src: XBOX_DEBUG_PDB 0x82c3a508 (old: FUN_008c8190_shell)
 {
     int a;
     int b;
     int c;
-    FUN_008c8190_shell* InitializeFields_008c8190();
+    MobileObjectMessage_View2* MobileObjectMessage_Constructor();
 };
 // Sets the object's a field to 2 and clears b and c, then returns this.
 // @fnv 0x008c8190
-// src: GUESS 0x008c8190 (confidence: low)
-FUN_008c8190_shell* FUN_008c8190_shell::InitializeFields_008c8190()
+// src: XBOX_DEBUG_PDB 0x82c3a508
+MobileObjectMessage_View2* MobileObjectMessage_View2::MobileObjectMessage_Constructor()
 {
     a = 2;
     b = 0;
@@ -97,59 +97,61 @@ FUN_008c8190_shell* FUN_008c8190_shell::InitializeFields_008c8190()
     return this;
 }
 
-struct FUN_008c8370_shell
+struct MobileObjectTaskletData_View // src: XBOX_DEBUG_PDB 0x82c3a798 (old: FUN_008c8370_shell)
 {
-    void FUN_008c83a0();
-    FUN_008c8370_shell* FUN_008c8370(unsigned int flags);
+    void MobileObjectTaskletData_Destructor();
+    MobileObjectTaskletData_View* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_008c83a0, then deletes this if flags has bit 0 set, and returns this.
+// Calls MobileObjectTaskletData_Destructor, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x008c8370
+// src: XBOX_DEBUG_PDB 0x82c3a798
 // pdb: MobileObjectTaskletData::`scalar deleting destructor' | AITaskManager.obj | debug, vtable slot, medium
-FUN_008c8370_shell* FUN_008c8370_shell::FUN_008c8370(unsigned int flags)
+MobileObjectTaskletData_View* MobileObjectTaskletData_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_008c83a0();
+    MobileObjectTaskletData_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_008c8400_shell
+struct DetectionTaskData_View // src: XBOX_RETAIL_PDB 0x82662c78 (old: FUN_008c8400_shell)
 {
-    void SetVtableAndProcessState_008c8430();
-    FUN_008c8400_shell* FUN_008c8400(unsigned int flags);
+    void DetectionTaskData_Destructor();
+    DetectionTaskData_View* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_008c8430, deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x008c8400
+// src: XBOX_RETAIL_PDB 0x82662c78
 // pdb: DetectionTaskData::`scalar deleting destructor' | AITaskManager.obj | retail, vtable slot, high
-FUN_008c8400_shell* FUN_008c8400_shell::FUN_008c8400(unsigned int flags)
+DetectionTaskData_View* DetectionTaskData_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_008c8430();
+    DetectionTaskData_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-extern int DAT_01085728;
-struct FUN_008c8430_shell
+extern int DetectionTaskData_vftable; // src: EXE 0x01085728 (old: DAT_01085728)
+struct DetectionTaskData_View2 // src: XBOX_DEBUG_PDB 0x82c3a860 (old: FUN_008c8430_shell)
 {
     int* vtbl;
-    void FUN_008c83a0();
-    void SetVtableAndProcessState_008c8430();
+    void MobileObjectTaskletData_Destructor();
+    void DetectionTaskData_Destructor();
 };
 // @fnv 0x008c8430
-// src: GUESS 0x008c8430 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82c3a860
 // pdb: DetectionTaskData::~DetectionTaskData | AITaskManager.obj | debug, object-file gap fill, medium
-void FUN_008c8430_shell::SetVtableAndProcessState_008c8430()
+void DetectionTaskData_View2::DetectionTaskData_Destructor()
 {
-    vtbl = &DAT_01085728;
-    FUN_008c83a0();
+    vtbl = &DetectionTaskData_vftable;
+    MobileObjectTaskletData_Destructor();
 }
 
 extern PlayerCharacter* g_thePlayer;
 void __fastcall PlayerCharacter_UpdateAutoAimActor(void*);
 extern ActorTaskManager UpdatingDetection; // src: XBOX_RETAIL_PDB 0x011dfbe8 (old: g_011dfbe8)
 extern ActorTaskManager UpdatingMovement; // src: XBOX_RETAIL_PDB 0x011dfc04 (old: g_011dfc04)
-struct FUN_008c8490_shell
+struct DetectionTaskData_View5 // src: XBOX_RETAIL_PDB 0x82661a88 (old: FUN_008c8490_shell)
 {
     void DetectionTaskData_HandleEndMessage(unsigned int);
 };
@@ -158,76 +160,78 @@ struct FUN_008c8490_shell
 // src: XBOX_PDB 0x008c8490
 // pdb: DetectionTaskData::HandleEndMessage | AITaskManager.obj | retail, upstream name already matches, high
 // pdb params: aiThread
-void FUN_008c8490_shell::DetectionTaskData_HandleEndMessage(unsigned int)
+void DetectionTaskData_View5::DetectionTaskData_HandleEndMessage(unsigned int)
 {
     PlayerCharacter_UpdateAutoAimActor(g_thePlayer);
     UpdatingMovement.WaitForTasksDuringRendering();
     UpdatingDetection.WaitForTasksDuringRendering();
 }
 
-extern int DAT_01085768;
-struct FUN_008c8830_shell
+extern int AnimationTaskData_vftable; // src: EXE 0x01085768 (old: DAT_01085768)
+struct AnimationTaskData_View // src: XBOX_DEBUG_PDB 0x82c3ae30 (old: FUN_008c8830_shell)
 {
     int* vtable;
-    void FUN_008c82e0(int);
-    FUN_008c8830_shell* Construct(int p);
+    void MobileObjectTaskletData_Constructor(int);
+    AnimationTaskData_View* Construct(int p);
 };
-// Calls FUN_008c82e0 with p, sets the vtable to DAT_01085768, and returns this.
+// Calls MobileObjectTaskletData_Constructor with p, sets the vtable to AnimationTaskData_vftable, and returns this.
 // @fnv 0x008c8830
 // pdb: AnimationTaskData::AnimationTaskData | AITaskManager.obj | debug, object-file gap fill, medium
 // pdb params: apPool
-FUN_008c8830_shell* FUN_008c8830_shell::Construct(int p)
+AnimationTaskData_View* AnimationTaskData_View::Construct(int p)
 {
-    FUN_008c82e0(p);
-    vtable = &DAT_01085768;
+    MobileObjectTaskletData_Constructor(p);
+    vtable = &AnimationTaskData_vftable;
     return this;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_008c8860_shell
+struct AnimationTaskData_View2 // src: XBOX_RETAIL_PDB 0x82662ce8 (old: FUN_008c8860_shell)
 {
-    void SetVtableAndProcessState_008c8890();
-    void* FUN_008c8860(unsigned int flags);
+    void AnimationTaskData_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_008c8890, deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x008c8860
+// src: XBOX_RETAIL_PDB 0x82662ce8
 // pdb: AnimationTaskData::`scalar deleting destructor' | AITaskManager.obj | retail, vtable slot, high
-void* FUN_008c8860_shell::FUN_008c8860(unsigned int flags)
+void* AnimationTaskData_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_008c8890();
+    AnimationTaskData_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-extern int DAT_01085768;
-struct FUN_008c8890_shell
+extern int AnimationTaskData_vftable; // src: EXE 0x01085768 (old: DAT_01085768)
+struct AnimationTaskData_View3 // src: XBOX_DEBUG_PDB 0x82c3aec8 (old: FUN_008c8890_shell)
 {
     int* vtbl;
-    void FUN_008c83a0();
-    void SetVtableAndProcessState_008c8890();
+    void MobileObjectTaskletData_Destructor();
+    void AnimationTaskData_Destructor();
 };
 // @fnv 0x008c8890
-// src: GUESS 0x008c8890 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82c3aec8
 // pdb: AnimationTaskData::~AnimationTaskData | AITaskManager.obj | debug, object-file gap fill, medium
-void FUN_008c8890_shell::SetVtableAndProcessState_008c8890()
+void AnimationTaskData_View3::AnimationTaskData_Destructor()
 {
-    vtbl = &DAT_01085768;
-    FUN_008c83a0();
+    vtbl = &AnimationTaskData_vftable;
+    MobileObjectTaskletData_Destructor();
 }
 
 namespace fnv_008c88b0 {
 extern ActorTaskManager UpdatingActors; // src: XBOX_RETAIL_PDB 0x011dfc38 (old: g_011dfc38)
 extern ActorTaskManager UpdatingMovement; // src: XBOX_RETAIL_PDB 0x011dfc04 (old: g_011dfc04)
-struct FUN_008c88b0_shell
+struct AnimationTaskData_View5 // src: XBOX_RETAIL_PDB 0x82661e48 (old: FUN_008c88b0_shell)
 {
-    void QueryPerformanceCounters(int);
+    void HandleCountMessage(int);
 };
 // Calls QueryPerformanceCounter on g_011dfc38 and g_011dfc04 with argument 0.
 // @fnv 0x008c88b0
+// src: XBOX_RETAIL_PDB 0x82661e48
 // pdb: AnimationTaskData::HandleCountMessage | AITaskManager.obj | retail, vtable slot, high
 // pdb params: uiCount
-void FUN_008c88b0_shell::QueryPerformanceCounters(int)
+void AnimationTaskData_View5::HandleCountMessage(int)
 {
     UpdatingActors.QueryPerformanceCounter(0);
     UpdatingMovement.QueryPerformanceCounter(0);
@@ -237,7 +241,7 @@ void FUN_008c88b0_shell::QueryPerformanceCounters(int)
 namespace fnv_008c88e0 {
 extern ActorTaskManager UpdatingMovement; // src: XBOX_RETAIL_PDB 0x011dfc04 (old: g_011dfc04)
 extern ActorTaskManager UpdatingActors; // src: XBOX_RETAIL_PDB 0x011dfc38 (old: g_011dfc38)
-struct FUN_008c88e0_shell
+struct AnimationTaskData_View6 // src: XBOX_RETAIL_PDB 0x82661e80 (old: FUN_008c88e0_shell)
 {
     void AnimationTaskData_HandleEndMessage(int aiThread);
 };
@@ -246,69 +250,70 @@ struct FUN_008c88e0_shell
 // src: XBOX_PDB 0x008c88e0
 // pdb: AnimationTaskData::HandleEndMessage | AITaskManager.obj | retail, upstream name already matches, high
 // pdb params: aiThread
-void FUN_008c88e0_shell::AnimationTaskData_HandleEndMessage(int aiThread)
+void AnimationTaskData_View6::AnimationTaskData_HandleEndMessage(int aiThread)
 {
     UpdatingMovement.WaitForTasksDuringRendering();
     UpdatingActors.WaitForTasksDuringRendering();
 }
 }  // namespace fnv_008c88e0
 
-struct FUN_008c82e0
+struct MobileObjectTaskletData_View2 // src: XBOX_DEBUG_PDB 0x82c3a720 (old: FUN_008c82e0)
 {
     int pad[13];
-    FUN_008c82e0(int apPool);
+    MobileObjectTaskletData_View2(int apPool);
     virtual void Run();
 };
-struct FUN_008c89a0 : FUN_008c82e0
+struct ActorUpdateTaskData_View3 : MobileObjectTaskletData_View2 // src: EXE 0x01085788 (old: FUN_008c89a0)
 {
     int field38;
-    FUN_008c89a0(int a);
+    ActorUpdateTaskData_View3(int a);
     virtual void Run();
 };
 // Initializes the base class with a and sets field38 to 0.
 // @fnv 0x008c89a0
+// src: XBOX_DEBUG_PDB 0x82c3b180
 // pdb: ActorUpdateTaskData::ActorUpdateTaskData | AITaskManager.obj | debug, object-file gap fill, medium
 // pdb params: apPool
-FUN_008c89a0::FUN_008c89a0(int aiValue) : FUN_008c82e0(aiValue)
+ActorUpdateTaskData_View3::ActorUpdateTaskData_View3(int aiValue) : MobileObjectTaskletData_View2(aiValue)
 {
     field38 = 0;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_008c89d0_shell
+struct ActorUpdateTaskData_View // src: XBOX_RETAIL_PDB 0x82662dc8 (old: FUN_008c89d0_shell)
 {
-    void SetVirtualTableAndProcessState_008c8a00();
+    void ActorUpdateTaskData_Destructor();
     void* Destroy(unsigned int flags);
 };
 // @fnv 0x008c89d0
 // pdb: ActorUpdateTaskData::`scalar deleting destructor' | AITaskManager.obj | retail, vtable slot, high
-void* FUN_008c89d0_shell::Destroy(unsigned int flags)
+void* ActorUpdateTaskData_View::Destroy(unsigned int flags)
 {
-    SetVirtualTableAndProcessState_008c8a00();
+    ActorUpdateTaskData_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-extern int DAT_01085788;
-struct FUN_008c8a00_shell
+extern int ActorUpdateTaskData_vftable; // src: EXE 0x01085788 (old: DAT_01085788)
+struct ActorUpdateTaskData_View2 // src: XBOX_DEBUG_PDB 0x82c3b228 (old: FUN_008c8a00_shell)
 {
     int* vtbl;
-    void FUN_008c83a0();
-    void SetVirtualTableAndProcessState_008c8a00();
+    void MobileObjectTaskletData_Destructor();
+    void ActorUpdateTaskData_Destructor();
 };
 // @fnv 0x008c8a00
-// src: GUESS 0x008c8a00 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82c3b228
 // pdb: ActorUpdateTaskData::~ActorUpdateTaskData | AITaskManager.obj | debug, object-file gap fill, medium
-void FUN_008c8a00_shell::SetVirtualTableAndProcessState_008c8a00()
+void ActorUpdateTaskData_View2::ActorUpdateTaskData_Destructor()
 {
-    vtbl = &DAT_01085788;
-    FUN_008c83a0();
+    vtbl = &ActorUpdateTaskData_vftable;
+    MobileObjectTaskletData_Destructor();
 }
 
 namespace fnv_008c8a20 {
 extern ActorTaskManager UpdatingActors; // src: XBOX_RETAIL_PDB 0x011dfc38 (old: g_011dfc38)
-struct FUN_008c8a20_shell
+struct ActorUpdateTaskData_View5 // src: XBOX_DEBUG_PDB 0x82c3b260 (old: FUN_008c8a20_shell)
 {
     void ActorUpdateTaskData_HandleCountMessage(int);
 };
@@ -317,7 +322,7 @@ struct FUN_008c8a20_shell
 // src: XBOX_PDB 0x008c8a20
 // pdb: ActorUpdateTaskData::HandleCountMessage | AITaskManager.obj | debug, upstream name already matches, high
 // pdb params: aiCount
-void FUN_008c8a20_shell::ActorUpdateTaskData_HandleCountMessage(int)
+void ActorUpdateTaskData_View5::ActorUpdateTaskData_HandleCountMessage(int)
 {
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x38) = 0;
     UpdatingActors.QueryPerformanceCounter(0);
@@ -326,7 +331,7 @@ void FUN_008c8a20_shell::ActorUpdateTaskData_HandleCountMessage(int)
 
 namespace fnv_008c8a50 {
 extern ActorTaskManager UpdatingActors; // src: XBOX_RETAIL_PDB 0x011dfc38 (old: g_011dfc38)
-struct FUN_008c8a50_shell
+struct ActorUpdateTaskData_View6 // src: XBOX_DEBUG_PDB 0x82c3b2b8 (old: FUN_008c8a50_shell)
 {
     void ActorUpdateTaskData_HandleEndMessage(int aiThread);
 };
@@ -334,42 +339,42 @@ struct FUN_008c8a50_shell
 // src: XBOX_PDB 0x008c8a50
 // pdb: ActorUpdateTaskData::HandleEndMessage | AITaskManager.obj | debug, upstream name already matches, high
 // pdb params: aiThread
-void FUN_008c8a50_shell::ActorUpdateTaskData_HandleEndMessage(int aiThread)
+void ActorUpdateTaskData_View6::ActorUpdateTaskData_HandleEndMessage(int aiThread)
 {
     UpdatingActors.WaitForTasksDuringRendering();
 }
 }  // namespace fnv_008c8a50
 
 void __cdecl operator delete(void*);
-struct FUN_008c8b20_shell
+struct PackageUpdateTaskData_View // src: XBOX_RETAIL_PDB 0x82662d58 (old: FUN_008c8b20_shell)
 {
-    void SetVtableAndProcessState_008c8b50();
+    void PackageUpdateTaskData_Destructor();
     void* DestroyOrReturnSelf(unsigned int flags);
 };
 // @fnv 0x008c8b20
 // pdb: PackageUpdateTaskData::`scalar deleting destructor' | AITaskManager.obj | retail, vtable slot, high
-void* FUN_008c8b20_shell::DestroyOrReturnSelf(unsigned int flags)
+void* PackageUpdateTaskData_View::DestroyOrReturnSelf(unsigned int flags)
 {
-    SetVtableAndProcessState_008c8b50();
+    PackageUpdateTaskData_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-extern int DAT_010857a8;
-struct FUN_008c8b50_shell
+extern int PackageUpdateTaskData_vftable; // src: EXE 0x010857a8 (old: DAT_010857a8)
+struct PackageUpdateTaskData_View2 // src: XBOX_DEBUG_PDB 0x82c3b4c0 (old: FUN_008c8b50_shell)
 {
     int* vtbl;
-    void FUN_008c83a0();
-    void SetVtableAndProcessState_008c8b50();
+    void MobileObjectTaskletData_Destructor();
+    void PackageUpdateTaskData_Destructor();
 };
 // @fnv 0x008c8b50
-// src: GUESS 0x008c8b50 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82c3b4c0
 // pdb: PackageUpdateTaskData::~PackageUpdateTaskData | AITaskManager.obj | debug, object-file gap fill, medium
-void FUN_008c8b50_shell::SetVtableAndProcessState_008c8b50()
+void PackageUpdateTaskData_View2::PackageUpdateTaskData_Destructor()
 {
-    vtbl = &DAT_010857a8;
-    FUN_008c83a0();
+    vtbl = &PackageUpdateTaskData_vftable;
+    MobileObjectTaskletData_Destructor();
 }
 
 extern "C" unsigned char DAT_011e01dd;
@@ -391,7 +396,7 @@ struct PkgObj
     void ProcessLists_DisableExcessDeadActors(float f);
 };
 extern Twin_0084d030 g_timeGlobal;
-extern PkgObj DAT_011e0e80;
+extern PkgObj ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 extern ActorTaskManager UpdatingDetection; // src: XBOX_RETAIL_PDB 0x011dfbe8 (old: g_011dfbe8)
 
 // @fnv 0x008c8ff0
@@ -401,72 +406,74 @@ extern ActorTaskManager UpdatingDetection; // src: XBOX_RETAIL_PDB 0x011dfbe8 (o
 void PackageUpdateTaskData::RunPackageUpdateTask(unsigned int aiThread)
 {
     using namespace fnv_008c8ff0;
-    fnv_008c8ff0::DAT_011e0e80.ProcessLists_DisableExcessDeadActors(fnv_008c8ff0::g_timeGlobal.GetStoredFloatValue());
+    fnv_008c8ff0::ReferenceProcessLists.ProcessLists_DisableExcessDeadActors(fnv_008c8ff0::g_timeGlobal.GetStoredFloatValue());
     fnv_008c8ff0::UpdatingDetection.WaitForTasksDuringRendering();
 }
 
 
 namespace fnv_008c9020 {
-struct FUN_008c82e0
+struct MobileObjectTaskletData_View2 // src: XBOX_DEBUG_PDB 0x82c3a720 (old: FUN_008c82e0)
 {
     int pad[14];
-    FUN_008c82e0(int apPool);
+    MobileObjectTaskletData_View2(int apPool);
     virtual void Run();
 };
-struct FUN_008c9020 : FUN_008c82e0
+struct ActorsScriptTaskData_View3 : MobileObjectTaskletData_View2 // src: XBOX_DEBUG_PDB 0x82c3bb28 (old: FUN_008c9020)
 {
     int field;
-    FUN_008c9020(int a);
+    ActorsScriptTaskData_View3(int a);
     virtual void Run();
 };
 // Constructs the object by forwarding a to the base constructor and initializing field to 0.
 // @fnv 0x008c9020
+// src: XBOX_DEBUG_PDB 0x82c3bb28
 // pdb: ActorsScriptTaskData::ActorsScriptTaskData | AITaskManager.obj | debug, object-file gap fill, medium
 // pdb params: apPool
-FUN_008c9020::FUN_008c9020(int a) : FUN_008c82e0(a)
+ActorsScriptTaskData_View3::ActorsScriptTaskData_View3(int a) : MobileObjectTaskletData_View2(a)
 {
     field = 0;
 }
 }  // namespace fnv_008c9020
 
 void __cdecl operator delete(void*);
-struct FUN_008c9050_shell
+struct ActorsScriptTaskData_View // src: XBOX_RETAIL_PDB 0x82662ea8 (old: FUN_008c9050_shell)
 {
-    void SetVirtualTableAndProcessState_008c9080();
-    void* FUN_008c9050(unsigned int flags);
+    void ActorsScriptTaskData_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_008c9080, deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x008c9050
+// src: XBOX_RETAIL_PDB 0x82662ea8
 // pdb: ActorsScriptTaskData::`scalar deleting destructor' | AITaskManager.obj | retail, vtable slot, high
-void* FUN_008c9050_shell::FUN_008c9050(unsigned int flags)
+void* ActorsScriptTaskData_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVirtualTableAndProcessState_008c9080();
+    ActorsScriptTaskData_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-extern int DAT_010857c8;
-struct FUN_008c9080_shell
+extern int ActorsScriptTaskData_vftable; // src: EXE 0x010857c8 (old: DAT_010857c8)
+struct ActorsScriptTaskData_View2 // src: XBOX_DEBUG_PDB 0x82c3bbd0 (old: FUN_008c9080_shell)
 {
     int* vtbl;
-    void FUN_008c83a0();
-    void SetVirtualTableAndProcessState_008c9080();
+    void MobileObjectTaskletData_Destructor();
+    void ActorsScriptTaskData_Destructor();
 };
 // @fnv 0x008c9080
-// src: GUESS 0x008c9080 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82c3bbd0
 // pdb: ActorsScriptTaskData::~ActorsScriptTaskData | AITaskManager.obj | debug, object-file gap fill, medium
-void FUN_008c9080_shell::SetVirtualTableAndProcessState_008c9080()
+void ActorsScriptTaskData_View2::ActorsScriptTaskData_Destructor()
 {
-    vtbl = &DAT_010857c8;
-    FUN_008c83a0();
+    vtbl = &ActorsScriptTaskData_vftable;
+    MobileObjectTaskletData_Destructor();
 }
 
 namespace fnv_008c90e0 {
 extern ActorTaskManager UpdatingDetection; // src: XBOX_RETAIL_PDB 0x011dfbe8 (old: g_011dfbe8)
 extern ActorTaskManager UpdatingMovement; // src: XBOX_RETAIL_PDB 0x011dfc04 (old: g_011dfc04)
 extern ActorTaskManager UpdatingActors; // src: XBOX_RETAIL_PDB 0x011dfc38 (old: g_011dfc38)
-struct FUN_008c90e0_shell
+struct ActorsScriptTaskData_View5 // src: XBOX_RETAIL_PDB 0x82661f98 (old: FUN_008c90e0_shell)
 {
     void ActorsScriptTaskData_HandleEndMessage(unsigned int);
 };
@@ -475,7 +482,7 @@ struct FUN_008c90e0_shell
 // src: XBOX_PDB 0x008c90e0
 // pdb: ActorsScriptTaskData::HandleEndMessage | AITaskManager.obj | retail, upstream name already matches, high
 // pdb params: aiThread
-void FUN_008c90e0_shell::ActorsScriptTaskData_HandleEndMessage(unsigned int)
+void ActorsScriptTaskData_View5::ActorsScriptTaskData_HandleEndMessage(unsigned int)
 {
     UpdatingDetection.WaitForTasksDuringRendering();
     UpdatingMovement.WaitForTasksDuringRendering();
@@ -484,61 +491,63 @@ void FUN_008c90e0_shell::ActorsScriptTaskData_HandleEndMessage(unsigned int)
 }  // namespace fnv_008c90e0
 
 namespace fnv_008c9170 {
-struct FUN_008c82e0
+struct MobileObjectTaskletData_View2 // src: XBOX_DEBUG_PDB 0x82c3a720 (old: FUN_008c82e0)
 {
     int pad[13];
-    FUN_008c82e0(int apPool);
+    MobileObjectTaskletData_View2(int apPool);
     virtual void Run();
 };
-struct FUN_008c9170 : FUN_008c82e0
+struct MovementTaskData_View3 : MobileObjectTaskletData_View2 // src: XBOX_DEBUG_PDB 0x82c3bdd0 (old: FUN_008c9170)
 {
     int field;
-    FUN_008c9170(int a);
+    MovementTaskData_View3(int a);
     virtual void Run();
 };
 // Constructs the object by forwarding a to the base constructor and initializing field to 0.
 // @fnv 0x008c9170
+// src: XBOX_DEBUG_PDB 0x82c3bdd0
 // pdb: MovementTaskData::MovementTaskData | AITaskManager.obj | debug, object-file gap fill, medium
 // pdb params: apPool
-FUN_008c9170::FUN_008c9170(int a) : FUN_008c82e0(a)
+MovementTaskData_View3::MovementTaskData_View3(int a) : MobileObjectTaskletData_View2(a)
 {
     field = 0;
 }
 }  // namespace fnv_008c9170
 
 void __cdecl operator delete(void*);
-struct FUN_008c91a0_shell
+struct MovementTaskData_View // src: XBOX_RETAIL_PDB 0x82662e38 (old: FUN_008c91a0_shell)
 {
-    void UpdateState_008c91d0();
-    void* FUN_008c91a0(unsigned int flags);
+    void MovementTaskData_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_008c91d0, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x008c91a0
+// src: XBOX_RETAIL_PDB 0x82662e38
 // pdb: MovementTaskData::`scalar deleting destructor' | AITaskManager.obj | retail, vtable slot, high
-void* FUN_008c91a0_shell::FUN_008c91a0(unsigned int flags)
+void* MovementTaskData_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateState_008c91d0();
+    MovementTaskData_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-extern int DAT_010857e8;
+extern int MovementTaskData_vftable; // src: EXE 0x010857e8 (old: DAT_010857e8)
 
-struct FUN_008c91d0_shell
+struct MovementTaskData_View2 // src: XBOX_DEBUG_PDB 0x82c3be78 (old: FUN_008c91d0_shell)
 {
     void* m_vft;
-    void FUN_008c83a0();
-    void UpdateState_008c91d0();
+    void MobileObjectTaskletData_Destructor();
+    void MovementTaskData_Destructor();
 };
 
 // @fnv 0x008c91d0
-// src: GUESS 0x008c91d0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82c3be78
 // pdb: MovementTaskData::~MovementTaskData | AITaskManager.obj | debug, object-file gap fill, medium
-void FUN_008c91d0_shell::UpdateState_008c91d0()
+void MovementTaskData_View2::MovementTaskData_Destructor()
 {
-    m_vft = &DAT_010857e8;
-    FUN_008c83a0();
+    m_vft = &MovementTaskData_vftable;
+    MobileObjectTaskletData_Destructor();
 }
 
 namespace fnv_008c91f0 {
@@ -562,7 +571,7 @@ void MovementTaskData::SetMobileObjectCount(unsigned int auiCount)
 namespace fnv_008c9300 {
 extern ActorTaskManager UpdatingDetection; // src: XBOX_RETAIL_PDB 0x011dfbe8 (old: g_011dfbe8)
 extern ActorTaskManager UpdatingMovement; // src: XBOX_RETAIL_PDB 0x011dfc04 (old: g_011dfc04)
-struct FUN_008c9300_shell
+struct MovementTaskData_View5 // src: XBOX_RETAIL_PDB 0x82662018 (old: FUN_008c9300_shell)
 {
     void MovementTaskData_HandleEndMessage(int aiThread);
 };
@@ -571,24 +580,24 @@ struct FUN_008c9300_shell
 // src: XBOX_PDB 0x008c9300
 // pdb: MovementTaskData::HandleEndMessage | AITaskManager.obj | retail, upstream name already matches, high
 // pdb params: aiThread
-void FUN_008c9300_shell::MovementTaskData_HandleEndMessage(int aiThread)
+void MovementTaskData_View5::MovementTaskData_HandleEndMessage(int aiThread)
 {
     UpdatingDetection.WaitForTasksDuringRendering();
     UpdatingMovement.WaitForTasksDuringRendering();
 }
 }  // namespace fnv_008c9300
 
-struct FUN_008c9a50_shell
+struct MobileObjectMessage_View3 // src: XBOX_DEBUG_PDB 0x82c3c898 (confidence: medium) (old: FUN_008c9a50_shell)
 {
     int m_uiContentCount;
     int m_auiShapeKeys;
     int m_uiFilterValue;
-    FUN_008c9a50_shell* MobileObjectMessage_MobileObjectMessage_008c9a50(int value);
+    MobileObjectMessage_View3* MobileObjectMessage_MobileObjectMessage_008c9a50(int value);
 };
 // Sets the first field to 1 and stores value in the third field, then returns this.
 // @fnv 0x008c9a50
 // src: XBOX_PDB 0x008c9a50
-FUN_008c9a50_shell* FUN_008c9a50_shell::MobileObjectMessage_MobileObjectMessage_008c9a50(int value)
+MobileObjectMessage_View3* MobileObjectMessage_View3::MobileObjectMessage_MobileObjectMessage_008c9a50(int value)
 {
     m_uiContentCount = 1;
     m_uiFilterValue = value;
@@ -622,16 +631,17 @@ void Obj_008c9a80::PushItem(int aiValue)
 }
 
 void __cdecl operator delete(void*);
-struct FUN_008c9ec0_shell
+struct AITaskThread_View2 // src: XBOX_DEBUG_PDB 0x82c3ced8 (old: FUN_008c9ec0_shell)
 {
-    void FUN_008c9ef0();
-    void* FUN_008c9ec0(unsigned int flags);
+    void AITaskThread_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x008c9ec0
+// src: XBOX_DEBUG_PDB 0x82c3ced8
 // pdb: AITaskThread::`scalar deleting destructor' | AITaskManager.obj | debug, vtable slot, medium
-void* FUN_008c9ec0_shell::FUN_008c9ec0(unsigned int flags)
+void* AITaskThread_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_008c9ef0();
+    AITaskThread_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -647,50 +657,51 @@ struct FUN_0052d240_obj
     char d[0x10];
     ~FUN_0052d240_obj();
 };
-struct FUN_00aa63c0_base
+struct BSThread_View6 // src: XBOX_DEBUG_PDB 0x830f1ea0 (old: FUN_00aa63c0_base)
 {
     char d[0x30];
-    ~FUN_00aa63c0_base();
+    ~BSThread_View6();
 };
 extern int _data_011c16bc;
-struct FUN_008c9ef0 : FUN_00aa63c0_base
+struct AITaskThread_View5 : BSThread_View6 // src: XBOX_DEBUG_PDB 0x82c3cf20 (old: FUN_008c9ef0)
 {
     GlobalObject_0078d3b0 a;
     GlobalObject_0078d3b0 b;
     char pad[8];
     FUN_0052d240_obj c;
-    ~FUN_008c9ef0();
+    ~AITaskThread_View5();
 };
-// Destructor for FUN_008c9ef0; the body is empty.
+// Destructor for AITaskThread_View5; the body is empty.
 // @fnv 0x008c9ef0
+// src: XBOX_DEBUG_PDB 0x82c3cf20
 // pdb: AITaskThread::~AITaskThread | AITaskManager.obj | debug, object-file gap fill, medium
-FUN_008c9ef0::~FUN_008c9ef0()
+AITaskThread_View5::~AITaskThread_View5()
 {}
 
-struct FUN_008c9fb0_shell
+struct AITaskThread_View6 // src: XBOX_DEBUG_PDB 0x82c3cfd8 (old: FUN_008c9fb0_shell)
 {
     void SignalAtOffset30();
 };
 // @fnv 0x008c9fb0
 // pdb: AITaskThread::StartProcessingTasks | AITaskManager.obj | debug, object-file gap fill, medium
-void FUN_008c9fb0_shell::SignalAtOffset30()
+void AITaskThread_View6::SignalAtOffset30()
 {
     ((CountingSemaphore*)((char*)this + 0x30))->Signal();
 }
 
 namespace fnv_008ca2e0 {
-struct FUN_008c9fb0_shell
+struct AITaskThread_View6 // src: XBOX_DEBUG_PDB 0x82c3cfd8 (old: FUN_008c9fb0_shell)
 {
     void SignalAtOffset30();
 };
-struct FUN_008ca2e0_shell
+struct AITaskThreadManager_View3 // src: XBOX_RETAIL_PDB 0x82660f08 (old: FUN_008ca2e0_shell)
 {
     void CallAt(int a);
 };
 // @fnv 0x008ca2e0
-void FUN_008ca2e0_shell::CallAt(int iIndex)
+void AITaskThreadManager_View3::CallAt(int iIndex)
 {
-    ((FUN_008c9fb0_shell**)this)[iIndex]->SignalAtOffset30();
+    ((AITaskThread_View6**)this)[iIndex]->SignalAtOffset30();
 }
 }  // namespace fnv_008ca2e0
 
@@ -698,9 +709,9 @@ struct GlobalObject_008caae0
 {
     void __thiscall AITaskThreadManager_WaitForThread(int a);
 };
-extern GlobalObject_008caae0 g_011dfc24;
+extern GlobalObject_008caae0 ThreadManager; // src: XBOX_RETAIL_PDB 0x83078bb0 (old: g_011dfc24)
 
-struct FUN_008ca300_shell
+struct AITaskManager_View2 // src: XBOX_RETAIL_PDB 0x82661540 (old: FUN_008ca300_shell)
 {
     void __thiscall AITaskManager_WaitForTasksDuringRendering();
 };
@@ -708,17 +719,17 @@ struct FUN_008ca300_shell
 // @fnv 0x008ca300
 // src: COMMUNITY 0x008ca300
 // pdb: AITaskManager::WaitForTasksDuringRendering | AITaskManager.obj | retail, upstream name already matches, high
-void __thiscall FUN_008ca300_shell::AITaskManager_WaitForTasksDuringRendering()
+void __thiscall AITaskManager_View2::AITaskManager_WaitForTasksDuringRendering()
 {
     if (*(unsigned char*)((char*)this + 0x10180))
     {
-        g_011dfc24.AITaskThreadManager_WaitForThread(2);
+        ThreadManager.AITaskThreadManager_WaitForThread(2);
         *(unsigned char*)((char*)this + 0x10180) = 0;
     }
 }
 
 void __fastcall AITaskThread_WaitForCompletion(void* p);
-struct FUN_008ca330_shell
+struct AITaskThreadManager_View4 // src: XBOX_RETAIL_PDB 0x82660ff0 (old: FUN_008ca330_shell)
 {
     void AITaskThreadManager_WaitForThread(int a);
 };
@@ -726,30 +737,31 @@ struct FUN_008ca330_shell
 // src: COMMUNITY 0x008ca330
 // pdb: AITaskThreadManager::WaitForThread | AITaskManager.obj | retail, upstream name already matches, high
 // pdb params: aiIndex
-void FUN_008ca330_shell::AITaskThreadManager_WaitForThread(int aiIndex)
+void AITaskThreadManager_View4::AITaskThreadManager_WaitForThread(int aiIndex)
 {
     AITaskThread_WaitForCompletion(((void**)this)[aiIndex]);
 }
 
-extern int DAT_0108583c;
+extern int BSTFreeList_vftable_2; // src: EXE 0x0108583c (old: DAT_0108583c)
 
 // @fnv 0x008ca3c0
 // src: GUESS 0x008ca3c0 (confidence: low)
 void __fastcall Object_SetVirtualTable_008ca3c0(void* thisPtr)
 {
-    *static_cast<void**>(thisPtr) = &DAT_0108583c;
+    *static_cast<void**>(thisPtr) = &BSTFreeList_vftable_2;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_008ca3e0_shell
+struct BSTFreeList_View2 // src: XBOX_DEBUG_PDB 0x82c3d640 (old: FUN_008ca3e0_shell)
 {
     void Object_SetVirtualTable_008ca3c0();
-    void* FUN_008ca3e0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_008ca3c0, deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x008ca3e0
+// src: XBOX_DEBUG_PDB 0x82c3d640
 // pdb: BSTFreeList<MobileObjectMessage>::`scalar deleting destructor' | AITaskManager.obj | debug, vtable slot, medium
-void* FUN_008ca3e0_shell::FUN_008ca3e0(unsigned int flags)
+void* BSTFreeList_View2::ScalarDeletingDestructor(unsigned int flags)
 {
     Object_SetVirtualTable_008ca3c0();
     if (flags & 1)
@@ -758,87 +770,90 @@ void* FUN_008ca3e0_shell::FUN_008ca3e0(unsigned int flags)
 }
 
 void __cdecl operator delete(void*);
-struct FUN_008ca410_shell
+struct BSTStaticFreeList_View4 // src: XBOX_DEBUG_PDB 0x82c3d5d0 (old: FUN_008ca410_shell)
 {
-    void FUN_008ca350();
-    void* FUN_008ca410(unsigned int flags);
+    void BSTStaticFreeList_Destructor_2();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x008ca410
+// src: XBOX_DEBUG_PDB 0x82c3d688
 // pdb: BSTStaticFreeList<MobileObjectMessage,4096>::`scalar deleting destructor' | AITaskManager.obj | debug, vtable slot, medium
-void* FUN_008ca410_shell::FUN_008ca410(unsigned int flags)
+void* BSTStaticFreeList_View4::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_008ca350();
+    BSTStaticFreeList_Destructor_2();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_008ca740
+struct BSTCommonMessageQueue_View14 // src: XBOX_DEBUG_PDB 0x82c3dd08 (old: FUN_008ca740)
 {
     int m_pad4;
-    FUN_008ca740();
+    BSTCommonMessageQueue_View14();
     virtual void vfn0();
 };
 
-struct FUN_008ca440 : FUN_008ca740
+struct BSTCommonLLMessageQueue_View9 : BSTCommonMessageQueue_View14 // src: XBOX_DEBUG_PDB 0x82c3d6d8 (old: FUN_008ca440)
 {
     int m_08;
     int m_0c;
     int* m_10;
-    FUN_008ca440(int a);
+    BSTCommonLLMessageQueue_View9(int a);
     virtual void vfn0();
 };
 
 // Stores the constructor argument in m_08, zeroes m_0c, and points m_10 at m_0c.
 // @fnv 0x008ca440
+// src: XBOX_DEBUG_PDB 0x82c3d6d8
 // pdb: BSTCommonLLMessageQueue<MobileObjectMessage>::BSTCommonLLMessageQueue<MobileObjectMessage> | AITaskManager.obj | debug, call graph, medium
 // pdb params: apFreeList
-FUN_008ca440::FUN_008ca440(int aiValue)
+BSTCommonLLMessageQueue_View9::BSTCommonLLMessageQueue_View9(int aiValue)
 {
     m_08 = aiValue;
     m_0c = 0;
     m_10 = &m_0c;
 }
 
-struct FUN_008ca520_shell
+struct BSTMessageQueue_View7 // src: XBOX_DEBUG_PDB 0x82c3da28 (old: FUN_008ca520_shell)
 {
     void __thiscall InitVtbl();
 };
-extern int DAT_01085864;
+extern int BSTCommonMessageQueue_vftable_3; // src: EXE 0x01085864 (old: DAT_01085864)
 
 // @fnv 0x008ca500
 // src: XBOX_DEBUG_PDB 0x008ca500
 // pdb: BSTCommonMessageQueue<MobileObjectMessage>::~BSTCommonMessageQueue<MobileObjectMessage> | AITaskManager.obj | debug, call graph (shared callers), high
 void __fastcall BSTCommonMessageQueue_MobileObjectMessage_dtor(void* this_ptr)
 {
-    *(void**)this_ptr = &DAT_01085864;
-    ((FUN_008ca520_shell*)this_ptr)->InitVtbl();
+    *(void**)this_ptr = &BSTCommonMessageQueue_vftable_3;
+    ((BSTMessageQueue_View7*)this_ptr)->InitVtbl();
 }
 
 namespace fnv_008ca520 {
-extern int DAT_01085884;
-struct FUN_008ca520_shell
+extern int BSTMessageQueue_vftable_3; // src: EXE 0x01085884 (old: DAT_01085884)
+struct BSTMessageQueue_View7 // src: XBOX_DEBUG_PDB 0x82c3da28 (old: FUN_008ca520_shell)
 {
     int* vtbl;
     void InitVtbl();
 };
 // @fnv 0x008ca520
-void FUN_008ca520_shell::InitVtbl()
+void BSTMessageQueue_View7::InitVtbl()
 {
-    vtbl = &DAT_01085884;
+    vtbl = &BSTMessageQueue_vftable_3;
 }
 }  // namespace fnv_008ca520
 
 void __cdecl operator delete(void*);
-struct FUN_008ca540_shell
+struct BSTCommonMessageQueue_View4 // src: XBOX_DEBUG_PDB 0x82c3d9d0 (old: FUN_008ca540_shell)
 {
     void BSTCommonMessageQueue_MobileObjectMessage_dtor();
-    void* FUN_008ca540(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_008ca500, then deletes this when flags has bit 0 set, and returns this.
+// Calls BSTCommonMessageQueue_View13, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x008ca540
+// src: XBOX_DEBUG_PDB 0x82c3da40
 // pdb: BSTCommonMessageQueue<MobileObjectMessage>::`scalar deleting destructor' | AITaskManager.obj | debug, vtable slot, medium
-void* FUN_008ca540_shell::FUN_008ca540(unsigned int flags)
+void* BSTCommonMessageQueue_View4::ScalarDeletingDestructor(unsigned int flags)
 {
     BSTCommonMessageQueue_MobileObjectMessage_dtor();
     if (flags & 1)
@@ -847,15 +862,16 @@ void* FUN_008ca540_shell::FUN_008ca540(unsigned int flags)
 }
 
 void __cdecl operator delete(void*);
-struct FUN_008ca570_shell
+struct BSTMessageQueue_View3 // src: XBOX_DEBUG_PDB 0x82c3da28 (old: FUN_008ca570_shell)
 {
     void InitVtbl();
-    void* FUN_008ca570(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls InitVtbl, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x008ca570
+// src: XBOX_RETAIL_PDB 0x82661590
 // pdb: BSTMessageQueue<MobileObjectMessage>::`scalar deleting destructor' | AITaskManager.obj | retail, vtable slot, high
-void* FUN_008ca570_shell::FUN_008ca570(unsigned int flags)
+void* BSTMessageQueue_View3::ScalarDeletingDestructor(unsigned int flags)
 {
     InitVtbl();
     if (flags & 1)
@@ -874,7 +890,7 @@ struct FUN_008ca5a0_pool
 {
     bool BSTFreeList_Allocate(FUN_008ca5a0_node** out, unsigned int arg);
 };
-struct FUN_008ca5a0_mgr
+struct BSTCommonLLMessageQueue_View10 // src: XBOX_RETAIL_PDB 0x82663658 (old: FUN_008ca5a0_mgr)
 {
     int f0;
     int f4;
@@ -887,7 +903,7 @@ struct FUN_008ca5a0_mgr
 // pdb: BSTCommonLLMessageQueue<MobileObjectMessage>::DoTryPush | AITaskManager.obj | retail, vtable slot, high
 // pdb params: aMessage
 // pdb locals: pElem, bResult
-bool FUN_008ca5a0_mgr::AppendNode(unsigned int aMessage)
+bool BSTCommonLLMessageQueue_View10::AppendNode(unsigned int aMessage)
 {
     bool result;
     FUN_008ca5a0_node* node;
@@ -938,72 +954,74 @@ struct BaseT
     ~BaseT();
 };
 
-struct FUN_008ca480
+struct BSTCommonLLMessageQueue_View3 // src: XBOX_RETAIL_PDB 0x826628d8 (old: FUN_008ca480)
 {
     int m_v;
-    ~FUN_008ca480();
+    ~BSTCommonLLMessageQueue_View3();
 };
 
-struct FUN_008c83a0 : BaseT
+struct MobileObjectTaskletData_View3 : BaseT // src: XBOX_DEBUG_PDB 0x82c3a7e0 (old: FUN_008c83a0)
 {
-    FUN_008ca480 m_1c;
-    ~FUN_008c83a0();
+    BSTCommonLLMessageQueue_View3 m_1c;
+    ~MobileObjectTaskletData_View3();
 };
 
-// Destructor for FUN_008c83a0; the body is empty and the base and member destructors run implicitly.
+// Destructor for MobileObjectTaskletData_View3; the body is empty and the base and member destructors run implicitly.
 // @fnv 0x008c83a0
+// src: XBOX_DEBUG_PDB 0x82c3a7e0
 // pdb: MobileObjectTaskletData::~MobileObjectTaskletData | AITaskManager.obj | debug, object-file gap fill, medium
-FUN_008c83a0::~FUN_008c83a0()
+MobileObjectTaskletData_View3::~MobileObjectTaskletData_View3()
 {}
 
-struct FUN_008c8430_base
+struct DetectionTaskData_View4 // src: XBOX_DEBUG_PDB 0x82c3a860 (old: FUN_008c8430_base)
 {
     char d[0x40];
-    ~FUN_008c8430_base();
+    ~DetectionTaskData_View4();
 };
-struct FUN_008c8890_m
+struct AnimationTaskData_View4 // src: XBOX_DEBUG_PDB 0x82c3aec8 (old: FUN_008c8890_m)
 {
     char d[0x38];
-    ~FUN_008c8890_m();
+    ~AnimationTaskData_View4();
 };
-struct FUN_008c8b50_m
+struct PackageUpdateTaskData_View4 // src: XBOX_DEBUG_PDB 0x82c3b4c0 (old: FUN_008c8b50_m)
 {
     char d[0x44];
-    ~FUN_008c8b50_m();
+    ~PackageUpdateTaskData_View4();
 };
-struct FUN_008c8a00_m
+struct ActorUpdateTaskData_View4 // src: XBOX_DEBUG_PDB 0x82c3b228 (old: FUN_008c8a00_m)
 {
     char d[0x3c];
-    ~FUN_008c8a00_m();
+    ~ActorUpdateTaskData_View4();
 };
-struct FUN_008c9080_m
+struct ActorsScriptTaskData_View4 // src: XBOX_DEBUG_PDB 0x82c3bbd0 (old: FUN_008c9080_m)
 {
     char d[0x40];
-    ~FUN_008c9080_m();
+    ~ActorsScriptTaskData_View4();
 };
-struct FUN_008c91d0_m
+struct MovementTaskData_View4 // src: XBOX_DEBUG_PDB 0x82c3be78 (old: FUN_008c91d0_m)
 {
     char d[0x3c];
-    ~FUN_008c91d0_m();
+    ~MovementTaskData_View4();
 };
-struct FUN_008ca350_m
+struct BSTStaticFreeList_View11 // src: XBOX_DEBUG_PDB 0x82c3d5d0 (old: FUN_008ca350_m)
 {
     char d[0x20];
-    ~FUN_008ca350_m();
+    ~BSTStaticFreeList_View11();
 };
-struct FUN_008c9430 : FUN_008c8430_base
+struct AITaskManager_View : DetectionTaskData_View4 // src: XBOX_DEBUG_PDB 0x82c3c1c0 (old: FUN_008c9430)
 {
-    FUN_008c8890_m a;
-    FUN_008c8b50_m b;
-    FUN_008c8a00_m c;
-    FUN_008c9080_m d;
-    FUN_008c91d0_m e;
-    FUN_008ca350_m f;
-    ~FUN_008c9430();
+    AnimationTaskData_View4 a;
+    PackageUpdateTaskData_View4 b;
+    ActorUpdateTaskData_View4 c;
+    ActorsScriptTaskData_View4 d;
+    MovementTaskData_View4 e;
+    BSTStaticFreeList_View11 f;
+    ~AITaskManager_View();
 };
 // @fnv 0x008c9430
+// src: XBOX_DEBUG_PDB 0x82c3c1c0
 // pdb: AITaskManager::~AITaskManager | AITaskManager.obj | debug, object-file gap fill, medium
-FUN_008c9430::~FUN_008c9430()
+AITaskManager_View::~AITaskManager_View()
 {}
 
 struct FUN_008c9a20_shell
@@ -1025,14 +1043,14 @@ FUN_008c9a20_shell* FUN_008c9a20_shell::MobileObjectMessage_MobileObjectMessage(
 }
 
 void* __cdecl operator new(unsigned int);
-struct FUN_008c9bd0 : BSThread
+struct AITaskThread_View4 : BSThread // src: XBOX_RETAIL_PDB 0x82661698 (old: FUN_008c9bd0)
 {
     char e[0x48];
-    FUN_008c9bd0(unsigned int aiThread);
+    AITaskThread_View4(unsigned int aiThread);
 };
-struct FUN_008c9ae0_mgr
+struct AITaskThreadManager // src: XBOX_RETAIL_PDB 0x82661970 (old: FUN_008c9ae0_mgr)
 {
-    FUN_008c9bd0* threads[3];
+    AITaskThread_View4* threads[3];
     int count;
     void AITaskThreadManager_AddThread(unsigned int aiThread);
 };
@@ -1040,11 +1058,11 @@ struct FUN_008c9ae0_mgr
 // src: XBOX_RETAIL_PDB 0x008c9ae0
 // pdb: AITaskThreadManager::AddThread | AITaskManager.obj | retail, string-set bridge, high
 // pdb params: aiThread
-void FUN_008c9ae0_mgr::AITaskThreadManager_AddThread(unsigned int aiThread)
+void AITaskThreadManager::AITaskThreadManager_AddThread(unsigned int aiThread)
 {
     if (count < 3)
     {
-        threads[count] = new FUN_008c9bd0(aiThread);
+        threads[count] = new AITaskThread_View4(aiThread);
         threads[count]->Initialize(0x10000, 0, false);
         threads[count]->SetSchedulingPriority(aiThread);
         threads[count]->SetName("AI Task Thread");
@@ -1053,47 +1071,49 @@ void FUN_008c9ae0_mgr::AITaskThreadManager_AddThread(unsigned int aiThread)
 }
 
 namespace fnv_008c9bd0 {
-struct FUN_008c9bd0 : BSThread
+struct AITaskThread_View4 : BSThread // src: XBOX_RETAIL_PDB 0x82661698 (old: FUN_008c9bd0)
 {
     CountingSemaphore start;
     CountingSemaphore finish;
     unsigned char quit;
     unsigned int arg;
     hkMemoryRouter router;
-    FUN_008c9bd0(unsigned int aiThread);
+    AITaskThread_View4(unsigned int aiThread);
     virtual void v0();
 };
 // Initializes the thread's start and finish objects, stores the thread argument in arg, and clears quit.
 // @fnv 0x008c9bd0
+// src: XBOX_RETAIL_PDB 0x82661698
 // pdb: AITaskThread::AITaskThread | AITaskManager.obj | retail, call graph, high
 // pdb params: aiThread
-FUN_008c9bd0::FUN_008c9bd0(unsigned int aiThread) : start(0, 10), finish(0, 10)
+AITaskThread_View4::AITaskThread_View4(unsigned int aiThread) : start(0, 10), finish(0, 10)
 {
     arg = aiThread;
     quit = 0;
 }
 }  // namespace fnv_008c9bd0
 
-struct FUN_008c8190
+struct MobileObjectMessage_View // src: XBOX_DEBUG_PDB 0x82c3a508 (old: FUN_008c8190)
 {
     char data[12];
-    FUN_008c8190();
+    MobileObjectMessage_View();
 };
 struct Mid
 {
     virtual void _a();
-    virtual void _b(const FUN_008c8190&);
+    virtual void _b(const MobileObjectMessage_View&);
 };
 struct Owner
 {
-    void CallMidVirtualB();
+    void MobileObjectTaskletData_SendEndMessage();
 };
-// Constructs a FUN_008c8190 temporary and invokes the virtual _b on the Mid subobject at offset 0x1c of this.
+// Constructs a MobileObjectMessage_View temporary and invokes the virtual _b on the Mid subobject at offset 0x1c of this.
 // @fnv 0x008ca040
+// src: XBOX_RETAIL_PDB 0x82661058
 // pdb: MobileObjectTaskletData::SendEndMessage | AITaskManager.obj | debug, object-file run extension, low
-void Owner::CallMidVirtualB()
+void Owner::MobileObjectTaskletData_SendEndMessage()
 {
-    reinterpret_cast<Mid*>(reinterpret_cast<char*>(this) + 0x1c)->_b(FUN_008c8190());
+    reinterpret_cast<Mid*>(reinterpret_cast<char*>(this) + 0x1c)->_b(MobileObjectMessage_View());
 }
 
 // pdb: class Date, size 0x4 (here 0x10), 2 members
@@ -1107,83 +1127,85 @@ struct FUN_008ca3c0
     int m_auiShapeKeys[2];
     virtual ~FUN_008ca3c0();
 };
-struct FUN_008ca350 : FUN_008ca3c0
+struct BSTStaticFreeList_View10 : FUN_008ca3c0 // src: XBOX_DEBUG_PDB 0x82c3d5d0 (old: FUN_008ca350)
 {
     Date m_items[0x1000];
-    virtual ~FUN_008ca350();
+    virtual ~BSTStaticFreeList_View10();
 };
 // Destructs the array of Date elements held by the object.
 // @fnv 0x008ca350
+// src: XBOX_DEBUG_PDB 0x82c3d5d0
 // pdb: MobileObjectTaskletData::SendEndMessage | AITaskManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSTStaticFreeList<MobileObjectMessage,4096>::~BSTStaticFreeList<MobileObjectMessage,4096>
-FUN_008ca350::~FUN_008ca350()
+BSTStaticFreeList_View10::~BSTStaticFreeList_View10()
 {}
 
 namespace fnv_008ca480 {
-struct Tmp_008ca480
+struct MobileObjectMessage_View5 // src: XBOX_DEBUG_PDB 0x82c3a508 (old: Tmp_008ca480)
 {
     int a, b, c;
-    Tmp_008ca480();
+    MobileObjectMessage_View5();
 };
-struct FUN_008ca500
+struct BSTCommonMessageQueue_View13 // src: XBOX_DEBUG_PDB 0x82c3d9d0 (old: FUN_008ca500)
 {
     int m_auiShapeKeys;
-    virtual ~FUN_008ca500();
+    virtual ~BSTCommonMessageQueue_View13();
 };
-struct FUN_008ca480 : FUN_008ca500
+struct BSTCommonLLMessageQueue_View3 : BSTCommonMessageQueue_View13 // src: XBOX_RETAIL_PDB 0x826628d8 (old: FUN_008ca480)
 {
-    bool BSTCommonMessageQueue_MobileObjectMessage_TryPop(Tmp_008ca480* aMessage);
-    virtual ~FUN_008ca480();
+    bool BSTCommonMessageQueue_MobileObjectMessage_TryPop(MobileObjectMessage_View5* aMessage);
+    virtual ~BSTCommonLLMessageQueue_View3();
 };
-// Destructor that repeatedly calls FUN_006ec390 with a temporary Tmp_008ca480 until it returns false.
+// Destructor that repeatedly calls FUN_006ec390 with a temporary MobileObjectMessage_View5 until it returns false.
 // @fnv 0x008ca480
+// src: XBOX_RETAIL_PDB 0x826628d8
 // pdb: BSTCommonLLMessageQueue<MobileObjectMessage>::~BSTCommonLLMessageQueue<MobileObjectMessage> | AITaskManager.obj | debug, call graph, medium
 // pdb locals: dummyMessage
-FUN_008ca480::~FUN_008ca480()
+BSTCommonLLMessageQueue_View3::~BSTCommonLLMessageQueue_View3()
 {
-    Tmp_008ca480 t;
+    MobileObjectMessage_View5 t;
     while (BSTCommonMessageQueue_MobileObjectMessage_TryPop(&t))
     {
     }
 }
 }  // namespace fnv_008ca480
 
-struct Node_008ca620;
-struct Arg_008ca620
+struct NiPoint3_View232;
+struct MobileObjectMessage // src: XBOX_DEBUG_PDB 0x82c3dc10 (old: Arg_008ca620)
 {
-    void InitializeFields_008caa70(void* p);
+    void MobileObjectMessage_OperatorAssign(void* p);
 };
-struct List_008ca620
+struct BSTFreeList_View8 // src: XBOX_DEBUG_PDB 0x82c3dd50 (old: List_008ca620)
 {
-    void ProcessState_008ca770(Node_008ca620** pp);
+    void BSTFreeList_Deallocate(NiPoint3_View232** pp);
 };
-struct Node_008ca620
+struct NiPoint3_View232 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node_008ca620)
 {
     int m_auiShapeKeys[3];
-    Node_008ca620* m_0c;
+    NiPoint3_View232* m_0c;
     void* _ref_006815c0();
 };
-struct Obj_008ca620
+struct BSTCommonLLMessageQueue_View12 // src: XBOX_RETAIL_PDB 0x82663340 (old: Obj_008ca620)
 {
     int m_auiShapeKeys[2];
-    List_008ca620* m_08;
-    Node_008ca620* m_0c;
-    bool PopNode(Arg_008ca620* aMessage);
+    BSTFreeList_View8* m_08;
+    NiPoint3_View232* m_0c;
+    bool PopNode(MobileObjectMessage* aMessage);
 };
 
 // @fnv 0x008ca620
 // pdb: BSTCommonLLMessageQueue<MobileObjectMessage>::DoTryPop | AITaskManager.obj | retail, vtable slot, high
 // pdb params: aMessage
 // pdb locals: pElem, bResult
-bool Obj_008ca620::PopNode(Arg_008ca620* aMessage)
+bool BSTCommonLLMessageQueue_View12::PopNode(MobileObjectMessage* aMessage)
 {
     bool bPopped;
-    Node_008ca620* node = m_0c;
+    NiPoint3_View232* node = m_0c;
     if (node)
     {
-        aMessage->InitializeFields_008caa70(node->_ref_006815c0());
+        aMessage->MobileObjectMessage_OperatorAssign(node->_ref_006815c0());
         m_0c = node->m_0c;
-        m_08->ProcessState_008ca770(&node);
+        m_08->BSTFreeList_Deallocate(&node);
         bPopped = true;
     }
     else
@@ -1207,33 +1229,35 @@ struct FUN_008ca800_base
     FUN_008ca800_base();
     ~FUN_008ca800_base();
 };
-struct FUN_008ca680 : FUN_008ca800_base
+struct BSTStaticFreeList_View5 : FUN_008ca800_base // src: XBOX_DEBUG_PDB 0x82c3dc50 (old: FUN_008ca680)
 {
     GlobalObject_008caae0 items[0x1000];
-    FUN_008ca680();
+    BSTStaticFreeList_View5();
     virtual void v0();
     void InitFreeList(unsigned int n, GlobalObject_008caae0* p);
 };
 // Constructs the object and calls InitFreeList with 0x1000 and the items array.
 // @fnv 0x008ca680
+// src: XBOX_DEBUG_PDB 0x82c3dc50
 // pdb: BSTStaticFreeList<MobileObjectMessage,4096>::BSTStaticFreeList<MobileObjectMessage,4096> | AITaskManager.obj | debug, object-file gap fill, medium
-FUN_008ca680::FUN_008ca680()
+BSTStaticFreeList_View5::BSTStaticFreeList_View5()
 {
     InitFreeList(0x1000, items);
 }
 }  // namespace fnv_008ca680
 
 void __cdecl operator delete(void*);
-struct FUN_008ca710_shell
+struct BSTCommonLLMessageQueue_View4 // src: XBOX_RETAIL_PDB 0x826628d8 (old: FUN_008ca710_shell)
 {
-    void FUN_008ca480();
-    void* FUN_008ca710(unsigned int flags);
+    void BSTCommonLLMessageQueue_Destructor_2();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x008ca710
+// src: XBOX_RETAIL_PDB 0x82662c20
 // pdb: BSTCommonLLMessageQueue<MobileObjectMessage>::`scalar deleting destructor' | AITaskManager.obj | retail, vtable slot, high
-void* FUN_008ca710_shell::FUN_008ca710(unsigned int flags)
+void* BSTCommonLLMessageQueue_View4::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_008ca480();
+    BSTCommonLLMessageQueue_Destructor_2();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -1346,24 +1370,25 @@ void MobileObjectTaskletData::Process()
 
 
 namespace fnv_008c82a0 {
-struct FUN_008c82e0
+struct MobileObjectTaskletData_View2 // src: XBOX_DEBUG_PDB 0x82c3a720 (old: FUN_008c82e0)
 {
     int pad[13];
-    FUN_008c82e0(int apPool);
+    MobileObjectTaskletData_View2(int apPool);
     virtual void Run();
 };
-struct FUN_008c82a0 : FUN_008c82e0
+struct DetectionTaskData_View3 : MobileObjectTaskletData_View2 // src: XBOX_DEBUG_PDB 0x82c3a6b0 (old: FUN_008c82a0)
 {
     float f38;
     int f3c;
-    FUN_008c82a0(int a);
+    DetectionTaskData_View3(int a);
     virtual void Run();
 };
 // Initializes the derived object's f38 to 0.0f and f3c to 0 after constructing the base with a.
 // @fnv 0x008c82a0
+// src: XBOX_DEBUG_PDB 0x82c3a6b0
 // pdb: DetectionTaskData::DetectionTaskData | AITaskManager.obj | debug, object-file gap fill, medium
 // pdb params: apPool
-FUN_008c82a0::FUN_008c82a0(int a) : FUN_008c82e0(a)
+DetectionTaskData_View3::DetectionTaskData_View3(int a) : MobileObjectTaskletData_View2(a)
 {
     f38 = 0.0f;
     f3c = 0;
@@ -1401,24 +1426,25 @@ void ResetMovementTaskMethods::Run(unsigned int auiCount)
 }  // namespace fnv_008c8450
 
 namespace fnv_008c8ae0 {
-struct FUN_008c82e0
+struct MobileObjectTaskletData_View2 // src: XBOX_DEBUG_PDB 0x82c3a720 (old: FUN_008c82e0)
 {
     int pad[14];
-    FUN_008c82e0(int apPool);
+    MobileObjectTaskletData_View2(int apPool);
     virtual void Run();
 };
-struct FUN_008c8ae0 : FUN_008c82e0
+struct PackageUpdateTaskData_View3 : MobileObjectTaskletData_View2 // src: XBOX_DEBUG_PDB 0x82c3b410 (old: FUN_008c8ae0)
 {
     int f3c;
     int f40;
-    FUN_008c8ae0(int a);
+    PackageUpdateTaskData_View3(int a);
     virtual void Run();
 };
 // Initializes the two derived-class fields f3c and f40 to zero after constructing the base class.
 // @fnv 0x008c8ae0
+// src: XBOX_DEBUG_PDB 0x82c3b410
 // pdb: PackageUpdateTaskData::PackageUpdateTaskData | AITaskManager.obj | debug, object-file gap fill, medium
 // pdb params: apPool
-FUN_008c8ae0::FUN_008c8ae0(int a) : FUN_008c82e0(a)
+PackageUpdateTaskData_View3::PackageUpdateTaskData_View3(int a) : MobileObjectTaskletData_View2(a)
 {
     f3c = 0;
     f40 = 0;
@@ -1474,12 +1500,12 @@ void ResetActorScriptTaskMethods::Run(unsigned int auiCount)
 
 namespace fnv_008c9c70 {
 
-struct GlobalObject_008caab0
+struct AITaskQueue // src: XBOX_DEBUG_PDB 0x82c3cc48 (old: GlobalObject_008caab0)
 {
     MobileObjectTaskletData* AITaskQueue_Dequeue();
 };
-extern GlobalObject_008caab0 g_011dfb98;
-struct FUN_008c9c70_cls
+extern AITaskQueue TaskQueue; // src: XBOX_RETAIL_PDB 0x83078b20 (old: g_011dfb98)
+struct AITaskThread_View // src: XBOX_RETAIL_PDB 0x82661850 (old: FUN_008c9c70_cls)
 {
     char pad0[0x30];
     CountingSemaphore start;
@@ -1489,13 +1515,14 @@ struct FUN_008c9c70_cls
     int arg;
     void AITaskThread_OnStartup();
     void AITaskThread_OnShutdown();
-    unsigned int RunTaskletLoop();
+    unsigned int ThreadProc();
 };
-// Waits on start, processes tasklet data via g_011dfb98 until none remain, signals finish, and exits when quit is set.
+// Waits on start, processes tasklet data via TaskQueue until none remain, signals finish, and exits when quit is set.
 // @fnv 0x008c9c70
+// src: XBOX_RETAIL_PDB 0x82661850
 // pdb: AITaskThread::ThreadProc | AITaskManager.obj | retail, vtable slot, high
 // pdb locals: ptaskData
-unsigned int FUN_008c9c70_cls::RunTaskletLoop()
+unsigned int AITaskThread_View::ThreadProc()
 {
     MobileObjectTaskletData* pTaskletData;
     AITaskThread_OnStartup();
@@ -1507,7 +1534,7 @@ unsigned int FUN_008c9c70_cls::RunTaskletLoop()
         pTaskletData = 0;
         do
         {
-            pTaskletData = g_011dfb98.AITaskQueue_Dequeue();
+            pTaskletData = TaskQueue.AITaskQueue_Dequeue();
             if (pTaskletData)
                 pTaskletData->ProcessMessages(arg);
         } while (pTaskletData);
@@ -1522,17 +1549,18 @@ struct Elem
 {
     void SignalAtOffset30();
 };
-struct FUN_008c9f70_this
+struct AITaskThreadManager_View // src: XBOX_RETAIL_PDB 0x82660e88 (old: FUN_008c9f70_this)
 {
     int pad[3];
     int count;
-    void CallAllElements();
+    void AITaskThreadManager_StartThreads();
 };
 // Iterates over count elements and calls SignalAtOffset30 on each one.
 // @fnv 0x008c9f70
+// src: XBOX_RETAIL_PDB 0x82660e88
 // pdb: AITaskThreadManager::StartThreads | AITaskManager.obj | debug, object-file gap fill, medium
 // pdb locals: ithreadIdx
-void FUN_008c9f70_this::CallAllElements()
+void AITaskThreadManager_View::AITaskThreadManager_StartThreads()
 {
     for (int i = 0; i < count; i++)
         ((Elem**)this)[i]->SignalAtOffset30();
@@ -1540,7 +1568,7 @@ void FUN_008c9f70_this::CallAllElements()
 
 struct FUN_008c7490_this;
 void __fastcall AITaskThread_WaitForCompletion(FUN_008c7490_this*);
-struct FUN_008c9fd0_this
+struct AITaskThreadManager_View2 // src: XBOX_RETAIL_PDB 0x82660f70 (old: FUN_008c9fd0_this)
 {
     int pad[3];
     int count;
@@ -1551,7 +1579,7 @@ struct FUN_008c9fd0_this
 // src: XBOX_PDB 0x008c9fd0
 // pdb: AITaskThreadManager::WaitForThreads | AITaskManager.obj | retail, upstream name already matches, high
 // pdb locals: ithreadIdx
-void FUN_008c9fd0_this::AITaskThreadManager_WaitForThreads()
+void AITaskThreadManager_View2::AITaskThreadManager_WaitForThreads()
 {
     for (int i = 0; i < count; i++)
         AITaskThread_WaitForCompletion(((FUN_008c7490_this**)this)[i]);
@@ -1637,12 +1665,12 @@ struct M5
 struct M6
 {
     char pad[0x1000c];
-    void FUN_008ca680();
+    void BSTStaticFreeList_Constructor();
 };
 
 // ActorTaskManager.h lacks the constructor at 0x008c9330.
 // Retain this lifetime view until that constructor can be declared there.
-struct FUN_008c9330
+struct AITaskManager // src: XBOX_DEBUG_PDB 0x82c3c108 (old: FUN_008c9330)
 {
     M0 m0;
     M1 m1;
@@ -1653,15 +1681,16 @@ struct FUN_008c9330
     M6 m6;
     char m_flag;
 
-    FUN_008c9330();
+    AITaskManager();
 };
 
-// Constructs the object, initializing m0 through m5 with a pointer to m6, calling m6.FUN_008ca680(), and setting m_flag to 0.
+// Constructs the object, initializing m0 through m5 with a pointer to m6, calling m6.BSTStaticFreeList_Constructor(), and setting m_flag to 0.
 // @fnv 0x008c9330
+// src: XBOX_DEBUG_PDB 0x82c3c108
 // pdb: AITaskManager::AITaskManager | AITaskManager.obj | debug, object-file gap fill, medium
-FUN_008c9330::FUN_008c9330() : m0(&m6), m1(&m6), m2(&m6), m3(&m6), m4(&m6), m5(&m6)
+AITaskManager::AITaskManager() : m0(&m6), m1(&m6), m2(&m6), m3(&m6), m4(&m6), m5(&m6)
 {
-    m6.FUN_008ca680();
+    m6.BSTStaticFreeList_Constructor();
     m_flag = 0;
 }
 
@@ -1675,7 +1704,7 @@ extern GameTimerRecord g_timeGlobal;
 
 void __cdecl QuestUpdateManager_AddQuestNamesTail(char*);
 
-extern int DAT_011d96ac;
+extern int uiMessageDelayTime; // src: XBOX_RETAIL_PDB 0x830722d4 (old: DAT_011d96ac)
 extern int _pme;
 extern ActorTaskManager g_011d96cc;
 extern PlayerCharacter* _g_thePlayer;
@@ -1699,7 +1728,7 @@ void __cdecl HUDMainMenu_ShowQuestName(TESQuest* apQuest)
     if (apQuest == 0 || _pme == 0)
         return;
 
-    DAT_011d96ac = g_timeGlobal.GetTime();
+    uiMessageDelayTime = g_timeGlobal.GetTime();
 
     Task* task = new Task;
     task->quest = apQuest;
@@ -1840,8 +1869,8 @@ struct WorkQueue
     unsigned state;
     void ForwardToInner(const CountTask&);
     void ForwardToInner(const ActorTask&);
-    void CallMidVirtualB();
-    void FUN_008c8240(int);
+    void MobileObjectTaskletData_SendEndMessage();
+    void MobileObjectTaskletData_RunToCompletion(int);
 };
 struct BoolSettingView
 {
@@ -1851,21 +1880,21 @@ struct IntSettingView
 {
     int* Int();
 };
-extern bool DAT_011a34e7, DAT_011f1220;
-extern BoolSettingView DAT_011dfb68, DAT_011dfc70, DAT_011dfb88;
-extern IntSettingView DAT_011c3ea4, DAT_011d10d4;
+extern bool bFirstTime, DAT_011f1220; // src: XBOX_RETAIL_PDB 0x8302a8db (confidence: medium) (old: DAT_011a34e7)
+extern BoolSettingView bUseThreadedAI, bRunDetectionDuringRendering, bRunActorMovementDuringRendering; // src: XBOX_RETAIL_PDB 0x8302a848 (old: DAT_011dfb68)
+extern IntSettingView iNumHWThreads_View, iActivatePickLength; // src: XBOX_RETAIL_PDB 0x82ffa730 (old: DAT_011c3ea4)
 struct ThreadManagerView
 {
     void AITaskThreadManager_AddThread(unsigned);
-    void CallAllElements();
+    void AITaskThreadManager_StartThreads();
     void AITaskThreadManager_WaitForThreads();
 };
-extern ThreadManagerView DAT_011dfc24;
+extern ThreadManagerView ThreadManager_View; // src: XBOX_RETAIL_PDB 0x83078bb0 (old: DAT_011dfc24)
 struct QueueManagerView
 {
     void PushItem(WorkQueue*);
 };
-extern QueueManagerView DAT_011dfb98;
+extern QueueManagerView TaskQueue_View; // src: XBOX_RETAIL_PDB 0x83078b20 (old: DAT_011dfb98)
 struct ActorListView
 {
     unsigned ProcessArray_GetProcessLevelTail();
@@ -1873,11 +1902,11 @@ struct ActorListView
 };
 struct ActorManagerView
 {
-    ActorListView* FUN_00717e50(int);
+    ActorListView* FOHUDEffectManager_GetPacker(int);
 };
-extern ActorManagerView DAT_011e0e80;
+extern ActorManagerView ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 void __cdecl FUN_007034c0(int);
-void __cdecl FUN_00703490();
+void __cdecl Interface_RefreshActivateREFR();
 struct TaskOwnerTarget
 {
     WorkQueue first;
@@ -1970,20 +1999,20 @@ void TaskOwnerTarget::AITaskManager_UpdateTasks()
 {
     unsigned count, uiActorCount;
 
-    if (DAT_011a34e7)
+    if (bFirstTime)
     {
-        if (*DAT_011dfb68.Bool())
+        if (*bUseThreadedAI.Bool())
         {
-            DAT_011dfc24.AITaskThreadManager_AddThread(1);
-            DAT_011dfc24.AITaskThreadManager_AddThread(3);
-            DAT_011dfc24.AITaskThreadManager_AddThread(5);
+            ThreadManager_View.AITaskThreadManager_AddThread(1);
+            ThreadManager_View.AITaskThreadManager_AddThread(3);
+            ThreadManager_View.AITaskThreadManager_AddThread(5);
         }
-        DAT_011a34e7 = false;
+        bFirstTime = false;
     }
-    if (DAT_011f1220 && DAT_011e0e80.FUN_00717e50(0)->ProcessArray_GetProcessLevelTail() > 0)
+    if (DAT_011f1220 && ReferenceProcessLists.FOHUDEffectManager_GetPacker(0)->ProcessArray_GetProcessLevelTail() > 0)
     {
-        uiActorCount = DAT_011e0e80.FUN_00717e50(0)->ProcessArray_GetProcessLevelTail();
-        if (!*DAT_011dfc70.Bool())
+        uiActorCount = ReferenceProcessLists.FOHUDEffectManager_GetPacker(0)->ProcessArray_GetProcessLevelTail();
+        if (!*bRunDetectionDuringRendering.Bool())
         {
             CountTask a;
             first.ForwardToInner((a.MobileObjectMessage_MobileObjectMessage(uiActorCount), a));
@@ -1992,7 +2021,7 @@ void TaskOwnerTarget::AITaskManager_UpdateTasks()
             CountTask b;
             third.ForwardToInner((b.MobileObjectMessage_MobileObjectMessage(uiActorCount), b));
         }
-        if (*DAT_011c3ea4.Int() == 1)
+        if (*iNumHWThreads_View.Int() == 1)
         {
             {
                 CountTask c;
@@ -2007,7 +2036,7 @@ void TaskOwnerTarget::AITaskManager_UpdateTasks()
             CountTask e;
             fifth.ForwardToInner((e.MobileObjectMessage_MobileObjectMessage(uiActorCount), e));
         }
-        if (!*DAT_011dfb88.Bool())
+        if (!*bRunActorMovementDuringRendering.Bool())
         {
             CountTask f;
             sixth.ForwardToInner((f.MobileObjectMessage_MobileObjectMessage(uiActorCount), f));
@@ -2015,83 +2044,83 @@ void TaskOwnerTarget::AITaskManager_UpdateTasks()
         count = 0;
         do
         {
-            if (!*DAT_011dfc70.Bool())
+            if (!*bRunDetectionDuringRendering.Bool())
             {
                 ActorTask g;
-                first.ForwardToInner((g.MobileObjectMessage_MobileObjectMessage_008c9a50(DAT_011e0e80.FUN_00717e50(count)->ProcessArray_GetItem()), g));
+                first.ForwardToInner((g.MobileObjectMessage_MobileObjectMessage_008c9a50(ReferenceProcessLists.FOHUDEffectManager_GetPacker(count)->ProcessArray_GetItem()), g));
             }
             {
                 ActorTask h;
-                third.ForwardToInner((h.MobileObjectMessage_MobileObjectMessage_008c9a50(DAT_011e0e80.FUN_00717e50(count)->ProcessArray_GetItem()), h));
+                third.ForwardToInner((h.MobileObjectMessage_MobileObjectMessage_008c9a50(ReferenceProcessLists.FOHUDEffectManager_GetPacker(count)->ProcessArray_GetItem()), h));
             }
-            if (*DAT_011c3ea4.Int() == 1)
+            if (*iNumHWThreads_View.Int() == 1)
             {
                 {
                     ActorTask j;
-                    fourth.ForwardToInner((j.MobileObjectMessage_MobileObjectMessage_008c9a50(DAT_011e0e80.FUN_00717e50(count)->ProcessArray_GetItem()), j));
+                    fourth.ForwardToInner((j.MobileObjectMessage_MobileObjectMessage_008c9a50(ReferenceProcessLists.FOHUDEffectManager_GetPacker(count)->ProcessArray_GetItem()), j));
                 }
                 {
                     ActorTask k;
-                    second.ForwardToInner((k.MobileObjectMessage_MobileObjectMessage_008c9a50(DAT_011e0e80.FUN_00717e50(count)->ProcessArray_GetItem()), k));
+                    second.ForwardToInner((k.MobileObjectMessage_MobileObjectMessage_008c9a50(ReferenceProcessLists.FOHUDEffectManager_GetPacker(count)->ProcessArray_GetItem()), k));
                 }
             }
             {
                 ActorTask l;
-                fifth.ForwardToInner((l.MobileObjectMessage_MobileObjectMessage_008c9a50(DAT_011e0e80.FUN_00717e50(count)->ProcessArray_GetItem()), l));
+                fifth.ForwardToInner((l.MobileObjectMessage_MobileObjectMessage_008c9a50(ReferenceProcessLists.FOHUDEffectManager_GetPacker(count)->ProcessArray_GetItem()), l));
             }
-            if (!*DAT_011dfb88.Bool())
+            if (!*bRunActorMovementDuringRendering.Bool())
             {
                 ActorTask m;
-                sixth.ForwardToInner((m.MobileObjectMessage_MobileObjectMessage_008c9a50(DAT_011e0e80.FUN_00717e50(count)->ProcessArray_GetItem()), m));
+                sixth.ForwardToInner((m.MobileObjectMessage_MobileObjectMessage_008c9a50(ReferenceProcessLists.FOHUDEffectManager_GetPacker(count)->ProcessArray_GetItem()), m));
             }
             ++count;
-        } while (count < DAT_011e0e80.FUN_00717e50(0)->ProcessArray_GetProcessLevelTail());
-        if (!*DAT_011dfc70.Bool())
-            first.CallMidVirtualB();
-        third.CallMidVirtualB();
-        if (*DAT_011c3ea4.Int() == 1)
+        } while (count < ReferenceProcessLists.FOHUDEffectManager_GetPacker(0)->ProcessArray_GetProcessLevelTail());
+        if (!*bRunDetectionDuringRendering.Bool())
+            first.MobileObjectTaskletData_SendEndMessage();
+        third.MobileObjectTaskletData_SendEndMessage();
+        if (*iNumHWThreads_View.Int() == 1)
         {
-            second.CallMidVirtualB();
-            fourth.CallMidVirtualB();
+            second.MobileObjectTaskletData_SendEndMessage();
+            fourth.MobileObjectTaskletData_SendEndMessage();
         }
-        fifth.CallMidVirtualB();
-        if (!*DAT_011dfb88.Bool())
-            sixth.CallMidVirtualB();
-        if (*DAT_011dfb68.Bool())
+        fifth.MobileObjectTaskletData_SendEndMessage();
+        if (!*bRunActorMovementDuringRendering.Bool())
+            sixth.MobileObjectTaskletData_SendEndMessage();
+        if (*bUseThreadedAI.Bool())
         {
-            if (*DAT_011c3ea4.Int() == 1)
-                DAT_011dfb98.PushItem(&fourth);
-            DAT_011dfb98.PushItem(&third);
-            DAT_011dfb98.PushItem(&fifth);
-            if (!*DAT_011dfc70.Bool())
-                DAT_011dfb98.PushItem(&first);
-            if (!*DAT_011dfb88.Bool())
+            if (*iNumHWThreads_View.Int() == 1)
+                TaskQueue_View.PushItem(&fourth);
+            TaskQueue_View.PushItem(&third);
+            TaskQueue_View.PushItem(&fifth);
+            if (!*bRunDetectionDuringRendering.Bool())
+                TaskQueue_View.PushItem(&first);
+            if (!*bRunActorMovementDuringRendering.Bool())
             {
-                DAT_011dfb98.PushItem(&sixth);
-                DAT_011dfb98.PushItem(&second);
+                TaskQueue_View.PushItem(&sixth);
+                TaskQueue_View.PushItem(&second);
             }
-            DAT_011dfc24.CallAllElements();
-            DAT_011dfc24.AITaskThreadManager_WaitForThreads();
+            ThreadManager_View.AITaskThreadManager_StartThreads();
+            ThreadManager_View.AITaskThreadManager_WaitForThreads();
         }
         else
         {
-            if (!*DAT_011dfc70.Bool())
-                first.FUN_008c8240(0);
-            third.FUN_008c8240(0);
-            fifth.FUN_008c8240(0);
-            if (*DAT_011c3ea4.Int() == 1)
+            if (!*bRunDetectionDuringRendering.Bool())
+                first.MobileObjectTaskletData_RunToCompletion(0);
+            third.MobileObjectTaskletData_RunToCompletion(0);
+            fifth.MobileObjectTaskletData_RunToCompletion(0);
+            if (*iNumHWThreads_View.Int() == 1)
             {
-                second.FUN_008c8240(0);
-                fourth.FUN_008c8240(0);
+                second.MobileObjectTaskletData_RunToCompletion(0);
+                fourth.MobileObjectTaskletData_RunToCompletion(0);
             }
-            if (!*DAT_011dfb88.Bool())
-                sixth.FUN_008c8240(0);
+            if (!*bRunActorMovementDuringRendering.Bool())
+                sixth.MobileObjectTaskletData_RunToCompletion(0);
         }
     }
-    if (*DAT_011c3ea4.Int() == 1)
+    if (*iNumHWThreads_View.Int() == 1)
     {
-        FUN_007034c0(*DAT_011d10d4.Int());
-        FUN_00703490();
+        FUN_007034c0(*iActivatePickLength.Int());
+        Interface_RefreshActivateREFR();
     }
 }
 
@@ -2165,14 +2194,14 @@ class S4
     void ProcessLists_InsertActorCloseToPlayer(ActorProjectileMethods* a);
 };
 
-extern ActorProjectileMethods* DAT_011dea3c;
-extern S3* DAT_011d8804;
+extern ActorProjectileMethods* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern S3* pFaderManager; // src: XBOX_RETAIL_PDB 0x83071688 (old: DAT_011d8804)
 // 0x011de45c holds the TESSaveLoadGame singleton; its GetLoading() is 0x0047c850 (xor al, al; ret: folded return false).
-extern TESSaveLoadGame* DAT_011de45c;
-extern TG DAT_011f6394;
+extern TESSaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+extern TG appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
 extern FS DAT_011ccf94;
 extern FS DAT_011d13c8;
-extern S4 DAT_011e0e80;
+extern S4 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 
 
 float BSMIN(float a, float b);
@@ -2195,7 +2224,7 @@ class Owner
 // pdb locals: ftime, pmob, pdetectact, fdistancefromplayer, bcombat, b360LineofSight, ereaction, blinesight, battack, iplayerdetect
 void Owner::UpdateProjectile(ActorProjectileMethods* apMob)
 {
-    float v6 = (double)m30 * DAT_011f6394.GetTime();
+    float v6 = (double)m30 * appTimer.GetTime();
     v6 = BSMIN(v6, 5.0f);
     v6 = _RandomFloat(0.0f, v6);
     ActorProjectileMethods* p = NULL;
@@ -2205,23 +2234,23 @@ void Owner::UpdateProjectile(ActorProjectileMethods* apMob)
         ActorProjectileMethods* aQ = p;
         if (aQ->bProcessMe && !aQ->GetProjectileBase()->m30.a20())
         {
-            float v3 = aQ->TESObjectREFR_GetDistanceFromReference(DAT_011dea3c, 0, 0);
-            if (aQ != DAT_011dea3c && !DAT_011de45c->GetLoading())
+            float v3 = aQ->TESObjectREFR_GetDistanceFromReference(crt_pPlayer, 0, 0);
+            if (aQ != crt_pPlayer && !pSaveLoadGameOLD->GetLoading())
             {
                 if (reinterpret_cast<float (__thiscall*)(ActorProjectileMethods*)>((*reinterpret_cast<void***>(p))[0xad])(p) < 0.0 && !aQ->Actor_IsUnConscious() && !reinterpret_cast<unsigned char (__thiscall*)(ActorProjectileMethods*, int)>((*reinterpret_cast<void***>(p))[0x8b])(p, 0))
                 {
-                    if (DAT_011d8804->FUN_007014e0(1) <= 0.0)
+                    if (pFaderManager->FUN_007014e0(1) <= 0.0)
                     {
                         reinterpret_cast<void (__thiscall*)(ActorProjectileMethods*, float)>((*reinterpret_cast<void***>(p))[0xac])(p, v6);
-                        if (static_cast<const MobileObject*>(aQ)->FUN_008d8520()->CanUsePlayerAction(aQ))
+                        if (static_cast<const MobileObject*>(aQ)->BSShaderNoLightingProperty_GetBaseTexture()->CanUsePlayerAction(aQ))
                         {
                             unsigned char v16 = 0;
                             unsigned char v1e2 = p->Actor_IsInCombat();
                             unsigned char v1d = 0;
-                            int aV14 = DAT_011dea3c->Actor_GetDetectionLevelAgainstActor(1, p, &v16, v1e2, 0, 0, &v1d);
+                            int aV14 = crt_pPlayer->Actor_GetDetectionLevelAgainstActor(1, p, &v16, v1e2, 0, 0, &v1d);
                             unsigned char v15 = 0;
                             int v1c2 = 0;
-                            if (p->IsHostileToActor(DAT_011dea3c, 0, &v1c2, false) || p->Actor_IsInCombatWithActor(DAT_011dea3c))
+                            if (p->IsHostileToActor(crt_pPlayer, 0, &v1c2, false) || p->Actor_IsInCombatWithActor(crt_pPlayer))
                             {
                                 v15 = 1;
                             }
@@ -2234,19 +2263,19 @@ void Owner::UpdateProjectile(ActorProjectileMethods* apMob)
                             if (p)
                             {
                                 if (v3 < *DAT_011ccf94.Float())
-                                    DAT_011e0e80.ProcessLists_InsertActorCloseToPlayer(aQ);
+                                    ReferenceProcessLists.ProcessLists_InsertActorCloseToPlayer(aQ);
                             }
                             if ((double)aV14 >= *DAT_011d13c8.Float())
                             {
-                                DAT_011dea3c->PlayerCharacter_InsertPerceivedActor(p, v15, 0);
+                                crt_pPlayer->PlayerCharacter_InsertPerceivedActor(p, v15, 0);
                             }
                             else if (v1d || v16)
                             {
-                                DAT_011dea3c->PlayerCharacter_InsertPerceivedActor(p, v15, 1);
+                                crt_pPlayer->PlayerCharacter_InsertPerceivedActor(p, v15, 1);
                             }
                             else
                             {
-                                DAT_011dea3c->PlayerCharacter_RemovePerceivedActor(p);
+                                crt_pPlayer->PlayerCharacter_RemovePerceivedActor(p);
                             }
                         }
                     }
@@ -2254,7 +2283,7 @@ void Owner::UpdateProjectile(ActorProjectileMethods* apMob)
                 else
                 {
                     if (reinterpret_cast<float (__thiscall*)(ActorProjectileMethods*)>((*reinterpret_cast<void***>(p))[0xad])(p) < 0.0)
-                        DAT_011dea3c->PlayerCharacter_RemovePerceivedActor(p);
+                        crt_pPlayer->PlayerCharacter_RemovePerceivedActor(p);
                     p->Unk_AE();
                 }
             }
@@ -2304,13 +2333,14 @@ class UpdateManager
     void* unk38;
     unsigned int updatedObjects;
     unsigned int updatedActors;
-    void UpdateMobileObject(MobileObject* apMob);
+    void PackageUpdateTaskData_HandleMobMessage(MobileObject* apMob);
 };
 // @fnv 0x008c8be0
+// src: XBOX_RETAIL_PDB 0x82662f18
 // pdb: PackageUpdateTaskData::HandleMobMessage | AITaskManager.obj | retail, vtable slot, high
 // pdb params: apMob
 // pdb locals: pmob, pact, updatefollower, pfollow, plist, pHead, pTempList, ptemp, ptarget
-void UpdateManager::UpdateMobileObject(MobileObject* apMob)
+void UpdateManager::PackageUpdateTaskData_HandleMobMessage(MobileObject* apMob)
 {
     MobileObject* current = apMob;
     Actor* actorTmp;
@@ -2321,7 +2351,7 @@ void UpdateManager::UpdateMobileObject(MobileObject* apMob)
     BSSimpleList<Actor*>* otherListA;
     BSSimpleList<Actor*>* nodeVal;
     if (current && !current->IsStillLoading() && !current->GetDeleted() && !static_cast<const TESForm*>(current)->GetDisabled() &&
-        static_cast<const MobileObject*>(current)->FUN_008d8520() && !current->FUN_00931850())
+        static_cast<const MobileObject*>(current)->BSShaderNoLightingProperty_GetBaseTexture() && !current->MobileObject_GetProcessLevel())
     {
         actorTmp = 0;
         allowedTmp = true;
@@ -2331,10 +2361,10 @@ void UpdateManager::UpdateMobileObject(MobileObject* apMob)
             return;
         if (actorTmp && ShouldUpdateActor(actorTmp))
         {
-            static_cast<const MobileObject*>(actorTmp)->FUN_008d8520()->CheckForNewPackage(actorTmp, false);
+            static_cast<const MobileObject*>(actorTmp)->BSShaderNoLightingProperty_GetBaseTexture()->CheckForNewPackage(actorTmp, false);
             allowedTmp = false;
             ++updatedActors;
-            static_cast<const MobileObject*>(actorTmp)->FUN_008d8520()->HighProcess_SetSkippedLastUpdate(true);
+            static_cast<const MobileObject*>(actorTmp)->BSShaderNoLightingProperty_GetBaseTexture()->HighProcess_SetSkippedLastUpdate(true);
         }
         else
         {
@@ -2347,7 +2377,7 @@ void UpdateManager::UpdateMobileObject(MobileObject* apMob)
             actorTmp->RestoreHealth(2.0f);
             Actor_RestoreFatigue(actorTmp, 2.0f);
         }
-        if (current->FUN_00931850())
+        if (current->MobileObject_GetProcessLevel())
             pending = 0;
         if (allowedTmp)
         {
@@ -2397,7 +2427,7 @@ struct IntSetting
 };
 struct BoolSetting
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Setting_Bool();
 };
 struct Values
 {
@@ -2406,7 +2436,7 @@ struct Values
 };
 struct Container
 {
-    Values* FUN_00717e50(unsigned);
+    Values* FOHUDEffectManager_GetPacker(unsigned);
 };
 struct Temp
 {
@@ -2422,18 +2452,18 @@ struct Mode
 {
     void CallAt(int);
 };
-extern IntSetting DAT_011c3ea4;
-extern BoolSetting DAT_011dfc70, DAT_011dfb88, DAT_011dfb68;
+extern IntSetting iNumHWThreads_View; // src: XBOX_RETAIL_PDB 0x82ffa730 (old: DAT_011c3ea4)
+extern BoolSetting bRunDetectionDuringRendering, bRunActorMovementDuringRendering, bUseThreadedAI; // src: XBOX_RETAIL_PDB 0x8302a830 (old: DAT_011dfc70)
 extern unsigned char DAT_011f1220;
-extern Container DAT_011e0e80;
-extern Store DAT_011dfb98;
-extern Mode DAT_011dfc24;
+extern Container ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
+extern Store TaskQueue_View; // src: XBOX_RETAIL_PDB 0x83078b20 (old: DAT_011dfb98)
+extern Mode ThreadManager_View; // src: XBOX_RETAIL_PDB 0x83078bb0 (old: DAT_011dfc24)
 struct Obj
 {
     void AITaskManager_StartTasksDuringRendering();
     void ForwardToInner(Temp*);
-    void CallMidVirtualB();
-    void FUN_008c8240(int);
+    void MobileObjectTaskletData_SendEndMessage();
+    void MobileObjectTaskletData_RunToCompletion(int);
 };
 // @fnv 0x008ca070
 // src: COMMUNITY 0x008ca070
@@ -2441,24 +2471,24 @@ struct Obj
 // pdb locals: uiItems, i
 void Obj::AITaskManager_StartTasksDuringRendering()
 {
-    if (*DAT_011c3ea4.Setting_Int() == 1)
+    if (*iNumHWThreads_View.Setting_Int() == 1)
     {
-        if (!*DAT_011dfc70.FUN_00408d60() && !*DAT_011dfb88.FUN_00408d60())
+        if (!*bRunDetectionDuringRendering.Setting_Bool() && !*bRunActorMovementDuringRendering.Setting_Bool())
             return;
         if (DAT_011f1220)
         {
-            unsigned aVal = DAT_011e0e80.FUN_00717e50(0)->ProcessArray_GetProcessLevelTail();
+            unsigned aVal = ReferenceProcessLists.FOHUDEffectManager_GetPacker(0)->ProcessArray_GetProcessLevelTail();
             if (aVal > 0)
             {
-                unsigned b_2 = DAT_011e0e80.FUN_00717e50(0)->ProcessArray_GetProcessLevelTail();
+                unsigned b_2 = ReferenceProcessLists.FOHUDEffectManager_GetPacker(0)->ProcessArray_GetProcessLevelTail();
                 unsigned i;
-                if (*DAT_011dfc70.FUN_00408d60())
+                if (*bRunDetectionDuringRendering.Setting_Bool())
                 {
                     Temp t2;
                     t2.MobileObjectMessage_MobileObjectMessage(b_2);
                     ForwardToInner(&t2);
                 }
-                if (*DAT_011dfb88.FUN_00408d60())
+                if (*bRunActorMovementDuringRendering.Setting_Bool())
                 {
                     Temp u9;
                     u9.MobileObjectMessage_MobileObjectMessage(b_2);
@@ -2466,38 +2496,38 @@ void Obj::AITaskManager_StartTasksDuringRendering()
                 }
                 for (i = 0; i < b_2; ++i)
                 {
-                    if (*DAT_011dfc70.FUN_00408d60())
+                    if (*bRunDetectionDuringRendering.Setting_Bool())
                     {
                         Temp v5;
-                        v5.MobileObjectMessage_MobileObjectMessage_008c9a50(DAT_011e0e80.FUN_00717e50(i)->ProcessArray_GetItem());
+                        v5.MobileObjectMessage_MobileObjectMessage_008c9a50(ReferenceProcessLists.FOHUDEffectManager_GetPacker(i)->ProcessArray_GetItem());
                         ForwardToInner(&v5);
                     }
-                    if (*DAT_011dfb88.FUN_00408d60())
+                    if (*bRunActorMovementDuringRendering.Setting_Bool())
                     {
                         Temp w2;
-                        w2.MobileObjectMessage_MobileObjectMessage_008c9a50(DAT_011e0e80.FUN_00717e50(i)->ProcessArray_GetItem());
+                        w2.MobileObjectMessage_MobileObjectMessage_008c9a50(ReferenceProcessLists.FOHUDEffectManager_GetPacker(i)->ProcessArray_GetItem());
                         ((Obj*)((char*)this + 0x138))->ForwardToInner(&w2);
                     }
                 }
-                if (*DAT_011dfc70.FUN_00408d60())
-                    CallMidVirtualB();
-                if (*DAT_011dfb88.FUN_00408d60())
-                    ((Obj*)((char*)this + 0x138))->CallMidVirtualB();
-                if (*DAT_011dfb68.FUN_00408d60())
+                if (*bRunDetectionDuringRendering.Setting_Bool())
+                    MobileObjectTaskletData_SendEndMessage();
+                if (*bRunActorMovementDuringRendering.Setting_Bool())
+                    ((Obj*)((char*)this + 0x138))->MobileObjectTaskletData_SendEndMessage();
+                if (*bUseThreadedAI.Setting_Bool())
                 {
-                    if (*DAT_011dfc70.FUN_00408d60())
-                        DAT_011dfb98.PushItem(this);
-                    if (*DAT_011dfb88.FUN_00408d60())
-                        DAT_011dfb98.PushItem((char*)this + 0x138);
-                    DAT_011dfc24.CallAt(2);
+                    if (*bRunDetectionDuringRendering.Setting_Bool())
+                        TaskQueue_View.PushItem(this);
+                    if (*bRunActorMovementDuringRendering.Setting_Bool())
+                        TaskQueue_View.PushItem((char*)this + 0x138);
+                    ThreadManager_View.CallAt(2);
                     *((bool*)this + 0x10180) = true;
                 }
                 else
                 {
-                    if (*DAT_011dfc70.FUN_00408d60())
-                        FUN_008c8240(0);
-                    if (*DAT_011dfb88.FUN_00408d60())
-                        ((Obj*)((char*)this + 0x138))->FUN_008c8240(0);
+                    if (*bRunDetectionDuringRendering.Setting_Bool())
+                        MobileObjectTaskletData_RunToCompletion(0);
+                    if (*bRunActorMovementDuringRendering.Setting_Bool())
+                        ((Obj*)((char*)this + 0x138))->MobileObjectTaskletData_RunToCompletion(0);
                 }
             }
         }
@@ -2506,11 +2536,11 @@ void Obj::AITaskManager_StartTasksDuringRendering()
 }  // namespace fnv_008ca070
 
 namespace fnv_008c9d70 {
-struct FUN_008c71b0
+struct CFilter_View2 // src: XBOX_DEBUG_PDB 0x825c54f0 (old: FUN_008c71b0)
 {
     int a;
-    FUN_008c71b0(int i);
-    FUN_008c71b0(const FUN_008c71b0&);
+    CFilter_View2(int i);
+    CFilter_View2(const CFilter_View2&);
 };
 struct MemQ;
 struct FacQ
@@ -2518,7 +2548,7 @@ struct FacQ
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void Create(MemQ* p, const char* pName, FUN_008c71b0 k);
+    virtual void Create(MemQ* p, const char* pName, CFilter_View2 k);
 };
 FacQ* hkMemorySystem_getInstance();
 void __cdecl hkBaseSystem_initThread(MemQ* memoryRouter);
@@ -2534,7 +2564,7 @@ struct BufQ
 struct MemQ
 {
     HeapQ* TESMain_GetThread();
-    void FUN_0041fd00(HeapQ* p);
+    void ExtraPatrolRefData_SetPatrolRefData(HeapQ* p);
     void FUN_00984f60(HeapQ* p);
     BufQ* FUN_006815c0();
 };
@@ -2542,7 +2572,7 @@ struct GQ
 {
     void CreateThreadSafeFiles();
 };
-extern GQ* DAT_011c3f2c;
+extern GQ* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 struct OwnQ
 {
     char pad[0x50];
@@ -2556,13 +2586,13 @@ struct OwnQ
 // pdb: AITaskThread::OnStartup | AITaskManager.obj | retail, string-set bridge, high
 void OwnQ::AITaskThread_OnStartup()
 {
-    hkMemorySystem_getInstance()->Create(&kMem, "AITaskThread", FUN_008c71b0(1));
+    hkMemorySystem_getInstance()->Create(&kMem, "AITaskThread", CFilter_View2(1));
     hkBaseSystem_initThread(&kMem);
-    kMem.FUN_0041fd00(kMem.TESMain_GetThread());
+    kMem.ExtraPatrolRefData_SetPatrolRefData(kMem.TESMain_GetThread());
     kMem.FUN_00984f60(kMem.TESMain_GetThread());
     unk74 = kMem.TESMain_GetThread()->Alloc(0x16800);
     kMem.FUN_006815c0()->hkStackMemory_initMemory(unk74, 0x16800);
-    DAT_011c3f2c->CreateThreadSafeFiles();
+    pDataHandler->CreateThreadSafeFiles();
 }
 }  // namespace fnv_008c9d70
 

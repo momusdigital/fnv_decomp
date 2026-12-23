@@ -3,12 +3,13 @@
 
 #include "../../../../include/CombatCoverMap.h"
 
-// Calls FUN_00983130, then deletes this if flags has bit 0 set, and returns this.
+// Calls CombatCoverMap_Destructor, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x00983100
+// src: XBOX_RETAIL_PDB 0x826fd7c0
 // pdb: CombatCoverMap::`scalar deleting destructor' | CombatCoverMap.obj | retail, vtable slot, high
-void* CombatCoverMap::FUN_00983100(unsigned int flags)
+void* CombatCoverMap::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00983130();
+    CombatCoverMap_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -27,16 +28,16 @@ void FUN_00983400_shell::SetByteAtOffset(unsigned char param)
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_00983250_shell
+struct ReservedCoverLocation_View // src: XBOX_RETAIL_PDB 0x826fd0b0 (old: FUN_00983250_shell)
 {
-    void __thiscall FUN_00982d10();
+    void __thiscall ReservedCoverLocation_Destructor();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
 // @fnv 0x00983250
 // pdb: ReservedCoverLocation::`scalar deleting destructor' | CombatCoverMap.obj | debug, object-file gap fill, medium
-void* __thiscall FUN_00983250_shell::DestroyIfFlagged(unsigned int flags)
+void* __thiscall ReservedCoverLocation_View::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00982d10();
+    ReservedCoverLocation_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -53,11 +54,11 @@ struct Calendar
 };
 struct TESWorldSpace;
 extern TESWorldSpace* BGSSaveLoadGlobalDataWorldspacePtr;
-struct FUN_00983280_holder
+struct CombatCoverMap_View5 // src: XBOX_RETAIL_PDB 0x826fd5f8 (old: FUN_00983280_holder)
 {
     void __thiscall CombatCoverMap_ReserveCoverLocation(int, StageHolder*);
 };
-struct FUN_009a0510_shell
+struct CombatState_View47 // src: XBOX_DEBUG_PDB 0x82d64c88 (old: FUN_009a0510_shell)
 {
     char _pad[0x1c4];
     int m_1c4;
@@ -68,10 +69,10 @@ struct FUN_009a0510_shell
 // src: XBOX_PDB 0x009a0510
 // pdb: CombatState::ReserveCoverLocation | CombatState.obj | debug, call graph (shared callers), high
 // pdb params: apCoverLocation
-void __thiscall FUN_009a0510_shell::CombatState_ReserveCoverLocation(StageHolder* apCoverLocation)
+void __thiscall CombatState_View47::CombatState_ReserveCoverLocation(StageHolder* apCoverLocation)
 {
     if (apCoverLocation && !apCoverLocation->GetDone())
-        ((FUN_00983280_holder*)((Calendar*)BGSSaveLoadGlobalDataWorldspacePtr)->GetDaysPassed())
+        ((CombatCoverMap_View5*)((Calendar*)BGSSaveLoadGlobalDataWorldspacePtr)->GetDaysPassed())
             ->CombatCoverMap_ReserveCoverLocation(m_1c4, apCoverLocation);
 }
 
@@ -85,25 +86,25 @@ struct Calendar
 {
     unsigned int __thiscall GetDaysPassed();
 };
-struct FUN_00983420_shell
+struct CombatCoverMap_View6 // src: XBOX_RETAIL_PDB 0x826fd6d8 (old: FUN_00983420_shell)
 {
-    bool __thiscall GetOrCreateCoverItem(int, StageHolder*);
+    bool __thiscall TryReserveCoverLocation(int, StageHolder*);
 };
 extern TESWorldSpace* BGSSaveLoadGlobalDataWorldspacePtr;
-struct FUN_009a0560_shell
+struct CombatState_View48 // src: XBOX_DEBUG_PDB 0x82d64d00 (old: FUN_009a0560_shell)
 {
     bool __thiscall CombatState_TryReserveCoverLocation(StageHolder*);
 };
-// Returns true if the stage holder is null or done, otherwise delegates to GetOrCreateCoverItem with the days passed and the holder.
+// Returns true if the stage holder is null or done, otherwise delegates to TryReserveCoverLocation with the days passed and the holder.
 // @fnv 0x009a0560
 // src: XBOX_PDB 0x009a0560
 // pdb: CombatState::TryReserveCoverLocation | CombatState.obj | debug, upstream name already matches, high
 // pdb params: apCoverLocation
-bool __thiscall FUN_009a0560_shell::CombatState_TryReserveCoverLocation(StageHolder* apCoverLocation)
+bool __thiscall CombatState_View48::CombatState_TryReserveCoverLocation(StageHolder* apCoverLocation)
 {
     if (apCoverLocation && !apCoverLocation->GetDone())
-        return ((FUN_00983420_shell*)((Calendar*)BGSSaveLoadGlobalDataWorldspacePtr)->GetDaysPassed())
-            ->GetOrCreateCoverItem(*(int*)((char*)this + 0x1C4), apCoverLocation);
+        return ((CombatCoverMap_View6*)((Calendar*)BGSSaveLoadGlobalDataWorldspacePtr)->GetDaysPassed())
+            ->TryReserveCoverLocation(*(int*)((char*)this + 0x1C4), apCoverLocation);
     return true;
 }
 }  // namespace fnv_009a0560
@@ -113,16 +114,16 @@ struct StageHolder
 {
     bool GetDone();
 };
-struct FUN_00983520_obj
+struct CombatCoverMap_View7 // src: XBOX_RETAIL_PDB 0x826fd210 (old: FUN_00983520_obj)
 {
     void __thiscall CombatCoverMap_UnreserveCoverLocation(int, StageHolder*);
 };
 struct Calendar
 {
-    FUN_00983520_obj* GetDaysPassed();
+    CombatCoverMap_View7* GetDaysPassed();
 };
 extern Calendar* BGSSaveLoadGlobalDataWorldspacePtr;
-struct FUN_009a05b0_shell
+struct CombatState_View49 // src: XBOX_DEBUG_PDB 0x82d64d80 (old: FUN_009a05b0_shell)
 {
     unsigned char pad[0x1c4];
     int fld1c4;
@@ -133,7 +134,7 @@ struct FUN_009a05b0_shell
 // src: XBOX_PDB 0x009a05b0
 // pdb: CombatState::UnreserveCoverLocation | CombatState.obj | debug, call graph (shared callers), high
 // pdb params: apCoverLocation
-void __thiscall FUN_009a05b0_shell::CombatState_UnreserveCoverLocation(StageHolder* apCoverLocation)
+void __thiscall CombatState_View49::CombatState_UnreserveCoverLocation(StageHolder* apCoverLocation)
 {
     if (apCoverLocation && apCoverLocation->GetDone())
     {
@@ -145,13 +146,13 @@ void __thiscall FUN_009a05b0_shell::CombatState_UnreserveCoverLocation(StageHold
 struct StageHolder;
 struct MapMember
 {
-    void AcquireLock();
+    void BSReadWriteLock_LockForWrite();
     void BSReadWriteLock_UnlockWrite();
 };
 struct HolderLookup
 {
     bool FUN_00853130(unsigned int key, void** value);
-    void FUN_00844700(unsigned int key, void* value);
+    void NiTMapBase_SetAt(unsigned int key, void* value);
 };
 struct CreatedShell
 {
@@ -176,15 +177,15 @@ struct HolderStatus
 // pdb: CombatCoverMap::ReserveCoverLocation | CombatCoverMap.obj | retail, upstream name already matches, high
 // pdb params: apCombatController, apCombatCoverLocation
 // pdb locals: preservedLocation
-void FUN_00983280_holder::CombatCoverMap_ReserveCoverLocation(int apCombatController, StageHolder* apCombatCoverLocation)
+void CombatCoverMap_View5::CombatCoverMap_ReserveCoverLocation(int apCombatController, StageHolder* apCombatCoverLocation)
 {
-    ((MapMember*)((char*)this + 0x14))->AcquireLock();
+    ((MapMember*)((char*)this + 0x14))->BSReadWriteLock_LockForWrite();
     void* pCreatedShell = 0;
     if (!((HolderLookup*)this)->FUN_00853130(*(unsigned int*)((char*)apCombatCoverLocation + 0x68), &pCreatedShell))
     {
         pCreatedShell = new CreatedShell();
         ((CreatedShell*)pCreatedShell)->SetByteAtOffset(((HolderStatus*)apCombatCoverLocation)->GetDone());
-        ((HolderLookup*)this)->FUN_00844700(*(unsigned int*)((char*)apCombatCoverLocation + 0x68), pCreatedShell);
+        ((HolderLookup*)this)->NiTMapBase_SetAt(*(unsigned int*)((char*)apCombatCoverLocation + 0x68), pCreatedShell);
     }
     ((CreatedShell*)pCreatedShell)->AddItem(apCombatController, apCombatCoverLocation);
     ((HolderStatus*)apCombatCoverLocation)->PackageSchedule_SetStartDayOfWeek(1);
@@ -206,28 +207,29 @@ struct FUN_009836d0_class
     {}
 };
 
-struct GlobalObject_00633c90
+struct NiPointer_View // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: GlobalObject_00633c90)
 {
     int unk00;
-    GlobalObject_00633c90(int);
-    ~GlobalObject_00633c90()
+    NiPointer_View(int);
+    ~NiPointer_View()
     {}
 };
 
-struct FUN_00983380 : FUN_009836d0_class
+struct ReservedCoverLocation_View4 : FUN_009836d0_class // src: XBOX_DEBUG_PDB 0x82d360a0 (old: FUN_00983380)
 {
     int unk10;
     unsigned char unk14;
     unsigned char unk15;
     unsigned char unk16;
     unsigned char unk17;
-    GlobalObject_00633c90 unk18;
-    FUN_00983380();
+    NiPointer_View unk18;
+    ReservedCoverLocation_View4();
 };
 
 // @fnv 0x00983380
+// src: XBOX_DEBUG_PDB 0x82d360a0
 // pdb: ReservedCoverLocation::ReservedCoverLocation | CombatCoverMap.obj | debug, object-file run extension, low
-FUN_00983380::FUN_00983380() : unk10(0), unk14(0), unk15(0), unk16(0), unk18(0)
+ReservedCoverLocation_View4::ReservedCoverLocation_View4() : unk10(0), unk14(0), unk15(0), unk16(0), unk18(0)
 {}
 
 struct Arg2
@@ -252,23 +254,24 @@ struct CoverItem : FUN_00983400_shell
     bool RegisterEvent(void* arg1, Arg2* arg2);
 };
 
-struct FUN_00983420_class
+struct CombatCoverMap_View // src: XBOX_RETAIL_PDB 0x826fd6d8 (old: FUN_00983420_class)
 {
     char pad[0x14];
     Lock lock;
 
     bool FUN_00853130(void* key, CoverItem** out);
-    void FUN_00844700(void* key, CoverItem* val);
+    void NiTMapBase_SetAt(void* key, CoverItem* val);
 
-    bool GetOrCreateCoverItem(void* arg1, Arg2* arg2);
+    bool TryReserveCoverLocation(void* arg1, Arg2* arg2);
 };
 
 // Locks, looks up or creates a CoverItem for arg2->unk68, runs RegisterEvent on it, stores the result via arg2->FUN_0067fdb0, and returns it.
 // @fnv 0x00983420
+// src: XBOX_RETAIL_PDB 0x826fd6d8
 // pdb: CombatCoverMap::TryReserveCoverLocation | CombatCoverMap.obj | debug, object-file run extension, low
 // pdb params: apCombatController, apCombatCoverLocation
 // pdb locals: preservedLocation, bresult
-bool FUN_00983420_class::GetOrCreateCoverItem(void* arg1, Arg2* arg2)
+bool CombatCoverMap_View::TryReserveCoverLocation(void* arg1, Arg2* arg2)
 {
     lock.Enter();
     CoverItem* pItem = 0;
@@ -276,7 +279,7 @@ bool FUN_00983420_class::GetOrCreateCoverItem(void* arg1, Arg2* arg2)
     {
         pItem = new CoverItem();
         pItem->SetByteAtOffset(arg2->Main_GameReset());
-        FUN_00844700(arg2->unk68, pItem);
+        NiTMapBase_SetAt(arg2->unk68, pItem);
     }
     bool kRet = pItem->RegisterEvent(arg1, arg2);
     arg2->PackageSchedule_SetStartDayOfWeek(kRet);
@@ -384,7 +387,7 @@ struct MemberVt
     virtual void* GetB();
     virtual void* GetA();
 };
-struct FUN_008a88f0_cls
+struct Actor_View185 // src: XBOX_RETAIL_PDB 0x82621b00 (old: FUN_008a88f0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -421,7 +424,7 @@ extern const double DAT_01012060;
 // src: XBOX_PDB 0x008a88f0
 // pdb: Actor::GetCurrentAmmoClipPercent | Actor.obj | retail, upstream name already matches, high
 // pdb locals: pammoItem, pweaponItem, fshotsPerClip, fcurrentShots, pweapon
-float FUN_008a88f0_cls::Actor_GetCurrentAmmoClipPercent()
+float Actor_View185::Actor_GetCurrentAmmoClipPercent()
 {
     Pair3Pool* ywqVal = (Pair3Pool*)m68->GetA();
     if (ywqVal != 0)
@@ -539,18 +542,19 @@ class CoverMapOwnerEx
     CoverMapVirtualTarget* GetTarget();
 };
 
-struct FUN_00983130 : CoverMapBase
+struct CombatCoverMap_View4 : CoverMapBase // src: EXE 0x0108d0e4 (old: FUN_00983130)
 {
     CoverMapPointer<CoverMapOwnerEx> m_spOwner;
     virtual void Unk00();
-    ~FUN_00983130();
+    ~CombatCoverMap_View4();
 };
 
 // Deletes every value in the hash table, clears it, then detaches the owner's target if one is set.
 // @fnv 0x00983130
+// src: XBOX_RETAIL_PDB 0x826fd480
 // pdb: CombatCoverMap::~CombatCoverMap | CombatCoverMap.obj | debug, object-file gap fill, medium
 // pdb locals: it, ikey, preservedLocation
-FUN_00983130::~FUN_00983130()
+CombatCoverMap_View4::~CombatCoverMap_View4()
 {
     void* pos = GetFirstPos();
     while (pos)
@@ -583,7 +587,7 @@ struct CoverLockCalls
     void BSReadWriteLock_UnlockRead();
 };
 
-struct FUN_009835d0_cls
+struct CombatCoverMap_View2 // src: XBOX_RETAIL_PDB 0x826fcef8 (old: FUN_009835d0_cls)
 {
     int unk00;
     int unk04;
@@ -593,16 +597,17 @@ struct FUN_009835d0_cls
     CoverLockCalls lock;
 
     bool FUN_00853130(void* key, CoverItem** out);
-    bool TryUseCoverItem(unsigned int key, unsigned int p2, unsigned int p3, float x, void* target, unsigned char d,
+    bool CombatCoverMap_CanReserveCoverLocation(unsigned int key, unsigned int p2, unsigned int p3, float x, void* target, unsigned char d,
                          unsigned char e);
 };
 
 // @fnv 0x009835d0
+// src: XBOX_RETAIL_PDB 0x826fcef8
 // pdb: ReservedCoverLocation::ReserveCoverLocation | CombatCoverMap.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CombatCoverMap::CanReserveCoverLocation
 // pdb params: apCombatController, apCombatCoverLocation
 // pdb locals: icoverSegmentMask, i, coverReservation
-bool FUN_009835d0_cls::TryUseCoverItem(unsigned int key, unsigned int p2, unsigned int p3, float fValue, void* target,
+bool CombatCoverMap_View2::CombatCoverMap_CanReserveCoverLocation(unsigned int key, unsigned int p2, unsigned int p3, float fValue, void* target,
                                        unsigned char d, unsigned char e)
 {
     bool ok = true;
@@ -630,7 +635,7 @@ struct CoverReservationUnreserveCalls
     bool ReservedCoverLocation_UnreserveCoverLocation(void* apCombatController, Arg2* apCombatCoverLocation);
 };
 
-struct CoverMapUnreserveReceiver : FUN_00983420_class
+struct CoverMapUnreserveReceiver : CombatCoverMap_View
 {
     void RemoveKey(void* value);
     void CombatCoverMap_UnreserveCoverLocation(void* apCombatController, Arg2* apCombatCoverLocation);
@@ -657,7 +662,7 @@ void CoverMapUnreserveReceiver::CombatCoverMap_UnreserveCoverLocation(void* apCo
             {
                 CoverItem* b = item;
                 CoverItem* a = b;
-                a != 0 ? ((FUN_00983250_shell*)a)->DestroyIfFlagged(1) : 0;
+                a != 0 ? ((ReservedCoverLocation_View*)a)->DestroyIfFlagged(1) : 0;
                 this->RemoveKey(apCombatCoverLocation->unk68);
             }
             apCombatCoverLocation->PackageSchedule_SetStartDayOfWeek(false);

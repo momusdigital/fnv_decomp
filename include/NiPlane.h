@@ -23,7 +23,7 @@ public:
     bool operator==(const NiPlane& other) const;
     bool operator==(const NiPoint3& point);
 
-    bool FUN_00439090(const NiPlane* other);
+    bool NiPoint3_OperatorNotEquals(const NiPlane* other);
     bool HasEqualComponents(const NiPlane& other);
     bool HasEqualComponents(const NiPoint3& point);
 

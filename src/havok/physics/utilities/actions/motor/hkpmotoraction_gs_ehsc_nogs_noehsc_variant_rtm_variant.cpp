@@ -87,7 +87,7 @@ struct Motion
 // until it declares GetInertiaLocal and StepMotion with their arguments.
 inline void StepMotion(hkpRigidBody* rb, float dt, const hkVector4& t)
 {
-    rb->activate_00c9c1d0();
+    rb->hkpEntity_activate();
     reinterpret_cast<Motion*>(&rb->m_motion)->StepMotion(dt, t);
 }
 

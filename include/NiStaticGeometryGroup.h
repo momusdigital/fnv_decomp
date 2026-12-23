@@ -14,8 +14,8 @@ public:
     virtual void Purge();
     virtual ~NiStaticGeometryGroup();
 
-    void Purge_00e946b0();
-    void FUN_00e98710();
+    void NiStaticGeometryGroup_Purge();
+    void NiGeometryGroup_Destructor();
     void* Destroy(unsigned int);
 
     NiTPointerMap<unsigned int, NiVBSet*> m_kSets; // src: XBOX_RETAIL_PDB +0xc (old: map)

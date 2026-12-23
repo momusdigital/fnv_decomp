@@ -124,9 +124,9 @@ public:
     bool BGSSaveLoadGame_GetPlayerLocationInvalid();
     void __thiscall RevertCurrentChanges(int, int);
     void UnloadForm(void*, int);
-    void SetLoadingMovedRefs_00849c00(bool);
+    void BGSSaveLoadGame_SetLoadingMovedRefs(bool);
     void QueueSubBuffer(int, BGSLoadFormBuffer*, int);
     void SaveGameWarningFunction(const char* apMessage, char* varArgs);
     void SetPlayerLocationInvalid_0084cc40(bool);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
 };

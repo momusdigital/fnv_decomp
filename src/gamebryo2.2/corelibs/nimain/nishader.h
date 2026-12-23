@@ -12,7 +12,7 @@ class GarbageCollectorObjectPtr
     unsigned int storage[2];
     NiAVObject* operator->() const;
 };
-extern NiRTTI DAT_01267b70;
+extern NiRTTI bhkNiCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe610 (old: DAT_01267b70)
 GarbageCollectorObjectPtr* bhkWorldObject_GetProperty(GarbageCollectorObjectPtr*, NiAVObject*, const NiRTTI*);
 __forceinline bool NiShader::IsKindOfType(const NiRTTI* type) const
 {
@@ -42,7 +42,7 @@ bool NiObject_IsKindOf(const NiRTTI* type, NiAVObject* object)
 NiAVObject* NiShader::DynamicCast(NiAVObject* object)
 {
     GarbageCollectorObjectPtr result;
-    return bhkWorldObject_GetProperty(&result, object, &DAT_01267b70)->operator->();
+    return bhkWorldObject_GetProperty(&result, object, &bhkNiCollisionObject_ms_RTTI)->operator->();
 }
 
 #pragma optimize("", on)

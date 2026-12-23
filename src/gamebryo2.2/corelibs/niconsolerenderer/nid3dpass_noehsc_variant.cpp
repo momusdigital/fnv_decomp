@@ -61,8 +61,8 @@ class SpawnedObject
 };
 
 // @fnv 0x00e7e880
-// src: GUESS 0x00e7e880 (confidence: low)
-SpawnedObject* Object_GetIndexedValue_00e7e880(unsigned int count)
+// src: XBOX_RETAIL_PDB 0x827d7e88 (confidence: medium)
+SpawnedObject* NiTNewInterface_Allocate_4(unsigned int count)
 {
     return new SpawnedObject[count];
 }

@@ -14,7 +14,7 @@ void __cdecl _Deallocate(void* p);
 // pdb: Atmosphere::`scalar deleting destructor' | Atmosphere.obj | retail, vtable slot, high
 void* __fastcall FUN_00633160(Atmosphere* pAtmosphere, void*, unsigned int flags)
 {
-    pAtmosphere->FUN_00633190();
+    pAtmosphere->Atmosphere_Destructor();
     if (flags & 1)
         _Deallocate(pAtmosphere);
     return pAtmosphere;
@@ -55,10 +55,10 @@ struct AtmoShaderMgr
 };
 AtmoShaderMgr* __cdecl Main_GetWorldSceneGraph();
 void __cdecl SkyShader_CreateSkyQuad(NiPointer<NiNode>* aspTriShape);
-void __cdecl FUN_00b55540(int iUnk, NiFogProperty* pkFog);
-void __cdecl Warning_005b5e40(const char* pFormat, ...);
-extern unsigned char g_bNoSky_011f941e;
-extern char g_kNiNodeRTTI_011f4a40[];
+void __cdecl BSShaderManager_SetFogProperty(int iUnk, NiFogProperty* pkFog);
+void __cdecl crt_Warning(const char* pFormat, ...);
+extern unsigned char BSShaderManager_bHDR_View; // src: XBOX_RETAIL_PDB 0x83034b89 (old: g_bNoSky_011f941e)
+extern char NiTriShape_ms_RTTI[]; // src: XBOX_RETAIL_PDB 0x831060ac (old: g_kNiNodeRTTI_011f4a40)
 bool __cdecl NiObject_IsKindOf(void* pkRTTI, AtmoObject* pkObject);
 
 struct AtmoObject
@@ -93,7 +93,7 @@ struct AtmoLoadedModel
 void Atmosphere::SetAtmosphere(NiNode* apSkyRoot, NiFogProperty* apFog)
 {
     CreateSortAdjustNode(apSkyRoot);
-    if (!g_bNoSky_011f941e)
+    if (!BSShaderManager_bHDR_View)
     {
         SkyShader_CreateSkyQuad(&spSkyQuad);
         spSkyQuad->NiAVObject_SetSelectiveUpdate(true);
@@ -115,12 +115,12 @@ void Atmosphere::SetAtmosphere(NiNode* apSkyRoot, NiFogProperty* apFog)
         {
             if (pkObjectOut->IsGeometry())
                 pkMeshRes = pkObjectOut->NiNode_GetAtChecked(0);
-            else if (NiObject_IsKindOf(g_kNiNodeRTTI_011f4a40, pkObjectOut))
+            else if (NiObject_IsKindOf(NiTriShape_ms_RTTI, pkObjectOut))
                 pkMeshRes = (NiNode*)pkObjectOut;
         }
         if (!pkMeshRes)
         {
-            Warning_005b5e40("Cannot load the atmosphere model.");
+            crt_Warning("Cannot load the atmosphere model.");
             return;
         }
         spAtmosphere = pkMeshRes;
@@ -128,7 +128,7 @@ void Atmosphere::SetAtmosphere(NiNode* apSkyRoot, NiFogProperty* apFog)
         spRoot->AttachChildInAvailableSlot((NiAVObject*)spAtmosphere.operator->(), true);
     }
     spFog = apFog;
-    FUN_00b55540(0, apFog);
+    BSShaderManager_SetFogProperty(0, apFog);
 }
 
 namespace fnv_006335d0 {
@@ -138,7 +138,7 @@ struct Param
     float b;
     float c;
     float d;
-    Param* FUN_00414430(float a0, float a1, float a2, float a3);
+    Param* NiColorA_Constructor(float a0, float a1, float a2, float a3);
 };
 struct Light
 {
@@ -261,14 +261,14 @@ struct AtmosphereSceneGraph
     virtual void v3f();
     virtual float v40();
 };
-extern Probe* DAT_011dea3c;
+extern Probe* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern Param DAT_011ff8e0;
 extern Param DAT_011ff8f0;
 extern Param DAT_011ff900;
-extern unsigned char DAT_011f941e;
-extern float DAT_011f9190;
+extern unsigned char BSShaderManager_bHDR; // src: XBOX_RETAIL_PDB 0x83034b89 (old: DAT_011f941e)
+extern float BSShaderManager_fSunlightDimmer; // src: XBOX_RETAIL_PDB 0x83091f60 (old: DAT_011f9190)
 Fog* __cdecl BSShaderManager_GetFogProperty(int a0);
-void __cdecl FUN_00b55540(int a0, Fog* a1);
+void __cdecl BSShaderManager_SetFogProperty(int a0, Fog* a1);
 AtmosphereSceneGraph* __cdecl Main_GetWorldSceneGraph();
 void* __fastcall BSSceneGraph_GetCameraRoot(AtmosphereSceneGraph* w);
 Info* __fastcall NiAVObject_GetWorldTranslate(void* p);
@@ -309,36 +309,36 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
                                         if (!apSky)
                                             return;
                                         if (BSShaderManager_GetFogProperty(0) != reinterpret_cast<Fog*>(spFog.operator->()))
-                                            FUN_00b55540(0, reinterpret_cast<Fog*>(spFog.operator->()));
+                                            BSShaderManager_SetFogProperty(0, reinterpret_cast<Fog*>(spFog.operator->()));
                                         FUN_008d0600(apSky, afSecondsPassed);
                                         if (reinterpret_cast<Node*>(apSky)->Sky_GetMode() == 3 || 2 == reinterpret_cast<Node*>(apSky)->Sky_GetMode())
                                         {
                                             if (!(spAtmosphere.operator->()))
                                                 return;
-                                            if (DAT_011dea3c != 0 && DAT_011dea3c->FUN_008d6f30() &&
+                                            if (crt_pPlayer != 0 && crt_pPlayer->FUN_008d6f30() &&
                                                 NiAVObject_GetWorldTranslate(BSSceneGraph_GetCameraRoot(fnv_006335d0::Main_GetWorldSceneGraph()))->unk08 <
-                                                    DAT_011dea3c->TESObjectREFR_GetRelevantWaterHeight())
+                                                    crt_pPlayer->TESObjectREFR_GetRelevantWaterHeight())
                                             {
-                                                DAT_011ff8e0 = *pData.FUN_00414430(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x,
+                                                DAT_011ff8e0 = *pData.NiColorA_Constructor(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x,
                                                                                    reinterpret_cast<Node*>(apSky)->GetExtraPartList()->y,
                                                                                    reinterpret_cast<Node*>(apSky)->GetExtraPartList()->z, 1.0f);
                                                 DAT_011ff8f0 =
-                                                    *p0.FUN_00414430(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x, reinterpret_cast<Node*>(apSky)->GetExtraPartList()->y,
+                                                    *p0.NiColorA_Constructor(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x, reinterpret_cast<Node*>(apSky)->GetExtraPartList()->y,
                                                                      reinterpret_cast<Node*>(apSky)->GetExtraPartList()->z, 1.0f);
-                                                DAT_011ff900 = *light.FUN_00414430(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x,
+                                                DAT_011ff900 = *light.NiColorA_Constructor(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x,
                                                                                    reinterpret_cast<Node*>(apSky)->GetExtraPartList()->y,
                                                                                    reinterpret_cast<Node*>(apSky)->GetExtraPartList()->z, 1.0);
                                             }
                                             else
                                             {
                                                 DAT_011ff8e0 =
-                                                    *k.FUN_00414430(reinterpret_cast<Node*>(apSky)->FUN_0050d100()->x, reinterpret_cast<Node*>(apSky)->FUN_0050d100()->y,
+                                                    *k.NiColorA_Constructor(reinterpret_cast<Node*>(apSky)->FUN_0050d100()->x, reinterpret_cast<Node*>(apSky)->FUN_0050d100()->y,
                                                                     reinterpret_cast<Node*>(apSky)->FUN_0050d100()->z, 1.0);
                                                 DAT_011ff8f0 =
-                                                    *p4.FUN_00414430(reinterpret_cast<Node*>(apSky)->FUN_009c1a50()->x, reinterpret_cast<Node*>(apSky)->FUN_009c1a50()->y,
+                                                    *p4.NiColorA_Constructor(reinterpret_cast<Node*>(apSky)->FUN_009c1a50()->x, reinterpret_cast<Node*>(apSky)->FUN_009c1a50()->y,
                                                                      reinterpret_cast<Node*>(apSky)->FUN_009c1a50()->z, 1.0);
                                                 DAT_011ff900 =
-                                                    *t.FUN_00414430(reinterpret_cast<Node*>(apSky)->ComputeValue_005a8080()->x, reinterpret_cast<Node*>(apSky)->ComputeValue_005a8080()->y,
+                                                    *t.NiColorA_Constructor(reinterpret_cast<Node*>(apSky)->ComputeValue_005a8080()->x, reinterpret_cast<Node*>(apSky)->ComputeValue_005a8080()->y,
                                                                     reinterpret_cast<Node*>(apSky)->ComputeValue_005a8080()->z, 1.0f);
                                             }
                                         }
@@ -351,9 +351,9 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
                                                 reinterpret_cast<Fog*>(spFog.operator->())->BSFogProperty_SetDistance(p1->unk00, p1->unk04);
                                                 reinterpret_cast<Fog*>(spFog.operator->())->FOHUDEffectManager_SetBlurIntensityHUD(reinterpret_cast<Node*>(apSky)->GetFieldE8Float());
                                             }
-                                            if (!(DAT_011f941e))
+                                            if (!(BSShaderManager_bHDR))
                                             {
-                                                p3 = DAT_011f9190 / 3.75f;
+                                                p3 = BSShaderManager_fSunlightDimmer / 3.75f;
                                                 reinterpret_cast<Fog*>(spFog.operator->())->NiFogProperty_SetFogColor(
                                                     reinterpret_cast<Node*>(apSky)->GetExtraPartList()->ScaleTo(reinterpret_cast<NiPoint3*>(pNode), p3));
                                             }
@@ -383,7 +383,7 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
                             {
                                 tmp.m_fFarPlane = farv;
                                 u->NiCamera_SetMaxFarNearRatio(farv / tmp.m_fNearPlane);
-                                u->FUN_00a6faf0(tmp);
+                                u->NiCamera_SetViewFrustum(tmp);
                             }
                         }
                     }
@@ -393,10 +393,10 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
     }
 }
 
-struct FUN_00633cc0_SkyObject
+struct SkyObject_View // src: XBOX_RETAIL_PDB 0x82445600 (old: FUN_00633cc0_SkyObject)
 {
-    FUN_00633cc0_SkyObject();
-    ~FUN_00633cc0_SkyObject();
+    SkyObject_View();
+    ~SkyObject_View();
     virtual void vf();
 };
 
@@ -415,7 +415,7 @@ struct FUN_00633cc0_ElemB
     FUN_00633cc0_ElemB();
 };
 
-struct FUN_00633cc0 : FUN_00633cc0_SkyObject
+struct Clouds_View : SkyObject_View // src: EXE 0x0104ec08 (old: FUN_00633cc0)
 {
     int unk04;
     FUN_00633cc0_ElemA m_kPointA[4];
@@ -426,14 +426,15 @@ struct FUN_00633cc0 : FUN_00633cc0_SkyObject
 
     void Clouds_ZeroGeo();
     void Clouds_ClearTransTextures();
-    FUN_00633cc0();
+    Clouds_View();
     virtual void vf();
 };
 
 // Initializes the object: clears m_58, calls FUN_00633d90 and FUN_00634930, then sets m_5a to 0.
 // @fnv 0x00633cc0
+// src: XBOX_DEBUG_PDB 0x828290a8
 // pdb: Clouds::Clouds | Clouds.obj | debug, object-file run extension, low
-FUN_00633cc0::FUN_00633cc0() : m_58(0)
+Clouds_View::Clouds_View() : m_58(0)
 {
     Clouds_ZeroGeo();
     Clouds_ClearTransTextures();

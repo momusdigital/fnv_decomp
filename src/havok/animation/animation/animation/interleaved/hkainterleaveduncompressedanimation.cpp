@@ -75,14 +75,14 @@ void FUN_00e3f920_class::hkaInterleavedUncompressedAnimation_sampleTracks(float 
         *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(this) + 0x14), c, d);
 }
 
-struct S00e3fb60_Anim : public hkaInterleavedUncompressedAnimation
+struct hkaInterleavedUncompressedAnimation_View3 : public hkaInterleavedUncompressedAnimation // src: XBOX_RETAIL_PDB 0x82b54e28 (old: S00e3fb60_Anim)
 {
     void hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const;
     void hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks(float time, const short* tracks, int numTracks, float* floatTracksOut);
 };
 
 // src: HAVOK_LIB 0x00e2f7c0
-void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
+void hkaInterleavedUncompressedAnimation_View3::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
 {
     unsigned int numPoses = m_transforms.m_iElementCount / m_iNumTransformTracks;
     float f = (time / m_duration) * (float)(numPoses - 1);
@@ -97,7 +97,7 @@ void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, fl
 // pdb: hkaInterleavedUncompressedAnimation::sampleIndividualFloatTracks | hkaInterleavedUncompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: time, tracks, numTracks, floatTracksOut
 // pdb locals: frame, delta
-void S00e3fb60_Anim::hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks(float time, const short* tracks, int numTracks, float* floatTracksOut)
+void hkaInterleavedUncompressedAnimation_View3::hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks(float time, const short* tracks, int numTracks, float* floatTracksOut)
 {
     int frameIndex;
     hkaAnimation_getFrameAndDelta(time, frameIndex, time);
@@ -117,7 +117,7 @@ void S00e3fb60_Anim::hkaInterleavedUncompressedAnimation_sampleIndividualFloatTr
     }
 }
 
-struct S00e3fd20_Desc
+struct hkaInterleavedUncompressedAnimation_View6 // src: XBOX_DEBUG_PDB 0x837e6490 (old: S00e3fd20_Desc)
 {
     int m_00;
     int m_04;
@@ -142,7 +142,7 @@ struct S00e3fd20_Desc
 // pdb: hkaInterleavedUncompressedAnimation::getDataChunks | hkaInterleavedUncompressedAnimation.obj | debug, upstream name already matches, high
 // pdb params: frame, delta, dataChunks, numDataChunks
 // pdb locals: assertBuf, ostr
-void __thiscall S00e3fd20_Desc::hkaInterleavedUncompressedAnimation_getDataChunks(int frame, int delta, int* dataChunks, int numDataChunks)
+void __thiscall hkaInterleavedUncompressedAnimation_View6::hkaInterleavedUncompressedAnimation_getDataChunks(int frame, int delta, int* dataChunks, int numDataChunks)
 {
     dataChunks[0] = (int)this;
     dataChunks[1] = 0x40;
@@ -227,10 +227,10 @@ class BaseAnimX
     BaseAnimX(SrcAnimX* src);
 };
 
-class FUN_00e402e0 : public BaseAnimX
+class hkaInterleavedUncompressedAnimation_View5 : public BaseAnimX // src: XBOX_RETAIL_PDB 0x82b55770 (old: FUN_00e402e0)
 {
   public:
-    FUN_00e402e0(SrcAnimX* src);
+    hkaInterleavedUncompressedAnimation_View5(SrcAnimX* src);
     void* m_vfptr;
     int m_unk04, m_unk08, m_unk0c, m_unk10, m_unk14, m_unk18, m_unk1c, m_unk20, m_unk24;
     XformArrayX m_kTransforms;
@@ -238,14 +238,15 @@ class FUN_00e402e0 : public BaseAnimX
 };
 
 void* hkMemoryRouter_getInstance();
-extern int DAT_010e5474;
+extern int hkaInterleavedUncompressedAnimation_vftable; // src: EXE 0x010e5474 (old: DAT_010e5474)
 
 // Copies transform and float track arrays from src into m_kTransforms and m_kFloats, resizing via the audio service heap manager when capacity is insufficient.
 // @fnv 0x00e402e0
+// src: XBOX_RETAIL_PDB 0x82b55770
 // pdb: hkaInterleavedUncompressedAnimation::hkaInterleavedUncompressedAnimation | hkaInterleavedUncompressedAnimation.obj | retail, object-file run extension, low
 // pdb params: that
-FUN_00e402e0::FUN_00e402e0(SrcAnimX* apSrcAnim)
-    : BaseAnimX(apSrcAnim), m_vfptr((void*)&DAT_010e5474), m_kTransforms(), m_kFloats()
+hkaInterleavedUncompressedAnimation_View5::hkaInterleavedUncompressedAnimation_View5(SrcAnimX* apSrcAnim)
+    : BaseAnimX(apSrcAnim), m_vfptr((void*)&hkaInterleavedUncompressedAnimation_vftable), m_kTransforms(), m_kFloats()
 {
     {
         HeapMgrX* pHeapMgr = ((AudioSvcX*)hkMemoryRouter_getInstance())->m_pStreamAllocator;
@@ -325,11 +326,11 @@ inline SampleRec* S00e3ffc0_zero(SampleRec* recs)
     recs[2].c = 0;
     return recs;
 }
-struct FUN_00e2f7c0_Obj
+struct hkaAnimation_View5 // src: XBOX_RETAIL_PDB 0x82b401b8 (old: FUN_00e2f7c0_Obj)
 {
     void hkaAnimation_getFrameAndDelta(float a1, int* frameOut, float* deltaOut);
 };
-__forceinline int S00e3ffc0_getFrame(FUN_00e2f7c0_Obj* o, float t, float* d)
+__forceinline int S00e3ffc0_getFrame(hkaAnimation_View5* o, float t, float* d)
 {
     int f;
     o->hkaAnimation_getFrameAndDelta(t, &f, d);
@@ -406,7 +407,7 @@ void hkaAnimSlot::hkaInterleavedUncompressedAnimation_samplePartialTracks(float 
         return;
     }
     {
-        int frame = S00e3ffc0_getFrame((FUN_00e2f7c0_Obj*)this, time, &u.delta);
+        int frame = S00e3ffc0_getFrame((hkaAnimation_View5*)this, time, &u.delta);
         SampleRec recs[3];
         SampleIndividualTracks(frame, u.delta, S00e3ffc0_zero(recs), 3);
         hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(frame, u.delta, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, recs, 3);

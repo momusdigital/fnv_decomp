@@ -7,11 +7,11 @@ void ReportAssertionViolation(const char* fname, int line);
 extern float DAT_01016970;
 extern float DAT_01015f5c;
 // @fnv 0x00ac79e0
-// src: GUESS 0x00ac79e0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8302c440
 // pdb: fr2AddSaturated<float> | algs.obj | debug, object-file run extension, low
 // pdb params: val1, val2
 // pdb locals: r
-float Object_ProcessAndReturnValue_00ac79e0(float a, float b)
+float fr2AddSaturated_2(float a, float b)
 {
     float fSum;
     if (!FUN_00ec75b1(a))

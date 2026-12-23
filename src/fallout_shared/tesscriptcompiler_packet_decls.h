@@ -1,7 +1,7 @@
 // fallout_shared/tesscriptcompiler_packet_decls.h: declares CommandInfo
 #ifndef TESSCRIPTCOMPILER_PACKET_DECLS_H
 #define TESSCRIPTCOMPILER_PACKET_DECLS_H
-extern bool DAT_011c40c8;
+extern bool bcheckingLength; // src: XBOX_RETAIL_PDB 0x83064200 (confidence: medium) (old: DAT_011c40c8)
 template <class T> unsigned int BSStringLength(const T*);
 #include "../../include/TESForm.h"
 #include "../../include/ScriptFunctionInfo.h"

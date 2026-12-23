@@ -6,10 +6,10 @@ struct B6AB20Map
     virtual ~B6AB20Map();
 };
 
-struct B6AB20CloningProcess
+struct NiCloningProcess // src: XBOX_RETAIL_PDB 0x821f6778 (old: B6AB20CloningProcess)
 {
-    B6AB20CloningProcess(unsigned int uiHashSize);
-    ~B6AB20CloningProcess()
+    NiCloningProcess(unsigned int uiHashSize);
+    ~NiCloningProcess()
     {
         delete m_pCloneMap;
         delete m_pProcessMap;
@@ -21,9 +21,9 @@ struct B6AB20CloningProcess
     int m_bExactType;
 };
 
-struct B6AB20Object
+struct WaterShaderProperty_View // src: XBOX_RETAIL_PDB 0x828a49a8 (old: B6AB20Object)
 {
-    void Process(void* pDest, B6AB20CloningProcess& arCloneData);
+    void Process(void* pDest, NiCloningProcess& arCloneData);
     void WaterShaderProperty_Copy(void* pDest);
 };
 
@@ -33,9 +33,9 @@ struct B6AB20Object
 // pdb: WaterShaderProperty::Copy | WaterShaderProperty.obj | retail, object-file gap fill, high
 // pdb params: pDest
 // pdb locals: kclone
-void B6AB20Object::WaterShaderProperty_Copy(void* pDest)
+void WaterShaderProperty_View::WaterShaderProperty_Copy(void* pDest)
 {
-    B6AB20CloningProcess kCloning(0x101);
+    NiCloningProcess kCloning(0x101);
     Process(pDest, kCloning);
 }
 
@@ -106,7 +106,7 @@ struct CmBase
     char pad5c[0x60 - 0x5c];
 };
 
-struct FUN_00b6abb0 : CmBase
+struct WaterShaderProperty_View5 : CmBase // src: XBOX_RETAIL_PDB 0x828a4d28 (old: FUN_00b6abb0)
 {
     bool m_b60, m_b61, m_b62, m_b63;
     int m_i64;
@@ -141,14 +141,15 @@ struct FUN_00b6abb0 : CmBase
     CmPointer<CmObject> m_sp148;
     int m_i14c;
 
-    FUN_00b6abb0();
-    virtual ~FUN_00b6abb0();
+    WaterShaderProperty_View5();
+    virtual ~WaterShaderProperty_View5();
 };
 
 // Initialises the object's fields to their default values: flags, floats, counters and the two integer fields set to 0x11 and 0xe.
 // @fnv 0x00b6abb0
+// src: XBOX_RETAIL_PDB 0x828a4d28
 // pdb: WaterShaderProperty::WaterShaderProperty | WaterShaderProperty.obj | retail, call graph (shared callers), high
-FUN_00b6abb0::FUN_00b6abb0()
+WaterShaderProperty_View5::WaterShaderProperty_View5()
 {
     m_sp148 = 0;
     m_f6c = 1.0f;

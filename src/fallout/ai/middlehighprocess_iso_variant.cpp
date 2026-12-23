@@ -90,13 +90,13 @@ struct Pl20c
     char pad[0x20c];
     unsigned char b;
 };
-struct FUN_005c1a00
+struct PlayerCharacter_View76 // src: XBOX_DEBUG_PDB 0x82777c98 (confidence: medium) (old: FUN_005c1a00)
 {
     void Set(int a, char b);
 };
-struct FUN_005a03f0_obj
+struct PlayerCharacter_View72 // src: XBOX_DEBUG_PDB 0x82748340 (old: FUN_005a03f0_obj)
 {
-    bool FUN_005a03f0(unsigned int a);
+    bool PlayerCharacter_GetControlsDisabled_2(unsigned int a);
 };
 
 struct MidProc
@@ -725,8 +725,8 @@ struct V1f4
 };
 
 extern "C" Actor* g_thePlayer;
-extern "C" TimeGlobal DAT_011f6394;
-extern "C" Setting DAT_011cd2c4;
+extern "C" TimeGlobal appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
+extern "C" Setting fAITrespassWarningTimer; // src: XBOX_RETAIL_PDB 0x8301577c (old: DAT_011cd2c4)
 extern "C" double DAT_010179e0;
 
 // @fnv 0x00918120
@@ -739,7 +739,7 @@ void MidProc::MiddleHighProcess_ProcessPursue(Actor* apActor, int abNewpackage, 
     if (this->pTarget == 0)
         this->v035(apActor);
 
-    if (this->pTarget == g_thePlayer && ((FUN_005a03f0_obj*)g_thePlayer)->FUN_005a03f0(8))
+    if (this->pTarget == g_thePlayer && ((PlayerCharacter_View72*)g_thePlayer)->PlayerCharacter_GetControlsDisabled_2(8))
     {
         this->v165(apActor);
         return;
@@ -760,7 +760,7 @@ void MidProc::MiddleHighProcess_ProcessPursue(Actor* apActor, int abNewpackage, 
         return;
     }
 
-    if (!apActor->FUN_008b3bb0())
+    if (!apActor->Actor_IsPathingComplete())
         this->v165(apActor);
 
     if (this->pTarget)
@@ -780,8 +780,8 @@ void MidProc::MiddleHighProcess_ProcessPursue(Actor* apActor, int abNewpackage, 
             this->v162(apActor, 2);
             return;
         }
-        if (!pPkg->FUN_009185e0() ||
-            ((int)((EffectSetting*)pPkg)->GetBoltSound() > pPkg->FUN_009185e0() && pPkg->BGSProjectile_GetExplosionTimer() <= 0.0))
+        if (!pPkg->TrespassPackage_GetWarningMaxLevel() ||
+            ((int)((EffectSetting*)pPkg)->GetBoltSound() > pPkg->TrespassPackage_GetWarningMaxLevel() && pPkg->BGSProjectile_GetExplosionTimer() <= 0.0))
         {
             if (pTgt)
             {
@@ -794,8 +794,8 @@ void MidProc::MiddleHighProcess_ProcessPursue(Actor* apActor, int abNewpackage, 
             this->v162(apActor, 1);
             return;
         }
-        pPkg->TrespassPackage_ModWarningTimer((float)(DAT_011f6394.FUN_0084d030() * -1.0));
-        if (pPkg->BGSProjectile_GetExplosionTimer() > *(float*)DAT_011cd2c4.Float())
+        pPkg->TrespassPackage_ModWarningTimer((float)(appTimer.FUN_0084d030() * -1.0));
+        if (pPkg->BGSProjectile_GetExplosionTimer() > *(float*)fAITrespassWarningTimer.Float())
             pPkg->TrespassPackage_ModWarningTimer((float)(pPkg->BGSProjectile_GetExplosionTimer() * -1.0));
     }
 
@@ -809,7 +809,7 @@ void MidProc::MiddleHighProcess_ProcessPursue(Actor* apActor, int abNewpackage, 
             if (this->pTarget == g_thePlayer && ((PlayerS*)g_thePlayer)->IsSleepingOrResting() &&
                 !((Pl20c*)g_thePlayer)->b)
             {
-                ((FUN_005c1a00*)g_thePlayer)->Set(0, 1);
+                ((PlayerCharacter_View76*)g_thePlayer)->Set(0, 1);
                 return;
             }
             if (!this->v182() && !g_thePlayer->GetByteAt7C4())
@@ -1684,7 +1684,7 @@ void FleeProcedure::MiddleHighProcess_ProcessFleeNonCombat(Actor* apActor)
         }
         else
         {
-            fRadius = (float)pPackage2->FUN_00676280(apActor);
+            fRadius = (float)pPackage2->TESPackage_GetLocationRadius(apActor);
         }
         if (pTarget && apActor->TESObjectREFR::TESObjectREFR_GetDistanceFromReference(pTarget, 0, 0) > fRadius)
         {
@@ -1704,7 +1704,7 @@ void FleeProcedure::MiddleHighProcess_ProcessFleeNonCombat(Actor* apActor)
             // Spell out the ABI return buffer so the shared method fills kPos directly.
             (pPackage2->*reinterpret_cast<void (TESPackage::*)(FleeVec3*, Actor*)>(
                 &TESPackage::GetPackageLocationPosition))(&kPos, apActor);
-            if (apActor->FUN_008b3bb0())
+            if (apActor->Actor_IsPathingComplete())
             {
                 if (!Move824(apActor, kPos, pCell4, apActor->TESObjectREFR::TESObjectREFR_GetWorldSpace()))
                 {
@@ -1719,7 +1719,7 @@ void FleeProcedure::MiddleHighProcess_ProcessFleeNonCombat(Actor* apActor)
         }
         else
         {
-            if (!apActor->FUN_008b3bb0())
+            if (!apActor->Actor_IsPathingComplete())
             {
                 Fail294(apActor);
             }
@@ -1739,8 +1739,8 @@ struct Timer
     float FUN_0084d030();
     float FUN_00867da0();
 };
-extern Timer DAT_011f6394, DAT_011de7b8;
-extern Setting DAT_011cd348, DAT_011ce570, DAT_011cf998;
+extern Timer appTimer, appCalendar; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
+extern Setting fFleeIsSafeTimer, fFleeDistanceInterior_View, DAT_011cf998; // src: XBOX_RETAIL_PDB 0x83015a10 (old: DAT_011cd348)
 extern char DAT_011846a0, DAT_0118c6f4;
 extern double DAT_0101a6b0, DAT_01012060, DAT_010356d8, DAT_01012640;
 extern float DAT_01013974;
@@ -1752,10 +1752,10 @@ NamedType* __cdecl TESForm_GetFormByNumericID(int);
 void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
 struct Animation
 {
-    bool FUN_0040b470();
-    bool FUN_0040b6b0();
+    bool MagicItem_IsLoaded();
+    bool MagicItem_IsLoading();
     void FUN_0040b800(int);
-    void FUN_0040a420(int);
+    void MagicItem_Preload(int);
 };
 struct AnimationOwner
 {
@@ -1766,25 +1766,25 @@ struct AnimationOwner
 };
 struct Weapon
 {
-    bool FUN_00425fd0();
+    bool TESObjectCELL_GetInterior();
 };
 struct Target
 {
-    Weapon* FUN_00680020();
+    Weapon* PackageTarget_GetTargReference();
 };
 struct ActorData;
 // Shared FleePackage lacks the avoided-reference and flee-target operations below.
 struct Package
 {
     void RemoveInvalidAvoidedReferences(Process*);
-    Target* FUN_00671d10();
+    Target* TESPackage_GetPackageTarget();
     float GetField90Float();
     ::Actor* FindNearestRef(::Actor*);
     void bhkCharacterControllerCinfo_SetAvoidBox(int);
     void FleePackage_ModFleeTimer(float);
     ::Actor* FUN_005e3fc0();
     void FindTeleportDoor(::Actor*, ::Actor*);
-    unsigned int FUN_00676280(::Actor*);
+    unsigned int TESPackage_GetLocationRadius(::Actor*);
     void* BuildAvoidNodeArray();
 };
 struct RaceData
@@ -2399,7 +2399,7 @@ void FleeUpdate::Process::MiddleHighProcess_ProcessFlee(::Actor* apActor)
     bool aArmed = false;
     if (v04c())
     {
-        if (v04c()->FUN_0040b470())
+        if (v04c()->MagicItem_IsLoaded())
         {
             // Address the shared caster/target subobjects without nullable base conversions.
             reinterpret_cast<AnimationOwner*>((char*)apActor + (offsetof(::Actor, apTargetLight) - sizeof(void*)))->
@@ -2409,16 +2409,16 @@ void FleeUpdate::Process::MiddleHighProcess_ProcessFlee(::Actor* apActor)
         }
         else
         {
-            if (!v04c()->FUN_0040b6b0())
-                v04c()->FUN_0040a420(0);
+            if (!v04c()->MagicItem_IsLoading())
+                v04c()->MagicItem_Preload(0);
             return;
         }
     }
     if (!packageTmp)
         return;
     packageTmp->RemoveInvalidAvoidedReferences(this);
-    if (packageTmp->FUN_00671d10() && packageTmp->FUN_00671d10()->FUN_00680020())
-        targetTmp = packageTmp->FUN_00671d10()->FUN_00680020();
+    if (packageTmp->TESPackage_GetPackageTarget() && packageTmp->TESPackage_GetPackageTarget()->PackageTarget_GetTargReference())
+        targetTmp = packageTmp->TESPackage_GetPackageTarget()->PackageTarget_GetTargReference();
     if (targetTmp)
     {
         float elapsed4 = packageTmp->GetField90Float();
@@ -2426,8 +2426,8 @@ void FleeUpdate::Process::MiddleHighProcess_ProcessFlee(::Actor* apActor)
         if (!destinationTmp)
         {
             packageTmp->bhkCharacterControllerCinfo_SetAvoidBox(1);
-            packageTmp->FleePackage_ModFleeTimer(DAT_011f6394.FUN_0084d030());
-            if (elapsed4 >= *DAT_011cd348.Setting_Float_00403e20())
+            packageTmp->FleePackage_ModFleeTimer(appTimer.FUN_0084d030());
+            if (elapsed4 >= *fFleeIsSafeTimer.Setting_Float_2())
                 v288(apActor, 1);
             return;
         }
@@ -2439,24 +2439,24 @@ void FleeUpdate::Process::MiddleHighProcess_ProcessFlee(::Actor* apActor)
         Weapon* weapon6 = reinterpret_cast<Weapon*>(apActor->FUN_008d6f30());
         if (weapon6)
         {
-            packageTmp->FleePackage_ModFleeTimer((float)(DAT_011f6394.FUN_0084d030() * -1.0));
+            packageTmp->FleePackage_ModFleeTimer((float)(appTimer.FUN_0084d030() * -1.0));
             float distance = apActor->TESObjectREFR_GetDistanceFromReference(destinationTmp, 0, 0);
             float threshold = 0;
-            if (weapon6->FUN_00425fd0())
+            if (weapon6->TESObjectCELL_GetInterior())
             {
-                threshold = *DAT_011ce570.Setting_Float_00403e20();
+                threshold = *fFleeDistanceInterior_View.Setting_Float_2();
                 aArmed = true;
             }
             else
-                threshold = *DAT_011cf998.Setting_Float_00403e20();
-            if (distance < threshold && apActor->FUN_008b3bb0())
+                threshold = *DAT_011cf998.Setting_Float_2();
+            if (distance < threshold && apActor->Actor_IsPathingComplete())
             {
                 ::Actor* reference = packageTmp->FUN_005e3fc0();
                 bool expired = false;
                 if (countdown <= 0.0)
                     expired = true;
                 else
-                    countdown -= DAT_011f6394.FUN_0084d030();
+                    countdown -= appTimer.FUN_0084d030();
                 if (!reference)
                 {
                     packageTmp->FindTeleportDoor(apActor, destinationTmp);
@@ -2465,11 +2465,11 @@ void FleeUpdate::Process::MiddleHighProcess_ProcessFlee(::Actor* apActor)
                     request.SetInitialPathHeading(apActor->GetCurrentTargetDistance(false));
                     if (apActor->IsCreature())
                         request.SetCantOpenDoors(reinterpret_cast<ActorData*>(apActor->FUN_004181e0())->race.v028());
-                    request.FUN_006d3b00((float)packageTmp->FUN_00676280(apActor));
-                    request.FUN_006d61e0(packageTmp->BuildAvoidNodeArray());
+                    request.FUN_006d3b00((float)packageTmp->TESPackage_GetLocationRadius(apActor));
+                    request.PathingRequest_SetAvoidNodeArray(packageTmp->BuildAvoidNodeArray());
                     request.PathingRequestClosePoint_SetMinDistance(1000.0f);
                     if (reference)
-                        request.FUN_006d1bc0(PathingLocation((TESObjectREFR*)reference));
+                        request.PathingRequest_SetDestination(PathingLocation((TESObjectREFR*)reference));
                     else
                         request.PathingRequest_SetNoDestination();
                     apActor->Actor_SetPathfindingFlee((PathingRequest*)&request);
@@ -2483,10 +2483,10 @@ void FleeUpdate::Process::MiddleHighProcess_ProcessFlee(::Actor* apActor)
                 packageTmp->bhkCharacterControllerCinfo_SetAvoidBox(0);
                 packageTmp->FleePackage_ModFleeTimer((float)(packageTmp->GetField90Float() * -1.0));
             }
-            if (!apActor->FUN_008b3bb0())
+            if (!apActor->Actor_IsPathingComplete())
             {
                 NamedType* type = TESForm_GetFormByNumericID(0x3a);
-                float hour = DAT_011de7b8.FUN_00867da0();
+                float hour = appCalendar.FUN_00867da0();
                 if (hour < FUN_007df1f0())
                     hour += 24.0;
                 float duration = hour - FUN_007df1f0();
@@ -2495,8 +2495,8 @@ void FleeUpdate::Process::MiddleHighProcess_ProcessFlee(::Actor* apActor)
             else
             {
                 packageTmp->bhkCharacterControllerCinfo_SetAvoidBox(1);
-                packageTmp->FleePackage_ModFleeTimer(DAT_011f6394.FUN_0084d030());
-                if (elapsed4 >= *DAT_011cd348.Setting_Float_00403e20())
+                packageTmp->FleePackage_ModFleeTimer(appTimer.FUN_0084d030());
+                if (elapsed4 >= *fFleeIsSafeTimer.Setting_Float_2())
                     v288(apActor, 1);
             }
         }

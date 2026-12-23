@@ -35,12 +35,12 @@ void Clouds::Update(Sky* apSky, float afSecondsPassed)
                 NiColor color = GetPointAt(i);
                 controller->color = NiColorA(color.r, color.g, color.b, 1.0f);
             }
-            speed = m_pWeatherObject->GetCloudLayerSpeed(i, DAT_011cca6c.Float()->f, 0.0f);
+            speed = m_pWeatherObject->GetCloudLayerSpeed(i, fWeatherCloudSpeedMax.Float()->f, 0.0f);
             if (m_pPreviousWeather)
             {
                 speed *= apSky->Sky_GetCurrentWeatherPct();
                 speed += (1.0f - apSky->Sky_GetCurrentWeatherPct()) *
-                         m_pPreviousWeather->GetCloudLayerSpeed(i, DAT_011cca6c.Float()->f, 0.0f);
+                         m_pPreviousWeather->GetCloudLayerSpeed(i, fWeatherCloudSpeedMax.Float()->f, 0.0f);
             }
             delta = apSky->GetFieldCC() * afSecondsPassed * speed;
             AddToFloatArray((unsigned short)i, delta);
@@ -111,7 +111,7 @@ void Clouds::Update(Sky* apSky, float afSecondsPassed)
                 property->SkyShaderProperty_SetBlendValue(0.0f);
             }
         }
-        spClouds[i]->FUN_00450f90(!property || !property->BGSCameraShot_GetImagespaceTarget());
+        spClouds[i]->NiAVObject_SetAppCulled(!property || !property->BGSCameraShot_GetImagespaceTarget());
     }
 }
 
@@ -139,9 +139,9 @@ void Clouds::Initialize(NiNode* apSkyRoot)
         build.children = build.root->NiNode_GetChildCount();
         for (int i = 0; i < build.children; ++i)
         {
-            if (build.root->FUN_0043b4a0(i)->IsGeometry())
+            if (build.root->NiNode_GetAt(i)->IsGeometry())
             {
-                spClouds[i] = (NiGeometry*)build.root->FUN_0043b4a0(i);
+                spClouds[i] = (NiGeometry*)build.root->NiNode_GetAt(i);
                 spRoot->AttachChildInAvailableSlot((NiAVObject*)(NiGeometry*)spClouds[i], true);
                 ++build.layers;
             }

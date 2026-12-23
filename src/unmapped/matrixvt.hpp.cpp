@@ -28,17 +28,17 @@ struct S_00658260_G
     int unk14;
 };
 
-struct S_00658260_A
+struct FR2MatrixVTC_View2 // src: XBOX_DEBUG_PDB 0x8250cb20 (old: S_00658260_A)
 {
-    S_00658260_A(int a, int b);
-    S_00658260_A(const S_00658260_A& o);
-    ~S_00658260_A();
+    FR2MatrixVTC_View2(int a, int b);
+    FR2MatrixVTC_View2(const FR2MatrixVTC_View2& o);
+    ~FR2MatrixVTC_View2();
     void Attach(void* p);
     int unk00;
     int unk04;
 };
 
-struct S_00658260_B
+struct std__Vector_const_iterator // src: XBOX_DEBUG_PDB 0x8286ec48 (confidence: medium) (old: S_00658260_B)
 {
     void Begin(S_00658260_D* d, int v);
     bool Next(S_00658260_F* f);
@@ -55,7 +55,7 @@ struct S_00658260_C
     int unk04;
 };
 
-struct S_00658260_Owner
+struct FR2MatrixVTC_View3 // src: XBOX_RETAIL_PDB 0x8245b030 (old: S_00658260_Owner)
 {
     int unk00;
     int unk04;
@@ -66,25 +66,26 @@ struct S_00658260_Owner
     int m18;
     int m1c;
 
-    void InitB(S_00658260_B* b);
+    void InitB(std__Vector_const_iterator* b);
     S_00658260_F* GetF(S_00658260_F* f);
 
-    S_00658260_A BuildScaledValues(float d);
+    FR2MatrixVTC_View2 FR2MatrixVTC_OperatorMultiply(float d);
 };
 
 // Iterates x over GetF(&info), writes each value times scale into it.Slot(), and returns a copy of a built from m18 and m1c.
 // @fnv 0x00658260
+// src: XBOX_RETAIL_PDB 0x8245b030
 // pdb: FR2MatrixVTC<float>::operator* | BSFaceGenManager.obj | retail, object-file run extension, high
 // pdb params: d
 // pdb locals: dptr, newMat, nd
-S_00658260_A S_00658260_Owner::BuildScaledValues(float d)
+FR2MatrixVTC_View2 FR2MatrixVTC_View3::FR2MatrixVTC_OperatorMultiply(float d)
 {
     S_00658260_F info;
     S_00658260_H obj;
     S_00658260_E arr;
     S_00658260_D ent;
-    S_00658260_B x;
-    S_00658260_A a(m18, m1c);
+    std__Vector_const_iterator x;
+    FR2MatrixVTC_View2 a(m18, m1c);
     S_00658260_G aa;
     S_00658260_C it;
     for (InitB(&x), a.Attach(&it); x.Next(GetF(&info)); x.Begin(&ent, 0), it.Begin(&arr, 0))
@@ -141,16 +142,16 @@ struct A87A0Element
     float& Ref();
 };
 
-class A87A0Matrix
+class FR2MatrixVTC // src: XBOX_DEBUG_PDB 0x8250cb20 (old: A87A0Matrix)
 {
   public:
-    A87A0Matrix(unsigned int uiRows, unsigned int uiCols);
-    A87A0Matrix(const A87A0Matrix& kOther);
-    ~A87A0Matrix();
+    FR2MatrixVTC(unsigned int uiRows, unsigned int uiCols);
+    FR2MatrixVTC(const FR2MatrixVTC& kOther);
+    ~FR2MatrixVTC();
 
     A87A0Element At(unsigned int uiRow, unsigned int uiCol);
 
-    A87A0Matrix FR2MatrixVTC_float_transpose();
+    FR2MatrixVTC FR2MatrixVTC_float_transpose();
 
     int unk00;
     int unk04;
@@ -167,9 +168,9 @@ class A87A0Matrix
 // src: XBOX_DEBUG_PDB 0x006587a0
 // pdb: FR2MatrixVTC<float>::transpose | BSFaceGenManager.obj | debug, call graph (shared callers), high
 // pdb locals: jj, ii, tMat
-A87A0Matrix A87A0Matrix::FR2MatrixVTC_float_transpose()
+FR2MatrixVTC FR2MatrixVTC::FR2MatrixVTC_float_transpose()
 {
-    A87A0Matrix kResult(m_uiCols, m_uiRows);
+    FR2MatrixVTC kResult(m_uiCols, m_uiRows);
     for (unsigned int i = 0; i < m_uiRows; i++)
     {
         for (unsigned int j = 0; j < m_uiCols; j++)

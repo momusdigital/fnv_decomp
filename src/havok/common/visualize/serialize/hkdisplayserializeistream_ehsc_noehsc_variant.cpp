@@ -172,11 +172,11 @@ __forceinline void hkDisplaySerializeIStream::ReadGeometry(hkGeometry* g)
 }
 
 // @fnv 0x00ddada0
-// src: GUESS 0x00ddada0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82adddd8
 // pdb: hkDisplaySerializeIStream::readDisplayGeometry | hkDisplaySerializeIStream.obj | retail, object-file run extension, low
 // pdb params: dg
 // pdb locals: transform, sphere, position, top, bottom, halfExtents, minExtent, maxExtent, axis, perp, normal, center, perpToNormal, extent3, assertBuf, ostr
-void hkDisplaySerializeIStream::UpdateFields_00ddada0(hkDisplayGeometry*& geometry)
+void hkDisplaySerializeIStream::readDisplayGeometry(hkDisplayGeometry*& geometry)
 {
     hkInt8 type = readInt8();
 

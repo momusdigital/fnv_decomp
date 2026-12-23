@@ -12,7 +12,7 @@ public:
     virtual unsigned int ThreadProc();
 
     void __thiscall ForwardCall_00aa6590(int, int);
-    void ExitThread_00ae7ac0();
+    void Exited();
     void Suspended();
 
     BSSemaphore_adf080 doneSemaphore30;

@@ -9,7 +9,7 @@ class NiNode;
 class bhkNiTriStripsShape : public bhkShapeCollection
 {
 public:
-    virtual void BuildDisplayGeometry_00ca6b60(NiNode* apNode, int arDefColor);
+    virtual void BuildDisplayGeometry(NiNode* apNode, int arDefColor);
     virtual void vf56();
     virtual void vf57();
 

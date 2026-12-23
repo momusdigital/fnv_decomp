@@ -71,14 +71,14 @@ struct RendererDataPtr
             p->DecRefCount();
     }
 };
-extern int DAT_0109f4dc;
+extern int Ni2DBuffer_vftable; // src: EXE 0x0109f4dc (old: DAT_0109f4dc)
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00a8f330
 // pdb: Ni2DBuffer::`scalar deleting destructor' | Ni2DBuffer.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Ni2DBuffer::CreateObject
 Ni2DBuffer* __fastcall DestroyNi2DBuffer(Ni2DBuffer* self, int unused, unsigned char flags)
 {
-    *reinterpret_cast<void**>(self) = &DAT_0109f4dc;
+    *reinterpret_cast<void**>(self) = &Ni2DBuffer_vftable;
     reinterpret_cast<RendererDataPtr*>(&self->m_spRendererData)->~RendererDataPtr();
     self->NiRefObject::~NiRefObject();
     if (flags & 1)
@@ -112,7 +112,7 @@ bool Ni2DBuffer::CopySurface(Ni2DBuffer* pkDest, void* pkSrcRect, void* pkDestRe
 // Keep the viewer-string entry point as a helper: Ni2DBuffer declares no override.
 void __fastcall AppendCameraPathEntries(NiObject*, int, StrArr*);
 extern char const* const g_011f603c_arg1;
-char* _FUN_00a7d330(char const*);
+char* NiGetViewerString_2(char const*);
 // Calls the base handler, obtains a string from g_011f603c_arg1, grows pkStrings if full, then stores the string at index m_usSize.
 // @fnv 0x00a8f380
 // pdb: Ni2DBuffer::GetViewerStrings | Ni2DBuffer.obj | retail, object-file run extension, low
@@ -121,7 +121,7 @@ char* _FUN_00a7d330(char const*);
 void __fastcall AppendBufferString(Ni2DBuffer* self, int unused, StrArr* pkStrings)
 {
     AppendCameraPathEntries(self, unused, pkStrings);
-    char* pcStr = _FUN_00a7d330(g_011f603c_arg1);
+    char* pcStr = NiGetViewerString_2(g_011f603c_arg1);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMaxSize;
     if (uiSize >= uiMax)

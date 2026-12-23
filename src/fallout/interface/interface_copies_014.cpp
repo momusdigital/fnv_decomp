@@ -40,12 +40,12 @@ bool Twin_00a25fc0::IsWorldSpaceEnabled(TESWorldSpace* apSpace)
     return false;
 }
 
-struct Twin_00af4390 : public InterfaceInterfaceView
+struct ArchiveManager_View : public InterfaceInterfaceView // src: XBOX_DEBUG_PDB 0x82ff3b38 (old: Twin_00af4390)
 {
     static bool IsWorldSpaceEnabled(TESWorldSpace* apSpace);
 };
 // @fnv 0x00af4390
-bool Twin_00af4390::IsWorldSpaceEnabled(TESWorldSpace* apSpace)
+bool ArchiveManager_View::IsWorldSpaceEnabled(TESWorldSpace* apSpace)
 {
     (void)apSpace;
     return false;

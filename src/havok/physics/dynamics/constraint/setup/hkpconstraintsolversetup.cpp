@@ -171,8 +171,8 @@ hkpVelocityAccumulator* __cdecl hkRigidMotionUtilApplyForcesAndBuildAccumulators
                                                  hkpVelocityAccumulator* accumulatorsOut);
 
 // @fnv 0x00d88670
-// src: GUESS 0x00d88670 (confidence: low)
-void __cdecl hkpConstraintSolverResources_ProcessEntries_00d88670(hkpConstraintSolverResources& kResources, hkpEntity* const* ppkEntities,
+// src: XBOX_RETAIL_PDB 0x82a7afd8
+void __cdecl hkpConstraintSolverSetup_internalAddAccumulators(hkpConstraintSolverResources& kResources, hkpEntity* const* ppkEntities,
                           unsigned int uiNumEntities)
 {
     if (!uiNumEntities)

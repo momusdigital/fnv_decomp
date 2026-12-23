@@ -45,8 +45,8 @@ public:
     NiFixedString* GetObjectName();
 };
 
-extern const NiRTTI g_012031b8;
-extern const NiRTTI DAT_011f36bc;
+extern const NiRTTI NiBSBoneLODController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdc8 (old: g_012031b8)
+extern const NiRTTI NiMultiTargetTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c44 (old: DAT_011f36bc)
 // The shared transform controller lacks this animation-update member.
 class AnimationInterpolatorNode : public NiMultiTargetTransformController
 {
@@ -113,13 +113,13 @@ bool BSAnimGroupSequence::Deactivate(float afEaseOutTime, bool abTransition)
         case 24:
         case 25: {
             NiTimeController* controller =
-                m_pkAccumulationRoot->GetController(&g_012031b8);
+                m_pkAccumulationRoot->GetController(&NiBSBoneLODController_ms_RTTI);
             if (controller)
             {
                 BGSCameraPath* state = reinterpret_cast<BGSCameraPath*>(controller);
                 if (state->GetPrevPath())
                 {
-                    controller = m_pkAccumulationRoot->GetParent()->GetController(&DAT_011f36bc);
+                    controller = m_pkAccumulationRoot->GetParent()->GetController(&NiMultiTargetTransformController_ms_RTTI);
                     if (controller)
                         static_cast<AnimationInterpolatorNode*>(controller)
                             ->BSTransCon_UpdateAllButTarget(m_fLastTime, true);
@@ -154,16 +154,16 @@ float BSAnimGroupSequence::GetScaledTime(float afTime)
     default:
         return 0.0f;
     }
-    return ComputeScaledTime_00a30970(afTime + m_fSequenceOffset, true);
+    return NiControllerSequence_ComputeScaledTime(afTime + m_fSequenceOffset, true);
 }
 
 // Reads a time, a byte, and three ints from the buffer, stores fTime minus fBase into f48, sets f4c and f50 to -DAT_01023850, then calls FUN_004eec60 with fBase.
 // @fnv 0x004efd10
-// src: COMMUNITY 0x004efd10
+// src: XBOX_RETAIL_PDB 0x8231ac68 (was COMMUNITY)
 // pdb: BSAnimGroupSequence::LoadGame | BSAnimGroupSequence.obj | retail, object-file run extension, high
 // pdb params: afTime
 // pdb locals: foffset
-void BSAnimGroupSequence::LoadGameBGS_004efd10(BGSLoadFormBuffer* apLoadGameBuffer, float afTime)
+void BSAnimGroupSequence::BSAnimGroupSequence_LoadGame_2(BGSLoadFormBuffer* apLoadGameBuffer, float afTime)
 {
     float fTime = 0.0f;
     apLoadGameBuffer->ReadTypedData(&fTime, 4u);
@@ -198,10 +198,10 @@ NiObject* __thiscall BSAnimGroupSequence::CreateClone(CloningProcess* arCloneDat
 }
 
 // @fnv 0x004eec40
-// src: XBOX_PDB 0x004eec40
+// src: XBOX_RETAIL_PDB 0x8231a898 (was XBOX_PDB)
 // pdb: BSAnimGroupSequence::GetViewerStrings | BSAnimGroupSequence.obj | debug, vtable slot, medium
 // pdb params: pkStrings
-void BSAnimGroupSequence::GetViewerStrings_004eec40(NiTPrimitiveArray<const char*>* pkStrings)
+void BSAnimGroupSequence::BSAnimGroupSequence_GetViewerStrings(NiTPrimitiveArray<const char*>* pkStrings)
 {
     NiControllerSequence::AddViewerStrings(pkStrings);
 }
@@ -235,12 +235,12 @@ unsigned short BSAnimGroupSequence_GetSequenceSaveSize()
 }
 
 // @fnv 0x004efb20
-// src: COMMUNITY 0x004efb20
+// src: XBOX_RETAIL_PDB 0x8231a9e8 (was COMMUNITY)
 // pdb: BSAnimGroupSequence::SaveGame | BSAnimGroupSequence.obj | retail, call graph (shared callers), medium
 // pdb note: debug build links it to TESSaveLoadGame::EndianConvert
 // pdb params: afTime
 // pdb locals: foffset
-void BSAnimGroupSequence::SaveGameTES_004efb20(float afTime)
+void BSAnimGroupSequence::BSAnimGroupSequence_SaveGame(float afTime)
 {
     float foffset = m_fSequenceOffset + afTime;
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&foffset, 4u);
@@ -266,9 +266,9 @@ bool BSAnimGroupSequence::AttachToOwner(NiAVObject* target, int argument)
 unsigned short __cdecl BSAnimGroupSequence_GetSequenceSaveSize();
 
 // @fnv 0x004efb10
-// src: XBOX_PDB 0x004efb10
+// src: XBOX_DEBUG_PDB 0x82634ec8 (was XBOX_PDB)
 // pdb: BSAnimGroupSequence::GetSaveSize | BSAnimGroupSequence.obj | debug, call graph, high
-unsigned short __thiscall BSAnimGroupSequence::GetSaveSize_004efb10()
+unsigned short __thiscall BSAnimGroupSequence::BSAnimGroupSequence_GetSaveSize()
 {
     return BSAnimGroupSequence_GetSequenceSaveSize();
 }
@@ -310,10 +310,11 @@ void __cdecl NiControllerSequence_CreateSequenceFromFile(int, int, GO*);
 
 // Constructs a sequence from the cloned object returned in value, then assigns it to target.
 // @fnv 0x004eeb60
+// src: XBOX_RETAIL_PDB 0x8231b958
 // pdb: BSAnimGroupSequence::CreateSequenceFromFile | BSAnimGroupSequence.obj | debug, object-file gap fill, medium
 // pdb params: kStream, uiIndex, aspControllerSequence
 // pdb locals: spSequence
-void __cdecl AssignNewObjectFromValue(int arg1, int arg2, GO* target)
+void __cdecl BSAnimGroupSequence_CreateSequenceFromFile(int arg1, int arg2, GO* target)
 {
     {
         GO value(0);
@@ -325,11 +326,11 @@ void __cdecl AssignNewObjectFromValue(int arg1, int arg2, GO* target)
 }
 
 // @fnv 0x004efbc0
-// src: XBOX_PDB 0x004efbc0
+// src: XBOX_RETAIL_PDB 0x8231aab0 (was XBOX_PDB)
 // pdb: BSAnimGroupSequence::LoadGame | BSAnimGroupSequence.obj | retail, object-file gap fill, high
 // pdb params: afTime
 // pdb locals: foffset
-void BSAnimGroupSequence::LoadGame_004efbc0(float afTime)
+void BSAnimGroupSequence::BSAnimGroupSequence_LoadGame(float afTime)
 {
     float loadedValue;
 
@@ -367,7 +368,7 @@ void BSAnimGroupSequence::ValidateTargets()
     for (unsigned int index = 0; index < m_uiNumControlledBlocks; index++)
     {
         NiControllerSequence__IDTag* tag = &m_pkIDTags[index];
-        if (!object->vf38()->GetObjectByName(*tag->GetObjectName()))
+        if (!object->PrintInfo()->GetObjectByName(*tag->GetObjectName()))
         {
             root->AddNamedAVObject(*tag->GetObjectName(), 0);
             m_pInterpArray[index].m_spInterpController = static_cast<NiInterpController*>(0);
@@ -427,8 +428,8 @@ bool __cdecl BSAnimGroupSequence_PlaySounds(NiControllerSequence* apSeq, TESObje
                 wrapped5 = true;
             unsigned int count8 = 0;
             TimedTextEntry* keys2 = 0;
-            if (apSeq->GetName_00700300())
-                keys2 = apSeq->GetName_00700300()->GetKeys(&count8);
+            if (apSeq->Tile_GetName())
+                keys2 = apSeq->Tile_GetName()->GetKeys(&count8);
             for (unsigned int index = 0; index < count8; index++)
             {
                 char* text_2 = (char*)(const char*)keys2[index].Text();

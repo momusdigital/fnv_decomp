@@ -82,10 +82,10 @@ struct ShaderParamArray
     __declspec(noalias) void SetAt(unsigned int idx, ImageSpaceEffectParam* const& val);
 };
 
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 
 extern const float DAT_011add48[16];
-extern float DAT_012023e0;
+extern float fRenderDepthMaxDepth; // src: XBOX_RETAIL_PDB 0x830359a8 (confidence: medium) (old: DAT_012023e0)
 extern float DAT_01013d84;
 extern float DAT_01013974;
 
@@ -105,7 +105,7 @@ struct EffectSource
     TextureArray textures;
 };
 
-// These calls bind to ImageSpaceEffect methods: SetTextureArraySize 0x00ba3f90, SetTexture 0x00ba3c70.
+// These calls bind to ImageSpaceEffect methods: ImageSpaceEffect_SetEffectCount 0x00ba3f90, SetTexture 0x00ba3c70.
 // Retained locally because include/ImageSpaceEffect.h is not available.
 // pdb: class ImageSpaceEffect, size 0x58 (here 0x1c), 7 members
 struct ImageSpaceEffect
@@ -118,7 +118,7 @@ struct ImageSpaceEffect
     int unk14;
     ShaderParamArray params;
 
-    void SetTextureArraySize(int aiCount);
+    void ImageSpaceEffect_SetEffectCount(int aiCount);
     void SetTexture(int idx, void* tex, ImageSpaceEffectParam* param, int mode);
     void SetPass3(int a, int b, int c);
     void SetPass5(int a, int b, int c, int d, int e);
@@ -131,9 +131,9 @@ struct ImageSpaceEffect
 // @fnv 0x00bd6bb0
 void ImageSpaceEffect::SetupShaderPasses(EffectSource* apSource, int unused)
 {
-    SetTextureArraySize(4);
-    float width = DAT_011f9508->GetDefaultRT()->Unk_23(0);
-    float height = reinterpret_cast<unsigned int>(DAT_011f9508->GetDefaultRT()->vf36(0));
+    ImageSpaceEffect_SetEffectCount(4);
+    float width = BSShaderManager_pRenderer->GetDefaultRT()->Unk_23(0);
+    float height = reinterpret_cast<unsigned int>(BSShaderManager_pRenderer->GetDefaultRT()->vf36(0));
     {
         ImageSpaceShaderParam* param = new ImageSpaceShaderParam;
         param->SetSizeEx(0, 0x18);
@@ -150,7 +150,7 @@ void ImageSpaceEffect::SetupShaderPasses(EffectSource* apSource, int unused)
     {
         ImageSpaceShaderParam* param = new ImageSpaceShaderParam;
         param->SetSizeEx(0, 3);
-        param->SetReferenceVector(0, 1.0f, DAT_01013974, DAT_01013d84, DAT_012023e0);
+        param->SetReferenceVector(0, 1.0f, DAT_01013974, DAT_01013d84, fRenderDepthMaxDepth);
         param->bFlag56 = false;
         params.SetAt(2, param);
         SetPass7(2, 1, 2, 4, 0, 1, 0);
@@ -159,7 +159,7 @@ void ImageSpaceEffect::SetupShaderPasses(EffectSource* apSource, int unused)
     {
         ImageSpaceShaderParam* param = new ImageSpaceShaderParam;
         param->SetSizeEx(0, 4);
-        param->SetReferenceVector(0, 1.0f, DAT_01013974, DAT_01013d84, DAT_012023e0);
+        param->SetReferenceVector(0, 1.0f, DAT_01013974, DAT_01013d84, fRenderDepthMaxDepth);
         param->bFlag56 = false;
         params.SetAt(3, param);
         SetPass9(3, 1, 2, 4, 5, 0, 1, 0, 0);

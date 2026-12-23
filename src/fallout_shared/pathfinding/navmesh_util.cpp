@@ -98,9 +98,10 @@ NiPoint3 NavMesh::GetPlaneNormal(unsigned short apTriangle)
 
 // Wraps a NavMesh pointer in a NiPointer<NavMesh> and returns it.
 // @fnv 0x00464fc0
+// src: XBOX_DEBUG_PDB 0x8254bf18
 // pdb: NavMeshPtr::MakeNavMeshPtr | TESDataHandler.obj | debug, call graph, high
 // pdb params: apNavMesh
-NiPointer<NavMesh> MakeNavMeshPointer(NavMesh* apNavMesh)
+NiPointer<NavMesh> NavMeshPtr_MakeNavMeshPtr(NavMesh* apNavMesh)
 {
     return NiPointer<NavMesh>(apNavMesh);
 }
@@ -232,7 +233,7 @@ unsigned short& FUN_005eeda0_this::GetBufferEntry(unsigned int aiIndex)
 
 extern int DAT_010159d4;
 
-struct Dummy0042f800
+struct BSSimpleArray_View6 // src: XBOX_DEBUG_PDB 0x824e4c48 (old: Dummy0042f800)
 {
     void FUN_0042fcb0(int, int);
 };
@@ -243,7 +244,7 @@ struct Dummy0042f800
 void* __fastcall BSSimpleArray_unsigned_short_1024_BSSimpleArray(int** pThis)
 {
     *pThis = &DAT_010159d4;
-    reinterpret_cast<Dummy0042f800*>(pThis)->FUN_0042fcb0(0, 0);
+    reinterpret_cast<BSSimpleArray_View6*>(pThis)->FUN_0042fcb0(0, 0);
     return pThis;
 }
 
@@ -276,12 +277,12 @@ FUN_00698580_S* FUN_00698580_S::Segment_Segment(const NiPoint3* p, const NiPoint
 }
 
 void __stdcall compiler_vector_constructor_iterator(void*, unsigned int, int, void*);
-void FUN_006d5320();
+void TeleportLink_Constructor();
 
 // @fnv 0x006985c0
 void* __fastcall ConstructWithVector(void* apObject)
 {
-    compiler_vector_constructor_iterator((char*)apObject + 4, 0x10, 2, &FUN_006d5320);
+    compiler_vector_constructor_iterator((char*)apObject + 4, 0x10, 2, &TeleportLink_Constructor);
     return apObject;
 }
 
@@ -341,34 +342,36 @@ struct Sub
     Sub();
     ~Sub();
 };
-struct FUN_00699450_S
+struct TaskPortalSwap_View2 // src: XBOX_DEBUG_PDB 0x828dd200 (old: FUN_00699450_S)
 {
     Sub a;
     Sub b;
-    FUN_00699450_S();
+    TaskPortalSwap_View2();
 };
 // Constructs the object by default-constructing its two Sub members.
 // @fnv 0x00699450
+// src: XBOX_DEBUG_PDB 0x828dd200
 // pdb: TaskPortalSwap::TaskPortalSwap | NavMesh_Util.obj | debug, object-file gap fill, medium
-FUN_00699450_S::FUN_00699450_S()
+TaskPortalSwap_View2::TaskPortalSwap_View2()
 {}
 
-struct FUN_0069af60
+struct BSSimpleArray_View266 // src: XBOX_DEBUG_PDB 0x828df668 (old: FUN_0069af60)
 {
     int pad[4];
-    ~FUN_0069af60();
+    ~BSSimpleArray_View266();
 };
 
-struct FUN_006994b0
+struct TaskPortalSwap_View3 // src: XBOX_DEBUG_PDB 0x828dd238 (old: FUN_006994b0)
 {
-    FUN_0069af60 a;
-    FUN_0069af60 b;
-    ~FUN_006994b0();
+    BSSimpleArray_View266 a;
+    BSSimpleArray_View266 b;
+    ~TaskPortalSwap_View3();
 };
 
 // @fnv 0x006994b0
+// src: XBOX_DEBUG_PDB 0x828dd238
 // pdb: TaskPortalSwap::~TaskPortalSwap | NavMesh_Util.obj | debug, call graph, medium
-FUN_006994b0::~FUN_006994b0()
+TaskPortalSwap_View3::~TaskPortalSwap_View3()
 {}
 
 // @fnv 0x0069a660
@@ -391,7 +394,7 @@ NavMeshEdgeData::NavMeshEdgeData(NavMesh* apNavMesh, unsigned short ausTriangle,
     m_iEdgeIndex = aiEdgeIndex;
 }
 
-struct FUN_0069a700_shell : public NavMeshTriangleHandle
+struct NavMeshPOVEdge : public NavMeshTriangleHandle // src: XBOX_DEBUG_PDB 0x828de508 (old: FUN_0069a700_shell)
 {
     void NavMeshPOVEdge_Set(void*);
 };
@@ -401,15 +404,15 @@ struct FUN_0069a700_shell : public NavMeshTriangleHandle
 // src: COMMUNITY 0x0069a700
 // pdb: NavMeshPOVEdge::Set | NavMesh_Util.obj | debug, upstream name already matches, high
 // pdb params: aEdge
-void FUN_0069a700_shell::NavMeshPOVEdge_Set(void* aEdge)
+void NavMeshPOVEdge::NavMeshPOVEdge_Set(void* aEdge)
 {
     *(unsigned short*)this =
         ((*(unsigned short*)((char*)aEdge + 4) & 0x3fff) | ((*(unsigned short*)((char*)aEdge + 8) & 3) << 14));
 }
 
-extern int DAT_0106b1b8;
+extern int BSSimpleArray_vftable_24; // src: EXE 0x0106b1b8 (old: DAT_0106b1b8)
 
-struct Dummy_0069af30
+struct BSSimpleArray_View56 // src: XBOX_DEBUG_PDB 0x828e0330 (old: Dummy_0069af30)
 {
     void* vtable;
     void ResetAndWrite(int, int);
@@ -419,16 +422,16 @@ struct Dummy_0069af30
 // @fnv 0x0069af30
 // src: XBOX_PDB 0x0069af30
 // pdb: BSSimpleArray<NavMeshEdgeHandle,1024>::BSSimpleArray<NavMeshEdgeHandle,1024> | NavMesh_Util.obj | debug, object-file run extension, low
-Dummy_0069af30* __fastcall BSSimpleArray_NavMeshEdgeHandle_1024_BSSimpleArray_NavMeshEdgeHandle_1024(Dummy_0069af30* pThis)
+BSSimpleArray_View56* __fastcall BSSimpleArray_NavMeshEdgeHandle_1024_BSSimpleArray_NavMeshEdgeHandle_1024(BSSimpleArray_View56* pThis)
 {
-    pThis->vtable = &DAT_0106b1b8;
+    pThis->vtable = &BSSimpleArray_vftable_24;
     pThis->ResetAndWrite(0, 0);
     return pThis;
 }
 
-extern int DAT_0106b1b8;
+extern int BSSimpleArray_vftable_24; // src: EXE 0x0106b1b8 (old: DAT_0106b1b8)
 
-class GlobalObject_00869f00
+class BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
   public:
     void Clear(bool);
@@ -437,13 +440,13 @@ class GlobalObject_00869f00
 // @fnv 0x0069af60
 // src: XBOX_DEBUG_PDB 0x0069af60
 // pdb: BSSimpleArray<NavMeshEdgeHandle,1024>::~BSSimpleArray<NavMeshEdgeHandle,1024> | NavMesh_Util.obj | debug, call graph (shared callers), high
-void __fastcall BSSimpleArray_NavMeshEdgeHandle_1024_dtor(GlobalObject_00869f00* apObject)
+void __fastcall BSSimpleArray_NavMeshEdgeHandle_1024_dtor(BSSimpleArray_View* apObject)
 {
-    *(int**)apObject = &DAT_0106b1b8;
+    *(int**)apObject = &BSSimpleArray_vftable_24;
     apObject->Clear(true);
 }
 
-struct FUN_0069b030_S
+struct BSSimpleArray_View15 // src: XBOX_DEBUG_PDB 0x828df820 (old: FUN_0069b030_S)
 {
     int pad;
     TwoIntRecord* data;
@@ -455,7 +458,7 @@ struct FUN_0069b030_S
 // pdb: BSSimpleArray<NavMeshClosedDoorInfo,1024>::Add | NavMesh_Util.obj | debug, call graph, high
 // pdb params: aValue
 // pdb locals: iindex
-unsigned int FUN_0069b030_S::Append(const TwoIntRecord* aValue)
+unsigned int BSSimpleArray_View15::Append(const TwoIntRecord* aValue)
 {
     unsigned int i = BSSimpleArray_NiPoint2_1024_AddUninitialized();
     ConstructPairCells(&data[i], 1);
@@ -463,7 +466,7 @@ unsigned int FUN_0069b030_S::Append(const TwoIntRecord* aValue)
     return i;
 }
 
-struct FUN_0069b310_S
+struct BSSimpleArray_View7 // src: XBOX_DEBUG_PDB 0x82d4b350 (old: FUN_0069b310_S)
 {
     int pad;
     NavMeshEdgeData* data;
@@ -476,7 +479,7 @@ struct FUN_0069b310_S
 // pdb: BSSimpleArray<FastNavMeshEdgeHandle,1024>::Add | NavMesh_Util.obj | debug, object-file run extension, low
 // pdb params: aValue
 // pdb locals: iindex
-unsigned int FUN_0069b310_S::AppendElement(const NavMeshEdgeData* apElement)
+unsigned int BSSimpleArray_View7::AppendElement(const NavMeshEdgeData* apElement)
 {
     unsigned int i = BSSimpleArray_NiPoint3_1024_AddUninitialized();
     ConstructBounds(&data[i], 1);
@@ -487,7 +490,7 @@ unsigned int FUN_0069b310_S::AppendElement(const NavMeshEdgeData* apElement)
 float __cdecl cos(float);
 float __cdecl sin_004e44b0(float);
 
-struct FUN_006a04e0_helper : public SineCosine
+struct AngleSinCos_View2 : public SineCosine // src: XBOX_DEBUG_PDB 0x828eb000 (old: FUN_006a04e0_helper)
 {
     void* SetFromAngle(float afAngle);
 };
@@ -496,7 +499,7 @@ struct FUN_006a04e0_helper : public SineCosine
 // @fnv 0x006a04e0
 // pdb: AngleSinCos::AngleSinCos | NavMeshPOVSearch.obj | debug, call graph (shared callers), medium
 // pdb params: afAngle
-void* FUN_006a04e0_helper::SetFromAngle(float afAngle)
+void* AngleSinCos_View2::SetFromAngle(float afAngle)
 {
     ((float*)this)[0] = cos(afAngle);
     ((float*)this)[1] = sin_004e44b0(afAngle);
@@ -525,13 +528,14 @@ struct IW
 {
     int v;
 };
-bool __cdecl NavMeshMath_Find2DIntersection_006b9e90(NiP2*, NiP2*, int, int, int);
+bool __cdecl NavMeshMath_Find2DIntersection_3(NiP2*, NiP2*, int, int, int);
 // Builds the triangle's three 2D vertices and returns the first edge index (skipping edge) for which FUN_006b9e90 succeeds, else -1.
 // @fnv 0x00698060
+// src: XBOX_DEBUG_PDB 0x828dacf8
 // pdb: NavMesh::FindInterectingEdge | NavMesh_Util.obj | debug, object-file gap fill, medium
 // pdb params: ausTri, aIgnoreEdge, aStartPoint, aEndPoint, apReturnIntersection
 // pdb locals: edgeVerts2D, vert, i, j
-int __fastcall FindTriangleEdge(NavMesh* self, USW usTri, IW iSkipEdge, IW a3, IW a4, IW a5)
+int __fastcall NavMesh_FindInterectingEdge(NavMesh* self, USW usTri, IW iSkipEdge, IW a3, IW a4, IW a5)
 {
     NiP2 verts[3];
     NiPoint3 pt;
@@ -548,7 +552,7 @@ int __fastcall FindTriangleEdge(NavMesh* self, USW usTri, IW iSkipEdge, IW a3, I
         int k = j + 1;
         if (k == 3)
             k = 0;
-        if (NavMeshMath_Find2DIntersection_006b9e90(&verts[j], &verts[k], a3.v, a4.v, a5.v))
+        if (NavMeshMath_Find2DIntersection_3(&verts[j], &verts[k], a3.v, a4.v, a5.v))
             return j;
     }
     return -1;
@@ -635,12 +639,13 @@ struct DtorStandIn
 };
 struct DelStandIn
 {
-    void* FUN_0069a7a0(unsigned int flags);
+    void* POVVertexData_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this object, frees it with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0069a7a0
+// src: XBOX_DEBUG_PDB 0x828de648
 // pdb: POVVertexData::`scalar deleting destructor' | NavMesh_Util.obj | debug, object-file gap fill, medium
-void* DelStandIn::FUN_0069a7a0(unsigned int flags)
+void* DelStandIn::POVVertexData_ScalarDeletingDestructor(unsigned int flags)
 {
     ((DtorStandIn*)this)->FUN_0083dec0();
     if (flags & 1)
@@ -661,9 +666,9 @@ struct NavMeshTriList : public BSSimpleArray<unsigned short>
 
 
 float __cdecl BSMIN(float a, float b);
-float __cdecl BSMAX_00404010(float a, float b);
-NiPoint3 __cdecl NiPoint3_TransformByMatrix3(const NiPoint3& arPt, const float* apRot);
-bool __cdecl DoBoundsOverlap(const NiPoint3& a, const NiPoint3& b, const NiPoint3& c, const NiPoint3& d);
+float __cdecl BSMAX_2(float a, float b);
+NiPoint3 __cdecl OperatorMultiply_2(const NiPoint3& arPt, const float* apRot);
+bool __cdecl Pathing_DoAABBsOverlap(const NiPoint3& a, const NiPoint3& b, const NiPoint3& c, const NiPoint3& d);
 bool __cdecl NavMeshObstacleManager_IsPointInBox(const NiPoint3& aPoint, const NiPointer<ObstacleData>& aBox, float afMaxHeightAbove, float afMaxHeightBelow);
 bool __cdecl NavMeshMath_Find2DIntersection(const NiPoint3& a, const NiPoint3& b, const NiPoint3& c, const NiPoint3& d);
 extern const float DAT_01015f5c;
@@ -719,13 +724,13 @@ void NavMesh::GetOverlappedTriangleList(const NiPointer<ObstacleData>& apObstacl
                         wtriMin.x = BSMIN(wtriMin.x, vertLocation->x);
                         wtriMin.y = BSMIN(wtriMin.y, vertLocation->y);
                         wtriMin.z = BSMIN(wtriMin.z, vertLocation->z);
-                        wtriMax.x = BSMAX_00404010(wtriMax.x, vertLocation->x);
-                        wtriMax.y = BSMAX_00404010(wtriMax.y, vertLocation->y);
-                        wtriMax.z = BSMAX_00404010(wtriMax.z, vertLocation->z);
+                        wtriMax.x = BSMAX_2(wtriMax.x, vertLocation->x);
+                        wtriMax.y = BSMAX_2(wtriMax.y, vertLocation->y);
+                        wtriMax.z = BSMAX_2(wtriMax.z, vertLocation->z);
                     }
                     wtriMax.z += 128.0;
 
-                    if (!DoBoundsOverlap(reinterpret_cast<const NiPoint3*>(apObstacle->pad58)[0] - afFudge, reinterpret_cast<const NiPoint3*>(apObstacle->pad58)[1] + afFudge, wtriMin,
+                    if (!Pathing_DoAABBsOverlap(reinterpret_cast<const NiPoint3*>(apObstacle->pad58)[0] - afFudge, reinterpret_cast<const NiPoint3*>(apObstacle->pad58)[1] + afFudge, wtriMin,
                                          wtriMax))
                         continue;
 
@@ -748,10 +753,10 @@ void NavMesh::GetOverlappedTriangleList(const NiPointer<ObstacleData>& apObstacl
                             unsigned int triw = triv + 1;
                             if (triw == 3)
                                 triw = 0;
-                            NiPoint3 vert1 = NiPoint3_TransformByMatrix3(GetVertex_0068f0a0(ptri->GetVert_005582d0(triv)) -
+                            NiPoint3 vert1 = OperatorMultiply_2(GetVertex_0068f0a0(ptri->GetVert_005582d0(triv)) -
                                                               apObstacle->kTranslate,
                                                           (const float*)apObstacle->acRotate);
-                            NiPoint3 vert2 = NiPoint3_TransformByMatrix3(GetVertex_0068f0a0(ptri->GetVert_005582d0(triw)) -
+                            NiPoint3 vert2 = OperatorMultiply_2(GetVertex_0068f0a0(ptri->GetVert_005582d0(triw)) -
                                                               apObstacle->kTranslate,
                                                           (const float*)apObstacle->acRotate);
                             for (unsigned int boxv = 0; boxv < 4; boxv++)
@@ -1077,7 +1082,7 @@ void NavMesh::BuildPortalPOVs()
     }
 }
 
-extern "C" void __cdecl NavMeshMath_Find2DIntersection_006ba010(const NiPoint2& a, const NiPoint2& b, const NiPoint2& c, const NiPoint2& d);
+extern "C" void __cdecl NavMeshMath_Find2DIntersection_4(const NiPoint2& a, const NiPoint2& b, const NiPoint2& c, const NiPoint2& d);
 
 // @fnv 0x00696540
 // src: XBOX_PDB 0x00696540
@@ -1087,7 +1092,7 @@ extern "C" void __cdecl NavMeshMath_Find2DIntersection_006ba010(const NiPoint2& 
 void NavMeshMath_Find2DIntersection(const NiPoint3* aSegment1Start, const NiPoint3* aSegment2Start, const NiPoint3* aSegment1End,
                   const NiPoint3* aSegment2End)
 {
-    NavMeshMath_Find2DIntersection_006ba010(NiPoint2(aSegment1Start->x, aSegment1Start->y), NiPoint2(aSegment2Start->x, aSegment2Start->y),
+    NavMeshMath_Find2DIntersection_4(NiPoint2(aSegment1Start->x, aSegment1Start->y), NiPoint2(aSegment2Start->x, aSegment2Start->y),
                  NiPoint2(aSegment1End->x, aSegment1End->y), NiPoint2(aSegment2End->x, aSegment2End->y));
 }
 
@@ -1129,17 +1134,17 @@ void Obj00696a10::GetVectors(Vec00696a10* pVec1, Vec00696a10* pVec2)
 
 struct Holder
 {
-    void FUN_004a3c90(Holder*);
-    Holder* hkpShapeRayCastCollectorOutput_hkpShapeRayCastCollectorOutput_00696ca0(Holder*);
+    void hkVector4_Constructor(Holder*);
+    Holder* hkpShapeRayCastCollectorOutput_Constructor(Holder*);
 };
-// Copies the float at offset 0x10, the int at 0x14 and the 64-bit value at 0x18 from p into this after calling FUN_004a3c90, then returns this.
+// Copies the float at offset 0x10, the int at 0x14 and the 64-bit value at 0x18 from p into this after calling hkVector4_Constructor, then returns this.
 // @fnv 0x00696ca0
-// src: XBOX_PDB 0x00696ca0
+// src: XBOX_DEBUG_PDB 0x828d7c80 (was XBOX_PDB)
 // pdb: hkpShapeRayCastCollectorOutput::hkpShapeRayCastCollectorOutput | NavMesh_Util.obj | debug, object-file run extension, low
 // pdb params: __that
-Holder* Holder::hkpShapeRayCastCollectorOutput_hkpShapeRayCastCollectorOutput_00696ca0(Holder* apSource)
+Holder* Holder::hkpShapeRayCastCollectorOutput_Constructor(Holder* apSource)
 {
-    this->FUN_004a3c90(apSource);
+    this->hkVector4_Constructor(apSource);
     *(float*)((char*)this + 0x10) = *(float*)((char*)apSource + 0x10);
     *(int*)((char*)this + 0x14) = *(int*)((char*)apSource + 0x14);
     *(__int64*)((char*)this + 0x18) = *(__int64*)((char*)apSource + 0x18);
@@ -1158,7 +1163,7 @@ bool NavMesh::IsLocationOnNavMesh(const NiPoint3& aPos, FindTriangleForLocationF
         return false;
 }
 
-struct Dummy698030
+struct NavMeshTriangle_View // src: XBOX_DEBUG_PDB 0x828dac80 (old: Dummy698030)
 {
     int _p[3];
     unsigned int f12;
@@ -1170,7 +1175,7 @@ struct Dummy698030
 // pdb: NavMeshTriangle::GetEdgeCover | NavMesh_Util.obj | debug, upstream name already matches, high
 // pdb params: aiEdge
 // pdb locals: ioffset, ishifted
-unsigned int Dummy698030::NavMeshTriangle_GetEdgeCover(unsigned short aiEdge)
+unsigned int NavMeshTriangle_View::NavMeshTriangle_GetEdgeCover(unsigned short aiEdge)
 {
     unsigned int result;
     {
@@ -1180,17 +1185,17 @@ unsigned int Dummy698030::NavMeshTriangle_GetEdgeCover(unsigned short aiEdge)
     return result & 0xF;
 }
 
-struct FUN_00698300_shell
+struct NavMesh_FIEResult // src: XBOX_DEBUG_PDB 0x828db128 (old: FUN_00698300_shell)
 {
     void _ref_006815c0();
-    FUN_00698300_shell* NavMesh_FIEResult_ctor();
+    NavMesh_FIEResult* NavMesh_FIEResult_ctor();
 };
 // @fnv 0x00698300
 // src: XBOX_DEBUG_PDB 0x00698300
 // pdb: NavMesh::FIEResult::FIEResult | NavMesh_Util.obj | debug, call graph, high
-FUN_00698300_shell* FUN_00698300_shell::NavMesh_FIEResult_ctor()
+NavMesh_FIEResult* NavMesh_FIEResult::NavMesh_FIEResult_ctor()
 {
-    ((FUN_00698300_shell*)((char*)this + 8))->_ref_006815c0();
+    ((NavMesh_FIEResult*)((char*)this + 8))->_ref_006815c0();
     return this;
 }
 
@@ -1225,7 +1230,7 @@ unsigned int MaxUnsigned(unsigned int auiValue, unsigned short ausValue)
     return c;
 }
 
-struct S0069afb0
+struct NiTMapBase_View257 // src: XBOX_DEBUG_PDB 0x828df758 (old: S0069afb0)
 {
     int NiTMapBase_DFALL_NiTMapItem_unsigned_short_NiPointer_ObstacleData_unsigned_short_NiPointer_ObstacleData_GetAt(unsigned short, int);
 };
@@ -1237,7 +1242,7 @@ struct S0069afb0
 // pdb params: ausTriangle, spRetObstacle
 int __fastcall NavMesh_GetObstacleForTriangle(NavMesh* self, USW a, IW b)
 {
-    return reinterpret_cast<S0069afb0*>(self->pTriangleToObstacleMap)->NiTMapBase_DFALL_NiTMapItem_unsigned_short_NiPointer_ObstacleData_unsigned_short_NiPointer_ObstacleData_GetAt(a.v, b.v);
+    return reinterpret_cast<NiTMapBase_View257*>(self->pTriangleToObstacleMap)->NiTMapBase_DFALL_NiTMapItem_unsigned_short_NiPointer_ObstacleData_unsigned_short_NiPointer_ObstacleData_GetAt(a.v, b.v);
 }
 
 // Exe 0x00699a30: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
@@ -1282,22 +1287,23 @@ bool NavMesh::Navmesh_RemoveClosedDoor(unsigned int doorID)
     return true;
 }
 
-struct FUN_0069b2f0
+struct BSSimpleArray_View267 // src: XBOX_DEBUG_PDB 0x828e0378 (old: FUN_0069b2f0)
 {
     int _d[4];
-    ~FUN_0069b2f0();
+    ~BSSimpleArray_View267();
 };
-struct FUN_0069a7d0
+struct POVVertexData // src: XBOX_DEBUG_PDB 0x828de690 (old: FUN_0069a7d0)
 {
     int _pad[2];
-    FUN_0069b2f0 m1;
-    FUN_0069b2f0 m2;
-    ~FUN_0069a7d0();
+    BSSimpleArray_View267 m1;
+    BSSimpleArray_View267 m2;
+    ~POVVertexData();
 };
 // Destructor for the object; it destroys the two embedded members and returns.
 // @fnv 0x0069a7d0
+// src: XBOX_DEBUG_PDB 0x828de690
 // pdb: POVVertexData::~POVVertexData | NavMesh_Util.obj | debug, object-file gap fill, medium
-FUN_0069a7d0::~FUN_0069a7d0()
+POVVertexData::~POVVertexData()
 {}
 
 namespace fnv_0069a940 {
@@ -1309,7 +1315,7 @@ struct NavMeshTriList
                           bool(__cdecl*)(const unsigned short&, const unsigned short&));
 };
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
     BSSimpleArray<unsigned short> m_kAdditionalIndexList;
@@ -1385,16 +1391,16 @@ struct EH
     int c;
     EH& operator=(EH const&);
 };
-struct C006b39a0
+struct PathSmootherPOVSearch_PathEdgeVert // src: XBOX_DEBUG_PDB 0x82913080 (old: C006b39a0)
 {
-    C006b39a0& CopyFields_006b39a0(C006b39a0 const&);
+    PathSmootherPOVSearch_PathEdgeVert& OperatorAssign(PathSmootherPOVSearch_PathEdgeVert const&);
 };
 // Copies the first field, an EH at offset 8, and three ints at offsets 0x14, 0x18 and 0x1c from rhs into this, returning *this.
 // @fnv 0x006b39a0
-// src: GUESS 0x006b39a0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82913080
 // pdb: PathSmootherPOVSearch::PathEdgeVert::operator= | PathSmootherPOV.obj | debug, object-file gap fill, medium
 // pdb params: __that
-C006b39a0& C006b39a0::CopyFields_006b39a0(C006b39a0 const& rhs)
+PathSmootherPOVSearch_PathEdgeVert& PathSmootherPOVSearch_PathEdgeVert::OperatorAssign(PathSmootherPOVSearch_PathEdgeVert const& rhs)
 {
     *(TwoIntRecord*)this = *(TwoIntRecord*)&rhs;
     *(EH*)((char*)this + 8) = *(EH*)((char*)&rhs + 8);
@@ -1430,18 +1436,19 @@ void NavMeshGrid::SetTriangleData(unsigned short aiTriangle, unsigned int aiColu
     GridData[index].ReserveIndex(aiTriangle);
 }
 
-struct Sub0069d4b0
+struct NavMeshGrid_View2 // src: XBOX_RETAIL_PDB 0x824969c8 (old: Sub0069d4b0)
 {
     void __thiscall NavMeshGrid_GetTriangleDataForAABB(int aLocStart, int aLocEnd, int apReturnArray);
 };
 
 // The shared header has no three-argument grid forwarding member yet.
 // @fnv 0x00696c00
+// src: XBOX_RETAIL_PDB 0x824904f8
 // pdb: NavMesh::GetTrianglesForAABB | NavMesh_Util.obj | debug, object-file run extension, low
 // pdb params: aAABBMin, aAABBMax, apRetTriangles
-void __fastcall ForwardNavMeshGrid(NavMesh* self, IW aiArg1, IW aiArg2, IW aiArg3)
+void __fastcall NavMesh_GetTrianglesForAABB(NavMesh* self, IW aiArg1, IW aiArg2, IW aiArg3)
 {
-    reinterpret_cast<Sub0069d4b0&>(self->MeshGrid).NavMeshGrid_GetTriangleDataForAABB(aiArg1.v, aiArg2.v, aiArg3.v);
+    reinterpret_cast<NavMeshGrid_View2&>(self->MeshGrid).NavMeshGrid_GetTriangleDataForAABB(aiArg1.v, aiArg2.v, aiArg3.v);
 }
 
 struct S50
@@ -1449,12 +1456,12 @@ struct S50
     char _pad[0x50];
     int f50;
     void AssignFrom(S50* p);
-    S50* hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(S50* p);
+    S50* hkpWorldRayCastOutput_Constructor(S50* p);
 };
 // Calls AssignFrom on p, copies p->f50 into this->f50, and returns this.
 // @fnv 0x00696c30
-// src: XBOX_PDB 0x00696c30
-S50* S50::hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(S50* apSource)
+// src: XBOX_DEBUG_PDB 0x828d7b90 (was XBOX_PDB)
+S50* S50::hkpWorldRayCastOutput_Constructor(S50* apSource)
 {
     AssignFrom(apSource);
     f50 = apSource->f50;
@@ -1469,19 +1476,19 @@ struct MidCopy
         unsigned int d[8];
     } inner;
     unsigned int tail;
-    MidCopy& hkpShapeRayCastCollectorOutput_hkpShapeRayCastCollectorOutput_00696ca0(const MidCopy&);
+    MidCopy& hkpShapeRayCastCollectorOutput_Constructor(const MidCopy&);
     MidCopy& AssignFrom(const MidCopy&);
 };
 // @fnv 0x00696c60
 MidCopy& MidCopy::AssignFrom(const MidCopy& other)
 {
-    hkpShapeRayCastCollectorOutput_hkpShapeRayCastCollectorOutput_00696ca0(other);
+    hkpShapeRayCastCollectorOutput_Constructor(other);
     inner = other.inner;
     tail = other.tail;
     return *this;
 }
 
-extern void* DAT_0106b1f4;
+extern void* NiTMapBase_vftable_39; // src: EXE 0x0106b1f4 (old: DAT_0106b1f4)
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
 
@@ -1496,7 +1503,7 @@ struct FUN_0069b360_shell
 // pdb locals: pnewBuffer
 void* __thiscall FUN_0069b360_shell::ConstructBuffer(unsigned int a)
 {
-    *(void**)this = &DAT_0106b1f4;
+    *(void**)this = &NiTMapBase_vftable_39;
     *(unsigned int*)((char*)this + 4) = a;
     *(unsigned int*)((char*)this + 0xc) = 0;
     unsigned int uiSize = *(unsigned int*)((char*)this + 4) * 4;
@@ -1731,7 +1738,7 @@ struct FUN_0069b0a0_shell
 {
     bool LookupValue(unsigned short, unsigned int);
 };
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
@@ -1746,7 +1753,7 @@ int NavMesh::CollectTrianglePOVs(unsigned short triangle, BSSimpleArray<unsigned
 {
     if (reinterpret_cast<NavMeshPOVMap&>(POVs).IsEmpty())
         InitializeNavMeshData();
-    ((fnv_0069a830::GlobalObject_00869f00*)povs)->Clear(false);
+    ((fnv_0069a830::BSSimpleArray_View*)povs)->Clear(false);
     int iAddedCount = 0;
     NavMeshTriangle* pNavTriangle = GetTriangle(triangle);
     for (int i = 0; i < 3; i++)
@@ -1773,7 +1780,7 @@ struct Helper62d0
     void* operator=(const void*);
 };
 
-struct FUN_0069afb0_shell
+struct NiTMapBase_View166 // src: XBOX_DEBUG_PDB 0x828df758 (old: FUN_0069afb0_shell)
 {
     virtual void v0();
     virtual void* v1(unsigned short a);
@@ -1788,7 +1795,7 @@ struct FUN_0069afb0_shell
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned short,NiPointer<ObstacleData> > >,unsigned short,NiPointer<ObstacleData> >::GetAt | NavMesh_Util.obj | debug, call graph (shared callers), high
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex
-bool FUN_0069afb0_shell::NiTMapBase_DFALL_NiTMapItem_unsigned_short_NiPointer_ObstacleData_unsigned_short_NiPointer_ObstacleData_GetAt(unsigned short key, Helper62d0& val)
+bool NiTMapBase_View166::NiTMapBase_DFALL_NiTMapItem_unsigned_short_NiPointer_ObstacleData_unsigned_short_NiPointer_ObstacleData_GetAt(unsigned short key, Helper62d0& val)
 {
     void* item = v1(key);
     void* node = list[*(unsigned int*)&item];
@@ -1821,14 +1828,15 @@ struct NavMeshTriList
     void BSSimpleArray_RemoveFast_1(int, bool);
 };
 bool __cdecl AreWideCharsEqual(const unsigned short&, const unsigned short&);
-struct FUN_006be6f0_shell
+struct NavMeshObstacleCutter_View11 // src: XBOX_DEBUG_PDB 0x8292ab18 (old: FUN_006be6f0_shell)
 {
-    void MarkNavMeshTriangles();
+    void NavMeshObstacleCutter_RemovePOVs();
 };
 // @fnv 0x006be6f0
+// src: XBOX_DEBUG_PDB 0x8292ab18
 // pdb: NavMeshObstacleCutter::RemovePOVs | NavMeshObstacleCutter.obj | debug, object-file gap fill, medium
 // pdb locals: i, iindex
-void FUN_006be6f0_shell::MarkNavMeshTriangles()
+void NavMeshObstacleCutter_View11::NavMeshObstacleCutter_RemovePOVs()
 {
     for (unsigned int i = 0; i < ((NavmeshOffset08View*)((char*)*(unsigned int**)((char*)this + 8) + 0x60))->GetFlags(); i++)
     {
@@ -1842,7 +1850,7 @@ void FUN_006be6f0_shell::MarkNavMeshTriangles()
 }  // namespace fnv_006be6f0
 
 namespace fnv_00697590 {
-struct FUN_00690e10_shell
+struct NavMeshTriangle_View2 // src: XBOX_DEBUG_PDB 0x828c6708 (confidence: medium) (old: FUN_00690e10_shell)
 {
     bool NavMeshTriangle_HasEdgeExtraInfo(void);
 };
@@ -1867,7 +1875,7 @@ bool NavMesh::CollectTrianglesForDoor(unsigned int doorID, BSSimpleArray<unsigne
         NavMeshTriangle* triangle =
             GetTriangle(static_cast<unsigned short>(triangleIndex));
 
-        if (reinterpret_cast<fnv_00697590::FUN_00690e10_shell*>(triangle)->NavMeshTriangle_HasEdgeExtraInfo())
+        if (reinterpret_cast<fnv_00697590::NavMeshTriangle_View2*>(triangle)->NavMeshTriangle_HasEdgeExtraInfo())
         {
             for (int edgeIndex = 0; edgeIndex < 3; ++edgeIndex)
             {
@@ -1921,46 +1929,47 @@ int NavMesh::FindEntryIndex(void* apTarget)
 namespace fnv_006bbb80 {
 extern int _data_011c16bc;
 
-struct FUN_006bbc30
+struct NiPoint3_View95 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_006bbc30)
 {
     int padding[4];
 
-    FUN_006bbc30();
-    ~FUN_006bbc30();
+    NiPoint3_View95();
+    ~NiPoint3_View95();
 
     int _ref_006815c0();
 };
 
-struct FUN_006bf7d0
+struct BSScrapArray_View24 // src: XBOX_RETAIL_PDB 0x824ac790 (confidence: medium) (old: FUN_006bf7d0)
 {
     int padding[5];
 
-    FUN_006bf7d0(int, int, int);
-    ~FUN_006bf7d0();
+    BSScrapArray_View24(int, int, int);
+    ~BSScrapArray_View24();
 };
 
-struct FUN_006bfa10
+struct BSScrapArray_View25 // src: XBOX_RETAIL_PDB 0x824ac838 (confidence: medium) (old: FUN_006bfa10)
 {
     int padding[5];
 
-    FUN_006bfa10(int, int, int);
+    BSScrapArray_View25(int, int, int);
 };
 
-struct FUN_006bbb80
+struct NavMeshObstacleCutter_View8 // src: XBOX_RETAIL_PDB 0x824acde8 (old: FUN_006bbb80)
 {
     int base;
     GO go;
     int gap;
-    FUN_006bbc30 memberC;
-    FUN_006bf7d0 member1C;
-    FUN_006bfa10 member30;
+    NiPoint3_View95 memberC;
+    BSScrapArray_View24 member1C;
+    BSScrapArray_View25 member30;
 
-    FUN_006bbb80();
+    NavMeshObstacleCutter_View8();
 };
 
 // Initializes the object's members, constructing go with 0 and member1C and member30 with 0x100, 0, and the result of memberC._ref_006815c0().
 // @fnv 0x006bbb80
-FUN_006bbb80::FUN_006bbb80()
+// src: XBOX_RETAIL_PDB 0x824acde8
+NavMeshObstacleCutter_View8::NavMeshObstacleCutter_View8()
     : go(0), memberC(), member1C(0x100, 0, memberC._ref_006815c0()), member30(0x100, 0, memberC._ref_006815c0())
 {}
 }  // namespace fnv_006bbb80
@@ -1981,7 +1990,7 @@ struct SwapTriangle : NavMeshTriangle
 // pdb locals: vert1index, tri1index, ptri, bEdge1IsPortal, bEdge0IsPortal, b0right, b1right, icover1, b0left, b1left, icover0
 void NavMesh::SwapTriangleEdges(unsigned short triangle)
 {
-    SwapTriangle* tri5 = reinterpret_cast<SwapTriangle*>(FUN_005582f0(triangle));
+    SwapTriangle* tri5 = reinterpret_cast<SwapTriangle*>(NavMesh_GetTriangle(triangle));
     unsigned short vertex8 = tri5->GetVert_005582d0(1);
     tri5->SetArrayElement(1, tri5->GetVert_005582d0(0));
     tri5->SetArrayElement(0, vertex8);
@@ -2045,12 +2054,12 @@ void NavMesh::ComputeBounds(NiPoint3& apRetMin, NiPoint3& apRetMax)
     NiPoint3 kMinimum;
     NiPoint3 _maximum;
     NiPoint3 _point;
-    NavMeshTriangle* triangle5 = FUN_005582f0(0);
+    NavMeshTriangle* triangle5 = NavMesh_GetTriangle(0);
     _maximum = GetVertex_0068f0a0(triangle5->GetVert_005582d0(0));
     kMinimum = _maximum;
     for (unsigned int i = 0; i < NavMesh_GetTriangleCount(); ++i)
     {
-        triangle5 = FUN_005582f0(static_cast<unsigned short>(i));
+        triangle5 = NavMesh_GetTriangle(static_cast<unsigned short>(i));
         for (int j = 0; j < 3; ++j)
         {
             _point = GetVertex_0068f0a0(triangle5->GetVert_005582d0(j));
@@ -2234,7 +2243,7 @@ struct b9_tab
     b9_nav* TES_GetNavMeshInfoMap(void* p);
 };
 
-extern int DAT_011dea10;
+extern int g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 
 // Keep the original bool result; the shared member is currently declared void.
 // @fnv 0x006986d0
@@ -2244,14 +2253,14 @@ extern int DAT_011dea10;
 bool __fastcall NavMesh_UpdateNavMeshInfo(NavMesh* self)
 {
     NavMeshInfo* r =
-        ((b9_tab*)DAT_011dea10)->TES_GetNavMeshInfoMap(reinterpret_cast<void*>(self->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))->FUN_00693d70();
+        ((b9_tab*)g_tes)->TES_GetNavMeshInfoMap(reinterpret_cast<void*>(self->TESForm_GetFormID()))->FUN_00693d70();
     if (self->GetNavMeshInfo_0068efb0() == 0)
     {
         NavMeshInfo* q = new NavMeshInfo();
         reinterpret_cast<InitializeNavMeshInfoFromMeshFunction>(NavMeshInfo_CreateFromNavMesh)(q, self);
         self->PathingRequestCoveredMove_SetCombatCoverLocation(q);
         q->SetNavMesh(self);
-        ((b9_tab*)DAT_011dea10)->TES_GetNavMeshInfoMap(q)->RegisterNavMeshInfo();
+        ((b9_tab*)g_tes)->TES_GetNavMeshInfoMap(q)->RegisterNavMeshInfo();
         return true;
     }
     else
@@ -2304,15 +2313,15 @@ struct FUN_006993c0_sub
     ~FUN_006993c0_sub();
 };
 
-struct FUN_006993c0_local
+struct TaskPortalSwap // src: XBOX_DEBUG_PDB 0x828dd200 (old: FUN_006993c0_local)
 {
     FUN_006993c0_sub a;
     FUN_006993c0_sub b;
-    FUN_006993c0_local();
-    ~FUN_006993c0_local();
+    TaskPortalSwap();
+    ~TaskPortalSwap();
 };
 
-struct Dummy0044ddc0_sub
+struct ItemChange_View36 // src: XBOX_DEBUG_PDB 0x824b0950 (old: Dummy0044ddc0_sub)
 {
     int FUN_0044ddc0();
 };
@@ -2324,8 +2333,8 @@ struct Dummy0044ddc0_sub
 // pdb locals: tempPortalSwap, i
 void NavMesh::ClearAllObstacles()
 {
-    FUN_006993c0_local local;
-    for (int i = reinterpret_cast<Dummy0044ddc0_sub&>(Obstacles).FUN_0044ddc0() - 1; i != -1; i--)
+    TaskPortalSwap local;
+    for (int i = reinterpret_cast<ItemChange_View36&>(Obstacles).FUN_0044ddc0() - 1; i != -1; i--)
     {
         UndoToPosition(static_cast<unsigned int>(i), &local);
     }
@@ -2339,7 +2348,7 @@ class B99690Triangle
     unsigned short GetBits13To15();
 };
 
-class B99690IndexArray
+class ItemChange_View19 // src: XBOX_DEBUG_PDB 0x824b0950 (old: B99690IndexArray)
 {
   public:
     unsigned int GetSize();
@@ -2356,7 +2365,7 @@ struct B99690Edge
     unsigned short m_usTriangle;
 };
 
-class B99690EdgeArray
+class ItemChange_View18 // src: XBOX_DEBUG_PDB 0x824b0950 (old: B99690EdgeArray)
 {
   public:
     unsigned int GetSize();
@@ -2375,16 +2384,16 @@ class B99690EdgeArray
 unsigned int NavMesh::ComputeTriangleHash(NavMeshInfo* pkInfo)
 {
     unsigned int uiHash = 0;
-    for (unsigned int i = 0; i < reinterpret_cast<B99690IndexArray*>(reinterpret_cast<char*>(pkInfo) + 0x20)->GetSize(); i++)
+    for (unsigned int i = 0; i < reinterpret_cast<ItemChange_View19*>(reinterpret_cast<char*>(pkInfo) + 0x20)->GetSize(); i++)
         uiHash = MaxUnsigned(
             uiHash,
             reinterpret_cast<B99690Triangle*>(GetTriangle(
-                reinterpret_cast<B99690IndexArray*>(reinterpret_cast<char*>(pkInfo) + 0x20)->GetAt(i)))->GetBits13To15());
-    for (unsigned int j = 0; j < reinterpret_cast<B99690EdgeArray*>(reinterpret_cast<char*>(pkInfo) + 0x30)->GetSize(); j++)
+                reinterpret_cast<ItemChange_View19*>(reinterpret_cast<char*>(pkInfo) + 0x20)->GetAt(i)))->GetBits13To15());
+    for (unsigned int j = 0; j < reinterpret_cast<ItemChange_View18*>(reinterpret_cast<char*>(pkInfo) + 0x30)->GetSize(); j++)
         uiHash = MaxUnsigned(
             uiHash,
             reinterpret_cast<B99690Triangle*>(GetTriangle(
-                reinterpret_cast<B99690EdgeArray*>(reinterpret_cast<char*>(pkInfo) + 0x30)->GetAt(j)->m_usTriangle))
+                reinterpret_cast<ItemChange_View18*>(reinterpret_cast<char*>(pkInfo) + 0x30)->GetAt(j)->m_usTriangle))
                 ->GetBits13To15());
     return uiHash;
 }
@@ -2475,17 +2484,17 @@ struct FUN_00982610
     ~FUN_00982610();
 };
 
-struct FUN_006bf890
+struct BSScrapArray_View68 // src: XBOX_DEBUG_PDB 0x8292cdb0 (old: FUN_006bf890)
 {
     int first;
     int second;
     int third;
     int fourth;
     int fifth;
-    ~FUN_006bf890();
+    ~BSScrapArray_View68();
 };
 
-struct FUN_006bfad0
+struct BSScrapArray_View9 // src: XBOX_DEBUG_PDB 0x8292d4a0 (old: FUN_006bfad0)
 {
     ItemPointer* entries;
     unsigned int count;
@@ -2494,7 +2503,7 @@ struct FUN_006bfad0
 
     unsigned int FUN_0044ddc0();
     ItemPointer* FUN_00877a30(unsigned int index);
-    ~FUN_006bfad0();
+    ~BSScrapArray_View9();
 };
 
 struct FUN_006bbc50
@@ -2502,8 +2511,8 @@ struct FUN_006bbc50
     int identifier;
     FUN_0045cec0 first;
     FUN_00982610 second;
-    FUN_006bf890 third;
-    FUN_006bfad0 fourth;
+    BSScrapArray_View68 third;
+    BSScrapArray_View9 fourth;
     ~FUN_006bbc50();
 };
 
@@ -2530,7 +2539,7 @@ struct FUN_006bf220_sub
     BSSimpleArray<unsigned short> Items;
 };
 
-struct FUN_006bf220_cls
+struct NavMeshObstacleCutter_View14 // src: XBOX_RETAIL_PDB 0x824abe88 (old: FUN_006bf220_cls)
 {
     NavMesh* m_00;
     int unk04;
@@ -2543,12 +2552,12 @@ struct FUN_006bf220_cls
 // pdb: NavMeshObstacleCutter::IsPointInOverlappedArea | NavMeshObstacleCutter.obj | retail, upstream name already matches, high
 // pdb params: aPoint
 // pdb locals: fdontCare, i
-bool FUN_006bf220_cls::NavMeshObstacleCutter_IsPointInOverlappedArea(void* aPoint)
+bool NavMeshObstacleCutter_View14::NavMeshObstacleCutter_IsPointInOverlappedArea(void* aPoint)
 {
     float local;
     for (unsigned int i = 0; i < m_08->Items.GetSize(); i++)
     {
-        if (m_00->FUN_00697730(m_08->Items.GetBufferEntry(i), *static_cast<const NiPoint3*>(aPoint), local,
+        if (m_00->NavMesh_IsPointInsideTriangle(m_08->Items.GetBufferEntry(i), *static_cast<const NiPoint3*>(aPoint), local,
                               DAT_0106b158, DAT_0106b158))
         {
             return true;
@@ -2578,7 +2587,7 @@ struct P507Info
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     P507Array first, second;
     unsigned int Modelloader_GetReferencedThis();
-    bool FUN_00690860(NavMeshPtr&);
+    bool NavMeshInfo_GetNavMeshEvenDisabled(NavMeshPtr&);
 };
 struct P507Manager
 {
@@ -2596,14 +2605,15 @@ struct P507Edge
 };
 
 // @fnv 0x006953b0
+// src: XBOX_RETAIL_PDB 0x824928b0
 // pdb: NavMesh::FixPortalsFromNavMeshDeletion | NavMesh_Util.obj | retail, call graph (shared callers), medium
 // pdb params: apNavmesh
-void __cdecl RemoveNavMeshId(unsigned int id)
+void __cdecl NavMesh_FixPortalsFromNavMeshDeletion(unsigned int id)
 {
     if (!id)
         return;
     SA0 infos;
-    ((P507Global*)DAT_011dea10)->TES_GetNavMeshInfoMap(&infos)->GetAllNavMeshInfo();
+    ((P507Global*)g_tes)->TES_GetNavMeshInfoMap(&infos)->GetAllNavMeshInfo();
     for (unsigned int i = 0; i < infos.FUN_0044ddc0(); ++i)
     {
         P507Info* firstCount = (P507Info*)*infos.FUN_00877a30(i);
@@ -2619,11 +2629,11 @@ void __cdecl RemoveNavMeshId(unsigned int id)
             if (entry == id)
             {
                 NavMeshPtr mesh;
-                if (!firstCount->FUN_00690860(mesh))
+                if (!firstCount->NavMeshInfo_GetNavMeshEvenDisabled(mesh))
                 {
                     TESForm* nav = TESForm_GetFormByNumericID(firstCount->Modelloader_GetReferencedThis());
                     NavMesh* form = dynamic_cast<NavMesh*>(nav);
-                    mesh = MakeNavMeshPointer(form);
+                    mesh = NavMeshPtr_MakeNavMeshPtr(form);
                 }
                 if (mesh.AnimatingText_GetFullText())
                 {
@@ -2759,7 +2769,7 @@ namespace fnv_00696a50 {
 extern float DAT_01016970;
 extern const double DAT_010240c0;
 
-struct FUN_00696a50_HeightSource
+struct TESObjectCELL_View113 // src: XBOX_DEBUG_PDB 0x826c37a0 (old: FUN_00696a50_HeightSource)
 {
     void GetWaterHeight(const NiPoint3* arPos, float* apfHeight);
 };
@@ -2767,11 +2777,11 @@ struct FUN_00696a50_HeightSource
 }  // namespace fnv_00696a50
 
 // @fnv 0x00696a50
-// src: XBOX_PDB 0x00696a50
+// src: XBOX_DEBUG_PDB 0x828d7740 (was XBOX_PDB)
 // pdb: NavMesh::FindTriangleForLocation | NavMesh_Util.obj | debug, call graph (shared callers), high
 // pdb params: aLocation, apFilter
 // pdb locals: ptriArray, ibestFound, inum, fwaterHeight, fclosest, blocationUnderWater, i, iindex, fzdiff
-unsigned short NavMesh::FindTriangleForLocation_00696a50(const NiPoint3* aLocation, int apFilter)
+unsigned short NavMesh::NavMesh_FindTriangleForLocation(const NiPoint3* aLocation, int apFilter)
 {
     NavMeshTriList* pCell = 0;
     MeshGrid.GetTriangleData(aLocation, &pCell);
@@ -2781,8 +2791,8 @@ unsigned short NavMesh::FindTriangleForLocation_00696a50(const NiPoint3* aLocati
     unsigned int uiEntries = pCell->GetSize();
     float fPointHeight = fnv_00696a50::DAT_01016970;
     float m_fGlyphExtent = DAT_01015f5c;
-    if (reinterpret_cast<fnv_00696a50::FUN_00696a50_HeightSource*>(pParentCell))
-        reinterpret_cast<fnv_00696a50::FUN_00696a50_HeightSource*>(pParentCell)
+    if (reinterpret_cast<fnv_00696a50::TESObjectCELL_View113*>(pParentCell))
+        reinterpret_cast<fnv_00696a50::TESObjectCELL_View113*>(pParentCell)
             ->GetWaterHeight(aLocation, &m_fGlyphExtent);
     bool bBelowGround = aLocation->z < (float)(m_fGlyphExtent + 50.0);
     for (unsigned int i = 0; i < uiEntries; i++)
@@ -2852,7 +2862,7 @@ bool NavMesh::FindClosestTriangleForLocation(const NiPoint3& aLocation, unsigned
                 unsigned short pObj = q->BSSimpleArray_unsigned_short_1024_GetAt(e);
                 if (reinterpret_cast<fnv_00696cf0::TriArr696&>(Triangles).GetElementAddress16(pObj)->GetFlag(0x20))
                     continue;
-                if (FUN_00697730(pObj, aLocation, f, 180.0f, 64.0f))
+                if (NavMesh_IsPointInsideTriangle(pObj, aLocation, f, 180.0f, 64.0f))
                 {
                     f = std::abs(f);
                     if (f < bestD)
@@ -2869,8 +2879,8 @@ bool NavMesh::FindClosestTriangleForLocation(const NiPoint3& aLocation, unsigned
                 }
                 else
                 {
-                    NiPoint3 bestD2 = FUN_00558220(pObj) - aLocation;
-                    float list = ((NiPoint3*)&bestD2)->FUN_004a7290();
+                    NiPoint3 bestD2 = NavMesh_GetCenter(pObj) - aLocation;
+                    float list = ((NiPoint3*)&bestD2)->NiPoint3_SqrLength();
                     if (list < bestSq)
                     {
                         d2 = pObj;
@@ -2893,7 +2903,7 @@ bool NavMesh::FindClosestTriangleForLocation(const NiPoint3& aLocation, unsigned
             float s;
             for (t = 0; t < (int)nn; t++)
             {
-                if (FUN_00697730((unsigned short)t, aLocation, s, 180.0f, 64.0f))
+                if (NavMesh_IsPointInsideTriangle((unsigned short)t, aLocation, s, 180.0f, 64.0f))
                 {
                     s = std::abs(s);
                     if (s < n)
@@ -2910,9 +2920,9 @@ bool NavMesh::FindClosestTriangleForLocation(const NiPoint3& aLocation, unsigned
                 }
                 else
                 {
-                    NiPoint3 count2 = FUN_00558220((unsigned short)t) - aLocation;
+                    NiPoint3 count2 = NavMesh_GetCenter((unsigned short)t) - aLocation;
                     float sq2;
-                    sq2 = ((NiPoint3*)&count2)->FUN_004a7290();
+                    sq2 = ((NiPoint3*)&count2)->NiPoint3_SqrLength();
                     if (sq2 < bestSq)
                     {
                         d2 = (unsigned short)t;
@@ -2972,9 +2982,9 @@ NiPoint3 NavMesh::AdjustPointToNavMesh(const NiPoint3& point, float radius)
                     float distance = NavMeshMath_DistanceFromLine(point, *vertices.p1, *vertices.p2);
                     if (distance < radius)
                     {
-                        NiPoint3 normal = FUN_006971e0(triangle);
+                        NiPoint3 normal = NavMesh_GetNormal(triangle);
                         NiPoint3 direction = normal.Cross(*vertices.p1 - *vertices.p2);
-                        direction.Unitize_004a0c10();
+                        direction.NiPoint3_Unitize_2();
                         adjusted
                             .ComputeValue_0063c8a0(direction.ApplyScaled(radius - distance));
                     }
@@ -2991,9 +3001,9 @@ NiPoint3 NavMesh::AdjustPointToNavMesh(const NiPoint3& point, float radius)
                         float distance = NavMeshMath_DistanceFromLine(point, *vertices.p1, *vertices.p2);
                         if (distance < radius)
                         {
-                            NiPoint3 normal = FUN_006971e0(neighbours[index]);
+                            NiPoint3 normal = NavMesh_GetNormal(neighbours[index]);
                             NiPoint3 direction = normal.Cross(*vertices.p1 - *vertices.p2);
-                            direction.Unitize_004a0c10();
+                            direction.NiPoint3_Unitize_2();
                             adjusted
                                 .ComputeValue_0063c8a0(direction.ApplyScaled(radius - distance));
                         }
@@ -3199,7 +3209,7 @@ bool NavMesh::LinkMatchingEdges()
 {
     for (unsigned int triangleIndex = 0; triangleIndex < NavMesh_GetTriangleCount(); ++triangleIndex)
     {
-        LinkedTriangle* triangle = reinterpret_cast<LinkedTriangle*>(FUN_005582f0((unsigned short)triangleIndex));
+        LinkedTriangle* triangle = reinterpret_cast<LinkedTriangle*>(NavMesh_GetTriangle((unsigned short)triangleIndex));
         if (!triangle || !triangle->NavMeshTriangle_HasEdgeExtraInfo())
             continue;
         for (int edge = 0; edge < 3; ++edge)
@@ -3215,7 +3225,7 @@ bool NavMesh::LinkMatchingEdges()
                     if (!link->mesh->ResolveNavMesh(otherMesh))
                         continue;
                     LinkedTriangle* otherTriangle =
-                        reinterpret_cast<LinkedTriangle*>(otherMesh.Modelloader_GetReferencedThis()->FUN_005582f0(link->triangle));
+                        reinterpret_cast<LinkedTriangle*>(otherMesh.Modelloader_GetReferencedThis()->NavMesh_GetTriangle(link->triangle));
                     if (!otherTriangle)
                         continue;
                     edgeCount = 0;
@@ -3233,13 +3243,13 @@ bool NavMesh::LinkMatchingEdges()
                         NiPoint3 edgeStart;
                         {
                             NiPoint3 edgeEnd;
-                            GetEdgeVertices_0068f0c0((unsigned short)triangleIndex, edge, edgeStart, edgeEnd);
+                            NavMesh_GetEdgeVertices((unsigned short)triangleIndex, edge, edgeStart, edgeEnd);
                             for (int candidateEdge = 0; candidateEdge < 3; ++candidateEdge)
                             {
                                 NiPoint3 start, end;
-                                otherMesh.Modelloader_GetReferencedThis()->GetEdgeVertices_0068f0c0(link->triangle, candidateEdge, start, end);
-                                if ((edgeStart - end).FUN_004a7290() < 400.0 &&
-                                    (edgeEnd - start).FUN_004a7290() < 400.0)
+                                otherMesh.Modelloader_GetReferencedThis()->NavMesh_GetEdgeVertices(link->triangle, candidateEdge, start, end);
+                                if ((edgeStart - end).NiPoint3_SqrLength() < 400.0 &&
+                                    (edgeEnd - start).NiPoint3_SqrLength() < 400.0)
                                 {
                                     matchingEdge = candidateEdge;
                                     edgeCount = 1;
@@ -3391,7 +3401,7 @@ struct NavIndexArray
 struct NavResetVertices
 {
     unsigned int unk00, unk04, unk08, unk0C;
-    void FUN_00694890(unsigned int, bool);
+    void BSSimpleArray_SetSize(unsigned int, bool);
 };
 struct NavResetTriangles
 {
@@ -3448,14 +3458,14 @@ struct NavChangeBuilder
     NavItemArray items, previousItems;
     unsigned int count;
     unsigned int NavMeshObstacleCutter_GetTrianglesMaxObstacleCount();
-    void CollectLinkedTriangles(float*);
-    void BuildNavMeshEdges();
+    void NavMeshObstacleCutter_GetModifiedTriangleList(float*);
+    void NavMeshObstacleCutter_GenerateOutsideVertsAndEdges();
     void BuildQuad();
-    void SplitCrossingEdges();
+    void NavMeshObstacleCutter_SplitEdges();
     bool NavMeshObstacleCutter_IsVertInObstacleArea(NavItem*);
     void NavMeshObstacleCutter_RemoveInvalidEdges();
     void CreateNewEdges();
-    bool BuildTrianglesFromEdgePairs();
+    bool NavMeshObstacleCutter_CreateNewTriangles();
     void NavMeshObstacleCutter_CreateRemainingEdges();
     void NavMeshObstacleCutter_ConnectTriangles();
     void NavMeshObstacleCutter_CreateSwappedEdgeList(int);
@@ -3495,10 +3505,10 @@ bool NavChangeBuilder::NavMeshObstacleCutter_SplitNavMeshFromObstacle(NavMesh* a
     change->oldVertices = NavMeshGetArrayFlags(mesh);
     change->oldTriangles = mesh->NavMesh_GetTriangleCount();
     count = NavMeshObstacleCutter_GetTrianglesMaxObstacleCount();
-    CollectLinkedTriangles(&change->centerX);
+    NavMeshObstacleCutter_GetModifiedTriangleList(&change->centerX);
     for (unsigned int j = 0; j < change->affected.FUN_0044ddc0(); ++j)
-        mesh->FUN_005582f0(change->affected.GetBufferEntry(j))->SetFlag_00691570(0x20);
-    BuildNavMeshEdges();
+        mesh->NavMesh_GetTriangle(change->affected.GetBufferEntry(j))->SetFlag_00691570(0x20);
+    NavMeshObstacleCutter_GenerateOutsideVertsAndEdges();
     for (unsigned int k = 0; k < change->affected.FUN_0044ddc0(); ++k)
     {
         unsigned short index = change->affected.GetBufferEntry(k);
@@ -3510,7 +3520,7 @@ bool NavChangeBuilder::NavMeshObstacleCutter_SplitNavMeshFromObstacle(NavMesh* a
         }
     }
     BuildQuad();
-    SplitCrossingEdges();
+    NavMeshObstacleCutter_SplitEdges();
     for (unsigned int n = 0; n < items.FUN_0044ddc0(); ++n)
     {
         if (NavMeshObstacleCutter_IsVertInObstacleArea(items.FUN_00877a30(n)))
@@ -3518,15 +3528,15 @@ bool NavChangeBuilder::NavMeshObstacleCutter_SplitNavMeshFromObstacle(NavMesh* a
     }
     NavMeshObstacleCutter_RemoveInvalidEdges();
     CreateNewEdges();
-    if (!BuildTrianglesFromEdgePairs())
+    if (!NavMeshObstacleCutter_CreateNewTriangles())
     {
-        reinterpret_cast<NavResetVertices&>(mesh->Vertices).FUN_00694890(change->oldVertices, true);
+        reinterpret_cast<NavResetVertices&>(mesh->Vertices).BSSimpleArray_SetSize(change->oldVertices, true);
         reinterpret_cast<NavResetTriangles&>(mesh->Triangles).FUN_006949d0(change->oldTriangles, true);
         delete change;
         return false;
     }
     NavMeshObstacleCutter_CreateRemainingEdges();
-    BuildTrianglesFromEdgePairs();
+    NavMeshObstacleCutter_CreateNewTriangles();
     NavMeshObstacleCutter_ConnectTriangles();
     NavMeshObstacleCutter_CreateSwappedEdgeList(aPortalSwaps);
     change->newVertices = NavMeshGetArrayFlags(mesh) - change->oldVertices;
@@ -3561,7 +3571,7 @@ bool NavMesh::FindRandomPointWithinRadius(const NiPoint3& aStartLocation, float 
         fY = RandomFloat(-fY, fY);
         kIntersectionOffset.x = fX;
         kIntersectionOffset.y = fY;
-        bFound = IsLocationOnNavMesh(kIntersectionOffset.FUN_00439e90(aStartLocation), 0);
+        bFound = IsLocationOnNavMesh(kIntersectionOffset.NiPoint3_OperatorAdd(aStartLocation), 0);
     }
     if (!bFound)
     {
@@ -3592,7 +3602,7 @@ struct GridCell
 void NavMesh::CreateGrid()
 {
     int count2 = NavMesh_GetTriangleCount();
-    MeshGrid.Clear_0069d2d0();
+    MeshGrid.NavMeshGrid_Clear();
     if (count2 == 0)
         return;
     NiPoint3 boundsMin5, boundsMaxX;
@@ -3681,10 +3691,10 @@ void NavMesh::CreateGrid()
                         continue;
                     }
                     float zl;
-                    if (FUN_00697730((unsigned short)triangle, corner1, zl, DAT_01016970, 180.0f) ||
-                        FUN_00697730((unsigned short)triangle, right3, zl, DAT_01016970, 180.0f) ||
-                        FUN_00697730((unsigned short)triangle, upper3, zl, DAT_01016970, 180.0f) ||
-                        FUN_00697730((unsigned short)triangle, upperRight4, zl, DAT_01016970, 180.0f))
+                    if (NavMesh_IsPointInsideTriangle((unsigned short)triangle, corner1, zl, DAT_01016970, 180.0f) ||
+                        NavMesh_IsPointInsideTriangle((unsigned short)triangle, right3, zl, DAT_01016970, 180.0f) ||
+                        NavMesh_IsPointInsideTriangle((unsigned short)triangle, upper3, zl, DAT_01016970, 180.0f) ||
+                        NavMesh_IsPointInsideTriangle((unsigned short)triangle, upperRight4, zl, DAT_01016970, 180.0f))
                     {
                         MeshGrid.SetTriangleData((unsigned short)triangle, x, y);
                         addedX = true;

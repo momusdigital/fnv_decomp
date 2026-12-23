@@ -14,7 +14,7 @@ class MobileObject;
 class PathfindQueueStorage_pathfind_decls
 {
 public:
-    void ProcessArray_RemoveActor_0096aaf0(MobileObject* apActor, int aWhichList);
+    void ProcessArray_RemoveActor_2(MobileObject* apActor, int aWhichList);
 };
 
 class MobileObject;

@@ -10,5 +10,5 @@ class CombatActionAttackGrenade : public CombatAction
 public:
     CombatActionAttackGrenade(COMBAT_ACTION aeType);
 
-    void Execute_0097b6d0(CombatController* apCombatController, int aiActionValue);
+    void CombatActionAttackGrenade_Execute(CombatController* apCombatController, int aiActionValue);
 };

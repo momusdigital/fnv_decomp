@@ -19,8 +19,8 @@ public:
     hkBoolStub DidHit() const;
     void sortHits();
     void hkpAllCdPointCollector_sortHits();
-    void FUN_006211b0();
-    void* FUN_00621140(unsigned int aiFlags);
+    void hkpAllCdPointCollector_Destructor();
+    void* hkpAllCdPointCollector_ScalarDeletingDestructor(unsigned int aiFlags);
 
     ContactArray289 m_hits; // src: XBOX_RETAIL_PDB +0x10 (old: contacts)
 };

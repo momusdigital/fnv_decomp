@@ -224,16 +224,17 @@ TESTopicInfo* TESTopic::FindMatchingTopicInfo(const TESTopic* originalTopic, boo
     }
 }
 
-struct FUN_00616f40_shell
+struct TESResponse_View // src: XBOX_DEBUG_PDB 0x827fa0f0 (old: FUN_00616f40_shell)
 {
     bool BuildVoiceFilePath(TESObject* o, int a, int b, int c, int d);
-    bool DispatchOnNextFormType(TESObject* obj, int a, int b, int c, int d);
+    bool GetAudioFullPath(TESObject* obj, int a, int b, int c, int d);
 };
 // If obj is non-null and its next object's form type is 0x16, 0x2a or 0x2b, forwards that next object to BuildVoiceFilePath; otherwise returns false.
 // @fnv 0x00616f40
+// src: XBOX_DEBUG_PDB 0x827fa0f0
 // pdb: TESResponse::GetAudioFullPath | TESResponse.obj | debug, object-file gap fill, medium
 // pdb params: apSpeaker, apQuest, apOwnerTopic, apOwnerInfo, aFullPath
-bool FUN_00616f40_shell::DispatchOnNextFormType(TESObject* obj, int a, int b, int c, int d)
+bool TESResponse_View::GetAudioFullPath(TESObject* obj, int a, int b, int c, int d)
 {
     if (obj)
     {
@@ -248,7 +249,7 @@ bool FUN_00616f40_shell::DispatchOnNextFormType(TESObject* obj, int a, int b, in
     return false;
 }
 
-struct FUN_00619010_shell : public TESTopic
+struct TESTopic_View10 : public TESTopic // src: XBOX_DEBUG_PDB 0x827fcdd0 (old: FUN_00619010_shell)
 {
     void TESTopic_SetDummyPrompt(char*);
 };
@@ -257,7 +258,7 @@ struct FUN_00619010_shell : public TESTopic
 // src: XBOX_DEBUG_PDB 0x00619010 (was COMMUNITY)
 // pdb: TESTopic::SetDummyPrompt | TESTopic.obj | debug, call graph, high
 // pdb params: apPrompt
-void FUN_00619010_shell::TESTopic_SetDummyPrompt(char* apPrompt)
+void TESTopic_View10::TESTopic_SetDummyPrompt(char* apPrompt)
 {
     cDummyPrompt.Set(apPrompt, 0);
 }
@@ -269,28 +270,29 @@ bool __fastcall TESTopicInfo_IsRandom(const char* pFlags)
     return (bool)(pFlags[0x25] & 2);
 }
 
-struct FUN_006195d0_shell : public TESTopic
+struct TESTopic_View12 : public TESTopic // src: XBOX_RETAIL_PDB 0x82428800 (old: FUN_006195d0_shell)
 {
-    QuestDialogueInfo* GetOrCreateQuestInfo(TESQuest*, bool);
+    QuestDialogueInfo* TESTopic_InsertQuest(TESQuest*, bool);
 };
 
 void* __cdecl operator new(unsigned int);
-QuestDialogueInfo* __fastcall FUN_00619740(void*);
+QuestDialogueInfo* __fastcall QUEST_INFO_Constructor(void*);
 
 struct QuestInfoStub : public QuestDialogueInfo
 {
     QuestInfoStub()
     {
-        FUN_00619740(this);
+        QUEST_INFO_Constructor(this);
     }
 };
 
 // Searches the quest info list for an entry matching apQuest, creating and appending a new entry if none is found.
 // @fnv 0x006195d0
+// src: XBOX_RETAIL_PDB 0x82428800
 // pdb: TESTopic::InsertQuest | TESTopic.obj | retail, call graph (shared callers), high
 // pdb params: apQuest, abReSort
 // pdb locals: pQuestInfo, pList
-QuestDialogueInfo* FUN_006195d0_shell::GetOrCreateQuestInfo(TESQuest* apQuest, bool abReSort)
+QuestDialogueInfo* TESTopic_View12::TESTopic_InsertQuest(TESQuest* apQuest, bool abReSort)
 {
     if (!apQuest)
         return 0;
@@ -329,51 +331,52 @@ QuestDialogueInfo* FUN_006195d0_shell::GetOrCreateQuestInfo(TESQuest* apQuest, b
     return pQuestInfo;
 }
 
-struct FUN_00619a70_shell : public TESTopicInfo
+struct TESTopicInfo_View : public TESTopicInfo // src: XBOX_DEBUG_PDB 0x827fdc00 (confidence: medium) (old: FUN_00619a70_shell)
 {
     unsigned short TESTopicInfo_GetInfoIndex();
 };
 
 // @fnv 0x00619a70
 // src: COMMUNITY 0x00619a70
-unsigned short FUN_00619a70_shell::TESTopicInfo_GetInfoIndex()
+unsigned short TESTopicInfo_View::TESTopicInfo_GetInfoIndex()
 {
     return *(unsigned short*)((char*)this + 0x20);
 }
 
-struct FUN_00619b20_shell : public TESTopicInfo
+struct TESTopicInfo_View2 : public TESTopicInfo // src: XBOX_DEBUG_PDB 0x827fdcd8 (old: FUN_00619b20_shell)
 {
     bool TESTopicInfo_IsSayOnce();
 };
 
 // @fnv 0x00619b20
 // src: XBOX_PDB 0x00619b20
-bool FUN_00619b20_shell::TESTopicInfo_IsSayOnce()
+bool TESTopicInfo_View2::TESTopicInfo_IsSayOnce()
 {
     return (bool)(*reinterpret_cast<char*>(reinterpret_cast<char*>(this) + 0x25) & 4);
 }
 
-struct FUN_00619d00_shell : public TESTopic
+struct TESTopic_View15 : public TESTopic // src: XBOX_RETAIL_PDB 0x82427380 (old: FUN_00619d00_shell)
 {
-    TESQuest* FindQuestForTopicInfo(TESTopicInfo*);
+    TESQuest* TESTopic_GetOwnerQuest(TESTopicInfo*);
 };
 
-extern TESTopicInfo* __cdecl GetTopicInfoByIndex(QuestDialogueInfo*, unsigned int);
+extern TESTopicInfo* __cdecl TESTopic_GetInfoByIndex(QuestDialogueInfo*, unsigned int);
 extern BSSimpleList<QuestDialogueInfo*>* __fastcall _ref_00726070(const BSSimpleList<QuestDialogueInfo*>*);
 
 // Searches the topic's quest info list for apInfo and returns the owning quest, recursing into the remapped rumor topic when applicable.
 // @fnv 0x00619d00
+// src: XBOX_RETAIL_PDB 0x82427380
 // pdb: TESTopic::GetOwnerQuest | TESTopic.obj | debug, call graph, medium
 // pdb params: apInfo
 // pdb locals: pList, maxSize, pQuestInfo, i, pInfo
-TESQuest* FUN_00619d00_shell::FindQuestForTopicInfo(TESTopicInfo* apInfo)
+TESQuest* TESTopic_View15::TESTopic_GetOwnerQuest(TESTopicInfo* apInfo)
 {
     if (!apInfo)
         return 0;
 
     if (IsRemappedRumors())
-        return reinterpret_cast<FUN_00619d00_shell*>(TESTopic::GetAudioBackendData(DIALOGUE_TYPE_DT_CONVERSATION, 5))
-            ->FindQuestForTopicInfo(apInfo);
+        return reinterpret_cast<TESTopic_View15*>(TESTopic::GetAudioBackendData(DIALOGUE_TYPE_DT_CONVERSATION, 5))
+            ->TESTopic_GetOwnerQuest(apInfo);
 
     const BSSimpleList<QuestDialogueInfo*>* pList = static_cast<const TESTopic*>(this)->GetQuestInfoList();
     unsigned int maxSize = 0;
@@ -392,7 +395,7 @@ TESQuest* FUN_00619d00_shell::FindQuestForTopicInfo(TESTopicInfo* apInfo)
         {
             for (unsigned int i = 0; i < maxSize; ++i)
             {
-                TESTopicInfo* pInfo = GetTopicInfoByIndex(pQuestInfo, i);
+                TESTopicInfo* pInfo = TESTopic_GetInfoByIndex(pQuestInfo, i);
                 if (pInfo == apInfo)
                     return pQuestInfo->pQuest;
             }
@@ -402,31 +405,32 @@ TESQuest* FUN_00619d00_shell::FindQuestForTopicInfo(TESTopicInfo* apInfo)
     return 0;
 }
 
-struct FUN_00619df0_shell : public TESTopic
+struct TESTopic_View : public TESTopic // src: XBOX_RETAIL_PDB 0x82427380 (old: FUN_00619df0_shell)
 {
     bool TESTopic_IsRemappedRumors();
 };
 
 // @fnv 0x00619df0
 // src: XBOX_PDB 0x00619df0
-bool FUN_00619df0_shell::TESTopic_IsRemappedRumors()
+bool TESTopic_View::TESTopic_IsRemappedRumors()
 {
     return (*((char*)this + 0x25) & 1) ? true : false;
 }
 
-TESTopicInfo* __cdecl GetTopicInfoByIndex(QuestDialogueInfo* apQuestInfo, unsigned int aiIndex);
+TESTopicInfo* __cdecl TESTopic_GetInfoByIndex(QuestDialogueInfo* apQuestInfo, unsigned int aiIndex);
 
-struct FUN_00619e10_impl : public TESTopic
+struct TESTopic_View16 : public TESTopic // src: XBOX_RETAIL_PDB 0x82427440 (old: FUN_00619e10_impl)
 {
-    TESTopicInfo* FindTopicInfoByFormID(unsigned int aiInfoID, bool abReverse);
+    TESTopicInfo* TESTopic_GetInfoByID(unsigned int aiInfoID, bool abReverse);
 };
 
 // Scans the quest info list, searching each info array forward or backward for a TESTopicInfo whose FormID equals aiInfoID, and returns it or null.
 // @fnv 0x00619e10
+// src: XBOX_RETAIL_PDB 0x82427440
 // pdb: TESTopic::GetInfoByID | TESTopic.obj | debug, call graph (shared callers), medium
 // pdb params: aiInfoID, abReverse
 // pdb locals: pList, maxSize, pQuestInfo, i, pInfo
-TESTopicInfo* FUN_00619e10_impl::FindTopicInfoByFormID(unsigned int aiInfoID, bool abReverse)
+TESTopicInfo* TESTopic_View16::TESTopic_GetInfoByID(unsigned int aiInfoID, bool abReverse)
 {
     BSSimpleList<QuestDialogueInfo*>* pList = static_cast<const TESTopic*>(this)->GetQuestInfoList();
     unsigned int maxSize = 0;
@@ -442,7 +446,7 @@ TESTopicInfo* FUN_00619e10_impl::FindTopicInfoByFormID(unsigned int aiInfoID, bo
             {
                 for (int i = maxSize - 1; i >= 0; --i)
                 {
-                    TESTopicInfo* pInfo = GetTopicInfoByIndex(pQuestInfo, i);
+                    TESTopicInfo* pInfo = TESTopic_GetInfoByIndex(pQuestInfo, i);
                     if (pInfo && pInfo->GetFormID() == aiInfoID)
                     {
                         return pInfo;
@@ -453,7 +457,7 @@ TESTopicInfo* FUN_00619e10_impl::FindTopicInfoByFormID(unsigned int aiInfoID, bo
             {
                 for (unsigned int i = 0; i < maxSize; ++i)
                 {
-                    TESTopicInfo* pInfo = GetTopicInfoByIndex(pQuestInfo, i);
+                    TESTopicInfo* pInfo = TESTopic_GetInfoByIndex(pQuestInfo, i);
                     if (pInfo && pInfo->GetFormID() == aiInfoID)
                     {
                         return pInfo;
@@ -467,9 +471,10 @@ TESTopicInfo* FUN_00619e10_impl::FindTopicInfoByFormID(unsigned int aiInfoID, bo
 
 // Returns the topic info at aiInfoIndex from apQuestInfo's info array if the index is in range, otherwise returns 0.
 // @fnv 0x00619f20
+// src: XBOX_DEBUG_PDB 0x827fe550
 // pdb: TESTopic::GetInfoByIndex | TESTopic.obj | debug, call graph (shared callers), high
 // pdb params: apQuestInfo, aiInfoIndex
-TESTopicInfo* __cdecl GetTopicInfoByIndex(QuestDialogueInfo* apQuestInfo, unsigned int aiInfoIndex)
+TESTopicInfo* __cdecl TESTopic_GetInfoByIndex(QuestDialogueInfo* apQuestInfo, unsigned int aiInfoIndex)
 {
     if (!apQuestInfo)
         return 0;
@@ -482,9 +487,9 @@ TESTopicInfo* __cdecl GetTopicInfoByIndex(QuestDialogueInfo* apQuestInfo, unsign
 
 struct TopicInfoStandin
 {
-    void FUN_0061f340(unsigned short index);
+    void TESTopicInfo_SetInfoIndex(unsigned short index);
 };
-// For each entry in apInfoArray up to its form ID, calls FUN_0061f340 on the entry with its index as a 16-bit value.
+// For each entry in apInfoArray up to its form ID, calls TESTopicInfo_SetInfoIndex on the entry with its index as a 16-bit value.
 // @fnv 0x00619fe0
 // src: COMMUNITY 0x00619fe0
 // pdb: TESTopic::ResetInfoIndexes | TESTopic.obj | debug, call graph, high
@@ -500,7 +505,7 @@ void TopicInfoArray_SetTopicIndices(TopicInfoArray* apInfoArray)
             TopicInfoStandin* pInfo = (TopicInfoStandin*)apInfoArray->GetAt(i);
             if (pInfo)
             {
-                pInfo->FUN_0061f340((unsigned short)i);
+                pInfo->TESTopicInfo_SetInfoIndex((unsigned short)i);
             }
         }
     }
@@ -529,7 +534,7 @@ struct DataHandlerEx
 extern int DAT_0119a41c[];
 extern TopicDefaultEntry* DAT_0119a43c[];
 extern DataHandlerEx* g_dataHandler;
-extern TESGlobalMap* DAT_011c54c8;
+extern TESGlobalMap* TESForm_pAllFormsByEditorID; // src: XBOX_RETAIL_PDB 0x830654e4 (old: DAT_011c54c8)
 const char* __cdecl PrepareScriptMessage(const char*, bool);
 
 // @fnv 0x0061a040
@@ -552,7 +557,7 @@ void __cdecl TESTopic_AddDefaultTopics()
                 DAT_0119a43c[i][j].topic->SetFullName(
                     PrepareScriptMessage(DAT_0119a43c[i][j].editorID, false));
                 g_dataHandler->AddTopic(DAT_0119a43c[i][j].topic);
-                DAT_011c54c8->SetAt(DAT_0119a43c[i][j].editorID, (TESGlobal*)DAT_0119a43c[i][j].topic);
+                TESForm_pAllFormsByEditorID->SetAt(DAT_0119a43c[i][j].editorID, (TESGlobal*)DAT_0119a43c[i][j].topic);
             }
         }
     }
@@ -590,22 +595,23 @@ TESTopicInfoData* __fastcall _ref_00726070(TESTopicInfoData* pThis);
 
 struct TopicHelper
 {
-    TESTopicInfo* FindTopicInfoByFormID(unsigned int formID, int arg2);
+    TESTopicInfo* TESTopic_GetInfoByID(unsigned int formID, int arg2);
 };
 
 // Walks the data handler's topic list and returns the first TESTopic whose lookup of pInfo's form ID yields pInfo, else null.
 // @fnv 0x0061a310
+// src: XBOX_RETAIL_PDB 0x82427508
 // pdb: TESTopic::GetOwnerTopic | TESTopic.obj | debug, call graph, medium
 // pdb params: pInfo
 // pdb locals: pList, pTopic
-TESTopic* __cdecl FindTopicByInfo(TESTopicInfo* pTopicInfo)
+TESTopic* __cdecl TESTopic_GetOwnerTopic(TESTopicInfo* pTopicInfo)
 {
     TESTopicInfoData* pList = FUN_004612e0(g_dataHandler);
     while (pList && *(TESTopic**)pList->GetLinkFromList())
     {
         TESTopic* pTopic = *(TESTopic**)pList->GetLinkFromList();
         pList = _ref_00726070(pList);
-        if (((TopicHelper*)pTopic)->FindTopicInfoByFormID(pTopicInfo->GetFormID(), 0) == pTopicInfo)
+        if (((TopicHelper*)pTopic)->TESTopic_GetInfoByID(pTopicInfo->GetFormID(), 0) == pTopicInfo)
         {
             return pTopic;
         }
@@ -702,7 +708,7 @@ bool __cdecl TESTopic_CompareTopics(TESTopic* apTopic1, TESTopic* apTopic2, bool
     return false;
 }
 
-struct FUN_0061a760_shell : public TESTopic
+struct TESTopic_View18 : public TESTopic // src: XBOX_DEBUG_PDB 0x827ff130 (old: FUN_0061a760_shell)
 {
     TESTopicInfo* GetTopicInfo(bool& abDispositionFailure, TESObjectREFR* apSpeaker, TESObjectREFR* apTarget);
 };
@@ -710,7 +716,7 @@ struct FUN_0061a760_shell : public TESTopic
 // @fnv 0x0061a760
 // pdb: TESTopic::GetMatchingInfo | TESTopic.obj | debug, call graph (shared callers), high
 // pdb params: abDispositionFailure, apSpeaker, apTarget
-TESTopicInfo* FUN_0061a760_shell::GetTopicInfo(bool& abDispositionFailure, TESObjectREFR* apSpeaker, TESObjectREFR* apTarget)
+TESTopicInfo* TESTopic_View18::GetTopicInfo(bool& abDispositionFailure, TESObjectREFR* apSpeaker, TESObjectREFR* apTarget)
 {
     return GetMatchingInfo(abDispositionFailure, apSpeaker, apTarget, false, 0, 0);
 }
@@ -770,14 +776,14 @@ bool CheckTopicsForQuest(TESQuest* apQuest)
 }
 }  // namespace fnv_0061ba10
 
-struct FUN_0061bcd0_shell : public TESTopic
+struct TESTopic_View21 : public TESTopic // src: XBOX_RETAIL_PDB 0x82427f88 (old: FUN_0061bcd0_shell)
 {
     void TESTopic_InitializeData();
 };
 
 extern int DAT_01011584;
 
-struct FUN_00619010_helper
+struct TESTopic_View9 // src: XBOX_DEBUG_PDB 0x827fcdd0 (old: FUN_00619010_helper)
 {
     void TESTopic_SetDummyPrompt(int* pData);
 };
@@ -786,35 +792,35 @@ struct FUN_00619010_helper
 // @fnv 0x0061bcd0
 // src: COMMUNITY 0x0061bcd0
 // pdb: TESTopic::InitializeData | TESTopic.obj | retail, upstream name already matches, high
-void FUN_0061bcd0_shell::TESTopic_InitializeData()
+void TESTopic_View21::TESTopic_InitializeData()
 {
     TESForm::ClearData();
-    reinterpret_cast<FUN_00619010_helper*>(this)->TESTopic_SetDummyPrompt(&DAT_01011584);
+    reinterpret_cast<TESTopic_View9*>(this)->TESTopic_SetDummyPrompt(&DAT_01011584);
 }
 
-extern int DAT_0104d458;
+extern int BSSimpleArray_vftable_15; // src: EXE 0x0104d458 (old: DAT_0104d458)
 
-struct Dummy_0061bf20
+struct BSSimpleArray_View3 // src: XBOX_DEBUG_PDB 0x828ede38 (old: Dummy_0061bf20)
 {
     int* vtable;
     void BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(int, int);
 };
 
-// Sets the object's vtable to DAT_0104d458, calls FUN_006b3f40(0, 0), and returns the object.
+// Sets the object's vtable to BSSimpleArray_vftable_15, calls FUN_006b3f40(0, 0), and returns the object.
 // @fnv 0x0061bf20
 // pdb: BSSimpleArray<INFO_LINK_ELEMENT,1024>::BSSimpleArray<INFO_LINK_ELEMENT,1024> | TESTopic.obj | debug, call graph, medium
-Dummy_0061bf20* __fastcall ConstructDummy(Dummy_0061bf20* apObject)
+BSSimpleArray_View3* __fastcall ConstructDummy(BSSimpleArray_View3* apObject)
 {
-    apObject->vtable = &DAT_0104d458;
+    apObject->vtable = &BSSimpleArray_vftable_15;
     apObject->BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(0, 0);
     return apObject;
 }
 
-struct S2f850
+struct BSSimpleArray_View11 // src: XBOX_RETAIL_PDB 0x82283340 (old: S2f850)
 {
     unsigned int AppendValue(const NavMeshPtr&);
 };
-struct NavShell2 : public S2f850
+struct NavShell2 : public BSSimpleArray_View11
 {
     unsigned int NavMeshArray_AddNavMesh(NavMeshPtr apNavMesh);
 };
@@ -853,7 +859,7 @@ struct DDX
     unsigned char type;
     unsigned char flags;
 };
-struct FUN_00618580 : public TESForm, public TESFullName
+struct TESTopic_View4 : public TESForm, public TESFullName // src: XBOX_DEBUG_PDB 0x827fbf50 (old: FUN_00618580)
 {
     DDX m_Data;
     float m_fTopicParamB;
@@ -861,13 +867,14 @@ struct FUN_00618580 : public TESForm, public TESFullName
     StrMem m_kDummyPrompt;
     int m_iTopicFlags;
     StrMem cPrompt2;
-    FUN_00618580(unsigned char aType);
-    ~FUN_00618580();
+    TESTopic_View4(unsigned char aType);
+    ~TESTopic_View4();
 };
 // @fnv 0x00618580
+// src: XBOX_DEBUG_PDB 0x827fbf50
 // pdb: TESTopic::TESTopic | TESTopic.obj | debug, call graph, high
 // pdb params: type
-FUN_00618580::FUN_00618580(unsigned char aType)
+TESTopic_View4::TESTopic_View4(unsigned char aType)
 {
     memset(&m_Data, 0, sizeof(m_Data));
     m_iTopicFlags = 0;
@@ -885,7 +892,7 @@ struct FileStub
 struct DHStub
 {
     bool GetByteAt618();
-    void FUN_00460270(TESTopicInfo*, bool);
+    void TESDataHandler_SaveForm(TESTopicInfo*, bool);
 };
 extern DHStub* g_dataHandler;
 struct TopicSaver
@@ -918,7 +925,7 @@ bool TopicSaver::SaveTopicInfo(FileStub* apFile)
         {
             info = pArray->GetAt(i4);
             if (info)
-                g_dataHandler->FUN_00460270(info, apFile->IsMasterFile());
+                g_dataHandler->TESDataHandler_SaveForm(info, apFile->IsMasterFile());
         }
     }
     return true;
@@ -931,7 +938,8 @@ extern int* DAT_0119a43c[];
 
 // For each of 8 tables, zeroes the first int of every 12-byte entry up to the table's count in DAT_0119a41c.
 // @fnv 0x0061a270
-void ClearTableEntries()
+// src: XBOX_RETAIL_PDB 0x82426858
+void TESTopic_RemoveDefaultTopics()
 {
     for (int i = 0; i < 8; ++i)
     {
@@ -989,47 +997,48 @@ bool TESTopic_shell::SetStringIfDifferent(const char* apString)
     return true;
 }
 
-struct Holder6186a0
+struct TESTopic_View2 // src: XBOX_RETAIL_PDB 0x824298b0 (old: Holder6186a0)
 {
-    void FUN_006186d0();
+    void TESTopic_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_006186d0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls TESTopic_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006186a0
 // pdb: TESTopic::`scalar deleting destructor' | TESTopic.obj | retail, vtable slot, high
-void* Holder6186a0::DestroyIfFlagged(unsigned int flags)
+void* TESTopic_View2::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_006186d0();
+    TESTopic_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M();
 };
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void M();
 };
 void __cdecl _FUN_00485910(unsigned int, unsigned int);
 extern TESTopic* g_loadingTopic;
-struct FUN_00618960_obj
+struct TESTopic_View6 // src: XBOX_RETAIL_PDB 0x824267f8 (old: FUN_00618960_obj)
 {
     char _pad[0x3C];
     unsigned int unk3C;
-    void InitLoadingTopic();
+    void TESTopic_Save();
 };
 // @fnv 0x00618960
+// src: XBOX_RETAIL_PDB 0x824267f8
 // pdb: TESTopic::Save | TESTopic.obj | retail, vtable slot, high
-void FUN_00618960_obj::InitLoadingTopic()
+void TESTopic_View6::TESTopic_Save()
 {
-    ((FUN_004855a0*)this)->M();
+    ((TESForm_View70*)this)->M();
     _FUN_00485910(0x58444958, unk3C);
     g_loadingTopic = (TESTopic*)this;
-    ((FUN_00485680*)this)->M();
+    ((TESForm_View71*)this)->M();
 }
 
 namespace fnv_00619a90 {
@@ -1037,22 +1046,23 @@ struct FUN_00619f70_shell
 {
     unsigned int* FindQuestInfoArray(unsigned int);
 };
-struct FUN_0061f280_shell
+struct TESTopicInfo_View5 // src: XBOX_DEBUG_PDB 0x82806f90 (old: FUN_0061f280_shell)
 {
-    void FUN_0061f280();
+    void ResetSaidOnceFlags();
 };
-struct FUN_00619b20_shell
+struct TESTopicInfo_View2 // src: XBOX_DEBUG_PDB 0x827fdcd8 (old: FUN_00619b20_shell)
 {
     bool TESTopicInfo_IsSayOnce();
 };
-struct FUN_00619a90_shell
+struct TESTopic_View13 // src: XBOX_RETAIL_PDB 0x82427208 (old: FUN_00619a90_shell)
 {
-    void ProcessTopicInfoList(unsigned int param);
+    void ClearSaidOnceInfosForQuest(unsigned int param);
 };
 
-// Retrieves a list for param, then for each entry calls FUN_00619b20 and, if true and IsNew, calls FUN_0061f280.
+// Retrieves a list for param, then for each entry calls FUN_00619b20 and, if true and IsNew, calls ResetSaidOnceFlags.
 // @fnv 0x00619a90
-void __thiscall FUN_00619a90_shell::ProcessTopicInfoList(unsigned int param)
+// src: XBOX_RETAIL_PDB 0x82427208
+void __thiscall TESTopic_View13::ClearSaidOnceInfosForQuest(unsigned int param)
 {
     unsigned int* list = ((FUN_00619f70_shell*)this)->FindQuestInfoArray(param);
     if (list)
@@ -1062,19 +1072,19 @@ void __thiscall FUN_00619a90_shell::ProcessTopicInfoList(unsigned int param)
         for (; i < count; ++i)
         {
             TESTopicInfo* info = reinterpret_cast<TopicInfoArray*>(list)->GetAt(i);
-            if (info && ((FUN_00619b20_shell*)info)->TESTopicInfo_IsSayOnce() && ((BSTempEffectDebris*)info)->IsNew())
-                ((FUN_0061f280_shell*)info)->FUN_0061f280();
+            if (info && ((TESTopicInfo_View2*)info)->TESTopicInfo_IsSayOnce() && ((BSTempEffectDebris*)info)->IsNew())
+                ((TESTopicInfo_View5*)info)->ResetSaidOnceFlags();
         }
     }
 }
 }  // namespace fnv_00619a90
 
 namespace fnv_0061a720 {
-struct FUN_0061a760_shell
+struct TESTopic_View18 // src: XBOX_DEBUG_PDB 0x827ff130 (old: FUN_0061a760_shell)
 {
     TESTopicInfo* GetTopicInfo(bool&, TESObjectREFR*, TESObjectREFR*);
 };
-struct FUN_0061a720_shell : FUN_0061a760_shell
+struct TESTopic_View17 : TESTopic_View18 // src: XBOX_RETAIL_PDB 0x82429908 (old: FUN_0061a720_shell)
 {
     TESTopicInfo* TESTopic_GetMatchingInfo(MobileObject*, PlayerCharacter*);
 };
@@ -1084,7 +1094,7 @@ struct FUN_0061a720_shell : FUN_0061a760_shell
 // pdb: TESTopic::GetMatchingInfo | TESTopic.obj | retail, call graph (shared callers), high
 // pdb params: apSpeaker, apTarget
 // pdb locals: info, bInfoRefusal
-TESTopicInfo* FUN_0061a720_shell::TESTopic_GetMatchingInfo(MobileObject* apSpeaker, PlayerCharacter* apTarget)
+TESTopicInfo* TESTopic_View17::TESTopic_GetMatchingInfo(MobileObject* apSpeaker, PlayerCharacter* apTarget)
 {
     bool deferred = false;
     TESTopicInfo* info;
@@ -1096,21 +1106,21 @@ TESTopicInfo* FUN_0061a720_shell::TESTopic_GetMatchingInfo(MobileObject* apSpeak
 }
 }  // namespace fnv_0061a720
 
-struct FUN_0061b320_shell : public TESTopic
+struct TESTopic_View19 : public TESTopic // src: XBOX_RETAIL_PDB 0x82428c98 (old: FUN_0061b320_shell)
 {
     DialogueItem* TESTopic_CreateDialogueItem(TESObjectREFR*, TESObjectREFR*, TESTopic*, void*, bool);
 };
 
-struct FUN_0083c520
+struct DialogueItem_View4 // src: XBOX_RETAIL_PDB 0x825ed328 (old: FUN_0083c520)
 {
     char data[0x1c];
-    FUN_0083c520(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo, TESObjectREFR* apSpeaker);
+    DialogueItem_View4(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo, TESObjectREFR* apSpeaker);
 };
 struct TopicInfo_Ext
 {
     TESQuest* FUN_006733e0();
     void TESTopicInfo_RunResult(bool, TESObjectREFR*);
-    void FUN_0061f150();
+    void TESTopicInfo_AddTopicList();
 };
 bool __fastcall TESTopicInfo_IsRunImmediately(char const*);
 // @fnv 0x0061b320
@@ -1118,7 +1128,7 @@ bool __fastcall TESTopicInfo_IsRunImmediately(char const*);
 // pdb: TESTopic::CreateDialogueItem | TESTopic.obj | retail, upstream name already matches, high
 // pdb params: apSpeaker, apTarget, apPreviousTopic, apConversationList, abRunImmediate
 // pdb locals: bIgnoreMe, info, pConvItem
-DialogueItem* FUN_0061b320_shell::TESTopic_CreateDialogueItem(TESObjectREFR* apSpeaker, TESObjectREFR* apTarget,
+DialogueItem* TESTopic_View19::TESTopic_CreateDialogueItem(TESObjectREFR* apSpeaker, TESObjectREFR* apTarget,
                                                TESTopic* apPreviousTopic, void* apConversationList, bool abRunImmediate)
 {
     bool bIgnoreMe;
@@ -1127,12 +1137,12 @@ DialogueItem* FUN_0061b320_shell::TESTopic_CreateDialogueItem(TESObjectREFR* apS
     if (info)
     {
         DialogueItem* pDialogueItem =
-            (DialogueItem*)new FUN_0083c520(((TopicInfo_Ext*)info)->FUN_006733e0(), this, info, apSpeaker);
+            (DialogueItem*)new DialogueItem_View4(((TopicInfo_Ext*)info)->FUN_006733e0(), this, info, apSpeaker);
         if (abRunImmediate && pDialogueItem && pDialogueItem->GetInfo() &&
             TESTopicInfo_IsRunImmediately((char const*)pDialogueItem->GetInfo()))
         {
             ((TopicInfo_Ext*)pDialogueItem->GetInfo())->TESTopicInfo_RunResult(false, apSpeaker);
-            ((TopicInfo_Ext*)pDialogueItem->GetInfo())->FUN_0061f150();
+            ((TopicInfo_Ext*)pDialogueItem->GetInfo())->TESTopicInfo_AddTopicList();
         }
         return pDialogueItem;
     }
@@ -1147,21 +1157,21 @@ extern "C" void* __cdecl _alloca(size_t);
 
 struct TESFileRef
 {
-    int _ref_00472660();
-    unsigned int _ref_00401660();
-    int _ref_004726b0();
-    bool _ref_004726f0();
-    bool _ref_004727f0(void*);
-    bool _ref_00472890(void*, unsigned int);
+    int TESFile_GetTESForm_2();
+    unsigned int TESFile_GetChunkSize();
+    int TESFile_GetTESChunk_2();
+    bool TESFile_NextChunk();
+    bool TESFile_GetChunkData(void*);
+    bool TESFile_GetChunkData_2(void*, unsigned int);
 };
-void __cdecl _ref_00487050(void*, ::TESFile*);
+void __cdecl TESFullName_LoadFullNameChunk(void*, ::TESFile*);
 
 // Exe 0x00618aa0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct TestopicOffset08View
 {
     unsigned int GetFlags();
 };
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
@@ -1187,18 +1197,18 @@ extern int DAT_0119a41c[];
 extern void* DAT_0119a43c[];
 typedef BSSimpleArray<ParentSpaceNode, 1024> PSNArr;
 BSSimpleList<QuestDialogueInfo*>* __fastcall _ref_00726070(const BSSimpleList<QuestDialogueInfo*>*);
-struct FUN_006195d0_shell : public TESTopic
+struct TESTopic_View12 : public TESTopic // src: XBOX_RETAIL_PDB 0x82428800 (old: FUN_006195d0_shell)
 {
-    QuestDialogueInfo* GetOrCreateQuestInfo(TESQuest*, bool);
+    QuestDialogueInfo* TESTopic_InsertQuest(TESQuest*, bool);
 };
-struct FUN_00619010_shell : public TESTopic
+struct TESTopic_View10 : public TESTopic // src: XBOX_DEBUG_PDB 0x827fcdd0 (old: FUN_00619010_shell)
 {
     void TESTopic_SetDummyPrompt(char*);
 };
 
 extern TESTopic* g_loadingTopic;
 
-struct FUN_00618aa0_t : public TESTopic
+struct TESTopic_View8 : public TESTopic // src: XBOX_RETAIL_PDB 0x82429468 (old: FUN_00618aa0_t)
 {
     bool TESTopic_Load(::TESFile* pFile);
 };
@@ -1208,9 +1218,9 @@ struct FUN_00618aa0_t : public TESTopic
 // pdb: TESTopic::Load | TESTopic.obj | retail, upstream name already matches, high
 // pdb params: pFile
 // pdb locals: chunkid, pLastQuestInfo, pQIList, formid, pQuestInfo, pMessage, questID, iOldMax, infoID, infolink, nDesiredIndex, IdxJustAdded, size, iter, szBuf, i, j
-bool FUN_00618aa0_t::TESTopic_Load(::TESFile* pFile)
+bool TESTopic_View8::TESTopic_Load(::TESFile* pFile)
 {
-    unsigned char formid = (unsigned char)((TESFileRef*)pFile)->_ref_00472660();
+    unsigned char formid = (unsigned char)((TESFileRef*)pFile)->TESFile_GetTESForm_2();
     QuestDialogueInfo* pLastQuestInfo = 0;
     if (formid != 0x45)
         return false;
@@ -1223,19 +1233,19 @@ bool FUN_00618aa0_t::TESTopic_Load(::TESFile* pFile)
         QuestDialogueInfo* pQuestInfo = *(QuestDialogueInfo**)((TESTopicInfoData*)pQuestInfoList)->GetLinkFromList();
         if (pQuestInfo)
         {
-            ((GlobalObject_00869f00*)((char*)pQuestInfo + 0x1c))->Clear(true);
+            ((BSSimpleArray_View*)((char*)pQuestInfo + 0x1c))->Clear(true);
         }
         pQuestInfoList = (_ref_00726070)(pQuestInfoList);
     }
 
     int chunkid;
-    while ((chunkid = ((TESFileRef*)pFile)->_ref_004726b0()) != 0)
+    while ((chunkid = ((TESFileRef*)pFile)->TESFile_GetTESChunk_2()) != 0)
     {
         switch (chunkid)
         {
         case 0x44494445: {
-            char* pEditorID = (char*)_alloca(((TESFileRef*)pFile)->_ref_00401660());
-            ((TESFileRef*)pFile)->_ref_00472890(pEditorID, 0x200);
+            char* pEditorID = (char*)_alloca(((TESFileRef*)pFile)->TESFile_GetChunkSize());
+            ((TESFileRef*)pFile)->TESFile_GetChunkData_2(pEditorID, 0x200);
             SetEditorID_AtRuntime(pEditorID);
             break;
         }
@@ -1243,13 +1253,13 @@ bool FUN_00618aa0_t::TESTopic_Load(::TESFile* pFile)
             readOBNDSubRecord(pFile);
             break;
         case 0x4c4c5546:
-            _ref_00487050((void*)static_cast<TESFullName*>(this), pFile);
+            TESFullName_LoadFullNameChunk((void*)static_cast<TESFullName*>(this), pFile);
             break;
         case 0x49545351: {
             unsigned int uiChunkType = 0;
-            ((TESFileRef*)pFile)->_ref_004727f0(&uiChunkType);
+            ((TESFileRef*)pFile)->TESFile_GetChunkData(&uiChunkType);
             TESForm::RemapFormIDForFile(uiChunkType, GetFile(-1));
-            QuestDialogueInfo* pQuestInfo = ((FUN_006195d0_shell*)this)->GetOrCreateQuestInfo((TESQuest*)uiChunkType, false);
+            QuestDialogueInfo* pQuestInfo = ((TESTopic_View12*)this)->TESTopic_InsertQuest((TESQuest*)uiChunkType, false);
             if (pQuestInfo)
             {
                 pLastQuestInfo = pQuestInfo;
@@ -1261,7 +1271,7 @@ bool FUN_00618aa0_t::TESTopic_Load(::TESFile* pFile)
         }
         case 0x43464e49: {
             unsigned int infoID = 0;
-            ((TESFileRef*)pFile)->_ref_004727f0(&infoID);
+            ((TESFileRef*)pFile)->TESFile_GetChunkData(&infoID);
             TESForm::RemapFormIDForFile(infoID, GetFile(-1));
             if (pLastQuestInfo)
             {
@@ -1276,7 +1286,7 @@ bool FUN_00618aa0_t::TESTopic_Load(::TESFile* pFile)
         }
         case 0x58464e49: {
             int m_iIndex = -1;
-            ((TESFileRef*)pFile)->_ref_004727f0(&m_iIndex);
+            ((TESFileRef*)pFile)->TESFile_GetChunkData(&m_iIndex);
             if (pLastQuestInfo)
             {
                 int IdxJustAdded;
@@ -1299,22 +1309,22 @@ bool FUN_00618aa0_t::TESTopic_Load(::TESFile* pFile)
             break;
         }
         case 0x4d414e50:
-            ((TESFileRef*)pFile)->_ref_004727f0(&m_fPriority);
+            ((TESFileRef*)pFile)->TESFile_GetChunkData(&m_fPriority);
             break;
         case 0x4d554454: {
             char szBuffer[256];
-            ((TESFileRef*)pFile)->_ref_00472890(szBuffer, 0x100);
-            ((FUN_00619010_shell*)this)->TESTopic_SetDummyPrompt(szBuffer);
+            ((TESFileRef*)pFile)->TESFile_GetChunkData_2(szBuffer, 0x100);
+            ((TESTopic_View10*)this)->TESTopic_SetDummyPrompt(szBuffer);
             break;
         }
         case 0x41544144:
-            ((TESFileRef*)pFile)->_ref_00472890(&m_Data, 2);
+            ((TESFileRef*)pFile)->TESFile_GetChunkData_2(&m_Data, 2);
             break;
         case 0x58444958:
-            ((TESFileRef*)pFile)->_ref_004727f0(&m_iJournalIndex);
+            ((TESFileRef*)pFile)->TESFile_GetChunkData(&m_iJournalIndex);
             break;
         }
-        if (!((TESFileRef*)pFile)->_ref_004726f0())
+        if (!((TESFileRef*)pFile)->TESFile_NextChunk())
             break;
     }
 
@@ -1339,12 +1349,12 @@ bool FUN_00618aa0_t::TESTopic_Load(::TESFile* pFile)
 }
 }  // namespace fnv_00618aa0
 
-struct FUN_00484020_shell
+struct TESForm_View52 // src: XBOX_DEBUG_PDB 0x82592ad8 (old: FUN_00484020_shell)
 {
     bool IsLessThan(TESForm*);
 };
 int __fastcall FNV_GetFormType(TESForm*);
-struct FUN_00619430_shell : TESTopic
+struct TESTopic_View11 : TESTopic // src: XBOX_RETAIL_PDB 0x82428030 (old: FUN_00619430_shell)
 {
     bool TESTopic_SavesBefore(TESForm* apForm);
 };
@@ -1353,7 +1363,7 @@ struct FUN_00619430_shell : TESTopic
 // pdb: TESTopic::SavesBefore | TESTopic.obj | retail, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: bretval, pinfo, ptopic, pothertopic
-bool FUN_00619430_shell::TESTopic_SavesBefore(TESForm* apForm)
+bool TESTopic_View11::TESTopic_SavesBefore(TESForm* apForm)
 {
     bool bResult = false;
     switch (::FNV_GetFormType(apForm))
@@ -1380,21 +1390,22 @@ bool FUN_00619430_shell::TESTopic_SavesBefore(TESForm* apForm)
     }
     break;
     default:
-        bResult = ((FUN_00484020_shell*)this)->IsLessThan(apForm);
+        bResult = ((TESForm_View52*)this)->IsLessThan(apForm);
         break;
     }
     return bResult;
 }
 
-TESTopicInfo* __cdecl GetTopicInfoByIndex(QuestDialogueInfo* info, unsigned int index);
+TESTopicInfo* __cdecl TESTopic_GetInfoByIndex(QuestDialogueInfo* info, unsigned int index);
 
-struct FUN_00619c50_shell : TESTopic
+struct TESTopic_View14 : TESTopic // src: XBOX_RETAIL_PDB 0x82427310 (old: FUN_00619c50_shell)
 {
-    TESTopic* FindTopicByInfoID(unsigned int topicID);
+    TESTopic* GetQuestInfoElement(unsigned int topicID);
 };
 
 // @fnv 0x00619c50
-TESTopic* FUN_00619c50_shell::FindTopicByInfoID(unsigned int topicID)
+// src: XBOX_RETAIL_PDB 0x82427310
+TESTopic* TESTopic_View14::GetQuestInfoElement(unsigned int topicID)
 {
     BSSimpleList<QuestDialogueInfo*>* pList = static_cast<const TESTopic*>(this)->GetQuestInfoList();
     unsigned int count_2 = 0;
@@ -1407,7 +1418,7 @@ TESTopic* FUN_00619c50_shell::FindTopicByInfoID(unsigned int topicID)
         {
             for (unsigned int i = 0; i < count_2; ++i)
             {
-                TESTopicInfo* result = GetTopicInfoByIndex(pInfo, i);
+                TESTopicInfo* result = TESTopic_GetInfoByIndex(pInfo, i);
                 if (result == reinterpret_cast<TESTopicInfo*>(topicID))
                     return reinterpret_cast<TESTopic*>(pInfo);
             }
@@ -1424,7 +1435,7 @@ struct FUN_004612e0_shell
     void* FUN_004612e0();
 };
 bool __fastcall _ref_008256d0(void*);
-struct TopicSort_0061a5a0
+struct TESTopic_View3 // src: XBOX_DEBUG_PDB 0x827fec00 (old: TopicSort_0061a5a0)
 {
     static bool __cdecl TESTopic_CompareTopics(TESTopic*, TESTopic*, bool);
     static void __cdecl TESTopic_AddTopicToSortedList(TESTopic*, BSSimpleList<TESTopic*>*, bool);
@@ -1432,10 +1443,11 @@ struct TopicSort_0061a5a0
 
 // Sorts the topic list by priority, moving out-of-order topics into a temporary list and reinserting them via AddTopicToList.
 // @fnv 0x0061a5a0
+// src: XBOX_RETAIL_PDB 0x82427808
 // pdb: TESTopic::SortTopics | TESTopic.obj | retail, call graph, high
 // pdb params: abSortByPriority, apTopicList
 // pdb locals: plist, sortlist, pBaseList, plastlist, badvanced, ptopic2, ptopic1, ptopic
-void SortTopicList(bool abSortByPriority, BSSimpleList<TESTopic*>* apTopicList)
+void TESTopic_SortTopics(bool abSortByPriority, BSSimpleList<TESTopic*>* apTopicList)
 {
     BSSimpleList<TESTopic*>* pBaseList = apTopicList;
     if (!pBaseList)
@@ -1452,7 +1464,7 @@ void SortTopicList(bool abSortByPriority, BSSimpleList<TESTopic*>* apTopicList)
             TESTopic* ptopic2 =
                 (*(TESTopic**)((TESTopicInfoData*)(((BSSimpleList<TESTopic*>*)((GridArray*)(pCurrentElementNext))->GetCenterX())))
                       ->GetLinkFromList());
-            if (TopicSort_0061a5a0::TESTopic_CompareTopics(ptopic1, ptopic2, abSortByPriority))
+            if (TESTopic_View3::TESTopic_CompareTopics(ptopic1, ptopic2, abSortByPriority))
             {
                 if (plastlist)
                 {
@@ -1477,7 +1489,7 @@ void SortTopicList(bool abSortByPriority, BSSimpleList<TESTopic*>* apTopicList)
     {
         TESTopic* pMenuTopicEntry = (*(TESTopic**)((TESTopicInfoData*)(&sortlist))->GetLinkFromList());
         sortlist.FUN_0063f7b0();
-        TopicSort_0061a5a0::TESTopic_AddTopicToSortedList(pMenuTopicEntry, pBaseList, abSortByPriority);
+        TESTopic_View3::TESTopic_AddTopicToSortedList(pMenuTopicEntry, pBaseList, abSortByPriority);
     }
 }
 }  // namespace fnv_0061a5a0
@@ -1543,7 +1555,7 @@ struct FUN_006189a0_target
     virtual void Forward(int a);
 };
 
-struct FUN_006189a0_cls
+struct TESTopic_View7 // src: XBOX_DEBUG_PDB 0x827fc658 (old: FUN_006189a0_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -1563,7 +1575,7 @@ struct FUN_006189a0_cls
 // src: XBOX_PDB 0x006189a0
 // pdb: TESTopic::SaveEdit | TESTopic.obj | debug, upstream name already matches, high
 // pdb params: apFile
-void FUN_006189a0_cls::TESTopic_SaveEdit(int apFile)
+void TESTopic_View7::TESTopic_SaveEdit(int apFile)
 {
     Forward(apFile);
 }
@@ -1583,15 +1595,16 @@ class FUN_00935a40_cls
     FUN_00935a40_cls* FUN_00726070();
     FUN_00935a40_cls** FUN_006815c0();
 
-    bool HasEntryWithKey(int key);
+    bool MobileObject_HasSaidTopicInfo(int key);
 };
 
 // Walks the entry list reached through FUN_00574900/FUN_005e3fa0/FUN_005d43c0/FUN_0042efe0 and returns true if any entry's unk00 equals key.
 // @fnv 0x00935a40
+// src: XBOX_RETAIL_PDB 0x826ba2d0
 // pdb: MobileObject::HasSaidTopicInfo | MobileObject.obj | debug, object-file run extension, low
 // pdb params: apTopicInfo
 // pdb locals: pextra, pList, psayonceinfo
-bool FUN_00935a40_cls::HasEntryWithKey(int key)
+bool FUN_00935a40_cls::MobileObject_HasSaidTopicInfo(int key)
 {
     FUN_00935a40_cls* res = 0;
     if (this->MobileObject_IsTalkingActivator())
@@ -1622,7 +1635,7 @@ namespace fnv_00619030 {
 extern PlayerCharacter* g_thePlayer;
 
 extern TESForm* TESForm_GetFormByNumericID(unsigned int formID);
-extern void ResolveFormID(unsigned int* formID, TESFile* file);
+extern void TESForm_AddCompileIndex(unsigned int* formID, TESFile* file);
 extern void FNV_Warning(const char* fmt, ...);
 
 struct BSSimpleArray_Helper
@@ -1633,7 +1646,7 @@ struct BSSimpleArray_Helper
 struct TopicInfoStandin : public TESTopicInfo
 {
     void SetOwnerQuest(TESQuest* quest);
-    void FUN_0061f340(unsigned short index);
+    void TESTopicInfo_SetInfoIndex(unsigned short index);
 };
 
 struct PlayerCharacter_Helper : public PlayerCharacter
@@ -1643,15 +1656,16 @@ struct PlayerCharacter_Helper : public PlayerCharacter
 
 struct TESTopic_Shell : public TESTopic
 {
-    void InitializeTopic();
+    void TESTopic_InitItem();
     bool IsRandom();
 };
 
 // Initializes the topic's quest info entries, resolves their quests and infos, compacts the info arrays, and notifies the player if the topic is random.
 // @fnv 0x00619030
+// src: XBOX_RETAIL_PDB 0x82426f10
 // pdb: TESTopic::InitItem | TESTopic.obj | retail, string-set bridge, high
 // pdb locals: pList, pLastList, pQuestInfo, pInfoArray, icount, i, pNewInfo, childID, bFound, search, pQuest, tempID, ibadcount, pinfo, maxSize, info
-void TESTopic_Shell::InitializeTopic()
+void TESTopic_Shell::TESTopic_InitItem()
 {
     if (GetInitialized())
         return;
@@ -1709,7 +1723,7 @@ void TESTopic_Shell::InitializeTopic()
                 else if (questInfo->m_pAlternateQuest)
                 {
                     unsigned int formID = (unsigned int)questInfo->m_pAlternateQuest;
-                    ResolveFormID(&formID, GetFile(-1));
+                    TESForm_AddCompileIndex(&formID, GetFile(-1));
                     questInfo->m_pAlternateQuest = dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(formID));
                 }
                 else
@@ -1750,7 +1764,7 @@ void TESTopic_Shell::InitializeTopic()
                     {
                         ((TopicInfoStandin*)curInfo)->SetOwnerQuest(questInfo->pQuest);
                         curInfo->InitItem();
-                        ((TopicInfoStandin*)curInfo)->FUN_0061f340((unsigned short)i);
+                        ((TopicInfoStandin*)curInfo)->TESTopicInfo_SetInfoIndex((unsigned short)i);
                     }
                 }
             }
@@ -1770,18 +1784,18 @@ void TESTopic_Shell::InitializeTopic()
 class TopicInfoMethods : public TESTopicInfo
 {
   public:
-    void FUN_0061f340(unsigned short index);
+    void TESTopicInfo_SetInfoIndex(unsigned short index);
 };
 class TopicMethods : public TESTopic
 {
   public:
-    QuestDialogueInfo* GetOrCreateQuestInfo(TESQuest* quest, bool create);
-    TESTopicInfo* FindTopicInfoByFormID(unsigned int formID, bool searchAll);
+    QuestDialogueInfo* TESTopic_InsertQuest(TESQuest* quest, bool create);
+    TESTopicInfo* TESTopic_GetInfoByID(unsigned int formID, bool searchAll);
     bool AddTopicInfo(TESQuest* apQuest, TESTopicInfo* apInfo, unsigned int auiPrevInfoID);
 };
 extern TESTopic* g_loadingTopic;
 void FNV_Warning(const char* format, ...);
-TESTopicInfo* GetTopicInfoByIndex(QuestDialogueInfo* questInfo, int index);
+TESTopicInfo* TESTopic_GetInfoByIndex(QuestDialogueInfo* questInfo, int index);
 void TopicInfoArray_SetTopicIndices(TopicInfoArray* array);
 
 // @fnv 0x00619820
@@ -1792,7 +1806,7 @@ bool TopicMethods::AddTopicInfo(TESQuest* apQuest, TESTopicInfo* apInfo, unsigne
 {
     if (!apQuest || !apInfo)
         return false;
-    QuestDialogueInfo* questInfo = GetOrCreateQuestInfo(apQuest, false);
+    QuestDialogueInfo* questInfo = TESTopic_InsertQuest(apQuest, false);
     if (auiPrevInfoID)
     {
         TESTopicInfo* previousInfo;
@@ -1809,7 +1823,7 @@ bool TopicMethods::AddTopicInfo(TESQuest* apQuest, TESTopicInfo* apInfo, unsigne
                     }
                     if (auiPrevInfoID != 0xffffffffu)
                     {
-                        previousInfo = FindTopicInfoByFormID(auiPrevInfoID, true);
+                        previousInfo = TESTopic_GetInfoByID(auiPrevInfoID, true);
                         if (previousInfo && auiPrevInfoID)
                         {
                             insertionIndex = 0xffffffffu;
@@ -1842,10 +1856,10 @@ bool TopicMethods::AddTopicInfo(TESQuest* apQuest, TESTopicInfo* apInfo, unsigne
                     else if (apInfo->GetInfoIndex() == 0xffff)
                     {
                         lastIndex = questInfo->GetInfoArray()->GetSize() - 1;
-                        while (lastIndex > 0 && !GetTopicInfoByIndex(questInfo, lastIndex))
+                        while (lastIndex > 0 && !TESTopic_GetInfoByIndex(questInfo, lastIndex))
                             lastIndex--;
                         lastIndex++;
-                        static_cast<TopicInfoMethods*>(apInfo)->FUN_0061f340((unsigned short)lastIndex);
+                        static_cast<TopicInfoMethods*>(apInfo)->TESTopicInfo_SetInfoIndex((unsigned short)lastIndex);
                         questInfo->GetInfoArray()->SetAtGrow(lastIndex, apInfo);
                     }
                 }
@@ -1866,29 +1880,29 @@ struct SettingFloat
     float* Float();
 };
 
-extern SettingFloat DAT_011cff1c;
+extern SettingFloat fSpeechChallengeFailureBase; // src: XBOX_RETAIL_PDB 0x830196d0 (old: DAT_011cff1c)
 extern SettingFloat DAT_011d14d0;
 
-// Returns the negated DAT_011cff1c value minus DAT_011d14d0 multiplied by (1.0f minus iValue / 100.0f).
+// Returns the negated fSpeechChallengeFailureBase value minus DAT_011d14d0 multiplied by (1.0f minus iValue / 100.0f).
 // @fnv 0x00648f60
 // src: XBOX_PDB 0x00648f60
 // pdb: GamePlayFormulas::GetSpeechFailPenalty | GamePlayFormulas.obj | debug, upstream name already matches, high
 // pdb params: aiSuccessChance
 float GamePlayFormulas_GetSpeechFailPenalty(int aiSuccessChance)
 {
-    return -*DAT_011cff1c.Float() - *DAT_011d14d0.Float() * (1.0f - aiSuccessChance / 100.0f);
+    return -*fSpeechChallengeFailureBase.Float() - *DAT_011d14d0.Float() * (1.0f - aiSuccessChance / 100.0f);
 }
 
 #include <stdlib.h>
-struct FUN_005c90d0
+struct DialogueItem_View2 // src: XBOX_DEBUG_PDB 0x82781ea8 (old: FUN_005c90d0)
 {
-    ~FUN_005c90d0();
+    ~DialogueItem_View2();
 };
 struct DialogueList;
 
 struct FormTypeView
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 unsigned int __cdecl GetTime64(int);
 struct DialogueList
@@ -1915,21 +1929,21 @@ struct InfoView
 {
     bool TESTopicInfo_IsRunImmediately();
     void TESTopicInfo_RunResult(bool, TESObjectREFR*);
-    void FUN_0061f150();
+    void TESTopicInfo_AddTopicList();
     ConversationDataView* GetField38();
     int GetSignedByteAtOffset36();
 };
 struct ItemView
 {
-    InfoView* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    bool FUN_0083c7b0();
-    ItemView* FUN_0083c820();
+    InfoView* TESForm_GetFormID();
+    bool DialogueItem_FirstResponse();
+    ItemView* DialogueItem_GetCurrentResponse();
     BSStringT<char>* FUN_006815c0();
     TESForm* NiAVObject_GetParent();
 };
 struct DataHandlerView
 {
-    FUN_0061b320_shell* TESDataHandler_GetTopic(int);
+    TESTopic_View19* TESDataHandler_GetTopic(int);
 };
 struct AIView
 {
@@ -1971,7 +1985,7 @@ struct ActorBaseView : TESForm
     int unk2c;
     AIView ai;
 };
-extern unsigned char DAT_011cbeac;
+extern unsigned char TESTopic_bShowConversationStats; // src: XBOX_RETAIL_PDB 0x8306c234 (old: DAT_011cbeac)
 void __cdecl DebugLog(const char*, ...);
 void __cdecl ourMemset(void*, int, unsigned int);
 // Adds dialogue items to history by selecting topics for speaker and listener, with random selection among available topic links.
@@ -1981,7 +1995,7 @@ void __cdecl ourMemset(void*, int, unsigned int);
 // pdb params: apSpeaker, apTarget, apConversationList, apStartingTopic
 // pdb locals: pNextTopic, tempAutoEvent, iNextTopic, pCurrentTarget, pspeakerForm, pLastTopic, pConvItem, pCurrentSpeaker, iTopicsUsed, pValidDiagItem, abTriedAll, iCount, iTotal, pList, pOldSpeaker, i, pItem
 unsigned int __cdecl TESTopic_CreateConversation(TESObjectREFR* apSpeaker, TESObjectREFR* apTarget, DialogueList* apConversationList,
-                                          FUN_0061b320_shell* apStartingTopic)
+                                          TESTopic_View19* apStartingTopic)
 {
     int used[500];
     DialogueItem* choice;
@@ -1990,17 +2004,17 @@ unsigned int __cdecl TESTopic_CreateConversation(TESObjectREFR* apSpeaker, TESOb
         return 0;
     while (apConversationList && !apConversationList->FUN_008256d0())
     {
-        delete (FUN_005c90d0*)apConversationList->FUN_006815c0();
+        delete (DialogueItem_View2*)apConversationList->FUN_006815c0();
         apConversationList->FUN_0063f7b0();
     }
     if (!apSpeaker || !apTarget)
         return 0;
     TESObjectREFR* previous = apSpeaker;
     TESObjectREFR* currentSpeaker = apTarget;
-    FUN_0061b320_shell* nextItem = 0;
+    TESTopic_View19* nextItem = 0;
     TESTopic* currentListener = 0;
     TESBoundObject* topic = previous->GetObjectReference();
-    if (topic && ((FormTypeView*)topic)->FUN_00401170() == 43 && !((ActorBaseView*)topic)->ai.GetDisposition())
+    if (topic && ((FormTypeView*)topic)->TESForm_GetFormType() == 43 && !((ActorBaseView*)topic)->ai.GetDisposition())
         return 0;
     nextItem = apStartingTopic;
     if (!nextItem)
@@ -2022,11 +2036,11 @@ unsigned int __cdecl TESTopic_CreateConversation(TESObjectREFR* apSpeaker, TESOb
             if (!base)
                 break;
         }
-        if (base && ((ItemView*)base)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() && ((ItemView*)base)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESTopicInfo_IsRunImmediately())
+        if (base && ((ItemView*)base)->TESForm_GetFormID() && ((ItemView*)base)->TESForm_GetFormID()->TESTopicInfo_IsRunImmediately())
         {
-            ((ItemView*)base)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESTopicInfo_RunResult(false, apSpeaker);
-            ((ItemView*)base)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESTopicInfo_RunResult(true, apSpeaker);
-            ((ItemView*)base)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->FUN_0061f150();
+            ((ItemView*)base)->TESForm_GetFormID()->TESTopicInfo_RunResult(false, apSpeaker);
+            ((ItemView*)base)->TESForm_GetFormID()->TESTopicInfo_RunResult(true, apSpeaker);
+            ((ItemView*)base)->TESForm_GetFormID()->TESTopicInfo_AddTopicList();
         }
         apConversationList->AddTail(base);
         currentListener = (TESTopic*)nextItem;
@@ -2038,9 +2052,9 @@ unsigned int __cdecl TESTopic_CreateConversation(TESObjectREFR* apSpeaker, TESOb
         while (!choice && !item)
         {
             int count;
-            if (((ItemView*)base)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() && ((ItemView*)base)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetField38())
+            if (((ItemView*)base)->TESForm_GetFormID() && ((ItemView*)base)->TESForm_GetFormID()->GetField38())
             {
-                topics = ((ItemView*)base)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetField38()->FUN_00413f40();
+                topics = ((ItemView*)base)->TESForm_GetFormID()->GetField38()->FUN_00413f40();
                 count = topics->FUN_005ae380();
                 if (count)
                 {
@@ -2055,11 +2069,11 @@ unsigned int __cdecl TESTopic_CreateConversation(TESObjectREFR* apSpeaker, TESOb
                 int n = 0;
                 while (n < exhausted && topics && !topics->FUN_008256d0())
                 {
-                    nextItem = (FUN_0061b320_shell*)topics->FUN_006815c0();
+                    nextItem = (TESTopic_View19*)topics->FUN_006815c0();
                     topics = topics->FUN_00726070();
                     n++;
                 }
-                switch (((ItemView*)base)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetSignedByteAtOffset36())
+                switch (((ItemView*)base)->TESForm_GetFormID()->GetSignedByteAtOffset36())
                 {
                 case 2:
                     if (rand() % 2 != 0)
@@ -2081,7 +2095,7 @@ unsigned int __cdecl TESTopic_CreateConversation(TESObjectREFR* apSpeaker, TESOb
                 item = true;
         }
     }
-    if (DAT_011cbeac)
+    if (TESTopic_bShowConversationStats)
     {
         DebugLog("------NEW CONVERSATION CREATED---------------------");
         DialogueList* node = apConversationList;
@@ -2093,10 +2107,10 @@ unsigned int __cdecl TESTopic_CreateConversation(TESObjectREFR* apSpeaker, TESOb
                 node = node->FUN_00726070();
                 if (entry)
                 {
-                    if (entry->FUN_0083c7b0())
+                    if (entry->DialogueItem_FirstResponse())
                     {
                         DebugLog("Item %d: %s says '%s'", index, entry->NiAVObject_GetParent()->GetName(),
-                                 entry->FUN_0083c820()->FUN_006815c0()->String());
+                                 entry->DialogueItem_GetCurrentResponse()->FUN_006815c0()->String());
                     }
                     else
                     {

@@ -87,13 +87,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -101,16 +101,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -120,19 +120,19 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/speedtree/projectedshadow.cpp
 struct Sub
 {
-    void fopen_0044a730(int a, int b);
+    void std_basic_string__Tidy(int a, int b);
 };
 struct V3
 {
@@ -174,7 +174,7 @@ LocalVec3 LocalVec3::ScaleSwizzled(float scale) const
     return r;
 }
 // src: COMMUNITY 0x00b13040
-LocalVec3 LocalVec3::Diff_00b13040(const LocalVec3& v) const
+LocalVec3 LocalVec3::CVec3_OperatorSubtract(const LocalVec3& v) const
 {
     LocalVec3 r;
     r.x = x - v.x;
@@ -301,9 +301,9 @@ struct Agent
 // pdb locals: cStartS, cEndS, cStartT, cEndT, i, cBisectorT, cVertex, pTexCoords, pVertex, cBisectorS
 void Agent::CProjectedShadow_ComputeTexCoords(Context* pGeometry, LocalVec3 cCenter, float fRadius, ShadowUVRect* pShadowCoords)
 {
-    LocalVec3 lowerAA = cCenter.Diff_00b13040(static_cast<const LocalVec3&>(first).ScaleSwizzled(fRadius));
+    LocalVec3 lowerAA = cCenter.CVec3_OperatorSubtract(static_cast<const LocalVec3&>(first).ScaleSwizzled(fRadius));
     LocalVec3 kUpperA = cCenter.AddVector(static_cast<const LocalVec3&>(first).ScaleSwizzled(fRadius));
-    LocalVec3 lowerB6 = cCenter.Diff_00b13040(static_cast<const LocalVec3&>(second).ScaleSwizzled(fRadius));
+    LocalVec3 lowerB6 = cCenter.CVec3_OperatorSubtract(static_cast<const LocalVec3&>(second).ScaleSwizzled(fRadius));
     LocalVec3 upperB4 = cCenter.AddVector(static_cast<const LocalVec3&>(second).ScaleSwizzled(fRadius));
     Scr::Touch();
     pGeometry->count = 0;
@@ -360,7 +360,7 @@ struct NarrowString : std::string
 {
     NarrowString(std::string strFilename) : std::string(strFilename)
     {}
-    std::string ProcessEntries_00b09f90();
+    std::string CIdvFilename_NoPath();
 };
 
 std::string __cdecl IdvFormatString(const char*, ...);
@@ -402,7 +402,7 @@ void FrondInfo::CProjectedShadow_Parse(ChunkReader* cFile)
             break;
         case 0x4655: {
             NarrowString text(cFile->CTreeFileAccess_ParseString());
-            name = text.ProcessEntries_00b09f90();
+            name = text.CIdvFilename_NoPath();
             break;
         }
         default:

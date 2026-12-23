@@ -8,7 +8,7 @@ class ActorPackageCall
     void ActorPackage_InitFromPackage(TESPackage*, TESObjectREFR*);
     void LoadGame(BGSLoadFormBuffer*);
     void ActorPackage_FinishLoadGame(BGSLoadFormBuffer*);
-    void FUN_008c6970(BGSLoadFormBuffer*);
+    void ActorPackage_InitLoadGame_2(BGSLoadFormBuffer*);
     void FUN_008c6c80(BGSLoadFormBuffer*);
 };
 class CachedValuesCall
@@ -33,10 +33,10 @@ class MiddleHighProcessCall
   public:
     void CopyProcessDataFrom(MiddleHighProcessCall*);
 };
-class CopyCall00914c60
+class MiddleHighProcess_View8 // src: XBOX_RETAIL_PDB 0x826ac8b0 (old: CopyCall00914c60)
 {
   public:
-    void MiddleHighProcess_MiddleHighCopy(CopyCall00914c60*);
+    void MiddleHighProcess_MiddleHighCopy(MiddleHighProcess_View8*);
 };
 class CachedValuesCopyCall
 {

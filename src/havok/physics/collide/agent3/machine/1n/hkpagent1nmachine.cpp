@@ -1974,8 +1974,8 @@ struct CollisionAgentContext
 
 // Walks the agent sectors, calling each entry's dispatcher function; for types 4, 5, 12 and 13 it first sets m_fFloatValue and zeroes the separating normal.
 // @fnv 0x00da3510
-// src: GUESS 0x00da3510 (confidence: low)
-void hkpAgent1nSector_ProcessEntries_00da3510(AgentSectorPointerArray& agentTrack, CollisionAgentContext& input)
+// src: XBOX_RETAIL_PDB 0x82a9bac8
+void hkAgent1nMachine_InvalidateTim(AgentSectorPointerArray& agentTrack, CollisionAgentContext& input)
 {
     hkpAgent1nSector* sector = agentTrack.m_kSectors.m_data[0];
     FourByteState* entry = sector->getBegin();

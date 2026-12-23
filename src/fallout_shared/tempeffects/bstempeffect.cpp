@@ -42,12 +42,12 @@ int BSTempEffect::GetType()
     return 3;
 }
 
-extern const char* const g_011d6a90_arg1;
+extern const char* const BSTempEffectDebris_ms_RTTI_arg1;
 
 // @fnv 0x00682800
 const NiRTTI* BSTempEffect::GetRTTI() const
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011d6a90_arg1);
+    return reinterpret_cast<const NiRTTI*>(&BSTempEffectDebris_ms_RTTI_arg1);
 }
 
 // @fnv 0x006828e0
@@ -132,11 +132,11 @@ bool BSTempEffect::LoadGame()
 
     g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&m_fParticleParameter5, 4);
     g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&fAge, 4);
-    g_TESSaveLoadGame->FUN_00857aa0(&formID, 4);
+    g_TESSaveLoadGame->TESSaveLoadGame_LoadNumericID(&formID, 4);
 
     pCell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(formID));
 
-    if (!pCell || !pCell->Get3D_00545cb0())
+    if (!pCell || !pCell->TESObjectCELL_Get3D())
         result = false;
 
     return result;

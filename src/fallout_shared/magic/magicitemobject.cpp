@@ -63,10 +63,10 @@ bool MagicItemObject::Load(TESFile* apFile)
 void MagicItemObject::ClearData()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
     ClearMagicItemData();
     SaveMagicItemData();
-    FUN_004056d0(reinterpret_cast<char*>(this) + kEffectListOffset);
+    EffectItemList_Save(reinterpret_cast<char*>(this) + kEffectListOffset);
     TESForm::FinishFormRecord();
 }
 

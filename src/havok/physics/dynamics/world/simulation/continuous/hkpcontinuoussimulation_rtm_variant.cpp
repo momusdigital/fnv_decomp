@@ -104,24 +104,24 @@ public:
     LocalVecArray Cross(const LocalVecArray& v) const;
     LocalVecArray ApplyScaled(float scale);
     LocalVecArray ApplyScaled(float scale) const;
-    void ProcessState_00acf580(unsigned n, Tok value);
+    void std_vector_resize_16(unsigned n, Tok value);
     LocalVecArray GetNegatedVector();
     LocalVecArray GetNegatedVector() const;
-    LocalVecArray FUN_0053d1a0(const LocalVecArray& v);
-    LocalVecArray FUN_004b3800(const LocalVecArray& v);
-    LocalVecArray FUN_004b3800(const LocalVecArray& v) const;
-    LocalVecArray FUN_00439e90(const LocalVecArray& v);
-    LocalVecArray FUN_00439e90(const LocalVecArray& v) const;
+    LocalVecArray NiPoint3_UnitCross(const LocalVecArray& v);
+    LocalVecArray NiPoint3_Cross(const LocalVecArray& v);
+    LocalVecArray NiPoint3_Cross(const LocalVecArray& v) const;
+    LocalVecArray NiPoint3_OperatorAdd(const LocalVecArray& v);
+    LocalVecArray NiPoint3_OperatorAdd(const LocalVecArray& v) const;
     LocalVecArray SubtractIntoVector(const LocalVecArray& v);
     LocalVecArray SubtractIntoVector(const LocalVecArray& v) const;
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     void FUN_006815c0();
     void ScaleComponents(float scale);
     LocalVecArray& ComputeValue_0063c8a0(const LocalVecArray& v);
-    float FUN_004a7290();
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
     void SetQuaternionComponentsFromVector(const float* values);
     void FUN_00a38560();
     void NiQuaternion_ToRotation(void* value);
@@ -171,26 +171,26 @@ public:
     void normalize();
     void negate(const LocalVecArray& v);
 
-    void setTransformedPos_00c7f640(const void* matrix, const hkVector4& point);
-    void setTransformedPos_00c7f640(Mat4* matrix, void* point);
-    void setTransformedPos_00c7f640(const void* matrix, const LocalVecArray* point);
-    void setTransformedPos_00c7f640(const void* matrix, const void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const hkVector4& point);
+    void hkVector4_setTransformedPos(Mat4* matrix, void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const LocalVecArray* point);
+    void hkVector4_setTransformedPos(const void* matrix, const void* point);
     void hkVector4_setRotatedDir(Mat3* matrix, void* point);
     void hkVector4_setRotatedDir(const void* matrix, const LocalVecArray* point);
-    void Normalize_00b12790();
-    void Diff_00b13040(LocalVecArray* out, const LocalVecArray* v);
+    void CVec3_Normalize();
+    void CVec3_OperatorSubtract(LocalVecArray* out, const LocalVecArray* v);
     LocalVecArray* ScaleSwizzled(LocalVecArray* out, float factor);
     void AddVector(LocalVecArray* out, const LocalVecArray* v);
     float Dot(const LocalVecArray& v);
-    LocalVecArray* FUN_004a3c90(const LocalVecArray* v);
-    LocalVecArray* FUN_0062b0a0(LocalVecArray* out, LocalVecArray* v);
+    LocalVecArray* hkVector4_Constructor(const LocalVecArray* v);
+    LocalVecArray* hkVector4_dot3(LocalVecArray* out, LocalVecArray* v);
     LocalVecArray* hkVector4_lengthInverse3(LocalVecArray* target);
 
-    void FUN_00cf7690(Elem* value);
-    void UpdateState_00b1e970();
+    void hkpWorldOperationQueue_queueOperation(Elem* value);
+    void std_vector__Tidy_13();
     Iter begin();
     Iter end();
-    CIter UpdateState_00b33030(CIter first, CIter last);
+    CIter std_vector_erase_25(CIter first, CIter last);
     void m_vStrips_clear();
     unsigned int size() const;
     unsigned int capacity() const;
@@ -199,9 +199,9 @@ public:
     bool InitBuffer(unsigned int count);
     Elem* _Ucopy(Elem* first, Elem* last, Elem* out);
     LocalVecArray& CTreeEngine_SetLeafTextures(const LocalVecArray& v);
-    CMutIter ProcessAndReturnValue_00aceb80(CMutIter first, CMutIter last);
-    void ProcessState_00acac40();
-    LocalVecArray& ReleaseStorage_00ad61e0(const LocalVecArray& v);
+    CMutIter std_vector_erase_14(CMutIter first, CMutIter last);
+    void std_vector_clear_5();
+    LocalVecArray& std_vector_OperatorAssign_2(const LocalVecArray& v);
 };
 #include "../../../../../../../include/Vec4.h"
 #include "../../../../../../../include/hkRotation.h"
@@ -297,7 +297,7 @@ struct Object : Base {
     void hkpContinuousSimulation_removeToiEventsOfEntity(int);
     void ProcessEntries(int*, int, int, unsigned int);
 };
-extern int DAT_010cd45c;
+extern int hkpContinuousSimulation_vftable; // src: EXE 0x010cd45c (old: DAT_010cd45c)
 struct Callback { virtual void Invoke(int value); };
 struct Receiver {
     virtual void Slot00();
@@ -308,7 +308,7 @@ struct Receiver {
 };
 struct Manager { int unk00; int unk04; int unk08; int unk0c; int unk10; };
 Manager* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00d0d0d0_cls {
+struct hkpContinuousSimulation_View4 { // src: XBOX_RETAIL_PDB 0x829ed168 (old: FUN_00d0d0d0_cls)
     int unk00; int unk04; int unk08; int unk0c;
     int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c;
@@ -321,11 +321,11 @@ struct FUN_00d0d0d0_cls {
         void ProcessArgument(void* managerValue);
         void Object_DoNothing();
     } sub3c;
-    void SetVtableAndProcessState_00cf86d0();
+    void hkpSimulation_Destructor();
     void hkpContinuousSimulation_dtor();
 };
 void __cdecl hkpContinuousSimulation_processAgentCollideContinuous();
-struct S_00d0f2e0
+struct hkpContinuousSimulation_View9 // src: XBOX_DEBUG_PDB 0x83452810 (old: S_00d0f2e0)
 {
     void* hkpSimulation_processAgentsOfEntities(void* entities, void* numEntities, void* processInput, void (__cdecl *processingFunction)(), int findExtraContacts);
     void* hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous(void* entities, void* numEntities, void* input);
@@ -341,7 +341,7 @@ struct Context {
  int& otherPending(){return *reinterpret_cast<int*>(reinterpret_cast<char*>(this)+144);}
  unsigned char& locked(){return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this)+156);}
  int& mode(){return *reinterpret_cast<int*>(reinterpret_cast<char*>(this)+164);}
- void FUN_00c91120();void UpdateFields_00c91140();
+ void hkpWorld_internal_executePendingOperations();void hkpWorld_internal_executePendingBodyOperations();
 };
 struct Body { unsigned char& motion(){return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this)+232);} void* state(){return reinterpret_cast<char*>(this)+240;} };
 void __cdecl hkSweptTransformUtil_backStepMotionState(float,void*);
@@ -585,7 +585,7 @@ struct FilePool {
     unsigned int m_08;
     unsigned int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_getMemSize();
 };
-struct FUN_00d0c8d0_cls {
+struct hkpContinuousSimulation_View3 { // src: XBOX_RETAIL_PDB 0x829ec7c8 (old: FUN_00d0c8d0_cls)
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
@@ -672,7 +672,7 @@ struct HolderBase {
     void* m_10;
 };
 void __cdecl ResizeAudioStream(void* mem, LocalVecArray* array, unsigned int sizeElem);
-int __cdecl hkVector4_ProcessEntries_00d9f6f0(int a, int b, int c, int d, void* e);
+int __cdecl hkSolveGetToiViolatingConstraintVelocity(int a, int b, int c, int d, void* e);
 int __cdecl hkLs_areVelocitiesOk(float psiTimeLeft, Entry* constraintStatus, void* velocities, int numVelocities, int processInput);
 unsigned char* __cdecl CollectMatchingEntries(unsigned char* pResult, SrcA* pSrc, LocalVecArray* pVec, int a4, LocalVecArray* dst);
 struct S_00d0d150_Vector4 {
@@ -1047,13 +1047,13 @@ static __forceinline T* S_00d0d150_Array_expandByUnchecked(hkArrayBase<T>& self,
             new (p + i) T;
         return self.m_data + oldsize;
     }
-struct S_00d0d150_ErrStream {
+struct hkErrStream_View24 { // src: XBOX_RETAIL_PDB 0x82984d30 (old: S_00d0d150_ErrStream)
     int unk0;
     int unk4;
     int unk8;
-    S_00d0d150_ErrStream(void* buf, int bufSize) throw();
-    ~S_00d0d150_ErrStream() throw();
-    S_00d0d150_ErrStream& operator<<(const char* s) throw();
+    hkErrStream_View24(void* buf, int bufSize) throw();
+    ~hkErrStream_View24() throw();
+    hkErrStream_View24& operator<<(const char* s) throw();
 };
 struct S_00d0d150_Error {
     virtual void vfn0();
@@ -1061,7 +1061,7 @@ struct S_00d0d150_Error {
     virtual void vfn8();
     virtual int message(int type, int id, const char* description, const char* file, int line) throw();
 };
-extern S_00d0d150_Error* DAT_01268360;
+extern S_00d0d150_Error* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 static __forceinline void S_00d0d150_memCpy4(void* dst, const void* src, int numWords)
 {
     const int* s = static_cast<const int*>(src);
@@ -1069,7 +1069,7 @@ static __forceinline void S_00d0d150_memCpy4(void* dst, const void* src, int num
     for (int i = 0; i != numWords; i++)
         *(d++) = *(s++);
 }
-struct S_00d0d150 {
+struct hkpContinuousSimulation_View15 { // src: XBOX_RETAIL_PDB 0x829ed240 (old: S_00d0d150)
     int unk00;
     int unk04;
     int unk08;
@@ -1088,7 +1088,7 @@ struct S_00d0d150 {
 };
 extern float DAT_0104da48;
 extern double DAT_0104e138;
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 struct ThingVCallObject {
     virtual void v00();
     virtual void v04();
@@ -1371,7 +1371,7 @@ struct ThingS {
     ThingBlock m_blk3040;
     ThingFlagBlock m_blk3080;
 };
-struct FUN_00d0daa0_cls {
+struct hkpContinuousSimulation_View5 { // src: XBOX_RETAIL_PDB 0x829ed240 (old: FUN_00d0daa0_cls)
     int unk00;
 
     void hkpContinuousSimulation_addToiEvent(ThingS* processOutput, ThingX* apX);
@@ -1379,7 +1379,7 @@ struct FUN_00d0daa0_cls {
 };
 void __cdecl hkAgentNnMachine_ProcessAgent(ThingX* apX, ThingP* apP, ThingS* apS, int aiValue);
 // Stand-in for the object at ms+0x20; its member is the thiscall helper.
-struct SlotObj_b2089
+struct hkVector4_View29 // src: XBOX_DEBUG_PDB 0x82823440 (old: SlotObj_b2089)
 {
     void hkVector4_setRotatedDir(void* quat, void* direction);
 };
@@ -1812,7 +1812,7 @@ extern char DAT_010cc634[];
 // TtIslandPostCollideCb
 extern char DAT_010c41f8[];
 // Et
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 struct Param { int m_00; int m_04; float m_08; float m_0c;
     void set(const Param& o) { *this = o; } };
 struct Sub78 {
@@ -2147,8 +2147,8 @@ struct Ctx {
     Sub1E0 m_1e0;
     int m_2f8; int m_2fc; float m_300;
     Sub1E0* solverInfo() { return &m_1e0; }
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
 };
 void __cdecl hkpWorldCallbackUtil_fireIslandPostCollideCallback(Ctx*, BodyL*, Param*);
 template<int Mode> static inline void TickWrite(const char* name, volatile unsigned int& t)
@@ -2158,8 +2158,6 @@ template<int Mode> static inline void TickWrite(const char* name, volatile unsig
         TimerCommandD0* h = (TimerCommandD0*)s->m_kRayEnd;
         h->m_name = name;
         t = (unsigned int)__rdtsc();
-        if (Mode == 1) ;
-        if (Mode == 2) ;
         h->m_uiCommandId = t;
         s->m_kRayEnd = (char*)(h + 1);
     }
@@ -2169,9 +2167,9 @@ static inline void ReleaseCtx(Ctx* c)
     --c->m_94;
     if (c->m_94 != 0) return;
     if (c->m_9c != 0) return;
-    if (c->m_8c) c->FUN_00c91120();
+    if (c->m_8c) c->hkpWorld_internal_executePendingOperations();
     if (c->m_a4 != 1) return;
-    if (c->m_90) c->UpdateFields_00c91140();
+    if (c->m_90) c->hkpWorld_internal_executePendingBodyOperations();
 }
 struct ThisFull {
     int m_00; int m_04; int m_08;
@@ -2301,7 +2299,7 @@ struct D0C290Entry {
     int unk68;
     int unk6C;
 };
-class FUN_00d0c290_cls {
+class hkpContinuousSimulation_View11 { // src: XBOX_RETAIL_PDB 0x829ec080 (old: FUN_00d0c290_cls)
 public:
     int unk00;
     int unk04;
@@ -2598,7 +2596,7 @@ struct S_00d0e210_ToiArray : hkArray<S_00d0e210_ToiEvent, S_00d0e210_ArrayPolicy
             m_data[i].copyFrom(m_data[m_iElementCount]);
     }
 };
-struct S_00d0e210_World {
+struct hkpWorld_View26 { // src: XBOX_RETAIL_PDB 0x8295fa90 (old: S_00d0e210_World)
     int unk00;
     int unk04;
     int unk08;
@@ -2644,16 +2642,16 @@ struct S_00d0e210_World {
     unsigned char unk9F;
     int unkA0;
     int unkA4;
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
     void lockCriticalOperations() throw() { m_iCriticalOperationsLockCount++; }
     void unlockCriticalOperations() throw()
     {
         if (--m_iCriticalOperationsLockCount == 0 && !m_bBlockExecutingPendingOperations) {
             if (m_iPendingOperationCount != 0)
-                FUN_00c91120();
+                hkpWorld_internal_executePendingOperations();
             if (unkA4 == 1 && m_iQueuedOperationCount != 0)
-                UpdateFields_00c91140();
+                hkpWorld_internal_executePendingBodyOperations();
         }
     }
 };
@@ -2692,7 +2690,7 @@ struct S_00d0e210_StepInfo {
 };
 void __cdecl hkSweptTransformUtil_freezeMotionState(float time, S_00d0e210_Motion* motionState) throw();
 void __cdecl hkpWorldAgentUtil_invalidateTim(S_00d0e210_Entity* entity, int collisionInput) throw();
-struct S_00d0e210_Sim {
+struct hkpContinuousSimulation_View16 { // src: XBOX_RETAIL_PDB 0x829ee5b8 (old: S_00d0e210_Sim)
     virtual void v00();
     virtual void v04();
     virtual void v08();
@@ -2711,7 +2709,7 @@ struct S_00d0e210_Sim {
     virtual void activate(S_00d0e210_Entity** entities, int numEntities, int arg, int* out);
     int unk04;
     int unk08;
-    S_00d0e210_World* m_pOwningWorld;
+    hkpWorld_View26* m_pOwningWorld;
     int unk10;
     int unk14;
     int unk18;
@@ -2855,7 +2853,7 @@ void __cdecl hkpWorldCallbackUtil_firePostSimulationCallback(D0FE00World* world)
 extern int g_D0FE00SimulationState;
 extern const char g_D0FE00TimerPostSimCb[];
 extern const char g_D0FE00TimerEnd[];
-struct D0FE00Simulation {
+struct hkpContinuousSimulation_View2 { // src: XBOX_RETAIL_PDB 0x829ef268 (old: D0FE00Simulation)
     virtual void vfunc00();
     virtual void vfunc04();
     virtual void vfunc08();
@@ -3098,9 +3096,9 @@ static __forceinline TimeStep& getContextTimeStep(Context* ctx) {
 static __forceinline void unlockContext(Context* ctx) {
     if (--ctx->depth() == 0 && !ctx->locked()) {
         if (ctx->pending())
-            ctx->FUN_00c91120();
+            ctx->hkpWorld_internal_executePendingOperations();
         if (ctx->mode() == 1 && ctx->otherPending())
-            ctx->UpdateFields_00c91140();
+            ctx->hkpWorld_internal_executePendingBodyOperations();
     }
 }
 struct S00d0e9c0_StepInfo {
@@ -3128,7 +3126,7 @@ struct S00d0e9c0_Key {
     unsigned int hi; unsigned int lo;
     __forceinline bool operator<(const S00d0e9c0_Key& o) const { return hi < o.hi || (hi == o.hi && lo < o.lo); }
 };
-struct S_00d0e9c0 {
+struct hkpContinuousSimulation_View { // src: XBOX_RETAIL_PDB 0x829eb940 (old: S_00d0e9c0)
     virtual void vfn0();
     virtual void vfn1();
     virtual void vfn2();
@@ -3566,7 +3564,7 @@ struct S00d0d8b0_Out {
     void reset() { m_firstFree = &m_akContactPoints[0]; m_fTimeOfImpact.m_uiCommandId = 3.40282e+38f; m_potential = 0; }
     bool hasToi() const { return m_fTimeOfImpact.m_uiCommandId != 3.40282e+38f; }
 };
-struct S00d0d8b0_Obj {
+struct hkpContinuousSimulation_View7 { // src: XBOX_RETAIL_PDB 0x829ed240 (old: S00d0d8b0_Obj)
     void hkpContinuousSimulation_addToiEvent(S00d0d8b0_Out* processOutput, ThingX* x);
     void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(S00d0d8b0_Coll* isle, ThingP* input);
 };
@@ -3837,7 +3835,7 @@ struct TraceStream {
 };
 __declspec(nothrow) void hkSweptTransformUtil_backStepMotionState(float,hkMotionState&) throw();
 __declspec(nothrow) void hkSolveUpload() throw();
-__declspec(nothrow) void hkpConstraintSolverResources_ProcessEntries_00d88670(Resources&,DynamicNode* const*,int) throw();
+__declspec(nothrow) void hkpConstraintSolverSetup_internalAddAccumulators(Resources&,DynamicNode* const*,int) throw();
 __declspec(nothrow) BoolFlag hkpConstraintSolverSetup_internalIsMemoryOkForNewAccumulators(Resources&,DynamicNode**,int) throw();
 __declspec(nothrow) BoolFlag CheckTotalsWithinLimits(Resources&,Constraint**,int) throw();
 __declspec(nothrow) void hkpConstraintSolverSetup_subSolve(Resources&,int) throw();
@@ -3911,7 +3909,7 @@ struct SolveConstraint {
 };
 struct SolveRecord { SolveConstraint* constraint; void* schema; float depth; };
 struct SolveViolation { SolveConstraint* constraint; const SolvePoint* point; const void* properties; };
-extern "C" __declspec(nothrow) int __cdecl hkVector4_ProcessEntries_00d9f6f0(void*,void*,void*,int,float*) throw();
+extern "C" __declspec(nothrow) int __cdecl hkSolveGetToiViolatingConstraintVelocity(void*,void*,void*,int,float*) throw();
 extern "C" __declspec(nothrow) int __cdecl hkLs_areVelocitiesOk(float,SolveRecord*,float*,int,void*) throw();
 __declspec(nothrow) BoolFlag hkLs_toiCheckFinalValidityOfCriticalConstraints(Resources& originalResources,const List<SchemaRecord>& originalRecords,ProcessInput& scene,List<Violation>* originalViolations) // src: XBOX_RETAIL_PDB 0x00d0ceb0
 {
@@ -3926,7 +3924,7 @@ __declspec(nothrow) BoolFlag hkLs_toiCheckFinalValidityOfCriticalConstraints(Res
     for(int i=0;i<records->GetLogicalSize();++i) {
         SolveRecord& record=records->begin()[i];
         if(record.constraint->priority!=5) continue;
-        int n=hkVector4_ProcessEntries_00d9f6f0(resources->solver,record.schema,resources->accumulators,256,velocities);
+        int n=hkSolveGetToiViolatingConstraintVelocity(resources->solver,record.schema,resources->accumulators,256,velocities);
         int violated=hkLs_areVelocitiesOk(resources->step->delta,&record,velocities,n,&scene);
         if(violated<0) continue;
         if(!rejected) return BoolFlag(false);
@@ -3954,7 +3952,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" LocalM128 _mm_setzero_ps();
 extern unsigned long DAT_0126835c;
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 extern float DAT_0104f498;
 extern float DAT_01016248;
 extern char DAT_010cd540[];
@@ -4048,8 +4046,8 @@ struct CtrObj {
     unsigned char unk9d; unsigned char unk9e; unsigned char unk9f;
     int unkA0;
     int m_a4;
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
 };
 struct Arg0 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
@@ -4154,7 +4152,7 @@ struct Elem {
     int unk00;
     int unk04;
     int m_08;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct PtrArr {
     Elem** m_data;
@@ -4191,8 +4189,8 @@ struct BigObj {
     int m_11c;
     float m_120;
     int unk124, unk128, unk12c;
-    void UpdateState_00d105b0(void* arg);
-    void UpdateFields_00c90e60(float a, float b);
+    void hkpSolverInfo_OperatorAssign(void* arg);
+    void hkpSolverInfo_setTauAndDamping(float a, float b);
 };
 struct Times {
     float tA;
@@ -4309,7 +4307,7 @@ __forceinline void Self::scan(const Island* island,const SolverFlagView& flags,A
 __forceinline void Self::process(Arg0* world,Elem** data,int count,void* input) {
     if(count) {
         hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(data,count,world,0);
-        if(DAT_01269200!=1)notify(data,count,input,&m_arr30.unk0c);
+        if(hkOutOfMemoryState!=1)notify(data,count,input,&m_arr30.unk0c);
     }
 }
 static __forceinline void prepareProbe(Arg0* world,const Entry70& event,float delta,Times& step,BigObj& solver,Obj2& input) {
@@ -4317,7 +4315,7 @@ static __forceinline void prepareProbe(Arg0* world,const Entry70& event,float de
     step.tB=world->hkpWorld_getCurrentPsiTime();
     step.diff=step.tB-step.tA;
     step.recip=1.0f/step.diff;
-    solver.UpdateState_00d105b0(&world->m_1e0);
+    solver.hkpSolverInfo_OperatorAssign(&world->m_1e0);
     solver.m_114=1;
     solver.m_120=1.0f;
     solver.m_118=1;
@@ -4326,7 +4324,7 @@ static __forceinline void prepareProbe(Arg0* world,const Entry70& event,float de
     solver.m_110=1.0f/delta;
     solver.m_v10.m_vComponents=_mm_setzero_ps();
     solver.m_v20.m_vComponents=_mm_setzero_ps();
-    solver.UpdateFields_00c90e60(DAT_01016248,DAT_0104f498);
+    solver.hkpSolverInfo_setTauAndDamping(DAT_01016248,DAT_0104f498);
     input.hkpConstraintQueryIn_set(&solver,&step.tA,world->m_1b8);
 }
 int __cdecl hkLs_localizedSolveToi(const EventQuery&,SolverState&,Entry70&,PhaseObj&,Arg0*,PtrArr&,SolverFlagView&,float);
@@ -4994,7 +4992,7 @@ __declspec(nothrow) void hkLs_toiCheckValidityOfConstraints(Resources& solverRes
                     arr[j] = arr[cur];
                     arr[cur] = tmp;
                 } else {
-                    int n = hkVector4_ProcessEntries_00d9f6f0(p0->m_04, elem->m_04, p0->m_0c, 0x100, &buf);
+                    int n = hkSolveGetToiViolatingConstraintVelocity(p0->m_04, elem->m_04, p0->m_0c, 0x100, &buf);
                     if (hkLs_areVelocitiesOk(p0->m_00->m_08, (FUN_00d0bd30_p*)elem, (float*)&buf, n, p1) != -1) {
                         flags->m_data[body->m_a8] |= 4;
                         Manager* m2 = hkMemoryRouter_getInstance();

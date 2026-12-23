@@ -2,7 +2,7 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/raycollector/hkpallrayhitcollector.cpp
 void __cdecl hkAlgorithm_quickSortRecursive_hknpCollisionResult_hkAlgorithm_less_hknpCollisionResult(void* owner, int a2, int a3, int a4);
-class FUN_00c855f0_cls
+class hkpAllRayHitCollector_View5 // src: XBOX_RETAIL_PDB 0x829565a0 (old: FUN_00c855f0_cls)
 {
   public:
     int unk00;

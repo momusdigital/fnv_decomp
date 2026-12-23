@@ -113,8 +113,8 @@ public:
     virtual void step(float frameTimeInMs = 0);
     virtual void pollForNewClients();
 
-    void FUN_00cd1970();
-    hkVisualDebugger* FUN_00cd1e40(unsigned int uFlags);
+    void hkVisualDebugger_Destructor();
+    hkVisualDebugger* ScalarDeletingDestructor(unsigned int uFlags);
     void serve(int listenPort);
     void capture(const char* captureFilename) throw();
     void endCapture();

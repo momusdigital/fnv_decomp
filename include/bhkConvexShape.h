@@ -26,7 +26,7 @@ public:
     void SetRadius(float radius);
     void CopyCinfo(PhysicsShapeClass& cinfo);
     void bhkBoxShape_Init(unsigned int);
-    void bhkCapsuleShape_Init_00cab820(int arInfo);
+    void bhkCapsuleShape_Init_2(int arInfo);
 
     static bhkConvexShape* GetFromRigidBody(const hkpShape* shape);
 

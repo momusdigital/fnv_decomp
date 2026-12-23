@@ -43,51 +43,52 @@ FUN_00408b60::~FUN_00408b60()
     DestroyAllItems();
 }
 
-struct FUN_004b0880 : SL
+struct BSClonePools : SL // src: XBOX_DEBUG_PDB 0x825ddb38 (old: FUN_004b0880)
 {
-    FUN_004b0880();
+    BSClonePools();
 };
 
 // Constructs the object and clears its list by calling RemoveAll.
 // @fnv 0x004b0880
+// src: XBOX_DEBUG_PDB 0x825ddb38
 // pdb: BSClonePools::~BSClonePools | BSClonePool.obj | debug, object-file run extension, low
-FUN_004b0880::FUN_004b0880()
+BSClonePools::BSClonePools()
 {
     RemoveAll();
 }
 
-struct FUN_004ee7d0_obj
+struct BGSDecalNode_View3 // src: XBOX_DEBUG_PDB 0x826332b8 (old: FUN_004ee7d0_obj)
 {
     void BGSDecalNode_RemoveDecals();
 };
-struct FUN_004ee7d0_node
+struct NiPoint3_View9 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_004ee7d0_node)
 {
-    FUN_004ee7d0_obj** _ref_006815c0();
-    FUN_004ee7d0_node* FUN_00726070();
+    BGSDecalNode_View3** _ref_006815c0();
+    NiPoint3_View9* FUN_00726070();
 };
-extern FUN_004ee7d0_node g_011c7d20;
+extern NiPoint3_View9 BGSDecalNode_kDecalNodes; // src: XBOX_RETAIL_PDB 0x83067c34 (old: g_011c7d20)
 
-// Walks the node list from g_011c7d20, calling FUN_004ee770 on each node's referenced object when non-null.
+// Walks the node list from BGSDecalNode_kDecalNodes, calling FUN_004ee770 on each node's referenced object when non-null.
 // @fnv 0x004ee7d0
 // src: COMMUNITY 0x004ee7d0
 // pdb: BGSDecalNode::RemoveAllDecals | BGSDecalNode.obj | retail, upstream name already matches, high
 // pdb locals: plist, pdecalNode
 void BGSDecalNode_RemoveAllDecals()
 {
-    FUN_004ee7d0_node* node = &g_011c7d20;
+    NiPoint3_View9* node = &BGSDecalNode_kDecalNodes;
     while (node)
     {
-        FUN_004ee7d0_obj* obj = *node->_ref_006815c0();
+        BGSDecalNode_View3* obj = *node->_ref_006815c0();
         if (obj)
             obj->BGSDecalNode_RemoveDecals();
         node = node->FUN_00726070();
     }
 }
 
-struct FUN_004f66c0_node
+struct NiPoint3_View88 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_004f66c0_node)
 {
     TESForm** _ref_006815c0();
-    FUN_004f66c0_node* FUN_00726070();
+    NiPoint3_View88* FUN_00726070();
 };
 struct FUN_004f66c0_shell
 {
@@ -101,26 +102,26 @@ struct FUN_004f66c0_shell
 // pdb locals: pcurrent
 TESForm* FUN_004f66c0_shell::TESRegionList_HasRegion(int id)
 {
-    FUN_004f66c0_node* node = this ? (FUN_004f66c0_node*)((char*)this + 4) : 0;
+    NiPoint3_View88* node = this ? (NiPoint3_View88*)((char*)this + 4) : 0;
     while (node)
     {
-        if (*node->_ref_006815c0() && (*node->_ref_006815c0())->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == id)
+        if (*node->_ref_006815c0() && (*node->_ref_006815c0())->TESForm_GetFormID() == id)
             return *node->_ref_006815c0();
         node = node->FUN_00726070();
     }
     return 0;
 }
 
-struct FUN_005549d0_obj
+struct TESObjectREFR_View75 // src: XBOX_RETAIL_PDB 0x82387050 (old: FUN_005549d0_obj)
 {
     void TESObjectREFR_TogglePrimitive(bool);
 };
-struct FUN_005549d0_node
+struct NiPoint3_View89 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_005549d0_node)
 {
-    FUN_005549d0_obj** _ref_006815c0();
-    FUN_005549d0_node* FUN_00726070();
+    TESObjectREFR_View75** _ref_006815c0();
+    NiPoint3_View89* FUN_00726070();
 };
-struct FUN_005549d0_shell
+struct TESObjectCELL_View99 // src: XBOX_RETAIL_PDB 0x82369450 (old: FUN_005549d0_shell)
 {
     void TESObjectCELL_TogglePrimitives(bool flag);
 };
@@ -131,9 +132,9 @@ struct FUN_005549d0_shell
 // pdb: TESObjectCELL::ShowPrimitives | TESObjectCELL.obj | debug, object-file gap fill, medium
 // pdb params: abShow
 // pdb locals: plist
-void FUN_005549d0_shell::TESObjectCELL_TogglePrimitives(bool flag)
+void TESObjectCELL_View99::TESObjectCELL_TogglePrimitives(bool flag)
 {
-    FUN_005549d0_node* node = (FUN_005549d0_node*)((char*)this + 0xac);
+    NiPoint3_View89* node = (NiPoint3_View89*)((char*)this + 0xac);
     while (node && *node->_ref_006815c0() != 0)
     {
         (*node->_ref_006815c0())->TESObjectREFR_TogglePrimitive(flag);
@@ -141,43 +142,43 @@ void FUN_005549d0_shell::TESObjectCELL_TogglePrimitives(bool flag)
     }
 }
 
-struct FUN_0060f3a0_obj
+struct TESQuestStageItem_View2 // src: XBOX_DEBUG_PDB 0x827f0160 (old: FUN_0060f3a0_obj)
 {
-    void* FUN_0060f410(int flags);
+    void* ScalarDeletingDestructor(int flags);
 };
-struct FUN_0060f3a0_node
+struct NiPoint3_View33 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_0060f3a0_node)
 {
-    FUN_0060f3a0_obj** _ref_006815c0();
+    TESQuestStageItem_View2** _ref_006815c0();
     bool _ref_008256d0();
     void _ref_0063f7b0();
 };
 struct FUN_0060f3a0_shell
 {
-    FUN_0060f3a0_node* GetPosition();
-    void ProcessEntries_0060f3a0();
+    NiPoint3_View33* GetPosition();
+    void TESQuestStage_ClearStageItemList();
 };
 // @fnv 0x0060f3a0
-// src: GUESS 0x0060f3a0 (confidence: low)
-void FUN_0060f3a0_shell::ProcessEntries_0060f3a0()
+// src: XBOX_RETAIL_PDB 0x8241f1b8
+void FUN_0060f3a0_shell::TESQuestStage_ClearStageItemList()
 {
-    FUN_0060f3a0_node* node = GetPosition();
+    NiPoint3_View33* node = GetPosition();
     while (node && !node->_ref_008256d0())
     {
-        FUN_0060f3a0_obj* item = *node->_ref_006815c0();
-        FUN_0060f3a0_obj* pItem = item;
-        pItem ? pItem->FUN_0060f410(1) : 0;
+        TESQuestStageItem_View2* item = *node->_ref_006815c0();
+        TESQuestStageItem_View2* pItem = item;
+        pItem ? pItem->ScalarDeletingDestructor(1) : 0;
         node->_ref_0063f7b0();
     }
 }
 
-struct FUN_006137b0_node
+struct NiPoint3_View92 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_006137b0_node)
 {
     TESForm** _ref_006815c0();
-    FUN_006137b0_node* FUN_00726070();
+    NiPoint3_View92* FUN_00726070();
 };
-struct FUN_006137b0_shell;
-FUN_006137b0_node* __fastcall NiAVObject_GetWorldTranslate(FUN_006137b0_shell*);
-struct FUN_006137b0_shell
+struct TESRace_View6;
+NiPoint3_View92* __fastcall NiAVObject_GetWorldTranslate(TESRace_View6*);
+struct TESRace_View6 // src: XBOX_DEBUG_PDB 0x827f58f8 (old: FUN_006137b0_shell)
 {
     TESForm* FindByKey(int key);
 };
@@ -187,12 +188,12 @@ struct FUN_006137b0_shell
 // pdb: TESRace::GetRaceHair | TESRace.obj | debug, object-file run extension, low
 // pdb params: aiFormID
 // pdb locals: plist
-TESForm* FUN_006137b0_shell::FindByKey(int key)
+TESForm* TESRace_View6::FindByKey(int key)
 {
-    FUN_006137b0_node* node = NiAVObject_GetWorldTranslate(this);
+    NiPoint3_View92* node = NiAVObject_GetWorldTranslate(this);
     while (node && *node->_ref_006815c0() != 0)
     {
-        if ((*node->_ref_006815c0())->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == key)
+        if ((*node->_ref_006815c0())->TESForm_GetFormID() == key)
             return *node->_ref_006815c0();
         node = node->FUN_00726070();
     }
@@ -203,46 +204,47 @@ struct SoundListView
 {
     void AddTail(char* const&);
 };
-struct FUN_00613810_shell
+struct TESRace_View // src: XBOX_DEBUG_PDB 0x827f58f8 (old: FUN_00613810_shell)
 {
     int FindByKey(int);
     void TESRace_AddHair(char* apHair);
 };
-SoundListView* __fastcall NiAVObject_GetWorldTranslate(FUN_00613810_shell*);
+SoundListView* __fastcall NiAVObject_GetWorldTranslate(TESRace_View*);
 
 // Adds item to the list returned by FUN_0045bb80 unless item is null or FindByKey reports it already present.
 // @fnv 0x00613810
 // src: COMMUNITY 0x00613810
 // pdb: TESRace::AddHair | TESRace.obj | retail, upstream name already matches, high
 // pdb params: apHair
-void FUN_00613810_shell::TESRace_AddHair(char* apHair)
+void TESRace_View::TESRace_AddHair(char* apHair)
 {
-    if (apHair == 0 || FindByKey(((TESForm*)apHair)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+    if (apHair == 0 || FindByKey(((TESForm*)apHair)->TESForm_GetFormID()))
         return;
     NiAVObject_GetWorldTranslate(this)->AddTail(apHair);
 }
 
-struct FUN_006138b0_node
+struct NiPoint3_View93 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_006138b0_node)
 {
     TESForm** _ref_006815c0();
-    FUN_006138b0_node* FUN_00726070();
+    NiPoint3_View93* FUN_00726070();
 };
-struct FUN_006138b0_shell
+struct TESRace_View2 // src: XBOX_DEBUG_PDB 0x827f5b20 (old: FUN_006138b0_shell)
 {
-    FUN_006138b0_node* GetBGSRecipeCategoryList();
-    TESForm* FindRecipeCategoryById(int id);
+    NiPoint3_View93* GetBGSRecipeCategoryList();
+    TESForm* TESRace_GetRaceEyeColor(int id);
 };
 // Walks the recipe category list and returns the item whose referenced id equals id, or null if none matches.
 // @fnv 0x006138b0
+// src: XBOX_DEBUG_PDB 0x827f5b20
 // pdb: TESRace::GetRaceEyeColor | TESRace.obj | debug, object-file run extension, low
 // pdb params: aiFormID
 // pdb locals: plist
-TESForm* FUN_006138b0_shell::FindRecipeCategoryById(int id)
+TESForm* TESRace_View2::TESRace_GetRaceEyeColor(int id)
 {
-    FUN_006138b0_node* node = GetBGSRecipeCategoryList();
+    NiPoint3_View93* node = GetBGSRecipeCategoryList();
     while (node && *node->_ref_006815c0())
     {
-        if ((*node->_ref_006815c0())->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == id)
+        if ((*node->_ref_006815c0())->TESForm_GetFormID() == id)
             return *node->_ref_006815c0();
         node = node->FUN_00726070();
     }
@@ -254,21 +256,21 @@ struct SoundListView
 {
     void AddTail(char* const&);
 };
-struct FUN_00613910_shell
+struct TESRace_View3 // src: XBOX_DEBUG_PDB 0x827f5b20 (old: FUN_00613910_shell)
 {
-    int FindRecipeCategoryById(int);
+    int TESRace_GetRaceEyeColor(int);
     void TESRace_AddEyeColor(char* apEyes);
 };
-SoundListView* __fastcall GetBackTexture(FUN_00613910_shell*);
+SoundListView* __fastcall GetBackTexture(TESRace_View3*);
 
-// Adds item to the list returned by FUN_00503650 unless item is null or FindRecipeCategoryById on its FUN_0084e3a0 result is nonzero.
+// Adds item to the list returned by FUN_00503650 unless item is null or TESRace_GetRaceEyeColor on its FUN_0084e3a0 result is nonzero.
 // @fnv 0x00613910
 // src: COMMUNITY 0x00613910
 // pdb: TESRace::AddEyeColor | TESRace.obj | retail, upstream name already matches, high
 // pdb params: apEyes
-void FUN_00613910_shell::TESRace_AddEyeColor(char* apEyes)
+void TESRace_View3::TESRace_AddEyeColor(char* apEyes)
 {
-    if (apEyes == 0 || FindRecipeCategoryById(((TESForm*)apEyes)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+    if (apEyes == 0 || TESRace_GetRaceEyeColor(((TESForm*)apEyes)->TESForm_GetFormID()))
         return;
     GetBackTexture(this)->AddTail(apEyes);
 }
@@ -281,56 +283,58 @@ struct FUN_006234b0
     ~FUN_006234b0();
     virtual void Run();
 };
-struct FUN_00623430 : FUN_006234b0
+struct FOCollisionListener_View3 : FUN_006234b0 // src: XBOX_RETAIL_PDB 0x8242f610 (old: FUN_00623430)
 {
     SL list;
-    FUN_00623430();
+    FOCollisionListener_View3();
     virtual void Run();
 };
-extern FUN_00623430* DAT_011cc224;
-// Sets DAT_011cc224 to this and clears the list by calling RemoveAll.
+extern FOCollisionListener_View3* FOCollisionListener_pInstance; // src: XBOX_RETAIL_PDB 0x8306c5ec (confidence: medium) (old: DAT_011cc224)
+// Sets FOCollisionListener_pInstance to this and clears the list by calling RemoveAll.
 // @fnv 0x00623430
-FUN_00623430::FUN_00623430()
+// src: XBOX_RETAIL_PDB 0x8242f610
+FOCollisionListener_View3::FOCollisionListener_View3()
 {
-    DAT_011cc224 = this;
+    FOCollisionListener_pInstance = this;
     list.RemoveAll();
 }
 }  // namespace fnv_00623430
 
-struct FUN_0066deb0;
-struct FUN_0066deb0_vec
+struct ActorCause_View;
+struct NiPoint3_View204 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_0066deb0_vec)
 {
     float x, y, z;
-    FUN_0066deb0_vec();
+    NiPoint3_View204();
 };
 struct G2
 {
-    void AddHead(FUN_0066deb0* const& item);
+    void AddHead(ActorCause_View* const& item);
 };
-struct FUN_0066deb0
+struct ActorCause_View // src: XBOX_RETAIL_PDB 0x82470c80 (old: FUN_0066deb0)
 {
-    FUN_0066deb0* prev;
-    FUN_0066deb0* next;
-    FUN_0066deb0_vec pos;
+    ActorCause_View* prev;
+    ActorCause_View* next;
+    NiPoint3_View204 pos;
     int id;
     int flags;
-    FUN_0066deb0();
+    ActorCause_View();
 };
-extern FUN_0066deb0_vec _NiPoint3_ZERO;
-extern int DAT_011d60cc;
-extern G2 g_011d6124;
-// Initializes prev/next to null, pos to zero, flags to 0, assigns a fresh id from DAT_011d60cc, increments it, and adds this to g_011d6124.
+extern NiPoint3_View204 _NiPoint3_ZERO;
+extern int ActorCause_iActorCauseIDCounter; // src: XBOX_RETAIL_PDB 0x8306dd28 (old: DAT_011d60cc)
+extern G2 ActorCause_kCauseList; // src: XBOX_RETAIL_PDB 0x8306dd74 (old: g_011d6124)
+// Initializes prev/next to null, pos to zero, flags to 0, assigns a fresh id from ActorCause_iActorCauseIDCounter, increments it, and adds this to ActorCause_kCauseList.
 // @fnv 0x0066deb0
+// src: XBOX_RETAIL_PDB 0x82470c80
 // pdb: ActorCause::ActorCause | ActorCause.obj | debug, call graph, medium
-FUN_0066deb0::FUN_0066deb0()
+ActorCause_View::ActorCause_View()
 {
     prev = 0;
     next = 0;
     pos = _NiPoint3_ZERO;
     flags = 0;
-    id = DAT_011d60cc;
-    DAT_011d60cc++;
-    g_011d6124.AddHead(this);
+    id = ActorCause_iActorCauseIDCounter;
+    ActorCause_iActorCauseIDCounter++;
+    ActorCause_kCauseList.AddHead(this);
 }
 
 namespace fnv_0083b8d0 {
@@ -340,29 +344,30 @@ struct ListX
     ListX* m_pkNext;
     ~ListX();
 };
-struct FUN_0083b8d0 : ListX
+struct Conversation_View3 : ListX // src: XBOX_DEBUG_PDB 0x82b63548 (old: FUN_0083b8d0)
 {
     void Conversation_ClearList();
-    ~FUN_0083b8d0();
+    ~Conversation_View3();
 };
 
 // @fnv 0x0083b8d0
+// src: XBOX_DEBUG_PDB 0x82b63548
 // pdb: Conversation::~Conversation | Conversation.obj | debug, object-file gap fill, medium
-FUN_0083b8d0::~FUN_0083b8d0()
+Conversation_View3::~Conversation_View3()
 {
     Conversation_ClearList();
 }
 }  // namespace fnv_0083b8d0
 
-struct FUN_0083e110_node
+struct NiPoint3_View105 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_0083e110_node)
 {
     int** _ref_006815c0();
-    FUN_0083e110_node* FUN_00726070();
+    NiPoint3_View105* FUN_00726070();
 };
 struct FUN_0083e110_shell
 {
     char pad[0x20];
-    FUN_0083e110_node* cur;
+    NiPoint3_View105* cur;
     bool AdvanceAndCheckNode();
 };
 
@@ -380,12 +385,12 @@ struct FUN_008c5000_item
 {
     int id;
 };
-struct FUN_008c5000_node
+struct NiPoint3_View108 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_008c5000_node)
 {
     FUN_008c5000_item** _ref_006815c0();
-    FUN_008c5000_node* FUN_00726070();
+    NiPoint3_View108* FUN_00726070();
 };
-struct FUN_008c5000_shell
+struct Actor_View55 // src: XBOX_DEBUG_PDB 0x82c34e68 (old: FUN_008c5000_shell)
 {
     FUN_008c5000_item* Actor_GetCastPowerItem(int apPower);
 };
@@ -394,12 +399,12 @@ struct FUN_008c5000_shell
 // pdb: Actor::GetCastPowerItem | Actor_Magic.obj | debug, upstream name already matches, high
 // pdb params: apPower
 // pdb locals: pitem, plist
-FUN_008c5000_item* FUN_008c5000_shell::Actor_GetCastPowerItem(int apPower)
+FUN_008c5000_item* Actor_View55::Actor_GetCastPowerItem(int apPower)
 {
     FUN_008c5000_item* found = 0;
-    if (apPower && *((FUN_008c5000_node*)((char*)this + 0xf4))->_ref_006815c0())
+    if (apPower && *((NiPoint3_View108*)((char*)this + 0xf4))->_ref_006815c0())
     {
-        FUN_008c5000_node* node = (FUN_008c5000_node*)((char*)this + 0xf4);
+        NiPoint3_View108* node = (NiPoint3_View108*)((char*)this + 0xf4);
         while (node && !found)
         {
             if (*node->_ref_006815c0() && (*node->_ref_006815c0())->id == apPower)
@@ -410,13 +415,13 @@ FUN_008c5000_item* FUN_008c5000_shell::Actor_GetCastPowerItem(int apPower)
     return found;
 }
 
-struct FUN_008c5090_node
+struct NiPoint3_View39 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_008c5090_node)
 {
     int** _ref_006815c0();
-    FUN_008c5090_node* FUN_00726070();
+    NiPoint3_View39* FUN_00726070();
     void RemoveAll();
 };
-struct FUN_008c5090_shell
+struct Actor_View270 // src: XBOX_RETAIL_PDB 0x8265ef60 (old: FUN_008c5090_shell)
 {
     void Actor_DeleteCastPowers();
 };
@@ -425,9 +430,9 @@ struct FUN_008c5090_shell
 // src: XBOX_RETAIL_PDB 0x008c5090
 // pdb: Actor::DeleteCastPowers | Actor_Magic.obj | retail, call graph, high
 // pdb locals: plist, pitem
-void FUN_008c5090_shell::Actor_DeleteCastPowers()
+void Actor_View270::Actor_DeleteCastPowers()
 {
-    FUN_008c5090_node* node = (FUN_008c5090_node*)((char*)this + 0xf4);
+    NiPoint3_View39* node = (NiPoint3_View39*)((char*)this + 0xf4);
     while (node)
     {
         int* item = *node->_ref_006815c0();
@@ -435,35 +440,35 @@ void FUN_008c5090_shell::Actor_DeleteCastPowers()
             delete item;
         node = node->FUN_00726070();
     }
-    ((FUN_008c5090_node*)((char*)this + 0xf4))->RemoveAll();
+    ((NiPoint3_View39*)((char*)this + 0xf4))->RemoveAll();
 }
 
 struct FUN_008d1560_ref
 {
     virtual void Slot0();
 };
-struct FUN_008d1560_list
+struct NiPoint3_View40 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_008d1560_list)
 {
     bool _ref_008256d0();
     FUN_008d1560_ref** _ref_006815c0();
     void _ref_0063f7b0();
 };
-extern FUN_008d1560_list g_011dfe14;
+extern NiPoint3_View40 BSDoorHavokController_DoorsToReenable; // src: XBOX_RETAIL_PDB 0x83078d80 (old: g_011dfe14)
 
 typedef void(__thiscall* FUN_008d1560_fn)(void*);
 
-// Loops while g_011dfe14._ref_008256d0() is false, calling a virtual slot on each element from _ref_006815c0() and then _ref_0063f7b0().
+// Loops while BSDoorHavokController_DoorsToReenable._ref_008256d0() is false, calling a virtual slot on each element from _ref_006815c0() and then _ref_0063f7b0().
 // @fnv 0x008d1560
 // src: COMMUNITY 0x008d1560
 // pdb: BSDoorHavokController::ReenableDoors | BSDoorHavokController.obj | retail, upstream name already matches, high
 // pdb locals: pref
 void BSDoorHavokController_ReenableDoors()
 {
-    while (!g_011dfe14._ref_008256d0())
+    while (!BSDoorHavokController_DoorsToReenable._ref_008256d0())
     {
-        void** pref = (void**)*g_011dfe14._ref_006815c0();
+        void** pref = (void**)*BSDoorHavokController_DoorsToReenable._ref_006815c0();
         ((FUN_008d1560_fn)(*(void***)pref)[0x1c4 / 4])(pref);
-        g_011dfe14._ref_0063f7b0();
+        BSDoorHavokController_DoorsToReenable._ref_0063f7b0();
     }
 }
 
@@ -471,12 +476,12 @@ struct FUN_00964100_item
 {
     int id;
 };
-struct FUN_00964100_node
+struct NiPoint3_View111 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_00964100_node)
 {
     FUN_00964100_item** _ref_006815c0();
-    FUN_00964100_node* FUN_00726070();
+    NiPoint3_View111* FUN_00726070();
 };
-struct FUN_00964100_shell
+struct PlayerCharacter_View149 // src: XBOX_DEBUG_PDB 0x82d00ef8 (old: FUN_00964100_shell)
 {
     FUN_00964100_item* PlayerCharacter_GetPlayerAction(int aeAction);
 };
@@ -486,12 +491,12 @@ struct FUN_00964100_shell
 // pdb: PlayerCharacter::GetPlayerAction | PlayerCharacter.obj | debug, upstream name already matches, high
 // pdb params: aeAction
 // pdb locals: plist, pobject, pAction
-FUN_00964100_item* FUN_00964100_shell::PlayerCharacter_GetPlayerAction(int aeAction)
+FUN_00964100_item* PlayerCharacter_View149::PlayerCharacter_GetPlayerAction(int aeAction)
 {
     FUN_00964100_item* item = 0;
-    if (!*(FUN_00964100_node**)((char*)this + 0x60c))
+    if (!*(NiPoint3_View111**)((char*)this + 0x60c))
         return 0;
-    FUN_00964100_node* node = *(FUN_00964100_node**)((char*)this + 0x60c);
+    NiPoint3_View111* node = *(NiPoint3_View111**)((char*)this + 0x60c);
     FUN_00964100_item* found = 0;
     while (node && *node->_ref_006815c0() && !item)
     {
@@ -504,12 +509,12 @@ FUN_00964100_item* FUN_00964100_shell::PlayerCharacter_GetPlayerAction(int aeAct
 }
 
 struct FUN_00966bb0_item;
-struct FUN_00966bb0_node
+struct NiPoint3_View112 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_00966bb0_node)
 {
     FUN_00966bb0_item** _ref_006815c0();
-    FUN_00966bb0_node* FUN_00726070();
+    NiPoint3_View112* FUN_00726070();
 };
-struct FUN_00966bb0_shell
+struct PlayerCharacter_View153 // src: XBOX_RETAIL_PDB 0x826c9e70 (old: FUN_00966bb0_shell)
 {
     FUN_00966bb0_item* GetItemAt(int index);
 };
@@ -518,9 +523,9 @@ struct FUN_00966bb0_shell
 // pdb: PlayerCharacter::GetNotebyIndex | PlayerCharacter.obj | debug, object-file gap fill, medium
 // pdb params: aiIndex
 // pdb locals: plist, index
-FUN_00966bb0_item* FUN_00966bb0_shell::GetItemAt(int index)
+FUN_00966bb0_item* PlayerCharacter_View153::GetItemAt(int index)
 {
-    FUN_00966bb0_node* node = (FUN_00966bb0_node*)((char*)this + 0x5e4);
+    NiPoint3_View112* node = (NiPoint3_View112*)((char*)this + 0x5e4);
     int iCurrent = 0;
     while (node && *node->_ref_006815c0())
     {
@@ -536,19 +541,19 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_00978990_shell
+struct NiPoint3_View41 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_00978990_shell)
 {
     Flt* _ref_006815c0();
-    FUN_00978990_shell* FUN_00726070();
+    NiPoint3_View41* FUN_00726070();
     unsigned int CountReferencedNodes();
 };
 
 // Walks the linked list from this node, counting nodes whose referenced Flt is non-zero, and returns the count.
 // @fnv 0x00978990
 // pdb: BSScrapArray<Animation *,1024>::BSScrapArray<Animation *,1024> | ProcessLists.obj | retail, object-file run extension, low
-unsigned int FUN_00978990_shell::CountReferencedNodes()
+unsigned int NiPoint3_View41::CountReferencedNodes()
 {
-    FUN_00978990_shell* pNode;
+    NiPoint3_View41* pNode;
     unsigned int result;
     result = 0;
     pNode = this;
@@ -572,18 +577,19 @@ struct ListX : List_009e03e0
     ListX* m_pkNext;
     ~ListX();
 };
-struct FUN_009ac940
+struct Explosion_ExplosionTarget_View // src: XBOX_DEBUG_PDB 0x82d79fd0 (old: FUN_009ac940)
 {
     int a;
     int b;
     ListX list;
-    ~FUN_009ac940();
+    ~Explosion_ExplosionTarget_View();
 };
 
 // Destructor that clears the contained list by calling RemoveAll on it.
 // @fnv 0x009ac940
+// src: XBOX_DEBUG_PDB 0x82d79fd0
 // pdb: Explosion::ExplosionTarget::~ExplosionTarget | Explosion.obj | debug, object-file run extension, low
-FUN_009ac940::~FUN_009ac940()
+Explosion_ExplosionTarget_View::~Explosion_ExplosionTarget_View()
 {
     list.RemoveAll();
 }
@@ -592,7 +598,7 @@ FUN_009ac940::~FUN_009ac940()
 struct FUN_004f6730_shell
 {
     int m_pad00;
-    FUN_004f66c0_node m_kNode;
+    NiPoint3_View88 m_kNode;
     bool HasEqualListContents(FUN_004f6730_shell* other);
 };
 
@@ -600,8 +606,8 @@ struct FUN_004f6730_shell
 // src: GUESS 0x004f6730 (confidence: medium)
 bool FUN_004f6730_shell::HasEqualListContents(FUN_004f6730_shell* other)
 {
-    FUN_004f66c0_node* list2 = this ? &m_kNode : 0;
-    FUN_004f66c0_node* list1 = other ? &other->m_kNode : 0;
+    NiPoint3_View88* list2 = this ? &m_kNode : 0;
+    NiPoint3_View88* list1 = other ? &other->m_kNode : 0;
     if (!list2 || !list1)
     {
         return false;
@@ -626,13 +632,13 @@ bool FUN_004f6730_shell::HasEqualListContents(FUN_004f6730_shell* other)
     return true;
 }
 
-struct FUN_004f2770_Class
+struct Actor_View18 // src: XBOX_RETAIL_PDB 0x8264c298 (old: FUN_004f2770_Class)
 {
     void* PlayerCharacter_GetAllOccupiedRegions();
 };
-extern FUN_004f2770_Class* _g_thePlayer;
+extern Actor_View18* _g_thePlayer;
 
-struct RegionList : public FUN_004f66c0_node
+struct RegionList : public NiPoint3_View88
 {
     virtual void Dummy();
 };
@@ -646,7 +652,7 @@ bool Cmd_PlayerInRegion_Eval(void* apUnused, void* apRegion, void* apUnused2, do
     RegionList* iter = (RegionList*)_g_thePlayer->PlayerCharacter_GetAllOccupiedRegions();
     while (iter && *iter->_ref_006815c0())
     {
-        if ((*iter->_ref_006815c0())->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == region->GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+        if ((*iter->_ref_006815c0())->TESForm_GetFormID() == region->TESForm_GetFormID())
         {
             result = 1.0;
             return true;
@@ -659,37 +665,37 @@ bool Cmd_PlayerInRegion_Eval(void* apUnused, void* apRegion, void* apUnused2, do
 bool __cdecl Object_ComputeValue_0061f420(unsigned int, unsigned int);
 
 // @fnv 0x0061f360
-// src: GUESS 0x0061f360 (confidence: low)
-void Object_ProcessEntries_0061f360(void* pItem, void* pNode)
+// src: XBOX_RETAIL_PDB 0x8242a990
+void TESTopicInfo_AddTopicInfoToSortedList(void* pItem, void* pNode)
 {
     if (pItem && pNode)
     {
-        if (((FUN_0060f3a0_node*)pNode)->_ref_008256d0())
+        if (((NiPoint3_View33*)pNode)->_ref_008256d0())
         {
-            ((G2*)pNode)->AddHead((FUN_0066deb0* const&)pItem);
+            ((G2*)pNode)->AddHead((ActorCause_View* const&)pItem);
         }
         else
         {
             void* node = pNode;
-            while (node && !((FUN_0060f3a0_node*)node)->_ref_008256d0())
+            while (node && !((NiPoint3_View33*)node)->_ref_008256d0())
             {
-                void* item = *((FUN_0060f3a0_node*)node)->_ref_006815c0();
+                void* item = *((NiPoint3_View33*)node)->_ref_006815c0();
                 if (item == pItem)
                     return;
 
                 if (Object_ComputeValue_0061f420((unsigned int)item, (unsigned int)pItem))
                 {
-                    ((G2*)node)->AddHead((FUN_0066deb0* const&)pItem);
+                    ((G2*)node)->AddHead((ActorCause_View* const&)pItem);
                     return;
                 }
 
-                if (!((FUN_004f66c0_node*)node)->FUN_00726070())
+                if (!((NiPoint3_View88*)node)->FUN_00726070())
                 {
                     ((SoundListView*)node)->AddTail((char* const&)pItem);
                     return;
                 }
 
-                node = ((FUN_004f66c0_node*)node)->FUN_00726070();
+                node = ((NiPoint3_View88*)node)->FUN_00726070();
             }
         }
     }
@@ -707,7 +713,7 @@ struct Standin_ListBase
     Standin_ListBase* FUN_00726070();
 };
 
-struct FUN_007d8040_shell : public Standin_ListBase
+struct ListBox_View96 : public Standin_ListBase // src: XBOX_DEBUG_PDB 0x82ac3d68 (old: FUN_007d8040_shell)
 {
     virtual void Dummy();
     bool ListBox_BGSSaveLoadFileEntry_Remove(Standin_ListBase* pkFirst, Standin_ListBase* pkSecond);
@@ -720,7 +726,7 @@ struct FUN_007d8040_shell : public Standin_ListBase
 // pdb: ListBox<BGSSaveLoadFileEntry *>::RemoveItem | StartMenu.obj | debug, call graph, high
 // pdb params: apItem
 // pdb locals: pkSecond, pkFirst
-bool FUN_007d8040_shell::ListBox_BGSSaveLoadFileEntry_RemoveItem(void* apItem)
+bool ListBox_View96::ListBox_BGSSaveLoadFileEntry_RemoveItem(void* apItem)
 {
     if (!apItem || _ref_008256d0())
         return false;
@@ -740,7 +746,7 @@ struct BGSLoadFormBuffer;
 // pdb: class Conversation, size 0xc (here 0x1), 2 members
 struct Conversation
 {
-    void InitLoadGame_0083c420(BGSLoadFormBuffer*);
+    void Conversation_InitLoadGame_2(BGSLoadFormBuffer*);
 };
 
 struct FUN_008363a0_item
@@ -753,28 +759,28 @@ struct FUN_008363a0_node
     bool _ref_008256d0();
     FUN_008363a0_item** _ref_006815c0();
     void _ref_0063f7b0();
-    void _ref_00905330(FUN_008363a0_item**);
+    void BSSimpleList_Remove(FUN_008363a0_item**);
     FUN_008363a0_node* FUN_00726070();
 };
 
-struct FUN_008363a0_shell
+struct FalloutRadio_StationState_View6 // src: XBOX_DEBUG_PDB 0x82b5c1e0 (old: FUN_008363a0_shell)
 {
     Conversation* m_conv;
     char pad04[0x14];
     FUN_008363a0_node m_kNode;
-    void ProcessEntries_008363a0(BGSLoadFormBuffer* buf);
+    void FalloutRadio_StationState_InitLoadGame(BGSLoadFormBuffer* buf);
 };
 
 // @fnv 0x008363a0
-// src: GUESS 0x008363a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82b5c1e0
 // pdb: FalloutRadio::StationState::InitLoadGame | FalloutRadio.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: plist, plastList, preceiver, bremove
-void FUN_008363a0_shell::ProcessEntries_008363a0(BGSLoadFormBuffer* pBuffer)
+void FalloutRadio_StationState_View6::FalloutRadio_StationState_InitLoadGame(BGSLoadFormBuffer* pBuffer)
 {
     if (m_conv)
     {
-        m_conv->InitLoadGame_0083c420(pBuffer);
+        m_conv->Conversation_InitLoadGame_2(pBuffer);
     }
     FUN_008363a0_node* list = (FUN_008363a0_node*)&m_kNode;
     FUN_008363a0_node* prev = 0;
@@ -797,7 +803,7 @@ void FUN_008363a0_shell::ProcessEntries_008363a0(BGSLoadFormBuffer* pBuffer)
         {
             if (prev)
             {
-                prev->_ref_00905330(list->_ref_006815c0());
+                prev->BSSimpleList_Remove(list->_ref_006815c0());
                 list = prev->FUN_00726070();
             }
             else
@@ -815,40 +821,41 @@ void FUN_008363a0_shell::ProcessEntries_008363a0(BGSLoadFormBuffer* pBuffer)
 
 
 
-struct FUN_0083dec0_item
+struct DialogueResponse_View9 // src: XBOX_DEBUG_PDB 0x82b648d8 (old: FUN_0083dec0_item)
 {
-    void* FUN_0083c720(int);
+    void* ScalarDeletingDestructor(int);
 };
 
-struct FUN_0083dec0_node
+struct NiPoint3_View38 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_0083dec0_node)
 {
     bool _ref_008256d0();
-    FUN_0083dec0_item** _ref_006815c0();
+    DialogueResponse_View9** _ref_006815c0();
     void _ref_0063f7b0();
 };
 
-struct FUN_0083dec0 : ::BSStringT<char>
+struct MenuTopic_View4 : ::BSStringT<char> // src: XBOX_DEBUG_PDB 0x82b66a48 (old: FUN_0083dec0)
 {
     char stringTailPadding[4];
     ListX m_kNode;
     char m_pad14[0x10];
     bool m_flag;
-    ~FUN_0083dec0();
+    ~MenuTopic_View4();
 };
 
 // @fnv 0x0083dec0
+// src: XBOX_DEBUG_PDB 0x82b66a48
 // pdb: MenuTopic::~MenuTopic | MenuTopic.obj | debug, object-file gap fill, medium
 // pdb locals: pList
-FUN_0083dec0::~FUN_0083dec0()
+MenuTopic_View4::~MenuTopic_View4()
 {
     if (!m_flag)
     {
-        FUN_0083dec0_node* node = (FUN_0083dec0_node*)&m_kNode;
+        NiPoint3_View38* node = (NiPoint3_View38*)&m_kNode;
         while (node && !node->_ref_008256d0())
         {
-            FUN_0083dec0_item* item = *node->_ref_006815c0();
-            FUN_0083dec0_item* p = item;
-            p ? p->FUN_0083c720(1) : 0;
+            DialogueResponse_View9* item = *node->_ref_006815c0();
+            DialogueResponse_View9* p = item;
+            p ? p->ScalarDeletingDestructor(1) : 0;
             node->_ref_0063f7b0();
         }
     }
@@ -862,11 +869,11 @@ struct Item_009b1630
     float value;
 };
 
-struct FUN_009b1630_node
+struct NiPoint3_View42 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_009b1630_node)
 {
     bool _ref_008256d0();
     Item_009b1630** _ref_006815c0();
-    FUN_009b1630_node* FUN_00726070();
+    NiPoint3_View42* FUN_00726070();
 };
 
 struct Container_009b1630
@@ -875,7 +882,7 @@ struct Container_009b1630
     G2 list;
 };
 
-struct FUN_009b1630_shell
+struct Explosion_View14 // src: XBOX_RETAIL_PDB 0x8271f280 (old: FUN_009b1630_shell)
 {
     void Explosion_AddLimbTarget(Container_009b1630* apTarget, int aeLimb, float afDistance);
 };
@@ -885,12 +892,12 @@ struct FUN_009b1630_shell
 // pdb: Explosion::AddLimbTarget | Explosion.obj | retail, upstream name already matches, high
 // pdb params: apTarget, aeLimb, afDistance
 // pdb locals: icount, plist, pcandidate, plimb
-void FUN_009b1630_shell::Explosion_AddLimbTarget(Container_009b1630* apTarget, int aeLimb, float afDistance)
+void Explosion_View14::Explosion_AddLimbTarget(Container_009b1630* apTarget, int aeLimb, float afDistance)
 {
     int iNodeCount = 0;
-    FUN_009b1630_node* pNode;
+    NiPoint3_View42* pNode;
     Item_009b1630* pItem = 0;
-    pNode = (FUN_009b1630_node*)&apTarget->list;
+    pNode = (NiPoint3_View42*)&apTarget->list;
     while (pNode && !pNode->_ref_008256d0() && (!pItem || pItem->id != aeLimb))
     {
         iNodeCount++;
@@ -911,18 +918,18 @@ void FUN_009b1630_shell::Explosion_AddLimbTarget(Container_009b1630* apTarget, i
         pItem = new Item_009b1630;
         pItem->id = aeLimb;
         pItem->value = afDistance;
-        apTarget->list.AddHead((FUN_0066deb0* const&)pItem);
+        apTarget->list.AddHead((ActorCause_View* const&)pItem);
     }
 }
 
-struct FUN_009b3490_shell
+struct Projectile_ImpactData_View // src: XBOX_DEBUG_PDB 0x82d829c8 (old: FUN_009b3490_shell)
 {
-    ~FUN_009b3490_shell();
+    ~Projectile_ImpactData_View();
 };
 
 void __fastcall Projectile_SpawnMuzzleFlash(void*);
 
-struct Standin_009b3400
+struct FlameProjectile_View3 // src: XBOX_RETAIL_PDB 0x82723f88 (old: Standin_009b3400)
 {
     void FlameProjectile_ResetExpirationTimer();
 };
@@ -932,14 +939,14 @@ struct Standin_009b3400
 // src: XBOX_RETAIL_PDB 0x009b3400
 // pdb: FlameProjectile::ResetExpirationTimer | FlameProjectile.obj | retail, object-file run extension, high
 // pdb locals: pdata
-void Standin_009b3400::FlameProjectile_ResetExpirationTimer()
+void FlameProjectile_View3::FlameProjectile_ResetExpirationTimer()
 {
     *(float*)((char*)this + 0x150) = 0.0f;
-    while (!((FUN_0060f3a0_node*)((char*)this + 0x88))->_ref_008256d0())
+    while (!((NiPoint3_View33*)((char*)this + 0x88))->_ref_008256d0())
     {
-        FUN_009b3490_shell* item = *(FUN_009b3490_shell**)((FUN_0060f3a0_node*)((char*)this + 0x88))->_ref_006815c0();
+        Projectile_ImpactData_View* item = *(Projectile_ImpactData_View**)((NiPoint3_View33*)((char*)this + 0x88))->_ref_006815c0();
         delete item;
-        ((FUN_0060f3a0_node*)((char*)this + 0x88))->_ref_0063f7b0();
+        ((NiPoint3_View33*)((char*)this + 0x88))->_ref_0063f7b0();
     }
     Projectile_SpawnMuzzleFlash(this);
     *(char*)((char*)this + 0x90) = 0;
@@ -954,17 +961,17 @@ struct Item_009b0e00
     int m_unk0C;
     Item_009b0e00();
 };
-struct FUN_009b0f40 : Item_009b0e00
+struct Explosion_ExplosionTarget_View2 : Item_009b0e00 // src: XBOX_DEBUG_PDB 0x82d7eb98 (old: FUN_009b0f40)
 {
-    FUN_009b0f40();
+    Explosion_ExplosionTarget_View2();
 };
-struct Node_009b0e00
+struct NiPoint3_View57 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node_009b0e00)
 {
     bool _ref_008256d0();
     Item_009b0e00** _ref_006815c0();
-    Node_009b0e00* FUN_00726070();
+    NiPoint3_View57* FUN_00726070();
 };
-struct S009b0e00
+struct Explosion_View17 // src: XBOX_RETAIL_PDB 0x8271f160 (old: S009b0e00)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1007,18 +1014,19 @@ struct S009b0e00
     unsigned int unk98;
     unsigned int unk9C;
     unsigned int unkA0;
-    Node_009b0e00 m_kNode;
-    Item_009b0e00* FindOrCreateItem(int iKey, bool bA, bool bB);
+    NiPoint3_View57 m_kNode;
+    Item_009b0e00* AddTarget(int iKey, bool bA, bool bB);
 };
 
 // Searches the linked list for an item with matching m_iKey, updates its m_bA/m_bB flags, or allocates a new item and adds it to the list.
 // @fnv 0x009b0e00
+// src: XBOX_RETAIL_PDB 0x8271f160
 // pdb: Explosion::GetDamage | Explosion.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Explosion::AddTarget
 // pdb locals: pownerActor, fskill, fdamageMult
-Item_009b0e00* S009b0e00::FindOrCreateItem(int iKey, bool bA, bool bB)
+Item_009b0e00* Explosion_View17::AddTarget(int iKey, bool bA, bool bB)
 {
-    Node_009b0e00* pNode;
+    NiPoint3_View57* pNode;
     Item_009b0e00* pNew;
     {
         Item_009b0e00* pItem = 0;
@@ -1037,29 +1045,29 @@ Item_009b0e00* S009b0e00::FindOrCreateItem(int iKey, bool bA, bool bB)
             pNode = pNode->FUN_00726070();
         }
     }
-    pNew = new FUN_009b0f40;
+    pNew = new Explosion_ExplosionTarget_View2;
     pNew->m_iKey = iKey;
     pNew->m_bA = bA;
     pNew->m_bB = bB;
-    ((G2*)&m_kNode)->AddHead(*(FUN_0066deb0**)&pNew);
+    ((G2*)&m_kNode)->AddHead(*(ActorCause_View**)&pNew);
     return pNew;
 }
 
-class B3B930Item
+class DialogueItem_View // src: XBOX_DEBUG_PDB 0x82781ea8 (old: B3B930Item)
 {
   public:
-    ~B3B930Item();
+    ~DialogueItem_View();
 };
 
 class B3B930List
 {
   public:
     bool IsEmpty();
-    B3B930Item** GetItem();
+    DialogueItem_View** GetItem();
     void RemoveHead();
     void Conversation_ClearList();
 
-    B3B930Item* m_pkItem;
+    DialogueItem_View* m_pkItem;
     B3B930List* m_pkNext;
     int m_iArrayLength;
 };
@@ -1099,7 +1107,7 @@ struct CleanupList
 void FUN_00408b60::DestroyAllItems()
 {
     CleanupItem* item;
-    for (FUN_004ee7d0_node* current = (FUN_004ee7d0_node*)this;
+    for (NiPoint3_View9* current = (NiPoint3_View9*)this;
          current && (item = (CleanupItem*)*current->_ref_006815c0()) != 0; current = current->FUN_00726070())
     {
         CleanupItem* object = item;
@@ -1179,7 +1187,7 @@ struct FUN_005ae380_node : BSSimpleList<InventoryStackRecord*>
     int FUN_005ae380();
 };
 
-struct FUN_00591a40_fallback
+struct TESModel_View14 // src: XBOX_RETAIL_PDB 0x822d0070 (old: FUN_00591a40_fallback)
 {
     int unk00;
     void* TESModel_GetModel();
@@ -1193,7 +1201,7 @@ struct FUN_00591a40_class
     int unk0C;
     int unk10;
     int unk14;
-    FUN_00591a40_fallback m_fallback;
+    TESModel_View14 m_fallback;
     int unk1C;
     int unk20;
     int unk24;
@@ -1306,41 +1314,41 @@ void CopyOwner::CopyFromSource(CopySource* pCopy)
     }
 }
 
-struct Conv_00832010
+struct Conversation_View5 // src: XBOX_DEBUG_PDB 0x82a711a0 (old: Conv_00832010)
 {
-    ~Conv_00832010();
+    ~Conversation_View5();
 };
-struct Entry_00832010
+struct FalloutRadio_FORadioStation_View2 // src: XBOX_DEBUG_PDB 0x82b57248 (old: Entry_00832010)
 {
     int unk00;
-    Conv_00832010* unk04;
-    ~Entry_00832010();
+    Conversation_View5* unk04;
+    ~FalloutRadio_FORadioStation_View2();
 };
-struct Entry2_00832010
+struct FalloutRadio_FORadioReceiver_View // src: XBOX_DEBUG_PDB 0x82b57290 (old: Entry2_00832010)
 {
-    ~Entry2_00832010();
+    ~FalloutRadio_FORadioReceiver_View();
 };
 
-struct Node_00832010
+struct NiPoint3_View14 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node_00832010)
 {
     bool _ref_008256d0();
-    Entry_00832010** _ref_006815c0();
-    Node_00832010* FUN_00726070();
+    FalloutRadio_FORadioStation_View2** _ref_006815c0();
+    NiPoint3_View14* FUN_00726070();
     void RemoveAll();
 };
-struct Node2_00832010
+struct NiPoint3_View12 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node2_00832010)
 {
     bool _ref_008256d0();
-    Entry2_00832010** _ref_006815c0();
-    Node2_00832010* FUN_00726070();
+    FalloutRadio_FORadioReceiver_View** _ref_006815c0();
+    NiPoint3_View12* FUN_00726070();
     void RemoveAll();
 };
 
-extern unsigned char DAT_011dd436;
-extern Node_00832010 g_011dd554;
-extern Node2_00832010 g_011dd58c;
-extern Node2_00832010 g_011dd59c;
-void FUN_008329a0(int);
+extern unsigned char FalloutRadio_bShutdown; // src: XBOX_RETAIL_PDB 0x830766d6 (old: DAT_011dd436)
+extern NiPoint3_View14 FalloutRadio_ActiveStationList; // src: XBOX_RETAIL_PDB 0x830767f0 (old: g_011dd554)
+extern NiPoint3_View12 g_011dd58c;
+extern NiPoint3_View12 FalloutRadio_DiscoveredStationList; // src: XBOX_RETAIL_PDB 0x83076828 (old: g_011dd59c)
+void FalloutRadio_ClearInactiveReceivers(int);
 
 // @fnv 0x00832010
 // src: COMMUNITY 0x00832010
@@ -1348,9 +1356,9 @@ void FUN_008329a0(int);
 // pdb locals: pactStations, pactReceivers
 void FalloutRadio_Shutdown()
 {
-    DAT_011dd436 = 1;
-    FUN_008329a0(1);
-    Node_00832010* node = &g_011dd554;
+    FalloutRadio_bShutdown = 1;
+    FalloutRadio_ClearInactiveReceivers(1);
+    NiPoint3_View14* node = &FalloutRadio_ActiveStationList;
     while (node && !node->_ref_008256d0())
     {
         if ((*node->_ref_006815c0())->unk04)
@@ -1361,15 +1369,15 @@ void FalloutRadio_Shutdown()
         delete *node->_ref_006815c0();
         node = node->FUN_00726070();
     }
-    g_011dd554.RemoveAll();
-    Node2_00832010* iter = &g_011dd58c;
+    FalloutRadio_ActiveStationList.RemoveAll();
+    NiPoint3_View12* iter = &g_011dd58c;
     while (iter && !iter->_ref_008256d0())
     {
         delete *iter->_ref_006815c0();
         iter = iter->FUN_00726070();
     }
     g_011dd58c.RemoveAll();
-    g_011dd59c.RemoveAll();
+    FalloutRadio_DiscoveredStationList.RemoveAll();
 }
 
 struct FUN_0095ec40_Effects
@@ -1381,18 +1389,19 @@ struct FUN_0095ec40_Effects
     virtual void Unk_04();
     virtual void Unk_05(MagicItem* apItem, TESBoundObject* apSource, int aiArg);
 };
-struct FUN_0095ec40_shell
+struct PlayerCharacter_View129 // src: XBOX_RETAIL_PDB 0x826d0578 (old: FUN_0095ec40_shell)
 {
     char pad[0x88];
     FUN_0095ec40_Effects kEffects;
     char pad8c[0x23c - 0x8c];
     BSSimpleList<Actor*>* pList;
-    void ClearActorList();
+    void PlayerCharacter_CastQueuedEnchantments();
 };
 // @fnv 0x0095ec40
+// src: XBOX_RETAIL_PDB 0x826d0578
 // pdb: PlayerCharacter::CastQueuedEnchantments | PlayerCharacter.obj | retail, object-file run extension, high
 // pdb locals: plist, penchantment, penchantable
-void FUN_0095ec40_shell::ClearActorList()
+void PlayerCharacter_View129::PlayerCharacter_CastQueuedEnchantments()
 {
     if (pList)
     {
@@ -1414,7 +1423,7 @@ void FUN_0095ec40_shell::ClearActorList()
     }
 }
 
-struct Obj_009b1510
+struct Actor_View282 // src: XBOX_RETAIL_PDB 0x826238f8 (old: Obj_009b1510)
 {
     virtual void v00();
     virtual void v04();
@@ -1492,11 +1501,11 @@ struct Key_009b1510
 };
 struct Cont_009b1510
 {
-    Obj_009b1510* obj;
+    Actor_View282* obj;
     int unk04;
-    FUN_009b1630_node list;
+    NiPoint3_View42 list;
 };
-struct Shell_009b1510 : FUN_009b1630_shell
+struct Explosion_View18 : Explosion_View14 // src: XBOX_RETAIL_PDB 0x8271fcf8 (old: Shell_009b1510)
 {
     void Explosion_CheckLimbTarget(Cont_009b1510* apTarget, Key_009b1510* apTargetObject, float afDistance);
 };
@@ -1505,14 +1514,14 @@ struct Shell_009b1510 : FUN_009b1630_shell
 // pdb: Explosion::CheckLimbTarget | Explosion.obj | retail, upstream name already matches, high
 // pdb params: apTarget, apTargetObject, afDistance
 // pdb locals: icount, pfarthestLimb, plist, ptargetActor, plimb, elimb
-void Shell_009b1510::Explosion_CheckLimbTarget(Cont_009b1510* apTarget, Key_009b1510* apTargetObject, float afDistance)
+void Explosion_View18::Explosion_CheckLimbTarget(Cont_009b1510* apTarget, Key_009b1510* apTargetObject, float afDistance)
 {
     if (apTarget && apTarget->obj && apTarget->obj->IsReady())
     {
-        Obj_009b1510* kObj = apTarget->obj;
+        Actor_View282* kObj = apTarget->obj;
         int count2 = 0;
         Item_009b1630* best3 = 0;
-        FUN_009b1630_node* node2 = &apTarget->list;
+        NiPoint3_View42* node2 = &apTarget->list;
         while (node2 && !node2->_ref_008256d0())
         {
             count2++;
@@ -1578,12 +1587,12 @@ struct FUN_004d65a0_Class
     HWND window;
     int unk10, unk14;
     TreeMap65 map;
-    void ProcessTreeItemHandles_004d65a0(unsigned int key);
+    void NiTreeCtrl_ExpandAndSelectItem(unsigned int key);
 };
 // For a nonzero key, builds a list from repeated 0x110A results and sends 0x1102 with wParam 2 for each listed handle.
 // @fnv 0x004d65a0
-// src: GUESS 0x004d65a0 (confidence: low)
-void FUN_004d65a0_Class::ProcessTreeItemHandles_004d65a0(unsigned int key)
+// src: GUESS 0x004d65a0 (confidence: medium)
+void FUN_004d65a0_Class::NiTreeCtrl_ExpandAndSelectItem(unsigned int key)
 {
     if (key)
     {

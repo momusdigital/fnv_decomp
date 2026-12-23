@@ -16,16 +16,16 @@ unsigned short ActorCause::GetRefCount_0047d3d0()
 }
 
 void __fastcall ActorCause_DecRefCount(ActorCause*);
-struct Holder0042f780
+struct NiPointer_View63 // src: XBOX_DEBUG_PDB 0x824e29a8 (old: Holder0042f780)
 {
     ActorCause* m_pObject;
-    Holder0042f780* AssignRetainedObject(ActorCause* pObject);
+    NiPointer_View63* AssignRetainedObject(ActorCause* pObject);
 };
 // @fnv 0x0042f780
 // src: GUESS 0x0042f780 (confidence: medium)
 // pdb: NiPointer<ActorCause>::operator= | ExtraDataList.obj | debug, call graph, high
 // pdb params: pObject
-Holder0042f780* Holder0042f780::AssignRetainedObject(ActorCause* pObject)
+NiPointer_View63* NiPointer_View63::AssignRetainedObject(ActorCause* pObject)
 {
     if (m_pObject != pObject)
     {
@@ -122,15 +122,15 @@ struct VirtObjPlaceholder
 };
 
 extern Pair12 DAT_011f426c;
-extern unsigned int DAT_011d60cc;
-extern BSSimpleList<ActorCause*> DAT_011d6124;
+extern unsigned int ActorCause_iActorCauseIDCounter; // src: XBOX_RETAIL_PDB 0x8306dd28 (old: DAT_011d60cc)
+extern BSSimpleList<ActorCause*> ActorCause_kCauseList; // src: XBOX_RETAIL_PDB 0x8306dd74 (old: DAT_011d6124)
 
 // @fnv 0x0066e010
-// src: GUESS 0x0066e010 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824710a8
 // pdb: ActorCause::~ActorCause | ActorCause.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ActorCause::ActorCause
 // pdb locals: bremove
-ActorCause* ActorCause::UpdateState_0066e010(Actor* apCauseRef)
+ActorCause* ActorCause::ActorCause_Destructor(Actor* apCauseRef)
 {
     ((Pair12*)&kOrigin)->Reset();
     pActor = apCauseRef;
@@ -143,10 +143,10 @@ ActorCause* ActorCause::UpdateState_0066e010(Actor* apCauseRef)
         pWitnesses = (BSSimpleList<DetectionViewData*>*)v->v61((CauseRef*)pActor);
     }
     iRefCount = 0;
-    m_14 = DAT_011d60cc;
-    DAT_011d60cc = DAT_011d60cc + 1;
+    m_14 = ActorCause_iActorCauseIDCounter;
+    ActorCause_iActorCauseIDCounter = ActorCause_iActorCauseIDCounter + 1;
     ActorCause* self = this;
-    DAT_011d6124.AddHead(self);
+    ActorCause_kCauseList.AddHead(self);
     return this;
 }
 
@@ -164,10 +164,11 @@ extern B66E810Node g_kB66E810List;
 
 // Walks g_kB66E810List, updating items with a positive count and deleting/removing items whose count is zero or that are null.
 // @fnv 0x0066e810
+// src: XBOX_RETAIL_PDB 0x824712c8
 // pdb: ActorCause::InitLoadActorCausesList | ActorCause.obj | retail, call graph, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: plist, plastList, pactorCause, bremove
-void __cdecl UpdateOrRemoveItems(int iArg)
+void __cdecl ActorCause_InitLoadActorCausesList(int iArg)
 {
     B66E810Node* pkNode = &g_kB66E810List;
     B66E810Node* pkPrev = 0;

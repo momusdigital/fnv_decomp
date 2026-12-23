@@ -25,7 +25,7 @@ struct S_d2f5a0_Entry
     S_d2f5a0_Obj* m_obj;
 };
 typedef hkArrayBase<S_d2f5a0_Entry> S_d2f5a0_Array;
-struct S_d2f5a0
+struct hkpBvTreeAgent_View7 // src: XBOX_RETAIL_PDB 0x82a17350 (old: S_d2f5a0)
 {
     int unk0;
     int unk4;
@@ -75,7 +75,7 @@ struct Built
     int field00;
     short field04;
     int field08;
-    void __thiscall FUN_00d2f980(int);
+    void __thiscall hkpBvTreeAgent_Constructor(int);
 };
 extern "C" Global* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkpBvTreeAgent_createShapeBvAgent(int bodyA, int bodyB, int input, int mgr);
@@ -128,10 +128,10 @@ class D2FA00ReferencedObject
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 };
-class D2FA00Agent : public D2FA00ReferencedObject
+class hkpBvTreeAgent_View3 : public D2FA00ReferencedObject // src: XBOX_RETAIL_PDB 0x82a17880 (old: D2FA00Agent)
 {
   public:
-    __declspec(nothrow) D2FA00Agent(void* mgr);
+    __declspec(nothrow) hkpBvTreeAgent_View3(void* mgr);
 
     int unk08;
     int unk0C;
@@ -148,14 +148,14 @@ class D2FA00Agent : public D2FA00ReferencedObject
     int unk38;
     int unk3C;
 };
-class D2FA00ShapeAgent : public D2FA00Agent
+class D2FA00ShapeAgent : public hkpBvTreeAgent_View3
 {
   public:
-    D2FA00ShapeAgent(void* mgr) : D2FA00Agent(mgr)
+    D2FA00ShapeAgent(void* mgr) : hkpBvTreeAgent_View3(mgr)
     {}
     virtual ~D2FA00ShapeAgent();
 };
-D2FA00Agent* __cdecl hkpBvTreeAgent_createBvTreeShapeAgent(const void* bodyA, const void* bodyB, const void* input, void* mgr);
+hkpBvTreeAgent_View3* __cdecl hkpBvTreeAgent_createBvTreeShapeAgent(const void* bodyA, const void* bodyB, const void* input, void* mgr);
 extern char str_010ce9a4[];
 extern char str_010ce9ac[];
 extern "C" void* __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
@@ -196,7 +196,7 @@ struct S_00d2f8f0_Arg
     int unk0c;
     char m_bFlag10;
 };
-struct S_00d2f8f0
+struct hkpBvTreeAgent_View6 // src: XBOX_RETAIL_PDB 0x82a17798 (old: S_00d2f8f0)
 {
     int unk00;
     int unk04;

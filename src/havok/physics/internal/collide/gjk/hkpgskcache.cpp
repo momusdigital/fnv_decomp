@@ -68,7 +68,7 @@ struct Xform
     LocalM128 t;
 };
 
-class Cls_dafcd0
+class hkpGskCache_View3 // src: XBOX_RETAIL_PDB 0x82aa8eb8 (old: Cls_dafcd0)
 {
   public:
     short m_00;
@@ -89,7 +89,7 @@ class Cls_dafcd0
 // pdb: hkpGskCache::init | hkpGskCache.obj | retail, upstream name already matches, high
 // pdb params: shapeA, shapeB, aTb
 // pdb locals: centerA, zero, support, centerB, supportingVertexA, supportingVertexB, supportB
-void Cls_dafcd0::hkpGskCache_init(Node* shapeA, Node* shapeB, const Vec4Blk* aTb)
+void hkpGskCache_View3::hkpGskCache_init(Node* shapeA, Node* shapeB, const Vec4Blk* aTb)
 {
     Vec4Blk Q;
     Vec4Blk P;
@@ -226,7 +226,7 @@ struct Src
     LocalM128 m_v40;
 };
 
-class FUN_00dafe70_cls
+class hkpGskCache_View // src: XBOX_RETAIL_PDB 0x82aa8eb8 (old: FUN_00dafe70_cls)
 {
   public:
     unsigned short unk00;
@@ -269,7 +269,7 @@ __declspec(align(16)) struct Frame3
 // pdb: hkpGskCache::initTriangle | hkpGskCache.obj | retail, upstream name already matches, high
 // pdb params: shapeA, shapeB, btoa
 // pdb locals: centerA, suportingVertex, support, verticesBinB
-void FUN_00dafe70_cls::hkpGskCache_initTriangle(Iface* shapeA, Src* shapeB, const unsigned int* btoa)
+void hkpGskCache_View::hkpGskCache_initTriangle(Iface* shapeA, Src* shapeB, const unsigned int* btoa)
 {
     if (shapeB->m_flag17 != 0)
     {

@@ -4,7 +4,7 @@
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp
 
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00dd4a50_cls
+__declspec(align(16)) struct hkpMoppRayBundleVirtualMachine_QueryBundle
 {
     __m128 m_v00;
     unsigned int m_i10;
@@ -15,13 +15,13 @@ __declspec(align(16)) struct FUN_00dd4a50_cls
     unsigned int m_i30;
     unsigned int m_i34;
 
-    FUN_00dd4a50_cls* InitializeFields_00dd4a50(const FUN_00dd4a50_cls* src);
+    hkpMoppRayBundleVirtualMachine_QueryBundle* hkpMoppRayBundleVirtualMachine_QueryBundle_OperatorAssign(const hkpMoppRayBundleVirtualMachine_QueryBundle* src);
 };
 
 // Copies m_v00, m_i10, m_v20, m_i30 and m_i34 from src into this and returns this.
 // @fnv 0x00dd4a50
-// src: GUESS 0x00dd4a50 (confidence: low)
-FUN_00dd4a50_cls* FUN_00dd4a50_cls::InitializeFields_00dd4a50(const FUN_00dd4a50_cls* src)
+// src: XBOX_RETAIL_PDB 0x82ad5c68 (confidence: medium)
+hkpMoppRayBundleVirtualMachine_QueryBundle* hkpMoppRayBundleVirtualMachine_QueryBundle::hkpMoppRayBundleVirtualMachine_QueryBundle_OperatorAssign(const hkpMoppRayBundleVirtualMachine_QueryBundle* src)
 {
     m_v00 = src->m_v00;
     m_i10 = src->m_i10;

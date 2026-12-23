@@ -94,7 +94,7 @@ class GeometryBufferView
     unsigned int stride;
     unsigned int count;
     GeometryBufferView();
-    unsigned int* FUN_00717e50();
+    unsigned int* FOHUDEffectManager_GetPacker();
     void* Modelloader_GetReferencedThis();
     void NiGeometryDataIteratorNiPoint3_Get(unsigned int, NiPoint3&);
     void FUN_0065b390(unsigned int, const NiPoint3&);
@@ -159,7 +159,7 @@ class NarrowString
 };
 extern ModelLoader* g_modelLoader;
 extern TES* g_TES;
-extern const char* DAT_0119b734[];
+extern const char* pHairPartName[]; // src: XBOX_RETAIL_PDB 0x8301da40 (old: DAT_0119b734)
 int __cdecl BSstricmp(const char*, const char*);
 int Warning(const char*, ...);
 int NiTexturingProperty_GetType();
@@ -192,10 +192,10 @@ bool BSFaceGenModel::LoadModelMesh(const char* apEGMFilename, const char* apNIFF
             pMeshData->m_spModelRoot = g_TES->CreateDeepCopySameTextures(root, cloning);
             if (pMeshData->m_spModelRoot)
             {
-                child = pMeshData->m_spModelRoot->FUN_0043b480();
+                child = pMeshData->m_spModelRoot->NiNode_GetArrayCount();
                 for (count = 0; count < child; count++)
                 {
-                    i = pMeshData->m_spModelRoot->FUN_0043b4a0(count);
+                    i = pMeshData->m_spModelRoot->NiNode_GetAt(count);
                     if (i)
                     {
                         switch (aeHairPart)
@@ -208,7 +208,7 @@ bool BSFaceGenModel::LoadModelMesh(const char* apEGMFilename, const char* apNIFF
                             else
                             {
                             case HAIR_PART_HAIR_PART_HAT:
-                                if (!BSstricmp(i->GetName(), DAT_0119b734[aeHairPart]))
+                                if (!BSstricmp(i->GetName(), pHairPartName[aeHairPart]))
                                     ((NiPointer<NiAVObject>&)pMeshData->m_pRenderedNodeEntry) = i->IsTriBasedGeometry();
                             }
                             break;
@@ -340,40 +340,41 @@ NiAVObject* BSFaceGenModel::GetFaceGenModelNode(NiAVObject* apGeom)
     return result ? reinterpret_cast<ResolveNode>((*reinterpret_cast<void***>(result))[0x94 / 4])(result) : 0;
 }
 
-void* __fastcall FUN_00659670(void* pThis, int, const char* apEGTFilename);
+void* __fastcall EGTData_Constructor(void* pThis, int, const char* apEGTFilename);
 
-struct Dummy_00659780
+struct EGTData_View // src: XBOX_DEBUG_PDB 0x8286fad8 (old: Dummy_00659780)
 {
     char pad[0x34];
-    Dummy_00659780(const char* apEGTFilename)
+    EGTData_View(const char* apEGTFilename)
     {
-        FUN_00659670(this, 0, apEGTFilename);
+        EGTData_Constructor(this, 0, apEGTFilename);
     }
 };
 
-// Allocates a Dummy_00659780 object, constructing it from apEGTFilename, and returns it as a pointer.
+// Allocates a EGTData_View object, constructing it from apEGTFilename, and returns it as a pointer.
 // @fnv 0x00659780
 // src: COMMUNITY 0x00659780
 // pdb: EGTData::Create | BSFaceGenModel.obj | debug, call graph, high
 // pdb params: apEGTFilename
 FaceGenTextureFile* __cdecl BSFaceGenModel_EGTData_Create(const char* apEGTFilename)
 {
-    return (FaceGenTextureFile*)new Dummy_00659780(apEGTFilename);
+    return (FaceGenTextureFile*)new EGTData_View(apEGTFilename);
 }
 
 void __fastcall FUN_00659b50(void*);
 
 #include "../../../include/NiMemObject.h"
 
-struct FUN_00659b20_thiscall
+struct BSFaceGenModel_View4 // src: XBOX_RETAIL_PDB 0x824647b8 (old: FUN_00659b20_thiscall)
 {
-    void* FUN_00659b20(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls FUN_00659b50 on this, frees this with NiMemObject::operator delete when flags has bit 1 set, and returns this.
 // @fnv 0x00659b20
+// src: XBOX_RETAIL_PDB 0x824647b8
 // pdb: BSFaceGenModel::`scalar deleting destructor' | BSFaceGenModel.obj | retail, vtable slot, high
-void* FUN_00659b20_thiscall::FUN_00659b20(unsigned int flags)
+void* BSFaceGenModel_View4::ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00659b50(this);
     if (flags & 1)
@@ -381,7 +382,7 @@ void* FUN_00659b20_thiscall::FUN_00659b20(unsigned int flags)
     return this;
 }
 
-struct FUN_00659c70_shell : public BSFaceGenModel
+struct BSFaceGenModel_View6 : public BSFaceGenModel // src: XBOX_RETAIL_PDB 0x82464810 (old: FUN_00659c70_shell)
 {
     bool BSFaceGenModel_LoadModel(char*, char*, char*, char*, int, bool);
 };
@@ -393,7 +394,7 @@ bool __cdecl BSFaceGenManager_GetUseFaceGenHeads(void);
 // pdb: BSFaceGenModel::LoadModel | BSFaceGenModel.obj | retail, upstream name already matches, high
 // pdb params: apEGMFilename, apNIFFilename, apTRIFilename, apEGTFilename, aeHairPart, abIsAccessory
 // pdb locals: breturn
-bool FUN_00659c70_shell::BSFaceGenModel_LoadModel(char* apEGMFilename, char* apNIFFilename, char* apTRIFilename,
+bool BSFaceGenModel_View6::BSFaceGenModel_LoadModel(char* apEGMFilename, char* apNIFFilename, char* apTRIFilename,
                                       char* apEGTFilename, int aeHairPart, bool abIsAccessory)
 {
     bool breturn = false;
@@ -410,7 +411,7 @@ class StatisticalArray
 {
   public:
     unsigned int EvaluateValue_0065cc30();
-    StatisticalEntry* GetElementChecked_00662890(unsigned int);
+    StatisticalEntry* std_vector_OperatorIndex_4(unsigned int);
 };
 
 // @fnv 0x0065a5a0
@@ -422,11 +423,11 @@ unsigned int FaceGenTriData::FffTriFileDataS_numModelVtx()
     unsigned int uiMinValue = std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
     for (unsigned int uiIndex = 0; uiIndex < ((StatisticalArray*)((char*)this + 0xd8))->EvaluateValue_0065cc30(); ++uiIndex)
     {
-        if (*(unsigned int*)((char*)((StatisticalArray*)((char*)this + 0xd8))->GetElementChecked_00662890(uiIndex) + 0x1c) <
+        if (*(unsigned int*)((char*)((StatisticalArray*)((char*)this + 0xd8))->std_vector_OperatorIndex_4(uiIndex) + 0x1c) <
             uiMinValue)
         {
             uiMinValue =
-                *(unsigned int*)((char*)((StatisticalArray*)((char*)this + 0xd8))->GetElementChecked_00662890(uiIndex) + 0x1c);
+                *(unsigned int*)((char*)((StatisticalArray*)((char*)this + 0xd8))->std_vector_OperatorIndex_4(uiIndex) + 0x1c);
         }
     }
     return uiMinValue;
@@ -453,109 +454,110 @@ void NiGeometry::SetDataConsistency(int eConsistency)
     m_spModelData->SetDataConsistency(eConsistency);
 }
 
-struct S_0065c6a0
+struct std_vector_View137 // src: XBOX_DEBUG_PDB 0x82873ed0 (old: S_0065c6a0)
 {
     int a[6];
-    ~S_0065c6a0();
+    ~std_vector_View137();
 };
-struct S_0065c7c0
+struct std_vector_View138 // src: XBOX_DEBUG_PDB 0x828740b0 (old: S_0065c7c0)
 {
     int a[6];
-    ~S_0065c7c0();
+    ~std_vector_View138();
 };
-struct S_0065c890
+struct std_vector_View139 // src: XBOX_DEBUG_PDB 0x82874120 (old: S_0065c890)
 {
     int a[6];
-    ~S_0065c890();
+    ~std_vector_View139();
 };
-struct S_0065c960
+struct std_vector_View140 // src: XBOX_DEBUG_PDB 0x82874190 (old: S_0065c960)
 {
     int a[6];
-    ~S_0065c960();
+    ~std_vector_View140();
 };
-struct S_0065ca30
+struct std_vector_View141 // src: XBOX_DEBUG_PDB 0x82874200 (old: S_0065ca30)
 {
     int a[6];
-    ~S_0065ca30();
+    ~std_vector_View141();
 };
-struct S_0065cb00
+struct std_vector_View142 // src: XBOX_DEBUG_PDB 0x82874270 (old: S_0065cb00)
 {
     int a[6];
-    ~S_0065cb00();
+    ~std_vector_View142();
 };
-struct S_0065cbd0
+struct std_vector_View143 // src: XBOX_DEBUG_PDB 0x828742e0 (old: S_0065cbd0)
 {
     int a[6];
-    ~S_0065cbd0();
+    ~std_vector_View143();
 };
 
-void __fastcall FUN_0065c6a0(void*);
-void __fastcall FUN_0065c7c0(void*);
+void __fastcall std_vector_Constructor_3(void*);
+void __fastcall std_vector_Destructor_2(void*);
 void __fastcall FUN_0065c890(void*);
 void __fastcall FUN_0065c960(void*);
-void __fastcall FUN_0065ca30(void*);
-void __fastcall FUN_0065cb00(void*);
-void __fastcall FUN_0065cbd0(void*);
+void __fastcall std_vector_Destructor_3(void*);
+void __fastcall std_vector_Destructor_4(void*);
+void __fastcall std_vector_Destructor_5(void*);
 
-struct FUN_0065a680
+struct FffTriFileDataS_View2 // src: XBOX_RETAIL_PDB 0x82463058 (old: FUN_0065a680)
 {
-    S_0065c6a0 m0;
-    S_0065c6a0 m1;
-    S_0065c7c0 m2;
-    S_0065c890 m3;
-    S_0065c6a0 m4;
-    S_0065c7c0 m5;
-    S_0065c960 m6;
-    S_0065ca30 m7;
-    S_0065cb00 m8;
-    S_0065cbd0 m9;
-    ~FUN_0065a680();
+    std_vector_View137 m0;
+    std_vector_View137 m1;
+    std_vector_View138 m2;
+    std_vector_View139 m3;
+    std_vector_View137 m4;
+    std_vector_View138 m5;
+    std_vector_View140 m6;
+    std_vector_View141 m7;
+    std_vector_View142 m8;
+    std_vector_View143 m9;
+    ~FffTriFileDataS_View2();
 };
 
 // @fnv 0x0065a680
+// src: XBOX_RETAIL_PDB 0x82463058
 // pdb: BSFaceGenModelMeshData::BSFaceGenModelMeshData | BSFaceGenModel.obj | retail, object-file run extension, low
 // pdb note: debug build links it to FffTriFileDataS::~FffTriFileDataS
-FUN_0065a680::~FUN_0065a680()
+FffTriFileDataS_View2::~FffTriFileDataS_View2()
 {}
 
-S_0065c6a0::~S_0065c6a0()
+std_vector_View137::~std_vector_View137()
 {
-    FUN_0065c6a0(this);
+    std_vector_Constructor_3(this);
 }
-S_0065c7c0::~S_0065c7c0()
+std_vector_View138::~std_vector_View138()
 {
-    FUN_0065c7c0(this);
+    std_vector_Destructor_2(this);
 }
-S_0065c890::~S_0065c890()
+std_vector_View139::~std_vector_View139()
 {
     FUN_0065c890(this);
 }
-S_0065c960::~S_0065c960()
+std_vector_View140::~std_vector_View140()
 {
     FUN_0065c960(this);
 }
-S_0065ca30::~S_0065ca30()
+std_vector_View141::~std_vector_View141()
 {
-    FUN_0065ca30(this);
+    std_vector_Destructor_3(this);
 }
-S_0065cb00::~S_0065cb00()
+std_vector_View142::~std_vector_View142()
 {
-    FUN_0065cb00(this);
+    std_vector_Destructor_4(this);
 }
-S_0065cbd0::~S_0065cbd0()
+std_vector_View143::~std_vector_View143()
 {
-    FUN_0065cbd0(this);
+    std_vector_Destructor_5(this);
 }
 
-extern NiFixedString* DAT_011d5b50;
+extern NiFixedString* BSFaceGenModelExtraData_pTag; // src: XBOX_RETAIL_PDB 0x8306d918 (confidence: medium) (old: DAT_011d5b50)
 
-// Allocates the interned "FMD" name and stores it in DAT_011d5b50.
+// Allocates the interned "FMD" name and stores it in BSFaceGenModelExtraData_pTag.
 // @fnv 0x0065c570
 // src: XBOX_RETAIL_PDB 0x0065c570 (was COMMUNITY)
 // pdb: BSFaceGenModelExtraData::InitSDM | BSFaceGenModel.obj | retail, call graph, high
 void __cdecl BSFaceGenModelExtraData_InitSDM()
 {
-    DAT_011d5b50 = ::new NiFixedString("FMD");
+    BSFaceGenModelExtraData_pTag = ::new NiFixedString("FMD");
 }
 
 struct _Elem12
@@ -598,77 +600,78 @@ NiPoint3& FaceGenTriData::GetCheckedElement(unsigned int uiIndex)
 }
 
 extern unsigned int _data_011c16bc;
-struct FUN_0065c630
+struct std_vector_View41 // src: XBOX_RETAIL_PDB 0x8281ea20 (old: FUN_0065c630)
 {
     char p[0x18];
-    FUN_0065c630();
-    ~FUN_0065c630();
+    std_vector_View41();
+    ~std_vector_View41();
 };
-struct FUN_0065c750
+struct std_vector_View43 // src: XBOX_DEBUG_PDB 0x82874070 (old: FUN_0065c750)
 {
     char p[0x18];
-    FUN_0065c750();
-    ~FUN_0065c750();
+    std_vector_View43();
+    ~std_vector_View43();
 };
-struct FUN_0065c820
+struct std_vector_View45 // src: XBOX_DEBUG_PDB 0x828740e0 (old: FUN_0065c820)
 {
     char p[0x18];
-    FUN_0065c820();
-    ~FUN_0065c820();
+    std_vector_View45();
+    ~std_vector_View45();
 };
-struct FUN_0065c8f0
+struct std_vector_View92 // src: XBOX_DEBUG_PDB 0x82874150 (old: FUN_0065c8f0)
 {
     char p[0x18];
-    FUN_0065c8f0();
-    ~FUN_0065c8f0();
+    std_vector_View92();
+    ~std_vector_View92();
 };
-struct FUN_0065c9c0
+struct std_vector_View48 // src: XBOX_DEBUG_PDB 0x828741c0 (old: FUN_0065c9c0)
 {
     char p[0x18];
-    FUN_0065c9c0();
-    ~FUN_0065c9c0();
+    std_vector_View48();
+    ~std_vector_View48();
 };
-struct FUN_0065ca90
+struct std_vector_View50 // src: XBOX_DEBUG_PDB 0x82874230 (old: FUN_0065ca90)
 {
     char p[0x18];
-    FUN_0065ca90();
-    ~FUN_0065ca90();
+    std_vector_View50();
+    ~std_vector_View50();
 };
-struct FUN_0065cb60
+struct std_vector_View52 // src: XBOX_DEBUG_PDB 0x828742a0 (old: FUN_0065cb60)
 {
     char p[0x18];
-    FUN_0065cb60();
+    std_vector_View52();
 };
-struct FUN_0065a4c0
+struct FffTriFileDataS_View // src: XBOX_DEBUG_PDB 0x82870e58 (old: FUN_0065a4c0)
 {
-    FUN_0065c630 m0;
-    FUN_0065c630 m1;
-    FUN_0065c750 m2;
-    FUN_0065c820 m3;
-    FUN_0065c630 m4;
-    FUN_0065c750 m5;
-    FUN_0065c8f0 m6;
-    FUN_0065c9c0 m7;
-    FUN_0065ca90 m8;
-    FUN_0065cb60 m9;
-    FUN_0065a4c0();
+    std_vector_View41 m0;
+    std_vector_View41 m1;
+    std_vector_View43 m2;
+    std_vector_View45 m3;
+    std_vector_View41 m4;
+    std_vector_View43 m5;
+    std_vector_View92 m6;
+    std_vector_View48 m7;
+    std_vector_View50 m8;
+    std_vector_View52 m9;
+    FffTriFileDataS_View();
 };
-// Default constructor for FUN_0065a4c0 that initializes its member subobjects.
+// Default constructor for FffTriFileDataS_View that initializes its member subobjects.
 // @fnv 0x0065a4c0
+// src: XBOX_DEBUG_PDB 0x82870e58
 // pdb: FffTriFileDataS::FffTriFileDataS | BSFaceGenModel.obj | debug, call graph, high
-FUN_0065a4c0::FUN_0065a4c0()
+FffTriFileDataS_View::FffTriFileDataS_View()
 {}
 
-struct FUN_0065a910_shell : public BSFaceGenModel
+struct BSFaceGenModel_View7 : public BSFaceGenModel // src: XBOX_RETAIL_PDB 0x82464188 (old: FUN_0065a910_shell)
 {
     bool BSFaceGenModel_ApplyCoordinateToNewMesh(void*, void*);
 };
 
-struct FUN_0065bbc0_h
+struct BSFaceGenModel_View9 // src: XBOX_RETAIL_PDB 0x82461308 (old: FUN_0065bbc0_h)
 {
     bool CloneTriBasedGeom(void*);
 };
-struct FUN_00559450_h
+struct BSStringT_View56 // src: XBOX_DEBUG_PDB 0x824a1420 (old: FUN_00559450_h)
 {
     NiTriBasedGeom* Modelloader_GetReferencedThis();
 };
@@ -677,13 +680,13 @@ struct FUN_00559450_h
 // src: COMMUNITY 0x0065a910
 // pdb: BSFaceGenModel::ApplyCoordinateToNewMesh | BSFaceGenModel.obj | retail, upstream name already matches, high
 // pdb params: apCoord, aspReturnMesh
-bool FUN_0065a910_shell::BSFaceGenModel_ApplyCoordinateToNewMesh(void* apCoord, void* aspReturnMesh)
+bool BSFaceGenModel_View7::BSFaceGenModel_ApplyCoordinateToNewMesh(void* apCoord, void* aspReturnMesh)
 {
     if (!apCoord)
         return false;
-    if (!((FUN_0065bbc0_h*)this)->CloneTriBasedGeom(aspReturnMesh))
+    if (!((BSFaceGenModel_View9*)this)->CloneTriBasedGeom(aspReturnMesh))
         return false;
-    if (!ApplyFaceGenMorphs((FaceGenCoordinate*)apCoord, ((FUN_00559450_h*)aspReturnMesh)->Modelloader_GetReferencedThis(), true))
+    if (!ApplyFaceGenMorphs((FaceGenCoordinate*)apCoord, ((BSStringT_View56*)aspReturnMesh)->Modelloader_GetReferencedThis(), true))
     {
         *(NP*)aspReturnMesh = (void*)0;
         return false;
@@ -696,24 +699,25 @@ struct EBase
     virtual void Unk00();
     ~EBase();
 };
-struct FUN_00659c10
+struct BSFaceGenModelMeshData_View4 // src: XBOX_DEBUG_PDB 0x82870508 (old: FUN_00659c10)
 {
-    ~FUN_00659c10();
+    ~BSFaceGenModelMeshData_View4();
 };
-struct FUN_00659c40
+struct BSFaceGenModelTextureData_View3 // src: XBOX_DEBUG_PDB 0x82870550 (old: FUN_00659c40)
 {
-    ~FUN_00659c40();
+    ~BSFaceGenModelTextureData_View3();
 };
-struct FUN_00659b50 : EBase
+struct BSFaceGenModel_View5 : EBase // src: EXE 0x01065af4 (old: FUN_00659b50)
 {
     int pad;
-    FUN_00659c10* m_pGeometryModel;
-    FUN_00659c40* m_kTextureSlots;
-    virtual ~FUN_00659b50();
+    BSFaceGenModelMeshData_View4* m_pGeometryModel;
+    BSFaceGenModelTextureData_View3* m_kTextureSlots;
+    virtual ~BSFaceGenModel_View5();
 };
 // @fnv 0x00659b50
+// src: XBOX_RETAIL_PDB 0x82464200
 // pdb: BSFaceGenModel::~BSFaceGenModel | BSFaceGenModel.obj | debug, call graph, medium
-FUN_00659b50::~FUN_00659b50()
+BSFaceGenModel_View5::~BSFaceGenModel_View5()
 {
     if (m_pGeometryModel)
         delete m_pGeometryModel;
@@ -729,12 +733,13 @@ struct DtorStandIn
 };
 struct DelStandIn
 {
-    void* FUN_0065a650(unsigned int flags);
+    void* FffTriFileDataS_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this, then frees this via Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x0065a650
+// src: XBOX_DEBUG_PDB 0x82870fd8
 // pdb: FffTriFileDataS::`scalar deleting destructor' | BSFaceGenModel.obj | debug, object-file gap fill, medium
-void* DelStandIn::FUN_0065a650(unsigned int flags)
+void* DelStandIn::FffTriFileDataS_ScalarDeletingDestructor(unsigned int flags)
 {
     ((DtorStandIn*)this)->FUN_0083dec0();
     if (flags & 1)
@@ -750,24 +755,24 @@ int __fastcall Object_GetPointerSpanCount_00657bc0(int param_1)
     return (*(int*)(param_1 + 0x10) - *(int*)(param_1 + 0xc)) / 6;
 }
 
-struct GlobalObject_00a7b610
+struct NiRTTI_View // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObject_00a7b610)
 {
 };
-extern GlobalObject_00a7b610 g_011d5b58;
+extern NiRTTI_View BSFaceGenModelExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306d920 (old: g_011d5b58)
 
-struct FUN_0065bee0_shell
+struct BSFaceGenModelExtraData_View // src: XBOX_RETAIL_PDB 0x82461280 (old: FUN_0065bee0_shell)
 {
-    GlobalObject_00a7b610* __thiscall GetGlobalObject();
+    NiRTTI_View* __thiscall GetGlobalObject();
 };
 
 // @fnv 0x0065bee0
 // pdb: BSFaceGenModelExtraData::GetModel | BSFaceGenModel.obj | debug, object-file gap fill, medium
-GlobalObject_00a7b610* __thiscall FUN_0065bee0_shell::GetGlobalObject()
+NiRTTI_View* __thiscall BSFaceGenModelExtraData_View::GetGlobalObject()
 {
-    return &g_011d5b58;
+    return &BSFaceGenModelExtraData_ms_RTTI;
 }
 
-struct FUN_0065cca0
+struct std_vector_View53 // src: XBOX_DEBUG_PDB 0x828744c0 (old: FUN_0065cca0)
 {
     unsigned int uiNumMorphs;
     unsigned int m_uiScaleCount;
@@ -775,26 +780,27 @@ struct FUN_0065cca0
     void* pFirst;
     void* pLast;
     void* pEnd;
-    FUN_0065cca0();
-    ~FUN_0065cca0();
+    std_vector_View53();
+    ~std_vector_View53();
 };
 void __cdecl fffReadEgmFile(const NarrowString& fname, void* basisKey, void* symm, void* asym);
-struct FUN_00659560
+struct EGMData_View // src: XBOX_RETAIL_PDB 0x82462ec0 (old: FUN_00659560)
 {
     unsigned int m_uiScaleCount;
-    FUN_0065cca0 kMorphs[2];
-    FUN_00659560(const char* apcPath);
+    std_vector_View53 kMorphs[2];
+    EGMData_View(const char* apcPath);
 };
 
 // Constructs a name from apcPath and passes it with this and both kMorphs entries to FUN_00aafc80.
 // @fnv 0x00659560
-FUN_00659560::FUN_00659560(const char* apcPath)
+// src: XBOX_RETAIL_PDB 0x82462ec0
+EGMData_View::EGMData_View(const char* apcPath)
 {
     NarrowString kName(apcPath);
     fffReadEgmFile(kName, this, &kMorphs[0], &kMorphs[1]);
 }
 
-struct FUN_00659800
+struct BSFaceGenModelMeshData_View2 // src: XBOX_DEBUG_PDB 0x8286fc78 (old: FUN_00659800)
 {
     StrMem m_kEGMFileName;
     FaceGenMorphData* m_pModelData;
@@ -804,12 +810,13 @@ struct FUN_00659800
     unsigned int m_uiAdditionalVertexCount;
     GO m_spFaceMorphData;
     int BackgroundTask;
-    FUN_00659800();
+    BSFaceGenModelMeshData_View2();
 };
 
 // @fnv 0x00659800
+// src: XBOX_DEBUG_PDB 0x8286fc78
 // pdb: BSFaceGenModelMeshData::BSFaceGenModelMeshData | BSFaceGenModel.obj | debug, call graph, high
-FUN_00659800::FUN_00659800() : m_spModelRoot(0), m_pRenderedNodeEntry(0), m_spFaceMorphData(0)
+BSFaceGenModelMeshData_View2::BSFaceGenModelMeshData_View2() : m_spModelRoot(0), m_pRenderedNodeEntry(0), m_spFaceMorphData(0)
 {
     m_pModelData = 0;
     m_pRenderedNodeEntry = (void*)0;
@@ -823,25 +830,26 @@ FUN_00659800::FUN_00659800() : m_spModelRoot(0), m_pRenderedNodeEntry(0), m_spFa
 namespace fnv_006598d0 {
 
 
-struct FUN_006599d0
+struct EGMData_View3 // src: XBOX_DEBUG_PDB 0x82870068 (old: FUN_006599d0)
 {
-    ~FUN_006599d0();
+    ~EGMData_View3();
 };
-struct FUN_006598d0
+struct BSFaceGenModelMeshData_View3 // src: XBOX_RETAIL_PDB 0x82463f60 (old: FUN_006598d0)
 {
     BSStringT<char> m_kEGMFileName;
-    FUN_006599d0* m_pModelData;
+    EGMData_View3* m_pModelData;
     GO m_spModelRoot;
     GO m_pRenderedNodeEntry;
     NiPoint3* pAdditionalVertices;
     unsigned int m_uiAdditionalVertexCount;
     GO m_spFaceMorphData;
     int BackgroundTask;
-    ~FUN_006598d0();
+    ~BSFaceGenModelMeshData_View3();
 };
 
 // @fnv 0x006598d0
-FUN_006598d0::~FUN_006598d0()
+// src: XBOX_RETAIL_PDB 0x82463f60
+BSFaceGenModelMeshData_View3::~BSFaceGenModelMeshData_View3()
 {
     m_pRenderedNodeEntry = (void*)0;
     m_spModelRoot = (void*)0;
@@ -858,15 +866,16 @@ struct FaceGenTextureFile
 {
     ~FaceGenTextureFile();
 };
-struct FUN_00659a20
+struct BSFaceGenModelTextureData_View2 // src: XBOX_DEBUG_PDB 0x82870180 (confidence: medium) (old: FUN_00659a20)
 {
     BSStringT<char> strName;
     FaceGenTextureFile* m_pTextureData;
-    ~FUN_00659a20();
+    ~BSFaceGenModelTextureData_View2();
 };
 
 // @fnv 0x00659a20
-FUN_00659a20::~FUN_00659a20()
+// src: XBOX_DEBUG_PDB 0x82870180 (confidence: medium)
+BSFaceGenModelTextureData_View2::~BSFaceGenModelTextureData_View2()
 {
     if (m_pTextureData)
         delete m_pTextureData;
@@ -874,8 +883,8 @@ FUN_00659a20::~FUN_00659a20()
 
 int __cdecl strcpy_s(char*, unsigned int, const char*);
 int __cdecl strcat_s(char*, unsigned int, const char*);
-char* __cdecl strrchr_0040ab30(char*, int);
-struct FUN_0065a840_t : public BSFaceGenModel
+char* __cdecl crt_strrchr(char*, int);
+struct BSFaceGenModel_View : public BSFaceGenModel // src: XBOX_DEBUG_PDB 0x82857210 (old: FUN_0065a840_t)
 {
     const char* GetFloatValue();
     void BSFaceGenModel_ForceLoadModelTexture();
@@ -885,7 +894,7 @@ struct FUN_0065a840_t : public BSFaceGenModel
 // src: COMMUNITY 0x0065a840
 // pdb: BSFaceGenModel::ForceLoadModelTexture | BSFaceGenModel.obj | retail, string-set bridge, high
 // pdb locals: pegmfile, pext, pegtfile
-void FUN_0065a840_t::BSFaceGenModel_ForceLoadModelTexture()
+void BSFaceGenModel_View::BSFaceGenModel_ForceLoadModelTexture()
 {
     if (!pTextureData)
     {
@@ -894,7 +903,7 @@ void FUN_0065a840_t::BSFaceGenModel_ForceLoadModelTexture()
         {
             char pegtfile[260];
             strcpy_s(pegtfile, 260, pegmfile);
-            char* pExtension = strrchr_0040ab30(pegtfile, '.');
+            char* pExtension = crt_strrchr(pegtfile, '.');
             if (pExtension)
             {
                 *pExtension = 0;
@@ -907,7 +916,7 @@ void FUN_0065a840_t::BSFaceGenModel_ForceLoadModelTexture()
 }
 
 namespace fnv_0065bf80 {
-struct FUN_0065bf80_shell : public BSFaceGenModel
+struct BSFaceGenModel_View10 : public BSFaceGenModel // src: XBOX_RETAIL_PDB 0x82463e08 (old: FUN_0065bf80_shell)
 {
     bool EnsureMorphData();
 };
@@ -917,7 +926,7 @@ struct S7010
     unsigned int Length();
 };
 int __fastcall Modelloader_GetReferencedThis(int*);
-struct FUN_0065cca0
+struct std_vector_View53 // src: XBOX_DEBUG_PDB 0x828744c0 (old: FUN_0065cca0)
 {
     unsigned int uiNumMorphs;
     unsigned int m_uiScaleCount;
@@ -925,13 +934,13 @@ struct FUN_0065cca0
     void* pFirst;
     void* pLast;
     void* pEnd;
-    FUN_0065cca0();
+    std_vector_View53();
 };
-struct FUN_00659560
+struct EGMData_View // src: XBOX_RETAIL_PDB 0x82462ec0 (old: FUN_00659560)
 {
     unsigned int m_uiScaleCount;
-    FUN_0065cca0 kMorphs[2];
-    FUN_00659560(const char*);
+    std_vector_View53 kMorphs[2];
+    EGMData_View(const char*);
 };
 
 // @fnv 0x0065bf80
@@ -939,34 +948,35 @@ struct FUN_00659560
 // pdb note: debug build links it to BSFaceGenModel::LoadEGMData
 // pdb params: aspReturnMesh
 // pdb locals: spskinPartition, spTempObject, pmorphBase, spdata, pskin, spTempSkinObject
-bool FUN_0065bf80_shell::EnsureMorphData()
+bool BSFaceGenModel_View10::EnsureMorphData()
 {
     AutoMemHelper tempMemContext(
         0x38, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\FaceGen\\BSFaceGenModel.cpp", 0x4f0);
     if (!pMeshData)
         return false;
-    if (!*(FUN_00659560**)((char*)pMeshData + 8))
+    if (!*(EGMData_View**)((char*)pMeshData + 8))
     {
         if (!((S7010*)pMeshData)->Length())
             return false;
-        *(FUN_00659560**)((char*)pMeshData + 8) =
-            new FUN_00659560((const char*)Modelloader_GetReferencedThis((int*)pMeshData));
+        *(EGMData_View**)((char*)pMeshData + 8) =
+            new EGMData_View((const char*)Modelloader_GetReferencedThis((int*)pMeshData));
     }
     return true;
 }
 }  // namespace fnv_0065bf80
 
 int __fastcall Object_GetPointerSpanCount_00657bc0(FaceGenVector<ThreeComponentVector<short> >* pDeltas);
-struct FUN_0065c110_t : public BSFaceGenModel
+struct BSFaceGenModel_View11 : public BSFaceGenModel // src: XBOX_DEBUG_PDB 0x828736f8 (old: FUN_0065c110_t)
 {
-    unsigned int GetEGMSize();
+    unsigned int BSFaceGenModel_GetEGMDataSize();
 };
 
 // Sums the size of the EGM data: base struct plus per-morph list and delta sizes for both morph lists, returning the total.
 // @fnv 0x0065c110
+// src: XBOX_DEBUG_PDB 0x828736f8
 // pdb: BSFaceGenModel::GetEGMDataSize | BSFaceGenModel.obj | debug, call graph (shared callers), high
 // pdb locals: cnt2, size, cnt
-unsigned int FUN_0065c110_t::GetEGMSize()
+unsigned int BSFaceGenModel_View11::BSFaceGenModel_GetEGMDataSize()
 {
     unsigned int uiSize = 0;
     unsigned int i;
@@ -1031,13 +1041,13 @@ struct FaceGenTextureFile
 {
     ~FaceGenTextureFile();
 };
-struct FUN_00659c40
+struct BSFaceGenModelTextureData_View3 // src: XBOX_DEBUG_PDB 0x82870550 (old: FUN_00659c40)
 {
     BSStringT<char> strName;
     FaceGenTextureFile* m_pTextureData;
-    ~FUN_00659c40();
+    ~BSFaceGenModelTextureData_View3();
 };
-struct FUN_0065c400_t : public BSFaceGenModel
+struct BSFaceGenModel_View12 : public BSFaceGenModel // src: XBOX_RETAIL_PDB 0x82462d38 (old: FUN_0065c400_t)
 {
     void BSFaceGenModel_KillTextureData();
 };
@@ -1045,13 +1055,13 @@ struct FUN_0065c400_t : public BSFaceGenModel
 // @fnv 0x0065c400
 // src: COMMUNITY 0x0065c400
 // pdb: BSFaceGenModel::KillTextureData | BSFaceGenModel.obj | retail, upstream name already matches, high
-void FUN_0065c400_t::BSFaceGenModel_KillTextureData()
+void BSFaceGenModel_View12::BSFaceGenModel_KillTextureData()
 {
     if (pTextureData)
     {
-        delete ((FUN_00659c40*)pTextureData)->m_pTextureData;
-        ((FUN_00659c40*)pTextureData)->m_pTextureData = 0;
-        delete (FUN_00659c40*)pTextureData;
+        delete ((BSFaceGenModelTextureData_View3*)pTextureData)->m_pTextureData;
+        ((BSFaceGenModelTextureData_View3*)pTextureData)->m_pTextureData = 0;
+        delete (BSFaceGenModelTextureData_View3*)pTextureData;
         pTextureData = 0;
     }
 }
@@ -1068,19 +1078,20 @@ int FUN_00657c00_shell::GetCount()
     return (*(int*)((char*)this + 0x10) - *(int*)((char*)this + 0xc)) / 0x1c;
 }
 
-struct FUN_00659c10_shell
+struct BSFaceGenModelMeshData // src: XBOX_RETAIL_PDB 0x82463f60 (old: FUN_00659c10_shell)
 {
-    void __thiscall FUN_006598d0();
-    void* __thiscall FUN_00659c10(unsigned int flags);
+    void __thiscall BSFaceGenModelMeshData_Destructor();
+    void* __thiscall BSFaceGenModelMeshData_ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_006598d0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BSFaceGenModelMeshData_View3, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00659c10
+// src: XBOX_DEBUG_PDB 0x82870508
 // pdb: BSFaceGenModelMeshData::`scalar deleting destructor' | BSFaceGenModel.obj | debug, object-file gap fill, medium
-void* __thiscall FUN_00659c10_shell::FUN_00659c10(unsigned int flags)
+void* __thiscall BSFaceGenModelMeshData::BSFaceGenModelMeshData_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006598d0();
+    BSFaceGenModelMeshData_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -1089,12 +1100,13 @@ void* __thiscall FUN_00659c10_shell::FUN_00659c10(unsigned int flags)
 extern "C" void __cdecl _delete(void*, unsigned int);
 
 
-// Calls FUN_0065bf20, frees this with _delete when flags has bit 0 set, and returns this.
+// Calls BSFaceGenModelExtraData_Destructor, frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x0065bef0
+// src: XBOX_RETAIL_PDB 0x824616e8
 // pdb: BSFaceGenModelExtraData::`scalar deleting destructor' | BSFaceGenModel.obj | debug, object-file gap fill, medium
-void* BSFaceGenModelExtraData::FUN_0065bef0(unsigned int flags)
+void* BSFaceGenModelExtraData::BSFaceGenModelExtraData_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_0065bf20();
+    this->BSFaceGenModelExtraData_Destructor();
     if (flags & 1)
         _delete(this, 0x10);
     return this;
@@ -1125,17 +1137,18 @@ int EGMMorphList::GetMorphEntry(unsigned int idx)
 }  // namespace fnv_00657c20
 
 void __cdecl _Deallocate(void*);
-struct Unk_006599d0
+struct EGMData // src: XBOX_RETAIL_PDB 0x82462f80 (old: Unk_006599d0)
 {
-    void FUN_00659600();
-    void* FUN_006599d0(unsigned int);
+    void EGMData_Destructor();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00659600, then deallocates this when flags has bit 0 set, and returns this.
+// Calls EGMData_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006599d0
+// src: XBOX_DEBUG_PDB 0x82870068
 // pdb: EGMData::`scalar deleting destructor' | BSFaceGenModel.obj | debug, object-file run extension, low
-void* Unk_006599d0::FUN_006599d0(unsigned int flags)
+void* EGMData::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00659600();
+    EGMData_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -1143,34 +1156,35 @@ void* Unk_006599d0::FUN_006599d0(unsigned int flags)
 
 namespace fnv_00659a00 {
 
-struct FUN_00659a00 : StrMem
+struct BSFaceGenModelTextureData_View : StrMem // src: XBOX_DEBUG_PDB 0x828700b0 (old: FUN_00659a00)
 {
     int _8;
-    FUN_00659a00();
+    BSFaceGenModelTextureData_View();
 };
 // Initializes the _8 member to 0 after the base StrMem constructor runs.
 // @fnv 0x00659a00
+// src: XBOX_DEBUG_PDB 0x828700b0
 // pdb: BSFaceGenModelTextureData::BSFaceGenModelTextureData | BSFaceGenModel.obj | debug, call graph, medium
-FUN_00659a00::FUN_00659a00()
+BSFaceGenModelTextureData_View::BSFaceGenModelTextureData_View()
 {
     _8 = 0;
 }
 }  // namespace fnv_00659a00
 
-extern NiFixedString* DAT_011d5b50;
+extern NiFixedString* BSFaceGenModelExtraData_pTag; // src: XBOX_RETAIL_PDB 0x8306d918 (confidence: medium) (old: DAT_011d5b50)
 
-// Calls FUN_004b9900(1) on DAT_011d5b50 if it is non-null, then sets DAT_011d5b50 to null.
+// Calls FUN_004b9900(1) on BSFaceGenModelExtraData_pTag if it is non-null, then sets BSFaceGenModelExtraData_pTag to null.
 // @fnv 0x0065c5f0
-// src: GUESS 0x0065c5f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824615f8
 // pdb: std::_Allocate<FR2Vect3TC<short> > | BSFaceGenModel.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSFaceGenModelExtraData::KillSDM
 // pdb params: _Count, __formal
 // pdb locals: _Ptr
-void NiFixedString_UpdateState_0065c5f0()
+void BSFaceGenModelExtraData_KillSDM()
 {
     NiFixedString* pName;
     {
-        NiFixedString* pInnerName = DAT_011d5b50;
+        NiFixedString* pInnerName = BSFaceGenModelExtraData_pTag;
         pName = pInnerName;
         {
             void* iRes;
@@ -1180,7 +1194,7 @@ void NiFixedString_UpdateState_0065c5f0()
                 iRes = 0;
         }
     }
-    DAT_011d5b50 = 0;
+    BSFaceGenModelExtraData_pTag = 0;
 }
 
 namespace fnv_0065c6a0 {
@@ -1189,35 +1203,37 @@ struct FUN_0065cfb0
 {
     ~FUN_0065cfb0();
 };
-struct FUN_0065c6a0 : FUN_0065cfb0
+struct std_vector_View42 : FUN_0065cfb0 // src: XBOX_DEBUG_PDB 0x82873ed0 (old: FUN_0065c6a0)
 {
-    void FUN_0065d050();
-    ~FUN_0065c6a0();
+    void std_vector__Tidy_4();
+    ~std_vector_View42();
 };
 // @fnv 0x0065c6a0
+// src: XBOX_DEBUG_PDB 0x82873ed0
 // pdb: std::vector<FR2Vect3TC<float>,std::allocator<FR2Vect3TC<float> > >::vector<FR2Vect3TC<float>,std::allocator<FR2Vect3TC<float> > > | BSFaceGenModel.obj | debug, object-file gap fill, medium
-FUN_0065c6a0::~FUN_0065c6a0()
+std_vector_View42::~std_vector_View42()
 {
-    FUN_0065d050();
+    std_vector__Tidy_4();
 }
 }  // namespace fnv_0065c6a0
 
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 
-struct Cls_659ab0
+struct EGTData // src: XBOX_DEBUG_PDB 0x8286fbc8 (old: Cls_659ab0)
 {
-    void FUN_00659710();
-    void* FUN_00659ab0(unsigned int flags);
+    void EGTData_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00659710, then if bit 0 of flags is set calls FUN_00401030 on this, and returns this.
+// Calls EGTData_Destructor, then if bit 0 of flags is set calls FUN_00401030 on this, and returns this.
 // @fnv 0x00659ab0
+// src: XBOX_DEBUG_PDB 0x828701f8
 // pdb: EGTData::`scalar deleting destructor' | BSFaceGenModel.obj | debug, call graph, medium
-void* Cls_659ab0::FUN_00659ab0(unsigned int flags)
+void* EGTData::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00659710();
+    EGTData_Destructor();
     if (flags & 1)
-        FormHeapFreeAndLog_00401030(this);
+        OperatorDelete(this);
     return this;
 }
 
@@ -1226,11 +1242,11 @@ void* Cls_659ab0::FUN_00659ab0(unsigned int flags)
 BSFaceGenModelExtraData::~BSFaceGenModelExtraData()
 {}
 
-struct FUN_0065c090_Inner
+struct TESObjectREFR_View213 // src: XBOX_DEBUG_PDB 0x824c2438 (old: FUN_0065c090_Inner)
 {
     int unk00;
     int unk04;
-    Unk_006599d0* unk08;
+    EGMData* unk08;
     int GetObjectReference();
 };
 
@@ -1238,7 +1254,7 @@ struct FUN_0065c090_shell
 {
     int unk00;
     int unk04;
-    FUN_0065c090_Inner* unk08;
+    TESObjectREFR_View213* unk08;
     bool UpdateState_0065c090();
 };
 
@@ -1252,9 +1268,9 @@ bool FUN_0065c090_shell::UpdateState_0065c090()
     {
         if (!unk08->GetObjectReference())
         {
-            Unk_006599d0* pCopy = unk08->unk08;
-            Unk_006599d0* p = pCopy;
-            p ? p->FUN_006599d0(1) : 0;
+            EGMData* pCopy = unk08->unk08;
+            EGMData* p = pCopy;
+            p ? p->ScalarDeletingDestructor(1) : 0;
             unk08->unk08 = 0;
         }
         else
@@ -1265,42 +1281,44 @@ bool FUN_0065c090_shell::UpdateState_0065c090()
     return true;
 }
 
-extern int DAT_01065af4;
-class FUN_004968b0
+extern int BSFaceGenModel_vftable; // src: EXE 0x01065af4 (old: DAT_01065af4)
+class NiRefObject_View5 // src: XBOX_DEBUG_PDB 0x825b1fb8 (old: FUN_004968b0)
 {
   public:
     void* m_vt;
     int m_iWordAt04;
-    FUN_004968b0();
+    NiRefObject_View5();
 };
-class FUN_00659ae0 : public FUN_004968b0
+class BSFaceGenModel_View3 : public NiRefObject_View5 // src: XBOX_DEBUG_PDB 0x82870240 (old: FUN_00659ae0)
 {
   public:
     int m_8;
     int m_iThirdValue;
-    FUN_00659ae0();
+    BSFaceGenModel_View3();
 };
-// Initializes the vtable pointer to DAT_01065af4 and zeroes the two integer members.
+// Initializes the vtable pointer to BSFaceGenModel_vftable and zeroes the two integer members.
 // @fnv 0x00659ae0
+// src: XBOX_DEBUG_PDB 0x82870240
 // pdb: BSFaceGenModel::BSFaceGenModel | BSFaceGenModel.obj | debug, object-file gap fill, medium
-FUN_00659ae0::FUN_00659ae0()
+BSFaceGenModel_View3::BSFaceGenModel_View3()
 {
-    m_vt = &DAT_01065af4;
+    m_vt = &BSFaceGenModel_vftable;
     m_8 = 0;
     m_iThirdValue = 0;
 }
 
-struct FUN_0065a970_shell : BSFaceGenModel
+struct BSFaceGenModel_View8 : BSFaceGenModel // src: XBOX_RETAIL_PDB 0x82463220 (old: FUN_0065a970_shell)
 {
-    bool ApplyMorphs(FaceGenCoordinate* apCoord, NiTriBasedGeom* apMesh, bool abForceBaseMorph);
+    bool BSFaceGenModel_ApplyCoordinateToExistingMesh(FaceGenCoordinate* apCoord, NiTriBasedGeom* apMesh, bool abForceBaseMorph);
 };
 
 // Applies face-gen morph data to apGeometry vertices using apCoordinate weights, updating positions and additional geometry data in place.
 // @fnv 0x0065a970
+// src: XBOX_RETAIL_PDB 0x82463220
 // pdb: BSFaceGenModel::ApplyCoordinateToExistingMesh | BSFaceGenModel.obj | retail, call graph (shared callers), high
 // pdb params: apCoord, apMesh, abForceBaseMorph
 // pdb locals: pskinInstance, pexDestPos, basisVect, pexDestBase, psrc, pdestPos, pextraBase, ibasisSize, ivbstride, pdestBase, fcoeff, brefresh, uipartitionCount, bdbuffered, ppartitions, iter, iverts, pmd, isymm, ibasis, pskinPartition, vcoeff, xbsrcVect, ppartition ...
-bool FUN_0065a970_shell::ApplyMorphs(FaceGenCoordinate* apCoord, NiTriBasedGeom* apMesh, bool abForceBaseMorph)
+bool BSFaceGenModel_View8::BSFaceGenModel_ApplyCoordinateToExistingMesh(FaceGenCoordinate* apCoord, NiTriBasedGeom* apMesh, bool abForceBaseMorph)
 {
     if (!pMeshData)
         return false;
@@ -1343,7 +1361,7 @@ bool FUN_0065a970_shell::ApplyMorphs(FaceGenCoordinate* apCoord, NiTriBasedGeom*
         if (pData && pData->HasAdditionalGeometryData(1))
         {
             pData->NiGeometryData_GetVerticesIterator(kIteratorNum);
-            uiNumAdditionalVal = *kIteratorNum.FUN_00717e50();
+            uiNumAdditionalVal = *kIteratorNum.FOHUDEffectManager_GetPacker();
             pVerticesCount = (NiPoint3*)kIteratorNum.Modelloader_GetReferencedThis();
         }
     }
@@ -1479,30 +1497,31 @@ bool FUN_0065a970_shell::ApplyMorphs(FaceGenCoordinate* apCoord, NiTriBasedGeom*
 }
 
 namespace fnv_0065c630 {
-struct Allocator65C630
+struct NiPoint3_View164 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Allocator65C630)
 {
-    Allocator65C630();
-    Allocator65C630(const Allocator65C630& kOther);
+    NiPoint3_View164();
+    NiPoint3_View164(const NiPoint3_View164& kOther);
     int unk00;
 };
 struct Base65C630
 {
-    Base65C630(Allocator65C630 kAllocator);
+    Base65C630(NiPoint3_View164 kAllocator);
     ~Base65C630();
     int unk00;
 };
-struct FUN_0065c630 : public Base65C630
+struct std_vector_View41 : public Base65C630 // src: XBOX_RETAIL_PDB 0x8281ea20 (old: FUN_0065c630)
 {
-    FUN_0065c630();
+    std_vector_View41();
     void Init(int iCount);
 };
 
 // Default constructor that initializes the base with a default allocator and calls Init with zero.
 // @fnv 0x0065c630
+// src: XBOX_RETAIL_PDB 0x8281ea20
 // pdb: std::_Allocate<FffModeGS> | BSFaceGenModel.obj | retail, object-file run extension, low
 // pdb params: _Count, __formal
 // pdb locals: _Ptr
-FUN_0065c630::FUN_0065c630() : Base65C630(Allocator65C630())
+std_vector_View41::std_vector_View41() : Base65C630(NiPoint3_View164())
 {
     Init(0);
 }
@@ -1510,18 +1529,19 @@ FUN_0065c630::FUN_0065c630() : Base65C630(Allocator65C630())
 
 namespace fnv_00659c40 {
 extern "C" void __cdecl _Deallocate(void*);
-struct FUN_00659a20
+struct BSFaceGenModelTextureData_View2 // src: XBOX_DEBUG_PDB 0x82870180 (confidence: medium) (old: FUN_00659a20)
 {
-    ~FUN_00659a20();
+    ~BSFaceGenModelTextureData_View2();
 };
-struct FUN_00659c40_shell : FUN_00659a20
+struct BSFaceGenModelTextureData : BSFaceGenModelTextureData_View2 // src: XBOX_DEBUG_PDB 0x82870550 (old: FUN_00659c40_shell)
 {
-    void* FUN_00659c40(unsigned int flags);
+    void* BSFaceGenModelTextureData_ScalarDeletingDestructor(unsigned int flags);
 };
 // Deletes the object, then calls _Deallocate on it if the low bit of flags is set, and returns the original this pointer.
 // @fnv 0x00659c40
+// src: XBOX_DEBUG_PDB 0x82870550
 // pdb: BSFaceGenModelTextureData::`scalar deleting destructor' | BSFaceGenModel.obj | debug, call graph (shared callers), high
-void* FUN_00659c40_shell::FUN_00659c40(unsigned int flags)
+void* BSFaceGenModelTextureData::BSFaceGenModelTextureData_ScalarDeletingDestructor(unsigned int flags)
 {
     delete this;
     if (flags & 1)

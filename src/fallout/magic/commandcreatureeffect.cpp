@@ -1,9 +1,9 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/magic/commandcreatureeffect.cpp
 
-struct S_0080b3a0_Obj
+struct CommandCreatureEffect_View3 // src: XBOX_DEBUG_PDB 0x82b23230 (old: S_0080b3a0_Obj)
 {
-    S_0080b3a0_Obj(int apCaster, int apSpell, int apEffect);
+    CommandCreatureEffect_View3(int apCaster, int apSpell, int apEffect);
     int unk0;
     int unk4;
     int unk8;
@@ -24,7 +24,7 @@ struct S_0080b3a0_Obj
     int unk44;
 };
 
-struct S_0080b3a0
+struct CommandCreatureEffect_View2 // src: XBOX_RETAIL_PDB 0x825c2508 (old: S_0080b3a0)
 {
     virtual void vf00();
     virtual void vf01();
@@ -43,7 +43,7 @@ struct S_0080b3a0
     virtual void vf0E();
     virtual void vf0F();
     virtual void vf10();
-    virtual void vf44(S_0080b3a0_Obj* obj);
+    virtual void vf44(CommandCreatureEffect_View3* obj);
     int unk4;
     int unk8;
     int unkC;
@@ -54,16 +54,16 @@ struct S_0080b3a0
     int unk20;
     int unk24;
     int unk28;
-    S_0080b3a0_Obj* CreateObject();
+    CommandCreatureEffect_View3* CreateObject();
 };
 
-// Allocates an S_0080b3a0_Obj from unk28, unk8 and unkC, passes it to vf44, and returns it.
+// Allocates an CommandCreatureEffect_View3 from unk28, unk8 and unkC, passes it to vf44, and returns it.
 // @fnv 0x0080b3a0
 // pdb: CommandCreatureEffect::Copy | CommandCreatureEffect.obj | retail, vtable slot, high
 // pdb locals: presult
-S_0080b3a0_Obj* S_0080b3a0::CreateObject()
+CommandCreatureEffect_View3* CommandCreatureEffect_View2::CreateObject()
 {
-    S_0080b3a0_Obj* obj = new S_0080b3a0_Obj(unk28, unk8, unkC);
+    CommandCreatureEffect_View3* obj = new CommandCreatureEffect_View3(unk28, unk8, unkC);
     vf44(obj);
     return obj;
 }
@@ -88,7 +88,7 @@ struct SpawnedObject
     virtual void vf0F();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -110,7 +110,7 @@ struct SpawnedObject
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf2A();
     virtual void vf2B();
@@ -126,7 +126,7 @@ struct SpawnedObject
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf3A();
     virtual void vf3B();
@@ -159,7 +159,7 @@ struct SpawnedObject
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
     virtual void vf5A();
     virtual void vf5B();
     virtual void vf5C();
@@ -167,7 +167,7 @@ struct SpawnedObject
     virtual void vf5E();
     virtual void vf5F();
     virtual void vf60();
-    virtual void vf61();
+    virtual void NiBSplineInterpolator_GetAllocatedSize();
     virtual void vf62();
     virtual void vf63();
     virtual void vf64();
@@ -209,12 +209,12 @@ struct SpawnedObject
     int unk4;
 };
 
-SpawnedObject* __fastcall FUN_00822b40(int p);
+SpawnedObject* __fastcall MagicTarget_GetTargetAsActor(int p);
 float __fastcall GetFloatAtOffset1C(void* self);
-unsigned short __fastcall GetLevel_0087f9f0(SpawnedObject* obj);
+unsigned short __fastcall Actor_GetLevel(SpawnedObject* obj);
 bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned short a, float b);
 
-struct FUN_0080b450_cls
+struct CommandCreatureEffect_View // src: XBOX_RETAIL_PDB 0x825c2478 (old: FUN_0080b450_cls)
 {
     bool CommandCreatureEffect_CheckTarget(int apTarget);
     int unk0;
@@ -225,13 +225,13 @@ struct FUN_0080b450_cls
 // pdb: CommandCreatureEffect::CheckTarget | CommandCreatureEffect.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 // pdb locals: ptargetActor, pactor
-bool FUN_0080b450_cls::CommandCreatureEffect_CheckTarget(int apTarget)
+bool CommandCreatureEffect_View::CommandCreatureEffect_CheckTarget(int apTarget)
 {
-    SpawnedObject* a = apTarget != 0 ? FUN_00822b40(apTarget) : 0;
+    SpawnedObject* a = apTarget != 0 ? MagicTarget_GetTargetAsActor(apTarget) : 0;
     SpawnedObject* b = (a != 0 && a->vf87()) ? a : 0;
     if (b == 0)
     {
         return false;
     }
-    return MagicFormulas_CheckTargetLevelMagnitude(GetLevel_0087f9f0(b), GetFloatAtOffset1C(this));
+    return MagicFormulas_CheckTargetLevelMagnitude(Actor_GetLevel(b), GetFloatAtOffset1C(this));
 }

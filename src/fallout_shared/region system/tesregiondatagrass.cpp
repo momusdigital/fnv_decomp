@@ -11,15 +11,16 @@ LocalTESRegionDataGrass::LocalTESRegionDataGrass()
 void __cdecl _Deallocate(void*);
 struct Dummy1690
 {
-    void FUN_004f1730();
-    void* FUN_004f1690(unsigned int);
+    void TESRegionDataGrass_Destructor();
+    void* TESRegionDataGrass_ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_004f1730, then frees this via _Deallocate when flags has bit 1 set, and returns this.
+// Calls TESRegionDataGrass_Destructor, then frees this via _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x004f1690
+// src: XBOX_RETAIL_PDB 0x8231cf58
 // pdb: TESRegionDataGrass::`scalar deleting destructor' | TESRegionDataGrass.obj | retail, vtable slot, high
-void* Dummy1690::FUN_004f1690(unsigned int flags)
+void* Dummy1690::TESRegionDataGrass_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004f1730();
+    TESRegionDataGrass_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -27,14 +28,14 @@ void* Dummy1690::FUN_004f1690(unsigned int flags)
 
 void* __cdecl operator new(unsigned int);
 
-struct FUN_004f16c0
+struct TESRegionDataGrass_View2 // src: EXE 0x01023b24 (old: FUN_004f16c0)
 {
     unsigned int data[3];
 
-    FUN_004f16c0(const void* pSource);
+    TESRegionDataGrass_View2(const void* pSource);
 };
 
-struct FUN_004f1b60_shell : LocalTESRegionDataGrass
+struct TESRegionDataGrass_View4 : LocalTESRegionDataGrass // src: XBOX_RETAIL_PDB 0x8231cc78 (old: FUN_004f1b60_shell)
 {
     TESRegionData* TESRegionDataGrass_Copy();
 };
@@ -43,14 +44,14 @@ struct FUN_004f1b60_shell : LocalTESRegionDataGrass
 // src: XBOX_PDB 0x004f1b60
 // pdb: TESRegionDataGrass::Copy | TESRegionDataGrass.obj | retail, upstream name already matches, high
 // pdb locals: pdata
-TESRegionData* FUN_004f1b60_shell::TESRegionDataGrass_Copy()
+TESRegionData* TESRegionDataGrass_View4::TESRegionDataGrass_Copy()
 {
-    FUN_004f16c0* pdata = new FUN_004f16c0((const void*)this);
+    TESRegionDataGrass_View2* pdata = new TESRegionDataGrass_View2((const void*)this);
 
     return (TESRegionData*)pdata;
 }
 
-FUN_004f16c0::FUN_004f16c0(const void* pSource)
+TESRegionDataGrass_View2::TESRegionDataGrass_View2(const void* pSource)
 {}
 
 void* __cdecl operator new(unsigned int size)
@@ -64,14 +65,14 @@ struct GrassRecord
     unsigned int flags;
     void TwoValues_Endian();
 };
-struct FUN_004f5620
+struct TESRegionGrassObject_View3 // src: EXE 0x01023ec4 (old: FUN_004f5620)
 {
     virtual void v0();
     virtual int Validate();
-    virtual ~FUN_004f5620();
+    virtual ~TESRegionGrassObject_View3();
     unsigned int formID;
     unsigned int flags;
-    FUN_004f5620(const GrassRecord&);
+    TESRegionGrassObject_View3(const GrassRecord&);
 };
 struct FileReader
 {
@@ -83,7 +84,7 @@ struct FileReader
 };
 struct GrassList
 {
-    void AddGrassObject(FUN_004f5620*);
+    void TESRegionGrassObjectList_AddTailSimple(TESRegionGrassObject_View3*);
 };
 int Warning(const char*, ...);
 struct GrassRegion
@@ -99,16 +100,17 @@ struct GrassRegion
     virtual void v8();
     virtual void v9();
     virtual GrassList* GetGrassList();
-    bool LoadGrassRecords(FileReader*);
+    bool TESRegionDataGrass_LoadRegionDataGrass(FileReader*);
 };
 // @fnv 0x004f1980
+// src: XBOX_RETAIL_PDB 0x8231cb10
 // pdb: TESRegionDataGrass::LoadRegionDataGrass | TESRegionDataGrass.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: icount, isize, pdataArray, pobj, i
-bool GrassRegion::LoadGrassRecords(FileReader* apFile)
+bool GrassRegion::TESRegionDataGrass_LoadRegionDataGrass(FileReader* apFile)
 {
     GrassRecord* records = 0;
-    FUN_004f5620* objectX = 0;
+    TESRegionGrassObject_View3* objectX = 0;
     if (!apFile || apFile->GetChunkID() != 0x53474452)
         return false;
     unsigned int size = apFile->GetChunkSize();
@@ -126,11 +128,11 @@ bool GrassRegion::LoadGrassRecords(FileReader* apFile)
         {
             if (apFile->IsEndianConversionRequired())
                 records[index].TwoValues_Endian();
-            objectX = new FUN_004f5620(records[index]);
+            objectX = new TESRegionGrassObject_View3(records[index]);
             if (objectX)
             {
                 if (objectX->Validate())
-                    GetGrassList()->AddGrassObject(objectX);
+                    GetGrassList()->TESRegionGrassObjectList_AddTailSimple(objectX);
                 else
                     delete objectX;
             }
@@ -248,16 +250,17 @@ struct GrassMergeRegion : TESRegionData
     virtual GrassMergeList* GetGrassList();
     bool TESRegionData_GetOverride();
     unsigned char TESRegionData_GetPriority();
-    void FUN_004f15a0(int value);
-    bool FUN_004f15c0(unsigned char value);
-    void MergeGrassRegion(GrassMergeRegion* apRegionData, void* aiTotalBlending);
+    void TESForm_SetFormType(int value);
+    bool TESRegionData_SetPriority(unsigned char value);
+    void TESRegionDataGrass_BlendInto(GrassMergeRegion* apRegionData, void* aiTotalBlending);
 };
 // Merges another grass region's data into this one when the source type is 6, choosing between override, priority and weighted blending of the grass lists.
 // @fnv 0x004f1be0
+// src: XBOX_RETAIL_PDB 0x8231ccf8
 // pdb: TESRegionDataGrass::BlendInto | TESRegionDataGrass.obj | retail, vtable slot, high
 // pdb params: apRegionData, aiTotalBlending
 // pdb locals: pdataIn, fnewPriority
-void GrassMergeRegion::MergeGrassRegion(GrassMergeRegion* apRegionData, void* aiTotalBlending)
+void GrassMergeRegion::TESRegionDataGrass_BlendInto(GrassMergeRegion* apRegionData, void* aiTotalBlending)
 {
     GrassMergeRegion* priority = apRegionData;
     float source;
@@ -265,8 +268,8 @@ void GrassMergeRegion::MergeGrassRegion(GrassMergeRegion* apRegionData, void* ai
         return;
     if (m_bHasRegionData)
     {
-        FUN_004f15a0(priority->TESRegionData_GetOverride());
-        FUN_004f15c0(priority->TESRegionData_GetPriority());
+        TESForm_SetFormType(priority->TESRegionData_GetOverride());
+        TESRegionData_SetPriority(priority->TESRegionData_GetPriority());
         GetGrassList()->TESRegionGrassObjectList_Clear();
         priority->GetGrassList()->CopyTargetList(GetGrassList());
     }
@@ -278,16 +281,16 @@ void GrassMergeRegion::MergeGrassRegion(GrassMergeRegion* apRegionData, void* ai
     {
         if (priority->TESRegionData_GetOverride() && priority->TESRegionData_GetPriority() > TESRegionData_GetPriority())
         {
-            FUN_004f15a0(priority->TESRegionData_GetOverride());
-            FUN_004f15c0(priority->TESRegionData_GetPriority());
+            TESForm_SetFormType(priority->TESRegionData_GetOverride());
+            TESRegionData_SetPriority(priority->TESRegionData_GetPriority());
             GetGrassList()->TESRegionGrassObjectList_Clear();
             priority->GetGrassList()->CopyTargetList(GetGrassList());
         }
     }
     else if (priority->TESRegionData_GetOverride())
     {
-        FUN_004f15a0(priority->TESRegionData_GetOverride());
-        FUN_004f15c0(priority->TESRegionData_GetPriority());
+        TESForm_SetFormType(priority->TESRegionData_GetOverride());
+        TESRegionData_SetPriority(priority->TESRegionData_GetPriority());
         GetGrassList()->TESRegionGrassObjectList_Clear();
         priority->GetGrassList()->CopyTargetList(GetGrassList());
     }
@@ -298,6 +301,6 @@ void GrassMergeRegion::MergeGrassRegion(GrassMergeRegion* apRegionData, void* ai
         source +=
             (100 - priority->TESRegionData_GetPriority()) * TESRegionData_GetPriority() + priority->TESRegionData_GetPriority() * priority->TESRegionData_GetPriority();
         source *= 0.005f;
-        FUN_004f15c0((unsigned char)floor(source));
+        TESRegionData_SetPriority((unsigned char)floor(source));
     }
 }

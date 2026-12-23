@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define DestroyIfFlagged DestroyIfFlagged_fnv_00c20390
+#define DestroyIfFlagged NiPSysBoxEmitter_ScalarDeletingDestructor
 
 // gamebryo2.2/corelibs/niparticle/nipsysboxemitter.cpp: NiPSysEmitter, NiPSysBoxEmitter, EmitterHack, BoxViewer and more (13 functions)
 
@@ -11,8 +11,8 @@ struct NiStream;
 class BaseHack_nipsysboxemitter
 {
 public:
-    void __thiscall FUN_00a6d730(NiStream&);
-    bool FUN_00c31b80(NiObject*);
+    void __thiscall NiTimeController_SaveBinary(NiStream&);
+    bool NiPSysVolumeEmitter_IsEqual(NiObject*);
 };
 #include "../../../../include/NiBinaryStream.h"
 #include "../../../../include/NiPSysBoxEmitter.h"
@@ -34,7 +34,7 @@ inline NiPoint3::NiPoint3(float fX, float fY, float fZ)
     y = fY;
     z = fZ;
 }
-extern NiColorA DAT_011a9be0;
+extern NiColorA NiColorA_WHITE; // src: XBOX_RETAIL_PDB 0x83043c1c (old: DAT_011a9be0)
 
 inline void NiBinaryStream::ReadFloat(float& value)
 {
@@ -55,7 +55,7 @@ inline void NiBinaryStream::Write(float* value)
 NiPSysEmitter::NiPSysEmitter()
     : m_fSpeed(0.0f), m_fSpeedVar(0.0f), m_fDeclination(0.0f),
       m_fDeclinationVar(0.0f), m_fPlanarAngle(0.0f), m_fPlanarAngleVar(0.0f),
-      m_kInitialColor(DAT_011a9be0), m_fInitialRadius(1.0f), m_fRadiusVar(0.0f),
+      m_kInitialColor(NiColorA_WHITE), m_fInitialRadius(1.0f), m_fRadiusVar(0.0f),
       m_fLifeSpan(0.0f), m_fLifeSpanVar(0.0f), m_fScale(1.0f)
 {}
 // Loads the box emitter's width, height and depth floats from the stream after the base volume emitter data.
@@ -73,16 +73,16 @@ void NiPSysBoxEmitter::LoadBinary(NiStream& kStream)
 struct GlobalObjectO2_00a7b618
 {
 };
-extern GlobalObjectO2_00a7b618 g_01202518;
+extern GlobalObjectO2_00a7b618 NiPSysBoxEmitter_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b38 (old: g_01202518)
 
 // @fnv 0x00c201c0
 // src: COMMUNITY 0x00c201c0
 GlobalObjectO2_00a7b618* __cdecl NiPSysBoxEmitter_GetRTTI()
 {
-    return &g_01202518;
+    return &NiPSysBoxEmitter_ms_RTTI;
 }
 
-extern int DAT_010bda2c;
+extern int NiPSysBoxEmitter_vftable; // src: EXE 0x010bda2c (old: DAT_010bda2c)
 // Allocates a 100-byte BSFadeNode, runs its constructor, zeroes the floats at offsets 0x58-0x60, sets its vtable, and returns it (or null).
 // @fnv 0x00c20350
 // src: EXE 0x00c20350
@@ -93,9 +93,9 @@ BSFadeNode* __cdecl NiPSysBoxEmitter_CreateObject()
     BSFadeNode* node = (BSFadeNode*)BSFadeNode::operator new(100);
     if (node)
     {
-        node->FUN_00c31af0();
+        node->NiPSysVolumeEmitter_Constructor();
         *(float*)((char*)node + 0x58) = 0.0f;
-        *(void**)((char*)node + 0) = &DAT_010bda2c;
+        *(void**)((char*)node + 0) = &NiPSysBoxEmitter_vftable;
         *(float*)((char*)node + 0x5c) = 0.0f;
         *(float*)((char*)node + 0x60) = 0.0f;
         return node;
@@ -110,6 +110,7 @@ struct S
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 // @fnv 0x00c20390
+// src: XBOX_RETAIL_PDB 0x82879e00
 // pdb: NiPSysBoxEmitter::`scalar deleting destructor' | NiPSysBoxEmitter.obj | retail, object-file gap fill, high
 void* __thiscall S::DestroyIfFlagged(unsigned int uiFlags)
 {
@@ -123,14 +124,14 @@ struct EmitterHack : NiPSysBoxEmitter
 {
     bool IsEqual(NiObject* pkObject);
 };
-// Calls FUN_00c31b80 on pkObject and returns true only if that succeeds and the three floats at offsets 0x58, 0x5c and 0x60 match the other object's.
+// Calls NiPSysVolumeEmitter_IsEqual on pkObject and returns true only if that succeeds and the three floats at offsets 0x58, 0x5c and 0x60 match the other object's.
 // @fnv 0x00c20170
 // pdb: NiPSysBoxEmitter::RegisterStreamables | NiPSysBoxEmitter.obj | debug, object-file run extension, low
 // pdb params: kStream
 bool EmitterHack::IsEqual(NiObject* pkObject)
 {
     EmitterHack* pkDest = (EmitterHack*)pkObject;
-    if (((BaseHack_nipsysboxemitter*)this)->FUN_00c31b80(pkObject) && m_fEmitterWidth == pkDest->m_fEmitterWidth &&
+    if (((BaseHack_nipsysboxemitter*)this)->NiPSysVolumeEmitter_IsEqual(pkObject) && m_fEmitterWidth == pkDest->m_fEmitterWidth &&
         m_fEmitterHeight == pkDest->m_fEmitterHeight && m_fEmitterDepth == pkDest->m_fEmitterDepth)
         return true;
     return false;
@@ -157,9 +158,9 @@ NiObject* BoxEmitterClone::Clone(CloningProcess& kCloning)
     BSFadeNode* pkObject = (BSFadeNode*)NiObject::operator new(0x64);
     if (pkObject)
     {
-        pkObject->FUN_00c31af0();
+        pkObject->NiPSysVolumeEmitter_Constructor();
         *(float*)((char*)pkObject + 0x58) = 0.0f;
-        *(void**)pkObject = (void*)&DAT_010bda2c;
+        *(void**)pkObject = (void*)&NiPSysBoxEmitter_vftable;
         *(float*)((char*)pkObject + 0x5c) = 0.0f;
         *(float*)((char*)pkObject + 0x60) = 0.0f;
     }
@@ -206,15 +207,15 @@ inline void StrArr::AppendInline(char* value)
         SetSize(index + m_usGrowBy);
     SetAt(index, value);
 }
-extern const char* DAT_01202518;
+extern const char* NiPSysBoxEmitter_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83091b38 (old: DAT_01202518)
 extern const char DAT_0109dc8c[];
 extern const char DAT_0109dc84[];
 extern const char DAT_010a0eb4[];
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-char* __cdecl NiGetViewerString_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_9(const char*, float);
 struct VolumeViewer : NiPSysVolumeEmitter
 {
-    void FUN_00c31db0(StrArr*);
+    void NiPSysVolumeEmitter_GetViewerStrings(StrArr*);
 };
 struct BoxViewer : NiPSysBoxEmitter
 {
@@ -227,11 +228,11 @@ struct BoxViewer : NiPSysBoxEmitter
 // pdb params: pkStrings
 void BoxViewer::NiPSysBoxEmitter_GetViewerStrings(StrArr* pkStrings)
 {
-    ((VolumeViewer*)this)->FUN_00c31db0(pkStrings);
-    pkStrings->AppendInline(NiViewerStrings_NiGetViewerString_Title(DAT_01202518));
-    pkStrings->AppendInline(NiGetViewerString_00a7d550(DAT_0109dc8c, m_fEmitterWidth));
-    pkStrings->AppendInline(NiGetViewerString_00a7d550(DAT_0109dc84, m_fEmitterHeight));
-    pkStrings->AppendInline(NiGetViewerString_00a7d550(DAT_010a0eb4, m_fEmitterDepth));
+    ((VolumeViewer*)this)->NiPSysVolumeEmitter_GetViewerStrings(pkStrings);
+    pkStrings->AppendInline(NiViewerStrings_NiGetViewerString_Title(NiPSysBoxEmitter_ms_RTTI_View));
+    pkStrings->AppendInline(NiGetViewerString_9(DAT_0109dc8c, m_fEmitterWidth));
+    pkStrings->AppendInline(NiGetViewerString_9(DAT_0109dc84, m_fEmitterHeight));
+    pkStrings->AppendInline(NiGetViewerString_9(DAT_010a0eb4, m_fEmitterDepth));
 }
 
 struct FUN_00c61f60_class
@@ -249,17 +250,17 @@ void FUN_00c1fdd0::NiPSysAirFieldModifier_RegisterStreamables(int a)
     ((FUN_00c61f60_class*)this)->NiPSysAirFieldModifier_RegisterStreamables(a);
 }
 
-void __cdecl FUN_00c31c90();
+void __cdecl NiPSysVolumeEmitter_ProcessClone();
 // @fnv 0x00c20150
 // src: XBOX_PDB 0x00c20150
 // pdb: NiPSysBoxEmitter::ProcessClone | NiPSysBoxEmitter.obj | debug, upstream name already matches, high
 // pdb params: kCloning
 void __cdecl NiPSysBoxEmitter_ProcessClone()
 {
-    FUN_00c31c90();
+    NiPSysVolumeEmitter_ProcessClone();
 }
 
-extern void __cdecl FUN_00c31b40();
+extern void __cdecl NiPSysVolumeEmitter_LinkObject();
 
 // @fnv 0x00c20160
 // src: XBOX_PDB 0x00c20160
@@ -267,7 +268,7 @@ extern void __cdecl FUN_00c31b40();
 // pdb params: kStream
 void __cdecl NiPSysBoxEmitter_LinkObject()
 {
-    FUN_00c31b40();
+    NiPSysVolumeEmitter_LinkObject();
 }
 
 namespace fnv_00c201d0 {
@@ -291,7 +292,7 @@ void BoxEmitterInit::NiPSysBoxEmitter_ComputeVolumeInitialPositionAndVelocity(co
     float fY = rand() / DAT_01029790;
     float fZ = rand() / DAT_01029790;
     kPosition = NiPoint3((fZ - 0.5f) * m_fEmitterWidth, (fY - 0.5f) * m_fEmitterHeight, (fX - 0.5f) * m_fEmitterDepth);
-    kPosition = kEmitterToPSys.ComputeValue_00524c40(kPosition);
+    kPosition = kEmitterToPSys.NiTransform_OperatorMultiply(kPosition);
     kVelocity = NiPoint3(reinterpret_cast<const NiPoint3*>(&kRot.m_pEntry[0][0])->Dot(kVelocity),
                               kRot.m_pEntry[1][0] * kVelocity.x + kRot.m_pEntry[1][1] * kVelocity.y +
                                   kRot.m_pEntry[1][2] * kVelocity.z,

@@ -30,14 +30,14 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_004a8070_shell
+struct NiGeometry_View10 // src: XBOX_DEBUG_PDB 0x825cdd40 (old: FUN_004a8070_shell)
 {
     int NiGeometry_GetTextures();
 };
 extern unsigned char DAT_0118868c;
 unsigned char __cdecl BGSSceneInfo_GetAggregateInstances();
 int __cdecl MinInt(int iA, int iB);
-struct FUN_004a8f50_shell
+struct BGSTextureUseMap_View2 // src: XBOX_RETAIL_PDB 0x822eb1e8 (old: FUN_004a8f50_shell)
 {
     void NiTMap_NiTexture_TEX_USER_DATA_NiTMap(int a);
     void* BGSTextureUseMap_BGSTextureUseMap();
@@ -50,20 +50,20 @@ struct GlobalObject2_0045cfe0
 {
     int* Int();
 };
-extern GlobalObject2_0045cfe0 g_011c59e0;
+extern GlobalObject2_0045cfe0 uActorMemoryBudgetCap; // src: XBOX_RETAIL_PDB 0x82ffe324 (old: g_011c59e0)
 int BGSSceneInfo_GetActorMemoryBudgetCap();
 struct DummyArr
 {
     int GetBufferElementAddress(unsigned int);
-    int FUN_004a95b0(unsigned int);
+    int BSSimpleArray_GetAt(unsigned int);
 };
-struct FUN_004a9630_shell
+struct NiTMap_View114 // src: XBOX_RETAIL_PDB 0x822ead98 (old: FUN_004a9630_shell)
 {
-    void* FUN_004a9630(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004a9850_shell
+struct NiTMap_View115 // src: XBOX_DEBUG_PDB 0x825d11e0 (old: FUN_004a9850_shell)
 {
-    void FUN_004a9850();
+    void NiTMap_Destructor_5();
 };
 void __cdecl _Deallocate(void* p);
 

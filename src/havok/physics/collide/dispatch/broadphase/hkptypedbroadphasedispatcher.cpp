@@ -57,7 +57,7 @@ struct HandlerCF7080
     virtual ~HandlerCF7080();
     virtual void addPair(Pair& pair);
 };
-struct DispatcherCF7080
+struct hkpTypedBroadPhaseDispatcher_View3 // src: XBOX_RETAIL_PDB 0x829d1e18 (old: DispatcherCF7080)
 {
     HandlerCF7080* m_handlers[8][8];
     void hkpTypedBroadPhaseDispatcher_addPairs(Pair* newPairs, int numNewPairs, const FilterCF7080* filter);
@@ -68,7 +68,7 @@ struct DispatcherCF7080
 // src: HAVOK_LIB 0x00cf7080
 // pdb: hkpTypedBroadPhaseDispatcher::addPairs | hkpTypedBroadPhaseDispatcher.obj | retail, upstream name already matches, high
 // pdb params: newPairs, numNewPairs, filter
-void DispatcherCF7080::hkpTypedBroadPhaseDispatcher_addPairs(Pair* newPairs, int numNewPairs, const FilterCF7080* filter)
+void hkpTypedBroadPhaseDispatcher_View3::hkpTypedBroadPhaseDispatcher_addPairs(Pair* newPairs, int numNewPairs, const FilterCF7080* filter)
 {
     while (--numNewPairs >= 0)
     {

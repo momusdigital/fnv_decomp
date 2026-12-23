@@ -47,8 +47,8 @@ public:
     void setCylinderBaseRadiusFactorForHeightfieldCollisions(hkReal radiusFactor);
     void presetPerpendicularVector();
     void decodeVertexId(hkpVertexId code, hkVector4& result) const;
-    hkReal FUN_00d571a0();
-    hkBool FUN_00d57d50(const ShapeRayCastQuery& input, ShapeRayCastOutput& results) const;
+    hkReal hkpCylinderShape_getCylinderRadius();
+    hkBool hkpCylinderShape_castRayImpl(const ShapeRayCastQuery& input, ShapeRayCastOutput& results) const;
 
     static void __cdecl registerSimulationFunctions(ShapeCallbackDispatchTable& sf);
     static void __cdecl registerCollideQueryFunctions(ShapeCallbackDispatchTable& sf);

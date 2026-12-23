@@ -90,7 +90,7 @@ void FUN_00d503a0_class::hkpGenericConstraintData_getRuntimeInfo(int, int* paiOu
     paiOut[0] = v * 8;
 }
 
-struct FUN_00d50520_s
+struct hkpGenericConstraintData_View4 // src: XBOX_RETAIL_PDB 0x82a3c270 (confidence: medium) (old: FUN_00d50520_s)
 {
     int a;
     int b;
@@ -798,7 +798,7 @@ struct FUN_00d50520_s
 };
 // @fnv 0x00d50520
 // src: HAVOK_LIB 0x00d50520
-void FUN_00d50520_s::hkpGenericConstraintData_getConstraintInfo(int* aiOut)
+void hkpGenericConstraintData_View4::hkpGenericConstraintData_getConstraintInfo(int* aiOut)
 {
     aiOut[4] = (int)((char*)this + 0xc);
     aiOut[0] = 0;
@@ -812,7 +812,7 @@ void FUN_00d50520_s::hkpGenericConstraintData_getConstraintInfo(int* aiOut)
     aiOut[3] = *(int*)((char*)this + 0x24);
 }
 
-struct FUN_00d50560_class
+struct hkpGenericConstraintData_View5 // src: XBOX_DEBUG_PDB 0x834cce08 (old: FUN_00d50560_class)
 {
     char pad[0x28];
     int* m_items;
@@ -823,7 +823,7 @@ struct FUN_00d50560_class
 // src: HAVOK_LIB 0x00d50560
 // pdb: hkpGenericConstraintData::getParameters | hkpGenericConstraintData.obj | debug, upstream name already matches, high
 // pdb params: parameterIndex
-int* FUN_00d50560_class::hkpGenericConstraintData_getParameters(unsigned int parameterIndex)
+int* hkpGenericConstraintData_View5::hkpGenericConstraintData_getParameters(unsigned int parameterIndex)
 {
     return m_items + parameterIndex * 4;
 }
@@ -856,7 +856,7 @@ void* CFoo::hkpGenericConstraintData_getScheme()
 }
 
 
-struct FUN_00d50570_class
+struct hkpGenericConstraintData_View6 // src: XBOX_RETAIL_PDB 0x82a3c2d0 (old: FUN_00d50570_class)
 {
     char pad[0x28];
     LocalM128* m_items;
@@ -866,7 +866,7 @@ struct FUN_00d50570_class
 // @fnv 0x00d50570
 // pdb: hkpGenericConstraintData::setParameters | hkpGenericConstraintData.obj | debug, object-file gap fill, medium
 // pdb params: parameterIndex, numParameters, newValues
-void FUN_00d50570_class::CopyItems(int start, int count, const LocalM128* src)
+void hkpGenericConstraintData_View6::CopyItems(int start, int count, const LocalM128* src)
 {
     int end = start + count;
     if (start < end)
@@ -893,7 +893,7 @@ struct SolverItem
 
 void __cdecl AppendEventRecord(SolverItem* item, int index, int count, int stride);
 
-struct FUN_00d50bd0_owner
+struct hkpGenericConstraintData_View // src: XBOX_RETAIL_PDB 0x82a3c3a8 (old: FUN_00d50bd0_owner)
 {
     hkpConstraintData m_base;
     hkpBridgeAtoms m_kBridgeAtoms;
@@ -907,7 +907,7 @@ struct FUN_00d50bd0_owner
 // src: XBOX_PDB 0x00d50bd0
 // pdb: hkpGenericConstraintData::buildJacobian | hkpGenericConstraintData.obj | retail, upstream name already matches, high
 // pdb params: in, out
-void FUN_00d50bd0_owner::hkpGenericConstraintData_buildJacobian(SolverItem* in, int out)
+void hkpGenericConstraintData_View::hkpGenericConstraintData_buildJacobian(SolverItem* in, int out)
 {
     AppendEventRecord(in, out, in->unk64, 8);
     hkpGenericConstraintData_hatchScheme(&m_kConstraintDataScheme, in, out);
@@ -933,7 +933,7 @@ struct FUN_00d51620_Router
 
 FUN_00d51620_Router* hkMemoryRouter_getInstance();
 
-struct FUN_00d51620_class
+struct hkpGenericConstraintDataScheme_View // src: XBOX_RETAIL_PDB 0x82a3d608 (old: FUN_00d51620_class)
 {
     int unk00;
     int unk04;
@@ -958,7 +958,7 @@ struct FUN_00d51620_class
 // @fnv 0x00d51620
 // src: XBOX_RETAIL_PDB 0x00d51620
 // pdb: hkpGenericConstraintDataScheme::~hkpGenericConstraintDataScheme | hkpGenericConstraintData.obj | retail, object-file gap fill, high
-void FUN_00d51620_class::hkpGenericConstraintDataScheme_dtor()
+void hkpGenericConstraintDataScheme_View::hkpGenericConstraintDataScheme_dtor()
 {
     FUN_00d51620_Router* m = hkMemoryRouter_getInstance();
     FUN_00d51620_Alloc* alloc = m->m_pThreadAllocator;
@@ -1010,18 +1010,19 @@ struct FnvCpu_FUN_00d516f0_CpuAllocatorHolder
     FnvCpu_FUN_00d516f0_CpuAllocator* allocator;
 };
 FnvCpu_FUN_00d516f0_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00d516f0_CpuObject
+struct hkpGenericConstraintData_View2 // src: XBOX_RETAIL_PDB 0x82a3ca18 (old: FnvCpu_FUN_00d516f0_CpuObject)
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00d50c50();
-    FnvCpu_FUN_00d516f0_CpuObject* FUN_00d516f0(unsigned int flags);
+    void hkpGenericConstraintData_Destructor();
+    hkpGenericConstraintData_View2* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00d516f0
+// src: XBOX_RETAIL_PDB 0x82a3d728
 // pdb: hkpGenericConstraintData::`scalar deleting destructor' | hkpGenericConstraintData.obj | retail, vtable slot, high
-FnvCpu_FUN_00d516f0_CpuObject* FnvCpu_FUN_00d516f0_CpuObject::FUN_00d516f0(unsigned int flags)
+hkpGenericConstraintData_View2* hkpGenericConstraintData_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00d50c50();
+    hkpGenericConstraintData_Destructor();
     if (flags & 1)
     {
         FnvCpu_FUN_00d516f0_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
@@ -1072,7 +1073,7 @@ void __stdcall hkpGenericConstraintData_constrainAllLinearW(int currentCommand, 
     src->unkB8 += 3;
 }
 
-struct FUN_00d50c90;
+struct hkpGenericConstraintData_View10;
 struct ReferenceFields
 {
     virtual void Release() = 0;
@@ -1090,7 +1091,7 @@ struct BridgeAtom
     void* constraintData;
     BridgeAtom() : type(1)
     {}
-    void hkpBridgeConstraintAtom_init(FUN_00d50c90* parent);
+    void hkpBridgeConstraintAtom_init(hkpGenericConstraintData_View10* parent);
 };
 template <class T> struct ConstraintArray
 {
@@ -1115,16 +1116,17 @@ struct ConstraintScheme
         info.m_iSolverElementTemporaryCount = 0;
     }
 };
-struct FUN_00d50c90 : ReferenceFields
+struct hkpGenericConstraintData_View10 : ReferenceFields // src: EXE 0x010d0b9c (old: FUN_00d50c90)
 {
     BridgeAtom atom;
     ConstraintScheme scheme;
-    FUN_00d50c90();
+    hkpGenericConstraintData_View10();
 };
 // @fnv 0x00d50c90
+// src: XBOX_RETAIL_PDB 0x82a3cb88
 // pdb: hkpGenericConstraintData::hkpGenericConstraintData | hkpGenericConstraintData.obj | retail, object-file run extension, high
 // pdb params: f
-FUN_00d50c90::FUN_00d50c90()
+hkpGenericConstraintData_View10::hkpGenericConstraintData_View10()
 {
     *(int*)&scheme.info.m_iSchemaByteSize += 16;
     atom.hkpBridgeConstraintAtom_init(this);
@@ -1230,9 +1232,9 @@ struct SolverStateD510
     int m_numJacobians;
 };
 
-void __cdecl Object_UpdateFields_00dcfec0(const hkVector4q* pkLinA, const hkVector4q* pkAngA, const hkVector4q* pkLinB,
+void __cdecl hkInternalConstraintUtils_calcRelativeAngle(const hkVector4q* pkLinA, const hkVector4q* pkAngA, const hkVector4q* pkLinB,
                           const hkVector4q* pkAngB, hkVector4q* pkJac, float* pfOut);
-void __cdecl HkpbuildjacobianfromatomsGsNogs_UpdateState_00d6cb30(const SolverInfoD510* pkInfo, void* pvA, void* pvB);
+void __cdecl hk1dAngularLimitBuildJacobian(const SolverInfoD510* pkInfo, void* pvA, void* pvB);
 
 // Reads two indices from ppSchema, computes a Jacobian via FUN_00dcfec0, stores it with two floats from ppData, and calls FUN_00d6cb30.
 // @fnv 0x00d51060
@@ -1250,13 +1252,13 @@ void __stdcall hkpGenericConstraintData_setTwistLimitW(const char** currentComma
     int iIndexB = *(const int*)*currentCommand;
     kInfo.m_vScale = 0.5f;
     const hkVector4q* pkVecs = (const hkVector4q*)vars;
-    Object_UpdateFields_00dcfec0(&pkVecs[iIndexA + 5], &pkVecs[iIndexA + 8], &pkVecs[iIndexB + 5], &pkVecs[iIndexB + 8],
+    hkInternalConstraintUtils_calcRelativeAngle(&pkVecs[iIndexA + 5], &pkVecs[iIndexA + 8], &pkVecs[iIndexB + 5], &pkVecs[iIndexB + 8],
                  &kInfo.m_jacobian, &kInfo.m_out);
     const float* pVector4 = *currentData;
     kInfo.m_f0 = pVector4[0];
     *currentData = pVector4 + 4;
     kInfo.m_f1 = pVector4[1];
-    HkpbuildjacobianfromatomsGsNogs_UpdateState_00d6cb30(&kInfo, in, out);
+    hk1dAngularLimitBuildJacobian(&kInfo, in, out);
     vars->m_numJacobians++;
 }
 
@@ -1307,9 +1309,9 @@ struct d51390_item
     int flag;
 };
 
-extern "C" void __cdecl DAT_00dcefb0(d51390_item* info, d51390_ctx* ctx, void* a6);
+extern "C" void __cdecl hk1dAngularFrictionBuildJacobian(d51390_item* info, d51390_ctx* ctx, void* a6);
 
-// Advances the stream, builds an item from a pool record and the cursor value with a destination offset by pool->unkB8, calls DAT_00dcefb0, and increments unkB8.
+// Advances the stream, builds an item from a pool record and the cursor value with a destination offset by pool->unkB8, calls hk1dAngularFrictionBuildJacobian, and increments unkB8.
 // @fnv 0x00d51390
 // src: XBOX_RETAIL_PDB 0x00d51390
 // pdb: hkpGenericConstraintData::setAngularFrictionW | hkpGenericConstraintData.obj | retail, object-file gap fill, high
@@ -1327,7 +1329,7 @@ void __stdcall hkpGenericConstraintData_setAngularFrictionW(int** currentCommand
     item.val = v;
     item.flag = 1;
     item.dest = destBase + vars->unkB8 * 8;
-    DAT_00dcefb0(&item, in, out);
+    hk1dAngularFrictionBuildJacobian(&item, in, out);
     vars->unkB8 += 1;
 }
 
@@ -1541,7 +1543,7 @@ static inline float hkToReal(LocalM128 v)
     return s;
 }
 
-extern "C" void HkpbuildjacobianfromatomsGsNogs_UpdateState_00d6cb30(hkAngInfo* info, int p1, int p2);
+extern "C" void hk1dAngularLimitBuildJacobian(hkAngInfo* info, int p1, int p2);
 
 static inline LocalM128 hkLenSq3(LocalM128 v)
 {
@@ -1584,7 +1586,7 @@ void __stdcall hkpGenericConstraintData_setConeLimitW(int** currentCommand, ::hk
     ::hkVector4* v = (*currentData)++;
     info.m_kPointA = v->x;
     info.m_kPointB = v->y;
-    HkpbuildjacobianfromatomsGsNogs_UpdateState_00d6cb30(&info, in, out);
+    hk1dAngularLimitBuildJacobian(&info, in, out);
     vars->m_uiItemCount++;
 }
 
@@ -1688,7 +1690,7 @@ void __stdcall hkpGenericConstraintData_setAngularLimitW(int** __restrict curren
             info.m_out = adjusted;
     }
     pRecord->angle = info.m_out;
-    HkpbuildjacobianfromatomsGsNogs_UpdateState_00d6cb30(&info, in, out);
+    hk1dAngularLimitBuildJacobian(&info, in, out);
     ++vars->unkB8;
 }
 }  // namespace fnv_00d51170
@@ -1935,7 +1937,7 @@ extern double DAT_0101ff58;
 extern "C" void _ReadWriteBarrier(void);
 extern "C" void __cdecl Hkpbuildjacobianfromatoms_ComputeJacobianInverseEffectiveMass(Vec* axis, QueryIn* in, void* schema, MotorStuff* packet);
 void __cdecl _hkCalcMotorData(Motor* motor, MotorStuff* input, float* output);
-extern "C" void __cdecl Hkpbuildjacobianfromatoms_UpdateState_00d6ce70(float* negAndOut, QueryIn* in, void* schema, void** out);
+extern "C" void __cdecl hk1dAngularVelocityMotorCommitJacobian(float* negAndOut, QueryIn* in, void* schema, void** out);
 
 static __forceinline LocalM128 dot3(LocalM128 p, LocalM128 q)
 {
@@ -2021,7 +2023,7 @@ void __stdcall hkpGenericConstraintData_setAngularMotorW(int** currentCommand, V
         v.sum = (float)(v.z * 6.2831854820251465 + v.ang);
         packet.negTarget = -v.sum;
         _hkCalcMotorData(v.motor, &packet, &packet.out0);
-        Hkpbuildjacobianfromatoms_UpdateState_00d6ce70(&packet.out0, in, schema, out);
+        hk1dAngularVelocityMotorCommitJacobian(&packet.out0, in, schema, out);
     }
     vars->m_iFirstInteger++;
 }
@@ -2029,10 +2031,10 @@ void __stdcall hkpGenericConstraintData_setAngularMotorW(int** currentCommand, V
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 
-struct FUN_00cdf250_class
+struct hkMatrix3_View2 // src: XBOX_DEBUG_PDB 0x833a94b8 (old: FUN_00cdf250_class)
 {
     LocalM128 c0, c1, c2;
-    __forceinline void operator=(const FUN_00cdf250_class& m)
+    __forceinline void operator=(const hkMatrix3_View2& m)
     {
         c0 = m.c0;
         c1 = m.c1;
@@ -2049,8 +2051,8 @@ struct __declspec(align(16)) InputD506
         int bits;
     } factor;
     int unk28, unk2c, unk30, unk34;
-    FUN_00cdf250_class* transformA;
-    FUN_00cdf250_class* transformB;
+    hkMatrix3_View2* transformA;
+    hkMatrix3_View2* transformB;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     int unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
 };
@@ -2058,9 +2060,9 @@ struct StateD506
 {
     hkVector4q pivotA, pivotB;
     hkVector4q axes[3];
-    FUN_00cdf250_class basisA, basisB;
-    FUN_00cdf250_class* transformA;
-    FUN_00cdf250_class* transformB;
+    hkMatrix3_View2 basisA, basisB;
+    hkMatrix3_View2* transformA;
+    hkMatrix3_View2* transformB;
     int count;
 };
 // Command 24 calls vtable slot +4 with constraint state; actor-value Modifier instead stores a key at +0 and value at +4.
@@ -2075,7 +2077,7 @@ struct ConstraintCommandCallback
 {
     ConstraintCommandCallbackVTable* vtable;
 };
-extern "C" void setTransformedPos_00c7f640();
+extern "C" void hkVector4_setTransformedPos();
 typedef void(__thiscall* PivotD506)(hkVector4q*, const void*, const hkVector4q*);
 struct InterpreterD506
 {
@@ -2096,7 +2098,7 @@ struct InterpreterD506
 typedef void(__thiscall* HandlerD506)(InterpreterD506*, int**, hkVector4q**, hkpGenericConstraintDataScheme*, StateD506*,
                                       InputD506*, void*);
 
-static __forceinline void rotateD506(hkVector4q& out, const FUN_00cdf250_class* m, const hkVector4q& vec)
+static __forceinline void rotateD506(hkVector4q& out, const hkMatrix3_View2* m, const hkVector4q& vec)
 {
     const LocalM128& v = vec.m_vComponents;
     LocalM128 y = _mm_shuffle_ps(v, v, 0x55);
@@ -2134,7 +2136,7 @@ void InterpreterD506::hkpGenericConstraintData_hatchScheme(hkpGenericConstraintD
             return;
         case 3: {
             LocalM128 v = data->m_vComponents;
-            const FUN_00cdf250_class* __restrict m = state.transformA;
+            const hkMatrix3_View2* __restrict m = state.transformA;
             LocalM128 y = _mm_shuffle_ps(v, v, 0x55);
             LocalM128 x = _mm_shuffle_ps(v, v, 0);
             y = _mm_mul_ps(y, m->c1);
@@ -2149,7 +2151,7 @@ void InterpreterD506::hkpGenericConstraintData_hatchScheme(hkpGenericConstraintD
         }
         case 4: {
             LocalM128 v = data->m_vComponents;
-            const FUN_00cdf250_class* __restrict m = state.transformB;
+            const hkMatrix3_View2* __restrict m = state.transformB;
             LocalM128 y = _mm_shuffle_ps(v, v, 0x55);
             LocalM128 x = _mm_shuffle_ps(v, v, 0);
             y = _mm_mul_ps(y, m->c1);
@@ -2178,13 +2180,13 @@ void InterpreterD506::hkpGenericConstraintData_hatchScheme(hkpGenericConstraintD
             hkpGenericConstraintData_constrainAllLinearW(&command, &data, scheme, &state, &localInput, output);
             break;
         case 8: {
-            FUN_00cdf250_class* m = (FUN_00cdf250_class*)data;
+            hkMatrix3_View2* m = (hkMatrix3_View2*)data;
             data += 3;
             state.basisA.hkMatrix3_setMul((int*)state.transformA, (int)m);
             break;
         }
         case 9: {
-            FUN_00cdf250_class* m = (FUN_00cdf250_class*)data;
+            hkMatrix3_View2* m = (hkMatrix3_View2*)data;
             data += 3;
             state.basisB.hkMatrix3_setMul((int*)state.transformB, (int)m);
             break;
@@ -2226,11 +2228,11 @@ void InterpreterD506::hkpGenericConstraintData_hatchScheme(hkpGenericConstraintD
             hkpGenericConstraintData_setLinearFrictionW(&command, &data, scheme, &state, &localInput, output);
             break;
         case 1:
-            state.pivotA.setTransformedPos_00c7f640(*(const hkTransform*)state.transformA, *data);
+            state.pivotA.hkVector4_setTransformedPos(*(const hkTransform*)state.transformA, *data);
             ++data;
             break;
         case 2:
-            state.pivotB.setTransformedPos_00c7f640(*(const hkTransform*)state.transformB, *data);
+            state.pivotB.hkVector4_setTransformedPos(*(const hkTransform*)state.transformB, *data);
             ++data;
             break;
         case 22: {

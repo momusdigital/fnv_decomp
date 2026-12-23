@@ -11,13 +11,13 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysradialfieldmodifier.cpp
 
-extern "C" void* g_012026b0;
+extern "C" void* NiPSysRadialFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091da8 (old: g_012026b0)
 
 // @fnv 0x00c285c0
 // src: COMMUNITY 0x00c285c0
 void* __cdecl NiPSysRadialFieldModifier_GetRTTI()
 {
-    return &g_012026b0;
+    return &NiPSysRadialFieldModifier_ms_RTTI;
 }
 
 // The shared stream declarations keep their storage opaque.
@@ -44,8 +44,8 @@ void NiPSysRadialFieldModifier::SaveBinary_00c27770(NiStream& kStream)
 }
 
 // @fnv 0x00c28760
-// src: XBOX_PDB 0x00c28760
-void NiPSysRadialFieldModifier::LoadBinary_00c28760(NiStream& stream)
+// src: XBOX_RETAIL_PDB 0x828856c0 (was XBOX_PDB)
+void NiPSysRadialFieldModifier::NiPSysRadialFieldModifier_LoadBinary(NiStream& stream)
 {
     NiPSysFieldModifier::LoadBinary(stream);
     NiBinaryStream* __restrict input = &stream.Istr();
@@ -55,7 +55,7 @@ void NiPSysRadialFieldModifier::LoadBinary_00c28760(NiStream& stream)
             input, &m_fRadialType, 4, &size, 1);
 }
 
-extern int DAT_010c0b5c;
+extern int NiPSysFieldModifier_vftable; // src: EXE 0x010c0b5c (old: DAT_010c0b5c)
 // The shared modifier base has no constructor declaration. Keep its original
 // initialization call through the existing position-modifier constructor.
 // @fnv 0x00c31ff0
@@ -70,11 +70,11 @@ NiPSysFieldModifier* __fastcall ConstructFieldModifier(NiPSysFieldModifier* modi
     modifier->m_bUseMaxDistance = false;
     modifier->m_fMaxDistance = 0.0f;
     modifier->m_fMaxDistanceSqr = 0.0f;
-    *(int*)modifier = (int)&DAT_010c0b5c;
+    *(int*)modifier = (int)&NiPSysFieldModifier_vftable;
     return modifier;
 }
 
-extern "C" char __stdcall FUN_00c32060(void*);
+extern "C" char __stdcall NiPSysFieldModifier_IsEqual(void*);
 
 // @fnv 0x00c285a0
 // src: XBOX_PDB 0x00c285a0
@@ -82,10 +82,10 @@ extern "C" char __stdcall FUN_00c32060(void*);
 // pdb params: pkObject
 unsigned char __stdcall NiPSysRadialFieldModifier_IsEqual(void* pkObject)
 {
-    return FUN_00c32060(pkObject) != 0;
+    return NiPSysFieldModifier_IsEqual(pkObject) != 0;
 }
 
-struct S_00c28a90_Arr
+struct NiTArray_View46 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: S_00c28a90_Arr)
 {
     int unk00;
     int unk04;
@@ -93,7 +93,7 @@ struct S_00c28a90_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, char*&);
 };
 // The shared field header does not declare its viewer-string override yet.
@@ -102,14 +102,14 @@ struct FieldModifierViewerStrings
 {
     void GetViewerStrings(NiViewerStringsArray* strings);
 };
-extern const char* DAT_012026b0;
+extern const char* NiPSysRadialFieldModifier_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83091da8 (old: DAT_012026b0)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* s);
-char* __cdecl NiGetViewerString_00a7d550(const char* name, float value);
-__forceinline void S_00c28a90_Add(S_00c28a90_Arr* a, char* s)
+char* __cdecl NiGetViewerString_9(const char* name, float value);
+__forceinline void S_00c28a90_Add(NiTArray_View46* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
+        a->NiTArray_SetSize_2(i + a->growBy);
     a->FUN_0096ae90(i, s);
 }
 // @fnv 0x00c28a90
@@ -118,9 +118,9 @@ __forceinline void S_00c28a90_Add(S_00c28a90_Arr* a, char* s)
 void NiPSysRadialFieldModifier::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     reinterpret_cast<FieldModifierViewerStrings*>(this)->GetViewerStrings(pkStrings);
-    S_00c28a90_Arr* pArray = reinterpret_cast<S_00c28a90_Arr*>(pkStrings);
-    S_00c28a90_Add(pArray, NiViewerStrings_NiGetViewerString_Title(DAT_012026b0));
-    S_00c28a90_Add(pArray, NiGetViewerString_00a7d550("RadialType", m_fRadialType));
+    NiTArray_View46* pArray = reinterpret_cast<NiTArray_View46*>(pkStrings);
+    S_00c28a90_Add(pArray, NiViewerStrings_NiGetViewerString_Title(NiPSysRadialFieldModifier_ms_RTTI_View));
+    S_00c28a90_Add(pArray, NiGetViewerString_9("RadialType", m_fRadialType));
 }
 
 inline NiPoint3::NiPoint3(float fX, float fY, float fZ)

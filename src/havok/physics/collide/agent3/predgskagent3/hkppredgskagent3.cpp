@@ -1,11 +1,11 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp
 
-extern "C" void __cdecl FUN_00d41860(int a, int b, int c, int d);
+extern "C" void __cdecl hkPredGskAgent3_cleanup(int a, int b, int c, int d);
 // @fnv 0x00d418b0
 void __cdecl ForwardToTarget(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int unused)
 {
-    FUN_00d41860(aiArg1, aiArg2, aiArg3, aiArg4);
+    hkPredGskAgent3_cleanup(aiArg1, aiArg2, aiArg3, aiArg4);
 }
 
 struct InputObject
@@ -124,7 +124,7 @@ void __cdecl hkPredGskCylinderAgent3_registerAgent3(void* dispatcher)
     tab.p0 = ConvertPairFlags;
     tab.p7 = hkPredGskCylinderAgent3_process;
     tab.p6 = hkPredGskAgent3_sepNormal;
-    tab.p2 = FUN_00d41860;
+    tab.p2 = hkPredGskAgent3_cleanup;
     tab.p3 = RemoveEntryById;
     tab.p4 = InsertSlotId;
     tab.p5 = FindEntryByKey;
@@ -262,7 +262,7 @@ found:
     return i;
 }
 
-// FUN_00d41860 (0x00d41860, 67 bytes)
+// hkPredGskAgent3_cleanup (0x00d41860, 67 bytes)
 //
 // The original routine
 //   * hands the record block at b+0x0C to ReleaseAllEntries,
@@ -272,7 +272,7 @@ found:
 //   * returns b + that size,
 //   * and finally clears the byte at a+2.
 //
-// The unit file of the pack declares FUN_00d41860 as returning void; with a
+// The unit file of the pack declares hkPredGskAgent3_cleanup as returning void; with a
 // void return the whole size computation is dead code and MSVC 2008 deletes
 // it, so the value is handed back to the caller from a symbol whose name
 // still contains the required tag "FUN_00d41860".

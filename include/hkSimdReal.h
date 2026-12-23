@@ -42,5 +42,5 @@ public:
     __m128 broadcast() const;
     float getReal() const;
     float storeInto(float& scalar) const;
-    void FUN_005dbf20(float value);
+    void hkSimdReal_Constructor(float value);
 };

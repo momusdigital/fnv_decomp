@@ -65,24 +65,24 @@ public:
     LocalVec Cross(const LocalVec& v) const;
     LocalVec ApplyScaled(float scale);
     LocalVec ApplyScaled(float scale) const;
-    void ProcessState_00acf580(unsigned n, Tok value);
+    void std_vector_resize_16(unsigned n, Tok value);
     LocalVec GetNegatedVector();
     LocalVec GetNegatedVector() const;
-    LocalVec FUN_0053d1a0(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v) const;
-    LocalVec FUN_00439e90(const LocalVec& v);
-    LocalVec FUN_00439e90(const LocalVec& v) const;
+    LocalVec NiPoint3_UnitCross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v) const;
+    LocalVec NiPoint3_OperatorAdd(const LocalVec& v);
+    LocalVec NiPoint3_OperatorAdd(const LocalVec& v) const;
     LocalVec SubtractIntoVector(const LocalVec& v);
     LocalVec SubtractIntoVector(const LocalVec& v) const;
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     void FUN_006815c0();
     void ScaleComponents(float scale);
     LocalVec& ComputeValue_0063c8a0(const LocalVec& v);
-    float FUN_004a7290();
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
     void SetQuaternionComponentsFromVector(const float* values);
     void FUN_00a38560();
     void NiQuaternion_ToRotation(void* value);
@@ -132,26 +132,26 @@ public:
     void normalize();
     void negate(const LocalVec& v);
 
-    void setTransformedPos_00c7f640(const void* matrix, const hkVector4& point);
-    void setTransformedPos_00c7f640(Mat4* matrix, void* point);
-    void setTransformedPos_00c7f640(const void* matrix, const LocalVec* point);
-    void setTransformedPos_00c7f640(const void* matrix, const void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const hkVector4& point);
+    void hkVector4_setTransformedPos(Mat4* matrix, void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const LocalVec* point);
+    void hkVector4_setTransformedPos(const void* matrix, const void* point);
     void hkVector4_setRotatedDir(Mat3* matrix, void* point);
     void hkVector4_setRotatedDir(const void* matrix, const LocalVec* point);
-    void Normalize_00b12790();
-    void Diff_00b13040(LocalVec* out, const LocalVec* v);
+    void CVec3_Normalize();
+    void CVec3_OperatorSubtract(LocalVec* out, const LocalVec* v);
     LocalVec* ScaleSwizzled(LocalVec* out, float factor);
     void AddVector(LocalVec* out, const LocalVec* v);
     float Dot(const LocalVec& v);
-    LocalVec* FUN_004a3c90(const LocalVec* v);
-    LocalVec* FUN_0062b0a0(LocalVec* out, LocalVec* v);
+    LocalVec* hkVector4_Constructor(const LocalVec* v);
+    LocalVec* hkVector4_dot3(LocalVec* out, LocalVec* v);
     LocalVec* hkVector4_lengthInverse3(LocalVec* target);
 
-    void FUN_00cf7690(Elem* value);
-    void UpdateState_00b1e970();
+    void hkpWorldOperationQueue_queueOperation(Elem* value);
+    void std_vector__Tidy_13();
     Iter begin();
     Iter end();
-    CIter UpdateState_00b33030(CIter first, CIter last);
+    CIter std_vector_erase_25(CIter first, CIter last);
     void m_vStrips_clear();
     unsigned int size() const;
     unsigned int capacity() const;
@@ -160,9 +160,9 @@ public:
     bool InitBuffer(unsigned int count);
     Elem* _Ucopy(Elem* first, Elem* last, Elem* out);
     LocalVec& CTreeEngine_SetLeafTextures(const LocalVec& v);
-    CMutIter ProcessAndReturnValue_00aceb80(CMutIter first, CMutIter last);
-    void ProcessState_00acac40();
-    LocalVec& ReleaseStorage_00ad61e0(const LocalVec& v);
+    CMutIter std_vector_erase_14(CMutIter first, CMutIter last);
+    void std_vector_clear_5();
+    LocalVec& std_vector_OperatorAssign_2(const LocalVec& v);
 };
 // LocalVec3: unit-local copy of the former shared stand-in Vec3. Same layout as NiPoint3; this unit defines inline bodies for both NiPoint3 and the stand-in in different forms (constructor/temporary, operand order), so one NiPoint3 cannot carry both.
 #include "../../../../include/NiPoint3.h"
@@ -248,13 +248,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -262,16 +262,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -281,13 +281,13 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 #include "../../../../include/NiPoint3.h"
 #include "../../../../include/NiPoint3.h"
@@ -349,8 +349,8 @@ int __cdecl NiOBBLeaf_FindIntersection(S_00eb8250_Edges* pVer0, S_00eb8250_Tri* 
 //       +0x04  shape*        (stack parameter 2)
 //       +0x08  shape*        (stack parameter 3)
 //       +0x0c  shape*        (stack parameter 4)
-//       +0x10  int           pointer handed to ComputeContactTime
-//       +0x14  float[3]      in-vector, also handed to ComputeContactTime
+//       +0x10  int           pointer handed to NiOBBLeaf_FindIntersection_2
+//       +0x14  float[3]      in-vector, also handed to NiOBBLeaf_FindIntersection_2
 //       +0x20  float[3]      out-vector of the first ProjectOntoAxes call
 //       +0x2c  float[3]      out-vector of the second ProjectOntoAxes call
 //       +0x38  shape*        &this->m_8c
@@ -420,7 +420,7 @@ struct FNV_PhysObj
     int NiOBBLeaf_FaceFaceCollision(FNV_PhysObj* pTestLeaf, FNV_Shape* pkRoot0, FNV_Shape* pkRoot1, FNV_Shape* pkObj0, FNV_Shape* pkObj1, unsigned char* bCollision);
 };
 
-extern int ComputeContactTime(FNV_PhysObj* pLeaf0, FNV_PhysObj* pLeaf1, int* fT, FNV_Vec3* p);
+extern int NiOBBLeaf_FindIntersection_2(FNV_PhysObj* pLeaf0, FNV_PhysObj* pLeaf1, int* fT, FNV_Vec3* p);
 
 // @fnv 0x00eb85d0
 // src: GAMEBRYO_LIB 0x00eb85d0
@@ -438,7 +438,7 @@ int FNV_PhysObj::NiOBBLeaf_FaceFaceCollision(FNV_PhysObj* pTestLeaf, FNV_Shape* 
     node.m_08 = pkObj0;
     node.m_0c = pkObj1;
 
-    if (ComputeContactTime(this, pTestLeaf, &node.m_10, &node.m_14))
+    if (NiOBBLeaf_FindIntersection_2(this, pTestLeaf, &node.m_10, &node.m_14))
     {
         *bCollision = 1;
         node.m_38 = &this->m_8c;
@@ -450,7 +450,7 @@ int FNV_PhysObj::NiOBBLeaf_FaceFaceCollision(FNV_PhysObj* pTestLeaf, FNV_Shape* 
     return 0;
 }
 
-struct S_00eb8680_Sub
+struct NiOBBox // src: XBOX_RETAIL_PDB 0x82be3ca8 (old: S_00eb8680_Sub)
 {
     int unk00;
     int unk04;
@@ -483,16 +483,16 @@ struct S_00eb8680_Sub
     int unk70;
     int unk74;
     int unk78;
-    int NiOBBox_TestIntersection(S_00eb8680_Sub* box);
+    int NiOBBox_TestIntersection(NiOBBox* box);
     void NiOBBox_Transform(void* xform);
 };
 
-struct S_00eb8680_Obj
+struct NiOBBLeaf_View3 // src: XBOX_RETAIL_PDB 0x82be1670 (old: S_00eb8680_Obj)
 {
     virtual bool vfn0();
     virtual bool vfn1();
     virtual bool vfn2(void* a, void* b, void* c, void* d, unsigned e, int f, int g);
-    S_00eb8680_Sub sub;
+    NiOBBox sub;
     void* unk80;
     void* unk84;
     int unk88;
@@ -500,7 +500,7 @@ struct S_00eb8680_Obj
     {
         return vfn2(p, a2, a3, a4, n, k1, k2);
     }
-    bool NiOBBLeaf_TestCollision(S_00eb8680_Obj* pTestNode, unsigned char* pkObj0, unsigned char* pkObj1, void* iMaxDepth, unsigned iTestMaxDepth, int uiChangeStamp0,
+    bool NiOBBLeaf_TestCollision(NiOBBLeaf_View3* pTestNode, unsigned char* pkObj0, unsigned char* pkObj1, void* iMaxDepth, unsigned iTestMaxDepth, int uiChangeStamp0,
                       int uiChangeStamp1);
 };
 
@@ -509,7 +509,7 @@ struct S_00eb8680_Obj
 // pdb: NiOBBLeaf::TestCollision | NiOBBLeaf.obj | retail, upstream name already matches, high
 // pdb params: pTestNode, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1
 // pdb locals: iTMDm1
-bool S_00eb8680_Obj::NiOBBLeaf_TestCollision(S_00eb8680_Obj* pTestNode, unsigned char* pkObj0, unsigned char* pkObj1, void* iMaxDepth,
+bool NiOBBLeaf_View3::NiOBBLeaf_TestCollision(NiOBBLeaf_View3* pTestNode, unsigned char* pkObj0, unsigned char* pkObj1, void* iMaxDepth,
                                   unsigned iTestMaxDepth, int uiChangeStamp0, int uiChangeStamp1)
 {
     if (uiChangeStamp0 != unk88)
@@ -566,7 +566,7 @@ struct S_00eb8790_Body
     S_00eb8790_Transform m_kMotionTransform;  // 68
 };
 
-struct S_00eb8790_Volume
+struct NiOBBox_View // src: XBOX_RETAIL_PDB 0x82be3ca8 (old: S_00eb8790_Volume)
 {
     int unk00, unk04, unk08;
     int unk0c;
@@ -598,23 +598,23 @@ struct S_00eb8790_Volume
     int unk74;
     int unk78;
     void NiOBBox_Transform(const S_00eb8790_Transform& xform);
-    int NiOBBox_TestIntersection(const S_00eb8790_Volume& box);
+    int NiOBBox_TestIntersection(const NiOBBox_View& box);
 };
 
-struct S_00eb8790_Node
+struct NiOBBLeaf_View // src: XBOX_RETAIL_PDB 0x82be15d0 (old: S_00eb8790_Node)
 {
     virtual void v0();
     virtual bool isLeaf();
     virtual void v2();
-    virtual int NiOBBLeaf_FindCollisions(S_00eb8790_Node* pTestNode, int pkRoot0, int pkRoot1, S_00eb8790_Body* pkObj0, S_00eb8790_Body* pkObj1,
+    virtual int NiOBBLeaf_FindCollisions(NiOBBLeaf_View* pTestNode, int pkRoot0, int pkRoot1, S_00eb8790_Body* pkObj0, S_00eb8790_Body* pkObj1,
                              int iMaxDepth, int iTestMaxDepth, int uiChangeStamp0, int uiChangeStamp1, int bCollision);
 
-    int NiOBBLeaf_FaceFaceCollision(S_00eb8790_Node* pTestLeaf, int pkRoot0, int pkRoot1, S_00eb8790_Body* pkObj0, S_00eb8790_Body* pkObj1, int bCollision);
-    int NiOBBNode_BoxBoxCollision(S_00eb8790_Node* pTestNode, int pkRoot0, int pkRoot1, S_00eb8790_Body* pkObj0, S_00eb8790_Body* pkObj1, int bCollision);
+    int NiOBBLeaf_FaceFaceCollision(NiOBBLeaf_View* pTestLeaf, int pkRoot0, int pkRoot1, S_00eb8790_Body* pkObj0, S_00eb8790_Body* pkObj1, int bCollision);
+    int NiOBBNode_BoxBoxCollision(NiOBBLeaf_View* pTestNode, int pkRoot0, int pkRoot1, S_00eb8790_Body* pkObj0, S_00eb8790_Body* pkObj1, int bCollision);
 
-    S_00eb8790_Volume m_iBufferSize;  // 04
-    S_00eb8790_Node* m_childA;        // 80
-    S_00eb8790_Node* m_childB;        // 84
+    NiOBBox_View m_iBufferSize;  // 04
+    NiOBBLeaf_View* m_childA;        // 80
+    NiOBBLeaf_View* m_childB;        // 84
     int m_stamp;                      // 88
 };
 
@@ -623,7 +623,7 @@ struct S_00eb8790_Node
 // pdb: NiOBBLeaf::FindCollisions | NiOBBLeaf.obj | retail, upstream name already matches, high
 // pdb params: pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1, bCollision
 // pdb locals: ret
-int S_00eb8790_Node::NiOBBLeaf_FindCollisions(S_00eb8790_Node* pTestNode, int pkRoot0, int pkRoot1, S_00eb8790_Body* pkObj0,
+int NiOBBLeaf_View::NiOBBLeaf_FindCollisions(NiOBBLeaf_View* pTestNode, int pkRoot0, int pkRoot1, S_00eb8790_Body* pkObj0,
                                   S_00eb8790_Body* pkObj1, int iMaxDepth, int iTestMaxDepth, int uiChangeStamp0, int uiChangeStamp1, int bCollision)
 {
     if (uiChangeStamp0 != m_stamp)
@@ -645,7 +645,7 @@ int S_00eb8790_Node::NiOBBLeaf_FindCollisions(S_00eb8790_Node* pTestNode, int pk
             int result = NiOBBLeaf_FindCollisions(pTestNode->m_childA, pkRoot0, pkRoot1, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1, bCollision);
             if (result >= 1)
                 return result;
-            S_00eb8790_Node* pChildB = pTestNode->m_childB;
+            NiOBBLeaf_View* pChildB = pTestNode->m_childB;
             result = NiOBBLeaf_FindCollisions(pChildB, pkRoot0, pkRoot1, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1, bCollision);
             if (result >= 1)
                 return result;
@@ -806,7 +806,7 @@ struct Owner
     LocalVec3* m_94;
 };
 
-extern "C" unsigned char __cdecl FUN_00eadb90(LocalVec3* a, LocalVec3* b, LocalVec3* c, LocalVec3* d, LocalVec3* e, unsigned char f, LocalVec3* g,
+extern "C" unsigned char __cdecl NiCollisionUtils_IntersectTriangle(LocalVec3* a, LocalVec3* b, LocalVec3* c, LocalVec3* d, LocalVec3* e, unsigned char f, LocalVec3* g,
                                               float* h, float* i, int* j);
 
 struct Obj5
@@ -840,7 +840,7 @@ struct Obj5
     int m_68;
 };
 
-struct FUN_00eb8930_cls : Owner
+struct NiOBBLeaf_View2 : Owner // src: XBOX_RETAIL_PDB 0x82be2028 (old: FUN_00eb8930_cls)
 {
     int NiOBBLeaf_FindIntersections(LocalVec3* origin, LocalVec3* dir, Rec* pick, unsigned char* bIntersects, Obj5* pObj, int uiChangeStamp);
 };
@@ -851,7 +851,7 @@ struct FUN_00eb8930_cls : Owner
 // pdb: NiOBBLeaf::FindIntersections | NiOBBLeaf.obj | retail, upstream name already matches, high
 // pdb params: origin, dir, pick, bIntersects, pObj, uiChangeStamp
 // pdb locals: fTriParam2, fTriParam1, fLineParam, intersect, pRecord, v0, normal, v1
-int FUN_00eb8930_cls::NiOBBLeaf_FindIntersections(LocalVec3* origin, LocalVec3* dir, Rec* pick, unsigned char* bIntersects, Obj5* pObj, int uiChangeStamp)
+int NiOBBLeaf_View2::NiOBBLeaf_FindIntersections(LocalVec3* origin, LocalVec3* dir, Rec* pick, unsigned char* bIntersects, Obj5* pObj, int uiChangeStamp)
 {
     if (uiChangeStamp != m_88)
     {
@@ -863,7 +863,7 @@ int FUN_00eb8930_cls::NiOBBLeaf_FindIntersections(LocalVec3* origin, LocalVec3* 
     float u;
     float t;
     LocalVec3 point;
-    unsigned char ok = FUN_00eadb90(origin, dir, m_8c, m_90, m_94, flag, &point, &t, &u, &index);
+    unsigned char ok = NiCollisionUtils_IntersectTriangle(origin, dir, m_8c, m_90, m_94, flag, &point, &t, &u, &index);
     *bIntersects = ok;
     if (ok == 0)
         return 0;
@@ -876,7 +876,7 @@ int FUN_00eb8930_cls::NiOBBLeaf_FindIntersections(LocalVec3* origin, LocalVec3* 
         LocalVec3 ub = *m_90 - *m_8c;
         LocalVec3 wa = *m_94 - *m_8c;
         LocalVec3 cross = ub.Cross(wa);
-        cross.Unitize_004a0c10();
+        cross.NiPoint3_Unitize_2();
         memcpy(&n->m_28, &cross, sizeof(cross));
     }
     return 0;
@@ -1102,19 +1102,19 @@ struct S_eb6b90_Matrix
     {}
 };
 
-struct S_eb6b90_Transform
+struct NiTransform_View4 // src: XBOX_DEBUG_PDB 0x8396e810 (confidence: medium) (old: S_eb6b90_Transform)
 {
     S_eb6b90_Matrix m_kOrientation;
     NiPoint3 m_kTranslation;
     float m_fScale;
 
-    S_eb6b90_Transform()
+    NiTransform_View4()
     {}
-    void FUN_00a86bf0();
+    void NiTransform_MakeIdentity();
 };
 
 struct S_eb6b90_Root;
-struct S_eb6b90_Box
+struct NiOBBox_View5 // src: XBOX_RETAIL_PDB 0x82be3ca8 (old: S_eb6b90_Box)
 {
     NiPoint3 m_kCenterPosition;
     NiPoint3 m_akBasis[3];
@@ -1132,23 +1132,23 @@ struct S_eb6b90_Box
     {
         return m_akBasis[i];
     }
-    S_eb6b90_Box()
+    NiOBBox_View5()
     {
         m_pkTreeNode = 0;
     }
-    void NiOBBox_Transform(const S_eb6b90_Transform& xform);  // Transform
+    void NiOBBox_Transform(const NiTransform_View4& xform);  // Transform
 };
 
 struct S_eb6b90_Root;
 
 struct S_eb6b90_Payload
 {
-    S_eb6b90_Box m_kBoundsBox;
+    NiOBBox_View5 m_kBoundsBox;
     int unk80;
     int unk84;
     int unk88;
 };
-extern void* DAT_010f1b70;
+extern void* NiOBBLeaf_vftable; // src: EXE 0x010f1b70 (old: DAT_010f1b70)
 struct S_eb6b90_Node
 {
 
@@ -1201,11 +1201,11 @@ NiOBBLeaf::NiOBBLeaf(S_eb6b90_Root* pkRoot, unsigned short* pusTriList, NiPoint3
     kTargetCenter = (kP0 + kP1 + kMid) / 3.0f;
 
     akAxis[0] = kP1 - kP0;
-    akAxis[0].Unitize_004a0c10();
+    akAxis[0].NiPoint3_Unitize_2();
     akAxis[1] = kMid - kP0;
     float projection = akAxis[0] * akAxis[1];
     akAxis[1] -= projection * akAxis[0];
-    akAxis[1].Unitize_004a0c10();
+    akAxis[1].NiPoint3_Unitize_2();
     akAxis[2] = akAxis[0].Cross(akAxis[1]);
 
     NiPoint3 minCoord(0.0f, 0.0f, 0.0f);
@@ -1278,8 +1278,8 @@ NiOBBLeaf::NiOBBLeaf(S_eb6b90_Root* pkRoot, unsigned short* pusTriList, NiPoint3
     NiPoint3 kP2 = 0.5f * (maxCoord + minCoord);
     kTargetCenter += akAxis[0] * kP2.x + akAxis[1] * kP2.y + akAxis[2] * kP2.z;
 
-    S_eb6b90_Transform usIndex;
-    usIndex.FUN_00a86bf0();
+    NiTransform_View4 usIndex;
+    usIndex.NiTransform_MakeIdentity();
     payload.m_kBoundsBox.NiOBBox_Transform(usIndex);
 
     payload.m_kBoundsBox.m_pkTreeNode = pkRoot;
@@ -1459,10 +1459,11 @@ struct PhysObj_eb83b0
 
 // Computes the earliest collision time and contact point between two physical objects using their shapes, velocities, and duration.
 // @fnv 0x00eb83b0
+// src: XBOX_RETAIL_PDB 0x82be12f8
 // pdb: NiOBBLeaf::FindIntersection | NiOBBLeaf.obj | retail, call graph, high
 // pdb params: pVer0, pVer1, V, fDT, fTMin, pmin
 // pdb locals: edge1, N, iResult, edge0, fC
-int ComputeContactTime(PhysObj_eb83b0* pLeaf0, PhysObj_eb83b0* pLeaf1, float* fT, NiPoint3* p)
+int NiOBBLeaf_FindIntersection_2(PhysObj_eb83b0* pLeaf0, PhysObj_eb83b0* pLeaf1, float* fT, NiPoint3* p)
 {
     PhysObjInfo* pInfoA = pLeaf0->unk7c;
     float duration = pInfoA->duration;

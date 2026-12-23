@@ -93,17 +93,17 @@ class VATS
     TESBoundObject* pUnEquipWeapon; // src: XBOX_RETAIL_PDB +0x40 (old: m_pCurrentWeaponObject)
     ExtraDataList* pUnEquipExtra; // src: XBOX_RETAIL_PDB +0x44 (old: m_pWeaponExtraData)
     void Update(int mode, bool force);
-    float GetModeTimeMultiplier();
+    float GetPlayerUpdateMult();
     void QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback);
     void QueueAction(VATSCommand*);
-    void FUN_009c6c30(int, bool);
+    void NiPoint3Interpolator_CreateObject_2(int, bool);
     void ForceTargetKillShot(TESObjectREFR*, int);
     void UpdateVATSLight(Actor*);
     void ProcessVATSCommands();
     bool FUN_008256d0();
     Node* FUN_006815c0();
     void FUN_0063f7b0();
-    void RemoveCommandsForTarget(TESObjectREFR*);
+    void VATS_ClearTarget(TESObjectREFR*);
     bool IsMeleeCommand(VATSCommand*);
     bool VATS_GetLineOfSight(VATSCommand*);
     void UpdateMeleeAttack(VATSCommand*);
@@ -126,9 +126,9 @@ float BSTimer_QGlobalTimeMultiplierTarget();
 
 extern TimeGlobal g_timeGlobal;
 extern PlayerCharacter* g_thePlayer;
-extern VATS DAT_011f2250;
+extern VATS pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 extern bool DAT_011f21d0;
-extern SettingT_GameSettingCollection_ DAT_011cf374;
+extern SettingT_GameSettingCollection_ fVATSPlayerTimeUpdateMult; // src: XBOX_RETAIL_PDB 0x83016cd0 (old: DAT_011cf374)
 
 
 #include "../../../../include/bhkWorld.h"
@@ -149,18 +149,19 @@ void VATS::Update(int mode, bool force)
     if (mode == 2 && (force || !PlayerCharacter::UpdatePlayerStatus()))
     {
         reinterpret_cast<CameraPathManager*>(g_thePlayer)->SetCameraPathEnabled(false, 3);
-        DAT_011f2250.QuitVATSPlayback(false, true);
-        reinterpret_cast<BGSCameraShot*>(&DAT_011f2250)->ResetCameraShot();
-        reinterpret_cast<NiPoint3Interpolator*>(&DAT_011f2250)->CreateObject(0, true);
+        pVATS.QuitVATSPlayback(false, true);
+        reinterpret_cast<BGSCameraShot*>(&pVATS)->ResetCameraShot();
+        reinterpret_cast<NiPoint3Interpolator*>(&pVATS)->CreateObject(0, true);
         DAT_011f21d0 = true;
     }
     reinterpret_cast<PlayerCharacter*>(this)->fVATSTimer = 0.0f;
 }
 
 // @fnv 0x009c8cc0
+// src: XBOX_RETAIL_PDB 0x82735d68
 // pdb: VATS::GetPlayerUpdateMult | VATS.obj | retail, call graph (shared callers), high
 // pdb locals: fplayerUpdateMult
-float VATS::GetModeTimeMultiplier()
+float VATS::GetPlayerUpdateMult()
 {
     float multiplier = 1.0f;
     if (eMode == 4)
@@ -170,7 +171,7 @@ float VATS::GetModeTimeMultiplier()
         else if (pCamera && static_cast<CameraShotExtra*>(pCamera)->TESCombatStyle_GetTargetingFOV() > 0.0)
             multiplier = static_cast<CameraShotExtra*>(pCamera)->TESCombatStyle_GetTargetingFOV();
         else
-            multiplier = DAT_011cf374.Float()->f;
+            multiplier = fVATSPlayerTimeUpdateMult.Float()->f;
     }
     multiplier *= BSTimer_QGlobalTimeMultiplierTarget() / hkpCharacterContext::GetReferenceTimeStep();
     return multiplier;
@@ -183,12 +184,12 @@ typedef char _sizecheck_VATS_COMMAND[sizeof(VATSCommand) == 40 ? 1 : -1];
 #endif
 #line 173
 
-extern PlayerCharacter* DAT_011f21f0;
+extern PlayerCharacter* pVATSAttacker; // src: XBOX_RETAIL_PDB 0x8308ac24 (old: DAT_011f21f0)
 
 struct Animation;
 
 
-struct FUN_00498910_shell
+struct Animation_View58 // src: XBOX_RETAIL_PDB 0x822db120 (old: FUN_00498910_shell)
 {
     void Animation_SpecialIdleFree(bool, bool);
 };
@@ -212,7 +213,7 @@ void VATS::ProcessVATSCommands()
 {
     if (*(void**)((char*)this + 0x24))
     {
-        ((FUN_00498910_shell*)((const Actor*)DAT_011f21f0)->GetAnimation())->Animation_SpecialIdleFree(true, false);
+        ((Animation_View58*)((const Actor*)pVATSAttacker)->GetAnimation())->Animation_SpecialIdleFree(true, false);
         *(void**)((char*)this + 0x24) = 0;
     }
 
@@ -302,14 +303,14 @@ VATSCommand* MyList::VATS_GetLastAction()
 }
 
 float __cdecl bhkWorld_GetMaxPickTime();
-extern float DAT_012677c4;
-// Returns true when the pick count override is not active and FUN_009c8ef0() is less than DAT_012677c4; otherwise false.
+extern float bhkWorld_fCurrentPickTime; // src: XBOX_RETAIL_PDB 0x830fe294 (old: DAT_012677c4)
+// Returns true when the pick count override is not active and FUN_009c8ef0() is less than bhkWorld_fCurrentPickTime; otherwise false.
 // @fnv 0x009c8ea0
 // src: COMMUNITY 0x009c8ea0
 // pdb: bhkWorld::QPickTimeOverMax | VATS.obj | debug, object-file run extension, low
 bool __cdecl bhkWorld_GetPickTimeOverMax()
 {
-    return !bhkWorld::QPickCountOverride() ? bhkWorld_GetMaxPickTime() < DAT_012677c4 : false;
+    return !bhkWorld::QPickCountOverride() ? bhkWorld_GetMaxPickTime() < bhkWorld_fCurrentPickTime : false;
 }
 
 // @fnv 0x009c9900
@@ -318,15 +319,16 @@ void CameraShotExtra::SetByteAt76(unsigned char param_2)
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x76) = param_2;
 }
 
-struct FUN_009ca4a0
+struct VATS_COMMAND // src: XBOX_RETAIL_PDB 0x82736c30 (old: FUN_009ca4a0)
 {
     void VATS_COMMAND_Initialize();
-    FUN_009ca4a0();
+    VATS_COMMAND();
 };
 
 // @fnv 0x009ca4a0
+// src: XBOX_RETAIL_PDB 0x82736c30
 // pdb: VATS_COMMAND::VATS_COMMAND | VATS.obj | retail, call graph, high
-FUN_009ca4a0::FUN_009ca4a0()
+VATS_COMMAND::VATS_COMMAND()
 {
     VATS_COMMAND_Initialize();
 }
@@ -336,7 +338,7 @@ struct Helper62d0
     Helper62d0& operator=(void const*);
 };
 
-struct FUN_009d9ec0_shell
+struct PathingRequestLOS_View3 // src: XBOX_DEBUG_PDB 0x82db24f0 (old: FUN_009d9ec0_shell)
 {
     void AssignAtOffsetB0(void* p);
 };
@@ -344,7 +346,7 @@ struct FUN_009d9ec0_shell
 // @fnv 0x009d9ec0
 // pdb: PathingRequestLOS::SetLOSGridMap | CombatProcedureSearch.obj | debug, object-file gap fill, medium
 // pdb params: aspLOSGridMap
-void FUN_009d9ec0_shell::AssignAtOffsetB0(void* apValue)
+void PathingRequestLOS_View3::AssignAtOffsetB0(void* apValue)
 {
     ((Helper62d0*)((char*)this + 0xb0))->operator=(apValue);
 }
@@ -359,7 +361,7 @@ struct FUN_0063cfe0_Inner
     virtual void v5();
 };
 
-struct FUN_0063cfe0_shell
+struct TESClimate_View // src: XBOX_DEBUG_PDB 0x82834b90 (old: FUN_0063cfe0_shell)
 {
     char _pad_00[0x18];
     FUN_0063cfe0_Inner m_inner;
@@ -369,7 +371,7 @@ struct FUN_0063cfe0_shell
 // @fnv 0x0063cfe0
 // src: COMMUNITY 0x0063cfe0
 // pdb: TESClimate::GetNightSkyModel | Sky.obj | debug, upstream name already matches, high
-void FUN_0063cfe0_shell::TESClimate_GetNightSkyModel()
+void TESClimate_View::TESClimate_GetNightSkyModel()
 {
     m_inner.v5();
 }
@@ -432,7 +434,7 @@ class HitData
     int iRefCount; // src: XBOX_RETAIL_PDB +0x60 (old: BackgroundTask)
 
     HitData();
-    void ClearData_009b4dc0();
+    void HitData_ClearData();
     void SetFlag(int flag, bool val);
 };
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -441,7 +443,7 @@ typedef char HitDataSizeCheck[sizeof(HitData) == 0x64 ? 1 : -1];
 #endif
 #line 427
 
-void __cdecl SetContextInfo(HitData*, VATSCommand*);
+void __cdecl HitData_InitializeHitData_2(HitData*, VATSCommand*);
 
 
 // @fnv 0x009c8e00
@@ -454,7 +456,7 @@ void VATS::EvaluateCommand(VATSCommand* apCommand)
     {
         if (apCommand->bSuccess && apCommand->pTarget && !bhkWorld_GetPickTimeOverMax())
         {
-            if (!DAT_011f21f0->Actor_LineOfSight(1, (Actor*)apCommand->pTarget, 1, 0, 0))
+            if (!pVATSAttacker->Actor_LineOfSight(1, (Actor*)apCommand->pTarget, 1, 0, 0))
             {
                 apCommand->bSuccess = false;
             }
@@ -462,10 +464,10 @@ void VATS::EvaluateCommand(VATSCommand* apCommand)
 
         if (apCommand->m_pActionObject)
         {
-            apCommand->m_pActionObject->ClearData_009b4dc0();
+            apCommand->m_pActionObject->HitData_ClearData();
         }
 
-        SetContextInfo(apCommand->m_pActionObject, apCommand);
+        HitData_InitializeHitData_2(apCommand->m_pActionObject, apCommand);
     }
 }
 
@@ -473,7 +475,7 @@ struct NiLight;
 struct ShadowSceneLight;
 
 
-struct FUN_009c9a50_shell
+struct VATS_View7 // src: XBOX_RETAIL_PDB 0x827363b8 (old: FUN_009c9a50_shell)
 {
     char pad_00[0x34];
     GO m_34;
@@ -485,7 +487,7 @@ struct FUN_009c9a50_shell
 // src: XBOX_RETAIL_PDB 0x009c9a50
 // pdb: VATS::SetVATSLight | VATS.obj | retail, object-file gap fill, high
 // pdb params: apLight, abRemoveOld
-void FUN_009c9a50_shell::VATS_SetVATSLight(NiLight* apLight, bool abRemoveOld)
+void VATS_View7::VATS_SetVATSLight(NiLight* apLight, bool abRemoveOld)
 {
     if (abRemoveOld && m_34 != 0)
     {
@@ -502,7 +504,7 @@ void FUN_009c9a50_shell::VATS_SetVATSLight(NiLight* apLight, bool abRemoveOld)
 void* __cdecl operator new(unsigned int);
 
 
-struct FUN_009ca500_shell : public VATSCommand
+struct VATS_COMMAND_View4 : public VATSCommand // src: XBOX_RETAIL_PDB 0x82736038 (old: FUN_009ca500_shell)
 {
     void VATS_COMMAND_Initialize();
 };
@@ -510,7 +512,7 @@ struct FUN_009ca500_shell : public VATSCommand
 // @fnv 0x009ca500
 // src: XBOX_PDB 0x009ca500
 // pdb: VATS_COMMAND::Initialize | VATS.obj | retail, upstream name already matches, high
-void FUN_009ca500_shell::VATS_COMMAND_Initialize()
+void VATS_COMMAND_View4::VATS_COMMAND_Initialize()
 {
     eAction = 0x16;
     bSuccess = false;
@@ -550,18 +552,19 @@ void VATS::SetValue(int apProjectile)
     }
 }
 
-extern TESObjectREFR* DAT_011f21cc;
+extern TESObjectREFR* pVATSTarget; // src: XBOX_RETAIL_PDB 0x8308ac00 (old: DAT_011f21cc)
 
 
-// Clears DAT_011f21cc if it equals target, then walks the command list removing every command whose pTarget is target.
+// Clears pVATSTarget if it equals target, then walks the command list removing every command whose pTarget is target.
 // @fnv 0x009c9e90
+// src: XBOX_RETAIL_PDB 0x827376d8
 // pdb: VATS::ClearTarget | VATS.obj | debug, object-file gap fill, medium
 // pdb params: apRef
 // pdb locals: plist, plastlist, pcommand
-void VATS::RemoveCommandsForTarget(TESObjectREFR* target)
+void VATS::VATS_ClearTarget(TESObjectREFR* target)
 {
-    if (target == DAT_011f21cc)
-        DAT_011f21cc = 0;
+    if (target == pVATSTarget)
+        pVATSTarget = 0;
 
     BSSimpleList<VATSCommand*>* current = &commandList;
     BSSimpleList<VATSCommand*>* previous = 0;
@@ -643,19 +646,19 @@ class TemporaryEffect
     void SetProcessValue(float);
     void FUN_008c4640();
 };
-extern TemporaryEffect* DAT_011f21e8;
-extern TemporaryEffect* DAT_011f21ec;
+extern TemporaryEffect* pStranger; // src: XBOX_RETAIL_PDB 0x8308ac1c (old: DAT_011f21e8)
+extern TemporaryEffect* pMissFortune; // src: XBOX_RETAIL_PDB 0x8308ac20 (old: DAT_011f21ec)
 
-struct TIM_008b2010
+struct TESIdleManager_View // src: XBOX_RETAIL_PDB 0x82412240 (old: TIM_008b2010)
 {
-    TESIdleForm* FUN_00600950(PlayerCharacter*, TESObjectREFR*);
+    TESIdleForm* TESIdleManager_GetIdleToPlay(PlayerCharacter*, TESObjectREFR*);
 };
-extern TIM_008b2010* DAT_011cb6a0;
+extern TESIdleManager_View* pIdleManager; // src: XBOX_RETAIL_PDB 0x8306be50 (old: DAT_011cb6a0)
 
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting548;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting554;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting555;
+extern SettingT<GameSettingCollection> fVATSStrangerDistance; // src: XBOX_RETAIL_PDB 0x83016da8 (old: originalRuntimeFloatSetting548)
+extern SettingT<GameSettingCollection> fVATSH2HWarpDistanceMult; // src: XBOX_RETAIL_PDB 0x83016e14 (old: originalRuntimeFloatSetting554)
+extern SettingT<GameSettingCollection> fVATSMeleeWarpDistanceMult; // src: XBOX_RETAIL_PDB 0x83016e20 (old: originalRuntimeFloatSetting555)
 
 struct TESObjectWEAP;
 
@@ -675,7 +678,7 @@ void VATS::UpdateMeleeAttack(VATSCommand* apCommand)
 {
     if (apCommand->m_ucFirstActionCode)
     {
-        if ((TemporaryEffect*)DAT_011f21f0 == DAT_011f21e8 || (TemporaryEffect*)DAT_011f21f0 == DAT_011f21ec ||
+        if ((TemporaryEffect*)pVATSAttacker == pStranger || (TemporaryEffect*)pVATSAttacker == pMissFortune ||
             this->IsMeleeCommand(apCommand))
         {
             if (apCommand->pTarget)
@@ -683,65 +686,65 @@ void VATS::UpdateMeleeAttack(VATSCommand* apCommand)
                 float fDistance = 0.0f;
                 if (apCommand->m_bFirstActionFlag)
                 {
-                    fDistance = *originalRuntimeFloatSetting548.Float();
-                    if (DAT_011f21e8->GetAlphaMult() != 1.0)
+                    fDistance = *fVATSStrangerDistance.Float();
+                    if (pStranger->GetAlphaMult() != 1.0)
                     {
-                        DAT_011f21e8->SetProcessValue(1.0f);
-                        DAT_011f21e8->FUN_008c4640();
+                        pStranger->SetProcessValue(1.0f);
+                        pStranger->FUN_008c4640();
                         FalloutAudio_MysteriousStrangerAppears();
                     }
                 }
                 else if (apCommand->m_bFinalActionFlag)
                 {
-                    fDistance = *originalRuntimeFloatSetting548.Float();
-                    if (DAT_011f21ec->GetAlphaMult() != 1.0)
+                    fDistance = *fVATSStrangerDistance.Float();
+                    if (pMissFortune->GetAlphaMult() != 1.0)
                     {
-                        DAT_011f21ec->SetProcessValue(1.0f);
-                        DAT_011f21ec->FUN_008c4640();
+                        pMissFortune->SetProcessValue(1.0f);
+                        pMissFortune->FUN_008c4640();
                         FalloutAudio_MysteriousStrangerAppears();
                     }
                 }
                 else
                 {
                     fDistance =
-                        CombatUtilities_GetWeaponReach((Actor*)DAT_011f21f0, (int)((Actor*)DAT_011f21f0)->Actor_GetCurrentWeapon());
-                    if (!((Actor*)DAT_011f21f0)->Actor_GetCurrentWeapon())
+                        CombatUtilities_GetWeaponReach((Actor*)pVATSAttacker, (int)((Actor*)pVATSAttacker)->Actor_GetCurrentWeapon());
+                    if (!((Actor*)pVATSAttacker)->Actor_GetCurrentWeapon())
                     {
-                        fDistance *= *originalRuntimeFloatSetting554.Float();
+                        fDistance *= *fVATSH2HWarpDistanceMult.Float();
                     }
-                    else if (TESObjectWEAP_IsMeleeWeapon((TESObjectWEAP*)((Actor*)DAT_011f21f0)->Actor_GetCurrentWeapon()))
+                    else if (TESObjectWEAP_IsMeleeWeapon((TESObjectWEAP*)((Actor*)pVATSAttacker)->Actor_GetCurrentWeapon()))
                     {
-                        fDistance *= *originalRuntimeFloatSetting555.Float();
+                        fDistance *= *fVATSMeleeWarpDistanceMult.Float();
                     }
                 }
 
                 NiPoint3 targetPos;
-                if ((TemporaryEffect*)DAT_011f21f0 == DAT_011f21e8 || (TemporaryEffect*)DAT_011f21f0 == DAT_011f21ec)
+                if ((TemporaryEffect*)pVATSAttacker == pStranger || (TemporaryEffect*)pVATSAttacker == pMissFortune)
                 {
-                    ((TESObjectREFR*)DAT_011f21f0)->SetLocationOnReference(*((const TESObjectREFR*)g_thePlayer)->GetPos());
+                    ((TESObjectREFR*)pVATSAttacker)->SetLocationOnReference(*((const TESObjectREFR*)g_thePlayer)->GetPos());
                 }
 
-                if (BuildPathingRequest(DAT_011f21f0, apCommand->pTarget, fDistance, &targetPos))
+                if (BuildPathingRequest(pVATSAttacker, apCommand->pTarget, fDistance, &targetPos))
                 {
-                    ((Actor*)DAT_011f21f0)->SetPos(&targetPos);
-                    reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*)>((*reinterpret_cast<void***>(DAT_011f21f0))[0xB0])((Actor*)DAT_011f21f0, apCommand->pTarget);
-                    if (g_thePlayer == DAT_011f21f0 && !this->VATS_GetLineOfSight(apCommand))
+                    ((Actor*)pVATSAttacker)->SetPos(&targetPos);
+                    reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*)>((*reinterpret_cast<void***>(pVATSAttacker))[0xB0])((Actor*)pVATSAttacker, apCommand->pTarget);
+                    if (g_thePlayer == pVATSAttacker && !this->VATS_GetLineOfSight(apCommand))
                     {
-                        ((Actor*)DAT_011f21f0)->SetPos(((const TESObjectREFR*)apCommand->pTarget)->GetPos());
-                        reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*)>((*reinterpret_cast<void***>(DAT_011f21f0))[0xB0])((Actor*)DAT_011f21f0, apCommand->pTarget);
+                        ((Actor*)pVATSAttacker)->SetPos(((const TESObjectREFR*)apCommand->pTarget)->GetPos());
+                        reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*)>((*reinterpret_cast<void***>(pVATSAttacker))[0xB0])((Actor*)pVATSAttacker, apCommand->pTarget);
                     }
                 }
                 else
                 {
-                    ((Actor*)DAT_011f21f0)->SetPos(((const TESObjectREFR*)apCommand->pTarget)->GetPos());
-                    reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*)>((*reinterpret_cast<void***>(DAT_011f21f0))[0xB0])((Actor*)DAT_011f21f0, apCommand->pTarget);
+                    ((Actor*)pVATSAttacker)->SetPos(((const TESObjectREFR*)apCommand->pTarget)->GetPos());
+                    reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*)>((*reinterpret_cast<void***>(pVATSAttacker))[0xB0])((Actor*)pVATSAttacker, apCommand->pTarget);
                 }
 
-                ((ThisStub*)((TESObjectREFR*)DAT_011f21f0)->GetAnimData())->Animation_UpdateSceneGraphNoController();
+                ((ThisStub*)((TESObjectREFR*)pVATSAttacker)->GetAnimData())->Animation_UpdateSceneGraphNoController();
             }
         }
 
-        this->pMeleeAttack = DAT_011cb6a0->FUN_00600950(DAT_011f21f0, apCommand->pTarget);
+        this->pMeleeAttack = pIdleManager->TESIdleManager_GetIdleToPlay(pVATSAttacker, apCommand->pTarget);
         if (this->pMeleeAttack)
         {
             if (this->pMeleeAttack->GetFlagsMasked() != 4)
@@ -770,20 +773,20 @@ struct FloatGlobal9c9
 };
 
 
-NiPoint3 NiPoint3_TransformByMatrix3(NiPoint3 const& krValue, float const* pafMatrix);
+NiPoint3 OperatorMultiply_2(NiPoint3 const& krValue, float const* pafMatrix);
 float LinearInterpolate(float a, float b, float c, float d, float e);
-float BSMAX_00404010(float a, float b);
+float BSMAX_2(float a, float b);
 float BSMIN(float a, float b);
 
 extern Actor* g_pkPlayer9c9;
-extern FloatGlobal9c9 DAT_011f2304;
-extern FloatGlobal9c9 DAT_011f222c;
-extern FloatGlobal9c9 DAT_011f220c;
-extern FloatGlobal9c9 DAT_011f2200;
-extern FloatGlobal9c9 DAT_011f2298;
-extern SettingT_GameSettingCollection_ DAT_011f22cc;
-extern SettingT_GameSettingCollection_ DAT_011f22a8;
-extern SettingT_GameSettingCollection_ DAT_011f21f4;
+extern FloatGlobal9c9 VATS_fVATSLightAngle; // src: XBOX_RETAIL_PDB 0x8302dd90 (old: DAT_011f2304)
+extern FloatGlobal9c9 VATS_fVATSLightDistance; // src: XBOX_RETAIL_PDB 0x8302dd9c (old: DAT_011f222c)
+extern FloatGlobal9c9 VATS_fVATSLightElevation; // src: XBOX_RETAIL_PDB 0x8302dda8 (old: DAT_011f220c)
+extern FloatGlobal9c9 VATS_fVATSLightLevelMax; // src: XBOX_RETAIL_PDB 0x8302dd84 (old: DAT_011f2200)
+extern FloatGlobal9c9 VATS_fVATSLightLevelMin; // src: XBOX_RETAIL_PDB 0x8302dd78 (old: DAT_011f2298)
+extern SettingT_GameSettingCollection_ VATS_fVatsLightColorB; // src: XBOX_RETAIL_PDB 0x8302ddcc (old: DAT_011f22cc)
+extern SettingT_GameSettingCollection_ VATS_fVatsLightColorG; // src: XBOX_RETAIL_PDB 0x8302ddc0 (old: DAT_011f22a8)
+extern SettingT_GameSettingCollection_ VATS_fVatsLightColorR; // src: XBOX_RETAIL_PDB 0x8302ddb4 (old: DAT_011f21f4)
 
 }  // namespace fnv_009c9ae0
 
@@ -809,17 +812,17 @@ void VATS::UpdateVATSLight(Actor* apVictim)
 
                     // The 36-byte rotation uses the shared matrix; 0x004a0c90 is its Z rotation helper.
                     NiMatrix3 kRotX;
-                    kRotX.MakeZRotation(DAT_011f2304.FUN_00450410());
+                    kRotX.MakeZRotation(VATS_fVATSLightAngle.FUN_00450410());
 
                     aKDir.Unitize();
-                    aKDir = NiPoint3_TransformByMatrix3(aKDir, (float const*)&kRotX);
-                    aKDir *= DAT_011f222c.FUN_00450410();
+                    aKDir = OperatorMultiply_2(aKDir, (float const*)&kRotX);
+                    aKDir *= VATS_fVATSLightDistance.FUN_00450410();
 
                     kCenter5 = kCenter5 + aKDir;
-                    kCenter5.z += DAT_011f220c.FUN_00450410();
+                    kCenter5.z += VATS_fVATSLightElevation.FUN_00450410();
 
-                    NiPoint3 kOffset5(DAT_011f21f4.Float()->f, DAT_011f22a8.Float()->f,
-                                      DAT_011f22cc.Float()->f);
+                    NiPoint3 kOffset5(VATS_fVatsLightColorR.Float()->f, VATS_fVatsLightColorG.Float()->f,
+                                      VATS_fVatsLightColorB.Float()->f);
 
                     int iOutVal = 0;
                     float fA9 = 0.0f;
@@ -834,15 +837,15 @@ void VATS::UpdateVATSLight(Actor* apVictim)
 
                     float fRadiusTmp;
                     float _fRange = BSMIN(
-                        1.0f, BSMAX_00404010(0.0f, LinearInterpolate(1.0f, 0.0f, DAT_011f2298.FUN_00450410(),
-                                                                   DAT_011f2200.FUN_00450410(), fScaleTmp)));
+                        1.0f, BSMAX_2(0.0f, LinearInterpolate(1.0f, 0.0f, VATS_fVATSLightLevelMin.FUN_00450410(),
+                                                                   VATS_fVATSLightLevelMax.FUN_00450410(), fScaleTmp)));
 
                     kOffset5 *= _fRange;
 
                     fRadiusTmp = (kCenter5 - (const NiPoint3&)((const NiAVObject*)apVictim->GetNiNode())->NiAVObject_GetWorldBound().GetNavMeshData()).Length() * 2.0f;
 
                     reinterpret_cast<LightTarget9c9*>(spVATSLight.operator->())->ShadowSceneLight_GetLight()->NiAVObject_SetWorldTranslate(&kCenter5);
-                    reinterpret_cast<LightTarget9c9*>(spVATSLight.operator->())->ShadowSceneLight_GetLight()->FUN_0050dd50((const ::NiPoint3&)NiPoint3(fRadiusTmp, 0.0f, 0.0f));
+                    reinterpret_cast<LightTarget9c9*>(spVATSLight.operator->())->ShadowSceneLight_GetLight()->NiLight_SetSpecularColor((const ::NiPoint3&)NiPoint3(fRadiusTmp, 0.0f, 0.0f));
                     ((NiPointLight*)reinterpret_cast<LightTarget9c9*>(spVATSLight.operator->())->ShadowSceneLight_GetLight())->SetEffectColor((const ::NiPoint3&)kOffset5);
                     reinterpret_cast<LightTarget9c9*>(spVATSLight.operator->())->ShadowSceneLight_GetLight()->SetAppCulled(false);
                 }
@@ -873,9 +876,9 @@ struct CmdList9c9
 // pdb locals: startingPos, pcommand, endingPos, delta, flength
 NiPoint3 CmdList9c9::VATS_GetTargetPercentagePos(float afPercentage)
 {
-    NiPoint3 kPlayerPos = (const NiPoint3&)((TESObjectREFR*)DAT_011f21f0)->Get3D()->NiAVObject_GetWorldBound().GetNavMeshData();
+    NiPoint3 kPlayerPos = (const NiPoint3&)((TESObjectREFR*)pVATSAttacker)->Get3D()->NiAVObject_GetWorldBound().GetNavMeshData();
     Cmd9c9* pkCmd = *FUN_006815c0();
-    if ((pkCmd && pkCmd->m_pkTarget) || DAT_011f21cc)
+    if ((pkCmd && pkCmd->m_pkTarget) || pVATSTarget)
     {
         NiPoint3 kTarget = NiPoint3::ZERO;
         if (pkCmd && pkCmd->m_pkTarget)
@@ -885,36 +888,36 @@ NiPoint3 CmdList9c9::VATS_GetTargetPercentagePos(float afPercentage)
             else
                 kTarget = *(const NiPoint3*)((const TESObjectREFR*)pkCmd->m_pkTarget)->GetPos();
         }
-        else if (DAT_011f21cc)
+        else if (pVATSTarget)
         {
-            if (((TESObjectREFR*)DAT_011f21cc)->GetNiNode())
-                kTarget = (const NiPoint3&)((const NiAVObject*)((TESObjectREFR*)DAT_011f21cc)->GetNiNode())->NiAVObject_GetWorldBound().GetNavMeshData();
+            if (((TESObjectREFR*)pVATSTarget)->GetNiNode())
+                kTarget = (const NiPoint3&)((const NiAVObject*)((TESObjectREFR*)pVATSTarget)->GetNiNode())->NiAVObject_GetWorldBound().GetNavMeshData();
             else
-                kTarget = *(const NiPoint3*)((const TESObjectREFR*)DAT_011f21cc)->GetPos();
+                kTarget = *(const NiPoint3*)((const TESObjectREFR*)pVATSTarget)->GetPos();
         }
         NiPoint3 kDirection = kTarget.SubtractIntoVector(kPlayerPos);
         float fScaleMultiplier = kDirection.FUN_00457910();
-        kPlayerPos.ComputeValue_0063c8a0(kDirection.ApplyScaled(fScaleMultiplier).ApplyScaled(afPercentage).ProcessAndReturnValue_0053d280(100.0f));
+        kPlayerPos.ComputeValue_0063c8a0(kDirection.ApplyScaled(fScaleMultiplier).ApplyScaled(afPercentage).NiPoint3_OperatorDivide(100.0f));
     }
     return kPlayerPos;
 }
 }  // namespace fnv_009c9fe0
 
-struct FUN_009c95e0_AnimGroup
+struct TESAnimGroup_View4 // src: XBOX_DEBUG_PDB 0x825acbf8 (old: FUN_009c95e0_AnimGroup)
 {
-    bool FUN_004937c0();
-    bool FUN_004937e0();
+    bool TESAnimGroup_IsAimAction();
+    bool TESAnimGroup_IsAttackAction();
 };
-struct FUN_009c95e0_Seq
+struct BSAnimGroupSequence_View11 // src: XBOX_DEBUG_PDB 0x825a7d20 (old: FUN_009c95e0_Seq)
 {
-    FUN_009c95e0_AnimGroup* GetAnimGroup();
+    TESAnimGroup_View4* GetAnimGroup();
 };
-struct FUN_009c95e0_Anim
+struct Animation_View14 // src: XBOX_DEBUG_PDB 0x825a9dd0 (old: FUN_009c95e0_Anim)
 {
-    FUN_009c95e0_Seq* Animation_GetCurrentSequence(int a);
+    BSAnimGroupSequence_View11* Animation_GetCurrentSequence(int a);
     int GetSlotValue(int a);
 };
-extern SettingT_GameSettingCollection_ DAT_011cf81c;
+extern SettingT_GameSettingCollection_ iVATSCameraHitDist; // src: XBOX_RETAIL_PDB 0x83016d00 (old: DAT_011cf81c)
 
 extern int xiShotIndex;
 
@@ -927,12 +930,12 @@ void VATS::HandleCommand(VATSCommand* command)
 {
     if (IsMeleeCommand(command))
     {
-        FUN_009c95e0_Anim* animation = (FUN_009c95e0_Anim*)((const Actor*)DAT_011f21f0)->GetAnimation();
+        Animation_View14* animation = (Animation_View14*)((const Actor*)pVATSAttacker)->GetAnimation();
         if (xiShotIndex == 0)
         {
-            FUN_009c95e0_Seq* sequence = animation->Animation_GetCurrentSequence(4);
-            if (!sequence || (sequence->GetAnimGroup()->FUN_004937c0() && command->m_ucFirstActionCode == 0) ||
-                (sequence->GetAnimGroup()->FUN_004937e0() && animation->GetSlotValue(4) >= 1))
+            BSAnimGroupSequence_View11* sequence = animation->Animation_GetCurrentSequence(4);
+            if (!sequence || (sequence->GetAnimGroup()->TESAnimGroup_IsAimAction() && command->m_ucFirstActionCode == 0) ||
+                (sequence->GetAnimGroup()->TESAnimGroup_IsAttackAction() && animation->GetSlotValue(4) >= 1))
             {
                 xiShotIndex = 2;
             }
@@ -970,12 +973,12 @@ void VATS::HandleCommand(VATSCommand* command)
         else
         {
             NiPoint3 ptOffset = *static_cast<const TESObjectREFR*>(command->pTarget)->GetPos() - *reinterpret_cast<const TESObjectREFR*>(pFirstProjectile)->GetPos();
-            if (ptOffset.Length() < *DAT_011cf81c.Setting_Int() + command->pTarget->GetMaximum().y)
+            if (ptOffset.Length() < *iVATSCameraHitDist.Setting_Int() + command->pTarget->GetMaximum().y)
                 xiShotIndex = 2;
             else if (pLastProjectile)
             {
                 ptOffset = *static_cast<const TESObjectREFR*>(command->pTarget)->GetPos() - *reinterpret_cast<const TESObjectREFR*>(pLastProjectile)->GetPos();
-                if (ptOffset.Length() < *DAT_011cf81c.Setting_Int() + command->pTarget->GetMaximum().y)
+                if (ptOffset.Length() < *iVATSCameraHitDist.Setting_Int() + command->pTarget->GetMaximum().y)
                     xiShotIndex = 2;
             }
         }
@@ -985,9 +988,9 @@ void VATS::HandleCommand(VATSCommand* command)
 }
 
 
-struct VatsCmd_ca2c0 : public VATSCommand
+struct VATS_COMMAND_View5 : public VATSCommand // src: XBOX_RETAIL_PDB 0x82736c30 (old: VatsCmd_ca2c0)
 {
-    VatsCmd_ca2c0();
+    VATS_COMMAND_View5();
 };
 
 
@@ -1000,7 +1003,7 @@ struct VatsCmd_ca2c0 : public VATSCommand
 void VATS::ForceTargetKillShot(TESObjectREFR* apTarget, int eDamageLimb)
 {
     QuitVATSPlayback(false, false);
-    VATSCommand* cmd = new VatsCmd_ca2c0();
+    VATSCommand* cmd = new VATS_COMMAND_View5();
     cmd->eAction = 0x12;
     cmd->bSuccess = true;
     cmd->pTarget = apTarget;
@@ -1015,16 +1018,16 @@ void VATS::ForceTargetKillShot(TESObjectREFR* apTarget, int eDamageLimb)
         cmd->m_pActionObject->pWeapon = weapon;
     }
     cmd->m_pActionObject->SetFlag(0x10, true);
-    DAT_011f21f0 = g_thePlayer;
+    pVATSAttacker = g_thePlayer;
     QueueAction(cmd);
-    FUN_009c6c30(4, false);
+    NiPoint3Interpolator_CreateObject_2(4, false);
 }
 
-extern SettingT_GameSettingCollection_ g_011ce7e4;
+extern SettingT_GameSettingCollection_ iVATSStrangerMaxHP; // src: XBOX_RETAIL_PDB 0x83016dcc (old: g_011ce7e4)
 
 class TemporaryEffect;
-extern TemporaryEffect* DAT_011f21e8;
-extern TemporaryEffect* DAT_011f21ec;
+extern TemporaryEffect* pStranger; // src: XBOX_RETAIL_PDB 0x8308ac1c (old: DAT_011f21e8)
+extern TemporaryEffect* pMissFortune; // src: XBOX_RETAIL_PDB 0x8308ac20 (old: DAT_011f21ec)
 void __cdecl FUN_004d5c60(int);
 
 
@@ -1053,7 +1056,7 @@ void VATS::FreeHeadAction()
         FUN_0063f7b0();
         if (pMeleeAttack)
         {
-            ((FUN_00498910_shell*)((const Actor*)DAT_011f21f0)->GetAnimation())->Animation_SpecialIdleFree(true, false);
+            ((Animation_View58*)((const Actor*)pVATSAttacker)->GetAnimation())->Animation_SpecialIdleFree(true, false);
             pMeleeAttack = 0;
         }
         while (!FUN_008256d0())
@@ -1068,7 +1071,7 @@ void VATS::FreeHeadAction()
                 }
                 else if (pCmd->m_bFirstActionFlag)
                 {
-                    if (((TESObjectREFR*)pCmd->pTarget)->GetHealth() > *g_011ce7e4.Setting_Int())
+                    if (((TESObjectREFR*)pCmd->pTarget)->GetHealth() > *iVATSStrangerMaxHP.Setting_Int())
                     {
                         bRemove = true;
                     }
@@ -1087,12 +1090,12 @@ void VATS::FreeHeadAction()
         }
         if (pCmd && pCmd->m_bFirstActionFlag)
         {
-            DAT_011f21f0 = (PlayerCharacter*)DAT_011f21e8;
+            pVATSAttacker = (PlayerCharacter*)pStranger;
             FUN_004d5c60(25);
         }
         if (pCmd && pCmd->m_bFinalActionFlag)
         {
-            DAT_011f21f0 = (PlayerCharacter*)DAT_011f21ec;
+            pVATSAttacker = (PlayerCharacter*)pMissFortune;
             FUN_004d5c60(28);
         }
     }
@@ -1102,10 +1105,10 @@ struct CameraDisplayManager
 {
     void __thiscall PlayerCharacter_SetFirstPerson(bool);
 };
-extern CameraDisplayManager* DAT_011dea3c;
-extern unsigned char DAT_011f21d3;
+extern CameraDisplayManager* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern unsigned char bVATSDelay3rdPerson; // src: XBOX_RETAIL_PDB 0x8308ac07 (confidence: medium) (old: DAT_011f21d3)
 
-// Advances the camera shot list past the current shot, updates m_fCameraDuration, and notifies the display manager or sets DAT_011f21d3.
+// Advances the camera shot list past the current shot, updates m_fCameraDuration, and notifies the display manager or sets bVATSDelay3rdPerson.
 // @fnv 0x009c9920
 // src: XBOX_PDB 0x009c9920
 // pdb: VATS::UseNextCamera | VATS.obj | retail, upstream name already matches, high
@@ -1136,11 +1139,11 @@ bool __thiscall VATS::UseNextCamera()
         }
         if (pCamera && static_cast<CameraShotExtra*>(pCamera)->BGSCameraShot_IsFirstPerson())
         {
-            DAT_011dea3c->PlayerCharacter_SetFirstPerson(true);
+            crt_pPlayer->PlayerCharacter_SetFirstPerson(true);
         }
         else
         {
-            DAT_011f21d3 = 1;
+            bVATSDelay3rdPerson = 1;
         }
         found = true;
     }

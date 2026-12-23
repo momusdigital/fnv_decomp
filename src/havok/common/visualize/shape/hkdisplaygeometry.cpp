@@ -21,36 +21,37 @@ struct S_00da2560_Router
 };
 S_00da2560_Router* hkMemoryRouter_getInstance();
 
-struct S_00da2560_Member
+struct hkGeometry_View5 // src: XBOX_RETAIL_PDB 0x829a7b50 (old: S_00da2560_Member)
 {
-    ~S_00da2560_Member() throw()
+    ~hkGeometry_View5() throw()
     {
-        FUN_00cce530();
+        hkGeometry_Destructor();
     }
-    void FUN_00cce530() throw();
+    void hkGeometry_Destructor() throw();
     void operator delete(void* p)
     {
         hkMemoryRouter_getInstance()->heap().ReleaseBlock(p, 0x18);
     }
 };
 
-struct S_00da2560_Base
+struct hkBaseObject_View8 // src: EXE 0x0102e388 (old: S_00da2560_Base)
 {
     int unk4;
-    virtual ~S_00da2560_Base() throw()
+    virtual ~hkBaseObject_View8() throw()
     {}
 };
 
-struct FUN_00da2560 : S_00da2560_Base
+struct hkDisplayGeometry_View : hkBaseObject_View8 // src: EXE 0x010ce2b4 (old: FUN_00da2560)
 {
-    S_00da2560_Member* m_8;
-    virtual ~FUN_00da2560() throw();
+    hkGeometry_View5* m_8;
+    virtual ~hkDisplayGeometry_View() throw();
 };
 
 // Destructor deletes the m_8 member object and clears the pointer.
 // @fnv 0x00da2560
+// src: XBOX_RETAIL_PDB 0x82a9a770
 // pdb: hkDisplayGeometry::~hkDisplayGeometry | hkDisplayGeometry.obj | retail, call graph (shared callers), high
-FUN_00da2560::~FUN_00da2560() throw()
+hkDisplayGeometry_View::~hkDisplayGeometry_View() throw()
 {
     if (m_8)
     {

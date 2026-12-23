@@ -29,17 +29,17 @@ void SpeedTreeLodData::CLeafGeometry_Invalidate()
     }
 }
 
-struct FUN_00b28440_Class
+struct CVec3_View2 // src: XBOX_DEBUG_PDB 0x8306bc68 (old: FUN_00b28440_Class)
 {
     float x;
     float y;
     float z;
-    FUN_00b28440_Class& Scale(float scale);
+    CVec3_View2& Scale(float scale);
 };
 
 // Multiplies the x, y and z components by scale and returns a reference to this object.
 // @fnv 0x00b28440
-FUN_00b28440_Class& FUN_00b28440_Class::Scale(float scale)
+CVec3_View2& CVec3_View2::Scale(float scale)
 {
     x *= scale;
     y *= scale;
@@ -47,7 +47,7 @@ FUN_00b28440_Class& FUN_00b28440_Class::Scale(float scale)
     return *this;
 }
 
-struct FUN_00b27870_Class
+struct CLeafGeometry_View3 // src: XBOX_RETAIL_PDB 0x828365f8 (old: FUN_00b27870_Class)
 {
     unsigned char m_bValueAt00;
     unsigned char m_auiShapeKeys[7];
@@ -67,7 +67,7 @@ void* __cdecl _memmove(void* dest, const void* src, unsigned int count);
 // pdb: CLeafGeometry::GetLeafBillboardTable | LeafGeometry.obj | debug, object-file gap fill, medium
 // pdb params: nEntryCount
 // pdb locals: pTable, nLodSize
-const float* FUN_00b27870_Class::CopyLodData(unsigned int& auiOffset)
+const float* CLeafGeometry_View3::CopyLodData(unsigned int& auiOffset)
 {
     float* pSearchEntries = m_pCopiedLodData;
     int nLodSize = m_usValue * m_usValueAt08 * 2 * 4 * 4;
@@ -85,7 +85,7 @@ const float* FUN_00b27870_Class::CopyLodData(unsigned int& auiOffset)
 extern "C" bool CSpeedTreeRT_GetTextureFlip();
 extern const float DAT_01012054;
 
-struct FUN_00b28720_Class
+struct CLeafGeometry_View4 // src: XBOX_RETAIL_PDB 0x828368a0 (old: FUN_00b28720_Class)
 {
     int unk00;
     int unk04;
@@ -103,7 +103,7 @@ struct FUN_00b28720_Class
 // pdb: CLeafGeometry::SetTextureCoords | LeafGeometry.obj | retail, call graph, high
 // pdb params: nLeafMapIndex, pTexCoords
 // pdb locals: pEntry, fSign
-void FUN_00b28720_Class::CLeafGeometry_SetTextureCoords(int nLeafMapIndex, const float* pTexCoords)
+void CLeafGeometry_View4::CLeafGeometry_SetTextureCoords(int nLeafMapIndex, const float* pTexCoords)
 {
     if (m_pLeafTable && pTexCoords)
     {
@@ -198,7 +198,7 @@ struct TreeLodData
 };
 }
 
-struct FUN_00b28e40_Class
+struct CLeafGeometry_View5 // src: XBOX_RETAIL_PDB 0x828369b0 (old: FUN_00b28e40_Class)
 {
     struct SpeedTreeGeometryRecord
     {
@@ -230,7 +230,7 @@ struct FUN_00b28e40_Class
 // pdb: CLeafGeometry::SmallUpdate | LeafGeometry.obj | retail, object-file run extension, high
 // pdb params: sGeometry, usLodLevel, fAzimuth, fPitch, fSizeIncreaseFactor
 // pdb locals: pLod
-void FUN_00b28e40_Class::CLeafGeometry_SmallUpdate(CSpeedTreeRT::TreeLodData::TreeLodEntry& sGeometry,
+void CLeafGeometry_View5::CLeafGeometry_SmallUpdate(CSpeedTreeRT::TreeLodData::TreeLodEntry& sGeometry,
                                             unsigned short usLodLevel, float fAzimuth, float fPitch,
                                             float fSizeIncreaseFactor)
 {

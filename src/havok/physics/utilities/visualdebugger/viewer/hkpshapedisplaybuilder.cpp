@@ -50,21 +50,21 @@ struct S_00ddfcd0_Array
     {}
 };
 
-struct S_00ddfcd0_Obj : S_00ddfcd0_RefObj
+struct hkpUserShapeDisplayBuilder : S_00ddfcd0_RefObj // src: EXE 0x010d80a4 (old: S_00ddfcd0_Obj)
 {
     S_00ddfcd0_Array m_ppData;
-    S_00ddfcd0_Obj() throw()
+    hkpUserShapeDisplayBuilder() throw()
     {}
-    virtual ~S_00ddfcd0_Obj() throw();
+    virtual ~hkpUserShapeDisplayBuilder() throw();
 };
 
-// Allocates and constructs a new S_00ddfcd0_Obj through the router's heap and returns it as a S_00ddfcd0_RefObj pointer.
+// Allocates and constructs a new hkpUserShapeDisplayBuilder through the router's heap and returns it as a S_00ddfcd0_RefObj pointer.
 // @fnv 0x00ddfcd0
 // src: XBOX_PDB 0x00ddfcd0
 // pdb: hkpUserShapeDisplayBuildercreate | hkpShapeDisplayBuilder.obj | retail, upstream name already matches, high
 S_00ddfcd0_RefObj* hkpUserShapeDisplayBuildercreate()
 {
-    return new S_00ddfcd0_Obj;
+    return new hkpUserShapeDisplayBuilder;
 }
 
 struct HkArrayRaw
@@ -101,12 +101,12 @@ struct HkDisplayConvexObj
     unsigned short m_u04;
     unsigned short unk06;
 
-    HkDisplayConvexObj* FUN_00de1d20(HkArrayPairBlock* a1);
+    HkDisplayConvexObj* hkDisplayConvex_Constructor(HkArrayPairBlock* a1);
 };
 
-void __cdecl FUN_00c90940(HkAllocator* mem, HkArrayRaw* array, int sizeElem);
+void __cdecl hkArrayUtil__reserveMore(HkAllocator* mem, HkArrayRaw* array, int sizeElem);
 
-struct FUN_00ddfc30_cls
+struct hkpShapeDisplayBuilder_View2 // src: XBOX_RETAIL_PDB 0x82ae4038 (old: FUN_00ddfc30_cls)
 {
     int unk00;
     int unk04;
@@ -122,7 +122,7 @@ struct FUN_00ddfc30_cls
 // src: HAVOK_LIB 0x00ddfc30
 // pdb: hkpShapeDisplayBuilder::getCurrentRawGeometry | hkpShapeDisplayBuilder.obj | retail, upstream name already matches, high
 // pdb params: displayGeometries
-HkDisplayConvexObj* FUN_00ddfc30_cls::hkpShapeDisplayBuilder_getCurrentRawGeometry(HkArrayRaw* displayGeometries)
+HkDisplayConvexObj* hkpShapeDisplayBuilder_View2::hkpShapeDisplayBuilder_getCurrentRawGeometry(HkArrayRaw* displayGeometries)
 {
     int zero = 0;
     if (m_pConvex == (HkDisplayConvexObj*)zero)
@@ -146,12 +146,12 @@ HkDisplayConvexObj* FUN_00ddfc30_cls::hkpShapeDisplayBuilder_getCurrentRawGeomet
         pHolder = (HkAllocHolder*)hkMemoryRouter_getInstance();
         mem = pHolder->m_pAllocator->Alloc(0x60);
         ((HkDisplayConvexObj*)mem)->m_u04 = 0x60;
-        m_pConvex = ((HkDisplayConvexObj*)mem)->FUN_00de1d20(pBlock);
+        m_pConvex = ((HkDisplayConvexObj*)mem)->hkDisplayConvex_Constructor(pBlock);
 
         pHolder = (HkAllocHolder*)hkMemoryRouter_getInstance();
         if (displayGeometries->m_iArrayLength == (int)(displayGeometries->m_uCapFlags & 0x3fffffffu))
         {
-            FUN_00c90940(pHolder->m_pAllocator, displayGeometries, 4);
+            hkArrayUtil__reserveMore(pHolder->m_pAllocator, displayGeometries, 4);
         }
         int idx = displayGeometries->m_iArrayLength;
         HkDisplayConvexObj** pArrayData = (HkDisplayConvexObj**)displayGeometries->m_pData;

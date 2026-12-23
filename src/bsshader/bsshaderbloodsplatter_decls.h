@@ -33,7 +33,7 @@ void ConfigureBeamStage(BeamStage*, unsigned int, unsigned int, unsigned int, bo
 #include "../../include/_D3DXMACRO.h"
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 extern "C" int __cdecl sprintf_s(char*, unsigned int, const char*, ...);
-extern NiD3DPass* DAT_0126f74c;
+extern NiD3DPass* NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
 FNV_STATIC_ASSERT(offsetof(NiD3DPass, m_uiCurrentStage) == 0x14);
 FNV_STATIC_ASSERT(offsetof(NiD3DPass, m_pkRenderStateGroup) == 0x30);
 FNV_STATIC_ASSERT(offsetof(NiD3DPass, m_spPixelShader) == 0x44);

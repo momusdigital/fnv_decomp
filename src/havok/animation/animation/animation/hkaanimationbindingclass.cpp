@@ -22,12 +22,13 @@ struct Record
     int unk00;
     unsigned short value;
     void hkaAnimationBinding_dtor();
-    Record* FUN_00dfea70(unsigned int flags);
+    Record* hkaAnimationBinding_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls ClearReferences, and if flags has bit 1 set, notifies the manager from FUN_00c85750 with this record and its value; returns this.
 // @fnv 0x00dfea70
+// src: XBOX_RETAIL_PDB 0x82b04a40
 // pdb: hkaAnimationBinding::`scalar deleting destructor' | hkaAnimationBindingClass.obj | retail, vtable slot, high
-Record* Record::FUN_00dfea70(unsigned int flags)
+Record* Record::hkaAnimationBinding_ScalarDeletingDestructor(unsigned int flags)
 {
     hkaAnimationBinding_dtor();
     if (flags & 1)
@@ -61,10 +62,10 @@ struct ReclaimState
     unsigned int m_24;  // 0x24
 };
 
-extern char DAT_0102e388;
+extern char hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 struct CalleeA
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct CalleeB
 {
@@ -100,9 +101,9 @@ void Record::hkaAnimationBinding_dtor()
     void* p = *(void* volatile*)&pState->unk0c;
     if (p != 0)
     {
-        reinterpret_cast<CalleeA*>(p)->FUN_00c905b0();
+        reinterpret_cast<CalleeA*>(p)->hkReferencedObject_removeReference();
     }
     pState->unk0c = 0;
     reinterpret_cast<CalleeB*>(&pState->unk08)->Object_UpdateFields_00cb0c00();
-    pState->vptr = (void*)&DAT_0102e388;
+    pState->vptr = (void*)&hkBaseObject_vftable;
 }

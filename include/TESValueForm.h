@@ -44,9 +44,9 @@ public:
 
     void CopyComponent(BaseFormComponent* apCopyFC);
     unsigned short GetFlaggedDataSize(unsigned int aiFlags);
-    void SaveGame_0048e9e0(unsigned int flags);
-    void LoadGame_0048ea10(unsigned int a, unsigned int b);
-    void SaveGameBGS_0048ea40(BGSSaveFormBuffer* buffer);
+    void TESValueForm_SaveGame(unsigned int flags);
+    void TESValueForm_LoadGame(unsigned int a, unsigned int b);
+    void TESValueForm_SaveGame_2(BGSSaveFormBuffer* buffer);
 
     union
     {

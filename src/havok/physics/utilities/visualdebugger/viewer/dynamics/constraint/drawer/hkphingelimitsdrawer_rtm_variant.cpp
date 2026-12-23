@@ -81,7 +81,7 @@ struct T
     void hkpConstraintDrawer_updateCommonParameters(Src* a, Mat4* refLocalToWorld, Mat4* attLocalToWorld);
     void hkpConstraintDrawer_drawPivots(int a, int b);
     void hkpConstraintDrawer_drawBodyFrames(int id, int tag);
-    void ProcessEntries_00de6d80(Src* a1, Visitor* a2, int a3, int a4);
+    void hkpPointToPlaneDrawer_drawConstraint(Src* a1, Visitor* a2, int a3, int a4);
 };
 
 int __cdecl PackColorBigEndian(float red, float green, float blue, float alpha);
@@ -89,8 +89,8 @@ int __cdecl PackColorBigEndian(float red, float green, float blue, float alpha);
 typedef void(__thiscall* DrawFn)(Visitor*, void*, void*, int, int, int);
 
 // @fnv 0x00de6d80
-// src: GUESS 0x00de6d80 (confidence: low)
-void T::ProcessEntries_00de6d80(Src* a1, Visitor* a2, int a3, int a4)
+// src: XBOX_RETAIL_PDB 0x82aec458
+void T::hkpPointToPlaneDrawer_drawConstraint(Src* a1, Visitor* a2, int a3, int a4)
 {
     struct Work
     {
@@ -105,8 +105,8 @@ void T::ProcessEntries_00de6d80(Src* a1, Visitor* a2, int a3, int a4)
     hkpConstraintDrawer_updateCommonParameters(a1, &w.matA, &w.matB);
     // Mat4 has the hkTransform layout, HingeDrawRotation the hkRotation one; 0x00c7f640 = hkVector4::_setTransformedPos,
     // 0x00c7f700 = hkVector4::_setRotatedDir.
-    m50.setTransformedPos_00c7f640(reinterpret_cast<const hkTransform&>(w.matA), *reinterpret_cast<const hkVector4*>(e + 0x90));
-    m40.setTransformedPos_00c7f640(reinterpret_cast<const hkTransform&>(w.matB), *reinterpret_cast<const hkVector4*>(e + 0x50));
+    m50.hkVector4_setTransformedPos(reinterpret_cast<const hkTransform&>(w.matA), *reinterpret_cast<const hkVector4*>(e + 0x90));
+    m40.hkVector4_setTransformedPos(reinterpret_cast<const hkTransform&>(w.matB), *reinterpret_cast<const hkVector4*>(e + 0x50));
     hkpConstraintDrawer_drawPivots(a3, a4);
     hkpConstraintDrawer_drawBodyFrames(a3, a4);
     w.vb.hkVector4_setRotatedDir(reinterpret_cast<const hkRotation*>(&m90), reinterpret_cast<const hkVector4*>(e + ((((int)e[0xa2] + 1) % 3) + 6) * 16));

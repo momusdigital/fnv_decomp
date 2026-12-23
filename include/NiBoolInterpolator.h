@@ -35,7 +35,7 @@ class NiBoolInterpolator : public NiKeyBasedInterpolator
     virtual void vf58();
     virtual NiAnimationKey* GetChannelKeys(unsigned short usChannel) const;
     virtual unsigned char GetColorKeySize(unsigned short usChannel) const;
-    virtual void vf61(unsigned short usChannel);
+    virtual void NiBSplineInterpolator_GetAllocatedSize(unsigned short usChannel);
 
     void SetAnimationKeys(void* keys, unsigned int keyType, unsigned int count);
     void CopyMembers(NiBoolInterpolator*, CloningProcess&);

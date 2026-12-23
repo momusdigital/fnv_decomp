@@ -19,9 +19,9 @@ public:
     void LoadPackageData(BGSLoadFormBuffer* apCopy);
 
     void FUN_0067ad20();
-    TESEscortPackageData* TESEscortPackageData_0067bbf0();
-    void FUN_0067bca0();
+    TESEscortPackageData* TESEscortPackageData_Constructor();
+    void TESEscortPackageData_Destructor();
     void* DestroyIfFlagged(unsigned int);
-    void Save_0067bec0();
-    void SaveGame_0067bf40(BGSSaveFormBuffer* apSaveGameBuffer);
+    void TESEscortPackageData_Save();
+    void TESFollowPackageData_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };

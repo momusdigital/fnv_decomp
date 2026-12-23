@@ -7,7 +7,7 @@ class ExtraSeed : public BSExtraData
 {
 public:
     virtual bool Compare(BSExtraData* apCompare);
-    bool Compare_004325e0(BSExtraData* apCompare);
+    bool ExtraSeed_Compare(BSExtraData* apCompare);
 
     ExtraSeed(unsigned char seed);
 

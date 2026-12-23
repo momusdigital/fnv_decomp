@@ -47,6 +47,6 @@ public:
     unsigned int BuildPath(RayCastParam* aRequest, PathingSolutionExt* aRetPath);
     void BuildPath(SearchItem*, SearchItem*);
     int FUN_004fd3e0();
-    void __thiscall FUN_006e62b0();
+    void __thiscall PathingSearchRayCast_Destructor();
     void* __thiscall Destroy(unsigned int flags);
 };

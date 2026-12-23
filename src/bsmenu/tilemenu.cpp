@@ -15,7 +15,7 @@ class TileListBoxCalls_tilemenu : public Tile
 #include "../../include/TileMenu.h"
 #include "../../include/TileRect.h"
 
-extern bool DAT_011f308f[];
+extern bool Menu_pMenusVisible[]; // src: XBOX_RETAIL_PDB 0x8308da50 (old: DAT_011f308f)
 Menu* GetMenuById(int);
 void DebugLog(const char*, ...);
 void __fastcall Tile_ForceTextureRelease(TileMenu* tile);
@@ -23,7 +23,7 @@ void __fastcall Tile_ForceTextureRelease(TileMenu* tile);
 __forceinline void Menu::SetVisible(int id, bool visible)
 {
     if (id >= 1001 && id <= 1084)
-        DAT_011f308f[id] = visible;
+        Menu_pMenusVisible[id] = visible;
 }
 
 __forceinline bool Tile::IsSpecial()

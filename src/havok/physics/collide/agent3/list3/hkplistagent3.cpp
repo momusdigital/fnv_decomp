@@ -31,11 +31,11 @@ void __cdecl hkAgent1nMachine_UpdateShapeCollectionFilter(int context, DA6E60Inp
 
 // Reads the collidable's shape type, fills a DA6E60Input from the arguments, and passes it to FUN_00da48e0 with the context.
 // @fnv 0x00da6e60
-// src: GUESS 0x00da6e60 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a9fc50 (confidence: medium)
 // pdb: hkListAgent3::updateFilter | hkpListAgent3.obj | retail, object-file run extension, low
 // pdb params: entry, agentData, bodyA, bodyB, input, mgr, constraintOwner
 // pdb locals: vin
-void __cdecl Object_UpdateFields_00da6e60(int unused, int context, int a, DA6E60Collidable* collidable, int b, int c, int d)
+void __cdecl hkListAgent3_updateFilter(int unused, int context, int a, DA6E60Collidable* collidable, int b, int c, int d)
 {
     int shapeType = collidable->m_pCollisionShape->getType();
     DA6E60Input input;

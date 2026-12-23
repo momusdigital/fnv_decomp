@@ -171,7 +171,7 @@ public:
     bool HandleKey(int aiButton, int afValue);
     void HandleClick(int m_uiSoundID, int iUnk);
     int __thiscall GetClass_00765870();
-    void DoLeave_00767ff0(int, void*);
+    void HackingMenu_DoLeave(int, void*);
     void __thiscall AccessTerminal();
     void __thiscall TransitionToComputersMenu();
     unsigned int __thiscall CommonPositions(const char*, const char*);

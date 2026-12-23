@@ -20,25 +20,25 @@ struct CloningProcess;
 struct NiObjectNET;
 struct NiQuatTransform;
 struct NiStream;
-struct FUN_00a57030_shell : public NiInterpolator
+struct NiInterpolator_View3 : public NiInterpolator // src: XBOX_RETAIL_PDB 0x82bc2dc0 (confidence: medium) (old: FUN_00a57030_shell)
 {
     void GetKeyTimeRange(float*, float*);
 };
 
 // @fnv 0x00a57030
-void FUN_00a57030_shell::GetKeyTimeRange(float* fBeginKeyTime, float* fEndKeyTime)
+void NiInterpolator_View3::GetKeyTimeRange(float* fBeginKeyTime, float* fEndKeyTime)
 {
     *fBeginKeyTime = 0.0f;
     *fEndKeyTime = 0.0f;
 }
 
-extern "C" const char* const g_011f36fc_arg1;
+extern "C" const char* const NiBlendInterpolator_ms_RTTI_arg1;
 
 // @fnv 0x00a57070
 // src: COMMUNITY 0x00a57070
 const char* const* __cdecl NiInterpolator_GetRTTI()
 {
-    return &g_011f36fc_arg1;
+    return &NiBlendInterpolator_ms_RTTI_arg1;
 }
 
 // Preserve the original explicit base cleanup without a stand-in member declaration.
@@ -51,8 +51,8 @@ void __fastcall DestructNiInterpolator(NiInterpolator* apInterpolator)
 
 #include "../../../../include/NiTPrimitiveArray.h"
 void __stdcall AppendCameraPathEntries(NiTPrimitiveArray<char*>*);
-char* _FUN_00a7d330(const char*);
-// Appends the string returned by _FUN_00a7d330(g_011f36fc_arg1) to pkStrings, growing the array when full.
+char* NiGetViewerString_2(const char*);
+// Appends the string returned by NiGetViewerString_2(NiBlendInterpolator_ms_RTTI_arg1) to pkStrings, growing the array when full.
 // @fnv 0x00a570b0
 // src: XBOX_PDB 0x00a570b0
 // pdb: NiInterpolator::GetViewerStrings | NiInterpolator.obj | retail, upstream name already matches, high
@@ -60,7 +60,7 @@ char* _FUN_00a7d330(const char*);
 void __stdcall NiInterpolator_GetViewerStrings(NiTPrimitiveArray<char*>* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
-    char* pcString = _FUN_00a7d330(g_011f36fc_arg1);
+    char* pcString = NiGetViewerString_2(NiBlendInterpolator_ms_RTTI_arg1);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMaxSize = pkStrings->m_usMaxSize;
     if (uiSize >= uiMaxSize)
@@ -130,7 +130,7 @@ class NiAnimTarget
     virtual void v52();
 };
 
-extern "C" void* __cdecl FUN_00a5d680();
+extern "C" void* __cdecl NiObject_Clone_2();
 
 // @fnv 0x00a57050
 // src: XBOX_PDB 0x00a57050
@@ -139,7 +139,7 @@ extern "C" void* __cdecl FUN_00a5d680();
 // pdb locals: pkInterp, bSetup
 NiAnimTarget* __stdcall NiInterpolator_GetSequenceInterpolator(int fStartTime, int fEndTime)
 {
-    NiAnimTarget* p = (NiAnimTarget*)FUN_00a5d680();
+    NiAnimTarget* p = (NiAnimTarget*)NiObject_Clone_2();
     p->v52();
     return p;
 }
@@ -152,7 +152,7 @@ char __stdcall NiInterpolator_Update(int a, int b, int c)
 }
 
 void __cdecl operator delete(void*, unsigned int);
-struct FUN_00a57080_Owner
+struct NiInterpolator_View4 // src: XBOX_RETAIL_PDB 0x82bc2e28 (old: FUN_00a57080_Owner)
 {
     void* Destroy(unsigned int);
 };
@@ -160,7 +160,7 @@ struct FUN_00a57080_Owner
 // @fnv 0x00a57080
 // pdb: NiInterpolator::IsEqual | NiInterpolator.obj | debug, object-file run extension, low
 // pdb params: pkObject
-void* FUN_00a57080_Owner::Destroy(unsigned int auiFlags)
+void* NiInterpolator_View4::Destroy(unsigned int auiFlags)
 {
     *(void**)this = (void*)NiInterpolator_VTable;
     ((NiRefObject*)this)->NiRefObject::~NiRefObject();

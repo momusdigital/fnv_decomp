@@ -9,9 +9,9 @@ public:
     virtual bool* __thiscall isOk_00da2db0(bool* pOut);
     virtual void __thiscall CloseSocket();
     virtual int Read(void* buf, int nbytes);
-    virtual int write_00da2e60(int buf, int nbytes);
+    virtual int hkBsdSocket_write(int buf, int nbytes);
     virtual int connect(const char* servername, int portNumber);
-    virtual int listen_00da30d0(int port) throw();
+    virtual int listen(int port) throw();
     virtual bool asyncSelect(int a, int b, int c);
     virtual void* pollForNewClient();
 

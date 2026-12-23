@@ -14,10 +14,10 @@ public:
     float ReadValueA();
     float ReadValueB();
 
-    BGSEntryPointFunctionDataTwoValue* Duplicate_005e67f0();
-    bool Compare_005e6890(BGSEntryPointFunctionData* apCompare);
-    void Save_005e6900();
-    bool Load_005e6970(TESFile* apFile);
+    BGSEntryPointFunctionDataTwoValue* BGSEntryPointFunctionDataTwoValue_Duplicate();
+    bool BGSEntryPointFunctionDataTwoValue_Compare(BGSEntryPointFunctionData* apCompare);
+    void BGSEntryPointFunctionDataTwoValue_Save();
+    bool BGSEntryPointFunctionDataTwoValue_Load(TESFile* apFile);
     void FUN_005e6490();
     void* FUN_005e64e0(unsigned int flags);
 };

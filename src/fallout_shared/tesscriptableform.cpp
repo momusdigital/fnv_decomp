@@ -45,17 +45,17 @@ void TESScriptableForm::InitItem(TESForm* apOwner)
     m_bHasScript = true;
 }
 
-extern int DAT_0101d518;
+extern int TESScriptableForm_vftable; // src: EXE 0x0101d518 (old: DAT_0101d518)
 void __fastcall TESScriptableForm_InitializeDataComponent(void* pThis);
 
-// Initialises a BaseFormComponent: runs its base constructor, installs the vtable at DAT_0101d518, calls FUN_0048cc80, and returns pThis.
+// Initialises a BaseFormComponent: runs its base constructor, installs the vtable at TESScriptableForm_vftable, calls FUN_0048cc80, and returns pThis.
 // @fnv 0x0048cc50
 // src: GUESS 0x0048cc50 (confidence: high)
 // pdb: TESScriptableForm::TESScriptableForm | TESScriptableForm.obj | debug, call graph, medium
 void* __fastcall TESScriptableForm_InitializeDataComponent_InitializeScriptableFormComponent(BaseFormComponent* apComponent)
 {
     apComponent->BaseFormComponent::BaseFormComponent();
-    *(int**)apComponent = &DAT_0101d518;
+    *(int**)apComponent = &TESScriptableForm_vftable;
     TESScriptableForm_InitializeDataComponent(apComponent);
     return apComponent;
 }
@@ -68,17 +68,17 @@ void __fastcall TESScriptableForm_InitializeDataComponent(void* pThis)
     static_cast<TESScriptableForm*>(pThis)->m_bHasScript = false;
 }
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_4(unsigned int, unsigned int);
 // @fnv 0x0048cca0
-// src: COMMUNITY 0x0048cca0
+// src: XBOX_RETAIL_PDB 0x822d39c0 (was COMMUNITY)
 // pdb: TESScriptableForm::Save | TESScriptableForm.obj | debug, call graph, medium
 // pdb locals: tempint
-void TESScriptableForm::Save_0048cca0()
+void TESScriptableForm::TESScriptableForm_Save()
 {
     if (m_pFormScript)
     {
         unsigned int formID = m_pFormScript->GetFormID();
-        TESForm_AddChunk_00485910(0x49524353, formID);
+        TESForm_AddChunk_4(0x49524353, formID);
     }
 }
 

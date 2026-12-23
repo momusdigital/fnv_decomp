@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define DestroyAndFree DestroyAndFree_fnv_006e9c90
+#define DestroyAndFree PathingTaskData_ScalarDeletingDestructor
 
 // fallout_shared/pathfinding/pathmanager.cpp: PathManager, PathingTaskData, Pathing, DelStandIn and more (65 functions)
 
@@ -78,7 +78,7 @@ bool PathManager::Initialize()
 bool PathManager::BuildPath(NiPointer<PathingRequest> aspRequest, NiPointer<ActorPathingMessageQueue> aspMessageQueue,
                             bool abQueue)
 {
-    if (*g_011d77cc.Bool() && abQueue)
+    if (*bBackgroundPathing.Bool() && abQueue)
     {
         return pImpl->BuildPath(aspRequest, aspMessageQueue);
     }
@@ -105,7 +105,7 @@ bool PathManager::BuildPath(NiPointer<PathingRequest> aspRequest, NiPointer<Acto
 void PathingTaskData::Process()
 {
     AutoMemContext context(static_cast<MEM_CONTEXT>(0x2d), true, DAT_0106d560, 355);
-    PathManager::GetRandomGenerator()->FUN_00717e50()->FUN_00483710();
+    PathManager::GetRandomGenerator()->FOHUDEffectManager_GetPacker()->FUN_00483710();
 
     if (PathManager::GetRandomGenerator()->Modelloader_GetReferencedThis()->PathManagerImpl_TaskTryLock())
     {
@@ -131,13 +131,13 @@ void PathingTaskData::Process()
                     }
                     ((ActorPathingMessageQueue*)spQueue)
                         ->Push(QueuedMessage(PATHING_MESSAGE_TYPE_PMT_OK, m_pPathingSolution));
-                    PathManager::GetRandomGenerator()->Modelloader_GetReferencedThis()->DispatchPathingMessage(Struct_004b0680(0, this));
+                    PathManager::GetRandomGenerator()->Modelloader_GetReferencedThis()->DispatchPathingMessage(BSAnimNoteReceiver_BSAnimNoteReceiverType(0, this));
                 }
                 else
                 {
                     ((ActorPathingMessageQueue*)spQueue)
                         ->Push(QueuedMessage(PATHING_MESSAGE_TYPE_PMT_ERROR, m_pPathingSolution));
-                    PathManager::GetRandomGenerator()->Modelloader_GetReferencedThis()->DispatchPathingMessage(Struct_004b0680(1, this));
+                    PathManager::GetRandomGenerator()->Modelloader_GetReferencedThis()->DispatchPathingMessage(BSAnimNoteReceiver_BSAnimNoteReceiverType(1, this));
                 }
             }
         }
@@ -149,7 +149,7 @@ void PathingTaskData::Process()
         {
             ((ActorPathingMessageQueue*)spQueue)
                 ->Push(QueuedMessage(PATHING_MESSAGE_TYPE_PMT_ERROR, m_pPathingSolution));
-            PathManager::GetRandomGenerator()->Modelloader_GetReferencedThis()->DispatchPathingMessage(Struct_004b0680(1, this));
+            PathManager::GetRandomGenerator()->Modelloader_GetReferencedThis()->DispatchPathingMessage(BSAnimNoteReceiver_BSAnimNoteReceiverType(1, this));
         }
         else
         {
@@ -157,16 +157,16 @@ void PathingTaskData::Process()
         }
     }
 
-    PathManager::GetRandomGenerator()->FUN_00717e50()->FUN_00483710();
+    PathManager::GetRandomGenerator()->FOHUDEffectManager_GetPacker()->FUN_00483710();
 }
 
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
 struct S00559a40
 {
-    G00559a40* p;
+    NiRefObject_View12* p;
     S00559a40* NiPointer_PathingSolution_NiPointer_PathingSolution(S00559a40* o);
 };
 // Copies the pointer from o into this object's p and, if non-null, calls FUN_0040f6e0 on it, then returns this.
@@ -180,22 +180,22 @@ S00559a40* S00559a40::NiPointer_PathingSolution_NiPointer_PathingSolution(S00559
     return this;
 }
 
-struct G006e9bd0
+struct NiPointer_View62 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: G006e9bd0)
 {
     int v;
     void FUN_ctor(int);
 };
-struct S006e9bd0
+struct ActorPathingMessage_View3 // src: XBOX_DEBUG_PDB 0x8297dda8 (old: S006e9bd0)
 {
     int a;
-    G006e9bd0 g;
-    S006e9bd0* ActorPathingMessage_ctor();
+    NiPointer_View62 g;
+    ActorPathingMessage_View3* ActorPathingMessage_ctor();
 };
 // Sets a to -1, constructs g with 0, and returns this.
 // @fnv 0x006e9bd0
 // src: XBOX_DEBUG_PDB 0x006e9bd0 (was COMMUNITY)
 // pdb: ActorPathingMessage::ActorPathingMessage | PathManager.obj | debug, call graph (shared callers), high
-S006e9bd0* S006e9bd0::ActorPathingMessage_ctor()
+ActorPathingMessage_View3* ActorPathingMessage_View3::ActorPathingMessage_ctor()
 {
     a = -1;
     g.FUN_ctor(0);
@@ -207,37 +207,37 @@ struct N006e9c00
     int v;
     void FUN_nip(const N006e9c00&);
 };
-struct S006e9c00
+struct ActorPathingMessage_View4 // src: XBOX_DEBUG_PDB 0x8297dde8 (old: S006e9c00)
 {
     int type;
     N006e9c00 sp;
-    S006e9c00* ActorPathingMessage_ActorPathingMessage(int t, N006e9c00* s);
+    ActorPathingMessage_View4* ActorPathingMessage_ActorPathingMessage(int t, N006e9c00* s);
 };
 // @fnv 0x006e9c00
 // src: COMMUNITY 0x006e9c00
 // pdb: ActorPathingMessage::ActorPathingMessage | PathManager.obj | debug, object-file gap fill, medium
 // pdb params: aType, aspSolution
-S006e9c00* S006e9c00::ActorPathingMessage_ActorPathingMessage(int aiType, N006e9c00* apSource)
+ActorPathingMessage_View4* ActorPathingMessage_View4::ActorPathingMessage_ActorPathingMessage(int aiType, N006e9c00* apSource)
 {
     type = aiType;
     sp.FUN_nip(*apSource);
     return this;
 }
 
-struct Elem1_006e9e20
+struct RayCastPathRequest_View2 // src: XBOX_DEBUG_PDB 0x8297e260 (old: Elem1_006e9e20)
 {
-    ~Elem1_006e9e20();
+    ~RayCastPathRequest_View2();
 };
 
-struct Elem2_006e9e20
+struct RayCastPath_View2 // src: XBOX_DEBUG_PDB 0x8297e2a8 (old: Elem2_006e9e20)
 {
-    ~Elem2_006e9e20();
+    ~RayCastPath_View2();
 };
 
-struct Base_006e9e20
+struct BSXenonTaskletData // src: XBOX_RETAIL_PDB 0x828188a8 (old: Base_006e9e20)
 {
     int pad[5];
-    virtual ~Base_006e9e20();
+    virtual ~BSXenonTaskletData();
 };
 
 struct Ptr1_006e9e20
@@ -251,39 +251,40 @@ struct Arr1_006e9e20
     int pad[4];
     ~Arr1_006e9e20();
     unsigned int GetSize();
-    Elem1_006e9e20*& GetAt(unsigned int);
+    RayCastPathRequest_View2*& GetAt(unsigned int);
 };
 
-struct Arr2_006e9e20
+struct BSSimpleArray_View48 // src: XBOX_DEBUG_PDB 0x82981ab0 (old: Arr2_006e9e20)
 {
     int pad[4];
-    ~Arr2_006e9e20();
-    Elem2_006e9e20*& GetAt(unsigned int);
+    ~BSSimpleArray_View48();
+    RayCastPath_View2*& GetAt(unsigned int);
 };
 
-struct Ptr2_006e9e20
+struct NiPointer_View75 // src: XBOX_DEBUG_PDB 0x82981cc0 (old: Ptr2_006e9e20)
 {
     int p;
-    ~Ptr2_006e9e20();
+    ~NiPointer_View75();
 };
 
-struct FUN_006e9e20 : public Base_006e9e20
+struct PathingTaskData_View2 : public BSXenonTaskletData // src: EXE 0x0106d550 (old: FUN_006e9e20)
 {
     Ptr1_006e9e20 m18;
     Ptr1_006e9e20 m1c;
     char pad20[0x20];
     Arr1_006e9e20 m40;
-    Arr2_006e9e20 m50;
-    Ptr2_006e9e20 m60;
+    BSSimpleArray_View48 m50;
+    NiPointer_View75 m60;
 
-    virtual ~FUN_006e9e20();
+    virtual ~PathingTaskData_View2();
 };
 
 // Destructor that iterates over the size of m40 and deletes each element from both m40 and m50.
 // @fnv 0x006e9e20
+// src: XBOX_RETAIL_PDB 0x824d1b10
 // pdb: PathingTaskData::~PathingTaskData | PathManager.obj | debug, object-file gap fill, medium
 // pdb locals: i
-FUN_006e9e20::~FUN_006e9e20()
+PathingTaskData_View2::~PathingTaskData_View2()
 {
     for (unsigned int i = 0; i < m40.GetSize(); ++i)
     {
@@ -294,11 +295,11 @@ FUN_006e9e20::~FUN_006e9e20()
 
 // The 4-byte head at +0 of the object built by 0x006eaa30 and torn down by 0x006eab30, not FormChangeMask: its constructor
 // is the folded zero-the-first-dword body 0x0044dee0, its destructor the folded empty 0x00483710; its real class is unknown.
-struct PathManagerHead_0044dee0
+struct TutorialMenu_View6 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: PathManagerHead_0044dee0)
 {
     int v;
-    PathManagerHead_0044dee0();
-    ~PathManagerHead_0044dee0();
+    TutorialMenu_View6();
+    ~TutorialMenu_View6();
 };
 struct PM1
 {
@@ -319,11 +320,11 @@ struct PMX
     char pad2[3];
     PMX();
 };
-struct GlobalObject_0044fae0
+struct BSCriticalSection // src: XBOX_DEBUG_PDB 0x82511920 (old: GlobalObject_0044fae0)
 {
     char pad[0x18];
-    GlobalObject_0044fae0();
-    ~GlobalObject_0044fae0();
+    BSCriticalSection();
+    ~BSCriticalSection();
 };
 struct PM4
 {
@@ -342,30 +343,31 @@ struct PMA
     char pad[0x1c];
     PMA(int, int, int);
 };
-struct FUN_006eaa30 : public PathManagerHead_0044dee0
+struct PathManagerImpl_View6 : public TutorialMenu_View6 // src: XBOX_RETAIL_PDB 0x824d2068 (old: FUN_006eaa30)
 {
     PM1 m1;
     PM2 m2;
     int i1;
     int i2;
     PMX x;
-    GlobalObject_0044fae0 g;
+    BSCriticalSection g;
     PM4 m4;
     PM5 m5;
     PMA a;
-    FUN_006eaa30();
+    PathManagerImpl_View6();
 };
 // Initializes the object's members: sets i1 and i2 to 0, x.c to 0, and constructs m2 from m1 and a with (0xc, 0x25, 0xc).
 // @fnv 0x006eaa30
+// src: XBOX_RETAIL_PDB 0x824d2068
 // pdb: PathManagerImpl::PathManagerImpl | PathManager.obj | debug, call graph, medium
-FUN_006eaa30::FUN_006eaa30() : m2(&m1), a(0xc, 0x25, 0xc)
+PathManagerImpl_View6::PathManagerImpl_View6() : m2(&m1), a(0xc, 0x25, 0xc)
 {
     i1 = 0;
     i2 = 0;
     x.c = 0;
 }
 
-struct FUN_006eabe0_shell : public PathManagerImpl
+struct PathManagerImpl_View8 : public PathManagerImpl // src: XBOX_RETAIL_PDB 0x824cf6e0 (old: FUN_006eabe0_shell)
 {
     bool PathManagerImpl_Initialize();
 };
@@ -376,7 +378,7 @@ bool __fastcall BSTaskletGroup_Open(void*);
 // @fnv 0x006eabe0
 // src: COMMUNITY 0x006eabe0
 // pdb: PathManagerImpl::Initialize | PathManager.obj | retail, upstream name already matches, high
-bool FUN_006eabe0_shell::PathManagerImpl_Initialize()
+bool PathManagerImpl_View8::PathManagerImpl_Initialize()
 {
     if (!GetTaskletManager().GetTaskletValue(this))
         return false;
@@ -388,7 +390,7 @@ bool FUN_006eabe0_shell::PathManagerImpl_Initialize()
     return true;
 }
 
-struct FUN_006eb790_shell : public PathManagerImpl
+struct PathManagerImpl_View14 : public PathManagerImpl // src: XBOX_DEBUG_PDB 0x82980460 (old: FUN_006eb790_shell)
 {
     bool PathManagerImpl_TaskTryLock();
 };
@@ -398,12 +400,12 @@ bool __fastcall BSReadWriteLock_TryLockForRead(void* pThis);
 // @fnv 0x006eb790
 // src: COMMUNITY 0x006eb790
 // pdb: PathManagerImpl::TaskTryLock | PathManager.obj | debug, upstream name already matches, high
-bool FUN_006eb790_shell::PathManagerImpl_TaskTryLock()
+bool PathManagerImpl_View14::PathManagerImpl_TaskTryLock()
 {
     return BSReadWriteLock_TryLockForRead((char*)this + 0xc2c);
 }
 
-struct FUN_006eb7b0_shell : public PathManagerImpl
+struct PathManagerImpl_View15 : public PathManagerImpl // src: XBOX_DEBUG_PDB 0x82980490 (old: FUN_006eb7b0_shell)
 {
     void PathManagerImpl_TaskUnlock();
 };
@@ -413,7 +415,7 @@ void __fastcall BSReadWriteLock_UnlockRead(void* pThis);
 // @fnv 0x006eb7b0
 // src: COMMUNITY 0x006eb7b0
 // pdb: PathManagerImpl::TaskUnlock | PathManager.obj | debug, upstream name already matches, high
-void FUN_006eb7b0_shell::PathManagerImpl_TaskUnlock()
+void PathManagerImpl_View15::PathManagerImpl_TaskUnlock()
 {
     BSReadWriteLock_UnlockRead((char*)this + 0xc2c);
 }
@@ -429,7 +431,7 @@ struct PathingTaskMessage
 typedef char _sizecheck_PathingMessage[sizeof(PathingTaskMessage) == 8 ? 1 : -1];
 #endif
 #line 428
-struct FUN_006eb7f0_shell : public PathManagerImpl
+struct PathManagerImpl_View16 : public PathManagerImpl // src: XBOX_DEBUG_PDB 0x829804d0 (confidence: medium) (old: FUN_006eb7f0_shell)
 {
     void DispatchPathingMessage(void*);
 };
@@ -442,12 +444,12 @@ struct _Vtbl_006eb7f0
 
 // Forwards aMsg to the virtual function at offset 0xc10 of this object.
 // @fnv 0x006eb7f0
-void FUN_006eb7f0_shell::DispatchPathingMessage(void* aMsg)
+void PathManagerImpl_View16::DispatchPathingMessage(void* aMsg)
 {
     reinterpret_cast<_Vtbl_006eb7f0*>(reinterpret_cast<char*>(this) + 0xc10)->v1(aMsg);
 }
 
-struct FUN_006ebc70_shell : public PathManager
+struct PathManager_View3 : public PathManager // src: XBOX_DEBUG_PDB 0x82981378 (old: FUN_006ebc70_shell)
 {
     void PathManager_Pause();
 };
@@ -457,12 +459,12 @@ void __fastcall PathManagerImpl_Pause(void*);
 // @fnv 0x006ebc70
 // src: XBOX_PDB 0x006ebc70
 // pdb: PathManager::Pause | PathManager.obj | debug, upstream name already matches, high
-void FUN_006ebc70_shell::PathManager_Pause()
+void PathManager_View3::PathManager_Pause()
 {
     PathManagerImpl_Pause(*reinterpret_cast<void**>(this));
 }
 
-struct FUN_006ebc90_shell : public PathManager
+struct PathManager_View4 : public PathManager // src: XBOX_DEBUG_PDB 0x829813a8 (old: FUN_006ebc90_shell)
 {
     bool PathManager_QPaused();
 };
@@ -472,12 +474,12 @@ bool __fastcall PathManagerImpl_QPaused(void*);
 // @fnv 0x006ebc90
 // src: XBOX_PDB 0x006ebc90
 // pdb: PathManager::QPaused | PathManager.obj | debug, upstream name already matches, high
-bool FUN_006ebc90_shell::PathManager_QPaused()
+bool PathManager_View4::PathManager_QPaused()
 {
     return PathManagerImpl_QPaused(*reinterpret_cast<void**>(this));
 }
 
-struct FUN_006ebcd0_shell : public PathManager
+struct PathManager_View6 : public PathManager // src: XBOX_RETAIL_PDB 0x824cfe88 (old: FUN_006ebcd0_shell)
 {
     void PathManager_Resume();
 };
@@ -487,7 +489,7 @@ void __fastcall PathManagerImpl_Resume(void*);
 // @fnv 0x006ebcd0
 // src: XBOX_PDB 0x006ebcd0
 // pdb: PathManager::Resume | PathManager.obj | retail, upstream name already matches, high
-void FUN_006ebcd0_shell::PathManager_Resume()
+void PathManager_View6::PathManager_Resume()
 {
     PathManagerImpl_Resume(*reinterpret_cast<void**>(this));
 }
@@ -496,7 +498,7 @@ struct T006ebd10
 {
     void PathManagerImpl_CancelCurrentPathsAndPause_0(int);
 };
-struct S006ebd10
+struct PathManager_View10 // src: XBOX_DEBUG_PDB 0x82981468 (old: S006ebd10)
 {
     T006ebd10* p;
     void PathManager_CancelCurrentPathsAndPause_0(int apInventory);
@@ -505,32 +507,32 @@ struct S006ebd10
 // src: COMMUNITY 0x006ebd10
 // pdb: PathManager::ClearInventoryPointersFromCurrentRequests | PathManager.obj | debug, call graph, high
 // pdb params: apInventory
-void S006ebd10::PathManager_CancelCurrentPathsAndPause_0(int apInventory)
+void PathManager_View10::PathManager_CancelCurrentPathsAndPause_0(int apInventory)
 {
     p->PathManagerImpl_CancelCurrentPathsAndPause_0(apInventory);
 }
 
-struct G006ebf30
+struct NiRefObject_View13 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G006ebf30)
 {
     char pad[0x14];
     char r;
     void NiRefObject_IncRefCount();
 };
-struct S006ebf30
+struct NiPointer_View79 // src: XBOX_DEBUG_PDB 0x82981c10 (old: S006ebf30)
 {
-    G006ebf30* p;
-    S006ebf30* NiPointer_ActorPathingMessageQueue_ctor(S006ebf30* ptr);
+    NiRefObject_View13* p;
+    NiPointer_View79* NiPointer_ActorPathingMessageQueue_ctor(NiPointer_View79* ptr);
 };
 // Copies the pointer from o into this object and, if it is non-null, calls FUN_0040f6e0 on the sub-object at offset 0x14; returns this.
 // @fnv 0x006ebf30
 // src: XBOX_DEBUG_PDB 0x006ebf30
 // pdb: NiPointer<ActorPathingMessageQueue>::NiPointer<ActorPathingMessageQueue> | PathManager.obj | debug, call graph, high
 // pdb params: ptr
-S006ebf30* S006ebf30::NiPointer_ActorPathingMessageQueue_ctor(S006ebf30* ptr)
+NiPointer_View79* NiPointer_View79::NiPointer_ActorPathingMessageQueue_ctor(NiPointer_View79* ptr)
 {
     p = ptr->p;
     if (p)
-        ((G006ebf30*)((char*)p + 0x14))->NiRefObject_IncRefCount();
+        ((NiRefObject_View13*)((char*)p + 0x14))->NiRefObject_IncRefCount();
     return this;
 }
 
@@ -557,6 +559,7 @@ struct DelStandIn
 };
 // Runs the destructor on this, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x006e9c90
+// src: XBOX_RETAIL_PDB 0x824d1cf0
 // pdb: PathingTaskData::`scalar deleting destructor' | PathManager.obj | retail, vtable slot, high
 void* DelStandIn::DestroyAndFree(unsigned int flags)
 {
@@ -567,18 +570,19 @@ void* DelStandIn::DestroyAndFree(unsigned int flags)
 }
 }
 
-struct FUN_006e9f60_shell
+struct RayCastPathRequest_View // src: XBOX_DEBUG_PDB 0x82942b20 (old: FUN_006e9f60_shell)
 {
-    void* FUN_006e9f60(unsigned int flags);
-    void FUN_006cb410();
+    void* ScalarDeletingDestructor(unsigned int flags);
+    void RayCastPathRequest_Destructor();
 };
 
-// Calls FUN_006cb410, then deletes this when flags has bit 0 set, and returns this.
+// Calls RayCastPathRequest_Destructor, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x006e9f60
+// src: XBOX_DEBUG_PDB 0x8297e260
 // pdb: RayCastPathRequest::`scalar deleting destructor' | PathManager.obj | debug, object-file gap fill, medium
-void* FUN_006e9f60_shell::FUN_006e9f60(unsigned int flags)
+void* RayCastPathRequest_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006cb410();
+    RayCastPathRequest_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -596,25 +600,26 @@ void FUN_006ea330_shell::BSTaskletData_TaskYield()
     *(unsigned char*)(((unsigned char*)this) + 4) = 1;
 }
 
-struct FUN_006eb390_shell
+struct PathManagerImpl_View11 // src: XBOX_DEBUG_PDB 0x8297ffb0 (old: FUN_006eb390_shell)
 {
     bool __thiscall PathManagerImpl_QPaused();
 };
 
 // @fnv 0x006eb390
 // src: XBOX_PDB 0x006eb390
-bool __thiscall FUN_006eb390_shell::PathManagerImpl_QPaused()
+bool __thiscall PathManagerImpl_View11::PathManagerImpl_QPaused()
 {
     return ((int*)this)[0xc24 / 4] == 2;
 }
 
-struct FUN_006eb420_shell
+struct PathManagerImpl_View12 // src: XBOX_DEBUG_PDB 0x82980058 (old: FUN_006eb420_shell)
 {
-    bool IsFieldZero();
+    bool QIdle();
 };
 
 // @fnv 0x006eb420
-bool FUN_006eb420_shell::IsFieldZero()
+// src: XBOX_DEBUG_PDB 0x82980058
+bool PathManagerImpl_View12::QIdle()
 {
     return *(int*)((char*)this + 0xc24) == 0;
 }
@@ -630,23 +635,23 @@ char FUN_006eb7d0_shell::GetByteAtOffsetC34()
     return reinterpret_cast<char*>(this)[0xc34];
 }
 
-struct FUN_006eb420_t
+struct PathManagerImpl_View13 // src: XBOX_DEBUG_PDB 0x82980058 (old: FUN_006eb420_t)
 {
-    void __thiscall IsFieldZero();
+    void __thiscall QIdle();
 };
 
-struct FUN_006ebcb0_shell
+struct PathManager_View5 // src: XBOX_DEBUG_PDB 0x829813d8 (old: FUN_006ebcb0_shell)
 {
-    FUN_006eb420_t* m0;
+    PathManagerImpl_View13* m0;
     void __thiscall PathManager_QIdle();
 };
 
 // @fnv 0x006ebcb0
 // src: XBOX_DEBUG_PDB 0x006ebcb0
 // pdb: PathManager::QIdle | PathManager.obj | debug, call graph, high
-void __thiscall FUN_006ebcb0_shell::PathManager_QIdle()
+void __thiscall PathManager_View5::PathManager_QIdle()
 {
-    m0->IsFieldZero();
+    m0->QIdle();
 }
 
 extern int DAT_0106d644;
@@ -675,14 +680,14 @@ bool FUN_006ebde0_shell::LockFreeMap_char_const_Model_LockFreeMapIterator_GetFin
     return ((unsigned char*)this)[0xc] & 2;
 }
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
 
 extern void* DAT_0106d650;
 
-struct FUN_006ebec0_shell
+struct BSSimpleArray_View368 // src: XBOX_DEBUG_PDB 0x82981908 (old: FUN_006ebec0_shell)
 {
     void* m_data;
     void BSSimpleArray_RayCastPathRequest_1024_dtor();
@@ -691,10 +696,10 @@ struct FUN_006ebec0_shell
 // @fnv 0x006ebec0
 // src: XBOX_DEBUG_PDB 0x006ebec0
 // pdb: BSSimpleArray<RayCastPathRequest *,1024>::~BSSimpleArray<RayCastPathRequest *,1024> | PathManager.obj | debug, call graph, high
-void FUN_006ebec0_shell::BSSimpleArray_RayCastPathRequest_1024_dtor()
+void BSSimpleArray_View368::BSSimpleArray_RayCastPathRequest_1024_dtor()
 {
     m_data = &DAT_0106d650;
-    reinterpret_cast<GlobalObject_00869f00*>(this)->Clear(true);
+    reinterpret_cast<BSSimpleArray_View*>(this)->Clear(true);
 }
 
 struct AX
@@ -722,7 +727,7 @@ AX* FUN_006ebee0_shell::BSSimpleArray_RayCastPath_1024_BSSimpleArray()
 }
 
 namespace fnv_006ebf10 {
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
     void BSSimpleArray_RayCastPath_1024_dtor();
@@ -730,13 +735,13 @@ struct GlobalObject_00869f00
 
 extern int DAT_0106d664;
 
-void GlobalObject_00869f00::Clear(bool)
+void BSSimpleArray_View::Clear(bool)
 {}
 
 // @fnv 0x006ebf10
 // src: XBOX_DEBUG_PDB 0x006ebf10
 // pdb: BSSimpleArray<RayCastPath *,1024>::~BSSimpleArray<RayCastPath *,1024> | PathManager.obj | debug, call graph, high
-void GlobalObject_00869f00::BSSimpleArray_RayCastPath_1024_dtor()
+void BSSimpleArray_View::BSSimpleArray_RayCastPath_1024_dtor()
 {
     *(int*)this = (int)&DAT_0106d664;
     Clear(true);
@@ -746,17 +751,18 @@ void GlobalObject_00869f00::BSSimpleArray_RayCastPath_1024_dtor()
 namespace fnv_006ec970 {
 extern void* DAT_0106d644;
 
-struct FUN_006ec970_shell
+struct LockFreeMap_LockFreeMapIterator_View12 // src: XBOX_DEBUG_PDB 0x829837a8 (old: FUN_006ec970_shell)
 {
     void* m_kPointA;
     int m_kPointB;
     int m_iThirdValue;
     char m_iFourthElementInteger;
-    FUN_006ec970_shell();
+    LockFreeMap_LockFreeMapIterator_View12();
 };
 
 // @fnv 0x006ec970
-FUN_006ec970_shell::FUN_006ec970_shell()
+// src: XBOX_DEBUG_PDB 0x829837a8
+LockFreeMap_LockFreeMapIterator_View12::LockFreeMap_LockFreeMapIterator_View12()
 {
     m_kPointA = &DAT_0106d644;
     m_kPointB = 0;
@@ -773,15 +779,16 @@ struct FUN_006ebdc0_shell
 
 extern void __cdecl _Deallocate(void*);
 
-struct FUN_006ebe60_shell
+struct LockFreeMap_LockFreeMapIterator_View11 // src: XBOX_RETAIL_PDB 0x824cf8f0 (old: FUN_006ebe60_shell)
 {
-    void* __thiscall FUN_006ebe60(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls SetVtable on this, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006ebe60
+// src: XBOX_RETAIL_PDB 0x824cf8f0
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMapIterator::`scalar deleting destructor' | PathManager.obj | retail, vtable slot, high
-void* __thiscall FUN_006ebe60_shell::FUN_006ebe60(unsigned int flags)
+void* __thiscall LockFreeMap_LockFreeMapIterator_View11::ScalarDeletingDestructor(unsigned int flags)
 {
     ((FUN_006ebdc0_shell*)this)->SetVtable();
     if (flags & 1)
@@ -815,21 +822,22 @@ struct SpObst
 {
     SpObst(unsigned int*);
 };
-struct FUN_006e9c30
+struct ActorPathingMessage_View2 // src: XBOX_DEBUG_PDB 0x8297de30 (confidence: medium) (old: FUN_006e9c30)
 {
     unsigned int m0;
     SpObst m1;
-    FUN_006e9c30(const FUN_006e9c30&);
+    ActorPathingMessage_View2(const ActorPathingMessage_View2&);
 };
 // Copy constructor: copies m0 from a and constructs m1 from the address of a.m1.
 // @fnv 0x006e9c30
+// src: XBOX_DEBUG_PDB 0x8297de30 (confidence: medium)
 // pdb: ActorPathingMessage::ActorPathingMessage | PathManager.obj | debug, object-file gap fill, medium
 // pdb params: aMsg
-FUN_006e9c30::FUN_006e9c30(const FUN_006e9c30& aOther) : m0(aOther.m0), m1((unsigned int*)&aOther.m1)
+ActorPathingMessage_View2::ActorPathingMessage_View2(const ActorPathingMessage_View2& aOther) : m0(aOther.m0), m1((unsigned int*)&aOther.m1)
 {}
 
 void _Deallocate(void*);
-struct Holder006e9f90
+struct RayCastPath_View // src: XBOX_DEBUG_PDB 0x82942b98 (old: Holder006e9f90)
 {
     void RayCastPath_dtor();
     void* ReleaseIfFlagged(unsigned int);
@@ -837,7 +845,7 @@ struct Holder006e9f90
 // Calls ClearLOSArray, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006e9f90
 // pdb: RayCastPath::`scalar deleting destructor' | PathManager.obj | debug, object-file gap fill, medium
-void* Holder006e9f90::ReleaseIfFlagged(unsigned int flags)
+void* RayCastPath_View::ReleaseIfFlagged(unsigned int flags)
 {
     RayCastPath_dtor();
     if (flags & 1)
@@ -845,34 +853,34 @@ void* Holder006e9f90::ReleaseIfFlagged(unsigned int flags)
     return this;
 }
 
-struct FUN_006ea9d0_shell
+struct PathingMessage // src: XBOX_DEBUG_PDB 0x8297f088 (old: FUN_006ea9d0_shell)
 {
     int f0;
     int f4;
-    FUN_006ea9d0_shell* PathingMessage_PathingMessage();
+    PathingMessage* PathingMessage_PathingMessage();
 };
 // Sets f0 to -1 and f4 to 0, then returns this.
 // @fnv 0x006ea9d0
 // src: COMMUNITY 0x006ea9d0
 // pdb: PathingMessage::PathingMessage | PathManager.obj | debug, upstream name already matches, high
 // pdb params: aType, apTaskData
-FUN_006ea9d0_shell* FUN_006ea9d0_shell::PathingMessage_PathingMessage()
+PathingMessage* PathingMessage::PathingMessage_PathingMessage()
 {
     f0 = -1;
     f4 = 0;
     return this;
 }
 
-struct S_006eaa00
+struct PathingMessage_View2 // src: XBOX_DEBUG_PDB 0x8297f148 (old: S_006eaa00)
 {
     int m0;
     int m4;
-    S_006eaa00* AssignFields_006eaa00(S_006eaa00* p);
+    PathingMessage_View2* OperatorAssign(PathingMessage_View2* p);
 };
 // Copies m0 and m4 from p into this object and returns this.
 // @fnv 0x006eaa00
-// src: GUESS 0x006eaa00 (confidence: low)
-S_006eaa00* S_006eaa00::AssignFields_006eaa00(S_006eaa00* apSource)
+// src: XBOX_DEBUG_PDB 0x8297f148
+PathingMessage_View2* PathingMessage_View2::OperatorAssign(PathingMessage_View2* apSource)
 {
     m0 = apSource->m0;
     m4 = apSource->m4;
@@ -882,7 +890,7 @@ S_006eaa00* S_006eaa00::AssignFields_006eaa00(S_006eaa00* apSource)
 namespace fnv_006eac40 {
 void __fastcall BSTaskletGroup_Close(void*);
 BSWin32TaskletManager& __cdecl GetTaskletManager(void);
-struct FUN_006eac40_Holder
+struct PathManagerImpl_View9 // src: XBOX_DEBUG_PDB 0x8297f4f8 (old: FUN_006eac40_Holder)
 {
     void PathManagerImpl_Release();
 };
@@ -890,7 +898,7 @@ struct FUN_006eac40_Holder
 // @fnv 0x006eac40
 // src: COMMUNITY 0x006eac40
 // pdb: PathManagerImpl::Release | PathManager.obj | debug, upstream name already matches, high
-void FUN_006eac40_Holder::PathManagerImpl_Release()
+void PathManagerImpl_View9::PathManagerImpl_Release()
 {
     BSTaskletGroup_Close(this);
     GetTaskletManager().BSTaskletManager_DestroyTaskGroup(this);
@@ -924,7 +932,7 @@ bool HostA::DispatchToInner(int aiValue, bool abUseFirst)
     return true;
 }
 
-struct FUN_006eb670_Holder
+struct BSTaskletGroup_View // src: XBOX_DEBUG_PDB 0x82980310 (old: FUN_006eb670_Holder)
 {
     PatrolActorPackageData* field0;
     void BSTaskletGroup_WaitForCompletion(bool);
@@ -933,7 +941,7 @@ struct FUN_006eb670_Holder
 // src: COMMUNITY 0x006eb670
 // pdb: BSTaskletGroup::WaitForCompletion | PathManager.obj | debug, upstream name already matches, high
 // pdb params: abPoll
-void FUN_006eb670_Holder::BSTaskletGroup_WaitForCompletion(bool abPoll)
+void BSTaskletGroup_View::BSTaskletGroup_WaitForCompletion(bool abPoll)
 {
     if (field0 != 0)
     {
@@ -944,48 +952,49 @@ void FUN_006eb670_Holder::BSTaskletGroup_WaitForCompletion(bool abPoll)
     }
 }
 
-struct Obj_6eb890
+struct PathManagerImpl_View18 // src: XBOX_DEBUG_PDB 0x82980ef0 (old: Obj_6eb890)
 {
-    int FUN_006eb890(int);
+    int ScalarDeletingDestructor(int);
 };
-struct Holder_6eb850
+struct PathManager_View8 // src: XBOX_DEBUG_PDB 0x82980e88 (old: Holder_6eb850)
 {
-    Obj_6eb890* ptr;
-    void UpdateState_006eb850();
+    PathManagerImpl_View18* ptr;
+    void PathManager_Destructor();
 };
-// If ptr is non-null, calls FUN_006eb890(1) on it.
+// If ptr is non-null, calls ScalarDeletingDestructor(1) on it.
 // @fnv 0x006eb850
-// src: GUESS 0x006eb850 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82980e88
 // pdb: PathManager::~PathManager | PathManager.obj | debug, object-file gap fill, medium
-void Holder_6eb850::UpdateState_006eb850()
+void PathManager_View8::PathManager_Destructor()
 {
-    Obj_6eb890* b;
+    PathManagerImpl_View18* b;
     {
-        Obj_6eb890* a;
+        PathManagerImpl_View18* a;
         a = ptr;
         b = a;
-        b ? b->FUN_006eb890(1) : 0;
+        b ? b->ScalarDeletingDestructor(1) : 0;
     }
 }
 
-struct Tmp_006eb890
+struct PathManagerImpl_View2 // src: XBOX_DEBUG_PDB 0x8297f248 (old: Tmp_006eb890)
 {
-    void __thiscall FUN_006eab30();
-    void* __thiscall FUN_006eb890(unsigned int);
+    void __thiscall PathManagerImpl_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_006eab30, then deallocates this when flags has bit 0 set, and returns this.
+// Calls PathManagerImpl_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006eb890
+// src: XBOX_DEBUG_PDB 0x82980ef0
 // pdb: PathManagerImpl::`scalar deleting destructor' | PathManager.obj | debug, object-file gap fill, medium
-void* __thiscall Tmp_006eb890::FUN_006eb890(unsigned int flags)
+void* __thiscall PathManagerImpl_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006eab30();
+    PathManagerImpl_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_0106d63c;
+extern int BSTFreeList_vftable; // src: EXE 0x0106d63c (old: DAT_0106d63c)
 
 struct FUN_006ebda0_shell
 {
@@ -996,36 +1005,38 @@ struct FUN_006ebda0_shell
 // src: GUESS 0x006ebda0 (confidence: low)
 void FUN_006ebda0_shell::SetVirtualTable_006ebda0()
 {
-    *reinterpret_cast<int*>(this) = (int)&DAT_0106d63c;
+    *reinterpret_cast<int*>(this) = (int)&BSTFreeList_vftable;
 }
 
 void __cdecl _Deallocate(void*);
-struct S006ebe00
+struct BSTStaticFreeList_View7 // src: XBOX_DEBUG_PDB 0x829815c8 (old: S006ebe00)
 {
-    void FUN_006ebd30();
-    void* FUN_006ebe00(unsigned int);
+    void BSTStaticFreeList_Destructor();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x006ebe00
+// src: XBOX_DEBUG_PDB 0x829816b0
 // pdb: BSTStaticFreeList<PathingMessage,256>::`scalar deleting destructor' | PathManager.obj | debug, vtable slot, medium
-void* S006ebe00::FUN_006ebe00(unsigned int flags)
+void* BSTStaticFreeList_View7::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006ebd30();
+    BSTStaticFreeList_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct Class_006ebe30
+struct BSTFreeList_View // src: XBOX_RETAIL_PDB 0x824cffc0 (confidence: medium) (old: Class_006ebe30)
 {
     void SetVirtualTable_006ebda0();
-    void* FUN_006ebe30(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
 // @fnv 0x006ebe30
+// src: XBOX_RETAIL_PDB 0x824cffc0 (confidence: medium)
 // pdb: BSTMessageQueue<NiPointer<NiAVObject> >::`scalar deleting destructor' | PathManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSTFreeList<PathingMessage>::`scalar deleting destructor'
 // pdb params: this
-void* Class_006ebe30::FUN_006ebe30(unsigned int flags)
+void* BSTFreeList_View::ScalarDeletingDestructor(unsigned int flags)
 {
     SetVirtualTable_006ebda0();
     if (flags & 1)
@@ -1034,43 +1045,43 @@ void* Class_006ebe30::FUN_006ebe30(unsigned int flags)
 }
 
 namespace fnv_006ebf60 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
-struct S006ebf60
+struct NiPointer_View80 // src: XBOX_DEBUG_PDB 0x82981c68 (old: S006ebf60)
 {
     int f;
-    S006ebf60* NiPointer_ActorPathingMessageQueue_NiPointer_ActorPathingMessageQueue(int);
+    NiPointer_View80* NiPointer_ActorPathingMessageQueue_NiPointer_ActorPathingMessageQueue(int);
 };
 // Stores a into f and, when a is non-zero, calls FUN_0040f6e0 on the object at a+0x14; returns this.
 // @fnv 0x006ebf60
 // src: XBOX_PDB 0x006ebf60
 // pdb: NiPointer<ActorPathingMessageQueue>::NiPointer<ActorPathingMessageQueue> | PathManager.obj | debug, call graph (shared callers), high
 // pdb params: pObject
-S006ebf60* S006ebf60::NiPointer_ActorPathingMessageQueue_NiPointer_ActorPathingMessageQueue(int pObject)
+NiPointer_View80* NiPointer_View80::NiPointer_ActorPathingMessageQueue_NiPointer_ActorPathingMessageQueue(int pObject)
 {
     f = pObject;
     if (f != 0)
-        ((G00559a40*)(f + 0x14))->NiRefObject_IncRefCount();
+        ((NiRefObject_View12*)(f + 0x14))->NiRefObject_IncRefCount();
     return this;
 }
 }  // namespace fnv_006ebf60
 
 namespace fnv_006eac70 {
-struct FUN_006ebf30
+struct NiPointer_View44 // src: XBOX_DEBUG_PDB 0x82981c10 (old: FUN_006ebf30)
 {
-    FUN_006ebf30(const FUN_006ebf30&);
-    ~FUN_006ebf30();
+    NiPointer_View44(const NiPointer_View44&);
+    ~NiPointer_View44();
     void* m_pObject;
 };
-struct Ptr2_006e9e20 : FUN_006ebf30
+struct NiPointer_View75 : NiPointer_View44 // src: XBOX_DEBUG_PDB 0x82981cc0 (old: Ptr2_006e9e20)
 {
-    ~Ptr2_006e9e20();
+    ~NiPointer_View75();
 };
-struct FUN_006e9cc0 : BSTaskletData
+struct PathingTaskData_View : BSTaskletData // src: EXE 0x0106d550 (old: FUN_006e9cc0)
 {
-    FUN_006e9cc0(const GO&, FUN_006ebf30);
+    PathingTaskData_View(const GO&, NiPointer_View44);
     char pad[0x78];
 };
 struct FUN_006c5e70
@@ -1095,18 +1106,19 @@ struct PathManagerImpl_t
     char pad[0x1480];
     Queue_006eac70 kQueue;
     bool BSTaskletGroup_AttachTask(FUN_006c5e70*, int);
-    bool QueueTaskletRequest(GO aspRequest, Ptr2_006e9e20 aspMessageQueue);
+    bool PathManagerImpl_BuildPath(GO aspRequest, NiPointer_View75 aspMessageQueue);
 };
 
 // Creates a tasklet from the request and message queue, adds it to kQueue, and removes and deletes it if FUN_006c5ec0 fails.
 // @fnv 0x006eac70
+// src: XBOX_RETAIL_PDB 0x824d07f0
 // pdb: PathingTaskData::GetRayCastPathToNavmesh | PathManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to PathManagerImpl::BuildPath
 // pdb params: aEdges, aGoalLocation, aRetPath, abStart
 // pdb locals: prequest, eret, ppath, i
-bool PathManagerImpl_t::QueueTaskletRequest(GO aspRequest, Ptr2_006e9e20 aspMessageQueue)
+bool PathManagerImpl_t::PathManagerImpl_BuildPath(GO aspRequest, NiPointer_View75 aspMessageQueue)
 {
-    BSTaskletData* ptaskData = new FUN_006e9cc0(aspRequest, aspMessageQueue);
+    BSTaskletData* ptaskData = new PathingTaskData_View(aspRequest, aspMessageQueue);
     FUN_006c5e70 task = BSTasklet_BSTasklet();
     ((TESRaceForm*)&task)->Initialize((unsigned int)ptaskData);
     kQueue.Add(Modelloader_GetReferencedThis((int*)&aspRequest), &ptaskData, 1);
@@ -1133,12 +1145,13 @@ struct QueueAssigner
 };
 struct PathingTaskShell : PathingTaskData
 {
-    void AssignRequestAndQueue(PathingRequest* request, NiPointer<ActorPathingMessageQueue> queue);
+    void PathingTaskData_Setup(PathingRequest* request, NiPointer<ActorPathingMessageQueue> queue);
 };
 // @fnv 0x006e9db0
+// src: XBOX_DEBUG_PDB 0x8297e088
 // pdb: PathingTaskData::Setup | PathManager.obj | debug, object-file gap fill, medium
 // pdb params: aspRequest, aspMessageQueue
-void PathingTaskShell::AssignRequestAndQueue(PathingRequest* request, NiPointer<ActorPathingMessageQueue> queue)
+void PathingTaskShell::PathingTaskData_Setup(PathingRequest* request, NiPointer<ActorPathingMessageQueue> queue)
 {
     reinterpret_cast<RequestAssigner*>(&m_pPathingRequest)->FUN_006e5cc0(request);
     reinterpret_cast<QueueAssigner*>(&spQueue)->AssignPointer(queue);
@@ -1209,7 +1222,7 @@ int ManagerView::PathingTaskData_ComputeRayCasts()
     return total;
 }
 
-struct PM1_6eab30
+struct BSTStaticFreeList_View12 // src: XBOX_DEBUG_PDB 0x829815c8 (old: PM1_6eab30)
 {
     int unk000;
     int unk001;
@@ -1982,17 +1995,17 @@ struct PM1_6eab30
     int unk300;
     int unk301;
     int unk302;
-    ~PM1_6eab30();
+    ~BSTStaticFreeList_View12();
 };
 
-struct PM2_6eab30
+struct BSTCommonLLMessageQueue_View13 // src: XBOX_RETAIL_PDB 0x824d0018 (old: PM2_6eab30)
 {
     int unk000;
     int unk001;
     int unk002;
     int unk003;
     int unk004;
-    ~PM2_6eab30();
+    ~BSTCommonLLMessageQueue_View13();
 };
 
 struct GOG_6eab30
@@ -2540,7 +2553,7 @@ struct PM5_6eab30
     ~PM5_6eab30();
 };
 
-struct PMA_6eab30
+struct LockFreeMap_View36 // src: XBOX_RETAIL_PDB 0x824d1f98 (old: PMA_6eab30)
 {
     int unk000;
     int unk001;
@@ -2549,13 +2562,13 @@ struct PMA_6eab30
     int unk004;
     int unk005;
     int unk006;
-    ~PMA_6eab30();
+    ~LockFreeMap_View36();
 };
 
-struct FUN_006eab30_cls : public PathManagerHead_0044dee0
+struct PathManagerImpl_View7 : public TutorialMenu_View6 // src: XBOX_DEBUG_PDB 0x8297f248 (old: FUN_006eab30_cls)
 {
-    PM1_6eab30 m_04;
-    PM2_6eab30 m_c10;
+    BSTStaticFreeList_View12 m_04;
+    BSTCommonLLMessageQueue_View13 m_c10;
     int m_i1;
     int m_i2;
     int m_c2c;
@@ -2564,13 +2577,14 @@ struct FUN_006eab30_cls : public PathManagerHead_0044dee0
     GOG_6eab30 m_c38;
     PM4_6eab30 m_c50;
     PM5_6eab30 m_1064;
-    PMA_6eab30 m_1480;
-    ~FUN_006eab30_cls();
+    LockFreeMap_View36 m_1480;
+    ~PathManagerImpl_View7();
 };
 
 // Destructor of the change-flags object; the body is empty, so member destructors run implicitly.
 // @fnv 0x006eab30
-FUN_006eab30_cls::~FUN_006eab30_cls()
+// src: XBOX_DEBUG_PDB 0x8297f248
+PathManagerImpl_View7::~PathManagerImpl_View7()
 {}
 
 struct FUN_006eb250_VirtualObject
@@ -2624,7 +2638,7 @@ class EB2B0Map
     virtual bool GetAt(unsigned int uiKey, EB2B0Item*& pkItem);
 };
 
-class EB2B0Owner
+class PathManagerImpl_View5 // src: XBOX_DEBUG_PDB 0x8297fe90 (old: EB2B0Owner)
 {
   public:
     int unk0000;
@@ -3946,7 +3960,7 @@ class EB2B0Owner
 
 // Looks up the item for uiKey in the map and forwards a, b, c to its Process; returns 2 if the key is not found.
 // @fnv 0x006eb2b0
-int EB2B0Owner::ProcessKeyedItem(unsigned int uiKey, int aiArg1, int aiArg2, int aiArg3)
+int PathManagerImpl_View5::ProcessKeyedItem(unsigned int uiKey, int aiArg1, int aiArg2, int aiArg3)
 {
     EB2B0Item* pkItem = 0;
     if (m_kFormatEntries.GetAt(uiKey, pkItem))
@@ -3957,14 +3971,14 @@ int EB2B0Owner::ProcessKeyedItem(unsigned int uiKey, int aiArg1, int aiArg2, int
 
 extern const char g_acB6EB310Name[];
 
-class B6EB310Lock
+class BSCriticalSection_View // src: XBOX_DEBUG_PDB 0x8252d490 (old: B6EB310Lock)
 {
   public:
     void Lock(const char* apName);
     void Unlock();
 };
 
-class B6EB310Manager
+class PathManagerImpl_View3 // src: XBOX_RETAIL_PDB 0x824cfe10 (old: B6EB310Manager)
 {
   public:
     void PathManagerImpl_Pause();
@@ -4751,13 +4765,13 @@ class B6EB310Manager
     int unkC2C;
     int unkC30;
     int unkC34;
-    B6EB310Lock m_kLock;
+    BSCriticalSection_View m_kLock;
 };
 
 // @fnv 0x006eb310
 // src: EXE 0x006eb310
 // pdb: PathManagerImpl::Pause | PathManager.obj | retail, upstream name already matches, high
-void B6EB310Manager::PathManagerImpl_Pause()
+void PathManagerImpl_View3::PathManagerImpl_Pause()
 {
     m_kLock.Lock(g_acB6EB310Name);
     switch (m_eAnimationState)
@@ -4776,14 +4790,14 @@ void B6EB310Manager::PathManagerImpl_Pause()
 
 extern const char g_acB6EB3B0Name[];
 
-class B6EB3B0Lock
+class BSCriticalSection_View2 // src: XBOX_DEBUG_PDB 0x8252d490 (old: B6EB3B0Lock)
 {
   public:
     void Lock(const char* apName);
     void Unlock();
 };
 
-class B6EB3B0Manager
+class PathManagerImpl_View4 // src: XBOX_DEBUG_PDB 0x8297ffd0 (old: B6EB3B0Manager)
 {
   public:
     void PathManagerImpl_Resume();
@@ -5570,13 +5584,13 @@ class B6EB3B0Manager
     int unkC2C;
     int unkC30;
     int unkC34;
-    B6EB3B0Lock m_kLock;
+    BSCriticalSection_View2 m_kLock;
 };
 
 // @fnv 0x006eb3b0
 // src: EXE 0x006eb3b0
 // pdb: PathManagerImpl::Resume | PathManager.obj | debug, upstream name already matches, high
-void B6EB3B0Manager::PathManagerImpl_Resume()
+void PathManagerImpl_View4::PathManagerImpl_Resume()
 {
     m_kLock.Lock(g_acB6EB3B0Name);
     switch (m_eAnimationState)
@@ -5592,56 +5606,56 @@ void B6EB3B0Manager::PathManagerImpl_Resume()
     m_kLock.Unlock();
 }
 
-struct Obj_006eb980_obj
+struct PathManagerImpl_View // src: XBOX_DEBUG_PDB 0x8297f4f8 (old: Obj_006eb980_obj)
 {
     void PathManagerImpl_Release();
-    int FUN_006eb890(int);
+    int ScalarDeletingDestructor(int);
 };
 
-struct Shell_006eb980
+struct PathManager_View11 // src: XBOX_RETAIL_PDB 0x824d2190 (old: Shell_006eb980)
 {
-    Obj_006eb980_obj* m0;
+    PathManagerImpl_View* m0;
     void ReleaseAndClearObject();
 };
 
-// Calls FUN_006eac40 on m0, then FUN_006eb890(1) on m0 if non-null, and clears m0.
+// Calls FUN_006eac40 on m0, then ScalarDeletingDestructor(1) on m0 if non-null, and clears m0.
 // @fnv 0x006eb980
 // src: GUESS 0x006eb980 (confidence: medium)
 // pdb: PathManager::Release | PathManager.obj | debug, object-file gap fill, medium
-void Shell_006eb980::ReleaseAndClearObject()
+void PathManager_View11::ReleaseAndClearObject()
 {
     m0->PathManagerImpl_Release();
-    Obj_006eb980_obj* QQ = m0;
-    Obj_006eb980_obj* PP2 = QQ;
-    PP2 != 0 ? PP2->FUN_006eb890(1) : 0;
+    PathManagerImpl_View* QQ = m0;
+    PathManagerImpl_View* PP2 = QQ;
+    PP2 != 0 ? PP2->ScalarDeletingDestructor(1) : 0;
     m0 = 0;
 }
 
-struct Inner006eb440
+struct PathManagerImpl_View17 // src: XBOX_RETAIL_PDB 0x824d1d48 (old: Inner006eb440)
 {
     void __thiscall Drain();
 };
 
-struct FUN_006ebcf0_cls
+struct PathManager_View7 // src: XBOX_DEBUG_PDB 0x82981438 (old: FUN_006ebcf0_cls)
 {
-    Inner006eb440* m0;
+    PathManagerImpl_View17* m0;
     void __thiscall PathManager_CancelCurrentPathsAndPause();
 };
 
 // @fnv 0x006ebcf0
 // src: XBOX_DEBUG_PDB 0x006ebcf0
 // pdb: PathManager::CancelCurrentPathsAndPause | PathManager.obj | debug, call graph, high
-void FUN_006ebcf0_cls::PathManager_CancelCurrentPathsAndPause()
+void PathManager_View7::PathManager_CancelCurrentPathsAndPause()
 {
     m0->Drain();
 }
 
-struct ArrayElement_006ebd30
+struct TutorialMenu_View8 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: ArrayElement_006ebd30)
 {
     int first;
     int second;
     int third;
-    ~ArrayElement_006ebd30();
+    ~TutorialMenu_View8();
 };
 
 struct Base_006ebd30
@@ -5651,14 +5665,15 @@ struct Base_006ebd30
     int flags;
 };
 
-struct FUN_006ebd30 : Base_006ebd30
+struct BSTStaticFreeList_View8 : Base_006ebd30 // src: XBOX_DEBUG_PDB 0x829815c8 (old: FUN_006ebd30)
 {
-    ArrayElement_006ebd30 elements[256];
-    virtual ~FUN_006ebd30();
+    TutorialMenu_View8 elements[256];
+    virtual ~BSTStaticFreeList_View8();
 };
 
 // @fnv 0x006ebd30
-FUN_006ebd30::~FUN_006ebd30()
+// src: XBOX_DEBUG_PDB 0x829815c8
+BSTStaticFreeList_View8::~BSTStaticFreeList_View8()
 {}
 
 struct PathingLocation17
@@ -5786,7 +5801,7 @@ struct RequestLocation
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     bool IsWithinDistanceOfSameLocation(int aOtherLoc, float afTolerance);
-    void FUN_006dcce0(int location);
+    void PathingLocation_OperatorAssign(int location);
 };
 struct RequestShape
 {
@@ -5794,20 +5809,20 @@ struct RequestShape
     void BSSimpleArray_CopyTo_0(int aDestArray);
     void ProcessItems(RequestShape* aDestArray);
 };
-struct FUN_006cb3a0
+struct RayCastPathRequest // src: XBOX_RETAIL_PDB 0x824b97f0 (old: FUN_006cb3a0)
 {
     unsigned int type;
     PathManagerImpl* owner;
     int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     RequestLocation location;
     RequestShape shape;
-    FUN_006cb3a0();
+    RayCastPathRequest();
 };
-struct FUN_006cb480
+struct RayCastPath // src: XBOX_DEBUG_PDB 0x82942b68 (old: FUN_006cb480)
 {
     unsigned int type, status;
     RequestShape shape;
-    FUN_006cb480();
+    RayCastPath();
 };
 template <class T> struct RequestArray
 {
@@ -5821,8 +5836,8 @@ struct RequestManager
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     PathManager owner;
     SearchLock lock;
-    RequestArray<FUN_006cb3a0> requests;
-    RequestArray<FUN_006cb480> statuses;
+    RequestArray<RayCastPathRequest> requests;
+    RequestArray<RayCastPath> statuses;
     void BSTaskletData_TaskYield();
     void FUN_0060d4b0(int changed);
 };
@@ -5858,12 +5873,12 @@ unsigned int FUN_006ea780_Obj::RequestLocationStatus(int pShape, int iLocation, 
             return status;
         }
     }
-    FUN_006cb3a0* entry = new FUN_006cb3a0;
+    RayCastPathRequest* entry = new RayCastPathRequest;
     entry->owner = ((RequestManager*)this)->owner.Modelloader_GetReferencedThis();
-    entry->location.FUN_006dcce0(iLocation);
+    entry->location.PathingLocation_OperatorAssign(iLocation);
     ((RequestShape*)pShape)->ProcessItems(&entry->shape);
     entry->type = !(unsigned char)bTypeFlag;
-    FUN_006cb480* request = new FUN_006cb480;
+    RayCastPath* request = new RayCastPath;
     request->type = entry->type;
     request->status = 0;
     ((RequestManager*)this)->requests.FUN_007cb2e0(entry);
@@ -7287,7 +7302,7 @@ void DrainManager::Drain()
     timer.Begin(taskName);
     EnterTasks(this);
     active = true;
-    ((FUN_006eb670_Holder*)this)->BSTaskletGroup_WaitForCompletion(false);
+    ((BSTaskletGroup_View*)this)->BSTaskletGroup_WaitForCompletion(false);
     PathTaskCompletionRecord message;
     while (incoming.Pop(message))
     {
@@ -7321,36 +7336,37 @@ void DrainManager::Drain()
 
 // Destructor: pop and discard every queued item before the base queue is destroyed.
 
-class F55C0Item
+class ActorPathingMessage_View // src: XBOX_DEBUG_PDB 0x8297dda8 (old: F55C0Item)
 {
   public:
-    F55C0Item();
-    ~F55C0Item();
+    ActorPathingMessage_View();
+    ~ActorPathingMessage_View();
 
     int unk00;
     int unk04;
 };
 
-class F55C0Queue
+class BSTCommonMessageQueue_View // src: XBOX_RETAIL_PDB 0x826736c8 (old: F55C0Queue)
 {
   public:
-    virtual ~F55C0Queue();
-    bool Pop(F55C0Item& aMessage);
+    virtual ~BSTCommonMessageQueue_View();
+    bool Pop(ActorPathingMessage_View& aMessage);
 };
 
-class FUN_009055c0 : public F55C0Queue
+class BSTCommonLLMessageQueue_View11 : public BSTCommonMessageQueue_View // src: XBOX_DEBUG_PDB 0x82c89b90 (old: FUN_009055c0)
 {
   public:
-    virtual ~FUN_009055c0();
+    virtual ~BSTCommonLLMessageQueue_View11();
 };
 
 // Destructor that repeatedly pops items from the queue until Pop returns false.
 // @fnv 0x009055c0
+// src: XBOX_DEBUG_PDB 0x82c89b90
 // pdb: BSTCommonLLMessageQueue<ActorPathingMessage>::~BSTCommonLLMessageQueue<ActorPathingMessage> | HighProcess.obj | debug, call graph (shared callers), high
 // pdb locals: dummyMessage
-FUN_009055c0::~FUN_009055c0()
+BSTCommonLLMessageQueue_View11::~BSTCommonLLMessageQueue_View11()
 {
-    F55C0Item kItem;
+    ActorPathingMessage_View kItem;
     while (Pop(kItem))
     {
     }
@@ -7392,7 +7408,7 @@ struct PathHandle
     PathHandle(const PathHandle&);
     ~PathHandle();
 };
-struct FUN_006e9cc0 : PathTaskBase
+struct PathingTaskData_View : PathTaskBase // src: EXE 0x0106d550 (old: FUN_006e9cc0)
 {
     PathObjectPtr first, second;
     PathState state;
@@ -7400,15 +7416,16 @@ struct FUN_006e9cc0 : PathTaskBase
     PathListB listB;
     PathHandle handle;
     bool enabled;
-    FUN_006e9cc0(int, PathHandle);
-    virtual ~FUN_006e9cc0();
+    PathingTaskData_View(int, PathHandle);
+    virtual ~PathingTaskData_View();
     void Initialize(int, PathHandle);
 };
 // Constructs a path task, default-initializes its members, then calls Initialize with the given mode and handle.
 // @fnv 0x006e9cc0
+// src: XBOX_RETAIL_PDB 0x824d06c0
 // pdb: PathingTaskData::PathingTaskData | PathManager.obj | debug, object-file gap fill, medium
 // pdb params: aspRequest, aspMessageQueue
-FUN_006e9cc0::FUN_006e9cc0(int mode, PathHandle value) : first(0), second(0), handle(0), enabled(false)
+PathingTaskData_View::PathingTaskData_View(int mode, PathHandle value) : first(0), second(0), handle(0), enabled(false)
 {
     Initialize(mode, value);
 }

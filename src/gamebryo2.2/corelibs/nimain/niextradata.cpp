@@ -39,7 +39,7 @@ inline NiBinaryStream* NiStream::GetBinaryStream()
 
 void* _NiMalloc(unsigned int);
 template <class T> void ReadBinaryValue(NiStream&, T*, unsigned int);
-extern const char g_011c7820_arg1[];
+extern const char BSCustomSplatterExtraData_ms_RTTI_arg1[];
 
 inline bool IsExactKindOf(const void* type, NiObject* object)
 {
@@ -97,7 +97,7 @@ void NiExtraData::LoadBinary(NiStream& kStream)
         kStream.ResetStreamState();
         unsigned int count;
         ReadCount(kStream, count);
-        if (count > 0 && IsExactKindOf(g_011c7820_arg1, this))
+        if (count > 0 && IsExactKindOf(BSCustomSplatterExtraData_ms_RTTI_arg1, this))
         {
             unsigned char* buffer = (unsigned char*)_NiMalloc(count);
             ReadBinaryValue(kStream, buffer, count);
@@ -181,9 +181,9 @@ void NiExtraData::SaveBinary(NiStream& kStream)
 
 // Restores the NiExtraData vtable, releases the reference-counted object at offset 8 if not the empty sentinel, then calls the NiRefObject destructor.
 // @fnv 0x00a7b300
-// src: GUESS 0x00a7b300 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82c0e778
 // pdb: NiExtraData::~NiExtraData | NiExtraData.obj | debug, call graph, medium
-void NiExtraData::DestroyFields_00a7b300()
+void NiExtraData::NiExtraData_Destructor()
 {
     *reinterpret_cast<void* volatile*>(this) = kVtbl_NiExtraData;
 
@@ -203,10 +203,11 @@ __fastcall NiExtraData::NiExtraData()
 
 // The shared header does not declare this comparison override.
 // @fnv 0x00a7b3d0
+// src: XBOX_RETAIL_PDB 0x82c0e878
 // pdb: NiExtraData::IsEqual | NiExtraData.obj | retail, vtable slot, high
 // pdb params: pObject
 // pdb locals: pkExtra
-unsigned char __fastcall IsExtraDataEqual(NiExtraData* self, void*, NiExtraData* object)
+unsigned char __fastcall NiExtraData_IsEqual(NiExtraData* self, void*, NiExtraData* object)
 {
     if (!self->NiObject::IsSameAs(object))
         return 0;
@@ -215,7 +216,7 @@ unsigned char __fastcall IsExtraDataEqual(NiExtraData* self, void*, NiExtraData*
 }
 
 extern "C" void _ReadWriteBarrier(void);
-void __cdecl FUN_00aa1460(void* ptr, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* ptr, unsigned int size);
 
 // The compiler-generated deleting destructor is represented explicitly here.
 // @fnv 0x00a7b400
@@ -228,10 +229,10 @@ NiExtraData* __fastcall DestroyExtraData(NiExtraData* self, void*, unsigned char
     {
         InterlockedDecrement((long*)((char*)self->m_kName.m_kHandle - 8));
     }
-    self->NiObject::FUN_00a5d3d0();
+    self->NiObject::NiRefObject_Destructor();
     if (acFlags & 1)
     {
-        FUN_00aa1460(self, sizeof(NiExtraData));
+        NiMemObject_OperatorDelete(self, sizeof(NiExtraData));
     }
     return self;
 }
@@ -246,7 +247,7 @@ inline void AppendExtraDataString(StrArr* strings, char* value)
 extern const char* const g_01270908_arg1;
 extern const char DAT_01097790[];
 extern "C" char* NiViewerStrings_NiGetViewerString_Title(const char*);
-char* NiGetViewerString_00a7d5e0(const char*, const char*);
+char* NiGetViewerString_11(const char*, const char*);
 // The shared header does not declare the StrArr viewer-string overload.
 // @fnv 0x00a7b580
 // pdb: NiExtraData::GetViewerStrings | NiExtraData.obj | retail, string-set bridge, high
@@ -254,5 +255,5 @@ char* NiGetViewerString_00a7d5e0(const char*, const char*);
 void __fastcall GetExtraDataViewerStrings(NiExtraData* self, void*, StrArr* strings)
 {
     AppendExtraDataString(strings, NiViewerStrings_NiGetViewerString_Title(g_01270908_arg1));
-    AppendExtraDataString(strings, NiGetViewerString_00a7d5e0(DAT_01097790, static_cast<const char*>(self->m_kName)));
+    AppendExtraDataString(strings, NiGetViewerString_11(DAT_01097790, static_cast<const char*>(self->m_kName)));
 }

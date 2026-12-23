@@ -34,17 +34,18 @@ void* __cdecl NiRenderedCubeMap_GetRTTI()
 void __cdecl operator delete(void* p, size_t size);
 
 // @fnv 0x00ee8440
-void* __fastcall FUN_00ee8440(NiRenderedCubeMap* cubeMap, void*, unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82c2ffe0
+void* __fastcall NiRenderedCubeMap_ScalarDeletingDestructor(NiRenderedCubeMap* cubeMap, void*, unsigned int flags)
 {
-    cubeMap->ReleaseReference_00ee82b0();
+    cubeMap->NiRenderedCubeMap_Destructor();
     if (flags & 1)
         operator delete(cubeMap, 0x64);
     return cubeMap;
 }
 
 extern "C" void _ReadWriteBarrier(void);
-extern int DAT_0109b944;
-extern int DAT_0110102c;
+extern int NiTexture_vftable; // src: EXE 0x0109b944 (old: DAT_0109b944)
+extern int NiRenderedCubeMap_vftable; // src: EXE 0x0110102c (old: DAT_0110102c)
 
 // Entry points for base initialization and teardown absent from the shared headers.
 void __fastcall InitializeObjectNET(NiObjectNET* object);
@@ -58,7 +59,7 @@ void __fastcall DestroyObjectNET(NiObjectNET* object);
 NiRenderedCubeMap* __fastcall ConstructCubeMap(NiRenderedCubeMap* cubeMap) throw()
 {
     InitializeObjectNET(cubeMap);
-    *(int**)cubeMap = &DAT_0109b944;
+    *(int**)cubeMap = &NiTexture_vftable;
     cubeMap->m_kFormatPrefs.m_ePreferredPixelLayout = NiTexture::TextureFormatPreferences::PIX_DEFAULT;
     cubeMap->m_kFormatPrefs.m_eAlphaFormat = NiTexture::TextureFormatPreferences::ALPHA_DEFAULT;
     cubeMap->m_kFormatPrefs.m_eMipFlag = NiTexture::TextureFormatPreferences::MIP_DEFAULT;
@@ -66,7 +67,7 @@ NiRenderedCubeMap* __fastcall ConstructCubeMap(NiRenderedCubeMap* cubeMap) throw
     InitializeTexture(cubeMap);
     cubeMap->m_spRenderTargetBuffer.m_pObject = 0;
     _ReadWriteBarrier();
-    *(int**)cubeMap = &DAT_0110102c;
+    *(int**)cubeMap = &NiRenderedCubeMap_vftable;
     memset(cubeMap->m_ppCubeMapFaces, 0, 0x18);
     cubeMap->m_eFace = 0;
     return cubeMap;
@@ -78,9 +79,9 @@ struct Item
 };
 
 // @fnv 0x00ee82b0
-// src: GUESS 0x00ee82b0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82c2fe60
 // pdb: NiRenderedCubeMap::~NiRenderedCubeMap | NiRenderedCubeMap.obj | retail, object-file run extension, low
-void NiRenderedCubeMap::ReleaseReference_00ee82b0()
+void NiRenderedCubeMap::NiRenderedCubeMap_Destructor()
 {
     NiRefObject** next = (NiRefObject**)(m_ppCubeMapFaces + 6);
     int count = 5;
@@ -94,7 +95,7 @@ void NiRenderedCubeMap::ReleaseReference_00ee82b0()
     NiRefObject* p = m_spRenderTargetBuffer.m_pObject;
     if (p && InterlockedDecrement((volatile long*)p + 1) == 0)
         p->DeleteThis();
-    *(int*)this = (int)&DAT_0109b944;
+    *(int*)this = (int)&NiTexture_vftable;
     if (m_pkRendererData)
         delete (Item*)m_pkRendererData;
     DestroyTexture(this);
@@ -117,20 +118,20 @@ struct S_00ee8330_RefObject
     }
 };
 
-struct S_00ee8330_Buffer : S_00ee8330_RefObject
+struct Ni2DBuffer_View3 : S_00ee8330_RefObject // src: XBOX_RETAIL_PDB 0x82c29b00 (old: S_00ee8330_Buffer)
 {
-    static S_00ee8330_Buffer* Create(unsigned int uiWidth, unsigned int uiHeight);
+    static Ni2DBuffer_View3* Create(unsigned int uiWidth, unsigned int uiHeight);
 };
 
-inline void AssignFace(void*& face, S_00ee8330_Buffer* object)
+inline void AssignFace(void*& face, Ni2DBuffer_View3* object)
 {
     if (face != object)
     {
         if (face)
-            ((S_00ee8330_Buffer*)face)->DecRefCount();
+            ((Ni2DBuffer_View3*)face)->DecRefCount();
         face = object;
         if (face)
-            ((S_00ee8330_Buffer*)face)->IncRefCount();
+            ((Ni2DBuffer_View3*)face)->IncRefCount();
     }
 }
 
@@ -248,7 +249,7 @@ NiRenderedCubeMap* NiRenderedCubeMap::Create_00ee8330(unsigned int uiFaceSize, N
     pkThis->m_kFormatPrefs = kPrefs;
 
     for (unsigned int ui = 0; ui < 6; ui++)
-        AssignFace(pkThis->m_ppCubeMapFaces[ui], S_00ee8330_Buffer::Create(uiFaceSize, uiFaceSize));
+        AssignFace(pkThis->m_ppCubeMapFaces[ui], Ni2DBuffer_View3::Create(uiFaceSize, uiFaceSize));
 
     pkThis->bForceD3DFormat = DAT_011f4ac0;
     pkThis->m_ePixelFormat = (_D3DFORMAT)DAT_011ab3c8;

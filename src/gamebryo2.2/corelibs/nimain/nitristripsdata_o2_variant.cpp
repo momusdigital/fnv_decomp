@@ -4,9 +4,9 @@
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/NiTriStripsData.h"
 #include "../../../../include/NiStream.h"
-extern "C" const NiRTTI DAT_011f4a70;
+extern "C" const NiRTTI NiTriStripsData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831060dc (old: DAT_011f4a70)
 
-extern const void* DAT_0109d8ac;
+extern const void* NiTriStripsData_vftable; // src: EXE 0x0109d8ac (old: DAT_0109d8ac)
 
 NiTriBasedGeomData* __fastcall InitializeTriBasedGeomData(NiTriBasedGeomData* p);
 
@@ -23,7 +23,7 @@ NiTriStripsData* __fastcall NiTriStripsData_NiTriStripsData(NiTriStripsData* sel
     self->m_usStrips = 0;
     self->m_pusStripLengths = reinterpret_cast<unsigned short*>(v);
     self->m_pusStripLists = reinterpret_cast<unsigned short*>(v);
-    *reinterpret_cast<const void**>(self) = &DAT_0109d8ac;
+    *reinterpret_cast<const void**>(self) = &NiTriStripsData_vftable;
     return self;
 }
 
@@ -38,7 +38,7 @@ struct SharedData_S
 {
     char pad_00[0x0c];
     int refCount;
-    void ForwardCall_00a8a670();
+    void NiObjectGroup_Destructor();
 };
 
 void _NiFree(void*);
@@ -60,7 +60,7 @@ void __fastcall NiTriStripsData_Replace(NiTriStripsData* self, void*, unsigned s
             SharedData_S* releasedData = (SharedData_S*)self->GetGroup();
             if (--releasedData->refCount == 0)
             {
-                releasedData->ForwardCall_00a8a670();
+                releasedData->NiObjectGroup_Destructor();
                 _delete(releasedData, 0x10);
             }
         }
@@ -70,7 +70,7 @@ void __fastcall NiTriStripsData_Replace(NiTriStripsData* self, void*, unsigned s
             SharedData_S* releasedData = (SharedData_S*)self->GetGroup();
             if (--releasedData->refCount == 0)
             {
-                releasedData->ForwardCall_00a8a670();
+                releasedData->NiObjectGroup_Destructor();
                 _delete(releasedData, 0x10);
             }
         }
@@ -113,9 +113,10 @@ NiTriStripsData::NiTriStripsData(unsigned short vertices, NiPoint3* vertexData, 
 unsigned int __fastcall GetGeometryBlockAllocationSize(NiGeometryData*);
 
 // @fnv 0x00a76020
+// src: XBOX_RETAIL_PDB 0x82c08528
 // pdb: NiTriStripsData::GetBlockAllocationSize | NiTriStripsData.obj | retail, object-file gap fill, high
 // pdb locals: uiSize
-unsigned int __fastcall GetTriangleStripBlockAllocationSize(NiTriStripsData* self)
+unsigned int __fastcall NiTriStripsData_GetBlockAllocationSize(NiTriStripsData* self)
 {
     unsigned short listLen = self->m_usTriangles + self->m_usStrips * 2;
     unsigned int size = (listLen + self->m_usStrips) * 2;
@@ -193,7 +194,7 @@ class StripViewerArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int size);
+    void NiTArray_SetSize_2(unsigned int size);
     void FUN_0096ae90(unsigned int index, const unsigned int* value);
 };
 
@@ -201,54 +202,55 @@ extern "C" const char str_0109d984[];
 extern "C" const char str_0109d970[];
 extern "C" const char str_0109d960[];
 unsigned int NiViewerStrings_NiGetViewerString_Title(const NiRTTI*);
-unsigned int NiGetViewerString_00a7d490(const void*, unsigned short);
-unsigned int NiGetViewerString_00a7d5a0(const void*, const void*);
+unsigned int NiGetViewerString_6(const void*, unsigned short);
+unsigned int NiGetViewerString_10(const void*, const void*);
 
 // NiTriBasedGeomData's viewer-string override at 0x00a8aab0 is not declared
 // in the shared header. EDX is ignored by its thiscall implementation.
 void __fastcall AppendTriangleDataViewerStrings(NiTriBasedGeomData*, void*, StripViewerArray&);
 
 // @fnv 0x00a76430
+// src: XBOX_RETAIL_PDB 0x82c08ae8
 // pdb: NiTriStripsData::GetViewerStrings | NiTriStripsData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall GetTriangleStripViewerStrings(NiTriStripsData* self, void* unused, StripViewerArray& stream)
+void __fastcall NiTriStripsData_GetViewerStrings(NiTriStripsData* self, void* unused, StripViewerArray& stream)
 {
     AppendTriangleDataViewerStrings(self, unused, stream);
-    unsigned int entry = NiViewerStrings_NiGetViewerString_Title(*reinterpret_cast<const NiRTTI* const*>(&DAT_011f4a70));
+    unsigned int entry = NiViewerStrings_NiGetViewerString_Title(*reinterpret_cast<const NiRTTI* const*>(&NiTriStripsData_ms_RTTI));
     unsigned int count = stream.m_usSize;
     if (count >= (unsigned int)stream.m_usMaxSize)
     {
-        stream.FUN_0096ad30(count + stream.m_usGrowBy);
+        stream.NiTArray_SetSize_2(count + stream.m_usGrowBy);
     }
     stream.FUN_0096ae90(count, &entry);
 
-    entry = NiGetViewerString_00a7d490(str_0109d984, self->m_usStrips);
+    entry = NiGetViewerString_6(str_0109d984, self->m_usStrips);
     count = stream.m_usSize;
     if (count >= (unsigned int)stream.m_usMaxSize)
     {
-        stream.FUN_0096ad30(count + stream.m_usGrowBy);
+        stream.NiTArray_SetSize_2(count + stream.m_usGrowBy);
     }
     stream.FUN_0096ae90(count, &entry);
 
-    entry = NiGetViewerString_00a7d5a0(str_0109d970, self->m_pusStripLengths);
+    entry = NiGetViewerString_10(str_0109d970, self->m_pusStripLengths);
     count = stream.m_usSize;
     if (count >= (unsigned int)stream.m_usMaxSize)
     {
-        stream.FUN_0096ad30(count + stream.m_usGrowBy);
+        stream.NiTArray_SetSize_2(count + stream.m_usGrowBy);
     }
     stream.FUN_0096ae90(count, &entry);
 
-    entry = NiGetViewerString_00a7d5a0(str_0109d960, self->m_pusStripLists);
+    entry = NiGetViewerString_10(str_0109d960, self->m_pusStripLists);
     count = stream.m_usSize;
     if (count >= (unsigned int)stream.m_usMaxSize)
     {
-        stream.FUN_0096ad30(count + stream.m_usGrowBy);
+        stream.NiTArray_SetSize_2(count + stream.m_usGrowBy);
     }
     stream.FUN_0096ae90(count, &entry);
 }
 
 namespace fnv_00a761c0 {
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
+void* __cdecl _NiMalloc_2(unsigned int);
 struct BinaryA
 {
     int unk0;
@@ -297,7 +299,7 @@ void NiTriStripsData::LoadBinary(NiStream& kStream)
         if (GetGroup())
             m_pusStripLengths = (unsigned short*)((SharedView*)GetGroup())->Allocate(m_usStrips * sizeof(unsigned short));
         else
-            m_pusStripLengths = (unsigned short*)_NiMalloc_00aa1070(m_usStrips * sizeof(unsigned short));
+            m_pusStripLengths = (unsigned short*)_NiMalloc_2(m_usStrips * sizeof(unsigned short));
         InputStream(kStream)->Read(m_pusStripLengths, m_usStrips * 2, 2);
         bool present;
         if (FileVersion(kStream) >= 0x0a000111)
@@ -310,7 +312,7 @@ void NiTriStripsData::LoadBinary(NiStream& kStream)
             if (GetGroup())
                 m_pusStripLists = (unsigned short*)((SharedView*)GetGroup())->Allocate(count * sizeof(unsigned short));
             else
-                m_pusStripLists = (unsigned short*)_NiMalloc_00aa1070(count * sizeof(unsigned short));
+                m_pusStripLists = (unsigned short*)_NiMalloc_2(count * sizeof(unsigned short));
             InputStream(kStream)->Read(m_pusStripLists, count * 2, 2);
         }
     }
@@ -318,10 +320,11 @@ void NiTriStripsData::LoadBinary(NiStream& kStream)
 
 // The shared strip-data header has no triangle-index override.
 // @fnv 0x00a75e40
+// src: XBOX_RETAIL_PDB 0x82c082e0
 // pdb: NiTriStripsData::GetTriangleIndices | NiTriStripsData.obj | retail, object-file gap fill, high
 // pdb params: i, i0, i1, i2
 // pdb locals: usTriangles, usStrip, pusStripLists
-void __fastcall GetTriangleStripIndices(const NiTriStripsData* self, void*, unsigned short i,
+void __fastcall NiTriStripsData_GetTriangleIndices(const NiTriStripsData* self, void*, unsigned short i,
                                         unsigned short& i0, unsigned short& i1, unsigned short& i2)
 {
     unsigned short* pusStripLists = self->m_pusStripLists;
@@ -352,7 +355,7 @@ void __fastcall GetTriangleStripIndices(const NiTriStripsData* self, void*, unsi
 // its override is absent from the shared base header. This declaration carries no layout.
 struct TriangleCountComparison
 {
-    bool MatchesTriangleCount(NiObject* pkObject);
+    bool NiTriBasedGeomData_IsEqual(NiObject* pkObject);
 };
 
 // @fnv 0x00a75f80
@@ -362,7 +365,7 @@ struct TriangleCountComparison
 bool NiTriStripsData::IsEqual(NiObject* object) const
 {
     NiTriStripsData* pkObject = static_cast<NiTriStripsData*>(object);
-    if (!((TriangleCountComparison*)this)->MatchesTriangleCount(pkObject))
+    if (!((TriangleCountComparison*)this)->NiTriBasedGeomData_IsEqual(pkObject))
         return false;
 
     NiTriStripsData* pkData = pkObject;
@@ -395,14 +398,14 @@ struct NiSharedDataA76
     int unk04;
     int unk08;
     int m_iRefCount;
-    void ForwardCall_00a8a670() throw();
+    void NiObjectGroup_Destructor() throw();
 };
 
 inline void ReleaseShared(NiSharedDataA76* pkShared) throw()
 {
     if (--pkShared->m_iRefCount == 0)
     {
-        pkShared->ForwardCall_00a8a670();
+        pkShared->NiObjectGroup_Destructor();
         operator_delete_sized(pkShared, 0x10);
     }
 }
@@ -440,7 +443,7 @@ NiTriBasedGeomData* __fastcall NiTriStripsData_CreateObject(NiTriBasedGeomData*)
         p->m_usStrips = 0;
         p->m_pusStripLengths = 0;
         p->m_pusStripLists = 0;
-        *reinterpret_cast<const void**>(p) = &DAT_0109d8ac;
+        *reinterpret_cast<const void**>(p) = &NiTriStripsData_vftable;
         return p;
     }
     return 0;

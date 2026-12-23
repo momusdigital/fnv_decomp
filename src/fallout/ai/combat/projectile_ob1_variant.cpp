@@ -40,7 +40,7 @@ class SoundSystem
     SoundResult BSAudioManager_GetSoundHandleByFilename(int apFilename, int aiTypeFlags, int apSettingsContext);
 };
 
-SoundSystem* BSAudioManager_QInstance_00ad9060();
+SoundSystem* BSAudioManager_QInstance_2();
 
 class SoundWrapper
 {
@@ -56,5 +56,5 @@ class SoundWrapper
 SoundResult SoundWrapper::BSAudio_GetSoundHandleByFilename(int apFilename, int aiTypeFlags, int apSettingsContext)
 {
     MemContextGuard kGuard(11);
-    return BSAudioManager_QInstance_00ad9060()->BSAudioManager_GetSoundHandleByFilename(apFilename, aiTypeFlags, apSettingsContext);
+    return BSAudioManager_QInstance_2()->BSAudioManager_GetSoundHandleByFilename(apFilename, aiTypeFlags, apSettingsContext);
 }

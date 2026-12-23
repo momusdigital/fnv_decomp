@@ -76,6 +76,6 @@ class NiGPUProgramOwner
     void SetProgram(NiGPUProgram*);
 };
 
-extern BSTFreeList<ActorPathingMessage> g_011d77f0;
+extern BSTFreeList<ActorPathingMessage> ActorPathingMessageQueue_MessagePool; // src: XBOX_RETAIL_PDB 0x830703d8 (confidence: medium) (old: g_011d77f0)
 
 #endif

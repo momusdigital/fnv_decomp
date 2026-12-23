@@ -73,20 +73,21 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_009da570_shell
+struct CombatGroup_View74 // src: XBOX_DEBUG_PDB 0x82db2e18 (old: FUN_009da570_shell)
 {
-    float GetAvoidRadius() const;
+    float CombatGroup_GetSearchPercent() const;
 };
 // Returns the radius of the AvoidSphere referenced at offset 0xd4, or -1.0f when that pointer is null.
 // @fnv 0x009da570
+// src: XBOX_DEBUG_PDB 0x82db2e18
 // pdb: CombatGroup::GetSearchPercent | CombatProcedureSearch.obj | debug, object-file run extension, low
-float FUN_009da570_shell::GetAvoidRadius() const
+float CombatGroup_View74::CombatGroup_GetSearchPercent() const
 {
-    return reinterpret_cast<Flt*>(reinterpret_cast<char*>(const_cast<FUN_009da570_shell*>(this)) + 0xd4)
+    return reinterpret_cast<Flt*>(reinterpret_cast<char*>(const_cast<CombatGroup_View74*>(this)) + 0xd4)
                    ->
                    operator unsigned int()
                ? reinterpret_cast<AvoidSphere*>(
-                     reinterpret_cast<Flt*>(reinterpret_cast<char*>(const_cast<FUN_009da570_shell*>(this)) + 0xd4)
+                     reinterpret_cast<Flt*>(reinterpret_cast<char*>(const_cast<CombatGroup_View74*>(this)) + 0xd4)
                          ->
                          operator unsigned int())
                      ->GetRadius()
@@ -133,7 +134,7 @@ void __thiscall CombatProcedureSearch::RevertAndResolveRef(BGSLoadFormBuffer* ap
         pSearchDoor ? dynamic_cast<TESObjectREFR*>(TESForm::GetFormByID((unsigned int)pSearchDoor)) : 0;
 }
 
-struct FUN_0098c780_shell
+struct CombatGroup_View65 // src: XBOX_RETAIL_PDB 0x826ff408 (old: FUN_0098c780_shell)
 {
     void CombatGroup_UnreserveSearchDoor(int);
 };
@@ -153,9 +154,9 @@ void __thiscall CombatProcedureSearch::UpdateEngageTarget()
     pattacker->StopMoving();
     ClearMoveMode();
     if (eState == 5 || eState == 4)
-        pattacker->FadeIn_008bcd20();
+        pattacker->Actor_FadeIn();
     if (eState == 2 && pcombatGroup && pSearchDoor)
-        ((FUN_0098c780_shell*)pcombatGroup)->CombatGroup_UnreserveSearchDoor((int)pSearchDoor);
+        ((CombatGroup_View65*)pcombatGroup)->CombatGroup_UnreserveSearchDoor((int)pSearchDoor);
 }
 
 // Initializes the base, search state, timers, location, and stored reference.
@@ -259,14 +260,14 @@ struct Radius
 struct Range : TimeoutTimer
 {
     double CombatTimer_GetTargetTime();
-    double FUN_00435e00();
+    double CombatTimeStamp_ElapsedTime();
     double AStarSearch_EvaluateValue_006a7f50();
 };
 struct Context
 {
     Range* CombatGroup_GetLastSearchAreaUpdateTimer();
     Location CombatGroup_GetSearchCenter();
-    float GetAvoidRadius();
+    float CombatGroup_GetSearchPercent();
     Radius GetValue();
     double GetMoveSpeed_009442a0();
     int GetFieldD0();
@@ -311,7 +312,7 @@ void CombatProcedureSearch::PrintDebugInfo(Output* apDebugText, int aeLocation, 
                       reinterpret_cast<const NiPoint3*>(InvestigateLocation.FUN_006815c0())->x,
                       reinterpret_cast<const NiPoint3*>(InvestigateLocation.FUN_006815c0())->y,
                       reinterpret_cast<const NiPoint3*>(InvestigateLocation.FUN_006815c0())->z);
-        apDebugText->Print(aeLocation, aeJustify, DAT_0108cfe4, reinterpret_cast<TESObjectREFR*>(InvestigateLocation.GetHavokWorldObjectCountInSceneGraph_0084e3a0())->GetName());
+        apDebugText->Print(aeLocation, aeJustify, DAT_0108cfe4, reinterpret_cast<TESObjectREFR*>(InvestigateLocation.TESForm_GetFormID())->GetName());
         break;
     case 2:
         apDebugText->Print(aeLocation, aeJustify, DAT_0109204c);
@@ -327,29 +328,29 @@ void CombatProcedureSearch::PrintDebugInfo(Output* apDebugText, int aeLocation, 
     case 4:
         apDebugText->Print(aeLocation, aeJustify, DAT_0109200c);
         apDebugText->Print(aeLocation, aeJustify, DAT_01091ff0,
-                      reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).FUN_00435e00(),
+                      reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).CombatTimeStamp_ElapsedTime(),
                       reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).CombatTimer_GetTargetTime());
         break;
     case 5:
         apDebugText->Print(aeLocation, aeJustify, DAT_01091fe0);
         apDebugText->Print(aeLocation, aeJustify, DAT_01091ff0,
-                      reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).FUN_00435e00(),
+                      reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).CombatTimeStamp_ElapsedTime(),
                       reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).CombatTimer_GetTargetTime());
         break;
     case 6:
         apDebugText->Print(aeLocation, aeJustify, DAT_01091fd8);
         apDebugText->Print(aeLocation, aeJustify, DAT_01091ff0,
-                      reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).FUN_00435e00(),
+                      reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).CombatTimeStamp_ElapsedTime(),
                       reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).CombatTimer_GetTargetTime());
         break;
     case 7:
         apDebugText->Print(aeLocation, aeJustify, DAT_01091fb0);
         apDebugText->Print(aeLocation, aeJustify, DAT_01091ff0,
-                      reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).FUN_00435e00(),
+                      reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).CombatTimeStamp_ElapsedTime(),
                       reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).CombatTimer_GetTargetTime());
         if (context->CombatGroup_GetLastSearchAreaUpdateTimer()->AStarSearch_EvaluateValue_006a7f50() < reinterpret_cast<SearchDiagnostics::Range&>(LookingTimer).AStarSearch_EvaluateValue_006a7f50() &&
-            context->CombatGroup_GetSearchCenter().GetHavokWorldObjectCountInSceneGraph_0084e3a0() != actor->TESObjectREFR_GetSpace())
-            apDebugText->Print(aeLocation, aeJustify, DAT_01091f88, context->CombatGroup_GetLastSearchAreaUpdateTimer()->FUN_00435e00(),
+            context->CombatGroup_GetSearchCenter().TESForm_GetFormID() != actor->TESObjectREFR_GetSpace())
+            apDebugText->Print(aeLocation, aeJustify, DAT_01091f88, context->CombatGroup_GetLastSearchAreaUpdateTimer()->CombatTimeStamp_ElapsedTime(),
                           context->CombatGroup_GetLastSearchAreaUpdateTimer()->CombatTimer_GetTargetTime());
         break;
     case 8:
@@ -358,10 +359,10 @@ void CombatProcedureSearch::PrintDebugInfo(Output* apDebugText, int aeLocation, 
                       reinterpret_cast<const NiPoint3*>(InvestigateLocation.FUN_006815c0())->x,
                       reinterpret_cast<const NiPoint3*>(InvestigateLocation.FUN_006815c0())->y,
                       reinterpret_cast<const NiPoint3*>(InvestigateLocation.FUN_006815c0())->z);
-        apDebugText->Print(aeLocation, aeJustify, DAT_0108cfe4, reinterpret_cast<TESObjectREFR*>(InvestigateLocation.GetHavokWorldObjectCountInSceneGraph_0084e3a0())->GetName());
+        apDebugText->Print(aeLocation, aeJustify, DAT_0108cfe4, reinterpret_cast<TESObjectREFR*>(InvestigateLocation.TESForm_GetFormID())->GetName());
         break;
     }
-    float confidence = context->GetAvoidRadius();
+    float confidence = context->CombatGroup_GetSearchPercent();
     if (confidence >= DAT_01012060)
         apDebugText->Print(aeLocation, aeJustify, DAT_01091f40, context->GetFieldD0(), context->GetMoveSpeed_009442a0(), confidence * DAT_01017a40,
                       context->GetValue().GetClampedDifference());
@@ -373,17 +374,17 @@ struct GameSettingCollection;
 
 using ::SettingT;
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting461;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting462;
+extern SettingT<GameSettingCollection> fCombatSearchCheckInvestigateInitialTime; // src: XBOX_RETAIL_PDB 0x83016868 (old: originalRuntimeFloatSetting461)
+extern SettingT<GameSettingCollection> fCombatSearchCheckDoorDistance; // src: XBOX_RETAIL_PDB 0x83016874 (old: originalRuntimeFloatSetting462)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting464;
-extern SettingT<GameSettingCollection> g_011cecc4;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting465;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting460;
-extern SettingT<GameSettingCollection> g_011cfad4;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting463;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting457;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting459;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting458;
+extern SettingT<GameSettingCollection> fCombatSearchCheckDestinationTime; // src: XBOX_RETAIL_PDB 0x83016844 (old: g_011cecc4)
+extern SettingT<GameSettingCollection> fCombatSearchCheckDoorMovingTime; // src: XBOX_RETAIL_PDB 0x83016898 (old: originalRuntimeFloatSetting465)
+extern SettingT<GameSettingCollection> fCombatSearchCheckInvestigateMaxDistance; // src: XBOX_RETAIL_PDB 0x83016850 (old: originalRuntimeFloatSetting460)
+extern SettingT<GameSettingCollection> fCombatSearchCheckInvestigateTime; // src: XBOX_RETAIL_PDB 0x8301685c (old: g_011cfad4)
+extern SettingT<GameSettingCollection> fCombatSearchCheckDoorMovingDistance; // src: XBOX_RETAIL_PDB 0x83016880 (old: originalRuntimeFloatSetting463)
+extern SettingT<GameSettingCollection> fCombatSearchCheckDestinationMaxDistance; // src: XBOX_RETAIL_PDB 0x83016820 (old: originalRuntimeFloatSetting457)
+extern SettingT<GameSettingCollection> fCombatSearchCheckDestinationMinDistance; // src: XBOX_RETAIL_PDB 0x83016838 (old: originalRuntimeFloatSetting459)
+extern SettingT<GameSettingCollection> fCombatSearchCheckDestinationMidDistance; // src: XBOX_RETAIL_PDB 0x8301682c (old: originalRuntimeFloatSetting458)
 
 extern const float DAT_010162c0;
 extern const double DAT_0101db88;
@@ -407,11 +408,11 @@ struct Location16
     int unk08;
     int unk0c;
     void* FUN_006815c0();
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
     double BGSWorldLocation_GetDistanceSquared(const Location16*);
 };
 
-struct Obj0049f1c0;
+struct BSSimpleArray_View198;
 
 struct BSPortalGraphSub
 {
@@ -421,20 +422,20 @@ struct BSPortalGraphSub
 
 struct TileSub
 {
-    bool CombatState_CheckMovement_009a02a0(Location16*, int, int);
+    bool CombatState_CheckMovement_2(Location16*, int, int);
     void* GetLODMultType();
     float CombatState_GetLocationTargetDistance();
-    void SetNodeBlockAndTimestamp(const Location16&);
+    void CombatState_AddUnreachableLocation(const Location16&);
 };
 
-struct S00568fa0
+struct TESObjectREFR_View245 // src: XBOX_RETAIL_PDB 0x82245fe8 (old: S00568fa0)
 {
     int TESObjectREFR_GetLinkedDoorTeleportPosition();
 };
 
-struct SearchRef : S00568fa0
+struct SearchRef : TESObjectREFR_View245
 {
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
     const NiPoint3& FUN_006815c0();
     float CombatSearchLocation_GetScore();
     NiPoint3* TESObjectREFR_GetLinkedDoorTeleportRotation();
@@ -442,8 +443,8 @@ struct SearchRef : S00568fa0
     void* FUN_00568e50();
     Location16 TESObjectREFR_GetWorldLocation();
     void* DoorTeleportData_GetTeleportSpace();
-    void* FUN_00717e50();
-    void FUN_006dd6f0(int);
+    void* FOHUDEffectManager_GetPacker();
+    void PathingLocation_ResolveNavMeshInfo(int);
 };
 
 struct RangeSub
@@ -456,11 +457,11 @@ struct ContextSub
     BSPortalGraphSub* GetPortalGraph_009d9f20();
     bool CombatGroup_IsSearching();
     SearchRef* CombatGroup_FindSearchLocation(void*, int, int);
-    SearchRef* FindNearestCombatNode(void*, float, int);
+    SearchRef* CombatGroup_FindSearchDoor(void*, float, int);
     void CombatGroup_ReserveSearchDoor(void*);
     Location16 CombatGroup_GetSearchCenter();
     void* GetFieldEC();
-    bool CheckOtherEntriesForTarget(void*, Obj0049f1c0*);
+    bool CheckOtherEntriesForTarget(void*, BSSimpleArray_View198*);
     void SetFieldEC(void*);
     void CombatGroup_InvestigatedSearchLocation(Location16*);
     void CombatGroup_FailedToInvestigateSearchDoor(void*);
@@ -476,7 +477,7 @@ struct OwnerSub
     int Projectile_GetSecondaryItemChange();
 };
 
-bool FUN_006d7490(PathingLocation*, void*, int, int);
+bool Pathing_CheckLineOfSight_2(PathingLocation*, void*, int, int);
 
 struct PathingRequestHelper
 {
@@ -539,14 +540,14 @@ struct SearchNavMesh : NavMesh
     unsigned char NavMesh_GetNeighborCount(unsigned short);
 };
 
-struct Obj0049f1c0
+struct BSSimpleArray_View198 // src: XBOX_DEBUG_PDB 0x825be7b0 (old: Obj0049f1c0)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    Obj0049f1c0();
-    ~Obj0049f1c0();
+    BSSimpleArray_View198();
+    ~BSSimpleArray_View198();
 };
 
 struct ActorBaseSub
@@ -590,7 +591,7 @@ struct ActorSub : Actor
     SearchRef* Actor_GetFailedPathDestination();
     void Actor_FadeOut();
     double Actor_GetFadePercent();
-    bool Actor_GetCurrentPathfindingGoal_008b3860(void*);
+    bool Actor_GetCurrentPathfindingGoal_2(void*);
     bool Actor_SetPathfindingFlee(void*);
     void TESObjectREFR_SetAngleOnReferenceZ(float);
 };
@@ -608,8 +609,8 @@ void CombatProcedureSearch::UpdateSearchState()
     ContextSub* pContext;
 
     pActor2 = static_cast<ActorSub*>(this->CombatProcedure_GetAttacker());
-    pUnk7 = this->GetTarget_00996e00();
-    hasTarget_2 = pActor2->FUN_00931850();
+    pUnk7 = this->CombatProcedure_GetTarget();
+    hasTarget_2 = pActor2->MobileObject_GetProcessLevel();
     pContext = reinterpret_cast<OwnerSub*>(this->pCombatController)->FUN_004fb070();
     m_pPortalConnectivityGraphInfo = pContext->GetPortalGraph_009d9f20();
     pTile2 = reinterpret_cast<OwnerSub*>(this->pCombatController)->CombatController_GetCombatState();
@@ -630,7 +631,7 @@ void CombatProcedureSearch::UpdateSearchState()
             if (pObj28 && pObj28->CombatSearchLocation_GetScore() > DAT_0101db88)
             {
                 PathingRequestHelper req;
-                pActor2->BuildPathingRequest(&req, &pObj28->FUN_006815c0(), pObj28->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), DAT_0101e704, 0);
+                pActor2->BuildPathingRequest(&req, &pObj28->FUN_006815c0(), pObj28->TESForm_GetFormID(), DAT_0101e704, 0);
                 req.SetUseSoft(false);
                 if (!pActor2->SetPathingRequestAvoidNodes(&req))
                 {
@@ -638,14 +639,14 @@ void CombatProcedureSearch::UpdateSearchState()
                     break;
                 }
                 this->eState = 1;
-                this->CheckDestinationTimer.Start(originalRuntimeFloatSetting461.Float()[0]);
+                this->CheckDestinationTimer.Start(fCombatSearchCheckInvestigateInitialTime.Float()[0]);
                 this->InvestigateLocation = *(CombatProcedureSearch::Location*)pObj28;
             }
             else
             {
                 SearchRef* pObjE0 =
-                    pContext->FindNearestCombatNode(pActor2,
-                                                    (hasTarget_2 == 0) ? originalRuntimeFloatSetting462.Float()[0]
+                    pContext->CombatGroup_FindSearchDoor(pActor2,
+                                                    (hasTarget_2 == 0) ? fCombatSearchCheckDoorDistance.Float()[0]
                                                                        : originalRuntimeFloatSetting464.Float()[0],
                                                     1);
                 if (pObjE0)
@@ -666,15 +667,15 @@ void CombatProcedureSearch::UpdateSearchState()
                 else
                 {
                     Location16 loc1ac = pContext->CombatGroup_GetSearchCenter();
-                    if (m_pPortalConnectivityGraphInfo == 0 || loc1ac.GetHavokWorldObjectCountInSceneGraph_0084e3a0() != pActor2->TESObjectREFR_GetSpace())
+                    if (m_pPortalConnectivityGraphInfo == 0 || loc1ac.TESForm_GetFormID() != pActor2->TESObjectREFR_GetSpace())
                     {
                         Location16 loc1bc = pActor2->TESObjectREFR_GetWorldLocation();
                         if (loc1bc.BGSWorldLocation_GetDistanceSquared(&loc1ac) > DAT_0106cd60)
                         {
                             PathingRequestHelper req;
-                            if (pTile2->CombatState_CheckMovement_009a02a0(&loc1ac, 1, 0))
+                            if (pTile2->CombatState_CheckMovement_2(&loc1ac, 1, 0))
                             {
-                                pActor2->BuildPathingRequest(&req, loc1ac.FUN_006815c0(), loc1ac.GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
+                                pActor2->BuildPathingRequest(&req, loc1ac.FUN_006815c0(), loc1ac.TESForm_GetFormID(),
                                                              DAT_0101e704, 0);
                                 if (!pActor2->SetPathingRequestAvoidNodes(&req))
                                 {
@@ -714,13 +715,13 @@ void CombatProcedureSearch::UpdateSearchState()
                             losReq.SetSearchCenter(*(NiPoint3*)&((SearchRef*)((char*)pSearch + 8))->FUN_006815c0(),
                                                 pTile2->CombatState_GetLocationTargetDistance());
                         }
-                        if (pObj28 && pObj28->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == pActor2->TESObjectREFR_GetSpace())
+                        if (pObj28 && pObj28->TESForm_GetFormID() == pActor2->TESObjectREFR_GetSpace())
                         {
                             losReq.SetDestination(&PathingLocation(reinterpret_cast<const NiPoint3&>(pObj28->FUN_006815c0()), (void*)pActor2));
                         }
                         losReq.PathingRequestLOS_SetIgnoreLocationRadius(DAT_010231a0);
                         losReq.SetByteAtOffset9B(0);
-                        Obj0049f1c0 objLoc;
+                        BSSimpleArray_View198 objLoc;
                         if (pContext->CheckOtherEntriesForTarget(pActor2, &objLoc))
                         {
                             losReq.PathingRequestLOS_SetIgnoreLocations(&objLoc);
@@ -731,13 +732,13 @@ void CombatProcedureSearch::UpdateSearchState()
                             break;
                         }
                         pContext->SetFieldEC(pActor2);
-                        this->CheckDestinationTimer.Start(g_011cecc4.Float()[0]);
+                        this->CheckDestinationTimer.Start(fCombatSearchCheckDestinationTime.Float()[0]);
                         this->eState = 3;
-                        this->CheckSearchDoorTimer.Start(originalRuntimeFloatSetting465.Float()[0]);
+                        this->CheckSearchDoorTimer.Start(fCombatSearchCheckDoorMovingTime.Float()[0]);
                     }
                 }
             }
-            this->SetMoveMode_00996e20(1);
+            this->CombatProcedure_SetMoveMode(1);
         }
         break;
 
@@ -747,7 +748,7 @@ void CombatProcedureSearch::UpdateSearchState()
         {
             if (!pActor2->Actor_IsPathValid())
             {
-                pTile2->SetNodeBlockAndTimestamp(reinterpret_cast<Location16&>(this->InvestigateLocation));
+                pTile2->CombatState_AddUnreachableLocation(reinterpret_cast<Location16&>(this->InvestigateLocation));
             }
             this->CombatProcedure_SetFailed(pActor2->Actor_IsPathValid() ? "Pathing failed while moving to destination"
                                                        : "Path Building failed to destination");
@@ -759,17 +760,17 @@ void CombatProcedureSearch::UpdateSearchState()
             {
                 Location16 loc374 = pActor2->TESObjectREFR_GetWorldLocation();
                 if (loc374.BGSWorldLocation_GetDistanceSquared(reinterpret_cast<Location16*>(&this->InvestigateLocation)) <
-                    originalRuntimeFloatSetting460.Float()[0] * originalRuntimeFloatSetting460.Float()[0])
+                    fCombatSearchCheckInvestigateMaxDistance.Float()[0] * fCombatSearchCheckInvestigateMaxDistance.Float()[0])
                 {
                     PathingLocation loc39c(reinterpret_cast<Location16*>(&this->InvestigateLocation));
-                    if (FUN_006d7490(&loc39c, loc374.FUN_006815c0(), 0, 0))
+                    if (Pathing_CheckLineOfSight_2(&loc39c, loc374.FUN_006815c0(), 0, 0))
                     {
                         bFlag361 = true;
                     }
                 }
-                this->CheckDestinationTimer.Start(g_011cfad4.Float()[0]);
+                this->CheckDestinationTimer.Start(fCombatSearchCheckInvestigateTime.Float()[0]);
             }
-            if (bFlag361 || pActor2->FUN_008b3bb0())
+            if (bFlag361 || pActor2->Actor_IsPathingComplete())
             {
                 if (bFlag361)
                 {
@@ -787,14 +788,14 @@ void CombatProcedureSearch::UpdateSearchState()
         {
             if (!pActor2->Actor_IsPathValid() && this->pSearchDoor)
             {
-                pTile2->SetNodeBlockAndTimestamp(reinterpret_cast<SearchRef*>(this->pSearchDoor)->TESObjectREFR_GetWorldLocation());
+                pTile2->CombatState_AddUnreachableLocation(reinterpret_cast<SearchRef*>(this->pSearchDoor)->TESObjectREFR_GetWorldLocation());
                 pContext->CombatGroup_FailedToInvestigateSearchDoor(this->pSearchDoor);
             }
             this->CombatProcedure_SetFailed(pActor2->Actor_IsPathValid() ? "Pathing failed while moving to search door"
                                                        : "Path Building failed to search door");
             break;
         }
-        if (pActor2->FUN_008b3bb0())
+        if (pActor2->Actor_IsPathingComplete())
         {
             if (this->pSearchDoor)
             {
@@ -813,7 +814,7 @@ void CombatProcedureSearch::UpdateSearchState()
                     {
                         break;
                     }
-                    pActor2->BuildPathingRequest(&req, p3a0->FUN_00717e50(), p3a0->DoorTeleportData_GetTeleportSpace(), 0.0f, 0);
+                    pActor2->BuildPathingRequest(&req, p3a0->FOHUDEffectManager_GetPacker(), p3a0->DoorTeleportData_GetTeleportSpace(), 0.0f, 0);
                     if (!pActor2->SetPathingRequestAvoidNodes(&req))
                     {
                         this->CombatProcedure_SetFailed("Cannot setup path through search door");
@@ -840,7 +841,7 @@ void CombatProcedureSearch::UpdateSearchState()
                 SearchRef* p45c = pActor2->Actor_GetFailedPathDestination();
                 if (p45c && m_pPortalConnectivityGraphInfo)
                 {
-                    p45c->FUN_006dd6f0(0);
+                    p45c->PathingLocation_ResolveNavMeshInfo(0);
                     m_pPortalConnectivityGraphInfo->PathingLOSGridMap_SetLocationSeen(p45c, 1);
                     pContext->MiddleHighProcess_SetWantWeaponDrawn(1);
                 }
@@ -851,8 +852,8 @@ void CombatProcedureSearch::UpdateSearchState()
         }
         if (this->CheckSearchDoorTimer.Expired() && !hasTarget_2)
         {
-            this->CheckSearchDoorTimer.Start(originalRuntimeFloatSetting465.Float()[0]);
-            SearchRef* pObj460 = pContext->FindNearestCombatNode(pActor2, originalRuntimeFloatSetting463.Float()[0], 1);
+            this->CheckSearchDoorTimer.Start(fCombatSearchCheckDoorMovingTime.Float()[0]);
+            SearchRef* pObj460 = pContext->CombatGroup_FindSearchDoor(pActor2, fCombatSearchCheckDoorMovingDistance.Float()[0], 1);
             if (pObj460)
             {
                 PathingRequestHelper req;
@@ -871,25 +872,25 @@ void CombatProcedureSearch::UpdateSearchState()
             if (m_pPortalConnectivityGraphInfo && this->CheckDestinationTimer.Expired())
             {
                 PathingLocation loc53c;
-                if (pActor2->Actor_GetCurrentPathfindingGoal_008b3860(&loc53c))
+                if (pActor2->Actor_GetCurrentPathfindingGoal_2(&loc53c))
                 {
-                    NiPoint3 vDiff = *reinterpret_cast<const NiPoint3*>(static_cast<const TESObjectREFR*>(pActor2)->GetPos()) - loc53c.FUN_005c3420<NiPoint3>();
-                    float dist = vDiff.FUN_004a7290();
-                    if (dist < originalRuntimeFloatSetting457.Float()[0] * originalRuntimeFloatSetting457.Float()[0])
+                    NiPoint3 vDiff = *reinterpret_cast<const NiPoint3*>(static_cast<const TESObjectREFR*>(pActor2)->GetPos()) - loc53c.PathingLocation_GetLocation<NiPoint3>();
+                    float dist = vDiff.NiPoint3_SqrLength();
+                    if (dist < fCombatSearchCheckDestinationMaxDistance.Float()[0] * fCombatSearchCheckDestinationMaxDistance.Float()[0])
                     {
-                        loc53c.FUN_006dd6f0(0);
-                        if (loc53c.FUN_006dd6a0() && m_pPortalConnectivityGraphInfo->PathingLOSGridMap_IsLocationSeen(&loc53c))
+                        loc53c.PathingLocation_ResolveNavMeshInfo(0);
+                        if (loc53c.PathingLocation_HasNavMeshData() && m_pPortalConnectivityGraphInfo->PathingLOSGridMap_IsLocationSeen(&loc53c))
                         {
                             bFlag455 = true;
                             NavMeshPtr navMesh;
-                            if (loc53c.FUN_006dd610(&navMesh))
+                            if (loc53c.PathingLocation_GetNavMesh(&navMesh))
                             {
                                 char cRes = reinterpret_cast<SearchNavMesh*>(navMesh.operator->())
                                                 ->NavMesh_GetNeighborCount(loc53c.GetShortValueAtOffset24());
-                                if ((cRes == 1 && dist > originalRuntimeFloatSetting459.Float()[0] *
-                                                             originalRuntimeFloatSetting459.Float()[0]) ||
-                                    (cRes == 2 && dist > originalRuntimeFloatSetting458.Float()[0] *
-                                                             originalRuntimeFloatSetting458.Float()[0]))
+                                if ((cRes == 1 && dist > fCombatSearchCheckDestinationMinDistance.Float()[0] *
+                                                             fCombatSearchCheckDestinationMinDistance.Float()[0]) ||
+                                    (cRes == 2 && dist > fCombatSearchCheckDestinationMidDistance.Float()[0] *
+                                                             fCombatSearchCheckDestinationMidDistance.Float()[0]))
                                 {
                                     bFlag455 = false;
                                 }
@@ -901,9 +902,9 @@ void CombatProcedureSearch::UpdateSearchState()
                         }
                     }
                 }
-                this->CheckDestinationTimer.Start(g_011cecc4.Float()[0]);
+                this->CheckDestinationTimer.Start(fCombatSearchCheckDestinationTime.Float()[0]);
             }
-            if (bFlag455 || pActor2->FUN_008b3bb0())
+            if (bFlag455 || pActor2->Actor_IsPathingComplete())
             {
                 this->eState = 6;
                 this->LookingTimer.Start(1.0f);
@@ -929,7 +930,7 @@ void CombatProcedureSearch::UpdateSearchState()
         {
             if (pActor2->Actor_GetFadePercent() < DAT_01012070)
             {
-                pActor2->FadeIn_008bcd20();
+                pActor2->Actor_FadeIn();
             }
             this->eState = 0;
         }
@@ -945,7 +946,7 @@ void CombatProcedureSearch::UpdateSearchState()
     case 7:
         if (pContext->CombatGroup_GetLastSearchAreaUpdateTimer()->AStarSearch_EvaluateValue_006a7f50() < reinterpret_cast<SearchTimer&>(this->LookingTimer).AStarSearch_EvaluateValue_006a7f50())
         {
-            if (pContext->CombatGroup_GetSearchCenter().GetHavokWorldObjectCountInSceneGraph_0084e3a0() != pActor2->TESObjectREFR_GetSpace())
+            if (pContext->CombatGroup_GetSearchCenter().TESForm_GetFormID() != pActor2->TESObjectREFR_GetSpace())
             {
                 break;
             }

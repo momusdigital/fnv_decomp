@@ -26,9 +26,9 @@ public:
 
     void LinkUVData(NiStream& stream);
     void LinkUVData(void* stream);
-    bool __thiscall RegisterStreamables_00a45970(void* stream);
-    void Update_00a45cf0(NiUpdateData& update);
-    void GetViewerStrings_00a46150(StrArr* strings);
+    bool __thiscall NiUVController_RegisterStreamables(void* stream);
+    void NiUVController_Update(NiUpdateData& update);
+    void NiUVController_GetViewerStrings(StrArr* strings);
     void vf24(StrArr* strings);
 
     int __thiscall GetDataFromMember(int* count, int* type, char* size);
@@ -39,11 +39,11 @@ public:
     UVKey* __thiscall GetSomeData(unsigned int& count, int& type, unsigned char& size);
     UVKey* __thiscall GetSomeValues(unsigned int& count, int& type, unsigned char& size);
     UVKey* __thiscall GetSomePtrValues(unsigned int& count, int& type, unsigned char& size);
-    void UpdateUVTransform();
-    void ResetRefObject();
+    void NiUVController_OnPreDisplay();
+    void NiUVController_SetTarget();
     void __thiscall AssignRefObj(NiUVData* data);
     void __thiscall ResetKeyTimeExtrema();
-    int __thiscall ProcessAndReturnValue_00a45b60();
+    int __thiscall NiUVController_Destructor();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
     unsigned int* __thiscall CloneUVData(unsigned int flags);
     void WriteToStream(MyStreamWriter* stream);

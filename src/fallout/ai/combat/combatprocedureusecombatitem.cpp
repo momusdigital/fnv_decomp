@@ -13,13 +13,13 @@ CombatProcedure::COMBAT_PROCEDURES CombatProcedureUseCombatItem::GetProcedureTyp
     return USE_COMBAT_ITEM;
 }
 
-extern void* DAT_0109214c;
+extern void* CombatProcedureUseCombatItem_vftable; // src: EXE 0x0109214c (old: DAT_0109214c)
 
 // @fnv 0x009daa90
 // pdb: CombatProcedureUseCombatItem::~CombatProcedureUseCombatItem | CombatProcedureUseCombatItem.obj | debug, object-file gap fill, medium
 void CombatProcedureUseCombatItem::SetVtableAndInit()
 {
-    *reinterpret_cast<void**>(this) = &DAT_0109214c;
+    *reinterpret_cast<void**>(this) = &CombatProcedureUseCombatItem_vftable;
     CombatProcedure::~CombatProcedure();
 }
 
@@ -44,15 +44,15 @@ CombatProcedureUseCombatItem::CombatProcedureUseCombatItem(TESBoundObject* apIte
     bAnimating = 0;
 }
 
-TESForm* __cdecl _ref_004839c0(unsigned int aiID);
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int aiID);
 // @fnv 0x009dac80
-// src: XBOX_PDB 0x009dac80
+// src: XBOX_RETAIL_PDB 0x82745120 (was XBOX_PDB)
 // pdb: CombatProcedureUseCombatItem::LoadGame | CombatProcedureUseCombatItem.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void CombatProcedureUseCombatItem::LoadGame_009dac80(BGSLoadFormBuffer* apLoadGameBuffer)
+void CombatProcedureUseCombatItem::CombatProcedureUseCombatItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatProcedure::LoadGame(apLoadGameBuffer);
-    pItem = dynamic_cast<TESBoundObject*>(_ref_004839c0(apLoadGameBuffer->ReadFormIdentifier()));
+    pItem = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID_2(apLoadGameBuffer->ReadFormIdentifier()));
     apLoadGameBuffer->ReadTypedData(static_cast<void*>(&bAnimating), 1u);
 }
 
@@ -85,7 +85,7 @@ void CombatProcedureUseCombatItem::PrintDebugInfo(CombatItemDebugOutput* apDebug
     {
         apDebugText->v05(aeLocation, aeJustify, "Item: '%s' (%08X)",
                       (this->pItem->GetFormEditorIDLength() != 0) ? this->pItem->GetName() : TESFullName_GetFullName(this->pItem),
-                      this->pItem->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                      this->pItem->TESForm_GetFormID());
     }
 }
 
@@ -100,7 +100,7 @@ struct UCICombatProcess
 struct UCIAmmo
 {
     bool Animation_SpecialIdleDonePlaying();
-    bool HasIdleForm(int aiUnk);
+    bool Animation_SpecialIdleWorking_2(int aiUnk);
 };
 struct UCIActor
 {
@@ -226,13 +226,13 @@ struct UCIActor
     virtual void v1DC();
     virtual void v1E0();
     virtual UCIAmmo* GetAmmo();
-    UCICombatProcess* FUN_008d8520();
-    void EquipItemWithCaster(UCIWeapon* apPotion, int pextra, int abNow);
+    UCICombatProcess* BSShaderNoLightingProperty_GetBaseTexture();
+    void Actor_DrinkPotion(UCIWeapon* apPotion, int pextra, int abNow);
 };
 struct UCICombatState
 {
     void CombatState_UsedCombatItem(TESBoundObject* apCombatItem);
-    void SetAttacker(int aiFlag);
+    void CombatState_SetInventoryDirty(int aiFlag);
 };
 struct UCIController
 {
@@ -252,14 +252,14 @@ void CombatProcedureUseCombatItem::UpdateCombatItemUse()
 
     pActor2 = CombatProcedure_GetAttacker();
     pState2 = reinterpret_cast<UCIController*>(pCombatController)->CombatController_GetCombatState();
-    if (!pActor2->FUN_008d8520()->FUN_0045cd60())
+    if (!pActor2->BSShaderNoLightingProperty_GetBaseTexture()->FUN_0045cd60())
     {
         pAmmo = pActor2->GetAmmo();
-        if (pAmmo && (!pAmmo->Animation_SpecialIdleDonePlaying() || pAmmo->HasIdleForm(0)))
+        if (pAmmo && (!pAmmo->Animation_SpecialIdleDonePlaying() || pAmmo->Animation_SpecialIdleWorking_2(0)))
             return;
         if (!bAnimating)
         {
-            UCICombatProcess* pProcess = pActor2->FUN_008d8520();
+            UCICombatProcess* pProcess = pActor2->BSShaderNoLightingProperty_GetBaseTexture();
             pProcess->FindSpecialIdletoPlay(pActor2, pItem, 0);
             bAnimating = true;
             return;
@@ -267,12 +267,12 @@ void CombatProcedureUseCombatItem::UpdateCombatItemUse()
     }
 
     pState2->CombatState_UsedCombatItem(pItem);
-    switch (pItem->TESForm::FUN_00401170())
+    switch (pItem->TESForm::TESForm_GetFormType())
     {
     case 0x2f: {
         UCIWeapon* pWeapon = static_cast<UCIWeapon*>(pItem);
-        pActor2->EquipItemWithCaster(pWeapon, 0, 1);
-        pState2->SetAttacker(1);
+        pActor2->Actor_DrinkPotion(pWeapon, 0, 1);
+        pState2->CombatState_SetInventoryDirty(1);
         break;
     }
     default:

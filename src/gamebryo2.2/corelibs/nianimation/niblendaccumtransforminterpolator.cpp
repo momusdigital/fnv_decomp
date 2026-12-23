@@ -96,7 +96,7 @@ bool __fastcall EqualQuatTransforms(const NiQuatTransform* self, int, const NiQu
            self->m_fScale == other.m_fScale;
 }
 
-extern int DAT_01096784;
+extern int NiBlendAccumTransformInterpolator_vftable; // src: EXE 0x01096784 (old: DAT_01096784)
 extern int DAT_011a8404, DAT_011a8408, DAT_011f3708, DAT_011f370c, DAT_011f3710;
 void __fastcall NiBlendInterpolator_NiBlendInterpolator(void*);
 // Initialize the base, vtable, accumulated transform and accumulation array.
@@ -106,7 +106,7 @@ void __fastcall NiBlendInterpolator_NiBlendInterpolator(void*);
 NiBlendAccumTransformInterpolator* __fastcall ConstructAccumulatedTransform(NiBlendAccumTransformInterpolator* pObj)
 {
     NiBlendInterpolator_NiBlendInterpolator(pObj);
-    *reinterpret_cast<void**>(pObj) = &DAT_01096784;
+    *reinterpret_cast<void**>(pObj) = &NiBlendAccumTransformInterpolator_vftable;
     *reinterpret_cast<int*>(&pObj->m_kAccumulatedTransformValue.m_kTranslate) = *(int*)&DAT_011a8400;
     *reinterpret_cast<int*>(&pObj->m_kAccumulatedTransformValue.y) = DAT_011a8404;
     *reinterpret_cast<int*>(&pObj->m_kAccumulatedTransformValue.z) = DAT_011a8408;
@@ -126,16 +126,17 @@ void __fastcall DestroyInterpolatorArray(void*);
 // pdb: NiBlendAccumTransformInterpolator::~NiBlendAccumTransformInterpolator | NiBlendAccumTransformInterpolator.obj | retail, object-file gap fill, high
 void __fastcall NiBlendAccumTransformInterpolator_dtor(NiBlendAccumTransformInterpolator* apObject, int unused)
 {
-    *reinterpret_cast<void**>(apObject) = &DAT_01096784;
+    *reinterpret_cast<void**>(apObject) = &NiBlendAccumTransformInterpolator_vftable;
     g_memoryManager.Deallocate(apObject->m_pkAccumArray);
     DestroyInterpolatorArray(apObject);
 }
 
 extern double _DAT_010241b0;
 // @fnv 0x00a394b0
+// src: XBOX_RETAIL_PDB 0x82b9cf30
 // pdb: NiBlendAccumTransformInterpolator::GetValue | NiBlendAccumTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kValue
-bool NiBlendAccumTransformInterpolator::vf59(NiQuatTransform* kValue)
+bool NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_GetValue(NiQuatTransform* kValue)
 {
     const NiQuatTransform* pAcc = &m_kAccumulatedTransformValue;
     if (pAcc->m_fScale == _DAT_010241b0 && pAcc->qy == _DAT_010241b0 && pAcc->m_kTranslate == _DAT_010241b0)
@@ -170,10 +171,11 @@ void* __cdecl NiBlendAccumTransformInterpolator_CreateObject()
 void __fastcall SaveBlendInterpolator(NiBlendInterpolator*, int, NiStream*);
 
 // @fnv 0x00a39720
+// src: XBOX_RETAIL_PDB 0x82b9d298
 // pdb: NiBlendAccumTransformInterpolator::SaveBinary | NiBlendAccumTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: uc
-void __fastcall SaveAccumulatedTransform(NiBlendAccumTransformInterpolator* self, int, NiStream* kStream)
+void __fastcall NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* self, int, NiStream* kStream)
 {
     reinterpret_cast<void (__thiscall*)(NiBlendInterpolator*, NiStream*)>(&SaveBlendInterpolator)(self, kStream);
     unsigned char uc;
@@ -188,10 +190,11 @@ void __fastcall SaveAccumulatedTransform(NiBlendAccumTransformInterpolator* self
 }
 
 // @fnv 0x00a39780
+// src: XBOX_RETAIL_PDB 0x82b9d318
 // pdb: NiBlendAccumTransformInterpolator::IsEqual | NiBlendAccumTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool __fastcall IsAccumulatedTransformEqual(NiBlendAccumTransformInterpolator* self, int, NiObject* pkObject)
+bool __fastcall NiBlendAccumTransformInterpolator_IsEqual(NiBlendAccumTransformInterpolator* self, int, NiObject* pkObject)
 {
     if (!self->NiBlendInterpolator::IsEqual(pkObject))
         return false;
@@ -201,9 +204,10 @@ bool __fastcall IsAccumulatedTransformEqual(NiBlendAccumTransformInterpolator* s
 }
 
 // @fnv 0x00a39ec0
+// src: XBOX_RETAIL_PDB 0x82b9db00
 // pdb: NiBlendAccumTransformInterpolator::ReallocateArrays | NiBlendAccumTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb locals: ucOldArraySize, bReturn, pkNewAccumArray, uc
-bool __fastcall ResizeAccumulationItems(NiBlendAccumTransformInterpolator* self, int)
+bool __fastcall NiBlendAccumTransformInterpolator_ReallocateArrays(NiBlendAccumTransformInterpolator* self, int)
 {
     unsigned char ucOldCount = self->m_ucArraySize;
     bool bResized = self->NiBlendInterpolator::GrowInterpolatorArray();
@@ -238,10 +242,11 @@ void __fastcall NiBlendAccumTransformInterpolator_CopyMembers(NiBlendAccumTransf
 }
 
 // @fnv 0x00a3a4f0
+// src: XBOX_RETAIL_PDB 0x82b9e5c8
 // pdb: NiBlendAccumTransformInterpolator::LoadBinary | NiBlendAccumTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: uc
-void __fastcall LoadAccumulatedTransform(NiBlendAccumTransformInterpolator* self, int, NiStream& stream)
+void __fastcall NiBlendAccumTransformInterpolator_LoadBinary(NiBlendAccumTransformInterpolator* self, int, NiStream& stream)
 {
     self->NiBlendInterpolator::LoadBinary(stream);
     self->m_pkAccumArray = new AccumItem[self->m_ucArraySize];
@@ -306,10 +311,11 @@ bool __fastcall UpdateAccumulationInterpolators(NiBlendAccumTransformInterpolato
 }
 
 // @fnv 0x00a3a660
+// src: XBOX_RETAIL_PDB 0x82b9e7d8
 // pdb: NiBlendAccumTransformInterpolator::CreateClone | NiBlendAccumTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiBlendAccumTransformInterpolator* __fastcall CloneAccumulatedTransform(NiBlendAccumTransformInterpolator* self,
+NiBlendAccumTransformInterpolator* __fastcall NiBlendAccumTransformInterpolator_CreateClone(NiBlendAccumTransformInterpolator* self,
                                                                       int, void* process)
 {
     void* storage = BSFadeNode::operator new(sizeof(NiBlendAccumTransformInterpolator));
@@ -391,21 +397,22 @@ void NiBlendAccumTransformInterpolator::CalculateSingleValue(float fTime, NiObje
 }
 
 extern unsigned char DAT_01096968;
-extern float g_011a9448[9];
+extern float NiMatrix3_IDENTITY_View[9]; // src: XBOX_RETAIL_PDB 0x83043a80 (old: g_011a9448)
 
 __forceinline void InvalidateAccumulatedValue(AccumItem& item)
 {
     item.accum.m_fScale = item.accum.qy = item.accum.m_kTranslate = item.value.m_fScale =
         item.value.qy = item.value.m_kTranslate = item.time = -3.4028234663852886e38f;
-    memcpy(item.rotation, g_011a9448, sizeof(item.rotation));
+    memcpy(item.rotation, NiMatrix3_IDENTITY_View, sizeof(item.rotation));
 }
 
 // Invalidates the selected slot and, with two interpolators, may combine and invalidate the old slot.
 // @fnv 0x00a392b0
+// src: XBOX_RETAIL_PDB 0x82b9cc78
 // pdb: NiBlendAccumTransformInterpolator::AddInterpInfo | NiBlendAccumTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: pkInterpolator, fWeight, cPriority, fEaseSpinner
 // pdb locals: ucSingleIdx, ucIndex
-unsigned char __fastcall AddAccumulationInterpolator(NiBlendAccumTransformInterpolator* self, int,
+unsigned char __fastcall NiBlendAccumTransformInterpolator_AddInterpInfo(NiBlendAccumTransformInterpolator* self, int,
                                                       NiInterpolator* interpolator, float weight, unsigned char priority,
                                                       float ease)
 {
@@ -435,21 +442,21 @@ struct MatrixAccum;
 struct QQuatOps
 {
     float w, x, y, z;
-    QQuatOps MultiplyQuaternion(const QQuatOps&) const;
+    QQuatOps NiQuaternion_OperatorMultiply(const QQuatOps&) const;
     void NiQuaternion_ToRotation(MatrixAccum*);
 };
-extern QQuatOps DAT_011a9ea4;
+extern QQuatOps NiQuaternion_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043ba8 (old: DAT_011a9ea4)
 extern NiPoint3 DAT_011f426c;
 QQuatOps* __cdecl FUN_00a6dc00(QQuatOps*, const QQuatOps&);
 struct MatrixAccum
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    NiPoint3 FUN_004b4500(const NiPoint3*);
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3*);
 };
 __forceinline void SetTransformTranslationAndRotation(NiQuatTransform& value)
 {
     *reinterpret_cast<NiPoint3*>(&value.m_kTranslate) = DAT_011f426c;
-    *reinterpret_cast<QQuatOps*>(&value.m_kRotate) = DAT_011a9ea4;
+    *reinterpret_cast<QQuatOps*>(&value.m_kRotate) = NiQuaternion_IDENTITY;
 }
 // Updates the indexed state from the interpolator at time, computing transform deltas and rotation data when needed.
 // @fnv 0x00a39f60
@@ -472,17 +479,17 @@ void __fastcall NiBlendAccumTransformInterpolator_CalculateValue(NiBlendAccumTra
     if (self->m_bReset || state->value.IsInvalid())
     {
         interpolator->UpdateTransform(time, target, state->value);
-        QQuatOps firstRotation = DAT_011a9ea4;
+        QQuatOps firstRotation = NiQuaternion_IDENTITY;
         if (self->m_kAccumulatedTransformValue.qy != -3.4028234663852886e38)
             firstRotation = *reinterpret_cast<QQuatOps*>(&self->m_kAccumulatedTransformValue.m_kRotate);
-        QQuatOps secondRotation = DAT_011a9ea4;
+        QQuatOps secondRotation = NiQuaternion_IDENTITY;
         if (state->value.qy != -3.4028234663852886e38)
         {
             QQuatOps result;
             QQuatOps* __restrict source = FUN_00a6dc00(&result, *reinterpret_cast<QQuatOps*>(&state->value.m_kRotate));
             secondRotation = *source;
         }
-        QQuatOps productRotation = firstRotation.MultiplyQuaternion(secondRotation);
+        QQuatOps productRotation = firstRotation.NiQuaternion_OperatorMultiply(secondRotation);
         productRotation.NiQuaternion_ToRotation(reinterpret_cast<MatrixAccum*>(state->rotation));
     }
     if (time < state->time && !self->m_bReset)
@@ -499,25 +506,25 @@ void __fastcall NiBlendAccumTransformInterpolator_CalculateValue(NiBlendAccumTra
         state->value.Invert(&inverse);
         state->accum = inverse.CombineTransforms(static_cast<void*>(&last));
         if (state->accum.m_kTranslate != -3.4028234663852886e38)
-            *reinterpret_cast<NiPoint3*>(&state->accum.m_kTranslate) = reinterpret_cast<MatrixAccum*>(state->rotation)->FUN_004b4500(reinterpret_cast<NiPoint3*>(&state->accum.m_kTranslate));
+            *reinterpret_cast<NiPoint3*>(&state->accum.m_kTranslate) = reinterpret_cast<MatrixAccum*>(state->rotation)->NiMatrix3_OperatorMultiply_2(reinterpret_cast<NiPoint3*>(&state->accum.m_kTranslate));
         {
-            QQuatOps secondRotation = DAT_011a9ea4;
+            QQuatOps secondRotation = NiQuaternion_IDENTITY;
             if (self->m_kAccumulatedTransformValue.qy != -3.4028234663852886e38)
                 secondRotation = *reinterpret_cast<QQuatOps*>(&self->m_kAccumulatedTransformValue.m_kRotate);
-            QQuatOps firstRotation = DAT_011a9ea4;
+            QQuatOps firstRotation = NiQuaternion_IDENTITY;
             if (first.qy != -3.4028234663852886e38)
             {
                 QQuatOps result;
                 QQuatOps* __restrict source = FUN_00a6dc00(&result, *reinterpret_cast<QQuatOps*>(&first.m_kRotate));
                 firstRotation = *source;
             }
-            QQuatOps productRotation = secondRotation.MultiplyQuaternion(firstRotation);
+            QQuatOps productRotation = secondRotation.NiQuaternion_OperatorMultiply(firstRotation);
             productRotation.NiQuaternion_ToRotation(reinterpret_cast<MatrixAccum*>(state->rotation));
         }
         first.Invert(&inverse);
         state->value = inverse.CombineTransforms(static_cast<void*>(&current));
         if (state->value.m_kTranslate != -3.4028234663852886e38)
-            *reinterpret_cast<NiPoint3*>(&state->value.m_kTranslate) = reinterpret_cast<MatrixAccum*>(state->rotation)->FUN_004b4500(reinterpret_cast<NiPoint3*>(&state->value.m_kTranslate));
+            *reinterpret_cast<NiPoint3*>(&state->value.m_kTranslate) = reinterpret_cast<MatrixAccum*>(state->rotation)->NiMatrix3_OperatorMultiply_2(reinterpret_cast<NiPoint3*>(&state->value.m_kTranslate));
         state->accum = state->accum.CombineTransforms(static_cast<void*>(&state->value));
         state->value = current;
     }
@@ -529,20 +536,20 @@ void __fastcall NiBlendAccumTransformInterpolator_CalculateValue(NiBlendAccumTra
         state->value.Invert(&inverse);
         state->accum = inverse.CombineTransforms(static_cast<void*>(&current));
         if (state->accum.m_kTranslate != -3.4028234663852886e38)
-            *reinterpret_cast<NiPoint3*>(&state->accum.m_kTranslate) = reinterpret_cast<MatrixAccum*>(state->rotation)->FUN_004b4500(reinterpret_cast<NiPoint3*>(&state->accum.m_kTranslate));
+            *reinterpret_cast<NiPoint3*>(&state->accum.m_kTranslate) = reinterpret_cast<MatrixAccum*>(state->rotation)->NiMatrix3_OperatorMultiply_2(reinterpret_cast<NiPoint3*>(&state->accum.m_kTranslate));
         state->value = current;
     }
     self->m_bReset = false;
     state->time = time;
 }
 
-struct Inner_00a6db50
+struct NiQuaternion_View // src: XBOX_RETAIL_PDB 0x82bfead8 (old: Inner_00a6db50)
 {
     float w, x, y, z;
     void Set(float w, float x, float y, float z);
-    Inner_00a6db50 Negate() const;
-    Inner_00a6db50 ScaleFourComponents(float factor) const;
-    Inner_00a6db50& operator+=(const Inner_00a6db50& other)
+    NiQuaternion_View Negate() const;
+    NiQuaternion_View ScaleFourComponents(float factor) const;
+    NiQuaternion_View& operator+=(const NiQuaternion_View& other)
     {
         w = other.w + w;
         x += other.x;
@@ -581,7 +588,7 @@ bool __fastcall NiBlendAccumTransformInterpolator_BlendValues(NiBlendAccumTransf
 {
     float positionWeight = 1.0f;
     float current = 1.0f;
-    Inner_00a6db50 firstRotation;
+    NiQuaternion_View firstRotation;
     PositionOps kAccumulatedPosition = *reinterpret_cast<const PositionOps*>(&DAT_011f426c);
     firstRotation.Set(0.0f, 0.0f, 0.0f, 0.0f);
     bool rot = false;
@@ -593,7 +600,7 @@ bool __fastcall NiBlendAccumTransformInterpolator_BlendValues(NiBlendAccumTransf
     {
         *reinterpret_cast<NiPoint3*>(&self->m_kAccumulatedTransformValue.m_kTranslate) = DAT_011f426c;
         NiQuaternion& positionSum = *reinterpret_cast<NiQuaternion*>(&self->m_kAccumulatedTransformValue.m_kRotate);
-        positionSum = *reinterpret_cast<const NiQuaternion*>(&DAT_011a9ea4);
+        positionSum = *reinterpret_cast<const NiQuaternion*>(&NiQuaternion_IDENTITY);
         self->m_kAccumulatedTransformValue.m_fScale = 1.0f;
     }
     bool bFirstRotation = true;
@@ -625,8 +632,8 @@ bool __fastcall NiBlendAccumTransformInterpolator_BlendValues(NiBlendAccumTransf
         }
         if (kSourceTransform.qy != -3.4028234663852886e38)
         {
-            Inner_00a6db50 kSourceRotation;
-            kSourceRotation = *reinterpret_cast<Inner_00a6db50*>(&kSourceTransform.m_kRotate);
+            NiQuaternion_View kSourceRotation;
+            kSourceRotation = *reinterpret_cast<NiQuaternion_View*>(&kSourceTransform.m_kRotate);
             if (!bFirstRotation)
             {
                 double x = kSourceRotation.x * firstRotation.x;

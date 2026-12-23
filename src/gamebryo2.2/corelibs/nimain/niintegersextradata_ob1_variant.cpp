@@ -15,22 +15,22 @@ inline NiColor::NiColor()
 {}
 
 extern NiFixedString* DAT_012031c0;
-extern int g_012031c4;
+extern int BSFurnitureMarker_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdd4 (old: g_012031c4)
 struct MM
 {
     void __thiscall _DeallocateAlias(void*);
 };
 extern MM g_memoryManager;
 
-struct FUN_00c54b70_cls
+struct NiTArray_View5 // src: XBOX_RETAIL_PDB 0x8285e370 (old: FUN_00c54b70_cls)
 {
     unsigned int unk00[2];
     unsigned short m_08;
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void AllocateStorage_00c54850(unsigned int n);
-    void FUN_00c54a30(unsigned int idx, NiIntegerStreamEntry& e);
+    void NiTArray_SetSize_5(unsigned int n);
+    void NiTArray_SetAt_3(unsigned int idx, NiIntegerStreamEntry& e);
     unsigned int NiTArray_FurnitureMark_NiTNewInterface_FurnitureMark_Add(NiIntegerStreamEntry& element);
 };
 struct FUN_00c54cc0_cls
@@ -49,11 +49,11 @@ inline void NiFixedString::operator delete(void* pvMem)
 }
 
 // @fnv 0x00c54760
-// src: GUESS 0x00c54760 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8285dfb8
 // pdb: NiTNewInterface<FurnitureMark>::Allocate | BSFurnitureMarker.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSFurnitureMarker::KillSDM
 // pdb params: uiNumElements
-void Object_UpdateFields_00c54760()
+void BSFurnitureMarker_KillSDM()
 {
     delete DAT_012031c0;
     DAT_012031c0 = 0;
@@ -75,7 +75,7 @@ struct ElemZ
         return !HasEqualFields(kOther);
     }
 };
-struct FUN_00c54a30
+struct NiTArray_View114 // src: XBOX_DEBUG_PDB 0x830d53c0 (old: FUN_00c54a30)
 {
     void* m_pv0;
     ElemZ* m_pUserData;
@@ -87,7 +87,7 @@ struct FUN_00c54a30
 // @fnv 0x00c54a30
 // pdb: NiTArray<FurnitureMark,NiTNewInterface<FurnitureMark> >::SetAt | BSFurnitureMarker.obj | debug, object-file gap fill, medium
 // pdb params: uiIndex, element
-void FUN_00c54a30::SetAt(unsigned int uiIndex, const ElemZ& kElem)
+void NiTArray_View114::SetAt(unsigned int uiIndex, const ElemZ& kElem)
 {
     static ElemZ s_kEmpty;
     if (uiIndex >= m_usSize)
@@ -138,11 +138,11 @@ NiObject* __cdecl BSFurnitureMarker_Find(NiAVObject* apObject)
     if (apObject)
     {
         const NiFixedString& kName = *DAT_012031c0;
-        NiObject* pkTarget = (NiObject*)apObject->FUN_00a5bdd0(kName);
+        NiObject* pkTarget = (NiObject*)apObject->NiObjectNET_GetExtraData(kName);
         if (!pkTarget)
             pkResult = 0;
         else
-            pkResult = pkTarget->IsKindOfType((const NiRTTI*)&g_012031c4) ? pkTarget : 0;
+            pkResult = pkTarget->IsKindOfType((const NiRTTI*)&BSFurnitureMarker_ms_RTTI) ? pkTarget : 0;
     }
     return pkResult;
 }
@@ -282,8 +282,8 @@ struct StreamEntry
 };
 
 // @fnv 0x00c54bc0
-// src: GUESS 0x00c54bc0 (confidence: low)
-void* Object_GetIndexedValue_00c54bc0(unsigned int count)
+// src: XBOX_RETAIL_PDB 0x8285e090
+void* NiTNewInterface_Allocate_3(unsigned int count)
 {
     return new StreamEntry[count];
 }
@@ -436,11 +436,11 @@ struct NiIntStreamAllocatorC
 };
 
 // @fnv 0x00c54850
-// src: GUESS 0x00c54850 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8285e370
 // pdb: NiTArray<FurnitureMark,NiTNewInterface<FurnitureMark> >::SetSize | BSFurnitureMarker.obj | debug, object-file gap fill, medium
 // pdb params: uiMaxSize
 // pdb locals: pSaveBase, i
-void FUN_00c54b70_cls::AllocateStorage_00c54850(unsigned int uiMaxSize)
+void NiTArray_View5::NiTArray_SetSize_5(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_08)
         return;

@@ -82,7 +82,7 @@ hkMemoryAllocator& alloc = reinterpret_cast<hkMemoryAllocator&>(sharedAlloc);
 }
 
 
-struct S_00d1bcb0
+struct hkAabbTreeQueryUtils_TreeTreeNodePairCollector_View // src: XBOX_RETAIL_PDB 0x829ff228 (old: S_00d1bcb0)
 {
     int unk00;
     S_00d1bcb0_Array* m_ppData;
@@ -93,7 +93,7 @@ struct S_00d1bcb0
 // src: GUESS 0x00d1bcb0 (confidence: high)
 // pdb: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::TreeTreeNodePairCollector::addHit | hkAabbTreeQueryUtils.obj | retail, vtable slot, high
 // pdb params: leafA, leafB
-bool S_00d1bcb0::AppendPointPairAndReturnFalse(int leafA, int leafB)
+bool hkAabbTreeQueryUtils_TreeTreeNodePairCollector_View::AppendPointPairAndReturnFalse(int leafA, int leafB)
 {
     S_00d1bcb0_Entry e;
     e.m_kPointA = leafA;
@@ -153,20 +153,20 @@ extern "C" void* __cdecl Object_CollectOverlappingTreeLeaves(void* p, int a, int
 
 // If p is non-null, forwards it to FUN_00d1d240 with a, b and three zero arguments; otherwise returns p unchanged.
 // @fnv 0x00d1d570
-// src: GUESS 0x00d1d570 (confidence: low)
-extern "C" void* __cdecl AabbTree_ProcessIfPresent_00d1d570(void* p, int aiArg1, int aiArg2)
+// src: XBOX_RETAIL_PDB 0x82a00ef8 (confidence: medium)
+extern "C" void* __cdecl hkAabbTreeQueryUtils_queryAabb(void* p, int aiArg1, int aiArg2)
 {
     if (!p)
         return p;
     return Object_CollectOverlappingTreeLeaves(p, aiArg1, aiArg2, 0, 0, 0);
 }
 
-extern "C" void __cdecl Object_ProcessEntries_00d1ca00();
+extern "C" void __cdecl hkAabbTreeQueryUtils_castRayBundleSpu();
 // @fnv 0x00d1d530
 // src: GUESS 0x00d1d530 (confidence: low)
 extern "C" void __cdecl AabbTree_ForwardCall_00d1d530()
 {
-    Object_ProcessEntries_00d1ca00();
+    hkAabbTreeQueryUtils_castRayBundleSpu();
 }
 
 extern int __cdecl Object_CollectRayTreeHits();
@@ -433,11 +433,11 @@ namespace fnv_00d1d5a0 {
 
 // Performs a simultaneous traversal of two AABB trees, collecting overlapping leaf pairs into pairsOut and returning the count.
 // @fnv 0x00d1d5a0
-// src: GUESS 0x00d1d5a0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82a00f18
 // pdb: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::queryTreeCollision | hkAabbTreeQueryUtils.obj | retail, object-file run extension, low
 // pdb params: treeA, treeB, pairsOut
 // pdb locals: stack, numHits, stackLimit, pair
-int Object_CollectOverlappingLeafPairs(AabbTree* treeA, AabbTree* treeB, TreePairArray* pairsOut)
+int hkAabbTreeQueryUtils_queryTreeCollision(AabbTree* treeA, AabbTree* treeB, TreePairArray* pairsOut)
 {
     if (treeA->m_iNodeCount == 0 || treeB->m_iNodeCount == 0)
     {
@@ -573,7 +573,7 @@ class Target
 };
 int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_queryAabb(int a, Inner* b, int* c, int d);
 int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_queryAabb(int a, Inner* b, int* c, int d);
-int hkKdTreeAabbQueryUtils_queryAabbIterative_00d1b930(int a, Inner* aabbIn, int* hitsOut, int maxHits);
+int hkKdTreeAabbQueryUtils_queryAabbIterative_2(int a, Inner* aabbIn, int* hitsOut, int maxHits);
 // Records CPU profile ticks, iterates Inner nodes calling FUN_00d1d540, FUN_00d1d4d0, FUN_00d1b930, then calls ProcessCallback.
 // @fnv 0x00df6850
 // src: XBOX_RETAIL_PDB 0x00df6850
@@ -619,7 +619,7 @@ void __cdecl hkCpuAabbTreeAabbJob(Target* jobQueue, Frame* nextJobOut)
             }
             if (pFrame->m_28)
             {
-                int r = hkKdTreeAabbQueryUtils_queryAabbIterative_00d1b930(pFrame->m_28, in, rem, iCount);
+                int r = hkKdTreeAabbQueryUtils_queryAabbIterative_2(pFrame->m_28, in, rem, iCount);
                 in->m_28 += r;
             }
             in = (Inner*)((char*)in + 0x30);
@@ -654,16 +654,16 @@ extern "C" LocalM128 _mm_unpackhi_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 
 extern LocalM128 DAT_010c7170;  // (1,1,1,1)
-extern float DAT_01267e30;   // zero vector (bss)
+extern float hkVector4Zero;   // zero vector (bss)
 extern LocalM128 DAT_010cd670;  // HK_REAL_MAX x4
 
-extern LocalM128 DAT_01268460[];
+extern LocalM128 hkVector4Comparison_s_components[]; // src: XBOX_RETAIL_PDB 0x820bd2a0 (confidence: medium) (old: DAT_01268460)
 struct Vector4Comparison
 {
     LocalM128 m_uiMask;
     __forceinline void set(int m)
     {
-        m_uiMask = DAT_01268460[m];
+        m_uiMask = hkVector4Comparison_s_components[m];
     }
     __forceinline void setAnd(const Vector4Comparison& a, const Vector4Comparison& b)
     {
@@ -718,7 +718,7 @@ struct RayQ
         m_kRayStart = from;
         hkVector4 delta;
         delta.setSub4(to, from);
-        Vector4Comparison zeros = delta.compareEqual4(*reinterpret_cast<const hkVector4*>(&DAT_01267e30));
+        Vector4Comparison zeros = delta.compareEqual4(*reinterpret_cast<const hkVector4*>(&hkVector4Zero));
         hkVector4 safe;
         vectorSelect(safe, delta, *reinterpret_cast<const hkVector4*>(&DAT_010c7170), zeros);
         hkVector4 inverse;
@@ -740,7 +740,7 @@ static __forceinline int rayHitsBounds(const hkAabb& bounds, const hkVector4& st
     hkVector4 nz;
     nz.setBroadcast(nearT, 2);
     hkVector4 nX;
-    nX.setMax4(nearT, *reinterpret_cast<const hkVector4*>(&DAT_01267e30));
+    nX.setMax4(nearT, *reinterpret_cast<const hkVector4*>(&hkVector4Zero));
     hkVector4 ny;
     ny.setBroadcast(nearT, 1);
     hkVector4 farT;
@@ -842,7 +842,7 @@ void hkVector4_VisitRayIntersectedTreeLeaves(NodeTree* tree, const hkVector4* fr
 
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 
-extern LocalM128 DAT_01268460[];
+extern LocalM128 hkVector4Comparison_s_components[]; // src: XBOX_RETAIL_PDB 0x820bd2a0 (confidence: medium) (old: DAT_01268460)
 extern const int DAT_010c92e0[4];
 
 struct Bundle
@@ -957,7 +957,7 @@ struct RayQueryAabb : hkAabb
         hkVector4 minFar;
         maxNear.setMax4(dNear.m_data[0], dNear.m_data[1]);
         maxNear.setMax4(maxNear, dNear.m_data[2]);
-        maxNear.setMax4(maxNear, *reinterpret_cast<const hkVector4*>(&DAT_01267e30));
+        maxNear.setMax4(maxNear, *reinterpret_cast<const hkVector4*>(&hkVector4Zero));
         minFar.setMin4(dFar.m_data[0], dFar.m_data[1]);
         minFar.setMin4(minFar, dFar.m_data[2]);
         minFar.setMin4(minFar, ealyOutFractions);
@@ -1157,7 +1157,7 @@ struct S1c2b0_Ray
         m_kRayStart = start;
         hkVector4Real delta;
         delta.m_vComponents = _mm_sub_ps(end.m_vComponents, start.m_vComponents);
-        S1c2b0_Cmp isZero = delta.compareEqual4(*reinterpret_cast<const hkVector4Real*>(&DAT_01267e30));
+        S1c2b0_Cmp isZero = delta.compareEqual4(*reinterpret_cast<const hkVector4Real*>(&hkVector4Zero));
         hkVector4Real maskedDelta;
         maskedDelta.select32(delta, *reinterpret_cast<const hkVector4Real*>(&DAT_010c7170), isZero);
         hkVector4Real invDelta;
@@ -1191,7 +1191,7 @@ static __forceinline int compressedRayOverlapsBounds(const hkAabb& bounds, const
     hkVector4Real farYZ;
     farYZ.setMin4(dFarY, dFarZ);
     hkVector4Real nearX;
-    nearX.setMax4(dNear, *reinterpret_cast<const hkVector4Real*>(&DAT_01267e30));
+    nearX.setMax4(dNear, *reinterpret_cast<const hkVector4Real*>(&hkVector4Zero));
     hkVector4Real farX;
     farX.setMin4(dFar, earlyOutHitFraction);
     nearX.setMax4(nearX, nearYZ);
@@ -1249,7 +1249,7 @@ int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_castAabb
         return 0;
 
     hkAabb box;
-    reinterpret_cast<hkVector4Real&>(box.m_kMaximumCorner) = *reinterpret_cast<const hkVector4Real*>(&DAT_01267e30);
+    reinterpret_cast<hkVector4Real&>(box.m_kMaximumCorner) = *reinterpret_cast<const hkVector4Real*>(&hkVector4Zero);
     S1c2b0_Ray ray;
     ray.setRay(apQuery->m_vFrom, apQuery->m_vTo);
 
@@ -1643,7 +1643,7 @@ struct RayCollector
 
 __forceinline LocalM128 inverseDir(LocalM128 dir)
 {
-    LocalM128 isZero = _mm_cmpeq_ps(*reinterpret_cast<const LocalM128*>(&DAT_01267e30), dir);
+    LocalM128 isZero = _mm_cmpeq_ps(*reinterpret_cast<const LocalM128*>(&hkVector4Zero), dir);
     LocalM128 safe = _mm_or_ps(_mm_and_ps(isZero, DAT_010c7170), _mm_andnot_ps(isZero, dir));
     safe = _mm_shuffle_ps(safe, _mm_unpackhi_ps(safe, DAT_010c7170), 0xc4);
     LocalM128 r = _mm_rcp_ps(safe);
@@ -1713,7 +1713,7 @@ int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_castAabb(N
         LocalM128 vExitT = _mm_min_ps(_mm_min_ps(vFarT, fraction),
                                    _mm_min_ps(_mm_shuffle_ps(vFarT, vFarT, 0x55), _mm_shuffle_ps(vFarT, vFarT, 0xaa)));
         LocalM128 vEnterT =
-            _mm_max_ps(_mm_max_ps(vNearT, *reinterpret_cast<const LocalM128*>(&DAT_01267e30)),
+            _mm_max_ps(_mm_max_ps(vNearT, *reinterpret_cast<const LocalM128*>(&hkVector4Zero)),
                        _mm_max_ps(_mm_shuffle_ps(vNearT, vNearT, 0x55), _mm_shuffle_ps(vNearT, vNearT, 0xaa)));
         if (_mm_movemask_ps(_mm_cmplt_ps(vEnterT, vExitT)) & 1)
         {
@@ -1775,7 +1775,7 @@ public:
         LocalM128 dFarZ = _mm_shuffle_ps(dFar, dFar, 0xaa);
         LocalM128 nearYZ = _mm_max_ps(dNearY, dNearZ);
         LocalM128 farYZ = _mm_min_ps(dFarY, dFarZ);
-        LocalM128 nearX = _mm_max_ps(dNear, *reinterpret_cast<const LocalM128*>(&DAT_01267e30));
+        LocalM128 nearX = _mm_max_ps(dNear, *reinterpret_cast<const LocalM128*>(&hkVector4Zero));
         LocalM128 farX = _mm_min_ps(dFar, earlyOutHitFraction.m_vComponents);
         nearX = _mm_max_ps(nearX, nearYZ);
         farX = _mm_min_ps(farX, farYZ);
@@ -1804,7 +1804,7 @@ static __forceinline bool filterRayOverlapsBounds(const hkAabb& bounds, const Fi
     LocalM128 dFarZ = _mm_shuffle_ps(dFar, dFar, 0xaa);
     LocalM128 nearYZ = _mm_max_ps(dNearY, dNearZ);
     LocalM128 farYZ = _mm_min_ps(dFarY, dFarZ);
-    LocalM128 nearX = _mm_max_ps(dNear, *reinterpret_cast<const LocalM128*>(&DAT_01267e30));
+    LocalM128 nearX = _mm_max_ps(dNear, *reinterpret_cast<const LocalM128*>(&hkVector4Zero));
     LocalM128 farX = _mm_min_ps(dFar, earlyOutHitFraction.m_vComponents);
     nearX = _mm_max_ps(nearX, nearYZ);
     farX = _mm_min_ps(farX, farYZ);
@@ -1850,15 +1850,15 @@ struct RayCastRequest
     unsigned char m_useFilterCollector;
 };
 
-extern int DAT_011b3830[5];
-extern void* DAT_0126ec04;
+extern int hkAabbTreeQueryUtilsData_s_numRaysToMask[5]; // src: XBOX_RETAIL_PDB 0x83037e90 (old: DAT_011b3830)
+extern void* g_FixedBufferRayHitCollectorAddRayHitCallbackFunc; // src: XBOX_RETAIL_PDB 0x83104824 (old: DAT_0126ec04)
 void Runtime_ProcessEntries_00e2b9b0();
 void __cdecl setCollector(hkCpuWorldRayCastCollector* collector, const RayCastRequest* command,
                           const void* filter);
-RayQuerySet __cdecl hkVector4_UpdateState_00e2baf0(const hkVector4& s0, const hkVector4& e0, const hkVector4& s1, const hkVector4& e1,
+RayQuerySet __cdecl BundleFourRays(const hkVector4& s0, const hkVector4& e0, const hkVector4& s1, const hkVector4& e1,
                                  const hkVector4& s2, const hkVector4& e2, const hkVector4& s3, const hkVector4& e3,
                                  int mask);
-void __cdecl Object_ProcessEntries_00d1ca00(const FilterRays_Tree* tree, const FilterRays_Node* node, const void* skipNode,
+void __cdecl hkAabbTreeQueryUtils_castRayBundleSpu(const FilterRays_Tree* tree, const FilterRays_Node* node, const void* skipNode,
                           const RayQuerySet* bundle, hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Collector** collectors, float* fractions);
 
 template <class T> __forceinline T FilterRays_min2(T x, T y)
@@ -1868,7 +1868,7 @@ template <class T> __forceinline T FilterRays_min2(T x, T y)
 
 __forceinline void FilterRays_registerAddRayHit(void (*f)())
 {
-    DAT_0126ec04 = (void*)f;
+    g_FixedBufferRayHitCollectorAddRayHitCallbackFunc = (void*)f;
 }
 
 // Tests each ray against a leaf AABB, or partitions ray indices by the two child AABBs.
@@ -1959,13 +1959,13 @@ void __cdecl hkCpuWorldRayCastCollector_PartitionRaysByChildBounds(const FilterR
                     collectors[j].m_fixedBufferRayHitCollector = 0;
                 }
             }
-            RayQuerySet bundle = hkVector4_UpdateState_00e2baf0(
+            RayQuerySet bundle = BundleFourRays(
                 rays[rayIdx[0]].m_kRayStart, rays[rayIdx[0]].m_vInverseDirection, rays[rayIdx[1]].m_kRayStart,
                 rays[rayIdx[1]].m_vInverseDirection, rays[rayIdx[2]].m_kRayStart, rays[rayIdx[2]].m_vInverseDirection,
-                rays[rayIdx[3]].m_kRayStart, rays[rayIdx[3]].m_vInverseDirection, DAT_011b3830[n]);
+                rays[rayIdx[3]].m_kRayStart, rays[rayIdx[3]].m_vInverseDirection, hkAabbTreeQueryUtilsData_s_numRaysToMask[n]);
             hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Collector* collectorPtrs[4] = {&collectors[0], &collectors[1], &collectors[2],
                                                             &collectors[3]};
-            Object_ProcessEntries_00d1ca00(tree, node, skipNode, &bundle, collectorPtrs, fractions);
+            hkAabbTreeQueryUtils_castRayBundleSpu(tree, node, skipNode, &bundle, collectorPtrs, fractions);
             for (int j = 0; j < n; j++)
                 earlyHitFractionArray[rayIdx[j]] = collectors[j].m_earlyOutHitFraction(0);
         }

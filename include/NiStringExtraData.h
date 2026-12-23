@@ -13,7 +13,7 @@ class NiStringExtraData : public NiExtraData
     const NiFixedString& GetString();
     virtual bool IsEqual(NiObject* other) const;
     char BSXFlags_IsEqual(const char* apObject);
-    void SaveBinary_00a74200(NiStream& stream);
+    void NiStringExtraData_SaveBinary(NiStream& stream);
 
     union
     {

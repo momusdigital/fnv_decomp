@@ -68,22 +68,23 @@ inline const hkVector4& hkContactPoint::getNormal() const
     return m_separatingNormal;
 }
 
-extern "C" void* DAT_010cc8bc;
+extern "C" void* hkpReportContactMgr_Factory_vftable; // src: EXE 0x010cc8bc (old: DAT_010cc8bc)
 
-struct FUN_00cfca20
+struct hkpReportContactMgr_Factory // src: XBOX_RETAIL_PDB 0x829d85f8 (old: FUN_00cfca20)
 {
     void* m_ppVirtualMethodTable;
     unsigned short m_auiShapeKeys;
     unsigned short m_flag;
     void* m_data;
-    FUN_00cfca20(void* data);
+    hkpReportContactMgr_Factory(void* data);
 };
 
 // @fnv 0x00cfca20
-FUN_00cfca20::FUN_00cfca20(void* data)
+// src: XBOX_RETAIL_PDB 0x829d85f8
+hkpReportContactMgr_Factory::hkpReportContactMgr_Factory(void* data)
 {
     m_flag = 1;
-    m_ppVirtualMethodTable = &DAT_010cc8bc;
+    m_ppVirtualMethodTable = &hkpReportContactMgr_Factory_vftable;
     m_data = data;
 }
 
@@ -186,10 +187,11 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointCallback(void* payload, Descri
 void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal(GameNode* entity, int* index);
 
 // @fnv 0x00cfc960
+// src: XBOX_RETAIL_PDB 0x829d8510
 // pdb: hkpReportContactMgr::confirmToi | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: event, rotateNormal, outToBeActivated
 // pdb locals: cpEvent
-void __stdcall ProcessInputRecord(InputRecord* event, void* rotateNormal, unsigned int outToBeActivated)
+void __stdcall hkpReportContactMgr_confirmToi(InputRecord* event, void* rotateNormal, unsigned int outToBeActivated)
 {
     Descriptor descriptor;
     descriptor.type = 2;
@@ -228,7 +230,7 @@ struct CFCA90Range
 {
     char* m_kRayEnd;
 };
-struct CFCA90Object;
+struct hkpReportContactMgr;
 struct CFCA90Work
 {
     CFCA90Shape* m_firstShape;
@@ -236,23 +238,24 @@ struct CFCA90Work
     int m_flags;
     CFCA90Range* m_range;
     int m_scratchIndices[256];
-    CFCA90Object* m_pOwnerObject;
+    hkpReportContactMgr* m_pOwnerObject;
 };
 void __cdecl hkpWorldCallbackUtil_fireContactProcess(void*, void*);
 void __cdecl hkpEntityCallbackUtil_fireContactProcessInternal(void*, void*);
-struct CFCA90Object
+struct hkpReportContactMgr // src: XBOX_RETAIL_PDB 0x829d86b8 (old: CFCA90Object)
 {
     int m_type, m_uiContentCount, m_flags;
     void* m_controller;
     int m_pOwnerObject, m_detail;
     unsigned short m_remainingCount, m_ucUnknownByte;
-    void ProcessShapePair(CFCA90Shape*, CFCA90Shape*, void*, CFCA90Range*);
+    void processContactImpl(CFCA90Shape*, CFCA90Shape*, void*, CFCA90Range*);
 };
 // @fnv 0x00cfca90
+// src: XBOX_RETAIL_PDB 0x829d86b8
 // pdb: hkpReportContactMgr::processContactImpl | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: a, b, input, collisionData
 // pdb locals: event
-void CFCA90Object::ProcessShapePair(CFCA90Shape* a, CFCA90Shape* b, void* input, CFCA90Range* collisionData)
+void hkpReportContactMgr::processContactImpl(CFCA90Shape* a, CFCA90Shape* b, void* input, CFCA90Range* collisionData)
 {
     if (m_remainingCount-- != 0)
         return;
@@ -296,7 +299,7 @@ struct ContactDispatcher
     void* m_unknown0c;
     ContactRecord* m_pHeadNode;
     ContactRecord* m_iSecondInteger;
-    void DispatchContact(void* constraintOwner, void* properties);
+    void hkpReportContactMgr_removeToiImpl(void* constraintOwner, void* properties);
 };
 struct ContactEvent
 {
@@ -311,10 +314,11 @@ struct ContactEvent
 };
 // Fills a ContactEvent with the dispatcher and two contact records, then calls FUN_00d01900 and optionally FUN_00d001c0 on each record.
 // @fnv 0x00cfc860
+// src: XBOX_RETAIL_PDB 0x829d83e8
 // pdb: hkpReportContactMgr::removeToiImpl | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: constraintOwner, properties
 // pdb locals: removedEvent
-void ContactDispatcher::DispatchContact(void* constraintOwner, void* properties)
+void ContactDispatcher::hkpReportContactMgr_removeToiImpl(void* constraintOwner, void* properties)
 {
     ContactRecord* first = m_pHeadNode;
     void* collidable = first->m_kCollidable;
@@ -489,14 +493,15 @@ struct Owner
     World* world;
     Entity* a;
     Entity* b;
-    void NotifyContact(unsigned short cpId, unsigned int info);
+    void hkpReportContactMgr_removeContactPointImpl(unsigned short cpId, unsigned int info);
 };
 // Builds a Contact from the owner's entities and state, calls FUN_00d01900 on the world, then calls FUN_00d001c0 on each active entity.
 // @fnv 0x00cfc8e0
+// src: XBOX_RETAIL_PDB 0x829d8480
 // pdb: hkpReportContactMgr::removeContactPointImpl | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: cpId, info
 // pdb locals: event
-void Owner::NotifyContact(unsigned short cpId, unsigned int info)
+void Owner::hkpReportContactMgr_removeContactPointImpl(unsigned short cpId, unsigned int info)
 {
     Entity* const entityA = a;
     Entity* const entityB = b;
@@ -544,32 +549,33 @@ struct S_Cfca40_Router
     }
 };
 S_Cfca40_Router* hkMemoryRouter_getInstance();
-struct S_Cfca40_Element
+struct hkpReportContactMgr_View2 // src: XBOX_RETAIL_PDB 0x829d8128 (old: S_Cfca40_Element)
 {
     void* m_ppVirtualMethodTable;
     unsigned short m_allocatedBytes;
-    void FUN_00cfc5a0(void* context, void* first, void* second);
+    void hkpReportContactMgr_Constructor(void* context, void* first, void* second);
 };
-struct S_Cfca40_Factory
+struct hkpReportContactMgr_Factory_View // src: XBOX_RETAIL_PDB 0x829d8618 (old: S_Cfca40_Factory)
 {
     void* m_type;
     unsigned short m_reserved;
     unsigned short m_flags;
     void* m_iValueAtOffset0C;
-    void CreateElement(S_Cfca40_AdjustedSource* a, S_Cfca40_AdjustedSource* b,
+    void createContactMgr(S_Cfca40_AdjustedSource* a, S_Cfca40_AdjustedSource* b,
                        S_Cfca40_AdjustedSource* env);
 };
 // @fnv 0x00cfca40
+// src: XBOX_RETAIL_PDB 0x829d8618
 // pdb: hkpReportContactMgr::Factory::createContactMgr | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: a, b, env
-void S_Cfca40_Factory::CreateElement(S_Cfca40_AdjustedSource* a, S_Cfca40_AdjustedSource* b,
+void hkpReportContactMgr_Factory_View::createContactMgr(S_Cfca40_AdjustedSource* a, S_Cfca40_AdjustedSource* b,
                                      S_Cfca40_AdjustedSource* env)
 {
     void* firstData = a->GetAdjustedData();
     void* secondData = b->GetAdjustedData();
-    S_Cfca40_Element* pElement = static_cast<S_Cfca40_Element*>(hkMemoryRouter_getInstance()->heap().Allocate(28));
+    hkpReportContactMgr_View2* pElement = static_cast<hkpReportContactMgr_View2*>(hkMemoryRouter_getInstance()->heap().Allocate(28));
     pElement->m_allocatedBytes = 28;
-    pElement->FUN_00cfc5a0(m_iValueAtOffset0C, firstData, secondData);
+    pElement->hkpReportContactMgr_Constructor(m_iValueAtOffset0C, firstData, secondData);
 }
 
 struct hkpCdBody;

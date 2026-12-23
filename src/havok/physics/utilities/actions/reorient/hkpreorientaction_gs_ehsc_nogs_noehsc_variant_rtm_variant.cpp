@@ -313,7 +313,7 @@ class ReorientApplyBodyView
     unsigned int unk1b8;
     unsigned int unk1bc;
     ReorientApplyVector m_kAngularVelocity;
-    void activate_00c9c1d0();
+    void hkpEntity_activate();
 };
 
 struct ReorientApplyStepInfo
@@ -364,6 +364,6 @@ void ReorientApplyActionView::hkpReorientAction_applyAction(const ReorientApplyS
     ReorientApplyVector impulse;
     impulse.mul(m_strength * angle * stepInfo.inverse, axis);
     impulse.sub(drag);
-    body->activate_00c9c1d0();
+    body->hkpEntity_activate();
     body->m_pMotionState.ApplyAngularImpulseToBodies(impulse);
 }

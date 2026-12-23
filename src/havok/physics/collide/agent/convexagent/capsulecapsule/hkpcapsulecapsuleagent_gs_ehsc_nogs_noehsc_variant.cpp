@@ -14,7 +14,7 @@ struct Callback
     virtual void slot10();
     virtual void invoke(unsigned short, int);
 };
-struct FUN_00d3b3d0_Class
+struct hkpCapsuleCapsuleAgent_View2 // src: XBOX_RETAIL_PDB 0x82a23a40 (old: FUN_00d3b3d0_Class)
 {
     virtual void release(int);
     int unk04;
@@ -28,7 +28,7 @@ typedef void(__cdecl* HandlerFn)();
 void __cdecl hkpCapsuleCapsuleAgent_createCapsuleCapsuleAgent();
 void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations();
 void __cdecl staticGetClosestPoints();
-void __cdecl Object_ProcessEntries_00daf8e0();
+void __cdecl hkpIterativeLinearCastAgent_staticLinearCast();
 struct HandlerSet
 {
     HandlerFn m_pfnFirst;
@@ -44,7 +44,7 @@ struct Registry
 };
 void __cdecl hkpCapsuleCapsuleAgent_registerAgent(Registry* dispatcher);
 void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations(const void* bodyA, const void* bodyB, const void* input, void* collector);
-struct D3B6D0Agent
+struct hkpCapsuleCapsuleAgent_View // src: XBOX_RETAIL_PDB 0x82a23c88 (old: D3B6D0Agent)
 {
     virtual void ForwardToHandler(const void* a, const void* b, const void* c, void* d);
 };
@@ -484,7 +484,7 @@ struct MyCallback
 extern "C" void __cdecl hkCollideCapsuleUtilManifoldCapsVsCaps(const Vec4* capsAPointsIn, float capsARadius, const Vec4* capsBPoints, float capsBRadius,
                                      PointResult* points);
 
-struct Agent : FUN_00d3b3d0_Class
+struct Agent : hkpCapsuleCapsuleAgent_View2
 {
     void hkpCapsuleCapsuleAgent_processCollision(const CdBody* bodyA, const CdBody* bodyB, const CollisionInput* input, Collector* result);
 };

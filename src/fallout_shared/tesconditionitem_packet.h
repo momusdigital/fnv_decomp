@@ -37,6 +37,6 @@ bool Compare(int, float, float);
 int Warning(const char*, ...);
 extern "C" int sprintf(char*, const char*, ...);
 int FUN_00eca38d(char*, unsigned int, const char*, ...);
-extern const char g_011c72c0_arg1[];
+extern const char Renderer_sD3DDevice_arg1[];
 extern const char DAT_0104cae0[], DAT_01069378[], DAT_010693d8[], DAT_01069440[], DAT_01069458[], DAT_010694b0[];
 #endif

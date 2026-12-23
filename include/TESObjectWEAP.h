@@ -132,19 +132,19 @@ public:
     void SetImpactDataSet(BGSImpactDataSet* dataSet);
     float GetWeightForForm(bool modded);
 
-    int FUN_00446390();
+    int TESObjectWEAP_GetWeaponType();
     TESBoundObject* TESObjectWEAP_GetCurrentAmmo(PlayerCharacter* apWeaponHolder);
     void* TESObjectWEAP_GetCurrentAmmo(int apWeaponHolder);
-    int FUN_0051e2a0(unsigned char value);
+    int TESObjectWEAP_GetReloadAnim(unsigned char value);
     float GetAttackSpeed(bool modded);
     float GetAmmoRegenRate(bool modded);
     float GetAmmoRegenRate(int value);
-    int FUN_00525b20(int bUseModValue, int bIgnoreAmmo, int apWeaponHolder);
+    int TESObjectWEAP_GetNumProjectiles(int bUseModValue, int bIgnoreAmmo, int apWeaponHolder);
     TESModel* TESCasino_GetData();
-    bool FUN_004c94d0();
+    bool TESAmmo_GetIsPlayable();
     bool IsTwoHandedWeapon();
     bool TESObjectWEAP_IsThrownWeapon();
-    bool FUN_004ad030();
+    bool TESObjectWEAP_HasModScope();
     bool TESObjectWEAP_IsEmbeddedWeapon();
     void TESCreature_SetMaterialType(BGSProjectile* projectile);
     void UpdateState_0051f4f0(SpellItem* effect);

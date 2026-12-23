@@ -48,13 +48,13 @@ public:
 
     void hkpConvexVerticesShape_getSupportingVertexImpl(const MatchVector& direction, MatchVector& supportingVertexOut) const;
     hkBoolRet hkpConvexVerticesShape_castRayImpl(const RayInput& input, RayOutput& output);
-    void FUN_00d59200(hkArray<hkVector4>& vertices) const;
-    void FUN_00d59200(hkArrayq<hkVector4q>& vertices) const throw();
-    void FUN_00d59870();
+    void hkpConvexVerticesShape_getOriginalVertices(hkArray<hkVector4>& vertices) const;
+    void hkpConvexVerticesShape_getOriginalVertices(hkArrayq<hkVector4q>& vertices) const throw();
+    void hkpConvexVerticesShape_Destructor();
     void hkpConvexVerticesShape_copyVertexData(const float* vertices, int byteStriding, int numVertices);
     void hkpConvexVerticesShape_copyVertexData(int vertices, int byteStriding, int numVertices);
-    void ProcessEntries_00d59f40();
-    hkpConvexVerticesShape* FUN_00d5a4e0(unsigned char deleting);
+    void sortPlanes();
+    hkpConvexVerticesShape* ScalarDeletingDestructor(unsigned char deleting);
 
     int unk14;
     int unk18;

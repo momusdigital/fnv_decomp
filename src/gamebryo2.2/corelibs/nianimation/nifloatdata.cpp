@@ -14,10 +14,10 @@
 void NiFloatData::ReplaceAnim(TimedAnimationKey* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType)
 {
     if (m_pkKeys)
-        DAT_011f38a0[m_eType](m_pkKeys);
+        NiAnimationKey_ms_deletes[m_eType](m_pkKeys);
     if (pkKeys && uiNumKeys && eType)
     {
-        m_ucKeySize = DAT_011f3758[eType];
+        m_ucKeySize = NiAnimationKey_ms_keysizes[eType];
         m_pkKeys = pkKeys;
         m_uiNumKeys = uiNumKeys;
         m_eType = eType;
@@ -44,16 +44,17 @@ void __fastcall DestroyFloatData(NiFloatData* self, void*)
     *(const void***)self = vftable_NiFloatData;
     if (self->m_pkKeys)
     {
-        DAT_011f38a0[self->m_eType](self->m_pkKeys);
+        NiAnimationKey_ms_deletes[self->m_eType](self->m_pkKeys);
     }
-    self->NiObject::FUN_00a5d3d0();
+    self->NiObject::NiRefObject_Destructor();
 }
 
 void __cdecl NiAnimationKey_GuaranteeKeyAtStartAndEnd(int, int, void*, void*, float, float);
 // Calls UpdateSlotStates with the key count, key pointer and two floats, then stores the updated key pointer back.
 // @fnv 0x00a3cc40
+// src: XBOX_RETAIL_PDB 0x82ba14a8
 // pdb: NiKeyBasedInterpolator::`scalar deleting destructor' | NiKeyBasedInterpolator.obj | debug, object-file run extension, low
-void __fastcall SetFloatDataRange(NiFloatData* self, void*, float m_fStartTime, float m_fMaximumDistance)
+void __fastcall NiFloatData_GuaranteeKeysAtStartAndEnd(NiFloatData* self, void*, float m_fStartTime, float m_fMaximumDistance)
 {
     void* pkKeys = self->m_pkKeys;
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, self->m_eType, &pkKeys, &self->m_uiNumKeys, m_fStartTime, m_fMaximumDistance);
@@ -113,24 +114,25 @@ NiFloatData* CreateNiFloatData()
 }
 }  // namespace fnv_00a3cd00
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
 
-extern GlobalObjectO2_00a7b610* NiFloatData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3748 (old: g_011f3748)
+extern NiRTTI_View3* NiFloatData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3748 (old: g_011f3748)
 
 void __stdcall AppendCameraPathEntries(StrArr* pStrings);
-char* __cdecl _FUN_00a7d330(GlobalObjectO2_00a7b610* object);
-char* __cdecl NiGetViewerString_00a7d510(char const* name, unsigned int value);
+char* __cdecl NiGetViewerString_2(NiRTTI_View3* object);
+char* __cdecl NiGetViewerString_8(char const* name, unsigned int value);
 
 // @fnv 0x00a3d050
+// src: XBOX_RETAIL_PDB 0x82ba1a98
 // pdb: NiFloatData::GetViewerStrings | NiFloatData.obj | retail, vtable slot, high
 // pdb params: pStrings
-void __fastcall GetFloatDataViewerStrings(NiFloatData* self, void*, StrArr* strings)
+void __fastcall NiFloatData_GetViewerStrings(NiFloatData* self, void*, StrArr* strings)
 {
     AppendCameraPathEntries(strings);
 
-    char* value = _FUN_00a7d330(NiFloatData_ms_RTTI);
+    char* value = NiGetViewerString_2(NiFloatData_ms_RTTI);
     unsigned int index = strings->m_usSize;
     unsigned int capacity = strings->m_usMaxSize;
 
@@ -139,7 +141,7 @@ void __fastcall GetFloatDataViewerStrings(NiFloatData* self, void*, StrArr* stri
 
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_00a7d510("m_uiNumKeys", self->m_uiNumKeys);
+    value = NiGetViewerString_8("m_uiNumKeys", self->m_uiNumKeys);
     index = strings->m_usSize;
     capacity = strings->m_usMaxSize;
 
@@ -170,19 +172,20 @@ inline NiBinaryStream* NiStream::GetBinaryStream()
 {
     return *reinterpret_cast<NiBinaryStream**>((char*)this + 0x24c);
 }
-extern void(__cdecl* DAT_011f3a50[])(NiStream*, TimedAnimationKey*, unsigned int);
+extern void(__cdecl* NiAnimationKey_ms_saves[])(NiStream*, TimedAnimationKey*, unsigned int);
 // @fnv 0x00a3cfd0
+// src: XBOX_RETAIL_PDB 0x82ba19d0
 // pdb: NiFloatData::SaveBinary | NiFloatData.obj | retail, vtable slot, high
 // pdb params: stream
 // pdb locals: sf
-void __fastcall SaveFloatDataBinary(NiFloatData* self, void*, NiStream* stream)
+void __fastcall NiFloatData_SaveBinary(NiFloatData* self, void*, NiStream* stream)
 {
     self->NiObject::SaveBinary(*stream);
     stream->GetWriter()->Write(&self->m_uiNumKeys);
     if (self->m_uiNumKeys > 0)
     {
         stream->GetWriter()->Write(&self->m_eType);
-        DAT_011f3a50[self->m_eType](stream, self->m_pkKeys, self->m_uiNumKeys);
+        NiAnimationKey_ms_saves[self->m_eType](stream, self->m_pkKeys, self->m_uiNumKeys);
     }
 }
 
@@ -239,14 +242,15 @@ void __fastcall NiFloatData_GetSequenceData(NiFloatData* self, void*, float m_fS
 }
 
 typedef bool(__cdecl* FUN_00a3cd40_KeyCmp)(void*, void*);
-extern FUN_00a3cd40_KeyCmp DAT_011f3ae0[];
+extern FUN_00a3cd40_KeyCmp NiAnimationKey_ms_equals[]; // src: XBOX_RETAIL_PDB 0x83105090 (old: DAT_011f3ae0)
 
 // Compares this NiFloatData with another by checking key count, request type, key data size, and each key via a type-specific comparator.
 // @fnv 0x00a3cd40
+// src: XBOX_RETAIL_PDB 0x82ba1628
 // pdb: NiFloatData::IsEqual | NiFloatData.obj | retail, vtable slot, high
 // pdb params: pkObject
 // pdb locals: equal, pkData, i
-bool __fastcall IsFloatDataEqual(NiFloatData* self, void*, NiFloatData* other)
+bool __fastcall NiFloatData_IsEqual(NiFloatData* self, void*, NiFloatData* other)
 {
     if (!self->NiObject::IsSameAs(other))
     {
@@ -264,7 +268,7 @@ bool __fastcall IsFloatDataEqual(NiFloatData* self, void*, NiFloatData* other)
     {
         return false;
     }
-    FUN_00a3cd40_KeyCmp cmp = DAT_011f3ae0[self->m_eType];
+    FUN_00a3cd40_KeyCmp cmp = NiAnimationKey_ms_equals[self->m_eType];
     unsigned int iKeyIndex = 0;
     if (self->m_uiNumKeys > 0)
     {
@@ -284,8 +288,8 @@ bool __fastcall IsFloatDataEqual(NiFloatData* self, void*, NiFloatData* other)
 
 typedef TimedAnimationKey*(__cdecl* CreateFn_cf)(NiStream&, unsigned int);
 typedef void(__cdecl* FillFn_cf)(TimedAnimationKey*, unsigned int, unsigned char);
-extern CreateFn_cf DAT_011f3db0[];
-extern FillFn_cf DAT_011f3780[];
+extern CreateFn_cf NiAnimationKey_ms_loaders[]; // src: XBOX_RETAIL_PDB 0x83105360 (confidence: medium) (old: DAT_011f3db0)
+extern FillFn_cf NiAnimationKey_ms_fillderived[]; // src: XBOX_RETAIL_PDB 0x83104d30 (old: DAT_011f3780)
 
 struct StreamBinView_cf
 {
@@ -323,10 +327,10 @@ void NiFloatData::LoadBinary(NiStream& stream)
     {
         NiAnimationKey::KeyType keyType;
         LoadEnum(reinterpret_cast<StreamBinView_cf*>(stream.GetBinaryStream()), keyType);
-        m_ucKeySize = DAT_011f3758[keyType];
-        CreateFn_cf pCreateFn = DAT_011f3db0[keyType];
+        m_ucKeySize = NiAnimationKey_ms_keysizes[keyType];
+        CreateFn_cf pCreateFn = NiAnimationKey_ms_loaders[keyType];
         TimedAnimationKey* keys = pCreateFn(stream, numKeys);
-        FillFn_cf pFillFn = DAT_011f3780[keyType];
+        FillFn_cf pFillFn = NiAnimationKey_ms_fillderived[keyType];
         pFillFn(keys, numKeys, m_ucKeySize);
         ReplaceAnim(keys, numKeys, keyType);
     }

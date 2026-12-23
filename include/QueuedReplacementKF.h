@@ -12,6 +12,6 @@ public:
     void QueuedKF_Finish();
     void IncrementCounter();
     bool BSTask_int64_GetTaskCanceled();
-    void Finish_0043e940();
-    bool GetDescription_0043ea00(char* apDescription, unsigned int aiBufferSize);
+    void QueuedReplacementKF_Finish();
+    bool QueuedReplacementKF_GetDescription(char* apDescription, unsigned int aiBufferSize);
 };

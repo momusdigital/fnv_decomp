@@ -18,23 +18,24 @@ inline void* hkReferencedObject::operator new(std::size_t size)
     return p;
 }
 
-extern int DAT_010d1508;
+extern int hkProcess_vftable; // src: EXE 0x010d1508 (old: DAT_010d1508)
 void __cdecl Deallocate(void*);
-struct FUN_00d60bb0
+struct hkProcess_View // src: XBOX_RETAIL_PDB 0x82a4f918 (old: FUN_00d60bb0)
 {
     int* m_p;
-    FUN_00d60bb0(unsigned char);
+    hkProcess_View(unsigned char);
 };
 // @fnv 0x00d60bb0
+// src: XBOX_RETAIL_PDB 0x82a4f918
 // pdb: hkProcess::`scalar deleting destructor' | hkServerProcessHandler.obj | retail, vtable slot, high
-FUN_00d60bb0::FUN_00d60bb0(unsigned char p)
+hkProcess_View::hkProcess_View(unsigned char p)
 {
-    m_p = &DAT_010d1508;
+    m_p = &hkProcess_vftable;
     if (p & 1)
         Deallocate(this);
 }
 
-extern "C" void* DAT_011b5d38;
+extern "C" void* _cmds; // src: XBOX_RETAIL_PDB 0x8303a7fc (old: DAT_011b5d38)
 
 // @fnv 0x00d60bf0
 // src: HAVOK_LIB 0x00d60bf0
@@ -42,27 +43,27 @@ extern "C" void* DAT_011b5d38;
 // pdb locals: t
 void __stdcall hkServerProcessHandler_getConsumableCommands(void** ppOut, void** b)
 {
-    *ppOut = &DAT_011b5d38;
+    *ppOut = &_cmds;
     *(int*)b = 2;
 }
 
-struct FUN_00d605d0_s
+struct hkOArchive_View12 // src: XBOX_RETAIL_PDB 0x82a4f088 (old: FUN_00d605d0_s)
 {
     void WriteUint8(unsigned char);
 };
-struct FUN_00d60920_s
+struct hkOArchive_View17 // src: XBOX_RETAIL_PDB 0x82a4f4e8 (old: FUN_00d60920_s)
 {
     void AssignInteger(int);
 };
-struct FUN_00d60940_s
+struct hkOArchive_View19 // src: XBOX_RETAIL_PDB 0x82a4f518 (old: FUN_00d60940_s)
 {
     void WriteInt32(int);
 };
-struct FUN_00d607b0_s
+struct hkOArchive_View13 // src: XBOX_RETAIL_PDB 0x82a4f280 (old: FUN_00d607b0_s)
 {
     void writeVec(int, int);
 };
-struct FUN_00d60ca0_s
+struct hkServerProcessHandler_View3 // src: XBOX_RETAIL_PDB 0x82a4fa78 (old: FUN_00d60ca0_s)
 {
     int hkServerProcessHandler_registerProcess(int name, int id);
 };
@@ -71,28 +72,28 @@ int __cdecl hkString_strLen(int);
 // src: HAVOK_LIB 0x00d60ca0
 // pdb: hkServerProcessHandler::registerProcess | hkServerProcessHandler.obj | retail, upstream name already matches, high
 // pdb params: name, id
-int FUN_00d60ca0_s::hkServerProcessHandler_registerProcess(int name, int id)
+int hkServerProcessHandler_View3::hkServerProcessHandler_registerProcess(int name, int id)
 {
     int iClamped = hkString_strLen(name);
     if (iClamped > 0xffff)
         iClamped = 0xffff;
-    ((FUN_00d60940_s*)*(void**)((char*)this + 0x10))->WriteInt32(iClamped + 7);
-    ((FUN_00d605d0_s*)*(void**)((char*)this + 0x10))->WriteUint8(0xc0);
-    ((FUN_00d60940_s*)*(void**)((char*)this + 0x10))->WriteInt32(id);
-    ((FUN_00d60920_s*)*(void**)((char*)this + 0x10))->AssignInteger(iClamped);
-    ((FUN_00d607b0_s*)*(void**)((char*)this + 0x10))->writeVec(name, iClamped);
+    ((hkOArchive_View19*)*(void**)((char*)this + 0x10))->WriteInt32(iClamped + 7);
+    ((hkOArchive_View12*)*(void**)((char*)this + 0x10))->WriteUint8(0xc0);
+    ((hkOArchive_View19*)*(void**)((char*)this + 0x10))->WriteInt32(id);
+    ((hkOArchive_View17*)*(void**)((char*)this + 0x10))->AssignInteger(iClamped);
+    ((hkOArchive_View13*)*(void**)((char*)this + 0x10))->writeVec(name, iClamped);
     return 0;
 }
 
-struct FUN_00d60940_Class
+struct hkOArchive_View18 // src: XBOX_RETAIL_PDB 0x82a4f518 (old: FUN_00d60940_Class)
 {
     void WriteInt(unsigned int);
 };
-struct FUN_00d605d0_Class
+struct hkOArchive_View3 // src: XBOX_RETAIL_PDB 0x82a4f088 (old: FUN_00d605d0_Class)
 {
     void hkOArchive_write8u(unsigned int);
 };
-struct FUN_00d60d10_Class
+struct hkServerProcessHandler_View4 // src: XBOX_RETAIL_PDB 0x82a4fb00 (old: FUN_00d60d10_Class)
 {
     int* m_p;
     int hkServerProcessHandler_selectProcess(unsigned int id);
@@ -101,20 +102,20 @@ struct FUN_00d60d10_Class
 // src: HAVOK_LIB 0x00d60d10
 // pdb: hkServerProcessHandler::selectProcess | hkServerProcessHandler.obj | retail, upstream name already matches, high
 // pdb params: id
-int FUN_00d60d10_Class::hkServerProcessHandler_selectProcess(unsigned int id)
+int hkServerProcessHandler_View4::hkServerProcessHandler_selectProcess(unsigned int id)
 {
-    ((FUN_00d60940_Class*)(*(int**)((char*)this + 0x10)))->WriteInt(5);
-    ((FUN_00d605d0_Class*)(*(int**)((char*)this + 0x10)))->hkOArchive_write8u(0xc1);
-    ((FUN_00d60940_Class*)(*(int**)((char*)this + 0x10)))->WriteInt(id);
+    ((hkOArchive_View18*)(*(int**)((char*)this + 0x10)))->WriteInt(5);
+    ((hkOArchive_View3*)(*(int**)((char*)this + 0x10)))->hkOArchive_write8u(0xc1);
+    ((hkOArchive_View18*)(*(int**)((char*)this + 0x10)))->WriteInt(id);
     return 0;
 }
 
-struct FUN_00ddac60_Obj
+struct hkIArchive_View4 // src: XBOX_RETAIL_PDB 0x82adb618 (old: FUN_00ddac60_Obj)
 {
-    unsigned char* __thiscall GetStreamResult(void*);
+    unsigned char* __thiscall hkIArchive_isOk(void*);
 };
 
-struct FUN_00ddacd0_shell : FUN_00ddac60_Obj
+struct hkDisplaySerializeIStream_View : hkIArchive_View4 // src: XBOX_RETAIL_PDB 0x82addb80 (old: FUN_00ddacd0_shell)
 {
     void __thiscall hkIArchive_readArrayGeneric(void*, int, int);
 };
@@ -130,11 +131,11 @@ struct FUN_00d60c10_VirtualBase
     virtual void FUN_00d60c10_v6(int);
 };
 
-struct FUN_00d60c10_s
+struct hkServerProcessHandler_View2 // src: XBOX_RETAIL_PDB 0x82a4f9c0 (old: FUN_00d60c10_s)
 {
     int m_unused1;
     int m_unused2;
-    FUN_00ddacd0_shell* m_pArchive;
+    hkDisplaySerializeIStream_View* m_pArchive;
 
     void HandleCommand(unsigned char);
 };
@@ -142,7 +143,7 @@ struct FUN_00d60c10_s
 // @fnv 0x00d60c10
 // pdb: hkServerProcessHandler::consumeCommand | hkServerProcessHandler.obj | retail, vtable slot, high
 // pdb params: command
-void FUN_00d60c10_s::HandleCommand(unsigned char command)
+void hkServerProcessHandler_View2::HandleCommand(unsigned char command)
 {
     switch (command)
     {
@@ -150,7 +151,7 @@ void FUN_00d60c10_s::HandleCommand(unsigned char command)
         int iValue;
 
         m_pArchive->hkIArchive_readArrayGeneric(&iValue, 4, 1);
-        if (*m_pArchive->GetStreamResult(&command))
+        if (*m_pArchive->hkIArchive_isOk(&command))
             ((FUN_00d60c10_VirtualBase*)((char*)this - 4))->FUN_00d60c10_v6(iValue);
         break;
     }
@@ -160,7 +161,7 @@ void FUN_00d60c10_s::HandleCommand(unsigned char command)
         int iValue;
 
         m_pArchive->hkIArchive_readArrayGeneric(&iValue, 4, 1);
-        if (*m_pArchive->GetStreamResult(&ucStatus))
+        if (*m_pArchive->hkIArchive_isOk(&ucStatus))
             ((FUN_00d60c10_VirtualBase*)((char*)this - 4))->FUN_00d60c10_v5(iValue);
         break;
     }
@@ -185,7 +186,7 @@ inline int FUN_00d60d40_Element::FUN_00d60d40_GetValue()
     return 0;
 }
 
-struct FUN_00d60d40_Class
+struct hkServerProcessHandler_View5 // src: XBOX_RETAIL_PDB 0x82a4fb60 (old: FUN_00d60d40_Class)
 {
     unsigned char m_auiShapeKeys[0x38];
     FUN_00d60d40_Element** m_p;
@@ -195,7 +196,7 @@ struct FUN_00d60d40_Class
 };
 
 // src: HAVOK_LIB 0x00d60d40
-int FUN_00d60d40_Class::hkServerProcessHandler_findProcessByTag(int tag)
+int hkServerProcessHandler_View5::hkServerProcessHandler_findProcessByTag(int tag)
 {
     int count = m_uiItemCount;
     int index = 0;
@@ -208,33 +209,33 @@ int FUN_00d60d40_Class::hkServerProcessHandler_findProcessByTag(int tag)
     return -1;
 }
 
-extern int DAT_01269cd0;
-struct FUN_00dd9270_Class
+extern int hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
+struct hkProcessFactory_View4 // src: XBOX_RETAIL_PDB 0x82adb910 (old: FUN_00dd9270_Class)
 {
     void hkProcessFactory_getProcessId();
 };
 // @fnv 0x00d61240
-// src: GUESS 0x00d61240 (confidence: medium)
-void __cdecl Object_FindEntry_Thunk()
+// src: XBOX_RETAIL_PDB 0x82a50318
+void __cdecl hkServerProcessHandler_getProcessId()
 {
-    ((FUN_00dd9270_Class*)DAT_01269cd0)->hkProcessFactory_getProcessId();
+    ((hkProcessFactory_View4*)hkSingleton_s_instance_12)->hkProcessFactory_getProcessId();
 }
 
-struct FUN_00d61260_Class
+struct hkServerProcessHandler_View // src: XBOX_RETAIL_PDB 0x82a50078 (old: FUN_00d61260_Class)
 {
     void* m_p;
     unsigned short m_iElementCount;
 
-    void FUN_00d610e0();
+    void hkServerProcessHandler_Destructor();
     void* hkServerProcessHandler_Destroy(int flags);
 };
 
 // @fnv 0x00d61260
 // src: COMMUNITY 0x00d61260
 // pdb: hkServerProcessHandler::`scalar deleting destructor' | hkServerProcessHandler.obj | retail, vtable slot, high
-void* FUN_00d61260_Class::hkServerProcessHandler_Destroy(int flags)
+void* hkServerProcessHandler_View::hkServerProcessHandler_Destroy(int flags)
 {
-    FUN_00d610e0();
+    hkServerProcessHandler_Destructor();
 
     if (flags & 1)
     {
@@ -254,30 +255,31 @@ int __cdecl Hkserverprocesshandler_GetDAT01268fb8()
     return DAT_01268fb8;
 }
 
-class hkBaseD60B
+class hkProcessHandler_View // src: EXE 0x010d1528 (old: hkBaseD60B)
 {
   public:
-    virtual ~hkBaseD60B() throw()
+    virtual ~hkProcessHandler_View() throw()
     {}
 };
 
-class hkObjD60B : public hkBaseD60B
+class hkObjD60B : public hkProcessHandler_View
 {
   public:
-    hkObjD60B* FUN_00d60bd0(unsigned int uiFlags) throw();
+    hkObjD60B* hkProcessHandler_ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 // @fnv 0x00d60bd0
+// src: XBOX_RETAIL_PDB 0x82a4f960
 // pdb: hkProcessHandler::`scalar deleting destructor' | hkServerProcessHandler.obj | retail, vtable slot, high
-hkObjD60B* hkObjD60B::FUN_00d60bd0(unsigned int uiFlags) throw()
+hkObjD60B* hkObjD60B::hkProcessHandler_ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
-    this->hkBaseD60B::~hkBaseD60B();
+    this->hkProcessHandler_View::~hkProcessHandler_View();
     if (uiFlags & 1)
         Deallocate(this);
     return this;
 }
 
-// Registry records at DAT_01269cd0 + 0x0c have stride 12 and a tagged name word; this is a process registration, not a generic hkEntry.
+// Registry records at hkSingleton_s_instance_12 + 0x0c have stride 12 and a tagged name word; this is a process registration, not a generic hkEntry.
 struct ProcessRegistration
 {
     unsigned int m_name;
@@ -314,7 +316,7 @@ struct hkObjD60D
 // pdb: hkServerProcessHandler::registerAllAvailableProcesss | hkServerProcessHandler.obj | retail, object-file gap fill, high
 int hkObjD60D::hkServerProcessHandler_registerAllAvailableProcesss()
 {
-    hkArray<ProcessRegistration>& entries = reinterpret_cast<hkRegistryD60D*>(DAT_01269cd0)->m_entries;
+    hkArray<ProcessRegistration>& entries = reinterpret_cast<hkRegistryD60D*>(hkSingleton_s_instance_12)->m_entries;
     for (int i = 0; i < entries.m_iElementCount; i++)
         m_visitor.v04((const char*)(entries.m_data[i].m_name & ~1u), i);
     return 0;
@@ -331,12 +333,12 @@ struct FUN_00d60dd0_Elem
     virtual void FUN_00d60dd0_v6(float f);
 };
 
-struct FUN_00dd9660_Class
+struct hkCommandRouter_View2 // src: XBOX_RETAIL_PDB 0x82adbf58 (old: FUN_00dd9660_Class)
 {
     void hkCommandRouter_consumeCommands(float* p, void* obj);
 };
 
-struct FUN_00d60dd0_Class
+struct hkServerProcessHandler_View6 // src: XBOX_RETAIL_PDB 0x82a4fc48 (old: FUN_00d60dd0_Class)
 {
     void* unk00;
     void* unk04;
@@ -344,7 +346,7 @@ struct FUN_00d60dd0_Class
     void* unk0c;
     void* unk10;
     void* unk14;
-    FUN_00dd9660_Class unk18;
+    hkCommandRouter_View2 unk18;
     void* unk1c;
     void* unk20;
     void* unk24;
@@ -352,14 +354,15 @@ struct FUN_00d60dd0_Class
     FUN_00d60dd0_Elem** unk2c;
     int unk30;
 
-    void ApplyToElements(float frameTimeInMs);
+    void step(float frameTimeInMs);
 };
 
 // Calls FUN_00d60dd0_v6(f) on each element in unk2c in reverse order, then passes f and unk08 to unk18.ReadCommands if unk08 is set.
 // @fnv 0x00d60dd0
+// src: XBOX_RETAIL_PDB 0x82a4fc48
 // pdb: hkServerProcessHandler::step | hkServerProcessHandler.obj | retail, vtable slot, high
 // pdb params: frameTimeInMs
-void FUN_00d60dd0_Class::ApplyToElements(float frameTimeInMs)
+void hkServerProcessHandler_View6::step(float frameTimeInMs)
 {
     for (int i = unk30 - 1; i >= 0; i--)
     {
@@ -407,14 +410,14 @@ __forceinline hkArray<T, A>& hkArray<T, A>::operator=(const hkArray<T, A>& a)
     return *this;
 }
 
-class hkMapBaseD610
+class hkMapBase_View16 // src: XBOX_RETAIL_PDB 0x829853a8 (confidence: medium) (old: hkMapBaseD610)
 {
   public:
     void* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    ~hkMapBaseD610() throw()
+    ~hkMapBase_View16() throw()
     {
         Object_DoNothing();
     }
@@ -425,7 +428,7 @@ class hkMapBaseD610
 class hkPointerMapD610
 {
   public:
-    hkMapBaseD610 m_map;
+    hkMapBase_View16 m_map;
 
     ~hkPointerMapD610() throw()
     {
@@ -433,17 +436,17 @@ class hkPointerMapD610
     }
 };
 
-class hkInterfaceAD610
+class hkProcessHandler_View2 // src: EXE 0x010d1528 (old: hkInterfaceAD610)
 {
   public:
-    virtual ~hkInterfaceAD610() throw()
+    virtual ~hkProcessHandler_View2() throw()
     {}
 };
 
-class hkInterfaceBD610
+class hkProcess_View4 // src: EXE 0x010d1508 (old: hkInterfaceBD610)
 {
   public:
-    virtual ~hkInterfaceBD610() throw()
+    virtual ~hkProcess_View4() throw()
     {}
     int unk04;
 };
@@ -454,10 +457,10 @@ class hkOwnedD610
     virtual ~hkOwnedD610() throw();
 };
 
-class FUN_00d610e0 : public hkReferencedObject, public hkInterfaceAD610, public hkInterfaceBD610
+class hkServerProcessHandler_View8 : public hkReferencedObject, public hkProcessHandler_View2, public hkProcess_View4 // src: XBOX_RETAIL_PDB 0x82a50078 (old: FUN_00d610e0)
 {
   public:
-    virtual ~FUN_00d610e0() throw();
+    virtual ~hkServerProcessHandler_View8() throw();
 
     hkOwnedD610* m_14;
     hkOwnedD610* m_18;
@@ -471,8 +474,9 @@ class FUN_00d610e0 : public hkReferencedObject, public hkInterfaceAD610, public 
 
 // Destructor: deletes every element of m_38, then deletes m_14, m_18 and m_1c; member destructors run afterwards.
 // @fnv 0x00d610e0
+// src: XBOX_RETAIL_PDB 0x82a50078
 // pdb: hkServerProcessHandler::~hkServerProcessHandler | hkServerProcessHandler.obj | retail, object-file gap fill, high
-FUN_00d610e0::~FUN_00d610e0() throw()
+hkServerProcessHandler_View8::~hkServerProcessHandler_View8() throw()
 {
     for (int i = 0; i < m_38.m_iElementCount; i++)
         delete m_38.m_data[i];
@@ -509,22 +513,22 @@ int hkObjD611::hkProcess_isOk() const throw()
     return 0;
 }
 
-struct FUN_00dd9240_Class
+struct hkProcessFactory_View2 // src: XBOX_RETAIL_PDB 0x82adb8b0 (old: FUN_00dd9240_Class)
 {
     void hkProcessFactory_getProcessName();
 };
 // @fnv 0x00d61250
-// src: GUESS 0x00d61250 (confidence: low)
-void __cdecl hkProcessFactory_getProcessName_ForwardCall_00d61250()
+// src: XBOX_RETAIL_PDB 0x82a50328
+void __cdecl hkServerProcessHandler_getProcessName()
 {
-    ((FUN_00dd9240_Class*)DAT_01269cd0)->hkProcessFactory_getProcessName();
+    ((hkProcessFactory_View2*)hkSingleton_s_instance_12)->hkProcessFactory_getProcessName();
 }
 
 namespace fnv_00dd9cc0 {
-class FUN_00cf6da0
+class hkCriticalSection_View3 // src: XBOX_RETAIL_PDB 0x829d1998 (old: FUN_00cf6da0)
 {
   public:
-    FUN_00cf6da0(int iCapacity) throw();
+    hkCriticalSection_View3(int iCapacity) throw();
 
     static void* operator new(unsigned int uiSize) throw()
     {
@@ -546,24 +550,25 @@ class hkListenerBaseDD9C
     virtual ~hkListenerBaseDD9C() throw();
 };
 
-class FUN_00dd9cc0 : public hkReferencedObject, public hkListenerBaseDD9C
+class hkServerDebugDisplayHandler_View8 : public hkReferencedObject, public hkListenerBaseDD9C // src: XBOX_RETAIL_PDB 0x82adc870 (old: FUN_00dd9cc0)
 {
   public:
     void* m_pOwnerObject;
-    FUN_00cf6da0* m_kNodePool;
+    hkCriticalSection_View3* m_kNodePool;
 
-    FUN_00dd9cc0(void* stream) throw();
-    virtual ~FUN_00dd9cc0() throw();
+    hkServerDebugDisplayHandler_View8(void* stream) throw();
+    virtual ~hkServerDebugDisplayHandler_View8() throw();
 };
 
-// Stores pvOwner and allocates a FUN_00cf6da0 with capacity 1000 into the second member.
+// Stores pvOwner and allocates a hkCriticalSection_View3 with capacity 1000 into the second member.
 // @fnv 0x00dd9cc0
+// src: XBOX_RETAIL_PDB 0x82adc870
 // pdb: hkServerDebugDisplayHandler::hkServerDebugDisplayHandler | hkServerDebugDisplayHandler.obj | retail, object-file gap fill, high
 // pdb params: stream
-FUN_00dd9cc0::FUN_00dd9cc0(void* stream) throw()
+hkServerDebugDisplayHandler_View8::hkServerDebugDisplayHandler_View8(void* stream) throw()
 {
     m_pOwnerObject = stream;
-    m_kNodePool = new FUN_00cf6da0(1000);
+    m_kNodePool = new hkCriticalSection_View3(1000);
 }
 }  // namespace fnv_00dd9cc0
 
@@ -645,7 +650,7 @@ class OwnerD60E : public OwnerBaseD60E, public ListenerD60E
     virtual int hkServerProcessHandler_createProcess(int id);
 };
 
-// Creates an EntryD60E for aiSoundId via DAT_01269cd0, configures it with owner state, adds it to m_kEntries, and processes it through m_kEntryList.
+// Creates an EntryD60E for aiSoundId via hkSingleton_s_instance_12, configures it with owner state, adds it to m_kEntries, and processes it through m_kEntryList.
 // @fnv 0x00d60e80
 // src: HAVOK_LIB 0x00d60e80
 // pdb: hkServerProcessHandler::createProcess | hkServerProcessHandler.obj | retail, upstream name already matches, high
@@ -655,7 +660,7 @@ int OwnerD60E::hkServerProcessHandler_createProcess(int id)
 {
     if (hkServerProcessHandler_findProcessByTag(id) >= 0)
         return 0;
-    EntryD60E* pkEntry = ((EntryFactoryD60E*)DAT_01269cd0)->InvokeRecord(id, &m_unk44);
+    EntryD60E* pkEntry = ((EntryFactoryD60E*)hkSingleton_s_instance_12)->InvokeRecord(id, &m_unk44);
     if (pkEntry)
     {
         EntryD60E* const receiver = pkEntry;
@@ -823,34 +828,34 @@ struct FUN_00ddabe0 : hkReferencedObject
     int unk0c;
     FUN_00ddabe0(void* src) throw();
 };
-struct FUN_00dda6e0 : hkReferencedObject
+struct hkDisplaySerializeOStream_View7 : hkReferencedObject // src: XBOX_RETAIL_PDB 0x82add4b8 (old: FUN_00dda6e0)
 {
     int unk08;
     int unk0c;
-    FUN_00dda6e0(void* src) throw();
+    hkDisplaySerializeOStream_View7(void* src) throw();
 };
 struct ChildBase
 {
     virtual void ChildBase_v0();
 };
-struct FUN_00dd9cc0 : hkReferencedObject, ChildBase
+struct hkServerDebugDisplayHandler_View8 : hkReferencedObject, ChildBase // src: XBOX_RETAIL_PDB 0x82adc870 (old: FUN_00dd9cc0)
 {
     int unk0c;
     int unk10;
-    FUN_00dd9cc0(FUN_00dda6e0* stream) throw();
+    hkServerDebugDisplayHandler_View8(hkDisplaySerializeOStream_View7* stream) throw();
 };
 
-struct FUN_00d60f30 : hkReferencedObject, ListenerB, ListenerC
+struct hkServerProcessHandler_View7 : hkReferencedObject, ListenerB, ListenerC // src: XBOX_RETAIL_PDB 0x82a4fe58 (old: FUN_00d60f30)
 {
     FUN_00ddabe0* m_pHeadNode;
-    FUN_00dda6e0* m_iSecondInteger;
+    hkDisplaySerializeOStream_View7* m_iSecondInteger;
     ChildBase* m_pChildAtom;
     ListenerB* m_kListener;
     OwnerObject m_pOwnerObject;
     hkArray<int> m_arr38;
     hkArray<int> m_arr44;
 
-    FUN_00d60f30(const hkArray<int>& contexts, void* inStream, void* outStream) throw();
+    hkServerProcessHandler_View7(const hkArray<int>& contexts, void* inStream, void* outStream) throw();
     virtual void Thing_v1();
     virtual void ListenerB_v0();
     virtual void ListenerC_v0();
@@ -858,15 +863,16 @@ struct FUN_00d60f30 : hkReferencedObject, ListenerB, ListenerC
 
 // Calls m_pOwnerObject.FUN_00dd9600(this), copies arr to m_arr44, conditionally constructs two objects, then constructs a child and assigns m_kListener.
 // @fnv 0x00d60f30
+// src: XBOX_RETAIL_PDB 0x82a4fe58
 // pdb: hkServerProcessHandler::hkServerProcessHandler | hkServerProcessHandler.obj | retail, object-file gap fill, high
 // pdb params: contexts, inStream, outStream
-FUN_00d60f30::FUN_00d60f30(const hkArray<int>& contexts, void* inStream, void* outStream) throw()
+hkServerProcessHandler_View7::hkServerProcessHandler_View7(const hkArray<int>& contexts, void* inStream, void* outStream) throw()
 {
     m_pOwnerObject.hkCommandRouter_registerProcess(this);
     m_arr44 = contexts;
     m_pHeadNode = inStream ? new FUN_00ddabe0(inStream) : 0;
-    m_iSecondInteger = outStream ? new FUN_00dda6e0(outStream) : 0;
-    m_pChildAtom = new FUN_00dd9cc0(m_iSecondInteger);
+    m_iSecondInteger = outStream ? new hkDisplaySerializeOStream_View7(outStream) : 0;
+    m_pChildAtom = new hkServerDebugDisplayHandler_View8(m_iSecondInteger);
     m_kListener = this;
 }
 }  // namespace fnv_00d60f30

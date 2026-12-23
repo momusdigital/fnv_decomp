@@ -8,7 +8,7 @@
 
 __forceinline hkAabb::hkAabb() {}
 
-struct FUN_00d26460_cls
+struct hkpTriSampledHeightFieldCollection_View // src: XBOX_RETAIL_PDB 0x82a0b280 (old: FUN_00d26460_cls)
 {
     int unk00;
     int unk04;
@@ -31,7 +31,7 @@ struct FUN_00d26460_cls
 // pdb: hkpTriSampledHeightFieldCollection::getAabbImpl | hkpTriSampledHeightFieldCollection.obj | retail, vtable slot, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: tempAabb
-void FUN_00d26460_cls::hkpTriSampledHeightFieldCollection_getAabb(const hkTransform& localToWorld, float tolerance, hkAabb& out)
+void hkpTriSampledHeightFieldCollection_View::hkpTriSampledHeightFieldCollection_getAabb(const hkTransform& localToWorld, float tolerance, hkAabb& out)
 {
     hkAabb kAabb;
     hkpTriSampledHeightFieldCollection_getHeightFieldShape()->CalculateAabb(localToWorld,

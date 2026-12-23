@@ -5,13 +5,13 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 
-struct FUN_00bb33c0 : NiRefObject
+struct STSPData : NiRefObject // src: XBOX_RETAIL_PDB 0x828da478 (old: FUN_00bb33c0)
 {
     int m_kPointB;
     unsigned short m_iThirdValue;
 
-    FUN_00bb33c0();
-    virtual ~FUN_00bb33c0();
+    STSPData();
+    virtual ~STSPData();
 };
 
 NiRefObject::NiRefObject()
@@ -21,9 +21,10 @@ NiRefObject::NiRefObject()
 }
 
 // @fnv 0x00bb33c0
+// src: XBOX_RETAIL_PDB 0x828da478
 // pdb: SpeedTreeShaderLightingProperty::SpeedTreeShaderLightingProperty | SpeedTreeShaderProperty.obj | debug, object-file run extension, low
 // pdb params: apData
-FUN_00bb33c0::FUN_00bb33c0()
+STSPData::STSPData()
 {
     m_kPointB = 0;
     m_iThirdValue = 0;

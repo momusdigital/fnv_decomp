@@ -54,16 +54,16 @@ float __fastcall GetTelekinesisStrength(PlayerCharacter* player)
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-// Returns the effect's save size: base size from FUN_00802d90 plus 4, plus 8 more when the save version is at least 0x40.
+// Returns the effect's save size: base size from ValueModifierEffect_GetSaveSize plus 4, plus 8 more when the save version is at least 0x40.
 // @fnv 0x0082b190
-// src: XBOX_PDB 0x0082b190
+// src: XBOX_RETAIL_PDB 0x825dd910 (was XBOX_PDB)
 // pdb: TelekinesisEffect::GetSaveSize | TelekinesisEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: isize
-unsigned short __thiscall TelekinesisEffect::GetSaveSize_0082b190(Actor* apActor)
+unsigned short __thiscall TelekinesisEffect::TelekinesisEffect_GetSaveSize(Actor* apActor)
 {
     unsigned short uiSaveSize = 0;
-    uiSaveSize += FUN_00802d90(apActor);
+    uiSaveSize += ValueModifierEffect_GetSaveSize(apActor);
     uiSaveSize += 4;
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x40)
     {
@@ -80,9 +80,9 @@ unsigned short __thiscall TelekinesisEffect::GetSaveSize_0082b190(Actor* apActor
 // pdb locals: irefID
 void TelekinesisEffect::LoadFromSave(Actor* apActor)
 {
-    ValueModifierEffect::FUN_00802dd0(apActor);
+    ValueModifierEffect::ValueModifierEffect_LoadGame(apActor);
     unsigned int irefID;
-    g_TESSaveLoadGame->FUN_00857aa0(&irefID, 4u);
+    g_TESSaveLoadGame->TESSaveLoadGame_LoadNumericID(&irefID, 4u);
     unk58 = irefID;
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x40)
     {
@@ -97,9 +97,9 @@ void __fastcall StartValueModifierEffect(ValueModifierEffect* effect);
 
 // Calls FUN_0082c000, stores the result of FUN_00703390 at offset 0x58, calls StartTelekinesisEffect, and clears the byte at offset 0x5d.
 // @fnv 0x0082a670
-// src: XBOX_PDB 0x0082a670
+// src: XBOX_RETAIL_PDB 0x825de1c8 (was XBOX_PDB)
 // pdb: TelekinesisEffect::Start | TelekinesisEffect.obj | retail, vtable slot, high
-void __thiscall TelekinesisEffect::Start_0082a670()
+void __thiscall TelekinesisEffect::TelekinesisEffect_Start()
 {
     StartValueModifierEffect(this);
     target = static_cast<TESObjectREFR*>(Interface_GetTelekinesisREFR());
@@ -121,7 +121,7 @@ MagicCaster* __thiscall PlayerCharacter::GetFloatAsUInt()
 
 void* __cdecl bhkEntity_Getbhk(void const*);
 
-struct FUN_0082aeb0_shell
+struct bhkUnaryAction_View // src: XBOX_DEBUG_PDB 0x82b4d6b0 (old: FUN_0082aeb0_shell)
 {
     void* __thiscall bhkUnaryAction_GethkRigidBody();
     void* __thiscall bhkUnaryAction_GetRigidBody();
@@ -132,7 +132,7 @@ struct FUN_0082aeb0_shell
 // src: XBOX_PDB 0x0082aeb0
 // pdb: bhkUnaryAction::GetRigidBody | TelekinesisEffect.obj | debug, upstream name already matches, high
 // pdb locals: pb
-void* __thiscall FUN_0082aeb0_shell::bhkUnaryAction_GetRigidBody()
+void* __thiscall bhkUnaryAction_View::bhkUnaryAction_GetRigidBody()
 {
     void* result = bhkUnaryAction_GethkRigidBody();
     return bhkEntity_Getbhk(result);
@@ -154,7 +154,7 @@ struct Calendar
 {
     unsigned int __thiscall GetDaysPassed();
 };
-struct FUN_0082aee0_shell
+struct bhkUnaryAction_View15 // src: XBOX_DEBUG_PDB 0x82b4d6e8 (old: FUN_0082aee0_shell)
 {
     unsigned int __thiscall bhkUnaryAction_GethkRigidBody();
 };
@@ -162,7 +162,7 @@ struct FUN_0082aee0_shell
 // src: XBOX_PDB 0x0082aee0
 // pdb: bhkUnaryAction::GethkRigidBody | TelekinesisEffect.obj | debug, upstream name already matches, high
 // pdb locals: pa
-unsigned int FUN_0082aee0_shell::bhkUnaryAction_GethkRigidBody()
+unsigned int bhkUnaryAction_View15::bhkUnaryAction_GethkRigidBody()
 {
     Calendar* calendar = reinterpret_cast<Calendar*>((reinterpret_cast<NullableReferenceFlagsAccessor*>(this))->GetLocalData());
     return calendar ? calendar->GetDaysPassed() : 0;
@@ -176,27 +176,28 @@ unsigned int __fastcall GetField63C(PlayerCharacter* player)
     return *(unsigned int*)((char*)player + 0x63c);
 }
 
-struct FUN_00974a50_shell
+struct ProcessLists_View45 // src: XBOX_RETAIL_PDB 0x826f0718 (old: FUN_00974a50_shell)
 {
     void __thiscall ProcessLists_FinishMagicShaderHitEffect(void* a, void* b);
 };
-extern int DAT_011e0e80;
+extern int ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 // @fnv 0x0082af60
-// src: XBOX_PDB 0x0082af60
+// src: XBOX_RETAIL_PDB 0x825de568 (was XBOX_PDB)
 // pdb: TelekinesisEffect::Finish | TelekinesisEffect.obj | retail, vtable slot, high
-void __thiscall TelekinesisEffect::Finish_0082af60()
+void __thiscall TelekinesisEffect::TelekinesisEffect_Finish()
 {
     RemoveSpring();
-    ((FUN_00974a50_shell*)(&DAT_011e0e80))
+    ((ProcessLists_View45*)(&ReferenceProcessLists))
         ->ProcessLists_FinishMagicShaderHitEffect(target, GetEffectSetting()->GetEffectShader());
     ApplyEffect();
 }
 
 // Allocates and constructs a TelekinesisEffect from x, y and z.
 // @fnv 0x0082b110
+// src: XBOX_RETAIL_PDB 0x825de0a0
 // pdb: TelekinesisEffect::Instantiate | TelekinesisEffect.obj | retail, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-TelekinesisEffect* __cdecl CreateTelekinesisEffect(int x, int y, int z)
+TelekinesisEffect* __cdecl TelekinesisEffect_Instantiate(int x, int y, int z)
 {
     return new TelekinesisEffect(x, y, z);
 }
@@ -208,10 +209,10 @@ TelekinesisEffect* __cdecl CreateTelekinesisEffect(int x, int y, int z)
 void TelekinesisEffect::SaveLoad(Actor* apActor)
 {
     unsigned int irefID;
-    FUN_00802db0(apActor);
+    ValueModifierEffect_SaveGame(apActor);
     irefID = 0;
     if (unk58)
-        irefID = target->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        irefID = target->TESForm_GetFormID();
     g_TESSaveLoadGame->TESSaveLoadGame_SaveNumericID((int)&irefID, 4);
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x40)
     {
@@ -223,11 +224,11 @@ void TelekinesisEffect::SaveLoad(Actor* apActor)
 TESForm* __cdecl GetFormByID(unsigned int id);
 
 // @fnv 0x0082b300
-// src: XBOX_PDB 0x0082b300
+// src: XBOX_RETAIL_PDB 0x825de0f8 (was XBOX_PDB)
 // pdb: TelekinesisEffect::FinishInitLoadGame | TelekinesisEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: irefID
-void TelekinesisEffect::FinishInitLoadGame_0082b300(Actor* apActor)
+void TelekinesisEffect::FinishInitLoadGame(Actor* apActor)
 {
     ValueModifierEffect::ValueModifierEffect_FinishInitLoadGame(apActor);
     TESObjectREFR* pRef = target;
@@ -259,7 +260,7 @@ bhkCollisionObject* __cdecl FindFirstCollisionObject(SceneObject*);
 void __cdecl bhkTelekinesisListener_RemoveTelekinesisListeners(bhkWorldObject*);
 struct ReferenceForm
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct TelekinesisReference
 {
@@ -398,7 +399,7 @@ struct TelekinesisConstraint
     unsigned int unk18;
     TelekinesisConstraint(TelekinesisReference*, bhkWorldObject*, unsigned int);
 };
-extern NiRTTI DAT_011f9140;
+extern NiRTTI BSFadeNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091eec (old: DAT_011f9140)
 NiObject* __cdecl NiObject_DynamicCast(const NiRTTI*, SceneObject*);
 struct CasterPosition
 {
@@ -506,7 +507,7 @@ void TelekinesisEffect::CreateSpring()
         Dispel(false);
         return;
     }
-    switch (reinterpret_cast<ReferenceForm*>(target->GetObjectReference())->FUN_00401170())
+    switch (reinterpret_cast<ReferenceForm*>(target->GetObjectReference())->TESForm_GetFormType())
     {
     case 27:
         Dispel(false);
@@ -524,18 +525,18 @@ void TelekinesisEffect::CreateSpring()
     }
     void* p = i->Bipedanim_GetReferenceFlagsOrZero();
     new TelekinesisConstraint(reinterpret_cast<TelekinesisReference*>(target), i, i->bhkWorldObject_GetCollisionFilter().value);
-    NiObject* eb = NiObject_DynamicCast(&DAT_011f9140, h);
+    NiObject* eb = NiObject_DynamicCast(&BSFadeNode_ms_RTTI, h);
     if (eb)
         eb->BSFadeNode_SetLODMultType(6);
     if (g_thePlayer->GetFloatAsUInt())
         g_thePlayer->PlayerCharacter_DestroyMouseSpring();
-    if (!g_TESSaveLoadGame->FUN_0047c850())
+    if (!g_TESSaveLoadGame->TESActorBaseData_GetCanBeAllRaces())
         magnitude = DAT_01022958;
     g_thePlayer->PlayerCharacter_CreateMouseSpring(reinterpret_cast<TelekinesisReference*>(target), 3, magnitude);
     NiPoint3 s;
     NiPoint3 f;
     g_thePlayer->GetCameraPosAndDir(&s, &f, true);
-    if (!g_TESSaveLoadGame->FUN_0047c850())
+    if (!g_TESSaveLoadGame->TESActorBaseData_GetCanBeAllRaces())
     {
         NiPoint3 casterPosition;
         ((CasterPosition*)g_thePlayer->GetFloatAsUInt())->bhkMouseSpringAction_GetMousePositionInWorld(&casterPosition);
@@ -550,7 +551,7 @@ void TelekinesisEffect::CreateSpring()
                                                 reinterpret_cast<ShaderDefinition*>(GetEffectSetting()->GetEffectShader()),
                                                 DAT_01012054);
         if (shader->Start())
-            ((EffectManager*)&DAT_011e0e80)->ProcessLists_AddTempEffect(shader);
+            ((EffectManager*)&ReferenceProcessLists)->ProcessLists_AddTempEffect(shader);
         else
             delete shader;
     }
@@ -585,7 +586,7 @@ struct Target
 };
 // This reference lookup is absent from the shared player declaration too.
 Ref* __fastcall PlayerCharacter_GetGrabObject(PlayerCharacter* player);
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 struct Input
 {
     int Controls_GetUserAction(int, int);
@@ -594,13 +595,13 @@ struct OS
 {
     Input* Main_GetControls();
 };
-extern OS* DAT_011dea0c;
-extern Setting originalRuntimeFloatSetting1168;
+extern OS* appMain; // src: XBOX_RETAIL_PDB 0x83077ddc (old: DAT_011dea0c)
+extern Setting fMagicTelekinesisMoveBase; // src: XBOX_RETAIL_PDB 0x83019ad4 (old: originalRuntimeFloatSetting1168)
 extern Setting originalRuntimeFloatSetting1169;
 extern Setting originalRuntimeFloatSetting1170;
 extern Setting originalRuntimeFloatSetting1171;
-extern Setting originalRuntimeFloatSetting1112;
-extern Setting g_011d18fc;
+extern Setting fMagicUnitsPerFoot; // src: XBOX_RETAIL_PDB 0x83019720 (old: originalRuntimeFloatSetting1112)
+extern Setting fMagicTelekinesiDistanceMult; // src: XBOX_RETAIL_PDB 0x83019b7c (old: g_011d18fc)
 // Advances the grab effect: checks the player's grab target and world, updates velocity/strength from input and settings, applies strength and charges cost.
 // @fnv 0x0082aad0
 // pdb: TelekinesisEffect::Update | TelekinesisEffect.obj | retail, vtable slot, high
@@ -609,58 +610,58 @@ extern Setting g_011d18fc;
 void TelekinesisEffect::UpdateGrabEffect(float delta)
 {
     ValueModifierEffect::Update(delta);
-    Target* grab = reinterpret_cast<Target*>(DAT_011dea3c->GetFloatAsUInt());
+    Target* grab = reinterpret_cast<Target*>(crt_pPlayer->GetFloatAsUInt());
     if (!grab->bhkUnaryAction_GetRigidBody())
     {
         Dispel(false);
         return;
     }
-    World* casterWorld = GetTelekinesisCaster(this) && PlayerCharacter_GetGrabObject(DAT_011dea3c)->FUN_008d6f30()
+    World* casterWorld = GetTelekinesisCaster(this) && PlayerCharacter_GetGrabObject(crt_pPlayer)->FUN_008d6f30()
                              ? reinterpret_cast<Ref*>(GetTelekinesisCaster(this))->GetReference()->FUN_008d6f30()->TESObjectCELL_GetbhkWorld()
                              : 0;
-    World* playerWorld = PlayerCharacter_GetGrabObject(DAT_011dea3c) && PlayerCharacter_GetGrabObject(DAT_011dea3c)->FUN_008d6f30()
-                             ? PlayerCharacter_GetGrabObject(DAT_011dea3c)->FUN_008d6f30()->TESObjectCELL_GetbhkWorld()
+    World* playerWorld = PlayerCharacter_GetGrabObject(crt_pPlayer) && PlayerCharacter_GetGrabObject(crt_pPlayer)->FUN_008d6f30()
+                             ? PlayerCharacter_GetGrabObject(crt_pPlayer)->FUN_008d6f30()->TESObjectCELL_GetbhkWorld()
                              : 0;
-    if (!grab || target != reinterpret_cast<TESObjectREFR*>(PlayerCharacter_GetGrabObject(DAT_011dea3c)) || GetField63C(DAT_011dea3c) != 3 ||
+    if (!grab || target != reinterpret_cast<TESObjectREFR*>(PlayerCharacter_GetGrabObject(crt_pPlayer)) || GetField63C(crt_pPlayer) != 3 ||
         casterWorld != playerWorld)
     {
         Dispel(false);
         return;
     }
-    if (DAT_011dea0c->Main_GetControls()->Controls_GetUserAction(6, 0) && DAT_011dea0c->Main_GetControls()->Controls_GetUserAction(4, 0))
+    if (appMain->Main_GetControls()->Controls_GetUserAction(6, 0) && appMain->Main_GetControls()->Controls_GetUserAction(4, 0))
     {
         if (velocity >
-            *originalRuntimeFloatSetting1168.Setting_Float_00403e20() + *originalRuntimeFloatSetting1169.Setting_Float_00403e20() * 0.1f)
+            *fMagicTelekinesisMoveBase.Setting_Float_2() + *originalRuntimeFloatSetting1169.Setting_Float_2() * 0.1f)
             released = true;
         Dispel(false);
     }
-    else if (DAT_011dea0c->Main_GetControls()->Controls_GetUserAction(4, 0))
+    else if (appMain->Main_GetControls()->Controls_GetUserAction(4, 0))
     {
-        if (velocity < *originalRuntimeFloatSetting1168.Setting_Float_00403e20())
-            velocity = *originalRuntimeFloatSetting1168.Setting_Float_00403e20();
-        velocity += *originalRuntimeFloatSetting1169.Setting_Float_00403e20() * delta;
-        if (velocity > *originalRuntimeFloatSetting1170.Setting_Float_00403e20())
-            velocity = *originalRuntimeFloatSetting1170.Setting_Float_00403e20();
+        if (velocity < *fMagicTelekinesisMoveBase.Setting_Float_2())
+            velocity = *fMagicTelekinesisMoveBase.Setting_Float_2();
+        velocity += *originalRuntimeFloatSetting1169.Setting_Float_2() * delta;
+        if (velocity > *originalRuntimeFloatSetting1170.Setting_Float_2())
+            velocity = *originalRuntimeFloatSetting1170.Setting_Float_2();
     }
-    else if (DAT_011dea0c->Main_GetControls()->Controls_GetUserAction(6, 0))
+    else if (appMain->Main_GetControls()->Controls_GetUserAction(6, 0))
     {
-        if (velocity > -*originalRuntimeFloatSetting1168.Setting_Float_00403e20())
-            velocity = -*originalRuntimeFloatSetting1168.Setting_Float_00403e20();
-        velocity -= *originalRuntimeFloatSetting1169.Setting_Float_00403e20() * delta;
-        if (velocity < -*originalRuntimeFloatSetting1170.Setting_Float_00403e20())
-            velocity = -*originalRuntimeFloatSetting1170.Setting_Float_00403e20();
+        if (velocity > -*fMagicTelekinesisMoveBase.Setting_Float_2())
+            velocity = -*fMagicTelekinesisMoveBase.Setting_Float_2();
+        velocity -= *originalRuntimeFloatSetting1169.Setting_Float_2() * delta;
+        if (velocity < -*originalRuntimeFloatSetting1170.Setting_Float_2())
+            velocity = -*originalRuntimeFloatSetting1170.Setting_Float_2();
     }
     else
         velocity = 0.0f;
-    strength = GetTelekinesisStrength(DAT_011dea3c);
+    strength = GetTelekinesisStrength(crt_pPlayer);
     strength += velocity * delta;
-    if (strength < *originalRuntimeFloatSetting1171.Setting_Float_00403e20())
-        strength = *originalRuntimeFloatSetting1171.Setting_Float_00403e20();
-    if (strength > *originalRuntimeFloatSetting1112.Setting_Float_00403e20() * GetFloatAtOffset1C() * *g_011d18fc.Setting_Float_00403e20())
-        strength = *originalRuntimeFloatSetting1112.Setting_Float_00403e20() * GetFloatAtOffset1C() * *g_011d18fc.Setting_Float_00403e20();
-    DAT_011dea3c->SetField644(strength);
+    if (strength < *originalRuntimeFloatSetting1171.Setting_Float_2())
+        strength = *originalRuntimeFloatSetting1171.Setting_Float_2();
+    if (strength > *fMagicUnitsPerFoot.Setting_Float_2() * GetFloatAtOffset1C() * *fMagicTelekinesiDistanceMult.Setting_Float_2())
+        strength = *fMagicUnitsPerFoot.Setting_Float_2() * GetFloatAtOffset1C() * *fMagicTelekinesiDistanceMult.Setting_Float_2();
+    crt_pPlayer->SetField644(strength);
     if (!skipCost)
-        DAT_011dea3c->PlayerCharacter_UpdateMouseSpring(delta);
+        crt_pPlayer->PlayerCharacter_UpdateMouseSpring(delta);
     skipCost = false;
 }
 

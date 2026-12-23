@@ -4,7 +4,7 @@
 
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp
-struct FUN_00dba680_cls
+struct hkDataClass_View10 // src: XBOX_RETAIL_PDB 0x82ab44e0 (confidence: medium) (old: FUN_00dba680_cls)
 {
     void* vtbl;
     void* p1;
@@ -119,7 +119,7 @@ struct S_00dba890_Impl
     virtual void v2();
     virtual S_00dba890_Vec Get(int i);
 };
-struct S_00dba890_Wrap
+struct hkDataObject_View12 // src: XBOX_RETAIL_PDB 0x82ab4898 (old: S_00dba890_Wrap)
 {
     S_00dba890_Impl* m_pClassImpl;
     S_00dba890_Vec Get_Thunk(int i);
@@ -140,7 +140,7 @@ struct DBA8C0Owner
 
     void InvokeVirtualMethod_00dba8c0(int a);
 };
-struct FUN_00dba980_cls
+struct hkDataObject_View10 // src: XBOX_RETAIL_PDB 0x82ab4a40 (confidence: medium) (old: FUN_00dba980_cls)
 {
     void* m_p00;
     bool hkDataObject_isNull() const;
@@ -160,7 +160,7 @@ struct FUN_00dba9c0_target
     virtual void unk28();
     virtual void Dispatch2c(void* arg);
 };
-struct FUN_00dba9c0_cls
+struct hkDataObject_Value_View // src: XBOX_DEBUG_PDB 0x8367c788 (old: FUN_00dba9c0_cls)
 {
     FUN_00dba9c0_target* target;
     void* payload;
@@ -327,11 +327,11 @@ struct S_00dbac90_Obj
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual void vf40(void* arg);
 };
@@ -365,16 +365,16 @@ struct ValueProvider
     virtual void v19();
     virtual void* CreateValue(void* source);
 };
-struct FUN_00dba760_cls
+struct hkDataObject_View6 // src: XBOX_RETAIL_PDB 0x82ab4658 (old: FUN_00dba760_cls)
 {
     void* value;
     void hkDataObject_hkDataObject(void* newValue);
 };
-struct FUN_00dbaca0_cls
+struct hkDataArray_Value_View // src: XBOX_DEBUG_PDB 0x8367ca50 (confidence: medium) (old: FUN_00dbaca0_cls)
 {
     ValueProvider* provider;
     void* source;
-    FUN_00dba760_cls* CreateValueInto(FUN_00dba760_cls* output);
+    hkDataObject_View6* CreateValueInto(hkDataObject_View6* output);
 };
 struct dbad00_Target
 {
@@ -510,7 +510,7 @@ struct DBAFB0Result
 
     DBAFB0Result(int value);
 };
-struct DBAFB0Handle
+struct BSOcclusionQuery_View2 // src: XBOX_RETAIL_PDB 0x821f03c0 (old: DBAFB0Handle)
 {
     DBAFB0Source* m_pObservedSource;
     int m_key;
@@ -595,11 +595,11 @@ struct RefObj
     unsigned short m_w06;
     int m_i08;
 };
-struct FUN_00dba780_cls
+struct hkDataObject_View7 // src: XBOX_DEBUG_PDB 0x8367c3c0 (old: FUN_00dba780_cls)
 {
     RefObj* m_pReference;
 
-    FUN_00dba780_cls* hkDataObject_ctor(FUN_00dba780_cls* o);
+    hkDataObject_View7* hkDataObject_ctor(hkDataObject_View7* o);
 };
 struct RefCountedObj
 {
@@ -639,7 +639,7 @@ class ValueSource
     virtual void v0();
     virtual FUN_00dba810_pair* v1(FUN_00dba810_pair* out);
 };
-struct FUN_00dba810_cls
+struct hkDataObject_View8 // src: XBOX_RETAIL_PDB 0x82ab4798 (old: FUN_00dba810_cls)
 {
     ValueSource* m_pSource;
 
@@ -652,10 +652,10 @@ struct VTarget
     virtual void v2() = 0;
     virtual void v3(void* a, void* b) = 0;
 };
-struct FUN_00dba870_cls
+struct hkDataObject_View9 // src: XBOX_RETAIL_PDB 0x82ab4858 (old: FUN_00dba870_cls)
 {
     VTarget* m_pFlagTarget;
-    void* __thiscall UpdateState_00dba870(void* a, void* b);
+    void* __thiscall hkDataObject_OperatorIndex(void* a, void* b);
 };
 struct FUN_00dba8b0_tgt
 {
@@ -752,10 +752,10 @@ struct FnvCpu_FUN_00dba910_CpuInterface
     virtual void slot0c();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dba910_CpuOwner
+struct hkDataObject_View11 // src: XBOX_RETAIL_PDB 0x82ab4978 (confidence: medium) (old: FnvCpu_FUN_00dba910_CpuOwner)
 {
     FnvCpu_FUN_00dba910_CpuInterface* target;
-    void ForwardCall_00dba910(int arg0);
+    void hkDataObject_hasMember(int arg0);
 };
 struct S_00dba990_Target
 {
@@ -801,7 +801,7 @@ struct FUN_00dba9d0_cls
 {
     InnerObj* m_00;
     void* m_04;
-    void* __thiscall GetWrappedDataObject(FUN_00dba760_cls* arg);
+    void* __thiscall GetWrappedDataObject(hkDataObject_View6* arg);
 };
 struct FUN_00dbaa30_target
 {
@@ -1304,7 +1304,7 @@ struct S_00dbaed0_Target
     virtual void v9();
     virtual void vfn28(int index, S_00dbaed0_Elem* e);
 };
-struct S_00dbaed0_Obj
+struct hkDataClass_View9 // src: XBOX_RETAIL_PDB 0x82ab51d8 (old: S_00dbaed0_Obj)
 {
     S_00dbaed0_Target* m_target;
     int ForwardCall_00dba730();
@@ -1433,7 +1433,7 @@ struct FUN_00dbac50_cls
     void __thiscall DispatchToVTableSlot8(int a1);
 };
 typedef void(__thiscall* Fnv299Dispatch)(Fnv299VTarget*, int);
-void __cdecl Object_DoNothing_00dba660();
+void __cdecl hkDataClass_Destructor();
 struct ObjectValue
 {
     void* object;
@@ -1486,13 +1486,13 @@ struct DB8000_Router
         return *m10;
     }
 };
-struct DB8000_Handle
+struct hkDataClass_View6 // src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium) (old: DB8000_Handle)
 {
     unsigned int m_00;
-    DB8000_Handle* SetField00(unsigned int value);
-    void Object_DoNothing_00dba660();
+    hkDataClass_View6* SetField00(unsigned int value);
+    void hkDataClass_Destructor();
 };
-struct DB8000_Ref
+struct hkDataObject_View // src: XBOX_RETAIL_PDB 0x82ab4658 (old: DB8000_Ref)
 {
     void* m_pRetainedObject;
     void hkDataObject_hkDataObject(void* p);
@@ -1531,7 +1531,7 @@ struct DB8000_Out
         m_iCapacityState = 0x80000000;
     }
 };
-typedef void(__cdecl* DB8000_Callback)(DB8000_Ref*);
+typedef void(__cdecl* DB8000_Callback)(hkDataObject_View*);
 struct DB8000_OpData
 {
     int m_00;
@@ -1555,7 +1555,7 @@ struct DB8000_Item
 };
 typedef hkArrayBase<DB8000_Item*> DB8000_ItemArray;
 extern int __cdecl hkString_strCmp(const char* a, const char* b);
-struct DB8000_Self
+struct hkDataWorldDict_View // src: XBOX_DEBUG_PDB 0x836a6b98 (old: DB8000_Self)
 {
     virtual void v0();
     virtual void v1();
@@ -1568,19 +1568,19 @@ struct DB8000_Self
     virtual void v8();
     virtual unsigned int vfn9(const char* name);
 
-    void hkDataWorldDict_renameClass(DB8000_Handle* klass, const char* newName);
-    void RenameClassMember(DB8000_Handle* klass, int oldName, int newName);
-    void addClassMember(DB8000_Handle* h, int name, int type, int typeName, int tupleCount);
-    void ProcessEntries_00dc7600(DB8000_Handle* klass, int name);
+    void hkDataWorldDict_renameClass(hkDataClass_View6* klass, const char* newName);
+    void RenameClassMember(hkDataClass_View6* klass, int oldName, int newName);
+    void addClassMember(hkDataClass_View6* h, int name, int type, int typeName, int tupleCount);
+    void hkDataWorldDict_removeClassMember(hkDataClass_View6* klass, int name);
     void InitAndRun(const char* name, DB8000_PtrArray* out);
-    void AssignRefCountedSlot(DB8000_Handle* klass, DB8000_Handle* parent);
+    void AssignRefCountedSlot(hkDataClass_View6* klass, hkDataClass_View6* parent);
     void CallWithReset(const char* name, DB8000_PtrArray* out);
-    void hkDataWorldDict_castObject(DB8000_Ref* obj, DB8000_Handle* castClass);
-    void ReleaseRef(DB8000_Handle* klass);
-    void hkDataWorldDict_setClassVersion(DB8000_Handle* klass, int newVersion);
+    void hkDataWorldDict_castObject(hkDataObject_View* obj, hkDataClass_View6* castClass);
+    void ReleaseRef(hkDataClass_View6* klass);
+    void hkDataWorldDict_setClassVersion(hkDataClass_View6* klass, int newVersion);
 };
-static int __cdecl applyPatchesFinally(DB8000_Self* self, DB8000_ItemArray* items);
-extern volatile DB8000_Self* g_db8000_self;
+static int __cdecl applyPatchesFinally(hkDataWorldDict_View* self, DB8000_ItemArray* items);
+extern volatile hkDataWorldDict_View* g_db8000_self;
 volatile DB8000_ItemArray* g_db8000_items;
 extern volatile int g_db8000_ret;
 void call_db8000();

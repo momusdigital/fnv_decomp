@@ -4,7 +4,7 @@
 #include "../../../../../../../../include/BSAudio.h"
 #include "../../../../../../../../include/hkBool.h"
 
-struct FUN_00e0a070
+struct hkpMoppDefaultSplitter_View5 // src: XBOX_RETAIL_PDB 0x82b13788 (old: FUN_00e0a070)
 {
     void* m_00;
     void* m_04;
@@ -21,7 +21,7 @@ struct FUN_00e0a070
 // @fnv 0x00e0a070
 // pdb: hkpMoppDefaultSplitter::releaseNode | hkpMoppDefaultSplitter.obj | debug, vtable slot, medium
 // pdb params: nodeToRelease
-void FUN_00e0a070::VisitNode(void* node)
+void hkpMoppDefaultSplitter_View5::VisitNode(void* node)
 {
     if (node)
     {
@@ -40,9 +40,9 @@ void FUN_00e0a070::VisitNode(void* node)
     }
 }
 
-extern "C" void* DAT_010ea610;
+extern "C" void* hkpMoppDefaultSplitter_vftable; // src: EXE 0x010ea610 (old: DAT_010ea610)
 
-struct FUN_00e09ba0
+struct hkpMoppDefaultSplitter_View3 // src: XBOX_RETAIL_PDB 0x82b131f8 (old: FUN_00e09ba0)
 {
     void* m_00;
     unsigned short m_04;
@@ -54,15 +54,16 @@ struct FUN_00e09ba0
     int m_18;
     int m_1c;
 
-    FUN_00e09ba0();
+    hkpMoppDefaultSplitter_View3();
 };
 
-// Initializes the object: sets m_06 to 1, points m_00 at DAT_010ea610, and zeroes m_10, m_14, m_18, m_1c, m_08 and m_0c.
+// Initializes the object: sets m_06 to 1, points m_00 at hkpMoppDefaultSplitter_vftable, and zeroes m_10, m_14, m_18, m_1c, m_08 and m_0c.
 // @fnv 0x00e09ba0
-FUN_00e09ba0::FUN_00e09ba0()
+// src: XBOX_RETAIL_PDB 0x82b131f8
+hkpMoppDefaultSplitter_View3::hkpMoppDefaultSplitter_View3()
 {
     m_06 = 1;
-    m_00 = &DAT_010ea610;
+    m_00 = &hkpMoppDefaultSplitter_vftable;
     m_10 = 0;
     m_14 = 0;
     m_18 = 0;
@@ -71,22 +72,22 @@ FUN_00e09ba0::FUN_00e09ba0()
     m_0c = 0;
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 // @fnv 0x00e09bd0
-// src: GUESS 0x00e09bd0 (confidence: low)
-void __fastcall Hkpmoppdefaultsplitter_UpdateState_00e09bd0(void* p, int)
+// src: XBOX_RETAIL_PDB 0x82b13230 (confidence: medium)
+void __fastcall hkpMoppDefaultSplitter_Destructor(void* p, int)
 {
-    *reinterpret_cast<void**>(p) = &DAT_0102e388;
+    *reinterpret_cast<void**>(p) = &hkBaseObject_vftable;
 }
 
-struct S_00e0a0a0
+struct hkpMoppDefaultSplitter_View7 // src: XBOX_RETAIL_PDB 0x82b137e0 (old: S_00e0a0a0)
 {
     int unk0, unk4, unk8, unkC, unk10, unk14, unk18, unk1C;
     int hkpMoppDefaultSplitter_getFreeNodes();
 };
 // @fnv 0x00e0a0a0
 // src: XBOX_PDB 0x00e0a0a0
-int S_00e0a0a0::hkpMoppDefaultSplitter_getFreeNodes()
+int hkpMoppDefaultSplitter_View7::hkpMoppDefaultSplitter_getFreeNodes()
 {
     return unk1C + unk14;
 }
@@ -158,7 +159,7 @@ class hkAxisHandlerE09F
     virtual void addRange(hkAxisE09F* pkAxis, int iAxis, int iMin, int iMax, int* piMinOut, int* piMaxOut) throw();
 };
 
-class FUN_00e09f80_class
+class hkpMoppDefaultSplitter_View // src: XBOX_RETAIL_PDB 0x82b12f00 (old: FUN_00e09f80_class)
 {
   public:
     int unk00;
@@ -184,7 +185,7 @@ class FUN_00e09f80_class
 // @fnv 0x00e09f80
 // pdb: hkpMoppDefaultSplitter::createTerminal | hkpMoppDefaultSplitter.obj | retail, object-file run extension, low
 // pdb params: parentNode, params
-hkNodeE09F* FUN_00e09f80_class::AllocateNode(int iOwner, hkRangeE09F* pkRange) throw()
+hkNodeE09F* hkpMoppDefaultSplitter_View::AllocateNode(int iOwner, hkRangeE09F* pkRange) throw()
 {
     hkNodeE09F* pkNode = m_kFreeListEntries;
     m_kFreeListEntries = pkNode->m_next;
@@ -283,10 +284,11 @@ template <typename T> inline void swapE0AB(T& kA, T& kB)
 
 // Sorts the range [iD, iH] of pArr in place by m_key using a Hoare-style quicksort with a middle pivot, recursing on the left part and looping on the right.
 // @fnv 0x00e0ab60
+// src: XBOX_RETAIL_PDB 0x82b14418
 // pdb: hkAlgorithm::quickSortRecursive<hkpMoppCompilerPrimitive,hkAlgorithm::less<hkpMoppCompilerPrimitive> > | hkpMoppDefaultSplitter.obj | retail, call graph, high
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str, zal
-void __cdecl QuickSortElements(SortElemE0AB* pArr, int d, int h, SortLessE0AB cmpLess)
+void __cdecl hkAlgorithm_quickSortRecursive_8(SortElemE0AB* pArr, int d, int h, SortLessE0AB cmpLess)
 {
 setRecursion:
     int i = d;
@@ -312,7 +314,7 @@ setRecursion:
     } while (i <= j);
 
     if (d < j)
-        QuickSortElements(pArr, d, j, cmpLess);
+        hkAlgorithm_quickSortRecursive_8(pArr, d, j, cmpLess);
     if (i < h)
     {
         d = i;
@@ -320,9 +322,9 @@ setRecursion:
     }
 }
 
-struct FUN_00e09bd0_Obj
+struct hkpMoppDefaultSplitter_View4 // src: XBOX_RETAIL_PDB 0x82b13230 (confidence: medium) (old: FUN_00e09bd0_Obj)
 {
-    void __thiscall Hkpmoppdefaultsplitter_UpdateState_00e09bd0();
+    void __thiscall hkpMoppDefaultSplitter_Destructor();
 };
 
 struct FUN_00e0ac80_Alloc
@@ -334,19 +336,19 @@ struct FUN_00e0ac80_Alloc
 
 BSAudio* __cdecl hkMemoryRouter_getInstance(void);
 
-struct FUN_00e0ac80_class
+struct hkpMoppDefaultSplitter_View6 // src: XBOX_DEBUG_PDB 0x836e7f90 (old: FUN_00e0ac80_class)
 {
     int unk00;
     unsigned short m_04;
 
-    FUN_00e0ac80_class* __thiscall Construct(int flags);
+    hkpMoppDefaultSplitter_View6* __thiscall Construct(int flags);
 };
 
 // @fnv 0x00e0ac80
 // pdb: hkpMoppDefaultSplitter::`scalar deleting destructor' | hkpMoppDefaultSplitter.obj | debug, vtable slot, medium
-FUN_00e0ac80_class* FUN_00e0ac80_class::Construct(int flags)
+hkpMoppDefaultSplitter_View6* hkpMoppDefaultSplitter_View6::Construct(int flags)
 {
-    reinterpret_cast<FUN_00e09bd0_Obj*>(this)->Hkpmoppdefaultsplitter_UpdateState_00e09bd0();
+    reinterpret_cast<hkpMoppDefaultSplitter_View4*>(this)->hkpMoppDefaultSplitter_Destructor();
 
     if (flags & 1)
     {
@@ -566,7 +568,7 @@ struct FUN_00e0a950_Src
     float unk68;
 };
 
-struct Cls_00e0a950
+struct hkpMoppDefaultSplitter_View2 // src: XBOX_RETAIL_PDB 0x82b14178 (old: Cls_00e0a950)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24;
@@ -581,7 +583,7 @@ struct Cls_00e0a950
 // pdb: hkpMoppDefaultSplitter::sortLeftAndRight | hkpMoppDefaultSplitter.obj | retail, upstream name already matches, high
 // pdb params: switchPosition, bestNode, depth, maxSplits, numSplits, beginUnsorted, endUnsorted, beginRight, beginMiddle
 // pdb locals: ef, negd, s
-void Cls_00e0a950::hkpMoppDefaultSplitter_sortLeftAndRight(int switchPosition, FUN_00e0a950_Src* bestNode, int depth, int* maxSplits, int* numSplits, FUN_00e0a950_E** beginUnsorted,
+void hkpMoppDefaultSplitter_View2::hkpMoppDefaultSplitter_sortLeftAndRight(int switchPosition, FUN_00e0a950_Src* bestNode, int depth, int* maxSplits, int* numSplits, FUN_00e0a950_E** beginUnsorted,
                                 FUN_00e0a950_E** endUnsorted, FUN_00e0a950_E** beginRight, FUN_00e0a950_E** beginMiddle)
 {
     switch (switchPosition)
@@ -730,13 +732,13 @@ struct SplitLess
 {
 };
 
-void QuickSortElements(SplitItem* pArr, int d, int h, SplitLess cmpLess);
+void hkAlgorithm_quickSortRecursive_8(SplitItem* pArr, int d, int h, SplitLess cmpLess);
 
 __forceinline void quickSortItems(SplitItem* items, int numItems, SplitLess cmpLess)
 {
     if (numItems > 1)
     {
-        QuickSortElements(items, 0, numItems - 1, cmpLess);
+        hkAlgorithm_quickSortRecursive_8(items, 0, numItems - 1, cmpLess);
     }
 }
 
@@ -1243,11 +1245,11 @@ void MatchOwner::hkpMoppDefaultSplitter_calculateMaxMinId(S00e098b0_Range* param
 }
 
 extern "C" __int64 __emul(int, int);
-void __cdecl QuickSortElements(SortElemE0AB* pArr, int d, int h, SortLessE0AB cmpLess);
+void __cdecl hkAlgorithm_quickSortRecursive_8(SortElemE0AB* pArr, int d, int h, SortLessE0AB cmpLess);
 inline void SortE0AC(SortElemE0AB* a, int n, SortLessE0AB c)
 {
     if (n > 1)
-        QuickSortElements(a, 0, n - 1, c);
+        hkAlgorithm_quickSortRecursive_8(a, 0, n - 1, c);
 }
 inline int CountE0AC(SortElemE0AB** b, SortElemE0AB** e)
 {

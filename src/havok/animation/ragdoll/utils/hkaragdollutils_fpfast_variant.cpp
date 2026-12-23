@@ -50,7 +50,7 @@ struct Obj
     char pad0[0xc];
     Inner* inner;
 };
-extern hkError* DAT_01268360;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 static bool _isConstraintSupported(Obj* constraint, bool warnIfNot) throw();
 void caller(Obj* obj);
 struct SpawnedAllocator
@@ -142,10 +142,10 @@ extern "C" const char DAT_010cbdec[];
 extern "C" const char DAT_010cbe00[];
 extern "C" const char DAT_010cbd34[];
 struct BSAudio;
-BSAudio* __cdecl _FUN_00c85750() throw();
+BSAudio* __cdecl hkMemoryRouter_getInstance_2() throw();
 static ScratchAllocator* scratchState() throw()
 {
-    return reinterpret_cast<ScratchAllocator*>(_FUN_00c85750());
+    return reinterpret_cast<ScratchAllocator*>(hkMemoryRouter_getInstance_2());
 }
 static int* reserveScratch(int bytes) throw()
 {
@@ -294,7 +294,7 @@ extern "C" int __cdecl hkaRagdollUtils_reorderForRagdoll(void* rigidBodies, void
         writeInt(writeInt(message.ProcessAndReturnValue_00cc01c0(DAT_010cbde0), nodeCount - 1)
             .ProcessAndReturnValue_00cc01c0(DAT_010cbdec), linkCount)
             .ProcessAndReturnValue_00cc01c0(DAT_010cbe00);
-        DAT_01268360->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), DAT_010cbd34, 0x144);
+        hkSingleton_s_instance_2->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), DAT_010cbd34, 0x144);
         return 1;
     }
     int nodeBytes;

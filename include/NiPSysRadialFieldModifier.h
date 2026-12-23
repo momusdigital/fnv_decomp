@@ -18,6 +18,6 @@ public:
     virtual void GetViewerStrings(NiViewerStringsArray* pkStrings);
     virtual void Update(float time, NiPSysData* data);
 
-    void LoadBinary_00c28760(NiStream& stream);
+    void NiPSysRadialFieldModifier_LoadBinary(NiStream& stream);
     void SaveBinary_00c27770(NiStream& stream);
 };

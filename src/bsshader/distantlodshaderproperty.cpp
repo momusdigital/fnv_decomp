@@ -90,10 +90,10 @@ struct S_A
     S_A();
     void Release()
     {
-        FUN_00b6f0b0();
+        BSTextureManager_Destructor();
         DAT_011f6238.Free(this);
     }
-    void FUN_00b6f0b0();
+    void BSTextureManager_Destructor();
     void BSTextureManager_PrecreateTextures(unsigned int apRenderer);
     static void* operator new(unsigned int n)
     {
@@ -305,21 +305,21 @@ struct S_B
     S_B();
     void Release()
     {
-        FUN_00b97690();
+        ImageSpaceManager_Destructor();
         DAT_011f6238.Free(this);
     }
-    void FUN_00b97690();
+    void ImageSpaceManager_Destructor();
     static void* operator new(unsigned int n)
     {
         return DAT_011f6238.Alloc(n);
     }
 };
 
-extern unsigned char DAT_011f91c6;
-extern S_A* DAT_011f91a8;
-extern S_B* DAT_011f91ac;
-extern unsigned int DAT_011f91e0;
-extern unsigned int DAT_011f9508;
+extern unsigned char BSShaderManager_bInitialized; // src: XBOX_RETAIL_PDB 0x83091f87 (confidence: medium) (old: DAT_011f91c6)
+extern S_A* BSShaderManager_pTextureManager; // src: XBOX_RETAIL_PDB 0x83091f68 (old: DAT_011f91a8)
+extern S_B* BSShaderManager_pImageSpaceManager; // src: XBOX_RETAIL_PDB 0x83091f6c (old: DAT_011f91ac)
+extern unsigned int BSShaderManager_pCurrentRenderPass; // src: XBOX_RETAIL_PDB 0x83091fa0 (old: DAT_011f91e0)
+extern unsigned int BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 
 void BSShaderManager_Initialize();
 void ClearAllCachedStates();
@@ -332,7 +332,7 @@ void ClearRefObject();
 // pdb: BSShaderManager::Reinitialize | BSShaderManager.obj | debug, upstream name already matches, high
 void BSShaderManager_Reinitialize()
 {
-    if (DAT_011f91c6 == 0)
+    if (BSShaderManager_bInitialized == 0)
     {
         BSShaderManager_Initialize();
         return;
@@ -343,26 +343,26 @@ void BSShaderManager_Reinitialize()
     BoltShader_Free();
     ClearRefObject();
 
-    if (DAT_011f91ac != 0)
+    if (BSShaderManager_pImageSpaceManager != 0)
     {
-        DAT_011f91ac->Release();
-        DAT_011f91ac = 0;
+        BSShaderManager_pImageSpaceManager->Release();
+        BSShaderManager_pImageSpaceManager = 0;
     }
-    if (DAT_011f91a8 != 0)
+    if (BSShaderManager_pTextureManager != 0)
     {
-        DAT_011f91a8->Release();
-        DAT_011f91a8 = 0;
-    }
-
-    DAT_011f91e0 = 0;
-    DAT_011f91a8 = new S_A;
-
-    if (DAT_011f9508 != 0)
-    {
-        DAT_011f91ac = new S_B;
+        BSShaderManager_pTextureManager->Release();
+        BSShaderManager_pTextureManager = 0;
     }
 
-    DAT_011f91a8->BSTextureManager_PrecreateTextures(DAT_011f9508);
+    BSShaderManager_pCurrentRenderPass = 0;
+    BSShaderManager_pTextureManager = new S_A;
+
+    if (BSShaderManager_pRenderer != 0)
+    {
+        BSShaderManager_pImageSpaceManager = new S_B;
+    }
+
+    BSShaderManager_pTextureManager->BSTextureManager_PrecreateTextures(BSShaderManager_pRenderer);
 }
 
 extern unsigned int DAT_011f9640;
@@ -378,7 +378,7 @@ struct DistantlodshaderpropertyListNodeView
 struct KeyedList
 {
     DistantlodshaderpropertyListNodeView* first;
-    void __thiscall AllocateStorage_00b584e0(unsigned int* key);
+    void __thiscall NiTPointerListBase_AddTail_2(unsigned int* key);
     bool Find(const unsigned int& k, DistantlodshaderpropertyListNodeView** out)
     {
         DistantlodshaderpropertyListNodeView* n = first;
@@ -479,7 +479,7 @@ struct Obj3
 };
 
 unsigned short __cdecl DistantLODShaderProperty_GetDistantLODGroup(ObjA4* a4, void* a1, FnvOwner** out, Obj3* a3);
-ObjR* __stdcall Object_GetOrCreateRenderItemCache(void* v, FnvOwner** out);
+ObjR* __stdcall DistantLODShaderProperty_GetDistantLODMap(void* v, FnvOwner** out);
 
 // Passes Vec4 values assembled from a5 and a6 to the located object, then inserts key when absent from its KeyedList.
 // @fnv 0x00b59ae0
@@ -521,14 +521,14 @@ void __cdecl DistantLODShaderProperty_AddDistantLOD(void* aiCellChunk, unsigned 
 
     apDistantLODNode->v47();
     pOwner = 0;
-    ObjR* r = Object_GetOrCreateRenderItemCache(apDistantLODParam->m_08, &pOwner);
+    ObjR* r = DistantLODShaderProperty_GetDistantLODMap(apDistantLODParam->m_08, &pOwner);
     r->FUN_00a53c30();
 
     KeyedList* pKeyedList = &pOwner->m_1c;
     DistantlodshaderpropertyListNodeView* node;
     if (!pKeyedList->Find(aiCellKey, &node) || node == 0)
     {
-        pKeyedList->AllocateStorage_00b584e0(&aiCellKey);
+        pKeyedList->NiTPointerListBase_AddTail_2(&aiCellKey);
     }
 }
 
@@ -574,36 +574,36 @@ struct S_00b6f0b0_Node
     S_00b6f0b0_Node* prev;
     S_00b6f0b0_Ptr* item;
 };
-struct S_00b6f0b0_Lock
+struct BSSpinLock_View15 // src: XBOX_RETAIL_PDB 0x8221c6e0 (old: S_00b6f0b0_Lock)
 {
     int owner;
     void BSSpinLock_Lock(const char* s) throw();
 };
-extern S_00b6f0b0_Lock DAT_011c5f80;
-extern S_00b6f0b0_Node* DAT_011c5f58;
+extern BSSpinLock_View15 NiTAbstractPoolAllocator_ms_kSpinLock_View; // src: XBOX_RETAIL_PDB 0x8306350c (old: DAT_011c5f80)
+extern S_00b6f0b0_Node* NiTAbstractPoolAllocator_ms_pkFreeMem; // src: XBOX_RETAIL_PDB 0x83063518 (old: DAT_011c5f58)
 extern int DAT_011c5f84;
-extern char DAT_011a2fe4;
-extern int DAT_011f4748;
+extern char g_bRunningEditor; // src: XBOX_RETAIL_PDB 0x83029bb4 (confidence: medium) (old: DAT_011a2fe4)
+extern int NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 
 struct S_ReturnPtr
 {
     NiRefObject* object;
 };
-struct S_00b6f0b0_ListA
+struct NiTPointerListBase_View12 // src: XBOX_RETAIL_PDB 0x8289fe68 (old: S_00b6f0b0_ListA)
 {
     int head;
     int tail;
     unsigned int count;
     void PopBack(S_ReturnPtr& result) throw();
-    ~S_00b6f0b0_ListA();  // FUN_00e74d40
+    ~NiTPointerListBase_View12();  // FUN_00e74d40
 };
-struct S_00b6f0b0_ListE
+struct NiTPointerListBase_View13 // src: XBOX_RETAIL_PDB 0x8289fdc0 (old: S_00b6f0b0_ListE)
 {
     int head;
     int tail;
     unsigned int count;
     S_00b6f0b0_Ptr PopFront() throw();
-    ~S_00b6f0b0_ListE();  // FUN_00b5c7c0
+    ~NiTPointerListBase_View13();  // FUN_00b5c7c0
 };
 struct S_00b6f0b0_ListC
 {
@@ -612,29 +612,30 @@ struct S_00b6f0b0_ListC
     unsigned int count;
     ~S_00b6f0b0_ListC() throw();  // FUN_00b71300
 };
-struct S_00b6f0b0_Base
+struct BSTextureManager_View9 // src: XBOX_RETAIL_PDB 0x8224c5e0 (old: S_00b6f0b0_Base)
 {
-    void ResizeActivePool(int a, int b) throw();
+    void BSTextureManager_SetFrustumShadowTextureCount(int a, int b) throw();
 };
 
-struct FUN_00b6f0b0 : S_00b6f0b0_Base
+struct BSTextureManager_View6 : BSTextureManager_View9 // src: XBOX_RETAIL_PDB 0x828a7588 (old: FUN_00b6f0b0)
 {
-    S_00b6f0b0_ListE m0[5];
-    S_00b6f0b0_ListE m3c[5];
+    NiTPointerListBase_View13 m0[5];
+    NiTPointerListBase_View13 m3c[5];
     S_00b6f0b0_ListC m78;
     S_00b6f0b0_ListC m84;
-    S_00b6f0b0_ListA m90;
-    S_00b6f0b0_ListA m9c;
+    NiTPointerListBase_View12 m90;
+    NiTPointerListBase_View12 m9c;
     S_00b6f0b0_Ptr ma8;
     S_00b6f0b0_Ptr mac;
-    ~FUN_00b6f0b0();
+    ~BSTextureManager_View6();
 };
 
 // Releases container references, recycles nodes from m84 and m78, and clears ma8 and mac.
 // @fnv 0x00b6f0b0
+// src: XBOX_RETAIL_PDB 0x828a7588
 // pdb: BSTextureManager::~BSTextureManager | BSTextureManager.obj | retail, call graph, medium
 // pdb locals: ptexData, i
-FUN_00b6f0b0::~FUN_00b6f0b0()
+BSTextureManager_View6::~BSTextureManager_View6()
 {
     S_ReturnPtr result90;
     {
@@ -663,17 +664,17 @@ FUN_00b6f0b0::~FUN_00b6f0b0()
         else
             m84.tail = 0;
         node->item = 0;
-        DAT_011c5f80.BSSpinLock_Lock(0);
+        NiTAbstractPoolAllocator_ms_kSpinLock_View.BSSpinLock_Lock(0);
         node->prev = 0;
-        node->next = DAT_011c5f58;
+        node->next = NiTAbstractPoolAllocator_ms_pkFreeMem;
         if (--DAT_011c5f84 == 0)
         {
-            DAT_011c5f58 = node;
-            DAT_011c5f80.owner = 0;
+            NiTAbstractPoolAllocator_ms_pkFreeMem = node;
+            NiTAbstractPoolAllocator_ms_kSpinLock_View.owner = 0;
         }
         else
         {
-            DAT_011c5f58 = node;
+            NiTAbstractPoolAllocator_ms_pkFreeMem = node;
         }
         m84.count--;
         delete slot;
@@ -690,24 +691,24 @@ FUN_00b6f0b0::~FUN_00b6f0b0()
         else
             m78.tail = 0;
         node->item = 0;
-        DAT_011c5f80.BSSpinLock_Lock(0);
+        NiTAbstractPoolAllocator_ms_kSpinLock_View.BSSpinLock_Lock(0);
         node->prev = 0;
-        node->next = DAT_011c5f58;
+        node->next = NiTAbstractPoolAllocator_ms_pkFreeMem;
         if (--DAT_011c5f84 == 0)
         {
-            DAT_011c5f58 = node;
-            DAT_011c5f80.owner = 0;
+            NiTAbstractPoolAllocator_ms_pkFreeMem = node;
+            NiTAbstractPoolAllocator_ms_kSpinLock_View.owner = 0;
         }
         else
         {
-            DAT_011c5f58 = node;
+            NiTAbstractPoolAllocator_ms_pkFreeMem = node;
         }
         m78.count--;
         delete slot;
     }
 
-    if (DAT_011a2fe4 == 0)
-        ResizeActivePool(DAT_011f4748, 0);
+    if (g_bRunningEditor == 0)
+        BSTextureManager_SetFrustumShadowTextureCount(NiRenderer_ms_pkRenderer, 0);
     for (int i = 0; i < 5; i++)
     {
         while (m0[i].count)
@@ -739,11 +740,11 @@ inline NiAlphaProperty::NiAlphaProperty()
     m_ucAlphaTestRef = 0;
 }
 
-extern NiRTTI g_011f4a20, g_011f4a88, g_011f4a70, g_011f4aa0;
+extern NiRTTI NiTriStrips_ms_RTTI, NiTriShapeData_ms_RTTI, NiTriStripsData_ms_RTTI_View, NiBillboardNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310608c (old: g_011f4a20)
 
-extern int DAT_011f91c0;
+extern int BSShaderManager_eShaderLevel; // src: XBOX_RETAIL_PDB 0x83091f80 (old: DAT_011f91c0)
 
-extern volatile long DAT_011f4400;
+extern volatile long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
@@ -751,7 +752,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 
 inline NiRefObject::NiRefObject() : m_uiRefCount(0)
 {
-    InterlockedIncrement(&DAT_011f4400);
+    InterlockedIncrement(&NiRefObject_ms_uiObjects);
 }
 
 template <class T> struct Ref
@@ -956,7 +957,7 @@ struct Scene : NiObject
 
     GeometryData* data;
 
-    NiProperty* FUN_00a59d30(int);
+    NiProperty* NiAVObject_GetProperty(int);
 
     void NiAVObject_RemoveProperty(unsigned int);
 };
@@ -1013,12 +1014,12 @@ struct Cache
 
     unsigned int size;
 
-    bool FUN_00e92760(void*, Ref<Resource>*);
+    bool NiTMapBase_GetAt_2(void*, Ref<Resource>*);
 
     void InsertOrAssign(void*, Ref<Resource>);
 };
 
-bool Cache::FUN_00e92760(void* key, Ref<Resource>* val)
+bool Cache::NiTMapBase_GetAt_2(void* key, Ref<Resource>* val)
 {
 
     CacheEntry* entry = buckets[Hash(key)];
@@ -1038,7 +1039,7 @@ bool Cache::FUN_00e92760(void* key, Ref<Resource>* val)
     return false;
 }
 
-Cache* GetNiTStringMap();
+Cache* DistantLODShaderProperty_GetCachedGeometryMap();
 
 struct Input
 {
@@ -1128,7 +1129,7 @@ __forceinline bool IsKindOfType(NiObject* p, const NiRTTI* type)
 Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* apDistantLODParam)
 {
 
-    if (DAT_011f91c0 == 0)
+    if (BSShaderManager_eShaderLevel == 0)
         return 0;
 
     Scene* geometry = 0;
@@ -1140,7 +1141,7 @@ Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* apDistantLOD
 
     Ref<Resource> cachedResource;
 
-    if (!GetNiTStringMap()->FUN_00e92760(apDistantLODParam->key, &cachedResource))
+    if (!DistantLODShaderProperty_GetCachedGeometryMap()->NiTMapBase_GetAt_2(apDistantLODParam->key, &cachedResource))
     {
 
         if (!apDistantLODParam->scene && apDistantLODParam->path && stream.BSStream_Load(apDistantLODParam->path, false))
@@ -1184,12 +1185,12 @@ Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* apDistantLOD
                 if (geometry == 0)
                     stripShape = 0;
                 else
-                    stripShape = geometry->DynamicCast(&g_011f4a20);
+                    stripShape = geometry->DynamicCast(&NiTriStrips_ms_RTTI);
 
                 unsigned short vertexCount = 0;
 
                 unsigned short instances;
-                if (DAT_011f91c0 >= 2)
+                if (BSShaderManager_eShaderLevel >= 2)
                     instances = 228;
                 else
                     instances = 80;
@@ -1216,7 +1217,7 @@ Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* apDistantLOD
                     if (geometry->data == 0)
                         source = 0;
                     else
-                        source = (NiTriShapeData*)geometry->data->DynamicCast(&g_011f4a88);
+                        source = (NiTriShapeData*)geometry->data->DynamicCast(&NiTriShapeData_ms_RTTI);
 
                     NiPoint3* srcPositions;
 
@@ -1316,7 +1317,7 @@ Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* apDistantLOD
                     if (geometry->data == 0)
                         source = 0;
                     else
-                        source = (GeometryData*)geometry->data->DynamicCast(&g_011f4a70);
+                        source = (GeometryData*)geometry->data->DynamicCast(&NiTriStripsData_ms_RTTI_View);
 
                     NiPoint3* srcPositions = source->positions;
 
@@ -1417,10 +1418,10 @@ Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* apDistantLOD
 
                 Ref<NiProperty> texture;
 
-                if (geometry->FUN_00a59d30(3) && ((ShaderProperty*)geometry->FUN_00a59d30(3))->IsTree())
+                if (geometry->NiAVObject_GetProperty(3) && ((ShaderProperty*)geometry->NiAVObject_GetProperty(3))->IsTree())
                 {
 
-                    NiProperty* shader = geometry->FUN_00a59d30(3);
+                    NiProperty* shader = geometry->NiAVObject_GetProperty(3);
 
                     if (shader)
                         texture = GetShaderTexture(shader, 0, 0);
@@ -1442,7 +1443,7 @@ Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* apDistantLOD
 
                 opaqueAlpha->m_ucAlphaTestRef = 0;
 
-                NiProperty* extraProperty = geometry->FUN_00a59d30(4);
+                NiProperty* extraProperty = geometry->NiAVObject_GetProperty(4);
 
                 Bound bound = geometry->data->GetBound();
 
@@ -1476,14 +1477,14 @@ Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* apDistantLOD
 
                 if (scene)
                 {
-                    bool hasNodeType = IsKindOfType(scene, &g_011f4aa0);
+                    bool hasNodeType = IsKindOfType(scene, &NiBillboardNode_ms_RTTI);
                     Scene* matchingNode = hasNodeType ? scene : 0;
 
                     if (matchingNode)
                         cachedResource->node = true;
                 }
 
-                GetNiTStringMap()->InsertOrAssign(apDistantLODParam->key, cachedResource);
+                DistantLODShaderProperty_GetCachedGeometryMap()->InsertOrAssign(apDistantLODParam->key, cachedResource);
             }
         }
     }

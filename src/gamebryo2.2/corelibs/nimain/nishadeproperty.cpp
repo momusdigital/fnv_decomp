@@ -7,7 +7,7 @@
 #include "../../../../include/NiProperty.h"
 #include "../../../../include/NiShadeProperty.h"
 
-extern int DAT_0109e274;
+extern int NiShadeProperty_vftable; // src: EXE 0x0109e274 (old: DAT_0109e274)
 
 // @fnv 0x00a814e0
 // pdb: NiShadeProperty::CreateObject | NiShadeProperty.obj | retail, upstream name already matches, high
@@ -19,7 +19,7 @@ NiObject* NiShadeProperty::CreateObject()
     {
         node->NiProperty::NiProperty();
         node->m_uFlags = 1;
-        *(void**)node = &DAT_0109e274;
+        *(void**)node = &NiShadeProperty_vftable;
         node->iShaderPropertyType = -1;
         return node;
     }
@@ -31,17 +31,17 @@ inline void* __cdecl operator new(unsigned int, void* p)
     return p;
 }
 // @fnv 0x00a81480
-// src: XBOX_PDB 0x00a81480
+// src: XBOX_RETAIL_PDB 0x82c14f40 (was XBOX_PDB)
 // pdb: NiShadeProperty::CreateClone | NiShadeProperty.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiObject* NiShadeProperty::CreateClone_00a81480(CloningProcess& kCloning)
+NiObject* NiShadeProperty::NiShadeProperty_CreateClone(CloningProcess& kCloning)
 {
     NiShadeProperty* pkObject = (NiShadeProperty*)NiProperty::operator new(32);
     if (pkObject)
     {
         ::new (pkObject) NiProperty();
-        *(void**)pkObject = (void*)&DAT_0109e274;
+        *(void**)pkObject = (void*)&NiShadeProperty_vftable;
         pkObject->iShaderPropertyType = -1;
         pkObject->m_uFlags = 1;
     }
@@ -155,7 +155,7 @@ void __cdecl NiShadeProperty__SDMInit()
     {
         replacement = static_cast<NiShadeProperty*>(allocation);
         replacement->NiProperty::NiProperty();
-        *(void**)replacement = &DAT_0109e274;
+        *(void**)replacement = &NiShadeProperty_vftable;
         replacement->iShaderPropertyType = -1;
         replacement->m_uFlags = 1;
     }
@@ -183,7 +183,7 @@ void NiShadeProperty__SDMShutdown()
 }
 }  // namespace fnv_00a81590
 
-extern void* DAT_011f5ae0;
+extern void* NiShadeProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107150 (old: DAT_011f5ae0)
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
 void* __cdecl NiGetViewerString(const char* pcPrefix, bool bValue);
 struct NiArr
@@ -194,13 +194,13 @@ struct NiArr
     unsigned short m_0a;
     unsigned short m_0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
+    void NiTArray_SetSize_2(unsigned int n);
     void FUN_0096ae90(unsigned int idx, void** out);
     void Add(void* x)
     {
         unsigned int i = m_0a;
         if (i >= m_08)
-            FUN_0096ad30(i + m_0e);
+            NiTArray_SetSize_2(i + m_0e);
         FUN_0096ae90(i, &x);
     }
 };
@@ -211,7 +211,7 @@ void NiShadeProperty::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     NiArr* a = reinterpret_cast<NiArr*>(pkStrings);
     reinterpret_cast<PropertyRoutines*>(this)->GetViewerStrings(a);
-    a->Add(NiViewerStrings_NiGetViewerString_Title(DAT_011f5ae0));
+    a->Add(NiViewerStrings_NiGetViewerString_Title(NiShadeProperty_ms_RTTI));
     bool b = (m_uFlags & 1) != 0;
     a->Add(NiGetViewerString("m_bSmooth", b));
 }

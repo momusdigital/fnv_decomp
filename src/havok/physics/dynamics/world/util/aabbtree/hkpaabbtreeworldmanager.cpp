@@ -99,13 +99,14 @@ void hkpAabbTreeWorldManager_gatherCollidablesFromWorld(hkArray<hkpCollidable*>*
 
 extern int DAT_010ccfac;
 void __cdecl Deallocate(void*);
-struct FUN_00d0a150 {
+struct hkAabbTreeQueryUtils_Collector_View { // src: XBOX_RETAIL_PDB 0x829e9638 (old: FUN_00d0a150)
     int* p;
-    FUN_00d0a150(bool b);
+    hkAabbTreeQueryUtils_Collector_View(bool b);
 };
 // @fnv 0x00d0a150
+// src: XBOX_RETAIL_PDB 0x829e9638
 // pdb: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::Collector::`scalar deleting destructor' | hkpAabbTreeWorldManager.obj | retail, vtable slot, high
-FUN_00d0a150::FUN_00d0a150(bool abFree)
+hkAabbTreeQueryUtils_Collector_View::hkAabbTreeQueryUtils_Collector_View(bool abFree)
 {
     p = &DAT_010ccfac;
     if (abFree & 1) Deallocate(this);
@@ -115,7 +116,7 @@ extern int DAT_010ccfa0;
 extern int DAT_010ccfac;
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_00d0a1a0 {
+struct hkpAabbTreeWorldLinearCaster { // src: XBOX_RETAIL_PDB 0x829e96e8 (old: FUN_00d0a1a0)
     int* a;
     int* b;
     int __thiscall Init(int p);
@@ -124,7 +125,7 @@ struct FUN_00d0a1a0 {
 // Sets a and b to the addresses of two globals, frees this if p has bit 0 set, and returns this.
 // @fnv 0x00d0a1a0
 // pdb: hkpAabbTreeWorldLinearCaster<hkAabbTreeData::hkAabbTreeAabb16>::`scalar deleting destructor' | hkpAabbTreeWorldManager.obj | retail, vtable slot, high
-int __thiscall FUN_00d0a1a0::Init(int aiFlags)
+int __thiscall hkpAabbTreeWorldLinearCaster::Init(int aiFlags)
 {
     b = &DAT_010ccfac;
     a = &DAT_010ccfa0;
@@ -153,23 +154,23 @@ void __thiscall FUN_00d08550_Class::hkpAabbTreeWorldManager_setTreeIsClean()
     ((HashEntryTable*)((char*)this + 0x50))->clear();
 }
 
-struct FUN_00d08560_class {
+struct hkpAabbTreeWorldManager_View8 { // src: XBOX_RETAIL_PDB 0x829e7268 (confidence: medium) (old: FUN_00d08560_class)
     void __thiscall hkpAabbTreeWorldManager_reset();
 };
 // @fnv 0x00d08560
 // src: HAVOK_LIB 0x00d08560
-void __thiscall FUN_00d08560_class::hkpAabbTreeWorldManager_reset()
+void __thiscall hkpAabbTreeWorldManager_View8::hkpAabbTreeWorldManager_reset()
 {
     *(int*)((char*)this + 0x48) = 0;
     *(char*)((char*)this + 0x2c) = 0;
     *(char*)((char*)this + 0x69) = 0;
 }
 
-struct FUN_00d08940_class {
+struct hkpAabbTreeWorldManager_View10 { // src: XBOX_RETAIL_PDB 0x829e77b0 (old: FUN_00d08940_class)
     void __thiscall hkpAabbTreeWorldManager_queueActivated(void* c);
 };
 
-struct FUN_00d08a40_class {
+struct hkpAabbTreeWorldManager_View12 { // src: XBOX_RETAIL_PDB 0x829e7950 (old: FUN_00d08a40_class)
     char pad0[8];
     char m_flag8;
     char pad9[0x43];
@@ -182,7 +183,7 @@ struct FUN_00d08a40_class {
 // @fnv 0x00d08a40
 // pdb: hkpAabbTreeWorldManager::islandActivatedCallback | hkpAabbTreeWorldManager.obj | retail, vtable slot, high
 // pdb params: island
-void FUN_00d08a40_class::ProcessFlaggedEntries(void* island)
+void hkpAabbTreeWorldManager_View12::ProcessFlaggedEntries(void* island)
 {
     if (m_flag8)
     {
@@ -195,13 +196,13 @@ void FUN_00d08a40_class::ProcessFlaggedEntries(void* island)
             char* e = (char*)((int*)p[0x48/4])[i];
             e += 0x10;
             if (e[0x18] == 1)
-                ((FUN_00d08940_class*)((char*)this - 0x1c))->hkpAabbTreeWorldManager_queueActivated(e);
+                ((hkpAabbTreeWorldManager_View10*)((char*)this - 0x1c))->hkpAabbTreeWorldManager_queueActivated(e);
         }
     }
 }
 
-struct FUN_00cd2a00_class {
-    void __thiscall GetValue_00cd2a00();
+struct hkpWorldObject_View13 { // src: XBOX_RETAIL_PDB 0x829ad178 (old: FUN_00cd2a00_class)
+    void __thiscall getTreeData();
 };
 
 // @fnv 0x00d083e0
@@ -210,27 +211,27 @@ struct FUN_00cd2a00_class {
 // pdb params: collidable
 void __stdcall hkpAabbTreeWorldManager_getNodeIdx(void* collidable)
 {
-    FUN_00cd2a00_class* p = reinterpret_cast<FUN_00cd2a00_class*>(
+    hkpWorldObject_View13* p = reinterpret_cast<hkpWorldObject_View13*>(
         reinterpret_cast<char*>(collidable) + reinterpret_cast<signed char*>(collidable)[0x10]);
-    p->GetValue_00cd2a00();
+    p->getTreeData();
 }
 
-struct FUN_00d08a90_class {
+struct hkpAabbTreeWorldManager_View13 { // src: XBOX_RETAIL_PDB 0x829e7a00 (old: FUN_00d08a90_class)
     void __thiscall hkpAabbTreeWorldManager_inactiveEntityMovedCallback(void* arg);
 };
 // @fnv 0x00d08a90
 // src: HAVOK_LIB 0x00d08a90
-void FUN_00d08a90_class::hkpAabbTreeWorldManager_inactiveEntityMovedCallback(void* arg)
+void hkpAabbTreeWorldManager_View13::hkpAabbTreeWorldManager_inactiveEntityMovedCallback(void* arg)
 {
     if (((char*)this)[4]) {
         arg = (char*)arg + 0x10;
         ((char*)this)[0x49] = 1;
         ((char*)this)[0x48] = 0;
-        ((FUN_00d08940_class*)((char*)this - 0x20))->hkpAabbTreeWorldManager_queueActivated(arg);
+        ((hkpAabbTreeWorldManager_View10*)((char*)this - 0x20))->hkpAabbTreeWorldManager_queueActivated(arg);
     }
 }
 
-struct FUN_00d08fb0_Class {
+struct hkpAabbTreeWorldManager_View3 { // src: XBOX_RETAIL_PDB 0x829e7d48 (old: FUN_00d08fb0_Class)
     char pad[0x54];
     char m_54;
     char m_55;
@@ -239,16 +240,16 @@ struct FUN_00d08fb0_Class {
 };
 // @fnv 0x00d08fb0
 // src: HAVOK_LIB 0x00d08fb0
-void __thiscall FUN_00d08fb0_Class::hkpAabbTreeWorldManager_entityAddedCallback(char* arg)
+void __thiscall hkpAabbTreeWorldManager_View3::hkpAabbTreeWorldManager_entityAddedCallback(char* arg)
 {
     arg += 0x10;
     m_55 = 1;
     m_54 = 0;
-    ((FUN_00d08fb0_Class*)((char*)this - 0x14))->hkpAabbTreeWorldManager_pushBackToActiveList(arg);
+    ((hkpAabbTreeWorldManager_View3*)((char*)this - 0x14))->hkpAabbTreeWorldManager_pushBackToActiveList(arg);
 }
 
 void __cdecl hkpAabbTreeWorldManager_pushBackToActiveList(void* self, int a);
-struct FUN_00d08fd0_class {
+struct hkpAabbTreeWorldManager_View4 { // src: XBOX_RETAIL_PDB 0x829e7d48 (old: FUN_00d08fd0_class)
     char pad[0x50];
     char m_50;
     char m_51;
@@ -257,21 +258,21 @@ struct FUN_00d08fd0_class {
 };
 // @fnv 0x00d08fd0
 // src: HAVOK_LIB 0x00d08fd0
-void __thiscall FUN_00d08fd0_class::hkpAabbTreeWorldManager_phantomAddedCallback(int a)
+void __thiscall hkpAabbTreeWorldManager_View4::hkpAabbTreeWorldManager_phantomAddedCallback(int a)
 {
     m_51 = 1;
     m_50 = 0;
-    ((FUN_00d08fd0_class*)((char*)this - 0x18))->hkpAabbTreeWorldManager_pushBackToActiveList(a + 0x10);
+    ((hkpAabbTreeWorldManager_View4*)((char*)this - 0x18))->hkpAabbTreeWorldManager_pushBackToActiveList(a + 0x10);
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_00d0a130 {
+struct hkAabbTreeQueryUtils_Collector { // src: XBOX_RETAIL_PDB 0x829e95f0 (old: FUN_00d0a130)
     void* p;
     void* __thiscall Set(char b);
 };
 // @fnv 0x00d0a130
 // pdb: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned short>::Collector::`scalar deleting destructor' | hkpAabbTreeWorldManager.obj | retail, vtable slot, high
-void* FUN_00d0a130::Set(char abFree)
+void* hkAabbTreeQueryUtils_Collector::Set(char abFree)
 {
     p = &DAT_010ccfa0;
     if (abFree & 1)
@@ -378,14 +379,14 @@ void __thiscall FUN_00d0a1f0_Class::hkpAabbTreeWorldManager_setUpToDate(unsigned
 void __stdcall nullsub_62(int) {
 }
 
-struct FUN_00cd29f0_cls {
+struct hkpWorldObject_View12 { // src: XBOX_RETAIL_PDB 0x829ad170 (old: FUN_00cd29f0_cls)
     void hkpWorldObject_setTreeData(int iValue);
 };
 
 // @fnv 0x00d08400
 __declspec(noinline) void __cdecl DispatchToOffsetTarget(hkpCollidable* pkObject, unsigned short usValue)
 {
-    reinterpret_cast<FUN_00cd29f0_cls*>(reinterpret_cast<char*>(pkObject) + pkObject->m_ownerOffset)->hkpWorldObject_setTreeData(usValue);
+    reinterpret_cast<hkpWorldObject_View12*>(reinterpret_cast<char*>(pkObject) + pkObject->m_ownerOffset)->hkpWorldObject_setTreeData(usValue);
 }
 
 
@@ -410,7 +411,7 @@ public:
     virtual float processLeaf() throw();
 };
 
-class FUN_00d9a040 : public hkpRayCastCollectorBaseD084, public hkpTreeCastCallbackD084 {
+class hkpAabbTreeCollidableRaycaster_View : public hkpRayCastCollectorBaseD084, public hkpTreeCastCallbackD084 { // src: XBOX_RETAIL_PDB 0x82a8c168 (confidence: medium) (old: FUN_00d9a040)
 public:
     const hkpWorldRayCastInput* m_pRayCastInput;
     const hkpRayCollidableFilter* m_iFilter;
@@ -419,7 +420,7 @@ public:
     hkpRayHitCollectorD084* m_kCollector;
     int m_1c;
 
-    FUN_00d9a040() throw();
+    hkpAabbTreeCollidableRaycaster_View() throw();
 };
 
 // Vtable 0x010ccfb8 dispatches to kd-tree ray casting at 0x00d97a40, unlike hkpWorldRayCaster::CastRay at 0x00cbf710.
@@ -459,7 +460,7 @@ public:
 // pdb locals: tmpOutput, rayCaster, kdRayCaster, kdTmpOutput
 void hkpRayCastQueryD084::CastRay(const hkpWorldRayCastInput& input, const hkpCollisionFilter* filter, hkpRayHitCollectorD084* collector) const throw()
 {
-    FUN_00d9a040 kTreeCaster;
+    hkpAabbTreeCollidableRaycaster_View kTreeCaster;
     kTreeCaster.m_pRayCastInput = &input;
     kTreeCaster.m_kCollector = collector;
     kTreeCaster.m_iFilter = filter;
@@ -481,7 +482,7 @@ void hkpRayCastQueryD084::CastRay(const hkpWorldRayCastInput& input, const hkpCo
         hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_castRay(m_iValueAt40, input.m_from, input.m_to, &kTreeCaster, 1.0f);
 }
 
-class hkBroadPhaseD085 {
+class hkAabbTree_View15 { // src: XBOX_RETAIL_PDB 0x82a8f100 (old: hkBroadPhaseD085)
 public:
     void hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_remove(unsigned short leafIdx);
 };
@@ -489,7 +490,7 @@ public:
 class hkHandlerD085 {
 public:
     int unk00[3];
-    hkBroadPhaseD085* m_pJobSemaphore;
+    hkAabbTree_View15* m_pJobSemaphore;
     int unk10[5];
     bool m_enabled;
     char unk25[0x1f];
@@ -600,7 +601,7 @@ hkMemoryRouter* __cdecl _FNV_e03300_arena();
 struct Sink {
     void hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(void*, int, int);
 };
-struct FUN_00d08940_shell {
+struct hkpAabbTreeWorldManager_View11 { // src: XBOX_RETAIL_PDB 0x829e77b0 (old: FUN_00d08940_shell)
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -629,7 +630,7 @@ struct FUN_00d08940_shell {
 // src: HAVOK_LIB 0x00d08940
 // pdb: hkpAabbTreeWorldManager::queueActivated | hkpAabbTreeWorldManager.obj | retail, upstream name already matches, high
 // pdb params: c
-void FUN_00d08940_shell::hkpAabbTreeWorldManager_queueActivated(char const* c)
+void hkpAabbTreeWorldManager_View11::hkpAabbTreeWorldManager_queueActivated(char const* c)
 {
     hkObjectE02* obj;
     if (loader.Get(c, &obj)) {
@@ -642,7 +643,7 @@ void FUN_00d08940_shell::hkpAabbTreeWorldManager_queueActivated(char const* c)
 struct FUN_00d9a4d0_class {
     void __thiscall GetEntryOffset(unsigned int value);
 };
-struct FUN_00d08c70_class {
+struct hkpAabbTreeWorldManager_View14 { // src: XBOX_RETAIL_PDB 0x829e7cf0 (old: FUN_00d08c70_class)
     int unk00;
     int unk04;
     int unk08;
@@ -654,7 +655,7 @@ struct FUN_00d08c70_class {
 // src: HAVOK_LIB 0x00d08c70
 // pdb: hkpAabbTreeWorldManager::getNode | hkpAabbTreeWorldManager.obj | retail, upstream name already matches, high
 // pdb params: collidable
-void FUN_00d08c70_class::hkpAabbTreeWorldManager_getNode(void* collidable)
+void hkpAabbTreeWorldManager_View14::hkpAabbTreeWorldManager_getNode(void* collidable)
 {
     typedef unsigned short (__stdcall *FunctionReturningWord)(void*);
     unsigned int value = ((FunctionReturningWord)&hkpAabbTreeWorldManager_getNodeIdx)(collidable);
@@ -734,8 +735,8 @@ struct Semaphore {
     void* __thiscall hkSemaphore_ctor(int initial, int maxCount);
 };
 
-struct Class0xd9c180 {
-    void* __thiscall FUN_00d9c180(void* v1, void* v2, void* v3);
+struct hkAabbTree_View7 { // src: XBOX_RETAIL_PDB 0x82a8e878 (old: Class0xd9c180)
+    void* __thiscall hkAabbTree_Constructor_2(void* v1, void* v2, void* v3);
 };
 
 struct ListenerManager {
@@ -811,7 +812,7 @@ struct MyBase5
     virtual void vfunc5_3();
 };
 
-struct FUN_00d08cf0 : MyBase1, MyBase2, MyBase3, MyBase4, MyBase5
+struct hkpAabbTreeWorldManager_View2 : MyBase1, MyBase2, MyBase3, MyBase4, MyBase5 // src: XBOX_RETAIL_PDB 0x829e7de8 (old: FUN_00d08cf0)
 {
     char unk24;
     char unk25;
@@ -838,7 +839,7 @@ struct FUN_00d08cf0 : MyBase1, MyBase2, MyBase3, MyBase4, MyBase5
     char unk6b;
     void* unk6c;
 
-    FUN_00d08cf0(ListenerManager* a1, int a2, float a3);
+    hkpAabbTreeWorldManager_View2(ListenerManager* a1, int a2, float a3);
     virtual void hkpAabbTreeWorldManager_removeObjectFromTree();
     virtual void HkpAabbTreeWorldManager_removeObjectFromTree_Thunk();
     virtual void HkpAabbTreeWorldManager_removeObjectFromTree_Thunk_00d089e0();
@@ -849,9 +850,10 @@ struct FUN_00d08cf0 : MyBase1, MyBase2, MyBase3, MyBase4, MyBase5
 };
 
 // @fnv 0x00d08cf0
+// src: XBOX_RETAIL_PDB 0x829e7de8
 // pdb: hkpAabbTreeWorldManager::hkpAabbTreeWorldManager | hkpAabbTreeWorldManager.obj | retail, object-file run extension, low
 // pdb params: world, updateType, aabbExpandDt
-FUN_00d08cf0::FUN_00d08cf0(ListenerManager* apListenerManager, int a2, float afValue)
+hkpAabbTreeWorldManager_View2::hkpAabbTreeWorldManager_View2(ListenerManager* apListenerManager, int a2, float afValue)
     : unk28(apListenerManager)
 {
     hkMemoryRouter* audio = hkMemoryRouter_getInstance();
@@ -887,7 +889,7 @@ FUN_00d08cf0::FUN_00d08cf0(ListenerManager* apListenerManager, int a2, float afV
         hkMemoryRouter* audio4 = hkMemoryRouter_getInstance();
         void* pObj = reinterpret_cast<hkMemoryAllocator*>(audio4->m_heap)->blockAlloc(0x80);
         if (pObj) {
-            pObj = ((Class0xd9c180*)pObj)->FUN_00d9c180(edi, edi + 0x10, edi + 0x20);
+            pObj = ((hkAabbTree_View7*)pObj)->hkAabbTree_Constructor_2(edi, edi + 0x10, edi + 0x20);
         } else {
             pObj = 0;
         }
@@ -973,15 +975,16 @@ char __thiscall FUN_00d0a1e0_class::GetUnk68_00d0a1e0() {
 
 namespace fnv_00d0a240 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00d0a240_CpuObject {
+struct hkpAabbTreeWorldManager_View5 { // src: XBOX_RETAIL_PDB 0x829e8020 (old: FnvCpu_FUN_00d0a240_CpuObject)
     unsigned int unk00;
     unsigned short size;
     void Destructor();
-    FnvCpu_FUN_00d0a240_CpuObject* FUN_00d0a240(unsigned int flags);
+    hkpAabbTreeWorldManager_View5* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00d0a240
+// src: XBOX_RETAIL_PDB 0x829e9778
 // pdb: hkpAabbTreeWorldManager::`scalar deleting destructor' | hkpAabbTreeWorldManager.obj | retail, vtable slot, high
-FnvCpu_FUN_00d0a240_CpuObject* FnvCpu_FUN_00d0a240_CpuObject::FUN_00d0a240(unsigned int flags)
+hkpAabbTreeWorldManager_View5* hkpAabbTreeWorldManager_View5::ScalarDeletingDestructor(unsigned int flags)
 {
     Destructor();
     if (flags & 1) {
@@ -992,9 +995,9 @@ FnvCpu_FUN_00d0a240_CpuObject* FnvCpu_FUN_00d0a240_CpuObject::FUN_00d0a240(unsig
 }
 }  // namespace fnv_00d0a240
 
-extern int DAT_010ccfcc;
-extern int DAT_010ccfe0;
-extern int DAT_010ccfec;
+extern int hkpKdTreeWorldLinearCaster_vftable; // src: EXE 0x010ccfcc (old: DAT_010ccfcc)
+extern int hkpAabbTreeWorldLinearCaster_vftable_4; // src: EXE 0x010ccfe0 (old: DAT_010ccfe0)
+extern int hkpAabbTreeWorldLinearCaster_vftable; // src: EXE 0x010ccfec (old: DAT_010ccfec)
 extern float DAT_0104da4c;
 __declspec(align(16)) struct S00d08740_coll {
     int m_00;
@@ -1033,7 +1036,7 @@ __declspec(align(16)) struct S00d08740_coll {
     void hkpKdTreeWorldLinearCaster_linearCast(void* tree, void* collA, void* input, void* filter, void* collInput, void* config, void* castCollector, void* startPointCollector);
     void hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_linearCast(void* tree, void* collA, void* input, void* filter, void* collInput, void* config, void* castCollector, void* startPointCollector);
 };
-struct S00d08740_cls {
+struct hkpAabbTreeWorldManager_View15 { // src: XBOX_RETAIL_PDB 0x829e74e8 (old: S00d08740_cls)
     void* m_00;
     void* m_04;
     void* m_08;
@@ -1054,19 +1057,19 @@ struct S00d08740_cls {
 // pdb: hkpAabbTreeWorldManager::linearCast | hkpAabbTreeWorldManager.obj | retail, vtable slot, high
 // pdb params: collA, input, filter, collInput, config, castCollector, startPointCollector
 // pdb locals: linearCaster
-void S00d08740_cls::Collect(void* collA, void* input, void* filter, void* collInput, void* config, void* castCollector, void* startPointCollector)
+void hkpAabbTreeWorldManager_View15::Collect(void* collA, void* input, void* filter, void* collInput, void* config, void* castCollector, void* startPointCollector)
 {
     if (m_10) {
         S00d08740_coll kCollector;
-        kCollector.m_00 = (int)&DAT_010ccfcc;
+        kCollector.m_00 = (int)&hkpKdTreeWorldLinearCaster_vftable;
         kCollector.m_24 = 0;
         kCollector.m_80 = DAT_0104da4c;
         kCollector.hkpKdTreeWorldLinearCaster_linearCast(m_10, collA, input, filter, collInput, config, castCollector, startPointCollector);
     }
     if (m_24) {
         S00d08740_coll kCollector;
-        kCollector.m_00 = (int)&DAT_010ccfec;
-        kCollector.m_04 = (int)&DAT_010ccfe0;
+        kCollector.m_00 = (int)&hkpAabbTreeWorldLinearCaster_vftable;
+        kCollector.m_04 = (int)&hkpAabbTreeWorldLinearCaster_vftable_4;
         kCollector.m_24 = 0;
         kCollector.m_80 = DAT_0104da4c;
         kCollector.hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_linearCast(m_0c, collA, input, filter, collInput, config, castCollector, startPointCollector);
@@ -1076,7 +1079,7 @@ void S00d08740_cls::Collect(void* collA, void* input, void* filter, void* collIn
 namespace fnvc_adapt { extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance(); }
 
 
-class hkMapBaseD089 {
+class hkMapBase_View15 { // src: XBOX_RETAIL_PDB 0x829851e0 (old: hkMapBaseD089)
 public:
     void* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -1108,7 +1111,7 @@ public:
     int unk44;
     int unk48;
     int unk4C;
-    hkMapBaseD089 m_map;
+    hkMapBase_View15 m_map;
 
     void hkpAabbTreeWorldManager_queueInactivated(unsigned int c);
 };
@@ -1191,26 +1194,26 @@ void TrackerD08::MarkAndProcessIslandCollidables(hkpSimulationIsland* island)
 }
 
 namespace fnv_00d08e80 {
-extern "C" void* DAT_010cd078;
-extern "C" void* DAT_010cd05c;
-extern "C" void* DAT_010cd044;
-extern "C" void* DAT_010cd034;
-extern "C" void* DAT_010cd024;
-extern "C" void* DAT_010ccf7c;
-extern int DAT_0104de10;
-extern int DAT_0102e388;
-extern int DAT_0104e3d0;
-extern "C" void* DAT_0102f13c;
+extern "C" void* hkpAabbTreeWorldManager_vftable; // src: EXE 0x010cd078 (old: DAT_010cd078)
+extern "C" void* hkpAabbTreeWorldManager_vftable_14; // src: EXE 0x010cd05c (old: DAT_010cd05c)
+extern "C" void* hkpAabbTreeWorldManager_vftable_18; // src: EXE 0x010cd044 (old: DAT_010cd044)
+extern "C" void* hkpAabbTreeWorldManager_vftable_1c; // src: EXE 0x010cd034 (old: DAT_010cd034)
+extern "C" void* hkpAabbTreeWorldManager_vftable_20; // src: EXE 0x010cd024 (old: DAT_010cd024)
+extern "C" void* hkpWorldPostSimulationListener_vftable; // src: EXE 0x010ccf7c (old: DAT_010ccf7c)
+extern int hkpIslandActivationListener_vftable; // src: EXE 0x0104de10 (old: DAT_0104de10)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkpPhantomListener_vftable; // src: EXE 0x0104e3d0 (old: DAT_0104e3d0)
+extern "C" void* hkpEntityListener_vftable; // src: EXE 0x0102f13c (old: DAT_0102f13c)
 
 namespace fnvc_adapt { hkMemoryRouter* __cdecl hkMemoryRouter_getInstance(); }
 
-struct Cls_00c917a0 { void __thiscall hkpWorld_removeEntityListener(void*); };
-struct Cls_00c917f0 { void __thiscall hkpWorld_removePhantomListener(void*); };
-struct Cls_00c91840 { void __thiscall RemovePointer(void*); };
-struct Cls_00c918e0 { void __thiscall ClearValue(void*); };
-struct Cls_00d97850 { void __thiscall hkKdTree_dtor(); };
-struct Cls_00d04370 { void __thiscall ForwardCall_00d04370(); };
-struct Cls_00cb1a90 { void __thiscall ProcessArgument(hkMemoryAllocator*); };
+struct hkpWorld_View40 { void __thiscall hkpWorld_removeEntityListener(void*); };
+struct hkpWorld_View41 { void __thiscall hkpWorld_removePhantomListener(void*); };
+struct hkpWorld_View42 { void __thiscall RemovePointer(void*); };
+struct hkpWorld_View43 { void __thiscall ClearValue(void*); };
+struct hkKdTree_View2 { void __thiscall hkKdTree_dtor(); };
+struct hkSemaphore { void __thiscall hkSemaphore_Destructor(); };
+struct hkMapBase_View18 { void __thiscall ProcessArgument(hkMemoryAllocator*); };
 struct Cls_00a29680 { void __thiscall Object_DoNothing(); };
 
 struct Virt_d08e80 {
@@ -1233,12 +1236,12 @@ struct Arr_d08e80 {
     void destroy() { this->~Arr_d08e80(); }
 };
 
-struct Tgt_d08e80 {
+struct hkpAabbTreeWorldManager_View18 { // src: XBOX_RETAIL_PDB 0x829e8020 (old: Tgt_d08e80)
     void* vtbl00;
     int unk04;
     int unk08;
     Virt_d08e80* unk0C;
-    Cls_00d97850* unk10;
+    hkKdTree_View2* unk10;
     void* vtbl14;
     void* vtbl18;
     void* vtbl1C;
@@ -1259,7 +1262,7 @@ struct Tgt_d08e80 {
     int unk60;
     int unk64;
     int unk68;
-    Cls_00d04370* unk6C;
+    hkSemaphore* unk6C;
 
     void Destructor();
 };
@@ -1267,24 +1270,24 @@ struct Tgt_d08e80 {
 // Destroys the object by releasing heap blocks, clearing buffers, and resetting vtable pointers to their initial values.
 // @fnv 0x00d08e80
 // pdb: hkpAabbTreeWorldManager::~hkpAabbTreeWorldManager | hkpAabbTreeWorldManager.obj | retail, object-file run extension, low
-void Tgt_d08e80::Destructor()
+void hkpAabbTreeWorldManager_View18::Destructor()
 {
-    vtbl00 = &DAT_010cd078;
-    vtbl14 = &DAT_010cd05c;
-    vtbl18 = &DAT_010cd044;
-    vtbl1C = &DAT_010cd034;
-    vtbl20 = &DAT_010cd024;
+    vtbl00 = &hkpAabbTreeWorldManager_vftable;
+    vtbl14 = &hkpAabbTreeWorldManager_vftable_14;
+    vtbl18 = &hkpAabbTreeWorldManager_vftable_18;
+    vtbl1C = &hkpAabbTreeWorldManager_vftable_1c;
+    vtbl20 = &hkpAabbTreeWorldManager_vftable_20;
 
-    ((Cls_00c917a0*)unk28)->hkpWorld_removeEntityListener(&vtbl14);
-    ((Cls_00c917f0*)unk28)->hkpWorld_removePhantomListener(&vtbl18);
-    ((Cls_00c91840*)unk28)->RemovePointer(&vtbl1C);
-    ((Cls_00c918e0*)unk28)->ClearValue(&vtbl20);
+    ((hkpWorld_View40*)unk28)->hkpWorld_removeEntityListener(&vtbl14);
+    ((hkpWorld_View41*)unk28)->hkpWorld_removePhantomListener(&vtbl18);
+    ((hkpWorld_View42*)unk28)->RemovePointer(&vtbl1C);
+    ((hkpWorld_View43*)unk28)->ClearValue(&vtbl20);
 
     if (unk0C) {
         delete unk0C;
     }
 
-    Cls_00d97850* p10 = unk10;
+    hkKdTree_View2* p10 = unk10;
     if (p10) {
         p10->hkKdTree_dtor();
         heap<hkMemoryAllocator>(*fnvc_adapt::hkMemoryRouter_getInstance()).blockFree(p10, 0x50);
@@ -1293,28 +1296,28 @@ void Tgt_d08e80::Destructor()
     void* pBlock3C = unk3C;
     heap<hkMemoryAllocator>(*fnvc_adapt::hkMemoryRouter_getInstance()).blockFree(pBlock3C, 0x10);
 
-    Cls_00d04370* pBlock6C = unk6C;
+    hkSemaphore* pBlock6C = unk6C;
     if (pBlock6C) {
-        pBlock6C->ForwardCall_00d04370();
+        pBlock6C->hkSemaphore_Destructor();
         heap<hkMemoryAllocator>(*fnvc_adapt::hkMemoryRouter_getInstance()).blockFree(pBlock6C, 4);
     }
 
-    ((Cls_00cb1a90*)&unk50)->ProcessArgument(reinterpret_cast<hkMemoryAllocator*>(fnvc_adapt::hkMemoryRouter_getInstance()->m_heap));
+    ((hkMapBase_View18*)&unk50)->ProcessArgument(reinterpret_cast<hkMemoryAllocator*>(fnvc_adapt::hkMemoryRouter_getInstance()->m_heap));
     ((Cls_00a29680*)&unk50)->Object_DoNothing();
 
     m_aiIndexedValues.destroy();
 
-    vtbl20 = &DAT_010ccf7c;
-    vtbl1C = (void*)&DAT_0104de10;
-    vtbl00 = (void*)&DAT_0102e388;
-    vtbl18 = (void*)&DAT_0104e3d0;
-    vtbl14 = (void*)&DAT_0102f13c;
+    vtbl20 = &hkpWorldPostSimulationListener_vftable;
+    vtbl1C = (void*)&hkpIslandActivationListener_vftable;
+    vtbl00 = (void*)&hkBaseObject_vftable;
+    vtbl18 = (void*)&hkpPhantomListener_vftable;
+    vtbl14 = (void*)&hkpEntityListener_vftable;
 }
 }  // namespace fnv_00d08e80
 
-extern int DAT_010ccfcc;
+extern int hkpKdTreeWorldLinearCaster_vftable; // src: EXE 0x010ccfcc (old: DAT_010ccfcc)
 extern float DAT_0104da4c;
-__declspec(align(16)) struct S00d0a490_Obj {
+__declspec(align(16)) struct hkpKdTreeWorldLinearCaster_View {
     int m_00;
     int m_04;
     int m_08;
@@ -1353,7 +1356,7 @@ __declspec(align(16)) struct S00d0a490_Obj {
     int m_8c;
     int hkpKdTreeWorldLinearCaster_linearCast(int, int, int, int, int, int, int, int);
 };
-struct S00d0a490_cls {
+struct hkpKdTreeWorldManager_View4 { // src: XBOX_RETAIL_PDB 0x829e9a40 (old: S00d0a490_cls)
     int m_00;
     int m_04;
     int m_08;
@@ -1361,15 +1364,15 @@ struct S00d0a490_cls {
     int m_10;
     int __thiscall CallSubroutine(int collA, int input, int filter, int collInput, int config, int castCollector, int startPointCollector);
 };
-// Initialises a local S00d0a490_Obj with DAT_010ccfcc and DAT_0104da4c, then calls FUN_00d984b0 with m_10 and the seven arguments.
+// Initialises a local hkpKdTreeWorldLinearCaster_View with hkpKdTreeWorldLinearCaster_vftable and DAT_0104da4c, then calls FUN_00d984b0 with m_10 and the seven arguments.
 // @fnv 0x00d0a490
 // pdb: hkpKdTreeWorldManager::linearCast | hkpKdTreeWorldManager.obj | retail, vtable slot, high
 // pdb params: collA, input, filter, collInput, config, castCollector, startPointCollector
 // pdb locals: linearCaster
-int S00d0a490_cls::CallSubroutine(int collA, int input, int filter, int collInput, int config, int castCollector, int startPointCollector)
+int hkpKdTreeWorldManager_View4::CallSubroutine(int collA, int input, int filter, int collInput, int config, int castCollector, int startPointCollector)
 {
-    S00d0a490_Obj o;
-    o.m_00 = (int)&DAT_010ccfcc;
+    hkpKdTreeWorldLinearCaster_View o;
+    o.m_00 = (int)&hkpKdTreeWorldLinearCaster_vftable;
     o.m_80 = DAT_0104da4c;
     o.m_24 = 0;
     return o.hkpKdTreeWorldLinearCaster_linearCast(m_10, collA, input, filter, collInput, config, castCollector, startPointCollector);
@@ -1521,16 +1524,16 @@ struct A2_00d0a200 {
     A2_00d0a200();
     virtual void AdjustThisAndForward_00d0a200();
 };
-struct Own_00d0a200 : A1_00d0a200, A2_00d0a200 {
-    Own_00d0a200();
+struct hkpAabbTreeWorldManager_View6 : A1_00d0a200, A2_00d0a200 { // src: XBOX_RETAIL_PDB 0x829e9778 (old: Own_00d0a200)
+    hkpAabbTreeWorldManager_View6();
     virtual void key_fn();
 // @fnv 0x00d0a200
 // src: GUESS 0x00d0a200 (confidence: low)
     void AdjustThisAndForward_00d0a200();
 };
-Own_00d0a200::Own_00d0a200() { }
-void Own_00d0a200::key_fn() { }
-Own_00d0a200* make_00d0a200() { static Own_00d0a200 o; return &o; }
+hkpAabbTreeWorldManager_View6::hkpAabbTreeWorldManager_View6() { }
+void hkpAabbTreeWorldManager_View6::key_fn() { }
+hkpAabbTreeWorldManager_View6* make_00d0a200() { static hkpAabbTreeWorldManager_View6 o; return &o; }
 
 namespace fnv_00d0a210 {
 // sub ecx,0x18; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
@@ -1613,14 +1616,14 @@ public:
     virtual void FUN_00d0a230();
 };
 
-class D0A230Listener : public D0A230Primary, public D0A230Secondary {
+class hkpAabbTreeWorldManager_View : public D0A230Primary, public D0A230Secondary { // src: XBOX_RETAIL_PDB 0x829e9778 (old: D0A230Listener)
 public:
-    D0A230Listener();
+    hkpAabbTreeWorldManager_View();
 // @fnv 0x00d0a230
     virtual void FUN_00d0a230();
 };
 
-D0A230Listener::D0A230Listener()
+hkpAabbTreeWorldManager_View::hkpAabbTreeWorldManager_View()
 {
 }
 
@@ -1637,7 +1640,7 @@ union Scratch { volatile unsigned int tick; unsigned int result; Scratch() {} };
 struct OtherObject { int unk00, unk04, unk08, unk0c, unk10, unk14; };
 struct Trace16 { const char* eventName; unsigned int time; unsigned int unk08; const char* category; };
 struct Trace12 { const char* eventName; unsigned int time; unsigned int unk08; };
-struct FUN_00d085e0_class {
+struct hkpAabbTreeWorldManager_View9 { // src: XBOX_RETAIL_PDB 0x829e7358 (old: FUN_00d085e0_class)
     int unk00, unk04, unk08;
     void* arg0c;
     void* arg10;
@@ -1652,10 +1655,10 @@ struct FUN_00d085e0_class {
 // pdb: hkpAabbTreeWorldManager::castRay | hkpAabbTreeWorldManager.obj | retail, string-set bridge, high
 // pdb params: input, filter, collector
 // pdb locals: tmpOutput, rayCaster, kdRayCaster, kdTmpOutput
-void FUN_00d085e0_class::hkpAabbTreeWorldManager_castRay(const hkpWorldRayCastInput& input, const OtherObject* filter, hkpWorldRayCastOutput* output)
+void hkpAabbTreeWorldManager_View9::hkpAabbTreeWorldManager_castRay(const hkpWorldRayCastInput& input, const OtherObject* filter, hkpWorldRayCastOutput* output)
 {
     Scratch scratch;
-    class FUN_00d9a040 ctx;
+    class hkpAabbTreeCollidableRaycaster_View ctx;
     ctx.m_pRayCastOutput = output;
     ctx.m_pRayCastInput = &input;
     if (filter) {
@@ -1788,17 +1791,17 @@ __forceinline void* reserveExternal(void*& data, int& capacity, int& bytes, int 
     return p;
 }
 struct __declspec(align(16)) S00d094a0_Vec { float x, y, z, w; };
-struct __declspec(align(16)) S00d094a0_Desc {
+struct __declspec(align(16)) hkKdTreeCinfo_View2 { // src: XBOX_RETAIL_PDB 0x82a89c18 (confidence: medium) (old: S00d094a0_Desc)
     int m_uiItemCount; char m_04; char m_isMt; short m_06; int m_08; int m_0c;
     S00d094a0_Vec m_kMinimumCorner;
     S00d094a0_Vec m_kMaximumCorner;
     void hkKdTreeCinfo_hkKdTreeCinfo();
 };
-struct S00d094a0_Tree {
+struct hkKdTree_View { // src: XBOX_RETAIL_PDB 0x82a89eb0 (old: S00d094a0_Tree)
     void* m_00; int m_04; int m_08; int m_0c; int m_10; int m_14; int m_18; void* m_1c;
     int total() const { return m_14 + m_18; }
-    void hkKdTree_reset(S00d094a0_Desc*);
-    S00d094a0_Tree* Init(S00d094a0_Desc*);
+    void hkKdTree_reset(hkKdTreeCinfo_View2*);
+    hkKdTree_View* Init(hkKdTreeCinfo_View2*);
 };
 struct S00d094a0_Shape {
     virtual void f00(); virtual void f04(); virtual void f08(); virtual void f0c();
@@ -1817,12 +1820,12 @@ struct S00d094a0_Ctx {
     void* m_78;
 };
 struct S00d094a0_Job;
-struct S00d094a0_Queue { void hkJobQueue_addJob(S00d094a0_Job*, int); void hkJobQueue_processAllJobs(); };
+struct hkJobQueue_View6 { void hkJobQueue_addJob(S00d094a0_Job*, int); void hkJobQueue_processAllJobs(); };
 struct S00d094a0_Sync {
     virtual void f00(); virtual void f04(); virtual void f08();
-    virtual void signal(S00d094a0_Queue*, int); virtual void wait();
+    virtual void signal(hkJobQueue_View6*, int); virtual void wait();
 };
-struct S00d094a0_Helper { int hkSemaphore_acquire(); };
+struct hkSemaphore_View4 { int hkSemaphore_acquire(); };
 struct S00d094a0_JobHead {
     __declspec(align(16)) char m_00;
     char m_01; char m_02;
@@ -1855,27 +1858,27 @@ struct S00d094a0_Job : S00d094a0_DistJob {
     }
 };
 struct __declspec(align(16)) S00d094a0_Build {
-    S00d094a0_Desc desc;
+    hkKdTreeCinfo_View2 desc;
     int m_30; int m_uiItemCount; void* m_buf1; void* m_buf2;
     S00d094a0_Job job;
 };
-struct S00d094a0_Fallback {
+struct hkpCollidableMediator { // src: XBOX_RETAIL_PDB 0x82a91118 (old: S00d094a0_Fallback)
     int m_00; int m_04; int m_08;
     void InitWalker(S00d094a0_Input*, S00d094a0_Ctx*);
     int hkpCollidableMediator_getNumPrimitives();
 };
-void __cdecl hkKdTreeBuildingUtils_completeDistributedBuild(S00d094a0_Tree*, int, void*, void*);
-void __cdecl FillAabbArray(S00d094a0_Fallback*, int, int, void*);
-void __cdecl DrawIfCountPositive(void**, S00d094a0_Tree*);
+void __cdecl hkKdTreeBuildingUtils_completeDistributedBuild(hkKdTree_View*, int, void*, void*);
+void __cdecl FillAabbArray(hkpCollidableMediator*, int, int, void*);
+void __cdecl DrawIfCountPositive(void**, hkKdTree_View*);
 
-struct S00d094a0_Owner {
+struct hkpAabbTreeWorldManager_View17 { // src: XBOX_RETAIL_PDB 0x829e8798 (old: S00d094a0_Owner)
     int u00; int u04; int u08; int u0c; int u10; int u14; int u18; int u1c;
     int u20; int u24; int u28; int u2c;
     void* m_30; void* m_34; int u38; int* m_3c;
     int u40; int u44; int u48; int u4c; int u50; int u54; int u58; int u5c;
     int u60; int u64; int u68;
-    S00d094a0_Helper* m_6c;
-    void hkpAabbTreeWorldManager_buildKdTree(S00d094a0_Tree** tree, S00d094a0_Input* collidables, S00d094a0_Ctx* world, S00d094a0_Queue* jobQueue, S00d094a0_Sync* jobThreadPool);
+    hkSemaphore_View4* m_6c;
+    void hkpAabbTreeWorldManager_buildKdTree(hkKdTree_View** tree, S00d094a0_Input* collidables, S00d094a0_Ctx* world, hkJobQueue_View6* jobQueue, S00d094a0_Sync* jobThreadPool);
 };
 
 template <class T>
@@ -1894,15 +1897,15 @@ __forceinline void AllocateTempArray(hkArrayBase<T>& array, int count)
 // pdb: hkpAabbTreeWorldManager::buildKdTree | hkpAabbTreeWorldManager.obj | retail, string-set bridge, high
 // pdb params: tree, collidables, world, jobQueue, jobThreadPool
 // pdb locals: assertBuf, ostr, mediator, cinfo, buildJob, numCollidables
-void S00d094a0_Owner::hkpAabbTreeWorldManager_buildKdTree(S00d094a0_Tree** tree, S00d094a0_Input* collidables, S00d094a0_Ctx* world, S00d094a0_Queue* jobQueue, S00d094a0_Sync* jobThreadPool) {
+void hkpAabbTreeWorldManager_View17::hkpAabbTreeWorldManager_buildKdTree(hkKdTree_View** tree, S00d094a0_Input* collidables, S00d094a0_Ctx* world, hkJobQueue_View6* jobQueue, S00d094a0_Sync* jobThreadPool) {
     if(jobThreadPool && jobQueue && collidables->m_04>=32) {
         S00d094a0_beginList(str_010cd130,str_010cd124);
         const int count=collidables->m_04;
-        S00d094a0_Desc desc;
+        hkKdTreeCinfo_View2 desc;
         desc.hkKdTreeCinfo_hkKdTreeCinfo(); desc.m_uiItemCount=count;desc.m_isMt=1;
         world->m_pCollisionShape->getAabb(&desc.m_kMinimumCorner,&desc.m_kMaximumCorner);
         if(*tree)(*tree)->hkKdTree_reset(&desc);
-        else {S00d094a0_Tree* p=(S00d094a0_Tree*)S00d094a0_heap().blockAlloc(0x50);*tree=p?p->Init(&desc):0;}
+        else {hkKdTree_View* p=(hkKdTree_View*)S00d094a0_heap().blockAlloc(0x50);*tree=p?p->Init(&desc):0;}
         *m_3c=4;
         hkArrayBase<int> arrayA;
         AllocateTempArray(arrayA, 4);
@@ -1927,12 +1930,12 @@ void S00d094a0_Owner::hkpAabbTreeWorldManager_buildKdTree(S00d094a0_Tree** tree,
         arrayB._clearAndDeallocate(heap<hkMemoryAllocator>(hkMemoryRouter_getInstance()));
         arrayA._clearAndDeallocate(heap<hkMemoryAllocator>(hkMemoryRouter_getInstance()));
     } else {
-        S00d094a0_Fallback fallback;fallback.InitWalker(collidables,world);
+        hkpCollidableMediator fallback;fallback.InitWalker(collidables,world);
         const int count=fallback.hkpCollidableMediator_getNumPrimitives();
-        S00d094a0_Desc desc;desc.hkKdTreeCinfo_hkKdTreeCinfo();desc.m_uiItemCount=count;desc.m_isMt=0;
+        hkKdTreeCinfo_View2 desc;desc.hkKdTreeCinfo_hkKdTreeCinfo();desc.m_uiItemCount=count;desc.m_isMt=0;
         world->m_pCollisionShape->getAabb(&desc.m_kMinimumCorner,&desc.m_kMaximumCorner);
         if(*tree)(*tree)->hkKdTree_reset(&desc);
-        else {S00d094a0_Tree* p=(S00d094a0_Tree*)S00d094a0_heap().blockAlloc(0x50);*tree=p?p->Init(&desc):0;}
+        else {hkKdTree_View* p=(hkKdTree_View*)S00d094a0_heap().blockAlloc(0x50);*tree=p?p->Init(&desc):0;}
         FillAabbArray(&fallback,0,count,m_30);DrawIfCountPositive(&m_30,*tree);
     }
 }
@@ -1948,13 +1951,14 @@ public:
     {
         heap<hkMemoryAllocator>(hkMemoryRouter_getInstance()).blockFree(p, sizeof(CollectorD0A1));
     }
-    CollectorD0A1* FUN_00d0a170(unsigned int uiFlags);
+    CollectorD0A1* hkpKdTreeCollidableRaycaster_ScalarDeletingDestructor(unsigned int uiFlags);
 };
 
 // Destroys the hkKdTreeCastCollector base and, when uiFlags has bit 0 set, frees the CollectorD0A1 object via operator delete.
 // @fnv 0x00d0a170
+// src: XBOX_RETAIL_PDB 0x829e9680
 // pdb: hkpKdTreeCollidableRaycaster::`scalar deleting destructor' | hkpAabbTreeWorldManager.obj | retail, vtable slot, high
-CollectorD0A1* CollectorD0A1::FUN_00d0a170(unsigned int uiFlags)
+CollectorD0A1* CollectorD0A1::hkpKdTreeCollidableRaycaster_ScalarDeletingDestructor(unsigned int uiFlags)
 {
     this->hkKdTreeCastCollector::~hkKdTreeCastCollector();
     if (uiFlags & 1)
@@ -1982,9 +1986,9 @@ namespace hkD0B0 {
     };
 }
 
-class FUN_00d0b0d0 {
+class hkpEndOfStepCallbackUtil_View2 { // src: XBOX_RETAIL_PDB 0x829ea968 (old: FUN_00d0b0d0)
 public:
-    ~FUN_00d0b0d0();
+    ~hkpEndOfStepCallbackUtil_View2();
 
     hkD0B0::ListenerD0B0 m_kListener;
     int unk0C, unk10;
@@ -1993,10 +1997,11 @@ public:
     hkArray<hkD0B0::Elem12D0B0> m_kThird;
 };
 
-// Destroys the FUN_00d0b0d0 object, allowing member destructors to run.
+// Destroys the hkpEndOfStepCallbackUtil_View2 object, allowing member destructors to run.
 // @fnv 0x00d0b0d0
+// src: XBOX_RETAIL_PDB 0x829ea968
 // pdb: hkpEndOfStepCallbackUtil::~hkpEndOfStepCallbackUtil | hkpCollisionCallbackUtil.obj | retail, call graph (shared callers), high
-FUN_00d0b0d0::~FUN_00d0b0d0()
+hkpEndOfStepCallbackUtil_View2::~hkpEndOfStepCallbackUtil_View2()
 {
 }
 }  // namespace fnv_00d0b0d0
@@ -2154,7 +2159,7 @@ extern char DAT_01076f38;
 struct D9bed0Cls {
     void __thiscall UpdateState_00d9bed0();
 };
-struct D09020Cls {
+struct hkpAabbTreeWorldManager_View7 { // src: XBOX_RETAIL_PDB 0x829e8298 (old: D09020Cls)
     void __thiscall hkpAabbTreeWorldManager_buildInactiveTree(int* collidables, void* jobQueue, void* jobThreadPool);
 };
 struct ActiveTreeBuilder {
@@ -2249,7 +2254,7 @@ void __thiscall EntListSelf::hkpAabbTreeWorldManager_fullBuild(void* jobQueue, v
         mark12(getBuf(DAT_0126835c), &DAT_010cd14c, &stamp);
         m_0c->UpdateState_00d9bed0();
         mark12(getBuf(DAT_0126835c), &DAT_010cd140, &stamp);
-        ((D09020Cls*)this)->hkpAabbTreeWorldManager_buildInactiveTree((int*)&arr, jobQueue, jobThreadPool);
+        ((hkpAabbTreeWorldManager_View7*)this)->hkpAabbTreeWorldManager_buildInactiveTree((int*)&arr, jobQueue, jobThreadPool);
         mark12(getBuf(DAT_0126835c), &DAT_01076f38, (unsigned int*)&jobThreadPool);
     }
 
@@ -2260,7 +2265,7 @@ void __thiscall EntListSelf::hkpAabbTreeWorldManager_fullBuild(void* jobQueue, v
 
 namespace RaycasterRework {
 
-class FUN_00d9a040 : public hkpRayCastCollectorBaseD084,
+class hkpAabbTreeCollidableRaycaster_View : public hkpRayCastCollectorBaseD084, // src: XBOX_RETAIL_PDB 0x82a8c168 (confidence: medium) (old: FUN_00d9a040)
                      public hkpTreeCastCallbackD084 {
 public:
     const hkpWorldRayCastInput* m_pRayCastInput;
@@ -2270,12 +2275,13 @@ public:
     hkpRayHitCollectorD084* m_kCollector;
     float m_fEarlyOutHitFraction;
 
-    FUN_00d9a040() throw();
+    hkpAabbTreeCollidableRaycaster_View() throw();
 };
 
 // Default constructor that nulls all hkpRayCast pointers and sets m_fEarlyOutHitFraction to 1.0f.
 // @fnv 0x00d9a040
-FUN_00d9a040::FUN_00d9a040() throw()
+// src: XBOX_RETAIL_PDB 0x82a8c168 (confidence: medium)
+hkpAabbTreeCollidableRaycaster_View::hkpAabbTreeCollidableRaycaster_View() throw()
     : m_pRayCastInput(0), m_iFilter(0), m_shapeFilter(0), m_pRayCastOutput(0),
       m_kCollector(0), m_fEarlyOutHitFraction(1.0f)
 {

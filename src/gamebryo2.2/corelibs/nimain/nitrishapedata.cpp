@@ -14,8 +14,9 @@ void __fastcall FUN_00a7b8c0(void*);
 
 // Calls FUN_00a7b8c0 on pThis, then frees pThis with NiMemObject::operator delete when flags has bit 1 set, and returns pThis.
 // @fnv 0x00a7b920
+// src: XBOX_RETAIL_PDB 0x82c0f028
 // pdb: NiTriShapeData::`scalar deleting destructor' | NiTriShapeData.obj | retail, object-file gap fill, low
-void* __fastcall FUN_00a7b920(void* pThis, int, unsigned int flags)
+void* __fastcall NiTriShapeData_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     FUN_00a7b8c0(pThis);
     if (flags & 1)
@@ -71,13 +72,13 @@ void __fastcall NiTriShapeData_GetStripData(NiTriShapeData* self, int, unsigned 
     *p4 = self->m_usTriangles * 3;
 }
 
-extern const char* const g_011f5af4_arg1;
+extern const char* const NiTriShapeDynamicData_ms_RTTI_arg1;
 
 // @fnv 0x00a7b860
 // src: COMMUNITY 0x00a7b860
 const char* const* __fastcall NiTriShapeData_GetRTTI(void* self, int)
 {
-    return &g_011f5af4_arg1;
+    return &NiTriShapeDynamicData_ms_RTTI_arg1;
 }
 
 struct FUN_00a7b870_T
@@ -126,7 +127,7 @@ Blk* Blk::FreeBlock(unsigned int flags)
 namespace fnv_00a7b8c0 {
 void __cdecl _NiFreeAlias(void*);
 extern MemoryManager g_memoryManager;
-extern void* DAT_0109dac4[];
+extern void* NiTriShapeData_vftable[]; // src: EXE 0x0109dac4 (old: DAT_0109dac4)
 
 struct Blk
 {
@@ -154,7 +155,7 @@ void __fastcall DestroyTriBasedGeomData(NiTriBasedGeomData*);
 // pdb: NiTriShapeData::~NiTriShapeData | NiTriShapeData.obj | retail, call graph (shared callers), low
 void __fastcall DestroyTriShapeData(NiTriShapeData* self)
 {
-    *(void**)self = DAT_0109dac4;
+    *(void**)self = NiTriShapeData_vftable;
     if (self->m_pusTriList)
         _NiFreeAlias(self->m_pusTriList);
     if (self->m_pkSNAMemoryBlocks)
@@ -164,10 +165,10 @@ void __fastcall DestroyTriShapeData(NiTriShapeData* self)
 }
 }  // namespace fnv_00a7b8c0
 
-extern const char* const g_011f5af4_arg1;
+extern const char* const NiTriShapeDynamicData_ms_RTTI_arg1;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-char* __cdecl NiGetViewerString_00a7d510(const char*, unsigned int);
-char* __cdecl NiGetViewerString_00a7d5a0(const char*, void*);
+char* __cdecl NiGetViewerString_8(const char*, unsigned int);
+char* __cdecl NiGetViewerString_10(const char*, void*);
 
 inline void StrArr::AppendInline(char* e)
 {
@@ -177,18 +178,19 @@ inline void StrArr::AppendInline(char* e)
     SetAt(i, e);
 }
 
-void __cdecl AppendTrianglesInfo();
+void __cdecl NiTriBasedGeomData_GetViewerStrings();
 
 // Appends the base entry, a formatted m_uiTriListLength value and a formatted m_pusTriList pointer to the StrArr.
 // @fnv 0x00a7bd60
+// src: XBOX_RETAIL_PDB 0x82c0f5a0
 // pdb: NiTriShapeData::GetViewerStrings | NiTriShapeData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall AppendTriListInfo(NiTriShapeData* self, int, StrArr* pStrArr)
+void __fastcall NiTriShapeData_GetViewerStrings(NiTriShapeData* self, int, StrArr* pStrArr)
 {
-    reinterpret_cast<void (__thiscall*)(NiTriBasedGeomData*, StrArr*)>(AppendTrianglesInfo)(self, pStrArr);
-    pStrArr->AppendInline(NiViewerStrings_NiGetViewerString_Title(g_011f5af4_arg1));
-    pStrArr->AppendInline(NiGetViewerString_00a7d510("m_uiTriListLength", self->m_uiTriListLength));
-    pStrArr->AppendInline(NiGetViewerString_00a7d5a0("m_pusTriList", self->m_pusTriList));
+    reinterpret_cast<void (__thiscall*)(NiTriBasedGeomData*, StrArr*)>(NiTriBasedGeomData_GetViewerStrings)(self, pStrArr);
+    pStrArr->AppendInline(NiViewerStrings_NiGetViewerString_Title(NiTriShapeDynamicData_ms_RTTI_arg1));
+    pStrArr->AppendInline(NiGetViewerString_8("m_uiTriListLength", self->m_uiTriListLength));
+    pStrArr->AppendInline(NiGetViewerString_10("m_pusTriList", self->m_pusTriList));
 }
 
 inline void NiBinaryStream::BinaryWrite(const void* pvBuffer, unsigned int uiTotalBytes,
@@ -421,16 +423,16 @@ NiTriShapeData* __fastcall NiTriShapeData_ctor(NiTriShapeData* self)
     return self;
 }
 
-bool __cdecl MatchesTriangleCount();
+bool __cdecl NiTriBasedGeomData_IsEqual();
 
 // @fnv 0x00a7b7e0
-// src: XBOX_PDB 0x00a7b7e0
+// src: XBOX_RETAIL_PDB 0x82c0ede0 (was XBOX_PDB)
 // pdb: NiTriShapeData::IsEqual | NiTriShapeData.obj | retail, call graph (shared callers), medium
 // pdb params: pkObject
 // pdb locals: pkData, uiQuantity
-bool NiTriShapeData::IsEqual_00a7b7e0(const NiTriShapeData* pkOther)
+bool NiTriShapeData::NiTriShapeData_IsEqual(const NiTriShapeData* pkOther)
 {
-    if (!reinterpret_cast<bool (__thiscall*)(NiTriBasedGeomData*, const NiTriShapeData*)>(MatchesTriangleCount)(this, pkOther))
+    if (!reinterpret_cast<bool (__thiscall*)(NiTriBasedGeomData*, const NiTriShapeData*)>(NiTriBasedGeomData_IsEqual)(this, pkOther))
         return false;
     if (m_uiTriListLength != pkOther->m_uiTriListLength)
         return false;
@@ -465,7 +467,7 @@ bool NiTriShapeData::IsEqual_00a7b7e0(const NiTriShapeData* pkOther)
 namespace fnv_00ba3d30 {
 extern "C" char DAT_010b7fe4;
 
-void __cdecl _NiFree_00aa10f0(void*);
+void __cdecl _NiFree_2(void*);
 
 extern "C" MemoryManager DAT_011f6238;
 
@@ -484,7 +486,7 @@ class HolderA
 HolderA::~HolderA()
 {
     void* memory = m_pData;
-    _NiFree_00aa10f0(memory);
+    _NiFree_2(memory);
 }
 
 class HolderB
@@ -502,7 +504,7 @@ class HolderB
 HolderB::~HolderB()
 {
     void* memory = m_pData;
-    _NiFree_00aa10f0(memory);
+    _NiFree_2(memory);
 }
 
 class HolderC
@@ -520,7 +522,7 @@ class HolderC
 HolderC::~HolderC()
 {
     void* memory = m_pData;
-    _NiFree_00aa10f0(memory);
+    _NiFree_2(memory);
 }
 
 class HolderArray
@@ -540,7 +542,7 @@ class HolderArray
 HolderArray::~HolderArray()
 {
     void* memory = m_pData;
-    _NiFree_00aa10f0(memory);
+    _NiFree_2(memory);
 }
 
 extern int DAT_010b9d24;
@@ -553,11 +555,11 @@ struct PlainHolder
     {
         void* memory = m_pData;
         vtable = &DAT_010b9d24;
-        _NiFree_00aa10f0(memory);
+        _NiFree_2(memory);
     }
 };
 
-class FUN_00ba3d30
+class ImageSpaceEffect_View9 // src: XBOX_RETAIL_PDB 0x828c9e30 (old: FUN_00ba3d30)
 {
   public:
     unsigned int unknown04;
@@ -567,14 +569,15 @@ class FUN_00ba3d30
     HolderArray m_holder38;
     PlainHolder m_holder48;
 
-    virtual ~FUN_00ba3d30();
+    virtual ~ImageSpaceEffect_View9();
 };
 
 // Frees each non-null element of m_holder38 via DAT_011f6238, clears it, then releases m_holder48.
 // @fnv 0x00ba3d30
+// src: XBOX_RETAIL_PDB 0x828c9e30
 // pdb: ImageSpaceEffect::~ImageSpaceEffect | ImageSpaceEffect.obj | retail, call graph, low
 // pdb locals: i
-FUN_00ba3d30::~FUN_00ba3d30()
+ImageSpaceEffect_View9::~ImageSpaceEffect_View9()
 {
 
     for (unsigned int index = 0; index < m_holder38.m_usElementCount; ++index)

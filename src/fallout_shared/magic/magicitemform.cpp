@@ -80,7 +80,7 @@ void MagicItemForm::InitItem()
     SetInitializationState(true);
 }
 
-void __fastcall FUN_004056d0(void*);
+void __fastcall EffectItemList_Save(void*);
 
 // @fnv 0x0040c1d0
 // pdb: SettingT<GameSettingCollection>::~SettingT<GameSettingCollection> | EffectItem.obj | retail, object-file run extension, low
@@ -88,10 +88,10 @@ void __fastcall FUN_004056d0(void*);
 void MagicItemForm::SaveForm()
 {
     TESForm::BeginFormRecord();
-    ((TESFullName*)((char*)this + 0x18))->Save_00487010();
+    ((TESFullName*)((char*)this + 0x18))->TESFullName_Save();
     ((MagicItem*)((char*)this + 0x18))->ClearMagicItemData();
     ((MagicItem*)((char*)this + 0x18))->SaveMagicItemData();
-    FUN_004056d0((void*)((char*)this + 0x24));
+    EffectItemList_Save((void*)((char*)this + 0x24));
     TESForm::FinishFormRecord();
 }
 

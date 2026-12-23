@@ -2,26 +2,27 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/speedtreebillboardshaderproperty.cpp
 
 extern int DAT_010b8330;
-void __fastcall FUN_00b67380(void*);
+void __fastcall BSShaderPPLightingProperty_Destructor(void*);
 void __cdecl operator delete(void*, unsigned int);
 
-struct FUN_00ba8690
+struct SpeedTreeBillboardShaderProperty_View2 // src: XBOX_RETAIL_PDB 0x828d11f8 (old: FUN_00ba8690)
 {
     void* m_p;
-    FUN_00ba8690(int flags);
+    SpeedTreeBillboardShaderProperty_View2(int flags);
 };
 
 // @fnv 0x00ba8690
+// src: XBOX_RETAIL_PDB 0x828d11f8
 // pdb: SpeedTreeBillboardShaderProperty::~SpeedTreeBillboardShaderProperty | SpeedTreeBillboardShaderProperty.obj | debug, object-file run extension, low
-FUN_00ba8690::FUN_00ba8690(int flags)
+SpeedTreeBillboardShaderProperty_View2::SpeedTreeBillboardShaderProperty_View2(int flags)
 {
     m_p = (void*)&DAT_010b8330;
-    FUN_00b67380(this);
+    BSShaderPPLightingProperty_Destructor(this);
     if (flags & 1)
         operator delete((void*)this, 0x104);
 }
 
-struct S_00ba8630_Base
+struct BSShaderPPLightingProperty_View28 // src: XBOX_RETAIL_PDB 0x82239ff0 (old: S_00ba8630_Base)
 {
     int unk4;
     int unk8;
@@ -44,21 +45,22 @@ struct S_00ba8630_Base
     int unk4C;
     int unk50;
     int unk54;
-    S_00ba8630_Base();
-    virtual ~S_00ba8630_Base();
+    BSShaderPPLightingProperty_View28();
+    virtual ~BSShaderPPLightingProperty_View28();
 };
 
-struct FUN_00ba8630 : S_00ba8630_Base
+struct SpeedTreeBillboardShaderProperty : BSShaderPPLightingProperty_View28 // src: XBOX_RETAIL_PDB 0x828d1158 (old: FUN_00ba8630)
 {
     int unk58;
-    FUN_00ba8630();
-    virtual ~FUN_00ba8630();
+    SpeedTreeBillboardShaderProperty();
+    virtual ~SpeedTreeBillboardShaderProperty();
 };
 
 // Initializes the object: sets unk58 to 1 and unk1C to 0xb.
 // @fnv 0x00ba8630
+// src: XBOX_RETAIL_PDB 0x828d1158
 // pdb: SpeedTreeBillboardShaderProperty::SpeedTreeBillboardShaderProperty | SpeedTreeBillboardShaderProperty.obj | retail, call graph, medium
-FUN_00ba8630::FUN_00ba8630() : unk58(1)
+SpeedTreeBillboardShaderProperty::SpeedTreeBillboardShaderProperty() : unk58(1)
 {
     unk1C = 0xb;
 }
@@ -89,12 +91,12 @@ struct ACS00bac
     void* m_p;
 };
 
-struct A5A040Cls
+struct NiAVObject_View19 // src: XBOX_RETAIL_PDB 0x82be8f20 (old: A5A040Cls)
 {
     void UpdateProperties();
 };
 
-struct BA86C0Owner
+struct SpeedTreeBillboardShaderProperty_View // src: XBOX_RETAIL_PDB 0x828d1258 (old: BA86C0Owner)
 {
     int unk00;
     int unk04;
@@ -141,7 +143,7 @@ struct BA86C0Owner
     int unkA8;
     int* unkAC;
 
-    int SpeedTreeBillboardShaderProperty_ClarifyShader(A5A040Cls* apGeometry, int abForceShader, int abAllow30Shaders);
+    int SpeedTreeBillboardShaderProperty_ClarifyShader(NiAVObject_View19* apGeometry, int abForceShader, int abAllow30Shaders);
 };
 
 // Calls FUN_00a5a040 when pArg+0x9c is null and clears unk58 when *unkAC is zero, then returns 0.
@@ -150,7 +152,7 @@ struct BA86C0Owner
 // pdb: SpeedTreeBillboardShaderProperty::ClarifyShader | SpeedTreeBillboardShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: apGeometry, abForceShader, abAllow30Shaders
 // pdb locals: ppropstate
-int BA86C0Owner::SpeedTreeBillboardShaderProperty_ClarifyShader(A5A040Cls* apGeometry, int abForceShader, int abAllow30Shaders)
+int SpeedTreeBillboardShaderProperty_View::SpeedTreeBillboardShaderProperty_ClarifyShader(NiAVObject_View19* apGeometry, int abForceShader, int abAllow30Shaders)
 {
     if ((char*)apGeometry + 0x9c == 0)
         apGeometry->UpdateProperties();
@@ -277,7 +279,7 @@ struct ObjHdr
     unsigned short unkA;
     unsigned short unkC;
     unsigned short unkE;
-    void FUN_0096ad30(int v);
+    void NiTArray_SetSize_2(int v);
     void FUN_0096ae90(unsigned int count, void** out);
 };
 
@@ -293,13 +295,13 @@ void __stdcall SpeedTreeBillboardShaderProperty_GetViewerStrings(ObjHdr* apStrin
     unsigned int count = pObj->unkA;
     if (count >= pObj->unk8)
     {
-        pObj->FUN_0096ad30((int)(pObj->unkE + count));
+        pObj->NiTArray_SetSize_2((int)(pObj->unkE + count));
     }
     pObj->FUN_0096ae90(count, &pValue);
 }
 
 struct S_00b68ed0_Stream;
-struct S_00b68ed0_Obj
+struct BSShaderLightingProperty_View4 // src: XBOX_DEBUG_PDB 0x83183590 (old: S_00b68ed0_Obj)
 {
     void ReadFromStream(S_00b68ed0_Stream*);
 };
@@ -311,5 +313,5 @@ struct FUN_00ba8660_S
 // src: COMMUNITY 0x00ba8660
 void FUN_00ba8660_S::_BSShaderPPLightingProperty_SaveBinary(S_00b68ed0_Stream* p)
 {
-    ((S_00b68ed0_Obj*)this)->ReadFromStream(p);
+    ((BSShaderLightingProperty_View4*)this)->ReadFromStream(p);
 }

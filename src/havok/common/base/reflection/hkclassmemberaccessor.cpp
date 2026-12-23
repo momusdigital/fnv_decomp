@@ -4,7 +4,7 @@
 
 #include "../../../../../include/Pair.h"
 
-struct FUN_00d87210_class
+struct hkClassMemberAccessor_View10 // src: XBOX_DEBUG_PDB 0x835a5ec0 (old: FUN_00d87210_class)
 {
     char* m_p;
     char* __thiscall hkClassMemberAccessor_asPointer(int index);
@@ -14,7 +14,7 @@ struct FUN_00d87210_class
 // src: XBOX_PDB 0x00d87210
 // pdb: hkClassMemberAccessor::asPointer | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
-char* __thiscall FUN_00d87210_class::hkClassMemberAccessor_asPointer(int index)
+char* __thiscall hkClassMemberAccessor_View10::hkClassMemberAccessor_asPointer(int index)
 {
     return m_p + index * 4;
 }
@@ -28,7 +28,7 @@ char* __fastcall hkClassMemberAccessor_asCstring(char* self, int edx, int index)
     return *(char**)self + index * 4;
 }
 
-struct FUN_00d87260_cls
+struct hkClassMemberAccessor_View11 // src: XBOX_DEBUG_PDB 0x835a6190 (old: FUN_00d87260_cls)
 {
     char* __thiscall hkClassMemberAccessor_asHalf(int index);
 };
@@ -37,7 +37,7 @@ struct FUN_00d87260_cls
 // src: XBOX_PDB 0x00d87260
 // pdb: hkClassMemberAccessor::asHalf | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
-char* __thiscall FUN_00d87260_cls::hkClassMemberAccessor_asHalf(int index)
+char* __thiscall hkClassMemberAccessor_View11::hkClassMemberAccessor_asHalf(int index)
 {
     return *reinterpret_cast<char**>(this) + index * 2;
 }
@@ -161,7 +161,7 @@ int CpuObject::ComputeValue_00d872e0(int amount)
     return value + amount;
 }
 
-struct FUN_00d87360_class
+struct hkClassMemberAccessor_View13 // src: XBOX_DEBUG_PDB 0x835a6aa8 (old: FUN_00d87360_class)
 {
     char* m_p;
     char* hkClassMemberAccessor_asVariant(int index);
@@ -170,7 +170,7 @@ struct FUN_00d87360_class
 // src: XBOX_PDB 0x00d87360
 // pdb: hkClassMemberAccessor::asVariant | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
-char* FUN_00d87360_class::hkClassMemberAccessor_asVariant(int index)
+char* hkClassMemberAccessor_View13::hkClassMemberAccessor_asVariant(int index)
 {
     return m_p + index * 8;
 }
@@ -191,10 +191,10 @@ struct D871A0Array
     int m_iCapacityState;
 };
 
-struct D871A0Buffer
+struct hkClassMemberAccessor_View4 // src: XBOX_RETAIL_PDB 0x82a79320 (old: D871A0Buffer)
 {
     void append(const void* data, int size, int flags);
-    D871A0Buffer& hkClassMemberAccessor_ctor(const D871A0Array& var, int memberName);
+    hkClassMemberAccessor_View4& hkClassMemberAccessor_ctor(const D871A0Array& var, int memberName);
 };
 
 // Appends the array's data buffer with its size and flags to this buffer, then returns this buffer.
@@ -202,7 +202,7 @@ struct D871A0Buffer
 // src: XBOX_RETAIL_PDB 0x00d871a0
 // pdb: hkClassMemberAccessor::hkClassMemberAccessor | hkClassMemberAccessor.obj | retail, call graph (shared callers), high
 // pdb params: obj, mem
-D871A0Buffer& D871A0Buffer::hkClassMemberAccessor_ctor(const D871A0Array& var, int memberName)
+hkClassMemberAccessor_View4& hkClassMemberAccessor_View4::hkClassMemberAccessor_ctor(const D871A0Array& var, int memberName)
 {
     append(var.m_data, var.m_iElementCount, memberName);
     return *this;
@@ -211,12 +211,12 @@ D871A0Buffer& D871A0Buffer::hkClassMemberAccessor_ctor(const D871A0Array& var, i
 struct TargetClass
 {
     void* ptr;
-    bool* __thiscall ComputeValue_00d871e0(bool* out);
+    bool* __thiscall hkClassMemberAccessor_isOk(bool* out);
 };
 
 // @fnv 0x00d871e0
-// src: GUESS 0x00d871e0 (confidence: low)
-bool* __thiscall TargetClass::ComputeValue_00d871e0(bool* out)
+// src: XBOX_RETAIL_PDB 0x82a793f0
+bool* __thiscall TargetClass::hkClassMemberAccessor_isOk(bool* out)
 {
     *out = (this->ptr != 0);
     return out;
@@ -225,8 +225,8 @@ bool* __thiscall TargetClass::ComputeValue_00d871e0(bool* out)
 typedef hkArrayBase<char> D87240Array;
 
 // @fnv 0x00d87240
-// src: GUESS 0x00d87240 (confidence: low)
-template<> char& hkArrayBase<char>::GetIndexedValue_00d87240(int i)
+// src: XBOX_RETAIL_PDB 0x82a79448
+template<> char& hkArrayBase<char>::hkClassMemberAccessor_asBool(int i)
 {
     return m_data[i];
 }
@@ -278,7 +278,7 @@ char* FUN_00d87330_class::GetElementPointer48(int index)
     return m_p + index * 0x30;
 }
 
-struct FUN_00d87340_cls
+struct hkClassMemberAccessor_View12 // src: XBOX_DEBUG_PDB 0x835a6980 (old: FUN_00d87340_cls)
 {
     Pair* m_p;
 
@@ -289,7 +289,7 @@ struct FUN_00d87340_cls
 // src: XBOX_PDB 0x00d87340
 // pdb: hkClassMemberAccessor::asSimpleArray | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
-Pair* FUN_00d87340_cls::hkClassMemberAccessor_asSimpleArray(int index)
+Pair* hkClassMemberAccessor_View12::hkClassMemberAccessor_asSimpleArray(int index)
 {
     return m_p + index;
 }
@@ -306,7 +306,7 @@ int FnvCpu_FUN_00d871f0_CpuObject::GetValue()
     return value;
 }
 
-struct FUN_00d87200_cls
+struct hkClassMemberAccessor_View9 // src: XBOX_DEBUG_PDB 0x835a5e40 (old: FUN_00d87200_cls)
 {
     void* m_data;
     void* hkClassMemberAccessor_getAddress();
@@ -315,12 +315,12 @@ struct FUN_00d87200_cls
 // @fnv 0x00d87200
 // src: XBOX_PDB 0x00d87200
 // pdb: hkClassMemberAccessor::getAddress | hkClassMemberAccessor.obj | debug, upstream name already matches, high
-void* FUN_00d87200_cls::hkClassMemberAccessor_getAddress()
+void* hkClassMemberAccessor_View9::hkClassMemberAccessor_getAddress()
 {
     return m_data;
 }
 
-struct D87370Obj
+struct hkClassMemberAccessor_View6 // src: XBOX_DEBUG_PDB 0x835a6b38 (old: D87370Obj)
 {
     void* unk00;
     int unk04;
@@ -330,7 +330,7 @@ struct D87370Obj
 // @fnv 0x00d87370
 // src: XBOX_PDB 0x00d87370
 // pdb: hkClassMemberAccessor::getClassMember | hkClassMemberAccessor.obj | debug, upstream name already matches, high
-int __thiscall D87370Obj::hkClassMemberAccessor_getClassMember()
+int __thiscall hkClassMemberAccessor_View6::hkClassMemberAccessor_getClassMember()
 {
     return unk04;
 }

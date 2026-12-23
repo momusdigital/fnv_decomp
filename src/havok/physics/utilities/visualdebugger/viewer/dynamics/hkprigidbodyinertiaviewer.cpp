@@ -16,9 +16,9 @@ __forceinline hkMemoryAllocator& routerHeap(hkMemoryRouter& router)
 void __cdecl hkpRigidBodyInertiaViewer_create();
 
 extern int hkpRigidBodyInertiaViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01268ffc (old: DAT_01268ffc)
-extern int DAT_01269cd0;
+extern int hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
 
-struct FUN_00dd9380_StandIn {
+struct hkProcessFactory_View7 { // src: XBOX_RETAIL_PDB 0x82adbac0 (old: FUN_00dd9380_StandIn)
     int __thiscall hkProcessFactory_registerProcess(const char* viewerName, void* creationFunction);
 };
 
@@ -27,7 +27,7 @@ struct FUN_00dd9380_StandIn {
 // pdb: hkpRigidBodyInertiaViewer::registerViewer | hkpRigidBodyInertiaViewer.obj | retail, string-set bridge, high
 void __cdecl hkpRigidBodyInertiaViewer_registerViewer()
 {
-    hkpRigidBodyInertiaViewer_m_tag = ((FUN_00dd9380_StandIn*)DAT_01269cd0)->hkProcessFactory_registerProcess("Inertia Tensors", &hkpRigidBodyInertiaViewer_create);
+    hkpRigidBodyInertiaViewer_m_tag = ((hkProcessFactory_View7*)hkSingleton_s_instance_12)->hkProcessFactory_registerProcess("Inertia Tensors", &hkpRigidBodyInertiaViewer_create);
 }
 
 struct SubObject {
@@ -54,18 +54,19 @@ struct Field28 {
     virtual void vfunc1(void* item);
 };
 
-struct FUN_00d67020_class {
+struct hkpRigidBodyInertiaViewer_View8 { // src: XBOX_RETAIL_PDB 0x82a58148 (old: FUN_00d67020_class)
     char pad00[0x28];
     Field28 field28;
     int field2c;
 
-    void VisitSubObjects(Arg* arg);
+    void hkpRigidBodyInertiaViewer_addWorld(Arg* arg);
 };
 
 // @fnv 0x00d67020
+// src: XBOX_RETAIL_PDB 0x82a58148
 // pdb: hkpRigidBodyInertiaViewer::addWorld | hkpRigidBodyInertiaViewer.obj | retail, object-file run extension, low
 // pdb params: world
-void FUN_00d67020_class::VisitSubObjects(Arg* arg) {
+void hkpRigidBodyInertiaViewer_View8::hkpRigidBodyInertiaViewer_addWorld(Arg* arg) {
     arg->hkpWorld_addEntityListener(this ? &field28 : 0);
     arg->hkpWorld_addWorldPostSimulationListener(this ? &field2c : 0);
 
@@ -92,7 +93,7 @@ void FUN_00d67020_class::VisitSubObjects(Arg* arg) {
     }
 }
 
-struct Handler { void VisitSubObjects(int); };
+struct Handler { void hkpRigidBodyInertiaViewer_addWorld(int); };
 struct Collection {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
@@ -104,18 +105,19 @@ struct Collection {
 struct Owner {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18;
     Collection* collection;
-    void __thiscall ProcessCollectionItems();
+    void __thiscall hkpRigidBodyInertiaViewer_init();
 };
-// Iterates the collection's items and passes each to VisitSubObjects on the Handler at this-8, if the collection exists.
+// Iterates the collection's items and passes each to hkpRigidBodyInertiaViewer_addWorld on the Handler at this-8, if the collection exists.
 // @fnv 0x00d67110
+// src: XBOX_RETAIL_PDB 0x82a582f0
 // pdb: hkpRigidBodyInertiaViewer::init | hkpRigidBodyInertiaViewer.obj | retail, vtable slot, high
-void __thiscall Owner::ProcessCollectionItems() {
+void __thiscall Owner::hkpRigidBodyInertiaViewer_init() {
     if (collection != 0) {
         int n = collection->count;
         int i = 0;
         if (0 < n) {
             do {
-                ((Handler*)((char*)this - 8))->VisitSubObjects(collection->items[i]);
+                ((Handler*)((char*)this - 8))->hkpRigidBodyInertiaViewer_addWorld(collection->items[i]);
                 i = i + 1;
             } while (i < n);
         }
@@ -130,14 +132,14 @@ struct SecondaryBase {
     void UpdateFields_00d67160();
 };
 struct CompleteObject : Prefix32, SecondaryBase {
-    void VisitSubObjects();
+    void hkpRigidBodyInertiaViewer_addWorld();
 };
-// Adjusts this to the enclosing CompleteObject and calls its VisitSubObjects method.
+// Adjusts this to the enclosing CompleteObject and calls its hkpRigidBodyInertiaViewer_addWorld method.
 // @fnv 0x00d67160
 // src: GUESS 0x00d67160 (confidence: low)
 void SecondaryBase::UpdateFields_00d67160() {
     CompleteObject* pCompleteObject = reinterpret_cast<CompleteObject*>(reinterpret_cast<char*>(this) - sizeof(Prefix32));
-    pCompleteObject->VisitSubObjects();
+    pCompleteObject->hkpRigidBodyInertiaViewer_addWorld();
 }
 
 template <typename T>
@@ -148,7 +150,7 @@ __forceinline void hkArrayBase<T>::removeAt(int index)
         m_data[index] = m_data[m_iElementCount];
 }
 
-struct S_00d67170 {
+struct hkpRigidBodyInertiaViewer_View9 { // src: XBOX_RETAIL_PDB 0x82a58358 (old: S_00d67170)
     int unk0;
     int unk4;
     hkArray<void*> unk8;
@@ -159,7 +161,7 @@ struct S_00d67170 {
 // @fnv 0x00d67170
 // pdb: hkpRigidBodyInertiaViewer::entityRemovedCallback | hkpRigidBodyInertiaViewer.obj | debug, vtable slot, medium
 // pdb params: entity
-void S_00d67170::RemoveItem(void* item)
+void hkpRigidBodyInertiaViewer_View9::RemoveItem(void* item)
 {
     int index = unk8.indexOf(item);
     if (index >= 0)
@@ -168,8 +170,8 @@ void S_00d67170::RemoveItem(void* item)
 
 extern int hkpRigidBodyInertiaViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01268ffc (old: DAT_01268ffc)
 // @fnv 0x00d678e0
-// src: GUESS 0x00d678e0 (confidence: low)
-int __cdecl Object_GetDAT_01268ffc_00d678e0()
+// src: XBOX_RETAIL_PDB 0x82a58c78
+int __cdecl hkpRigidBodyInertiaViewer_getProcessTag()
 {
     return hkpRigidBodyInertiaViewer_m_tag;
 }
@@ -202,7 +204,7 @@ struct FUN_00d66f30_item {
     hkArrayBase<int> m_kList;
 };
 
-struct FUN_00d66f30_params {
+struct hkpWorld_View21 { // src: XBOX_DEBUG_PDB 0x832f5e18 (old: FUN_00d66f30_params)
     int unk00;
     int unk04;
     int unk08;
@@ -228,7 +230,7 @@ struct FUN_00d66f30_params {
     void ClearValue(void* apTarget);
 };
 
-struct FUN_00d66f30_cls {
+struct hkpRigidBodyInertiaViewer_View7 { // src: XBOX_RETAIL_PDB 0x82a57fa0 (old: FUN_00d66f30_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -242,14 +244,14 @@ struct FUN_00d66f30_cls {
     FUN_00d66f30_inner m_kInner;
     int m_iN;
 
-    void ProcessEntries_00d66f30(FUN_00d66f30_params* apParams);
+    void hkpRigidBodyInertiaViewer_removeWorld(hkpWorld_View21* apParams);
 };
 
 // @fnv 0x00d66f30
-// src: GUESS 0x00d66f30 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a57fa0
 // pdb: hkpRigidBodyInertiaViewer::removeWorld | hkpRigidBodyInertiaViewer.obj | retail, object-file run extension, low
 // pdb params: world
-void FUN_00d66f30_cls::ProcessEntries_00d66f30(FUN_00d66f30_params* apParams)
+void hkpRigidBodyInertiaViewer_View7::hkpRigidBodyInertiaViewer_removeWorld(hkpWorld_View21* apParams)
 {
     apParams->hkpWorld_removeEntityListener(this != 0 ? &m_kInner : 0);
     apParams->ClearValue(this != 0 ? &m_iN : 0);
@@ -277,7 +279,7 @@ void FUN_00d66f30_cls::ProcessEntries_00d66f30(FUN_00d66f30_params* apParams)
 }
 
 struct Outer {
-    void __thiscall ProcessEntries_00d66f30(void* arg);
+    void __thiscall hkpRigidBodyInertiaViewer_removeWorld(void* arg);
 };
 
 struct TargetClass {
@@ -287,22 +289,22 @@ struct TargetClass {
 // @fnv 0x00d67150
 // src: GUESS 0x00d67150 (confidence: low)
 void TargetClass::ForwardCall_00d67150(void* arg) {
-    ((Outer*)((char*)this - 0x20))->ProcessEntries_00d66f30(arg);
+    ((Outer*)((char*)this - 0x20))->hkpRigidBodyInertiaViewer_removeWorld(arg);
 }
 
-class D671F0ListenerA {
+class hkpEntityListener_View10 { // src: EXE 0x0102f13c (old: D671F0ListenerA)
 public:
     virtual void unk00();
 };
 
-class D671F0ListenerB {
+class hkpWorldPostSimulationListener_View3 { // src: EXE 0x010ccf7c (old: D671F0ListenerB)
 public:
     virtual void unk00();
 };
 
 class D671F0Island {
 public:
-    void addListener(D671F0ListenerA* listener);
+    void addListener(hkpEntityListener_View10* listener);
 };
 
 struct D671F0World {
@@ -360,15 +362,15 @@ public:
     virtual void unk00();
 };
 
-class D671F0Base : public D671F0BaseA, public D671F0BaseB, public D671F0BaseC {
+class hkpWorldViewerBase_View3 : public D671F0BaseA, public D671F0BaseB, public D671F0BaseC { // src: XBOX_RETAIL_PDB 0x82ae08e0 (old: D671F0Base)
 public:
-    D671F0Base(void* contexts);
+    hkpWorldViewerBase_View3(void* contexts);
 
     D671F0World* m_pOwningWorld;
 };
 
 // pdb: class hkpRigidBodyInertiaViewer, size 0x48, bases: hkpWorldViewerBase, hkpEntityListener, hkpWorldPostSimulationListener, 2 members
-class hkpRigidBodyInertiaViewer : public D671F0Base, public D671F0ListenerA, public D671F0ListenerB { // src: EXE 0x010d1d24 (vtable; old: FUN_00d671f0)
+class hkpRigidBodyInertiaViewer : public hkpWorldViewerBase_View3, public hkpEntityListener_View10, public hkpWorldPostSimulationListener_View3 { // src: EXE 0x010d1d24 (vtable; old: FUN_00d671f0)
 public:
     hkpRigidBodyInertiaViewer(void* contexts);
 
@@ -376,11 +378,11 @@ public:
     hkArray<void*> m_displayBoxes; // src: XBOX_RETAIL_PDB +0x3c (old: m_arrayB)
 };
 
-// Constructor that forwards info to the D671F0Base base constructor and initializes the two listener arrays.
+// Constructor that forwards info to the hkpWorldViewerBase_View3 base constructor and initializes the two listener arrays.
 // @fnv 0x00d671f0
 // pdb: hkpRigidBodyInertiaViewer::hkpRigidBodyInertiaViewer | hkpRigidBodyInertiaViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
-hkpRigidBodyInertiaViewer::hkpRigidBodyInertiaViewer(void* contexts) : D671F0Base(contexts)
+hkpRigidBodyInertiaViewer::hkpRigidBodyInertiaViewer(void* contexts) : hkpWorldViewerBase_View3(contexts)
 {
 }
 
@@ -405,9 +407,9 @@ public:
     virtual ~D67880Interface();
 };
 
-class D67880Object : public D67880ReferencedObject, public D67880Interface {
+class hkpRigidBodyInertiaViewer_View6 : public D67880ReferencedObject, public D67880Interface { // src: XBOX_RETAIL_PDB 0x82a58440 (old: D67880Object)
 public:
-    __declspec(nothrow) D67880Object(const void* contexts);
+    __declspec(nothrow) hkpRigidBodyInertiaViewer_View6(const void* contexts);
 
     int unk0C;
     int unk10;
@@ -426,14 +428,14 @@ public:
     int unk44;
 };
 
-// Allocates a D67880Object from info and returns it as a D67880Interface pointer.
+// Allocates a hkpRigidBodyInertiaViewer_View6 from info and returns it as a D67880Interface pointer.
 // @fnv 0x00d67880
 // src: XBOX_RETAIL_PDB 0x00d67880
 // pdb: hkpRigidBodyInertiaViewer::create | hkpRigidBodyInertiaViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
 D67880Interface* __cdecl hkpRigidBodyInertiaViewer_create(const void* contexts)
 {
-    return new D67880Object(contexts);
+    return new hkpRigidBodyInertiaViewer_View6(contexts);
 }
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
@@ -447,7 +449,7 @@ __forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocator& allocator, const
     D671B0ConstructWithCopy<T>(m_data + m_iElementCount, 1, val);
     m_iElementCount++;
 }
-struct D671B0Owner {
+struct hkpRigidBodyInertiaViewer_View5 { // src: XBOX_RETAIL_PDB 0x82a583c8 (old: D671B0Owner)
     int unk00;
     int unk04;
     hkArray<void*> m_ppData;
@@ -458,18 +460,18 @@ struct D671B0Owner {
 // pdb: hkpRigidBodyInertiaViewer::entityAddedCallback | hkpRigidBodyInertiaViewer.obj | retail, vtable slot, high
 // pdb params: entity
 // pdb locals: rigidBody
-void D671B0Owner::AddItem(void* entity)
+void hkpRigidBodyInertiaViewer_View5::AddItem(void* entity)
 {
     m_ppData.pushBack(entity);
 }
 
-extern int DAT_010d1d80;
-extern int DAT_010d1d60;
-extern int DAT_010d1d50;
-extern int DAT_010d1d34;
-extern int DAT_010d1d24;
-extern int DAT_010ccf7c;
-extern int DAT_0102f13c;
+extern int hkpRigidBodyInertiaViewer_vftable; // src: EXE 0x010d1d80 (old: DAT_010d1d80)
+extern int hkpRigidBodyInertiaViewer_vftable_8; // src: EXE 0x010d1d60 (old: DAT_010d1d60)
+extern int hkpRigidBodyInertiaViewer_vftable_20; // src: EXE 0x010d1d50 (old: DAT_010d1d50)
+extern int hkpRigidBodyInertiaViewer_vftable_28; // src: EXE 0x010d1d34 (old: DAT_010d1d34)
+extern int hkpRigidBodyInertiaViewer_vftable_2c; // src: EXE 0x010d1d24 (old: DAT_010d1d24)
+extern int hkpWorldPostSimulationListener_vftable; // src: EXE 0x010ccf7c (old: DAT_010ccf7c)
+extern int hkpEntityListener_vftable; // src: EXE 0x0102f13c (old: DAT_0102f13c)
 
 template <class T> __forceinline void destructArray_d672(T* p, int n)
 {
@@ -574,32 +576,32 @@ struct Viewer_d672 {
     int* m_vtbl2C;
     hkArray<int> m_ids;
     hkArray<DisplayGeometry_d672> m_geometries;
-    void ProcessEntries_00d66f30(Entity_d672* entity);
-    void FUN_00ddcc60();
+    void hkpRigidBodyInertiaViewer_removeWorld(Entity_d672* entity);
+    void hkpWorldViewerBase_Destructor();
     void hkpRigidBodyInertiaViewer_dtor();
 };
 
-// Resets vtable pointers, calls FUN_00d66f30 on each actor entry of the owning world, clears the geometry and id arrays, then calls FUN_00ddcc60.
+// Resets vtable pointers, calls FUN_00d66f30 on each actor entry of the owning world, clears the geometry and id arrays, then calls hkpWorldViewerBase_Destructor.
 // @fnv 0x00d67250
 // src: XBOX_RETAIL_PDB 0x00d67250
 // pdb: hkpRigidBodyInertiaViewer::~hkpRigidBodyInertiaViewer | hkpRigidBodyInertiaViewer.obj | retail, object-file gap fill, high
 void Viewer_d672::hkpRigidBodyInertiaViewer_dtor()
 {
-    m_vtbl00 = &DAT_010d1d80;
-    m_vtbl08 = &DAT_010d1d60;
-    m_vtbl20 = &DAT_010d1d50;
-    m_vtbl28 = &DAT_010d1d34;
-    m_vtbl2C = &DAT_010d1d24;
+    m_vtbl00 = &hkpRigidBodyInertiaViewer_vftable;
+    m_vtbl08 = &hkpRigidBodyInertiaViewer_vftable_8;
+    m_vtbl20 = &hkpRigidBodyInertiaViewer_vftable_20;
+    m_vtbl28 = &hkpRigidBodyInertiaViewer_vftable_28;
+    m_vtbl2C = &hkpRigidBodyInertiaViewer_vftable_2c;
     if (m_pOwningWorld) {
         int n = m_pOwningWorld->m_iActorEntryCount;
         for (int i = 0; i < n; i++)
-            ProcessEntries_00d66f30(m_pOwningWorld->m_kActorEntries[i]);
+            hkpRigidBodyInertiaViewer_removeWorld(m_pOwningWorld->m_kActorEntries[i]);
     }
     m_geometries.clearAndDeallocate();
     m_ids.clearAndDeallocate();
-    m_vtbl2C = &DAT_010ccf7c;
-    m_vtbl28 = &DAT_0102f13c;
-    FUN_00ddcc60();
+    m_vtbl2C = &hkpWorldPostSimulationListener_vftable;
+    m_vtbl28 = &hkpEntityListener_vftable;
+    hkpWorldViewerBase_Destructor();
 }
 
 struct D678F0Primary {
@@ -622,14 +624,14 @@ struct D678F0Secondary {
     virtual void FUN_00d678f0();
 };
 
-struct D678F0Object : D678F0Primary, D678F0Secondary {
-    D678F0Object();
+struct hkpRigidBodyInertiaViewer_View : D678F0Primary, D678F0Secondary { // src: XBOX_RETAIL_PDB 0x82a58ca8 (old: D678F0Object)
+    hkpRigidBodyInertiaViewer_View();
 
 // @fnv 0x00d678f0
     virtual void FUN_00d678f0();
 };
 
-D678F0Object::D678F0Object()
+hkpRigidBodyInertiaViewer_View::hkpRigidBodyInertiaViewer_View()
 {
 }
 
@@ -650,15 +652,15 @@ struct D67900Secondary {
     virtual void AdjustThisAndForward_00d67900();
 };
 
-struct D67900Object : D67900Primary, D67900Secondary {
-    D67900Object();
+struct hkpRigidBodyInertiaViewer_View2 : D67900Primary, D67900Secondary { // src: XBOX_RETAIL_PDB 0x82a58ca8 (old: D67900Object)
+    hkpRigidBodyInertiaViewer_View2();
 
 // @fnv 0x00d67900
 // src: GUESS 0x00d67900 (confidence: low)
     virtual void AdjustThisAndForward_00d67900();
 };
 
-D67900Object::D67900Object()
+hkpRigidBodyInertiaViewer_View2::hkpRigidBodyInertiaViewer_View2()
 {
 }
 
@@ -702,23 +704,24 @@ void AdjOwner::key_fn() { }
 AdjOwner* make_adj_owner() { static AdjOwner o; return &o; }
 
 namespace fnv_00d67930 {
-struct FUN_00d67930 {
-    virtual ~FUN_00d67930() throw();
+struct hkpRigidBodyInertiaViewer_View4 { // src: XBOX_RETAIL_PDB 0x82a584e8 (old: FUN_00d67930)
+    virtual ~hkpRigidBodyInertiaViewer_View4() throw();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00d67930();
+    hkpRigidBodyInertiaViewer_View4();
     static void operator delete(void* p, unsigned int)
     {
-        FUN_00d67930* b = static_cast<FUN_00d67930*>(p);
+        hkpRigidBodyInertiaViewer_View4* b = static_cast<hkpRigidBodyInertiaViewer_View4*>(p);
         routerHeap(hkMemoryRouter::getInstance()).blockFree(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // Default constructor with an empty body for a type with a virtual destructor, m_usMemSizeAndFlags and m_sReferenceCount.
 // @fnv 0x00d67930
+// src: XBOX_RETAIL_PDB 0x82a58ca8
 // pdb: hkpRigidBodyInertiaViewer::`scalar deleting destructor' | hkpRigidBodyInertiaViewer.obj | retail, vtable slot, high
-FUN_00d67930::FUN_00d67930() {}
+hkpRigidBodyInertiaViewer_View4::hkpRigidBodyInertiaViewer_View4() {}
 }  // namespace fnv_00d67930
 
 #include <math.h>
@@ -804,7 +807,7 @@ struct Motion : MotionHeader {
     int unk88;
     int unk8c;
     Vec centerOfMass;
-    float FUN_00c86430();
+    float hkpMotion_getMass();
 };
 struct Body {
     int unk00;
@@ -866,7 +869,7 @@ struct Body {
     Motion motion;
     __forceinline Motion* getRigidMotion() { return &motion; }
     __forceinline const Motion* getRigidMotionC() const { return &motion; }
-    __forceinline float GetMassValue() { return getRigidMotion()->FUN_00c86430(); }
+    __forceinline float GetMassValue() { return getRigidMotion()->hkpMotion_getMass(); }
     __forceinline void GetInverseScaleMatrix(Inertia& m) { getRigidMotion()->getInertia(&m); }
     __forceinline const Transform& getTransform() const { return motion.transform; }
     __forceinline const Vec& getCenterOfMassLocal() const { return motion.centerOfMass; }
@@ -882,8 +885,8 @@ struct Shape {
     int type;
     int unk54, unk58, unk5c;
     ShapeVec4 halfExtents;
-    void FUN_00de1fc0();
-    void InitializeFields_00de2010(const Vec* dimensions, const Transform* transform);
+    void hkDisplayBox_Constructor();
+    void hkDisplayBox_setParameters(const Vec* dimensions, const Transform* transform);
 };
 void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
 template <typename T>
@@ -902,7 +905,7 @@ inline void destroyShapes(Shape* begin, int count) {
 inline void createShapes(Shape* begin, int count) {
     for (int k=0; k<count; ++k) {
         Shape* at = begin+k;
-        if (at) at->FUN_00de1fc0();
+        if (at) at->hkDisplayBox_Constructor();
     }
 }
 template <>
@@ -937,7 +940,7 @@ struct ViewerPart {
     int bodyCount;
     int bodyCapacity;
     hkArray<Shape> shapes;
-    void ProcessEntries_00d67340(float world);
+    void hkpRigidBodyInertiaViewer_postSimulationCallback(float world);
 };
 struct ViewerPrefix {
     virtual void v00();
@@ -946,11 +949,11 @@ struct ViewerPrefix {
 };
 struct Viewer : ViewerPrefix, ViewerPart {};
 // @fnv 0x00d67340
-// src: GUESS 0x00d67340 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a58660
 // pdb: hkpRigidBodyInertiaViewer::postSimulationCallback | hkpRigidBodyInertiaViewer.obj | retail, unique string literal, high
 // pdb params: world
 // pdb locals: geometries, m, t, halfExtents, centre, offset
-void ViewerPart::ProcessEntries_00d67340(float world) {
+void ViewerPart::hkpRigidBodyInertiaViewer_postSimulationCallback(float world) {
     recordEvent("TthkpRigidBodyInertiaViewer");
     recordEvent("TtgetProps");
     shapes.setSize(bodyCount);
@@ -976,7 +979,7 @@ void ViewerPart::ProcessEntries_00d67340(float world) {
             }
             rotated.set(_mm_add_ps(reinterpret_cast<const Vec&>(transform.r[3]).get(), rotated.get()));
             reinterpret_cast<Vec&>(transform.r[3]) = rotated;
-            shapes.m_data[used++].InitializeFields_00de2010(&dimensions, &transform);
+            shapes.m_data[used++].hkDisplayBox_setParameters(&dimensions, &transform);
         }
     }
     recordEvent(DAT_010c41f8);
@@ -1011,13 +1014,13 @@ struct D67910Secondary
     virtual void FUN_00d67910();
 };
 
-struct D67910Object : D67910Primary, D67910Secondary
+struct hkpRigidBodyInertiaViewer_View3 : D67910Primary, D67910Secondary // src: XBOX_RETAIL_PDB 0x82a58ca8 (old: D67910Object)
 {
-    D67910Object();
+    hkpRigidBodyInertiaViewer_View3();
 // @fnv 0x00d67910
     virtual void FUN_00d67910();
 };
 
-D67910Object::D67910Object()
+hkpRigidBodyInertiaViewer_View3::hkpRigidBodyInertiaViewer_View3()
 {
 }

@@ -28,10 +28,10 @@ void NiPSysModifierCtlr::LoadBinary(NiStream& kStream)
 }
 
 // @fnv 0x00a57400
-// src: XBOX_PDB 0x00a57400
+// src: XBOX_RETAIL_PDB 0x82bc33b0 (was XBOX_PDB)
 // pdb: NiExtraDataController::PostLinkObject | NiExtraDataController.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void NiExtraDataController::PostLinkObject_00a57400(NiStream& kStream)
+void NiExtraDataController::NiExtraDataController_PostLinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
     if (m_pkTarget)
@@ -52,9 +52,10 @@ bool __fastcall RegisterExtraDataStreamables(NiExtraDataController* self, int, N
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 // Releases the extra data and resolves it again after changing the target.
 // @fnv 0x00a57330
+// src: XBOX_RETAIL_PDB 0x82bc3258
 // pdb: NiExtraDataController::SetTarget | NiExtraDataController.obj | retail, object-file gap fill, high
 // pdb params: pkTarget
-void __fastcall SetExtraDataTarget(NiExtraDataController* self, int, NiObjectNET* pkTarget)
+void __fastcall NiExtraDataController_SetTarget(NiExtraDataController* self, int, NiObjectNET* pkTarget)
 {
     NiExtraData* p = self->m_spExtraData.m_pObject;
     if (p)
@@ -68,11 +69,11 @@ void __fastcall SetExtraDataTarget(NiExtraDataController* self, int, NiObjectNET
         RefreshExtraData(self);
 }
 
-extern char const* const g_011f3e6c_arg1;
+extern char const* const NiFloatExtraDataController_ms_RTTI_arg1;
 
-void __stdcall _FUN_00a390a0(StrArr* array);
-void* __cdecl _FUN_00a7d330(void* value);
-char* __cdecl NiGetViewerString_00a7d5e0(char const* pcPrefix, char const* pcValue);
+void __stdcall NiSingleInterpController_GetViewerStrings(StrArr* array);
+void* __cdecl NiGetViewerString_2(void* value);
+char* __cdecl NiGetViewerString_11(char const* pcPrefix, char const* pcValue);
 
 // @fnv 0x00a57420
 // pdb: NiExtraDataController::GetViewerStrings | NiExtraDataController.obj | retail, string-set bridge, high
@@ -81,9 +82,9 @@ void __fastcall GetExtraDataViewerStrings(NiExtraDataController* self, int, StrA
 {
     StrArr* array = strings;
 
-    _FUN_00a390a0(array);
+    NiSingleInterpController_GetViewerStrings(array);
 
-    char* value = static_cast<char*>(_FUN_00a7d330(const_cast<char*>(g_011f3e6c_arg1)));
+    char* value = static_cast<char*>(NiGetViewerString_2(const_cast<char*>(NiFloatExtraDataController_ms_RTTI_arg1)));
 
     unsigned int index = array->m_usSize;
     if (index >= array->m_usMaxSize)
@@ -91,7 +92,7 @@ void __fastcall GetExtraDataViewerStrings(NiExtraDataController* self, int, StrA
     array->SetAt(index, value);
 
     char const* pcExtraDataName = self->m_kExtraDataName.m_kHandle;
-    value = NiGetViewerString_00a7d5e0("Extra Data Name", pcExtraDataName);
+    value = NiGetViewerString_11("Extra Data Name", pcExtraDataName);
 
     index = array->m_usSize;
     if (index >= array->m_usMaxSize)
@@ -104,7 +105,7 @@ struct FUN_00a57150_obj53
     void FUN_00a53c30(void* first, void** ppArg);
 };
 
-struct FUN_00a57150_obj66
+struct NiPointer_View58 // src: XBOX_DEBUG_PDB 0x824b9cc0 (confidence: medium) (old: FUN_00a57150_obj66)
 {
     void FUN_0066b0d0(void* arg);
 };
@@ -123,7 +124,7 @@ void __fastcall ProcessExtraDataClone(NiExtraDataController* self, int, void* ar
             NiExtraDataController* other = (NiExtraDataController*)arg;
             FUN_00a57150_obj53* o2 = (FUN_00a57150_obj53*)*(void**)src;
             o2->FUN_00a53c30(self->m_spExtraData.m_pObject, &arg);
-            FUN_00a57150_obj66* p = (FUN_00a57150_obj66*)&other->m_spExtraData;
+            NiPointer_View58* p = (NiPointer_View58*)&other->m_spExtraData;
             p->FUN_0066b0d0(arg);
         }
     }
@@ -141,10 +142,11 @@ template <class T> inline T* NiPointer<T>::operator->() const
 
 // The original entry point returns a byte rather than the shared bool signature.
 // @fnv 0x00a571e0
+// src: XBOX_RETAIL_PDB 0x82bc3078
 // pdb: NiExtraDataController::IsEqual | NiExtraDataController.obj | debug, call graph (shared callers), medium
 // pdb params: pkObject
 // pdb locals: pkControl
-unsigned char __fastcall IsExtraDataEquivalent(NiExtraDataController* self, int,
+unsigned char __fastcall NiExtraDataController_IsEqual(NiExtraDataController* self, int,
                                                NiExtraDataController* other)
 {
     if (!((const NiSingleInterpController*)self)->NiSingleInterpController::IsEqual(other))
@@ -168,7 +170,7 @@ struct TypeRecord
 
 void* __fastcall GetFilename_00a62660(void* item);
 
-extern char g_011f4304;
+extern char NiObjectNET_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105904 (old: g_011f4304)
 extern unsigned int g_0109b220;
 
 static __forceinline bool HasTargetType(NiObjectNET* arg)
@@ -178,7 +180,7 @@ static __forceinline bool HasTargetType(NiObjectNET* arg)
         const TypeRecord* node = reinterpret_cast<const TypeRecord*>(arg->GetRTTI());
         while (node)
         {
-            if ((char*)node == &g_011f4304)
+            if ((char*)node == &NiObjectNET_ms_RTTI)
                 return true;
             node = node->next;
         }
@@ -186,10 +188,11 @@ static __forceinline bool HasTargetType(NiObjectNET* arg)
     return false;
 }
 // @fnv 0x00a57380
+// src: XBOX_RETAIL_PDB 0x82bc32f8
 // pdb: NiExtraDataController::InterpTargetIsCorrectType | NiExtraDataController.obj | retail, object-file gap fill, high
 // pdb params: pkTarget
 // pdb locals: ui, kExtraDataName, pkExtraData
-bool __fastcall HasMatchingExtraData(NiExtraDataController* self, int, NiObjectNET* pCandidate)
+bool __fastcall NiExtraDataController_InterpTargetIsCorrectType(NiExtraDataController* self, int, NiObjectNET* pCandidate)
 {
     if (!HasTargetType(pCandidate))
         return false;

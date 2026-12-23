@@ -109,8 +109,9 @@ NavMesh::NavMesh() : POVs(37)
 
 // Deletes the BGSDefaultObjectManager singleton instance and clears its pointer if it is set.
 // @fnv 0x0058d710
+// src: XBOX_RETAIL_PDB 0x823a6c60
 // pdb: BGSDefaultObjectManager::ReleaseInstance | BGSDefaultObjectManager.obj | debug, object-file gap fill, medium
-void DestroyDefaultObjectManager()
+void BGSDefaultObjectManager_ReleaseInstance()
 {
     if (BGSDefaultObjectManager::ms_pSystemUtility)
     {
@@ -135,7 +136,7 @@ BGSDefaultObjectManager::~BGSDefaultObjectManager()
 {
 }
 
-void __cdecl TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
+void __cdecl TESForm_AddChunkArray_2(unsigned int, unsigned int*, unsigned int);
 // @fnv 0x0058d870
 // pdb: BGSDefaultObjectManager::Save | BGSDefaultObjectManager.obj | retail, upstream name already matches, high
 // pdb locals: pidarray, i
@@ -151,6 +152,6 @@ void BGSDefaultObjectManager::Save()
         else
             pidarray4[i] = 0;
     }
-    TESForm_AddChunkArray_00485710(0x41544144, pidarray4, 34);
+    TESForm_AddChunkArray_2(0x41544144, pidarray4, 34);
     FinishFormRecord();
 }

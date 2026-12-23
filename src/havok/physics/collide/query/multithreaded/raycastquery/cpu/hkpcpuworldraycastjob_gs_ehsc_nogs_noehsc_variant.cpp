@@ -15,9 +15,9 @@ struct ValueHolder
     unsigned char value;
     unsigned char* CopyValue(unsigned char* output);
 };
-struct S_00df8990_Obj;
-extern void(__cdecl* DAT_0126ec04)(void* a, void* b, S_00df8990_Obj* obj);
-struct S_00df8990_Obj
+struct hkpFixedBufferRayHitCollector_View2;
+extern void(__cdecl* g_FixedBufferRayHitCollectorAddRayHitCallbackFunc)(void* a, void* b, hkpFixedBufferRayHitCollector_View2* obj);
+struct hkpFixedBufferRayHitCollector_View2 // src: XBOX_RETAIL_PDB 0x82afdd58 (old: S_00df8990_Obj)
 {
     void InvokeCallback(void* a, void* b);
 };
@@ -36,7 +36,7 @@ struct S_00df8d60_Data
     char unk4;
     signed char unk5;
 };
-struct S_00df8d60
+struct hkCpuWorldRayCastCollector_View2 // src: XBOX_RETAIL_PDB 0x82afdd78 (old: S_00df8d60)
 {
     int unk0;
     int unk4;
@@ -63,7 +63,7 @@ struct Container
 {
     void CastBody_Thunk(int* apOut, int aiValue);
 };
-struct FUN_00df8db0_cls
+struct hkCpuWorldRayCastCollector_View3 // src: XBOX_RETAIL_PDB 0x82afe230 (old: FUN_00df8db0_cls)
 {
     int unk00;
     int unk04;
@@ -72,13 +72,13 @@ struct FUN_00df8db0_cls
 
     float GetResult(ParamBlock* leaf);
 };
-extern int DAT_0101e594;
+extern int hkpRayHitCollector_vftable; // src: EXE 0x0101e594 (old: DAT_0101e594)
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00df8960_cls
+struct hkpFixedBufferRayHitCollector_View // src: XBOX_RETAIL_PDB 0x82afdcf0 (old: FUN_00df8960_cls)
 {
     int m_vptr;
 
-    FUN_00df8960_cls* FUN_00df8960(unsigned char acFlags);
+    hkpFixedBufferRayHitCollector_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 struct AdjustedBase
 {
@@ -95,11 +95,11 @@ struct FUN_00df8dd0_Param
     int unk08;
     unsigned int m_i0c;
 };
-struct FUN_00df8dd0_helper
+struct hkCpuWorldRayCastCollector_View5 // src: XBOX_RETAIL_PDB 0x82afdd78 (old: FUN_00df8dd0_helper)
 {
     void CastBody_Thunk(FUN_00df8dd0_Param** pp, unsigned int value);
 };
-struct FUN_00df8dd0_cls
+struct hkCpuWorldRayCastCollector_View4 // src: XBOX_RETAIL_PDB 0x82afe270 (old: FUN_00df8dd0_cls)
 {
     int unk00;
     int unk04;
@@ -119,14 +119,14 @@ struct DF8930Secondary
 {
     virtual void FUN_00df8930();
 };
-struct DF8930Object : DF8930Primary, DF8930Secondary
+struct hkCpuWorldRayCastCollector_View : DF8930Primary, DF8930Secondary // src: XBOX_RETAIL_PDB 0x82afe9a0 (old: DF8930Object)
 {
-    DF8930Object();
+    hkCpuWorldRayCastCollector_View();
 
 // @fnv 0x00df8930
     virtual void FUN_00df8930();
 };
-DF8930Object::DF8930Object()
+hkCpuWorldRayCastCollector_View::hkCpuWorldRayCastCollector_View()
 {}
 // Adjustor thunk for a secondary base of a multiply-inherited class.
 //
@@ -167,10 +167,10 @@ NiExtraDataBase::NiExtraDataBase()
 Derived::Derived()
 {}
 #include <xmmintrin.h>
-extern char DAT_010dbb04[];
-extern void(__cdecl* DAT_0126ec04)(void* a, void* b, struct S_00df8990_Obj* obj);
-struct S_00df8990_Obj;
-void __cdecl Runtime_ProcessEntries_00e2b9b0(void* a, void* b, S_00df8990_Obj* obj);
+extern char hkpFixedBufferRayHitCollector_vftable[]; // src: EXE 0x010dbb04 (old: DAT_010dbb04)
+extern void(__cdecl* g_FixedBufferRayHitCollectorAddRayHitCallbackFunc)(void* a, void* b, struct hkpFixedBufferRayHitCollector_View2* obj);
+struct hkpFixedBufferRayHitCollector_View2;
+void __cdecl Runtime_ProcessEntries_00e2b9b0(void* a, void* b, hkpFixedBufferRayHitCollector_View2* obj);
 struct Source
 {
     __m128 m_v00;
@@ -204,7 +204,7 @@ struct Spawned
         return p;
     }
     Spawned(unsigned int first, unsigned int last)
-        : m_00((unsigned int)DAT_010dbb04), m_04(1.0f), m_08(first), m_0c(first), m_10(last), m_14(0), m_18(0)
+        : m_00((unsigned int)hkpFixedBufferRayHitCollector_vftable), m_04(1.0f), m_08(first), m_0c(first), m_10(last), m_14(0), m_18(0)
     {}
 };
 struct SubBase
@@ -296,10 +296,10 @@ namespace fnv_00df8df0 {
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 extern unsigned int DAT_0126835c;
-extern const char DAT_010dbaf8, DAT_010dbae4, DAT_010dbad8, DAT_010dbacc;
+extern const char hkCpuWorldRayCastCollector_vftable, hkCpuWorldRayCastCollector_vftable_4, hkCpuWorldRayCastCollector_vftable_8, hkCpuWorldRayCastCollector_vftable_c; // src: EXE 0x010dbaf8 (old: DAT_010dbaf8)
 extern const char DAT_010dbb0c[], DAT_010c41f8[];
-extern const char DAT_010dbb04, DAT_010ccfac, DAT_010ccfa0, DAT_010ccf8c, DAT_010c3bb8;
-extern __m128 DAT_01267e30, DAT_010c7170, DAT_010cd670;
+extern const char hkpFixedBufferRayHitCollector_vftable, DAT_010ccfac, DAT_010ccfa0, hkKdTreeCastCollector_vftable, hkpBroadPhaseCastCollector_vftable; // src: EXE 0x010dbb04 (old: DAT_010dbb04)
+extern __m128 hkVector4Zero, DAT_010c7170, DAT_010cd670; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern const float DAT_01012068;
 struct __declspec(align(16)) Vec
 {
@@ -323,7 +323,7 @@ void __cdecl hkAabbTreeRayCastUtil_struct_hkAabbTreeData_hkAabbTreeAabb16_unsign
 void __cdecl hkTreeRayCastJobUtil_castRayKdTree(void*, void*, int, void*, int, int, int, int) throw();
 void __cdecl hkVector4_ProcessEntries_00e2b070(void*, void*, int, void*, int, int, int, int, int) throw();
 void __cdecl Runtime_ProcessEntries_00e2b510(void*, void*, int, void*, int, int, int, int, int) throw();
-void __cdecl hkKdTreeUtils_castRayBundleIterative_ProcessEntries_00e2acf0(void*, void*, int, void*, int, int, int, int, int) throw();
+void __cdecl hkTreeRayCastJobUtil_castRayBundleKdTree(void*, void*, int, void*, int, int, int, int, int) throw();
 void __cdecl castRayBroadPhase(void*, void*, void*, void*) throw();
 struct Finalizer
 {
@@ -455,10 +455,10 @@ struct __declspec(align(16)) Field
     Vec vector70;
     __forceinline void Init() throw()
     {
-        name0 = &DAT_010dbaf8;
-        name1 = &DAT_010dbae4;
-        name2 = &DAT_010dbad8;
-        name3 = &DAT_010dbacc;
+        name0 = &hkCpuWorldRayCastCollector_vftable;
+        name1 = &hkCpuWorldRayCastCollector_vftable_4;
+        name2 = &hkCpuWorldRayCastCollector_vftable_8;
+        name3 = &hkCpuWorldRayCastCollector_vftable_c;
         weight = 1.0f;
         property50 = 0;
         property54 = 0;
@@ -469,8 +469,8 @@ struct __declspec(align(16)) Field
     {
         name3 = &DAT_010ccfac;
         name2 = &DAT_010ccfa0;
-        *(const void* volatile*)&name1 = &DAT_010ccf8c;
-        *(const void* volatile*)&name0 = &DAT_010c3bb8;
+        *(const void* volatile*)&name1 = &hkKdTreeCastCollector_vftable;
+        *(const void* volatile*)&name0 = &hkpBroadPhaseCastCollector_vftable;
     }
 };
 struct State
@@ -480,7 +480,7 @@ struct State
     int a, b, c, d, e;
     __forceinline void Init() throw()
     {
-        type = &DAT_010dbb04;
+        type = &hkpFixedBufferRayHitCollector_vftable;
         weight = 1.0f;
         a = 0;
         b = 0;
@@ -606,7 +606,7 @@ void __cdecl hkCpuWorldRayCastJob(void* jobQueue, MeshRequest* nextJobOut)
                 SimdValue width;
                 width.sub(*(SimdValue*)&v->bounds, *(SimdValue*)&v->position);
                 SimdValue eq;
-                eq.eq(width, DAT_01267e30);
+                eq.eq(width, hkVector4Zero);
                 SimdValue selected;
                 selected.select(width, DAT_010c7170, eq);
                 __m128 value = selected.v;
@@ -664,7 +664,7 @@ void __cdecl hkCpuWorldRayCastJob(void* jobQueue, MeshRequest* nextJobOut)
                 *(__m128*)&scratch.range = *(__m128*)&shared.unit;
                 hkVector4_ProcessEntries_00e2b070(nextJobOut->passA, face, queryType, &scratch.range, 0, 0, 0, 0, 0);
                 Runtime_ProcessEntries_00e2b510(nextJobOut->passB, face, queryType, &scratch.range, 0, 0, 0, 0, 0);
-                hkKdTreeUtils_castRayBundleIterative_ProcessEntries_00e2acf0(queryFinal, face, queryType, &scratch.range, 0, 0, 0, 0, 0);
+                hkTreeRayCastJobUtil_castRayBundleKdTree(queryFinal, face, queryType, &scratch.range, 0, 0, 0, 0, 0);
                 ++face;
             } while (--iteration.count != 0);
         }

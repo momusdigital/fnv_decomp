@@ -35,7 +35,7 @@ struct S8d280_Mat
     }
 };
 
-class FUN_00c8d280_cls : public bhkRefObject
+class bhkRigidBody_View33 : public bhkRefObject // src: XBOX_DEBUG_PDB 0x832ee228 (old: FUN_00c8d280_cls)
 {
   public:
     S8d280_Mat* bhkRigidBody_GetTransform(S8d280_Mat* arTrans);
@@ -46,7 +46,7 @@ class FUN_00c8d280_cls : public bhkRefObject
 // pdb: bhkRigidBody::GetTransform | bhkRigidBody.obj | debug, upstream name already matches, high
 // pdb params: arTrans
 // pdb locals: pb
-S8d280_Mat* FUN_00c8d280_cls::bhkRigidBody_GetTransform(S8d280_Mat* arTrans)
+S8d280_Mat* bhkRigidBody_View33::bhkRigidBody_GetTransform(S8d280_Mat* arTrans)
 {
     if (this != 0)
     {
@@ -414,7 +414,7 @@ void MaterialInspector::bhkRigidBody_GetViewerStrings(InspectorList* apStrings)
     MemoryContext context;
     BaseInspect(apStrings);
     {
-        void* entry = MakeHeading(DAT_012681c0.m_pcName);
+        void* entry = MakeHeading(bhkRigidBody_ms_RTTI.m_pcName);
         {
             unsigned int index = apStrings->length;
             if (index >= apStrings->capacity)
@@ -639,9 +639,9 @@ __forceinline Q8f6e0_Pre::~Q8f6e0_Pre()
     if ((capFlags & 0x80000000) == 0)
         h.ReturnMemory(data, (capFlags & 0x3fffffff) * 8);
 }
-struct Q8f6e0_Dummy
+struct bhkRigidBodyCinfo_View5 // src: XBOX_RETAIL_PDB 0x8295bd38 (old: Q8f6e0_Dummy)
 {
-    void FromOldCinfo(Q8f6e0_Pre* p);
+    void bhkRigidBodyCinfo_OperatorAssign(Q8f6e0_Pre* p);
 };
 struct Q8f6e0_Arg
 {
@@ -731,10 +731,10 @@ struct Q8f6e0_Arg
     Q8f6e0_Mem* mem;
 };
 extern int __cdecl BSsprintf(char* buf, int n, const char* fmt, ...);
-extern Q8f6e0_Report* DAT_01268360;
+extern Q8f6e0_Report* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 extern const char str_010c6118[];
 extern const char str_010c60dc[];
-struct Q8f6e0_Obj
+struct bhkRigidBody_View15 // src: XBOX_RETAIL_PDB 0x8295e4a0 (old: Q8f6e0_Obj)
 {
     virtual void v00();
     virtual void v04();
@@ -781,7 +781,7 @@ struct Q8f6e0_Obj
     virtual int vA8();
     virtual void vac();
     virtual void vb0();
-    virtual Q8f6e0_Dummy* vB4(unsigned char* p);
+    virtual bhkRigidBodyCinfo_View5* vB4(unsigned char* p);
     int bhkRigidBody_LoadCInfo(Q8f6e0_Arg* arStream);
     int bhkSerializable_LoadCInfo(Q8f6e0_Arg* arStream);
 };
@@ -790,11 +790,11 @@ struct Q8f6e0_Obj
 // pdb: bhkRigidBody::LoadCInfo | bhkRigidBody.obj | retail, string-set bridge, high
 // pdb params: arStream
 // pdb locals: isize, breport, bwarn, cinfo, uirigidBody551CinfoSize, bhkserializeTo, pfileName, fileMsg
-int Q8f6e0_Obj::bhkRigidBody_LoadCInfo(Q8f6e0_Arg* arStream)
+int bhkRigidBody_View15::bhkRigidBody_LoadCInfo(Q8f6e0_Arg* arStream)
 {
     unsigned char flag;
     int r = this->vA8();
-    Q8f6e0_Dummy* pD = this->vB4(&flag);
+    bhkRigidBodyCinfo_View5* pD = this->vB4(&flag);
     bool warn = false;
     bool recovered = false;
     if (arStream->count < 0x23u)
@@ -802,7 +802,7 @@ int Q8f6e0_Obj::bhkRigidBody_LoadCInfo(Q8f6e0_Arg* arStream)
         Q8f6e0_Pre pre;
         Q8f6e0_Mem* m = arStream->mem;
         m->Read(&pre, 0xe0, 0, 0);
-        pD->FromOldCinfo(&pre);
+        pD->bhkRigidBodyCinfo_OperatorAssign(&pre);
         recovered = true;
     }
     else
@@ -813,7 +813,7 @@ int Q8f6e0_Obj::bhkRigidBody_LoadCInfo(Q8f6e0_Arg* arStream)
     {
         char buf[0x100];
         BSsprintf(buf, 0x100, str_010c6118, arStream->name);
-        DAT_01268360->log(!recovered, 0x234f2250, buf, str_010c60dc, 0x220);
+        hkSingleton_s_instance_2->log(!recovered, 0x234f2250, buf, str_010c60dc, 0x220);
     }
     return r;
 }

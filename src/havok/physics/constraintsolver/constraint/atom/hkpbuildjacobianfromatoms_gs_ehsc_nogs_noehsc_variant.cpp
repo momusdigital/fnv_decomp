@@ -63,7 +63,7 @@ struct FUN_00d6ce70_Cursor
 {
     FUN_00d6ce70_Matrix* matrix;
 };
-void Hkpbuildjacobianfromatoms_UpdateState_00d6ce70(FUN_00d6ce70_Vector* v, FUN_00d6ce70_Scale* s, FUN_00d6ce70_Dest* dest, FUN_00d6ce70_Cursor* cursor);
+void hk1dAngularVelocityMotorCommitJacobian(FUN_00d6ce70_Vector* v, FUN_00d6ce70_Scale* s, FUN_00d6ce70_Dest* dest, FUN_00d6ce70_Cursor* cursor);
 struct WriterContext
 {
     int unk00;
@@ -259,8 +259,8 @@ struct S00d6e280_Rec
 extern "C" void hk1dLinearFrictionBuildJacobian(S00d6e280_Call* info, S00d6e280_Other* o, S00d6e280_Rec** cursor);
 
 // @fnv 0x00d6e280
-// src: GUESS 0x00d6e280 (confidence: low)
-static void Object_ProcessAndReturnValue_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
+// src: XBOX_RETAIL_PDB 0x82a60688
+static void buildJacobianFromLinFrictionAtom(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
                                               S00d6e280_Other* other, const S00d6e280_Arg* a1)
 {
     if (self->m_flag2 != 0)
@@ -289,7 +289,7 @@ void __fastcall S00d6e280_Wrap(S00d6e280_Obj* self, S00d6e280_Other* other, S00d
 {
     S00d6e280_Rec* cur = 0;
     __m128* tab = 0;
-    Object_ProcessAndReturnValue_00d6e280(&cur, tab, self, other, a1);
+    buildJacobianFromLinFrictionAtom(&cur, tab, self, other, a1);
 }
 
 struct NodeKind
@@ -389,8 +389,8 @@ void __cdecl hkSimpleContactConstraintDataBuildJacobian(NodeKind* node, FnvPacke
 void __cdecl hkSolverBuildJacobianFromAtomsNotContact(NodeKind* node, DispatchArgs args, FnvPacket* tmpIn, void* dest);
 
 // @fnv 0x00d6ecb0
-// src: GUESS 0x00d6ecb0 (confidence: low)
-static void hkSimpleContactConstraintDataBuildJacobian_CopyMemory_00d6ecb0(FnvPacket* arg1, void* arg2, FnvNode* node)
+// src: XBOX_RETAIL_PDB 0x82a61028
+static void buildJacobianFromMassChangerModifier(FnvPacket* arg1, void* arg2, FnvNode* node)
 {
     FnvPacket localPacket = *arg1;
     __m128 v1;
@@ -425,7 +425,7 @@ extern FnvPacket* volatile sourcePacket;
 void* volatile sourceDest;
 void TargetCaller()
 {
-    hkSimpleContactConstraintDataBuildJacobian_CopyMemory_00d6ecb0(sourcePacket, sourceDest, FetchNode());
+    buildJacobianFromMassChangerModifier(sourcePacket, sourceDest, FetchNode());
 }
 
 extern const __m128 DAT_010c44d0;
@@ -450,8 +450,8 @@ struct Jacobian337
     __m128 first, second;
 };
 // @fnv 0x00d6cc80
-// src: GUESS 0x00d6cc80 (confidence: low)
-static void Object_UpdateFields_00d6cc80(const AngularJacobianBodyInputs* pair, Jacobian337* output, const __m128* direction,
+// src: XBOX_RETAIL_PDB 0x82a5f1c8
+static void hk1dAngularVelocityMotorBeginJacobian(const AngularJacobianBodyInputs* pair, Jacobian337* output, const __m128* direction,
                                               float* effectiveMass)
 {
     __m128 value = *direction;
@@ -482,7 +482,7 @@ static void Object_UpdateFields_00d6cc80(const AngularJacobianBodyInputs* pair, 
 }
 void BuildJacobian337(const AngularJacobianBodyInputs* pair, Jacobian337* output, const __m128* direction, float* mass)
 {
-    Object_UpdateFields_00d6cc80(pair, output, direction, mass);
+    hk1dAngularVelocityMotorBeginJacobian(pair, output, direction, mass);
 }
 
 extern "C" float __cdecl Atan2(float a, float b);
@@ -535,8 +535,8 @@ static float sum3(__m128 v)
 }
 
 // @fnv 0x00d6d2e0
-// src: GUESS 0x00d6d2e0 (confidence: low)
-static int Object_ProcessEntries_00d6d2e0(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
+// src: GUESS 0x00d6d2e0 (confidence: medium)
+static int calcAngularLimitInfo(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
 {
     if (self->flag != 0)
     {
@@ -574,7 +574,7 @@ int g_sink;
 
 void zz_probe_call()
 {
-    g_sink = Object_ProcessEntries_00d6d2e0(g_obj, g_src, g_a2, g_a3, g_out);
+    g_sink = calcAngularLimitInfo(g_obj, g_src, g_a2, g_a3, g_out);
 }
 
 struct S00d6f300_A
@@ -664,11 +664,11 @@ void _hk1dLinearVelocityMotorCommitJacobian(hkVector4* out, S00d6f300_O* o, S00d
 extern const double DAT_010c9300;
 
 // @fnv 0x00d6f300
-// src: GUESS 0x00d6f300 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a61858
 // pdb: buildJacobianFromLinMotorAtom | hkpBuildJacobianFromAtoms.obj | retail, object-file run extension, low
 // pdb params: atom, in, baseA, baseB, out
 // pdb locals: motorIn, motorOut
-static void Object_ProcessAndReturnValue_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
+static void buildJacobianFromLinMotorAtom(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
                                               S00d6f300_Cmd** p)
 {
     unsigned char* base = o->m_64;
@@ -713,6 +713,6 @@ static void Object_ProcessAndReturnValue_00d6f300(S00d6f300_A* s, S00d6f300_O* o
 
 void S00d6f300_caller(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3, S00d6f300_Cmd** p)
 {
-    Object_ProcessAndReturnValue_00d6f300(s, o, a2, a3, p);
-    Object_ProcessAndReturnValue_00d6f300(s + 1, o, a2, a3, p);
+    buildJacobianFromLinMotorAtom(s, o, a2, a3, p);
+    buildJacobianFromLinMotorAtom(s + 1, o, a2, a3, p);
 }

@@ -8,14 +8,14 @@
 #include "../../include/Actor.h"
 #include "../../include/PlayerCharacter.h"
 
-struct FUN_008a0250_class
+struct CombatController_View11 // src: XBOX_DEBUG_PDB 0x82c02c78 (old: FUN_008a0250_class)
 {
     void CombatController_SetForceCombat();
 };
 
 // @fnv 0x008a0250
 // src: COMMUNITY 0x008a0250
-void FUN_008a0250_class::CombatController_SetForceCombat()
+void CombatController_View11::CombatController_SetForceCombat()
 {
     *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0xc4) = true;
 }
@@ -27,7 +27,7 @@ bool Actor::GetByteAt7C4()
 }
 
 // Actor.h does not yet declare this entry point; retain its local shell.
-struct FUN_008a1a40_shell : Actor
+struct Actor_View167 : Actor // src: XBOX_DEBUG_PDB 0x82c05b48 (old: FUN_008a1a40_shell)
 {
     void Actor_SetCriticalStage(Actor* p);
 };
@@ -35,7 +35,7 @@ struct FUN_008a1a40_shell : Actor
 // src: COMMUNITY 0x008a1a40
 // pdb: Actor::SetCriticalStage | Actor.obj | debug, upstream name already matches, high
 // pdb params: aeStage
-void FUN_008a1a40_shell::Actor_SetCriticalStage(Actor* apActor)
+void Actor_View167::Actor_SetCriticalStage(Actor* apActor)
 {
     *reinterpret_cast<Actor**>(&eCriticalStage) = apActor;
     ProcessQueuedActorUpdate();
@@ -63,12 +63,12 @@ float __thiscall FUN_008ae4a0_Class::GetField1B8()
     return *(float*)((char*)this + 0x1b8);
 }
 
-struct FUN_008b3b10_Class
+struct ActorMover_View3 // src: XBOX_DEBUG_PDB 0x82c1d220 (old: FUN_008b3b10_Class)
 {
     void ActorMover_ResumeMoving();
 };
 
-struct FUN_008b3af0_Class
+struct Actor_View215 // src: XBOX_DEBUG_PDB 0x82c1d1f0 (old: FUN_008b3af0_Class)
 {
     void* m_000;
     void* m_004;
@@ -178,19 +178,19 @@ struct FUN_008b3af0_Class
 // @fnv 0x008b3af0
 // src: XBOX_PDB 0x008b3af0
 // pdb: Actor::ResumeMoving | Actor.obj | debug, upstream name already matches, high
-void FUN_008b3af0_Class::Actor_ResumeMoving()
+void Actor_View215::Actor_ResumeMoving()
 {
-    ((FUN_008b3b10_Class*)m_190)->ActorMover_ResumeMoving();
+    ((ActorMover_View3*)m_190)->ActorMover_ResumeMoving();
 }
 
-struct FUN_008b3b10_class
+struct ActorMover_View4 // src: XBOX_DEBUG_PDB 0x82c1d220 (old: FUN_008b3b10_class)
 {
     void ActorMover_ResumeMoving();
 };
 
 // @fnv 0x008b3b10
 // src: XBOX_PDB 0x008b3b10
-void FUN_008b3b10_class::ActorMover_ResumeMoving()
+void ActorMover_View4::ActorMover_ResumeMoving()
 {
     *(char*)((char*)this + 0x72) = 0;
 }
@@ -217,7 +217,7 @@ unsigned char FUN_008b4cf0_class::GetByte65()
     return ((const unsigned char*)this)[0x65];
 }
 
-struct FUN_00884920_holder
+struct BaseProcess_View2 // src: XBOX_DEBUG_PDB 0x82b01da0 (old: FUN_00884920_holder)
 {
     bool BaseProcess_HasCachedValues();
     void BaseProcess_GetCachedActorAssistance(void*);
@@ -239,16 +239,16 @@ struct FUN_008beae0_vt
     virtual void v12();
     virtual void v13();
 };
-struct FUN_008beae0 : FUN_008beae0_vt
+struct Actor_View249 : FUN_008beae0_vt // src: XBOX_RETAIL_PDB 0x82625738 (old: FUN_008beae0)
 {
     void ProcessCoverLOSResult();
 };
 // @fnv 0x008beae0
 // pdb: Actor::GetActorAssistance | Actor.obj | debug, call graph, medium
-void FUN_008beae0::ProcessCoverLOSResult()
+void Actor_View249::ProcessCoverLOSResult()
 {
-    if (*(FUN_00884920_holder**)((char*)this + 0x68) && (*(FUN_00884920_holder**)((char*)this + 0x68))->BaseProcess_HasCachedValues())
-        (*(FUN_00884920_holder**)((char*)this + 0x68))->BaseProcess_GetCachedActorAssistance(this ? (char*)this + 0xa8 : 0);
+    if (*(BaseProcess_View2**)((char*)this + 0x68) && (*(BaseProcess_View2**)((char*)this + 0x68))->BaseProcess_HasCachedValues())
+        (*(BaseProcess_View2**)((char*)this + 0x68))->BaseProcess_GetCachedActorAssistance(this ? (char*)this + 0xa8 : 0);
     else
         ((FUN_008beae0_vt*)((char*)this + 0xa8))->v13();
 }
@@ -339,24 +339,25 @@ struct FUN_008a88b0_ListBase
     virtual void v81();
     virtual void v82();
 
-    virtual BSSimpleList<int>* GetNextListItem();
+    virtual BSSimpleList<int>* Actor_GetCurrentAmmoClipCount();
 };
 
-struct FUN_008a88b0_class
+struct Actor_View184 // src: XBOX_RETAIL_PDB 0x82621ab0 (old: FUN_008a88b0_class)
 {
     unsigned char m_000[0x68];
     FUN_008a88b0_ListBase* m_068;
 
-    BSSimpleList<int>* GetNextListItem();
+    BSSimpleList<int>* Actor_GetCurrentAmmoClipCount();
 };
 
 // Returns the next node of the list obtained from m_068, or -1 if that list is null.
 // @fnv 0x008a88b0
+// src: XBOX_RETAIL_PDB 0x82621ab0
 // pdb: Actor::GetCurrentAmmoClipCount | Actor.obj | debug, object-file gap fill, medium
 // pdb locals: pammoItem
-BSSimpleList<int>* FUN_008a88b0_class::GetNextListItem()
+BSSimpleList<int>* Actor_View184::Actor_GetCurrentAmmoClipCount()
 {
-    BSSimpleList<int>* result = m_068->GetNextListItem();
+    BSSimpleList<int>* result = m_068->Actor_GetCurrentAmmoClipCount();
     if (result)
         return result->GetNext();
     return reinterpret_cast<BSSimpleList<int>*>(-1);
@@ -368,7 +369,7 @@ struct FUN_008b3a80_vt
     virtual void v1();
     virtual void v2(void*);
 };
-struct FUN_008b3a80_Class
+struct Actor_View213 // src: XBOX_RETAIL_PDB 0x82623858 (old: FUN_008b3a80_Class)
 {
     void ForwardToVtSlot(void* arg);
 };
@@ -376,19 +377,19 @@ struct FUN_008b3a80_Class
 // @fnv 0x008b3a80
 // pdb: Actor::ClearMoveMode | Actor.obj | debug, call graph, medium
 // pdb params: auiMoveMode
-void FUN_008b3a80_Class::ForwardToVtSlot(void* arg)
+void Actor_View213::ForwardToVtSlot(void* arg)
 {
     ((FUN_008b3a80_vt*)*(void**)((char*)this + 0x190))->v2(arg);
 }
 
-struct FUN_008b5190_Class
+struct BGSBodyPart_View5 // src: XBOX_DEBUG_PDB 0x82c1eef0 (old: FUN_008b5190_Class)
 {
     bool BGSBodyPart_IsSeverablePart();
 };
 
 // @fnv 0x008b5190
 // src: COMMUNITY 0x008b5190
-bool FUN_008b5190_Class::BGSBodyPart_IsSeverablePart()
+bool BGSBodyPart_View5::BGSBodyPart_IsSeverablePart()
 {
     return ((unsigned char*)((char*)this + 0x60))[0] & 1 ? true : false;
 }
@@ -726,7 +727,7 @@ struct FUN_008a81e0_FieldBase
     virtual FUN_008a81e0_Result* FUN_008a81e0_FieldCall(int, int);
 };
 
-struct FUN_008a81e0_Class
+struct Actor_View183 // src: XBOX_RETAIL_PDB 0x82621940 (old: FUN_008a81e0_Class)
 {
     void* unk000;
     void* unk004;
@@ -765,7 +766,7 @@ struct FUN_008a81e0_Class
 // pdb: Actor::GetDetectionLevelValue | Actor.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: ivalue, pstate
-int FUN_008a81e0_Class::Actor_GetDetectionLevelValue(int apActor)
+int Actor_View183::Actor_GetDetectionLevelValue(int apActor)
 {
     int result = 0;
 
@@ -880,7 +881,7 @@ struct FUN_008be220_obj
     bool CachedValues_IsDirty(int flag);
 };
 
-struct FUN_008be220_cls
+struct BaseProcess_View26 // src: XBOX_DEBUG_PDB 0x82b016a0 (old: FUN_008be220_cls)
 {
     int unk00;
     int unk04;
@@ -901,7 +902,7 @@ struct FUN_008be220_cls
 // src: XBOX_PDB 0x008be220
 // pdb: BaseProcess::GetCachedRadius | DebugTextActor.obj | debug, upstream name already matches, high
 // pdb params: apOwner
-float FUN_008be220_cls::BaseProcess_GetCachedRadius(FUN_008be220_vt* apOwner)
+float BaseProcess_View26::BaseProcess_GetCachedRadius(FUN_008be220_vt* apOwner)
 {
     return m_2c == 0 ? 0.0f : (!m_2c->CachedValues_IsDirty(1) ? m_2c->m_uiFilterValue : apOwner->v0());
 }
@@ -925,7 +926,7 @@ class Fun008be490Arg
     virtual float GetValue();
 };
 
-class FUN_008be490_cls
+class BaseProcess_View27 // src: XBOX_DEBUG_PDB 0x82c2a940 (old: FUN_008be490_cls)
 {
   public:
     int unk00;
@@ -948,7 +949,7 @@ class FUN_008be490_cls
 // src: XBOX_PDB 0x008be490
 // pdb: BaseProcess::GetCachedForwardLength | Actor.obj | debug, upstream name already matches, high
 // pdb params: apOwner
-float FUN_008be490_cls::BaseProcess_GetCachedForwardLength(Fun008be490Arg* apOwner)
+float BaseProcess_View27::BaseProcess_GetCachedForwardLength(Fun008be490Arg* apOwner)
 {
     return m_pInner == 0 ? 0.0f : (!m_pInner->Check(0x8000) ? m_pInner->m_f0c : apOwner->GetValue());
 }
@@ -993,7 +994,7 @@ class C8BEB50Data
     bool IsFlagSet(int iFlag);
 };
 
-class C8BEB50Holder
+class BaseProcess_View14 // src: XBOX_DEBUG_PDB 0x82b01da0 (old: C8BEB50Holder)
 {
   public:
     int unk00;
@@ -1017,7 +1018,7 @@ class C8BEB50Holder
 // src: XBOX_PDB 0x008beb50
 // pdb: BaseProcess::GetCachedActorAssistance | DebugTextActor.obj | debug, upstream name already matches, high
 // pdb params: apOwner
-int C8BEB50Holder::BaseProcess_GetCachedActorAssistance(C8BEB50Source* apOwner)
+int BaseProcess_View14::BaseProcess_GetCachedActorAssistance(C8BEB50Source* apOwner)
 {
     return !m_pUserData ? 0 : (!m_pUserData->IsFlagSet(0x800) ? m_pUserData->m_iValue : apOwner->GetValue());
 }
@@ -1032,13 +1033,13 @@ struct ActorSubObject_bebb0
     virtual void v5();
 };
 
-struct HolderBebb0
+struct BaseProcess_View6 // src: XBOX_DEBUG_PDB 0x82b01948 (old: HolderBebb0)
 {
     bool Probe();
     void Attach(void* apOwner);
 };
 
-struct FUN_008bebb0_cls
+struct Actor_View250 // src: XBOX_RETAIL_PDB 0x826257a8 (old: FUN_008bebb0_cls)
 {
     int m_00;
     int m_04;
@@ -1066,7 +1067,7 @@ struct FUN_008bebb0_cls
     int m_5c;
     int m_60;
     int m_64;
-    HolderBebb0* m_68;
+    BaseProcess_View6* m_68;
     int m_6c;
     int m_70;
     int m_74;
@@ -1083,13 +1084,14 @@ struct FUN_008bebb0_cls
     int m_a0;
     int m_a4;
     ActorSubObject_bebb0 m_a8;
-    void AttachSubObject();
+    void Actor_GetMedicineEffectivenessMultiplier();
 };
 
 // If m_68 exists and Probe succeeds, attaches &m_a8 to it; otherwise calls m_a8.v5().
 // @fnv 0x008bebb0
+// src: XBOX_RETAIL_PDB 0x826257a8
 // pdb: Actor::GetMedicineEffectivenessMultiplier | Actor.obj | debug, call graph (shared callers), medium
-void FUN_008bebb0_cls::AttachSubObject()
+void Actor_View250::Actor_GetMedicineEffectivenessMultiplier()
 {
     if (m_68 != 0 && m_68->Probe())
     {
@@ -1124,7 +1126,7 @@ class Fun008bec20Arg
     virtual float GetValue();
 };
 
-class FUN_008bec20_cls
+class BaseProcess_View30 // src: XBOX_DEBUG_PDB 0x82b01948 (old: FUN_008bec20_cls)
 {
   public:
     int unk00;
@@ -1147,13 +1149,13 @@ class FUN_008bec20_cls
 // src: XBOX_PDB 0x008bec20
 // pdb: BaseProcess::GetCachedMedicineEffectivenessMult | DebugTextActor.obj | debug, upstream name already matches, high
 // pdb params: apOwner
-float FUN_008bec20_cls::BaseProcess_GetCachedMedicineEffectivenessMult(Fun008bec20Arg* apOwner)
+float BaseProcess_View30::BaseProcess_GetCachedMedicineEffectivenessMult(Fun008bec20Arg* apOwner)
 {
     return m_pInner == 0 ? 0.0f : (!m_pInner->IsSomething(16) ? m_pInner->m_f14 : apOwner->GetValue());
 }
 
 struct S_008bec80_Base;
-struct S_008bec80_Tgt
+struct BaseProcess_View12 // src: XBOX_DEBUG_PDB 0x82c2b078 (old: S_008bec80_Tgt)
 {
     bool BaseProcess_HasCachedValues();
     void BaseProcess_GetCachedSurvivalEffectivenessMult(S_008bec80_Base* apOwner);
@@ -1196,7 +1198,7 @@ struct S_008bec80_Head
     int unk5c;
     int unk60;
     int unk64;
-    S_008bec80_Tgt* unk68;
+    BaseProcess_View12* unk68;
     int unk6c;
     int unk70;
     int unk74;
@@ -1213,7 +1215,7 @@ struct S_008bec80_Head
     int unka0;
     int unka4;
 };
-struct S_008bec80 : S_008bec80_Head, S_008bec80_Base
+struct Actor_View307 : S_008bec80_Head, S_008bec80_Base // src: XBOX_DEBUG_PDB 0x82c2afd8 (old: S_008bec80)
 {
     void Actor_GetSurvivalEffectivenessMultiplier();
 };
@@ -1221,7 +1223,7 @@ struct S_008bec80 : S_008bec80_Head, S_008bec80_Base
 // @fnv 0x008bec80
 // src: XBOX_PDB 0x008bec80
 // pdb: Actor::GetSurvivalEffectivenessMultiplier | Actor.obj | debug, upstream name already matches, high
-void S_008bec80::Actor_GetSurvivalEffectivenessMultiplier()
+void Actor_View307::Actor_GetSurvivalEffectivenessMultiplier()
 {
     if (unk68 && unk68->BaseProcess_HasCachedValues())
     {
@@ -1262,7 +1264,7 @@ struct FUN_008becf0_Shape
     bool CachedValues_IsDirty(unsigned int flags);
 };
 
-struct FUN_008becf0_cls
+struct BaseProcess_View31 // src: XBOX_DEBUG_PDB 0x82c2b078 (old: FUN_008becf0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1284,21 +1286,21 @@ struct FUN_008becf0_cls
 // src: XBOX_PDB 0x008becf0
 // pdb: BaseProcess::GetCachedSurvivalEffectivenessMult | Actor.obj | debug, upstream name already matches, high
 // pdb params: apOwner
-float FUN_008becf0_cls::BaseProcess_GetCachedSurvivalEffectivenessMult(FUN_008becf0_ParamObj* apOwner)
+float BaseProcess_View31::BaseProcess_GetCachedSurvivalEffectivenessMult(FUN_008becf0_ParamObj* apOwner)
 {
     return (m_2c == 0) ? 0.0f : ((!m_2c->CachedValues_IsDirty(0x80000000)) ? m_2c->m_18 : apOwner->v6());
 }
 
 struct PkgData
 {
-    void FUN_006800b0(int);
-    void FUN_00680110(void*);
+    void PackageTarget_SetTargType(int);
+    void PackageTarget_SetTargReference(void*);
     void FUN_00403550(unsigned int);
 };
 struct CurPkg
 {
-    bool FUN_00441b00();
-    bool FUN_00678610();
+    bool TESPackage_GetForceUnequipWeapon();
+    bool TESPackage_IsInterruptPackage();
 };
 struct PkgLoc
 {
@@ -1327,7 +1329,7 @@ struct Pkg
     void SetPackageTarget(PkgTarget*);
     void FUN_00984f60(unsigned int);
     PkgData* GetData();
-    void SetFlag200000(bool);
+    void TESPackage_SetForceUnequipWeapon(bool);
 };
 Pkg* CreatePackageStandIn(int);
 struct Me;
@@ -2151,7 +2153,7 @@ struct Me : MeBase
     int unk64;
     Sub68* unk68;
     bool Actor_IsInCombat();
-    Proc* FUN_008d8520();
+    Proc* BSShaderNoLightingProperty_GetBaseTexture();
     CurPkg* GetCurrentPackage();
     void Actor_InitiatePickPocketWarning(void* apActor);
 };
@@ -2166,9 +2168,9 @@ void Me::Actor_InitiatePickPocketWarning(void* apActor)
     if (Actor_IsInCombat())
         return;
     unk68->v133();
-    FUN_008d8520()->v401(1);
-    CurPkg* pCurPkg = FUN_008d8520()->v139();
-    if (GetCurrentPackage() && GetCurrentPackage()->FUN_00678610())
+    BSShaderNoLightingProperty_GetBaseTexture()->v401(1);
+    CurPkg* pCurPkg = BSShaderNoLightingProperty_GetBaseTexture()->v139();
+    if (GetCurrentPackage() && GetCurrentPackage()->TESPackage_IsInterruptPackage())
         v162();
     Pkg* pNewPkg = CreatePackageStandIn(0x23);
     pNewPkg->SetPackageType(0x23);
@@ -2182,13 +2184,13 @@ void Me::Actor_InitiatePickPocketWarning(void* apActor)
     pNewPkg->SetPackageTarget(target);
     delete target;
     pNewPkg->FUN_00984f60(0x2b);
-    pNewPkg->GetData()->FUN_006800b0(0);
-    pNewPkg->GetData()->FUN_00680110(apActor);
+    pNewPkg->GetData()->PackageTarget_SetTargType(0);
+    pNewPkg->GetData()->PackageTarget_SetTargReference(apActor);
     pNewPkg->GetData()->FUN_00403550(0);
     if (pCurPkg)
-        pNewPkg->SetFlag200000(pCurPkg->FUN_00441b00());
-    FUN_008d8520()->v10();
-    FUN_008d8520()->v452(this);
+        pNewPkg->TESPackage_SetForceUnequipWeapon(pCurPkg->TESPackage_GetForceUnequipWeapon());
+    BSShaderNoLightingProperty_GetBaseTexture()->v10();
+    BSShaderNoLightingProperty_GetBaseTexture()->v452(this);
     v189(pNewPkg, 0, 1);
     g_thePlayer->PlayerCharacter_ModPickPocketWarning();
 }
@@ -2215,19 +2217,19 @@ struct RObj
 struct ResObj
 {
     void NiAVObject_SetTranslate(const NiPoint3& p);
-    void SetRotate_0043fa80(void* p);
+    void NiAVObject_SetRotate(void* p);
     void NiAVObject_SetScale(float f);
 };
 struct NodeObj
 {
-    ResObj* FUN_00a5d2c0(X38* p);
+    ResObj* NiObject_Clone(X38* p);
 };
 struct Glob
 {
     NodeObj* ModelLoader_LoadFile(const char* n, int a, bool b, bool c, bool d, bool e);
     void ModelLoader_ReleaseFile(const char* n);
 };
-extern Glob* DAT_011c3b3c;
+extern Glob* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 struct NameObj
 {
     virtual void v0();
@@ -2240,15 +2242,15 @@ struct NameObj
 };
 struct MidObj
 {
-    void FUN_004fa6f0(int apCell, NiPoint3* arLocation, unsigned char aiNumParticles, float afScale);
+    void BGSDebris_SpawnDebris(int apCell, NiPoint3* arLocation, unsigned char aiNumParticles, float afScale);
 };
 struct P2
 {
     bool BGSBodyPart_IsExplodablePart();
     int FUN_005e3fa0();
-    MidObj* FUN_008d8520();
+    MidObj* BSShaderNoLightingProperty_GetBaseTexture();
     unsigned char GetUnk66();
-    double FUN_009b0bd0();
+    double BGSExplosion_GetForce();
     NameObj* FUN_005d8a70();
     float LowProcess_GetPlayerDamageDealt();
 };
@@ -2484,7 +2486,7 @@ struct ThisC
     virtual RObj* GetR116(NiTransform* t);
     BaseObj* FUN_004181e0();
     int FUN_008d6f30();
-    double TESObjectREFR_GetScale_00567400();
+    double TESObjectREFR_GetScale_2();
     ResObj* Actor_ExplodeLimb(void* aeLimbIndex, A2* apOldLimb, A3* aTrans, unsigned char abSpawnEffects);
 };
 
@@ -2517,12 +2519,12 @@ ResObj* ThisC::Actor_ExplodeLimb(void* aeLimbIndex, A2* apOldLimb, A3* aTrans,
                             CreateProjectileRef(p4->FUN_005e3fa0(), 0, 0, FUN_008d6f30(), aTrans->m_24,
                                                 reinterpret_cast<const TrivialValue<NiMatrix3>&>(apOldLimb->NiAVObject_GetWorldRotate()->m_Rotate));
                         }
-                        if (p4->FUN_008d8520() != 0)
+                        if (p4->BSShaderNoLightingProperty_GetBaseTexture() != 0)
                         {
                             if (p4->GetUnk66() > 0)
                             {
-                                p4->FUN_008d8520()->FUN_004fa6f0(FUN_008d6f30(), &aTrans->m_24, p4->GetUnk66(),
-                                                                 (float)(TESObjectREFR_GetScale_00567400() * p4->FUN_009b0bd0()));
+                                p4->BSShaderNoLightingProperty_GetBaseTexture()->BGSDebris_SpawnDebris(FUN_008d6f30(), &aTrans->m_24, p4->GetUnk66(),
+                                                                 (float)(TESObjectREFR_GetScale_2() * p4->BGSExplosion_GetForce()));
                             }
                         }
                     }
@@ -2531,20 +2533,20 @@ ResObj* ThisC::Actor_ExplodeLimb(void* aeLimbIndex, A2* apOldLimb, A3* aTrans,
                         if (apOldLimb != 0)
                         {
                             NodeObj* u;
-                            u = DAT_011c3b3c->ModelLoader_LoadFile(p4->FUN_005d8a70()->GetNameV5(), 0, 1, 0, 0, 0);
+                            u = pModelLoader->ModelLoader_LoadFile(p4->FUN_005d8a70()->GetNameV5(), 0, 1, 0, 0, 0);
                             if (u != 0)
                             {
                                 X38 x_(1.0f);
-                                retValA = u->FUN_00a5d2c0(&x_);
+                                retValA = u->NiObject_Clone(&x_);
                                 NiTransform t1;
                                 NiTransform t2;
                                 GetR116(&t1)->NiAVObject_GetWorldRotate()->InvertTransform();
                                 t2 = t1 * *apOldLimb->NiAVObject_GetWorldRotate();
                                 retValA->NiAVObject_SetTranslate(t2.m_Translate);
-                                retValA->SetRotate_0043fa80(&t2);
+                                retValA->NiAVObject_SetRotate(&t2);
                                 retValA->NiAVObject_SetScale(p4->LowProcess_GetPlayerDamageDealt());
                             }
-                            DAT_011c3b3c->ModelLoader_ReleaseFile(p4->FUN_005d8a70()->GetNameV5());
+                            pModelLoader->ModelLoader_ReleaseFile(p4->FUN_005d8a70()->GetNameV5());
                         }
                     }
                 }
@@ -2558,12 +2560,12 @@ typedef unsigned int size_t_;
 
 struct RefObj;
 
-extern "C" Actor* DAT_011dea3c;
-extern "C" char DAT_011cd6fc;
-extern "C" char DAT_011cdf84;
-extern "C" char DAT_011cde20;
-extern "C" char DAT_011de7b8;
-extern "C" char DAT_011e0e80;
+extern "C" Actor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern "C" char iStealWarnings; // src: XBOX_RETAIL_PDB 0x83015b18 (old: DAT_011cd6fc)
+extern "C" char fObjectWeightPickupDetectionMult; // src: XBOX_RETAIL_PDB 0x83015a94 (old: DAT_011cdf84)
+extern "C" char fKarmaModStealing; // src: XBOX_RETAIL_PDB 0x83015d40 (old: DAT_011cde20)
+extern "C" char appCalendar; // src: XBOX_RETAIL_PDB 0x83077c94 (old: DAT_011de7b8)
+extern "C" char ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 extern "C" double DAT_01012060;
 
 struct SettingValue
@@ -3184,19 +3186,19 @@ struct NewObj
     void Actor_AddFactionMinorCrime(int, int);
     void Actor_InitiateStealWarning(Actor*, TESForm*);
     int Actor_GetDetectionLevelAgainstActor(int, Actor*, char*, int, int, int, int);
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
     void AddActor(RefObj*);
 };
 struct G67
 {
     float FUN_00867da0();
-    unsigned int FUN_00867d20();
-    char FUN_00867d60();
+    unsigned int Calendar_GetMonth();
+    char Calendar_GetDay();
     unsigned int Calendar_GetYear();
 };
 struct Z
 {
-    RefObj* ProcessLists_GetActorRefInHigh_00970b30(Faction*, int, int);
+    RefObj* ProcessLists_GetActorRefInHigh_2(Faction*, int, int);
     RefObj* ProcessLists_GetActorRefInHigh(TESForm*, int);
     void AddObjectToList(NewObj*);
 };
@@ -3205,12 +3207,12 @@ struct Z
 struct TheftAlarmRuntimeCalls : Actor
 {
     int GetField228();
-    void AddToField(int, int);
+    void PlayerCharacter_IncNumCrimes(int, int);
     void* PlayerCharacter_GetPlayerAction(int);
 };
 
 int __fastcall FNV_GetFormType(TESForm* p);
-float __cdecl FUN_0048ebc0(int, bool);
+float __cdecl TESWeightForm_GetFormWeight(int, bool);
 bool __fastcall PlayerCharacter_IsHardcore(void* p);
 unsigned int __cdecl TESActorBaseData_GetAlignmentForKarma(float f);
 int __cdecl GetTopicSubTypeName(int, int);
@@ -3238,15 +3240,15 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
     bool c;         /* -0x41  bOk    bucket  2 */
     int e;          /* -0x48  mask   bucket  1 */
 
-    if (this != DAT_011dea3c)
+    if (this != crt_pPlayer)
         return;
-    if (static_cast<TheftAlarmRuntimeCalls*>(DAT_011dea3c)->GetField228() < ((SettingColl*)&DAT_011cd6fc)->Int()->i)
+    if (static_cast<TheftAlarmRuntimeCalls*>(crt_pPlayer)->GetField228() < ((SettingColl*)&iStealWarnings)->Int()->i)
     {
-        if (this == DAT_011dea3c)
+        if (this == crt_pPlayer)
             h = true;
     }
-    if (this == DAT_011dea3c)
-        static_cast<TheftAlarmRuntimeCalls*>(DAT_011dea3c)->AddToField(0, ainumb);
+    if (this == crt_pPlayer)
+        static_cast<TheftAlarmRuntimeCalls*>(crt_pPlayer)->PlayerCharacter_IncNumCrimes(0, ainumb);
     else if (this->GetActorValue(static_cast<ActorValue::Index>(0x2a)) >= 100)
         return;
     i = 0;
@@ -3256,10 +3258,10 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
     s = apowner;
     if (!s && i)
         s = i->GetOwner();
-    a = FUN_0048ebc0(apObj, PlayerCharacter_IsHardcore(DAT_011dea3c));
+    a = TESWeightForm_GetFormWeight(apObj, PlayerCharacter_IsHardcore(crt_pPlayer));
     if (a > DAT_01012060)
     {
-        a = a * ((FloatSetting*)&DAT_011cdf84)->Float()->f;
+        a = a * ((FloatSetting*)&fObjectWeightPickupDetectionMult)->Float()->f;
         reinterpret_cast<ProcV*>(this->GetProcess())->p297(a);
     }
     if (i && i->r134())
@@ -3269,7 +3271,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
         ax = (Faction*)s;
         if (!ax->GetEvil())
             f = true;
-        p = ((Z*)&DAT_011e0e80)->ProcessLists_GetActorRefInHigh_00970b30(ax, 1, 0);
+        p = ((Z*)&ReferenceProcessLists)->ProcessLists_GetActorRefInHigh_2(ax, 1, 0);
     }
     else
     {
@@ -3279,11 +3281,11 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
             q = TESActorBaseData_GetAlignmentForKarma(reinterpret_cast<Sub4*>(reinterpret_cast<char*>(aj) + 0x100)->s3(0x17));
             if (q != 2 && q != 4)
                 f = true;
-            p = ((Z*)&DAT_011e0e80)->ProcessLists_GetActorRefInHigh(aj, 1);
+            p = ((Z*)&ReferenceProcessLists)->ProcessLists_GetActorRefInHigh(aj, 1);
         }
     }
     if (f)
-        static_cast<PlayerCharacter*>(DAT_011dea3c)->ModifyKarmaForTheft((int)((FloatSetting*)&DAT_011cde20)->Float()->f);
+        static_cast<PlayerCharacter*>(crt_pPlayer)->ModifyKarmaForTheft((int)((FloatSetting*)&fKarmaModStealing)->Float()->f);
     if (p && !p->r200() && (b = p->Actor_GetDetectionLevelAgainstActor(0, this, &ak, 0, 0, 0, 0)) > 0)
     {
         k = 0;
@@ -3291,10 +3293,10 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
             k = new NewObj(0, reinterpret_cast<RefObj*>(apRef), this, apObj, ainumb, apowner);
         else
             k = new NewObj(0, reinterpret_cast<RefObj*>(apRef), this, apObj, aiTotal, apowner);
-        p->GetExtraData()->AddOrCreateExtraItem(k, ((G67*)&DAT_011de7b8)->FUN_00867da0());
+        p->GetExtraData()->AddOrCreateExtraItem(k, ((G67*)&appCalendar)->FUN_00867da0());
         p->Actor_IncrementMinorCrimes();
         p->Actor_AddFactionMinorCrime(1, 1);
-        ((Z*)&DAT_011e0e80)->AddObjectToList(k);
+        ((Z*)&ReferenceProcessLists)->AddObjectToList(k);
         k->AddActor(p);
         if (this->bAttackOnNextTheft)
         {
@@ -3302,7 +3304,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
             if (this->iThiefCrimeStamp > 0)
             {
                 e = this->iThiefCrimeStamp & 0x1ff;
-                if (e != (signed char)((G67*)&DAT_011de7b8)->FUN_00867d60())
+                if (e != (signed char)((G67*)&appCalendar)->Calendar_GetDay())
                 {
                     c = false;
                     this->bAttackOnNextTheft = 0;
@@ -3310,18 +3312,18 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
             }
             if (c)
             {
-                p->r265(DAT_011dea3c, 0, 1, 0, 0, 0, 1, 0);
+                p->r265(crt_pPlayer, 0, 1, 0, 0, 0, 1, 0);
                 return;
             }
         }
         else
         {
-            if (!static_cast<TheftAlarmRuntimeCalls*>(DAT_011dea3c)->PlayerCharacter_GetPlayerAction(5))
+            if (!static_cast<TheftAlarmRuntimeCalls*>(crt_pPlayer)->PlayerCharacter_GetPlayerAction(5))
             {
                 this->bAttackOnNextTheft = 1;
-                this->iThiefCrimeStamp = (((G67*)&DAT_011de7b8)->FUN_00867d20() << 9) |
-                             (signed char)((G67*)&DAT_011de7b8)->FUN_00867d60() |
-                             (((G67*)&DAT_011de7b8)->Calendar_GetYear() << 13);
+                this->iThiefCrimeStamp = (((G67*)&appCalendar)->Calendar_GetMonth() << 9) |
+                             (signed char)((G67*)&appCalendar)->Calendar_GetDay() |
+                             (((G67*)&appCalendar)->Calendar_GetYear() << 13);
             }
         }
         if (h)
@@ -3330,7 +3332,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
             return;
         }
         SetTlsInt((int)s);
-        this->EffectSetting_SetLight(reinterpret_cast<Actor*>(k->GetHavokWorldObjectCountInSceneGraph_0084e3a0()));
+        this->EffectSetting_SetLight(reinterpret_cast<Actor*>(k->TESForm_GetFormID()));
         l = GetTopicSubTypeName(2, 9);
         p->GetProcess()->p169(p, l, 0, 0, 1, 0);
         SetTlsInt(0);

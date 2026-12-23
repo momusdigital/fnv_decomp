@@ -27,7 +27,7 @@ class ModelLoader
     bool FUN_00868250();
     void ModelLoader_UnlockModelMap();
 };
-extern NiTObjectArray<NiPointer<BSTempEffect> > g_011de828;
+extern NiTObjectArray<NiPointer<BSTempEffect> > GarbageCollector_EffectGarbageA; // src: XBOX_RETAIL_PDB 0x83029940 (confidence: medium) (old: g_011de828)
 extern ModelLoader* g_modelLoader;
 extern BSSimpleArray<NavMesh*> g_011de924, g_011de898;
 
@@ -41,7 +41,7 @@ class GarbageCollectorDeleteB
   public:
     ~GarbageCollectorDeleteB();
 };
-extern NiTObjectArray<GarbageCollectorDeleteA*> g_011de808;
+extern NiTObjectArray<GarbageCollectorDeleteA*> GarbageCollector_AnimGarbageA; // src: XBOX_RETAIL_PDB 0x83029900 (confidence: medium) (old: g_011de808)
 extern NiTObjectArray<GarbageCollectorDeleteB*> g_011de910, g_011de838;
 extern NiTObjectArray<NiPointer<NiAVObject> > g_011de888, g_011de848;
 template <class T>

@@ -9,9 +9,9 @@ public:
     virtual ~ExtraSpecialRenderFlags();
     virtual bool Compare(BSExtraData* apCompare);
     virtual void vf02();
-    virtual void Copy_00438330(BSExtraData* pExtraData);
+    virtual void ExtraSpecialRenderFlags_Copy(BSExtraData* pExtraData);
 
-    bool Compare_004382a0(BSExtraData* apCompare);
+    bool ExtraSpecialRenderFlags_Compare(BSExtraData* apCompare);
     unsigned int GetFlags();
     void SetFlags(unsigned int flags);
 

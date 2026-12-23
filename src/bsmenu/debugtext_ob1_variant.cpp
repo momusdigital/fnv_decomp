@@ -32,10 +32,10 @@ inline bool NiColorA::operator==(const NiColorA& rhs) const {
 // src/bsmenu/debugtext_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/bsmenu/debugtext.cpp
-struct GlobalObject_00a7b610;
-extern GlobalObject_00a7b610 g_011f33d4;
+struct NiRTTI_View;
+extern NiRTTI_View DebugTextExtraData_ms_RTTI; // src: XBOX_DEBUG_PDB 0x840b330c (old: g_011f33d4)
 struct FUN_00a11b70_shell {
-    GlobalObject_00a7b610* __thiscall GetGlobalObject();
+    NiRTTI_View* __thiscall GetGlobalObject();
 };
 struct VCall_00a0e470 {
     virtual int f0();
@@ -89,12 +89,12 @@ struct P03MM {
 };
 extern P03MM g_memoryManager;
 struct ChangeData;
-struct FUN_00a11c00_shell {
+struct NiTPointerListBase_View18 { // src: XBOX_DEBUG_PDB 0x82fa35f8 (old: FUN_00a11c00_shell)
     void NiTList_AddTail(NiTMapItem<unsigned int, void*>* element);
 };
 
 struct PendingObj {
-    void FUN_00a0dcc0();
+    void DebugText_Destructor();
 };
 struct PendingOwner {
     void MemoryManager_Deallocate(PendingObj* apMem);
@@ -103,9 +103,9 @@ extern PendingOwner g_011f6238;
 extern PendingObj* g_011f33a8;
 void __cdecl ClearPendingObject();
 
-extern Setting DAT_011f33c8,DAT_011debac,DAT_011deec0;
+extern Setting iDebugTextFont,iDebugTextTopBottomOffset,iDebugTextLeftRightOffset; // src: XBOX_DEBUG_PDB 0x840b3300 (old: DAT_011f33c8)
 extern int DAT_01202800;
-extern Font** DAT_011f33f8;
+extern Font** FontManager_pInstance; // src: XBOX_RETAIL_PDB 0x8308dac4 (old: DAT_011f33f8)
 bool Interface_GetFullHelp();
 struct LayoutObject {
  int unk0000,unk0004,unk0008,unk000c,unk0010,unk0014,unk0018,unk001c,unk0020,unk0024;
@@ -401,7 +401,7 @@ struct E4F0Block256 {
     int unkFC;
 };
 extern "C" int __cdecl FUN_00ecddf1(char* buf, unsigned int n, const char* fmt, char* args);
-struct E4F0DebugText {
+struct DebugText_View { // src: XBOX_DEBUG_PDB 0x82fa0290 (old: E4F0DebugText)
     E4F0Block256 m_block00;
     E4F0Block256 m_block01;
     E4F0Block256 m_block02;
@@ -542,7 +542,7 @@ struct A0E5C0Block {
     int unkFC;
 };
 int FUN_00ecddf1(char* pcBuffer, unsigned int uiSize, const char* pcFormat, char* pArgs);
-class A0E5C0DebugText {
+class DebugText_View3 { // src: XBOX_DEBUG_PDB 0x82fa03d0 (old: A0E5C0DebugText)
 public:
     A0E5C0Block m_kBlock00;
     A0E5C0Block m_kBlock01;
@@ -622,17 +622,17 @@ struct ListNode_b5742 {
     ListNode_b5742* m_04;
     unsigned int m_08;
 };
-struct FUN_00aa4060_shell {
+struct MemoryManager_View38 { // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00aa4060_shell)
     void __thiscall MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00aa4060_shell DAT_011f6238;
+extern MemoryManager_View38 DAT_011f6238;
 struct FUN_00a1c080_shell {
     unsigned int __thiscall PopFront();
 };
 struct FUN_00a11fa0_shell {
     unsigned int __thiscall RemoveNextNode();
 };
-struct FUN_00a11e10_cls {
+struct LEAPCORE_CGraphManager { // src: XBOX_RETAIL_PDB 0x82d4adc8 (old: FUN_00a11e10_cls)
     ListNode_b5742* m_00;
     ListNode_b5742* m_04;
     unsigned int m_08;
@@ -656,7 +656,7 @@ struct DebugTextEntry {
     int iResult;
     char pad[0x2c - 0x14];
 };
-struct FUN_00a10630_shell {
+struct DebugText_View7 { // src: XBOX_DEBUG_PDB 0x82fa2368 (confidence: medium) (old: FUN_00a10630_shell)
     int unk0000;
     DebugTextEntry m_aEntries[200];
     char pad2264[0x2270 - 0x2264];
@@ -729,7 +729,7 @@ PendingD9* DebugText_Instance(bool abCreate)
 
 bool Interface_IsInMenuMode();
 void DebugText_Lock();
-void ReleaseLock();
+void DebugText_Unlock();
 extern float DAT_011f63a0;
 inline float GetElapsed() { float value=DAT_011f63a0; return value; }
 struct SceneNode;
@@ -901,7 +901,7 @@ void DebugText_Idle() {
      _debug->entries[index].y=0.0f;
      ClearEntryString(_debug->entries[index].text);
      _debug->entries[index].lifetime=-1.0f;
-     ReleaseLock();
+     DebugText_Unlock();
     }
    }
   }
@@ -917,7 +917,7 @@ void DebugText_Idle() {
     DebugText_Lock();
     ((SceneNode*)entry2->node)->GetParent()->Remove(entry2->node);
     entry2->node.FUN_0066b0d0(0);
-    ReleaseLock();
+    DebugText_Unlock();
     delete _debug->list.NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_GetNext(entry2);
    }
   }
@@ -932,9 +932,9 @@ extern "C" __declspec(thread) int DAT_00a0fe20_tlsstate;
 extern "C" unsigned long __readfsdword(unsigned long);
 
 unsigned char __cdecl Interface_IsConsoleVisible();
-float __cdecl FUN_00706df0();
+float __cdecl Interface_GetScreenHeight();
 int __cdecl Interface_GetDebugTextRoot();
-void __cdecl ReleaseLock();
+void __cdecl DebugText_Unlock();
 
 inline int A0FE20GetState() { return DAT_00a0fe20_tlsstate; }
 inline void A0FE20SetState(int s) { DAT_00a0fe20_tlsstate = s; }
@@ -946,7 +946,7 @@ inline int& A0FE20DefColorRef() {
     return r;
 }
 inline int& A0FE20DefSlotRef() {
-    int& r = *(&DAT_011f33c8 ? reinterpret_cast<int*>(&DAT_011f33c8.uValue.f) : (DAT_01202800 = 0, &DAT_01202800));
+    int& r = *(&iDebugTextFont ? reinterpret_cast<int*>(&iDebugTextFont.uValue.f) : (DAT_01202800 = 0, &DAT_01202800));
     return r;
 }
 
@@ -1044,9 +1044,9 @@ public:
     void SetPosition(float x, float y, float z) { m_pos = A0FE20NiP3(x, y, z); }       // 0x58
     int unk64, unk68, unk6c, unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0, unka4, unka8;        // 0x64..0xab
 };
-inline Font** A0FE20RecTable() { Font** p = (Font**)DAT_011f33f8; return p; }
+inline Font** A0FE20RecTable() { Font** p = (Font**)FontManager_pInstance; return p; }
 inline Font* A0FE20RecAt(int i) { return A0FE20RecTable()[i - 1]; }
-struct A0FE20Cls {
+struct DebugText_View4 { // src: XBOX_DEBUG_PDB 0x82fa1bf0 (old: A0FE20Cls)
     TESObjectDoorController* DebugText_CreateDebugText(char*, float, float, int, int, NiColorA*);
 };
 
@@ -1055,7 +1055,7 @@ struct A0FE20Cls {
 // pdb: DebugText::CreateDebugText | DebugText.obj | debug, upstream name already matches, high
 // pdb params: apText, afX, afY, aiJustify, aiFont, apColor
 // pdb locals: ifont, iwidth, UpdateData, faspectMult, string, ptri, ptsp, tempMemContext, pnode, istr_justify, xcolor, ig, ia, ib, ir
-TESObjectDoorController* A0FE20Cls::DebugText_CreateDebugText(char* apText, float afX, float afY, int aiJustify, int aiFont, NiColorA* apColor)
+TESObjectDoorController* DebugText_View4::DebugText_CreateDebugText(char* apText, float afX, float afY, int aiJustify, int aiFont, NiColorA* apColor)
 {
     A0FE20StateGuard ao(13);
 
@@ -1065,7 +1065,7 @@ TESObjectDoorController* A0FE20Cls::DebugText_CreateDebugText(char* apText, floa
     float aj = 1.0f;
     if (DAT_011c70eb) aj = 1.33333f;
     afX = (afX - 640.0) * aj;
-    afY = (FUN_00706df0() - afY) - FUN_00706df0() / 2.0;
+    afY = (Interface_GetScreenHeight() - afY) - Interface_GetScreenHeight() / 2.0;
 
     int ad = 1;
     if (aiJustify == 3) ad = 4;
@@ -1111,18 +1111,18 @@ TESObjectDoorController* A0FE20Cls::DebugText_CreateDebugText(char* apText, floa
     ah.b0 = 0; ah.b1 = 0; ah.b2 = 0; ah.b3 = 0; ah.b4 = 0;
     aw->Update(ah);
 
-    ReleaseLock();
+    DebugText_Unlock();
     return aw;
 }
 }  // namespace fnv_00a0fe20
 
-struct FUN_00a1c800_A {
+struct XMLStorage_View { // src: XBOX_DEBUG_PDB 0x82fb12d8 (old: FUN_00a1c800_A)
     int unk00;
     void* XMLStorage_ScalarDtor(unsigned int flags);
 };
-struct FUN_00a1c800_B {
+struct Tile_BuildStorage_View4 { // src: XBOX_RETAIL_PDB 0x827eb518 (old: FUN_00a1c800_B)
     int unk00;
-    ~FUN_00a1c800_B();
+    ~Tile_BuildStorage_View4();
     static void operator delete(void* p) { DAT_011f6238.MemoryManager_Deallocate(p); }
 };
 
@@ -1135,48 +1135,48 @@ inline void* NiTMapBase<TAlloc, TKEY, TVAL>::GetFirstPos() const {
     return 0;
 }
 extern "C" void __cdecl FUN_00a0c850();
-template <> inline void NiTMapBase<NiTPointerAllocator<unsigned int>, unsigned int, FUN_00a1c800_A*>::GetNext(void*& pos, unsigned int& key, FUN_00a1c800_A*& value) const {
+template <> inline void NiTMapBase<NiTPointerAllocator<unsigned int>, unsigned int, XMLStorage_View*>::GetNext(void*& pos, unsigned int& key, XMLStorage_View*& value) const {
     int u1; int u2; int u3; int u4; int u5;
-    typedef void (__thiscall* Next)(const void*, void*&, unsigned int&, FUN_00a1c800_A*&);
+    typedef void (__thiscall* Next)(const void*, void*&, unsigned int&, XMLStorage_View*&);
     reinterpret_cast<Next>(FUN_00a0c850)(this, pos, key, value);
 }
-template <> inline void NiTMapBase<NiTPointerAllocator<unsigned int>, unsigned int, FUN_00a1c800_B*>::GetNext(void*& pos, unsigned int& key, FUN_00a1c800_B*& value) const {
+template <> inline void NiTMapBase<NiTPointerAllocator<unsigned int>, unsigned int, Tile_BuildStorage_View4*>::GetNext(void*& pos, unsigned int& key, Tile_BuildStorage_View4*& value) const {
     int w1; int w2; int w3; int w4;
-    typedef void (__thiscall* Next)(const void*, void*&, unsigned int&, FUN_00a1c800_B*&);
+    typedef void (__thiscall* Next)(const void*, void*&, unsigned int&, Tile_BuildStorage_View4*&);
     reinterpret_cast<Next>(FUN_00a0c850)(this, pos, key, value);
 }
 // @fnv 0x00a1c800
 // pdb: Menu::FreeXMLArchive | Menu.obj | retail, upstream name already matches, high
 // pdb locals: xelem, xelem2, ptempkey, ptempval
-extern NiTPointerMap<unsigned int, FUN_00a1c800_A*> DAT_011f34e0;
-extern NiTPointerMap<unsigned int, FUN_00a1c800_B*> DAT_011f34f4;
+extern NiTPointerMap<unsigned int, XMLStorage_View*> Menu_XMLHash; // src: XBOX_RETAIL_PDB 0x83032348 (old: DAT_011f34e0)
+extern NiTPointerMap<unsigned int, Tile_BuildStorage_View4*> Menu_XMLParsedHash; // src: XBOX_RETAIL_PDB 0x8303235c (old: DAT_011f34f4)
 // src: COMMUNITY 0x00a1c800
 void Menu_FreeXMLArchive()
 {
     void* pos2;
     void* iter;
-    FUN_00a1c800_A* v1;
+    XMLStorage_View* v1;
     unsigned int key;
-    FUN_00a1c800_B* val2;
+    Tile_BuildStorage_View4* val2;
     unsigned int k2;
-    FUN_00a1c800_A* t;
-    FUN_00a1c800_A* node;
-    iter = DAT_011f34e0.GetFirstPos();
+    XMLStorage_View* t;
+    XMLStorage_View* node;
+    iter = Menu_XMLHash.GetFirstPos();
     while (iter) {
-        DAT_011f34e0.GetNext(iter, key, v1);
+        Menu_XMLHash.GetNext(iter, key, v1);
         if (v1) {
             node = v1;
             t = node;
             t ? t->XMLStorage_ScalarDtor(1) : 0;
         }
     }
-    DAT_011f34e0.RemoveAll();
-    pos2 = DAT_011f34f4.GetFirstPos();
+    Menu_XMLHash.RemoveAll();
+    pos2 = Menu_XMLParsedHash.GetFirstPos();
     while (pos2) {
-        DAT_011f34f4.GetNext(pos2, k2, val2);
+        Menu_XMLParsedHash.GetNext(pos2, k2, val2);
         if (val2) delete val2;
     }
-    DAT_011f34f4.RemoveAll();
+    Menu_XMLParsedHash.RemoveAll();
 }
 
 extern const float DAT_01012054;
@@ -1244,21 +1244,22 @@ struct DebugBaseD {
  DebugBaseD() {}
  virtual void f();
 };
-struct FUN_00a0db40 : DebugBaseD {
+struct DebugText_View5 : DebugBaseD { // src: EXE 0x01094efc (old: FUN_00a0db40)
  LineD lines[200];
  TextListD list;
  ArrayD array;
  int unk2280;
  int first[3]; int second[3];
  virtual void f();
- FUN_00a0db40();
+ DebugText_View5();
 };
 inline void AssignEntryString(BSStringT<char>& string) { int inlineScratch[8]; BSStringT<char>* target=&string; target->Set(0, 0); }
 
 // @fnv 0x00a0db40
+// src: XBOX_DEBUG_PDB 0x82f9f7b8
 // pdb: DebugText::DebugText | DebugText.obj | debug, object-file gap fill, medium
 // pdb locals: a
-FUN_00a0db40::FUN_00a0db40() {
+DebugText_View5::DebugText_View5() {
  for (int i=0;i<200;++i) {
   lines[i].x=0.0f;
   lines[i].y=0.0f;
@@ -1284,14 +1285,14 @@ template <> inline BSStringT<char>::BSStringT() { InitializeString(this); }
 inline void DeadQ3(){int a[3];}
 inline void DeadQ15(){int a[15];}
 
-struct FUN_00a11880 {
+struct DebugText_DebugTextData { // src: XBOX_DEBUG_PDB 0x82fa31b0 (old: FUN_00a11880)
     float f0; float f4; int i8; void* m_ptr; BSStringT<char> m_str; float f18; float c[4];
-    FUN_00a11880();
+    DebugText_DebugTextData();
     void* operator new(unsigned int sz) { return g_memoryManager.Allocate(sz); }
     void SetName(const char* s) { m_str.Set(s, 0); }
 };
 struct NodeQ {
-    FUN_00a11880* ent; int unk4; int key; int unk0c; int unk10; int unk14;
+    DebugText_DebugTextData* ent; int unk4; int key; int unk0c; int unk10; int unk14;
     void* operator new(unsigned int sz) { return g_memoryManager.Allocate(sz); }
 };
 struct ArrQ : BSSimpleArray<void*> {
@@ -1300,14 +1301,14 @@ struct ArrQ : BSSimpleArray<void*> {
 struct MgrQ {
     int unk[0x2270 / 4];
     ArrQ m_kNode;
-    int SetEntryText(const char* name, int key);
+    int DebugText_Print_2(const char* name, int key);
 };
 // @fnv 0x00a0f730
-// src: GUESS 0x00a0f730 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82fa14c0
 // pdb: DebugText::Print | DebugText.obj | debug, object-file gap fill, medium
 // pdb params: apText, aiIndex
 // pdb locals: bfoundText, iprintItemCt, dtd, pd
-int MgrQ::SetEntryText(const char* name, int key)
+int MgrQ::DebugText_Print_2(const char* name, int key)
 {
     bool found = false;
     for (unsigned int i = 0; !found && i < m_kNode.Count(); i++) {
@@ -1318,7 +1319,7 @@ int MgrQ::SetEntryText(const char* name, int key)
         }
     }
     if (!found) {
-        FUN_00a11880* e = new FUN_00a11880;
+        DebugText_DebugTextData* e = new DebugText_DebugTextData;
  DeadQ15();         e->m_str = name;
         NodeQ* n = new NodeQ;
         n->key = key;
@@ -1329,7 +1330,7 @@ int MgrQ::SetEntryText(const char* name, int key)
  DeadQ3();     return key;
 }
 
-extern NiRTTI DAT_011f4428;
+extern NiRTTI NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
 unsigned char __cdecl DebugText_AddFloatingText(NiObject* pkObject, int a, int b, float c);
 
 __forceinline bool KindOfRTTI(const NiRTTI& kRTTI, const NiObject* pkObject)
@@ -1367,9 +1368,9 @@ __forceinline T* CastParentIfKind(const NiRTTI& kRTTI, NiObject* pkObject)
 // pdb locals: pnode
 unsigned char __cdecl NiObject_AddFloatingTextForCompatibleObject(NiObject* pkObject, int a, int b, float c)
 {
-    NiObject* pkCast = CastIfKind<NiObject>(DAT_011f4428, pkObject);
+    NiObject* pkCast = CastIfKind<NiObject>(NiNode_ms_RTTI, pkObject);
     if (pkCast == 0 && pkObject != 0)
-        pkCast = CastParentIfKind<NiObject>(DAT_011f4428, pkObject);
+        pkCast = CastParentIfKind<NiObject>(NiNode_ms_RTTI, pkObject);
     if (pkCast != 0)
         return DebugText_AddFloatingText(pkCast, a, b, c);
     else
@@ -1387,32 +1388,32 @@ inline bool NiAVObject::IsKindOfType(const NiRTTI* pkRTTI) {
 
 namespace fnv_00a11560 {
 
-extern NiRTTI DAT_011f4428;
+extern NiRTTI NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
 
-void __cdecl Object_ProcessEntries_00a11640(NiAVObject* a, int b);
+void __cdecl DebugText_ClearFloatingText_2(NiAVObject* a, int b);
 
 __forceinline NiAVObject* A11560ParentKind(NiAVObject* a) {
     NiAVObject* p = a->m_pkParent;
     if (p == 0)
         return 0;
-    return p->IsKindOfType(&DAT_011f4428) ? p : 0;
+    return p->IsKindOfType(&NiNode_ms_RTTI) ? p : 0;
 }
 
 // @fnv 0x00a11560
-// src: GUESS 0x00a11560 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82fa2e38 (confidence: medium)
 // pdb: DebugText::ClearFloatingText | DebugText.obj | debug, object-file gap fill, medium
 // pdb params: apTarget, aiHeight
 // pdb locals: pnode
-void __cdecl NiAVObject_UpdateFields_00a11560(NiAVObject* a1, int a2) {
+void __cdecl DebugText_ClearFloatingText(NiAVObject* a1, int a2) {
     NiAVObject* r;
     if (a1 == 0)
         r = 0;
     else
-        r = a1->IsKindOfType(&DAT_011f4428) ? a1 : 0;
+        r = a1->IsKindOfType(&NiNode_ms_RTTI) ? a1 : 0;
     if (r == 0 && a1 != 0)
         r = A11560ParentKind(a1);
     if (r)
-        Object_ProcessEntries_00a11640(r, a2);
+        DebugText_ClearFloatingText_2(r, a2);
 }
 }  // namespace fnv_00a11560
 
@@ -1448,7 +1449,7 @@ struct A11740Words {
 inline unsigned char A11740HasMarker(const NiRTTI*& p)
 {
     while (p != 0) {
-        if (p == (const NiRTTI*)&g_011f33d4)
+        if (p == (const NiRTTI*)&DebugTextExtraData_ms_RTTI)
             return 1;
         p = p->m_pkBaseRTTI;
     }
@@ -1507,13 +1508,14 @@ inline void DeadQ1(){int a[1];}
 inline void DeadQ9(){int a[9];}
 
 
-struct FUN_00a11880 {
+struct DebugText_DebugTextData { // src: XBOX_DEBUG_PDB 0x82fa31b0 (old: FUN_00a11880)
     float f0; float f4; int i8; NP m_ptr; BSStringT<char> m_str; float f18; NiColorA m_col;
     
-    FUN_00a11880();
+    DebugText_DebugTextData();
 };
 // @fnv 0x00a11880
-FUN_00a11880::FUN_00a11880() : m_ptr((RefQ*)0)
+// src: XBOX_DEBUG_PDB 0x82fa31b0
+DebugText_DebugTextData::DebugText_DebugTextData() : m_ptr((RefQ*)0)
 {
  DeadQ9();     f0 = 0; f4 = 0; i8 = 0;
     m_ptr = (void*)0;
@@ -1536,9 +1538,9 @@ template <class T> inline NiPointer<T>::~NiPointer()
 }
 
 
-class FUN_00a119d0 {
+class DebugText_DebugTextData_View { // src: XBOX_DEBUG_PDB 0x82fa32f8 (old: FUN_00a119d0)
 public:
-    ~FUN_00a119d0();
+    ~DebugText_DebugTextData_View();
     int unk00;
     int unk04;
     int unk08;
@@ -1547,10 +1549,11 @@ public:
 };
 
 // @fnv 0x00a119d0
+// src: XBOX_DEBUG_PDB 0x82fa32f8
 // pdb: NiTPointerListBase<DFALL<NiTListItem<DebugText::DebugTextData *> >,DebugText::DebugTextData *>::Remove | DebugText.obj | debug, call graph, medium
 // pdb params: element
 // pdb locals: kPos
-FUN_00a119d0::~FUN_00a119d0()
+DebugText_DebugTextData_View::~DebugText_DebugTextData_View()
 {
     ClearString(m_kString);
 }
@@ -1663,7 +1666,7 @@ unsigned int A11List::NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextDa
 }
 
 namespace fnv_00a0dcc0 {
-void __cdecl ReleaseLock();
+void __cdecl DebugText_Unlock();
 
 extern int (__stdcall* LocalDecrement)(void*);
 extern int (__stdcall* LocalIncrement)(void*);
@@ -1813,18 +1816,19 @@ struct Helper2270 {
     virtual ~Helper2270();
 };
 
-struct FUN_00a0dcc0 {
+struct DebugText_View2 { // src: XBOX_DEBUG_PDB 0x82f9f940 (old: FUN_00a0dcc0)
     DebugItem items[200];
     TextList list;
     Helper2270 tail;
     void DebugText_DeleteAllDebugText();
-    virtual ~FUN_00a0dcc0();
+    virtual ~DebugText_View2();
 };
 
 // @fnv 0x00a0dcc0
+// src: XBOX_DEBUG_PDB 0x82f9f940
 // pdb: DebugText::~DebugText | DebugText.obj | debug, object-file gap fill, medium
 // pdb locals: xelem, pitem
-FUN_00a0dcc0::~FUN_00a0dcc0()
+DebugText_View2::~DebugText_View2()
 {
     DebugText_DeleteAllDebugText();
     Link* pos = list.GetFirst();
@@ -1837,7 +1841,7 @@ FUN_00a0dcc0::~FUN_00a0dcc0()
         }
         delete list.NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_GetNext(item);
     }
-    ReleaseLock();
+    DebugText_Unlock();
 }
 }  // namespace fnv_00a0dcc0
 
@@ -1905,7 +1909,7 @@ struct ObjVT {
 };
 
 ObjVT* __cdecl Interface_GetDebugTextRoot();
-void __cdecl ReleaseLock();
+void __cdecl DebugText_Unlock();
 
 
 struct ItemHolder {
@@ -1926,7 +1930,7 @@ struct ArrayItem {
     unsigned int m_28;
 };
 
-struct FUN_00a0de80_cls {
+struct DebugText_View6 { // src: XBOX_DEBUG_PDB 0x82f9fa98 (old: FUN_00a0de80_cls)
     ArrayItem m_items[200];
     void DebugText_DeleteAllDebugText();
 };
@@ -1943,7 +1947,7 @@ __forceinline void* Store(void*& out, ItemHolder& h) { return out = h.m_p; }
 // src: COMMUNITY 0x00a0de80
 // pdb: DebugText::DeleteAllDebugText | DebugText.obj | debug, upstream name already matches, high
 // pdb locals: a
-void FUN_00a0de80_cls::DebugText_DeleteAllDebugText() {
+void DebugText_View6::DebugText_DeleteAllDebugText() {
     DebugText_Lock();
     for (int i = 0; i < 200; i++) {
         void* item = m_items[i].m_10.m_p;
@@ -1960,26 +1964,26 @@ void FUN_00a0de80_cls::DebugText_DeleteAllDebugText() {
             m_items[i].m_1c = DAT_01012054;
         }
     }
-    ReleaseLock();
+    DebugText_Unlock();
 }
 }  // namespace fnv_00a0de80
 
-struct GlobalObject_00a7b610
+struct NiRTTI_View // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObject_00a7b610)
 {
     const char* m_pcName;
-    const GlobalObject_00a7b610* m_pBaseRTTI;
-    const GlobalObject_00a7b610* GetBaseRTTI() const { return m_pBaseRTTI; }
+    const NiRTTI_View* m_pBaseRTTI;
+    const NiRTTI_View* GetBaseRTTI() const { return m_pBaseRTTI; }
 };
 
 inline bool NiObject::IsKindOfType(const NiRTTI* pkRTTI) const {
     const NiRTTI* pkTmp = GetRTTI();
     while (pkTmp) {
         if (pkTmp == pkRTTI) return true;
-        pkTmp = reinterpret_cast<const NiRTTI*>(reinterpret_cast<const GlobalObject_00a7b610*>(pkTmp)->GetBaseRTTI());
+        pkTmp = reinterpret_cast<const NiRTTI*>(reinterpret_cast<const NiRTTI_View*>(pkTmp)->GetBaseRTTI());
     }
     return false;
 }
-inline bool ListIsKindOf_a11640(const GlobalObject_00a7b610* pkRTTI, NiObject* pkObject)
+inline bool ListIsKindOf_a11640(const NiRTTI_View* pkRTTI, NiObject* pkObject)
 {
     if (!pkObject)
         return false;
@@ -2062,18 +2066,18 @@ struct ListOwner
 };
 
 // @fnv 0x00a11640
-// src: GUESS 0x00a11640 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82fa2ec0
 // pdb: DebugText::ClearFloatingText | DebugText.obj | debug, object-file gap fill, medium
 // pdb params: apTarget, aiHeight
 // pdb locals: ptile_extra, a, pextra
-void __cdecl Object_ProcessEntries_00a11640(ListOwner* pkOwner, int iEntry)
+void __cdecl DebugText_ClearFloatingText_2(ListOwner* pkOwner, int iEntry)
 {
     DebugTextExtraData* pkHit = 0;
     unsigned int i = 0;
     while (i < pkOwner->m_kUnsortedGeometryList.GetAllocatedSize())
     {
         NiObject* pkObject = pkOwner->m_kUnsortedGeometryList.GetAt(i++);
-        if (ListIsKindOf_a11640(&g_011f33d4, pkObject) && (pkHit = (DebugTextExtraData*)pkObject) != 0)
+        if (ListIsKindOf_a11640(&DebugTextExtraData_ms_RTTI, pkObject) && (pkHit = (DebugTextExtraData*)pkObject) != 0)
         {
             if (iEntry < 0)
             {
@@ -2099,7 +2103,7 @@ int CompareSensitive(const char*,const char*);
 inline unsigned GetState() { return DAT_012722b4; }
 inline void SetState(unsigned value) { DAT_012722b4=value; }
 inline int& DefaultVoice() {
-    int& r=*(&DAT_011f33c8 ? reinterpret_cast<int*>(&DAT_011f33c8.uValue.f) : (DAT_01202800=0,&DAT_01202800));
+    int& r=*(&iDebugTextFont ? reinterpret_cast<int*>(&iDebugTextFont.uValue.f) : (DAT_01202800=0,&DAT_01202800));
     return r;
 }
 struct ScopedThreadState {
@@ -2131,13 +2135,13 @@ struct FixedText {
     const char* text;
     FixedText(const char* p) {
         if(!p) text=DAT_0109b220;
-        else text=FUN_00a5b690(p);
+        else text=NiGlobalStringTable_AddString(p);
     }
     ~FixedText() {
         if(text==DAT_0109b220) return;
         DecrementRef((void*)(text-8));
     }
-    static const char* __cdecl FUN_00a5b690(const char*);
+    static const char* __cdecl NiGlobalStringTable_AddString(const char*);
 };
 struct Playback : SceneNode {
     void AssignFixedString(const FixedText&);
@@ -2168,7 +2172,7 @@ struct RequestQueue {
     unsigned count,capacity;
     unsigned size() const { return count; }
     AudioRequest*& operator[](unsigned i) { return data[i]; }
-    void FUN_00a1bfa0(bool abFreeMemory) {
+    void BSSimpleArray_Clear_3(bool abFreeMemory) {
         AudioRequest** oldData=data;
         if(oldData) {
             unsigned oldCount=count;
@@ -2201,9 +2205,9 @@ struct AudioManager {
 struct TextRecord {
     void Font_LineBreakText(BSStringT<char>*,int*,int*,int,int);
 };
-inline TextRecord** Records() { TextRecord** p=(TextRecord**)DAT_011f33f8; return p; }
+inline TextRecord** Records() { TextRecord** p=(TextRecord**)FontManager_pInstance; return p; }
 inline TextRecord* RecordAt(int i) { return Records()[i-1]; }
-void __cdecl Warning_005b5e40(const char*);
+void __cdecl crt_Warning(const char*);
 extern char DAT_01094f60;
 // @fnv 0x00a0e770
 // src: COMMUNITY 0x00a0e770
@@ -2223,7 +2227,7 @@ void AudioManager::DebugText_HandleQueuedPrints() {
                     slots[pending[i]->slot].y=0.0f;
                     ClearAudioString(slots[pending[i]->slot].filename);
                     slots[pending[i]->slot].duration=DAT_01012054;
-                    ReleaseLock();
+                    DebugText_Unlock();
                 }
                 bool changed=false;
                 if(slots[pending[i]->slot].playback) {
@@ -2233,7 +2237,7 @@ void AudioManager::DebugText_HandleQueuedPrints() {
                     DebugText_Lock();
                     slots[pending[i]->slot].playback.FUN_0066b0d0(DebugText_CreateDebugText(pending[i]->source->filename,
                         slots[pending[i]->slot].x,slots[pending[i]->slot].y,slots[pending[i]->slot].identifier,0,0));
-                    ReleaseLock();
+                    DebugText_Unlock();
                 }
             }
             break;
@@ -2284,7 +2288,7 @@ void AudioManager::DebugText_HandleQueuedPrints() {
                     for(slotX=0;slotX<200;++slotX) {
                         if(!slots[slotX].identifier) break;
                     }
-                    if(slotX==200) { Warning_005b5e40(&DAT_01094f60); return; }
+                    if(slotX==200) { crt_Warning(&DAT_01094f60); return; }
                 } else {
                     if(!failed4) {
                         if(slots[slotX].playback && StringEquals(slots[slotX].filename,text4)) {
@@ -2296,7 +2300,7 @@ void AudioManager::DebugText_HandleQueuedPrints() {
                             DebugText_Lock();
                             Interface_GetDebugTextRoot()->Remove(slots[slotX].playback);
                             slots[slotX].playback.FUN_0066b0d0(0);
-                            ReleaseLock();
+                            DebugText_Unlock();
                         }
                     }
                 }
@@ -2320,7 +2324,7 @@ void AudioManager::DebugText_HandleQueuedPrints() {
                         slots[slotX].y=0.0f;
                         slots[slotX].duration=DAT_01012054;
                     }
-                    ReleaseLock();
+                    DebugText_Unlock();
                 }
                 StringSetTailScratch();
             }
@@ -2331,7 +2335,7 @@ void AudioManager::DebugText_HandleQueuedPrints() {
         delete pending[j]->source;
         delete pending[j];
     }
-    pending.FUN_00a1bfa0(true);
+    pending.BSSimpleArray_Clear_3(true);
 }
 
 
@@ -2429,7 +2433,7 @@ int A0F8Self::DebugText_Print(const char* apText, float afX, float afY, int aiJu
 
     if (!found)
     {
-        A0F8Data* pData2 = (A0F8Data*)new FUN_00a11880;
+        A0F8Data* pData2 = (A0F8Data*)new DebugText_DebugTextData;
         SetNewStr(pData2->str,apText);
         pData2->fX = afX;
         pData2->fY = afY;
@@ -2487,21 +2491,21 @@ extern "C" char* DAT_0109b220;
 extern "C" float DAT_0101ff38;
 extern "C" float DAT_01016b78;
 extern "C" float DAT_0102b3c8;
-char* __cdecl FUN_00a5b690(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 void __cdecl NiGlobalStringTable_DecRefCount(void*);
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl fabs(double);
 struct S107 {
     char* data;
-    __forceinline S107(const char* p) { if (!p) data=DAT_0109b220; else data=FUN_00a5b690(p); }
+    __forceinline S107(const char* p) { if (!p) data=DAT_0109b220; else data=NiGlobalStringTable_AddString(p); }
     __forceinline ~S107() { NiGlobalStringTable_DecRefCount(this); }
 };
 
 struct P107 { float x,y,z; };
 struct U107 {
     float time; bool a,b; int unused;
-    void FUN_0043d410(float,bool,bool);
+    void NiUpdateData_Constructor(float,bool,bool);
 };
 struct State107 {
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18;
@@ -2536,7 +2540,7 @@ __forceinline void SetZeroPosition(NiAVObject* object) {
     *reinterpret_cast<P107*>(&object->m_kLocal.m_Translate)=zero;
 }
 __forceinline Font* GetFont(int idx) {
-    Font** fonts=(Font**)DAT_011f33f8;
+    Font** fonts=(Font**)FontManager_pInstance;
     Font* selected=fonts[idx]; return selected;
 }
 // @fnv 0x00a10770
@@ -2570,7 +2574,7 @@ NiAVObject* __cdecl FloatingText_FloatingText(const char* text,float x,float y,f
     a->NiAVObject_AttachProperty(p);
     a->UpdateProperties();
     U107 f;
-    f.FUN_0043d410(0.0f,false,false);
+    f.NiUpdateData_Constructor(0.0f,false,false);
     a->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(f));
     return a;
 }
@@ -2581,7 +2585,7 @@ NiAVObject* __cdecl FloatingText_FloatingText(const char* text,float x,float y,f
 extern NiBound DAT_011f4288;
 extern "C" char DAT_01094f9c;
 extern float DAT_01016248;
-extern "C" int DAT_011a9be0;
+extern "C" int NiColorA_WHITE; // src: XBOX_RETAIL_PDB 0x83043c1c (old: DAT_011a9be0)
 
 
 inline void StringConstructionScratch() { int inlineScratch[2]; }
@@ -2600,7 +2604,7 @@ struct TextEntry { float x,y; int unk08; NodePointer node; BSStringT<char> text;
 struct FontSystem { Font* faces[2]; inline Font* GetFont(int i) { return faces[i]; } inline static FontSystem* GetSingleton(); };
 extern "C" FontSystem* g_FontSystem;
 inline FontSystem* FontSystem::GetSingleton() { return g_FontSystem; }
-extern "C" void __cdecl FUN_00b57e30(NiAVObject*,int,int);
+extern "C" void __cdecl BSShaderManager_PrepareObject(NiAVObject*,int,int);
 extern "C" void __cdecl SetExtraDataName();
 typedef bool (__thiscall *ExtraAttach)(NiObject*,DebugTextExtraData*);
 // @fnv 0x00a10c00
@@ -2633,7 +2637,7 @@ unsigned char __cdecl DebugText_AddFloatingText(NiObject* root,int text,int heig
  int limit3=10000;
  StringConstructionScratch();
  BSStringT<char> str1((const char*)text);
- NiAVObject* mesh6=reinterpret_cast<NiAVObject*>(FontSystem::GetSingleton()->GetFont(1)->Font_MakeString(0,0,0,&str1,&limit3,2,&DAT_011a9be0,0,1));
+ NiAVObject* mesh6=reinterpret_cast<NiAVObject*>(FontSystem::GetSingleton()->GetFont(1)->Font_MakeString(0,0,0,&str1,&limit3,2,&NiColorA_WHITE,0,1));
  if(!mesh6) return false;
  static_cast<NiNode*>(nodeB)->AttachChildInAvailableSlot(mesh6,true);
  extra34->text=(const char*)text;
@@ -2651,18 +2655,18 @@ unsigned char __cdecl DebugText_AddFloatingText(NiObject* root,int text,int heig
  alphaB->NiAlphaProperty_SetBit(true,static_cast<unsigned short>(1));
  alphaB->NiAlphaProperty_SetBit(false,static_cast<unsigned short>(0x2000));
  nodeB->AttachProperty(alphaB);
- FUN_00b57e30(mesh6,0,0);
+ BSShaderManager_PrepareObject(mesh6,0,0);
  if(!found) reinterpret_cast<ExtraAttach>(SetExtraDataName)(root,extra34);
  static_cast<NiNode*>(root)->AttachChildInAvailableSlot(nodeB,true);
  nodeB->UpdateProperties();
  NiUpdateData updateD3(0,false,false);
  nodeB->Update(updateD3);
- TextEntry* entry7=(TextEntry*)new FUN_00a11880;
+ TextEntry* entry7=(TextEntry*)new DebugText_DebugTextData;
  entry7->x=(float)total2;
  entry7->y=(float)total2;
  entry7->duration=duration;
  entry7->text=(const char*)text;
  entry7->node.FUN_0066b0d0(nodeB);
- reinterpret_cast<FUN_00a11c00_shell*>(&DebugState::DebugText_Instance(true)->list)->NiTList_AddTail(reinterpret_cast<NiTMapItem<unsigned int, void*>*>(&entry7));
+ reinterpret_cast<NiTPointerListBase_View18*>(&DebugState::DebugText_Instance(true)->list)->NiTList_AddTail(reinterpret_cast<NiTMapItem<unsigned int, void*>*>(&entry7));
  return true;
 }

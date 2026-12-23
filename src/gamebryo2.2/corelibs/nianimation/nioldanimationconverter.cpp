@@ -2,11 +2,11 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nioldanimationconverter.cpp
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
-extern char DAT_0109717c[];
+extern char NiPosData_vftable[]; // src: EXE 0x0109717c (old: DAT_0109717c)
 
-struct FUN_00a5d3a0_cls
+struct NiObject_View17 // src: XBOX_DEBUG_PDB 0x83916698 (old: FUN_00a5d3a0_cls)
 {
-    void FUN_00a5d3a0();
+    void NiObject_Constructor();
 };
 
 struct FUN_00a5f860_cls
@@ -29,7 +29,7 @@ struct SpawnedObject
     unsigned char m_14;
 };
 
-struct FUN_00a42460_cls
+struct NiPoint3Interpolator_View // src: XBOX_RETAIL_PDB 0x82bab028 (old: FUN_00a42460_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -46,7 +46,7 @@ struct FUN_00a42460_cls
 // src: COMMUNITY 0x00a42460
 // pdb: NiPoint3Interpolator::SetKeys | NiOldAnimationConverter.obj | retail, upstream name already matches, high
 // pdb params: pkKeys, uiNumKeys, eType
-void FUN_00a42460_cls::NiPoint3Interpolator_SetKeys(unsigned int pkKeys, unsigned int uiNumKeys, unsigned int eType)
+void NiPoint3Interpolator_View::NiPoint3Interpolator_SetKeys(unsigned int pkKeys, unsigned int uiNumKeys, unsigned int eType)
 {
     if (uiNumKeys > 0)
     {
@@ -55,8 +55,8 @@ void FUN_00a42460_cls::NiPoint3Interpolator_SetKeys(unsigned int pkKeys, unsigne
             SpawnedObject* o = (SpawnedObject*)Object_DispatchCommandFour(0x18);
             if (o != 0)
             {
-                ((FUN_00a5d3a0_cls*)o)->FUN_00a5d3a0();
-                o->m_vtbl = (void*)&DAT_0109717c;
+                ((NiObject_View17*)o)->NiObject_Constructor();
+                o->m_vtbl = (void*)&NiPosData_vftable;
                 o->m_08 = 0;
                 o->m_0c = 0;
                 o->m_10 = 0;
@@ -91,8 +91,8 @@ struct LcRTTI
     const LcRTTI* m_pBaseRTTI;
 };
 
-extern LcRTTI DAT_011f36ec;
-extern LcRTTI DAT_011f3e50;
+extern LcRTTI NiTransformController_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83104c7c (old: DAT_011f36ec)
+extern LcRTTI NiTransformInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105408 (old: DAT_011f3e50)
 
 struct LcString
 {
@@ -285,9 +285,9 @@ extern "C" void __cdecl CreateInterpolator(LcOld* pkOld)
 {
     LcTarget* pkTarget = pkOld->m_pkTarget;
     bool bControllerCreated = false;
-    LcCtlr* pkCtlr = pkTarget->NiObjectNET_GetController(&DAT_011f36ec);
+    LcCtlr* pkCtlr = pkTarget->NiObjectNET_GetController(&NiTransformController_ms_RTTI_View);
     LcSourceInterp* pkSrc;
-    if (!pkCtlr || !(pkSrc = pkCtlr->GetInterpolator(0)) || !pkSrc->IsKindOfType(&DAT_011f3e50))
+    if (!pkCtlr || !(pkSrc = pkCtlr->GetInterpolator(0)) || !pkSrc->IsKindOfType(&NiTransformInterpolator_ms_RTTI))
     {
         bControllerCreated = true;
         pkCtlr = new (Object_DispatchCommandFour(0x38), 0) LcCtlrNew;
@@ -307,7 +307,7 @@ extern "C" void __cdecl CreateInterpolator(LcOld* pkOld)
     if (pkData)
     {
         pkData->IncRefCount();
-        if (pkData->IsKindOfType(&DAT_011f3e50))
+        if (pkData->IsKindOfType(&NiTransformInterpolator_ms_RTTI))
         {
             if (pkData->GetNumA())
             {

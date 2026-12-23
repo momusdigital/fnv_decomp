@@ -44,8 +44,8 @@ inline hkMemoryAllocator& monitorDebugHeap(hkMemoryRouter* manager)
 
 // Returns the smaller of the two float arguments.
 // @fnv 0x00e0c260
-// src: GAMEBRYO_LIB 0x00e0c260
-float __cdecl NiMin_00e0c260(float a, float b)
+// src: XBOX_RETAIL_PDB 0x82b16220 (was GAMEBRYO_LIB)
+float __cdecl __hkMin(float a, float b)
 {
     return (a < b) ? a : b;
 }
@@ -76,23 +76,24 @@ unsigned int __fastcall RoundUpToNextPowerOfTwo(unsigned int uiValue)
     return ++uiValue;
 }
 
-struct FUN_00e0f6e0
+struct hkMonitorStreamStringMap_View2 // src: XBOX_RETAIL_PDB 0x82b1a520 (old: FUN_00e0f6e0)
 {
     int a;
     int b;
     int c;
-    FUN_00e0f6e0();
+    hkMonitorStreamStringMap_View2();
 };
 
 // @fnv 0x00e0f6e0
-FUN_00e0f6e0::FUN_00e0f6e0()
+// src: XBOX_RETAIL_PDB 0x82b1a520
+hkMonitorStreamStringMap_View2::hkMonitorStreamStringMap_View2()
 {
     a = 0;
     b = 0;
     c = 0x80000000;
 }
 
-struct FUN_00e0c310_s
+struct hkMonitorStreamAnalyzer_View3 // src: XBOX_DEBUG_PDB 0x836f7e90 (old: FUN_00e0c310_s)
 {
     int hkMonitorStreamAnalyzer_getStreamBegin();
 };
@@ -100,7 +101,7 @@ struct FUN_00e0c310_s
 // @fnv 0x00e0c310
 // src: HAVOK_LIB 0x00e0c310
 // pdb: hkMonitorStreamAnalyzer::getStreamBegin | hkMonitorStreamAnalyzer.obj | debug, upstream name already matches, high
-int FUN_00e0c310_s::hkMonitorStreamAnalyzer_getStreamBegin()
+int hkMonitorStreamAnalyzer_View3::hkMonitorStreamAnalyzer_getStreamBegin()
 {
     if (*(int*)((char*)this + 0x10) == 0)
         return 0;
@@ -115,18 +116,18 @@ struct SubObject
     virtual void* unk0c();
     virtual void __thiscall invoke(int* value, int mode);
 };
-struct FUN_00cc01a0_class
+struct hkOstream_View10 // src: XBOX_RETAIL_PDB 0x82997e58 (old: FUN_00cc01a0_class)
 {
     int unk00;
     int unk04;
     SubObject* unk08;
-    FUN_00cc01a0_class* __thiscall InvokeSubObject(int value);
+    hkOstream_View10* __thiscall InvokeSubObject(int value);
 };
 // @fnv 0x00cc01a0
 // pdb: hkOstream::operator<< | hkOStream.obj | retail, call graph, medium
 // pdb params: p
 // pdb locals: buf
-FUN_00cc01a0_class* __thiscall FUN_00cc01a0_class::InvokeSubObject(int value)
+hkOstream_View10* __thiscall hkOstream_View10::InvokeSubObject(int value)
 {
     unk08->invoke(&value, 1);
     return this;
@@ -280,7 +281,7 @@ hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(hkMemoryAllocator* mem, void* array, int sizeElem);
 void __cdecl hkString_memCpy(void* dst, const void* src, int n);
 
-struct S_e0ce00_Block
+struct hkMonitorStreamAnalyzer_View8 // src: XBOX_RETAIL_PDB 0x82b17240 (old: S_e0ce00_Block)
 {
     int unk0;
     int unk4;
@@ -291,19 +292,19 @@ struct S_e0ce00_Block
     int unk18;
     int unk1C;
     int unk20;
-    S_e0ce00_Block();
+    hkMonitorStreamAnalyzer_View8();
 };
 
 struct S_e0ce00_Array
 {
-    S_e0ce00_Block* m_data;
+    hkMonitorStreamAnalyzer_View8* m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    __forceinline S_e0ce00_Block& AllocatePair(hkMemoryAllocator& alloc)
+    __forceinline hkMonitorStreamAnalyzer_View8& AllocatePair(hkMemoryAllocator& alloc)
     {
         if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
-            ResizeAudioStream(&alloc, this, sizeof(S_e0ce00_Block));
-        new (m_data + m_iElementCount) S_e0ce00_Block;
+            ResizeAudioStream(&alloc, this, sizeof(hkMonitorStreamAnalyzer_View8));
+        new (m_data + m_iElementCount) hkMonitorStreamAnalyzer_View8;
         return m_data[m_iElementCount++];
     }
 };
@@ -317,19 +318,19 @@ struct S_e0ce00
     char* m_buf;
     int m_iElementCount;
     int m_iCapacityState;
-    hkBool AppendBlock(const char* begin, const char* end, const S_e0ce00_Block& b);
+    hkBool AppendBlock(const char* begin, const char* end, const hkMonitorStreamAnalyzer_View8& b);
 };
 
 // Appends a copy of the bytes from begin to end into m_buf at the current offset and records a block in m_arrays[b.unk18] with that offset and length.
 // @fnv 0x00e0ce00
-hkBool S_e0ce00::AppendBlock(const char* begin, const char* end, const S_e0ce00_Block& aBlock)
+hkBool S_e0ce00::AppendBlock(const char* begin, const char* end, const hkMonitorStreamAnalyzer_View8& aBlock)
 {
     int n = end - begin;
     if ((m_iCapacityState & 0x3fffffff) - m_iElementCount < n)
         return false;
     hkMemoryAllocator& alloc = hkMemoryRouter_getInstance()->heap();
     S_e0ce00_Array& arr = m_arrays[aBlock.unk18];
-    S_e0ce00_Block& nb = arr.AllocatePair(alloc);
+    hkMonitorStreamAnalyzer_View8& nb = arr.AllocatePair(alloc);
     nb = aBlock;
     nb.unk1C = m_iElementCount;
     nb.unk20 = nb.unk1C + n;
@@ -342,7 +343,7 @@ hkBool S_e0ce00::AppendBlock(const char* begin, const char* end, const S_e0ce00_
 namespace fnv_00e0d0a0 {
 struct Entry
 {
-    void __thiscall FUN_00ddeff0(unsigned int flags);
+    void __thiscall hkMonitorStreamAnalyzer_Node_ScalarDeletingDestructor(unsigned int flags);
 };
 void* __cdecl hkMemoryRouter_getInstance();
 struct Owner
@@ -364,7 +365,7 @@ struct Owner
     unsigned int flags;
     void hkMonitorStreamAnalyzer_Node_dtor();
 };
-// Calls FUN_00ddeff0(1) on each non-null item, resets count, and releases the items buffer via the device unless the high flag bit is set.
+// Calls hkMonitorStreamAnalyzer_Node_ScalarDeletingDestructor(1) on each non-null item, resets count, and releases the items buffer via the device unless the high flag bit is set.
 // @fnv 0x00e0d0a0
 // src: XBOX_RETAIL_PDB 0x00e0d0a0
 // pdb: hkMonitorStreamAnalyzer::Node::~Node | hkMonitorStreamAnalyzer.obj | retail, call graph, high
@@ -378,7 +379,7 @@ void Owner::hkMonitorStreamAnalyzer_Node_dtor()
         {
             Entry* entry = items[index];
             if (entry != 0)
-                entry->FUN_00ddeff0(1);
+                entry->hkMonitorStreamAnalyzer_Node_ScalarDeletingDestructor(1);
             ++index;
         } while (index < count);
     }
@@ -423,29 +424,30 @@ inline hkMemoryRouter* audio()
 extern "C" void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem);
 
 extern float DAT_010eaa58;
-extern float DAT_011bdd84;
+extern float hkMonitorStreamAnalyzer_g_lastFrameTime; // src: XBOX_RETAIL_PDB 0x83042ebc (old: DAT_011bdd84)
 extern char DAT_010cb2c0[];
 
 typedef hkArray<char> hkArrayChar;
 
-struct FUN_00e0f800
+struct hkMonitorStreamAnalyzer_View // src: XBOX_RETAIL_PDB 0x82b1a540 (old: FUN_00e0f800)
 {
     hkArrayChar m00;
     hkArrayChar m0c;
     int m18;
     int m1c;
     void* m20;
-    FUN_00e0f800(int memorySize, int numThreads, int numSpus);
+    hkMonitorStreamAnalyzer_View(int memorySize, int numThreads, int numSpus);
     void hkMonitorStreamAnalyzer_resetNumThreads(int numThreads, int numSpus);
 };
 
-// Sets DAT_011bdd84 to 16666.6f, reserves n elements in m0c, points m20 at DAT_010cb2c0, then calls FUN_00e0f710(a, b).
+// Sets hkMonitorStreamAnalyzer_g_lastFrameTime to 16666.6f, reserves n elements in m0c, points m20 at DAT_010cb2c0, then calls FUN_00e0f710(a, b).
 // @fnv 0x00e0f800
+// src: XBOX_RETAIL_PDB 0x82b1a638
 // pdb: hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer | hkMonitorStreamAnalyzer.obj | retail, object-file gap fill, high
 // pdb params: memorySize, numThreads, numSpus
-FUN_00e0f800::FUN_00e0f800(int memorySize, int numThreads, int numSpus)
+hkMonitorStreamAnalyzer_View::hkMonitorStreamAnalyzer_View(int memorySize, int numThreads, int numSpus)
 {
-    DAT_011bdd84 = 16666.6f;
+    hkMonitorStreamAnalyzer_g_lastFrameTime = 16666.6f;
     m0c.reserve(memorySize);
     m20 = DAT_010cb2c0;
     hkMonitorStreamAnalyzer_resetNumThreads(numThreads, numSpus);
@@ -532,14 +534,14 @@ struct E0C150TgaHeader
     unsigned char m_descriptor;
 };
 
-struct E0C150Stream
+struct hkOstream_View9 // src: XBOX_RETAIL_PDB 0x829982b0 (old: E0C150Stream)
 {
     int write(const void* buf, int nbytes);
 };
 
 // Builds a 32-bit uncompressed TGA header from width and height, writes the header and pixel data to the stream, and returns true.
 // @fnv 0x00e0c150
-bool __cdecl WriteTgaImage(const void* pixels, E0C150Stream* stream, int width, int height)
+bool __cdecl WriteTgaImage(const void* pixels, hkOstream_View9* stream, int width, int height)
 {
     E0C150TgaHeader header;
     hkString_memSet(&header, 0, sizeof(header));
@@ -552,7 +554,7 @@ bool __cdecl WriteTgaImage(const void* pixels, E0C150Stream* stream, int width, 
     return true;
 }
 
-class FUN_00e0c320_cls
+class hkMonitorStreamAnalyzer_View4 // src: XBOX_RETAIL_PDB 0x82b17240 (old: FUN_00e0c320_cls)
 {
   public:
     const char* m_pName;
@@ -564,7 +566,7 @@ class FUN_00e0c320_cls
     int m_i18;
     int m_i1c;
     int m_i20;
-    FUN_00e0c320_cls* hkMonitorStreamAnalyzer_captureFrameDetails();
+    hkMonitorStreamAnalyzer_View4* hkMonitorStreamAnalyzer_captureFrameDetails();
 };
 
 // @fnv 0x00e0c320
@@ -572,7 +574,7 @@ class FUN_00e0c320_cls
 // pdb: hkMonitorStreamAnalyzer::captureFrameDetails | hkMonitorStreamAnalyzer.obj | retail, string-set bridge, high
 // pdb params: monitorStreamBegin, monitorStreamEnd, info
 // pdb locals: assertBuf, ostr
-FUN_00e0c320_cls* FUN_00e0c320_cls::hkMonitorStreamAnalyzer_captureFrameDetails()
+hkMonitorStreamAnalyzer_View4* hkMonitorStreamAnalyzer_View4::hkMonitorStreamAnalyzer_captureFrameDetails()
 {
     float one = 1.0f;
     float* pf10 = (float*)((char*)this + 0x10);
@@ -753,7 +755,7 @@ struct SpawnedEntry
     int unk08;
 };
 
-struct FUN_00e0ccf0_cls
+struct hkMonitorStreamAnalyzer_View5 // src: XBOX_DEBUG_PDB 0x836f8548 (old: FUN_00e0ccf0_cls)
 {
     SpawnedEntry* m_entries;
     int m_uiItemCount;
@@ -784,7 +786,7 @@ static __forceinline EntryRef MakeRef(SpawnedEntry* e)
 // @fnv 0x00e0ccf0
 // src: HAVOK_LIB 0x00e0ccf0
 // pdb: hkMonitorStreamAnalyzer::reset | hkMonitorStreamAnalyzer.obj | debug, upstream name already matches, high
-void FUN_00e0ccf0_cls::hkMonitorStreamAnalyzer_reset()
+void hkMonitorStreamAnalyzer_View5::hkMonitorStreamAnalyzer_reset()
 {
     m_unk10 = 0;
     int i = 0;
@@ -891,7 +893,7 @@ struct S_Flag
 void* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForMultipleFrames(void* threadId, int reuseNodesIfPossible, S_Flag aFlag);
 void __cdecl hkMonitorStreamAnalyzer_writeStatisticsDetails(int outstream, void* nodes, int numThreads, int numSpus, int reportLevel, int nodeIdForFrameOverview, int showMultithreadedSummary);
 
-struct FUN_00e0d0a0_s
+struct hkMonitorStreamAnalyzer_Node_View3 // src: XBOX_RETAIL_PDB 0x82b175e8 (old: FUN_00e0d0a0_s)
 {
     void hkMonitorStreamAnalyzer_Node_dtor();
 };
@@ -903,7 +905,7 @@ struct Array_e10630
     unsigned int m_iCapacityState;
 };
 
-struct FUN_00e10630_cls
+struct hkMonitorStreamAnalyzer_View6 // src: XBOX_RETAIL_PDB 0x82b1baf8 (old: FUN_00e10630_cls)
 {
     int unk00;
     int m_count04;
@@ -922,7 +924,7 @@ struct FUN_00e10630_cls
 // pdb: hkMonitorStreamAnalyzer::writeStatistics | hkMonitorStreamAnalyzer.obj | retail, object-file run extension, low
 // pdb params: outStream, reportLevel
 // pdb locals: nodes, node
-void FUN_00e10630_cls::ProcessItems(int a1, int a2)
+void hkMonitorStreamAnalyzer_View6::ProcessItems(int a1, int a2)
 {
     Array_e10630 arr;
     arr.m_data = 0;
@@ -947,7 +949,7 @@ void FUN_00e10630_cls::ProcessItems(int a1, int a2)
         void* item = arr.m_data[j];
         if (item)
         {
-            ((FUN_00e0d0a0_s*)item)->hkMonitorStreamAnalyzer_Node_dtor();
+            ((hkMonitorStreamAnalyzer_Node_View3*)item)->hkMonitorStreamAnalyzer_Node_dtor();
             hkMemoryRouter* holder = hkMemoryRouter_getInstance();
             holder->m_heap->blockFree(item, 0x58);
         }
@@ -962,14 +964,14 @@ void FUN_00e10630_cls::ProcessItems(int a1, int a2)
     }
 }
 
-struct FUN_00e0f700_s
+struct hkMonitorStreamStringMap_View3 // src: XBOX_RETAIL_PDB 0x82b1a538 (old: FUN_00e0f700_s)
 {
-    void* GetSelf_00e0f700(int dummy);
+    void* hkMonitorStreamStringMap_Constructor_2(int dummy);
 };
 
 // @fnv 0x00e0f700
-// src: GUESS 0x00e0f700 (confidence: high)
-void* FUN_00e0f700_s::GetSelf_00e0f700(int dummy)
+// src: XBOX_RETAIL_PDB 0x82b1a538
+void* hkMonitorStreamStringMap_View3::hkMonitorStreamStringMap_Constructor_2(int dummy)
 {
     return this;
 }
@@ -1374,7 +1376,7 @@ void Owner830::hkMonitorStreamAnalyzer_drawThreadsToTga(void* input, int outStre
     hkMonitorStreamAnalyzer_writeStatisticsDetailsToTga(&temp, input, this, outStream, 0);
     for (int j = 0; j < num; j++)
     {
-        FUN_00e0d0a0_s* p = (FUN_00e0d0a0_s*)temp.data[j];
+        hkMonitorStreamAnalyzer_Node_View3* p = (hkMonitorStreamAnalyzer_Node_View3*)temp.data[j];
         if (p)
         {
             p->hkMonitorStreamAnalyzer_Node_dtor();
@@ -1385,34 +1387,34 @@ void Owner830::hkMonitorStreamAnalyzer_drawThreadsToTga(void* input, int outStre
     temp.release();
 }
 
-struct FUN_00e0d000;
+struct hkMonitorStreamAnalyzer_Node_View;
 struct FUN_00e0d000Array
 {
-    FUN_00e0d000* data;
+    hkMonitorStreamAnalyzer_Node_View* data;
     int size;
     int capacity;
     FUN_00e0d000Array() : data(0), size(0), capacity(0x80000000)
     {}
-    FUN_00e0d000& AllocatePair();
+    hkMonitorStreamAnalyzer_Node_View& AllocatePair();
 };
-struct FUN_00e0d000
+struct hkMonitorStreamAnalyzer_Node_View // src: XBOX_RETAIL_PDB 0x82b17528 (old: FUN_00e0d000)
 {
     float values[8];
     unsigned short counts[8];
-    FUN_00e0d000** children;
+    hkMonitorStreamAnalyzer_Node_View** children;
     int childCount;
     int childCapacity;
     int unk3c;
     int unk40;
     int unk44;
-    FUN_00e0d000* linked;
+    hkMonitorStreamAnalyzer_Node_View* linked;
     const char* name;
     int flags;
     int unk54;
-    FUN_00e0d000() : children(0), childCount(0), childCapacity(0x80000000)
+    hkMonitorStreamAnalyzer_Node_View() : children(0), childCount(0), childCapacity(0x80000000)
     {}
-    FUN_00e0d000(int, const char*, int);
-    __forceinline void accumulate(const FUN_00e0d000& src)
+    hkMonitorStreamAnalyzer_Node_View(int, const char*, int);
+    __forceinline void accumulate(const hkMonitorStreamAnalyzer_Node_View& src)
     {
         for (int i = 0; i < 8; ++i)
         {
@@ -1421,21 +1423,21 @@ struct FUN_00e0d000
         }
     }
 };
-struct FUN_00e0d000Total : FUN_00e0d000
+struct FUN_00e0d000Total : hkMonitorStreamAnalyzer_Node_View
 {
     FUN_00e0d000Array linkedFUN_00e0d000;
     FUN_00e0d000Array childFUN_00e0d000;
-    FUN_00e0d000Total() : FUN_00e0d000(0, 0, 0)
+    FUN_00e0d000Total() : hkMonitorStreamAnalyzer_Node_View(0, 0, 0)
     {}
 };
-struct FUN_00e0d000Map
+struct hkCachedHashMap_View11 // src: XBOX_RETAIL_PDB 0x82a79748 (old: FUN_00e0d000Map)
 {
     FUN_00e0d000Total* GetValue(const char*, int);
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char*, FUN_00e0d000Total*);
 };
 int __cdecl hkString_strCmp(const char*, const char*);
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator*, FUN_00e0d000Array*, int, int);
-__forceinline FUN_00e0d000& FUN_00e0d000Array::AllocatePair()
+__forceinline hkMonitorStreamAnalyzer_Node_View& FUN_00e0d000Array::AllocatePair()
 {
     hkMemoryAllocator& heap = monitorDebugHeap(hkMemoryRouter_getInstance());
     int oldSize = size;
@@ -1446,16 +1448,16 @@ __forceinline FUN_00e0d000& FUN_00e0d000Array::AllocatePair()
         int newCap = cap * 2;
         if (count < newCap)
             count = newCap;
-        hkArrayUtil__reserve(&heap, this, count, sizeof(FUN_00e0d000));
+        hkArrayUtil__reserve(&heap, this, count, sizeof(hkMonitorStreamAnalyzer_Node_View));
     }
-    new (data + size) FUN_00e0d000;
+    new (data + size) hkMonitorStreamAnalyzer_Node_View;
     ++size;
     return data[oldSize];
 }
-__forceinline FUN_00e0d000* findOrAdd(FUN_00e0d000Array& array, const char* name)
+__forceinline hkMonitorStreamAnalyzer_Node_View* findOrAdd(FUN_00e0d000Array& array, const char* name)
 {
     int i;
-    FUN_00e0d000* found;
+    hkMonitorStreamAnalyzer_Node_View* found;
     for (i = array.size - 1; i >= 0; --i)
     {
         found = &array.data[i];
@@ -1464,7 +1466,7 @@ __forceinline FUN_00e0d000* findOrAdd(FUN_00e0d000Array& array, const char* name
     }
     if (i < 0)
     {
-        found = new (&array.AllocatePair()) FUN_00e0d000(0, name, 0);
+        found = new (&array.AllocatePair()) hkMonitorStreamAnalyzer_Node_View(0, name, 0);
     }
     return found;
 }
@@ -1472,7 +1474,7 @@ __forceinline FUN_00e0d000* findOrAdd(FUN_00e0d000Array& array, const char* name
 // src: HAVOK_LIB 0x00e0f880
 // pdb: hkBuildSizePerName | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: node, mapOut
-void __cdecl hkBuildSizePerName(FUN_00e0d000* node, FUN_00e0d000Map* mapOut)
+void __cdecl hkBuildSizePerName(hkMonitorStreamAnalyzer_Node_View* node, hkCachedHashMap_View11* mapOut)
 {
     const char* name = node->name;
     FUN_00e0d000Total* total = mapOut->GetValue(name, 0);
@@ -1487,15 +1489,15 @@ void __cdecl hkBuildSizePerName(FUN_00e0d000* node, FUN_00e0d000Map* mapOut)
     total->accumulate(*node);
     for (int i = 0; i < node->childCount; ++i)
     {
-        FUN_00e0d000* child = node->children[i];
+        hkMonitorStreamAnalyzer_Node_View* child = node->children[i];
         hkBuildSizePerName(child, mapOut);
-        FUN_00e0d000* childTotal = findOrAdd(total->childFUN_00e0d000, child->name);
+        hkMonitorStreamAnalyzer_Node_View* childTotal = findOrAdd(total->childFUN_00e0d000, child->name);
         childTotal->accumulate(*child);
     }
     if (node->linked)
     {
         int index;
-        FUN_00e0d000* linkedTotal;
+        hkMonitorStreamAnalyzer_Node_View* linkedTotal;
         const char* linkedName = node->linked->name;
         for (index = total->linkedFUN_00e0d000.size - 1; index >= 0; --index)
         {
@@ -1504,7 +1506,7 @@ void __cdecl hkBuildSizePerName(FUN_00e0d000* node, FUN_00e0d000Map* mapOut)
                 break;
         }
         if (index < 0)
-            linkedTotal = new (&total->linkedFUN_00e0d000.AllocatePair()) FUN_00e0d000(0, linkedName, 0);
+            linkedTotal = new (&total->linkedFUN_00e0d000.AllocatePair()) hkMonitorStreamAnalyzer_Node_View(0, linkedName, 0);
         linkedTotal->accumulate(*node->linked);
     }
 }
@@ -1847,7 +1849,7 @@ struct BoolArg
 {
     bool value;
 };
-__forceinline FUN_00e0d000*& childAt(FUN_00e0d000* parent, int i)
+__forceinline hkMonitorStreamAnalyzer_Node_View*& childAt(hkMonitorStreamAnalyzer_Node_View* parent, int i)
 {
     return parent->children[i];
 }
@@ -1855,7 +1857,7 @@ __forceinline FUN_00e0d000*& childAt(FUN_00e0d000* parent, int i)
 // src: HAVOK_LIB 0x00e0d100
 // pdb: createNewNode | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: parent, name, type, wantNodeReuse
-static FUN_00e0d000* createNewNode(FUN_00e0d000* parent, NameArg name, IntArg type,
+static hkMonitorStreamAnalyzer_Node_View* createNewNode(hkMonitorStreamAnalyzer_Node_View* parent, NameArg name, IntArg type,
                                                        BoolArg wantNodeReuse)
 {
     const char* key = name.value;
@@ -1873,10 +1875,10 @@ static FUN_00e0d000* createNewNode(FUN_00e0d000* parent, NameArg name, IntArg ty
     }
     void* storage = hkMemoryRouter_getInstance()->heap().blockAlloc(0x58);
     if (storage)
-        return new (storage) FUN_00e0d000((int)parent, key, type.value);
+        return new (storage) hkMonitorStreamAnalyzer_Node_View((int)parent, key, type.value);
     return 0;
 }
-FUN_00e0d000* CallCreate(FUN_00e0d000* parent, NameArg name, IntArg extra, BoolArg findExisting)
+hkMonitorStreamAnalyzer_Node_View* CallCreate(hkMonitorStreamAnalyzer_Node_View* parent, NameArg name, IntArg extra, BoolArg findExisting)
 {
     return createNewNode(parent, name, extra, findExisting);
 }
@@ -2220,7 +2222,7 @@ struct TypeMap
     int unk00;
     int m_iElementCount;
     int unk08;
-    void FUN_00d87790(S_Flag flag);
+    void hkCachedHashMap_Constructor(S_Flag flag);
     int hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
     void SetBoolFromThreshold(char* valid, int iterator);
     void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(int iterator);
@@ -2247,7 +2249,7 @@ struct TypeItem
     AggObj* other;
     int otherSize;
     int otherCapacity;
-    void ProcessEntries_00e10930();
+    void hkMonitorStreamAnalyzerPrintByTypeInfo_Destructor();
 };
 struct TypeArray
 {
@@ -2263,7 +2265,7 @@ static void printStatisticsByType(void* outstream, void* rootNode, float maxImpo
 {
     TypeMap map;
     S_Flag flag;
-    map.FUN_00d87790(flag);
+    map.hkCachedHashMap_Constructor(flag);
     TypeArray arr;
     arr.data = 0;
     arr.size = 0;
@@ -2314,7 +2316,7 @@ static void printStatisticsByType(void* outstream, void* rootNode, float maxImpo
                 printSingleNodeValues(outstream, 0.0f, (S_00e0bfe0_Item*)&item->other[k]);
             }
         }
-        item->ProcessEntries_00e10930();
+        item->hkMonitorStreamAnalyzerPrintByTypeInfo_Destructor();
         (&monitorDebugHeap(hkMemoryRouter_getInstance()))->blockFree(item, 0x70);
     }
     hkMemoryAllocator* temp = hkMemoryRouter_getInstance()->m_temp;
@@ -2664,7 +2666,7 @@ void __cdecl hkMonitorStreamAnalyzer_writeStatisticsDetails(int outstream, void*
 // helper accepts every entry, the fallback at +0x14 is returned.
 int __cdecl CompareStringsCaseInsensitive(unsigned int key, int arg);
 
-struct FUN_00e0cc90_cls
+struct hkMonitorStreamColorTable // src: XBOX_RETAIL_PDB 0x82b17038 (old: FUN_00e0cc90_cls)
 {
     int unk00;
     int unk04;
@@ -2684,7 +2686,7 @@ struct FUN_00e0cc90_cls
 // src: HAVOK_LIB 0x00e0cc90
 // pdb: hkMonitorStreamColorTable::findColor | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: color
-int FUN_00e0cc90_cls::hkMonitorStreamColorTable_findColor(int color)
+int hkMonitorStreamColorTable::hkMonitorStreamColorTable_findColor(int color)
 {
     for (int i = 0; i < m_iArrayLength; ++i)
     {
@@ -2700,11 +2702,11 @@ int FUN_00e0cc90_cls::hkMonitorStreamColorTable_findColor(int color)
     return m_iFallback;
 }
 
-struct S00e0d180_Node;
+struct hkMonitorStreamAnalyzer_Node_View5;
 
-typedef hkArrayBase<S00e0d180_Node*> S00e0d180_Array;
+typedef hkArrayBase<hkMonitorStreamAnalyzer_Node_View5*> S00e0d180_Array;
 
-struct S00e0d180_Node
+struct hkMonitorStreamAnalyzer_Node_View5 // src: XBOX_RETAIL_PDB 0x82b17528 (old: S00e0d180_Node)
 {
 
     float values[8];
@@ -2715,7 +2717,7 @@ struct S00e0d180_Node
 
     double accumulatedValue;
 
-    S00e0d180_Node* linked;
+    hkMonitorStreamAnalyzer_Node_View5* linked;
 
     const char* name;
 
@@ -2729,7 +2731,7 @@ struct S00e0d180_Node
         return hkMemoryRouter_getInstance()->heap().blockAlloc(size);
     }
 
-    S00e0d180_Node(S00e0d180_Node* parent, const char* name, int type);
+    hkMonitorStreamAnalyzer_Node_View5(hkMonitorStreamAnalyzer_Node_View5* parent, const char* name, int type);
 };
 
 // @fnv 0x00e0d180
@@ -2753,7 +2755,7 @@ extern "C" void __cdecl mergeSubTree(void* mainTree, void* subTree, int destTime
 
     int i = 0;
 
-    if (((S00e0d180_Node*)subTree)->children.m_iElementCount > 0)
+    if (((hkMonitorStreamAnalyzer_Node_View5*)subTree)->children.m_iElementCount > 0)
     {
 
         double d = 1.0 - smoothingFactor;
@@ -2763,19 +2765,19 @@ extern "C" void __cdecl mergeSubTree(void* mainTree, void* subTree, int destTime
         do
         {
 
-            S00e0d180_Node* src = ((S00e0d180_Node*)subTree)->children[i];
+            hkMonitorStreamAnalyzer_Node_View5* src = ((hkMonitorStreamAnalyzer_Node_View5*)subTree)->children[i];
 
-            S00e0d180_Node* dst;
+            hkMonitorStreamAnalyzer_Node_View5* dst;
 
-            if (!findChildWithHint((unsigned int)((S00e0d180_Node*)subTree)->children[i]->name, &destTimerId,
+            if (!findChildWithHint((unsigned int)((hkMonitorStreamAnalyzer_Node_View5*)subTree)->children[i]->name, &destTimerId,
                               (FUN_00e0c690_owner*)mainTree))
             {
 
-                void* slot = S00e0d180_Node::operator new(sizeof(S00e0d180_Node));
+                void* slot = hkMonitorStreamAnalyzer_Node_View5::operator new(sizeof(hkMonitorStreamAnalyzer_Node_View5));
                 if (slot)
                 {
                     int f = src->unk54;
-                    dst = ::new (slot) S00e0d180_Node((S00e0d180_Node*)mainTree, src->name, f);
+                    dst = ::new (slot) hkMonitorStreamAnalyzer_Node_View5((hkMonitorStreamAnalyzer_Node_View5*)mainTree, src->name, f);
                 }
                 else
                     dst = 0;
@@ -2783,7 +2785,7 @@ extern "C" void __cdecl mergeSubTree(void* mainTree, void* subTree, int destTime
             else
             {
 
-                dst = ((S00e0d180_Node*)mainTree)->children[destTimerId];
+                dst = ((hkMonitorStreamAnalyzer_Node_View5*)mainTree)->children[destTimerId];
             }
 
             dst->values[lvl] = (float)((double)src->values[sourceTimerId] * d + (double)dst->values[lvl]);
@@ -2792,7 +2794,7 @@ extern "C" void __cdecl mergeSubTree(void* mainTree, void* subTree, int destTime
 
             mergeSubTree(dst, src, lvl, sourceTimerId, smoothingFactor);
 
-            n = ((S00e0d180_Node*)subTree)->children.m_iElementCount;
+            n = ((hkMonitorStreamAnalyzer_Node_View5*)subTree)->children.m_iElementCount;
 
             if (destTimerId < n - 1)
             {
@@ -2819,7 +2821,7 @@ struct PrintStream
     short unk04;
     short unk06;
     int unk08;
-    void __thiscall FUN_00cc0630(PrintArray* buf);
+    void __thiscall hkOstream_Constructor_2(PrintArray* buf);
     void __thiscall InvokeSubObject(char a1);
     void __thiscall ProcessAndReturnValue_00cc01c0(const char* a1);
     void __thiscall FUN_00cc00e0();
@@ -2866,7 +2868,7 @@ void __cdecl hkMonitorStreamAnalyzer_showCombinedThreadSummaryRec(PrintStream* o
     pad.data = 0;
     pad.size = 0;
     pad.m_iCapacity = 0x80000000;
-    line.FUN_00cc0630(&pad);
+    line.hkOstream_Constructor_2(&pad);
     int numFields = numThreads + numSpus;
     if (0 != recursionDepth)
     {
@@ -3039,7 +3041,7 @@ struct FrameInfoArrays
 typedef hkArrayBase<float> FloatArray;
 
 extern double DAT_0103c7c8;
-extern float DAT_011bdd84;
+extern float hkMonitorStreamAnalyzer_g_lastFrameTime; // src: XBOX_RETAIL_PDB 0x83042ebc (old: DAT_011bdd84)
 extern double DAT_010ea718;
 extern float DAT_010ea710;
 static __forceinline float hkMin2(float a, float b)
@@ -3173,14 +3175,14 @@ void __cdecl hkMonitorStreamAnalyzer_getTimerLimits(const MonNodeList& threadNod
         ms |= ms >> 8;
         ms |= ms >> 16;
         ++ms;
-        float upper = (float)(0.25 * DAT_011bdd84);
+        float upper = (float)(0.25 * hkMonitorStreamAnalyzer_g_lastFrameTime);
         float rounded = (float)((float)ms * 1000.0);
-        float target = hkMin2(upper, rounded - DAT_011bdd84);
-        maxFrameTime = (float)(target * DAT_0103c7c8 + DAT_011bdd84);
+        float target = hkMin2(upper, rounded - hkMonitorStreamAnalyzer_g_lastFrameTime);
+        maxFrameTime = (float)(target * DAT_0103c7c8 + hkMonitorStreamAnalyzer_g_lastFrameTime);
         float m = maxFrameTime;
         float r = (m < DAT_010ea718) ? DAT_010ea710 : m;
         maxFrameTime = r;
-        DAT_011bdd84 = r;
+        hkMonitorStreamAnalyzer_g_lastFrameTime = r;
     }
 }
 
@@ -3200,7 +3202,7 @@ void __cdecl hkMemoryRouter_easyFree(hkMemoryAllocator* alloc, void* p);
 // pdb: hkMonitorStreamAnalyzer::writeStatisticsDetailsToTga | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: nodeList, input, frameInfos, outStream, sampleInfo
 // pdb locals: height, texture
-void __cdecl hkMonitorStreamAnalyzer_writeStatisticsDetailsToTga(int nodeList, PixelSource* input, int frameInfos, E0C150Stream* outStream, int sampleInfo)
+void __cdecl hkMonitorStreamAnalyzer_writeStatisticsDetailsToTga(int nodeList, PixelSource* input, int frameInfos, hkOstream_View9* outStream, int sampleInfo)
 {
     void* out1 = 0;
     int q = 0;
@@ -3226,7 +3228,7 @@ struct ReportResult
 };
 struct ReportNode : FUN_00e0d000Total
 {
-    void ProcessEntries_00e10930();
+    void hkMonitorStreamAnalyzerPrintByTypeInfo_Destructor();
 };
 struct ReportMap
 {
@@ -3234,7 +3236,7 @@ struct ReportMap
     int size;
     int mask;
     int flags;
-    void FUN_00d87790(ReportFlag);
+    void hkCachedHashMap_Constructor(ReportFlag);
     int hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
     ReportNode* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(int);
     int FindNextUsedSlot(int);
@@ -3277,18 +3279,18 @@ struct ReportArray
 };
 bool __cdecl hkCompareInfosBySize(ReportNode*, ReportNode*);
 void __cdecl hkAlgorithm_quickSortRecursive_hkMonitorStreamAnalyzerPrintByTypeInfo_bool_cdecl_hkMonitorStreamAnalyzerPrintByTypeInfo_const_hkMonitorStreamAnalyzerPrintByTypeInfo_const(ReportNode**, int, int, bool(__cdecl*)(ReportNode*, ReportNode*));
-void __cdecl hkBuildSizePerName(FUN_00e0d000*, ReportMap*);
+void __cdecl hkBuildSizePerName(hkMonitorStreamAnalyzer_Node_View*, ReportMap*);
 // @fnv 0x00e0fc50
 // src: HAVOK_LIB 0x00e0fc50
 // pdb: printStatisticsByType | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: outstream, rootNode, maxImportance
 // pdb locals: stats, map
-static void printStatisticsByType(FUN_00e0d000* outstream, float threshold, void* maxImportance)
+static void printStatisticsByType(hkMonitorStreamAnalyzer_Node_View* outstream, float threshold, void* maxImportance)
 {
     ReportArray nodes;
     {
         ReportMap map;
-        map.FUN_00d87790(ReportFlag());
+        map.hkCachedHashMap_Constructor(ReportFlag());
         hkBuildSizePerName(outstream, &map);
         nodes.reserve(map.size);
         int it = map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
@@ -3329,17 +3331,17 @@ static void printStatisticsByType(FUN_00e0d000* outstream, float threshold, void
                 printSingleNodeValues(maxImportance, 0.0f, reinterpret_cast<S_00e0bfe0_Item*>(&node->childFUN_00e0d000.data[j]));
             }
         }
-        node->ProcessEntries_00e10930();
+        node->hkMonitorStreamAnalyzerPrintByTypeInfo_Destructor();
         monitorDebugHeap(hkMemoryRouter_getInstance()).blockFree(node, 0x70);
     }
     nodes.release();
 }
-extern volatile FUN_00e0d000* reportRoot;
+extern volatile hkMonitorStreamAnalyzer_Node_View* reportRoot;
 extern void* volatile reportStream;
 extern volatile float reportThreshold;
 void reportCaller()
 {
-    printStatisticsByType((FUN_00e0d000*)reportRoot, reportThreshold, reportStream);
+    printStatisticsByType((hkMonitorStreamAnalyzer_Node_View*)reportRoot, reportThreshold, reportStream);
 }
 
 namespace fnv_00e0d000 {
@@ -3348,7 +3350,7 @@ namespace fnv_00e0d000 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 void __cdecl ResizeAudioStream(int mem, void* array, int sizeElem);
 
-struct FUN_00e0d000_cls;
+struct hkMonitorStreamAnalyzer_Node_View2;
 
 struct SubList
 {
@@ -3374,7 +3376,7 @@ struct OwnerNode
     SubList m_kNode;
 };
 
-struct FUN_00e0d000_cls
+struct hkMonitorStreamAnalyzer_Node_View2 // src: XBOX_RETAIL_PDB 0x82b17528 (old: FUN_00e0d000_cls)
 {
     float m_af00[8];
     unsigned short m_au20[8];
@@ -3388,14 +3390,14 @@ struct FUN_00e0d000_cls
     int m_i50;
     int m_i54;
 
-    FUN_00e0d000_cls* hkMonitorStreamAnalyzer_Node_ctor(OwnerNode* parent, int aiA, int type);
+    hkMonitorStreamAnalyzer_Node_View2* hkMonitorStreamAnalyzer_Node_ctor(OwnerNode* parent, int aiA, int type);
 };
 
 // @fnv 0x00e0d000
 // src: XBOX_RETAIL_PDB 0x00e0d000
 // pdb: hkMonitorStreamAnalyzer::Node::Node | hkMonitorStreamAnalyzer.obj | retail, object-file gap fill, high
 // pdb params: parent, name, type
-FUN_00e0d000_cls* FUN_00e0d000_cls::hkMonitorStreamAnalyzer_Node_ctor(OwnerNode* parent, int aiA, int type)
+hkMonitorStreamAnalyzer_Node_View2* hkMonitorStreamAnalyzer_Node_View2::hkMonitorStreamAnalyzer_Node_ctor(OwnerNode* parent, int aiA, int type)
 {
     m_i30 = 0;
     m_i34 = 0;
@@ -3427,7 +3429,7 @@ FUN_00e0d000_cls* FUN_00e0d000_cls::hkMonitorStreamAnalyzer_Node_ctor(OwnerNode*
 }  // namespace fnv_00e0d000
 
 namespace fnv_00e0d640 {
-struct FUN_00e0d640_buf
+struct hkOstream_View // src: XBOX_RETAIL_PDB 0x82997e58 (old: FUN_00e0d640_buf)
 {
     int unk00;
     int unk04;
@@ -3451,20 +3453,20 @@ struct FUN_00e0d640_cfg
     char m_bTab;
 };
 int hkMonitorStreamAnalyzer_findMaxTimerNameIndent(int a, int recursionDepth, int spacing, int displayPartialTree);
-void hkOstream_printf(FUN_00e0d640_buf* b, const char* fmt, ...);
+void hkOstream_printf(hkOstream_View* b, const char* fmt, ...);
 hkMemoryRouter* hkMemoryRouter_getInstance();
-void hkMonitorStreamAnalyzer_showCombinedThreadSummaryRec(FUN_00e0d640_buf* os, int b, int recursionDepth, int numThreads, int numSpus, FUN_00e0d640_cfg* options);
+void hkMonitorStreamAnalyzer_showCombinedThreadSummaryRec(hkOstream_View* os, int b, int recursionDepth, int numThreads, int numSpus, FUN_00e0d640_cfg* options);
 
 // @fnv 0x00e0d640
 // src: HAVOK_LIB 0x00e0d640
 // pdb: hkMonitorStreamAnalyzer::showCombinedThreadSummaryForSingleFrame | hkMonitorStreamAnalyzer.obj | retail, string-set bridge, high
 // pdb params: node, numThreads, numSpus, os, options
 // pdb locals: textLine, lineOs
-void __cdecl hkMonitorStreamAnalyzer_showCombinedThreadSummaryForSingleFrame(int node, int numThreads, int numSpus, FUN_00e0d640_buf* os, FUN_00e0d640_cfg* options)
+void __cdecl hkMonitorStreamAnalyzer_showCombinedThreadSummaryForSingleFrame(int node, int numThreads, int numSpus, hkOstream_View* os, FUN_00e0d640_cfg* options)
 {
     int i = 0;
     options->m_iBase = hkMonitorStreamAnalyzer_findMaxTimerNameIndent(node, i, options->m_iVal, options->m_bFlag);
-    FUN_00e0d640_buf buf;
+    hkOstream_View buf;
     buf.m_pData = (char*)i;
     buf.m_iLen = i;
     buf.m_uiObjectFlags = (int)0x80000000;
@@ -3578,11 +3580,11 @@ struct StatsValue
 
 struct NodeInitializer
 {
-    FUN_00e0d000* hkMonitorStreamAnalyzer_Node_ctor(int parent, const char* name, StatsValue type);
+    hkMonitorStreamAnalyzer_Node_View* hkMonitorStreamAnalyzer_Node_ctor(int parent, const char* name, StatsValue type);
 };
 
 // src: HAVOK_LIB 0x00e0cb80
-static FUN_00e0d000* hkFindChildByName(FUN_00e0d000* node, const char* childName, S_Flag searchAnyChild)
+static hkMonitorStreamAnalyzer_Node_View* hkFindChildByName(hkMonitorStreamAnalyzer_Node_View* node, const char* childName, S_Flag searchAnyChild)
 {
     for (int n = 0; n < node->childCount; ++n)
     {
@@ -3603,18 +3605,18 @@ __forceinline int asLocal(const volatile int& v)
 // src: HAVOK_LIB 0x00e0d880
 // pdb: hkMakeSumRecursive | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: sum, tree
-void __cdecl hkMakeSumRecursive(int sum, FUN_00e0d000* tree)
+void __cdecl hkMakeSumRecursive(int sum, hkMonitorStreamAnalyzer_Node_View* tree)
 {
     for (int i = 0; i < tree->childCount; ++i)
     {
-        FUN_00e0d000* item = tree->children[i];
-        FUN_00e0d000* dst = hkFindChildByName((FUN_00e0d000*)sum, item->name, S_Flag());
+        hkMonitorStreamAnalyzer_Node_View* item = tree->children[i];
+        hkMonitorStreamAnalyzer_Node_View* dst = hkFindChildByName((hkMonitorStreamAnalyzer_Node_View*)sum, item->name, S_Flag());
 
         if (!dst)
         {
             int parent = sum;
             hkMemoryRouter* holder = hkMemoryRouter_getInstance();
-            void* mem = holder->m_heap->blockAlloc(sizeof(FUN_00e0d000));
+            void* mem = holder->m_heap->blockAlloc(sizeof(hkMonitorStreamAnalyzer_Node_View));
 
             if (mem)
             {
@@ -3639,16 +3641,16 @@ inline void* __cdecl operator new(unsigned int, void* where) throw()
 hkMemoryRouter* hkMemoryRouter_getInstance() throw();
 void ResizeAudioStream(hkMemoryAllocator& mem, void* array, int sizeElem) throw();
 
-struct S_e0d980_Str
+struct hkStringPtr_View3 // src: XBOX_RETAIL_PDB 0x82984808 (old: S_e0d980_Str)
 {
     int unk0;
-    S_e0d980_Str(int string) throw();
-    S_e0d980_Str(const S_e0d980_Str& strRef) throw();
-    ~S_e0d980_Str() throw();
+    hkStringPtr_View3(int string) throw();
+    hkStringPtr_View3(const hkStringPtr_View3& strRef) throw();
+    ~hkStringPtr_View3() throw();
 };
 struct S_e0d980_Item
 {
-    S_e0d980_Str name;
+    hkStringPtr_View3 name;
     int value;
     S_e0d980_Item(int a) throw() : name(a)
     {}
@@ -3673,7 +3675,7 @@ struct S_e0d980_Arr
         size++;
     }
 };
-struct S_e0d980_Obj
+struct hkMonitorStreamColorTable_View // src: XBOX_RETAIL_PDB 0x82b181d8 (old: S_e0d980_Obj)
 {
     int unk0;
     int unk4;
@@ -3684,7 +3686,7 @@ struct S_e0d980_Obj
 // src: HAVOK_LIB 0x00e0d980
 // pdb: hkMonitorStreamColorTable::addColor | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: name, color
-void S_e0d980_Obj::hkMonitorStreamColorTable_addColor(int name, int color) throw()
+void hkMonitorStreamColorTable_View::hkMonitorStreamColorTable_addColor(int name, int color) throw()
 {
     S_e0d980_Item t(name);
     t.value = color;
@@ -3828,7 +3830,7 @@ struct BoolArg
     }
 };
 // src: HAVOK_LIB 0x00e0d100
-static __declspec(nothrow) FUN_00e0d000* createNewNode(FUN_00e0d000* parent, const char* name,
+static __declspec(nothrow) hkMonitorStreamAnalyzer_Node_View* createNewNode(hkMonitorStreamAnalyzer_Node_View* parent, const char* name,
                                                                            hkMonitorStreamAnalyzer::Node::NodeType type, BoolArg wantNodeReuse)
 {
     const char* const* pn = &name;
@@ -3841,8 +3843,8 @@ static __declspec(nothrow) FUN_00e0d000* createNewNode(FUN_00e0d000* parent, con
                 return parent->children[i];
         }
     }
-    void* mem = StatHeap::hkMemoryRouter_getInstance()->heap().blockAlloc(sizeof(FUN_00e0d000));
-    return mem ? new (mem) FUN_00e0d000((int)parent, text, type) : 0;
+    void* mem = StatHeap::hkMemoryRouter_getInstance()->heap().blockAlloc(sizeof(hkMonitorStreamAnalyzer_Node_View));
+    return mem ? new (mem) hkMonitorStreamAnalyzer_Node_View((int)parent, text, type) : 0;
 }
 struct Record
 {
@@ -3908,13 +3910,13 @@ struct RecordArray
 // pdb: hkMonitorStreamAnalyzer::makeStatisticsTreeForSingleFrame | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: frameStart, frameEnd, frameInfo, rootNodeName, reuseNodesIfPossible
 // pdb locals: rootNode, timerStack, debugMismatchCheckerTimerStack, assertBuf, ostr, com2
-FUN_00e0d000* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame(const char* frameStart, const char* frameEnd, AxisData* frameInfo, const char* rootNodeName, S_Flag reuseNodesIfPossible)
+hkMonitorStreamAnalyzer_Node_View* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame(const char* frameStart, const char* frameEnd, AxisData* frameInfo, const char* rootNodeName, S_Flag reuseNodesIfPossible)
 {
     const char* cursor = frameStart;
     const char* tag;
-    void* mem = StatHeap::hkMemoryRouter_getInstance()->heap().blockAlloc(sizeof(FUN_00e0d000));
-    FUN_00e0d000* node = mem ? new (mem) FUN_00e0d000(0, rootNodeName, 1) : 0;
-    FUN_00e0d000* root = node;
+    void* mem = StatHeap::hkMemoryRouter_getInstance()->heap().blockAlloc(sizeof(hkMonitorStreamAnalyzer_Node_View));
+    hkMonitorStreamAnalyzer_Node_View* node = mem ? new (mem) hkMonitorStreamAnalyzer_Node_View(0, rootNodeName, 1) : 0;
+    hkMonitorStreamAnalyzer_Node_View* root = node;
     RecordArray frames;
     RecordArray openFrames;
     while (cursor < frameEnd)
@@ -3998,7 +4000,7 @@ FUN_00e0d000* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame(c
             break;
         case 'M': {
             BoolArg rb(reuseNodesIfPossible.b != 0);
-            FUN_00e0d000* metric = createNewNode(node, tag += 2, hkMonitorStreamAnalyzer::Node::NODE_TYPE_SINGLE, rb);
+            hkMonitorStreamAnalyzer_Node_View* metric = createNewNode(node, tag += 2, hkMonitorStreamAnalyzer::Node::NODE_TYPE_SINGLE, rb);
             metric->values[0] += ((const MetricRecord*)r)->value;
             ++metric->counts[0];
             cursor += 8;
@@ -4032,7 +4034,7 @@ FUN_00e0d000* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame(c
 }
 
 typedef hkArray<E0C860Node*> S00e0ee00_Children;
-struct S00e0ee00_Root
+struct hkMonitorStreamAnalyzer_Node_View6 // src: XBOX_RETAIL_PDB 0x82b17528 (old: S00e0ee00_Root)
 {
     int unk00;
     int unk04;
@@ -4047,26 +4049,26 @@ struct S00e0ee00_Root
     int unk28;
     int unk2C;
     S00e0ee00_Children m_children;
-    S00e0ee00_Root(int parent, const char* name, int type);
+    hkMonitorStreamAnalyzer_Node_View6(int parent, const char* name, int type);
 };
 extern const char DAT_01063cbc[];
-E0C860Node* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame(char* frameStart, char* frameEnd, S_e0ce00_Block* frameInfo, int rootNodeName, hkBool reuseNodesIfPossible);
+E0C860Node* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame(char* frameStart, char* frameEnd, hkMonitorStreamAnalyzer_View8* frameInfo, int rootNodeName, hkBool reuseNodesIfPossible);
 
-struct S00e0ee00_Analyzer : public S_e0ce00
+struct hkMonitorStreamAnalyzer_View7 : public S_e0ce00 // src: XBOX_RETAIL_PDB 0x82b19a28 (old: S00e0ee00_Analyzer)
 {
-    S00e0ee00_Root* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForMultipleFrames(int threadId, hkBool reuseNodesIfPossible);
+    hkMonitorStreamAnalyzer_Node_View6* __cdecl hkMonitorStreamAnalyzer_makeStatisticsTreeForMultipleFrames(int threadId, hkBool reuseNodesIfPossible);
 };
 // @fnv 0x00e0ee00
 // src: HAVOK_LIB 0x00e0ee00
 // pdb: hkMonitorStreamAnalyzer::makeStatisticsTreeForMultipleFrames | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: threadId, reuseNodesIfPossible
-S00e0ee00_Root* __cdecl S00e0ee00_Analyzer::hkMonitorStreamAnalyzer_makeStatisticsTreeForMultipleFrames(int threadId, hkBool reuseNodesIfPossible)
+hkMonitorStreamAnalyzer_Node_View6* __cdecl hkMonitorStreamAnalyzer_View7::hkMonitorStreamAnalyzer_makeStatisticsTreeForMultipleFrames(int threadId, hkBool reuseNodesIfPossible)
 {
-    S00e0ee00_Root* root = new (hkMemoryRouter_getInstance()->heap().blockAlloc(0x58)) S00e0ee00_Root(0, DAT_01063cbc, 1);
+    hkMonitorStreamAnalyzer_Node_View6* root = new (hkMemoryRouter_getInstance()->heap().blockAlloc(0x58)) hkMonitorStreamAnalyzer_Node_View6(0, DAT_01063cbc, 1);
     root->m_children.setSize(m_arrays[threadId].m_iElementCount);
     for (int i = 0; i < m_arrays[threadId].m_iElementCount; i++)
     {
-        S_e0ce00_Block& b = m_arrays[threadId].m_data[i];
+        hkMonitorStreamAnalyzer_View8& b = m_arrays[threadId].m_data[i];
         char* begin = m_buf + b.unk1C;
         char* end = m_buf + b.unk20;
         E0C860Node*& slot = root->m_children[i];
@@ -4106,7 +4108,7 @@ struct S_00e0f710_Elem
     }
 };
 
-struct S_00e0f710_Cls
+struct hkMonitorStreamAnalyzer_View2 // src: XBOX_DEBUG_PDB 0x836f8548 (old: S_00e0f710_Cls)
 {
     S_00e0f710_Elem* m_data;
     int m_iElementCount;
@@ -4126,7 +4128,7 @@ struct S_00e0f710_Cls
 // pdb: hkMonitorStreamAnalyzer::resetNumThreads | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: numThreads, numSpus
 // pdb locals: assertBuf, ostr
-void S_00e0f710_Cls::hkMonitorStreamAnalyzer_resetNumThreads(int numThreads, int numSpus)
+void hkMonitorStreamAnalyzer_View2::hkMonitorStreamAnalyzer_resetNumThreads(int numThreads, int numSpus)
 {
     hkMemoryAllocator& h = hkMemoryRouter_getInstance()->heap();
     int n = numThreads + numSpus;
@@ -4162,7 +4164,7 @@ void S_00e0f710_Cls::hkMonitorStreamAnalyzer_resetNumThreads(int numThreads, int
 }  // namespace fnv_00e0f710
 
 namespace fnv_00e10930 {
-struct S_00e0d0a0
+struct hkMonitorStreamAnalyzer_Node_View7 // src: XBOX_RETAIL_PDB 0x82b175e8 (old: S_00e0d0a0)
 {
     int unk00;
     int unk04;
@@ -4194,25 +4196,25 @@ struct S_00e0d0a0
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
-struct S_00e10930_Foo : S_00e0d0a0
+struct hkMonitorStreamAnalyzerPrintByTypeInfo : hkMonitorStreamAnalyzer_Node_View7 // src: XBOX_RETAIL_PDB 0x82b1bff0 (old: S_00e10930_Foo)
 {
-    S_00e0d0a0* unk58;
+    hkMonitorStreamAnalyzer_Node_View7* unk58;
     int unk5c;
     int unk60;
-    S_00e0d0a0* unk64;
+    hkMonitorStreamAnalyzer_Node_View7* unk64;
     int unk68;
     int unk6c;
 
-    void ProcessEntries_00e10930();
+    void hkMonitorStreamAnalyzerPrintByTypeInfo_Destructor();
 };
 
 // @fnv 0x00e10930
-// src: GUESS 0x00e10930 (confidence: low)
-void S_00e10930_Foo::ProcessEntries_00e10930()
+// src: XBOX_RETAIL_PDB 0x82b1bff0
+void hkMonitorStreamAnalyzerPrintByTypeInfo::hkMonitorStreamAnalyzerPrintByTypeInfo_Destructor()
 {
     hkMemoryAllocator* ebp = (&monitorDebugHeap(hkMemoryRouter_getInstance()));
 
-    S_00e0d0a0* edi = unk64;
+    hkMonitorStreamAnalyzer_Node_View7* edi = unk64;
     int eax = unk68;
     if (eax > 0)
     {

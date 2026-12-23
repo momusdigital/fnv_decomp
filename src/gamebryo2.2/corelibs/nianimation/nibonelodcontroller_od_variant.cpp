@@ -15,14 +15,14 @@ struct NiBSBoneLODControllerMethods : NiBSBoneLODController
     bool NiTimeController_RegisterStreamables(int);
     bool NiBSBoneLODController_RegisterStreamables(int);
     NiRTTI* __thiscall NiBSBoneLODController_GetRTTI();
-    void FUN_00a6cfe0(NiBSBoneLODController*, CloningProcess*);
+    void NiTimeController_CopyMembers(NiBSBoneLODController*, CloningProcess*);
     void NiBSBoneLODController_CopyMembers(NiBSBoneLODController*, CloningProcess*);
-    void FUN_00c53e40();
-    void* FUN_00c53e10(unsigned int);
+    void NiBSBoneLODController_Destructor();
+    void* NiBSBoneLODController_ScalarDeletingDestructor(unsigned int);
     bool NiBSBoneLODController_TargetIsRequiredType();
-    void __thiscall FUN_00a6d730(NiStream*);
+    void __thiscall NiTimeController_SaveBinary(NiStream*);
     void __thiscall NiBSBoneLODController_SaveBinary(NiStream*);
-    void FUN_00a6d500(NiStream*);
+    void NiTimeController_LinkObject(NiStream*);
     void NiBSBoneLODController_LinkObject(NiStream*);
     void NiBSBoneLODController_GetViewerStrings(NiTPrimitiveArray<unsigned int>* pkStrings);
 };
@@ -38,11 +38,11 @@ bool NiBSBoneLODControllerMethods::NiBSBoneLODController_RegisterStreamables(int
 }
 
 // @fnv 0x00c53ab0
-// src: XBOX_PDB 0x00c53ab0
+// src: XBOX_RETAIL_PDB 0x8285d168 (was XBOX_PDB)
 // pdb: NiBSBoneLODController::PostLinkObject | NiBSBoneLODController.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: iLOD
-void NiBSBoneLODController::PostLinkObject_00c53ab0(NiStream& kStream)
+void NiBSBoneLODController::NiBSBoneLODController_PostLinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
     void* old = m_iLOD;
@@ -51,23 +51,23 @@ void NiBSBoneLODController::PostLinkObject_00c53ab0(NiStream& kStream)
 }
 
 namespace fnv_00c53cd0 {
-extern const char g_012031b8_arg0[];
+extern const char NiBSBoneLODController_ms_RTTI_arg0[];
 NiObject* __cdecl NiBSBoneLODController_CreateObject();
 // @fnv 0x00c53cd0
-// src: GUESS 0x00c53cd0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x830d2d08
 // pdb: NiBSBoneLODController::InitLoaders | NiBSBoneLODController.obj | debug, object-file run extension, low
-int __cdecl NiStream_RegisterObjectLoader_Thunk()
+int __cdecl NiBSBoneLODController_InitLoaders()
 {
-    return NiStream::RegisterObjectLoader(g_012031b8_arg0, NiBSBoneLODController_CreateObject);
+    return NiStream::RegisterObjectLoader(NiBSBoneLODController_ms_RTTI_arg0, NiBSBoneLODController_CreateObject);
 }
 }  // namespace fnv_00c53cd0
 
-extern NiRTTI g_012031b8;
+extern NiRTTI NiBSBoneLODController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdc8 (old: g_012031b8)
 // @fnv 0x00c53e00
 // src: COMMUNITY 0x00c53e00
 NiRTTI* __thiscall NiBSBoneLODControllerMethods::NiBSBoneLODController_GetRTTI()
 {
-    return &g_012031b8;
+    return &NiBSBoneLODController_ms_RTTI;
 }
 
 // @fnv 0x00c533f0
@@ -76,18 +76,19 @@ NiRTTI* __thiscall NiBSBoneLODControllerMethods::NiBSBoneLODController_GetRTTI()
 // pdb params: pkDest, arCloneData
 void NiBSBoneLODControllerMethods::NiBSBoneLODController_CopyMembers(NiBSBoneLODController* pkDest, CloningProcess* arCloneData)
 {
-    FUN_00a6cfe0(pkDest, arCloneData);
+    NiTimeController_CopyMembers(pkDest, arCloneData);
     pkDest->m_iLOD = m_iLOD;
     pkDest->m_uiNumLODs = m_uiNumLODs;
 }
 
 void operator delete(void*, unsigned int);
 // @fnv 0x00c53e10
+// src: XBOX_RETAIL_PDB 0x8285dc68
 // pdb: NiBSBoneLODController::`scalar deleting destructor' | NiBSBoneLODController.obj | retail, vtable slot, high
-void* NiBSBoneLODControllerMethods::FUN_00c53e10(unsigned int flags)
+void* NiBSBoneLODControllerMethods::NiBSBoneLODController_ScalarDeletingDestructor(unsigned int flags)
 {
     int pad[2];
-    this->FUN_00c53e40();
+    this->NiBSBoneLODController_Destructor();
     if (flags & 1)
         ::operator delete(this, 0x4c);
     return this;
@@ -122,7 +123,7 @@ void __thiscall NiBSBoneLODControllerMethods::NiBSBoneLODController_SaveBinary(N
     unsigned int innerCount;
     unsigned int j;
 
-    FUN_00a6d730(kStream);
+    NiTimeController_SaveBinary(kStream);
     CallAnimCallback(kStream, &m_iLOD);
     NiStreamSaveBinary_unsigned_int(kStream, &m_uiNumLODs);
     savedCount = m_kBoneArray.high;
@@ -157,7 +158,7 @@ void __thiscall NiBSBoneLODControllerMethods::NiBSBoneLODController_SaveBinary(N
 // pdb locals: ui, pkSet, uj
 void NiBSBoneLODControllerMethods::NiBSBoneLODController_LinkObject(NiStream* kStream)
 {
-    FUN_00a6d500(kStream);
+    NiTimeController_LinkObject(kStream);
     for (unsigned int i = 0; i < m_kBoneArray.high; ++i)
     {
         NiTPrimitiveSet<unsigned int>* list = reinterpret_cast<NiTPrimitiveSet<unsigned int>**>(m_kBoneArray.data)[i];
@@ -168,7 +169,7 @@ void NiBSBoneLODControllerMethods::NiBSBoneLODController_LinkObject(NiStream* kS
             unsigned int j;
             for (; value < (j = list->m_uiUsed); ++value)
             {
-                size = reinterpret_cast<unsigned int>(kStream->FUN_00a63430());
+                size = reinterpret_cast<unsigned int>(kStream->NiStream_GetObjectFromLinkID());
                 if (value >= list->m_uiUsed)
                 {
                 }
@@ -182,10 +183,10 @@ void NiBSBoneLODControllerMethods::NiBSBoneLODController_LinkObject(NiStream* kS
 }
 
 // @fnv 0x00c53cf0
-// src: GUESS 0x00c53cf0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830d2d38
 // pdb: NiBSBoneLODController::GetHasBones | NiBSBoneLODController.obj | debug, object-file run extension, low
 // pdb locals: ui, pkSet, uj
-bool NiBSBoneLODController::ProcessEntries_00c53cf0()
+bool NiBSBoneLODController::GetHasBones()
 {
     for (unsigned int i = 0; i < m_kBoneArray.high; i++)
     {
@@ -207,8 +208,8 @@ bool NiBSBoneLODController::ProcessEntries_00c53cf0()
 }
 
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int);
-extern "C" char* __cdecl NiGetViewerString_00a7d4d0(char const*, unsigned int);
-extern "C" char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
+extern "C" char* __cdecl NiGetViewerString_7(char const*, unsigned int);
+extern "C" char* __cdecl NiGetViewerString_8(char const*, unsigned int);
 
 extern "C" char str_0109a388[];
 extern "C" char str_0109a394[];
@@ -248,13 +249,13 @@ void __thiscall NiBSBoneLODControllerMethods::NiBSBoneLODController_GetViewerStr
     ViewerStringStackPadding padding;
     ViewerStringValues values;
 
-    values.value3 = *(unsigned int*)&g_012031b8;
+    values.value3 = *(unsigned int*)&NiBSBoneLODController_ms_RTTI;
     values.value0 = (unsigned int)NiViewerStrings_NiGetViewerString_Title(values.value3);
     pkStrings->AddFirstEmpty(values.value0);
 
-    values.value1 = (unsigned int)NiGetViewerString_00a7d4d0(str_0109a394, (unsigned int)this->m_iLOD);
+    values.value1 = (unsigned int)NiGetViewerString_7(str_0109a394, (unsigned int)this->m_iLOD);
     pkStrings->AddFirstEmpty(values.value1);
 
-    values.value2 = (unsigned int)NiGetViewerString_00a7d510(str_0109a388, this->m_uiNumLODs);
+    values.value2 = (unsigned int)NiGetViewerString_8(str_0109a388, this->m_uiNumLODs);
     pkStrings->AddFirstEmpty(values.value2);
 }

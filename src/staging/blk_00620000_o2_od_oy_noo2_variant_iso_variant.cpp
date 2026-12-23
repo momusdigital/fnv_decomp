@@ -34,19 +34,19 @@ struct CollisionFilter
     void CFilter_SetGroup(unsigned int);
     void* Modelloader_GetReferencedThis() const;
 };
-class FUN_0056e2d0 : public NiMemObject
+class bhkSimpleShapePhantom_View5 : public NiMemObject // src: EXE 0x010305dc (old: FUN_0056e2d0)
 {
   public:
     void* vtable;
     unsigned int references;
     void* object;
     unsigned int flags, unk10, unk14;
-    FUN_0056e2d0(const void*);
+    bhkSimpleShapePhantom_View5(const void*);
 };
 struct CollisionPointer
 {
-    FUN_0056e2d0* object;
-    void operator=(FUN_0056e2d0*);
+    bhkSimpleShapePhantom_View5* object;
+    void operator=(bhkSimpleShapePhantom_View5*);
 };
 unsigned int __cdecl bhkCollisionFilter_GetNewSystemGroup();
 struct CollisionPair
@@ -117,13 +117,13 @@ class xPick
 };
 extern float DAT_0104e148;
 extern float DAT_0104da48;
-struct __declspec(align(16)) Box_006286f0
+struct __declspec(align(16)) ExtraFollowerSwimBreadcrumb_View // src: XBOX_DEBUG_PDB 0x824f2ec0 (old: Box_006286f0)
 {
     hkVector4 lo;
     hkVector4 hi;
-    Box_006286f0();
+    ExtraFollowerSwimBreadcrumb_View();
 };
-struct Shape_006286f0
+struct hkpWorld_View99 // src: XBOX_DEBUG_PDB 0x828159b8 (old: Shape_006286f0)
 {
     int unk00;
     int unk04;
@@ -139,22 +139,22 @@ struct Shape_006286f0
     float unk34[3];
     unsigned int GetKind();
 };
-struct Node_006286f0
+struct bhkWorld_View47 // src: XBOX_DEBUG_PDB 0x826bb648 (old: Node_006286f0)
 {
-    Shape_006286f0* GetShape();
+    hkpWorld_View99* GetShape();
 };
-struct Obj_006286f0
+struct TESObjectCELL_View114 // src: XBOX_DEBUG_PDB 0x8252e648 (old: Obj_006286f0)
 {
-    Node_006286f0* Get3D();
+    bhkWorld_View47* Get3D();
 };
-struct Src_006286f0
+struct bhkAabbPhantom_View10 // src: XBOX_RETAIL_PDB 0x82432698 (old: Src_006286f0)
 {
-    void GetBox(Box_006286f0* arB);
+    void GetBox(ExtraFollowerSwimBreadcrumb_View* arB);
 };
 struct Ptr_006286f0
 {
-    Src_006286f0* p;
-    Src_006286f0* operator->() const;
+    bhkAabbPhantom_View10* p;
+    bhkAabbPhantom_View10* operator->() const;
 };
 // FUN_006286f0 unions six source AABBs; AddShape binds 0x00628df0 in loadedareabound.cpp.
 struct LoadedAreaBoundsAccumulator
@@ -162,9 +162,9 @@ struct LoadedAreaBoundsAccumulator
     int unk00;
     int unk04;
     Ptr_006286f0 sources[6];
-    Obj_006286f0* unk20;
-    void AddShape(Box_006286f0* box, unsigned int kind, Shape_006286f0* shape);
-    void AddPoint(Box_006286f0* box, float* pt);
+    TESObjectCELL_View114* unk20;
+    void AddShape(ExtraFollowerSwimBreadcrumb_View* box, unsigned int kind, hkpWorld_View99* shape);
+    void AddPoint(ExtraFollowerSwimBreadcrumb_View* box, float* pt);
     void LoadedAreaBound_CheckForDynamicBodiesOutsideBound();
 };
 class TESForm620;
@@ -331,7 +331,7 @@ class ImpactEvent620
     void SetBody(void* pvBody);
     void SetPosition(hkVector4* arPos);
 };
-class FormRef620
+class ItemChange_View60 // src: XBOX_DEBUG_PDB 0x824b0950 (old: FormRef620)
 {
   public:
     void* GetForm();
@@ -340,7 +340,7 @@ class ImpactHandler620
 {
   public:
     virtual ImpactEvent620* CreateEvent(void* pvTarget, void* pvBody, void* pvInfo);
-    FormRef620 m_kSource;
+    ItemChange_View60 m_kSource;
     ImpactEvent620* CreateEventDirect(void* apTarget, void* apCol, void* aiFlags);
 };
 void* __cdecl GetAVObjectForCollidable(void* aphkCol);
@@ -354,12 +354,12 @@ class ImpactManager620
     ImpactHandler620* BGSZoneTargetListener_AddZoneTargetPair(CollisionInfo620* arPoint, void* apZone, void* apTarget, void* aiFlags,
                                    bool abTrap);
 };
-void xFUN_004a3e00(hkVector4*, const NiPoint3&);
+void NI2HK_2(hkVector4*, const NiPoint3&);
 float xFUN_004a3e90(float);
 const NiPoint3* __fastcall xFUN_0045bb80(void*);
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 extern xFltSetting xg_11cc188;
 struct xMid
@@ -805,8 +805,8 @@ struct xMid
 };
 struct xPlayer
 {
-    xMid* FUN_008d8520();
-    void* FUN_009306d0();
+    xMid* BSShaderNoLightingProperty_GetBaseTexture();
+    void* MobileObject_GetCharController_2();
 };
 extern xPlayer* xg_player_11dea3c;
 struct xQty
@@ -854,7 +854,7 @@ struct xMotion
     float ActorPackage_GetPackageStartTime();
     void NiTimeController_SetPhase(float);
 };
-xMotion* __fastcall xFUN_004ae6c0(xBody*);
+xMotion* __fastcall bhkWorldObject_GethkShape(xBody*);
 typedef void (*xCastFn)(xModelPtr*, xModelPtr*, xEvent*, xCollector*);
 struct xEffect
 {
@@ -869,7 +869,7 @@ struct xEffItem
 struct xCaster2
 {
     void bhkWorld_MarkForRead();
-    xEffItem* FUN_00541c80();
+    xEffItem* bhkWorld_OperatorMultiply();
 };
 struct xSrc
 {
@@ -985,7 +985,7 @@ struct MotionOwner
 };
 class S006230f0_Source;
 const hkVector4* __cdecl NI2HK(hkVector4* pOut, const S006230f0_Source* pSource);
-class S006230f0_Object
+class bhkShapePhantom_View6 // src: XBOX_RETAIL_PDB 0x8242d320 (old: S006230f0_Object)
 {
   public:
     void bhkShapePhantom_SetPosition(const hkVector4* arPos);
@@ -1174,7 +1174,7 @@ class SkeletonB
   public:
     PartListB* GetParts();
 };
-class Node3DB
+class TESObjectREFR_View49 // src: XBOX_DEBUG_PDB 0x824c2438 (old: Node3DB)
 {
   public:
     SkeletonB* GetSkeleton();
@@ -1183,7 +1183,7 @@ class Node3DB
 class RootB
 {
   public:
-    Node3DB* Get3D();
+    TESObjectREFR_View49* Get3D();
 };
 class TESObjectREFRB
 {
@@ -1198,30 +1198,30 @@ class SpawnAreaB
 };
 const hkVector4& hkVector4_getZero();
 // shared zero vector
-struct S006288c0_Aabb
+struct hkAabb_View7 // src: XBOX_DEBUG_PDB 0x82815a60 (old: S006288c0_Aabb)
 {
-    S006288c0_Aabb(const hkVector4& min, const hkVector4& max);  // FUN_00628950
+    hkAabb_View7(const hkVector4& min, const hkVector4& max);  // FUN_00628950
     hkVector4 m_kMinimumCorner;
     hkVector4 m_kMaximumCorner;
 };
 class S006288c0_Shape
 {
   public:
-    const S006288c0_Aabb& hkpAabbPhantom_getAabb() const;
+    const hkAabb_View7& hkpAabbPhantom_getAabb() const;
 };
-class S006288c0_Bounds
+class hkAabb_View8 // src: XBOX_DEBUG_PDB 0x82815258 (old: S006288c0_Bounds)
 {
   public:
-    void AssignFields_006281a0(const S006288c0_Aabb& aabb);
+    void hkAabb_OperatorAssign(const hkAabb_View7& aabb);
 };
-class S006288c0_Object
+class bhkAabbPhantom_View2 // src: XBOX_RETAIL_PDB 0x82432698 (old: S006288c0_Object)
 {
   public:
     S006288c0_Shape* Bipedanim_GetReferenceFlagsOrZero();
     void Object_DoNothing();
-    void bhkAabbPhantom_GetAabb(S006288c0_Bounds* arB);
+    void bhkAabbPhantom_GetAabb(hkAabb_View8* arB);
 };
-struct __declspec(align(16)) Text628980
+struct __declspec(align(16)) ExtraFollowerSwimBreadcrumb_View3 // src: XBOX_DEBUG_PDB 0x824f2ec0 (old: Text628980)
 {
     char field_00[32];
     void Init();
@@ -1236,7 +1236,7 @@ struct List628980
     void Append(void* const*);
     int Find(void**, int, int);
 };
-struct Topic628980
+struct hkpSimulationIsland_View5 // src: XBOX_DEBUG_PDB 0x8280fa60 (old: Topic628980)
 {
     void* Topic();
     List628980* Responses();
@@ -1245,7 +1245,7 @@ struct Response628980
 {
     void* Voice();
 };
-struct Voice628980
+struct BSStringT_View30 // src: XBOX_DEBUG_PDB 0x824a1420 (old: Voice628980)
 {
     int Valid();
     void* Effects();
@@ -1267,7 +1267,7 @@ struct Threshold628980
     virtual void v30();
     virtual void v34();
     virtual void v38();
-    virtual void Format(void*, Text628980*);
+    virtual void Format(void*, ExtraFollowerSwimBreadcrumb_View3*);
 };
 struct Challenge628980
 {
@@ -1277,33 +1277,33 @@ struct Predicate628980
 {
     bool Test();
 };
-struct Filter628980
+struct hkAabb_View2 // src: XBOX_DEBUG_PDB 0x82815ee8 (old: Filter628980)
 {
-    Predicate628980* Lookup(char*, Text628980*);
-    int Check(Text628980*);
+    Predicate628980* Lookup(char*, ExtraFollowerSwimBreadcrumb_View3*);
+    int Check(ExtraFollowerSwimBreadcrumb_View3*);
 };
-struct Owner628980
+struct LoadedAreaBound_View2 // src: XBOX_RETAIL_PDB 0x82433e50 (old: Owner628980)
 {
     void Expand(void*, List628980*);
-    void ProcessEntries_00628980(Filter628980*, List628980*);
+    void SetBodiesMotionOutsideAABB(hkAabb_View2*, List628980*);
 };
 void* __cdecl hkpGetRigidBody(const void*);
 void* __cdecl bhkEntity_Getbhk(const void*);
 int __fastcall hkpRigidBody_getMotionType(void*);
-struct S00628c50_Vector
+struct hkVector4Comparison // src: XBOX_DEBUG_PDB 0x828160d0 (old: S00628c50_Vector)
 {
     __m128 m_vComponents;
-    void hkVector4Comparison_setAnd(const S00628c50_Vector* a, const S00628c50_Vector* b);  // setAnd
+    void hkVector4Comparison_setAnd(const hkVector4Comparison* a, const hkVector4Comparison* b);  // setAnd
     bool hkVector4Comparison_allAreSet(int mask) const;
 };
-class S00628c50_Box
+class hkAabb_View3 // src: XBOX_DEBUG_PDB 0x82815ee8 (old: S00628c50_Box)
 {
   public:
-    void hkVector4_compareLessThanEqual4(S00628c50_Vector* out, const S00628c50_Vector* point) const;
-    bool hkAabb_overlaps(const S00628c50_Box* other) const;
+    void hkVector4_compareLessThanEqual4(hkVector4Comparison* out, const hkVector4Comparison* point) const;
+    bool hkAabb_overlaps(const hkAabb_View3* other) const;
 
     __m128 unk00;
-    S00628c50_Vector m_kCenter;
+    hkVector4Comparison m_kCenter;
 };
 void __cdecl NI2HK(hkVector4* pkOut, const NiPoint3* pkIn);
 class TESObjectCELLP;
@@ -1550,20 +1550,20 @@ class SpawnPlacerP
 
     void LoadedAreaBound_GetGroundPos(TESObjectREFRP* pkRef, const NiPoint3* pkPos, NiPoint3* pkOut);
 };
-struct S00629930_Vector
+struct hkVector4Comparison_View // src: XBOX_DEBUG_PDB 0x828160d0 (old: S00629930_Vector)
 {
     __m128 m_vComponents;
-    void hkVector4Comparison_setAnd(const S00629930_Vector* a, const S00629930_Vector* b);  // setAnd
+    void hkVector4Comparison_setAnd(const hkVector4Comparison_View* a, const hkVector4Comparison_View* b);  // setAnd
     bool hkVector4Comparison_allAreSet(int mask) const;
 };
-class S00629930_Box
+class hkAabb_View4 // src: XBOX_DEBUG_PDB 0x82817060 (old: S00629930_Box)
 {
   public:
-    void hkVector4_compareLessThanEqual4(S00629930_Vector* out, const S00629930_Vector* point) const;
-    bool hkAabb_containsPoint(const S00629930_Box* other) const;
+    void hkVector4_compareLessThanEqual4(hkVector4Comparison_View* out, const hkVector4Comparison_View* point) const;
+    bool hkAabb_containsPoint(const hkAabb_View4* other) const;
 
-    S00629930_Vector m_kStartPoint;
-    S00629930_Vector m_kCenter;
+    hkVector4Comparison_View m_kStartPoint;
+    hkVector4Comparison_View m_kCenter;
 };
 class hkSimdRealV
 {
@@ -1675,7 +1675,7 @@ class NodeV
   public:
     BodyV* GetBody();
 };
-NodeV* __cdecl FUN_0043b610(void* pvRef);
+NodeV* __cdecl bhkCollisionObject_GetbhkCollisionObject(void* pvRef);
 struct SmoothEntryV
 {
     static void* operator new(unsigned int uiSize);
@@ -1695,33 +1695,33 @@ class SmoothListV
 extern SmoothListV g_kSmoothListV;
 void __cdecl TESArrowTargetListener_AddArrowTarget(const hkVector4& aArrowCenterOfMassWorld, void* apTargetObject);
 hkVector4& NI2HK(hkVector4& arhkTran, const NiPoint3& arNiTran);
-void TESHavokUtilities_AddAngularVelocity_0062bae0(void* apObject, hkVector4& aVelocity, int abReset);
+void TESHavokUtilities_AddAngularVelocity_2(void* apObject, hkVector4& aVelocity, int abReset);
 void TESHavokUtilities_AddAngularVelocity(void* obj, const NiPoint3& pos, bool flag);
 // These arguments are hkVector4: component access binds 0x00560d30 and addition binds 0x00553f70.
-struct WorldObject62BAE0
+struct bhkRigidBody_View20 // src: XBOX_DEBUG_PDB 0x826ead58 (old: WorldObject62BAE0)
 {
     void* bhkRigidBody_GetAngularVelocity();
-    void bhkRigidBody_SetAngularVelocity_005617c0(hkVector4& arVel);
+    void bhkRigidBody_SetAngularVelocity_2(hkVector4& arVel);
 };
-struct Collision62BAE0
+struct bhkNiCollisionObject_View7 // src: XBOX_DEBUG_PDB 0x825cecd8 (old: Collision62BAE0)
 {
-    WorldObject62BAE0* bhkNiCollisionObject_GetWorldObject();
+    bhkRigidBody_View20* bhkNiCollisionObject_GetWorldObject();
 };
-struct Node62BAE0;
+struct NiNode_View15;
 struct Object62BAE0
 {
     virtual void v00();
     virtual void v04();
     virtual void v08();
-    virtual Node62BAE0* GetAsNode();
+    virtual NiNode_View15* GetAsNode();
 };
-struct Node62BAE0 : public Object62BAE0
+struct NiNode_View15 : public Object62BAE0 // src: XBOX_DEBUG_PDB 0x824fb838 (old: Node62BAE0)
 {
-    unsigned int FUN_0043b480();
-    Object62BAE0* FUN_0043b4a0(unsigned int i);
+    unsigned int NiNode_GetArrayCount();
+    Object62BAE0* NiNode_GetAt(unsigned int i);
 };
-Collision62BAE0* __cdecl FUN_0043b610(Object62BAE0* pkObject);
-void __cdecl TESHavokUtilities_AddAngularVelocity_0062bae0(Object62BAE0* apObject, hkVector4* aVelocity, bool abReset);
+bhkNiCollisionObject_View7* __cdecl bhkCollisionObject_GetbhkCollisionObject(Object62BAE0* pkObject);
+void __cdecl TESHavokUtilities_AddAngularVelocity_2(Object62BAE0* apObject, hkVector4* aVelocity, bool abReset);
 class S00632b40_Rotation
 {
   public:
@@ -1730,10 +1730,10 @@ class S00632b40_Rotation
     hkVector4 m_kColumn1;
     hkVector4 m_kColumn2;
 };
-class FUN_00632b40 : public S00632b40_Rotation
+class hkTransform_View : public S00632b40_Rotation // src: XBOX_DEBUG_PDB 0x82826ef8 (old: FUN_00632b40)
 {
   public:
-    FUN_00632b40(const FUN_00632b40& t);
+    hkTransform_View(const hkTransform_View& t);
     hkVector4& getColumn(int i) const;  // FUN_004b4cf0
 
     hkVector4 m_vTranslation;
@@ -2038,10 +2038,10 @@ struct VectorNormalizeOperations
 };
 
 // @fnv 0x0062aea0
-// src: XBOX_PDB 0x0062aea0
+// src: XBOX_DEBUG_PDB 0x8281abb0 (was XBOX_PDB)
 // pdb: hkVector4::normalize3 | TESArrowTargetListener.obj | debug, call graph, high
 // pdb locals: scale
-void hkVector4::normalize3_0062aea0()
+void hkVector4::hkVector4_normalize3()
 {
     // The helper writes these SIMD temporaries without calling vector constructors.
     __m128 kScale;

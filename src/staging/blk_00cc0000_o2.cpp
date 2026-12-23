@@ -118,14 +118,14 @@ public:
 
     void SetComponents(float x, float y, float z);
     PoseVectorCallLocal_00cdad80 SubtractIntoVector(const PoseVectorCallLocal_00cdad80& vector);
-    PoseVectorCallLocal_00cdad80 FUN_00439e90(const PoseVectorCallLocal_00cdad80& vector);
+    PoseVectorCallLocal_00cdad80 NiPoint3_OperatorAdd(const PoseVectorCallLocal_00cdad80& vector);
     void ScaleComponents(float value);
-    void Unitize_004a0c10();
-    void normalize_005611c0();
+    void NiPoint3_Unitize_2();
+    void hkQuaternion_normalize_2();
     void setMul(const PoseVectorCallLocal_00cdad80* a, const PoseVectorCallLocal_00cdad80* b);
     void setMulInverse(const PoseVectorCallLocal_00cdad80* a, const PoseVectorCallLocal_00cdad80* b);
     void hkQuaternion_getAxis(PoseVectorCallLocal_00cdad80* vector);
-    void setTransformedPos_00c7f640(const Transform& transform, const PoseVectorCallLocal_00cdad80& point);
+    void hkVector4_setTransformedPos(const Transform& transform, const PoseVectorCallLocal_00cdad80& point);
     void hkQuaternion_setAxisAngle(const PoseVectorCallLocal_00cdad80* vector, float value);
     void FUN_00cb26e0(const hkRotation* rotation);
 
@@ -150,13 +150,13 @@ public:
     ~ExtraMember_blk_00cc0000_o2();
     void Reset(int value);
 };
-// bhkConstraintBaseSI_blk_00cc0000_o2: local type (was include/bhkConstraintBaseSI.h, which had no evidence of one real class); its methods are 0x00c8a230 hkConstraintCinfo::LoadBinary, 0x00c8a330 hkConstraintCinfo::LoadMotor (no shared hkConstraintCinfo header yet)
+// hkConstraintCinfo_View5: local type (was include/bhkConstraintBaseSI.h, which had no evidence of one real class); its methods are 0x00c8a230 hkConstraintCinfo::LoadBinary, 0x00c8a330 hkConstraintCinfo::LoadMotor (no shared hkConstraintCinfo header yet)
 
 struct ConstraintDataSI;
 struct NiStream;
 struct NiStreamSI;
 
-class bhkConstraintBaseSI_blk_00cc0000_o2
+class hkConstraintCinfo_View5 // src: XBOX_RETAIL_PDB 0x82994fc8 (old: bhkConstraintBaseSI_blk_00cc0000_o2)
 {
 public:
     void* m_pVtable;
@@ -193,13 +193,13 @@ public:
 
     void SetQuaternionComponentsFromVector(const float*);
 };
-// bhkSaveOwner_blk_00cc0000_o2: local type (was include/bhkSaveOwner.h, which had no evidence of one real class); its methods are 0x00c9fc00 bhkConvexShape::SaveBinary, 0x00cd02d0 bhkConvexListShape::SaveBinary
+// bhkConvexListShape_View5: local type (was include/bhkSaveOwner.h, which had no evidence of one real class); its methods are 0x00c9fc00 bhkConvexShape::SaveBinary, 0x00cd02d0 bhkConvexListShape::SaveBinary
 #include "../../include/NiStream.h"
 
 class CountedOwner;
 class SaveStreamFields;
 
-class bhkSaveOwner_blk_00cc0000_o2
+class bhkConvexListShape_View5 // src: XBOX_RETAIL_PDB 0x829a9b08 (old: bhkSaveOwner_blk_00cc0000_o2)
 {
 public:
     unsigned int unk00;
@@ -445,7 +445,7 @@ inline void* MemoryManager::Allocate(unsigned int size)
 // src/staging/blk_00cc0000_o2.cpp: functions whose original source file is not known yet
 
 void __fastcall ReleaseOstreamOwner(hkReferencedObject* owner);
-extern "C" void* DAT_010c9314;
+extern "C" void* hkOstream_vftable; // src: EXE 0x010c9314 (old: DAT_010c9314)
 
 // @fnv 0x00cc00b0
 // pdb: hkOstream::hkOstream | hkOStream.obj | retail, call graph, high
@@ -453,7 +453,7 @@ extern "C" void* DAT_010c9314;
 hkOstream* __fastcall InitializeOstream(hkOstream* self, void*, void* owner)
 {
     self->m_referenceCount = 1;
-    *reinterpret_cast<void**>(self) = &DAT_010c9314;
+    *reinterpret_cast<void**>(self) = &hkOstream_vftable;
     self->m_writer = static_cast<hkStreamWriter*>(owner);
     if (owner)
         ReleaseOstreamOwner(static_cast<hkReferencedObject*>(owner));
@@ -462,38 +462,39 @@ hkOstream* __fastcall InitializeOstream(hkOstream* self, void*, void* owner)
 
 extern "C" void __cdecl _delete(void* p, int flags);
 
-void __cdecl FUN_00cc1520();
+void __cdecl bhkPoseArray_Destructor();
 
-struct FUN_00cc1710_Class {
-    FUN_00cc1710_Class* __thiscall FUN_00cc1710(int a);
+struct bhkPoseArray_View3 { // src: XBOX_RETAIL_PDB 0x82999e60 (old: FUN_00cc1710_Class)
+    bhkPoseArray_View3* __thiscall ScalarDeletingDestructor(int a);
 };
 
-// Calls FUN_00cc1520, then if bit 0 of a is set frees this with _delete, and returns this.
+// Calls bhkPoseArray_Destructor, then if bit 0 of a is set frees this with _delete, and returns this.
 // @fnv 0x00cc1710
-FUN_00cc1710_Class* __thiscall FUN_00cc1710_Class::FUN_00cc1710(int aiFlags)
+// src: XBOX_RETAIL_PDB 0x82999e60
+bhkPoseArray_View3* __thiscall bhkPoseArray_View3::ScalarDeletingDestructor(int aiFlags)
 {
-    FUN_00cc1520();
+    bhkPoseArray_Destructor();
     if (aiFlags & 1)
         _delete(this, 24);
     return this;
 }
 
-struct FUN_00cc1970 : NiExtraData {
+struct bhkExtraData_View4 : NiExtraData { // src: XBOX_RETAIL_PDB 0x8299a0c8 (old: FUN_00cc1970)
     void LoadBinary(NiStream& stream);
 };
 // @fnv 0x00cc1970
-void FUN_00cc1970::LoadBinary(NiStream& stream)
+void bhkExtraData_View4::LoadBinary(NiStream& stream)
 {
     NiExtraData::LoadBinary(stream);
     stream.ReadUnsignedInteger();
 }
 
-struct FUN_00a7b290_shell
+struct NiExtraData_View9 // src: XBOX_RETAIL_PDB 0x82c0e6c0 (old: FUN_00a7b290_shell)
 {
-    bool FUN_00a7b290(NiStream* apStream);
+    bool NiExtraData_RegisterStreamables(NiStream* apStream);
 };
 
-struct FUN_00cc1990_class : FUN_00a7b290_shell
+struct bhkExtraData_View5 : NiExtraData_View9 // src: XBOX_RETAIL_PDB 0x8299a108 (old: FUN_00cc1990_class)
 {
     bool bhkExtraData_RegisterStreamables(NiStream* arStream);
 };
@@ -503,9 +504,9 @@ struct FUN_00cc1990_class : FUN_00a7b290_shell
 // pdb: bhkExtraData::RegisterStreamables | bhkExtraData.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: bres, uiconts, I, pcon
-bool FUN_00cc1990_class::bhkExtraData_RegisterStreamables(NiStream* arStream)
+bool bhkExtraData_View5::bhkExtraData_RegisterStreamables(NiStream* arStream)
 {
-    bool bResult = FUN_00a7b290(arStream);
+    bool bResult = NiExtraData_RegisterStreamables(arStream);
 
     unsigned int ItemUpdateArray = *(unsigned int*)((char*)this + 0x1c);
     for (unsigned int i = 0; i < ItemUpdateArray; ++i)
@@ -522,7 +523,7 @@ bool FUN_00cc1990_class::bhkExtraData_RegisterStreamables(NiStream* arStream)
 }
 
 extern "C" void NiFreeAlias(void*);
-extern int DAT_010c9490;
+extern int NiTLargeArray_vftable_8; // src: EXE 0x010c9490 (old: DAT_010c9490)
 
 struct FUN_00cc1ab0_class {
     void __thiscall DestroyAndFreeAlias();
@@ -531,38 +532,40 @@ struct FUN_00cc1ab0_class {
 // @fnv 0x00cc1ab0
 void __thiscall FUN_00cc1ab0_class::DestroyAndFreeAlias()
 {
-    *(int**)this = &DAT_010c9490;
+    *(int**)this = &NiTLargeArray_vftable_8;
     NiFreeAlias(*(void**)((char*)this + 4));
 }
 
-void __cdecl FUN_00cc1e40();
+void __cdecl bhkExtraData_Destructor();
 
 void __cdecl operator delete(void* p, unsigned int size);
 
-struct FUN_00cc1f60_Class {
-    void* __thiscall FUN_00cc1f60(bool flag);
+struct bhkExtraData_View7 { // src: XBOX_RETAIL_PDB 0x8299a600 (old: FUN_00cc1f60_Class)
+    void* __thiscall ScalarDeletingDestructor(bool flag);
 };
 
-// Calls FUN_00cc1e40, then deletes this (size 0x24) when flag bit 0 is set, and returns this.
+// Calls bhkExtraData_Destructor, then deletes this (size 0x24) when flag bit 0 is set, and returns this.
 // @fnv 0x00cc1f60
-void* __thiscall FUN_00cc1f60_Class::FUN_00cc1f60(bool flag)
+// src: XBOX_RETAIL_PDB 0x8299a600
+void* __thiscall bhkExtraData_View7::ScalarDeletingDestructor(bool flag)
 {
-    FUN_00cc1e40();
+    bhkExtraData_Destructor();
     if (flag & 1)
         operator delete(this, 0x24);
     return this;
 }
 
-void __cdecl FUN_00cc2ac0();
+void __cdecl bhkSpringAction_Destructor();
 void __cdecl operator delete(void* p, unsigned int size);
-struct FUN_00cc2b40_class {
-    FUN_00cc2b40_class* __thiscall FUN_00cc2b40(int flag);
+struct bhkSpringAction_View6 { // src: XBOX_RETAIL_PDB 0x8299b110 (old: FUN_00cc2b40_class)
+    bhkSpringAction_View6* __thiscall ScalarDeletingDestructor(int flag);
 };
-// Calls FUN_00cc2ac0, frees this with operator delete when flag bit 0 is set, and returns this.
+// Calls bhkSpringAction_Destructor, frees this with operator delete when flag bit 0 is set, and returns this.
 // @fnv 0x00cc2b40
-FUN_00cc2b40_class* __thiscall FUN_00cc2b40_class::FUN_00cc2b40(int flag)
+// src: XBOX_RETAIL_PDB 0x8299b110
+bhkSpringAction_View6* __thiscall bhkSpringAction_View6::ScalarDeletingDestructor(int flag)
 {
-    FUN_00cc2ac0();
+    bhkSpringAction_Destructor();
     if (flag & 1)
         operator delete(this, 0x10);
     return this;
@@ -571,20 +574,21 @@ FUN_00cc2b40_class* __thiscall FUN_00cc2b40_class::FUN_00cc2b40(int flag)
 namespace fnv_00cc3a30 {
 extern "C" void __cdecl _delete(void*, unsigned int);
 
-void __cdecl FUN_00cc39b0();
+void __cdecl bhkDashpotAction_Destructor();
 
 struct GSGeometry
 {
     GSGeometry();
     ~GSGeometry();
-    GSGeometry* FUN_00cc3a30(int flags);
+    GSGeometry* bhkDashpotAction_ScalarDeletingDestructor(int flags);
 };
 
-// Calls FUN_00cc39b0, deletes this with size 0x10 when flags has bit 0 set, and returns this.
+// Calls bhkDashpotAction_Destructor, deletes this with size 0x10 when flags has bit 0 set, and returns this.
 // @fnv 0x00cc3a30
-GSGeometry* GSGeometry::FUN_00cc3a30(int flags)
+// src: XBOX_RETAIL_PDB 0x8299c0a0
+GSGeometry* GSGeometry::bhkDashpotAction_ScalarDeletingDestructor(int flags)
 {
-    FUN_00cc39b0();
+    bhkDashpotAction_Destructor();
     if (flags & 1)
         _delete(this, 0x10);
     return this;
@@ -594,17 +598,18 @@ GSGeometry* GSGeometry::FUN_00cc3a30(int flags)
 namespace fnv_00cc5110 {
 extern "C" void __cdecl _delete(void* p, size_t size);
 
-void FUN_00cc5090();
+void bhkWheelConstraint_Destructor();
 
-struct FUN_00cc5110_Class {
-    FUN_00cc5110_Class* FUN_00cc5110(int flags);
+struct bhkWheelConstraint_View3 { // src: XBOX_RETAIL_PDB 0x8299d850 (old: FUN_00cc5110_Class)
+    bhkWheelConstraint_View3* ScalarDeletingDestructor(int flags);
 };
 
-// Calls FUN_00cc5090, then deletes this with size 0x10 if flags has bit 0 set, and returns this.
+// Calls bhkWheelConstraint_Destructor, then deletes this with size 0x10 if flags has bit 0 set, and returns this.
 // @fnv 0x00cc5110
-FUN_00cc5110_Class* FUN_00cc5110_Class::FUN_00cc5110(int flags)
+// src: XBOX_RETAIL_PDB 0x8299d850
+bhkWheelConstraint_View3* bhkWheelConstraint_View3::ScalarDeletingDestructor(int flags)
 {
-    FUN_00cc5090();
+    bhkWheelConstraint_Destructor();
     if (flags & 1)
         _delete(this, 0x10);
     return this;
@@ -614,18 +619,19 @@ FUN_00cc5110_Class* FUN_00cc5110_Class::FUN_00cc5110(int flags)
 namespace fnv_00cc74e0 {
 extern "C" void __cdecl operator delete(void*, unsigned int);
 
-void __cdecl FUN_00cc7450();
+void __cdecl bhkPrismaticConstraint_Destructor();
 
-struct FUN_00cc74e0_Class {
-    void __thiscall FUN_00cc7450();
-    void* __thiscall FUN_00cc74e0(int flags);
+struct bhkPrismaticConstraint_View3 { // src: XBOX_DEBUG_PDB 0x833887b0 (old: FUN_00cc74e0_Class)
+    void __thiscall bhkPrismaticConstraint_Destructor();
+    void* __thiscall ScalarDeletingDestructor(int flags);
 };
 
-// Calls FUN_00cc7450, then deletes this with size 16 when flags has bit 0 set, and returns this.
+// Calls bhkPrismaticConstraint_Destructor, then deletes this with size 16 when flags has bit 0 set, and returns this.
 // @fnv 0x00cc74e0
-void* __thiscall FUN_00cc74e0_Class::FUN_00cc74e0(int flags)
+// src: XBOX_RETAIL_PDB 0x8299fde8
+void* __thiscall bhkPrismaticConstraint_View3::ScalarDeletingDestructor(int flags)
 {
-    FUN_00cc7450();
+    bhkPrismaticConstraint_Destructor();
     if (flags & 1)
         operator delete(this, 16);
     return this;
@@ -635,16 +641,17 @@ void* __thiscall FUN_00cc74e0_Class::FUN_00cc74e0(int flags)
 namespace fnv_00cc8500 {
 extern "C" void __cdecl _delete(void*, unsigned int);
 
-struct FUN_00cc8500_class {
-    void FUN_00cc8480();
-    void* FUN_00cc8500(int flags);
+struct bhkHingeLimitsConstraint_View3 { // src: XBOX_DEBUG_PDB 0x8338a040 (old: FUN_00cc8500_class)
+    void bhkHingeLimitsConstraint_Destructor();
+    void* ScalarDeletingDestructor(int flags);
 };
 
-// Calls FUN_00cc8480, then frees this with _delete when flags has bit 0 set, and returns this.
+// Calls bhkHingeLimitsConstraint_Destructor, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00cc8500
-void* FUN_00cc8500_class::FUN_00cc8500(int flags)
+// src: XBOX_RETAIL_PDB 0x829a0d20
+void* bhkHingeLimitsConstraint_View3::ScalarDeletingDestructor(int flags)
 {
-    FUN_00cc8480();
+    bhkHingeLimitsConstraint_Destructor();
     if (flags & 1)
         _delete(this, 0x10);
     return this;
@@ -653,17 +660,18 @@ void* FUN_00cc8500_class::FUN_00cc8500(int flags)
 
 struct MM { void Deallocate(void*); };
 extern MM g_memoryManager;
-extern int DAT_0108ffb4;
-struct FUN_009ba5f0_shell { void SetChildObject(int); };
-struct FUN_00cc8920_shell : FUN_009ba5f0_shell {
+extern int hkConstraintCinfo_vftable; // src: EXE 0x0108ffb4 (old: DAT_0108ffb4)
+struct hkHingeConstraintCinfo_View { void SetChildObject(int); };
+struct hkHingeLimitsConstraintCinfo_View2 : hkHingeConstraintCinfo_View { // src: XBOX_RETAIL_PDB 0x829a09a8 (confidence: medium) (old: FUN_00cc8920_shell)
     int* m_p;
-    FUN_00cc8920_shell* FUN_00cc8920(int a);
+    hkHingeLimitsConstraintCinfo_View2* hkHingeLimitsConstraintCinfo_ScalarDeletingDestructor(int a);
 };
-// Sets m_p to DAT_0108ffb4, calls SetChildObject(0), and if bit 0 of a is set deallocates this via g_memoryManager, returning this.
+// Sets m_p to hkConstraintCinfo_vftable, calls SetChildObject(0), and if bit 0 of a is set deallocates this via g_memoryManager, returning this.
 // @fnv 0x00cc8920
-FUN_00cc8920_shell* FUN_00cc8920_shell::FUN_00cc8920(int a)
+// src: XBOX_RETAIL_PDB 0x829a09a8 (confidence: medium)
+hkHingeLimitsConstraintCinfo_View2* hkHingeLimitsConstraintCinfo_View2::hkHingeLimitsConstraintCinfo_ScalarDeletingDestructor(int a)
 {
-    m_p = &DAT_0108ffb4;
+    m_p = &hkConstraintCinfo_vftable;
     SetChildObject(0);
     if (a & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
@@ -671,72 +679,76 @@ FUN_00cc8920_shell* FUN_00cc8920_shell::FUN_00cc8920(int a)
 }
 
 namespace fnv_00cc8d80 {
-void FUN_00d53220();
+void bhkConstraintChain_Destructor();
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
 
-struct FUN_00cc8d80_class {
-    FUN_00cc8d80_class* __thiscall FUN_00cc8d80(int);
+struct bhkConstraintChain_View5 { // src: XBOX_RETAIL_PDB 0x829a1578 (old: FUN_00cc8d80_class)
+    bhkConstraintChain_View5* __thiscall ScalarDeletingDestructor(int);
 };
 
-// Calls FUN_00d53220, deletes this with size 0x10 when bit 0 of arg is set, and returns this.
+// Calls bhkConstraintChain_Destructor, deletes this with size 0x10 when bit 0 of arg is set, and returns this.
 // @fnv 0x00cc8d80
-FUN_00cc8d80_class* __thiscall FUN_00cc8d80_class::FUN_00cc8d80(int arg)
+// src: XBOX_RETAIL_PDB 0x829a1578
+bhkConstraintChain_View5* __thiscall bhkConstraintChain_View5::ScalarDeletingDestructor(int arg)
 {
-    FUN_00d53220();
+    bhkConstraintChain_Destructor();
     if (arg & 1)
         operator delete(this, 0x10);
     return this;
 }
 }  // namespace fnv_00cc8d80
 
-void __cdecl FUN_00cc8ce0();
+void __cdecl bhkBallSocketConstraintChain_Destructor();
 void __cdecl operator delete(void* p, unsigned int size);
-struct FUN_00cc8da0_Class {
-    FUN_00cc8da0_Class* FUN_00cc8da0(bool b);
+struct bhkBallSocketConstraintChain_View3 { // src: XBOX_RETAIL_PDB 0x829a15d0 (old: FUN_00cc8da0_Class)
+    bhkBallSocketConstraintChain_View3* ScalarDeletingDestructor(bool b);
 };
-// Calls FUN_00cc8ce0, then deletes this object with size 16 when b has bit 0 set, and returns this.
+// Calls bhkBallSocketConstraintChain_Destructor, then deletes this object with size 16 when b has bit 0 set, and returns this.
 // @fnv 0x00cc8da0
-FUN_00cc8da0_Class* FUN_00cc8da0_Class::FUN_00cc8da0(bool b)
+// src: XBOX_RETAIL_PDB 0x829a15d0
+bhkBallSocketConstraintChain_View3* bhkBallSocketConstraintChain_View3::ScalarDeletingDestructor(bool b)
 {
-    FUN_00cc8ce0();
+    bhkBallSocketConstraintChain_Destructor();
     if (b & 1)
         operator delete(this, 16);
     return this;
 }
 
 extern "C" void __cdecl _delete(void*, int);
-extern "C" void __cdecl FUN_00d54e60();
+extern "C" void __cdecl bhkHeightFieldShape_Destructor();
 
-struct FUN_00ccb160_class {
-    void* __thiscall FUN_00ccb160(int arg);
+struct bhkHeightFieldShape_View2 { // src: XBOX_RETAIL_PDB 0x829a4b98 (old: FUN_00ccb160_class)
+    void* __thiscall ScalarDeletingDestructor(int arg);
 };
 
 // @fnv 0x00ccb160
+// src: XBOX_RETAIL_PDB 0x829a4b98
 // pdb: hkPlaneShapeCinfo::Scale | bhkPlaneShape.obj | debug, object-file run extension, low
 // pdb params: afScale
-void* __thiscall FUN_00ccb160_class::FUN_00ccb160(int arg)
+void* __thiscall bhkHeightFieldShape_View2::ScalarDeletingDestructor(int arg)
 {
-    FUN_00d54e60();
+    bhkHeightFieldShape_Destructor();
     if (arg & 1)
         _delete(this, 0x14);
     return this;
 }
 
-void __cdecl FUN_00ccbc00();
+void __cdecl bhkExtendedMeshShape_Destructor();
 
 void __cdecl _delete(void*, unsigned int);
 
-struct FUN_00ccc420_class {
-    void* __thiscall FUN_00ccc420(int);
+struct bhkExtendedMeshShape_View5 { // src: XBOX_RETAIL_PDB 0x829a5ff0 (old: FUN_00ccc420_class)
+    void* __thiscall ScalarDeletingDestructor(int);
 };
 
-// Calls FUN_00ccbc00, then if bit 0 of a is set frees this with size 0x18, and returns this.
+// Calls bhkExtendedMeshShape_Destructor, then if bit 0 of a is set frees this with size 0x18, and returns this.
 // @fnv 0x00ccc420
+// src: XBOX_RETAIL_PDB 0x829a5ff0
 // pdb: bhkExtendedMeshShape::`scalar deleting destructor' | bhkExtendedMeshShape.obj | retail, object-file gap fill, high
-void* __thiscall FUN_00ccc420_class::FUN_00ccc420(int aiFlags)
+void* __thiscall bhkExtendedMeshShape_View5::ScalarDeletingDestructor(int aiFlags)
 {
-    FUN_00ccbc00();
+    bhkExtendedMeshShape_Destructor();
     if (aiFlags & 1)
         _delete(this, 0x18);
     return this;
@@ -744,25 +756,25 @@ void* __thiscall FUN_00ccc420_class::FUN_00ccc420(int aiFlags)
 
 void __cdecl operator delete(void* p, unsigned int size);
 
-struct FUN_00ccc720_holder {
-    void FUN_00ccc720();
+struct bhkExtendedMeshShapeData_View { // src: XBOX_DEBUG_PDB 0x8338f128 (old: FUN_00ccc720_holder)
+    void bhkExtendedMeshShapeData_Destructor();
     void* __thiscall DestroyHolder(int arg);
 };
 
-// Calls FUN_00ccc720, then frees this with operator delete when arg has bit 0 set, and returns this.
+// Calls bhkExtendedMeshShapeData_Destructor, then frees this with operator delete when arg has bit 0 set, and returns this.
 // @fnv 0x00cccfb0
 // pdb: bhkExtendedMeshShape::IsEqual | bhkExtendedMeshShape.obj | debug, object-file gap fill, medium
 // pdb params: apObject
 // pdb locals: bres, pobj
-void* __thiscall FUN_00ccc720_holder::DestroyHolder(int aiFlags)
+void* __thiscall bhkExtendedMeshShapeData_View::DestroyHolder(int aiFlags)
 {
-    FUN_00ccc720();
+    bhkExtendedMeshShapeData_Destructor();
     if (aiFlags & 1)
         operator delete(this, 0x10);
     return this;
 }
 
-void FUN_00ccd080();
+void bhkCylinderShape_Destructor();
 
 void __cdecl operator delete(void* p, unsigned int size);
 
@@ -770,13 +782,13 @@ struct FUN_00ccd150_cls {
     FUN_00ccd150_cls* __thiscall FUN_00ccd150(int flags);
 };
 
-// Calls FUN_00ccd080, then frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls bhkCylinderShape_Destructor, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00ccd150
 // pdb: bhkCylinderShape::GetCinfo | bhkCylinderShape.obj | debug, object-file run extension, low
 // pdb locals: bc
 FUN_00ccd150_cls* __thiscall FUN_00ccd150_cls::FUN_00ccd150(int flags)
 {
-    FUN_00ccd080();
+    bhkCylinderShape_Destructor();
     if (flags & 1)
         operator delete(this, 0x14);
     return this;
@@ -784,15 +796,16 @@ FUN_00ccd150_cls* __thiscall FUN_00ccd150_cls::FUN_00ccd150(int flags)
 
 extern "C" void __cdecl _delete(void*, int);
 
-struct FUN_00ccf870_class {
-    int FUN_00ccf740();
-    int FUN_00ccf870(int flags);
+struct bhkConvexListShape_View4 { // src: XBOX_DEBUG_PDB 0x833948e8 (old: FUN_00ccf870_class)
+    int bhkConvexListShape_Destructor();
+    int ScalarDeletingDestructor(int flags);
 };
 
 // @fnv 0x00ccf870
-int FUN_00ccf870_class::FUN_00ccf870(int flags)
+// src: XBOX_RETAIL_PDB 0x829a8e78
+int bhkConvexListShape_View4::ScalarDeletingDestructor(int flags)
 {
-    FUN_00ccf740();
+    bhkConvexListShape_Destructor();
     if (flags & 1)
         _delete((void*)this, 0x14);
     return (int)this;
@@ -800,14 +813,14 @@ int FUN_00ccf870_class::FUN_00ccf870(int flags)
 
 extern float DAT_0104da48;
 
-struct FUN_00cd3290_class {
+struct bhkCharacterPointCollector_View2 { // src: XBOX_DEBUG_PDB 0x833ad310 (old: FUN_00cd3290_class)
     void bhkCharacterPointCollector_reset();
 };
 
 // @fnv 0x00cd3290
 // src: XBOX_PDB 0x00cd3290
 // pdb: bhkCharacterPointCollector::reset | bhkCharacterPointCollector.obj | debug, upstream name already matches, high
-void FUN_00cd3290_class::bhkCharacterPointCollector_reset()
+void bhkCharacterPointCollector_View2::bhkCharacterPointCollector_reset()
 {
     *(float*)((char*)this + 4) = DAT_0104da48;
     *(int*)((char*)this + 0x14) = 0;
@@ -816,17 +829,18 @@ void FUN_00cd3290_class::bhkCharacterPointCollector_reset()
 namespace fnv_00cd7f30 {
 extern "C" void __cdecl _delete(void*, unsigned int);
 
-void __cdecl FUN_00ccdbc0();
+void __cdecl bhkConvexVerticesShape_Destructor();
 
-struct FUN_00cd7f30_class {
-    FUN_00cd7f30_class* __thiscall FUN_00cd7f30(unsigned char flags);
+struct bhkCharControllerShape_View { // src: XBOX_RETAIL_PDB 0x829b25e8 (old: FUN_00cd7f30_class)
+    bhkCharControllerShape_View* __thiscall ScalarDeletingDestructor(unsigned char flags);
 };
 
-// Calls FUN_00ccdbc0, then frees this with _delete when bit 0 of flags is set, and returns this.
+// Calls bhkConvexVerticesShape_Destructor, then frees this with _delete when bit 0 of flags is set, and returns this.
 // @fnv 0x00cd7f30
-FUN_00cd7f30_class* __thiscall FUN_00cd7f30_class::FUN_00cd7f30(unsigned char flags)
+// src: XBOX_RETAIL_PDB 0x829b25e8
+bhkCharControllerShape_View* __thiscall bhkCharControllerShape_View::ScalarDeletingDestructor(unsigned char flags)
 {
-    FUN_00ccdbc0();
+    bhkConvexVerticesShape_Destructor();
     if (flags & 1)
         _delete(this, 0x14);
     return this;
@@ -844,37 +858,37 @@ void __thiscall FUN_00cdea00_cls::hkpRagdollConstraintData_setConeLimitStabiliza
     ((char*)this)[0x116] = (param_2 != 0) * 0x38;
 }
 
-struct FUN_00cdf250_class {
+struct hkMatrix3_View2 { // src: XBOX_DEBUG_PDB 0x833a94b8 (old: FUN_00cdf250_class)
     void __thiscall hkMatrix3_setMul(int* aTb, int bTc);
     void __thiscall hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies(int a);
 };
 
 // @fnv 0x00cdf250
 // src: HAVOK_LIB 0x00cdf250
-void __thiscall FUN_00cdf250_class::hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies(int a)
+void __thiscall hkMatrix3_View2::hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies(int a)
 {
-    ((FUN_00cdf250_class*)((char*)this + 0xb0))->hkMatrix3_setMul((int*)a, (int)((char*)this + 0x20));
+    ((hkMatrix3_View2*)((char*)this + 0xb0))->hkMatrix3_setMul((int*)a, (int)((char*)this + 0x20));
 }
 
 namespace fnv_00cdf7a0 {
-extern int DAT_0102e388;
-extern int DAT_010c82a4;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkpMalleableConstraintData_vftable; // src: EXE 0x010c82a4 (old: DAT_010c82a4)
 
-struct FUN_00cdf7a0Class {
+struct hkpMalleableConstraintData_View8 { // src: XBOX_RETAIL_PDB 0x829ba090 (old: FUN_00cdf7a0Class)
     int m_vtbl;
     int m_auiShapeKeys;
     int m_pAuxiliaryObject;
     hkReferencedObject* m_ref;
-    void UpdateFields_00cdf7a0();
+    void hkpMalleableConstraintData_Destructor();
 };
 // @fnv 0x00cdf7a0
-// src: GUESS 0x00cdf7a0 (confidence: low)
-void FUN_00cdf7a0Class::UpdateFields_00cdf7a0()
+// src: XBOX_RETAIL_PDB 0x829ba090
+void hkpMalleableConstraintData_View8::hkpMalleableConstraintData_Destructor()
 {
     hkReferencedObject* ref = m_ref;
-    *(int*)this = (int)&DAT_010c82a4;
+    *(int*)this = (int)&hkpMalleableConstraintData_vftable;
     ref->removeReference();
-    *(int*)this = (int)&DAT_0102e388;
+    *(int*)this = (int)&hkBaseObject_vftable;
 }
 }  // namespace fnv_00cdf7a0
 
@@ -883,13 +897,14 @@ extern MM g_memoryManager;
 struct FUN_00cc19e0_class {
     void* m_kPointA;
     void* m_p;
-    void* __thiscall FUN_00cc19e0(bool flag);
+    void* __thiscall NiTLargeArray_ScalarDeletingDestructor_8(bool flag);
 };
 // @fnv 0x00cc19e0
-void* __thiscall FUN_00cc19e0_class::FUN_00cc19e0(bool abFree)
+// src: GUESS 0x00cc19e0 (confidence: medium)
+void* __thiscall FUN_00cc19e0_class::NiTLargeArray_ScalarDeletingDestructor_8(bool abFree)
 {
     void* p = m_p;
-    m_kPointA = &DAT_010c9490;
+    m_kPointA = &NiTLargeArray_vftable_8;
     NiFreeAlias(p);
     if (abFree & 1) g_memoryManager.Deallocate(this);
     return this;
@@ -899,10 +914,10 @@ extern int DAT_0126810c;
 extern int DAT_01268238;
 extern int DAT_01268208;
 extern int DAT_012685a0;
-extern int DAT_01030394;
-extern int DAT_0103078c;
-extern int DAT_010306b4;
-extern int DAT_010c4694;
+extern int bhkWorldObject_vftable; // src: EXE 0x01030394 (old: DAT_01030394)
+extern int bhkPhantom_vftable; // src: EXE 0x0103078c (old: DAT_0103078c)
+extern int bhkShapePhantom_vftable; // src: EXE 0x010306b4 (old: DAT_010306b4)
+extern int bhkCachingShapePhantom_vftable; // src: EXE 0x010c4694 (old: DAT_010c4694)
 struct BhkReferenceState {
     BhkReferenceState* Initialize();
     void* m_pVtable;
@@ -912,32 +927,32 @@ struct BhkReferenceState {
     unsigned int m_uiData2;
     unsigned char m_bFlag;
 };
-struct FUN_00cc23c0_class {
+struct bhkCachingShapePhantom_View8 { // src: XBOX_RETAIL_PDB 0x8299aa48 (old: FUN_00cc23c0_class)
     BhkReferenceState* __thiscall InitializeRefObject();
 };
 // Calls Initialize, sets the vtable and clears data fields and a flag, incrementing four global counters along the way.
 // @fnv 0x00cc23c0
 // pdb: bhkCachingShapePhantom::bhkCachingShapePhantom | bhkCachingShapePhantom.obj | retail, call graph, high
-BhkReferenceState* __thiscall FUN_00cc23c0_class::InitializeRefObject()
+BhkReferenceState* __thiscall bhkCachingShapePhantom_View8::InitializeRefObject()
 {
     BhkReferenceState* self = (BhkReferenceState*)this;
     self->Initialize();
-    self->m_pVtable = (void*)&DAT_01030394;
+    self->m_pVtable = (void*)&bhkWorldObject_vftable;
     self->m_uiData1 = 0;
     self->m_uiData2 = 0;
     DAT_0126810c += 1;
-    self->m_pVtable = (void*)&DAT_0103078c;
+    self->m_pVtable = (void*)&bhkPhantom_vftable;
     DAT_01268238 += 1;
-    self->m_pVtable = (void*)&DAT_010306b4;
+    self->m_pVtable = (void*)&bhkShapePhantom_vftable;
     DAT_01268208 += 1;
     self->m_bFlag = 0;
-    self->m_pVtable = (void*)&DAT_010c4694;
+    self->m_pVtable = (void*)&bhkCachingShapePhantom_vftable;
     DAT_012685a0 += 1;
     self->m_bFlag = 0;
     return self;
 }
 
-struct FUN_00cc3d30_class {
+struct bhkDashpotAction_View6 { // src: XBOX_RETAIL_PDB 0x8299c518 (old: FUN_00cc3d30_class)
     void* m_p;
     void* m_pUnk0;
     void* m_pUnk1;
@@ -950,7 +965,7 @@ struct FUN_00cc3d30_class {
 // pdb: bhkDashpotAction::KillCinfo | bhkDashpotAction.obj | retail, object-file gap fill, high
 // pdb params: abCreated
 // pdb locals: pi
-void __thiscall FUN_00cc3d30_class::FreeDataIfRequested(bool abCreated)
+void __thiscall bhkDashpotAction_View6::FreeDataIfRequested(bool abCreated)
 {
     if (abCreated) {
         if (m_pData)
@@ -961,11 +976,12 @@ void __thiscall FUN_00cc3d30_class::FreeDataIfRequested(bool abCreated)
 
 void __fastcall ReleaseConstraint(bhkConstraint* constraint);
 extern int DAT_0126860c;
-struct FUN_00cc66b0 : bhkConstraint {
-    ~FUN_00cc66b0();
+struct bhkRagdollConstraint_View5 : bhkConstraint { // src: EXE 0x010c8bec (old: FUN_00cc66b0)
+    ~bhkRagdollConstraint_View5();
 };
 // @fnv 0x00cc66b0
-FUN_00cc66b0::~FUN_00cc66b0()
+// src: XBOX_RETAIL_PDB 0x8299edd8
+bhkRagdollConstraint_View5::~bhkRagdollConstraint_View5()
 {
     ReleaseConstraint(this);
     --DAT_0126860c;
@@ -976,73 +992,74 @@ extern int DAT_012680f8;
 extern int DAT_01268250;
 extern int DAT_01268274;
 extern int DAT_01268660;
-extern int DAT_01030bf4;
-extern int DAT_01030b0c;
-extern int DAT_01030a24;
-extern int DAT_010ca3f4;
+extern int bhkShape_vftable; // src: EXE 0x01030bf4 (old: DAT_01030bf4)
+extern int bhkSphereRepShape_vftable; // src: EXE 0x01030b0c (old: DAT_01030b0c)
+extern int bhkConvexShape_vftable; // src: EXE 0x01030a24 (old: DAT_01030a24)
+extern int bhkTriangleShape_vftable; // src: EXE 0x010ca3f4 (old: DAT_010ca3f4)
 struct BhkReferenceState {
     BhkReferenceState* __thiscall Initialize();
 };
-struct FUN_00cca950_class {
+struct bhkTriangleShape_View7 { // src: XBOX_RETAIL_PDB 0x829a4150 (old: FUN_00cca950_class)
     void* m_ppVirtualMethodTable;
     unsigned int m_uiRefCount;
     unsigned int m_uiValue1;
     unsigned int m_uiValue2;
     unsigned int m_uiExtra2;
-    FUN_00cca950_class* bhkTriangleShape_bhkTriangleShape();
+    bhkTriangleShape_View7* bhkTriangleShape_bhkTriangleShape();
 };
 // @fnv 0x00cca950
 // src: EXE 0x00cca950
 // pdb: bhkTriangleShape::bhkTriangleShape | bhkTriangleShape.obj | retail, upstream name already matches, high
-FUN_00cca950_class* FUN_00cca950_class::bhkTriangleShape_bhkTriangleShape()
+bhkTriangleShape_View7* bhkTriangleShape_View7::bhkTriangleShape_bhkTriangleShape()
 {
     ((BhkReferenceState*)this)->Initialize();
     m_uiValue2 = 0;
     m_uiExtra2 = 0;
-    m_ppVirtualMethodTable = (void*)&DAT_01030bf4;
+    m_ppVirtualMethodTable = (void*)&bhkShape_vftable;
     ++DAT_012680f8;
-    m_ppVirtualMethodTable = (void*)&DAT_01030b0c;
+    m_ppVirtualMethodTable = (void*)&bhkSphereRepShape_vftable;
     ++DAT_01268274;
-    m_ppVirtualMethodTable = (void*)&DAT_01030a24;
+    m_ppVirtualMethodTable = (void*)&bhkConvexShape_vftable;
     ++DAT_01268250;
-    m_ppVirtualMethodTable = (void*)&DAT_010ca3f4;
+    m_ppVirtualMethodTable = (void*)&bhkTriangleShape_vftable;
     ++DAT_01268660;
     return this;
 }
 }  // namespace fnv_00cca950
 
-extern "C" void __cdecl FUN_00d54e60();
+extern "C" void __cdecl bhkHeightFieldShape_Destructor();
 extern "C" void __cdecl _delete(void*, int);
-extern int DAT_010ca4dc;
+extern int bhkPlaneShape_vftable; // src: EXE 0x010ca4dc (old: DAT_010ca4dc)
 extern int DAT_0126866c;
 
-struct FUN_00ccb180_class {
+struct bhkPlaneShape_View6 { // src: XBOX_RETAIL_PDB 0x829a4bf0 (old: FUN_00ccb180_class)
     int* m_p;
-    FUN_00ccb180_class* __thiscall FUN_00ccb180(int flag);
+    bhkPlaneShape_View6* __thiscall ScalarDeletingDestructor(int flag);
 };
 
-// Resets m_p to DAT_010ca4dc, decrements DAT_0126866c, calls FUN_00d54e60, and deletes this when flag bit 0 is set.
+// Resets m_p to bhkPlaneShape_vftable, decrements DAT_0126866c, calls bhkHeightFieldShape_Destructor, and deletes this when flag bit 0 is set.
 // @fnv 0x00ccb180
+// src: XBOX_RETAIL_PDB 0x829a4bf0
 // pdb: bhkPlaneShape::~bhkPlaneShape | bhkPlaneShape.obj | debug, object-file run extension, low
-FUN_00ccb180_class* __thiscall FUN_00ccb180_class::FUN_00ccb180(int flag)
+bhkPlaneShape_View6* __thiscall bhkPlaneShape_View6::ScalarDeletingDestructor(int flag)
 {
-    m_p = &DAT_010ca4dc;
+    m_p = &bhkPlaneShape_vftable;
     --DAT_0126866c;
-    FUN_00d54e60();
+    bhkHeightFieldShape_Destructor();
     if (flag & 1)
         _delete(this, 20);
     return this;
 }
 
 namespace fnv_00ccd100 {
-extern int DAT_01030a24;
-extern int DAT_01030b0c;
-extern int DAT_01030bf4;
-extern int DAT_010ca834;
+extern int bhkConvexShape_vftable; // src: EXE 0x01030a24 (old: DAT_01030a24)
+extern int bhkSphereRepShape_vftable; // src: EXE 0x01030b0c (old: DAT_01030b0c)
+extern int bhkShape_vftable; // src: EXE 0x01030bf4 (old: DAT_01030bf4)
+extern int bhkCylinderShape_vftable; // src: EXE 0x010ca834 (old: DAT_010ca834)
 extern int DAT_012680f8;
 extern int DAT_01268250;
 extern int DAT_01268274;
-extern int DAT_0126868c;
+extern int bhkCylinderShape_iCount; // src: XBOX_RETAIL_PDB 0x830fed58 (confidence: medium) (old: DAT_0126868c)
 struct BhkReferenceState {
     void* m_pVtable;
     int m_iRefCount;
@@ -1063,14 +1080,14 @@ BhkReferenceState* __thiscall BhkReferenceState::bhkCylinderShape_ctor()
     Initialize();
     m_iUnk2 = 0;
     m_iUnk3 = 0;
-    m_pVtable = &DAT_01030bf4;
+    m_pVtable = &bhkShape_vftable;
     ++DAT_012680f8;
-    m_pVtable = &DAT_01030b0c;
+    m_pVtable = &bhkSphereRepShape_vftable;
     ++DAT_01268274;
-    m_pVtable = &DAT_01030a24;
+    m_pVtable = &bhkConvexShape_vftable;
     ++DAT_01268250;
-    m_pVtable = &DAT_010ca834;
-    ++DAT_0126868c;
+    m_pVtable = &bhkCylinderShape_vftable;
+    ++bhkCylinderShape_iCount;
     return this;
 }
 }  // namespace fnv_00ccd100
@@ -1088,28 +1105,28 @@ extern int DAT_012680f8;
 extern int DAT_01268274;
 extern int DAT_01268250;
 extern int DAT_012686ac;
-extern int DAT_01030bf4;
-extern int DAT_01030b0c;
-extern int DAT_01030a24;
-extern int DAT_010caa0c;
-struct FUN_00cce990_shell : BhkReferenceState {
+extern int bhkShape_vftable; // src: EXE 0x01030bf4 (old: DAT_01030bf4)
+extern int bhkSphereRepShape_vftable; // src: EXE 0x01030b0c (old: DAT_01030b0c)
+extern int bhkConvexShape_vftable; // src: EXE 0x01030a24 (old: DAT_01030a24)
+extern int bhkConvexTransformShape_vftable; // src: EXE 0x010caa0c (old: DAT_010caa0c)
+struct bhkConvexTransformShape_View8 : BhkReferenceState { // src: XBOX_RETAIL_PDB 0x829a7eb8 (old: FUN_00cce990_shell)
     BhkReferenceState* bhkConvexTransformShape_ctor();
 };
 // @fnv 0x00cce990
 // src: XBOX_RETAIL_PDB 0x00cce990
 // pdb: bhkConvexTransformShape::bhkConvexTransformShape | bhkConvexTransformShape.obj | retail, call graph, high
-BhkReferenceState* FUN_00cce990_shell::bhkConvexTransformShape_ctor()
+BhkReferenceState* bhkConvexTransformShape_View8::bhkConvexTransformShape_ctor()
 {
     Initialize();
     m_iUnk = 0;
     m_iUnk2 = 0;
-    m_ppVirtualMethodTable = (void*)&DAT_01030bf4;
+    m_ppVirtualMethodTable = (void*)&bhkShape_vftable;
     DAT_012680f8 += 1;
-    m_ppVirtualMethodTable = (void*)&DAT_01030b0c;
+    m_ppVirtualMethodTable = (void*)&bhkSphereRepShape_vftable;
     DAT_01268274 += 1;
-    m_ppVirtualMethodTable = (void*)&DAT_01030a24;
+    m_ppVirtualMethodTable = (void*)&bhkConvexShape_vftable;
     DAT_01268250 += 1;
-    m_ppVirtualMethodTable = (void*)&DAT_010caa0c;
+    m_ppVirtualMethodTable = (void*)&bhkConvexTransformShape_vftable;
     DAT_012686ac += 1;
     return this;
 }
@@ -1119,11 +1136,11 @@ namespace fnv_00ccf7c0 {
 extern int DAT_012680f8;
 extern int DAT_01268250;
 extern int DAT_01268274;
-extern int DAT_012686c0;
-extern int DAT_01030bf4;
-extern int DAT_01030b0c;
-extern int DAT_01030a24;
-extern int DAT_010cabdc;
+extern int bhkConvexListShape_iCount; // src: XBOX_RETAIL_PDB 0x830fed8c (confidence: medium) (old: DAT_012686c0)
+extern int bhkShape_vftable; // src: EXE 0x01030bf4 (old: DAT_01030bf4)
+extern int bhkSphereRepShape_vftable; // src: EXE 0x01030b0c (old: DAT_01030b0c)
+extern int bhkConvexShape_vftable; // src: EXE 0x01030a24 (old: DAT_01030a24)
+extern int bhkConvexListShape_vftable; // src: EXE 0x010cabdc (old: DAT_010cabdc)
 struct BhkReferenceState {
     BhkReferenceState* __thiscall Initialize();
     void* m_pVtable;
@@ -1132,26 +1149,26 @@ struct BhkReferenceState {
     int m_iUnk2;
     int m_iUnk3;
 };
-struct FUN_00ccf7c0_class : BhkReferenceState {
-    FUN_00ccf7c0_class* bhkConvexListShape_bhkConvexListShape();
+struct bhkConvexListShape_View8 : BhkReferenceState { // src: XBOX_RETAIL_PDB 0x829a8d98 (old: FUN_00ccf7c0_class)
+    bhkConvexListShape_View8* bhkConvexListShape_bhkConvexListShape();
 };
 // Calls Initialize, zeroes m_iUnk2 and m_iUnk3, sets m_pVtable through four vtable assignments and increments four counters, then returns this.
 // @fnv 0x00ccf7c0
 // src: EXE 0x00ccf7c0
 // pdb: bhkConvexListShape::bhkConvexListShape | bhkConvexListShape.obj | retail, upstream name already matches, high
-FUN_00ccf7c0_class* FUN_00ccf7c0_class::bhkConvexListShape_bhkConvexListShape()
+bhkConvexListShape_View8* bhkConvexListShape_View8::bhkConvexListShape_bhkConvexListShape()
 {
     Initialize();
     m_iUnk2 = 0;
     m_iUnk3 = 0;
-    m_pVtable = (void*)&DAT_01030bf4;
+    m_pVtable = (void*)&bhkShape_vftable;
     ++DAT_012680f8;
-    m_pVtable = (void*)&DAT_01030b0c;
+    m_pVtable = (void*)&bhkSphereRepShape_vftable;
     ++DAT_01268274;
-    m_pVtable = (void*)&DAT_01030a24;
+    m_pVtable = (void*)&bhkConvexShape_vftable;
     ++DAT_01268250;
-    m_pVtable = (void*)&DAT_010cabdc;
-    ++DAT_012686c0;
+    m_pVtable = (void*)&bhkConvexListShape_vftable;
+    ++bhkConvexListShape_iCount;
     return this;
 }
 }  // namespace fnv_00ccf7c0
@@ -1159,7 +1176,7 @@ FUN_00ccf7c0_class* FUN_00ccf7c0_class::bhkConvexListShape_bhkConvexListShape()
 void __cdecl bhkConvexListShape_AddbhkShapeRef();
 void __cdecl bhkConvexListShape_RembhkShapeRef();
 struct H_00c8c810 { void __thiscall bhkShape_Link(bool); };
-struct FUN_00ccfe20_class {
+struct bhkConvexListShape_View13 { // src: XBOX_RETAIL_PDB 0x829a95e0 (old: FUN_00ccfe20_class)
     void __thiscall bhkConvexListShape_Link(bool abAttach);
 };
 // Calls IncRefCountAllEntries when a is true, otherwise ReleaseAllNodes, then forwards a to FUN_00c84e50 on this.
@@ -1167,7 +1184,7 @@ struct FUN_00ccfe20_class {
 // src: XBOX_PDB 0x00ccfe20
 // pdb: bhkConvexListShape::Link | bhkConvexListShape.obj | retail, upstream name already matches, high
 // pdb params: abAttach
-void __thiscall FUN_00ccfe20_class::bhkConvexListShape_Link(bool abAttach)
+void __thiscall bhkConvexListShape_View13::bhkConvexListShape_Link(bool abAttach)
 {
     if (abAttach)
         bhkConvexListShape_AddbhkShapeRef();
@@ -1203,13 +1220,13 @@ void __stdcall hkpRagdollConstraintData_setConeMotor(int motor)
     SetContactNormal(2, motor);
 }
 
-struct FUN_00cdf290_cls {
+struct hkpRagdollConstraintData_View9 { // src: XBOX_RETAIL_PDB 0x829b9778 (old: FUN_00cdf290_cls)
     void __thiscall SetFlagAndClearFloats(int a, char b);
 };
 
 // Stores b at offset 0xa2 and its inverse at 0xf2, then zeroes twelve floats at the object reached via a+0x30 when present.
 // @fnv 0x00cdf290
-void __thiscall FUN_00cdf290_cls::SetFlagAndClearFloats(int a, char b)
+void __thiscall hkpRagdollConstraintData_View9::SetFlagAndClearFloats(int a, char b)
 {
     ((char*)this)[0xa2] = b;
     ((char*)this)[0xf2] = !b;
@@ -1253,7 +1270,7 @@ namespace fnv_00ccb1b0 {
 struct MyObj {
     void bhkShape_CopyCinfo(void*);
 };
-struct FUN_00ccb1b0_class {
+struct bhkPlaneShape_View7 { // src: XBOX_RETAIL_PDB 0x829a4c60 (old: FUN_00ccb1b0_class)
     void bhkPlaneShape_CopyCinfo(void* arInfo);
 };
 // @fnv 0x00ccb1b0
@@ -1261,7 +1278,7 @@ struct FUN_00ccb1b0_class {
 // pdb: bhkPlaneShape::CopyCinfo | bhkPlaneShape.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: ps
-void FUN_00ccb1b0_class::bhkPlaneShape_CopyCinfo(void* arInfo)
+void bhkPlaneShape_View7::bhkPlaneShape_CopyCinfo(void* arInfo)
 {
     ((MyObj*)this)->bhkShape_CopyCinfo(arInfo);
     if (this && *(void**)((char*)this + 8)) {
@@ -1275,29 +1292,29 @@ void FUN_00ccb1b0_class::bhkPlaneShape_CopyCinfo(void* arInfo)
 }  // namespace fnv_00ccb1b0
 
 extern int _data_011c16bc;
-struct FUN_00cce990 {
+struct bhkConvexTransformShape_View7 { // src: XBOX_RETAIL_PDB 0x829a7eb8 (old: FUN_00cce990)
     void* m_p;
     unsigned int m_uiRefCount;
     unsigned int m_uiValue1;
     unsigned int m_uiData1;
     unsigned int m_uiData2;
-    FUN_00cce990();
+    bhkConvexTransformShape_View7();
     static void* __cdecl operator new(unsigned int size);
 };
 struct FadeNodeState {
     static void* __cdecl operator new(unsigned int size);
 };
-// Allocates and returns a new FUN_00cce990 object via its operator new.
+// Allocates and returns a new bhkConvexTransformShape_View7 object via its operator new.
 // @fnv 0x00ccea70
 // src: EXE 0x00ccea70
 // pdb: bhkConvexTransformShape::CreateObject | bhkConvexTransformShape.obj | retail, upstream name already matches, high
-FUN_00cce990* __stdcall bhkConvexTransformShape_CreateObject()
+bhkConvexTransformShape_View7* __stdcall bhkConvexTransformShape_CreateObject()
 {
-    return new FUN_00cce990;
+    return new bhkConvexTransformShape_View7;
 }
 
-struct FUN_00ccf060_stub { void __thiscall ReleaseActiveResource(); };
-struct FUN_00ccf100_class : H_00c8c810 {
+struct bhkConvexTransformShape_View10 { void __thiscall ReleaseActiveResource(); };
+struct bhkConvexTransformShape_View11 : H_00c8c810 { // src: XBOX_RETAIL_PDB 0x829a8780 (old: FUN_00ccf100_class)
     void* m_pVtable;
     unsigned int m_uiRefCount;
     void* m_pData;
@@ -1308,7 +1325,7 @@ struct FUN_00ccf100_class : H_00c8c810 {
 // src: XBOX_PDB 0x00ccf100
 // pdb: bhkConvexTransformShape::Link | bhkConvexTransformShape.obj | retail, upstream name already matches, high
 // pdb params: abAttach
-void FUN_00ccf100_class::bhkConvexTransformShape_Link(bool abAttach)
+void bhkConvexTransformShape_View11::bhkConvexTransformShape_Link(bool abAttach)
 {
     if (abAttach) {
         if (this && m_pData) {
@@ -1323,15 +1340,15 @@ void FUN_00ccf100_class::bhkConvexTransformShape_Link(bool abAttach)
             }
         }
     } else {
-        ((FUN_00ccf060_stub*)this)->ReleaseActiveResource();
+        ((bhkConvexTransformShape_View10*)this)->ReleaseActiveResource();
     }
     bhkShape_Link(abAttach);
 }
 
-extern int DAT_0102016c;
-extern int DAT_010c5ef4;
-extern int DAT_010c955c;
-extern int DAT_01268154;
+extern int bhkAction_vftable; // src: EXE 0x0102016c (old: DAT_0102016c)
+extern int bhkBinaryAction_vftable; // src: EXE 0x010c5ef4 (old: DAT_010c5ef4)
+extern int bhkSpringAction_vftable; // src: EXE 0x010c955c (old: DAT_010c955c)
+extern int bhkAction_iCount; // src: XBOX_RETAIL_PDB 0x830fe938 (confidence: medium) (old: DAT_01268154)
 extern int DAT_01268194;
 extern int DAT_012685ac;
 
@@ -1353,12 +1370,12 @@ struct DerivedStandin : A51BF0Base, S_00cb79d0_Base {
         : S_00cb79d0_Base()
     {
         unsigned int count = 1;
-        m_pVtable = reinterpret_cast<void*>(&DAT_0102016c);
+        m_pVtable = reinterpret_cast<void*>(&bhkAction_vftable);
         m_uiField3 = 0;
-        DAT_01268154 += count;
-        m_pVtable = reinterpret_cast<void*>(&DAT_010c5ef4);
+        bhkAction_iCount += count;
+        m_pVtable = reinterpret_cast<void*>(&bhkBinaryAction_vftable);
         DAT_01268194 += count;
-        m_pVtable = reinterpret_cast<void*>(&DAT_010c955c);
+        m_pVtable = reinterpret_cast<void*>(&bhkSpringAction_vftable);
         DAT_012685ac += count;
     }
 };
@@ -1371,34 +1388,36 @@ void* CreateDerivedStandin()
     return new DerivedStandin;
 }
 
-struct FUN_00cc4180_Class {
-    void __thiscall FUN_00cc4180();
-    void* __thiscall FUN_00cc4200(int flag);
+struct bhkAngularDashpotAction_View2 { // src: XBOX_DEBUG_PDB 0x833839d8 (old: FUN_00cc4180_Class)
+    void __thiscall bhkAngularDashpotAction_Destructor();
+    void* __thiscall ScalarDeletingDestructor(int flag);
 };
 // @fnv 0x00cc4200
-void* FUN_00cc4180_Class::FUN_00cc4200(int flag)
+// src: XBOX_RETAIL_PDB 0x8299c8e8
+void* bhkAngularDashpotAction_View2::ScalarDeletingDestructor(int flag)
 {
-    FUN_00cc4180();
+    bhkAngularDashpotAction_Destructor();
     if (flag & 1)
         _delete(this, 16);
     return this;
 }
 
-struct FUN_00cc47f0_t {
-    void __thiscall FUN_00cc47f0();
-    FUN_00cc47f0_t* __thiscall FUN_00cc48e0(int a);
+struct bhkBreakableConstraint_View2 { // src: XBOX_DEBUG_PDB 0x83384c48 (old: FUN_00cc47f0_t)
+    void __thiscall bhkBreakableConstraint_Destructor();
+    bhkBreakableConstraint_View2* __thiscall ScalarDeletingDestructor(int a);
 };
-// Calls FUN_00cc47f0, then deletes this with size 0x10 when bit 0 of a is set, and returns this.
+// Calls bhkBreakableConstraint_Destructor, then deletes this with size 0x10 when bit 0 of a is set, and returns this.
 // @fnv 0x00cc48e0
-FUN_00cc47f0_t* __thiscall FUN_00cc47f0_t::FUN_00cc48e0(int aiFlags)
+// src: XBOX_RETAIL_PDB 0x8299d0c8
+bhkBreakableConstraint_View2* __thiscall bhkBreakableConstraint_View2::ScalarDeletingDestructor(int aiFlags)
 {
-    FUN_00cc47f0();
+    bhkBreakableConstraint_Destructor();
     if (aiFlags & 1)
         _delete(this, 0x10);
     return this;
 }
 
-extern int DAT_010c99e0;
+extern int hkBreakableConstraintCinfo_vftable; // src: EXE 0x010c99e0 (old: DAT_010c99e0)
 struct FUN_00cc4990 {
     void* m_pVtable;
     unsigned int m_uiRefCount;
@@ -1414,13 +1433,13 @@ FUN_00cc4990::FUN_00cc4990()
     m_uiValue1 = 1;
     m_uiData1 = 0;
     m_uiData2 = 0;
-    m_pVtable = &DAT_010c99e0;
+    m_pVtable = &hkBreakableConstraintCinfo_vftable;
 }
 
 namespace fnv_00cc5130 {
-extern int DAT_0108febc;
-extern int DAT_01268188;
-extern int DAT_010c9a14;
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
+extern int bhkWheelConstraint_vftable; // src: EXE 0x010c9a14 (old: DAT_010c9a14)
 extern int DAT_012685e8;
 
 struct A51BF0Base {
@@ -1439,23 +1458,24 @@ struct Derived5130 : S_00cb79d0_Base {
 
     Derived5130()
     {
-        m_p = &DAT_0108febc;
+        m_p = &bhkConstraint_vftable;
         m_cByteAtOffset3 = 0;
-        ++DAT_01268188;
-        m_p = &DAT_010c9a14;
+        ++bhkConstraint_iCount;
+        m_p = &bhkWheelConstraint_vftable;
         ++DAT_012685e8;
     }
 };
 
 // Allocates and constructs a Derived5130 object, returning the new instance.
 // @fnv 0x00cc5130
-void* CreateDerived5130()
+// src: XBOX_RETAIL_PDB 0x8299d8c8
+void* bhkWheelConstraint_CreateObject()
 {
     return new Derived5130;
 }
 }  // namespace fnv_00cc5130
 
-extern int DAT_010c9af0;
+extern int hkWheelConstraintCinfo_vftable; // src: EXE 0x010c9af0 (old: DAT_010c9af0)
 
 struct FUN_00cc51c0 {
     void* m_pVtable;
@@ -1473,27 +1493,28 @@ FUN_00cc51c0::FUN_00cc51c0()
     m_uiValue1 = 1;
     m_uiData1 = 0;
     m_uiData2 = 0;
-    m_pVtable = &DAT_010c9af0;
+    m_pVtable = &hkWheelConstraintCinfo_vftable;
 }
 
-struct FUN_00cc5f10_Class {
-    void __thiscall FUN_00cc5e60();
-    FUN_00cc5f10_Class* __thiscall FUN_00cc5f10(unsigned int flag);
+struct bhkRagdollLimitsConstraint_View { // src: XBOX_DEBUG_PDB 0x83386da0 (old: FUN_00cc5f10_Class)
+    void __thiscall bhkRagdollLimitsConstraint_Destructor();
+    bhkRagdollLimitsConstraint_View* __thiscall ScalarDeletingDestructor(unsigned int flag);
 };
 
 // @fnv 0x00cc5f10
-FUN_00cc5f10_Class* FUN_00cc5f10_Class::FUN_00cc5f10(unsigned int flag)
+// src: XBOX_RETAIL_PDB 0x8299e5c0
+bhkRagdollLimitsConstraint_View* bhkRagdollLimitsConstraint_View::ScalarDeletingDestructor(unsigned int flag)
 {
-    FUN_00cc5e60();
+    bhkRagdollLimitsConstraint_Destructor();
     if (flag & 1)
         _delete(this, 0x10);
     return this;
 }
 
 namespace fnv_00cc60b0 {
-extern int DAT_0108febc;
-extern int DAT_010c9b0c;
-extern int DAT_01268188;
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkRagdollLimitsConstraint_vftable; // src: EXE 0x010c9b0c (old: DAT_010c9b0c)
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
 extern int DAT_01268600;
 
 struct A51BF0Base {
@@ -1516,10 +1537,10 @@ struct FUN_cc60b0_object : S_00cb79d0_Base {
 FUN_cc60b0_object::FUN_cc60b0_object()
     : S_00cb79d0_Base()
 {
-    m_pVtable = &DAT_0108febc;
+    m_pVtable = &bhkConstraint_vftable;
     m_uiCurrentValue = 0;
-    ++DAT_01268188;
-    m_pVtable = &DAT_010c9b0c;
+    ++bhkConstraint_iCount;
+    m_pVtable = &bhkRagdollLimitsConstraint_vftable;
     ++DAT_01268600;
 }
 
@@ -1536,7 +1557,7 @@ void* __cdecl bhkRagdollLimitsConstraint_CreateObject()
 
 NiPoint3& __cdecl HK2NINS(NiPoint3& arNiP, hkVector4 const& arhkV);
 
-char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
+char* __cdecl NiGetViewerString_9(char const* name, float value);
 
 extern double const DAT_0102f248;
 
@@ -1562,7 +1583,7 @@ struct FUN_00cc7090_Constraint {
     float m_fPlaneMaxAngle;
 };
 
-struct FUN_00cc7090_class {
+struct hkRagdollConstraintCinfo_View { // src: XBOX_RETAIL_PDB 0x8299f810 (old: FUN_00cc7090_class)
     void* m_pVtable;
     FUN_00cc7090_Constraint* m_pConstraint;
 
@@ -1574,7 +1595,7 @@ struct FUN_00cc7090_class {
 // pdb: hkRagdollConstraintCinfo::GetViewerStrings | bhkRagdollConstraint.obj | retail, object-file run extension, high
 // pdb params: apStrings
 // pdb locals: pd, pnt
-void FUN_00cc7090_class::AppendConstraintParams(StrArr* apStrings)
+void hkRagdollConstraintCinfo_View::AppendConstraintParams(StrArr* apStrings)
 {
     this->hkConstraintCinfo_GetViewerStrings(apStrings);
 
@@ -1664,7 +1685,7 @@ void FUN_00cc7090_class::AppendConstraintParams(StrArr* apStrings)
         char* value;
         unsigned int index;
 
-        value = NiGetViewerString_00a7d550("ConeMinAngle", constraint->m_fConeMinAngle * DAT_0102f248);
+        value = NiGetViewerString_9("ConeMinAngle", constraint->m_fConeMinAngle * DAT_0102f248);
         index = apStrings->m_usSize;
         if (index >= apStrings->m_usMaxSize)
             apStrings->SetSize(apStrings->m_usGrowBy + index);
@@ -1675,7 +1696,7 @@ void FUN_00cc7090_class::AppendConstraintParams(StrArr* apStrings)
         char* value;
         unsigned int index;
 
-        value = NiGetViewerString_00a7d550("PlaneMinAngle", constraint->m_fPlaneMinAngle * DAT_0102f248);
+        value = NiGetViewerString_9("PlaneMinAngle", constraint->m_fPlaneMinAngle * DAT_0102f248);
         index = apStrings->m_usSize;
         if (index >= apStrings->m_usMaxSize)
             apStrings->SetSize(apStrings->m_usGrowBy + index);
@@ -1686,7 +1707,7 @@ void FUN_00cc7090_class::AppendConstraintParams(StrArr* apStrings)
         char* value;
         unsigned int index;
 
-        value = NiGetViewerString_00a7d550("PlaneMaxAngle", constraint->m_fPlaneMaxAngle * DAT_0102f248);
+        value = NiGetViewerString_9("PlaneMaxAngle", constraint->m_fPlaneMaxAngle * DAT_0102f248);
         index = apStrings->m_usSize;
         if (index >= apStrings->m_usMaxSize)
             apStrings->SetSize(apStrings->m_usGrowBy + index);
@@ -1697,7 +1718,7 @@ void FUN_00cc7090_class::AppendConstraintParams(StrArr* apStrings)
         char* value;
         unsigned int index;
 
-        value = NiGetViewerString_00a7d550("TwistMinAngle", constraint->m_fTwistMinAngle * DAT_0102f248);
+        value = NiGetViewerString_9("TwistMinAngle", constraint->m_fTwistMinAngle * DAT_0102f248);
         index = apStrings->m_usSize;
         if (index >= apStrings->m_usMaxSize)
             apStrings->SetSize(apStrings->m_usGrowBy + index);
@@ -1708,7 +1729,7 @@ void FUN_00cc7090_class::AppendConstraintParams(StrArr* apStrings)
         char* value;
         unsigned int index;
 
-        value = NiGetViewerString_00a7d550("TwistMaxAngle", constraint->m_fTwistMaxAngle * DAT_0102f248);
+        value = NiGetViewerString_9("TwistMaxAngle", constraint->m_fTwistMaxAngle * DAT_0102f248);
         index = apStrings->m_usSize;
         if (index >= apStrings->m_usMaxSize)
             apStrings->SetSize(apStrings->m_usGrowBy + index);
@@ -1719,7 +1740,7 @@ void FUN_00cc7090_class::AppendConstraintParams(StrArr* apStrings)
         char* value;
         unsigned int index;
 
-        value = NiGetViewerString_00a7d550("MaxFrictionTrq", constraint->m_fMaxFrictionTrq);
+        value = NiGetViewerString_9("MaxFrictionTrq", constraint->m_fMaxFrictionTrq);
         index = apStrings->m_usSize;
         if (index >= apStrings->m_usMaxSize)
             apStrings->SetSize(apStrings->m_usGrowBy + index);
@@ -1732,10 +1753,10 @@ struct A51BF0Base {
     static void* __cdecl operator new(unsigned int size);
 };
 
-extern int DAT_0108febc;
-extern int DAT_010c9c84;
-extern int DAT_01268188;
-extern int DAT_01268618;
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkPrismaticConstraint_vftable; // src: EXE 0x010c9c84 (old: DAT_010c9c84)
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
+extern int bhkPrismaticConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830fecd4 (confidence: medium) (old: DAT_01268618)
 
 struct S_00cb79d0_Base : A51BF0Base {
     void* m_pVtable;
@@ -1749,11 +1770,11 @@ struct S_00cb79d0_Base : A51BF0Base {
 struct Object_00cc7500 : S_00cb79d0_Base {
     Object_00cc7500()
     {
-        m_pVtable = reinterpret_cast<void*>(&DAT_0108febc);
+        m_pVtable = reinterpret_cast<void*>(&bhkConstraint_vftable);
         m_uiField3 = 0;
-        ++DAT_01268188;
-        m_pVtable = reinterpret_cast<void*>(&DAT_010c9c84);
-        ++DAT_01268618;
+        ++bhkConstraint_iCount;
+        m_pVtable = reinterpret_cast<void*>(&bhkPrismaticConstraint_vftable);
+        ++bhkPrismaticConstraint_iCount;
     }
 };
 
@@ -1767,7 +1788,7 @@ Object_00cc7500* bhkPrismaticConstraint_CreateObject()
 }
 }  // namespace fnv_00cc7500
 
-extern int DAT_010c9d60;
+extern int hkPrismaticConstraintCinfo_vftable; // src: EXE 0x010c9d60 (old: DAT_010c9d60)
 struct FUN_00cc7590 {
     void* m_pVtable;
     int m_iRefCount;
@@ -1783,25 +1804,26 @@ FUN_00cc7590::FUN_00cc7590()
     m_iData1 = 1;
     m_iData2 = 0;
     m_iData3 = 0;
-    m_pVtable = (void*)&DAT_010c9d60;
+    m_pVtable = (void*)&hkPrismaticConstraintCinfo_vftable;
 }
 
 extern "C" void __cdecl _delete(void* p, int flags);
-extern "C" void __cdecl FUN_00d50020();
-struct FUN_00cc7da0_shell {
-    FUN_00cc7da0_shell* FUN_00cc7da0(int flags);
+extern "C" void __cdecl bhkGenericConstraint_Destructor();
+struct bhkGenericConstraint_View3 { // src: XBOX_RETAIL_PDB 0x829a0620 (old: FUN_00cc7da0_shell)
+    bhkGenericConstraint_View3* ScalarDeletingDestructor(int flags);
 };
-// Calls FUN_00d50020, then frees this with _delete when flags has bit 0 set, and returns this.
+// Calls bhkGenericConstraint_Destructor, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00cc7da0
-FUN_00cc7da0_shell* FUN_00cc7da0_shell::FUN_00cc7da0(int flags)
+// src: XBOX_RETAIL_PDB 0x829a0620
+bhkGenericConstraint_View3* bhkGenericConstraint_View3::ScalarDeletingDestructor(int flags)
 {
-    FUN_00d50020();
+    bhkGenericConstraint_Destructor();
     if (flags & 1)
         _delete(this, 0x10);
     return this;
 }
 
-extern int DAT_010c9f38;
+extern int hkGenericConstraintCinfo_vftable; // src: EXE 0x010c9f38 (old: DAT_010c9f38)
 struct FUN_00cc7f10 {
     int* m_pVTable;
     unsigned int m_uiRefCount;
@@ -1817,13 +1839,13 @@ FUN_00cc7f10::FUN_00cc7f10()
     m_uiValue1 = 1;
     m_uiData1 = 0;
     m_uiData2 = 0;
-    m_pVTable = &DAT_010c9f38;
+    m_pVTable = &hkGenericConstraintCinfo_vftable;
 }
 
 namespace fnv_00cc8520 {
-extern int DAT_0108febc;
-extern int DAT_010c9f74;
-extern int DAT_01268188;
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkHingeLimitsConstraint_vftable; // src: EXE 0x010c9f74 (old: DAT_010c9f74)
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
 extern int DAT_01268630;
 
 struct A51BF0Base {
@@ -1841,11 +1863,11 @@ struct Object_00cc8520 : S_00cb79d0_Base {
     int m_iValue;
 
     Object_00cc8520()
-        : m_pVtable(&DAT_0108febc),
+        : m_pVtable(&bhkConstraint_vftable),
           m_iValue(0)
     {
-        ++DAT_01268188;
-        m_pVtable = &DAT_010c9f74;
+        ++bhkConstraint_iCount;
+        m_pVtable = &bhkHingeLimitsConstraint_vftable;
         ++DAT_01268630;
     }
 };
@@ -1863,12 +1885,13 @@ void* bhkHingeLimitsConstraint_CreateObject()
 struct FUN_00cc94b0_Class {
     void __thiscall FreeSpawnedStorage();
 };
-struct FUN_00cc9540_Class : FUN_00cc94b0_Class {
-    FUN_00cc9540_Class* __thiscall FUN_00cc9540(char flag);
+struct hkBallSocketChainCinfo_View : FUN_00cc94b0_Class { // src: XBOX_RETAIL_PDB 0x829a1d60 (confidence: medium) (old: FUN_00cc9540_Class)
+    hkBallSocketChainCinfo_View* __thiscall hkBallSocketChainCinfo_ScalarDeletingDestructor(char flag);
 };
 
 // @fnv 0x00cc9540
-FUN_00cc9540_Class* FUN_00cc9540_Class::FUN_00cc9540(char flag)
+// src: XBOX_RETAIL_PDB 0x829a1d60 (confidence: medium)
+hkBallSocketChainCinfo_View* hkBallSocketChainCinfo_View::hkBallSocketChainCinfo_ScalarDeletingDestructor(char flag)
 {
     FUN_00cc94b0_Class::FreeSpawnedStorage();
     if (flag & 1)
@@ -1878,11 +1901,11 @@ FUN_00cc9540_Class* FUN_00cc9540_Class::FUN_00cc9540(char flag)
 
 namespace fnv_00cc9e60 {
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_01030bf4;
-extern int _DAT_0104dbac;
-extern int DAT_010ca24c;
+extern int bhkShape_vftable; // src: EXE 0x01030bf4 (old: DAT_01030bf4)
+extern int bhkBvTreeShape_vftable; // src: EXE 0x0104dbac (old: _DAT_0104dbac)
+extern int bhkMoppBvTreeShape_vftable; // src: EXE 0x010ca24c (old: DAT_010ca24c)
 extern int DAT_012680f8;
-extern int _DAT_012682cc;
+extern int bhkBvTreeShape_iCount_View; // src: XBOX_RETAIL_PDB 0x830fea60 (confidence: medium) (old: _DAT_012682cc)
 extern int DAT_01268654;
 }
 
@@ -1890,14 +1913,14 @@ inline bhkShape::bhkShape()
 {
     m_0c = 0;
     eMaterial = 0;
-    *reinterpret_cast<void**>(this) = &fnv_00cc9e60::DAT_01030bf4;
+    *reinterpret_cast<void**>(this) = &fnv_00cc9e60::bhkShape_vftable;
     ++fnv_00cc9e60::DAT_012680f8;
 }
 inline bhkBvTreeShape::bhkBvTreeShape()
 {
-    *reinterpret_cast<void**>(this) = &fnv_00cc9e60::_DAT_0104dbac;
-    ++fnv_00cc9e60::_DAT_012682cc;
-    *reinterpret_cast<void**>(this) = &fnv_00cc9e60::DAT_010ca24c;
+    *reinterpret_cast<void**>(this) = &fnv_00cc9e60::bhkBvTreeShape_vftable;
+    ++fnv_00cc9e60::bhkBvTreeShape_iCount_View;
+    *reinterpret_cast<void**>(this) = &fnv_00cc9e60::bhkMoppBvTreeShape_vftable;
     ++fnv_00cc9e60::DAT_01268654;
 }
 namespace fnv_00cc9e60 {
@@ -1910,26 +1933,26 @@ bhkBvTreeShape* CreateBhkBvTreeShape()
 }
 }  // namespace fnv_00cc9e60
 
-struct FUN_00cca8d0_shell {
-    void __thiscall FUN_00cca8d0();
+struct bhkTriangleShape_View6 { // src: XBOX_DEBUG_PDB 0x8338d9c8 (old: FUN_00cca8d0_shell)
+    void __thiscall bhkTriangleShape_Destructor();
 };
 
-struct FUN_00cca9a0_class : FUN_00cca8d0_shell {
-    FUN_00cca8d0_shell* __thiscall DestroyOrDelete(int flags);
+struct bhkTriangleShape_View8 : bhkTriangleShape_View6 { // src: XBOX_RETAIL_PDB 0x829a41b8 (old: FUN_00cca9a0_class)
+    bhkTriangleShape_View6* __thiscall DestroyOrDelete(int flags);
 };
 
 // @fnv 0x00cca9a0
 // pdb: bhkTriangleShape::GetCinfo | bhkTriangleShape.obj | debug, object-file run extension, low
 // pdb locals: bc
-FUN_00cca8d0_shell* FUN_00cca9a0_class::DestroyOrDelete(int flags)
+bhkTriangleShape_View6* bhkTriangleShape_View8::DestroyOrDelete(int flags)
 {
-    FUN_00cca8d0();
+    bhkTriangleShape_Destructor();
     if (flags & 1)
         _delete(this, 0x14);
     return this;
 }
 
-struct FUN_00cca9c0_class {
+struct hkTriangleShapeCinfo { // src: XBOX_DEBUG_PDB 0x8338d970 (old: FUN_00cca9c0_class)
     void hkTriangleShapeCinfo_Scale(float afScale);
 };
 
@@ -1938,7 +1961,7 @@ struct FUN_00cca9c0_class {
 // src: XBOX_PDB 0x00cca9c0
 // pdb: hkTriangleShapeCinfo::Scale | bhkTriangleShape.obj | debug, upstream name already matches, high
 // pdb params: afScale
-void FUN_00cca9c0_class::hkTriangleShapeCinfo_Scale(float afScale)
+void hkTriangleShapeCinfo::hkTriangleShapeCinfo_Scale(float afScale)
 {
     float s = afScale;
     float* p = (float*)((char*)this + 0x10);
@@ -1972,11 +1995,11 @@ struct S_00cb79d0_Base : A51BF0Base {
     S_00cb79d0_Base();
 };
 
-extern int DAT_01030bf4;
-extern int DAT_010c44e4;
-extern int DAT_010ca744;
+extern int bhkShape_vftable; // src: EXE 0x01030bf4 (old: DAT_01030bf4)
+extern int bhkShapeCollection_vftable; // src: EXE 0x010c44e4 (old: DAT_010c44e4)
+extern int bhkExtendedMeshShape_vftable; // src: EXE 0x010ca744 (old: DAT_010ca744)
 extern int DAT_012680f8;
-extern int DAT_01268678;
+extern int bhkExtendedMeshShape_iCount; // src: XBOX_RETAIL_PDB 0x830fed44 (old: DAT_01268678)
 extern int DAT_012686d0;
 
 struct BD70_Object : S_00cb79d0_Base {
@@ -1989,37 +2012,38 @@ struct BD70_Object : S_00cb79d0_Base {
 
     BD70_Object()
     {
-        m_pVtable = &DAT_01030bf4;
+        m_pVtable = &bhkShape_vftable;
         m_field0C = 0;
         m_field10 = 0;
         ++DAT_012680f8;
-        m_pVtable = &DAT_010c44e4;
+        m_pVtable = &bhkShapeCollection_vftable;
         ++DAT_012686d0;
-        m_pVtable = &DAT_010ca744;
+        m_pVtable = &bhkExtendedMeshShape_vftable;
         m_field14 = 0;
-        ++DAT_01268678;
+        ++bhkExtendedMeshShape_iCount;
     }
 };
 
 // Allocates and constructs a BD70_Object, returning it as an S_00cb79d0_Base pointer.
 // @fnv 0x00ccbd70
+// src: XBOX_RETAIL_PDB 0x829a5af8
 // pdb: bhkExtendedMeshShape::CreateObject | bhkExtendedMeshShape.obj | retail, object-file gap fill, high
-S_00cb79d0_Base* __cdecl CreateBD70Object()
+S_00cb79d0_Base* __cdecl bhkExtendedMeshShape_CreateObject()
 {
     return new BD70_Object;
 }
 }  // namespace fnv_00ccbd70
 
-struct FUN_00ccd170_cls {
-    void __thiscall UpdateState_00ccd170(float scale);
+struct bhkCylinderShape_View5 { // src: XBOX_RETAIL_PDB 0x829a6888 (old: FUN_00ccd170_cls)
+    void __thiscall ScalarDeletingDestructor(float scale);
 };
 
 // Multiplies the nine floats starting at offset 0x10 of this object by scale.
 // @fnv 0x00ccd170
-// src: GUESS 0x00ccd170 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829a6888
 // pdb: bhkCylinderShape::`scalar deleting destructor' | bhkCylinderShape.obj | retail, object-file run extension, low
 // pdb note: debug build links it to bhkCylinderShape::~bhkCylinderShape
-void __thiscall FUN_00ccd170_cls::UpdateState_00ccd170(float scale)
+void __thiscall bhkCylinderShape_View5::ScalarDeletingDestructor(float scale)
 {
     float s = scale;
     float* p = (float*)((char*)this + 0x10);
@@ -2034,7 +2058,7 @@ void __thiscall FUN_00ccd170_cls::UpdateState_00ccd170(float scale)
     p[8] *= s;
 }
 
-struct FUN_00ccf570_class
+struct bhkConvexSweepShape_View2 // src: XBOX_RETAIL_PDB 0x829a8b90 (old: FUN_00ccf570_class)
 {
     void __thiscall bhkConvexShape_LoadBinary(NiStream* arStream);
     void __thiscall bhkConvexSweepShape_LoadBinary(NiStream* arStream);
@@ -2045,7 +2069,7 @@ struct FUN_00ccf570_class
 // pdb: bhkConvexSweepShape::LoadBinary | bhkConvexSweepShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pobj
-void FUN_00ccf570_class::bhkConvexSweepShape_LoadBinary(NiStream* arStream)
+void bhkConvexSweepShape_View2::bhkConvexSweepShape_LoadBinary(NiStream* arStream)
 {
     NiObject* resolved = arStream->DeserializeObject();
     bhkConvexShape_LoadBinary(arStream);
@@ -2054,17 +2078,18 @@ void FUN_00ccf570_class::bhkConvexSweepShape_LoadBinary(NiStream* arStream)
 
 extern "C" void __cdecl _delete(void* p, int flags);
 
-struct FUN_00ccf5b0_shell {
-    void __thiscall FUN_00ccf4f0();
-    FUN_00ccf5b0_shell* __thiscall FUN_00ccf5b0(bool flag);
+struct bhkConvexSweepShape_View3 { // src: XBOX_DEBUG_PDB 0x833944c8 (old: FUN_00ccf5b0_shell)
+    void __thiscall bhkConvexSweepShape_Destructor();
+    bhkConvexSweepShape_View3* __thiscall ScalarDeletingDestructor(bool flag);
 };
 
-// Calls FUN_00ccf4f0, then frees this with _delete when flag bit 0 is set, and returns this.
+// Calls bhkConvexSweepShape_Destructor, then frees this with _delete when flag bit 0 is set, and returns this.
 // @fnv 0x00ccf5b0
+// src: XBOX_RETAIL_PDB 0x829a8be8
 // pdb: bhkConvexSweepShape::~bhkConvexSweepShape | bhkConvexSweepShape.obj | debug, object-file run extension, low
-FUN_00ccf5b0_shell* __thiscall FUN_00ccf5b0_shell::FUN_00ccf5b0(bool abFree)
+bhkConvexSweepShape_View3* __thiscall bhkConvexSweepShape_View3::ScalarDeletingDestructor(bool abFree)
 {
-    FUN_00ccf4f0();
+    bhkConvexSweepShape_Destructor();
     if (abFree & 1)
         _delete(this, 0x14);
     return this;
@@ -2077,9 +2102,9 @@ struct Object {
     void __thiscall bhkShapeCollection_GetViewerStrings(StrArr* apStrings);
 };
 
-char* __cdecl _FUN_00a7d330(char const* value);
+char* __cdecl NiGetViewerString_2(char const* value);
 
-extern char const* const g_012681a8_arg1;
+extern char const* const bhkListShape_ms_RTTI_arg1;
 
 extern __declspec(thread) unsigned char DAT_00cd2fd0[0x2b8];
 
@@ -2109,7 +2134,7 @@ void Object::bhkShapeCollection_GetViewerStrings(StrArr* apStrings)
 
     this->bhkShape_GetViewerStrings(apStrings);
 
-    char* value = _FUN_00a7d330(g_012681a8_arg1);
+    char* value = NiGetViewerString_2(bhkListShape_ms_RTTI_arg1);
     unsigned int index = apStrings->m_usSize;
 
     if (index >= apStrings->m_usMaxSize)
@@ -2119,7 +2144,7 @@ void Object::bhkShapeCollection_GetViewerStrings(StrArr* apStrings)
 }
 }  // namespace fnv_00cd2fd0
 
-extern int DAT_010cb3c4;
+extern int bhkCharacterStateSwimming_vftable; // src: EXE 0x010cb3c4 (old: DAT_010cb3c4)
 struct FUN_00cd44c0_cls {
     int m_vft;
     unsigned short m_kPointA;
@@ -2132,11 +2157,11 @@ struct FUN_00cd44c0_cls {
 FUN_00cd44c0_cls* FUN_00cd44c0_cls::SetVirtualTable_00cd44c0()
 {
     m_kPointB = 1;
-    m_vft = (int)&DAT_010cb3c4;
+    m_vft = (int)&bhkCharacterStateSwimming_vftable;
     return this;
 }
 
-extern int DAT_010cb3f0;
+extern int bhkCharacterStateOnGround_vftable; // src: EXE 0x010cb3f0 (old: DAT_010cb3f0)
 struct FUN_00cd47e0_t {
     void* m_pVtable;
     unsigned int m_uiRefCount;
@@ -2148,7 +2173,7 @@ struct FUN_00cd47e0_t {
 FUN_00cd47e0_t::FUN_00cd47e0_t()
 {
     *(unsigned short*)((char*)this + 6) = 1;
-    m_pVtable = (void*)&DAT_010cb3f0;
+    m_pVtable = (void*)&bhkCharacterStateOnGround_vftable;
     m_bFlag = 1;
 }
 
@@ -2227,7 +2252,7 @@ inline void CC1AD0SaveBinary(NiStream& kStream, const T& value) {
     CC1AD0BinaryStreamSave(*OutputStream(kStream), &value);
 }
 
-class CC1AD0ListExtra : public NiExtraData {
+class bhkExtraData_View3 : public NiExtraData { // src: XBOX_RETAIL_PDB 0x8299a290 (old: CC1AD0ListExtra)
 public:
     unsigned int unk0c;
     NiObject** m_ppkObjects;
@@ -2245,7 +2270,7 @@ public:
 // pdb: bhkExtraData::SaveBinary | bhkExtraData.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: uiconts, I, pcon
-void CC1AD0ListExtra::bhkExtraData_SaveBinary(NiStream& arStream) {
+void bhkExtraData_View3::bhkExtraData_SaveBinary(NiStream& arStream) {
     NiExtraData::SaveBinary(arStream);
     unsigned int ItemUpdateArray = m_uiCount;
     CC1AD0SaveBinary(arStream, ItemUpdateArray);
@@ -2265,8 +2290,8 @@ struct ArrayRefObject {
     void DecRefCount() { if (InterlockedDecrement(&refs) == 0) DeleteThis(); }
     void IncRefCount() { InterlockedIncrement(&refs); }
 };
-void* __cdecl _NiMalloc_00aa1070(unsigned);
-void __cdecl _NiFree_00aa10f0(void*);
+void* __cdecl _NiMalloc_2(unsigned);
+void __cdecl _NiFree_2(void*);
 // 0x00cc1b40 materializes the one-byte comparison result before converting it to bool.
 struct ReferenceComparison {
     bool value;
@@ -2299,20 +2324,20 @@ void ReferenceArray::Resize(unsigned uiCapacity) {
         NiPointer<ArrayRefObject>* old = data;
         capacity = uiCapacity;
         if (uiCapacity > 0) {
-            data = (NiPointer<ArrayRefObject>*)_NiMalloc_00aa1070(uiCapacity * sizeof(NiPointer<ArrayRefObject>));
+            data = (NiPointer<ArrayRefObject>*)_NiMalloc_2(uiCapacity * sizeof(NiPointer<ArrayRefObject>));
             for (unsigned i = 0; i < used; ++i) data[i] = old[i];
             for (unsigned i = used; i < capacity; ++i) data[i] = NiPointer<ArrayRefObject>();
         } else data = 0;
-        _NiFree_00aa10f0(old);
+        _NiFree_2(old);
     }
 }
 
-extern int DAT_01268598;
+extern int bhkExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fec54 (old: DAT_01268598)
 
 // @fnv 0x00cc1e30
 // src: COMMUNITY 0x00cc1e30
 int __cdecl bhkExtraData_GetRTTI() {
-    return reinterpret_cast<int>(&DAT_01268598);
+    return reinterpret_cast<int>(&bhkExtraData_ms_RTTI);
 }
 
 struct FUN_00cc1e40_tls {
@@ -2493,33 +2518,34 @@ struct FUN_00cc1e40_tls {
 };
 extern __declspec(thread) FUN_00cc1e40_tls g_tls_00cc1e40;
 
-void __cdecl _NiFree_00aa10f0(void* apMemory);
+void __cdecl _NiFree_2(void* apMemory);
 
-struct Base_00cc1e40 {
+struct NiExtraData_View5 { // src: XBOX_RETAIL_PDB 0x82c0e778 (old: Base_00cc1e40)
     virtual void unk00();
     unsigned int unk04;
     unsigned int unk08;
-    ~Base_00cc1e40();
+    ~NiExtraData_View5();
 };
 
-struct Member_00cc1e40 {
+struct NiTLargeArray_View14 { // src: XBOX_RETAIL_PDB 0x8299a480 (old: Member_00cc1e40)
     virtual void unk00();
     void* m_04;
     void Destroy();
-    ~Member_00cc1e40() {
+    ~NiTLargeArray_View14() {
         void* p = m_04;
-        _NiFree_00aa10f0(p);
+        _NiFree_2(p);
     }
 };
 
-class FUN_00cc1e40_cls : public Base_00cc1e40 {
+class bhkExtraData_View6 : public NiExtraData_View5 { // src: EXE 0x010c94a4 (old: FUN_00cc1e40_cls)
 public:
-    Member_00cc1e40 m_0c;
-    virtual ~FUN_00cc1e40_cls();
+    NiTLargeArray_View14 m_0c;
+    virtual ~bhkExtraData_View6();
 };
 
 // @fnv 0x00cc1e40
-FUN_00cc1e40_cls::~FUN_00cc1e40_cls() {
+// src: XBOX_DEBUG_PDB 0x8337f4e8
+bhkExtraData_View6::~bhkExtraData_View6() {
     {
         AutoMemContext guard;
         m_0c.Destroy();
@@ -2527,7 +2553,7 @@ FUN_00cc1e40_cls::~FUN_00cc1e40_cls() {
 
 }
 
-struct FUN_00cc1d80_object {
+struct bhkExtraData_View2 { // src: XBOX_RETAIL_PDB 0x8299a4e0 (old: FUN_00cc1d80_object)
     void* unk00;
     void* unk04;
     void* unk08;
@@ -2537,15 +2563,15 @@ struct FUN_00cc1d80_object {
     void* unk18;
     void* unk1c;
     void* unk20;
-    FUN_00cc1d80_object();
+    bhkExtraData_View2();
     static void* __cdecl operator new(unsigned int bytes);
     void __thiscall AssignFixedString(void* value);
 };
 extern "C" char DAT_011f49e0;
 // @fnv 0x00cc1ef0
-FUN_00cc1d80_object* __cdecl CreateObjectWithGlobal()
+bhkExtraData_View2* __cdecl CreateObjectWithGlobal()
 {
-    FUN_00cc1d80_object* value = new FUN_00cc1d80_object;
+    bhkExtraData_View2* value = new bhkExtraData_View2;
     value->AssignFixedString(&DAT_011f49e0);
     return value;
 }
@@ -2585,7 +2611,7 @@ public:
     virtual void CollectNames(StrArr* pkArray);
 };
 
-class CC1F80Group {
+class NiExtraData_View { // src: XBOX_RETAIL_PDB 0x82c0eaf8 (old: CC1F80Group)
 public:
     int unk00;
     int unk04;
@@ -2601,7 +2627,7 @@ public:
 };
 
 // @fnv 0x00cc1f80
-void CC1F80Group::CollectAllNames(StrArr* pkArray)
+void NiExtraData_View::CollectAllNames(StrArr* pkArray)
 {
     AutoMemContext kScope(0x10);
     CollectOwnNames(pkArray);
@@ -2727,17 +2753,17 @@ void* FUN_00cc22a0_cls::CreateAndAttach(unsigned int uiValue)
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct RefObject24_b9018 {
+struct bhkCachingShapePhantom_View9 { // src: XBOX_RETAIL_PDB 0x8299aa48 (old: RefObject24_b9018)
     char m00[0x18];
-    RefObject24_b9018();
+    bhkCachingShapePhantom_View9();
     static void* operator new(unsigned int size) { return Object_DispatchCommandFour(size); }
 };
 
-// Allocates and constructs a RefObject24_b9018 via its operator new and returns the pointer.
+// Allocates and constructs a bhkCachingShapePhantom_View9 via its operator new and returns the pointer.
 // @fnv 0x00cc2410
 // pdb: bhkCachingShapePhantom::CreateObject | bhkCachingShapePhantom.obj | retail, object-file gap fill, high
-RefObject24_b9018* CreateRefObject24() {
-    return new RefObject24_b9018();
+bhkCachingShapePhantom_View9* CreateRefObject24() {
+    return new bhkCachingShapePhantom_View9();
 }
 
 struct TlsBlock_t
@@ -2949,7 +2975,7 @@ public:
     SpawnedObject_t();
 };
 
-struct FUN_00cc2480_cls
+struct bhkCachingShapePhantom_View3 // src: XBOX_RETAIL_PDB 0x8299ab08 (old: FUN_00cc2480_cls)
 {
     int unk00;
     int unk04;
@@ -2962,7 +2988,7 @@ struct FUN_00cc2480_cls
 // pdb: bhkCachingShapePhantom::CreateClone | bhkCachingShapePhantom.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-SpawnedObject_t* FUN_00cc2480_cls::bhkCachingShapePhantom_CreateClone(unsigned int arCloneData)
+SpawnedObject_t* bhkCachingShapePhantom_View3::bhkCachingShapePhantom_CreateClone(unsigned int arCloneData)
 {
     TlsGuard_t guard(g_tlsBlock.m_2b4);
     SpawnedObject_t* result = 0;
@@ -3163,20 +3189,20 @@ public:
 };
 extern FUN_00cc2a00_alloc DAT_011f6238;
 
-class FUN_00cc2a00_obj {
+class hkShapePhantomCinfo_View { // src: XBOX_RETAIL_PDB 0x82395f10 (old: FUN_00cc2a00_obj)
 public:
     void Init();
 };
 
-class FUN_00cc2a00_cls {
+class bhkCachingShapePhantom_View5 { // src: XBOX_RETAIL_PDB 0x8299af20 (old: FUN_00cc2a00_cls)
 public:
     unsigned int m_00;
     unsigned int m_04;
-    FUN_00cc2a00_obj* m_08;
-    FUN_00cc2a00_obj* m_0c;
+    hkShapePhantomCinfo_View* m_08;
+    hkShapePhantomCinfo_View* m_0c;
 
-    void Attach(FUN_00cc2a00_obj* arInfo);
-    FUN_00cc2a00_obj* bhkShapePhantom_CreateCInfo(bool* arCreated);
+    void Attach(hkShapePhantomCinfo_View* arInfo);
+    hkShapePhantomCinfo_View* bhkShapePhantom_CreateCInfo(bool* arCreated);
 };
 
 // Returns m_0c, allocating and initialising a new object first if it is null; sets *out to whether it was created.
@@ -3185,7 +3211,7 @@ public:
 // pdb: bhkCachingShapePhantom::CreateCinfo | bhkCachingShapePhantom.obj | retail, vtable slot, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-FUN_00cc2a00_obj* FUN_00cc2a00_cls::bhkShapePhantom_CreateCInfo(bool* arCreated) {
+hkShapePhantomCinfo_View* bhkCachingShapePhantom_View5::bhkShapePhantom_CreateCInfo(bool* arCreated) {
     TlsFlagGuard guard;
     bool created = (m_0c == 0);
     *arCreated = created;
@@ -3194,7 +3220,7 @@ FUN_00cc2a00_obj* FUN_00cc2a00_cls::bhkShapePhantom_CreateCInfo(bool* arCreated)
         unsigned char adj = (unsigned char)(0x10 - ((unsigned char)(unsigned int)p & 0xf));
         p += adj;
         p[-1] = adj;
-        FUN_00cc2a00_obj* obj = (FUN_00cc2a00_obj*)p;
+        hkShapePhantomCinfo_View* obj = (hkShapePhantomCinfo_View*)p;
         obj->Init();
         m_0c = obj;
         if (m_08 != 0) {
@@ -3259,7 +3285,7 @@ public:
     }
 };
 
-class FUN_00cc2c60_cls {
+class bhkSpringAction_View7 { // src: XBOX_RETAIL_PDB 0x8299b330 (old: FUN_00cc2c60_cls)
 public:
     virtual void v00();
     virtual void v01();
@@ -3323,7 +3349,7 @@ public:
 // pdb: bhkSpringAction::CreateClone | bhkSpringAction.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pobj
-NodeC_cls* FUN_00cc2c60_cls::bhkSpringAction_CreateClone(int arCloneData) {
+NodeC_cls* bhkSpringAction_View7::bhkSpringAction_CreateClone(int arCloneData) {
     bhkSerializable_CloneCritLock();
     NodeC_cls* p = new NodeC_cls();
     this->v52(p, arCloneData);
@@ -3350,7 +3376,7 @@ struct S_00cc2d20_argument {
     float m_f10;
 };
 
-struct S_00cc2d20_class {
+struct bhkDashpotAction_View4 { // src: XBOX_RETAIL_PDB 0x8299b3b0 (old: S_00cc2d20_class)
     virtual void* v00(char*) { return 0; }
     virtual void* v01(char*) { return 0; }
     virtual void* v02(char*) { return 0; }
@@ -3410,7 +3436,7 @@ struct S_00cc2d20_class {
 // pdb: bhkDashpotAction::CopyMembers | bhkDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: apDest, arCloneData
 // pdb locals: fscale, cinfo
-void S_00cc2d20_class::bhkDashpotAction_CopyMembers(
+void bhkDashpotAction_View4::bhkDashpotAction_CopyMembers(
     void* apDest,
     S_00cc2d20_argument* arCloneData)
 {
@@ -3429,7 +3455,7 @@ void S_00cc2d20_class::bhkDashpotAction_CopyMembers(
 extern float DAT_01013974;
 extern float DAT_0101e2bc;
 
-struct FUN_00cc2f40_cls {
+struct hkSpringActionCinfo_View { // src: XBOX_DEBUG_PDB 0x83382288 (old: FUN_00cc2f40_cls)
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
@@ -3447,11 +3473,12 @@ struct FUN_00cc2f40_cls {
     float m_38;
     unsigned char m_3c;
     unsigned char m_3d;
-    FUN_00cc2f40_cls();
+    hkSpringActionCinfo_View();
 };
 
 // @fnv 0x00cc2f40
-FUN_00cc2f40_cls::FUN_00cc2f40_cls() {
+// src: XBOX_DEBUG_PDB 0x83382288
+hkSpringActionCinfo_View::hkSpringActionCinfo_View() {
     m_00 = 0;
     m_04 = 0;
     m_08 = 0;
@@ -3486,20 +3513,20 @@ inline void* CC2F90AlignedAlloc(unsigned int uiSize)
     return pcMem;
 }
 
-struct CC2F90Child {
-    CC2F90Child();
+struct hkSpringActionCinfo { // src: XBOX_DEBUG_PDB 0x83382288 (old: CC2F90Child)
+    hkSpringActionCinfo();
 
     static void* operator new(CC2F90size_t, void* pvMem) { return pvMem; }
 };
 
-struct CC2F90Owner {
+struct bhkSpringAction_View2 { // src: XBOX_RETAIL_PDB 0x8299b6c0 (old: CC2F90Owner)
     int unk00;
     int unk04;
     void* m_pParentNode;
-    CC2F90Child* m_pkChild;
+    hkSpringActionCinfo* m_pkChild;
 
-    void CopyParentFieldsToChild(CC2F90Child* pkChild);
-    CC2F90Child* bhkSpringAction_CreateCinfo(bool* arCreated);
+    void CopyParentFieldsToChild(hkSpringActionCinfo* pkChild);
+    hkSpringActionCinfo* bhkSpringAction_CreateCinfo(bool* arCreated);
 };
 
 // @fnv 0x00cc2f90
@@ -3507,43 +3534,44 @@ struct CC2F90Owner {
 // pdb: bhkSpringAction::CreateCinfo | bhkSpringAction.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-CC2F90Child* CC2F90Owner::bhkSpringAction_CreateCinfo(bool* arCreated)
+hkSpringActionCinfo* bhkSpringAction_View2::bhkSpringAction_CreateCinfo(bool* arCreated)
 {
     AutoMemContext kScope(0x10);
     *arCreated = (m_pkChild == 0);
     if (m_pkChild == 0) {
-        m_pkChild = new (CC2F90AlignedAlloc(0x50)) CC2F90Child();
+        m_pkChild = new (CC2F90AlignedAlloc(0x50)) hkSpringActionCinfo();
         if (m_pParentNode)
             CopyParentFieldsToChild(m_pkChild);
     }
     return m_pkChild;
 }
 
-extern int DAT_012685b8;
+extern int bhkMotorAction_iCount; // src: XBOX_RETAIL_PDB 0x830fec74 (confidence: medium) (old: DAT_012685b8)
 
-struct FUN_00cc3270_base {
-    virtual ~FUN_00cc3270_base();
+struct bhkUnaryAction_View19 { // src: XBOX_RETAIL_PDB 0x82958878 (old: FUN_00cc3270_base)
+    virtual ~bhkUnaryAction_View19();
 };
 
-struct FUN_00cc3270 : FUN_00cc3270_base {
-    virtual ~FUN_00cc3270();
+struct bhkMotorAction_View6 : bhkUnaryAction_View19 { // src: EXE 0x010c9634 (old: FUN_00cc3270)
+    virtual ~bhkMotorAction_View6();
 };
 
 // @fnv 0x00cc3270
+// src: XBOX_DEBUG_PDB 0x83382408
 // pdb: bhkSpringAction::`scalar deleting destructor' | bhkSpringAction.obj | debug, object-file run extension, low
-FUN_00cc3270::~FUN_00cc3270()
+bhkMotorAction_View6::~bhkMotorAction_View6()
 {
     ReleaseConstraint(reinterpret_cast<bhkConstraint*>(this));
-    --DAT_012685b8;
+    --bhkMotorAction_iCount;
 }
 
-extern int DAT_012685bc;
+extern int bhkMotorAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fec78 (old: DAT_012685bc)
 
 // @fnv 0x00cc32e0
 // src: GUESS 0x00cc32e0 (confidence: low)
 void* __cdecl Object_GetGlobalObjectAddress_00cc32e0()
 {
-    return &DAT_012685bc;
+    return &bhkMotorAction_ms_RTTI;
 }
 
 // @fnv 0x00cc32f0
@@ -3552,22 +3580,23 @@ int __cdecl bhkNiTriStripsShape_GetCinfoSize() {
     return 0x30;
 }
 
-void __cdecl FUN_00aa1460(void* p, unsigned int size);
-struct S_00cc3300 {
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int size);
+struct bhkMotorAction_View3 { // src: XBOX_DEBUG_PDB 0x83382408 (old: S_00cc3300)
     int unk00, unk04, unk08, unk0c;
-    void FUN_00cc3270();
-    S_00cc3300* FUN_00cc3300(unsigned int flags);
+    void bhkMotorAction_Destructor();
+    bhkMotorAction_View3* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00cc3300
-S_00cc3300* S_00cc3300::FUN_00cc3300(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x8299b978
+bhkMotorAction_View3* bhkMotorAction_View3::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00cc3270();
+    bhkMotorAction_Destructor();
     if (flags & 1)
-        FUN_00aa1460(this, 0x10);
+        NiMemObject_OperatorDelete(this, 0x10);
     return this;
 }
 
-extern float DAT_01267e30;
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 struct CC3320Data {
     int unk00;
@@ -3595,26 +3624,26 @@ struct CC3320Info {
     bool m_bStreamFlag;
 };
 
-class CC3320Base {
+class bhkUnaryAction_View12 { // src: XBOX_RETAIL_PDB 0x82958930 (old: CC3320Base)
 public:
     void GetInfo(CC3320Info* arInfo);
 };
 
-class CC3320Constraint : public CC3320Base {
+class bhkMotorAction_View4 : public bhkUnaryAction_View12 { // src: XBOX_RETAIL_PDB 0x8299b9f0 (old: CC3320Constraint)
 public:
     int unk00;
     int unk04;
     CC3320Data* m_pUserData;
 
-    static const float* GetPivot(const CC3320Constraint* pkConstraint)
+    static const float* GetPivot(const bhkMotorAction_View4* pkConstraint)
     {
-        return (pkConstraint && pkConstraint->m_pUserData) ? pkConstraint->m_pUserData->m_afPivot : &DAT_01267e30;
+        return (pkConstraint && pkConstraint->m_pUserData) ? pkConstraint->m_pUserData->m_afPivot : &hkVector4Zero;
     }
-    static float GetMax(const CC3320Constraint* pkConstraint)
+    static float GetMax(const bhkMotorAction_View4* pkConstraint)
     {
         return (pkConstraint && pkConstraint->m_pUserData) ? pkConstraint->m_pUserData->m_fMaximum : 0.0f;
     }
-    static float GetMin(const CC3320Constraint* pkConstraint)
+    static float GetMin(const bhkMotorAction_View4* pkConstraint)
     {
         return (pkConstraint && pkConstraint->m_pUserData) ? pkConstraint->m_pUserData->m_fMinimum : 0.0f;
     }
@@ -3626,7 +3655,7 @@ public:
 // src: XBOX_PDB 0x00cc3320
 // pdb: bhkMotorAction::CopyCinfo | bhkMotorAction.obj | retail, upstream name already matches, high
 // pdb params: arInfo
-void CC3320Constraint::bhkMotorAction_CopyCinfo(CC3320Info* arInfo)
+void bhkMotorAction_View4::bhkMotorAction_CopyCinfo(CC3320Info* arInfo)
 {
     GetInfo(arInfo);
     arInfo->m_bStreamFlag = true;
@@ -3637,12 +3666,12 @@ void CC3320Constraint::bhkMotorAction_CopyCinfo(CC3320Info* arInfo)
 
 namespace fnv_00cc33a0 {
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
-extern int DAT_0102016c;
-extern int DAT_0102009c;
-extern int DAT_010c9634;
-extern int DAT_01268154;
+extern int bhkAction_vftable; // src: EXE 0x0102016c (old: DAT_0102016c)
+extern int bhkUnaryAction_vftable; // src: EXE 0x0102009c (old: DAT_0102009c)
+extern int bhkMotorAction_vftable; // src: EXE 0x010c9634 (old: DAT_010c9634)
+extern int bhkAction_iCount; // src: XBOX_RETAIL_PDB 0x830fe938 (confidence: medium) (old: DAT_01268154)
 extern int DAT_01268118;
-extern int DAT_012685b8;
+extern int bhkMotorAction_iCount; // src: XBOX_RETAIL_PDB 0x830fec74 (confidence: medium) (old: DAT_012685b8)
 
 struct PhysicsElement {
     void* vtable;
@@ -3659,20 +3688,21 @@ struct PhysicsElement {
 
     PhysicsElement() {
         UpdateState_00c87c30();
-        vtable = &DAT_0102016c;
+        vtable = &bhkAction_vftable;
         payload = 0;
-        ++DAT_01268154;
-        vtable = &DAT_0102009c;
+        ++bhkAction_iCount;
+        vtable = &bhkUnaryAction_vftable;
         ++DAT_01268118;
-        vtable = &DAT_010c9634;
-        ++DAT_012685b8;
+        vtable = &bhkMotorAction_vftable;
+        ++bhkMotorAction_iCount;
     }
 };
 
 // Allocates and constructs a new PhysicsElement, returning the pointer.
 // @fnv 0x00cc33a0
+// src: XBOX_RETAIL_PDB 0x8299bb08
 // pdb: bhkMotorAction::CreateObject | bhkMotorAction.obj | retail, object-file gap fill, high
-PhysicsElement* __cdecl CreatePhysicsElement() {
+PhysicsElement* __cdecl bhkMotorAction_CreateObject() {
     return new PhysicsElement();
 }
 }  // namespace fnv_00cc33a0
@@ -3804,7 +3834,7 @@ struct FUN_00cc3440_obj
     unsigned char m_1e5;
 };
 
-struct FUN_00cc3440_cls
+struct bhkMotorAction_View2 // src: XBOX_RETAIL_PDB 0x8299bb80 (old: FUN_00cc3440_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -3862,7 +3892,7 @@ extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 // pdb: bhkMotorAction::LoadBinary | bhkMotorAction.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: cinfo
-void FUN_00cc3440_cls::SwapEndianFields(FUN_00cc3440_obj* volatile arStream)
+void bhkMotorAction_View2::SwapEndianFields(FUN_00cc3440_obj* volatile arStream)
 {
     FUN_00cc3440_obj* obj;
     bhkUnaryAction_LoadBinary(obj = arStream);
@@ -4174,23 +4204,24 @@ AlignedObj_t* CacheOwner_cls::bhkMotorAction_CreateCinfo(bool* arCreated)
 
 extern int DAT_012685c4;
 
-class FUN_00cc39b0_base {
+class bhkBinaryAction_View15 { // src: XBOX_RETAIL_PDB 0x82a387f0 (old: FUN_00cc39b0_base)
 public:
     virtual void unk00();
-    ~FUN_00cc39b0_base();
+    ~bhkBinaryAction_View15();
     int unk04;
 };
 
-class FUN_00cc39b0 : public FUN_00cc39b0_base {
+class bhkDashpotAction_View : public bhkBinaryAction_View15 { // src: EXE 0x010c970c (old: FUN_00cc39b0)
 public:
-    virtual ~FUN_00cc39b0();
+    virtual ~bhkDashpotAction_View();
     void unk08();
 };
 
 // Calls unk08 on this object and decrements the global counter DAT_012685c4.
 // @fnv 0x00cc39b0
+// src: XBOX_DEBUG_PDB 0x83382e30
 // pdb: bhkMotorAction::`scalar deleting destructor' | bhkMotorAction.obj | debug, object-file run extension, low
-FUN_00cc39b0::~FUN_00cc39b0()
+bhkDashpotAction_View::~bhkDashpotAction_View()
 {
     this->unk08();
     DAT_012685c4--;
@@ -4205,7 +4236,7 @@ void* __cdecl bhkDashpotAction_GetRTTI()
     return &bhkDashpotAction_ms_RTTI;
 }
 
-extern int DAT_010c970c;
+extern int bhkDashpotAction_vftable; // src: EXE 0x010c970c (old: DAT_010c970c)
 extern int DAT_012685c4;
 
 struct DerivedStandin2 : A51BF0Base, S_00cb79d0_Base {
@@ -4215,12 +4246,12 @@ struct DerivedStandin2 : A51BF0Base, S_00cb79d0_Base {
         : S_00cb79d0_Base()
     {
         unsigned int count = 1;
-        m_pVtable = reinterpret_cast<void*>(&DAT_0102016c);
+        m_pVtable = reinterpret_cast<void*>(&bhkAction_vftable);
         m_uiField3 = 0;
-        DAT_01268154 += count;
-        m_pVtable = reinterpret_cast<void*>(&DAT_010c5ef4);
+        bhkAction_iCount += count;
+        m_pVtable = reinterpret_cast<void*>(&bhkBinaryAction_vftable);
         DAT_01268194 += count;
-        m_pVtable = reinterpret_cast<void*>(&DAT_010c970c);
+        m_pVtable = reinterpret_cast<void*>(&bhkDashpotAction_vftable);
         DAT_012685c4 += count;
     }
 };
@@ -4359,7 +4390,7 @@ struct FUN_00cc3bd0_arg
     unsigned char m_1e5;
 };
 
-struct FUN_00cc3bd0_cls
+struct bhkDashpotAction_View2 // src: XBOX_RETAIL_PDB 0x8299c2e8 (old: FUN_00cc3bd0_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -4417,7 +4448,7 @@ struct FUN_00cc3bd0_cls
 // pdb: bhkDashpotAction::LoadBinary | bhkDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void FUN_00cc3bd0_cls::bhkDashpotAction_LoadBinary(FUN_00cc3bd0_arg* arStream)
+void bhkDashpotAction_View2::bhkDashpotAction_LoadBinary(FUN_00cc3bd0_arg* arStream)
 {
     unsigned int tmp;
     bhkBinaryAction_LoadBinary(arStream);
@@ -4563,7 +4594,7 @@ struct FUN_00cc3c50_arg
     unsigned char m_1e4;
 };
 
-struct FUN_00cc3c50_cls
+struct bhkDashpotAction_View3 // src: XBOX_RETAIL_PDB 0x8299c3c0 (old: FUN_00cc3c50_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -4621,7 +4652,7 @@ struct FUN_00cc3c50_cls
 // pdb: bhkDashpotAction::SaveBinary | bhkDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void FUN_00cc3c50_cls::bhkDashpotAction_SaveBinary(FUN_00cc3c50_arg* arStream)
+void bhkDashpotAction_View3::bhkDashpotAction_SaveBinary(FUN_00cc3c50_arg* arStream)
 {
     unsigned int tmp;
     volatile unsigned int* p = vGet((unsigned char*)&tmp + 3);
@@ -4925,13 +4956,13 @@ AlignedObj_t* CacheOwner_cls::bhkDashpotAction_CreateCinfo(bool* arCreated)
 }
 }  // namespace fnv_00cc3e50
 
-extern int DAT_012685d4;
+extern int bhkAngularDashpotAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fec90 (old: DAT_012685d4)
 
 // @fnv 0x00cc41f0
 // src: COMMUNITY 0x00cc41f0
 int* __cdecl bhkAngularDashpotAction_GetRTTI()
 {
-    return &DAT_012685d4;
+    return &bhkAngularDashpotAction_ms_RTTI;
 }
 
 struct FUN_00cc4220_source {
@@ -4964,7 +4995,7 @@ struct FUN_00cc4220_output {
     float m_f24;
 };
 
-struct FUN_00cc4220_class {
+struct bhkAngularDashpotAction_View3 { // src: XBOX_RETAIL_PDB 0x8299c960 (old: FUN_00cc4220_class)
     void* unk00;
     void* unk04;
     FUN_00cc4220_source* m_p;
@@ -4973,14 +5004,14 @@ struct FUN_00cc4220_class {
     void __thiscall bhkAngularDashpotAction_CopyCinfo(void* arInfo);
 };
 
-extern "C" float DAT_012683b0[4];
+extern "C" float hkQuaternionIdentity[4]; // src: XBOX_RETAIL_PDB 0x830feb20 (old: DAT_012683b0)
 
 // Calls WriteScriptTargetInfo, then copies m_f34, the four floats at m_f20 and m_f30 from m_p into the output, using defaults when m_p is null.
 // @fnv 0x00cc4220
 // src: COMMUNITY 0x00cc4220
 // pdb: bhkAngularDashpotAction::CopyCinfo | bhkAngularDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: arInfo
-void __thiscall FUN_00cc4220_class::bhkAngularDashpotAction_CopyCinfo(void* arInfo)
+void __thiscall bhkAngularDashpotAction_View3::bhkAngularDashpotAction_CopyCinfo(void* arInfo)
 {
     FUN_00cc4220_output* out = static_cast<FUN_00cc4220_output*>(arInfo);
 
@@ -4993,7 +5024,7 @@ void __thiscall FUN_00cc4220_class::bhkAngularDashpotAction_CopyCinfo(void* arIn
 
     const float* values = (this != 0 && this->m_p != 0)
         ? &this->m_p->m_f20
-        : DAT_012683b0;
+        : hkQuaternionIdentity;
 
     out->m_f10 = values[0];
     out->m_f14 = values[1];
@@ -5052,7 +5083,7 @@ public:
     }
 };
 
-class FUN_00cc4340_cls {
+class bhkAngularDashpotAction_View7 { // src: XBOX_RETAIL_PDB 0x8299caa8 (old: FUN_00cc4340_cls)
 public:
     virtual void v00();
     virtual void v01();
@@ -5116,7 +5147,7 @@ public:
 // pdb: bhkAngularDashpotAction::CreateClone | bhkAngularDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pobj
-NodeC_cls* FUN_00cc4340_cls::bhkAngularDashpotAction_CreateClone(int arCloneData) {
+NodeC_cls* bhkAngularDashpotAction_View7::bhkAngularDashpotAction_CreateClone(int arCloneData) {
     bhkSerializable_CloneCritLock();
     NodeC_cls* p = new NodeC_cls();
     this->v52(p, arCloneData);
@@ -5143,7 +5174,7 @@ struct CC4400Data {
     unsigned long m_aulValues5;
 };
 
-class CC4400Base {
+class bhkBinaryAction_View9 { // src: XBOX_RETAIL_PDB 0x82a38840 (old: CC4400Base)
 public:
     virtual void vfunc00();
     virtual void vfunc01();
@@ -5195,7 +5226,7 @@ public:
     void Load(NiStream* arStream);
 };
 
-class CC4400Object : public CC4400Base {
+class bhkAngularDashpotAction_View4 : public bhkBinaryAction_View9 { // src: XBOX_RETAIL_PDB 0x8299cb28 (old: CC4400Object)
 public:
     void bhkAngularDashpotAction_LoadBinary(NiStream* arStream);
 };
@@ -5205,9 +5236,9 @@ public:
 // pdb: bhkAngularDashpotAction::LoadBinary | bhkAngularDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void CC4400Object::bhkAngularDashpotAction_LoadBinary(NiStream* arStream)
+void bhkAngularDashpotAction_View4::bhkAngularDashpotAction_LoadBinary(NiStream* arStream)
 {
-    CC4400Base::Load(arStream);
+    bhkBinaryAction_View9::Load(arStream);
     if (StreamField<unsigned char>(*arStream, 0x1e5) != 1) {
         unsigned int uiSize;
         CC4400Data* pkData = GetData(&uiSize);
@@ -5223,12 +5254,12 @@ void CC4400Object::bhkAngularDashpotAction_LoadBinary(NiStream* arStream)
 namespace fnv_00cc4500 {
 extern "C" float DAT_0101e2bc;
 extern "C" float DAT_01013ea4;
-extern "C" float DAT_012683b0;
+extern "C" float hkQuaternionIdentity; // src: XBOX_RETAIL_PDB 0x830feb20 (old: DAT_012683b0)
 extern "C" float DAT_012683b4;
 extern "C" float DAT_012683b8;
 extern "C" float DAT_012683bc;
 
-class FUN_00cc4500_cls {
+class hkAngularDashpotActionCinfo_View { // src: XBOX_DEBUG_PDB 0x833842d0 (old: FUN_00cc4500_cls)
 public:
     unsigned int m_00;
     unsigned int m_04;
@@ -5241,14 +5272,14 @@ public:
     float m_20;
     float m_24;
 
-    FUN_00cc4500_cls* hkAngularDashpotActionCinfo_hkAngularDashpotActionCinfo();
+    hkAngularDashpotActionCinfo_View* hkAngularDashpotActionCinfo_hkAngularDashpotActionCinfo();
 };
 
 // Zeroes the first fields, then stores the global float constants into m_20, m_24 and m_10 through m_1c, and returns this.
 // @fnv 0x00cc4500
 // src: COMMUNITY 0x00cc4500
 // pdb: hkAngularDashpotActionCinfo::hkAngularDashpotActionCinfo | bhkAngularDashpotAction.obj | debug, upstream name already matches, high
-FUN_00cc4500_cls* FUN_00cc4500_cls::hkAngularDashpotActionCinfo_hkAngularDashpotActionCinfo() {
+hkAngularDashpotActionCinfo_View* hkAngularDashpotActionCinfo_View::hkAngularDashpotActionCinfo_hkAngularDashpotActionCinfo() {
     float zero = 0.0f;
     m_00 = 0;
     m_04 = 0;
@@ -5259,7 +5290,7 @@ FUN_00cc4500_cls* FUN_00cc4500_cls::hkAngularDashpotActionCinfo_hkAngularDashpot
     *(float*)&m_1c = zero;
     m_20 = DAT_0101e2bc;
     m_24 = DAT_01013ea4;
-    m_10 = DAT_012683b0;
+    m_10 = hkQuaternionIdentity;
     m_14 = DAT_012683b4;
     m_18 = DAT_012683b8;
     m_1c = DAT_012683bc;
@@ -5267,13 +5298,13 @@ FUN_00cc4500_cls* FUN_00cc4500_cls::hkAngularDashpotActionCinfo_hkAngularDashpot
 }
 }  // namespace fnv_00cc4500
 
-extern int g_012685e0;
+extern int bhkBreakableConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fec9c (old: g_012685e0)
 
 // @fnv 0x00cc4860
 // src: GUESS 0x00cc4860 (confidence: low)
 int* __cdecl Object_GetGlobalObjectAddress_00cc4860()
 {
-    return &g_012685e0;
+    return &bhkBreakableConstraint_ms_RTTI;
 }
 
 extern int g_ctorCountA;
@@ -5519,37 +5550,37 @@ inline void* hkReferencedObject::operator new(std::size_t nbytes)
 
 extern float DAT_01017b78;
 
-struct S_00cc4b90_Base : hkReferencedObject {
+struct hkpBreakableConstraintData_View : hkReferencedObject { // src: XBOX_RETAIL_PDB 0x82a39ef0 (old: S_00cc4b90_Base)
     int unk08;
     int unk0c;
     int unk10;
     int unk14;
     int unk18;
     int unk1c;
-    S_00cc4b90_Base(int a);
+    hkpBreakableConstraintData_View(int a);
 };
-struct __declspec(novtable) S_00cc4b90_Mid : S_00cc4b90_Base {
+struct __declspec(novtable) S_00cc4b90_Mid : hkpBreakableConstraintData_View {
     float f20;
-    S_00cc4b90_Mid() : S_00cc4b90_Base(0), f20(DAT_01017b78) {}
+    S_00cc4b90_Mid() : hkpBreakableConstraintData_View(0), f20(DAT_01017b78) {}
 };
-struct S_00cc4b90_Obj : S_00cc4b90_Mid {
+struct ahkpBreakableConstraintData_View : S_00cc4b90_Mid { // src: EXE 0x010c999c (old: S_00cc4b90_Obj)
     unsigned char b24;
     unsigned char b25;
-    S_00cc4b90_Obj() { b24 = 0; b25 = 0; }
+    ahkpBreakableConstraintData_View() { b24 = 0; b25 = 0; }
 };
 struct S_00cc4b90_Cls {
     int unk0;
-    S_00cc4b90_Obj* m_p;
+    ahkpBreakableConstraintData_View* m_p;
     int GetObjSize();
 };
-// Ensures m_p is allocated via the heap allocator if null, then returns sizeof(S_00cc4b90_Obj).
+// Ensures m_p is allocated via the heap allocator if null, then returns sizeof(ahkpBreakableConstraintData_View).
 // @fnv 0x00cc4b90
 int S_00cc4b90_Cls::GetObjSize()
 {
     S_00cc4b90_Ctx ctx(0x10);
     if (!m_p)
-        m_p = new S_00cc4b90_Obj;
-    return sizeof(S_00cc4b90_Obj);
+        m_p = new ahkpBreakableConstraintData_View;
+    return sizeof(ahkpBreakableConstraintData_View);
 }
 
 namespace fnv_00cc4c60 {
@@ -5792,7 +5823,7 @@ public:
     }
 };
 
-struct FUN_00cc4c60_cls
+struct bhkBreakableConstraint_View3 // src: XBOX_RETAIL_PDB 0x8299d360 (confidence: medium) (old: FUN_00cc4c60_cls)
 {
     int unk00;
     int unk04;
@@ -5802,7 +5833,7 @@ struct FUN_00cc4c60_cls
 
 // @fnv 0x00cc4c60
 // src: COMMUNITY 0x00cc4c60
-SpawnedObject_t* FUN_00cc4c60_cls::bhkBreakableConstraint_Clone(unsigned int arg)
+SpawnedObject_t* bhkBreakableConstraint_View3::bhkBreakableConstraint_Clone(unsigned int arg)
 {
     TlsGuard_t guard;
     SpawnedObject_t* result = 0;
@@ -5842,7 +5873,7 @@ struct FUN_00cc4e90_sub
 
 void __cdecl bhkConstraintManager_SaveBinary(int arStream, int apData);
 
-class FUN_00cc4e90_cls
+class hkBreakableConstraintCinfo // src: XBOX_RETAIL_PDB 0x8299d5b8 (old: FUN_00cc4e90_cls)
 {
 public:
     int unk00;
@@ -5856,7 +5887,7 @@ public:
 // pdb: hkBreakableConstraintCinfo::SaveBinary | bhkBreakableConstraint.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: pd
-void FUN_00cc4e90_cls::LoadSubData(int arStream)
+void hkBreakableConstraintCinfo::LoadSubData(int arStream)
 {
     hkConstraintCinfo_SaveBinary(arStream);
     FUN_00cc4e90_sub* b = m_04;
@@ -5873,13 +5904,14 @@ struct SpawnedBase {
     virtual ~SpawnedBase();
 };
 
-struct FUN_00cc5090 : SpawnedBase {
-    virtual ~FUN_00cc5090();
+struct bhkWheelConstraint_View2 : SpawnedBase { // src: EXE 0x010c9a14 (old: FUN_00cc5090)
+    virtual ~bhkWheelConstraint_View2();
 };
 
 // @fnv 0x00cc5090
+// src: XBOX_DEBUG_PDB 0x833857d8
 // pdb: bhkBallAndSocketConstraint::~bhkBallAndSocketConstraint | bhkBallAndSocketConstraint.obj | debug, object-file run extension, low
-FUN_00cc5090::~FUN_00cc5090()
+bhkWheelConstraint_View2::~bhkWheelConstraint_View2()
 {
     ReleaseConstraint(reinterpret_cast<bhkConstraint*>(this));
     DAT_012685e8--;
@@ -5916,8 +5948,8 @@ struct MemorySystem {
 
 extern "C" MemorySystem* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00d4edc0 {
-    FUN_00d4edc0();
+struct hkpWheelConstraintData_View { // src: XBOX_RETAIL_PDB 0x82a3a998 (old: FUN_00d4edc0)
+    hkpWheelConstraintData_View();
     static void* operator new(unsigned int size) {
         void* memory = hkMemoryRouter_getInstance()->Allocate(0x160);
         *reinterpret_cast<unsigned short*>(
@@ -5939,18 +5971,19 @@ struct AllocationContext {
 
 struct ObjectHolder {
     int m_00;
-    FUN_00d4edc0* object;
-    int EnsureObjectAllocated();
+    hkpWheelConstraintData_View* object;
+    int hkWheelConstraintCinfo_CreateData();
 };
 
-// Creates the object via new FUN_00d4edc0 if it is null, then returns 0x160.
+// Creates the object via new hkpWheelConstraintData_View if it is null, then returns 0x160.
 // @fnv 0x00cc5340
+// src: XBOX_RETAIL_PDB 0x8299da08
 // pdb: hkWheelConstraintCinfo::CreateData | bhkWheelConstraint.obj | retail, object-file gap fill, high
 // pdb locals: tempMemContext
-int ObjectHolder::EnsureObjectAllocated() {
+int ObjectHolder::hkWheelConstraintCinfo_CreateData() {
     AllocationContext context;
     if (object == 0) {
-        object = new FUN_00d4edc0();
+        object = new hkpWheelConstraintData_View();
     }
     return 0x160;
 }
@@ -5960,9 +5993,9 @@ namespace fnv_00cc53f0 {
 extern void* __cdecl Object_DispatchCommandFour(unsigned int);
 extern "C" void __cdecl bhkSerializable_CloneCritLock();
 extern "C" void __cdecl bhkSerializable_CloneCritUnlock();
-extern int DAT_0108febc;
-extern int DAT_010c9a14;
-extern int DAT_01268188;
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkWheelConstraint_vftable; // src: EXE 0x010c9a14 (old: DAT_010c9a14)
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
 extern int DAT_012685e8;
 extern __declspec(thread) int hkThreadAllocationFlag;
 
@@ -5977,10 +6010,10 @@ struct HavokRuntimeObject {
     static void* __cdecl operator new(unsigned int size) { return fnv_00cc53f0::Object_DispatchCommandFour(size); }
     HavokRuntimeObject() {
         UpdateState_00c87c30();
-        vtable = &fnv_00cc53f0::DAT_0108febc;
+        vtable = &fnv_00cc53f0::bhkConstraint_vftable;
         extra = 0;
-        ++fnv_00cc53f0::DAT_01268188;
-        vtable = &fnv_00cc53f0::DAT_010c9a14;
+        ++fnv_00cc53f0::bhkConstraint_iCount;
+        vtable = &fnv_00cc53f0::bhkWheelConstraint_vftable;
         ++fnv_00cc53f0::DAT_012685e8;
     }
 };
@@ -6001,17 +6034,18 @@ struct HavokThreadScope {
 
 // 0x00cc53f0 is bhkWheelConstraint::CreateClone and 0x00c89730 bhkConstraint::CopyMembers (community
 // FalloutNV.pdb names); the shared bhkWheelConstraint.h does not declare them, so this unit keeps a local shell.
-class WheelConstraintClone_cc53f0
+class bhkWheelConstraint_View // src: XBOX_RETAIL_PDB 0x8299da78 (old: WheelConstraintClone_cc53f0)
 {
 public:
     void* __thiscall bhkConstraint_CopyMembers(HavokRuntimeObject*, int);
-    HavokRuntimeObject* __thiscall CreateRuntimeObject(int arCloneData);
+    HavokRuntimeObject* __thiscall bhkWheelConstraint_CreateClone(int arCloneData);
 };
 // @fnv 0x00cc53f0
+// src: XBOX_RETAIL_PDB 0x8299da78
 // pdb: bhkWheelConstraint::CreateClone | bhkWheelConstraint.obj | retail, object-file gap fill, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-HavokRuntimeObject* __thiscall WheelConstraintClone_cc53f0::CreateRuntimeObject(int arCloneData) {
+HavokRuntimeObject* __thiscall bhkWheelConstraint_View::bhkWheelConstraint_CreateClone(int arCloneData) {
     fnv_00cc53f0::HavokThreadScope scope;
     fnv_00cc53f0::bhkSerializable_CloneCritLock();
     HavokRuntimeObject* obj = new HavokRuntimeObject;
@@ -6034,7 +6068,7 @@ struct StreamContext {
         return *reinterpret_cast<BinaryStream**>(reinterpret_cast<unsigned char*>(this) + 0x250);
     }
 };
-struct FUN_00cc5730_class {
+struct hkWheelConstraintCinfo { // src: XBOX_RETAIL_PDB 0x8299dde8 (old: FUN_00cc5730_class)
     void* m_ppVirtualMethodTable;
     unsigned char* m_objectData;
     void __thiscall hkConstraintCinfo_SaveBinary(StreamContext* arStream);
@@ -6045,7 +6079,7 @@ struct FUN_00cc5730_class {
 // pdb: hkWheelConstraintCinfo::SaveBinary | bhkWheelConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd
-void __thiscall FUN_00cc5730_class::hkWheelConstraintCinfo_SaveBinary(StreamContext* arStream) {
+void __thiscall hkWheelConstraintCinfo::hkWheelConstraintCinfo_SaveBinary(StreamContext* arStream) {
     hkConstraintCinfo_SaveBinary(arStream);
     unsigned char* data = m_objectData;
     arStream->OutputStream()->Write(data + 0x20, 0x40);
@@ -6060,33 +6094,34 @@ void __thiscall FUN_00cc5730_class::hkWheelConstraintCinfo_SaveBinary(StreamCont
     arStream->OutputStream()->Write(data + 0xb4, 4);
 }
 
-extern int DAT_012685f4;
+extern int bhkStiffSpringConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830fecb0 (old: DAT_012685f4)
 
-class FUN_00cc58c0_base {
+class bhkConstraint_View26 { // src: XBOX_RETAIL_PDB 0x82994310 (old: FUN_00cc58c0_base)
 public:
     virtual void unk00();
-    ~FUN_00cc58c0_base();
+    ~bhkConstraint_View26();
     int unk04;
 };
 
-class FUN_00cc58c0 : public FUN_00cc58c0_base {
+class bhkStiffSpringConstraint_View2 : public bhkConstraint_View26 { // src: EXE 0x010c52bc (old: FUN_00cc58c0)
 public:
-    virtual ~FUN_00cc58c0();
+    virtual ~bhkStiffSpringConstraint_View2();
     void unk08();
 };
 
-// Calls unk08 on this object and decrements the global counter DAT_012685f4.
+// Calls unk08 on this object and decrements the global counter bhkStiffSpringConstraint_iCount.
 // @fnv 0x00cc58c0
-FUN_00cc58c0::~FUN_00cc58c0()
+// src: XBOX_RETAIL_PDB 0x8299e028
+bhkStiffSpringConstraint_View2::~bhkStiffSpringConstraint_View2()
 {
     this->unk08();
-    DAT_012685f4--;
+    bhkStiffSpringConstraint_iCount--;
 }
 
-extern int DAT_0108febc;
-extern int DAT_010c52bc;
-extern int DAT_01268188;
-extern int DAT_012685f4;
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkStiffSpringConstraint_vftable; // src: EXE 0x010c52bc (old: DAT_010c52bc)
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
+extern int bhkStiffSpringConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830fecb0 (old: DAT_012685f4)
 
 struct CC5930_Base {
     void* m_pVtable;
@@ -6102,11 +6137,11 @@ struct CC5930_Obj : CC5930_Base {
     CC5930_Obj()
     {
         unsigned int count = 1;
-        m_pVtable = reinterpret_cast<void*>(&DAT_0108febc);
+        m_pVtable = reinterpret_cast<void*>(&bhkConstraint_vftable);
         m_uiData0C = 0;
-        DAT_01268188 += count;
-        m_pVtable = reinterpret_cast<void*>(&DAT_010c52bc);
-        DAT_012685f4 += count;
+        bhkConstraint_iCount += count;
+        m_pVtable = reinterpret_cast<void*>(&bhkStiffSpringConstraint_vftable);
+        bhkStiffSpringConstraint_iCount += count;
     }
 };
 
@@ -6140,7 +6175,7 @@ struct CC5D40Constraint {
     float m_fTau;
 };
 
-class CC5D40RefObject {
+class hkConstraintCinfo_View11 { // src: XBOX_RETAIL_PDB 0x82994fc8 (old: CC5D40RefObject)
 public:
     int unk00;
     CC5D40Constraint* m_pkConstraint;
@@ -6148,7 +6183,7 @@ public:
     void LoadBinary(NiStream& arStream);
 };
 
-class CC5D40BallJoint : public CC5D40RefObject {
+class hkStiffSpringConstraintCinfo_View : public hkConstraintCinfo_View11 { // src: XBOX_RETAIL_PDB 0x8299e3b0 (old: CC5D40BallJoint)
 public:
     void hkStiffSpringConstraintCinfo_LoadBinary(NiStream& arStream);
 };
@@ -6160,9 +6195,9 @@ public:
 // pdb: hkStiffSpringConstraintCinfo::LoadBinary | bhkStiffSpringConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd
-void CC5D40BallJoint::hkStiffSpringConstraintCinfo_LoadBinary(NiStream& arStream)
+void hkStiffSpringConstraintCinfo_View::hkStiffSpringConstraintCinfo_LoadBinary(NiStream& arStream)
 {
-    CC5D40RefObject::LoadBinary(arStream);
+    hkConstraintCinfo_View11::LoadBinary(arStream);
     CC5D40Constraint* pkConstraint = m_pkConstraint;
     CC5D40LoadBinary(arStream, pkConstraint->m_kPivotA);
     CC5D40LoadBinary(arStream, pkConstraint->m_kPivotB);
@@ -6192,7 +6227,7 @@ struct CC5DD0Constraint {
     float m_fTau;
 };
 
-class CC5DD0RefObject {
+class hkConstraintCinfo_View12 { // src: XBOX_RETAIL_PDB 0x82995050 (old: CC5DD0RefObject)
 public:
     int unk00;
     CC5DD0Constraint* m_pkConstraint;
@@ -6200,7 +6235,7 @@ public:
     void SaveBinary(NiStream& arStream);
 };
 
-class CC5DD0BallJoint : public CC5DD0RefObject {
+class hkStiffSpringConstraintCinfo_View2 : public hkConstraintCinfo_View12 { // src: XBOX_RETAIL_PDB 0x8299e478 (old: CC5DD0BallJoint)
 public:
     void hkStiffSpringConstraintCinfo_SaveBinary(NiStream& arStream);
 };
@@ -6212,8 +6247,8 @@ public:
 // pdb: hkStiffSpringConstraintCinfo::SaveBinary | bhkStiffSpringConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd
-void CC5DD0BallJoint::hkStiffSpringConstraintCinfo_SaveBinary(NiStream& arStream) {
-    CC5DD0RefObject::SaveBinary(arStream);
+void hkStiffSpringConstraintCinfo_View2::hkStiffSpringConstraintCinfo_SaveBinary(NiStream& arStream) {
+    hkConstraintCinfo_View12::SaveBinary(arStream);
     CC5DD0Constraint* pkConstraint = m_pkConstraint;
     CC5DD0SaveBinary(arStream, pkConstraint->m_kPivotA);
     CC5DD0SaveBinary(arStream, pkConstraint->m_kPivotB);
@@ -6222,24 +6257,25 @@ void CC5DD0BallJoint::hkStiffSpringConstraintCinfo_SaveBinary(NiStream& arStream
 
 extern int DAT_01268600;
 
-struct FUN_00cc5e60 : bhkConstraint {
-    ~FUN_00cc5e60();
+struct bhkRagdollLimitsConstraint_View3 : bhkConstraint { // src: EXE 0x010c9b0c (old: FUN_00cc5e60)
+    ~bhkRagdollLimitsConstraint_View3();
 };
 
 // @fnv 0x00cc5e60
-FUN_00cc5e60::~FUN_00cc5e60()
+// src: XBOX_DEBUG_PDB 0x83386da0
+bhkRagdollLimitsConstraint_View3::~bhkRagdollLimitsConstraint_View3()
 {
     ReleaseConstraint(this);
     --DAT_01268600;
 }
 
-extern int DAT_01268604;
+extern int bhkRagdollLimitsConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fecc0 (old: DAT_01268604)
 
 // @fnv 0x00cc5ed0
 // src: GUESS 0x00cc5ed0 (confidence: low)
 int* __cdecl Runtime_GetDAT01268604Address()
 {
-    return &DAT_01268604;
+    return &bhkRagdollLimitsConstraint_ms_RTTI;
 }
 
 struct FUN_00cc5ee0_interface
@@ -6291,10 +6327,10 @@ extern "C" void __cdecl bhkSerializable_CloneCritLock();
 extern "C" void __cdecl bhkSerializable_CloneCritUnlock();
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
 
-extern int DAT_01268188;
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
 extern int DAT_01268600;
-extern int DAT_0108febc;
-extern int DAT_010c9b0c;
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkRagdollLimitsConstraint_vftable; // src: EXE 0x010c9b0c (old: DAT_010c9b0c)
 
 struct Obj {
     void* m_pVtable;
@@ -6306,11 +6342,11 @@ struct Obj {
 
     Obj() {
         ((Helper2*)this)->UpdateState_00c87c30();
-        m_pVtable = (void*)&DAT_0108febc;
+        m_pVtable = (void*)&bhkConstraint_vftable;
         int one = 1;
         m_uiData1 = 0;
-        DAT_01268188 += one;
-        m_pVtable = (void*)&DAT_010c9b0c;
+        bhkConstraint_iCount += one;
+        m_pVtable = (void*)&bhkRagdollLimitsConstraint_vftable;
         DAT_01268600 += one;
     }
 };
@@ -6521,7 +6557,7 @@ struct S_cc6310_Pool {
     void* Game_DoHeapAlloc(unsigned int n);
 };
 extern S_cc6310_Pool DAT_011f6238;
-extern int DAT_010c9be8;
+extern int hkRagdollLimitsConstraintCinfo_vftable; // src: EXE 0x010c9be8 (old: DAT_010c9be8)
 struct S_cc6310_Base {
     int unk00;
 };
@@ -6533,7 +6569,7 @@ struct S_cc6310_Obj {
     int unk10;
     static void* operator new(unsigned int n) { return DAT_011f6238.Game_DoHeapAlloc(n); }
 };
-struct S_cc6310 {
+struct bhkRagdollLimitsConstraint_View2 { // src: XBOX_RETAIL_PDB 0x8299e9c0 (old: S_cc6310)
     int unk00;
     int unk04;
     int unk08;
@@ -6546,7 +6582,7 @@ struct S_cc6310 {
 // pdb: bhkRagdollLimitsConstraint::CreateCinfo | bhkRagdollLimitsConstraint.obj | retail, object-file gap fill, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-S_cc6310_Base* S_cc6310::GetOrCreateBase(bool* arCreated) {
+S_cc6310_Base* bhkRagdollLimitsConstraint_View2::GetOrCreateBase(bool* arCreated) {
     S_cc6310_Guard guard;
     bool b = (unk0c == 0);
     *arCreated = b;
@@ -6558,7 +6594,7 @@ S_cc6310_Base* S_cc6310::GetOrCreateBase(bool* arCreated) {
             c->unk08 = 1;
             c->unk0c = 0;
             c->unk10 = 0;
-            c->unk00 = &DAT_010c9be8;
+            c->unk00 = &hkRagdollLimitsConstraintCinfo_vftable;
             pBase->unk00 = 0;
             r = pBase;
         } else {
@@ -6605,36 +6641,37 @@ int Owner::EnsurePayload()
 }
 }  // namespace fnv_00cc6720
 
-extern int DAT_01268618;
+extern int bhkPrismaticConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830fecd4 (confidence: medium) (old: DAT_01268618)
 
-class FUN_00cc7450_base {
+class bhkConstraint_View27 { // src: XBOX_RETAIL_PDB 0x82994310 (old: FUN_00cc7450_base)
 public:
     virtual void unk00();
-    ~FUN_00cc7450_base();
+    ~bhkConstraint_View27();
     int unk04;
 };
 
-class FUN_00cc7450 : public FUN_00cc7450_base {
+class bhkPrismaticConstraint_View2 : public bhkConstraint_View27 { // src: EXE 0x010c9c84 (old: FUN_00cc7450)
 public:
-    virtual ~FUN_00cc7450();
+    virtual ~bhkPrismaticConstraint_View2();
     void unk08();
 };
 
 // @fnv 0x00cc7450
+// src: XBOX_DEBUG_PDB 0x833887b0
 // pdb: bhkRagdollConstraint::~bhkRagdollConstraint | bhkRagdollConstraint.obj | debug, object-file run extension, low
-FUN_00cc7450::~FUN_00cc7450()
+bhkPrismaticConstraint_View2::~bhkPrismaticConstraint_View2()
 {
     this->unk08();
-    DAT_01268618--;
+    bhkPrismaticConstraint_iCount--;
 }
 
-extern int DAT_0126861c;
+extern int bhkPrismaticConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fecd8 (old: DAT_0126861c)
 
 // @fnv 0x00cc74c0
 // src: COMMUNITY 0x00cc74c0
 void* __cdecl bhkPrismaticConstraint_GetRTTI()
 {
-    return &DAT_0126861c;
+    return &bhkPrismaticConstraint_ms_RTTI;
 }
 
 // FUN_00cc74d0 : a one-line function - getter
@@ -6712,7 +6749,7 @@ public:
     unsigned char m_1d;
 };
 
-class FUN_00cc75b0_cls {
+class bhkPrismaticConstraint_View4 { // src: XBOX_RETAIL_PDB 0x8299fea8 (old: FUN_00cc75b0_cls)
 public:
     unsigned int unk00;
     unsigned int unk04;
@@ -6727,7 +6764,7 @@ public:
 // pdb: bhkPrismaticConstraint::Init | bhkPrismaticConstraint.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: pd, po
-void FUN_00cc75b0_cls::bhkPrismaticConstraint_Init(int arInfo) {
+void bhkPrismaticConstraint_View4::bhkPrismaticConstraint_Init(int arInfo) {
     FUN_00cc75b0_F* f = 0;
     Call(arInfo);
     if (this != 0 && this->m_08 != 0) {
@@ -6797,7 +6834,7 @@ extern __declspec(thread) ThreadHeapState g_threadHeapState;
 
 void bhkSerializable_CloneCritUnlock();
 
-class FUN_00cc7890_cls
+class bhkPrismaticConstraint_View5 // src: XBOX_RETAIL_PDB 0x829a0130 (old: FUN_00cc7890_cls)
 {
 public:
     void* bhkPrismaticConstraint_CreateClone(unsigned int arCloneData);
@@ -6817,7 +6854,7 @@ struct TlsHeapGuard
 // pdb: bhkPrismaticConstraint::CreateClone | bhkPrismaticConstraint.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-void* FUN_00cc7890_cls::bhkPrismaticConstraint_CreateClone(unsigned int arCloneData)
+void* bhkPrismaticConstraint_View5::bhkPrismaticConstraint_CreateClone(unsigned int arCloneData)
 {
     TlsHeapGuard guard;
     SpawnedObject* obj = new SpawnedObject();
@@ -6886,7 +6923,7 @@ struct ConstraintDataSI {
 };
 
 
-struct FUN_00cc7a40_class : bhkConstraintBaseSI_blk_00cc0000_o2 {
+struct hkPrismaticConstraintCinfo_View2 : hkConstraintCinfo_View5 { // src: XBOX_RETAIL_PDB 0x829a0260 (old: FUN_00cc7a40_class)
     void hkPrismaticConstraintCinfo_LoadBinary(NiStream& arStream);
 };
 
@@ -6895,7 +6932,7 @@ struct FUN_00cc7a40_class : bhkConstraintBaseSI_blk_00cc0000_o2 {
 // pdb: hkPrismaticConstraintCinfo::LoadBinary | bhkPrismaticConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd, pmotor
-void FUN_00cc7a40_class::hkPrismaticConstraintCinfo_LoadBinary(NiStream& arStream)
+void hkPrismaticConstraintCinfo_View2::hkPrismaticConstraintCinfo_LoadBinary(NiStream& arStream)
 {
     LoadBinaryBase(arStream);
     ConstraintDataSI* pData = m_pData;
@@ -6920,33 +6957,34 @@ void FUN_00cc7a40_class::hkPrismaticConstraintCinfo_LoadBinary(NiStream& arStrea
 
 extern int DAT_01268624;
 
-class FUN_00cc7d00_base {
+class bhkGenericConstraint_View2 { // src: XBOX_RETAIL_PDB 0x82a3be88 (old: FUN_00cc7d00_base)
 public:
     virtual void unk00();
-    ~FUN_00cc7d00_base();
+    ~bhkGenericConstraint_View2();
     int unk04;
 };
 
-class FUN_00cc7d00 : public FUN_00cc7d00_base {
+class bhkFixedConstraint_View : public bhkGenericConstraint_View2 { // src: EXE 0x010c9d7c (old: FUN_00cc7d00)
 public:
-    virtual ~FUN_00cc7d00();
+    virtual ~bhkFixedConstraint_View();
     void unk08();
 };
 
 // @fnv 0x00cc7d00
-FUN_00cc7d00::~FUN_00cc7d00()
+// src: XBOX_DEBUG_PDB 0x83389278
+bhkFixedConstraint_View::~bhkFixedConstraint_View()
 {
     this->unk08();
     DAT_01268624--;
 }
 
-extern int DAT_01268628;
+extern int bhkFixedConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fece4 (old: DAT_01268628)
 
 // @fnv 0x00cc7d70
 // src: COMMUNITY 0x00cc7d70
 int* __cdecl bhkFixedConstraint_GetRTTI()
 {
-    return &DAT_01268628;
+    return &bhkFixedConstraint_ms_RTTI;
 }
 
 // @fnv 0x00cc7d80
@@ -6957,15 +6995,15 @@ int __cdecl bhkListShape_GetCinfoSize()
 }
 
 struct CpuOpaque;
-extern CpuOpaque DAT_01268f78;
+extern CpuOpaque bhkGenericConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830ff5ec (old: DAT_01268f78)
 // @fnv 0x00cc7d90
 // src: COMMUNITY 0x00cc7d90
 CpuOpaque* __cdecl bhkGenericConstraint_GetRTTI()
 {
-    return &DAT_01268f78;
+    return &bhkGenericConstraint_ms_RTTI;
 }
 
-extern int DAT_01268188;
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
 extern int DAT_01268f74;
 extern int DAT_01268624;
 struct S_00cc7dc0_Arg { int unk00; int unk04; };
@@ -6977,30 +7015,31 @@ struct __declspec(novtable) S_00cc7dc0_Root {
     virtual ~S_00cc7dc0_Root();
     void Initialize();
 };
-struct S_00cc7dc0_A : S_00cc7dc0_Root {
-    S_00cc7dc0_A() { DAT_01268188++; }
-    virtual ~S_00cc7dc0_A();
+struct bhkConstraint_View36 : S_00cc7dc0_Root { // src: EXE 0x0108febc (old: S_00cc7dc0_A)
+    bhkConstraint_View36() { bhkConstraint_iCount++; }
+    virtual ~bhkConstraint_View36();
 };
-struct S_00cc7dc0_B : S_00cc7dc0_A {
-    S_00cc7dc0_B() { DAT_01268f74++; }
-    virtual ~S_00cc7dc0_B();
+struct bhkGenericConstraint_View4 : bhkConstraint_View36 { // src: EXE 0x010c9e5c (old: S_00cc7dc0_B)
+    bhkGenericConstraint_View4() { DAT_01268f74++; }
+    virtual ~bhkGenericConstraint_View4();
 };
 struct S_00cc7dc0_Init { void SpawnAndAttach(S_00cc7dc0_Arg* a); };
-struct FUN_00cc7dc0 : S_00cc7dc0_B {
-    FUN_00cc7dc0(S_00cc7dc0_Arg* a);
+struct bhkFixedConstraint_View2 : bhkGenericConstraint_View4 { // src: EXE 0x010c9d7c (old: FUN_00cc7dc0)
+    bhkFixedConstraint_View2(S_00cc7dc0_Arg* a);
     void SpawnAndAttach(S_00cc7dc0_Arg* arInfo);
-    virtual ~FUN_00cc7dc0();
+    virtual ~bhkFixedConstraint_View2();
 };
 // @fnv 0x00cc7dc0
+// src: XBOX_RETAIL_PDB 0x829a0678
 // pdb: bhkFixedConstraint::bhkFixedConstraint | bhkFixedConstraint.obj | retail, call graph, medium
-FUN_00cc7dc0::FUN_00cc7dc0(S_00cc7dc0_Arg* a) {
+bhkFixedConstraint_View2::bhkFixedConstraint_View2(S_00cc7dc0_Arg* a) {
     SpawnAndAttach(a ? (S_00cc7dc0_Arg*)&a->unk04 : 0);
     DAT_01268624++;
 }
 
 namespace fnv_00cc83b0 {
 extern __declspec(thread) unsigned int hkThreadAllocationTag;
-extern int DAT_010c9f54;
+extern int hkFixedConstraintCinfo_vftable; // src: EXE 0x010c9f54 (old: DAT_010c9f54)
 struct AllocationManager {
     void* __thiscall Game_DoHeapAlloc(unsigned int bytes);
 };
@@ -7014,8 +7053,8 @@ struct RefBlock {
     unsigned int userData;
 };
 struct RefBlockArgument { RefBlock* block; };
-struct FUN_00cc83b0_Class;
-extern "C" void __fastcall CopyFromSource(FUN_00cc83b0_Class*, RefBlockArgument);
+struct bhkFixedConstraint_View4;
+extern "C" void __fastcall CopyFromSource(bhkFixedConstraint_View4*, RefBlockArgument);
 
 struct ScopedAllocationTag {
     unsigned int previous;
@@ -7027,7 +7066,7 @@ struct ScopedAllocationTag {
     }
 };
 
-struct FUN_00cc83b0_Class {
+struct bhkFixedConstraint_View4 { // src: XBOX_RETAIL_PDB 0x829a0be0 (old: FUN_00cc83b0_Class)
     void* vtable;
     void* unknown04;
     void* owner;
@@ -7040,7 +7079,7 @@ struct FUN_00cc83b0_Class {
 // pdb: bhkFixedConstraint::CreateCinfo | bhkFixedConstraint.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-void* FUN_00cc83b0_Class::bhkFixedConstraint_CreateCinfo(bool* arCreated) {
+void* bhkFixedConstraint_View4::bhkFixedConstraint_CreateCinfo(bool* arCreated) {
     ScopedAllocationTag allocationTag;
     bool missing = (object == 0);
     *arCreated = missing;
@@ -7052,7 +7091,7 @@ void* FUN_00cc83b0_Class::bhkFixedConstraint_CreateCinfo(bool* arCreated) {
             block->referenceCount = 1;
             block->flags = 0;
             block->userData = 0;
-            block->vtable = &DAT_010c9f54;
+            block->vtable = &hkFixedConstraintCinfo_vftable;
             *data = 0;
             reference = data;
         } else {
@@ -7069,11 +7108,12 @@ void* FUN_00cc83b0_Class::bhkFixedConstraint_CreateCinfo(bool* arCreated) {
 }  // namespace fnv_00cc83b0
 
 extern int DAT_01268630;
-struct FUN_00cc8480 : bhkConstraint {
-    ~FUN_00cc8480();
+struct bhkHingeLimitsConstraint_View4 : bhkConstraint { // src: EXE 0x010c9f74 (old: FUN_00cc8480)
+    ~bhkHingeLimitsConstraint_View4();
 };
 // @fnv 0x00cc8480
-FUN_00cc8480::~FUN_00cc8480()
+// src: XBOX_DEBUG_PDB 0x8338a040
+bhkHingeLimitsConstraint_View4::~bhkHingeLimitsConstraint_View4()
 {
     ReleaseConstraint(this);
     DAT_01268630--;
@@ -7107,39 +7147,39 @@ public:
     int unk08;
 };
 
-class BCC8770Shape : public BCC8770RefObject {
+class bhkConstraint_View31 : public BCC8770RefObject { // src: EXE 0x0108febc (old: BCC8770Shape)
 public:
-    BCC8770Shape() : m_pkShape(0) { ms_uiInstances++; }
-    virtual ~BCC8770Shape();
+    bhkConstraint_View31() : m_pkShape(0) { ms_uiInstances++; }
+    virtual ~bhkConstraint_View31();
 
     void* m_pkShape;
 
     static unsigned int ms_uiInstances;
 };
 
-class BCC8770DerivedShape : public BCC8770Shape {
+class bhkHingeLimitsConstraint_View5 : public bhkConstraint_View31 { // src: EXE 0x010c9f74 (old: BCC8770DerivedShape)
 public:
-    BCC8770DerivedShape() { ms_uiInstances++; }
-    virtual ~BCC8770DerivedShape();
+    bhkHingeLimitsConstraint_View5() { ms_uiInstances++; }
+    virtual ~bhkHingeLimitsConstraint_View5();
 
     static unsigned int ms_uiInstances;
 };
 
-class BCC8770Source {
+class bhkHingeLimitsConstraint_View { // src: XBOX_RETAIL_PDB 0x829a0f20 (old: BCC8770Source)
 public:
-    void CopyMemberData(BCC8770DerivedShape* pDest, BCC8770CloningProcess& arCloneData);
-    BCC8770DerivedShape* CloneDerivedShape(BCC8770CloningProcess& kCloning);
+    void CopyMemberData(bhkHingeLimitsConstraint_View5* pDest, BCC8770CloningProcess& arCloneData);
+    bhkHingeLimitsConstraint_View5* CloneDerivedShape(BCC8770CloningProcess& kCloning);
 };
 
 // @fnv 0x00cc8770
 // pdb: hkHingeLimitsConstraintCinfo::GetViewerStrings | bhkHingeLimitsConstraint.obj | debug, object-file run extension, low
 // pdb params: apStrings
 // pdb locals: tempMemContext, pd, pnt
-BCC8770DerivedShape* BCC8770Source::CloneDerivedShape(BCC8770CloningProcess& kCloning)
+bhkHingeLimitsConstraint_View5* bhkHingeLimitsConstraint_View::CloneDerivedShape(BCC8770CloningProcess& kCloning)
 {
     AutoMemContext kScope(0x10);
     BCC8770Lock();
-    BCC8770DerivedShape* pkClone = new BCC8770DerivedShape;
+    bhkHingeLimitsConstraint_View5* pkClone = new bhkHingeLimitsConstraint_View5;
     CopyMemberData(pkClone, kCloning);
     BCC8770Unlock();
     return pkClone;
@@ -7211,33 +7251,34 @@ void ConstraintSerializer::SerializeConstraintData(StrArr* strings)
         AppendConstraintString(strings, vector.FormatToBuffer(DAT_010c8378));
         HK2NINS(vector, constraint->axis);
         AppendConstraintString(strings, vector.FormatToBuffer(DAT_010c8368));
-        AppendConstraintString(strings, NiGetViewerString_00a7d550(DAT_010c835c, constraint->minAngle));
-        AppendConstraintString(strings, NiGetViewerString_00a7d550(DAT_010c8350, constraint->maxAngle));
+        AppendConstraintString(strings, NiGetViewerString_9(DAT_010c835c, constraint->minAngle));
+        AppendConstraintString(strings, NiGetViewerString_9(DAT_010c8350, constraint->maxAngle));
     }
 }
 
-extern int DAT_0126863c;
-struct S_cc8ce0_Base {
-    virtual ~S_cc8ce0_Base();
+extern int bhkBallSocketConstraintChain_iCount; // src: XBOX_RETAIL_PDB 0x830fecf8 (confidence: medium) (old: DAT_0126863c)
+struct bhkConstraintChain_View4 { // src: XBOX_RETAIL_PDB 0x82a3fc98 (old: S_cc8ce0_Base)
+    virtual ~bhkConstraintChain_View4();
     void bhkSerializable_Kill();
 };
-struct FUN_00cc8ce0 : S_cc8ce0_Base {
-    ~FUN_00cc8ce0();
+struct bhkBallSocketConstraintChain_View2 : bhkConstraintChain_View4 { // src: EXE 0x010ca06c (old: FUN_00cc8ce0)
+    ~bhkBallSocketConstraintChain_View2();
 };
 // @fnv 0x00cc8ce0
+// src: XBOX_DEBUG_PDB 0x8338a9b8
 // pdb: bhkFixedConstraint::~bhkFixedConstraint | bhkFixedConstraint.obj | debug, object-file run extension, low
-FUN_00cc8ce0::~FUN_00cc8ce0() {
+bhkBallSocketConstraintChain_View2::~bhkBallSocketConstraintChain_View2() {
     bhkSerializable_Kill();
-    DAT_0126863c--;
+    bhkBallSocketConstraintChain_iCount--;
 }
 
-extern int DAT_01268640;
+extern int bhkBallSocketConstraintChain_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fecfc (old: DAT_01268640)
 
 // @fnv 0x00cc8d50
 // src: COMMUNITY 0x00cc8d50
 int* __cdecl bhkBallSocketConstraintChain_GetRTTI()
 {
-    return &DAT_01268640;
+    return &bhkBallSocketConstraintChain_ms_RTTI;
 }
 
 // @fnv 0x00cc8d60
@@ -7317,7 +7358,7 @@ struct HavokData_cc8 {
     float m_f30;
 };
 
-struct FUN_00cc8f60_cls {
+struct hkBallSocketChainCinfo { // src: XBOX_RETAIL_PDB 0x829a1820 (old: FUN_00cc8f60_cls)
     int unk00;
     HavokData_cc8* m_pUserData;
     char pad08[0x18];
@@ -7332,7 +7373,7 @@ struct FUN_00cc8f60_cls {
 // pdb: hkBallSocketChainCinfo::SaveBinary | bhkBallSocketConstraintChain.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd
-void FUN_00cc8f60_cls::hkBallSocketChainCinfo_SaveBinary(NiStream& arStream)
+void hkBallSocketChainCinfo::hkBallSocketChainCinfo_SaveBinary(NiStream& arStream)
 {
     HavokData_cc8* pkData = m_pUserData;
     bhkStream_SaveBinary(arStream, &m_20);
@@ -7360,49 +7401,49 @@ public:
     int unk08;
 };
 
-class CC90D0Level1 : public CC90D0RefObject {
+class bhkConstraint_View34 : public CC90D0RefObject { // src: EXE 0x0108febc (old: CC90D0Level1)
 public:
-    CC90D0Level1() : m_pPointer(0) { ++ms_uiInstances; }
-    virtual ~CC90D0Level1();
+    bhkConstraint_View34() : m_pPointer(0) { ++ms_uiInstances; }
+    virtual ~bhkConstraint_View34();
 
     void* m_pPointer;
 
     static unsigned int ms_uiInstances;
 };
 
-class CC90D0Level2 : public CC90D0Level1 {
+class bhkConstraintChain_View10 : public bhkConstraint_View34 { // src: EXE 0x010ca14c (old: CC90D0Level2)
 public:
-    CC90D0Level2() { ++ms_uiInstances; }
-    virtual ~CC90D0Level2();
+    bhkConstraintChain_View10() { ++ms_uiInstances; }
+    virtual ~bhkConstraintChain_View10();
 
     static unsigned int ms_uiInstances;
 };
 
-class CC90D0Level3 : public CC90D0Level2 {
+class bhkBallSocketConstraintChain_View5 : public bhkConstraintChain_View10 { // src: EXE 0x010ca06c (old: CC90D0Level3)
 public:
-    CC90D0Level3() { ++ms_uiInstances; }
-    virtual ~CC90D0Level3();
+    bhkBallSocketConstraintChain_View5() { ++ms_uiInstances; }
+    virtual ~bhkBallSocketConstraintChain_View5();
 
     static unsigned int ms_uiInstances;
 };
 
-class CC90D0World {
+class bhkBallSocketConstraintChain_View { // src: XBOX_RETAIL_PDB 0x829a19a0 (old: CC90D0World)
 public:
-    void bhkConstraintChain_CopyMembers(CC90D0Level3* pkObject, void* pvInfo);
+    void bhkConstraintChain_CopyMembers(bhkBallSocketConstraintChain_View5* pkObject, void* pvInfo);
 
-    CC90D0Level3* CreateAndAddObject(void* arCloneData);
+    bhkBallSocketConstraintChain_View5* CreateAndAddObject(void* arCloneData);
 };
 
-// Creates a CC90D0Level3, adds it to the world with pvInfo, and returns it.
+// Creates a bhkBallSocketConstraintChain_View5, adds it to the world with pvInfo, and returns it.
 // @fnv 0x00cc90d0
 // pdb: bhkBallSocketConstraintChain::CreateClone | bhkBallSocketConstraintChain.obj | retail, object-file gap fill, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-CC90D0Level3* CC90D0World::CreateAndAddObject(void* arCloneData)
+bhkBallSocketConstraintChain_View5* bhkBallSocketConstraintChain_View::CreateAndAddObject(void* arCloneData)
 {
     AutoMemContext kContext(0x10);
     bhkSerializable_CloneCritLock();
-    CC90D0Level3* pkObject = new CC90D0Level3;
+    bhkBallSocketConstraintChain_View5* pkObject = new bhkBallSocketConstraintChain_View5;
     bhkConstraintChain_CopyMembers(pkObject, arCloneData);
     bhkSerializable_CloneCritUnlock();
     return pkObject;
@@ -7470,21 +7511,22 @@ void SpawnedScopeOwner::FreeSpawnedStorage()
 
 extern int DAT_01268648;
 
-struct FUN_00cc9640 : bhkConstraint
+struct bhkBallAndSocketConstraint_View4 : bhkConstraint // src: EXE 0x010c8b0c (old: FUN_00cc9640)
 {
-    ~FUN_00cc9640();
+    ~bhkBallAndSocketConstraint_View4();
 };
 
 // @fnv 0x00cc9640
-FUN_00cc9640::~FUN_00cc9640()
+// src: XBOX_RETAIL_PDB 0x829a1ec8
+bhkBallAndSocketConstraint_View4::~bhkBallAndSocketConstraint_View4()
 {
     ReleaseConstraint(this);
     --DAT_01268648;
 }
 
-extern int DAT_0108febc;
-extern int DAT_010c8b0c;
-extern int DAT_01268188;
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkBallAndSocketConstraint_vftable; // src: EXE 0x010c8b0c (old: DAT_010c8b0c)
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
 extern int DAT_01268648;
 
 struct PhysicsAllocator {
@@ -7504,10 +7546,10 @@ struct PhysicsObject : PhysicsAllocator, PhysicsReference {
     PhysicsObject() : PhysicsReference()
     {
         unsigned int count = 1;
-        m_pVtable = &DAT_0108febc;
+        m_pVtable = &bhkConstraint_vftable;
         m_uiData = 0;
-        DAT_01268188 += count;
-        m_pVtable = &DAT_010c8b0c;
+        bhkConstraint_iCount += count;
+        m_pVtable = &bhkBallAndSocketConstraint_vftable;
         DAT_01268648 += count;
     }
 };
@@ -7546,28 +7588,28 @@ public:
     void* m_pkHavokObject;
 };
 
-class CC9940RefObject : public CC9940Holder {
+class bhkConstraint_View35 : public CC9940Holder { // src: EXE 0x0108febc (old: CC9940RefObject)
 public:
-    CC9940RefObject() { ++g_iCC9940RefObjectCount; }
-    virtual ~CC9940RefObject();
+    bhkConstraint_View35() { ++g_iCC9940RefObjectCount; }
+    virtual ~bhkConstraint_View35();
 };
 
-class CC9940Wrapper : public CC9940RefObject {
+class bhkBallAndSocketConstraint_View : public bhkConstraint_View35 { // src: EXE 0x010c8b0c (old: CC9940Wrapper)
 public:
-    CC9940Wrapper() { ++g_iCC9940WrapperCount; }
-    virtual ~CC9940Wrapper();
+    bhkBallAndSocketConstraint_View() { ++g_iCC9940WrapperCount; }
+    virtual ~bhkBallAndSocketConstraint_View();
 
-    void CopyMemberData(CC9940Wrapper* pDest, int arCloneData);
-    CC9940Wrapper* bhkBallAndSocketConstraint_Clone(int iCloning);
+    void CopyMemberData(bhkBallAndSocketConstraint_View* pDest, int arCloneData);
+    bhkBallAndSocketConstraint_View* bhkBallAndSocketConstraint_Clone(int iCloning);
 };
 
 // @fnv 0x00cc9940
 // src: COMMUNITY 0x00cc9940
-CC9940Wrapper* CC9940Wrapper::bhkBallAndSocketConstraint_Clone(int iCloning)
+bhkBallAndSocketConstraint_View* bhkBallAndSocketConstraint_View::bhkBallAndSocketConstraint_Clone(int iCloning)
 {
     AutoMemContext kScope(0x10);
     CC9940LockWorld();
-    CC9940Wrapper* pkClone = new CC9940Wrapper;
+    bhkBallAndSocketConstraint_View* pkClone = new bhkBallAndSocketConstraint_View;
     CopyMemberData(pkClone, iCloning);
     CC9940UnlockWorld();
     return pkClone;
@@ -7601,7 +7643,7 @@ struct BCC9B80ShapeData {
     hkVector4 m_kMax;
 };
 
-class BCC9B80Base {
+class hkConstraintCinfo_View8 { // src: XBOX_RETAIL_PDB 0x82994fc8 (old: BCC9B80Base)
 public:
     void LoadBinary(NiStream& arStream);
 
@@ -7609,7 +7651,7 @@ public:
     BCC9B80ShapeData* m_pUserData;
 };
 
-class FUN_00cc9b80_cls : public BCC9B80Base {
+class hkBallAndSocketConstraintCinfo : public hkConstraintCinfo_View8 { // src: XBOX_RETAIL_PDB 0x829a2298 (old: FUN_00cc9b80_cls)
 public:
     void hkBallAndSocketConstraintCinfo_LoadBinary(NiStream& arStream);
 };
@@ -7620,9 +7662,9 @@ public:
 // pdb: hkBallAndSocketConstraintCinfo::LoadBinary | bhkBallAndSocketConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd
-void FUN_00cc9b80_cls::hkBallAndSocketConstraintCinfo_LoadBinary(NiStream& arStream)
+void hkBallAndSocketConstraintCinfo::hkBallAndSocketConstraintCinfo_LoadBinary(NiStream& arStream)
 {
-    BCC9B80Base::LoadBinary(arStream);
+    hkConstraintCinfo_View8::LoadBinary(arStream);
 
     BCC9B80ShapeData* pkData = m_pUserData;
     BCC9B80LoadBinary(arStream, pkData->m_kMin);
@@ -7639,7 +7681,7 @@ struct HavokData_cc9 {
     hkVector4 m_kB;
 };
 
-struct FUN_00cc9bf0_cls {
+struct hkConstraintCinfo_View4 { // src: XBOX_RETAIL_PDB 0x82995050 (old: FUN_00cc9bf0_cls)
     int unk00;
     HavokData_cc9* m_pUserData;
 
@@ -7651,7 +7693,7 @@ struct FUN_00cc9bf0_cls {
 // pdb: hkBallAndSocketConstraintCinfo::SaveBinary | bhkBallAndSocketConstraint.obj | retail, object-file run extension, low
 // pdb params: arStream
 // pdb locals: pd
-void FUN_00cc9bf0_cls::WriteHavokData(NiStream& stream)
+void hkConstraintCinfo_View4::WriteHavokData(NiStream& stream)
 {
     hkConstraintCinfo_SaveBinary(stream);
     HavokData_cc9* pkData = m_pUserData;
@@ -7660,25 +7702,26 @@ void FUN_00cc9bf0_cls::WriteHavokData(NiStream& stream)
 }
 }  // namespace fnv_00cc9bf0
 
-class CC9C60Base {
+class bhkBvTreeShape_View { // src: XBOX_RETAIL_PDB 0x82973268 (old: CC9C60Base)
 public:
-    virtual ~CC9C60Base();
+    virtual ~bhkBvTreeShape_View();
 
     void Shutdown();
 };
 
-class FUN_00cc9c60 : public CC9C60Base {
+class bhkMoppBvTreeShape_View9 : public bhkBvTreeShape_View { // src: EXE 0x010ca24c (old: FUN_00cc9c60)
 public:
-    virtual ~FUN_00cc9c60();
+    virtual ~bhkMoppBvTreeShape_View9();
 
     static unsigned int ms_uiInstances;
 };
 
 // Destructor that calls Shutdown and decrements the static instance counter ms_uiInstances.
 // @fnv 0x00cc9c60
+// src: XBOX_DEBUG_PDB 0x8337ca68
 // pdb: hkBallAndSocketConstraintCinfo::CreateData | bhkBallAndSocketConstraint.obj | debug, object-file run extension, low
 // pdb locals: tempMemContext
-FUN_00cc9c60::~FUN_00cc9c60()
+bhkMoppBvTreeShape_View9::~bhkMoppBvTreeShape_View9()
 {
     Shutdown();
     --ms_uiInstances;
@@ -7706,16 +7749,17 @@ struct BaseObject {
     virtual ~BaseObject();
 };
 
-struct FUN_00cc9d00 : BaseObject {
+struct hkScaledMoppBvTreeShape_View : BaseObject { // src: EXE 0x010ca330 (old: FUN_00cc9d00)
     hkReferencedObject* m_pPointer;
-    FUN_00cc9d00(int a, int b, hkReferencedObject* pkObject);
-    virtual ~FUN_00cc9d00();
+    hkScaledMoppBvTreeShape_View(int a, int b, hkReferencedObject* pkObject);
+    virtual ~hkScaledMoppBvTreeShape_View();
 };
 
 // @fnv 0x00cc9d00
+// src: XBOX_DEBUG_PDB 0x8337d7b8
 // pdb: hkScaledMoppBvTreeShape::hkScaledMoppBvTreeShape | bhkMoppBvTreeShape.obj | debug, object-file run extension, low
 // pdb params: apCollection, apCode, apOriginal
-FUN_00cc9d00::FUN_00cc9d00(int aiArg1, int aiArg2, hkReferencedObject* pkObject) : BaseObject(aiArg1, aiArg2) {
+hkScaledMoppBvTreeShape_View::hkScaledMoppBvTreeShape_View(int aiArg1, int aiArg2, hkReferencedObject* pkObject) : BaseObject(aiArg1, aiArg2) {
     m_pPointer = pkObject;
     if (pkObject)
         pkObject->addReference();
@@ -7760,23 +7804,24 @@ namespace fnv_00cc9d80 {
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00cc9d80_cls {
+struct hkScaledMoppBvTreeShape { // src: XBOX_DEBUG_PDB 0x8337d878 (old: FUN_00cc9d80_cls)
     int unk00;
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void FUN_00d54960();
+    void hkScaledMoppBvTreeShape_Destructor();
 
-    FUN_00cc9d80_cls* FUN_00cc9d80(unsigned char acFlags);
+    hkScaledMoppBvTreeShape* ScalarDeletingDestructor(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
-// Calls FUN_00d54960, then if bit 0 of acFlags is set frees this via the allocator from FUN_00c85750 using m_uSize, and returns this.
+// Calls hkScaledMoppBvTreeShape_Destructor, then if bit 0 of acFlags is set frees this via the allocator from FUN_00c85750 using m_uSize, and returns this.
 // @fnv 0x00cc9d80
+// src: XBOX_DEBUG_PDB 0x8337d878
 // pdb: hkScaledMoppBvTreeShape::`scalar deleting destructor' | bhkMoppBvTreeShape.obj | debug, object-file run extension, low
-FUN_00cc9d80_cls* FUN_00cc9d80_cls::FUN_00cc9d80(unsigned char acFlags)
+hkScaledMoppBvTreeShape* hkScaledMoppBvTreeShape::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    FUN_00d54960();
+    hkScaledMoppBvTreeShape_Destructor();
     if (acFlags & 1) {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<::hkMemoryRouter*>(pHolder)->m_heap);
@@ -7786,13 +7831,13 @@ FUN_00cc9d80_cls* FUN_00cc9d80_cls::FUN_00cc9d80(unsigned char acFlags)
 }
 }  // namespace fnv_00cc9d80
 
-extern int DAT_01268658;
+extern int bhkMoppBvTreeShape_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x830fed24 (old: DAT_01268658)
 
 // @fnv 0x00cc9db0
 // src: COMMUNITY 0x00cc9db0
 void* __cdecl bhkMoppBvTreeShape_GetRTTI()
 {
-    return &DAT_01268658;
+    return &bhkMoppBvTreeShape_ms_RTTI_View;
 }
 
 // @fnv 0x00cc9dc0
@@ -7831,21 +7876,21 @@ struct S_00cc9df0_Out {
     S_00cc9df0_Val* m_v;
     float m_fValue;
 };
-struct S_00cc9df0_Cls;
+struct bhkMoppBvTreeShape_View7;
 inline S_00cc9df0_Val* GetA(S_00cc9df0_Data* d) { return d ? d->m_kPointA : 0; }
 inline S_00cc9df0_Val* GetB(S_00cc9df0_Data* d) { return d ? d->m_kPointB : 0; }
-struct S_00cc9df0_Cls {
+struct bhkMoppBvTreeShape_View7 { // src: XBOX_RETAIL_PDB 0x829a36f8 (old: S_00cc9df0_Cls)
     int unk00;
     int unk04;
     S_00cc9df0_Data* m_iFourthElementInteger;
     void bhkBvTreeShape_CopyCinfo(S_00cc9df0_Out* arInfo);
     void SetRatioFromValues(S_00cc9df0_Out* out);
 };
-inline S_00cc9df0_Data* GetD(S_00cc9df0_Cls* c) { return c ? c->m_iFourthElementInteger : 0; }
+inline S_00cc9df0_Data* GetD(bhkMoppBvTreeShape_View7* c) { return c ? c->m_iFourthElementInteger : 0; }
 // @fnv 0x00cc9df0
 // pdb: bhkMoppBvTreeShape::CopyCinfo | bhkMoppBvTreeShape.obj | retail, object-file run extension, low
 // pdb params: arInfo
-void S_00cc9df0_Cls::SetRatioFromValues(S_00cc9df0_Out* out)
+void bhkMoppBvTreeShape_View7::SetRatioFromValues(S_00cc9df0_Out* out)
 {
     bhkBvTreeShape_CopyCinfo(out);
     out->m_v = GetB(GetD(this));
@@ -7870,18 +7915,18 @@ struct CC9F10Scale {
     float m_fScale;
 };
 
-struct CC9F10Shape {
+struct hkReferencedObject_View17 { // src: XBOX_RETAIL_PDB 0x8295efd0 (old: CC9F10Shape)
     void Refresh();
 };
 
 struct CC9F10HavokData {
     int unk00;
     int unk04;
-    CC9F10Shape* m_pkShape;
+    hkReferencedObject_View17* m_pkShape;
     float m_fBoundRadius;
 };
 
-class CC9F10Object {
+class bhkMoppBvTreeShape_View { // src: XBOX_RETAIL_PDB 0x829a3838 (old: CC9F10Object)
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -7940,7 +7985,7 @@ public:
 // pdb: bhkMoppBvTreeShape::CopyMembers | bhkMoppBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: apDest, arCloneData
 // pdb locals: fscale, cinfo
-void CC9F10Object::bhkMoppBvTreeShape_CopyMembers(int apDest, CC9F10Scale* arCloneData)
+void bhkMoppBvTreeShape_View::bhkMoppBvTreeShape_CopyMembers(int apDest, CC9F10Scale* arCloneData)
 {
     bool bIsValid;
     CC9F10HavokData* pkData = GetHavokData(&bIsValid);
@@ -7956,7 +8001,7 @@ struct Owner_Target {
     unsigned int m_08;
 };
 
-class FUN_00cca0e0_cls {
+class bhkMoppBvTreeShape_View3 { // src: XBOX_RETAIL_PDB 0x829a3a10 (old: FUN_00cca0e0_cls)
 public:
     virtual void v00() {}
     virtual void v01() {}
@@ -8016,7 +8061,7 @@ void __cdecl ReadBlobObject(unsigned int arStream, unsigned int* arMoppCode);
 // pdb: bhkMoppBvTreeShape::LoadBinary | bhkMoppBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pc, cinfo
-void FUN_00cca0e0_cls::bhkMoppBvTreeShape_LoadBinary(unsigned int arStream) {
+void bhkMoppBvTreeShape_View3::bhkMoppBvTreeShape_LoadBinary(unsigned int arStream) {
     unsigned int value = *(volatile unsigned int*)&arStream;
     bhkBvTreeShape_LoadBinary(value);
     Owner_Target* o = v45(&arStream);
@@ -8042,10 +8087,10 @@ public:
     int unk08;
 };
 
-class CCA1B0Level1 : public CCA1B0RefObject {
+class bhkShape_View22 : public CCA1B0RefObject { // src: EXE 0x01030bf4 (old: CCA1B0Level1)
 public:
-    CCA1B0Level1() : m_pkFirst(0), m_pkSecond(0) { ++ms_uiInstances; }
-    virtual ~CCA1B0Level1();
+    bhkShape_View22() : m_pkFirst(0), m_pkSecond(0) { ++ms_uiInstances; }
+    virtual ~bhkShape_View22();
 
     void* m_pkFirst;
     void* m_pkSecond;
@@ -8053,23 +8098,23 @@ public:
     static unsigned int ms_uiInstances;
 };
 
-class CCA1B0Level2 : public CCA1B0Level1 {
+class bhkBvTreeShape_View13 : public bhkShape_View22 { // src: EXE 0x0104dbac (old: CCA1B0Level2)
 public:
-    CCA1B0Level2() { ++ms_uiInstances; }
-    virtual ~CCA1B0Level2();
+    bhkBvTreeShape_View13() { ++ms_uiInstances; }
+    virtual ~bhkBvTreeShape_View13();
 
     static unsigned int ms_uiInstances;
 };
 
-class CCA1B0Level3 : public CCA1B0Level2 {
+class bhkMoppBvTreeShape_View11 : public bhkBvTreeShape_View13 { // src: EXE 0x010ca24c (old: CCA1B0Level3)
 public:
-    CCA1B0Level3() { ++ms_uiInstances; }
-    virtual ~CCA1B0Level3();
+    bhkMoppBvTreeShape_View11() { ++ms_uiInstances; }
+    virtual ~bhkMoppBvTreeShape_View11();
 
     static unsigned int ms_uiInstances;
 };
 
-class CCA1B0World {
+class bhkMoppBvTreeShape_View8 { // src: XBOX_RETAIL_PDB 0x829a3b20 (old: CCA1B0World)
 public:
     virtual void vfn000();
     virtual void vfn004();
@@ -8120,22 +8165,22 @@ public:
     virtual void vfn0B8();
     virtual void vfn0BC();
     virtual void vfn0C0();
-    virtual void AddObject(CCA1B0Level3* pkObject, void* pvInfo);
+    virtual void AddObject(bhkMoppBvTreeShape_View11* pkObject, void* pvInfo);
 
-    CCA1B0Level3* bhkMoppBvTreeShape_CreateClone(void* arCloneData);
+    bhkMoppBvTreeShape_View11* bhkMoppBvTreeShape_CreateClone(void* arCloneData);
 };
 
-// Creates a CCA1B0Level3, registers it via AddObject with pvInfo, and returns it.
+// Creates a bhkMoppBvTreeShape_View11, registers it via AddObject with pvInfo, and returns it.
 // @fnv 0x00cca1b0
 // src: COMMUNITY 0x00cca1b0
 // pdb: bhkMoppBvTreeShape::CreateClone | bhkMoppBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-CCA1B0Level3* CCA1B0World::bhkMoppBvTreeShape_CreateClone(void* arCloneData)
+bhkMoppBvTreeShape_View11* bhkMoppBvTreeShape_View8::bhkMoppBvTreeShape_CreateClone(void* arCloneData)
 {
     AutoMemContext kContext(0x10);
     bhkSerializable_CloneCritLock();
-    CCA1B0Level3* pkObject = new CCA1B0Level3;
+    bhkMoppBvTreeShape_View11* pkObject = new bhkMoppBvTreeShape_View11;
     AddObject(pkObject, arCloneData);
     bhkSerializable_CloneCritUnlock();
     return pkObject;
@@ -8143,7 +8188,7 @@ CCA1B0Level3* CCA1B0World::bhkMoppBvTreeShape_CreateClone(void* arCloneData)
 
 namespace fnv_00cca4e0 {
 extern int DAT_012680f8;
-extern int DAT_012682cc;
+extern int bhkBvTreeShape_iCount; // src: XBOX_RETAIL_PDB 0x830fea60 (confidence: medium) (old: DAT_012682cc)
 extern int DAT_01268654;
 
 struct FUN_00c87c30_owner {
@@ -8168,38 +8213,39 @@ struct ChainA_cls : public FUN_00c87c30_owner {
 struct ChainB_cls : public ChainA_cls {
     virtual void unkB1();
     ChainB_cls() {
-        DAT_012682cc += 1;
+        bhkBvTreeShape_iCount += 1;
     }
 };
 
-struct FUN_00cca4e0 : public ChainB_cls {
+struct bhkMoppBvTreeShape_View6 : public ChainB_cls { // src: XBOX_RETAIL_PDB 0x829a3c60 (old: FUN_00cca4e0)
     virtual void unkC2();
-    FUN_00cca4e0(unsigned int a);
+    bhkMoppBvTreeShape_View6(unsigned int a);
     void bhkMoppBvTreeShape_Init(unsigned int apShapeCollection);
 };
 
 // Increments DAT_01268654 and calls FUN_00cca360 with the constructor argument.
 // @fnv 0x00cca4e0
+// src: XBOX_RETAIL_PDB 0x829a3d60
 // pdb: bhkMoppBvTreeShape::bhkMoppBvTreeShape | bhkMoppBvTreeShape.obj | retail, call graph, medium
 // pdb note: debug build links it to hkpMoppCode::hkpMoppCode
 // pdb params: apShape
-FUN_00cca4e0::FUN_00cca4e0(unsigned int uiValue) {
+bhkMoppBvTreeShape_View6::bhkMoppBvTreeShape_View6(unsigned int uiValue) {
     DAT_01268654 += 1;
     bhkMoppBvTreeShape_Init(uiValue);
 }
 }  // namespace fnv_00cca4e0
 
-extern int DAT_01268664;
+extern int bhkTriangleShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fed30 (old: DAT_01268664)
 
 // @fnv 0x00cca940
 // src: COMMUNITY 0x00cca940
 int __cdecl bhkTriangleShape_GetRTTI() {
-    return reinterpret_cast<int>(&DAT_01268664);
+    return reinterpret_cast<int>(&bhkTriangleShape_ms_RTTI);
 }
 
-class CCAA80Object {
+class bhkTriangleShape_View5 { // src: XBOX_RETAIL_PDB 0x829a4150 (old: CCAA80Object)
 public:
-    CCAA80Object();
+    bhkTriangleShape_View5();
 
     static void* operator new(unsigned int uiSize);
     static void operator delete(void* pvMem);
@@ -8211,13 +8257,13 @@ public:
     int unk10;
 };
 
-// Allocates and constructs a new CCAA80Object, returning the pointer.
+// Allocates and constructs a new bhkTriangleShape_View5, returning the pointer.
 // @fnv 0x00ccaa80
 // pdb: bhkTriangleShape::CreateObject | bhkTriangleShape.obj | retail, object-file run extension, low
 // pdb note: debug build links it to bhkTriangleShape::CopyCinfo
-CCAA80Object* __cdecl CreateCCAA80Object()
+bhkTriangleShape_View5* __cdecl CreateCCAA80Object()
 {
-    return new CCAA80Object;
+    return new bhkTriangleShape_View5;
 }
 
 extern "C" void _ReadWriteBarrier(void);
@@ -8370,7 +8416,7 @@ struct FUN_00ccab60_rec {
     unsigned int m3C;
 };
 
-struct FUN_00ccab60_cls {
+struct bhkTriangleShape_View3 { // src: XBOX_RETAIL_PDB 0x829a44f0 (old: FUN_00ccab60_cls)
     virtual void v00() {}
     virtual void v01() {}
     virtual void v02() {}
@@ -8426,7 +8472,7 @@ struct FUN_00ccab60_cls {
 // pdb: bhkTriangleShape::LoadBinary | bhkTriangleShape.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: cinfo
-void FUN_00ccab60_cls::ProcessRecord(FUN_00ccab60_arg* arStream)
+void bhkTriangleShape_View3::ProcessRecord(FUN_00ccab60_arg* arStream)
 {
     FUN_00ccab60_arg* volatile* pa = &arStream;
     FUN_00ccab60_arg* a = *pa;
@@ -8606,7 +8652,7 @@ struct FUN_00ccabf0_Data {
 
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long value);
 
-struct FUN_00ccabf0_class {
+struct bhkTriangleShape_View4 { // src: XBOX_RETAIL_PDB 0x829a45c8 (old: FUN_00ccabf0_class)
     virtual void FUN_00ccabf0_00();
     virtual void FUN_00ccabf0_01();
     virtual void FUN_00ccabf0_02();
@@ -8664,7 +8710,7 @@ struct FUN_00ccabf0_class {
 // pdb: bhkTriangleShape::SaveBinary | bhkTriangleShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void __thiscall FUN_00ccabf0_class::bhkTriangleShape_SaveBinary(FUN_00ccabf0_Param* arStream)
+void __thiscall bhkTriangleShape_View4::bhkTriangleShape_SaveBinary(FUN_00ccabf0_Param* arStream)
 {
     unsigned char local;
     FUN_00ccabf0_Data* data = this->FUN_00ccabf0_45(&local);
@@ -8891,14 +8937,14 @@ void bhkSerializable_CloneCritLock();
 void bhkSerializable_CloneCritUnlock();
 void* __cdecl Object_DispatchCommandFour(unsigned int n);
 
-struct S_00ccacf0_Obj {
+struct bhkTriangleShape_View10 { // src: XBOX_RETAIL_PDB 0x829a4150 (old: S_00ccacf0_Obj)
     int unk00; int unk04; int unk08; int unk0c; int unk10;
-    S_00ccacf0_Obj();
+    bhkTriangleShape_View10();
     static void* operator new(unsigned int n) { return Object_DispatchCommandFour(n); }
     static void operator delete(void*) {}
 };
 
-struct S_00ccacf0_Owner {
+struct bhkTriangleShape_View11 { // src: XBOX_RETAIL_PDB 0x829a4758 (old: S_00ccacf0_Owner)
     virtual void vfn_00();
     virtual void vfn_01();
     virtual void vfn_02();
@@ -8948,21 +8994,21 @@ struct S_00ccacf0_Owner {
     virtual void vfn_2e();
     virtual void vfn_2f();
     virtual void vfn_30();
-    virtual void vfn_c4(S_00ccacf0_Obj* p, int a);
-    S_00ccacf0_Obj* bhkTriangleShape_CreateClone(int arCloneData);
+    virtual void vfn_c4(bhkTriangleShape_View10* p, int a);
+    bhkTriangleShape_View10* bhkTriangleShape_CreateClone(int arCloneData);
 };
 
-// Sets the TLS context to 0x10, allocates a new S_00ccacf0_Obj, passes it with a to vfn_c4, and returns the object.
+// Sets the TLS context to 0x10, allocates a new bhkTriangleShape_View10, passes it with a to vfn_c4, and returns the object.
 // @fnv 0x00ccacf0
 // src: XBOX_PDB 0x00ccacf0
 // pdb: bhkTriangleShape::CreateClone | bhkTriangleShape.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-S_00ccacf0_Obj* S_00ccacf0_Owner::bhkTriangleShape_CreateClone(int arCloneData)
+bhkTriangleShape_View10* bhkTriangleShape_View11::bhkTriangleShape_CreateClone(int arCloneData)
 {
     S_00ccacf0_Ctx guard(0x10);
     bhkSerializable_CloneCritLock();
-    S_00ccacf0_Obj* p = new S_00ccacf0_Obj;
+    bhkTriangleShape_View10* p = new bhkTriangleShape_View10;
     vfn_c4(p, arCloneData);
     bhkSerializable_CloneCritUnlock();
     return p;
@@ -8970,7 +9016,7 @@ S_00ccacf0_Obj* S_00ccacf0_Owner::bhkTriangleShape_CreateClone(int arCloneData)
 }  // namespace fnv_00ccacf0
 
 namespace fnv_00ccae90 {
-struct FUN_00ccae90_Object {
+struct bhkAngularDashpotAction_View8 { // src: XBOX_RETAIL_PDB 0x829a48b0 (old: FUN_00ccae90_Object)
     unsigned int m_type;
     unsigned int m_sReferenceCount;
     unsigned int m_flags;
@@ -8986,7 +9032,7 @@ extern __declspec(thread) unsigned int tlsCurrentContext;
 // pdb: bhkAngularDashpotAction::KillCinfo | bhkAngularDashpotAction.obj | retail, vtable slot, high
 // pdb params: abCreated
 // pdb locals: tempMemContext, pi
-void FUN_00ccae90_Object::ReleaseResource(char abCreated) {
+void bhkAngularDashpotAction_View8::ReleaseResource(char abCreated) {
     unsigned int previousContext = tlsCurrentContext;
     tlsCurrentContext = 0x10;
     if (abCreated) {
@@ -9003,7 +9049,7 @@ extern const char* g_pcCCB080Name;
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
 
-class FUN_00ccb080_cls {
+class bhkConvexShape_View5 { // src: XBOX_RETAIL_PDB 0x829704c0 (old: FUN_00ccb080_cls)
 public:
     void bhkConvexShape_GetViewerStrings(StrArr* apStrings);
     void AddNameToArray(StrArr* pkArray);
@@ -9014,7 +9060,7 @@ public:
 // pdb: bhkTriangleShape::GetViewerStrings | bhkTriangleShape.obj | retail, object-file run extension, low
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void FUN_00ccb080_cls::AddNameToArray(StrArr* pkArray)
+void bhkConvexShape_View5::AddNameToArray(StrArr* pkArray)
 {
     AutoMemContext kScope(0x10);
     bhkConvexShape_GetViewerStrings(pkArray);
@@ -9045,11 +9091,11 @@ void* bhkHeightFieldShape_GetRTTI()
     return &g_unk01268f90;
 }
 
-extern int DAT_01030bf4;
-extern int DAT_010ca5c4;
-extern int DAT_010ca4dc;
+extern int bhkShape_vftable; // src: EXE 0x01030bf4 (old: DAT_01030bf4)
+extern int bhkHeightFieldShape_vftable; // src: EXE 0x010ca5c4 (old: DAT_010ca5c4)
+extern int bhkPlaneShape_vftable; // src: EXE 0x010ca4dc (old: DAT_010ca4dc)
 extern int DAT_012680f8;
-extern int DAT_01268f8c;
+extern int bhkHeightFieldShape_iCount; // src: XBOX_RETAIL_PDB 0x830ff600 (confidence: medium) (old: DAT_01268f8c)
 extern int DAT_0126866c;
 
 struct AllocationBase {
@@ -9067,14 +9113,14 @@ struct S_00c87c30_Base {
 
 struct TargetObject : AllocationBase, S_00c87c30_Base {
     TargetObject() : S_00c87c30_Base() {
-        m_pVtable = &DAT_01030bf4;
+        m_pVtable = &bhkShape_vftable;
         unsigned int count = 1;
         m_uiData1 = 0;
         m_uiData2 = 0;
         DAT_012680f8 += count;
-        m_pVtable = &DAT_010ca5c4;
-        DAT_01268f8c += count;
-        m_pVtable = &DAT_010ca4dc;
+        m_pVtable = &bhkHeightFieldShape_vftable;
+        bhkHeightFieldShape_iCount += count;
+        m_pVtable = &bhkPlaneShape_vftable;
         DAT_0126866c += count;
     }
 };
@@ -9113,7 +9159,7 @@ struct FUN_00ccb2b0_Obj {
     float m_f3c;
 };
 
-class FUN_00ccb2b0_cls {
+class bhkPlaneShape_View2 { // src: XBOX_RETAIL_PDB 0x829a4e48 (old: FUN_00ccb2b0_cls)
 public:
     virtual void v00();
     virtual void v01();
@@ -9171,7 +9217,7 @@ public:
 // pdb: bhkPlaneShape::CopyMembers | bhkPlaneShape.obj | retail, upstream name already matches, high
 // pdb params: apDest, arCloneData
 // pdb locals: fscale, cinfo
-void FUN_00ccb2b0_cls::bhkPlaneShape_CopyMembers(int apDest, FUN_00ccb2b0_Param* arCloneData)
+void bhkPlaneShape_View2::bhkPlaneShape_CopyMembers(int apDest, FUN_00ccb2b0_Param* arCloneData)
 {
     unsigned char flag;
     FUN_00ccb2b0_Obj* obj = this->GetScale(&flag);
@@ -9199,7 +9245,7 @@ struct CCB350Data {
     unsigned long m_aulValues[12];
 };
 
-class CCB350Base {
+class bhkShape_View10 { // src: XBOX_RETAIL_PDB 0x82956678 (old: CCB350Base)
 public:
     virtual void vfn000();
     virtual void vfn004();
@@ -9251,7 +9297,7 @@ public:
     void LoadBase(NiStream* arStream);
 };
 
-class CCB350Object : public CCB350Base {
+class bhkPlaneShape_View4 : public bhkShape_View10 { // src: XBOX_RETAIL_PDB 0x829a4f08 (old: CCB350Object)
 public:
     void bhkPlaneShape_LoadBinary(NiStream* arStream);
 };
@@ -9262,7 +9308,7 @@ public:
 // pdb: bhkPlaneShape::LoadBinary | bhkPlaneShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void CCB350Object::bhkPlaneShape_LoadBinary(NiStream* arStream)
+void bhkPlaneShape_View4::bhkPlaneShape_LoadBinary(NiStream* arStream)
 {
     LoadBase(arStream);
     if (StreamField<unsigned char>(*arStream, 0x1e5) != 1) {
@@ -9302,7 +9348,7 @@ struct FUN_00ccb3e0_Data {
     volatile unsigned int unk3C;
 };
 
-struct FUN_00ccb3e0_Class {
+struct bhkPlaneShape_View3 { // src: XBOX_RETAIL_PDB 0x829a4fe0 (old: FUN_00ccb3e0_Class)
     virtual void vf00();
     virtual void vf01();
     virtual void vf02();
@@ -9315,7 +9361,7 @@ struct FUN_00ccb3e0_Class {
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -9331,7 +9377,7 @@ struct FUN_00ccb3e0_Class {
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -9341,7 +9387,7 @@ struct FUN_00ccb3e0_Class {
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -9357,7 +9403,7 @@ struct FUN_00ccb3e0_Class {
 // pdb: bhkPlaneShape::SaveBinary | bhkPlaneShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void __thiscall FUN_00ccb3e0_Class::bhkPlaneShape_SaveBinary(unsigned char* arStream)
+void __thiscall bhkPlaneShape_View3::bhkPlaneShape_SaveBinary(unsigned char* arStream)
 {
     unsigned char value;
     FUN_00ccb3e0_Data* data = bhkPlaneShape_CreateCinfo(&value);
@@ -9598,7 +9644,7 @@ extern "C" void __cdecl bhkSerializable_CloneCritLock();
 extern "C" void __cdecl bhkSerializable_CloneCritUnlock();
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
 extern "C" int DAT_012680f8;
-extern "C" int DAT_01268f8c;
+extern "C" int bhkHeightFieldShape_iCount; // src: XBOX_RETAIL_PDB 0x830ff600 (confidence: medium) (old: DAT_01268f8c)
 extern "C" int DAT_0126866c;
 
 struct SpawnRoot_cls
@@ -9628,7 +9674,7 @@ struct SpawnB_cls : SpawnA_cls
     virtual void v_b0();
     SpawnB_cls()
     {
-        DAT_01268f8c += 1;
+        bhkHeightFieldShape_iCount += 1;
     }
 };
 
@@ -9641,7 +9687,7 @@ struct SpawnC_cls : SpawnB_cls
     }
 };
 
-struct FUN_00ccb4e0_cls
+struct bhkPlaneShape_View8 // src: XBOX_RETAIL_PDB 0x829a5170 (old: FUN_00ccb4e0_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -9693,15 +9739,16 @@ struct FUN_00ccb4e0_cls
     virtual void v2f();
     virtual void v30();
     virtual void Dispatch(SpawnC_cls* obj, unsigned int param);
-    SpawnC_cls* CreateSpawnC(unsigned int arCloneData);
+    SpawnC_cls* CreateClone(unsigned int arCloneData);
 };
 
 // Sets up a TLS guard, allocates a SpawnC_cls, dispatches it with param, and returns the new object.
 // @fnv 0x00ccb4e0
+// src: XBOX_RETAIL_PDB 0x829a5170
 // pdb: bhkPlaneShape::CreateClone | bhkPlaneShape.obj | retail, object-file gap fill, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-SpawnC_cls* FUN_00ccb4e0_cls::CreateSpawnC(unsigned int arCloneData)
+SpawnC_cls* bhkPlaneShape_View8::CreateClone(unsigned int arCloneData)
 {
     TlsGuard_t guard;
     bhkSerializable_CloneCritLock();
@@ -9755,7 +9802,7 @@ struct CCB730Child {
     static void* operator new(CCB730size_t, void* pvMem) { return pvMem; }
 };
 
-struct CCB730Owner {
+struct bhkPlaneShape_View { // src: XBOX_RETAIL_PDB 0x829a4c60 (old: CCB730Owner)
     int unk00;
     int unk04;
     void* m_pParentNode;
@@ -9770,7 +9817,7 @@ struct CCB730Owner {
 // pdb: bhkPlaneShape::CreateCinfo | bhkPlaneShape.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-CCB730Child* CCB730Owner::bhkPlaneShape_CreateCinfo(bool* arCreated)
+CCB730Child* bhkPlaneShape_View::bhkPlaneShape_CreateCinfo(bool* arCreated)
 {
     AutoMemContext kScope(0x10);
     *arCreated = (m_pkChild == 0);
@@ -9793,8 +9840,8 @@ void* __cdecl bhkExtendedMeshShapeData_GetRTTI()
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct FunObjBase_b9645 {
-    FunObjBase_b9645();
+struct NiObject_View20 { // src: XBOX_DEBUG_PDB 0x83916698 (old: FunObjBase_b9645)
+    NiObject_View20();
     virtual void unk00();
     unsigned int m_04;
     static void* operator new(unsigned int size) throw() {
@@ -9802,20 +9849,20 @@ struct FunObjBase_b9645 {
     }
 };
 
-struct FunObj_b9645 : public FunObjBase_b9645 {
+struct bhkExtendedMeshShapeData_View5 : public NiObject_View20 { // src: EXE 0x010ca6b4 (old: FunObj_b9645)
     virtual void unk10();
     unsigned int m_08;
     unsigned int m_0c;
-    FunObj_b9645() {
+    bhkExtendedMeshShapeData_View5() {
         m_08 = 0;
         m_0c = 0;
     }
 };
 
-// Allocates and constructs a new FunObj_b9645, returning the new object.
+// Allocates and constructs a new bhkExtendedMeshShapeData_View5, returning the new object.
 // @fnv 0x00ccb9a0
-FunObj_b9645* CreateFunObj() {
-    return new FunObj_b9645();
+bhkExtendedMeshShapeData_View5* CreateFunObj() {
+    return new bhkExtendedMeshShapeData_View5();
 }
 
 // Decompilation candidate for FUN_00ccba30 (0x00ccba30, 32 bytes).
@@ -9882,7 +9929,7 @@ void HC1Base::bhkExtendedMeshShape_RegisterStreamables(NiStream* arStream)
     BSPackedAdditionalGeometryData_RegisterStreamables(arStream);
 }
 
-struct FUN_00ccba50_cls
+struct bhkShape_View6 // src: XBOX_RETAIL_PDB 0x82956788 (old: FUN_00ccba50_cls)
 {
     int unk00;
     int unk04;
@@ -9890,12 +9937,12 @@ struct FUN_00ccba50_cls
     int unk0C;
     int unk10;
     int m_14;
-    char bhkShape_IsEqual(FUN_00ccba50_cls* apObject);
-    char Equals(FUN_00ccba50_cls* p);
+    char bhkShape_IsEqual(bhkShape_View6* apObject);
+    char Equals(bhkShape_View6* p);
 };
 
 // @fnv 0x00ccba50
-char FUN_00ccba50_cls::Equals(FUN_00ccba50_cls* apOther)
+char bhkShape_View6::Equals(bhkShape_View6* apOther)
 {
     char r = bhkShape_IsEqual(apOther);
     if (r)
@@ -9911,14 +9958,14 @@ struct FUN_00d55530_result {
     int m_04;
 };
 
-struct FUN_00d55530_cls {
+struct hkpExtendedMeshShape_View8 { // src: XBOX_DEBUG_PDB 0x834ddc68 (old: FUN_00d55530_cls)
     FUN_00d55530_result* __thiscall hkpExtendedMeshShape_getMeshMaterial(int key);
 };
 
 struct FUN_00ccba70_cls {
     int unk00;
     int unk04;
-    FUN_00d55530_cls* m_08;
+    hkpExtendedMeshShape_View8* m_08;
     int GetValueForArg(int arg);
 };
 
@@ -9927,7 +9974,7 @@ struct FUN_00ccba70_cls {
 int FUN_00ccba70_cls::GetValueForArg(int arg)
 {
     int result = 0x24;
-    FUN_00d55530_cls* pTarget = this ? m_08 : (FUN_00d55530_cls*)0;
+    hkpExtendedMeshShape_View8* pTarget = this ? m_08 : (hkpExtendedMeshShape_View8*)0;
     if (arg != -1) {
         result = pTarget->hkpExtendedMeshShape_getMeshMaterial(arg)->m_04;
     }
@@ -9946,15 +9993,16 @@ struct RefObjCC {
 };
 
 
-struct FUN_00ccbaa0 {
+struct hkExtendedMeshShapeCinfo { // src: XBOX_DEBUG_PDB 0x833904c8 (confidence: medium) (old: FUN_00ccbaa0)
     void* m_p0;
     NiPointer<RefObjCC> m_sp;
-    FUN_00ccbaa0(RefObjCC* p);
+    hkExtendedMeshShapeCinfo(RefObjCC* p);
 };
 
 // Constructs the holder with a null pointer and stores the given RefObjCC in the smart pointer, incrementing its reference count.
 // @fnv 0x00ccbaa0
-FUN_00ccbaa0::FUN_00ccbaa0(RefObjCC* apObject)
+// src: XBOX_DEBUG_PDB 0x833904c8 (confidence: medium)
+hkExtendedMeshShapeCinfo::hkExtendedMeshShapeCinfo(RefObjCC* apObject)
     : m_p0(0), m_sp(0)
 {
     m_sp = apObject;
@@ -10170,13 +10218,13 @@ struct TlsFlagGuard
     }
 };
 
-struct FUN_00ccbb50_pool
+struct MemoryManager_View54 // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00ccbb50_pool)
 {
     void MemoryManager_Deallocate(int apMem);
 };
-extern FUN_00ccbb50_pool DAT_011f6238;
+extern MemoryManager_View54 DAT_011f6238;
 
-class FUN_00ccbb50_cls
+class bhkExtendedMeshSubPart_View2 // src: XBOX_RETAIL_PDB 0x829a57e8 (old: FUN_00ccbb50_cls)
 {
 public:
     unsigned int unk00;
@@ -10184,13 +10232,13 @@ public:
     unsigned int unk08;
     char* m_0c;
     char* m_10;
-    void UpdateState_00ccbb50();
+    void bhkExtendedMeshSubPart_Destructor();
 };
 
 // @fnv 0x00ccbb50
-// src: GUESS 0x00ccbb50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829a57e8
 // pdb: bhkExtendedMeshSubPart::`vector deleting destructor' | bhkExtendedMeshShape.obj | retail, object-file run extension, low
-void FUN_00ccbb50_cls::UpdateState_00ccbb50()
+void bhkExtendedMeshSubPart_View2::bhkExtendedMeshSubPart_Destructor()
 {
     TlsFlagGuard guard;
     if (m_04 != 0)
@@ -10435,7 +10483,7 @@ struct FNVHolder {
     FNVRefObj* m_object;
 };
 struct FNVParam {
-    FNVRefObj* __thiscall FUN_00a63430();
+    FNVRefObj* __thiscall NiStream_GetObjectFromLinkID();
 };
 struct FNVTarget {
     void* m_ppVirtualMethodTable;
@@ -10453,7 +10501,7 @@ void FNVTarget::AssignRefObject(FNVParam* arStream)
 {
     bool initialized;
     FNVHolder* holder = reinterpret_cast<FNVQuery*>(m_ppVirtualMethodTable)[45](this, &initialized);
-    FNVRefObj* object = arStream->FUN_00a63430();
+    FNVRefObj* object = arStream->NiStream_GetObjectFromLinkID();
     FNVRefObj* oldObject = holder->m_object;
     if (oldObject != object) {
         if (oldObject && InterlockedDecrement(&oldObject->m_refcount) == 0)
@@ -10469,7 +10517,7 @@ struct S_00ccc620_Pair {
     int a;
     int b;
 };
-struct S_00ccc620_Obj {
+struct bhkExtendedMeshSubPart_View3 { // src: XBOX_RETAIL_PDB 0x829a6280 (old: S_00ccc620_Obj)
     unsigned int unk00;
     float* unk04;
     unsigned int unk08;
@@ -10482,7 +10530,7 @@ struct S_00ccc620_Obj {
 // src: XBOX_PDB 0x00ccc620
 // pdb: bhkExtendedMeshSubPart::SaveBinary | bhkExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
-void S_00ccc620_Obj::bhkExtendedMeshSubPart_SaveBinary(NiStream& arStream)
+void bhkExtendedMeshSubPart_View3::bhkExtendedMeshSubPart_SaveBinary(NiStream& arStream)
 {
     WriteBinaryArray(*OutputStream(arStream), &unk00, 1);
     WriteBinaryArray(*OutputStream(arStream), unk04, unk00 * 3);
@@ -10552,7 +10600,7 @@ struct CCCF00Entity {
     float m_fMass;
 };
 
-class CCCF00RigidBody {
+class bhkExtendedMeshShape_View { // src: XBOX_RETAIL_PDB 0x829a65c0 (old: CCCF00RigidBody)
 public:
     virtual void vfunc00();
     virtual void vfunc01();
@@ -10618,7 +10666,7 @@ public:
 // pdb: bhkExtendedMeshShape::SaveBinary | bhkExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: bcreated, ps
-void CCCF00RigidBody::bhkExtendedMeshShape_SaveBinary(NiStream& arStream) {
+void bhkExtendedMeshShape_View::bhkExtendedMeshShape_SaveBinary(NiStream& arStream) {
     bool bLocked;
     Lock(bLocked);
     CCCF00Entity* pkEntity = m_pkEntity;
@@ -10637,17 +10685,17 @@ extern int bhkCylinderShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268694 (old: DA
 void* Runtime_GetTarget00ccd0f0Address() { return &bhkCylinderShape_ms_RTTI; }
 
 namespace fnv_00ccd1d0 {
-extern int DAT_01267e30;
+extern int hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 struct ccd1_inner_t {
-    float __thiscall FUN_00d571a0();
+    float __thiscall hkpCylinderShape_getCylinderRadius();
 };
 
 struct ccd1_stage_t {
     void __thiscall bhkConvexShape_CopyCinfo(void* out);
 };
 
-struct FUN_00ccd1d0_cls {
+struct bhkCylinderShape_View6 { // src: XBOX_RETAIL_PDB 0x829a6900 (old: FUN_00ccd1d0_cls)
     void* unk00;
     void* unk04;
     ccd1_inner_t* m_pInner;
@@ -10658,14 +10706,14 @@ struct FUN_00ccd1d0_cls {
 // src: XBOX_RETAIL_PDB 0x00ccd1d0
 // pdb: bhkCylinderShape::CopyCinfo | bhkCylinderShape.obj | retail, call graph (shared callers), high
 // pdb params: arInfo
-void FUN_00ccd1d0_cls::bhkCylinderShape_CopyCinfo(void* arInfo) {
+void bhkCylinderShape_View6::bhkCylinderShape_CopyCinfo(void* arInfo) {
     ((ccd1_stage_t*)this)->bhkConvexShape_CopyCinfo(arInfo);
     char* o = (char*)arInfo;
     char* a;
     if (this != 0 && m_pInner != 0) {
         a = (char*)m_pInner + 0x20;
     } else {
-        a = (char*)&DAT_01267e30;
+        a = (char*)&hkVector4Zero;
     }
     ((bhkLimitedHingeVector_blk_00cc0000_o2*)(o + 0x10))->SetQuaternionComponentsFromVector((const float*)a);
 
@@ -10673,13 +10721,13 @@ void FUN_00ccd1d0_cls::bhkCylinderShape_CopyCinfo(void* arInfo) {
     if (this != 0 && m_pInner != 0) {
         b = (char*)m_pInner + 0x30;
     } else {
-        b = (char*)&DAT_01267e30;
+        b = (char*)&hkVector4Zero;
     }
     ((bhkLimitedHingeVector_blk_00cc0000_o2*)(o + 0x20))->SetQuaternionComponentsFromVector((const float*)b);
 
     float r;
     if (this != 0 && m_pInner != 0) {
-        r = m_pInner->FUN_00d571a0();
+        r = m_pInner->hkpCylinderShape_getCylinderRadius();
     } else {
         r = 0.0f;
     }
@@ -10688,23 +10736,23 @@ void FUN_00ccd1d0_cls::bhkCylinderShape_CopyCinfo(void* arInfo) {
 }  // namespace fnv_00ccd1d0
 
 extern void* __cdecl Object_DispatchCommandFour(unsigned int size);
-struct FUN_00ccd100 {
+struct bhkCylinderShape_View4 { // src: XBOX_RETAIL_PDB 0x829a6820 (old: FUN_00ccd100)
     void* vtable;
     unsigned int refCount;
     unsigned int flags;
     unsigned int dataA;
     unsigned int dataB;
-    FUN_00ccd100();
+    bhkCylinderShape_View4();
     static void* __cdecl operator new(unsigned int bytes) {
         return Object_DispatchCommandFour(bytes);
     }
 };
-// Allocates and constructs a new FUN_00ccd100 object, returning its pointer.
+// Allocates and constructs a new bhkCylinderShape_View4 object, returning its pointer.
 // @fnv 0x00ccd250
 // src: EXE 0x00ccd250
 // pdb: bhkCylinderShape::CreateObject | bhkCylinderShape.obj | retail, upstream name already matches, high
-FUN_00ccd100* __cdecl bhkCylinderShape_CreateObject() {
-    return new FUN_00ccd100;
+bhkCylinderShape_View4* __cdecl bhkCylinderShape_CreateObject() {
+    return new bhkCylinderShape_View4;
 }
 
 extern "C" void _ReadWriteBarrier(void);
@@ -10850,7 +10898,7 @@ struct S_00ccd330_Data {
     unsigned int unk2C;
 };
 
-struct S_00ccd330_Foo {
+struct bhkCapsuleShape_View5 { // src: XBOX_RETAIL_PDB 0x8297dd60 (old: S_00ccd330_Foo)
     virtual void v00() {}
     virtual void v01() {}
     virtual void v02() {}
@@ -10908,7 +10956,7 @@ struct S_00ccd330_Foo {
 // pdb: bhkCapsuleShape::LoadBinary | bhkCapsuleShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void __thiscall S_00ccd330_Foo::bhkCapsuleShape_LoadBinary(S_00ccd330_Arg* arStream)
+void __thiscall bhkCapsuleShape_View5::bhkCapsuleShape_LoadBinary(S_00ccd330_Arg* arStream)
 {
     S_00ccd330_Arg* volatile* pa = &arStream;
     S_00ccd330_Arg* a = *pa;
@@ -11060,7 +11108,7 @@ struct FUN_00ccd3a0_arg
     unsigned char m_1e4;
 };
 
-struct FUN_00ccd3a0_cls
+struct bhkCapsuleShape_View3 // src: XBOX_RETAIL_PDB 0x8297de20 (old: FUN_00ccd3a0_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -11118,7 +11166,7 @@ struct FUN_00ccd3a0_cls
 // pdb: bhkCapsuleShape::SaveBinary | bhkCapsuleShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void FUN_00ccd3a0_cls::bhkCapsuleShape_SaveBinary(FUN_00ccd3a0_arg* arStream)
+void bhkCapsuleShape_View3::bhkCapsuleShape_SaveBinary(FUN_00ccd3a0_arg* arStream)
 {
     unsigned int tmp;
     volatile unsigned int* p = vGet((unsigned char*)&tmp + 3);
@@ -11187,15 +11235,16 @@ struct TransformHolder {
     int m_enableCallback;
     TransformRecord* m_record;
     void __thiscall bhkCylinderShape_CopyCinfo(TransformRecord* arInfo);
-    TransformRecord* __thiscall GetOrCreateTransform(bool* arCreated);
+    TransformRecord* __thiscall bhkCylinderShape_CreateCinfo(bool* arCreated);
 };
 
 // Returns m_record, allocating and initialising a TransformRecord when it is null and invoking the callback if enabled.
 // @fnv 0x00ccd520
+// src: XBOX_RETAIL_PDB 0x829a6c00
 // pdb: bhkCylinderShape::CreateCinfo | bhkCylinderShape.obj | retail, object-file gap fill, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-TransformRecord* TransformHolder::GetOrCreateTransform(bool* arCreated) {
+TransformRecord* TransformHolder::bhkCylinderShape_CreateCinfo(bool* arCreated) {
     MemoryContextScope m_uiMemoryContext;
     bool isNew = m_record == 0;
     *arCreated = isNew;
@@ -11420,10 +11469,10 @@ struct S_00ccd610_Router {
     S_00ccd610_Alloc& heap() { return *unk10; }
 };
 S_00ccd610_Router* hkMemoryRouter_getInstance() throw();
-extern float DAT_011b153c;
+extern float hkConvexShapeDefaultRadius; // src: XBOX_RETAIL_PDB 0x83036cac (old: DAT_011b153c)
 
 
-struct S_00ccd610_Obj : hkReferencedObject {
+struct hkpCylinderShape_View10 : hkReferencedObject { // src: XBOX_RETAIL_PDB 0x82a45b48 (old: S_00ccd610_Obj)
     int unk08;
     int unk0c;
     int unk10;
@@ -11446,10 +11495,10 @@ struct S_00ccd610_Obj : hkReferencedObject {
     int unk54;
     int unk58;
     int unk5c;
-    S_00ccd610_Obj(int a, int b, float c, float d);
+    hkpCylinderShape_View10(int a, int b, float c, float d);
 };
 
-struct S_00ccd610_Cls {
+struct bhkCylinderShape_View8 { // src: XBOX_RETAIL_PDB 0x829a6ce8 (old: S_00ccd610_Cls)
     virtual void vfn_00();
     virtual void vfn_04();
     virtual void vfn_08();
@@ -11489,28 +11538,28 @@ struct S_00ccd610_Cls {
     void bhkCylinderShape_Init(int arTop, int arBottom, float afRad);
 };
 
-// Allocates an S_00ccd610_Obj with the given arguments and DAT_011b153c, passes it to vfn_8c, then calls its FUN_00c905b0.
+// Allocates an hkpCylinderShape_View10 with the given arguments and hkConvexShapeDefaultRadius, passes it to vfn_8c, then calls its hkReferencedObject_removeReference.
 // @fnv 0x00ccd610
 // src: XBOX_RETAIL_PDB 0x00ccd610
 // pdb: bhkCylinderShape::Init | bhkCylinderShape.obj | retail, object-file gap fill, high
 // pdb params: arInfo
 // pdb locals: hkva, hkvb, cinfo
-void S_00ccd610_Cls::bhkCylinderShape_Init(int arTop, int arBottom, float afRad)
+void bhkCylinderShape_View8::bhkCylinderShape_Init(int arTop, int arBottom, float afRad)
 {
     S_00ccd610_Ctx ctx(0x10);
-    S_00ccd610_Obj* o = new S_00ccd610_Obj(arTop, arBottom, afRad, DAT_011b153c);
+    hkpCylinderShape_View10* o = new hkpCylinderShape_View10(arTop, arBottom, afRad, hkConvexShapeDefaultRadius);
     this->vfn_8c(o);
     o->removeReference();
 }
 }  // namespace fnv_00ccd610
 
-extern int g_012686a0;
+extern int bhkConvexVerticesShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fed6c (old: g_012686a0)
 
 // @fnv 0x00ccdc30
 // src: COMMUNITY 0x00ccdc30
 int* __cdecl bhkConvexVerticesShape_GetRTTI()
 {
-    return &g_012686a0;
+    return &bhkConvexVerticesShape_ms_RTTI;
 }
 
 // Constructor of a four-level Havok wrapper class: each level bumps its own live-instance counter.
@@ -11536,52 +11585,53 @@ public:
     unsigned int m_uiData;
 };
 
-class CDC40LevelA : public CDC40Holder {
+class bhkShape_View23 : public CDC40Holder { // src: EXE 0x01030bf4 (old: CDC40LevelA)
 public:
-    CDC40LevelA() { ++g_iCDC40LevelACount; }
-    virtual ~CDC40LevelA();
+    bhkShape_View23() { ++g_iCDC40LevelACount; }
+    virtual ~bhkShape_View23();
 };
 
-class CDC40LevelB : public CDC40LevelA {
+class bhkSphereRepShape_View8 : public bhkShape_View23 { // src: EXE 0x01030b0c (old: CDC40LevelB)
 public:
-    CDC40LevelB() { ++g_iCDC40LevelBCount; }
-    virtual ~CDC40LevelB();
+    bhkSphereRepShape_View8() { ++g_iCDC40LevelBCount; }
+    virtual ~bhkSphereRepShape_View8();
 };
 
-class CDC40LevelC : public CDC40LevelB {
+class bhkConvexShape_View12 : public bhkSphereRepShape_View8 { // src: EXE 0x01030a24 (old: CDC40LevelC)
 public:
-    CDC40LevelC() { ++g_iCDC40LevelCCount; }
-    virtual ~CDC40LevelC();
+    bhkConvexShape_View12() { ++g_iCDC40LevelCCount; }
+    virtual ~bhkConvexShape_View12();
 };
 
-class FUN_00ccdc40 : public CDC40LevelC {
+class bhkConvexVerticesShape_View7 : public bhkConvexShape_View12 { // src: EXE 0x010ca924 (old: FUN_00ccdc40)
 public:
-    FUN_00ccdc40();
-    virtual ~FUN_00ccdc40();
+    bhkConvexVerticesShape_View7();
+    virtual ~bhkConvexVerticesShape_View7();
 };
 
 // Constructs a CDC40LevelD object and increments the global CDC40 level D instance counter.
 // @fnv 0x00ccdc40
+// src: XBOX_RETAIL_PDB 0x829a7288 (confidence: medium)
 // pdb: bhkConvexVerticesShape::bhkConvexVerticesShape | bhkConvexVerticesShape.obj | retail, object-file run extension, low
-FUN_00ccdc40::FUN_00ccdc40()
+bhkConvexVerticesShape_View7::bhkConvexVerticesShape_View7()
 {
     ++g_iCDC40LevelDCount;
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct RefObject20_b9084 {
+struct bhkConvexVerticesShape_View8 { // src: XBOX_RETAIL_PDB 0x829a7288 (confidence: medium) (old: RefObject20_b9084)
     char m00[0x14];
-    RefObject20_b9084();
+    bhkConvexVerticesShape_View8();
     static void* operator new(unsigned int size) { return Object_DispatchCommandFour(size); }
 };
 
-// Allocates and constructs a RefObject20_b9084 via its operator new and returns the new object.
+// Allocates and constructs a bhkConvexVerticesShape_View8 via its operator new and returns the new object.
 // @fnv 0x00ccdd00
 // pdb: bhkConvexVerticesShape::CreateObject | bhkConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb note: debug build links it to bhkConvexVerticesShape::~bhkConvexVerticesShape
-RefObject20_b9084* CreateRefObject20() {
-    return new RefObject20_b9084();
+bhkConvexVerticesShape_View8* CreateRefObject20() {
+    return new bhkConvexVerticesShape_View8();
 }
 
 struct FUN_00ccdd70_arg {
@@ -11598,7 +11648,7 @@ public:
     void hkConvexVerticesShapeCinfo_Scale(float value);
 };
 
-class FUN_00ccdd70_cls {
+class bhkShape_View7 { // src: XBOX_RETAIL_PDB 0x829567e8 (old: FUN_00ccdd70_cls)
 public:
     virtual void v00();
     virtual void v01();
@@ -11655,7 +11705,7 @@ public:
 // pdb: bhkConvexVerticesShape::CopyMembers | bhkConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: apDest, arCloneData
 // pdb locals: fscale, cinfo
-void FUN_00ccdd70_cls::ApplyResultValue(int a1, FUN_00ccdd70_arg* a2)
+void bhkShape_View7::ApplyResultValue(int a1, FUN_00ccdd70_arg* a2)
 {
     unsigned char flag;
     CdResultObj* result = this->GetResult(&flag);
@@ -11686,7 +11736,7 @@ extern float DAT_010c72bc;
 void CCDDE0SwapVector(CCDDE0Data* apCInfo, CCDDE0Shape* aiSize, CCDDE0Vector3* apArray);
 void CCDDE0ConvertVector(NiStream* arStream, CCDDE0Vector3* arArray);
 
-class CCDDE0Base {
+class bhkConvexShape_View7 { // src: XBOX_RETAIL_PDB 0x829703e8 (old: CCDDE0Base)
 public:
     virtual void vfunc00();
     virtual void vfunc01();
@@ -11738,7 +11788,7 @@ public:
     void Load(NiStream* arStream);
 };
 
-class CCDDE0Object : public CCDDE0Base {
+class bhkConvexVerticesShape_View4 : public bhkConvexShape_View7 { // src: XBOX_RETAIL_PDB 0x829a74a0 (old: CCDDE0Object)
 public:
     void bhkConvexVerticesShape_LoadBinary(NiStream* arStream);
 };
@@ -11749,9 +11799,9 @@ public:
 // pdb: bhkConvexVerticesShape::LoadBinary | bhkConvexVerticesShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo, iSize
-void CCDDE0Object::bhkConvexVerticesShape_LoadBinary(NiStream* arStream)
+void bhkConvexVerticesShape_View4::bhkConvexVerticesShape_LoadBinary(NiStream* arStream)
 {
-    CCDDE0Base::Load(arStream);
+    bhkConvexShape_View7::Load(arStream);
     unsigned int uiSize;
     CCDDE0Data* pkData = GetData(&uiSize);
     pkData->m_fScale = DAT_010c72bc;
@@ -11801,7 +11851,7 @@ extern const char* g_pcCCE110Name;
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
 
-class FUN_00cce110_cls {
+class bhkConvexShape_View6 { // src: XBOX_RETAIL_PDB 0x829704c0 (old: FUN_00cce110_cls)
 public:
     void bhkConvexShape_GetViewerStrings(StrArr* apStrings);
     void AppendNameToArray(StrArr* pkArray);
@@ -11809,7 +11859,7 @@ public:
 
 // Sets an allocation tag, calls FUN_00c9fc50 on the array, then appends the string returned by FUN_00a7d330(g_pcCCE110Name).
 // @fnv 0x00cce110
-void FUN_00cce110_cls::AppendNameToArray(StrArr* pkArray)
+void bhkConvexShape_View6::AppendNameToArray(StrArr* pkArray)
 {
     AutoMemContext kScope(0x10);
     bhkConvexShape_GetViewerStrings(pkArray);
@@ -11830,7 +11880,7 @@ struct AudioScopeGuard {
     ~AudioScopeGuard() { m_pSharedOwner = 0; }
 };
 
-struct FUN_00cce290_cls {
+struct hkConvexVerticesShapeCinfo_View2 { // src: XBOX_RETAIL_PDB 0x829a78b8 (confidence: medium) (old: FUN_00cce290_cls)
     int unk00;
     int unk04;
     void* m_pData2;
@@ -11840,14 +11890,14 @@ struct FUN_00cce290_cls {
     int m_iCount1;
     unsigned int m_uCapBits1;
 
-    void UpdateState_00cce290();
+    void hkConvexVerticesShapeCinfo_Destructor();
 };
 
 // Frees both allocated arrays through the audio allocator and resets their pointers, counts and capacity bits.
 // @fnv 0x00cce290
-// src: GUESS 0x00cce290 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829a78b8 (confidence: medium)
 // pdb: hkConvexVerticesShapeCinfo::~hkConvexVerticesShapeCinfo | bhkConvexVerticesShape.obj | retail, call graph, low
-void FUN_00cce290_cls::UpdateState_00cce290()
+void hkConvexVerticesShapeCinfo_View2::hkConvexVerticesShapeCinfo_Destructor()
 {
     {
         AudioScopeGuard guard(this);
@@ -11875,13 +11925,13 @@ void FUN_00cce290_cls::UpdateState_00cce290()
 }
 }  // namespace fnv_00cce290
 
-extern int DAT_012686b0;
+extern int bhkConvexTransformShape_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x830fed7c (old: DAT_012686b0)
 
 // @fnv 0x00cce970
 // src: COMMUNITY 0x00cce970
 int* __cdecl bhkConvexTransformShape_GetRTTI()
 {
-    return &DAT_012686b0;
+    return &bhkConvexTransformShape_ms_RTTI_View;
 }
 
 // @fnv 0x00cce980
@@ -11891,23 +11941,24 @@ int __cdecl bhkConvexTransformShape_GetCInfoSize()
     return 0x50;
 }
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
-struct FUN_00cce9e0_cls {
+struct bhkConvexTransformShape_View5 { // src: XBOX_DEBUG_PDB 0x83393510 (old: FUN_00cce9e0_cls)
     int unk00;
 
     void BaseCleanup();
 
-    FUN_00cce9e0_cls* FUN_00cce9e0(unsigned char acFlags);
+    bhkConvexTransformShape_View5* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00cce9e0
+// src: XBOX_RETAIL_PDB 0x829a7f20
 // pdb: bhkConvexTransformShape::`scalar deleting destructor' | bhkConvexTransformShape.obj | retail, object-file gap fill, high
-FUN_00cce9e0_cls* FUN_00cce9e0_cls::FUN_00cce9e0(unsigned char acFlags)
+bhkConvexTransformShape_View5* bhkConvexTransformShape_View5::ScalarDeletingDestructor(unsigned char acFlags)
 {
     BaseCleanup();
     if (acFlags & 1) {
-        FUN_00aa1460(this, 0x14);
+        NiMemObject_OperatorDelete(this, 0x14);
     }
     return this;
 }
@@ -11924,12 +11975,12 @@ struct BCCECC0Extra {
     void* m_pvUserData;
 };
 
-class BCCECC0Node {
+class NiStream_View11 { // src: XBOX_RETAIL_PDB 0x82bef6a0 (old: BCCECC0Node)
 public:
-    BCCECC0Extra* FUN_00a63430();
+    BCCECC0Extra* NiStream_GetObjectFromLinkID();
 };
 
-class BCCECC0Wrapper {
+class bhkConvexTransformShape_View { // src: XBOX_RETAIL_PDB 0x829a82d0 (old: BCCECC0Wrapper)
 public:
     virtual void vfn000();
     virtual void vfn004();
@@ -11978,8 +12029,8 @@ public:
     virtual void vfn0B0();
     virtual BCCECC0Data* GetData(bool* pbCreated);
 
-    void bhkShape_LinkObject(BCCECC0Node* pkNode);
-    void SetUserDataFromNode(BCCECC0Node* arStream);
+    void bhkShape_LinkObject(NiStream_View11* pkNode);
+    void SetUserDataFromNode(NiStream_View11* arStream);
 };
 
 // Copies the node's extra user data pointer into the wrapper's data, then calls FUN_00c84cc0 with the node.
@@ -11987,11 +12038,11 @@ public:
 // pdb: bhkConvexTransformShape::LinkObject | bhkConvexTransformShape.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: cinfo, ps
-void BCCECC0Wrapper::SetUserDataFromNode(BCCECC0Node* arStream)
+void bhkConvexTransformShape_View::SetUserDataFromNode(NiStream_View11* arStream)
 {
     bool bCreated;
     BCCECC0Data* pkData = GetData(&bCreated);
-    BCCECC0Extra* pkExtra = arStream->FUN_00a63430();
+    BCCECC0Extra* pkExtra = arStream->NiStream_GetObjectFromLinkID();
     pkData->m_pvUserData = pkExtra ? pkExtra->m_pvUserData : 0;
     bhkShape_LinkObject(arStream);
 }
@@ -12191,15 +12242,16 @@ struct Holder {
     int unk0C;
     unsigned int unk10;
 
-    void SetObjectAndParam(Param* p);
+    void bhkConvexTransformShape_Init(Param* p);
 };
 
 // Allocates an hkObj from the param, passes it to SetObject, releases it, calls SetParam, then stores a masked value from the nested inner structures into unk10.
 // @fnv 0x00ccef50
+// src: XBOX_RETAIL_PDB 0x829a8610
 // pdb: bhkConvexTransformShape::Init | bhkConvexTransformShape.obj | retail, object-file run extension, low
 // pdb params: arInfo
 // pdb locals: po, tempMemContext, cinfo, ps
-void Holder::SetObjectAndParam(Param* p)
+void Holder::bhkConvexTransformShape_Init(Param* p)
 {
     AutoMemCtx ctx(16);
     hkObj* obj = new hkObj(p->unk08, &p->info, 1);
@@ -12250,7 +12302,7 @@ struct ScopedThreadSetting {
 // @fnv 0x00ccf060
 // pdb: bhkConvexTransformShape::RembhkShapeRef | bhkConvexTransformShape.obj | retail, object-file run extension, low
 // pdb locals: tempMemContext, psc
-void __thiscall FUN_00ccf060_stub::ReleaseActiveResource() {
+void __thiscall bhkConvexTransformShape_View10::ReleaseActiveResource() {
     ScopedThreadSetting scope;
     if (this != 0) {
         OwnerRecord* owner = *(OwnerRecord**)((char*)this + 8);
@@ -12275,12 +12327,12 @@ struct Output403 {
 struct Link403 { int unk00,unk04; Output403* target; };
 // 0x00ccf350 reads the child link at 0x18 and a physics transform at 0x20; include/Data.h has neither.
 struct PhysicsTransformShapeView { int unk00,unk04,unk08,unk0c,unk10,unk14; Link403* link; int unk1c; Transform transform; };
-extern Transform DAT_01268370;
-extern const char* g_012686b0;
+extern Transform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
+extern const char* bhkConvexTransformShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fed7c (old: g_012686b0)
 extern const char g_010c6050[],g_010c604c[];
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-void __cdecl HK2NI_00624b10(NiTransform*,const Transform*);
-void __cdecl FUN_00458620(NiPoint3*,const hkVector4*);
+void __cdecl HK2NI_4(NiTransform*,const Transform*);
+void __cdecl HK2NI_2(NiPoint3*,const hkVector4*);
 
 struct Holder403 {
  int unk00,unk04;
@@ -12288,7 +12340,7 @@ struct Holder403 {
  void bhkConvexShape_GetViewerStrings(StrArr*);
  const Transform& GetTransform() const {
   if(this && data) return data->transform;
-  return DAT_01268370;
+  return hkTransformIdentity;
  }
  void AppendTransformStrings(StrArr*);
 };
@@ -12299,13 +12351,13 @@ struct Holder403 {
 void Holder403::AppendTransformStrings(StrArr* strings) {
  AutoMemContext context(16);
  bhkConvexShape_GetViewerStrings(strings);
- strings->AppendInline(NiViewerStrings_NiGetViewerString_Title(g_012686b0));
+ strings->AppendInline(NiViewerStrings_NiGetViewerString_Title(bhkConvexTransformShape_ms_RTTI));
  const Transform& transform=GetTransform();
  // The conversion routine initializes the transform without a constructor call.
  void* convertedStorage[(sizeof(NiTransform) + sizeof(void*) - 1) / sizeof(void*)];
  NiTransform& converted = *reinterpret_cast<NiTransform*>(convertedStorage);
- HK2NI_00624b10(&converted,&transform);
- FUN_00458620(&converted.m_Translate,reinterpret_cast<const hkVector4*>(&transform.r[3]));
+ HK2NI_4(&converted,&transform);
+ HK2NI_2(&converted.m_Translate,reinterpret_cast<const hkVector4*>(&transform.r[3]));
  strings->AppendInline(converted.m_Translate.FormatToBuffer(g_010c6050));
  strings->AppendInline(converted.m_Rotate.GetViewerString(g_010c604c));
  if(this) {
@@ -12337,20 +12389,20 @@ void __thiscall bhkConvexSweepShape::Init_00ccf560(int arg) {
 
 namespace fnv_00ccf5d0 {
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
-extern "C" char DAT_01030b0c[];
-extern "C" char DAT_01030a24[];
+extern "C" char bhkSphereRepShape_vftable[]; // src: EXE 0x01030b0c (old: DAT_01030b0c)
+extern "C" char bhkConvexShape_vftable[]; // src: EXE 0x01030a24 (old: DAT_01030a24)
 extern "C" int DAT_01268274;
 extern "C" int DAT_01268250;
 }
 
 inline bhkSphereRepShape::bhkSphereRepShape()
 {
-    *reinterpret_cast<void**>(this) = fnv_00ccf5d0::DAT_01030b0c;
+    *reinterpret_cast<void**>(this) = fnv_00ccf5d0::bhkSphereRepShape_vftable;
     ++fnv_00ccf5d0::DAT_01268274;
 }
 inline bhkConvexShape::bhkConvexShape()
 {
-    *reinterpret_cast<void**>(this) = fnv_00ccf5d0::DAT_01030a24;
+    *reinterpret_cast<void**>(this) = fnv_00ccf5d0::bhkConvexShape_vftable;
     ++fnv_00ccf5d0::DAT_01268250;
 }
 
@@ -12407,7 +12459,7 @@ struct Target
     virtual void Tail(int a, int b);
 };
 
-struct FUN_00ccf810_cls
+struct bhkConvexListShape_View9 // src: XBOX_DEBUG_PDB 0x83395748 (old: FUN_00ccf810_cls)
 {
     int unk00;
     int unk04;
@@ -12420,7 +12472,7 @@ struct FUN_00ccf810_cls
 // pdb: bhkConvexListShape::GetSupportingVertex | bhkConvexListShape.obj | debug, upstream name already matches, high
 // pdb params: arDir, arSupportingVertexOut
 // pdb locals: ps
-void FUN_00ccf810_cls::bhkConvexListShape_GetSupportingVertex(int arDir, int arSupportingVertexOut)
+void bhkConvexListShape_View9::bhkConvexListShape_GetSupportingVertex(int arDir, int arSupportingVertexOut)
 {
     if (this) {
         Target* p = m_08;
@@ -12431,7 +12483,7 @@ void FUN_00ccf810_cls::bhkConvexListShape_GetSupportingVertex(int arDir, int arS
 }
 
 namespace fnv_00ccf830 {
-// DispatchTail: thiscall, 21 bytes, 3 stack args.
+// ConvertVertexIdsToVertices: thiscall, 21 bytes, 3 stack args.
 // test ecx,ecx / je end / mov ecx,[ecx+8] / test ecx,ecx / je end
 // mov eax,[ecx] / mov eax,[eax+0x3c] / jmp eax / end: ret 0xc
 // Forwards the three stack arguments to virtual slot 0x3c of the object
@@ -12456,16 +12508,17 @@ struct Target
     virtual void Tail(int a, int b, int c);
 };
 
-struct FUN_00ccf830_cls
+struct bhkConvexListShape_View10 // src: XBOX_RETAIL_PDB 0x829a8e28 (old: FUN_00ccf830_cls)
 {
     int unk00;
     int unk04;
     Target* volatile m_08;
-    void DispatchTail(int a, int b, int c);
+    void ConvertVertexIdsToVertices(int a, int b, int c);
 };
 
 // @fnv 0x00ccf830
-void FUN_00ccf830_cls::DispatchTail(int a, int b, int c)
+// src: XBOX_RETAIL_PDB 0x829a8e28
+void bhkConvexListShape_View10::ConvertVertexIdsToVertices(int a, int b, int c)
 {
     if (this) {
         Target* p = m_08;
@@ -12500,7 +12553,7 @@ struct Target
     virtual void Tail(int a);
 };
 
-struct FUN_00ccf850_cls
+struct bhkConvexListShape_View11 // src: XBOX_DEBUG_PDB 0x83395860 (old: FUN_00ccf850_cls)
 {
     int unk00;
     int unk04;
@@ -12513,7 +12566,7 @@ struct FUN_00ccf850_cls
 // pdb: bhkConvexListShape::GetFirstVertex | bhkConvexListShape.obj | debug, upstream name already matches, high
 // pdb params: arVertex
 // pdb locals: ps
-void FUN_00ccf850_cls::bhkConvexListShape_GetFirstVertex(int arVertex)
+void bhkConvexListShape_View11::bhkConvexListShape_GetFirstVertex(int arVertex)
 {
     if (this) {
         Target* p = m_08;
@@ -12692,7 +12745,7 @@ struct CCFA00Data {
     CCFA00Entry** m_ppkEntries;
 };
 
-class CCFA00Holder {
+class bhkConvexListShape_View6 { // src: XBOX_RETAIL_PDB 0x829a90d8 (old: CCFA00Holder)
 public:
     int unk00;
     int unk04;
@@ -12706,7 +12759,7 @@ public:
 // src: XBOX_RETAIL_PDB 0x00ccfa00
 // pdb: bhkConvexListShape::AddbhkShapeRef | bhkConvexListShape.obj | retail, object-file gap fill, high
 // pdb locals: ishapes, psc
-void CCFA00Holder::bhkConvexListShape_AddbhkShapeRef()
+void bhkConvexListShape_View6::bhkConvexListShape_AddbhkShapeRef()
 {
     CCFA00Data* pkData;
     if (this && (pkData = m_pUserData) != 0) {
@@ -12813,7 +12866,7 @@ struct ObjC {
     ObjD* m_08;
 };
 
-class FUN_00ccfad0_cls {
+class bhkConvexListShape_View12 { // src: XBOX_RETAIL_PDB 0x829a9268 (old: FUN_00ccfad0_cls)
 public:
     unsigned int unk00;
     unsigned int unk04;
@@ -12827,7 +12880,7 @@ public:
 // pdb: bhkConvexListShape::BuildDisplayGeometry | bhkConvexListShape.obj | retail, upstream name already matches, high
 // pdb params: apNode, arDefColor
 // pdb locals: ishapes, i, ps
-void FUN_00ccfad0_cls::bhkConvexListShape_BuildDisplayGeometry(int apNode, int arDefColor) {
+void bhkConvexListShape_View12::bhkConvexListShape_BuildDisplayGeometry(int apNode, int arDefColor) {
     int count;
     ObjA* a0 = (this != 0) ? this->m_08 : 0;
     if (a0 != 0) {
@@ -13106,17 +13159,17 @@ void* __cdecl Object_DispatchCommandFour(unsigned int size);
 void __cdecl bhkSerializable_CloneCritLock();
 void __cdecl bhkSerializable_CloneCritUnlock();
 
-struct SpawnedObj_b9412 {
+struct bhkConvexListShape_View15 { // src: XBOX_RETAIL_PDB 0x829a8d98 (old: SpawnedObj_b9412)
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
     int unk10;
-    SpawnedObj_b9412();
+    bhkConvexListShape_View15();
     static void* operator new(unsigned int size) throw() { return Object_DispatchCommandFour(size); }
 };
 
-struct Holder_b9412 {
+struct bhkConvexListShape_View14 { // src: XBOX_RETAIL_PDB 0x829a93d8 (old: Holder_b9412)
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -13166,18 +13219,18 @@ struct Holder_b9412 {
     virtual void v46();
     virtual void v47();
     virtual void v48();
-    virtual void vSlot49(SpawnedObj_b9412* o, int p);
-    SpawnedObj_b9412* CreateSpawnedObj(int arCloneData);
+    virtual void vSlot49(bhkConvexListShape_View15* o, int p);
+    bhkConvexListShape_View15* CreateSpawnedObj(int arCloneData);
 };
 
 // @fnv 0x00ccfba0
 // pdb: bhkConvexListShape::CreateClone | bhkConvexListShape.obj | retail, object-file gap fill, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-SpawnedObj_b9412* Holder_b9412::CreateSpawnedObj(int arCloneData) {
+bhkConvexListShape_View15* bhkConvexListShape_View14::CreateSpawnedObj(int arCloneData) {
     AutoMemContext guard;
     bhkSerializable_CloneCritLock();
-    SpawnedObj_b9412* o = new SpawnedObj_b9412();
+    bhkConvexListShape_View15* o = new bhkConvexListShape_View15();
     vSlot49(o, arCloneData);
     bhkSerializable_CloneCritUnlock();
     return o;
@@ -13525,27 +13578,28 @@ extern char* bhkConvexListShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012686c4 (old
 extern const char DAT_010c41b0[];
 extern const char DAT_010c6040[];
 char* NiViewerStrings_NiGetViewerString_Title(char*);
-char* NiGetViewerString_00a7d4d0(const char*,int);
+char* NiGetViewerString_7(const char*,int);
 int BSsprintf(char*,int,const char*,...);
 struct ListOwner {
  int unk00,unk04; CountObject* object;
  void bhkConvexShape_GetViewerStrings(StrArr*);
- void AppendCountInfo(StrArr*);
+ void bhkConvexListShape_GetViewerStrings(StrArr*);
  static int GetCount(ListOwner* p) {
  CountObject* o = p ? p->object : 0;
  return o ? o->value.count() : 0;
  }
 };
 // @fnv 0x00cd0480
+// src: XBOX_RETAIL_PDB 0x829a9ce0
 // pdb: bhkConvexListShape::GetViewerStrings | bhkConvexListShape.obj | retail, object-file gap fill, high
 // pdb params: apStrings
 // pdb locals: tempMemContext, ishapes, I, ptmp
-void ListOwner::AppendCountInfo(StrArr* apStrings) {
+void ListOwner::bhkConvexListShape_GetViewerStrings(StrArr* apStrings) {
  ContextScope scope;
  bhkConvexShape_GetViewerStrings(apStrings);
  Add(apStrings,NiViewerStrings_NiGetViewerString_Title(bhkConvexListShape_ms_RTTI));
  int count = GetCount(this);
- Add(apStrings,NiGetViewerString_00a7d4d0(DAT_010c41b0,count));
+ Add(apStrings,NiGetViewerString_7(DAT_010c41b0,count));
  for (int i=0;i<count;++i) {
  char buffer[32];
  BSsprintf(buffer,32,DAT_010c6040,i);
@@ -13593,24 +13647,24 @@ int __cdecl Object_ReturnSix()
     return 6;
 }
 
-extern int DAT_010cb344;
+extern int bhkCharacterStateProjectile_vftable; // src: EXE 0x010cb344 (old: DAT_010cb344)
 
-struct FUN_00cd3c90_cls
+struct bhkCharacterStateProjectile_View // src: XBOX_RETAIL_PDB 0x829ae748 (old: FUN_00cd3c90_cls)
 {
     void* m_pVtable;
     unsigned short m_uiValue1;
     unsigned short m_uiUnk;
 
-    void* InitializeFields_00cd3c90();
+    void* bhkCharacterStateProjectile_Constructor();
 };
 
 // @fnv 0x00cd3c90
-// src: GUESS 0x00cd3c90 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829ae748
 // pdb: bhkCharacterStateProjectile::bhkCharacterStateProjectile | bhkCharacterStateProjectile.obj | debug, call graph, medium
-void* FUN_00cd3c90_cls::InitializeFields_00cd3c90()
+void* bhkCharacterStateProjectile_View::bhkCharacterStateProjectile_Constructor()
 {
     m_uiUnk = 1;
-    m_pVtable = (void*)&DAT_010cb344;
+    m_pVtable = (void*)&bhkCharacterStateProjectile_vftable;
     return this;
 }
 
@@ -13629,20 +13683,21 @@ struct SpawnedObjectBase
     }
 };
 
-struct FUN_00cd3f90 : SpawnedObjectBase
+struct bhkCharacterStateInAir : SpawnedObjectBase // src: EXE 0x010cb36c (old: FUN_00cd3f90)
 {
     virtual void Unk00();
 
-    FUN_00cd3f90();
+    bhkCharacterStateInAir();
 };
 
 // @fnv 0x00cd3f90
+// src: XBOX_RETAIL_PDB 0x829aea50
 // pdb: bhkCharacterStateInAir::bhkCharacterStateInAir | bhkCharacterStateInAir.obj | debug, call graph, medium
-FUN_00cd3f90::FUN_00cd3f90()
+bhkCharacterStateInAir::bhkCharacterStateInAir()
 {
 }
 
-extern char DAT_010cb398[];
+extern char bhkCharacterStateJumping_vftable[]; // src: EXE 0x010cb398 (old: DAT_010cb398)
 
 struct FUN_00cd4260_cls {
     void* m_vptr;
@@ -13658,7 +13713,7 @@ struct FUN_00cd4260_cls {
 FUN_00cd4260_cls* FUN_00cd4260_cls::SetVirtualTable_00cd4260()
 {
     m_w06 = 1;
-    m_vptr = DAT_010cb398;
+    m_vptr = bhkCharacterStateJumping_vftable;
     return this;
 }
 
@@ -13822,7 +13877,7 @@ namespace fnv_00cd7e80 {
 extern unsigned int DAT_012680f8;
 extern unsigned int DAT_01268274;
 extern unsigned int DAT_01268250;
-extern unsigned int DAT_0126869c;
+extern unsigned int bhkConvexVerticesShape_iCount; // src: XBOX_RETAIL_PDB 0x830fed68 (old: DAT_0126869c)
 
 struct FUN_00c87c30_owner {
     FUN_00c87c30_owner();
@@ -13860,24 +13915,25 @@ struct ChainC_cls : public ChainB_cls {
 struct ChainD_cls : public ChainC_cls {
     virtual void unkD3();
     ChainD_cls() {
-        DAT_0126869c += 1;
+        bhkConvexVerticesShape_iCount += 1;
     }
 };
 
-struct FUN_00cd7e80 : public ChainD_cls {
+struct bhkCharControllerShape : public ChainD_cls { // src: XBOX_RETAIL_PDB 0x829b2558 (old: FUN_00cd7e80)
     virtual void unkE4();
     void CreateShapeAndApplyParam(unsigned int a);
-    FUN_00cd7e80(unsigned int a);
+    bhkCharControllerShape(unsigned int a);
 };
 
-// Runs CreateShapeAndApplyParam with a, then increments DAT_0126869c.
+// Runs CreateShapeAndApplyParam with a, then increments bhkConvexVerticesShape_iCount.
 // @fnv 0x00cd7e80
+// src: XBOX_RETAIL_PDB 0x829b2558
 // pdb: bhkCharControllerShape::CreateFromHull | bhkCharControllerShape.obj | debug, object-file run extension, low
 // pdb params: apVerts, aiNumVerts
 // pdb locals: pshape, verts, I
-FUN_00cd7e80::FUN_00cd7e80(unsigned int auiValue) {
+bhkCharControllerShape::bhkCharControllerShape(unsigned int auiValue) {
     CreateShapeAndApplyParam(auiValue);
-    DAT_0126869c += 1;
+    bhkConvexVerticesShape_iCount += 1;
 }
 }  // namespace fnv_00cd7e80
 
@@ -13891,8 +13947,8 @@ int* __cdecl bhkCharControllerShape_GetRTTI()
 }
 
 namespace fnv_00cd8820 {
-extern "C" int DAT_010cb644;
-extern "C" unsigned int DAT_01267e30;
+extern "C" int hkaFootPlacementIkSolver_vftable; // src: EXE 0x010cb644 (old: DAT_010cb644)
+extern "C" unsigned int hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern "C" unsigned int DAT_01267e34;
 extern "C" unsigned int DAT_01267e38;
 extern "C" unsigned int DAT_01267e3c;
@@ -13929,13 +13985,13 @@ public:
     FUN_00cd8820_cls(const FUN_00cd8820_Block128* src);
 };
 
-// Initializes the object: sets the vtable, copies the 128-byte block and a vector from src, zeroes floats and bytes, and copies three vectors from DAT_01267e30.
+// Initializes the object: sets the vtable, copies the 128-byte block and a vector from src, zeroes floats and bytes, and copies three vectors from hkVector4Zero.
 // @fnv 0x00cd8820
 // pdb: hkaFootPlacementIkSolver::hkaFootPlacementIkSolver | hkaFootPlacementIkSolver.obj | retail, object-file run extension, low
 // pdb params: setup
 // pdb locals: assertBuf, ostr
 FUN_00cd8820_cls::FUN_00cd8820_cls(const FUN_00cd8820_Block128* apSource) {
-    m_pVtable = (void*)&DAT_010cb644;
+    m_pVtable = (void*)&hkaFootPlacementIkSolver_vftable;
     m_06 = 1;
     m_10 = *apSource;
     m_90 = 0.0f;
@@ -13943,15 +13999,15 @@ FUN_00cd8820_cls::FUN_00cd8820_cls(const FUN_00cd8820_Block128* apSource) {
     CopyVectorWords(*reinterpret_cast<hkVector4*>(m_a0), *(const hkVector4*)((const char*)apSource + 0x30));
     m_b0 = 0.0f;
     m_b4 = 0;
-    CopyVectorWords(*reinterpret_cast<hkVector4*>(m_c0), *(const hkVector4*)&DAT_01267e30);
-    CopyVectorWords(*reinterpret_cast<hkVector4*>(m_d0), *(const hkVector4*)&DAT_01267e30);
-    CopyVectorWords(*reinterpret_cast<hkVector4*>(m_e0), *(const hkVector4*)&DAT_01267e30);
+    CopyVectorWords(*reinterpret_cast<hkVector4*>(m_c0), *(const hkVector4*)&hkVector4Zero);
+    CopyVectorWords(*reinterpret_cast<hkVector4*>(m_d0), *(const hkVector4*)&hkVector4Zero);
+    CopyVectorWords(*reinterpret_cast<hkVector4*>(m_e0), *(const hkVector4*)&hkVector4Zero);
 }
 }  // namespace fnv_00cd8820
 
 extern float DAT_0101df44;
 
-class FUN_00cd8a10_cls {
+class hkaFootPlacementIkSolver_Input { // src: XBOX_RETAIL_PDB 0x829b2ea0 (old: FUN_00cd8a10_cls)
 public:
     unsigned int unk00;
     unsigned int unk04;
@@ -13991,12 +14047,12 @@ public:
     unsigned int m_80;
     unsigned char m_84;
 
-    FUN_00cd8a10_cls* InitializeDefaults();
+    hkaFootPlacementIkSolver_Input* InitializeDefaults();
 };
 
 // Sets the object's default values: m_68 from DAT_0101df44, m_60 to 1, several floats to 1.0f, and m_64, m_80, m_84 to 0, then returns this.
 // @fnv 0x00cd8a10
-FUN_00cd8a10_cls* FUN_00cd8a10_cls::InitializeDefaults()
+hkaFootPlacementIkSolver_Input* hkaFootPlacementIkSolver_Input::InitializeDefaults()
 {
     m_68 = DAT_0101df44;
     m_60 = 1;
@@ -14249,7 +14305,7 @@ struct S_00cdb2f0_Arr {
     unsigned int cap;
     S_00cdb2f0_Arr() : data(0), size(0), cap(0x80000000) {}
 };
-struct FUN_00cdb2f0 {
+struct hkaPose_View5 { // src: XBOX_RETAIL_PDB 0x829b57a8 (old: FUN_00cdb2f0)
     int unk00;
     S_00cdb2f0_Arr a04;
     S_00cdb2f0_Arr a10;
@@ -14257,12 +14313,13 @@ struct FUN_00cdb2f0 {
     int unk28;
     S_00cdb2f0_Arr a2c;
     void __thiscall InitBuffers(int arg1, int arg2, int* values);
-    FUN_00cdb2f0(int arg1, int arg2, int arg3, int arg4);
+    hkaPose_View5(int arg1, int arg2, int arg3, int arg4);
 };
 
 // Initialises unk00 from arg2 and calls InitBuffers with arg1, arg2 and a three-element array built from arg3 and arg4.
 // @fnv 0x00cdb2f0
-FUN_00cdb2f0::FUN_00cdb2f0(int arg1, int aiValue, int aiFirst, int aiSecond) : unk00(aiValue)
+// src: XBOX_RETAIL_PDB 0x829b57a8
+hkaPose_View5::hkaPose_View5(int arg1, int aiValue, int aiFirst, int aiSecond) : unk00(aiValue)
 {
     int values[3];
     values[0] = aiFirst;
@@ -14301,11 +14358,11 @@ namespace fnv_00cdb6f0 {
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00cdb6f0_sub {
+struct hkReferencedObject_View41 { // src: XBOX_RETAIL_PDB 0x8295f080 (old: FUN_00cdb6f0_sub)
     void Reset();
 };
 
-struct FUN_00cdb6f0_cls {
+struct hkaRagdollRigidBodyController_View2 { // src: XBOX_RETAIL_PDB 0x829b5ce0 (old: FUN_00cdb6f0_cls)
     void* m_pData4;
     int m_iCount4;
     unsigned int m_uCap4;
@@ -14320,7 +14377,7 @@ struct FUN_00cdb6f0_cls {
     void* m_pData2;
     int m_iCount2;
     unsigned int m_uCap2;
-    FUN_00cdb6f0_sub* m_pSub;
+    hkReferencedObject_View41* m_pSub;
     void* m_pData1;
     int m_iCount1;
     unsigned int m_uCap1;
@@ -14332,7 +14389,7 @@ struct FUN_00cdb6f0_cls {
 // @fnv 0x00cdb6f0
 // pdb: hkaRagdollRigidBodyController::~hkaRagdollRigidBodyController | hkaRagdollRigidBodyController.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArrayBase<bhkRagdollController::FootIkLegInfo>::clear
-void FUN_00cdb6f0_cls::ClearArrays()
+void hkaRagdollRigidBodyController_View2::ClearArrays()
 {
     m_pSub->Reset();
 
@@ -14440,7 +14497,7 @@ void FUN_00cde940_cls::ForwardCall_00cde940(int p1, int p2, int p3)
     this->ProcessAndReturnValue_00cde920(p1, p2, p3, 1);
 }
 
-struct FUN_00cdea80_cls {
+struct hkpRagdollConstraintData_View6 { // src: XBOX_RETAIL_PDB 0x829b9278 (old: FUN_00cdea80_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -14505,11 +14562,11 @@ struct FUN_00cdea80_cls {
 
 // @fnv 0x00cdea80
 // src: COMMUNITY 0x00cdea80
-int FUN_00cdea80_cls::hkpRagdollConstraintData_getConeMotor() {
+int hkpRagdollConstraintData_View6::hkpRagdollConstraintData_getConeMotor() {
     return m_e8;
 }
 
-class FUN_00cdeaa0_cls {
+class hkpRagdollConstraintData_View7 { // src: XBOX_RETAIL_PDB 0x829b92d8 (old: FUN_00cdeaa0_cls)
 public:
     unsigned int unk00;
     unsigned int unk04;
@@ -14573,7 +14630,7 @@ public:
 };
 // @fnv 0x00cdeaa0
 // src: COMMUNITY 0x00cdeaa0
-unsigned int FUN_00cdeaa0_cls::hkpRagdollConstraintData_getPlaneMotor() { return m_iE4; }
+unsigned int hkpRagdollConstraintData_View7::hkpRagdollConstraintData_getPlaneMotor() { return m_iE4; }
 
 struct FUN_00cdeac0_cls {
     int unk00;
@@ -14639,9 +14696,9 @@ public:
     struct HkBool { char m_cBooleanValue; HkBool() {} HkBool(bool b) { m_cBooleanValue = (char)b; } HkBool& operator=(bool b) { m_cBooleanValue = (char)b; return *this; } } m_bEnableState;
 };
 
-class FUN_00cdf560 : public RangeBase {
+class hkpPositionConstraintMotor_View : public RangeBase { // src: EXE 0x010cb798 (old: FUN_00cdf560)
 public:
-    FUN_00cdf560(int iUnused);
+    hkpPositionConstraintMotor_View(int iUnused);
     virtual void v0();
     float m_fMinimum;
     float m_fMaximum;
@@ -14653,7 +14710,8 @@ public:
 
 // Initializes the range bounds to -1000000 and 1000000, enables the range flag, and sets factor, scale and exponent defaults.
 // @fnv 0x00cdf560
-FUN_00cdf560::FUN_00cdf560(int iUnused)
+// src: XBOX_RETAIL_PDB 0x829b9d58
+hkpPositionConstraintMotor_View::hkpPositionConstraintMotor_View(int iUnused)
 {
     m_fMinimum = -1000000.0f;
     m_fMaximum = 1000000.0f;
@@ -14668,32 +14726,33 @@ struct CDF760FinishFlag {
     int m_bFinishing;
 };
 
-struct CDF760Member {
+struct hkpBridgeConstraintAtom_View { // src: XBOX_RETAIL_PDB 0x82a06bc0 (confidence: medium) (old: CDF760Member)
     int unk00;
     int unk04;
     void* m_pvOwner;
 
     void hkpBridgeConstraintAtom_init(void* pvOwner);
 
-    CDF760Member(CDF760FinishFlag flag) {
+    hkpBridgeConstraintAtom_View(CDF760FinishFlag flag) {
         if (flag.m_bFinishing)
             hkpBridgeConstraintAtom_init(m_pvOwner);
     }
 };
 
-class FUN_00cdf760 {
+class hkpMalleableConstraintData_View7 { // src: EXE 0x010c82a4 (old: FUN_00cdf760)
 public:
     int unk04;
     int unk08;
     int unk0C;
-    CDF760Member m_kMember;
+    hkpBridgeConstraintAtom_View m_kMember;
 
-    FUN_00cdf760(CDF760FinishFlag flag);
+    hkpMalleableConstraintData_View7(CDF760FinishFlag flag);
     virtual void vfunc00();
 };
 
 // @fnv 0x00cdf760
-FUN_00cdf760::FUN_00cdf760(CDF760FinishFlag flag) : m_kMember(flag) {
+// src: XBOX_RETAIL_PDB 0x829b9fa0
+hkpMalleableConstraintData_View7::hkpMalleableConstraintData_View7(CDF760FinishFlag flag) : m_kMember(flag) {
     if (flag.m_bFinishing)
         m_kMember.hkpBridgeConstraintAtom_init(this);
 }
@@ -14704,7 +14763,7 @@ extern const char* g_pcCC2950Name;
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
 
-class FUN_00cc2950_cls {
+class bhkCachingShapePhantom_View4 { // src: XBOX_RETAIL_PDB 0x8299aea8 (old: FUN_00cc2950_cls)
 public:
     void CC2950BaseGetViewerStrings(StrArr* apStrings);
     void AddNameToViewerStrings(StrArr* apStrings);
@@ -14715,7 +14774,7 @@ public:
 // pdb: bhkCachingShapePhantom::GetViewerStrings | bhkCachingShapePhantom.obj | retail, object-file gap fill, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void FUN_00cc2950_cls::AddNameToViewerStrings(StrArr* apStrings)
+void bhkCachingShapePhantom_View4::AddNameToViewerStrings(StrArr* apStrings)
 {
     AutoMemContext kScope(0x10);
     CC2950BaseGetViewerStrings(apStrings);
@@ -14895,7 +14954,7 @@ __forceinline void CC2E50SwapData(CC2E50Data* pkData)
     CC2E50Swap(pkData->m_ul38);
 }
 
-class CC2E50Object {
+class bhkSpringAction_View { // src: XBOX_RETAIL_PDB 0x8299b550 (old: CC2E50Object)
 public:
     virtual void vfunc000();
     virtual void vfunc004();
@@ -14954,7 +15013,7 @@ public:
 // pdb: bhkSpringAction::SaveBinary | bhkSpringAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void CC2E50Object::bhkSpringAction_SaveBinary(NiStream* arStream)
+void bhkSpringAction_View::bhkSpringAction_SaveBinary(NiStream* arStream)
 {
     char m_ucType;
     CC2E50Data* pkData = GetData(&m_ucType);
@@ -14973,19 +15032,19 @@ struct CC3840Data {
 };
 extern const char* g_pcCC3840Name;
 
-class CC3840Base {
+class bhkUnaryAction_View13 { // src: XBOX_RETAIL_PDB 0x82958da8 (old: CC3840Base)
 public:
     void CollectBaseNames(StrArr* apStrings);
 };
 
-class CC3840Node : public CC3840Base {
+class bhkMotorAction_View5 : public bhkUnaryAction_View13 { // src: XBOX_RETAIL_PDB 0x8299bf48 (old: CC3840Node)
 public:
     int unk00;
     int unk04;
     CC3840Data* m_pUserData;
 
-    static float GetSpinRate(CC3840Node* p) { return (p && p->m_pUserData) ? p->m_pUserData->m_fSpinRate : 0.0f; }
-    static float GetGain(CC3840Node* p) { return (p && p->m_pUserData) ? p->m_pUserData->m_fGain : 0.0f; }
+    static float GetSpinRate(bhkMotorAction_View5* p) { return (p && p->m_pUserData) ? p->m_pUserData->m_fSpinRate : 0.0f; }
+    static float GetGain(bhkMotorAction_View5* p) { return (p && p->m_pUserData) ? p->m_pUserData->m_fGain : 0.0f; }
     void bhkMotorAction_GetViewerStrings(StrArr* apStrings);
 };
 
@@ -14995,13 +15054,13 @@ public:
 // pdb: bhkMotorAction::GetViewerStrings | bhkMotorAction.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void CC3840Node::bhkMotorAction_GetViewerStrings(StrArr* apStrings)
+void bhkMotorAction_View5::bhkMotorAction_GetViewerStrings(StrArr* apStrings)
 {
     TlsHeapGuard kGuard;
     CollectBaseNames(apStrings);
     AppendStringReference(apStrings, NiViewerStrings_NiGetViewerString_Title(g_pcCC3840Name));
-    AppendStringReference(apStrings, NiGetViewerString_00a7d550("SpinRate", GetSpinRate(this)));
-    AppendStringReference(apStrings, NiGetViewerString_00a7d550("Gain", GetGain(this)));
+    AppendStringReference(apStrings, NiGetViewerString_9("SpinRate", GetSpinRate(this)));
+    AppendStringReference(apStrings, NiGetViewerString_9("Gain", GetGain(this)));
 }
 
 struct BinaryInput {
@@ -15294,14 +15353,14 @@ struct CC5AE0MemoryRouter {
 
 extern "C" CC5AE0MemoryRouter& __cdecl CC5AE0GetMemoryRouter();
 
-class CC5AE0Helper {
+class hkpStiffSpringConstraintData_View { // src: XBOX_RETAIL_PDB 0x82a3b050 (old: CC5AE0Helper)
 public:
-    CC5AE0Helper();
-    virtual ~CC5AE0Helper();
+    hkpStiffSpringConstraintData_View();
+    virtual ~hkpStiffSpringConstraintData_View();
 
     static void* operator new(unsigned int nbytes)
     {
-        CC5AE0Helper* p = static_cast<CC5AE0Helper*>(CC5AE0GetMemoryRouter().heap().blockAlloc(nbytes));
+        hkpStiffSpringConstraintData_View* p = static_cast<hkpStiffSpringConstraintData_View*>(CC5AE0GetMemoryRouter().heap().blockAlloc(nbytes));
         p->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return p;
     }
@@ -15329,24 +15388,24 @@ public:
     int unk4C;
 };
 
-class CC5AE0Owner {
+class hkStiffSpringConstraintCinfo { // src: XBOX_RETAIL_PDB 0x8299e210 (old: CC5AE0Owner)
 public:
     int unk00;
-    CC5AE0Helper* m_pkHelper;
+    hkpStiffSpringConstraintData_View* m_pkHelper;
 
     unsigned int EnsureHelperAllocated();
 };
 
-// Allocates m_pkHelper with new CC5AE0Helper if it is null, then returns sizeof(CC5AE0Helper).
+// Allocates m_pkHelper with new hkpStiffSpringConstraintData_View if it is null, then returns sizeof(hkpStiffSpringConstraintData_View).
 // @fnv 0x00cc5ae0
 // pdb: hkStiffSpringConstraintCinfo::CreateData | bhkStiffSpringConstraint.obj | retail, object-file gap fill, high
 // pdb locals: tempMemContext
-unsigned int CC5AE0Owner::EnsureHelperAllocated()
+unsigned int hkStiffSpringConstraintCinfo::EnsureHelperAllocated()
 {
     AutoMemContext kScope(0x10);
     if (!m_pkHelper)
-        m_pkHelper = new CC5AE0Helper;
-    return sizeof(CC5AE0Helper);
+        m_pkHelper = new hkpStiffSpringConstraintData_View;
+    return sizeof(hkpStiffSpringConstraintData_View);
 }
 
 template <class T> inline void CC61F0LoadBinary(NiBinaryStream& kBinStream, T& value)
@@ -15373,7 +15432,7 @@ struct CC61F0ConstraintData {
     float m_fB0;
     float m_fB4;
 };
-struct FUN_00cc61f0_class : bhkConstraintBaseSI_blk_00cc0000_o2 {
+struct hkRagdollLimitsConstraintCinfo_View3 : hkConstraintCinfo_View5 { // src: XBOX_RETAIL_PDB 0x8299e810 (old: FUN_00cc61f0_class)
     void hkRagdollLimitsConstraintCinfo_LoadBinary(NiStream& arStream);
 };
 
@@ -15383,7 +15442,7 @@ struct FUN_00cc61f0_class : bhkConstraintBaseSI_blk_00cc0000_o2 {
 // pdb: hkRagdollLimitsConstraintCinfo::LoadBinary | bhkRagdollLimitsConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd
-void FUN_00cc61f0_class::hkRagdollLimitsConstraintCinfo_LoadBinary(NiStream& arStream)
+void hkRagdollLimitsConstraintCinfo_View3::hkRagdollLimitsConstraintCinfo_LoadBinary(NiStream& arStream)
 {
     LoadBinaryBase(arStream);
     CC61F0ConstraintData* pkData = reinterpret_cast<CC61F0ConstraintData*>(m_pData);
@@ -15438,7 +15497,7 @@ struct CC63E0_Data {
     int m_B0; int m_B4;
 };
 void __cdecl CC63E0_SwapBlock(CC63E0_Block* b);
-struct CC63E0_Obj {
+struct hkRagdollLimitsConstraintCinfo { // src: XBOX_RETAIL_PDB 0x8299ea80 (old: CC63E0_Obj)
     void* m_ppVirtualMethodTable;
     CC63E0_Data* m_data;
     void SaveBase(CC63E0_Context* arStream);
@@ -15449,7 +15508,7 @@ struct CC63E0_Obj {
 // pdb: hkRagdollLimitsConstraintCinfo::SaveBinary | bhkRagdollLimitsConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd
-void CC63E0_Obj::hkRagdollLimitsConstraintCinfo_SaveBinary(CC63E0_Context* arStream)
+void hkRagdollLimitsConstraintCinfo::hkRagdollLimitsConstraintCinfo_SaveBinary(CC63E0_Context* arStream)
 {
     SaveBase(arStream);
     CC63E0_Data* d = m_data;
@@ -15481,7 +15540,7 @@ struct __declspec(novtable) ReferenceRoot78 {
 };
 struct ConstraintBase78 : ReferenceRoot78 {
     unsigned int data;
-    ConstraintBase78() { data = 0; ++DAT_01268188; }
+    ConstraintBase78() { data = 0; ++bhkConstraint_iCount; }
     virtual ~ConstraintBase78();
 };
 struct Constraint78 : ConstraintBase78 {
@@ -15516,46 +15575,46 @@ public:
     int unk08;
 };
 
-class CC69D0Shape : public CC69D0RefObject {
+class bhkConstraint_View33 : public CC69D0RefObject { // src: EXE 0x0108febc (old: CC69D0Shape)
 public:
-    CC69D0Shape() : m_pUserData(0) { ++ms_iCount; }
-    virtual ~CC69D0Shape();
+    bhkConstraint_View33() : m_pUserData(0) { ++ms_iCount; }
+    virtual ~bhkConstraint_View33();
 
     void* m_pUserData;
 
     static int ms_iCount;
 };
 
-class CC69D0ListShape : public CC69D0Shape {
+class bhkRagdollConstraint_View6 : public bhkConstraint_View33 { // src: EXE 0x010c8bec (old: CC69D0ListShape)
 public:
-    CC69D0ListShape() { ++ms_iCount; }
-    virtual ~CC69D0ListShape();
+    bhkRagdollConstraint_View6() { ++ms_iCount; }
+    virtual ~bhkRagdollConstraint_View6();
 
     static int ms_iCount;
 };
 
-class CC69D0Owner {
+class bhkRagdollConstraint_View { // src: XBOX_RETAIL_PDB 0x8299f148 (old: CC69D0Owner)
 public:
-    void AddShape(CC69D0Shape* pDest, int arCloneData);
-    CC69D0Shape* CreateListShape(int arCloneData);
+    void AddShape(bhkConstraint_View33* pDest, int arCloneData);
+    bhkConstraint_View33* CreateListShape(int arCloneData);
 };
 
-// Allocates a new CC69D0ListShape under a lock and allocation tag, adds it to the owner at iIndex, and returns it.
+// Allocates a new bhkRagdollConstraint_View6 under a lock and allocation tag, adds it to the owner at iIndex, and returns it.
 // @fnv 0x00cc69d0
 // pdb: bhkRagdollConstraint::CreateClone | bhkRagdollConstraint.obj | retail, object-file gap fill, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-CC69D0Shape* CC69D0Owner::CreateListShape(int arCloneData)
+bhkConstraint_View33* bhkRagdollConstraint_View::CreateListShape(int arCloneData)
 {
     AutoMemContext kScope(0x10);
     CC69D0Lock();
-    CC69D0Shape* pkShape = new CC69D0ListShape;
+    bhkConstraint_View33* pkShape = new bhkRagdollConstraint_View6;
     AddShape(pkShape, arCloneData);
     CC69D0Unlock();
     return pkShape;
 }
 
-extern int DAT_010c8ce4;
+extern int hkRagdollConstraintCinfo_vftable; // src: EXE 0x010c8ce4 (old: DAT_010c8ce4)
 
 struct Child_00cc6ab0
 {
@@ -15570,7 +15629,7 @@ struct Child_00cc6ab0
     Child_00cc6ab0()
         : m_08(1), m_0c(0), m_10(0)
     {
-        m_pVtable = &DAT_010c8ce4;
+        m_pVtable = &hkRagdollConstraintCinfo_vftable;
         m_04 = 0;
     }
 };
@@ -15582,7 +15641,7 @@ static __forceinline Child_00cc6ab0* Make_00cc6ab0(Child_00cc6ab0* obj)
     return p;
 }
 
-struct Owner_00cc6ab0
+struct bhkRagdollConstraint_View3 // src: XBOX_RETAIL_PDB 0x8299f1b8 (old: Owner_00cc6ab0)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -15598,7 +15657,7 @@ struct Owner_00cc6ab0
 // pdb: bhkRagdollConstraint::CreateCinfo | bhkRagdollConstraint.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-Child_00cc6ab0* Owner_00cc6ab0::bhkRagdollConstraint_CreateCinfo(bool* arCreated)
+Child_00cc6ab0* bhkRagdollConstraint_View3::bhkRagdollConstraint_CreateCinfo(bool* arCreated)
 {
     TlsGuard_t guard(g_tlsBlock.m_2b4);
     bool created = (m_0c == 0);
@@ -15635,14 +15694,14 @@ extern "C" CC77E0MemoryRouter& __cdecl hkMemoryRouterCC77();
 
 extern __declspec(thread) int g_CC77E0AllocTag;
 
-class CC77E0Child {
+class hkpPrismaticConstraintData_View2 { // src: XBOX_RETAIL_PDB 0x82a3ba68 (old: CC77E0Child)
 public:
-    CC77E0Child();
-    virtual ~CC77E0Child();
+    hkpPrismaticConstraintData_View2();
+    virtual ~hkpPrismaticConstraintData_View2();
 
     static void* operator new(unsigned int uiSize) {
         void* p = hkMemoryRouterCC77().heap().blockAlloc(uiSize);
-        static_cast<CC77E0Child*>(p)->m_usMemSizeAndFlags = (unsigned short)uiSize;
+        static_cast<hkpPrismaticConstraintData_View2*>(p)->m_usMemSizeAndFlags = (unsigned short)uiSize;
         return p;
     }
     static void operator delete(void* p);
@@ -15658,24 +15717,24 @@ public:
     int unkC8, unkCC;
 };
 
-class CC77E0Owner {
+class hkPrismaticConstraintCinfo_View { // src: XBOX_RETAIL_PDB 0x829a00c0 (old: CC77E0Owner)
 public:
     int unk00;
-    CC77E0Child* m_pkChild;
+    hkpPrismaticConstraintData_View2* m_pkChild;
 
     int EnsureChildAllocated();
 };
 
-// Creates m_pkChild with new if it is null, then returns sizeof(CC77E0Child).
+// Creates m_pkChild with new if it is null, then returns sizeof(hkpPrismaticConstraintData_View2).
 // @fnv 0x00cc77e0
 // pdb: hkPrismaticConstraintCinfo::CreateData | bhkPrismaticConstraint.obj | retail, object-file gap fill, high
 // pdb locals: tempMemContext
-int CC77E0Owner::EnsureChildAllocated()
+int hkPrismaticConstraintCinfo_View::EnsureChildAllocated()
 {
     AutoMemContext kScope(0x10);
     if (!m_pkChild)
-        m_pkChild = new CC77E0Child();
-    return sizeof(CC77E0Child);
+        m_pkChild = new hkpPrismaticConstraintData_View2();
+    return sizeof(hkpPrismaticConstraintData_View2);
 }
 
 
@@ -15693,7 +15752,7 @@ struct SaveData {
     unsigned int uiC8;
     unsigned int uiCC;
 };
-struct FUN_00cc7bc0_shell {
+struct hkPrismaticConstraintCinfo { // src: XBOX_RETAIL_PDB 0x829a03f0 (old: FUN_00cc7bc0_shell)
     void* m_pVtable;
     SaveData* m_pData;
     void hkConstraintCinfo_SaveBinary(NiStream& arStream);
@@ -15705,7 +15764,7 @@ struct FUN_00cc7bc0_shell {
 // pdb: hkPrismaticConstraintCinfo::SaveBinary | bhkPrismaticConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd
-void FUN_00cc7bc0_shell::hkPrismaticConstraintCinfo_SaveBinary(NiStream& arStream) {
+void hkPrismaticConstraintCinfo::hkPrismaticConstraintCinfo_SaveBinary(NiStream& arStream) {
     hkConstraintCinfo_SaveBinary(arStream);
     SaveData* pData = m_pData;
     SerializeValue(arStream, pData->kFirst);
@@ -15735,9 +15794,9 @@ BCC7F30Router* BCC7F30GetRouter();
 
 
 
-class BCC7F30Shape : public hkReferencedObject {
+class hkpGenericConstraintData_View3 : public hkReferencedObject { // src: XBOX_RETAIL_PDB 0x82a3cb88 (old: BCC7F30Shape)
 public:
-    BCC7F30Shape();
+    hkpGenericConstraintData_View3();
 
     int unk08;
     int unk0C;
@@ -15761,22 +15820,22 @@ public:
     int unk54;
 };
 
-class BCC7F30Wrapper {
+class hkGenericConstraintCinfo { // src: XBOX_RETAIL_PDB 0x82a3bed8 (old: BCC7F30Wrapper)
 public:
-    void Init(BCC7F30Shape* apData, int arCloneData);
-    void InitWithShape(BCC7F30Shape* pkShape, int iArg);
+    void Init(hkpGenericConstraintData_View3* apData, int arCloneData);
+    void InitWithShape(hkpGenericConstraintData_View3* pkShape, int iArg);
 };
 
-// Creates a BCC7F30Shape if pkShape is null, then calls Init with the shape and iArg inside an allocation-tag scope.
+// Creates a hkpGenericConstraintData_View3 if pkShape is null, then calls Init with the shape and iArg inside an allocation-tag scope.
 // @fnv 0x00cc7f30
 // pdb: hkFixedConstraintCinfo::CloneData | bhkFixedConstraint.obj | retail, object-file run extension, low
 // pdb params: apData, arCloneData
 // pdb locals: pnd, tempMemContext
-void BCC7F30Wrapper::InitWithShape(BCC7F30Shape* pkShape, int iArg)
+void hkGenericConstraintCinfo::InitWithShape(hkpGenericConstraintData_View3* pkShape, int iArg)
 {
     AutoMemContext kScope(0x10);
     if (!pkShape)
-        pkShape = new BCC7F30Shape;
+        pkShape = new hkpGenericConstraintData_View3;
     Init(pkShape, iArg);
 }
 
@@ -15824,12 +15883,12 @@ struct BCC8950ConstraintData {
     float m_fMaxAngle;
 };
 
-class BCC8950Base {
+class hkConstraintCinfo_View7 { // src: XBOX_RETAIL_PDB 0x82994fc8 (old: BCC8950Base)
 public:
     void LoadBinary(NiStream& arStream);
 };
 
-class BCC8950Constraint : public BCC8950Base {
+class hkHingeLimitsConstraintCinfo : public hkConstraintCinfo_View7 { // src: XBOX_RETAIL_PDB 0x829a1050 (old: BCC8950Constraint)
 public:
     void hkHingeLimitsConstraintCinfo_LoadBinary(NiStream& arStream);
 
@@ -15842,9 +15901,9 @@ public:
 // pdb: hkHingeLimitsConstraintCinfo::LoadBinary | bhkHingeLimitsConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd
-void BCC8950Constraint::hkHingeLimitsConstraintCinfo_LoadBinary(NiStream& arStream)
+void hkHingeLimitsConstraintCinfo::hkHingeLimitsConstraintCinfo_LoadBinary(NiStream& arStream)
 {
-    BCC8950Base::LoadBinary(arStream);
+    hkConstraintCinfo_View7::LoadBinary(arStream);
     BCC8950ConstraintData* pkData = m_pUserData;
     BCC8950LoadBinary(arStream, pkData->m_kTransformA);
     BCC8950LoadBinary(arStream, pkData->m_kTransformB);
@@ -15868,14 +15927,14 @@ struct CC9890MemoryRouter {
 
 extern "C" CC9890MemoryRouter& __cdecl CC9890GetMemoryRouter();
 
-class CC9890Helper {
+class hkpBallAndSocketConstraintData_View { // src: XBOX_RETAIL_PDB 0x82a40e18 (old: CC9890Helper)
 public:
-    CC9890Helper();
-    virtual ~CC9890Helper();
+    hkpBallAndSocketConstraintData_View();
+    virtual ~hkpBallAndSocketConstraintData_View();
 
     static void* operator new(unsigned int nbytes)
     {
-        CC9890Helper* p = static_cast<CC9890Helper*>(CC9890GetMemoryRouter().heap().blockAlloc(nbytes));
+        hkpBallAndSocketConstraintData_View* p = static_cast<hkpBallAndSocketConstraintData_View*>(CC9890GetMemoryRouter().heap().blockAlloc(nbytes));
         p->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return p;
     }
@@ -15906,12 +15965,12 @@ public:
 class CC9890Owner {
 public:
     int unk00;
-    CC9890Helper* m_pkHelper;
+    hkpBallAndSocketConstraintData_View* m_pkHelper;
 
     unsigned int GetOrCreateHelperSize();
 };
 
-// Allocates a CC9890Helper with allocation tag 0x10 if m_pkHelper is null, then returns sizeof(CC9890Helper).
+// Allocates a hkpBallAndSocketConstraintData_View with allocation tag 0x10 if m_pkHelper is null, then returns sizeof(hkpBallAndSocketConstraintData_View).
 // @fnv 0x00cc9890
 // pdb: hkBallAndSocketConstraintCinfo::CreateData | bhkBallAndSocketConstraint.obj | retail, object-file run extension, low
 // pdb locals: tempMemContext
@@ -15919,8 +15978,8 @@ unsigned int CC9890Owner::GetOrCreateHelperSize()
 {
     AutoMemContext kScope(0x10);
     if (!m_pkHelper)
-        m_pkHelper = new CC9890Helper;
-    return sizeof(CC9890Helper);
+        m_pkHelper = new hkpBallAndSocketConstraintData_View;
+    return sizeof(hkpBallAndSocketConstraintData_View);
 }
 
 struct CcaArg {
@@ -16068,7 +16127,7 @@ struct CcaOwner {
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -16084,7 +16143,7 @@ struct CcaOwner {
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -16094,7 +16153,7 @@ struct CcaOwner {
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41(int a);
@@ -16107,7 +16166,7 @@ struct CcaOwner {
 
 void __cdecl NiStream_WriteObjectBuffer(CcaArg* arStream, void* apMoppCode);
 
-struct FUN_00cca130_cls : CcaOwner {
+struct bhkMoppBvTreeShape_View10 : CcaOwner { // src: XBOX_RETAIL_PDB 0x829a3a80 (old: FUN_00cca130_cls)
     void ProcessArg(CcaArg* arStream);
 };
 
@@ -16115,7 +16174,7 @@ struct FUN_00cca130_cls : CcaOwner {
 // pdb: bhkMoppBvTreeShape::SaveBinary | bhkMoppBvTreeShape.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: bcreated, cinfo
-void FUN_00cca130_cls::ProcessArg(CcaArg* arStream)
+void bhkMoppBvTreeShape_View10::ProcessArg(CcaArg* arStream)
 {
     int flag;
     CcaRes* res = this->vf45(flag);
@@ -16135,12 +16194,12 @@ __declspec(thread) unsigned int DAT_0126fd98;
 struct FUN_00cca450_param_item {
     void* unk00;
     void* unk04;
-    struct FUN_00cca450_hook* unk08;
+    struct hkReferencedObject_View40* unk08;
 };
-struct FUN_00cca450_hook {
-    void __thiscall FUN_00c905b0();
+struct hkReferencedObject_View40 { // src: XBOX_RETAIL_PDB 0x8295f080 (old: FUN_00cca450_hook)
+    void __thiscall hkReferencedObject_removeReference();
 };
-struct FUN_00cca450_class {
+struct bhkMoppBvTreeShape_View5 { // src: XBOX_RETAIL_PDB 0x829a3d10 (old: FUN_00cca450_class)
     void __thiscall TailOne(FUN_00cca450_param_item*);
     void __thiscall bhkMoppBvTreeShape_PostInit(FUN_00cca450_param_item*);
 };
@@ -16149,16 +16208,16 @@ struct FUN_00cca450_class {
 // pdb: bhkMoppBvTreeShape::PostInit | bhkMoppBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: tempMemContext, cinfo
-void FUN_00cca450_class::bhkMoppBvTreeShape_PostInit(FUN_00cca450_param_item* arInfo)
+void bhkMoppBvTreeShape_View5::bhkMoppBvTreeShape_PostInit(FUN_00cca450_param_item* arInfo)
 {
     AutoMemContext context(0x10);
     if (arInfo->unk08)
-        arInfo->unk08->FUN_00c905b0();
+        arInfo->unk08->hkReferencedObject_removeReference();
     TailOne(arInfo);
 }
 
-extern const char* g_01268658;
-char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
+extern const char* bhkMoppBvTreeShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fed24 (old: g_01268658)
+char* __cdecl NiGetViewerString_11(const char*, const char*);
 int __cdecl sprintf_s(char*, unsigned int, const char*, ...);
 struct MoppCode570 {
  int unk00, unk04, unk08, unk0c;
@@ -16181,13 +16240,13 @@ struct MoppOwner570 {
 void MoppOwner570::OutputMoppCodeInfo(StrArr* apStrings) {
  AutoMemContext context(16);
  BaseOutput(apStrings);
- AppendStringReference(apStrings, NiViewerStrings_NiGetViewerString_Title(g_01268658));
+ AppendStringReference(apStrings, NiViewerStrings_NiGetViewerString_Title(bhkMoppBvTreeShape_ms_RTTI));
  MoppCode570* code = this && data ? data->code : 0;
  char buffer[32];
  sprintf_s(buffer, 32, "0x%8X", code);
- AppendStringReference(apStrings, NiGetViewerString_00a7d5e0("MoppCode", buffer));
+ AppendStringReference(apStrings, NiGetViewerString_11("MoppCode", buffer));
  NiPoint3 point;
- FUN_00458620(&point, &code->offset);
+ HK2NI_2(&point, &code->offset);
  AppendStringReference(apStrings, static_cast<const NiPoint3&>(point).FormatToBuffer("MoppCode Offset"));
 }
 
@@ -16228,7 +16287,7 @@ struct CCADB0Child {
     static void operator delete(void* pvMem) {}
 };
 
-struct CCADB0Owner {
+struct bhkTriangleShape_View { // src: XBOX_RETAIL_PDB 0x829a42d0 (old: CCADB0Owner)
     int unk00;
     int unk04;
     void* m_pParentNode;
@@ -16243,7 +16302,7 @@ struct CCADB0Owner {
 // pdb: bhkTriangleShape::CreateCinfo | bhkTriangleShape.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-CCADB0Child* CCADB0Owner::bhkTriangleShape_CreateCinfo(bool* arCreated)
+CCADB0Child* bhkTriangleShape_View::bhkTriangleShape_CreateCinfo(bool* arCreated)
 {
     AutoMemContext kScope(0x10);
     *arCreated = (m_pkChild == 0);
@@ -16256,23 +16315,23 @@ CCADB0Child* CCADB0Owner::bhkTriangleShape_CreateCinfo(bool* arCreated)
 }
 
 extern int DAT_012686d0;
-extern int DAT_01268678;
-extern int DAT_010c44e4;
-extern int DAT_010ca744;
+extern int bhkExtendedMeshShape_iCount; // src: XBOX_RETAIL_PDB 0x830fed44 (old: DAT_01268678)
+extern int bhkShapeCollection_vftable; // src: EXE 0x010c44e4 (old: DAT_010c44e4)
+extern int bhkExtendedMeshShape_vftable; // src: EXE 0x010ca744 (old: DAT_010ca744)
 
 struct BccObj : S_00c87c30_Base {
     unsigned int m_14;
     BccObj() : S_00c87c30_Base() {
-        m_pVtable = &DAT_01030bf4;
+        m_pVtable = &bhkShape_vftable;
         unsigned int* q = &m_uiData1;
         q[0] = 0;
         q[1] = 0;
         DAT_012680f8 += 1;
-        m_pVtable = &DAT_010c44e4;
+        m_pVtable = &bhkShapeCollection_vftable;
         DAT_012686d0 += 1;
-        m_pVtable = &DAT_010ca744;
+        m_pVtable = &bhkExtendedMeshShape_vftable;
         m_14 = 0;
-        DAT_01268678 += 1;
+        bhkExtendedMeshShape_iCount += 1;
     }
     static void* operator new(unsigned int size) { return Object_DispatchCommandFour(size); }
     static void operator delete(void* p) {}
@@ -16538,20 +16597,21 @@ struct FiveIntegerLoadRecord {
     static void* operator new[](unsigned int size) { return g_memoryHeap.Allocate(size); }
 };
 
-struct FUN_00ccc7e0_class {
+struct bhkExtendedMeshShapeData_View4 { // src: XBOX_RETAIL_PDB 0x829a63f8 (old: FUN_00ccc7e0_class)
     int unk00;
     int unk04;
     unsigned int m_uiCount;
     FiveIntegerLoadRecord* m_pEntries;
-    void LoadEntries(LoadContext* ctx);
+    void bhkExtendedMeshShapeData_LoadBinary(LoadContext* ctx);
 };
 
 // Reads a count from the stream, allocates an array of entries, and loads each entry from the context.
 // @fnv 0x00ccc7e0
+// src: XBOX_RETAIL_PDB 0x829a63f8
 // pdb: bhkExtendedMeshShapeData::LoadBinary | bhkExtendedMeshShape.obj | debug, object-file gap fill, medium
 // pdb params: arStream
 // pdb locals: tempMemContext, ui
-void FUN_00ccc7e0_class::LoadEntries(LoadContext* ctx)
+void bhkExtendedMeshShapeData_View4::bhkExtendedMeshShapeData_LoadBinary(LoadContext* ctx)
 {
     TlsPoolGuard guard(16);
     ctx->m_pBinaryStream->ReadUInt(&m_uiCount);
@@ -16579,7 +16639,7 @@ inline void CCC920SaveBinary(NiStream& kStream, const T* pValues, unsigned int I
     CCC920BinaryStreamSave(*OutputStream(kStream), pValues, ItemUpdateArray);
 }
 
-struct CCC920Element {
+struct bhkExtendedMeshSubPart { // src: XBOX_RETAIL_PDB 0x829a6280 (old: CCC920Element)
     int unk00;
     int unk04;
     int unk08;
@@ -16589,12 +16649,12 @@ struct CCC920Element {
     void SaveBinary(NiStream& arStream);
 };
 
-class CCC920Array {
+class bhkExtendedMeshShapeData_View2 { // src: XBOX_RETAIL_PDB 0x829a6530 (old: CCC920Array)
 public:
     void* m_pVtbl;
     int unk04;
     unsigned int m_uiCount;
-    CCC920Element* m_pkVertexElements;
+    bhkExtendedMeshSubPart* m_pkVertexElements;
 
     void bhkExtendedMeshShapeData_SaveBinary(NiStream& arStream);
 };
@@ -16605,7 +16665,7 @@ public:
 // pdb: bhkExtendedMeshShapeData::SaveBinary | bhkExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: ui
-void CCC920Array::bhkExtendedMeshShapeData_SaveBinary(NiStream& arStream)
+void bhkExtendedMeshShapeData_View2::bhkExtendedMeshShapeData_SaveBinary(NiStream& arStream)
 {
     CCC920SaveBinary(arStream, m_uiCount);
     for (unsigned int i = 0; i < m_uiCount; i++)
@@ -16617,10 +16677,10 @@ extern __declspec(thread) int g_iCCDE60MemContext;
 void __cdecl bhkSerializable_CloneCritLock();
 void __cdecl bhkSerializable_CloneCritUnlock();
 
-class CCDE60Object {
+class bhkConvexVerticesShape_View5 { // src: XBOX_RETAIL_PDB 0x829a7288 (confidence: medium) (old: CCDE60Object)
 public:
-    CCDE60Object();
-    virtual ~CCDE60Object();
+    bhkConvexVerticesShape_View5();
+    virtual ~bhkConvexVerticesShape_View5();
 
     static void* operator new(unsigned int uiSize);
     static void operator delete(void* pvMem);
@@ -16631,7 +16691,7 @@ public:
     int unk10;
 };
 
-class CCDE60World {
+class bhkConvexVerticesShape_View6 { // src: XBOX_RETAIL_PDB 0x829a7548 (old: CCDE60World)
 public:
     virtual void vfn000();
     virtual void vfn004();
@@ -16682,22 +16742,22 @@ public:
     virtual void vfn0B8();
     virtual void vfn0BC();
     virtual void vfn0C0();
-    virtual void AddObject(CCDE60Object* pkObject, void* pvInfo);
+    virtual void AddObject(bhkConvexVerticesShape_View5* pkObject, void* pvInfo);
 
-    CCDE60Object* bhkConvexVerticesShape_CreateClone(void* arCloneData);
+    bhkConvexVerticesShape_View5* bhkConvexVerticesShape_CreateClone(void* arCloneData);
 };
 
-// Creates a new CCDE60Object, registers it with AddObject using pvInfo, and returns it.
+// Creates a new bhkConvexVerticesShape_View5, registers it with AddObject using pvInfo, and returns it.
 // @fnv 0x00ccde60
 // src: XBOX_PDB 0x00ccde60
 // pdb: bhkConvexVerticesShape::CreateClone | bhkConvexVerticesShape.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-CCDE60Object* CCDE60World::bhkConvexVerticesShape_CreateClone(void* arCloneData)
+bhkConvexVerticesShape_View5* bhkConvexVerticesShape_View6::bhkConvexVerticesShape_CreateClone(void* arCloneData)
 {
     AutoMemContext kContext(0x10);
     bhkSerializable_CloneCritLock();
-    CCDE60Object* pkObject = new CCDE60Object;
+    bhkConvexVerticesShape_View5* pkObject = new bhkConvexVerticesShape_View5;
     AddObject(pkObject, arCloneData);
     bhkSerializable_CloneCritUnlock();
     return pkObject;
@@ -16918,7 +16978,7 @@ typedef FUN_00ccd3a0_arg CE340Stream;
 void __cdecl bhkStream_SwapHKArray(CE340Data* apCInfo, void* aiSize, hkArray<hkVector4, CE340ArrayPolicy>* apArray);
 void __cdecl bhkStream_SaveBinary(CE340Stream* arStream, void* arArray);
 
-struct CE340Obj {
+struct bhkConvexVerticesShape_View2 { // src: XBOX_RETAIL_PDB 0x829a7958 (old: CE340Obj)
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
@@ -16942,7 +17002,7 @@ struct CE340Obj {
 // pdb: bhkConvexVerticesShape::SaveBinary | bhkConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: arStream
 // pdb locals: planes, verts, bcreated, cinfo, iSize
-void CE340Obj::SaveWithArrays(CE340Stream* stream)
+void bhkConvexVerticesShape_View2::SaveWithArrays(CE340Stream* stream)
 {
     bool flag;
     CE340Data* data = GetData(&flag);
@@ -16970,17 +17030,17 @@ void CE340Obj::SaveWithArrays(CE340Stream* stream)
 
 extern __declspec(thread) int g_iCCE860AllocTag;
 
-class CCE860MemoryManager;
-extern CCE860MemoryManager g_kCCE860MemoryManager;
+class MemoryManager_View22;
+extern MemoryManager_View22 g_kCCE860MemoryManager;
 
 inline void __cdecl operator delete(void* pvMem)
 {
     reinterpret_cast<MemoryManager&>(g_kCCE860MemoryManager).Deallocate(pvMem);
 }
 
-class CCE860Data {
+class hkConvexVerticesShapeCinfo { // src: XBOX_RETAIL_PDB 0x829a78b8 (confidence: medium) (old: CCE860Data)
 public:
-    ~CCE860Data();
+    ~hkConvexVerticesShapeCinfo();
     int unk00;
 };
 
@@ -16989,12 +17049,12 @@ public:
     int unk00;
     int unk04;
     int unk08;
-    CCE860Data* m_pUserData;
+    hkConvexVerticesShapeCinfo* m_pUserData;
 
     void ReleaseData(bool bRelease);
 };
 
-// If bRelease is set, deletes the owned CCE860Data object and clears the pointer, under an allocation-tag scope.
+// If bRelease is set, deletes the owned hkConvexVerticesShapeCinfo object and clears the pointer, under an allocation-tag scope.
 // @fnv 0x00cce860
 // pdb: bhkConvexVerticesShape::KillCinfo | bhkConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: abCreated
@@ -17281,7 +17341,7 @@ struct BCCFA50HavokList {
     BCCFA50Child** m_ppkChildren;
 };
 
-class BCCFA50Wrapper {
+class bhkConvexListShape_View { // src: XBOX_RETAIL_PDB 0x829a9190 (old: BCCFA50Wrapper)
 public:
     bool BaseProcess(BCCFA50Arg* arCloneData);
     __forceinline BCCFA50HavokList* GetList() { return this ? m_pkList : 0; }
@@ -17297,7 +17357,7 @@ public:
 // pdb: bhkConvexListShape::CanShare | bhkConvexListShape.obj | retail, object-file gap fill, high
 // pdb params: arCloneData
 // pdb locals: bres, ishapes, I, ps
-bool BCCFA50Wrapper::ProcessChildren(BCCFA50Arg* arCloneData)
+bool bhkConvexListShape_View::ProcessChildren(BCCFA50Arg* arCloneData)
 {
     bool bResult = BaseProcess(arCloneData);
     if (bResult) {
@@ -17343,7 +17403,7 @@ public:
     int m_iCapacityAndFlags;
 };
 
-class CCFFD0Owner {
+class bhkConvexListShape_View2 { // src: XBOX_RETAIL_PDB 0x829a9638 (old: CCFFD0Owner)
 public:
     int unk00;
     int unk04;
@@ -17359,7 +17419,7 @@ public:
 // pdb: bhkConvexListShape::CreateCinfo | bhkConvexListShape.obj | retail, object-file gap fill, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-CCFFD0Settings* CCFFD0Owner::GetOrCreateSettings(bool* arCreated)
+CCFFD0Settings* bhkConvexListShape_View2::GetOrCreateSettings(bool* arCreated)
 {
     AutoMemContext kScope(0x10);
     bool bCreate = m_pkSettings == 0;
@@ -17436,21 +17496,21 @@ struct SavedData {
 
 void bhkStream_SwapHKArray(SavedData* apCInfo, void* aiSize, hkArray<LinkedObjStub*>* apArray);
 
-inline int bhkSaveOwner_blk_00cc0000_o2::GetCount()
+inline int bhkConvexListShape_View5::GetCount()
 {
     CountedOwner* owner = m_pSharedOwner;
     return owner ? owner->m_sub.GetCount() : 0;
 }
 
 // Preserve the owner's original dispatch slots while its shared storage is opaque.
-inline SavedData* GetSaveOwnerData(bhkSaveOwner_blk_00cc0000_o2* owner, bool* out)
+inline SavedData* GetSaveOwnerData(bhkConvexListShape_View5* owner, bool* out)
 {
-    typedef SavedData* (__thiscall* GetDataFn)(bhkSaveOwner_blk_00cc0000_o2*, bool*);
+    typedef SavedData* (__thiscall* GetDataFn)(bhkConvexListShape_View5*, bool*);
     return reinterpret_cast<GetDataFn>((*reinterpret_cast<void***>(owner))[0xb4 / 4])(owner, out);
 }
-inline void* GetSaveOwnerSource(bhkSaveOwner_blk_00cc0000_o2* owner)
+inline void* GetSaveOwnerSource(bhkConvexListShape_View5* owner)
 {
-    typedef void* (__thiscall* GetSourceFn)(bhkSaveOwner_blk_00cc0000_o2*);
+    typedef void* (__thiscall* GetSourceFn)(bhkConvexListShape_View5*);
     return reinterpret_cast<GetSourceFn>((*reinterpret_cast<void***>(owner))[0xa8 / 4])(owner);
 }
 
@@ -17458,7 +17518,7 @@ inline void* GetSaveOwnerSource(bhkSaveOwner_blk_00cc0000_o2* owner)
 // pdb: bhkConvexListShape::SaveBinary | bhkConvexListShape.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: ishapes, cinfo, shapes, iSize, i, ps
-void bhkSaveOwner_blk_00cc0000_o2::SaveLinkedObjects(NiStream* arStream)
+void bhkConvexListShape_View5::SaveLinkedObjects(NiStream* arStream)
 {
     bool bOut;
     SavedData* data = GetSaveOwnerData(this, &bOut);
@@ -17491,12 +17551,12 @@ __declspec(noinline) hkArrayBase<hkQsTransform>* __fastcall ResetStates(hkaPose*
     return &pose->m_pLocalPose;
 }
 
-extern int DAT_0102016c;
-extern int DAT_0102009c;
-extern int DAT_010c9634;
-extern int DAT_01268154;
+extern int bhkAction_vftable; // src: EXE 0x0102016c (old: DAT_0102016c)
+extern int bhkUnaryAction_vftable; // src: EXE 0x0102009c (old: DAT_0102009c)
+extern int bhkMotorAction_vftable; // src: EXE 0x010c9634 (old: DAT_010c9634)
+extern int bhkAction_iCount; // src: XBOX_RETAIL_PDB 0x830fe938 (confidence: medium) (old: DAT_01268154)
 extern int DAT_01268118;
-extern int DAT_012685b8;
+extern int bhkMotorAction_iCount; // src: XBOX_RETAIL_PDB 0x830fec74 (confidence: medium) (old: DAT_012685b8)
 
 struct C200125Base
 {
@@ -17519,17 +17579,17 @@ struct C200125Object : C200125Base
     {
         unsigned int count = 1;
         UpdateState_00c87c30();
-        m_pVtable = &DAT_0102016c;
+        m_pVtable = &bhkAction_vftable;
         m_0c = 0;
-        DAT_01268154 += count;
-        m_pVtable = &DAT_0102009c;
+        bhkAction_iCount += count;
+        m_pVtable = &bhkUnaryAction_vftable;
         DAT_01268118 += count;
-        m_pVtable = &DAT_010c9634;
-        DAT_012685b8 += count;
+        m_pVtable = &bhkMotorAction_vftable;
+        bhkMotorAction_iCount += count;
     }
 };
 
-struct C200125Owner
+struct bhkMotorAction_View // src: XBOX_RETAIL_PDB 0x8299bd18 (old: C200125Owner)
 {
     void bhkUnaryAction_CopyMembers(C200125Object* pDest, unsigned int arCloneData);
     C200125Object* bhkMotorAction_CreateClone(unsigned int arCloneData);
@@ -17540,7 +17600,7 @@ struct C200125Owner
 // pdb: bhkMotorAction::CreateClone | bhkMotorAction.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-C200125Object* C200125Owner::bhkMotorAction_CreateClone(unsigned int arCloneData)
+C200125Object* bhkMotorAction_View::bhkMotorAction_CreateClone(unsigned int arCloneData)
 {
     TlsFlagGuard guard;
     bhkSerializable_CloneCritLock();
@@ -17551,11 +17611,11 @@ C200125Object* C200125Owner::bhkMotorAction_CreateClone(unsigned int arCloneData
     return object;
 }
 
-struct CC4560Obj
+struct hkAngularDashpotActionCinfo // src: XBOX_DEBUG_PDB 0x833842d0 (old: CC4560Obj)
 {
     void* __thiscall hkAngularDashpotActionCinfo_hkAngularDashpotActionCinfo();
 };
-struct CC4560Owner
+struct bhkAngularDashpotAction_View // src: XBOX_RETAIL_PDB 0x8299c960 (old: CC4560Owner)
 {
     void* unk00;
     void* unk04;
@@ -17569,7 +17629,7 @@ struct CC4560Owner
 // pdb: bhkAngularDashpotAction::CreateCinfo | bhkAngularDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-void* __thiscall CC4560Owner::bhkAngularDashpotAction_CreateCinfo(bool* arCreated)
+void* __thiscall bhkAngularDashpotAction_View::bhkAngularDashpotAction_CreateCinfo(bool* arCreated)
 {
     TlsFlagGuard guard;
     bool bEmpty = (m_q == 0);
@@ -17577,7 +17637,7 @@ void* __thiscall CC4560Owner::bhkAngularDashpotAction_CreateCinfo(bool* arCreate
     if (bEmpty)
     {
         unsigned char* pMem = DAT_011f6238.Alloc(0x30);
-        m_q = pMem ? ((CC4560Obj*)pMem)->hkAngularDashpotActionCinfo_hkAngularDashpotActionCinfo() : 0;
+        m_q = pMem ? ((hkAngularDashpotActionCinfo*)pMem)->hkAngularDashpotActionCinfo_hkAngularDashpotActionCinfo() : 0;
         if (m_p != 0)
             bhkAngularDashpotAction_CopyCinfo(m_q);
     }
@@ -17750,7 +17810,7 @@ struct SaveCtx {
     SaveStream* m_pBinaryStream;
 };
 
-class FUN_00cc8a10_cls {
+class hkConstraintCinfo_View3 { // src: XBOX_RETAIL_PDB 0x82995050 (old: FUN_00cc8a10_cls)
 public:
     void* unk00;
     unsigned char* m_pSub;
@@ -17766,7 +17826,7 @@ static inline void CC8A10Write(SaveCtx* c, void* p, unsigned int n)
 // pdb: hkHingeLimitsConstraintCinfo::SaveBinary | bhkHingeLimitsConstraint.obj | retail, object-file run extension, low
 // pdb params: arStream
 // pdb locals: pd
-void FUN_00cc8a10_cls::WriteSubData(int apCtx) {
+void hkConstraintCinfo_View3::WriteSubData(int apCtx) {
     SaveCtx* c = (SaveCtx*)apCtx;
     unsigned char* sub = m_pSub;
     CC8A10Write(c, sub + 0x20, 0x30);
@@ -17894,7 +17954,7 @@ struct ContactCollectorArrayFields
         m_iCapFlags = (int)0x80000000;
     }
 };
-struct FUN_00cd3410
+struct bhkCharacterPointCollector_View3 // src: XBOX_RETAIL_PDB 0x829adcd8 (old: FUN_00cd3410)
 {
     void* volatile m_pVtable;           // 0x00
     volatile float m_fEarlyOutDistance;  // 0x04
@@ -17910,14 +17970,15 @@ struct FUN_00cd3410
     ContactCollectorArrayFields m_a2;                   // 0x3b0
     ContactCollectorArrayFields m_a3;                   // 0x3bc
 
-    FUN_00cd3410(unsigned int apStartCollector);
+    bhkCharacterPointCollector_View3(unsigned int apStartCollector);
 };
 
 // Initializes the object: sets vtable pointers, hit m_iCapacityState flags, hit buffer to inline storage, stores param, and inits three sub-objects.
 // @fnv 0x00cd3410
+// src: XBOX_RETAIL_PDB 0x829adcd8
 // pdb: bhkCharacterPointCollector::bhkCharacterPointCollector | bhkCharacterPointCollector.obj | retail, call graph (shared callers), high
 // pdb params: apStartCollector
-FUN_00cd3410::FUN_00cd3410(unsigned int apStartCollector)
+bhkCharacterPointCollector_View3::bhkCharacterPointCollector_View3(unsigned int apStartCollector)
 {
     m_fEarlyOutDistance = 3.40282e38F;
     m_pVtable = g_vtblInst0104da28;
@@ -17937,10 +17998,10 @@ inline void* operator new(unsigned int, void* p) { return p; }
 
 extern const float runtimeFloatSettingDefault92;
 extern const float runtimeFloatSettingDefault506;
-extern const float g_011db1d4_arg1;
+extern const float fHUDShudderDefaultFrequencyY_arg1;
 struct Defaults {
  float strength, damping, gain, recovery, maxVelocity, u14,u18,u1c,u20,u24,u28,u2c;
- Defaults() : strength(.17f),damping(0),gain(1),recovery(.6f),maxVelocity(.05f),u14(runtimeFloatSettingDefault92),u18(runtimeFloatSettingDefault506),u1c(.1f),u20(.3f),u24(.3f),u28(g_011db1d4_arg1),u2c(.1f) {}
+ Defaults() : strength(.17f),damping(0),gain(1),recovery(.6f),maxVelocity(.05f),u14(runtimeFloatSettingDefault92),u18(runtimeFloatSettingDefault506),u1c(.1f),u20(.3f),u24(.3f),u28(fHUDShudderDefaultFrequencyY_arg1),u2c(.1f) {}
  Defaults(int) {}
  Defaults* hkaKeyFrameHierarchyUtility_ControlData_ControlData();
 };
@@ -17972,10 +18033,10 @@ template <class T>
 static __forceinline void Array_resize(hkArrayBase<T>& self, int n,const T& value)
 { Array_reserve(self, hkMemoryRouter_getInstance()->heap(),n); int delta=n-self.m_iElementCount; T* start=self.m_data+self.m_iElementCount; for(int i=0;i<delta;i++) start[i]=value; self.m_iElementCount=n; }
 struct Skeleton { int u00,u04,u08; short* parents; int u10,u14,u18; int count; };
-struct Binding { int u00,u04; void* name; int boneCount; int u10,u14,u18,u1c; int* remapping; int u24,u28; Skeleton* skeleton; void FUN_00c90510(); };
+struct Binding { int u00,u04; void* name; int boneCount; int u10,u14,u18,u1c; int* remapping; int u24,u28; Skeleton* skeleton; void hkReferencedObject_addReference(); };
 struct PoseView { int count; void* name; short* parents; };
 void __cdecl hkaKeyFrameHierarchyUtility_initialize(PoseView*,Transform*);
-struct FUN_00cdb400 {
+struct hkaRagdollRigidBodyController_View { // src: XBOX_RETAIL_PDB 0x829b58b8 (old: FUN_00cdb400)
  hkArrayBase<Defaults> defaults;
  hkArrayBase<int> auxiliary;
  PoseView pose;
@@ -17983,13 +18044,14 @@ struct FUN_00cdb400 {
  hkArrayBase<Transform> transforms;
  Binding* binding;
  hkArrayBase<short> parents;
- FUN_00cdb400(Binding* input);
+ hkaRagdollRigidBodyController_View(Binding* input);
 };
 // @fnv 0x00cdb400
+// src: XBOX_RETAIL_PDB 0x829b58b8
 // pdb: hkaRagdollRigidBodyController::hkaRagdollRigidBodyController | hkaRagdollRigidBodyController.obj | retail, object-file run extension, low
 // pdb params: ragdoll
-FUN_00cdb400::FUN_00cdb400(Binding* pBinding):u24(0),u28(0),binding(pBinding) {
- pBinding->FUN_00c90510();
+hkaRagdollRigidBodyController_View::hkaRagdollRigidBodyController_View(Binding* pBinding):u24(0),u28(0),binding(pBinding) {
+ pBinding->hkReferencedObject_addReference();
  Array_resize(defaults, 1);
  Defaults temp(0);
  defaults.m_data[0]=*temp.hkaKeyFrameHierarchyUtility_ControlData_ControlData();
@@ -18055,10 +18117,11 @@ static __declspec(noinline) void writeString(hkStreamWriter* sb, const char* s) 
 
 // Formats val as a 64-bit integer into a buffer and writes the resulting string to the stream writer.
 // @fnv 0x00cc0370
+// src: XBOX_RETAIL_PDB 0x82998130
 // pdb: hkOstream::operator<< | hkOStream.obj | retail, object-file gap fill, high
 // pdb params: p
 // pdb locals: buf
-hkOstream* __fastcall WriteOstreamInt64(hkOstream* self, void*, __int64 val)
+hkOstream* __fastcall hkOstream_OperatorShiftLeft_4(hkOstream* self, void*, __int64 val)
 {
     int buf[0x2728 / sizeof(int)];
     hkString_snprintf((char*)buf, sizeof(buf), "%I64i", val);
@@ -18066,7 +18129,7 @@ hkOstream* __fastcall WriteOstreamInt64(hkOstream* self, void*, __int64 val)
     return self;
 }
 
-extern "C" void* DAT_010c9314;
+extern "C" void* hkOstream_vftable; // src: EXE 0x010c9314 (old: DAT_010c9314)
 
 struct OwnerManager {
     virtual void* Reserved0();
@@ -18076,7 +18139,7 @@ struct OwnerManager {
     virtual void* CreateOwner(void* owner);
 };
 
-extern "C" OwnerManager* DAT_01268364;
+extern "C" OwnerManager* hkSingleton_s_instance_3; // src: XBOX_RETAIL_PDB 0x830feb18 (old: DAT_01268364)
 
 // @fnv 0x00cc04d0
 // pdb: hkOstream::hkOstream | hkOStream.obj | retail, call graph, medium
@@ -18084,8 +18147,8 @@ extern "C" OwnerManager* DAT_01268364;
 hkOstream* __fastcall InitializeOstreamOwner(hkOstream* self, void*, void* owner)
 {
     self->m_referenceCount = 1;
-    *reinterpret_cast<void**>(self) = &DAT_010c9314;
-    self->m_writer = static_cast<hkStreamWriter*>(DAT_01268364->CreateOwner(owner));
+    *reinterpret_cast<void**>(self) = &hkOstream_vftable;
+    self->m_writer = static_cast<hkStreamWriter*>(hkSingleton_s_instance_3->CreateOwner(owner));
     return self;
 }
 
@@ -18110,7 +18173,7 @@ struct FUN_00cc0550_Allocated {
     int m_iField0C;
 };
 
-extern "C" void* DAT_010c933c;
+extern "C" void* hkMemoryTrackStreamWriter_vftable; // src: EXE 0x010c933c (old: DAT_010c933c)
 
 // Sets the vtable and flags, allocates a 16-byte object via holder->unk10->vf04, stores value in it, and assigns it to m_pField08.
 // @fnv 0x00cc0550
@@ -18119,7 +18182,7 @@ extern "C" void* DAT_010c933c;
 hkOstream* __fastcall InitializeOstreamValue(hkOstream* self, void*, int value)
 {
     self->m_referenceCount = 1;
-    *reinterpret_cast<void**>(self) = &DAT_010c9314;
+    *reinterpret_cast<void**>(self) = &hkOstream_vftable;
 
     FUN_00cc0550_Holder* holder =
         reinterpret_cast<FUN_00cc0550_Holder*>(hkMemoryRouter_getInstance());
@@ -18128,7 +18191,7 @@ hkOstream* __fastcall InitializeOstreamValue(hkOstream* self, void*, int value)
 
     pValueBlock->m_usField04 = 0x10;
     pValueBlock->m_usField06 = 1;
-    pValueBlock->m_pVtable = &DAT_010c933c;
+    pValueBlock->m_pVtable = &hkMemoryTrackStreamWriter_vftable;
     pValueBlock->m_pField08 = reinterpret_cast<void*>(value);
     pValueBlock->m_iField0C = 1;
 
@@ -18137,7 +18200,7 @@ hkOstream* __fastcall InitializeOstreamValue(hkOstream* self, void*, int value)
 }
 
 struct FUN_00d46d40_s {
-    const char* FUN_00d46d40();
+    const char* hkClass_getName();
 };
 
 FUN_00d46d40_s* __cdecl Runtime_GetDAT01268b54Address();
@@ -18149,7 +18212,7 @@ struct hkSourceCC08 {
     virtual int v0C();
 };
 
-extern hkSourceCC08* DAT_01268b08;
+extern hkSourceCC08* hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
 
 struct hkObjCC08 {
     virtual void v00();
@@ -18163,15 +18226,15 @@ struct hkObjCC08 {
     void hkResource_getContents_class_hkRootLevelContainer();
 };
 
-// Reads an int from DAT_01268b08 and passes it with the string from FUN_00d47f90()->FUN_00d46d40() to v18.
+// Reads an int from hkSingleton_s_instance_5 and passes it with the string from FUN_00d47f90()->hkClass_getName() to v18.
 // @fnv 0x00cc0820
 // src: HAVOK_LIB 0x00cc0820
 // pdb: hkResource::getContents<hkRootLevelContainer> | hkpHavokSnapshot.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkRootLevelContainer::NamedVariant::NamedVariant
 void hkObjCC08::hkResource_getContents_class_hkRootLevelContainer()
 {
-    int value = DAT_01268b08->v0C();
-    v18(Runtime_GetDAT01268b54Address()->FUN_00d46d40(), value);
+    int value = hkSingleton_s_instance_5->v0C();
+    v18(Runtime_GetDAT01268b54Address()->hkClass_getName(), value);
 }
 
 struct CpuOpaque;
@@ -18183,10 +18246,10 @@ CpuOpaque* __cdecl bhkPoseArray_GetRTTI()
     return &bhkPoseArray_ms_RTTI;
 }
 
-struct FUN_00a5d2f0_shell {
-    bool FUN_00a5d2f0(void* apStream);
+struct NiObject_View14 { // src: XBOX_DEBUG_PDB 0x83916af8 (old: FUN_00a5d2f0_shell)
+    bool NiObject_RegisterStreamables(void* apStream);
 };
-struct FUN_00cc1310_class : FUN_00a5d2f0_shell {
+struct bhkPoseArray_View : NiObject_View14 { // src: XBOX_RETAIL_PDB 0x82999930 (old: FUN_00cc1310_class)
     unsigned int m_uiUnk0;
     unsigned int m_uiUnk4;
     unsigned int m_uiCount;
@@ -18198,9 +18261,9 @@ struct FUN_00cc1310_class : FUN_00a5d2f0_shell {
 // pdb: bhkPoseArray::RegisterStreamables | bhkPoseArray.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: bret, ui
-bool FUN_00cc1310_class::bhkPoseArray_RegisterStreamables(void* arStream)
+bool bhkPoseArray_View::bhkPoseArray_RegisterStreamables(void* arStream)
 {
-    bool b = FUN_00a5d2f0(arStream);
+    bool b = NiObject_RegisterStreamables(arStream);
     if (b) {
         for (unsigned int i = 0; i < m_uiCount; ++i)
             ((void (__thiscall *)(void*, void*))(*(void***)arStream)[8])(arStream, (char*)m_pData + i * 4);
@@ -18249,7 +18312,7 @@ void Obj::ReadFromStream(Loader* pLoader)
     }
 }
 
-void __cdecl FUN_00a5d430(void);
+void __cdecl NiObject_ProcessClone(void);
 
 // @fnv 0x00cc1960
 // src: XBOX_PDB 0x00cc1960
@@ -18257,7 +18320,7 @@ void __cdecl FUN_00a5d430(void);
 // pdb params: arCloneData
 void __cdecl bhkExtraData_ProcessClone(void)
 {
-    FUN_00a5d430();
+    NiObject_ProcessClone();
 }
 
 struct RefObjC {
@@ -18334,7 +18397,7 @@ struct S_54d0_Heap {
 };
 
 extern S_54d0_Heap g_54d0Heap;
-extern int DAT_010c9af0;
+extern int hkWheelConstraintCinfo_vftable; // src: EXE 0x010c9af0 (old: DAT_010c9af0)
 
 struct S_54d0_Node : S_54d0_Poly, S_54d0_Child {
     unsigned int m_uiRefCount;
@@ -18348,7 +18411,7 @@ struct S_54d0_Node : S_54d0_Poly, S_54d0_Child {
         m_uiRefCount = 1;
         m_uiValue1 = 0;
         m_uiData1 = 0;
-        m_pVtable = (void*)&DAT_010c9af0;
+        m_pVtable = (void*)&hkWheelConstraintCinfo_vftable;
         pkSelf->m_pUnk00 = 0;
     }
 };
@@ -18401,13 +18464,13 @@ static __forceinline CC7970_RefData* CC7970_CreateReference() {
         object->m_uiRefCount = 1;
         object->m_uiValue1 = 0;
         object->m_uiReserved = 0;
-        object->m_pVtable = &DAT_010c9d60;
+        object->m_pVtable = &hkPrismaticConstraintCinfo_vftable;
         m_data->m_uiFilterValue = 0;
         return m_data;
     }
     return 0;
 }
-struct CC7970_Owner {
+struct bhkPrismaticConstraint_View { // src: XBOX_RETAIL_PDB 0x829a01a0 (old: CC7970_Owner)
     unsigned int m_unk00, m_unk04, m_flag08;
     CC7970_RefData* m_pData;
     void __thiscall CopyFromSource(CC7970_RefObject* arInfo);
@@ -18417,7 +18480,7 @@ struct CC7970_Owner {
 // pdb: bhkPrismaticConstraint::CreateCinfo | bhkPrismaticConstraint.obj | retail, object-file gap fill, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-CC7970_RefData* CC7970_Owner::GetOrCreateRefData(bool* arCreated) {
+CC7970_RefData* bhkPrismaticConstraint_View::GetOrCreateRefData(bool* arCreated) {
     TlsFlagGuard tlsGuard;
     *arCreated = (m_pData == 0);
     if (*arCreated) {
@@ -18452,18 +18515,18 @@ void __cdecl hkFixedConstraintCinfo_SaveBinary()
 }
 
 void* Object_DispatchCommandFour(unsigned int);
-void FUN_00aa1460(void*,unsigned int);
-extern int DAT_01268188;
+void NiMemObject_OperatorDelete(void*,unsigned int);
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
 extern int DAT_01268f74;
 extern int DAT_01268624;
-inline bhkConstraint::bhkConstraint() : m_iThirdValue(0) { ++DAT_01268188; }
+inline bhkConstraint::bhkConstraint() : m_iThirdValue(0) { ++bhkConstraint_iCount; }
 inline bhkGenericConstraint::bhkGenericConstraint() { ++DAT_01268f74; }
 inline bhkFixedConstraint::bhkFixedConstraint() { ++DAT_01268624; }
 // Allocates and constructs a new bhkFixedConstraint object and returns it.
 // @fnv 0x00cc7e70
 bhkFixedConstraint* CreateFixedConstraint() { return new bhkFixedConstraint; }
 
-struct FUN_00d53d90 : hkReferencedObject {
+struct hkpBallSocketChainData_View2 : hkReferencedObject { // src: XBOX_RETAIL_PDB 0x82a40878 (old: FUN_00d53d90)
     int unk08;
     int unk0c;
     int unk10;
@@ -18475,22 +18538,22 @@ struct FUN_00d53d90 : hkReferencedObject {
     int unk28;
     int unk2c;
     int unk30;
-    FUN_00d53d90();
+    hkpBallSocketChainData_View2();
 };
-struct S_00cc9020_Cls {
+struct hkBallSocketChainCinfo_View2 { // src: XBOX_RETAIL_PDB 0x829a1930 (old: S_00cc9020_Cls)
     int unk00;
-    FUN_00d53d90* m_object;
+    hkpBallSocketChainData_View2* m_object;
     int __thiscall EnsureObject();
 };
-// Constructs a 16-byte context, allocates a FUN_00d53d90 into m_object if null, and returns 52.
+// Constructs a 16-byte context, allocates a hkpBallSocketChainData_View2 into m_object if null, and returns 52.
 // @fnv 0x00cc9020
 // pdb: hkBallSocketChainCinfo::CreateData | bhkBallSocketConstraintChain.obj | retail, object-file gap fill, high
 // pdb locals: tempMemContext
-int S_00cc9020_Cls::EnsureObject()
+int hkBallSocketChainCinfo_View2::EnsureObject()
 {
     S_00cc4b90_Ctx m_uiMemoryContext(16);
     if (!m_object)
-        m_object = new FUN_00d53d90();
+        m_object = new hkpBallSocketChainData_View2();
     return 52;
 }
 
@@ -18541,19 +18604,20 @@ struct ScopedMemoryMode {
     ScopedMemoryMode() : previous(g_threadMemoryMode) { g_threadMemoryMode = 16; }
     ~ScopedMemoryMode() { g_threadMemoryMode = previous; }
 };
-struct FUN_00cca2a0_class {
+struct bhkMoppBvTreeShape_View4 { // src: XBOX_RETAIL_PDB 0x829a36f8 (old: FUN_00cca2a0_class)
     void* m_ppVirtualMethodTable;
     void* m_object;
     void* m_parent;
     ::Vec4* m_vec;
     void __thiscall SetRatioFromValues(Vec4* vec);
-    Vec4* __thiscall GetOrCreateVec(bool* arCreated);
+    Vec4* __thiscall CreateCinfo(bool* arCreated);
 };
 // @fnv 0x00cca2a0
+// src: XBOX_RETAIL_PDB 0x829a3bb8
 // pdb: bhkMoppBvTreeShape::CreateCinfo | bhkMoppBvTreeShape.obj | retail, object-file gap fill, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-Vec4* FUN_00cca2a0_class::GetOrCreateVec(bool* arCreated) {
+Vec4* bhkMoppBvTreeShape_View4::CreateCinfo(bool* arCreated) {
     ScopedMemoryMode memoryMode;
     *arCreated = (m_vec == 0);
     if (*arCreated) {
@@ -18571,18 +18635,18 @@ Vec4* FUN_00cca2a0_class::GetOrCreateVec(bool* arCreated) {
 }
 }  // namespace fnv_00cca2a0
 
-struct FUN_00cce5e0_class {
+struct hkGeometry_View3 { // src: XBOX_RETAIL_PDB 0x829a7bf0 (old: FUN_00cce5e0_class)
     void* m_pVtable;
     unsigned int m_uiRefCount;
     unsigned int m_uiValue1;
     unsigned int m_uiData1;
     unsigned int m_uiData2;
     unsigned int m_uiData3;
-    FUN_00cce5e0_class* __thiscall Construct();
+    hkGeometry_View3* __thiscall Construct();
 };
 // @fnv 0x00cce5e0
 // pdb: hkArray<hkSphere,hkContainerHeapAllocator>::hkArray<hkSphere,hkContainerHeapAllocator> | bhkConvexVerticesShape.obj | debug, object-file run extension, low
-FUN_00cce5e0_class* __thiscall FUN_00cce5e0_class::Construct()
+hkGeometry_View3* __thiscall hkGeometry_View3::Construct()
 {
     m_pVtable = 0;
     m_uiRefCount = 0;
@@ -18593,7 +18657,7 @@ FUN_00cce5e0_class* __thiscall FUN_00cce5e0_class::Construct()
     return this;
 }
 
-struct Cls00ccf5a0 {
+struct bhkConvexSweepShape_View { // src: XBOX_DEBUG_PDB 0x83394780 (old: Cls00ccf5a0)
     void bhkShape_LinkObject(int a);
     void bhkConvexSweepShape_LinkObject(int arStream);
 };
@@ -18602,7 +18666,7 @@ struct Cls00ccf5a0 {
 // src: XBOX_PDB 0x00ccf5a0
 // pdb: bhkConvexSweepShape::LinkObject | bhkConvexSweepShape.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void Cls00ccf5a0::bhkConvexSweepShape_LinkObject(int arStream) {
+void bhkConvexSweepShape_View::bhkConvexSweepShape_LinkObject(int arStream) {
     bhkShape_LinkObject(arStream);
 }
 
@@ -18668,7 +18732,7 @@ template <class T> inline void AGLoadBinary(NiBinaryStream& kStream, T& value)
     kStream.BinaryRead(&value, uiSize, &uiSize, 1);
 }
 
-struct AGOwner : bhkSaveOwner_blk_00cc0000_o2 {
+struct AGOwner : bhkConvexListShape_View5 {
     void bhkConvexShape_LoadBinary(NiStream* arStream);
     void LoadSavedData(NiStream* arStream);
 };
@@ -18810,7 +18874,7 @@ int __fastcall Object_EvaluateValue_00cd29b0(char* self, int)
     return *reinterpret_cast<int*>(self + 0x84);
 }
 
-struct FUN_00cd29f0_cls {
+struct hkpWorldObject_View12 { // src: XBOX_RETAIL_PDB 0x829ad170 (old: FUN_00cd29f0_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -18851,12 +18915,12 @@ struct FUN_00cd29f0_cls {
 
 // @fnv 0x00cd29f0
 // src: HAVOK_LIB 0x00cd29f0
-void __thiscall FUN_00cd29f0_cls::hkpWorldObject_setTreeData(unsigned int v)
+void __thiscall hkpWorldObject_View12::hkpWorldObject_setTreeData(unsigned int v)
 {
     unk88 = v;
 }
 
-struct FnvCpu_FUN_00cd2a00_CpuObject {
+struct hkpWorldObject_View14 { // src: XBOX_RETAIL_PDB 0x829ad178 (old: FnvCpu_FUN_00cd2a00_CpuObject)
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -18892,11 +18956,11 @@ struct FnvCpu_FUN_00cd2a00_CpuObject {
     unsigned int unk80;
     unsigned int unk84;
     int value;
-    int GetValue_00cd2a00();
+    int getTreeData();
 };
 // @fnv 0x00cd2a00
-// src: GUESS 0x00cd2a00 (confidence: high)
-int FnvCpu_FUN_00cd2a00_CpuObject::GetValue_00cd2a00()
+// src: XBOX_RETAIL_PDB 0x829ad178
+int hkpWorldObject_View14::getTreeData()
 {
     return value;
 }
@@ -19190,10 +19254,11 @@ static void __declspec(noinline) writeString(CC0280Stream* sb, const char* s)
 
 // Writes the string "true" or "false" to the underlying stream based on the input boolean value and returns this.
 // @fnv 0x00cc0170
+// src: XBOX_RETAIL_PDB 0x82997dc0
 // pdb: hkOstream::operator<< | hkOStream.obj | retail, object-file gap fill, high
 // pdb params: p
 // pdb locals: buf
-hkOstream* __fastcall WriteOstreamBool(hkOstream* self, void*, bool abValue)
+hkOstream* __fastcall hkOstream_OperatorShiftLeft_2(hkOstream* self, void*, bool abValue)
 {
     writeString((CC0280Stream*)self->m_writer, abValue ? "true" : "false");
     return self;
@@ -19233,9 +19298,9 @@ hkOstream* __fastcall WriteOstreamShort(hkOstream* self, void*, short asValue)
 }
 
 struct Param4 { int value; };
-struct D274C0Child {
+struct hkBufferedStreamWriter_View5 { // src: XBOX_RETAIL_PDB 0x82a0c868 (old: D274C0Child)
 void* m_ppVirtualMethodTable;unsigned short m_memorySize;unsigned short m_sReferenceCount;int unk08,unk0c,unk10,unk14,unk18;
-D274C0Child* __thiscall FUN_00d274c0(int first,int second,Param4 third);
+hkBufferedStreamWriter_View5* __thiscall hkBufferedStreamWriter_Constructor_2(int first,int second,Param4 third);
 };
 
 // Initializes the object, allocates a 28-byte child atom block, and constructs it with the given arguments.
@@ -19244,28 +19309,28 @@ D274C0Child* __thiscall FUN_00d274c0(int first,int second,Param4 third);
 // pdb params: mem, memSize, isString
 hkOstream* __fastcall InitializeOstreamAtom(hkOstream* self, void*, int first,int second,Param4 third)
 {
-self->m_referenceCount=1;*reinterpret_cast<void**>(self)=&DAT_010c9314;
-D274C0Child* child=static_cast<D274C0Child*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(28));
+self->m_referenceCount=1;*reinterpret_cast<void**>(self)=&hkOstream_vftable;
+hkBufferedStreamWriter_View5* child=static_cast<hkBufferedStreamWriter_View5*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(28));
 child->m_memorySize=28;
-self->m_writer=reinterpret_cast<hkStreamWriter*>(child->FUN_00d274c0(first,second,third));
+self->m_writer=reinterpret_cast<hkStreamWriter*>(child->hkBufferedStreamWriter_Constructor_2(first,second,third));
 return self;
 }
 
-struct S00cc0850_Entry {
+struct hkResource { // src: XBOX_RETAIL_PDB 0x829989c8 (confidence: medium) (old: S00cc0850_Entry)
     void* __thiscall hkResource_getContents_class_hkRootLevelContainer();
 };
 
-struct S00cc0850_Registry {
-    void* __thiscall FUN_00d46d40(int flags);
+struct hkClass_View20 { // src: XBOX_RETAIL_PDB 0x82a2fd00 (confidence: medium) (old: S00cc0850_Registry)
+    void* __thiscall hkClass_getName(int flags);
 };
 
-struct S00cc0850_Slot {
+struct hkRootLevelContainer_View { // src: XBOX_RETAIL_PDB 0x82a31bd8 (old: S00cc0850_Slot)
     void* __thiscall FindByName(void* key);
-    void* __thiscall ProcessEntries_00d48150(const char* name, int flags);
+    void* __thiscall findObjectByName(const char* name, int flags);
 };
 
 void* __cdecl hkSerializeUtil_load(int streamIn, int errorOut, int classReg);
-extern int DAT_01268b9c;
+extern int g_hkpPhysicsDataClass; // src: XBOX_RETAIL_PDB 0x830ff21c (old: DAT_01268b9c)
 extern const char str_010c93d0[];
 extern const char str_010c93c0[];
 
@@ -19282,10 +19347,10 @@ int __cdecl hkpHavokSnapshot_load(int reader, int* allocatedData)
 
     void* entry = hkSerializeUtil_load(reader, 0, 0);
     if (entry != 0) {
-        S00cc0850_Slot* slot = reinterpret_cast<S00cc0850_Slot*>(
-            reinterpret_cast<S00cc0850_Entry*>(entry)->hkResource_getContents_class_hkRootLevelContainer());
+        hkRootLevelContainer_View* slot = reinterpret_cast<hkRootLevelContainer_View*>(
+            reinterpret_cast<hkResource*>(entry)->hkResource_getContents_class_hkRootLevelContainer());
         if (slot != 0) {
-            void* key = reinterpret_cast<S00cc0850_Registry*>(&DAT_01268b9c)->FUN_00d46d40(0);
+            void* key = reinterpret_cast<hkClass_View20*>(&g_hkpPhysicsDataClass)->hkClass_getName(0);
             void* found = slot->FindByName(key);
             if (found == 0) {
                 const char* names[3];
@@ -19293,7 +19358,7 @@ int __cdecl hkpHavokSnapshot_load(int reader, int* allocatedData)
                 names[1] = str_010c93c0;
                 names[2] = 0;
                 for (int i = 0; names[i] != 0; ++i) {
-                    found = slot->ProcessEntries_00d48150(names[i], 0);
+                    found = slot->findObjectByName(names[i], 0);
                     if (found != 0)
                         break;
                 }
@@ -19309,28 +19374,29 @@ int __cdecl hkpHavokSnapshot_load(int reader, int* allocatedData)
 }
 
 extern "C" void __stdcall FUN_00ec5fce(void*, unsigned int, unsigned int, const void*);
-extern "C" void FUN_004381b0();
-struct FUN_00a5d3d0 {
+extern "C" void NiFixedString_Destructor();
+struct NiRefObject_View8 { // src: XBOX_DEBUG_PDB 0x825b2058 (old: FUN_00a5d3d0)
     virtual void dummy();
     unsigned int m_uiRefCount;
     unsigned int m_uiValue1;
-    ~FUN_00a5d3d0();
+    ~NiRefObject_View8();
 };
-struct FUN_00cc1520 : FUN_00a5d3d0 {
+struct bhkPoseArray_View2 : NiRefObject_View8 { // src: EXE 0x010c93fc (old: FUN_00cc1520)
     virtual void dummy();
     char* m_pName;
     unsigned int m_uiCount;
     void** m_pEntryData;
-    ~FUN_00cc1520();
+    ~bhkPoseArray_View2();
 };
 // Frees the name buffer, each entry in m_pEntryData, and the entry array itself under the TLS block guard.
 // @fnv 0x00cc1520
-FUN_00cc1520::~FUN_00cc1520() {
+// src: XBOX_RETAIL_PDB 0x82999c10
+bhkPoseArray_View2::~bhkPoseArray_View2() {
     {
         TlsGuard_t guard(g_tlsBlock.m_2b4);
         if (m_pName) {
             char* header = m_pName - 4;
-            FUN_00ec5fce(m_pName, 4, *reinterpret_cast<unsigned int*>(header), &FUN_004381b0);
+            FUN_00ec5fce(m_pName, 4, *reinterpret_cast<unsigned int*>(header), &NiFixedString_Destructor);
             g_memoryManager.Deallocate(header);
         }
         if (m_pEntryData) {
@@ -19345,10 +19411,10 @@ FUN_00cc1520::~FUN_00cc1520() {
     }
 }
 
-extern int DAT_01268188;
-extern int DAT_012685f4;
-extern int DAT_0108febc;
-extern int DAT_010c52bc;
+extern int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
+extern int bhkStiffSpringConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830fecb0 (old: DAT_012685f4)
+extern int bhkConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkStiffSpringConstraint_vftable; // src: EXE 0x010c52bc (old: DAT_010c52bc)
 extern __declspec(thread) int g_ThreadData;
 extern void* __cdecl Object_DispatchCommandFour(unsigned int bytes);
 void __cdecl bhkSerializable_CloneCritLock();
@@ -19387,7 +19453,7 @@ struct S_00cc5b90_PendingAllocation
     __forceinline ~S_00cc5b90_PendingAllocation() { if (object) MemoryManager_Deallocate(object); }
     void Transfer() { object = 0; }
 };
-struct S_00cc5b90_Owner
+struct bhkStiffSpringConstraint_View4 // src: XBOX_RETAIL_PDB 0x8299e280 (old: S_00cc5b90_Owner)
 {
     void __thiscall bhkConstraint_CopyMembers(S_00cc5b90_Node*, int);
     S_00cc5b90_Node* __thiscall AllocateNode(int arCloneData);
@@ -19397,7 +19463,7 @@ struct S_00cc5b90_Owner
 // pdb: bhkStiffSpringConstraint::CreateClone | bhkStiffSpringConstraint.obj | retail, object-file gap fill, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-S_00cc5b90_Node* __thiscall S_00cc5b90_Owner::AllocateNode(int arCloneData)
+S_00cc5b90_Node* __thiscall bhkStiffSpringConstraint_View4::AllocateNode(int arCloneData)
 {
     S_00cc5b90_Scope scope;
     bhkSerializable_CloneCritLock();
@@ -19408,11 +19474,11 @@ S_00cc5b90_Node* __thiscall S_00cc5b90_Owner::AllocateNode(int arCloneData)
         if (pRawNode)
         {
             pRawNode->UpdateState_00c87c30();
-            pRawNode->vtable = &DAT_0108febc;
+            pRawNode->vtable = &bhkConstraint_vftable;
             pRawNode->data0c = 0;
-            ++DAT_01268188;
-            pRawNode->vtable = &DAT_010c52bc;
-            ++DAT_012685f4;
+            ++bhkConstraint_iCount;
+            pRawNode->vtable = &bhkStiffSpringConstraint_vftable;
+            ++bhkStiffSpringConstraint_iCount;
             result = pRawNode;
         }
         else
@@ -19502,8 +19568,8 @@ void SaveObject::hkRagdollConstraintCinfo_SaveBinary(SaveCtx* arStream) {
  if(data->field0e0)arStream->m_pBinaryStream->Write(&data->enabled,1);
 }
 
-extern int DAT_0108febc; extern int DAT_010c9e5c; extern int DAT_010c9d7c;
-extern int DAT_01268188; extern int DAT_01268f74; extern int DAT_01268624;
+extern int bhkConstraint_vftable; extern int bhkGenericConstraint_vftable; extern int bhkFixedConstraint_vftable; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern int bhkConstraint_iCount; extern int DAT_01268f74; extern int DAT_01268624; // src: XBOX_RETAIL_PDB 0x830febf0 (old: DAT_01268188)
 void bhkSerializable_CloneCritLock(); void bhkSerializable_CloneCritUnlock() throw();
 void* Object_DispatchCommandFour(unsigned int size);
 struct ThreadHeapContext { unsigned int m_allocationTag; };
@@ -19513,10 +19579,10 @@ struct PhysicsNode {
     void UpdateState_00c87c30();
     static void* operator new(unsigned int size) { return Object_DispatchCommandFour(size); }
     PhysicsNode() {
-        UpdateState_00c87c30(); m_ppVirtualMethodTable = &DAT_0108febc;
+        UpdateState_00c87c30(); m_ppVirtualMethodTable = &bhkConstraint_vftable;
         unsigned int increment = 1; m_data = 0;
-        DAT_01268188 += increment; m_ppVirtualMethodTable = &DAT_010c9e5c;
-        DAT_01268f74 += increment; m_ppVirtualMethodTable = &DAT_010c9d7c; DAT_01268624 += increment;
+        bhkConstraint_iCount += increment; m_ppVirtualMethodTable = &bhkGenericConstraint_vftable;
+        DAT_01268f74 += increment; m_ppVirtualMethodTable = &bhkFixedConstraint_vftable; DAT_01268624 += increment;
     }
 };
 struct AllocationScope {
@@ -19562,7 +19628,7 @@ struct S00cc9af0_Inner {
     virtual void Run(int v);
 };
 
-struct S00cc9af0_Obj {
+struct bhkBallAndSocketConstraint_View5 { // src: XBOX_RETAIL_PDB 0x8299d490 (old: S00cc9af0_Obj)
     int unk00;
     int unk04;
     int unk08;
@@ -19576,7 +19642,7 @@ struct S00cc9af0_Obj {
 // pdb: bhkBallAndSocketConstraint::KillCinfo | bhkBallAndSocketConstraint.obj | retail, upstream name already matches, high
 // pdb params: abCreated
 // pdb locals: tempMemContext, pi
-void S00cc9af0_Obj::bhkBallAndSocketConstraint_KillCinfo(bool abCreated)
+void bhkBallAndSocketConstraint_View5::bhkBallAndSocketConstraint_KillCinfo(bool abCreated)
 {
     AutoMemContext guard;
     if (abCreated) {
@@ -19616,7 +19682,7 @@ struct CCE1C0Child {
     static void operator delete(void* pvMem) {}
 };
 
-struct CCE1C0Owner {
+struct bhkConvexVerticesShape_View { // src: XBOX_RETAIL_PDB 0x829a7688 (old: CCE1C0Owner)
     int unk00;
     int unk04;
     void* m_pParentNode;
@@ -19628,7 +19694,7 @@ struct CCE1C0Owner {
 
 // Sets *pbCreated if m_pkChild was null and then creates it, calling FUN_00cce010 with it when m_pParentNode is set; returns m_pkChild.
 // @fnv 0x00cce1c0
-CCE1C0Child* CCE1C0Owner::GetOrCreateChild(bool* pbCreated)
+CCE1C0Child* bhkConvexVerticesShape_View::GetOrCreateChild(bool* pbCreated)
 {
     AutoMemContext scope(0x10);
 
@@ -19679,10 +19745,11 @@ void BhkShapeLinkObject();
 
 // Reads and links the child shapes. The shared class omits LinkObject; retain its ECX receiver and stack argument here.
 // @fnv 0x00cd0170
+// src: XBOX_RETAIL_PDB 0x829a99b8
 // pdb: bhkConvexListShape::LinkObject | bhkConvexListShape.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: ilinks, tempMemContext, cinfo, I, ps
-void __fastcall LinkConvexListShape(bhkConvexListShape* shape, void*, NiStream& kStream)
+void __fastcall bhkConvexListShape_LinkObject(bhkConvexListShape* shape, void*, NiStream& kStream)
 {
     AutoMemContext kContext(0x10);
     char cTmp;
@@ -19778,10 +19845,11 @@ extern const char str_010c9328[];
 
 // Formats a string into a local buffer using Vsnprintf and writes it to the hkStreamWriter in unk08 via FUN_00cc0080.
 // @fnv 0x00cc03c0
+// src: XBOX_RETAIL_PDB 0x82998198
 // pdb: hkOstream::operator<< | hkOStream.obj | retail, object-file gap fill, high
 // pdb params: p
 // pdb locals: buf
-hkOstream* __fastcall WriteOstreamUInt64(hkOstream* self, void*, unsigned __int64 v)
+hkOstream* __fastcall hkOstream_OperatorShiftLeft_5(hkOstream* self, void*, unsigned __int64 v)
 {
     int buf[0x9ca];
     hkString_snprintf((char*)buf, 0x2728, str_010c9328, v);
@@ -19805,18 +19873,18 @@ static T* getAnyNonFixedIsland(T* islandA, T* islandB)
 T* volatile g_a; T* volatile g_b; T* volatile g_sink;
 void caller() { g_sink = getAnyNonFixedIsland(g_a, g_b); }
 
-extern int DAT_010c93fc;
+extern int bhkPoseArray_vftable; // src: EXE 0x010c93fc (old: DAT_010c93fc)
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct CC1290Object {
-    void __thiscall FUN_00a5d3a0();
+struct NiObject_View10 { // src: XBOX_DEBUG_PDB 0x83916698 (old: CC1290Object)
+    void __thiscall NiObject_Constructor();
 
     void* operator new(unsigned int size) { return Object_DispatchCommandFour(size); }
 
-    CC1290Object() {
-        FUN_00a5d3a0();
-        m_pVtable = reinterpret_cast<void*>(&DAT_010c93fc);
+    NiObject_View10() {
+        NiObject_Constructor();
+        m_pVtable = reinterpret_cast<void*>(&bhkPoseArray_vftable);
         m_uiValue1 = 0;
         m_uiData1 = 0;
         m_uiData2 = 0;
@@ -19831,13 +19899,13 @@ struct CC1290Object {
     unsigned int m_uiData3;
 };
 
-// Allocates and returns a new CC1290Object instance via its operator new.
+// Allocates and returns a new NiObject_View10 instance via its operator new.
 // @fnv 0x00cc1290
 // pdb: bhkPoseArray::CreateObject | bhkPoseArray.obj | retail, object-file run extension, low
 // pdb locals: pkObject
-CC1290Object* __cdecl CreateCC1290Object()
+NiObject_View10* __cdecl CreateCC1290Object()
 {
-    return new CC1290Object;
+    return new NiObject_View10;
 }
 
 struct LoadMM { void* Allocate(unsigned int); };
@@ -20036,7 +20104,7 @@ struct LoadObject { int unk00,unk04; unsigned int stringCount; LoadString* strin
 // pdb locals: tempMemContext, ui
 void LoadObject::bhkPoseArray_LoadBinary(NiStream& arStream) { LoadScope scope;unsigned& uiGroupCount=groupCount; BaseLoad(arStream); ReadStreamScalar(InputStream(arStream), &stringCount); if (stringCount>0) strings=new LoadString[stringCount]; for(unsigned int n=0;n<stringCount;++n) arStream.ReadStringTableEntry(*reinterpret_cast<NiFixedString*>(&strings[n])); ReadStreamScalar(InputStream(arStream), &uiGroupCount); if(groupCount>0) groups=(LoadGroup**)new LoadGroupPtr[groupCount]; for(unsigned int n=0;n<groupCount;++n) { groups[n]=new LoadGroup; LoadGroup* group=groups[n]; ReadStreamScalar(InputStream(arStream), &group->count); for(unsigned int j=0;j<group->count;++j) LoadElement(arStream,group->data[j]); } }
 
-extern int DAT_010c970c;
+extern int bhkDashpotAction_vftable; // src: EXE 0x010c970c (old: DAT_010c970c)
 extern int DAT_012685c4;
 struct CC3D60Base
 {
@@ -20058,16 +20126,16 @@ struct CC3D60Object : CC3D60Base
     {
         unsigned int count = 1;
         UpdateState_00c87c30();
-        m_pVtable = &DAT_0102016c;
+        m_pVtable = &bhkAction_vftable;
         m_0c = 0;
-        DAT_01268154 += count;
-        m_pVtable = &DAT_010c5ef4;
+        bhkAction_iCount += count;
+        m_pVtable = &bhkBinaryAction_vftable;
         DAT_01268194 += count;
-        m_pVtable = &DAT_010c970c;
+        m_pVtable = &bhkDashpotAction_vftable;
         DAT_012685c4 += count;
     }
 };
-struct CC3D60Owner
+struct bhkDashpotAction_View5 // src: XBOX_RETAIL_PDB 0x8299c578 (old: CC3D60Owner)
 {
     virtual void vf00();
     virtual void vf01();
@@ -20081,7 +20149,7 @@ struct CC3D60Owner
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -20097,7 +20165,7 @@ struct CC3D60Owner
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -20107,7 +20175,7 @@ struct CC3D60Owner
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -20129,7 +20197,7 @@ struct CC3D60Owner
 // pdb: bhkDashpotAction::CreateClone | bhkDashpotAction.obj | retail, object-file gap fill, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-CC3D60Object* CC3D60Owner::CreateObject(unsigned int arCloneData)
+CC3D60Object* bhkDashpotAction_View5::CreateObject(unsigned int arCloneData)
 {
     TlsHeapGuard guard;
     bhkSerializable_CloneCritLock();
@@ -20163,9 +20231,9 @@ struct ShapeInfoCC3 {
 
 
 
-class FUN_00d4d980 : public hkReferencedObject {
+class hkpDashpotAction_View : public hkReferencedObject { // src: XBOX_RETAIL_PDB 0x82a39700 (old: FUN_00d4d980)
 public:
-    FUN_00d4d980(unsigned int a, unsigned int b, int c); // FUN_00d4d980
+    hkpDashpotAction_View(unsigned int a, unsigned int b, int c); // hkpDashpotAction_View
 
     int unk08;
     int unk0c;
@@ -20223,7 +20291,7 @@ public:
     virtual void v80();
     virtual void v84();
     virtual void v88();
-    virtual void AddShape(FUN_00d4d980* pkShape);
+    virtual void AddShape(hkpDashpotAction_View* pkShape);
     virtual void v90();
     virtual void v94();
     virtual void v98();
@@ -20239,7 +20307,7 @@ public:
     void CreateShapeFromInfo(ShapeInfoCC3* arInfo);
 };
 
-// Builds a shape from pkInfo's fields, adds it with AddShape, calls FUN_00c905b0 on it, then calls Update(pkInfo).
+// Builds a shape from pkInfo's fields, adds it with AddShape, calls hkReferencedObject_removeReference on it, then calls Update(pkInfo).
 // @fnv 0x00cc3f40
 // pdb: bhkDashpotAction::Init | bhkDashpotAction.obj | retail, object-file gap fill, high
 // pdb params: arInfo
@@ -20247,7 +20315,7 @@ public:
 void ShapeOwnerCC3::CreateShapeFromInfo(ShapeInfoCC3* arInfo)
 {
     ScopedMemoryCategory kScope;
-    FUN_00d4d980* pkShape = new FUN_00d4d980(arInfo->m_uiArg1, arInfo->m_uiArg2, 0);
+    hkpDashpotAction_View* pkShape = new hkpDashpotAction_View(arInfo->m_uiArg1, arInfo->m_uiArg2, 0);
     pkShape->assign(arInfo->pivotAx,arInfo->pivotAy,arInfo->pivotAz,arInfo->pivotAw,arInfo->pivotBx,arInfo->pivotBy,arInfo->pivotBz,arInfo->pivotBw);
     pkShape->m_fBoundRadius = arInfo->m_fBoundRadius;
     pkShape->m_fFriction = arInfo->m_fFriction;
@@ -20256,8 +20324,8 @@ void ShapeOwnerCC3::CreateShapeFromInfo(ShapeInfoCC3* arInfo)
     Update(arInfo);
 }
 
-extern int DAT_010c97e4;
-extern int DAT_012685d0;
+extern int bhkAngularDashpotAction_vftable; // src: EXE 0x010c97e4 (old: DAT_010c97e4)
+extern int bhkAngularDashpotAction_iCount; // src: XBOX_RETAIL_PDB 0x830fec8c (confidence: medium) (old: DAT_012685d0)
 struct CC42A0Base
 {
     void UpdateState_00c87c30();
@@ -20278,13 +20346,13 @@ struct CC42A0Object : CC42A0Base
     {
         unsigned int count = 1;
         UpdateState_00c87c30();
-        m_pVtable = &DAT_0102016c;
+        m_pVtable = &bhkAction_vftable;
         m_0c = 0;
-        DAT_01268154 += count;
-        m_pVtable = &DAT_010c5ef4;
+        bhkAction_iCount += count;
+        m_pVtable = &bhkBinaryAction_vftable;
         DAT_01268194 += count;
-        m_pVtable = &DAT_010c97e4;
-        DAT_012685d0 += count;
+        m_pVtable = &bhkAngularDashpotAction_vftable;
+        bhkAngularDashpotAction_iCount += count;
     }
 };
 // Allocates and returns a new CC42A0Object instance via its operator new.
@@ -20342,15 +20410,15 @@ void SaveObject460::bhkAngularDashpotAction_SaveBinary(FUN_00cc3c50_arg* arStrea
 }
 
 void* __cdecl bhkConstraintManager_Clone(void* apData, int arCloneData);
-struct ObjHook : S_00cc4b90_Obj {
+struct ObjHook : ahkpBreakableConstraintData_View {
     void ahkpBreakableConstraintData_SetChild(void* apData);
 };
 namespace c4a80 {
 struct Cls {
     int unk0;
-    S_00cc4b90_Obj* m_p;
-    int hkBreakableConstraintCinfo_CloneData(S_00cc4b90_Obj* apData, int arCloneData);
-    int ReleaseObject(S_00cc4b90_Obj* apData, int a2);
+    ahkpBreakableConstraintData_View* m_p;
+    int hkBreakableConstraintCinfo_CloneData(ahkpBreakableConstraintData_View* apData, int arCloneData);
+    int ReleaseObject(ahkpBreakableConstraintData_View* apData, int a2);
 };
 // Uses shape or allocates one if null, attaches a child made from m_p->unk18, copies f20 and b24 from m_p, and returns ReleaseObject(shape, a2).
 // @fnv 0x00cc4a80
@@ -20358,16 +20426,16 @@ struct Cls {
 // pdb: hkBreakableConstraintCinfo::CloneData | bhkBreakableConstraint.obj | retail, upstream name already matches, high
 // pdb params: apData, arCloneData
 // pdb locals: pnd, tempMemContext, pd, pcd, pclone
-int Cls::hkBreakableConstraintCinfo_CloneData(S_00cc4b90_Obj* apData, int arCloneData) {
+int Cls::hkBreakableConstraintCinfo_CloneData(ahkpBreakableConstraintData_View* apData, int arCloneData) {
     S_00cc4b90_Ctx ctx(0x10);
-    S_00cc4b90_Obj* src = m_p;
+    ahkpBreakableConstraintData_View* src = m_p;
     if (apData == 0)
-        apData = new S_00cc4b90_Obj();
+        apData = new ahkpBreakableConstraintData_View();
     if (src->unk18 != 0) {
         void* child = bhkConstraintManager_Clone((void*)src->unk18, arCloneData);
         if (child != 0) {
             ((ObjHook*)apData)->ahkpBreakableConstraintData_SetChild(child);
-            ((FUN_00cca450_hook*)child)->FUN_00c905b0();
+            ((hkReferencedObject_View40*)child)->hkReferencedObject_removeReference();
         }
     }
     apData->f20 = src->f20;
@@ -20407,7 +20475,7 @@ struct BreakableConstraintInfoFields {
 class Object4D40 : public PolyBase4D40, public BreakableConstraintInfoFields {
 public:
     static void* operator new(unsigned int uiSize) throw() { return reinterpret_cast<MemoryManager&>(g_kMemoryManager4D40).Allocate(uiSize); }
-    Object4D40() { BreakableConstraintInfoFields* self = this; m_iArrayLength = 1; m_iA = 0; m_iB = 0; m_pVtable = &DAT_010c99e0; self->m_iFirst = 0; }
+    Object4D40() { BreakableConstraintInfoFields* self = this; m_iArrayLength = 1; m_iA = 0; m_iB = 0; m_pVtable = &hkBreakableConstraintCinfo_vftable; self->m_iFirst = 0; }
 };
 
 class Owner4D40 {
@@ -20446,17 +20514,17 @@ struct ViewerStrings {
     void* vtable;
     char** values;
     unsigned short capacity, count, used, growth;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, char*&);
     void Append(char* value) {
         unsigned int index = count;
-        if (index >= capacity) FUN_0096ad30(index + growth);
+        if (index >= capacity) NiTArray_SetSize_2(index + growth);
         FUN_0096ae90(index, value);
     }
 };
 inline void AppendViewerString(ViewerStrings* strings, char* value) {
     unsigned int index = strings->count;
-    if (index >= strings->capacity) strings->FUN_0096ad30(index + strings->growth);
+    if (index >= strings->capacity) strings->NiTArray_SetSize_2(index + strings->growth);
     strings->FUN_0096ae90(index, value);
 }
 struct ViewerConstraint {
@@ -20471,7 +20539,7 @@ struct ConstraintViewer {
     void SetChildObject(ViewerConstraint*);
 };
 ConstraintViewer* __cdecl CreateSaver(int);
-char* __cdecl NiGetViewerString_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_9(const char*, float);
 char* __cdecl NiGetViewerString(const char*, bool);
 extern const char DAT_010c9a04[], DAT_010c99f8[];
 struct ViewerFlag { unsigned char value; operator bool() const { return value != 0; } };
@@ -20502,7 +20570,7 @@ struct DataViewer {
 void DataViewer::hkBreakableConstraintCinfo_GetViewerStrings(ViewerStrings* apStrings) {
     ViewerMemoryContext context;
     hkConstraintCinfo_GetViewerStrings(apStrings);
-    AppendViewerString(apStrings, NiGetViewerString_00a7d550(DAT_010c9a04, Strength()));
+    AppendViewerString(apStrings, NiGetViewerString_9(DAT_010c9a04, Strength()));
     AppendViewerString(apStrings, NiGetViewerString(DAT_010c99f8, Enabled()));
     ViewerConstraint* constraint = Constraint();
     if (constraint) {
@@ -20516,38 +20584,38 @@ void DataViewer::hkBreakableConstraintCinfo_GetViewerStrings(ViewerStrings* apSt
     }
 }
 
-struct FUN_00d4f2a0 {
+struct hkpRagdollLimitsData_View { // src: EXE 0x010d0af4 (old: FUN_00d4f2a0)
     int unk00;
     unsigned short m_us4;
-    FUN_00d4f2a0();
+    hkpRagdollLimitsData_View();
     void* operator new(unsigned int, unsigned int n) {
         void* b = hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(n);
-        ((FUN_00d4f2a0*)b)->m_us4 = (unsigned short)n;
+        ((hkpRagdollLimitsData_View*)b)->m_us4 = (unsigned short)n;
         return b;
     }
     void operator delete(void*, unsigned int) {}
 };
 
-struct S00cc6030_Cls {
+struct hkRagdollLimitsConstraintCinfo_View4 { // src: XBOX_RETAIL_PDB 0x8299e708 (old: S00cc6030_Cls)
     void* unk00;
-    FUN_00d4f2a0* unk04;
+    hkpRagdollLimitsData_View* unk04;
     int hkRagdollLimitsConstraintCinfo_CreateData();
 };
 
-// Allocates a FUN_00d4f2a0 object of 0xc0 bytes into unk04 if it is null, then returns 0xc0.
+// Allocates a hkpRagdollLimitsData_View object of 0xc0 bytes into unk04 if it is null, then returns 0xc0.
 // @fnv 0x00cc6030
 // src: XBOX_PDB 0x00cc6030
 // pdb: hkRagdollLimitsConstraintCinfo::CreateData | bhkRagdollLimitsConstraint.obj | retail, upstream name already matches, high
-int S00cc6030_Cls::hkRagdollLimitsConstraintCinfo_CreateData()
+int hkRagdollLimitsConstraintCinfo_View4::hkRagdollLimitsConstraintCinfo_CreateData()
 {
     if (unk04 == 0)
     {
-        unk04 = new (0xc0u) FUN_00d4f2a0();
+        unk04 = new (0xc0u) hkpRagdollLimitsData_View();
     }
     return 0xc0;
 }
 
-struct FUN_00d52fc0 : hkReferencedObject
+struct hkpHingeLimitsData_View2 : hkReferencedObject // src: XBOX_RETAIL_PDB 0x82a3f7a8 (old: FUN_00d52fc0)
 {
     int unk08;
     int unk0C;
@@ -20587,28 +20655,28 @@ struct FUN_00d52fc0 : hkReferencedObject
     int unk94;
     int unk98;
     int unk9C;
-    FUN_00d52fc0();
+    hkpHingeLimitsData_View2();
 };
-struct CC86C0Owner
+struct hkHingeLimitsConstraintCinfo_View // src: XBOX_RETAIL_PDB 0x829a0eb0 (old: CC86C0Owner)
 {
     int unk00;
-    FUN_00d52fc0* m_pObject;
+    hkpHingeLimitsData_View2* m_pObject;
     int hkHingeLimitsConstraintCinfo_CreateData();
 };
-// Allocates m_pObject if null and returns the size of the FUN_00d52fc0 object.
+// Allocates m_pObject if null and returns the size of the hkpHingeLimitsData_View2 object.
 // @fnv 0x00cc86c0
 // src: XBOX_PDB 0x00cc86c0
 // pdb: hkHingeLimitsConstraintCinfo::CreateData | bhkHingeLimitsConstraint.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext
-int CC86C0Owner::hkHingeLimitsConstraintCinfo_CreateData()
+int hkHingeLimitsConstraintCinfo_View::hkHingeLimitsConstraintCinfo_CreateData()
 {
     TlsHeapGuard guard;
     if (!m_pObject)
-        m_pObject = new FUN_00d52fc0;
-    return sizeof(FUN_00d52fc0);
+        m_pObject = new hkpHingeLimitsData_View2;
+    return sizeof(hkpHingeLimitsData_View2);
 }
 
-extern int DAT_010ca050;
+extern int hkHingeLimitsConstraintCinfo_vftable; // src: EXE 0x010ca050 (old: DAT_010ca050)
 static __forceinline CC7970_RefData* CC8850_CreateReference() {
     CC7970_RefObject* object = reinterpret_cast<CC7970_RefObject*>(
         reinterpret_cast<MemoryManager*>(&DAT_011f6238)->Allocate(sizeof(CC7970_RefObject)));
@@ -20617,13 +20685,13 @@ static __forceinline CC7970_RefData* CC8850_CreateReference() {
         object->m_uiRefCount = 1;
         object->m_uiValue1 = 0;
         object->m_uiReserved = 0;
-        object->m_pVtable = &DAT_010ca050;
+        object->m_pVtable = &hkHingeLimitsConstraintCinfo_vftable;
         data->m_uiFilterValue = 0;
         return data;
     }
     return 0;
 }
-struct CC8850_Owner {
+struct bhkHingeLimitsConstraint_View2 { // src: XBOX_RETAIL_PDB 0x829a0f90 (old: CC8850_Owner)
     unsigned int m_unk00, m_unk04, m_flag08;
     CC7970_RefData* m_pData;
     void __thiscall CopyFromSource(CC7970_RefObject* arInfo);
@@ -20631,7 +20699,7 @@ struct CC8850_Owner {
 };
 // Creates a CC7970_RefObject if m_pData is null, calls CopyFromSource on it when m_flag08 is set, and returns m_pData.
 // @fnv 0x00cc8850
-CC7970_RefData* CC8850_Owner::GetOrCreateReference(bool* created)
+CC7970_RefData* bhkHingeLimitsConstraint_View2::GetOrCreateReference(bool* created)
 {
     TlsHeapGuard guard;
     *created = m_pData == 0;
@@ -20674,19 +20742,19 @@ struct O9410
     unsigned int m_uiValue1;
 
     void SetChildObject(int apData);
-    void UpdateState_00cc9410();
+    void hkConstraintChainCinfo_Destructor();
 };
 
 G9410::~G9410()
 {
-    m_pSharedOwner->m_pVtable = &DAT_0108ffb4;
+    m_pSharedOwner->m_pVtable = &hkConstraintCinfo_vftable;
     m_pSharedOwner->SetChildObject(0);
 }
 
 // @fnv 0x00cc9410
-// src: GUESS 0x00cc9410 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829a1ce8
 // pdb: hkConstraintChainCinfo::~hkConstraintChainCinfo | bhkBallSocketConstraintChain.obj | retail, object-file run extension, low
-void O9410::UpdateState_00cc9410()
+void O9410::hkConstraintChainCinfo_Destructor()
 {
     G9410 guard(this);
     S_00cc4b90_Router* router = hkMemoryRouter_getInstance();
@@ -20702,7 +20770,7 @@ void O9410::UpdateState_00cc9410()
     m_uiValue1 = 0x80000000;
 }
 
-extern "C" void* DAT_010ca22c;
+extern "C" void* hkBallSocketChainCinfo_vftable; // src: EXE 0x010ca22c (old: DAT_010ca22c)
 extern __declspec(thread) int DAT_012722b4;
 
 struct CacheValueVbase {
@@ -20735,7 +20803,7 @@ struct CacheValue : CacheValueVbase, CacheValueFields, CacheValueMid {
     unsigned int m_uiFinalFlags;
     CacheValue() : CacheValueFields(), CacheValueMid() {
         m_uiCapacityAndFlags = 0x80000000;
-        m_pVtbl = &DAT_010ca22c;
+        m_pVtbl = &hkBallSocketChainCinfo_vftable;
         m_pData = 0;
         m_uiSize = 0;
         m_uiFinalFlags = 0x80000000;
@@ -20771,7 +20839,7 @@ void* CacheOwner::GetOrCreateCacheValue(bool* created)
     return m_pIntegerData;
 }
 
-extern int DAT_010c8cc8;
+extern int hkBallAndSocketConstraintCinfo_vftable; // src: EXE 0x010c8cc8 (old: DAT_010c8cc8)
 static __forceinline CC7970_RefData* CC9A20_CreateReference() {
     CC7970_RefObject* object = reinterpret_cast<CC7970_RefObject*>(
         reinterpret_cast<MemoryManager*>(&DAT_011f6238)->Allocate(sizeof(CC7970_RefObject)));
@@ -20780,13 +20848,13 @@ static __forceinline CC7970_RefData* CC9A20_CreateReference() {
         object->m_uiRefCount = 1;
         object->m_uiValue1 = 0;
         object->m_uiReserved = 0;
-        object->m_pVtable = &DAT_010c8cc8;
+        object->m_pVtable = &hkBallAndSocketConstraintCinfo_vftable;
         data->m_uiFilterValue = 0;
         return data;
     }
     return 0;
 }
-struct CC9A20_Owner {
+struct bhkConstraint_View { // src: XBOX_RETAIL_PDB 0x829949e8 (old: CC9A20_Owner)
     unsigned int m_unk00, m_unk04, m_flag08;
     CC7970_RefData* m_pData;
     void __thiscall CopyFromSource(CC7970_RefObject* arInfo);
@@ -20797,7 +20865,7 @@ struct CC9A20_Owner {
 // pdb: bhkBallAndSocketConstraint::CreateCinfo | bhkBallAndSocketConstraint.obj | debug, object-file run extension, low
 // pdb params: arCreated
 // pdb locals: tempMemContext
-CC7970_RefData* CC9A20_Owner::EnsureReference(bool* created)
+CC7970_RefData* bhkConstraint_View::EnsureReference(bool* created)
 {
     TlsHeapGuard guard;
     *created = m_pData == 0;
@@ -20810,8 +20878,8 @@ CC7970_RefData* CC9A20_Owner::EnsureReference(bool* created)
     return m_pData;
 }
 
-extern int DAT_010ca744;
-extern "C" int DAT_01268678;
+extern int bhkExtendedMeshShape_vftable; // src: EXE 0x010ca744 (old: DAT_010ca744)
+extern "C" int bhkExtendedMeshShape_iCount; // src: XBOX_RETAIL_PDB 0x830fed44 (old: DAT_01268678)
 extern "C" int (__cdecl *DAT_00fdf1c4)(void*);
 
 class NiReferenceState {
@@ -20850,11 +20918,11 @@ struct FUN_00ccbc00_inner {
 
 struct CcbcOwnerBase {
     void bhkSerializable_Kill();
-    void FUN_00cd2de0();
-    ~CcbcOwnerBase() { FUN_00cd2de0(); }
+    void bhkShapeCollection_Destructor();
+    ~CcbcOwnerBase() { bhkShapeCollection_Destructor(); }
 };
 
-class FUN_00ccbc00 : public CcbcOwnerBase {
+class bhkExtendedMeshShape_View4 : public CcbcOwnerBase { // src: XBOX_RETAIL_PDB 0x829a5980 (old: FUN_00ccbc00)
 public:
     void* volatile m_pVtable;
     unsigned int unk04;
@@ -20862,15 +20930,16 @@ public:
     unsigned int unk0c;
     unsigned int unk10;
     NiPointer<NiReferenceState> m_14;
-    ~FUN_00ccbc00();
+    ~bhkExtendedMeshShape_View4();
 };
 
-// Sets vtable to DAT_010ca744, zeroes m_14 in each m_b4 element, calls FUN_00c876a0, decrements DAT_01268678, and releases m_14.m_pObject.
+// Sets vtable to bhkExtendedMeshShape_vftable, zeroes m_14 in each m_b4 element, calls FUN_00c876a0, decrements bhkExtendedMeshShape_iCount, and releases m_14.m_pObject.
 // @fnv 0x00ccbc00
+// src: XBOX_RETAIL_PDB 0x829a5980
 // pdb: bhkExtendedMeshShape::~bhkExtendedMeshShape | bhkExtendedMeshShape.obj | retail, object-file run extension, high
 // pdb locals: inumTriSubparts, pshape, i
-FUN_00ccbc00::~FUN_00ccbc00() {
-    m_pVtable = (void*)&DAT_010ca744;
+bhkExtendedMeshShape_View4::~bhkExtendedMeshShape_View4() {
+    m_pVtable = (void*)&bhkExtendedMeshShape_vftable;
     FUN_00ccbc00_inner* x = m_08;
     if ((int)x->m_b8 > 0) {
         int n = (int)x->m_b8;
@@ -20882,7 +20951,7 @@ FUN_00ccbc00::~FUN_00ccbc00() {
     }
     bhkSerializable_Kill();
     int one = 1;
-    DAT_01268678 -= one;
+    bhkExtendedMeshShape_iCount -= one;
     NiReferenceState* p = m_14.m_pObject;
     if (p) {
         if (InterlockedDecrement((volatile long*)&p->m_uiRefCount) == 0) p->DeleteThis();
@@ -20891,9 +20960,9 @@ FUN_00ccbc00::~FUN_00ccbc00() {
 
 }
 
-class S00ccd2c0_Obj {
+class bhkCylinderShape_View7 { // src: XBOX_RETAIL_PDB 0x829a6888 (old: S00ccd2c0_Obj)
 public:
-    void UpdateState_00ccd170(float value);
+    void ScalarDeletingDestructor(float value);
 };
 
 struct S00ccd2c0_Arg2 {
@@ -20904,10 +20973,10 @@ struct S00ccd2c0_Arg2 {
     float m_10;
 };
 
-class S00ccd2c0_cls {
+class bhkCylinderShape_View { // src: XBOX_RETAIL_PDB 0x829a6ab0 (old: S00ccd2c0_cls)
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
-    virtual S00ccd2c0_Obj* v45(bool* flag);
+    virtual bhkCylinderShape_View7* v45(bool* flag);
     int bhkShape_CopyMembers(void* apDest, S00ccd2c0_Arg2* arCloneData);
     int bhkCylinderShape_CopyMembers(void* apDest, S00ccd2c0_Arg2* arCloneData);
 };
@@ -20915,7 +20984,7 @@ public:
 static volatile float S00ccd2c0_sink;
 
 // src: GUESS 0x00ccd170 (confidence: low)
-__declspec(noinline) void S00ccd2c0_Obj::UpdateState_00ccd170(float value)
+__declspec(noinline) void bhkCylinderShape_View7::ScalarDeletingDestructor(float value)
 {
     S00ccd2c0_sink = value;
 }
@@ -20926,18 +20995,18 @@ __declspec(noinline) void S00ccd2c0_Obj::UpdateState_00ccd170(float value)
 // pdb: bhkCylinderShape::CopyMembers | bhkCylinderShape.obj | retail, upstream name already matches, high
 // pdb params: apDest, arCloneData
 // pdb locals: fscale, cinfo
-int S00ccd2c0_cls::bhkCylinderShape_CopyMembers(void* apDest, S00ccd2c0_Arg2* arCloneData)
+int bhkCylinderShape_View::bhkCylinderShape_CopyMembers(void* apDest, S00ccd2c0_Arg2* arCloneData)
 {
     bool flag;
-    S00ccd2c0_Obj* obj = v45(&flag);
+    bhkCylinderShape_View7* obj = v45(&flag);
     float f = arCloneData->m_10;
     if (f != 1.0f) {
-        obj->UpdateState_00ccd170(f);
+        obj->ScalarDeletingDestructor(f);
     }
     return bhkShape_CopyMembers(apDest, arCloneData);
 }
 
-struct CCD460Owner
+struct bhkCylinderShape_View2 // src: XBOX_RETAIL_PDB 0x829a6b80 (old: CCD460Owner)
 {
     virtual void vf00();
     virtual void vf01();
@@ -20951,7 +21020,7 @@ struct CCD460Owner
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -20967,7 +21036,7 @@ struct CCD460Owner
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -20977,7 +21046,7 @@ struct CCD460Owner
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -20988,20 +21057,20 @@ struct CCD460Owner
     virtual void vf46();
     virtual void vf47();
     virtual void vf48();
-    virtual void vf49(FUN_00ccd100* object, unsigned int argument);
-    FUN_00ccd100* bhkCylinderShape_CreateClone(unsigned int arCloneData);
+    virtual void vf49(bhkCylinderShape_View4* object, unsigned int argument);
+    bhkCylinderShape_View4* bhkCylinderShape_CreateClone(unsigned int arCloneData);
 };
-// Allocates a new FUN_00ccd100, passes it and argument to vf49, and returns it, between calls to FUN_00c876f0 and FUN_00c87700.
+// Allocates a new bhkCylinderShape_View4, passes it and argument to vf49, and returns it, between calls to FUN_00c876f0 and FUN_00c87700.
 // @fnv 0x00ccd460
 // src: XBOX_PDB 0x00ccd460
 // pdb: bhkCylinderShape::CreateClone | bhkCylinderShape.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-FUN_00ccd100* CCD460Owner::bhkCylinderShape_CreateClone(unsigned int arCloneData)
+bhkCylinderShape_View4* bhkCylinderShape_View2::bhkCylinderShape_CreateClone(unsigned int arCloneData)
 {
     TlsHeapGuard guard;
     bhkSerializable_CloneCritLock();
-    FUN_00ccd100* object = new FUN_00ccd100;
+    bhkCylinderShape_View4* object = new bhkCylinderShape_View4;
     vf49(object, arCloneData);
     bhkSerializable_CloneCritUnlock();
     return object;
@@ -21054,7 +21123,7 @@ struct CcEE60Data
     }
 };
 
-class CcEE60Self
+class bhkConvexTransformShape_View3 // src: XBOX_RETAIL_PDB 0x829a7f98 (old: CcEE60Self)
 {
 public:
     int unk00;
@@ -21072,7 +21141,7 @@ public:
 // pdb: bhkConvexTransformShape::CreateCinfo | bhkConvexTransformShape.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-CcEE60Data* CcEE60Self::bhkConvexTransformShape_CreateCinfo(bool* arCreated)
+CcEE60Data* bhkConvexTransformShape_View3::bhkConvexTransformShape_CreateCinfo(bool* arCreated)
 {
     MemContextGuard kGuard(16);
     *arCreated = (m_data == 0);
@@ -21085,7 +21154,7 @@ CcEE60Data* CcEE60Self::bhkConvexTransformShape_CreateCinfo(bool* arCreated)
     return m_data;
 }
 
-struct CD05E0_Alloc { void __thiscall MemoryManager_Deallocate(void* apMem); };
+struct MemoryManager_View23 { void __thiscall MemoryManager_Deallocate(void* apMem); };
 struct CD05E0_Heap
 {
     virtual void v0();
@@ -21104,7 +21173,7 @@ struct CD05E0_Obj
     int m_iElementCount;
     int m_iCapacityState;
 };
-struct CD05E0_Owner
+struct bhkConvexListShape_View7 // src: XBOX_RETAIL_PDB 0x829a9e08 (old: CD05E0_Owner)
 {
     int unk00;
     int unk04;
@@ -21118,7 +21187,7 @@ struct CD05E0_Owner
 // pdb: bhkConvexListShape::KillCinfo | bhkConvexListShape.obj | retail, upstream name already matches, high
 // pdb params: abCreated
 // pdb locals: tempMemContext, pi
-void CD05E0_Owner::bhkConvexListShape_KillCinfo(bool abCreated)
+void bhkConvexListShape_View7::bhkConvexListShape_KillCinfo(bool abCreated)
 {
     TlsHeapGuard guard;
     if (abCreated) {
@@ -21131,7 +21200,7 @@ void CD05E0_Owner::bhkConvexListShape_KillCinfo(bool abCreated)
                 alloc->ReturnMemory(obj->m_data, (obj->m_iCapacityState & 0x3fffffff) * 4);
             obj->m_data = 0;
             obj->m_iCapacityState = 0x80000000;
-            reinterpret_cast<CD05E0_Alloc*>(&DAT_011f6238)->MemoryManager_Deallocate(obj);
+            reinterpret_cast<MemoryManager_View23*>(&DAT_011f6238)->MemoryManager_Deallocate(obj);
         }
         m_pEntryObject = 0;
     }
@@ -21492,17 +21561,18 @@ struct TargetCollectorBase {
     unsigned int unk39c;
     unsigned int unk3a0;
 };
-struct FUN_00cd3490 : TargetCollectorBase {
+struct bhkCharacterPointCollector_View4 : TargetCollectorBase { // src: EXE 0x010cb300 (old: FUN_00cd3490)
     AllocatorArray<TargetReferencedObject*> references;
     AllocatorArray<unsigned int> indices;
     AllocatorArray<TargetContact> contacts;
-    virtual ~FUN_00cd3490();
+    virtual ~bhkCharacterPointCollector_View4();
 };
 // Releases all TargetReferencedObject references, then clears and releases the references, contacts, and indices arrays.
 // @fnv 0x00cd3490
+// src: XBOX_RETAIL_PDB 0x829add88
 // pdb: bhkCharacterPointCollector::~bhkCharacterPointCollector | bhkCharacterPointCollector.obj | retail, object-file gap fill, high
 // pdb locals: i
-FUN_00cd3490::~FUN_00cd3490() {
+bhkCharacterPointCollector_View4::~bhkCharacterPointCollector_View4() {
     for (int i = 0; i < references.GetLogicalSize(); ++i)
         references.data[i]->removeReference();
     references.ClearAndRelease();
@@ -21521,7 +21591,7 @@ const LocalM128* __fastcall ScaleMatrixColumns(hkMatrix3* matrix, int, const Loc
     return scale;
 }
 
-struct FUN_00cd7d20_Class {
+struct hkCharControllerShape { // src: XBOX_DEBUG_PDB 0x833a8098 (old: FUN_00cd7d20_Class)
     void __thiscall hkCharControllerShape_getAabb(float* arLocalToWorld, float afTolerance, float* arOut);
 };
 
@@ -21530,7 +21600,7 @@ struct FUN_00cd7d20_Class {
 // pdb: hkCharControllerShape::getAabb | bhkCharControllerShape.obj | debug, upstream name already matches, high
 // pdb params: arLocalToWorld, afTolerance, arOut
 // pdb locals: newExtents, newCenter
-void FUN_00cd7d20_Class::hkCharControllerShape_getAabb(float* arLocalToWorld, float afTolerance, float* arOut) {
+void hkCharControllerShape::hkCharControllerShape_getAabb(float* arLocalToWorld, float afTolerance, float* arOut) {
 
     LocalM128 v_this30 = *reinterpret_cast<LocalM128*>(reinterpret_cast<char*>(this) + 0x30);
 
@@ -21553,41 +21623,41 @@ void FUN_00cd7d20_Class::hkCharControllerShape_getAabb(float* arLocalToWorld, fl
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-void __cdecl FUN_00aa1460(void* p);
+void __cdecl NiMemObject_OperatorDelete(void* p);
 extern float DAT_010c72bc;
 namespace nd {
 
 }
-class FUN_00cce290 {
+class hkConvexVerticesShapeCinfo_View { // src: XBOX_RETAIL_PDB 0x829a78b8 (confidence: medium) (old: FUN_00cce290)
 public:
     int m_iWordAt00;
     float m_iWordAt04;
     hkArrayBase<char> m_8;
     hkArrayBase<char> m_14;
-    FUN_00cce290() : m_iWordAt00(0) {}
-    ~FUN_00cce290();
+    hkConvexVerticesShapeCinfo_View() : m_iWordAt00(0) {}
+    ~hkConvexVerticesShapeCinfo_View();
 };
 struct SrcD;
 void __cdecl LoadIntoArray(SrcD* src, hkArrayBase<char>* a, hkArrayBase<char>* b);
 struct SrcD { int m_iWordAt00; int m_iWordAt04; };
-class FUN_00cd7e80 {
+class bhkCharControllerShape { // src: XBOX_RETAIL_PDB 0x829b2558 (old: FUN_00cd7e80)
 public:
     char pad[0x14];
-    FUN_00cd7e80(FUN_00cce290* data);
+    bhkCharControllerShape(hkConvexVerticesShapeCinfo_View* data);
     static void* operator new(unsigned int size) { return Object_DispatchCommandFour(size); }
-    static void operator delete(void* p) { FUN_00aa1460(p); }
+    static void operator delete(void* p) { NiMemObject_OperatorDelete(p); }
 };
-// Builds a FUN_00cd7e80 from a temporary data struct filled from src when src->m_iWordAt04 is nonzero, otherwise returns null.
+// Builds a bhkCharControllerShape from a temporary data struct filled from src when src->m_iWordAt04 is nonzero, otherwise returns null.
 // @fnv 0x00cd7f50
-FUN_00cd7e80* CreateFromSource(SrcD* src)
+bhkCharControllerShape* CreateFromSource(SrcD* src)
 {
     TlsHeapGuard guard;
-    FUN_00cd7e80* result = 0;
-    FUN_00cce290 data;
+    bhkCharControllerShape* result = 0;
+    hkConvexVerticesShapeCinfo_View data;
     data.m_iWordAt04 = DAT_010c72bc;
     if (src->m_iWordAt04 != 0) {
         LoadIntoArray(src, &data.m_14, &data.m_8);
-        result = new FUN_00cd7e80(&data);
+        result = new bhkCharControllerShape(&data);
     }
     return result;
 }
@@ -21776,7 +21846,7 @@ struct ConstraintDataBase_s : RefObjectBase_s {
     void setSolvingFlag(hkBool_s flag);
 };
 
-struct FUN_00cdf2f0 : ConstraintDataBase_s {
+struct hkpRagdollConstraintData_View2 : ConstraintDataBase_s { // src: EXE 0x010cb71c (old: FUN_00cdf2f0)
     int unk0C;
     RagdollAtoms_s m_kBridgeAtoms;
     unsigned char m_kBodyALocalFrameStorage[sizeof(Transform)];
@@ -21836,18 +21906,19 @@ struct FUN_00cdf2f0 : ConstraintDataBase_s {
     float unk130;
     float unk134;
 
-    FUN_00cdf2f0();
+    hkpRagdollConstraintData_View2();
 };
 
 __declspec(noinline) void ConstraintDataBase_s::setSolvingFlag(hkBool_s flag)
 {
-    static_cast<FUN_00cdf2f0*>(this)->unk116 = (unsigned char)((flag.m_cBooleanValue != 0) * 0x38);
+    static_cast<hkpRagdollConstraintData_View2*>(this)->unk116 = (unsigned char)((flag.m_cBooleanValue != 0) * 0x38);
 }
 
 // @fnv 0x00cdf2f0
+// src: XBOX_RETAIL_PDB 0x829b97e8
 // pdb: hkpRagdollConstraintData::hkpRagdollConstraintData | hkpRagdollConstraintData.obj | retail, call graph (shared callers), medium
 // pdb params: f
-FUN_00cdf2f0::FUN_00cdf2f0()
+hkpRagdollConstraintData_View2::hkpRagdollConstraintData_View2()
 {
     reinterpret_cast<Transform*>(m_kBodyALocalFrameStorage)->setIdentity();
     reinterpret_cast<Transform*>(m_kBodyBLocalFrameStorage)->setIdentity();
@@ -22339,87 +22410,90 @@ void Q1420Helper::bhkPoseArray_CreatePoseForRagdoll(hkMatrix3* apPoseTransfA, Q1
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-extern char DAT_010c94a4, DAT_010c9498, str_010c9488;
+extern char bhkExtraData_vftable, NiTLargePrimitiveArray_vftable_6, str_010c9488; // src: EXE 0x010c94a4 (old: DAT_010c94a4)
 extern "C" unsigned int DAT_0109b220;
-char* __cdecl FUN_00a5b690(const char* name);
-struct FUN_00a7b2e0 {
+char* __cdecl NiGlobalStringTable_AddString(const char* name);
+struct NiExtraData_View10 { // src: XBOX_RETAIL_PDB 0x8224a998 (old: FUN_00a7b2e0)
  unsigned int unk04, unk08;
 
- FUN_00a7b2e0();
- virtual ~FUN_00a7b2e0();
+ NiExtraData_View10();
+ virtual ~NiExtraData_View10();
 };
-inline ExtraMember_blk_00cc0000_o2::ExtraMember_blk_00cc0000_o2() { unk14=0; count=1; unk18=0; unk1c=0; unk10=0; vptr=&DAT_010c9498; }
+inline ExtraMember_blk_00cc0000_o2::ExtraMember_blk_00cc0000_o2() { unk14=0; count=1; unk18=0; unk1c=0; unk10=0; vptr=&NiTLargePrimitiveArray_vftable_6; }
 struct NameRef {
  char* name;
- NameRef(const char* n) { name=FUN_00a5b690(n); }
+ NameRef(const char* n) { name=NiGlobalStringTable_AddString(n); }
  ~NameRef() throw() { if ((unsigned int)name!=DAT_0109b220) InterlockedDecrement((long*)(name-8)); }
 };
-struct FUN_00cc1d80 : FUN_00a7b2e0 {
+struct bhkExtraData_View : NiExtraData_View10 { // src: EXE 0x010c94a4 (old: FUN_00cc1d80)
  ExtraMember_blk_00cc0000_o2 member;
 
  void AssignFixedString(const void*);
- FUN_00cc1d80();
- ~FUN_00cc1d80();
+ bhkExtraData_View();
+ ~bhkExtraData_View();
 };
 // Constructs the object and calls AssignFixedString with a name reference built from the string at str_010c9488.
 // @fnv 0x00cc1d80
+// src: XBOX_RETAIL_PDB 0x8299a4e0
 // pdb: bhkExtraData::bhkExtraData | bhkExtraData.obj | retail, object-file run extension, low
-FUN_00cc1d80::FUN_00cc1d80() {
+bhkExtraData_View::bhkExtraData_View() {
 
  AssignFixedString(&NameRef(&str_010c9488));
 }
 
-class CC4180Base {
+class bhkBinaryAction_View3 { // src: XBOX_RETAIL_PDB 0x82a387f0 (old: CC4180Base)
 public:
-    virtual ~CC4180Base();
+    virtual ~bhkBinaryAction_View3();
 
     void Shutdown();
 };
 
-class FUN_00cc4180 : public CC4180Base {
+class bhkAngularDashpotAction_View6 : public bhkBinaryAction_View3 { // src: EXE 0x010c97e4 (old: FUN_00cc4180)
 public:
-    virtual ~FUN_00cc4180();
+    virtual ~bhkAngularDashpotAction_View6();
 
     static unsigned int ms_uiInstances;
 };
 
 // Calls Shutdown and decrements the static instance counter ms_uiInstances.
 // @fnv 0x00cc4180
+// src: XBOX_DEBUG_PDB 0x833839d8
 // pdb: bhkDashpotAction::`scalar deleting destructor' | bhkDashpotAction.obj | debug, object-file run extension, low
-FUN_00cc4180::~FUN_00cc4180()
+bhkAngularDashpotAction_View6::~bhkAngularDashpotAction_View6()
 {
     Shutdown();
     --ms_uiInstances;
 }
 
-class CC47F0Base {
+class bhkConstraint_View14 { // src: XBOX_RETAIL_PDB 0x82994310 (old: CC47F0Base)
 public:
-    virtual ~CC47F0Base();
+    virtual ~bhkConstraint_View14();
 };
 
 extern int g_iCC47F0Count;
 
-class FUN_00cc47f0 : public CC47F0Base {
+class bhkBreakableConstraint_View : public bhkConstraint_View14 { // src: EXE 0x010c98bc (old: FUN_00cc47f0)
 public:
     void Release();
 
-    virtual ~FUN_00cc47f0();
+    virtual ~bhkBreakableConstraint_View();
 };
 
 // Destructor that calls Release and decrements the global g_iCC47F0Count.
 // @fnv 0x00cc47f0
+// src: XBOX_DEBUG_PDB 0x83384c48
 // pdb: bhkAngularDashpotAction::`scalar deleting destructor' | bhkAngularDashpotAction.obj | debug, object-file run extension, low
-FUN_00cc47f0::~FUN_00cc47f0() {
+bhkBreakableConstraint_View::~bhkBreakableConstraint_View() {
     Release();
     --g_iCC47F0Count;
 }
 
 extern "C" void __cdecl operator_delete_sized(void* pvMem, unsigned int uiSize);
 
-class FUN_00cc7e50 {
+class bhkFixedConstraint_View3 { // src: XBOX_DEBUG_PDB 0x83389278 (old: FUN_00cc7e50)
 public:
-    FUN_00cc7e50();
-    virtual ~FUN_00cc7e50();
+    bhkFixedConstraint_View3();
+    virtual ~bhkFixedConstraint_View3();
 
     static void operator delete(void* pvMem, unsigned int uiSize) { operator_delete_sized(pvMem, uiSize); }
 
@@ -22429,13 +22503,13 @@ public:
 };
 
 // @fnv 0x00cc7e50
-FUN_00cc7e50::FUN_00cc7e50()
+bhkFixedConstraint_View3::bhkFixedConstraint_View3()
 {
 }
 
-struct FUN_00cc9dd0 {
-    FUN_00cc9dd0();
-    virtual ~FUN_00cc9dd0();
+struct bhkMoppBvTreeShape_View2 { // src: XBOX_DEBUG_PDB 0x8337ca68 (old: FUN_00cc9dd0)
+    bhkMoppBvTreeShape_View2();
+    virtual ~bhkMoppBvTreeShape_View2();
 
     static void operator delete(void* p, unsigned int size);
 
@@ -22446,32 +22520,34 @@ struct FUN_00cc9dd0 {
 };
 
 // @fnv 0x00cc9dd0
-FUN_00cc9dd0::FUN_00cc9dd0()
+// src: XBOX_RETAIL_PDB 0x829a3680 (confidence: medium)
+bhkMoppBvTreeShape_View2::bhkMoppBvTreeShape_View2()
 {
 }
 
-struct FUN_00ccbb50 {
+struct bhkExtendedMeshSubPart_View { // src: XBOX_RETAIL_PDB 0x829a57e8 (old: FUN_00ccbb50)
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    ~FUN_00ccbb50();
+    ~bhkExtendedMeshSubPart_View();
     static void operator delete[](void* p) { g_memoryManager.Deallocate(p); }
 };
 
-class FUN_00ccc720 : public NiReferenceState {
+class bhkExtendedMeshShapeData_View3 : public NiReferenceState { // src: EXE 0x010ca6b4 (old: FUN_00ccc720)
 public:
     unsigned int unk08;
-    FUN_00ccbb50* entries;
-    virtual ~FUN_00ccc720();
+    bhkExtendedMeshSubPart_View* entries;
+    virtual ~bhkExtendedMeshShapeData_View3();
 };
 
 // Destructor that deletes the entries array inside an AutoMemContext(16) scope.
 // @fnv 0x00ccc720
+// src: XBOX_DEBUG_PDB 0x8338f128
 // pdb: bhkExtendedMeshShapeData::~bhkExtendedMeshShapeData | bhkExtendedMeshShape.obj | debug, object-file gap fill, medium
 // pdb locals: tempMemContext
-FUN_00ccc720::~FUN_00ccc720() {
+bhkExtendedMeshShapeData_View3::~bhkExtendedMeshShapeData_View3() {
     AutoMemContext context(16);
     delete[] entries;
 }
@@ -22490,11 +22566,11 @@ struct CD3AD0MemoryRouter {
 
 extern "C" CD3AD0MemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-class FUN_00cd3ad0 {
+class bhkCharacterPointCollector_View { // src: XBOX_RETAIL_PDB 0x829add88 (old: FUN_00cd3ad0)
 // @fnv 0x00cd3ad0
 public:
-    FUN_00cd3ad0() {}
-    virtual ~FUN_00cd3ad0();
+    bhkCharacterPointCollector_View() {}
+    virtual ~bhkCharacterPointCollector_View();
 
     static void* operator new(unsigned int, void* p) { return p; }
     static void operator delete(void*, void*) {}
@@ -22739,7 +22815,7 @@ public:
 
 void* CD3AD0Construct(void* pvMem)
 {
-    return new (pvMem) FUN_00cd3ad0;
+    return new (pvMem) bhkCharacterPointCollector_View;
 }
 }  // namespace fnv_00cd3ad0
 
@@ -22758,11 +22834,11 @@ struct FUN_00cdfe00_Object {
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual int* vf40();
 };
@@ -23189,8 +23265,8 @@ struct CopyOutput {
 };
 
 struct CopyShape {
-    void FUN_00d59200(CopyArray*);
-    const CopyArray& FUN_00d58d50();
+    void hkpConvexVerticesShape_getOriginalVertices(CopyArray*);
+    const CopyArray& hkpConvexVerticesShape_getPlaneEquations();
 };
 
 struct CopyOwner {
@@ -23212,8 +23288,8 @@ void CopyOwner::bhkConvexVerticesShape_CopyCinfo(CopyOutput* arInfo)
     bhkConvexShape_CopyCinfo(arInfo);
     CopyShape* p = this ? shape : 0;
     if (p) {
-        p->FUN_00d59200(&arInfo->vertices);
-        const CopyArray& src = p->FUN_00d58d50();
+        p->hkpConvexVerticesShape_getOriginalVertices(&arInfo->vertices);
+        const CopyArray& src = p->hkpConvexVerticesShape_getPlaneEquations();
         CopyAllocator* alloc = reinterpret_cast<CopyAllocator*>(hkMemoryRouter_getInstance()->unk10);
         int cap = arInfo->planes.capacity & 0x3fffffff;
         if (cap < src.size) {
@@ -23239,7 +23315,7 @@ struct ContactSource {
     int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28;
     unsigned int m_uiCollisionFilterData;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct ContactHit;
@@ -23556,7 +23632,7 @@ struct ContactArray { // local form of hkArrayBase: 0x00cd32b0 needs its local r
     }
 };
 
-struct TriggerCollector : FUN_00cd3410 {
+struct TriggerCollector : bhkCharacterPointCollector_View3 {
     ContactArray<ContactSource*>& sources() { return *(ContactArray<ContactSource*>*)&m_a1; }
     ContactArray<int>& states() { return *(ContactArray<int>*)&m_a2; }
     ContactArray<ContactHit>& hits() { return *(ContactArray<ContactHit>*)&m_a3; }
@@ -23602,7 +23678,7 @@ void TriggerCollector::ProcessContactEvents()
     }
     for (i = states().GetLogicalSize() - 1; i >= 0; i--) {
         if (states()[i] == 1) {
-            sources()[i]->FUN_00c905b0();
+            sources()[i]->hkReferencedObject_removeReference();
             sources().removeAt(i);
             hits().removeAt(i);
             states().removeAt(i);
@@ -23846,15 +23922,15 @@ struct FNV_TCtrlArray {
     unsigned int m_uiSize;
     unsigned int m_uiESize;
     unsigned int m_uiGrowBy;
-    void ReleaseReference_00cc1cf0();
+    void NiTLargeArray_RemoveAll();
 };
 
 // Releases every element in the array by decrementing ref counts and calling FNV_Release when the count reaches zero, then resets m_uiSize and m_uiESize.
 // @fnv 0x00cc1cf0
-// src: GUESS 0x00cc1cf0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x8299a480
 // pdb: NiTLargeArray<NiPointer<NiTimeController>,NiTMallocInterface<NiPointer<NiTimeController> > >::RemoveAll | bhkExtraData.obj | retail, object-file run extension, low
 // pdb locals: i
-void FNV_TCtrlArray::ReleaseReference_00cc1cf0() {
+void FNV_TCtrlArray::NiTLargeArray_RemoveAll() {
     for (unsigned int i = 0; i < m_uiSize; i++) {
         NiPointer<FNV_TCtrl> ptr;
         NiPointer<FNV_TCtrl>* pElem = &m_pBase[i];
@@ -24156,19 +24232,20 @@ void PickSelf::hkpCachingShapePhantomRay_castRay(RayArg *arInput, BestOut *arOut
 
 extern "C" int DAT_012685ac;
 void __cdecl bhkSerializable_Kill();
-struct FUN_00c8a720 {
+struct bhkBinaryAction_View5 { // src: EXE 0x010c5ef4 (old: FUN_00c8a720)
   void* vtable;
-  virtual ~FUN_00c8a720();
+  virtual ~bhkBinaryAction_View5();
 };
-struct FUN_00cc2ac0 : FUN_00c8a720 {
-  virtual ~FUN_00cc2ac0();
+struct bhkSpringAction_View5 : bhkBinaryAction_View5 { // src: EXE 0x010c955c (old: FUN_00cc2ac0)
+  virtual ~bhkSpringAction_View5();
 };
 // Destructor that calls FUN_00c876a0 and decrements the global DAT_012685ac.
 // @fnv 0x00cc2ac0
+// src: XBOX_DEBUG_PDB 0x83381780
 // pdb: bhkCachingShapePhantom::KillCinfo | bhkCachingShapePhantom.obj | debug, object-file run extension, low
 // pdb params: abCreated
 // pdb locals: tempMemContext, pi
-FUN_00cc2ac0::~FUN_00cc2ac0() {
+bhkSpringAction_View5::~bhkSpringAction_View5() {
   bhkSerializable_Kill();
   --DAT_012685ac;
 }
@@ -24368,7 +24445,7 @@ struct TlsGuard_t
     }
 };
 
-extern int DAT_010c5398;
+extern int hkStiffSpringConstraintCinfo_vftable; // src: EXE 0x010c5398 (old: DAT_010c5398)
 
 struct PoolAlloc { void* __thiscall Game_DoHeapAlloc(unsigned int n); };
 extern PoolAlloc DAT_011f6238;
@@ -24384,12 +24461,12 @@ struct NewObj : B0, Inner
         rc = 1;
         a = 0;
         b = 0;
-        vf = (void*)&DAT_010c5398;
+        vf = (void*)&hkStiffSpringConstraintCinfo_vftable;
         in->p = 0;
     }
 };
 
-struct FUN_00cc5c70_cls
+struct bhkStiffSpringConstraint_View3 // src: XBOX_RETAIL_PDB 0x8299e2f0 (old: FUN_00cc5c70_cls)
 {
     int m_00;
     int m_04;
@@ -24405,7 +24482,7 @@ struct FUN_00cc5c70_cls
 // pdb: bhkStiffSpringConstraint::CreateCinfo | bhkStiffSpringConstraint.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-Inner* FUN_00cc5c70_cls::bhkStiffSpringConstraint_CreateCinfo(bool* arCreated)
+Inner* bhkStiffSpringConstraint_View3::bhkStiffSpringConstraint_CreateCinfo(bool* arCreated)
 {
     TlsGuard_t guard;
     *arCreated = (m_0c == 0);
@@ -24424,7 +24501,7 @@ namespace fnv_00cc81c0 {
 extern __declspec(thread) int g_tlsAllocType;
 
 
-extern Transform DAT_01268370;
+extern Transform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 struct ShapeInner { int unk00; int unk04; int unk08; };
 struct ShapeHolder { int unk00; int unk04; int unk08; ShapeInner* unk0C; };
@@ -24605,7 +24682,7 @@ ResultBase* __cdecl bhkFixedConstraint_FixConstraint(ParamStub* apConstraint, fl
         a.unk0C = (body && body->unk0C) ? body->unk0C->unk08 : 0;
         a.unk10 = pShapeInner ? pShapeInner->unk08 : 0;
         body = apConstraint->GetBodyCC();
-        if (body) a.SetTransform(body->m_kMotionTransform); else a.SetTransform(DAT_01268370);
+        if (body) a.SetTransform(body->m_kMotionTransform); else a.SetTransform(hkTransformIdentity);
         if (afStrength < 1.0f) {
             CinfoB b;
             b.InitB();
@@ -24651,7 +24728,7 @@ struct Body {
     int unk14,unk18,unk1c,unk20,unk24;
     char kind,unk29,unk2a,unk2b;
     unsigned flags;
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
     Bool isSpecial() const {Bool result=kind==1; _ReadWriteBarrier(); return result;}
     Bool isFlagged() const {Bool result=(flags&0x7f)==30; _ReadWriteBarrier(); return result;}
 };
@@ -24917,7 +24994,7 @@ struct Collector {
     PointArray<Body*> bodies;
     PointArray<int> states;
     PointArray<Collision> pending;
-    void ProcessEntries_00cd3080();
+    void bhkCharacterPointCollector_filterOutEdgeHits();
     void bhkCharacterPointCollector_addCdPoint(Input* event);
 };
 // @fnv 0x00cd36a0
@@ -24932,7 +25009,7 @@ void Collector::bhkCharacterPointCollector_addCdPoint(Input* event) {
     if(!body) return;
     int index=bodies.find(body);
     if(index==-1) {
-        body->FUN_00c90510();
+        body->hkReferencedObject_addReference();
         bodies.appendPointer(body);
         Collision collision;
         collision.position=event->position;
@@ -24985,12 +25062,12 @@ PointVector direction; (void)direction.value;
             dot=_mm_add_ss(_mm_shuffle_ps(product,product,0x55),product);
             dot=_mm_add_ss(_mm_shuffle_ps(product,product,0xaa),dot);
             if(scalar(dot)>threshold) collision.state=1;
-            ProcessEntries_00cd3080();
+            bhkCharacterPointCollector_filterOutEdgeHits();
         }
     }
 }
 
-extern float DAT_01267e30;
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern float DAT_01267e34;
 extern float DAT_01267e38;
 extern float DAT_01267e3c;
@@ -25007,7 +25084,7 @@ struct S00cd8920_Pair {
     short b;
 };
 
-struct S00cd8920_Obj {
+struct hkaFootPlacementIkSolver_Setup { // src: XBOX_RETAIL_PDB 0x829b2de0 (old: S00cd8920_Obj)
     const struct Skeleton* unk00;
     short unk04a;short unk04b;
     short unk08;
@@ -25028,21 +25105,21 @@ struct S00cd8920_Obj {
     float unk70;
     bool unk74;
 
-    S00cd8920_Obj* hkaFootPlacementIkSolver_Setup_Setup();
+    hkaFootPlacementIkSolver_Setup* hkaFootPlacementIkSolver_Setup_Setup();
 };
 
 // Initializes the object: null pointer, shorts set to -1, four vectors copied from one global, floats set to fixed defaults, flag cleared; returns this.
 // @fnv 0x00cd8920
 // src: HAVOK_LIB 0x00cd8920
 // pdb: hkaFootPlacementIkSolver::Setup::Setup | hkaFootPlacementIkSolver.obj | retail, upstream name already matches, high
-S00cd8920_Obj* S00cd8920_Obj::hkaFootPlacementIkSolver_Setup_Setup()
+hkaFootPlacementIkSolver_Setup* hkaFootPlacementIkSolver_Setup::hkaFootPlacementIkSolver_Setup_Setup()
 {
     unk00 = 0;
     unk04a = -1;
     unk04b = -1;
     unk08 = -1;
 
-    const hkVector4& v = *(const hkVector4*)&DAT_01267e30;
+    const hkVector4& v = *(const hkVector4*)&hkVector4Zero;
     CopyVectorWords(unk10, v);
     CopyVectorWords(unk20, v);
     CopyVectorWords(unk30, v);
@@ -25088,15 +25165,15 @@ static inline LocalM128 quadRsqrt(LocalM128 r)
     return _mm_mul_ps(he, _mm_sub_ps(DAT_010c71c0, ree));
 }
 
-struct Q_00cd9d10 {
+struct hkQuaternion_View18 { // src: XBOX_RETAIL_PDB 0x829b3d28 (old: Q_00cd9d10)
     LocalM128 q;
-    void ComputeValues_00cd9d10(const LocalM128* from, const LocalM128* to);
+    void hkQuaternion_setShortestRotation(const LocalM128* from, const LocalM128* to);
 };
 
 // Builds a quaternion from vectors from and to via their dot and cross products, with special cases for dot near 1 and near -1.
 // @fnv 0x00cd9d10
-// src: GUESS 0x00cd9d10 (confidence: low)
-void Q_00cd9d10::ComputeValues_00cd9d10(const LocalM128* from, const LocalM128* to)
+// src: XBOX_RETAIL_PDB 0x829b3d28
+void hkQuaternion_View18::hkQuaternion_setShortestRotation(const LocalM128* from, const LocalM128* to)
 {
     LocalM128 vf = *from;
     LocalM128 nzero = DAT_010c44d0;
@@ -25251,7 +25328,7 @@ struct S00ccaaf0_arg {
     float m_f10;
 };
 
-class S00ccaaf0_cls {
+class bhkTriangleShape_View9 { // src: XBOX_RETAIL_PDB 0x829a4490 (old: S00ccaaf0_cls)
 public:
     virtual void v00();
     virtual void v01();
@@ -25298,7 +25375,7 @@ public:
     virtual void v2a();
     virtual void v2b();
     virtual void v2c();
-    virtual FUN_00cca9c0_class* vb4(unsigned char* out);
+    virtual hkTriangleShapeCinfo* vb4(unsigned char* out);
     void bhkTriangleShape_CopyMembers(void* apDest, S00ccaaf0_arg* arCloneData);
 };
 
@@ -25307,10 +25384,10 @@ public:
 // pdb: bhkTriangleShape::CopyMembers | bhkTriangleShape.obj | retail, upstream name already matches, high
 // pdb params: apDest, arCloneData
 // pdb locals: fscale, cinfo
-void S00ccaaf0_cls::bhkTriangleShape_CopyMembers(void* apDest, S00ccaaf0_arg* arCloneData)
+void bhkTriangleShape_View9::bhkTriangleShape_CopyMembers(void* apDest, S00ccaaf0_arg* arCloneData)
 {
     unsigned int tmp;
-    FUN_00cca9c0_class* obj = vb4((unsigned char*)&tmp + 3);
+    hkTriangleShapeCinfo* obj = vb4((unsigned char*)&tmp + 3);
     float f = arCloneData->m_f10;
     if (f != 1.0f) {
         obj->hkTriangleShapeCinfo_Scale(f);
@@ -25355,7 +25432,7 @@ struct CC2B60Dst {
     unsigned char m_3d;
 };
 
-struct CC2F90Owner_SV {
+struct bhkSpringAction_View3 { // src: XBOX_RETAIL_PDB 0x8299b188 (confidence: medium) (old: CC2F90Owner_SV)
     int unk00;
     int unk04;
     CC2B60Src* m_pParentNode;
@@ -25368,7 +25445,7 @@ struct CC2F90Owner_SV {
 // Calls FUN_00c8a800 on pkChild, then if m_pParentNode is set copies three floats, two four-float vectors and two bytes from it into pkChild.
 // @fnv 0x00cc2b60
 // src: GUESS 0x00cc2b60 (confidence: medium)
-void CC2F90Owner_SV::CopyParentFieldsToChild(CC2B60Dst* pkChild)
+void bhkSpringAction_View3::CopyParentFieldsToChild(CC2B60Dst* pkChild)
 {
     bhkBinaryAction_CopyCinfo(pkChild);
     if (this && m_pParentNode)
@@ -25852,7 +25929,7 @@ struct TlsGuard_t_SV
 void __cdecl bhkSerializable_CloneCritLock();
 void __cdecl bhkSerializable_CloneCritUnlock();
 
-class FUN_00cceda0_cls
+class bhkConvexTransformShape_View9 // src: XBOX_RETAIL_PDB 0x829a8438 (old: FUN_00cceda0_cls)
 {
 public:
 
@@ -25910,18 +25987,18 @@ public:
     void* bhkConvexTransformShape_CreateClone(unsigned int arCloneData);
 };
 
-// Creates a new FUN_00cce990 object, initializes it via v0C4 with the given argument, and returns the pointer.
+// Creates a new bhkConvexTransformShape_View7 object, initializes it via v0C4 with the given argument, and returns the pointer.
 // @fnv 0x00cceda0
 // src: XBOX_PDB 0x00cceda0
 // pdb: bhkConvexTransformShape::CreateClone | bhkConvexTransformShape.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-void* FUN_00cceda0_cls::bhkConvexTransformShape_CreateClone(unsigned int arCloneData)
+void* bhkConvexTransformShape_View9::bhkConvexTransformShape_CreateClone(unsigned int arCloneData)
 {
     TlsGuard_t_SV guard;
     bhkSerializable_CloneCritLock();
-    FUN_00cce990* res = 0;
-    res = new FUN_00cce990();
+    bhkConvexTransformShape_View7* res = 0;
+    res = new bhkConvexTransformShape_View7();
     this->v0C4(res, arCloneData);
     bhkSerializable_CloneCritUnlock();
     return res;

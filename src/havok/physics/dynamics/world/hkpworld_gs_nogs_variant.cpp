@@ -25,22 +25,22 @@ struct FUN_00c98820_ArrayObject
     virtual void vf24(void* first, void* second, void* third, void* fourth, void* fifth);
 };
 
-struct FUN_00c98820_Class
+struct hkDebugDisplay_View13 // src: XBOX_RETAIL_PDB 0x829699c8 (old: FUN_00c98820_Class)
 {
     int m_00;
     int m_04;
     FUN_00c98820_ArrayObject** m_08;
     int m_0c;
 
-    void __thiscall ProcessEntries_00c98820(void* first, void* second, void* third, void* fourth, void* fifth);
+    void __thiscall hkDebugDisplay_displayRay(void* first, void* second, void* third, void* fourth, void* fifth);
 };
 
 // @fnv 0x00c98820
-// src: GUESS 0x00c98820 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829699c8
 // pdb: hkDebugDisplay::displayRay | hkDebugDisplay.obj | retail, object-file run extension, low
 // pdb params: start, direction, color, id, tag
 // pdb locals: end
-void __thiscall FUN_00c98820_Class::ProcessEntries_00c98820(void* first, void* second, void* third, void* fourth, void* fifth)
+void __thiscall hkDebugDisplay_View13::hkDebugDisplay_displayRay(void* first, void* second, void* third, void* fourth, void* fifth)
 {
     __m128 sum = _mm_add_ps(*(__m128*)second, *(__m128*)first);
 

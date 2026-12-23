@@ -2,7 +2,7 @@
 #include "../../../../include/StatsMenu.h"
 #include "../../../../include/Tile.h"
 // the CRT memset (0x00403d30), declared as able to throw as the original EH frame needs (windows.h declares memset nothrow)
-extern "C" void* __cdecl fnv_memset_00403d30(void*, int, unsigned int) throw(...);
+extern "C" void* __cdecl ourMemset(void*, int, unsigned int) throw(...);
 
 // @fnv 0x0071f660
 int StatsMenu::GetClass()
@@ -37,5 +37,5 @@ bool StatsMenu::SetTileFlashing(Tile* tile, unsigned int flashing)
 StatsMenu::BodyPartDisplay::BodyPartDisplay()
 {
     m_iBodyPartCount = 0;
-    fnv_memset_00403d30(m_auiBodyPartValues, -1, sizeof(m_auiBodyPartValues));
+    ourMemset(m_auiBodyPartValues, -1, sizeof(m_auiBodyPartValues));
 }

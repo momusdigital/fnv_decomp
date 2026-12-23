@@ -86,9 +86,9 @@ public:
     PacketCallLocal_00d59cc0* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(PacketCallLocal_00d59cc0* vector);
     void __thiscall SetQuaternionComponentsFromVector(const PacketCallLocal_00d59cc0* vector);
-    PacketCallLocal_00d59cc0& ComputeValue_00e531a0(int parameter);
-    PacketCallLocal_00d59cc0 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    PacketCallLocal_00d59cc0& hkaNURBS_Point_OperatorAddAssign(int parameter);
+    PacketCallLocal_00d59cc0 hkaNURBS_Point_OperatorAdd(int parameter);
+    void hkQuaternion_normalize_2();
 
     void operator=(const PacketCallLocal_00d59cc0& vector);
     float& operator()(int index);
@@ -160,14 +160,14 @@ void hkpConvexVerticesShape::GetFirstVertex(hkVector4& vertex) const
     out[3] = 0.0f;
 }
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(void*, void*, void*, float, int);
+void __cdecl hkAabbUtil_calcAabb_4(void*, void*, void*, float, int);
 
 // Calls FUN_00d26230 with this+0x20, this+0x30, the float at this+0x10 plus b, and c.
 // @fnv 0x00d591d0
 // pdb: bhkConvexVerticesShape::`scalar deleting destructor' | bhkConvexVerticesShape.obj | debug, object-file run extension, low
 void hkpConvexVerticesShape::CalculateAabb(const hkTransform& a, float afDelta, hkAabb& c) const
 {
-    hkAabbUtil_calcAabb_00d26230(
+    hkAabbUtil_calcAabb_4(
         const_cast<hkTransform*>(&a),
         reinterpret_cast<void*>(reinterpret_cast<char*>(const_cast<hkpConvexVerticesShape*>(this)) + 0x20),
         reinterpret_cast<void*>(reinterpret_cast<char*>(const_cast<hkpConvexVerticesShape*>(this)) + 0x30),
@@ -177,43 +177,44 @@ void hkpConvexVerticesShape::CalculateAabb(const hkTransform& a, float afDelta, 
 }
 
 struct RefObj { void RetainReference(); void removeReference(); };
-struct DDCC60World { void removeReference(); };
+struct hkpPhysicsContext_View5 { void removeReference(); };
 // Local fallback: shared hkpConvexVerticesShape lacks AssignReference and FUN_00d59f40.
-struct FUN_00d5a320 {
-    void ProcessEntries_00d59f40();
+struct hkpConvexVerticesShape_View2 { // src: XBOX_RETAIL_PDB 0x82a481b0 (old: FUN_00d5a320)
+    void sortPlanes();
     void AssignReference(RefObj* p, bool b);
 };
 // Releases the current reference at this+0x60, stores p there, and if b and p are set calls FUN_00d59f40.
 // @fnv 0x00d5a320
 // pdb: hkpConvexVerticesShape::setConnectivity | hkpConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: connect, sort
-void FUN_00d5a320::AssignReference(RefObj* apRef, bool b)
+void hkpConvexVerticesShape_View2::AssignReference(RefObj* apRef, bool b)
 {
     if (apRef) apRef->RetainReference();
-    if (*(DDCC60World**)((char*)this + 0x60)) (*(DDCC60World**)((char*)this + 0x60))->removeReference();
+    if (*(hkpPhysicsContext_View5**)((char*)this + 0x60)) (*(hkpPhysicsContext_View5**)((char*)this + 0x60))->removeReference();
     *(RefObj**)((char*)this + 0x60) = apRef;
-    if (b && apRef) ProcessEntries_00d59f40();
+    if (b && apRef) sortPlanes();
 }
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
 // Local fallback: shared shape has no explicit deleting-destructor wrapper.
-struct FUN_00d5a4e0_Base {
-    void FUN_00d59870();
+struct hkpConvexVerticesShape_View7 { // src: XBOX_RETAIL_PDB 0x82a47870 (old: FUN_00d5a4e0_Base)
+    void hkpConvexVerticesShape_Destructor();
 };
 
-struct FUN_00d5a4e0_StandIn : public FUN_00d5a4e0_Base {
+struct hkCharControllerShape_View : public hkpConvexVerticesShape_View7 { // src: XBOX_RETAIL_PDB 0x829b23e0 (old: FUN_00d5a4e0_StandIn)
     unsigned char m_auiShapeKeys[4];
     unsigned short m_iElementCount;
 
-    FUN_00d5a4e0_StandIn* FUN_00d5a4e0(unsigned char deleting);
+    hkCharControllerShape_View* ScalarDeletingDestructor(unsigned char deleting);
 };
 
 // @fnv 0x00d5a4e0
+// src: XBOX_RETAIL_PDB 0x829b23e0
 // pdb: hkCharControllerShape::`scalar deleting destructor' | bhkCharControllerShape.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00d5a4e0_StandIn* FUN_00d5a4e0_StandIn::FUN_00d5a4e0(unsigned char deleting) {
-    this->FUN_00d59870();
+hkCharControllerShape_View* hkCharControllerShape_View::ScalarDeletingDestructor(unsigned char deleting) {
+    this->hkpConvexVerticesShape_Destructor();
 
     if (deleting & 1) {
         hkMemoryRouter* router = _D1A0E0GetMemoryRouter();
@@ -477,7 +478,7 @@ static __forceinline void hkTransformPlaneEquations(const hkTransformq& t, const
     while (--i >= 0);
 }
 
-// Local fallback: shared shape lacks Transform, FUN_00d59200 and FUN_00d59900.
+// Local fallback: shared shape lacks Transform, hkpConvexVerticesShape_getOriginalVertices and FUN_00d59900.
 class hkpConvexVerticesShapeq : public hkpConvexShape
 {
 public:
@@ -497,7 +498,7 @@ public:
     int m_iPlaneCount;
     int m_planeCapacity;
 
-    void FUN_00d59200(hkArray<hkVector4q, hkArrayqPolicy>& vertices) const throw();
+    void hkpConvexVerticesShape_getOriginalVertices(hkArray<hkVector4q, hkArrayqPolicy>& vertices) const throw();
     void hkpConvexVerticesShape_copyVertexData(const float* vertices, int striding, int numVertices) throw();
     void Transform(const hkTransform& t);
 };
@@ -510,7 +511,7 @@ public:
 void hkpConvexVerticesShapeq::Transform(const hkTransform& t)
 {
     hkLocalArrayq<hkVector4q> vertices(GetNumCollisionSpheres());
-    FUN_00d59200(vertices);
+    hkpConvexVerticesShape_getOriginalVertices(vertices);
     hkTransformPoints(t, vertices.begin(), vertices.GetLogicalSize(), vertices.begin());
     hkpConvexVerticesShape_copyVertexData((const float*)vertices.begin(), sizeof(hkVector4q), vertices.GetLogicalSize());
     hkTransformPlaneEquations((const hkTransformq&)t, m_planeData, m_iPlaneCount, m_planeData);
@@ -556,7 +557,7 @@ struct ArrayD5A360Policy
     static __forceinline void assign(hkArrayBase<T>& self, const hkArrayBase<T>& other) { ArrayD5A360_assign(self, other); }
 };
 // Local fallback: shared shape lacks SetVertices and FUN_00d59f40.
-struct ConvexD5A360 {
+struct hkpConvexVerticesShape_View { // src: XBOX_RETAIL_PDB 0x82a481b0 (old: ConvexD5A360)
     int unk00;
     int unk04;
     int unk08;
@@ -580,7 +581,7 @@ struct ConvexD5A360 {
     int unk50;
     hkArray<Vector4D5A360, ArrayD5A360Policy> m_kVertices;
     int m_iConnectivity;
-    void ProcessEntries_00d59f40();
+    void sortPlanes();
     void SetVertices(const hkArray<Vector4D5A360, ArrayD5A360Policy>& kVertices);
 };
 
@@ -588,11 +589,11 @@ struct ConvexD5A360 {
 // @fnv 0x00d5a360
 // pdb: hkpConvexVerticesShape::setPlaneEquations | hkpConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: planes
-void ConvexD5A360::SetVertices(const hkArray<Vector4D5A360, ArrayD5A360Policy>& kVertices)
+void hkpConvexVerticesShape_View::SetVertices(const hkArray<Vector4D5A360, ArrayD5A360Policy>& kVertices)
 {
     m_kVertices = kVertices;
     if (m_iConnectivity)
-        ProcessEntries_00d59f40();
+        sortPlanes();
 }
 
 // @fnv 0x00d58d20
@@ -818,7 +819,7 @@ void MatchShape::hkpConvexVerticesShape_getSupportingVertexImpl(const MatchVecto
     supportingVertexOut.setInt24W(vertexId);
 }
 
-extern void* DAT_010d0fc4;
+extern void* hkpConvexVerticesShape_vftable; // src: EXE 0x010d0fc4 (old: DAT_010d0fc4)
 extern "C" void _ReadWriteBarrier();
 
 struct InputValues {
@@ -883,7 +884,7 @@ struct RefPart {
 struct ShapePart : RefPart {
     int userData;
     int type;
-    __forceinline ShapePart(int shapeType) { userData = 0; type = shapeType; m_ppVirtualMethodTable = &DAT_010d0fc4; }
+    __forceinline ShapePart(int shapeType) { userData = 0; type = shapeType; m_ppVirtualMethodTable = &hkpConvexVerticesShape_vftable; }
 };
 struct SpherePart : ShapePart {
     __forceinline SpherePart(int shapeType) : ShapePart(shapeType) {}
@@ -892,7 +893,7 @@ struct ConvexPart : SpherePart {
     float radius;
     __forceinline ConvexPart(int shapeType, float r) : SpherePart(shapeType) { radius = r; }
 };
-struct FUN_00d59bd0 : ConvexPart {
+struct hkpConvexVerticesShape_View6 : ConvexPart { // src: XBOX_RETAIL_PDB 0x82a47e48 (old: FUN_00d59bd0)
     int unk14;
     int unk18;
     int unk1C;
@@ -904,7 +905,7 @@ struct FUN_00d59bd0 : ConvexPart {
     ConstructedArray<Vector4D5A360> planes;
     int connectivity;
 
-    FUN_00d59bd0(
+    hkpConvexVerticesShape_View6(
         InputValues* input,
         const hkArray<Vector4D5A360, ArrayD5A360Policy>& source,
         float r);
@@ -912,9 +913,10 @@ struct FUN_00d59bd0 : ConvexPart {
 
 // Constructs the base with type 6 and radius r, copies source into planes, then calls FUN_00d59900 with input->x, input->z and input->y.
 // @fnv 0x00d59bd0
+// src: XBOX_RETAIL_PDB 0x82a47e48
 // pdb: hkpConvexVerticesShape::hkpConvexVerticesShape | hkpConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: radius
-FUN_00d59bd0::FUN_00d59bd0(InputValues* input, const hkArray<Vector4D5A360, ArrayD5A360Policy>& source, float r)
+hkpConvexVerticesShape_View6::hkpConvexVerticesShape_View6(InputValues* input, const hkArray<Vector4D5A360, ArrayD5A360Policy>& source, float r)
     : ConvexPart(6, r), convexPiece(0), connectivity(0)
 {
     ResizePlanes(planes, source);

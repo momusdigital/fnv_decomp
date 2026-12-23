@@ -9,6 +9,6 @@
 // pdb locals: iconstantFloat4Flags, iconstantMatrix4Flags, icurrentRegister
 void SpeedTreeLeafShaderConstantMapSetup::SpeedTreeShader_SetShaderConstants(NiD3DShaderConstantMap* apVertexConstantMap, int aiStartRegister)
 {
-    apVertexConstantMap->SetConstant("TreeData", 0x10000007, 0, aiStartRegister, 1, "", 16, 4, DAT_01200678, false);
-    apVertexConstantMap->SetConstant("WindMatrices", 0x10000009, 0, ++aiStartRegister, 16, "", 256, 4, DAT_01200688, false);
+    apVertexConstantMap->SetConstant("TreeData", 0x10000007, 0, aiStartRegister, 1, "", 16, 4, SpeedTreeShader_pShaderData, false);
+    apVertexConstantMap->SetConstant("WindMatrices", 0x10000009, 0, ++aiStartRegister, 16, "", 256, 4, SpeedTreeShader_pWindMatrices, false);
 }

@@ -33,7 +33,7 @@ inline hkpSingleShapeContainer::~hkpSingleShapeContainer()
 // AABB and projection overrides, SetTransform (0x00cf5950), and deletion helper.
 // Child at +0x14 and transform at +0x30 identify all former transform-shape views.
 
-extern const hkClass DAT_01268910;
+extern const hkClass hkpShapeClass; // src: XBOX_RETAIL_PDB 0x830fef90 (old: DAT_01268910)
 
 // @fnv 0x00cf58c0
 // pdb: hkpTransformShape::calcContentStatistics | hkpTransformShape.obj | retail, string-set bridge, high
@@ -41,7 +41,7 @@ extern const hkClass DAT_01268910;
 void hkpTransformShape::calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const throw()
 {
     collector->beginObject("ChildShape", m_childShape.m_childShape, 0);
-    hkReferencedObject::calcContentStatistics(collector, &DAT_01268910);
+    hkReferencedObject::calcContentStatistics(collector, &hkpShapeClass);
 }
 
 // @fnv 0x00cf58f0
@@ -81,8 +81,8 @@ hkpTransformShape* hkpTransformShape::DestroyAndMaybeFree(unsigned int flags) th
     return this;
 }
 
-extern int DAT_010cc41c;
-extern int DAT_010c6fd0;
+extern int hkpTransformShape_vftable; // src: EXE 0x010cc41c (old: DAT_010cc41c)
+extern int hkpSingleShapeContainer_vftable; // src: EXE 0x010c6fd0 (old: DAT_010c6fd0)
 
 // @fnv 0x00cf5990
 // pdb: hkpTransformShape::~hkpTransformShape | hkpTransformShape.obj | debug, object-file run extension, low
@@ -91,8 +91,8 @@ int hkpTransformShape::Initialize(hkpShape* child, const hkTransform& transform)
     m_referenceCount = 1;
     m_userData = 0;
     *reinterpret_cast<unsigned int*>(&m_type) = 15;
-    *reinterpret_cast<void**>(this) = &DAT_010cc41c;
-    *reinterpret_cast<void**>(&m_childShape) = &DAT_010c6fd0;
+    *reinterpret_cast<void**>(this) = &hkpTransformShape_vftable;
+    *reinterpret_cast<void**>(&m_childShape) = &hkpSingleShapeContainer_vftable;
     m_childShape.m_childShape = child;
     child->addReference();
     SetTransform(transform);

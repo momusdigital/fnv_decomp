@@ -9,7 +9,7 @@ public:
     ExtraTimeLeft(float time);
 
     bool Compare(BSExtraData* extra) override;
-    bool Compare_00431ef0(BSExtraData* extra);
+    bool ExtraTimeLeft_Compare(BSExtraData* extra);
 
     float fTime;
 };

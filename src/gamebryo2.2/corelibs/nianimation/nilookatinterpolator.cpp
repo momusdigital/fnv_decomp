@@ -11,22 +11,23 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp
 
-extern "C" void* g_011f3f90;
+extern "C" void* NiLookAtInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831055a8 (old: g_011f3f90)
 
 // @fnv 0x00a4be10
 const NiRTTI* NiLookAtInterpolator::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011f3f90;
+    return (const NiRTTI*)&NiLookAtInterpolator_ms_RTTI;
 }
 
-extern "C" void __cdecl FUN_00a4be20();
+extern "C" void __cdecl NiLookAtInterpolator_Destructor();
 extern "C" void __cdecl __Dummy_00b6fef0(void* p, unsigned int flags);
 
 // @fnv 0x00a4c5c0
+// src: XBOX_RETAIL_PDB 0x82bb7e00
 // pdb: NiLookAtInterpolator::`scalar deleting destructor' | NiLookAtInterpolator.obj | retail, object-file gap fill, high
-void* __thiscall NiLookAtInterpolator::FUN_00a4c5c0(unsigned int flags)
+void* __thiscall NiLookAtInterpolator::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a4be20();
+    NiLookAtInterpolator_Destructor();
     if (flags & 1)
     {
         __Dummy_00b6fef0(this, 0x44);
@@ -218,7 +219,7 @@ void __thiscall NiLookAtInterpolator::GetItemsRange(float* fBeginKeyTime, float*
 
 extern "C" void* g_0109b220;
 extern "C" void* g_011f49e0;
-void* __cdecl FUN_00a5b690(void* p);
+void* __cdecl NiGlobalStringTable_AddString(void* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* pTarget);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* pTarget);
 
@@ -230,15 +231,16 @@ struct RegObj
 };
 
 // @fnv 0x00a4bae0
+// src: XBOX_RETAIL_PDB 0x82bb7048
 // pdb: NiLookAtInterpolator::SetUpDependencies | NiLookAtInterpolator.obj | retail, object-file gap fill, high
 // pdb locals: pcName
-bool __fastcall ResolveLookAtName(NiLookAtInterpolator* self)
+bool __fastcall NiLookAtInterpolator_SetUpDependencies(NiLookAtInterpolator* self)
 {
     RegObj* pRegObj = (RegObj*)self->m_pkLookAt;
     void* p = pRegObj->m_08;
     if (p != 0)
     {
-        char* pNewHandle = (char*)FUN_00a5b690(p);
+        char* pNewHandle = (char*)NiGlobalStringTable_AddString(p);
         long(__stdcall * pfnDecrement)(volatile long*) = InterlockedDecrement;
         if (self->m_kLookAtName.m_kHandle != pNewHandle)
         {
@@ -280,7 +282,7 @@ struct A4BC40Transform
 };
 
 // The shared interpolator lacks the IsEqual override at 0x00ba87d0.
-class A4BC40Base
+class BSAnimNotes_View // src: XBOX_DEBUG_PDB 0x83898d98 (old: A4BC40Base)
 {
   public:
     bool BaseIsEqual(NiObject* apObject);
@@ -293,7 +295,7 @@ class A4BC40Base
 bool NiLookAtInterpolator::IsEqual(NiObject* apObject) const
 {
     NiObject* pkObject = apObject;
-    if (!((A4BC40Base*)this)->BaseIsEqual(pkObject))
+    if (!((BSAnimNotes_View*)this)->BaseIsEqual(pkObject))
         return false;
 
     const NiLookAtInterpolator* pkData = (const NiLookAtInterpolator*)pkObject;
@@ -328,11 +330,11 @@ NiObject* NiLookAtInterpolator::MakeClone(CloningProcess& kCloning)
 {
     NiLookAtInterpolator* allocated = static_cast<NiLookAtInterpolator*>(NiLookAtInterpolator::operator new(0x44));
     NiLookAtInterpolator* node = allocated ? ::new (allocated) NiLookAtInterpolator(0, 0, 0) : 0;
-    CopyMembers_00a4c4b0(node, kCloning);
+    NiLookAtInterpolator_CopyMembers(node, kCloning);
     return node;
 }
 
-struct Arg_b9286
+struct NiTArray_View9 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: Arg_b9286)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -340,14 +342,14 @@ struct Arg_b9286
     unsigned short m0a;
     unsigned short m0c;
     unsigned short m0e;
-    void __thiscall FUN_0096ad30(unsigned int n);
+    void __thiscall NiTArray_SetSize_2(unsigned int n);
     void __thiscall FUN_0096ae90(unsigned int n, void** out);
 };
 
 struct Holder_b9286
 {
-    void __thiscall NiQuatTransform_GetViewerStrings(Arg_b9286* a);
-    void __thiscall NiInterpolator_GetViewerStrings(Arg_b9286* a);
+    void __thiscall NiQuatTransform_GetViewerStrings(NiTArray_View9* a);
+    void __thiscall NiInterpolator_GetViewerStrings(NiTArray_View9* a);
 };
 
 struct Obj_b9286
@@ -376,12 +378,12 @@ struct Obj_b9286
     virtual void v21();
     virtual void v22();
     virtual void v23();
-    virtual void Visit(Arg_b9286* a);
+    virtual void Visit(NiTArray_View9* a);
 };
 
-extern "C" void* g_011f3f90;
+extern "C" void* NiLookAtInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831055a8 (old: g_011f3f90)
 extern "C" void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
-extern "C" void* __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, void* pvValue);
+extern "C" void* __cdecl NiGetViewerString_10(const char* pcPrefix, void* pvValue);
 
 // @fnv 0x00a4c780
 // pdb: NiLookAtInterpolator::GetViewerStrings | NiLookAtInterpolator.obj | retail, string-set bridge, high
@@ -389,22 +391,22 @@ extern "C" void* __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, void* 
 // pdb locals: ui
 void NiLookAtInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
-    Arg_b9286* a = (Arg_b9286*)pkStrings;
+    NiTArray_View9* a = (NiTArray_View9*)pkStrings;
     ((Holder_b9286*)this)->NiInterpolator_GetViewerStrings(a);
-    void* p = NiViewerStrings_NiGetViewerString_Title(g_011f3f90);
+    void* p = NiViewerStrings_NiGetViewerString_Title(NiLookAtInterpolator_ms_RTTI);
     unsigned int b = a->m0a;
     unsigned int c = a->m08;
     if (b >= c)
     {
-        a->FUN_0096ad30((unsigned int)a->m0e + b);
+        a->NiTArray_SetSize_2((unsigned int)a->m0e + b);
     }
     a->FUN_0096ae90(b, &p);
-    p = NiGetViewerString_00a7d5a0("m_pkLookAt", m_pkLookAt);
+    p = NiGetViewerString_10("m_pkLookAt", m_pkLookAt);
     b = a->m0a;
     c = a->m08;
     if (b >= c)
     {
-        a->FUN_0096ad30((unsigned int)a->m0e + b);
+        a->NiTArray_SetSize_2((unsigned int)a->m0e + b);
     }
     a->FUN_0096ae90(b, &p);
     reinterpret_cast<Holder_b9286*>(&m_kTransformValue)->NiQuatTransform_GetViewerStrings(a);
@@ -787,15 +789,15 @@ struct LookVector
     {
         return LookVector(y * v.GetZ() - z * v.GetY(), z * v.GetX() - x * v.GetZ(), x * v.GetY() - y * v.GetX());
     }
-    __declspec(noalias) void Unitize_004a0c10();
+    __declspec(noalias) void NiPoint3_Unitize_2();
 };
 struct LookMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    LookVector FUN_004b4500(const LookVector&) const;
-    LookMatrix FUN_00a588a0(const LookMatrix&) const;
-    LookMatrix FUN_0043f8d0(const LookMatrix&) const;
-    void FUN_004a0c90(float);
+    LookVector NiMatrix3_OperatorMultiply_2(const LookVector&) const;
+    LookMatrix NiMatrix3_TransposeTimes(const LookMatrix&) const;
+    LookMatrix NiMatrix3_OperatorMultiply(const LookMatrix&) const;
+    void NiMatrix3_MakeZRotation(float);
     void Identity()
     {
         m00 = 1.0f;
@@ -830,7 +832,7 @@ struct LookMatrix
 struct LookQuaternion
 {
     float w, x, y, z;
-    void FUN_00a6df40(const LookMatrix&);
+    void NiQuaternion_FromRotation(const LookMatrix&);
 };
 struct LookTransform
 {
@@ -873,8 +875,8 @@ struct LookNode
     LookVector worldPosition;
     float worldScale;
 };
-extern const LookMatrix DAT_011a9448;
-extern const LookVector DAT_011a9478, DAT_011a9484;
+extern const LookMatrix NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
+extern const LookVector NiPoint3_UNIT_Y, NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
 
 inline void NiQuatTransform::MakeInvalid()
 {
@@ -923,11 +925,11 @@ bool NiLookAtInterpolator::UpdateTransform(float fTime, NiObjectNET* pkInterpTar
     {
         mParentRotation = parent->worldRotation;
         float parentScale = parent->worldScale;
-        worldPosition = parent->worldPosition + mParentRotation.FUN_004b4500(localPosition) * parentScale;
+        worldPosition = parent->worldPosition + mParentRotation.NiMatrix3_OperatorMultiply_2(localPosition) * parentScale;
     }
     else
     {
-        mParentRotation = DAT_011a9448;
+        mParentRotation = NiMatrix3_IDENTITY;
         worldPosition = localPosition;
     }
     LookVector vDirection = vTargetPosition - worldPosition;
@@ -936,22 +938,22 @@ bool NiLookAtInterpolator::UpdateTransform(float fTime, NiObjectNET* pkInterpTar
         rotation.Identity();
     else
     {
-        vDirection.Unitize_004a0c10();
+        vDirection.NiPoint3_Unitize_2();
         LookVector vUp;
         float projection;
         if ((vDirection.z < DAT_01098c00 && vDirection.z > DAT_01098bf8) ||
             (vDirection.z > DAT_01098bf0 && vDirection.z < DAT_01098be8))
         {
-            vUp = DAT_011a9478;
+            vUp = NiPoint3_UNIT_Y;
             projection = vDirection.y;
         }
         else
         {
-            vUp = DAT_011a9484;
+            vUp = NiPoint3_UNIT_Z;
             projection = vDirection.z;
         }
         vUp -= vDirection * projection;
-        vUp.Unitize_004a0c10();
+        vUp.NiPoint3_Unitize_2();
         if (!bool(m_uFlags & 1))
             vDirection = -vDirection;
 
@@ -975,7 +977,7 @@ bool NiLookAtInterpolator::UpdateTransform(float fTime, NiObjectNET* pkInterpTar
             rotation.Column2(vDirection);
             break;
         }
-        rotation = mParentRotation.FUN_00a588a0(rotation);
+        rotation = mParentRotation.NiMatrix3_TransposeTimes(rotation);
         if (m_aspInterpolators[1])
         {
             float angle;
@@ -985,12 +987,12 @@ bool NiLookAtInterpolator::UpdateTransform(float fTime, NiObjectNET* pkInterpTar
                 return false;
             }
             LookMatrix mRollRotation;
-            mRollRotation.FUN_004a0c90(-angle);
-            rotation = rotation.FUN_0043f8d0(mRollRotation);
+            mRollRotation.NiMatrix3_MakeZRotation(-angle);
+            rotation = rotation.NiMatrix3_OperatorMultiply(mRollRotation);
         }
     }
     LookQuaternion qRotation;
-    qRotation.FUN_00a6df40(rotation);
+    qRotation.NiQuaternion_FromRotation(rotation);
     (LookQuaternion&)m_kTransformValue.m_kRotate = qRotation;
     _ReadWriteBarrier();
     if (m_aspInterpolators[2])
@@ -1017,19 +1019,19 @@ namespace fnv_00a4c4b0 {
 extern char* DAT_011f49e0;
 extern char* DAT_0109b220;
 
-struct S_00a4c4b0_Ref
+struct NiObject_View23 // src: XBOX_RETAIL_PDB 0x82beb5f0 (old: S_00a4c4b0_Ref)
 {
     virtual void vf0();
     virtual void vf1();
     long m_refs;
-    S_00a4c4b0_Ref* FUN_00a5d680();
+    NiObject_View23* NiObject_Clone_2();
 };
 struct S_00a4c4b0_Ptr
 {
-    S_00a4c4b0_Ref* m_p;
-    S_00a4c4b0_Ptr& operator=(S_00a4c4b0_Ref* p)
+    NiObject_View23* m_p;
+    S_00a4c4b0_Ptr& operator=(NiObject_View23* p)
     {
-        S_00a4c4b0_Ref* old = m_p;
+        NiObject_View23* old = m_p;
         if (old != p)
         {
             if (old)
@@ -1071,11 +1073,11 @@ struct S_00a4c4b0_Xform
 using namespace fnv_00a4c4b0;
 
 // @fnv 0x00a4c4b0
-// src: XBOX_PDB 0x00a4c4b0
+// src: XBOX_RETAIL_PDB 0x82bb7ce8 (was XBOX_PDB)
 // pdb: NiLookAtInterpolator::CopyMembers | NiLookAtInterpolator.obj | retail, object-file gap fill, high
 // pdb params: pkDest, kCloning
 // pdb locals: ui
-void __thiscall NiLookAtInterpolator::CopyMembers_00a4c4b0(NiLookAtInterpolator* pkDest, CloningProcess& kCloning)
+void __thiscall NiLookAtInterpolator::NiLookAtInterpolator_CopyMembers(NiLookAtInterpolator* pkDest, CloningProcess& kCloning)
 {
     ((NiObject*)this)->CopyMemberData(pkDest, kCloning);
     unsigned int f = m_uFlags;
@@ -1100,7 +1102,7 @@ void __thiscall NiLookAtInterpolator::CopyMembers_00a4c4b0(NiLookAtInterpolator*
     for (int i = 0; i < 3; i++)
     {
         if (m_aspInterpolators[i])
-            ((S_00a4c4b0_Ptr*)pkDest->m_aspInterpolators)[i] = ((S_00a4c4b0_Ref*)m_aspInterpolators[i])->FUN_00a5d680();
+            ((S_00a4c4b0_Ptr*)pkDest->m_aspInterpolators)[i] = ((NiObject_View23*)m_aspInterpolators[i])->NiObject_Clone_2();
     }
 }
 

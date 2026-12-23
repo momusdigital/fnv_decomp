@@ -18,14 +18,14 @@ public:
                             hkpCdBodyPairCollector& collector);
     virtual void vf04();
     virtual void vf05();
-    virtual void ProcessEntries_00d434e0(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+    virtual void hkpSymmetricAgentLinearCast_processCollision_7(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
                             const GskAgentInput& input, Output& output);
     virtual void vf07();
     virtual void vf08();
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
 
     hkpSymmetricAgent(void* a, void* b, void* c, void* d);

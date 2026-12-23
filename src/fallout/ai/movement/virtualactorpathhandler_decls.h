@@ -33,16 +33,16 @@ class AIThreadManager
 class UseDoorCalls
 {
   public:
-    void QueueActorLocationTask();
+    void TaskQueueInterface_QueueActorSetPosition();
     void QueueActorTask();
     void SetLocationOnReference(NiPoint3&);
-    void* FUN_005c3420();
+    void* PathingLocation_GetLocation();
     void* SubtractIntoVector(void*, void*);
     float GetSquaredXYLength();
 };
 
-void* __stdcall FUN_004537b0(Actor*);
-void* __stdcall FUN_004537b0(Actor*, NiPoint3&);
+void* __stdcall TaskQueueInterface_GetInstance(Actor*);
+void* __stdcall TaskQueueInterface_GetInstance(Actor*, NiPoint3&);
 
 class EditorIDDispatch
 {

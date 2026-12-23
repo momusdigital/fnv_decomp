@@ -16,12 +16,12 @@ struct S_c7a410_A
     int unk08;
     int unk0c;
 };
-struct S_c7a410_B
+struct hkRotation_View9 // src: XBOX_RETAIL_PDB 0x82987010 (old: S_c7a410_B)
 {
     void hkRotation_set(const void* p);
     __m128 r[3];
 };
-struct S_c7a410_C
+struct hkQuaternion_View22 // src: XBOX_DEBUG_PDB 0x832ae350 (old: S_c7a410_C)
 {
     void setMul(const void* p, S_c7a410_A* a);
     int unk00;
@@ -29,9 +29,9 @@ struct S_c7a410_C
     int unk08;
     int unk0c;
 };
-struct S_c7a410_D
+struct hkQuaternion_View10 // src: XBOX_DEBUG_PDB 0x832d41a8 (old: S_c7a410_D)
 {
-    void hkQuaternion_setInverseMul(S_c7a410_A* b, S_c7a410_C* c);
+    void hkQuaternion_setInverseMul(S_c7a410_A* b, hkQuaternion_View22* c);
     void hkQuaternion_decomposeRestAxis(const S_c7a410_Vec* v, const void* o, float* out);
     int unk00;
     int unk04;
@@ -51,7 +51,7 @@ struct S_c7a410_Node
     virtual void v7();
     virtual int GetType();
     S_c7a410_Node* hkpMalleableConstraintData_getWrappedConstraintData();
-    void hkpRagdollConstraintData_setTarget(S_c7a410_B* t);
+    void hkpRagdollConstraintData_setTarget(hkRotation_View9* t);
 };
 struct S_c7a410_Item
 {
@@ -110,7 +110,7 @@ void bhkRagdollController_bhkRagdollPoweredConstraintController_driveToPose(S_c7
         switch (p->GetType())
         {
         case 7: {
-            S_c7a410_B tTransform;
+            hkRotation_View9 tTransform;
             tTransform.hkRotation_set(desiredPose + 0x10 + iIndex * 0x30);
             p->hkpRagdollConstraintData_setTarget(&tTransform);
             break;
@@ -120,9 +120,9 @@ void bhkRagdollController_bhkRagdollPoweredConstraintController_driveToPose(S_c7
             a.FUN_00cb26e0((char*)p + 0x20);
             S_c7a410_A b;
             b.FUN_00cb26e0((char*)p + 0x60);
-            S_c7a410_C c;
+            hkQuaternion_View22 c;
             c.setMul(desiredPose + 0x10 + iIndex * 0x30, &a);
-            S_c7a410_D d;
+            hkQuaternion_View10 d;
             d.hkQuaternion_setInverseMul(&b, &c);
             S_c7a410_Vec v;
             _mm_store_ps(&v.x, _mm_setr_ps(DAT_01012068, DAT_01011d78, DAT_01011d78, DAT_01011d78));

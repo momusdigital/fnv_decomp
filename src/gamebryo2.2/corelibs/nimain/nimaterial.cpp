@@ -109,25 +109,26 @@ found:
     }
 }
 
-struct FUN_00a8f950;
+struct NiMaterial_View2;
 
 struct ObjectRegistry
 {
-    void Register(NiFixedString* name, FUN_00a8f950* object) throw();
+    void Register(NiFixedString* name, NiMaterial_View2* object) throw();
 };
 
 extern ObjectRegistry* g_pObjectRegistry;
 
-struct FUN_00a8f950 : NiRefObject
+struct NiMaterial_View2 : NiRefObject // src: EXE 0x0109f73c (old: FUN_00a8f950)
 {
     NiFixedString m_name;
-    FUN_00a8f950(const NiFixedString& name);
-    virtual ~FUN_00a8f950();
+    NiMaterial_View2(const NiFixedString& name);
+    virtual ~NiMaterial_View2();
 };
 
 // Constructs a NiRefObject-derived object holding a copy of name and registers it with g_pObjectRegistry.
 // @fnv 0x00a8f950
-FUN_00a8f950::FUN_00a8f950(const NiFixedString& name) : m_name(name)
+// src: XBOX_RETAIL_PDB 0x82c1f000 (confidence: medium)
+NiMaterial_View2::NiMaterial_View2(const NiFixedString& name) : m_name(name)
 {
     g_pObjectRegistry->Register(&m_name, this);
 }
@@ -142,34 +143,35 @@ namespace a8f9 {
 extern RegistryA8F9* DAT_011f5e34;
 }
 
-class NamedA8F9 : public NiRefObject
+class NiMaterial_View3 : public NiRefObject // src: EXE 0x0109f73c (old: NamedA8F9)
 {
   public:
-    virtual ~NamedA8F9()
+    virtual ~NiMaterial_View3()
     {
         a8f9::DAT_011f5e34->NiTStringPointerMap_NiAVObject_RemoveAt(m_kName);
     }
 
     NiFixedString m_kName;
 
-    NamedA8F9* FUN_00a8f9b0(unsigned int uiFlags);
+    NiMaterial_View3* ScalarDeletingDestructor(unsigned int uiFlags);
 };
 
 // Calls the destructor and, when uiFlags has bit 0 set, frees the object via operator delete, then returns this.
 // @fnv 0x00a8f9b0
-NamedA8F9* NamedA8F9::FUN_00a8f9b0(unsigned int uiFlags)
+// src: XBOX_RETAIL_PDB 0x82c1f0d0 (confidence: medium)
+NiMaterial_View3* NiMaterial_View3::ScalarDeletingDestructor(unsigned int uiFlags)
 {
-    this->NamedA8F9::~NamedA8F9();
+    this->NiMaterial_View3::~NiMaterial_View3();
     if (uiFlags & 1)
-        NamedA8F9::operator delete(this, sizeof(NamedA8F9));
+        NiMaterial_View3::operator delete(this, sizeof(NiMaterial_View3));
     return this;
 }
 
-struct A8F910MemoryManager
+struct MemoryManager_View10 // src: XBOX_RETAIL_PDB 0x82219368 (old: A8F910MemoryManager)
 {
     void Deallocate(void* apMem);
 };
-extern A8F910MemoryManager g_A8F910MemoryManager;
+extern MemoryManager_View10 g_A8F910MemoryManager;
 
 extern "C" void __cdecl A8F910NiFree(void* pvMem);
 
@@ -213,16 +215,16 @@ struct ArrayStandIn
 };
 
 extern "C" ArrayStandIn DAT_011ac040;
-extern "C" CRITICAL_SECTION DAT_011f600c;
+extern "C" CRITICAL_SECTION NiMetricsLayer_ms_kMutex; // src: XBOX_RETAIL_PDB 0x83107708 (confidence: medium) (old: DAT_011f600c)
 
-// Locks DAT_011f600c, nulls every element of DAT_011ac040, resets its size to zero, and unlocks.
+// Locks NiMetricsLayer_ms_kMutex, nulls every element of DAT_011ac040, resets its size to zero, and unlocks.
 // @fnv 0x00a9bb60
 // src: GAMEBRYO_LIB 0x00a9bb60
 // pdb: NiMetricsLayer::_SDMShutdown | NiMetricsLayer.obj | retail, upstream name already matches, high
 // pdb locals: i
 void __cdecl NiMetricsLayer__SDMShutdown()
 {
-    EnterCriticalSection(&DAT_011f600c);
+    EnterCriticalSection(&NiMetricsLayer_ms_kMutex);
     unsigned int uiIndex = 0;
     if (uiIndex < DAT_011ac040.m_usSize)
     {
@@ -238,5 +240,5 @@ void __cdecl NiMetricsLayer__SDMShutdown()
 
     DAT_011ac040.SetSize(0);
 
-    LeaveCriticalSection(&DAT_011f600c);
+    LeaveCriticalSection(&NiMetricsLayer_ms_kMutex);
 }

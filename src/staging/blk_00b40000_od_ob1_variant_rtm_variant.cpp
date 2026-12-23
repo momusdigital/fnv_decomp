@@ -28,21 +28,21 @@ struct FUN_00b40800_t
     int pad;
     char GetNextChar();
 };
-extern int DAT_010a58fc;
+extern int CBillboardLeaf_vftable; // src: EXE 0x010a58fc (old: DAT_010a58fc)
 extern float DAT_01016248;
-struct FUN_00b40850
+struct SIdvWindInfo // src: XBOX_RETAIL_PDB 0x82846270 (old: FUN_00b40850)
 {
     float unk00;
     float unk04;
     float unk08;
     NiPoint3 unk0C;
     float unk18;
-    FUN_00b40850();
+    SIdvWindInfo();
 };
 extern float DAT_0107d9a0;
 extern float DAT_01016410;
 extern float DAT_0101b268;
-class FUN_00b40a60_cls
+class SIdvTreeInfo // src: XBOX_DEBUG_PDB 0x8309f290 (old: FUN_00b40a60_cls)
 {
   public:
     unsigned int m_00;
@@ -60,7 +60,7 @@ class FUN_00b40a60_cls
     unsigned int m_30;
 
     void InitBase(int a, int b);
-    FUN_00b40a60_cls* InitializeFields_00b40a60();
+    SIdvTreeInfo* SIdvTreeInfo_Constructor();
 };
 struct FUN_00b40a60_loc
 {
@@ -181,7 +181,7 @@ struct FnvScratch
     unsigned int unk8c;
 };
 // The allocator the original calls with (count, 0); it hands out count * 8 bytes.
-void* Runtime_UpdateState_00b42df0(unsigned int count, void* allocator);
+void* std__Allocate_17(unsigned int count, void* allocator);
 // The out-of-range reporter the original calls when the count is too large.
 void BxLengthError_Thunk();
 struct FUN_00b42be0_cls
@@ -190,7 +190,7 @@ struct FUN_00b42be0_cls
     unsigned int m_04;
     unsigned int m_08;
 
-    FUN_00b42be0_cls* InitializeFields_00b42be0(FUN_00b42be0_cls* src);
+    FUN_00b42be0_cls* std__Vb_reference_Constructor(FUN_00b42be0_cls* src);
 };
 class FUN_00b420a0_cls
 {
@@ -199,7 +199,7 @@ class FUN_00b420a0_cls
     int CompareAndGetDelta(FUN_00b42980 const& arg);
 };
 void* operator new(unsigned int);
-extern char DAT_010176f8[];
+extern char std_bad_alloc_vftable[]; // src: EXE 0x010176f8 (old: DAT_010176f8)
 extern char DAT_01140ef8[];
 struct FnvThrowObj
 {
@@ -209,7 +209,7 @@ struct FnvThrowObj
 
     void FUN_00ec78f1(int* value);
 };
-void* __cdecl Runtime_UpdateState_00b42df0(unsigned int count, void* allocator);
+void* __cdecl std__Allocate_17(unsigned int count, void* allocator);
 struct Elem8StandIn
 {
     unsigned int unk00;
@@ -243,7 +243,7 @@ struct VecIter8StandIn
     {
         return m_aux ? m_aux->Getcont() : 0;
     }
-    VecIter8StandIn& ProcessAndReturnValue_00b42ce0(int off);
+    VecIter8StandIn& std__Vector_const_iterator_OperatorAddAssign_26(int off);
 };
 struct E8
 {
@@ -256,7 +256,7 @@ struct Tag1
 struct Tag2
 {
 };
-extern "C" void Object_CopyElementRange_00b42f40(E8* p, unsigned n, const E8& v, void* al, Tag1 c, Tag2 r);
+extern "C" void std__Uninit_fill_n_23(E8* p, unsigned n, const E8& v, void* al, Tag1 c, Tag2 r);
 inline Tag1 Ptr_cat(E8*&, E8*&)
 {
     Tag1 c;
@@ -264,7 +264,7 @@ inline Tag1 Ptr_cat(E8*&, E8*&)
 }
 inline void ufn(E8* f, unsigned n, const E8& v, char (&al)[4])
 {
-    Object_CopyElementRange_00b42f40(f, n, v, &al, Ptr_cat(f, f), Tag2());
+    std__Uninit_fill_n_23(f, n, v, &al, Ptr_cat(f, f), Tag2());
 }
 struct CIt8
 {
@@ -300,8 +300,8 @@ struct V8
     {
         return It8(last, this);
     }
-    CIt8 UpdateState_00b41b50(CIt8 w, const E8& v);
-    void UpdateState_00b417b0(const E8& v);
+    CIt8 std_vector_insert_21(CIt8 w, const E8& v);
+    void std_vector_push_back_18(const E8& v);
 };
 inline void Pad()
 {
@@ -315,11 +315,11 @@ inline It8::It8(E8* p, V8* v)
     cont = v->proxy;
     ptr = p;
 }
-struct Sub_b40000
+struct CIdvBezierSpline_View10 // src: XBOX_RETAIL_PDB 0x82843a20 (old: Sub_b40000)
 {
-    ~Sub_b40000();
+    ~CIdvBezierSpline_View10();
 };
-struct FUN_00b40000_class
+struct SIdvBranchInfo_View4 // src: XBOX_DEBUG_PDB 0x830a0988 (old: FUN_00b40000_class)
 {
     int unk00;
     int unk04;
@@ -349,8 +349,8 @@ struct FUN_00b40000_class
     int unk64;
     int unk68;
     int unk6C;
-    Sub_b40000* m_pSub;
-    void SIdvBranchInfo_SetAngleProfile(Sub_b40000* pSpline);
+    CIdvBezierSpline_View10* m_pSub;
+    void SIdvBranchInfo_SetAngleProfile(CIdvBezierSpline_View10* pSpline);
 };
 // VC9 (Dinkumware, _SECURE_SCL=1) vector / vector<bool> subset, transcribed
 // into namespace stl so the checker can compile it without <vector>.
@@ -1116,7 +1116,7 @@ struct Matcher
 {
     stl::vector<MatchPair> m_pairs;
     float limit;
-    void ProcessEntries_00b41110(stl::vector<MatchNode*> nodes);
+    void CLeafLodEngine_FindPairs(stl::vector<MatchNode*> nodes);
 };
 void __cdecl operator delete(void*) throw();
 struct VbAux
@@ -1199,7 +1199,7 @@ struct VbWords : VbVal<unsigned int, VbAlloc<unsigned int> >
         DestroyRange(a, b, this->alval);
     }
 // src: GUESS 0x00b17f50 (confidence: low)
-    void UpdateState_00b17f50()
+    void std_vector__Tidy_12()
     {
         if (first != 0)
         {
@@ -1210,7 +1210,7 @@ struct VbWords : VbVal<unsigned int, VbAlloc<unsigned int> >
     }
     ~VbWords()
     {
-        UpdateState_00b17f50();
+        std_vector__Tidy_12();
     }
 };
 struct FUN_00b419c0 : VbBaseAlloc<VbAlloc<bool> >
@@ -1237,11 +1237,11 @@ inline CatQ_aceeb0 PtrCat_aceeb0(ElQ_aceeb0*&, ElQ_aceeb0*&)
     CatQ_aceeb0 c;
     return c;
 }
-void __cdecl Runtime_ProcessEntries_00ac20d0(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al, CatQ_aceeb0,
+void __cdecl std__Uninit_fill_n_5(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al, CatQ_aceeb0,
                           TagQ_aceeb0);
 inline void UFillN_aceeb0(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al)
 {
-    Runtime_ProcessEntries_00ac20d0(_First, _Count, _Val, _Al, PtrCat_aceeb0(_First, _First), TagQ_aceeb0());
+    std__Uninit_fill_n_5(_First, _Count, _Val, _Al, PtrCat_aceeb0(_First, _First), TagQ_aceeb0());
 }
 struct VecQ_aceeb0;
 inline void Dead2_q()
@@ -1263,7 +1263,7 @@ struct CItQ_aceeb0
     {
         return _Myaux == r._Myaux;
     }
-    CItQ_aceeb0& ProcessAndReturnValue_00b42ce0(int _Off);
+    CItQ_aceeb0& std__Vector_const_iterator_OperatorAddAssign_26(int _Off);
     int operator-(const CItQ_aceeb0& _Right) const
     {
         if (!(_Has() && _Same(_Right)))
@@ -1279,7 +1279,7 @@ struct ItQ_aceeb0 : CItQ_aceeb0
     {}
     ItQ_aceeb0& operator+=(int _Off)
     {
-        ProcessAndReturnValue_00b42ce0(_Off);
+        std__Vector_const_iterator_OperatorAddAssign_26(_Off);
         return *this;
     }
     ItQ_aceeb0 operator+(int _Off) const
@@ -1310,7 +1310,7 @@ struct VecQ_aceeb0
     {
         return ItQ_aceeb0(_Myfirst, this);
     }
-    void InsertFilledElements_00b42180(CItQ_aceeb0 _Where, unsigned int _Count, const ElQ_aceeb0& _Val);
+    void std_vector__Insert_n_33(CItQ_aceeb0 _Where, unsigned int _Count, const ElQ_aceeb0& _Val);
     ItQ_aceeb0 end()
     {
         return ItQ_aceeb0(_Mylast, this);
@@ -1320,7 +1320,7 @@ struct VecQ_aceeb0
         UFillN_aceeb0(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_aceeb0 UpdateState_00b41b50(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val);
+    ItQ_aceeb0 std_vector_insert_21(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val);
 };
 inline CItQ_aceeb0::CItQ_aceeb0(ElQ_aceeb0* _Ptr, const VecQ_aceeb0* _Pvector) : _Myaux(0)
 {
@@ -1372,7 +1372,7 @@ struct VectorX41D40 : public ContainerBaseAuxX41D40
 class FUN_00b41d40_It : public IteratorBaseAuxX41D40
 {
   public:
-    FUN_00b41d40_It& ProcessAndReturnValue_00b41d40();
+    FUN_00b41d40_It& std__Vector_const_iterator_OperatorIncrement_9();
     ElemX41D40* _Myptr;
 };
 struct E
@@ -1401,7 +1401,7 @@ inline Base::Base(Alloc)
 }
 struct FUN_00b42030 : Base
 {
-    void UpdateFields_00b32600(unsigned int count, const E& val);
+    void std_vector__Construct_n(unsigned int count, const E& val);
     FUN_00b42030(unsigned int count, const E& val);
 };
 struct input_iterator_tagS
@@ -1708,7 +1708,7 @@ class vector_boolS : public _Container_base_aux_alloc_realS<allocatorS<unsigned 
 class FUN_00b420f0_Reference : public _Vb_iter_baseS<vector_boolS>
 {
   public:
-    unsigned int* EvaluateValue_00b420f0() const;
+    unsigned int* std__Vb_reference__Getptr() const;
 };
 struct MessageString
 {
@@ -1745,7 +1745,7 @@ struct AllocationError : ExceptionBase
     AllocationError(const char*);
 };
 // src: GUESS 0x00b42df0 (confidence: low)
-inline void* Runtime_UpdateState_00b42df0(unsigned _Count, void*)
+inline void* std__Allocate_17(unsigned _Count, void*)
 {
     if (_Count <= 0)
         _Count = 0;
@@ -1772,9 +1772,9 @@ template <class I> inline I checked_base(I& _It)
     return checked_base2(_It, _Base_tag);
 }
 // VC-style vector insertion, with scalar record destruction and exception rollback.
-void __cdecl FormHeapFreeAndLog_00401030(void*);
-FUN_00b42980* __cdecl Object_ProcessAndReturnValue_00b431e0(const FUN_00b42980*, const FUN_00b42980*, FUN_00b42980*, void*);
-void __cdecl Object_CopyElementRange_00b42f40(FUN_00b42980*, unsigned, const FUN_00b42980*, void*, ValueTag, RangeTag);
+void __cdecl OperatorDelete(void*);
+FUN_00b42980* __cdecl stdext_unchecked_uninitialized_copy_32(const FUN_00b42980*, const FUN_00b42980*, FUN_00b42980*, void*);
+void __cdecl std__Uninit_fill_n_23(FUN_00b42980*, unsigned, const FUN_00b42980*, void*, ValueTag, RangeTag);
 FUN_00b42980* __cdecl RobertdaviesRandom_MoveRangeToUninitializedStorage(const FUN_00b42980*, const FUN_00b42980*, FUN_00b42980*, void*);
 template <class T, class U> inline ValueTag value_tag(const T&, const U&)
 {
@@ -1788,7 +1788,7 @@ template <class T> inline MoveTag move_tag(const T&)
 }
 template <class I, class D, class A> inline D uninit_move(I _First, I _Last, D _Dest, A& _Al, MoveTag, RangeTag)
 {
-    return Object_ProcessAndReturnValue_00b431e0(_First, _Last, _Dest, &_Al);
+    return stdext_unchecked_uninitialized_copy_32(_First, _Last, _Dest, &_Al);
 }
 template <class I, class A> inline I unchecked_move(I _First, I _Last, I _Dest, A& _Al)
 {
@@ -1796,7 +1796,7 @@ template <class I, class A> inline I unchecked_move(I _First, I _Last, I _Dest, 
 }
 template <class I, class A> inline void unchecked_fill(I _First, unsigned _Count, const FUN_00b42980& _Val, A& _Al)
 {
-    Object_CopyElementRange_00b42f40(_First, _Count, &_Val, &_Al, value_tag(_First, _First), RangeTag());
+    std__Uninit_fill_n_23(_First, _Count, &_Val, &_Al, value_tag(_First, _First), RangeTag());
 }
 struct RecordAllocator
 {
@@ -1807,7 +1807,7 @@ struct RecordAllocator
     }
     inline void deallocate(FUN_00b42980* _Ptr, unsigned)
     {
-        FormHeapFreeAndLog_00401030(_Ptr);
+        OperatorDelete(_Ptr);
     }
 };
 template <class A> inline void destroy_range(FUN_00b42980* _First, FUN_00b42980* _Last, A& _Al, ValueTag)
@@ -1828,16 +1828,16 @@ template <class I> inline void fill_outer(I _First, I _Last, const FUN_00b42980&
 {
     fill_range(checked_base(_First), checked_base(_Last), _Val);
 }
-FUN_00b42980* __cdecl RobertdaviesRandom_ProcessEntries_00b43230(const FUN_00b42980*, const FUN_00b42980*, FUN_00b42980*, void*, ValueTag, RangeTag);
+FUN_00b42980* __cdecl std__Uninit_copy_20(const FUN_00b42980*, const FUN_00b42980*, FUN_00b42980*, void*, ValueTag, RangeTag);
 // src: GUESS 0x00b431e0 (confidence: low)
-inline FUN_00b42980* __cdecl Object_ProcessAndReturnValue_00b431e0(const FUN_00b42980* _First, const FUN_00b42980* _Last,
+inline FUN_00b42980* __cdecl stdext_unchecked_uninitialized_copy_32(const FUN_00b42980* _First, const FUN_00b42980* _Last,
                                                                FUN_00b42980* _Dest, void* _Al)
 {
-    return RobertdaviesRandom_ProcessEntries_00b43230(checked_base(_First), checked_base(_Last), _Dest, _Al, value_tag(_First, _Dest), RangeTag());
+    return std__Uninit_copy_20(checked_base(_First), checked_base(_Last), _Dest, _Al, value_tag(_First, _Dest), RangeTag());
 }
 template <class I, class D, class A> inline D copy_tail(I _First, I _Last, D _Dest, A& _Al)
 {
-    return RobertdaviesRandom_ProcessEntries_00b43230(checked_base(_First), checked_base(_Last), _Dest, &_Al, value_tag(_First, _Dest), RangeTag());
+    return std__Uninit_copy_20(checked_base(_First), checked_base(_Last), _Dest, &_Al, value_tag(_First, _Dest), RangeTag());
 }
 template <class I, class D, class A> inline D uninit_tail(I _First, I _Last, D _Dest, A& _Al, MoveTag, RangeTag)
 {
@@ -1883,7 +1883,7 @@ template <class I> inline I MoveBackwardOpt(I _First, I _Last, I _Dest, RandomTa
     return _Result;
 }
 // src: GUESS 0x00b42da0 (confidence: low)
-template <class I> inline I __cdecl Object_ProcessAndReturnValue_00b42da0(I _First, I _Last, I _Dest)
+template <class I> inline I __cdecl stdext__Unchecked_move_backward_24(I _First, I _Last, I _Dest)
 {
     return MoveBackwardOpt(checked_base(_First), checked_base(_Last), _Dest, random_tag(_First, _Dest), move_tag(_Dest),
                            RangeTag());
@@ -1930,10 +1930,10 @@ struct RecordVector
     {
         fill_outer(_First, _Last, _Val);
     }
-    void InsertFilledElements_00b42180(void* iteratorState, FUN_00b42980* _Where, unsigned _Count, const FUN_00b42980& _Val);
+    void std_vector__Insert_n_33(void* iteratorState, FUN_00b42980* _Where, unsigned _Count, const FUN_00b42980& _Val);
 };
 extern char str_010a5950[];
-extern int DAT_010173dc;
+extern int std_length_error_vftable; // src: EXE 0x010173dc (old: DAT_010173dc)
 namespace std {
 template <class T> struct char_traits
 {
@@ -2037,7 +2037,7 @@ class length_error : public logic_error
   public:
     explicit length_error(const basic_string<char>& m) : logic_error(m)
     {
-        vptr = &DAT_010173dc;
+        vptr = &std_length_error_vftable;
     }
     ~length_error()
     {}
@@ -2121,7 +2121,7 @@ class BoolIteratorB42 : public IteratorBaseAuxB42
     {
         return ((BoolVectorB42*)this->_Getmycont())->_Myvec.begin()._Myptr;
     }
-    BoolIteratorB42& ProcessAndReturnValue_00b42a60(int _Off);
+    BoolIteratorB42& std__Vb_const_iterator_OperatorAddAssign(int _Off);
     unsigned int* _Myptr;
     unsigned int _Myoff;
 };
@@ -2676,13 +2676,13 @@ struct FUN_00b418b0 : VecContainerAlloc_Z<bool>
     FUN_00b418b0(unsigned int n, bool val);
 };
 struct P133Pair;
-struct FUN_00b3f100
+struct CIdvRandom_View // src: XBOX_RETAIL_PDB 0x82845380 (old: FUN_00b3f100)
 {
     int state;
-    FUN_00b3f100();
-    ~FUN_00b3f100()
+    CIdvRandom_View();
+    ~CIdvRandom_View()
     {}
-    float FUN_00b3f130(float, float);
+    float CIdvRandom_GetUniform(float, float);
 };
 struct P133Frame
 {
@@ -2706,16 +2706,16 @@ struct P133ConstIter : IteratorBaseAuxB42
     {
         FUN_00b42980(p, v);
     }
-    P133ConstIter& ProcessAndReturnValue_00b41d40();
-    bool EvaluateValue_00b2ac30(P133ConstIter const&) const;
-    P133Pair const& EvaluateValue_00b2ab50() const;
+    P133ConstIter& std__Vector_const_iterator_OperatorIncrement_9();
+    bool std__Vector_const_iterator_OperatorEquals_2(P133ConstIter const&) const;
+    P133Pair const& std__Vector_const_iterator_OperatorMultiply_4() const;
     P133Pair const& operator*() const
     {
-        return EvaluateValue_00b2ab50();
+        return std__Vector_const_iterator_OperatorMultiply_4();
     }
     bool operator!=(P133ConstIter const& rhs) const
     {
-        return !EvaluateValue_00b2ac30(rhs);
+        return !std__Vector_const_iterator_OperatorEquals_2(rhs);
     }
 };
 struct P133Iter : P133ConstIter
@@ -2732,7 +2732,7 @@ struct P133Iter : P133ConstIter
     }
     P133Iter& operator++()
     {
-        ProcessAndReturnValue_00b41d40();
+        std__Vector_const_iterator_OperatorIncrement_9();
         return *this;
     }
 };
@@ -2754,7 +2754,7 @@ struct P133Pairs
     }
 };
 // src: GUESS 0x00b2ab50 (confidence: low)
-inline P133Pair const& P133ConstIter::EvaluateValue_00b2ab50() const
+inline P133Pair const& P133ConstIter::std__Vector_const_iterator_OperatorMultiply_4() const
 {
     if (!(this->_Has_container()))
     {
@@ -2798,14 +2798,14 @@ struct P133List : stl::_Container_base_aux_alloc_real<stl::allocator<CIdvCamera*
     bool _Buy(unsigned int);
     ~P133List()
     {
-        UpdateState_00b17f50();
+        std_vector__Tidy_12();
     }
     void _Destroy(CIdvCamera** a, CIdvCamera** b)
     {
         p133_destroy(a, b, alval);
     }
 // src: GUESS 0x00b17f50 (confidence: low)
-    void UpdateState_00b17f50()
+    void std_vector__Tidy_12()
     {
         if (first != 0)
         {
@@ -2839,7 +2839,7 @@ struct P133List : stl::_Container_base_aux_alloc_real<stl::allocator<CIdvCamera*
     }
     void InsertAt(OutIter, CIdvCamera* const&);
 // src: GUESS 0x00b15390 (confidence: low)
-    void UpdateState_00b15390(CIdvCamera* const& val)
+    void std_vector_push_back_10(CIdvCamera* const& val)
     {
         if (size() < capacity())
             last = _Ufill(last, 1, val);
@@ -2853,16 +2853,16 @@ struct P133Owner
     float unk18, probability;
     P133Scene* scene;
     float scale;
-    P133List ProcessEntries_00b40c80();
+    P133List CLeafLodEngine_BuildNewLeaves();
 };
 
-struct VBeginQ_00b41a50 : stl::vector<bool>
+struct std_vector_View147 : stl::vector<bool> // src: XBOX_DEBUG_PDB 0x830a15a0 (old: VBeginQ_00b41a50)
 {
-    iterator EvaluateValue_00b41a50();
+    iterator std_vector_begin_2();
 };
 // @fnv 0x00b41a50
-// src: GUESS 0x00b41a50 (confidence: low)
-VBeginQ_00b41a50::iterator VBeginQ_00b41a50::EvaluateValue_00b41a50()
+// src: XBOX_DEBUG_PDB 0x830a15a0
+std_vector_View147::iterator std_vector_View147::std_vector_begin_2()
 {
     return (iterator((_Myvec.begin())._Myptr, this));
 }
@@ -3031,7 +3031,7 @@ struct TrimConstIterator : TrimIteratorBase
 {
     unsigned int* _Myptr;
     TrimConstIterator(unsigned int* _Ptr, const TrimContainer* _Pvector);
-    TrimConstIterator& UpdateState_00b2e330(int _Off);
+    TrimConstIterator& std__Vector_const_iterator_OperatorAddAssign_23(int _Off);
     bool operator==(const TrimConstIterator& _Right) const
     {
         if (!(_Has_container() && _Myaux == _Right._Myaux))
@@ -3049,7 +3049,7 @@ struct TrimIterator : TrimConstIterator
     {}
     TrimIterator& operator+=(int _Off)
     {
-        (*(TrimConstIterator*)this).UpdateState_00b2e330(_Off);
+        (*(TrimConstIterator*)this).std__Vector_const_iterator_OperatorAddAssign_23(_Off);
         return *this;
     }
     TrimIterator operator+(int _Off) const
@@ -3085,7 +3085,7 @@ struct TrimWords : TrimContainer
     {
         return TrimIterator(_Where._Myptr, this);
     }
-    TrimIterator ProcessAndReturnValue_00b335c0(TrimConstIterator _First_arg, TrimConstIterator _Last_arg);
+    TrimIterator std_vector_erase_26(TrimConstIterator _First_arg, TrimConstIterator _Last_arg);
     void _Destroy(unsigned int* _First, unsigned int* _Last);
     unsigned int& operator[](unsigned int _Pos)
     {
@@ -3102,7 +3102,7 @@ inline TrimConstIterator::TrimConstIterator(unsigned int* _Ptr, const TrimContai
     _Myptr = _Ptr;
 }
 // src: GUESS 0x00b2e330 (confidence: low)
-inline TrimConstIterator& TrimConstIterator::UpdateState_00b2e330(int _Off)
+inline TrimConstIterator& TrimConstIterator::std__Vector_const_iterator_OperatorAddAssign_23(int _Off)
 {
     if (!_Has_container())
         FUN_00ec7c56();
@@ -3177,7 +3177,7 @@ inline void TrimWords::_Destroy(unsigned int* _First, unsigned int* _Last)
     TrimDestroyRange(_First, _Last, _Alval);
 }
 // src: GUESS 0x00b335c0 (confidence: low)
-inline TrimIterator TrimWords::ProcessAndReturnValue_00b335c0(TrimConstIterator _First_arg, TrimConstIterator _Last_arg)
+inline TrimIterator TrimWords::std_vector_erase_26(TrimConstIterator _First_arg, TrimConstIterator _Last_arg)
 {
     TrimIterator _First = _Make_iter(_First_arg);
     TrimIterator _Last = _Make_iter(_Last_arg);
@@ -3208,17 +3208,17 @@ struct BitTrim : TrimContainer
     {
         throw TrimLengthError("vector<bool> too long");
     }
-    void UpdateState_00b41db0(unsigned int _Size);
+    void std_vector__Trim(unsigned int _Size);
 };
 // @fnv 0x00b41db0
-// src: GUESS 0x00b41db0 (confidence: low)
-void BitTrim::UpdateState_00b41db0(unsigned int _Size)
+// src: XBOX_RETAIL_PDB 0x82846610 (confidence: medium)
+void BitTrim::std_vector__Trim(unsigned int _Size)
 {
     if (max_size() < _Size)
         std_vector_bool_std_allocator_bool__Trim();
     unsigned int _Words = _Nw(_Size);
     if (_Words < _Myvec.size())
-        _Myvec.ProcessAndReturnValue_00b335c0(_Myvec.begin() + _Words, _Myvec.end());
+        _Myvec.std_vector_erase_26(_Myvec.begin() + _Words, _Myvec.end());
     _Mysize = _Size;
     _Size %= 32;
     if (0 < _Size)
@@ -3227,11 +3227,11 @@ void BitTrim::UpdateState_00b41db0(unsigned int _Size)
 
 struct VbIterBaseQ_00b42c60 : stl::_Vb_iter_base<unsigned int, int, stl::vector<bool> >
 {
-    unsigned* ProcessAndReturnValue_00b42c60() const;
+    unsigned* GetContainerBegin() const;
 };
 // @fnv 0x00b42c60
-// src: GUESS 0x00b42c60 (confidence: low)
-unsigned* VbIterBaseQ_00b42c60::ProcessAndReturnValue_00b42c60() const
+// src: GUESS 0x00b42c60 (confidence: medium)
+unsigned* VbIterBaseQ_00b42c60::GetContainerBegin() const
 {
     return ((((stl::vector<bool>*)this->_Getmycont())->_Myvec.begin())._Myptr);
 }

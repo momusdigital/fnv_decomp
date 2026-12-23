@@ -43,9 +43,9 @@ public:
     virtual void vf16();
 
     int ReturnConstant_102();
-    void getRuntimeInfo_00e3b770(int unused, RuntimeInfo* result);
-    void buildJacobian_00e3ba40(const QueryInput& inNotValid, QueryOutput& out);
-    void getConstraintInfo_00e3b720(int* info) const;
+    void getRuntimeInfo(int unused, RuntimeInfo* result);
+    void buildJacobian(const QueryInput& inNotValid, QueryOutput& out);
+    void getConstraintInfo(int* info) const;
 
     hkMemoryRouter* hkMemoryRouter_getInstance();
     void addConstraintInfoInBodySpace(const __m128* pivotInA, const __m128* pivotInB,

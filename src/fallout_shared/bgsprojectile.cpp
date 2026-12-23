@@ -54,7 +54,7 @@ public:
     int GetKind();
     int GetKindCode();
     S_004fdfb0_Obj* GetPreloadObject();
-    ProjResult* CreateOrClone(ProjRef* pRequester, bool deepCopy);
+    ProjResult* BGSProjectile_Clone3D(ProjRef* pRequester, bool deepCopy);
     ProjResult* Create(ProjRef* pRequester, bool deepCopy);
     void Release(ProjRef* apRequester);
     void WriteProjectileSave();
@@ -276,7 +276,7 @@ BGSProjectile::Properties::Properties()
     InitializeDefaults();
 }
 
-struct FUN_004fcc20_shell : public ProjectileProperties
+struct BGSProjectileData : public ProjectileProperties // src: XBOX_DEBUG_PDB 0x82652960 (confidence: medium) (old: FUN_004fcc20_shell)
 {
     void InitializeDefaults();
 };
@@ -284,7 +284,7 @@ struct FUN_004fcc20_shell : public ProjectileProperties
 extern float DAT_01022958;
 
 // @fnv 0x004fcc20
-void FUN_004fcc20_shell::InitializeDefaults()
+void BGSProjectileData::InitializeDefaults()
 {
     *(int*)((char*)this + 0x00) = 0x10000;
     *(float*)((char*)this + 0x04) = 0.0f;
@@ -381,14 +381,14 @@ template <int N> struct EndianSizeTag
 
 void BSEndian(unsigned char*, EndianSizeTag<0>);
 
-struct FUN_004fccf0_shell
+struct BGSProjectileData_View // src: XBOX_RETAIL_PDB 0x82326b28 (old: FUN_004fccf0_shell)
 {
     void SwapEndianFields();
 };
 
 // @fnv 0x004fccf0
 // pdb: BGSProjectileData::Endian | BGSProjectile.obj | retail, call graph (shared callers), high
-void FUN_004fccf0_shell::SwapEndianFields()
+void BGSProjectileData_View::SwapEndianFields()
 {
     BSEndian(reinterpret_cast<unsigned char*>(this), EndianSizeTag<0>());
     BSEndian(reinterpret_cast<unsigned char*>(this) + 4, EndianSizeTag<0>());
@@ -658,10 +658,11 @@ ProjCache* GetProjCache(bool abCreate);
 
 // Creates or clones a ProjResult for apRef depending on the object type and reference state, then sets a flag on the result if present.
 // @fnv 0x004fd510
+// src: XBOX_RETAIL_PDB 0x82327b68
 // pdb: BGSProjectile::Clone3D | BGSProjectile.obj | retail, vtable slot, high
 // pdb params: pRequester, deepCopy
 // pdb locals: pav, pprojectile, cloneData, ploadedArt
-ProjResult* BGSProjectileMethods::CreateOrClone(ProjRef* pRequester, bool deepCopy)
+ProjResult* BGSProjectileMethods::BGSProjectile_Clone3D(ProjRef* pRequester, bool deepCopy)
 {
     ProjResult* pResult4 = 0;
     if (pRequester)
@@ -740,11 +741,11 @@ struct S_004fdfb0_Obj
     int unk60;
     S_004fdfb0_Sub sub64;
 };
-struct S_004fdfb0_Mgr
+struct ModelLoader_View62 // src: XBOX_RETAIL_PDB 0x8229ae30 (old: S_004fdfb0_Mgr)
 {
     void ModelLoader_QueueModel(TESModel* model, int aePriority, int apParent, int aeLODFadeMult, int abPrepareAfterLoad, int abAddRefCount, int abFaceGenModel);
 };
-extern S_004fdfb0_Mgr* DAT_011c3b3c;
+extern ModelLoader_View62* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 int __cdecl TES_GetLODMult(BGSProjectile* proj);
 
 // @fnv 0x004fdfb0
@@ -754,11 +755,11 @@ void BGSProjectileMethods::QueueResourceLoad(IO_TASK_PRIORITY aePriority, Queued
 {
     if (TESModel::GetModelLength())
     {
-        DAT_011c3b3c->ModelLoader_QueueModel(static_cast<TESModel*>(this), aePriority, reinterpret_cast<int>(apParent), TES_GetLODMult(this), 1, 0, 0);
+        pModelLoader->ModelLoader_QueueModel(static_cast<TESModel*>(this), aePriority, reinterpret_cast<int>(apParent), TES_GetLODMult(this), 1, 0, 0);
     }
     if (m_kProjectileModel.GetModelLength())
     {
-        DAT_011c3b3c->ModelLoader_QueueModel(&this->m_kProjectileModel, aePriority, reinterpret_cast<int>(apParent), 3, 1, 0, 0);
+        pModelLoader->ModelLoader_QueueModel(&this->m_kProjectileModel, aePriority, reinterpret_cast<int>(apParent), 3, 1, 0, 0);
     }
     if (GetPreloadObject())
     {
@@ -819,7 +820,7 @@ void WriteValue(unsigned int, int);
 void BGSProjectileMethods::WriteProjectileSave()
 {
     BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
     TESModel::WriteToBuffer(0x4c444f4d, 0x54444f4d);
     BGSDestructibleObjectForm::Save();
     SaveRef* saved70 = reinterpret_cast<SaveRef*>(Data.apTargetLight);

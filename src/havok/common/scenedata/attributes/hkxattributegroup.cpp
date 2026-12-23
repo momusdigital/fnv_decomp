@@ -154,7 +154,7 @@ struct MessageBuilder
     int storage;
     int length;
     int capacity;
-    void FUN_00cb1600(char* buf, unsigned int bufSize);
+    void hkErrStream_Constructor(char* buf, unsigned int bufSize);
     MessageBuilder* ProcessAndReturnValue_00cc01c0(const char*);
     MessageBuilder* WriteName(AttrLookup*);
     void FUN_00cc00e0();
@@ -166,7 +166,7 @@ struct AssertHandler
     virtual void unused2();
     virtual void assertFailure(int enabled, unsigned int code, void* msg, const char* source, unsigned int line);
 };
-extern "C" AssertHandler* DAT_01268360;
+extern "C" AssertHandler* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 extern "C" char DAT_010ecd74[];
 extern "C" char DAT_010eccfc[];
 extern "C" char DAT_010ecd0c[];
@@ -193,13 +193,13 @@ int AttrLookup::GetAttributeMatrix(const char* apAttributeName, bool verbose, HM
     {
         __declspec(align(16)) void* scratch[0x80];
         MessageBuilder message;
-        message.FUN_00cb1600(reinterpret_cast<char*>(scratch), 0x200);
+        message.hkErrStream_Constructor(reinterpret_cast<char*>(scratch), 0x200);
         message.ProcessAndReturnValue_00cc01c0(DAT_010ecd74)
             ->ProcessAndReturnValue_00cc01c0(apAttributeName)
             ->ProcessAndReturnValue_00cc01c0(DAT_010eccfc)
             ->WriteName(this)
             ->ProcessAndReturnValue_00cc01c0(DAT_010ecd0c);
-        DAT_01268360->assertFailure(1, 0xabbaab81, scratch, DAT_010eccc8, 0xc4);
+        hkSingleton_s_instance_2->assertFailure(1, 0xabbaab81, scratch, DAT_010eccc8, 0xc4);
         message.FUN_00cc00e0();
     }
     return 1;
@@ -226,13 +226,13 @@ struct ElemArray
     void __thiscall SpliceArray_Thunk(int alloc, int zero, hkxAttribute* src, int n);
 };
 
-struct S00e5cce0_Class
+struct hkStringPtr_View6 // src: XBOX_RETAIL_PDB 0x82984a28 (old: S00e5cce0_Class)
 {
     int unk00;
     ElemArray arr;
 
-    void __thiscall UpdateState_00cb0c30(const S00e5cce0_Class& o);
-    S00e5cce0_Class& __thiscall CopyArrayAndReplaceElements(const S00e5cce0_Class& o);
+    void __thiscall hkStringPtr_OperatorAssign_2(const hkStringPtr_View6& o);
+    hkStringPtr_View6& __thiscall CopyArrayAndReplaceElements(const hkStringPtr_View6& o);
 };
 
 void __cdecl hkArrayUtil__reserve(int mem, ElemArray* array, int numElem, int sizeElem);
@@ -268,9 +268,9 @@ static __forceinline void constructElems(hkxAttribute* p, int n)
 // src: GUESS 0x00e5cce0 (confidence: medium)
 // pdb: hkxAttributeGroup::operator= | hkxAttributeGroup.obj | retail, object-file run extension, low
 // pdb params: other
-S00e5cce0_Class& __thiscall S00e5cce0_Class::CopyArrayAndReplaceElements(const S00e5cce0_Class& aOther)
+hkStringPtr_View6& __thiscall hkStringPtr_View6::CopyArrayAndReplaceElements(const hkStringPtr_View6& aOther)
 {
-    UpdateState_00cb0c30(aOther);
+    hkStringPtr_OperatorAssign_2(aOther);
     ElemArray& s = arr;
     Allocator* pAllocator = hkMemoryRouter_getInstance();
     int alloc = pAllocator->unk10;

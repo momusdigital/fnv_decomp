@@ -12,15 +12,16 @@
 #include "../../include/NiTPointerMap.h"
 
 void __cdecl _Deallocate(void*);
-struct FUN_00404950
+struct Setting_View15 // src: EXE 0x01012120 (old: FUN_00404950)
 {
     int _4;
     char* _8;
-    virtual ~FUN_00404950();
+    virtual ~Setting_View15();
 };
 // @fnv 0x00404950
+// src: XBOX_DEBUG_PDB 0x824a7658
 // pdb: Setting::~Setting | EffectItem.obj | debug, call graph (shared callers), medium
-FUN_00404950::~FUN_00404950()
+Setting_View15::~Setting_View15()
 {
     if (_8 && *_8 == 'S')
     {
@@ -30,17 +31,18 @@ FUN_00404950::~FUN_00404950()
 }
 
 class TESObjectREFR;
-struct FUN_00559df0
+struct NiTMapBase_View31 // src: XBOX_DEBUG_PDB 0x826e1810 (old: FUN_00559df0)
 {
-    virtual ~FUN_00559df0();
+    virtual ~NiTMapBase_View31();
 };
-struct FUN_00559d90 : FUN_00559df0
+struct NiTMap_View127 : NiTMapBase_View31 // src: XBOX_DEBUG_PDB 0x826e17d0 (old: FUN_00559d90)
 {
-    virtual ~FUN_00559d90();
+    virtual ~NiTMap_View127();
 };
 // @fnv 0x00559d90
+// src: XBOX_DEBUG_PDB 0x826e17d0
 // pdb: NiTMap<TESObjectREFR *,TESObjectREFR *>::~NiTMap<TESObjectREFR *,TESObjectREFR *> | TESObjectCELL.obj | debug, object-file run extension, low
-FUN_00559d90::~FUN_00559d90()
+NiTMap_View127::~NiTMap_View127()
 {
     reinterpret_cast<NiTPointerMap<TESObjectREFR*, TESObjectREFR*>*>(this)->RemoveAll();
 }
@@ -55,21 +57,21 @@ BSSimpleArray<NavMesh*, 1024>::~BSSimpleArray()
     Clear(true);
 }
 
-struct FUN_00869a20_class
+struct NiTObjectArray_View5 // src: XBOX_DEBUG_PDB 0x82bb8000 (confidence: medium) (old: FUN_00869a20_class)
 {
-    void UpdateFields_00869a40();
+    void NiTArray_Destructor_11();
     void NiTObjectArray_TESObjectREFR_Free();
 };
 
 // @fnv 0x00869a20
 // src: COMMUNITY 0x00869a20
 // pdb: NiTObjectArray<TESObjectREFR *>::~NiTObjectArray<TESObjectREFR *> | GarbageCollector.obj | debug, object-file gap fill, medium
-void FUN_00869a20_class::NiTObjectArray_TESObjectREFR_Free()
+void NiTObjectArray_View5::NiTObjectArray_TESObjectREFR_Free()
 {
-    UpdateFields_00869a40();
+    NiTArray_Destructor_11();
 }
 
-struct FUN_00869b70_Class
+struct NiTObjectArray_View10 // src: XBOX_DEBUG_PDB 0x82bb84c0 (confidence: medium) (old: FUN_00869b70_Class)
 {
     void __thiscall InitializeAndReleaseNext();
     void __thiscall NiTObjectArray_BipedAnim_Free();
@@ -78,25 +80,25 @@ struct FUN_00869b70_Class
 // @fnv 0x00869b70
 // src: COMMUNITY 0x00869b70
 // pdb: NiTObjectArray<BipedAnim *>::~NiTObjectArray<BipedAnim *> | GarbageCollector.obj | debug, object-file gap fill, medium
-void __thiscall FUN_00869b70_Class::NiTObjectArray_BipedAnim_Free()
+void __thiscall NiTObjectArray_View10::NiTObjectArray_BipedAnim_Free()
 {
     InitializeAndReleaseNext();
 }
 
-struct FUN_00869e10_class
+struct NiTObjectArray_View6 // src: XBOX_DEBUG_PDB 0x82bb8770 (confidence: medium) (old: FUN_00869e10_class)
 {
-    void __thiscall UpdateState_00869e30();
+    void __thiscall NiTArray_Destructor_13();
     void __thiscall NiTObjectArray_NiPointer_BSTempEffect_Free();
 };
 // @fnv 0x00869e10
 // src: COMMUNITY 0x00869e10
 // pdb: NiTObjectArray<NiPointer<BSTempEffect> >::~NiTObjectArray<NiPointer<BSTempEffect> > | GarbageCollector.obj | debug, object-file gap fill, medium
-void __thiscall FUN_00869e10_class::NiTObjectArray_NiPointer_BSTempEffect_Free()
+void __thiscall NiTObjectArray_View6::NiTObjectArray_NiPointer_BSTempEffect_Free()
 {
-    UpdateState_00869e30();
+    NiTArray_Destructor_13();
 }
 
-extern int DAT_010a47b8;
+extern int BSTaskletManagerCallback_vftable; // src: EXE 0x010a47b8 (old: DAT_010a47b8)
 bool __cdecl BSTaskletManager_RegisterOnStartupCallback(void*);
 bool __cdecl BSTaskletManager_RegisterOnExitCallback(void*);
 // @fnv 0x00b00e40
@@ -105,7 +107,7 @@ bool __cdecl BSTaskletManager_RegisterOnExitCallback(void*);
 // pdb locals: bResult
 BSTaskletManagerCallback* BSTaskletManagerCallback::Initialize(int a)
 {
-    *(int**)this = &DAT_010a47b8;
+    *(int**)this = &BSTaskletManagerCallback_vftable;
     bool b;
     switch (a)
     {
@@ -136,25 +138,26 @@ struct FUN_00404a70_Target
     virtual void v2(void* owner);
 };
 
-FUN_00404a70_Target* __cdecl FUN_00404a70();
+FUN_00404a70_Target* __cdecl SettingT_QCollection();
 
-struct FUN_00404a00_cls : FUN_00404950
+struct SettingT_View20 : Setting_View15 // src: XBOX_DEBUG_PDB 0x824a7708 (old: FUN_00404a00_cls)
 {
-    virtual ~FUN_00404a00_cls();
+    virtual ~SettingT_View20();
 };
 
 // @fnv 0x00404a00
+// src: XBOX_DEBUG_PDB 0x824a7708
 // pdb: SettingT<GameSettingCollection>::~SettingT<GameSettingCollection> | EffectItem.obj | debug, object-file gap fill, medium
-FUN_00404a00_cls::~FUN_00404a00_cls()
+SettingT_View20::~SettingT_View20()
 {
-    FUN_00404a70()->v2(this);
+    SettingT_QCollection()->v2(this);
 }
 
-class FUN_0044f4f0_base
+class Setting_View19 // src: XBOX_DEBUG_PDB 0x824a7658 (old: FUN_0044f4f0_base)
 {
   public:
     virtual void v0();
-    ~FUN_0044f4f0_base();
+    ~Setting_View19();
 
     int m_i04;
 };
@@ -167,19 +170,20 @@ class FUN_0044f4f0_obj
     virtual void v2(void* p);
 };
 
-FUN_0044f4f0_obj* __cdecl FUN_0044f560();
+FUN_0044f4f0_obj* __cdecl SettingT_QCollection_2();
 
-class FUN_0044f4f0 : public FUN_0044f4f0_base
+class SettingT_View23 : public Setting_View19 // src: XBOX_RETAIL_PDB 0x822a0460 (old: FUN_0044f4f0)
 {
   public:
-    virtual ~FUN_0044f4f0();
+    virtual ~SettingT_View23();
 };
 
 // @fnv 0x0044f4f0
+// src: XBOX_RETAIL_PDB 0x822a0460
 // pdb: SettingT<INISettingCollection>::~SettingT<INISettingCollection> | ModelLoader.obj | retail, call graph, high
-FUN_0044f4f0::~FUN_0044f4f0()
+SettingT_View23::~SettingT_View23()
 {
-    reinterpret_cast<FUN_0044f4f0_obj*>(FUN_0044f560())->v2(this);
+    reinterpret_cast<FUN_0044f4f0_obj*>(SettingT_QCollection_2())->v2(this);
 }
 
 struct FUN_0045d110;
@@ -193,7 +197,7 @@ struct FUN_0045d180_Interface
 
 FUN_0045d180_Interface* __cdecl SettingT_RendererSettingCollection_GetCollection();
 
-struct FUN_0045d110 : FUN_00404950
+struct FUN_0045d110 : Setting_View15
 {
     virtual ~FUN_0045d110();
 };
@@ -220,14 +224,15 @@ struct BaseDtorCls
     virtual ~BaseDtorCls();
 };
 
-struct FUN_00632f90 : BaseDtorCls
+struct SettingT_View31 : BaseDtorCls // src: XBOX_DEBUG_PDB 0x82827f00 (old: FUN_00632f90)
 {
-    virtual ~FUN_00632f90();
+    virtual ~SettingT_View31();
 };
 
 // @fnv 0x00632f90
+// src: XBOX_DEBUG_PDB 0x82827f00
 // pdb: SettingT<BlendSettingCollection>::~SettingT<BlendSettingCollection> | XBlendSettings.obj | debug, object-file gap fill, medium
-FUN_00632f90::~FUN_00632f90()
+SettingT_View31::~SettingT_View31()
 {
     GetSpawnedHelper()->unk08(this);
 }

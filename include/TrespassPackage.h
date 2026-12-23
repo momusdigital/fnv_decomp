@@ -21,18 +21,18 @@ public:
     virtual void InitLoadGameTES() override;
 
     void SetTrespassEnabled(bool enabled);
-    int FUN_009185e0();
+    int TrespassPackage_GetWarningMaxLevel();
     float BGSProjectile_GetExplosionTimer();
     void TrespassPackage_ModWarningTimer(float);
     void TrespassPackage_ModWarningCount(int);   // 0x009f94d0
-    void* __thiscall FUN_009f9220(unsigned int flags);
-    void __thiscall FUN_009f9450();
-    unsigned short GetSaveSize_009f9500();
+    void* __thiscall TrespassPackage_ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall TrespassPackage_Destructor();
+    unsigned short TrespassPackage_GetSaveSize();
     void __thiscall SaveFormRefs();
     void __thiscall LoadTrespassPackage();
     void __thiscall SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer);
-    void __thiscall LoadGame_009f9840(BGSLoadFormBuffer*);
-    void __thiscall InitLoadGame_009f98e0(unsigned int);
+    void __thiscall TrespassPackage_LoadGame(BGSLoadFormBuffer*);
+    void __thiscall TrespassPackage_InitLoadGame_2(unsigned int);
 
     float fwarningtimer;                // 0x80 // src: XBOX_RETAIL_PDB +0x80 (old: fUnk80)
     unsigned int iwarning;        // 0x84 (ctor 0) // src: XBOX_RETAIL_PDB +0x84 (old: uiUnk84)

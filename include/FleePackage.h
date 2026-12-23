@@ -59,15 +59,15 @@ public:
     void SetEvaluatePoint(int iArg);
 
     void RemoveInvalidAvoidedReferences(FleeUpdate::Process* process);
-    FleeUpdate::Target* FUN_00671d10();
+    FleeUpdate::Target* TESPackage_GetPackageTarget();
     float GetField90Float();
     Actor* FindNearestRef(Actor* actor);
     void bhkCharacterControllerCinfo_SetAvoidBox(int state);
     void FleePackage_ModFleeTimer(float elapsed);
     Actor* FUN_005e3fc0();
     void FindTeleportDoor(Actor* apActor, Actor* apThreat);
-    using TESPackage::FUN_00676280;
-    unsigned int FUN_00676280(Actor* apActor);
+    using TESPackage::TESPackage_GetLocationRadius;
+    unsigned int TESPackage_GetLocationRadius(Actor* apActor);
     PathingAvoidNodeArray* BuildAvoidNodeArray();
 
     using TESPackage::LoadGame;
@@ -77,8 +77,8 @@ public:
     bool FindTeleportDoor(TESObjectREFR* apActor, TESObjectREFR* apThreat);
     bool ShouldShutDown();
     void SaveExtraData(BGSSaveFormBuffer* buffer);
-    void LoadGame_009f24d0(BGSLoadFormBuffer* buffer);
+    void FleePackage_LoadGame_2(BGSLoadFormBuffer* buffer);
     void SaveFleePackage();
-    void LoadGame_009f1e80();
-    void InitLoadGame_009f25f0(void* apLoadGameBuffer);
+    void FleePackage_LoadGame();
+    void FleePackage_InitLoadGame(void* apLoadGameBuffer);
 };

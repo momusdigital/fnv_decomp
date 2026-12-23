@@ -13,7 +13,7 @@ public:
 
     ExtraOwnership();
     ExtraOwnership(TESForm* owner);
-    bool Compare_00431a70(BSExtraData* apCompare);
+    bool ExtraOwnership_Compare(BSExtraData* apCompare);
 
     void* pOwner;
 };

@@ -23,5 +23,5 @@ public:
     virtual void LoadGame_0087a090(unsigned short count) override;
 
     void SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer);
-    void* FUN_0087a140(unsigned int flags);
+    void* IntSeenData_ScalarDeletingDestructor(unsigned int flags);
 };

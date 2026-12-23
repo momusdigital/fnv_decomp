@@ -82,26 +82,26 @@ class NiNode : public NiAVObject
     NiAVObject* NiNode_GetAtChecked(unsigned int i);
     using NiAVObject::NiNode_GetAtChecked;
     unsigned int NiNode_GetChildCount();
-    unsigned int FUN_0043b480();
-    NiAVObject* FUN_0043b4a0(unsigned int i);
+    unsigned int NiNode_GetArrayCount();
+    NiAVObject* NiNode_GetAt(unsigned int i);
 
     void BSShaderPPLightingProperty_SetLODTexParams(float x, float y, float z);
     bool PathingSolution_IsValid();
-    void SetRotate_0043fa80(const FloatMatrix3& rotation);
-    using NiAVObject::SetRotate_0043fa80;
+    void NiAVObject_SetRotate(const FloatMatrix3& rotation);
+    using NiAVObject::NiAVObject_SetRotate;
     void NiAVObject_SetTranslate(const NiPoint3* position);
     using NiAVObject::NiAVObject_SetTranslate;
     void NiNode_RemoveAllChildren();
     void NiAVObject_SetSelectiveUpdate(bool enabled);
     void NiNode_CompactChildArray();
     void NiAVObject_SetAlwaysDraw(bool enabled);
-    void DetachAllChildren_00572160();
+    void NiNode_DetachAllChildren();
     NiAVObject* NiAVObject_GetWorldRotate(bool flag);
     using NiAVObject::NiAVObject_GetWorldRotate;
     void NiAVObject_SetDisplayObject(bool enabled);
-    void FUN_006404b0(float fAngle, float x, float y, float z);
+    void NiAVObject_SetRotate_2(float fAngle, float x, float y, float z);
     NiTimeController* NiObjectNET_GetController(NiRTTI* rtti);
-    void UpdateDownwardPass_00a7dae0(NiUpdateData& data, unsigned int flags);
+    void NiBillboardNode_UpdateDownwardPass(NiUpdateData& data, unsigned int flags);
     void BSMultiBoundNode_LoadBinary(NiStream& arStream);
 
     unsigned int GetNumChildren();

@@ -15,7 +15,7 @@ hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
 struct RefElem_t
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct RefBase_cls
@@ -44,7 +44,7 @@ hkpSerializedDisplayMarkerList::~hkpSerializedDisplayMarkerList() throw()
 {
     for (int i = 0; i < m_iArrayLength; i++)
     {
-        m_markers[i]->FUN_00c905b0();
+        m_markers[i]->hkReferencedObject_removeReference();
     }
 
     hkMemoryRouter* pAudioHolder = hkMemoryRouter_getInstance();
@@ -77,15 +77,16 @@ struct FUN_00e05d10_Base
     }
 };
 
-struct FUN_00dff080 : FUN_00e05d10_Base
+struct hkpSerializedDisplayMarkerList_View : FUN_00e05d10_Base // src: XBOX_RETAIL_PDB 0x82b05290 (old: FUN_00dff080)
 {
-    FUN_00dff080(int);
-    virtual ~FUN_00dff080();
+    hkpSerializedDisplayMarkerList_View(int);
+    virtual ~hkpSerializedDisplayMarkerList_View();
 };
 
 // Constructor taking an unused int; the body is empty.
 // @fnv 0x00dff080
+// src: XBOX_RETAIL_PDB 0x82b05340
 // pdb: hkpSerializedDisplayMarkerList::`scalar deleting destructor' | hkpSerializedDisplayMarkerListClass.obj | retail, vtable slot, high
-FUN_00dff080::FUN_00dff080(int)
+hkpSerializedDisplayMarkerList_View::hkpSerializedDisplayMarkerList_View(int)
 {}
 }  // namespace fnv_00dff080

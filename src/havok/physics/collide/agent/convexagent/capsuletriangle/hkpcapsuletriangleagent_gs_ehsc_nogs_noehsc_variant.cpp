@@ -31,21 +31,21 @@
 void CreateObjectFromFactory();
 void Object_CollectPenetratingBodyPair();
 void staticGetClosestPoints();
-void Object_ProcessEntries_00daf8e0();
-void Object_InitializeAgentFunctionTable_00d3ab60(void* apObject);
+void hkpIterativeLinearCastAgent_staticLinearCast();
+void hkpCapsuleTriangleAgent_initAgentFunc(void* apObject);
 void __cdecl hkpCapsuleTriangleAgent_createTriangleCapsuleAgent();
-void __cdecl Object_UpdateFields_00d3ac80();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void __cdecl hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_staticGetPenetrations();
 void __cdecl hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_staticGetClosestPoints();
-void __cdecl Hkpcapsuletriangleagent_UpdateState_00d3ab90(void** apTable);
+void __cdecl hkpCapsuleTriangleAgent_initAgentFuncInverse(void** apTable);
 void __cdecl hkpMultiSphereTriangleAgent_createTriangleMultiSphereAgent();
 void __cdecl hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_staticGetPenetrations();
 void __cdecl hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_staticGetClosestPoints();
-void __cdecl Object_UpdateFields_00d3ac80();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void __cdecl CreateTriAgent();
 void __cdecl hkpMultiSphereTriangleAgent_staticGetPenetrations();
 void __cdecl hkpMultiSphereTriangleAgent_staticGetClosestPoints();
-void __cdecl Object_ProcessEntries_00daf8e0();
+void __cdecl hkpIterativeLinearCastAgent_staticLinearCast();
 
 void __cdecl hkpMultiSphereTriangleAgent_staticGetPenetrations_UpdateState_00d389f0(hkpCollisionDispatcher* dispatcher);
 struct ReceiverBase { virtual void Release(unsigned int value); int unk04; };
@@ -57,12 +57,12 @@ struct NoteDispatcher {
     virtual void Unknown10(unsigned int, void*);
     virtual void Dispatch(unsigned int id, void* value);
 };
-struct FUN_00d39930_class : ReceiverBase {
+struct hkpCapsuleTriangleAgent_View : ReceiverBase { // src: XBOX_RETAIL_PDB 0x82a22650 (old: FUN_00d39930_class)
     NoteDispatcher* dispatcher;
     unsigned short receiverIds[3];
     void __thiscall DispatchToReceivers(void* constraintOwner);
 };
-extern const int DAT_010ce7fc;
+extern const int hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct CallbackState {
     const int* m_pIntegerValue;
     float m_fFirstLightParameter;
@@ -74,8 +74,8 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_staticGetCloses
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 void __cdecl ComputeInverseLengths(void* value, void* self);
-extern char DAT_010ceefc[];
-extern char DAT_010cef38[];
+extern char hkpCapsuleTriangleAgent_vftable[]; // src: EXE 0x010ceefc (old: DAT_010ceefc)
+extern char hkpSymmetricAgentLinearCast_vftable[]; // src: EXE 0x010cef38 (old: DAT_010cef38)
 struct FUN_00d39980_cls {
     void* m_vptr;
     unsigned short m_w04;
@@ -165,12 +165,12 @@ struct __declspec(align(16)) MotionCallData {
 };
 extern "C" float DAT_0104da48;
 extern "C" const __m128 DAT_010c44d0;
-extern "C" unsigned char UNK_010ce80c;
-extern "C" void __cdecl Object_ProcessEntries_00daf8e0(unsigned int second, unsigned int first,
+extern "C" unsigned char hkpSymmetricAgentFlipCastCollector_vftable; // src: EXE 0x010ce80c (old: UNK_010ce80c)
+extern "C" void __cdecl hkpIterativeLinearCastAgent_staticLinearCast(unsigned int second, unsigned int first,
                             MotionPacket* packet, MotionCallData* primary,
                             MotionCallData* secondary);
-void __cdecl Object_UpdateFields_00d3ac80(unsigned int first, unsigned int second, const MotionPacket* apPacket, unsigned int mode, unsigned int optionalMode);
-extern char DAT_010ce81c;
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6(unsigned int first, unsigned int second, const MotionPacket* apPacket, unsigned int mode, unsigned int optionalMode);
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 struct FUN_00d3b160_tmp { const void* vt; unsigned char flag; unsigned int a4; };
 struct CallbackHost_d3b160 {
     void hkpCapsuleTriangleAgent_getPenetrations(void*, void*, void*, void*);

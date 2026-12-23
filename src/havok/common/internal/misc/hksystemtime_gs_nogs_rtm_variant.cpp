@@ -115,7 +115,7 @@ extern "C" FNV_Ctx* hkMemoryRouter_getInstance() throw();
 
 // ---- shell helpers
 struct FUN_00e29920_shell;
-extern "C" bool Object_ProcessAndReturnValue_00e29920(FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, float, float) throw();
+extern "C" bool writeCommands(FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, float, float) throw();
 extern "C" void Runtime_ProcessEntries_00e29a10(E29SrcList*, const LocalM128*, const LocalM128*, char*, E29Out1*, int*, E29Out2*, int*) throw();
 
 static __forceinline LocalM128 dot3(LocalM128 a, LocalM128 b)
@@ -124,7 +124,7 @@ static __forceinline LocalM128 dot3(LocalM128 a, LocalM128 b)
     return _mm_add_ss(_mm_shuffle_ps(q, q, 0xaa), _mm_add_ss(_mm_shuffle_ps(q, q, 0x55), q));
 }
 // src: GUESS 0x00e29920 (confidence: low)
-extern "C" bool Object_ProcessAndReturnValue_00e29920(FNV_Vec4* a, FNV_Vec4* b, FNV_Vec4* n, FNV_Vec4* a2, FNV_Vec4* b2,
+extern "C" bool writeCommands(FNV_Vec4* a, FNV_Vec4* b, FNV_Vec4* n, FNV_Vec4* a2, FNV_Vec4* b2,
                                                   FNV_Vec4* n2, float thresh, float limit) throw()
 {
     float dot;
@@ -209,7 +209,7 @@ void hkTreeBundleRayCastUtil_autoBundleScanAll(int octIdx, FNV_Vec4* rayFrom, FN
                         normalizeVector(nrm2, d2);
                         float sc;
                         _mm_store_ss(&sc, _mm_mul_ss(ang, _mm_load_ss(&distanceVariance2)));
-                        if (Object_ProcessAndReturnValue_00e29920(&va, &vb, &nrm1, &va2, &vb2, &nrm2, thresh, sc))
+                        if (writeCommands(&va, &vb, &nrm1, &va2, &vb2, &nrm2, thresh, sc))
                         {
                             rec->idx[rec->n] = i;
                             rec->n++;

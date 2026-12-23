@@ -89,26 +89,27 @@ void FUN_00e463c0_cls::hkpFirstPersonGun_quitGun(int a)
     this->Tail(a);
 }
 
-struct FUN_00cb0b80
+struct hkStringPtr_View13 // src: XBOX_RETAIL_PDB 0x82984808 (old: FUN_00cb0b80)
 {
     char* m_kStringBuffer;
-    FUN_00cb0b80(const char* string) throw();
+    hkStringPtr_View13(const char* string) throw();
 };
-class FUN_00e46660 : public hkReferencedObject
+class hkpFirstPersonGun_View3 : public hkReferencedObject // src: EXE 0x010ec0e4 (old: FUN_00e46660)
 {
   public:
     volatile unsigned char m_type;
     char unk09, unk0A, unk0B;
-    FUN_00cb0b80 m_name;
+    hkStringPtr_View13 m_name;
     unsigned char m_uiKeyboardKey;
     char unk11, unk12, unk13;
     hkArray<void*> m_kListeners;
-    FUN_00e46660();
-    virtual ~FUN_00e46660();
+    hkpFirstPersonGun_View3();
+    virtual ~hkpFirstPersonGun_View3();
 };
 // @fnv 0x00e46660
+// src: XBOX_RETAIL_PDB 0x82b5cbc0
 // pdb: hkpFirstPersonGun::hkpFirstPersonGun | hkpFirstPersonGun.obj | retail, call graph (shared callers), high
-FUN_00e46660::FUN_00e46660() : m_type(0), m_name(""), m_uiKeyboardKey(0x71)
+hkpFirstPersonGun_View3::hkpFirstPersonGun_View3() : m_type(0), m_name(""), m_uiKeyboardKey(0x71)
 {}
 
 namespace fnv_00e466a0 {
@@ -118,7 +119,7 @@ struct FUN_00cb0a70
     FUN_00cb0a70(FinishingFlag flag) throw();
 };
 
-class FUN_00e466a0 : public hkReferencedObject
+class hkpFirstPersonGun_View4 : public hkReferencedObject // src: XBOX_RETAIL_PDB 0x82b5cc38 (old: FUN_00e466a0)
 {
   public:
     unsigned char m_type;
@@ -132,13 +133,14 @@ class FUN_00e466a0 : public hkReferencedObject
     char unk13;
     hkArray<void*> m_kListeners;
 
-    FUN_00e466a0(FinishingFlag flag);
-    virtual ~FUN_00e466a0();
+    hkpFirstPersonGun_View4(FinishingFlag flag);
+    virtual ~hkpFirstPersonGun_View4();
 };
 
 // @fnv 0x00e466a0
+// src: XBOX_RETAIL_PDB 0x82b5cc38
 // pdb: hkpFirstPersonGun::hkpFirstPersonGun | hkpFirstPersonGun.obj | retail, object-file gap fill, high
-FUN_00e466a0::FUN_00e466a0(FinishingFlag flag) : hkReferencedObject(flag), m_name(flag)
+hkpFirstPersonGun_View4::hkpFirstPersonGun_View4(FinishingFlag flag) : hkReferencedObject(flag), m_name(flag)
 {
     if (flag.m_bFinishing)
         m_type = 0;
@@ -158,7 +160,7 @@ class FUN_00cb0c00_class
     }
 };
 
-class FUN_00e466e0_class : public hkReferencedObject
+class hkpFirstPersonGun_View5 : public hkReferencedObject // src: XBOX_RETAIL_PDB 0x82b5cca8 (old: FUN_00e466e0_class)
 {
   public:
     int m_08;
@@ -166,13 +168,14 @@ class FUN_00e466e0_class : public hkReferencedObject
     int m_10;
     hkArray<hkReferencedObject*> m_children;
 
-    virtual ~FUN_00e466e0_class() throw();
+    virtual ~hkpFirstPersonGun_View5() throw();
 };
 
 // Destructor releases every child in m_children by calling removeReference on each element.
 // @fnv 0x00e466e0
+// src: XBOX_RETAIL_PDB 0x82b5cca8
 // pdb: hkpFirstPersonGun::~hkpFirstPersonGun | hkpFirstPersonGun.obj | retail, call graph (shared callers), high
-FUN_00e466e0_class::~FUN_00e466e0_class() throw()
+hkpFirstPersonGun_View5::~hkpFirstPersonGun_View5() throw()
 {
     for (int i = 0; i < m_children.m_iElementCount; i++)
         m_children.m_data[i]->removeReference();
@@ -181,23 +184,24 @@ FUN_00e466e0_class::~FUN_00e466e0_class() throw()
 
 struct FUN_00e466e0_Obj
 {
-    void FUN_00e466e0();
+    void hkpFirstPersonGun_Destructor();
 };
 
-class FUN_00e46750_Obj;
+class hkpFirstPersonGun_View;
 
-class FUN_00e46750_Obj : public hkpFirstPersonGun
+class hkpFirstPersonGun_View : public hkpFirstPersonGun // src: XBOX_RETAIL_PDB 0x82b5cca8 (old: FUN_00e46750_Obj)
 {
   public:
-    void FUN_00e466e0();
-    int FUN_00e46750(unsigned char flag);
+    void hkpFirstPersonGun_Destructor();
+    int ScalarDeletingDestructor(unsigned char flag);
 };
 
 // @fnv 0x00e46750
+// src: XBOX_RETAIL_PDB 0x82b5cd60
 // pdb: hkpFirstPersonGun::`scalar deleting destructor' | hkpFirstPersonGun.obj | retail, vtable slot, high
-int FUN_00e46750_Obj::FUN_00e46750(unsigned char flag)
+int hkpFirstPersonGun_View::ScalarDeletingDestructor(unsigned char flag)
 {
-    FUN_00e466e0();
+    hkpFirstPersonGun_Destructor();
 
     if (flag & 1)
     {
@@ -243,7 +247,7 @@ __forceinline void hkVector4q::setXYZ(const hkVector4q& v)
 }
 
 namespace fnv_00e464e0 {
-extern hkVector4q DAT_01267e30;
+extern hkVector4q hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern float DAT_0104da48;
 extern float DAT_0104da4c;
 
@@ -286,7 +290,7 @@ struct hkpSphereShapeq
     static void operator delete(void* p, unsigned int nbytes);
 
     hkpSphereShapeq(float radius) throw();
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct hkpCollidableq
@@ -374,7 +378,7 @@ struct hkpClosestCdPointCollectorq
 
     hkpClosestCdPointCollectorq()
     {
-        m_ppVirtualMethodTable = &DAT_010c476c;
+        m_ppVirtualMethodTable = &hkpClosestCdPointCollector_vftable;
         reset();
     }
     void reset()
@@ -388,7 +392,7 @@ struct hkpClosestCdPointCollectorq
         return m_pRootCollidableA != 0;
     }
 
-    static int DAT_010c476c;
+    static int hkpClosestCdPointCollector_vftable;
 };
 
 struct hkpWorldq
@@ -408,11 +412,11 @@ struct LinearCastResult
 
 // Performs a sphere linear cast in the physics world and stores the hit point, normal, rigid body, and shape key in the result.
 // @fnv 0x00e464e0
-// src: GUESS 0x00e464e0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82b5c9f0
 // pdb: hkpFirstPersonGun::sweepSphere | hkpFirstPersonGun.obj | retail, object-file run extension, low
 // pdb params: world, sweepStart, radius, sweepEnd, out
 // pdb locals: collidable, castCollector, startTransform, linearCastInput
-hkResult hkpWorldq_CastSphereAndStoreHit(hkpWorldq* world, const hkVector4q& from, float radius, const hkVector4q& to,
+hkResult hkpFirstPersonGun_sweepSphere(hkpWorldq* world, const hkVector4q& from, float radius, const hkVector4q& to,
                       LinearCastResult* result)
 {
     hkpSphereShapeq* sphere = new hkpSphereShapeq(radius);
@@ -432,7 +436,7 @@ hkResult hkpWorldq_CastSphereAndStoreHit(hkpWorldq* world, const hkVector4q& fro
 
     world->hkpWorld_linearCast(&collidable, input, collector, 0);
 
-    sphere->FUN_00c905b0();
+    sphere->hkReferencedObject_removeReference();
 
     if (collector.DidHit())
     {
@@ -446,7 +450,7 @@ hkResult hkpWorldq_CastSphereAndStoreHit(hkpWorldq* world, const hkVector4q& fro
 
     result->m_pRigidBody = 0;
     result->m_vContactPosition = to;
-    result->m_vHitNormal.setXYZ(DAT_01267e30);
+    result->m_vHitNormal.setXYZ(hkVector4Zero);
     result->m_uiCollisionShapeKey = 0xffffffff;
     return HK_FAILURE;
 }

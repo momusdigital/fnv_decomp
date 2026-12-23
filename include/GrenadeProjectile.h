@@ -26,11 +26,11 @@ public:
     void FinishSetup();
     void SetLightEnabled();
     bool Projectile_IsFlagSet(int flag);
-    void TESObjectREFR_SetLight_005726e0(void* apObj, bool abStateOn);
+    void TESObjectREFR_SetLight_2(void* apObj, bool abStateOn);
     bool TurnOff(int apActionActor, bool abSilent);
     bool Projectile_DisarmPlacedExplosives(int apActionActor, bool abSilent);
     void ReportHavokDeactivation();
-    void RevertBGS_009b4d10(BGSLoadFormBuffer* buffer);
+    void GrenadeProjectile_Revert(BGSLoadFormBuffer* buffer);
     void DispatchReferenceSourceFiles(ObjHelper*, void*, void*, void*, void*, void*, void*);
     void HandleContactHit(GPContact* arEvent);
 };

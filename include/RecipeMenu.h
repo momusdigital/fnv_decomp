@@ -21,8 +21,8 @@ public:
     unsigned char pTiles[0xDC]; // src: XBOX_RETAIL_PDB +0x28 (old: layoutExtension)
 
     int GetMenuID_00726f00();
-    void* FUN_00726f20(unsigned int flags);
-    void FUN_00726f50();
+    void* RecipeMenu_ScalarDeletingDestructor(unsigned int flags);
+    void RecipeMenu_Destructor();
     int GetID();
     void OnAction(int action, Tile* tile);
     void PopulateChallengeList(int unused, int type);
@@ -31,5 +31,5 @@ public:
     void RecipeMenu_DoIdle();
     void RecipeMenu_PopulateItemStatsDisplay(TESForm*, Tile*);
     void RecipeMenu_PopulateItemStatsDisplay(TESForm*, MenuTileList*);
-    void FUN_00a1d910();
+    void Menu_StartFadeOut();
 };

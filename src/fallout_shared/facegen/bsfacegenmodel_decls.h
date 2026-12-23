@@ -75,7 +75,7 @@ class GeometryBufferView
     unsigned int stride;
     unsigned int count;
     GeometryBufferView();
-    unsigned int* FUN_00717e50();
+    unsigned int* FOHUDEffectManager_GetPacker();
     void* Modelloader_GetReferencedThis();
     void NiGeometryDataIteratorNiPoint3_Get(unsigned int, NiPoint3&);
     void FUN_0065b390(unsigned int, const NiPoint3&);
@@ -139,7 +139,7 @@ class NarrowString
 };
 extern ModelLoader* g_modelLoader;
 extern TES* g_TES;
-extern const char* DAT_0119b734[];
+extern const char* pHairPartName[]; // src: XBOX_RETAIL_PDB 0x8301da40 (old: DAT_0119b734)
 int __cdecl BSstricmp(const char*, const char*);
 int Warning(const char*, ...);
 int NiTexturingProperty_GetType();

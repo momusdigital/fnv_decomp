@@ -9,13 +9,13 @@
 #include "../../../../include/NiTPointerMap.h"
 #include "../../../../include/StrArr.h"
 
-extern "C" void* g_01202688;
+extern "C" void* NiPSysVortexFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091d80 (old: g_01202688)
 
 // @fnv 0x00c26810
 // src: COMMUNITY 0x00c26810
 void* __cdecl NiPSysVortexFieldModifier_GetRTTI()
 {
-    return &g_01202688;
+    return &NiPSysVortexFieldModifier_ms_RTTI;
 }
 
 // pdb: class NiPSysVortexFieldModifier, size 0x3c, bases: NiPSysFieldModifier, 1 members
@@ -102,32 +102,33 @@ void ParticleDragCloneOwner::RemapDragObject(CloningProcess& aCloneProcess)
     }
 }
 
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_2(void*);
 
-extern void* _g_01202688;
+extern void* NiPSysVortexFieldModifier_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83091d80 (old: _g_01202688)
 
-struct C27A30Base
+struct NiPSysFieldModifier_View2 // src: XBOX_RETAIL_PDB 0x82890f00 (old: C27A30Base)
 {
-    void FUN_00c322b0(StrArr*);
+    void NiPSysFieldModifier_GetViewerStrings(StrArr*);
 };
 
-struct FUN_00c27060_shell : C27A30Base
+struct NiPSysVortexFieldModifier_View : NiPSysFieldModifier_View2 // src: XBOX_RETAIL_PDB 0x82883908 (old: FUN_00c27060_shell)
 {
-    void AppendNameAndDirection(StrArr* pkStrings);
+    void NiPSysVortexFieldModifier_GetViewerStrings(StrArr* pkStrings);
 };
 
 // @fnv 0x00c27060
+// src: XBOX_RETAIL_PDB 0x82883908
 // pdb: NiPSysVortexFieldModifier::GetViewerStrings | NiPSysVortexFieldModifier.obj | retail, object-file run extension, low
 // pdb params: pkStrings
-void FUN_00c27060_shell::AppendNameAndDirection(StrArr* pkStrings)
+void NiPSysVortexFieldModifier_View::NiPSysVortexFieldModifier_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00c322b0(pkStrings);
-    char* pcStr = _FUN_00a7d330(_g_01202688);
+    NiPSysFieldModifier_GetViewerStrings(pkStrings);
+    char* pcStr = NiGetViewerString_2(NiPSysVortexFieldModifier_ms_RTTI_View);
     unsigned int uiIdx = pkStrings->m_usSize;
     if (uiIdx >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(pkStrings->m_usGrowBy + uiIdx);
     pkStrings->SetAt(uiIdx, pcStr);
-    pcStr = ((NiPoint3*)((char*)this + 0x30))->GetViewerString_00a59af0("Direction");
+    pcStr = ((NiPoint3*)((char*)this + 0x30))->NiPoint3_GetViewerString("Direction");
     uiIdx = pkStrings->m_usSize;
     if (uiIdx >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(pkStrings->m_usGrowBy + uiIdx);
@@ -209,7 +210,7 @@ struct Pt_c268
         return x * o.x + y * o.y + z * o.z;
     }
     // The game helper forms the unit cross product with this vector as receiver.
-    Pt_c268 FUN_0053d1a0(const Pt_c268& pt) const;
+    Pt_c268 NiPoint3_UnitCross(const Pt_c268& pt) const;
     Pt_c268& operator-=(const Pt_c268& o)
     {
         x -= o.x;
@@ -221,15 +222,15 @@ struct Pt_c268
 extern const Pt_c268 _NiPoint3_ZERO;
 
 // @fnv 0x00c26820
-// src: GUESS 0x00c26820 (confidence: low)
-Pt_c268 __stdcall Object_ProcessAndReturnValue_00c26820(const Pt_c268& origin, const Pt_c268& direction, const Pt_c268& point)
+// src: XBOX_RETAIL_PDB 0x82882e38
+Pt_c268 __stdcall NiPSysVortexFieldModifier_VortexDirection(const Pt_c268& origin, const Pt_c268& direction, const Pt_c268& point)
 {
     Pt_c268 vDifference = point - origin;
     float dot = vDifference * direction;
     vDifference -= direction * dot;
     if (vDifference.x == _NiPoint3_ZERO.x && vDifference.y == _NiPoint3_ZERO.y && vDifference.z == _NiPoint3_ZERO.z)
         return vDifference;
-    return direction.FUN_0053d1a0(vDifference);
+    return direction.NiPoint3_UnitCross(vDifference);
 }
 
 #include <math.h>
@@ -317,7 +318,7 @@ struct VortexModifier
     int unk2c;
     NiPoint3 m_kLightVector;
 
-    NiPoint3 Object_ProcessAndReturnValue_00c26820(const NiPoint3& akStart, const NiPoint3& kDirection, const NiPoint3& kPoint);
+    NiPoint3 NiPSysVortexFieldModifier_VortexDirection(const NiPoint3& akStart, const NiPoint3& kDirection, const NiPoint3& kPoint);
     void ApplyVortexVelocityWithinDistance(float fTime, PSysData* pkData);
 };
 
@@ -341,7 +342,7 @@ void VortexModifier::ApplyVortexVelocityWithinDistance(float fTime, PSysData* pk
         NiTransform kFieldToPSys = kInvPSys * kField;
         NiPoint3 kPosition = (*(NiPoint3*)&kFieldToPSys.m_Translate);
         NiPoint3 kDirection = (*(Mat3*)&kFieldToPSys.m_Rotate) * m_kLightVector;
-        kDirection.Unitize_004a0c10();
+        kDirection.NiPoint3_Unitize_2();
         float fMaxDistanceSqr = m_fDistanceLimit * m_fDistanceLimit;
         for (unsigned short us = 0; us < pkData->m_usActiveVertices; us++)
         {
@@ -354,7 +355,7 @@ void VortexModifier::ApplyVortexVelocityWithinDistance(float fTime, PSysData* pk
                 float fDistance = static_cast<const NiPoint3&>(kParticlePosition - (*(NiPoint3*)&kFieldToPSys.m_Translate)).Length();  // the inline const body, as the stand-in had only that one
                 if (fDistance != 0.0f && fDistance <= fMaxDistanceSqr)
                 {
-                    NiPoint3 kDeltaV = Object_ProcessAndReturnValue_00c26820(kPosition, kDirection, kParticlePosition);
+                    NiPoint3 kDeltaV = NiPSysVortexFieldModifier_VortexDirection(kPosition, kDirection, kParticlePosition);
                     kDeltaV *= m_fInfluence * fDeltaT;
                     pkCurrentParticle->m_kValue += kDeltaV;
                 }
@@ -377,7 +378,7 @@ struct NormVec3
     float x;
     float y;
     float z;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
 };
 typedef char _sizecheck_NiTransform[sizeof(NiTransform) == 52 ? 1 : -1];
 struct TransformNode
@@ -502,7 +503,7 @@ void ForceOwner::ApplyParticleForces(float delta, ParticleList* list)
     combined.FUN_0062c250(pA, transformB);
     NiPoint3 axis = RotMul(&transformA.m_Rotate.m_pEntry[0][0], m_dir);
     NiPoint3 origin = (*(NiPoint3*)&transformA.m_Translate);
-    ((NormVec3*)&axis)->Unitize_004a0c10();
+    ((NormVec3*)&axis)->NiPoint3_Unitize_2();
     for (unsigned short i = 0; i < list->count; ++i)
     {
         Particle* pParticle = list->particles + i;
@@ -526,7 +527,7 @@ namespace fnv_00c2c170 {
 struct AirVector
 {
     float x, y, z;
-    __declspec(noalias) void Unitize_004a0c10();
+    __declspec(noalias) void NiPoint3_Unitize_2();
     float SquaredLength() const
     {
         return x * x + y * y + z * z;
@@ -619,8 +620,8 @@ void AirField::NiPSysDragModifier_Update(float fTime, const AirParticles* pkData
     transform.FUN_004b4880(inverse);
     inverse.FUN_0062c250(&transform, fieldWorld);
     AirVector axis;
-    axis = (const AirVector&)((Mat3*)&transform)->FUN_004b4500(*(NiPoint3*)&direction);
-    axis.Unitize_004a0c10();
+    axis = (const AirVector&)((Mat3*)&transform)->NiMatrix3_OperatorMultiply_2(*(NiPoint3*)&direction);
+    axis.NiPoint3_Unitize_2();
     float axisSquared = axis.SquaredLength();
     float range = farDistance - nearDistance;
     for (unsigned short i = 0; i < pkData->count; ++i)

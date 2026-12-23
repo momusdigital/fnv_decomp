@@ -25,7 +25,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* model, NiNode* apParentNode, 
         if (!attachment.face && IsSlotHidden(aeBipedObject))
             attachment.face = GetFaceGenModelForSlot(aeBipedObject);
         model->NiAVObject_SetTranslate(NiPoint3::ZERO);
-        if (apParentNode && model->FUN_0043b480() >= 2 && model->FUN_0043b4a0(1) && model->FUN_0043b4a0(1)->IsGeometry())
+        if (apParentNode && model->NiNode_GetArrayCount() >= 2 && model->NiNode_GetAt(1) && model->NiNode_GetAt(1)->IsGeometry())
         {
             attachment.attachNode = new NiNode(0);
             apParentNode->AttachChildInAvailableSlot(static_cast<NiAVObject*>(attachment.attachNode), true);
@@ -40,20 +40,20 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* model, NiNode* apParentNode, 
             if (boneNode)
                 boneNode->RemoveExtraDataByName(FixedStrings_QDVPG());
             boneNode->NiObjectNET_AddExtraData(FixedStrings_QDVPG(), metadata.bones);
-            for (unsigned int j = 0; j < model->FUN_0043b480(); ++j)
+            for (unsigned int j = 0; j < model->NiNode_GetArrayCount(); ++j)
             {
-                NiAVObject* child = model->FUN_0043b4a0(j);
+                NiAVObject* child = model->NiNode_GetAt(j);
                 if (child->IsGeometry() && child->IsGeometry()->GetSkinInstance())
                 {
-                    reinterpret_cast<BoneListExtraView*>(metadata.bones)->children.NiTPointerListBase_DFALL_NiTListItem_NiAVObject_NiAVObject_AddHead(model->FUN_0043b4a0(j));
+                    reinterpret_cast<BoneListExtraView*>(metadata.bones)->children.NiTPointerListBase_DFALL_NiTListItem_NiAVObject_NiAVObject_AddHead(model->NiNode_GetAt(j));
                 }
             }
         }
-        GlobalObject_004aff00 removed(0, 1);
-        for (unsigned int i = 0; i < model->FUN_0043b480(); ++i)
+        NiTObjectArray_View2 removed(0, 1);
+        for (unsigned int i = 0; i < model->NiNode_GetArrayCount(); ++i)
         {
             BipedSkinnedChild skinned;
-            skinned.child = model->FUN_0043b4a0(i);
+            skinned.child = model->NiNode_GetAt(i);
             if (skinned.child && !skinned.child->IsGeometry())
             {
                 ((BipedChildArray*)&removed)->Add(skinned.child);
@@ -138,7 +138,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* model, NiNode* apParentNode, 
                             BIPED_OBJECT_TEXT(model));
                         continue;
                     }
-                    binding.pBone = BSUtilities_GetObjectByName_004ade00(root, BIPED_OBJECT_NAME(binding.boneArray[j]));
+                    binding.pBone = BSUtilities_GetObjectByName_3(root, BIPED_OBJECT_NAME(binding.boneArray[j]));
                     if (binding.pBone)
                         skinned.skin->SetBone(j, binding.pBone);
                 }
@@ -194,7 +194,7 @@ void BipedAnim::AttachFaceGenNode()
         if (((TESObjectREFR*)this) == g_thePlayer)
         {
             pOwnerContext.biped = g_thePlayer->GetBipedAnimation(true);
-            DAT_011f2250.QuitVATSPlayback(false, true);
+            pVATS.QuitVATSPlayback(false, true);
             if (pOwnerContext.biped)
                 pOwnerContext.biped->RemoveBipedWeapon();
             pOwnerContext.biped = g_thePlayer->GetBipedAnimation(false);
@@ -232,9 +232,9 @@ void BipedAnim::AttachFaceGenNode()
                                 bool bow = false;
                                 if (pWeaponNode)
                                 {
-                                    for (unsigned int i = 0; i < pWeaponNode->FUN_0043b480(); ++i)
+                                    for (unsigned int i = 0; i < pWeaponNode->NiNode_GetArrayCount(); ++i)
                                     {
-                                        NiAVObject* child = pWeaponNode->FUN_0043b4a0(i);
+                                        NiAVObject* child = pWeaponNode->NiNode_GetAt(i);
                                         if (child && BIPED_OBJECT_TEXT(child) &&
                                             !BSstrcmp(BIPED_OBJECT_TEXT(child), "Bow"))
                                         {
@@ -281,7 +281,7 @@ void BipedAnim::AttachFaceGenNode()
             NiNode* pWeaponNode = pOwnerContext.process->GetTorchAttachNode(0);
             if (pWeaponNode)
             {
-                reinterpret_cast<SceneObjectRemover*>(FUN_00450b80(0))->RemoveObject(pWeaponNode);
+                reinterpret_cast<SceneObjectRemover*>(BSShaderManager_GetShadowSceneNode(0))->RemoveObject(pWeaponNode);
                 pWeaponNode->DetachAllChildren();
             }
             if (((TESObjectREFR*)this)->IsCreature())
@@ -297,7 +297,7 @@ void BipedAnim::AttachFaceGenNode()
                         nodes.found = (NiNode*)object;
                         if (nodes.found)
                         {
-                            reinterpret_cast<SceneObjectRemover*>(FUN_00450b80(0))->RemoveObject(nodes.found);
+                            reinterpret_cast<SceneObjectRemover*>(BSShaderManager_GetShadowSceneNode(0))->RemoveObject(nodes.found);
                             nodes.found->DetachAllChildren();
                         }
                     }
@@ -307,9 +307,9 @@ void BipedAnim::AttachFaceGenNode()
             if (pWeaponNode)
             {
                 bool bow = false;
-                for (unsigned int i = 0; i < pWeaponNode->FUN_0043b480(); ++i)
+                for (unsigned int i = 0; i < pWeaponNode->NiNode_GetArrayCount(); ++i)
                 {
-                    NiAVObject* child = pWeaponNode->FUN_0043b4a0(i);
+                    NiAVObject* child = pWeaponNode->NiNode_GetAt(i);
                     if (child && BIPED_OBJECT_TEXT(child) && !BSstrcmp(BIPED_OBJECT_TEXT(child), "Bow"))
                     {
                         bow = true;
@@ -318,7 +318,7 @@ void BipedAnim::AttachFaceGenNode()
                 }
                 if (bow)
                 {
-                    reinterpret_cast<SceneObjectRemover*>(FUN_00450b80(0))->RemoveObject(pWeaponNode);
+                    reinterpret_cast<SceneObjectRemover*>(BSShaderManager_GetShadowSceneNode(0))->RemoveObject(pWeaponNode);
                     pWeaponNode->DetachAllChildren();
                 }
             }
@@ -358,10 +358,10 @@ void BipedAnim::AttachFaceGenNode(NiNode* rootNode, NiNode* objectNode, NiNode* 
                 attachment.metadata = objectNode->GetExtraData(FixedStrings_QPrn());
             if (attachment.metadata)
             {
-                pName = (NiStringExtraData*)NiObject_DynamicCast(&DAT_011f4a38, (NiProperty*)attachment.metadata);
+                pName = (NiStringExtraData*)NiObject_DynamicCast(&NiStringExtraData_ms_RTTI, (NiProperty*)attachment.metadata);
                 if (pName)
                 {
-                    NiAVObject* found = BSUtilities_GetObjectByName_004ade00(rootNode, BIPED_EXTRA_STRING(pName));
+                    NiAVObject* found = BSUtilities_GetObjectByName_3(rootNode, BIPED_EXTRA_STRING(pName));
                     attachment.parent = (NiNode*)found;
                     if (!attachment.parent)
                     {
@@ -386,7 +386,7 @@ void BipedAnim::AttachFaceGenNode(NiNode* rootNode, NiNode* objectNode, NiNode* 
                 attachment.parent->AttachChildInAvailableSlot(static_cast<NiAVObject*>(objectNode), true);
                 NiUpdateData UpdateData((float)g_timeGlobal.GetTimeStamp(), false, false);
                 objectNode->UpdateDownwardPass(UpdateData, 0);
-                ShadowSceneNode* shadowScene = FUN_00450b80(0);
+                ShadowSceneNode* shadowScene = BSShaderManager_GetShadowSceneNode(0);
                 shadowScene->AddObject(objectNode);
                 NiAVObject* scabbard = SceneObjectLookup::GetObjectByName(objectNode, "Scb");
                 if (scabbard)
@@ -401,17 +401,17 @@ void BipedAnim::AttachFaceGenNode(NiNode* rootNode, NiNode* objectNode, NiNode* 
             if (pBackpackNode)
             {
                 if (rootNode == g_thePlayer->GetNode(true))
-                    pBackpackNode->FUN_00450f90(true);
+                    pBackpackNode->NiAVObject_SetAppCulled(true);
                 else
                 {
                     pBackpackNode->NiAVObject_SetScale(fScale);
                     attachment.metadata = pBackpackNode->GetExtraData(NiFixedString("UPB"));
                     if (attachment.metadata)
                     {
-                        pName = (NiStringExtraData*)NiObject_DynamicCast(&DAT_011f4a38, (NiProperty*)attachment.metadata);
+                        pName = (NiStringExtraData*)NiObject_DynamicCast(&NiStringExtraData_ms_RTTI, (NiProperty*)attachment.metadata);
                         if (pName)
                         {
-                            NiAVObject* found = BSUtilities_GetObjectByName_004ade00(rootNode, BIPED_EXTRA_STRING(pName));
+                            NiAVObject* found = BSUtilities_GetObjectByName_3(rootNode, BIPED_EXTRA_STRING(pName));
                             attachment.parent = (NiNode*)found;
                             if (attachment.parent)
                                 attachment.parent->AttachChildInAvailableSlot(static_cast<NiAVObject*>(pBackpackNode), true);
@@ -501,7 +501,7 @@ void BipedAnim::SetBipedPart(TESForm* apParent, TESModel* model, BIPED_OBJECT ae
 NiAVObject* BipedAnim::PrepareBipedModel(NiNode* model, BIPED_OBJECT slot, bool first, bool hair, BSFaceGenModel* face)
 {
     NiAVObject* result = model;
-    NiNode* multi = (NiNode*)NiObject_DynamicCast(&DAT_011f9140, (NiProperty*)model);
+    NiNode* multi = (NiNode*)NiObject_DynamicCast(&BSFadeNode_ms_RTTI, (NiProperty*)model);
     NiPointer<NiNode> temp(0);
     if (!result)
         return result;
@@ -519,9 +519,9 @@ NiAVObject* BipedAnim::PrepareBipedModel(NiNode* model, BIPED_OBJECT slot, bool 
             spAttach = root->GetParent();
         NiAVObject* pSkinned = 0;
         if (multi)
-            for (unsigned int j = 0; j < multi->FUN_0043b480(); ++j)
+            for (unsigned int j = 0; j < multi->NiNode_GetArrayCount(); ++j)
             {
-                NiNode* child = (NiNode*)multi->FUN_0043b4a0(j);
+                NiNode* child = (NiNode*)multi->NiNode_GetAt(j);
                 pSkinned = AttachSkinnedObject(child, 0, slot, first, hair, face);
             }
         else
@@ -648,7 +648,7 @@ BIPED_OBJECT BipedAnim::GetSkinBipedObject(NiAVObject* apObj, BSShaderPPLighting
 bool BipedAnim::Get1stPersonModelFileName(TESModel* model, char* ap1stPersonFileName)
 {
     TaskQueueInterface::CopyStringToBuffer(ap1stPersonFileName, 260, model->GetModelFilePath());
-    char* extension = strrchr_0040ab30(ap1stPersonFileName, '.');
+    char* extension = crt_strrchr(ap1stPersonFileName, '.');
     if (extension)
     {
         *extension = 0;
@@ -709,13 +709,13 @@ void BipedAnim::LoadBipedObject(TESNPC* npc, BIPED_OBJECT slot, IO_TASK_PRIORITY
 void BipedAnim::RemoveAllParts()
 {
     g_modelLoader->CallContainedObject();
-    ((ActorTaskManager*)&g_011c5cf0)->QueryPerformanceCounter(0);
+    ((ActorTaskManager*)&sPartsCriticalSection)->QueryPerformanceCounter(0);
     for (int i = 0; i < 20; ++i)
     {
         RemovePart((BIPED_OBJECT)i, true, 0);
         ClearBipedObject(&m_kPreviousObjects[i], true, 0);
     }
-    ((ActorTaskManager*)&g_011c5cf0)->WaitForTasksDuringRendering();
+    ((ActorTaskManager*)&sPartsCriticalSection)->WaitForTasksDuringRendering();
     g_modelLoader->ModelLoader_UnlockModelMap();
 }
 
@@ -727,7 +727,7 @@ void BipedAnim::RemoveAllParts()
 TESModel* BipedAnim::Get1stPersonModel(BIPED_OBJECT aeBipedObject, TESModel* model)
 {
     char path[260];
-    if (model == &DAT_011c5d10[aeBipedObject])
+    if (model == &Player1stPersonModel[aeBipedObject])
         return model;
     if (Get1stPersonModelFileName(model, path))
         return BipedAnim_Store1stPersonModel(aeBipedObject, path);
@@ -755,33 +755,33 @@ void BipedAnim::ApplyReferenceExtraData(NiNode* model, NiNode* apNode, BIPED_OBJ
     if (extra)
     {
         NiExtraData* addon = extra;
-        if (addon->FUN_00448a40())
+        if (addon->BSXFlags_QAddon())
             TESObjectREFR::ApplyReferenceExtraData(apNode);
     }
 }
 
-// Returns true only if both INI boolean settings at g_011d5a10 and g_011d5a44 are enabled.
+// Returns true only if both INI boolean settings at BSFaceGenManager_bUseMultiThreadedFaceGen and BSFaceGenManager_bUseFaceGenHeads are enabled.
 // @fnv 0x004abfa0
 // pdb: BSFaceGenManager::GetUseMultiThreading | BipedAnim.obj | debug, call graph, high
 bool BipedAnim::CanLoadHiddenBipedObjects()
 {
-    return *((SettingT<INISettingCollection>*)&g_011d5a10)->Bool() &&
-           *((SettingT<INISettingCollection>*)&g_011d5a44)->Bool();
+    return *((SettingT<INISettingCollection>*)&BSFaceGenManager_bUseMultiThreadedFaceGen)->Bool() &&
+           *((SettingT<INISettingCollection>*)&BSFaceGenManager_bUseFaceGenHeads)->Bool();
 }
 
 struct NiNode;
 struct TESObjectREFR;
-struct FUN_004aaca0_S
+struct BipedAnim_View2 // src: XBOX_RETAIL_PDB 0x822ed0f8 (old: FUN_004aaca0_S)
 {
     void BipedAnim_InitRoot(NiNode*);
-    FUN_004aaca0_S* BipedAnim_ctor(int apRef, NiNode* apNode);
+    BipedAnim_View2* BipedAnim_ctor(int apRef, NiNode* apNode);
 };
 // Zeroes the object's memory, stores a at offset 0x2b0, and if n is non-null calls InitBoneSlots(n); returns this.
 // @fnv 0x004aaca0
 // src: XBOX_RETAIL_PDB 0x004aaca0
 // pdb: BipedAnim::BipedAnim | BipedAnim.obj | retail, call graph (shared callers), high
 // pdb params: apRef, apNode
-FUN_004aaca0_S* FUN_004aaca0_S::BipedAnim_ctor(int apRef, NiNode* apNode)
+BipedAnim_View2* BipedAnim_View2::BipedAnim_ctor(int apRef, NiNode* apNode)
 {
     memset(this, 0, 0x2b4);
     memset((char*)this + 0x16c, 0, 0x140);
@@ -798,7 +798,7 @@ FUN_004aaca0_S* FUN_004aaca0_S::BipedAnim_ctor(int apRef, NiNode* apNode)
 
 struct BipedAnimObject;
 struct TESForm;
-struct FUN_004aaff0_S
+struct BipedAnim_View4 // src: XBOX_DEBUG_PDB 0x825d52b8 (old: FUN_004aaff0_S)
 {
     void ClearBipedObject(BipedAnimObject*, bool, TESForm*);
     void BipedAnim_RemovePart(int aeObj, bool abClear, TESForm* aiClearValue);
@@ -808,7 +808,7 @@ struct FUN_004aaff0_S
 // src: XBOX_PDB 0x004aaff0
 // pdb: BipedAnim::RemovePart | BipedAnim.obj | debug, call graph, high
 // pdb params: aeObj, abClear, aiClearValue
-void FUN_004aaff0_S::BipedAnim_RemovePart(int aeObj, bool abClear, TESForm* aiClearValue)
+void BipedAnim_View4::BipedAnim_RemovePart(int aeObj, bool abClear, TESForm* aiClearValue)
 {
     ClearBipedObject((BipedAnimObject*)((char*)this + aeObj * 16 + 0x2c), abClear, aiClearValue);
 }
@@ -826,7 +826,7 @@ struct TaskQueueInterface_Ext
     void TaskQueueInterface_QueueBiped3DDetach(NiAVObject*);
 };
 
-TaskQueueInterface_Ext* __cdecl FUN_004537b0();
+TaskQueueInterface_Ext* __cdecl TaskQueueInterface_GetInstance();
 
 // @fnv 0x004ab020
 // pdb: BipedAnim::RemovePart | BipedAnim.obj | retail, call graph (shared callers), high
@@ -840,7 +840,7 @@ void BipedAnim::ClearBipedObject(BipedAnimObject* apObj, bool abClear, TESForm* 
         if (!IsConditionMet())
             BipedAnim_RunBiped3DDetach(apObj->m_pSceneObject);
         else
-            FUN_004537b0()->TaskQueueInterface_QueueBiped3DDetach(apObj->m_pSceneObject);
+            TaskQueueInterface_GetInstance()->TaskQueueInterface_QueueBiped3DDetach(apObj->m_pSceneObject);
         g_modelLoader->ModelLoader_ReleaseFile(apObj->m_pModel->GetModelFilePath());
         apObj->m_pSceneObject = 0;
     }
@@ -858,7 +858,7 @@ int __fastcall TESModel_GetSkinFlags(unsigned char* pThis)
     return pThis[0x14] & 0xe;
 }
 
-struct FUN_004ac110_shell : public TESNPC
+struct TESNPC_View9 : public TESNPC // src: XBOX_DEBUG_PDB 0x825d6c08 (old: FUN_004ac110_shell)
 {
     TESRace* TESNPC_GetRace();
 };
@@ -866,7 +866,7 @@ struct FUN_004ac110_shell : public TESNPC
 // @fnv 0x004ac110
 // src: XBOX_PDB 0x004ac110
 // pdb: TESNPC::GetRace | BipedAnim.obj | debug, upstream name already matches, high
-TESRace* FUN_004ac110_shell::TESNPC_GetRace()
+TESRace* TESNPC_View9::TESNPC_GetRace()
 {
     return (TESRace*)((BGSBipedModelList*)((char*)this + 0x10c))->GetList();
 }
@@ -883,20 +883,20 @@ struct PB
 };
 int NiObjectNET_GetDefaultCopyType();
 char NiObjectNET_GetDefaultAppendCharacter();
-struct FUN_004ad0c0_S
+struct NiCloningProcess_View // src: XBOX_RETAIL_PDB 0x821f6778 (old: FUN_004ad0c0_S)
 {
     PA* a;
     PB* b;
     int c;
     char d;
-    FUN_004ad0c0_S* NiCloningProcess_ctor(int uiHashSize);
+    NiCloningProcess_View* NiCloningProcess_ctor(int uiHashSize);
 };
 // Allocates a PA and a PB from x, stores results of FUN_004ad1b0 and FUN_004ad1c0, and returns this.
 // @fnv 0x004ad0c0
 // src: XBOX_RETAIL_PDB 0x004ad0c0
 // pdb: NiCloningProcess::NiCloningProcess | BipedAnim.obj | retail, call graph, high
 // pdb params: uiHashSize
-FUN_004ad0c0_S* FUN_004ad0c0_S::NiCloningProcess_ctor(int uiHashSize)
+NiCloningProcess_View* NiCloningProcess_View::NiCloningProcess_ctor(int uiHashSize)
 {
     a = new PA(uiHashSize);
     b = new PB(uiHashSize);
@@ -918,9 +918,9 @@ struct FUN_004ad1d0_Obj
 
 // Deletes the two objects pointed to by p0 and p4.
 // @fnv 0x004ad1d0
-// src: GUESS 0x004ad1d0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x822ec570
 // pdb: NiCloningProcess::~NiCloningProcess | BipedAnim.obj | debug, call graph, medium
-void __fastcall Bipedanim_ReleaseStorage_004ad1d0(FUN_004ad1d0_Obj* pThis)
+void __fastcall NiCloningProcess_Destructor(FUN_004ad1d0_Obj* pThis)
 {
     delete pThis->p0;
     delete pThis->p4;
@@ -944,14 +944,14 @@ void FUN_004ad240_c::SetScale(float afScale)
     x = afScale;
 }
 
-void __fastcall Bipedanim_ReleaseStorage_004ad1d0(void*);
+void __fastcall NiCloningProcess_Destructor(void*);
 
 // @fnv 0x004ad270
-// src: GUESS 0x004ad270 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x825d7f60
 // pdb: BSCloningProcess::~BSCloningProcess | BipedAnim.obj | debug, call graph, medium
-void __fastcall Bipedanim_ForwardCall_004ad270(void* p)
+void __fastcall BSCloningProcess_Destructor(void* p)
 {
-    Bipedanim_ReleaseStorage_004ad1d0(p);
+    NiCloningProcess_Destructor(p);
 }
 
 void __cdecl _fnv_CopyFilePath(char* dst, unsigned int dstSize, const char* src, unsigned int count);
@@ -966,7 +966,7 @@ void __cdecl BSstrncpy(char* apString1, const char* apString2, unsigned int aiLe
     _fnv_CopyFilePath(apString1, aiLen + 1, apString2, aiLen);
 }
 
-struct FUN_004add70_shell : public NiNode
+struct NiNode_View30 : public NiNode // src: XBOX_DEBUG_PDB 0x825d8d30 (old: FUN_004add70_shell)
 {
     void NiNode_CompactChildArray();
 };
@@ -978,7 +978,7 @@ void __fastcall TrimTrailingNullPointers(void* p);
 // @fnv 0x004add70
 // src: COMMUNITY 0x004add70
 // pdb: NiNode::CompactChildArray | BipedAnim.obj | debug, upstream name already matches, high
-void FUN_004add70_shell::NiNode_CompactChildArray()
+void NiNode_View30::NiNode_CompactChildArray()
 {
     FUN_004afc80(reinterpret_cast<char*>(this) + 0x9C);
     TrimTrailingNullPointers(reinterpret_cast<char*>(this) + 0x9C);
@@ -998,7 +998,7 @@ void FUN_004adda0_shell::SetBone(unsigned int uiIndex, NiAVObject* pkBone)
 
 struct DummyArr
 {
-    void FUN_00558dd0(int);
+    void NiPointer_OperatorAssign_6(int);
 };
 
 struct DummyThis
@@ -1018,56 +1018,57 @@ struct StackArg
 // pdb params: apShape
 void __fastcall BSMultiBound_SetShape(DummyThis* this_ptr, StackArg aStackArg)
 {
-    this_ptr->arr.FUN_00558dd0(aStackArg.val);
+    this_ptr->arr.NiPointer_OperatorAssign_6(aStackArg.val);
 }
 
-void __cdecl BSUtilities_GetObjectByName_00c4b470(int, int, int);
+void __cdecl BSUtilities_GetObjectByName_5(int, int, int);
 
 // @fnv 0x004ade00
-// src: XBOX_PDB 0x004ade00
+// src: XBOX_DEBUG_PDB 0x825d8e98 (was XBOX_PDB)
 // pdb: BSUtilities::GetObjectByName | BipedAnim.obj | debug, call graph (shared callers), high
 // pdb params: apScene, apName
-void __cdecl BSUtilities_GetObjectByName_004ade00(int apScene, int apName)
+void __cdecl BSUtilities_GetObjectByName_3(int apScene, int apName)
 {
-    BSUtilities_GetObjectByName_00c4b470(apScene, apName, 1);
+    BSUtilities_GetObjectByName_5(apScene, apName, 1);
 }
 
-void __fastcall FUN_004afc20(void* pThis);
+void __fastcall NiTArray_Destructor_3(void* pThis);
 
 // @fnv 0x004ade20
 // src: XBOX_DEBUG_PDB 0x004ade20
 // pdb: NiTObjectArray<NiPointer<NiAVObject> >::~NiTObjectArray<NiPointer<NiAVObject> > | BipedAnim.obj | debug, call graph, high
 void __fastcall NiTObjectArray_NiPointer_NiAVObject_dtor(void* pThis)
 {
-    FUN_004afc20(pThis);
+    NiTArray_Destructor_3(pThis);
 }
 
-struct FUN_004ae6a0_shell : public bhkWorldObject
+struct bhkWorldObject_View18 : public bhkWorldObject // src: XBOX_RETAIL_PDB 0x822ec4f8 (old: FUN_004ae6a0_shell)
 {
     bhkShape* bhkWorldObject_GetShape();
 };
 
-void* __fastcall GetStringCStr(void*);
+void* __fastcall bhkWorldObject_GethkShape(void*);
 bhkShape* __cdecl bhkShape_Getbhk(void*);
 
 // @fnv 0x004ae6a0
 // src: XBOX_PDB 0x004ae6a0
 // pdb: bhkWorldObject::GetShape | BipedAnim.obj | retail, upstream name already matches, high
-bhkShape* FUN_004ae6a0_shell::bhkWorldObject_GetShape()
+bhkShape* bhkWorldObject_View18::bhkWorldObject_GetShape()
 {
-    return bhkShape_Getbhk(GetStringCStr(this));
+    return bhkShape_Getbhk(bhkWorldObject_GethkShape(this));
 }
 
-struct Dummy_004ae6c0
+struct bhkWorldObject_View16 // src: XBOX_RETAIL_PDB 0x822ec430 (old: Dummy_004ae6c0)
 {
     BSStringT<char>* bhkWorldObject_GetCollidableRw();
 };
 
 // Calls FUN_004ae700 to get a BSStringT<char> and returns its character buffer, or null if the string pointer is null.
 // @fnv 0x004ae6c0
+// src: XBOX_RETAIL_PDB 0x822ec490
 // pdb: NiCloningProcess::~NiCloningProcess | BipedAnim.obj | retail, object-file run extension, low
 // pdb note: debug build links it to bhkWorldObject::GethkShape
-const char* __fastcall GetStringCStr(Dummy_004ae6c0* pThis)
+const char* __fastcall bhkWorldObject_GethkShape(bhkWorldObject_View16* pThis)
 {
     BSStringT<char>* str = pThis->bhkWorldObject_GetCollidableRw();
     return str ? (const char*)*str : 0;
@@ -1078,7 +1079,7 @@ struct FormS
 {
     SrcList* GetSourceFiles();
 };
-struct FUN_004ae700_S
+struct bhkWorldObject_View // src: XBOX_RETAIL_PDB 0x822ec430 (old: FUN_004ae700_S)
 {
     FormS* Bipedanim_GetReferenceFlagsOrZero();
     void SetShaderName();
@@ -1088,7 +1089,7 @@ struct FUN_004ae700_S
 // src: XBOX_PDB 0x004ae700
 // pdb: bhkWorldObject::GetCollidableRw | BipedAnim.obj | retail, upstream name already matches, high
 // pdb locals: pCollideRw, pwo
-SrcList* FUN_004ae700_S::bhkWorldObject_GetCollidableRw()
+SrcList* bhkWorldObject_View::bhkWorldObject_GetCollidableRw()
 {
     SrcList* r = 0;
     FormS* f = Bipedanim_GetReferenceFlagsOrZero();
@@ -1143,18 +1144,18 @@ void FUN_004af880_shell::NiSourceTexture_SetLookNormal()
 }
 
 class BSFaceGenManager;
-extern BSFaceGenManager* DAT_011d59e8;
+extern BSFaceGenManager* BSFaceGenManager_pInstance; // src: XBOX_RETAIL_PDB 0x8306d854 (old: DAT_011d59e8)
 
-// Returns the NiTexture stored at offset 0x11a0 of DAT_011d59e8, or a null NiPointer if DAT_011d59e8 is null.
+// Returns the NiTexture stored at offset 0x11a0 of BSFaceGenManager_pInstance, or a null NiPointer if BSFaceGenManager_pInstance is null.
 // @fnv 0x004af8a0
 // src: COMMUNITY 0x004af8a0
 // pdb: BSFaceGenManager::GetDefaultDetailModulationTexture | BipedAnim.obj | debug, object-file run extension, low
 NiTexture* __cdecl BSFaceGenUtils_GetDefaultDetailModulationTexture()
 {
-    return DAT_011d59e8 ? *(const NiPointer<NiTexture>*)((const char*)DAT_011d59e8 + 0x11a0) : NiPointer<NiTexture>(0);
+    return BSFaceGenManager_pInstance ? *(const NiPointer<NiTexture>*)((const char*)BSFaceGenManager_pInstance + 0x11a0) : NiPointer<NiTexture>(0);
 }
 
-struct FUN_004afa20_shell : public BipedAnim
+struct BipedAnim_View14 : public BipedAnim // src: XBOX_DEBUG_PDB 0x825db298 (old: FUN_004afa20_shell)
 {
     TESModel* BipedAnim_Store1stPersonModel(int, char*);
 };
@@ -1168,13 +1169,13 @@ struct TESFullNameSetFullNameAccess : public TESFullName
 // src: COMMUNITY 0x004afa20
 // pdb: BipedAnim::Store1stPersonModel | BipedAnim.obj | debug, upstream name already matches, high
 // pdb params: aeBipedObject, ap1stPersonFileName
-TESModel* FUN_004afa20_shell::BipedAnim_Store1stPersonModel(int aeBipedObject, char* ap1stPersonFileName)
+TESModel* BipedAnim_View14::BipedAnim_Store1stPersonModel(int aeBipedObject, char* ap1stPersonFileName)
 {
-    reinterpret_cast<TESFullName*>(&DAT_011c5d10[aeBipedObject])
+    reinterpret_cast<TESFullName*>(&Player1stPersonModel[aeBipedObject])
             ->*reinterpret_cast<void (TESFullName::*)(const char*)>(&TESFullNameSetFullNameAccess::SetFullName);
-    reinterpret_cast<TESFullNameSetFullNameAccess*>(&DAT_011c5d10[aeBipedObject])
+    reinterpret_cast<TESFullNameSetFullNameAccess*>(&Player1stPersonModel[aeBipedObject])
         ->TESFullNameSetFullNameAccess::SetFullName(ap1stPersonFileName);
-    return &DAT_011c5d10[aeBipedObject];
+    return &Player1stPersonModel[aeBipedObject];
 }
 
 void __cdecl BSstrlwr(char*, int);
@@ -1214,12 +1215,12 @@ S4411* S4411::InitWithGlobal(int uiMaxSize, int uiGrowBy)
     return this;
 }
 
-struct Dummy_004f8a90
+struct SettingCollectionMap_View3 // src: XBOX_DEBUG_PDB 0x8264c2d0 (old: Dummy_004f8a90)
 {
     void SettingCollectionMap_Setting_Get(int, int*);
 };
 
-struct FUN_004f8a30_shell2
+struct SettingCollectionMap_View7 // src: XBOX_DEBUG_PDB 0x8264c250 (old: FUN_004f8a30_shell2)
 {
     int SettingCollectionMap_Setting_GetPtr(int apID);
 };
@@ -1230,10 +1231,10 @@ struct FUN_004f8a30_shell2
 // pdb: SettingCollectionMap<Setting>::GetPtr | XGameSetting.obj | debug, call graph, high
 // pdb params: apID
 // pdb locals: ps
-int FUN_004f8a30_shell2::SettingCollectionMap_Setting_GetPtr(int apID)
+int SettingCollectionMap_View7::SettingCollectionMap_Setting_GetPtr(int apID)
 {
     int result = 0;
-    ((Dummy_004f8a90*)this)->SettingCollectionMap_Setting_Get(apID, &result);
+    ((SettingCollectionMap_View3*)this)->SettingCollectionMap_Setting_Get(apID, &result);
     return result;
 }
 
@@ -1248,7 +1249,7 @@ float FUN_009cdae0_shell::GetFloatAt64()
     return *(float*)((char*)this + 0x64);
 }
 
-NiAVObject* __cdecl BSUtilities_GetObjectByName_00c4b310(NiAVObject*, NiFixedString*, int);
+NiAVObject* __cdecl BSUtilities_GetObjectByName_4(NiAVObject*, NiFixedString*, int);
 
 // @fnv 0x004aae30
 // src: COMMUNITY 0x004aae30
@@ -1256,7 +1257,7 @@ NiAVObject* __cdecl BSUtilities_GetObjectByName_00c4b310(NiAVObject*, NiFixedStr
 // pdb params: apScene, apName
 NiAVObject* __cdecl BSUtilities_GetObjectByName(NiAVObject* apObject, NiFixedString* a2)
 {
-    return BSUtilities_GetObjectByName_00c4b310(apObject, a2, 1);
+    return BSUtilities_GetObjectByName_4(apObject, a2, 1);
 }
 
 extern NiFixedString* DAT_011c61e4;
@@ -1268,7 +1269,7 @@ const NiFixedString& FixedStrings_QDVPG()
     return *DAT_011c61e4;
 }
 
-struct FUN_004ad030_shell
+struct TESObjectWEAP_View19 // src: XBOX_DEBUG_PDB 0x825d7d80 (confidence: medium) (old: FUN_004ad030_shell)
 {
     int pad0[75];
     int flags;
@@ -1276,7 +1277,7 @@ struct FUN_004ad030_shell
 };
 
 // @fnv 0x004ad030
-bool FUN_004ad030_shell::GetFlag()
+bool TESObjectWEAP_View19::GetFlag()
 {
     return (flags & 0x2000) ? true : false;
 }
@@ -1324,7 +1325,7 @@ unsigned int NiMaterialProperty_GetType()
     return 2;
 }
 
-struct FUN_004aae50_shell : BipedAnim
+struct BipedAnim_View3 : BipedAnim // src: XBOX_DEBUG_PDB 0x824c50f8 (old: FUN_004aae50_shell)
 {
     void CompleteModelLoadTask_Thunk();
 };
@@ -1332,7 +1333,7 @@ struct FUN_004aae50_shell : BipedAnim
 // @fnv 0x004aae50
 // src: GUESS 0x004aae50 (confidence: medium)
 // pdb: BipedAnim::~BipedAnim | BipedAnim.obj | debug, object-file gap fill, medium
-void FUN_004aae50_shell::CompleteModelLoadTask_Thunk()
+void BipedAnim_View3::CompleteModelLoadTask_Thunk()
 {
     RemoveAllParts();
 }
@@ -1370,17 +1371,17 @@ void BipedAnim::RemovePartsByParent(TESForm* apObj)
     }
 }
 
-struct FUN_004ad010_shell
+struct TESObjectWEAP_View18 // src: XBOX_DEBUG_PDB 0x825d7d60 (confidence: medium) (old: FUN_004ad010_shell)
 {
     bool IsFlag4Set();
 };
 // @fnv 0x004ad010
-bool FUN_004ad010_shell::IsFlag4Set()
+bool TESObjectWEAP_View18::IsFlag4Set()
 {
     return *(unsigned char*)(this + 0x100) & 4;
 }
 
-struct Host0087b360
+struct TaskQueueInterface_View4 // src: XBOX_RETAIL_PDB 0x8261ca00 (old: Host0087b360)
 {
     void ProcessPackedTask(PackedTaskGsLocal_0087b360 const&);
     void TaskQueueInterface_QueueAttachWeapon(int apActor, int apWeapon);
@@ -1390,7 +1391,7 @@ struct Host0087b360
 // pdb: TaskQueueInterface::QueueAttachWeapon | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apActor, apWeapon
 // pdb locals: task
-void Host0087b360::TaskQueueInterface_QueueAttachWeapon(int apActor, int apWeapon)
+void TaskQueueInterface_View4::TaskQueueInterface_QueueAttachWeapon(int apActor, int apWeapon)
 {
     PackedTaskGsLocal_0087b360 task;
     task.f0 = 0x15;
@@ -1412,13 +1413,13 @@ void __thiscall FUN_004aaf10_shell::ModelLoader_UnlockModelMap()
     reinterpret_cast<FUN_004aaf10_shell*>(*reinterpret_cast<int*>(this))->UnlockAtOffset();
 }
 
-struct FUN_004ab730_shell
+struct TESObjectWEAP_View17 // src: XBOX_DEBUG_PDB 0x825d5db8 (old: FUN_004ab730_shell)
 {
     bool __thiscall IsFlagSet();
 };
 
 // @fnv 0x004ab730
-bool __thiscall FUN_004ab730_shell::IsFlagSet()
+bool __thiscall TESObjectWEAP_View17::IsFlagSet()
 {
     return reinterpret_cast<unsigned char*>(this)[0x100] & 0x10;
 }
@@ -1453,7 +1454,7 @@ void* FUN_004aaf30_Holder::FindEntry(void* apTarget)
     return 0;
 }
 
-struct FUN_004adde0_shell
+struct NiGeometry_View12 // src: XBOX_DEBUG_PDB 0x825d8e60 (old: FUN_004adde0_shell)
 {
     unsigned char pad[0xbc];
     NiPointer<NiNode> m_ptr;
@@ -1464,22 +1465,23 @@ struct FUN_004adde0_shell
 // src: XBOX_PDB 0x004adde0
 // pdb: NiGeometry::SetSkinInstance | BipedAnim.obj | debug, upstream name already matches, high
 // pdb params: pSkinInstance
-void FUN_004adde0_shell::NiGeometry_SetSkinInstance(NiNode* pSkinInstance)
+void NiGeometry_View12::NiGeometry_SetSkinInstance(NiNode* pSkinInstance)
 {
     m_ptr = pSkinInstance;
 }
 
 extern const char* DAT_01188b98[];
 extern PlayerCharacter* _g_thePlayer;
-struct FUN_004aeb20_holder : BipedAnim
+struct BipedAnim_View13 : BipedAnim // src: XBOX_RETAIL_PDB 0x822f0150 (old: FUN_004aeb20_holder)
 {
-    void AttachFaceGenModel(BSFaceGenModel* apfgModel, NiNode* apNode, BIPED_OBJECT aeBipedObject);
+    void AttachHelmet(BSFaceGenModel* apfgModel, NiNode* apNode, BIPED_OBJECT aeBipedObject);
 };
 // @fnv 0x004aeb20
+// src: XBOX_RETAIL_PDB 0x822f0150
 // pdb: BipedAnim::AttachHelmet | BipedAnim.obj | debug, object-file run extension, low
 // pdb params: apfgModel, apNode, aeBipedObject
 // pdb locals: pcloneNode, boneIndex, b1st, ppartClone, bfirstPerson, bpipboy, newName, pparent
-void FUN_004aeb20_holder::AttachFaceGenModel(BSFaceGenModel* apFaceGenModel, NiNode* apNode, BIPED_OBJECT aeBipedObject)
+void BipedAnim_View13::AttachHelmet(BSFaceGenModel* apFaceGenModel, NiNode* apNode, BIPED_OBJECT aeBipedObject)
 {
     NiNode* pcloneNode = 0;
     if (apFaceGenModel && apNode)
@@ -1523,16 +1525,17 @@ void FUN_004aeb20_holder::AttachFaceGenModel(BSFaceGenModel* apFaceGenModel, NiN
 }
 
 struct TESObjectSTAT;
-struct FUN_004ab500_shell : TESObjectWEAP
+struct TESObjectWEAP_View16 : TESObjectWEAP // src: XBOX_RETAIL_PDB 0x822ec5d8 (old: FUN_004ab500_shell)
 {
-    TESObjectSTAT* GetModSlotStat(unsigned char iModSlots);
+    TESObjectSTAT* TESObjectWEAP_Get1stPersonModObject(unsigned char iModSlots);
 };
 // Returns the TESObjectSTAT pointer stored at one of eight offsets selected by the low three bits of iModSlots.
 // @fnv 0x004ab500
+// src: XBOX_RETAIL_PDB 0x822ec5d8
 // pdb: __RTDynamicCast | rtti.obj | debug, call graph (shared callers), medium
 // pdb params: inptr, VfDelta, SrcType, TargetType, isReference
 // pdb locals: pBaseClass, pResult, pCompleteObject, pCompleteLocator, inptr_delta
-TESObjectSTAT* FUN_004ab500_shell::GetModSlotStat(unsigned char uiModSlotMask)
+TESObjectSTAT* TESObjectWEAP_View16::TESObjectWEAP_Get1stPersonModObject(unsigned char uiModSlotMask)
 {
     if (uiModSlotMask & 1)
     {
@@ -1586,7 +1589,7 @@ TESObjectSTAT* FUN_004ab500_shell::GetModSlotStat(unsigned char uiModSlotMask)
     }
 }
 
-struct FUN_004aad00_shell
+struct BipedAnim_View9 // src: XBOX_RETAIL_PDB 0x822eccd0 (old: FUN_004aad00_shell)
 {
     struct BoneEntry
     {
@@ -1609,7 +1612,7 @@ extern const char* DAT_01188b74[5];
 // pdb: BipedAnim::InitRoot | BipedAnim.obj | retail, string-set bridge, high
 // pdb params: apNode
 // pdb locals: n, obj
-void FUN_004aad00_shell::BipedAnim_InitRoot(NiAVObject* apNode)
+void BipedAnim_View9::BipedAnim_InitRoot(NiAVObject* apNode)
 {
     int i;
 
@@ -1700,7 +1703,7 @@ struct NotificationProbe : NiAVObject
 };
 struct SkinDataProbe
 {
-    unsigned int FUN_008041a0();
+    unsigned int ActiveEffect_GetDisplacementSpell();
 };
 struct SkinInstanceProbe : NiSkinInstance
 {
@@ -1712,12 +1715,12 @@ struct SceneNodeProbe : NiNode
 };
 struct HandleVectorProbe
 {
-    void FUN_004afc50(const NiPointer<NiAVObject>&);
+    void NiTArray_Add(const NiPointer<NiAVObject>&);
 };
 extern bool __cdecl NiObject_IsKindOf(const NiRTTI*, NiNode*);
 extern const char* __cdecl BSstrlen(const char*);
 extern int __cdecl FUN_00ec7ec0(const char*, const char*, const char*);
-extern void __cdecl Warning_005b5e40(const char*, ...);
+extern void __cdecl crt_Warning(const char*, ...);
 extern const char DAT_0101f8d8[];
 extern const char DAT_0101f890[];
 extern const char DAT_0101f840[];
@@ -1742,13 +1745,13 @@ void __cdecl BipedAnim_AttachToSkeleton(NiNode* apSkeleton, NiAVObject* apSkin, 
         if (geometry)
         {
             NiAVObject* boneCount;
-            unsigned int replacement = reinterpret_cast<SkinDataProbe*>(geometry->GetData())->FUN_008041a0();
+            unsigned int replacement = reinterpret_cast<SkinDataProbe*>(geometry->GetData())->ActiveEffect_GetDisplacementSpell();
             NiAVObject** bones = geometry->GetBones();
             for (unsigned int i = 0; i < replacement; ++i)
             {
                 if (bones[i])
                 {
-                    boneCount = BSUtilities_GetObjectByName_004ade00(apSkeleton, bones[i]->GetName());
+                    boneCount = BSUtilities_GetObjectByName_3(apSkeleton, bones[i]->GetName());
                     if (boneCount)
                     {
                         geometry->SetBone(i, boneCount);
@@ -1761,18 +1764,18 @@ void __cdecl BipedAnim_AttachToSkeleton(NiNode* apSkeleton, NiAVObject* apSkin, 
                             if (node && !FUN_00ec7ec0((const char*)apSkin->GetName(), (const char*)bones[i]->GetName(),
                                                       BSstrlen((const char*)bones[i]->GetName())))
                             {
-                                Warning_005b5e40(DAT_0101f8d8, (const char*)bones[i]->GetName(),
+                                crt_Warning(DAT_0101f8d8, (const char*)bones[i]->GetName(),
                                              (const char*)static_cast<SceneNodeProbe*>(node)->NiAVObject_GetParent()->GetName(),
                                              (const char*)node->GetName());
                             }
                             else if (node && apSkeleton)
                             {
-                                Warning_005b5e40(DAT_0101f890, (const char*)bones[i]->GetName(),
+                                crt_Warning(DAT_0101f890, (const char*)bones[i]->GetName(),
                                              (const char*)node->GetName(), (const char*)apSkeleton->GetName());
                             }
                             else
                             {
-                                Warning_005b5e40(DAT_0101f840, (const char*)bones[i]->GetName());
+                                crt_Warning(DAT_0101f840, (const char*)bones[i]->GetName());
                             }
                         }
                     }
@@ -1789,16 +1792,16 @@ void __cdecl BipedAnim_AttachToSkeleton(NiNode* apSkeleton, NiAVObject* apSkin, 
     if (node)
     {
         node->NiNode_CompactChildArray();
-        GlobalObject_004aff00 children(0, 1);
-        for (unsigned int j = 0; j < node->FUN_0043b480(); ++j)
+        NiTObjectArray_View2 children(0, 1);
+        for (unsigned int j = 0; j < node->NiNode_GetArrayCount(); ++j)
         {
-            NiAVObject* childNode = node->FUN_0043b4a0(j);
+            NiAVObject* childNode = node->NiNode_GetAt(j);
             NiNode* child = 0;
             if (childNode)
                 child = childNode->IsSceneNode();
             else
                 continue;
-            if (NiObject_IsKindOf(&DAT_011f9140, node) && child)
+            if (NiObject_IsKindOf(&BSFadeNode_ms_RTTI, node) && child)
             {
                 BipedAnim_AttachToSkeleton(apSkeleton, childNode, apParentNode, true);
                 continue;
@@ -1807,14 +1810,14 @@ void __cdecl BipedAnim_AttachToSkeleton(NiNode* apSkeleton, NiAVObject* apSkin, 
             {
                 if (!printed && child && reinterpret_cast<NiNode*>(childNode)->NiNode_GetChildCount())
                 {
-                    Warning_005b5e40(DAT_0101f7c8,
+                    crt_Warning(DAT_0101f7c8,
                                  (const char*)static_cast<SceneNodeProbe*>(node)->NiAVObject_GetParent()->GetName(),
                                  (const char*)node->GetName(), (const char*)apSkeleton->GetName());
                     printed = true;
                 }
                 {
                     NiPointer<NiAVObject> item(childNode);
-                    reinterpret_cast<HandleVectorProbe*>(&children)->FUN_004afc50(item);
+                    reinterpret_cast<HandleVectorProbe*>(&children)->NiTArray_Add(item);
                 }
                 node->RemoveObject(childNode);
                 continue;
@@ -1832,8 +1835,8 @@ class ATM
     void WaitForTasksDuringRendering();
 };
 int __cdecl strcpy_s(char*, unsigned int, const char*);
-BSFaceGenModel* __cdecl GetOrCreateFaceGenModel(void*, int, int, int, int, int, int);
-void* __cdecl BuildEgmFilename(BSStringT<char>*, const char*, int);
+BSFaceGenModel* __cdecl BSFaceGenManager_GetFaceGenModel(void*, int, int, int, int, int, int);
+void* __cdecl BSFaceGenManager_GetAsEGMFile(BSStringT<char>*, const char*, int);
 struct FaceLoader : BipedAnim
 {
     BSFaceGenModel* BipedAnim_LoadFaceGenModel(int aeBipedObject);
@@ -1845,7 +1848,7 @@ struct FaceLoader : BipedAnim
 // pdb locals: pfgmodel, pmodel, filename, fileEGM
 BSFaceGenModel* FaceLoader::BipedAnim_LoadFaceGenModel(int aeBipedObject)
 {
-    ((ATM*)&g_011c5cf0)->QueryPerformanceCounter(0);
+    ((ATM*)&sPartsCriticalSection)->QueryPerformanceCounter(0);
     TESModel* model = object[aeBipedObject].m_pModel;
     BSFaceGenModel* result = 0;
     if (model)
@@ -1854,9 +1857,9 @@ BSFaceGenModel* FaceLoader::BipedAnim_LoadFaceGenModel(int aeBipedObject)
         char path[260];
         strcpy_s(path, 260, "Meshes\\");
         strcat_s(path, 260, model->GetModelFilePath());
-        result = GetOrCreateFaceGenModel(BuildEgmFilename(&name, path, -1), 0, 0, 0, 1, -1, 0);
+        result = BSFaceGenManager_GetFaceGenModel(BSFaceGenManager_GetAsEGMFile(&name, path, -1), 0, 0, 0, 1, -1, 0);
     }
-    ((ATM*)&g_011c5cf0)->WaitForTasksDuringRendering();
+    ((ATM*)&sPartsCriticalSection)->WaitForTasksDuringRendering();
     return result;
 }
 
@@ -1871,7 +1874,7 @@ class C4AEDE0Ptr
     C4AEDE0Object* m_pPointer;
 };
 
-class C4AEDE0Queue
+class BipedAnim_View // src: XBOX_DEBUG_PDB 0x825da310 (old: C4AEDE0Queue)
 {
   public:
     void QueueFull(int aePriority, int apParent, C4AEDE0Ptr& aspQueuedHelmet, int aeBipedObject);
@@ -1884,15 +1887,15 @@ class C4AEDE0Queue
 // pdb: BipedAnim::QueueHelmetLoad | BipedAnim.obj | debug, call graph, high
 // pdb params: aePriority, apParent, aeBipedObject
 // pdb locals: spqueuedHelmet
-void C4AEDE0Queue::BipedAnim_QueueHelmetLoad(int aePriority, int apParent, int aeBipedObject)
+void BipedAnim_View::BipedAnim_QueueHelmetLoad(int aePriority, int apParent, int aeBipedObject)
 {
     C4AEDE0Ptr spResult(0);
     QueueFull(aePriority, apParent, spResult, aeBipedObject);
 }
 
-class B4AEE60Owner;
+class BipedAnim_View5;
 
-class B4AEE60Request
+class BSStringT_View19 // src: XBOX_DEBUG_PDB 0x824a1420 (old: B4AEE60Request)
 {
   public:
     void* Get();
@@ -1907,18 +1910,18 @@ struct B4AEE60Slot
     int unk0C;
 };
 
-class B4AEE60ModelLoader
+class ModelLoader_View11 // src: XBOX_RETAIL_PDB 0x8229b120 (old: B4AEE60ModelLoader)
 {
   public:
-    void ModelLoader_QueueHelmet(B4AEE60Owner* apBipedAnim, B4AEE60Request* aspQueuedHelmet, int aePriority, int apParent, int aeBipedObject);
+    void ModelLoader_QueueHelmet(BipedAnim_View5* apBipedAnim, BSStringT_View19* aspQueuedHelmet, int aePriority, int apParent, int aeBipedObject);
 };
 
-extern B4AEE60ModelLoader* g_pModelLoader;
+extern ModelLoader_View11* g_pModelLoader;
 
-class B4AEE60Owner
+class BipedAnim_View5 // src: XBOX_RETAIL_PDB 0x822ee058 (old: B4AEE60Owner)
 {
   public:
-    void RequestModelLoad(int aePriority, int apParent, B4AEE60Request* aspQueuedHelmet, int aeBipedObject);
+    void RequestModelLoad(int aePriority, int apParent, BSStringT_View19* aspQueuedHelmet, int aeBipedObject);
 
     int unk00;
     int unk04;
@@ -1940,7 +1943,7 @@ class B4AEE60Owner
 // pdb: BipedAnim::QueueHelmetLoad | BipedAnim.obj | retail, object-file run extension, high
 // pdb params: aePriority, apParent, aeBipedObject
 // pdb locals: spqueuedHelmet
-void B4AEE60Owner::RequestModelLoad(int aePriority, int apParent, B4AEE60Request* aspQueuedHelmet, int aeBipedObject)
+void BipedAnim_View5::RequestModelLoad(int aePriority, int apParent, BSStringT_View19* aspQueuedHelmet, int aeBipedObject)
 {
     if (aspQueuedHelmet->Get())
         return;
@@ -1953,7 +1956,7 @@ void B4AEE60Owner::RequestModelLoad(int aePriority, int apParent, B4AEE60Request
 
 struct ActorCalls
 {
-    BaseProcess* FUN_008d8520();
+    BaseProcess* BSShaderNoLightingProperty_GetBaseTexture();
     void Actor_ReloadTargets(bool);
     Animation* Actor_GetAnimation();
     bool IsWeaponDrawn();
@@ -1971,10 +1974,10 @@ struct AnimShell
 {
     void Animation_BlendOut(int, bool);
 };
-extern BGSLoadShell* DAT_011ddf38;
+extern BGSLoadShell* pSaveLoadGame; // src: XBOX_RETAIL_PDB 0x83077260 (old: DAT_011ddf38)
 NiAVObject* __cdecl BipedAnim_LoadAndAttachAddOn(TESForm*, TESModel*, int, TESObjectREFR*, NiNode*);
 int __cdecl BSStringT_char_SPrintF(void*, const char*, ...);
-struct FUN_004ab750_shell : BipedAnim
+struct BipedAnim_View10 : BipedAnim // src: XBOX_RETAIL_PDB 0x822ee748 (old: FUN_004ab750_shell)
 {
     void BipedAnim_AttachBipedWeapon(TESObjectWEAP* apWeapon, unsigned char iModSlots);
 };
@@ -1984,7 +1987,7 @@ struct FUN_004ab750_shell : BipedAnim
 // pdb: BipedAnim::AttachBipedWeapon | BipedAnim.obj | retail, upstream name already matches, high
 // pdb params: apWeapon, iModSlots
 // pdb locals: newName, ebipedObject, pactor, pprocess, panim
-void FUN_004ab750_shell::BipedAnim_AttachBipedWeapon(TESObjectWEAP* apWeapon, unsigned char iModSlots)
+void BipedAnim_View10::BipedAnim_AttachBipedWeapon(TESObjectWEAP* apWeapon, unsigned char iModSlots)
 {
     if (!apWeapon || (int)apWeapon->GetFormType() != 0x28 ||
         (apWeapon == object[5].pParent && object[5].m_pSceneObject))
@@ -2005,16 +2008,16 @@ void FUN_004ab750_shell::BipedAnim_AttachBipedWeapon(TESObjectWEAP* apWeapon, un
             BSStringT_char_SPrintF(&str, "%s %s (%08X)", DAT_01188b98[5], object[5].pParent->GetName(),
                          object[5].pParent->GetFormID());
             object[5].m_pSceneObject->SetName(NiFixedString((const char*)str));
-            if (((FUN_004ab730_shell*)apWeapon)->IsFlagSet() && object[7].m_pSceneObject)
-                object[7].m_pSceneObject->FUN_00450f90(true);
+            if (((TESObjectWEAP_View17*)apWeapon)->IsFlagSet() && object[7].m_pSceneObject)
+                object[7].m_pSceneObject->NiAVObject_SetAppCulled(true);
             if (m_pActor->IsActor())
             {
                 TESObjectREFR* pActor = m_pActor;
-                BaseProcess* pProc = ((ActorCalls*)pActor)->FUN_008d8520();
+                BaseProcess* pProc = ((ActorCalls*)pActor)->BSShaderNoLightingProperty_GetBaseTexture();
                 if (pProc && !g_dataHandler->TESDataHandler_GetClearingData() && !g_TESSaveLoadGame->GetLoading() &&
                     this != ((PlayerCalls*)_g_thePlayer)->GetBiped(true))
                     ((ActorCalls*)pActor)->Actor_ReloadTargets(true);
-                if (pProc && !DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
+                if (pProc && !pSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
                 {
                     Animation* anim = 0;
                     if (m_pActor == _g_thePlayer && this == ((PlayerCalls*)_g_thePlayer)->GetBiped(true))
@@ -2025,12 +2028,12 @@ void FUN_004ab750_shell::BipedAnim_AttachBipedWeapon(TESObjectWEAP* apWeapon, un
                         ((AnimShell*)anim)->Animation_BlendOut(4, false);
                     if (m_pActor == _g_thePlayer && this == ((PlayerCalls*)_g_thePlayer)->GetBiped(true))
                         ((ActorCalls*)pActor)
-                            ->FUN_008d8520()
+                            ->BSShaderNoLightingProperty_GetBaseTexture()
                             ->PlayAnimation(((ActorCalls*)pActor)->IsWeaponDrawn(), this,
                                                 _g_thePlayer->GetAnimation(true), (Actor*)pActor);
                     else
                         ((ActorCalls*)pActor)
-                            ->FUN_008d8520()
+                            ->BSShaderNoLightingProperty_GetBaseTexture()
                             ->PlayAnimation(((ActorCalls*)pActor)->IsWeaponDrawn(), this,
                                                 ((ActorCalls*)pActor)->Actor_GetAnimation(), (Actor*)pActor);
                 }
@@ -2067,7 +2070,7 @@ struct Loader
 {
     LoadedObject* Load(ModelSource*, BuildContext*);
 };
-extern Loader* DAT_011dea10;
+extern Loader* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 extern int DAT_011f426c;
 bool __cdecl IsSpecial(ModelSource*);
 void __cdecl FinishObject(LoadedObject*);
@@ -2140,17 +2143,18 @@ struct EquipSlot
     LoadedObject* object;
     int unk0C;
 };
-struct FUN_004ae910_cls
+struct BipedAnim_View12 // src: XBOX_RETAIL_PDB 0x822edea0 (old: FUN_004ae910_cls)
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28;
     EquipSlot slots[20];
-    LoadedObject* LoadSlotObject(void*, ModelSource*, int);
+    LoadedObject* BipedAnim_CloneHelmet(void*, ModelSource*, int);
 };
 // @fnv 0x004ae910
+// src: XBOX_RETAIL_PDB 0x822edea0
 // pdb: BipedAnim::CloneHelmet | BipedAnim.obj | debug, object-file run extension, low
 // pdb params: apfgModel, apNode, aeBipedObject
 // pdb locals: boneIndex, cloneData, ppartClone, spdeepCopy, pClone, pcloneNode, pfadeNode, pswap
-LoadedObject* FUN_004ae910_cls::LoadSlotObject(void* owner, ModelSource* source, int slot)
+LoadedObject* BipedAnim_View12::BipedAnim_CloneHelmet(void* owner, ModelSource* source, int slot)
 {
     if (slots[slot].object)
         return 0;
@@ -2162,7 +2166,7 @@ LoadedObject* FUN_004ae910_cls::LoadSlotObject(void* owner, ModelSource* source,
         LoadedObject* pTemp;
         if (IsSpecial(source))
         {
-            holder.Assign(DAT_011dea10->Load(source, &context));
+            holder.Assign(g_tes->Load(source, &context));
             pTemp = holder.Get();
         }
         else
@@ -2173,13 +2177,13 @@ LoadedObject* FUN_004ae910_cls::LoadSlotObject(void* owner, ModelSource* source,
         int unused = 0;
         if (kObj)
         {
-            if (NiObject_IsKindOf(&DAT_011f9140, (NiNode*)kObj))
+            if (NiObject_IsKindOf(&BSFadeNode_ms_RTTI, (NiNode*)kObj))
             {
                 LoadedObject* pLoadedObject = kObj;
                 pLoadedObject->SetFlags(7);
             }
             kObj->SetName(&DAT_011f426c);
-            kObj->SetTransform(&DAT_011a9448);
+            kObj->SetTransform(&NiMatrix3_IDENTITY);
             if (slots[slot].parent)
             {
                 Attachment* attachment = slots[slot].parent->GetAttachment();
@@ -2219,10 +2223,10 @@ struct TesOps
     NiAVObject* CloneModel(NiAVObject*, CloneContext&);
 };
 bool HasMorpherController(NiAVObject*);
-void FUN_004b7660(NiAVObject*);
-void FUN_004af240(NiAVObject*, NiAVObject*, int, TESObjectREFR*);
+void SwapPlatformLanguageTextures(NiAVObject*);
+void BipedAnim_AddAddonNodes(NiAVObject*, NiAVObject*, int, TESObjectREFR*);
 void TESObjectREFR_AddMasterParticleAddonNodes(NiAVObject*);
-void FUN_004ae250(NiAVObject*, NiAVObject*, NiAVObject*, int, int, int);
+void BipedAnim_AttachToParent(NiAVObject*, NiAVObject*, NiAVObject*, int, int, int);
 bool NiObject_IsKindOf(const NiRTTI*, NiAVObject*);
 
 void FNV_Warning(const char*, ...);
@@ -2262,8 +2266,8 @@ NiAVObject* __cdecl BipedAnim_LoadAndAttachAddOn(TESForm* apObject, TESModel* mo
     if (swapTmp)
         swapTmp->ApplyTextureSwaps(result5);
     if (apObject && apObject->Unk_2B())
-        FUN_004b7660(result5);
-    FUN_004af240(loaded6, result5, aeAttachmentType, apRequester);
+        SwapPlatformLanguageTextures(result5);
+    BipedAnim_AddAddonNodes(loaded6, result5, aeAttachmentType, apRequester);
     TESObjectREFR_AddMasterParticleAddonNodes(result5);
     NiPointer<NiExtraData> extra(result5->GetExtraData(FixedStrings_QDVPG()));
     ((ObjectOps*)result5)->ClearData();
@@ -2274,20 +2278,20 @@ NiAVObject* __cdecl BipedAnim_LoadAndAttachAddOn(TESForm* apObject, TESModel* mo
     }
     if (result5)
     {
-        if (NiObject_IsKindOf(&DAT_011f9140, result5))
+        if (NiObject_IsKindOf(&BSFadeNode_ms_RTTI, result5))
         {
             NiAVObject* fade = result5;
             ((ObjectOps*)fade)->SetType(7);
         }
         result5->NiAVObject_SetTranslate(NiPoint3::ZERO);
-        result5->SetRotate_0043fa80(DAT_011a9448);
+        result5->NiAVObject_SetRotate(NiMatrix3_IDENTITY);
         if (Animation_FindSkinnedNode((NiNode*)result5))
             skinned2 = true;
         if (skinned2)
             FNV_Warning("MODELS: Tyring to add skinned object '%s' as an add on to skeleton.",
                         (const char*)result5->GetName());
         else
-            FUN_004ae250(parent5, result5, loaded6, 0, aeAttachmentType, 0);
+            BipedAnim_AttachToParent(parent5, result5, loaded6, 0, aeAttachmentType, 0);
         if (!skinned2 && result5->IsSceneNode())
         {
             int count9 = ((ObjectOps*)result5)->ParentCount();
@@ -2313,15 +2317,16 @@ NiAVObject* __cdecl BipedAnim_LoadAndAttachAddOn(TESForm* apObject, TESModel* mo
 class BipedAnimHelper : public BipedAnim
 {
   public:
-    void ApplySkinTextures(NiAVObject* apObj, bool abForceReadjust);
+    void BipedAnim_AdjustSkinComplexion(NiAVObject* apObj, bool abForceReadjust);
 };
 
 // Resolves the biped object's skin textures for the NPC and applies them to the shader property, warning if the race texture is missing.
 // @fnv 0x004af490
+// src: XBOX_RETAIL_PDB 0x822ef248
 // pdb: BipedAnim::AdjustSkinComplexion | BipedAnim.obj | retail, unique string literal, high
 // pdb params: apObj, abForceReadjust
 // pdb locals: plightprop, spraceTextureBaseMod, spraceTexture, pnpc, ebipedObject, facecoord, bfoundtex, pdecalfilename, pfilename, psrctexture, bhd, pnormalTex
-void BipedAnimHelper::ApplySkinTextures(NiAVObject* apObj, bool abForceReadjust)
+void BipedAnimHelper::BipedAnim_AdjustSkinComplexion(NiAVObject* apObj, bool abForceReadjust)
 {
     BSShaderPPLightingProperty* pLightingProp5 = GetLightingProperty(apObj);
     if (!pLightingProp5)
@@ -2350,14 +2355,14 @@ void BipedAnimHelper::ApplySkinTextures(NiAVObject* apObj, bool abForceReadjust)
     if (pNPC && !bResultTmp)
     {
         Warning("TEXTURES: Missing '%s' race texture for '%s' in race '%s'.",
-                ConvertFromUni(DAT_01199e8c[((TESActorBase*)pNPC)->GetSex()], false),
+                ConvertFromUni(sexName[((TESActorBase*)pNPC)->GetSex()], false),
                 ConvertFromUni(DAT_01188b98[bipedObject], true), pNPC->TESNPC_GetRace()->TESFullName::GetFullName());
     }
     else
     {
         reinterpret_cast<PPLightingTextureSlots*>(pLightingProp5)->SetTexture(0, _ptrA);
 
-        NiSourceTexture* pSourceTex = (NiSourceTexture*)NiObject_DynamicCast(&DAT_011f444c, (NiProperty*)(NiTexture*)_ptrA);
+        NiSourceTexture* pSourceTex = (NiSourceTexture*)NiObject_DynamicCast(&NiSourceTexture_ms_RTTI, (NiProperty*)(NiTexture*)_ptrA);
         const char* pFilename = 0;
         bool bUnknown9 = true;
         if (pSourceTex)
@@ -2368,11 +2373,11 @@ void BipedAnimHelper::ApplySkinTextures(NiAVObject* apObj, bool abForceReadjust)
         }
 
         char buffer[260];
-        FUN_00b4f5e0(buffer, pFilename, "_n", true);
+        BSShaderManager_GetModifiedTextureFilename(buffer, pFilename, "_n", true);
         if (buffer[0])
         {
             NiPointer<NiTexture> normalTexX(0);
-            FUN_00b55840(buffer, bUnknown9, normalTexX, true, false);
+            BSShaderManager_GetTexture(buffer, bUnknown9, normalTexX, true, false);
             if (normalTexX)
                 reinterpret_cast<PPLightingTextureSlots*>(pLightingProp5)->SetNormalTexture(0, normalTexX);
         }
@@ -2398,16 +2403,17 @@ struct FUN_004ad240_c
 {
     void SetScale(float);
 };
-struct FUN_004ad050 : NiObjectCopyInfo
+struct BSCloningProcess : NiObjectCopyInfo // src: XBOX_RETAIL_PDB 0x8224d808 (old: FUN_004ad050)
 {
     BaseS m10;
-    FUN_004ad050(float f);
+    BSCloningProcess(float f);
 };
 // Constructs a NiObjectCopyInfo with type 257 and sets its scale to f.
 // @fnv 0x004ad050
+// src: XBOX_RETAIL_PDB 0x8224d808
 // pdb: BSCloningProcess::BSCloningProcess | BipedAnim.obj | debug, call graph, medium
 // pdb params: afScale
-FUN_004ad050::FUN_004ad050(float afScale) : NiObjectCopyInfo(257)
+BSCloningProcess::BSCloningProcess(float afScale) : NiObjectCopyInfo(257)
 {
     ((FUN_004ad240_c*)this)->SetScale(afScale);
 }
@@ -2416,7 +2422,7 @@ FUN_004ad050::FUN_004ad050(float afScale) : NiObjectCopyInfo(257)
 struct BipedLoadAccess : BipedAnim
 {
     void BipedAnim_LoadBipedParts(bool);
-    void ApplySkinTextures(NiAVObject*, bool);
+    void BipedAnim_AdjustSkinComplexion(NiAVObject*, bool);
     void BipedAnim_AttachBipedWeapon(TESObjectWEAP*, unsigned char);
 };
 struct ActorLoadAccess : Actor
@@ -2432,20 +2438,20 @@ struct PlayerLoadAccess : PlayerCharacter
 struct ItemLoadAccess : InventoryStackRecord
 {
     unsigned char ItemChange_GetModSlots();
-    bool FUN_004bd8d0(unsigned char, float&);
+    bool ItemChange_HasModEffectActive(unsigned char, float&);
 };
 struct WeapLoadAccess : TESObjectWEAP
 {
-    bool FUN_004ad030();
+    bool TESObjectWEAP_HasModScope();
 };
 
 struct DataLoadAccess : NiGeometryData
 {
-    void FUN_00a5d510(NiPointer<NiGeometryData>&);
+    void NiObject_CreateDeepCopy(NiPointer<NiGeometryData>&);
 };
 struct CloneLoadAccess : NiNode
 {
-    NiObject* FUN_00a5d2c0(CloningProcess&);
+    NiObject* NiObject_Clone(CloningProcess&);
     void UpdateProperties();
 };
 struct TESLoadAccess : TES
@@ -2454,7 +2460,7 @@ struct TESLoadAccess : TES
 };
 struct ExtraLoadAccess : ExtraDataList
 {
-    ExtraDismemberedLimbs* FUN_0042e8c0();
+    ExtraDismemberedLimbs* ExtraDataList_GetDismembermentExtra();
 };
 struct RefrLoadAccess : TESObjectREFR
 {
@@ -2464,11 +2470,11 @@ struct NodeLoadAccess : NiNode
 {
     void BSFadeNode_SetLODMultType(int);
 };
-void FUN_004b7660(NiNode*);
+void SwapPlatformLanguageTextures(NiNode*);
 bool HasMorpherController(NiAVObject*);
-bool FUN_004abfa0();
+bool BSFaceGenManager_GetUseMultiThreading();
 void Interface_InitGunScope(TESModel*);
-void FUN_004af240(NiNode*, NiNode*, BIPED_OBJECT, TESObjectREFR*);
+void BipedAnim_AddAddonNodes(NiNode*, NiNode*, BIPED_OBJECT, TESObjectREFR*);
 int __cdecl BSStringT_char_SPrintF(BSStringT<char>*, const char*, ...);
 // Rebuilds the biped's 20 equipment slots by loading or reusing NIF models, applying textures and face-gen morphs, and attaching them to the actor's skeleton.
 // @fnv 0x004ac1e0
@@ -2482,7 +2488,7 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
     bool first = object[6].pParent;
     if (m_pActor == g_thePlayer && g_thePlayer->IsPlayerBipedAnimation(this))
         hasHead = true;
-    if (DAT_011c5cb4)
+    if (bBipedAnimUpdateSkins)
         BSFaceGenManager_ClearBodyTexturesFromPalette(m_pActor->GetObjectReference());
     for (int slot = 0; slot < 20; slot++)
     {
@@ -2492,20 +2498,20 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
             bool reload = false;
             object[slot] = m_kPreviousObjects[slot];
             memset(&m_kPreviousObjects[slot], 0, sizeof(BipedAnimObject));
-            if (DAT_011c5cb4 && object[slot].m_pSceneObject)
+            if (bBipedAnimUpdateSkins && object[slot].m_pSceneObject)
             {
                 NiNode* existing = object[slot].m_pSceneObject->IsSceneNode();
                 if (existing)
                 {
-                    for (unsigned int child = 0; child < existing->FUN_0043b480(); child++)
-                        ApplySkinTextures(existing->FUN_0043b4a0(child), false);
+                    for (unsigned int child = 0; child < existing->NiNode_GetArrayCount(); child++)
+                        BipedAnim_AdjustSkinComplexion(existing->NiNode_GetAt(child), false);
                 }
                 else
-                    ApplySkinTextures(object[slot].m_pSceneObject, false);
+                    BipedAnim_AdjustSkinComplexion(object[slot].m_pSceneObject, false);
             }
-            if (slot == 7 && object[5].pParent && ((FUN_004ab730_shell*)object[5].pParent)->IsFlagSet() &&
+            if (slot == 7 && object[5].pParent && ((TESObjectWEAP_View17*)object[5].pParent)->IsFlagSet() &&
                 object[slot].m_pSceneObject)
-                object[slot].m_pSceneObject->FUN_00450f90(true);
+                object[slot].m_pSceneObject->NiAVObject_SetAppCulled(true);
             if (!reload)
                 continue;
         }
@@ -2526,11 +2532,11 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                 ItemLoadAccess* pWeaponInfo = (ItemLoadAccess*)g_thePlayer->GetProcess()->GetActiveWeapon();
                 modScope = pWeaponInfo->ItemChange_GetModSlots();
                 float info = 0.0f;
-                mods = pWeaponInfo->FUN_004bd8d0(14, info);
+                mods = pWeaponInfo->ItemChange_HasModEffectActive(14, info);
                 BipedAnim_AttachBipedWeapon(weapon, modScope);
                 if (weapon->GetHasScope() && this == ((PlayerLoadAccess*)g_thePlayer)->GetBiped(false))
                 {
-                    if (!((WeapLoadAccess*)weapon)->FUN_004ad030() || mods)
+                    if (!((WeapLoadAccess*)weapon)->TESObjectWEAP_HasModScope() || mods)
                         Interface_InitGunScope(weapon->TESCasino_GetData());
                 }
             }
@@ -2554,8 +2560,8 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                     continue;
                 }
             }
-            if (!abForceLoadImmediate && IsSlotHidden((BIPED_OBJECT)slot) && m_pActor != g_thePlayer && *DAT_011c5ef0.Bool() &&
-                BSFaceGenManager_GetUseFaceGenHeads() && FUN_004abfa0())
+            if (!abForceLoadImmediate && IsSlotHidden((BIPED_OBJECT)slot) && m_pActor != g_thePlayer && *bLoadHelmetsInBackground.Bool() &&
+                BSFaceGenManager_GetUseFaceGenHeads() && BSFaceGenManager_GetUseMultiThreading())
             {
                 QueueHelmetLoad(IO_TASK_PRIORITY_IO_TASK_PRIORITY_CRITICAL, 0, (BIPED_OBJECT)slot);
                 continue;
@@ -2575,7 +2581,7 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                 model = copy;
             }
             else
-                model = ((CloneLoadAccess*)_clone)->FUN_00a5d2c0(boneIndex);
+                model = ((CloneLoadAccess*)_clone)->NiObject_Clone(boneIndex);
             NiNode* boneIndexd = model->IsSceneNode();
             result = 0;
             if (boneIndexd)
@@ -2584,12 +2590,12 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                 if (fade)
                     fade->ApplyTextureSwaps(boneIndexd);
                 if (object[slot].pParent && object[slot].pParent->Unk_2B())
-                    FUN_004b7660(boneIndexd);
+                    SwapPlatformLanguageTextures(boneIndexd);
                 BSFadeNode* swap = boneIndexd->IsFadeNode();
                 if (swap)
                     ((NodeLoadAccess*)swap)->BSFadeNode_SetLODMultType(7);
                 boneIndexd->NiAVObject_SetTranslate(NiPoint3::ZERO);
-                boneIndexd->SetRotate_0043fa80(DAT_011a9448);
+                boneIndexd->NiAVObject_SetRotate(NiMatrix3_IDENTITY);
                 result = PrepareBipedModel(boneIndexd, (BIPED_OBJECT)slot, hasHead, first, 0);
                 if (!result)
                 {
@@ -2599,12 +2605,12 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                         BSFaceGenModel* face = GetFaceGenModelForSlot((BIPED_OBJECT)slot);
                         if (face)
                         {
-                            for (unsigned int index = 0; index < boneIndexd->FUN_0043b480(); index++)
+                            for (unsigned int index = 0; index < boneIndexd->NiNode_GetArrayCount(); index++)
                             {
-                                NiAVObject* childNode = boneIndexd->FUN_0043b4a0(index);
+                                NiAVObject* childNode = boneIndexd->NiNode_GetAt(index);
                                 NiTriBasedGeom* geometry = childNode->IsTriBasedGeometry();
                                 if (childNode && !geometry)
-                                    Warning_005b5e40("FaceGen NIF contains non-geometry at root: '%s'",
+                                    crt_Warning("FaceGen NIF contains non-geometry at root: '%s'",
                                                  object[slot].m_pModel->GetModelFilePath());
                                 if (geometry && geometry->NiGeometry_GetModelData() && m_pActor &&
                                     m_pActor->GetObjectReference() &&
@@ -2614,7 +2620,7 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                                     FaceGenCoord coords[4];
                                     NiPointer<NiGeometryData> data(0);
                                     NiPointer<NiGeometryData> npc(0);
-                                    ((DataLoadAccess*)geometry->NiGeometry_GetModelData())->FUN_00a5d510(data);
+                                    ((DataLoadAccess*)geometry->NiGeometry_GetModelData())->NiObject_CreateDeepCopy(data);
                                     npc = (NiGeometryData*)data;
                                     geometry->ReplaceModelData(npc);
                                     newData->GetFaceGenCoords(coords);
@@ -2622,7 +2628,7 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                                     {
                                         NiMatrix3 rotation;
                                         rotation.MakeYRotation(-1.57079637f);
-                                        geometry->SetRotate_0043fa80(geometry->NiAVObject_GetRotate_006a9540() * rotation);
+                                        geometry->NiAVObject_SetRotate(geometry->NiAVObject_GetRotate_006a9540() * rotation);
                                     }
                                 }
                             }
@@ -2650,13 +2656,13 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                 BSStringT_char_SPrintF(&name, "%s %s (%08X)", DAT_01188b98[slot], object[slot].pParent->GetName(),
                              object[slot].pParent->GetFormID());
                 result->SetName(NiFixedString(name));
-                FUN_004af240(_clone, boneIndexd, (BIPED_OBJECT)slot, m_pActor);
+                BipedAnim_AddAddonNodes(_clone, boneIndexd, (BIPED_OBJECT)slot, m_pActor);
                 if (!object[slot].bHasAnimation && result->IsSceneNode())
                 {
                     NiNode* parent = result->GetParent();
                     if (node == -1)
                     {
-                        Warning_005b5e40("MODELS: The biped part '%s' should be skinned for '%s'.",
+                        crt_Warning("MODELS: The biped part '%s' should be skinned for '%s'.",
                                      object[slot].m_pModel->GetModelFilePath(), m_pActor->GetFullName());
                         if (parent)
                             parent->RemoveObject(result);
@@ -2674,15 +2680,15 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                             root->AttachChildInAvailableSlot(static_cast<NiAVObject*>(result), true);
                     }
                 }
-                ExtraDismemberedLimbs* limbs = ((RefrLoadAccess*)m_pActor)->BSFile_GetDevice()->FUN_0042e8c0();
+                ExtraDismemberedLimbs* limbs = ((RefrLoadAccess*)m_pActor)->BSFile_GetDevice()->ExtraDataList_GetDismembermentExtra();
                 if (limbs)
                 {
                     for (int limb = 0; limb < 15; limb++)
                         if (limbs->IsBitSet(limb))
                             AddNodeEntries(limb, result);
                 }
-                if (slot == 7 && object[5].pParent && ((FUN_004ab730_shell*)object[5].pParent)->IsFlagSet() && result)
-                    result->FUN_00450f90(true);
+                if (slot == 7 && object[5].pParent && ((TESObjectWEAP_View17*)object[5].pParent)->IsFlagSet() && result)
+                    result->NiAVObject_SetAppCulled(true);
                 object[slot].m_pSceneObject = result;
             }
         }

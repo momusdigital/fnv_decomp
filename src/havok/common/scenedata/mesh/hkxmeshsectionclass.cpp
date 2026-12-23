@@ -6,14 +6,14 @@
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 struct FreeableItem
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
-struct FUN_00e01f70_cls
+struct hkxMeshSection_View3 // src: XBOX_RETAIL_PDB 0x82b09278 (old: FUN_00e01f70_cls)
 {
     int m_vptr;
     int unk04;
@@ -31,7 +31,7 @@ struct FUN_00e01f70_cls
 
 // @fnv 0x00e01f70
 // pdb: hkxMeshSection::~hkxMeshSection | hkxMeshSectionClass.obj | retail, object-file run extension, low
-void FUN_00e01f70_cls::Destroy()
+void hkxMeshSection_View3::Destroy()
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -41,7 +41,7 @@ void FUN_00e01f70_cls::Destroy()
     {
         if (ppItems[i] != 0)
         {
-            ppItems[i]->FUN_00c905b0();
+            ppItems[i]->hkReferencedObject_removeReference();
         }
         ppItems[i] = 0;
     }
@@ -60,7 +60,7 @@ void FUN_00e01f70_cls::Destroy()
     FreeableItem* pItem18 = *(FreeableItem* volatile*)&m_pObj18;
     if (pItem18 != 0)
     {
-        pItem18->FUN_00c905b0();
+        pItem18->hkReferencedObject_removeReference();
     }
     m_pObj18 = 0;
 
@@ -72,7 +72,7 @@ void FUN_00e01f70_cls::Destroy()
     {
         if (ppItems[j] != 0)
         {
-            ppItems[j]->FUN_00c905b0();
+            ppItems[j]->hkReferencedObject_removeReference();
         }
         ppItems[j] = 0;
     }
@@ -90,25 +90,25 @@ void FUN_00e01f70_cls::Destroy()
     FreeableItem* pItem08 = *(FreeableItem* volatile*)&m_pObj08;
     if (pItem08 != 0)
     {
-        pItem08->FUN_00c905b0();
+        pItem08->hkReferencedObject_removeReference();
     }
     m_pObj08 = 0;
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vftable;
 }
 
 namespace fnv_00e02090 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00e02090
+struct hkxMeshSection_View // src: XBOX_RETAIL_PDB 0x82b09278 (old: FUN_00e02090)
 {
     unsigned short m_u04;
     unsigned short m_u06;
-    FUN_00e02090();
-    virtual ~FUN_00e02090();
+    hkxMeshSection_View();
+    virtual ~hkxMeshSection_View();
     static void operator delete(void* apMemory)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
-        unsigned int uiSize = ((FUN_00e02090*)apMemory)->m_u04;
+        unsigned int uiSize = ((hkxMeshSection_View*)apMemory)->m_u04;
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         // Preserve the allocator's original virtual Free slot.
         reinterpret_cast<void (__thiscall*)(hkMemoryAllocator*, void*, unsigned int)>(
@@ -118,8 +118,9 @@ struct FUN_00e02090
 
 // Constructor that zeroes m_u04 and m_u06.
 // @fnv 0x00e02090
+// src: XBOX_RETAIL_PDB 0x82b093b8
 // pdb: hkxMeshSection::`scalar deleting destructor' | hkxMeshSectionClass.obj | retail, vtable slot, high
-FUN_00e02090::FUN_00e02090()
+hkxMeshSection_View::hkxMeshSection_View()
 {
     m_u04 = 0;
     m_u06 = 0;

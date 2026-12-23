@@ -188,7 +188,7 @@ search_done:
     }
 }
 
-extern const hkClass DAT_0126902c;
+extern const hkClass hkpPhantomClass; // src: XBOX_RETAIL_PDB 0x830ff69c (old: DAT_0126902c)
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -217,7 +217,7 @@ void PhantomStatistics::CollectStatistics(hkStatisticsCollector* collector,
                                          const hkClass* cls) const throw()
 {
     collector->addArray("OvrlpCollPtr", m_overlappingCollidables);
-    hkpPhantom::calcContentStatistics(collector, &DAT_0126902c);
+    hkpPhantom::calcContentStatistics(collector, &hkpPhantomClass);
 }
 
 // 0x00ca94c0 checks overlap acceptance; the shared class lacks the add-overlap method.
@@ -225,13 +225,14 @@ class PhantomOverlapInsertion : public hkpAabbPhantom
 {
   public:
     int hkpPhantom_fireCollidableAdded(void* collidable);
-    void AddOverlap(void* collidable);
+    void hkpAabbPhantom_addOverlappingCollidable(void* collidable);
 };
 
 // @fnv 0x00cf2b50
+// src: XBOX_RETAIL_PDB 0x829cfd10
 // pdb: hkpAabbPhantom::addOverlappingCollidable | hkpAabbPhantom.obj | retail, vtable slot, high
 // pdb params: collidable
-void PhantomOverlapInsertion::AddOverlap(void* collidable)
+void PhantomOverlapInsertion::hkpAabbPhantom_addOverlappingCollidable(void* collidable)
 {
     if (hkpPhantom_fireCollidableAdded(collidable) == 0)
     {
@@ -244,24 +245,25 @@ struct hkLessCF2B
 {
 };
 
-void __cdecl QuickSortShapeDetails(void** pArr, int d, int iEnd, hkLessCF2B cmpLess);
+void __cdecl hkAlgorithm_quickSortRecursive_3(void** pArr, int d, int iEnd, hkLessCF2B cmpLess);
 
 inline void quickSortCF2B(void** pArr, int iSize, hkLessCF2B kCmp)
 {
     if (iSize > 1)
-        QuickSortShapeDetails(pArr, 0, iSize - 1, kCmp);
+        hkAlgorithm_quickSortRecursive_3(pArr, 0, iSize - 1, kCmp);
 }
 
 // 0x00cf2bb0 sorts the overlap array; the shared class lacks its declaration.
 struct PhantomOverlapSort : public hkpAabbPhantom
 {
-    void SortIfDirty();
+    void hkpAabbPhantom_ensureDeterministicOrder();
 };
 
 // Sorts the overlap array when dirty, then clears the flag.
 // @fnv 0x00cf2bb0
+// src: XBOX_RETAIL_PDB 0x829cfd88
 // pdb: hkpAabbPhantom::ensureDeterministicOrder | hkpAabbPhantom.obj | retail, vtable slot, high
-void PhantomOverlapSort::SortIfDirty()
+void PhantomOverlapSort::hkpAabbPhantom_ensureDeterministicOrder()
 {
     if (m_orderDirty)
     {
@@ -281,14 +283,15 @@ namespace fnv_00cf2c50 {
 class PhantomArrayCleanup : public hkpAabbPhantom
 {
   public:
-    void ClearOverlapsIfEmpty();
+    void hkpAabbPhantom_deallocateInternalArrays();
 };
 
 // If the overlaps array is empty, frees it via the heap allocator, then calls FreeListenerArrays.
 // @fnv 0x00cf2c50
+// src: XBOX_RETAIL_PDB 0x829cfe70
 // pdb: hkpAabbPhantom::deallocateInternalArrays | hkpAabbPhantom.obj | retail, vtable slot, high
 // pdb locals: assertBuf, ostr
-void PhantomArrayCleanup::ClearOverlapsIfEmpty()
+void PhantomArrayCleanup::hkpAabbPhantom_deallocateInternalArrays()
 {
     if (m_overlappingCollidables.m_iElementCount == 0)
         m_overlappingCollidables.clearAndDeallocate();
@@ -311,7 +314,7 @@ class PhantomClone : public hkpAabbPhantom
     }
     static void operator delete(void* p) throw();
 
-    void CopyEntriesFrom(const hkpWorldObject* pkOtherObj) throw();
+    void hkpWorldObject_copyProperties(const hkpWorldObject* pkOtherObj) throw();
     PhantomClone(const hkAabb& aabb, hkUint32 collisionFilterInfo) throw();
     hkpWorldObject* Clone() const throw();
 };
@@ -329,7 +332,7 @@ hkpWorldObject* PhantomClone::Clone() const throw()
     PhantomClone* pkPhantom = new PhantomClone(m_aabb, m_kCollidable.GetFilterInfoForKey());
     pkPhantom->m_overlapListeners = m_overlapListeners;
     pkPhantom->m_phantomListeners = m_phantomListeners;
-    pkPhantom->CopyEntriesFrom(this);
+    pkPhantom->hkpWorldObject_copyProperties(this);
     return pkPhantom;
 }
 }  // namespace fnv_00cf2d50
@@ -490,16 +493,16 @@ static inline void SetTransformedPosition(hkVector4& out, const hkTransform* t, 
 class PhantomRayCast : public hkpAabbPhantom
 {
   public:
-    void hkpAabbPhantom_castRay_00cf26b0(const WorldRayCastInput& input, WorldRayCastOutput& output) const;
+    void hkpAabbPhantom_castRay_2(const WorldRayCastInput& input, WorldRayCastOutput& output) const;
 };
 
 // Performs a ray cast against overlapping collidables, transforming ray endpoints into local space and recording the hit root collidable.
 // @fnv 0x00cf26b0
-// src: XBOX_PDB 0x00cf26b0
+// src: XBOX_RETAIL_PDB 0x829cf7a8 (was XBOX_PDB)
 // pdb: hkpAabbPhantom::castRay | hkpAabbPhantom.obj | retail, object-file run extension, low
 // pdb params: input, collector
 // pdb locals: sinput, assertBuf, ostr
-void PhantomRayCast::hkpAabbPhantom_castRay_00cf26b0(const WorldRayCastInput& input, WorldRayCastOutput& output) const
+void PhantomRayCast::hkpAabbPhantom_castRay_2(const WorldRayCastInput& input, WorldRayCastOutput& output) const
 {
     hkMonitorStream* pTlsCursor = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
     char* cmd = pTlsCursor->m_end.m_storage;

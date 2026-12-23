@@ -21,18 +21,18 @@ inline AllocatorType& GetRouterHeap(hkMemoryRouter& router)
 // Unused declarations copied from the parent unit have been removed.
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
-struct FUN_00dbc640_class
+struct hkDataWorldNative_View // src: XBOX_RETAIL_PDB 0x82ab59b8 (old: FUN_00dbc640_class)
 {
     int m_00;
     unsigned short m_04;
 
-    void __thiscall FUN_00dbb3f0();
+    void __thiscall hkDataWorldNative_Destructor();
 
-    FUN_00dbc640_class* __thiscall FUN_00dbc640(int flags);
+    hkDataWorldNative_View* __thiscall ScalarDeletingDestructor(int flags);
 };
-FUN_00dbc640_class* FUN_00dbc640_class::FUN_00dbc640(int flags)
+hkDataWorldNative_View* hkDataWorldNative_View::ScalarDeletingDestructor(int flags)
 {
-    this->FUN_00dbb3f0();
+    this->hkDataWorldNative_Destructor();
 
     if (flags & 1)
     {
@@ -60,7 +60,7 @@ extern const char str_010d64dc[];
 extern const char str_010d64d0[];
 extern const char str_010d64bc[];
 extern const char str_010d6394[];
-extern char DAT_010d6334[];
+extern char hkDataObjectNative_vftable[]; // src: EXE 0x010d6334 (old: DAT_010d6334)
 
 struct S00dbb260_Rec
 {
@@ -127,7 +127,7 @@ static S00dbb260_Result* hkNativeDataObjectImplCreate(Pair* v, S00dbb260_World* 
     rec->size = 0x18;
     rec->unk06 = 0;
     rec->unk08 = 0;
-    rec->vt = (int)DAT_010d6334;
+    rec->vt = (int)hkDataObjectNative_vftable;
     rec->sub.Imath_Vec2_int_Vec2_int(*v);
     rec->world = w;
     return rec;

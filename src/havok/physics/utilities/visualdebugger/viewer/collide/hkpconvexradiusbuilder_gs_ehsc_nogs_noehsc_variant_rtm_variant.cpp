@@ -40,8 +40,8 @@ struct D31Tbl2
 };
 struct D31Mgr
 {
-    D31Pair* FUN_00d58d50();         // __thiscall
-    void FUN_00d59200(D31Arr* out);  // __thiscall, 1 stack arg
+    D31Pair* hkpConvexVerticesShape_getPlaneEquations();         // __thiscall
+    void hkpConvexVerticesShape_getOriginalVertices(D31Arr* out);  // __thiscall, 1 stack arg
 };
 struct D31Tbl
 {
@@ -134,17 +134,17 @@ struct Shape
     __m128 point20;
     __m128 point30;
     __m128 point40;
-    float FUN_00d571a0();
-    hkArrayBase<PlaneVector>* FUN_00d58d50();
-    void FUN_00d59200(hkArrayBase<PlaneVector>*);
+    float hkpCylinderShape_getCylinderRadius();
+    hkArrayBase<PlaneVector>* hkpConvexVerticesShape_getPlaneEquations();
+    void hkpConvexVerticesShape_getOriginalVertices(hkArrayBase<PlaneVector>*);
 };
 struct VectorResult
 {
     __m128 value;
-    __declspec(noalias) void setTransformedPos_00c7f640(const Transform*, const __m128*);
+    __declspec(noalias) void hkVector4_setTransformedPos(const Transform*, const __m128*);
 };
 // src: XBOX_PDB 0x00c7f640
-__declspec(noinline) void VectorResult::setTransformedPos_00c7f640(const Transform* transform, const __m128* point)
+__declspec(noinline) void VectorResult::hkVector4_setTransformedPos(const Transform* transform, const __m128* point)
 {
     __m128 p = *point;
     value =
@@ -160,7 +160,7 @@ struct Allocator
     virtual void* allocateChunk(int& bytes);
     virtual void freeChunk(void*, int);
 };
-extern void FUN_00c90940(void*, void*, int);
+extern void hkArrayUtil__reserveMore(void*, void*, int);
 extern void hkArrayUtil__reserve(void*, void*, int, int);
 struct OutputShape
 {
@@ -168,7 +168,7 @@ struct OutputShape
     unsigned short memorySize, references;
     int field08, field0c;
     Transform transform;
-    __declspec(noalias) OutputShape* FUN_00d58510(const __m128*, const __m128*, float, int, int);
+    __declspec(noalias) OutputShape* hkDisplayCylinder_Constructor(const __m128*, const __m128*, float, int, int);
     __declspec(noalias) OutputShape* FUN_00de1f50(const __m128*);
 };
 struct OutputArray
@@ -180,7 +180,7 @@ struct OutputArray
     {
         D31Tbl2* holder = hkMemoryRouter_getInstance();
         if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
-            FUN_00c90940(reinterpret_cast<Allocator*>(holder->sub), this, 4);
+            hkArrayUtil__reserveMore(reinterpret_cast<Allocator*>(holder->sub), this, 4);
         OutputShape** slot = m_data + m_iElementCount;
         for (int i = 0; i < 1; ++i)
             slot[i] = shape;
@@ -341,17 +341,17 @@ static __forceinline void planeDistance(hkArrayBase<PlaneVector>& planes, int in
     planes.m_data[index].m128_f32[3] =
         getReal(_mm_sub_ss(*reinterpret_cast<const __m128*>(&DAT_010c7160), dot3(point, normal)));
 }
-extern const Transform DAT_01268370;
+extern const Transform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 // src: XBOX_PDB 0x00de3110
 static float _getPlaneToSurfaceDistance(Shape* shape)
 {
-    hkArrayBase<PlaneVector>* source = shape->FUN_00d58d50();
+    hkArrayBase<PlaneVector>* source = shape->hkpConvexVerticesShape_getPlaneEquations();
     hkArrayBase<PlaneVector> vertices(FinishingFlag(0));
     vertices.m_data = 0;
     vertices.m_iElementCount = 0;
     vertices.m_iCapacityState = 0x80000000;
-    shape->FUN_00d59200(&vertices);
+    shape->hkpConvexVerticesShape_getOriginalVertices(&vertices);
     float maximum = DAT_0101b31c;
     int count = source->m_iElementCount;
     for (int v = 0; v < vertices.m_iElementCount; ++v)
@@ -372,7 +372,7 @@ static void _addBoundingPlanes(Shape* s, hkArrayBase<PlaneVector>* planes, float
 {
     __m128 boundsStorage[sizeof(hkAabb) / sizeof(__m128)];
     hkAabb& bounds = *reinterpret_cast<hkAabb*>(boundsStorage);
-    s->vtable->getBounds(s, &DAT_01268370, radius, &bounds);
+    s->vtable->getBounds(s, &hkTransformIdentity, radius, &bounds);
     PlaneArray_reserve((*(planes)), planes->m_iElementCount + 6);
     int start = planes->m_iElementCount;
     planes->m_iElementCount += 6;
@@ -394,12 +394,12 @@ struct Geometry
     Geometry() : vertices(FinishingFlag(0)), triangles(FinishingFlag(0)) {}
 };
 extern void hkGeometryUtility_createVerticesFromPlaneEquations(const hkArrayBase<PlaneVector>*, hkArrayBase<PlaneVector>*);
-extern void FUN_00d5a5e0(const StridedVertices*, Geometry*);
+extern void hkGeometryUtility_createConvexGeometry_2(const StridedVertices*, Geometry*);
 struct ConvexOutput
 {
     int field00;
     unsigned short memorySize, references;
-    OutputShape* FUN_00de1d20(Geometry*);
+    OutputShape* hkDisplayConvex_Constructor(Geometry*);
 };
 // src: HAVOK_LIB 0x00de3360
 static OutputShape* _createConvexDisplayFromPlanes(hkArrayBase<PlaneVector>* planeEqs, const Transform* transform)
@@ -422,7 +422,7 @@ static OutputShape* _createConvexDisplayFromPlanes(hkArrayBase<PlaneVector>* pla
     PlaneArray_reserve(transformed, count);
     transformed.m_iElementCount = count;
     for (int i = 0; i < count; ++i)
-        reinterpret_cast<VectorResult*>(&transformed.m_data[i])->setTransformedPos_00c7f640(transform, &vertices.m_data[i].quad);
+        reinterpret_cast<VectorResult*>(&transformed.m_data[i])->hkVector4_setTransformedPos(transform, &vertices.m_data[i].quad);
     Geometry* geometry = static_cast<Geometry*>(reinterpret_cast<Allocator*>(hkMemoryRouter_getInstance()->sub)->allocate(0x18));
     if (geometry)
     {
@@ -437,11 +437,11 @@ static OutputShape* _createConvexDisplayFromPlanes(hkArrayBase<PlaneVector>* pla
     view.m_data = transformed.m_data;
     view.m_iElementCount = transformed.m_iElementCount;
     view.stride = 16;
-    FUN_00d5a5e0(&view, geometry);
+    hkGeometryUtility_createConvexGeometry_2(&view, geometry);
     ConvexOutput* allocation =
         static_cast<ConvexOutput*>(reinterpret_cast<Allocator*>(hkMemoryRouter_getInstance()->sub)->allocate(0x60));
     allocation->memorySize = 0x60;
-    OutputShape* result = allocation->FUN_00de1d20(geometry);
+    OutputShape* result = allocation->hkDisplayConvex_Constructor(geometry);
     PlaneArray_release(transformed);
     PlaneArray_release(vertices);
     return result;
@@ -543,14 +543,14 @@ void Processor::hkpConvexRadiusBuilder_buildShapeDisplay(Shape* shape, const Tra
         return;
     }
     case 2: {
-        float additional = shape->FUN_00d571a0();
+        float additional = shape->hkpCylinderShape_getCylinderRadius();
         float radius = shape->radius;
         if (!(radius > threshold))
             return;
         VectorResult end;
         VectorResult start;
-        end.setTransformedPos_00c7f640(transform, &shape->point30);
-        start.setTransformedPos_00c7f640(transform, &shape->point20);
+        end.hkVector4_setTransformedPos(transform, &shape->point30);
+        start.hkVector4_setTransformedPos(transform, &shape->point20);
         __m128 ev = end.value;
         __m128 sv = start.value;
         __m128 dv = _mm_sub_ps(ev, sv);
@@ -562,7 +562,7 @@ void Processor::hkpConvexRadiusBuilder_buildShapeDisplay(Shape* shape, const Tra
         D31Tbl2* holder = hkMemoryRouter_getInstance();
         OutputShape* result = static_cast<OutputShape*>(reinterpret_cast<Allocator*>(holder->sub)->allocate(0x90));
         result->memorySize = 0x90;
-        result = result->FUN_00d58510(&end.value, &start.value, radius + additional, 9, 1);
+        result = result->hkDisplayCylinder_Constructor(&end.value, &start.value, radius + additional, 9, 1);
         result->transform.FUN_00c6cd60(transform);
         displayGeometries->append(result);
         return;
@@ -641,7 +641,7 @@ void Processor::hkpConvexRadiusBuilder_buildShapeDisplay(Shape* shape, const Tra
         float radius = shape->radius;
         if (!(radius > threshold))
             return;
-        hkArrayBase<PlaneVector>* source = shape->FUN_00d58d50();
+        hkArrayBase<PlaneVector>* source = shape->hkpConvexVerticesShape_getPlaneEquations();
         float limit = _getPlaneToSurfaceDistance(shape);
         planes.m_data = 0;
         planes.m_iElementCount = 0;

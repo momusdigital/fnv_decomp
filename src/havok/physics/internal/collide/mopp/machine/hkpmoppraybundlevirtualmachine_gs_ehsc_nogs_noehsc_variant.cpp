@@ -8,7 +8,7 @@
 #include "../../../../../../../include/CodeInfo.h"
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00dd4a50_cls
+__declspec(align(16)) struct hkpMoppRayBundleVirtualMachine_QueryBundle
 {
     __m128 m_v00;
     unsigned int m_i10;
@@ -19,11 +19,11 @@ __declspec(align(16)) struct FUN_00dd4a50_cls
     unsigned int m_i30;
     unsigned int m_i34;
 
-    FUN_00dd4a50_cls* InitializeFields_00dd4a50(const FUN_00dd4a50_cls* src);
+    hkpMoppRayBundleVirtualMachine_QueryBundle* hkpMoppRayBundleVirtualMachine_QueryBundle_OperatorAssign(const hkpMoppRayBundleVirtualMachine_QueryBundle* src);
 };
 
 extern const double DAT_010d5198;
-extern const __m128 DAT_01268460;
+extern const __m128 hkVector4Comparison_s_components; // src: XBOX_RETAIL_PDB 0x820bd2a0 (confidence: medium) (old: DAT_01268460)
 
 __forceinline void Vec4::operator=(const Vec4& v)
 {
@@ -81,7 +81,7 @@ public:
 
     __forceinline void set(Mask)
     {
-        m_uiMask = DAT_01268460;
+        m_uiMask = hkVector4Comparison_s_components;
     }
 
 private:
@@ -164,7 +164,7 @@ public:
 
     void hkpMoppRayBundleVirtualMachine_queryRayOnTree(const MachineVectorIndexRecord* query, const unsigned char* PC, PointBundlePairAndVector* fQuery, int chunkId);
     __forceinline void querySub(const TreeCode* code, const RayBundleInput& input, const Vec4Comp& mask);
-    Vec4Comp UpdateState_00dd4870(const ShapeContainer* collection, const TreeCode* code, const RayBundleInput& input, RayBundleOutput& rayResult, const Vec4Comp& mask);
+    Vec4Comp hkpMoppRayBundleVirtualMachine_queryRayBundle(const ShapeContainer* collection, const TreeCode* code, const RayBundleInput& input, RayBundleOutput& rayResult, const Vec4Comp& mask);
 };
 
 inline void BundleMachine::querySub(const TreeCode* code, const RayBundleInput& input, const Vec4Comp& mask)
@@ -216,10 +216,10 @@ inline void BundleMachine::querySub(const TreeCode* code, const RayBundleInput& 
 }
 
 // @fnv 0x00dd4870
-// src: GUESS 0x00dd4870 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82ad5a20
 // pdb: hkpMoppRayBundleVirtualMachine::queryRayBundle | hkpMoppRayBundleVirtualMachine.obj | retail, object-file run extension, low
 // pdb params: collection, code, input, rayResult, mask
-Vec4Comp BundleMachine::UpdateState_00dd4870(const ShapeContainer* collection, const TreeCode* code, const RayBundleInput& input, RayBundleOutput& rayResult, const Vec4Comp& mask)
+Vec4Comp BundleMachine::hkpMoppRayBundleVirtualMachine_queryRayBundle(const ShapeContainer* collection, const TreeCode* code, const RayBundleInput& input, RayBundleOutput& rayResult, const Vec4Comp& mask)
 {
     m_pShapeCollection = collection;
     m_pRayBundleOutput = &rayResult;

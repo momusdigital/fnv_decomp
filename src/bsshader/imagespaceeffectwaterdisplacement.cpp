@@ -88,7 +88,7 @@ struct HolderForAccum
 
 struct Emitter
 {
-    void FUN_00b8a790(int index, float x, float y, float z, float w);
+    void ImageSpaceShaderParam_SetPixelConstant(int index, float x, float y, float z, float w);
     void SetFloat4At(int index, float x, float y, float z, float w);
 };
 
@@ -185,25 +185,25 @@ extern float DAT_011f9410;
 extern float g_ISParam0;
 extern float DAT_010542a4;
 extern float DAT_01013ea4;
-extern unsigned char DAT_011fffec;
-extern unsigned char DAT_011fffed;
-extern unsigned char DAT_01200000;
+extern unsigned char ImageSpaceEffectWaterDisplacement_bClearSimulation; // src: XBOX_RETAIL_PDB 0x83097d74 (confidence: medium) (old: DAT_011fffec)
+extern unsigned char ImageSpaceEffectWaterDisplacement_fDisplaceOffset; // src: XBOX_RETAIL_PDB 0x83034dd0 (confidence: medium) (old: DAT_011fffed)
+extern unsigned char ImageSpaceEffectWaterDisplacement_bRanSimulationThisFrame; // src: XBOX_RETAIL_PDB 0x83097d88 (confidence: medium) (old: DAT_01200000)
 extern int DAT_011ffffc;
 extern int DAT_011ada08;
 extern int DAT_011ada0c;
 extern int DAT_011ada18;
 extern int DAT_011ada1c;
-extern NiPoint2* DAT_011ada04;
+extern NiPoint2* ImageSpaceEffectWaterDisplacement_iNumRipplesThisFrame; // src: XBOX_RETAIL_PDB 0x83097d84 (confidence: medium) (old: DAT_011ada04)
 extern NiPoint2* DAT_011ada14;
-extern Allocator DAT_011ada00;
+extern Allocator ImageSpaceEffectWaterDisplacement_fLastDisplaceOffset; // src: XBOX_RETAIL_PDB 0x83034de0 (confidence: medium) (old: DAT_011ada00)
 extern Allocator DAT_011ada10;
-extern NiPoint4 DAT_01200004;
-extern NiPoint4 DAT_01200014;
+extern NiPoint4 ImageSpaceEffectWaterDisplacement_RainVariables; // src: XBOX_RETAIL_PDB 0x83097d8c (confidence: medium) (old: DAT_01200004)
+extern NiPoint4 ImageSpaceEffectWaterDisplacement_WadingVariables; // src: XBOX_RETAIL_PDB 0x83097d9c (confidence: medium) (old: DAT_01200014)
 extern NiPoint2 DAT_01200024;
 extern NiPoint4 DAT_0120002c;
 extern NiPoint4 DAT_0120003c;
-extern void* DAT_011f9508;
-extern ImageSpaceManager* DAT_011f91ac;
+extern void* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
+extern ImageSpaceManager* BSShaderManager_pImageSpaceManager; // src: XBOX_RETAIL_PDB 0x83091f6c (old: DAT_011f91ac)
 
 static HolderForAccum* GetNode(HolderForAccum* p)
 {
@@ -218,7 +218,7 @@ static HolderForAccum* GetNode(HolderForAccum* p)
 // pdb locals: pparam, tempviewport, peffect, UpdateData, spPartialScreenTriShapeData, i, tmp
 void GameObject::ImageSpaceEffectWaterDisplacement_Render(void* apGeometry, void* apRenderer, int apParam, int abEndFrame)
 {
-    if (DAT_011fffed)
+    if (ImageSpaceEffectWaterDisplacement_fDisplaceOffset)
     {
         step = DAT_010313d4;
         float nextTime = time + DAT_011f9410;
@@ -244,7 +244,7 @@ void GameObject::ImageSpaceEffectWaterDisplacement_Render(void* apGeometry, void
 
     ImageSpaceTexture tex44;
 
-    if (DAT_011fffec)
+    if (ImageSpaceEffectWaterDisplacement_bClearSimulation)
     {
         HolderForAccum* node = GetNode(nodes[0]);
         Emitter* pEmitter = emitters[0];
@@ -253,28 +253,28 @@ void GameObject::ImageSpaceEffectWaterDisplacement_Render(void* apGeometry, void
         node->SetAccumulatorAt(1, assets[1], 1);
         node->Dispatch(apGeometry, apRenderer, pEmitter, 1);
 
-        tex44.InitializeFields_00ba3940(assets[1]);
-        tex54.InitializeFields_00ba3940(&tex34);
-        tex34.InitializeFields_00ba3940(&tex44);
-        DAT_011fffec = 0;
+        tex44.ImageSpaceTexture_OperatorAssign(assets[1]);
+        tex54.ImageSpaceTexture_OperatorAssign(&tex34);
+        tex34.ImageSpaceTexture_OperatorAssign(&tex44);
+        ImageSpaceEffectWaterDisplacement_bClearSimulation = 0;
     }
 
-    if (DAT_011fffed)
+    if (ImageSpaceEffectWaterDisplacement_fDisplaceOffset)
     {
         HolderForAccum* node = GetNode(nodes[1]);
         Emitter* pEmitter = emitters[1];
 
-        pEmitter->FUN_00b8a790(0, time, 0.0f, 0.0f, 0.0f);
-        pEmitter->FUN_00b8a790(1, g_ISParam0, 0.0f, 0.0f, 0.0f);
-        pEmitter->FUN_00b8a790(2, DAT_01200024.x, DAT_01200024.y, 0.0f, 0.0f);
-        pEmitter->FUN_00b8a790(4, DAT_01200004.x, DAT_01200004.y, DAT_01200004.z, DAT_01200004.w);
-        pEmitter->FUN_00b8a790(5, DAT_01200014.x, DAT_01200014.y, DAT_01200014.z, DAT_01200014.w);
+        pEmitter->ImageSpaceShaderParam_SetPixelConstant(0, time, 0.0f, 0.0f, 0.0f);
+        pEmitter->ImageSpaceShaderParam_SetPixelConstant(1, g_ISParam0, 0.0f, 0.0f, 0.0f);
+        pEmitter->ImageSpaceShaderParam_SetPixelConstant(2, DAT_01200024.x, DAT_01200024.y, 0.0f, 0.0f);
+        pEmitter->ImageSpaceShaderParam_SetPixelConstant(4, ImageSpaceEffectWaterDisplacement_RainVariables.x, ImageSpaceEffectWaterDisplacement_RainVariables.y, ImageSpaceEffectWaterDisplacement_RainVariables.z, ImageSpaceEffectWaterDisplacement_RainVariables.w);
+        pEmitter->ImageSpaceShaderParam_SetPixelConstant(5, ImageSpaceEffectWaterDisplacement_WadingVariables.x, ImageSpaceEffectWaterDisplacement_WadingVariables.y, ImageSpaceEffectWaterDisplacement_WadingVariables.z, ImageSpaceEffectWaterDisplacement_WadingVariables.w);
 
         node->SetAccumulatorAt(0, &tex34, 0);
         node->SetAccumulatorAt(1, assets[1], 0);
         node->Dispatch(apGeometry, apRenderer, pEmitter, 1);
 
-        if (DAT_011fffed)
+        if (ImageSpaceEffectWaterDisplacement_fDisplaceOffset)
         {
             DAT_011ffffc = 0;
             HolderForAccum* handler = GetNode(nodes[2]);
@@ -295,7 +295,7 @@ void GameObject::ImageSpaceEffectWaterDisplacement_Render(void* apGeometry, void
                     localData1->SetRectangle(0, 0.0f, DAT_01013ea4, 1.0f, DAT_010542a4);
                     ((NiScreenElementsData*)widget->m_spModelData.m_pObject)->NiScreenElementsData_UpdateBound();
                     NiScreenElementsData* localData2 = (NiScreenElementsData*)widget->m_spModelData.m_pObject;
-                    localData2->FUN_00a88130(0, 0, 0.0f, 0.0f, 1.0f, 1.0f);
+                    localData2->SetTextures(0, 0, 0.0f, 0.0f, 1.0f, 1.0f);
                     widget->UpdateProperties();
 
                     NiUpdateData kData(0.0f);
@@ -307,8 +307,8 @@ void GameObject::ImageSpaceEffectWaterDisplacement_Render(void* apGeometry, void
                 for (int i = 0; i < DAT_011ada08; ++i)
                 {
                     NiPoint2* endpoint = &DAT_011ada14[i];
-                    DAT_0120002c.x = DAT_011ada04[i].x - DAT_011ada14[i].x;
-                    DAT_0120003c.x = DAT_011ada04[i].y - endpoint->y;
+                    DAT_0120002c.x = ImageSpaceEffectWaterDisplacement_iNumRipplesThisFrame[i].x - DAT_011ada14[i].x;
+                    DAT_0120003c.x = ImageSpaceEffectWaterDisplacement_iNumRipplesThisFrame[i].y - endpoint->y;
                     DAT_0120002c.z = DAT_011ada14[i].x;
                     NiPoint2 tangent;
                     tangent.x = -DAT_0120003c.x;
@@ -323,11 +323,11 @@ void GameObject::ImageSpaceEffectWaterDisplacement_Render(void* apGeometry, void
                     ++DAT_011ffffc;
                 }
 
-                if (DAT_011ada04)
+                if (ImageSpaceEffectWaterDisplacement_iNumRipplesThisFrame)
                 {
-                    Allocator* a = &DAT_011ada00;
-                    a->Free(DAT_011ada04);
-                    DAT_011ada04 = 0;
+                    Allocator* a = &ImageSpaceEffectWaterDisplacement_fLastDisplaceOffset;
+                    a->Free(ImageSpaceEffectWaterDisplacement_iNumRipplesThisFrame);
+                    ImageSpaceEffectWaterDisplacement_iNumRipplesThisFrame = 0;
                     DAT_011ada0c = 0;
                     DAT_011ada08 = 0;
                 }
@@ -343,39 +343,39 @@ void GameObject::ImageSpaceEffectWaterDisplacement_Render(void* apGeometry, void
         }
     }
 
-    DAT_01200000 = 0;
-    tex44.InitializeFields_00ba3940(assets[1]);
-    tex54.InitializeFields_00ba3940(&tex34);
-    tex34.InitializeFields_00ba3940(&tex44);
+    ImageSpaceEffectWaterDisplacement_bRanSimulationThisFrame = 0;
+    tex44.ImageSpaceTexture_OperatorAssign(assets[1]);
+    tex54.ImageSpaceTexture_OperatorAssign(&tex34);
+    tex34.ImageSpaceTexture_OperatorAssign(&tex44);
 
     int frames = 0;
     while (time - previous > step)
     {
         previous = previous + step;
-        if (DAT_011fffed)
+        if (ImageSpaceEffectWaterDisplacement_fDisplaceOffset)
         {
             ++frames;
             HolderForAccum* node = GetNode(nodes[4]);
             Emitter* pEmitter = emitters[4];
-            pEmitter->FUN_00b8a790(0, time, 0.0f, 0.0f, 0.0f);
-            pEmitter->FUN_00b8a790(1, g_ISParam0, 0.0f, 0.0f, 0.0f);
-            pEmitter->FUN_00b8a790(2, DAT_01200024.x, DAT_01200024.y, 0.0f, 0.0f);
-            pEmitter->FUN_00b8a790(4, DAT_01200004.x, DAT_01200004.y, DAT_01200004.z, DAT_01200004.w);
-            pEmitter->FUN_00b8a790(5, DAT_01200014.x, DAT_01200014.y, DAT_01200014.z, DAT_01200014.w);
+            pEmitter->ImageSpaceShaderParam_SetPixelConstant(0, time, 0.0f, 0.0f, 0.0f);
+            pEmitter->ImageSpaceShaderParam_SetPixelConstant(1, g_ISParam0, 0.0f, 0.0f, 0.0f);
+            pEmitter->ImageSpaceShaderParam_SetPixelConstant(2, DAT_01200024.x, DAT_01200024.y, 0.0f, 0.0f);
+            pEmitter->ImageSpaceShaderParam_SetPixelConstant(4, ImageSpaceEffectWaterDisplacement_RainVariables.x, ImageSpaceEffectWaterDisplacement_RainVariables.y, ImageSpaceEffectWaterDisplacement_RainVariables.z, ImageSpaceEffectWaterDisplacement_RainVariables.w);
+            pEmitter->ImageSpaceShaderParam_SetPixelConstant(5, ImageSpaceEffectWaterDisplacement_WadingVariables.x, ImageSpaceEffectWaterDisplacement_WadingVariables.y, ImageSpaceEffectWaterDisplacement_WadingVariables.z, ImageSpaceEffectWaterDisplacement_WadingVariables.w);
             node->SetAccumulatorAt(0, &tex34, 0);
             node->SetAccumulatorAt(1, &tex54, 1);
             node->Dispatch(apGeometry, apRenderer, pEmitter, 1);
-            DAT_01200000 = 1;
-            tex44.InitializeFields_00ba3940(&tex54);
-            tex54.InitializeFields_00ba3940(&tex34);
-            tex34.InitializeFields_00ba3940(&tex44);
+            ImageSpaceEffectWaterDisplacement_bRanSimulationThisFrame = 1;
+            tex44.ImageSpaceTexture_OperatorAssign(&tex54);
+            tex54.ImageSpaceTexture_OperatorAssign(&tex34);
+            tex34.ImageSpaceTexture_OperatorAssign(&tex44);
         }
     }
 
     if (frames % 2 == 0)
     {
-        void* renderer = DAT_011f9508;
-        ImageSpaceManager* pManager = DAT_011f91ac;
+        void* renderer = BSShaderManager_pRenderer;
+        ImageSpaceManager* pManager = BSShaderManager_pImageSpaceManager;
         pManager->ImageSpaceManager_RenderEffect(0x22, renderer, tex54.ImageSpaceTexture_GetRenderedTexture(), tex34.ImageSpaceTexture_GetRenderedTexture(), 0, 1);
     }
 
@@ -436,7 +436,7 @@ class ImageSpaceShaderParam
         return _g_memoryManager.Allocate(size);
     }
     ImageSpaceShaderParam();
-    void FUN_00b8ab10(int aiVSize, int aiPSize);
+    void ImageSpaceShaderParam_InitConstantMap(int aiVSize, int aiPSize);
     void CopyParamData(int a1, const float* a2, unsigned int a3);
 };
 
@@ -539,8 +539,8 @@ struct ImageSpaceEffect
     int unk14;
     waterdisplacement::NiTPrimitiveArray_waterdisplacement<ImageSpaceShaderParam*> m_params;
 
-    void SetTextureArraySize(int aiCount);
-    void FUN_00ba3c70(int index, ImageSpaceTexture* tex, ImageSpaceShaderParam* param, int flag);
+    void ImageSpaceEffect_SetEffectCount(int aiCount);
+    void ImageSpaceEffect_SetEffect(int index, ImageSpaceTexture* tex, ImageSpaceShaderParam* param, int flag);
     void SetEffectParamAt(int index, int a2, int a3);
     void SetArrayEntry(int index, int a2, int a3, int a4, int a5);
 
@@ -551,72 +551,72 @@ struct ImageSpaceEffect
 // @fnv 0x00ba4940
 void ImageSpaceEffect::InitFromEffectInitData(EffectInitData* initData, int unused)
 {
-    SetTextureArraySize(11);
+    ImageSpaceEffect_SetEffectCount(11);
 
     ImageSpaceShaderParam* param = new ImageSpaceShaderParam();
-    param->FUN_00b8ab10(0, 0x18);
+    param->ImageSpaceShaderParam_InitConstantMap(0, 0x18);
     param->unk55 = 0;
     param->CopyParamData(3, DAT_011add48, 0x40);
     ImageSpaceTexture* texture = initData->unk08->unk104;
-    FUN_00ba3c70(0, texture, param, 2);
+    ImageSpaceEffect_SetEffect(0, texture, param, 2);
     m_params.SetAt(0, +param);
     SetEffectParamAt(0, 1, 1);
 
     m_params.SetAt(1, 0);
     SetArrayEntry(1, 2, 3, 0, 0);
     ImageSpaceTexture* texture1 = initData->unk08->unk40;
-    FUN_00ba3c70(1, texture1, 0, 2);
+    ImageSpaceEffect_SetEffect(1, texture1, 0, 2);
 
     m_params.SetAt(2, 0);
     SetArrayEntry(2, 2, 3, 0, 0);
     ImageSpaceTexture* texture2 = initData->unk08->unk44;
-    FUN_00ba3c70(2, texture2, 0, 2);
+    ImageSpaceEffect_SetEffect(2, texture2, 0, 2);
 
     m_params.SetAt(3, 0);
     SetArrayEntry(3, 2, 3, 0, 0);
     ImageSpaceTexture* texture3 = initData->unk08->unk48;
-    FUN_00ba3c70(3, texture3, 0, 2);
+    ImageSpaceEffect_SetEffect(3, texture3, 0, 2);
 
     m_params.SetAt(4, 0);
     SetArrayEntry(4, 2, 3, 0, 0);
     ImageSpaceTexture* texture4 = initData->unk08->unk4C;
-    FUN_00ba3c70(4, texture4, 0, 2);
+    ImageSpaceEffect_SetEffect(4, texture4, 0, 2);
 
     m_params.SetAt(5, 0);
     SetArrayEntry(5, 2, 3, 0, 0);
     ImageSpaceTexture* texture5 = initData->unk08->unk50;
-    FUN_00ba3c70(5, texture5, 0, 2);
+    ImageSpaceEffect_SetEffect(5, texture5, 0, 2);
 
     m_params.SetAt(6, 0);
     SetArrayEntry(6, 2, 3, 0, 0);
     ImageSpaceTexture* texture6 = initData->unk08->unk54;
-    FUN_00ba3c70(6, texture6, 0, 2);
+    ImageSpaceEffect_SetEffect(6, texture6, 0, 2);
 
     m_params.SetAt(7, 0);
     SetArrayEntry(7, 2, 3, 0, 0);
     ImageSpaceTexture* texture7 = initData->unk08->unk58;
-    FUN_00ba3c70(7, texture7, 0, 2);
+    ImageSpaceEffect_SetEffect(7, texture7, 0, 2);
 
     param = new ImageSpaceShaderParam();
-    param->FUN_00b8ab10(0, 0x18);
+    param->ImageSpaceShaderParam_InitConstantMap(0, 0x18);
     param->CopyParamData(3, DAT_011add48, 0x40);
     ImageSpaceTexture* texture8 = initData->unk08->unk104;
-    FUN_00ba3c70(8, texture8, param, 0);
+    ImageSpaceEffect_SetEffect(8, texture8, param, 0);
     m_params.SetAt(8, +param);
     SetEffectParamAt(8, 2, 1);
 
     param = new ImageSpaceShaderParam();
-    param->FUN_00b8ab10(0, 0x18);
+    param->ImageSpaceShaderParam_InitConstantMap(0, 0x18);
     param->CopyParamData(3, DAT_011add48, 0x40);
     ImageSpaceTexture* texture9 = initData->unk08->unk104;
-    FUN_00ba3c70(9, texture9, param, 0);
+    ImageSpaceEffect_SetEffect(9, texture9, param, 0);
     m_params.SetAt(9, +param);
     SetEffectParamAt(9, 2, 1);
 
     param = new ImageSpaceShaderParam();
-    param->FUN_00b8ab10(0, 0x18);
+    param->ImageSpaceShaderParam_InitConstantMap(0, 0x18);
     ImageSpaceTexture* texture10 = initData->unk08->unk88;
-    FUN_00ba3c70(10, texture10, param, 0);
+    ImageSpaceEffect_SetEffect(10, texture10, param, 0);
     m_params.SetAt(10, +param);
     SetEffectParamAt(10, 1, 0);
 }
@@ -668,7 +668,7 @@ class ImageSpaceShaderParam : public ImageSpaceEffectParam
     int m_80;
     int m_84;
     ImageSpaceShaderParam();
-    void FUN_00b8ab10(int aiVSize, int aiPSize);
+    void ImageSpaceShaderParam_InitConstantMap(int aiVSize, int aiPSize);
     void SetBlurClearMode();
 };
 struct Sub
@@ -823,108 +823,109 @@ class ImageSpaceEffect
     int m_14;
     Arr18 m_18;
     Arr28 m_28;
-    void SetTextureArraySize(int aiCount);
-    void FUN_00ba3c70(int idx, int value, ImageSpaceShaderParam* param, int arg);
-    void InitFromConfig(Src* config, int unused);
+    void ImageSpaceEffect_SetEffectCount(int aiCount);
+    void ImageSpaceEffect_SetEffect(int idx, int value, ImageSpaceShaderParam* param, int arg);
+    void ImageSpaceEffectWaterDisplacement_Setup(Src* config, int unused);
 };
 // Initializes nine ImageSpaceShaderParam entries with values from config->m_08 fields f1a4 through f1c4, setting texture array size to 9.
 // @fnv 0x00ba04c0
+// src: XBOX_RETAIL_PDB 0x828b44d8
 // pdb: ImageSpaceEffectWaterDisplacement::Setup | ImageSpaceEffectWaterDisplacement.obj | retail, object-file run extension, low
 // pdb params: apManager, apParam
 // pdb locals: pparam
-void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
+void ImageSpaceEffect::ImageSpaceEffectWaterDisplacement_Setup(Src* config, int unused)
 {
-    SetTextureArraySize(9);
+    ImageSpaceEffect_SetEffectCount(9);
     m_28.FUN_00a90180(2);
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
-        param->FUN_00b8ab10(2, 6);
+        param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->SetBlurClearMode();
         m_18.FUN_00ba3aa0(0, param);
         int value = config->m_08->f1a4;
-        FUN_00ba3c70(0, value, param, 0);
+        ImageSpaceEffect_SetEffect(0, value, param, 0);
     }
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
-        param->FUN_00b8ab10(2, 6);
+        param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->SetBlurClearMode();
         m_18.FUN_00ba3aa0(1, param);
         int value = config->m_08->f1a8;
-        FUN_00ba3c70(1, value, param, 0);
+        ImageSpaceEffect_SetEffect(1, value, param, 0);
     }
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
-        param->FUN_00b8ab10(2, 6);
+        param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
 
         m_18.FUN_00ba3aa0(2, param);
         int value = config->m_08->f1ac;
-        FUN_00ba3c70(2, value, param, 0);
+        ImageSpaceEffect_SetEffect(2, value, param, 0);
     }
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
-        param->FUN_00b8ab10(2, 6);
+        param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
 
         m_18.FUN_00ba3aa0(3, param);
         int value = config->m_08->f1b0;
-        FUN_00ba3c70(3, value, param, 0);
+        ImageSpaceEffect_SetEffect(3, value, param, 0);
     }
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
-        param->FUN_00b8ab10(2, 6);
+        param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
 
         m_18.FUN_00ba3aa0(4, param);
         int value = config->m_08->f1b4;
-        FUN_00ba3c70(4, value, param, 0);
+        ImageSpaceEffect_SetEffect(4, value, param, 0);
     }
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
-        param->FUN_00b8ab10(2, 6);
+        param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
 
         m_18.FUN_00ba3aa0(5, param);
         int value = config->m_08->f1b8;
-        FUN_00ba3c70(5, value, param, 0);
+        ImageSpaceEffect_SetEffect(5, value, param, 0);
     }
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
-        param->FUN_00b8ab10(2, 6);
+        param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->SetBlurClearMode();
         m_18.FUN_00ba3aa0(6, param);
         int value = config->m_08->f1bc;
-        FUN_00ba3c70(6, value, param, 0);
+        ImageSpaceEffect_SetEffect(6, value, param, 0);
     }
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
-        param->FUN_00b8ab10(2, 6);
+        param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->SetBlurClearMode();
         m_18.FUN_00ba3aa0(7, param);
         int value = config->m_08->f1c0;
-        FUN_00ba3c70(7, value, param, 0);
+        ImageSpaceEffect_SetEffect(7, value, param, 0);
     }
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
-        param->FUN_00b8ab10(2, 6);
+        param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->SetBlurClearMode();
         m_18.FUN_00ba3aa0(8, param);
         int value = config->m_08->f1c4;
-        FUN_00ba3c70(8, value, param, 0);
+        ImageSpaceEffect_SetEffect(8, value, param, 0);
     }
 }
 }  // namespace fnv_00ba04c0
@@ -941,7 +942,7 @@ extern char DAT_012003cc;
 extern char DAT_011f94a9;
 extern int DAT_011ff9f0;
 
-void __cdecl FUN_00b97fa0(int abEnabled, int aeLock);
+void __cdecl BSRenderState_SetAlphaBlendEnable(int abEnabled, int aeLock);
 void __cdecl BSRenderState_SetAlphaBlendFunc(int aeSrcRGB, int aeDestRGB, int aeLock);
 
 // Image-space effects share this virtual render interface (slot 4).
@@ -996,7 +997,7 @@ void DrawOwner384::Draw(void* apArg1, void* apArg2, void* a3, bool abFlag)
         if (DAT_012003d0 < 1.0f)
         {
             iFinalIndex = 9;
-            FUN_00b97fa0(1, 1);
+            BSRenderState_SetAlphaBlendEnable(1, 1);
             BSRenderState_SetAlphaBlendFunc(6, 7, 0);
         }
         else
@@ -1014,7 +1015,7 @@ void DrawOwner384::Draw(void* apArg1, void* apArg2, void* a3, bool abFlag)
     if (DAT_012003d0 < 1.0f)
     {
         DAT_011ff9f0--;
-        FUN_00b97fa0(0, 0);
+        BSRenderState_SetAlphaBlendEnable(0, 0);
     }
     End();
 }

@@ -77,18 +77,18 @@ public:
     void Save();
     void Init(int value);
     void Initialize(EffectSetting* setting);
-    void Initialize_00403be0(EffectSetting* setting);
-    bool SetMagnitude_004043d0(int magnitude);
-    bool SetArea_00404470(int area);
-    bool SetDuration_00404510(int duration);
-    bool SetRange_00404560(unsigned int range);
+    void EffectItem_Initialize(EffectSetting* setting);
+    bool EffectItem_SetMagnitude(int magnitude);
+    bool EffectItem_SetArea(int area);
+    bool EffectItem_SetDuration(int duration);
+    bool EffectItem_SetRange(unsigned int range);
     bool SetMagnitude(int magnitude);
     bool SetArea(int area);
     bool SetDuration(int duration);
     bool SetRange(unsigned int range);
-    EffectItem* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    int FUN_00403ea0();
-    float FUN_00403f00();
+    EffectItem* TESForm_GetFormID();
+    int EffectItem_GetActorValueIndex();
+    float EffectItem_GetRawCost();
 
     void DestroyContents();                          // 0x00403d50
     void InitItem(TESForm* form);                    // 0x00403db0
@@ -108,7 +108,7 @@ public:
     bool IsDisabled();                            // 0x00405e40
     PerkEntryConditionSet* GetConditions();          // 0x00409140
     void Process(TESObjectREFR* target, int arg);    // 0x0062e500
-    bool IsScriptEffect_008231f0();                             // 0x008231f0
+    bool EffectItem_IsScriptEffect();                             // 0x008231f0
     EffectSetting* GetEffectSetting();               // 0x00825c00
     int GetRange();                                  // 0x0084e3a0 (folded int getter)
     bool Load(TESFile* apFile, const char* apSpellName);

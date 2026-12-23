@@ -17,16 +17,16 @@ class RangeLODDataOperations : public NiRangeLODData
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirangeloddata.cpp
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
-extern GlobalObjectO2_00a7b610 g_011f5ef8;
+extern NiRTTI_View3 NiRangeLODData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831076c4 (old: g_011f5ef8)
 
 // @fnv 0x00a976f0
 // src: COMMUNITY 0x00a976f0
-GlobalObjectO2_00a7b610* __cdecl NiRangeLODData_GetRTTI()
+NiRTTI_View3* __cdecl NiRangeLODData_GetRTTI()
 {
-    return &g_011f5ef8;
+    return &NiRangeLODData_ms_RTTI;
 }
 
 extern "C" void* __cdecl _memmove(void* dst, const void* src, unsigned int size);
@@ -86,25 +86,25 @@ bool __fastcall RangeLODDataEquals(NiRangeLODData* self, int, NiObject* pkObject
     return true;
 }
 
-extern int DAT_010a073c;
+extern int NiRangeLODData_vftable; // src: EXE 0x010a073c (old: DAT_010a073c)
 extern NiPoint3 _NiPoint3_ZERO;
 struct BaseCall
 {
-    void FUN_00aa09a0();
+    void NiLODData_Constructor();
 };
 // Calls the base initializer, installs the vtable, resets m_kCenter to zero and clears two fields, then returns this.
 // @fnv 0x00a97700
 NiRangeLODData* NiRangeLODData::InitializeRangeLODData()
 {
-    ((BaseCall*)this)->FUN_00aa09a0();
-    *(int*)this = (int)&DAT_010a073c;
+    ((BaseCall*)this)->NiLODData_Constructor();
+    *(int*)this = (int)&NiRangeLODData_vftable;
     m_kCenter = *(const NiPoint3*)&_NiPoint3_ZERO;
     m_uiRangeCount = 0;
     m_pRanges = 0;
     return this;
 }
 
-extern int DAT_010a073c;
+extern int NiRangeLODData_vftable; // src: EXE 0x010a073c (old: DAT_010a073c)
 void __cdecl _NiFreeAlias(void*);
 void __cdecl _delete(void*, unsigned int);
 struct FUN_00aa09c0_shell
@@ -116,7 +116,7 @@ struct FUN_00aa09c0_shell
 void* __fastcall DestroyRangeLODData(NiRangeLODData* self, int, unsigned int auiFlags)
 {
     void* pk = self->m_pRanges;
-    *(void**)self = (void*)&DAT_010a073c;
+    *(void**)self = (void*)&NiRangeLODData_vftable;
     _NiFreeAlias(pk);
     ((FUN_00aa09c0_shell*)self)->FUN_00aa09c0();
     if (auiFlags & 1)
@@ -124,11 +124,11 @@ void* __fastcall DestroyRangeLODData(NiRangeLODData* self, int, unsigned int aui
     return self;
 }
 
-struct Base00aa09a0
+struct NiLODData_View // src: XBOX_RETAIL_PDB 0x82c40cb0 (old: Base00aa09a0)
 {
-    void FUN_00aa09a0();
+    void NiLODData_Constructor();
 };
-extern int DAT_010a073c;
+extern int NiRangeLODData_vftable; // src: EXE 0x010a073c (old: DAT_010a073c)
 extern NiPoint3 _NiPoint3_ZERO;
 // @fnv 0x00a97c00
 // pdb: NiRangeLODData::CreateObject | NiRangeLODData.obj | retail, object-file run extension, low
@@ -138,8 +138,8 @@ NiRangeLODData* CreateRangeLODData()
     NiRangeLODData* p = (NiRangeLODData*)BSFadeNode::operator new(0x28);
     if (p)
     {
-        ((Base00aa09a0*)p)->FUN_00aa09a0();
-        *(int*)p = (int)&DAT_010a073c;
+        ((NiLODData_View*)p)->NiLODData_Constructor();
+        *(int*)p = (int)&NiRangeLODData_vftable;
         p->m_kCenter = *(const NiPoint3*)&_NiPoint3_ZERO;
         p->m_uiRangeCount = 0;
         p->m_pRanges = 0;
@@ -156,8 +156,8 @@ NiRangeLODData* __fastcall CopyRangeLODData(NiRangeLODData* self, int)
     NiRangeLODData* pkData = (NiRangeLODData*)BSFadeNode::operator new(0x28);
     if (pkData)
     {
-        ((BaseCall*)pkData)->FUN_00aa09a0();
-        *(int*)((char*)pkData + 0) = (int)&DAT_010a073c;
+        ((BaseCall*)pkData)->NiLODData_Constructor();
+        *(int*)((char*)pkData + 0) = (int)&NiRangeLODData_vftable;
         pkData->m_kCenter = *(const NiPoint3*)&_NiPoint3_ZERO;
         pkData->m_uiRangeCount = 0;
         pkData->m_pRanges = 0;
@@ -206,11 +206,11 @@ inline NiRangeLODData::NiRangeLODData() throw() : m_kCenter(g_kA97CE0Zero), m_ui
 {}
 
 // @fnv 0x00a97ce0
-// src: XBOX_PDB 0x00a97ce0
+// src: XBOX_RETAIL_PDB 0x82c3e498 (was XBOX_PDB)
 // pdb: NiRangeLODData::CreateClone | NiRangeLODData.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiObject* NiRangeLODData::CreateClone_00a97ce0(CloningProcess& kCloning)
+NiObject* NiRangeLODData::CreateClone(CloningProcess& kCloning)
 {
     NiRangeLODData* pkClone = new NiRangeLODData;
     CopyMemberData(pkClone, kCloning);
@@ -404,7 +404,7 @@ template <class T> inline void A97E20LoadBinary(A97E20Stream& kStream, T& value)
     A97E20BinaryStreamLoad(*kStream.m_pUnderlyingStream, &value);
 }
 
-struct A97E20Point3
+struct NiColor_View3 // src: XBOX_RETAIL_PDB 0x82c07598 (old: A97E20Point3)
 {
     float x;
     float y;
@@ -413,7 +413,7 @@ struct A97E20Point3
     void LoadBinary(A97E20Stream& kStream);
 };
 
-class A97E20LODData
+class BSTextureSet_View2 // src: XBOX_DEBUG_PDB 0x831e40e8 (old: A97E20LODData)
 {
   public:
     int unk00;
@@ -429,8 +429,8 @@ class A97E20LODData
 // pdb locals: uiRanges, i
 void __fastcall LoadRangeLODData(NiRangeLODData* self, int, A97E20Stream& kStream)
 {
-    ((A97E20LODData*)self)->LoadBinary(kStream);
-    ((A97E20Point3*)&self->m_kCenter)->LoadBinary(kStream);
+    ((BSTextureSet_View2*)self)->LoadBinary(kStream);
+    ((NiColor_View3*)&self->m_kCenter)->LoadBinary(kStream);
     unsigned int uiNumRanges;
     A97E20LoadBinary(kStream, uiNumRanges);
     self->SetRangeCount(uiNumRanges);
@@ -637,7 +637,7 @@ class D60Color
     float a;
 };
 
-class D60Base
+class NiInterpolator_View2 // src: XBOX_DEBUG_PDB 0x838c0b20 (old: D60Base)
 {
   public:
     void SaveBinary(D60Stream& kStream);
@@ -650,7 +650,7 @@ class D60Base
 // pdb locals: i
 void RangeLODDataOperations::SaveRanges(D60Stream& kStream)
 {
-    ((D60Base*)this)->SaveBinary(kStream);
+    ((NiInterpolator_View2*)this)->SaveBinary(kStream);
     ((D60Color*)&m_kCenter)->SaveBinary(kStream);
     D60SaveBinary(*kStream.m_pBackingStream, m_uiRangeCount);
     for (unsigned int i = 0; i < m_uiRangeCount; i++)
@@ -660,8 +660,8 @@ void RangeLODDataOperations::SaveRanges(D60Stream& kStream)
     }
 }
 
-extern const char* DAT_011f5ef8;
-struct A97EF0Strings
+extern const char* NiRangeLODData_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x831076c4 (old: DAT_011f5ef8)
+struct NiTArray_View8 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: A97EF0Strings)
 {
     void* m_vtbl;
     char** m_pBase;
@@ -716,12 +716,13 @@ int A97EF0Sprintf(char* buf, unsigned int size, const char* fmt, ...);
 
 // Appends formatted strings for m_kCenter, m_kWorldCenter, and each range entry to pkStrings.
 // @fnv 0x00a97ef0
+// src: XBOX_RETAIL_PDB 0x82c3e700
 // pdb: NiRangeLODData::GetViewerStrings | NiRangeLODData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: i, pcString
-void __fastcall GetRangeLODDataViewerStrings(NiRangeLODData* self, int, A97EF0Strings* pkStrings)
+void __fastcall NiRangeLODData_GetViewerStrings(NiRangeLODData* self, int, NiTArray_View8* pkStrings)
 {
-    pkStrings->Add(A97EF0GetViewerString(DAT_011f5ef8));
+    pkStrings->Add(A97EF0GetViewerString(NiRangeLODData_ms_RTTI_View));
     pkStrings->Add(((const NiPoint3*)&self->m_kCenter)->FormatToBuffer("m_kCenter"));
     pkStrings->Add(static_cast<const NiRangeLODData*>(self)->GetWorldCenter().FormatToBuffer("m_kWorldCenter"));
     for (unsigned int i = 0; i < self->m_uiRangeCount; i++)

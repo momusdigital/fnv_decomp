@@ -46,5 +46,5 @@ public:
     bool GetUnseenNavMeshAndTriangle(unsigned int aRetNavMesh, unsigned int aRetTriangle);
     NiSortAdjustNode* CreateSortAdjustNode();
     void ClampNonPositiveTextChars();
-    bool HasNavMeshEntry(unsigned int aiNavMeshID);
+    bool PathingLOSMap_IsNavMeshInMap(unsigned int aiNavMeshID);
 };

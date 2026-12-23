@@ -96,7 +96,7 @@ void NiExtraDataNameInitializer::BSFurnitureMarker_SetName()
     reinterpret_cast<NiAVObject*>(this)->SetName(*DAT_012031c0);
 }
 
-extern int g_012031c4;
+extern int BSFurnitureMarker_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdd4 (old: g_012031c4)
 
 struct FUN_00c54d60_shell
 {
@@ -107,7 +107,7 @@ struct FUN_00c54d60_shell
 // src: COMMUNITY 0x00c54d60
 int* __thiscall FUN_00c54d60_shell::BSFurnitureMarker_GetRTTI()
 {
-    return &g_012031c4;
+    return &BSFurnitureMarker_ms_RTTI;
 }
 
 struct FUN_00c54030_shell
@@ -122,11 +122,11 @@ int __thiscall FUN_00c54030_shell::BSFurnitureMarker_CreateClone(int param_1)
     return (int)this;
 }
 
-struct FUN_00a7b290_shell
+struct NiExtraData_View9 // src: XBOX_RETAIL_PDB 0x82c0e6c0 (old: FUN_00a7b290_shell)
 {
-    void __thiscall FUN_00a7b290(int);
+    void __thiscall NiExtraData_RegisterStreamables(int);
 };
-struct FUN_00c54150_shell
+struct BSFurnitureMarker_View5 // src: XBOX_DEBUG_PDB 0x830d4970 (old: FUN_00c54150_shell)
 {
     void __thiscall BSFurnitureMarker_RegisterStreamables(int arStream);
 };
@@ -134,17 +134,17 @@ struct FUN_00c54150_shell
 // src: XBOX_PDB 0x00c54150
 // pdb: BSFurnitureMarker::RegisterStreamables | BSFurnitureMarker.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c54150_shell::BSFurnitureMarker_RegisterStreamables(int arStream)
+void __thiscall BSFurnitureMarker_View5::BSFurnitureMarker_RegisterStreamables(int arStream)
 {
-    ((FUN_00a7b290_shell*)this)->FUN_00a7b290(arStream);
+    ((NiExtraData_View9*)this)->NiExtraData_RegisterStreamables(arStream);
 }
 
 struct C00c541e0
 {
-    bool FUN_00a7b3d0(int);
+    bool NiExtraData_IsEqual(int);
     bool BSFurnitureMarker_IsEqual(int);
 };
-// Calls FUN_00a7b3d0 with the given int and returns its bool result.
+// Calls NiExtraData_IsEqual with the given int and returns its bool result.
 // @fnv 0x00c541e0
 // src: XBOX_PDB 0x00c541e0
 // pdb: BSFurnitureMarker::IsEqual | BSFurnitureMarker.obj | debug, upstream name already matches, high
@@ -152,46 +152,47 @@ struct C00c541e0
 // pdb locals: bres
 bool C00c541e0::BSFurnitureMarker_IsEqual(int apObject)
 {
-    bool b = FUN_00a7b3d0(apObject);
+    bool b = NiExtraData_IsEqual(apObject);
     return b;
 }
 
 void __cdecl NiStreamSaveBinary_unsigned_short(NiStream&, unsigned short*);
-void __cdecl Runtime_UpdateState_00a29550(NiStream&, unsigned char*);
-struct FUN_00c54660_shell
+void __cdecl NiStreamSaveBinary(NiStream&, unsigned char*);
+struct FurnitureMark_View5 // src: XBOX_RETAIL_PDB 0x8285e2a8 (old: FUN_00c54660_shell)
 {
     NiColor color;
     unsigned short fldC;
     unsigned char fldE;
-    void __thiscall ProcessState_00c54660(NiStream&);
+    void __thiscall FurnitureMark_SaveBinary(NiStream&);
 };
 // @fnv 0x00c54660
-// src: GUESS 0x00c54660 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8285e2a8
 // pdb: FurnitureMark::SaveBinary | BSFurnitureMarker.obj | debug, object-file gap fill, medium
 // pdb params: arStream
-void __thiscall FUN_00c54660_shell::ProcessState_00c54660(NiStream& aStream)
+void __thiscall FurnitureMark_View5::FurnitureMark_SaveBinary(NiStream& aStream)
 {
     color.SaveBinary(aStream);
     NiStreamSaveBinary_unsigned_short(aStream, &fldC);
-    Runtime_UpdateState_00a29550(aStream, &fldE);
-    Runtime_UpdateState_00a29550(aStream, &fldE);
+    NiStreamSaveBinary(aStream, &fldE);
+    NiStreamSaveBinary(aStream, &fldE);
 }
 
 void _delete(void*, unsigned int);
-struct S_FUN_00c53fa0
+struct BSFurnitureMarker_View6 // src: XBOX_DEBUG_PDB 0x830d47a8 (old: S_FUN_00c53fa0)
 {
-    void __thiscall FUN_00c53fa0();
+    void __thiscall BSFurnitureMarker_Destructor();
 };
-struct S_FUN_00c547e0
+struct BSFurnitureMarker_View7 // src: XBOX_RETAIL_PDB 0x8285e128 (old: S_FUN_00c547e0)
 {
-    void* __thiscall FUN_00c547e0(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00c53fa0 on this, then frees this with _delete when bit 0 of flags is set, and returns this.
+// Calls BSFurnitureMarker_Destructor on this, then frees this with _delete when bit 0 of flags is set, and returns this.
 // @fnv 0x00c547e0
+// src: XBOX_RETAIL_PDB 0x8285e128
 // pdb: BSFurnitureMarker::`scalar deleting destructor' | BSFurnitureMarker.obj | retail, vtable slot, high
-void* __thiscall S_FUN_00c547e0::FUN_00c547e0(unsigned int flags)
+void* __thiscall BSFurnitureMarker_View7::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<S_FUN_00c53fa0*>(this)->FUN_00c53fa0();
+    reinterpret_cast<BSFurnitureMarker_View6*>(this)->BSFurnitureMarker_Destructor();
     if (flags & 1)
         _delete(this, 0x1c);
     return this;
@@ -207,13 +208,13 @@ struct S
 {
     void* vtbl;
     void* ptr;
-    void __thiscall SetVtableAndProcessState_00c54810();
+    void __thiscall NiTObjectArray_Destructor_2();
 };
 // Sets the object's vtable pointer to DAT_010c2b2c and deallocates its ptr through g_memoryManager.
 // @fnv 0x00c54810
-// src: GUESS 0x00c54810 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830d5078 (confidence: medium)
 // pdb: NiTObjectArray<FurnitureMark>::~NiTObjectArray<FurnitureMark> | BSFurnitureMarker.obj | debug, object-file gap fill, medium
-void __thiscall S::SetVtableAndProcessState_00c54810()
+void __thiscall S::NiTObjectArray_Destructor_2()
 {
     *(int*)this = (int)&DAT_010c2b2c;
     void* p1 = ptr;
@@ -238,7 +239,7 @@ void NiExtraDataSaveHelperShell::BSFurnitureMarker_SaveBinary(NiStream& arStream
     unsigned int count = *(unsigned short*)((char*)this + 0x18);
     NiStreamSaveBinary_unsigned_int(arStream, count);
     for (unsigned int i = 0; i < count; ++i)
-        (*(FUN_00c54660_shell**)((char*)this + 0x10))[i].ProcessState_00c54660(arStream);
+        (*(FurnitureMark_View5**)((char*)this + 0x10))[i].FurnitureMark_SaveBinary(arStream);
 }
 
 struct A51BF0Base
@@ -268,7 +269,7 @@ NiAVObject* BSFurnitureMarker_CreateObject()
 
 class NiStream;
 
-struct FUN_00c54040_cls
+struct BSFurnitureMarker_View // src: XBOX_DEBUG_PDB 0x830d4800 (old: FUN_00c54040_cls)
 {
     unsigned int baseData[3];
     void CopyMembers_00a7b330(NiStream&, unsigned int);
@@ -277,16 +278,16 @@ struct FUN_00c54040_cls
     unsigned int unk14;
     unsigned short count;
 
-    void ProcessEntries_00c54040(NiStream& stream, unsigned int flags);
+    void CopyMembers(NiStream& stream, unsigned int flags);
 };
 
 // Calls FUN_00a7b330, then loops over count entries and passes each entry to FUN_00c54b70 on the stream's array at offset 0xc.
 // @fnv 0x00c54040
-// src: GUESS 0x00c54040 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830d4800
 // pdb: BSFurnitureMarker::CopyMembers | BSFurnitureMarker.obj | debug, object-file run extension, low
 // pdb params: pDest, arCloneData
 // pdb locals: imarks, I
-void FUN_00c54040_cls::ProcessEntries_00c54040(NiStream& stream, unsigned int flags)
+void BSFurnitureMarker_View::CopyMembers(NiStream& stream, unsigned int flags)
 {
     unsigned char pad[0x58];
     unsigned int i;
@@ -299,9 +300,9 @@ void FUN_00c54040_cls::ProcessEntries_00c54040(NiStream& stream, unsigned int fl
     }
 }
 
-struct S_00c54130
+struct BSFurnitureMarker_View3 // src: XBOX_DEBUG_PDB 0x830d4940 (old: S_00c54130)
 {
-    void FUN_00a7b3b0(int kStream);
+    void NiExtraData_LinkObject(int kStream);
     void BSFurnitureMarker_LinkObject(int arStream);
 };
 
@@ -309,16 +310,16 @@ struct S_00c54130
 // src: XBOX_PDB 0x00c54130
 // pdb: BSFurnitureMarker::LinkObject | BSFurnitureMarker.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void S_00c54130::BSFurnitureMarker_LinkObject(int arStream)
+void BSFurnitureMarker_View3::BSFurnitureMarker_LinkObject(int arStream)
 {
-    FUN_00a7b3b0(arStream);
+    NiExtraData_LinkObject(arStream);
 }
 
 extern double DAT_01012060;
 extern float runtimeInitializationFloat4222;
 extern double DAT_01017b70;
 
-struct S_00c54550_Foo
+struct FurnitureMark_View6 // src: XBOX_RETAIL_PDB 0x8285dcf0 (old: S_00c54550_Foo)
 {
     int unk00;
     int unk04;
@@ -332,7 +333,7 @@ struct S_00c54550_Foo
 // src: XBOX_PDB 0x00c54550
 // pdb: NiStreamLoadBinary<unsigned short> | BSFurnitureMarker.obj | retail, object-file run extension, low
 // pdb params: kStream, value
-void __thiscall S_00c54550_Foo::FurnitureMark_SetHeading(float param_1)
+void __thiscall FurnitureMark_View6::FurnitureMark_SetHeading(float param_1)
 {
     while (param_1 < DAT_01012060)
         param_1 += runtimeInitializationFloat4222;
@@ -353,7 +354,7 @@ void __cdecl NiStreamLoadBinary_char_00a643b0(NiStream&, void*);
 struct FUN_00c545d0_cls
 {
     unsigned int baseData[3];
-    void __thiscall FUN_00a59be0(NiStream&);
+    void __thiscall NiColor_LoadBinary(NiStream&);
     unsigned short fldC;
     unsigned short fldE;
     void __thiscall FurnitureMark_SetHeading(float);
@@ -368,7 +369,7 @@ struct FUN_00c545d0_cls
 void FUN_00c545d0_cls::FurnitureMark_LoadBinary(NiStream& arStream)
 {
     unsigned char flag;
-    FUN_00a59be0(arStream);
+    NiColor_LoadBinary(arStream);
     NiStreamLoadBinary_unsigned_short(arStream, &fldC);
     NiStreamLoadBinary_char_00a643b0(arStream, &fldE);
     NiStreamLoadBinary_char_00a643b0(arStream, &flag);
@@ -380,15 +381,15 @@ void FUN_00c545d0_cls::FurnitureMark_LoadBinary(NiStream& arStream)
     }
 }
 
-struct FUN_00c54b70_cls
+struct NiTArray_View5 // src: XBOX_RETAIL_PDB 0x8285e370 (old: FUN_00c54b70_cls)
 {
     unsigned int unk00[2];
     unsigned short m_08;
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void AllocateStorage_00c54850(unsigned int n);
-    void FUN_00c54a30(unsigned int idx, NiIntegerStreamEntry& e);
+    void NiTArray_SetSize_5(unsigned int n);
+    void NiTArray_SetAt_3(unsigned int idx, NiIntegerStreamEntry& e);
     unsigned int NiTArray_FurnitureMark_NiTNewInterface_FurnitureMark_Add(NiIntegerStreamEntry& element);
 };
 
@@ -396,7 +397,7 @@ struct FUN_00c54b70_cls
 // src: COMMUNITY 0x00c54b70
 // pdb: NiTArray<FurnitureMark,NiTNewInterface<FurnitureMark> >::Add | BSFurnitureMarker.obj | debug, call graph, high
 // pdb params: element
-unsigned int FUN_00c54b70_cls::NiTArray_FurnitureMark_NiTNewInterface_FurnitureMark_Add(NiIntegerStreamEntry& element)
+unsigned int NiTArray_View5::NiTArray_FurnitureMark_NiTNewInterface_FurnitureMark_Add(NiIntegerStreamEntry& element)
 {
     unsigned int scratch[0x16];
     unsigned int tmp;
@@ -404,14 +405,14 @@ unsigned int FUN_00c54b70_cls::NiTArray_FurnitureMark_NiTNewInterface_FurnitureM
         unsigned int index = m_0a;
         if (index >= m_08)
         {
-            AllocateStorage_00c54850(m_0e + index);
+            NiTArray_SetSize_5(m_0e + index);
         }
-        FUN_00c54a30(index, element);
+        NiTArray_SetAt_3(index, element);
         return index;
     }
 }
 
-struct FUN_00c54c50_shell
+struct NiTObjectArray_View17 // src: XBOX_DEBUG_PDB 0x830d55e0 (confidence: medium) (old: FUN_00c54c50_shell)
 {
     void* vtbl;
     void* ptr;
@@ -420,17 +421,17 @@ struct FUN_00c54c50_shell
     unsigned short fldC;
     unsigned short fldE;
 
-    FUN_00c54c50_shell* __thiscall NiTArray_FurnitureMark_NiTNewInterface_FurnitureMark_NiTArray(unsigned short param_1, unsigned short param_2);
+    NiTObjectArray_View17* __thiscall NiTArray_FurnitureMark_NiTNewInterface_FurnitureMark_NiTArray(unsigned short param_1, unsigned short param_2);
 };
 
 extern int DAT_010c2b2c;
-void* __cdecl Object_GetIndexedValue_00c54bc0(unsigned int);
+void* __cdecl NiTNewInterface_Allocate_3(unsigned int);
 
 // @fnv 0x00c54c50
 // src: EXE 0x00c54c50
 // pdb: NiTObjectArray<FurnitureMark>::NiTObjectArray<FurnitureMark> | BSFurnitureMarker.obj | debug, call graph, medium
 // pdb params: uiMaxSize, uiGrowBy
-FUN_00c54c50_shell* __thiscall FUN_00c54c50_shell::NiTArray_FurnitureMark_NiTNewInterface_FurnitureMark_NiTArray(unsigned short param_1, unsigned short param_2)
+NiTObjectArray_View17* __thiscall NiTObjectArray_View17::NiTArray_FurnitureMark_NiTNewInterface_FurnitureMark_NiTArray(unsigned short param_1, unsigned short param_2)
 {
     int unk04;
     int unk08;
@@ -446,7 +447,7 @@ FUN_00c54c50_shell* __thiscall FUN_00c54c50_shell::NiTArray_FurnitureMark_NiTNew
     this->fldC = 0;
 
     if (this->fld8 > 0)
-        this->ptr = Object_GetIndexedValue_00c54bc0(this->fld8);
+        this->ptr = NiTNewInterface_Allocate_3(this->fld8);
     else
         this->ptr = 0;
 
@@ -505,21 +506,21 @@ struct MarkerText_00c542a0
     int scratch13;
 };
 
-struct FUN_00c542a0_shell : NiExtraData
+struct BSFurnitureMarker_View2 : NiExtraData // src: XBOX_RETAIL_PDB 0x8285e768 (old: FUN_00c542a0_shell)
 {
     unsigned int unk0c;
     Entry_00c542a0* entries;
     unsigned int unk14;
     unsigned short count;
 
-    void FUN_00a7b580(ViewerStringsArray*);
+    void NiExtraData_GetViewerStrings(ViewerStringsArray*);
     void BSFurnitureMarker_GetViewerStrings(ViewerStringsArray*);
 };
 
-extern int g_012031c4;
+extern int BSFurnitureMarker_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdd4 (old: g_012031c4)
 extern char* __cdecl NiViewerStrings_NiGetViewerString_Title(int);
-extern char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
-extern char* __cdecl NiGetViewerString_00a7d550(char const*, float);
+extern char* __cdecl NiGetViewerString_8(char const*, unsigned int);
+extern char* __cdecl NiGetViewerString_9(char const*, float);
 
 // Appends marker count and per-marker number, position, and heading strings to the viewer strings array.
 // @fnv 0x00c542a0
@@ -527,7 +528,7 @@ extern char* __cdecl NiGetViewerString_00a7d550(char const*, float);
 // pdb: BSFurnitureMarker::GetViewerStrings | BSFurnitureMarker.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: imarks, I, rmark
-void FUN_00c542a0_shell::BSFurnitureMarker_GetViewerStrings(ViewerStringsArray* apStrings)
+void BSFurnitureMarker_View2::BSFurnitureMarker_GetViewerStrings(ViewerStringsArray* apStrings)
 {
     unsigned long iMarkers;
     unsigned int aIndex;
@@ -541,31 +542,31 @@ void FUN_00c542a0_shell::BSFurnitureMarker_GetViewerStrings(ViewerStringsArray* 
     int aNameValue;
     MarkerText_00c542a0 val;
 
-    FUN_00a7b580(apStrings);
+    NiExtraData_GetViewerStrings(apStrings);
 
-    aNameValue = g_012031c4;
+    aNameValue = BSFurnitureMarker_ms_RTTI;
     aRtti = NiViewerStrings_NiGetViewerString_Title(aNameValue);
     apStrings->AddFirstEmpty(aRtti);
 
     iMarkers = count;
-    pMark = NiGetViewerString_00a7d510("iMarks", iMarkers);
+    pMark = NiGetViewerString_8("iMarks", iMarkers);
     apStrings->AddFirstEmpty(pMark);
 
     for (aIndex = 0; aIndex < iMarkers; ++aIndex)
     {
-        aPMarker = NiGetViewerString_00a7d510("Mark", aIndex);
+        aPMarker = NiGetViewerString_8("Mark", aIndex);
         apStrings->AddFirstEmpty(aPMarker);
 
         marker = &entries[aIndex];
         val.numberValue = marker->number;
-        animationType = NiGetViewerString_00a7d510(" Number", val.numberValue);
+        animationType = NiGetViewerString_8(" Number", val.numberValue);
         apStrings->AddFirstEmpty(animationType);
 
-        aCurrentPos = marker->pos.GetViewerString_00a59af0(" Pos");
+        aCurrentPos = marker->pos.NiPoint3_GetViewerString(" Pos");
         apStrings->AddFirstEmpty(aCurrentPos);
 
         val.headingValue = (float)(marker->heading / 1000.0);
-        aHeadingY = NiGetViewerString_00a7d550(" Heading", val.headingValue);
+        aHeadingY = NiGetViewerString_9(" Heading", val.headingValue);
         apStrings->AddFirstEmpty(aHeadingY);
     }
 }

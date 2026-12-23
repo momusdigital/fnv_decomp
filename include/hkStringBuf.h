@@ -20,7 +20,7 @@ public:
 
     void hkStringBuf_ctor() throw();
     __declspec(noinline) void Writer_MemberWriteFlags_dtor() throw();
-    void FUN_00d61c10(const char* s) throw();
+    void hkStringBuf_OperatorAssign_2(const char* s) throw();
 
     int indexOf(const char* s, int startIndex, int endIndex) const throw();
     int indexOf(char c, int start, int end) const;

@@ -77,7 +77,7 @@ class MobileObject : public TESObjectREFR
     virtual void Unk_C0(void);
     bool HasSaidTopicInfo(TESTopicInfo* info);
     virtual NiPoint3* GetPos() const;
-    bool IsSwimming_005a2030() const;
+    bool Actor_IsSwimming() const;
     float GetRelevantWaterHeight() const;
     float GetActorHeight() const;
 };
@@ -103,7 +103,7 @@ FNV_STATIC_ASSERT(offsetof(MobileObject, m_bThirdActorFlag) == 0x87);
 class MobileObjectCellAccess
 {
   public:
-    bool FUN_004518e0() const;
+    bool TESObjectCELL_HasWater() const;
 };
 
 struct MobileObjectWaterPositionHeight
@@ -115,6 +115,6 @@ struct MobileObjectWaterPositionHeight
 extern "C" double DAT_010241b0;
 extern const double DAT_01020998;
 extern const double DAT_0101de30;
-extern int DAT_011df880;
-extern NiPoint3 DAT_011df7a0[5];
+extern int currentActorPos; // src: XBOX_RETAIL_PDB 0x83078758 (confidence: medium) (old: DAT_011df880)
+extern NiPoint3 iposIndex[5]; // src: XBOX_RETAIL_PDB 0x830787d8 (confidence: medium) (old: DAT_011df7a0)
 #endif

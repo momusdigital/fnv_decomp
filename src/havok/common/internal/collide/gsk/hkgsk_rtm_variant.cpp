@@ -328,7 +328,7 @@ struct State
     V direction;
     int ComputeTriangleBarycentricTerms(Shape*, Shape*, V*);
     int GetTriangleEdgeSignMask(V*, Shape*, V*);
-    int ProcessAndReturnValue_00e4bbe0(Shape*, Shape*, int*, int*, unsigned char, int);
+    int hkGsk_processEdgeTriangle(Shape*, Shape*, int*, int*, unsigned char, int);
 };
 
 extern "C"
@@ -847,7 +847,7 @@ enum GskStatus
     GSK_PD_UNSOLVABLE = 5
 };
 
-int __cdecl Runtime_ProcessEntries_00e4b810(const Vec4& point, const Vec4* vertices, Real sign);
+int __cdecl findClosestTriangle_2(const Vec4& point, const Vec4* vertices, Real sign);
 
 extern const VComp::Mask DAT_010ec600[];
 extern const VComp::Mask DAT_010ec5f0[];
@@ -930,10 +930,10 @@ class Gsk
     int ComputeTriangleBarycentricTerms(const Vec4& support, Vec4* __restrict vertices, Vec4& normalOut);
     int checkTri0(const Vec4& support, Vec4* __restrict vertices, Vec4& normalOut);
     int isPointInTriangle(const Vec4& point, const Vec4* __restrict vertices);
-    NextCase ProcessAndReturnValue_00e4bbe0(Vec4* __restrict vertexA, Vec4* __restrict vertexB, Pad<int>& dimA, Pad<int>& dimB,
+    NextCase hkGsk_processEdgeTriangle(Vec4* __restrict vertexA, Vec4* __restrict vertexB, Pad<int>& dimA, Pad<int>& dimB,
                           bool comingFromEdgeEdge, SupportTypes supportType);
     __forceinline ReduceDimensionResult reduceDimension(Pad<int>& dimA, Pad<int>& dimB, Vec4& support);
-    void ProcessEntries_00e4c230(const GskShape* shapeA, const GskShape* shapeB, const Xform& aTb, Pad<int>& dimA, Pad<int>& dimB,
+    void hkGsk_handlePenetration(const GskShape* shapeA, const GskShape* shapeB, const Xform& aTb, Pad<int>& dimA, Pad<int>& dimB,
                       GskOut& output);
 
   public:
@@ -998,7 +998,7 @@ static __forceinline int process_point_edge(Vec4* __restrict vertexA, Vec4* __re
 }
 
 // src: GUESS 0x00e4bbe0 (confidence: low)
-Gsk::NextCase Gsk::ProcessAndReturnValue_00e4bbe0(Vec4* __restrict vertexA, Vec4* __restrict vertexB, Pad<int>& dimA, Pad<int>& dimB,
+Gsk::NextCase Gsk::hkGsk_processEdgeTriangle(Vec4* __restrict vertexA, Vec4* __restrict vertexB, Pad<int>& dimA, Pad<int>& dimB,
                                 bool comingFromEdgeEdge, SupportTypes supportType)
 {
     if (comingFromEdgeEdge)
@@ -1293,7 +1293,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
 
         case GSK_EDGE_TRIANGLE: {
             NextCase nextcase =
-                ProcessAndReturnValue_00e4bbe0(m_akPackedVerticesA, m_akCachedVectors, dimA, dimB, m_iCacheState == 2, BUILD_POS_SUPPORT);
+                hkGsk_processEdgeTriangle(m_akPackedVerticesA, m_akCachedVectors, dimA, dimB, m_iCacheState == 2, BUILD_POS_SUPPORT);
             switch (nextcase)
             {
             case NEXT_IS_EDGE_EDGE:
@@ -1306,7 +1306,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
 
         case GSK_TRIANGLE_EDGE: {
             NextCase nextcase =
-                ProcessAndReturnValue_00e4bbe0(m_akCachedVectors, m_akPackedVerticesA, dimB, dimA, m_iCacheState == 2, BUILD_NEG_SUPPORT);
+                hkGsk_processEdgeTriangle(m_akCachedVectors, m_akPackedVerticesA, dimB, dimA, m_iCacheState == 2, BUILD_NEG_SUPPORT);
             switch (nextcase)
             {
             case NEXT_IS_EDGE_EDGE:
@@ -1414,7 +1414,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
             continue;
 
         case GSK_POINT_TETRA: {
-            int maxIndex = Runtime_ProcessEntries_00e4b810(m_akPackedVerticesA[0], m_akCachedVectors, 1.0f);
+            int maxIndex = findClosestTriangle_2(m_akPackedVerticesA[0], m_akCachedVectors, 1.0f);
             if (maxIndex >= 0)
             {
                 dimB = dimB - 1;
@@ -1426,7 +1426,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
             goto penetration;
 
         case GSK_TETRA_POINT: {
-            int maxIndex = Runtime_ProcessEntries_00e4b810(m_akCachedVectors[0], m_akPackedVerticesA, -1.0f);
+            int maxIndex = findClosestTriangle_2(m_akCachedVectors[0], m_akPackedVerticesA, -1.0f);
             if (maxIndex >= 0)
             {
                 dimA = dimA - 1;
@@ -1449,7 +1449,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
 }
 
 // src: GUESS 0x00e4c230 (confidence: low)
-void Gsk::ProcessEntries_00e4c230(const GskShape* shapeA, const GskShape* shapeB, const Xform& aTb, Pad<int>& dimA, Pad<int>& dimB,
+void Gsk::hkGsk_handlePenetration(const GskShape* shapeA, const GskShape* shapeB, const Xform& aTb, Pad<int>& dimA, Pad<int>& dimB,
                        GskOut& output)
 {
     int simplexSize = 4;
@@ -1638,7 +1638,7 @@ GskStatus Gsk::hkGsk_getClosestPoint(const Input& input, GskCache* __restrict ca
 
                 if (!m_uiCacheFlags.val())
                 {
-                    ProcessEntries_00e4c230(shapeA, shapeB, input.m_kTransform, dimA, dimB, output);
+                    hkGsk_handlePenetration(shapeA, shapeB, input.m_kTransform, dimA, dimB, output);
                     result = GSK_OK;
                 }
                 else

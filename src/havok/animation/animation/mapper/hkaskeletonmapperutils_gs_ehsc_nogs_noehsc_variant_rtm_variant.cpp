@@ -27,7 +27,7 @@ struct CE5F90QsTransform
 };
 void __cdecl hkaSkeletonMapperUtils_computeMappingTransform(CE5F90QsTransform* out, const CE5F90QsTransform* a, const CE5F90QsTransform* b, int mode,
                           float weightA, float weightB);
-void __cdecl hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(CE5F90QsTransform* out, const CE5F90QsTransform* poseA, short boneA,
+void __cdecl hkaSkeletonMapperUtils_computeMappingTransform_2(CE5F90QsTransform* out, const CE5F90QsTransform* poseA, short boneA,
                           const CE5F90QsTransform* poseB, short boneB, int mode, float weightA, float weightB);
 extern "C" void _ReadBarrier();
 #include <xmmintrin.h>
@@ -576,7 +576,7 @@ class HkArrUtil
     template <typename T> static __forceinline void constructWithArray(T* t, int n, const T* tcopy, HkPodTag);
     template <typename T> static __forceinline void constructWithArray(T* t, int n, const T* tcopy, HkClassTag);
     __declspec(nothrow) static void __cdecl hkArrayUtil__reserve(HkHeap& mem, void* array, int numElem, int sizeElem) throw();
-    __declspec(nothrow) static void __cdecl FUN_00c90940(HkHeap& mem, void* array, int sizeElem) throw();
+    __declspec(nothrow) static void __cdecl hkArrayUtil__reserveMore(HkHeap& mem, void* array, int sizeElem) throw();
 };
 
 template <typename T> __forceinline void HkArrUtil::construct(T* t, int n, HkPodTag)
@@ -674,7 +674,7 @@ template <typename T> class HkArrBaseLocalForm
     {
         if (m_iElementCount == getCapacity())
         {
-            HkArrUtil::FUN_00c90940(alloc, this, sizeof(T));
+            HkArrUtil::hkArrayUtil__reserveMore(alloc, this, sizeof(T));
         }
         HkArrUtil::constructWithCopy(m_data + m_iElementCount, 1, t, typename HkPodTrait<T>::type());
         m_iElementCount++;
@@ -706,7 +706,7 @@ template <typename T> class HkArrBaseLocalForm
     {
         if (m_iElementCount == getCapacity())
         {
-            HkArrUtil::FUN_00c90940(alloc, this, sizeof(T));
+            HkArrUtil::hkArrayUtil__reserveMore(alloc, this, sizeof(T));
         }
         HkArrUtil::construct(m_data + m_iElementCount, 1, typename HkPodTrait<T>::type());
         return m_data[m_iElementCount++];
@@ -879,21 +879,21 @@ __forceinline hkError& hkErrorInstance()
 
 // Using shared hkOstream here changes FUN_00ce61c0 from 13246 to 13278 bytes.
 // Retain this stream interface until the shared declaration preserves that code.
-class FUN_00cc00e0 : public hkReferencedObject
+class hkOstream_View2 : public hkReferencedObject // src: XBOX_RETAIL_PDB 0x829984f0 (old: FUN_00cc00e0)
 {
   public:
-    __declspec(nothrow) ~FUN_00cc00e0() throw();
-    __declspec(nothrow) FUN_00cc00e0& ProcessAndReturnValue_00cc01c0(const char* s) throw();
-    __declspec(nothrow) FUN_00cc00e0& WriteName(const hkStringPtr& s) throw();
+    __declspec(nothrow) ~hkOstream_View2() throw();
+    __declspec(nothrow) hkOstream_View2& ProcessAndReturnValue_00cc01c0(const char* s) throw();
+    __declspec(nothrow) hkOstream_View2& WriteName(const hkStringPtr& s) throw();
 
   protected:
     void* m_pStreamWriter;
 };
 
-class FUN_00cb1600 : public FUN_00cc00e0
+class hkErrStream_View5 : public hkOstream_View2 // src: EXE 0x010c85a0 (old: FUN_00cb1600)
 {
   public:
-    __declspec(nothrow) FUN_00cb1600(void* buf, int bufSize) throw();
+    __declspec(nothrow) hkErrStream_View5(void* buf, int bufSize) throw();
 };
 
 typedef int(__cdecl* HkCompareFunc)(const char*, const char*);
@@ -998,14 +998,14 @@ struct Match
     int m_indexB; // src: XBOX_RETAIL_PDB +0x4 (old: m_sBoneB)
 };
 
-__declspec(nothrow) short __cdecl FUN_00cdd390(const HkSkeleton& skeleton, const char* name,
+__declspec(nothrow) short __cdecl hkaSkeletonUtils_findBoneWithName(const HkSkeleton& skeleton, const char* name,
                                                HkCompareFunc compare) throw();
 __declspec(nothrow) hkBool
-    __cdecl FUN_00cde3d0(const HkSkeleton& skeleton, short startBone, short endBone, HkArr<short>& bonesOut) throw();
-__declspec(nothrow) void __cdecl FUN_00cddcf0(int numTransforms, const short* parentIndices, const HkQs* poseLocal,
+    __cdecl hkaSkeletonUtils_getBoneChain(const HkSkeleton& skeleton, short startBone, short endBone, HkArr<short>& bonesOut) throw();
+__declspec(nothrow) void __cdecl hkaSkeletonUtils_transformLocalPoseToModelPose(int numTransforms, const short* parentIndices, const HkQs* poseLocal,
                                               HkQs* poseModelOut) throw();
 __declspec(nothrow) int __cdecl FUN_00cb0fe0(const char* s1, const char* s2) throw();
-__declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(HkMappingType type, const HkQs* poseA, short boneA, const HkQs* poseB,
+__declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_computeMappingTransform_2(HkMappingType type, const HkQs* poseA, short boneA, const HkQs* poseB,
                                               short boneB, HkQs& mapOut, float tolerance = 1.0e-5f,
                                               float defaultScale = 1.0f) throw();
 __declspec(nothrow) void __cdecl Object_BuildBonePairMapping(HkMappingType type, const HkSkeleton* skeletonA, const HkQs* poseA,
@@ -1051,12 +1051,12 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
 
     HkLocalArr<HkQs> modelPoseA(numBonesA);
     modelPoseA.setSizeUnchecked(numBonesA);
-    FUN_00cddcf0(numBonesA, params.m_pSkeletonA->m_kParentIndices.begin(),
+    hkaSkeletonUtils_transformLocalPoseToModelPose(numBonesA, params.m_pSkeletonA->m_kParentIndices.begin(),
                  params.m_pSkeletonA->m_kReferencePose.begin(), modelPoseA.begin());
 
     HkLocalArr<HkQs> modelPoseB(numBonesB);
     modelPoseB.setSizeUnchecked(numBonesB);
-    FUN_00cddcf0(numBonesB, params.m_pSkeletonB->m_kParentIndices.begin(),
+    hkaSkeletonUtils_transformLocalPoseToModelPose(numBonesB, params.m_pSkeletonB->m_kParentIndices.begin(),
                  params.m_pSkeletonB->m_kReferencePose.begin(), modelPoseB.begin());
 
     const HkQs* poseA = (params.m_eMappingType == HK_RAGDOLL_MAPPING) ? modelPoseA.begin()
@@ -1087,8 +1087,8 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
         {
             const HkUserMapping& mapping = params.m_kFirstUserMappingList[i];
 
-            const short boneIn = FUN_00cdd390(*params.m_pSkeletonA, mapping.m_pBoneNameA, params.m_kBoneNameCompareFunction);
-            const short boneOut = FUN_00cdd390(*params.m_pSkeletonB, mapping.m_pBoneNameB, params.m_kBoneNameCompareFunction);
+            const short boneIn = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonA, mapping.m_pBoneNameA, params.m_kBoneNameCompareFunction);
+            const short boneOut = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonB, mapping.m_pBoneNameB, params.m_kBoneNameCompareFunction);
 
             if (boneIn != -1 && boneOut != -1)
             {
@@ -1096,7 +1096,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 simpleMapping.m_sBoneA = boneIn;
                 simpleMapping.m_sBoneB = boneOut;
 
-                hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(params.m_eMappingType, poseA, boneIn, poseB, boneOut, simpleMapping.m_kAFromBTransform,
+                hkaSkeletonMapperUtils_computeMappingTransform_2(params.m_eMappingType, poseA, boneIn, poseB, boneOut, simpleMapping.m_kAFromBTransform,
                              params.m_fFirstMappingTolerance, params.m_fSecondMappingTolerance);
 
                 reinterpret_cast<HkArr<HkSimpleMapping>&>(aToB.m_simpleMappings).AddBack(simpleMapping);
@@ -1108,7 +1108,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't find bones for mapping (")
                         .ProcessAndReturnValue_00cc01c0(mapping.m_pBoneNameA)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1128,8 +1128,8 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
         {
             const HkUserMapping& mapping = params.m_kSecondUserMappingList[i];
 
-            const short boneIn = FUN_00cdd390(*params.m_pSkeletonB, mapping.m_pBoneNameA, params.m_kBoneNameCompareFunction);
-            const short boneOut = FUN_00cdd390(*params.m_pSkeletonA, mapping.m_pBoneNameB, params.m_kBoneNameCompareFunction);
+            const short boneIn = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonB, mapping.m_pBoneNameA, params.m_kBoneNameCompareFunction);
+            const short boneOut = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonA, mapping.m_pBoneNameB, params.m_kBoneNameCompareFunction);
 
             if (boneIn != -1 && boneOut != -1)
             {
@@ -1137,7 +1137,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 simpleMapping.m_sBoneA = boneIn;
                 simpleMapping.m_sBoneB = boneOut;
 
-                hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(params.m_eMappingType, poseB, boneIn, poseA, boneOut, simpleMapping.m_kAFromBTransform);
+                hkaSkeletonMapperUtils_computeMappingTransform_2(params.m_eMappingType, poseB, boneIn, poseA, boneOut, simpleMapping.m_kAFromBTransform);
 
                 reinterpret_cast<HkArr<HkSimpleMapping>&>(bToA.m_simpleMappings).AddBack(simpleMapping);
 
@@ -1148,7 +1148,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't find bones for mapping (")
                         .ProcessAndReturnValue_00cc01c0(mapping.m_pBoneNameA)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1169,18 +1169,18 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
         {
             const HkUserChain& chain = params.m_kUserChainList[i];
 
-            short startChainA = FUN_00cdd390(*params.m_pSkeletonA, chain.m_kRayStart, params.m_kBoneNameCompareFunction);
-            short endChainA = FUN_00cdd390(*params.m_pSkeletonA, chain.m_kRayEnd, params.m_kBoneNameCompareFunction);
+            short startChainA = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonA, chain.m_kRayStart, params.m_kBoneNameCompareFunction);
+            short endChainA = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonA, chain.m_kRayEnd, params.m_kBoneNameCompareFunction);
 
-            short startChainB = FUN_00cdd390(*params.m_pSkeletonB, chain.m_kRayStart, params.m_kBoneNameCompareFunction);
-            short endChainB = FUN_00cdd390(*params.m_pSkeletonB, chain.m_kRayEnd, params.m_kBoneNameCompareFunction);
+            short startChainB = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonB, chain.m_kRayStart, params.m_kBoneNameCompareFunction);
+            short endChainB = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonB, chain.m_kRayEnd, params.m_kBoneNameCompareFunction);
 
             if (startChainA < 0 && startChainB < 0)
             {
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chain.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1198,7 +1198,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chain.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1222,15 +1222,15 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
 
             HkArr<short> chainA;
             HkArr<short> chainB;
-            const hkBool chainAok = FUN_00cde3d0(*params.m_pSkeletonA, startChainA, endChainA, chainA);
-            const hkBool chainBok = FUN_00cde3d0(*params.m_pSkeletonB, startChainB, endChainB, chainB);
+            const hkBool chainAok = hkaSkeletonUtils_getBoneChain(*params.m_pSkeletonA, startChainA, endChainA, chainA);
+            const hkBool chainBok = hkaSkeletonUtils_getBoneChain(*params.m_pSkeletonB, startChainB, endChainB, chainB);
 
             if (!chainAok || !chainBok)
             {
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chain.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1251,7 +1251,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chain.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1271,7 +1271,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                     if (1)
                     {
                         char assertBuf[512];
-                        FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                        hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                         ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                             .ProcessAndReturnValue_00cc01c0(chain.m_kRayStart)
                             .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1293,7 +1293,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                     if (1)
                     {
                         char assertBuf[512];
-                        FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                        hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                         ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                             .ProcessAndReturnValue_00cc01c0(chain.m_kRayStart)
                             .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1312,7 +1312,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char reportBuf[512];
-                    FUN_00cb1600 ostr(reportBuf, sizeof(reportBuf));
+                    hkErrStream_View5 ostr(reportBuf, sizeof(reportBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Creating chain ")
                         .WriteName(params.m_pSkeletonA->m_kBones[startChainA].m_name)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1373,18 +1373,18 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
             const HkUserChain& chainA = params.m_kUserChainList[i * 2];
             const HkUserChain& chainB = params.m_kUserChainList[i * 2 + 1];
 
-            short startChainA = FUN_00cdd390(*params.m_pSkeletonA, chainA.m_kRayStart, params.m_kBoneNameCompareFunction);
-            short endChainA = FUN_00cdd390(*params.m_pSkeletonA, chainA.m_kRayEnd, params.m_kBoneNameCompareFunction);
+            short startChainA = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonA, chainA.m_kRayStart, params.m_kBoneNameCompareFunction);
+            short endChainA = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonA, chainA.m_kRayEnd, params.m_kBoneNameCompareFunction);
 
-            short startChainB = FUN_00cdd390(*params.m_pSkeletonB, chainB.m_kRayStart, params.m_kBoneNameCompareFunction);
-            short endChainB = FUN_00cdd390(*params.m_pSkeletonB, chainB.m_kRayEnd, params.m_kBoneNameCompareFunction);
+            short startChainB = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonB, chainB.m_kRayStart, params.m_kBoneNameCompareFunction);
+            short endChainB = hkaSkeletonUtils_findBoneWithName(*params.m_pSkeletonB, chainB.m_kRayEnd, params.m_kBoneNameCompareFunction);
 
             if (startChainA < 0 || endChainA < 0)
             {
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chainA.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1402,7 +1402,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chainB.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1417,15 +1417,15 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
 
             HkArr<short> chainABones;
             HkArr<short> chainBBones;
-            const hkBool chainAok = FUN_00cde3d0(*params.m_pSkeletonA, startChainA, endChainA, chainABones);
-            const hkBool chainBok = FUN_00cde3d0(*params.m_pSkeletonB, startChainB, endChainB, chainBBones);
+            const hkBool chainAok = hkaSkeletonUtils_getBoneChain(*params.m_pSkeletonA, startChainA, endChainA, chainABones);
+            const hkBool chainBok = hkaSkeletonUtils_getBoneChain(*params.m_pSkeletonB, startChainB, endChainB, chainBBones);
 
             if (!chainAok)
             {
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chainA.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1443,7 +1443,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chainB.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1464,7 +1464,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chainA.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1482,7 +1482,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char assertBuf[512];
-                    FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                    hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                         .ProcessAndReturnValue_00cc01c0(chainB.m_kRayStart)
                         .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1502,7 +1502,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                     if (1)
                     {
                         char assertBuf[512];
-                        FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                        hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                         ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                             .ProcessAndReturnValue_00cc01c0(chainA.m_kRayStart)
                             .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1524,7 +1524,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                     if (1)
                     {
                         char assertBuf[512];
-                        FUN_00cb1600 ostr(assertBuf, sizeof(assertBuf));
+                        hkErrStream_View5 ostr(assertBuf, sizeof(assertBuf));
                         ostr.ProcessAndReturnValue_00cc01c0("Couldn't make a chain (")
                             .ProcessAndReturnValue_00cc01c0(chainB.m_kRayStart)
                             .ProcessAndReturnValue_00cc01c0(" - ")
@@ -1543,7 +1543,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char reportBuf[512];
-                    FUN_00cb1600 ostr(reportBuf, sizeof(reportBuf));
+                    hkErrStream_View5 ostr(reportBuf, sizeof(reportBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Creating chains: ")
                         .ProcessAndReturnValue_00cc01c0("( ")
                         .ProcessAndReturnValue_00cc01c0(chainA.m_kRayStart)
@@ -1670,7 +1670,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 const char* boneAName = params.m_pSkeletonA->m_kBones[boneA].m_name.cString();
                 const char* boneBName = params.m_pSkeletonB->m_kBones[boneB].m_name.cString();
 
-                hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(params.m_eMappingType, poseA, boneA, poseB, boneB, simpleMappingAtoB.m_kAFromBTransform,
+                hkaSkeletonMapperUtils_computeMappingTransform_2(params.m_eMappingType, poseA, boneA, poseB, boneB, simpleMappingAtoB.m_kAFromBTransform,
                              params.m_fFirstMappingTolerance, 1.0f);
 
                 reinterpret_cast<HkArr<HkSimpleMapping>&>(aToB.m_simpleMappings).AddBack(simpleMappingAtoB);
@@ -1684,7 +1684,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 const char* boneAName = params.m_pSkeletonA->m_kBones[boneA].m_name.cString();
                 const char* boneBName = params.m_pSkeletonB->m_kBones[boneB].m_name.cString();
 
-                hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(params.m_eMappingType, poseB, boneB, poseA, boneA, simpleMappingBtoA.m_kAFromBTransform,
+                hkaSkeletonMapperUtils_computeMappingTransform_2(params.m_eMappingType, poseB, boneB, poseA, boneA, simpleMappingBtoA.m_kAFromBTransform,
                              params.m_fFirstMappingTolerance, 1.0f);
 
                 reinterpret_cast<HkArr<HkSimpleMapping>&>(bToA.m_simpleMappings).AddBack(simpleMappingBtoA);
@@ -1699,7 +1699,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
             if (1)
             {
                 char reportBuf[512];
-                FUN_00cb1600 ostr(reportBuf, sizeof(reportBuf));
+                hkErrStream_View5 ostr(reportBuf, sizeof(reportBuf));
                 ostr.ProcessAndReturnValue_00cc01c0("Matching ").WriteName(params.m_pSkeletonA->m_kBones[boneA].m_name);
                 hkErrorInstance().message(0, -1, reportBuf, ".\\Mapper\\hkaSkeletonMapperUtils.cpp", 561);
             }
@@ -1736,8 +1736,8 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
 
             HkArr<short> chainA;
             HkArr<short> chainB;
-            const hkBool chainAok = FUN_00cde3d0(*params.m_pSkeletonA, startChainA, endChainA, chainA);
-            const hkBool chainBok = FUN_00cde3d0(*params.m_pSkeletonB, startChainB, endChainB, chainB);
+            const hkBool chainAok = hkaSkeletonUtils_getBoneChain(*params.m_pSkeletonA, startChainA, endChainA, chainA);
+            const hkBool chainBok = hkaSkeletonUtils_getBoneChain(*params.m_pSkeletonB, startChainB, endChainB, chainB);
 
             if (!chainAok || !chainBok)
             {
@@ -1772,7 +1772,7 @@ __declspec(nothrow) void __cdecl hkaSkeletonMapperUtils_createMapping(const HkMa
                 if (1)
                 {
                     char reportBuf[512];
-                    FUN_00cb1600 ostr(reportBuf, sizeof(reportBuf));
+                    hkErrStream_View5 ostr(reportBuf, sizeof(reportBuf));
                     ostr.ProcessAndReturnValue_00cc01c0("Creating chain ")
                         .WriteName(params.m_pSkeletonA->m_kBones[startChainA].m_name)
                         .ProcessAndReturnValue_00cc01c0(" - ")

@@ -57,8 +57,8 @@ char* __cdecl BSUtilities_GetPersonalPath();
 char* __cdecl GetProgramFlowTextPath();
 char* __cdecl MessageHandler_GetProgrammerOutputFileName();
 int __cdecl FUN_00ecbf05(const char*, int);
-extern const char g_011d3eb0_arg1[];
-extern const char g_011dece4_arg1[];
+extern const char sRSMGeneral_arg1[];
+extern const char sBasePathS_arg1[];
 extern const char DAT_01082d70[];
 extern const char DAT_01082d88[];
 extern const char DAT_01082d94[];
@@ -93,11 +93,11 @@ using ::SettingT;
 class GlobalObject_0040c150
 {
 };
-class GlobalObject_0045cf30
+class SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
 };
-extern GlobalObject_0040c150 g_011d2100, g_011d34f8, g_011d3684;
-extern GlobalObject_0045cf30 g_011de248;
+extern GlobalObject_0040c150 sSaveGameContentIsMissing, sYes, g_011d3684; // src: XBOX_RETAIL_PDB 0x8301ca94 (old: g_011d2100)
+extern SettingT_View bDisplayMissingContentDialogue; // src: XBOX_RETAIL_PDB 0x83028bf4 (old: g_011de248)
 class OSGlobals;
 // pdb: class Main, size 0xac (here 0x1), 25 members
 class Main
@@ -110,9 +110,9 @@ class Main
 extern OSGlobals* g_osGlobals;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern char DAT_011de138[260];
-extern int DAT_011a224c;
+extern int iLoadGameMissingContentDeviceID; // src: XBOX_RETAIL_PDB 0x83028b80 (old: DAT_011a224c)
 extern bool DAT_011de23c;
-extern int DAT_011dea24;
+extern int Main_pDebugTextReference; // src: XBOX_RETAIL_PDB 0x83077df4 (confidence: medium) (old: DAT_011dea24)
 void __cdecl LoadGameMissingContentCallBack();
 void __cdecl DumpTextAndOpen(const char*);
 InterfaceManager* __cdecl InterfaceManager_GetSingleton();
@@ -125,8 +125,8 @@ class FaderManager
     bool HasFader(FADER_ENUM);
     void BeginFade(FADER_ENUM, float, bool);
 };
-extern Interface* DAT_011d8804;
-extern BGSSaveLoadManager* DAT_011de134;
+extern Interface* pFaderManager; // src: XBOX_RETAIL_PDB 0x83071688 (old: DAT_011d8804)
+extern BGSSaveLoadManager* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
 
 class ChallengeManager
 {
@@ -138,7 +138,7 @@ class ModelLoader
 {
   public:
     void ModelLoader_ClearUnusedModels(bool);
-    void CancelAllFiles_00448420();
+    void ModelLoader_CancelAllFiles();
 };
 // pdb: class VATS, size 0x48 (here 0x1), 17 members
 class VATS
@@ -148,24 +148,24 @@ class VATS
     void Update(int, bool);
 };
 // The VATS camera singleton at 0x011f2250; 0x009c8950 is its (bool, bool) reset (a VATS-area method, not InventoryStackRecord).
-class GlobalObject_009c6a30
+class VATS_View // src: XBOX_DEBUG_PDB 0x82d9abd8 (old: GlobalObject_009c6a30)
 {
   public:
     void QuitVATSPlayback(bool, bool);
 };
-extern GlobalObject_009c6a30 g_011f2250;
+extern VATS_View pVATS_View; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: g_011f2250)
 extern PlayerCharacter* g_thePlayer;
 extern TES* g_TES;
 extern ModelLoader* g_modelLoader;
 BGSSaveLoadUI_bgssaveloadmanager* __cdecl XGamerProfile_Instance();
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting16;
 void __cdecl FalloutAudioMedia_MediaMenuUnPause();
-class GlobalObject_0096d020
+class ProcessLists_View // src: XBOX_RETAIL_PDB 0x826e9698 (old: GlobalObject_0096d020)
 {
   public:
     void ProcessLists_RebuildActorsCloseToPlayer();
 };
-extern GlobalObject_0096d020 g_011e0e80;
+extern ProcessLists_View ReferenceProcessLists_View; // src: XBOX_RETAIL_PDB 0x83079b50 (old: g_011e0e80)
 // pdb: class PathManager, size 0x8 (here 0x1), 2 members
 class PathManager
 {
@@ -176,7 +176,7 @@ class PathManager
     void CancelCurrentPathsAndPause();
 };
 
-extern ExteriorCellLoader* DAT_011c9618;
+extern ExteriorCellLoader* pExteriorCellLoader; // src: XBOX_RETAIL_PDB 0x83069728 (old: DAT_011c9618)
 void __cdecl Script_ClearButtonPressed();
 void __cdecl Script_ClearOptimizations();
 void __cdecl ScriptLocals_ClearOptimizations();
@@ -188,12 +188,12 @@ class DownloadableContentManager
   public:
     const char* IsDLCAvailable();
 };
-extern GlobalObject_0040c150 g_011d38b8, g_011d3d0c;
+extern GlobalObject_0040c150 g_011d38b8, sXBoxLoadNoDeviceMessage; // src: XBOX_RETAIL_PDB 0x8301cd34 (old: g_011d3d0c)
 extern const char DAT_0107fb78[];
 extern const char DAT_0107faf8[];
 extern const char DAT_0107fae0[];
-extern const char g_011d31e0_arg1[];
-extern GlobalObject_0040c150 g_011d4060;
+extern const char sSpace_arg1[];
+extern GlobalObject_0040c150 sMenuDisplaySave; // src: XBOX_RETAIL_PDB 0x8301caf4 (old: g_011d4060)
 unsigned int gm_GetTickCount();
 unsigned int NiVertexColorProperty_GetType();
 int Interface_GetMenuID(unsigned int);
@@ -314,10 +314,10 @@ void BGSSaveLoadManager::GetSaveDirectory(char* pcPath)
 {
     bool useMyGames = true;
     sprintf_s(pcPath, 260, DAT_01082dc4, DAT_011a2ff4);
-    if (!DAT_00fdf0c4(g_011d3eb0_arg1, DAT_01082dac, 1, pcPath))
+    if (!DAT_00fdf0c4(sRSMGeneral_arg1, DAT_01082dac, 1, pcPath))
         useMyGames = false;
     sprintf_s(pcPath, 260, DAT_01082dc4, DAT_011a2ff0);
-    if (useMyGames && !DAT_00fdf0c4(g_011d3eb0_arg1, DAT_01082dac, 1, pcPath))
+    if (useMyGames && !DAT_00fdf0c4(sRSMGeneral_arg1, DAT_01082dac, 1, pcPath))
         useMyGames = false;
     if (useMyGames)
     {
@@ -336,8 +336,8 @@ void BGSSaveLoadManager::GetSaveDirectory(char* pcPath)
     }
     else
     {
-        TaskQueueInterface::CopyStringToBuffer(BSUtilities_GetLocalAppDataPath(), 260, g_011dece4_arg1);
-        TaskQueueInterface::CopyStringToBuffer(BSUtilities_GetPersonalPath(), 260, g_011dece4_arg1);
+        TaskQueueInterface::CopyStringToBuffer(BSUtilities_GetLocalAppDataPath(), 260, sBasePathS_arg1);
+        TaskQueueInterface::CopyStringToBuffer(BSUtilities_GetPersonalPath(), 260, sBasePathS_arg1);
     }
     TaskQueueInterface::CopyStringToBuffer(pcPath, 260, BSUtilities_GetPersonalPath());
     SaveLoadString::strcat_s(pcPath, 260, DAT_011a2ff0);
@@ -367,12 +367,12 @@ bool BGSSaveLoadManager::LoadGame(const char* apFileName, int aiDeviceID, bool a
         if (pSaveLoadFile)
             file = pSaveLoadFile;
         else
-            file = OpenSaveFile_00850030(apFileName, 0, 1, aiDeviceID);
+            file = BGSSaveLoadManager_OpenSaveFile(apFileName, 0, 1, aiDeviceID);
         result = false;
         if (file)
         {
             bool consoleWasVisible = SaveLoadInterface::IsConsoleActive();
-            if (!*reinterpret_cast<const bool*>(reinterpret_cast<SettingT<INISettingCollection>*>(&g_011de248)->Bool()))
+            if (!*reinterpret_cast<const bool*>(reinterpret_cast<SettingT<INISettingCollection>*>(&bDisplayMissingContentDialogue)->Bool()))
                 abIgnoreMissingContent = true;
             if (reinterpret_cast<BGSLoadGameBuffer*>(file)->BGSSaveLoadFile_Open())
             {
@@ -386,12 +386,12 @@ bool BGSSaveLoadManager::LoadGame(const char* apFileName, int aiDeviceID, bool a
                     else
                     {
                         TaskQueueInterface::CopyStringToBuffer(DAT_011de138, 260, apFileName);
-                        DAT_011a224c = aiDeviceID;
+                        iLoadGameMissingContentDeviceID = aiDeviceID;
                         DAT_011de23c = abOutputStats;
                         SaveLoadInterface::ShowButtonDialog(
-                            reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011d2100)->String(), 0, 0,
+                            reinterpret_cast<SettingT_GameSettingCollection_*>(&sSaveGameContentIsMissing)->String(), 0, 0,
                             LoadGameMissingContentCallBack, 1, 23, 0.0f, 0.0f,
-                            reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011d34f8)->String(),
+                            reinterpret_cast<SettingT_GameSettingCollection_*>(&sYes)->String(),
                             reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011d3684)->String(), 0);
                     }
                 }
@@ -409,7 +409,7 @@ bool BGSSaveLoadManager::LoadGame(const char* apFileName, int aiDeviceID, bool a
             if (consoleWasVisible)
             {
                 SaveLoadInterface::RestoreConsoleVisibility();
-                InterfaceManager_GetSingleton()->FUN_00714d70(DAT_011dea24);
+                InterfaceManager_GetSingleton()->FUN_00714d70(Main_pDebugTextReference);
             }
             if (result)
                 SetSaveFileName(savedName, aiDeviceID);
@@ -426,20 +426,20 @@ void BGSSaveLoadManager::ProcessQueuedSaveLoad()
     {
         if (cQueuedAutosave > 1)
             --cQueuedAutosave;
-        else if (!reinterpret_cast<FaderManager*>(DAT_011d8804)->HasFader((FADER_ENUM)1) &&
-                 !reinterpret_cast<FaderManager*>(DAT_011d8804)->HasFader((FADER_ENUM)2) &&
+        else if (!reinterpret_cast<FaderManager*>(pFaderManager)->HasFader((FADER_ENUM)1) &&
+                 !reinterpret_cast<FaderManager*>(pFaderManager)->HasFader((FADER_ENUM)2) &&
                  !SaveLoadInterface::IsInterfaceActive())
-            DAT_011de134->Autosave();
+            pSaveLoadManager->Autosave();
     }
     else if (cQueuedForceSave)
     {
         if (cQueuedForceSave > 1)
             --cQueuedForceSave;
-        else if (!reinterpret_cast<FaderManager*>(DAT_011d8804)->HasFader((FADER_ENUM)1) &&
-                 !reinterpret_cast<FaderManager*>(DAT_011d8804)->HasFader((FADER_ENUM)2) &&
+        else if (!reinterpret_cast<FaderManager*>(pFaderManager)->HasFader((FADER_ENUM)1) &&
+                 !reinterpret_cast<FaderManager*>(pFaderManager)->HasFader((FADER_ENUM)2) &&
                  !SaveLoadInterface::IsInterfaceActive())
         {
-            DAT_011de134->SaveGame_008503b0(0, -1, false);
+            pSaveLoadManager->BGSSaveLoadManager_SaveGame(0, -1, false);
             cQueuedForceSave = 0;
         }
     }
@@ -448,10 +448,10 @@ void BGSSaveLoadManager::ProcessQueuedSaveLoad()
     {
         if (reinterpret_cast<unsigned char&>(bShouldSystemSave) > 1)
             --reinterpret_cast<unsigned char&>(bShouldSystemSave);
-        else if (!reinterpret_cast<FaderManager*>(DAT_011d8804)->HasFader((FADER_ENUM)1) &&
-                 !reinterpret_cast<FaderManager*>(DAT_011d8804)->HasFader((FADER_ENUM)2) &&
+        else if (!reinterpret_cast<FaderManager*>(pFaderManager)->HasFader((FADER_ENUM)1) &&
+                 !reinterpret_cast<FaderManager*>(pFaderManager)->HasFader((FADER_ENUM)2) &&
                  !SaveLoadInterface::IsInterfaceActive())
-            DAT_011de134->SystemSave();
+            pSaveLoadManager->SystemSave();
     }
 }
 
@@ -469,7 +469,7 @@ void BGSSaveLoadManager::EndLoadGame()
     reinterpret_cast<ActorMover*>(g_osGlobals)->RefreshMovementState();
     reinterpret_cast<GridCellArray*>(reinterpret_cast<BSSimpleArray<unsigned int, 1024>*>(g_TES)->GetSize())
         ->ReleaseGridCells();
-    reinterpret_cast<VATS*>(&g_011f2250)->ProcessVATSCommands();
+    reinterpret_cast<VATS*>(&pVATS_View)->ProcessVATSCommands();
     TESWorldSpace* world = g_thePlayer->GetParentWorldSpace();
     if (world)
         world->GetWorldTerrainManager()->Update(*static_cast<const TESObjectREFR*>(g_thePlayer)->GetPos(), 15);
@@ -478,13 +478,13 @@ void BGSSaveLoadManager::EndLoadGame()
         XGamerProfile_Instance()->XGamerProfile_SetPlayingFlag(true);
         XGamerProfile_Instance()->XGamerProfile_ForcePresenceUpdate();
     }
-    reinterpret_cast<FaderManager*>(DAT_011d8804)
+    reinterpret_cast<FaderManager*>(pFaderManager)
         ->BeginFade((FADER_ENUM)1, *originalRuntimeFloatSetting16.Float(), true);
     LoadingMenu::UpdateLoadingScreenThread();
     g_TES->RefreshWorldState(0, 0, 0);
     BSAudio::GetSingleton()->UnPauseSynchTimer();
     FalloutAudioMedia_MediaMenuUnPause();
-    g_011e0e80.ProcessLists_RebuildActorsCloseToPlayer();
+    ReferenceProcessLists_View.ProcessLists_RebuildActorsCloseToPlayer();
     g_BGSSaveLoadGame->SetPlayerLocationInvalid_0084cc40(false);
     NavMeshObstacleManager::GetSingleton()->ResetObstacles();
     PathManager::GetRandomGenerator()->PathManager_Resume();
@@ -496,8 +496,8 @@ void BGSSaveLoadManager::EndLoadGame()
 // pdb locals: bmultiThreadedAudio, i
 void BGSSaveLoadManager::StartLoadGame()
 {
-    DAT_011c9618->ClearData();
-    g_modelLoader->CancelAllFiles_00448420();
+    pExteriorCellLoader->ClearData();
+    g_modelLoader->ModelLoader_CancelAllFiles();
     Script_ClearButtonPressed();
     Script_ClearOptimizations();
     ScriptLocals_ClearOptimizations();
@@ -507,10 +507,10 @@ void BGSSaveLoadManager::StartLoadGame()
     for (unsigned int index = 0; index < 10; ++index)
         BSAudio::GetSingleton()->Update(false);
     BSAudio::GetSingleton()->SetUseMultipleThreads(wasMultiThreaded);
-    if (reinterpret_cast<HUDMainMenu*>(&g_011f2250)->RefreshTargetDisplay())
+    if (reinterpret_cast<HUDMainMenu*>(&pVATS_View)->RefreshTargetDisplay())
     {
-        g_011f2250.QuitVATSPlayback(true, false);
-        reinterpret_cast<NiPoint3Interpolator*>(&g_011f2250)->CreateObject(0, false);
+        pVATS_View.QuitVATSPlayback(true, false);
+        reinterpret_cast<NiPoint3Interpolator*>(&pVATS_View)->CreateObject(0, false);
     }
     reinterpret_cast<GameTimerRecord*>(&g_timeGlobal)->SetGlobalTimeMultiplier(1.0f, true);
     if (g_thePlayer)
@@ -538,7 +538,7 @@ bool BGSSaveLoadManager::CanLoadSaveGame(SaveLoadFile* apFile)
     {
         if (version <= 0)
         {
-            SaveLoadInterface::ShowButtonDialog(reinterpret_cast<DownloadableContentManager*>(&g_011d3d0c)->IsDLCAvailable(), 0,
+            SaveLoadInterface::ShowButtonDialog(reinterpret_cast<DownloadableContentManager*>(&sXBoxLoadNoDeviceMessage)->IsDLCAvailable(), 0,
                                         0, 0, 0, 23, 0.0f, 0.0f,
                                         reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011d38b8)->String(), 0);
         }
@@ -571,7 +571,7 @@ bool BGSSaveLoadManager::CanSave(bool aiDeviceID)
         if (g_thePlayer->GetUnderAIControl())
             return false;
     }
-    if (((HUDMainMenu*)&g_011f2250)->RefreshTargetDisplay())
+    if (((HUDMainMenu*)&pVATS_View)->RefreshTargetDisplay())
         return false;
     if (!aiDeviceID)
     {
@@ -605,8 +605,8 @@ bool BGSSaveLoadManager::CanSave(bool aiDeviceID)
 bool BGSSaveLoadManager::IsSaveFileNameGenerated(const char* apSaveFileName)
 {
     char prefix[260];
-    TaskQueueInterface::CopyStringToBuffer(prefix, 260, ((SettingT_GameSettingCollection_*)&g_011d4060)->String());
-    SaveLoadString::strcat_s(prefix, 260, g_011d31e0_arg1);
+    TaskQueueInterface::CopyStringToBuffer(prefix, 260, ((SettingT_GameSettingCollection_*)&sMenuDisplaySave)->String());
+    SaveLoadString::strcat_s(prefix, 260, sSpace_arg1);
     if (apSaveFileName && _mbsnicmp(apSaveFileName, prefix, BSStringLength<char>(prefix)) == 0)
         return true;
     return false;
@@ -621,7 +621,7 @@ bool BGSSaveLoadManager::IsSaveFileNameCustom(const char* apSaveFileName)
         return false;
     return true;
 }
-// Formats the autosave name from g_autosaveName and the player's full name, truncates it to 27 characters, and passes it to DAT_011de134.
+// Formats the autosave name from g_autosaveName and the player's full name, truncates it to 27 characters, and passes it to pSaveLoadManager.
 // @fnv 0x00850b40
 // pdb: BGSSaveLoadManager::GetSaveFileSize | BGSSaveLoadManager.obj | retail, object-file run extension, low
 // pdb params: apFileName
@@ -631,7 +631,7 @@ void BGSSaveLoadManager::BuildAutosaveName(char* name)
     sprintf_s(name, 260, DAT_01012058, g_autosaveName, g_thePlayer->GetFullName());
     if (BSStringLength<char>(name) > 27)
         name[27] = 0;
-    DAT_011de134->ScrubFileName(name);
+    pSaveLoadManager->ScrubFileName(name);
 }
 // Returns true if name is non-null and starts with the prefix DAT_0107fae0 (case-insensitive compare).
 // @fnv 0x00851a20
@@ -687,33 +687,33 @@ void BGSSaveLoadManager::SetSaveFileName(char* apSaveFileName, int aiDeviceID)
 }
 
 struct IOManager;
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 extern void __fastcall IOManager_Resume(IOManager*);
 
-// Calls FUN_00c3e340 on DAT_01202d98, then calls FUN_006ebcd0 on the PathManager singleton.
+// Calls FUN_00c3e340 on pIOManager, then calls FUN_006ebcd0 on the PathManager singleton.
 // @fnv 0x00850bf0
 // src: COMMUNITY 0x00850bf0
 // pdb: BGSSaveLoadManager::EndSaveGame | BGSSaveLoadManager.obj | debug, upstream name already matches, high
 void BGSSaveLoadManager::EndSaveGame()
 {
-    IOManager_Resume(DAT_01202d98);
+    IOManager_Resume(pIOManager);
     PathManager::GetRandomGenerator()->PathManager_Resume();
 }
 
-struct FUN_00765340_shell
+struct ListBox_View150 // src: XBOX_RETAIL_PDB 0x82533510 (old: FUN_00765340_shell)
 {
     unsigned int __thiscall GetUnfilteredCount();
 };
-extern int DAT_011da4f0;
+extern int MessageMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072fa0 (old: DAT_011da4f0)
 
-// Returns the result of calling GetUnfilteredCount on the object at DAT_011da4f0 + 0x40, or 0 when DAT_011da4f0 is null.
+// Returns the result of calling GetUnfilteredCount on the object at MessageMenu_pMe + 0x40, or 0 when MessageMenu_pMe is null.
 // @fnv 0x008510e0
 // src: COMMUNITY 0x008510e0
 unsigned int MessageMenu_GetNumVisibleButtons()
 {
     unsigned int result;
-    if (DAT_011da4f0)
-        result = reinterpret_cast<FUN_00765340_shell*>(DAT_011da4f0 + 0x40)->GetUnfilteredCount();
+    if (MessageMenu_pMe)
+        result = reinterpret_cast<ListBox_View150*>(MessageMenu_pMe + 0x40)->GetUnfilteredCount();
     else
         result = 0;
     return result;
@@ -753,28 +753,28 @@ void BGSSaveLoadManager::SetFlagByte()
 
 bool __cdecl QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 extern float DAT_010162c0;
-extern const char g_011cba4c_arg1[];
-extern GlobalObject_0040c150 g_011d3600;
+extern const char sRepTitlePosOneNegOneIcon_arg1[];
+extern GlobalObject_0040c150 sQuickSaving; // src: XBOX_RETAIL_PDB 0x8301cbd8 (old: g_011d3600)
 // Queues a UI message from the game setting string and then calls FUN_008503b0 with g_quicksaveName and -1, 0.
 // @fnv 0x008509a0
-// src: COMMUNITY 0x008509a0
+// src: XBOX_RETAIL_PDB 0x824a75f0 (was COMMUNITY)
 // pdb: BGSSaveLoadManager::ConfirmCorruptAutosaveCallback | BGSSaveLoadManager.obj | debug, object-file run extension, low
 // pdb locals: result
-void BGSSaveLoadManager::Quicksave_008509a0()
+void BGSSaveLoadManager::BGSSaveLoadManager_Quicksave()
 {
-    QueueUIMessage(((SettingT_GameSettingCollection_*)&g_011d3600)->String(), 0, g_011cba4c_arg1, 0, DAT_010162c0, 0);
-    SaveGame_008503b0(g_quicksaveName, -1, 0);
+    QueueUIMessage(((SettingT_GameSettingCollection_*)&sQuickSaving)->String(), 0, sRepTitlePosOneNegOneIcon_arg1, 0, DAT_010162c0, 0);
+    BGSSaveLoadManager_SaveGame(g_quicksaveName, -1, 0);
 }
 
 bool __cdecl QueueUIMessage(char const*, int, char const*, char const*, float, bool);
 extern float _DAT_010162c0;
-extern const char g_011cba4c_arg1[];
-extern SettingT_GameSettingCollection_ g_011d35ac;
+extern const char sRepTitlePosOneNegOneIcon_arg1[];
+extern SettingT_GameSettingCollection_ sQuickLoading; // src: XBOX_RETAIL_PDB 0x8301cbe4 (old: g_011d35ac)
 // Queues a UI message using a game setting string and then loads the quicksave.
 // @fnv 0x008509f0
 void BGSSaveLoadManager::LoadQuickSave()
 {
-    QueueUIMessage(g_011d35ac.String(), 0, g_011cba4c_arg1, 0, _DAT_010162c0, 0);
+    QueueUIMessage(sQuickLoading.String(), 0, sRepTitlePosOneNegOneIcon_arg1, 0, _DAT_010162c0, 0);
     LoadGame(g_quicksaveName, -1, false, true);
 }
 
@@ -786,17 +786,17 @@ void BGSSaveLoadManager::ResetAndUpdate()
     cQueuedAutosave = 0;
     bhandledCorrupt = 0;
     ((Sky*)((MobileObject*)g_TES)->GetCurrentAIProcess())->Update(Main_QFrameAnimTime());
-    SaveGame_008503b0(DAT_0107fae0, -1, 0);
+    BGSSaveLoadManager_SaveGame(DAT_0107fae0, -1, 0);
 }
 
 struct IOManager;
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 void __fastcall IOManager_Pause(IOManager*);
-struct FUN_006ebc70_shell
+struct PathManager_View3 // src: XBOX_DEBUG_PDB 0x82981378 (old: FUN_006ebc70_shell)
 {
     void PathManager_Pause();
 };
-struct FUN_006ebc90_shell
+struct PathManager_View4 // src: XBOX_DEBUG_PDB 0x829813a8 (old: FUN_006ebc90_shell)
 {
     bool PathManager_QPaused();
 };
@@ -805,31 +805,31 @@ struct FUN_006ebc90_shell
 // pdb: BGSSaveLoadManager::StartSaveGame | BGSSaveLoadManager.obj | retail, upstream name already matches, high
 void BGSSaveLoadManager::StartSaveGame()
 {
-    ((FUN_006ebc70_shell*)PathManager::GetRandomGenerator())->PathManager_Pause();
-    IOManager_Pause(DAT_01202d98);
-    while (!((FUN_006ebc90_shell*)PathManager::GetRandomGenerator())->PathManager_QPaused())
+    ((PathManager_View3*)PathManager::GetRandomGenerator())->PathManager_Pause();
+    IOManager_Pause(pIOManager);
+    while (!((PathManager_View4*)PathManager::GetRandomGenerator())->PathManager_QPaused())
     {
         reinterpret_cast<void (__fastcall*)(PathManager*)>(&ScriptLocals::ProcessPendingTasks)(
             PathManager::GetRandomGenerator());
     }
 }
 
-struct FUN_00847d00_shell
+struct BGSSaveLoadGame_View11 // src: XBOX_DEBUG_PDB 0x82b78d70 (old: FUN_00847d00_shell)
 {
     void SetFlag4(bool);
 };
 void __cdecl BGSSaveLoadHeader_SaveHeader(void*);
 // @fnv 0x00850ea0
-// src: XBOX_PDB 0x00850ea0
+// src: XBOX_DEBUG_PDB 0x82b86660 (was XBOX_PDB)
 // pdb: BGSSaveLoadManager::SaveGameHeader | BGSSaveLoadManager.obj | debug, object-file gap fill, medium
 // pdb params: apFile
-void BGSSaveLoadManager::SaveGameHeader_00850ea0(void* apArg)
+void BGSSaveLoadManager::BGSSaveLoadManager_SaveGameHeader(void* apArg)
 {
-    reinterpret_cast<FUN_00847d00_shell*>(g_BGSSaveLoadGame)->SetFlag4(true);
+    reinterpret_cast<BGSSaveLoadGame_View11*>(g_BGSSaveLoadGame)->SetFlag4(true);
     BGSSaveLoadHeader_SaveHeader(apArg);
 }
 
-struct S00851cd0
+struct PlayerCharacter_View53 // src: XBOX_DEBUG_PDB 0x82b87ed0 (old: S00851cd0)
 {
     unsigned char _pad[0x78C];
     unsigned int f78C;
@@ -840,7 +840,7 @@ struct S00851cd0
 // @fnv 0x00851cd0
 // src: XBOX_PDB 0x00851cd0
 // pdb: PlayerCharacter::UpdateTotalPlayingTime | BGSSaveLoadManager.obj | debug, upstream name already matches, high
-void S00851cd0::PlayerCharacter_UpdateTotalPlayingTime()
+void PlayerCharacter_View53::PlayerCharacter_UpdateTotalPlayingTime()
 {
     f790 += gm_GetTickCount() - f78C;
     ((BGSSaveLoadManager*)this)->UpdateSaveTimestamp();
@@ -848,9 +848,9 @@ void S00851cd0::PlayerCharacter_UpdateTotalPlayingTime()
 
 extern "C" int __cdecl sprintf_s(char* output, size_t capacity, const char* format, ...);
 
-struct FUN_00851cb0_shell
+struct PlayerCharacter_View85 // src: XBOX_DEBUG_PDB 0x82b87ed0 (old: FUN_00851cb0_shell)
 {
-    unsigned int __thiscall GetField790();
+    unsigned int __thiscall PlayerCharacter_GetTotalPlayingTime();
 };
 
 // Converts the player's total playing time into hours, minutes and seconds and writes them to output as a formatted string.
@@ -861,7 +861,7 @@ struct FUN_00851cb0_shell
 // pdb locals: itotalPlayingTime, inumSeconds, inumMinutes, inumHours
 void BGSSaveLoadManager::GetPlayTimeString(char* apPlayTimeString, bool abDisplayOnly)
 {
-    unsigned int totalPlayingTime2 = ((FUN_00851cb0_shell*)g_thePlayer)->GetField790();
+    unsigned int totalPlayingTime2 = ((PlayerCharacter_View85*)g_thePlayer)->PlayerCharacter_GetTotalPlayingTime();
     unsigned int hours2 = totalPlayingTime2 / 0x36ee80;
     totalPlayingTime2 -= hours2 * 0x36ee80;
     unsigned int minutes = totalPlayingTime2 / 0xea60;
@@ -874,16 +874,17 @@ void BGSSaveLoadManager::GetPlayTimeString(char* apPlayTimeString, bool abDispla
 }
 
 namespace fnv_00851cb0 {
-struct S00851cd0
+struct PlayerCharacter_View53 // src: XBOX_DEBUG_PDB 0x82b87ed0 (old: S00851cd0)
 {
     void __thiscall PlayerCharacter_UpdateTotalPlayingTime();
     int m_790;
-    int __thiscall GetField790();
+    int __thiscall PlayerCharacter_GetTotalPlayingTime();
 };
 
 // @fnv 0x00851cb0
+// src: XBOX_DEBUG_PDB 0x82b87ed0
 // pdb: PlayerCharacter::GetTotalPlayingTime | BGSSaveLoadManager.obj | debug, call graph, medium
-int __thiscall S00851cd0::GetField790()
+int __thiscall PlayerCharacter_View53::PlayerCharacter_GetTotalPlayingTime()
 {
     PlayerCharacter_UpdateTotalPlayingTime();
     return ((int*)this)[0x1e4];
@@ -898,7 +899,7 @@ extern unsigned int _data_011c16bc;
 extern void __cdecl _ref_00ec408c(unsigned int value);
 
 extern TESObjectREFR* _g_thePlayer;
-extern GlobalObject_0040c150 g_011d3ed4;
+extern GlobalObject_0040c150 sMenuDisplayAutosaveName; // src: XBOX_RETAIL_PDB 0x8301cb30 (old: g_011d3ed4)
 
 }  // namespace fnv_008517c0
 
@@ -920,8 +921,8 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
     GetPlayTimeString(pplayTimeString, abDisplayOnly);
 
     fnv_008517c0::_sprintf_s(apSaveFileName, 0x104, "%s %i - %s, %s, %s",
-               abAutosave ? reinterpret_cast<SettingT_GameSettingCollection_*>(&fnv_008517c0::g_011d3ed4)->String()
-                           : reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011d4060)->String(),
+               abAutosave ? reinterpret_cast<SettingT_GameSettingCollection_*>(&fnv_008517c0::sMenuDisplayAutosaveName)->String()
+                           : reinterpret_cast<SettingT_GameSettingCollection_*>(&sMenuDisplaySave)->String(),
                iCurrentSaveGameNumber, pplayerName, pplayerLocationName, pplayTimeString);
 
     if (!abDisplayOnly)
@@ -934,18 +935,18 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
     }
 }
 
-struct FUN_00404eb0
+struct AutoMemContext_View3 // src: XBOX_DEBUG_PDB 0x824a7ff8 (old: FUN_00404eb0)
 {
     int contextId;
-    FUN_00404eb0(int memContext, int overridable, const char* sourceName, int aiLine);
-    ~FUN_00404eb0();
+    AutoMemContext_View3(int memContext, int overridable, const char* sourceName, int aiLine);
+    ~AutoMemContext_View3();
 };
 bool __fastcall TESTextureList_GetTextureCount(InterfaceManager* manager);
 struct MessageSink
 {
     void __thiscall HUDMainMenu_ShowMessage(int apString, int aeEmotion, int apIconFilename, int apSoundName, float afShowSeconds, unsigned char abMoveToHead);
 };
-extern "C" MessageSink* DAT_011d96c0;
+extern "C" MessageSink* g_HUDMainMenu_pme; // src: XBOX_RETAIL_PDB 0x830722e8 (old: DAT_011d96c0)
 extern "C" const char str_0106eb78[];
 
 // Creates a scope object, and if an interface manager and message sink exist, forwards the six arguments to the sink; returns false.
@@ -955,9 +956,9 @@ extern "C" const char str_0106eb78[];
 // pdb locals: tempMemContext
 bool __cdecl DispatchMessageToSink(int aiArg1, int aiArg2, int aiArg3, int aiArg4, float value, unsigned char option)
 {
-    FUN_00404eb0 scope(13, 1, str_0106eb78, 0x901);
-    if (InterfaceManager_GetSingleton() && TESTextureList_GetTextureCount(InterfaceManager_GetSingleton()) && DAT_011d96c0)
-        DAT_011d96c0->HUDMainMenu_ShowMessage(aiArg1, aiArg2, aiArg3, aiArg4, value, option);
+    AutoMemContext_View3 scope(13, 1, str_0106eb78, 0x901);
+    if (InterfaceManager_GetSingleton() && TESTextureList_GetTextureCount(InterfaceManager_GetSingleton()) && g_HUDMainMenu_pme)
+        g_HUDMainMenu_pme->HUDMainMenu_ShowMessage(aiArg1, aiArg2, aiArg3, aiArg4, value, option);
     return false;
 }
 
@@ -968,28 +969,28 @@ struct SaveGameDetails
 };
 struct SaveGameOps
 {
-    void FUN_0084ab20();
+    void BGSSaveLoadGame_CleanupExpiredData();
     SaveGameDetails* FUN_00441110();
-    void FUN_00847850(SaveLoadFile*);
-    bool FUN_005621d0();
+    void BGSSaveLoadGame_SaveGame(SaveLoadFile*);
+    bool BGSSaveLoadGame_GetSaveGameSaving();
     void SetFlag4(bool);
 };
 struct SettingString
 {
     const char* GetString();
 };
-extern SettingT_GameSettingCollection_ g_011d2364;
-extern SettingString g_011d4930, g_011d4f0c;
+extern SettingT_GameSettingCollection_ sCantSaveNow; // src: XBOX_RETAIL_PDB 0x8301cbcc (old: g_011d2364)
+extern SettingString sMenuDisplayShortXBoxSaveMessage, sSaveFailed; // src: XBOX_RETAIL_PDB 0x8301cad0 (old: g_011d4930)
 extern const char str_010208a0[], str_010208e0[];
 // @fnv 0x008503b0
-// src: COMMUNITY 0x008503b0
+// src: XBOX_RETAIL_PDB 0x825ff8b8 (was COMMUNITY)
 // pdb: BGSSaveLoadManager::SaveGame | BGSSaveLoadManager.obj | debug, call graph, medium
 // pdb params: apFileName, aiDeviceID, abOutputStats
 // pdb locals: bquicksave, bautosave, pgeneratedFileName, bforcedSave, pfileNameCopy, deviceData, pfile, dwresult, isaveFileSize, icontentFileSize, ihistoryCount, bsuccess, pfileName
-bool BGSSaveLoadManager::SaveGame_008503b0(const char* acFileName, int mode, bool remove)
+bool BGSSaveLoadManager::BGSSaveLoadManager_SaveGame(const char* acFileName, int mode, bool remove)
 {
     bool q = IsSaveFileNameAutosave(acFileName);
-    bool b = FUN_00851a60(acFileName);
+    bool b = IsSaveFileNameQuicksave(acFileName);
     bool a = FUN_00851b00(acFileName);
     bool eb = false;
     char f[260];
@@ -997,10 +998,10 @@ bool BGSSaveLoadManager::SaveGame_008503b0(const char* acFileName, int mode, boo
     char ba[260];
     if (q || cQueuedForceSave || a)
         eb = true;
-    if (!FUN_00850fe0(q))
+    if (!BGSSaveLoadManager_CanSave(q))
     {
         if (!eb)
-            QueueUIMessage(g_011d2364.String(), 0, str_010208a0, 0, DAT_010162c0, false);
+            QueueUIMessage(sCantSaveNow.String(), 0, str_010208a0, 0, DAT_010162c0, false);
         return false;
     }
     if (iCurrentSaveGameNumber == 0)
@@ -1014,14 +1015,14 @@ bool BGSSaveLoadManager::SaveGame_008503b0(const char* acFileName, int mode, boo
         acFileName = cf;
     }
     SaveLoadString::strcpy_s(f, 260, acFileName);
-    ((SaveGameOps*)g_BGSSaveLoadGame)->FUN_0084ab20();
+    ((SaveGameOps*)g_BGSSaveLoadGame)->BGSSaveLoadGame_CleanupExpiredData();
     unsigned int h = ((SaveGameOps*)g_BGSSaveLoadGame)->FUN_00441110()->GetReferenceFlags();
     StartSaveGame();
     SaveLoadFile* i = 0;
     if (pSaveLoadFile)
         i = pSaveLoadFile;
     else
-        i = OpenSaveFile_00850030(acFileName, 1, 2, mode);
+        i = BGSSaveLoadManager_OpenSaveFile(acFileName, 1, 2, mode);
     if (!i)
     {
         EndSaveGame();
@@ -1030,14 +1031,14 @@ bool BGSSaveLoadManager::SaveGame_008503b0(const char* acFileName, int mode, boo
     if (eb)
     {
         bAutosaveDisabledForDiskspace = false;
-        QueueUIMessage(g_011d4930.GetString(), 0, str_010208e0, 0, DAT_010162c0, true);
+        QueueUIMessage(sMenuDisplayShortXBoxSaveMessage.GetString(), 0, str_010208e0, 0, DAT_010162c0, true);
     }
-    SaveGameHeader_00850ea0(i);
-    ((SaveGameOps*)g_BGSSaveLoadGame)->FUN_00847850(i);
-    if (((SaveGameOps*)g_BGSSaveLoadGame)->FUN_005621d0())
+    BGSSaveLoadManager_SaveGameHeader(i);
+    ((SaveGameOps*)g_BGSSaveLoadGame)->BGSSaveLoadGame_SaveGame(i);
+    if (((SaveGameOps*)g_BGSSaveLoadGame)->BGSSaveLoadGame_GetSaveGameSaving())
     {
         ((SaveGameOps*)g_BGSSaveLoadGame)->SetFlag4(false);
-        QueueUIMessage(g_011d4f0c.GetString(), 0, str_010208a0, 0, DAT_010162c0, false);
+        QueueUIMessage(sSaveFailed.GetString(), 0, str_010208a0, 0, DAT_010162c0, false);
         EndSaveGame();
         return false;
     }
@@ -1072,7 +1073,7 @@ struct PlayerStandIn851
 {
     void GetName851(StrStandIn851* out);
 };
-extern PlayerStandIn851* DAT_011dea3c;
+extern PlayerStandIn851* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 void __cdecl StrCpyS851(char* dest, unsigned int size, const char* src);
 // Copies the player's name into dest (up to 0x104 bytes), or an empty string if the name is null.
 // @fnv 0x00851b40
@@ -1083,7 +1084,7 @@ void __cdecl StrCpyS851(char* dest, unsigned int size, const char* src);
 void BGSSaveLoadManager::GetPlayerLocationName(char* apLocationName)
 {
     StrStandIn851 name;
-    DAT_011dea3c->GetName851(&name);
+    crt_pPlayer->GetName851(&name);
     if ((const char*)name)
         StrCpyS851(apLocationName, 0x104, name);
     else
@@ -1107,10 +1108,11 @@ Tile_* __cdecl Tile_GetMenuByClass(int id);
 
 // If a modifier key is held, look up tile 0x3f1, cast its menu to DialogMenu, and call SetActive on it.
 // @fnv 0x00705110
+// src: XBOX_RETAIL_PDB 0x824e5158
 // pdb: Interface::SetDialogPause | Interface.obj | retail, call graph (shared callers), high
 // pdb params: abPause
 // pdb locals: pmenu, ptile
-void __cdecl SetDialogMenuActive(bool abPause)
+void __cdecl Interface_SetDialogPause(bool abPause)
 {
     if (InterfaceManager_GetSingleton() && reinterpret_cast<Modifier*>(InterfaceManager_GetSingleton())->GetKey())
     {
@@ -1140,7 +1142,7 @@ void BGSSaveLoadManager::SystemSave()
     bShouldSystemSave = 0;
     bhandledCorrupt = 0;
 
-    reinterpret_cast<Sky*>(reinterpret_cast<Actor*>(g_TES)->FUN_008d8520())->Update(Main_QFrameAnimTime());
+    reinterpret_cast<Sky*>(reinterpret_cast<Actor*>(g_TES)->BSShaderNoLightingProperty_GetBaseTexture())->Update(Main_QFrameAnimTime());
 
     BGSSaveLoadManager::BuildAutosaveName(autosaveName);
 
@@ -1149,5 +1151,5 @@ void BGSSaveLoadManager::SystemSave()
         reinterpret_cast<::BSStringT<char>*>(reinterpret_cast<char*>(this) + 0x30)->Set(autosaveName, 0);
     }
 
-    SaveGame_008503b0(autosaveName, -1, false);
+    BGSSaveLoadManager_SaveGame(autosaveName, -1, false);
 }

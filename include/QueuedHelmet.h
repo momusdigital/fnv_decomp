@@ -23,13 +23,13 @@ public:
     virtual void HandleChildCompletion(QueuedFile* apChild);
     virtual void OnChildCompletion();
 
-    void UpdateFaceGenModels();
-    bool FormatQueuedHelmetDescription(char* apDescription, unsigned int aiBufferSize);
-    void ApplyQueuedModels();
+    void QueuedHelmet_Run();
+    bool QueuedHelmet_GetDescription(char* apDescription, unsigned int aiBufferSize);
+    void QueuedHelmet_Attach();
     void FUN_0043f080();
     void* FUN_0043f030(unsigned int flags);
     void PostProcess();
-    void Finish_0043f2b0();
+    void QueuedHelmet_Finish();
 
     BipedAnim* pBipedAnim; // src: XBOX_RETAIL_PDB +0x28 (old: pExistingBipedAnim)
     unsigned char spQueuedHelmetModel[0x50]; // src: XBOX_RETAIL_PDB +0x2c (old: unused2)

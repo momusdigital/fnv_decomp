@@ -52,11 +52,11 @@ void* __cdecl NiPSysMeshUpdateModifier_GetRTTI()
 
 // Calls the base modifier's ProcessClone, then clones each non-null mesh in m_kSceneObjects.
 // @fnv 0x00c20f30
-// src: XBOX_PDB 0x00c20f30
+// src: XBOX_RETAIL_PDB 0x8287a150 (was XBOX_PDB)
 // pdb: NiPSysMeshUpdateModifier::ProcessClone | NiPSysMeshUpdateModifier.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: ui, pkMesh
-void NiPSysMeshUpdateModifier::ProcessClone_00c20f30(CloningProcess& kCloning)
+void NiPSysMeshUpdateModifier::NiPSysMeshUpdateModifier_ProcessClone(CloningProcess& kCloning)
 {
     NiPSysModifier::ProcessClone(kCloning);
     unsigned int ui;
@@ -70,19 +70,19 @@ void NiPSysMeshUpdateModifier::ProcessClone_00c20f30(CloningProcess& kCloning)
 }
 
 namespace fnv_00c20f80 {
-struct Holder31670
+struct NiPSysModifier_View7 // src: XBOX_RETAIL_PDB 0x8298fd80 (old: Holder31670)
 {
-    bool FUN_00c31670(NiStream&);
+    bool NiPSysModifier_RegisterStreamables(NiStream&);
 };
 }  // namespace fnv_00c20f80
 // @fnv 0x00c20f80
-// src: XBOX_PDB 0x00c20f80
+// src: XBOX_RETAIL_PDB 0x8287a1c0 (was XBOX_PDB)
 // pdb: NiPSysMeshUpdateModifier::RegisterStreamables | NiPSysMeshUpdateModifier.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: ui, pkMesh
-bool NiPSysMeshUpdateModifier::RegisterStreamables_00c20f80(NiStream& kStream)
+bool NiPSysMeshUpdateModifier::NiPSysMeshUpdateModifier_RegisterStreamables(NiStream& kStream)
 {
-    if (!((fnv_00c20f80::Holder31670*)this)->FUN_00c31670(kStream))
+    if (!((fnv_00c20f80::NiPSysModifier_View7*)this)->NiPSysModifier_RegisterStreamables(kStream))
         return false;
     unsigned int ui;
     NiAVObject* pkMesh;
@@ -95,7 +95,7 @@ bool NiPSysMeshUpdateModifier::RegisterStreamables_00c20f80(NiStream& kStream)
     return true;
 }
 
-extern int DAT_0101fbcc;
+extern int NiTArray_vftable_3; // src: EXE 0x0101fbcc (old: DAT_0101fbcc)
 void __cdecl j_Deallocate_NiTNewInterface_V_NiPointer_VNiAVObject_SAXPAV_NiPointer_VNiAVObject_Z(void*);
 struct Holder31750
 {
@@ -114,7 +114,7 @@ struct Unk21730
 void* Unk21730::DestroyIfFlagged(unsigned int auiFlags)
 {
     void* tmp = b;
-    a = &DAT_0101fbcc;
+    a = &NiTArray_vftable_3;
     j_Deallocate_NiTNewInterface_V_NiPointer_VNiAVObject_SAXPAV_NiPointer_VNiAVObject_Z(tmp);
     ((Holder31750*)this)->FUN_00c31750();
     if (auiFlags & 1)
@@ -123,21 +123,21 @@ void* Unk21730::DestroyIfFlagged(unsigned int auiFlags)
 }
 
 namespace fnv_00c21840 {
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_2(void*);
 
 struct BaseMod
 {
-    void FUN_00c319e0(StrArr*);
+    void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 }  // namespace fnv_00c21840
-// Calls the base handler, then appends the string returned by _FUN_00a7d330(g_01202530) to pkStrings, growing it if full.
+// Calls the base handler, then appends the string returned by NiGetViewerString_2(g_01202530) to pkStrings, growing it if full.
 // @fnv 0x00c21840
 // pdb: NiMeshParticleSystem::NiMeshParticleSystem | NiMeshParticleSystem.obj | debug, object-file run extension, low
 // pdb params: pkData, bWorldSpace
 void NiPSysMeshUpdateModifier::AppendString(StrArr* pkStrings)
 {
-    reinterpret_cast<fnv_00c21840::BaseMod*>(this)->FUN_00c319e0(pkStrings);
-    char* pcStr = fnv_00c21840::_FUN_00a7d330(NiPSysMeshUpdateModifier_ms_RTTI);
+    reinterpret_cast<fnv_00c21840::BaseMod*>(this)->NiPSysModifier_GetViewerStrings(pkStrings);
+    char* pcStr = fnv_00c21840::NiGetViewerString_2(NiPSysMeshUpdateModifier_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
@@ -197,19 +197,19 @@ RefHandle RefArray::NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAV
 }
 
 
-class FUN_00c212b0_item
+class NiTArray_View112 // src: XBOX_RETAIL_PDB 0x821f9b08 (old: FUN_00c212b0_item)
 {
   public:
     char unk00[8];
     unsigned short m_usElementCount;
-    void FUN_004b0310(unsigned int, void**);
+    void NiTArray_SetAt(unsigned int, void**);
 };
 
-class FUN_00c212b0_cls
+class NiMeshPSysData_View2 // src: XBOX_RETAIL_PDB 0x8287a648 (old: FUN_00c212b0_cls)
 {
   public:
     char unk00[0x8c];
-    FUN_00c212b0_item** m_ppItems;
+    NiTArray_View112** m_ppItems;
     char unk90[2];
     unsigned short m_usNumMeshes;
     void NiMeshPSysData_FillPool(unsigned int uiGeneration, NiAVObject* pkOriginal);
@@ -220,11 +220,11 @@ class FUN_00c212b0_cls
 // pdb: NiMeshPSysData::FillPool | NiPSysMeshUpdateModifier.obj | retail, upstream name already matches, high
 // pdb params: uiGeneration, pkOriginal
 // pdb locals: pkPool, uiLoop
-void FUN_00c212b0_cls::NiMeshPSysData_FillPool(unsigned int uiGeneration, NiAVObject* pkOriginal)
+void NiMeshPSysData_View2::NiMeshPSysData_FillPool(unsigned int uiGeneration, NiAVObject* pkOriginal)
 {
     if (uiGeneration < m_usNumMeshes && m_ppItems[uiGeneration] != 0)
     {
-        FUN_00c212b0_item* item = m_ppItems[uiGeneration];
+        NiTArray_View112* item = m_ppItems[uiGeneration];
         unsigned int i = 0;
         if (i < item->m_usElementCount)
         {
@@ -236,7 +236,7 @@ void FUN_00c212b0_cls::NiMeshPSysData_FillPool(unsigned int uiGeneration, NiAVOb
                 {
                     InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount));
                 }
-                item->FUN_004b0310(i, &out);
+                item->NiTArray_SetAt(i, &out);
                 if (p != 0)
                 {
                     if (InterlockedDecrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount)) == 0)
@@ -506,17 +506,18 @@ inline unsigned int NiStream::GetFileVersion() const
 class MeshUpdateStreamWriter : public NiPSysMeshUpdateModifier
 {
   public:
-    void FUN_00c31950(NiStream*);
-    void WriteMeshUpdate(NiStream*);
+    void NiPSysModifier_SaveBinary(NiStream*);
+    void NiPSysMeshUpdateModifier_SaveBinary(NiStream*);
 };
 // Writes the mesh count to the stream, then registers each mesh object with the stream.
 // @fnv 0x00c211c0
+// src: XBOX_RETAIL_PDB 0x8287a4d0
 // pdb: NiPSysMeshUpdateModifier::SaveBinary | NiPSysMeshUpdateModifier.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: uiSize, ui, pkMesh
-void MeshUpdateStreamWriter::WriteMeshUpdate(NiStream* kStream)
+void MeshUpdateStreamWriter::NiPSysMeshUpdateModifier_SaveBinary(NiStream* kStream)
 {
-    FUN_00c31950(kStream);
+    NiPSysModifier_SaveBinary(kStream);
     unsigned int meshCount = m_kSceneObjects.m_usSize;
     BinaryStream* binary = reinterpret_cast<BinaryStream*>(kStream->GetBinaryStream());
     binary->offset += binary->WriteData(&meshCount, 4);
@@ -528,8 +529,8 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct ReferenceArray
 {
-    void FUN_0060bef0(unsigned int count);
-    void FUN_004b0310(unsigned int index, NiRefObject** pointer);
+    void NiTArray_SetSize(unsigned int count);
+    void NiTArray_SetAt(unsigned int index, NiRefObject** pointer);
 };
 struct ReferenceContainer
 {
@@ -540,27 +541,28 @@ struct ReferenceContainer
     int unk10;
     int unk14;
     ReferenceArray array;
-    void FUN_00c31650(NiStream* source);
-    void CopyReferencesFromSource(NiStream* kStream);
+    void NiPSysModifier_LinkObject(NiStream* source);
+    void NiPSysMeshUpdateModifier_LinkObject(NiStream* kStream);
 };
 // Resizes the array to the source's count, then copies each referenced object into the array while adjusting its reference count.
 // @fnv 0x00c214c0
+// src: XBOX_RETAIL_PDB 0x8287a940
 // pdb: NiPSysMeshUpdateModifier::LinkObject | NiPSysMeshUpdateModifier.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: uiSize, ui, pkMesh
-void ReferenceContainer::CopyReferencesFromSource(NiStream* kStream)
+void ReferenceContainer::NiPSysMeshUpdateModifier_LinkObject(NiStream* kStream)
 {
-    FUN_00c31650(kStream);
+    NiPSysModifier_LinkObject(kStream);
     unsigned int count = kStream->GetLinkID();
     ReferenceArray* array = &this->array;
-    array->FUN_0060bef0(count);
+    array->NiTArray_SetSize(count);
     for (unsigned int index = 0; index < count; ++index)
     {
-        NiRefObject* object = kStream->FUN_00a63430();
+        NiRefObject* object = kStream->NiStream_GetObjectFromLinkID();
         NiRefObject* handle = object;
         if (object != 0)
             InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
-        array->FUN_004b0310(index, &handle);
+        array->NiTArray_SetAt(index, &handle);
         if (object != 0 && InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
     }
@@ -835,13 +837,13 @@ struct Entry_c21
     unsigned short m_1a;
 };
 
-void __cdecl StartControllersRecursive(NiAVObject* pkObj, float fTime);
+void __cdecl NiTimeController_StartAnimations_2(NiAVObject* pkObj, float fTime);
 
 struct Lk2_c21
 {
     __declspec(noalias) void NiMeshPSysData_RemoveFromPool(unsigned int uiGeneration, CloneHandle* aspAVObject);
 };
-class FUN_00c21400_cls
+class NiPSysMeshUpdateModifier_View2 // src: XBOX_RETAIL_PDB 0x8287a810 (old: FUN_00c21400_cls)
 {
   public:
     int m_00, m_04, m_08, m_0c;
@@ -850,15 +852,16 @@ class FUN_00c21400_cls
     NiAVObject** m_1c;
     unsigned short m_20;
     unsigned short m_usElementCount;
-    void AttachMesh(MeshLookup* pkData, unsigned short usNewParticle);
+    void NiPSysMeshUpdateModifier_Initialize(MeshLookup* pkData, unsigned short usNewParticle);
 };
 
 // Looks up or clones a mesh by usIndex, sets its m_uiValue1 flag, starts controllers, attaches it to the sink, and releases the reference.
 // @fnv 0x00c21400
+// src: XBOX_RETAIL_PDB 0x8287a810
 // pdb: NiPSysMeshUpdateModifier::Initialize | NiPSysMeshUpdateModifier.obj | retail, object-file gap fill, high
 // pdb params: pkData, usNewParticle
 // pdb locals: pkMeshData, pkCurrentParticle, usGen, spClonedMesh
-void FUN_00c21400_cls::AttachMesh(MeshLookup* pkData, unsigned short usNewParticle)
+void NiPSysMeshUpdateModifier_View2::NiPSysMeshUpdateModifier_Initialize(MeshLookup* pkData, unsigned short usNewParticle)
 {
     unsigned short usMesh = ((Entry_c21*)pkData->unk70)[usNewParticle].m_usIndex;
     if (usMesh >= m_usElementCount)
@@ -876,7 +879,7 @@ void FUN_00c21400_cls::AttachMesh(MeshLookup* pkData, unsigned short usNewPartic
     }
     NiAVObject* pkMesh = pkOut;
     pkMesh->m_uFlags |= 1;
-    StartControllersRecursive(pkMesh, 0.0f);
+    NiTimeController_StartAnimations_2(pkMesh, 0.0f);
     ((Sink_c21*)pkData->unk7c)->Attach(usNewParticle, pkMesh);
     pkMesh->UpdatePropertiesDownwardPass(reinterpret_cast<NiPropertyState*>(m_10 + 0x9c));
     if (DAT_00fdf1c4((void*)&pkMesh->m_uiRefCount) == 0)
@@ -904,19 +907,19 @@ struct OldSlot
         }
     }
 };
-class S_c21770_Mod
+class NiPSysModifier_View // src: XBOX_RETAIL_PDB 0x82881920 (old: S_c21770_Mod)
 {
   public:
-    virtual ~S_c21770_Mod() throw();
+    virtual ~NiPSysModifier_View() throw();
     int unk04, unk08, unk0C, unk10, unk14;
     MyMeshPtrArray m_kSceneObjects;
-    void CopyMembers(S_c21770_Mod* pkDest, CloningProcess& kCloning) throw();
+    void CopyMembers(NiPSysModifier_View* pkDest, CloningProcess& kCloning) throw();
     void SetMeshAt(unsigned int uiIndex, NiAVObject* pkMesh, OldSlot& spOld) throw();
-    void CloneInto(S_c21770_Mod* pkDest, CloningProcess& kCloning);
+    void CloneInto(NiPSysModifier_View* pkDest, CloningProcess& kCloning);
 };
 // Calls FUN_00c31780 on pkDest, then clones each non-null entry of m_kSceneObjects via MakeClone and stores it in pkDest with SetMeshAt.
 // @fnv 0x00c21770
-void S_c21770_Mod::CloneInto(S_c21770_Mod* pkDest, CloningProcess& kCloning)
+void NiPSysModifier_View::CloneInto(NiPSysModifier_View* pkDest, CloningProcess& kCloning)
 {
     CopyMembers(pkDest, kCloning);
     for (unsigned int ui = 0; ui < m_kSceneObjects.GetSize(); ui++)
@@ -926,7 +929,7 @@ void S_c21770_Mod::CloneInto(S_c21770_Mod* pkDest, CloningProcess& kCloning)
         {
             NiAVObject* pkClone = static_cast<NiAVObject*>(pkMesh->MakeClone(kCloning));
             OldSlot spOld;
-            (*(S_c21770_Mod* volatile*)&pkDest)->SetMeshAt(ui, pkClone, spOld);
+            (*(NiPSysModifier_View* volatile*)&pkDest)->SetMeshAt(ui, pkClone, spOld);
         }
     }
 }
@@ -936,7 +939,7 @@ struct C21550LinkBase
     void nullsub_3(NiStream& stream);
 };
 
-struct C21550PoolData : MeshPSysData
+struct NiMeshPSysData_View : MeshPSysData // src: XBOX_RETAIL_PDB 0x82890508 (old: C21550PoolData)
 {
     unsigned char fillPoolsOnLoad;
     unsigned int unk84, unk88, unk8C;
@@ -948,7 +951,7 @@ struct C21550PoolData : MeshPSysData
 struct C21550ParticleSystem : MeshSystem
 {
     unsigned int unkA4, unkA8, unkAC, unkB0, unkB4;
-    C21550PoolData* modelData;
+    NiMeshPSysData_View* modelData;
 };
 
 // @fnv 0x00c21550
@@ -961,11 +964,11 @@ void NiPSysMeshUpdateModifier::PostLinkObject(NiStream& kStream)
     if (kStream.GetFileVersion() <= 0x0A010000)
     {
         unsigned int count = m_kSceneObjects.m_usSize;
-        C21550PoolData* data = reinterpret_cast<C21550ParticleSystem*>(m_pkTarget)->modelData;
+        NiMeshPSysData_View* data = reinterpret_cast<C21550ParticleSystem*>(m_pkTarget)->modelData;
         data->ResizeChildren(count);
         return;
     }
-    C21550PoolData* data = reinterpret_cast<C21550ParticleSystem*>(m_pkTarget)->modelData;
+    NiMeshPSysData_View* data = reinterpret_cast<C21550ParticleSystem*>(m_pkTarget)->modelData;
     if (data->fillPoolsOnLoad == 0)
         return;
     unsigned int index = 0;
@@ -978,7 +981,7 @@ void NiPSysMeshUpdateModifier::PostLinkObject(NiStream& kStream)
                 NiAVObject* mesh = m_kSceneObjects.m_pBase[index].m_pObject;
                 if (mesh != 0)
                 {
-                    reinterpret_cast<FUN_00c212b0_cls*>(data)->NiMeshPSysData_FillPool(index,
+                    reinterpret_cast<NiMeshPSysData_View2*>(data)->NiMeshPSysData_FillPool(index,
                                                                             reinterpret_cast<NiAVObject*>(mesh));
                 }
             }

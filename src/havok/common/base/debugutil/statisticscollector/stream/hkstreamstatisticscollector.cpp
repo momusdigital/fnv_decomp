@@ -214,7 +214,7 @@ struct MonitorString
 {
     unsigned int tagged;
     void InitializeTextHandle(const char* s);
-    void FUN_00cb0bd0(const MonitorString& s);
+    void hkStringPtr_Constructor_2(const MonitorString& s);
     void Object_UpdateFields_00cb0c00();
 };
 struct MonitorStrings
@@ -256,7 +256,7 @@ static MonitorNode* _newNode(const char* name, MonitorStrings* strings, MonitorN
             if (strings->size == (strings->capacity & 0x3fffffff))
                 ResizeAudioStream(heap, strings, 4);
             if (&strings->data[strings->size])
-                strings->data[strings->size].FUN_00cb0bd0(text);
+                strings->data[strings->size].hkStringPtr_Constructor_2(text);
             ++strings->size;
             text.Object_UpdateFields_00cb0c00();
             name = (const char*)(strings->data[strings->size - 1].tagged & ~1u);
@@ -364,11 +364,11 @@ void __stdcall hkStreamStatisticsCollector_writeStatistics(int outstream, int re
     }
 }
 
-extern int DAT_010d8040;
+extern int hkStreamStatisticsCollector_vftable; // src: EXE 0x010d8040 (old: DAT_010d8040)
 
 struct SubBase
 {
-    void FUN_00d06f50(int a1);
+    void hkStatisticsCollector_Constructor(int a1);
 };
 
 inline hkMemoryRouter* holderGet()
@@ -402,7 +402,7 @@ struct SpawnedHandle
     }
 };
 
-struct FUN_00ddf170_cls
+struct hkStreamStatisticsCollector_View2 // src: XBOX_RETAIL_PDB 0x82ae30b8 (old: FUN_00ddf170_cls)
 {
     void* m_vtbl;
     int unk04;
@@ -412,7 +412,7 @@ struct FUN_00ddf170_cls
     SpawnedHandle m_14;
     SpawnedHandle m_20;
 
-    FUN_00ddf170_cls* hkStreamStatisticsCollector_hkStreamStatisticsCollector(int vtblReg, int memSize);
+    hkStreamStatisticsCollector_View2* hkStreamStatisticsCollector_hkStreamStatisticsCollector(int vtblReg, int memSize);
 };
 
 // Calls a base method, sets the vtable, initializes two SpawnedHandle members, and optionally allocates a buffer.
@@ -420,11 +420,11 @@ struct FUN_00ddf170_cls
 // src: HAVOK_LIB 0x00ddf170
 // pdb: hkStreamStatisticsCollector::hkStreamStatisticsCollector | hkStreamStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: vtblReg, memSize
-FUN_00ddf170_cls* FUN_00ddf170_cls::hkStreamStatisticsCollector_hkStreamStatisticsCollector(int vtblReg, int memSize)
+hkStreamStatisticsCollector_View2* hkStreamStatisticsCollector_View2::hkStreamStatisticsCollector_hkStreamStatisticsCollector(int vtblReg, int memSize)
 {
-    ((SubBase*)this)->FUN_00d06f50(vtblReg);
+    ((SubBase*)this)->hkStatisticsCollector_Constructor(vtblReg);
     int value = memSize;
-    m_vtbl = (void*)&DAT_010d8040;
+    m_vtbl = (void*)&hkStreamStatisticsCollector_vftable;
     SpawnedHandle* pHandle = &m_14;
     pHandle->m_ptr = 0;
     pHandle->m_uiFilterValue = 0;
@@ -497,11 +497,11 @@ void StrPacker::hkStreamStatisticsCollector_pushDir(const char* dirName)
     }
 }
 
-struct FUN_00ddeff0
+struct hkMonitorStreamAnalyzer_Node // src: XBOX_RETAIL_PDB 0x82ae3df8 (old: FUN_00ddeff0)
 {
     int unk4;
-    FUN_00ddeff0();
-    virtual ~FUN_00ddeff0();
+    hkMonitorStreamAnalyzer_Node();
+    virtual ~hkMonitorStreamAnalyzer_Node();
     void operator delete(void* p, unsigned int nbytes)
     {
         if (p)
@@ -531,17 +531,18 @@ struct FUN_00ddeff0
 
 // The constructor body is empty.
 // @fnv 0x00ddeff0
-FUN_00ddeff0::FUN_00ddeff0()
+// src: XBOX_RETAIL_PDB 0x82ae3df8
+hkMonitorStreamAnalyzer_Node::hkMonitorStreamAnalyzer_Node()
 {}
 
-struct FUN_00ddf640_Cls : Obj
+struct hkStreamStatisticsCollector_View4 : Obj // src: XBOX_RETAIL_PDB 0x82ae36e0 (old: FUN_00ddf640_Cls)
 {
     unsigned char* hkStreamStatisticsCollector_popDir();
 };
 // @fnv 0x00ddf640
 // src: HAVOK_LIB 0x00ddf640
 // pdb: hkStreamStatisticsCollector::popDir | hkStreamStatisticsCollector.obj | retail, upstream name already matches, high
-unsigned char* FUN_00ddf640_Cls::hkStreamStatisticsCollector_popDir()
+unsigned char* hkStreamStatisticsCollector_View4::hkStreamStatisticsCollector_popDir()
 {
     unsigned char* out = (unsigned char*)m14.getCapacity();
     if ((int)out > m14.m_iElementCount + 0x46)
@@ -569,7 +570,7 @@ struct SpawnedRoot
     virtual ~SpawnedRoot() throw();
 };
 
-struct FUN_00ddf240_cls : SpawnedRoot
+struct hkStreamStatisticsCollector_View3 : SpawnedRoot // src: XBOX_RETAIL_PDB 0x82ae31c8 (old: FUN_00ddf240_cls)
 {
     int unk04;
     int unk08;
@@ -580,12 +581,13 @@ struct FUN_00ddf240_cls : SpawnedRoot
     unsigned int m_uiObjectFlags;
     SpawnedSub m_sub;
 
-    virtual ~FUN_00ddf240_cls() throw();
+    virtual ~hkStreamStatisticsCollector_View3() throw();
 };
 
 // @fnv 0x00ddf240
+// src: XBOX_RETAIL_PDB 0x82ae31c8
 // pdb: hkStreamStatisticsCollector::~hkStreamStatisticsCollector | hkStreamStatisticsCollector.obj | retail, call graph, high
-FUN_00ddf240_cls::~FUN_00ddf240_cls() throw()
+hkStreamStatisticsCollector_View3::~hkStreamStatisticsCollector_View3() throw()
 {
     SpawnedSub* pSub = &m_sub;
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
@@ -615,7 +617,7 @@ struct Sub20_cls
 
 typedef void(__thiscall* VSlot8)(void* self, void* owner, int r);
 
-struct FUN_00ddfa10_cls
+struct hkStreamStatisticsCollector // src: XBOX_RETAIL_PDB 0x82ae3450 (old: FUN_00ddfa10_cls)
 {
     int unk00;
     int unk04;
@@ -639,7 +641,7 @@ struct FUN_00ddfa10_cls
 // src: HAVOK_LIB 0x00ddfa10
 // pdb: hkStreamStatisticsCollector::addReferencedObject | hkStreamStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: fieldName, obj, flags
-void FUN_00ddfa10_cls::hkStreamStatisticsCollector_addReferencedObject(int fieldName, int obj, unsigned char flags)
+void hkStreamStatisticsCollector::hkStreamStatisticsCollector_addReferencedObject(int fieldName, int obj, unsigned char flags)
 {
     int count = (int)(m_1c & 0x3fffffffu);
     if (count <= m_18 + 0x46)
@@ -671,7 +673,7 @@ void FUN_00ddfa10_cls::hkStreamStatisticsCollector_addReferencedObject(int field
 namespace fnv_00ddfab0 {
 struct Param1
 {
-    int FUN_00d470d0();
+    int hkClass_getObjectSize();
 };
 
 struct Sub20
@@ -683,7 +685,7 @@ struct Sub20
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 void __cdecl hkStatisticsCollectorUtil_addClassContentsAll(int obj, void* cls, void* collector);
 
-struct FUN_00ddfab0_cls
+struct hkStreamStatisticsCollector_View // src: XBOX_RETAIL_PDB 0x82ae3450 (old: FUN_00ddfab0_cls)
 {
     int unk00;
     int unk04;
@@ -705,7 +707,7 @@ struct FUN_00ddfab0_cls
 // src: HAVOK_LIB 0x00ddfab0
 // pdb: hkStreamStatisticsCollector::addObject | hkStreamStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: cls, fieldName, obj, flags
-void FUN_00ddfab0_cls::hkStreamStatisticsCollector_addObject(Param1* cls, int fieldName, int obj, int flags)
+void hkStreamStatisticsCollector_View::hkStreamStatisticsCollector_addObject(Param1* cls, int fieldName, int obj, int flags)
 {
     int iMasked = (int)(m_1c & 0x3fffffff);
     int iLimit = m_18 + 0x46;
@@ -725,7 +727,7 @@ void FUN_00ddfab0_cls::hkStreamStatisticsCollector_addObject(Param1* cls, int fi
     m_20.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert((int)holder->m_heap, obj, 1);
     if ((flags & 1) == 0)
     {
-        int r = cls->FUN_00d470d0();
+        int r = cls->hkClass_getObjectSize();
         hkStreamStatisticsCollector__startObject(fieldName, obj, r);
         hkStatisticsCollectorUtil_addClassContentsAll(obj, cls, this);
         Dispatch_Thunk();
@@ -755,7 +757,7 @@ struct AllocIface
 // Writes a record with type 0x43, name, id, and allocator result; returns early when capacity is low or both id and tag are zero.
 // The collector this chunk writer belongs to (its stream array sits at +0x14); it was bound to the monitor-stream
 // stand-in before.
-struct StreamStatisticsCollector_ddf4d0
+struct hkStreamStatisticsCollector_View5 // src: XBOX_RETAIL_PDB 0x82ae3528 (old: StreamStatisticsCollector_ddf4d0)
 {
     void hkStreamStatisticsCollector_addChunk(int type, const char* name, int chunkAddress, int usedSize, int allocSize);
 };
@@ -763,7 +765,7 @@ struct StreamStatisticsCollector_ddf4d0
 // src: HAVOK_LIB 0x00ddf4d0
 // pdb: hkStreamStatisticsCollector::addChunk | hkStreamStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: type, name, chunkAddress, usedSize, allocSize
-void StreamStatisticsCollector_ddf4d0::hkStreamStatisticsCollector_addChunk(int type, const char* name, int chunkAddress, int usedSize, int allocSize)
+void hkStreamStatisticsCollector_View5::hkStreamStatisticsCollector_addChunk(int type, const char* name, int chunkAddress, int usedSize, int allocSize)
 {
     if (((hkArrayCharLocalForm*)((char*)this + 0x14))->getCapacity() <= ((hkArrayCharLocalForm*)((char*)this + 0x14))->m_iElementCount + 0x46)
         return;

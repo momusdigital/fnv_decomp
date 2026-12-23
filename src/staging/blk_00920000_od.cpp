@@ -33,7 +33,7 @@ struct ObjB
     void BSCloneReserver_DecRefCount();
 };
 
-struct FUN_0092c890_class
+struct NiPointer_View49 // src: XBOX_DEBUG_PDB 0x82cbef18 (old: FUN_0092c890_class)
 {
     void BSCloneReserverPtr_Free();
 };
@@ -41,7 +41,7 @@ struct FUN_0092c890_class
 // @fnv 0x0092c890
 // src: COMMUNITY 0x0092c890
 // pdb: NiPointer<BSCloneReserver>::~NiPointer<BSCloneReserver> | MiddleHighProcess.obj | debug, object-file run extension, low
-void FUN_0092c890_class::BSCloneReserverPtr_Free()
+void NiPointer_View49::BSCloneReserverPtr_Free()
 {
     if (reinterpret_cast<int*>(this)[0])
         reinterpret_cast<ObjB*>(reinterpret_cast<int*>(this)[0])->BSCloneReserver_DecRefCount();
@@ -56,7 +56,7 @@ bool __fastcall bhkCharacterController_QIsSwimming(bhkCharacterController* self)
     return bhkCharacterController_GetState(reinterpret_cast<char*>(self)) == 5;
 }
 
-struct FUN_0042ed70_
+struct ExtraDataList_View378 // src: XBOX_RETAIL_PDB 0x82275490 (old: FUN_0042ed70_)
 {
     void ExtraDataList_GetExtraSayToTopicInfo();
 };
@@ -64,15 +64,15 @@ struct FUN_0042ed70_
 // Retained: the shared actor interfaces do not declare FUN_00934430().
 struct XActor
 {
-    FUN_0042ed70_* GetExtra();
+    ExtraDataList_View378* GetExtra();
     void TESObjectREFR_GetSayToTopicInfo();
 };
 
 // src: XBOX_PDB 0x0042ed70
-void FUN_0042ed70_::ExtraDataList_GetExtraSayToTopicInfo()
+void ExtraDataList_View378::ExtraDataList_GetExtraSayToTopicInfo()
 {}
 
-FUN_0042ed70_* XActor::GetExtra()
+ExtraDataList_View378* XActor::GetExtra()
 {
     return 0;
 }
@@ -130,26 +130,26 @@ void ActorValueModifierList::InitLoadGame(BGSLoadFormBuffer* apBuffer)
     DeleteAllModifiers();
 }
 
-extern int DAT_011e0750;
+extern int FastModifierCollection_iFastModifierCount; // src: XBOX_RETAIL_PDB 0x8307963c (old: DAT_011e0750)
 
-struct FUN_00937f40_Class
+struct FastModifierCollection_View // src: XBOX_DEBUG_PDB 0x82cce378 (old: FUN_00937f40_Class)
 {
     void** m_Array;
     void FreeArrayItems();
 };
 
-// If DAT_011e0750 is nonzero and m_Array is set, deletes each non-null element, deletes the array, and clears m_Array.
+// If FastModifierCollection_iFastModifierCount is nonzero and m_Array is set, deletes each non-null element, deletes the array, and clears m_Array.
 // @fnv 0x00937f40
 // pdb: FastModifierCollection::~FastModifierCollection | ModifierList.obj | retail, object-file run extension, low
 // pdb locals: i
-void FUN_00937f40_Class::FreeArrayItems()
+void FastModifierCollection_View::FreeArrayItems()
 {
     void* pArray;
     void* pItem2;
     int i;
-    if (DAT_011e0750 != 0 && m_Array != 0)
+    if (FastModifierCollection_iFastModifierCount != 0 && m_Array != 0)
     {
-        for (i = 0; i < DAT_011e0750; i++)
+        for (i = 0; i < FastModifierCollection_iFastModifierCount; i++)
         {
             if (m_Array[i] != 0)
             {
@@ -222,15 +222,15 @@ struct ObjA
 {
     void Model_IncManualRefCount();
 };
-struct FUN_0092c900_shell
+struct NiPointer_View51 // src: XBOX_RETAIL_PDB 0x826a38b0 (old: FUN_0092c900_shell)
 {
     ObjB* p;
-    FUN_0092c900_shell* AssignPointer(FUN_0092c900_shell* src);
+    NiPointer_View51* AssignPointer(NiPointer_View51* src);
 };
 // @fnv 0x0092c900
 // pdb: NiPointer<BSCloneReserver>::operator= | MiddleHighProcess.obj | debug, object-file run extension, low
 // pdb params: ptr
-FUN_0092c900_shell* FUN_0092c900_shell::AssignPointer(FUN_0092c900_shell* apSource)
+NiPointer_View51* NiPointer_View51::AssignPointer(NiPointer_View51* apSource)
 {
     if (p != apSource->p)
     {
@@ -247,35 +247,36 @@ struct M94
 {
     ~M94();
 };
-struct FUN_00906fe0
+struct LowProcess_View4 // src: EXE 0x010886e4 (old: FUN_00906fe0)
 {
-    ~FUN_00906fe0();
+    ~LowProcess_View4();
 };
-struct FUN_0092c950
+struct MiddleLowProcess_View // src: EXE 0x01089bcc (old: FUN_0092c950)
 {
-    virtual ~FUN_0092c950();
+    virtual ~MiddleLowProcess_View();
 };
-struct FUN_0092ca00 : FUN_0092c950
+struct MiddleLowProcess_View7 : MiddleLowProcess_View // src: EXE 0x01089bcc (old: FUN_0092ca00)
 {
     char m_data[0xb4];
     M94 m_m94;
-    ~FUN_0092ca00();
+    ~MiddleLowProcess_View7();
 };
-// Destructor for FUN_0092ca00; empty body, base and member destructors run automatically.
+// Destructor for MiddleLowProcess_View7; empty body, base and member destructors run automatically.
 // @fnv 0x0092ca00
+// src: XBOX_RETAIL_PDB 0x826b4c68
 // pdb: MiddleLowProcess::~MiddleLowProcess | MiddleLowProcess.obj | debug, object-file gap fill, medium
-FUN_0092ca00::~FUN_0092ca00()
+MiddleLowProcess_View7::~MiddleLowProcess_View7()
 {}
 
 struct _Dummy_004bc4a0
 {
     void SetAccumulate(bool b);
 };
-struct FUN_00936aa0_shell
+struct MobileObject_View44 // src: XBOX_DEBUG_PDB 0x82ccc728 (old: FUN_00936aa0_shell)
 {
     void MobileObject_SetSoundCallBackSuccess(bool b);
 };
-TESForm* __cdecl _ref_004839c0(int id);
+TESForm* __cdecl TESForm_GetFormByNumericID_2(int id);
 // Looks up a TESForm by id; if it exists and IsEnabled returns true, calls SetAccumulate(true) and FUN_00936aa0(b) on it.
 // @fnv 0x00936ac0
 // src: COMMUNITY 0x00936ac0
@@ -285,14 +286,14 @@ TESForm* __cdecl _ref_004839c0(int id);
 void MobileObject_DialogueConversationCallBack(int apContext, bool abSucceeded)
 {
     int iFormId = apContext;
-    TESForm* p = _ref_004839c0(iFormId);
+    TESForm* p = TESForm_GetFormByNumericID_2(iFormId);
     if (p && ((bool(__thiscall*)(TESForm*))(*(void***)p)[63])(p))
     {
         TESForm* q = p;
         if (q)
         {
             ((_Dummy_004bc4a0*)q)->SetAccumulate(true);
-            ((FUN_00936aa0_shell*)q)->MobileObject_SetSoundCallBackSuccess(abSucceeded);
+            ((MobileObject_View44*)q)->MobileObject_SetSoundCallBackSuccess(abSucceeded);
         }
     }
 }
@@ -302,28 +303,29 @@ struct ListX
     ~ListX();
 };
 // Retained: the shared modifier list does not declare its destructor.
-struct FUN_00937030_Class : public ListX
+struct ModifierList_View3 : public ListX // src: XBOX_RETAIL_PDB 0x826bf1f8 (old: FUN_00937030_Class)
 {
-    ~FUN_00937030_Class();
+    ~ModifierList_View3();
 };
 // @fnv 0x00937030
+// src: XBOX_RETAIL_PDB 0x826bf1f8
 // pdb: ModifierList::~ModifierList | ModifierList.obj | retail, call graph (shared callers), high
-FUN_00937030_Class::~FUN_00937030_Class()
+ModifierList_View3::~ModifierList_View3()
 {
     ((ActorValueModifierList*)this)->DeleteAllModifiers();
 }
 
-struct FUN_0055a2b0_Class
+struct CameraCaster // src: XBOX_RETAIL_PDB 0x82bc4658 (old: FUN_0055a2b0_Class)
 {
-    void __thiscall FUN_006208d0();
+    void __thiscall CameraCaster_Destructor();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
 
-// Calls FUN_006208d0, then deletes this if bit 0 of flags is set, and returns this.
+// Calls CameraCaster_Destructor, then deletes this if bit 0 of flags is set, and returns this.
 // @fnv 0x0093a5a0
-void* __thiscall FUN_0055a2b0_Class::DestroyIfFlagged(unsigned int flags)
+void* __thiscall CameraCaster::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_006208d0();
+    CameraCaster_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -331,11 +333,12 @@ void* __thiscall FUN_0055a2b0_Class::DestroyIfFlagged(unsigned int flags)
 
 // Returns 0 for a null response, otherwise counts the response and its chained GetNext() responses.
 // @fnv 0x009369d0
+// src: XBOX_DEBUG_PDB 0x82ccc5e8
 // pdb: MobileObject::DisplaySubTitleCallback | MobileObject.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TESResponse::GetListCount
 // pdb params: apContext, aiDuration
 // pdb locals: iactorid, pform, pactor
-int __fastcall GetResponseCount(TESResponse* apResponse)
+int __fastcall TESResponse_GetListCount(TESResponse* apResponse)
 {
     if (!apResponse)
         return 0;
@@ -352,7 +355,7 @@ int __fastcall GetResponseCount(TESResponse* apResponse)
     }
 }
 
-struct Node_006815c0
+struct NiPoint3_View231 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node_006815c0)
 {
     void** _ref_006815c0();
 };
@@ -362,7 +365,7 @@ struct Item_00937b50
     int b;
 };
 // Retained: the shared modifier list does not declare its save routine.
-struct FUN_00937b50_cls
+struct ModifierList_View4 // src: XBOX_RETAIL_PDB 0x826be838 (old: FUN_00937b50_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -375,7 +378,7 @@ struct FUN_00937b50_cls
 // pdb: ModifierList::SaveGame | ModifierList.obj | debug, object-file run extension, low
 // pdb params: apSaveGameBuffer
 // pdb locals: icount, plist, iposition, pmod, i
-void FUN_00937b50_cls::ModifierList_SaveGameBGS(BGSSaveFormBuffer* buf)
+void ModifierList_View4::ModifierList_SaveGameBGS(BGSSaveFormBuffer* buf)
 {
     unsigned int uiPos;
     int iCount = 0;
@@ -383,7 +386,7 @@ void FUN_00937b50_cls::ModifierList_SaveGameBGS(BGSSaveFormBuffer* buf)
     BSSimpleList<Item_00937b50*>* node = (BSSimpleList<Item_00937b50*>*)this;
     while (node)
     {
-        Item_00937b50* item = (Item_00937b50*)*((Node_006815c0*)node)->_ref_006815c0();
+        Item_00937b50* item = (Item_00937b50*)*((NiPoint3_View231*)node)->_ref_006815c0();
         if (item)
         {
             buf->SaveData(item, 1, 0);
@@ -394,7 +397,7 @@ void FUN_00937b50_cls::ModifierList_SaveGameBGS(BGSSaveFormBuffer* buf)
     }
     if (m_aiIndexedValues)
     {
-        for (unsigned int i = 0; i < (unsigned int)DAT_011e0750; i++)
+        for (unsigned int i = 0; i < (unsigned int)FastModifierCollection_iFastModifierCount; i++)
         {
             if ((*m_aiIndexedValues)[i])
             {
@@ -404,7 +407,7 @@ void FUN_00937b50_cls::ModifierList_SaveGameBGS(BGSSaveFormBuffer* buf)
             }
         }
     }
-    buf->SaveVariableSizedValue_00865ff0(iCount, uiPos);
+    buf->BGSSaveGameBuffer_SaveVariableSizedValue(iCount, uiPos);
 }
 
 struct FUN_009380e0_shell
@@ -439,7 +442,7 @@ void MarkPlayerBones(TaskQueueInterface* self)
     }
 }
 
-struct FUN_008e56b0_cls
+struct HighProcess_View11 // src: XBOX_RETAIL_PDB 0x82677748 (old: FUN_008e56b0_cls)
 {
     void ClearNode();
 };
@@ -458,7 +461,7 @@ bool __fastcall MobileObject_DetachHavok(Actor* pActor)
     {
         if (((TESResponse*)*(void**)((char*)pActor + 0x68))->GetNext() == 0)
         {
-            ((FUN_008e56b0_cls*)*(void**)((char*)pActor + 0x68))->ClearNode();
+            ((HighProcess_View11*)*(void**)((char*)pActor + 0x68))->ClearNode();
         }
     }
     result = (*(bool(__thiscall*)(Actor*))((*(void***)pActor)[0x2a0 / 4]))(pActor);
@@ -471,11 +474,11 @@ bool __fastcall MobileObject_DetachHavok(Actor* pActor)
     return result;
 }
 
-struct FUN_00cbc510
+struct hkpCharacterStateManager_View4 // src: XBOX_RETAIL_PDB 0x82992f68 (old: FUN_00cbc510)
 {
     int __thiscall Call(int);
 };
-struct FUN_00933810
+struct bhkCharacterController_View40 // src: XBOX_DEBUG_PDB 0x82cc89c8 (old: FUN_00933810)
 {
     int __thiscall Method();
 };
@@ -483,9 +486,9 @@ struct FUN_00933810
 // @fnv 0x00933810
 // pdb: bhkCharacterController::GetCurrentState | MobileObject.obj | debug, call graph, medium
 // pdb locals: char_state
-int FUN_00933810::Method()
+int bhkCharacterController_View40::Method()
 {
-    int result = ((FUN_00cbc510*)*((int*)((char*)this + 0x3ec)))->Call(*(int*)((char*)this + 0x3f0));
+    int result = ((hkpCharacterStateManager_View4*)*((int*)((char*)this + 0x3ec)))->Call(*(int*)((char*)this + 0x3f0));
     return result;
 }
 
@@ -499,7 +502,7 @@ namespace fnv_00935cc0 {
 void MobileObject_SoundFileCallBack(int param_1)
 {
     int form = param_1;
-    TESForm* pForm = _ref_004839c0(form);
+    TESForm* pForm = TESForm_GetFormByNumericID_2(form);
 
     if (pForm != 0)
     {
@@ -542,22 +545,22 @@ void MobileObject_SoundFileCallBack(int param_1)
 }
 }  // namespace fnv_00935cc0
 
-struct FUN_009369a0_shell
+struct ResponseListWrapper_View2 // src: XBOX_DEBUG_PDB 0x82ccc598 (old: FUN_009369a0_shell)
 {
     TESResponse* m_next;
     int ResponseListWrapper_GetListCount();
 };
-// Returns the result of GetResponseCount on m_next, or 0 when m_next is null.
+// Returns the result of TESResponse_GetListCount on m_next, or 0 when m_next is null.
 // @fnv 0x009369a0
 // src: COMMUNITY 0x009369a0
 // pdb: ResponseListWrapper::GetListCount | MobileObject.obj | debug, upstream name already matches, high
-int FUN_009369a0_shell::ResponseListWrapper_GetListCount()
+int ResponseListWrapper_View2::ResponseListWrapper_GetListCount()
 {
-    return m_next ? GetResponseCount(m_next) : 0;
+    return m_next ? TESResponse_GetListCount(m_next) : 0;
 }
 
 extern int DAT_01000000;
-struct FUN_00456630_helper
+struct NiAVObject_View3 // src: XBOX_DEBUG_PDB 0x82531c08 (old: FUN_00456630_helper)
 {
     bool NiAVObject_GetBit(unsigned int);
 };
@@ -569,27 +572,28 @@ struct FUN_00936fb0_shell
 // src: COMMUNITY 0x00936fb0
 void FUN_00936fb0_shell::NiAVObject_GetHighDetail()
 {
-    ((FUN_00456630_helper*)this)->NiAVObject_GetBit((unsigned int)&DAT_01000000);
+    ((NiAVObject_View3*)this)->NiAVObject_GetBit((unsigned int)&DAT_01000000);
 }
 
 // Retained: the shared modifier list does not declare its constructor.
-struct FUN_00937000 : public SL
+struct ModifierList_View2 : public SL // src: XBOX_DEBUG_PDB 0x82cccf78 (old: FUN_00937000)
 {
     unsigned char m_flag;
     int m_uiFilterValue;
 
-    FUN_00937000();
+    ModifierList_View2();
 };
 
 // @fnv 0x00937000
+// src: XBOX_DEBUG_PDB 0x82cccf78
 // pdb: ModifierList::ModifierList | ModifierList.obj | debug, call graph (shared callers), high
-FUN_00937000::FUN_00937000() : SL()
+ModifierList_View2::ModifierList_View2() : SL()
 {
     m_uiFilterValue = 0;
     m_flag = 0;
 }
 
-struct FUN_00986500_shell
+struct CombatGroup_View14 // src: XBOX_RETAIL_PDB 0x82702e18 (old: FUN_00986500_shell)
 {
     void RemoveByTarget(int);
 };
@@ -602,22 +606,22 @@ void Actor::PlayerCharacter_RemoveActorFromPlayercombatList(Actor* apActor)
 {
     if (*(void**)((char*)this + 0xd64) == 0)
         return;
-    ((FUN_00986500_shell*)*(void**)((char*)this + 0xd64))->RemoveByTarget(reinterpret_cast<int>(apActor));
+    ((CombatGroup_View14*)*(void**)((char*)this + 0xd64))->RemoveByTarget(reinterpret_cast<int>(apActor));
 }
 
-struct FUN_0093e840_shell : GameTimerRecord
+struct BSTimer_View3 : GameTimerRecord // src: XBOX_DEBUG_PDB 0x82cd5bc0 (old: FUN_0093e840_shell)
 {
     void BSTimer_RestoreGlobalTimeMultiplierCache();
 };
 // @fnv 0x0093e840
 // src: XBOX_DEBUG_PDB 0x0093e840
 // pdb: BSTimer::RestoreGlobalTimeMultiplierCache | PlayerCharacter.obj | debug, call graph, high
-void FUN_0093e840_shell::BSTimer_RestoreGlobalTimeMultiplierCache()
+void BSTimer_View3::BSTimer_RestoreGlobalTimeMultiplierCache()
 {
     SetGlobalTimeMultiplier(DAT_011ac3a8, false);
 }
 
-struct FUN_00921e00_cls
+struct Animation_View75 // src: XBOX_DEBUG_PDB 0x82cb1e18 (old: FUN_00921e00_cls)
 {
     int unk00;
     int unk04;
@@ -629,7 +633,7 @@ struct FUN_00921e00_cls
 
 // 0x011F426C binds to NiPoint3::ZERO; copy its three position components.
 // @fnv 0x00921e00
-void FUN_00921e00_cls::CopyGlobalPosition()
+void Animation_View75::CopyGlobalPosition()
 {
     m_pos = NiPoint3::ZERO;
 }
@@ -643,14 +647,14 @@ struct VirtualElement
 };
 struct StateObject
 {
-    VirtualElement* FUN_00933810();
+    VirtualElement* bhkCharacterController_GetCurrentState();
 };
 struct OwnerObject
 {
-    StateObject* FUN_009306d0();
+    StateObject* MobileObject_GetCharController_2();
     bool MobileObject_IsInAir();
 };
-// Returns true if the state object obtained from FUN_009306d0 has a virtual element whose v3() equals 2.
+// Returns true if the state object obtained from MobileObject_GetCharController_2 has a virtual element whose v3() equals 2.
 // @fnv 0x009337b0
 // src: XBOX_PDB 0x009337b0
 // pdb: MobileObject::IsInAir | MobileObject.obj | retail, upstream name already matches, high
@@ -659,10 +663,10 @@ bool OwnerObject::MobileObject_IsInAir()
 {
     StateObject* pointer;
     bool result = false;
-    pointer = FUN_009306d0();
-    if (pointer && pointer->FUN_00933810())
+    pointer = MobileObject_GetCharController_2();
+    if (pointer && pointer->bhkCharacterController_GetCurrentState())
     {
-        if (pointer->FUN_00933810()->v3() == 2)
+        if (pointer->bhkCharacterController_GetCurrentState()->v3() == 2)
         {
             result = true;
         }
@@ -813,7 +817,7 @@ struct FUN_00934450_Obj68
     virtual void v137();
     virtual void v138();
     virtual void v139();
-    virtual void v140(int a1, struct FUN_00934450_cls* self);
+    virtual void v140(int a1, struct MobileObject_View41* self);
     virtual void v141();
     virtual void v142();
     virtual void v143();
@@ -822,7 +826,7 @@ struct FUN_00934450_Obj68
 };
 
 // Retained: the shared actor interfaces do not declare FUN_00934450(int, int, int).
-struct FUN_00934450_cls
+struct MobileObject_View41 // src: XBOX_RETAIL_PDB 0x826b8420 (old: FUN_00934450_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -858,15 +862,15 @@ struct FUN_00934450_cls
 // src: COMMUNITY 0x00934450
 // pdb: MobileObject::PutCreatedPackage | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: apPack, abTempPack, abIsaCreatedPackage
-void FUN_00934450_cls::MobileObject_PutCreatedPackage(int apPack, int abTempPack, int abIsaCreatedPackage)
+void MobileObject_View41::MobileObject_PutCreatedPackage(int apPack, int abTempPack, int abIsaCreatedPackage)
 {
     m_68->v140(apPack, this);
     m_68->v145();
 }
 
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 
-void __cdecl SetSequenceProgress(float f, NiControllerManager* mgr, NiControllerSequence* seq);
+void __cdecl Animation_SetLipTime_2(float f, NiControllerManager* mgr, NiControllerSequence* seq);
 
 struct NiAVObj
 {
@@ -1577,16 +1581,16 @@ struct GlobalState
     bool unk7c;
     bool unk7d;
 };
-extern GlobalState* DAT_011e0548;
+extern GlobalState* MobileObject_pTalkingToPlayer; // src: XBOX_RETAIL_PDB 0x8307947c (old: DAT_011e0548)
 
 struct GameSettingF
 {
     float* Float();
 };
 extern GameSettingF DAT_011d32c4;
-extern float DAT_011d951c;
+extern float DialogMenu_fUseTimerNoVoice; // src: XBOX_RETAIL_PDB 0x830721a0 (old: DAT_011d951c)
 
-FormX* __cdecl _ref_004839c0(unsigned int id);
+FormX* __cdecl TESForm_GetFormByNumericID_2(unsigned int id);
 const char* FixedStrings_QTalking();
 
 // @fnv 0x00935d90
@@ -1597,25 +1601,25 @@ const char* FixedStrings_QTalking();
 void MobileObject_ChangeDialogueAnimation(unsigned int apContext, bool abSucceeded)
 {
     unsigned int formID = apContext;
-    FormX* form4 = _ref_004839c0(formID);
+    FormX* form4 = TESForm_GetFormByNumericID_2(formID);
     if (form4 && form4->IsReference())
     {
         RefrForm* ref = (RefrForm*)form4;
-        if (DAT_011e0548)
+        if (MobileObject_pTalkingToPlayer)
         {
-            DAT_011e0548->unk7d = false;
-            DAT_011e0548->unk7c = true;
+            MobileObject_pTalkingToPlayer->unk7d = false;
+            MobileObject_pTalkingToPlayer->unk7c = true;
             if (ref && ref->IsTalkingActivator())
             {
                 Obj3D* obj5 = ref->GetProgressValue();
-                NiControllerManager* mgr_2 = obj5->Get3D()->GetController(&DAT_011f36ac);
+                NiControllerManager* mgr_2 = obj5->Get3D()->GetController(&NiControllerManager_ms_RTTI);
                 if (mgr_2)
                 {
                     NiControllerSequence* seq = mgr_2->NiControllerManager_GetSequenceByName(FixedStrings_QTalking());
                     if (seq)
                     {
-                        SetSequenceProgress(0.0f, mgr_2, seq);
-                        mgr_2->FUN_0047b220(seq, 0.0f);
+                        Animation_SetLipTime_2(0.0f, mgr_2, seq);
+                        mgr_2->NiControllerManager_DeactivateSequence(seq, 0.0f);
                     }
                 }
                 {
@@ -1630,10 +1634,10 @@ void MobileObject_ChangeDialogueAnimation(unsigned int apContext, bool abSucceed
         }
         if (!abSucceeded)
         {
-            DAT_011d951c = *DAT_011d32c4.Float();
+            DialogMenu_fUseTimerNoVoice = *DAT_011d32c4.Float();
         }
     }
-    DAT_011e0548 = 0;
+    MobileObject_pTalkingToPlayer = 0;
 }
 
 namespace fnv_00935ef0 {
@@ -1775,26 +1779,26 @@ struct PlayerVirtual
     virtual void v124();
     virtual unsigned int GetCurrentValue();
 };
-extern PlayerVirtual* g_011dea3c;
+extern PlayerVirtual* crt_pPlayer_View; // src: XBOX_RETAIL_PDB 0x83077e10 (old: g_011dea3c)
 struct GlobalScalar
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern GlobalScalar g_011cd2f4;
-struct FUN_00936ef0_Class
+extern GlobalScalar fAIMaxHeadTrackDistanceFromPC; // src: XBOX_RETAIL_PDB 0x830156d4 (old: g_011cd2f4)
+struct TESObjectREFR_View46 // src: XBOX_DEBUG_PDB 0x82703690 (old: FUN_00936ef0_Class)
 {
     float TESObjectREFR_GetDistanceFromPoint(unsigned int value);
     int Actor_CheckHighDetail();
 };
-// Reads the current value from g_011dea3c, converts it via FUN_00572380, and returns whether the result is at or below the value from g_011cd2f4.FUN_00403e20().
+// Reads the current value from crt_pPlayer_View, converts it via FUN_00572380, and returns whether the result is at or below the value from fAIMaxHeadTrackDistanceFromPC.FUN_00403e20().
 // @fnv 0x00936ef0
 // src: COMMUNITY 0x00936ef0
 // pdb: MobileObject::CheckHighDetail | MobileObject.obj | debug, object-file run extension, low
 // pdb locals: ihigh, fdist
-int FUN_00936ef0_Class::Actor_CheckHighDetail()
+int TESObjectREFR_View46::Actor_CheckHighDetail()
 {
-    float currentValue = TESObjectREFR_GetDistanceFromPoint(g_011dea3c->GetCurrentValue());
-    int bAtOrBelow = currentValue <= *g_011cd2f4.Setting_Float_00403e20();
+    float currentValue = TESObjectREFR_GetDistanceFromPoint(crt_pPlayer_View->GetCurrentValue());
+    int bAtOrBelow = currentValue <= *fAIMaxHeadTrackDistanceFromPC.Setting_Float_2();
     return bAtOrBelow;
 }
 
@@ -1821,19 +1825,19 @@ struct FUN_0066e920_Class
 };
 
 extern int DAT_011e0618[77];
-extern unsigned char DAT_011e074c;
-extern int DAT_011e0750;
+extern unsigned char FastModifierCollection_bInitialized; // src: XBOX_RETAIL_PDB 0x83079638 (confidence: medium) (old: DAT_011e074c)
+extern int FastModifierCollection_iFastModifierCount; // src: XBOX_RETAIL_PDB 0x8307963c (old: DAT_011e0750)
 
 FUN_0066e920_Class* __cdecl ActorValue_GetActorValueInfo(int index);
 
-// If not yet built, maps each of 0x4d objects whose unk44 bit 0 is set to a running count in DAT_011e0618, stores the total in DAT_011e0750 and sets DAT_011e074c.
+// If not yet built, maps each of 0x4d objects whose unk44 bit 0 is set to a running count in DAT_011e0618, stores the total in FastModifierCollection_iFastModifierCount and sets FastModifierCollection_bInitialized.
 // @fnv 0x00937fd0
 // src: XBOX_PDB 0x00937fd0
 // pdb: FastModifierCollection::CheckInitializeMapping | ModifierList.obj | retail, upstream name already matches, high
 // pdb locals: icount, i, pinfo
 void __cdecl FastModifierCollection_CheckInitializeMapping()
 {
-    if (!DAT_011e074c)
+    if (!FastModifierCollection_bInitialized)
     {
         int count = 0;
 
@@ -1852,14 +1856,14 @@ void __cdecl FastModifierCollection_CheckInitializeMapping()
             }
         }
 
-        DAT_011e0750 = count;
-        DAT_011e074c = 1;
+        FastModifierCollection_iFastModifierCount = count;
+        FastModifierCollection_bInitialized = 1;
     }
 }
 
-class FUN_0093a850_cls;
+class PlayerCharacter_View28;
 class FUN_0093a850_shell;
-class FUN_0093a850_cls
+class PlayerCharacter_View28 // src: XBOX_RETAIL_PDB 0x826bf6e0 (old: FUN_0093a850_cls)
 {
   public:
     virtual void v0();
@@ -2263,7 +2267,7 @@ class FUN_0093a850_shell
     virtual void v99();
     virtual void v100(int a, float f);
 };
-FUN_0093a850_shell* __fastcall FUN_004181e0(FUN_0093a850_cls* self);
+FUN_0093a850_shell* __fastcall FUN_004181e0(PlayerCharacter_View28* self);
 void __cdecl Interface_UpdateActorValue(int aeWhich);
 
 // Reads a bool via v291; if set calls v292 with the float, otherwise forwards to the shell's v100, then calls FUN_00704e10 and FUN_008808f0.
@@ -2272,7 +2276,7 @@ void __cdecl Interface_UpdateActorValue(int aeWhich);
 // pdb: PlayerCharacter::SetActorBaseValue | PlayerCharacter.obj | debug, object-file gap fill, medium
 // pdb params: aiWhich, afValue
 // pdb locals: foverride, boverride
-void FUN_0093a850_cls::PlayerCharacter_SetActorBaseValueF(int a1, float f)
+void PlayerCharacter_View28::PlayerCharacter_SetActorBaseValueF(int a1, float f)
 {
     bool b = false;
     float r = v291(a1, &b);
@@ -2295,7 +2299,7 @@ extern signed char g_c5920Minute;
 extern unsigned int g_u5920Day;
 extern float g_f5920GameTime;
 
-class F5920ExtraDataList
+class ExtraDataList_View102 // src: XBOX_RETAIL_PDB 0x8227c510 (old: F5920ExtraDataList)
 {
   public:
     void AddRecord(void* apInfo);
@@ -2336,7 +2340,7 @@ class F5920Ref
 
     bool HasProxy() const;
     F5920Ref* GetProxy();
-    F5920ExtraDataList* GetExtraData();
+    ExtraDataList_View102* GetExtraData();
 
     void LoadRecord(void* pvLoadBuffer);
 };
@@ -2359,10 +2363,10 @@ void F5920Ref::LoadRecord(void* pvLoadBuffer)
 
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
-struct Vec122
+struct NiPoint3_View257 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Vec122)
 {
     float x, y, z;
-    Vec122();  //0x6815c0
+    NiPoint3_View257();  //0x6815c0
 };
 struct List122
 {
@@ -3483,7 +3487,7 @@ struct Controller122
     void bhkCharacterController_SetCollisionGroup(int);
     void bhkCharacterController_GetCollisionFilter(int&);
 };
-struct FUN_00938180 : PlayerConstructionBase
+struct PlayerCharacter_View : PlayerConstructionBase // src: XBOX_DEBUG_PDB 0x8267b938 (old: FUN_00938180)
 {
     List122 f5e4;
     int f5ec;
@@ -3609,7 +3613,7 @@ struct FUN_00938180 : PlayerConstructionBase
     bool f79d;
     char unk79e;
     char unk79f;
-    Vec122 f7a0;
+    NiPoint3_View257 f7a0;
     int f7ac;
     int f7b0;
     int f7b4;
@@ -3626,7 +3630,7 @@ struct FUN_00938180 : PlayerConstructionBase
     int f7dc;
     float f7e0;
     float f7e4;
-    Vec122 f7e8;
+    NiPoint3_View257 f7e8;
     int f7f4;
     Handle122 f7f8;
     Handle122 f804[6];
@@ -3643,7 +3647,7 @@ struct FUN_00938180 : PlayerConstructionBase
     List122 fad4;
     List122 fadc[74];
     int fd2c;
-    Vec122 fd30;
+    NiPoint3_View257 fd30;
     Smart122 fd3c;
     bool fd40;
     char unkd41;
@@ -3657,14 +3661,14 @@ struct FUN_00938180 : PlayerConstructionBase
     char unkd55;
     char unkd56;
     char unkd57;
-    Vec122 fd58;
+    NiPoint3_View257 fd58;
     int fd64;
     int fd68;
     float fd6c;
     float fd70;
     int fd74[24];
-    Vec122 fdd4;
-    Vec122 fde0;
+    NiPoint3_View257 fdd4;
+    NiPoint3_View257 fde0;
     Smart122 fdec;
     bool fdf0;
     bool fdf1;
@@ -3698,24 +3702,24 @@ struct FUN_00938180 : PlayerConstructionBase
     char unke3b;
     Membere3c fe3c;
     int fe4c;
-    FUN_00938180();
-    virtual ~FUN_00938180();
-    void FUN_00484ab0(int);
+    PlayerCharacter_View();
+    virtual ~PlayerCharacter_View();
+    void TESForm_SetInitialized(int);
     void PlayerCharacter_SetHasScriptNotDisabledFastTravel(int);
-    int FUN_00931850();
+    int MobileObject_GetProcessLevel();
     void MobileObject_InitHavok();
-    Controller122* FUN_009306d0();
+    Controller122* MobileObject_GetCharController_2();
     void FUN_004534f0(int);
     float PlayerCharacter_SetFOV(float);
     void SetField688(int);
-    void FUN_00851d10();
-    void FUN_0093a5f0(int);
+    void PlayerCharacter_ResetLastPlayingTimeUpdate();
+    void PlayerCharacter_SetAIControlledToPosition(int);
     void PlayerCharacter_SetAIControlledFromPos(int);
     void PlayerCharacter_SetHardcore(int, int);
     void PlayerCharacter_ResetInsufficientChargeMessage();
     int FUN_0044ddc0();
     void FUN_00403550(int);
-    void ResetMover();
+    void CreateActorMover();
     void TESObjectREFR_SetEncounterZone(void*);
     void PlayerCharacter_SetMegatonDestroyed(int);
     void PlayerCharacter_ResetRockItAmmoWeight(int);
@@ -3734,13 +3738,13 @@ struct FloatOptionWriter : Setting
 };
 struct Global122
 {
-    void ProcessLists_RemoveReference(FUN_00938180*, int);
+    void ProcessLists_RemoveReference(PlayerCharacter_View*, int);
 };
-extern Global122 DAT_011e0e80;
-extern Setting DAT_011ccf2c, DAT_011e0934, DAT_011e0b4c, DAT_01203150, DAT_011e0940, DAT_011e087c, DAT_011cd8f0,
-    DAT_0120315c, DAT_011cda58, DAT_01203168;
-extern Vec122 DAT_011f426c, DAT_011e0808;
-extern float DAT_011e0b5c, DAT_011e0768;
+extern Global122 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
+extern Setting fVanityModeWheelDefault, fCameraCasterSize, bAlwaysRunByDefault, BSSceneGraph_fDefaultFOV, iDifficulty, iKillCamera, DAT_011cd8f0,
+    BSSceneGraph_fDefaultWorldFOV, fOverShoulderFOV, BSSceneGraph_fDefault1stPersonFOV;
+extern NiPoint3_View257 DAT_011f426c, chaseCameraPos; // src: XBOX_RETAIL_PDB 0x83079748 (confidence: medium) (old: DAT_011e0808)
+extern float DAT_011e0b5c, fChaseDistance; // src: XBOX_RETAIL_PDB 0x830796bc (confidence: medium) (old: DAT_011e0768)
 extern bool DAT_011e07c3;
 extern Allocated122* DAT_011e0774;
 extern Allocated122* DAT_011e0760;
@@ -3756,17 +3760,18 @@ void* GetTime64(int);
 void* BGSEncounterZone_GetNoZone();
 void* ourMemset(void*, int, unsigned int);
 // @fnv 0x00938180
+// src: XBOX_DEBUG_PDB 0x82ccec80
 // pdb: PlayerCharacter::PlayerCharacter | PlayerCharacter.obj | debug, call graph, high
 // pdb locals: phighProcess, iflags, tempMemContext, iNumHotKeys, pcon, i, icolFilter, igroup
-FUN_00938180::FUN_00938180() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f864(0), f868(0), fd3c(0), fdec(0)
+PlayerCharacter_View::PlayerCharacter_View() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f864(0), f868(0), fd3c(0), fdec(0)
 {
     Profile122 profile4(0x34, 1, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\PlayerCharacter.cpp", 0x2c7);
-    FUN_00484ab0(0);
+    TESForm_SetInitialized(0);
     fdd4 = DAT_011f426c;
     fde0 = DAT_011f426c;
     InitGunWobble();
     InitCameraShake();
-    DAT_011e0b5c = *DAT_011ccf2c.Setting_Float_00403e20();
+    DAT_011e0b5c = *fVanityModeWheelDefault.Setting_Float_2();
     f79a = 0;
     for (int i = 0; i < 77; i++)
     {
@@ -3803,15 +3808,15 @@ FUN_00938180::FUN_00938180() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f
     f205 = 1;
     Process122* process39 = new NewProcess122;
     process39->v4(f68);
-    DAT_011e0e80.ProcessLists_RemoveReference(this, FUN_00931850());
+    ReferenceProcessLists.ProcessLists_RemoveReference(this, MobileObject_GetProcessLevel());
     delete f68;
     f68 = process39;
-    DAT_011e0e80.ProcessLists_RemoveReference(this, FUN_00931850());
+    ReferenceProcessLists.ProcessLists_RemoveReference(this, MobileObject_GetProcessLevel());
     SetField18c(0);
     PlayerCharacter_SetDesiredTarget(0);
     f210 = new List122;
     MobileObject_InitHavok();
-    Controller122* controller10 = FUN_009306d0();
+    Controller122* controller10 = MobileObject_GetCharController_2();
     if (controller10)
     {
         controller10->bhkCharacterController_SetPriority(1000);
@@ -3820,7 +3825,7 @@ FUN_00938180::FUN_00938180() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f
         controller10->bhkCharacterController_SetCollisionGroup(mode4);
         int unknown10;
         controller10->bhkCharacterController_GetCollisionFilter(unknown10);
-        f21c = new Member21c(*DAT_011e0934.Setting_Float_00403e20(), mode4);
+        f21c = new Member21c(*fCameraCasterSize.Setting_Float_2(), mode4);
     }
     else
         f21c = 0;
@@ -3833,9 +3838,9 @@ FUN_00938180::FUN_00938180() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f
     f64e = 0;
     f64f = 0;
     f650 = 0;
-    f651 = *DAT_011e0b4c.FUN_00408d60();
+    f651 = *bAlwaysRunByDefault.Setting_Bool();
     f652 = 0;
-    PlayerCharacter_SetFOV(*DAT_01203150.Setting_Float_00403e20());
+    PlayerCharacter_SetFOV(*BSSceneGraph_fDefaultFOV.Setting_Float_2());
     f68c = 0;
     f690 = 0;
     f694.FUN_0066b0d0(0);
@@ -3843,8 +3848,8 @@ FUN_00938180::FUN_00938180() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f
     f69c.FUN_0066b0d0(0);
     f6a0 = 0;
     f6a0 = 0;
-    DAT_011e0808 = DAT_011f426c;
-    DAT_011e0768 = 0.f;
+    chaseCameraPos = DAT_011f426c;
+    fChaseDistance = 0.f;
     DAT_011e07c3 = 0;
     f6cc = 0;
     f680 = 0;
@@ -3874,11 +3879,11 @@ FUN_00938180::FUN_00938180() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f
     f644 = 0.f;
     f788 = 0;
     f790 = 0;
-    FUN_00851d10();
+    PlayerCharacter_ResetLastPlayingTimeUpdate();
     for (int j = 0; j < 5; j++)
         f744[j] = 0;
     f794 = GetTime64(0);
-    FUN_0093a5f0(0);
+    PlayerCharacter_SetAIControlledToPosition(0);
     PlayerCharacter_SetAIControlledFromPos(0);
     f79c = 0;
     f79d = 0;
@@ -3897,8 +3902,8 @@ FUN_00938180::FUN_00938180() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f
     f630 = 0;
     PlayerCharacter_SetHardcore(0, 0);
     fe38 = 1;
-    f7b8 = *DAT_011e0940.Setting_Int();
-    f7c0 = *DAT_011e087c.Setting_Int();
+    f7b8 = *iDifficulty.Setting_Int();
+    f7c0 = *iKillCamera.Setting_Int();
     f6a4 = 0;
     f7c4 = 0;
     f7c5 = 0;
@@ -3923,11 +3928,11 @@ FUN_00938180::FUN_00938180() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f
     int flags24 = FUN_0044ddc0();
     flags24 |= 0x400;
     FUN_00403550(flags24);
-    f670 = *DAT_0120315c.Setting_Float_00403e20();
-    f678 = *DAT_011cda58.Setting_Float_00403e20();
-    f674 = *DAT_01203168.Setting_Float_00403e20();
+    f670 = *BSSceneGraph_fDefaultWorldFOV.Setting_Float_2();
+    f678 = *fOverShoulderFOV.Setting_Float_2();
+    f674 = *BSSceneGraph_fDefault1stPersonFOV.Setting_Float_2();
     f68->v6e0(0);
-    ResetMover();
+    CreateActorMover();
     f730 = 0.f;
     f228 = 0;
     f22c = -1.f;
@@ -3990,7 +3995,7 @@ FUN_00938180::FUN_00938180() : f634(0), f694(0), f69c(0), f764(1), f854(0x25), f
     fe4c = 0;
 }
 
-class GlobalObject_006815c0
+class NiPoint3_View217 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: GlobalObject_006815c0)
 {
   public:
     int unk00;
@@ -3998,11 +4003,11 @@ class GlobalObject_006815c0
     int unk08;
 };
 
-extern GlobalObject_006815c0 g_011e05e0;
+extern NiPoint3_View217 g_011e05e0;
 
-struct FUN_00933700_Target
+struct BSBound_View4 // src: XBOX_DEBUG_PDB 0x8266ca10 (old: FUN_00933700_Target)
 {
-    void BSBound_GetBoundMax(GlobalObject_006815c0* arPoint);
+    void BSBound_GetBoundMax(NiPoint3_View217* arPoint);
 };
 
 struct FUN_00933700_Obj68
@@ -4390,7 +4395,7 @@ struct FUN_00933700_Obj68
     virtual void* v17c();
 };
 
-struct FUN_00933700_cls
+struct MobileObject_View12 // src: XBOX_RETAIL_PDB 0x826b7fa8 (old: FUN_00933700_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -4419,19 +4424,19 @@ struct FUN_00933700_cls
     unsigned int unk60;
     unsigned int unk64;
     FUN_00933700_Obj68* m_68;
-    void TESObjectREFR_GetMaxBounds(GlobalObject_006815c0* apObj);
-    GlobalObject_006815c0* GetGlobalObject(GlobalObject_006815c0* out);
+    void TESObjectREFR_GetMaxBounds(NiPoint3_View217* apObj);
+    NiPoint3_View217* GetGlobalObject(NiPoint3_View217* out);
 };
 
 // If m_68 and its v17c() are non-null, calls FUN_0050ea50 on the result and copies g_011e05e0 to out; otherwise calls FUN_0056fba0(out).
 // @fnv 0x00933700
 // pdb: MobileObject::GetBoundMax | MobileObject.obj | retail, vtable slot, high
 // pdb locals: pbsBound
-GlobalObject_006815c0* FUN_00933700_cls::GetGlobalObject(GlobalObject_006815c0* out)
+NiPoint3_View217* MobileObject_View12::GetGlobalObject(NiPoint3_View217* out)
 {
     if (m_68 != 0 && m_68->v17c() != 0)
     {
-        FUN_00933700_Target* target = (FUN_00933700_Target*)m_68->v17c();
+        BSBound_View4* target = (BSBound_View4*)m_68->v17c();
         target->BSBound_GetBoundMax(&g_011e05e0);
         *out = g_011e05e0;
         return out;
@@ -4515,13 +4520,14 @@ struct FUN_004bc4a0_obj
 
 // Looks up a form by formID, and if found and its s63 check passes, sets its accumulate mode to 3.
 // @fnv 0x00935f00
+// src: XBOX_RETAIL_PDB 0x826b8ad8
 // pdb: MobileObject::DisplaySubTitleCallback | MobileObject.obj | debug, object-file run extension, low
 // pdb params: apContext, aiDuration
 // pdb locals: iactorid, pform, pactor
-void __cdecl SetFormAccumulate(int formID)
+void __cdecl MobileObject_DisplaySubTitleCallback(int formID)
 {
     int id = formID;
-    FUN_00935f00_form* pForm2 = reinterpret_cast<FUN_00935f00_form*>(_ref_004839c0(id));
+    FUN_00935f00_form* pForm2 = reinterpret_cast<FUN_00935f00_form*>(TESForm_GetFormByNumericID_2(id));
     if (pForm2 != 0 && pForm2->s63())
     {
         FUN_004bc4a0_obj* pObj = reinterpret_cast<FUN_004bc4a0_obj*>(pForm2);
@@ -4680,9 +4686,9 @@ struct xCharacter : xB0, xB1, xB2, xB3, xB4, xB5
     int m_pad3[233];
 };
 
-struct FUN_009398d0 : xCharacter
+struct PlayerCharacter_View2 : xCharacter // src: XBOX_RETAIL_PDB 0x826c3578 (old: FUN_009398d0)
 {
-    ~FUN_009398d0();
+    ~PlayerCharacter_View2();
     void F947d10();
     void F948050();
     void F950c20(int);
@@ -4756,7 +4762,7 @@ struct FUN_009398d0 : xCharacter
 
 // Destroys the character by releasing owned lists, auxiliary objects, sounds, and global pick state.
 // @fnv 0x009398d0
-FUN_009398d0::~FUN_009398d0()
+PlayerCharacter_View2::~PlayerCharacter_View2()
 {
     xList* NODE;
     int iIndex;
@@ -4904,11 +4910,11 @@ struct MPt
     float Dot(const MPt&) const;
     void Unitize();
     float FUN_00457990();
-    float FUN_004a7290() const;
-    void Unitize_004a0c10();
+    float NiPoint3_SqrLength() const;
+    void NiPoint3_Unitize_2();
     MPt& operator+=(const MPt&);
     MPt operator+(const MPt&) const;
-    MPt& ComputeValue_00524c40();
+    MPt& NiTransform_OperatorMultiply();
 };
 struct __declspec(align(16)) MVec4
 {
@@ -4918,8 +4924,8 @@ struct __declspec(align(16)) MVec4
 struct MSetting
 {
     int* Setting_Int();
-    float* Setting_Float_00403e20();
-    unsigned char* FUN_00408d60();
+    float* Setting_Float_2();
+    unsigned char* Setting_Bool();
 };
 struct VSlotRoot
 {
@@ -4952,11 +4958,11 @@ struct TickGlobals
 struct TickAnimGroup
 {
     bool TESAnimGroup_IsJumpingLandAnim();
-    int FUN_005f2420();
+    int TESAnimGroup_GetType();
 };
 struct TickSequence
 {
-    TickAnimGroup* FUN_0048f7f0();
+    TickAnimGroup* BSAnimGroupSequence_GetAnimGroup();
 };
 struct TickAnimation
 {
@@ -4982,7 +4988,7 @@ struct TickWeapon
         bool BGSAmmoForm_IsRockItLauncher();
     } unka4;
     bool IsFlagSet() const;
-    bool FUN_004ad030();
+    bool TESObjectWEAP_HasModScope();
     void* TESObjectWEAP_GetCurrentAmmo(TickPlayer*);
     unsigned char GetByteAt102();
     bool TESObjectWEAP_IsMeleeWeapon();
@@ -5048,13 +5054,13 @@ struct TickRef : VSlot<RV5, 0>
 {
     bool TESObjectREFR_Activate(TickPlayer*, bool, void*, int);
     bool TESObjectREFR_IsFurniture();
-    TickProc* FUN_008d8520();
-    int GetExtraDataShort();
+    TickProc* BSShaderNoLightingProperty_GetBaseTexture();
+    int TESObjectREFR_GetCount();
     TickCell* FUN_008d6f30();
     bool Actor_IsPointDeepUnderWater(MPt*, TickCell*, float);
     TickExtraActivate* TESObjectREFR_GetLock();
     bool TESObjectREFR_GetInaccessible();
-    int FUN_00401170();
+    int TESForm_GetFormType();
     void* BGSSaveFormBuffer_GetForm();
 };
 struct TickController
@@ -5062,7 +5068,7 @@ struct TickController
     bool HasFlag20000();
     bool HasFlag400();
     int bhkCharacterController_GetState();
-    void SetPosition_005620e0(MPt*);
+    void bhkCharacterController_SetPosition_2(MPt*);
     void bhkCharacterProxy_SetLinearVelocity(void*);
 };
 struct TickSky
@@ -5073,15 +5079,15 @@ struct TickSky
 };
 struct TickCell
 {
-    bool FUN_00425fd0();
-    void UpdateRefPlacement(TickPlayer*, int, int);
+    bool TESObjectCELL_GetInterior();
+    void TESObjectCELL_TestObjectAgainstMultibounds(TickPlayer*, int, int);
     int TESObjectCELL_GetMusicType(int);
     bool TESObjectCELL_GetCantWaitHere();
     TickRefList* GetRefList_009604f0();
 };
 struct TickTES
 {
-    TickSky* FUN_008d8520();
+    TickSky* BSShaderNoLightingProperty_GetBaseTexture();
     void TES_ShowLoadingAreaMessage(const char*);
 };
 struct TickData
@@ -5104,11 +5110,11 @@ struct TickAudio
     void BSAudio_SetMasterSecondaryVolume(float);
     BSSoundHandle BSAudio_GetSoundHandleByEditorName(const char*, int);
     BSSoundHandle BSAudio_GetSoundHandleByFilename(const char*, int, struct TickSoundForm*);
-    BSSoundHandle GetSoundHandleByFormID_00ad73b0(unsigned int, unsigned int);
+    BSSoundHandle BSAudio_GetSoundHandleByNumericID(unsigned int, unsigned int);
 };
 struct TickTime
 {
-    void FUN_00aa4db0(float, bool);
+    void BSTimer_SetGlobalTimeMultiplier(float, bool);
     void BSTimer_RestoreGlobalTimeMultiplierCache();
     float FUN_0084d030();
 };
@@ -5138,15 +5144,15 @@ struct TickSave
     bool FUN_008512f0();
     bool IsField5Set();
     bool LoadQuickSave();
-    void Quicksave_008509a0();
+    void BGSSaveLoadManager_Quicksave();
 };
 struct TickStringSetting
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 struct TickShadow
 {
-    void FUN_00b5d9f0(void*, bool);
+    void TaskQueueInterface_QueueObjectUpdate_2(void*, bool);
 };
 struct TickSoundForm
 {
@@ -5177,7 +5183,7 @@ struct TickMatrix
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     TickMatrix();
     void NiMatrix3_GetCol(int, MPt*);
-    void FUN_00524ac0(float);
+    void NiMatrix3_MakeXRotation(float);
 };
 struct TickSceneNode
 {
@@ -5199,7 +5205,7 @@ struct TickMagicTarget
 };
 struct TickExtraActivate
 {
-    int FUN_004309e0(TickRef*);
+    int REFR_LOCK_GetLockLevel(TickRef*);
 };
 struct TickFlagSetting
 {
@@ -5217,7 +5223,7 @@ struct TickAction
 struct TickLoader
 {
     bool ModelLoader_IsFileQueuedForCell(TickCell*);
-    void UpdateRelationStates(TickCell*);
+    void ModelLoader_UpdateQueuedReferencePriorities(TickCell*);
 };
 struct TickIO
 {
@@ -5226,7 +5232,7 @@ struct TickIO
 struct TickMenu
 {
     bool QReadyToLevelUp();
-    void LevelUpPlayer();
+    void CharacterProgression_BeginLevelUp();
 };
 struct TickPending
 {
@@ -5244,7 +5250,7 @@ struct TickRefList
 
 struct TickSoundID
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
 };
 struct PV0 : VSlot<VSlotRoot, 53>
 {
@@ -5998,8 +6004,8 @@ struct TickPlayer : VSlot<AV17, 0>
     void PlayerCharacter_Update(float);
     void PlayerCharacter_SetFirstPerson(bool);
     bool PlayerCharacter_Is3rdPerson();
-    TickAnimation* FUN_00950a60(bool);
-    void FUN_0093e770(int, bool);
+    TickAnimation* PlayerCharacter_GetAnimation_2(bool);
+    void VATS_Update_2(int, bool);
     float GetFieldE28();
     void SetFieldE28(float);
     void TESObjectREFR_AttachWeapon(int);
@@ -6015,46 +6021,46 @@ struct TickPlayer : VSlot<AV17, 0>
     int PlayerCharacter_GetPlayerAction(int);
     void PlayerCharacter_SpotterEffectNearbyEnemies();
     void PlayerCharacter_ShaderNearbyItems();
-    void RemoveExpiredItems();
+    void PlayerCharacter_UpdatePlayerActions();
     bool PlayerCharacter_IsHardcore();
     void PlayerCharacter_UpdateHardcoreMode();
-    TickProc* FUN_008d8520();
+    TickProc* BSShaderNoLightingProperty_GetBaseTexture();
     bool PlayerCharacter_IsStandingOnFurniture();
-    TickController* FUN_009306d0();
+    TickController* MobileObject_GetCharController_2();
     void PlayerCharacter_CheckGetAwayFromGuards();
     void PlayerCharacter_ReturnToLastKnownGoodPosition(bool);
     TickRef* GetField688();
     void SetField688(int);
-    unsigned int GetVtbl20Result();
-    bool FUN_004997b0();
+    unsigned int Actor_GetMoveMode();
+    bool Actor_IsSneaking();
     bool IsMoving_004938e0();
-    bool IsSwimming_005a2030();
+    bool Actor_IsSwimming();
     bool PlayerCharacter_UpdateHeadingAndLooking(float, int, unsigned short*, bool);
     void PlayerCharacter_ForcePhysicsGrabDrop();
     void PlayerCharacter_ForceGrenadeHold();
     void UpdateFaceAnimation(float);
     void Actor_UpdateAnimationMovement(TickAnimation*, float);
     void PlayerCharacter_UpdateCamera(bool, bool);
-    int GetAnimAction_008a7570();
+    int Actor_GetAnimAction();
     void PlayerCharacter_ForceTemp3rdPerson(bool);
     bool PlayerCharacter_GetUnderAIControl();
-    bool FUN_005a03f0(unsigned int);
+    bool PlayerCharacter_GetControlsDisabled_2(unsigned int);
     void PlayerCharacter_Show1stPerson(bool);
     unsigned char PlayerCharacter_GetAIControlledFromPos();
     void PlayerCharacter_SetAIControlledFromPos(bool);
-    void FUN_0093a5f0(bool);
+    void PlayerCharacter_SetAIControlledToPosition(bool);
     void Actor_GetOutofFurnitureQuick();
     unsigned char GetByteAt798();
     void Actor_Process(float);
     int GameSettingCollection_File();
     void Actor_PickAnimations(float, float);
-    void FUN_008c3c40(int, int);
+    void Actor_UpdateMagic(int, int);
     bool PlayerCharacter_IsPipboyActive();
     bool PlayerCharacter_GetTempPerson();
     unsigned char GetByteAtOffset681();
     TickContext* BSFile_GetDevice();
     void PlayerCharacter_ModPlayerGreetTimer();
-    void UpdatePlayerStateIfActive();
+    void PlayerCharacter_CheckPlayerGreetFlag();
     bool IsWeaponDrawn();
     void PlayerCharacter_AmmoSwapHelper(bool, bool);
     bool Actor_CanMove();
@@ -6065,12 +6071,12 @@ struct TickPlayer : VSlot<AV17, 0>
     bool Actor_IsUnConscious();
     void SetActiveState(int, int, int);
     bool Actor_SetBlock(bool);
-    MPt* FUN_00436aa0();
-    bool FUN_0050d4a0();
+    MPt* ExtraTalkingActor_Constructor();
+    bool TESForm_GetNoCollision();
     bool PlayerCharacter_UpdateDropSpring(float);
     void PlayerCharacter_HavokActivateDroppedReference();
     float Actor_GetCurrentSpeed();
-    float FUN_00931d70();
+    float MobileObject_GetLooking();
     void SetWalkRunFlagDirty();
     void PlayerCharacter_UpdateTemp3rdPerson();
     void PlayerCharacter_UpdateTemp1stPerson();
@@ -6078,15 +6084,15 @@ struct TickPlayer : VSlot<AV17, 0>
     bool Actor_IsJumping();
     bool GetBlocked();
     void Actor_SetAnimAction(int, int);
-    void SetAnimationGroupFromFlags(unsigned char);
-    unsigned char FUN_005a03d0();
-    bool HasActorsByPackage();
+    void Actor_Dodge(unsigned char);
+    unsigned char PlayerCharacter_GetControlsDisabled();
+    bool PlayerCharacter_IsAlarmForPlayerCharactaer();
     bool Actor_IsPointDeepUnderWater(MPt*, TickCell*, float);
     unsigned char TESObjectREFR_GetInterior();
     unsigned char GetByteAt66E();
     bool PlayerCharacter_IsSleeping();
     void PlayerCharacter_PlayerSleep();
-    void FUN_00693ef0(bool);
+    void NavMeshInfo_SetDisabled(bool);
     void PlayerCharacter_CheckBorderRegion();
     bool PlayerCharacter_IsVanityMode();
     void PlayerCharacter_StopVanityMode();
@@ -6105,97 +6111,97 @@ struct TickPlayer : VSlot<AV17, 0>
     void Actor_EquipObject(void*, int, int, bool, bool, bool);
     void PlayerCharacter_UpdateAutoAimActor();
 };
-extern TickGlobals* DAT_011dea0c;
-extern TickPlayer* DAT_011dea3c;
-extern TickVATS DAT_011f2250;
+extern TickGlobals* appMain; // src: XBOX_RETAIL_PDB 0x83077ddc (old: DAT_011dea0c)
+extern TickPlayer* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern TickVATS pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 extern float xfAlarmTimer;
-extern bool DAT_011f21d0, DAT_011f21d1;
+extern bool DAT_011f21d0, bVATSReturnPlayerTo1stPerson; // src: XBOX_RETAIL_PDB 0x8308ac05 (confidence: medium) (old: DAT_011f21d1)
 extern BSSoundHandle DAT_011f6df0;
-extern MSetting DAT_011ca7c0, DAT_011d0fa8, DAT_011cdde0, DAT_011d0658, DAT_011d0b08;
+extern MSetting fVATSCameraEffectVolume, DAT_011d0fa8, iSoundLevelLoud, DAT_011d0658, DAT_011d0b08; // src: XBOX_RETAIL_PDB 0x83004930 (old: DAT_011ca7c0)
 extern const float DAT_01017870, DAT_0108b084, DAT_010162c0, DAT_01017868, DAT_01012054;
 extern const char DAT_0108b088[], DAT_0108b078[], DAT_0108a8e0[];
-extern TickTime DAT_011f6394;
-extern TickTES* DAT_011dea10;
-extern TickData* DAT_011c3f2c;
-extern int DAT_011e077c;
+extern TickTime appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
+extern TickTES* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
+extern TickData* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+extern int iActorsDismemberedThisFrame; // src: XBOX_RETAIL_PDB 0x830796d0 (confidence: medium) (old: DAT_011e077c)
 TickAudio* BSAudio_QInstance();
-extern "C" void* FUN_00483a00(const char*);
-extern "C" void FUN_005299a0(void*, float, void*);
-extern "C" void FUN_00529c90(void*);
-extern "C" float FUN_00716440();
+extern "C" void* TESForm_GetFormByEditorID(const char*);
+extern "C" void ImageSpaceModifierInstanceForm_Trigger(void*, float, void*);
+extern "C" void ImageSpaceModifierInstanceForm_Stop(void*);
+extern "C" float BSTimer_QGlobalTimeMultiplier();
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void*);
 extern "C" void HUDMainMenu_SetTargetType(void*, bool);
 extern "C" TickScene* Main_GetWorldSceneGraph();
-extern "C" void FUN_005e58f0(int, ...);
+extern "C" void BGSEntryPoint_HandleEntryPoint(int, ...);
 extern "C" int Interface_GetDetectionLevel();
-extern bool DAT_011e07b8, DAT_011e07c1;
-extern TickRef* DAT_011e0788;
+extern bool bVanityMode, DAT_011e07c1; // src: XBOX_RETAIL_PDB 0x8307970c (old: DAT_011e07b8)
+extern TickRef* pCurrentWater; // src: XBOX_RETAIL_PDB 0x830796dc (old: DAT_011e0788)
 extern float DAT_011e0798;
 extern double DAT_01015a38;
 extern float DAT_011a3b34, DAT_011a3b3c, DAT_011a3b40;
 extern bool DAT_011e07c0;
-extern TickSave* DAT_011de134;
-extern MSetting DAT_011cd62c, DAT_011cd5c8;
-extern TickStringSetting DAT_011d4528, DAT_011d400c, DAT_011d4b40;
+extern TickSave* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
+extern MSetting DAT_011cd62c, fDrinkRepeatRate; // src: XBOX_RETAIL_PDB 0x830151e8 (old: DAT_011cd5c8)
+extern TickStringSetting sMiscPlayerDeadMenuOption, sMiscPlayerDeadLoadOption, sMiscPlayerDeadMessage; // src: XBOX_RETAIL_PDB 0x8301d07c (old: DAT_011d4528)
 extern char DAT_011a28e0, DAT_011841cc;
 extern "C" void Interface_SetGunScopeVisible(int);
 void StartMenu_ChooseMainMenu();
 void PlayerCharacter_DeathMenu();
 extern "C" void Interface_CreateMessageMenu(const char*, int, int, void (*)(), int, int, float, float, const char*, const char*, int);
-extern "C" TickShadow* FUN_00450b80(int);
+extern "C" TickShadow* BSShaderManager_GetShadowSceneNode(int);
 extern "C" bool Interface_IsInMenuMode();
 extern "C" TickRef* FUN_00703350();
 extern "C" void* FUN_00ec43fb(void*, int, void*, void*, int);
 extern "C" void Interface_SetInfoForRef(int, int, int);
-extern "C" bool BuildActionMenu(TickList*, TickRef*);
+extern "C" bool MessageMenu_AddMessageToQueue_2(TickList*, TickRef*);
 extern "C" TickSoundForm* FalloutAudio_GetNoActivationSound();
 extern "C" int InterfaceManager_CheckMenuButton(int, int);
 extern "C" bool Interface_IsPipboyOpening();
 extern "C" bool InterfaceManager_Has360Controller();
 extern "C" int FUN_00ec7d40(int);
-extern MSetting DAT_011cd158, DAT_011cdfcc, DAT_011e0964;
+extern MSetting fPlayerAmmoSwapTimer, DAT_011cdfcc, fPlayerCharacterTurnMult; // src: XBOX_RETAIL_PDB 0x83015a88 (old: DAT_011cd158)
 extern float DAT_011e07e0;
 extern bool DAT_011e0bc1;
 extern const char DAT_0108b064[], DAT_0108b050[];
 extern const double DAT_01016ff0, DAT_0108b048;
 extern const float DAT_01016088;
-extern MSetting DAT_011e0b94, DAT_011d097c, DAT_011e0b78;
+extern MSetting fForwardBias, DAT_011d097c, fMaxAnalogWalkSpeed; // src: XBOX_RETAIL_PDB 0x8302b604 (old: DAT_011e0b94)
 extern const double DAT_0107d1b8, DAT_010217d8, DAT_01066808;
 extern const float DAT_01030ff0, DAT_01018238, DAT_01053154, DAT_0101e2bc, DAT_0108b044;
-extern "C" float FUN_00408840(float);
+extern "C" float crt_fabs(float);
 extern "C" float LinearInterpolate(float, float, float, float, float);
-extern "C" MPt NiPoint3_TransformByMatrix3(const MPt&, const TickMatrix*);
-extern bool DAT_011e07aa, DAT_011e07b9;
+extern "C" MPt OperatorMultiply_2(const MPt&, const TickMatrix*);
+extern bool DAT_011e07aa, bAutoVanityMode; // src: XBOX_RETAIL_PDB 0x8307970d (old: DAT_011e07b9)
 extern int DAT_011e07ac;
 extern float DAT_011e07b0;
-extern "C" bool FUN_005f2670(unsigned short);
-extern TickStringSetting DAT_011d4474, DAT_011d28b0, DAT_011d4948, DAT_011d2e50, DAT_011d3e20, DAT_011d20ac,
-    DAT_011d4b10, DAT_011d47d4;
+extern "C" bool TESAnimGroup_IsPowerAttackAction(unsigned short);
+extern TickStringSetting sNoWaitTrespass, sNoWaitWhileAlarmSounding, sNoWaitUnderWater, sNoWaitHostilActorsNear, sNoWaitInAir, sNoWaitInCell,
+    sNoWaitInRadiation, sNoWaitTakingHealthDamage;
 extern const char DAT_010208a0[], DAT_01077d84[];
 extern const float DAT_01084d20;
 extern "C" bool DispatchMessageToSink(const char*, int, const char*, const char*, float, bool);
 extern "C" void Interface_CreateSleepMenu(int);
 extern "C" unsigned char TES_QCollisionDisableFlag();
-extern MSetting DAT_011e0b64;
+extern MSetting bDisablePlayerCollision; // src: XBOX_RETAIL_PDB 0x8302b5a0 (old: DAT_011e0b64)
 extern "C" void* hkVector4_getZero();
 extern "C" bool Interface_IsInPipboyMenu();
 extern "C" bool VATSMenu_BuildTargetList();
 float BSTimer_QGlobalTimeMultiplierTarget();
 void* TESImageSpaceModifier_GetGetHit();
 void Interface_CreateVATSMenu();
-extern bool DAT_011e0780, DAT_011a3b31, DAT_011e0bc0;
+extern bool bDelayVATSMenu, bFOVTargetReached, DAT_011e0bc0; // src: XBOX_RETAIL_PDB 0x830796d4 (old: DAT_011e0780)
 extern float DAT_011e07c4, DAT_011e0b60, DAT_011e0bbc, DAT_011e07c8, DAT_011e0b58;
 extern MSetting DAT_011cde8c;
 extern "C" void HUDMainMenu_UpdateVisibilityState(int);
-extern MSetting DAT_011cd4cc, DAT_011cd198, DAT_011cd984, DAT_011ccf50;
+extern MSetting DAT_011cd4cc, DAT_011cd198, fVanityModeAutoYDegrees, DAT_011ccf50; // src: XBOX_RETAIL_PDB 0x83015860 (confidence: medium) (old: DAT_011cd984)
 extern float DAT_011e08fc, DAT_011e0bb8, DAT_011e08f4, DAT_011e07bc;
 extern const double DAT_01023128, DAT_0101ff48, DAT_010240c0;
-extern TickFlagSetting DAT_011e09e0;
+extern TickFlagSetting bDisableAutoVanityMode; // src: XBOX_RETAIL_PDB 0x8302b66c (old: DAT_011e09e0)
 extern TickDebugObj* DAT_011e07ec;
 extern unsigned int DAT_011e0bb4;
 extern TickCell* DAT_011e0bb0;
-extern TickLoader* DAT_011c3b3c;
-extern TickIO* DAT_01202d98;
+extern TickLoader* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
+extern TickIO* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 extern const char DAT_0108b028[];
 extern "C" float sin_004e44b0(float);
 extern "C" bool Interface_InDialog();
@@ -6203,16 +6209,16 @@ void TESObjectCELL_UpdateSeenDataForPlayer();
 unsigned char HUDMainMenu_IsXPMeterFinishedMoving();
 unsigned char InterfaceManager_GetContainerMenuQueued();
 bool Interface_IsPipboyClosed();
-bool IsStartMenuFlag1Set();
+bool StartMenu_PauseMenuIsActive();
 extern float DAT_011e0bac;
 extern const float DAT_01016248;
-extern MSetting DAT_011ce3a8, DAT_011cedb8, DAT_011d03a0;
-extern "C" float BSMAX_00404010(float, float);
+extern MSetting fCombatYieldTime, DAT_011cedb8, DAT_011d03a0; // src: XBOX_RETAIL_PDB 0x83016a24 (old: DAT_011ce3a8)
+extern "C" float BSMAX_2(float, float);
 extern "C" unsigned int Cmd_GetSessionTime_Execute();
 extern unsigned int DAT_011e0ba8;
 extern char DAT_01186568, DAT_01183108;
 extern "C" TickSoundID* TESSound_GetPassThroughSound(int);
-extern "C" unsigned int FUN_00944460(int, int);
+extern "C" unsigned int RandomInt(int, int);
 
 // @fnv 0x0093e860
 // src: XBOX_PDB 0x0093e860
@@ -6221,17 +6227,17 @@ extern "C" unsigned int FUN_00944460(int, int);
 // pdb locals: bSlowMoCam, slastMoveMode, currentMatrix, bdropping, fCheckForItemsPerk, ijoyY, pweapon, bputtingAwayWeapon, eactions, ijoyX, pcurrentWeaponItem, bjustPressed, oldPos, bhas360Controller, bgetUp, phitRef, tempMemContext, pWorldRoot, panim1st, smoveMode, bresetWalkRunSpeed, bIronSights, currentPos, forwardVec ...
 void TickPlayer::PlayerCharacter_Update(float afDelta)
 {
-    TickInput* input = DAT_011dea0c->Main_GetControls();
+    TickInput* input = appMain->Main_GetControls();
     xfAlarmTimer -= afDelta;
     if (DAT_011f21d0)
     {
-        if (DAT_011f21d1)
-            DAT_011dea3c->PlayerCharacter_SetFirstPerson(true);
+        if (bVATSReturnPlayerTo1stPerson)
+            crt_pPlayer->PlayerCharacter_SetFirstPerson(true);
         else
-            DAT_011dea3c->PlayerCharacter_SetFirstPerson(false);
+            crt_pPlayer->PlayerCharacter_SetFirstPerson(false);
         DAT_011f21d0 = false;
     }
-    switch (DAT_011f2250.FUN_0044ddc0())
+    switch (pVATS.FUN_0044ddc0())
     {
     case 0:
         BSAudio_QInstance();
@@ -6244,9 +6250,9 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
             BSAudio_QInstance()->BSAudio_ClearSecondaryVolumes();
         break;
     default:
-        if (BSAudio_QInstance()->GetMasterSecondaryVolume() > 0.99f && *DAT_011ca7c0.Setting_Float_00403e20() < 0.99f)
+        if (BSAudio_QInstance()->GetMasterSecondaryVolume() > 0.99f && *fVATSCameraEffectVolume.Setting_Float_2() < 0.99f)
         {
-            BSAudio_QInstance()->BSAudio_SetMasterSecondaryVolume(*DAT_011ca7c0.Setting_Float_00403e20());
+            BSAudio_QInstance()->BSAudio_SetMasterSecondaryVolume(*fVATSCameraEffectVolume.Setting_Float_2());
             if (!DAT_011f6df0.IsValid())
                 DAT_011f6df0 = BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(DAT_0108b088, 0x31);
             DAT_011f6df0.Play(false);
@@ -6260,21 +6266,21 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         if (input->Controls_GetUserAction(5, 1))
             unke18 = 0.0f;
         unke18 -= afDelta;
-        DAT_011f6394.FUN_00aa4db0(DAT_01017870, false);
+        appTimer.BSTimer_SetGlobalTimeMultiplier(DAT_01017870, false);
         if (unke20)
         {
-            FUN_00950a60(!PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(DAT_0108b084);
-            FUN_00950a60(PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(DAT_0108b084);
+            PlayerCharacter_GetAnimation_2(!PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(DAT_0108b084);
+            PlayerCharacter_GetAnimation_2(PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(DAT_0108b084);
         }
         if (unke18 <= 0.0)
-            FUN_0093e770(unk7c0, false);
+            VATS_Update_2(unk7c0, false);
         else
             slowing = true;
     }
     else
     {
-        FUN_00950a60(!PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(1.0f);
-        FUN_00950a60(PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(1.0f);
+        PlayerCharacter_GetAnimation_2(!PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(1.0f);
+        PlayerCharacter_GetAnimation_2(PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(1.0f);
     }
     if (GetFieldE28() > 0.0)
     {
@@ -6285,21 +6291,21 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         if (!unke21)
         {
             CopyGlobalFloat();
-            void* effect = FUN_00483a00(DAT_0108b078);
-            FUN_005299a0(effect, 1.0f, 0);
+            void* effect = TESForm_GetFormByEditorID(DAT_0108b078);
+            ImageSpaceModifierInstanceForm_Trigger(effect, 1.0f, 0);
             unke21 = true;
         }
-        DAT_011f6394.FUN_00aa4db0(*DAT_011d0fa8.Setting_Float_00403e20(), false);
-        float animSpeed = 1.0f / FUN_00716440();
-        FUN_00950a60(!PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(animSpeed);
-        FUN_00950a60(PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(animSpeed);
+        appTimer.BSTimer_SetGlobalTimeMultiplier(*DAT_011d0fa8.Setting_Float_2(), false);
+        float animSpeed = 1.0f / BSTimer_QGlobalTimeMultiplier();
+        PlayerCharacter_GetAnimation_2(!PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(animSpeed);
+        PlayerCharacter_GetAnimation_2(PlayerCharacter_Is3rdPerson())->Animation_SetGlobalTimeMultiplier(animSpeed);
     }
     else if (!slowing)
     {
-        void* effect = FUN_00483a00(DAT_0108b078);
-        FUN_00529c90(effect);
+        void* effect = TESForm_GetFormByEditorID(DAT_0108b078);
+        ImageSpaceModifierInstanceForm_Stop(effect);
         if (unke21)
-            DAT_011f6394.BSTimer_RestoreGlobalTimeMultiplierCache();
+            appTimer.BSTimer_RestoreGlobalTimeMultiplierCache();
         unke21 = false;
     }
     if (unk1f0 && !unk68->vf474(true))
@@ -6307,7 +6313,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         TESObjectREFR_AttachWeapon(unk1f0);
         unk1f0 = 0;
     }
-    if (unk681 && !DAT_011dea0c->TESMain_IsInMenuMode())
+    if (unk681 && !appMain->TESMain_IsInMenuMode())
     {
         unk684 -= afDelta;
         if (unk684 < 0.0)
@@ -6316,7 +6322,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
             unk681 = false;
         }
     }
-    DAT_011e077c = 0;
+    iActorsDismemberedThisFrame = 0;
     void* pickedRef = TESObjectREFR_FindReferenceFor3D(unkd3c.Modelloader_GetReferencedThis());
     HUDMainMenu_SetTargetType(pickedRef, unkd40);
     unkd3c.FUN_0066b0d0(0);
@@ -6324,15 +6330,15 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     AutoMemContext mem((MEM_CONTEXT)0x34, true, DAT_0108a8e0, 0xc41);
     TickScene* scene = Main_GetWorldSceneGraph();
     TickWeapon* weapon = unk68->vf148() ? unk68->vf148()->FUN_0044ddc0() : 0;
-    TickAnimation* thirdPersonAnim = FUN_00950a60(false);
-    TickAnimation* firstPersonAnim = FUN_00950a60(true);
+    TickAnimation* thirdPersonAnim = PlayerCharacter_GetAnimation_2(false);
+    TickAnimation* firstPersonAnim = PlayerCharacter_GetAnimation_2(true);
     bool flag = false;
     unsigned short animGroup = 0;
     BSSoundHandle sound;
     unk870 = 0.0f;
     unk874 = 0.0f;
     if (unk154 > 0.0)
-        unk154 -= DAT_011f6394.FUN_0084d030();
+        unk154 -= appTimer.FUN_0084d030();
     else
         unk150 = 0;
     PlayerCharacter_UpdateConflictingObjects();
@@ -6340,37 +6346,37 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     if (PlayerCharacter_GetBumpedRef())
         SetEffectValue(7, DAT_010162c0, PlayerCharacter_GetBumpedRef());
     if (PlayerCharacter_GetBumpedActor() && unk154 <= 0.0)
-        Actor_SetActionSoundValue(*DAT_011cdde0.Setting_Int());
+        Actor_SetActionSoundValue(*iSoundLevelLoud.Setting_Int());
     bool weaponDrawn = Actor_GetIronSights();
     if (weaponDrawn && unk68->vf454())
     {
         bool night = false;
-        if (FUN_008d6f30()->FUN_00425fd0())
+        if (FUN_008d6f30()->TESObjectCELL_GetInterior())
             night = true;
         else
         {
-            TickSky* sky = DAT_011dea10->FUN_008d8520();
+            TickSky* sky = g_tes->BSShaderNoLightingProperty_GetBaseTexture();
             float hour = sky->GetFieldEC();
             float sunrise = sky->Sky_GetSunriseEnd();
             float sunset = sky->Sky_GetSunsetBegin();
             if (hour >= sunset || hour <= sunrise)
                 night = true;
         }
-        if (DAT_011f2250.FUN_0044ddc0() || unke18 > 0.0)
+        if (pVATS.FUN_0044ddc0() || unke18 > 0.0)
             night = false;
         TickEquip* equipped = unk68->vf148();
         TickWeapon* nightWeapon = equipped ? equipped->FUN_0044ddc0() : 0;
         if (nightWeapon && nightWeapon->IsFlagSet() && !unke08 && night &&
-            (!nightWeapon->FUN_004ad030() || equipped->HasEffect(0xe)))
+            (!nightWeapon->TESObjectWEAP_HasModScope() || equipped->HasEffect(0xe)))
         {
             unke08 = true;
-            void* effect = _ref_004839c0((unsigned int)0x8cd8c);
-            FUN_005299a0(effect, 1.0f, 0);
+            void* effect = TESForm_GetFormByNumericID_2((unsigned int)0x8cd8c);
+            ImageSpaceModifierInstanceForm_Trigger(effect, 1.0f, 0);
         }
         else if (!night)
         {
-            void* effect = _ref_004839c0((unsigned int)0x8cd8c);
-            FUN_00529c90(effect);
+            void* effect = TESForm_GetFormByNumericID_2((unsigned int)0x8cd8c);
+            ImageSpaceModifierInstanceForm_Stop(effect);
             PlayerCharacter_RemovePlayerAction(9, 0);
             unke08 = false;
         }
@@ -6381,16 +6387,16 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     {
         if (unke08)
         {
-            void* effect = _ref_004839c0((unsigned int)0x8cd8c);
-            FUN_00529c90(effect);
+            void* effect = TESForm_GetFormByNumericID_2((unsigned int)0x8cd8c);
+            ImageSpaceModifierInstanceForm_Stop(effect);
             unke08 = false;
         }
         PlayerCharacter_RemovePlayerAction(9, 0);
     }
-    if (weaponDrawn && !unke2e && DAT_011f2250.FUN_0044ddc0() != 4)
+    if (weaponDrawn && !unke2e && pVATS.FUN_0044ddc0() != 4)
     {
         float perk = 0.0f;
-        FUN_005e58f0(0x46, DAT_011dea3c, &perk);
+        BGSEntryPoint_HandleEntryPoint(0x46, crt_pPlayer, &perk);
         if (perk > 0.0)
         {
             unke2e = true;
@@ -6399,28 +6405,28 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     }
     else if (unke2e && !weaponDrawn)
     {
-        ((TickLists*)&DAT_011e0e80)->ProcessLists_FinishMagicShaderHitEffectAll(DAT_011c3f2c->GetField630());
+        ((TickLists*)&ReferenceProcessLists)->ProcessLists_FinishMagicShaderHitEffectAll(pDataHandler->GetField630());
         unke2e = false;
     }
     if (unka4.vf008(0x32) > 0)
         unke2d = true;
     else if (unke2d && unka4.vf008(0x32) <= 0)
     {
-        ((TickLists*)&DAT_011e0e80)->ProcessLists_FinishMagicShaderHitEffectAll(DAT_011c3f2c->PlayerCharacter_GetGrabObject());
+        ((TickLists*)&ReferenceProcessLists)->ProcessLists_FinishMagicShaderHitEffectAll(pDataHandler->PlayerCharacter_GetGrabObject());
         unke2d = false;
     }
     float perk = 0.0f;
-    FUN_005e58f0(0x47, DAT_011dea3c, &perk);
+    BGSEntryPoint_HandleEntryPoint(0x47, crt_pPlayer, &perk);
     unke30 -= afDelta;
     if (perk > 0.0 && unke30 <= 0.0 && weaponDrawn)
     {
-        unke30 = *DAT_011d0658.Setting_Float_00403e20();
+        unke30 = *DAT_011d0658.Setting_Float_2();
         PlayerCharacter_ShaderNearbyItems();
     }
-    RemoveExpiredItems();
+    PlayerCharacter_UpdatePlayerActions();
     if (PlayerCharacter_IsHardcore())
         PlayerCharacter_UpdateHardcoreMode();
-    TickProc* process = FUN_008d8520();
+    TickProc* process = BSShaderNoLightingProperty_GetBaseTexture();
     process->vf500(this, 0);
     if (PlayerCharacter_IsStandingOnFurniture() && !vf214())
     {
@@ -6429,26 +6435,26 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     }
     else
         PlayerCharacter_RemovePlayerAction(8, 0);
-    TickController* controller = FUN_009306d0();
+    TickController* controller = MobileObject_GetCharController_2();
     if (controller && controller->HasFlag20000())
     {
         if (!unk205)
         {
-            ((TickLists*)&DAT_011e0e80)->ProcessLists_MoveFollowersOnToPlayer();
+            ((TickLists*)&ReferenceProcessLists)->ProcessLists_MoveFollowersOnToPlayer();
             unk205 = true;
         }
     }
     else
         unk205 = false;
-    TickProc* processB = FUN_008d8520();
+    TickProc* processB = BSShaderNoLightingProperty_GetBaseTexture();
     if (processB->vf65c() > 0.0)
     {
-        TickProc* processC = FUN_008d8520();
+        TickProc* processC = BSShaderNoLightingProperty_GetBaseTexture();
         processC->vf658();
     }
     else
     {
-        TickProc* processC = FUN_008d8520();
+        TickProc* processC = BSShaderNoLightingProperty_GetBaseTexture();
         processC->vf4a4(0.0f);
     }
     if (unk7c4)
@@ -6456,8 +6462,8 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         if (vf2b4() <= 0.0)
         {
             PlayerCharacter_CheckGetAwayFromGuards();
-            TickProc* processC = FUN_008d8520();
-            processC->vf2c8(*DAT_011d0b08.Setting_Float_00403e20());
+            TickProc* processC = BSShaderNoLightingProperty_GetBaseTexture();
+            processC->vf2c8(*DAT_011d0b08.Setting_Float_2());
         }
         else
             vf2b8();
@@ -6472,8 +6478,8 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         unk234 = DAT_01012054;
     if (unk6e0 <= 0.0)
     {
-        ((TickLists*)&DAT_011e0e80)->ProcessLists_SortActorsCloseToPlayer();
-        unk6e0 = *DAT_011cd8f0.Setting_Float_00403e20();
+        ((TickLists*)&ReferenceProcessLists)->ProcessLists_SortActorsCloseToPlayer();
+        unk6e0 = *DAT_011cd8f0.Setting_Float_2();
     }
     else
         unk6e0 -= afDelta;
@@ -6489,7 +6495,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         return;
     }
 
-    TickProc* processC = FUN_008d8520();
+    TickProc* processC = BSShaderNoLightingProperty_GetBaseTexture();
     processC->vfd4(this);
     int processFlags = unk68->vf618();
     unk68->vf61c();
@@ -6497,8 +6503,8 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         unk68->vf708(0);
     if ((processFlags & 8) && !unk68->vf2b8(this))
         unk68->vf708(0);
-    unsigned short movement = GetVtbl20Result();
-    if (FUN_004997b0() && IsMoving_004938e0())
+    unsigned short movement = Actor_GetMoveMode();
+    if (Actor_IsSneaking() && IsMoving_004938e0())
     {
         if (Interface_GetDetectionLevel() < 3 && unk66c)
         {
@@ -6511,7 +6517,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
                 unk668 += afDelta;
         }
     }
-    else if (IsSwimming_005a2030() && IsMoving_004938e0())
+    else if (Actor_IsSwimming() && IsMoving_004938e0())
     {
         if (unk664 > 1.0)
             unk664 = 0.0f;
@@ -6529,31 +6535,31 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     unkb0->bhkRagdollPenetrationUtil_Update();
     if (PlayerCharacter_UpdateHeadingAndLooking(afDelta, 0, &animGroup, false))
         flag = true;
-    if ((!DAT_011e07b8 && !DAT_011e07c1 || unk68->vf610()) && unk68->FadeUpdate(this))
+    if ((!bVanityMode && !DAT_011e07c1 || unk68->vf610()) && unk68->FadeUpdate(this))
     {
         if (unk634.Modelloader_GetReferencedThis())
             PlayerCharacter_ForcePhysicsGrabDrop();
         PlayerCharacter_ForceGrenadeHold();
         unk64a = !unk64a;
         UpdateFaceAnimation(afDelta);
-        Actor_UpdateAnimationMovement(FUN_00950a60(!unk64a), afDelta);
+        Actor_UpdateAnimationMovement(PlayerCharacter_GetAnimation_2(!unk64a), afDelta);
         unk64a = !unk64a;
         UpdateFaceAnimation(afDelta);
-        Actor_UpdateAnimationMovement(FUN_00950a60(!unk64a), afDelta);
+        Actor_UpdateAnimationMovement(PlayerCharacter_GetAnimation_2(!unk64a), afDelta);
         PlayerCharacter_UpdateCamera(false, false);
         return;
     }
-    TickProc* processD = FUN_008d8520();
-    if (processD->vf6dc() && !DAT_011f2250.VATS_IsInVats() && unk68->vf148())
+    TickProc* processD = BSShaderNoLightingProperty_GetBaseTexture();
+    if (processD->vf6dc() && !pVATS.VATS_IsInVats() && unk68->vf148())
     {
-        int action = GetAnimAction_008a7570();
+        int action = Actor_GetAnimAction();
         if (action == 2 || action == 3 || action == 4 || action == 5 || action == 6)
         {
             TickWeapon* ammoWeapon = unk68->vf148()->FUN_0044ddc0();
             if (ammoWeapon)
             {
                 bool enoughAmmo = true;
-                if (ammoWeapon->TESObjectWEAP_GetCurrentAmmo(DAT_011dea3c))
+                if (ammoWeapon->TESObjectWEAP_GetCurrentAmmo(crt_pPlayer))
                 {
                     TickAmmoList* ammo = unk68->vf14c();
                     if (!ammo)
@@ -6566,16 +6572,16 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     }
     if (unk68->vf40c() || vf234())
     {
-        DAT_011f2250.QuitVATSPlayback(false, false);
+        pVATS.QuitVATSPlayback(false, false);
         unk79a = false;
-        DAT_011e0788 = 0;
+        pCurrentWater = 0;
         if (!unk64a)
             PlayerCharacter_ForceTemp3rdPerson(true);
     }
 
     if (PlayerCharacter_GetUnderAIControl() || vf22c(0))
     {
-        if (unk64b && !unk64a && FUN_005a03f0(0x10))
+        if (unk64b && !unk64a && PlayerCharacter_GetControlsDisabled_2(0x10))
             PlayerCharacter_Show1stPerson(true);
         unk190->vf00c(animGroup);
         if (DAT_011e0798 > DAT_01015a38 && (!vf214() || vf214() == 4))
@@ -6588,7 +6594,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
             else if (vf22c(0) || !vf214())
             {
                 unk68->vf214();
-                FUN_0093a5f0(false);
+                PlayerCharacter_SetAIControlledToPosition(false);
                 DAT_011e0798 = 0.0f;
             }
             Actor_GetOutofFurnitureQuick();
@@ -6600,7 +6606,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
             DAT_011e0798 += afDelta;
             if (unk68->vf228(this) || vf214() == 4 || unk68->vf4bc() == 9 || !unk68->vf27c())
             {
-                FUN_0093a5f0(false);
+                PlayerCharacter_SetAIControlledToPosition(false);
                 unk68->vf214();
                 DAT_011e0798 = 0.0f;
             }
@@ -6620,20 +6626,20 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         unk190->FUN_009ea570(*(MPt*)&DAT_011f426c);
         unk190->vf014(afDelta);
 
-        if (*DAT_011cd62c.Setting_Float_00403e20() > 0.0)
+        if (*DAT_011cd62c.Setting_Float_2() > 0.0)
         {
             if (GameSettingCollection_File() == 2 || GameSettingCollection_File() == 1)
             {
                 if (DAT_011a3b34 < 0.0)
                 {
                     Interface_SetGunScopeVisible(0);
-                    DAT_011a3b34 = *DAT_011cd62c.Setting_Float_00403e20();
+                    DAT_011a3b34 = *DAT_011cd62c.Setting_Float_2();
                 }
                 DAT_011a3b34 -= afDelta;
                 if (DAT_011a3b34 < 0.0)
                 {
                     DAT_011a3b34 = DAT_01012054;
-                    if (!DAT_011de134->FUN_008512f0())
+                    if (!pSaveLoadManager->FUN_008512f0())
                         StartMenu_ChooseMainMenu();
                 }
             }
@@ -6644,9 +6650,9 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         {
             vf2a0();
             Interface_SetGunScopeVisible(0);
-            if (DAT_011de134->IsField5Set())
-                Interface_CreateMessageMenu(DAT_011d4b40.FUN_00403df0(), 0, 0, PlayerCharacter_DeathMenu, 1, 0x17, 0.0f, 0.0f,
-                             DAT_011d400c.FUN_00403df0(), DAT_011d4528.FUN_00403df0(), 0);
+            if (pSaveLoadManager->IsField5Set())
+                Interface_CreateMessageMenu(sMiscPlayerDeadMessage.Setting_String_2(), 0, 0, PlayerCharacter_DeathMenu, 1, 0x17, 0.0f, 0.0f,
+                             sMiscPlayerDeadLoadOption.Setting_String_2(), sMiscPlayerDeadMenuOption.Setting_String_2(), 0);
             else
                 StartMenu_ChooseMainMenu();
             DAT_011e07c0 = true;
@@ -6658,51 +6664,51 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         if (unk64a)
             Actor_PickAnimations(DAT_011a3b3c, DAT_011a3b40);
         UpdateFaceAnimation(afDelta);
-        Actor_UpdateAnimationMovement(FUN_00950a60(!unk64a), afDelta);
+        Actor_UpdateAnimationMovement(PlayerCharacter_GetAnimation_2(!unk64a), afDelta);
         unk64a = !unk64a;
         UpdateFaceAnimation(afDelta);
-        Actor_UpdateAnimationMovement(FUN_00950a60(!unk64a), afDelta);
+        Actor_UpdateAnimationMovement(PlayerCharacter_GetAnimation_2(!unk64a), afDelta);
         PlayerCharacter_UpdateCamera(false, false);
-        FUN_008d6f30()->UpdateRefPlacement(this, 1, 0);
-        FUN_00450b80(0)->FUN_00b5d9f0(vf1d0(), true);
+        FUN_008d6f30()->TESObjectCELL_TestObjectAgainstMultibounds(this, 1, 0);
+        BSShaderManager_GetShadowSceneNode(0)->TaskQueueInterface_QueueObjectUpdate_2(vf1d0(), true);
         unk7b4 = FUN_008d6f30()->TESObjectCELL_GetMusicType(0);
         if (unk79a)
         {
-            if (DAT_011e0788)
+            if (pCurrentWater)
             {
-                static float repeatDelay = *DAT_011cd5c8.Setting_Float_00403e20();
-                if ((input->Controls_GetUserAction(5, 1) || input->Controls_GetUserAction(5, 0)) && !FUN_005a03f0(1))
+                static float repeatDelay = *fDrinkRepeatRate.Setting_Float_2();
+                if ((input->Controls_GetUserAction(5, 1) || input->Controls_GetUserAction(5, 0)) && !PlayerCharacter_GetControlsDisabled_2(1))
                 {
                     vf1e4()->Animation_SetLoopCount(7, 1);
                     repeatDelay -= afDelta;
                     while (repeatDelay < 0.0)
                     {
-                        repeatDelay += *DAT_011cd5c8.Setting_Float_00403e20();
-                        if (DAT_011e0788)
-                            DAT_011e0788->vf124(0, this, 0, 0, 0);
+                        repeatDelay += *fDrinkRepeatRate.Setting_Float_2();
+                        if (pCurrentWater)
+                            pCurrentWater->vf124(0, this, 0, 0, 0);
                     }
                 }
                 else
                 {
                     BSSoundHandle repeatSound;
-                    DAT_011dea3c->BSFile_GetDevice()->ExtraDataList_GetActivateLoopSound(&repeatSound);
+                    crt_pPlayer->BSFile_GetDevice()->ExtraDataList_GetActivateLoopSound(&repeatSound);
                     repeatSound.Stop();
                     vf1e4()->Animation_SetLoopCount(7, 0);
-                    repeatDelay = *DAT_011cd5c8.Setting_Float_00403e20();
-                    DAT_011e0788 = 0;
+                    repeatDelay = *fDrinkRepeatRate.Setting_Float_2();
+                    pCurrentWater = 0;
                 }
             }
             if (vf1e4()->Animation_SpecialIdleDonePlaying() && unk68->vf3e4() == -1 && !unk68->vf40c())
             {
                 unk79a = false;
-                DAT_011e0788 = 0;
+                pCurrentWater = 0;
             }
         }
-        if (input->Controls_GetUserAction(0x1a, 1) && DAT_011de134->LoadQuickSave())
+        if (input->Controls_GetUserAction(0x1a, 1) && pSaveLoadManager->LoadQuickSave())
             DAT_011a3b34 = DAT_01012054;
         if (!vf22c(0) && !vf2e8())
         {
-            FUN_008c3c40(0, 0);
+            Actor_UpdateMagic(0, 0);
             if (input->Controls_GetUserAction(5, 1) && !PlayerCharacter_IsPipboyActive() && !Interface_IsInMenuMode() && !vf234() && !PlayerCharacter_GetTempPerson())
             {
                 TickRef* target = FUN_00703350();
@@ -6710,7 +6716,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
                 bool blocked = false;
                 if (target && target->TESObjectREFR_IsFurniture() && weaponDrawn)
                     blocked = true;
-                if (FUN_005a03f0(1))
+                if (PlayerCharacter_GetControlsDisabled_2(1))
                     blocked = true;
                 if (target && target->vf224())
                 {
@@ -6721,7 +6727,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
                 if (target && target->vf100())
                 {
                     TickRef* actor = target;
-                    TickProc* targetProcess = actor->FUN_008d8520();
+                    TickProc* targetProcess = actor->BSShaderNoLightingProperty_GetBaseTexture();
                     if (targetProcess->vf610() == 5 || targetProcess->vf610() == 6)
                         blocked = true;
                 }
@@ -6738,7 +6744,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
                     blocked = true;
                     break;
                 }
-                switch (GetAnimAction_008a7570())
+                switch (Actor_GetAnimAction())
                 {
                 case -1:
                     break;
@@ -6756,19 +6762,19 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
                     if (target)
                     {
                         TickList list;
-                        FUN_005e58f0(0x1b, this, target, &list, target);
+                        BGSEntryPoint_HandleEntryPoint(0x1b, this, target, &list, target);
                         if (!list.FUN_008256d0())
                         {
-                            if (!BuildActionMenu(&list, target))
+                            if (!MessageMenu_AddMessageToQueue_2(&list, target))
                             {
-                                int count = target->GetExtraDataShort();
+                                int count = target->TESObjectREFR_GetCount();
                                 if (target->TESObjectREFR_Activate(this, false, 0, count))
                                     activateFallback = false;
                             }
                         }
                         else
                         {
-                            int count = target->GetExtraDataShort();
+                            int count = target->TESObjectREFR_GetCount();
                             if (target->TESObjectREFR_Activate(this, false, 0, count))
                                 activateFallback = false;
                         }
@@ -6802,14 +6808,14 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     }
     else
     {
-        if (DAT_011dea3c->unk68->vf22c())
-            DAT_011dea3c->unk68->vf234();
-        if (DAT_011dea3c->unk68->vf20c())
-            DAT_011dea3c->unk68->vf214();
+        if (crt_pPlayer->unk68->vf22c())
+            crt_pPlayer->unk68->vf234();
+        if (crt_pPlayer->unk68->vf20c())
+            crt_pPlayer->unk68->vf214();
     }
 
     PlayerCharacter_ModPlayerGreetTimer();
-    UpdatePlayerStateIfActive();
+    PlayerCharacter_CheckPlayerGreetFlag();
     bool weaponToggled = false;
     unkd50 += afDelta;
     if (input->Controls_GetUserAction(0x12, 1) && unk68->vf148() && IsWeaponDrawn())
@@ -6822,7 +6828,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         bool available3 = key3 == 2 || key3 == 0;
         if (!available1 || available1 && !available4 && !available3)
         {
-            bool toggle = unkd50 > *DAT_011cd158.Setting_Float_00403e20() ? true : false;
+            bool toggle = unkd50 > *fPlayerAmmoSwapTimer.Setting_Float_2() ? true : false;
             PlayerCharacter_AmmoSwapHelper(toggle, false);
             if (toggle)
                 unkd50 = 0.0f;
@@ -6830,14 +6836,14 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     }
     if (input->Controls_GetUserAction(7, 1) || input->Controls_GetUserAction(7, 0))
     {
-        if (!FUN_005a03f0(8))
+        if (!PlayerCharacter_GetControlsDisabled_2(8))
         {
             DAT_011e07e0 += afDelta;
-            if (Actor_CanMove() && GetAnimAction_008a7570() == -1)
+            if (Actor_CanMove() && Actor_GetAnimAction() == -1)
             {
                 if (!DAT_011e0bc1 &&
-                    (DAT_011e07e0 > *DAT_011cdfcc.Setting_Float_00403e20() || !weapon ||
-                     !weapon->TESObjectWEAP_GetCurrentAmmo(DAT_011dea3c) && !weapon->unka4.BGSAmmoForm_IsRockItLauncher()) &&
+                    (DAT_011e07e0 > *DAT_011cdfcc.Setting_Float_2() || !weapon ||
+                     !weapon->TESObjectWEAP_GetCurrentAmmo(crt_pPlayer) && !weapon->unka4.BGSAmmoForm_IsRockItLauncher()) &&
                     Actor_GetWantWeaponDrawn())
                 {
                     weaponToggled = true;
@@ -6846,7 +6852,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
                 }
                 else if (!DAT_011e0bc1 && !Actor_GetWantWeaponDrawn())
                 {
-                    if (!(GetVtbl20Result() & 0x800))
+                    if (!(Actor_GetMoveMode() & 0x800))
                         Actor_SetWantWeaponDrawn(true);
                     DAT_011e0bc1 = true;
                 }
@@ -6874,9 +6880,9 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     bool sneakPressed = false;
     if (input->Controls_GetUserAction(8, 1))
     {
-        if (!vf234() && !vf22c(0) && !vf230() && !Actor_IsRestrained() && !Actor_IsUnConscious() && !FUN_005a03f0(0x40) && !vf214())
+        if (!vf234() && !vf22c(0) && !vf230() && !Actor_IsRestrained() && !Actor_IsUnConscious() && !PlayerCharacter_GetControlsDisabled_2(0x40) && !vf214())
         {
-            switch (GetAnimAction_008a7570())
+            switch (Actor_GetAnimAction())
             {
             case -1:
             case 2:
@@ -6915,16 +6921,16 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     }
 
     TickMatrix cameraMatrix = *scene->BSSceneGraph_GetCameraRoot()->NiAVObject_GetRotate_006a9540();
-    MPt origin = *FUN_00436aa0();
+    MPt origin = *ExtraTalkingActor_Constructor();
     MPt oldOrigin = origin;
     MPt forward;
     MPt side;
     side = MPt(1.0f, 0.0f, 0.0f);
     cameraMatrix.NiMatrix3_GetCol(1, &forward);
-    if (!FUN_0050d4a0())
+    if (!TESForm_GetNoCollision())
     {
         forward.z = 0.0f;
-        forward.Unitize_004a0c10();
+        forward.NiPoint3_Unitize_2();
     }
     else
         cameraMatrix.NiMatrix3_GetCol(0, &side);
@@ -6960,7 +6966,7 @@ axesDone:
                 input->Controls_ForceUserAction(3);
             else if (axisX < 0)
                 input->Controls_ForceUserAction(2);
-            DAT_011a3b40 = (float)(FUN_00ec7d40(axisX) * (double)*DAT_011e0964.Setting_Float_00403e20());
+            DAT_011a3b40 = (float)(FUN_00ec7d40(axisX) * (double)*fPlayerCharacterTurnMult.Setting_Float_2());
             if (DAT_011a3b40 > DAT_01016ff0)
                 DAT_011a3b40 = DAT_01016088;
         }
@@ -6996,14 +7002,14 @@ axesDone:
         analogX = (float)(axisX / 100.0);
         analogY = (float)(axisY / 100.0);
         analogZ = (float)(axisZ / 100.0);
-        if (GetAnimAction_008a7570() == 0xb)
+        if (Actor_GetAnimAction() == 0xb)
         {
             analogX = 0.0f;
             analogY = 0.0f;
             analogZ = 0.0f;
         }
         MPt move;
-        bool yDominant = FUN_00408840(analogX) < FUN_00408840(*DAT_011e0b94.Setting_Float_00403e20() * analogY);
+        bool yDominant = crt_fabs(analogX) < crt_fabs(*fForwardBias.Setting_Float_2() * analogY);
         if (!yDominant)
         {
             if (analogX < 0.0)
@@ -7047,11 +7053,11 @@ axesDone:
         {
             if (input->Controls_GetUserAction(9, 1) || input->Controls_GetUserAction(9, 0) || running)
             {
-                if (unk68->vf3e4() != 7 && !vf358() && !Actor_GetIronSights() && unk640 <= *DAT_011d097c.Setting_Float_00403e20())
+                if (unk68->vf3e4() != 7 && !vf358() && !Actor_GetIronSights() && unk640 <= *DAT_011d097c.Setting_Float_2())
                     animGroup |= 0x200;
                 else
                 {
-                    DAT_011a3b3c = *DAT_011e0b78.Setting_Float_00403e20();
+                    DAT_011a3b3c = *fMaxAnalogWalkSpeed.Setting_Float_2();
                     animGroup |= 0x100;
                 }
             }
@@ -7062,16 +7068,16 @@ axesDone:
             DAT_011a3b3c = 1.0f;
         if (DAT_011a3b3c > 1.0 && Actor_GetIronSights())
             DAT_011a3b3c = 1.0f;
-        if (FUN_00408840(analogZ) > FUN_00408840(analogX) && FUN_00408840(analogZ) > FUN_00408840(analogY))
-            DAT_011a3b40 = (float)(FUN_00408840(analogZ) * DAT_01016ff0);
+        if (crt_fabs(analogZ) > crt_fabs(analogX) && crt_fabs(analogZ) > crt_fabs(analogY))
+            DAT_011a3b40 = (float)(crt_fabs(analogZ) * DAT_01016ff0);
         else
-            DAT_011a3b40 = (float)(FUN_00408840(analogX) * DAT_01016ff0);
+            DAT_011a3b40 = (float)(crt_fabs(analogX) * DAT_01016ff0);
         move *= Actor_GetCurrentSpeed() * DAT_011a3b3c;
-        if (FUN_0050d4a0())
+        if (TESForm_GetNoCollision())
         {
             TickMatrix pitch;
-            pitch.FUN_00524ac0(-FUN_00931d70());
-            move = NiPoint3_TransformByMatrix3(move, &pitch);
+            pitch.NiMatrix3_MakeXRotation(-MobileObject_GetLooking());
+            move = OperatorMultiply_2(move, &pitch);
         }
         move *= DAT_0108b044;
         origin += move;
@@ -7102,7 +7108,7 @@ axesDone:
         else if ((input->Controls_GetUserAction(9, 1) || input->Controls_GetUserAction(9, 0)) && unk68->vf3e4() != 7 && !vf358() &&
                  !Actor_GetIronSights())
             animGroup |= 0x200;
-        if (unk640 > *DAT_011d097c.Setting_Float_00403e20())
+        if (unk640 > *DAT_011d097c.Setting_Float_2())
             animGroup &= ~0x200;
         float speed = Actor_GetCurrentSpeed();
         side *= speed * DAT_011a3b3c;
@@ -7136,7 +7142,7 @@ axesDone:
             animGroup |= 8;
         }
     }
-    if (DAT_011f2250.FUN_0044ddc0() == 4)
+    if (pVATS.FUN_0044ddc0() == 4)
         animGroup &= ~0x3f;
     unk190->vf00c(animGroup);
     if (sneakPressed)
@@ -7148,15 +7154,15 @@ axesDone:
     unk649 = true;
     unk64a = true;
     if (!(input->Controls_GetUserAction(4, 0) && DAT_011e07aa && unk68->vf14c() && Actor_GetWantWeaponDrawn()) && unk68->vf444() != 0.0 &&
-        !(DAT_011f2250.FUN_0044ddc0() == 4 && DAT_011f2250.VATS_GetCurrentAction() && DAT_011f2250.VATS_GetCurrentAction()->unk08))
+        !(pVATS.FUN_0044ddc0() == 4 && pVATS.VATS_GetCurrentAction() && pVATS.VATS_GetCurrentAction()->unk08))
         unk68->vf434(0);
     bool controlsBlocked = false;
-    if (vf230() || vf234() || GameSettingCollection_File() || GetAnimAction_008a7570() == 0xa || unk68->vf4bc())
+    if (vf230() || vf234() || GameSettingCollection_File() || Actor_GetAnimAction() == 0xa || unk68->vf4bc())
         controlsBlocked = true;
-    if (controlsBlocked || FUN_005a03f0(1))
+    if (controlsBlocked || PlayerCharacter_GetControlsDisabled_2(1))
         unk190->FUN_009ea360(0x33f, 0);
 
-    if (!controlsBlocked && !FUN_005a03f0(8))
+    if (!controlsBlocked && !PlayerCharacter_GetControlsDisabled_2(8))
     {
         if (unk63c != 2 && unk63c != 3)
         {
@@ -7168,7 +7174,7 @@ axesDone:
                         SetActiveState(1, 0, 0);
                     else
                         Actor_SetBlock(true);
-                    if (!DAT_011e07b8 || DAT_011e07b9)
+                    if (!bVanityMode || bAutoVanityMode)
                         flag = true;
                 }
             }
@@ -7198,29 +7204,29 @@ axesDone:
             DAT_011e07b0 = 0.0f;
         }
     }
-    if (!controlsBlocked && !FUN_005a03f0(1) && input->Controls_GetUserAction(0xc, 1) && !vf358() &&
-        !FUN_005f2670(vf1e4()->Animation_GetGroup(4)) && GetAnimAction_008a7570() != 0xb)
+    if (!controlsBlocked && !PlayerCharacter_GetControlsDisabled_2(1) && input->Controls_GetUserAction(0xc, 1) && !vf358() &&
+        !TESAnimGroup_IsPowerAttackAction(vf1e4()->Animation_GetGroup(4)) && Actor_GetAnimAction() != 0xb)
     {
         TickAnimation* jumpAnim = vf1e4();
-        if (GetAnimAction_008a7570() == 0xc && jumpAnim->Animation_GetCurrentSequence(1) &&
-            jumpAnim->Animation_GetCurrentSequence(1)->FUN_0048f7f0()->TESAnimGroup_IsJumpingLandAnim())
+        if (Actor_GetAnimAction() == 0xc && jumpAnim->Animation_GetCurrentSequence(1) &&
+            jumpAnim->Animation_GetCurrentSequence(1)->BSAnimGroupSequence_GetAnimGroup()->TESAnimGroup_IsJumpingLandAnim())
             Actor_SetAnimAction(-1, 0);
-        if (GetAnimAction_008a7570() != 0xc)
+        if (Actor_GetAnimAction() != 0xc)
         {
-            bool ready = !Actor_IsJumping() && !IsSwimming_005a2030();
+            bool ready = !Actor_IsJumping() && !Actor_IsSwimming();
             bool aiming = input->Controls_GetUserAction(6, 0) != 0;
             bool special = GetBlocked();
             if (aiming)
             {
                 if (!FUN_00703350() && (animGroup | 0xf))
                 {
-                    if (!FUN_009306d0()->bhkCharacterController_GetState())
-                        SetAnimationGroupFromFlags((unsigned char)animGroup);
+                    if (!MobileObject_GetCharController_2()->bhkCharacterController_GetState())
+                        Actor_Dodge((unsigned char)animGroup);
                 }
-                else if (!special && FUN_009306d0()->HasFlag400())
+                else if (!special && MobileObject_GetCharController_2()->HasFlag400())
                     vf254();
             }
-            else if (FUN_009306d0()->HasFlag400())
+            else if (MobileObject_GetCharController_2()->HasFlag400())
                 vf254();
             PlayerCharacter_ForcePhysicsGrabDrop();
             flag = true;
@@ -7230,26 +7236,26 @@ axesDone:
         BSFile_GetDevice()->ExtraDataList_RemoveTrespassPackage();
 
     bool menuBusy = false;
-    if (input->Controls_GetUserAction(0xf, 1) && !FUN_005a03d0())
+    if (input->Controls_GetUserAction(0xf, 1) && !PlayerCharacter_GetControlsDisabled())
     {
         if (vf448())
-            DispatchMessageToSink(DAT_011d4474.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (HasActorsByPackage())
-            DispatchMessageToSink(DAT_011d28b0.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
+            DispatchMessageToSink(sNoWaitTrespass.Setting_String_2(), 0, DAT_010208a0, 0, DAT_010162c0, false);
+        else if (PlayerCharacter_IsAlarmForPlayerCharactaer())
+            DispatchMessageToSink(sNoWaitWhileAlarmSounding.Setting_String_2(), 0, DAT_010208a0, 0, DAT_010162c0, false);
         else if (Actor_IsPointDeepUnderWater(vf1f4(), FUN_008d6f30(), DAT_01084d20))
-            DispatchMessageToSink(DAT_011d4948.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (((TickLists*)&DAT_011e0e80)->ProcessLists_AreHostilActorsNear(DAT_011dea3c->TESObjectREFR_GetInterior()))
-            DispatchMessageToSink(DAT_011d2e50.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (DAT_011dea3c->FUN_009306d0()->bhkCharacterController_GetState() == 1 || DAT_011dea3c->FUN_009306d0()->bhkCharacterController_GetState() == 2)
-            DispatchMessageToSink(DAT_011d3e20.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetCantWaitHere() || !DAT_011dea3c->GetByteAt66E())
-            DispatchMessageToSink(DAT_011d20ac.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (((TickLists*)&DAT_011e0e80)->IsFlagged())
-            DispatchMessageToSink(DAT_011d4b10.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (FUN_008d8520() && FUN_008d8520()->vf764() != 0.0)
-            DispatchMessageToSink(DAT_011d4b10.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (DAT_011dea3c->unk94.MagicTarget_HasDamageHealthEffect())
-            DispatchMessageToSink(DAT_011d47d4.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
+            DispatchMessageToSink(sNoWaitUnderWater.Setting_String_2(), 0, DAT_010208a0, 0, DAT_010162c0, false);
+        else if (((TickLists*)&ReferenceProcessLists)->ProcessLists_AreHostilActorsNear(crt_pPlayer->TESObjectREFR_GetInterior()))
+            DispatchMessageToSink(sNoWaitHostilActorsNear.Setting_String_2(), 0, DAT_010208a0, 0, DAT_010162c0, false);
+        else if (crt_pPlayer->MobileObject_GetCharController_2()->bhkCharacterController_GetState() == 1 || crt_pPlayer->MobileObject_GetCharController_2()->bhkCharacterController_GetState() == 2)
+            DispatchMessageToSink(sNoWaitInAir.Setting_String_2(), 0, DAT_010208a0, 0, DAT_010162c0, false);
+        else if (crt_pPlayer->FUN_008d6f30()->TESObjectCELL_GetCantWaitHere() || !crt_pPlayer->GetByteAt66E())
+            DispatchMessageToSink(sNoWaitInCell.Setting_String_2(), 0, DAT_010208a0, 0, DAT_010162c0, false);
+        else if (((TickLists*)&ReferenceProcessLists)->IsFlagged())
+            DispatchMessageToSink(sNoWaitInRadiation.Setting_String_2(), 0, DAT_010208a0, 0, DAT_010162c0, false);
+        else if (BSShaderNoLightingProperty_GetBaseTexture() && BSShaderNoLightingProperty_GetBaseTexture()->vf764() != 0.0)
+            DispatchMessageToSink(sNoWaitInRadiation.Setting_String_2(), 0, DAT_010208a0, 0, DAT_010162c0, false);
+        else if (crt_pPlayer->unk94.MagicTarget_HasDamageHealthEffect())
+            DispatchMessageToSink(sNoWaitTakingHealthDamage.Setting_String_2(), 0, DAT_010208a0, 0, DAT_010162c0, false);
         else
             Interface_CreateSleepMenu(0);
     }
@@ -7261,53 +7267,53 @@ axesDone:
     unk649 = false;
     if (PlayerCharacter_IsSleeping())
         PlayerCharacter_PlayerSleep();
-    if (TES_QCollisionDisableFlag() || *DAT_011e0b64.FUN_00408d60())
+    if (TES_QCollisionDisableFlag() || *bDisablePlayerCollision.Setting_Bool())
     {
-        if (!FUN_0050d4a0())
+        if (!TESForm_GetNoCollision())
         {
             MVec4 scratch;
-            TickController* controller = FUN_009306d0();
+            TickController* controller = MobileObject_GetCharController_2();
             if (controller)
             {
-                controller->SetPosition_005620e0(&origin);
+                controller->bhkCharacterController_SetPosition_2(&origin);
                 controller->bhkCharacterProxy_SetLinearVelocity(hkVector4_getZero());
             }
-            FUN_00693ef0(true);
+            NavMeshInfo_SetDisabled(true);
         }
         MPt delta = origin - oldOrigin;
         delta *= afDelta;
         vf2a8(oldOrigin + MPt(0.0f, 0.0f, delta.z));
     }
     else
-        FUN_00693ef0(false);
+        NavMeshInfo_SetDisabled(false);
     unk190->FUN_009ea570(side);
     unk190->vf014(afDelta);
     PlayerCharacter_CheckBorderRegion();
     if (animGroup & 0xf)
         flag = true;
     if (input->Controls_GetUserAction(0x19, 1))
-        DAT_011de134->Quicksave_008509a0();
+        pSaveLoadManager->BGSSaveLoadManager_Quicksave();
     if (input->Controls_GetUserAction(0x1a, 1))
-        DAT_011de134->LoadQuickSave();
+        pSaveLoadManager->LoadQuickSave();
 
     bool povPressed = input->Controls_GetUserAction(0x10, 1) > 0;
-    if (DAT_011e0780 ||
-        (povPressed && !FUN_005a03f0(8) && !vf214() && DAT_011f2250.FUN_0044ddc0() != 4 && !PlayerCharacter_IsPipboyActive() &&
-         !Interface_IsInPipboyMenu() && !DAT_011f2250.FUN_0044ddc0() && !(GetVtbl20Result() & 0x800)))
+    if (bDelayVATSMenu ||
+        (povPressed && !PlayerCharacter_GetControlsDisabled_2(8) && !vf214() && pVATS.FUN_0044ddc0() != 4 && !PlayerCharacter_IsPipboyActive() &&
+         !Interface_IsInPipboyMenu() && !pVATS.FUN_0044ddc0() && !(Actor_GetMoveMode() & 0x800)))
     {
         if (VATSMenu_BuildTargetList())
         {
             if (povPressed)
-                DAT_011f21d1 = !DAT_011dea3c->PlayerCharacter_Is3rdPerson();
+                bVATSReturnPlayerTo1stPerson = !crt_pPlayer->PlayerCharacter_Is3rdPerson();
             bool switchNow = false;
-            switch (GetAnimAction_008a7570())
+            switch (Actor_GetAnimAction())
             {
             case -1:
             case 7: {
                 TickSequence* sequence = thirdPersonAnim->Animation_GetCurrentSequence(4);
                 TickSequence* sequence2 = thirdPersonAnim->Animation_GetCurrentSequence(4);
-                TickAnimGroup* group = sequence ? sequence->FUN_0048f7f0() : 0;
-                int type = group ? group->FUN_005f2420() : 0xff;
+                TickAnimGroup* group = sequence ? sequence->BSAnimGroupSequence_GetAnimGroup() : 0;
+                int type = group ? group->TESAnimGroup_GetType() : 0xff;
                 if (type < 0xc4 || type >= 0xc7)
                     switchNow = true;
                 else if (sequence)
@@ -7323,17 +7329,17 @@ axesDone:
                 break;
             }
             }
-            if (switchNow && !unk64f && FUN_00716440() == BSTimer_QGlobalTimeMultiplierTarget() && !unk64d && IsWeaponDrawn() &&
+            if (switchNow && !unk64f && BSTimer_QGlobalTimeMultiplier() == BSTimer_QGlobalTimeMultiplierTarget() && !unk64d && IsWeaponDrawn() &&
                 !PlayerCharacter_IsVanityMode() && !unk64a && unk64c == unk64a)
             {
-                FUN_00529c90(TESImageSpaceModifier_GetGetHit());
-                DAT_011dea0c->Main_OnIdle_UpdateImageSpace(true);
+                ImageSpaceModifierInstanceForm_Stop(TESImageSpaceModifier_GetGetHit());
+                appMain->Main_OnIdle_UpdateImageSpace(true);
                 Interface_CreateVATSMenu();
-                DAT_011e0780 = false;
+                bDelayVATSMenu = false;
             }
             else
             {
-                DAT_011e0780 = true;
+                bDelayVATSMenu = true;
                 Actor_SetWantWeaponDrawn(true);
                 if (PlayerCharacter_IsVanityMode() || unk64a)
                 {
@@ -7347,25 +7353,25 @@ axesDone:
         else
         {
             BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(DAT_01077d84, 0x121).Play(false);
-            DAT_011e0780 = false;
+            bDelayVATSMenu = false;
         }
         flag = true;
     }
-    if (!PlayerCharacter_IsPipboyActive() && !DAT_011e0788 && !unk64f && (!unk64d || DAT_011e07b8) && !DAT_011e0780)
+    if (!PlayerCharacter_IsPipboyActive() && !pCurrentWater && !unk64f && (!unk64d || bVanityMode) && !bDelayVATSMenu)
     {
-        if ((input->Controls_GetUserAction(0xd, 1) || input->Controls_GetUserAction(0xd, 0)) && !FUN_005a03f0(0x10))
+        if ((input->Controls_GetUserAction(0xd, 1) || input->Controls_GetUserAction(0xd, 0)) && !PlayerCharacter_GetControlsDisabled_2(0x10))
         {
-            if (!Interface_IsInMenuMode() && DAT_011a3b31)
+            if (!Interface_IsInMenuMode() && bFOVTargetReached)
             {
                 flag = true;
                 DAT_011e07c1 = true;
-                if (!DAT_011e07b8)
+                if (!bVanityMode)
                 {
                     DAT_011e0bc0 = unk64b;
                     PlayerCharacter_SetFirstPerson(false);
                     DAT_011e07c4 = 0.0f;
-                    DAT_011e07b9 = false;
-                    DAT_011e07b8 = true;
+                    bAutoVanityMode = false;
+                    bVanityMode = true;
                     HUDMainMenu_UpdateVisibilityState(0x14);
                     DAT_011e0b60 = 0.0f;
                     DAT_011e0bbc = DAT_011e0b5c;
@@ -7373,14 +7379,14 @@ axesDone:
                 DAT_011e07c8 += afDelta;
             }
         }
-        else if (input->Controls_GetUserAction(0xd, 2) || (DAT_011e07b8 && !DAT_011e07b9))
+        else if (input->Controls_GetUserAction(0xd, 2) || (bVanityMode && !bAutoVanityMode))
         {
             DAT_011e07c4 = 0.0f;
-            DAT_011e07b9 = false;
-            DAT_011e07b8 = false;
+            bAutoVanityMode = false;
+            bVanityMode = false;
             HUDMainMenu_UpdateVisibilityState(1);
-            if (DAT_011e07c8 < *DAT_011cde8c.Setting_Float_00403e20() && (InterfaceManager_Has360Controller() || DAT_011e0bbc == DAT_011e0b5c) &&
-                !FUN_005a03f0(0x10))
+            if (DAT_011e07c8 < *DAT_011cde8c.Setting_Float_2() && (InterfaceManager_Has360Controller() || DAT_011e0bbc == DAT_011e0b5c) &&
+                !PlayerCharacter_GetControlsDisabled_2(0x10))
             {
                 if (DAT_011e0bc0)
                     PlayerCharacter_SetFirstPerson(!unk64e);
@@ -7398,7 +7404,7 @@ axesDone:
     bool movingTarget = false;
     if (unk68->vf4c8() && (animGroup & 0xf))
         movingTarget = true;
-    if ((input->Controls_GetUserAction(5, 1) || movingTarget) && !DAT_011e0780 && !PlayerCharacter_IsPipboyActive() && !Interface_IsInMenuMode() &&
+    if ((input->Controls_GetUserAction(5, 1) || movingTarget) && !bDelayVATSMenu && !PlayerCharacter_IsPipboyActive() && !Interface_IsInMenuMode() &&
         !vf234() && !adjusted && !PlayerCharacter_GetTempPerson())
     {
         TickRef* target = FUN_00703350();
@@ -7406,7 +7412,7 @@ axesDone:
         bool blocked = false;
         if (target && target->TESObjectREFR_IsFurniture() && weaponDrawn)
             blocked = true;
-        if (FUN_005a03f0(1))
+        if (PlayerCharacter_GetControlsDisabled_2(1))
             blocked = true;
         if (target && target->vf224())
         {
@@ -7417,10 +7423,10 @@ axesDone:
         if (target && target->vf100())
         {
             TickRef* actor = target;
-            TickProc* targetProcess = actor->FUN_008d8520();
+            TickProc* targetProcess = actor->BSShaderNoLightingProperty_GetBaseTexture();
             if (!actor->vf22c(0) &&
                 (actor->Actor_IsPointDeepUnderWater(actor->vf1f4(), actor->FUN_008d6f30(), DAT_01084d20) ||
-                 DAT_011dea3c->Actor_IsPointDeepUnderWater(DAT_011dea3c->vf1f4(), FUN_008d6f30(), DAT_01084d20) ||
+                 crt_pPlayer->Actor_IsPointDeepUnderWater(crt_pPlayer->vf1f4(), FUN_008d6f30(), DAT_01084d20) ||
                  (targetProcess && targetProcess->vf610() == 5) || (targetProcess && targetProcess->vf610() == 6)))
                 blocked = true;
         }
@@ -7437,7 +7443,7 @@ axesDone:
             blocked = true;
             break;
         }
-        switch (GetAnimAction_008a7570())
+        switch (Actor_GetAnimAction())
         {
         case -1:
             break;
@@ -7456,22 +7462,22 @@ axesDone:
             if (target && !movingTarget)
             {
                 TickList list;
-                FUN_005e58f0(0x1b, this, target, &list, target);
+                BGSEntryPoint_HandleEntryPoint(0x1b, this, target, &list, target);
                 if (!list.FUN_008256d0())
                 {
-                    if (!BuildActionMenu(&list, target))
+                    if (!MessageMenu_AddMessageToQueue_2(&list, target))
                     {
-                        int count = target->GetExtraDataShort();
+                        int count = target->TESObjectREFR_GetCount();
                         if (target->TESObjectREFR_Activate(this, false, 0, count))
                             activateFallback = false;
                     }
                 }
                 else
                 {
-                    int count = target->GetExtraDataShort();
+                    int count = target->TESObjectREFR_GetCount();
                     if (target->TESObjectREFR_Activate(this, false, 0, count))
                         activateFallback = false;
-                    else if (target->TESObjectREFR_GetLock() && target->TESObjectREFR_GetLock()->FUN_004309e0(target) != 5 &&
+                    else if (target->TESObjectREFR_GetLock() && target->TESObjectREFR_GetLock()->REFR_LOCK_GetLockLevel(target) != 5 &&
                              !target->TESObjectREFR_GetInaccessible())
                         activateFallback = false;
                 }
@@ -7501,36 +7507,36 @@ axesDone:
         }
         flag = true;
     }
-    if (DAT_011e07b9)
+    if (bAutoVanityMode)
     {
-        if (flag || FUN_005a03f0(0x10))
+        if (flag || PlayerCharacter_GetControlsDisabled_2(0x10))
             PlayerCharacter_StopVanityMode();
         else
         {
-            DAT_011e08fc -= *DAT_011cd4cc.Setting_Float_00403e20() * DAT_01023128 * afDelta;
-            DAT_011e0bb8 += *DAT_011cd198.Setting_Float_00403e20() * DAT_01023128 * afDelta;
-            DAT_011e08f4 = (float)(sin_004e44b0(DAT_011e0bb8) * (double)*DAT_011cd984.Setting_Float_00403e20() * DAT_01023128);
+            DAT_011e08fc -= *DAT_011cd4cc.Setting_Float_2() * DAT_01023128 * afDelta;
+            DAT_011e0bb8 += *DAT_011cd198.Setting_Float_2() * DAT_01023128 * afDelta;
+            DAT_011e08f4 = (float)(sin_004e44b0(DAT_011e0bb8) * (double)*fVanityModeAutoYDegrees.Setting_Float_2() * DAT_01023128);
             if (DAT_011e0bb8 > DAT_0101ff48)
                 DAT_011e0bb8 = (float)(DAT_011e0bb8 - DAT_0101ff48);
         }
     }
-    else if (!DAT_011e07b8)
+    else if (!bVanityMode)
     {
         if (flag)
             DAT_011e07c4 = 0.0f;
         else
             DAT_011e07c4 += afDelta;
-        if (DAT_011e09e0.FUN_004b9930() && DAT_011e07c4 > *DAT_011ccf50.Setting_Float_00403e20() && !FUN_005a03f0(0x10))
+        if (bDisableAutoVanityMode.FUN_004b9930() && DAT_011e07c4 > *DAT_011ccf50.Setting_Float_2() && !PlayerCharacter_GetControlsDisabled_2(0x10))
         {
             DAT_011e07bc = DAT_011e0b5c;
             DAT_011e08fc = 0.0f;
             if (unk64a)
-                DAT_011e08f4 = FUN_00931d70();
+                DAT_011e08f4 = MobileObject_GetLooking();
             else
                 DAT_011e08f4 = 0.0f;
             PlayerCharacter_ForceTemp3rdPerson(true);
-            DAT_011e07b9 = true;
-            DAT_011e07b8 = true;
+            bAutoVanityMode = true;
+            bVanityMode = true;
             HUDMainMenu_UpdateVisibilityState(0x14);
             DAT_011e07c3 = true;
         }
@@ -7546,43 +7552,43 @@ axesDone:
         DAT_011e07ec->bhkRigidBody_SetLinearVelocity(*(MPt*)&DAT_011f426c);
     }
     if (!vf22c(0) && !vf2e8())
-        FUN_008c3c40(0, 0);
+        Actor_UpdateMagic(0, 0);
     firstPersonAnim->SetMoveSpeed(thirdPersonAnim->GetMoveSpeed_009442a0());
     firstPersonAnim->Animation_SetAttackSpeed(thirdPersonAnim->Projectile_GetDistanceMoved());
     if (!Interface_InDialog())
         UpdateScopeZoom(afDelta);
     unk64a = !unk64a;
     UpdateFaceAnimation(afDelta);
-    Actor_UpdateAnimationMovement(FUN_00950a60(!unk64a), afDelta);
+    Actor_UpdateAnimationMovement(PlayerCharacter_GetAnimation_2(!unk64a), afDelta);
     unk64a = !unk64a;
     UpdateFaceAnimation(afDelta);
-    Actor_UpdateAnimationMovement(FUN_00950a60(!unk64a), afDelta);
+    Actor_UpdateAnimationMovement(PlayerCharacter_GetAnimation_2(!unk64a), afDelta);
     Actor_HandlePostAnimationActions();
     if (!DAT_011f21d0)
         PlayerCharacter_UpdateCamera(false, false);
-    FUN_008d6f30()->UpdateRefPlacement(this, 1, 0);
-    FUN_00450b80(0)->FUN_00b5d9f0(vf1d0(), true);
+    FUN_008d6f30()->TESObjectCELL_TestObjectAgainstMultibounds(this, 1, 0);
+    BSShaderManager_GetShadowSceneNode(0)->TaskQueueInterface_QueueObjectUpdate_2(vf1d0(), true);
     if (unk68->vf6b8())
         unk68->vf6b8()->MuzzleFlash_Update(afDelta, this);
     if (vf22c(0) &&
-        !(DAT_011f2250.FUN_0044ddc0() == 4 && DAT_011f2250.VATS_GetCurrentAction() && DAT_011f2250.VATS_GetCurrentAction()->unk00 == 0xf))
-        DAT_011f2250.VATS_InitPlayerDeath();
+        !(pVATS.FUN_0044ddc0() == 4 && pVATS.VATS_GetCurrentAction() && pVATS.VATS_GetCurrentAction()->unk00 == 0xf))
+        pVATS.VATS_InitPlayerDeath();
     TESObjectCELL_UpdateSeenDataForPlayer();
     if (!DAT_011e0bb0 || DAT_011e0bb0 != FUN_008d6f30())
     {
         DAT_011e0bb0 = FUN_008d6f30();
-        if (DAT_011c3b3c->ModelLoader_IsFileQueuedForCell(DAT_011e0bb0))
+        if (pModelLoader->ModelLoader_IsFileQueuedForCell(DAT_011e0bb0))
         {
-            DAT_011dea10->TES_ShowLoadingAreaMessage(DAT_0108b028);
-            DAT_011c3b3c->UpdateRelationStates(DAT_011e0bb0);
-            DAT_01202d98->LoadQueuedPriority(0);
+            g_tes->TES_ShowLoadingAreaMessage(DAT_0108b028);
+            pModelLoader->ModelLoader_UpdateQueuedReferencePriorities(DAT_011e0bb0);
+            pIOManager->LoadQueuedPriority(0);
         }
     }
     menuBusy = false;
-    if (GetCharacterProgressionInfo()->QReadyToLevelUp() && !PlayerCharacter_IsPlayerCharacterInCombat(&menuBusy) && !DAT_011f2250.VATS_IsInVats() && HUDMainMenu_IsXPMeterFinishedMoving() &&
+    if (GetCharacterProgressionInfo()->QReadyToLevelUp() && !PlayerCharacter_IsPlayerCharacterInCombat(&menuBusy) && !pVATS.VATS_IsInVats() && HUDMainMenu_IsXPMeterFinishedMoving() &&
         Interface_IsPipboyClosed() && !InterfaceManager_GetContainerMenuQueued() && !PlayerCharacter_GetInChargen())
-        GetCharacterProgressionInfo()->LevelUpPlayer();
-    if (unke0c && !PlayerCharacter_IsPlayerCharacterInCombat(&menuBusy) && !DAT_011f2250.VATS_IsInVats() && !Interface_InDialog() && !IsStartMenuFlag1Set())
+        GetCharacterProgressionInfo()->CharacterProgression_BeginLevelUp();
+    if (unke0c && !PlayerCharacter_IsPlayerCharacterInCombat(&menuBusy) && !pVATS.VATS_IsInVats() && !Interface_InDialog() && !StartMenu_PauseMenuIsActive())
     {
         unke0c->DisplayReputationTitleChange();
         unke0c = 0;
@@ -7591,7 +7597,7 @@ axesDone:
         unk68->vf104();
     PlayerCharacter_UpdatePlayerCombat(afDelta);
 
-    if (DAT_011dea3c->Actor_IsAttacking())
+    if (crt_pPlayer->Actor_IsAttacking())
     {
         if (DAT_011e0bac < 1.0)
         {
@@ -7608,19 +7614,19 @@ axesDone:
         if (face)
             face->vfb4(DAT_01016248, 1, 0, 0, 0, 0);
     }
-    if (weaponToggled && unkd6c < *DAT_011ce3a8.Setting_Float_00403e20() && unkd70 <= 0.0 && PlayerCharacter_AttemptYield())
-        unkd70 = *DAT_011cedb8.Setting_Float_00403e20();
+    if (weaponToggled && unkd6c < *fCombatYieldTime.Setting_Float_2() && unkd70 <= 0.0 && PlayerCharacter_AttemptYield())
+        unkd70 = *DAT_011cedb8.Setting_Float_2();
     if (unkd70 > 0.0)
     {
         unkd70 -= afDelta;
-        unkd70 = BSMAX_00404010(unkd70, 0.0f);
+        unkd70 = BSMAX_2(unkd70, 0.0f);
     }
     if (unk68->vf148())
     {
         TickWeapon* regenWeapon = unk68->vf148()->FUN_0044ddc0();
         if (regenWeapon->GetAmmoRegenRate(unk68->vf148()->HasEffect(6)) > 0.0)
         {
-            PlayerCharacter_SetTimeSinceLastAmmoRegenTick(TESNPC_GetHeight() - DAT_011f6394.FUN_0084d030());
+            PlayerCharacter_SetTimeSinceLastAmmoRegenTick(TESNPC_GetHeight() - appTimer.FUN_0084d030());
             if (unk68->vf14c() && TESNPC_GetHeight() <= 0.0)
             {
                 PlayerCharacter_SetTimeSinceLastAmmoRegenTick(regenWeapon->GetAmmoRegenRate(unk68->vf148()->HasEffect(6)));
@@ -7634,9 +7640,9 @@ axesDone:
             else if (TESNPC_GetHeight() <= 0.0)
             {
                 TESContainer container;
-                container.FUN_004818e0(weapon->TESObjectWEAP_GetCurrentAmmo(DAT_011dea3c), 1, 0);
-                container.AddContainerToReference(DAT_011dea3c, 1);
-                DAT_011dea3c->Actor_EquipObject(weapon->TESObjectWEAP_GetCurrentAmmo(DAT_011dea3c), 1, 0, true, false, false);
+                container.TESContainer_AddObject(weapon->TESObjectWEAP_GetCurrentAmmo(crt_pPlayer), 1, 0);
+                container.AddContainerToReference(crt_pPlayer, 1);
+                crt_pPlayer->Actor_EquipObject(weapon->TESObjectWEAP_GetCurrentAmmo(crt_pPlayer), 1, 0, true, false, false);
             }
         }
     }
@@ -7650,7 +7656,7 @@ axesDone:
             {
                 while (item && *item->FUN_006815c0())
                 {
-                    if ((*item->FUN_006815c0())->FUN_00401170() == 0x3a)
+                    if ((*item->FUN_006815c0())->TESForm_GetFormType() == 0x3a)
                     {
                         TESObjectSTAT* stat =
                             dynamic_cast<TESObjectSTAT*>((TESBoundObject*)(*item->FUN_006815c0())->BGSSaveFormBuffer_GetForm());
@@ -7663,15 +7669,15 @@ axesDone:
                                 float radius = refB->vf1d0()->NiAVObject_GetWorldBoundRadius();
                                 radius *= radius;
                                 TickRef* refC = *item->FUN_006815c0();
-                                if ((double)radius > (*refC->vf1f4() - *vf1f4()).FUN_004a7290())
+                                if ((double)radius > (*refC->vf1f4() - *vf1f4()).NiPoint3_SqrLength())
                                 {
                                     TickSoundID* ambient = TESSound_GetPassThroughSound(static_cast<signed char>(stat->cPassThroughSoundIndex));
                                     if (ambient)
                                     {
                                         BSAudio_QInstance()
-                                            ->GetSoundHandleByFormID_00ad73b0(ambient->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x101)
+                                            ->BSAudio_GetSoundHandleByNumericID(ambient->TESForm_GetFormID(), 0x101)
                                             .Play(false);
-                                        DAT_011e0ba8 = Cmd_GetSessionTime_Execute() + FUN_00944460(1500, 2000);
+                                        DAT_011e0ba8 = Cmd_GetSessionTime_Execute() + RandomInt(1500, 2000);
                                     }
                                 }
                             }
@@ -7695,7 +7701,7 @@ axesDone:
             unk1a0->ContinuousBeamProjectile_SetKill(this);
         unk1a0->vf310(0.0f);
     }
-    if (unke24 > 0.0 && (double)Cmd_GetSessionTime_Execute() - unke24 > *DAT_011d03a0.Setting_Float_00403e20() * 1000.0)
+    if (unke24 > 0.0 && (double)Cmd_GetSessionTime_Execute() - unke24 > *DAT_011d03a0.Setting_Float_2() * 1000.0)
         unke24 = DAT_01012054;
 }
 

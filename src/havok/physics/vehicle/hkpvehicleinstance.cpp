@@ -73,9 +73,9 @@ public:
     PacketCallLocal_00e38140* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(PacketCallLocal_00e38140* vector);
     void __thiscall SetQuaternionComponentsFromVector(const PacketCallLocal_00e38140* vector);
-    PacketCallLocal_00e38140& ComputeValue_00e531a0(int parameter);
-    PacketCallLocal_00e38140 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    PacketCallLocal_00e38140& hkaNURBS_Point_OperatorAddAssign(int parameter);
+    PacketCallLocal_00e38140 hkaNURBS_Point_OperatorAdd(int parameter);
+    void hkQuaternion_normalize_2();
 
     void operator=(const PacketCallLocal_00e38140& vector);
     float& operator()(int index);
@@ -246,12 +246,12 @@ struct VUC_Transmission
     int m_iGearCount;
     int m_iGearCapacity;
 };
-struct FUN_00e39400
+struct hkpVehicleBrake_WheelBreakingOutput // src: XBOX_RETAIL_PDB 0x82b4cbf0 (old: FUN_00e39400)
 {
     VUC_RealArray m_kFirstRealArray;
     VUC_RealArray m_kSecondRealArray;
     float m_unk18;
-    FUN_00e39400()
+    hkpVehicleBrake_WheelBreakingOutput()
     {
         m_kFirstRealArray.m_data = 0;
         m_kFirstRealArray.m_iElementCount = 0;
@@ -260,7 +260,7 @@ struct FUN_00e39400
         m_kSecondRealArray.m_iElementCount = 0;
         m_kSecondRealArray.m_iCapacityState = 0x80000000;
     }
-    ~FUN_00e39400() throw();
+    ~hkpVehicleBrake_WheelBreakingOutput() throw();
 };
 
 struct VUC_Instance
@@ -274,12 +274,12 @@ struct VUC_Instance
     const char* m_name;
     void* m_pEntity;
     VUC_Data* m_data;
-    void FUN_00e37aa0(float dt, void* det) throw();
+    void hkpVehicleInstance_updateWheels(float dt, void* det) throw();
     void hkpVehicleInstance_updateDriverInput(float deltaTime, VUC_Filtered& filteredDriverInputInfo) throw();
     void hkpVehicleInstance_updateSteering(float deltaTime, const VUC_Filtered& filteredDriverInputInfo) throw();
     void hkpVehicleInstance_updateTransmission(float deltaTime, VUC_Transmission& transmissionInfo) throw();
     void hkpVehicleInstance_updateEngine(float deltaTime, const VUC_Filtered& filteredDriverInputInfo, VUC_Transmission& transmissionInfo) throw();
-    void hkpVehicleInstance_updateBrake(float deltaTime, const VUC_Filtered& filteredDriverInputInfo, FUN_00e39400& wheelBreakingInfo) throw();
+    void hkpVehicleInstance_updateBrake(float deltaTime, const VUC_Filtered& filteredDriverInputInfo, hkpVehicleBrake_WheelBreakingOutput& wheelBreakingInfo) throw();
     void NotifyListener(float dt, void* det, VUC_RealArray& s) throw();
     void hkpVehicleInstance_updateAerodynamics(float dt, void* aero) throw();
     void hkpVehicleInstance_updateComponents(const VUC_StepInfo& stepInfo, void* cdInfo, void* aerodynamicsDragInfo,
@@ -310,7 +310,7 @@ void VUC_Instance::hkpVehicleInstance_updateComponents(const VUC_StepInfo& stepI
 
     VUC_Filtered filteredInput;
     VUC_Transmission transmission;
-    FUN_00e39400 breakingInfo;
+    hkpVehicleBrake_WheelBreakingOutput breakingInfo;
     {
         int n = m_data->m_iWheelCount;
         char** cur = (char**)hkMemoryRouter_getInstance();
@@ -321,7 +321,7 @@ void VUC_Instance::hkpVehicleInstance_updateComponents(const VUC_StepInfo& stepI
 
     const float deltaTime = stepInfo.m_fTimeStep;
 
-    FUN_00e37aa0(deltaTime, cdInfo);
+    hkpVehicleInstance_updateWheels(deltaTime, cdInfo);
     hkpVehicleInstance_updateDriverInput(deltaTime, filteredInput);
     hkpVehicleInstance_updateSteering(deltaTime, filteredInput);
     hkpVehicleInstance_updateTransmission(deltaTime, transmission);
@@ -401,9 +401,9 @@ struct VUC_DeltaTime
     float m_fInverseDeltaTime;
 };
 
-void __cdecl hkpVehicleFrictionDescription_ProcessEntries_00e59a40(void* a, void* b, void* c, void* d);
+void __cdecl hkVehicleFrictionApplyVehicleFriction(void* a, void* b, void* c, void* d);
 
-struct FUN_00e38080StandIn
+struct hkpVehicleInstance_View5 // src: XBOX_RETAIL_PDB 0x82b4b278 (old: FUN_00e38080StandIn)
 {
     unsigned char m_unknown00[0x1c];
     unsigned char* m_data;
@@ -418,20 +418,20 @@ struct FUN_00e38080StandIn
 // pdb: hkpVehicleInstance::applyFrictionSolver | hkpVehicleInstance.obj | retail, upstream name already matches, high
 // pdb params: stepInfo, frictionParams
 // pdb locals: vehStepInfo
-void FUN_00e38080StandIn::hkpVehicleInstance_applyFrictionSolver(const VUC_StepInfo& stepInfo, void* frictionParams)
+void hkpVehicleInstance_View5::hkpVehicleInstance_applyFrictionSolver(const VUC_StepInfo& stepInfo, void* frictionParams)
 {
     VUC_DeltaTime deltaTime;
     deltaTime.m_fTimeStep = stepInfo.m_fTimeStep;
     deltaTime.m_fInverseDeltaTime = stepInfo.m_fInverseDeltaTime;
 
-    hkpVehicleFrictionDescription_ProcessEntries_00e59a40(&deltaTime, m_data + 0xa4, frictionParams, &m_object54);
+    hkVehicleFrictionApplyVehicleFriction(&deltaTime, m_data + 0xa4, frictionParams, &m_object54);
 }
 
-extern int DAT_010df34c;
+extern int hkpVehicleInstance_vftable; // src: EXE 0x010df34c (old: DAT_010df34c)
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
 void __fastcall hkpUnaryAction_dtor(void*);
 
-struct FUN_00e38bf0
+struct hkpVehicleInstance_View6 // src: XBOX_RETAIL_PDB 0x82b4c1a8 (old: FUN_00e38bf0)
 {
     void* m_vtbl;
     char m_uiStandInValue[0x18];
@@ -465,16 +465,17 @@ struct FUN_00e38bf0
     int m_sizec4;
     int m_capacityc8;
 
-    FUN_00e38bf0();
-    ~FUN_00e38bf0();
+    hkpVehicleInstance_View6();
+    ~hkpVehicleInstance_View6();
 };
 
 // Resets the vtable, releases the twelve referenced objects, frees the three dynamic arrays through the memory router allocator, and calls FUN_00d2b2b0.
 // @fnv 0x00e38bf0
+// src: XBOX_RETAIL_PDB 0x82b4c1a8
 // pdb: hkpVehicleInstance::~hkpVehicleInstance | hkpVehicleInstance.obj | retail, object-file gap fill, high
-FUN_00e38bf0::~FUN_00e38bf0()
+hkpVehicleInstance_View6::~hkpVehicleInstance_View6()
 {
-    m_vtbl = &DAT_010df34c;
+    m_vtbl = &hkpVehicleInstance_vftable;
 
     if (m_ref1c)
         m_ref1c->removeReference();
@@ -734,7 +735,7 @@ class hkActionE379
     virtual void V9();
 };
 
-class FUN_00e37910_cls
+class hkpVehicleInstance_View3 // src: XBOX_RETAIL_PDB 0x82b4a8b8 (old: FUN_00e37910_cls)
 {
   public:
     int m_00;
@@ -762,7 +763,7 @@ class FUN_00e37910_cls
 // src: HAVOK_LIB 0x00e37910
 // pdb: hkpVehicleInstance::removeFromWorld | hkpVehicleInstance.obj | retail, upstream name already matches, high
 // pdb locals: assertBuf, ostr
-void FUN_00e37910_cls::hkpVehicleInstance_removeFromWorld()
+void hkpVehicleInstance_View3::hkpVehicleInstance_removeFromWorld()
 {
     m_pAction->V9();
     reinterpret_cast<hkpWorld*>(m_pEntity->m_world)->ProcessTarget(reinterpret_cast<hkpRigidBody*>(m_pEntity));
@@ -774,13 +775,13 @@ struct VUC_BrakingStrategy
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
-    virtual void calculate(float dt, VUC_Instance* vehicle, const VUC_Filtered& input, FUN_00e39400& output);
+    virtual void calculate(float dt, VUC_Instance* vehicle, const VUC_Filtered& input, hkpVehicleBrake_WheelBreakingOutput& output);
 };
 // @fnv 0x00e38a30
 // src: XBOX_RETAIL_PDB 0x00e38a30
 // pdb: hkpVehicleInstance::updateBrake | hkpVehicleInstance.obj | retail, object-file gap fill, high
 // pdb params: deltaTime, filteredDriverInputInfo, wheelBreakingInfo
-void VUC_Instance::hkpVehicleInstance_updateBrake(float deltaTime, const VUC_Filtered& filteredDriverInputInfo, FUN_00e39400& wheelBreakingInfo) throw()
+void VUC_Instance::hkpVehicleInstance_updateBrake(float deltaTime, const VUC_Filtered& filteredDriverInputInfo, hkpVehicleBrake_WheelBreakingOutput& wheelBreakingInfo) throw()
 {
     hkpVehicleInstance* vehicle = reinterpret_cast<hkpVehicleInstance*>(this);
     VUC_RealArray& rFixedArray = wheelBreakingInfo.m_kSecondRealArray;
@@ -1087,12 +1088,12 @@ class hkClonableE392
     virtual hkClonableE392* clone() throw();
 };
 
-class hkSourceE392;
+class hkpVehicleInstance_View9;
 
-class FUN_00e38b20
+class hkpVehicleInstance_View2 // src: XBOX_RETAIL_PDB 0x82b4c0b0 (old: FUN_00e38b20)
 {
   public:
-    virtual ~FUN_00e38b20() throw();
+    virtual ~hkpVehicleInstance_View2() throw();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     int m_08;
@@ -1117,23 +1118,23 @@ class FUN_00e38b20
 
     void* operator new(unsigned int nbytes)
     {
-        FUN_00e38b20* b = static_cast<FUN_00e38b20*>(
+        hkpVehicleInstance_View2* b = static_cast<hkpVehicleInstance_View2*>(
             static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance())->heap().blockAlloc(nbytes));
         b->m_usMemSizeAndFlags = static_cast<unsigned short>(nbytes);
         return b;
     }
 
-    FUN_00e38b20(const hkShapeE392* chassis) throw();
-    void CopyVehicleFields(const hkSourceE392* pkOther) throw();
+    hkpVehicleInstance_View2(const hkShapeE392* chassis) throw();
+    void CopyVehicleFields(const hkpVehicleInstance_View9* pkOther) throw();
 };
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 1131
-typedef char fnv_check_e39210[(sizeof(FUN_00e38b20) == 0xd4) ? 1 : -1];
+typedef char fnv_check_e39210[(sizeof(hkpVehicleInstance_View2) == 0xd4) ? 1 : -1];
 #endif
 #line 1132
 
-class hkSourceE392
+class hkpVehicleInstance_View9 // src: XBOX_RETAIL_PDB 0x82b4c978 (old: hkSourceE392)
 {
   public:
     char unk00[0x3c];
@@ -1142,7 +1143,7 @@ class hkSourceE392
     char unk44[0x58];
     hkClonableE392* m_9c;
 
-    FUN_00e38b20* hkpVehicleInstance_clone(const hkInputE392* newEntities, int newPhantoms) throw();
+    hkpVehicleInstance_View2* hkpVehicleInstance_clone(const hkInputE392* newEntities, int newPhantoms) throw();
 };
 
 // Allocates a clone of this source for the given input, copies the shape, creates an agent, clones m_9c and calls FUN_00c90510 on the clone's reference objects.
@@ -1150,10 +1151,10 @@ class hkSourceE392
 // src: HAVOK_LIB 0x00e39210
 // pdb: hkpVehicleInstance::clone | hkpVehicleInstance.obj | retail, upstream name already matches, high
 // pdb params: newEntities, newPhantoms
-FUN_00e38b20* hkSourceE392::hkpVehicleInstance_clone(const hkInputE392* newEntities, int newPhantoms) throw()
+hkpVehicleInstance_View2* hkpVehicleInstance_View9::hkpVehicleInstance_clone(const hkInputE392* newEntities, int newPhantoms) throw()
 {
     const hkShapeE392* pkShape = newEntities->m_info->m_pCollisionShape;
-    FUN_00e38b20* pkClone = new FUN_00e38b20(pkShape);
+    hkpVehicleInstance_View2* pkClone = new hkpVehicleInstance_View2(pkShape);
     pkClone->CopyVehicleFields(this);
     pkClone->m_08 = 0;
     pkClone->m_0c = 0;
@@ -1318,7 +1319,7 @@ struct Q_e380c0_A
     int udc;
     Q_e380c0_Sub sub;
 };
-struct Q_e380c0_cls
+struct hkpVehicleInstance_View7 // src: XBOX_RETAIL_PDB 0x82b4b2b8 (old: Q_e380c0_cls)
 {
     int u00, u04, u08, u0c, u10, u14;
     Q_e380c0_A* a;
@@ -1330,7 +1331,7 @@ struct Q_e380c0_cls
 // pdb: hkpVehicleInstance::applyResultsToChassis | hkpVehicleInstance.obj | retail, object-file gap fill, high
 // pdb params: accumulatorForChassis
 // pdb locals: angVelWs
-void Q_e380c0_cls::hkpVehicleInstance_applyResultsToChassis(const PacketCallLocal_00e38140* accumulatorForChassis)
+void hkpVehicleInstance_View7::hkpVehicleInstance_applyResultsToChassis(const PacketCallLocal_00e38140* accumulatorForChassis)
 {
     Q_e380c0_Sub& s = a->sub;
     __m128 v = reinterpret_cast<const __m128&>(accumulatorForChassis[2].q);
@@ -1444,10 +1445,10 @@ struct VehStep_Entity
     int unkD8;
     int unkDC;
     VehStep_Motion m_pMotionState;
-    void activate_00c9c1d0();
+    void hkpEntity_activate();
     VehStep_Motion* getMotion()
     {
-        activate_00c9c1d0();
+        hkpEntity_activate();
         return &m_pMotionState;
     }
 };
@@ -1556,10 +1557,10 @@ struct VehStep_Vehicle
     VehStep_Damper* m_pVelocityDamper;
 
     void UpdateWheelContactsAndAxleBodies(float dt, void* a2, void* a3, VehStep_Ground& ground, VehStep_FrictionParams& params);
-    void ProcessEntries_00e37d60(const VUC_StepInfo& stepInfo, VehStep_Ground& ground, VehStep_Accumulator& atLast,
+    void hkpVehicleInstance_getAxleParams(const VUC_StepInfo& stepInfo, VehStep_Ground& ground, VehStep_Accumulator& atLast,
                       VehStep_Accumulators& accs, VehStep_FrictionParams& params);
-    void UpdateFields_00e37740(const VUC_StepInfo& stepInfo, VehStep_FrictionParams& params);
-    void UpdateFields_00e376e0(float dt, VehStep_Accumulator& chassis);
+    void hkpVehicleInstance_prepareFrictionSolverParams(const VUC_StepInfo& stepInfo, VehStep_FrictionParams& params);
+    void hkpVehicleInstance_getExtraTorqueFactor(float dt, VehStep_Accumulator& chassis);
     void hkpVehicleInstance_applyResultsToChassis(VehStep_Accumulator& accumulatorForChassis);
     void hkpVehicleInstance_applyResultsToGround(float deltaTime, VehStep_FrictionParams& axleParams, VehStep_Ground& ground);
     void hkpVehicleInstance_applyResultsToWheelInfo(float dt, VehStep_Ground& ground, VehStep_FrictionParams& frictionParams);
@@ -1606,9 +1607,9 @@ void VehStep_Vehicle::hkpVehicleInstance_simulateVehicle(const VUC_StepInfo& ste
 
     UpdateWheelContactsAndAxleBodies(dt, suspensionForceAtWheel, totalLinearForceAtWheel, ground, frictionParams);
     frictionParams.m_fTorquePitchFactor = m_data->m_fTorquePitchFactor;
-    ProcessEntries_00e37d60(stepInfo, ground, frictionParams.m_kSecondAccumulator, accumulators, frictionParams);
-    UpdateFields_00e37740(stepInfo, frictionParams);
-    UpdateFields_00e376e0(dt, frictionParams.m_pChassisCollidable);
+    hkpVehicleInstance_getAxleParams(stepInfo, ground, frictionParams.m_kSecondAccumulator, accumulators, frictionParams);
+    hkpVehicleInstance_prepareFrictionSolverParams(stepInfo, frictionParams);
+    hkpVehicleInstance_getExtraTorqueFactor(dt, frictionParams.m_pChassisCollidable);
     hkpVehicleInstance_applyFrictionSolver(stepInfo, frictionParams);
     hkpVehicleInstance_applyResultsToChassis(frictionParams.m_pChassisCollidable);
     hkpVehicleInstance_applyResultsToGround(dt, frictionParams, ground);
@@ -1630,7 +1631,7 @@ void VehStep_Vehicle::hkpVehicleInstance_simulateVehicle(const VUC_StepInfo& ste
 }
 }  // namespace fnv_00e385e0
 
-struct FUN_00e39300_class
+struct hkpVehicleInstance_WheelInfo // src: XBOX_RETAIL_PDB 0x82b4ca90 (old: FUN_00e39300_class)
 {
     __m128 unk00;
     __m128 unk10;
@@ -1659,13 +1660,13 @@ struct FUN_00e39300_class
     float unkcc;
     float unkd0;
     float unkd4;
-    FUN_00e39300_class& CopyFieldsExcept48And4C(const FUN_00e39300_class* src);
+    hkpVehicleInstance_WheelInfo& CopyFieldsExcept48And4C(const hkpVehicleInstance_WheelInfo* src);
 };
 
 // Copies most fields from src into this, skipping unk48 and unk4c, and returns *this.
 // @fnv 0x00e39300
 // src: GUESS 0x00e39300 (confidence: medium)
-FUN_00e39300_class& FUN_00e39300_class::CopyFieldsExcept48And4C(const FUN_00e39300_class* src)
+hkpVehicleInstance_WheelInfo& hkpVehicleInstance_WheelInfo::CopyFieldsExcept48And4C(const hkpVehicleInstance_WheelInfo* src)
 {
     unk00 = src->unk00;
     unk10 = src->unk10;
@@ -1946,7 +1947,7 @@ VehicleDataE39& VehicleDataE39::CopyVehicleFields(const VehicleDataE39& kOther)
 }
 
 extern "C" void _mm_store_ps(float*, __m128);
-extern const __m128 DAT_01267e30;
+extern const __m128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern const __m128 DAT_010c7190;
 extern const __m128 DAT_010c71b0;
 extern const float DAT_01012068;
@@ -1977,7 +1978,7 @@ struct WheelInit
 void WheelInit::hkpVehicleInstance_WheelInfo_init()
 {
     __m128 normal = DAT_010c7190;
-    reinterpret_cast<__m128&>(m00.m_vComponents) = DAT_01267e30;
+    reinterpret_cast<__m128&>(m00.m_vComponents) = hkVector4Zero;
     reinterpret_cast<__m128&>(m10.m_vComponents) = normal;
     float* d = &m10.w;
     *d = 1.0f;
@@ -2033,8 +2034,9 @@ void __stdcall hkpVehicleInstance_handleFixedGroundAccum(int, FnvVehicleState* s
 
 // Frees the backing buffers of m_kSecondRealArray and m_kFirstRealArray via the thread allocator and resets their state to empty.
 // @fnv 0x00e39400
+// src: XBOX_RETAIL_PDB 0x82b4cbf0
 // pdb: hkpVehicleBrake::WheelBreakingOutput::~WheelBreakingOutput | hkpVehicleInstance.obj | retail, object-file run extension, low
-FUN_00e39400::~FUN_00e39400() throw()
+hkpVehicleBrake_WheelBreakingOutput::~hkpVehicleBrake_WheelBreakingOutput() throw()
 {
     hkMemoryRouter* m = (hkMemoryRouter*)hkMemoryRouter_getInstance();
     hkMemoryAllocator* alloc = m->m_heap;
@@ -2532,11 +2534,11 @@ void VehFr_Vehicle::hkpVehicleInstance_applyResultsToGround(float deltaTime, Veh
 }
 
 namespace fnv_00e38b20 {
-class FUN_00d2b260
+class hkpUnaryAction_View3 // src: XBOX_RETAIL_PDB 0x82a111f8 (old: FUN_00d2b260)
 {
   public:
-    FUN_00d2b260(void* pkEntity, unsigned long ulUserData) throw();
-    virtual ~FUN_00d2b260() throw();
+    hkpUnaryAction_View3(void* pkEntity, unsigned long ulUserData) throw();
+    virtual ~hkpUnaryAction_View3() throw();
 
     int unk04, unk08, unk0C, unk10, unk14, unk18;
 };
@@ -2572,7 +2574,7 @@ struct FrictionStatusE38B
     AxisStatusE38B m_kAxisEndPoints[2];
 };
 
-class FUN_00e38b20 : public FUN_00d2b260
+class hkpVehicleInstance_View2 : public hkpUnaryAction_View3 // src: XBOX_RETAIL_PDB 0x82b4c0b0 (old: FUN_00e38b20)
 {
   public:
     void* m_data;
@@ -2597,15 +2599,16 @@ class FUN_00e38b20 : public FUN_00d2b260
     float m_fMainSteeringAngle;
     hkArray<float> m_kWheelSteeringAngles;
 
-    FUN_00e38b20(void* chassis) throw();
-    virtual ~FUN_00e38b20() throw();
+    hkpVehicleInstance_View2(void* chassis) throw();
+    virtual ~hkpVehicleInstance_View2() throw();
 };
 
 // Passes pkChassis and 0 to the base constructor and zeroes m_data and the subsystem pointer members.
 // @fnv 0x00e38b20
+// src: XBOX_RETAIL_PDB 0x82b4c0b0
 // pdb: hkpVehicleInstance::hkpVehicleInstance | hkpVehicleInstance.obj | retail, object-file gap fill, high
 // pdb params: f
-FUN_00e38b20::FUN_00e38b20(void* chassis) throw() : FUN_00d2b260(chassis, 0)
+hkpVehicleInstance_View2::hkpVehicleInstance_View2(void* chassis) throw() : hkpUnaryAction_View3(chassis, 0)
 {
     m_data = 0;
     m_pDriverInput = 0;
@@ -3054,7 +3057,7 @@ class S00e375a0_hkpRigidBody
     __declspec(align(16)) PacketCallLocal_00e38140 m_kTranslationalVelocity;
 };
 
-class S00e375a0_VehicleInstance : public VUC_Instance
+class hkpVehicleInstance_View : public VUC_Instance // src: XBOX_RETAIL_PDB 0x82b4a328 (old: S00e375a0_VehicleInstance)
 {
   public:
     int unk_veh20;
@@ -3069,8 +3072,8 @@ class S00e375a0_VehicleInstance : public VUC_Instance
     int unk_veh44;
     hkArray<hkpVehicleInstanceWheelInfo> m_kWheelInfoArray;
 
-    void ComputeValues_00e371d0(float deltaTime, int wheelIndex, float suspensionForce) throw();
-    void ComputeValues_00e37350(int wheelIndex, float totalLinearForce, float suspensionForce, float linearVelocity,
+    void hkpVehicleInstance_applySuspensionForcesAtWheel(float deltaTime, int wheelIndex, float suspensionForce) throw();
+    void hkpVehicleInstance_getAxleParamsFromWheel(int wheelIndex, float totalLinearForce, float suspensionForce, float linearVelocity,
                       S00e375a0_AxleData* axleData) throw();
     void UpdateWheelContactsAndAxleBodies(float deltaTime, VUC_RealArray& suspensionForceAtWheel, VUC_RealArray& totalLinearForceAtWheel,
                       S00e375a0_hkpRigidBody* maxMassBodyPerAxle[2], S00e375a0_AxleData* axleData);
@@ -3079,7 +3082,7 @@ class S00e375a0_VehicleInstance : public VUC_Instance
 // Iterates wheels, calls FUN_00e371d0 and FUN_00e37350, and tracks the max-mass contact body per axle in maxMassBodyPerAxle.
 // @fnv 0x00e375a0
 // src: GUESS 0x00e375a0 (confidence: medium)
-void S00e375a0_VehicleInstance::UpdateWheelContactsAndAxleBodies(float deltaTime, VUC_RealArray& suspensionForceAtWheel,
+void hkpVehicleInstance_View::UpdateWheelContactsAndAxleBodies(float deltaTime, VUC_RealArray& suspensionForceAtWheel,
                                              VUC_RealArray& totalLinearForceAtWheel,
                                              S00e375a0_hkpRigidBody* maxMassBodyPerAxle[2],
                                              S00e375a0_AxleData* axleData)
@@ -3093,7 +3096,7 @@ void S00e375a0_VehicleInstance::UpdateWheelContactsAndAxleBodies(float deltaTime
         int axle = m_data->m_kWheelParams[i].m_iAxle;
         hkpVehicleInstanceWheelInfo* wheelInfo = &m_kWheelInfoArray.m_data[i];
 
-        ComputeValues_00e371d0(deltaTime, i, suspensionForceAtWheel.m_data[i]);
+        hkpVehicleInstance_applySuspensionForcesAtWheel(deltaTime, i, suspensionForceAtWheel.m_data[i]);
 
         S00e375a0_hkpRigidBody* contactBody = reinterpret_cast<S00e375a0_hkpRigidBody*>(wheelInfo->m_pUserData);
         if (contactBody)
@@ -3105,7 +3108,7 @@ void S00e375a0_VehicleInstance::UpdateWheelContactsAndAxleBodies(float deltaTime
             }
         }
 
-        ComputeValues_00e37350(i, totalLinearForceAtWheel.m_data[i], suspensionForceAtWheel.m_data[i], linearVelocity,
+        hkpVehicleInstance_getAxleParamsFromWheel(i, totalLinearForceAtWheel.m_data[i], suspensionForceAtWheel.m_data[i], linearVelocity,
                      &axleData[axle]);
     }
 }

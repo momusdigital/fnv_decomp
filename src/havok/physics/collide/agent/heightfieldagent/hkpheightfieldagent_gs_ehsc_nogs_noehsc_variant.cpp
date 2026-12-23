@@ -6,7 +6,7 @@
 #include "../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../include/hkArray.h"
 
-extern char DAT_010ceaa8[];
+extern char hkpHeightFieldAgent_vftable[]; // src: EXE 0x010ceaa8 (old: DAT_010ceaa8)
 BSAudio* hkMemoryRouter_getInstance();
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator& mem, void* array, int numElem, int sizeElem);
 struct SizeSource {
@@ -18,22 +18,22 @@ struct SizeSource {
 struct SourceRef {
     SizeSource* m_p;
 };
-struct FUN_00d32060_Class {
+struct hkpHeightFieldAgent { // src: XBOX_RETAIL_PDB 0x82a1a630 (old: FUN_00d32060_Class)
     void* m_vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     int m_flag;
     hkArray<unsigned short> m_aiIndexedValues;
 
-    FUN_00d32060_Class* Init(const SourceRef& src, int b, int c, int flag);
+    hkpHeightFieldAgent* Init(const SourceRef& src, int b, int c, int flag);
 };
 extern void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(void*, void*, void*, void*);
 void __stdcall hkpHeightFieldAgent_getClosestPoints(void* a, void* b, void* c, void* d);
 typedef void (*S_00d321e0_Func)();
 void hkpHeightFieldAgent_createHeightFieldAAgent();
-void hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370();
-void hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0();
-void Hkpheightfieldagent_UpdateState_00d323f0();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_2();
+void hkpSymmetricAgentLinearCast_staticLinearCast_3();
 void AllocateTargetObj();
 void hkpHeightFieldAgent_staticGetPenetrations();
 void hkpHeightFieldAgent_staticGetClosestPoints();
@@ -46,10 +46,10 @@ struct S_00d321e0_AgentFuncs {
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-struct S_00d321e0_Dispatcher {
+struct hkpCollisionDispatcher_View21 { // src: XBOX_RETAIL_PDB 0x829d7580 (old: S_00d321e0_Dispatcher)
     void AppendRecordAndRegisterAgents(S_00d321e0_AgentFuncs& f, int typeA, int typeB);
 };
-void hkpHeightFieldAgent_registerAgent(S_00d321e0_Dispatcher* dispatcher);
+void hkpHeightFieldAgent_registerAgent(hkpCollisionDispatcher_View21* dispatcher);
 extern float g_D323B0MaxDistance;
 struct D323B0CollectorBase {
     virtual void unk00();
@@ -60,16 +60,16 @@ struct D323B0CollectorBase {
 
     D323B0CollectorBase() : m_fEarlyOutDistance(g_D323B0MaxDistance) {}
 };
-struct D323B0Collector : D323B0CollectorBase {
+struct hkpSymmetricAgentFlipCollector_View2 : D323B0CollectorBase { // src: EXE 0x010ce7fc (old: D323B0Collector)
     int m_iData;
 
-    D323B0Collector(int iData) : m_iData(iData) {}
+    hkpSymmetricAgentFlipCollector_View2(int iData) : m_iData(iData) {}
 
     virtual void unk00();
     virtual void unk04();
 };
 void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int csBody, int hfBody, int c, D323B0CollectorBase* collector);
-void __cdecl hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0(int a, int b, int c, int d);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_2(int a, int b, int c, int d);
 struct Handler {
     virtual void v0();
     virtual void v1();
@@ -100,21 +100,21 @@ extern "C" void __stdcall hkpHeightFieldAgent_getPenetrations(void* arg0, void* 
 {
     hkpHeightFieldAgent_staticGetPenetrations(arg0, arg1, arg2, arg3);
 }
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 void __cdecl hkpHeightFieldAgent_staticGetPenetrations(int csBody, int hfBody, int a3, void* a4);
 struct FUN_00d32370_cls {
     void* vt;
     unsigned char flag;
     int d;
 };
-void __cdecl hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370(int a1, int a2, int a3, int a4);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_2(int a1, int a2, int a3, int a4);
 #include <xmmintrin.h>
 
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0126835c;
-extern char DAT_010cea14[];
+extern char hkHeightFieldRayForwardingCollector_vftable[]; // src: EXE 0x010cea14 (old: DAT_010cea14)
 
 union CastVector {
     __m128 v;
@@ -268,7 +268,7 @@ extern "C" void __cdecl hkpHeightFieldAgent_ProcessSphereQueries(void* arg0,void
     sphereInput.filterInfo=0;
     sphereInput.filterInfoB=0;
     sphereInput.maxExtraPenetration=input->maxExtraPenetration;
-    collector.vtable=DAT_010cea14;
+    collector.vtable=hkHeightFieldRayForwardingCollector_vftable;
     collector.earlyOut=1.0f;
     collector.path=input->path;
     collector.body=bodyA;

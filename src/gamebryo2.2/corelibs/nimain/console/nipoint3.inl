@@ -46,7 +46,7 @@ NiPoint3 NiPoint3::CrossProduct(const NiPoint3& pt) const
         x * pt.y - y * pt.x);
     float fScaleMultiplier = static_cast<const NiPoint3&>(kCross).ComputeMagnitude();
     if (fScaleMultiplier > DAT_01017cf8)
-        return kCross.ProcessAndReturnValue_0053d280(fScaleMultiplier);
+        return kCross.NiPoint3_OperatorDivide(fScaleMultiplier);
     else
         return NiPoint3(0.0f, 0.0f, 0.0f);
 }

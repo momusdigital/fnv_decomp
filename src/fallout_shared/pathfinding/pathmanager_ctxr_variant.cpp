@@ -4,7 +4,7 @@
 #include "../../../include/NiUpdateData.h"
 #include "../../../include/PathingTaskData.h"
 
-class BSSpinLock_r006eae40
+class BSCriticalSection_View3 // src: XBOX_DEBUG_PDB 0x8252d490 (old: BSSpinLock_r006eae40)
 {
   public:
     void Lock(const char*);
@@ -91,7 +91,7 @@ struct TaskQueueInterface
     void TaskQueueInterface_QueueObjectUpdate(void* p);
 };
 
-extern NiPointer<NiNode> g_011d6e5c;
+extern NiPointer<NiNode> NavMeshRender_spRootDrawNode; // src: XBOX_RETAIL_PDB 0x8306f0b8 (old: g_011d6e5c)
 
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 
@@ -877,7 +877,7 @@ struct FUN_006eae40_shell
     int m_stateC24;
     int m_countC28;
     SubC2C m_subC2C;
-    BSSpinLock_r006eae40 m_lockC38;
+    BSCriticalSection_View3 m_lockC38;
     int unk_0c3c;
     int unk_0c40;
     int unk_0c44;
@@ -1480,7 +1480,7 @@ void FUN_006eae40_shell::PathManagerImpl_Update()
         }
         else
         {
-            g_011d6e5c->RemoveObject(spObj2);
+            NavMeshRender_spRootDrawNode->RemoveObject(spObj2);
         }
         bFlag_ad = true;
     }
@@ -1488,11 +1488,11 @@ void FUN_006eae40_shell::PathManagerImpl_Update()
     {
         if (AILinearTaskThreadManager_ShouldQueue3DTask())
         {
-            TaskQueueInterface::GetInstance()->QueueTaskWithTwoObjects(spObj2, g_011d6e5c, true, false);
+            TaskQueueInterface::GetInstance()->QueueTaskWithTwoObjects(spObj2, NavMeshRender_spRootDrawNode, true, false);
         }
         else
         {
-            g_011d6e5c->AttachChildInAvailableSlot((NiAVObject*)(NiNode*)spObj2, true);
+            NavMeshRender_spRootDrawNode->AttachChildInAvailableSlot((NiAVObject*)(NiNode*)spObj2, true);
         }
         bFlag_ad = true;
     }
@@ -1500,12 +1500,12 @@ void FUN_006eae40_shell::PathManagerImpl_Update()
     {
         if (AILinearTaskThreadManager_ShouldQueue3DTask())
         {
-            TaskQueueInterface::GetInstance()->TaskQueueInterface_QueueObjectUpdate(g_011d6e5c);
+            TaskQueueInterface::GetInstance()->TaskQueueInterface_QueueObjectUpdate(NavMeshRender_spRootDrawNode);
         }
         else
         {
             const NiUpdateData ud(0.0f, false, false);
-            ((NiNode*)g_011d6e5c)->Update(ud);
+            ((NiNode*)NavMeshRender_spRootDrawNode)->Update(ud);
         }
     }
     m_lockC38.Unlock();

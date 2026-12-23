@@ -16,7 +16,7 @@ __forceinline void hkVector4::setMul4(const hkSimdReal& r, const hkVector4& x)
     m_vComponents = _mm_mul_ps(r.broadcast(), x.m_vComponents);
 }
 
-struct CB20B0_Class
+struct hkTransform_View2 // src: XBOX_DEBUG_PDB 0x83355810 (old: CB20B0_Class)
 {
     void hkTransform_set4x4ColumnMajor(void* p);
 };
@@ -47,7 +47,7 @@ struct TargetBlockCDF
 {
     void hkMatrix3_setMul(SourceBlockCDF* aTb, int bTc);
 };
-struct FUN_00cdf230_cls
+struct hkpRagdollConstraintData_View8 // src: XBOX_RETAIL_PDB 0x829b9740 (old: FUN_00cdf230_cls)
 {
     int unk00;
     int unk04;
@@ -87,7 +87,7 @@ struct Row
     }
 };
 // src: GUESS 0x00de88a0 (confidence: low)
-void hkMatrix4::ProcessAndReturnValue_00de88a0(const hkSimdReal& s, const hkMatrix4& m)
+void hkMatrix4::hkMatrix4_setMul_2(const hkSimdReal& s, const hkMatrix4& m)
 {
     m_col0.setMul4(s, m.m_col0);
     m_col1.setMul4(s, m.m_col1);
@@ -111,8 +111,8 @@ struct S00de8910_Work_b10903
 };
 
 // @fnv 0x00de8910
-// src: GUESS 0x00de8910 (confidence: low)
-int hkMatrix4::UpdateState_00de8910(float epsilon)
+// src: XBOX_RETAIL_PDB 0x82aede98
+int hkMatrix4::hkMatrix4_invert(float epsilon)
 {
     const hkVector4& column2 = m_col2;
     const float& val2x = column2.m_vComponents.m128_f32[0];
@@ -193,6 +193,6 @@ int hkMatrix4::UpdateState_00de8910(float epsilon)
     w.adj.m_col3.w =
         m_col0.m_vComponents.m128_f32[2] * s3 - m_col1.m_vComponents.m128_f32[2] * s1 + (float)(+val2z) * s0;
 
-    ProcessAndReturnValue_00de88a0(*(const hkSimdReal*)&w.invDetVec, w.adj);
+    hkMatrix4_setMul_2(*(const hkSimdReal*)&w.invDetVec, w.adj);
     return 0;
 }

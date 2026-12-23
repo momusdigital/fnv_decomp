@@ -25,7 +25,7 @@ class TESFileAccessor
     bool GetChunkData();
 };
 
-extern unsigned int DAT_011c8054;
+extern unsigned int BGSAddonNode_iMasterParticleSystemCount; // src: XBOX_RETAIL_PDB 0x83068604 (confidence: medium) (old: DAT_011c8054)
 
 TESForm* GetFormByID(unsigned int formID);
 int __cdecl Warning(const char* format, ...);

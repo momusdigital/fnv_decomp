@@ -38,14 +38,14 @@ class NiPoint3Interpolator : public NiKeyBasedInterpolator
     virtual void vf58();
     virtual NiAnimationKey* GetChannelKeys(unsigned short usChannel) const;
     virtual unsigned char GetColorKeySize(unsigned short usChannel) const;
-    virtual void vf61(unsigned short usChannel);
+    virtual void NiBSplineInterpolator_GetAllocatedSize(unsigned short usChannel);
 
     bool Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue);
     void CreateObject(int mode, bool force);
     void CopyMemberData(NiPoint3Interpolator* pkDest, CloningProcess& kCloning);
     void CopyMemberData(NiPoint3Interpolator* pkDest, void* pvCloning);
     void CloneTo(NiPoint3Interpolator* pkDest, CloningProcess& kCloning);
-    NiPoint3Interpolator* CreateClone_00a49b30(void* kCloning);
+    NiPoint3Interpolator* CreateClone(void* kCloning);
     NiPoint3Interpolator* CreateRangeInterpolator(float fStartTime, float fEndTime);
     void CollapseConstantPosData();
     void SetPoseValue(NiPoint3 kPoseValue);

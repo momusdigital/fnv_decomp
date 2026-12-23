@@ -18,33 +18,33 @@ void __cdecl Object_ForwardCall_00d48640(int a, int b)
 extern "C" void __cdecl hkSerializeUtil_saveTagfile(int, int, int, int, int);
 
 // @fnv 0x00d48660
-// src: GUESS 0x00d48660 (confidence: low)
-void __cdecl Object_ForwardCall_00d48660(int a, int b, int c)
+// src: XBOX_RETAIL_PDB 0x82a32390 (confidence: medium)
+void __cdecl hkSerializeUtil_save(int a, int b, int c)
 {
     hkSerializeUtil_saveTagfile(a, b, c, 1, 0);
 }
 
-extern int DAT_0102e388;
-extern int DAT_010d7540;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkIstream_vftable; // src: EXE 0x010d7540 (old: DAT_010d7540)
 
-struct FUN_00dcc160_cls
+struct hkIstream // src: XBOX_RETAIL_PDB 0x82acc378 (old: FUN_00dcc160_cls)
 {
     void* vtbl;
     int a;
     hkReferencedObject* b;
-    void SetVirtualTable_00dcc160();
+    void hkIstream_Destructor();
 };
 
 // @fnv 0x00dcc160
-// src: GUESS 0x00dcc160 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82acc378
 // pdb: hkIstream::~hkIstream | hkIStream.obj | retail, call graph, medium
-void FUN_00dcc160_cls::SetVirtualTable_00dcc160()
+void hkIstream::hkIstream_Destructor()
 {
     hkReferencedObject* old = b;
-    vtbl = &DAT_010d7540;
+    vtbl = &hkIstream_vftable;
     if (old)
         old->removeReference();
-    vtbl = &DAT_0102e388;
+    vtbl = &hkBaseObject_vftable;
 }
 
 struct FUN_00dbc670_storage
@@ -103,12 +103,12 @@ struct FUN_00dbc670_storage
     int unkCC;
     int unkD0;
 };
-struct FUN_00dbc670_shell
+struct hkBinaryPackfileWriter // src: XBOX_RETAIL_PDB 0x82ab7348 (old: FUN_00dbc670_shell)
 {
-    void FUN_00dbc670();
+    void hkBinaryPackfileWriter_Constructor();
     void hkPackfileWriter_setContents(int, int, int);
     int ProcessPoly(int, int);
-    void SetVirtualTableAndProcessState_00dbc6e0();
+    void hkBinaryPackfileWriter_Destructor();
 };
 struct GlobalDispatch
 {
@@ -117,7 +117,7 @@ struct GlobalDispatch
     virtual int V2();
     virtual int Dispatch(int, int, int, int, int);
 };
-extern GlobalDispatch* DAT_01269b74;
+extern GlobalDispatch* hkSingleton_s_instance_11; // src: XBOX_RETAIL_PDB 0x831000f4 (old: DAT_01269b74)
 // @fnv 0x00d484a0
 // src: XBOX_PDB 0x00d484a0
 // pdb: hkSerializeUtil::savePackfile | hkSerializeUtil.obj | retail, upstream name already matches, high
@@ -130,14 +130,14 @@ int __cdecl hkSerializeUtil_savePackfile(int object, int klass, int writer, int 
         if (binary)
         {
             FUN_00dbc670_storage msgStorage;
-            FUN_00dbc670_shell* shell = (FUN_00dbc670_shell*)&msgStorage;
-            shell->FUN_00dbc670();
+            hkBinaryPackfileWriter* shell = (hkBinaryPackfileWriter*)&msgStorage;
+            shell->hkBinaryPackfileWriter_Constructor();
             shell->hkPackfileWriter_setContents(object, klass, userListener);
             int result = shell->ProcessPoly(writer, options);
-            shell->SetVirtualTableAndProcessState_00dbc6e0();
+            shell->hkBinaryPackfileWriter_Destructor();
             return result;
         }
-        return DAT_01269b74->Dispatch(object, klass, writer, options, userListener);
+        return hkSingleton_s_instance_11->Dispatch(object, klass, writer, options, userListener);
     }
     return 1;
 }
@@ -147,7 +147,7 @@ extern void* hkSerializeUtil_load(void* streamIn, int errorOut, int classReg);
 struct CtorBox
 {
     CtorBox* hkIstream_ctor(void* fname);
-    void SetVirtualTable_00dcc160();
+    void hkIstream_Destructor();
 
     void* f0;
     int f4;
@@ -156,16 +156,16 @@ struct CtorBox
 
 // Constructs a CtorBox from a1, calls FUN_00d48d30 on its b field with a2 and a3, destroys the box, and returns the result.
 // @fnv 0x00d48ec0
-// src: XBOX_PDB 0x00d48ec0
+// src: XBOX_RETAIL_PDB 0x82a32df8 (was XBOX_PDB)
 // pdb: hkSerializeUtil::load | hkSerializeUtil.obj | retail, object-file gap fill, high
 // pdb params: streamIn, errorOut, classReg
 // pdb locals: details, world, assertBuf, ostr
-void* __cdecl hkSerializeUtil_load_00d48ec0(void* filename, int resultOut, int classReg)
+void* __cdecl hkSerializeUtil_load_2(void* filename, int resultOut, int classReg)
 {
     CtorBox obj;
     CtorBox* p = obj.hkIstream_ctor(filename);
     void* res = hkSerializeUtil_load(p->b, resultOut, classReg);
-    obj.SetVirtualTable_00dcc160();
+    obj.hkIstream_Destructor();
     return res;
 }
 
@@ -176,7 +176,7 @@ int __cdecl hkString_strCmp(const char* left, const char* right);
 const char* __cdecl hkVersionUtil_getCurrentVersion();
 int __cdecl hkNativePackfileUtils_load(void* packfileData, int dataSize, int userRegistry);
 int __cdecl hkSerializeUtil_load(void* streamIn, int errorOut, int classReg);
-extern int DAT_011b7b88;
+extern int hkStructureLayout_HostLayoutRules; // src: XBOX_RETAIL_PDB 0x8303c3a0 (old: DAT_011b7b88)
 struct Header180
 {
     int unk00;
@@ -208,35 +208,35 @@ struct Object180
     void* unk00;
     int unk04;
     void* unk08;
-    Object180* __thiscall hkIstream_hkIstream_00dcc6a0(void* mem, int memSize);
-    void __thiscall SetVirtualTable_00dcc160();
+    Object180* __thiscall hkIstream_Constructor(void* mem, int memSize);
+    void __thiscall hkIstream_Destructor();
 };
 // @fnv 0x00d48f00
-// src: XBOX_PDB 0x00d48f00
+// src: XBOX_RETAIL_PDB 0x82a32e58 (was XBOX_PDB)
 // pdb: hkSerializeUtil::load | hkSerializeUtil.obj | retail, object-file gap fill, high
 // pdb params: streamIn, errorOut, classReg
 // pdb locals: details, world, assertBuf, ostr
-int __cdecl hkSerializeUtil_load_00d48f00(Header180* buf, int buflen, int resultOut, int classReg)
+int __cdecl hkSerializeUtil_load_3(Header180* buf, int buflen, int resultOut, int classReg)
 {
     Header180 defaultHeader;
     if (buf->unk00 == defaultHeader.unk00 && buf->unk04 == defaultHeader.unk04 &&
-        hkString_memCmp(&buf->unk10, &DAT_011b7b88, 4) == 0 && hkString_strCmp(&buf->unk28, hkVersionUtil_getCurrentVersion()) == 0)
+        hkString_memCmp(&buf->unk10, &hkStructureLayout_HostLayoutRules, 4) == 0 && hkString_strCmp(&buf->unk28, hkVersionUtil_getCurrentVersion()) == 0)
         return hkNativePackfileUtils_load(buf, buflen, 0);
     Object180 wrapper;
-    Object180* result = wrapper.hkIstream_hkIstream_00dcc6a0(buf, buflen);
+    Object180* result = wrapper.hkIstream_Constructor(buf, buflen);
     void* payload = result->unk08;
     int value = hkSerializeUtil_load(payload, resultOut, classReg);
-    wrapper.SetVirtualTable_00dcc160();
+    wrapper.hkIstream_Destructor();
     return value;
 }
 }  // namespace fnv_00d48f00
 
-struct S_00d49310_Lock
+struct hkStringPtr_View7 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: S_00d49310_Lock)
 {
     int unk0;
     int unk4;
-    S_00d49310_Lock() throw();
-    ~S_00d49310_Lock() throw();
+    hkStringPtr_View7() throw();
+    ~hkStringPtr_View7() throw();
 };
 struct S_00d49310_Result
 {
@@ -246,13 +246,13 @@ struct S_00d49310_Result
 };
 void hkSerializeUtil_detectFormat(void* reader, int* details) throw();
 // @fnv 0x00d49310
-// src: XBOX_PDB 0x00d49310
+// src: XBOX_RETAIL_PDB 0x82a33378 (was XBOX_PDB)
 // pdb: hkSerializeUtil::detectFormat | hkSerializeUtil.obj | retail, object-file gap fill, high
 // pdb params: reader, details
 // pdb locals: buf, packfileActual, assertBuf, ostr, header, classVersionString
-S_00d49310_Result hkSerializeUtil_detectFormat_00d49310(void* reader)
+S_00d49310_Result hkSerializeUtil_detectFormat_2(void* reader)
 {
-    S_00d49310_Lock lock;
+    hkStringPtr_View7 lock;
     int res;
     hkSerializeUtil_detectFormat(reader, &res);
     return S_00d49310_Result(res);
@@ -280,7 +280,7 @@ int __fastcall StringEquals(const hkStringPtr* text, void*, const char* aString)
     return StringCompare(reinterpret_cast<const char*>(reinterpret_cast<std::size_t>(text->m_stringAndFlag) & ~std::size_t(1)), aString) == 0;
 }
 
-struct FUN_00d493a0_cls
+struct hkStructureLayout_LayoutRules // src: XBOX_RETAIL_PDB 0x82a33458 (old: FUN_00d493a0_cls)
 {
     char m_00;
     char m_01;
@@ -293,7 +293,7 @@ struct FUN_00d493a0_cls
 // @fnv 0x00d493a0
 // pdb: hkVersionPatchManager::getPatchIndex | hkSerializeUtil.obj | debug, object-file gap fill, medium
 // pdb params: uid
-bool* FUN_00d493a0_cls::MatchesTag(bool* pbResult, const char* tag)
+bool* hkStructureLayout_LayoutRules::MatchesTag(bool* pbResult, const char* tag)
 {
     bool r;
     if (m_00 == tag[0] && m_01 == tag[1] && m_02 == tag[2] && m_03 == tag[3])
@@ -310,37 +310,37 @@ bool* FUN_00d493a0_cls::MatchesTag(bool* pbResult, const char* tag)
 
 struct D493E0Object;
 
-struct D493E0Ref
+struct hkDataObject_View5 // src: XBOX_RETAIL_PDB 0x82ab4658 (old: D493E0Ref)
 {
-    D493E0Ref(D493E0Object* p);
+    hkDataObject_View5(D493E0Object* p);
 
     D493E0Object* m_pRetainedObject;
 };
 
-struct D493E0Registry
+struct hkDataWorldNative_View2 // src: XBOX_RETAIL_PDB 0x82ab5b50 (old: D493E0Registry)
 {
     D493E0Object* find(const void* object, int klass) const;
 };
 
-struct D493E0Loader
+struct ForwardingPackfileListerer_View // src: XBOX_RETAIL_PDB 0x82a334a8 (old: D493E0Loader)
 {
     int unk00;
     int unk04;
     int unk08;
-    D493E0Registry* m_registry;
+    hkDataWorldNative_View2* m_registry;
 
-    D493E0Ref FindObject(const void* key, int flags) const;
+    hkDataObject_View5 FindObject(const void* key, int flags) const;
 };
 
-// Looks up key in m_registry when key is non-null and returns a D493E0Ref wrapping the found object, otherwise a null D493E0Ref.
+// Looks up key in m_registry when key is non-null and returns a hkDataObject_View5 wrapping the found object, otherwise a null hkDataObject_View5.
 // @fnv 0x00d493e0
 // pdb: `anonymous namespace'::ForwardingPackfileListerer::wrapObject | hkSerializeUtil.obj | debug, object-file gap fill, medium
 // pdb params: object, klass
-D493E0Ref D493E0Loader::FindObject(const void* key, int flags) const
+hkDataObject_View5 ForwardingPackfileListerer_View::FindObject(const void* key, int flags) const
 {
     if (key)
-        return D493E0Ref(m_registry->find(key, flags));
-    return D493E0Ref(0);
+        return hkDataObject_View5(m_registry->find(key, flags));
+    return hkDataObject_View5(0);
 }
 
 struct Vt4Obj
@@ -364,14 +364,14 @@ struct GlobalObj
 struct Obj5
 {
     void* hkDataClass_getName();
-    void Object_DoNothing_00dba660();
+    void hkDataClass_Destructor();
 };
 
 struct Obj2
 {
     void GetObjectValue(Obj5* apOut);
     int hkDataObject_isNull();
-    void Object_DoNothing_00dba660();
+    void hkDataClass_Destructor();
     void GetSourcePair(Pair* apOut);
 };
 
@@ -388,9 +388,9 @@ struct PairVt
     virtual void unk0c(void** apFirst, void** apSecond);
 };
 
-extern int DAT_01268b08;
+extern int hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
 
-struct FUN_00d49420_cls
+struct ForwardingPackfileListerer // src: XBOX_RETAIL_PDB 0x82a334a8 (old: FUN_00d49420_cls)
 {
     int unk00;
     int unk04;
@@ -404,7 +404,7 @@ struct FUN_00d49420_cls
 // pdb: `anonymous namespace'::ForwardingPackfileListerer::addDataObjectCallback | hkSerializeUtil.obj | retail, vtable slot, high
 // pdb params: object
 // pdb locals: dataClass, classPtr, h, objPtr
-Obj1* FUN_00d49420_cls::ProcessPair(Obj1* apArg1, Obj2* apArg2)
+Obj1* ForwardingPackfileListerer::ProcessPair(Obj1* apArg1, Obj2* apArg2)
 {
     if (m_08 != 0)
     {
@@ -414,7 +414,7 @@ Obj1* FUN_00d49420_cls::ProcessPair(Obj1* apArg1, Obj2* apArg2)
             int pairStorage[sizeof(Pair) / sizeof(int)];
             Pair& pair = *reinterpret_cast<Pair*>(pairStorage);
             apArg2->GetObjectValue(&local28);
-            Vt4Obj* v = reinterpret_cast<GlobalObj*>(DAT_01268b08)->unk10();
+            Vt4Obj* v = reinterpret_cast<GlobalObj*>(hkSingleton_s_instance_5)->unk10();
             void** pVtableSlot = *(void***)v + 4;
             void* arg = local28.hkDataClass_getName();
             void* pSecond = reinterpret_cast<void*(__thiscall*)(void*, void*)>(*pVtableSlot)(v, arg);
@@ -428,12 +428,12 @@ Obj1* FUN_00d49420_cls::ProcessPair(Obj1* apArg1, Obj2* apArg2)
             m_08->unk0c(&first, &second);
             if (first == reinterpret_cast<void*>(pair.a) && second == pSecond)
             {
-                local28.Object_DoNothing_00dba660();
+                local28.hkDataClass_Destructor();
             }
             else
             {
                 unk20(apArg1, first, second);
-                local28.Object_DoNothing_00dba660();
+                local28.hkDataClass_Destructor();
                 return apArg1;
             }
         }
@@ -442,7 +442,7 @@ Obj1* FUN_00d49420_cls::ProcessPair(Obj1* apArg1, Obj2* apArg2)
     return apArg1;
 }
 
-extern volatile int DAT_01269b70;
+extern volatile int hkSingleton_s_instance_10; // src: XBOX_RETAIL_PDB 0x831000f0 (old: DAT_01269b70)
 
 // src: XBOX_RETAIL_PDB 0x00d48950
 static __declspec(noinline) int anonymous_namespace_checkTagfileWorld(int world, int errorOut, int versionManager, int classReg)
@@ -465,7 +465,7 @@ struct Pending_cls
 {
     int unk00;
     int unk04;
-    void FUN_00dc5d30();
+    void hkBinaryTagfileReader_Constructor();
     void hkBinaryTagfileReader_load(Holder_cls* h, int a, int b);
 };
 
@@ -485,18 +485,18 @@ static __declspec(noinline) int anonymous_namespace_loadBinaryTagfileIntoWorld(i
     Pending_cls p;
     Holder_cls h;
 
-    p.FUN_00dc5d30();
+    p.hkBinaryTagfileReader_Constructor();
     p.hkBinaryTagfileReader_load(&h, streamIn, world);
     h.ReleaseStorage_00dba7f0();
 
     if (errorOut != 0)
     {
-        if (anonymous_namespace_checkTagfileWorld(errorOut, world, DAT_01269b70, classReg) == 0)
+        if (anonymous_namespace_checkTagfileWorld(errorOut, world, hkSingleton_s_instance_10, classReg) == 0)
         {
             return 1;
         }
     }
-    return ((Owner_cls*)DAT_01269b70)->hkVersionPatchManager_applyPatches(world, classReg);
+    return ((Owner_cls*)hkSingleton_s_instance_10)->hkVersionPatchManager_applyPatches(world, classReg);
 }
 
 int __cdecl S00d48a90_Entry(int a1)
@@ -525,12 +525,12 @@ struct S00d48d30_Result
     hkStringPtr m_message;
 };
 
-struct S00d48d30_Lock
+struct hkStringPtr_View5 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: S00d48d30_Lock)
 {
     int unk00;
     int unk04;
-    S00d48d30_Lock() throw();
-    ~S00d48d30_Lock() throw();
+    hkStringPtr_View5() throw();
+    ~hkStringPtr_View5() throw();
 };
 
 struct S00d48d30_Ref
@@ -546,13 +546,13 @@ struct S00d48d30_Format
     int attach(struct S00d48d30_Stream* s, struct S00d48d30_Result* out);
 };
 
-struct S00d48d30_Reader
+struct hkDataWorldDict_View3 // src: XBOX_RETAIL_PDB 0x82ac46a0 (old: S00d48d30_Reader)
 {
     int unk00;
     int unk04;
     int unk08;
-    S00d48d30_Reader() throw();
-    ~S00d48d30_Reader() throw();
+    hkDataWorldDict_View3() throw();
+    ~hkDataWorldDict_View3() throw();
     S00d48d30_Ref ForwardToReceiver();
     void prepare();
     int open(S00d48d30_Stream* s);
@@ -577,7 +577,7 @@ void hkSerializeUtil_detectFormat(void* reader, int* details) throw();
 int __cdecl hkDataObjectUtil_toResourceWithRegistry(const S00d48d30_Ref& r, int classReg);
 
 // src: XBOX_RETAIL_PDB 0x00d48a90
-static __declspec(noinline) int anonymous_namespace_loadBinaryTagfileIntoWorld(S00d48d30_Stream* streamIn, S00d48d30_Reader* world, S00d48d30_Result* errorOut)
+static __declspec(noinline) int anonymous_namespace_loadBinaryTagfileIntoWorld(S00d48d30_Stream* streamIn, hkDataWorldDict_View3* world, S00d48d30_Result* errorOut)
 {
     world->prepare();
     if (world->open(streamIn) == 0)
@@ -644,9 +644,9 @@ int __cdecl hkSerializeUtil_load(S00d48d30_Stream* streamIn, S00d48d30_Result* e
     }
     if (classReg == 0)
     {
-        classReg = reinterpret_cast<S00d48d30_Service*>(DAT_01268b08)->getDefaultOptions();
+        classReg = reinterpret_cast<S00d48d30_Service*>(hkSingleton_s_instance_5)->getDefaultOptions();
     }
-    S00d48d30_Lock lock;
+    hkStringPtr_View5 lock;
     S00d48d30_Format format;
     hkSerializeUtil_detectFormat(streamIn, &format.m_type);
     switch (format.m_type)
@@ -654,9 +654,9 @@ int __cdecl hkSerializeUtil_load(S00d48d30_Stream* streamIn, S00d48d30_Result* e
     case 2:
     case 3:
         return anonymous_namespace_loadPackfile(streamIn, &format, errorOut,
-                            reinterpret_cast<S00d48d30_Service*>(DAT_01268b08)->getLoadOptions());
+                            reinterpret_cast<S00d48d30_Service*>(hkSingleton_s_instance_5)->getLoadOptions());
     case 4: {
-        S00d48d30_Reader reader;
+        hkDataWorldDict_View3 reader;
         if (anonymous_namespace_loadBinaryTagfileIntoWorld(streamIn, &reader, errorOut) == 0)
         {
             return hkDataObjectUtil_toResourceWithRegistry(reader.ForwardToReceiver(), classReg);
@@ -780,18 +780,18 @@ struct StringMapState
     int count;
     int mask;
     HashPolicy policy;
-    void FUN_00d87790(HashPolicy) throw();
+    void hkCachedHashMap_Constructor(HashPolicy) throw();
     void FreeBuffer() throw();
     StringMapState() throw()
     {
-        FUN_00d87790(HashPolicy());
+        hkCachedHashMap_Constructor(HashPolicy());
     }
     void clear() throw()
     {
         FreeBuffer();
     }
 };
-extern void* DAT_010cf7b0[];
+extern void* hkTypeInfoRegistry_vftable[]; // src: EXE 0x010cf7b0 (old: DAT_010cf7b0)
 struct RegistryBase
 {
     void** dispatch;
@@ -799,7 +799,7 @@ struct RegistryBase
     unsigned short references;
     RegistryBase() throw() : references(1)
     {
-        dispatch = DAT_010cf7b0;
+        dispatch = hkTypeInfoRegistry_vftable;
     }
 };
 struct TypeRegistry : RegistryBase
@@ -898,16 +898,16 @@ struct NativeWorld
     void* rootPointer;
     const RuntimeClass* rootClass;
     void hkDataWorldNative_ctor() throw();
-    void FUN_00dbb3f0() throw();
+    void hkDataWorldNative_Destructor() throw();
     void hkDataWorldNative_setClassRegistry(const ClassRegistry*) throw();
-    ObjectImpl* SetNativeDataObjectFromPair(void*, const RuntimeClass&) const throw();
+    ObjectImpl* hkDataWorldNative_wrapObject(void*, const RuntimeClass&) const throw();
     NativeWorld() throw()
     {
         hkDataWorldNative_ctor();
     }
     void clear() throw()
     {
-        FUN_00dbb3f0();
+        hkDataWorldNative_Destructor();
     }
 };
 struct ObjectResource;
@@ -948,7 +948,7 @@ struct LoadMemory
 extern "C" int __cdecl hkString_memCmp(const void*, const void*, int) throw();
 extern "C" const char* __cdecl hkVersionUtil_getCurrentVersion() throw();
 extern "C" Resource* __cdecl hkNativePackfileUtils_load(const void*, int, const TypeRegistry*) throw();
-extern unsigned int DAT_011b7b88;
+extern unsigned int hkStructureLayout_HostLayoutRules; // src: XBOX_RETAIL_PDB 0x8303c3a0 (old: DAT_011b7b88)
 extern const char str_010cf9d8[];
 void __cdecl Object_ReadIntoGrowingBuffer(LoadStream&, LoadBuffer&) throw();
 struct DeprecatedLoader
@@ -967,7 +967,7 @@ static __declspec(nothrow) Resource* Object_ProcessAndReturnValue_00d48760(LoadS
 {
     if (format.type == 2)
     {
-        if (hkString_memCmp(&format.layout, &DAT_011b7b88, 4) == 0)
+        if (hkString_memCmp(&format.layout, &hkStructureLayout_HostLayoutRules, 4) == 0)
         {
             if (StringEquals(&format.version, 0, hkVersionUtil_getCurrentVersion()))
             {
@@ -994,7 +994,7 @@ static __declspec(nothrow) Resource* Object_ProcessAndReturnValue_00d48760(LoadS
             return 0;
         }
     }
-    return ((DeprecatedLoader*)DAT_01269b74)->load(input, format, error);
+    return ((DeprecatedLoader*)hkSingleton_s_instance_11)->load(input, format, error);
 }
 
 // Loads a resource via FUN_00d48760, resolves its class in classes, and constructs an ObjectResource from the parsed data.
@@ -1016,7 +1016,7 @@ static __declspec(noinline) ObjectResource* anonymous_namespace_loadNewPackfileO
     const RuntimeClass* rootClass = classReg->find(resource->name());
     if (rootClass)
     {
-        RootObject root(data.SetNativeDataObjectFromPair(resource->contents(0, typeReg), *rootClass));
+        RootObject root(data.hkDataWorldNative_wrapObject(resource->contents(0, typeReg), *rootClass));
         ObjectResource* result = hkDataObjectUtil_toObjectWithRegistry(root, classReg, typeReg);
         root.clear();
         data.clear();
@@ -1062,9 +1062,9 @@ struct S00d48950_Root
     virtual void v1c();
     virtual void getItems(S00d48950_ItemArray& items);
 };
-struct S00d48950_Entry
+struct hkClass_View21 // src: XBOX_RETAIL_PDB 0x82a302c8 (confidence: medium) (old: S00d48950_Entry)
 {
-    int FUN_00d47120();
+    int hkClass_getDescribedVersion();
 };
 struct S00d48950_Lookup
 {
@@ -1072,16 +1072,16 @@ struct S00d48950_Lookup
     virtual void v04();
     virtual void v08();
     virtual void v0c();
-    virtual S00d48950_Entry* find(void* key);
+    virtual hkClass_View21* find(void* key);
 };
-struct S00d48950_Set
+struct hkMapBase_View30 // src: XBOX_RETAIL_PDB 0x82985638 (old: S00d48950_Set)
 {
     int hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_getWithDefault(__int64 id, int a, int b);
 };
-struct S00d48950_Target
+struct hkVersionPatchManager_View2 // src: XBOX_RETAIL_PDB 0x82ab1bc8 (old: S00d48950_Target)
 {
     char pad00[0x18];
-    S00d48950_Set m_set;
+    hkMapBase_View30 m_set;
     void hkVersionPatchManager_recomputePatchDependencies();
     __int64 hkVersionPatchManager_getUid(void* key, int version);
 };
@@ -1114,7 +1114,7 @@ struct S00d48950_Sys
 // pdb: `anonymous namespace'::checkTagfileWorld | hkSerializeUtil.obj | retail, unique string literal, high
 // pdb params: world, errorOut, versionManager, classReg
 // pdb locals: classes, assertBuf, ostr
-static int anonymous_namespace_checkTagfileWorld(S00d48950_Result* world, S00d48950_Target* errorOut,
+static int anonymous_namespace_checkTagfileWorld(S00d48950_Result* world, hkVersionPatchManager_View2* errorOut,
                                              S00d48950_Lookup* versionManager, S00d48950_Root* classReg)
 {
     errorOut->hkVersionPatchManager_recomputePatchDependencies();
@@ -1127,15 +1127,15 @@ static int anonymous_namespace_checkTagfileWorld(S00d48950_Result* world, S00d48
     {
         void* key = items.m_data[iIndex]->GetIteratorKey();
         int version = items.m_data[iIndex]->GetNumOwnMembers();
-        S00d48950_Entry* entry = versionManager->find(key);
-        int iCurrentVersion = entry ? entry->FUN_00d47120() : -1;
+        hkClass_View21* entry = versionManager->find(key);
+        int iCurrentVersion = entry ? entry->hkClass_getDescribedVersion() : -1;
         if (entry && iCurrentVersion == version)
             continue;
         __int64 id = errorOut->hkVersionPatchManager_getUid(key, version);
         if (errorOut->m_set.hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_getWithDefault(id, -1, -1) == -1)
         {
             world->m_pMoppCode = 4;
-            world->m_message.printf_00cb0c70(str_010cf9f4, key, version);
+            world->m_message.hkStringPtr_printf(str_010cf9f4, key, version);
             S00d48950_Heap& heap = *((S00d48950_Sys*)hkMemoryRouter_getInstance())->m_pStreamAllocator;
             items.m_iElementCount = 0;
             if ((items.m_iCapacityState & 0x80000000) == 0)
@@ -1151,7 +1151,7 @@ static int anonymous_namespace_checkTagfileWorld(S00d48950_Result* world, S00d48
 }
 
 S00d48950_Result* volatile g00d48950_result;
-S00d48950_Target* volatile g00d48950_target;
+hkVersionPatchManager_View2* volatile g00d48950_target;
 S00d48950_Lookup* volatile g00d48950_lookup;
 S00d48950_Root* volatile g00d48950_root;
 int g00d48950_out;

@@ -473,7 +473,7 @@ void TESDescription_SaveDescriptionData(void*, unsigned int);
 void BGSNote::SaveNote()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
     TESModel::WriteToBuffer(0x4c444f4d, 0x54444f4d);
     TESTexture::Save(0x4e4f4349);
     BGSPickupPutdownSounds::Save();

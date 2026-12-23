@@ -62,7 +62,7 @@ struct PathStr
 int __cdecl FUN_00ec7ec0(const char* a, const char* b, unsigned int n);
 char* __cdecl FUN_00ec7690(const char* s, int c);
 
-struct FUN_0071dca0_cls
+struct MenuConsole_View10 // src: XBOX_RETAIL_PDB 0x824f6750 (old: FUN_0071dca0_cls)
 {
     bool MenuConsole_IsMenuTexture(PathSource* apTexture);
 };
@@ -73,7 +73,7 @@ struct FUN_0071dca0_cls
 // pdb: MenuConsole::IsMenuTexture | MenuConsole.obj | retail, string-set bridge, high
 // pdb params: apTexture
 // pdb locals: bretval, pslash
-bool FUN_0071dca0_cls::MenuConsole_IsMenuTexture(PathSource* apTexture)
+bool MenuConsole_View10::MenuConsole_IsMenuTexture(PathSource* apTexture)
 {
     bool bFound = false;
     {

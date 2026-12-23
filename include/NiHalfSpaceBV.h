@@ -43,13 +43,13 @@ public:
 
     void SetFromPlane(const NiPlane* source);
     void SetFromPlane(const NiPlane& source);
-    void TransformPlane(const NiHalfSpaceBV& source, const AffineMatrix& matrix);
-    void TransformPlane(const NiPlane4& source, const AffineMatrix& matrix);
+    void NiHalfSpaceBV_UpdateWorldData(const NiHalfSpaceBV& source, const AffineMatrix& matrix);
+    void NiHalfSpaceBV_UpdateWorldData(const NiPlane4& source, const AffineMatrix& matrix);
     int MatchesBoundingVolume(const NiBoundingVolume& kABV) const;
 
-    void LoadBinary_00e9cb50(NiStream& stream);
-    void SaveBinary_00e9cb80(NiStream& stream);
+    void NiHalfSpaceBV_LoadBinary(NiStream& stream);
+    void NiHalfSpaceBV_SaveBinary(NiStream& stream);
     NiBoundingVolume* NiHalfSpaceBV_00e9e680(const NiPoint3& kPoint, const NiPoint3& kNormal);
-    NiBoundingVolume* Clone_00e9e730();
+    NiBoundingVolume* NiHalfSpaceBV_Clone();
     void SetWaterColorParameter();
 };

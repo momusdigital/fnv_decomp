@@ -7,17 +7,17 @@ struct FUN_00dd95b0_Source
     virtual void unused1();
     virtual int GetBytes(const char** bytes, int* count);
 };
-struct FUN_00cb18f0_t
+struct hkMapBase_View // src: XBOX_RETAIL_PDB 0x82985248 (old: FUN_00cb18f0_t)
 {
     int unk00;
     int unk04;
     int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(int value);
 };
-struct FUN_00dd95b0_Outer
+struct hkCommandRouter_View // src: XBOX_RETAIL_PDB 0x82adbe40 (old: FUN_00dd95b0_Outer)
 {
     int unk00;
     int unk04;
-    FUN_00cb18f0_t output;
+    hkMapBase_View output;
     void hkCommandRouter_unregisterProcess(FUN_00dd95b0_Source* handler);
 };
 // Gets a byte buffer and count from source and feeds each byte to output.FUN_00cb1fb0.
@@ -26,7 +26,7 @@ struct FUN_00dd95b0_Outer
 // pdb: hkCommandRouter::unregisterProcess | hkCommandRouter.obj | retail, upstream name already matches, high
 // pdb params: handler
 // pdb locals: numCommands, commands
-void FUN_00dd95b0_Outer::hkCommandRouter_unregisterProcess(FUN_00dd95b0_Source* handler)
+void hkCommandRouter_View::hkCommandRouter_unregisterProcess(FUN_00dd95b0_Source* handler)
 {
     int count;
     const char* bytes;
@@ -117,14 +117,14 @@ struct S_00dd9660_Heap
     virtual void ReturnMemory(void* p, int numBytes) throw();
 };
 
-struct S_00dd9660_Router
+struct hkMemoryRouter_View11 // src: XBOX_RETAIL_PDB 0x82953860 (old: S_00dd9660_Router)
 {
     int unk00;
     int unk04;
     int unk08;
     S_00dd9660_Heap* m_pStreamAllocator;
 
-    static S_00dd9660_Router& _FUN_00c85750() throw();
+    static hkMemoryRouter_View11& hkMemoryRouter_getInstance_2() throw();
     S_00dd9660_Heap& heap() throw()
     {
         return *m_pStreamAllocator;
@@ -160,7 +160,7 @@ struct S_00dd9660_CharArrayLocalForm
     }
     __forceinline void SetSizeAndGrow(int n) throw()
     {
-        _setSize(S_00dd9660_Router::_FUN_00c85750().heap(), n);
+        _setSize(hkMemoryRouter_View11::hkMemoryRouter_getInstance_2().heap(), n);
     }
     __forceinline void _clearAndDeallocate(S_00dd9660_Heap& alloc) throw()
     {
@@ -174,7 +174,7 @@ struct S_00dd9660_CharArrayLocalForm
     }
     __forceinline ~S_00dd9660_CharArrayLocalForm() throw()
     {
-        _clearAndDeallocate(S_00dd9660_Router::_FUN_00c85750().heap());
+        _clearAndDeallocate(hkMemoryRouter_View11::hkMemoryRouter_getInstance_2().heap());
     }
     char& operator[](int i)
     {
@@ -195,11 +195,11 @@ struct S_00dd9660_InplaceCharArray : S_00dd9660_CharArrayLocalForm
     }
 };
 
-struct S_00dd9660_StringBuf
+struct hkStringBuf_View8 // src: XBOX_RETAIL_PDB 0x82a51110 (old: S_00dd9660_StringBuf)
 {
     S_00dd9660_InplaceCharArray m_kStringBuffer;
 
-    __forceinline S_00dd9660_StringBuf() throw()
+    __forceinline hkStringBuf_View8() throw()
     {
         m_kStringBuffer.SetSizeAndGrow(1);
         m_kStringBuffer[0] = 0;
@@ -213,7 +213,7 @@ struct S_00dd9660_StringBuf
 
 struct S_00dd9660_StreamReader;
 
-struct S_00dd9660_IArchive
+struct hkDisplaySerializeIStream_View2 // src: XBOX_RETAIL_PDB 0x82addb80 (old: S_00dd9660_IArchive)
 {
     int unk00;
     int unk04;
@@ -222,7 +222,7 @@ struct S_00dd9660_IArchive
 
     void hkIArchive_readArrayGeneric(void* array, int elemsize, int arraySize);
     void readQuadVector4(S_00dd9660_Vector4& v);
-    S_00dd9660_Bool GetStreamResult();
+    S_00dd9660_Bool hkIArchive_isOk();
 
     __forceinline hkUint8 read8u()
     {
@@ -246,18 +246,18 @@ struct S_00dd9660_Process
     virtual void ExecuteCommand(hkUint8 command);
 };
 
-struct S_00dd9660_CommandMap
+struct hkMapBase_View32 // src: XBOX_RETAIL_PDB 0x829851e0 (old: S_00dd9660_CommandMap)
 {
     int LookupBucketValue(unsigned long key, S_00dd9660_Process** out);
 };
 
-struct S_00dd9660_Handler
+struct hkCommandRouter_View3 // src: XBOX_RETAIL_PDB 0x82adbf58 (old: S_00dd9660_Handler)
 {
     int unk00;
     int unk04;
-    S_00dd9660_CommandMap m_kCommandMap;
+    hkMapBase_View32 m_kCommandMap;
 
-    S_00dd9660_Bool hkCommandRouter_consumeCommands(S_00dd9660_IArchive* stream);
+    S_00dd9660_Bool hkCommandRouter_consumeCommands(hkDisplaySerializeIStream_View2* stream);
 };
 
 // @fnv 0x00dd9660
@@ -265,7 +265,7 @@ struct S_00dd9660_Handler
 // pdb: hkCommandRouter::consumeCommands | hkCommandRouter.obj | retail, string-set bridge, high
 // pdb params: stream
 // pdb locals: assertBuf, ostr, str, t
-S_00dd9660_Bool S_00dd9660_Handler::hkCommandRouter_consumeCommands(S_00dd9660_IArchive* stream)
+S_00dd9660_Bool hkCommandRouter_View3::hkCommandRouter_consumeCommands(hkDisplaySerializeIStream_View2* stream)
 {
     hkUint8 command;
     do
@@ -290,11 +290,11 @@ S_00dd9660_Bool S_00dd9660_Handler::hkCommandRouter_consumeCommands(S_00dd9660_I
                 {
                     stream->readQuadVector4(v);
                 }
-                S_00dd9660_StringBuf buf;
+                hkStringBuf_View8 buf;
                 buf.clear();
                 buf.hkStringBuf_printf("VDB: Found a command (%x) with no handler. Could corrupt the stream.", command);
             }
         }
-    } while (stream->GetStreamResult() && command != 0xf0);
+    } while (stream->hkIArchive_isOk() && command != 0xf0);
     return true;
 }

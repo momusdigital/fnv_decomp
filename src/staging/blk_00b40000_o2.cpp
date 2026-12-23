@@ -97,7 +97,7 @@ template <class T> inline T* NiPointer<T>::operator->() const
     return m_pObject;
 }
 
-extern ImageSpaceManager* DAT_011f91ac;
+extern ImageSpaceManager* BSShaderManager_pImageSpaceManager; // src: XBOX_RETAIL_PDB 0x83091f6c (old: DAT_011f91ac)
 
 // @fnv 0x00b4f430
 // src: COMMUNITY 0x00b4f430
@@ -105,11 +105,11 @@ extern ImageSpaceManager* DAT_011f91ac;
 // pdb params: apParamData
 void __cdecl BSShaderManager_SetImageSpaceParameters(int apParamData)
 {
-    DAT_011f91ac->SetValue(apParamData);
+    BSShaderManager_pImageSpaceManager->SetValue(apParamData);
 }
 
-extern BSTextureManager* DAT_011f91a8;
-extern BSRenderedTexture* DAT_011f949c;
+extern BSTextureManager* BSShaderManager_pTextureManager; // src: XBOX_RETAIL_PDB 0x83091f68 (old: DAT_011f91a8)
+extern BSRenderedTexture* BSShaderManager_pVelocityBuffer; // src: XBOX_RETAIL_PDB 0x83092258 (old: DAT_011f949c)
 
 // If the global rendered texture is set, passes it to the texture manager and clears the global pointer.
 // @fnv 0x00b4f510
@@ -117,22 +117,22 @@ extern BSRenderedTexture* DAT_011f949c;
 // pdb: BSShaderManager::ReturnVelocityBuffers | BSShaderManager.obj | retail, upstream name already matches, high
 void BSShaderManager_ReturnVelocityBuffers()
 {
-    if (DAT_011f949c)
+    if (BSShaderManager_pVelocityBuffer)
     {
-        DAT_011f91a8->AddRenderedTexture(DAT_011f949c);
-        DAT_011f949c = 0;
+        BSShaderManager_pTextureManager->AddRenderedTexture(BSShaderManager_pVelocityBuffer);
+        BSShaderManager_pVelocityBuffer = 0;
     }
 }
 
 
-extern ImageSpaceManager* DAT_011f91ac;
+extern ImageSpaceManager* BSShaderManager_pImageSpaceManager; // src: XBOX_RETAIL_PDB 0x83091f6c (old: DAT_011f91ac)
 
 // @fnv 0x00b540b0
 // src: COMMUNITY 0x00b540b0
 // pdb: BSShaderManager::ReturnSceneDepthTexture | BSShaderManager.obj | debug, upstream name already matches, high
 void BSShaderManager_ReturnSceneDepthTexture()
 {
-    ((ImageSpaceTexture*)DAT_011f91ac->DepthTexture)->AddRenderedTexture();
+    ((ImageSpaceTexture*)BSShaderManager_pImageSpaceManager->DepthTexture)->AddRenderedTexture();
 }
 
 extern int DAT_011ffa0c;
@@ -149,30 +149,32 @@ void __cdecl BSShaderManager_DisableFullScreenScissor()
     AddToCounterIfIdle(0, 0);
 }
 
-extern int DAT_011f9168;
+extern int BSShaderManager_uiShaderMapNextAvailable; // src: XBOX_RETAIL_PDB 0x83091f38 (old: DAT_011f9168)
 extern int* DAT_011f9170;
 
 // @fnv 0x00b540f0
-int __cdecl PopNextInt()
+// src: XBOX_RETAIL_PDB 0x82895eb8
+int __cdecl BSShaderManager_GetNextAvailableShadowMapAccumulator()
 {
-    int index = DAT_011f9168;
+    int index = BSShaderManager_uiShaderMapNextAvailable;
     int* p = DAT_011f9170 + index;
-    DAT_011f9168 = DAT_011f9168 + 1;
+    BSShaderManager_uiShaderMapNextAvailable = BSShaderManager_uiShaderMapNextAvailable + 1;
     return *p;
 }
 
-struct FUN_00b58110_Class
+struct DistantLODShaderProperty // src: XBOX_RETAIL_PDB 0x82892e20 (old: FUN_00b58110_Class)
 {
-    void FUN_00b57ff0();
-    void* __thiscall FUN_00b58110(int flags);
+    void DistantLODShaderProperty_Destructor();
+    void* __thiscall ScalarDeletingDestructor(int flags);
 };
 
 void __cdecl _delete(void* p, unsigned int size);
 
 // @fnv 0x00b58110
-void* __thiscall FUN_00b58110_Class::FUN_00b58110(int flags)
+// src: XBOX_RETAIL_PDB 0x82892f70
+void* __thiscall DistantLODShaderProperty::ScalarDeletingDestructor(int flags)
 {
-    FUN_00b57ff0();
+    DistantLODShaderProperty_Destructor();
     if (flags & 1)
         _delete(this, 0x8c);
     return this;
@@ -190,14 +192,15 @@ NamedObjectMap* __fastcall DestroyNamedObjectMap(NamedObjectMap* map, void*, uns
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
 
-void __cdecl FUN_00b581c0(void);
+void __cdecl DistantLODShaderProperty_CachedGeometry_Destructor(void);
 
 // The shared BGSDecalNode has no declaration for this cleanup wrapper.
-// Calls FUN_00b581c0, deletes node with size 0x34 when flags has bit 0 set, and returns node.
+// Calls DistantLODShaderProperty_CachedGeometry_Destructor, deletes node with size 0x34 when flags has bit 0 set, and returns node.
 // @fnv 0x00b584c0
-BGSDecalNode* __fastcall FUN_00b584c0(BGSDecalNode* node, void*, unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x828934b0
+BGSDecalNode* __fastcall DistantLODShaderProperty_CachedGeometry_ScalarDeletingDestructor(BGSDecalNode* node, void*, unsigned int flags)
 {
-    FUN_00b581c0();
+    DistantLODShaderProperty_CachedGeometry_Destructor();
     if (flags & 1)
         ::operator delete(node, 0x34);
     return node;
@@ -205,7 +208,7 @@ BGSDecalNode* __fastcall FUN_00b584c0(BGSDecalNode* node, void*, unsigned int fl
 
 extern char DAT_011f968c;
 
-struct FUN_00b5a3f0_Class
+struct ImageSpaceEffectDepthRadialBlur_View5 // src: XBOX_DEBUG_PDB 0x83210860 (old: FUN_00b5a3f0_Class)
 {
     int __thiscall ImageSpaceEffectDepthRadialBlur_IsActive();
 };
@@ -213,7 +216,7 @@ struct FUN_00b5a3f0_Class
 // @fnv 0x00b5a3f0
 // src: COMMUNITY 0x00b5a3f0
 // pdb: ImageSpaceEffectDepthRadialBlur::IsActive | ImageSpaceEffectRadialBlur.obj | debug, upstream name already matches, high
-int __thiscall FUN_00b5a3f0_Class::ImageSpaceEffectDepthRadialBlur_IsActive()
+int __thiscall ImageSpaceEffectDepthRadialBlur_View5::ImageSpaceEffectDepthRadialBlur_IsActive()
 {
     if (*(float*)((char*)this + 0x6c) > 0.0f && DAT_011f968c)
         return 1;
@@ -222,15 +225,16 @@ int __thiscall FUN_00b5a3f0_Class::ImageSpaceEffectDepthRadialBlur_IsActive()
 
 namespace fnv_00b5a480 {
 extern MemoryManager g_memoryManager;
-void __cdecl FUN_00b59c20();
-struct FUN_00b5a480_Class
+void __cdecl ImageSpaceEffectRadialBlur_Destructor();
+struct ImageSpaceEffectRadialBlur_View // src: XBOX_RETAIL_PDB 0x828e86b0 (old: FUN_00b5a480_Class)
 {
-    void* FUN_00b5a480(unsigned char flag);
+    void* ScalarDeletingDestructor(unsigned char flag);
 };
 // @fnv 0x00b5a480
-void* FUN_00b5a480_Class::FUN_00b5a480(unsigned char flag)
+// src: XBOX_RETAIL_PDB 0x828e86b0
+void* ImageSpaceEffectRadialBlur_View::ScalarDeletingDestructor(unsigned char flag)
 {
-    FUN_00b59c20();
+    ImageSpaceEffectRadialBlur_Destructor();
     if (flag & 1)
         g_memoryManager.Deallocate(this);
     return this;
@@ -262,14 +266,15 @@ extern "C" void __cdecl operator delete(void*, unsigned int);
 
 void __cdecl FUN_00b5e5a0();
 
-struct FUN_00b5f980_class
+struct ShadowSceneNode_View12 // src: XBOX_RETAIL_PDB 0x828a24b8 (old: FUN_00b5f980_class)
 {
-    void* __thiscall FUN_00b5f980(bool flag);
+    void* __thiscall ScalarDeletingDestructor(bool flag);
 };
 
 // Calls FUN_00b5e5a0, then deletes this with size 0x200 when flag's low bit is set, and returns this.
 // @fnv 0x00b5f980
-void* __thiscall FUN_00b5f980_class::FUN_00b5f980(bool abDelete)
+// src: XBOX_RETAIL_PDB 0x828a24b8
+void* __thiscall ShadowSceneNode_View12::ScalarDeletingDestructor(bool abDelete)
 {
     FUN_00b5e5a0();
     if (abDelete & 1)
@@ -344,18 +349,18 @@ struct FUN_00b584e0_Node
     void* pData;
 };
 
-struct FUN_00b584e0_Class
+struct NiTPointerListBase_View20 // src: XBOX_RETAIL_PDB 0x82893508 (old: FUN_00b584e0_Class)
 {
     void* pHead;
     FUN_00b584e0_Node* pTail;
     unsigned int ItemUpdateArray;
-    FUN_00b584e0_Node* AllocateStorage_00b584e0(void* pData);
+    FUN_00b584e0_Node* NiTPointerListBase_AddTail_2(void* pData);
 };
 
 // Allocates a 12-byte node, stores the value pointed to by pData, links it before pTail, and updates pHead/pTail and the count.
 // @fnv 0x00b584e0
-// src: GUESS 0x00b584e0 (confidence: medium)
-FUN_00b584e0_Node* FUN_00b584e0_Class::AllocateStorage_00b584e0(void* pData)
+// src: XBOX_RETAIL_PDB 0x82893508
+FUN_00b584e0_Node* NiTPointerListBase_View20::NiTPointerListBase_AddTail_2(void* pData)
 {
     FUN_00b584e0_Node* pNewNode =
         static_cast<FUN_00b584e0_Node*>(reinterpret_cast<P03MM*>(&g_memoryManager)->Allocate(0xc));
@@ -491,10 +496,10 @@ struct S_00b4e1e0_Item
         BSFadeNode_FreeLinkedNodesRecursively();
     }
 };
-struct S_00b4e1e0_Base
+struct NiNode_View47 // src: XBOX_RETAIL_PDB 0x82bf4728 (old: S_00b4e1e0_Base)
 {
-    S_00b4e1e0_Base();
-    virtual ~S_00b4e1e0_Base();
+    NiNode_View47();
+    virtual ~NiNode_View47();
     int unk4;
     int unk8;
     int unk12;
@@ -548,38 +553,39 @@ struct S_00b4e1e0_Base
     int unk204;
     int unk208;
 };
-struct FUN_00b4e1e0 : S_00b4e1e0_Base
+struct BSFadeNode_View17 : NiNode_View47 // src: XBOX_RETAIL_PDB 0x828922a0 (old: FUN_00b4e1e0)
 {
     S_00b4e1e0_Item unk212;
     S_00b4e1e0_Item unk220;
-    virtual ~FUN_00b4e1e0();
+    virtual ~BSFadeNode_View17();
 };
 // Destructor that releases the two embedded items by calling their cleanup routine.
 // @fnv 0x00b4e1e0
+// src: XBOX_RETAIL_PDB 0x828922a0
 // pdb: BSFadeNode::~BSFadeNode | BSFadeNode.obj | retail, object-file run extension, low
-FUN_00b4e1e0::~FUN_00b4e1e0()
+BSFadeNode_View17::~BSFadeNode_View17()
 {
     unk212.BSFadeNode_FreeLinkedNodesRecursively();
     unk220.BSFadeNode_FreeLinkedNodesRecursively();
 }
 
-extern int DAT_011f9168;
+extern int BSShaderManager_uiShaderMapNextAvailable; // src: XBOX_RETAIL_PDB 0x83091f38 (old: DAT_011f9168)
 
 // @fnv 0x00b4f570
 // src: COMMUNITY 0x00b4f570
 void __cdecl BSShaderManager_ResetNextAvailableShadowMapAccumulator()
 {
-    DAT_011f9168 = 0;
+    BSShaderManager_uiShaderMapNextAvailable = 0;
 }
 
-extern int DAT_011f95ec;
+extern int BSShaderManager_spShaderAccumulator; // src: XBOX_RETAIL_PDB 0x83092370 (old: DAT_011f95ec)
 
 // @fnv 0x00b4f5c0
 // src: XBOX_PDB 0x00b4f5c0
 // pdb: BSShaderManager::GetAccumulator | BSShaderManager.obj | debug, upstream name already matches, high
 int BSShaderManager_GetAccumulator()
 {
-    return DAT_011f95ec;
+    return BSShaderManager_spShaderAccumulator;
 }
 
 struct FUN_00b54620_This
@@ -628,7 +634,7 @@ struct B55480Property
     int m_iValue;
 };
 
-class B55480AVObject
+class NiAVObject_View23 // src: XBOX_RETAIL_PDB 0x82214a80 (old: B55480AVObject)
 {
   public:
     virtual void vfunc00();
@@ -642,7 +648,7 @@ class B55480AVObject
     void* GetProperty(unsigned int uiType);
 };
 
-class B55480Node : public B55480AVObject
+class B55480Node : public NiAVObject_View23
 {
   public:
     int unk04;
@@ -684,7 +690,7 @@ class B55480Node : public B55480AVObject
     int unk94;
     int unk98;
     int unk9C;
-    B55480AVObject** m_pkChildren;
+    NiAVObject_View23** m_pkChildren;
     unsigned short m_usMaxSize;
     unsigned short m_usSize;
 };
@@ -694,7 +700,7 @@ class B55480Node : public B55480AVObject
 // pdb: BSShaderManager::SetExternalEmittanceRecurse | BSShaderManager.obj | retail, call graph, high
 // pdb params: apObject, aColor
 // pdb locals: pmatproperty, pgeometry, pshaderproperty, pnode, ucount, uindex, pchild
-void BSShaderManager_SetExternalEmittanceRecurse(B55480AVObject* apObject, int aColor)
+void BSShaderManager_SetExternalEmittanceRecurse(NiAVObject_View23* apObject, int aColor)
 {
     if (!apObject)
         return;
@@ -713,7 +719,7 @@ void BSShaderManager_SetExternalEmittanceRecurse(B55480AVObject* apObject, int a
             unsigned int ItemUpdateArray = pkNode->m_usSize;
             for (unsigned int i = 0; i < ItemUpdateArray; i++)
             {
-                B55480AVObject* pkChild = pkNode->m_pkChildren[i];
+                NiAVObject_View23* pkChild = pkNode->m_pkChildren[i];
                 if (pkChild)
                     BSShaderManager_SetExternalEmittanceRecurse(pkChild, aColor);
             }
@@ -721,18 +727,18 @@ void BSShaderManager_SetExternalEmittanceRecurse(B55480AVObject* apObject, int a
     }
 }
 
-struct S_00b57e70_Class
+struct DistantLODShaderProperty_DistantLODParam // src: XBOX_RETAIL_PDB 0x82892ca8 (confidence: medium) (old: S_00b57e70_Class)
 {
     int unk00;
     int unk04;
     int unk08;
 
-    S_00b57e70_Class* __thiscall DistantLODShaderProperty_DistantLODParam_DistantLODParam();
+    DistantLODShaderProperty_DistantLODParam* __thiscall DistantLODShaderProperty_DistantLODParam_DistantLODParam();
 };
 
 // @fnv 0x00b57e70
 // src: XBOX_PDB 0x00b57e70
-S_00b57e70_Class* __thiscall S_00b57e70_Class::DistantLODShaderProperty_DistantLODParam_DistantLODParam()
+DistantLODShaderProperty_DistantLODParam* __thiscall DistantLODShaderProperty_DistantLODParam::DistantLODShaderProperty_DistantLODParam_DistantLODParam()
 {
     unk08 = 0;
     unk04 = 0;
@@ -786,9 +792,9 @@ void FUN_00b57e80_cls::DistantLODShaderProperty_SetClampD3D(int value)
     m_84 = (value != 3) ? 3 : 0;
 }
 
-// Stand-in for the base class of FUN_00b57f90: virtual at 0, size 0x7c.
+// Stand-in for the base class of DistantLODShaderProperty_View: virtual at 0, size 0x7c.
 // Its constructor (FUN_00b71720) is external: it is the call the original makes.
-struct FUN_00b7c000_Base
+struct BSShaderLightingProperty_View16 // src: XBOX_RETAIL_PDB 0x821f66f8 (old: FUN_00b7c000_Base)
 {
     virtual void FUN_00b7c000_v();
     int m_i01;
@@ -821,14 +827,14 @@ struct FUN_00b7c000_Base
     int m_i28;
     int m_i29;
     int m_i30;
-    FUN_00b7c000_Base();
+    BSShaderLightingProperty_View16();
 };
 
-// The derived class whose constructor is FUN_00b57f90: its vtable has 64
+// The derived class whose constructor is DistantLODShaderProperty_View: its vtable has 64
 // entries, and it owns the two dwords at 0x7c and 0x80.
 // The second member is volatile so that the compiler keeps its zero store
 // below the vtable store, exactly as in the original.
-struct FUN_00b57f90 : public FUN_00b7c000_Base
+struct DistantLODShaderProperty_View : public BSShaderLightingProperty_View16 // src: XBOX_RETAIL_PDB 0x82892da8 (confidence: medium) (old: FUN_00b57f90)
 {
     int m_i31;
     volatile int m_i32;
@@ -896,12 +902,13 @@ struct FUN_00b57f90 : public FUN_00b7c000_Base
     virtual void FUN_00b7c062_v();
     virtual void FUN_00b7c063_v();
     virtual void FUN_00b7c064_v();
-    FUN_00b57f90();
+    DistantLODShaderProperty_View();
 };
 
 // Constructor: initialises the base and sets m_i32 and m_i31 to 0, m_i22 to 3 and m_i07 to 2.
 // @fnv 0x00b57f90
-FUN_00b57f90::FUN_00b57f90() : FUN_00b7c000_Base()
+// src: XBOX_RETAIL_PDB 0x82892da8 (confidence: medium)
+DistantLODShaderProperty_View::DistantLODShaderProperty_View() : BSShaderLightingProperty_View16()
 {
     m_i32 = 0;
     m_i31 = 0;
@@ -918,10 +925,10 @@ void* DistantLODShaderProperty_GetRTTI()
     return &DistantLODShaderProperty_ms_RTTI;
 }
 
-class B57FF0Base
+class BSShaderLightingProperty_View5 // src: XBOX_DEBUG_PDB 0x831836a0 (confidence: medium) (old: B57FF0Base)
 {
   public:
-    virtual ~B57FF0Base();
+    virtual ~BSShaderLightingProperty_View5();
 
     int unk04;
     int unk08;
@@ -955,17 +962,18 @@ class B57FF0Base
     int unk78;
 };
 
-class FUN_00b57ff0 : public B57FF0Base
+class DistantLODShaderProperty_View2 : public BSShaderLightingProperty_View5 // src: XBOX_RETAIL_PDB 0x82892e20 (old: FUN_00b57ff0)
 {
   public:
-    virtual ~FUN_00b57ff0();
+    virtual ~DistantLODShaderProperty_View2();
 
     int m_iFadeIndex;
     NiPointer<NiRefObject> m_pReferencedObject;
 };
 
 // @fnv 0x00b57ff0
-FUN_00b57ff0::~FUN_00b57ff0()
+// src: XBOX_RETAIL_PDB 0x82892e20
+DistantLODShaderProperty_View2::~DistantLODShaderProperty_View2()
 {
     m_iFadeIndex = 0;
 }
@@ -1003,10 +1011,11 @@ class B58070AVObject
 extern B58070AVObject* g_pkB58070Root;
 
 // @fnv 0x00b58070
+// src: XBOX_RETAIL_PDB 0x82892eb0
 // pdb: DistantLODShaderProperty::SetDistantLODCulled | DistantLODShaderProperty.obj | debug, call graph, medium
 // pdb params: abDistLODStatus
 // pdb locals: bretval
-bool SetRootAppCulled(bool bCulled)
+bool DistantLODShaderProperty_SetDistantLODCulled(bool bCulled)
 {
     B58070AVObject* pkRoot = g_pkB58070Root;
     bool bWasCulled = pkRoot->GetAppCulled();
@@ -1077,7 +1086,7 @@ template <> NamedObjectMap::~NiTPointerMap()
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
-struct FUN_00b58140_Class
+struct BSShaderLightingProperty_View // src: XBOX_RETAIL_PDB 0x8224e470 (old: FUN_00b58140_Class)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1114,12 +1123,12 @@ struct FUN_00b58140_Class
     NiRefObject* reference80;
     unsigned int copiedValue84;
     unsigned int copiedValue88;
-    void __thiscall BSShaderLightingProperty_CopyMembers(FUN_00b58140_Class* pDest, unsigned int arCloneData);
-    void __thiscall CopyTo(FUN_00b58140_Class* destination, unsigned int flags);
+    void __thiscall BSShaderLightingProperty_CopyMembers(BSShaderLightingProperty_View* pDest, unsigned int arCloneData);
+    void __thiscall CopyTo(BSShaderLightingProperty_View* destination, unsigned int flags);
 };
 
 // @fnv 0x00b58140
-void FUN_00b58140_Class::CopyTo(FUN_00b58140_Class* destination, unsigned int flags)
+void BSShaderLightingProperty_View::CopyTo(BSShaderLightingProperty_View* destination, unsigned int flags)
 {
     BSShaderLightingProperty_CopyMembers(destination, flags);
     if (destination->reference80 != reference80)
@@ -1236,12 +1245,12 @@ BlobObj* FUN_00b58420_cls::CreateBlobObj(unsigned int arg)
     return obj;
 }
 
-struct PoolAllocator_b4009
+struct MemoryManager_View69 // src: XBOX_RETAIL_PDB 0x82219368 (old: PoolAllocator_b4009)
 {
     void Free(void* apMem);
 };
 
-extern "C" PoolAllocator_b4009 DAT_011f6238;
+extern "C" MemoryManager_View69 DAT_011f6238;
 
 struct ListNode_b4009
 {
@@ -1250,20 +1259,20 @@ struct ListNode_b4009
     unsigned int m_08;
 };
 
-struct FUN_00b58530_cls
+struct NiTPointerListBase_View22 // src: XBOX_RETAIL_PDB 0x822b3720 (old: FUN_00b58530_cls)
 {
     ListNode_b4009* m_00;
     unsigned int m_04;
     unsigned int m_08;
 
-    void ProcessEntries_00b58530();
+    void NiTPointerListBase_RemoveAll();
 };
 
 // Walks the linked list from m_00, clearing each node's m_08 and freeing it, then resets m_00, m_04 and m_08.
 // @fnv 0x00b58530
-// src: GUESS 0x00b58530 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x822b3720
 // pdb: NiTList<unsigned int>::~NiTList<unsigned int> | DistantLODShaderProperty.obj | debug, object-file run extension, low
-void FUN_00b58530_cls::ProcessEntries_00b58530()
+void NiTPointerListBase_View22::NiTPointerListBase_RemoveAll()
 {
     ListNode_b4009* cur = m_00;
     if (cur != 0)
@@ -1283,13 +1292,13 @@ void FUN_00b58530_cls::ProcessEntries_00b58530()
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
-class BB595B0Heap
+class MemoryManager_View15 // src: XBOX_RETAIL_PDB 0x82219368 (old: BB595B0Heap)
 {
   public:
     void Deallocate(void* apMem);
 };
 
-extern BB595B0Heap g_kB595B0Heap;
+extern MemoryManager_View15 g_kB595B0Heap;
 
 template <class T> class BB595B0Pointer
 {
@@ -1351,32 +1360,33 @@ template <class T> class BB595B0List
     unsigned int m_uiCount;
 };
 
-class BB595B0Queue
+class NiTPointerListBase_View14 // src: XBOX_RETAIL_PDB 0x822b3720 (old: BB595B0Queue)
 {
   public:
-    ~BB595B0Queue();
+    ~NiTPointerListBase_View14();
     void Clear();
 };
 
-class FUN_00b595b0_cls
+class DistantLODShaderProperty_CachedDistantLOD_View // src: XBOX_RETAIL_PDB 0x828943d8 (old: FUN_00b595b0_cls)
 {
   public:
-    ~FUN_00b595b0_cls();
+    ~DistantLODShaderProperty_CachedDistantLOD_View();
 
     int unk00;
     int unk04;
     int unk08;
     BB595B0List<BB595B0Entry*> m_kEntries;
     BB595B0Pointer<NiRefObject> m_pReferencedObject;
-    BB595B0Queue m_kQueue;
+    NiTPointerListBase_View14 m_kQueue;
 };
 
 // Releases the held reference object, clears the queue, deletes all entry pointers in the list, then removes the list nodes.
 // @fnv 0x00b595b0
+// src: XBOX_RETAIL_PDB 0x828943d8
 // pdb: DistantLODShaderProperty::CachedDistantLOD::~CachedDistantLOD | DistantLODShaderProperty.obj | retail, object-file run extension, low
 // pdb note: debug build links it to DistantLODShaderProperty::GetGroupKey
 // pdb locals: kiter, plodgroup
-FUN_00b595b0_cls::~FUN_00b595b0_cls()
+DistantLODShaderProperty_CachedDistantLOD_View::~DistantLODShaderProperty_CachedDistantLOD_View()
 {
     m_pReferencedObject = 0;
     m_kQueue.Clear();
@@ -1457,7 +1467,7 @@ struct Camera
     float nearPlane;
     float farPlane;
 };
-extern Camera* DAT_011f917c;
+extern Camera* BSShaderManager_spCamera; // src: XBOX_RETAIL_PDB 0x83091f4c (old: DAT_011f917c)
 struct Effect
 {
     int unk00;
@@ -1508,8 +1518,8 @@ struct Effect
 bool Effect::UpdateShaderParams(int)
 {
     ImageSpaceShaderParam* pSecondParam = parameters->second;
-    float nearPlane = DAT_011f917c->nearPlane;
-    float farPlane = DAT_011f917c->farPlane;
+    float nearPlane = BSShaderManager_spCamera->nearPlane;
+    float farPlane = BSShaderManager_spCamera->farPlane;
     value60 = nearPlane;
     value64 = farPlane - nearPlane;
     value68 = nearPlane * farPlane;
@@ -1522,7 +1532,7 @@ bool Effect::UpdateShaderParams(int)
     return true;
 }
 
-struct FUN_00ba3840_Class
+struct ImageSpaceTexture_View11 // src: XBOX_RETAIL_PDB 0x8223fb70 (old: FUN_00ba3840_Class)
 {
     void __thiscall ImageSpaceTexture_BorrowRenderedTexture(int aeType);
 };
@@ -1530,12 +1540,12 @@ struct FUN_00ba3aa0_Class
 {
     void __thiscall FUN_00ba3aa0(int kind, void* value);
 };
-struct FUN_00ba37f0_Class
+struct ImageSpaceTexture_View10 // src: XBOX_RETAIL_PDB 0x82202a08 (old: FUN_00ba37f0_Class)
 {
-    void __thiscall ImageSpaceTexture_SetTexture_00ba37f0(int value);
+    void __thiscall ImageSpaceTexture_SetTexture_2(int value);
 };
 int __cdecl GetImageSpaceTexture();
-struct FUN_00b5a340_Class
+struct ImageSpaceEffectDepthRadialBlur_View4 // src: XBOX_RETAIL_PDB 0x828e85d8 (confidence: medium) (old: FUN_00b5a340_Class)
 {
     void __thiscall InitSubObjects(int arg);
 };
@@ -1543,16 +1553,16 @@ struct FUN_00b5a340_Class
 // pdb: ImageSpaceEffectDepthRadialBlur::BorrowTextures | ImageSpaceEffectRadialBlur.obj | retail, object-file run extension, low
 // pdb params: pParam
 // pdb locals: ptex
-void FUN_00b5a340_Class::InitSubObjects(int arg)
+void ImageSpaceEffectDepthRadialBlur_View4::InitSubObjects(int arg)
 {
     char* value;
-    FUN_00ba37f0_Class* object;
+    ImageSpaceTexture_View10* object;
     value = (char*)this + 0xb4;
-    ((FUN_00ba3840_Class*)value)->ImageSpaceTexture_BorrowRenderedTexture(0x28);
+    ((ImageSpaceTexture_View11*)value)->ImageSpaceTexture_BorrowRenderedTexture(0x28);
     ((FUN_00ba3aa0_Class*)((char*)this + 0x28))->FUN_00ba3aa0(2, &value);
-    object = (FUN_00ba37f0_Class*)((char*)this + 0xc4);
+    object = (ImageSpaceTexture_View10*)((char*)this + 0xc4);
     value = (char*)object;
-    object->ImageSpaceTexture_SetTexture_00ba37f0(GetImageSpaceTexture());
+    object->ImageSpaceTexture_SetTexture_2(GetImageSpaceTexture());
     ((FUN_00ba3aa0_Class*)((char*)this + 0x28))->FUN_00ba3aa0(3, &value);
 }
 
@@ -1802,19 +1812,20 @@ class BB5F0C0Node : public BB5F0C0Object
     unsigned short m_usSize;
 };
 
-class BB5F0C0Visitor
+class ShadowSceneNode_View2 // src: XBOX_RETAIL_PDB 0x828a0470 (old: BB5F0C0Visitor)
 {
   public:
     void ShadowSceneNode_RemoveLight(BB5F0C0Object* pkGeometry);
-    void FUN_00b5c940(BB5F0C0Object* pkGeometry, bool bFlag);
-    void VisitNodeChildren(BB5F0C0Node* pkNode, bool bAttach);
+    void ShadowSceneNode_AddLight(BB5F0C0Object* pkGeometry, bool bFlag);
+    void ShadowSceneNode_FindAndCullLightRecurse(BB5F0C0Node* pkNode, bool bAttach);
 };
 
 // @fnv 0x00b5f0c0
+// src: XBOX_RETAIL_PDB 0x828a23e0
 // pdb: ShadowSceneNode::FindAndCullLightRecurse | ShadowSceneNode.obj | debug, object-file run extension, low
 // pdb params: apNode, abCull
 // pdb locals: uichildren, i, pavobj, pchlight, pchnode
-void BB5F0C0Visitor::VisitNodeChildren(BB5F0C0Node* pkNode, bool bAttach)
+void ShadowSceneNode_View2::ShadowSceneNode_FindAndCullLightRecurse(BB5F0C0Node* pkNode, bool bAttach)
 {
     unsigned int ItemUpdateArray = pkNode->m_usSize;
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
@@ -1827,11 +1838,11 @@ void BB5F0C0Visitor::VisitNodeChildren(BB5F0C0Node* pkNode, bool bAttach)
                 if (bAttach)
                     ShadowSceneNode_RemoveLight(pkChild);
                 else
-                    FUN_00b5c940(pkChild, true);
+                    ShadowSceneNode_AddLight(pkChild, true);
             }
             else if (pkChild->IsSceneNode())
             {
-                VisitNodeChildren((BB5F0C0Node*)pkChild, bAttach);
+                ShadowSceneNode_FindAndCullLightRecurse((BB5F0C0Node*)pkChild, bAttach);
             }
         }
     }
@@ -1845,7 +1856,7 @@ void BB5F0C0Visitor::VisitNodeChildren(BB5F0C0Node* pkNode, bool bAttach)
 // same target pointer and flag.  With a null target the call is skipped and
 // the two stack arguments are popped.
 
-void __stdcall VisitNodeChildren(void* pTarget, int flag);
+void __stdcall ShadowSceneNode_FindAndCullLightRecurse(void* pTarget, int flag);
 
 struct FunSceneManager
 {
@@ -1859,95 +1870,96 @@ struct FunSceneManager
 void FunSceneManager::ShadowSceneNode_FindAndCullLight(void* apNode, int abCull)
 {
     if (apNode != 0)
-        VisitNodeChildren(apNode, abCull);
+        ShadowSceneNode_FindAndCullLightRecurse(apNode, abCull);
 }
 
-extern int DAT_011f95f0;
+extern int BSShaderManager_spCurrentShaderAccumulator; // src: XBOX_RETAIL_PDB 0x83092374 (old: DAT_011f95f0)
 
 // @fnv 0x00b4f5d0
 // src: COMMUNITY 0x00b4f5d0
 // pdb: BSShaderManager::GetCurrentAccumulator | BSShaderManager.obj | debug, upstream name already matches, high
 int BSShaderManager_GetCurrentAccumulator()
 {
-    return DAT_011f95f0;
+    return BSShaderManager_spCurrentShaderAccumulator;
 }
 
-struct FUN_00b54280
+struct BSShaderManager_View9 // src: XBOX_RETAIL_PDB 0x82896070 (old: FUN_00b54280)
 {
-    FUN_00b54280();
+    BSShaderManager_View9();
 };
-extern bool DAT_011f9308;
-extern bool DAT_011f9200;
+extern bool BSShaderManager_pShaderPath; // src: XBOX_RETAIL_PDB 0x830920c8 (confidence: medium) (old: DAT_011f9308)
+extern bool BSShaderManager_pShaderCachePath; // src: XBOX_RETAIL_PDB 0x83091fc0 (confidence: medium) (old: DAT_011f9200)
 extern bool DAT_011f91df;
 extern bool DAT_011f91de;
 extern bool DAT_011f91dd;
 extern bool DAT_011f91c7;
-extern bool DAT_011f91c6;
+extern bool BSShaderManager_bInitialized; // src: XBOX_RETAIL_PDB 0x83091f87 (confidence: medium) (old: DAT_011f91c6)
 extern bool DAT_011f91c5;
-extern bool DAT_011f91a7;
+extern bool BSShaderManager_bLiteBrite; // src: XBOX_RETAIL_PDB 0x83091f84 (confidence: medium) (old: DAT_011f91a7)
 extern bool DAT_011f91a5;
 extern bool DAT_011f91c4;
 extern bool DAT_011ad80c;
 extern bool DAT_011f91dc;
 extern bool DAT_011f91a4;
-extern bool DAT_011f9181;
+extern bool BSShaderManager_bOcclusionQuery; // src: XBOX_RETAIL_PDB 0x83091f51 (confidence: medium) (old: DAT_011f9181)
 extern bool DAT_011f91a3;
 extern bool DAT_011f9182;
 extern bool DAT_011f9180;
 extern bool DAT_011f94a4;
-extern bool DAT_011f94a6;
-extern int DAT_011f91e4;
-extern int DAT_011f91e0;
-extern int DAT_011f91d8;
+extern bool BSShaderManager_bUse30Lighting; // src: XBOX_RETAIL_PDB 0x8309224b (old: DAT_011f94a6)
+extern int BSShaderManager_eCurrentPass; // src: XBOX_RETAIL_PDB 0x83091fa4 (old: DAT_011f91e4)
+extern int BSShaderManager_pCurrentRenderPass; // src: XBOX_RETAIL_PDB 0x83091fa0 (old: DAT_011f91e0)
+extern int BSShaderManager_iEnabledPasses; // src: XBOX_RETAIL_PDB 0x83091f98 (old: DAT_011f91d8)
 extern int DAT_011f91f0;
 extern int BSShaderManager_pObjectTypeCallback; // src: XBOX_RETAIL_PDB 0x011f91ec (old: DAT_011f91ec)
-extern int DAT_011f91c0;
+extern int BSShaderManager_eShaderLevel; // src: XBOX_RETAIL_PDB 0x83091f80 (old: DAT_011f91c0)
 extern int DAT_011f91bc;
 extern int DAT_011f9178;
-extern float DAT_011f9190;
-extern float DAT_011f918c;
+extern float BSShaderManager_fSunlightDimmer; // src: XBOX_RETAIL_PDB 0x83091f60 (old: DAT_011f9190)
+extern float BSShaderManager_fTreeDimmer; // src: XBOX_RETAIL_PDB 0x83091f5c (old: DAT_011f918c)
 extern float DAT_011f9188;
 extern float DAT_011f9184;
 void __cdecl BSShaderManager_DefaultFileCreateFunc();
 extern void(__cdecl* DAT_011f91f8)();
-void __cdecl FUN_00b54000(float);
+void __cdecl BSShaderManager_SetFOV(float);
 extern NiPointer<NiRefObject> DAT_011f9548[35];
 extern NiPointer<NiRefObject> DAT_011f950c;
 extern NiPointer<NiRefObject> DAT_011f9514;
 extern NiPointer<NiRefObject> DAT_011f9510;
 extern NiPointer<NiRefObject> DAT_011f9518;
-extern NiPointer<NiRefObject> DAT_011f951c;
+extern NiPointer<NiRefObject> BSShaderManager_pDefaultHeightMap; // src: XBOX_RETAIL_PDB 0x830922a0 (old: DAT_011f951c)
 extern NiPointer<NiRefObject> DAT_011f9520;
 extern NiPointer<NiRefObject> DAT_011f9524;
 extern NiPointer<NiRefObject> DAT_011f9528;
-extern NiPointer<NiRefObject> DAT_011f952c;
+extern NiPointer<NiRefObject> BSShaderManager_pDefaultTexEffectMap; // src: XBOX_RETAIL_PDB 0x830922b0 (old: DAT_011f952c)
 extern NiPointer<NiRefObject> DAT_011f9530;
 extern NiPointer<NiRefObject> DAT_011f9534;
 extern NiPointer<NiRefObject> DAT_011f9538;
 extern NiPointer<NiRefObject> DAT_011f953c;
 extern NiPointer<NiRefObject> DAT_011f9540;
-extern NiPointer<NiRefObject> DAT_011f9544;
-extern NiPointer<NiRefObject> DAT_011f95d4;
+extern NiPointer<NiRefObject> BSShaderManager_spEyeReflectionCubeMap; // src: XBOX_RETAIL_PDB 0x83092354 (confidence: medium) (old: DAT_011f9544)
+extern NiPointer<NiRefObject> BSShaderManager_spArmorReflectionCubeMap; // src: XBOX_RETAIL_PDB 0x83092358 (confidence: medium) (old: DAT_011f95d4)
 
 // @fnv 0x00b54280
-FUN_00b54280::FUN_00b54280()
+// src: XBOX_RETAIL_PDB 0x82896070
+BSShaderManager_View9::BSShaderManager_View9()
 {
-    DAT_011f9308 = false;
-    DAT_011f9200 = false;
+    BSShaderManager_pShaderPath = false;
+    BSShaderManager_pShaderCachePath = false;
     DAT_011f91df = true;
-    DAT_011f91e4 = 0;
-    DAT_011f91e0 = 0;
+    BSShaderManager_eCurrentPass = 0;
+    BSShaderManager_pCurrentRenderPass = 0;
     DAT_011f91de = true;
     DAT_011f91dd = false;
-    DAT_011f91d8 = 47;
+    BSShaderManager_iEnabledPasses = 47;
     DAT_011f91f8 = BSShaderManager_DefaultFileCreateFunc;
     DAT_011f91f0 = 0;
     BSShaderManager_pObjectTypeCallback = 0;
     DAT_011f91c7 = true;
-    DAT_011f91c6 = false;
+    BSShaderManager_bInitialized = false;
     DAT_011f91c5 = false;
-    DAT_011f91a7 = false;
-    DAT_011f91c0 = 0;
+    BSShaderManager_bLiteBrite = false;
+    BSShaderManager_eShaderLevel = 0;
     DAT_011f91bc = 0;
     DAT_011f91a5 = true;
     for (int i = 0; i < 35; ++i)
@@ -1956,34 +1968,34 @@ FUN_00b54280::FUN_00b54280()
     DAT_011f9514 = 0;
     DAT_011f9510 = 0;
     DAT_011f9518 = 0;
-    DAT_011f951c = 0;
+    BSShaderManager_pDefaultHeightMap = 0;
     DAT_011f9520 = 0;
     DAT_011f9524 = 0;
     DAT_011f9528 = 0;
-    DAT_011f952c = 0;
+    BSShaderManager_pDefaultTexEffectMap = 0;
     DAT_011f9530 = 0;
     DAT_011f9534 = 0;
     DAT_011f9538 = 0;
     DAT_011f953c = 0;
     DAT_011f9540 = 0;
-    DAT_011f9544 = 0;
-    DAT_011f95d4 = 0;
+    BSShaderManager_spEyeReflectionCubeMap = 0;
+    BSShaderManager_spArmorReflectionCubeMap = 0;
     DAT_011f91c4 = false;
     DAT_011ad80c = true;
     DAT_011f91dc = false;
     DAT_011f91a4 = true;
     DAT_011f9178 = 0;
-    reinterpret_cast<NiPointer<NiRefObject>&>(DAT_011f95ec) = 0;
-    DAT_011f9181 = false;
-    FUN_00b54000(75.0f);
-    DAT_011f9184 = DAT_011f9188 = DAT_011f918c = DAT_011f9190 = 1.0f;
+    reinterpret_cast<NiPointer<NiRefObject>&>(BSShaderManager_spShaderAccumulator) = 0;
+    BSShaderManager_bOcclusionQuery = false;
+    BSShaderManager_SetFOV(75.0f);
+    DAT_011f9184 = DAT_011f9188 = BSShaderManager_fTreeDimmer = BSShaderManager_fSunlightDimmer = 1.0f;
     DAT_011f91a3 = false;
     DAT_011f9182 = false;
     DAT_011f9180 = false;
-    DAT_011f917c = 0;
+    BSShaderManager_spCamera = 0;
     DAT_011f94a4 = false;
-    DAT_011f94a6 = false;
-    DAT_011f91ac = 0;
+    BSShaderManager_bUse30Lighting = false;
+    BSShaderManager_pImageSpaceManager = 0;
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
@@ -2004,7 +2016,7 @@ template <> bool NamedObjectMapBase::GetAt(
     return false;
 }
 
-NamedObjectMap* __cdecl GetNiTStringMap();
+NamedObjectMap* __cdecl DistantLODShaderProperty_GetCachedGeometryMap();
 
 // Looks up pcName in the named map and returns true if a non-null object is found.
 // @fnv 0x00b58720
@@ -2018,16 +2030,16 @@ bool __cdecl DistantLODShaderProperty_HasCachedGeometry(const char* aiFormID)
     if (aiFormID)
     {
         NiPointer<NiRefObject> spRetainedObject;
-        if (GetNiTStringMap()->GetAt(aiFormID, spRetainedObject) && spRetainedObject)
+        if (DistantLODShaderProperty_GetCachedGeometryMap()->GetAt(aiFormID, spRetainedObject) && spRetainedObject)
             bFound = true;
     }
     return bFound;
 }
 
-struct FUN_00ba3a00
+struct ImageSpaceTexture_View13 // src: XBOX_RETAIL_PDB 0x82237c20 (old: FUN_00ba3a00)
 {
     unsigned int unk00, unk04, unk08, unk0c;
-    ~FUN_00ba3a00();
+    ~ImageSpaceTexture_View13();
     static void operator delete(void* p)
     {
         DAT_011f6238.Free(p);
@@ -2044,31 +2056,32 @@ template <class T> struct Values
     unsigned int unk08, unk0c;
     void FUN_00ba3aa0(int, T**);
 };
-struct FUN_00ba3d30
+struct ImageSpaceEffect_View9 // src: XBOX_RETAIL_PDB 0x828c9e30 (old: FUN_00ba3d30)
 {
-    virtual ~FUN_00ba3d30();
+    virtual ~ImageSpaceEffect_View9();
     unsigned int unk04, unk08, unk0c, unk10, unk14;
 };
-struct FUN_00b5a110 : FUN_00ba3d30
+struct ImageSpaceEffectDepthRadialBlur_View3 : ImageSpaceEffect_View9 // src: XBOX_RETAIL_PDB 0x828e83a8 (old: FUN_00b5a110)
 {
     Values<Param> params;
-    Values<FUN_00ba3a00> items;
+    Values<ImageSpaceTexture_View13> items;
     unsigned int unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c,
         unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0;
-    FUN_00ba3a00 storageA4;
-    FUN_00ba3a00 storageB4[2];
-    virtual ~FUN_00b5a110();
+    ImageSpaceTexture_View13 storageA4;
+    ImageSpaceTexture_View13 storageB4[2];
+    virtual ~ImageSpaceEffectDepthRadialBlur_View3();
 };
 // Destructor that deletes the item at index 2 and the params at indices 1 and 0, clearing each slot via FUN_00ba3aa0.
 // @fnv 0x00b5a110
+// src: XBOX_RETAIL_PDB 0x828e83a8
 // pdb: ImageSpaceEffectDepthRadialBlur::~ImageSpaceEffectDepthRadialBlur | ImageSpaceEffectRadialBlur.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceEffectDepthRadialBlur::ImageSpaceEffectDepthRadialBlur
-FUN_00b5a110::~FUN_00b5a110()
+ImageSpaceEffectDepthRadialBlur_View3::~ImageSpaceEffectDepthRadialBlur_View3()
 {
     if (items.values[2])
     {
         delete items.values[2];
-        FUN_00ba3a00* p = 0;
+        ImageSpaceTexture_View13* p = 0;
         items.FUN_00ba3aa0(2, &p);
     }
     if (params.values[1])
@@ -2086,7 +2099,7 @@ FUN_00b5a110::~FUN_00b5a110()
 }
 
 struct NiRenderer;
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 namespace nb {
 struct Accum
 {
@@ -2160,25 +2173,25 @@ struct Rend
 // pdb locals: i
 void __cdecl BSShaderManager_RenderImageSpaceEffects(int apRenderer, int apScreenBuffer, int apDestinationBuffer)
 {
-    DAT_011f91ac->RenderEndOfFrameEffects((GraphicsRenderer*)apRenderer, (BSRenderedTexture**)&apScreenBuffer, (BSRenderedTexture**)&apDestinationBuffer);
+    BSShaderManager_pImageSpaceManager->RenderEndOfFrameEffects((GraphicsRenderer*)apRenderer, (BSRenderedTexture**)&apScreenBuffer, (BSRenderedTexture**)&apDestinationBuffer);
     for (int i = 0; i < 8; i++)
-        ((nb::Rend*)DAT_011f9508)->m_8b8->SetTarget(i, 0);
+        ((nb::Rend*)BSShaderManager_pRenderer)->m_8b8->SetTarget(i, 0);
 }
 
-extern long DAT_011f4400;
+extern long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 
-class SpawnedBase_b581c0
+class NiRefObject_View22 // src: EXE 0x0101dce4 (old: SpawnedBase_b581c0)
 {
   public:
     virtual void Vslot00();
-    ~SpawnedBase_b581c0()
+    ~NiRefObject_View22()
     {
-        InterlockedDecrement((volatile long*)&DAT_011f4400);
+        InterlockedDecrement((volatile long*)&NiRefObject_ms_uiObjects);
     }
     int unk04;
 };
 
-class __declspec(novtable) FUN_00b581c0_cls : public SpawnedBase_b581c0
+class __declspec(novtable) DistantLODShaderProperty_CachedGeometry : public NiRefObject_View22 // src: XBOX_RETAIL_PDB 0x82892fc8 (old: FUN_00b581c0_cls)
 {
   public:
     NiPointer<NiRefObject> m_08;
@@ -2187,11 +2200,12 @@ class __declspec(novtable) FUN_00b581c0_cls : public SpawnedBase_b581c0
     NiPointer<NiRefObject> m_1c;
     NiPointer<NiRefObject> m_20;
     NiPointer<NiRefObject> m_24;
-    ~FUN_00b581c0_cls();
+    ~DistantLODShaderProperty_CachedGeometry();
 };
 
 // @fnv 0x00b581c0
-FUN_00b581c0_cls::~FUN_00b581c0_cls()
+// src: XBOX_RETAIL_PDB 0x82892fc8
+DistantLODShaderProperty_CachedGeometry::~DistantLODShaderProperty_CachedGeometry()
 {}
 
 void BSFadeNode_FreeLinkedNodesRecursively();
@@ -2202,9 +2216,9 @@ void Object_ForwardCall_00b4e140()
     BSFadeNode_FreeLinkedNodesRecursively();
 }
 
-struct FUN_00b58530_Obj
+struct NiTPointerListBase_View21 // src: XBOX_RETAIL_PDB 0x822b3720 (old: FUN_00b58530_Obj)
 {
-    void ProcessEntries_00b58530();
+    void NiTPointerListBase_RemoveAll();
 };
 struct FUN_00b595a0_cls
 {
@@ -2214,13 +2228,13 @@ struct FUN_00b595a0_cls
 // src: COMMUNITY 0x00b595a0
 void FUN_00b595a0_cls::j_au_re_GameHeapFree_33()
 {
-    reinterpret_cast<FUN_00b58530_Obj*>(this)->ProcessEntries_00b58530();
+    reinterpret_cast<NiTPointerListBase_View21*>(this)->NiTPointerListBase_RemoveAll();
 }
 
 void* __cdecl B59890GetMap();
-struct B59890Value
+struct DistantLODShaderProperty_CachedDistantLOD // src: XBOX_RETAIL_PDB 0x828943d8 (old: B59890Value)
 {
-    ~B59890Value();
+    ~DistantLODShaderProperty_CachedDistantLOD();
     static void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
@@ -2253,7 +2267,7 @@ void DistantLODShaderProperty_RemoveAllDistantLOD()
         do
         {
             ((RenderItemMap*)B59890GetMap())->GetNext(pos, key, (RTEntry*&)value);
-            delete (B59890Value*)value;
+            delete (DistantLODShaderProperty_CachedDistantLOD*)value;
         } while (pos != 0);
     }
     ((RenderItemMap*)B59890GetMap())->RemoveAll();
@@ -2270,14 +2284,14 @@ struct EffectArray480
     unsigned short capacity, size, effectiveSize, growBy;
     void FUN_00a90180(unsigned size);
 };
-struct FUN_00ba4080
+struct ImageSpaceEffect_View11 // src: XBOX_RETAIL_PDB 0x828ca058 (old: FUN_00ba4080)
 {
-    virtual ~FUN_00ba4080();
+    virtual ~ImageSpaceEffect_View11();
     bool active, enabled;
     EffectArray480 array08, array18, array28, array38, array48;
-    FUN_00ba4080();
+    ImageSpaceEffect_View11();
 };
-struct FUN_00b5a410 : FUN_00ba4080
+struct FUN_00b5a410 : ImageSpaceEffect_View11
 {
     unsigned unk58, unk5c, unk60, unk64, unk68;
     float amount6c, amount70;
@@ -2301,7 +2315,7 @@ FUN_00b5a410::FUN_00b5a410()
 void __stdcall ShadowSceneNode_EnableTestLight(int, int, int, int, int, int)
 {}
 
-struct FUN_00b59c20 : FUN_00ba3d30
+struct ImageSpaceEffectRadialBlur : ImageSpaceEffect_View9 // src: XBOX_RETAIL_PDB 0x828e8000 (old: FUN_00b59c20)
 {
     struct Values_Param
     {
@@ -2311,15 +2325,16 @@ struct FUN_00b59c20 : FUN_00ba3d30
         unsigned int unk0c;
         void __thiscall FUN_00ba3aa0(int, Param* const&) throw();
     } params;
-    virtual ~FUN_00b59c20();
+    virtual ~ImageSpaceEffectRadialBlur();
 };
 
 // Deletes the first Param in params.values and resets the params container when it is non-null.
 // @fnv 0x00b59c20
+// src: XBOX_RETAIL_PDB 0x828e8000
 // pdb: ImageSpaceEffectRadialBlur::Setup | ImageSpaceEffectRadialBlur.obj | debug, object-file run extension, low
 // pdb params: apManager, apParam
 // pdb locals: pparam
-__thiscall FUN_00b59c20::~FUN_00b59c20()
+__thiscall ImageSpaceEffectRadialBlur::~ImageSpaceEffectRadialBlur()
 {
     if (params.values[0])
     {
@@ -2505,12 +2520,12 @@ struct TextureNode
     TextureNode* prev;
     RefPtr_b9fcc0 value;
 };
-struct List_b9fcc0
+struct NiTPointerListBase_View11 // src: XBOX_RETAIL_PDB 0x82862320 (confidence: medium) (old: List_b9fcc0)
 {
     TextureNode* head;
     TextureNode* tail;
     unsigned int count;
-    RefPtr_b9fcc0 FUN_00b9fcc0(const RefPtr_b9fcc0& value);
+    RefPtr_b9fcc0 NiTPointerListBase_Remove_2(const RefPtr_b9fcc0& value);
     TextureNode* Find(const RefPtr_b9fcc0& value)
     {
         TextureNode* pos = head;
@@ -2572,8 +2587,8 @@ struct TextureOwner
     int unkA8;
     int unkAC;
     int unkB0;
-    List_b9fcc0 m_b4;
-    List_b9fcc0 m_c0;
+    NiTPointerListBase_View11 m_b4;
+    NiTPointerListBase_View11 m_c0;
     int unkCC;
     int unkD0;
     int unkD4;
@@ -2645,11 +2660,11 @@ struct TextureOwner
     int unk1DC;
     int unk1E0;
 
-    void RemoveLightFromNode(const RefPtr_b9fcc0& value, TextureNode** pos);
+    void ShadowSceneNode_RemoveQueuedLight_2(const RefPtr_b9fcc0& value, TextureNode** pos);
     void ShadowSceneNode_RemoveQueuedLight(const RefPtr_b9fcc0& value);
 };
 
-// If value.ptr->unk240 differs from unk1E0 adds value to m_c0 or m_b4, otherwise finds it there and calls RemoveLightFromNode; unkEC picks the list.
+// If value.ptr->unk240 differs from unk1E0 adds value to m_c0 or m_b4, otherwise finds it there and calls ShadowSceneNode_RemoveQueuedLight_2; unkEC picks the list.
 // @fnv 0x00b5ef90
 // src: COMMUNITY 0x00b5ef90
 // pdb: ShadowSceneNode::RemoveObjectRecurse | ShadowSceneNode.obj | debug, object-file run extension, low
@@ -2660,9 +2675,9 @@ void TextureOwner::ShadowSceneNode_RemoveQueuedLight(const RefPtr_b9fcc0& value)
     if (value.ptr->unk240 != unk1E0)
     {
         if (value.ptr->unkEC)
-            m_c0.FUN_00b9fcc0(value);
+            m_c0.NiTPointerListBase_Remove_2(value);
         else
-            m_b4.FUN_00b9fcc0(value);
+            m_b4.NiTPointerListBase_Remove_2(value);
     }
     else
     {
@@ -2672,12 +2687,12 @@ void TextureOwner::ShadowSceneNode_RemoveQueuedLight(const RefPtr_b9fcc0& value)
         else
             pos = m_b4.Find(value);
         if (pos)
-            RemoveLightFromNode(value, &pos);
+            ShadowSceneNode_RemoveQueuedLight_2(value, &pos);
     }
 }
 
 extern void* __cdecl FUN_00ec61c0(void* dest, int value, unsigned int count);
-extern void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+extern void* __cdecl _NiMalloc_2(unsigned int size);
 
 void* __cdecl NiMallocB58(unsigned int uiSize);
 extern "C" void* __cdecl MemSetB58(void* pvDest, int iValue, unsigned int uiSize);
@@ -2699,9 +2714,9 @@ inline NiTPointerMap<TKEY, TVAL>::NiTPointerMap(unsigned int uiHashSize)
 
 // Returns the static render-item cache, creating it on first call.
 // @fnv 0x00b585c0
-// src: GUESS 0x00b585c0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82893590
 // pdb: DistantLODShaderProperty::GetDistantLODMap | DistantLODShaderProperty.obj | retail, call graph, high
-RenderItemMap* __cdecl Object_GetOrCreateRenderItemCache()
+RenderItemMap* __cdecl DistantLODShaderProperty_GetDistantLODMap()
 {
     static RenderItemMap map(37);
     return &map;
@@ -2709,8 +2724,9 @@ RenderItemMap* __cdecl Object_GetOrCreateRenderItemCache()
 
 // Returns the static named-object cache, creating it on first call.
 // @fnv 0x00b58670
+// src: XBOX_RETAIL_PDB 0x82893610
 // pdb: DistantLODShaderProperty::GetCachedGeometryMap | DistantLODShaderProperty.obj | retail, call graph, high
-NamedObjectMap* __cdecl GetNiTStringMap()
+NamedObjectMap* __cdecl DistantLODShaderProperty_GetCachedGeometryMap()
 {
     static NamedObjectMap s_kMap;
     return &s_kMap;
@@ -2731,9 +2747,9 @@ struct PoolLock
     void Unlock();
     volatile int owner;
 };
-extern PoolLock g_011c5f80;
+extern PoolLock NiTAbstractPoolAllocator_ms_kSpinLock; // src: XBOX_RETAIL_PDB 0x8306350c (old: g_011c5f80)
 extern unsigned int DAT_011c5f84;
-extern Link* DAT_011c5f58;
+extern Link* NiTAbstractPoolAllocator_ms_pkFreeMem; // src: XBOX_RETAIL_PDB 0x83063518 (old: DAT_011c5f58)
 void NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();
 struct LinkAllocator
 {
@@ -2766,19 +2782,19 @@ struct Pending
     {
         Link* n;
         {
-            g_011c5f80.Lock(0);
-            n = DAT_011c5f58;
+            NiTAbstractPoolAllocator_ms_kSpinLock.Lock(0);
+            n = NiTAbstractPoolAllocator_ms_pkFreeMem;
             if (!n)
             {
                 NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();
-                n = DAT_011c5f58;
+                n = NiTAbstractPoolAllocator_ms_pkFreeMem;
             }
-            DAT_011c5f58 = n->next;
+            NiTAbstractPoolAllocator_ms_pkFreeMem = n->next;
             n->data = 0;
             n->next = 0;
             n->prev = 0;
             if (!--DAT_011c5f84)
-                g_011c5f80.owner = 0;
+                NiTAbstractPoolAllocator_ms_kSpinLock.owner = 0;
             Link* oldTail = tail;
             n->data = data;
             n->next = 0;
@@ -2801,12 +2817,12 @@ struct Pending
             tail = 0;
         Region* data = n->data;
         n->data = 0;
-        g_011c5f80.Lock(0);
+        NiTAbstractPoolAllocator_ms_kSpinLock.Lock(0);
         n->prev = 0;
-        n->next = DAT_011c5f58;
-        DAT_011c5f58 = n;
+        n->next = NiTAbstractPoolAllocator_ms_pkFreeMem;
+        NiTAbstractPoolAllocator_ms_pkFreeMem = n;
         if (!--DAT_011c5f84)
-            g_011c5f80.owner = 0;
+            NiTAbstractPoolAllocator_ms_kSpinLock.owner = 0;
         --alloc.count;
         return data;
     }
@@ -2817,15 +2833,15 @@ struct VisitedList : Pending
 };
 Link* LinkAllocator::AddHead()
 {
-    g_011c5f80.Lock(0);
-    if (!DAT_011c5f58)
+    NiTAbstractPoolAllocator_ms_kSpinLock.Lock(0);
+    if (!NiTAbstractPoolAllocator_ms_pkFreeMem)
         NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();
-    Link* n = DAT_011c5f58;
-    DAT_011c5f58 = DAT_011c5f58->next;
+    Link* n = NiTAbstractPoolAllocator_ms_pkFreeMem;
+    NiTAbstractPoolAllocator_ms_pkFreeMem = NiTAbstractPoolAllocator_ms_pkFreeMem->next;
     n->data = 0;
     n->next = 0;
     n->prev = 0;
-    g_011c5f80.Unlock();
+    NiTAbstractPoolAllocator_ms_kSpinLock.Unlock();
     return n;
 }
 void Pending::FUN_00b71300() throw()
@@ -2836,12 +2852,12 @@ void Pending::FUN_00b71300() throw()
         Link* cur = n;
         n = n->next;
         cur->data = 0;
-        g_011c5f80.Lock(0);
+        NiTAbstractPoolAllocator_ms_kSpinLock.Lock(0);
         cur->prev = 0;
-        cur->next = DAT_011c5f58;
-        DAT_011c5f58 = cur;
+        cur->next = NiTAbstractPoolAllocator_ms_pkFreeMem;
+        NiTAbstractPoolAllocator_ms_pkFreeMem = cur;
         if (!--DAT_011c5f84)
-            g_011c5f80.owner = 0;
+            NiTAbstractPoolAllocator_ms_kSpinLock.owner = 0;
     }
     alloc.count = 0;
     head = 0;
@@ -3036,7 +3052,7 @@ struct Region
     int count;
     Frustum* frustum;
     RenderLink* renders;
-    void SetFieldCC(Frustum*);
+    void BSMultiBoundRoom_SetCompoundFrustum(Frustum*);
 };
 struct Portal
 {
@@ -3276,7 +3292,7 @@ void Traversal::UpdateVisibility(Region* start, View* view, int arg, bool reset)
         }
         if (begun)
             f->BSCompoundFrustum_EndGroup();
-        start->SetFieldCC(f);
+        start->BSMultiBoundRoom_SetCompoundFrustum(f);
         {
             Link* n = pending.alloc.AddHead();
             n->data = start;
@@ -3389,7 +3405,7 @@ void Traversal::UpdateVisibility(Region* start, View* view, int arg, bool reset)
                             pTargetFrustum->special = true;
                         active = pSavedFrustum;
                         if (dest->frustum == 0)
-                            dest->SetFieldCC(pTargetFrustum);
+                            dest->BSMultiBoundRoom_SetCompoundFrustum(pTargetFrustum);
                     }
                 }
                 else
@@ -3615,14 +3631,14 @@ struct RTRenderer
     virtual void v36();
     virtual void Register(int obj, int flag);
 };
-extern RTRenderer* DAT_011f9644;
+extern RTRenderer* DistantLODShaderProperty_pLODTreeParentNode; // src: XBOX_RETAIL_PDB 0x83091f00 (old: DAT_011f9644)
 extern int DAT_011f9654;
 extern int DAT_011f963c;
 
 static __forceinline bool Lookup(int k, RTEntry*& found)
 {
     found = 0;
-    return Object_GetOrCreateRenderItemCache()->GetAt((unsigned int)k, found);
+    return DistantLODShaderProperty_GetDistantLODMap()->GetAt((unsigned int)k, found);
 }
 
 // Finds or creates an RTItem for key using a snapped position value, stores it in *out and returns usTotal minus usUsed.
@@ -3657,12 +3673,12 @@ int __cdecl DistantLODShaderProperty_GetDistantLODGroup(RTKey* key, unsigned int
     {
         RTEntry* found;
         found = 0;
-        if (!Object_GetOrCreateRenderItemCache()->GetAt((unsigned int)key->unk08, found))
+        if (!DistantLODShaderProperty_GetDistantLODMap()->GetAt((unsigned int)key->unk08, found))
         {
             entry = new RTEntry;
             entry->tex = tex;
             entry->key = *key;
-            Object_GetOrCreateRenderItemCache()->SetAt((unsigned int)key->unk08, entry);
+            DistantLODShaderProperty_GetDistantLODMap()->SetAt((unsigned int)key->unk08, entry);
         }
         else
         {
@@ -3685,7 +3701,7 @@ int __cdecl DistantLODShaderProperty_GetDistantLODGroup(RTKey* key, unsigned int
         DAT_011f963c++;
         (*ppItem)->Setup(key);
         list.AddHeadItem(ppItem);
-        DAT_011f9644->Register((*ppItem)->unk00, 1);
+        DistantLODShaderProperty_pLODTreeParentNode->Register((*ppItem)->unk00, 1);
     }
     return (*ppItem)->usTotal - (*ppItem)->usUsed;
 }

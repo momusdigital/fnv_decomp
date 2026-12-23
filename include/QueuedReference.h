@@ -25,6 +25,6 @@ public:
     virtual void vf16();
 
     void Attach();
-    void ForwardCall_00441b80();
-    void FUN_004414f0();
+    void QueuedPlayer_Destructor();
+    void QueuedCharacter_Destructor();
 };

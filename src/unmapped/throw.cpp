@@ -1,19 +1,19 @@
 
 
 extern void* DAT_010173f0;
-struct FUN_0044a500_s
+struct std_basic_string // src: XBOX_RETAIL_PDB 0x82337688 (old: FUN_0044a500_s)
 {
-    FUN_0044a500_s* CallAndReturnSelf(int);
-    void fopen_0044a730(char, int);
+    std_basic_string* CallAndReturnSelf(int);
+    void std_basic_string__Tidy(char, int);
     int AssignSubstring(int, int, void*);
-    FUN_0044a500_s* InitializeFields_0044a500(int);
+    std_basic_string* std_basic_string_Constructor_2(int);
 };
 // @fnv 0x0044a500
-// src: GUESS 0x0044a500 (confidence: low)
-FUN_0044a500_s* FUN_0044a500_s::InitializeFields_0044a500(int a)
+// src: XBOX_RETAIL_PDB 0x82337688
+std_basic_string* std_basic_string::std_basic_string_Constructor_2(int a)
 {
     CallAndReturnSelf(a);
-    fopen_0044a730(0, 0);
+    std_basic_string__Tidy(0, 0);
     AssignSubstring(a, 0, DAT_010173f0);
     return this;
 }
@@ -26,23 +26,24 @@ class FUN_00ec78e0
     int unk04[2];
 };
 
-class FUN_0044a500
+class CIdvFilename_View // src: XBOX_RETAIL_PDB 0x828288e8 (old: FUN_0044a500)
 {
   public:
-    FUN_0044a500(void* pArg);
+    CIdvFilename_View(void* pArg);
     int unk00;
 };
 
-class FUN_0044a310 : public FUN_00ec78e0
+class std_logic_error_View2 : public FUN_00ec78e0 // src: EXE 0x010173e8 (old: FUN_0044a310)
 {
   public:
-    FUN_0044a500 m_kMember;
+    CIdvFilename_View m_kMember;
 
-    FUN_0044a310(void* pArg);
-    virtual ~FUN_0044a310();
+    std_logic_error_View2(void* pArg);
+    virtual ~std_logic_error_View2();
 };
 
 // Initializes the m_kMember field with the provided pArg pointer.
 // @fnv 0x0044a310
-FUN_0044a310::FUN_0044a310(void* pArg) : m_kMember(pArg)
+// src: XBOX_RETAIL_PDB 0x82846ee0
+std_logic_error_View2::std_logic_error_View2(void* pArg) : m_kMember(pArg)
 {}

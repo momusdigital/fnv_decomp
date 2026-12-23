@@ -30,13 +30,13 @@ int __thiscall NiUVController::GetSomeValues(int* piValue1, int* piValue2, char*
     }
 }
 
-extern int g_011f3f18;
+extern int NiUVController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105530 (old: g_011f3f18)
 
 // @fnv 0x00a45b30
 // src: COMMUNITY 0x00a45b30
 int* __cdecl NiUVController_GetRTTI()
 {
-    return &g_011f3f18;
+    return &NiUVController_ms_RTTI;
 }
 
 // @fnv 0x00a459f0
@@ -112,7 +112,7 @@ void __cdecl _delete(void* p, unsigned int flags);
 // @fnv 0x00a46000
 void* __thiscall NiUVController::DestroyIfFlagged(unsigned int flags)
 {
-    ProcessAndReturnValue_00a45b60();
+    NiUVController_Destructor();
     if (flags & 1)
         _delete(this, 0x50);
     return this;
@@ -152,8 +152,8 @@ struct MyStream
 };
 struct Base44
 {
-    void FUN_00a6d730(MyStream* kStream);
-    void FUN_00a6d5e0(MyStreamWriter* kStream);
+    void NiTimeController_SaveBinary(MyStream* kStream);
+    void NiTimeController_LoadBinary(MyStreamWriter* kStream);
     bool RegisterStreamables(void* stream);
     void LinkObject(void* stream);
 };
@@ -162,7 +162,7 @@ struct Base44
 // @fnv 0x00a46070
 void __fastcall SaveUVController(NiUVController* controller, void*, MyStream* kStream)
 {
-    ((Base44*)controller)->FUN_00a6d730(kStream);
+    ((Base44*)controller)->NiTimeController_SaveBinary(kStream);
     kStream->m_pBackingStream->Write(&controller->m_usTextureSet, 2);
     kStream->SaveObject(controller->m_spUVData.m_pObject);
 }
@@ -170,16 +170,16 @@ void __fastcall SaveUVController(NiUVController* controller, void*, MyStream* kS
 struct BaseCall
 {
     int Destroy();
-    void FUN_00a6d830(StrArr*);
+    void NiTimeController_GetViewerStrings(StrArr*);
 };
-char* _FUN_00a7d330(const char*);
+char* NiGetViewerString_2(const char*);
 
 // @fnv 0x00a46150
-// src: XBOX_PDB 0x00a46150
-void NiUVController::GetViewerStrings_00a46150(StrArr* pStrArr)
+// src: XBOX_RETAIL_PDB 0x82bb0168 (was XBOX_PDB)
+void NiUVController::NiUVController_GetViewerStrings(StrArr* pStrArr)
 {
-    ((BaseCall*)this)->FUN_00a6d830(pStrArr);
-    char* s = _FUN_00a7d330((const char*)g_011f3f18);
+    ((BaseCall*)this)->NiTimeController_GetViewerStrings(pStrArr);
+    char* s = NiGetViewerString_2((const char*)NiUVController_ms_RTTI);
     unsigned int a = *(unsigned short*)((char*)pStrArr + 0xA);
     unsigned int b = *(unsigned short*)((char*)pStrArr + 8);
     if (a >= b)
@@ -191,8 +191,8 @@ void NiUVController::GetViewerStrings_00a46150(StrArr* pStrArr)
 }
 
 // @fnv 0x00a45970
-// src: XBOX_PDB 0x00a45970
-bool __thiscall NiUVController::RegisterStreamables_00a45970(void* stream)
+// src: XBOX_RETAIL_PDB 0x82baf8b8 (was XBOX_PDB)
+bool __thiscall NiUVController::NiUVController_RegisterStreamables(void* stream)
 {
     NiStream& kStream = *(NiStream*)stream;
     if (!((Base44*)this)->RegisterStreamables(stream))
@@ -204,8 +204,8 @@ bool __thiscall NiUVController::RegisterStreamables_00a45970(void* stream)
 }
 
 // @fnv 0x00a45cf0
-// src: XBOX_PDB 0x00a45cf0
-void NiUVController::Update_00a45cf0(NiUpdateData& UpdateData)
+// src: XBOX_RETAIL_PDB 0x82bafc38 (was XBOX_PDB)
+void NiUVController::NiUVController_Update(NiUpdateData& UpdateData)
 {
     if (!AdvanceController(UpdateData.fTime))
         m_bUpdateEnabled = 1;
@@ -262,7 +262,8 @@ void NiUVController::LinkUVData(void* stream)
 }
 
 // @fnv 0x00a45b40
-void NiUVController::ResetRefObject()
+// src: XBOX_RETAIL_PDB 0x82baf9e0
+void NiUVController::NiUVController_SetTarget()
 {
     NiUVData* p = m_spUVData.m_pObject;
     *(float*)&p->m_fLastUOffset = 0.0f;
@@ -305,15 +306,15 @@ struct SharedRef
     }
 };
 
-extern int DAT_01098064;
+extern int NiUVController_vftable; // src: EXE 0x01098064 (old: DAT_01098064)
 
 extern "C" void _ReadWriteBarrier();
 
 // @fnv 0x00a45b60
-// src: GUESS 0x00a45b60 (confidence: low)
-int __thiscall NiUVController::ProcessAndReturnValue_00a45b60()
+// src: XBOX_RETAIL_PDB 0x82bafa08
+int __thiscall NiUVController::NiUVController_Destructor()
 {
-    *(void**)this = &DAT_01098064;
+    *(void**)this = &NiUVController_vftable;
     SharedRef* owner = (SharedRef*)&m_spUVData;
     owner->Reset();
     // Preserve the separate member-destruction read used by the original destructor.
@@ -340,7 +341,7 @@ struct UVControllerConstruction : NiUVController
 
     UVControllerConstruction() throw()
     {
-        *(void**)this = &DAT_01098064;
+        *(void**)this = &NiUVController_vftable;
         *(void* volatile*)&m_spUVData.m_pObject = 0;
         _ReadWriteBarrier();
         *(unsigned short*)&m_usTextureSet = 0;
@@ -388,7 +389,7 @@ struct MyStreamWriter : MyStream
 // @fnv 0x00a46020
 void NiUVController::WriteToStream(MyStreamWriter* stream)
 {
-    ((Base44*)this)->FUN_00a6d5e0(stream);
+    ((Base44*)this)->NiTimeController_LoadBinary(stream);
     stream->Output()->Write(&m_usTextureSet, sizeof(m_usTextureSet));
     stream->ReadLinkID();
 }
@@ -434,7 +435,7 @@ bool NiUVController::IsEqual(NiObject* pkObject) const
 
 struct CloneableObj
 {
-    void __thiscall FUN_00a6cfe0(void* pObject, unsigned int flags);
+    void __thiscall NiTimeController_CopyMembers(void* pObject, unsigned int flags);
 };
 
 
@@ -444,7 +445,7 @@ unsigned int* __thiscall NiUVController::CloneUVData(unsigned int flags)
 {
     NiUVController* pUVData = new UVControllerConstruction;
 
-    ((CloneableObj*)this)->FUN_00a6cfe0(pUVData, flags);
+    ((CloneableObj*)this)->NiTimeController_CopyMembers(pUVData, flags);
 
     pUVData->m_uiLastUOffsetIdx = m_uiLastUOffsetIdx;
     pUVData->m_uiLastVOffsetIdx = m_uiLastVOffsetIdx;
@@ -549,7 +550,7 @@ struct UVGeomData
     unsigned short unk0a;
     unsigned short m_usTrianglePoints;
     UVPoint* __thiscall NiGeometryData_GetTextureSet(unsigned short usSet);
-    void __thiscall FUN_00a67090(unsigned short usFlags);
+    void __thiscall NiGeometryData_MarkAsChanged(unsigned short usFlags);
     unsigned short GetTextureSets()
     {
         return m_usTrianglePoints & 1;
@@ -610,9 +611,10 @@ struct UVGeom
 
 // Applies animated UV offset and tiling to the target geometry's texture coordinates when m_bChanged is set.
 // @fnv 0x00a45d10
+// src: XBOX_RETAIL_PDB 0x82bafc80
 // pdb: NiUVController::OnPreDisplay | NiUVController.obj | retail, object-file run extension, low
 // pdb locals: uiNumKeys, fUOffset, pkKeys, fVOffsetDiff, fVTilingDiff, fVOffset, fUTilingDiff, fVTiling, fUOffsetDiff, ucSize, kDiff, pkTargetData, fUTiling, pkTextureSet, eType, usNumPoints, i
-void NiUVController::UpdateUVTransform()
+void NiUVController::NiUVController_OnPreDisplay()
 {
     if (!m_bChanged)
         return;
@@ -675,6 +677,6 @@ void NiUVController::UpdateUVTransform()
     (*(float*)&pkUV->m_fLastUTiling) = fAnimTilingU;
     (*(float*)&pkUV->m_fLastVTiling) = fAnimTilingV;
 
-    pkData->FUN_00a67090(8);
+    pkData->NiGeometryData_MarkAsChanged(8);
     m_bChanged = false;
 }

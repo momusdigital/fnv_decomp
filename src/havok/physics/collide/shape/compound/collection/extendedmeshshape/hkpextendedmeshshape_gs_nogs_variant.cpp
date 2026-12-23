@@ -8,14 +8,14 @@
 // src/havok/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp
-struct FUN_00d554a0_class
+struct hkpExtendedMeshShape_View3 // src: XBOX_RETAIL_PDB 0x82a430c8 (old: FUN_00d554a0_class)
 {
     int m_d0;
     int __thiscall hkpShapeContainer_getNumChildShapes();
     int __thiscall GetOrInitValue();
 };
-void __cdecl hkAabbUtil_calcAabb_00d26230(void* first, void* second, void* third, float value, int last);
-struct FUN_00d56040_shell
+void __cdecl hkAabbUtil_calcAabb_4(void* first, void* second, void* third, float value, int last);
+struct hkpExtendedMeshShape_View11 // src: XBOX_RETAIL_PDB 0x82a43dc8 (old: FUN_00d56040_shell)
 {
     void __thiscall hkpExtendedMeshShape_getAabbImpl(void* first, float value, int last);
 };
@@ -55,7 +55,7 @@ struct Elem
     int m_offset;
     char pad2[0x60 - 0x50];
 };
-struct FUN_00d56070_class
+struct hkpExtendedMeshShape_View12 // src: XBOX_RETAIL_PDB 0x82a43de0 (old: FUN_00d56070_class)
 {
     char pad0[0xb0];
     int m_bits;
@@ -135,7 +135,7 @@ struct S_00d56880_Array
         return m_data + oldsize;
     }
 };
-struct S_00d56880
+struct hkpExtendedMeshShape_View20 // src: XBOX_RETAIL_PDB 0x82a44878 (old: S_00d56880)
 {
     int unk0;
     int unk4;
@@ -260,7 +260,7 @@ struct SpawnedOwner
 
     int hkpExtendedMeshShape_getMeshMaterial(int key);
 };
-struct FUN_00d555d0_cls
+struct hkpExtendedMeshShape_View9 // src: XBOX_RETAIL_PDB 0x82a431f8 (old: FUN_00d555d0_cls)
 {
     int m_d0;
     int GetSpawnedValue(int key);
@@ -294,7 +294,7 @@ struct Group
     int unk38;
     unsigned int m_3c;
 };
-struct FUN_00d55a90_cls
+struct hkpExtendedMeshShape_View10 // src: XBOX_RETAIL_PDB 0x82a436b0 (old: FUN_00d55a90_cls)
 {
     int unk00;
     int unk04;
@@ -424,8 +424,8 @@ struct S_00d55bd0_ShapesSubpart
     int unk38;
     int unk3c;
 };
-static const float DAT_011b2e90 = 1e-07f;
-struct S_00d55bd0_MeshShape
+static const float hkDefaultTriangleDegeneracyTolerance = 1e-07f;
+struct hkpExtendedMeshShape_View19 // src: XBOX_RETAIL_PDB 0x82a43858 (old: S_00d55bd0_MeshShape)
 {
     virtual void vf0();
     virtual void vf4();
@@ -499,7 +499,7 @@ struct Container
     hkReferencedObject** data;
     int count;
     unsigned capacityFlags;
-    void ProcessEntries_00d56800();
+    void hkpExtendedMeshShape_ShapesSubpart_Destructor();
 };
 struct FUN_00d55b40_Shape
 {
@@ -684,7 +684,7 @@ struct S00d55950_MeshChild
     virtual void getAabb(const S00d55950_MeshTransform& transform, float tolerance, S00d55950_hkAabb& out);
 };
 // src: XBOX_PDB 0x00d558b0
-static void calcAabbExtents_00d558b0(const S_00d56880_Elem* part, S00d55950_hkAabb* out)
+static void calcAabbExtents_2(const S_00d56880_Elem* part, S00d55950_hkAabb* out)
 {
     out->m_kMinimumCorner = _mm_load_ps1(&DAT_0104da48);
     out->m_kMaximumCorner = _mm_xor_ps(out->m_kMinimumCorner, DAT_010c44d0);
@@ -703,7 +703,7 @@ static void calcAabbExtents_00d558b0(const S_00d56880_Elem* part, S00d55950_hkAa
     }
 }
 
-struct S_00d55950
+struct hkpExtendedMeshShape_View18 // src: XBOX_RETAIL_PDB 0x82a43538 (old: S_00d55950)
 {
     int unk00;
     int unk04;
@@ -765,7 +765,7 @@ struct S_00d55950
 // src: XBOX_PDB 0x00d55950
 // pdb: hkpExtendedMeshShape::recalcAabbExtents | hkpExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb locals: out, tol4, childAabb
-void S_00d55950::hkpExtendedMeshShape_recalcAabbExtents()
+void hkpExtendedMeshShape_View18::hkpExtendedMeshShape_recalcAabbExtents()
 {
     S00d55950_hkAabb bounds;
     bounds.m_kMinimumCorner = _mm_load_ps1(&DAT_0104da48);
@@ -785,7 +785,7 @@ void S_00d55950::hkpExtendedMeshShape_recalcAabbExtents()
     for (int j = 0; j < this->m_numElems2; ++j)
     {
         S00d55950_hkAabb tempAabb;
-        calcAabbExtents_00d558b0(&this->m_elems2[j], &tempAabb);
+        calcAabbExtents_2(&this->m_elems2[j], &tempAabb);
         bounds.m_kMinimumCorner = _mm_min_ps(bounds.m_kMinimumCorner, tempAabb.m_kMinimumCorner);
         bounds.m_kMaximumCorner = _mm_max_ps(bounds.m_kMaximumCorner, tempAabb.m_kMaximumCorner);
     }

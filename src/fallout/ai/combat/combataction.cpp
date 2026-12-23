@@ -156,7 +156,7 @@ struct FUN_005e3fc0_shell
 {
     unsigned int Get();
 };
-struct FUN_00979f70_shell
+struct CombatPlannerData_View // src: XBOX_DEBUG_PDB 0x82d26130 (old: FUN_00979f70_shell)
 {
     void CombatPlannerData_SetLinkLocation(unsigned int);
 };
@@ -188,7 +188,7 @@ bool CombatAction::CanExecute(CombatController* apCombatController, CombatWorldS
     }
     _iCombatLocation = -1;
     if (HasRequirement(1, &_iCombatLocation))
-        reinterpret_cast<FUN_00979f70_shell*>(reinterpret_cast<FUN_005e3fc0_shell*>(apCombatController)->Get())
+        reinterpret_cast<CombatPlannerData_View*>(reinterpret_cast<FUN_005e3fc0_shell*>(apCombatController)->Get())
             ->CombatPlannerData_SetLinkLocation(_iCombatLocation);
     return true;
 }
@@ -215,7 +215,7 @@ struct QuantityData
     void SetQuantity(unsigned int);
 };
 
-struct FUN_00979f70_shell
+struct CombatPlannerData_View // src: XBOX_DEBUG_PDB 0x82d26130 (old: FUN_00979f70_shell)
 {
     void CombatPlannerData_SetLinkLocation(unsigned int aiLocation);
 };
@@ -224,7 +224,7 @@ struct FUN_00979f70_shell
 // src: XBOX_PDB 0x00979f70
 // pdb: CombatPlannerData::SetLinkLocation | CombatAction.obj | debug, upstream name already matches, high
 // pdb params: aiLocation
-void FUN_00979f70_shell::CombatPlannerData_SetLinkLocation(unsigned int aiLocation)
+void CombatPlannerData_View::CombatPlannerData_SetLinkLocation(unsigned int aiLocation)
 {
     (*reinterpret_cast<QuantityData**>(reinterpret_cast<char*>(this) + 4))->SetQuantity(aiLocation);
 }
@@ -270,10 +270,11 @@ extern float DAT_0108ca80;
 
 // Gets the combat state's attack DPS for a weapon type and returns the default value if zero, otherwise the max attack DPS minus it.
 // @fnv 0x0097ac30
+// src: XBOX_RETAIL_PDB 0x826f6820
 // pdb: CombatAction::GetAttackCost | CombatAction.obj | debug, call graph, medium
 // pdb params: apCombatController, aeWeaponType
 // pdb locals: fattackDPS, pcombatState, fmaxAttackDPS
-float GetWeaponDPSDeficit(CombatController* apCombatController, int aeWeaponType)
+float CombatAction_GetAttackCost(CombatController* apCombatController, int aeWeaponType)
 {
     float fattackDPS;
     CombatState* pcombatState;
@@ -299,7 +300,7 @@ struct CoordinateTriple
     double BGSWorldLocation_GetDistanceSquared(CoordinateTriple*);
 };
 float __cdecl BSMIN(float, float);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 extern float DAT_0108cb00;
 extern double DAT_0108cb08;
 
@@ -315,11 +316,11 @@ float CombatAction_GetMovementCost(CombatController* apCombatController, Coordin
 
     fmovementCost = arStartWorldLoc->BGSWorldLocation_GetDistanceSquared(arEndWorldLoc) / DAT_0108cb08;
     fmovementCost = BSMIN(fmovementCost, DAT_0108cb00);
-    fmovementCost = BSMAX_00404010(fmovementCost, 0.01f);
+    fmovementCost = BSMAX_2(fmovementCost, 0.01f);
     return fmovementCost;
 }
 
-extern int DAT_0108cab8;
+extern int CombatAction_vftable; // src: EXE 0x0108cab8 (old: DAT_0108cab8)
 
 // CombatWorldStateListNode currently has no nontrivial constructor or destructor.
 // Keep this constructor's local representation until the shared node supports
@@ -331,7 +332,7 @@ struct CondS
     ~CondS();
 };
 
-struct FUN_00979bd0
+struct CombatAction_View2 // src: EXE 0x0108cab8 (old: FUN_00979bd0)
 {
     virtual void vfunc();
     CondS cond0;
@@ -341,14 +342,15 @@ struct FUN_00979bd0
     int aeType;
     int iFlags;
 
-    FUN_00979bd0(int aeType);
+    CombatAction_View2(int aeType);
 };
 
 // Stores the type argument in aeType and copies iFlags from the global type table entry at that index.
 // @fnv 0x00979bd0
+// src: XBOX_RETAIL_PDB 0x826f69e0
 // pdb: CombatAction::CombatAction | CombatAction.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00979bd0::FUN_00979bd0(int a)
+CombatAction_View2::CombatAction_View2(int a)
 {
     aeType = a;
     iFlags = DAT_011a4280[aeType].iFlags;

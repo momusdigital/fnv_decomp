@@ -5,8 +5,8 @@
 #include "../../include/Menu.h"
 #include "../../include/Tile.h"
 #include "../../include/TileShaderProperty.h"
-// ActorValueUtility_blk_00780000_od: local type (was include/ActorValueUtility.h, which had no evidence of one real class); its methods are 0x00648b50 GamePlayFormulas::GetRequiredExperiencePoints
-class ActorValueUtility_blk_00780000_od
+// GamePlayFormulas: local type (was include/ActorValueUtility.h, which had no evidence of one real class); its methods are 0x00648b50 GamePlayFormulas::GetRequiredExperiencePoints
+class GamePlayFormulas // src: XBOX_DEBUG_PDB 0x82846d88 (old: ActorValueUtility_blk_00780000_od)
 {
 public:
     static int __cdecl GamePlayFormulas_GetRequiredExperiencePoints(int);
@@ -18,7 +18,7 @@ public:
 #include "../../include/BSSystemUtility.h"
 #include "../../include/GO.h"
 
-struct FUN_007832e0_class
+struct ListBox_View71 // src: XBOX_RETAIL_PDB 0x82507038 (old: FUN_007832e0_class)
 {
     void UpdateCurrentValueTile(int abPlayFocusSound);
     void ListBox_ItemChange_SetListState(float afNewHighlightIndex, float afNewScrollbarValue);
@@ -29,7 +29,7 @@ struct FUN_007832e0_class
 // src: XBOX_PDB 0x007832e0
 // pdb: ListBox<ItemChange *>::SetListState | InventoryMenu.obj | debug, call graph, high
 // pdb params: afNewHighlightIndex, afNewScrollbarValue
-void FUN_007832e0_class::ListBox_ItemChange_SetListState(float afNewHighlightIndex, float afNewScrollbarValue)
+void ListBox_View71::ListBox_ItemChange_SetListState(float afNewHighlightIndex, float afNewScrollbarValue)
 {
     ((float*)this)[9] = afNewHighlightIndex;
     ((float*)this)[10] = afNewScrollbarValue;
@@ -52,8 +52,9 @@ void* __thiscall FUN_00788330::Alloc(int a)
 
 // If the BSSystemUtility singleton exists, sets its byte at offset 0x4a to 1 and calls Update().
 // @fnv 0x0078d050
+// src: XBOX_RETAIL_PDB 0x82554880
 // pdb: LoadingMenu::SetThreadExiting | LoadingMenu.obj | debug, object-file gap fill, medium
-void UpdateSystemUtility()
+void LoadingMenu_SetThreadExiting()
 {
     if (BSSystemUtility::ms_pSystemUtility)
     {
@@ -73,34 +74,35 @@ void FUN_00792780_Class::SetByteAtOffset30(unsigned char aucValue)
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x30) = aucValue;
 }
 
-struct GlobalObject_00788300
+struct BSSimpleArray_View10 // src: XBOX_DEBUG_PDB 0x82a5d350 (old: GlobalObject_00788300)
 {
-    ~GlobalObject_00788300();
+    ~BSSimpleArray_View10();
     void* __thiscall Destroy(unsigned int flags);
 };
 // Runs the destructor and, when flags has bit 0 set, frees the object with operator delete; returns this.
 // @fnv 0x00788360
 // pdb: BSSimpleArray<EffectItemData,1024>::`scalar deleting destructor' | LevelUpMenu.obj | retail, vtable slot, high
-void* __thiscall GlobalObject_00788300::Destroy(unsigned int flags)
+void* __thiscall BSSimpleArray_View10::Destroy(unsigned int flags)
 {
-    GlobalObject_00788300::~GlobalObject_00788300();
+    BSSimpleArray_View10::~BSSimpleArray_View10();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_0078d8d0_Class
+struct BSSimpleArray_View153 // src: XBOX_DEBUG_PDB 0x82a64368 (old: FUN_0078d8d0_Class)
 {
     void __thiscall BSSimpleArray_TESLoadScreen_1024_dtor();
-    void* __thiscall FUN_0078d8d0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 void __cdecl Deallocate(void*);
 
 // Calls FUN_0078d8b0, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x0078d8d0
+// src: XBOX_RETAIL_PDB 0x82554e08
 // pdb: BSSimpleArray<TESLoadScreen *,1024>::`scalar deleting destructor' | LoadingMenu.obj | retail, vtable slot, high
-void* __thiscall FUN_0078d8d0_Class::FUN_0078d8d0(unsigned int flags)
+void* __thiscall BSSimpleArray_View153::ScalarDeletingDestructor(unsigned int flags)
 {
     BSSimpleArray_TESLoadScreen_1024_dtor();
     if (flags & 1)
@@ -108,7 +110,7 @@ void* __thiscall FUN_0078d8d0_Class::FUN_0078d8d0(unsigned int flags)
     return this;
 }
 
-struct FUN_0078e090_class
+struct LockPickMenu_View2 // src: XBOX_DEBUG_PDB 0x82a65590 (old: FUN_0078e090_class)
 {
     char __thiscall LockPickMenu_HasTiles();
 };
@@ -116,7 +118,7 @@ struct FUN_0078e090_class
 // Checks the 16 int slots at offset 0x2c and returns 1 only if every one is non-zero, otherwise 0.
 // @fnv 0x0078e090
 // src: COMMUNITY 0x0078e090
-char __thiscall FUN_0078e090_class::LockPickMenu_HasTiles()
+char __thiscall LockPickMenu_View2::LockPickMenu_HasTiles()
 {
     for (int i = 0; i < 16; ++i)
     {
@@ -141,7 +143,7 @@ struct PropHelper
     void* GetProperty(unsigned int id);
 };
 int __cdecl NiShadeProperty_GetType(void);
-struct FUN_0078cf10_Class
+struct LoadingMenu_View3 // src: XBOX_RETAIL_PDB 0x827e5cb8 (old: FUN_0078cf10_Class)
 {
     void __thiscall SetAlphaRecursive(NiAVObject* object, float alpha);
 };
@@ -150,7 +152,7 @@ struct FUN_0078cf10_Class
 // pdb: LoadingMenu::FadeIn3D | LoadingMenu.obj | debug, object-file gap fill, medium
 // pdb params: apObject, afPct
 // pdb locals: pnode, i, ptsp
-void __thiscall FUN_0078cf10_Class::SetAlphaRecursive(NiAVObject* object, float alpha)
+void __thiscall LoadingMenu_View3::SetAlphaRecursive(NiAVObject* object, float alpha)
 {
     if (!object)
         return;
@@ -251,7 +253,7 @@ struct Player
     virtual float v3(int);
 };
 extern Actor* g_thePlayer;
-extern GlobalObject_0045cfe0 g_011d0c60;
+extern GlobalObject_0045cfe0 iMaxCharacterLevel; // src: XBOX_RETAIL_PDB 0x830195a4 (old: g_011d0c60)
 void FNV_Warning(int a, const char* format, int b, int c, double d);
 
 // Returns the player's progress fraction between the current and next level XP thresholds, warning if current XP is below the low threshold.
@@ -261,14 +263,14 @@ void FNV_Warning(int a, const char* format, int b, int c, double d);
 // pdb locals: fhave, ilow, ihigh, ilevel
 float LoadingMenu_GetPlayerLevelProgress()
 {
-    if (g_thePlayer->GetLevel() >= *g_011d0c60.Int())
+    if (g_thePlayer->GetLevel() >= *iMaxCharacterLevel.Int())
         return 0.0f;
 
     int lowXP;
     int highXP;
     int level = g_thePlayer->GetLevel();
-    lowXP = ActorValueUtility_blk_00780000_od::GamePlayFormulas_GetRequiredExperiencePoints(level);
-    highXP = ActorValueUtility_blk_00780000_od::GamePlayFormulas_GetRequiredExperiencePoints(level + 1);
+    lowXP = GamePlayFormulas::GamePlayFormulas_GetRequiredExperiencePoints(level);
+    highXP = GamePlayFormulas::GamePlayFormulas_GetRequiredExperiencePoints(level + 1);
     float currentXP = ((Player*)(char*)g_thePlayer + 0xa4 / 4)->v3(0x18);
     if (currentXP < lowXP)
         FNV_Warning(0x12, "Loading Menu:  Invalid Level Progress Values\n  LowXP=%d, HighXP=%d, CurrXP=%.2f", lowXP,
@@ -282,19 +284,19 @@ struct BlkOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_004bddd0_t : public BlkOffset08View
+struct ItemChange_View48 : public BlkOffset08View // src: XBOX_RETAIL_PDB 0x822fbac0 (old: FUN_004bddd0_t)
 {
     bool ItemChange_GetWorn(bool a);
 };
 
-struct FUN_007832a0_class
+struct InventoryMenu_View4 // src: XBOX_RETAIL_PDB 0x8254b9e8 (old: FUN_007832a0_class)
 {
-    void __cdecl InventoryMenu_AddToChangedItemsListIfWorn(FUN_004bddd0_t* a);
+    void __cdecl InventoryMenu_AddToChangedItemsListIfWorn(ItemChange_View48* a);
 };
 
 // @fnv 0x007832a0
 // src: COMMUNITY 0x007832a0
-void __cdecl FUN_007832a0_class::InventoryMenu_AddToChangedItemsListIfWorn(FUN_004bddd0_t* a)
+void __cdecl InventoryMenu_View4::InventoryMenu_AddToChangedItemsListIfWorn(ItemChange_View48* a)
 {
     if (a != 0 && a->ItemChange_GetWorn(false))
     {
@@ -308,27 +310,28 @@ void __cdecl FUN_007832a0_class::InventoryMenu_AddToChangedItemsListIfWorn(FUN_0
 
 
 
-extern GO DAT_011da24c;
-extern GO g_011da224;
-extern int DAT_011da204;
+extern GO LockPickMenu_spLockModel_View; // src: XBOX_RETAIL_PDB 0x83072d40 (old: DAT_011da24c)
+extern GO LockPickMenu_sp3DCamera; // src: XBOX_RETAIL_PDB 0x83072d1c (old: g_011da224)
+extern int LockPickMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072d00 (confidence: medium) (old: DAT_011da204)
 
-struct FUN_0078e0f0 : Menu
+struct LockPickMenu_View3 : Menu // src: EXE 0x0107439c (old: FUN_0078e0f0)
 {
-    ~FUN_0078e0f0();
+    ~LockPickMenu_View3();
 };
 
 // @fnv 0x0078e0f0
+// src: XBOX_RETAIL_PDB 0x82557be0
 // pdb: LockPickMenu::~LockPickMenu | LockPickMenu.obj | debug, object-file run extension, low
-FUN_0078e0f0::~FUN_0078e0f0()
+LockPickMenu_View3::~LockPickMenu_View3()
 {
     NiAdditionalGeometryData::GetShadowSceneNodeForIndex(1)
-        ->RemoveObject((NiAVObject*)DAT_011da24c.operator unsigned int());
+        ->RemoveObject((NiAVObject*)LockPickMenu_spLockModel_View.operator unsigned int());
 
-    ((NiNode*)DAT_011da24c.operator unsigned int())->DetachAllChildren();
+    ((NiNode*)LockPickMenu_spLockModel_View.operator unsigned int())->DetachAllChildren();
 
-    DAT_011da24c.operator=(0);
-    g_011da224.operator=(0);
-    DAT_011da204 = 0;
+    LockPickMenu_spLockModel_View.operator=(0);
+    LockPickMenu_sp3DCamera.operator=(0);
+    LockPickMenu_pMe = 0;
 
     NiAdditionalGeometryData::GetShadowSceneNodeForIndex(1)->RemoveAllLights();
 }
@@ -375,8 +378,8 @@ void FNV_Warning(const char* fmt, ...);
 void CloseLoveTester();
 void SetLoveTesterEnabled(bool b);
 
-extern LoveTesterMenu* DAT_011da2c8;
-extern NodePtr g_011da2f4;
+extern LoveTesterMenu* LoveTesterMenu_pInstance; // src: XBOX_RETAIL_PDB 0x83072db4 (old: DAT_011da2c8)
+extern NodePtr LoveTesterMenu_sp3DCamera; // src: XBOX_RETAIL_PDB 0x83072de0 (old: g_011da2f4)
 
 // @fnv 0x007915f0
 void __cdecl CreateLoveTesterMenu(int aiValue)
@@ -386,18 +389,18 @@ void __cdecl CreateLoveTesterMenu(int aiValue)
     if (menu && menu->GetClass() == GetLoveTesterMenuID())
     {
         menu->SetTileMenu(reinterpret_cast<TileMenu*>(pTile), false);
-        DAT_011da2c8 = (LoveTesterMenu*)menu;
+        LoveTesterMenu_pInstance = (LoveTesterMenu*)menu;
         int missing;
-        if (!DAT_011da2c8->InitializeCollection(&missing))
+        if (!LoveTesterMenu_pInstance->InitializeCollection(&missing))
         {
             FNV_Warning("MENUS:  Special book menu creation failed... Missing index = #%d", missing);
             delete pTile;
             CloseLoveTester();
             return;
         }
-        DAT_011da2c8->unk58 = aiValue;
-        DAT_011da2c8->Setup();
-        g_011da2f4 = DAT_011da2c8->InitCamera();
+        LoveTesterMenu_pInstance->unk58 = aiValue;
+        LoveTesterMenu_pInstance->Setup();
+        LoveTesterMenu_sp3DCamera = LoveTesterMenu_pInstance->InitCamera();
         SetLoveTesterEnabled(true);
         menu->SetMenuVisibility(false);
     }
@@ -465,11 +468,11 @@ struct SmallMember
     SmallMember();
     ~SmallMember();
 };
-struct SmallMember_d00483710 : SmallMember
+struct BSSoundHandle_View8 : SmallMember // src: XBOX_DEBUG_PDB 0x824c65c0 (old: SmallMember_d00483710)
 {
-    SmallMember_d00483710()
+    BSSoundHandle_View8()
     {}
-    ~SmallMember_d00483710();
+    ~BSSoundHandle_View8();
 };
 struct SmartMember
 {
@@ -529,9 +532,9 @@ struct Renderer
     virtual void GetView(ViewParam*);
 };
 Renderer* GetRenderer();
-bool extern DAT_011a0294;
+bool extern LoadingMenu_bInitialLoad;
 void* memset(void*, int, unsigned int);
-struct FUN_00788440 : Menu
+struct LoadingMenu_View : Menu // src: EXE 0x01073ebc (old: FUN_00788440)
 {
     int unk028;
     int unk02c;
@@ -583,7 +586,7 @@ struct FUN_00788440 : Menu
     ListMember* current;
     ItemValue* selected;
     int unk1e0, unk1e4, unk1e8, unk1ec, unk1f0;
-    SmallMember_d00483710 small0, small1;
+    BSSoundHandle_View8 small0, small1;
     SmartMember nodes[4];
     int unk21c;
     unsigned short unk220, unk222;
@@ -818,16 +821,17 @@ struct FUN_00788440 : Menu
     int unk5b4;
     int unk5b8;
     int unk5bc;
-    FUN_00788440();
-    virtual ~FUN_00788440();
+    LoadingMenu_View();
+    virtual ~LoadingMenu_View();
     void SetFlag(int, bool);
     void CalcLoadScreenTypeTextWindowFaces(void*);
 };
 // Initializes the view, clears the node and index arrays, queries the renderer view, sets flags, and applies the first item's data.
 // @fnv 0x00788440
+// src: XBOX_DEBUG_PDB 0x82a5d5a0
 // pdb: LoadingMenu::LoadingMenu | LoadingMenu.obj | debug, call graph, high
 // pdb locals: i, pType
-FUN_00788440::FUN_00788440() : view(0.0f, 0.0f, 0.0f, 0.0f)
+LoadingMenu_View::LoadingMenu_View() : view(0.0f, 0.0f, 0.0f, 0.0f)
 {
     memset(&unk028, 0, 0x98);
     unk1e4 = 0;
@@ -847,7 +851,7 @@ FUN_00788440::FUN_00788440() : view(0.0f, 0.0f, 0.0f, 0.0f)
     unk1ec = 0;
     current = &items;
     unk5b4 = 0;
-    SetFlag(0, !DAT_011a0294);
+    SetFlag(0, !LoadingMenu_bInitialLoad);
     SetFlag(4, true);
     selected = *current->GetItem();
     if (selected)
@@ -860,20 +864,20 @@ FUN_00788440::FUN_00788440() : view(0.0f, 0.0f, 0.0f, 0.0f)
 
 // Whether the control is active on any of the four input devices (mouse/keyboard/gamepad order).
 
-class C1540InputManager
+class Controls_View4 // src: XBOX_RETAIL_PDB 0x827e1fd0 (old: C1540InputManager)
 {
   public:
     int GetControlState(int eAction, int toggleFlags);
 };
 
-class C1540OSGlobals
+class Main_View6 // src: XBOX_RETAIL_PDB 0x826113e0 (old: C1540OSGlobals)
 {
   public:
-    C1540InputManager* GetInputManager();
+    Controls_View4* GetInputManager();
 };
-extern C1540OSGlobals* g_pkC1540OSGlobals;
+extern Main_View6* g_pkC1540OSGlobals;
 
-class C1540Menu
+class LockPickMenu_View // src: XBOX_DEBUG_PDB 0x82a68fb0 (old: C1540Menu)
 {
   public:
     bool LockPickMenu_IsTurningLock(int aiStateFlag);
@@ -884,7 +888,7 @@ class C1540Menu
 // src: XBOX_PDB 0x00791540
 // pdb: LockPickMenu::IsTurningLock | LockPickMenu.obj | debug, upstream name already matches, high
 // pdb params: aiStateFlag
-bool C1540Menu::LockPickMenu_IsTurningLock(int aiStateFlag)
+bool LockPickMenu_View::LockPickMenu_IsTurningLock(int aiStateFlag)
 {
     return g_pkC1540OSGlobals->GetInputManager()->GetControlState(2, aiStateFlag) ||
            g_pkC1540OSGlobals->GetInputManager()->GetControlState(3, aiStateFlag) ||

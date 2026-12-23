@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 #include <stdarg.h>
-extern void* DAT_011f6044;
+extern void* NiShaderFactory_ms_pkShaderFactory; // src: XBOX_RETAIL_PDB 0x831073d8 (old: DAT_011f6044)
 
 struct LogSink
 {
@@ -29,12 +29,12 @@ int __cdecl NiShaderFactory_ReportError(int a1, int a2, const char* fmt, ...)
     va_list args;
 
     va_start(args, fmt);
-    if (DAT_011f6044 != 0)
+    if (NiShaderFactory_ms_pkShaderFactory != 0)
     {
         vsprintf_s(buf, 0x800, fmt, args);
-        if (((LogSink*)DAT_011f6044)->pfnOutput != 0)
+        if (((LogSink*)NiShaderFactory_ms_pkShaderFactory)->pfnOutput != 0)
         {
-            return ((LogSink*)DAT_011f6044)->pfnOutput(buf, a1, a2);
+            return ((LogSink*)NiShaderFactory_ms_pkShaderFactory)->pfnOutput(buf, a1, a2);
         }
     }
     return 0;

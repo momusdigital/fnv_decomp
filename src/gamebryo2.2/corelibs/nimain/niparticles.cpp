@@ -52,17 +52,17 @@ void __fastcall SetupRenderer(NiParticles* self, void*, NiRenderer* apkRenderer)
     }
 }
 
-void __stdcall FUN_00a80e70(StrArr*);
-char* _FUN_00a7d330(const char*);
-// Grows the StrArr if it is full, then appends the string returned by _FUN_00a7d330(g_011f5f14_arg1) at the current size.
+void __stdcall NiGeometry_GetViewerStrings(StrArr*);
+char* NiGetViewerString_2(const char*);
+// Grows the StrArr if it is full, then appends the string returned by NiGetViewerString_2(g_011f5f14_arg1) at the current size.
 // @fnv 0x00a9b2e0
 // src: XBOX_PDB 0x00a9b2e0
 // pdb: NiParticles::GetViewerStrings | NiParticles.obj | retail, upstream name already matches, high
 // pdb params: pStrings
 void __stdcall NiParticles_GetViewerStrings(StrArr* pStrings)
 {
-    FUN_00a80e70(pStrings);
-    char* psz = _FUN_00a7d330(g_011f5f14_arg1);
+    NiGeometry_GetViewerStrings(pStrings);
+    char* psz = NiGetViewerString_2(g_011f5f14_arg1);
     unsigned int uiSize = pStrings->m_usSize;
     unsigned int uiMax = pStrings->m_usMaxSize;
     if (uiSize >= uiMax)
@@ -71,7 +71,7 @@ void __stdcall NiParticles_GetViewerStrings(StrArr* pStrings)
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_010a11d4;
+extern int NiParticles_vftable; // src: EXE 0x010a11d4 (old: DAT_010a11d4)
 
 inline void* operator new(unsigned int, void* memory) { return memory; }
 
@@ -82,7 +82,7 @@ NiParticles* __fastcall CreateAndInitObject(NiParticles* self, void*, unsigned i
     if (p != 0)
     {
         ::new (p) NiGeometry;
-        *(void**)p = (void*)&DAT_010a11d4;
+        *(void**)p = (void*)&NiParticles_vftable;
     }
     else
     {

@@ -30,7 +30,7 @@ public:
     NiUpdateData(float time, int updateControllers, int updateGeometry);
     NiUpdateData(float time, bool updateControllers, int flags);
 
-    void FUN_0043d410(float time, bool updateControllers, bool isMultiThreaded);
+    void NiUpdateData_Constructor(float time, bool updateControllers, bool isMultiThreaded);
 
     const float& GetTime() const { return fTime; }
 };

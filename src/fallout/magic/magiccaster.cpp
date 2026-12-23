@@ -55,7 +55,7 @@ public:
     EffectLink* Head() const { return lights; }
     LightObject* Next(EffectLink*& iter) const;
     void DispelAllEffects();
-    float FUN_00405c00(int, int, int);
+    float EffectItemList_GetEffectScore(int, int, int);
     int count();
 };
 // MagicEffectSystem_magiccaster: local type (was include/MagicEffectSystem.h, which had no evidence of one real class); its methods are 0x00403ab0 EffectArchetypes::Activate, 0x00403c80 EffectArchetypes::CheckFlag, 0x00810fd0 EffectSetting::GetEffectArchetype
@@ -361,19 +361,19 @@ MagicTarget* MagicCaster_shell::TESMain_GetThread()
     return *(MagicTarget**)((char*)this + 0x10);
 }
 
-struct FUN_008153a0_shell
+struct Actor_View37 // src: XBOX_DEBUG_PDB 0x82c33f40 (old: FUN_008153a0_shell)
 {
     float MagicCaster_GetMagicEffectivenessModifier(bool abJustArmor, float afUseThisFatigue);
 };
 
 // @fnv 0x008153a0
 // src: XBOX_PDB 0x008153a0
-float FUN_008153a0_shell::MagicCaster_GetMagicEffectivenessModifier(bool abJustArmor, float afUseThisFatigue)
+float Actor_View37::MagicCaster_GetMagicEffectivenessModifier(bool abJustArmor, float afUseThisFatigue)
 {
     return 1.0f;
 }
 
-struct FUN_00818cb0_shell
+struct MagicCaster_View15 // src: XBOX_RETAIL_PDB 0x825cb758 (old: FUN_00818cb0_shell)
 {
     bool __thiscall MagicCaster_CheckCast(MagicItem* apSpell, float* afEffectStrength, MagicItem::CannotCastReason* apReason,
                                  bool abUseBaseMagicka);
@@ -382,7 +382,7 @@ struct FUN_00818cb0_shell
 // Initializes the optional effect strength to 1.0 and the reason to 0, then returns true.
 // @fnv 0x00818cb0
 // src: XBOX_PDB 0x00818cb0
-bool __thiscall FUN_00818cb0_shell::MagicCaster_CheckCast(MagicItem* apSpell, float* afEffectStrength,
+bool __thiscall MagicCaster_View15::MagicCaster_CheckCast(MagicItem* apSpell, float* afEffectStrength,
                                                  MagicItem::CannotCastReason* apReason, bool abUseBaseMagicka)
 {
     if (afEffectStrength)
@@ -392,7 +392,7 @@ bool __thiscall FUN_00818cb0_shell::MagicCaster_CheckCast(MagicItem* apSpell, fl
     return true;
 }
 
-struct FUN_008156e0_This : MagicCaster
+struct MagicCaster_View10 : MagicCaster // src: XBOX_RETAIL_PDB 0x825ce710 (old: FUN_008156e0_This)
 {
     void MagicCaster_CastRadiation(SpellItem* apSpell, bool abLoadCast);
 };
@@ -400,13 +400,13 @@ struct FUN_008156e0_This : MagicCaster
 // src: XBOX_PDB 0x008156e0
 // pdb: MagicCaster::CastRadiation | MagicCaster.obj | retail, upstream name already matches, high
 // pdb params: apSpell, abLoadCast
-void FUN_008156e0_This::MagicCaster_CastRadiation(SpellItem* apSpell, bool abLoadCast)
+void MagicCaster_View10::MagicCaster_CastRadiation(SpellItem* apSpell, bool abLoadCast)
 {
     SetSelectedMagicItem(apSpell);
     LaunchMagicProjectile(0.0F, 0, abLoadCast, 1.0F, 0);
 }
 
-struct ProxyFor15820
+struct MagicCaster_View16 // src: XBOX_RETAIL_PDB 0x825ce8a0 (old: ProxyFor15820)
 {
     void MagicCaster_CastWornEnchantment(MagicItem* apSpell, TESBoundObject* apSource, bool abLoadCast);
 };
@@ -414,7 +414,7 @@ struct ProxyFor15820
 // src: XBOX_PDB 0x00815820
 // pdb: MagicCaster::CastWornEnchantment | MagicCaster.obj | retail, upstream name already matches, high
 // pdb params: apSpell, apSource, abLoadCast
-void ProxyFor15820::MagicCaster_CastWornEnchantment(MagicItem* apSpell, TESBoundObject* apSource, bool abLoadCast)
+void MagicCaster_View16::MagicCaster_CastWornEnchantment(MagicItem* apSpell, TESBoundObject* apSource, bool abLoadCast)
 {
     if (apSpell == 0)
         return;
@@ -443,7 +443,7 @@ void* PhantomOverlapAccess::GetOverlaps()
 
 extern "C" void __cdecl TryCast(void*);
 
-struct FUN_00815380_shell
+struct MagicCaster_View3 // src: XBOX_DEBUG_PDB 0x82b2fcd0 (old: FUN_00815380_shell)
 {
     void __thiscall TryCast(int);
     void __thiscall MagicCaster_StartCast();
@@ -452,7 +452,7 @@ struct FUN_00815380_shell
 // @fnv 0x00815380
 // src: XBOX_PDB 0x00815380
 // pdb: MagicCaster::StartCast | MagicCaster.obj | debug, upstream name already matches, high
-void __thiscall FUN_00815380_shell::MagicCaster_StartCast()
+void __thiscall MagicCaster_View3::MagicCaster_StartCast()
 {
     TryCast(0);
 }
@@ -696,26 +696,27 @@ struct TgtOps
 };
 
 
-extern Setting originalRuntimeFloatSetting594;
+extern Setting fCombatDistance; // src: XBOX_RETAIL_PDB 0x83017144 (old: originalRuntimeFloatSetting594)
 extern Actor* _g_thePlayer;
-extern int DAT_011e0e80;
+extern int ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Actor*, Actor*, int);
 bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor*, Actor*, float*);
 
-struct FUN_00817620_shell : MagicCaster
+struct MagicCaster_View12 : MagicCaster // src: XBOX_RETAIL_PDB 0x825cbf08 (old: FUN_00817620_shell)
 {
-    MagicTarget* FindClosestMagicTarget();
+    MagicTarget* GetTouchTarget();
 };
 
 // Scans nearby actors within reach and strike angle of the caster and returns the closest valid target, falling back to the player.
 // @fnv 0x00817620
+// src: XBOX_RETAIL_PDB 0x825cbf08
 // pdb: MagicCaster::GetTouchTarget | MagicCaster.obj | retail, vtable slot, high
 // pdb locals: freach, pcaster, pclosestTarget, fclosestDelta, pactor, parray, fdelta, binStrikeAngle, i, pmob, ptargetActor, ptempfollower
-MagicTarget* FUN_00817620_shell::FindClosestMagicTarget()
+MagicTarget* MagicCaster_View12::GetTouchTarget()
 {
     Actor* pactor = GetCasterActor();
     float freach =
-        pactor ? ((ActorVT*)pactor)->V224() * ((ActorV_S*)pactor)->GetScale() : *originalRuntimeFloatSetting594.Float();
+        pactor ? ((ActorVT*)pactor)->V224() * ((ActorV_S*)pactor)->GetScale() : *fCombatDistance.Float();
     TESObjectREFR* pcaster = pactor ? pactor : GetCasterReference();
     Actor* pclosestTarget = 0;
     float fclosestDelta = 3.402823466e+38f;
@@ -729,7 +730,7 @@ MagicTarget* FUN_00817620_shell::FindClosestMagicTarget()
             fclosestDelta = fdelta;
         }
     }
-    MobileObjectProcessArray* parray = (MobileObjectProcessArray*)((TgtOps*)&DAT_011e0e80)->GetPosition();
+    MobileObjectProcessArray* parray = (MobileObjectProcessArray*)((TgtOps*)&ReferenceProcessLists)->GetPosition();
     for (unsigned int i = 0; i < parray->GetTail((PROCESS_TYPE)0); i++)
     {
         MobileObject* pmob = parray->GetItem(i);
@@ -771,9 +772,9 @@ MagicTarget* FUN_00817620_shell::FindClosestMagicTarget()
     return pclosestTarget;
 }
 
-extern int DAT_0107ac5c;
+extern int MagicCaster_vftable; // src: EXE 0x0107ac5c (old: DAT_0107ac5c)
 
-class FUN_008153b0_cls
+class MagicCaster_View9 // src: XBOX_RETAIL_PDB 0x825cb788 (old: FUN_008153b0_cls)
 {
   public:
     void* m_vtbl;
@@ -784,11 +785,11 @@ class FUN_008153b0_cls
 // @fnv 0x008153b0
 // src: XBOX_RETAIL_PDB 0x008153b0
 // pdb: MagicCaster::~MagicCaster | MagicCaster.obj | retail, call graph, high
-void FUN_008153b0_cls::MagicCaster_dtor()
+void MagicCaster_View9::MagicCaster_dtor()
 {
     MagicEffectCollection* target;
     MagicEffectCollection* light;
-    m_vtbl = (void*)&DAT_0107ac5c;
+    m_vtbl = (void*)&MagicCaster_vftable;
     if (m_pLight != 0)
     {
         target = m_pLight;
@@ -815,7 +816,7 @@ struct RefShell
     ChildCell child;
 };
 
-struct FUN_00815670_cls
+struct MagicCaster_View4 // src: XBOX_RETAIL_PDB 0x825ce698 (old: FUN_00815670_cls)
 {
     virtual void Unk_00(void);
     virtual void Unk_01(void);
@@ -842,7 +843,7 @@ struct FUN_00815670_cls
 // src: XBOX_PDB 0x00815670
 // pdb: MagicCaster::CastAddiction | MagicCaster.obj | retail, upstream name already matches, high
 // pdb params: apSpell, abLoadCast
-void FUN_00815670_cls::MagicCaster_CastAddiction(RefShell* apSpell, bool abLoadCast)
+void MagicCaster_View4::MagicCaster_CastAddiction(RefShell* apSpell, bool abLoadCast)
 {
     if (apSpell->child.Unk_06() == 10)
     {
@@ -876,19 +877,20 @@ class B8182D0Target
     virtual void Apply(void* pvArg);
 };
 
-class B8182D0Object
+class hkpRigidBody_View4 // src: XBOX_RETAIL_PDB 0x825cad78 (old: B8182D0Object)
 {
   public:
-    void activate_00c9c1d0();
+    void hkpEntity_activate();
     B8182D0Target* CombatGroup_GetLastSearchAreaUpdateTimer();
-    void ApplyToTarget(void* pvArg);
+    void hkpRigidBody_applyLinearImpulse(void* pvArg);
 };
 
 // Calls FUN_00c9c1d0, then gets the target via FUN_009d9f40 and calls its Apply with pvArg.
 // @fnv 0x008182d0
-void B8182D0Object::ApplyToTarget(void* pvArg)
+// src: XBOX_RETAIL_PDB 0x825cad78
+void hkpRigidBody_View4::hkpRigidBody_applyLinearImpulse(void* pvArg)
 {
-    activate_00c9c1d0();
+    hkpEntity_activate();
     CombatGroup_GetLastSearchAreaUpdateTimer()->Apply(pvArg);
 }
 
@@ -902,7 +904,7 @@ class B8B10Effect
     bool IsActive();
 };
 
-class B8B10Owner
+class MagicCaster_View7 // src: XBOX_RETAIL_PDB 0x825cb540 (old: B8B10Owner)
 {
   public:
     virtual void Unk_00();
@@ -929,7 +931,7 @@ class B8B10Owner
 // @fnv 0x00818b10
 // pdb: MagicCaster::UpdateLight | MagicCaster.obj | debug, call graph, medium
 // pdb params: afDelta
-void B8B10Owner::UpdateEffect(float fTime)
+void MagicCaster_View7::UpdateEffect(float fTime)
 {
     if (m_pkEffect)
     {
@@ -968,19 +970,19 @@ struct OuterB
 
 struct Callee00815410
 {
-    void* FUN_00815410();
+    void* MagicCaster_GetCasterAsActor();
 };
 
 struct Callee0084e3a0
 {
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
 };
 
 extern int DAT_01184638;
 extern int DAT_011a1224;
 void* __cdecl FUN_00ec43fb(void* a0, int a1, int* a2, int* a3, int a4);
 
-struct FUN_00818be0_cls
+struct MagicCaster_View14 // src: XBOX_RETAIL_PDB 0x825cb5f0 (old: FUN_00818be0_cls)
 {
     void* MagicCaster_GetMagicCasterFormID();
 };
@@ -989,13 +991,13 @@ struct FUN_00818be0_cls
 // src: COMMUNITY 0x00818be0
 // pdb: MagicCaster::GetMagicCasterFormID | MagicCaster.obj | retail, upstream name already matches, high
 // pdb locals: pnonactorCaster, pactor
-void* FUN_00818be0_cls::MagicCaster_GetMagicCasterFormID()
+void* MagicCaster_View14::MagicCaster_GetMagicCasterFormID()
 {
-    void* a = ((Callee00815410*)this)->FUN_00815410();
+    void* a = ((Callee00815410*)this)->MagicCaster_GetCasterAsActor();
     OuterB* b = (OuterB*)FUN_00ec43fb(this, 0, &DAT_011a1224, &DAT_01184638, 0);
     if (a != 0)
     {
-        return ((Callee0084e3a0*)a)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        return ((Callee0084e3a0*)a)->TESForm_GetFormID();
     }
     else
     {
@@ -1003,7 +1005,7 @@ void* FUN_00818be0_cls::MagicCaster_GetMagicCasterFormID()
         {
             if (b->emb.v11() != 0)
             {
-                return ((Callee0084e3a0*)b->emb.v11())->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                return ((Callee0084e3a0*)b->emb.v11())->TESForm_GetFormID();
             }
         }
     }
@@ -1246,7 +1248,7 @@ struct SoundFile
 
 struct SpellFeedback : MagicItem
 {
-    EffectSetting* FUN_0040a300(int);
+    EffectSetting* MagicItem_GetAVEffect(int);
     ::BSStringT<char> MagicItem_GetCannotCastString(int);
 };
 struct FUN_0081c470_shell
@@ -1256,7 +1258,7 @@ struct FUN_0081c470_shell
 struct CastingCheck : MagicCaster
 {
     bool TryCast(TESBoundObject* apSource);
-    FeedbackActor* FUN_00815410();
+    FeedbackActor* MagicCaster_GetCasterAsActor();
     void MagicCaster_FindTargets(float, TESBoundObject*, bool, float, bool);
 };
 bool __cdecl QueueUIMessage(const char*, int, const char*, const char*, float, bool);
@@ -1275,8 +1277,8 @@ bool CastingCheck::TryCast(TESBoundObject* apSource)
     int eReason = 0;
     if (!CanCast(GetSelectedMagicItem(), &cost, &eReason, false))
     {
-        FeedbackActor* actor = FUN_00815410();
-        EffectSetting* effect = ((SpellFeedback*)GetSelectedMagicItem())->FUN_0040a300(0);
+        FeedbackActor* actor = MagicCaster_GetCasterAsActor();
+        EffectSetting* effect = ((SpellFeedback*)GetSelectedMagicItem())->MagicItem_GetAVEffect(0);
         if (actor && effect)
         {
             TESSound* sound = 0;
@@ -1956,7 +1958,7 @@ struct FloatSetting
 {
     float* Float();
 };
-extern FloatSetting originalRuntimeFloatSetting1112;
+extern FloatSetting fMagicUnitsPerFoot; // src: XBOX_RETAIL_PDB 0x83019720 (old: originalRuntimeFloatSetting1112)
 struct Caster
 {
     ActorTarget* owner();
@@ -1976,7 +1978,7 @@ void Caster::ApplyAreaEffect(Magic* magic, Item* item, int enabled, NiPoint3 pos
     int radius5 = item->area()->GetArea();
     if (radius5 > 0)
     {
-        radius5 *= (int)(*originalRuntimeFloatSetting1112.Float() * scale);
+        radius5 *= (int)(*fMagicUnitsPerFoot.Float() * scale);
         ActorTarget* source7 = owner();
         bool notified5 = *done;
         Node* nodeB = list;
@@ -2029,18 +2031,18 @@ struct P142Prefix
 {
     int unknown;
 };
-struct P142EffectList : P142Prefix, P142Node
+struct EffectItemList_View : P142Prefix, P142Node // src: XBOX_RETAIL_PDB 0x822672b8 (old: P142EffectList)
 {
     EffectItem* GetCostliestEffect(int, int);
     int EffectItemList_GetAssociatedSkill(int, float);
 };
-struct P142Spell : TESFullName, P142EffectList
+struct P142Spell : TESFullName, EffectItemList_View
 {
     virtual bool IsAutoCalculated();
     virtual void SetPlayable(bool);
     virtual int GetSpellType();
 };
-struct P142Caster;
+struct MagicCaster_View;
 struct P142Ref
 {
     virtual void slot0();
@@ -2332,19 +2334,19 @@ struct P142Ref
     virtual void slot286();
     virtual void slot287();
     virtual void NotifySpell(int);
-    P142Caster* FUN_009185e0();
+    MagicCaster_View* TrespassPackage_GetWarningMaxLevel();
     P142Ref* GetAVEffect();
-    int FUN_004086a0();
+    int EffectSetting_GetProjectileType();
 };
-struct P142Caster : MagicCaster
+struct MagicCaster_View : MagicCaster // src: XBOX_RETAIL_PDB 0x825cade8 (old: P142Caster)
 {
-    P142Ref* FUN_00815410();
-    void GatherTargetsInArea(P142Spell*, int, NiPoint3, BSSimpleList<const char*>*);
-    bool FUN_00817940(MagicTarget*, NiPoint3, P142Spell*, ActiveEffect*, bool);
+    P142Ref* MagicCaster_GetCasterAsActor();
+    void MagicCaster_FindExplosionLOS(P142Spell*, int, NiPoint3, BSSimpleList<const char*>*);
+    bool MagicCaster_AddTarget(MagicTarget*, NiPoint3, P142Spell*, ActiveEffect*, bool);
     void ApplyAreaEffect(P142Spell*, ActiveEffect*, int, NiPoint3, MagicTarget*, P142Ref*, BSSimpleList<const char*>*,
                          bool*, float);
     void MagicCaster_DoExplosion(NiPoint3, int, P142Spell*, EffectItem*, BSSimpleList<const char*>*, float, float);
-    bool CheckHealthDamageKill(MagicTarget*, P142Spell*);
+    bool MagicCaster_CheckWillKill(MagicTarget*, P142Spell*);
     void MagicCaster_ExplodeActor(Actor*, NiPoint3, EffectItem*, float);
     void MagicCaster_FindTargets(P142Spell*, int, NiPoint3, P142Ref*, P142Ref*, int, float, float);
 };
@@ -2354,16 +2356,16 @@ struct P142Caster : MagicCaster
 // pdb: MagicCaster::FindTargets | MagicCaster.obj | debug, call graph (shared callers), high
 // pdb params: apSpell, apCell, aLocation, apProjectile, apCollidee, abLoadCast, afPowerScale, afAreaScale
 // pdb locals: plist, feffectivenessModifier, pDominantArea, bskillUsed, pDominantTargetEffect, TargetList, bfog, pitem, pactiveEffect, badded, pmagicCaster, pcasterActor, ptargetActor
-void P142Caster::MagicCaster_FindTargets(P142Spell* apSpell, int apCell, NiPoint3 aLocation, P142Ref* apProjectile, P142Ref* apCollidee,
+void MagicCaster_View::MagicCaster_FindTargets(P142Spell* apSpell, int apCell, NiPoint3 aLocation, P142Ref* apProjectile, P142Ref* apCollidee,
                                    int abLoadCast, float afPowerScale, float afAreaScale)
 {
-    P142EffectList* targets = apSpell;
+    EffectItemList_View* targets = apSpell;
     float entry = apSpell->GetSpellType() == 0 ? GetCasterEffectiveness(false, 0.0f) : 1.0f;
     entry *= afPowerScale;
     EffectItem* notified = apSpell->GetCostliestEffect(2, 0);
     BSSimpleList<const char*> special;
     special.RemoveAll();
-    GatherTargetsInArea(apSpell, 2, aLocation, &special);
+    MagicCaster_FindExplosionLOS(apSpell, 2, aLocation, &special);
     bool modifier = false;
     while (targets)
     {
@@ -2377,15 +2379,15 @@ void P142Caster::MagicCaster_FindTargets(P142Spell* apSpell, int apCell, NiPoint
                 effect->AddFlags(2);
                 effect->AddFlags(8);
             }
-            effect->FUN_00804bc0(entry);
+            effect->ActiveEffect_AdjustEffectiveness(entry);
             if (apCollidee && apCollidee->GetMagicTarget() && apCollidee != (P142Ref*)GetCasterReference() &&
                 (!apProjectile || apProjectile->AllowsEffect(apCollidee->GetMagicTarget(), effect)))
             {
-                bool added = FUN_00817940(apCollidee->GetMagicTarget(), aLocation, apSpell, effect, false);
+                bool added = MagicCaster_AddTarget(apCollidee->GetMagicTarget(), aLocation, apSpell, effect, false);
                 if (added)
                 {
-                    P142Caster* caster = apProjectile->FUN_009185e0();
-                    P142Ref* ref = caster ? caster->FUN_00815410() : 0;
+                    MagicCaster_View* caster = apProjectile->TrespassPackage_GetWarningMaxLevel();
+                    P142Ref* ref = caster ? caster->MagicCaster_GetCasterAsActor() : 0;
                     if ((ref && !modifier && apSpell->GetSpellType() == 0) || apSpell->GetSpellType() == 5)
                     {
                         modifier = true;
@@ -2397,18 +2399,18 @@ void P142Caster::MagicCaster_FindTargets(P142Spell* apSpell, int apCell, NiPoint
                             &modifier, afAreaScale);
             delete effect;
         }
-        targets = static_cast<P142EffectList*>(targets->FUN_00726070());
+        targets = static_cast<EffectItemList_View*>(targets->FUN_00726070());
     }
-    bool primary = apProjectile->GetAVEffect()->FUN_004086a0() == 3;
+    bool primary = apProjectile->GetAVEffect()->EffectSetting_GetProjectileType() == 3;
     EffectItem* secondary = apSpell->GetCostliestEffect(2, 1);
     if (!primary)
     {
         if (secondary)
             MagicCaster_DoExplosion(aLocation, apCell, apSpell, secondary, &special, afPowerScale, afAreaScale);
-        else if (apCollidee && apCollidee->IsActor() && notified && notified->GetEffectSetting()->IsFlagSet_00403e60(0x20000000))
+        else if (apCollidee && apCollidee->IsActor() && notified && notified->GetEffectSetting()->EffectSetting_IsFlagSet(0x20000000))
         {
             Actor* actor = (Actor*)apCollidee;
-            if (CheckHealthDamageKill(actor, apSpell))
+            if (MagicCaster_CheckWillKill(actor, apSpell))
                 MagicCaster_ExplodeActor(actor, aLocation, notified, notified->GetRawCost());
         }
     }
@@ -2425,7 +2427,7 @@ struct EffectSettingOps : EffectSetting
 {
     bool IsAssociatedActorValueFixed();
     int CombatController_GetCombatState();
-    bool IsFlagSet_00403e60(unsigned int flag);
+    bool EffectSetting_IsFlagSet(unsigned int flag);
 };
 
 struct Recipient
@@ -2436,7 +2438,7 @@ struct Recipient
 };
 struct EffectDuration
 {
-    bool IsHostile_00405d80();
+    bool EffectItemList_IsHostile();
 };
 struct EffectSpec
 {
@@ -2445,26 +2447,27 @@ struct EffectSpec
     int duration;
     EffectDuration data;
 };
-float __cdecl BSMAX_00404010(float a, float b);
+float __cdecl BSMAX_2(float a, float b);
 float __cdecl BSMIN(float a, float b);
 struct CasterOps : MagicCaster
 {
-    Actor* FUN_00815410();
-    bool CheckHealthDamageKill(Recipient* target, EffectSpec* spell);
+    Actor* MagicCaster_GetCasterAsActor();
+    bool MagicCaster_CheckWillKill(Recipient* target, EffectSpec* spell);
 };
 // @fnv 0x00817970
+// src: XBOX_RETAIL_PDB 0x825cc1f8
 // pdb: MagicCaster::FindExplosionLOS | MagicCaster.obj | retail, object-file run extension, low
 // pdb note: debug build links it to MagicCaster::CheckWillKill
 // pdb params: apSpell, aeRange, aSpellLocation, apActorList
 // pdb locals: plist, bignoreLOS, ihighestArea, pspell, farea, parray, pcasterActor, peffect, i, pitem, ptempfollower, ptarget, bitemMatchesTarget, ptargetActor, fdistance
-bool CasterOps::CheckHealthDamageKill(Recipient* pRecipient, EffectSpec* pEffectSpec)
+bool CasterOps::MagicCaster_CheckWillKill(Recipient* pRecipient, EffectSpec* pEffectSpec)
 {
     if (!pRecipient || !pEffectSpec || !pRecipient->GetActor() || !pRecipient->GetActor()->IsActor() ||
         !pRecipient->GetActor()->GetNiNode())
         return false;
-    if (pEffectSpec->data.IsHostile_00405d80())
+    if (pEffectSpec->data.EffectItemList_IsHostile())
     {
-        Actor* sourceActor = FUN_00815410();
+        Actor* sourceActor = MagicCaster_GetCasterAsActor();
         HealthRef* actor = pRecipient->GetActor();
         float health = actor->GetHealth();
         EffectNode_magiccaster* node = pRecipient->GetEffects();
@@ -2474,18 +2477,18 @@ bool CasterOps::CheckHealthDamageKill(Recipient* pRecipient, EffectSpec* pEffect
             ActiveEffect* effect = *node->FUN_006815c0();
             if (effect && effect->FUN_0044ddc0() == (MagicItem*)pEffectSpec)
             {
-                EffectSettingOps* setting = (EffectSettingOps*)effect->FUN_007df1d0();
+                EffectSettingOps* setting = (EffectSettingOps*)effect->ActiveEffect_GetEffectSetting();
                 int value;
                 if (setting->IsAssociatedActorValueFixed())
                     value = setting->CombatController_GetCombatState();
                 else
-                    value = effect->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetAffectedActorValue();
-                if (value == 16 && setting->IsFlagSet_00403e60(4) && !setting->IsFlagSet_00403e60(2))
+                    value = effect->TESForm_GetFormID()->GetAffectedActorValue();
+                if (value == 16 && setting->EffectSetting_IsFlagSet(4) && !setting->EffectSetting_IsFlagSet(2))
                 {
                     float magnitude = effect->GetFloatAtOffset1C();
                     if (effect->FUN_007df1f0() > 0.0)
                     {
-                        float factor = BSMIN(4.0f, BSMAX_00404010(0.0f, effect->FUN_007df1f0()));
+                        float factor = BSMIN(4.0f, BSMAX_2(0.0f, effect->FUN_007df1f0()));
                         magnitude *= factor;
                     }
                     total += magnitude;
@@ -2504,7 +2507,7 @@ bool CasterOps::CheckHealthDamageKill(Recipient* pRecipient, EffectSpec* pEffect
 namespace fnv_00818310 {
 struct ExplosionValues
 {
-    int FUN_0066ef20(int);
+    int ActorValueOwner_GetClampedActorValue(int);
 };
 class ExplosionPoint : public NiPoint3
 {
@@ -3121,19 +3124,19 @@ class ExplosionActor
     int unka0;
     ExplosionValues values;
     float GetFatigueRatio();
-    ExplosionProcess* FUN_008d8520();
+    ExplosionProcess* BSShaderNoLightingProperty_GetBaseTexture();
     const char* TESObjectREFR_GetFullName();
 };
 struct ExplosionCaster
 {
-    Actor* FUN_00815410();
+    Actor* MagicCaster_GetCasterAsActor();
     void MagicCaster_ExplodeActor(ExplosionActor*, NiPoint3, EffectItem*, float);
 };
-extern Setting originalRuntimeFloatSetting1112;
-extern Setting originalRuntimeFloatSetting1131;
-extern Setting g_011d180c;
-extern NiPoint3 DAT_011a9478;
-float __cdecl ComputeBlastPower(int, int, float, int, int, float);
+extern Setting fMagicUnitsPerFoot; // src: XBOX_RETAIL_PDB 0x83019720 (old: originalRuntimeFloatSetting1112)
+extern Setting fMagicExplosionPowerMax; // src: XBOX_RETAIL_PDB 0x83019870 (old: originalRuntimeFloatSetting1131)
+extern Setting fMagicExplosionPowerMin; // src: XBOX_RETAIL_PDB 0x83019864 (old: g_011d180c)
+extern NiPoint3 NiPoint3_UNIT_Y; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
+float __cdecl MagicFormulas_CheckExplosionStrength(int, int, float, int, int, float);
 bool __cdecl CombatController_GetShowVerboseMessages();
 void __cdecl DebugLog(const char*, ...);
 // Computes explosion magnitude from the target's height and distance to origin, clamps it, then staggers or impulses the target and logs the hit.
@@ -3154,28 +3157,28 @@ void ExplosionCaster::MagicCaster_ExplodeActor(ExplosionActor* apTargetActor, Ni
     // Displacement used to calculate the distance.
     NiPoint3 p = ((ExplosionPoint&)s).SubtractIntoVector(aSourceLoc);
     h = ((ExplosionPoint&)p).FUN_00457990();
-    i = ComputeBlastPower((int)afSpellCost, (int)(apDominantEffect->GetArea() * *originalRuntimeFloatSetting1112.Float()), h,
-                          apTargetActor->values.FUN_0066ef20(10), apTargetActor->values.FUN_0066ef20(11), apTargetActor->GetFatigueRatio());
-    if (i > *originalRuntimeFloatSetting1131.Float())
-        i = *originalRuntimeFloatSetting1131.Float();
-    if (i > *g_011d180c.Float())
+    i = MagicFormulas_CheckExplosionStrength((int)afSpellCost, (int)(apDominantEffect->GetArea() * *fMagicUnitsPerFoot.Float()), h,
+                          apTargetActor->values.ActorValueOwner_GetClampedActorValue(10), apTargetActor->values.ActorValueOwner_GetClampedActorValue(11), apTargetActor->GetFatigueRatio());
+    if (i > *fMagicExplosionPowerMax.Float())
+        i = *fMagicExplosionPowerMax.Float();
+    if (i > *fMagicExplosionPowerMin.Float())
     {
-        apTargetActor->FUN_008d8520()->Stagger(apTargetActor, aSourceLoc, i);
+        apTargetActor->BSShaderNoLightingProperty_GetBaseTexture()->Stagger(apTargetActor, aSourceLoc, i);
     }
     else if (i > 0.0)
     {
-        Actor* caster = FUN_00815410();
+        Actor* caster = MagicCaster_GetCasterAsActor();
         if (caster)
         {
-            NiPoint3 localOrigin = DAT_011a9478;
+            NiPoint3 localOrigin = NiPoint3_UNIT_Y;
             NiPoint3 localPosition = MagicPointZero;
             ExplosionNode* node = ((ExplosionActor*)caster)->GetNode();
             if (node)
             {
                 NiTransform transform;
                 node->NiAVObject_GetWorldRotate(&transform)->FUN_004b4880();
-                localOrigin = *reinterpret_cast<NiPoint3*>(&transform.ComputeValue_00524c40(reinterpret_cast<const NiPoint3&>(aSourceLoc)));
-                localPosition = *reinterpret_cast<NiPoint3*>(&transform.ComputeValue_00524c40(reinterpret_cast<const NiPoint3&>(s)));
+                localOrigin = *reinterpret_cast<NiPoint3*>(&transform.NiTransform_OperatorMultiply(reinterpret_cast<const NiPoint3&>(aSourceLoc)));
+                localPosition = *reinterpret_cast<NiPoint3*>(&transform.NiTransform_OperatorMultiply(reinterpret_cast<const NiPoint3&>(s)));
             }
             apTargetActor->Impulse(caster, 2.0 * i, 0.0f, &localPosition, &localOrigin);
         }
@@ -3321,7 +3324,7 @@ struct AimRef
     virtual void slot123();
     virtual void slot124();
     virtual AimPoint* Position();
-    const AimPoint& FUN_00430830() const;
+    const AimPoint& TESObjectREFR_GetAngleOnReference() const;
 };
 struct AimTarget
 {
@@ -3330,7 +3333,7 @@ struct AimTarget
 };
 struct EffectDistance
 {
-    float FUN_009b0bd0() const;
+    float BGSExplosion_GetForce() const;
 };
 struct EffectList
 {
@@ -3403,10 +3406,10 @@ struct LightDelete
     ~LightDelete();
 };
 extern Setting AimRangeSetting;
-AimPoint ComputeRelativeFiringAngle(TESObjectREFR*, TESObjectREFR*, float, float, int);
+AimPoint CombatUtilities_GetAngleToProjectedTarget_2(TESObjectREFR*, TESObjectREFR*, float, float, int);
 AimPoint CombatUtilities_GetAngleToProjectedTarget(AimPoint, TESObjectREFR*, float, float, int);
 void MagicProjectile_Launch(MagicCaster*, int, MagicEffectCollection*, MagicItem*, EffectItem*, EffectSetting*, AimPoint, AimPoint);
-struct FUN_00818610_class : MagicCaster
+struct MagicCaster_View13 : MagicCaster // src: XBOX_DEBUG_PDB 0x82b34038 (old: FUN_00818610_class)
 {
     void MagicCaster_FireProjectile();
 };
@@ -3415,7 +3418,7 @@ struct FUN_00818610_class : MagicCaster
 // src: XBOX_DEBUG_PDB 0x00818610
 // pdb: MagicCaster::FireProjectile | MagicCaster.obj | debug, call graph, high
 // pdb locals: pcasterObject, pcostliestTargetEffect, pavEffect, pcasterActor, ptargetObject, origin, vect, angle, pmagicNode, blaunch, casterHeight, fspeed, segment, pcombat, fgravity
-void FUN_00818610_class::MagicCaster_FireProjectile()
+void MagicCaster_View13::MagicCaster_FireProjectile()
 {
     if (!GetSelectedMagicItem())
         return;
@@ -3443,8 +3446,8 @@ void FUN_00818610_class::MagicCaster_FireProjectile()
         }
         else
         {
-            float distance = ((EffectDistance*)a)->FUN_009b0bd0() * *AimRangeSetting.Float();
-            cf = s->FUN_00430830() + ComputeRelativeFiringAngle((TESObjectREFR*)s, p, distance, 0.0f, 2);
+            float distance = ((EffectDistance*)a)->BGSExplosion_GetForce() * *AimRangeSetting.Float();
+            cf = s->TESObjectREFR_GetAngleOnReference() + CombatUtilities_GetAngleToProjectedTarget_2((TESObjectREFR*)s, p, distance, 0.0f, 2);
             b = *s->Position();
             b.z += (s->Upper().z - s->Lower().z) * 0.5;
         }
@@ -3454,7 +3457,7 @@ void FUN_00818610_class::MagicCaster_FireProjectile()
         if (this != static_cast<MagicCaster*>(_g_thePlayer) && h && p)
         {
             AimAux* hDistance;
-            float aAux = *AimRangeSetting.Float() * (a ? ((EffectDistance*)a)->FUN_009b0bd0() : 1.0f);
+            float aAux = *AimRangeSetting.Float() * (a ? ((EffectDistance*)a)->BGSExplosion_GetForce() : 1.0f);
             float iMode = 0;
             hDistance = ((ActorAim*)h)->Aux();
             int pElevation = hDistance ? hDistance->CombatController_GetTargetSegmentInView() : 1;
@@ -3653,15 +3656,16 @@ struct AEGatherer
 {
     Actor* GetCaster();
     bool CanTarget(NiPoint3 aLocation, Actor* apTarget);
-    void GatherTargetsInArea(MagicItem* apItem, unsigned int auiEffectCode, NiPoint3 akPos, AETargetList* apTargets);
+    void MagicCaster_FindExplosionLOS(MagicItem* apItem, unsigned int auiEffectCode, NiPoint3 akPos, AETargetList* apTargets);
 };
 
 // Finds the largest area of the matching effect, then adds nearby high actors and the player within the scaled radius to apTargets.
 // @fnv 0x00818ce0
+// src: XBOX_RETAIL_PDB 0x825cca48
 // pdb: MagicCaster::FindExplosionLOS | MagicCaster.obj | debug, object-file run extension, low
 // pdb params: apSpell, aeRange, aSpellLocation, apActorList
 // pdb locals: plist, bignoreLOS, ihighestArea, pspell, farea, parray, pcasterActor, peffect, i, pitem, ptempfollower, ptarget, bitemMatchesTarget, ptargetActor, fdistance
-void AEGatherer::GatherTargetsInArea(MagicItem* apItem, unsigned int auiEffectCode, NiPoint3 akPos,
+void AEGatherer::MagicCaster_FindExplosionLOS(MagicItem* apItem, unsigned int auiEffectCode, NiPoint3 akPos,
                                      AETargetList* apTargets)
 {
     if (!apTargets)
@@ -4018,12 +4022,12 @@ struct Context
     void FUN_00470470();
 };
 
-extern Setting DAT_011d1a90, DAT_011d1bbc, DAT_011d1acc, DAT_011d15a4;
-extern Object* DAT_011dea3c;
+extern Setting fMagicDefaultTouchDistance, fMagicAreaScale, fMagicAreaScaleMax, fMagicAreaScaleMin; // src: XBOX_RETAIL_PDB 0x83019828 (old: DAT_011d1a90)
+extern Object* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern NiPoint3 DAT_011f426c;
 struct EffectSettings
 {
-    bool IsFlagSet_00403e60(unsigned int);
+    bool EffectSetting_IsFlagSet(unsigned int);
     float FUN_00639b20();
 };
 
@@ -4062,11 +4066,11 @@ struct IngredientFlags
 
 struct SpellView
 {
-    bool FUN_0040e210(unsigned int);
+    bool SpellItem_IsFlagSet(unsigned int);
 };
 struct Source
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct Model
 {
@@ -4085,7 +4089,7 @@ struct MagicArt
 };
 struct MagicAccessor
 {
-    MagicArt* FUN_0040a300(bool);
+    MagicArt* MagicItem_GetAVEffect(bool);
 };
 struct Node
 {
@@ -4095,7 +4099,7 @@ struct Node
 struct ModelInstance
 {
     void PlaySequence(const char*);
-    Node* FUN_00490e40();
+    Node* AnimIdle_GetSequence();
 };
 struct PositionProvider
 {
@@ -4449,11 +4453,11 @@ struct Object
     unsigned int unk84;
     CasterPart caster;
     TargetPart target;
-    float TESObjectREFR_GetScale_00567400();
-    float AttachSubObject();
+    float TESObjectREFR_GetScale_2();
+    float Actor_GetMedicineEffectivenessMultiplier();
     float Actor_GetSurvivalEffectivenessMultiplier();
     void* FUN_008d6f30();
-    NiPoint3* FUN_00430830();
+    NiPoint3* TESObjectREFR_GetAngleOnReference();
 };
 struct Target
 {
@@ -4464,17 +4468,17 @@ struct Loader
 {
     void ModelLoader_ReleaseModel(const char*, bool, int);
 };
-extern Loader* DAT_011c3b3c;
+extern Loader* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 extern const char DAT_0107acfc[];
 extern const char DAT_0102054c[];
-float BSMAX_00404010(float, float);
+float BSMAX_2(float, float);
 float CombatUtilities_GetDistanceBetweenFacingActors(Object*, Object*, bool);
 bool EnchantmentItem_IsValidEffectForEnchantment(Source*, int, EffectSettings*, bool);
 void GamePlayFormulas_CalculatePotionDurationMagnitude(float*, float*, float, float, int, int, float, float, float, int);
 void GamePlayFormulas_CalculatePotionDuration(float*, float, float, int, int, float, float, float, int);
-void ComputeSettingAdjustedValue(float*, float, float, int, int, float, float, float, int);
-float FUN_004bd510(float, float);
-void FUN_005e58f0(int, Object*, float*);
+void GamePlayFormulas_CalculatePotionMagnitude(float*, float, float, int, int, float, float, float, int);
+float BSRoundToNearest(float, float);
+void BGSEntryPoint_HandleEntryPoint(int, Object*, float*);
 float NiCos(float);
 float NiSin_005c53d0(float);
 ModelInstance* BSTempEffectParticle_Spawn(void*, float, const char*, NiPoint3, NiPoint3, float, int, int);
@@ -4500,13 +4504,13 @@ struct Caster
     virtual Target* GetCurrentMagicTarget();
     virtual void SetMagicTarget(Target*);
     virtual ActiveEffect* CreateActiveEffect(MagicItem*, EffectItem*, Source*);
-    void FUN_00818af0(int, const char*);
-    Object* FUN_00815410();
-    void GatherTargetsInArea(MagicItem*, bool, NiPoint3, Context*);
-    bool FUN_00817940(Target*, NiPoint3, MagicItem*, ActiveEffect*, bool);
+    void MagicCaster_SetState(int, const char*);
+    Object* MagicCaster_GetCasterAsActor();
+    void MagicCaster_FindExplosionLOS(MagicItem*, bool, NiPoint3, Context*);
+    bool MagicCaster_AddTarget(Target*, NiPoint3, MagicItem*, ActiveEffect*, bool);
     void ApplyAreaEffect(MagicItem*, ActiveEffect*, void*, NiPoint3, Target*, bool, Context*, bool*, float);
     void MagicCaster_DoExplosion(NiPoint3, void*, MagicItem*, EffectItem*, Context*, float, float);
-    bool CheckHealthDamageKill(MagicTarget*, MagicItem*);
+    bool MagicCaster_CheckWillKill(MagicTarget*, MagicItem*);
     void MagicCaster_ExplodeActor(Actor*, NiPoint3, EffectItem*, float);
     void MagicCaster_FireProjectile();
     void MagicCaster_FindTargets(float, Source*, bool, float, bool);
@@ -4522,16 +4526,16 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
     MagicItem* spellB = GetSpell();
     if (!spellB)
         return;
-    FUN_00818af0(4, DAT_0107acfc);
+    MagicCaster_SetState(4, DAT_0107acfc);
     Object* casterObjectSlot2 = GetCasterObject();
-    Object* casterActorSlot25 = FUN_00815410();
+    Object* casterActorSlot25 = MagicCaster_GetCasterAsActor();
     Target* target6 = 0;
     bool potion = spellB->GetSpellType() == 7;
     bool touchPotionSlot30 = potion && reinterpret_cast<MagicView*>(spellB)->CanBePoison();
     AlchemyItem* alchemy2 = potion ? dynamic_cast<AlchemyItem*>(spellB) : 0;
     if (reinterpret_cast<MagicView*>(spellB)->HasTouchEffect() || touchPotionSlot30)
     {
-        bool noTouch = apSource ? apSource->FUN_00401170() == 0x29 : false;
+        bool noTouch = apSource ? apSource->TESForm_GetFormType() == 0x29 : false;
         if (!noTouch && spellB->GetSpellType() == 6)
         {
             EnchantmentItem* enchantment = dynamic_cast<EnchantmentItem*>(spellB);
@@ -4545,12 +4549,12 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
             target6 = GetCurrentMagicTarget();
             if (target6 && !apSource && !noTouch && target6->GetObject())
             {
-                float reach = *DAT_011d1a90.Setting_Float_00403e20();
+                float reach = *fMagicDefaultTouchDistance.Setting_Float_2();
                 if (casterObjectSlot2->IsActor() &&
-                    (casterObjectSlot2 == DAT_011dea3c || !target6->GetObject()->IsActor() ||
+                    (casterObjectSlot2 == crt_pPlayer || !target6->GetObject()->IsActor() ||
                      target6->GetObject()->GetActorType() != 9))
                     reach = casterObjectSlot2->GetReach();
-                reach *= BSMAX_00404010(1.0f, casterObjectSlot2->TESObjectREFR_GetScale_00567400());
+                reach *= BSMAX_2(1.0f, casterObjectSlot2->TESObjectREFR_GetScale_2());
                 if (reach < CombatUtilities_GetDistanceBetweenFacingActors(casterObjectSlot2, target6->GetObject(), false))
                     target6 = 0;
             }
@@ -4570,9 +4574,9 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
     Context contextSlot12;
     contextSlot12.FUN_00470470();
     if (aTargetObject)
-        GatherTargetsInArea(castSpell9, true, *aTargetObject->GetPosition(), &contextSlot12);
-    else if (casterActorSlot25 && spellFormSlot1 && reinterpret_cast<SpellView*>(spellFormSlot1)->FUN_0040e210(0x80))
-        GatherTargetsInArea(castSpell9, true, *casterActorSlot25->GetPosition(), &contextSlot12);
+        MagicCaster_FindExplosionLOS(castSpell9, true, *aTargetObject->GetPosition(), &contextSlot12);
+    else if (casterActorSlot25 && spellFormSlot1 && reinterpret_cast<SpellView*>(spellFormSlot1)->SpellItem_IsFlagSet(0x80))
+        MagicCaster_FindExplosionLOS(castSpell9, true, *casterActorSlot25->GetPosition(), &contextSlot12);
     EffectList* cursorA = static_cast<EffectList*>(reinterpret_cast<MagicView*>(spellB));
     while (cursorA)
     {
@@ -4582,7 +4586,7 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
         if (effect)
         {
             ActiveEffect* active = CreateActiveEffect(spellB, effect, apSource);
-            EffectItem* activeEffect = (EffectItem*)active->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            EffectItem* activeEffect = (EffectItem*)active->TESForm_GetFormID();
             float _cost = reinterpret_cast<EffectSettings*>(activeEffect->GetEffectSetting())->FUN_00639b20();
             if (abLoadCast)
             {
@@ -4596,45 +4600,45 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
                     active->BaseProcess_SetLastTimeProcessed(1.0f);
                 else
                 {
-                    EffectSettings* _settings = (EffectSettings*)active->FUN_007df1d0();
+                    EffectSettings* _settings = (EffectSettings*)active->ActiveEffect_GetEffectSetting();
                     float magnitude = 0, _duration = 0;
-                    if (!_settings->IsFlagSet_00403e60(0x80) && !_settings->IsFlagSet_00403e60(0x100))
+                    if (!_settings->EffectSetting_IsFlagSet(0x80) && !_settings->EffectSetting_IsFlagSet(0x100))
                         GamePlayFormulas_CalculatePotionDurationMagnitude(&magnitude, &_duration, _cost, afEffectStrength, 6, 0, 0, 0, 0, 0);
-                    else if (!_settings->IsFlagSet_00403e60(0x80) && _settings->IsFlagSet_00403e60(0x100))
+                    else if (!_settings->EffectSetting_IsFlagSet(0x80) && _settings->EffectSetting_IsFlagSet(0x100))
                         GamePlayFormulas_CalculatePotionDuration(&_duration, _cost, afEffectStrength, 6, 0, 0, 0, 0, 0);
-                    else if (_settings->IsFlagSet_00403e60(0x80) && !_settings->IsFlagSet_00403e60(0x100))
-                        ComputeSettingAdjustedValue(&magnitude, _cost, afEffectStrength, 6, 0, 0, 0, 0, 0);
-                    _duration = FUN_004bd510(_duration, 1.0f);
-                    magnitude = FUN_004bd510(magnitude, 1.0f);
+                    else if (_settings->EffectSetting_IsFlagSet(0x80) && !_settings->EffectSetting_IsFlagSet(0x100))
+                        GamePlayFormulas_CalculatePotionMagnitude(&magnitude, _cost, afEffectStrength, 6, 0, 0, 0, 0, 0);
+                    _duration = BSRoundToNearest(_duration, 1.0f);
+                    magnitude = BSRoundToNearest(magnitude, 1.0f);
                     active->BaseProcess_SetLastTimeProcessed(_duration);
                     active->ActiveEffect_SetMagnitude(magnitude);
                 }
                 break;
             }
             case 0:
-                if (!abAdjustOnlyHostileEffectiveness || (abAdjustOnlyHostileEffectiveness && ((EffectItem*)active->GetHavokWorldObjectCountInSceneGraph_0084e3a0())->IsHostile()))
-                    active->FUN_00804bc0(Effectiveness(false, 0) * afEffectivenessMult);
+                if (!abAdjustOnlyHostileEffectiveness || (abAdjustOnlyHostileEffectiveness && ((EffectItem*)active->TESForm_GetFormID())->IsHostile()))
+                    active->ActiveEffect_AdjustEffectiveness(Effectiveness(false, 0) * afEffectivenessMult);
                 break;
             case 7: {
                 if (alchemy2 && alchemy2->AlchemyItem_IsFlagSet(4))
                 {
-                    float potency = casterActorSlot25->AttachSubObject() * afEffectivenessMult;
-                    if (casterActorSlot25->IsCharacter() && ((EffectItem*)active->GetHavokWorldObjectCountInSceneGraph_0084e3a0())->GetAffectedActorValue() == 16)
-                        FUN_005e58f0(12, casterActorSlot25, &potency);
-                    active->FUN_00804bc0(potency);
+                    float potency = casterActorSlot25->Actor_GetMedicineEffectivenessMultiplier() * afEffectivenessMult;
+                    if (casterActorSlot25->IsCharacter() && ((EffectItem*)active->TESForm_GetFormID())->GetAffectedActorValue() == 16)
+                        BGSEntryPoint_HandleEntryPoint(12, casterActorSlot25, &potency);
+                    active->ActiveEffect_AdjustEffectiveness(potency);
                 }
-                if (alchemy2 && alchemy2->AlchemyItem_IsFlagSet(2) && ((EffectItem*)active->GetHavokWorldObjectCountInSceneGraph_0084e3a0())->GetAffectedActorValue() != 54)
+                if (alchemy2 && alchemy2->AlchemyItem_IsFlagSet(2) && ((EffectItem*)active->TESForm_GetFormID())->GetAffectedActorValue() != 54)
                 {
                     float foodPower = casterActorSlot25->Actor_GetSurvivalEffectivenessMultiplier() * afEffectivenessMult;
-                    if (casterActorSlot25->IsCharacter() && ((EffectItem*)active->GetHavokWorldObjectCountInSceneGraph_0084e3a0())->GetAffectedActorValue() == 16)
-                        FUN_005e58f0(12, casterActorSlot25, &foodPower);
-                    active->FUN_00804bc0(foodPower);
+                    if (casterActorSlot25->IsCharacter() && ((EffectItem*)active->TESForm_GetFormID())->GetAffectedActorValue() == 16)
+                        BGSEntryPoint_HandleEntryPoint(12, casterActorSlot25, &foodPower);
+                    active->ActiveEffect_AdjustEffectiveness(foodPower);
                 }
-                else if (alchemy2 && alchemy2->AlchemyItem_IsFlagSet(2) && ((EffectItem*)active->GetHavokWorldObjectCountInSceneGraph_0084e3a0())->GetAffectedActorValue() == 54)
+                else if (alchemy2 && alchemy2->AlchemyItem_IsFlagSet(2) && ((EffectItem*)active->TESForm_GetFormID())->GetAffectedActorValue() == 54)
                 {
                     float modifier = 1.0f;
-                    FUN_005e58f0(44, casterActorSlot25, &modifier);
-                    active->FUN_00804bc0(afEffectivenessMult * modifier);
+                    BGSEntryPoint_HandleEntryPoint(44, casterActorSlot25, &modifier);
+                    active->ActiveEffect_AdjustEffectiveness(afEffectivenessMult * modifier);
                 }
                 break;
             }
@@ -4661,7 +4665,7 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
                 }
                 if (target6)
                 {
-                    if (FUN_00817940(target6, DAT_011f426c, spellB, active, false))
+                    if (MagicCaster_AddTarget(target6, DAT_011f426c, spellB, active, false))
                         didTarget2 = true;
                     if (effect->GetArea() > 0 && aTargetObject)
                     {
@@ -4673,7 +4677,7 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
                     }
                 }
                 else if (!touchPotionSlot30 && spellFormSlot1 &&
-                         reinterpret_cast<SpellView*>(spellFormSlot1)->FUN_0040e210(0x80) &&
+                         reinterpret_cast<SpellView*>(spellFormSlot1)->SpellItem_IsFlagSet(0x80) &&
                          effect->GetArea() > 0 && casterActorSlot25)
                 {
                     bool blockedCaster = false;
@@ -4691,9 +4695,9 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
         else
             cursorA = static_cast<EffectList*>(cursorA->FUN_00726070());
     }
-    MagicArt* artSlot15 = reinterpret_cast<MagicAccessor*>(spellB)->FUN_0040a300(false);
+    MagicArt* artSlot15 = reinterpret_cast<MagicAccessor*>(spellB)->MagicItem_GetAVEffect(false);
     EffectItem* areaEffect7 = reinterpret_cast<MagicView*>(spellB)->GetCostliestEffect(1, true);
-    bool specialSlot29 = spellFormSlot1 && reinterpret_cast<SpellView*>(spellFormSlot1)->FUN_0040e210(0x80);
+    bool specialSlot29 = spellFormSlot1 && reinterpret_cast<SpellView*>(spellFormSlot1)->SpellItem_IsFlagSet(0x80);
     Object* areaTarget3 =
         aTargetObject ? aTargetObject : ((casterActorSlot25 && specialSlot29) ? casterActorSlot25 : 0);
     if (areaTarget3)
@@ -4707,27 +4711,27 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
             MagicCaster_DoExplosion(position, areaTarget3->FUN_008d6f30(), spellB, areaEffect7, &contextSlot12, 1.0f, 1.0f);
             if (artSlot15 && artSlot15->model.FUN_0048cee0())
             {
-                NiPoint3 direction(-NiSin_005c53d0(-areaTarget3->FUN_00430830()->x),
-                                NiCos(-areaTarget3->FUN_00430830()->x), 0);
+                NiPoint3 direction(-NiSin_005c53d0(-areaTarget3->TESObjectREFR_GetAngleOnReference()->x),
+                                NiCos(-areaTarget3->TESObjectREFR_GetAngleOnReference()->x), 0);
                 ModelInstance* instance2 =
                     BSTempEffectParticle_Spawn(areaTarget3->FUN_008d6f30(), 1.0f, artSlot15->model.GetModelFilePath(), direction,
                                  position, 1.0f, 7, 0);
                 instance2->PlaySequence(DAT_0102054c);
-                if (instance2->FUN_00490e40())
+                if (instance2->AnimIdle_GetSequence())
                 {
-                    float areaScale = areaEffect7->GetArea() * *DAT_011d1bbc.Setting_Float_00403e20();
-                    if (areaScale > *DAT_011d1acc.Setting_Float_00403e20())
-                        areaScale = *DAT_011d1acc.Setting_Float_00403e20();
-                    else if (areaScale < *DAT_011d15a4.Setting_Float_00403e20())
-                        areaScale = *DAT_011d15a4.Setting_Float_00403e20();
-                    instance2->FUN_00490e40()->NiAVObject_SetScale(areaScale);
+                    float areaScale = areaEffect7->GetArea() * *fMagicAreaScale.Setting_Float_2();
+                    if (areaScale > *fMagicAreaScaleMax.Setting_Float_2())
+                        areaScale = *fMagicAreaScaleMax.Setting_Float_2();
+                    else if (areaScale < *fMagicAreaScaleMin.Setting_Float_2())
+                        areaScale = *fMagicAreaScaleMin.Setting_Float_2();
+                    instance2->AnimIdle_GetSequence()->NiAVObject_SetScale(areaScale);
                 }
             }
         }
-        else if (areaTarget3->IsActor() && aTouchEffect && aTouchEffect->GetEffectSetting()->IsFlagSet_00403e60(0x20000000))
+        else if (areaTarget3->IsActor() && aTouchEffect && aTouchEffect->GetEffectSetting()->EffectSetting_IsFlagSet(0x20000000))
         {
             Actor* actor = reinterpret_cast<Actor*>(areaTarget3);
-            if (CheckHealthDamageKill(static_cast<MagicTarget*>(actor), spellB))
+            if (MagicCaster_CheckWillKill(static_cast<MagicTarget*>(actor), spellB))
                 MagicCaster_ExplodeActor(actor, position, aTouchEffect, aTouchEffect->GetRawCost());
         }
     }
@@ -4737,10 +4741,10 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
     else if (didTarget2 && casterActorSlot25 && (spellB->GetSpellType() == 0 || spellB->GetSpellType() == 5))
         casterActorSlot25->UseSkill(reinterpret_cast<MagicView*>(spellB)->EffectItemList_GetAssociatedSkill(true), 0);
     if (releaseModel && artSlot15 && artSlot15->model.FUN_0048cee0() > 0)
-        DAT_011c3b3c->ModelLoader_ReleaseModel(artSlot15->model.GetModelFilePath(), false, 1);
+        pModelLoader->ModelLoader_ReleaseModel(artSlot15->model.GetModelFilePath(), false, 1);
     SetSpell(0);
     SetMagicTarget(0);
-    FUN_00818af0(0, 0);
+    MagicCaster_SetState(0, 0);
     if (potion && casterActorSlot25)
     {
         AlchemyItem* consumed = dynamic_cast<AlchemyItem*>(spellB);
@@ -4776,9 +4780,9 @@ struct MassVec
 };
 
 
-extern Setting originalRuntimeFloatSetting1112;
-extern Setting originalRuntimeFloatSetting1131;
-extern Setting originalRuntimeFloatSetting1136;
+extern Setting fMagicUnitsPerFoot; // src: XBOX_RETAIL_PDB 0x83019720 (old: originalRuntimeFloatSetting1112)
+extern Setting fMagicExplosionPowerMax; // src: XBOX_RETAIL_PDB 0x83019870 (old: originalRuntimeFloatSetting1131)
+extern Setting fMagicExplosionClutterMult; // src: XBOX_RETAIL_PDB 0x830198b8 (old: originalRuntimeFloatSetting1136)
 extern const double _gModifierZero;
 
 float CalcForce(int a, int b, float dist, int c, int d, float e);
@@ -4800,13 +4804,13 @@ void Pusher::MagicCaster_ExplodeRigidBody(PushRef* apRigidBody, NiPoint3 aSource
     GetRefPosition(&pos, apRigidBody->GetNode());
     NiPoint3 vDirection = pos - aSourceLoc;
     float dist = vDirection.FUN_00457910();
-    float force = CalcForce((int)afSpellCost, (int)((double)apDominantEffect->GetArea() * *originalRuntimeFloatSetting1112.Float()),
+    float force = CalcForce((int)afSpellCost, (int)((double)apDominantEffect->GetArea() * *fMagicUnitsPerFoot.Float()),
                             dist, 0, 0, 0.0f);
     if (force > _gModifierZero)
     {
-        if (force > *originalRuntimeFloatSetting1131.Float())
-            force = *originalRuntimeFloatSetting1131.Float();
-        force = force * *originalRuntimeFloatSetting1136.Float();
+        if (force > *fMagicExplosionPowerMax.Float())
+            force = *fMagicExplosionPowerMax.Float();
+        force = force * *fMagicExplosionClutterMult.Float();
         vDirection[2u] += 0.5;
         NiPoint3 vImpulse = vDirection * force;
         hkVector4 v;

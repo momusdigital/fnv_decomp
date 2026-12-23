@@ -91,8 +91,8 @@ void __thiscall AbsorbEffect::FinishInitLoadGame(Actor* apActor)
 }
 
 // @fnv 0x0082a650
-// src: XBOX_PDB 0x0082a650
-void AbsorbEffect::CopyData_0082a650(ActiveEffect* apDestination)
+// src: XBOX_RETAIL_PDB 0x825c1d58 (was XBOX_PDB)
+void AbsorbEffect::TelekinesisEffect_CopyData(ActiveEffect* apDestination)
 {
     ValueModifierEffect::CopyData(apDestination);
 }
@@ -107,12 +107,12 @@ void EffectSerialization::LoadGame(Actor* apActor)
 
 void __cdecl _Deallocate(void* p);
 
-// Calls FUN_00802e20 on this, frees this when flags has bit 0 set, and returns this.
+// Calls AbsorbEffect_Destructor on this, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x00802df0
 // pdb: AbsorbEffect::`scalar deleting destructor' | AbsorbEffect.obj | retail, vtable slot, high
 void* __thiscall AbsorbEffect::Destroy(unsigned int flags)
 {
-    this->FUN_00802e20();
+    this->AbsorbEffect_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -214,9 +214,10 @@ ActiveEffect* AbsorbEffect::Copy()
 }
 
 // @fnv 0x00802ff0
+// src: XBOX_RETAIL_PDB 0x825bb460
 // pdb: AbsorbEffect::Instantiate | AbsorbEffect.obj | retail, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-AbsorbEffect* __cdecl CreateAbsorbRecord(MagicCaster* apCaster, MagicItem* apItem, EffectItem* apEffect)
+AbsorbEffect* __cdecl AbsorbEffect_Instantiate(MagicCaster* apCaster, MagicItem* apItem, EffectItem* apEffect)
 {
     return new AbsorbEffect(apCaster, apItem, apEffect);
 }
@@ -402,7 +403,7 @@ struct BoltActorStandIn
     BoltAVOwner kAVOwner;
 
     float TESObjectREFR_GetDistanceFromReference(BoltActorStandIn* pkOther, bool abDisabled, bool bSameSpace);
-    BoltProcessStandIn* FUN_008d8520();
+    BoltProcessStandIn* BSShaderNoLightingProperty_GetBaseTexture();
 };
 
 struct BoltProcessStandIn
@@ -731,7 +732,7 @@ struct BoltProcessStandIn
     virtual BoltLOSData* GetLOS(BoltActorStandIn* pkTarget, int iUnk);
 };
 
-extern Setting g_s_011d1aa8;
+extern Setting fMagicAbsorbDistanceReachMult; // src: XBOX_RETAIL_PDB 0x83019834 (old: g_s_011d1aa8)
 float __cdecl CombatFormulas_CalcWeaponReach(float afReachMultiplier);
 
 // @fnv 0x00803120
@@ -745,25 +746,25 @@ void AbsorbEffect::Update(float afSecondsElapsed)
                                    ? (BoltActorStandIn*)((EffectCasterAccess*)this)->GetCaster()->GetCasterActor()
                                    : 0;
     BoltActorStandIn* pkTarget = ActiveEffect::FUN_0059bb30()
-                                   ? (BoltActorStandIn*)ActiveEffect::FUN_0059bb30()->FUN_00822b40()
+                                   ? (BoltActorStandIn*)ActiveEffect::FUN_0059bb30()->MagicTarget_GetTargetAsActor()
                                    : 0;
     if (!pEffect->GetEffectSetting()->IsFlagSet(2) && fDuration > 0.0)
     {
         int iAV = GetActorValue();
         if (pkTarget && pkTarget->kAVOwner.GetActorValueInt(GetActorValue()) <= 0.0)
             Dispel(false);
-        if (!FUN_00705cf0())
+        if (!InterfaceManager_GetInventoryPageNumber())
             ApplyActorValueModifier((Actor*)pkCaster, -GetFloatAtOffset1C() * afSecondsElapsed, ActorValue::ActorValue__Index_VALUE_NONE);
     }
-    if (!FUN_00705cf0() && pkTarget && pkTarget->Get3D() && !pkTarget->IsDead(false) && pkCaster && pkCaster->Get3D() &&
+    if (!InterfaceManager_GetInventoryPageNumber() && pkTarget && pkTarget->Get3D() && !pkTarget->IsDead(false) && pkCaster && pkCaster->Get3D() &&
         !pkCaster->IsDead(false))
     {
         float fDist = pkCaster->TESObjectREFR_GetDistanceFromReference(pkTarget, false, false);
-        if (fDist > CombatFormulas_CalcWeaponReach(*g_s_011d1aa8.Setting_Float_00403e20()))
+        if (fDist > CombatFormulas_CalcWeaponReach(*fMagicAbsorbDistanceReachMult.Setting_Float_2()))
             Dispel(false);
-        else if (pkCaster->FUN_008d8520())
+        else if (pkCaster->BSShaderNoLightingProperty_GetBaseTexture())
         {
-            BoltLOSData* pkLOS = pkCaster->FUN_008d8520()->GetLOS(pkTarget, 0);
+            BoltLOSData* pkLOS = pkCaster->BSShaderNoLightingProperty_GetBaseTexture()->GetLOS(pkTarget, 0);
             if (pkLOS && !pkLOS->bHasLOS)
                 Dispel(false);
         }
@@ -772,8 +773,8 @@ void AbsorbEffect::Update(float afSecondsElapsed)
     {
         Dispel(false);
     }
-    if (!FUN_00705cf0())
-        Update3D_00803b70(afSecondsElapsed);
+    if (!InterfaceManager_GetInventoryPageNumber())
+        Update3D(afSecondsElapsed);
 }
 
 // @fnv 0x008033b0
@@ -844,20 +845,20 @@ template <class T> struct BoltPtr
 const char* __cdecl BSXFlags_Tag();
 BoltGeometry* __cdecl BoltShader_Start(NiNode* pkNode, int iFlag);
 
-extern Setting g_s_011d1710;
-extern Setting g_s_011d1c88;
-extern Setting g_s_011d1af0;
-extern Setting g_s_011d1d3c;
-extern Setting g_s_011d1ac0;
-extern Setting g_s_011d1ab4;
-extern Setting g_s_011d1680;
-extern Setting g_s_011d1c64;
-extern Setting g_s_011d18b4;
-extern Setting g_s_011d1570;
-extern Setting g_s_011d1c94;
-extern Setting g_s_011d1818;
+extern Setting fAbsorbBoltsRadius; // src: XBOX_RETAIL_PDB 0x83019d8c (old: g_s_011d1710)
+extern Setting fAbsorbBoltsRadiusStrength; // src: XBOX_RETAIL_PDB 0x83019d98 (old: g_s_011d1c88)
+extern Setting fAbsorbSegmentLength; // src: XBOX_RETAIL_PDB 0x83019e34 (old: g_s_011d1af0)
+extern Setting fAbsorbSegmentVariance; // src: XBOX_RETAIL_PDB 0x83019da4 (old: g_s_011d1d3c)
+extern Setting fAbsorbTortuosityVariance; // src: XBOX_RETAIL_PDB 0x83019db0 (old: g_s_011d1ac0)
+extern Setting fAbsorbBoltSmallWidth; // src: XBOX_RETAIL_PDB 0x83019dbc (old: g_s_011d1ab4)
+extern Setting fAbsorbBoltGrowWidth; // src: XBOX_RETAIL_PDB 0x83019dc8 (old: g_s_011d1680)
+extern Setting iAbsorbNumBolts; // src: XBOX_RETAIL_PDB 0x83019dd4 (old: g_s_011d1c64)
+extern Setting fAbsorbCoreColorB; // src: XBOX_RETAIL_PDB 0x83019df8 (old: g_s_011d18b4)
+extern Setting fAbsorbCoreColorG; // src: XBOX_RETAIL_PDB 0x83019dec (old: g_s_011d1570)
+extern Setting fAbsorbCoreColorR; // src: XBOX_RETAIL_PDB 0x83019de0 (old: g_s_011d1c94)
+extern Setting fAbsorbGlowColorB; // src: XBOX_RETAIL_PDB 0x83019e1c (old: g_s_011d1818)
 extern Setting g_s_011d1830;
-extern Setting g_s_011d16a4;
+extern Setting fAbsorbGlowColorR; // src: XBOX_RETAIL_PDB 0x83019e04 (old: g_s_011d16a4)
 
 // The shared lookup virtual occupies 0x9c; this call site requires 0x8c.
 struct BoltNodeLookup
@@ -906,12 +907,12 @@ struct BoltModelInfo
 };
 struct BoltRoot
 {
-    BoltModelInfo* GetControllerManager_00496940();
+    BoltModelInfo* Animation_GetControllerManager();
 };
 
 struct BoltAttachSource
 {
-    NiNode* FUN_005497a0();
+    NiNode* TESObjectCELL_DynamicNode();
 };
 
 struct BoltActor
@@ -1057,7 +1058,7 @@ using namespace fnv_008034c0;
 void AbsorbEffect::Start3D()
 {
     spBoltNode = new NiNode(0);
-    BoltExtraData* pkDataZ = reinterpret_cast<BoltExtraData*>(((NiAVObject*)spBoltNode)->FUN_00a5bdd0(*reinterpret_cast<const NiFixedString*>(BSXFlags_Tag())));
+    BoltExtraData* pkDataZ = reinterpret_cast<BoltExtraData*>(((NiAVObject*)spBoltNode)->NiObjectNET_GetExtraData(*reinterpret_cast<const NiFixedString*>(BSXFlags_Tag())));
     if (!pkDataZ)
     {
         pkDataZ = new BoltExtraData;
@@ -1075,7 +1076,7 @@ void AbsorbEffect::Start3D()
     BoltRoot* pkRootRes;
     if (pkAY && pkBOut)
     {
-        pkAttachTmp = pkAY->FUN_008d6f30()->FUN_005497a0();
+        pkAttachTmp = pkAY->FUN_008d6f30()->TESObjectCELL_DynamicNode();
         pkAttachTmp->AttachChildInAvailableSlot(static_cast<NiAVObject*>(spBoltNode), true);
         spBoltProperty = 0;
         spBoltProperty = (NiAVObject*)BoltShader_Start((NiNode*)(NiAVObject*)spBoltNode, 1);
@@ -1084,7 +1085,7 @@ void AbsorbEffect::Start3D()
         if (pkRootRes)
         {
             spSource =
-                pkRootRes->GetControllerManager_00496940()->GetStringAtOffset()->GetObjectByName(NiFixedString(s_szSpine1));
+                pkRootRes->Animation_GetControllerManager()->GetStringAtOffset()->GetObjectByName(NiFixedString(s_szSpine1));
             if (reinterpret_cast<const BoltPtr<NiAVObject>&>(spSource).FUN_00822510(0))
                 spSource = pkAY->Get3D();
         }
@@ -1092,25 +1093,25 @@ void AbsorbEffect::Start3D()
         if (pkRootRes)
         {
             spTarget =
-                pkRootRes->GetControllerManager_00496940()->GetStringAtOffset()->GetObjectByName(NiFixedString(s_szSpine1));
+                pkRootRes->Animation_GetControllerManager()->GetStringAtOffset()->GetObjectByName(NiFixedString(s_szSpine1));
             if (reinterpret_cast<const BoltPtr<NiAVObject>&>(spTarget).FUN_00822510(0))
                 spTarget = pkBOut->Get3D();
         }
 
         if ((BoltGeometry*)(NiAVObject*)spBoltProperty)
         {
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetBoltsRadius(*g_s_011d1710.Setting_Float_00403e20());
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->FUN_00507780(*g_s_011d1c88.Setting_Float_00403e20());
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetSegmentLength(*g_s_011d1af0.Setting_Float_00403e20());
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetSegmentVariance(*g_s_011d1d3c.Setting_Float_00403e20());
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetSubSegmentVariance(*g_s_011d1ac0.Setting_Float_00403e20());
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->SetBoltSmallWidth(*g_s_011d1ab4.Setting_Float_00403e20());
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->SetBoltGrowWidth(*g_s_011d1680.Setting_Float_00403e20());
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetNumBolts(*g_s_011d1c64.Setting_Int());
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->SetArg(NiColorA(*g_s_011d1c94.Setting_Float_00403e20(), *g_s_011d1570.Setting_Float_00403e20(),
-                                                            *g_s_011d18b4.Setting_Float_00403e20(), 1.0f));
-            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->SetData(NiColorA(*g_s_011d16a4.Setting_Float_00403e20(), *g_s_011d1830.Setting_Float_00403e20(),
-                                                             *g_s_011d1818.Setting_Float_00403e20(), 1.0f));
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetBoltsRadius(*fAbsorbBoltsRadius.Setting_Float_2());
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->FUN_00507780(*fAbsorbBoltsRadiusStrength.Setting_Float_2());
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetSegmentLength(*fAbsorbSegmentLength.Setting_Float_2());
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetSegmentVariance(*fAbsorbSegmentVariance.Setting_Float_2());
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetSubSegmentVariance(*fAbsorbTortuosityVariance.Setting_Float_2());
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->SetBoltSmallWidth(*fAbsorbBoltSmallWidth.Setting_Float_2());
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->SetBoltGrowWidth(*fAbsorbBoltGrowWidth.Setting_Float_2());
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetNumBolts(*iAbsorbNumBolts.Setting_Int());
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->SetArg(NiColorA(*fAbsorbCoreColorR.Setting_Float_2(), *fAbsorbCoreColorG.Setting_Float_2(),
+                                                            *fAbsorbCoreColorB.Setting_Float_2(), 1.0f));
+            ((BoltGeometry*)(NiAVObject*)spBoltProperty)->SetData(NiColorA(*fAbsorbGlowColorR.Setting_Float_2(), *g_s_011d1830.Setting_Float_2(),
+                                                             *fAbsorbGlowColorB.Setting_Float_2(), 1.0f));
             ((BoltGeometry*)(NiAVObject*)spBoltProperty)->SetByteAtOffset175(0);
             ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_SetStartFromPoint(1);
             ((BoltGeometry*)(NiAVObject*)spBoltProperty)->BoltShaderProperty_InitSegmentData();
@@ -1118,7 +1119,7 @@ void AbsorbEffect::Start3D()
     }
 }
 
-struct FUN_006815c0
+struct NiPoint3_View // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_006815c0)
 {
     float m0;
     float m1;
@@ -1129,40 +1130,40 @@ struct FUN_006815c0
     float m6;
     float m7;
     float m8;
-    FUN_006815c0();
-    void FUN_00a59780(float fZAngle, float fYAngle, float fXAngle);
+    NiPoint3_View();
+    void NiMatrix3_FromEulerAnglesZYX(float fZAngle, float fYAngle, float fXAngle);
 };
 
-struct S_00803b70_O58
+struct BoltShaderProperty_View11 // src: XBOX_RETAIL_PDB 0x828e66e8 (old: S_00803b70_O58)
 {
     void AddValue(float a, float b, float c);
 };
 
-extern Setting DAT_011d1c10;
+extern Setting fAbsorbMoveSpeed; // src: XBOX_RETAIL_PDB 0x83019e28 (old: DAT_011d1c10)
 extern NiPoint3 DAT_011f426c;
-extern unsigned char DAT_011db9f4;
+extern unsigned char bskip; // src: XBOX_RETAIL_PDB 0x83074c1c (old: DAT_011db9f4)
 float __cdecl NiATan2(float fNumerator, float fDenominator);
 
 // @fnv 0x00803b70
-// src: XBOX_PDB 0x00803b70
+// src: XBOX_RETAIL_PDB 0x825bb9f8 (was XBOX_PDB)
 // pdb: AbsorbEffect::Update3D | AbsorbEffect.obj | retail, object-file run extension, low
 // pdb params: afDelta
 // pdb locals: fz, sourceLoc, toTarget, rot, fxy
-void AbsorbEffect::Update3D_00803b70(float value)
+void AbsorbEffect::Update3D(float value)
 {
-    if (((NiAVObject*)spSource) && ((NiAVObject*)spTarget) && ((NiAVObject*)spBoltNode) && ((NiAVObject*)spBoltProperty) && !DAT_011db9f4)
+    if (((NiAVObject*)spSource) && ((NiAVObject*)spTarget) && ((NiAVObject*)spBoltNode) && ((NiAVObject*)spBoltProperty) && !bskip)
     {
         NiPoint3 v7 = DAT_011f426c;
         v7 = ((NiAVObject*)spSource)->NiAVObject_GetWorldTranslate();
         ((NiAVObject*)spBoltNode)->NiAVObject_SetTranslate(&v7);
         NiPoint3 r = ((NiAVObject*)spTarget)->NiAVObject_GetWorldTranslate().SubtractIntoVector(v7);
-        FUN_006815c0 mat;
+        NiPoint3_View mat;
         float t = r.z;
         r.z = 0.0f;
         float fPlanarLen = r.FUN_00457990();
-        mat.FUN_00a59780(NiATan2(r.x, r.y), 0.0f, -NiATan2(t, fPlanarLen));
-        ((NiAVObject*)spBoltNode)->SetRotate_0043fa80(reinterpret_cast<const void*>(&mat));
+        mat.NiMatrix3_FromEulerAnglesZYX(NiATan2(r.x, r.y), 0.0f, -NiATan2(t, fPlanarLen));
+        ((NiAVObject*)spBoltNode)->NiAVObject_SetRotate(reinterpret_cast<const void*>(&mat));
         // The original call to Setting's 0x00403e20 accessor passes an unused zero argument.
-        ((S_00803b70_O58*)(NiAVObject*)spBoltProperty)->AddValue(value, r.FUN_00457990(), *(DAT_011d1c10.*reinterpret_cast<float* (Setting::*)(int)>(&Setting::Setting_Float_00403e20))(0));
+        ((BoltShaderProperty_View11*)(NiAVObject*)spBoltProperty)->AddValue(value, r.FUN_00457990(), *(fAbsorbMoveSpeed.*reinterpret_cast<float* (Setting::*)(int)>(&Setting::Setting_Float_2))(0));
     }
 }

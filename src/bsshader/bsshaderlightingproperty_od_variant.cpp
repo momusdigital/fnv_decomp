@@ -6,15 +6,15 @@
 
 struct FUN_0076a3d0_Class
 {
-    void __thiscall FUN_00700270(int);
-    void __thiscall ForwardCall_0076a3d0(int);
+    void __thiscall BSStringT_OperatorNotEquals_2(int);
+    void __thiscall AnimatingText_OperatorNotEquals(int);
 };
 
 // @fnv 0x0076a3d0
-// src: GUESS 0x0076a3d0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82a35c48
 // pdb: AnimatingText::operator!= | HackingMenu.obj | debug, object-file gap fill, medium
 // pdb params: apString
-void __thiscall FUN_0076a3d0_Class::ForwardCall_0076a3d0(int a)
+void __thiscall FUN_0076a3d0_Class::AnimatingText_OperatorNotEquals(int a)
 {
-    FUN_00700270(a);
+    BSStringT_OperatorNotEquals_2(a);
 }

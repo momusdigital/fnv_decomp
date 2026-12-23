@@ -42,7 +42,7 @@ public:
     unsigned short __thiscall TESCaravanCard_GetSaveSize(unsigned int aiFlags);
     void __thiscall TESCaravanCard_SaveGame(unsigned int aiFlags);
     void __thiscall TESCaravanCard_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags);
-    void SaveGame_005f5780(BGSSaveFormBuffer* apSaveGameBuffer);
+    void TESChallenge_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
     void SetFormOne(TESForm* form);
     void SetFormTwo(TESForm* form);
     TESForm* GetFormOne();
@@ -68,7 +68,7 @@ public:
     bool TESQuestStageItem_GetEndQuest();
     TESQuest* EffectSetting_GetLight();
     void RemoveRecurringFromChallenge(bool b);
-    void IncrementProgress_005f60e0(int amount);
+    void TESChallenge_IncrementProgress(int amount);
 
     ChallengeData data;
     union

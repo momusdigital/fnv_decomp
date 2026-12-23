@@ -113,7 +113,7 @@ void NiD3DShaderProgramFactory__SDMInit()
 }
 
 extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-void __cdecl UpdateFields_00e93e00();
+void __cdecl NiD3DShaderProgramFactory_Destructor();
 
 struct FUN_00e93f30_shell
 {
@@ -124,7 +124,7 @@ struct FUN_00e93f30_shell
 void* __thiscall FUN_00e93f30_shell::DestroyShaderProgramFactory(unsigned int flags)
 {
     NiD3DShaderProgramFactory* self = (NiD3DShaderProgramFactory*)this;
-    UpdateFields_00e93e00();
+    NiD3DShaderProgramFactory_Destructor();
     if (flags & 1)
     {
         __Dummy_00b6fef0(self, 0x1c);
@@ -168,7 +168,7 @@ extern P03MM g_memoryManager;
 extern "C" void* __cdecl _NiMalloc(unsigned int size);
 extern "C" void* __cdecl _fnv_zlib_memset(void* dst, int value, unsigned int size);
 extern int DAT_010f0eb0;
-extern int DAT_010f0f50;
+extern int NiTStringPointerMap_vftable_3; // src: EXE 0x010f0f50 (old: DAT_010f0f50)
 
 // @fnv 0x00e93d80
 // pdb: NiD3DShaderProgramFactory::CreateShaderCreatorMap | NiD3DShaderProgramFactory.obj | retail, object-file run extension, low
@@ -184,7 +184,7 @@ void CreateCreatorMap()
         p[2] = (int)data;
         _fnv_zlib_memset((void*)data, 0, 4 * p[1]);
         *(char*)(p + 4) = 1;
-        p[0] = (int)&DAT_010f0f50;
+        p[0] = (int)&NiTStringPointerMap_vftable_3;
         NiD3DShaderProgramFactory_ms_pkShaderCreators = (CreatorMap*)p;
     }
     else
@@ -228,7 +228,7 @@ ShaderBufferRecord* ShaderFactoryCacheView::NiD3DShaderProgramFactory_GetVertexS
     return m_pVertexShaderMap->GetAt(pcShaderName, pkVertexShader) ? pkVertexShader : 0;
 }
 
-struct FUN_00e93820_shell
+struct NiD3DShaderProgramFactory_View2 // src: XBOX_RETAIL_PDB 0x827da8d8 (old: FUN_00e93820_shell)
 {
     int m_auiShapeKeys[6];
     NiTStringTemplateMap<NiTPointerMap<char const*, NiShader*>, NiShader*>* m_map;
@@ -238,17 +238,17 @@ struct FUN_00e93820_shell
 // @fnv 0x00e93820
 // pdb: NiD3DShaderProgramFactory::InsertPixelShaderIntoMap | NiD3DShaderProgramFactory.obj | retail, call graph, medium
 // pdb params: pkShader
-void FUN_00e93820_shell::RegisterShader(NiD3DPixelShader* apShader)
+void NiD3DShaderProgramFactory_View2::RegisterShader(NiD3DPixelShader* apShader)
 {
     if (apShader && m_map)
         m_map->SetAt(apShader->GetName(), (NiShader*)apShader);
 }
 
-struct Dealloc_00e93ab0
+struct MemoryManager_View26 // src: XBOX_RETAIL_PDB 0x82219368 (old: Dealloc_00e93ab0)
 {
     void __thiscall _DeallocateAlias(void* apMem);
 };
-struct Owner_00e93ab0
+struct NiTStringPointerMap_View // src: XBOX_RETAIL_PDB 0x827dad08 (old: Owner_00e93ab0)
 {
     void __thiscall FUN_00e93540();
     void* __thiscall DestroyIfFlagged(unsigned int);
@@ -256,11 +256,11 @@ struct Owner_00e93ab0
 // @fnv 0x00e93ab0
 // pdb: NiTStringPointerMap<NiD3DShaderProgramCreator *>::`scalar deleting destructor' | NiD3DShaderProgramFactory.obj | retail, object-file gap fill, high
 // pdb params: this
-void* __thiscall Owner_00e93ab0::DestroyIfFlagged(unsigned int flags)
+void* __thiscall NiTStringPointerMap_View::DestroyIfFlagged(unsigned int flags)
 {
     FUN_00e93540();
     if (flags & 1)
-        ((Dealloc_00e93ab0*)&g_memoryManager)->_DeallocateAlias(this);
+        ((MemoryManager_View26*)&g_memoryManager)->_DeallocateAlias(this);
     return this;
 }
 
@@ -300,7 +300,7 @@ struct ShaderArg
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -310,7 +310,7 @@ struct ShaderArg
     virtual void vf19();
     virtual const char* GetKey();
 };
-struct FUN_00e937f0_shell
+struct NiD3DShaderProgramFactory_View // src: XBOX_RETAIL_PDB 0x827da868 (old: FUN_00e937f0_shell)
 {
     int m_auiShapeKeys[5];
     NiTStringTemplateMap<NiTPointerMap<char const*, NiShader*>, NiShader*>* m_pTaskMap;
@@ -320,7 +320,7 @@ struct FUN_00e937f0_shell
 // @fnv 0x00e937f0
 // pdb: NiD3DShaderProgramFactory::InsertVertexShaderIntoMap | NiD3DShaderProgramFactory.obj | retail, call graph, medium
 // pdb params: pkShader
-void __thiscall FUN_00e937f0_shell::AddShader(ShaderArg* pkShader)
+void __thiscall NiD3DShaderProgramFactory_View::AddShader(ShaderArg* pkShader)
 {
     if (pkShader && m_pTaskMap)
         m_pTaskMap->SetAt(pkShader->GetKey(), (NiShader*)pkShader);
@@ -364,7 +364,7 @@ extern "C" int __cdecl strcmp(const char*, const char*);
 extern "C" unsigned int __cdecl strlen(const char*);
 int strcpy_s(char* dst, unsigned int size, const char* src);
 void* NiMalloc(unsigned int size);
-extern "C" int __cdecl FUN_00aa1360(const char* s1, const char* s2);
+extern "C" int __cdecl NiStricmp_2(const char* s1, const char* s2);
 typedef NiTListItem<char* > DirNode;
 struct NodePoolView
 {
@@ -424,7 +424,7 @@ void ProgFactoryDirs::NiD3DShaderProgramFactory_AddProgramDirectory(const char* 
     while (pos)
     {
         char* e = m_kDirs.GetNext(pos);
-        if (e && FUN_00aa1360(e, acDir) == 0)
+        if (e && NiStricmp_2(e, acDir) == 0)
             return;
     }
     unsigned int len = strlen(acDir) + 1;
@@ -507,9 +507,9 @@ void __thiscall ShaderFactoryDirectoryView::NiD3DShaderProgramFactory_RemoveProg
 }
 }  // namespace fnv_00e93bb0
 
-extern int DAT_010f0f70;
-extern int DAT_0101dce4;
-extern int DAT_011f4400;
+extern int NiD3DShaderProgramFactory_vftable; // src: EXE 0x010f0f70 (old: DAT_010f0f70)
+extern int NiRefObject_vftable; // src: EXE 0x0101dce4 (old: DAT_0101dce4)
+extern int NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 extern int(__stdcall* DAT_00fdf1c4)(void*);
 
 struct ShaderProgramStandIn_00e93e00
@@ -518,7 +518,7 @@ struct ShaderProgramStandIn_00e93e00
     void __thiscall NiTPointerMap_RemoveAll_00b601a0();
 };
 
-struct FUN_00e93cc0_Obj
+struct NiD3DShaderProgramFactory_View4 // src: XBOX_RETAIL_PDB 0x827dafa8 (old: FUN_00e93cc0_Obj)
 {
     virtual void vf00();
     void __thiscall NiD3DShaderProgramFactory_RemoveAllProgramDirectories();
@@ -531,7 +531,7 @@ struct FUN_00b71300_Obj
     void __thiscall FUN_00b71300();
 };
 
-struct FUN_00e93e00_Obj : public FUN_00e93cc0_Obj
+struct NiD3DShaderProgramFactory_View5 : public NiD3DShaderProgramFactory_View4 // src: XBOX_RETAIL_PDB 0x827db098 (old: FUN_00e93e00_Obj)
 {
     int unk04;
     FUN_00b71300_Obj unk08;
@@ -539,14 +539,14 @@ struct FUN_00e93e00_Obj : public FUN_00e93cc0_Obj
     ShaderProgramStandIn_00e93e00* unk14;
     ShaderProgramStandIn_00e93e00* unk18;
 
-    void __thiscall UpdateFields_00e93e00();
+    void __thiscall NiD3DShaderProgramFactory_Destructor();
 };
 
 // @fnv 0x00e93e00
-// src: GUESS 0x00e93e00 (confidence: low)
-void FUN_00e93e00_Obj::UpdateFields_00e93e00()
+// src: XBOX_RETAIL_PDB 0x827db098
+void NiD3DShaderProgramFactory_View5::NiD3DShaderProgramFactory_Destructor()
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010f0f70);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&NiD3DShaderProgramFactory_vftable);
 
     if (unk14 != 0)
         unk14->NiTPointerMap_RemoveAll_00b601a0();
@@ -563,8 +563,8 @@ void FUN_00e93e00_Obj::UpdateFields_00e93e00()
     NiD3DShaderProgramFactory_RemoveAllProgramDirectories();
     unk08.FUN_00b71300();
 
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_0101dce4);
-    DAT_00fdf1c4(&DAT_011f4400);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&NiRefObject_vftable);
+    DAT_00fdf1c4(&NiRefObject_ms_uiObjects);
 }
 
 // The creator map at DAT_0126fa14 (an NiTStringPointerMap) seen through the members 0x00e93260 uses.
@@ -638,7 +638,7 @@ void* __cdecl NiD3DShaderProgramFactory_CreatePixelShaderFromBuffer(void* pvBuff
                                                             void*, void*, void*);
     NiD3DPixelShader* pkShader =
         (*reinterpret_cast<CreatePixelShader**>(pkLibrary))[6](pkLibrary, pvBuffer, uiBufferSize, pcShaderName, pcEntryPoint, pcShaderTarget, bRecoverable);
-    reinterpret_cast<FUN_00e93820_shell*>(NiD3DShaderProgramFactory_ms_pkFactory)->RegisterShader(pkShader);
+    reinterpret_cast<NiD3DShaderProgramFactory_View2*>(NiD3DShaderProgramFactory_ms_pkFactory)->RegisterShader(pkShader);
     return pkShader;
 }
 
@@ -648,7 +648,7 @@ extern "C" void* __cdecl MemSet_00e93ad0(void* dst, int value, unsigned int size
 inline NiRefObject::NiRefObject()
 {
     m_uiRefCount = 0;
-    InterlockedIncrement((long*)&DAT_011f4400);
+    InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
 }
 
 inline void* NiMemObject::operator new(size_t uiSize)
@@ -717,11 +717,11 @@ class DirList_00e93ad0
 class NiD3DVertexShaderEntry;
 class NiD3DPixelShaderEntry;
 
-class FUN_00e93ad0 : public NiRefObject
+class NiD3DShaderProgramFactory_View3 : public NiRefObject // src: EXE 0x010f0f70 (old: FUN_00e93ad0)
 {
   public:
-    FUN_00e93ad0() throw();
-    virtual ~FUN_00e93ad0();
+    NiD3DShaderProgramFactory_View3() throw();
+    virtual ~NiD3DShaderProgramFactory_View3();
 
     DirList_00e93ad0 m_kDirectoryList;
     ShaderStringMap<NiD3DVertexShaderEntry*>* m_pVertexShaderMap;
@@ -730,8 +730,9 @@ class FUN_00e93ad0 : public NiRefObject
 
 // Allocates string maps for NiD3DVertexShaderEntry and NiD3DPixelShaderEntry pointers, each with hash size 59 and copying disabled.
 // @fnv 0x00e93ad0
+// src: XBOX_RETAIL_PDB 0x827dad60
 // pdb: NiD3DShaderProgramFactory::NiD3DShaderProgramFactory | NiD3DShaderProgramFactory.obj | retail, object-file gap fill, high
-FUN_00e93ad0::FUN_00e93ad0() throw()
+NiD3DShaderProgramFactory_View3::NiD3DShaderProgramFactory_View3() throw()
 {
     m_pVertexShaderMap = new ShaderStringMap<NiD3DVertexShaderEntry*>(59, false);
     m_pShaderBufferMap = new ShaderStringMap<NiD3DPixelShaderEntry*>(59, false);
@@ -762,10 +763,10 @@ struct ShaderEntryNodePool
     void* first;
     void __thiscall BSSpinLock_Lock(int count);
 };
-extern ShaderEntryNodePool DAT_011c5f80;
-extern ShaderEntryNode* DAT_011c5f58;
+extern ShaderEntryNodePool NiTAbstractPoolAllocator_ms_kSpinLock_View; // src: XBOX_RETAIL_PDB 0x8306350c (old: DAT_011c5f80)
+extern ShaderEntryNode* NiTAbstractPoolAllocator_ms_pkFreeMem; // src: XBOX_RETAIL_PDB 0x83063518 (old: DAT_011c5f58)
 extern unsigned int DAT_011c5f84;
-extern "C" void __cdecl _NiFree_00aa10f0(void*);
+extern "C" void __cdecl _NiFree_2(void*);
 struct ShaderEntryOwner
 {
     int unknown00;
@@ -817,18 +818,18 @@ void ShaderEntryOwner::NiD3DShaderProgramFactory_RemoveAllProgramDirectories()
                     if (pNext)
                         pNext->previous = pPrev;
                     candidate->element = 0;
-                    DAT_011c5f80.BSSpinLock_Lock(0);
+                    NiTAbstractPoolAllocator_ms_kSpinLock_View.BSSpinLock_Lock(0);
                     candidate->previous = 0;
-                    candidate->next = DAT_011c5f58;
+                    candidate->next = NiTAbstractPoolAllocator_ms_pkFreeMem;
                     --DAT_011c5f84;
-                    DAT_011c5f58 = candidate;
+                    NiTAbstractPoolAllocator_ms_pkFreeMem = candidate;
                     if (!DAT_011c5f84)
-                        DAT_011c5f80.first = 0;
+                        NiTAbstractPoolAllocator_ms_kSpinLock_View.first = 0;
                     --pEntries->count;
                 }
             }
         release:
-            _NiFree_00aa10f0(element);
+            _NiFree_2(element);
         } while (pNode);
     }
 }
@@ -863,7 +864,7 @@ ShaderArg* NiD3DShaderProgramFactory_CreateVertexShaderFromBuffer(const char* pv
 
     ShaderArg* pkNewShader =
         pkCreator->CreateShader(pvBuffer, uiBufferSize, pcShaderName, pcEntryPoint, pcShaderTarget, hDecl, uiUsage, bSoftwareVP, bRecoverable);
-    ((FUN_00e937f0_shell*)NiD3DShaderProgramFactory_ms_pkFactory)->AddShader(pkNewShader);
+    ((NiD3DShaderProgramFactory_View*)NiD3DShaderProgramFactory_ms_pkFactory)->AddShader(pkNewShader);
     return pkNewShader;
 }
 }  // namespace fnv_00e93850
@@ -872,7 +873,7 @@ bool __cdecl NiFile_Access(const char* pcName, int eMode);
 extern "C" int __cdecl FUN_00ec65a6(char* d, unsigned int n, const char* s);
 int __cdecl NiShaderFactory_ReportError(int, bool, const char*, ...);
 void __cdecl NiD3DUtility_GetSplitPath(const char* pcFilename, char* pcDrive, char* pcDir, char* pcFname, char* pcExt);
-int __cdecl FUN_00a305b0(char* d, unsigned int n, const char* fmt, ...);
+int __cdecl NiSprintf_2(char* d, unsigned int n, const char* fmt, ...);
 typedef NiTListItem<const char* > ShPF_Node;
 struct ShPF_Factory
 {
@@ -938,9 +939,9 @@ bool NiD3DShaderProgramFactory_ResolveShaderFileName(const char* pcOriginalName,
         if (valid)
         {
             if (pcDir[strlen(pcDir) - 1] != '/' && pcDir[strlen(pcDir) - 1] != '\\')
-                FUN_00a305b0(pcTrueName, uiStringLen, "%s\\%s%s", pcDir, acFileName, acExt);
+                NiSprintf_2(pcTrueName, uiStringLen, "%s\\%s%s", pcDir, acFileName, acExt);
             else
-                FUN_00a305b0(pcTrueName, uiStringLen, "%s%s%s", pcDir, acFileName, acExt);
+                NiSprintf_2(pcTrueName, uiStringLen, "%s%s%s", pcDir, acFileName, acExt);
         }
         else
         {

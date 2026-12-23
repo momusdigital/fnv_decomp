@@ -45,7 +45,7 @@ struct FUN_007fa970_Class
 {
     unsigned int FOPipboyManager_Get3rdPersonScreen();
 };
-struct FUN_007fd620_Class
+struct FORenderedMenu_View5 // src: XBOX_DEBUG_PDB 0x82af81d0 (old: FUN_007fd620_Class)
 {
     char _0[0x24];
     GO m_go;
@@ -55,10 +55,10 @@ struct FUN_007fd620_Class
 extern ::BSStringT<char> g_011daed8;
 void __cdecl TextInputCloseHook();
 void __cdecl DestroyList(void*);
-struct FUN_007f69d0_Class
+struct VATSMenu_VatsTarget // src: XBOX_DEBUG_PDB 0x82aeedd0 (old: FUN_007f69d0_Class)
 {
     void __thiscall DestroyList();
-    void* __thiscall FUN_007f69d0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 extern GameTimerRecord g_timeGlobal;
 struct FUN_007f7880_Class
@@ -87,8 +87,8 @@ struct Loader_S
     ModelLoader* operator->();
 };
 extern Loader_S* g_modelLoader;
-extern int DAT_011a0bb0;
-extern Flt g_011db63c;
+extern int pTerminalFile; // src: XBOX_RETAIL_PDB 0x83025e60 (old: DAT_011a0bb0)
+extern Flt FORenderedTerminal_spGeometry; // src: XBOX_RETAIL_PDB 0x83073c70 (old: g_011db63c)
 void FORenderedTerminal_ReleaseStaticGeometry();
 struct FUN_007e0e30_Class
 {
@@ -112,7 +112,7 @@ struct FUN_007fecc0_Class
     float fValue;
     void __thiscall ActivateAndResetTimer();
 };
-struct FUN_007eb8d0_Class
+struct VATSMenu_View6 // src: XBOX_DEBUG_PDB 0x82ae27c0 (old: FUN_007eb8d0_Class)
 {
     char _0[0x28];
     bool __thiscall HasAllSlotsSet(int* p);
@@ -127,13 +127,13 @@ struct ListX
 {
     ~ListX();
 };
-struct FUN_007f6a00_Class
+struct VATSMenu_VatsTarget_View4 // src: XBOX_DEBUG_PDB 0x82aeee18 (old: FUN_007f6a00_Class)
 {
     char _0[8];
     ListX l;
     void __thiscall DestroyList();
 };
-extern NiPoint2 DAT_011f4980;
+extern NiPoint2 NiPoint2_ZERO; // src: XBOX_RETAIL_PDB 0x83106010 (old: DAT_011f4980)
 struct FUN_007f78f0_Class
 {
     unsigned char _0[0x28];
@@ -147,16 +147,16 @@ struct FUN_007f78f0_Class
 
     void __thiscall InitFromPoints(const NiPoint2* a, const NiPoint2* b, const NiPoint2* c);
 };
-struct FUN_007e0d80_shell : Flt
+struct BSStringT_View : Flt // src: XBOX_RETAIL_PDB 0x82265078 (old: FUN_007e0d80_shell)
 {
     char* m_buffer;
     unsigned int BSStringT_char_Length();
     unsigned int FUN_004039a0();
-    void FUN_004037f0(char* apString, unsigned int aiMaxLen);
+    void BSStringT_Set(char* apString, unsigned int aiMaxLen);
     void FUN_004039c0(unsigned int newLength);
     unsigned int GetLengthPlusOne();
-    void FUN_00438470(FUN_007e0d80_shell* other);
-    FUN_007e0d80_shell* AppendString(FUN_007e0d80_shell* other);
+    void BSStringT_Set_2(BSStringT_View* other);
+    BSStringT_View* AppendString(BSStringT_View* other);
 };
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 int SurgeryMenu_GetClassStatic();
@@ -173,7 +173,7 @@ struct MgrB
 {
     TaskA* GetTask();
 };
-void Fn7f6920();
+void VATSMenu_ClearTargetList();
 extern SysMgr* g_sysMgr;
 extern MgrB* g_mgrB;
 class Base
@@ -191,10 +191,10 @@ class MemB
   public:
     ~MemB();
 };
-class FUN_007e9130_cls : public Base
+class VATSMenu_View5 : public Base // src: EXE 0x010700d4 (old: FUN_007e9130_cls)
 {
   public:
-    virtual ~FUN_007e9130_cls();
+    virtual ~VATSMenu_View5();
     int unk0004;
     int unk0008;
     int unk000C;
@@ -270,10 +270,10 @@ class FUN_007e9130_cls : public Base
 extern unsigned int* NiPoint3_ms_pSqrtTable; // src: XBOX_RETAIL_PDB 0x011f4aa8 (old: DAT_011f4aa8)
 float __cdecl FastSqrt(const float* v);
 int __cdecl VATSMenu_GetClassStatic();
-class B7F7790Ref
+class NiPointer_View8 // src: XBOX_DEBUG_PDB 0x824b9cc0 (confidence: medium) (old: B7F7790Ref)
 {
   public:
-    ~B7F7790Ref();
+    ~NiPointer_View8();
     void Reset(void* pvObject);
 
     void* m_pvObject;
@@ -290,12 +290,12 @@ class B7F7790Object
   public:
     virtual ~B7F7790Object();
 };
-class FUN_007f7790_cls
+class FOHUDEffectManager_View4 // src: XBOX_RETAIL_PDB 0x825b0ab0 (old: FUN_007f7790_cls)
 {
   public:
-    ~FUN_007f7790_cls();
+    ~FOHUDEffectManager_View4();
 
-    B7F7790Ref m_kRef;
+    NiPointer_View8 m_kRef;
     B7F7790List m_kList;
     int unk08;
     int unk0C;
@@ -318,18 +318,18 @@ class FUN_007f7790_cls
     B7F7790Object* m_pPointer;
 };
 class NiColor;
-struct Dummy_00718c90;
+struct SystemColorManager_View;
 // pdb: class SystemColorManager, size 0x10 (here 0x1), 2 members
 struct SystemColorManager
 {
     bool GetColor(int aiID, NiColor& aOutColor);
 };
-Dummy_00718c90* __cdecl SystemColorManager_GetInstance();
-struct GlobalObject_0044f440
+SystemColorManager_View* __cdecl SystemColorManager_GetInstance();
+struct SettingT_View2 // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
     float* Float();
 };
-extern GlobalObject_0044f440 g_011db288;
+extern SettingT_View2 fTabKnobMoveRate; // src: XBOX_RETAIL_PDB 0x83025bdc (old: g_011db288)
 extern bool g_burstSoundEnabled;
 struct FUN_007fb730_Class
 {
@@ -339,7 +339,7 @@ struct FUN_007fb730_Class
 
     FUN_007fb730_Class* __thiscall Add(FUN_007fb730_Class* output, const FUN_007fb730_Class* input);
 };
-ShadowSceneNode* __cdecl FUN_00450b80(unsigned int uiIndex);
+ShadowSceneNode* __cdecl BSShaderManager_GetShadowSceneNode(unsigned int uiIndex);
 class Light7FD
 {
   public:
@@ -363,10 +363,10 @@ template <class T> class NiPtrS
     ~NiPtrS();
     NiPtrS<T>& operator=(T* object);
 };
-class FUN_007fad10
+class FORenderedMenu_View2 // src: XBOX_RETAIL_PDB 0x825b5680 (old: FUN_007fad10)
 {
   public:
-    virtual ~FUN_007fad10();
+    virtual ~FORenderedMenu_View2();
     int unk04;
     int unk08;
     int unk0c;
@@ -421,7 +421,7 @@ class FUN_007fad10
     int unkd0;
     int unkd4;
 };
-class FUN_007fed10 : public FUN_007fad10
+class FORenderedMenuRaceSex_View7 : public FORenderedMenu_View2 // src: EXE 0x010759ec (old: FUN_007fed10)
 {
   public:
     NiPtrS<NiNode> m_spA[4];
@@ -432,7 +432,7 @@ class FUN_007fed10 : public FUN_007fad10
     NiPtrS<NiNode> m_sp3;
     NiPtrS<NiNode> m_sp4;
     NiPtrS<NiNode> m_sp5;
-    virtual ~FUN_007fed10();
+    virtual ~FORenderedMenuRaceSex_View7();
 };
 struct Entry;
 struct ValueX
@@ -515,7 +515,7 @@ int __cdecl WXRand();
 extern WXTimeGlobal g_kWXTimeGlobal;
 extern WXIntSetting g_kWXRandomRange;
 extern WXFloatSetting g_kWXDuration;
-struct FUN_007faa20
+struct FORenderedMenu_View4 // src: EXE 0x0107841c (old: FUN_007faa20)
 {
     WXPointer<WXObject> spObject04;
     WXPointer<WXObject> spObject08;
@@ -568,8 +568,8 @@ struct FUN_007faa20
     int unkD0;
     WXPointer<WXObject> spObjectD4;
 
-    FUN_007faa20();
-    virtual ~FUN_007faa20();
+    FORenderedMenu_View4();
+    virtual ~FORenderedMenu_View4();
 };
 struct Accum
 {
@@ -758,9 +758,9 @@ struct StringSetting
 {
     const char* String();
 };
-extern FloatSetting g_011db6bc;
-extern IntSetting g_011db75c;
-extern StringSetting g_011db744;
+extern FloatSetting fVATSDistortDuration; // src: XBOX_RETAIL_PDB 0x83025f6c (old: g_011db6bc)
+extern IntSetting iVATSDistortMaxInterval; // src: XBOX_RETAIL_PDB 0x83025f78 (old: g_011db75c)
+extern StringSetting sVATSScanlinesTexture; // src: XBOX_RETAIL_PDB 0x83026014 (old: g_011db744)
 extern "C" int __cdecl rand();
 void __cdecl LoadTexture(const char*, bool, Ref&, bool, bool);
 struct RemoveTile
@@ -771,7 +771,7 @@ struct RemoveTile
 };
 struct RemoveOwned
 {
-    void* FUN_004459e0(unsigned int);
+    void* ItemChange_ScalarDeletingDestructor(unsigned int);
 };
 struct RemoveData
 {
@@ -786,7 +786,7 @@ struct RemoveNode
     RemoveData** FUN_006815c0();
     RemoveNode* FUN_00726070();
     void FUN_006ecd40(RemoveNode*);
-    void* FUN_004702f0(unsigned int);
+    void* BSSimpleList_ScalarDeletingDestructor(unsigned int);
 };
 struct RemoveInterface
 {
@@ -795,7 +795,7 @@ struct RemoveInterface
 };
 RemoveInterface* InterfaceManager_GetSingleton();
 int Tile_TextToTrait(const char*);
-void FormHeapFreeAndLog_00401030(void*);
+void OperatorDelete(void*);
 struct RemoveBase
 {
     int unk00;
@@ -814,7 +814,7 @@ struct RemoveView : RemoveBase, RemoveNode
 
 struct TextEditSetting
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 
 
@@ -822,7 +822,7 @@ struct TextEditSetting
 
 Menu* __cdecl Tile_GetMenuByClass(int menuID);
 RemoveInterface* __cdecl InterfaceManager_GetSingleton();
-float __cdecl FUN_00a01530();
+float __cdecl Tile_GetMaximumDepth();
 extern TextEditSetting DAT_011d38b8;
 extern TextEditMenu* g_011daec4;
 
@@ -835,26 +835,26 @@ bool __cdecl TextEditMenu_Create(const char* titleText, const char* initialText,
         delete previous;
 
     RemoveInterface* interfaceManager = InterfaceManager_GetSingleton();
-    float depthA = FUN_00a01530();
+    float depthA = Tile_GetMaximumDepth();
     Tile* root2 = interfaceManager->CombatController_GetCombatState("Data\\Menus\\Dialog\\TextEditMenu.xml")->Tile_ReadFile();
     Menu* menu = root2->Tile_GetMenu();
     if (menu && menu->GetClass() == TextEdit_GetMenuID())
     {
-        menu->FUN_00a1dc70(dynamic_cast<TileMenu*>(root2), false);
+        menu->Menu_SetMenuTile(dynamic_cast<TileMenu*>(root2), false);
         g_011daec4 = dynamic_cast<TextEditMenu*>(menu);
         if (root2->FUN_00a011b0(0xfa7) == 6006.0 || root2->FUN_00a011b0(0xfa7) == 102.0)
             root2->Tile_Set(0xfad, depthA, true);
 
-        g_011daec4->title->Tile_Set_00a01350(0xfc4, titleText, true);
-        g_011daec4->input->Tile_Set_00a01350(0xfc4, initialText, true);
+        g_011daec4->title->Tile_Set_4(0xfc4, titleText, true);
+        g_011daec4->input->Tile_Set_4(0xfc4, initialText, true);
         g_011daec4->editor.EditableTextField_SetMaxSize((int)g_011daec4->input->FUN_00a011b0(0xfba));
         g_011daec4->editor.SetBothStrings(g_011daec4->input->Tile_GetString(0xfc4));
         g_011daec4->editor.TextEditMenu_Data_SetIsActive(true);
         g_011daec4->editor.FUN_007e6580(true);
-        g_011daec4->accept->Tile_Set_00a01350(0xfc4, DAT_011d38b8.FUN_00403df0(), true);
+        g_011daec4->accept->Tile_Set_4(0xfc4, DAT_011d38b8.Setting_String_2(), true);
         g_011daec4->callback = callback;
-        g_011daec4->ProcessState_007e6700();
-        menu->FUN_00a1dc20(false);
+        g_011daec4->TextEditMenu_RefreshDisplayText();
+        menu->Menu_PrepForVisibility(false);
         return true;
     }
     else if (menu && menu->FUN_00726070())

@@ -12,34 +12,35 @@ void FreeAlignedBlock(void* apBlock)
 {
     if (apBlock)
     {
-        NiAllocator* a = DAT_011f6080->allocator;
+        NiAllocator* a = NiMemManager_ms_pkMemManager->allocator;
         a->Free(apBlock, 0xf, -1);
     }
 }
 
 namespace fnv_00aa1190 {
 // @fnv 0x00aa1190
+// src: XBOX_RETAIL_PDB 0x8286eb70
 // pdb: _NiExternalAlignedFree | NiMemoryDefines.obj | debug, call graph, medium
 // pdb params: pvMem
-void FreeAllocatorBlock(void* apBlock)
+void _NiExternalAlignedFree(void* apBlock)
 {
     if (apBlock)
     {
-        NiAllocator* a = DAT_011f6080->allocator;
+        NiAllocator* a = NiMemManager_ms_pkMemManager->allocator;
         a->Free(apBlock, 0x10, -1);
     }
 }
 }  // namespace fnv_00aa1190
 
-extern NiMemoryManagerState* DAT_011f6080;
+extern NiMemoryManagerState* NiMemManager_ms_pkMemManager; // src: XBOX_RETAIL_PDB 0x83091934 (old: DAT_011f6080)
 
 // @fnv 0x00aa1070
-// src: XBOX_PDB 0x00aa1070
-void* _NiMalloc_00aa1070(unsigned int uiSize)
+// src: XBOX_RETAIL_PDB 0x82242028 (was XBOX_PDB)
+void* _NiMalloc_2(unsigned int uiSize)
 {
     unsigned int size;
     *(volatile unsigned int*)&size = uiSize != 0 ? uiSize : 1;
-    NiAllocator* alloc = DAT_011f6080->allocator;
+    NiAllocator* alloc = NiMemManager_ms_pkMemManager->allocator;
     uiSize = 4;
     return alloc->vfn_04(size, uiSize, 5, false, 0, -1, 0);
 }
@@ -54,7 +55,7 @@ void* __cdecl NiExternalAlignedMalloc(unsigned int uiSize, unsigned int uiAlignm
 {
     unsigned int size = uiSize != 0 ? uiSize : 1;
     uiSize = uiAlignment;
-    NiAllocator* alloc = DAT_011f6080->allocator;
+    NiAllocator* alloc = NiMemManager_ms_pkMemManager->allocator;
     uiAlignment = size;
 
     return alloc->Allocate(uiAlignment, uiSize, 13, false, 0, -1, 0);
@@ -71,7 +72,7 @@ void* NiExternalAlignedRealloc(void* apMemory, unsigned int size, unsigned int a
     NiAllocator* pAllocator;
     if (size == 0 && apMemory != 0)
     {
-        pAllocator = DAT_011f6080->allocator;
+        pAllocator = NiMemManager_ms_pkMemManager->allocator;
         pAllocator->Free(apMemory, 0x10, -1);
         return 0;
     }
@@ -81,13 +82,13 @@ void* NiExternalAlignedRealloc(void* apMemory, unsigned int size, unsigned int a
         if (r == 0)
             r = 1;
         size = alignment;
-        pAllocator = DAT_011f6080->allocator;
+        pAllocator = NiMemManager_ms_pkMemManager->allocator;
         uiOldSize = r;
         return pAllocator->Allocate(uiOldSize, size, 0xd, false, 0, -1, 0);
     }
     uiOldSize = size;
     size = alignment;
-    pAllocator = DAT_011f6080->allocator;
+    pAllocator = NiMemManager_ms_pkMemManager->allocator;
     return pAllocator->Realloc(apMemory, uiOldSize, size, 0xe, 0, -1, 0, -1, 0);
 }
 
@@ -96,7 +97,7 @@ struct MemoryAllocationManager
     NiAllocator* m_pHeapAllocator;
     static MemoryAllocationManager* GetMemManager()
     {
-        return (MemoryAllocationManager*)DAT_011f6080;
+        return (MemoryAllocationManager*)NiMemManager_ms_pkMemManager;
     }
     void* Allocate(unsigned int stSizeInBytes, unsigned int stAlignment, int aiAllocationType,
                    bool bProvideAccurateSizeOnDeallocate, const char* pcSourceFile, int iSourceLine,
@@ -109,8 +110,8 @@ struct MemoryAllocationManager
 
 // Allocates stSizeInBytes (minimum 1) with stAlignment via the global memory manager, using allocation type 7.
 // @fnv 0x00aa10b0
-// src: COMMUNITY 0x00aa10b0
-void* NiAlignedAlloc_00aa10b0(unsigned int stSizeInBytes, unsigned int stAlignment)
+// src: XBOX_RETAIL_PDB 0x8286e9c0 (was COMMUNITY)
+void* _NiAlignedMalloc(unsigned int stSizeInBytes, unsigned int stAlignment)
 {
     if (stSizeInBytes == 0)
         stSizeInBytes = 1;
@@ -122,7 +123,7 @@ struct ReallocMemMgr
     NiAllocator* m_pHeapAllocator;
     static ReallocMemMgr* Get()
     {
-        return (ReallocMemMgr*)DAT_011f6080;
+        return (ReallocMemMgr*)NiMemManager_ms_pkMemManager;
     }
     void* Allocate(unsigned int stSizeInBytes, unsigned int stAlignment, int aiAllocationType, bool bAccurate,
                    const char* pcFile, int iLine, const char* pcFunction)
@@ -157,9 +158,10 @@ static inline void* InlMalloc(unsigned int stSizeInBytes)
 
 // Frees a nonnull pvMem when size is zero, allocates when pvMem is null, otherwise reallocates it to the requested size.
 // @fnv 0x00aa11b0
+// src: XBOX_RETAIL_PDB 0x8286eba8
 // pdb: _NiExternalRealloc | NiMemoryDefines.obj | retail, call graph, high
 // pdb params: pvMem, stSizeInBytes
-void* __cdecl InlRealloc(void* pvMem, unsigned int stSizeInBytes)
+void* __cdecl _NiExternalRealloc(void* pvMem, unsigned int stSizeInBytes)
 {
     if (stSizeInBytes == 0 && pvMem != 0)
     {

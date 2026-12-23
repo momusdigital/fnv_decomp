@@ -9,11 +9,11 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp
 
-struct FUN_00d65970_stub
+struct hkpShapeDisplayViewer_View11 // src: XBOX_RETAIL_PDB 0x82a56018 (old: FUN_00d65970_stub)
 {
     void hkpShapeDisplayViewer_addWorld(int);
 };
-struct FUN_00d65f70_class
+struct hkpShapeDisplayViewer_View12 // src: XBOX_RETAIL_PDB 0x82a56890 (old: FUN_00d65f70_class)
 {
     int m_00;
     int m_04;
@@ -23,18 +23,18 @@ struct FUN_00d65f70_class
     int m_14;
     int m_18;
     int m_1c;
-    void ProcessEntries_00d65f70();
+    void init();
 };
 // If m_1c is set, iterates its count at offset 0x70 and calls FUN_00d65970 on each entry from the array at 0x6c.
 // @fnv 0x00d65f70
-// src: GUESS 0x00d65f70 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a56890
 // pdb: hkpShapeDisplayViewer::init | hkpShapeDisplayViewer.obj | retail, vtable slot, high
-void FUN_00d65f70_class::ProcessEntries_00d65f70()
+void hkpShapeDisplayViewer_View12::init()
 {
     if (m_1c)
     {
         for (int i = 0; i < *(int*)(m_1c + 0x70); ++i)
-            ((FUN_00d65970_stub*)((char*)this - 8))->hkpShapeDisplayViewer_addWorld(*(*(int**)(m_1c + 0x6c) + i));
+            ((hkpShapeDisplayViewer_View11*)((char*)this - 8))->hkpShapeDisplayViewer_addWorld(*(*(int**)(m_1c + 0x6c) + i));
     }
 }
 
@@ -104,12 +104,12 @@ S_00c6d840_Pair S_00c6d840::FindEntry(int key, int unused)
     return S_00c6d840_Pair(0, 0);
 }
 
-struct FUN_00cb1a60_t
+struct hkMapBase_View26 // src: XBOX_RETAIL_PDB 0x82985370 (old: FUN_00cb1a60_t)
 {
     void ResetEntries();
 };
 
-struct FUN_00d653e0_cls
+struct hkpShapeDisplayViewer_View7 // src: XBOX_RETAIL_PDB 0x82a55870 (confidence: medium) (old: FUN_00d653e0_cls)
 {
     int unk00;
     int unk04;
@@ -132,13 +132,13 @@ struct FUN_00d653e0_cls
     int unk48;
     int unk4c;
     int unk50;
-    FUN_00cb1a60_t sub54;
+    hkMapBase_View26 sub54;
     void ResetEntries_Thunk();
 };
 
 // @fnv 0x00d653e0
 // src: GUESS 0x00d653e0 (confidence: medium)
-void FUN_00d653e0_cls::ResetEntries_Thunk()
+void hkpShapeDisplayViewer_View7::ResetEntries_Thunk()
 {
     sub54.ResetEntries();
 }
@@ -147,7 +147,7 @@ struct FUN_00d655e0_Item
 {
     int key;
 };
-struct FUN_00d655e0_class
+struct hkpShapeDisplayViewer_View9 // src: XBOX_RETAIL_PDB 0x82a55a88 (old: FUN_00d655e0_class)
 {
     int unk00;
     int unk04;
@@ -167,7 +167,7 @@ struct FUN_00d655e0_class
 };
 // Scans the items array for an entry whose key equals key and returns its index, or -1 if none matches.
 // @fnv 0x00d655e0
-int FUN_00d655e0_class::FindItemIndex(int key)
+int hkpShapeDisplayViewer_View9::FindItemIndex(int key)
 {
     for (int i = 0; i < count34; ++i)
         if (items30[i]->key == key)
@@ -181,9 +181,9 @@ struct Allocator
     virtual void* allocate(unsigned int);
 };
 void* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00d657d0_class
+struct hkpShapeDisplayViewer_View10 // src: XBOX_RETAIL_PDB 0x82a55da0 (old: FUN_00d657d0_class)
 {
-    FUN_00d657d0_class* hkpShapeDisplayViewer_hkpShapeDisplayViewer(int);
+    hkpShapeDisplayViewer_View10* hkpShapeDisplayViewer_hkpShapeDisplayViewer(int);
 };
 // Allocates a 0x74-byte object from the audio allocator, initializes it with context, and returns a pointer 8 bytes into it, or null on failure.
 // @fnv 0x00d65910
@@ -193,7 +193,7 @@ struct FUN_00d657d0_class
 void* __cdecl hkpShapeDisplayViewer_create(void* contexts)
 {
     hkMemoryRouter* audio = (hkMemoryRouter*)hkMemoryRouter_getInstance();
-    FUN_00d657d0_class* result = (FUN_00d657d0_class*)audio->m_heap->blockAlloc(0x74);
+    hkpShapeDisplayViewer_View10* result = (hkpShapeDisplayViewer_View10*)audio->m_heap->blockAlloc(0x74);
     *(unsigned short*)((char*)result + 4) = 0x74;
     result = result->hkpShapeDisplayViewer_hkpShapeDisplayViewer((int)contexts);
     if (result)
@@ -201,11 +201,11 @@ void* __cdecl hkpShapeDisplayViewer_create(void* contexts)
     return 0;
 }
 
-struct GlobalObjectO2_00d472a0
+struct hkClass_View7 // src: XBOX_RETAIL_PDB 0x82a2fd40 (old: GlobalObjectO2_00d472a0)
 {
 };
 extern hkProcessFactory* hkProcessFactory_registerProcess;
-extern GlobalObjectO2_00d472a0 g_01268f2c;
+extern hkClass_View7 hkpMeshShapeClass; // src: XBOX_RETAIL_PDB 0x830ff594 (old: g_01268f2c)
 extern void* __cdecl hkpShapeDisplayViewer_create(void*);
 
 // @fnv 0x00d65950
@@ -214,7 +214,7 @@ extern void* __cdecl hkpShapeDisplayViewer_create(void*);
 void hkpShapeDisplayViewer_registerViewer()
 {
     void* process = hkProcessFactory_registerProcess->RegisterProcess("Shapes", (void*)&hkpShapeDisplayViewer_create);
-    *(void**)((char*)&g_01268f2c + 0xB4) = process;
+    *(void**)((char*)&hkpMeshShapeClass + 0xB4) = process;
 }
 
 struct Target
@@ -223,11 +223,11 @@ struct Target
 };
 struct Adjustor
 {
-    void ForwardCall_00d65fb0();
+    void hkpShapeDisplayViewer_worldAddedCallback();
 };
 // @fnv 0x00d65fb0
-// src: GUESS 0x00d65fb0 (confidence: low)
-void Adjustor::ForwardCall_00d65fb0()
+// src: XBOX_RETAIL_PDB 0x82a568f8
+void Adjustor::hkpShapeDisplayViewer_worldAddedCallback()
 {
     ((Target*)((char*)this - 0x20))->hkpShapeDisplayViewer_addWorld();
 }
@@ -241,7 +241,7 @@ int __cdecl Hkpshapedisplayviewer_GetD661D0Value()
     return g_D661D0Value;
 }
 
-struct FUN_00d652a0_cls
+struct hkpShapeDisplayViewer_View6 // src: XBOX_RETAIL_PDB 0x82a55878 (old: FUN_00d652a0_cls)
 {
     virtual void v00() = 0;
     virtual void v04() = 0;
@@ -262,18 +262,18 @@ struct FUN_00d652a0_cls
 // pdb: hkpShapeDisplayViewer::synchronizeTransforms | hkpShapeDisplayViewer.obj | retail, upstream name already matches, high
 // pdb params: displayHandler, world
 // pdb locals: transform
-void FUN_00d652a0_cls::hkpShapeDisplayViewer_synchronizeTransforms(int arg)
+void hkpShapeDisplayViewer_View6::hkpShapeDisplayViewer_synchronizeTransforms(int arg)
 {
     v10(m_18, arg);
 }
 
-extern int vftbl_010d1b04;
-extern int vftbl_010d1ae4;
-extern int vftbl_010d1ad4;
-extern int vftbl_010d1ab8;
-extern int vftbl_010d1aa8;
-extern int vftbl_010ccf7c;
-extern int vftbl_0102f13c;
+extern int hkpShapeDisplayViewer_vftable_View; // src: EXE 0x010d1b04 (old: vftbl_010d1b04)
+extern int hkpShapeDisplayViewer_vftable_8_View; // src: EXE 0x010d1ae4 (old: vftbl_010d1ae4)
+extern int hkpShapeDisplayViewer_vftable_20_View; // src: EXE 0x010d1ad4 (old: vftbl_010d1ad4)
+extern int hkpShapeDisplayViewer_vftable_28_View; // src: EXE 0x010d1ab8 (old: vftbl_010d1ab8)
+extern int hkpShapeDisplayViewer_vftable_2c_View; // src: EXE 0x010d1aa8 (old: vftbl_010d1aa8)
+extern int hkpWorldPostSimulationListener_vftable_View; // src: EXE 0x010ccf7c (old: vftbl_010ccf7c)
+extern int hkpEntityListener_vftable_View; // src: EXE 0x0102f13c (old: vftbl_0102f13c)
 
 
 
@@ -288,7 +288,7 @@ struct SpawnedBuf
     void Object_DoNothing();
 };
 
-struct FUN_00d66080_cls
+struct hkpShapeDisplayViewer // src: XBOX_RETAIL_PDB 0x82a56900 (old: FUN_00d66080_cls)
 {
     int m_vptr00;
     int unk04;
@@ -310,20 +310,20 @@ struct FUN_00d66080_cls
     SpawnedBuf m_buf54;
 
     void hkpShapeDisplayViewer_removeWorld(int i);
-    void FUN_00ddcc60();
+    void hkpWorldViewerBase_Destructor();
     void hkpShapeDisplayViewer_dtor();
 };
 
 // @fnv 0x00d66080
 // src: XBOX_RETAIL_PDB 0x00d66080
 // pdb: hkpShapeDisplayViewer::~hkpShapeDisplayViewer | hkpShapeDisplayViewer.obj | retail, object-file run extension, high
-void FUN_00d66080_cls::hkpShapeDisplayViewer_dtor()
+void hkpShapeDisplayViewer::hkpShapeDisplayViewer_dtor()
 {
-    m_vptr00 = (int)&vftbl_010d1b04;
-    m_vptr08 = (int)&vftbl_010d1ae4;
-    m_vptr20 = (int)&vftbl_010d1ad4;
-    m_vptr28 = (int)&vftbl_010d1ab8;
-    m_vptr2c = (int)&vftbl_010d1aa8;
+    m_vptr00 = (int)&hkpShapeDisplayViewer_vftable_View;
+    m_vptr08 = (int)&hkpShapeDisplayViewer_vftable_8_View;
+    m_vptr20 = (int)&hkpShapeDisplayViewer_vftable_20_View;
+    m_vptr28 = (int)&hkpShapeDisplayViewer_vftable_28_View;
+    m_vptr2c = (int)&hkpShapeDisplayViewer_vftable_2c_View;
 
     for (int i = m_iArrayLength - 1; i >= 0; --i)
     {
@@ -365,9 +365,9 @@ void FUN_00d66080_cls::hkpShapeDisplayViewer_dtor()
         unsigned int& ruiFlags = m_uiObjectFlags;
         ruiFlags = 0x80000000u;
     }
-    m_vptr2c = (int)&vftbl_010ccf7c;
-    m_vptr28 = (int)&vftbl_0102f13c;
-    FUN_00ddcc60();
+    m_vptr2c = (int)&hkpWorldPostSimulationListener_vftable_View;
+    m_vptr28 = (int)&hkpEntityListener_vftable_View;
+    hkpWorldViewerBase_Destructor();
 }
 
 struct OwnerObject
@@ -376,7 +376,7 @@ struct OwnerObject
     void hkpShapeDisplayViewer_removeWorld(int);
 };
 
-struct FUN_00d66160_cls
+struct hkpShapeDisplayViewer_View13 // src: XBOX_RETAIL_PDB 0x82a56b00 (old: FUN_00d66160_cls)
 {
     int m_00;
     int m_04;
@@ -386,15 +386,15 @@ struct FUN_00d66160_cls
     int m_14;
     int m_18;
     int m_1c;
-    void UpdateFields_00d66160(int arg);
+    void worldRemovedCallback(int arg);
 };
 
 // Calls FindItemIndex on the owner object at this-0x20 and, if the result is non-negative, passes it to FUN_00d65fc0.
 // @fnv 0x00d66160
-// src: GUESS 0x00d66160 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a56b00
 // pdb: hkpShapeDisplayViewer::worldRemovedCallback | hkpShapeDisplayViewer.obj | debug, vtable slot, medium
 // pdb params: world
-void FUN_00d66160_cls::UpdateFields_00d66160(int arg)
+void hkpShapeDisplayViewer_View13::worldRemovedCallback(int arg)
 {
     OwnerObject* pOwner = (OwnerObject*)((char*)this - 0x20);
     int result = pOwner->FindItemIndex(arg);
@@ -461,7 +461,8 @@ struct D66180Entity
 
 // Scans the entity's property array for key 0x1134 and returns that property's pointer, or a pointer to unk10 if not found.
 // @fnv 0x00d66180
-void* __cdecl GetProperty1134(D66180Entity* entity)
+// src: XBOX_RETAIL_PDB 0x82a56b50
+void* __cdecl hkpShapeDisplayViewer_getId(D66180Entity* entity)
 {
     for (int i = 0; i < entity->m_iPropertyCount; i++)
     {
@@ -542,7 +543,7 @@ template <class T> inline void hkArrayConstruct(T* p, int n, const T& t)
         p[i] = t;
 }
 
-struct FUN_00d64650_cls
+struct hkpSweptTransformDisplayViewer_View3 // src: XBOX_RETAIL_PDB 0x82a54620 (old: FUN_00d64650_cls)
 {
     int unk00;
     int unk04;
@@ -566,7 +567,7 @@ struct FUN_00d64650_cls
 // pdb: hkpSweptTransformDisplayViewer::addWorld | hkpSweptTransformDisplayViewer.obj | retail, upstream name already matches, high
 // pdb params: world
 // pdb locals: wed
-void FUN_00d64650_cls::hkpSweptTransformDisplayViewer_addWorld(SpawnOwner* world)
+void hkpSweptTransformDisplayViewer_View3::hkpSweptTransformDisplayViewer_addWorld(SpawnOwner* world)
 {
     void* pSubA;
     if (this != 0)
@@ -628,7 +629,7 @@ void FUN_00d64650_cls::hkpSweptTransformDisplayViewer_addWorld(SpawnOwner* world
     }
 }
 
-extern int DAT_01268fe0;
+extern int hkpShapeDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff650 (old: DAT_01268fe0)
 struct D65610Obj
 {
     virtual void v00();
@@ -647,21 +648,21 @@ struct D65610Sec
 {
     virtual void hkpShapeDisplayViewer_inactiveEntityMovedCallback(D66180Entity* e);
 };
-struct D65610Self : D65610Prim, D65610Sec
+struct hkpShapeDisplayViewer_View5 : D65610Prim, D65610Sec // src: XBOX_RETAIL_PDB 0x82a55ad0 (old: D65610Self)
 {
     void hkpShapeDisplayViewer_inactiveEntityMovedCallback(D66180Entity* entity);
 };
 
-// Calls v10 on the stored object with the entity's offset 0xf0 pointer, the result of GetProperty1134(e), and DAT_01268fe0.
+// Calls v10 on the stored object with the entity's offset 0xf0 pointer, the result of hkpShapeDisplayViewer_getId(e), and hkpShapeDisplayViewer_m_tag.
 // @fnv 0x00d65610
 // src: HAVOK_LIB 0x00d65610
 // pdb: hkpShapeDisplayViewer::inactiveEntityMovedCallback | hkpShapeDisplayViewer.obj | retail, upstream name already matches, high
 // pdb params: entity
-void D65610Self::hkpShapeDisplayViewer_inactiveEntityMovedCallback(D66180Entity* entity)
+void hkpShapeDisplayViewer_View5::hkpShapeDisplayViewer_inactiveEntityMovedCallback(D66180Entity* entity)
 {
     D65610Obj* obj = m_pEntryObject;
     char* p = (char*)entity;
-    obj->v10(p + 0xf0, GetProperty1134(entity), DAT_01268fe0);
+    obj->v10(p + 0xf0, hkpShapeDisplayViewer_getId(entity), hkpShapeDisplayViewer_m_tag);
 }
 
 static inline bool HasProperty(const S_00c6d840* props, int key)
@@ -745,13 +746,13 @@ struct ShapeSub
     void EnsureCapacity(int value, int zero);
 };
 
-extern char DAT_0102f13c[];
-extern char DAT_010ccf7c[];
-extern char DAT_010d1b04[];
-extern char DAT_010d1ae4[];
-extern char DAT_010d1ad4[];
-extern char DAT_010d1ab8[];
-extern char DAT_010d1aa8[];
+extern char hkpEntityListener_vftable[]; // src: EXE 0x0102f13c (old: DAT_0102f13c)
+extern char hkpWorldPostSimulationListener_vftable[]; // src: EXE 0x010ccf7c (old: DAT_010ccf7c)
+extern char hkpShapeDisplayViewer_vftable[]; // src: EXE 0x010d1b04 (old: DAT_010d1b04)
+extern char hkpShapeDisplayViewer_vftable_8[]; // src: EXE 0x010d1ae4 (old: DAT_010d1ae4)
+extern char hkpShapeDisplayViewer_vftable_20[]; // src: EXE 0x010d1ad4 (old: DAT_010d1ad4)
+extern char hkpShapeDisplayViewer_vftable_28[]; // src: EXE 0x010d1ab8 (old: DAT_010d1ab8)
+extern char hkpShapeDisplayViewer_vftable_2c[]; // src: EXE 0x010d1aa8 (old: DAT_010d1aa8)
 extern float DAT_01012054;
 extern int DAT_01268fe8;
 extern int DAT_01268fe4;
@@ -759,7 +760,7 @@ extern int DAT_01268fe4;
 void* __cdecl hkMemoryRouter_getInstance();
 int __cdecl hkString_strCmp(const char* name, void* obj);
 
-struct FUN_00d657d0_cls
+struct hkpShapeDisplayViewer_View2 // src: XBOX_RETAIL_PDB 0x82a55da0 (old: FUN_00d657d0_cls)
 {
     void* m_vptr00;
     int unk04;
@@ -790,8 +791,8 @@ struct FUN_00d657d0_cls
     int m_6c;
     int m_70;
 
-    void FUN_00ddccb0(ShapeList* contexts);
-    FUN_00d657d0_cls* hkpShapeDisplayViewer_hkpShapeDisplayViewer(ShapeList* contexts);
+    void hkpWorldViewerBase_Constructor(ShapeList* contexts);
+    hkpShapeDisplayViewer_View2* hkpShapeDisplayViewer_hkpShapeDisplayViewer(ShapeList* contexts);
 };
 
 // Initializes vtables, ShapeSub members, and flags, then searches a1 for a ShapeDisplayViewerOptions item to set m_60.
@@ -799,17 +800,17 @@ struct FUN_00d657d0_cls
 // src: HAVOK_LIB 0x00d657d0
 // pdb: hkpShapeDisplayViewer::hkpShapeDisplayViewer | hkpShapeDisplayViewer.obj | retail, upstream name already matches, high
 // pdb params: contexts
-FUN_00d657d0_cls* FUN_00d657d0_cls::hkpShapeDisplayViewer_hkpShapeDisplayViewer(ShapeList* contexts)
+hkpShapeDisplayViewer_View2* hkpShapeDisplayViewer_View2::hkpShapeDisplayViewer_hkpShapeDisplayViewer(ShapeList* contexts)
 {
     int i;
-    FUN_00ddccb0(contexts);
-    *(void* volatile*)&m_vptr28 = (void*)DAT_0102f13c;
-    *(void* volatile*)&m_vptr2c = (void*)DAT_010ccf7c;
-    m_vptr00 = (void*)DAT_010d1b04;
-    m_vptr08 = (void*)DAT_010d1ae4;
-    m_vptr20 = (void*)DAT_010d1ad4;
-    *(void* volatile*)&m_vptr28 = (void*)DAT_010d1ab8;
-    *(void* volatile*)&m_vptr2c = (void*)DAT_010d1aa8;
+    hkpWorldViewerBase_Constructor(contexts);
+    *(void* volatile*)&m_vptr28 = (void*)hkpEntityListener_vftable;
+    *(void* volatile*)&m_vptr2c = (void*)hkpWorldPostSimulationListener_vftable;
+    m_vptr00 = (void*)hkpShapeDisplayViewer_vftable;
+    m_vptr08 = (void*)hkpShapeDisplayViewer_vftable_8;
+    m_vptr20 = (void*)hkpShapeDisplayViewer_vftable_20;
+    *(void* volatile*)&m_vptr28 = (void*)hkpShapeDisplayViewer_vftable_28;
+    *(void* volatile*)&m_vptr2c = (void*)hkpShapeDisplayViewer_vftable_2c;
     *(int volatile*)&m_30 = 0;
     *(int volatile*)&m_34 = 0;
     m_38 = 0x80000000;
@@ -841,7 +842,7 @@ FUN_00d657d0_cls* FUN_00d657d0_cls::hkpShapeDisplayViewer_hkpShapeDisplayViewer(
         pShapeSub3->EnsureCapacity(val3, 0);
     }
 
-    FUN_00d657d0_cls* __restrict self = this;
+    hkpShapeDisplayViewer_View2* __restrict self = this;
     *(unsigned char volatile*)&self->m_60 = 1;
     *(unsigned char volatile*)&self->m_61 = 0;
     *(unsigned char volatile*)&self->m_62 = 0;
@@ -953,7 +954,7 @@ void Phantom_d65f::hkpShapeDisplayViewer_removeWorld(int i)
 
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
-struct TtShapeDisplayBase : FUN_00d652a0_cls
+struct TtShapeDisplayBase : hkpShapeDisplayViewer_View6
 {
     int m_1c;
     int m_20;
@@ -1061,16 +1062,16 @@ struct D661E0Secondary
     virtual void AdjustThisAndForward_00d661e0();
 };
 
-struct D661E0Object : D661E0Primary, D661E0Secondary
+struct hkpShapeDisplayViewer_View : D661E0Primary, D661E0Secondary // src: XBOX_RETAIL_PDB 0x82a56c18 (old: D661E0Object)
 {
-    D661E0Object();
+    hkpShapeDisplayViewer_View();
 
 // @fnv 0x00d661e0
 // src: GUESS 0x00d661e0 (confidence: low)
     virtual void AdjustThisAndForward_00d661e0();
 };
 
-D661E0Object::D661E0Object()
+hkpShapeDisplayViewer_View::hkpShapeDisplayViewer_View()
 {}
 
 // sub ecx,8; jmp FUN_00d661f0: adjustor thunk from multiple inheritance.
@@ -1118,21 +1119,21 @@ struct A2_00d66200
     virtual void AdjustThisAndForward_00d66200();
 };
 
-struct Own_00d66200 : A1_00d66200, A2_00d66200
+struct hkpShapeDisplayViewer_View4 : A1_00d66200, A2_00d66200 // src: XBOX_RETAIL_PDB 0x82a56c18 (old: Own_00d66200)
 {
-    Own_00d66200();
+    hkpShapeDisplayViewer_View4();
     virtual void key_fn();  // key function - defined, so the vftable is emitted
     void AdjustThisAndForward_00d66200();    // the shared override - declared only
 };
 
-Own_00d66200::Own_00d66200()
+hkpShapeDisplayViewer_View4::hkpShapeDisplayViewer_View4()
 {}
-void Own_00d66200::key_fn()
+void hkpShapeDisplayViewer_View4::key_fn()
 {}
 
-Own_00d66200* make_00d66200()
+hkpShapeDisplayViewer_View4* make_00d66200()
 {
-    static Own_00d66200 o;
+    static hkpShapeDisplayViewer_View4 o;
     return &o;
 }
 
@@ -1184,15 +1185,16 @@ struct S_00d66220_RefObject
     }
 };
 
-struct FUN_00d66220 : S_00d66220_RefObject
+struct hkpShapeDisplayViewer_View3 : S_00d66220_RefObject // src: XBOX_RETAIL_PDB 0x82a569c0 (old: FUN_00d66220)
 {
-    FUN_00d66220();
-    virtual ~FUN_00d66220();
+    hkpShapeDisplayViewer_View3();
+    virtual ~hkpShapeDisplayViewer_View3();
 };
 
 // @fnv 0x00d66220
+// src: XBOX_RETAIL_PDB 0x82a56c18
 // pdb: hkpShapeDisplayViewer::`scalar deleting destructor' | hkpShapeDisplayViewer.obj | retail, vtable slot, high
-FUN_00d66220::FUN_00d66220()
+hkpShapeDisplayViewer_View3::hkpShapeDisplayViewer_View3()
 {}
 }  // namespace fnv_00d66220
 
@@ -1391,7 +1393,7 @@ struct Node
     float hkpWorld_getCurrentTime();
 };
 
-class S00d653f0_Obj
+class hkpShapeDisplayViewer_View14 // src: XBOX_RETAIL_PDB 0x82a55630 (old: S00d653f0_Obj)
 {
   public:
     int unk00;
@@ -1421,13 +1423,13 @@ class S00d653f0_Obj
     int unk60;
     int unk64;
     float m_68;
-    void hkpShapeDisplayViewer_synchronizeTransforms_00d653f0(Visitor* a1, Node* a2);
+    void synchronizeTransforms(Visitor* a1, Node* a2);
 };
 
 // Calls a1->v04 with each item's SweepTransform result and property pointer, using m_68 (or a2->FUN_00c91020() if m_68 is not positive), between v18 and v19.
 // @fnv 0x00d653f0
-// src: HAVOK_LIB 0x00d653f0
-void S00d653f0_Obj::hkpShapeDisplayViewer_synchronizeTransforms_00d653f0(Visitor* apVisitor, Node* apNode)
+// src: XBOX_RETAIL_PDB 0x82a55630 (was HAVOK_LIB)
+void hkpShapeDisplayViewer_View14::synchronizeTransforms(Visitor* apVisitor, Node* apNode)
 {
     float f = (m_68 > 0.0f) ? m_68 : apNode->hkpWorld_getCurrentTime();
     apVisitor->v18();
@@ -1448,7 +1450,7 @@ void S00d653f0_Obj::hkpShapeDisplayViewer_synchronizeTransforms_00d653f0(Visitor
                         pItem->hasProperty(0x1134) ? pItem->getProperty(0x1134).getPtr() : (char*)pItem + 0x10;
                     __declspec(align(16)) OutVec sweptTransform;
                     pItem->m_e0.SweepTransform(f, &sweptTransform);
-                    apVisitor->v04(&sweptTransform, p, DAT_01268fe0);
+                    apVisitor->v04(&sweptTransform, p, hkpShapeDisplayViewer_m_tag);
                     ++j;
                 } while (j < pItemList->m_uiItemCount);
             }
@@ -1491,7 +1493,7 @@ struct Singleton
     void* volatile m_10;
 };
 
-extern void* g_01268fe0;
+extern void* hkpShapeDisplayViewer_m_tag_View; // src: XBOX_RETAIL_PDB 0x830ff650 (old: g_01268fe0)
 Singleton* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkArrayUtil__reserve(void* mem, ArrayStruct* array, int numElem, int sizeElem);
 
@@ -1524,7 +1526,7 @@ void Shell::hkpShapeDisplayViewer_removeAllGeometries(int worldIndex)
     for (int i = 0; i < entry->m_aiIndexedValues.m_iArrayLength; i++)
     {
         int nItem = (int)entry->m_aiIndexedValues.m_pData[i];
-        m_pListener->FUN_v5(entry->m_aiIndexedValues.m_pData[i], g_01268fe0, *(int*)nItem);
+        m_pListener->FUN_v5(entry->m_aiIndexedValues.m_pData[i], hkpShapeDisplayViewer_m_tag_View, *(int*)nItem);
     }
     ArrayStruct* arr = &entry->m_aiIndexedValues;
     Singleton* holder = hkMemoryRouter_getInstance();
@@ -1649,16 +1651,16 @@ static DisplayOuter* GetDisplayOuter(AudioNodeSub* p)
 {
     return (DisplayOuter*)((char*)p - sizeof(DisplayPrimary));
 }
-extern int DAT_01268fe0;
+extern int hkpShapeDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff650 (old: DAT_01268fe0)
 struct S_00c6d840_Q : S_00c6d840
 {
     S_00c6d840_Pair FindEntry(int key, int unused);
 };
-struct FUN_00d655e0_Q : FUN_00d655e0_class
+struct hkpShapeDisplayViewer_View8 : hkpShapeDisplayViewer_View9 // src: XBOX_RETAIL_PDB 0x82a55a88 (old: FUN_00d655e0_Q)
 {
     int FindItemIndex(int key);
 };
-void* __cdecl GetProperty1134(D66180Entity* e);
+void* __cdecl hkpShapeDisplayViewer_getId(D66180Entity* e);
 // Module local helper: it is called from exactly one place, so the compiler
 // hands it the sound in EAX and keeps the two other arguments on the stack.
 // Resolves a display result for pParam, notifies the voice host, adjusts the audio buffer, and removes the matching item from the item list.
@@ -1675,7 +1677,7 @@ void AudioNodeSub::hkpShapeDisplayViewer_entityRemovedCallback(AudioParam* entit
     bool usedDefault;
     iResult = _getProxyShape((S_00c6d840*)entity, checkOverride, &usedDefault);
 
-    FUN_00d655e0_Q* pList = (FUN_00d655e0_Q*)((char*)self - 0x28);
+    hkpShapeDisplayViewer_View8* pList = (hkpShapeDisplayViewer_View8*)((char*)self - 0x28);
     int iIndex = pList->FindItemIndex(entity->m_i08);
     if (iIndex < 0)
     {
@@ -1688,9 +1690,9 @@ void AudioNodeSub::hkpShapeDisplayViewer_entityRemovedCallback(AudioParam* entit
         displayResult = entity->m_i10;
 
     iResult = displayResult;
-    int iKey = (int)(size_t)GetProperty1134((D66180Entity*)entity);
+    int iKey = (int)(size_t)hkpShapeDisplayViewer_getId((D66180Entity*)entity);
     AudioVoiceHost* pVoiceHost = GetDisplayOuter(self)->m_display;
-    pVoiceHost->v14(iKey, DAT_01268fe0, iResult);
+    pVoiceHost->v14(iKey, hkpShapeDisplayViewer_m_tag, iResult);
 
     if (self->m_bPlayed && iResult)
     {
@@ -1751,7 +1753,7 @@ struct S_00d65970_Elem
 struct S_00d65970_B28;
 struct S_00d65970_B2c;
 
-struct S_00d65970_Arg
+struct hkpWorld_View27 // src: XBOX_RETAIL_PDB 0x82962f58 (old: S_00d65970_Arg)
 {
     int unk00;
     int unk04;
@@ -1774,7 +1776,7 @@ struct S_00d65970_Arg
 
 struct S_00d65970_Node
 {
-    S_00d65970_Arg* arg;
+    hkpWorld_View27* arg;
     hkArray<S_00d65970_Item*> arr;
     S_00d65970_Node()
     {}
@@ -1809,10 +1811,10 @@ struct S_00d65970_B2c
     int unk00;
 };
 
-struct S_00d65970_Obj : S_00d65970_Base0, S_00d65970_B28, S_00d65970_B2c
+struct hkpShapeDisplayViewer_View15 : S_00d65970_Base0, S_00d65970_B28, S_00d65970_B2c // src: XBOX_RETAIL_PDB 0x82a56018 (old: S_00d65970_Obj)
 {
     hkArray<S_00d65970_Node*> nodes;
-    void hkpShapeDisplayViewer_addWorld(S_00d65970_Arg* world);
+    void hkpShapeDisplayViewer_addWorld(hkpWorld_View27* world);
 };
 
 // Creates a node from arg, appends it to the nodes array, and calls vfn1 on all items in arg's element arrays.
@@ -1821,7 +1823,7 @@ struct S_00d65970_Obj : S_00d65970_Base0, S_00d65970_B28, S_00d65970_B2c
 // pdb: hkpShapeDisplayViewer::addWorld | hkpShapeDisplayViewer.obj | retail, upstream name already matches, high
 // pdb params: world
 // pdb locals: wed
-void S_00d65970_Obj::hkpShapeDisplayViewer_addWorld(S_00d65970_Arg* world)
+void hkpShapeDisplayViewer_View15::hkpShapeDisplayViewer_addWorld(hkpWorld_View27* world)
 {
     world->hkpWorld_addEntityListener(this);
     world->hkpWorld_addWorldPostSimulationListener(this);

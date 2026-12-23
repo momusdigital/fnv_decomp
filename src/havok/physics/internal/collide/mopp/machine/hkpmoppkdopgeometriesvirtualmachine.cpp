@@ -13,10 +13,10 @@ static inline hkBool& AssignMoppFlag(hkBool& flag, bool value)
     return flag;
 }
 
-struct __declspec(align(16)) E5CF70Solver
+struct __declspec(align(16)) hkpMoppKDopGeometriesVirtualMachine_View // src: XBOX_RETAIL_PDB 0x82b837a0 (old: E5CF70Solver)
 {
-    E5CF70Solver();
-    ~E5CF70Solver();
+    hkpMoppKDopGeometriesVirtualMachine_View();
+    ~hkpMoppKDopGeometriesVirtualMachine_View();
 
     __declspec(nothrow) void solve(void* a, void* b, void* c);
 
@@ -74,7 +74,7 @@ struct __declspec(align(16)) E5CF70Solver
     int unkCC;
 };
 
-// Constructs an E5CF70Solver on the stack and forwards the three arguments to its solve method.
+// Constructs an hkpMoppKDopGeometriesVirtualMachine_View on the stack and forwards the three arguments to its solve method.
 // @fnv 0x00e5cf70
 // pdb: hkMoppKDopGeometriesVirtualMachine_query | hkpMoppMachine.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkMoppSphereVirtualMachine_querySphere
@@ -82,7 +82,7 @@ struct __declspec(align(16)) E5CF70Solver
 // pdb locals: machine
 void __cdecl SolveWithSolver(void* a, void* b, void* c)
 {
-    E5CF70Solver solver;
+    hkpMoppKDopGeometriesVirtualMachine_View solver;
     solver.solve(a, b, c);
 }
 
@@ -297,7 +297,7 @@ struct FlagArg
     FlagArg(const FlagArg& o) : b(o.b)
     {}
 };
-struct FUN_00e65080_cls
+struct hkpMoppKDopGeometriesVirtualMachine_View3 // src: XBOX_RETAIL_PDB 0x82b82620 (old: FUN_00e65080_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -362,7 +362,7 @@ struct FUN_00e65080_cls
 // src: HAVOK_LIB 0x00e65080
 // pdb: hkpMoppKDopGeometriesVirtualMachine::addHit | hkpMoppKDopGeometriesVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: id, properties
-void FUN_00e65080_cls::hkpMoppKDopGeometriesVirtualMachine_addHit(void* id, unsigned int properties)
+void hkpMoppKDopGeometriesVirtualMachine_View3::hkpMoppKDopGeometriesVirtualMachine_addHit(void* id, unsigned int properties)
 {
     if (m_34.indexOf(id) == -1)
     {
@@ -433,14 +433,14 @@ struct E65Solver
     E65Key m_key;
     hkBool m_flag;
     void hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(E65Out* out, int v);
-    void ProcessEntries_00e65d90(E65Input* in, E65Key* key, int param);
+    void hkpMoppKDopGeometriesVirtualMachine_queryMopp(E65Input* in, E65Key* key, int param);
 };
 // @fnv 0x00e65d90
-// src: GUESS 0x00e65d90 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b837a0
 // pdb: hkpMoppKDopGeometriesVirtualMachine::queryMopp | hkpMoppKDopGeometriesVirtualMachine.obj | retail, object-file run extension, low
 // pdb params: code, queryInput, kDopGeometries
 // pdb locals: query
-void E65Solver::ProcessEntries_00e65d90(E65Input* apInput, E65Key* __restrict key, int aiDataBlock)
+void E65Solver::hkpMoppKDopGeometriesVirtualMachine_queryMopp(E65Input* apInput, E65Key* __restrict key, int aiDataBlock)
 {
     m_kIntegerDataBlock = aiDataBlock;
     E65Out out;
@@ -529,7 +529,7 @@ struct MoppErrorStream
 
     void* writer;
 
-    void FUN_00cb1600(char*, int);
+    void hkErrStream_Constructor(char*, int);
 
     void ProcessAndReturnValue_00cc01c0(const char*);
 
@@ -548,7 +548,7 @@ struct MoppError
     virtual int message(int, int, const char*, const char*, int);
 };
 
-extern int DAT_01268360;
+extern int hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 // pdb: class hkpMoppFindAllVirtualMachine, size 0x10 (here 0x4), bases: hkpMoppVirtualMachine, 0 members
 struct hkpMoppFindAllVirtualMachine
@@ -794,12 +794,12 @@ void hkpMoppFindAllVirtualMachine::queryOnTree(const MoppState* query, const uns
 
             MoppErrorStream errorStream;
 
-            errorStream.FUN_00cb1600(reinterpret_cast<char*>(errorBuffer), sizeof(errorBuffer));
+            errorStream.hkErrStream_Constructor(reinterpret_cast<char*>(errorBuffer), sizeof(errorBuffer));
 
             errorStream.ProcessAndReturnValue_00cc01c0(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
-            if (reinterpret_cast<MoppError*>(DAT_01268360)
+            if (reinterpret_cast<MoppError*>(hkSingleton_s_instance_2)
                     ->message(3, 0x1298fedd, reinterpret_cast<char*>(errorBuffer),
                               ".\\Collide\\Mopp\\Machine\\hkpMoppFindAllVirtualMachine.cpp", 113))
 
@@ -986,7 +986,7 @@ static inline int S00e65140_read24(const unsigned char* PC)
     return v;
 }
 
-struct S_00e65140_VM
+struct hkpMoppKDopGeometriesVirtualMachine_View2 // src: XBOX_RETAIL_PDB 0x82b82620 (old: S_00e65140_VM)
 {
     int unk00;
     int unk04;
@@ -1028,7 +1028,7 @@ struct S_00e65140_VM
 // pdb: hkpMoppKDopGeometriesVirtualMachine::queryMoppKDopGeometriesRecurse | hkpMoppKDopGeometriesVirtualMachine.obj | retail, string-set bridge, high
 // pdb params: query, PC
 // pdb locals: scaledQuery, assertBuf, ostr
-void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(const S_00e65140_Query* query, const unsigned char* PC)
+void hkpMoppKDopGeometriesVirtualMachine_View2::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(const S_00e65140_Query* query, const unsigned char* PC)
 {
     S_00e65140_Query scaledQuery;
     int axis;
@@ -1440,10 +1440,10 @@ void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesR
         default: {
             unsigned int assertBuf[128];
             MoppErrorStream ostr;
-            ostr.FUN_00cb1600((char*)assertBuf, 0x200);
+            ostr.hkErrStream_Constructor((char*)assertBuf, 0x200);
             ostr.ProcessAndReturnValue_00cc01c0(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
-            if (reinterpret_cast<MoppError*>(DAT_01268360)
+            if (reinterpret_cast<MoppError*>(hkSingleton_s_instance_2)
                     ->message(3, 0x1298fedd, (const char*)assertBuf,
                               ".\\Collide\\Mopp\\Machine\\hkpMoppKDopGeometriesVirtualMachine.cpp", 0x251))
             {

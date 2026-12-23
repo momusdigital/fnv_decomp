@@ -87,7 +87,7 @@ struct TraceEntry12
     unsigned int timestamp;
     unsigned int unk08;
 };
-struct FUN_00d0b280_cls
+struct hkpDefaultWorldMaintenanceMgr_View // src: XBOX_RETAIL_PDB 0x829eac40 (old: FUN_00d0b280_cls)
 {
     int unk00;
     int unk04;
@@ -101,7 +101,7 @@ struct FUN_00d0b280_cls
 // src: HAVOK_LIB 0x00d0b280
 // pdb: hkpDefaultWorldMaintenanceMgr::performMaintenance | hkpDefaultWorldMaintenanceMgr.obj | retail, string-set bridge, high
 // pdb params: world, stepInfo
-void FUN_00d0b280_cls::hkpDefaultWorldMaintenanceMgr_performMaintenance(float* world, float* stepInfo)
+void hkpDefaultWorldMaintenanceMgr_View::hkpDefaultWorldMaintenanceMgr_performMaintenance(float* world, float* stepInfo)
 {
     TraceBuffer* buffer = (TraceBuffer*)TlsGetValue(DAT_0126835c);
     unsigned char* current = buffer->current;
@@ -152,20 +152,21 @@ extern const char str_010cd380[];
 extern const char str_010cd36c[];
 extern const char str_01076f38[];
 
-struct FUN_00d0b350_cls
+struct hkpDefaultWorldMaintenanceMgr_View2 // src: XBOX_RETAIL_PDB 0x829ead30 (old: FUN_00d0b350_cls)
 {
     int unk00;
     int unk04;
     int unk08;
     float unk0c;
     void hkpDefaultWorldMaintenanceMgr_resetWorldTime(float* first, float* second);
-    void TraceConditionalCall(float* world, float* stepInfo);
+    void performMaintenanceNoSplit(float* world, float* stepInfo);
 };
 // Writes a trace entry, calls FUN_00d0b3e0(first, second) if *second >= unk0c, then writes a closing trace entry.
 // @fnv 0x00d0b350
+// src: XBOX_RETAIL_PDB 0x829ead30
 // pdb: hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit | hkpDefaultWorldMaintenanceMgr.obj | retail, string-set bridge, high
 // pdb params: world, stepInfo
-void FUN_00d0b350_cls::TraceConditionalCall(float* world, float* stepInfo)
+void hkpDefaultWorldMaintenanceMgr_View2::performMaintenanceNoSplit(float* world, float* stepInfo)
 {
     TraceBuffer* buffer = (TraceBuffer*)TlsGetValue(DAT_0126835c);
     unsigned char* current = buffer->current;

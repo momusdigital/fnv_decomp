@@ -34,20 +34,20 @@ struct MemContextGuard
         tls_state = m_iOld;
     }
 };
-class GlobalObjectO2_00a7b610
+class NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
   public:
     const char* m_pcName;
-    const GlobalObjectO2_00a7b610* m_pBaseRTTI;
+    const NiRTTI_View3* m_pBaseRTTI;
     const char* GetName() const
     {
         return m_pcName;
     }
 };
-extern GlobalObjectO2_00a7b610 g_01268224;
+extern NiRTTI_View3 bhkShapePhantom_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fea04 (old: g_01268224)
 char* NiViewerStrings_NiGetViewerString_Title(const char* pcText);
-void HK2NI_00624b10(NiMatrix3* pkOut, const hkRotation* pkIn);
-void FUN_00458620(NiPoint3* pkOut, const hkVector4* pkIn);
+void HK2NI_4(NiMatrix3* pkOut, const hkRotation* pkIn);
+void HK2NI_2(NiPoint3* pkOut, const hkVector4* pkIn);
 struct Arg_00c9f830
 {
     unsigned int unk00;
@@ -61,16 +61,16 @@ struct Arg_00c9f830
     __m128 unk20;
     __m128 unk30;
 };
-struct Obj_00c9f830
+struct bhkAabbPhantom_View // src: XBOX_RETAIL_PDB 0x82432698 (old: Obj_00c9f830)
 {
     void bhkWorldObject_CopyCinfo(Arg_00c9f830* arInfo);
     void bhkAabbPhantom_GetAabb(__m128* arB);
     void bhkAabbPhantom_CopyCinfo(Arg_00c9f830* arInfo);
 };
-extern __m128 DAT_01267e30;
+extern __m128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern __m128 DAT_010c71b0;
 void __stdcall FUN_00cb31a0_sub_a(__m128* arPos);
-struct FUN_00cb31a0_cls
+struct bhkRigidBodyT_View // src: XBOX_RETAIL_PDB 0x82987968 (old: FUN_00cb31a0_cls)
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     __m128 m_20;
@@ -78,8 +78,8 @@ struct FUN_00cb31a0_cls
     __m128 m_40;
 
     void Sub_b(__m128* arRot);
-    void Sub_c(FUN_00cb31a0_cls* p);
-    void bhkRigidBodyT_PostInit(FUN_00cb31a0_cls* arInfo);
+    void Sub_c(bhkRigidBodyT_View* p);
+    void bhkRigidBodyT_PostInit(bhkRigidBodyT_View* arInfo);
 };
 struct Sub
 {
@@ -90,17 +90,17 @@ struct Cls
 {
     char pad[0x20];
     Sub m_20;
-    void FUN_00c8d130(__m128* arRot);
+    void bhkRigidBody_GetRotation_2(__m128* arRot);
     Arg* bhkRigidBodyT_GetRotation(Arg* arRot);
 };
 struct Arg
 {
     void setMulInverse(__m128* q0, Sub* q1);
 };
-class S00cb3250_Object
+class bhkRigidBodyT_View4 // src: XBOX_RETAIL_PDB 0x82987a70 (old: S00cb3250_Object)
 {
   public:
-    void FUN_00c8d1a0(hkQuaternion* pQuery);
+    void bhkRigidBody_SetRotation(hkQuaternion* pQuery);
     void bhkRigidBodyT_SetRotation(int arRot);
     unsigned int unk00;
     unsigned int unk04;
@@ -515,7 +515,7 @@ struct F9_Obj
     int unk168;
     int unk16C;
     F9_Obj(int a, const F9_Mat* m, int b);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
     static void* operator new(unsigned int n)
     {
         F9_Alloc& h = hkMemoryRouter_getInstance()->heap();
@@ -1228,7 +1228,7 @@ struct C9FA20_Data
         m_30 = _mm_setzero_ps();
     }
 };
-struct C9FA20_Owner
+struct bhkAabbPhantom_View4 // src: XBOX_RETAIL_PDB 0x82970020 (old: C9FA20_Owner)
 {
     int unk00;
     int unk04;
@@ -1255,7 +1255,7 @@ struct ScaleParams
     float unk10;
 };
 
-struct FUN_00cb30d0_cls
+struct bhkRigidBodyT_View3 // src: XBOX_RETAIL_PDB 0x82987840 (old: FUN_00cb30d0_cls)
 {
     virtual void VSlot00();
     virtual void VSlot01();
@@ -1320,7 +1320,7 @@ struct FUN_00cb30d0_cls
 // pdb: bhkRigidBodyT::CopyMembers | bhkRigidBodyT.obj | retail, upstream name already matches, high
 // pdb params: pDest, arCloneData
 // pdb locals: fscale, cinfo
-void FUN_00cb30d0_cls::bhkRigidBodyT_CopyMembers(void* pDest, ScaleParams* arCloneData)
+void bhkRigidBodyT_View3::bhkRigidBodyT_CopyMembers(void* pDest, ScaleParams* arCloneData)
 {
     unsigned char flag;
     char* obj = static_cast<char*>(VSlot45(&flag));
@@ -1424,7 +1424,7 @@ void RigidMotionDAD::bhkRigidBodyT_SetPosRot(const hkVector4& arPos, const hkQua
     worldPosition.setAdd4(newPosition, arPos);
     __declspec(align(16)) hkQuaternion newRotation;
     newRotation.setMul(arRot, m_localRotation);
-    newRotation.normalize_005611c0();
+    newRotation.hkQuaternion_normalize_2();
     SetPosRot(worldPosition, newRotation);
 }
 #pragma strict_gs_check(pop)

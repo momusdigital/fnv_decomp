@@ -62,10 +62,10 @@ struct S00da0780_Member
     int m_iWordAt00;
 };
 
-class __declspec(align(16)) S00da0780_Object
+class __declspec(align(16)) hkLocalFrameGroup // src: EXE 0x010d460c (old: S00da0780_Object)
 {
   public:
-    S00da0780_Object(FinishingFlag flag) : m_kMember(flag)
+    hkLocalFrameGroup(FinishingFlag flag) : m_kMember(flag)
     {}
     virtual void vf00();
     int unk04;
@@ -81,7 +81,7 @@ const void* __cdecl getVtablehkLocalFrameGroup()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00da0780_Object kObject(flag);
+    hkLocalFrameGroup kObject(flag);
     return *reinterpret_cast<const void**>(&kObject);
 }
 
@@ -141,7 +141,7 @@ const void* __cdecl getVtablehkSimpleLocalFrame()
 }  // namespace fnv_00da07d0
 
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00da7180_cls
+__declspec(align(16)) struct hkpMoppAabbCastVirtualMachineQueryInt
 {
     __m128 m_v00;
     __m128 m_v10;
@@ -151,12 +151,12 @@ __declspec(align(16)) struct FUN_00da7180_cls
     unsigned int m_i2C;
     unsigned int m_i30;
 
-    FUN_00da7180_cls* AssignFields_00da7180(const FUN_00da7180_cls* src);
+    hkpMoppAabbCastVirtualMachineQueryInt* OperatorAssign(const hkpMoppAabbCastVirtualMachineQueryInt* src);
 };
 
 // @fnv 0x00da7180
-// src: GUESS 0x00da7180 (confidence: low)
-FUN_00da7180_cls* FUN_00da7180_cls::AssignFields_00da7180(const FUN_00da7180_cls* src)
+// src: XBOX_DEBUG_PDB 0x836282d8
+hkpMoppAabbCastVirtualMachineQueryInt* hkpMoppAabbCastVirtualMachineQueryInt::OperatorAssign(const hkpMoppAabbCastVirtualMachineQueryInt* src)
 {
     _mm_store_ps((float*)&m_v00, _mm_load_ps((const float*)&src->m_v00));
     _mm_store_ps((float*)&m_v10, _mm_load_ps((const float*)&src->m_v10));

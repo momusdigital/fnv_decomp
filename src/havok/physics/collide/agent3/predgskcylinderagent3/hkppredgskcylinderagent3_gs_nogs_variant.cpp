@@ -122,7 +122,7 @@ struct __declspec(align(16)) LocalSource
 
     void CopyBase(LocalSource* src);
 };
-float __cdecl ComputeExtendedResult(LocalSource* source, void* arg2, FNVFlags* flags_in);
+float __cdecl separatingDistanceUsingCapsuleRepresentations(LocalSource* source, void* arg2, FNVFlags* flags_in);
 struct D40AF0State
 {
     unsigned short m_iSlotIds[4];
@@ -136,7 +136,7 @@ struct D40AF0Mask
 };
 static void convertCylinderCacheToCapsuleCache(D40AF0State* s, D40AF0Mask* m);
 void D40AF0Caller(D40AF0State* s, D40AF0Mask* m);
-void __fastcall FUN_00c905b0(void* selfVal);
+void __fastcall hkReferencedObject_removeReference(void* selfVal);
 static void restoreOriginalShapesInCdBodies(void** cdBodies, void** originalCdBodies);
 extern void** volatile g_d409d0_vals;
 extern void** volatile g_d409d0_slots;
@@ -157,7 +157,7 @@ struct D40A10Holder
         return *allocator;
     }
 };
-struct D40A10Shape
+struct hkpCylinderShape_View4 // src: XBOX_RETAIL_PDB 0x82a453c0 (old: D40A10Shape)
 {
     int unk00;
     int unk04;
@@ -175,20 +175,20 @@ struct D40A10Shape
     float unk34;
     float unk38;
     float unk3c;
-    float FUN_00d571a0();
+    float hkpCylinderShape_getCylinderRadius();
 };
-struct D40A10Node
+struct hkpCapsuleShape_View2 // src: XBOX_DEBUG_PDB 0x834abfb0 (old: D40A10Node)
 {
     int unk00;
     short unk04;
     short unk06;
     int unk08;
     int unk0c;
-    D40A10Node* FUN_00d22590(float* vertexA, float* vertexB, float val);
+    hkpCapsuleShape_View2* hkpCapsuleShape_Constructor(float* vertexA, float* vertexB, float val);
 };
 struct D40A10Entry
 {
-    D40A10Node* m_node;
+    hkpCapsuleShape_View2* m_node;
     int m_uiEdgeIndex;
     int m_data;
     FNVTypeRecord* m_record;
@@ -265,9 +265,9 @@ struct Shape : ShapeHeader
 {
     CylAgentVector4 minBound, maxBound;
 
-    float FUN_00d571a0();
-    void FUN_00c905b0();
-    Shape* FUN_00d22590(CylAgentVector4*, CylAgentVector4*, float);
+    float hkpCylinderShape_getCylinderRadius();
+    void hkReferencedObject_removeReference();
+    Shape* hkpCapsuleShape_Constructor(CylAgentVector4*, CylAgentVector4*, float);
 };
 
 struct Body
@@ -3497,8 +3497,8 @@ __forceinline Shape* makeShape(Shape* shape)
     Shape* p = (Shape*)hkMemoryRouter_getInstance()->allocator->allocate(64);
     p->allocationSize = 64;
     float radius = shape->radius;
-    float inflated = (float)(shape->FUN_00d571a0() + radius + 0.0020000000949949026);
-    return p->FUN_00d22590(&shape->minBound, &shape->maxBound, inflated);
+    float inflated = (float)(shape->hkpCylinderShape_getCylinderRadius() + radius + 0.0020000000949949026);
+    return p->hkpCapsuleShape_Constructor(&shape->minBound, &shape->maxBound, inflated);
 }
 
 struct Frame
@@ -3698,7 +3698,7 @@ Cache* __cdecl hkPredGskCylinderAgent3_process(Agent3ProcessInput* input, State*
             if (sharedActive.active[i])
             {
 
-                if (magnitude > double(0.1f) && ComputeExtendedResult((LocalSource*)input, entry, (FNVFlags*)agentData) < 0)
+                if (magnitude > double(0.1f) && separatingDistanceUsingCapsuleRepresentations((LocalSource*)input, entry, (FNVFlags*)agentData) < 0)
                 {
                     sharedActive.active[i] = 0;
                     agentData->feature.flags &= ~(4 << i);
@@ -3707,7 +3707,7 @@ Cache* __cdecl hkPredGskCylinderAgent3_process(Agent3ProcessInput* input, State*
                 }
             }
             else if (magnitude < 0.05000000074505806 ||
-                     ComputeExtendedResult((LocalSource*)input, entry, (FNVFlags*)agentData) > 0.01f)
+                     separatingDistanceUsingCapsuleRepresentations((LocalSource*)input, entry, (FNVFlags*)agentData) > 0.01f)
             {
 
                 sharedActive.active[i] = 1;
@@ -3973,7 +3973,7 @@ cleanup:
     for (int m = 0; m < 2; ++m)
         if (saved[m])
         {
-            (*bodies[m])->shape->FUN_00c905b0();
+            (*bodies[m])->shape->hkReferencedObject_removeReference();
             *bodies[m] = saved[m];
         }
 

@@ -8,13 +8,13 @@
 unsigned long GetCurrentThreadId();
 void FalloutAudioMedia_MediaAccessLeave();
 
-extern char DAT_011dd310;
-extern char DAT_011dd311;
-extern unsigned char DAT_011dd313;
-extern unsigned long DAT_011dd314;
-extern unsigned long DAT_011dd334;
-extern unsigned long DAT_011dd348;
-extern unsigned long DAT_011dd368;
+extern char FalloutAudioMedia_cMediaAFlags; // src: XBOX_RETAIL_PDB 0x83076558 (old: DAT_011dd310)
+extern char FalloutAudioMedia_cMediaBFlags; // src: XBOX_RETAIL_PDB 0x83076559 (old: DAT_011dd311)
+extern unsigned char FalloutAudioMedia_bRadioOn; // src: XBOX_RETAIL_PDB 0x8307655b (confidence: medium) (old: DAT_011dd313)
+extern unsigned long FalloutAudioMedia_eMediaAType; // src: XBOX_RETAIL_PDB 0x8307655c (old: DAT_011dd314)
+extern unsigned long FalloutAudioMedia_uiMediaAID; // src: XBOX_RETAIL_PDB 0x8307657c (old: DAT_011dd334)
+extern unsigned long FalloutAudioMedia_eMediaBType; // src: XBOX_RETAIL_PDB 0x83076590 (old: DAT_011dd348)
+extern unsigned long FalloutAudioMedia_uiMediaBID; // src: XBOX_RETAIL_PDB 0x830765b0 (old: DAT_011dd368)
 extern float DAT_011dd300;
 extern float DAT_011dd304;
 extern float DAT_011dd308;

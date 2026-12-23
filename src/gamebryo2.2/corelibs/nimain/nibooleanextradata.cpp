@@ -8,16 +8,16 @@
 #include "../../../../include/NiObject.h"
 #include "../../../../include/NiStream.h"
 
-extern NiRTTI g_011f5f5c;
+extern NiRTTI NiBooleanExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831076f8 (old: g_011f5f5c)
 
 // @fnv 0x00a9af30
 // src: COMMUNITY 0x00a9af30
 NiRTTI* __cdecl NiBooleanExtraData_GetRTTI()
 {
-    return &g_011f5f5c;
+    return &NiBooleanExtraData_ms_RTTI;
 }
 
-extern int DAT_010a112c;
+extern int NiBooleanExtraData_vftable; // src: EXE 0x010a112c (old: DAT_010a112c)
 
 // @fnv 0x00a9af90
 // src: EXE 0x00a9af90
@@ -29,8 +29,8 @@ void* __cdecl NiBooleanExtraData_CreateObject()
     if (p)
     {
         NiExtraData* pExtraData = static_cast<NiExtraData*>(p);
-        pExtraData->FUN_00a7b2e0();
-        *reinterpret_cast<void**>(p) = &DAT_010a112c;
+        pExtraData->NiExtraData_Constructor();
+        *reinterpret_cast<void**>(p) = &NiBooleanExtraData_vftable;
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(p) + 0xc) = 0;
     }
     else
@@ -45,10 +45,11 @@ extern void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 
 // @fnv 0x00a9afc0
+// src: XBOX_RETAIL_PDB 0x82c403f0
 // pdb: NiBooleanExtraData::`scalar deleting destructor' | NiBooleanExtraData.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a9afc0(NiBooleanExtraData* self, void*, unsigned int flags)
+void* __fastcall NiBooleanExtraData_ScalarDeletingDestructor(NiBooleanExtraData* self, void*, unsigned int flags)
 {
-    *reinterpret_cast<void**>(self) = &DAT_010a112c;
+    *reinterpret_cast<void**>(self) = &NiBooleanExtraData_vftable;
     _FUN_00a7b300();
     if (flags & 1)
         __Dummy_00b6fef0(self, 0x10);
@@ -76,8 +77,8 @@ NiBooleanExtraData* __fastcall NiBooleanExtraData_CreateClone(NiBooleanExtraData
     NiBooleanExtraData* pkClone = static_cast<NiBooleanExtraData*>(BSFadeNode::operator new(0x10));
     if (pkClone)
     {
-        pkClone->FUN_00a7b2e0();
-        *reinterpret_cast<void**>(pkClone) = &DAT_010a112c;
+        pkClone->NiExtraData_Constructor();
+        *reinterpret_cast<void**>(pkClone) = &NiBooleanExtraData_vftable;
         pkClone->m_bValue = false;
     }
     else
@@ -150,21 +151,22 @@ struct ObjArray
     unsigned short m_0E;
 };
 
-extern void* DAT_011f5f5c;
+extern void* NiBooleanExtraData_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x831076f8 (old: DAT_011f5f5c)
 extern const char str_010a11c0[];
 void* __cdecl LookupRtti(void* rtti);
 void* __cdecl LookupName(const char* pcPrefix, unsigned char bValue);
 
 extern void TouchExtraData();
 
-// Calls Touch, then appends the RTTI pointer for DAT_011f5f5c and the result of LookupName(str_010a11c0, m_0C) to the array, growing it when full.
+// Calls Touch, then appends the RTTI pointer for NiBooleanExtraData_ms_RTTI_View and the result of LookupName(str_010a11c0, m_0C) to the array, growing it when full.
 // @fnv 0x00a9b090
+// src: XBOX_RETAIL_PDB 0x82c40548
 // pdb: NiBooleanExtraData::GetViewerStrings | NiBooleanExtraData.obj | retail, string-set bridge, high
 // pdb params: pStrings
-void __fastcall AppendRttiAndName(NiBooleanExtraData* self, void*, ObjArray* pArray)
+void __fastcall NiBooleanExtraData_GetViewerStrings(NiBooleanExtraData* self, void*, ObjArray* pArray)
 {
     reinterpret_cast<void (__thiscall*)(NiExtraData*, ObjArray*)>(&TouchExtraData)(self, pArray);
-    void* v = LookupRtti(DAT_011f5f5c);
+    void* v = LookupRtti(NiBooleanExtraData_ms_RTTI_View);
     unsigned int count = pArray->m_0A;
     unsigned int cap = pArray->m_08;
     if (count >= cap)

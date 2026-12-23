@@ -9,7 +9,7 @@
 #include "../../../../../include/NiMatrix3.h"
 #include "../../../../../include/NiAVObject.h"
 
-void __cdecl NiSinCos_004169a0(float, float&, float&);
+void __cdecl NiSinCos_2(float, float&, float&);
 double __cdecl NiAbs_00408820(float);
 extern const double DAT_01017cf8;
 

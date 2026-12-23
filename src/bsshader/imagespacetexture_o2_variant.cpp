@@ -3,7 +3,7 @@
 
 #include "imagespacetexture_decls.h"
 
-struct FUN_00ba3770_struct
+struct ImageSpaceTexture_View8 // src: XBOX_DEBUG_PDB 0x831d9e20 (old: FUN_00ba3770_struct)
 {
     int __thiscall ImageSpaceTexture_GetRenderedTexture();
 };
@@ -11,7 +11,7 @@ struct FUN_00ba3770_struct
 // @fnv 0x00ba3770
 // src: XBOX_PDB 0x00ba3770
 // pdb: ImageSpaceTexture::GetRenderedTexture | ImageSpaceTexture.obj | debug, upstream name already matches, high
-int __thiscall FUN_00ba3770_struct::ImageSpaceTexture_GetRenderedTexture()
+int __thiscall ImageSpaceTexture_View8::ImageSpaceTexture_GetRenderedTexture()
 {
     if (reinterpret_cast<char*>(this)[1])
         return *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 4);
@@ -33,18 +33,18 @@ struct Tex00ba37f0
             F1();
     }
 };
-struct Holder00ba37f0
+struct ImageSpaceTexture_View17 // src: XBOX_RETAIL_PDB 0x82202a08 (old: Holder00ba37f0)
 {
     bool b0;
     bool b1;
     Tex00ba37f0* pTileTexture;
-    void __thiscall ImageSpaceTexture_SetTexture_00ba37f0(Tex00ba37f0* apTex);
+    void __thiscall ImageSpaceTexture_SetTexture_2(Tex00ba37f0* apTex);
 };
 // @fnv 0x00ba37f0
-// src: COMMUNITY 0x00ba37f0
+// src: XBOX_RETAIL_PDB 0x82202a08 (was COMMUNITY)
 // pdb: ImageSpaceTexture::SetTexture | ImageSpaceTexture.obj | debug, object-file gap fill, medium
 // pdb params: apTex
-void __thiscall Holder00ba37f0::ImageSpaceTexture_SetTexture_00ba37f0(Tex00ba37f0* apTex)
+void __thiscall ImageSpaceTexture_View17::ImageSpaceTexture_SetTexture_2(Tex00ba37f0* apTex)
 {
     if (pTileTexture != apTex)
     {
@@ -104,7 +104,7 @@ struct R_00ba39a0
     virtual void f1();
     long m_rc;
 };
-struct H_00ba39a0
+struct ImageSpaceTexture_View16 // src: XBOX_RETAIL_PDB 0x82238c78 (old: H_00ba39a0)
 {
     bool b0;
     bool b1;
@@ -117,12 +117,12 @@ struct H_00ba39a0
 // @fnv 0x00ba39a0
 // src: COMMUNITY 0x00ba39a0
 // pdb: ImageSpaceTexture::ReturnRenderedTexture | ImageSpaceTexture.obj | retail, upstream name already matches, high
-void H_00ba39a0::ImageSpaceTexture_ReturnRenderedTexture()
+void ImageSpaceTexture_View16::ImageSpaceTexture_ReturnRenderedTexture()
 {
     if (!b2)
         return;
     b2 = false;
-    DAT_011f91a8->AddRenderedTexture(b1 ? (BSRenderedTexture*)p : 0);
+    BSShaderManager_pTextureManager->AddRenderedTexture(b1 ? (BSRenderedTexture*)p : 0);
     R_00ba39a0* tex = p;
     if (tex)
     {
@@ -214,14 +214,14 @@ void __thiscall Holder::ImageSpaceTexture_ClearTexture()
 
 class NiRenderer;
 
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 
-struct TexMgr00ba3840
+struct BSTextureManager_View10 // src: XBOX_RETAIL_PDB 0x828a6c60 (old: TexMgr00ba3840)
 {
     Tex00ba37f0* CreateRenderTargetTexture(NiRenderer*, int, unsigned int, void*, unsigned int);
 };
 
-struct H_00ba3840
+struct ImageSpaceTexture_View15 // src: XBOX_RETAIL_PDB 0x8223fb70 (old: H_00ba3840)
 {
     char _0;
     bool b1;
@@ -236,9 +236,9 @@ struct H_00ba3840
 // pdb: ImageSpaceTexture::BorrowRenderedTexture | ImageSpaceTexture.obj | retail, upstream name already matches, high
 // pdb params: aeType
 // pdb locals: ptex
-void H_00ba3840::ImageSpaceTexture_BorrowRenderedTexture(int aeType)
+void ImageSpaceTexture_View15::ImageSpaceTexture_BorrowRenderedTexture(int aeType)
 {
-    Tex00ba37f0* pNew = ((TexMgr00ba3840*)DAT_011f91a8)->CreateRenderTargetTexture(DAT_011f9508, aeType, 0, 0, 0);
+    Tex00ba37f0* pNew = ((BSTextureManager_View10*)BSShaderManager_pTextureManager)->CreateRenderTargetTexture(BSShaderManager_pRenderer, aeType, 0, 0, 0);
     if (pTileTexture != pNew)
     {
         if (pTileTexture)
@@ -251,16 +251,16 @@ void H_00ba3840::ImageSpaceTexture_BorrowRenderedTexture(int aeType)
     b2 = true;
 }
 
-struct FUN_00ba2590_struct
+struct ImageSpaceEffectWaterFFT_View6 // src: XBOX_RETAIL_PDB 0x828b4108 (confidence: medium) (old: FUN_00ba2590_struct)
 {
-    void AllocateStorage_00ba2590();
+    void ImageSpaceEffectWaterFFT_Do_InitializeUtilityBuffers();
 };
 struct ISTex
 {
     void* GetTexture();
     void CreateRenderTargetTexture(unsigned int);
 };
-struct FUN_00ba26f0_struct
+struct ImageSpaceEffectWaterFFT_View7 // src: XBOX_RETAIL_PDB 0x828b2858 (old: FUN_00ba26f0_struct)
 {
     char _0[0x58];
     ISTex a;
@@ -276,7 +276,7 @@ struct FUN_00ba26f0_struct
 // src: COMMUNITY 0x00ba26f0
 // pdb: ImageSpaceEffectWaterFFT::InitializeUtilityBuffers | ImageSpaceEffectWaterFFT.obj | retail, upstream name already matches, high
 // pdb locals: pInitBufferTask, pXRenderer
-void FUN_00ba26f0_struct::ImageSpaceEffectWaterFFT_InitializeUtilityBuffers()
+void ImageSpaceEffectWaterFFT_View7::ImageSpaceEffectWaterFFT_InitializeUtilityBuffers()
 {
     if (!((ISTex*)((char*)this + 0x88))->GetTexture())
         ((ISTex*)((char*)this + 0x88))->CreateRenderTargetTexture(0xd);
@@ -286,10 +286,10 @@ void FUN_00ba26f0_struct::ImageSpaceEffectWaterFFT_InitializeUtilityBuffers()
         ((ISTex*)((char*)this + 0x58))->CreateRenderTargetTexture(0xf);
     if (!((ISTex*)((char*)this + 0x68))->GetTexture())
         ((ISTex*)((char*)this + 0x68))->CreateRenderTargetTexture(0x10);
-    ((FUN_00ba2590_struct*)this)->AllocateStorage_00ba2590();
+    ((ImageSpaceEffectWaterFFT_View6*)this)->ImageSpaceEffectWaterFFT_Do_InitializeUtilityBuffers();
 }
 
-struct FUN_00ba3780_struct
+struct ImageSpaceTexture_View9 // src: XBOX_DEBUG_PDB 0x831d9e68 (old: FUN_00ba3780_struct)
 {
     unsigned char unk0;
     bool flag;
@@ -302,7 +302,7 @@ struct FUN_00ba3780_struct
 // src: COMMUNITY 0x00ba3780
 // pdb: ImageSpaceTexture::GetTexture | ImageSpaceTexture.obj | debug, upstream name already matches, high
 // pdb locals: ptex
-TextureReceiver* FUN_00ba3780_struct::ImageSpaceTexture_GetTexture()
+TextureReceiver* ImageSpaceTexture_View9::ImageSpaceTexture_GetTexture()
 {
     if (flag)
         return ptr->BSRenderedTexture_GetTexture(0);
@@ -343,7 +343,7 @@ struct RefObj3940
     }
 };
 
-struct FUN_00ba3940_cls
+struct ImageSpaceTexture_View12 // src: XBOX_RETAIL_PDB 0x82237b60 (old: FUN_00ba3940_cls)
 {
     unsigned char unk00;
     unsigned char m_01;
@@ -351,14 +351,14 @@ struct FUN_00ba3940_cls
     unsigned char unk03;
     RefObj3940* m_04;
     unsigned int m_08;
-    FUN_00ba3940_cls* InitializeFields_00ba3940(FUN_00ba3940_cls* src);
+    ImageSpaceTexture_View12* ImageSpaceTexture_OperatorAssign(ImageSpaceTexture_View12* src);
 };
 
 // @fnv 0x00ba3940
-// src: GUESS 0x00ba3940 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82237b60
 // pdb: ImageSpaceTexture::operator= | ImageSpaceTexture.obj | retail, call graph, low
 // pdb params: aTex
-FUN_00ba3940_cls* FUN_00ba3940_cls::InitializeFields_00ba3940(FUN_00ba3940_cls* src)
+ImageSpaceTexture_View12* ImageSpaceTexture_View12::ImageSpaceTexture_OperatorAssign(ImageSpaceTexture_View12* src)
 {
     *(volatile unsigned char*)&m_01 = src->m_01;
     *(volatile unsigned char*)&m_02 = src->m_02;
@@ -576,7 +576,7 @@ void ImageSpaceOwner::ImageSpaceManager_RenderEffect_0(ISEffectShader* apShader,
 
 struct TexObj
 {
-    void FUN_00b8a790(int mode, float a, float b, float c, float d);
+    void ImageSpaceShaderParam_SetPixelConstant(int mode, float a, float b, float c, float d);
 };
 struct WorkObj
 {
@@ -663,11 +663,11 @@ struct HolderX
     {}
     ~HolderX();
     void ImageSpaceTexture_BorrowRenderedTexture(int aeType);
-    void InitializeFields_00ba3940(HolderX* other);
+    void ImageSpaceTexture_OperatorAssign(HolderX* other);
     void* ImageSpaceTexture_GetTexture();
     void ImageSpaceTexture_ReturnRenderedTexture();
 };
-extern int DAT_01200050;
+extern int ImageSpaceEffectWaterFFT_iLog2GridResolution; // src: XBOX_RETAIL_PDB 0x83097d50 (old: DAT_01200050)
 extern float DAT_0120004c;
 extern unsigned char DAT_01200058;
 extern float DAT_0101e570;
@@ -738,7 +738,7 @@ void Owner::ImageSpaceEffectWaterFFT_Render(int apGeometry, int apRenderer, int 
 {
     if (!m_b8)
         ImageSpaceEffectWaterFFT_InitializeUtilityBuffers();
-    int count = DAT_01200050;
+    int count = ImageSpaceEffectWaterFFT_iLog2GridResolution;
     int a2v = apRenderer;
     int j;
     if (flag)
@@ -752,7 +752,7 @@ void Owner::ImageSpaceEffectWaterFFT_Render(int apGeometry, int apRenderer, int 
     HolderX c;
     WorkObj* w = ToWork(m_iThirdValue->p0);
     TexObj* tex = m_1c->t0;
-    tex->FUN_00b8a790(0, m_b0, 0.0f, 0.0f, 0.0f);
+    tex->ImageSpaceShaderParam_SetPixelConstant(0, m_b0, 0.0f, 0.0f, 0.0f);
     w->SetAccumulatorAt(0, &d, 0);
     w->SetAccumulatorAt(1, &s68, 0);
     w->SetAccumulatorAt(2, &s58, 0);
@@ -763,23 +763,23 @@ void Owner::ImageSpaceEffectWaterFFT_Render(int apGeometry, int apRenderer, int 
     w->SetAccumulatorAt(1, &s88, 0);
     w->SetAccumulatorAt(2, &d, 0);
     w->Vf1(apGeometry, a2v, tex, 1);
-    c.InitializeFields_00ba3940(&b);
-    b.InitializeFields_00ba3940(&a);
-    a.InitializeFields_00ba3940(&c);
+    c.ImageSpaceTexture_OperatorAssign(&b);
+    b.ImageSpaceTexture_OperatorAssign(&a);
+    a.ImageSpaceTexture_OperatorAssign(&c);
     w = ToWork(m_iThirdValue->p1);
     tex = m_1c->t1;
     int i;
     for (i = 0; i < count; i++)
     {
         m_b4 = (float)(i * 0.0625 + 0.03125);
-        tex->FUN_00b8a790(1, m_b4, DAT_0101e570, 0.0f, 0.0f);
+        tex->ImageSpaceShaderParam_SetPixelConstant(1, m_b4, DAT_0101e570, 0.0f, 0.0f);
         w->SetAccumulatorAt(0, &a, 0);
         w->SetAccumulatorAt(1, &s78, 0);
         w->SetAccumulatorAt(2, &b, 0);
         w->Vf1(apGeometry, a2v, tex, 1);
-        c.InitializeFields_00ba3940(&b);
-        b.InitializeFields_00ba3940(&a);
-        a.InitializeFields_00ba3940(&c);
+        c.ImageSpaceTexture_OperatorAssign(&b);
+        b.ImageSpaceTexture_OperatorAssign(&a);
+        a.ImageSpaceTexture_OperatorAssign(&c);
     }
     w = ToWork(m_iThirdValue->p4);
     tex = m_1c->t4;
@@ -787,15 +787,15 @@ void Owner::ImageSpaceEffectWaterFFT_Render(int apGeometry, int apRenderer, int 
     w->SetAccumulatorAt(1, &s88, 0);
     w->SetAccumulatorAt(2, &b, 0);
     w->Vf1(apGeometry, a2v, tex, 1);
-    c.InitializeFields_00ba3940(&b);
-    b.InitializeFields_00ba3940(&a);
-    a.InitializeFields_00ba3940(&c);
+    c.ImageSpaceTexture_OperatorAssign(&b);
+    b.ImageSpaceTexture_OperatorAssign(&a);
+    a.ImageSpaceTexture_OperatorAssign(&c);
     w = ToWork(m_iThirdValue->p2);
     TexObj* t2p = m_1c->t2;
     for (j = 0; j < count; j++)
     {
         m_b4 = (float)(j * 0.0625 + 0.03125);
-        t2p->FUN_00b8a790(1, m_b4, DAT_0101e570, 0.0f, 0.0f);
+        t2p->ImageSpaceShaderParam_SetPixelConstant(1, m_b4, DAT_0101e570, 0.0f, 0.0f);
         if (j == count - 1)
             w->SetAccumulatorAt(0, m_2c->p1, 0);
         else
@@ -805,16 +805,16 @@ void Owner::ImageSpaceEffectWaterFFT_Render(int apGeometry, int apRenderer, int 
         w->Vf1(apGeometry, a2v, t2p, 1);
         if (j != count - 1)
         {
-            c.InitializeFields_00ba3940(&b);
-            b.InitializeFields_00ba3940(&a);
-            a.InitializeFields_00ba3940(&c);
+            c.ImageSpaceTexture_OperatorAssign(&b);
+            b.ImageSpaceTexture_OperatorAssign(&a);
+            a.ImageSpaceTexture_OperatorAssign(&c);
         }
     }
     if (DAT_01200058)
     {
         w = ToWork(m_iThirdValue->p5);
         tex = m_1c->t5;
-        tex->FUN_00b8a790(2, DAT_0120004c, DAT_0101e570, 0.0f, 0.0f);
+        tex->ImageSpaceShaderParam_SetPixelConstant(2, DAT_0120004c, DAT_0101e570, 0.0f, 0.0f);
         w->SetAccumulatorAt(0, m_2c->p0, 0);
         w->SetAccumulatorAt(1, m_2c->p1, 0);
         w->Vf1(apGeometry, a2v, tex, 1);
@@ -864,7 +864,7 @@ struct TextureManagerB63
 {
     RefBase* BSTextureManager_BorrowRenderedTexture(void* settings, int dimensions, void* p1, void* p2, void* p3);
 };
-extern void* DAT_011f4748;
+extern void* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 struct TextureOwnerB63
 {
     int unk000;
@@ -925,7 +925,7 @@ int TextureOwnerB63::ImageSpaceShaderVolumetricFog_GetVolumetricFogTexture()
     {
         OwnerStandIn** receiverSlot = &container.node->receiver;
         (*receiverSlot)
-            ->ImageSpaceTexture_SetTexture(reinterpret_cast<TextureManagerB63*>(DAT_011f91a8)->BSTextureManager_BorrowRenderedTexture(DAT_011f4748, 32, 0, 0, 0));
+            ->ImageSpaceTexture_SetTexture(reinterpret_cast<TextureManagerB63*>(BSShaderManager_pTextureManager)->BSTextureManager_BorrowRenderedTexture(NiRenderer_ms_pkRenderer, 32, 0, 0, 0));
     }
     OwnerStandIn** finalSlot = &container.node->receiver;
     return reinterpret_cast<TextureRenderedViewB63*>(*finalSlot)->ImageSpaceTexture_GetRenderedTexture();
@@ -999,7 +999,7 @@ void TextureOwnerB63D::ImageSpaceShaderVolumetricFog_ReturnVolumetricFogTexture(
         return;
     if (!reinterpret_cast<RenderedGetterB63D*>(current->texture)->ImageSpaceTexture_GetRenderedTexture())
         return;
-    ReturnManagerB63D* manager = reinterpret_cast<ReturnManagerB63D*>(DAT_011f91a8);
+    ReturnManagerB63D* manager = reinterpret_cast<ReturnManagerB63D*>(BSShaderManager_pTextureManager);
     OwnerStandIn** slot = &node->texture;
     int rendered = reinterpret_cast<RenderedGetterB63D*>(*slot)->ImageSpaceTexture_GetRenderedTexture();
     manager->BSTextureManager_ReturnRenderedTexture(rendered);

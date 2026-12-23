@@ -7,8 +7,8 @@
 #include "../../../../include/NiStream.h"
 
 extern "C" void* NiSortAdjustNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5ed8 (old: g_011f5ed8)
-extern int DAT_010a0384;
-void __fastcall UpdateFields_00c5faa0(void*);
+extern int NiSortAdjustNode_vftable; // src: EXE 0x010a0384 (old: DAT_010a0384)
+void __fastcall NiNode_Destructor(void*);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 
@@ -83,7 +83,7 @@ inline int& SortAdjustMode(NiSortAdjustNode* node)
 inline NiSortAdjustNode* ConstructSortAdjustNode(void* storage) throw()
 {
     ::new (storage) NiNode(0);
-    *(void**)storage = &DAT_010a0384;
+    *(void**)storage = &NiSortAdjustNode_vftable;
     NiSortAdjustNode* node = (NiSortAdjustNode*)storage;
     SortAdjustMode(node) = 0;
     return node;
@@ -103,8 +103,8 @@ void* __cdecl NiSortAdjustNode_GetRTTI()
 // @fnv 0x00a95320
 void* __thiscall NiSortAdjustNode::Destructor(unsigned int flags)
 {
-    *(void**)this = &DAT_010a0384;
-    UpdateFields_00c5faa0(this);
+    *(void**)this = &NiSortAdjustNode_vftable;
+    NiNode_Destructor(this);
     if (flags & 1)
         __Dummy_00b6fef0(this, 0xb0);
     return this;
@@ -120,7 +120,7 @@ void* __cdecl NiSortAdjustNode_CreateObject()
     if (p)
     {
         ::new (p) NiNode(0);
-        *(void**)p = (void*)&DAT_010a0384;
+        *(void**)p = (void*)&NiSortAdjustNode_vftable;
         SortAdjustMode((NiSortAdjustNode*)p) = 0;
         return p;
     }

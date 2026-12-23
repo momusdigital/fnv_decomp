@@ -371,9 +371,9 @@ NiPoint3 Actor::GetMovementPosition()
 // pdb locals: retval
 NiPoint3* Actor::GetMagicCaster(NiPoint3* output)
 {
-    if (!*(unsigned char*)((char*)this + 0x64a) && DAT_011e07d0)
+    if (!*(unsigned char*)((char*)this + 0x64a) && p1stPersonCamera)
     {
-        NiPoint3 result = DAT_011e07d0->NiAVObject_GetWorldTranslate();
+        NiPoint3 result = p1stPersonCamera->NiAVObject_GetWorldTranslate();
         *output = result;
         return output;
     }
@@ -387,7 +387,7 @@ NiPoint3* Actor::GetMagicCaster(NiPoint3* output)
 void Actor::UpdateActorMovement(float delta)
 {
     Animation* pCurrentAnimation;
-    g_011df69c.IsInCombat();
+    ActorAnimationUpdate.IsInCombat();
     if (((ActorPacketView*)this)->GetNiNode() && ((ActorPacketView*)this)->GetNiNode()->GetParent())
     {
         GetAnimation();
@@ -403,7 +403,7 @@ void Actor::UpdateActorMovement(float delta)
                 steps = ((unsigned int)(pCurrentAnimation->FUN_00453700() * 1000.0) -
                          ((ActorProcessView*)GetProcess())->GetTime()) /
                         33;
-            pCurrentAnimation->SetAnimationAmount(((ActorProcessView*)GetProcess())->GetBuffer()->LipSynchAnim_GetPuppetValue(steps));
+            pCurrentAnimation->SetLipTime(((ActorProcessView*)GetProcess())->GetBuffer()->LipSynchAnim_GetPuppetValue(steps));
             if (((ActorProcessView*)GetProcess())->GetBuffer() &&
                 steps >
                     (unsigned int)((NiPointer<NiNode>*)((ActorProcessView*)GetProcess())->GetBuffer())->operator->())
@@ -442,9 +442,9 @@ void Actor::UpdateActorMovement(float delta)
         }
         if (m_pBaseProcess)
         {
-            if (((BSSimpleArray<ParentSpaceNode, 1024>*)&DAT_011f2250)->GetSize() == 4 && this == DAT_011f21cc)
+            if (((BSSimpleArray<ParentSpaceNode, 1024>*)&pVATS)->GetSize() == 4 && this == pVATSTarget)
                 ((ActorProcessView*)m_pBaseProcess)
-                    ->Update(this, g_timeGlobal.FUN_0084d030() * DAT_011f2250.GetUpdateTimeScale());
+                    ->Update(this, g_timeGlobal.FUN_0084d030() * pVATS.GetUpdateTimeScale());
             else
                 ((ActorProcessView*)m_pBaseProcess)->Update(this, g_timeGlobal.FUN_0084d030());
         }
@@ -454,14 +454,14 @@ void Actor::UpdateActorMovement(float delta)
         UpdateAnimationMovement(pCurrentAnimation, delta);
         if (!((ActorPacketView*)this)->IsDead())
             speed = ((PlayerCharacter*)this)->HasCombatState()
-                        ? *(float*)((SettingT_GameSettingCollection_*)&g_011f2ac4)->Float()
-                        : *(float*)((SettingT_GameSettingCollection_*)&g_011f2ad8)->Float();
+                        ? *(float*)((SettingT_GameSettingCollection_*)&fINICombatTurnSpeedScale)->Float()
+                        : *(float*)((SettingT_GameSettingCollection_*)&fINITurnSpeedScale)->Float();
         else
             speed = ((PlayerCharacter*)this)->HasCombatState()
-                        ? *(float*)((SettingT_GameSettingCollection_*)&g_011f2b10)->Float()
-                        : *(float*)((SettingT_GameSettingCollection_*)&g_011f2c10)->Float();
+                        ? *(float*)((SettingT_GameSettingCollection_*)&fINICreatureCombatTurnSpeedScale)->Float()
+                        : *(float*)((SettingT_GameSettingCollection_*)&fINICreatureTurnSpeedScale)->Float();
         PickAnimations(1.0f, speed);
     }
-    g_011df69c.IsInCombat();
+    ActorAnimationUpdate.IsInCombat();
 }
 #endif

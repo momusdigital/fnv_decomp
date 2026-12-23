@@ -21,7 +21,7 @@ public:
 
     static void* __cdecl operator new(std::size_t nbytes);
 
-    void FUN_00ddcc60() throw();
+    void hkpWorldViewerBase_Destructor() throw();
 
     union
     {

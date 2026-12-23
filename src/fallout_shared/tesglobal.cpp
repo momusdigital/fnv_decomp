@@ -2,7 +2,7 @@
 
 // Keep the deleting wrapper at 0x005a63c0 distinct from the real
 // TESImageSpace wrapper at 0x0052b380; their destructor targets differ.
-#define TESImageSpace TESImageSpace_005a63c0
+#define TESImageSpace TESImageSpace_View
 #include "../../include/BSStringT.h"
 #include "tesglobal_layout.h"
 #include "../../include/TESFile.h"
@@ -57,6 +57,7 @@ bool TESGlobal::Load(TESFile* apFile)
 
 
 // @fnv 0x0052b310
+// src: XBOX_RETAIL_PDB 0x8234ee80
 // pdb: TESImageSpace::TESImageSpace | TESImageSpace.obj | retail, call graph, high
 TESImageSpace::TESImageSpace()
 {

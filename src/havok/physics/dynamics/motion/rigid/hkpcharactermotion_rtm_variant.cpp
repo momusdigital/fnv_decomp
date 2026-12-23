@@ -1,5 +1,5 @@
 // RTM variant of hkpcharactermotion.cpp: these functions match VC9 RTM (15.00.21022.08).
-// Exe 0x00d1efd0 ApplyCharacterForceAtPoint: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d1efd0 hkpCharacterMotion_applyForce_2: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -19,10 +19,11 @@ extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 
 // The shared class lacks these wrapper declarations; an unused EDX argument preserves the thiscall ABI.
 // @fnv 0x00d1efd0
+// src: XBOX_RETAIL_PDB 0x82a038b0
 // pdb: hkpCharacterMotion::applyForce | hkpCharacterMotion.obj | retail, vtable slot, high
 // pdb params: deltaTime, force, p
 // pdb locals: impulse
-void __fastcall ApplyCharacterForceAtPoint(hkpCharacterMotion* motion, void*, float s,
+void __fastcall hkpCharacterMotion_applyForce_2(hkpCharacterMotion* motion, void*, float s,
                                          const hkVector4& v, const hkVector4& point)
 {
     __declspec(align(16)) hkVector4 t;
@@ -34,10 +35,11 @@ void __fastcall ApplyCharacterForceAtPoint(hkpCharacterMotion* motion, void*, fl
 }
 
 // @fnv 0x00d1f010
+// src: XBOX_RETAIL_PDB 0x82a03908
 // pdb: hkpCharacterMotion::applyTorque | hkpCharacterMotion.obj | retail, vtable slot, high
 // pdb params: deltaTime, torque
 // pdb locals: impulse
-void __fastcall ApplyCharacterTorque(hkpCharacterMotion* motion, void*, float step, const hkVector4& torque)
+void __fastcall hkpCharacterMotion_applyTorque(hkpCharacterMotion* motion, void*, float step, const hkVector4& torque)
 {
     __declspec(align(16)) hkVector4 angularStep;
     LocalM128 scalar = _mm_load_ss(&step);

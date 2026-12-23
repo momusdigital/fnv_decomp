@@ -177,7 +177,7 @@ extern const char* DAT_01188f84[5];
 class NiSourceTexture;
 
 extern TES* g_TES;
-extern NiRTTI DAT_011f444c;
+extern NiRTTI NiSourceTexture_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e8c (old: DAT_011f444c)
 bool NiObject_IsKindOf(const NiRTTI*, NiAVObject*);
 
 class TESTopic;
@@ -185,7 +185,7 @@ template <class T> class BSSimpleList;
 
 extern NiNode* DAT_011c6328;
 extern NiAVObjectPalette* DAT_011c6324;
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 const NiFixedString& BSXFlags_Tag();
 const NiFixedString& get_g_EditorMarker();
 const NiFixedString& get_g_EditorMarker0();
@@ -194,7 +194,7 @@ const NiFixedString& get_g_EditorMarker2();
 int BSstricmp(const char*, const char*);
 extern "C" int _strnicmp(const char*, const char*, unsigned int);
 
-extern NiRTTI DAT_012024e0;
+extern NiRTTI NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b00 (old: DAT_012024e0)
 int BSSM_ShaderPropertyIsLighting(NiProperty*);
 class TESObjectLIGH;
 
@@ -217,7 +217,7 @@ void bhkWorld_DoObjectRec(NiAVObject*, CollisionObjectCountContext*,
 
 class INISettingCollection;
 using ::SettingT;
-extern SettingT<INISettingCollection> DAT_011d5a30;
+extern SettingT<INISettingCollection> BSFaceGenManager_bFixNormals; // src: XBOX_RETAIL_PDB 0x8301d728 (old: DAT_011d5a30)
 extern bool DAT_012677a3;
 
 // @fnv 0x004b7920
@@ -399,7 +399,7 @@ bool UpdateObjectVisibility(NiAVObject* ap3D)
                 {
                     NiTexture* texture = reinterpret_cast<NiTexture* (__thiscall*)(NiProperty*, int, unsigned int)>(
                         (*reinterpret_cast<void***>(textures))[0xf4 / 4])(textures, type, i);
-                    if (texture && NiObject_IsKindOf(&DAT_011f444c, reinterpret_cast<NiAVObject*>(texture)))
+                    if (texture && NiObject_IsKindOf(&NiSourceTexture_ms_RTTI, reinterpret_cast<NiAVObject*>(texture)))
                     {
                         bool swapped;
                         NiTexture* source = texture;
@@ -460,7 +460,7 @@ bool RemoveEditorMarkers(NiNode* apNode)
             if (flags->BSXFlags_QEditorMarker())
             {
                 DAT_011c6328 = apNode;
-                NiTimeController* controller = apNode->GetController(&DAT_011f36ac);
+                NiTimeController* controller = apNode->GetController(&NiControllerManager_ms_RTTI);
                 {
                     NiControllerManager* controllerManager = reinterpret_cast<NiControllerManager*>(controller);
                     if (controllerManager)
@@ -594,7 +594,7 @@ bool HasParticleSystem(NiObjectNET* apObj)
 {
     if (!apObj)
         return false;
-    if (NiObject_IsKindOf(&DAT_012024e0, reinterpret_cast<NiAVObject*>(apObj)))
+    if (NiObject_IsKindOf(&NiParticleSystem_ms_RTTI, reinterpret_cast<NiAVObject*>(apObj)))
         return true;
     NiNode* node = apObj->IsSceneNode();
     if (node)
@@ -703,7 +703,7 @@ RecipeCraftingInfo* TESRecipe::GetData()
 // pdb: BSFaceGenManager::GetFixNormals | TESNPC.obj | debug, call graph (shared callers), medium
 bool IsSettingEnabled()
 {
-    return *reinterpret_cast<const bool*>(DAT_011d5a30.Bool());
+    return *reinterpret_cast<const bool*>(BSFaceGenManager_bFixNormals.Bool());
 }
 
 // @fnv 0x00888960
@@ -799,17 +799,18 @@ struct FourDimensionalVector
     float fZ;
     float fW;
 };
-struct FUN_004b4e50_shell : public FourDimensionalVector
+struct bhkVector4_View3 : public FourDimensionalVector // src: XBOX_DEBUG_PDB 0x825ea1b0 (old: FUN_004b4e50_shell)
 {
-    FourDimensionalVector* SetFromScaledVector3(void*);
+    FourDimensionalVector* bhkVector4_NI2HK(void*);
 };
 
 extern float runtimeInitializationFloat2127;
 
 // @fnv 0x004b4e50
+// src: XBOX_DEBUG_PDB 0x825ea1b0
 // pdb: bhkVector4::operator= | GlobalFunc.obj | debug, object-file run extension, low
 // pdb params: arSrc
-FourDimensionalVector* FUN_004b4e50_shell::SetFromScaledVector3(void* arSrc)
+FourDimensionalVector* bhkVector4_View3::bhkVector4_NI2HK(void* arSrc)
 {
     fX = runtimeInitializationFloat2127 * ((const float*)arSrc)[0];
     fY = runtimeInitializationFloat2127 * ((const float*)arSrc)[1];
@@ -846,14 +847,14 @@ struct FourDimensionalVector
     float fZ;
     float fW;
 };
-struct FUN_004b4ff0_shell : public FourDimensionalVector
+struct bhkVector4_View5 : public FourDimensionalVector // src: XBOX_DEBUG_PDB 0x825ea448 (old: FUN_004b4ff0_shell)
 {
     void bhkVector4_set(float, float, float, float);
 };
 
 // @fnv 0x004b4ff0
 // src: XBOX_PDB 0x004b4ff0
-void FUN_004b4ff0_shell::bhkVector4_set(float afX, float afY, float afZ, float afW)
+void bhkVector4_View5::bhkVector4_set(float afX, float afY, float afZ, float afW)
 {
     fX = afX;
     fY = afY;
@@ -910,7 +911,7 @@ float __fastcall bhkRigidBody_GetMass(void* pThis)
     return pb ? hkpRigidBody_getMass(pb) : 0.0f;
 }
 
-bool __cdecl LengthCheck_004b5470(const NiPoint3& aPt, float afCompLength);
+bool __cdecl LengthCheck_2(const NiPoint3& aPt, float afCompLength);
 
 // @fnv 0x004b5440
 // src: XBOX_PDB 0x004b5440
@@ -918,27 +919,27 @@ bool __cdecl LengthCheck_004b5470(const NiPoint3& aPt, float afCompLength);
 // pdb params: aPt1, aPt2, afCompLength
 bool __cdecl LengthCheck(const NiPoint3& aPt1, const NiPoint3& aPt2, float afCompLength)
 {
-    return LengthCheck_004b5470(aPt1 - aPt2, afCompLength);
+    return LengthCheck_2(aPt1 - aPt2, afCompLength);
 }
 
-float __cdecl asinf_004b5530(float);
+float __cdecl crt_asinf(float);
 
 // @fnv 0x004b5510
-// src: XBOX_PDB 0x004b5510
+// src: XBOX_DEBUG_PDB 0x825eafb0 (was XBOX_PDB)
 // pdb: asin | GlobalFunc.obj | debug, call graph (shared callers), high
 // pdb params: _X
-float __cdecl asin_004b5510(float _X)
+float __cdecl crt_asin(float _X)
 {
-    return asinf_004b5530(_X);
+    return crt_asinf(_X);
 }
 
 double __cdecl FUN_00ec9610(double);
 
 // @fnv 0x004b5530
-// src: XBOX_PDB 0x004b5530
+// src: XBOX_DEBUG_PDB 0x825eafd8 (was XBOX_PDB)
 // pdb: asinf | GlobalFunc.obj | debug, call graph, high
 // pdb params: _X
-float asinf_004b5530(float _X)
+float crt_asinf(float _X)
 {
     return static_cast<float>(FUN_00ec9610(_X));
 }
@@ -946,16 +947,16 @@ float asinf_004b5530(float _X)
 float __cdecl atan2f(float, float);
 
 // @fnv 0x004b5570
-// src: COMMUNITY 0x004b5570
+// src: XBOX_DEBUG_PDB 0x825eb038 (was COMMUNITY)
 // pdb: atan2 | GlobalFunc.obj | debug, call graph (shared callers), high
 // pdb params: _Y, _X
-float __cdecl atan2_004b5570(float _Y, float _X)
+float __cdecl crt_atan2(float _Y, float _X)
 {
     return atan2f(_Y, _X);
 }
 
 int __fastcall hkpCollidable_getType(const void* collidable);
-void* __cdecl hkGetWorldObject_004b59c0(const void* collidable);
+void* __cdecl hkGetWorldObject_2(const void* collidable);
 
 // Returns the result of FUN_004b59c0 when FUN_004b5980 reports 2 for collidable, otherwise returns 0.
 // @fnv 0x004b5950
@@ -966,7 +967,7 @@ void* __cdecl hkpGetPhantom(const void* collidable)
 {
     if (hkpCollidable_getType(collidable) == 2)
     {
-        return hkGetWorldObject_004b59c0(collidable);
+        return hkGetWorldObject_2(collidable);
     }
     return 0;
 }
@@ -979,7 +980,7 @@ const void* __fastcall hkpCollidable_getOwner(const char* apBase)
 }
 
 int __fastcall hkpCollidable_getType(const void* collidable);
-void* __cdecl hkGetWorldObject_004b59c0(const void* collidable);
+void* __cdecl hkGetWorldObject_2(const void* collidable);
 
 // Returns the result of FUN_004b59c0 when FUN_004b5980 reports 1 for collidable, otherwise returns 0.
 // @fnv 0x004b59f0
@@ -990,12 +991,12 @@ void* __cdecl hkpGetRigidBody(const void* collidable)
 {
     if (hkpCollidable_getType(collidable) == 1)
     {
-        return hkGetWorldObject_004b59c0(collidable);
+        return hkGetWorldObject_2(collidable);
     }
     return 0;
 }
 
-extern char const* const g_012683d0_arg1;
+extern char const* const bhkSPCollisionObject_ms_RTTI_arg1;
 void* __cdecl DynamicCastByRTTI(const void*, NiAVObject*);
 
 // @fnv 0x004b5ad0
@@ -1003,7 +1004,7 @@ void* __cdecl DynamicCastByRTTI(const void*, NiAVObject*);
 void* __cdecl bhkUtilFunctions_IsbhkPCollisionObject(NiAVObject* apPhantom)
 {
     NiAVObject* pc = NiShader::DynamicCast(apPhantom);
-    return DynamicCastByRTTI(&g_012683d0_arg1, pc);
+    return DynamicCastByRTTI(&bhkSPCollisionObject_ms_RTTI_arg1, pc);
 }
 
 // @fnv 0x004b5fa0
@@ -1047,7 +1048,7 @@ float NiPoint3::Dot(void* apPoint)
 }
 
 int __cdecl BSstrcmp(const char*, const char*);
-extern NiRTTI DAT_011f9140;
+extern NiRTTI BSFadeNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091eec (old: DAT_011f9140)
 extern NiRTTI WeaponObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126817c (old: DAT_0126817c/g_0126817c/g_C7B140FilterRTTI)
 
 // Skips incrementing the counter at data+0xc when the object matches the RTTI checks or is an Arrow; otherwise increments it.
@@ -1060,7 +1061,7 @@ void __cdecl GetCollisionObjectByIndex(NiAVObject* apCollision, char* arData)
     if ((*(unsigned int*)(arData + 0x18) & 1) && NiObject_IsKindOf(&WeaponObject_ms_RTTI, apCollision))
         return;
     if ((*(unsigned int*)(arData + 0x18) & 2) &&
-        NiObject_IsKindOf(&DAT_011f9140, (NiAVObject*)((TESObjectREFR*)apCollision)->GetFlags()))
+        NiObject_IsKindOf(&BSFadeNode_ms_RTTI, (NiAVObject*)((TESObjectREFR*)apCollision)->GetFlags()))
         return;
     if ((*(unsigned int*)(arData + 0x18) & 2) && ((TESObjectREFR*)apCollision)->GetFlags() &&
         ((BSFadeNode*)((TESTopicInfoData*)((TESObjectREFR*)apCollision)->GetFlags())->GetLinkToList())
@@ -1284,23 +1285,24 @@ bhkSerializable::bhkSerializable()
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xc) = 0;
 }
 
-struct FUN_004b51a0_shell
+struct bhkAction_View5 // src: XBOX_RETAIL_PDB 0x822f2210 (old: FUN_004b51a0_shell)
 {
-    void* FUN_004b51a0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-struct FUN_00c87970_shell
+struct bhkAction_View7 // src: XBOX_RETAIL_PDB 0x82958270 (old: FUN_00c87970_shell)
 {
-    void __thiscall FUN_00c87970();
+    void __thiscall bhkAction_Destructor();
 };
 
 void __cdecl __Dummy_00b6fef0(void* obj, unsigned int size);
 
 // @fnv 0x004b51a0
+// src: XBOX_RETAIL_PDB 0x822f2210
 // pdb: bhkAction::`scalar deleting destructor' | GlobalFunc.obj | retail, vtable slot, high
-void* FUN_004b51a0_shell::FUN_004b51a0(unsigned int flags)
+void* bhkAction_View5::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00c87970_shell*)this)->FUN_00c87970();
+    ((bhkAction_View7*)this)->bhkAction_Destructor();
     if (flags & 1)
         __Dummy_00b6fef0(this, 0x10);
     return this;
@@ -1308,32 +1310,33 @@ void* FUN_004b51a0_shell::FUN_004b51a0(unsigned int flags)
 
 extern const char* const g_0126812c_arg1;
 
-struct FUN_004b51d0_shell
+struct bhkUnaryAction_View14 // src: XBOX_RETAIL_PDB 0x822f22d8 (old: FUN_004b51d0_shell)
 {
     const char* const* __thiscall GetRTTI();
 };
 
 // @fnv 0x004b51d0
-const char* const* __thiscall FUN_004b51d0_shell::GetRTTI()
+const char* const* __thiscall bhkUnaryAction_View14::GetRTTI()
 {
     return &g_0126812c_arg1;
 }
 
 extern const NiRTTI bhkMouseSpringAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126812c (old: DAT_0126812c/g_0126812c)
 
-struct FUN_004b5210_shell
+struct bhkMouseSpringAction_View5 // src: XBOX_RETAIL_PDB 0x822f23a8 (confidence: medium) (old: FUN_004b5210_shell)
 {
     const NiRTTI* GetRTTI() const;
 };
 
 // @fnv 0x004b5210
-const NiRTTI* FUN_004b5210_shell::GetRTTI() const
+const NiRTTI* bhkMouseSpringAction_View5::GetRTTI() const
 {
     return &bhkMouseSpringAction_ms_RTTI;
 }
 
 // @fnv 0x004b59a0
-int __fastcall GetCharAtOffset4(int param_1)
+// src: XBOX_DEBUG_PDB 0x825eb650
+int __fastcall hkpTypedBroadPhaseHandle_getType(int param_1)
 {
     return (int)*(char*)(param_1 + 4);
 }
@@ -1453,23 +1456,24 @@ UIRoot* InterfaceManager_GetSingleton()
 
 namespace fnv_004b50f0 {
 
-extern int DAT_01268154;
+extern int bhkAction_iCount; // src: XBOX_RETAIL_PDB 0x830fe938 (confidence: medium) (old: DAT_01268154)
 
-struct FUN_004b50f0 : bhkSerializable
+struct bhkAction_View3 : bhkSerializable // src: XBOX_DEBUG_PDB 0x825ea5f0 (old: FUN_004b50f0)
 {
-    FUN_004b50f0();
+    bhkAction_View3();
 };
 
-// Sets m_p to the address of DAT_0102016c and increments DAT_01268154.
+// Sets m_p to the address of DAT_0102016c and increments bhkAction_iCount.
 // @fnv 0x004b50f0
+// src: XBOX_DEBUG_PDB 0x825ea5f0
 // pdb: bhkAction::bhkAction | GlobalFunc.obj | debug, object-file gap fill, medium
-FUN_004b50f0::FUN_004b50f0()
+bhkAction_View3::bhkAction_View3()
 {
-    ++DAT_01268154;
+    ++bhkAction_iCount;
 }
 }  // namespace fnv_004b50f0
 
-extern char const* const g_01268100_arg1;
+extern char const* const bhkShape_ms_RTTI_arg1;
 
 struct FUN_004b5150_shell
 {
@@ -1480,15 +1484,16 @@ struct FUN_004b5150_shell
 // src: COMMUNITY 0x004b5150
 char const* const* __thiscall FUN_004b5150_shell::bhkSerializable_GetRTTI()
 {
-    return &g_01268100_arg1;
+    return &bhkShape_ms_RTTI_arg1;
 }
 
 extern void _delete(void* ptr, unsigned int size);
 
 // Calls Destroy on this, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x004b5160
+// src: XBOX_RETAIL_PDB 0x822f21a8
 // pdb: bhkSerializable::`scalar deleting destructor' | GlobalFunc.obj | retail, vtable slot, high
-void* bhkSerializable::FUN_004b5160(unsigned int flags)
+void* bhkSerializable::bhkSerializable_ScalarDeletingDestructor(unsigned int flags)
 {
     this->Destroy();
     if (flags & 1)
@@ -1496,18 +1501,18 @@ void* bhkSerializable::FUN_004b5160(unsigned int flags)
     return this;
 }
 
-extern const char* const g_0126811c_arg1;
+extern const char* const bhkUnaryAction_ms_RTTI_arg1;
 
-struct FUN_004b5190_shell
+struct bhkAction_View4 // src: XBOX_RETAIL_PDB 0x822f2200 (old: FUN_004b5190_shell)
 {
     const char* const* bhkAction_GetRTTI();
 };
 
 // @fnv 0x004b5190
 // src: COMMUNITY 0x004b5190
-const char* const* FUN_004b5190_shell::bhkAction_GetRTTI()
+const char* const* bhkAction_View4::bhkAction_GetRTTI()
 {
-    return &g_0126811c_arg1;
+    return &bhkUnaryAction_ms_RTTI_arg1;
 }
 
 extern void __cdecl _delete(void* ptr, unsigned int size);
@@ -1515,36 +1520,37 @@ extern void __cdecl _delete(void* ptr, unsigned int size);
 // The shared base lacks this deleting-destructor entry.
 struct UnaryActionDeletingDestructor : bhkUnaryAction
 {
-    void* __thiscall FUN_004b51e0(unsigned int flags);
+    void* __thiscall bhkUnaryAction_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x004b51e0
+// src: XBOX_RETAIL_PDB 0x822f22e8
 // pdb: bhkUnaryAction::`scalar deleting destructor' | GlobalFunc.obj | retail, vtable slot, high
-void* __thiscall UnaryActionDeletingDestructor::FUN_004b51e0(unsigned int flags)
+void* __thiscall UnaryActionDeletingDestructor::bhkUnaryAction_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00c86720();
+    this->bhkUnaryAction_Destructor();
     if (flags & 1)
         _delete(this, 16);
     return this;
 }
 
-int __fastcall GetCharAtOffset4(int);
+int __fastcall hkpTypedBroadPhaseHandle_getType(int);
 
 // @fnv 0x004b5980
 // src: XBOX_PDB 0x004b5980
 // pdb: hkpCollidable::getType | GlobalFunc.obj | debug, upstream name already matches, high
 int __fastcall hkpCollidable_getType(int param_1)
 {
-    return GetCharAtOffset4(param_1 + 0x14);
+    return hkpTypedBroadPhaseHandle_getType(param_1 + 0x14);
 }
 
 void const* __fastcall hkpCollidable_getOwner(char const*);
 
 // @fnv 0x004b59c0
-// src: XBOX_PDB 0x004b59c0
+// src: XBOX_DEBUG_PDB 0x825eb668 (was XBOX_PDB)
 // pdb: hkGetWorldObject | GlobalFunc.obj | debug, call graph, medium
 // pdb params: collidable
-void const* __cdecl hkGetWorldObject_004b59c0(char const* arg)
+void const* __cdecl hkGetWorldObject_2(char const* arg)
 {
     return hkpCollidable_getOwner(arg);
 }
@@ -1569,7 +1575,7 @@ bhkUnaryAction* UnaryActionSettings::ApplyToAction(bhkUnaryAction* apAction)
 }  // namespace fnv_004b4d10
 
 namespace fnv_004b4ec0 {
-struct FUN_004b4ee0_shell
+struct hkpMotion_View2 // src: XBOX_DEBUG_PDB 0x825ea298 (old: FUN_004b4ee0_shell)
 {
     void hkpMotion_getPosition();
 };
@@ -1578,25 +1584,25 @@ struct FUN_004b4ee0_shell
 // pdb: hkpRigidBody::getPosition | GlobalFunc.obj | debug, upstream name already matches, high
 void __fastcall hkpRigidBody_getPosition(TESDataHandler* dataHandler)
 {
-    ((FUN_004b4ee0_shell*)dataHandler->GetBGSRagdollList())->hkpMotion_getPosition();
+    ((hkpMotion_View2*)dataHandler->GetBGSRagdollList())->hkpMotion_getPosition();
 }
 }  // namespace fnv_004b4ec0
 
 extern "C" void __cdecl _ref_006815c0();
-struct FUN_004b4f20_shell
+struct hkpMotion_View3 // src: XBOX_DEBUG_PDB 0x825ea318 (old: FUN_004b4f20_shell)
 {
     void __thiscall hkpMotion_getTransform();
 };
 // @fnv 0x004b4f20
 // src: XBOX_PDB 0x004b4f20
 // pdb: hkpMotion::getTransform | GlobalFunc.obj | debug, upstream name already matches, high
-void __thiscall FUN_004b4f20_shell::hkpMotion_getTransform()
+void __thiscall hkpMotion_View3::hkpMotion_getTransform()
 {
     ((void(__thiscall*)(void*))_ref_006815c0)((char*)this + 0x10);
 }
 
 extern float DAT_0101b2d0;
-extern float const g_011cc6cc_arg1;
+extern float const BlendHit_fMinVelGain_arg1;
 struct Base537
 {
     char _d[0x10];
@@ -1607,7 +1613,7 @@ struct Mem4fa0
     char _d[0x10];
     void bhkVector4_bhkVector4();
 };
-struct FUN_004b4f40 : Base537
+struct hkMouseSpringActionCinfo_View : Base537 // src: XBOX_DEBUG_PDB 0x825ea348 (old: FUN_004b4f40)
 {
     Mem4fa0 m10;
     Mem4fa0 m20;
@@ -1615,12 +1621,13 @@ struct FUN_004b4f40 : Base537
     float f34;
     float f38;
     float f3c;
-    FUN_004b4f40();
+    hkMouseSpringActionCinfo_View();
 };
-// Calls base and member initializers, then sets f30 to 0.5, f34 to 0.3, f38 to DAT_0101b2d0 and f3c to g_011cc6cc_arg1.
+// Calls base and member initializers, then sets f30 to 0.5, f34 to 0.3, f38 to DAT_0101b2d0 and f3c to BlendHit_fMinVelGain_arg1.
 // @fnv 0x004b4f40
+// src: XBOX_DEBUG_PDB 0x825ea348
 // pdb: hkMouseSpringActionCinfo::hkMouseSpringActionCinfo | GlobalFunc.obj | debug, call graph (shared callers), high
-FUN_004b4f40::FUN_004b4f40()
+hkMouseSpringActionCinfo_View::hkMouseSpringActionCinfo_View()
 {
     hkUnaryActionCinfo_hkUnaryActionCinfo();
     m10.bhkVector4_bhkVector4();
@@ -1628,10 +1635,10 @@ FUN_004b4f40::FUN_004b4f40()
     f30 = 0.5f;
     f34 = 0.3f;
     f38 = DAT_0101b2d0;
-    f3c = g_011cc6cc_arg1;
+    f3c = BlendHit_fMinVelGain_arg1;
 }
 
-struct FUN_004b4fa0_shell
+struct bhkVector4_View4 // src: XBOX_DEBUG_PDB 0x825ea3d0 (old: FUN_004b4fa0_shell)
 {
     void* __fastcall bhkVector4_bhkVector4();
 };
@@ -1641,13 +1648,13 @@ void* __fastcall bhkVector4_setZero4(void*);
 // @fnv 0x004b4fa0
 // src: XBOX_PDB 0x004b4fa0
 // pdb: bhkVector4::bhkVector4 | GlobalFunc.obj | debug, upstream name already matches, high
-void* __fastcall FUN_004b4fa0_shell::bhkVector4_bhkVector4()
+void* __fastcall bhkVector4_View4::bhkVector4_bhkVector4()
 {
     bhkVector4_setZero4(this);
     return this;
 }
 
-struct S_004b4fc0
+struct bhkVector4_View // src: XBOX_DEBUG_PDB 0x825ea400 (old: S_004b4fc0)
 {
     void bhkVector4_set(float, float, float, float);
     void bhkVector4_setZero4();
@@ -1656,36 +1663,37 @@ struct S_004b4fc0
 // @fnv 0x004b4fc0
 // src: XBOX_PDB 0x004b4fc0
 // pdb: bhkVector4::setZero4 | GlobalFunc.obj | debug, upstream name already matches, high
-void S_004b4fc0::bhkVector4_setZero4()
+void bhkVector4_View::bhkVector4_setZero4()
 {
     bhkVector4_set(0.0f, 0.0f, 0.0f, 0.0f);
 }
 
-extern int DAT_0102009c;
+extern int bhkUnaryAction_vftable; // src: EXE 0x0102009c (old: DAT_0102009c)
 extern int DAT_01268118;
-struct Fake004b50c0
+struct bhkUnaryAction_View7 // src: XBOX_RETAIL_PDB 0x822f2268 (old: Fake004b50c0)
 {
-    void FUN_004b50f0();
-    Fake004b50c0* InitializeFields_004b50c0();
+    void bhkAction_Constructor();
+    bhkUnaryAction_View7* bhkUnaryAction_Constructor();
 };
 // @fnv 0x004b50c0
-// src: GUESS 0x004b50c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x822f2268
 // pdb: bhkUnaryAction::bhkUnaryAction | GlobalFunc.obj | debug, object-file gap fill, medium
-Fake004b50c0* Fake004b50c0::InitializeFields_004b50c0()
+bhkUnaryAction_View7* bhkUnaryAction_View7::bhkUnaryAction_Constructor()
 {
-    FUN_004b50f0();
-    *(int*)this = (int)&DAT_0102009c;
+    bhkAction_Constructor();
+    *(int*)this = (int)&bhkUnaryAction_vftable;
     DAT_01268118++;
     return this;
 }
 
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00c86cb0, frees this with _delete when flags has bit 0 set, and returns this.
+// Calls bhkMouseSpringAction_Destructor, frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x004b5230
+// src: XBOX_RETAIL_PDB 0x822f23b8
 // pdb: bhkMouseSpringAction::`scalar deleting destructor' | GlobalFunc.obj | retail, vtable slot, high
-void* __thiscall bhkMouseSpringAction::FUN_004b5230(unsigned int flags)
+void* __thiscall bhkMouseSpringAction::bhkMouseSpringAction_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00c86cb0();
+    this->bhkMouseSpringAction_Destructor();
     if (flags & 1)
         _delete(this, 0x10);
     return this;
@@ -1724,11 +1732,11 @@ NiAVObject* FindFirstCollisionObject(NiAVObject* ap3D)
 }  // namespace fnv_004b5260
 
 // @fnv 0x004b5470
-// src: XBOX_PDB 0x004b5470
+// src: XBOX_RETAIL_PDB 0x822f3798 (was XBOX_PDB)
 // pdb: LengthCheck | GlobalFunc.obj | debug, call graph, medium
 // pdb params: aVector, afCompLength
 // pdb locals: fsqrlen, fsqrcomp
-int LengthCheck_004b5470(TESCombatStyle* apCombatStyle, float afValue)
+int LengthCheck_2(TESCombatStyle* apCombatStyle, float afValue)
 {
     float f1;
     float f2;
@@ -1745,18 +1753,18 @@ int LengthCheck_004b5470(TESCombatStyle* apCombatStyle, float afValue)
 }
 
 extern float runtimeInitializationFloat825;
-float __cdecl asin_004b5510(float);
+float __cdecl crt_asin(float);
 // @fnv 0x004b54c0
-// src: XBOX_PDB 0x004b54c0
+// src: XBOX_DEBUG_PDB 0x825eaf38 (was XBOX_PDB)
 // pdb: NiASin | GlobalFunc.obj | debug, call graph, high
 // pdb params: fValue
-float __cdecl NiASin_004b54c0(float fValue)
+float __cdecl NiASin_2(float fValue)
 {
     if (fValue > -1.0)
     {
         if (fValue < 1.0)
         {
-            return asin_004b5510(fValue);
+            return crt_asin(fValue);
         }
         else
         {
@@ -1796,8 +1804,8 @@ bool HasMorpherController(NiAVObject* apObj)
 }
 
 class NiCamera;
-bool __cdecl IsBoundVisible(NiBound*, NiCamera*);
-// Returns false if apObject is null, otherwise tests the object's bound against apCamera via IsBoundVisible.
+bool __cdecl BoundInFrustum(NiBound*, NiCamera*);
+// Returns false if apObject is null, otherwise tests the object's bound against apCamera via BoundInFrustum.
 // @fnv 0x004b5fc0
 // src: XBOX_PDB 0x004b5fc0
 // pdb: NodeInFrustum | GlobalFunc.obj | debug, upstream name already matches, high
@@ -1806,7 +1814,7 @@ bool __cdecl NodeInFrustum(NiAVObject* apObject, NiCamera* apCamera)
 {
     if (apObject)
     {
-        return IsBoundVisible(const_cast<NiBound*>(&apObject->NiAVObject_GetWorldBound()), apCamera);
+        return BoundInFrustum(const_cast<NiBound*>(&apObject->NiAVObject_GetWorldBound()), apCamera);
         goto done;
     }
     return false;
@@ -1912,29 +1920,29 @@ unsigned int FUN_004b70d0_shell::NiSourceTexture_GetSrcPixelData()
     return m_flt.operator unsigned int();
 }
 
-struct Sub004B
+struct bhkVector4_View2 // src: XBOX_DEBUG_PDB 0x825ea3d0 (old: Sub004B)
 {
     char pad[16];
     void bhkVector4_bhkVector4();
     void bhkVector4_set(float, float, float, float);
 };
-struct Sub0056
+struct hkConvexShapeCinfo_View // src: XBOX_DEBUG_PDB 0x826fec50 (old: Sub0056)
 {
     char pad[16];
     void hkConvexShapeCinfo_hkConvexShapeCinfo();
 };
-struct Owner0066d650
+struct hkCapsuleShapeCinfo // src: XBOX_DEBUG_PDB 0x82892690 (old: Owner0066d650)
 {
-    Sub0056 f0;
-    Sub004B f10;
-    Sub004B f20;
-    Owner0066d650* Reset();
+    hkConvexShapeCinfo_View f0;
+    bhkVector4_View2 f10;
+    bhkVector4_View2 f20;
+    hkCapsuleShapeCinfo* Reset();
 };
 // @fnv 0x0066d650
 // pdb: bhkCapsuleShape::bhkCapsuleShape | BSTreeNode.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkCapsuleShapeCinfo::hkCapsuleShapeCinfo
 // pdb params: arInfo
-Owner0066d650* Owner0066d650::Reset()
+hkCapsuleShapeCinfo* hkCapsuleShapeCinfo::Reset()
 {
     f0.hkConvexShapeCinfo_hkConvexShapeCinfo();
     f10.bhkVector4_bhkVector4();
@@ -1955,7 +1963,7 @@ NiPoint3* __fastcall _ref_006815c0(NiBound*);
 bool PickDistanceRecursive(NiPick* apPick, const NiPoint3& aOrigin, const NiPoint3& aDir, float afDistance, NiAVObject* apTarget)
 {
     bool result = false;
-    if (apPick && apTarget && (!GetByteAtOffset17((const char*)apPick) || !apTarget->GetAppCulled_00456610()))
+    if (apPick && apTarget && (!GetByteAtOffset17((const char*)apPick) || !apTarget->NiAVObject_GetAppCulled()))
     {
         if (!apTarget->IsVisualObject())
             return false;
@@ -2002,8 +2010,8 @@ struct blob16
 };
 
 int __cdecl NiShadeProperty_GetType();
-BSShaderPPLightingProperty* __cdecl FindAcceptedForm(NiNode*);
-// Scans the node's children in reverse for a BSShaderPPLightingProperty, returning it if found, otherwise falling back to FindAcceptedForm.
+BSShaderPPLightingProperty* __cdecl FindPerPixelLighting_Recurse(NiNode*);
+// Scans the node's children in reverse for a BSShaderPPLightingProperty, returning it if found, otherwise falling back to FindPerPixelLighting_Recurse.
 // @fnv 0x004b5710
 // src: XBOX_RETAIL_PDB 0x004b5710
 // pdb: FindPerPixelLighting | GlobalFunc.obj | retail, object-file run extension, high
@@ -2045,7 +2053,7 @@ BSShaderPPLightingProperty* __cdecl FindPerPixelLighting(NiNode* apNode)
             break;
         n--;
     }
-    return FindAcceptedForm(apNode);
+    return FindPerPixelLighting_Recurse(apNode);
 }
 
 extern double _gModifierZero;
@@ -2079,7 +2087,7 @@ float __cdecl GetAngleDelta(float startAngle, float targetAngle, float* pfOutDir
     return angleDelta;
 }
 
-extern const NiRTTI DAT_011f4428;
+extern const NiRTTI NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
 // @fnv 0x004b70f0
 // src: COMMUNITY 0x004b70f0
 void BSUtils_SetPhaseRecurse(NiNode* apNode, float afPhase)
@@ -2096,14 +2104,14 @@ void BSUtils_SetPhaseRecurse(NiNode* apNode, float afPhase)
     for (; n < apNode->GetNumChildren(); ++n)
     {
         NiAVObject* pobj = apNode->GetAt(n);
-        if (pobj && NiObject_IsKindOf(&DAT_011f4428, pobj))
+        if (pobj && NiObject_IsKindOf(&NiNode_ms_RTTI, pobj))
             BSUtils_SetPhaseRecurse((NiNode*)pobj, afPhase);
     }
 }
 
 struct NiCamera;
 
-bool IsBoundVisible(NiBound*, NiCamera*);
+bool BoundInFrustum(NiBound*, NiCamera*);
 
 // @fnv 0x004b61d0
 // src: XBOX_PDB 0x004b61d0
@@ -2117,7 +2125,7 @@ bool PointInFrustum(NiPoint3 aTestLocation, NiCamera* apCamera, float afDistance
     NiBound sphere;
     sphere.SetGridPosition(&aTestLocation);
     sphere.SetRadius(afDistance);
-    return IsBoundVisible(&sphere, apCamera);
+    return BoundInFrustum(&sphere, apCamera);
 }
 
 extern const char* const g_0120043c_arg1;
@@ -2158,17 +2166,17 @@ float TESDataHandler::hkpRigidBody_getMass()
     return reinterpret_cast<hkpMotion*>(GetBGSRagdollList())->GetMassValue();
 }
 
-struct FUN_004b5020_shell
+struct hkActionCinfo // src: XBOX_DEBUG_PDB 0x825ea4c8 (old: FUN_004b5020_shell)
 {
     int vftable;
     void _ref_006815c0();
-    FUN_004b5020_shell* hkActionCinfo_hkActionCinfo();
+    hkActionCinfo* hkActionCinfo_hkActionCinfo();
 };
 
 // @fnv 0x004b5020
 // src: XBOX_PDB 0x004b5020
 // pdb: hkActionCinfo::hkActionCinfo | GlobalFunc.obj | debug, upstream name already matches, high
-FUN_004b5020_shell* FUN_004b5020_shell::hkActionCinfo_hkActionCinfo()
+hkActionCinfo* hkActionCinfo::hkActionCinfo_hkActionCinfo()
 {
     _ref_006815c0();
     vftable = 0;
@@ -2178,7 +2186,7 @@ FUN_004b5020_shell* FUN_004b5020_shell::hkActionCinfo_hkActionCinfo()
 namespace fnv_004b68a0 {
 int __cdecl BSstrcmp(char const*, char const*);
 
-extern void const* const DAT_011f9140;
+extern void const* const BSFadeNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091eec (old: DAT_011f9140)
 extern NiRTTI WeaponObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126817c (old: DAT_0126817c/g_0126817c/g_C7B140FilterRTTI)
 
 // Exe 0x004b68a0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
@@ -2209,7 +2217,7 @@ void GetCollisionObjectIndex(GlobalfuncOffset08View* apCollision, FUN_004b68a0_d
         return;
 
     if ((arData->field_18 & 2) &&
-        NiObject_IsKindOf(reinterpret_cast<const NiRTTI*>(&DAT_011f9140), reinterpret_cast<NiAVObject*>(apCollision->GetFlags())))
+        NiObject_IsKindOf(reinterpret_cast<const NiRTTI*>(&BSFadeNode_ms_RTTI), reinterpret_cast<NiAVObject*>(apCollision->GetFlags())))
         return;
 
     if ((arData->field_18 & 2) && apCollision->GetFlags() &&
@@ -2248,7 +2256,7 @@ struct FUN_004b6a00_data
     unsigned int field_18;
 };
 
-extern NiRTTI DAT_011f9140;
+extern NiRTTI BSFadeNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091eec (old: DAT_011f9140)
 extern NiRTTI WeaponObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126817c (old: DAT_0126817c/g_0126817c/g_C7B140FilterRTTI)
 
 int __cdecl BSstrcmp(char const*, char const*);
@@ -2268,7 +2276,7 @@ void __cdecl ProcessObjectMatch(NiAVObject* object, FUN_004b6a00_data* data)
 
     if (data->field_18 & 2)
     {
-        if (NiObject_IsKindOf(&DAT_011f9140, reinterpret_cast<NiAVObject*>(reinterpret_cast<GlobalfuncOffset08View*>(object)->GetFlags())))
+        if (NiObject_IsKindOf(&BSFadeNode_ms_RTTI, reinterpret_cast<NiAVObject*>(reinterpret_cast<GlobalfuncOffset08View*>(object)->GetFlags())))
             return;
     }
 
@@ -2337,7 +2345,7 @@ NiBlendTransformInterpolator* NiMultiTargetTransformController::GetBlendInterpol
     return m_pkBlendInterpolators + usIndex;
 }
 
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 
 NiObject* NiDynamicCast(const NiRTTI*, NiObject*);
 
@@ -2363,15 +2371,15 @@ float FindTimeForNoteKey(NiObjectNET* pObject, const char* pcSequenceName, const
 {
     if (!pObject)
         return 0.0f;
-    NiControllerManager* mgr = (NiControllerManager*)NiDynamicCast(&DAT_011f36ac, pObject->GetControllers());
+    NiControllerManager* mgr = (NiControllerManager*)NiDynamicCast(&NiControllerManager_ms_RTTI, pObject->GetControllers());
     if (mgr)
     {
         NiControllerSequence* seq3 = mgr->NiControllerManager_GetSequenceByName(NiFixedString(pcSequenceName));
         if (seq3)
         {
-            NiTextKeyExtraData* data8 = seq3->GetName_00700300();
+            NiTextKeyExtraData* data8 = seq3->Tile_GetName();
             unsigned int aCount;
-            TimedTextEntry* entries3 = data8->GetKeys_00495f30(&aCount);
+            TimedTextEntry* entries3 = data8->NiControllerSequence_GetTextKeys(&aCount);
             unsigned int len = BSStringLength(pcKeyName);
             if (len > 0)
             {
@@ -2494,21 +2502,21 @@ int GetHavokWorldObjectIndexInSceneGraph(NiAVObject* apRoot, void* apWorldObject
     return reinterpret_cast<int>(kContext.pAuxiliaryData) != -1 ? reinterpret_cast<int>(kContext.pAuxiliaryData) : -1;
 }
 
-class FUN_004b6ce0_cls
+class NiNode_View2 // src: XBOX_DEBUG_PDB 0x824fb838 (old: FUN_004b6ce0_cls)
 {
   public:
     virtual void vfn_0();
     virtual void vfn_4();
     virtual void vfn_8();
-    virtual FUN_004b6ce0_cls* vfn_c();
+    virtual NiNode_View2* vfn_c();
     virtual void vfn_10();
     virtual void vfn_14();
     virtual void vfn_18();
     virtual void* vfn_1c();
-    FUN_004b6ce0_cls* FUN_00a59d30(int);
+    NiNode_View2* NiAVObject_GetProperty(int);
     int FUN_00441110();
     unsigned int GetNumChildren();
-    FUN_004b6ce0_cls* FUN_0043b4a0(unsigned int);
+    NiNode_View2* NiNode_GetAt(unsigned int);
 };
 
 class FUN_004b6ce0_gl
@@ -2516,7 +2524,7 @@ class FUN_004b6ce0_gl
   public:
     void FUN_004534f0(void*);
 };
-extern FUN_004b6ce0_gl DAT_011e0e80;
+extern FUN_004b6ce0_gl ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 int BSSM_ShaderPropertyIsLighting(void*);
 
 // @fnv 0x004b6ce0
@@ -2524,13 +2532,13 @@ int BSSM_ShaderPropertyIsLighting(void*);
 // pdb: RecursivelyRemoveAllDecals | GlobalFunc.obj | retail, upstream name already matches, high
 // pdb params: apRoot
 // pdb locals: pgeom, pprop, pbssprop, bisGeometryDecal, pnode, i
-void RecursivelyRemoveAllDecals(FUN_004b6ce0_cls* apRoot)
+void RecursivelyRemoveAllDecals(NiNode_View2* apRoot)
 {
-    FUN_004b6ce0_cls* RunFourthVirtual;
-    FUN_004b6ce0_cls* x8;
+    NiNode_View2* RunFourthVirtual;
+    NiNode_View2* x8;
     void* y;
     bool flag4;
-    FUN_004b6ce0_cls* c;
+    NiNode_View2* c;
     unsigned int i2;
 
     if (apRoot == 0)
@@ -2538,7 +2546,7 @@ void RecursivelyRemoveAllDecals(FUN_004b6ce0_cls* apRoot)
     if (apRoot->vfn_1c() != 0)
     {
         x8 = apRoot;
-        RunFourthVirtual = x8->FUN_00a59d30(3);
+        RunFourthVirtual = x8->NiAVObject_GetProperty(3);
         if (RunFourthVirtual != 0)
         {
             y = BSSM_ShaderPropertyIsLighting(RunFourthVirtual) ? RunFourthVirtual : 0;
@@ -2547,7 +2555,7 @@ void RecursivelyRemoveAllDecals(FUN_004b6ce0_cls* apRoot)
                 flag4 = false;
                 if (RunFourthVirtual->FUN_00441110() == 3)
                     flag4 = true;
-                DAT_011e0e80.FUN_004534f0(y);
+                ReferenceProcessLists.FUN_004534f0(y);
                 if (flag4)
                     return;
             }
@@ -2559,12 +2567,12 @@ void RecursivelyRemoveAllDecals(FUN_004b6ce0_cls* apRoot)
         if (c != 0)
         {
             for (i2 = 0; i2 < c->GetNumChildren(); i2++)
-                RecursivelyRemoveAllDecals(c->FUN_0043b4a0(i2));
+                RecursivelyRemoveAllDecals(c->NiNode_GetAt(i2));
         }
     }
 }
 
-void __cdecl FUN_00b57e30(NiAVObject*, int, int);
+void __cdecl BSShaderManager_PrepareObject(NiAVObject*, int, int);
 
 // Adds a BSShaderNoLightingProperty with shader flag 0x30 to a geometry lacking property 3, or recurses into a visual node's children.
 // @fnv 0x004b6f90
@@ -2580,7 +2588,7 @@ void __cdecl PrepareObjectWithNoLightingRecurse(NiAVObject* apObject)
         pProp->SetFlag(0x30, true);
         apObject->AttachProperty(pProp);
         apObject->UpdateProperties();
-        FUN_00b57e30(apObject, 0, 0);
+        BSShaderManager_PrepareObject(apObject, 0, 0);
     }
     else
     {
@@ -2659,7 +2667,8 @@ void __cdecl FreeNiNodeBlocks()
 
 // Maps an input byte to a fixed index via a switch, returning -1 for unmapped values.
 // @fnv 0x004b1680
-int MapByteToIndex(unsigned char a)
+// src: XBOX_RETAIL_PDB 0x822f2558
+int FormIDToObjectType(unsigned char a)
 {
     switch (a)
     {
@@ -2984,10 +2993,11 @@ const char* __cdecl FormIDToString(unsigned char acFormID)
 
 // Builds a 4-vertex square NiLines from four corner points at +/-extent, fills all vertex colors with color, and optionally attaches a BSShaderNoLightingProperty.
 // @fnv 0x004b3b90
+// src: XBOX_RETAIL_PDB 0x822f8518
 // pdb: MakeRectangle | GlobalFunc.obj | debug, object-file gap fill, medium
 // pdb params: afDrawSize, aColor, abWithNoLightingProp
 // pdb locals: plineverts, plineclrs, plineconn, plines, i, pshprop
-NiLines* __cdecl CreateSquareLines(float extent, const NiColorA& color, bool addLighting)
+NiLines* __cdecl MakeRectangle(float extent, const NiColorA& color, bool addLighting)
 {
     NiPoint3* pVertices = new NiPoint3[4];
     NiColorA* pColors = new NiColorA[4];
@@ -3006,7 +3016,7 @@ NiLines* __cdecl CreateSquareLines(float extent, const NiColorA& color, bool add
     {
         BSShaderNoLightingProperty* property = new BSShaderNoLightingProperty;
         lines->AttachProperty(property);
-        FUN_00b57e30((NiAVObject*)lines, 0, 0);
+        BSShaderManager_PrepareObject((NiAVObject*)lines, 0, 0);
     }
     return lines;
 }
@@ -3032,10 +3042,10 @@ struct PairMap
     void* FUN_004b9ba0();
     void GetNextEntry(void*&, unsigned int&, Entry&);
 };
-NiPoint3* CreateElementArray(NiGeometry*);
+NiPoint3* CreateWorldVertices_2(NiGeometry*);
 bool FloatEQ(float, float, float);
-NiPoint3 FUN_004a3760(float, const NiPoint3&);
-extern NiGeometry* DAT_011c6320;
+NiPoint3 OperatorMultiply(float, const NiPoint3&);
+extern NiGeometry* plastSource; // src: XBOX_RETAIL_PDB 0x83066a20 (confidence: medium) (old: DAT_011c6320)
 void __cdecl operator delete(void*);
 // @fnv 0x004b3e60
 // src: XBOX_DEBUG_PDB 0x004b3e60
@@ -3061,10 +3071,10 @@ bool __cdecl FixNormals(NiGeometry* apSource, NiGeometry* apDest, float afTolera
     unsigned int uiCountVal = apDest->GetVertexCount();
     if (!targetVertices5 || !targetNormals2 || !uiCountVal)
         return false;
-    NiPoint3* sourcePositions = CreateElementArray(apSource);
+    NiPoint3* sourcePositions = CreateWorldVertices_2(apSource);
     if (!sourcePositions)
         return false;
-    NiPoint3* targetVertices = CreateElementArray(apDest);
+    NiPoint3* targetVertices = CreateWorldVertices_2(apDest);
     if (!targetVertices)
     {
         delete sourcePositions;
@@ -3122,7 +3132,7 @@ bool __cdecl FixNormals(NiGeometry* apSource, NiGeometry* apDest, float afTolera
             iCount++;
             map30.GetNextEntry(position, aHKey, existing);
             reinterpret_cast<NiPoint3&>(targetNormals2[existing.first]) = rotation4.operator*(reinterpret_cast<const NiPoint3&>(sourceNormals2[aHKey]));
-            targetNormals2[existing.first].Unitize_004a0c10();
+            targetNormals2[existing.first].NiPoint3_Unitize_2();
             if (existing.second < uiCountVal)
             {
                 targetNormals2[existing.second] = targetNormals2[existing.first];
@@ -3130,9 +3140,9 @@ bool __cdecl FixNormals(NiGeometry* apSource, NiGeometry* apDest, float afTolera
             }
             if (abExtrudeMatches)
             {
-                if (DAT_011c6320 != apSource)
-                    sourceVertices7[aHKey] += FUN_004a3760(10.0F, sourceNormals2[aHKey]);
-                targetVertices5[existing.first] += FUN_004a3760(10.0F, targetNormals2[existing.first]);
+                if (plastSource != apSource)
+                    sourceVertices7[aHKey] += OperatorMultiply(10.0F, sourceNormals2[aHKey]);
+                targetVertices5[existing.first] += OperatorMultiply(10.0F, targetNormals2[existing.first]);
                 if (existing.second < uiCountVal)
                     targetVertices5[existing.second] = targetVertices5[existing.first];
             }
@@ -3149,17 +3159,17 @@ bool __cdecl FixNormals(NiGeometry* apSource, NiGeometry* apDest, float afTolera
         delete sourcePositions;
     if (targetVertices)
         delete targetVertices;
-    DAT_011c6320 = apSource;
+    plastSource = apSource;
     return bChangedB;
 }
 
 struct FUN_004b4ee0_sub
 {
     void* __thiscall FUN_006815c0();
-    void __thiscall FUN_00436aa0();
+    void __thiscall ExtraTalkingActor_Constructor();
 };
 
-struct FUN_004b4ee0_cls
+struct hkpMotion_View // src: XBOX_DEBUG_PDB 0x825ea298 (old: FUN_004b4ee0_cls)
 {
     int unk00;
     int unk04;
@@ -3172,12 +3182,12 @@ struct FUN_004b4ee0_cls
 // @fnv 0x004b4ee0
 // src: XBOX_PDB 0x004b4ee0
 // pdb: hkpMotion::getPosition | GlobalFunc.obj | debug, upstream name already matches, high
-void FUN_004b4ee0_cls::hkpMotion_getPosition()
+void hkpMotion_View::hkpMotion_getPosition()
 {
-    ((FUN_004b4ee0_sub*)unk10.FUN_006815c0())->FUN_00436aa0();
+    ((FUN_004b4ee0_sub*)unk10.FUN_006815c0())->ExtraTalkingActor_Constructor();
 }
 
-bhkCollisionObject* __cdecl FUN_0043b610(void* obj);
+bhkCollisionObject* __cdecl bhkCollisionObject_GetbhkCollisionObject(void* obj);
 
 // Recursively picks, among an object's list children and its ref target, the one with the greatest FUN_004b5400 value; returns 0 for a null object.
 // @fnv 0x004b52f0
@@ -3204,7 +3214,7 @@ void* __cdecl bhkRigidBody_FindHeaviestRigidBody(void* object)
             count7 = list6->GetNumChildren();
             for (i4 = 0; i4 < count7; i4++)
             {
-                child2 = bhkRigidBody_FindHeaviestRigidBody(list6->FUN_0043b4a0(i4));
+                child2 = bhkRigidBody_FindHeaviestRigidBody(list6->NiNode_GetAt(i4));
                 if (child2 != 0)
                 {
                     if (bestX == 0 || bhkRigidBody_GetMass(bestX) < bhkRigidBody_GetMass(child2))
@@ -3212,7 +3222,7 @@ void* __cdecl bhkRigidBody_FindHeaviestRigidBody(void* object)
                 }
             }
         }
-        ref = FUN_0043b610(object);
+        ref = bhkCollisionObject_GetbhkCollisionObject(object);
         other = ref ? ref->bhkNiCollisionObject_GetWorldObject() : 0;
         if (bestX != 0 && (other == 0 || bhkRigidBody_GetMass(other) < bhkRigidBody_GetMass(bestX)))
         {
@@ -3242,10 +3252,11 @@ static NiCamera* s_pkLastCamera;
 static unsigned int s_uiLastFrame;
 
 // @fnv 0x004b5ff0
+// src: XBOX_DEBUG_PDB 0x825ec1f0
 // pdb: BoundInFrustum | GlobalFunc.obj | debug, call graph (shared callers), high
 // pdb params: aBound, apCamera
 // pdb locals: uiplane, plane
-bool __cdecl IsBoundVisible(NiBound* aBound, NiCamera* apCamera)
+bool __cdecl BoundInFrustum(NiBound* aBound, NiCamera* apCamera)
 {
     if (!apCamera)
         return false;
@@ -3268,10 +3279,10 @@ bool __cdecl IsBoundVisible(NiBound* aBound, NiCamera* apCamera)
     return true;
 }
 
-class FUN_00b668b0 : public NiMemObject
+class BSShaderPPLightingProperty_TextureEffectData : public NiMemObject // src: XBOX_RETAIL_PDB 0x82899cd0 (old: FUN_00b668b0)
 {
   public:
-    FUN_00b668b0();
+    BSShaderPPLightingProperty_TextureEffectData();
     // This unit uses the sized allocation cleanup entry.
     static void operator delete(void*, unsigned int);
     unsigned int vtable;
@@ -3286,32 +3297,32 @@ class FUN_00b668b0 : public NiMemObject
 };
 struct Property6360
 {
-    void AssignRefObj(FUN_00b668b0*);
+    void AssignRefObj(BSShaderPPLightingProperty_TextureEffectData*);
 };
 Property6360* NiObject_DynamicCast(const NiRTTI*, NiProperty*);
-extern const NiRTTI DAT_011fa010;
+extern const NiRTTI BSShaderPPLightingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830923c4 (old: DAT_011fa010)
 // @fnv 0x004b6360
 // src: XBOX_PDB 0x004b6360
 // pdb: TintScenegraph | GlobalFunc.obj | retail, upstream name already matches, high
 // pdb params: apRoot, aColor, apTextureEffectData
 // pdb locals: spdata, pnode, pspplprop, i
-void TintScenegraph(NiAVObject* apRoot, const NiPoint3* aColor, FUN_00b668b0* apTextureEffectData)
+void TintScenegraph(NiAVObject* apRoot, const NiPoint3* aColor, BSShaderPPLightingProperty_TextureEffectData* apTextureEffectData)
 {
-    NiPointer<FUN_00b668b0> shared(apTextureEffectData);
+    NiPointer<BSShaderPPLightingProperty_TextureEffectData> shared(apTextureEffectData);
     if (!apTextureEffectData)
     {
-        shared = new FUN_00b668b0;
+        shared = new BSShaderPPLightingProperty_TextureEffectData;
         apTextureEffectData = shared;
-        ((FUN_00b668b0*)shared)->color2 = NiColorA(aColor->x, aColor->y, aColor->z, 0.5f);
-        ((FUN_00b668b0*)shared)->color3 = NiColorA(aColor->x, aColor->y, aColor->z, 0.5f);
-        ((FUN_00b668b0*)shared)->color0 = NiColorA(aColor->x, aColor->y, aColor->z, 0.5f);
-        ((FUN_00b668b0*)shared)->color1 = NiColorA(aColor->x, aColor->y, aColor->z, 0.5f);
-        ((FUN_00b668b0*)shared)->mode0 = 9;
-        ((FUN_00b668b0*)shared)->mode1 = 10;
-        ((FUN_00b668b0*)shared)->mode2 = 1;
-        ((FUN_00b668b0*)shared)->mode3 = 4;
+        ((BSShaderPPLightingProperty_TextureEffectData*)shared)->color2 = NiColorA(aColor->x, aColor->y, aColor->z, 0.5f);
+        ((BSShaderPPLightingProperty_TextureEffectData*)shared)->color3 = NiColorA(aColor->x, aColor->y, aColor->z, 0.5f);
+        ((BSShaderPPLightingProperty_TextureEffectData*)shared)->color0 = NiColorA(aColor->x, aColor->y, aColor->z, 0.5f);
+        ((BSShaderPPLightingProperty_TextureEffectData*)shared)->color1 = NiColorA(aColor->x, aColor->y, aColor->z, 0.5f);
+        ((BSShaderPPLightingProperty_TextureEffectData*)shared)->mode0 = 9;
+        ((BSShaderPPLightingProperty_TextureEffectData*)shared)->mode1 = 10;
+        ((BSShaderPPLightingProperty_TextureEffectData*)shared)->mode2 = 1;
+        ((BSShaderPPLightingProperty_TextureEffectData*)shared)->mode3 = 4;
     }
-    Property6360* material = NiObject_DynamicCast(&DAT_011fa010, apRoot->GetProperty(3));
+    Property6360* material = NiObject_DynamicCast(&BSShaderPPLightingProperty_ms_RTTI, apRoot->GetProperty(3));
     if (material)
         material->AssignRefObj(shared);
     NiNode* node = apRoot->IsSceneNode();
@@ -3325,28 +3336,29 @@ void TintScenegraph(NiAVObject* apRoot, const NiPoint3* aColor, FUN_00b668b0* ap
     }
 }
 
-class FUN_004b50c0
+class bhkMouseSpringAction_View // src: XBOX_RETAIL_PDB 0x829594f0 (old: FUN_004b50c0)
 {
   public:
-    FUN_004b50c0();
-    virtual ~FUN_004b50c0();
+    bhkMouseSpringAction_View();
+    virtual ~bhkMouseSpringAction_View();
     void bhkMouseSpringAction_Init(unsigned int arInfo);
 };
 
-class FUN_004b5040 : public FUN_004b50c0
+class bhkMouseSpringAction_View4 : public bhkMouseSpringAction_View // src: EXE 0x0101ffcc (old: FUN_004b5040)
 {
   public:
-    FUN_004b5040(unsigned int value);
-    virtual ~FUN_004b5040();
+    bhkMouseSpringAction_View4(unsigned int value);
+    virtual ~bhkMouseSpringAction_View4();
 };
 
 extern int DAT_01268124;
 
 // Calls FUN_00c87260 with value and increments the global counter DAT_01268124.
 // @fnv 0x004b5040
+// src: XBOX_RETAIL_PDB 0x822f2340
 // pdb: bhkMouseSpringAction::bhkMouseSpringAction | GlobalFunc.obj | debug, object-file gap fill, medium
 // pdb params: arInfo
-FUN_004b5040::FUN_004b5040(unsigned int value)
+bhkMouseSpringAction_View4::bhkMouseSpringAction_View4(unsigned int value)
 {
     bhkMouseSpringAction_Init(value);
     ++DAT_01268124;

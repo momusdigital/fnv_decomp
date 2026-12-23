@@ -86,7 +86,7 @@ public:
     void SetAccumulate(bool bAccumulate);
     bool __thiscall HasListedItemInRange(unsigned int a, int b);
     void BSShaderAccumulator_SetShadowSceneNode(void*);
-    void FUN_004a1040(unsigned int);
+    void BSShaderAccumulator_SetRenderMode(unsigned int);
     void BSShaderAccumulator_SetWaterReflection(unsigned char abFlag);
     void BSShaderAccumulator_SetSilhouetteColor(const NiColorA* apData);
     void BSShaderAccumulator_SetRenderWaterDepth(bool);

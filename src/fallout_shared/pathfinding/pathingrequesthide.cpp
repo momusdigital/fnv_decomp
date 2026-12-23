@@ -21,12 +21,12 @@ class HideActorView
 {
 public:
     PathingLocation* hkpAabbPhantom_getAabb();
-    float FUN_00885bd0();
+    float CombatController_GetRunSpeedMult();
 };
 
 struct HidePathView
 {
-    void FUN_006d2c00();
+    void PathingLocation_SetUnused();
 };
 
 // @fnv 0x006e5640
@@ -36,8 +36,8 @@ PathingRequestHide::PathingRequestHide(Actor* aRequest)
     : PathingRequest(reinterpret_cast<PathingRequestOwner*>(aRequest))
 {
     ThreatLocation = *reinterpret_cast<HideActorView*>(aRequest)->hkpAabbPhantom_getAabb();
-    fMinHideDistance = reinterpret_cast<HideActorView*>(aRequest)->FUN_00885bd0();
-    reinterpret_cast<HidePathView*>(&Destination)->FUN_006d2c00();
+    fMinHideDistance = reinterpret_cast<HideActorView*>(aRequest)->CombatController_GetRunSpeedMult();
+    reinterpret_cast<HidePathView*>(&Destination)->PathingLocation_SetUnused();
 }
 
 // The original cleanup entry omits a vtable write. Apply novtable after
@@ -74,11 +74,11 @@ void PathingRequestHide::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // Copies the base request, hide location, and hide distance.
 // @fnv 0x006e56f0
-// src: XBOX_PDB 0x006e56f0
+// src: XBOX_RETAIL_PDB 0x824cb940 (was XBOX_PDB)
 // pdb: PathingRequestHide::CopyTo | PathingRequestHide.obj | retail, vtable slot, high
 // pdb params: apDest
 // pdb locals: pdest
-void PathingRequestHide::CopyTo_006e56f0(PathingRequest* apDest)
+void PathingRequestHide::PathingRequestHide_CopyTo(PathingRequest* apDest)
 {
     PathingRequestHide* pdest = static_cast<PathingRequestHide*>(apDest);
     PathingRequest::CopyTo(pdest);

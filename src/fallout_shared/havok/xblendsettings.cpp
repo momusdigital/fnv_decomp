@@ -4,7 +4,7 @@ struct FUN_005e0830_shell
 {
     bool FUN_005e0830(const char* a, int b);
 };
-struct FUN_005e01b0_shell
+struct SettingCollection_View7 // src: XBOX_RETAIL_PDB 0x8243b128 (old: FUN_005e01b0_shell)
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -23,7 +23,7 @@ struct FUN_005e01b0_shell
 // pdb: SettingCollection<Setting>::WriteSettingsToFile | XBlendSettings.obj | retail, call graph (shared callers), high
 // pdb params: apFileName
 // pdb locals: bres
-bool FUN_005e01b0_shell::SettingCollection_Setting_WriteSettingsToFile(const char* apFileName)
+bool SettingCollection_View7::SettingCollection_Setting_WriteSettingsToFile(const char* apFileName)
 {
     bool bres = reinterpret_cast<FUN_005e0830_shell*>(this)->FUN_005e0830(apFileName, 1);
     if (bres)

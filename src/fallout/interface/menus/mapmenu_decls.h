@@ -140,7 +140,7 @@ class FOPipboyManager : public FORenderedMenu
   public:
     bool IsUnk28Set();
     bool GetByteAtOffsetB9();
-    FORenderedMenu* FUN_00704370();
+    FORenderedMenu* InterfaceManager_GetPipboy();
 };
 class TileListBoxCalls
 {
@@ -191,7 +191,7 @@ class TileShaderProperty
   public:
     NiTexture* BGSCameraShot_GetLocationNode();
     void SetTextureImage(NiTexture*);
-    void FUN_007700d0(bool);
+    void TileShaderProperty_SetUseTexScroll(bool);
 };
 class NiAVObject
 {
@@ -262,7 +262,7 @@ class NiNode : public NiAVObject
     virtual void vfn_e0();
     virtual void vfn_e4();
     virtual void RemoveObject(NiAVObject*);
-    unsigned int FUN_0043b480();
+    unsigned int NiNode_GetArrayCount();
     NiAVObject* GetAt(unsigned int);
 };
 class MapMarkerData
@@ -527,11 +527,11 @@ template <class T> class ListBox
     void SetSelectedTile(Tile*, bool);
     void ClearSelection(bool);
     void BSSimpleArray_BSStringT_char_1024_BSSimpleArray();
-    void FUN_007a1c90();
+    void ListBox_Constructor();
     void FUN_007a27f0();
     void FUN_007a36e0();
-    void FUN_007a43a0();
-    void FUN_007a50f0();
+    void ListBox_Constructor_2();
+    void ListBox_Constructor_3();
 };
 template <> void ListBox<TESQuest*>::ClearSelection(bool);
 class Menu
@@ -649,7 +649,7 @@ void MapMenu_RenderLocalMapGrid(bool);
 class Calendar
 {
   public:
-    float GetGameTime();
+    float Calendar_GetHour();
     BSStringT<char> GetCurrentMonthName();
 };
 struct SystemLocaleState
@@ -660,22 +660,22 @@ struct SystemLocaleState
 extern SystemLocaleState gSystemLocaleState;
 extern Calendar g_calendar;
 int BSstrcmp(const char*, const char*);
-extern SettingT_GameSettingCollection_ DAT_011d1da8, DAT_011d3f64, DAT_011d45f4, DAT_011d3414, DAT_011d2f10,
-    DAT_011d3180, DAT_011d4cfc, DAT_011d27a8, DAT_011d3798, DAT_011d3210, DAT_011d21e4;
-extern int DAT_011da354, DAT_011da358, DAT_011da350, DAT_011da34c, DAT_011da35c;
-extern MapMenu* DAT_011da368;
+extern SettingT_GameSettingCollection_ sTravel, sMakeActiveQuest, sPlayAudio, sTune, sStopAudio,
+    sPlaceMarker, sShowLocation, sShowAllNotes, sShowActiveNotes, sNextChallenge, crt_sData;
+extern int DAT_011da354, DAT_011da358, DAT_011da350, DAT_011da34c, MapMenu_iUT_Magnification; // src: XBOX_RETAIL_PDB 0x83072e38 (old: DAT_011da35c)
+extern MapMenu* MapMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072e44 (old: DAT_011da368)
 extern PlayerCharacter* g_thePlayer;
 extern TimeGlobal g_timeGlobal;
 extern OSGlobals* g_osGlobals;
-extern bool DAT_011da36c, DAT_011da36d, DAT_011da36f, DAT_011da408;
+extern bool MapMenu_bWorldMapTextureCleared, MapMenu_bNotesChallengeMode, bNotePaused, bleftMenu; // src: XBOX_RETAIL_PDB 0x83072e48 (old: DAT_011da36c)
 extern signed char DAT_011da36e;
-extern unsigned int DAT_011da40c;
-extern int DAT_011da344, DAT_011da348, DAT_011da360;
-extern SettingT<INISettingCollection> DAT_011da3b8;
-extern SettingT_GameSettingCollection_ DAT_011d47bc, DAT_011d4438, DAT_011d4960, DAT_011d33a8, DAT_011d4f54,
-    DAT_011d3a2c, DAT_011d34f8, DAT_011d3684, DAT_011d4a38, DAT_011d48e8, DAT_011db458, DAT_011db37c;
+extern unsigned int iSoundPlayPauseTime; // src: XBOX_RETAIL_PDB 0x83072f94 (confidence: medium) (old: DAT_011da40c)
+extern int MapMenu_iUT_TextAlpha, MapMenu_iUT_Selected, DAT_011da360; // src: XBOX_RETAIL_PDB 0x83072e20 (old: DAT_011da344)
+extern SettingT<INISettingCollection> bRenderLocalMapContinually; // src: XBOX_RETAIL_PDB 0x83024e38 (old: DAT_011da3b8)
+extern SettingT_GameSettingCollection_ fNoteGreyOutTime, sMoveMarkerQuestion_View, sMoveMarker_View, sRemoveMarker_View, sLeaveMarker_View,
+    sSetMarkerQuestion_View, sYes_View, DAT_011d3684, sTravelQuestion_View, sNoFastTravelUndiscovered_View, fMiniBurstDuration_View, fMiniBurstIntensity_View;
 extern SettingT_GameSettingCollection_* DAT_011a03e4[3];
-extern SettingT_GameSettingCollection_ DAT_011d38ac, DAT_011d204c, DAT_011d5020, DAT_011d28a4, DAT_011d4aec;
+extern SettingT_GameSettingCollection_ sLocalMapTabText, sWorldMapTabText, sQuestsTabText, sMiscTabText, sCommsTabText_View; // src: XBOX_RETAIL_PDB 0x8301ac4c (old: DAT_011d38ac)
 int MapMenu_GetClassStatic();
 InterfaceManager* InterfaceManager_GetSingleton();
 bool InterfaceManager_Has360Controller();

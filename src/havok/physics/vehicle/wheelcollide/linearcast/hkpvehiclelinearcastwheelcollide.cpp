@@ -191,10 +191,10 @@ unsigned int hkpVehicleLinearCastWheelCollide::getNumCommands(unsigned char numW
 
 // Iterates count records at this+0x10 and passes each record's first dword to p->FUN_00c936a0.
 // @fnv 0x00e36870
-// src: HAVOK_LIB 0x00e36870
+// src: XBOX_RETAIL_PDB 0x82b49630 (was HAVOK_LIB)
 // pdb: hkpVehicleLinearCastWheelCollide::addToWorld | hkpVehicleLinearCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: world
-void hkpVehicleLinearCastWheelCollide::addToWorld_00e36870(hkpWorld* world)
+void hkpVehicleLinearCastWheelCollide::hkpVehicleLinearCastWheelCollide_addToWorld(hkpWorld* world)
 {
     int count = m_wheelStates.m_iElementCount;
 
@@ -208,7 +208,7 @@ void hkpVehicleLinearCastWheelCollide::addToWorld_00e36870(hkpWorld* world)
     }
 }
 
-struct FUN_00c92c70_Class
+struct hkpWorld_View63 // src: XBOX_RETAIL_PDB 0x82961ee8 (old: FUN_00c92c70_Class)
 {
     void hkpWorld_removePhantom(void*);
 };
@@ -227,7 +227,7 @@ void hkpVehicleLinearCastWheelCollide::removeFromWorld()
         do
         {
             void* p = *(void**)((char*)m_wheelStates.m_data + offset);
-            FUN_00c92c70_Class* q = (FUN_00c92c70_Class*)*(void**)((char*)p + 8);
+            hkpWorld_View63* q = (hkpWorld_View63*)*(void**)((char*)p + 8);
             q->hkpWorld_removePhantom(p);
             offset += 0x60;
             count--;
@@ -289,7 +289,7 @@ hkpVehicleLinearCastWheelCollide::~hkpVehicleLinearCastWheelCollide() throw()
         hkpPhantom* phantom = ws->m_pPhantom;
         if (this->m_memSizeAndFlags != 0 && phantom->m_memSizeAndFlags != 0)
         {
-            phantom->removePhantomOverlapListener_00d07c80(&this->m_rejectChassisListener);
+            phantom->hkpPhantom_removePhantomOverlapListener(&this->m_rejectChassisListener);
         }
         phantom->removeReference();
     }
@@ -326,8 +326,8 @@ hkpVehicleLinearCastWheelCollide* hkpVehicleLinearCastWheelCollide::CloneWithCha
         hkpAabbPhantom* pkPhantom = static_cast<hkpAabbPhantom*>(newPhantoms[i]);
         kWheelState.m_pPhantom = pkPhantom;
         pkPhantom->addReference();
-        pkPhantom->removePhantomOverlapListener_00d07c80((hkpRejectChassisListener*)&m_rejectChassisListener);
-        pkPhantom->addPhantomOverlapListener_00d07de0(&pkNew->m_rejectChassisListener);
+        pkPhantom->hkpPhantom_removePhantomOverlapListener((hkpRejectChassisListener*)&m_rejectChassisListener);
+        pkPhantom->hkpPhantom_addPhantomOverlapListener(&pkNew->m_rejectChassisListener);
         pkNew->m_rejectChassisListener.m_chassis = const_cast<hkpLinkedCollidable*>(&newChassis.m_kCollidable);
     }
     pkNew->m_wheelCollisionFilterInfo = m_wheelCollisionFilterInfo;
@@ -435,7 +435,7 @@ void hkpVehicleLinearCastWheelCollide::centerWheelContactPoint(int vehicle, unsi
 
     first.z = 0.0f;
 
-    second.setTransformedPos_00c7f640(*static_cast<const hkTransform*>(ws), first);
+    second.hkVector4_setTransformedPos(*static_cast<const hkTransform*>(ws), first);
 
     cdInfo->m_vComponents = second.m_vComponents;
 }
@@ -468,7 +468,7 @@ void hkpVehicleLinearCastWheelCollide::UpdateWheelAabb(unsigned char vehicle)
 
 extern hkReal DAT_0104da48;
 extern hkReal DAT_0104da4c;
-extern hkUint8 DAT_010c476c;
+extern hkUint8 hkpClosestCdPointCollector_vftable; // src: EXE 0x010c476c (old: DAT_010c476c)
 
 struct __declspec(align(16)) LCCastInput
 {
@@ -511,9 +511,9 @@ struct __declspec(align(16)) LCCastInput
     hkUint32 m_9c;
 };
 
-struct FUN_006212c0_Context
+struct hkpRootCdPoint_View2 // src: XBOX_RETAIL_PDB 0x8242d438 (old: FUN_006212c0_Context)
 {
-    void InitializeFields_006212c0(void* data);
+    void hkpRootCdPoint_OperatorAssign(void* data);
 };
 
 // Casts the wheel's shape, writes a hit flag byte through hitOut, and on a hit passes the cast data to context via FUN_006212c0.
@@ -541,7 +541,7 @@ void hkpVehicleLinearCastWheelCollide::CastWheel(int hitOut, hkUint32 b, hkUint8
     input.m_4c = DAT_0104da48;
     *reinterpret_cast<LocalM128*>(&input.m_vTo) = tmp;
     input.m_24 = DAT_0104da48;
-    input.m_20 = &DAT_010c476c;
+    input.m_20 = &hkpClosestCdPointCollector_vftable;
     input.m_50 = 0;
 
     pWheelState->m_pPhantom
@@ -550,7 +550,7 @@ void hkpVehicleLinearCastWheelCollide::CastWheel(int hitOut, hkUint32 b, hkUint8
 
     if (input.m_50 != 0)
     {
-        ((FUN_006212c0_Context*)(*(volatile int*)&context))->InitializeFields_006212c0(&input.m_30);
+        ((hkpRootCdPoint_View2*)(*(volatile int*)&context))->hkpRootCdPoint_OperatorAssign(&input.m_30);
         hkUint8* __restrict pHitOut = (hkUint8*)(*(volatile int*)&hitOut);
         *pHitOut = 1;
     }
@@ -617,7 +617,7 @@ void hkpVehicleLinearCastWheelCollide::InitializeWheelCollisions(const hkpVehicl
         hkpAabbPhantom* pkPhantom = ::new (pvMem) hkpAabbPhantom(kAabb, m_wheelCollisionFilterInfo);
         *(hkpPhantom**)((char*)m_wheelStates.m_data + uiElapsedMilliseconds) = pkPhantom;
         (*(hkpPhantom**)((char*)m_wheelStates.m_data + uiElapsedMilliseconds))
-            ->addPhantomOverlapListener_00d07de0(&m_rejectChassisListener);
+            ->hkpPhantom_addPhantomOverlapListener(&m_rejectChassisListener);
     }
 }
 
@@ -653,9 +653,9 @@ struct ShapeE36120
     unsigned short m_usMemSize;
     unsigned short m_usRefCount;
 };
-struct CapsuleE36120 : public ShapeE36120
+struct hkpCylinderShape_View2 : public ShapeE36120 // src: XBOX_RETAIL_PDB 0x82a45b48 (old: CapsuleE36120)
 {
-    CapsuleE36120(const hkVector4& kA, const hkVector4& kB, float fRadius, float fExtra) throw();
+    hkpCylinderShape_View2(const hkVector4& kA, const hkVector4& kB, float fRadius, float fExtra) throw();
     int unk08;
     int unk0C;
     int unk10;
@@ -691,7 +691,7 @@ ShapeE36120* __stdcall hkpVehicleLinearCastWheelCollide_createWheelShape(float w
     kTop.set(g_fZeroE36120, g_fZeroE36120, width * 0.5, g_fZeroE36120);
     hkVector4 kBottom;
     kBottom.m_vComponents = _mm_xor_ps(g_kSignMaskE36120, kTop.m_vComponents);
-    return new CapsuleE36120(kTop, kBottom, radius, 0.0f);
+    return new hkpCylinderShape_View2(kTop, kBottom, radius, 0.0f);
 }
 
 inline void* operator new(unsigned int, void* pvMem) throw()

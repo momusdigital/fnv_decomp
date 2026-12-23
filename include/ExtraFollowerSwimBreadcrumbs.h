@@ -12,8 +12,8 @@ class ExtraFollowerSwimBreadcrumbs : public BSExtraData
 public:
     virtual ~ExtraFollowerSwimBreadcrumbs();
 
-    void __thiscall FUN_00437d10();
-    void* __thiscall FUN_00437ce0(unsigned int flags);
+    void __thiscall ExtraFollowerSwimBreadcrumbs_Destructor();
+    void* __thiscall ExtraFollowerSwimBreadcrumbs_ScalarDeletingDestructor(unsigned int flags);
 
     int eLeaderState; // src: XBOX_RETAIL_PDB +0xc (old: iCount)
     NiPoint3 LeaderLocation; // src: XBOX_RETAIL_PDB +0x10 (old: kLastPos)

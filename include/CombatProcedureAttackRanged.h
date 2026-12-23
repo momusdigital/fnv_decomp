@@ -22,7 +22,7 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apBuffer);
     virtual void vf16();
 
-    void Disarmed_009d1dc0(Actor* apOpponent);
+    void CombatProcedureAttackRanged_Disarmed(Actor* apOpponent);
     void CombatProcedure_SetFailed(const char* str);
 
     unsigned int eState; // src: XBOX_RETAIL_PDB +0x10 (old: m_10)

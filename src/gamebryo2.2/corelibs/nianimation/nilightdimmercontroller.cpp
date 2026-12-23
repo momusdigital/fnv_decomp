@@ -6,7 +6,7 @@
 #include "../../../../include/NiLight.h"
 #include "../../../../include/NiLightDimmerController.h"
 
-extern "C" char __stdcall FUN_00a57c10(void* pkObject);
+extern "C" char __stdcall NiBoolInterpController_IsEqual(void* pkObject);
 
 // @fnv 0x00a4cf50
 // src: XBOX_PDB 0x00a4cf50
@@ -14,7 +14,7 @@ extern "C" char __stdcall FUN_00a57c10(void* pkObject);
 // pdb params: pkObject
 char __stdcall NiLightDimmerController_IsEqual(void* pkObject)
 {
-    return FUN_00a57c10(pkObject) != 0;
+    return NiBoolInterpController_IsEqual(pkObject) != 0;
 }
 
 // @fnv 0x00a4cf70
@@ -27,18 +27,18 @@ void NiLightDimmerController::GetLightDimmer(float& fValue)
     }
 }
 
-struct GlobalObjectO2_00a7b610;
+struct NiRTTI_View3;
 
-extern GlobalObjectO2_00a7b610 NiLightDimmerController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3fa0 (old: g_011f3fa0)
+extern NiRTTI_View3 NiLightDimmerController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3fa0 (old: g_011f3fa0)
 
 // @fnv 0x00a4cf90
 // src: COMMUNITY 0x00a4cf90
-GlobalObjectO2_00a7b610* __cdecl NiLightDimmerController_GetRTTI()
+NiRTTI_View3* __cdecl NiLightDimmerController_GetRTTI()
 {
     return &NiLightDimmerController_ms_RTTI;
 }
 
-extern int DAT_01098ccc;
+extern int NiLightDimmerController_vftable; // src: EXE 0x01098ccc (old: DAT_01098ccc)
 inline void* __cdecl operator new(unsigned int, void* p)
 {
     return p;
@@ -53,7 +53,7 @@ void* NiLightDimmerController_CreateObject()
     if (p)
     {
         ::new (p) NiFloatInterpController();
-        *(void**)p = &DAT_01098ccc;
+        *(void**)p = &NiLightDimmerController_vftable;
         return p;
     }
     return 0;
@@ -95,7 +95,7 @@ void* FloatInterpOwner::CreateFloatInterpController(int arg)
     if (obj != 0)
     {
         obj->NiFloatInterpController::NiFloatInterpController();
-        *(int*)obj = (int)&DAT_01098ccc;
+        *(int*)obj = (int)&NiLightDimmerController_vftable;
     }
     else
     {
@@ -105,7 +105,7 @@ void* FloatInterpOwner::CreateFloatInterpController(int arg)
     return obj;
 }
 
-extern NiRTTI DAT_011f4a28;
+extern NiRTTI NiLight_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106094 (old: DAT_011f4a28)
 extern const float NiInterpController_INVALID_TIME; // src: XBOX_RETAIL_PDB 0x01096324 (old: DAT_01096324/INVALID_TIME_A4F/g_fInvalidTimeBC3/kInvalidTime)
 
 inline bool GetManagerControlled(const NiLightDimmerController* controller)
@@ -135,7 +135,7 @@ void __fastcall UpdateDimmer(NiLightDimmerController* controller, void*, const f
         {
             if (controller->m_pkTarget)
             {
-                NiLight* pkLight = static_cast<NiLight*>(controller->m_pkTarget->DynamicCast(&DAT_011f4a28));
+                NiLight* pkLight = static_cast<NiLight*>(controller->m_pkTarget->DynamicCast(&NiLight_ms_RTTI));
                 pkLight->m_fDimmer = fValue;
                 pkLight->revID++;
             }
@@ -143,7 +143,7 @@ void __fastcall UpdateDimmer(NiLightDimmerController* controller, void*, const f
     }
 }
 
-extern void FUN_00a57c70();
+extern void NiFloatInterpController_LoadBinary();
 
 // @fnv 0x00a4cf40
 // src: XBOX_PDB 0x00a4cf40
@@ -151,22 +151,23 @@ extern void FUN_00a57c70();
 // pdb params: kStream
 void NiLightDimmerController_LoadBinary()
 {
-    FUN_00a57c70();
+    NiFloatInterpController_LoadBinary();
 }
 
 #include <windows.h>
-extern int DAT_01098ccc;
+extern int NiLightDimmerController_vftable; // src: EXE 0x01098ccc (old: DAT_01098ccc)
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 extern void BaseCleanup();
 
 // Releases the interpolator, cleans up the base, and frees the controller when bit 0 is set.
 // @fnv 0x00a4d030
+// src: XBOX_RETAIL_PDB 0x82bb8cc8
 // pdb: NiLightDimmerController::`scalar deleting destructor' | NiLightDimmerController.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiLightDimmerController::CreateClone
-NiLightDimmerController* __fastcall FUN_00a4d030(NiLightDimmerController* controller, void*, unsigned char acFlags)
+NiLightDimmerController* __fastcall NiLightDimmerController_ScalarDeletingDestructor(NiLightDimmerController* controller, void*, unsigned char acFlags)
 {
-    *(volatile int*)controller = (int)&DAT_01098ccc;
+    *(volatile int*)controller = (int)&NiLightDimmerController_vftable;
     NiInterpolator* pCounted = *(NiInterpolator* volatile*)&controller->m_spInterpolator.m_pObject;
     if (pCounted != 0)
     {
@@ -178,7 +179,7 @@ NiLightDimmerController* __fastcall FUN_00a4d030(NiLightDimmerController* contro
     reinterpret_cast<void (__thiscall*)(NiLightDimmerController*)>(&BaseCleanup)(controller);
     if (acFlags & 1)
     {
-        FUN_00aa1460(controller, 0x38);
+        NiMemObject_OperatorDelete(controller, 0x38);
     }
     return controller;
 }

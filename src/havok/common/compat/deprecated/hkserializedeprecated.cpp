@@ -20,9 +20,10 @@ int __stdcall hkSerializeDeprecated_loadOldPackfileOnHeap(int sr, int details, i
 
 // If c is non-null, writes error code 7 and a deprecation message string into it, then returns 0.
 // @fnv 0x00dba5d0
+// src: XBOX_RETAIL_PDB 0x82ab43b8
 // pdb: hkSerializeDeprecated::loadOldPackfile | hkSerializeDeprecated.obj | retail, vtable slot, high
 // pdb params: sr, details, errorOut
-int __stdcall ReportDeprecatedSerializeLoad(int sr, int details, int errorOut)
+int __stdcall hkSerializeDeprecated_loadOldPackfile(int sr, int details, int errorOut)
 {
     if (errorOut)
     {

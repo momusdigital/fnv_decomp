@@ -12,7 +12,7 @@ extern unsigned char DAT_0126efbb;
 void __cdecl ValidateHavokKeyCode(unsigned char*);
 struct FmtObj {
     int unk00, unk04, unk08;
-    void FUN_00cb1600(char* buf, int bufSize);
+    void hkErrStream_Constructor(char* buf, int bufSize);
     void ProcessAndReturnValue_00cc01c0(void* s);
     void FUN_00cc00e0();
 };
@@ -22,14 +22,14 @@ struct Reporter {
     virtual void v8();
     virtual int Report(int a, unsigned int b, char* c, void* d, int e);
 };
-extern Reporter* DAT_01268360;
+extern Reporter* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 __forceinline void reportCorruption() {
     unsigned int buffer[128];
     FmtObj stream;
-    stream.FUN_00cb1600(reinterpret_cast<char*>(buffer), sizeof(buffer));
+    stream.hkErrStream_Constructor(reinterpret_cast<char*>(buffer), sizeof(buffer));
     stream.ProcessAndReturnValue_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
-    if (DAT_01268360->Report(3, 0x1298feddu, reinterpret_cast<char*>(buffer), ".\\Collide\\Mopp\\Machine\\hkpMoppSphereVirtualMachine.cpp", 292))
+    if (hkSingleton_s_instance_2->Report(3, 0x1298feddu, reinterpret_cast<char*>(buffer), ".\\Collide\\Mopp\\Machine\\hkpMoppSphereVirtualMachine.cpp", 292))
         __debugbreak();
     stream.FUN_00cc00e0();
 }

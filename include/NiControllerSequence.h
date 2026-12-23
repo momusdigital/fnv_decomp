@@ -113,11 +113,11 @@ class NiControllerSequence : public NiObject
     float GetEndKeyTime_00508100();
     float NiControllerSequence_GetLastTime();
     float TESCombatStyle_GetTargetingFOV();
-    NiTextKeyExtraData* GetName_00700300();
+    NiTextKeyExtraData* Tile_GetName();
     float NiPSysSpawnModifier_GetLifeSpan();
-    char* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    char* TESForm_GetFormID();
     void PathingLOSGridMap_SetSightRadius(float afTime);
-    void* FUN_00a35820(unsigned int);
+    void* NiControllerSequence_ScalarDeletingDestructor(unsigned int);
 
     bool IsNotInChain(void* sequence);
     bool MatchesTextKeys(NiControllerSequence* pkTimeSyncSeq);
@@ -144,11 +144,11 @@ class NiControllerSequence : public NiObject
 
     void NiControllerSequence_DetachInterpolators();
     void AttachInterpolators(char cPriority);
-    float ComputeScaledTime_00a30970(float fTime, bool bStoreLastTime);
+    float NiControllerSequence_ComputeScaledTime(float fTime, bool bStoreLastTime);
     bool CanSyncTo(void* pkTargetSequence);
-    bool RegisterStreamables_00a30ea0(NiStream& kStream);
-    unsigned char IsEqual_00a30fb0(NiControllerSequence* pkObject);
-    void* FUN_00a316a0();
+    bool NiControllerSequence_RegisterStreamables(NiStream& kStream);
+    unsigned char NiControllerSequence_IsEqual(NiControllerSequence* pkObject);
+    void* NiControllerSequence_Constructor();
     bool ResolveTransformInterpolators(NiAVObject* pkRoot, NiAVObject* pkObjectPalette, int aiTransformControllerCount);
     void NiControllerSequence_SetInterpsWeightAndTime(float fWeight, float fEaseSpinner, float fTime);
     bool NiControllerSequence_ReallocateArrays();
@@ -156,10 +156,10 @@ class NiControllerSequence : public NiObject
     bool StoreTargets(bool pkRoot);
     void PopulatePoseSequence(NiControllerSequence* pkPoseSequence, int uiArraySize, int pkSequenceToSynchronize, bool abRemInterps);
     void NiControllerSequence_CopyMembers(NiControllerSequence* pkDest, int kCloning);
-    void Update_00a34ba0(float fTime, bool bUpdateInterpolators);
+    void NiControllerSequence_Update(float fTime, bool bUpdateInterpolators);
     bool StartBlend(NiControllerSequence* pkDestSequence, float fDuration, float fDestFrame, int priority,
                       float fSourceWeight, float fDestWeight, NiControllerSequence* pkTimeSyncSeq);
-    void ProcessState_00a35640();
+    void NiControllerSequence_Destructor();
 
     NiFixedString m_kName;
     unsigned int m_uiNumControlledBlocks;

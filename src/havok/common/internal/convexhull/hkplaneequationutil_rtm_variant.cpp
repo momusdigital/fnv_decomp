@@ -53,10 +53,10 @@ struct A
     int f3;
     int f4;
 
-    void FUN_00d76ca0();
-    int ProcessEntries_00d774a0(void*, int, void*);
-    void ProcessState_00d76120(int, int);
-    void ReleaseStorage_00d76940();
+    void hkgpConvexHull_Constructor();
+    int hkgpConvexHull_buildFromPlanes(void*, int, void*);
+    void hkgpConvexHull_fetchPositions(int, int);
+    void hkgpConvexHull_Destructor();
 };
 int __cdecl ProcessArg(Arg* a, int second);
 
@@ -151,7 +151,7 @@ struct PlaneSet
     int m_iValue;
 };
 // src: GUESS 0x00dd6380 (confidence: low)
-int Object_ProcessAndReturnValue_00dd6380(PlaneSet* set, int a, int b, int c, PointResult* out)
+int hkPlaneEquationUtil_findTriPlaneIntersectionPoint(PlaneSet* set, int a, int b, int c, PointResult* out)
 {
     const hkVector4& pa = set->m_kPlaneArray[a];
     const hkVector4& pb = set->m_kPlaneArray[b];
@@ -185,8 +185,8 @@ int Object_ProcessAndReturnValue_00dd6380(PlaneSet* set, int a, int b, int c, Po
     return 0;
 }
 // @fnv 0x00dd6510
-// src: GUESS 0x00dd6510 (confidence: low)
-int hkVector4_ProcessEntries_00dd6510(const hkVector4* direction, PlaneSet* set, int first, int second, PointResult* neg, PointResult* pos)
+// src: XBOX_RETAIL_PDB 0x82ad79b8
+int hkPlaneEquationUtil_findPlanarIntersections(const hkVector4* direction, PlaneSet* set, int first, int second, PointResult* neg, PointResult* pos)
 {
     neg->m_kPointA = -1;
     neg->m_kPointB = -1;
@@ -200,7 +200,7 @@ int hkVector4_ProcessEntries_00dd6510(const hkVector4* direction, PlaneSet* set,
         if (i == first || i == second)
             continue;
         PointResult p;
-        if (Object_ProcessAndReturnValue_00dd6380(set, first, second, i, &p) != 0)
+        if (hkPlaneEquationUtil_findTriPlaneIntersectionPoint(set, first, second, i, &p) != 0)
             continue;
         if (!initialized)
         {

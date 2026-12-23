@@ -2,7 +2,7 @@
 // src/fallout_shared/pathfinding/navmeshobstaclemanager_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl _NiMalloc_2(unsigned int size);
 void __cdecl FUN_00ec61c0(void* p, int fill, unsigned int size);
 int __cdecl FUN_00ec658f(void(__cdecl* fn)());
 
@@ -17,7 +17,7 @@ struct ArrayHolderBase
     {
         m_04 = 0x25;
         m_0C = 0;
-        m_08 = _NiMalloc_00aa1070(m_04 * 4);
+        m_08 = _NiMalloc_2(m_04 * 4);
         FUN_00ec61c0(m_08, 0, m_04 * 4);
         m_10 = true;
     }

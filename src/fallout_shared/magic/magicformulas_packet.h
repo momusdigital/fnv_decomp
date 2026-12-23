@@ -10,7 +10,7 @@ class FlaggedData
 
   public:
     int ContainsAnyFlag(unsigned int mask);
-    static int GetPlayerValue();
+    static int Interface_GetActivateREFR();
 };
 class QuestStage
 {

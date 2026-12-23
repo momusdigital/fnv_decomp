@@ -97,7 +97,7 @@ struct hkpCdPointCollector
     virtual void AddCdPoint(const ContactPointPair& point);
 };
 int hkpGsk_getClosestPoint(const GskInput* input, void* status, __m128* out1, __m128* out2);
-class FUN_00dac9e0_cls
+class hkpGskBaseAgent_View // src: XBOX_RETAIL_PDB 0x82aa5990 (old: FUN_00dac9e0_cls)
 {
   public:
     int unk00;
@@ -172,13 +172,13 @@ struct hkpCdBodyDAC0
     const hkTransformDAC0* m_pMotionState;
 };
 struct hkpCollisionInputDAC0;
-struct FUN_00daad40_solver
+struct hkpGsk_View3 // src: XBOX_RETAIL_PDB 0x82aa3e08 (old: FUN_00daad40_solver)
 {
     void hkpGsk_getClosestFeature(const hkpConvexShapeDAC0* pkShapeA, const hkpConvexShapeDAC0* pkShapeB,
                       const hkTransformDAC0& kAtB, hkVector4DAC0& kPointOut);
 };
 void __cdecl FUN_00dac020(const hkpCdBodyDAC0& kBodyA, const hkpCdBodyDAC0& kBodyB, const hkpCollisionInputDAC0& kInput,
-                          FUN_00daad40_solver* pkSolver, hkVector4DAC0& kSeparatingNormal);
+                          hkpGsk_View3* pkSolver, hkVector4DAC0& kSeparatingNormal);
 extern char g_gskBaseAgentVtbl;
 struct GskNode;
 __declspec(align(16)) struct GskTmp
@@ -348,7 +348,7 @@ struct GskAgentStandin : public hkpGskBaseAgent
     int unk08;
     GskCache m_pAccessManager;
 
-    hkBool FUN_00dac7f0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
+    hkBool hkpGskBaseAgent_getClosestPoint(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
                         hkContactPoint& pointOut);
 };
 #include <windows.h>
@@ -389,22 +389,22 @@ struct S_00dac2b0_MonitorStream
         }
     }
 };
-struct __declspec(align(16)) S_00dac2b0_Transform
+struct __declspec(align(16)) hkTransform_View12 // src: XBOX_RETAIL_PDB 0x82987618 (old: S_00dac2b0_Transform)
 {
     float m[16];
-    void hkTransform_setMulInverseMul(const S_00dac2b0_Transform* a, const S_00dac2b0_Transform* b);
+    void hkTransform_setMulInverseMul(const hkTransform_View12* a, const hkTransform_View12* b);
 };
 struct __declspec(align(16)) S_00dac2b0_Vec
 {
     float x, y, z, w;
 };
 struct S_00dac2b0_Shape;
-struct S_00dac2b0_Cache
+struct hkpGskCache_View2 // src: XBOX_RETAIL_PDB 0x82aa8eb8 (old: S_00dac2b0_Cache)
 {
     unsigned short id0, id1, id2, id3;
     unsigned char dimA, dimB, dims;
-    void hkpGskCache_initTriangle(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t);
-    void hkpGskCache_init(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t);
+    void hkpGskCache_initTriangle(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const hkTransform_View12* t);
+    void hkpGskCache_init(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const hkTransform_View12* t);
 };
 struct S_00dac2b0_Shape
 {
@@ -429,7 +429,7 @@ struct S_00dac2b0_Shape
     int m_type;
     float m_fSphereRadius;
 };
-struct __declspec(align(16)) S_00dac2b0_Gsk
+struct __declspec(align(16)) hkpGsk_View4 // src: XBOX_RETAIL_PDB 0x82aa3e08 (old: S_00dac2b0_Gsk)
 {
     int m_ucDimensionA;
     int m_ucDimensionB;
@@ -441,14 +441,14 @@ struct __declspec(align(16)) S_00dac2b0_Gsk
     int unk1C;
     S_00dac2b0_Vec m_vertsA[12];
     S_00dac2b0_Vec m_vertsB[10];
-    int hkpGsk_getClosestFeature(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t,
+    int hkpGsk_getClosestFeature(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const hkTransform_View12* t,
                      S_00dac2b0_Vec* out);
 };
 struct S_00dac2b0_Body
 {
     const S_00dac2b0_Shape* m_pCollisionShape;
     unsigned int m_uiCollisionShapeKey;
-    const S_00dac2b0_Transform* m_pMotionState;
+    const hkTransform_View12* m_pMotionState;
 };
 struct S_00dac2b0_Collector
 {
@@ -582,7 +582,7 @@ struct S_00dac0b0_PackedCache
     unsigned char m_ucDimensionB;
     unsigned char m_flags;
 };
-struct S_00dac0b0_Gsk
+struct hkpGsk_View // src: XBOX_RETAIL_PDB 0x82aa2788 (old: S_00dac0b0_Gsk)
 {
     int m_ucDimensionA;
     int m_ucDimensionB;

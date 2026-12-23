@@ -9,7 +9,7 @@ typedef ::__m128 LocalM128;
 #include "../../../../../../../include/hkMemoryRouter.h"
 int __cdecl hkpBoxShape_ReturnConstant_8();
 float __cdecl NiMin(float a, float b);
-extern "C" void* DAT_0102e388;
+extern "C" void* hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 struct FUN_00c9db80_class
 {
     void __thiscall FUN_00c9db80();
@@ -24,7 +24,7 @@ struct FUN_00c9e1b0_class
 };
 hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 int __stdcall Object_Return0x30(int a1, int a2);
-extern "C" int DAT_01268940;
+extern "C" int hkpConvexShapeClass; // src: XBOX_RETAIL_PDB 0x830fefc0 (old: DAT_01268940)
 void __cdecl hkReferencedObject_calcContentStatistics(int collector, int* cls);
 void __cdecl hkpBoxShape_calcContentStatistics(int a, int* b);
 struct hkAabb;
@@ -34,7 +34,7 @@ struct FUN_00c9dc10_class : public hkpBoxShape
 {
     void __thiscall GetAabb(const hkTransform& transform, hkReal tolerance, hkAabb& out) const;
 };
-extern void* DAT_010c70b4;
+extern void* hkpBoxShape_vftable; // src: EXE 0x010c70b4 (old: DAT_010c70b4)
 struct VectorExtents
 {
     float x, y, z, w;

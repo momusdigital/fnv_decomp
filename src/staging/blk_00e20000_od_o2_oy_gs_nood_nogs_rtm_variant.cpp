@@ -72,11 +72,11 @@ struct Invert6Matrix
         block[1][1].column[1].quad = source.block[1][1].column[1].quad;
         block[1][1].column[2].quad = source.block[1][1].column[2].quad;
     }
-    void ProcessEntries_00e29620(const Invert6Matrix& source);
+    void InvertMatrix6(const Invert6Matrix& source);
 };
 // @fnv 0x00e29620
-// src: GUESS 0x00e29620 (confidence: low)
-void Invert6Matrix::ProcessEntries_00e29620(const Invert6Matrix& source)
+// src: GUESS 0x00e29620 (confidence: medium)
+void Invert6Matrix::InvertMatrix6(const Invert6Matrix& source)
 {
     Invert6Matrix temporary = source;
     block[0][0].setIdentity();

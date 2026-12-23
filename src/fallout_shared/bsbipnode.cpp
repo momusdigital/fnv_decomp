@@ -55,12 +55,12 @@ void AnimationInterpolatorNode::BSTransCon_UpdateAllButTarget(float afTime, bool
     }
 }
 
-struct FUN_004f0000_shell : public NiAVObject
+struct NiAVObject_View45 : public NiAVObject // src: XBOX_DEBUG_PDB 0x82635740 (old: FUN_004f0000_shell)
 {
     bool NiAVObject_GetHasPropertyController();
 };
 
-struct FUN_00456630_helper
+struct NiAVObject_View3 // src: XBOX_DEBUG_PDB 0x82531c08 (old: FUN_00456630_helper)
 {
     bool NiAVObject_GetBit(unsigned int);
 };
@@ -68,12 +68,12 @@ struct FUN_00456630_helper
 // @fnv 0x004f0000
 // src: COMMUNITY 0x004f0000
 // pdb: NiAVObject::QHasPropController | BSBipNode.obj | debug, object-file run extension, low
-bool FUN_004f0000_shell::NiAVObject_GetHasPropertyController()
+bool NiAVObject_View45::NiAVObject_GetHasPropertyController()
 {
-    return ((FUN_00456630_helper*)this)->NiAVObject_GetBit(0x40000);
+    return ((NiAVObject_View3*)this)->NiAVObject_GetBit(0x40000);
 }
 
-struct FUN_004f00e0_shell : public NiAVObject
+struct NiAVObject_View46 : public NiAVObject // src: XBOX_DEBUG_PDB 0x82635990 (old: FUN_004f00e0_shell)
 {
     void NiAVObject_SetWorldTranslate(void*);
 };
@@ -82,32 +82,33 @@ struct FUN_004f00e0_shell : public NiAVObject
 // src: XBOX_PDB 0x004f00e0
 // pdb: NiAVObject::SetWorldTranslate | BSBipNode.obj | debug, upstream name already matches, high
 // pdb params: kTrn
-void FUN_004f00e0_shell::NiAVObject_SetWorldTranslate(void* kTrn)
+void NiAVObject_View46::NiAVObject_SetWorldTranslate(void* kTrn)
 {
     *reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0x8C) = *reinterpret_cast<const NiPoint3*>(kTrn);
 }
 
-extern int DAT_011f36bc;
-extern int g_011f36e4;
-struct FUN_004f0040_shell
+extern int NiMultiTargetTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c44 (old: DAT_011f36bc)
+extern int BSMultiTargetTreadTransfController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104ca4 (old: g_011f36e4)
+struct BSBipNode_View3 // src: XBOX_RETAIL_PDB 0x821fa9c8 (old: FUN_004f0040_shell)
 {
-    void UpdateControls(float afTime);
+    void UpdateAllButBip(float afTime);
 };
 
 // @fnv 0x004f0040
+// src: XBOX_RETAIL_PDB 0x821fa9c8
 // pdb: BSBipNode::AdjustPos | BSBipNode.obj | debug, object-file run extension, low
 // pdb params: apObject, arDelta
 // pdb locals: pnode, I
-void FUN_004f0040_shell::UpdateControls(float afTime)
+void BSBipNode_View3::UpdateAllButBip(float afTime)
 {
     NiTimeController* pkControl;
     for (pkControl = ((NiObjectNET*)this)->GetControllers(); pkControl; pkControl = pkControl->GetNext())
     {
-        if (pkControl->GetRTTI() == reinterpret_cast<const NiRTTI*>(&DAT_011f36bc))
+        if (pkControl->GetRTTI() == reinterpret_cast<const NiRTTI*>(&NiMultiTargetTransformController_ms_RTTI))
         {
             ((AnimationInterpolatorNode*)pkControl)->BSTransCon_UpdateAllButTarget(afTime, false);
         }
-        else if (pkControl->GetRTTI() == reinterpret_cast<const NiRTTI*>(&g_011f36e4))
+        else if (pkControl->GetRTTI() == reinterpret_cast<const NiRTTI*>(&BSMultiTargetTreadTransfController_ms_RTTI))
         {
             NiUpdateData updateData(afTime, false, false);
             pkControl->Update(updateData);

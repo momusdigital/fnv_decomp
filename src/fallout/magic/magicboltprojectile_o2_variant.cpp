@@ -10,9 +10,9 @@ struct FUN_00811930_shell : RefH
 {
     bool IsNotDeleted() const;
 };
-extern int DAT_011ae61c;
+extern int BoltShader_iSubSegments; // src: XBOX_RETAIL_PDB 0x83035920 (old: DAT_011ae61c)
 void BoltShader_SetSubSegmentCount(int value);
-struct FUN_008133d0_shell
+struct MagicBoltProjectile_View4 // src: XBOX_DEBUG_PDB 0x82b2d698 (confidence: medium) (old: FUN_008133d0_shell)
 {
     void MagicBoltProjectile_SetState(int value);
 };

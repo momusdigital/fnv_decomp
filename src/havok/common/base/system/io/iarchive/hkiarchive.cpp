@@ -19,7 +19,7 @@ void FUN_00dd9110_class::SetReferencedObject(hkReferencedObject* apObject)
     m_cByteAtOffset2 = apObject;
 }
 
-int DAT_010d7c80;
+int hkIArchive_vftable;
 
 struct FUN_00dd9130_class
 {
@@ -31,7 +31,7 @@ struct FUN_00dd9130_class
 FUN_00dd9130_class* FUN_00dd9130_class::Init(hkReferencedObject* apObject, bool abFlag)
 {
     *(unsigned short*)((char*)this + 6) = 1;
-    *(int**)this = &DAT_010d7c80;
+    *(int**)this = &hkIArchive_vftable;
     *(hkReferencedObject**)((char*)this + 8) = apObject;
     *(bool*)((char*)this + 12) = abFlag;
     apObject->addReference();
@@ -47,17 +47,17 @@ struct Inner
     virtual void Tail(int a);
 };
 
-struct FUN_00dd90d0_cls
+struct hkIArchive_View2 // src: XBOX_RETAIL_PDB 0x82adb600 (confidence: medium) (old: FUN_00dd90d0_cls)
 {
     int unk00;
     int unk04;
     Inner* m_08;
-    void ForwardCall_00dd90d0(int a);
+    void hkIArchive_readRaw(int a);
 };
 
 // @fnv 0x00dd90d0
-// src: GUESS 0x00dd90d0 (confidence: low)
-void FUN_00dd90d0_cls::ForwardCall_00dd90d0(int a)
+// src: XBOX_RETAIL_PDB 0x82adb600 (confidence: medium)
+void hkIArchive_View2::hkIArchive_readRaw(int a)
 {
     m_08->Tail(a);
 }
@@ -88,12 +88,13 @@ class hkWrapperDD90
     int unk04;
     hkStreamDD90* m_stream;
 
-    ArchiveStreamResult GetStreamResult();
+    ArchiveStreamResult hkIArchive_isOk();
 };
 
 // @fnv 0x00dd90e0
+// src: XBOX_RETAIL_PDB 0x82adb618
 // pdb: hkIArchive::isOk | hkIArchive.obj | retail, call graph, medium
-ArchiveStreamResult hkWrapperDD90::GetStreamResult()
+ArchiveStreamResult hkWrapperDD90::hkIArchive_isOk()
 {
     return m_stream->getResult();
 }
@@ -120,7 +121,7 @@ struct DD8FE0_Writer
     virtual void v3();
     virtual void Write(void* buffer, int bytes);
 };
-struct DD8FE0_Stream
+struct hkIArchive_View // src: XBOX_RETAIL_PDB 0x82adb4e0 (old: DD8FE0_Stream)
 {
     int m_00;
     int m_04;
@@ -140,7 +141,7 @@ static __forceinline void swapByte(unsigned char& low, unsigned char& high)
 // pdb: hkIArchive::readArrayGeneric | hkIArchive.obj | retail, upstream name already matches, high
 // pdb params: array, elemsize, arraySize
 // pdb locals: assertBuf, ostr
-void DD8FE0_Stream::hkIArchive_readArrayGeneric(void* array, int elemsize, int arraySize)
+void hkIArchive_View::hkIArchive_readArrayGeneric(void* array, int elemsize, int arraySize)
 {
     m_pStreamWriter->Write(array, elemsize * arraySize);
     if (m_swapByteOrder)

@@ -42,9 +42,9 @@ bool BGSVoiceType::Load(TESFile* apFile)
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
 // @fnv 0x005f0140
-// src: XBOX_PDB 0x005f0140
+// src: XBOX_RETAIL_PDB 0x82404a10 (was XBOX_PDB)
 // pdb: BGSVoiceType::Save | BGSVoiceType.obj | retail, vtable slot, high
-void BGSVoiceType::Save_005f0140()
+void BGSVoiceType::BGSVoiceType_Save()
 {
     BeginFormRecord();
     if (TESForm_QEndianSwapOnSave())
@@ -67,11 +67,11 @@ extern char DAT_01183028;
 extern char DAT_01186318;
 // If FUN_00ec43fb resolves a source from form, copies its Data member to this and calls FUN_004851b0(form).
 // @fnv 0x005f02a0
-// src: XBOX_PDB 0x005f02a0
+// src: XBOX_RETAIL_PDB 0x82404b78 (was XBOX_PDB)
 // pdb: BGSVoiceType::Copy | BGSVoiceType.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pCopy
-void BGSVoiceType::Copy_005f02a0(TESForm* apCopy)
+void BGSVoiceType::BGSVoiceType_Copy(TESForm* apCopy)
 {
     BGSVoiceType* src = (BGSVoiceType*)FUN_00ec43fb(apCopy, 0, &DAT_01183028, &DAT_01186318, 0);
     if (!src)
@@ -84,11 +84,11 @@ void BGSVoiceType::Copy_005f02a0(TESForm* apCopy)
 
 // Returns true if form is not a BGSVoiceType, its Data differs, or FUN_00485270(voice) is true; otherwise false.
 // @fnv 0x005f02f0
-// src: XBOX_PDB 0x005f02f0
+// src: XBOX_RETAIL_PDB 0x82404be8 (was XBOX_PDB)
 // pdb: BGSVoiceType::Compare | BGSVoiceType.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool BGSVoiceType::Compare_005f02f0(TESForm* apCompare)
+bool BGSVoiceType::BGSVoiceType_Compare(TESForm* apCompare)
 {
     BGSVoiceType* voice = dynamic_cast<BGSVoiceType*>(apCompare);
     if (!voice)

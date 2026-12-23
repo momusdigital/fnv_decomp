@@ -10,5 +10,5 @@ class CombatActionSearch : public CombatAction
 public:
     CombatActionSearch(COMBAT_ACTION aeType);
 
-    void Execute_0097caf0(CombatController* apCombatController, int aiActionValue);
+    void CombatActionSearch_Execute(CombatController* apCombatController, int aiActionValue);
 };

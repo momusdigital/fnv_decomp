@@ -42,7 +42,7 @@ int __cdecl ApplyLimitToReceiver(int owner, int context, int count, float limit,
 
 void __cdecl hkpInertiaTensorComputer_shiftInertiaToCom(const hkVector4& shift, float mass, hkMatrix3& inertia);
 void __cdecl AddInertiaTensor(float* param_1, float fScale, float* pMatrix);
-struct FUN_00cec6b0_cls
+struct InternalInertiaTensorComputer // src: XBOX_RETAIL_PDB 0x829c8bc8 (confidence: medium) (old: FUN_00cec6b0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -147,7 +147,7 @@ void __cdecl hkpInertiaTensorComputer_optimizeInertiasOfConstraintTree(unsigned 
 namespace fnv_anon_00cec3d0 {}
 using namespace fnv_anon_00cec3d0;
 namespace fnv_anon_00cec3d0 {
-struct S00cec3d0_Base
+struct InternalInertiaTensorComputer_View // src: XBOX_RETAIL_PDB 0x829c86a8 (old: S00cec3d0_Base)
 {
     int A;
     int B;
@@ -166,7 +166,7 @@ struct S00cec3d0_Base
     void InternalInertiaTensorComputer_compProjectionIntegrals(const float* v);
 };
 }
-struct S00cec3d0_Face : S00cec3d0_Base
+struct InternalInertiaTensorComputer_View2 : InternalInertiaTensorComputer_View // src: XBOX_RETAIL_PDB 0x829c8988 (old: S00cec3d0_Face)
 {
     float Fa;
     float Fb;
@@ -192,7 +192,7 @@ static inline float S00cec3d0_Cube(float x)
     return x * x * x;
 }
 // src: HAVOK_LIB 0x00cec000
-void S00cec3d0_Base::InternalInertiaTensorComputer_compProjectionIntegrals(const float* v)
+void InternalInertiaTensorComputer_View::InternalInertiaTensorComputer_compProjectionIntegrals(const float* v)
 {
     P1 = v[A] * v[B];
     Pa = v[A];
@@ -212,7 +212,7 @@ struct Matrix
 };
 
 extern const hkVector4 DAT_01017d10;
-void HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(char*, Matrix*, hkVector4*, hkVector4*, hkVector4*);
+void hkGeometryUtility_getAxesFromCovariance(char*, Matrix*, hkVector4*, hkVector4*, hkVector4*);
 struct Shape
 {
     virtual void v0();
@@ -275,7 +275,7 @@ static void hkMatrix3_mul(hkpMassProperties* out, float value)
     out->m_volume *= value;
     out->m_mass *= value;
 }
-int __cdecl hkpInertiaTensorComputer_computeSphereVolumeMassProperties_UpdateState_00ceccf0(float start, float span, float t, hkpMassProperties* out);
+int __cdecl hkpInertiaTensorComputer_computeSphereSurfaceMassProperties(float start, float span, float t, hkpMassProperties* out);
 // Incident-edge walk: detach edges touching `unk`, recurse to the other end,
 // then fold the node's inertia diagonal with the children's sum and max.
 // Local array is an inplace hkArray (cap 16, dont-free flag 0x80000000).
@@ -372,16 +372,16 @@ struct Track
     int sequence;
     int timer;
     int interpolation;
-    void FUN_00d76ca0();
+    void hkgpConvexHull_Constructor();
     void hkgpConvexHull_build_00d77200(void* state, Probe* probe);
     int GetInnerField1A8();
-    void ForwardCall_00d762f0();
+    void hkgpConvexHull_buildMassProperties();
     float hkgpConvexHull_getSurfaceArea();
     double hkgpConvexHull_getVolume();
     __m128* hkgpConvexHull_getCenterOfMass();
     __m128* hkgpConvexHull_getWorldInertia();
     void hkgpConvexHull_expandByPlanarMargin(float margin);
-    void ReleaseStorage_00d76940();
+    void hkgpConvexHull_Destructor();
 };
 struct RowMatrix
 {
@@ -401,7 +401,7 @@ struct Status
 {
     void hkgpConvexHull_BuildConfig_BuildConfig();
 };
-extern float DAT_011b153c;
+extern float hkConvexShapeDefaultRadius; // src: XBOX_RETAIL_PDB 0x83036cac (old: DAT_011b153c)
 extern double DAT_01020998;
 extern double DAT_010cbf50;
 extern double DAT_010cbf48;
@@ -984,7 +984,7 @@ void __cdecl hkpInertiaTensorComputer_shiftInertiaToCom(const hkVector4& shift, 
     inertia(2, 0) = inertia(0, 2);
 }
 // src: GUESS 0x00ced6b0 (confidence: medium)
-__declspec(noinline) void __cdecl hkpInertiaTensorComputer_computeBoxVolumeMassProperties_ComputeGeometryMassProperties(const hkGeometry* geom, hkReal mass, hkpMassProperties& result)
+__declspec(noinline) void __cdecl hkpInertiaTensorComputer_computeGeometryVolumeMassProperties(const hkGeometry* geom, hkReal mass, hkpMassProperties& result)
 {
     result.m_mass += mass;
     result.m_volume += (hkReal)geom->m_vertices.m_iElementCount;
@@ -1090,7 +1090,7 @@ int __cdecl hkpInertiaTensorComputer_computeTriangleSurfaceMassProperties(const 
             inertiaExpand(geom.m_triangles, 1)->set(1, 4, 5);
             inertiaExpand(geom.m_triangles, 1)->set(2, 5, 4);
             inertiaExpand(geom.m_triangles, 1)->set(2, 3, 5);
-            hkpInertiaTensorComputer_computeBoxVolumeMassProperties_ComputeGeometryMassProperties(&geom, mass, massProperties);
+            hkpInertiaTensorComputer_computeGeometryVolumeMassProperties(&geom, mass, massProperties);
         }
         com = massProperties.m_centerOfMass;
         inertia = massProperties.m_inertiaTensor;

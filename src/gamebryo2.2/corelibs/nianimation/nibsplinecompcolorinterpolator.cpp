@@ -20,24 +20,24 @@ char __stdcall NiBSplineCompColorInterpolator_RegisterStreamables(char kStream)
     return r != 0;
 }
 
-extern "C" void* g_011f4024;
+extern "C" void* NiBSplineCompColorInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105624 (old: g_011f4024)
 
 // @fnv 0x00a51770
 // src: COMMUNITY 0x00a51770
 void* __cdecl NiBSplineCompColorInterpolator_GetRTTI()
 {
-    return &g_011f4024;
+    return &NiBSplineCompColorInterpolator_ms_RTTI;
 }
 
-struct FUN_00a50110_obj
+struct NiBSplineTransformInterpolator_View // src: XBOX_RETAIL_PDB 0x82bbc0d8 (old: FUN_00a50110_obj)
 {
-    void NiBSplineInterpolator_CopyMembers(FUN_00a50110_obj*, CloningProcess&);
+    void NiBSplineInterpolator_CopyMembers(NiBSplineTransformInterpolator_View*, CloningProcess&);
 };
 
 // @fnv 0x00a51a60
 __declspec(noinline) void NiBSplineColorInterpolator::CopyTo(NiBSplineColorInterpolator* apTarget, CloningProcess& proc)
 {
-    ((FUN_00a50110_obj*)this)->NiBSplineInterpolator_CopyMembers((FUN_00a50110_obj*)apTarget, proc);
+    ((NiBSplineTransformInterpolator_View*)this)->NiBSplineInterpolator_CopyMembers((NiBSplineTransformInterpolator_View*)apTarget, proc);
     *(int*)&apTarget->m_kColorAValue.r = *(int*)&m_kColorAValue.r;
     *(int*)&apTarget->m_kColorAValue.g = *(int*)&m_kColorAValue.g;
     *(int*)&apTarget->m_kColorAValue.b = *(int*)&m_kColorAValue.b;
@@ -45,13 +45,13 @@ __declspec(noinline) void NiBSplineColorInterpolator::CopyTo(NiBSplineColorInter
     *(int*)&apTarget->m_kColorACPHandle = *(int*)&m_kColorACPHandle;
 }
 
-void __fastcall FUN_00a57f80(void*);
+void __fastcall NiBSplineInterpolator_Destructor(void*);
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00a57f80 on this, frees this with _delete when bit 0 of a is set, and returns this.
+// Calls NiBSplineInterpolator_Destructor on this, frees this with _delete when bit 0 of a is set, and returns this.
 // @fnv 0x00a51780
 void* NiBSplineCompColorInterpolator::Destroy(unsigned int auiFlags)
 {
-    FUN_00a57f80(this);
+    NiBSplineInterpolator_Destructor(this);
     if (auiFlags & 1)
         _delete(this, 0x3c);
     return this;
@@ -77,7 +77,7 @@ void NiBSplineCompColorInterpolator::SaveToStream(NiStream& aStream)
     output->Write(m_iFourthElementInteger, 8);
 }
 
-struct FUN_00a51cf0_obj
+struct NiBSplineColorInterpolator_View3 // src: XBOX_RETAIL_PDB 0x82bbe948 (old: FUN_00a51cf0_obj)
 {
     bool NiBSplineColorInterpolator_IsEqual(NiObject*);
 };
@@ -89,7 +89,7 @@ bool NiBSplineCompColorInterpolator::IsEqual(NiObject* pkObject) const
 {
     NiBSplineCompColorInterpolator* pkDest;
     unsigned int uiIndex;
-    if (!((FUN_00a51cf0_obj*)this)->NiBSplineColorInterpolator_IsEqual(pkObject))
+    if (!((NiBSplineColorInterpolator_View3*)this)->NiBSplineColorInterpolator_IsEqual(pkObject))
         return false;
     pkDest = (NiBSplineCompColorInterpolator*)pkObject;
     for (uiIndex = 0; uiIndex < 2; uiIndex++)
@@ -115,7 +115,7 @@ void NiBSplineCompColorInterpolator::LoadFromStream(NiStream& stream)
         (*(NiBinaryStream::ReadFunction*)((char*)input + 8))(input, m_data, 8, &size, 1);
 }
 
-char* _FUN_00a7d330(const char*);
+char* NiGetViewerString_2(const char*);
 #include "../../../../include/NiTPrimitiveArray.h"
 // Gamebryo NiTArray.inl: the original inlines Add (SetAtGrow) and calls SetSize / SetAt out of line
 template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(const T& element)
@@ -128,14 +128,14 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(co
 }
 struct BaseDummy
 {
-    void AppendColorACPHandleStrings(NiTPrimitiveArray<char*>*);
+    void NiBSplineColorInterpolator_GetViewerStrings(NiTPrimitiveArray<char*>*);
 };
 // @fnv 0x00a519b0
-// src: XBOX_PDB 0x00a519b0
-void NiBSplineCompColorInterpolator::GetViewerStrings_00a519b0(NiTPrimitiveArray<char*>* pkStrings)
+// src: XBOX_RETAIL_PDB 0x82bbe460 (was XBOX_PDB)
+void NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_GetViewerStrings(NiTPrimitiveArray<char*>* pkStrings)
 {
-    ((BaseDummy*)this)->AppendColorACPHandleStrings(pkStrings);
-    char* pcString = _FUN_00a7d330((const char*)g_011f4024);
+    ((BaseDummy*)this)->NiBSplineColorInterpolator_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_2((const char*)NiBSplineCompColorInterpolator_ms_RTTI);
     pkStrings->Add(pcString);
 }
 
@@ -144,7 +144,7 @@ struct ColorInterpolatorBaseConstruction
 {
     void Construct(int, unsigned int, int) throw();
 };
-extern int DAT_01099c34;
+extern int NiBSplineCompColorInterpolator_vftable; // src: EXE 0x01099c34 (old: DAT_01099c34)
 // Allocates and returns a compressed color interpolator with default scalar values.
 // @fnv 0x00a518f0
 void* CreateSplineCompColorInterpolator()
@@ -153,7 +153,7 @@ void* CreateSplineCompColorInterpolator()
     if (result)
     {
         ((ColorInterpolatorBaseConstruction*)result)->Construct(0, 0xffff, 0);
-        *(void**)result = &DAT_01099c34;
+        *(void**)result = &NiBSplineCompColorInterpolator_vftable;
         for (int i = 0; i < 2; i++)
             result->m_afScalars[i] = DAT_01099c2c;
         return result;
@@ -193,14 +193,14 @@ char __fastcall EvaluateColor(NiBSplineCompColorInterpolator* self, void*, float
 extern void* __cdecl Object_DispatchCommandFour(unsigned int);
 // Allocates and initializes a clone, then copies the base and compressed scalar values.
 // @fnv 0x00a51890
-// src: XBOX_PDB 0x00a51890
-NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::CreateClone_00a51890(CloningProcess& process)
+// src: XBOX_RETAIL_PDB 0x82bbe268 (was XBOX_PDB)
+NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_CreateClone(CloningProcess& process)
 {
     NiBSplineCompColorInterpolator* __restrict result = (NiBSplineCompColorInterpolator*)Object_DispatchCommandFour(0x3c);
     if (result)
     {
         ((ColorInterpolatorBaseConstruction*)result)->Construct(0, 0xffff, 0);
-        *(void* volatile*)result = &DAT_01099c34;
+        *(void* volatile*)result = &NiBSplineCompColorInterpolator_vftable;
         result->m_fStartValue = DAT_01099c2c;
         result->m_fEndValue = DAT_01099c2c;
     }

@@ -33,7 +33,7 @@ inline float lowerPairReversed(float left, float right)
 #include <xmmintrin.h>
 #include <math.h>
 #include "../../../../../include/hkpFixedRigidMotion.h"
-extern "C" int DAT_01268370;
+extern "C" int hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 extern "C" double __cdecl sqrt(double);
 static inline float CA8Sqrtf(float x)
 {
@@ -54,7 +54,7 @@ struct hkpRigidBodyCinfo;
 // hkpRigidBody.h or hkpEntity.h yet.
 struct RigidBodyConstruction : hkpRigidBody
 {
-    void FUN_00c9cce0(const hkpShape* shape) throw();
+    void hkpEntity_Constructor(const hkpShape* shape) throw();
     void hkpRigidBody_updateCachedShapeInfo(const hkpShape* shape, hkVector4* extentOut) throw();
     void hkpRigidBody_enableDeactivation(bool enabled) throw();
     void hkpRigidBody_setAngularVelocity(const hkVector4& newVel) throw();
@@ -69,7 +69,7 @@ struct RigidBodyConstruction : hkpRigidBody
 void RigidBodyConstruction::hkpRigidBody_updateCachedShapeInfo(const hkpShape* shape, hkVector4* extentOut) throw()
 {
     hkAabb pair;
-    shape->CalculateAabb(reinterpret_cast<const hkTransform&>(DAT_01268370), 0.0f, pair);
+    shape->CalculateAabb(reinterpret_cast<const hkTransform&>(hkTransformIdentity), 0.0f, pair);
     __m128 a = *(const __m128*)&pair.m_kMinimumCorner;
     __m128 b = *(const __m128*)&pair.m_kMaximumCorner;
     _mm_store_ps(&extentOut->x, _mm_sub_ps(b, a));
@@ -97,7 +97,7 @@ void RigidBodyConstruction::hkpRigidBody_updateCachedShapeInfo(const hkpShape* s
 // Only the initialization methods missing from the shared headers live here.
 struct RigidMotionInitialization : hkpMaxSizeMotion
 {
-    void FUN_00c86420(int) throw();
+    void hkpMotion_setDeactivationClass(int) throw();
 };
 inline void* operator new(std::size_t, void* memory) throw()
 {
@@ -130,7 +130,7 @@ struct hkpRigidBodyCinfo
 unsigned char __cdecl GetSubtreeDepth(const hkpShape* shape) throw();
 extern float DAT_0104da48;
 
-extern hkError* DAT_01268360;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 static void ComputeScaledMinimum(hkpCollidable* coll, const hkVector4& he)
 {
@@ -142,15 +142,15 @@ static void ComputeScaledMinimum(hkpCollidable* coll, const hkVector4& he)
     coll->m_boundingVolumeData.m_pChildShapeKeys = coll->m_boundingVolumeData.m_pChildShapeAabbs;
 }
 
-extern void* DAT_010c7888;
+extern void* hkpRigidBody_vftable; // src: EXE 0x010c7888 (old: DAT_010c7888)
 // @fnv 0x00ca8c90
 // src: XBOX_RETAIL_PDB 0x00ca8c90
 // pdb: hkpRigidBody::hkpRigidBody | hkpRigidBody.obj | retail, string-set bridge, high
 // pdb params: flag
 RigidBodyConstruction* RigidBodyConstruction::hkpRigidBody_ctor(const hkpRigidBodyCinfo& info)
 {
-    FUN_00c9cce0(info.m_shape);
-    *(void**)this = &DAT_010c7888;
+    hkpEntity_Constructor(info.m_shape);
+    *(void**)this = &hkpRigidBody_vftable;
     *reinterpret_cast<unsigned char*>(&m_material.m_responseType) = info.m_collisionResponse;
     m_contactPointCallbackDelay = info.m_contactPointCallbackDelay;
     m_kCollidable.m_broadPhaseHandle.m_collisionFilterInfo = info.m_collisionFilterInfo;
@@ -168,7 +168,7 @@ RigidBodyConstruction* RigidBodyConstruction::hkpRigidBody_ctor(const hkpRigidBo
         hkpFixedRigidMotion* fixed = ::new (&m_motion) hkpFixedRigidMotion(&info.m_position, &info.m_rotation);
         reinterpret_cast<hkUFloat8*>(&fixed->m_kMotionState.m_maxLinearVelocity)->FindFloatTableIndex(&info.m_maxLinearVelocity);
         reinterpret_cast<hkUFloat8*>(&fixed->m_kMotionState.m_maxAngularVelocity)->FindFloatTableIndex(&info.m_maxAngularVelocity);
-        fixed->FUN_00c86420(1);
+        fixed->hkpMotion_setDeactivationClass(1);
         m_kCollidable.m_pMotionState = &m_motion.m_kMotionState.m_transform;
         if (info.m_allowedPenetrationDepth <= 0.0f)
             m_kCollidable.m_allowedPenetrationDepth = DAT_0104da48;
@@ -180,7 +180,7 @@ RigidBodyConstruction* RigidBodyConstruction::hkpRigidBody_ctor(const hkpRigidBo
         hkpRigidBody::createDynamicRigidMotion(
             static_cast<hkpMotion::MotionType>(info.m_motionType), info.m_position, info.m_rotation,
             info.m_mass, info.m_inertiaTensor, info.m_centerOfMass, info.m_maxLinearVelocity, info.m_maxAngularVelocity, &m_motion);
-        static_cast<RigidMotionInitialization&>(m_motion).FUN_00c86420(info.m_solverDeactivation);
+        static_cast<RigidMotionInitialization&>(m_motion).hkpMotion_setDeactivationClass(info.m_solverDeactivation);
         OnTrigger(info.m_linearVelocity);
         hkpRigidBody_setAngularVelocity(info.m_angularVelocity);
         m_kCollidable.m_pMotionState = &m_motion.m_kMotionState.m_transform;
@@ -219,7 +219,7 @@ RigidBodyConstruction* RigidBodyConstruction::hkpRigidBody_ctor(const hkpRigidBo
             hkOstream& stream = *reinterpret_cast<hkOstream*>(streamStorage);
             stream.ProcessAndReturnValue_00cc01c0(
                 "Shape key storage insufficient to store all possible branches. This may cause truncation of the shape key information.");
-            DAT_01268360->message(1, 0x458a1bb2, buffer, ".\\Entity\\hkpRigidBody.cpp", 329);
+            hkSingleton_s_instance_2->message(1, 0x458a1bb2, buffer, ".\\Entity\\hkpRigidBody.cpp", 329);
             stream.FUN_00cc00e0();
         }
     }

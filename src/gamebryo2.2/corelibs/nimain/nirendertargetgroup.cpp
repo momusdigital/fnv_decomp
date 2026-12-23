@@ -103,8 +103,9 @@ void __fastcall DestroyRenderTargetGroup(NiRenderTargetGroup* pkGroup);
 
 // Calls FUN_00ee8560, then if bit 0 of flags is set calls __Dummy_00b6fef0 on this with 0x28, and returns this.
 // @fnv 0x00ee87e0
+// src: XBOX_RETAIL_PDB 0x82c1f740
 // pdb: NiPointer<NiXenon2DBufferData>::~NiPointer<NiXenon2DBufferData> | NiXenonRenderer.obj | debug, object-file run extension, low
-void* __thiscall NiRenderTargetGroup::FUN_00ee87e0(unsigned int flags)
+void* __thiscall NiRenderTargetGroup::ScalarDeletingDestructor(unsigned int flags)
 {
     NiRenderTargetGroup* p = this;
     DestroyRenderTargetGroup(this);
@@ -158,7 +159,7 @@ struct RenderBuffer
     long m_uiRefCount;
 };
 extern void* g_NiRenderTargetGroupVTable[];
-// Releases the renderer data, the depth buffer and the four render buffers via refcount decrement, then calls FUN_00a5d3d0.
+// Releases the renderer data, the depth buffer and the four render buffers via refcount decrement, then calls NiRefObject_Destructor.
 // @fnv 0x00ee8560
 void __fastcall DestroyRenderTargetGroup(NiRenderTargetGroup* pkGroup)
 {
@@ -174,7 +175,7 @@ void __fastcall DestroyRenderTargetGroup(NiRenderTargetGroup* pkGroup)
         if (pBuffer && !InterlockedDecrement(&pBuffer->m_uiRefCount))
             pBuffer->Destroy();
     }
-    pkGroup->NiObject::FUN_00a5d3d0();
+    pkGroup->NiObject::NiRefObject_Destructor();
 }
 
 // @fnv 0x00ee85e0
@@ -203,7 +204,7 @@ void* __fastcall GetDepthBufferRendererData(NiRenderTargetGroup* pkGroup)
     return 0;
 }
 
-NiRenderTargetGroup* __fastcall FUN_00ee8500(void* mem) throw();
+NiRenderTargetGroup* __fastcall NiRenderTargetGroup_Constructor(void* mem) throw();
 
 // @fnv 0x00ee8710
 // pdb: NiPointer<NiRenderTargetGroup>::operator= | NiXenonRenderer.obj | debug, call graph, high
@@ -217,7 +218,7 @@ NiRenderTargetGroup* __cdecl CreateShaderLevel(unsigned int uiTreeBlockIndex, Ni
     if (uiTreeBlockIndex > 4)
         return 0;
     void* pvMem = NiObject::operator new(0x28);
-    NiRenderTargetGroup* pkObject = pvMem ? FUN_00ee8500(pvMem) : 0;
+    NiRenderTargetGroup* pkObject = pvMem ? NiRenderTargetGroup_Constructor(pvMem) : 0;
     reinterpret_cast<unsigned int&>(pkObject->m_aspBuffers[2].m_pObject) = uiTreeBlockIndex;
     return pkObject;
 }
@@ -303,7 +304,7 @@ SpawnedObject* __cdecl NiRenderTargetGroup_Create_(void* a1, NiRenderer* apSourc
     void* mem = Object_DispatchCommandFour(0x28);
     if (mem != 0)
     {
-        pSpawned = reinterpret_cast<SpawnedObject*>(FUN_00ee8500(mem));
+        pSpawned = reinterpret_cast<SpawnedObject*>(NiRenderTargetGroup_Constructor(mem));
     }
     else
     {
@@ -331,11 +332,11 @@ class AA1AC0Class
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual void vf40();
     virtual void vf44();

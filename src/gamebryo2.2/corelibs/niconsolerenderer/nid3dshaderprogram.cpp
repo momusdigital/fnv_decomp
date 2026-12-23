@@ -14,7 +14,7 @@ extern "C" void __cdecl _delete(void*, unsigned int);
 // @fnv 0x00e898a0
 void* NiD3DShaderProgram::DestroyIfFlagged(unsigned int flags)
 {
-    UpdateFields_00e89840();
+    NiD3DShaderProgram_Destructor();
     if (flags & 1)
         _delete(this, 0x2c);
     return this;
@@ -68,10 +68,10 @@ void RemoveDeviceFromMap(Direct3DDeviceInterface* pkD3DDevice)
 }
 
 void __cdecl _NiFreeAlias(void*);
-extern int DAT_010f119c;
+extern int NiD3DHLSLVertexShader_vftable; // src: EXE 0x010f119c (old: DAT_010f119c)
 struct S
 {
-    void SetVtableAndProcessState_00e971d0();
+    void NiD3DHLSLVertexShader_Destructor();
     void RemoveDeviceAndClearShader();
 };
 struct ComObj
@@ -82,11 +82,11 @@ struct ComObj
 };
 // Sets the vtable, frees the two pointers at offsets 0x3C and 0x40, releases and clears the ComObj at 0x44, then calls FUN_00e89b70.
 // @fnv 0x00e971d0
-// src: GUESS 0x00e971d0 (confidence: low)
-void S::SetVtableAndProcessState_00e971d0()
+// src: XBOX_RETAIL_PDB 0x827db9e8
+void S::NiD3DHLSLVertexShader_Destructor()
 {
     void* v1 = *(void**)((char*)this + 0x3C);
-    *(void**)this = (void*)&DAT_010f119c;
+    *(void**)this = (void*)&NiD3DHLSLVertexShader_vftable;
     _NiFreeAlias(v1);
     _NiFreeAlias(*(void**)((char*)this + 0x40));
     ComObj* p = *(ComObj**)((char*)this + 0x44);
@@ -99,7 +99,7 @@ void S::SetVtableAndProcessState_00e971d0()
 }
 
 __declspec(noinline) void RemoveDeviceFromMap(Direct3DDeviceInterface*);
-extern int DAT_010ef87c;
+extern int NiD3DVertexShader_vftable; // src: EXE 0x010ef87c (old: DAT_010ef87c)
 
 struct FUN_00e69970_class
 {
@@ -114,11 +114,11 @@ struct FUN_00e69970_class
 __declspec(noinline) void S::RemoveDeviceAndClearShader()
 {
     char* self = (char*)this;
-    *(void**)self = (void*)&DAT_010ef87c;
+    *(void**)self = (void*)&NiD3DVertexShader_vftable;
     RemoveDeviceFromMap((Direct3DDeviceInterface*)this);
     if (*(void**)(self + 0x34) != 0)
     {
         ((FUN_00e69970_class*)*(void**)(self + 0x24))->ClearShader(this);
     }
-    ((NiD3DShaderProgram*)this)->UpdateFields_00e89840();
+    ((NiD3DShaderProgram*)this)->NiD3DShaderProgram_Destructor();
 }

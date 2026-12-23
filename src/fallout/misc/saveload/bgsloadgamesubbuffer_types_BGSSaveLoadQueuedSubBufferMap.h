@@ -113,8 +113,8 @@ class LoadGameSubBufferQueue
   public:
     NiTMap_TESForm___BGSLoadGameSubBuffer_ m_kSubBuffersByType[3];  // +0x0, 48 bytes
     LoadGameSubBufferQueue();
-    void QueueAnimationAndCharController();
-    void ProcessQueuedSubBuffers(QUEUED_SUB_BUFFER_TYPE type);
+    void BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers();
+    void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(QUEUED_SUB_BUFFER_TYPE type);
     void ProcessSubBuffer(QUEUED_SUB_BUFFER_TYPE type, BGSLoadFormBuffer* buffer, TESForm* form);
     // LoadGameSubBufferQueue
     // void __cdecl LoadGameSubBufferQueue::*()

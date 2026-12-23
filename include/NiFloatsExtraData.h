@@ -28,9 +28,9 @@ class NiFloatsExtraData : public NiExtraData
     void CopyMembers_00a7b330(NiFloatsExtraData* pDest, CloningProcess* pCloning);
     NiFloatsExtraData* CreateNiFloatsExtraData(CloningProcess* pCloning);
     void* DestroyNiFloatsExtraData(unsigned int flags);
-    bool IsEqual_00a890b0(const NiFloatsExtraData* pOther);
-    void SaveBinary_00a89210(NiStream& stream);
-    void GetViewerStrings_00a89280(NiFloatsViewerStringsArray* pStrings);
+    bool NiFloatsExtraData_IsEqual(const NiFloatsExtraData* pOther);
+    void NiFloatsExtraData_SaveBinary(NiStream& stream);
+    void NiFloatsExtraData_GetViewerStrings(NiFloatsViewerStringsArray* pStrings);
 
     unsigned int m_uiSize;
     float* m_pfValue;

@@ -85,7 +85,7 @@ public:
     SEX GetSex(bool);
     void AutoCalcStats(bool);
     void InitWornForm(Actor*, ValidBip01Names*, bool);
-    int FUN_005f0cc0();
+    int TESActorBase_GetSex();
     BSSimpleList<const char*>* GetModelFiles(bool, bool);
     void SwapEyes(TESEyes*);
     void InitDefaultWorn(Actor*, bool, bool, bool, bool);

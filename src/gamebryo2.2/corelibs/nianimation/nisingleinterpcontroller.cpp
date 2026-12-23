@@ -13,7 +13,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 void __cdecl NiInterpController_RegisterStreamables(int arg);
 void NiInterpController_SaveBinary();
 unsigned short __cdecl NiInterpController_IsEqual(void*, void*);
-void FUN_00a2f980();
+void NiInterpController_GetViewerStrings();
 
 // Calls the base NiTimeController::ProcessClone, then forwards the clone process to the interpolator if one is set.
 // @fnv 0x00a38f50
@@ -47,26 +47,26 @@ void NiSingleInterpController::LoadBinary(NiStream& kStream)
     }
 }
 
-extern int DAT_0109632c;
-void __fastcall FUN_00a6d220(void*);
+extern int NiInterpController_vftable; // src: EXE 0x0109632c (old: DAT_0109632c)
+void __fastcall NiTimeController_Constructor(void*);
 
 // @fnv 0x00a2f8c0
 // src: GAMEBRYO_LIB 0x00a2f8c0
 // pdb: NiInterpController::NiInterpController | NiInterpController.obj | retail, upstream name already matches, high
 void* __fastcall NiInterpController_NiInterpController(void* pThis)
 {
-    FUN_00a6d220(pThis);
+    NiTimeController_Constructor(pThis);
     *((unsigned short*)pThis + 4) &= 0xffdf;
-    *(int**)pThis = &DAT_0109632c;
+    *(int**)pThis = &NiInterpController_vftable;
     return pThis;
 }
 
-extern const char* const g_011f36ec_arg1;
+extern const char* const NiTransformController_ms_RTTI_arg1;
 
 // @fnv 0x00a38e20
 const NiRTTI* NiSingleInterpController::GetRTTI() const
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011f36ec_arg1);
+    return reinterpret_cast<const NiRTTI*>(&NiTransformController_ms_RTTI_arg1);
 }
 
 // @fnv 0x00a38e30
@@ -77,13 +77,13 @@ NiInterpolator* NiSingleInterpController::GetInterpolator(unsigned short usIndex
     return m_spInterpolator.m_pObject;
 }
 
-extern const char* const g_011f36bc_arg1;
+extern const char* const NiMultiTargetTransformController_ms_RTTI_arg1;
 
 // @fnv 0x00a2f8e0
 // src: COMMUNITY 0x00a2f8e0
 const NiRTTI* __fastcall NiInterpController_GetRTTI(const NiInterpController*)
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011f36bc_arg1);
+    return reinterpret_cast<const NiRTTI*>(&NiMultiTargetTransformController_ms_RTTI_arg1);
 }
 
 // @fnv 0x00a38df0
@@ -125,16 +125,16 @@ void NiSingleInterpController::SaveBinary(NiStream& kStream)
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spInterpolator.m_pObject));
 }
 
-char* _FUN_00a7d330(char const*);
-extern char const* const g_011f36ec_arg1;
+char* NiGetViewerString_2(char const*);
+extern char const* const NiTransformController_ms_RTTI_arg1;
 // @fnv 0x00a390a0
 // pdb: NiSingleInterpController::GetViewerStrings | NiSingleInterpController.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void NiSingleInterpController::GetViewerStrings(NiViewerStringsArray* strings)
 {
     StrArr* pkStrings = reinterpret_cast<StrArr*>(strings);
-    reinterpret_cast<void(__thiscall*)(NiInterpController*, StrArr*)>(&FUN_00a2f980)(this, pkStrings);
-    char* psz = _FUN_00a7d330(g_011f36ec_arg1);
+    reinterpret_cast<void(__thiscall*)(NiInterpController*, StrArr*)>(&NiInterpController_GetViewerStrings)(this, pkStrings);
+    char* psz = NiGetViewerString_2(NiTransformController_ms_RTTI_arg1);
     unsigned int uiIdx = pkStrings->m_usSize;
     if (uiIdx >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIdx + pkStrings->m_usGrowBy);
@@ -227,7 +227,7 @@ void NiSingleInterpController::AdvanceControllerTime()
         interpolator->GetInterpolatorTimeRange(m_fLoKeyTime, m_fHiKeyTime);
 }
 
-extern void FUN_00c9a6b0();
+extern void NiInterpController_LinkObject();
 
 // @fnv 0x00a35850
 // src: XBOX_PDB 0x00a35850
@@ -235,7 +235,7 @@ extern void FUN_00c9a6b0();
 // pdb params: arStream
 void BSMultiTargetTreadTransfController_LinkObject()
 {
-    FUN_00c9a6b0();
+    NiInterpController_LinkObject();
 }
 
 // @fnv 0x00a35870

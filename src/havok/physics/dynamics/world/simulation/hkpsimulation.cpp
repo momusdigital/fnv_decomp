@@ -42,12 +42,13 @@ inline void hkVector4::operator=(const hkVector4& value) {
 
 extern "C" void __cdecl hkAgentNnMachine_InvalidateTimInAgent(int, int);
 
-struct FUN_00cf87a0_Class {
-    void __thiscall ForwardToGlobal(int a, int b, int c);
+struct hkpSimulation_View6 { // src: XBOX_RETAIL_PDB 0x829d3d90 (old: FUN_00cf87a0_Class)
+    void __thiscall hkpSimulation_processAgentResetCollisionInformation(int a, int b, int c);
 };
 
 // @fnv 0x00cf87a0
-void __thiscall FUN_00cf87a0_Class::ForwardToGlobal(int aiArg1, int aiArg2, int aiUnused)
+// src: XBOX_RETAIL_PDB 0x829d3d90
+void __thiscall hkpSimulation_View6::hkpSimulation_processAgentResetCollisionInformation(int aiArg1, int aiArg2, int aiUnused)
 {
     hkAgentNnMachine_InvalidateTimInAgent(aiArg1, aiArg2);
 }
@@ -85,7 +86,7 @@ extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
     unsigned __int64 __rdtsc(void);
     void _ReadWriteBarrier(void);
-    extern int DAT_01269200;
+    extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
     extern unsigned long DAT_0126835c;
     extern const char str_010c41f8[];
     extern const char str_010cc530[];
@@ -142,7 +143,7 @@ hkUint32 hkpSimulation_Derived::hkpSimulation_reCollideAfterStepFailure()
 
     step(&stepInfo);
 
-    if (DAT_01269200 == 1) {
+    if (hkOutOfMemoryState == 1) {
         recordTimer(str_010c41f8, t);
         return m_previousStepResult;
     }
@@ -163,7 +164,7 @@ hkUint32 hkpSimulation_Derived::hkpSimulation_reCollideAfterStepFailure()
 
 extern "C" void hkpSimulation_processAgentCollideDiscrete();
 
-struct FUN_00cfa400_Obj {
+struct hkpSimulation_View2 { // src: XBOX_RETAIL_PDB 0x829d4b50 (old: FUN_00cfa400_Obj)
     void __thiscall hkpSimulation_processAgentsOfEntities(int entities, int numEntities, int processInput, void (*processingFunction)(), int findExtraContacts);
     void __thiscall hkpSimulation_collideEntitiesNarrowPhaseDiscrete(int entities, int numEntities, int input, int findExtraContacts);
 };
@@ -174,7 +175,7 @@ struct FUN_00cfa400_Obj {
 // pdb: hkpSimulation::collideEntitiesNarrowPhaseDiscrete | hkpSimulation.obj | debug, upstream name already matches, high
 // pdb params: entities, numEntities, input, findExtraContacts
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_00cfa400_Obj::hkpSimulation_collideEntitiesNarrowPhaseDiscrete(int entities, int numEntities, int input, int findExtraContacts) {
+void __thiscall hkpSimulation_View2::hkpSimulation_collideEntitiesNarrowPhaseDiscrete(int entities, int numEntities, int input, int findExtraContacts) {
     hkpSimulation_processAgentsOfEntities(entities, numEntities, input, hkpSimulation_processAgentCollideDiscrete, findExtraContacts);
 }
 
@@ -216,14 +217,15 @@ public:
     }
 
     void hkpSimulation_collideEntitiesNarrowPhaseDiscrete(hkpEntity** entities, int numEntities, CollisionStepContext* input, int findExtraContacts);
-    void ResetSimulationState(hkpEntity** entities, int numEntities, hkpWorld* world, int reintegrateRecollideMode);
+    void hkpSimulation_reintegrateAndRecollideEntities(hkpEntity** entities, int numEntities, hkpWorld* world, int reintegrateRecollideMode);
 };
 
 // @fnv 0x00cfa470
+// src: XBOX_RETAIL_PDB 0x829d5b40
 // pdb: hkpSimulation::reintegrateAndRecollideEntities | hkpSimulation.obj | retail, vtable slot, high
 // pdb params: entities, numEntities, world, reintegrateRecollideMode
 // pdb locals: physicsStepInfo, assertBuf, ostr
-void hkpSimulationV::ResetSimulationState(hkpEntity** entities, int numEntities, hkpWorld* world, int reintegrateRecollideMode)
+void hkpSimulationV::hkpSimulation_reintegrateAndRecollideEntities(hkpEntity** entities, int numEntities, hkpWorld* world, int reintegrateRecollideMode)
 {
     world->m_criticalOperationsLockCount++;
 
@@ -268,11 +270,11 @@ void hkpSimulationV::ResetSimulationState(hkpEntity** entities, int numEntities,
     {
         if (world->m_pendingOperationsCount)
         {
-            world->FUN_00c91120();
+            world->hkpWorld_internal_executePendingOperations();
         }
         if (world->m_pendingOperationQueueCount == 1 && world->m_pendingBodyOperationsCount)
         {
-            world->UpdateFields_00c91140();
+            world->hkpWorld_internal_executePendingBodyOperations();
         }
     }
 }
@@ -285,17 +287,18 @@ struct FnvCpu_FUN_00cfa7a0_CpuAllocator {
 };
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00cfa7a0_CpuObject {
+struct hkpSimulation_View3 { // src: XBOX_DEBUG_PDB 0x834085d8 (old: FnvCpu_FUN_00cfa7a0_CpuObject)
     unsigned int unk00;
     unsigned short size;
-    void SetVtableAndProcessState_00cf86d0();
-    FnvCpu_FUN_00cfa7a0_CpuObject* FUN_00cfa7a0(unsigned int flags);
+    void hkpSimulation_Destructor();
+    hkpSimulation_View3* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00cfa7a0
+// src: XBOX_DEBUG_PDB 0x834085d8
 // pdb: hkpSimulation::`scalar deleting destructor' | hkpSimulation.obj | debug, vtable slot, medium
-FnvCpu_FUN_00cfa7a0_CpuObject* FnvCpu_FUN_00cfa7a0_CpuObject::FUN_00cfa7a0(unsigned int flags)
+hkpSimulation_View3* hkpSimulation_View3::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_00cf86d0();
+    hkpSimulation_Destructor();
     if (flags & 1) {
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
         ((FnvCpu_FUN_00cfa7a0_CpuAllocator*)holder->m_heap)->Invoke(this, size);
@@ -322,7 +325,7 @@ static __forceinline void timer(hkMonitorStream* stream, const char* name)
     }
 }
 
-struct S00cf8a40_Obj {
+struct hkpSimulation_View4 { // src: XBOX_RETAIL_PDB 0x829d3fc8 (old: S00cf8a40_Obj)
     int unk00;
     int unk04;
     int unk08;
@@ -342,7 +345,7 @@ struct S00cf8a40_Obj {
 // @fnv 0x00cf8a40
 // src: HAVOK_LIB 0x00cf8a40
 // pdb: hkpSimulation::advanceTime | hkpSimulation.obj | retail, upstream name already matches, high
-int S00cf8a40_Obj::hkpSimulation_advanceTime()
+int hkpSimulation_View4::hkpSimulation_advanceTime()
 {
     m_uiCommandId = GetClampedSimulationTime();
     if (m_uiCommandId >= m_pFreeList && m_node->m_worldPostSimulationListeners.m_iElementCount) {
@@ -567,7 +570,7 @@ struct CollisionPairEntry {
 };
 
 extern float DAT_0104da48;
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 
 void __cdecl hkAgentNnMachine_ProcessAgent(CollisionPairEntry* in, ContactProcessingContext* input, ContactBufferState* collector, ContactManagerDispatch* agent);
 
@@ -584,7 +587,7 @@ void __stdcall hkpSimulation_processAgentCollideDiscrete(CollisionPairEntry* ent
     processInput->m_aiContactPointIds = dispatcher->m_pAgents[0].m_aiContactPointIds;
     processInput->m_pCreateFunc = dispatcher->m_pAgents[entry->m_iType].m_pCreateFunc;
     hkAgentNnMachine_ProcessAgent(entry, processInput, processOutput, entry->m_pCollisionAgent);
-    if (DAT_01269200 != 1 && processOutput->m_data != processOutput->m_kStorage) {
+    if (hkOutOfMemoryState != 1 && processOutput->m_data != processOutput->m_kStorage) {
         entry->m_pCollisionAgent->getPenetrations(entry->m_pBodyA, entry->m_pBodyB, processInput, processOutput);
     }
 }
@@ -662,10 +665,10 @@ int SimLocal::hkpSimulation_integrate(float physicsDeltaTime)
     return result;
 }
 
-extern "C" void ForwardToGlobal();
+extern "C" void hkpSimulation_processAgentResetCollisionInformation();
 extern "C" void __cdecl InitArrayEntries(void* a, void* b);
 
-struct MyObj : FUN_00cfa400_Obj {
+struct MyObj : hkpSimulation_View2 {
     void hkpSimulation_resetCollisionInformationForEntities(void* entities, void* numEntities, hkpWorld* world, unsigned char resetInfo);
 };
 
@@ -677,7 +680,7 @@ struct MyObj : FUN_00cfa400_Obj {
 // pdb locals: assertBuf, ostr
 void MyObj::hkpSimulation_resetCollisionInformationForEntities(void* entities, void* numEntities, hkpWorld* world, unsigned char resetInfo) {
     if (resetInfo & 2) {
-        hkpSimulation_processAgentsOfEntities((int)entities, (int)numEntities, (int)world->m_collisionInput, ForwardToGlobal, 0);
+        hkpSimulation_processAgentsOfEntities((int)entities, (int)numEntities, (int)world->m_collisionInput, hkpSimulation_processAgentResetCollisionInformation, 0);
     }
     if (resetInfo & 4) {
         InitArrayEntries(entities, numEntities);
@@ -923,7 +926,7 @@ public:
     hkRefObjCF87() { m_sReferenceCount = 1; }
 };
 
-class FUN_00cf87c0 : public hkRefObjCF87 {
+class hkpSimulation_View7 : public hkRefObjCF87 { // src: EXE 0x010cc4f4 (old: FUN_00cf87c0)
 public:
     int m_08;
     void* m_0c;
@@ -938,13 +941,14 @@ public:
     float m_24;
     int m_28;
 
-    FUN_00cf87c0(void* p) throw();
-    virtual ~FUN_00cf87c0() throw();
+    hkpSimulation_View7(void* p) throw();
+    virtual ~hkpSimulation_View7() throw();
 };
 
-// Initializes a FUN_00cf87c0 object by storing the provided pointer in m_0c and setting default values for its member fields.
+// Initializes a hkpSimulation_View7 object by storing the provided pointer in m_0c and setting default values for its member fields.
 // @fnv 0x00cf87c0
-FUN_00cf87c0::FUN_00cf87c0(void* p) throw()
+// src: XBOX_RETAIL_PDB 0x829d3da0
+hkpSimulation_View7::hkpSimulation_View7(void* p) throw()
     : m_0c(p), m_14(0.0f), m_18(0.0f), m_20(-1.0f), m_24(0.0001f), m_28(0)
 {
     m_10 = true;
@@ -964,15 +968,15 @@ static __forceinline void S00cf8bc0_timer(const char* tag, hkReal& slot) {
         s->m_end.m_storage = pos;
     }
 }
-struct S00cf8bc0_Sim : hkpSimulation_Derived {
+struct hkpSimulation_View8 : hkpSimulation_Derived { // src: XBOX_RETAIL_PDB 0x829d41e8 (old: S00cf8bc0_Sim)
     int hkpSimulation_collide();
 };
-// If m_uiSimulationType is non-zero, returns FUN_00cf8820(); else calls step by m_fStepDeltaTime, returning 2 if DAT_01269200 is 1, otherwise 0.
+// If m_uiSimulationType is non-zero, returns FUN_00cf8820(); else calls step by m_fStepDeltaTime, returning 2 if hkOutOfMemoryState is 1, otherwise 0.
 // @fnv 0x00cf8bc0
 // src: HAVOK_LIB 0x00cf8bc0
 // pdb: hkpSimulation::collide | hkpSimulation.obj | retail, string-set bridge, high
 // pdb locals: assertBuf, ostr, stepInfo
-int S00cf8bc0_Sim::hkpSimulation_collide() {
+int hkpSimulation_View8::hkpSimulation_collide() {
     hkReal startTime;
     S00cf8bc0_timer(str_010cc568, startTime);
     if (m_previousStepResult != 0) {
@@ -984,7 +988,7 @@ int S00cf8bc0_Sim::hkpSimulation_collide() {
     hkStepInfo si;
     si.set(startTime, m_currentPsiTime + m_physicsDeltaTime);
     step(&si);
-    if (DAT_01269200 == 1) {
+    if (hkOutOfMemoryState == 1) {
         m_previousStepResult = 2;
         S00cf8bc0_timer(str_010c41f8, startTime);
         return 2;
@@ -1275,8 +1279,8 @@ struct Island {
 struct MemoryRequirements { int max, sum; Island* biggest; };
 static __forceinline void unlockWorldOperations(hkpWorld* world) {
     if (--world->m_criticalOperationsLockCount == 0 && !world->m_blockExecutingPendingOperations) {
-        if (world->m_pendingOperationsCount) world->FUN_00c91120();
-        if (world->m_pendingOperationQueueCount == 1 && world->m_pendingBodyOperationsCount) world->UpdateFields_00c91140();
+        if (world->m_pendingOperationsCount) world->hkpWorld_internal_executePendingOperations();
+        if (world->m_pendingOperationQueueCount == 1 && world->m_pendingBodyOperationsCount) world->hkpWorld_internal_executePendingBodyOperations();
     }
 }
 
@@ -1456,7 +1460,7 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __cdecl __rdtsc(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_0126835c;
-extern "C" int DAT_01269200;
+extern "C" int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 extern "C" char str_010cc64c;
 extern "C" char str_010cc54c;
 extern "C" char str_010cc634;
@@ -1579,12 +1583,12 @@ unsigned int unk054;
 unsigned int unk058;
 unsigned int unk05c;
 unsigned int unk060; };
-struct S00cfa080_Obj {
+struct hkpSimulation_View9 { // src: XBOX_RETAIL_PDB 0x829d5700 (old: S00cfa080_Obj)
  unsigned int unk00, unk04, unk08; hkpWorld* m_pOwningWorld;
  void __thiscall hkpSimulation_collideInternal(hkVector4* stepInfoIn);
 };
 extern "C" void __cdecl hkpSimulation_collideEntitiesBroadPhaseDiscrete(unsigned int, unsigned int, hkpWorld*);
-extern "C" void __cdecl hkpConstraintOwner_ProcessEntries_00cff3c0(O*, void*, O*);
+extern "C" void __cdecl hkAgentNnMachine_ProcessTrack(O*, void*, O*);
 extern "C" void __cdecl hkpWorldCallbackUtil_fireIslandPostCollideCallback(hkpWorld*,O*,hkVector4*);
 __forceinline void stampN(const char* name) {
  hkMonitorStream* t = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
@@ -1616,15 +1620,15 @@ __forceinline void stampEnd() {
 }
 __forceinline void done(hkpWorld* w) {
  if (--w->m_criticalOperationsLockCount == 0 && w->m_blockExecutingPendingOperations.m_cBooleanValue == 0) {
-  if(w->m_pendingOperationsCount != 0) w->FUN_00c91120();
-  if(w->m_pendingOperationQueueCount == 1 && w->m_pendingBodyOperationsCount != 0) w->UpdateFields_00c91140();
+  if(w->m_pendingOperationsCount != 0) w->hkpWorld_internal_executePendingOperations();
+  if(w->m_pendingOperationQueueCount == 1 && w->m_pendingBodyOperationsCount != 0) w->hkpWorld_internal_executePendingBodyOperations();
  }
 }
 // @fnv 0x00cfa080
 // src: HAVOK_LIB 0x00cfa080
 // pdb: hkpSimulation::collideInternal | hkpSimulation.obj | retail, string-set bridge, high
 // pdb params: stepInfoIn
-void S00cfa080_Obj::hkpSimulation_collideInternal(hkVector4* stepInfoIn) {
+void hkpSimulation_View9::hkpSimulation_collideInternal(hkVector4* stepInfoIn) {
  volatile unsigned int tb, t1, t2, t3;
  stamp(&str_010cc64c, tb);
  memcpy(m_pOwningWorld->pad1C8 + 0x8, stepInfoIn, sizeof(hkVector4));
@@ -1637,7 +1641,7 @@ void S00cfa080_Obj::hkpSimulation_collideInternal(hkVector4* stepInfoIn) {
  for (int i = 0; i < a->m_iElementCount; ++i) {
   O* e = a->m_data[i];
   hkpSimulation_collideEntitiesBroadPhaseDiscrete(e->unk048,e->unk04c,m_pOwningWorld);
-  if (DAT_01269200 == 1) {
+  if (hkOutOfMemoryState == 1) {
    done(m_pOwningWorld);
    stampEnd();
    return;
@@ -1652,9 +1656,9 @@ void S00cfa080_Obj::hkpSimulation_collideInternal(hkVector4* stepInfoIn) {
   stamp(&str_010cc54c, tb);
   obj->unk060 = obj->unk000 + 0x1c60;
   obj->unk014 = 0;
-  hkpConstraintOwner_ProcessEntries_00cff3c0(entry, &entry->unk058, obj);
+  hkAgentNnMachine_ProcessTrack(entry, &entry->unk058, obj);
   stamp(str_010c41f8, t1);
-  if(DAT_01269200 == 1) break;
+  if(hkOutOfMemoryState == 1) break;
   if(m_pOwningWorld->m_islandPostCollideListeners.m_iElementCount != 0) {
    stamp(&str_010cc634, t2);
    hkpWorldCallbackUtil_fireIslandPostCollideCallback(m_pOwningWorld,entry,stepInfoIn);
@@ -1944,7 +1948,7 @@ struct CollisionOutput {
 };
 typedef void (__thiscall *ProcessCallback)(void*, AgentNnEntry*, CollisionInput*, CollisionOutput*);
 float __cdecl ClampAsin(float);
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 extern const LocalM128 DAT_010c44d0;
 extern const double DAT_010cc5d0;
 extern const double DAT_01082cb0;
@@ -2091,7 +2095,7 @@ void __thiscall SimulationContext::hkpSimulation_processAgentsOfEntities(Body** 
                         processingFunction(this,pair,processInput,&collisionOutput);
                     }
                 }
-                if(DAT_01269200==1) { releaseAll(pairs,visited); return; }
+                if(hkOutOfMemoryState==1) { releaseAll(pairs,visited); return; }
             }
         }
     }
@@ -2145,7 +2149,7 @@ struct FNVAudioHolder_CFA5F0 {
 };
 extern "C" void __cdecl hkpSimulation_collideEntitiesBroadPhaseDiscrete(int entities,int numEntities,hkpWorld* simulation);
 FNVAudioHolder_CFA5F0* __cdecl hkMemoryRouter_getInstance();
-struct FNVOwner_CFA5F0 {
+struct hkpSimulation_View { // src: XBOX_DEBUG_PDB 0x834076f8 (old: FNVOwner_CFA5F0)
     void __thiscall hkpSimulation_collideEntitiesNarrowPhaseDiscrete(int entities, int numEntities, FNVState_CFA5F0* input, int findExtraContacts);
     void __thiscall hkpSimulation_collideEntitiesDiscrete(int entities,int numEntities,hkpWorld* world, const int* stepInfo,int findExtraContacts);
 };
@@ -2154,7 +2158,7 @@ struct FNVOwner_CFA5F0 {
 // pdb: hkpSimulation::collideEntitiesDiscrete | hkpSimulation.obj | retail, upstream name already matches, high
 // pdb params: entities, numEntities, world, stepInfo, findExtraContacts
 // pdb locals: input, assertBuf, ostr
-void __thiscall FNVOwner_CFA5F0::hkpSimulation_collideEntitiesDiscrete(int entities,int numEntities,hkpWorld* world,const int* stepInfo,int findExtraContacts) {
+void __thiscall hkpSimulation_View::hkpSimulation_collideEntitiesDiscrete(int entities,int numEntities,hkpWorld* world,const int* stepInfo,int findExtraContacts) {
     FNVState_CFA5F0 state;
     int* source = (int*)world->m_collisionInput;
     memcpy(&state, source, 0x50);
@@ -2168,8 +2172,8 @@ void __thiscall FNVOwner_CFA5F0::hkpSimulation_collideEntitiesDiscrete(int entit
     hkpSimulation_collideEntitiesBroadPhaseDiscrete(entities,numEntities,world);
     hkpSimulation_collideEntitiesNarrowPhaseDiscrete(entities,numEntities,&state,findExtraContacts);
     if (--world->m_criticalOperationsLockCount == 0 && !world->m_blockExecutingPendingOperations.m_cBooleanValue) {
-        if (world->m_pendingOperationsCount) world->FUN_00c91120();
-        if (world->m_pendingOperationQueueCount == 1 && world->m_pendingBodyOperationsCount) world->UpdateFields_00c91140();
+        if (world->m_pendingOperationsCount) world->hkpWorld_internal_executePendingOperations();
+        if (world->m_pendingOperationQueueCount == 1 && world->m_pendingBodyOperationsCount) world->hkpWorld_internal_executePendingBodyOperations();
     }
     if (state.result64) {
         FNVAudioHolder_CFA5F0* holder = hkMemoryRouter_getInstance();

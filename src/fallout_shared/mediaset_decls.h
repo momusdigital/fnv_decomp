@@ -31,7 +31,7 @@ unsigned int FalloutAudioMedia_MediaGetSubDuration(MEDIATYPE);
 unsigned int FalloutAudioMedia_MediaGetPosition(MEDIATYPE);
 extern unsigned int DAT_011dd37c;
 
-extern unsigned int DAT_011ca9fc;
+extern unsigned int MediaSet_uiLastUpdate; // src: XBOX_RETAIL_PDB 0x8306ae20 (old: DAT_011ca9fc)
 
 int Warning(const char* format, ...);
 

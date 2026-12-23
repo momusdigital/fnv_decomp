@@ -22,36 +22,37 @@ public:
 
 extern int DAT_01189c40;
 
-struct FUN_00404b10_class
+struct SettingCollectionMap_View // src: XBOX_DEBUG_PDB 0x824a78b0 (old: FUN_00404b10_class)
 {
     void* m_p;
-    void __thiscall FUN_00404b90(int);
+    void __thiscall SettingCollectionMap_Constructor(int);
     void* __thiscall Initialize();
 };
 
-// Calls FUN_00404b90 with DAT_01189c40, sets m_p to "@K@", and returns this.
+// Calls SettingCollectionMap_Constructor with DAT_01189c40, sets m_p to "@K@", and returns this.
 // @fnv 0x00404b10
 // pdb: GameSettingCollection::GameSettingCollection | EffectItem.obj | debug, object-file gap fill, medium
-void* __thiscall FUN_00404b10_class::Initialize()
+void* __thiscall SettingCollectionMap_View::Initialize()
 {
-    FUN_00404b90(DAT_01189c40);
+    SettingCollectionMap_Constructor(DAT_01189c40);
     m_p = "@K@";
     return this;
 }
 
-extern int DAT_01012188;
-struct FUN_00404d00_class
+extern int SettingCollection_vftable; // src: EXE 0x01012188 (old: DAT_01012188)
+struct SettingCollection_View6 // src: XBOX_DEBUG_PDB 0x824a7a40 (old: FUN_00404d00_class)
 {
     void* m_vtbl;
     unsigned char m_kPointB;
     int m_auiShapeKeys[0x41];
     int m_i;
-    FUN_00404d00_class();
+    SettingCollection_View6();
 };
 // @fnv 0x00404d00
-FUN_00404d00_class::FUN_00404d00_class()
+// src: XBOX_DEBUG_PDB 0x824a7a40
+SettingCollection_View6::SettingCollection_View6()
 {
-    m_vtbl = &DAT_01012188;
+    m_vtbl = &SettingCollection_vftable;
     m_auiShapeKeys[0x40] = 0;
     m_kPointB = 0;
 }
@@ -141,11 +142,11 @@ void __cdecl EnsureSpawnedObj()
     }
 }
 
-class B90Base
+class SettingCollection_View5 // src: XBOX_DEBUG_PDB 0x824a7a40 (old: B90Base)
 {
   public:
-    B90Base();
-    virtual ~B90Base();
+    SettingCollection_View5();
+    virtual ~SettingCollection_View5();
 
     int unk004;
     int unk008;
@@ -222,20 +223,21 @@ struct B90Buffer
     int unk00;
 };
 
-class FUN_00404b90 : public B90Base
+class SettingCollectionMap_View4 : public SettingCollection_View5 // src: XBOX_DEBUG_PDB 0x824a78b0 (old: FUN_00404b90)
 {
   public:
-    FUN_00404b90(int iSize);
-    virtual ~FUN_00404b90();
+    SettingCollectionMap_View4(int iSize);
+    virtual ~SettingCollectionMap_View4();
 
     B90Buffer m_kBuffer;
 };
 
 // Constructs the object, initializing m_kBuffer with the given size and a zero fill.
 // @fnv 0x00404b90
+// src: XBOX_DEBUG_PDB 0x824a78b0
 // pdb: SettingCollectionMap<Setting>::SettingCollectionMap<Setting> | EffectItem.obj | debug, object-file gap fill, medium
 // pdb params: aiMapSize
-FUN_00404b90::FUN_00404b90(int iSize) : m_kBuffer(iSize, 0)
+SettingCollectionMap_View4::SettingCollectionMap_View4(int iSize) : m_kBuffer(iSize, 0)
 {}
 
 // Removes every map item and resets the entry count.

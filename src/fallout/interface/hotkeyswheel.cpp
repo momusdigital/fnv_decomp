@@ -119,7 +119,7 @@ int InputManager::Controls_GetUserAction(int eAction, int toggleFlags)
 
 extern char DAT_01011584;
 
-struct S_00701e00_Class
+struct HotKeysWheel_View // src: XBOX_RETAIL_PDB 0x824e3760 (old: S_00701e00_Class)
 {
     Tile* unk00;
     Tile* unk04[7];
@@ -137,11 +137,11 @@ struct S_00701e00_Class
 // src: XBOX_PDB 0x00701e00
 // pdb: HotKeysWheel::HighlightHotkey | HotKeysWheel.obj | retail, upstream name already matches, high
 // pdb params: aiIndex
-void S_00701e00_Class::HotKeysWheel_HighlightHotkey(int aiIndex)
+void HotKeysWheel_View::HotKeysWheel_HighlightHotkey(int aiIndex)
 {
-    unk00->FUN_00700320(unk2c, aiIndex);
+    unk00->Tile_Set_2(unk2c, aiIndex);
 
-    unk00->Tile_Set_00a01350(unk30, (aiIndex >= 0 && aiIndex != 1) ? unk04[aiIndex]->Tile_GetString(0xfc4) : &DAT_01011584,
+    unk00->Tile_Set_4(unk30, (aiIndex >= 0 && aiIndex != 1) ? unk04[aiIndex]->Tile_GetString(0xfc4) : &DAT_01011584,
                         1);
 
     if (aiIndex >= 0)
@@ -171,7 +171,7 @@ unsigned char HotKeysWheel_IsDPadPressed()
 
 struct Form
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
     bool TESObjectWEAP_IsThrownWeapon();
 };
 // InventoryChanges EntryData::extendData list (BSSimpleList<ExtraDataList*>): FUN_00559450 returns field 0, FUN_006815c0 = GetItem
@@ -185,7 +185,7 @@ struct Entry
     Form* FUN_0044ddc0();
     int FUN_00726070();
     bool ItemChange_GetWorn(bool);
-    Entry* FUN_004459e0(bool);
+    Entry* ItemChange_ScalarDeletingDestructor(bool);
 };
 struct Inventory
 {
@@ -791,16 +791,16 @@ struct Player
     virtual void v3bc();
     virtual void v3c0();
     virtual void v3c4();
-    int GetAnimAction_008a7570();
+    int Actor_GetAnimAction();
     void Actor_QueueEquipObject(Form*, int, void*, int, int, int);
     void QueueUnEquipObject(Form*, int, void*, int, int, int);
     void PlayerCharacter_UpdatePlayer3d();
-    Process* FUN_008d8520();
+    Process* BSShaderNoLightingProperty_GetBaseTexture();
 };
-extern Player* DAT_011dea3c;
-Inventory* __cdecl FUN_004bf220(Player*);
-Form* __cdecl FUN_0058db10(int);
-extern Setting DAT_011d2af0;
+extern Player* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+Inventory* __cdecl InventoryChanges_GetInventoryChanges(Player*);
+Form* __cdecl BGSDefaultObjectManager_GetDefaultObject(int);
+extern Setting sFullHealth; // src: XBOX_RETAIL_PDB 0x8301a664 (old: DAT_011d2af0)
 extern float DAT_010162c0;
 bool __cdecl DispatchMessageToSink(const char*, int, const char*, const char*, float, bool);
 
@@ -814,42 +814,42 @@ struct Wheel
 // pdb locals: pinventory, pitem, bisThrownWeap, pextra
 void Wheel::HotKeysWheel_UseHotkeyItem()
 {
-    Inventory* inv3 = FUN_004bf220(DAT_011dea3c);
+    Inventory* inv3 = InventoryChanges_GetInventoryChanges(crt_pPlayer);
     Entry* entry5 = inv3 ? inv3->InventoryChanges_GetHotKeyItem(*(int*)((char*)this + 0x28)) : 0;
     void* extra = entry5 && entry5->Modelloader_GetReferencedThis() ? *entry5->Modelloader_GetReferencedThis()->FUN_006815c0() : 0;
     bool ammo4 =
-        (entry5 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x28 && entry5->FUN_0044ddc0()->TESObjectWEAP_IsThrownWeapon()) ? 1 : 0;
+        (entry5 && entry5->FUN_0044ddc0()->TESForm_GetFormType() == 0x28 && entry5->FUN_0044ddc0()->TESObjectWEAP_IsThrownWeapon()) ? 1 : 0;
     if (!*((unsigned char*)this + 0x24) || !inv3 || !entry5)
         return;
-    if (DAT_011dea3c->GetAnimAction_008a7570() != -1 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x18)
+    if (crt_pPlayer->Actor_GetAnimAction() != -1 && entry5->FUN_0044ddc0()->TESForm_GetFormType() == 0x18)
         return;
-    if (DAT_011dea3c->GetAnimAction_008a7570() != -1 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x28)
+    if (crt_pPlayer->Actor_GetAnimAction() != -1 && entry5->FUN_0044ddc0()->TESForm_GetFormType() == 0x28)
         return;
-    if (entry5->FUN_0044ddc0() == FUN_0058db10(0) && ((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetActorValue((ActorValue::Index)0x10) ==
-                                                         ((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetPermanentActorValue((ActorValue::Index)0x10))
+    if (entry5->FUN_0044ddc0() == BGSDefaultObjectManager_GetDefaultObject(0) && ((ActorValueOwner*)((char*)crt_pPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x10) ==
+                                                         ((ActorValueOwner*)((char*)crt_pPlayer + 0xa4))->GetPermanentActorValue((ActorValue::Index)0x10))
     {
-        DispatchMessageToSink(DAT_011d2af0.FUN_004c69f0(), 0, 0, 0, DAT_010162c0, false);
+        DispatchMessageToSink(sFullHealth.FUN_004c69f0(), 0, 0, 0, DAT_010162c0, false);
         return;
     }
     else
     {
         if (!entry5->ItemChange_GetWorn(false))
-            DAT_011dea3c->Actor_QueueEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
+            crt_pPlayer->Actor_QueueEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
         else
-            DAT_011dea3c->QueueUnEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
+            crt_pPlayer->QueueUnEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
     }
-    DAT_011dea3c->PlayerCharacter_UpdatePlayer3d();
-    DAT_011dea3c->FUN_008d8520()->v580(1, 0, 0);
-    DAT_011dea3c->v3c4();
+    crt_pPlayer->PlayerCharacter_UpdatePlayer3d();
+    crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->v580(1, 0, 0);
+    crt_pPlayer->v3c4();
     Entry* cleanup4 = entry5;
     Entry* target = cleanup4;
-    target ? target->FUN_004459e0(true) : 0;
+    target ? target->ItemChange_ScalarDeletingDestructor(true) : 0;
 }
 
 class InventoryItem
 {
   public:
-    void* FUN_004459e0(int);
+    void* ItemChange_ScalarDeletingDestructor(int);
     TESBoundObject* GetObject();
     int FUN_00726070();
     const char* GetTargetFullName();
@@ -918,7 +918,7 @@ void HotkeyWheelUpdate::HotKeysWheel_UpdateHotkeyList()
         {
             InventoryItem* t3 = items7[j_];
             InventoryItem* t2 = t3;
-            t2 ? t2->FUN_004459e0(1) : 0;
+            t2 ? t2->ItemChange_ScalarDeletingDestructor(1) : 0;
         }
         delete items7;
     }
@@ -956,7 +956,7 @@ int HWShell::HotKeysWheel_MoveHighlight(int aiNewIndex)
     {
         if (aiNewIndex >= 0)
             result5 = aiNewIndex;
-        ((S_00701e00_Class*)this)->HotKeysWheel_HighlightHotkey(result5);
+        ((HotKeysWheel_View*)this)->HotKeysWheel_HighlightHotkey(result5);
     }
     else
     {
@@ -1000,7 +1000,7 @@ int HWShell::HotKeysWheel_MoveHighlight(int aiNewIndex)
                 DAT_011d88f4 = g_timeGlobal.GetTimeStamp();
             }
             if (g_timeGlobal.GetTimeStamp() - DAT_011d88f4 > DAT_0101b268 || result5 == -1 || cur == -1)
-                ((S_00701e00_Class*)this)->HotKeysWheel_HighlightHotkey(result5);
+                ((HotKeysWheel_View*)this)->HotKeysWheel_HighlightHotkey(result5);
         }
     }
     return result5;

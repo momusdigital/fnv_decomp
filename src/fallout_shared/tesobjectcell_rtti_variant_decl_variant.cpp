@@ -32,10 +32,10 @@ class GarbageCollectorObjectPtr
   public:
     NiAVObject* operator->() const;
 };
-class GlobalObject_00633c90 : public GarbageCollectorObjectPtr
+class NiPointer_View : public GarbageCollectorObjectPtr // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: GlobalObject_00633c90)
 {
 };
-extern GlobalObject_00633c90 g_011deda4;
+extern NiPointer_View g_011deda4;
 struct InteriorCellData
 {
     char pad[0x20];
@@ -46,7 +46,7 @@ class CellLightingTemplate
   public:
     float TESCombatStyle_GetWeaponMinRangeMult();
 };
-extern BGSLoadedReferenceCollection* DAT_011c95c8;
+extern BGSLoadedReferenceCollection* pLoadedReferenceCollection; // src: XBOX_RETAIL_PDB 0x83069654 (old: DAT_011c95c8)
 class ActorCause;
 class BSExtraData;
 #include "../../include/RecursiveSpinLock.h"
@@ -245,53 +245,53 @@ class CellNavHandler
 class CellDataHandler
 {
   public:
-    bool FUN_004516b0();
+    bool TESDataHandler_GetSaveLoad();
 };
-extern CellDataHandler* DAT_011c3f2c;
+extern CellDataHandler* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 class CellTES
 {
   public:
-    bool FUN_004511e0(TESObjectCELL* pkCell, int iValue);
+    bool TES_IsCellLoaded(TESObjectCELL* pkCell, int iValue);
     int TES_GetCellPriority(TESObjectCELL* apCell, int apPos, int iB);
 };
-extern CellTES* DAT_011dea10;
+extern CellTES* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 class CellPlayer
 {
   public:
-    bool FUN_0094df60();
+    bool PlayerCharacter_IsSleepingorResting();
 };
 // IsSleepingOrResting
-extern CellPlayer* DAT_011dea3c;
+extern CellPlayer* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 class CellSaveLoad
 {
   public:
-    bool FUN_0047c850();
+    bool TESActorBaseData_GetCanBeAllRaces();
 };
-extern CellSaveLoad* DAT_011de45c;
+extern CellSaveLoad* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 class CellModelLoader
 {
   public:
     void ModelLoader_QueueReference(RefView* pkRef, int iCell);
 };
-extern CellModelLoader* DAT_011c3b3c;
+extern CellModelLoader* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 class CellProcessLists
 {
   public:
-    void FUN_0096e870(RefView* pkRef);
+    void ProcessLists_AddActorToTempChangeList(RefView* pkRef);
 };
-extern CellProcessLists DAT_011e0e80;
+extern CellProcessLists ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 class CellNodeMap
 {
   public:
     bool RemoveKey(void* pvNode);
 };
-extern CellNodeMap DAT_011ca0f4;
+extern CellNodeMap TESObjectCELL_QueuedChildAttachMap; // src: XBOX_RETAIL_PDB 0x8300387c (old: DAT_011ca0f4)
 class CellTaskQueue
 {
   public:
     void TaskQueueInterface_QueueSet3DNull(RefView* pkRef);
 };
-CellTaskQueue* FUN_004537b0();
+CellTaskQueue* TaskQueueInterface_GetInstance();
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 
 class ReferenceList
@@ -311,7 +311,7 @@ class ReferenceList
 ReferenceList* __fastcall GetRefList_009604f0(TESObjectCELL* cell);
 TESObjectCELL* __fastcall FUN_005f36f0(TESWorldSpace* world);
 TESBoundObject* __fastcall BGSSaveFormBuffer_GetForm(TESObjectREFR* reference);
-bool __fastcall FUN_00440d80(const TESObjectREFR* reference);
+bool __fastcall TESForm_GetDeleted(const TESObjectREFR* reference);
 bool __fastcall FUN_00440da0(TESObjectREFR* reference);
 bool __fastcall FUN_00477ba0(TESObjectREFR* reference);
 void* __fastcall FUN_00568e50(TESObjectREFR* reference);
@@ -379,7 +379,7 @@ bool TESObjectCELL::SavesBefore(FormGroupQuery* apGroupFORM)
             if (!IsCellInterior())
             {
 
-                if (FUN_005516c0())
+                if (TESObjectCELL_GetPersistentCell())
                     matched = true;
 
                 else if (GetGroupBlockKey() < apGroupFORM->value)
@@ -395,7 +395,7 @@ bool TESObjectCELL::SavesBefore(FormGroupQuery* apGroupFORM)
             if (!IsCellInterior())
             {
 
-                if (FUN_005516c0())
+                if (TESObjectCELL_GetPersistentCell())
                     matched = true;
 
                 else if (GetGroupSubBlockKey() < apGroupFORM->value)

@@ -11,8 +11,8 @@ typedef char _sizecheck_VATS_COMMAND[sizeof(VATSCommand) == 40 ? 1 : -1];
 #endif
 #line 12
 struct PlayerCharacter;
-extern PlayerCharacter* DAT_011f21f0;
-struct FUN_00498910_shell
+extern PlayerCharacter* pVATSAttacker; // src: XBOX_RETAIL_PDB 0x8308ac24 (old: DAT_011f21f0)
+struct Animation_View58 // src: XBOX_RETAIL_PDB 0x822db120 (old: FUN_00498910_shell)
 {
     void Animation_SpecialIdleFree(bool, bool);
 };
@@ -49,9 +49,9 @@ struct MyList
     VATSCommand* VATS_GetLastAction();
 };
 float __cdecl bhkWorld_GetMaxPickTime();
-extern float DAT_012677c4;
+extern float bhkWorld_fCurrentPickTime; // src: XBOX_RETAIL_PDB 0x830fe294 (old: DAT_012677c4)
 bool __cdecl bhkWorld_GetPickTimeOverMax();
-struct FUN_009c9900_shell
+struct BGSCameraShot_View7 // src: XBOX_DEBUG_PDB 0x82d9e988 (old: FUN_009c9900_shell)
 {
     void SetByteAt76(unsigned char param_2);
 };
@@ -59,7 +59,7 @@ struct Helper62d0
 {
     Helper62d0& operator=(void const*);
 };
-struct FUN_009d9ec0_shell
+struct PathingRequestLOS_View3 // src: XBOX_DEBUG_PDB 0x82db24f0 (old: FUN_009d9ec0_shell)
 {
     void AssignAtOffsetB0(void* p);
 };

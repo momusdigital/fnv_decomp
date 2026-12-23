@@ -51,10 +51,10 @@ struct D892State
 };
 
 // @fnv 0x00d892f0
-// src: GUESS 0x00d892f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a7bf28
 // pdb: hkSolver::applyAngularImpulse0 | hkpSolver.obj | debug, object-file run extension, low
 // pdb params: imp, jac, mA, mB, sr
-static void hkVector4_UpdateState_00d892f0(const D892Params* params, bool update, D892State* state,
+static void updateSumVelocities_2(const D892Params* params, bool update, D892State* state,
                                               const hkVector4* vel, const hkVector4* damping)
 {
     LocalM128 dt = _mm_load_ss(&state->m_dt);
@@ -88,5 +88,5 @@ static void hkVector4_UpdateState_00d892f0(const D892Params* params, bool update
 
 void D892_Entry(const D892Params* params, bool update, D892State* state, const hkVector4* vel, const hkVector4* damping)
 {
-    hkVector4_UpdateState_00d892f0(params, update, state, vel, damping);
+    updateSumVelocities_2(params, update, state, vel, damping);
 }

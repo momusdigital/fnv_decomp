@@ -18,7 +18,7 @@ public:
     hkpShape* m_boundingVolumeShape; // src: XBOX_RETAIL_PDB +0x10 (old: m_pBvShapeReference)
     hkpSingleShapeContainer m_childShape; // src: XBOX_RETAIL_PDB +0x14 (old: m_pContainedShape)
 
-    __declspec(noinline) void ReleaseReference_00c9d930();
+    __declspec(noinline) void hkpBvShape_Destructor();
     hkpBvShape* Destroy(int flags);
     void CalculateAabb(const hkTransform& transform, float tolerance, hkAabb& out) const;
     hkBool IntersectRayWithShape(const ShapeRayCastQuery& input, ShapeRayCastOutput& results) const;
@@ -28,17 +28,17 @@ public:
     void NotifyCallback(C9D8F0Callback* collector, int cls);
 };
 
-extern int DAT_010c6fb0;
-extern int DAT_010c6fd0;
+extern int hkpShapeContainer_vftable; // src: EXE 0x010c6fb0 (old: DAT_010c6fb0)
+extern int hkpSingleShapeContainer_vftable; // src: EXE 0x010c6fd0 (old: DAT_010c6fd0)
 // @fnv 0x00c9d8c0
 // pdb: hkpSingleShapeContainer::`scalar deleting destructor' | hkpBvShape.obj | retail, vtable slot, high
 hkpSingleShapeContainer* __fastcall ReleaseSingleShapeContainer(hkpSingleShapeContainer* self, void*, int flags)
 {
     const hkpShape* pOldWorld = self->m_childShape;
-    *(int**)self = (int*)&DAT_010c6fd0;
+    *(int**)self = (int*)&hkpSingleShapeContainer_vftable;
     if (pOldWorld)
         pOldWorld->removeReference();
-    *(int**)self = (int*)&DAT_010c6fb0;
+    *(int**)self = (int*)&hkpShapeContainer_vftable;
     return self;
 }
 
@@ -55,7 +55,7 @@ hkMemoryRouter* _D1A0E0GetMemoryRouter();
 // pdb: hkpBvShape::`scalar deleting destructor' | hkpBvShape.obj | retail, vtable slot, high
 hkpBvShape* hkpBvShape::Destroy(int flags)
 {
-    ReleaseReference_00c9d930();
+    hkpBvShape_Destructor();
 
     if (flags & 1)
     {
@@ -75,7 +75,7 @@ int __stdcall hkpSingleShapeContainer_getNextKey(int a1)
 }
 
 extern int DAT_010c6fec;
-extern int DAT_01268910;
+extern int hkpShapeClass; // src: XBOX_RETAIL_PDB 0x830fef90 (old: DAT_01268910)
 
 struct C9D8F0Callback
 {
@@ -91,7 +91,7 @@ struct C9D8F0Callback
 void hkpBvShape::NotifyCallback(C9D8F0Callback* collector, int cls)
 {
     collector->method3(&DAT_010c6fec, (void*)m_childShape.m_childShape, 0);
-    hkReferencedObject_calcContentStatistics(collector, &DAT_01268910);
+    hkReferencedObject_calcContentStatistics(collector, &hkpShapeClass);
 }
 
 // @fnv 0x00c9d920
@@ -100,8 +100,8 @@ hkpSingleShapeContainer* hkpBvShape::GetContainer()
     return &m_childShape;
 }
 
-extern int DAT_010c6ff8;
-extern int DAT_010c6fd0;
+extern int hkpBvShape_vftable; // src: EXE 0x010c6ff8 (old: DAT_010c6ff8)
+extern int hkpSingleShapeContainer_vftable; // src: EXE 0x010c6fd0 (old: DAT_010c6fd0)
 // Explicit constructor entry: initialize the existing storage without calling shared base constructors.
 // @fnv 0x00c9d990
 // pdb: hkpBvShape::hkpBvShape | hkpBvShape.obj | retail, object-file run extension, low
@@ -113,8 +113,8 @@ hkpBvShape* __fastcall ConstructBvShape(hkpBvShape* self, void*, hkpShape* apBou
     self->m_boundingVolumeShape = apBoundingVolume;
     self->m_userData = 0;
     *reinterpret_cast<unsigned int*>(&self->m_type) = 27;
-    *(void**)self = &DAT_010c6ff8;
-    *(void**)&self->m_childShape = &DAT_010c6fd0;
+    *(void**)self = &hkpBvShape_vftable;
+    *(void**)&self->m_childShape = &hkpSingleShapeContainer_vftable;
     self->m_childShape.m_childShape = childShape;
     childShape->addReference();
     self->m_boundingVolumeShape->addReference();
@@ -195,24 +195,24 @@ void hkpBvShape::CastRayWithCollector(const ShapeRayCastQuery& input, const hkpC
     TimerCommand_c9da80("Et");
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 // Releases the held shape reference and the contained shape (if non-null), rewriting the object's two vtable pointers to fixed addresses around the calls.
 // @fnv 0x00c9d930
-// src: GUESS 0x00c9d930 (confidence: medium)
-void hkpBvShape::ReleaseReference_00c9d930()
+// src: XBOX_RETAIL_PDB 0x82978a18
+void hkpBvShape::hkpBvShape_Destructor()
 {
     hkpBvShape* self = (hkpBvShape*)this;
 
     hkpShape* bv = self->m_boundingVolumeShape;
-    *(void**)self = &DAT_010c6ff8;
+    *(void**)self = &hkpBvShape_vftable;
     bv->removeReference();
 
     hkpShape* child = const_cast<hkpShape*>(self->m_childShape.m_childShape);
-    *(void**)&self->m_childShape = &DAT_010c6fd0;
+    *(void**)&self->m_childShape = &hkpSingleShapeContainer_vftable;
     if (child)
         child->removeReference();
 
-    *(void**)self = &DAT_0102e388;
-    *(void**)&self->m_childShape = &DAT_010c6fb0;
+    *(void**)self = &hkBaseObject_vftable;
+    *(void**)&self->m_childShape = &hkpShapeContainer_vftable;
 }

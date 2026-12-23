@@ -30,13 +30,13 @@ unsigned int NiSkinPartition::Partition::GetStripLengthSum()
     return sum;
 }
 
-const void* g_011f5b1c;
+const void* NiSkinPartition_ms_RTTI;
 
 // @fnv 0x00a820d0
 // src: COMMUNITY 0x00a820d0
 const void* __cdecl NiSkinPartition_GetRTTI()
 {
-    return &g_011f5b1c;
+    return &NiSkinPartition_ms_RTTI;
 }
 
 // @fnv 0x00a82600
@@ -72,7 +72,7 @@ bool Holder::ContainsSortedSubset(const Holder* pkOther)
     return true;
 }
 
-extern int DAT_0109e47c;
+extern int NiSkinPartition_vftable; // src: EXE 0x0109e47c (old: DAT_0109e47c)
 struct P03MM
 {
     void __thiscall _DeallocateAlias(void* apMem);
@@ -82,14 +82,14 @@ struct S : NiRefObject
 {
     int f8;
     void* fC;
-    void __thiscall SetVtableAndProcessState_00a824d0();
+    void __thiscall NiSkinPartition_Destructor();
 };
 // @fnv 0x00a824d0
-// src: GUESS 0x00a824d0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c18008
 // pdb: NiSkinPartition::~NiSkinPartition | NiSkinPartition.obj | retail, object-file run extension, low
-void __thiscall S::SetVtableAndProcessState_00a824d0()
+void __thiscall S::NiSkinPartition_Destructor()
 {
-    *(void**)this = (void*)&DAT_0109e47c;
+    *(void**)this = (void*)&NiSkinPartition_vftable;
     if (NiRenderer::ms_pRenderer)
         ((void(__thiscall*)(NiRenderer*, void*))(*(void***)NiRenderer::ms_pRenderer)[64])(NiRenderer::ms_pRenderer,
                                                                                           this);
@@ -148,7 +148,7 @@ __declspec(nothrow) __forceinline NiTPointerMap<unsigned int, float>::~NiTPointe
 __declspec(nothrow) void* __cdecl NiMalloc(unsigned int);
 __declspec(nothrow) void __cdecl NiFreeAlias(void*);
 
-struct FUN_00a82710_shell
+struct NiTSet_View10 // src: XBOX_RETAIL_PDB 0x82c18290 (old: FUN_00a82710_shell)
 {
     void* m_p;
     unsigned int m_iElementCount;
@@ -161,7 +161,7 @@ struct FUN_00a82710_shell
 // pdb: NiTSet<unsigned short,NiTMallocInterface<unsigned short> >::Realloc | NiSkinPartition.obj | retail, call graph (shared callers), low
 // pdb params: uiNewSize
 // pdb locals: pNewBase, i
-void FUN_00a82710_shell::NiTSet_UInt16_Add(unsigned int n)
+void NiTSet_View10::NiTSet_UInt16_Add(unsigned int n)
 {
     if (n != m_iElementCount)
     {
@@ -198,16 +198,16 @@ char __thiscall FUN_00a82890_shell::ContainsAllIndexedTriples(const unsigned sho
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00a82c70_holder
+struct NiSkinPartition_View // src: XBOX_RETAIL_PDB 0x82c18008 (old: FUN_00a82c70_holder)
 {
-    void SetVtableAndProcessState_00a824d0();
+    void NiSkinPartition_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
 // Calls FUN_00a824d0, then deletes this with size 0x10 when bit 0 of a is set, and returns this.
 // @fnv 0x00a82c70
-void* FUN_00a82c70_holder::DestroyIfFlagged(unsigned int auiFlags)
+void* NiSkinPartition_View::DestroyIfFlagged(unsigned int auiFlags)
 {
-    SetVtableAndProcessState_00a824d0();
+    NiSkinPartition_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x10);
     return this;
@@ -262,7 +262,7 @@ struct MyCls
     void NiSkinData_ComputeBoneBounds(int);
     MyCls* InitFromData(int, int, const Dummy13&, int);
 };
-extern int DAT_0109e574;
+extern int NiSkinData_vftable; // src: EXE 0x0109e574 (old: DAT_0109e574)
 int __cdecl NiSkinData_ComputeBoneBounds();
 // Initialises the object: sets the vtable, clears _08, copies a3 into _0c, stores a2 and a1, then calls FUN_00a853c0(a4) and returns this.
 // @fnv 0x00a854c0
@@ -271,7 +271,7 @@ int __cdecl NiSkinData_ComputeBoneBounds();
 MyCls* MyCls::InitFromData(int a1, int a2, const Dummy13& aData, int a4)
 {
     _Call_a5d3a0();
-    vf = (void*)&DAT_0109e574;
+    vf = (void*)&NiSkinData_vftable;
     _08 = 0;
     _0c = aData;
     _40 = a2;
@@ -283,20 +283,20 @@ MyCls* MyCls::InitFromData(int a1, int a2, const Dummy13& aData, int a4)
 void* __cdecl _NiMalloc(unsigned int);
 void __cdecl _NiFree(void*);
 
-struct FUN_00a826b0_shell
+struct NiTSet_View9 // src: XBOX_RETAIL_PDB 0x82c181f8 (old: FUN_00a826b0_shell)
 {
     void* m_p;
     unsigned int m_uiItemCount;
     unsigned int m_uiBufferCapacity;
-    void ReleaseStorage_00a826b0(unsigned int n);
+    void NiTSet_Realloc(unsigned int n);
 };
 
 // @fnv 0x00a826b0
-// src: GUESS 0x00a826b0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c181f8
 // pdb: NiTSet<NiSkinPartition::Interaction,NiTMallocInterface<NiSkinPartition::Interaction> >::Realloc | NiSkinPartition.obj | retail, object-file run extension, low
 // pdb params: uiNewSize
 // pdb locals: pNewBase, i
-void FUN_00a826b0_shell::ReleaseStorage_00a826b0(unsigned int n)
+void NiTSet_View9::NiTSet_Realloc(unsigned int n)
 {
     if (n == m_uiItemCount)
         return;
@@ -326,7 +326,7 @@ void FUN_00a826b0_shell::ReleaseStorage_00a826b0(unsigned int n)
     m_uiItemCount = n;
 }
 
-struct FUN_00a81ff0_elem
+struct NiSkinPartition_Partition_View4 // src: XBOX_DEBUG_PDB 0x83963c90 (old: FUN_00a81ff0_elem)
 {
     int m_00;
     int m_04;
@@ -339,21 +339,21 @@ struct FUN_00a81ff0_elem
     int m_20;
     int m_24;
     int m_28;
-    bool NiSkinPartition_Partition_IsEqual(const FUN_00a81ff0_elem* kPartition);
+    bool NiSkinPartition_Partition_IsEqual(const NiSkinPartition_Partition_View4* kPartition);
 };
 
-struct FUN_00a81ff0_cls
+struct NiObject_View // src: XBOX_RETAIL_PDB 0x82beb3a0 (old: FUN_00a81ff0_cls)
 {
     int m_00;
     int m_04;
     unsigned int m_uiItemCount;
-    FUN_00a81ff0_elem* m_pElements;
-    bool IsSameAs(const FUN_00a81ff0_cls* pObject);
-    bool Equals(const FUN_00a81ff0_cls* other);
+    NiSkinPartition_Partition_View4* m_pElements;
+    bool IsSameAs(const NiObject_View* pObject);
+    bool Equals(const NiObject_View* other);
 };
 
 // @fnv 0x00a81ff0
-bool FUN_00a81ff0_cls::Equals(const FUN_00a81ff0_cls* other)
+bool NiObject_View::Equals(const NiObject_View* other)
 {
     if (!IsSameAs(other))
         return false;
@@ -363,11 +363,11 @@ bool FUN_00a81ff0_cls::Equals(const FUN_00a81ff0_cls* other)
     unsigned int i = 0;
     if (count > 0)
     {
-        FUN_00a81ff0_elem* a = m_pElements;
+        NiSkinPartition_Partition_View4* a = m_pElements;
         int iOffset = (int)other->m_pElements - (int)m_pElements;
         do
         {
-            if (!a->NiSkinPartition_Partition_IsEqual((FUN_00a81ff0_elem*)((int)a + iOffset)))
+            if (!a->NiSkinPartition_Partition_IsEqual((NiSkinPartition_Partition_View4*)((int)a + iOffset)))
                 return false;
             i++;
             a++;

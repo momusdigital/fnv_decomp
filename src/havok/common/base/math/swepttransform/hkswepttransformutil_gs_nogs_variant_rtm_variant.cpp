@@ -862,14 +862,14 @@ struct __declspec(align(16)) Quat
     float x, y, z, w;
     void setMulInverse(const hkQuaternion* q0, const hkQuaternion* q1);
     float hkQuaternion_getAngle();
-    Bool8* ProcessAndReturnValue_00ce1500(Bool8* o);
+    Bool8* hkQuaternion_hasValidAxis(Bool8* o);
     void hkQuaternion_getAxis(hkVector4* axisOut);
 };
 
 
 // @fnv 0x00cf2180
-// src: GUESS 0x00cf2180 (confidence: low)
-void __cdecl hkVector4_UpdateFields_00cf2180(const TimeInterval& info, const hkVector4& pos1, const hkQuaternion& rot1, MotionState& ms)
+// src: XBOX_RETAIL_PDB 0x829cf180
+void __cdecl hkSweptTransformUtil_keyframeMotionState(const TimeInterval& info, const hkVector4& pos1, const hkQuaternion& rot1, MotionState& ms)
 {
     hkSweptTransform& st = ms.m_kSweptTransform;
     st.m_centerOfMass0 = st.m_vCenterOfMass1;
@@ -882,7 +882,7 @@ void __cdecl hkVector4_UpdateFields_00cf2180(const TimeInterval& info, const hkV
     float angle = diff.hkQuaternion_getAngle();
     hkVector4 axis;
     Bool8 ok;
-    if (diff.ProcessAndReturnValue_00ce1500(&ok)->b != 0)
+    if (diff.hkQuaternion_hasValidAxis(&ok)->b != 0)
     {
         hkVector4 t;
         diff.hkQuaternion_getAxis(&t);

@@ -58,9 +58,9 @@ struct FirstPointerStringView_0043b1b0
 };
 #include "../../include/TESTopicInfoData.h"
 
-extern Setting DAT_011c5904;
-extern int DAT_011c57ec;
-extern unsigned int DAT_011c57f4;
+extern Setting BGSDecalManager_bDebugDecals; // src: XBOX_RETAIL_PDB 0x82ffd234 (old: DAT_011c5904)
+extern int BGSDecalManager_iDecalCount; // src: XBOX_RETAIL_PDB 0x8306600c (old: DAT_011c57ec)
+extern unsigned int BGSDecalManager_iDecalDebugFlags; // src: XBOX_RETAIL_PDB 0x83066014 (old: DAT_011c57f4)
 extern "C" const char DAT_0101e1c8[];
 extern "C" const char DAT_0101e19c[];
 extern "C" const char DAT_0101e174[];

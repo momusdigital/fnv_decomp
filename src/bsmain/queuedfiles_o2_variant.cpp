@@ -14,18 +14,19 @@ inline BSStream::BSStream()
     m_5c4 = 0;
 }
 
-struct FUN_00b60640 : QueuedFileEntry
+struct GrassLoadTask : QueuedFileEntry // src: XBOX_RETAIL_PDB 0x8289c8b8 (old: FUN_00b60640)
 {
     BSStream m_stream;
-    FUN_00b60640(char const* filename);
-    virtual ~FUN_00b60640();
+    GrassLoadTask(char const* filename);
+    virtual ~GrassLoadTask();
 };
 
 // @fnv 0x00b60640
+// src: XBOX_RETAIL_PDB 0x8289c8b8
 // pdb: GrassLoadTask::GrassLoadTask | TallGrassShaderProperty.obj | retail, call graph, medium
 // pdb params: apName
-FUN_00b60640::FUN_00b60640(char const* filename) : QueuedFileEntry(2)
+GrassLoadTask::GrassLoadTask(char const* filename) : QueuedFileEntry(2)
 {
-    SetFileName_00c3cee0(filename);
+    QueuedFileEntry_SetFileName(filename);
     LookupFileEntryByArchive(0);
 }

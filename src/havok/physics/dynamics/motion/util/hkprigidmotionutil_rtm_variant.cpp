@@ -255,7 +255,7 @@ extern const double DAT_010ce488;
 extern const hkQuadReal DAT_010cbf80;
 extern const hkUint32 DAT_01017d10[4];
 extern const hkUint32 DAT_010cbf90[4][4];
-extern const hkQuadReal DAT_01268370[4];
+extern const hkQuadReal hkTransformIdentity[4]; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 typedef const hkSimdReal& hkSimdRealParameter;
 
@@ -391,7 +391,7 @@ __forceinline const hkVector4& hkTransform::getColumn(int x) const
 
 __forceinline const hkTransform& hkTransform::GetIdentityTransform()
 {
-    return reinterpret_cast<const hkTransform&>(ApplyAccumulatorsPrivate::DAT_01268370);
+    return reinterpret_cast<const hkTransform&>(ApplyAccumulatorsPrivate::hkTransformIdentity);
 }
 
 __forceinline LocalM128& hkVector4::getQuad()
@@ -967,7 +967,7 @@ extern const double DAT_010ce4a0 = (double)0.130529f;
 extern const double DAT_010ce498 = (double)0.044408f;
 extern const double DAT_010ce488;
 
-extern hkVector4 DAT_01268370;
+extern hkVector4 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 extern hkVector4 DAT_01017d10;
 extern hkVector4 DAT_010cbf80;
 extern hkVector4 DAT_010cbfc0;
@@ -1028,7 +1028,7 @@ static __forceinline void clampVelocities(hkpMotion* motion)
         float inverse = 1.0f / (float)sqrt(linearSquare);
         (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = _mm_mul_ps(splat(inverse * maxVelocity(*reinterpret_cast<const unsigned char*>(&s->m_maxLinearVelocity))), linear);
         if (linearSquare != linearSquare)
-            (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = DAT_01268370.m_vComponents;
+            (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = hkTransformIdentity.m_vComponents;
     }
     if (angularSquare > maxAngularSquare || angularSquare != angularSquare)
     {
@@ -1036,7 +1036,7 @@ static __forceinline void clampVelocities(hkpMotion* motion)
         (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) =
             _mm_mul_ps(splat(inverse * maxVelocity(*reinterpret_cast<const unsigned char*>(&s->m_maxAngularVelocity))), (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)));
         if (angularSquare != angularSquare)
-            (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) = DAT_01268370.m_vComponents;
+            (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) = hkTransformIdentity.m_vComponents;
     }
 }
 static __forceinline float minf2(float a, float b)
@@ -1063,8 +1063,8 @@ static __forceinline void integrateMotion(hkpMotion* motion, const hkStepInfo* s
     hkMotionState* s = &motion->m_kMotionState;
     if (!validVelocities(motion))
     {
-        (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = DAT_01268370.m_vComponents;
-        (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) = DAT_01268370.m_vComponents;
+        (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = hkTransformIdentity.m_vComponents;
+        (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) = hkTransformIdentity.m_vComponents;
     }
     s->m_kSweptTransform.m_centerOfMass0.m_vComponents = s->m_kSweptTransform.m_vCenterOfMass1.m_vComponents;
     elem(s->m_kSweptTransform.m_centerOfMass0, 3) = step->m_startTime;

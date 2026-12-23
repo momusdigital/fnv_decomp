@@ -130,7 +130,7 @@ struct S_de4d20_Holder
 };
 
 S_de4d20_Holder* hkMemoryRouter_getInstance() throw();
-void FUN_00c90940(S_de4d20_Heap& mem, void* array, int sizeElem) throw();
+void hkArrayUtil__reserveMore(S_de4d20_Heap& mem, void* array, int sizeElem) throw();
 
 struct __declspec(align(16)) S_de4d20_Vec
 {
@@ -176,7 +176,7 @@ struct S_de4d20_Grid
     }
 };
 
-struct S_de4d20_Context
+struct hkDisplaySemiCircle_View // src: XBOX_RETAIL_PDB 0x82ae9f70 (old: S_de4d20_Context)
 {
     int unk0;
     int unk4;
@@ -226,7 +226,7 @@ struct S_de4d20_Context
 // @fnv 0x00de4d20
 // src: HAVOK_SRC 0x00de4d20
 // pdb: hkDisplaySemiCircle::buildGeometry | hkDisplaySemiCircle.obj | retail, upstream name already matches, high
-void S_de4d20_Context::hkDisplaySemiCircle_buildGeometry() throw()
+void hkDisplaySemiCircle_View::hkDisplaySemiCircle_buildGeometry() throw()
 {
     S_de4d20_Grid* g = new S_de4d20_Grid;
     m8 = g;
@@ -236,7 +236,7 @@ void S_de4d20_Context::hkDisplaySemiCircle_buildGeometry() throw()
     S_de4d20_Holder* r = hkMemoryRouter_getInstance();
 
     if (arr->size == (int)(arr->cap & 0x3fffffff))
-        FUN_00c90940(r->heap(), arr, 0x10);
+        hkArrayUtil__reserveMore(r->heap(), arr, 0x10);
 
     int i = 0;
     int off = 0;

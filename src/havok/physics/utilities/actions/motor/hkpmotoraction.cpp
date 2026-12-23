@@ -4,11 +4,11 @@
 #include "havok/hkpMotorAction.h"
 
 #include <xmmintrin.h>
-extern int DAT_010d0944;
+extern int hkpMotorAction_vftable; // src: EXE 0x010d0944 (old: DAT_010d0944)
 
-struct FUN_00d2b260_Obj
+struct hkpUnaryAction_View4 // src: XBOX_RETAIL_PDB 0x82a111f8 (old: FUN_00d2b260_Obj)
 {
-    void FUN_00d2b260(int a1, int a2);
+    void hkpUnaryAction_Constructor(int a1, int a2);
 };
 
 struct hkVec4
@@ -32,7 +32,7 @@ __forceinline void hkVec4::normalize3()
     quad = _mm_mul_ps(_mm_shuffle_ps(sel, sel, 0), v);
 }
 
-struct FUN_00d4d720
+struct hkpMotorAction_View // src: XBOX_RETAIL_PDB 0x82a39470 (old: FUN_00d4d720)
 {
     int* m_vtbl;
     int unk04;
@@ -47,17 +47,18 @@ struct FUN_00d4d720
     float m_fGain;
     volatile unsigned char m_bSlotEnabled;
 
-    FUN_00d4d720(int body, const float* axis, float spinRate, float gain);
+    hkpMotorAction_View(int body, const float* axis, float spinRate, float gain);
 };
 
-// Calls FUN_00d2b260(entity, 0), sets the vtable, loads and normalizes axis, stores spinRate and gain, and sets m_bSlotEnabled to 1.
+// Calls hkpUnaryAction_Constructor(entity, 0), sets the vtable, loads and normalizes axis, stores spinRate and gain, and sets m_bSlotEnabled to 1.
 // @fnv 0x00d4d720
+// src: XBOX_RETAIL_PDB 0x82a39470
 // pdb: hkpMotorAction::hkpMotorAction | hkpMotorAction.obj | retail, object-file run extension, high
 // pdb params: flag
-FUN_00d4d720::FUN_00d4d720(int body, const float* axis, float spinRate, float gain)
+hkpMotorAction_View::hkpMotorAction_View(int body, const float* axis, float spinRate, float gain)
 {
-    reinterpret_cast<FUN_00d2b260_Obj*>(this)->FUN_00d2b260(body, 0);
-    m_vtbl = &DAT_010d0944;
+    reinterpret_cast<hkpUnaryAction_View4*>(this)->hkpUnaryAction_Constructor(body, 0);
+    m_vtbl = &hkpMotorAction_vftable;
     m_kAxisEndPoints.quad = _mm_load_ps(axis);
     m_fSpinRate = spinRate;
     m_fGain = gain;

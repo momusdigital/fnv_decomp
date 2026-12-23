@@ -97,29 +97,30 @@ void* S00404b40::DestroyIfFlagged(unsigned int flags)
     return this;
 }
 
-char* _FUN_00a7d330(char const*);
-char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
+char* NiGetViewerString_2(char const*);
+char* __cdecl NiGetViewerString_8(char const*, unsigned int);
 // Retained: SettingCollectionMap and GameSettingCollection do not yet declare
 // the viewer-string helpers at 0x00404fd0 and 0x004f8800, respectively.
-struct Base00404fd0
+struct SettingCollectionMap_View2 // src: XBOX_RETAIL_PDB 0x82266500 (old: Base00404fd0)
 {
-    unsigned int GetViewerStrings_00404fd0(NiTPrimitiveArray<unsigned int>*);
+    unsigned int SettingCollectionMap_GetViewerStrings(NiTPrimitiveArray<unsigned int>*);
 };
-struct Holder004f8800 : Base00404fd0
+struct GameSettingCollection_View : SettingCollectionMap_View2 // src: XBOX_RETAIL_PDB 0x82322c90 (old: Holder004f8800)
 {
-    unsigned int AddGameSettingsStrings(NiTPrimitiveArray<unsigned int>*);
+    unsigned int GetViewerStrings(NiTPrimitiveArray<unsigned int>*);
 };
 // Adds "GameSettings" and "Total GameSettings" strings to apStrings and returns the count from FUN_00404fd0.
 // @fnv 0x004f8800
+// src: XBOX_RETAIL_PDB 0x82322c90
 // pdb: GameSettingCollection::GetViewerStrings | XGameSetting.obj | retail, string-set bridge, high
 // pdb params: apStringsA
 // pdb locals: I
-unsigned int Holder004f8800::AddGameSettingsStrings(NiTPrimitiveArray<unsigned int>* apStringsA)
+unsigned int GameSettingCollection_View::GetViewerStrings(NiTPrimitiveArray<unsigned int>* apStringsA)
 {
     unsigned int I;
-    apStringsA->AddFirstEmpty((unsigned int)_FUN_00a7d330("GameSettings"));
-    I = GetViewerStrings_00404fd0(apStringsA);
-    apStringsA->AddFirstEmpty((unsigned int)NiGetViewerString_00a7d510("Total GameSettings", I));
+    apStringsA->AddFirstEmpty((unsigned int)NiGetViewerString_2("GameSettings"));
+    I = SettingCollectionMap_GetViewerStrings(apStringsA);
+    apStringsA->AddFirstEmpty((unsigned int)NiGetViewerString_8("Total GameSettings", I));
     return I;
 }
 

@@ -6,13 +6,13 @@ extern MemoryManager g_memoryManager;
 // pdb: class BSNiAllocator, size 0x4 (here 0x1), bases: NiAllocator, 0 members
 struct BSNiAllocator
 {
-    void Deallocate_00aa22b0(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes);
+    void BSNiAllocator_Deallocate(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes);
 };
 // @fnv 0x00aa22b0
-// src: XBOX_PDB 0x00aa22b0
+// src: XBOX_DEBUG_PDB 0x83105938 (was XBOX_PDB)
 // pdb: BSNiAllocator::Deallocate | BSNiAllocator.obj | debug, object-file run extension, low
 // pdb params: pvMemory, eEventType, stSizeInBytes
-void BSNiAllocator::Deallocate_00aa22b0(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes)
+void BSNiAllocator::BSNiAllocator_Deallocate(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes)
 {
     if (aiAllocationType == 10)
     {
@@ -51,17 +51,17 @@ void __stdcall BSNiAllocator_DeallocateExternal(void* pvMemory, int eEventType, 
 
 namespace fnv_00aa24a0 {
 extern MemoryManager g_memoryManager;
-extern int DAT_010a24d0;
+extern int NiAllocator_vftable; // src: EXE 0x010a24d0 (old: DAT_010a24d0)
 struct BSNiAllocator
 {
     void* Destroy(unsigned int);
 };
-// Sets the vtable pointer to DAT_010a24d0 and, when bit 0 of flags is set, deallocates this via g_memoryManager, then returns this.
+// Sets the vtable pointer to NiAllocator_vftable and, when bit 0 of flags is set, deallocates this via g_memoryManager, then returns this.
 // @fnv 0x00aa24a0
 // pdb: BSNiAllocator::`scalar deleting destructor' | BSNiAllocator.obj | debug, object-file run extension, low
 void* BSNiAllocator::Destroy(unsigned int flags)
 {
-    *(void**)this = (void*)&DAT_010a24d0;
+    *(void**)this = (void*)&NiAllocator_vftable;
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;

@@ -39,10 +39,10 @@ public:
     bool Load(TESFile* apFile);
     BGSTextureSet* GetDecalTextureSet() const;
 
-    void Copy_0058dd10(int apCopy);
+    void BGSImpactData_Copy(int apCopy);
     bool IsDifferentFrom(TESForm* apCompare);
     bool IsFlagSet();
-    void Save_0058e450();
+    void BGSImpactData_Save();
     void CopyDecalData();
     int GetGlobalValue();
 };

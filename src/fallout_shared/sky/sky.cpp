@@ -64,8 +64,8 @@ class Renderer
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 class GameSettingCollection;
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting76;
-extern NiColor DAT_011a9b7c;
+extern SettingT<GameSettingCollection> fSecondsBetweenWindowUpdate; // src: XBOX_RETAIL_PDB 0x83014d58 (old: originalRuntimeFloatSetting76)
+extern NiColor NiColor_WHITE; // src: XBOX_RETAIL_PDB 0x83043bb8 (old: DAT_011a9b7c)
 void* operator new(unsigned int);
 
 // Additional out-of-line accessors used by this unit are absent from TESWeather.h.
@@ -199,8 +199,8 @@ Sky::Sky() : spRoot(0), spMoonsRoot(0), WaterFogColor(0.0f, 0.0f, 0.0f), SunSpec
     m_pSecondImageSpaceModifierInstance = 0;
     m_pLastWeatherImageSpaceModifier2 = 0;
     for (int i = 0; i < 10; i++)
-        SkyColor[i] = DAT_011a9b7c;
-    *(NiColor*)&SunSpecularColor = DAT_011a9b7c;
+        SkyColor[i] = NiColor_WHITE;
+    *(NiColor*)&SunSpecularColor = NiColor_WHITE;
     fWindSpeed = 0.0f;
     fWindAngle = 1.0f;
     fCurrentWeatherPct = 1.0f;
@@ -208,7 +208,7 @@ Sky::Sky() : spRoot(0), spMoonsRoot(0), WaterFogColor(0.0f, 0.0f, 0.0f), SunSpec
     pSkySoundList = new BSSimpleList<SkySound*>;
     fFlash = 0.0f;
     m_uiSkyFourthValue = 0;
-    SkyTextureState = *originalRuntimeFloatSetting76.Float();
+    SkyTextureState = *fSecondsBetweenWindowUpdate.Float();
     flags = 0;
     UpdateMoonPhase(true);
     SkyEnvironmentController = 12.0f;
@@ -254,7 +254,7 @@ void CloudColorMethods::Clouds_SetColor(int aiLayer, const NiColor* aColor)
 }
 
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 float __fastcall Sky_GetSunriseBegin(void*);
 extern SettingT_GameSettingCollection_ Sky_fDaytimeColorExtension; // src: XBOX_RETAIL_PDB 0x011ccbd8 (old: originalRuntimeFloatSetting78)
 extern float Sky_GetBeginSunriseColors_fcache; // src: XBOX_RETAIL_PDB 0x011cccfc (old: DAT_011cccfc)
@@ -266,7 +266,7 @@ float Sky::GetBeginSunriseColors()
 {
     if (flags & 0x1000)
     {
-        Sky_GetBeginSunriseColors_fcache = BSMAX_00404010(0.0f, Sky_GetSunriseBegin(this) - Sky_fDaytimeColorExtension.Float()->f);
+        Sky_GetBeginSunriseColors_fcache = BSMAX_2(0.0f, Sky_GetSunriseBegin(this) - Sky_fDaytimeColorExtension.Float()->f);
         flags &= ~0x1000u;
     }
     return Sky_GetBeginSunriseColors_fcache;
@@ -422,9 +422,9 @@ bool ClimateAccessMethods::TESClimate_UsesSecunda()
 
 
 // @fnv 0x0063d060
-// src: COMMUNITY 0x0063d060
+// src: XBOX_RETAIL_PDB 0x82444ab8 (was COMMUNITY)
 // pdb: Sky::ResetWeather | Sky.obj | retail, call graph, high
-void Sky::ResetWeather_0063d060()
+void Sky::Sky_ResetWeather()
 {
     flags |= 1;
     pOverrideWeather = 0;
@@ -487,9 +487,9 @@ void __fastcall Sun_RemoveTextures(void*);
 void __fastcall Stars_UnloadGeometry(void*);
 
 // @fnv 0x0063e210
-// src: COMMUNITY 0x0063e210
+// src: XBOX_RETAIL_PDB 0x82441de0 (was COMMUNITY)
 // pdb: Sky::UnloadAllTextures | Sky.obj | debug, object-file gap fill, medium
-void Sky::UnloadAllTextures_0063e210()
+void Sky::Sky_UnloadAllTextures()
 {
     if (pClouds)
     {
@@ -602,13 +602,13 @@ int CloudGeometryMethods::Clouds_GetLayer(int index)
     return ((Flt*)((char*)this + 8 + index * 4))->operator unsigned int();
 }
 
-extern unsigned char DAT_0119f188;
+extern unsigned char BGSTerrainManager_bEnabled; // src: XBOX_RETAIL_PDB 0x83023180 (old: DAT_0119f188)
 
 // @fnv 0x0063c460
 // src: COMMUNITY 0x0063c460
 unsigned char BGSTerrainManager_IsEnabled()
 {
-    return DAT_0119f188;
+    return BGSTerrainManager_bEnabled;
 }
 
 extern int DAT_011c7a3c;
@@ -711,29 +711,29 @@ void SkyOverrideMethods::Sky_SetFastTravel(bool set)
 namespace fnv_0063b120 {
 
 extern const float runtimeFloatSettingDefault40;
-extern const float g_011cc6cc_arg1;
-extern const float g_011c7200_arg1;
+extern const float BlendHit_fMinVelGain_arg1;
+extern const float Renderer_fBrightClamp_arg1;
 extern const float runtimeFloatSettingDefault538;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting75;
-extern SettingT_GameSettingCollection_ g_011ccccc;
+extern SettingT_GameSettingCollection_ fWeatherFlashAmbient; // src: XBOX_RETAIL_PDB 0x83014d4c (old: originalRuntimeFloatSetting75)
+extern SettingT_GameSettingCollection_ fWeatherFlashDirectional; // src: XBOX_RETAIL_PDB 0x83014d40 (old: g_011ccccc)
 extern NiColor DAT_011f4998;
 
-struct FUN_00544890_shell
+struct TESObjectCELL_View12 // src: XBOX_RETAIL_PDB 0x82366200 (old: FUN_00544890_shell)
 {
     void GetDataDirectionalColor(NiColor*);
     void TESObjectCELL_GetDataAmbientColor(NiColor*);
     void GetDataFogColor(NiColor*);
 };
-struct CP_008c48d0
+struct TESObjectCELL_View16 // src: XBOX_RETAIL_PDB 0x82376258 (old: CP_008c48d0)
 {
-    FUN_00544890_shell* GetPrevPath();
+    TESObjectCELL_View12* GetPrevPath();
 };
-extern CP_008c48d0* g_TES;
+extern TESObjectCELL_View16* g_TES;
 
 
 struct SkyCloudColorCallMethods : public Sky
 {
-    void QueryTwoSources(void*, TESWeather*, TESWeather*, int, int*, int*);
+    void Sky_FillCloudColorBlendColors(void*, TESWeather*, TESWeather*, int, int*, int*);
 };
 
 struct Sky_COLOR_BLEND
@@ -745,17 +745,17 @@ struct Sky_COLOR_BLEND
 }  // namespace fnv_0063b120
 
 // @fnv 0x0063b120
-// src: XBOX_PDB 0x0063b120
+// src: XBOX_RETAIL_PDB 0x82442118 (was XBOX_PDB)
 // pdb: Sky::UpdateColors | Sky.obj | retail, call graph, high
 // pdb locals: i, Color, cb, aeTime2, aeTime1, ctType, fCurrentFlash, kcolor
-void Sky::UpdateColors_0063b120()
+void Sky::Sky_UpdateColors()
 {
     using namespace fnv_0063b120;
     if (eMode == 0)
     {
         reinterpret_cast<NiPoint3&>(SkyColor[4]) =
-            NiPoint3(g_011cc6cc_arg1, runtimeFloatSettingDefault40, runtimeFloatSettingDefault40);
-        reinterpret_cast<NiPoint3&>(SkyColor[3]) = NiPoint3(g_011c7200_arg1, g_011c7200_arg1, runtimeFloatSettingDefault538);
+            NiPoint3(BlendHit_fMinVelGain_arg1, runtimeFloatSettingDefault40, runtimeFloatSettingDefault40);
+        reinterpret_cast<NiPoint3&>(SkyColor[3]) = NiPoint3(Renderer_fBrightClamp_arg1, Renderer_fBrightClamp_arg1, runtimeFloatSettingDefault538);
         if (pClouds)
         {
             for (int i = 0; i < pClouds->GetOffset58(); i++)
@@ -797,24 +797,24 @@ void Sky::UpdateColors_0063b120()
             if (pLastWeather == 0)
             {
                 if (i == 4)
-                    fCurrentFlash = fFlash * g_011ccccc.Float()->f;
+                    fCurrentFlash = fFlash * fWeatherFlashDirectional.Float()->f;
                 else if (i == 3)
-                    fCurrentFlash = fFlash * originalRuntimeFloatSetting75.Float()->f;
+                    fCurrentFlash = fFlash * fWeatherFlashAmbient.Float()->f;
             }
-            SetColor_0063c690(&SkyColor[i], reinterpret_cast<SkyColorData*>(&cb), fCurrentFlash);
+            Sky_SetColor(&SkyColor[i], reinterpret_cast<SkyColorData*>(&cb), fCurrentFlash);
         }
         if (pClouds)
         {
             for (int i = 0; i < pClouds->GetOffset58(); i++)
             {
                 static_cast<SkyCloudColorCallMethods*>(this)
-                    ->QueryTwoSources(&cb, pCurrentWeather, pLastWeather, i, &aeTime1,
+                    ->Sky_FillCloudColorBlendColors(&cb, pCurrentWeather, pLastWeather, i, &aeTime1,
                                       &aeTime2);
                 float fCurrentFlash = 0;
                 if (pLastWeather == 0 && i == 0)
                     fCurrentFlash = fFlash;
                 NiPoint3 kcolor(0, 0, 0);
-                SetColor_0063c690(reinterpret_cast<NiColor*>(&kcolor), reinterpret_cast<SkyColorData*>(&cb), fCurrentFlash);
+                Sky_SetColor(reinterpret_cast<NiColor*>(&kcolor), reinterpret_cast<SkyColorData*>(&cb), fCurrentFlash);
                 static_cast<CloudColorMethods*>(pClouds)->Clouds_SetColor(i, (NiColor*)&kcolor);
             }
         }
@@ -858,15 +858,15 @@ bool Host::SkySound_HandleCheckTime(unsigned int aiInterval)
 void __cdecl _Deallocate(void*);
 struct SkyDeallocationMethods : public Sky
 {
-    void FUN_0063a0b0();
+    void Sky_Destructor();
     void* FUN_0063a080(unsigned int);
 };
-// Calls FUN_0063a0b0, deallocates this when flags has bit 0 set, and returns this.
+// Calls Sky_Destructor, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0063a080
 // pdb: Sky::`scalar deleting destructor' | Sky.obj | retail, vtable slot, high
 void* SkyDeallocationMethods::FUN_0063a080(unsigned int flags)
 {
-    FUN_0063a0b0();
+    Sky_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -884,10 +884,10 @@ extern PlayerCharacter* g_thePlayer;
 }  // namespace fnv_0063d0e0
 
 // @fnv 0x0063d0e0
-// src: GUESS 0x0063d0e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82444b38
 // pdb: Sky::ForceWeather | Sky.obj | retail, object-file run extension, high
 // pdb params: apWeather, abOverride
-void Sky::UpdateFields_0063d0e0(TESWeather* apWeather, bool abOverride)
+void Sky::Sky_ForceWeather(TESWeather* apWeather, bool abOverride)
 {
     using namespace fnv_0063d0e0;
     if (abOverride)
@@ -947,27 +947,27 @@ namespace fnv_0063ac70 {
 
 struct Calendar
 {
-    float GetGameTime();
+    float Calendar_GetHour();
     unsigned int GetDaysPassed();
 };
 
 NiNode* __cdecl Main_GetWorldSceneGraph();
 NiAVObject* __fastcall BSSceneGraph_GetCameraRoot(NiNode*);
 const NiPoint3& __fastcall NiAVObject_GetWorldTranslate(NiAVObject*);
-bool __cdecl FUN_006368f0(const Sky*);
+bool __cdecl Moon_UpdatePhase(const Sky*);
 extern PlayerCharacter* g_thePlayer;
 extern Calendar g_calendar;
 extern AnimIdle g_timeGlobal;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting74;
+extern SettingT_GameSettingCollection_ fWeatherFlashDuration; // src: XBOX_RETAIL_PDB 0x83014d34 (old: originalRuntimeFloatSetting74)
 
 }  // namespace fnv_0063ac70
 
 // @fnv 0x0063ac70
-// src: XBOX_PDB 0x0063ac70
+// src: XBOX_RETAIL_PDB 0x82444f60 (was XBOX_PDB)
 // pdb: Sky::Update | Sky.obj | retail, call graph, high
 // pdb params: afSecondsPassed
 // pdb locals: tempMemContext, bnewPhase
-void Sky::Update_0063ac70(float afSecondsPassed)
+void Sky::Sky_Update(float afSecondsPassed)
 {
     using namespace fnv_0063ac70;
     AutoMemHelper tempMemContext(0x21, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Sky\\Sky.cpp",
@@ -977,7 +977,7 @@ void Sky::Update_0063ac70(float afSecondsPassed)
     if (!reinterpret_cast<const BSOcclusionPlane*>(g_thePlayer)->GetCullResult())
         return;
 
-    fCurrentGameHour = g_calendar.GetGameTime();
+    fCurrentGameHour = g_calendar.Calendar_GetHour();
 
     if (g_thePlayer && reinterpret_cast<const BSOcclusionPlane*>(g_thePlayer)->GetCullResult() &&
         NiAVObject_GetWorldTranslate(BSSceneGraph_GetCameraRoot(Main_GetWorldSceneGraph())).z < ((MobileObject*)g_thePlayer)->GetRelevantWaterHeight())
@@ -994,7 +994,7 @@ void Sky::Update_0063ac70(float afSecondsPassed)
     HandleClimateChange();
     if (g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
         flags |= 1;
-    UpdateWeather_0063d1d0();
+    Sky_UpdateWeather();
     UpdateColors();
     UpdateFog();
     UpdateWind();
@@ -1012,7 +1012,7 @@ void Sky::Update_0063ac70(float afSecondsPassed)
     if ((flags & 0x20) && m_uiSkyFourthValue < g_calendar.GetDaysPassed() ||
         g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
     {
-        bnewPhase = FUN_006368f0(this);
+        bnewPhase = Moon_UpdatePhase(this);
         if (pMasser && bnewPhase && static_cast<Moon*>(pMasser)->eUpdateMoonTexture == Moon::US_NOT_REQUIRED)
             static_cast<Moon*>(pMasser)->eUpdateMoonTexture =
                 static_cast<Moon::UpdateStatus>((g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading() != 0) + 1);
@@ -1031,7 +1031,7 @@ void Sky::Update_0063ac70(float afSecondsPassed)
 
     if (fFlash > 0.0)
         fFlash =
-            1.0 - (g_timeGlobal.GetSection() - SkySoundData) / (originalRuntimeFloatSetting74.Float()->f * 1000.0);
+            1.0 - (g_timeGlobal.GetSection() - SkySoundData) / (fWeatherFlashDuration.Float()->f * 1000.0);
     if (fFlash < 0.0)
         fFlash = 0.0f;
 
@@ -1084,7 +1084,7 @@ struct SkyEx : public Sky
 };
 
 extern AnimIdle g_timeGlobal;
-extern unsigned char DAT_011ccb74;
+extern unsigned char SkySound_ucThunderCount; // src: XBOX_RETAIL_PDB 0x8306cca8 (old: DAT_011ccb74)
 extern bool DAT_011ccd04;
 unsigned int DialogueRandom();
 
@@ -1110,7 +1110,7 @@ void Sky::UpdateSound()
             if (m_pkActiveSoundList->SkySound_IsFlaggedToBeKilled())
             {
                 if (m_pkActiveSoundList->eType == 3)
-                    --DAT_011ccb74;
+                    --SkySound_ucThunderCount;
                 m_pkActiveSoundList->hSound.Release();
                 delete m_pkActiveSoundList;
             }
@@ -1168,7 +1168,7 @@ void Sky::UpdateSound()
             if (m_pkActiveSoundList->eType == 3)
             {
                 if (!m_pkActiveSoundList->hSound.IsPlaying() && m_pkActiveSoundList->SkySound_HandleCheckTime(30) &&
-                    DialogueRandom() % (m_pkActiveSoundList->m_pWeatherObject->GetWeatherDataRaw(10) * DAT_011ccb74) == 0)
+                    DialogueRandom() % (m_pkActiveSoundList->m_pWeatherObject->GetWeatherDataRaw(10) * SkySound_ucThunderCount) == 0)
                 {
                     if ((TESWeather*)m_pkActiveSoundList->m_pWeatherObject == pCurrentWeather)
                     {
@@ -1305,20 +1305,20 @@ int WeatherAccessMethods::TESWeather_GetCloudColor(int iIndex, int a)
 
 namespace fnv_0063e9f0 {
 // Unit-local view of TESSaveLoadGame for 0x0063e9f0 (namespace fnv_0063e9f0): built on the shared TESSaveLoadGame, that code does not compile or does not match.
-class TESSaveLoadGame_0063e9f0
+class TESSaveLoadGame_View18 // src: XBOX_RETAIL_PDB 0x82605c50 (old: TESSaveLoadGame_0063e9f0)
 {
   public:
     void TESSaveLoadGame_SaveGameDataOLD(void*, int);
     void TESSaveLoadGame_SaveNumericID(int*, int);
 };
 
-class SaveManager : public TESSaveLoadGame_0063e9f0
+class SaveManager : public TESSaveLoadGame_View18
 {
   public:
     unsigned char FUN_008df040();
 };
 
-extern SaveManager* DAT_011de45c;
+extern SaveManager* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 
 
 class SkyLegacySaveMethods : public Sky
@@ -1336,35 +1336,35 @@ void SkyLegacySaveMethods::Sky_SaveGame()
     int formID = 0;
     if (pCurrentWeather)
         formID = pCurrentWeather->GetFormID();
-    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&formID, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveNumericID(&formID, 4);
 
     int formID2 = 0;
     if (pLastWeather)
         formID2 = pLastWeather->GetFormID();
-    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&formID2, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveNumericID(&formID2, 4);
 
     int formID3 = 0;
     if (pDefaultWeather)
         formID3 = pDefaultWeather->GetFormID();
-    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&formID3, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveNumericID(&formID3, 4);
 
-    if (DAT_011de45c->FUN_008df040() >= 0x5d)
+    if (pSaveLoadGameOLD->FUN_008df040() >= 0x5d)
     {
         int formID4 = 0;
         if (pOverrideWeather)
             formID4 = pOverrideWeather->GetFormID();
-        DAT_011de45c->TESSaveLoadGame_SaveNumericID(&formID4, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveNumericID(&formID4, 4);
     }
 
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&fCurrentGameHour, 4);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&fLastWeatherUpdate, 4);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&fCurrentWeatherPct, 4);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&eMode, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&fCurrentGameHour, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&fLastWeatherUpdate, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&fCurrentWeatherPct, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&eMode, 4);
 
-    if (DAT_011de45c->FUN_008df040() >= 0x69)
+    if (pSaveLoadGameOLD->FUN_008df040() >= 0x69)
     {
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&flags, 4);
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&m_fValueBeforeSkyTextureManager, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&flags, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&m_fValueBeforeSkyTextureManager, 4);
     }
 }
 }  // namespace fnv_0063e9f0
@@ -1411,7 +1411,7 @@ class ElemC_b9476
   public:
     int unk00;
 };
-class ElemB_b9476
+class NiAVObject_View31 // src: XBOX_RETAIL_PDB 0x82214a80 (old: ElemB_b9476)
 {
   public:
     ElemC_b9476* Resolve();
@@ -1422,9 +1422,9 @@ class ElemA_b9476
     int unk00;
     int Test();
     void Clear(int);
-    ElemB_b9476* Get(int);
+    NiAVObject_View31* Get(int);
 };
-class ResultX_b9476
+class SkyShaderProperty_View3 // src: XBOX_RETAIL_PDB 0x828d5710 (old: ResultX_b9476)
 {
   public:
     void SetFlag(int);
@@ -1454,7 +1454,7 @@ void CloudLayerResetMethods::Clouds_ClearTransTextures()
         if (reinterpret_cast<ElemA_b9476&>(spClouds[i]).Test())
         {
             ElemC_b9476* c = reinterpret_cast<ElemA_b9476&>(spClouds[i]).Get(3)->Resolve();
-            ResultX_b9476* r = (ResultX_b9476*)LookupB9476((void*)&SkyShaderProperty_ms_RTTI, c);
+            SkyShaderProperty_View3* r = (SkyShaderProperty_View3*)LookupB9476((void*)&SkyShaderProperty_ms_RTTI, c);
             if (r)
             {
                 r->SetFlag(0);
@@ -1505,7 +1505,7 @@ struct FogVector
 };
 struct FogNode
 {
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
     const FogVector& NiAVObject_GetWorldTranslate();
 };
 struct FogRoot
@@ -1514,7 +1514,7 @@ struct FogRoot
 };
 struct FogCelestial
 {
-    FogNode* FUN_005585e0();
+    FogNode* NiRenderer_GetSorter();
     FogNode* NiObjectNET_GetControllers();
 };
 struct FogClouds : public Clouds
@@ -1633,10 +1633,10 @@ FogCamera* Main_GetWorldSceneGraph();
 float TESWaterListener_GetWaterHeight();
 unsigned char BGSTerrainManager_IsEnabled();
 float BSMIN(float, float);
-extern FogPlayer* DAT_011dea3c;
-extern FogEnvironment* DAT_011dea10;
+extern FogPlayer* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern FogEnvironment* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 extern float DAT_011ccc60;
-extern Setting DAT_01203144;
+extern Setting BSSceneGraph_fNearDistance; // src: XBOX_RETAIL_PDB 0x83034528 (old: DAT_01203144)
 extern const double DAT_01012070, DAT_01011588, DAT_01012060, DAT_0103a480, DAT_0104ee90;
 extern const float DAT_010317c4;
 // @fnv 0x0063bce0
@@ -1649,14 +1649,14 @@ void Sky::UpdateFog()
     if (TESWaterSystem_GetPlayerUnderwater() || TESWaterListener_GetUnderwater())
     {
         float height = Main_GetWorldSceneGraph()->BSSceneGraph_GetCameraRoot()->NiAVObject_GetWorldTranslate().z;
-        if (water && (TESWaterListener_GetUnderwater() || height < DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetWaterHeight()))
+        if (water && (TESWaterListener_GetUnderwater() || height < crt_pPlayer->FUN_008d6f30()->TESObjectCELL_GetWaterHeight()))
         {
             fFogDistances[0] = water->Animation_GetGlobalTimeMultiplier();
             fFogDistances[1] = water->FUN_00507b20();
             fFogPower = 1.0f;
             float level8 = TESWaterListener_GetWaterHeight();
-            if (height < DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetWaterHeight())
-                level8 = DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetWaterHeight();
+            if (height < crt_pPlayer->FUN_008d6f30()->TESObjectCELL_GetWaterHeight())
+                level8 = crt_pPlayer->FUN_008d6f30()->TESObjectCELL_GetWaterHeight();
             float blend8 = (level8 - height) * DAT_011ccc60;
             if (blend8 > DAT_01012070)
                 blend8 = 1.0f;
@@ -1669,16 +1669,16 @@ void Sky::UpdateFog()
             colors4.weights[1] = blend8;
             colors4.weights[2] = 0.0f;
             colors4.weights[3] = 0.0f;
-            SetColor_0063c690(&SkyColor[1], reinterpret_cast<SkyColorData*>(&colors4), 0.0f);
+            Sky_SetColor(&SkyColor[1], reinterpret_cast<SkyColorData*>(&colors4), 0.0f);
             if (eMode == 3 || eMode == 2)
             {
                 bool hidden = blend8 > DAT_01011588;
                 for (int i = 0; i < static_cast<FogSkyMethods*>(this)->FUN_0055b980()->GetOffset58(); ++i)
-                    static_cast<FogSkyMethods*>(this)->FUN_0055b980()->Clouds_GetLayer(i)->FUN_00450f90(hidden);
-                static_cast<FogSkyMethods*>(this)->BGSSaveFormBuffer_GetForm()->FUN_005585e0()->FUN_00450f90(hidden);
-                static_cast<FogSkyMethods*>(this)->FUN_0045cd60()->FUN_005585e0()->FUN_00450f90(hidden);
-                static_cast<FogSkyMethods*>(this)->FUN_0045cd60()->NiObjectNET_GetControllers()->FUN_00450f90(hidden);
-                reinterpret_cast<FogRoot&>(spRoot).Modelloader_GetReferencedThis()->FUN_00450f90(hidden);
+                    static_cast<FogSkyMethods*>(this)->FUN_0055b980()->Clouds_GetLayer(i)->NiAVObject_SetAppCulled(hidden);
+                static_cast<FogSkyMethods*>(this)->BGSSaveFormBuffer_GetForm()->NiRenderer_GetSorter()->NiAVObject_SetAppCulled(hidden);
+                static_cast<FogSkyMethods*>(this)->FUN_0045cd60()->NiRenderer_GetSorter()->NiAVObject_SetAppCulled(hidden);
+                static_cast<FogSkyMethods*>(this)->FUN_0045cd60()->NiObjectNET_GetControllers()->NiAVObject_SetAppCulled(hidden);
+                reinterpret_cast<FogRoot&>(spRoot).Modelloader_GetReferencedThis()->NiAVObject_SetAppCulled(hidden);
             }
             return;
         }
@@ -1715,17 +1715,17 @@ void Sky::UpdateFog()
                 (1.0f - fCurrentWeatherPct) * (static_cast<WeatherAccessMethods*>(pLastWeather)->TESWeather_GetFogData(4) * day1270 + static_cast<WeatherAccessMethods*>(pLastWeather)->TESWeather_GetFogData(5) * night12);
         }
     }
-    else if (eMode == 1 && DAT_011dea10 && DAT_011dea10->FUN_005f36f0())
+    else if (eMode == 1 && g_tes && g_tes->FUN_005f36f0())
     {
-        float farValue4 = DAT_011dea10->FUN_005f36f0()->TESObjectCELL_GetFogFar();
+        float farValue4 = g_tes->FUN_005f36f0()->TESObjectCELL_GetFogFar();
         if (farValue4 <= DAT_01012060 || farValue4 > DAT_0103a480)
             farValue4 = DAT_010317c4;
-        float nearValue3 = DAT_011dea10->FUN_005f36f0()->TESObjectCELL_GetFogNear();
+        float nearValue3 = g_tes->FUN_005f36f0()->TESObjectCELL_GetFogNear();
         if (nearValue3 <= DAT_01012060 || nearValue3 > farValue4)
             nearValue3 = farValue4 * DAT_0104ee90;
         fFogDistances[0] = nearValue3;
         fFogDistances[1] = farValue4;
-        fFogPower = DAT_011dea10->FUN_005f36f0()->TESObjectCELL_GetFogPower();
+        fFogPower = g_tes->FUN_005f36f0()->TESObjectCELL_GetFogPower();
     }
     else
     {
@@ -1736,7 +1736,7 @@ void Sky::UpdateFog()
     if (!BGSTerrainManager_IsEnabled())
     {
         float farPlane20 = Main_GetWorldSceneGraph()->GetFarPlane();
-        float minimum3 = *DAT_01203144.Setting_Float_00403e20();
+        float minimum3 = *BSSceneGraph_fNearDistance.Setting_Float_2();
         float ratio2 = (fFogDistances[1] - farPlane20) / (fFogDistances[1] - minimum3);
         fFogDistances[0] = fFogDistances[0] - (fFogDistances[0] - minimum3) * ratio2;
         fFogDistances[1] = farPlane20;
@@ -1776,7 +1776,7 @@ struct Texture
 };
 struct Property
 {
-    Texture* FUN_00a59d30();
+    Texture* NiAVObject_GetProperty();
 };
 struct Visible
 {
@@ -1785,8 +1785,8 @@ struct Visible
 struct Cloud
 {
     Property* bhkNiCollisionObject_GetWorldObject(int);
-    Property* FUN_0063d040(int);
-    Visible* FUN_005585e0();
+    Property* BSAudio_GetSynchTime(int);
+    Visible* NiRenderer_GetSorter();
     Visible* NiObjectNET_GetControllers();
 };
 struct Weather : public TESClimate
@@ -1796,22 +1796,22 @@ struct Weather : public TESClimate
     bool TESClimate_UsesMasser();
     bool TESClimate_UsesSecunda();
 };
-extern Setting DAT_011ccc18;
-extern Setting DAT_011ccc54;
-extern Setting DAT_011ccbfc;
-extern Setting DAT_011ccba4;
-extern Setting DAT_011ccc94;
-extern Setting DAT_011cccb8;
-extern Setting DAT_011cccec;
-extern Setting DAT_011ccc7c;
-extern Setting DAT_011ccbcc;
-extern Setting DAT_011ccc64;
-extern Setting DAT_011ccbe8;
+extern Setting iMasserSize; // src: XBOX_RETAIL_PDB 0x83014cbc (old: DAT_011ccc18)
+extern Setting fMasserZOffset; // src: XBOX_RETAIL_PDB 0x83014cb0 (old: DAT_011ccc54)
+extern Setting fMasserSpeed; // src: XBOX_RETAIL_PDB 0x83014ca4 (old: DAT_011ccbfc)
+extern Setting fMasserAngleShadowEarlyFade; // src: XBOX_RETAIL_PDB 0x83014c98 (old: DAT_011ccba4)
+extern Setting fMasserAngleFadeEnd; // src: XBOX_RETAIL_PDB 0x83014c8c (old: DAT_011ccc94)
+extern Setting fMasserAngleFadeStart; // src: XBOX_RETAIL_PDB 0x83014c80 (old: DAT_011cccb8)
+extern Setting iSecundaSize; // src: XBOX_RETAIL_PDB 0x83014d04 (old: DAT_011cccec)
+extern Setting fSecundaZOffset; // src: XBOX_RETAIL_PDB 0x83014cf8 (old: DAT_011ccc7c)
+extern Setting fSecundaSpeed; // src: XBOX_RETAIL_PDB 0x83014cec (old: DAT_011ccbcc)
+extern Setting fSecundaAngleShadowEarlyFade; // src: XBOX_RETAIL_PDB 0x83014ce0 (old: DAT_011ccc64)
+extern Setting fSecundaAngleFadeEnd; // src: XBOX_RETAIL_PDB 0x83014cd4 (old: DAT_011ccbe8)
 extern Setting DAT_011ccb98;
-extern bool DAT_011f941e;
+extern bool BSShaderManager_bHDR; // src: XBOX_RETAIL_PDB 0x83034b89 (old: DAT_011f941e)
 extern char DAT_0102d7c4, DAT_0104eeb8, DAT_0104eeb0, DAT_0104eea8;
 int BSstricmp(const char*, const char*);
-void FUN_00b55840(const char*, int, Pointer*, int, int);
+void BSShaderManager_GetTexture(const char*, int, Pointer*, int, int);
 }  // namespace SkyAssets
 
 // @fnv 0x0063ca20
@@ -1828,7 +1828,7 @@ void Sky::HandleClimateChange()
         if (reinterpret_cast<Cloud*>(pSun) && (eMode == 3 || eMode == 2))
         {
             BSStringT<char> name;
-            Texture* texture = reinterpret_cast<Cloud*>(pSun)->bhkNiCollisionObject_GetWorldObject(3)->FUN_00a59d30();
+            Texture* texture = reinterpret_cast<Cloud*>(pSun)->bhkNiCollisionObject_GetWorldObject(3)->NiAVObject_GetProperty();
             Object* objectSlot0 = 0;
             TESTexture* modelSlot14 = reinterpret_cast<SkyAssets::Weather*>(pCurrentClimate)->TESClimate_GetTexture(0);
             if (modelSlot14 && modelSlot14->GetTextureNameLength())
@@ -1836,17 +1836,17 @@ void Sky::HandleClimateChange()
                 Pointer pointer(0);
                 name = modelSlot14->GetTextureResourcePath();
                 name += modelSlot14->GetTextureResourceName();
-                FUN_00b55840(name.String(), 1, &pointer, 1, 0);
+                BSShaderManager_GetTexture(name.String(), 1, &pointer, 1, 0);
                 objectSlot0 = pointer.Modelloader_GetReferencedThis();
                 if (objectSlot0)
                     texture->SetBaseMap(objectSlot0);
             }
-            reinterpret_cast<Cloud*>(pSun)->FUN_005585e0()->NiAVObject_SetDisplayObject(objectSlot0 != 0);
-            texture = reinterpret_cast<Cloud*>(pSun)->FUN_0063d040(3)->FUN_00a59d30();
+            reinterpret_cast<Cloud*>(pSun)->NiRenderer_GetSorter()->NiAVObject_SetDisplayObject(objectSlot0 != 0);
+            texture = reinterpret_cast<Cloud*>(pSun)->BSAudio_GetSynchTime(3)->NiAVObject_GetProperty();
             modelSlot14 = reinterpret_cast<SkyAssets::Weather*>(pCurrentClimate)->TESClimate_GetTexture(1);
             if (modelSlot14 && modelSlot14->GetTextureNameLength())
             {
-                if (!DAT_011f941e && !BSstricmp(modelSlot14->GetTextureResourceName(), &DAT_0102d7c4))
+                if (!BSShaderManager_bHDR && !BSstricmp(modelSlot14->GetTextureResourceName(), &DAT_0102d7c4))
                     name = &DAT_0104eeb8;
                 else
                 {
@@ -1854,7 +1854,7 @@ void Sky::HandleClimateChange()
                     name += modelSlot14->GetTextureResourceName();
                 }
                 Pointer pointer2(0);
-                FUN_00b55840(name.String(), 1, &pointer2, 1, 0);
+                BSShaderManager_GetTexture(name.String(), 1, &pointer2, 1, 0);
                 objectSlot0 = pointer2.Modelloader_GetReferencedThis();
                 if (objectSlot0)
                     texture->SetBaseMap(objectSlot0);
@@ -1863,9 +1863,9 @@ void Sky::HandleClimateChange()
         }
         if (reinterpret_cast<SkyAssets::Weather*>(pCurrentClimate)->TESClimate_UsesMasser() && !reinterpret_cast<Moon*&>(pMasser))
         {
-            reinterpret_cast<Moon*&>(pMasser) = new Moon(&DAT_0104eeb0, *DAT_011cccb8.Setting_Float_00403e20(), *DAT_011ccc94.Setting_Float_00403e20(),
-                                *DAT_011ccba4.Setting_Float_00403e20(), *DAT_011ccbfc.Setting_Float_00403e20(),
-                                *DAT_011ccc54.Setting_Float_00403e20(), *DAT_011ccc18.Setting_Int());
+            reinterpret_cast<Moon*&>(pMasser) = new Moon(&DAT_0104eeb0, *fMasserAngleFadeStart.Setting_Float_2(), *fMasserAngleFadeEnd.Setting_Float_2(),
+                                *fMasserAngleShadowEarlyFade.Setting_Float_2(), *fMasserSpeed.Setting_Float_2(),
+                                *fMasserZOffset.Setting_Float_2(), *iMasserSize.Setting_Int());
             reinterpret_cast<Moon*&>(pMasser)->Initialize(reinterpret_cast<NiNode*>(reinterpret_cast<ScenePointer&>(spMoonsRoot).Modelloader_GetReferencedThis()), &DAT_0104eeb0);
         }
         else if (!reinterpret_cast<SkyAssets::Weather*>(pCurrentClimate)->TESClimate_UsesMasser())
@@ -1875,9 +1875,9 @@ void Sky::HandleClimateChange()
         }
         if (reinterpret_cast<SkyAssets::Weather*>(pCurrentClimate)->TESClimate_UsesSecunda() && !reinterpret_cast<Moon*&>(pSecunda))
         {
-            reinterpret_cast<Moon*&>(pSecunda) = new Moon(&DAT_0104eea8, *DAT_011ccb98.Setting_Float_00403e20(), *DAT_011ccbe8.Setting_Float_00403e20(),
-                                *DAT_011ccc64.Setting_Float_00403e20(), *DAT_011ccbcc.Setting_Float_00403e20(),
-                                *DAT_011ccc7c.Setting_Float_00403e20(), *DAT_011cccec.Setting_Int());
+            reinterpret_cast<Moon*&>(pSecunda) = new Moon(&DAT_0104eea8, *DAT_011ccb98.Setting_Float_2(), *fSecundaAngleFadeEnd.Setting_Float_2(),
+                                *fSecundaAngleShadowEarlyFade.Setting_Float_2(), *fSecundaSpeed.Setting_Float_2(),
+                                *fSecundaZOffset.Setting_Float_2(), *iSecundaSize.Setting_Int());
             reinterpret_cast<Moon*&>(pSecunda)->Initialize(reinterpret_cast<NiNode*>(reinterpret_cast<ScenePointer&>(spMoonsRoot).Modelloader_GetReferencedThis()), &DAT_0104eea8);
         }
         else if (!reinterpret_cast<SkyAssets::Weather*>(pCurrentClimate)->TESClimate_UsesSecunda())
@@ -1894,14 +1894,14 @@ void Sky::HandleClimateChange()
 
 
 bool Interface_IsInMenuMode();
-bool FUN_00705ea0();
+bool Interface_IsInGameLoadingMenuOpen();
 BSAudio* BSAudio_QInstance();
 
 struct std
 {
     static float __cdecl abs(float afValue);
 };
-struct FUN_0063e0d0_shell
+struct SkySound_View4 // src: XBOX_RETAIL_PDB 0x824411c8 (old: FUN_0063e0d0_shell)
 {
     char pad[0x10];
     int iState;
@@ -1912,9 +1912,9 @@ struct FUN_0063e0d0_shell
 // pdb: SkySound::Play | Sky.obj | retail, upstream name already matches, high
 // pdb params: afVol
 // pdb locals: uiID, tmpHandle
-void FUN_0063e0d0_shell::SkySound_Play(float afVol)
+void SkySound_View4::SkySound_Play(float afVol)
 {
-    if (!Interface_IsInMenuMode() && !FUN_00705ea0())
+    if (!Interface_IsInMenuMode() && !Interface_IsInGameLoadingMenuOpen())
     {
         if (!((BSSoundHandle*)this)->IsValid())
         {
@@ -1943,18 +1943,18 @@ class Property139
   public:
     void SetBaseMap(Texture139*);
 };
-class Node139
+class NiAVObject_View14 // src: XBOX_DEBUG_PDB 0x8282b740 (old: Node139)
 {
   public:
-    Property139* FUN_00a59d30(unsigned int);
+    Property139* NiAVObject_GetProperty(unsigned int);
     void NiAVObject_SetDisplayObject(bool);
 };
 // The shared Sun layout is sufficient; retain these undeclared accessors as
 // free ECX helpers rather than another local copy of the class.
-Node139* __fastcall SunFirstObject(Sun*);
-Node139* __fastcall SunSecondObject(Sun*);
-Node139* __fastcall SunThirdObject(Sun*);
-Node139* __fastcall SunFourthObject(Sun*);
+NiAVObject_View14* __fastcall SunFirstObject(Sun*);
+NiAVObject_View14* __fastcall SunSecondObject(Sun*);
+NiAVObject_View14* __fastcall SunThirdObject(Sun*);
+NiAVObject_View14* __fastcall SunFourthObject(Sun*);
 // 0x0063cfa0 returns a sun TESTexture; 0x0048cee0/0x00408da0 read its name length/text.
 class Climate139 : public TESClimate
 {
@@ -1962,10 +1962,10 @@ class Climate139 : public TESClimate
     TESTexture* TESClimate_GetTexture(int);
     const char* TESClimate_GetNightSkyModel();
 };
-int __cdecl FUN_00456a20(const char*, char*, unsigned int, unsigned int);
-void __cdecl FUN_00b55840(const char*, bool, NiPointer<Texture139>&, bool, bool);
+int __cdecl FileFinder_Exist(const char*, char*, unsigned int, unsigned int);
+void __cdecl BSShaderManager_GetTexture(const char*, bool, NiPointer<Texture139>&, bool, bool);
 int __cdecl BSstricmp(const char*, const char*);
-extern unsigned char DAT_011f941e;
+extern unsigned char BSShaderManager_bHDR; // src: XBOX_RETAIL_PDB 0x83034b89 (old: DAT_011f941e)
 struct SkyTextureRefreshMethods : public Sky
 {
     void Sky_ReloadAllTextures();
@@ -1988,11 +1988,11 @@ void SkyTextureRefreshMethods::Sky_ReloadAllTextures()
                 BSStringT<char> path;
                 path.PrintfString("%s%s", pCurrentWeather->GetCloudTexture(i)->GetTextureResourcePath(),
                              pCurrentWeather->GetCloudTexture(i)->GetTextureResourceName());
-                if (FUN_00456a20(path.String(), 0, 0, -1) && reinterpret_cast<Node139*>(static_cast<CloudGeometryMethods*>(pClouds)->Clouds_GetLayer(i))->FUN_00a59d30(5))
+                if (FileFinder_Exist(path.String(), 0, 0, -1) && reinterpret_cast<NiAVObject_View14*>(static_cast<CloudGeometryMethods*>(pClouds)->Clouds_GetLayer(i))->NiAVObject_GetProperty(5))
                 {
                     NiPointer<Texture139> texture(0);
-                    FUN_00b55840(path.String(), true, texture, true, false);
-                    reinterpret_cast<Node139*>(static_cast<CloudGeometryMethods*>(pClouds)->Clouds_GetLayer(i))->FUN_00a59d30(3)->SetBaseMap(texture);
+                    BSShaderManager_GetTexture(path.String(), true, texture, true, false);
+                    reinterpret_cast<NiAVObject_View14*>(static_cast<CloudGeometryMethods*>(pClouds)->Clouds_GetLayer(i))->NiAVObject_GetProperty(3)->SetBaseMap(texture);
                 }
             }
         }
@@ -2001,7 +2001,7 @@ void SkyTextureRefreshMethods::Sky_ReloadAllTextures()
     {
         Property139* ptr = reinterpret_cast<Property139*>(static_cast<Moon*>(pMasser)->spShadowMesh->GetProperty(3));
         NiPointer<Texture139> prop(0);
-        FUN_00b55840("Textures\\Sky\\MoonShadow.dds", true, prop, true, false);
+        BSShaderManager_GetTexture("Textures\\Sky\\MoonShadow.dds", true, prop, true, false);
         Texture139* tex = prop;
         if (tex)
             ptr->SetBaseMap(tex);
@@ -2012,7 +2012,7 @@ void SkyTextureRefreshMethods::Sky_ReloadAllTextures()
     {
         Property139* ptr = reinterpret_cast<Property139*>(static_cast<Moon*>(pSecunda)->spShadowMesh->GetProperty(3));
         NiPointer<Texture139> prop(0);
-        FUN_00b55840("Textures\\Sky\\MoonShadow.dds", true, prop, true, false);
+        BSShaderManager_GetTexture("Textures\\Sky\\MoonShadow.dds", true, prop, true, false);
         Texture139* tex = prop;
         if (tex)
             ptr->SetBaseMap(tex);
@@ -2022,7 +2022,7 @@ void SkyTextureRefreshMethods::Sky_ReloadAllTextures()
     if (pSun && pCurrentClimate)
     {
         BSStringT<char> path;
-        Property139* ptr = SunFirstObject((Sun*)pSun)->FUN_00a59d30(3);
+        Property139* ptr = SunFirstObject((Sun*)pSun)->NiAVObject_GetProperty(3);
         Texture139* tex = 0;
         NiPointer<Texture139> prop(0);
         TESTexture* model = ((Climate139*)pCurrentClimate)->TESClimate_GetTexture(0);
@@ -2030,17 +2030,17 @@ void SkyTextureRefreshMethods::Sky_ReloadAllTextures()
         {
             path = model->GetTextureResourcePath();
             path += model->GetTextureResourceName();
-            FUN_00b55840(path.String(), true, prop, true, false);
+            BSShaderManager_GetTexture(path.String(), true, prop, true, false);
             tex = prop;
             if (tex)
                 ptr->SetBaseMap(tex);
         }
         SunSecondObject((Sun*)pSun)->NiAVObject_SetDisplayObject(tex != 0);
-        ptr = SunThirdObject((Sun*)pSun)->FUN_00a59d30(3);
+        ptr = SunThirdObject((Sun*)pSun)->NiAVObject_GetProperty(3);
         model = ((Climate139*)pCurrentClimate)->TESClimate_GetTexture(0);
         if (model && model->GetTextureNameLength())
         {
-            if (!DAT_011f941e && !BSstricmp(model->GetTextureResourceName(), "Sky\\SunGlare.dds"))
+            if (!BSShaderManager_bHDR && !BSstricmp(model->GetTextureResourceName(), "Sky\\SunGlare.dds"))
                 path = "Textures\\Sky\\SunGlareNonHDR.dds";
             else
             {
@@ -2048,7 +2048,7 @@ void SkyTextureRefreshMethods::Sky_ReloadAllTextures()
                 path += model->GetTextureResourceName();
             }
             NiPointer<Texture139> glare(0);
-            FUN_00b55840(path.String(), true, glare, true, false);
+            BSShaderManager_GetTexture(path.String(), true, glare, true, false);
             tex = glare;
             if (tex)
                 ptr->SetBaseMap(tex);
@@ -2061,22 +2061,22 @@ void SkyTextureRefreshMethods::Sky_ReloadAllTextures()
 
 namespace fnv_0063ef20 {
 
-struct GlobalObject_00633c90
+struct NiPointer_View // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: GlobalObject_00633c90)
 {
-    GlobalObject_00633c90(int v);
-    ~GlobalObject_00633c90();
+    NiPointer_View(int v);
+    ~NiPointer_View();
     int m_ptr;
 };
 
 struct ListX
 {
-    void BSSimpleList_NiPointer_bhkAction_AddHead(const GlobalObject_00633c90&);
+    void BSSimpleList_NiPointer_bhkAction_AddHead(const NiPointer_View&);
 };
 struct TESX
 {
     ListX* FUN_0043b5d0();
 };
-extern TESX* DAT_011dea10;
+extern TESX* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 
 struct WeatherSub
 {
@@ -2092,10 +2092,10 @@ extern char DAT_0104ee38;
 }  // namespace fnv_0063ef20
 
 // @fnv 0x0063ef20
-// src: XBOX_PDB 0x0063ef20
+// src: XBOX_RETAIL_PDB 0x82444220 (was XBOX_PDB)
 // pdb: Sky::UpdateHDRValues | Sky.obj | retail, call graph, high
 // pdb locals: buseTime2, etime1, pmod, fsunsetend, fsunrisebegin, fsunriseend, fblendAmount, etime2, fsunsetbegin, fsunrisehalfduration, fsunrisefull, fmorningduration, fafternoonduration, fsunsethalfduration, fsunsetfull
-void Sky::UpdateHDRValues_0063ef20()
+void Sky::Sky_UpdateHDRValues()
 {
     using namespace fnv_0063ef20;
     float tmp;
@@ -2119,12 +2119,12 @@ void Sky::UpdateHDRValues_0063ef20()
             {
                 m_pFirstImageSpaceModifierInstance = reinterpret_cast<ImageSpaceModifierInstanceForm*>(new ImageSpaceModifierInstanceDOF);
                 m_pLastWeatherImageSpaceModifier = reinterpret_cast<ImageSpaceModifierInstanceForm*>(new ImageSpaceModifierInstanceDOF);
-                fnv_0063ef20::DAT_011dea10->FUN_0043b5d0()->BSSimpleList_NiPointer_bhkAction_AddHead((int)m_pLastWeatherImageSpaceModifier);
-                fnv_0063ef20::DAT_011dea10->FUN_0043b5d0()->BSSimpleList_NiPointer_bhkAction_AddHead((int)m_pFirstImageSpaceModifierInstance);
+                fnv_0063ef20::g_tes->FUN_0043b5d0()->BSSimpleList_NiPointer_bhkAction_AddHead((int)m_pLastWeatherImageSpaceModifier);
+                fnv_0063ef20::g_tes->FUN_0043b5d0()->BSSimpleList_NiPointer_bhkAction_AddHead((int)m_pFirstImageSpaceModifierInstance);
                 m_pSecondImageSpaceModifierInstance = reinterpret_cast<ImageSpaceModifierInstanceForm*>(new ImageSpaceModifierInstanceDOF);
                 m_pLastWeatherImageSpaceModifier2 = reinterpret_cast<ImageSpaceModifierInstanceForm*>(new ImageSpaceModifierInstanceDOF);
-                fnv_0063ef20::DAT_011dea10->FUN_0043b5d0()->BSSimpleList_NiPointer_bhkAction_AddHead((int)m_pLastWeatherImageSpaceModifier2);
-                fnv_0063ef20::DAT_011dea10->FUN_0043b5d0()->BSSimpleList_NiPointer_bhkAction_AddHead((int)m_pSecondImageSpaceModifierInstance);
+                fnv_0063ef20::g_tes->FUN_0043b5d0()->BSSimpleList_NiPointer_bhkAction_AddHead((int)m_pLastWeatherImageSpaceModifier2);
+                fnv_0063ef20::g_tes->FUN_0043b5d0()->BSSimpleList_NiPointer_bhkAction_AddHead((int)m_pSecondImageSpaceModifierInstance);
                 ((ImageSpaceModifierInstanceDOF*)m_pFirstImageSpaceModifierInstance)->ImageSpaceModifierInstance_SetPermanent(true);
                 ((ImageSpaceModifierInstanceDOF*)m_pLastWeatherImageSpaceModifier)->ImageSpaceModifierInstance_SetPermanent(true);
                 ((ImageSpaceModifierInstanceDOF*)m_pSecondImageSpaceModifierInstance)->ImageSpaceModifierInstance_SetPermanent(true);
@@ -2292,8 +2292,8 @@ void Sky::UpdateHDRValues_0063ef20()
 }
 
 
-extern Setting g_011ccb8c;
-extern unsigned char DAT_011ccb74;
+extern Setting bPrecipitation; // src: XBOX_RETAIL_PDB 0x83014d7c (old: g_011ccb8c)
+extern unsigned char SkySound_ucThunderCount; // src: XBOX_RETAIL_PDB 0x8306cca8 (old: DAT_011ccb74)
 
 BSAudio* __cdecl BSAudio_QInstance();
 
@@ -2347,7 +2347,7 @@ void SkySoundCreationMethods::Sky_ActivateWeatherSounds(ParamObj* apWeather)
     {
         BSSoundHandle sound;
         int flags7;
-        if (*g_011ccb8c.Bool() || pItem_2->m04 != 1)
+        if (*bPrecipitation.Bool() || pItem_2->m04 != 1)
         {
             flags7 = 0x21;
             if (pItem_2->m04 != 3)
@@ -2365,7 +2365,7 @@ void SkySoundCreationMethods::Sky_ActivateWeatherSounds(ParamObj* apWeather)
         {
             reinterpret_cast<NodeList*&>(pSkySoundList)->AddHead(new NodeObj(sound, apWeather, pItem_2->m04, pItem_2->m00));
             if (pItem_2->m04 == 3)
-                DAT_011ccb74++;
+                SkySound_ucThunderCount++;
         }
         else
         {
@@ -2522,11 +2522,11 @@ void __cdecl BSClamp_float(float* p, float lo, float hi);
 
 
 // @fnv 0x0063c690
-// src: XBOX_PDB 0x0063c690
+// src: XBOX_RETAIL_PDB 0x82441ab0 (was XBOX_PDB)
 // pdb: Sky::SetColor | Sky.obj | retail, call graph (shared callers), medium
 // pdb params: aColor, apColorBlend, afAddFlash
 // pdb locals: fComponent, i
-void Sky::SetColor_0063c690(NiColor* apOutRgb, SkyColorData* pSkyColorData, float t)
+void Sky::Sky_SetColor(NiColor* apOutRgb, SkyColorData* pSkyColorData, float t)
 {
     float r = 0.0f;
     for (int i = 0; i < 4; i++)
@@ -2559,7 +2559,7 @@ void Sky::SetColor_0063c690(NiColor* apOutRgb, SkyColorData* pSkyColorData, floa
 class WeatherRegion
 {
   public:
-    void FUN_004f1050();
+    void TESRegion_UpdateWeather();
 };
 
 class WeatherDataHandler : public TESDataHandler
@@ -2575,17 +2575,17 @@ class WeatherCell
 };
 
 extern PlayerCharacter* g_thePlayer;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting71;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting72;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting73;
+extern SettingT<GameSettingCollection> fWeatherTransMax; // src: XBOX_RETAIL_PDB 0x83014d10 (old: originalRuntimeFloatSetting71)
+extern SettingT<GameSettingCollection> fWeatherTransMin; // src: XBOX_RETAIL_PDB 0x83014d1c (old: originalRuntimeFloatSetting72)
+extern SettingT<GameSettingCollection> fWeatherTransAccel; // src: XBOX_RETAIL_PDB 0x83014d28 (old: originalRuntimeFloatSetting73)
 TESForm* TESForm_GetFormByNumericID(unsigned int);
 
 // Selects the current weather from the climate, cell or override, updates transition state and fade, and refreshes HDR values.
 // @fnv 0x0063d1d0
-// src: XBOX_PDB 0x0063d1d0
+// src: XBOX_RETAIL_PDB 0x82444c00 (was XBOX_PDB)
 // pdb: Sky::UpdateWeather | Sky.obj | retail, object-file run extension, high
 // pdb locals: bloadNewWeather, pNewWeather, pRegionList, pPlayerRegion
-void Sky::UpdateWeather_0063d1d0()
+void Sky::Sky_UpdateWeather()
 {
     if (!pCurrentClimate)
         return;
@@ -2600,7 +2600,7 @@ void Sky::UpdateWeather_0063d1d0()
         BSSimpleList<TESRegion*>* region = g_dataHandler->TESDataHandler_GetRegionList();
         while (region && region->GetItem())
         {
-            ((WeatherRegion*)region->GetItem())->FUN_004f1050();
+            ((WeatherRegion*)region->GetItem())->TESRegion_UpdateWeather();
             region = region->GetNext();
         }
     }
@@ -2653,10 +2653,10 @@ void Sky::UpdateWeather_0063d1d0()
         fCurrentWeatherPct =
             (fCurrentGameHour + (fCurrentGameHour < fLastWeatherUpdate ? 24 : 0) - fLastWeatherUpdate) /
             pCurrentWeather
-                ->GetWeatherData(3, *originalRuntimeFloatSetting71.Float(), *originalRuntimeFloatSetting72.Float());
+                ->GetWeatherData(3, *fWeatherTransMax.Float(), *fWeatherTransMin.Float());
     }
     if (flags & 8)
-        fCurrentWeatherPct = (fCurrentWeatherPct - m_fValueBeforeSkyTextureManager) * (1.0 + *originalRuntimeFloatSetting73.Float()) + m_fValueBeforeSkyTextureManager;
+        fCurrentWeatherPct = (fCurrentWeatherPct - m_fValueBeforeSkyTextureManager) * (1.0 + *fWeatherTransAccel.Float()) + m_fValueBeforeSkyTextureManager;
     if (fCurrentWeatherPct > 1.0)
     {
         pLastWeather = 0;
@@ -2668,10 +2668,10 @@ void Sky::UpdateWeather_0063d1d0()
 
 namespace fnv_0063a630 {
 
-extern Setting g_011ccb8c;
+extern Setting bPrecipitation; // src: XBOX_RETAIL_PDB 0x83014d7c (old: g_011ccb8c)
 extern unsigned char DAT_011f426c;
-extern bool DAT_011F941E;
-extern float DAT_011ad87c, DAT_011ad880;
+extern bool BSShaderManager_bHDR_View; // src: XBOX_RETAIL_PDB 0x83034b89 (old: DAT_011F941E)
+extern float SkyShader_pLUMRamp, DAT_011ad880; // src: XBOX_RETAIL_PDB 0x830350c8 (old: DAT_011ad87c)
 // These two out-of-line flag setters are not declared by include/NiNode.h.
 // Extend its API here without repeating the scene-node layout or virtual table.
 // The allocation overloads retain sized exception cleanup: the inherited
@@ -2704,7 +2704,7 @@ class PrecipitationSetupMethods : public Precipitation
 {
 public:
     PrecipitationSetupMethods();
-    void FUN_00636bb0();
+    void Precipitation_Initialize();
 };
 
 
@@ -2764,9 +2764,9 @@ void SkyInitializationMethods::Sky_Initialize(NiNode* apRoot, int apFog)
         // The shared DestroyIfFlagged entry occupies the scalar-deleting slot.
         // A delete expression retains the original null check and call sequence.
         delete reinterpret_cast<SkyObject*>(pPrecip);
-    if (*g_011ccb8c.Bool())
+    if (*bPrecipitation.Bool())
     {
-        static_cast<PrecipitationSetupMethods*>(pPrecip = new PrecipitationSetupMethods)->FUN_00636bb0();
+        static_cast<PrecipitationSetupMethods*>(pPrecip = new PrecipitationSetupMethods)->Precipitation_Initialize();
     }
     else
         pPrecip = 0;
@@ -2783,9 +2783,9 @@ void SkyInitializationMethods::Sky_Initialize(NiNode* apRoot, int apFog)
         reinterpret_cast<NiPointer<NiNode>&>(spRoot)->NiAVObject_AttachProperty((NiAlphaProperty*)alpha);
         alpha = 0;
     }
-    if (DAT_011F941E)
+    if (BSShaderManager_bHDR_View)
     {
-        DAT_011ad87c = 1.0f;
+        SkyShader_pLUMRamp = 1.0f;
         DAT_011ad880 = 1.0f;
     }
     reinterpret_cast<NiPointer<NiNode>&>(spRoot)->UpdateProperties();
@@ -2807,13 +2807,14 @@ struct FUN_0063bb70_result
 
 struct SkyCloudColorQueryMethods : public Sky
 {
-    void QueryTwoSources(FUN_0063bb70_result* result, WeatherAccessMethods* first, WeatherAccessMethods* second, int value,
+    void Sky_FillCloudColorBlendColors(FUN_0063bb70_result* result, WeatherAccessMethods* first, WeatherAccessMethods* second, int value,
                          FUN_0063bb70_value* source1, FUN_0063bb70_value* source2);
 };
 
 // Calls the first object with both source values and optionally the second, then fills zero results from corresponding second-object results.
 // @fnv 0x0063bb70
-void SkyCloudColorQueryMethods::QueryTwoSources(FUN_0063bb70_result* result, WeatherAccessMethods* first,
+// src: XBOX_RETAIL_PDB 0x82440f98
+void SkyCloudColorQueryMethods::Sky_FillCloudColorBlendColors(FUN_0063bb70_result* result, WeatherAccessMethods* first,
                                          WeatherAccessMethods* second, int value, FUN_0063bb70_value* source1,
                                          FUN_0063bb70_value* source2)
 {

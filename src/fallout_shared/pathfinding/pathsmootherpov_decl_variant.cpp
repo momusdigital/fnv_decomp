@@ -81,7 +81,7 @@ bool PathSmootherPOVSearch::DoubleCheckArcAgainstNavMesh(const NavMeshEdgePoint&
 {
     float firstRadius1 = aArc.Direction == ANGLE_DIRECTION_AD_CCW ? aSphere.fRadius - pRequest->GetFloatAtOffset68() * 0.9f
                                                  : aSphere.fRadius + pRequest->GetFloatAtOffset68() * 0.9f;
-    NiPoint3 firstDirection0 = aArc.Start.MakePointOnCircle(firstRadius1);
+    NiPoint3 firstDirection0 = aArc.Start.AngleSinCos_ComputePoint3(firstRadius1);
     NavMeshEdgePoint firstLocation6;
     Sphere firstSphere2(aSphere.Center, firstRadius1);
     float cost13 = 0.0f;
@@ -93,7 +93,7 @@ bool PathSmootherPOVSearch::DoubleCheckArcAgainstNavMesh(const NavMeshEdgePoint&
 
     float secondRadius1 = aArc.Direction == ANGLE_DIRECTION_AD_CCW ? aSphere.fRadius + pRequest->GetFloatAtOffset68() * 0.9f
                                                   : aSphere.fRadius - pRequest->GetFloatAtOffset68() * 0.9f;
-    NiPoint3 secondDirection2 = aArc.Start.MakePointOnCircle(secondRadius1);
+    NiPoint3 secondDirection2 = aArc.Start.AngleSinCos_ComputePoint3(secondRadius1);
     NavMeshEdgePoint secondLocation2;
     Sphere secondSphere12(aSphere.Center, secondRadius1);
     if (!CheckSegmentAgainstNavMesh(aEntryLocation, aSphere.Center + secondDirection2, secondLocation2, cost13))

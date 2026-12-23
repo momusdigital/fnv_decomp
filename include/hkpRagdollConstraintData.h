@@ -43,7 +43,7 @@ public:
     void vf09(int* pUnused, int* pOut);
     int vf10(int iFirst);
     void vf11(int iFirst, int iBuffer, int iLength);
-    void vf12(int iFirst, int iSecond);
+    void SetMapName(int iFirst, int iSecond);
     void vf13(unsigned char* sOutput);
     void vf14(int iFirst);
     char* vf15(int iIndex);
@@ -54,7 +54,7 @@ public:
                         const hkVector4& kTwistAxisA, const hkVector4& kTwistAxisB);
     void setInWorldSpace(const hkTransform& kBodyATransform, const hkTransform& kBodyBTransform,
                          const hkVector4& kPivot, const hkVector4& kTwistAxisW, const hkVector4& kPlaneAxisW);
-    hkBool isValid_00cdf090() const;
+    hkBool isValid() const;
     void getConstraintFrameA(hkRotation* pOut);
     void getConstraintFrameB(hkRotation* pOut);
     void setPlaneAngularLimit(float fStart, float fEnd);

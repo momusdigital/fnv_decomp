@@ -188,7 +188,7 @@ __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& b)
     m_vComponents = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-struct FUN_00daad40_solver
+struct hkpGsk_View3 // src: XBOX_RETAIL_PDB 0x82aa3e08 (old: FUN_00daad40_solver)
 {
     void hkpGsk_getClosestFeature(const hkpConvexShape* pkShapeA, const hkpConvexShape* pkShapeB,
                       const hkTransform& kAtB, hkVector4& kPointOut);
@@ -209,7 +209,7 @@ void __cdecl hkpGskBaseAgent::ComputeClosestPoint(const hkpCdBody& kBodyA, const
     kAtB.hkTransform_setMulInverseMul(*(const hkTransform*)kBodyA.m_motion, *(const hkTransform*)kBodyB.m_motion);
 
     hkVector4 kNormal;
-    ((FUN_00daad40_solver*)&gsk)->hkpGsk_getClosestFeature(pkShapeA, pkShapeB, kAtB, kNormal);
+    ((hkpGsk_View3*)&gsk)->hkpGsk_getClosestFeature(pkShapeA, pkShapeB, kAtB, kNormal);
 
     separatingNormalOut._setMul3(*(const hkMatrix3*)kBodyA.m_motion, kNormal);
     separatingNormalOut.w = kNormal.w - pkShapeA->m_radius - pkShapeB->m_radius;
@@ -500,7 +500,7 @@ static inline void GskTimer(const char* name)
     }
 }
 
-struct S_00dac2b0_Cache
+struct hkpGskCache_View2 // src: XBOX_RETAIL_PDB 0x82aa8eb8 (old: S_00dac2b0_Cache)
 {
     unsigned short id0, id1, id2, id3;
     unsigned char dimA, dimB, dims;
@@ -508,7 +508,7 @@ struct S_00dac2b0_Cache
     void hkpGskCache_init(const hkpConvexShape* shapeA, const hkpConvexShape* shapeB, const hkTransform* aTb);
 };
 
-struct __declspec(align(16)) S_00dac2b0_Gsk
+struct __declspec(align(16)) hkpGsk_View4 // src: XBOX_RETAIL_PDB 0x82aa3e08 (old: S_00dac2b0_Gsk)
 {
     int m_ucDimensionA;
     int m_ucDimensionB;
@@ -540,7 +540,7 @@ void __cdecl hkpGskBaseAgent::m_pVirtualFunction1(const hkpCdBody& bodyA, const 
     hkTransform aTb;
     aTb.hkTransform_setMulInverseMul(bodyA.m_motion, bodyB.m_motion);
 
-    S_00dac2b0_Cache cache;
+    hkpGskCache_View2 cache;
     if (shapeB->getType() == HK_SHAPE_TRIANGLE)
     {
         cache.hkpGskCache_initTriangle(shapeA, shapeB, &aTb);
@@ -550,7 +550,7 @@ void __cdecl hkpGskBaseAgent::m_pVirtualFunction1(const hkpCdBody& bodyA, const 
         cache.hkpGskCache_init(shapeA, shapeB, &aTb);
     }
 
-    S_00dac2b0_Gsk gsk;
+    hkpGsk_View4 gsk;
     gsk.m_ucDimensionA = cache.dimA;
     gsk.m_ucDimensionB = cache.dimB;
     gsk.m_maxA = cache.dims & 0xf;
@@ -664,7 +664,7 @@ struct S_00dac0b0_PackedCache
     unsigned char m_flags;
 };
 
-struct S_00dac0b0_Gsk
+struct hkpGsk_View // src: XBOX_RETAIL_PDB 0x82aa2788 (old: S_00dac0b0_Gsk)
 {
     int m_ucDimensionA;
     int m_ucDimensionB;
@@ -714,7 +714,7 @@ void hkpGskBaseAgent::getPenetrations(const hkpCdBody& bodyA, const hkpCdBody& b
 
     const hkpConvexShape* shapeA = (const hkpConvexShape*)bodyA.m_shape;
     const hkpConvexShape* shapeB = (const hkpConvexShape*)bodyB.m_shape;
-    S_00dac0b0_Gsk gsk;
+    hkpGsk_View gsk;
     gsk.aTb.hkTransform_setMulInverseMul(bodyA.m_motion, bodyB.m_motion);
 
     S_00dac0b0_PackedCache* c = (S_00dac0b0_PackedCache*)m_cache;

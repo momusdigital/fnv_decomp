@@ -10,8 +10,8 @@ void __fastcall CallWithValueSource(void* self, int, int, int);
 void __fastcall hkBvTreeAgent3_calcStatistics(void* entry, int, int, int);
 void __fastcall Object__hkAgent1nMachine_WarpTime_Thunk(void* self, int, int, int);
 // @fnv 0x00d2d9d0
-// src: GUESS 0x00d2d9d0 (confidence: low)
-void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject)
+// src: XBOX_RETAIL_PDB 0x82a15250
+void hkBvTreeAgent3_initAgentFunc(void* pObject)
 {
     *(void**)pObject = (void*)&InitAndReturnTail;
     *(void**)((char*)pObject + 0x2c) = (void*)&hkBvTreeAgent3_process;
@@ -46,8 +46,8 @@ struct Hkpbvtreeagent3InterfaceView
     virtual void f4();
 };
 // @fnv 0x00d2d4b0
-// src: GUESS 0x00d2d4b0 (confidence: low)
-void Hkpbvtreeagent3_ForwardCall_00d2d4b0(Hkpbvtreeagent3InterfaceView** a)
+// src: XBOX_RETAIL_PDB 0x82a14cc0
+void hkBvTreeAgent3_getShapeContainerFrom(Hkpbvtreeagent3InterfaceView** a)
 {
     (*a)->f4();
 }
@@ -195,7 +195,7 @@ struct Agent
 };
 
 extern "C" void __cdecl hkpAgentMachineUtil_calc1nStatistics(int, int, void*);
-extern "C" void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(int, int);
+extern "C" void __cdecl hkAgent1nMachine_InvalidateTim(int, int);
 
 // Calls p->f6 with the type name hkBvTreeAgent3, then FUN_00d97250 with a2, a3 and p, then p->f7().
 // @fnv 0x00d2d430
@@ -212,7 +212,7 @@ void __cdecl hkBvTreeAgent3_calcStatistics(int entry, int agentData, int input, 
 // src: GUESS 0x00d2d460 (confidence: low)
 void __cdecl Object_ForwardCall_00d2d460(int a, int b, int c)
 {
-    hkpAgent1nSector_ProcessEntries_00da3510(b, c);
+    hkAgent1nMachine_InvalidateTim(b, c);
 }
 
 extern "C" void _ReadWriteBarrier(void);
@@ -238,7 +238,7 @@ struct S00d2d890_Buf
     int unk08;
     char* end;
 };
-struct __declspec(align(16)) S00d2d890_Local
+struct __declspec(align(16)) hkTransform_View8 // src: XBOX_RETAIL_PDB 0x829874e0 (old: S00d2d890_Local)
 {
     int b00;
     int b01;
@@ -256,7 +256,7 @@ struct __declspec(align(16)) S00d2d890_Local
     int b0d;
     int b0e;
     int b0f;
-    S00d2d890_Local()
+    hkTransform_View8()
     {}
     void hkTransform_setInverse(void* t);
 };
@@ -405,8 +405,8 @@ struct S00d2d890_Obj
     int unk0c;
 };
 char** hkMemoryRouter_getInstance();
-int hkBvTreeAgent3_calcAabbAndQueryTree(int a, int b, S00d2d890_Local* l, void* c, int d, int e, char* f, int g);
-int Hkpbvtreeagent3_ForwardCall_00d2d4b0(int a, S00d2d890_Hits* h);
+int hkBvTreeAgent3_calcAabbAndQueryTree(int a, int b, hkTransform_View8* l, void* c, int d, int e, char* f, int g);
+int hkBvTreeAgent3_getShapeContainerFrom(int a, S00d2d890_Hits* h);
 int hkAgent1nMachine_Process(int a, void* b, int c, char* d, int e);
 
 // Takes 0x4000 bytes from an arena, calls FUN_00d2d4f0, FUN_00d2d4b0 and FUN_00da4aa0 between timing markers, restores the arena and returns child + 0x10.
@@ -432,7 +432,7 @@ char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, in
     char** arena = hkMemoryRouter_getInstance();
     char* mark = *arena;
     *arena = mark + 0x4000;
-    S00d2d890_Local loc;
+    hkTransform_View8 loc;
     loc.hkTransform_setInverse(input + 0x20);
     S00d2d890_Hits hits;
     int c = *(int*)(input + 0xc);
@@ -440,7 +440,7 @@ char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, in
     int p0 = *(int*)input;
     int numHits = hkBvTreeAgent3_calcAabbAndQueryTree(p0, p1, &loc, input + 0x70, c, 0, mark, 0x1000);
     int tree = *(int*)(input + 4);
-    int r4b = Hkpbvtreeagent3_ForwardCall_00d2d4b0(tree, &hits);
+    int r4b = hkBvTreeAgent3_getShapeContainerFrom(tree, &hits);
 
     t = (S00d2d890_Buf*)TlsGetValue(DAT_0126835c);
     if (t->cur < t->end)
@@ -468,11 +468,11 @@ char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, in
     return agentData + 0x10;
 }
 
-struct FUN_00cfbd60_Obj
+struct hkpCollisionDispatcher_View18 // src: XBOX_RETAIL_PDB 0x829d7750 (old: FUN_00cfbd60_Obj)
 {
     void hkpCollisionDispatcher_registerAgent3(void* f, int typeA, int typeB);
 };
-__declspec(noinline) void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject);
+__declspec(noinline) void hkBvTreeAgent3_initAgentFunc(void* pObject);
 
 struct __declspec(align(16)) S_00d2da20_AgentFuncs
 {
@@ -510,9 +510,9 @@ struct __declspec(align(16)) S_00d2da20_AgentFuncs
 // pdb: hkBvTreeAgent3::registerAgent3 | hkpBvTreeAgent3.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: f
-void hkBvTreeAgent3_registerAgent3(FUN_00cfbd60_Obj* dispatcher)
+void hkBvTreeAgent3_registerAgent3(hkpCollisionDispatcher_View18* dispatcher)
 {
     S_00d2da20_AgentFuncs agentFuncs;
-    hkBvTreeAgent3_process_UpdateState_00d2d9d0(&agentFuncs);
+    hkBvTreeAgent3_initAgentFunc(&agentFuncs);
     dispatcher->hkpCollisionDispatcher_registerAgent3(&agentFuncs, -1, 8);
 }

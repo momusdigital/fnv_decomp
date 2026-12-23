@@ -125,7 +125,7 @@ class hkArrayBase
     int m_iElementCount;    // +0x4 m_size
     int m_iCapacityState;   // +0x8 m_capacityAndFlags
 
-    T& GetIndexedValue_00d87240(int i); // exe: 0x00d87240, out-of-line element access
+    T& hkClassMemberAccessor_asBool(int i); // exe: 0x00d87240, out-of-line element access
     T& hkClassMemberAccessor_asReal(int i); // exe: 0x00d87250, out-of-line element access
 
     hkArrayBase(FinishingFlag eFlag) {}

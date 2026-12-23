@@ -54,7 +54,7 @@ struct Callback
     virtual void invoke(unsigned short, int);
 };
 
-struct FUN_00d3b3d0_Class
+struct hkpCapsuleCapsuleAgent_View2 // src: XBOX_RETAIL_PDB 0x82a23a40 (old: FUN_00d3b3d0_Class)
 {
     virtual void release(int);
     int unk04;
@@ -69,7 +69,7 @@ struct FUN_00d3b3d0_Class
 // @fnv 0x00d3b3d0
 // pdb: hkpCapsuleCapsuleAgent::cleanup | hkpCapsuleCapsuleAgent.obj | retail, vtable slot, high
 // pdb params: constraintOwner
-void FUN_00d3b3d0_Class::InvokeCallbacksAndRelease(int constraintOwner)
+void hkpCapsuleCapsuleAgent_View2::InvokeCallbacksAndRelease(int constraintOwner)
 {
     unsigned short* id = &unk0C;
     int iRemaining = 3;
@@ -91,7 +91,7 @@ typedef void (__cdecl* HandlerFn)();
 void __cdecl hkpCapsuleCapsuleAgent_createCapsuleCapsuleAgent();
 void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations();
 void __cdecl staticGetClosestPoints();
-void __cdecl Object_ProcessEntries_00daf8e0();
+void __cdecl hkpIterativeLinearCastAgent_staticLinearCast();
 
 struct HandlerSet {
     HandlerFn m_pfnFirst;
@@ -120,19 +120,19 @@ void __cdecl hkpCapsuleCapsuleAgent_registerAgent(Registry* dispatcher)
     kHandlers.m_pfnFirst = hkpCapsuleCapsuleAgent_createCapsuleCapsuleAgent;
     kHandlers.m_pfnSecond = hkpCapsuleCapsuleAgent_staticGetPenetrations;
     kHandlers.m_pfnThird = staticGetClosestPoints;
-    kHandlers.m_pfnFourth = Object_ProcessEntries_00daf8e0;
+    kHandlers.m_pfnFourth = hkpIterativeLinearCastAgent_staticLinearCast;
 
     dispatcher->AppendRecordAndRegisterAgents(&kHandlers, 5, 5);
 }
 
 void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations(const void* bodyA, const void* bodyB, const void* input, void* collector);
 
-struct D3B6D0Agent {
+struct hkpCapsuleCapsuleAgent_View { // src: XBOX_RETAIL_PDB 0x82a23c88 (old: D3B6D0Agent)
     virtual void ForwardToHandler(const void* a, const void* b, const void* c, void* d);
 };
 
 // @fnv 0x00d3b6d0
-void D3B6D0Agent::ForwardToHandler(const void* apArg1, const void* apArg2, const void* apArg3, void* apArg4)
+void hkpCapsuleCapsuleAgent_View::ForwardToHandler(const void* apArg1, const void* apArg2, const void* apArg3, void* apArg4)
 {
     hkpCapsuleCapsuleAgent_staticGetPenetrations(apArg1, apArg2, apArg3, apArg4);
 }
@@ -166,11 +166,11 @@ void __cdecl hkCollideCapsuleUtilClostestPointCapsVsCaps(const void* a, float fr
 
 // Transforms each bone's two frameVectors by its matrix, then calls FUN_00cd6260 with the results, each bone's blend value and the parameter's fraction.
 // @fnv 0x00d3b8e0
-// src: XBOX_PDB 0x00d3b8e0
+// src: XBOX_RETAIL_PDB 0x82a23db8 (was XBOX_PDB)
 // pdb: getClosestPointInternal | hkpCapsuleCapsuleAgent.obj | retail, object-file gap fill, high
 // pdb params: bodyA, bodyB, input, cpoint
 // pdb locals: pB, pA
-static void __cdecl getClosestPointInternal_00d3b8e0(TransformInput* bodyA, TransformInput* bodyB, const BlendParameter* input, int cpoint)
+static void __cdecl getClosestPointInternal_2(TransformInput* bodyA, TransformInput* bodyB, const BlendParameter* input, int cpoint)
 {
     JointTransform* firstBone = bodyA->bone;
     JointTransform* secondBone = bodyB->bone;
@@ -219,7 +219,7 @@ TransformInput* volatile inputFirst;
 TransformInput* volatile inputSecond;
 const BlendParameter* volatile inputParameter;
 volatile int inputFlags;
-void invoke_transform() { getClosestPointInternal_00d3b8e0(inputFirst, inputSecond, inputParameter, inputFlags); }
+void invoke_transform() { getClosestPointInternal_2(inputFirst, inputSecond, inputParameter, inputFlags); }
 
 typedef float hkReal;
 typedef unsigned short hkUint16;

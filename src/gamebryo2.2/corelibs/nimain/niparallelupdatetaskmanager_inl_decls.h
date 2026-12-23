@@ -10,6 +10,6 @@ void NiParallelUpdateTaskManager_WaitRenderSema(int);
 class NiParallelUpdateTaskManager
 {
   public:
-    void SetupTaskWorkers();
+    void Main_DrawWorld_WaitForParallelUpdate();
 };
 #endif

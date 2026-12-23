@@ -28,7 +28,7 @@ struct ParamTypeInfo
     bool isTESForm;
     unsigned char pad[7];
 };
-extern ParamTypeInfo DAT_0118cdd5[];
+extern ParamTypeInfo scriptParameterDefs[]; // src: XBOX_RETAIL_PDB 0x83005900 (old: DAT_0118cdd5)
 bool __cdecl IsValidTypeValue(const FunctionData* apData, unsigned int auiParam);
 struct ParamTypeMetadata
 {
@@ -49,7 +49,7 @@ class ScriptFunctionData
 {
   public:
     static unsigned int GetParamCount(const FunctionData* apData);
-    static bool IsParamTESForm(const FunctionData* apData, unsigned int auiParam);
+    static bool TESParameters_GetParamIsTESForm(const FunctionData* apData, unsigned int auiParam);
     static bool GetParamIsScriptVariable(const FunctionData* apFuncData, unsigned int aiParam);
     static Script* GetScriptForParam(unsigned int aiParam, FunctionData* apFuncData);
     static void TESParameters_InitItem(TESForm* apOwner, FunctionData* apData);

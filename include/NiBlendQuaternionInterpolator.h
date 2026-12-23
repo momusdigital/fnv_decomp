@@ -22,7 +22,7 @@ public:
     bool Interpolate(float time, void* target, NiQuaternion* value);
     void AppendInterpolatorStrings(StrArr* strings);
     unsigned char CheckWithOffset(void* object);
-    bool UpdateSingle(float time, void* target, NiQuadWords* value);
+    bool StoreSingleValue(float time, void* target, NiQuadWords* value);
     bool BlendValues(float time, void* pkInterpTarget, NiQuaternion& value);
 
     NiQuaternion m_kQuaternionValue;

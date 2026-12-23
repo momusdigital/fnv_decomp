@@ -40,27 +40,27 @@ public:
     bool HandleContactResponse();
     void HandleMissileImpact();
 
-    void* FUN_009b7a20(unsigned int flags);
-    void FUN_009b7bc0();
-    void UpdateProjectile_009b8030(float afDelta);
+    void* ScalarDeletingDestructor(unsigned int flags);
+    void MissileProjectile_Destructor();
+    void MissileProjectile_UpdateProjectile(float afDelta);
     void DetermineImpactResult();
-    bool AddImpact_009b8900(int apCollidee, int aContactPoint, int aContactNormal, Collider890* apTargetCollidable,
+    bool MissileProjectile_AddImpact(int apCollidee, int aContactPoint, int aContactNormal, Collider890* apTargetCollidable,
                       int aiKey, int aeForceMaterial);
     void ProcessImpale();
-    void SaveGame_009baaa0(BGSLoadFormBuffer* apSaveGameBuffer);
-    void LoadGame_009baad0(BGSLoadFormBuffer* buffer);
-    void RevertBGS_009bab70(BGSLoadFormBuffer* buffer);
+    void MissileProjectile_SaveGame(BGSLoadFormBuffer* apSaveGameBuffer);
+    void MissileProjectile_LoadGame(BGSLoadFormBuffer* buffer);
+    void MissileProjectile_Revert(BGSLoadFormBuffer* buffer);
     void Initialize3D();
     // called on a missile by 0x009b90b0; owner class and real names not yet known
     float Projectile_GetDistanceMoved();
     void Projectile_SetFlag(int a, int b);
-    void FUN_008126e0(int a);
+    void BoltShaderProperty_SetSegmentsPerBolt(int a);
     void* Projectile_GetShooter();
     int MiddleHighProcess_GetCurrentFurniture();
     float Projectile_GetSpeed(NiPoint3* out, float f);
     NiPoint3* Projectile_GetMovementDirection(NiPoint3* out);
     void Projectile_Kill();
-    void FUN_009bf470(int abSyncRotation, int abDoArcReorientation);
+    void Projectile_Sync3DWithReference(int abSyncRotation, int abDoArcReorientation);
 
     // own state (0x160 per its allocations; cleared by both constructors, 0x150 saved and loaded)
     unsigned int uiImpactResult;   // 0x150: 3 and 4 are checked in impact handling

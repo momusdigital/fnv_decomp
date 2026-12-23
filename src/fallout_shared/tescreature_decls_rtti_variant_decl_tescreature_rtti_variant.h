@@ -118,7 +118,7 @@ class TESActorBaseData
     virtual void D20();
     virtual void D21();
     virtual int GetBloodImpactMaterial();
-    bool FUN_00461580(unsigned int flag);
+    bool TESActorBaseData_GetFlagBit(unsigned int flag);
     unsigned char componentLayout[0x30];
     void SetFactionRank(TESDataHandlerTypes::TESFaction*, char);
     bool GetFlag(unsigned int flag) const;
@@ -149,11 +149,11 @@ class TESForm
   public:
     void SetFormType(ENUM_FORM_ID);
 };
-extern TESDataHandlerTypes::TESFaction* DAT_011cb550;
+extern TESDataHandlerTypes::TESFaction* pCreatureFaction; // src: XBOX_RETAIL_PDB 0x8306bc3c (confidence: medium) (old: DAT_011cb550)
 class TESDataHandler
 {
   public:
-    bool FUN_004516b0();
+    bool TESDataHandler_GetSaveLoad();
 };
 extern TESDataHandler* g_dataHandler;
 class TESAIForm
@@ -359,14 +359,14 @@ class TESCreature : public TESActorBase, public TESAttackDamageForm, public TESM
     virtual BGSBodyPartData* GetBodyPartData();
     virtual void C97();
     virtual TESCombatStyle* GetCombatStyle();
-    bool Compare_005f9b90(TESForm* otherForm);
+    bool TESCreature_Compare(TESForm* otherForm);
     bool TESForm_CompareAllComponents(TESCreature* other);
     const void* GetOffset12C();
     bool ShadowSceneNode_GetDisableLightUpdate();
     float TESObjectWEAP_GetShotsPerSecond();
     float TESEffectShader_GetAddOnScaleStart();
     float GetFootWeight();
-    int FUN_009c0070();
+    int BGSSaveLoadFile_GetFilePosition_2();
     CreatureSounds* GetCreatureSounds();
     TESCreature* GetSoundCreature();
     int GetImpactDataSet();

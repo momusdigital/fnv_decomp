@@ -13,19 +13,19 @@ void __cdecl operator delete(void*);
 struct P : TESPackage
 {
     int GetPackType();
-    bool FUN_00678610();
+    bool TESPackage_IsInterruptPackage();
     bool HasFlag400000();
     bool TESPackage_GetDrawWeaponFlag();
-    bool FUN_00441b00();
+    bool TESPackage_GetForceUnequipWeapon();
     void SetPackageType(int);
     void SetDrawWeaponFlag(bool);
-    void SetFlag200000(bool);
+    void TESPackage_SetForceUnequipWeapon(bool);
     void SetMustReachLocation(bool);
     void SetMustComplete(bool);
     void SetPackageLocation(Loc*);
     void SetPackageTarget(Target*);
     void SetProcedureType(int);
-    Target* FUN_00671d10();
+    Target* TESPackage_GetPackageTarget();
     bool IsSpellInList(A*);
     void AddHeadAtOffset(A*);
 };
@@ -47,8 +47,8 @@ struct Target
     int unk00, unk04, unk08, unk0c;
     Target();
     ~Target();
-    void FUN_006800b0(int);
-    void FUN_00680110(A*);
+    void PackageTarget_SetTargType(int);
+    void PackageTarget_SetTargReference(A*);
 };
 struct Cls
 {
@@ -63,7 +63,7 @@ struct Lists
     List* CollectActorsByPackage(A*, int, int);
 };
 extern Lists gLists;
-extern Setting g_011cd808;
+extern Setting iNumberGuardsCrimeResponse; // src: XBOX_RETAIL_PDB 0x8301565c (old: g_011cd808)
 extern A* player;
 struct Proc
 {
@@ -812,7 +812,7 @@ struct A
     int unk60;
     int unk64;
     Proc* process;
-    A* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    A* TESForm_GetFormID();
     Proc* GetCurrentProcess();
     unsigned char GetByteAt7C4();
     P* Actor_GetPackageSetAsPcurrent();
@@ -825,7 +825,7 @@ struct A
     void Actor_EndInterruptPackage(int);
     Cls* GetClass();
     void FUN_008bf4e0(int);
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool TESObjectREFR_GetRefPersists_2();
     void AddActor(A*);
     void Actor_InitiateAlarm(A*, int, bool, A*);
 };
@@ -845,14 +845,14 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
     if (IsSpecial())
     {
         if (apCrime && !apActor)
-            apActor = apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            apActor = apCrime->TESForm_GetFormID();
         List* val;
         val = gLists.CollectActorsByPackage(apActor, 21, 0);
         if (!val)
             apActor->GetCurrentProcess()->SetCount(0);
         else
             apActor->GetCurrentProcess()->SetCount(val->GetSize());
-        if (apActor && apActor->GetCurrentProcess()->GetCount() >= *g_011cd808.Int())
+        if (apActor && apActor->GetCurrentProcess()->GetCount() >= *iNumberGuardsCrimeResponse.Int())
         {
             return;
         }
@@ -872,7 +872,7 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
     P* v = 0;
     P* package2;
     package2 = Actor_GetPackageSetAsPcurrent();
-    if (package2 && package2->FUN_00678610())
+    if (package2 && package2->TESPackage_IsInterruptPackage())
         package2 = ((Extra*)BSFile_GetDevice())->ExtraDataList_GetPackageExtra();
     if ((Actor_IsInCombat() || IsState(0) || Actor_IsFleeing(0) ||
          (package2 && package2->HasFlag400000() && apCrime &&
@@ -880,7 +880,7 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
         abSendAlarm)
     {
         if (!IsState(0) && !apCrime->ActiveEffect_IsActive())
-            process->React(this, apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), apCrime);
+            process->React(this, apCrime->TESForm_GetFormID(), apCrime);
         return;
     }
     process->Prepare();
@@ -888,17 +888,17 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
     {
         if (GetCurrentPackage()->GetPackType() == 21)
             v = GetCurrentPackage();
-        else if (GetCurrentPackage()->FUN_00678610())
+        else if (GetCurrentPackage()->TESPackage_IsInterruptPackage())
             Actor_EndInterruptPackage(0);
     }
     if (apCrime && GetClass()->IsGuard())
     {
         apCrime->FUN_008bf4e0(1);
-        if (apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->IsActor() && apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0() != player &&
-            !apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->Actor_IsInCombat() && apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESObjectREFR_GetRefPersists_005653d0())
+        if (apCrime->TESForm_GetFormID()->IsActor() && apCrime->TESForm_GetFormID() != player &&
+            !apCrime->TESForm_GetFormID()->Actor_IsInCombat() && apCrime->TESForm_GetFormID()->TESObjectREFR_GetRefPersists_2())
         {
             A* locationX;
-            locationX = apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            locationX = apCrime->TESForm_GetFormID();
             if (!locationX->Actor_IsFleeing(0))
                 locationX->Flee(this, 0, 1, 1, 0, 0, -1.0f, -1.0f);
             FleePackage* flee;
@@ -916,13 +916,13 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
         if (tmp)
         {
             current->SetDrawWeaponFlag(tmp->TESPackage_GetDrawWeaponFlag());
-            current->SetFlag200000(tmp->FUN_00441b00());
+            current->TESPackage_SetForceUnequipWeapon(tmp->TESPackage_GetForceUnequipWeapon());
         }
         current->SetMustReachLocation(true);
         current->SetMustComplete(true);
         Loc* s = new Loc;
         if (apCrime)
-            s->PackageLocation_SetLocReference(apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            s->PackageLocation_SetLocReference(apCrime->TESForm_GetFormID());
         else
             s->PackageLocation_SetLocReference(apActor);
         current->SetPackageLocation(s);
@@ -932,11 +932,11 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
         current->SetPackageTarget(created);
         delete created;
         current->SetProcedureType(11);
-        current->FUN_00671d10()->FUN_006800b0(0);
+        current->TESPackage_GetPackageTarget()->PackageTarget_SetTargType(0);
         if (apCrime)
-            current->FUN_00671d10()->FUN_00680110(apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            current->TESPackage_GetPackageTarget()->PackageTarget_SetTargReference(apCrime->TESForm_GetFormID());
         else
-            current->FUN_00671d10()->FUN_00680110(apActor);
+            current->TESPackage_GetPackageTarget()->PackageTarget_SetTargReference(apActor);
         GetCurrentProcess()->Reset();
         GetCurrentProcess()->Notify(this);
         SetPackage(current, 0, 1);
@@ -944,6 +944,6 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
             apCrime->AddActor(this);
         process->SetValue(aiProcedureIndex);
     }
-    else if (apCrime && process->GetTarget() == apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0() && !v->IsSpellInList(apCrime))
+    else if (apCrime && process->GetTarget() == apCrime->TESForm_GetFormID() && !v->IsSpellInList(apCrime))
         v->AddHeadAtOffset(apCrime);
 }

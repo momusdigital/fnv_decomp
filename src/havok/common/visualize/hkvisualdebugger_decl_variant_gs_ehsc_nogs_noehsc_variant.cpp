@@ -17,7 +17,7 @@ extern float DAT_0104da4c;
 extern const char DAT_010caf8c[];
 extern const char DAT_010caf48[];
 extern const char DAT_010cae1c[];
-extern hkError* DAT_01268360;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 struct ClientProcess
 {
     virtual void unknown00();
@@ -68,14 +68,14 @@ void hkVisualDebugger::step(float frameTimeInMs)
         ClientHandler* handler = reinterpret_cast<ClientHandler*>(client->m_processHandler);
         if (!handler->process.alive())
         {
-            DAT_01268360->beginSection(0x76e3a642, DAT_010caf8c);
+            hkSingleton_s_instance_2->beginSection(0x76e3a642, DAT_010caf8c);
             {
                 char buffer[512];
                 hkOstream stream(static_cast<void*>(buffer), 512);
                 stream << DAT_010caf48;
-                DAT_01268360->message(0, -1, buffer, DAT_010cae1c, 0x120);
+                hkSingleton_s_instance_2->message(0, -1, buffer, DAT_010cae1c, 0x120);
             }
-            DAT_01268360->endSection();
+            hkSingleton_s_instance_2->endSection();
             deleteClient(index);
         }
     }

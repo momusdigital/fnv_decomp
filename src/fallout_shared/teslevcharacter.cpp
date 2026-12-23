@@ -114,7 +114,7 @@ bool TESLevCharacter::LoadForm(TESFile* apFile)
 }
 
 namespace fnv_0050b3c0 {
-struct FUN_0050b3c0_shell : public TESLevItem
+struct TESLevItem_View : public TESLevItem // src: XBOX_RETAIL_PDB 0x823331b0 (old: FUN_0050b3c0_shell)
 {
     void TESLevCharacter_Revert(BGSLoadFormBuffer*);
 };
@@ -129,7 +129,7 @@ struct TESLeveledList_Revert_Access
 // src: COMMUNITY 0x0050b3c0
 // pdb: TESLevItem::Revert | TESLevItem.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void FUN_0050b3c0_shell::TESLevCharacter_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESLevItem_View::TESLevCharacter_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::Revert(reinterpret_cast<unsigned int>(apLoadGameBuffer));
     reinterpret_cast<TESLeveledList_Revert_Access*>(reinterpret_cast<char*>(this) + 0x30)->Revert(apLoadGameBuffer);
@@ -150,14 +150,15 @@ struct B2_4fe
     virtual void vf2();
     int w;
 };
-struct FUN_0050a770 : public TESBoundAnimObject, public FUN_00487650, public B2_4fe
+struct TESLevCharacter_View2 : public TESBoundAnimObject, public FUN_00487650, public B2_4fe // src: XBOX_RETAIL_PDB 0x82332550 (old: FUN_0050a770)
 {
-    FUN_0050a770();
-    ~FUN_0050a770();
+    TESLevCharacter_View2();
+    ~TESLevCharacter_View2();
 };
 // @fnv 0x0050a770
+// src: XBOX_RETAIL_PDB 0x82332550
 // pdb: TESLevCharacter::TESLevCharacter | TESLevCharacter.obj | retail, call graph, high
-FUN_0050a770::FUN_0050a770()
+TESLevCharacter_View2::TESLevCharacter_View2()
 {
     SetFormType((ENUM_FORM_ID)0x2d);
     ClearData();
@@ -165,17 +166,18 @@ FUN_0050a770::FUN_0050a770()
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_0050a820_shell
+struct TESLevCharacter_View // src: XBOX_RETAIL_PDB 0x82332ba0 (old: FUN_0050a820_shell)
 {
-    void FUN_0050a850();
-    void* FUN_0050a820(unsigned int);
+    void TESLevCharacter_Destructor();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0050a850, then deallocates this when flags has bit 0 set, and returns this.
+// Calls TESLevCharacter_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0050a820
+// src: XBOX_RETAIL_PDB 0x82332ba0
 // pdb: TESLevCharacter::`scalar deleting destructor' | TESLevCharacter.obj | retail, vtable slot, high
-void* FUN_0050a820_shell::FUN_0050a820(unsigned int flags)
+void* TESLevCharacter_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0050a850();
+    TESLevCharacter_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;

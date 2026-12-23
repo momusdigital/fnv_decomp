@@ -83,8 +83,8 @@ class LoadingFloatSetting : public SettingT_GameSettingCollection_
   public:
     float FUN_00450410();
 };
-extern LoadingFloatSetting g_011da158, g_011da190, g_011da1a0;
-extern bool DAT_011a0294;
+extern LoadingFloatSetting LoadingMenu_fLoadingInitUpdateInterval, LoadingMenu_fMainMenuBkgdUpdateInterval, LoadingMenu_fLoadingBkgdUpdateInterval; // src: XBOX_RETAIL_PDB 0x83024c44 (old: g_011da158)
+extern bool LoadingMenu_bInitialLoad; // src: XBOX_RETAIL_PDB 0x83024ba0 (old: DAT_011a0294)
 bool StartMenu_MainMenuIsActive();
 unsigned int gm_GetTickCount();
 
@@ -101,13 +101,13 @@ class GlobalObject_0078d900
 extern GlobalObject_0078d900 g_011da168;
 extern float DAT_011da16c;
 extern int DAT_011da170;
-extern SettingT_GameSettingCollection_ g_011d1f8c, g_011d40f0, g_011d2358;
+extern SettingT_GameSettingCollection_ sNone, sCurrentObjective, sLevelProgress; // src: XBOX_RETAIL_PDB 0x8301a058 (old: g_011d1f8c)
 void LoadingMenu_FillDisplayData();
 
-extern SettingT_GameSettingCollection_ g_011ded5c;
+extern SettingT_GameSettingCollection_ sStartingCell; // src: XBOX_RETAIL_PDB 0x83029ce4 (old: g_011ded5c)
 void BSSleep(unsigned long);
 
-extern SettingT_GameSettingCollection_ g_011da108, g_011da124, g_011da138;
+extern SettingT_GameSettingCollection_ LoadingMenu_iNumLocationSpecificScreens, LoadingMenu_iMaxScreens_MainMenu, LoadingMenu_iMaxScreens; // src: XBOX_RETAIL_PDB 0x83024c50 (old: g_011da108)
 class ParentSpaceNode;
 
 class ScriptVariableInfo;
@@ -121,7 +121,7 @@ class TESLoadScreenFlags
     static void SetUseLocationSpecificScreensOnly(bool);
 };
 
-extern SettingT_GameSettingCollection_ g_011d0c60;
+extern SettingT_GameSettingCollection_ iMaxCharacterLevel; // src: XBOX_RETAIL_PDB 0x830195a4 (old: g_011d0c60)
 void LoadingMenu_FlagReset(bool);
 
 extern TESDataHandler* g_dataHandler;
@@ -132,7 +132,7 @@ class DurationData
   public:
     char Main_GameReset();
 };
-extern bool DAT_011d8907;
+extern bool Interface_bIsLoadingNewGame; // src: XBOX_RETAIL_PDB 0x83071763 (old: DAT_011d8907)
 class NavMeshInfo;
 // @fnv 0x0078d2d0
 // pdb: LoadingMenu::SetupForStartMenu | LoadingMenu.obj | debug, object-file gap fill, medium
@@ -227,11 +227,11 @@ void LoadingMenu::UpdateLoadingScreenTip()
 {
     float delay = 0.0f;
     if (StartMenu_MainMenuIsActive())
-        delay = g_011da190.FUN_00450410();
-    else if (DAT_011a0294)
-        delay = g_011da158.FUN_00450410();
+        delay = LoadingMenu_fMainMenuBkgdUpdateInterval.FUN_00450410();
+    else if (LoadingMenu_bInitialLoad)
+        delay = LoadingMenu_fLoadingInitUpdateInterval.FUN_00450410();
     else
-        delay = g_011da1a0.FUN_00450410();
+        delay = LoadingMenu_fLoadingBkgdUpdateInterval.FUN_00450410();
     m_uiLoadScreenIndex = gm_GetTickCount() + (unsigned int)(delay * 1000.0);
 }
 
@@ -259,10 +259,10 @@ void LoadingMenu::RefreshLoadingScreen()
     m_pTiles[10]->GetFloat(0x1005, DAT_011da170);
     m_pTiles[3]->Set(0xfc4,
                      g_011da168.objective ? g_011da168.objective->GetDisplayText()
-                                          : reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011d1f8c)->String(),
+                                          : reinterpret_cast<SettingT_GameSettingCollection_*>(&sNone)->String(),
                      true);
-    m_pTiles[14]->Set(0xfc4, reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011d40f0)->String(), true);
-    m_pTiles[15]->Set(0xfc4, reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011d2358)->String(), true);
+    m_pTiles[14]->Set(0xfc4, reinterpret_cast<SettingT_GameSettingCollection_*>(&sCurrentObjective)->String(), true);
+    m_pTiles[15]->Set(0xfc4, reinterpret_cast<SettingT_GameSettingCollection_*>(&sLevelProgress)->String(), true);
 }
 
 // @fnv 0x0078d490
@@ -277,7 +277,7 @@ unsigned int LoadingMenuThread::ThreadProc()
         if (gm_GetTickCount() < interval)
             BSSleep(interval - gm_GetTickCount());
         if (m_bFirstThreadFlag &&
-            (!DAT_011a0294 || *reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011ded5c)->String() ||
+            (!LoadingMenu_bInitialLoad || *reinterpret_cast<SettingT_GameSettingCollection_*>(&sStartingCell)->String() ||
              !reinterpret_cast<LoadingMenu*>(BSSystemUtility::s_iUpdateEnabled)->m_pTiles[0]->Tile3D_IsPlaying()))
         {
             m_kSecondSemaphore.Signal();
@@ -303,11 +303,11 @@ unsigned int LoadingMenuThread::ThreadProc()
 // pdb locals: isize, icnt, i
 void LoadingMenu::SelectLoadScreens(BSSimpleArray<TESLoadScreen*, 1024>& aLoadScreens)
 {
-    unsigned int count = *reinterpret_cast<unsigned int*>(reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011da138)->Int());
+    unsigned int count = *reinterpret_cast<unsigned int*>(reinterpret_cast<SettingT_GameSettingCollection_*>(&LoadingMenu_iMaxScreens)->Int());
     if (GetFloat(5))
-        count = *reinterpret_cast<unsigned int*>(reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011da124)->Int());
+        count = *reinterpret_cast<unsigned int*>(reinterpret_cast<SettingT_GameSettingCollection_*>(&LoadingMenu_iMaxScreens_MainMenu)->Int());
     else if (pLocation && !TESLoadScreenFlags::GetUseLocationSpecificScreensOnly())
-        count = FUN_0042f5a0(count, *reinterpret_cast<unsigned int*>(reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011da108)->Int()));
+        count = FUN_0042f5a0(count, *reinterpret_cast<unsigned int*>(reinterpret_cast<SettingT_GameSettingCollection_*>(&LoadingMenu_iNumLocationSpecificScreens)->Int()));
     unsigned int maximum = CountLoadingCandidates(reinterpret_cast<BSSimpleList<BGSMusicType::MusicTrack*>*>(&m_kLoadScreenItems));
     while (maximum < count && reinterpret_cast<BSSimpleArray<ParentSpaceNode, 1024>*>(&aLoadScreens)->GetSize())
     {
@@ -339,7 +339,7 @@ void LoadingMenu::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     g_011da168.objective = b ? b->GetObjective(c) : 0;
     apLoadGameBuffer->ReadDataBlock(&DAT_011da16c, 4);
     apLoadGameBuffer->ReadDataBlock(&DAT_011da170, 4);
-    if ((unsigned int)DAT_011da170 >= *reinterpret_cast<unsigned int*>(reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011d0c60)->Int()))
+    if ((unsigned int)DAT_011da170 >= *reinterpret_cast<unsigned int*>(reinterpret_cast<SettingT_GameSettingCollection_*>(&iMaxCharacterLevel)->Int()))
         DAT_011da16c = 0.0f;
     bool a = false;  // location-specific screens only
     apLoadGameBuffer->ReadDataBlock(&a, 1);
@@ -372,7 +372,7 @@ void LoadingMenu::CollectLoadScreens(BSSimpleArray<TESLoadScreen*, 1024>& aLoadS
             unsigned int index = reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(&aLoadScreens)
                                      ->Add(reinterpret_cast<NavMeshInfo*&>(entry->GetItem()));
             int type = reinterpret_cast<TESLoadScreen*>(entry->GetItem())->GetLoadScreenTypeDataType();
-            if ((DAT_011d8907 || (unsigned char)reinterpret_cast<DurationData*>(g_osGlobals)->Main_GameReset()) &&
+            if ((Interface_bIsLoadingNewGame || (unsigned char)reinterpret_cast<DurationData*>(g_osGlobals)->Main_GameReset()) &&
                 type != 3 && type != 0)
                 reinterpret_cast<BSSimpleArray<unsigned int, 1024>*>(&aLoadScreens)->UpdateEntryValue(index, 1);
         }
@@ -540,17 +540,19 @@ void LoadingMenu::UpdateWheel()
     (*reinterpret_cast<LoadingTileAnimation**>(reinterpret_cast<char*>(this) + 0x54))->Tile3D_UpdateSequence(-1.0f, 0);
 }
 
-extern SettingT_GameSettingCollection_** _DAT_011c6d50[];
+extern SettingT_GameSettingCollection_** MiscStatManager_StatList[]; // src: XBOX_RETAIL_PDB 0x83067448 (old: _DAT_011c6d50)
 
 // @fnv 0x0078a260
-const char* __cdecl GetGameSettingString(int index)
+// src: XBOX_DEBUG_PDB 0x82a5f980
+const char* __cdecl MiscStatManager_GetDisplayText(int index)
 {
-    return (*_DAT_011c6d50[index])->String();
+    return (*MiscStatManager_StatList[index])->String();
 }
 
 // Returns the value pointed to by p, then increments that value by one.
 // @fnv 0x0078a910
-int __cdecl PostIncrementInt(int* piValue)
+// src: XBOX_DEBUG_PDB 0x82a60148
+int __cdecl OperatorIncrement(int* piValue)
 {
     int old = *piValue;
     *piValue = *piValue + 1;
@@ -716,7 +718,7 @@ class LoadingMenuDiagnostics
     static void __cdecl PrintDebugMessage(BGSLoadGameBuffer*);
 };
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 float __cdecl BSMIN(float, float);
 float __cdecl InterfaceManager_GetScreenHeight(void);
 float __cdecl InterfaceManager_GetScreenSafeX(void);
@@ -755,8 +757,8 @@ void LoadingMenu::CalcLoadScreenTypeTextWindowFaces(void* apData)
 
     if (((unsigned int*)apData)[0] != 0)
     {
-        *(int*)((char*)this + 0xc0) = (int)BSMAX_00404010(fConvertedXPos, InterfaceManager_GetScreenSafeX());
-        *(int*)((char*)this + 0xc4) = (int)BSMAX_00404010(fConvertedYPos, InterfaceManager_GetScreenSafeY());
+        *(int*)((char*)this + 0xc0) = (int)BSMAX_2(fConvertedXPos, InterfaceManager_GetScreenSafeX());
+        *(int*)((char*)this + 0xc4) = (int)BSMAX_2(fConvertedYPos, InterfaceManager_GetScreenSafeY());
         *(int*)((char*)this + 0xc8) =
             (int)BSMIN((float)*(int*)((char*)this + 0xc0) + fConvertedWidth, fSafeWidth);
         *(int*)((char*)this + 0xcc) =
@@ -807,8 +809,8 @@ struct InterfaceManager_Helper
     void RenderMenu(int, int);
 };
 
-extern RecursiveLock DAT_011f4380;
-extern bool DAT_011a0295;
+extern RecursiveLock NiObjectNET_ExtraDataCrit; // src: XBOX_RETAIL_PDB 0x83105980 (old: DAT_011f4380)
+extern bool LoadingMenu_bDoTileUpdate; // src: XBOX_RETAIL_PDB 0x83024ba1 (old: DAT_011a0295)
 extern bool DAT_011c70f8;
 
 // @fnv 0x0078d080
@@ -825,22 +827,22 @@ void __cdecl LoadingMenu_ShowChanges(void)
         return;
     }
 
-    if (!NiCriticalSection_TryEnterCriticalSection(&DAT_011f4380))
+    if (!NiCriticalSection_TryEnterCriticalSection(&NiObjectNET_ExtraDataCrit))
     {
         pTileCritSect->Leave();
         NiXenonRenderer_GetRenderer()->FinishScene();
         return;
     }
 
-    if (DAT_011a0295 && !BSSpinLockGlobalTryLock())
+    if (LoadingMenu_bDoTileUpdate && !BSSpinLockGlobalTryLock())
     {
-        DAT_011f4380.Leave();
+        NiObjectNET_ExtraDataCrit.Leave();
         pTileCritSect->Leave();
         NiXenonRenderer_GetRenderer()->FinishScene();
         return;
     }
 
-    if (DAT_011a0295)
+    if (LoadingMenu_bDoTileUpdate)
     {
         Tile::UpdateAll(true);
         BSTexturePalette_Unlock();
@@ -860,7 +862,7 @@ void __cdecl LoadingMenu_ShowChanges(void)
     reinterpret_cast<MTRenderingSystem_Helper*>(TaskThreadManager::GetSingleton())->MTRenderingSystem_WaitForThreads();
     NiXenonRenderer_GetRenderer()->FinishScene();
     pTileCritSect->Leave();
-    DAT_011f4380.Leave();
+    NiObjectNET_ExtraDataCrit.Leave();
 }
 
 extern void*(__stdcall* DAT_00fdf0b4)(void*, long, long, const char*);
@@ -908,7 +910,7 @@ void* __fastcall BSSimpleArray_TESLoadScreen_1024_BSSimpleArray_TESLoadScreen_10
 
 extern int DAT_0107410c;
 
-class GlobalObject_00869f00
+class BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
   public:
     void Clear(bool);
@@ -917,7 +919,7 @@ class GlobalObject_00869f00
 // @fnv 0x0078d8b0
 // src: XBOX_DEBUG_PDB 0x0078d8b0
 // pdb: BSSimpleArray<TESLoadScreen *,1024>::~BSSimpleArray<TESLoadScreen *,1024> | LoadingMenu.obj | debug, call graph (shared callers), high
-void __fastcall BSSimpleArray_TESLoadScreen_1024_dtor(GlobalObject_00869f00* pThis)
+void __fastcall BSSimpleArray_TESLoadScreen_1024_dtor(BSSimpleArray_View* pThis)
 {
     *(int**)pThis = &DAT_0107410c;
     pThis->Clear(true);
@@ -949,7 +951,7 @@ namespace fnv_007890e0 {
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
 struct NiUpdateDataH
 {
-    void FUN_0043d410(float, bool, bool);
+    void NiUpdateData_Constructor(float, bool, bool);
     float fTime;
     bool m_bUpdateEnabled;
     bool m_bRender;
@@ -1069,9 +1071,9 @@ struct FUN_00424940_shell
 {
     char InterfaceManager_GetMenuMode();
 };
-struct FUN_0041fd00_shell
+struct ExtraPatrolRefData_View4 // src: XBOX_DEBUG_PDB 0x824cde30 (old: FUN_0041fd00_shell)
 {
-    void FUN_0041fd00(int);
+    void ExtraPatrolRefData_SetPatrolRefData(int);
 };
 
 struct TESGlobalValueReader
@@ -1083,7 +1085,7 @@ struct OSGlobalsH
     bool Main_GameReset();
 };
 
-struct FUN_00575d10_shell
+struct TESObjectREFR_View186 // src: XBOX_RETAIL_PDB 0x8237eee0 (old: FUN_00575d10_shell)
 {
     bool TESObjectREFR_GetInterior();
 };
@@ -1091,10 +1093,10 @@ extern const double DAT_010704f0;
 extern const double DAT_010704e8;
 extern const double gModifierZero;
 extern const float DAT_01073f20;
-extern int DAT_011a9bd0;
-extern bool DAT_011a0295;
+extern int NiColorA_BLACK; // src: XBOX_RETAIL_PDB 0x83043c0c (old: DAT_011a9bd0)
+extern bool LoadingMenu_bDoTileUpdate; // src: XBOX_RETAIL_PDB 0x83024ba1 (old: DAT_011a0295)
 extern TESGlobalValueReader* DAT_011c3f3c;
-extern BGSMoviePlayer* DAT_0126fac4;
+extern BGSMoviePlayer* pMoviePlayer; // src: XBOX_RETAIL_PDB 0x8308f74c (old: DAT_0126fac4)
 extern LoadingFloatSetting originalRuntimeFloatSetting1218;
 struct PC7d;
 extern PC7d* g_thePlayer;
@@ -1128,14 +1130,14 @@ void LoadingMenu::_Create(TESForm* apLocation)
     }
 
     if (((fnv_007890e0::FUN_00424940_shell*)InterfaceManager_GetSingleton())->InterfaceManager_GetMenuMode() != 3)
-        ((fnv_007890e0::FUN_0041fd00_shell*)InterfaceManager_GetSingleton())->FUN_0041fd00(2);
+        ((fnv_007890e0::ExtraPatrolRefData_View4*)InterfaceManager_GetSingleton())->ExtraPatrolRefData_SetPatrolRefData(2);
 
     HUDMainMenu::UpdateVisibilityState(5);
     HUDMainMenu::UpdateTargetReference(0, false, false);
     InterfaceH_loadingmenu::Interface_SetCrosshairTargetType(0);
 
-    if (fnv_007890e0::g_thePlayer && !fnv_007890e0::DAT_0126fac4->IsPlaying())
-        fnv_007890e0::DAT_0126fac4->RequestInterruption();
+    if (fnv_007890e0::g_thePlayer && !fnv_007890e0::pMoviePlayer->IsPlaying())
+        fnv_007890e0::pMoviePlayer->RequestInterruption();
 
     psleep = Tile::FindMenuById(0x3f4);
     if (psleep)
@@ -1143,11 +1145,11 @@ void LoadingMenu::_Create(TESForm* apLocation)
 
     *(TESForm**)((char*)this + 0x1e8) = apLocation;
 
-    if (DAT_011a0294 || fnv_007890e0::DAT_011c3f3c->GetValue() != fnv_007890e0::gModifierZero)
+    if (LoadingMenu_bInitialLoad || fnv_007890e0::DAT_011c3f3c->GetValue() != fnv_007890e0::gModifierZero)
     {
         this->HideAllBut(0, false);
     }
-    else if (DAT_011d8907 || ((fnv_007890e0::OSGlobalsH*)g_osGlobals)->Main_GameReset())
+    else if (Interface_bIsLoadingNewGame || ((fnv_007890e0::OSGlobalsH*)g_osGlobals)->Main_GameReset())
     {
         this->ShowPlayerTiles(false);
         ((fnv_007890e0::NiRendererH*)fnv_007890e0::NiXenonRenderer_GetRenderer())->StartScene();
@@ -1173,7 +1175,7 @@ void LoadingMenu::_Create(TESForm* apLocation)
             case 0x40:
             case 0x69:
                 this
-                    ->SetFloatFlag(9, ((fnv_007890e0::FUN_00575d10_shell*)*(TESForm**)((char*)this + 0x1e8))->TESObjectREFR_GetInterior());
+                    ->SetFloatFlag(9, ((fnv_007890e0::TESObjectREFR_View186*)*(TESForm**)((char*)this + 0x1e8))->TESObjectREFR_GetInterior());
                 break;
             }
         }
@@ -1182,7 +1184,7 @@ void LoadingMenu::_Create(TESForm* apLocation)
             this->HideAllBut(0xb, false);
             this->SetFloatFlag(4, false);
             *(unsigned int*)((char*)this + 0x1e4) = gm_GetTickCount();
-            fnv_007890e0::DAT_011a0295 = true;
+            fnv_007890e0::LoadingMenu_bDoTileUpdate = true;
         }
         else
         {
@@ -1194,7 +1196,7 @@ void LoadingMenu::_Create(TESForm* apLocation)
         ((fnv_007890e0::NiRendererH*)fnv_007890e0::NiXenonRenderer_GetRenderer())->FinishScene();
     }
 
-    fnv_007890e0::NiXenonRenderer_GetRenderer()->SetBackgroundColor(&fnv_007890e0::DAT_011a9bd0);
+    fnv_007890e0::NiXenonRenderer_GetRenderer()->SetBackgroundColor(&fnv_007890e0::NiColorA_BLACK);
 
     if (reinterpret_cast<fnv_007890e0::NiNodeV*>(((Tile3D*)(*(Tile**)((char*)this + 0x54)))->GetModel_0056c7f0()))
     {
@@ -1232,7 +1234,7 @@ void LoadingMenu::_Create(TESForm* apLocation)
         }
 
         this->MakeLoadScreenList();
-        if (!DAT_011a0294)
+        if (!LoadingMenu_bInitialLoad)
         {
             this->UpdateLoadingScreenText(false);
             this->LoadingMenu_AdvanceScreen();
@@ -1247,7 +1249,7 @@ void LoadingMenu::_Create(TESForm* apLocation)
 
         p3dtile = (Tile3D*)(*(Tile**)((char*)this + 0x28));
         p3dtile->Tile3D_PlaySequence("Left");
-        data.FUN_0043d410(0.0f, true, false);
+        data.NiUpdateData_Constructor(0.0f, true, false);
         reinterpret_cast<fnv_007890e0::NiNodeV*>(p3dtile->GetModel_0056c7f0())->Update(data);
         this->FadeIn();
         *(unsigned int*)((char*)this + 0x1e4) = 0;
@@ -1255,8 +1257,8 @@ void LoadingMenu::_Create(TESForm* apLocation)
 
     LoadingMenu::UpdateLoadingMenuState();
 
-    if ((DAT_011a0294 || !apLocation) && BSAudio::GetSingleton()->IsPatrolling() &&
-        !*((SettingT_GameSettingCollection_*)&g_011ded5c)->String())
+    if ((LoadingMenu_bInitialLoad || !apLocation) && BSAudio::GetSingleton()->IsPatrolling() &&
+        !*((SettingT_GameSettingCollection_*)&sStartingCell)->String())
     {
         if (!BSAudio::GetSingleton()->TESRegionData_GetPriority())
         {
@@ -1264,7 +1266,7 @@ void LoadingMenu::_Create(TESForm* apLocation)
             this->SetFloatFlag(2, true);
         }
     }
-    else if (!DAT_011a0294 && BSAudio::GetSingleton()->IsPatrolling())
+    else if (!LoadingMenu_bInitialLoad && BSAudio::GetSingleton()->IsPatrolling())
     {
         if (!BSAudio::GetSingleton()->TESRegionData_GetPriority())
         {
@@ -1399,7 +1401,7 @@ int LoadingMenu_GetClassStatic()
 class TES;
 class TESSound;
 #include "../../../../include/MEDIATYPE.h"
-extern bool DAT_011a0295;
+extern bool LoadingMenu_bDoTileUpdate; // src: XBOX_RETAIL_PDB 0x83024ba1 (old: DAT_011a0295)
 extern bool DAT_011da0c9;
 extern float DAT_011dd300;
 extern float DAT_011dd338;
@@ -1408,8 +1410,8 @@ extern double DAT_0101db88;
 extern const double runtimeInitializationDouble5;
 extern double _gModifierZero;
 extern TES* g_TES;
-extern SettingT_GameSettingCollection_ g_011de740;
-extern SettingT_GameSettingCollection_ g_011da0f0;
+extern SettingT_GameSettingCollection_ BGSMoviePlayer_sMainMenuMovieIntro; // src: XBOX_RETAIL_PDB 0x830297fc (old: g_011de740)
+extern SettingT_GameSettingCollection_ LoadingMenu_sTitleMusic; // src: XBOX_RETAIL_PDB 0x83024bf0 (old: g_011da0f0)
 void* memset(void*, int, unsigned int);
 int sprintf_s(char*, unsigned int, const char*, ...);
 unsigned int BSStringLength(const char*);
@@ -1426,7 +1428,7 @@ class TESGlobalValueReader
 };
 extern TESGlobalValueReader* DAT_011c3f3c;
 
-extern BGSMoviePlayer* DAT_0126fac4;
+extern BGSMoviePlayer* pMoviePlayer; // src: XBOX_RETAIL_PDB 0x8308f74c (old: DAT_0126fac4)
 // pdb: class FalloutAudioMedia, size 0x1, 0 members
 struct FalloutAudioMedia
 {
@@ -1445,13 +1447,13 @@ struct BSSimpleListTESRaceSize
 };
 
 // @fnv 0x00789820
-// src: XBOX_PDB 0x00789820
+// src: XBOX_RETAIL_PDB 0x82556db0 (was XBOX_PDB)
 // pdb: LoadingMenu::Update | LoadingMenu.obj | retail, string-set bridge, high
 // pdb locals: CurrTime, CrossTime, fTileAlpha, fSlide02Alpha, fSlide01Alpha, cfilename, p3dtile, data
-void LoadingMenu::Update_00789820()
+void LoadingMenu::LoadingMenu_Update()
 {
 
-    DAT_011a0295 = true;
+    LoadingMenu_bDoTileUpdate = true;
     if (this->m_iStateFlags & 1)
     {
         this->m_iStateFlags &= ~1;
@@ -1497,18 +1499,18 @@ void LoadingMenu::Update_00789820()
         this
             ->UpdateLoadScreen((TESLoadScreen*)*_ref_006815c0(this->m_pkLoadScreenList), fSlide02Alpha,
                                2);
-        DAT_011a0295 = true;
+        LoadingMenu_bDoTileUpdate = true;
     }
 
     if (CurrTime - this->m_uiFirstStateValue < 3000)
     {
-        if (DAT_011a0294 && !this->GetFloat(0) && !DAT_0126fac4->IsPlaying() &&
-            BSStringLength(((SettingT_GameSettingCollection_*)&g_011de740)->String()) && !DAT_011da0c9)
+        if (LoadingMenu_bInitialLoad && !this->GetFloat(0) && !pMoviePlayer->IsPlaying() &&
+            BSStringLength(((SettingT_GameSettingCollection_*)&BGSMoviePlayer_sMainMenuMovieIntro)->String()) && !DAT_011da0c9)
         {
             char cfilename[64];
             memset(cfilename, 0, 64);
             sprintf_s(cfilename, 64, "Data\\Music\\Special\\%s.mp3",
-                      ((SettingT_GameSettingCollection_*)&g_011da0f0)->String());
+                      ((SettingT_GameSettingCollection_*)&LoadingMenu_sTitleMusic)->String());
             FalloutAudio_SetMainMenuMusic(true);
             FalloutAudioMedia::PlayMedia(MEDIATYPE_MEDIA_MAINMENU, cfilename, 0, true, true, 0.0f, 0);
             FalloutAudioMedia_MediaMenuUnPause();
@@ -1517,18 +1519,18 @@ void LoadingMenu::Update_00789820()
             this->m_pTiles[0]->GetModel_0056c7f0()->SetAppCulled(true);
             this->m_pTiles[32]->Set(0xfa9, 0.0f, true);
             this->m_pTiles[33]->Set(0xfa9, 255.0f, true);
-            DAT_0126fac4->StartPlayback(((SettingT_GameSettingCollection_*)&g_011de740)->String(), 0, -1, 0, 0, 0.0f);
+            pMoviePlayer->StartPlayback(((SettingT_GameSettingCollection_*)&BGSMoviePlayer_sMainMenuMovieIntro)->String(), 0, -1, 0, 0, 0.0f);
             DAT_011da0c9 = true;
             this->m_pTiles[11]->Set(0xfa3, 1);
-            DAT_011a0295 = true;
+            LoadingMenu_bDoTileUpdate = true;
         }
-        else if (DAT_011a0294 && !this->GetFloat(0) && !DAT_0126fac4->IsPlaying() && !DAT_011da0c9 &&
-                 !BSStringLength(((SettingT_GameSettingCollection_*)&g_011de740)->String()))
+        else if (LoadingMenu_bInitialLoad && !this->GetFloat(0) && !pMoviePlayer->IsPlaying() && !DAT_011da0c9 &&
+                 !BSStringLength(((SettingT_GameSettingCollection_*)&BGSMoviePlayer_sMainMenuMovieIntro)->String()))
         {
             char cfilename[64];
             memset(cfilename, 0, 64);
             sprintf_s(cfilename, 64, "Data\\Music\\Special\\%s.mp3",
-                      ((SettingT_GameSettingCollection_*)&g_011da0f0)->String());
+                      ((SettingT_GameSettingCollection_*)&LoadingMenu_sTitleMusic)->String());
             FalloutAudio_SetMainMenuMusic(true);
             FalloutAudioMedia::PlayMedia(MEDIATYPE_MEDIA_MAINMENU, cfilename, 0, true, true, 0.0f, 0);
             FalloutAudioMedia_MediaMenuUnPause();
@@ -1539,7 +1541,7 @@ void LoadingMenu::Update_00789820()
     }
     else if (!this->m_uiLoadScreenIndex)
     {
-        if (DAT_011a0294)
+        if (LoadingMenu_bInitialLoad)
         {
             while (!g_TES)
                 BSSleep(5);
@@ -1560,7 +1562,7 @@ void LoadingMenu::Update_00789820()
         Tile3D* p3dtile = (Tile3D*)this->m_pTiles[0];
         if (p3dtile->Tile3D_IsPlaying())
         {
-            if (!DAT_011a0294 && DAT_011c3f3c->GetValue() == _gModifierZero && !StartMenu_MainMenuIsActive() &&
+            if (!LoadingMenu_bInitialLoad && DAT_011c3f3c->GetValue() == _gModifierZero && !StartMenu_MainMenuIsActive() &&
                 (!this->GetFloat(3) ||
                  ((Tile*)this->m_pTiles[34])->ContainsTrait(0xfa3)))
                 this->UpdateLoadingScreenText(0);
@@ -1569,10 +1571,10 @@ void LoadingMenu::Update_00789820()
             ((NiControllerManager*)((TESTopicInfo*)p3dtile)->GetConversationData())
                 ->StopSequence(GetLoadingTileSequence(p3dtile), 0.0f);
             this->UpdateLoadingScreenTip();
-            if (DAT_011a0294 && this->m_pkLoadScreenList == &this->m_kLoadScreenItems)
+            if (LoadingMenu_bInitialLoad && this->m_pkLoadScreenList == &this->m_kLoadScreenItems)
                 this->SetFloatFlag(0, true);
         }
-        else if (!DAT_011a0294 || !this->GetFloat(0))
+        else if (!LoadingMenu_bInitialLoad || !this->GetFloat(0))
         {
             if (!this->GetFloat(3) && !this->GetFloat(8))
             {
@@ -1844,17 +1846,18 @@ void LoadingMenu_SetupForMainMenu(bool abCreate)
 }
 
 void _Deallocate(void*);
-struct S0078d3f0
+struct LoadingMenuThread_View // src: XBOX_RETAIL_PDB 0x82553008 (old: S0078d3f0)
 {
-    void FUN_0078d420();
-    void* FUN_0078d3f0(unsigned int);
+    void LoadingMenuThread_Destructor();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0078d420 on this, deallocates this when flags has bit 0 set, and returns this.
+// Calls LoadingMenuThread_Destructor on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0078d3f0
+// src: XBOX_RETAIL_PDB 0x82553008
 // pdb: LoadingMenuThread::`scalar deleting destructor' | LoadingMenu.obj | retail, vtable slot, high
-void* S0078d3f0::FUN_0078d3f0(unsigned int flags)
+void* LoadingMenuThread_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_0078d420();
+    this->LoadingMenuThread_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -1868,7 +1871,7 @@ void UpdateIfEnabled(int aiValue)
         ((LoadingMenu*)BSSystemUtility::s_iUpdateEnabled)->pLocation == 0)
     {
         LoadingMenu_FlagReset(true);
-        ((LoadingMenu*)BSSystemUtility::s_iUpdateEnabled)->Reset_00788ab0(aiValue);
+        ((LoadingMenu*)BSSystemUtility::s_iUpdateEnabled)->LoadingMenu_Reset(aiValue);
     }
 }
 
@@ -1963,9 +1966,9 @@ LoadingMenu::~LoadingMenu()
             m_kLoadScreenTextures[i] = 0;
         }
     }
-    DAT_011d8907 = false;
+    Interface_bIsLoadingNewGame = false;
     ((fnv_007887a0::RendX*)fnv_007887a0::NiXenonRenderer_GetRenderer())->SetBackground(&m_kLoadingScreenColor);
-    if (StartMenu_MainMenuIsActive() || (DAT_011a0294 && *((SettingT_GameSettingCollection_*)&g_011ded5c)->String()))
+    if (StartMenu_MainMenuIsActive() || (LoadingMenu_bInitialLoad && *((SettingT_GameSettingCollection_*)&sStartingCell)->String()))
     {
         if (((PatrolActorPackageData*)BSAudio::GetSingleton())->IsPatrolling())
             fnv_007887a0::FalloutAudioMedia::FadeOutMedia(4000, (MEDIATYPE)0);
@@ -1979,7 +1982,7 @@ LoadingMenu::~LoadingMenu()
     if (this->GetFloat(2) && BSAudio::GetSingleton()->TESRegionData_GetPriority())
         BSAudio::GetSingleton()->SetUseMultipleThreads(false);
     ((fnv_007887a0::S1740*)BSAudio::GetSingleton())->BSAudio_UnMute(1000);
-    DAT_011a0294 = false;
+    LoadingMenu_bInitialLoad = false;
     fnv_007887a0::LoadingMenu_FlushLoadScreenList((char*)this);
     ((fnv_007887a0::SndX*)&m_kSecondDate)->Stop();
     ((fnv_007887a0::SndX*)&m_kSecondDate)->PausePlayback();
@@ -1995,14 +1998,14 @@ LoadingMenu::~LoadingMenu()
 
 extern "C" int __cdecl tolower(int);
 
-extern SettingT_GameSettingCollection_ g_011d3000;
-extern bool DAT_011a0295;
-struct LoadScreenNode_r8a280
+extern SettingT_GameSettingCollection_ sVDSGPlate; // src: XBOX_RETAIL_PDB 0x8301a2b0 (old: g_011d3000)
+extern bool LoadingMenu_bDoTileUpdate; // src: XBOX_RETAIL_PDB 0x83024ba1 (old: DAT_011a0295)
+struct NiPoint3_View222 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: LoadScreenNode_r8a280)
 {
     TESLoadScreen** _ref_006815c0();
 };
 
-// Hashes the current candidate's full name, then sets the description and game-setting text on menu tiles and marks DAT_011a0295 true.
+// Hashes the current candidate's full name, then sets the description and game-setting text on menu tiles and marks LoadingMenu_bDoTileUpdate true.
 // @fnv 0x0078a280
 // pdb: LoadingMenu::SetScreenInfo | LoadingMenu.obj | debug, call graph, medium
 // pdb params: abRefreshCurrent
@@ -2010,7 +2013,7 @@ struct LoadScreenNode_r8a280
 void LoadingMenu::UpdateLoadingScreenText(bool abRefreshCurrent)
 {
     unsigned int iplateno = 0;
-    const char* pName = reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(*((LoadScreenNode_r8a280*)m_pkLoadScreenList)->_ref_006815c0()) + offsetof(TESLoadScreen, FullNameComponent) - offsetof(TESFullName, m_kName))->GetFullName();
+    const char* pName = reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(*((NiPoint3_View222*)m_pkLoadScreenList)->_ref_006815c0()) + offsetof(TESLoadScreen, FullNameComponent) - offsetof(TESFullName, m_kName))->GetFullName();
     while (*pName)
         iplateno = (iplateno << 5) + iplateno + tolower(*pName++);
     iplateno %= 100000;
@@ -2019,7 +2022,7 @@ void LoadingMenu::UpdateLoadingScreenText(bool abRefreshCurrent)
         m_iStateFlags |= 1;
         m_pTiles[34]->Set(
             0xfc4,
-            ((TESDescription*)((char*)*((LoadScreenNode_r8a280*)m_pkLoadScreenList)->_ref_006815c0() + 0x24))
+            ((TESDescription*)((char*)*((NiPoint3_View222*)m_pkLoadScreenList)->_ref_006815c0() + 0x24))
                 ->GetDescription(0, (CHUNK_ID)0x43534544),
             true);
     }
@@ -2028,12 +2031,12 @@ void LoadingMenu::UpdateLoadingScreenText(bool abRefreshCurrent)
         m_iStateFlags |= 2;
         m_pTiles[35]->Set(
             0xfc4,
-            ((TESDescription*)((char*)*((LoadScreenNode_r8a280*)m_pkLoadScreenList)->_ref_006815c0() + 0x24))
+            ((TESDescription*)((char*)*((NiPoint3_View222*)m_pkLoadScreenList)->_ref_006815c0() + 0x24))
                 ->GetDescription(0, (CHUNK_ID)0x43534544),
             true);
     }
-    m_pTiles[13]->Set(0xfc4, g_011d3000.String(), true);
-    DAT_011a0295 = true;
+    m_pTiles[13]->Set(0xfc4, sVDSGPlate.String(), true);
+    LoadingMenu_bDoTileUpdate = true;
 }
 
 #include "../../../../include/MEM_CONTEXT.h"
@@ -2197,10 +2200,10 @@ void LoadingMenu::ApplyXPBarSettings(LoadingTileSettingsX* apSettings)
     static_cast<LoadingStatsTile*>(m_pTiles[16])->Tile_ApplyRotationOnChildren();
 }
 
-class Base_b7116
+class BSThread_View5 // src: XBOX_DEBUG_PDB 0x830f1ea0 (old: Base_b7116)
 {
   public:
-    virtual ~Base_b7116();
+    virtual ~BSThread_View5();
     unsigned int unk04[11];
 };
 
@@ -2213,21 +2216,22 @@ class Sub_b7116
     ~Sub_b7116();
 };
 
-class FUN_0078d420 : public Base_b7116
+class LoadingMenuThread_View2 : public BSThread_View5 // src: EXE 0x010740ac (old: FUN_0078d420)
 {
   public:
     Sub_b7116 unk30;
     Sub_b7116 unk3c;
 
-    virtual ~FUN_0078d420();
+    virtual ~LoadingMenuThread_View2();
 };
 
 // Destructor for the class; destroys the two Sub_b7116 members unk3c and unk30.
 // @fnv 0x0078d420
+// src: XBOX_DEBUG_PDB 0x82a63af0
 // pdb: LoadingMenu::GetPlayerLevelProgress | LoadingMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to LoadingMenuThread::~LoadingMenuThread
 // pdb locals: fhave, ilow, ihigh, ilevel
-FUN_0078d420::~FUN_0078d420()
+LoadingMenuThread_View2::~LoadingMenuThread_View2()
 {}
 
 class LoadingMenuCreateTile : public Tile
@@ -2241,12 +2245,12 @@ class LoadingMenuCreateProvider
   public:
     LoadingMenuCreateTile* CombatController_GetCombatState();
 };
-extern LoadingMenu* DAT_011da0c0;
-extern LoadingMenuThread* DAT_011da0c4;
+extern LoadingMenu* LoadingMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072c70 (old: DAT_011da0c0)
+extern LoadingMenuThread* LoadingMenu_pLoadingThread; // src: XBOX_RETAIL_PDB 0x83072c74 (old: DAT_011da0c4)
 extern bool DAT_011da0c8;
 LoadingMenuCreateTile* Tile_GetMenuByClass(int);
-void FUN_00717740(int);
-void FUN_0078d020();
+void InterfaceManager_SetCursorAlpha(int);
+void LoadingMenu_ResumeBackgroundThread();
 void* __cdecl operator new(unsigned int);
 
 // Looks up a loading-menu tile by id; if missing, loads loading_menu.xml, initialises the menu, creates the thread and returns the tile.
@@ -2259,9 +2263,9 @@ LoadingMenuCreateTile* __cdecl CreateLoadingMenuTile(TESForm* form, bool refresh
     LoadingMenuCreateTile* menu = Tile_GetMenuByClass(LoadingMenu_GetClassStatic());
     if (menu)
     {
-        DAT_011da0c0->FUN_00458080(3, true);
-        DAT_011da0c0->Reset_00788ab0(form);
-        DAT_011da0c0->FUN_00458080(10, visible);
+        LoadingMenu_pMe->FUN_00458080(3, true);
+        LoadingMenu_pMe->LoadingMenu_Reset(form);
+        LoadingMenu_pMe->FUN_00458080(10, visible);
         return menu;
     }
     DAT_011da0c8 = true;
@@ -2272,26 +2276,26 @@ LoadingMenuCreateTile* __cdecl CreateLoadingMenuTile(TESForm* form, bool refresh
     LoadingMenu* tile = existing->GetMenu();
     if (tile && tile->GetClass() == LoadingMenu_GetClassStatic())
     {
-        FUN_00717740(0);
-        tile->FUN_00a1dc70(reinterpret_cast<TileMenu*>(existing), false);
-        DAT_011da0c0 = tile;
-        DAT_011da0c0->GetPlayerTileDefaultSettings();
-        DAT_011da0c0->InitStatsTilesList();
-        DAT_011da0c0->LoadingMenu_InitObjectiveTilesList();
-        DAT_011da0c0->InitTipTilesList();
-        DAT_011da0c0->InitXPProgressTilesList();
-        DAT_011da0c0->UpdateObjectiveTilesVisibilities(false);
-        DAT_011da0c0->UpdateTipTilesVisibilities(false);
-        DAT_011da0c0->UpdateStatsTilesVisibilities(false);
-        DAT_011da0c0->UpdateXPProgressTilesVisibilities(false);
-        DAT_011da0c0->_Create(form);
-        DAT_011da0c0->FUN_00458080(10, visible);
-        if (!DAT_011da0c4)
-            DAT_011da0c4 = new LoadingMenuThread;
+        InterfaceManager_SetCursorAlpha(0);
+        tile->Menu_SetMenuTile(reinterpret_cast<TileMenu*>(existing), false);
+        LoadingMenu_pMe = tile;
+        LoadingMenu_pMe->GetPlayerTileDefaultSettings();
+        LoadingMenu_pMe->InitStatsTilesList();
+        LoadingMenu_pMe->LoadingMenu_InitObjectiveTilesList();
+        LoadingMenu_pMe->InitTipTilesList();
+        LoadingMenu_pMe->InitXPProgressTilesList();
+        LoadingMenu_pMe->UpdateObjectiveTilesVisibilities(false);
+        LoadingMenu_pMe->UpdateTipTilesVisibilities(false);
+        LoadingMenu_pMe->UpdateStatsTilesVisibilities(false);
+        LoadingMenu_pMe->UpdateXPProgressTilesVisibilities(false);
+        LoadingMenu_pMe->_Create(form);
+        LoadingMenu_pMe->FUN_00458080(10, visible);
+        if (!LoadingMenu_pLoadingThread)
+            LoadingMenu_pLoadingThread = new LoadingMenuThread;
         else if (refresh)
-            FUN_0078d020();
-        reinterpret_cast<LoadingMenu*>(DAT_011da0c0)->m_pTiles[32]->Set(0xfa9, 0);
-        reinterpret_cast<LoadingMenu*>(DAT_011da0c0)->m_pTiles[33]->Set(0xfa9, 0);
+            LoadingMenu_ResumeBackgroundThread();
+        reinterpret_cast<LoadingMenu*>(LoadingMenu_pMe)->m_pTiles[32]->Set(0xfa9, 0);
+        reinterpret_cast<LoadingMenu*>(LoadingMenu_pMe)->m_pTiles[33]->Set(0xfa9, 0);
         return existing;
     }
     else if (tile && _ref_00726070(tile))
@@ -2347,10 +2351,10 @@ void LoadingMenu::MakeLoadScreenList()
         cleared = true;
     }
     SetFlag(5, StartMenu_MainMenuIsActive() || (unsigned char)schedule->Main_GameReset());
-    if (DAT_011a0294 && !StartMenu_MainMenuIsActive())
+    if (LoadingMenu_bInitialLoad && !StartMenu_MainMenuIsActive())
     {
         int index = 0;
-        if (IsSpecial(((SettingT_GameSettingCollection_*)&g_011de740)->String()))
+        if (IsSpecial(((SettingT_GameSettingCollection_*)&BGSMoviePlayer_sMainMenuMovieIntro)->String()))
             index = 3;
         for (; index < 5; NextScreen(&index, 0))
         {
@@ -2367,7 +2371,7 @@ void LoadingMenu::MakeLoadScreenList()
         ScreenArray screenArray;
         Gather(screenArray);
         Build(screenArray);
-        if (pLocation && ((ScreenList*)&m_kLoadScreenItems)->Count() < *reinterpret_cast<unsigned int*>(((SettingT_GameSettingCollection_*)&g_011da138)->Int()) && !GetIsLocationSpecificLoadScreensOnly())
+        if (pLocation && ((ScreenList*)&m_kLoadScreenItems)->Count() < *reinterpret_cast<unsigned int*>(((SettingT_GameSettingCollection_*)&LoadingMenu_iMaxScreens)->Int()) && !GetIsLocationSpecificLoadScreensOnly())
         {
             pLocation = 0;
             Gather(screenArray);
@@ -2545,7 +2549,7 @@ void LoadingMenu::UpdateMenuTiles(Options* options)
             {
                 float width = float(m_kTileRectangle.right - m_kTileRectangle.left);
                 Extent extent;
-                FUN_005bd5b0()->Measure(&extent, ((SettingT_GameSettingCollection_*)&g_011d40f0)->String(),
+                FUN_005bd5b0()->Measure(&extent, ((SettingT_GameSettingCollection_*)&sCurrentObjective)->String(),
                                         options->font, width, 0);
                 float height = extent.y;
                 tile->Set(0xfa2, height, true);
@@ -2566,7 +2570,7 @@ void LoadingMenu::SetTileAlpha(void* apTile, float afPct)
     if (apTile == m_pTiles[33])
         return;
     afPct = BSMIN(afPct, 1.0f);
-    afPct = BSMAX_00404010(afPct, 0.0f);
+    afPct = BSMAX_2(afPct, 0.0f);
     if (((Tile*)apTile)->GetType() == 0x388)
     {
         SetAlphaRecursive(((Tile*)apTile)->GetModel_0056c7f0(), afPct);
@@ -2575,14 +2579,14 @@ void LoadingMenu::SetTileAlpha(void* apTile, float afPct)
     if (apTile == m_pTiles[12])
         afPct = 1.0f - afPct;
     static_cast<Tile*>(apTile)->Set(0xfa9, afPct * 255.0, true);
-    DAT_011a0295 = true;
+    LoadingMenu_bDoTileUpdate = true;
     void* pPos = ((::TileList*)((char*)apTile + 4))->GetHeadPos();
     while (pPos)
         SetTileAlpha(((::TileList*)((char*)apTile + 4))->GetNext(pPos), afPct);
 }
 
 namespace fnv_0078bb60 {
-extern bool DAT_011a0296;
+extern bool bUpdatePlayerTilePositions; // src: XBOX_RETAIL_PDB 0x83024ba2 (old: DAT_011a0296)
 struct PerkEntryX : BGSPerkEntry
 {
     void* FUN_005f36f0();
@@ -2591,7 +2595,7 @@ struct PerkEntryX : BGSPerkEntry
 };
 } // namespace fnv_0078bb60
 
-// Applies the selected perk entry's settings to the loading menu tiles, XP bar, or menu tiles based on its type, then clears DAT_011a0296.
+// Applies the selected perk entry's settings to the loading menu tiles, XP bar, or menu tiles based on its type, then clears bUpdatePlayerTilePositions.
 // @fnv 0x0078bb60
 // src: XBOX_PDB 0x0078bb60
 // pdb: LoadingMenu::UpdatePlayerTileSettings | LoadingMenu.obj | retail, upstream name already matches, high
@@ -2631,18 +2635,18 @@ void LoadingMenu::UpdatePlayerTileSettings(BGSPerkEntry* pLoadScreen)
         }
     }
 
-    fnv_0078bb60::DAT_011a0296 = false;
+    fnv_0078bb60::bUpdatePlayerTilePositions = false;
 }
 
 namespace s78cc50 {
 
 struct VATSCamera
 {
-    int FUN_0078cdf0();
+    int Main_GetMenuBGTexture();
 };
 
-extern VATSCamera* DAT_011dea0c;
-extern bool DAT_011a0294;
+extern VATSCamera* appMain; // src: XBOX_RETAIL_PDB 0x83077ddc (old: DAT_011dea0c)
+extern bool LoadingMenu_bInitialLoad; // src: XBOX_RETAIL_PDB 0x83024ba0 (old: DAT_011a0294)
 
 unsigned int Cmd_GetSessionTime_Execute();
 
@@ -2658,9 +2662,9 @@ inline void LoadingMenu::FadeIn()
 
     if (LoadScreenData == 0)
     {
-        if (s78cc50::DAT_011dea0c->FUN_0078cdf0() || s78cc50::DAT_011a0294)
+        if (s78cc50::appMain->Main_GetMenuBGTexture() || s78cc50::LoadingMenu_bInitialLoad)
         {
-            reinterpret_cast<TileMenu*>(m_pTiles[12])->SetSourceTexture(s78cc50::DAT_011dea0c->FUN_0078cdf0());
+            reinterpret_cast<TileMenu*>(m_pTiles[12])->SetSourceTexture(s78cc50::appMain->Main_GetMenuBGTexture());
             LoadScreenData = (unsigned int)(s78cc50::Cmd_GetSessionTime_Execute() + s_fDuration);
         }
         else
@@ -2682,17 +2686,17 @@ inline void LoadingMenu::FadeIn()
 }
 
 void* __fastcall _ref_00726070(void* apNode);
-extern bool DAT_011a0294;
+extern bool LoadingMenu_bInitialLoad; // src: XBOX_RETAIL_PDB 0x83024ba0 (old: DAT_011a0294)
 unsigned int gm_GetTickCount();
 
-// If DAT_011a0294 is set, GetFloat(0) is zero, and p3dtile->FUN_0078a1f0() is false, advance m_pkLoadScreenList and apply the loading texture.
+// If LoadingMenu_bInitialLoad is set, GetFloat(0) is zero, and p3dtile->FUN_0078a1f0() is false, advance m_pkLoadScreenList and apply the loading texture.
 // @fnv 0x0078aa90
 // pdb: LoadingMenu::ForceFinish | LoadingMenu.obj | debug, object-file gap fill, medium
 // pdb locals: p3dtile
 bool LoadingMenu::UpdateLoadingScreen()
 {
     Tile* p3dtile = m_pTiles[0];
-    if (DAT_011a0294 && !GetFloat(0) && !p3dtile->Tile3D_IsPlaying())
+    if (LoadingMenu_bInitialLoad && !GetFloat(0) && !p3dtile->Tile3D_IsPlaying())
     {
         while (_ref_00726070(m_pkLoadScreenList))
             m_pkLoadScreenList = (BSSimpleList<TESLoadScreen*>*)_ref_00726070(m_pkLoadScreenList);
@@ -2778,28 +2782,28 @@ void LoadingMenu::UpdatePlayerTileVisibilities(TESLoadScreen* pLoadScreen, bool 
 }
 
 namespace fnv_00788ab0 {
-extern bool DAT_011a0295;
+extern bool LoadingMenu_bDoTileUpdate; // src: XBOX_RETAIL_PDB 0x83024ba1 (old: DAT_011a0295)
 void* __cdecl NiXenonRenderer_GetRenderer();
 void __cdecl Tile_UpdateAll(bool);
 void __fastcall LoadingMenu_AdvanceScreen(char*);
-class S00788ab0_StartMenu
+class StartMenu_View12 // src: XBOX_DEBUG_PDB 0x825c5dd8 (old: S00788ab0_StartMenu)
 {
   public:
     enum S00788ab0_Flag
     {
         Flag1 = 1
     };
-    virtual ~S00788ab0_StartMenu();
+    virtual ~StartMenu_View12();
     bool IsFlagSet(S00788ab0_Flag);
 };
-struct S00788ab0_MenuTileQuery
+struct Tile_View40 // src: XBOX_RETAIL_PDB 0x827e6a08 (old: S00788ab0_MenuTileQuery)
 {
-    S00788ab0_StartMenu* GetMenu();
+    StartMenu_View12* GetMenu();
 };
 int StartMenu_GetClassStatic();
-S00788ab0_MenuTileQuery* Tile_GetMenuByClass(int);
-void FUN_0078cfc0();
-void FUN_0078d020();
+Tile_View40* Tile_GetMenuByClass(int);
+void LoadingMenu_SuspendBackgroundThread();
+void LoadingMenu_ResumeBackgroundThread();
 void __fastcall NiXenonRenderer_LockRenderer(char*);
 void __fastcall NiXenonRenderer_UnlockRenderer(char*);
 struct S00788ab0_OSQuery
@@ -2810,20 +2814,20 @@ struct S00788ab0_OSQuery
 
 // When GetFloat(3) is nonzero, updates timers and menu state, configures tiles, and assigns value to pLocation.
 // @fnv 0x00788ab0
-// src: COMMUNITY 0x00788ab0
+// src: XBOX_RETAIL_PDB 0x825563f0 (was COMMUNITY)
 // pdb: LoadingMenu::Reset | LoadingMenu.obj | debug, object-file run extension, low
 // pdb params: apLocation
 // pdb locals: pstartMenu
-void LoadingMenu::Reset_00788ab0(int aiExtraCandidates)
+void LoadingMenu::LoadingMenu_Reset(int aiExtraCandidates)
 {
     if (GetFloat(3))
     {
-        fnv_00788ab0::FUN_0078cfc0();
+        fnv_00788ab0::LoadingMenu_SuspendBackgroundThread();
         m_uiFirstStateValue = gm_GetTickCount() - 4000;
-        if (DAT_011d8907 || g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
+        if (Interface_bIsLoadingNewGame || g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
         {
-            fnv_00788ab0::S00788ab0_StartMenu* menu = fnv_00788ab0::Tile_GetMenuByClass(fnv_00788ab0::StartMenu_GetClassStatic())->GetMenu();
-            if (menu && !menu->IsFlagSet(fnv_00788ab0::S00788ab0_StartMenu::Flag1))
+            fnv_00788ab0::StartMenu_View12* menu = fnv_00788ab0::Tile_GetMenuByClass(fnv_00788ab0::StartMenu_GetClassStatic())->GetMenu();
+            if (menu && !menu->IsFlagSet(fnv_00788ab0::StartMenu_View12::Flag1))
             {
                 delete menu;
             }
@@ -2835,7 +2839,7 @@ void LoadingMenu::Reset_00788ab0(int aiExtraCandidates)
         else
         {
             this->ShowPlayerTiles(true);
-            FUN_0078aec0();
+            PrepPlayerTiles();
         }
         pLocation = (TESForm*)aiExtraCandidates;
         MakeLoadScreenList();
@@ -2845,12 +2849,12 @@ void LoadingMenu::Reset_00788ab0(int aiExtraCandidates)
         this->UpdateLoadingScreenText(0);
         fnv_00788ab0::LoadingMenu_AdvanceScreen((char*)this);
         this->ApplyLoadingScreenTexture(0);
-        FUN_0078abd0();
+        NextSwap();
         ++m_uiSecondStateValue;
         this->UpdateLoadingScreenText(0);
         fnv_00788ab0::LoadingMenu_AdvanceScreen((char*)this);
         this->ApplyLoadingScreenTexture(0);
-        FUN_0078abd0();
+        NextSwap();
         this->FUN_00458080((TileIndex)3, false);
         fnv_00788ab0::NiXenonRenderer_LockRenderer((char*)fnv_00788ab0::NiXenonRenderer_GetRenderer());
         if (!((Tile*)m_pTiles[11])->IsVisible())
@@ -2861,7 +2865,7 @@ void LoadingMenu::Reset_00788ab0(int aiExtraCandidates)
         InterfaceManager_GetSingleton()->GetParent()->Set(4003, 0);
         fnv_00788ab0::Tile_UpdateAll(true);
         fnv_00788ab0::NiXenonRenderer_UnlockRenderer((char*)fnv_00788ab0::NiXenonRenderer_GetRenderer());
-        fnv_00788ab0::DAT_011a0295 = true;
-        fnv_00788ab0::FUN_0078d020();
+        fnv_00788ab0::LoadingMenu_bDoTileUpdate = true;
+        fnv_00788ab0::LoadingMenu_ResumeBackgroundThread();
     }
 }

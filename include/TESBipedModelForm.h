@@ -39,9 +39,9 @@ public:
     void InitItem(TESForm* apOwner);
     bool IsPowerArmor();
     bool IsPlayable();
-    bool FUN_0047c850();
+    bool TESActorBaseData_GetCanBeAllRaces();
     bool TESBipedModelForm_HasBackpack();
-    bool FUN_00480af0(int aeBipedSlot, bool abHairTest, bool apBipedModelList);
+    bool TESBipedModelForm_FillsBipedSlot(int aeBipedSlot, bool abHairTest, bool apBipedModelList);
     bool TESBipedModelForm_GetPlayable();
     void TESBipedModelForm_SetAddOnModel(bool value);
     BSFaceGenModel* GetBipedConstraint();

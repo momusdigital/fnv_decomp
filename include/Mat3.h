@@ -48,12 +48,12 @@ public:
     void GetColumn(unsigned int col, NiPoint3& out) const;
     void SetRow(unsigned int row, const Pt& value);
 
-    Mat3 FUN_0043f8d0(const Mat3& other);
-    Mat3* FUN_0043f8d0(Mat3* result, Mat3* input);
-    void FUN_004a0c90(float fAngle);
-    __declspec(noalias) NiPoint3 FUN_004b4500(const NiPoint3& point) const;
-    __declspec(noalias) NiPoint3 FUN_004b4500(const NiPoint3* point) const;
-    void FUN_00cd5880(const void* rotation);
+    Mat3 NiMatrix3_OperatorMultiply(const Mat3& other);
+    Mat3* NiMatrix3_OperatorMultiply(Mat3* result, Mat3* input);
+    void NiMatrix3_MakeZRotation(float fAngle);
+    __declspec(noalias) NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3& point) const;
+    __declspec(noalias) NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3* point) const;
+    void changeBasis(const void* rotation);
 
     static const Mat3 IDENTITY;
 };

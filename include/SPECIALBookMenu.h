@@ -135,7 +135,7 @@ public:
     int GetCurrentStatesActorValue();
     int LoveTesterMenu_GetCurrentStatesActorValue();
     int SPECIALBookMenu_GetTotalPointsUsed();
-    void DoIdle_007c6200();
+    void SPECIALBookMenu_DoIdle();
     bool HandleSpecialBookKey(unsigned int aiButton, int afValue);
     bool TurnPage(bool bForward);
     void InitBook();

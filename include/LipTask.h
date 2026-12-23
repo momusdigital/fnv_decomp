@@ -17,11 +17,11 @@ public:
     virtual void Cancel(BS_TASK_STATE state, void* parent);
     virtual bool GetDescription(char* description, unsigned int bufferSize);
 
-    void InitTerrainManager();
+    void LipTask_Run();
     void LipTask_Finish();
-    void HandleStateChange(int aePreviousState, void* apTaskOwner);
-    bool GetDescription_00905e00(char* apDescription, unsigned int aiBufferSize);
-    int FUN_00c3cff0(int a1, int a2);
+    void LipTask_Cancel(int aePreviousState, void* apTaskOwner);
+    bool LipTask_GetDescription(char* apDescription, unsigned int aiBufferSize);
+    int QueuedFileEntry_GetFile(int a1, int a2);
     using IOTask::QueuedFile_Cancel;
     void QueuedFile_Cancel(int state, void* owner);
 

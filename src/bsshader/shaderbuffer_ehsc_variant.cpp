@@ -17,11 +17,11 @@ class ShaderBufferCollection
 };
 extern MemoryManager g_memoryManager;
 void InitializeShaderBufferTables();
-struct FUN_00aa4060_Manager
+struct MemoryManager_View33 // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00aa4060_Manager)
 {
     void* MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00aa4060_Manager DAT_011f6238;
+extern MemoryManager_View33 DAT_011f6238;
 extern void* DAT_010ef53c;
 extern void FUN_0045cec0(void* object);
 extern void __stdcall FUN_00ec5fce(void* base, unsigned int elementSize, unsigned int count, void (*destructor)(void*));
@@ -38,7 +38,7 @@ struct S00b7fd90_Alloc
     void* Game_DoHeapAlloc(unsigned int uiSize);
 };
 
-struct Thing_b9704
+struct ShaderBufferData // src: XBOX_RETAIL_PDB 0x828eb538 (old: Thing_b9704)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -106,7 +106,7 @@ struct Thing_b9704
     unsigned int unkFC;
     unsigned int unk100;
     unsigned int unk104;
-    Thing_b9704(unsigned int a1, unsigned int apData, Thing_b9704* aiSize);
+    ShaderBufferData(unsigned int a1, unsigned int apData, ShaderBufferData* aiSize);
     static void* operator new(unsigned int size)
     {
         return ((S00b7fd90_Alloc*)&DAT_011f6238)->Game_DoHeapAlloc(size);
@@ -117,17 +117,17 @@ struct Thing_b9704
     }
 };
 
-struct S00b7fd90_cls
+struct ShaderBufferCreator // src: XBOX_RETAIL_PDB 0x828eb768 (old: S00b7fd90_cls)
 {
     unsigned int m_000;
-    Thing_b9704** m_pBase;
+    ShaderBufferData** m_pBase;
     unsigned short m_usMaxSize;
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
     void Expand_b9704(unsigned int newSize);
-    void SetAt_b9704(unsigned int index, Thing_b9704*& item);
-    void ShaderBufferCreator_Add(unsigned int apName, unsigned int apShader, Thing_b9704* aiSize);
+    void SetAt_b9704(unsigned int index, ShaderBufferData*& item);
+    void ShaderBufferCreator_Add(unsigned int apName, unsigned int apShader, ShaderBufferData* aiSize);
 };
 
 // @fnv 0x00b7fd90
@@ -135,9 +135,9 @@ struct S00b7fd90_cls
 // pdb: ShaderBufferCreator::Add | ShaderBuffer.obj | retail, upstream name already matches, high
 // pdb params: apName, apShader, aiSize
 // pdb locals: pdata
-void S00b7fd90_cls::ShaderBufferCreator_Add(unsigned int apName, unsigned int apShader, Thing_b9704* aiSize)
+void ShaderBufferCreator::ShaderBufferCreator_Add(unsigned int apName, unsigned int apShader, ShaderBufferData* aiSize)
 {
-    aiSize = new Thing_b9704(apName, apShader, aiSize);
+    aiSize = new ShaderBufferData(apName, apShader, aiSize);
     unsigned int index = m_usSize;
     if (index >= m_usMaxSize)
     {

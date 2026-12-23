@@ -8,25 +8,25 @@
 // These base serialization entry points are absent from the approved shared header.
 struct ValueModifierEffectSerialization
 {
-    unsigned short FUN_00802d90(Actor* apActor);
-    void FUN_00802db0(Actor* apActor);
-    void FUN_00802dd0(Actor* apActor);
+    unsigned short ValueModifierEffect_GetSaveSize(Actor* apActor);
+    void ValueModifierEffect_SaveGame(Actor* apActor);
+    void ValueModifierEffect_LoadGame(Actor* apActor);
 };
 
 // @fnv 0x0080df90
-// src: XBOX_PDB 0x0080df90
+// src: XBOX_DEBUG_PDB 0x82b26f70 (was XBOX_PDB)
 // pdb: FrenzyEffect::GetSaveSize | FrenzyEffect.obj | debug, vtable slot, medium
 // pdb params: apActor
 // pdb locals: isize
-unsigned short FrenzyEffect::GetSaveSize_0080df90(Actor* apActor)
+unsigned short FrenzyEffect::FrenzyEffect_GetSaveSize(Actor* apActor)
 {
     unsigned short isize = 0;
-    isize += reinterpret_cast<ValueModifierEffectSerialization*>(this)->FUN_00802d90(apActor);
+    isize += reinterpret_cast<ValueModifierEffectSerialization*>(this)->ValueModifierEffect_GetSaveSize(apActor);
     isize += 1;
     return isize;
 }
 
-extern "C" float __cdecl BSMAX_00404010(float, float);
+extern "C" float __cdecl BSMAX_2(float, float);
 extern float DAT_011dc778;
 
 // Subtracts FUN_00404010(0.0f, value) from DAT_011dc778 and stores the result back into DAT_011dc778.
@@ -36,45 +36,45 @@ extern float DAT_011dc778;
 // pdb params: afProjectileWeight
 void _11DC778_Subtract(float value)
 {
-    DAT_011dc778 = DAT_011dc778 - BSMAX_00404010(0.0f, value);
+    DAT_011dc778 = DAT_011dc778 - BSMAX_2(0.0f, value);
 }
 
-extern int DAT_0107a16c;
+extern int FrenzyEffect_vftable; // src: EXE 0x0107a16c (old: DAT_0107a16c)
 struct ValueModifierEffectCtor
 {
     void __thiscall FUN_0080dbb0_ctor(void* a, void* b, void* c);
 };
-// Runs the ValueModifierEffect constructor, installs the vtable pointer at DAT_0107a16c, clears the byte at offset 0x4c, and returns this.
+// Runs the ValueModifierEffect constructor, installs the vtable pointer at FrenzyEffect_vftable, clears the byte at offset 0x4c, and returns this.
 // @fnv 0x0080dbb0
 // pdb: FrenzyEffect::~FrenzyEffect | FrenzyEffect.obj | debug, object-file run extension, low
 void* FrenzyEffect::ConstructFrenzyEffect(void* apArg1, void* apArg2, void* apArg3)
 {
     ((ValueModifierEffectCtor*)this)->FUN_0080dbb0_ctor(apArg1, apArg2, apArg3);
-    *reinterpret_cast<void**>(this) = &DAT_0107a16c;
+    *reinterpret_cast<void**>(this) = &FrenzyEffect_vftable;
     bStartedInCombat = 0;
     return this;
 }
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-// Calls FUN_00802db0 on the actor, then passes this+0x4c and 1 to TESSaveLoadGame::FUN_008579b0.
+// Calls ValueModifierEffect_SaveGame on the actor, then passes this+0x4c and 1 to TESSaveLoadGame::FUN_008579b0.
 // @fnv 0x0080dfd0
-// src: XBOX_PDB 0x0080dfd0
+// src: XBOX_RETAIL_PDB 0x825c4a10 (was XBOX_PDB)
 // pdb: FrenzyEffect::SaveGame | FrenzyEffect.obj | retail, vtable slot, high
 // pdb params: apActor
-void __thiscall FrenzyEffect::SaveGame_0080dfd0(Actor* apActor)
+void __thiscall FrenzyEffect::FrenzyEffect_SaveGame(Actor* apActor)
 {
-    reinterpret_cast<ValueModifierEffectSerialization*>(this)->FUN_00802db0(apActor);
+    reinterpret_cast<ValueModifierEffectSerialization*>(this)->ValueModifierEffect_SaveGame(apActor);
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&bStartedInCombat, 1);
 }
 
 
 // @fnv 0x0080e000
-// src: XBOX_PDB 0x0080e000
+// src: XBOX_RETAIL_PDB 0x825c4a50 (was XBOX_PDB)
 // pdb: FrenzyEffect::LoadGame | FrenzyEffect.obj | retail, vtable slot, high
 // pdb params: apActor
-void FrenzyEffect::LoadGame_0080e000(Actor* apActor)
+void FrenzyEffect::FrenzyEffect_LoadGame(Actor* apActor)
 {
-    reinterpret_cast<ValueModifierEffectSerialization*>(this)->FUN_00802dd0(apActor);
+    reinterpret_cast<ValueModifierEffectSerialization*>(this)->ValueModifierEffect_LoadGame(apActor);
     g_TESSaveLoadGame->ReadTypedData(&bStartedInCombat, 1);
 }
 
@@ -84,10 +84,10 @@ struct Proc_S
 };
 // Calls FUN_0082c000, resolves target and caster, and sets byte at offset 0x4c to 1 when both exist and the target check passes.
 // @fnv 0x0080dd30
-// src: XBOX_PDB 0x0080dd30
+// src: XBOX_RETAIL_PDB 0x825c4950 (was XBOX_PDB)
 // pdb: FrenzyEffect::Start | FrenzyEffect.obj | retail, vtable slot, high
 // pdb locals: ptargetActor, pcasterActor
-void FrenzyEffect::Start_0080dd30()
+void FrenzyEffect::FrenzyEffect_Start()
 {
     ValueModifierEffect::Start();
     Actor* target = ActiveEffect::FUN_0059bb30() ? ActiveEffect::FUN_0059bb30()->GetOwnerActor() : 0;
@@ -98,10 +98,10 @@ void FrenzyEffect::Start_0080dd30()
 
 // Allocates a FrenzyEffect, copies exhausted, calls CopyData and returns the copy.
 // @fnv 0x0080dbf0
-// src: XBOX_PDB 0x0080dbf0
+// src: XBOX_RETAIL_PDB 0x825c4a90 (was XBOX_PDB)
 // pdb: FrenzyEffect::Copy | FrenzyEffect.obj | retail, vtable slot, high
 // pdb locals: presult
-FrenzyEffect* FrenzyEffect::Copy_0080dbf0()
+FrenzyEffect* FrenzyEffect::FrenzyEffect_Copy()
 {
     FrenzyEffect* copy = new FrenzyEffect(m_pEffectInstance, pSpell, pEffect);
     copy->bStartedInCombat = bStartedInCombat;
@@ -126,26 +126,26 @@ struct Population
 
 struct World
 {
-    Population* FUN_00717e50();
+    Population* FOHUDEffectManager_GetPacker();
 };
 
-extern "C" World DAT_011e0e80;
+extern "C" World ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 
 // @fnv 0x0080ddd0
-// src: XBOX_PDB 0x0080ddd0
+// src: XBOX_RETAIL_PDB 0x825c4b30 (was XBOX_PDB)
 // pdb: FrenzyEffect::Finish | FrenzyEffect.obj | retail, vtable slot, high
 // pdb locals: ptargetActor, parray, i, pmob, pactor
-void FrenzyEffect::Finish_0080ddd0()
+void FrenzyEffect::FrenzyEffect_Finish()
 {
     ApplyEffect();
     if (bStartedInCombat)
         return;
     {
-        Actor* actor = ActiveEffect::FUN_0059bb30() ? ActiveEffect::FUN_0059bb30()->FUN_00822b40() : 0;
+        Actor* actor = ActiveEffect::FUN_0059bb30() ? ActiveEffect::FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
         if (actor != 0 && actor->Actor_IsInCombat())
         {
             actor->Unk_10D(0);
-            Population* pPopulation = DAT_011e0e80.FUN_00717e50();
+            Population* pPopulation = ReferenceProcessLists.FOHUDEffectManager_GetPacker();
             for (unsigned int uiIndex = 0; uiIndex < pPopulation->ProcessArray_GetProcessLevelTail(0); uiIndex++)
             {
                 Actor* element = pPopulation->ProcessArray_GetItem(uiIndex);
@@ -357,22 +357,22 @@ struct FrenzyCheckCharacter
     virtual void v184();
     virtual void v185();
     virtual bool IsImmune();
-    unsigned short GetLevel_0087f9f0();
+    unsigned short Actor_GetLevel();
 };
 
 bool MagicFormulas_CheckTargetLevelMagnitude(int aiLevel, float afMagnitude);
 
 // Checks whether apTarget is a valid, non-dead, non-immune character that passes the level and magnitude check for the Frenzy effect.
 // @fnv 0x0080dca0
-// src: XBOX_PDB 0x0080dca0
+// src: XBOX_RETAIL_PDB 0x825c4880 (was XBOX_PDB)
 // pdb: FrenzyEffect::CheckTarget | FrenzyEffect.obj | retail, vtable slot, high
 // pdb params: apTarget
 // pdb locals: pactor
-bool FrenzyEffect::CheckTarget_0080dca0(MagicTarget* apTarget)
+bool FrenzyEffect::CheckTarget(MagicTarget* apTarget)
 {
     FrenzyCheckCharacter* pChar =
         static_cast<FrenzyCheckCharacter*>(FUN_00ec43fb(apTarget, 0, &DAT_011a0ef8, &DAT_011a0f14, 0));
-    if (pChar && !pChar->IsDead(false) && !pChar->IsImmune() && MagicFormulas_CheckTargetLevelMagnitude(pChar->GetLevel_0087f9f0(), GetFloatAtOffset1C()))
+    if (pChar && !pChar->IsDead(false) && !pChar->IsImmune() && MagicFormulas_CheckTargetLevelMagnitude(pChar->Actor_GetLevel(), GetFloatAtOffset1C()))
         return true;
     return false;
 }

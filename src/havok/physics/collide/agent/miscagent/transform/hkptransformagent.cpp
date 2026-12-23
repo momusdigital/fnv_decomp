@@ -1,4 +1,4 @@
-extern "C" void* const DAT_010ce81c[];
+extern "C" void* const hkpSymmetricAgentFlipBodyCollector_vftable[]; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 
 #define FNV64_HKVECTOR4_OWN_ASSIGN
 #define FNV64_HKVECTOR4_OWN_DEFAULT
@@ -181,13 +181,14 @@ struct Caster {
     int unk04;
     int unk08;
     Collector* coll;
-    int ProcessSource(Source* bodyAin, int bodyB, int input, int collector, int startCollector);
+    int hkpTransformAgent_linearCast(Source* bodyAin, int bodyB, int input, int collector, int startCollector);
 };
 // @fnv 0x00d42cf0
+// src: XBOX_RETAIL_PDB 0x82a2aea0
 // pdb: hkpTransformAgent::linearCast | hkpTransformAgent.obj | retail, vtable slot, high
 // pdb params: bodyAin, bodyB, input, collector, startCollector
 // pdb locals: t, copyBodyA
-int Caster::ProcessSource(Source* bodyAin, int bodyB, int input, int collector, int startCollector)
+int Caster::hkpTransformAgent_linearCast(Source* bodyAin, int bodyB, int input, int collector, int startCollector)
 {
     Body* body = bodyAin->body;
     hkTransform xf;
@@ -343,10 +344,10 @@ struct D432F0CollectorBase {
     D432F0CollectorBase() : m_bFound(false) {}
 };
 
-struct D432F0Collector : D432F0CollectorBase {
+struct hkpSymmetricAgentFlipBodyCollector_View3 : D432F0CollectorBase { // src: EXE 0x010ce81c (old: D432F0Collector)
     int m_iData;
 
-    D432F0Collector(int iData) : m_iData(iData) {}
+    hkpSymmetricAgentFlipBodyCollector_View3(int iData) : m_iData(iData) {}
 
     virtual void unk00();
     virtual void unk04();
@@ -354,7 +355,7 @@ struct D432F0Collector : D432F0CollectorBase {
 
 void __cdecl hkpTransformAgent_staticGetPenetrations(int bodyAin, int bodyB, int c, D432F0CollectorBase* collector);
 
-// Constructs a D432F0Collector from d and calls ProcessTransformShapeCollision with b, a, c and the collector.
+// Constructs a hkpSymmetricAgentFlipBodyCollector_View3 from d and calls ProcessTransformShapeCollision with b, a, c and the collector.
 // @fnv 0x00d432f0
 // src: XBOX_RETAIL_PDB 0x00d432f0
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::staticGetPenetrations | hkpTransformAgent.obj | retail, object-file gap fill, high
@@ -362,7 +363,7 @@ void __cdecl hkpTransformAgent_staticGetPenetrations(int bodyAin, int bodyB, int
 // pdb locals: flip
 void __cdecl hkpSymmetricAgentLinearCast_hkpTransformAgent_staticGetPenetrations(int bodyA, int bodyB, int input, int aiData)
 {
-    D432F0Collector collector(aiData);
+    hkpSymmetricAgentFlipBodyCollector_View3 collector(aiData);
     hkpTransformAgent_staticGetPenetrations(bodyB, bodyA, input, &collector);
 }
 
@@ -385,29 +386,29 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpTransformAgent_staticGetClosestPoint
 }
 
 struct CallData { void* descriptor; float bound; unsigned int value; };
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 extern float DAT_0104da48;
 struct Wrapper {
     void hkpTransformAgent_getClosestPoints(void*, void*, unsigned int, CallData*);
-    void UpdateFields_00d434a0(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_4(void*, void*, unsigned int, unsigned int);
 };
-// Builds a CallData from fourth and DAT_0104da48 with descriptor DAT_010ce7fc, then calls FUN_00d42de0 with second, first and third.
+// Builds a CallData from fourth and DAT_0104da48 with descriptor hkpSymmetricAgentFlipCollector_vftable, then calls FUN_00d42de0 with second, first and third.
 // @fnv 0x00d434a0
-// src: GUESS 0x00d434a0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a2b718
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::getClosestPoints | hkpTransformAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
-void Wrapper::UpdateFields_00d434a0(void* bodyA, void* bodyB, unsigned int input, unsigned int collector) {
+void Wrapper::hkpSymmetricAgentLinearCast_getClosestPoints_4(void* bodyA, void* bodyB, unsigned int input, unsigned int collector) {
     CallData data;
     data.value = collector;
     data.bound = DAT_0104da48;
-    data.descriptor = &DAT_010ce7fc;
+    data.descriptor = &hkpSymmetricAgentFlipCollector_vftable;
     hkpTransformAgent_getClosestPoints(bodyB, bodyA, input, &data);
 }
 
 extern "C" __m128 _mm_xor_ps(__m128 a, __m128 b);
 
-extern char DAT_010ce80c[];
+extern char hkpSymmetricAgentFlipCastCollector_vftable[]; // src: EXE 0x010ce80c (old: DAT_010ce80c)
 extern const __m128 DAT_010c44d0;
 
 struct Input_d43620 {
@@ -425,7 +426,7 @@ struct Collector_d43620 {
 
     Collector_d43620* Init(const __m128& dir, int value)
     {
-        m_vtbl = DAT_010ce80c;
+        m_vtbl = hkpSymmetricAgentFlipCastCollector_vftable;
         m_fHitFraction = 3.40282e+38f;
         m_dir = *(const hkVector4*)&dir;
         m_uiFilterValue = value;
@@ -434,16 +435,16 @@ struct Collector_d43620 {
 };
 
 struct Caster_d43620 {
-    int ProcessSource(int bodyAin, int bodyB, const Input_d43620* input, Collector_d43620* collector, Collector_d43620* startCollector);
-    int ProcessAndReturnValue_00d43620(int bodyA, int bodyB, const Input_d43620* input, int collector, int startCollector);
+    int hkpTransformAgent_linearCast(int bodyAin, int bodyB, const Input_d43620* input, Collector_d43620* collector, Collector_d43620* startCollector);
+    int hkpSymmetricAgent_linearCast_6(int bodyA, int bodyB, const Input_d43620* input, int collector, int startCollector);
 };
 
 // @fnv 0x00d43620
-// src: GUESS 0x00d43620 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a2b8f0
 // pdb: hkpSymmetricAgent<hkpTransformAgent>::linearCast | hkpTransformAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: flip, flippedInput, startFlip
-int Caster_d43620::ProcessAndReturnValue_00d43620(int bodyA, int bodyB, const Input_d43620* input, int collector, int startCollector)
+int Caster_d43620::hkpSymmetricAgent_linearCast_6(int bodyA, int bodyB, const Input_d43620* input, int collector, int startCollector)
 {
     Input_d43620 rev = *input;
     rev.m_dir = _mm_xor_ps(input->m_dir, DAT_010c44d0);
@@ -451,8 +452,8 @@ int Caster_d43620::ProcessAndReturnValue_00d43620(int bodyA, int bodyB, const In
     Collector_d43620 c1;
     c1.Init(input->m_dir, collector);
     Collector_d43620 c2;
-    if (startCollector) { c2.Init(input->m_dir, startCollector); return ProcessSource(bodyB, bodyA, &rev, &c1, &c2); }
-    return ProcessSource(bodyB, bodyA, &rev, &c1, 0);
+    if (startCollector) { c2.Init(input->m_dir, startCollector); return hkpTransformAgent_linearCast(bodyB, bodyA, &rev, &c1, &c2); }
+    return hkpTransformAgent_linearCast(bodyB, bodyA, &rev, &c1, 0);
 }
 
 // FUN_00d429c0: thiscall, one stack argument (callee pops 4).
@@ -571,7 +572,7 @@ void FnvCpu_FUN_00d42a50_CpuOwner::hkpTransformAgent_commitPotential(int arg0)
     target->Invoke(arg0);
 }
 
-extern char DAT_010cf280[];
+extern char hkpTransformAgent_vftable[]; // src: EXE 0x010cf280 (old: DAT_010cf280)
 struct Header {
     const char* tag;
     unsigned short byteCount;
@@ -630,7 +631,7 @@ Header* __cdecl BuildHeaderAndDispatchHandler(InputA* pSource,InputB* pPathInput
     header->byteCount=16;
     header->format=1;
     header->userValue=value;
-    header->tag=DAT_010cf280;
+    header->tag=hkpTransformAgent_vftable;
     Root* root=pSource->root;
     Meta* meta=root->meta;
     WorkArea workspace;
@@ -738,17 +739,17 @@ void __cdecl hkpTransformAgent_staticGetPenetrations(
         &childBody, bodyB, input, collector);
 }
 
-struct CallTarget_00d42fc0 { int hkpTransformAgent_updateShapeCollectionFilter(int, int, int, int); };
+struct hkpTransformAgent_View { int hkpTransformAgent_updateShapeCollectionFilter(int, int, int, int); };
 struct SearchObject {
-    int ProcessAndReturnValue_00d43600(unsigned int bodyA, unsigned int bodyB, unsigned int input, unsigned int constraintOwner);
+    int hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_3(unsigned int bodyA, unsigned int bodyB, unsigned int input, unsigned int constraintOwner);
 };
 // @fnv 0x00d43600
-// src: GUESS 0x00d43600 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a2b870
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::updateShapeCollectionFilter | hkpTransformAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, constraintOwner
-int SearchObject::ProcessAndReturnValue_00d43600(unsigned int bodyA, unsigned int bodyB, unsigned int input, unsigned int constraintOwner)
+int SearchObject::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_3(unsigned int bodyA, unsigned int bodyB, unsigned int input, unsigned int constraintOwner)
 {
-    unsigned int uiResult = (unsigned int)((CallTarget_00d42fc0*)this)->hkpTransformAgent_updateShapeCollectionFilter((int)bodyB, (int)bodyA, (int)input, (int)constraintOwner);
+    unsigned int uiResult = (unsigned int)((hkpTransformAgent_View*)this)->hkpTransformAgent_updateShapeCollectionFilter((int)bodyB, (int)bodyA, (int)input, (int)constraintOwner);
     return (int)uiResult;
 }
 
@@ -801,7 +802,7 @@ struct S_00d431b0_Blk {
     int u8c;
 };
 
-struct S_00d431b0 {
+struct hkMotionState_View2 { // src: XBOX_RETAIL_PDB 0x82a2b478 (old: S_00d431b0)
     S_00d431b0_Rows rows;
     S_00d431b0_Blk blk;
     int u90;
@@ -814,7 +815,7 @@ struct S_00d431b0 {
     char ba;
     char bb;
     char bc;
-    S_00d431b0& hkMotionState_ctor(const S_00d431b0& o);
+    hkMotionState_View2& hkMotionState_ctor(const hkMotionState_View2& o);
 };
 
 // Copies the rows, blk, u90-u9c, fa0-fa8 and ba-bc members from o into this object and returns *this.
@@ -822,7 +823,7 @@ struct S_00d431b0 {
 // src: XBOX_RETAIL_PDB 0x00d431b0
 // pdb: hkMotionState::hkMotionState | hkpTransformAgent.obj | retail, object-file gap fill, high
 // pdb params: __that
-S_00d431b0& S_00d431b0::hkMotionState_ctor(const S_00d431b0& aOther) {
+hkMotionState_View2& hkMotionState_View2::hkMotionState_ctor(const hkMotionState_View2& aOther) {
     S_00d431b0_Raw t;
     t.u00 = ((const S_00d431b0_Raw*)&aOther.rows)->u00;
     t.u04 = ((const S_00d431b0_Raw*)&aOther.rows)->u04;
@@ -1259,11 +1260,12 @@ struct hkpGskAgent {
 };
 
 // @fnv 0x00d434e0
+// src: XBOX_RETAIL_PDB 0x82a2b7b0
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::processCollision | hkpTransformAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
 template <>
 // src: GUESS 0x00d434e0 (confidence: low)
-void hkpSymmetricAgent<hkpGskAgent>::ProcessEntries_00d434e0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const GskAgentInput& input, Output& result)
+void hkpSymmetricAgent<hkpGskAgent>::hkpSymmetricAgentLinearCast_processCollision_7(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const GskAgentInput& input, Output& result)
 {
     float oldTime = result.m_fTimeOfImpact.m_uiCommandId;
     AlignedPairData* cp = result.m_pAlignedPairData;
@@ -1459,14 +1461,14 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpTransformAgent_staticLinearCast(int 
     local.m_vComponents = _mm_xor_ps(input->m_vComponents, DAT_010c44d0);
 
     Record_d2e9 rec;
-    rec.m_vtbl = (const unsigned int*)DAT_010ce80c;
+    rec.m_vtbl = (const unsigned int*)hkpSymmetricAgentFlipCastCollector_vftable;
     rec.m_fScalar = DAT_0104da48;
     rec.m_key = *(const hkVector4*)&input->m_vComponents;
     rec.m_uiFilterValue = collector;
 
     if (startCollector != 0) {
         Record_d2e9 rec2;
-        rec2.m_vtbl = (const unsigned int*)DAT_010ce80c;
+        rec2.m_vtbl = (const unsigned int*)hkpSymmetricAgentFlipCastCollector_vftable;
         rec2.m_fScalar = DAT_0104da48;
         rec2.m_key = *(const hkVector4*)&input->m_vComponents;
         rec2.m_uiFilterValue = startCollector;
@@ -1516,7 +1518,7 @@ struct S_00d42b50_MonitorStream {
     bool memoryAvailable() const { return m_kRayEnd < m_pCurrentCommand; }
 };
 
-struct __declspec(align(16)) S_00d42b50_Rot {
+struct __declspec(align(16)) hkQuaternion_View20 { // src: XBOX_DEBUG_PDB 0x832ae350 (old: S_00d42b50_Rot)
     float x, y, z, w;
     void setMul(const hkVector4* a, const hkVector4* b);
 };
@@ -1526,8 +1528,8 @@ struct S_00d42b50_Motion {
     hkTransform m_kMotionTransform;
     hkVector4 unk40;
     hkVector4 unk50;
-    S_00d42b50_Rot unk60;
-    S_00d42b50_Rot unk70;
+    hkQuaternion_View20 unk60;
+    hkQuaternion_View20 unk70;
     hkVector4 unk80;
     hkVector4 unk90;
     float unkA0;
@@ -1569,7 +1571,7 @@ struct S_00d42b50_Agent {
     virtual void ProcessAgent(const S_00d42b50_CdBody& a, const S_00d42b50_CdBody& b, const S_00d42b50_Input& in, S_00d42b50_Output& out);
 };
 
-struct S_00d42b50_Cls {
+struct hkpTransformAgent_View2 { // src: XBOX_RETAIL_PDB 0x82a2ac78 (old: S_00d42b50_Cls)
     int unk00;
     int unk04;
     int unk08;
@@ -1582,7 +1584,7 @@ struct S_00d42b50_Cls {
 // pdb: hkpTransformAgent::processCollision | hkpTransformAgent.obj | retail, string-set bridge, high
 // pdb params: bodyAin, bodyB, input, result
 // pdb locals: ms, copyBodyA, assertBuf, ostr
-void S_00d42b50_Cls::hkpTransformAgent_processCollision(const S_00d42b50_CdBody& bodyAin, const S_00d42b50_CdBody& bodyB, const S_00d42b50_Input& input, S_00d42b50_Output& result)
+void hkpTransformAgent_View2::hkpTransformAgent_processCollision(const S_00d42b50_CdBody& bodyAin, const S_00d42b50_CdBody& bodyB, const S_00d42b50_Input& input, S_00d42b50_Output& result)
 {
     union Scratch {
         unsigned int tick;
@@ -1672,19 +1674,19 @@ struct TtTransform {
 };
 
 struct TtShapeCollection : TtTransform {
-    void UpdateFields_00d43460(int bodyA, int bodyB, int input, int collector);
+    void hkpSymmetricAgentLinearCast_getPenetrations_5(int bodyA, int bodyB, int input, int collector);
 };
 
 // Builds a SectorDesc from d and the static sectorPtrs, then calls TtTransform::FUN_00d42ed0 with b, a, c and that descriptor.
 // @fnv 0x00d43460
-// src: GUESS 0x00d43460 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a2b688
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::getPenetrations | hkpTransformAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
-void TtShapeCollection::UpdateFields_00d43460(int bodyA, int bodyB, int input, int collector) {
+void TtShapeCollection::hkpSymmetricAgentLinearCast_getPenetrations_5(int bodyA, int bodyB, int input, int collector) {
     SectorDesc s;
     s.unk04 = false;
-    s.sectorPtrs = (void*)DAT_010ce81c;
+    s.sectorPtrs = (void*)hkpSymmetricAgentFlipBodyCollector_vftable;
     s.unk08 = collector;
     TtTransform::hkpTransformAgent_getPenetrations(bodyB, bodyA, input, &s);
 }

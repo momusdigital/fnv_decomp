@@ -15,13 +15,13 @@ struct BSStripParticleSystem : NiParticleSystem
     BSStripParticleSystem* CreateParticleSystem(CloningProcess& process);
 };
 
-void* g_01202560;
+void* BSStripParticleSystem_ms_RTTI;
 
 // @fnv 0x00c257c0
 // src: COMMUNITY 0x00c257c0
 void* __cdecl BSStripParticleSystem_GetRTTI()
 {
-    return &g_01202560;
+    return &BSStripParticleSystem_ms_RTTI;
 }
 
 // @fnv 0x00c25730
@@ -36,15 +36,15 @@ void __thiscall BSStripParticleSystem::RenderImmediate(NiRenderer* apkRenderer)
         ((void(__thiscall*)(NiRenderer*, BSStripParticleSystem*))(*(void***)pkRenderer)[112])(pkRenderer, this);
 }
 
-char* __cdecl _FUN_00a7d330(void*);
-// Calls WriteParticleSystemInfo, gets a string from g_01202560, grows pkStrings if its count reached capacity, then stores the string at the current count.
+char* __cdecl NiGetViewerString_2(void*);
+// Calls WriteParticleSystemInfo, gets a string from BSStripParticleSystem_ms_RTTI, grows pkStrings if its count reached capacity, then stores the string at the current count.
 // @fnv 0x00c25770
 // pdb: BSStripParticleSystem::GetViewerStrings | BSStripParticleSystem.obj | retail, object-file run extension, low
 // pdb params: pkStrings
 void BSStripParticleSystem::AppendString(StrArr* pkStrings)
 {
     WriteParticleSystemInfo(pkStrings);
-    char* s = _FUN_00a7d330(g_01202560);
+    char* s = NiGetViewerString_2(BSStripParticleSystem_ms_RTTI);
     unsigned int n = pkStrings->m_usSize;
     if (n >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(n + pkStrings->m_usGrowBy);
@@ -52,7 +52,7 @@ void BSStripParticleSystem::AppendString(StrArr* pkStrings)
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern unsigned int UNK_010be35c;
+extern unsigned int BSStripParticleSystem_vftable; // src: EXE 0x010be35c (old: UNK_010be35c)
 // Allocates the 0x110-byte strip particle system, initializes its base and vtable, then copies it for cloning.
 // @fnv 0x00c257d0
 // pdb: BSStripParticleSystem::CreateClone | BSStripParticleSystem.obj | retail, object-file run extension, low
@@ -64,25 +64,25 @@ BSStripParticleSystem* BSStripParticleSystem::CreateParticleSystem(CloningProces
     BSStripParticleSystem* object = static_cast<BSStripParticleSystem*>(Object_DispatchCommandFour(0x110));
     if (object)
     {
-        object->NiParticleSystem_00c1b5c0();
-        *reinterpret_cast<unsigned int**>(object) = &UNK_010be35c;
+        object->NiParticleSystem_Constructor();
+        *reinterpret_cast<unsigned int**>(object) = &BSStripParticleSystem_vftable;
     }
     else
     {
         object = 0;
     }
-    this->CopyMembers_00c1b6f0(object, process);
+    this->NiParticleSystem_CopyMembers(object, process);
     return object;
 }
 
-void __cdecl FUN_00c1b0b0();
+void __cdecl NiParticleSystem_RegisterStreamables();
 // @fnv 0x00c21940
 // src: XBOX_PDB 0x00c21940
 // pdb: BSStripParticleSystem::RegisterStreamables | BSStripParticleSystem.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl BSStripParticleSystem_RegisterStreamables()
 {
-    FUN_00c1b0b0();
+    NiParticleSystem_RegisterStreamables();
 }
 
 // @fnv 0x00c256f0
@@ -93,14 +93,14 @@ void __thiscall BSStripParticleSystem::OnVisible(NiCullingProcess& kCuller)
     NiGeometry::OnVisible(kCuller);
 }
 
-void __cdecl FUN_00c1b3a0();
+void __cdecl NiParticleSystem_LoadBinary();
 // @fnv 0x00c25700
 // src: XBOX_PDB 0x00c25700
 // pdb: BSStripParticleSystem::LoadBinary | BSStripParticleSystem.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl BSStripParticleSystem_LoadBinary()
 {
-    FUN_00c1b3a0();
+    NiParticleSystem_LoadBinary();
 }
 
 extern "C" void __cdecl LoadModifiers();
@@ -113,17 +113,17 @@ void __cdecl BSStripParticleSystem_LinkObject()
     LoadModifiers();
 }
 
-void __cdecl FUN_00c1b400();
+void __cdecl NiParticleSystem_SaveBinary();
 // @fnv 0x00c25720
 // src: XBOX_PDB 0x00c25720
 // pdb: BSStripParticleSystem::SaveBinary | BSStripParticleSystem.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl BSStripParticleSystem_SaveBinary()
 {
-    FUN_00c1b400();
+    NiParticleSystem_SaveBinary();
 }
 
-extern void FUN_00c1b1d0();
+extern void NiParticleSystem_IsEqual();
 
 // @fnv 0x00c21950
 // src: XBOX_PDB 0x00c21950
@@ -131,5 +131,5 @@ extern void FUN_00c1b1d0();
 // pdb params: pkObject
 void BSStripParticleSystem_IsEqual()
 {
-    FUN_00c1b1d0();
+    NiParticleSystem_IsEqual();
 }

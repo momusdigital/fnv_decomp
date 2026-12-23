@@ -33,7 +33,7 @@ struct PrimitiveStringArray
     virtual ~PrimitiveStringArray();
     void** data_at_04;
     unsigned short capacity_at_08, size_at_0a, used_at_0c, growth_at_0e;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, void*&);
 };
 struct MemoryContextScope
@@ -80,7 +80,7 @@ void HavokOperation::bhkDashpotAction_GetViewerStrings(PrimitiveStringArray* apS
     void* entry = NiViewerStrings_NiGetViewerString_Title(bhkDashpotAction_ms_RTTI);
     unsigned int index = apStrings->size_at_0a;
     if (index >= apStrings->capacity_at_08)
-        apStrings->FUN_0096ad30(index + apStrings->growth_at_0e);
+        apStrings->NiTArray_SetSize_2(index + apStrings->growth_at_0e);
     apStrings->FUN_0096ae90(index, entry);
     OperationParameters parameters = {0, 0, 0, {0, 0, 0, 0}, {0, 0, 0, 0}, 0.1f, 0.01f};
     bhkDashpotAction_CopyCinfo(&parameters);

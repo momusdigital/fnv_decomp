@@ -56,14 +56,14 @@ class DifferentialArray
 {
   public:
     unsigned int GetEntryCount();
-    DifferentialEntry* GetCheckedElement_00662860(unsigned int);
+    DifferentialEntry* std_vector_OperatorIndex_3(unsigned int);
     unsigned int data[6];
 };
 class StatisticalArray
 {
   public:
     unsigned int EvaluateValue_0065cc30();
-    StatisticalEntry* GetElementChecked_00662890(unsigned int);
+    StatisticalEntry* std_vector_OperatorIndex_4(unsigned int);
     unsigned int data[6];
 };
 class FaceGenTriData
@@ -112,27 +112,27 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
         local.found = false;
         for (local.expression = 0; local.expression < 15; local.expression++)
         {
-            if (!BSstricmp(BSFaceGenManager_GetFaceGenExpressionText(local.expression), apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->std_string_debug_c_str()))
+            if (!BSstricmp(BSFaceGenManager_GetFaceGenExpressionText(local.expression), apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->std_string_debug_c_str()))
             {
                 if (!ppExpressionMorphs)
                 {
                     ppExpressionMorphs = new BSFaceGenMorph*[15];
                     memset(ppExpressionMorphs, 0, 60);
                 }
-                local.count = ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
+                local.count = ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
                 ppExpressionMorphs[local.expression] = new BSFaceGenMorphDifferential(local.count);
                 local.differentialMorph = ppExpressionMorphs[local.expression];
                 local.points = (NiPoint3*)((BSSimpleList<BGSPerkEntry*>*)local.differentialMorph)->GetNext();
                 for (local.j = 0; local.j < local.count; local.j++)
                 {
                     local.points[local.j] =
-                        NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                        NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .x,
-                                 ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                                 ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .y,
-                                 ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                                 ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .z);
                 }
@@ -144,27 +144,27 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
             continue;
         for (local.modifier = 0; local.modifier < 17; local.modifier++)
         {
-            if (!BSstricmp(BSFaceGenManager_GetFaceGenModifierText(local.modifier), apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->std_string_debug_c_str()))
+            if (!BSstricmp(BSFaceGenManager_GetFaceGenModifierText(local.modifier), apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->std_string_debug_c_str()))
             {
                 if (!ppModifierMorphs)
                 {
                     ppModifierMorphs = new BSFaceGenMorph*[17];
                     memset(ppModifierMorphs, 0, 68);
                 }
-                local.count = ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
+                local.count = ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
                 ppModifierMorphs[local.modifier] = new BSFaceGenMorphDifferential(local.count);
                 local.differentialMorph = ppModifierMorphs[local.modifier];
                 local.points = (NiPoint3*)((BSSimpleList<BGSPerkEntry*>*)local.differentialMorph)->GetNext();
                 for (local.j = 0; local.j < local.count; local.j++)
                 {
                     local.points[local.j] =
-                        NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                        NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .x,
-                                 ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                                 ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .y,
-                                 ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                                 ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .z);
                 }
@@ -176,27 +176,27 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
             continue;
         for (local.phoneme = 0; local.phoneme < 16; local.phoneme++)
         {
-            if (!BSstricmp(BSFaceGenManager_GetFaceGenPhonemeText(local.phoneme), apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->std_string_debug_c_str()))
+            if (!BSstricmp(BSFaceGenManager_GetFaceGenPhonemeText(local.phoneme), apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->std_string_debug_c_str()))
             {
                 if (!ppPhonemeMorphs)
                 {
                     ppPhonemeMorphs = new BSFaceGenMorph*[16];
                     memset(ppPhonemeMorphs, 0, 64);
                 }
-                local.count = ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
+                local.count = ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
                 ppPhonemeMorphs[local.phoneme] = new BSFaceGenMorphDifferential(local.count);
                 local.differentialMorph = ppPhonemeMorphs[local.phoneme];
                 local.points = (NiPoint3*)((BSSimpleList<BGSPerkEntry*>*)local.differentialMorph)->GetNext();
                 for (local.j = 0; local.j < local.count; local.j++)
                 {
                     local.points[local.j] =
-                        NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                        NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .x,
-                                 ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                                 ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .y,
-                                 ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                                 ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .z);
                 }
@@ -208,27 +208,27 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
             continue;
         for (local.customIndex = 0; local.customIndex < 1; local.customIndex++)
         {
-            if (!BSstricmp(BSFaceGenManager_GetCustomMorphText(local.customIndex), apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->std_string_debug_c_str()))
+            if (!BSstricmp(BSFaceGenManager_GetCustomMorphText(local.customIndex), apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->std_string_debug_c_str()))
             {
                 if (!ppCustomMorphs)
                 {
                     ppCustomMorphs = new BSFaceGenMorph*[1];
                     memset(ppCustomMorphs, 0, 4);
                 }
-                local.count = ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
+                local.count = ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
                 ppCustomMorphs[local.customIndex] = new BSFaceGenMorphDifferential(local.count);
                 local.differentialMorph = ppCustomMorphs[local.customIndex];
                 local.points = (NiPoint3*)((BSSimpleList<BGSPerkEntry*>*)local.differentialMorph)->GetNext();
                 for (local.j = 0; local.j < local.count; local.j++)
                 {
                     local.points[local.j] =
-                        NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                        NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .x,
-                                 ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                                 ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .y,
-                                 ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(local.i)->vertexData)
+                                 ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(local.i)->vertexData)
                                      ->GetCheckedElement(local.j)
                                      .z);
                 }
@@ -245,7 +245,7 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
         local.found = false;
         for (local.expression = 0; local.expression < 15; local.expression++)
         {
-            if (!BSstricmp(BSFaceGenManager_GetFaceGenExpressionText(local.expression), apFaceGenTri->statistical.GetElementChecked_00662890(local.i)->std_string_debug_c_str()))
+            if (!BSstricmp(BSFaceGenManager_GetFaceGenExpressionText(local.expression), apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i)->std_string_debug_c_str()))
             {
                 if (!ppExpressionMorphs)
                 {
@@ -255,10 +255,10 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
                 if (ppExpressionMorphs[local.expression])
                 {
                     Warning(DAT_01065e40,
-                            PrepareScriptMessage(apFaceGenTri->statistical.GetElementChecked_00662890(local.i)->std_string_debug_c_str(), false));
+                            PrepareScriptMessage(apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i)->std_string_debug_c_str(), false));
                     delete ppExpressionMorphs[local.expression];
                 }
-                local.entry = apFaceGenTri->statistical.GetElementChecked_00662890(local.i);
+                local.entry = apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i);
                 local.count = local.entry->matrix.std_vector_float_std_allocator_float_size();
                 ppExpressionMorphs[local.expression] = new BSFaceGenMorphStatistical(local.count, local.entry->columns);
                 local.statisticalMorph = ppExpressionMorphs[local.expression];
@@ -275,7 +275,7 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
             continue;
         for (local.modifier = 0; local.modifier < 17; local.modifier++)
         {
-            if (!BSstricmp(BSFaceGenManager_GetFaceGenModifierText(local.modifier), apFaceGenTri->statistical.GetElementChecked_00662890(local.i)->std_string_debug_c_str()))
+            if (!BSstricmp(BSFaceGenManager_GetFaceGenModifierText(local.modifier), apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i)->std_string_debug_c_str()))
             {
                 if (!ppModifierMorphs)
                 {
@@ -285,10 +285,10 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
                 if (ppModifierMorphs[local.modifier])
                 {
                     Warning(DAT_01065dd0,
-                            PrepareScriptMessage(apFaceGenTri->statistical.GetElementChecked_00662890(local.i)->std_string_debug_c_str(), false));
+                            PrepareScriptMessage(apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i)->std_string_debug_c_str(), false));
                     delete ppModifierMorphs[local.modifier];
                 }
-                local.entry = apFaceGenTri->statistical.GetElementChecked_00662890(local.i);
+                local.entry = apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i);
                 local.count = local.entry->matrix.std_vector_float_std_allocator_float_size();
                 ppModifierMorphs[local.modifier] = new BSFaceGenMorphStatistical(local.count, local.entry->columns);
                 local.statisticalMorph = ppModifierMorphs[local.modifier];
@@ -305,7 +305,7 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
             continue;
         for (local.phoneme = 0; local.phoneme < 16; local.phoneme++)
         {
-            if (!BSstricmp(BSFaceGenManager_GetFaceGenPhonemeText(local.phoneme), apFaceGenTri->statistical.GetElementChecked_00662890(local.i)->std_string_debug_c_str()))
+            if (!BSstricmp(BSFaceGenManager_GetFaceGenPhonemeText(local.phoneme), apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i)->std_string_debug_c_str()))
             {
                 if (!ppPhonemeMorphs)
                 {
@@ -315,10 +315,10 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
                 if (ppPhonemeMorphs[local.phoneme])
                 {
                     Warning(DAT_01065d60,
-                            PrepareScriptMessage(apFaceGenTri->statistical.GetElementChecked_00662890(local.i)->std_string_debug_c_str(), false));
+                            PrepareScriptMessage(apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i)->std_string_debug_c_str(), false));
                     delete ppPhonemeMorphs[local.phoneme];
                 }
-                local.entry = apFaceGenTri->statistical.GetElementChecked_00662890(local.i);
+                local.entry = apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i);
                 local.count = local.entry->matrix.std_vector_float_std_allocator_float_size();
                 ppPhonemeMorphs[local.phoneme] = new BSFaceGenMorphStatistical(local.count, local.entry->columns);
                 local.statisticalMorph = ppPhonemeMorphs[local.phoneme];
@@ -335,7 +335,7 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
             continue;
         for (local.customIndex = 0; local.customIndex < 1; local.customIndex++)
         {
-            if (!BSstricmp(BSFaceGenManager_GetCustomMorphText(local.customIndex), apFaceGenTri->statistical.GetElementChecked_00662890(local.i)->std_string_debug_c_str()))
+            if (!BSstricmp(BSFaceGenManager_GetCustomMorphText(local.customIndex), apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i)->std_string_debug_c_str()))
             {
                 if (!ppCustomMorphs)
                 {
@@ -345,10 +345,10 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(FaceGenTriData* apFaceGenTri)
                 if (ppCustomMorphs[local.customIndex])
                 {
                     Warning(DAT_01065ce8,
-                            PrepareScriptMessage(apFaceGenTri->statistical.GetElementChecked_00662890(local.i)->std_string_debug_c_str(), false));
+                            PrepareScriptMessage(apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i)->std_string_debug_c_str(), false));
                     delete ppCustomMorphs[local.customIndex];
                 }
-                local.entry = apFaceGenTri->statistical.GetElementChecked_00662890(local.i);
+                local.entry = apFaceGenTri->statistical.std_vector_OperatorIndex_4(local.i);
                 local.count = local.entry->matrix.std_vector_float_std_allocator_float_size();
                 ppCustomMorphs[local.customIndex] = new BSFaceGenMorphStatistical(local.count, local.entry->columns);
                 local.statisticalMorph = ppCustomMorphs[local.customIndex];
@@ -396,25 +396,25 @@ char* __cdecl BSFaceGenMorphData_CopyBytesAndAdvance(const char* first, const ch
     return result;
 }
 
-extern char const* const g_011d37c8_arg1;
-extern NiFixedString* DAT_011d5b8c;
+extern char const* const sStatsFODAbbrev_arg1;
+extern NiFixedString* BSFaceGenBaseMorphExtraData_pTag; // src: XBOX_RETAIL_PDB 0x8306da24 (confidence: medium) (old: DAT_011d5b8c)
 
 // @fnv 0x00662760
 // src: XBOX_RETAIL_PDB 0x00662760 (was COMMUNITY)
 // pdb: BSFaceGenBaseMorphExtraData::InitSDM | BSFaceGenMorphData.obj | retail, call graph, high
 void __cdecl BSFaceGenBaseMorphExtraData_InitSDM()
 {
-    DAT_011d5b8c = new NiFixedString((char const*)&g_011d37c8_arg1);
+    BSFaceGenBaseMorphExtraData_pTag = new NiFixedString((char const*)&sStatsFODAbbrev_arg1);
 }
 
 void __cdecl FUN_00ec7c56();
 
 // Bounds-checks _Pos against the array size, then returns the DifferentialEntry at data[3] + _Pos * 0x34.
 // @fnv 0x00662860
-// src: GUESS 0x00662860 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82882c60
 // pdb: std::vector<FffTriDiffMorphS,std::allocator<FffTriDiffMorphS> >::operator[] | BSFaceGenMorphData.obj | debug, call graph, medium
 // pdb params: _Pos
-DifferentialEntry* DifferentialArray::GetCheckedElement_00662860(unsigned int _Pos)
+DifferentialEntry* DifferentialArray::std_vector_OperatorIndex_3(unsigned int _Pos)
 {
     if (_Pos >= GetEntryCount())
         FUN_00ec7c56();
@@ -424,15 +424,15 @@ DifferentialEntry* DifferentialArray::GetCheckedElement_00662860(unsigned int _P
     return (DifferentialEntry*)(data[3] + _Pos * 0x34);
 }
 
-extern NiRTTI g_011d5ba8;
+extern NiRTTI BSFaceGenMorphDataHair_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306da60 (old: g_011d5ba8)
 
 // @fnv 0x00662390
 const NiRTTI* BSFaceGenMorphDataHair::GetRTTI() const
 {
-    return &g_011d5ba8;
+    return &BSFaceGenMorphDataHair_ms_RTTI;
 }
 
-extern NiRTTI g_011d5ba0;
+extern NiRTTI BSFaceGenBaseMorphExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306da4c (old: g_011d5ba0)
 
 struct FUN_006626e0_shell
 {
@@ -444,7 +444,7 @@ struct FUN_006626e0_shell
 // pdb params: CpuAddress
 NiRTTI* FUN_006626e0_shell::GetRTTI()
 {
-    return &g_011d5ba0;
+    return &BSFaceGenBaseMorphExtraData_ms_RTTI;
 }
 
 // @fnv 0x00662840
@@ -470,8 +470,9 @@ template <> unsigned int FaceGenMatrix<float>::std_vector_float_std_allocator_fl
 void __cdecl _delete(void*, unsigned int);
 // Destroys this head morph data, frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00661db0
+// src: XBOX_RETAIL_PDB 0x82465740
 // pdb: BSFaceGenMorphDataHead::`scalar deleting destructor' | BSFaceGenMorphData.obj | retail, vtable slot, high
-void* BSFaceGenMorphDataHead::FUN_00661db0(unsigned int flags)
+void* BSFaceGenMorphDataHead::BSFaceGenMorphDataHead_ScalarDeletingDestructor(unsigned int flags)
 {
     BSFaceGenMorphDataHead::~BSFaceGenMorphDataHead();
     if (flags & 1)
@@ -505,8 +506,9 @@ int BSFaceGenMorphDataHead::GetCustomMorph(int aiIndex)
 
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x006623a0
+// src: XBOX_RETAIL_PDB 0x82465798
 // pdb: BSFaceGenMorphDataHair::`scalar deleting destructor' | BSFaceGenMorphData.obj | retail, vtable slot, high
-void* BSFaceGenMorphDataHair::FUN_006623a0(unsigned int flags)
+void* BSFaceGenMorphDataHair::BSFaceGenMorphDataHair_ScalarDeletingDestructor(unsigned int flags)
 {
     BSFaceGenMorphDataHair::~BSFaceGenMorphDataHair();
     if (flags & 1)
@@ -515,57 +517,58 @@ void* BSFaceGenMorphDataHair::FUN_006623a0(unsigned int flags)
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct Host006626f0
+struct BSFaceGenBaseMorphExtraData_View // src: XBOX_RETAIL_PDB 0x824670d0 (old: Host006626f0)
 {
-    void UpdateFields_00662720();
-    void* FUN_006626f0(unsigned int);
+    void BSFaceGenBaseMorphExtraData_Destructor();
+    void* BSFaceGenBaseMorphExtraData_ScalarDeletingDestructor(unsigned int);
 };
 // Calls FUN_00662720, then deletes this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x006626f0
+// src: XBOX_RETAIL_PDB 0x824670d0
 // pdb: BSFaceGenBaseMorphExtraData::`scalar deleting destructor' | BSFaceGenMorphData.obj | retail, vtable slot, high
-void* Host006626f0::FUN_006626f0(unsigned int flags)
+void* BSFaceGenBaseMorphExtraData_View::BSFaceGenBaseMorphExtraData_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->UpdateFields_00662720();
+    this->BSFaceGenBaseMorphExtraData_Destructor();
     if (flags & 1)
         _delete(this, 0x18);
     return this;
 }
 
-extern int DAT_01065fac;
+extern int BSFaceGenBaseMorphExtraData_vftable; // src: EXE 0x01065fac (old: DAT_01065fac)
 void __cdecl _Deallocate(void*);
-struct FUN_00662720_shell
+struct BSFaceGenBaseMorphExtraData_View3 // src: XBOX_RETAIL_PDB 0x824657f0 (old: FUN_00662720_shell)
 {
     int f0;
     int f4;
     int f8;
     void* f12;
-    void UpdateFields_00662720();
+    void BSFaceGenBaseMorphExtraData_Destructor();
 };
 // @fnv 0x00662720
-// src: GUESS 0x00662720 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824657f0
 // pdb: BSFaceGenBaseMorphExtraData::~BSFaceGenBaseMorphExtraData | BSFaceGenMorphData.obj | debug, call graph, medium
-void FUN_00662720_shell::UpdateFields_00662720()
+void BSFaceGenBaseMorphExtraData_View3::BSFaceGenBaseMorphExtraData_Destructor()
 {
-    *(void**)this = (void*)&DAT_01065fac;
+    *(void**)this = (void*)&BSFaceGenBaseMorphExtraData_vftable;
     if (f12)
     {
         void* tmp = f12;
         _Deallocate(tmp);
     }
-    ((NiExtraData*)this)->DestroyFields_00a7b300();
+    ((NiExtraData*)this)->NiExtraData_Destructor();
 }
 
 namespace fnv_006627e0 {
-extern NiFixedString* DAT_011d5b8c;
-// Calls FUN_004b9900(1) on DAT_011d5b8c if non-null, then sets DAT_011d5b8c to null.
+extern NiFixedString* BSFaceGenBaseMorphExtraData_pTag; // src: XBOX_RETAIL_PDB 0x8306da24 (confidence: medium) (old: DAT_011d5b8c)
+// Calls FUN_004b9900(1) on BSFaceGenBaseMorphExtraData_pTag if non-null, then sets BSFaceGenBaseMorphExtraData_pTag to null.
 // @fnv 0x006627e0
-// src: GUESS 0x006627e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824658a0
 // pdb: BSFaceGenBaseMorphExtraData::KillSDM | BSFaceGenMorphData.obj | debug, call graph, medium
-void Object_UpdateFields_006627e0()
+void BSFaceGenBaseMorphExtraData_KillSDM()
 {
     NiFixedString* p2;
     {
-        NiFixedString* p1 = DAT_011d5b8c;
+        NiFixedString* p1 = BSFaceGenBaseMorphExtraData_pTag;
         p2 = p1;
         {
             int v;
@@ -575,7 +578,7 @@ void Object_UpdateFields_006627e0()
                 v = 0;
         }
     }
-    DAT_011d5b8c = 0;
+    BSFaceGenBaseMorphExtraData_pTag = 0;
 }
 }  // namespace fnv_006627e0
 
@@ -597,18 +600,18 @@ extern double _gModifierZero;
 struct FUN_00662460_iface
 {
     virtual void v0();
-    virtual void ApplyMorph_00662460(int a, int b, float c);
+    virtual void BSFaceGenMorphDataHair_ApplyMorph(int a, int b, float c);
 };
 // Forwards a, b and c to the hair morph when it and a are set and c is not below _gModifierZero.
 // @fnv 0x00662460
-// src: COMMUNITY 0x00662460
+// src: XBOX_RETAIL_PDB 0x82465688 (was COMMUNITY)
 // pdb: BSFaceGenMorphDataHair::ApplyMorph | BSFaceGenMorphData.obj | debug, object-file gap fill, medium
 // pdb params: apGeom, apExtraData, afModifierValue
-void BSFaceGenMorphDataHair::ApplyMorph_00662460(int aiArg1, int aiArg2, float c)
+void BSFaceGenMorphDataHair::BSFaceGenMorphDataHair_ApplyMorph(int aiArg1, int aiArg2, float c)
 {
     if (!pHairMorph || !aiArg1 || c < _gModifierZero)
         return;
-    ((FUN_00662460_iface*)pHairMorph)->ApplyMorph_00662460(aiArg1, aiArg2, c);
+    ((FUN_00662460_iface*)pHairMorph)->BSFaceGenMorphDataHair_ApplyMorph(aiArg1, aiArg2, c);
 }
 
 // @fnv 0x006623d0
@@ -693,17 +696,17 @@ BSFaceGenMorphDataHair::BSFaceGenMorphDataHair(FaceGenTriData* apFaceGenTri)
     pHairMorph = 0;
     if (!apFaceGenTri)
         return;
-    if (!BSstricmp("HairMorph", apFaceGenTri->differential.GetCheckedElement_00662860(0)->std_string_debug_c_str()))
+    if (!BSstricmp("HairMorph", apFaceGenTri->differential.std_vector_OperatorIndex_3(0)->std_string_debug_c_str()))
     {
         unsigned int uiCountCur =
-            ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(0)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
+            ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(0)->vertexData)->std_vector_FR2Vect3TC_float_std_allocator_FR2Vect3TC_float_size();
         pHairMorph = new BSFaceGenMorphDifferential(uiCountCur);
         NiPoint3* pkPointsTmp = (NiPoint3*)((BSSimpleList<BGSPerkEntry*>*)pHairMorph)->GetNext();
         for (unsigned int i = 0; i < uiCountCur; i++)
             pkPointsTmp[i] =
-                NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(0)->vertexData)->GetCheckedElement(i).x,
-                         ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(0)->vertexData)->GetCheckedElement(i).y,
-                         ((FaceGenTriData*)&apFaceGenTri->differential.GetCheckedElement_00662860(0)->vertexData)->GetCheckedElement(i).z);
+                NiPoint3(((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(0)->vertexData)->GetCheckedElement(i).x,
+                         ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(0)->vertexData)->GetCheckedElement(i).y,
+                         ((FaceGenTriData*)&apFaceGenTri->differential.std_vector_OperatorIndex_3(0)->vertexData)->GetCheckedElement(i).z);
     }
 }
 

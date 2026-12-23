@@ -53,12 +53,12 @@ extern "C" double __cdecl sqrt(double);
 
 // hkpVehicleInstance.h does not declare this unit's wheel-impulse helper.
 struct WheelImpulseVehicle : hkpVehicleInstance {
-    void ComputeValues_00e371d0(float deltaTime, int wheelNum, float force);
+    void hkpVehicleInstance_applySuspensionForcesAtWheel(float deltaTime, int wheelNum, float force);
 };
 
 // @fnv 0x00e371d0
-// src: GUESS 0x00e371d0 (confidence: low)
-void WheelImpulseVehicle::ComputeValues_00e371d0(float deltaTime, int wheelNum, float force) {
+// src: XBOX_RETAIL_PDB 0x82b4a328
+void WheelImpulseVehicle::hkpVehicleInstance_applySuspensionForcesAtWheel(float deltaTime, int wheelNum, float force) {
     float impulseScalar = force * deltaTime;
     hkpVehicleInstanceWheelInfo& wheelInfo = this->m_wheelsInfo.m_data[wheelNum];
     VehicleVector4 impulse;
@@ -68,7 +68,7 @@ void WheelImpulseVehicle::ComputeValues_00e371d0(float deltaTime, int wheelNum, 
 
     if (force > 0.0f) {
         hkpEntity* entity = this->m_entity;
-        entity->activate_00c9c1d0();
+        entity->hkpEntity_activate();
         entity->m_motion.ApplyImpulseAtPoint(reinterpret_cast<const hkVector4&>(impulse), reinterpret_cast<const hkVector4&>(wheelInfo.unk50));
     }
 
@@ -182,12 +182,12 @@ static __forceinline LocalM128 fnv_normalize3(LocalM128 v)
 }
 
 struct FnvVehicle : hkpVehicleInstance {
-    void ComputeValues_00e37350(int w_it, float linearForceAtWheel, float suspensionForceAtWheel, float estimatedCarSpeed, FnvAxleParams& axle_params);
+    void hkpVehicleInstance_getAxleParamsFromWheel(int w_it, float linearForceAtWheel, float suspensionForceAtWheel, float estimatedCarSpeed, FnvAxleParams& axle_params);
 };
 
 // @fnv 0x00e37350
-// src: GUESS 0x00e37350 (confidence: low)
-void FnvVehicle::ComputeValues_00e37350(int w_it, float linearForceAtWheel, float suspensionForceAtWheel, float estimatedCarSpeed, FnvAxleParams& axle_params)
+// src: XBOX_RETAIL_PDB 0x82b4a4a0
+void FnvVehicle::hkpVehicleInstance_getAxleParamsFromWheel(int w_it, float linearForceAtWheel, float suspensionForceAtWheel, float estimatedCarSpeed, FnvAxleParams& axle_params)
 {
     float threshold = DAT_0104da4c;
     float forwardLen2;
@@ -248,11 +248,11 @@ struct TorqueOutputRef {
     TorqueOutputRef(TorqueOutput* q) : p(q) {}
 };
 struct TorqueVehicle : hkpVehicleInstance {
-    void UpdateFields_00e376e0(float dt, TorqueOutputRef output) const;
+    void hkpVehicleInstance_getExtraTorqueFactor(float dt, TorqueOutputRef output) const;
 };
 // @fnv 0x00e376e0
-// src: GUESS 0x00e376e0 (confidence: low)
-void TorqueVehicle::UpdateFields_00e376e0(float dt, TorqueOutputRef output) const
+// src: XBOX_RETAIL_PDB 0x82b4a6d0
+void TorqueVehicle::hkpVehicleInstance_getExtraTorqueFactor(float dt, TorqueOutputRef output) const
 {
     const hkpVehicleData* d = (const hkpVehicleData*)m_data;
     if (d->m_extraTorqueFactor != 0.0f) {
@@ -275,7 +275,7 @@ inline void Vec4::mul4(float r) { float t = r; LocalM128 s = _mm_load_ss(&t); ge
 
 struct TimeInterval;
 
-struct Sub150 { void InitializeFields_00d72030(void* p); };
+struct Sub150 { void hkpVelocityAccumulator_Constructor(void* p); };
 
 struct Out37
 {
@@ -376,12 +376,12 @@ void hkRigidMotionUtilApplyForcesAndBuildAccumulators(const TimeInterval& info, 
 // The shared vehicle has no declaration for this velocity-output helper.
 struct VehicleVelocityVehicle : hkpVehicleInstance
 {
-    void UpdateFields_00e37740(const TimeInterval& info, Out37& out);
+    void hkpVehicleInstance_prepareFrictionSolverParams(const TimeInterval& info, Out37& out);
 };
 
 // @fnv 0x00e37740
-// src: GUESS 0x00e37740 (confidence: low)
-void VehicleVelocityVehicle::UpdateFields_00e37740(const TimeInterval& info, Out37& out)
+// src: XBOX_RETAIL_PDB 0x82b4a730
+void VehicleVelocityVehicle::hkpVehicleInstance_prepareFrictionSolverParams(const TimeInterval& info, Out37& out)
 {
     hkpMotion* motions[1];
     motions[0] = &m_entity->m_motion;
@@ -396,7 +396,7 @@ void VehicleVelocityVehicle::UpdateFields_00e37740(const TimeInterval& info, Out
     __declspec(align(16)) Vec4 angVel(_mm_mul_ps(angularFactor, ms->m_deltaAngle.m_vComponents));
 
     *(LocalM128*)&out.m_kGravity = m_data->m_chassisFrictionInertiaInvDiag.m_vComponents;
-    out.m_sub150.InitializeFields_00d72030(&out.unkd0);
+    out.m_sub150.hkpVelocityAccumulator_Constructor(&out.unkd0);
     out.m_sub170.hkVector4_setRotatedDir(&out.unk120, angVel);
     *(LocalM128*)&out.m_kTranslationalVelocity = *(LocalM128*)&linVel;
 }
@@ -406,7 +406,7 @@ extern "C" LocalM128 _mm_load_ss(const float*);
 struct VUBCD_Vec {
     LocalM128 m_vComponents;
     void hkVector4_setRotatedDir(const VUBCD_Vec& quat, const VUBCD_Vec& direction) throw();
-    void setTransformedPos_00c7f640(const VUBCD_Vec& trans, const VUBCD_Vec& pos) throw();
+    void hkVector4_setTransformedPos(const VUBCD_Vec& trans, const VUBCD_Vec& pos) throw();
     void setAddMul4(const VUBCD_Vec& a, const VUBCD_Vec& b, const float& r)
     {
         LocalM128 s = _mm_load_ss(&r); m_vComponents = _mm_add_ps(a.m_vComponents, _mm_mul_ps(_mm_shuffle_ps(s, s, 0), b.m_vComponents));
@@ -456,7 +456,7 @@ void VUBCD_Instance::hkpVehicleInstance_updateBeforeCollisionDetection()
     for (int w = 0; w < m_data->m_numWheels; w++) {
         hkpVehicleInstanceWheelInfo& wheelInfo = m_wheelsInfo.m_data[w];
         reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk80).hkVector4_setRotatedDir(carTransform, static_cast<VUBCD_Suspension*>(static_cast<void*>(m_suspension))->m_kWheelParams[w].m_vDirectionChassisSpace);
-        reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk50).setTransformedPos_00c7f640(carTransform, static_cast<VUBCD_Suspension*>(static_cast<void*>(m_suspension))->m_kWheelParams[w].m_vHardpointChassisSpace);
+        reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk50).hkVector4_setTransformedPos(carTransform, static_cast<VUBCD_Suspension*>(static_cast<void*>(m_suspension))->m_kWheelParams[w].m_vHardpointChassisSpace);
         const float sum = static_cast<VUBCD_Suspension*>(static_cast<void*>(m_suspension))->m_kWheelParams[w].m_fRestLength + m_data->m_wheelParams.m_data[w].m_radius;
                 reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk60).setAddMul4(reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk50), reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk80), sum);
     }

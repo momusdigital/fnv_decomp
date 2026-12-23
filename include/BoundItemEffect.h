@@ -20,7 +20,7 @@ public:
     virtual void Start();
     virtual void Finish();
 
-    bool __thiscall IsTargetCharacter(MagicTarget* apTarget);
+    bool __thiscall CheckTarget(MagicTarget* apTarget);
     void DoSummon();
 
     InventoryStackRecord* pDisplacedWeapon; // src: XBOX_RETAIL_PDB +0x4c (old: m_pkWeaponEntry)

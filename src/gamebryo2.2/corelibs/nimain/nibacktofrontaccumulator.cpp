@@ -1,4 +1,4 @@
-extern int DAT_010a2304;
+extern int NiAccumulator_vftable; // src: EXE 0x010a2304 (old: DAT_010a2304)
 
 // gamebryo2.2/corelibs/nimain/nibacktofrontaccumulator.cpp: NiBackToFrontAccumulator (12 functions)
 
@@ -53,7 +53,7 @@ NiAccumulator* __fastcall InitializeAccumulator(NiAccumulator* self, void*) thro
 {
     __assume(self != 0);
     ::new (self) NiObject;
-    *(unsigned int*)self = (int)&DAT_010a2304;
+    *(unsigned int*)self = (int)&NiAccumulator_vftable;
     self->m_pkCamera = 0;
     return self;
 }
@@ -131,12 +131,12 @@ unsigned char __stdcall NiBackToFrontAccumulator_IsEqual(NiObject* pkObject)
     return r != 0;
 }
 
-extern const char g_011f5f74_arg1[];
+extern const char NiAlphaAccumulator_ms_RTTI_arg1[];
 // @fnv 0x00aa0e50
 // src: COMMUNITY 0x00aa0e50
 const char* __cdecl NiBackToFrontAccumulator_GetRTTI()
 {
-    return g_011f5f74_arg1;
+    return NiAlphaAccumulator_ms_RTTI_arg1;
 }
 
 struct S_00aa0d00_Renderer;
@@ -199,7 +199,7 @@ struct S_00aa0d00_Item
     virtual void vfn_36();
     virtual void vfn_37(S_00aa0d00_Renderer* r);
 };
-extern S_00aa0d00_Renderer* DAT_011f4748;
+extern S_00aa0d00_Renderer* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 
 void __fastcall ResetBackToFrontAccumulator(NiBackToFrontAccumulator*, void*);
 
@@ -210,7 +210,7 @@ void __fastcall ResetBackToFrontAccumulator(NiBackToFrontAccumulator*, void*);
 // pdb locals: pkItem, pkRenderer
 void __fastcall ReleaseAllItems(NiBackToFrontAccumulator* self, void*)
 {
-    S_00aa0d00_Renderer* r = DAT_011f4748;
+    S_00aa0d00_Renderer* r = NiRenderer_ms_pkRenderer;
     if (r)
     {
         self->Sort();
@@ -258,7 +258,7 @@ NiBackToFrontAccumulator* __fastcall DestroyAndFree(NiBackToFrontAccumulator* se
     return self;
 }
 
-extern int DAT_010a23ac;
+extern int NiBackToFrontAccumulator_vftable; // src: EXE 0x010a23ac (old: DAT_010a23ac)
 
 // The shared base has no declared constructor, so initialize it through its original entry point.
 static inline NiBackToFrontAccumulator* InitializeBackToFrontAccumulator(NiBackToFrontAccumulator* pkObject)
@@ -266,7 +266,7 @@ static inline NiBackToFrontAccumulator* InitializeBackToFrontAccumulator(NiBackT
     if (pkObject)
     {
         reinterpret_cast<NiAccumulator* (__thiscall *)(NiAccumulator*)>(InitializeAccumulator)(pkObject);
-        *(unsigned int*)pkObject = (unsigned int)&DAT_010a23ac;
+        *(unsigned int*)pkObject = (unsigned int)&NiBackToFrontAccumulator_vftable;
         NiBackToFrontAccumulator::ItemList* pkList = &pkObject->m_kItems;
         __assume(pkList != 0);
         ::new (pkList) NiBackToFrontAccumulator::ItemList;
@@ -300,19 +300,19 @@ void __cdecl NiKeyBasedInterpolator_LoadBinary()
 }
 
 
-extern int DAT_010a23ac;
-extern int DAT_010a2304;
+extern int NiBackToFrontAccumulator_vftable; // src: EXE 0x010a23ac (old: DAT_010a23ac)
+extern int NiAccumulator_vftable; // src: EXE 0x010a2304 (old: DAT_010a2304)
 
 extern void NiFree(void*);
 
 void __fastcall ClearItemList(NiBackToFrontAccumulator::ItemList*, void*);
 
-// Frees geometry arrays, moves unsorted list nodes to a global free list, updates the vtable, and calls FUN_00a5d3d0.
+// Frees geometry arrays, moves unsorted list nodes to a global free list, updates the vtable, and calls NiRefObject_Destructor.
 // @fnv 0x00aa0dc0
 // pdb: NiBackToFrontAccumulator::~NiBackToFrontAccumulator | NiBackToFrontAccumulator.obj | retail, object-file run extension, low
 void __fastcall DestroyBackToFrontAccumulator(NiBackToFrontAccumulator* self, void*)
 {
-    *(unsigned int*)self = (unsigned int)&DAT_010a23ac;
+    *(unsigned int*)self = (unsigned int)&NiBackToFrontAccumulator_vftable;
     NiFree(self->m_ppkItems);
     NiFree(self->m_pfDepths);
 
@@ -336,8 +336,8 @@ void __fastcall DestroyBackToFrontAccumulator(NiBackToFrontAccumulator* self, vo
     }
 
     reinterpret_cast<void (__thiscall *)(NiBackToFrontAccumulator::ItemList*)>(ClearItemList)(&self->m_kItems);
-    *(unsigned int*)self = (unsigned int)&DAT_010a2304;
-    self->FUN_00a5d3d0();
+    *(unsigned int*)self = (unsigned int)&NiAccumulator_vftable;
+    self->NiRefObject_Destructor();
 }
 
 void* NiMalloc(unsigned int uiSize);

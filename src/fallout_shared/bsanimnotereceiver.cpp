@@ -9,8 +9,9 @@ void __cdecl _Deallocate(void*);
 
 // Calls FUN_004b0530, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x004b0550
+// src: XBOX_RETAIL_PDB 0x822f0fd8
 // pdb: IBSAnimNoteReceiver::`scalar deleting destructor' | BSAnimNoteReceiver.obj | retail, vtable slot, high
-void* IBSAnimNoteReceiver::FUN_004b0550(unsigned int flags)
+void* IBSAnimNoteReceiver::IBSAnimNoteReceiver_ScalarDeletingDestructor(unsigned int flags)
 {
     SetVtableAndProcessState_004b0530();
     if (flags & 1)
@@ -18,12 +19,13 @@ void* IBSAnimNoteReceiver::FUN_004b0550(unsigned int flags)
     return this;
 }
 
-// Calls FUN_004b0480, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BSAnimNoteReceiver_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x004b0580
+// src: XBOX_RETAIL_PDB 0x822f1228
 // pdb: BSAnimNoteReceiver::`scalar deleting destructor' | BSAnimNoteReceiver.obj | retail, vtable slot, high
-void* __thiscall BSAnimNoteReceiver::FUN_004b0580(unsigned int flags)
+void* __thiscall BSAnimNoteReceiver::BSAnimNoteReceiver_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004b0480();
+    BSAnimNoteReceiver_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;

@@ -58,7 +58,7 @@ class S00d862a0_Ref : public S00d862a0_Base
     }
 };
 
-class S00d862a0_Motor : public S00d862a0_Ref
+class hkpConstraintMotor_View : public S00d862a0_Ref // src: EXE 0x010cb76c (old: S00d862a0_Motor)
 {
   public:
     char m_type;
@@ -66,39 +66,39 @@ class S00d862a0_Motor : public S00d862a0_Ref
     char unk0A;
     char unk0B;
 
-    S00d862a0_Motor(const S00d862a0_Motor& o) throw() : S00d862a0_Ref(o), m_type(o.m_type)
+    hkpConstraintMotor_View(const hkpConstraintMotor_View& o) throw() : S00d862a0_Ref(o), m_type(o.m_type)
     {}
 };
 
-class S00d862a0_Limited : public S00d862a0_Motor
+class hkpLimitedForceConstraintMotor_View : public hkpConstraintMotor_View // src: EXE 0x010cb780 (old: S00d862a0_Limited)
 {
   public:
     float m_fMinForce;
     float m_fMaxForce;
 
-    S00d862a0_Limited(const S00d862a0_Limited& o) throw()
-        : S00d862a0_Motor(o), m_fMinForce(o.m_fMinForce), m_fMaxForce(o.m_fMaxForce)
+    hkpLimitedForceConstraintMotor_View(const hkpLimitedForceConstraintMotor_View& o) throw()
+        : hkpConstraintMotor_View(o), m_fMinForce(o.m_fMinForce), m_fMaxForce(o.m_fMaxForce)
     {}
 };
 
-class S00d862a0_Spring : public S00d862a0_Limited
+class hkpSpringDamperConstraintMotor_View2 : public hkpLimitedForceConstraintMotor_View // src: EXE 0x010d3838 (old: S00d862a0_Spring)
 {
   public:
     float m_fSpringConstant;
     float m_fSpringDamping;
 
-    S00d862a0_Spring(const S00d862a0_Spring& o) throw()
-        : S00d862a0_Limited(o), m_fSpringConstant(o.m_fSpringConstant), m_fSpringDamping(o.m_fSpringDamping)
+    hkpSpringDamperConstraintMotor_View2(const hkpSpringDamperConstraintMotor_View2& o) throw()
+        : hkpLimitedForceConstraintMotor_View(o), m_fSpringConstant(o.m_fSpringConstant), m_fSpringDamping(o.m_fSpringDamping)
     {}
 
-    S00d862a0_Spring* hkpSpringDamperConstraintMotor_clone() const;
+    hkpSpringDamperConstraintMotor_View2* hkpSpringDamperConstraintMotor_clone() const;
 };
 
-// Allocates a new S00d862a0_Spring via the Havok heap and initializes it as a copy of the current object.
+// Allocates a new hkpSpringDamperConstraintMotor_View2 via the Havok heap and initializes it as a copy of the current object.
 // @fnv 0x00d862a0
 // src: HAVOK_LIB 0x00d862a0
 // pdb: hkpSpringDamperConstraintMotor::clone | hkpSpringDamperConstraintMotor.obj | retail, upstream name already matches, high
-S00d862a0_Spring* S00d862a0_Spring::hkpSpringDamperConstraintMotor_clone() const
+hkpSpringDamperConstraintMotor_View2* hkpSpringDamperConstraintMotor_View2::hkpSpringDamperConstraintMotor_clone() const
 {
-    return new S00d862a0_Spring(*this);
+    return new hkpSpringDamperConstraintMotor_View2(*this);
 }

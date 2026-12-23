@@ -49,7 +49,7 @@ NiSourceTexture* NiSourceTexture::Create(const NiFixedString& name, NiTexture::T
     NiStandardizeFilePath(filename);
     NiImageConverter_ConvertFilenameToPlatformSpecific(filename, &texture->m_kPlatformFilename);
 
-    if (DAT_011a9594 && !reinterpret_cast<NiSourceTextureVCall*>(texture)->vfn_0ac())
+    if (NiSourceTexture_ms_bPreload && !reinterpret_cast<NiSourceTextureVCall*>(texture)->vfn_0ac())
     {
         reinterpret_cast<NiSourceTextureDeleteVCall*>(texture)->Delete(1);
         return 0;

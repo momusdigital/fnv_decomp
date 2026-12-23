@@ -56,7 +56,7 @@ void BSShaderProperty::ShaderPassList::Add(NiGeometry* apGeometry, unsigned shor
     ++m_uiCount;
 }
 
-struct FUN_00ba8ab0_shell : public BSShaderProperty
+struct BSShaderProperty_View16 : public BSShaderProperty // src: XBOX_RETAIL_PDB 0x822294d0 (old: FUN_00ba8ab0_shell)
 {
     void BSShaderProperty_SetAlpha(float);
 };
@@ -65,7 +65,7 @@ struct FUN_00ba8ab0_shell : public BSShaderProperty
 // @fnv 0x00ba8ab0
 // src: XBOX_PDB 0x00ba8ab0
 // pdb: NiPropertyState::GetMaterial | NiXenonRenderState.obj | debug, call graph, medium
-void FUN_00ba8ab0_shell::BSShaderProperty_SetAlpha(float afAlpha)
+void BSShaderProperty_View16::BSShaderProperty_SetAlpha(float afAlpha)
 {
     if ((*(float*)((char*)this + 0x28) >= 1.0f && afAlpha < 1.0f) ||
         (*(float*)((char*)this + 0x28) < 1.0f && afAlpha >= 1.0f))
@@ -77,10 +77,10 @@ void FUN_00ba8ab0_shell::BSShaderProperty_SetAlpha(float afAlpha)
 
 // Resets the count at offset 4, frees the light pointer at offset 0xC if set, and clears the byte at offset 0xB.
 // @fnv 0x00ba8cd0
-// src: GUESS 0x00ba8cd0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82237bc8
 // pdb: NiShadeProperty::`scalar deleting destructor' | BSShaderProperty.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSShaderProperty::RenderPass::~RenderPass
-void __fastcall BSShaderProperty_ReleaseStorage_00ba8cd0(char* pThis)
+void __fastcall BSShaderProperty_RenderPass_Destructor(char* pThis)
 {
     *(unsigned short*)(pThis + 4) = 0;
     void* pLights = *(void**)(pThis + 0xC);
@@ -92,18 +92,18 @@ void __fastcall BSShaderProperty_ReleaseStorage_00ba8cd0(char* pThis)
     *(unsigned char*)(pThis + 0xB) = 0;
 }
 
-struct FUN_00baa000_shell : public BSShaderProperty
+struct BSShaderProperty_View25 : public BSShaderProperty // src: XBOX_RETAIL_PDB 0x828d29f8 (old: FUN_00baa000_shell)
 {
     void BSShaderProperty_FreeRenderPasses();
 };
 
-void __fastcall FUN_00ba9520(void* pThis);
+void __fastcall BSShaderProperty_RenderPassArray_Destructor(void* pThis);
 
-// Clears the int at offset 0x38, then for each pointer at offsets 0x3c-0x54 calls FUN_00ba9520, deallocates it via g_memoryManager and nulls it.
+// Clears the int at offset 0x38, then for each pointer at offsets 0x3c-0x54 calls BSShaderProperty_RenderPassArray_Destructor, deallocates it via g_memoryManager and nulls it.
 // @fnv 0x00baa000
 // src: XBOX_PDB 0x00baa000
 // pdb: BSShaderProperty::FreeRenderPasses | BSShaderProperty.obj | retail, upstream name already matches, high
-void FUN_00baa000_shell::BSShaderProperty_FreeRenderPasses()
+void BSShaderProperty_View25::BSShaderProperty_FreeRenderPasses()
 {
     char* self = reinterpret_cast<char*>(this);
     *reinterpret_cast<int*>(self + 0x38) = 0;
@@ -111,7 +111,7 @@ void FUN_00baa000_shell::BSShaderProperty_FreeRenderPasses()
     void* p = *reinterpret_cast<void**>(self + 0x3c);
     if (p)
     {
-        FUN_00ba9520(p);
+        BSShaderProperty_RenderPassArray_Destructor(p);
         g_memoryManager.Deallocate(p);
         *reinterpret_cast<void**>(self + 0x3c) = 0;
     }
@@ -119,7 +119,7 @@ void FUN_00baa000_shell::BSShaderProperty_FreeRenderPasses()
     p = *reinterpret_cast<void**>(self + 0x40);
     if (p)
     {
-        FUN_00ba9520(p);
+        BSShaderProperty_RenderPassArray_Destructor(p);
         g_memoryManager.Deallocate(p);
         *reinterpret_cast<void**>(self + 0x40) = 0;
     }
@@ -127,7 +127,7 @@ void FUN_00baa000_shell::BSShaderProperty_FreeRenderPasses()
     p = *reinterpret_cast<void**>(self + 0x48);
     if (p)
     {
-        FUN_00ba9520(p);
+        BSShaderProperty_RenderPassArray_Destructor(p);
         g_memoryManager.Deallocate(p);
         *reinterpret_cast<void**>(self + 0x48) = 0;
     }
@@ -135,7 +135,7 @@ void FUN_00baa000_shell::BSShaderProperty_FreeRenderPasses()
     p = *reinterpret_cast<void**>(self + 0x4c);
     if (p)
     {
-        FUN_00ba9520(p);
+        BSShaderProperty_RenderPassArray_Destructor(p);
         g_memoryManager.Deallocate(p);
         *reinterpret_cast<void**>(self + 0x4c) = 0;
     }
@@ -143,7 +143,7 @@ void FUN_00baa000_shell::BSShaderProperty_FreeRenderPasses()
     p = *reinterpret_cast<void**>(self + 0x44);
     if (p)
     {
-        FUN_00ba9520(p);
+        BSShaderProperty_RenderPassArray_Destructor(p);
         g_memoryManager.Deallocate(p);
         *reinterpret_cast<void**>(self + 0x44) = 0;
     }
@@ -151,7 +151,7 @@ void FUN_00baa000_shell::BSShaderProperty_FreeRenderPasses()
     p = *reinterpret_cast<void**>(self + 0x50);
     if (p)
     {
-        FUN_00ba9520(p);
+        BSShaderProperty_RenderPassArray_Destructor(p);
         g_memoryManager.Deallocate(p);
         *reinterpret_cast<void**>(self + 0x50) = 0;
     }
@@ -159,18 +159,18 @@ void FUN_00baa000_shell::BSShaderProperty_FreeRenderPasses()
     p = *reinterpret_cast<void**>(self + 0x54);
     if (p)
     {
-        FUN_00ba9520(p);
+        BSShaderProperty_RenderPassArray_Destructor(p);
         g_memoryManager.Deallocate(p);
         *reinterpret_cast<void**>(self + 0x54) = 0;
     }
 }
 
-extern const char g_01200464_arg1[];
+extern const char BSShaderProperty_ms_RTTI_arg1[];
 // @fnv 0x00a81450
 // src: COMMUNITY 0x00a81450
 const char* __cdecl NiShadeProperty_GetRTTI()
 {
-    return g_01200464_arg1;
+    return BSShaderProperty_ms_RTTI_arg1;
 }
 
 struct BSSP_stub4;
@@ -214,11 +214,12 @@ void __cdecl BSShaderProperty_PreviousTransform_SetFreeze(bool v)
     DAT_0120045c = v;
 }
 
-extern bool DAT_0120045d;
+extern bool BSShaderProperty_PreviousTransform_bConsole; // src: XBOX_RETAIL_PDB 0x83098d25 (old: DAT_0120045d)
 // @fnv 0x00ba8b70
-void __cdecl ToggleGlobalFlag()
+// src: XBOX_RETAIL_PDB 0x828d13b8
+void __cdecl BSShaderProperty_PreviousTransform_ToggleConsole()
 {
-    DAT_0120045d = !DAT_0120045d;
+    BSShaderProperty_PreviousTransform_bConsole = !BSShaderProperty_PreviousTransform_bConsole;
 }
 
 struct NiObjectNET_stub
@@ -284,12 +285,12 @@ void __fastcall BSShaderProperty_RenderPass_FreeLightArray(FUN_00ba8c30_shell2* 
     }
 }
 
-extern const char g_011fa018_arg1[];
+extern const char WaterShaderProperty_ms_RTTI_arg1[];
 // @fnv 0x00ba8eb0
 // src: XBOX_PDB 0x00ba8eb0
 const char* __cdecl BSShaderProperty_GetRTTI()
 {
-    return g_011fa018_arg1;
+    return WaterShaderProperty_ms_RTTI_arg1;
 }
 
 void __fastcall DestroyFogProperty(void*);
@@ -323,7 +324,7 @@ struct BB97550AllocTagScope
 
 class BB97550Pass;
 
-class BB97550Shader
+class ImageSpaceManager_View2 // src: XBOX_RETAIL_PDB 0x828c5c38 (old: BB97550Shader)
 {
   public:
     void RenderWithTextures(BB97550Pass* pkPass, int iA, int iB, int iC, int iD, int iE);
@@ -337,7 +338,7 @@ class BB97550Shader
 // Sets the thread-local alloc tag to 0x27 for the scope, then forwards the arguments to the pass at index uiPass.
 // @fnv 0x00b97550
 // src: COMMUNITY 0x00b97550
-void BB97550Shader::ImageSpaceManager_RenderEffect(unsigned int uiPassIndex, int iA, int iB, int iC, int iD, int iE)
+void ImageSpaceManager_View2::ImageSpaceManager_RenderEffect(unsigned int uiPassIndex, int iA, int iB, int iC, int iD, int iE)
 {
     BB97550AllocTagScope kScope(0x27);
     RenderWithTextures(m_ppkPasses[uiPassIndex], iA, iB, iC, iD, iE);
@@ -387,12 +388,12 @@ void __cdecl BSShaderProperty::ShaderPassEntry::BSShaderProperty_RenderPass_SetL
 
 extern int DAT_010b8488;
 
-struct FUN_00ba8e50_base
+struct NiObjectNET_View18 // src: XBOX_RETAIL_PDB 0x8223c958 (old: FUN_00ba8e50_base)
 {
     void InitBase();
 };
 
-struct FUN_00ba8e50_cls : FUN_00ba8e50_base
+struct BSShaderProperty_View18 : NiObjectNET_View18 // src: XBOX_RETAIL_PDB 0x821f6658 (old: FUN_00ba8e50_cls)
 {
     int m_vptr00;
     int unk04;
@@ -419,15 +420,15 @@ struct FUN_00ba8e50_cls : FUN_00ba8e50_base
     int m_58;
     float m_5c;
 
-    FUN_00ba8e50_cls* InitializeFields_00ba8e50();
+    BSShaderProperty_View18* BSShaderProperty_Constructor();
 };
 
 // Initializes the object: calls InitBase, sets the vtable pointer, and zeroes or defaults the member fields, returning this.
 // @fnv 0x00ba8e50
-// src: GUESS 0x00ba8e50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x821f6658
 // pdb: PrecipitationShaderProperty::PrecipitationShaderProperty | PrecipitationShaderProperty.obj | retail, call graph, low
 // pdb note: debug build links it to NiTArray<TESObjectREFR *,NiTNewInterface<TESObjectREFR *> >::Add
-FUN_00ba8e50_cls* FUN_00ba8e50_cls::InitializeFields_00ba8e50()
+BSShaderProperty_View18* BSShaderProperty_View18::BSShaderProperty_Constructor()
 {
     InitBase();
     m_18 = 1;
@@ -515,7 +516,7 @@ void NiTArray<BSShaderProperty::ShaderPassEntry*, NiTNewInterface<BSShaderProper
     }
 }
 
-struct FUN_00ba8d00_cls
+struct BSShaderProperty_View17 // src: XBOX_DEBUG_PDB 0x831e6130 (old: FUN_00ba8d00_cls)
 {
     int unk00;
     int unk04;
@@ -540,7 +541,7 @@ struct FUN_00ba8d00_cls
 // src: COMMUNITY 0x00ba8d00
 // pdb: BSShaderProperty::SetMotionBlurred | BSShaderProperty.obj | debug, upstream name already matches, high
 // pdb params: abIsMotionBlurred
-void FUN_00ba8d00_cls::BSShaderProperty_SetMotionBlurred(bool abIsMotionBlurred)
+void BSShaderProperty_View17::BSShaderProperty_SetMotionBlurred(bool abIsMotionBlurred)
 {
     if (abIsMotionBlurred)
     {
@@ -565,20 +566,20 @@ struct SettingArray
     unsigned short count;
     unsigned short activeCount;
     unsigned short growBy;
-    void __thiscall FUN_0096ad30(unsigned int newSize);
+    void __thiscall NiTArray_SetSize_2(unsigned int newSize);
     void __thiscall FUN_0096ae90(unsigned int index, int* value);
     void AddTextValue(int* value)
     {
         unsigned int index = count;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
+            NiTArray_SetSize_2(index + growBy);
         FUN_0096ae90(index, value);
     }
     __forceinline void AddNumericValue(int value)
     {
         unsigned int index = count;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
+            NiTArray_SetSize_2(index + growBy);
         if (index >= count)
         {
             count = (unsigned short)(index + 1);
@@ -600,7 +601,7 @@ struct SettingArray
     {
         unsigned int index = count;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
+            NiTArray_SetSize_2(index + growBy);
         if (index >= count)
         {
             count = (unsigned short)(index + 1);
@@ -637,12 +638,12 @@ struct ShaderFlagList
 extern void __stdcall WriteToArray(SettingArray* pkStrings);
 extern int __cdecl NiViewerStrings_NiGetViewerString_Title(const char* text);
 extern int __cdecl NiGetViewerString(const char* pcPrefix, int bValue);
-extern int __cdecl NiGetViewerString_00a7d550(const char* text, float value);
-extern int __cdecl NiGetViewerString_00a7d4d0(const char* pcPrefix, int iValue);
-extern unsigned int __cdecl NiGetViewerString_00a7d510(const char* text, unsigned int value);
-extern int __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
+extern int __cdecl NiGetViewerString_9(const char* text, float value);
+extern int __cdecl NiGetViewerString_7(const char* pcPrefix, int iValue);
+extern unsigned int __cdecl NiGetViewerString_8(const char* text, unsigned int value);
+extern int __cdecl NiGetViewerString_11(const char* pcPrefix, const char* pcValue);
 extern const char* __cdecl BSShaderManager_GetPassName(unsigned int passNo);
-extern const char* DAT_01200464;
+extern const char* BSShaderProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83098d2c (old: DAT_01200464)
 extern const char UNK_010b8950[];
 extern const char UNK_010b8948[];
 extern const char UNK_010b893c[];
@@ -724,14 +725,15 @@ struct ShaderPropertyRecord
     int unknown50, unknown54;
     int shaderType;
     float depth;
-    void WriteToSettingArray(SettingArray* apStrings);
+    void BSShaderProperty_GetViewerStrings(SettingArray* apStrings);
 };
 // Serializes shader flags, alpha, fade, depth, specular, shader type, material, and flag list entries into a SettingArray via text and numeric tokens.
 // @fnv 0x00ba9890
+// src: XBOX_RETAIL_PDB 0x828d20f0
 // pdb: BSShaderProperty::GetViewerStrings | BSShaderProperty.obj | retail, unique string literal, high
 // pdb params: apStrings
 // pdb locals: pcflagnames, i, prenderpass, ipasses
-void ShaderPropertyRecord::WriteToSettingArray(SettingArray* apStrings)
+void ShaderPropertyRecord::BSShaderProperty_GetViewerStrings(SettingArray* apStrings)
 {
     WriteToArray(apStrings);
     union
@@ -739,7 +741,7 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* apStrings)
         int token;
         float scalar;
     } formatted;
-    formatted.token = NiViewerStrings_NiGetViewerString_Title(DAT_01200464);
+    formatted.token = NiViewerStrings_NiGetViewerString_Title(BSShaderProperty_ms_RTTI);
     apStrings->AddTextValue(&formatted.token);
     const char* flagNames[56] = {
         UNK_010b8950, UNK_010b8948, UNK_010b893c, UNK_010b892c, UNK_010b8920, UNK_010b8914, UNK_010b890c, UNK_010b88f8,
@@ -762,28 +764,28 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* apStrings)
     }
     if (alpha < 1.0f)
     {
-        formatted.token = NiGetViewerString_00a7d550(UNK_010b85dc, alpha);
+        formatted.token = NiGetViewerString_9(UNK_010b85dc, alpha);
         apStrings->AddTextValue(&formatted.token);
     }
     if (fade < 1.0f)
     {
-        formatted.token = NiGetViewerString_00a7d550(UNK_010b85d0, fade);
+        formatted.token = NiGetViewerString_9(UNK_010b85d0, fade);
         apStrings->AddTextValue(&formatted.token);
     }
     if (depth > 0.0f)
     {
-        formatted.token = NiGetViewerString_00a7d550(UNK_010b85c4, depth);
+        formatted.token = NiGetViewerString_9(UNK_010b85c4, depth);
         apStrings->AddTextValue(&formatted.token);
     }
     if ((flags[0] & 0x80u) > 0)
     {
         formatted.scalar = specular;
-        formatted.token = NiGetViewerString_00a7d550(UNK_010b85b4, formatted.scalar);
+        formatted.token = NiGetViewerString_9(UNK_010b85b4, formatted.scalar);
         apStrings->AddTextValue(&formatted.token);
     }
-    int numericToken = NiGetViewerString_00a7d4d0(UNK_010b85a4, shaderType);
+    int numericToken = NiGetViewerString_7(UNK_010b85a4, shaderType);
     apStrings->AddNumericValue(numericToken);
-    numericToken = NiGetViewerString_00a7d4d0(UNK_010b858c, material);
+    numericToken = NiGetViewerString_7(UNK_010b858c, material);
     apStrings->AddNumericValue(numericToken);
     if (!flagsList)
     {
@@ -792,7 +794,7 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* apStrings)
         return;
     }
     unsigned int count = flagsList->count;
-    formatted.token = NiGetViewerString_00a7d510(UNK_010b855c, count);
+    formatted.token = NiGetViewerString_8(UNK_010b855c, count);
     apStrings->AddTextValue(&formatted.token);
     for (unsigned int index = 0; index < count; ++index)
     {
@@ -803,11 +805,11 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* apStrings)
             const unsigned int code = type;
             if (entry->secondary)
             {
-                apStrings->AddFinal(NiGetViewerString_00a7d5e0(UNK_010b8554, BSShaderManager_GetPassName((unsigned int)entry->type)));
+                apStrings->AddFinal(NiGetViewerString_11(UNK_010b8554, BSShaderManager_GetPassName((unsigned int)entry->type)));
             }
             else
             {
-                apStrings->AddFinal(NiGetViewerString_00a7d5e0(UNK_010b854c, BSShaderManager_GetPassName((unsigned int)entry->type)));
+                apStrings->AddFinal(NiGetViewerString_11(UNK_010b854c, BSShaderManager_GetPassName((unsigned int)entry->type)));
             }
         }
     }
@@ -836,22 +838,22 @@ FUN_00ba8e20::~FUN_00ba8e20()
 }
 
 namespace fnv_00bb73f0 {
-struct FUN_00ba8ab0_shell : public BSShaderProperty
+struct BSShaderProperty_View16 : public BSShaderProperty // src: XBOX_RETAIL_PDB 0x822294d0 (old: FUN_00ba8ab0_shell)
 {
     void BSShaderProperty_SetAlpha(float);
 };
 
-struct FUN_00ba9820_shell : public BSShaderProperty
+struct BSShaderProperty_View24 : public BSShaderProperty // src: XBOX_DEBUG_PDB 0x831e5120 (old: FUN_00ba9820_shell)
 {
     void BSShaderProperty_CheckSilhouetteRenderPassArray(int);
 };
 
-struct FUN_00ba95e0_shell : public BSShaderProperty
+struct BSShaderProperty_View19 : public BSShaderProperty // src: XBOX_RETAIL_PDB 0x8222c260 (old: FUN_00ba95e0_shell)
 {
-    void FUN_00ba95e0(int);
+    void BSShaderProperty_CheckCreateRenderPassArray(int);
 };
 
-struct FUN_00bb73f0_shell
+struct BSDistantTreeShaderProperty_View6 // src: XBOX_RETAIL_PDB 0x828dc570 (old: FUN_00bb73f0_shell)
 {
     void* vtable;
     int unk04;
@@ -886,7 +888,7 @@ struct FUN_00bb73f0_shell
 // pdb: BSDistantTreeShaderProperty::GetRenderPasses | BSDistantTreeShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: apGeom, aiEnabledPasses, asCount, auiRenderMode, apAccumulator, abUpdateList
 // pdb locals: ppropertyState, idebugPasses, pmatprop, fnewAlpha
-BSShaderProperty::ShaderPassList* FUN_00bb73f0_shell::BSDistantTreeShaderProperty_GetRenderPasses(int apGeom, unsigned int aiEnabledPasses, int asCount,
+BSShaderProperty::ShaderPassList* BSDistantTreeShaderProperty_View6::BSDistantTreeShaderProperty_GetRenderPasses(int apGeom, unsigned int aiEnabledPasses, int asCount,
                                                                    unsigned int auiRenderMode, int apAccumulator, int abUpdateList)
 {
     int* shaderSlot = (int*)((char*)apGeom + 0x9c);
@@ -902,12 +904,12 @@ BSShaderProperty::ShaderPassList* FUN_00bb73f0_shell::BSDistantTreeShaderPropert
             alpha = *(float*)((char*)shader + 0x3c) * m_fAlpha;
         else
             alpha = m_fAlpha;
-        ((FUN_00ba8ab0_shell*)this)->BSShaderProperty_SetAlpha(alpha);
+        ((BSShaderProperty_View16*)this)->BSShaderProperty_SetAlpha(alpha);
     }
 
     if (auiRenderMode == 0xf)
     {
-        ((FUN_00ba9820_shell*)this)->BSShaderProperty_CheckSilhouetteRenderPassArray(1);
+        ((BSShaderProperty_View24*)this)->BSShaderProperty_CheckSilhouetteRenderPassArray(1);
         if (m_pRenderPassArray54->m_uiCount == 0)
         {
             m_pRenderPassArray54->Add((NiGeometry*)apGeom, 0x237, true, 0, 0, 0, 0, 0);
@@ -918,7 +920,7 @@ BSShaderProperty::ShaderPassList* FUN_00bb73f0_shell::BSDistantTreeShaderPropert
 
     if (m_uiPass != pass)
     {
-        ((FUN_00ba95e0_shell*)this)->FUN_00ba95e0(1);
+        ((BSShaderProperty_View19*)this)->BSShaderProperty_CheckCreateRenderPassArray(1);
         m_pRenderPassArray3c->m_uiCount = 0;
         m_pRenderPassArray3c->Add((NiGeometry*)apGeom, 0x236, true, 0, 0, 0, 0, 0);
         m_pRenderPassArray3c->m_kRenderPasses.m_pBase[0]->m_ucLightIndex = 0xa;

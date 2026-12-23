@@ -6,7 +6,7 @@
 void* _memmove(void* dst, const void* src, unsigned int n);
 void* _realloc(void* ptr, unsigned int size);
 
-struct FUN_00aa4200_Helper
+struct MemoryManager_View39 // src: XBOX_RETAIL_PDB 0x8223b4a8 (old: FUN_00aa4200_Helper)
 {
     void* _MemoryManager_Reallocate(void* old, unsigned int size, unsigned int a, unsigned int b, unsigned int c);
 };
@@ -16,7 +16,7 @@ struct FUN_00aa4200_Helper
 // pdb: MemoryManager::Reallocate | MemoryManager.obj | debug, object-file gap fill, medium
 // pdb params: apMem, aSize, apFileName, aiLine, apFunction
 // pdb locals: ioldaSize, pmem
-void* FUN_00aa4200_Helper::_MemoryManager_Reallocate(void* old, unsigned int size, unsigned int a, unsigned int b, unsigned int c)
+void* MemoryManager_View39::_MemoryManager_Reallocate(void* old, unsigned int size, unsigned int a, unsigned int b, unsigned int c)
 {
     void* result2 = 0;
     unsigned int oldSize;

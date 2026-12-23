@@ -94,7 +94,7 @@ struct hkBoolRet
 
 struct ClassInfo
 {
-    const char* FUN_00d46d40() const;
+    const char* hkClass_getName() const;
     hkBoolRet GetLastNodeFlag() const;
 };
 
@@ -254,8 +254,8 @@ struct CopyRecord
 };
 
 // @fnv 0x00e4afe0
-// src: GUESS 0x00e4afe0 (confidence: low)
-void* Object_ProcessEntries_00e4afe0(const void* dataIn, const ClassInfo& klassIn, PtrMap* previousCopies,
+// src: XBOX_RETAIL_PDB 0x82b62bf8
+void* hkDeepCopier_deepCopy(const void* dataIn, const ClassInfo& klassIn, PtrMap* previousCopies,
                    VtableClassReg* vtableClassRegistry, LoadedObjectReg* loadedObjectRegistry, int flags)
 {
     hkArray<char> buffer;
@@ -282,7 +282,7 @@ void* Object_ProcessEntries_00e4afe0(const void* dataIn, const ClassInfo& klassI
             pClassInfo = vtableClassRegistry->GetClassFromVirtualInstance(obj);
 
         int offset = buffer.getSize();
-        const char* name = pClassInfo->FUN_00d46d40();
+        const char* name = pClassInfo->hkClass_getName();
         pushBackConstruct(records, CopyRecord(offset, obj, name));
 
         copier.hkObjectCopier_copyObject(obj, *pClassInfo, dataOut.GetStreamWriter(), *pClassInfo, reloc);

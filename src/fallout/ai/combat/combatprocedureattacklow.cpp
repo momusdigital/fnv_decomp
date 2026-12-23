@@ -9,10 +9,10 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatprocedureattacklow.cpp
 
 // @fnv 0x009cbfd0
-// src: XBOX_PDB 0x009cbfd0
+// src: XBOX_RETAIL_PDB 0x8273aa80 (was XBOX_PDB)
 // pdb: CombatProcedureAttackLow::SaveGame | CombatProcedureAttackLow.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
-void CombatProcedureAttackLow::SaveGame_009cbfd0(BGSSaveFormBuffer* apSaveGameBuffer)
+void CombatProcedureAttackLow::CombatProcedureAttackLow_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatProcedure::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(reinterpret_cast<char*>(this) + 0x10, 4, 0);
@@ -21,16 +21,16 @@ void CombatProcedureAttackLow::SaveGame_009cbfd0(BGSSaveFormBuffer* apSaveGameBu
     apSaveGameBuffer->SerializeFormData(*reinterpret_cast<TESObjectWEAP**>(reinterpret_cast<char*>(this) + 0x1c), 0);
 }
 
-struct FUN_009ca6c0_shell
+struct CombatProcedure_View7 // src: XBOX_DEBUG_PDB 0x82da0240 (old: FUN_009ca6c0_shell)
 {
-    void SetVirtualTable_009ca6c0();
+    void CombatProcedure_Destructor();
 };
 
 // src: GUESS 0x009ca6c0 (confidence: low)
-void FUN_009ca6c0_shell::SetVirtualTable_009ca6c0()
+void CombatProcedure_View7::CombatProcedure_Destructor()
 {}
 
-extern int DAT_01090aec;
+extern int CombatProcedureAttackLow_vftable; // src: EXE 0x01090aec (old: DAT_01090aec)
 
 struct FUN_009cbb50_shell
 {
@@ -42,8 +42,8 @@ struct FUN_009cbb50_shell
 // pdb: CombatProcedureAttackLow::~CombatProcedureAttackLow | CombatProcedureAttackLow.obj | debug, object-file gap fill, medium
 void FUN_009cbb50_shell::SetVtableAndProcessState_009cbb50()
 {
-    *(int*)this = (int)&DAT_01090aec;
-    reinterpret_cast<FUN_009ca6c0_shell*>(this)->SetVirtualTable_009ca6c0();
+    *(int*)this = (int)&CombatProcedureAttackLow_vftable;
+    reinterpret_cast<CombatProcedure_View7*>(this)->CombatProcedure_Destructor();
 }
 
 struct FUN_009cbb20_shell
@@ -67,7 +67,7 @@ extern const char str_01090a98[];
 extern const char str_010676a0[];
 extern const char str_01090b50[];
 
-struct FUN_009cbf10_shell : CombatProcedureAttackLow
+struct CombatProcedureAttackLow_View3 : CombatProcedureAttackLow // src: XBOX_RETAIL_PDB 0x8273aed8 (old: FUN_009cbf10_shell)
 {
     void DisplayAttackDebugText(IDebugText* apDebugText, DEBUGTEXT_LOCATION aeLocation, DEBUGTEXT_JUSTIFY aeJustify);
 };
@@ -76,7 +76,7 @@ struct FUN_009cbf10_shell : CombatProcedureAttackLow
 // @fnv 0x009cbf10
 // pdb: CombatProcedureAttackLow::DisplayDebugText | CombatProcedureAttackLow.obj | retail, string-set bridge, high
 // pdb params: apDebugText, aeLocation, aeJustify
-void FUN_009cbf10_shell::DisplayAttackDebugText(IDebugText* apDebugText, DEBUGTEXT_LOCATION aeLocation,
+void CombatProcedureAttackLow_View3::DisplayAttackDebugText(IDebugText* apDebugText, DEBUGTEXT_LOCATION aeLocation,
                                                 DEBUGTEXT_JUSTIFY aeJustify)
 {
     switch (*reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x10))
@@ -106,9 +106,9 @@ struct CombatProcedure_Helper
 
 extern void* _DAT_01183028;
 
-TESForm* __cdecl _ref_004839c0(unsigned int formID);
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int formID);
 
-struct FUN_009cc040_shell
+struct CombatProcedureAttackLow_View4 // src: XBOX_RETAIL_PDB 0x8273ab10 (old: FUN_009cc040_shell)
 {
     char padding[0x10];
     int m_10;
@@ -123,7 +123,7 @@ struct FUN_009cc040_shell
 // src: XBOX_PDB 0x009cc040
 // pdb: CombatProcedureAttackLow::LoadGame | CombatProcedureAttackLow.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
-void FUN_009cc040_shell::CombatProcedureAttackLow_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void CombatProcedureAttackLow_View4::CombatProcedureAttackLow_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<CombatProcedure_Helper*>(this)->LoadGame(apLoadGameBuffer);
 
@@ -131,14 +131,14 @@ void FUN_009cc040_shell::CombatProcedureAttackLow_LoadGame(BGSLoadFormBuffer* ap
     apLoadGameBuffer->ReadTypedData(static_cast<void*>(&m_14), 4u);
     apLoadGameBuffer->ReadTypedData(static_cast<void*>(&m_18), 4u);
 
-    pWeapon = dynamic_cast<TESObjectWEAP*>(_ref_004839c0(apLoadGameBuffer->ReadFormIdentifier()));
+    pWeapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID_2(apLoadGameBuffer->ReadFormIdentifier()));
 }
 
 class AnimIdle;
 
-struct FUN_009b4d90
+struct HitData_View // src: XBOX_RETAIL_PDB 0x827267f0 (old: FUN_009b4d90)
 {
-    FUN_009b4d90();
+    HitData_View();
     char pad[0x64];
 };
 
@@ -147,14 +147,14 @@ struct FUN_008c1c60 : NiPointer<AnimIdle>
     ~FUN_008c1c60();
 };
 
-struct FUN_008c1c30 : FUN_008c1c60
+struct NiPointer_View16 : FUN_008c1c60 // src: XBOX_DEBUG_PDB 0x82c2f788 (old: FUN_008c1c30)
 {
-    FUN_008c1c30(FUN_009b4d90* apPackage);
+    NiPointer_View16(HitData_View* apPackage);
 };
 
-struct FUN_004459e0
+struct ItemChange_View6 // src: XBOX_DEBUG_PDB 0x82507e50 (old: FUN_004459e0)
 {
-    ~FUN_004459e0();
+    ~ItemChange_View6();
     float ItemChange_GetItemHealth(int aiFlag);
 };
 
@@ -264,50 +264,50 @@ struct FUN_009cbb70_actorbase
     char pad[0xa4 - 4];
 };
 
-struct FUN_009cbb70_actor : FUN_009cbb70_actorbase, FUN_00645d00_base
+struct Actor_View6 : FUN_009cbb70_actorbase, FUN_00645d00_base // src: XBOX_DEBUG_PDB 0x82bfc418 (old: FUN_009cbb70_actor)
 {
     int TESObjectREFR_GetSpace();
-    FUN_004459e0* TESObjectREFR_GetInventoryItem_00576260(TESObjectWEAP* apObject, int aId);
+    ItemChange_View6* TESObjectREFR_GetInventoryItem_2(TESObjectWEAP* apObject, int aId);
     bool Actor_IsFleeing(int aiFlag);
     void Actor_HitMe(AnimIdle* apData, int cMeleeEffect);
     bool Actor_ShouldUseAmmo(TESObjectWEAP* apWeapon);
-    int FUN_00575610(void* apAmmo);
+    int TESObjectREFR_GetInventoryObjectCount(void* apAmmo);
 };
 
-struct FUN_0099a2d0_state
+struct CombatState_View5 // src: XBOX_DEBUG_PDB 0x82d2c6c8 (old: FUN_0099a2d0_state)
 {
     TESObjectWEAP* GetBestWeapon();
-    float FUN_0097ac90(int aiType);
-    void SetAttacker(bool abFlag);
-    TESObjectWEAP* FUN_0097c150(int aiType);
+    float CombatState_GetCombatWeaponDPS(int aiType);
+    void CombatState_SetInventoryDirty(bool abFlag);
+    TESObjectWEAP* CombatState_GetCombatWeapon(int aiType);
 };
 
 struct FUN_00586150_ctrl
 {
-    FUN_0099a2d0_state* CombatController_GetCombatState();
+    CombatState_View5* CombatController_GetCombatState();
 };
 
-float& __fastcall Setting_Float_00403e20(float* apSetting);
+float& __fastcall Setting_Float_2(float* apSetting);
 float RandomFloat(float afMin, float afMax);
-void __cdecl HitData_InitializeHitData(AnimIdle* apPackage, FUN_009cbb70_actor* apActor, FUN_009cbb70_actor* apTarget, float afTime);
+void __cdecl HitData_InitializeHitData(AnimIdle* apPackage, Actor_View6* apActor, Actor_View6* apTarget, float afTime);
 float __cdecl ActorValueOwner_GetWeaponAnimMult(FUN_00645d00_base* apActor, TESObjectWEAP* apWeapon, int aiFlag);
 int BSMAX_00647b70(int a, int b);
 int MinInt(int a, int b);
 extern float DAT_011ce230;
-extern float DAT_011cfbb4;
+extern float fCombatLowTargetHitPercent; // src: XBOX_RETAIL_PDB 0x83016a78 (old: DAT_011cfbb4)
 extern const char DAT_01090b30[];
 
-struct FUN_009cbb70_shell
+struct CombatProcedureAttackLow_View // src: XBOX_RETAIL_PDB 0x8273abb0 (old: FUN_009cbb70_shell)
 {
-    virtual ~FUN_009cbb70_shell();
+    virtual ~CombatProcedureAttackLow_View();
     FUN_00586150_ctrl* pController;
     char padCur[8];
     int iState;
     float fTime;
     float fTimeCur;
     TESObjectWEAP* pWeapon;
-    FUN_009cbb70_actor* CombatProcedure_GetAttacker();
-    FUN_009cbb70_actor* GetTarget_00996e00();
+    Actor_View6* CombatProcedure_GetAttacker();
+    Actor_View6* CombatProcedure_GetTarget();
     void CombatProcedure_SetFailed(const char* apReason);
     void CombatProcedureAttackLow_Update();
 };
@@ -316,11 +316,11 @@ struct FUN_009cbb70_shell
 // src: XBOX_PDB 0x009cbb70
 // pdb: CombatProcedureAttackLow::Update | CombatProcedureAttackLow.obj | retail, string-set bridge, high
 // pdb locals: eweaponType, ptarget, pcombatState, fhitPercent, pattacker, pweaponItem, spdata, pammo, iammoUsed, iammoCount
-void FUN_009cbb70_shell::CombatProcedureAttackLow_Update()
+void CombatProcedureAttackLow_View::CombatProcedureAttackLow_Update()
 {
-    FUN_009cbb70_actor* kActor = CombatProcedure_GetAttacker();
-    FUN_009cbb70_actor* pTarget = GetTarget_00996e00();
-    FUN_0099a2d0_state* pState2 = pController->CombatController_GetCombatState();
+    Actor_View6* kActor = CombatProcedure_GetAttacker();
+    Actor_View6* pTarget = CombatProcedure_GetTarget();
+    CombatState_View5* pState2 = pController->CombatController_GetCombatState();
     if (!pTarget || pTarget->TESObjectREFR_GetSpace() != kActor->TESObjectREFR_GetSpace())
     {
         CombatProcedure_SetFailed(DAT_01090b30);
@@ -331,13 +331,13 @@ void FUN_009cbb70_shell::CombatProcedureAttackLow_Update()
     {
         pWeapon = pState2->GetBestWeapon();
         int aIType = pWeapon ? pWeapon->TESObjectWEAP_GetCombatWeaponType() : 6;
-        fTime = pState2->FUN_0097ac90(aIType);
+        fTime = pState2->CombatState_GetCombatWeaponDPS(aIType);
         if (pWeapon)
         {
-            FUN_004459e0* pItem = kActor->TESObjectREFR_GetInventoryItem_00576260(pWeapon, 0);
+            ItemChange_View6* pItem = kActor->TESObjectREFR_GetInventoryItem_2(pWeapon, 0);
             if (!pItem)
             {
-                pState2->SetAttacker(true);
+                pState2->CombatState_SetInventoryDirty(true);
                 return;
             }
             fTimeCur = pItem->ItemChange_GetItemHealth(1);
@@ -347,17 +347,17 @@ void FUN_009cbb70_shell::CombatProcedureAttackLow_Update()
     }
 
     int iType = pWeapon ? pWeapon->TESObjectWEAP_GetCombatWeaponType() : 6;
-    if (pWeapon && pWeapon != pState2->FUN_0097c150(iType))
+    if (pWeapon && pWeapon != pState2->CombatState_GetCombatWeapon(iType))
     {
-        pState2->SetAttacker(true);
+        pState2->CombatState_SetInventoryDirty(true);
         iState = 0;
         return;
     }
 
-    float fChance3 = pTarget->Actor_IsFleeing(0) ? Setting_Float_00403e20(&DAT_011ce230) : Setting_Float_00403e20(&DAT_011cfbb4);
+    float fChance3 = pTarget->Actor_IsFleeing(0) ? Setting_Float_2(&DAT_011ce230) : Setting_Float_2(&fCombatLowTargetHitPercent);
     if (RandomFloat(0.0f, 1.0f) < fChance3)
     {
-        FUN_008c1c30 spPackage(new FUN_009b4d90);
+        NiPointer_View16 spPackage(new HitData_View);
         HitData_InitializeHitData(spPackage, kActor, pTarget, fTime);
         pTarget->Actor_HitMe(spPackage, 0);
     }
@@ -365,14 +365,14 @@ void FUN_009cbb70_shell::CombatProcedureAttackLow_Update()
     if (pWeapon && pWeapon->GetCurrentAmmo(reinterpret_cast<Actor*>(kActor)) && kActor->Actor_ShouldUseAmmo(pWeapon))
     {
         void* pAmmoA = pWeapon->GetCurrentAmmo(reinterpret_cast<Actor*>(kActor));
-        int iCountCur = kActor->FUN_00575610(pAmmoA);
+        int iCountCur = kActor->TESObjectREFR_GetInventoryObjectCount(pAmmoA);
         int iClip = ActorValueOwner_GetWeaponAnimMult(kActor, pWeapon, 0);
         iClip = BSMAX_00647b70(iClip, 1);
         iClip = MinInt(iClip, iCountCur);
         kActor->v095(pAmmoA, 0, iClip, 0, 0, 0, 0, 0, 1, 0);
         if (iClip == iCountCur)
         {
-            pState2->SetAttacker(true);
+            pState2->CombatState_SetInventoryDirty(true);
             iState = 0;
         }
     }

@@ -183,9 +183,9 @@ struct LodShaderBase
     char pad1[0x7c - 0x2c];
     LodObj* setA[4];
     LodObj* setB[2];
-    void FUN_00e814b0();
+    void NiD3DShader_RecreateRendererData();
 };
-// Releases the objects in setA when field28 is set, releases the objects in setB, then calls FUN_00e814b0 on the shader.
+// Releases the objects in setA when field28 is set, releases the objects in setB, then calls NiD3DShader_RecreateRendererData on the shader.
 // @fnv 0x00bd4ed0
 // pdb: DistantLODShader::RecreateRendererData | DistantLODShader.obj | retail, object-file run extension, low
 // pdb locals: i
@@ -207,7 +207,7 @@ void __fastcall ReleaseLodObjects(LodShaderBase* shader, int)
         if (pObj)
             pObj->Release34();
     }
-    shader->FUN_00e814b0();
+    shader->NiD3DShader_RecreateRendererData();
 }
 
 extern "C" void* DistantLODShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012023c8 (old: g_012023c8)
@@ -233,18 +233,18 @@ void __thiscall FUN_00bd5470_shell::DistantLODShader_SetCurrentPass(int a, char 
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct S_00bd58f0
+struct DistantLODShader_View // src: XBOX_RETAIL_PDB 0x828f9c20 (old: S_00bd58f0)
 {
-    void __thiscall FUN_00bd5330();
+    void __thiscall DistantLODShader_Destructor();
     void* __thiscall DistantLODShader_ScalarDtor(unsigned int);
 };
-// Calls FUN_00bd5330, then if bit 0 of flags is set deletes this with size 0x100, and returns this.
+// Calls DistantLODShader_Destructor, then if bit 0 of flags is set deletes this with size 0x100, and returns this.
 // @fnv 0x00bd58f0
 // src: XBOX_RETAIL_PDB 0x00bd58f0
 // pdb: DistantLODShader::`scalar deleting destructor' | DistantLODShader.obj | retail, object-file gap fill, high
-void* __thiscall S_00bd58f0::DistantLODShader_ScalarDtor(unsigned int flags)
+void* __thiscall DistantLODShader_View::DistantLODShader_ScalarDtor(unsigned int flags)
 {
-    FUN_00bd5330();
+    DistantLODShader_Destructor();
     if (flags & 1)
         _delete(this, 0x100);
     return this;
@@ -428,23 +428,23 @@ struct A51BF0Base : ShaderVTable
     static void* __cdecl operator new(unsigned int);
 };
 
-struct FUN_00bd5670 : A51BF0Base
+struct DistantLODShader_View4 : A51BF0Base // src: XBOX_RETAIL_PDB 0x828f9e18 (old: FUN_00bd5670)
 {
-    FUN_00bd5670(NiD3DVertexDeclaration*);
+    DistantLODShader_View4(NiD3DVertexDeclaration*);
 };
 
-extern void* DAT_011f9508;
+extern void* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 extern unsigned int _data_011c16bc;
 
 // @fnv 0x00bd5920
 // src: COMMUNITY 0x00bd5920
 // pdb: DistantLODShader::CreateShader | DistantLODShader.obj | retail, upstream name already matches, high
 // pdb locals: spShaderDecl, pshader
-FUN_00bd5670* DistantLODShader_CreateShader()
+DistantLODShader_View4* DistantLODShader_CreateShader()
 {
-    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create((NiRenderer*)DAT_011f9508, 4, 1);
+    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create((NiRenderer*)BSShaderManager_pRenderer, 4, 1);
 
-    FUN_00bd5670* result = 0;
+    DistantLODShader_View4* result = 0;
 
     declaration->f35((unsigned int)result, (unsigned int)result, (unsigned int)result, 2, (unsigned int)result);
     declaration->f35(1, 5, 4, 3, (unsigned int)result);
@@ -452,7 +452,7 @@ FUN_00bd5670* DistantLODShader_CreateShader()
     declaration->f37((unsigned int)result, 3, 6, 0x80000000, (unsigned int)result, 5, 1, (unsigned int)result);
     declaration->f45();
 
-    result = new FUN_00bd5670(declaration);
+    result = new DistantLODShader_View4(declaration);
 
     result->f19();
     result->f79();
@@ -494,12 +494,12 @@ struct FUN_00b66f20
     NiRefObject* m_pObject;
     ~FUN_00b66f20();
 };
-struct MM_011f6238
+struct MemoryManager_View65 // src: XBOX_RETAIL_PDB 0x82219368 (old: MM_011f6238)
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern MM_011f6238 DAT_011f6238;
-struct FUN_00bd5330 : BSShader
+extern MemoryManager_View65 DAT_011f6238;
+struct DistantLODShader_View3 : BSShader // src: XBOX_RETAIL_PDB 0x828f9c20 (old: FUN_00bd5330)
 {
     FUN_00b79930 table6c[1];
     unsigned int unknown70;
@@ -509,12 +509,13 @@ struct FUN_00bd5330 : BSShader
     FUN_00b66f20 maps8c[2];
     void* instance94;
     unsigned int count98;
-    virtual ~FUN_00bd5330();
+    virtual ~DistantLODShader_View3();
 };
 // @fnv 0x00bd5330
+// src: XBOX_RETAIL_PDB 0x828f9c20
 // pdb: DistantLODShader::~DistantLODShader | DistantLODShader.obj | debug, call graph, medium
 // pdb locals: i
-FUN_00bd5330::~FUN_00bd5330()
+DistantLODShader_View3::~DistantLODShader_View3()
 {
     for (unsigned int i = 0; i < 4; ++i)
     {
@@ -737,12 +738,12 @@ struct LodCompiler
     NiPointer<NiRefObject> vertex[4];
     NiPointer<NiRefObject> pixel[2];
     void DistantLODShader_LoadShaders();
-    NiRefObject* FUN_00be0fe0(void*, void*, const char*, const char*);
-    NiRefObject* FUN_00be1750(void*, void*, unsigned int, const char*);
+    NiRefObject* BSShader_CompileVertexShaderHLSL(void*, void*, const char*, const char*);
+    NiRefObject* BSShader_CompilePixelShaderHLSL(void*, void*, unsigned int, const char*);
 };
-extern unsigned int DAT_011f91c0;
+extern unsigned int BSShaderManager_eShaderLevel; // src: XBOX_RETAIL_PDB 0x83091f80 (old: DAT_011f91c0)
 extern "C" unsigned int __cdecl DistantLODShader_GetRTTI(unsigned int);
-extern "C" int __cdecl FUN_00be0c00(const char*, void*);
+extern "C" int __cdecl BSShader_MakePath(const char*, void*);
 extern "C" int __cdecl BSsprintf(char*, unsigned int, const char*, ...);
 extern const char str_010bc23c[], str_010b8ba0[], str_010b8bc4[], str_010b8b7c[], str_010b8b74[];
 // Builds shader records and calls shader routines for the selected branch, using vs_1_1 or vs_2_0.
@@ -785,29 +786,29 @@ void LodCompiler::DistantLODShader_LoadShaders()
     memset(&pix[1].field14, 0, 0x38);
     unsigned int uiShaderProfile = DistantLODShader_GetRTTI(1);
     char scratch[260], name[260];
-    if (DAT_011f91c0 == 1)
+    if (BSShaderManager_eShaderLevel == 1)
     {
         for (int i = 0; i < 2; ++i)
         {
-            FUN_00be0c00(vert[i].name, scratch);
+            BSShader_MakePath(vert[i].name, scratch);
             BSsprintf(name, 260, "DISTLOD1%03i.vso", i);
-            vertex[i] = FUN_00be0fe0(scratch, &vert[i].shader, "vs_1_1", name);
+            vertex[i] = BSShader_CompileVertexShaderHLSL(scratch, &vert[i].shader, "vs_1_1", name);
         }
-        FUN_00be0c00(pix[0].name, scratch);
+        BSShader_MakePath(pix[0].name, scratch);
         BSsprintf(name, 260, "DISTLOD1%03i.pso", 0);
-        pixel[0] = FUN_00be1750(scratch, &pix[0].shader, uiShaderProfile, name);
+        pixel[0] = BSShader_CompilePixelShaderHLSL(scratch, &pix[0].shader, uiShaderProfile, name);
     }
     else
     {
         for (int i = 2; i < 4; ++i)
         {
-            FUN_00be0c00(vert[i].name, scratch);
+            BSShader_MakePath(vert[i].name, scratch);
             BSsprintf(name, 260, "DISTLOD2%03i.vso", i);
-            vertex[i] = FUN_00be0fe0(scratch, &vert[i].shader, "vs_2_0", name);
+            vertex[i] = BSShader_CompileVertexShaderHLSL(scratch, &vert[i].shader, "vs_2_0", name);
         }
-        FUN_00be0c00(pix[1].name, scratch);
+        BSShader_MakePath(pix[1].name, scratch);
         BSsprintf(name, 260, "DISTLOD2%03i.pso", 1);
-        pixel[1] = FUN_00be1750(scratch, &pix[1].shader, uiShaderProfile, name);
+        pixel[1] = BSShader_CompilePixelShaderHLSL(scratch, &pix[1].shader, uiShaderProfile, name);
     }
 }
 
@@ -826,8 +827,8 @@ struct ShaderPointer
     ~ShaderPointer();
 };
 
-extern LodShaderConstantRow_00bd5670 DAT_011a9bd0;
-extern int DAT_011f91c0;
+extern LodShaderConstantRow_00bd5670 NiColorA_BLACK; // src: XBOX_RETAIL_PDB 0x83043c0c (old: DAT_011a9bd0)
+extern int BSShaderManager_eShaderLevel; // src: XBOX_RETAIL_PDB 0x83091f80 (old: DAT_011f91c0)
 
 struct MemoryManager_Helper
 {
@@ -846,7 +847,7 @@ struct InstanceData_00bd5670
     }
 };
 
-struct FUN_00bd5670_c : BSShader
+struct DistantLODShader_View5 : BSShader // src: XBOX_RETAIL_PDB 0x828f9e18 (old: FUN_00bd5670_c)
 {
     PassPointer table6c[1];
     float m_field70;
@@ -869,16 +870,17 @@ struct FUN_00bd5670_c : BSShader
     LodShaderConstantRow_00bd5670 m_eyeVector;
     LodShaderConstantRow_00bd5670 m_eyeRightVector;
 
-    FUN_00bd5670_c(NiRefObject* apShaderDecl);
-    virtual ~FUN_00bd5670_c();
+    DistantLODShader_View5(NiRefObject* apShaderDecl);
+    virtual ~DistantLODShader_View5();
 };
 
-// Initializes the shader by releasing map references, setting the declaration, and allocating instance data based on DAT_011f91c0.
+// Initializes the shader by releasing map references, setting the declaration, and allocating instance data based on BSShaderManager_eShaderLevel.
 // @fnv 0x00bd5670
+// src: XBOX_RETAIL_PDB 0x828f9e18
 // pdb: DistantLODShader::DistantLODShader | DistantLODShader.obj | retail, call graph, high
 // pdb params: apShaderDecl
 // pdb locals: i
-FUN_00bd5670_c::FUN_00bd5670_c(NiRefObject* apShaderDecl)
+DistantLODShader_View5::DistantLODShader_View5(NiRefObject* apShaderDecl)
 {
     iShaderType = 7;
     for (int i = 0; i < 4; ++i)
@@ -899,8 +901,8 @@ FUN_00bd5670_c::FUN_00bd5670_c(NiRefObject* apShaderDecl)
     }
     m_spShaderDecl = reinterpret_cast<NiD3DShaderDeclaration*>(apShaderDecl);
     m_field70 = 0.0f;
-    m_afAmbientColor = DAT_011a9bd0;
-    if (DAT_011f91c0 >= 2)
+    m_afAmbientColor = NiColorA_BLACK;
+    if (BSShaderManager_eShaderLevel >= 2)
         m_usInstanceDataCount = 0xe4;
     else
         m_usInstanceDataCount = 0x50;

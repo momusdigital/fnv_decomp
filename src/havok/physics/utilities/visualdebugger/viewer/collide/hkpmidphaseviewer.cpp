@@ -26,7 +26,7 @@ struct FirstBase
 {
     int unk00;
     int unk04;
-    void ForwardCall_00d6a250(Receiver* apReceiver);
+    void hkpMidphaseViewer_worldRemovedCallback(Receiver* apReceiver);
 };
 
 struct SecondBase
@@ -47,16 +47,16 @@ struct Receiver
 
 // Passes the enclosing FullObject (this minus 0x20) to the receiver's ClearValue.
 // @fnv 0x00d6a250
-// src: GUESS 0x00d6a250 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a5c3a8
 // pdb: hkpMidphaseViewer::operator new | hkpMidphaseViewer.obj | debug, object-file run extension, low
 // pdb params: nbytes
-void FirstBase::ForwardCall_00d6a250(Receiver* apReceiver)
+void FirstBase::hkpMidphaseViewer_worldRemovedCallback(Receiver* apReceiver)
 {
     apReceiver->ClearValue((FullObject*)((char*)this - 0x20));
 }
 
 hkMemoryRouter* hkMemoryRouter_getInstance() throw();
-struct S_00d6a750_Source
+struct hkpWorld_View94 // src: XBOX_RETAIL_PDB 0x829603c0 (old: S_00d6a750_Source)
 {
     void ClearValue(hkpWorldPostSimulationListener* listener) throw();
 };
@@ -89,7 +89,7 @@ struct S_00d6a750_Owner
     int unk60;
     int unk64;
     int unk68;
-    S_00d6a750_Source** m_ppSources;
+    hkpWorld_View94** m_ppSources;
     int m_iNumSources;
 };
 inline hkpWorldPostSimulationListener::~hkpWorldPostSimulationListener() throw()
@@ -158,14 +158,14 @@ void* __cdecl hkpMidphaseViewer_create(int contexts)
 }
 }  // namespace fnv_00d6a810
 
-struct Registry_00dd9380
+struct hkProcessFactory_View11 // src: XBOX_RETAIL_PDB 0x82adbac0 (old: Registry_00dd9380)
 {
     void* Register(const char* viewerName, void (*creationFunction)());
 };
 
-extern Registry_00dd9380* DAT_01269cd0;
+extern hkProcessFactory_View11* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
 extern char DAT_010d22e0[];
-extern void* DAT_01269024;
+extern void* hkpMidphaseViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff694 (old: DAT_01269024)
 void hkpMidphaseViewer_create();
 
 // @fnv 0x00d6a850
@@ -173,7 +173,7 @@ void hkpMidphaseViewer_create();
 // pdb: hkpMidphaseViewer::registerViewer | hkpMidphaseViewer.obj | retail, string-set bridge, high
 void hkpMidphaseViewer_registerViewer()
 {
-    DAT_01269024 = DAT_01269cd0->Register(DAT_010d22e0, hkpMidphaseViewer_create);
+    hkpMidphaseViewer_m_tag = hkSingleton_s_instance_12->Register(DAT_010d22e0, hkpMidphaseViewer_create);
 }
 
 struct Target
@@ -201,7 +201,7 @@ int FUN_00d6a220_cls::HandleWithSelfOffset(Target* apTarget)
     return apTarget->Handle(((char*)this - 0x20) != 0 ? (char*)this + 8 : 0);
 }
 
-struct S_d6a280_Elem;
+struct hkpWorld_View97;
 
 struct S_d6a280_Owner
 {
@@ -232,11 +232,11 @@ struct S_d6a280_Owner
     int unk60;
     int unk64;
     int unk68;
-    S_d6a280_Elem** m_items;
+    hkpWorld_View97** m_items;
     int m_uiItemCount;
 };
 
-struct S_d6a280_Elem
+struct hkpWorld_View97 // src: XBOX_RETAIL_PDB 0x82963138 (old: S_d6a280_Elem)
 {
     void hkpWorld_addWorldPostSimulationListener(hkpWorldPostSimulationListener* worldListener) throw();
 };
@@ -255,18 +255,18 @@ hkpMidphaseViewer::hkpMidphaseViewer(int contexts) : hkpWorldViewerBase((const v
 }
 
 namespace fnv_00d6a870 {
-extern int DAT_01269024;
+extern int hkpMidphaseViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff694 (old: DAT_01269024)
 
 // @fnv 0x00d6a870
-// src: GUESS 0x00d6a870 (confidence: low)
-int __cdecl hkpMidphaseViewer_GetDAT01269024()
+// src: XBOX_RETAIL_PDB 0x82a5cb40
+int __cdecl hkpMidphaseViewer_getProcessTag()
 {
-    return DAT_01269024;
+    return hkpMidphaseViewer_m_tag;
 }
 }  // namespace fnv_00d6a870
 
 namespace fnv_00d6a8b0 {
-// FUN_00d6a8b0 - hkpMidphaseViewer: tears the viewer down and, when the
+// ScalarDeletingDestructor - hkpMidphaseViewer: tears the viewer down and, when the
 // deleting flag is set, unregisters it from the physics world.
 struct hkpWorldViewerRegistry
 {
@@ -290,8 +290,9 @@ extern hkpPhysicsWorld* hkMemoryRouter_getInstance();
 
 // Calls FUN_00d6a750, then if flags & 1 removes this viewer from the physics world registry, and returns this.
 // @fnv 0x00d6a8b0
+// src: XBOX_RETAIL_PDB 0x82a5cb68
 // pdb: hkpMidphaseViewer::`scalar deleting destructor' | hkpMidphaseViewer.obj | retail, vtable slot, high
-void* hkpMidphaseViewer::FUN_00d6a8b0(int flags)
+void* hkpMidphaseViewer::ScalarDeletingDestructor(int flags)
 {
     FUN_00d6a750();
     if (flags & 1)

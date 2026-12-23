@@ -1363,7 +1363,7 @@ struct IDirect3DDevice9
     IDirect3DDevice9Vtbl* lpVtbl;
 };
 
-extern int DAT_011f5fc4[];
+extern int NiShaderConstantMapEntry_ms_aeAttribType[]; // src: XBOX_RETAIL_PDB 0x83107398 (old: DAT_011f5fc4)
 void* __cdecl FUN_00ec44d0(void* dst, const void* src, unsigned int count);
 
 // This is the constant-upload state at shader offset 0x28: its device is at 0x10f8, not NiDX9Renderer offset 0x288.
@@ -1405,7 +1405,7 @@ bool __fastcall SetVertexShaderConstant(NiD3DVertexShader* pkShader, void*,
             uiRegisterCount = 1;
     }
     unsigned int uiFlags = pkEntry->m_uiFlags;
-    int eType = DAT_011f5fc4[uiFlags & 0xff];
+    int eType = NiShaderConstantMapEntry_ms_aeAttribType[uiFlags & 0xff];
     if ((uiFlags & 0xf0000000) == 0x20000000 && pkEntry->m_pvDataSource)
     {
         FUN_00ec44d0(pkEntry->m_pvDataSource, pvDataSource, pkEntry->m_uiDataSize);

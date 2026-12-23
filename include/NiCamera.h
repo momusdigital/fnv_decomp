@@ -39,8 +39,8 @@ class __declspec(novtable) NiCamera : public NiAVObject
     NiPoint3 GetWorldUpVector() const;
     const NiRect<float>& GetViewPort() const;
     unsigned int GetLODAdjust() const;
-    NiPoint3 FUN_0045bba0();
-    NiPoint3 FUN_0045bba0() const;
+    NiPoint3 NiCamera_GetWorldDirection();
+    NiPoint3 NiCamera_GetWorldDirection() const;
     NiPoint3 NiCamera_GetWorldRightVector();
     NiPoint3 NiCamera_GetWorldRightVector() const;
     int ClassifyPoint(const NiPoint3* point);
@@ -54,17 +54,17 @@ class __declspec(novtable) NiCamera : public NiAVObject
                              float fZeroTolerance);
 
     using NiAVObject::NiAVObject_SetTranslate;
-    using NiAVObject::SetRotate_0043fa80;
+    using NiAVObject::NiAVObject_SetRotate;
     using NiAVObject::NiAVObject_GetWorldTranslate;
     void NiAVObject_SetTranslate(const NiPoint3& point);
     void NiAVObject_SetTranslate(const teswater_detail::NiPoint3& point);
-    void SetRotate_0043fa80(const NiMatrix3* rotation);
-    void SetRotate_0043fa80(const teswater_detail::NiMatrix3* rotation);
+    void NiAVObject_SetRotate(const NiMatrix3* rotation);
+    void NiAVObject_SetRotate(const teswater_detail::NiMatrix3* rotation);
     void NiAVObject_SetScale(float scale);
     void* TESDataHandler_GetImpactDataSetList();
     void NiCamera_SetMaxFarNearRatio(float ratio);
-    void FUN_00712e60(const NiRect<float>& viewport);
-    void FUN_00a6faf0(const NiFrustum& frustum);
+    void NiCamera_SetViewPort(const NiRect<float>& viewport);
+    void NiCamera_SetViewFrustum(const NiFrustum& frustum);
     bool FitNearAndFarToBound(const NiBound& kBound);
     const NiPoint3& NiAVObject_GetWorldTranslate() const;
     const NiMatrix3& NiAVObject_GetWorldRotate() const;

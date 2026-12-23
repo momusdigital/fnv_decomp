@@ -1,4 +1,4 @@
-extern "C" void* const DAT_0109297c[];
+extern "C" void* const PlayerMover_vftable[]; // src: EXE 0x0109297c (old: DAT_0109297c)
 
 
 // Fallout: New Vegas - original source reconstruction.
@@ -92,7 +92,7 @@ void PlayerMover::Update(float fdeltaT)
     {
         if (animation)
         {
-            if (g_thePlayer->FUN_0050d4a0())
+            if (g_thePlayer->TESForm_GetNoCollision())
                 animation->GetMovementDelta(&delta, g_thePlayer, true, false);
             else
                 animation->GetMovementDelta(&delta, g_thePlayer, false, true);
@@ -106,7 +106,7 @@ void PlayerMover::Update(float fdeltaT)
         character.state = character.controller ? &character.controller->state : 0;
         if (character.state && character.state->bhkCharacterListener_StuckToSomeone())
             delta = NiPoint3::ZERO;
-        if ((MoveMode & 0xF) && !g_thePlayer->GetIsDying() && !g_thePlayer->FUN_0050d4a0())
+        if ((MoveMode & 0xF) && !g_thePlayer->GetIsDying() && !g_thePlayer->TESForm_GetNoCollision())
         {
             switch (g_thePlayer->GetAnimAction())
             {
@@ -149,7 +149,7 @@ void PlayerMover::Update(float fdeltaT)
             }
         }
     }
-    if (g_thePlayer->FUN_0050d4a0())
+    if (g_thePlayer->TESForm_GetNoCollision())
     {
         NiPoint3 position =
             *reinterpret_cast<NiPoint3*>(reinterpret_cast<TESTopicInfo*>(g_thePlayer)->GetAddTopicList()) + delta;
@@ -189,7 +189,7 @@ void PlayerMover::SetMoverMode(unsigned int auMode)
     bool changed = (MoveMode & 0x400) != (auMode & 0x400);
     if (auMode & 0x30)
     {
-        fMinTurnTime = DAT_011cdf28.Float()->f;
+        fMinTurnTime = fPCTurnAnimMinTime.Float()->f;
         LastTurnDir = auMode & 0x30;
     }
     MoveMode = auMode;
@@ -263,15 +263,16 @@ void PlayerMover::SetMoveModePreference(unsigned int auiPreferredMoveMode)
 // pdb: PlayerMover::~PlayerMover | PlayerMover.obj | debug, object-file gap fill, medium
 void PlayerMover::ResetVtableAndDestroyActorMover()
 {
-    *reinterpret_cast<int*>(this) = (int)DAT_0109297c;
+    *reinterpret_cast<int*>(this) = (int)PlayerMover_vftable;
     ActorMover::~ActorMover();
 }
 
 void __cdecl _Deallocate(void*);
 // Calls FUN_009e9e30, then deallocates this object if auFlags has bit 0 set, and returns this.
 // @fnv 0x009e9e00
+// src: XBOX_DEBUG_PDB 0x82dcb2c8
 // pdb: PlayerMover::`scalar deleting destructor' | PlayerMover.obj | debug, vtable slot, medium
-void* PlayerMover::FUN_009e9e00(unsigned int auFlags)
+void* PlayerMover::PlayerMover_ScalarDeletingDestructor(unsigned int auFlags)
 {
     ResetVtableAndDestroyActorMover();
     if (auFlags & 1)
@@ -280,12 +281,12 @@ void* PlayerMover::FUN_009e9e00(unsigned int auFlags)
 }
 
 // @fnv 0x009ea5a0
-// src: XBOX_PDB 0x009ea5a0
+// src: XBOX_RETAIL_PDB 0x827525d8 (was XBOX_PDB)
 // pdb: PlayerMover::SaveGame | PlayerMover.obj | retail, object-file run extension, high
 // pdb params: apSaveGameBuffer
-void PlayerMover::SaveGame_009ea5a0(BGSSaveFormBuffer* apSaveGameBuffer)
+void PlayerMover::PlayerMover_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    ActorMover::SaveGame_009df100(apSaveGameBuffer);
+    ActorMover::ActorMover_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&SideVec, 0xC, 0);
     apSaveGameBuffer->SaveData(&MoveMode, 4, 0);
     apSaveGameBuffer->SaveData(&LastTurnDir, 4, 0);

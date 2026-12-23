@@ -30,7 +30,7 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 unsigned short ShieldEffect::GetSaveSize(Actor* apActor)
 {
     unsigned short isize = 0;
-    isize += ValueModifierEffect::FUN_00802d90(apActor);
+    isize += ValueModifierEffect::ValueModifierEffect_GetSaveSize(apActor);
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x6E)
         isize += 4;
     return isize;
@@ -41,7 +41,7 @@ unsigned short ShieldEffect::GetSaveSize(Actor* apActor)
 // pdb params: apActor
 void ShieldEffect::SaveGame(Actor* apActor)
 {
-    ValueModifierEffect::FUN_00802db0(apActor);
+    ValueModifierEffect::ValueModifierEffect_SaveGame(apActor);
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x6e)
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&eAdditionalActorValue, 4);
 }
@@ -51,7 +51,7 @@ void ShieldEffect::SaveGame(Actor* apActor)
 // pdb params: apActor
 void ShieldEffect::LoadGame(Actor* apActor)
 {
-    ValueModifierEffect::FUN_00802dd0(apActor);
+    ValueModifierEffect::ValueModifierEffect_LoadGame(apActor);
     if ((unsigned char)g_TESSaveLoadGame->FUN_008df040() >= 0x6e)
         g_TESSaveLoadGame->ReadTypedData(&eAdditionalActorValue, 4);
 }
@@ -116,7 +116,7 @@ void ShieldEffect::Start()
     if (this->pEffect->GetEffectSetting()->IsFlagSet(2) || this->fDuration == gModifierZero)
     {
         actor = (ActiveEffect::FUN_0059bb30() != 0)
-                    ? ActiveEffect::FUN_0059bb30()->FUN_00822b40()
+                    ? ActiveEffect::FUN_0059bb30()->MagicTarget_GetTargetAsActor()
                     : 0;
         ApplyActorValueModifier(actor, this->m_fElapsedTime);
     }
@@ -148,7 +148,7 @@ void ShieldEffect::Finish()
     ValueModifierEffect::ApplyEffect();
     if (pEffect->GetEffectSetting()->IsFlagSet(2))
     {
-        Actor* actor = ActiveEffect::FUN_0059bb30() ? ActiveEffect::FUN_0059bb30()->FUN_00822b40() : 0;
+        Actor* actor = ActiveEffect::FUN_0059bb30() ? ActiveEffect::FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
         ApplyActorValueModifier(actor, -m_fElapsedTime);
     }
 }

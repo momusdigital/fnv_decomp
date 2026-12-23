@@ -50,11 +50,11 @@ struct MM
 };
 extern MM g_memoryManager;
 void __cdecl NiTNewInterface_NiD3DRenderStateGroup_Deallocate(void*);
-struct FUN_00e7f790_Class
+struct NiTPoolContainer_View5 // src: XBOX_RETAIL_PDB 0x827d1c20 (old: FUN_00e7f790_Class)
 {
     void __thiscall NiTPoolContainer_NiD3DRenderStateGroup_NiTNewInterface_NiD3DRenderStateGroup_dtor();
 };
-int __cdecl Runtime_EvaluateValue_00e60c70(int a);
+int __cdecl hkMeshPrimitiveUtil_getPrimitiveStyle(int a);
 struct FUN_00e67fd0_cls
 {
     void __thiscall ClearEntries();
@@ -73,7 +73,7 @@ struct FUN_00e7b200_Class
 {
     int vtbl;
     int m_p;
-    FUN_00e7b200_Class* __thiscall FUN_00e7b200(int);
+    FUN_00e7b200_Class* __thiscall NiTArray_ScalarDeletingDestructor_39(int);
 };
 struct FUN_00e7d490_Class
 {
@@ -101,7 +101,7 @@ struct StagePool
     int v5;
     int v6;
 };
-extern StagePool* DAT_0126f6cc;
+extern StagePool* NiD3DTextureStage_ms_pkTextureStagePool; // src: XBOX_RETAIL_PDB 0x8308d7cc (old: DAT_0126f6cc)
 void __cdecl CreateStagePool();
 struct FUN_00e7efc0_Node
 {
@@ -110,7 +110,7 @@ struct FUN_00e7efc0_Node
     FUN_00e7efc0_Node* next;
     FUN_00e7efc0_Node* prev;
 };
-struct FUN_00e7efc0_List
+struct NiD3DRenderStateGroup_View // src: XBOX_DEBUG_PDB 0x82f71078 (old: FUN_00e7efc0_List)
 {
     int _x;
     int _y;
@@ -233,13 +233,13 @@ struct FUN_00e613f0
     int __thiscall Sum();
 };
 int __cdecl CompareStringsCaseInsensitive(int, int);
-struct FUN_00e63ec0_Class
+struct hkxEnum_View2 // src: XBOX_RETAIL_PDB 0x82b80d30 (old: FUN_00e63ec0_Class)
 {
     int _00;
     int _04;
     int* _08;
     int _0c;
-    int __thiscall ProcessEntries_00e63ec0(int a, int* out);
+    int __thiscall getValueOfName(int a, int* out);
 };
 extern MM g_memoryManager;
 void* __cdecl _NiFree(void*);
@@ -249,16 +249,16 @@ struct FUN_00e7b230_Class
 {
     void* vtbl;
     void* m_p;
-    void* __thiscall FUN_00e7b230(unsigned char flags);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_40(unsigned char flags);
 };
-extern void* const DAT_010eecac[];
+extern void* const NiD3DDefaultShader_vftable[]; // src: EXE 0x010eecac (old: DAT_010eecac)
 void NiFree(void*);
 extern int g_nLastId;
 unsigned char __cdecl NiDX9DepthStencilBufferData_SetNULLDepthStencilTarget(int* p);
 extern NiRefObject vftable_NiRefObject;
-extern int DAT_010eeed4;
-extern int DAT_010eefbc;
-extern long volatile DAT_011f4400;
+extern int NiDX92DBufferData_vftable; // src: EXE 0x010eeed4 (old: DAT_010eeed4)
+extern int NiDX9TextureBufferData_vftable; // src: EXE 0x010eefbc (old: DAT_010eefbc)
+extern long volatile NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 extern MemoryManager _g_memoryManager;
 extern void*(__stdcall* DAT_00fdf1c4)(void*);
 struct FUN_00e7d1b0_Class
@@ -276,8 +276,8 @@ struct FUN_00e7d1b0_Class
 };
 struct FUN_00e7d690_Class
 {
-    void __thiscall UpdateFields_00e7d4e0();
-    FUN_00e7d690_Class* __thiscall FUN_00e7d690(int flags);
+    void __thiscall NiDX9SwapChainBufferData_Destructor();
+    FUN_00e7d690_Class* __thiscall NiDX9SwapChainBufferData_ScalarDeletingDestructor(int flags);
 };
 struct FUN_00e7ef80_Node
 {
@@ -286,7 +286,7 @@ struct FUN_00e7ef80_Node
     FUN_00e7ef80_Node* next;
     FUN_00e7ef80_Node* prev;
 };
-struct FUN_00e7ef80_List
+struct NiD3DRenderStateGroup // src: XBOX_DEBUG_PDB 0x82f70f98 (old: FUN_00e7ef80_List)
 {
     int _x;
     int count;
@@ -373,7 +373,7 @@ class E673F0Geometry
 
     int GetPrimitiveCount();
 };
-struct IndexSource_e67420
+struct hkxIndexBuffer_View2 // src: XBOX_RETAIL_PDB 0x82b856b0 (old: IndexSource_e67420)
 {
     int unk00;
     int unk04;
@@ -387,9 +387,9 @@ struct IndexSource_e67420
     unsigned int* m_puiIndices;
     int m_iIntCount;
 
-    bool ComputeValue_00e67420(unsigned int iIndex, unsigned int* p0, unsigned int* p1, unsigned int* p2);
+    bool getTriangleIndices(unsigned int iIndex, unsigned int* p0, unsigned int* p1, unsigned int* p2);
 };
-class FUN_00e67660_cls;
+class hkWingedEdge;
 class FnvEnt67;
 class FnvNode67;
 class FnvOwner67;
@@ -439,9 +439,9 @@ class FnvNode67
     int unk3c;
     float m_40;
     int m_44;
-    int Callee00e63af0(int a2, FUN_00e67660_cls* t, int* out);
+    int Callee00e63af0(int a2, hkWingedEdge* t, int* out);
 };
-class FUN_00e67660_cls
+class hkWingedEdge // src: XBOX_RETAIL_PDB 0x82b858c8 (old: FUN_00e67660_cls)
 {
   public:
     int unk00;
@@ -1413,7 +1413,7 @@ struct TexDevice
     virtual void __stdcall vf9() = 0;
     virtual void __stdcall vf10() = 0;
     virtual void __stdcall vf11() = 0;
-    virtual void __stdcall vf12() = 0;
+    virtual void __stdcall SetMapName() = 0;
     virtual void __stdcall vf13() = 0;
     virtual void __stdcall vf14() = 0;
     virtual void __stdcall vf15() = 0;
@@ -1440,7 +1440,7 @@ struct TexRenderer
     virtual void vf9() = 0;
     virtual void vf10() = 0;
     virtual void vf11() = 0;
-    virtual void vf12() = 0;
+    virtual void SetMapName() = 0;
     virtual void vf13() = 0;
     virtual void vf14() = 0;
     virtual void vf15() = 0;
@@ -1456,7 +1456,7 @@ struct TexRenderer
     virtual void vf25() = 0;
     virtual void vf26() = 0;
     virtual void vf27() = 0;
-    virtual void vf28() = 0;
+    virtual void NiGPUProgramCache_Clear() = 0;
     virtual void vf29() = 0;
     virtual void vf30() = 0;
     virtual void vf31() = 0;
@@ -1466,7 +1466,7 @@ struct TexRenderer
     virtual void vf35() = 0;
     virtual void vf36() = 0;
     virtual void vf37() = 0;
-    virtual void vf38() = 0;
+    virtual void PrintInfo() = 0;
     virtual void vf39() = 0;
     virtual unsigned Flags() = 0;
     int unk004;
@@ -1847,12 +1847,12 @@ class E68830Base
     int unk6C;
     int unk70;
 };
-class FUN_00e68830 : public E68830Base
+class NiDX9SourceTextureData_View2 : public E68830Base // src: EXE 0x010ed37c (old: FUN_00e68830)
 {
   public:
     NiPointer<E68830RefObject> m_spTransformData;
 
-    virtual ~FUN_00e68830() throw();
+    virtual ~NiDX9SourceTextureData_View2() throw();
 };
 struct CubeMapSource
 {
@@ -1948,8 +1948,8 @@ struct FUN_00e68870_cls
     unsigned int m_78;
     void __thiscall NiDX9SourceTextureData_CopyDataToSurface(FUN_00e68870_arg* a1);
 };
-extern "C" char DAT_010ed37c[];
-void __cdecl FUN_00aa1460(void* pObject, unsigned int value);
+extern "C" char NiDX9SourceTextureData_vftable[]; // src: EXE 0x010ed37c (old: DAT_010ed37c)
+void __cdecl NiMemObject_OperatorDelete(void* pObject, unsigned int value);
 struct FUN_00e68ea0_held
 {
     virtual void v00();
@@ -2477,7 +2477,7 @@ class FUN_00e7bbf0_cls
     unsigned int m_uiCount;
     BE7BBF0Array<BE7BBF0Item*> m_kUnsortedGeometryList;
 };
-extern int DAT_010eeca4;
+extern int NiTPrimitiveArray_vftable_26; // src: EXE 0x010eeca4 (old: DAT_010eeca4)
 struct NiArr_e7bc90
 {
     void* m_ppVirtualMethodTable;
@@ -2493,7 +2493,7 @@ struct NiArr_e7bc90
         m_usSize = 0;
         m_usESize = 0;
         m_pBase = 0;
-        m_ppVirtualMethodTable = (void*)&DAT_010eeca4;
+        m_ppVirtualMethodTable = (void*)&NiTPrimitiveArray_vftable_26;
     }
 };
 struct Base_e7bc90
@@ -2508,10 +2508,10 @@ struct FUN_00e7bc90 : Base_e7bc90
 };
 struct FUN_00e7bcd0_Item
 {
-    void ReleaseStorage_00e7bb50();
+    void NiDX9AdapterDesc_Destructor();
 };
-void __cdecl FUN_00aa1460(void* p, int size);
-void __cdecl _NiFree_00aa10f0(void* p);
+void __cdecl NiMemObject_OperatorDelete(void* p, int size);
+void __cdecl _NiFree_2(void* p);
 struct FUN_00e7bcd0_cls
 {
     int unk00;
@@ -2787,13 +2787,13 @@ extern int DAT_0126f5e0;
 int* __cdecl NiDX9ImplicitBufferData_GetRTTI();
 extern int DAT_0126f5b4;
 void* __cdecl NiDX9ImplicitDepthStencilBufferData_GetRTTI(void);
-class BE7F610Heap
+class MemoryManager_View16 // src: XBOX_RETAIL_PDB 0x82219368 (old: BE7F610Heap)
 {
   public:
     void Deallocate(void* apMem);
 };
-extern BE7F610Heap g_kE7F610Heap;
-void __cdecl _NiFree_00aa10f0(void* pvMem);
+extern MemoryManager_View16 g_kE7F610Heap;
+void __cdecl _NiFree_2(void* pvMem);
 void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* pvMem, unsigned int uiAlignment);
 class BE7F610Object
 {
@@ -2803,15 +2803,15 @@ class BE7F610Object
         g_kE7F610Heap.Deallocate(pvMem);
     }
 };
-class BE7F610Worker : public BE7F610Object
+class NiTPoolContainer_View3 : public BE7F610Object // src: XBOX_RETAIL_PDB 0x827d1c20 (old: BE7F610Worker)
 {
   public:
-    ~BE7F610Worker();
+    ~NiTPoolContainer_View3();
 };
-class BE7F610Leaf : public BE7F610Object
+class NiTPoolContainer_View2 : public BE7F610Object // src: XBOX_RETAIL_PDB 0x827d1238 (confidence: medium) (old: BE7F610Leaf)
 {
   public:
-    void* FUN_00e7f050(unsigned int uiFlags);
+    void* NiTPoolContainer_ScalarDeletingDestructor_3(unsigned int uiFlags);
 };
 class BE7F610Buffer : public BE7F610Object
 {
@@ -2820,12 +2820,12 @@ class BE7F610Buffer : public BE7F610Object
     {
         NiMemObject_ReleaseStorage_00aa1490(m_pResource, 0x10);
         if (m_pkLeaf)
-            m_pkLeaf->FUN_00e7f050(1);
+            m_pkLeaf->NiTPoolContainer_ScalarDeletingDestructor_3(1);
     }
 
     void* m_pResource;
     int unk04;
-    BE7F610Leaf* m_pkLeaf;
+    NiTPoolContainer_View2* m_pkLeaf;
 };
 template <class T> class BE7F610Queue : public BE7F610Object
 {
@@ -2834,7 +2834,7 @@ template <class T> class BE7F610Queue : public BE7F610Object
     {
         m_iArrayLength = 0;
         delete m_pkOwned;
-        _NiFree_00aa10f0(m_pvItems);
+        _NiFree_2(m_pvItems);
     }
 
     void* m_pvItems;
@@ -2842,7 +2842,7 @@ template <class T> class BE7F610Queue : public BE7F610Object
     int m_iArrayLength;
     T* m_pkOwned;
 };
-extern BE7F610Queue<BE7F610Worker>* g_pkE7F610WorkerQueue;
+extern BE7F610Queue<NiTPoolContainer_View3>* g_pkE7F610WorkerQueue;
 extern BE7F610Queue<BE7F610Buffer>* g_pkE7F610BufferQueue;
 void __cdecl NiD3DRenderStateGroup_ShutdownPools();
 extern int DAT_0126f728;
@@ -2871,11 +2871,11 @@ struct Mid_00e687a0 : FUN_00e8a260
         unk70 = 0;
     }
 };
-struct FUN_00e687a0 : Mid_00e687a0
+struct NiDX9SourceTextureData_View : Mid_00e687a0 // src: EXE 0x010ed37c (old: FUN_00e687a0)
 {
     Q74 q74;
     virtual void V1();
-    FUN_00e687a0(int p1, int p2);
+    NiDX9SourceTextureData_View(int p1, int p2);
 };
 extern long(__stdcall* DAT_00fdf1c0)(void*);
 struct E74RefShader
@@ -3903,36 +3903,36 @@ struct PixelTemplate
     unsigned int field3c;
     unsigned int field40;
 };
-extern const PixelTemplate DAT_011aa210;
-extern const PixelTemplate DAT_011aa2a0;
-extern const PixelTemplate DAT_011aa408;
-extern const PixelTemplate DAT_011aa498;
+extern const PixelTemplate NiPixelFormat_PAL8; // src: XBOX_RETAIL_PDB 0x83043d20 (old: DAT_011aa210)
+extern const PixelTemplate NiPixelFormat_RGBA32; // src: XBOX_RETAIL_PDB 0x83043db0 (old: DAT_011aa2a0)
+extern const PixelTemplate NiPixelFormat_BUMP16; // src: XBOX_RETAIL_PDB 0x83043f18 (old: DAT_011aa408)
+extern const PixelTemplate NiPixelFormat_DXT1; // src: XBOX_RETAIL_PDB 0x83043fa8 (old: DAT_011aa498)
 extern const PixelTemplate DAT_011aa4e0;
 extern const PixelTemplate DAT_011aa528;
-extern const PixelTemplate DAT_011aa570;
-extern const PixelTemplate DAT_011aa5b8;
-extern const PixelTemplate DAT_011aa600;
-extern const PixelTemplate DAT_011aa648;
-extern const PixelTemplate DAT_011aa690;
-extern const PixelTemplate DAT_011aa6d8;
-extern const PixelTemplate DAT_011aa768;
+extern const PixelTemplate NiPixelFormat_RGBA128; // src: XBOX_RETAIL_PDB 0x83044080 (old: DAT_011aa570)
+extern const PixelTemplate NiPixelFormat_RGBA64; // src: XBOX_RETAIL_PDB 0x830440c8 (old: DAT_011aa5b8)
+extern const PixelTemplate NiPixelFormat_R32; // src: XBOX_RETAIL_PDB 0x83044110 (old: DAT_011aa600)
+extern const PixelTemplate NiPixelFormat_RG32; // src: XBOX_RETAIL_PDB 0x83044158 (old: DAT_011aa648)
+extern const PixelTemplate NiPixelFormat_RG64; // src: XBOX_RETAIL_PDB 0x830441a0 (old: DAT_011aa690)
+extern const PixelTemplate NiPixelFormat_R16; // src: XBOX_RETAIL_PDB 0x830441e8 (old: DAT_011aa6d8)
+extern const PixelTemplate NiPixelFormat_A8; // src: XBOX_RETAIL_PDB 0x83044278 (old: DAT_011aa768)
 extern const PixelTemplate DAT_011aa7b0;
 extern const PixelTemplate DAT_011aa7f8;
-extern const PixelTemplate DAT_011aa8d0;
-extern const PixelTemplate DAT_011aa960;
+extern const PixelTemplate NiPixelFormat_BGR565; // src: XBOX_RETAIL_PDB 0x830443e0 (old: DAT_011aa8d0)
+extern const PixelTemplate NiPixelFormat_BGRA5551; // src: XBOX_RETAIL_PDB 0x83044470 (old: DAT_011aa960)
 extern const PixelTemplate DAT_011aa9a8;
-extern const PixelTemplate DAT_011aa9f0;
+extern const PixelTemplate NiPixelFormat_BGRA4444; // src: XBOX_RETAIL_PDB 0x83044500 (old: DAT_011aa9f0)
 extern const PixelTemplate DAT_011aaa38;
-extern const PixelTemplate DAT_011aaa80;
-extern const PixelTemplate DAT_011aaac8;
-extern const PixelTemplate DAT_011aab58;
+extern const PixelTemplate NiPixelFormat_BGR888; // src: XBOX_RETAIL_PDB 0x83044590 (old: DAT_011aaa80)
+extern const PixelTemplate NiPixelFormat_BGRA8888; // src: XBOX_RETAIL_PDB 0x830445d8 (old: DAT_011aaac8)
+extern const PixelTemplate NiPixelFormat_BGRX8888; // src: XBOX_RETAIL_PDB 0x83044668 (old: DAT_011aab58)
 extern const PixelTemplate DAT_011aaba0;
 extern const PixelTemplate DAT_011aabe8;
 extern const PixelTemplate DAT_011aac30;
 extern const PixelTemplate DAT_011aacc0;
 extern const PixelTemplate DAT_011aad08;
 extern const PixelTemplate DAT_011aad50;
-extern const PixelTemplate DAT_011aad98;
+extern const PixelTemplate NiPixelFormat_L8; // src: XBOX_RETAIL_PDB 0x830448a8 (old: DAT_011aad98)
 extern const PixelTemplate DAT_011aade0;
 extern const PixelTemplate DAT_011aae28;
 extern const PixelTemplate DAT_011aae70;
@@ -4287,11 +4287,11 @@ struct FUN_00e69620_Target
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual void vf40();
     virtual void vf44();
@@ -5040,8 +5040,8 @@ class GlobalObject_0096a2d0
 
     void Lock(const char*);
 };
-extern BlkListNodeView* DAT_011c5f58;
-extern GlobalObject_0096a2d0 g_011c5f80;
+extern BlkListNodeView* NiTAbstractPoolAllocator_ms_pkFreeMem; // src: XBOX_RETAIL_PDB 0x83063518 (old: DAT_011c5f58)
+extern GlobalObject_0096a2d0 NiTAbstractPoolAllocator_ms_kSpinLock; // src: XBOX_RETAIL_PDB 0x8306350c (old: g_011c5f80)
 extern unsigned int DAT_011c5f84;
 void __cdecl NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();
 struct ItemList168
@@ -5097,11 +5097,11 @@ class ItemE7CF
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual void vf40();
     virtual void vf44();
@@ -5785,9 +5785,9 @@ struct ClosestList
     int NiDX9AdapterDesc_ModeDesc_GetClosestRefreshRate(int target);
 };
 int Runtime_GetIndexMask(unsigned int index);
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_0126f59c;
-GlobalObjectO2_00a7b610* Runtime_GetField0126f59cAddress();
+class NiRTTI_View3;
+extern NiRTTI_View3 g_0126f59c;
+NiRTTI_View3* Runtime_GetField0126f59cAddress();
 class FUN_00e7a5e0_Object
 {
   public:
@@ -5831,7 +5831,7 @@ struct MoppErrorStream
 
     void* writer;
 
-    void FUN_00cb1600(char*, int);
+    void hkErrStream_Constructor(char*, int);
 
     void ProcessAndReturnValue_00cc01c0(const char*);
 
@@ -5850,7 +5850,7 @@ struct MoppError
     virtual int message(int, int, const char*, const char*, int);
 };
 
-extern int DAT_01268360;
+extern int hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 struct MoppFindAllVirtualMachine
 {
@@ -6061,12 +6061,12 @@ void MoppFindAllVirtualMachine::hkpMoppFindAllVirtualMachine_queryOnTreeLeft(con
 
             MoppErrorStream stream;
 
-            stream.FUN_00cb1600(buffer, sizeof(buffer));
+            stream.hkErrStream_Constructor(buffer, sizeof(buffer));
 
             stream.ProcessAndReturnValue_00cc01c0(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
-            if (reinterpret_cast<MoppError*>(DAT_01268360)
+            if (reinterpret_cast<MoppError*>(hkSingleton_s_instance_2)
                     ->message(3, 0x1298fedd, buffer, ".\\Collide\\Mopp\\Machine\\hkpMoppFindAllVirtualMachine.cpp",
                               305))
 

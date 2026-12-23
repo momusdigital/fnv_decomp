@@ -233,7 +233,7 @@ bool ChallengeManager::UpdateChallengeProgress(CHALLENGE_TYPE type, int count, T
                     challenge->GetSpecialOne() != 27)
                     TopicMenuController::IncrementMiscStat(27);
                 if (challenge->GetFullName() && challenge->GetDescription(0, (CHUNK_ID)0x43534544) &&
-                    *DAT_011cb4d4.Bool())
+                    *bShowChallengeUpdates.Bool())
                 {
                     char message[512];
                     sprintf_s(message, sizeof(message), "%s   %d\\%d\n%s", challenge->GetFullName(),
@@ -270,7 +270,7 @@ bool ChallengeManager::UpdateChallengeProgress(CHALLENGE_TYPE type, int count, T
                     if (value == 0)
                     {
                         if (challenge->GetFullName() && challenge->GetDescription(0, (CHUNK_ID)0x43534544) &&
-                            *DAT_011cb4d4.Bool())
+                            *bShowChallengeUpdates.Bool())
                         {
                             char message[512];
                             sprintf_s(message, sizeof(message), "%s   %d\\%d\n%s", challenge->GetFullName(),
@@ -494,18 +494,18 @@ bool __thiscall TESChallenge::Compare(TESForm* apCompare)
 }
 
 bool __cdecl TESForm_QEndianSwapOnSave();
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_4(unsigned int, unsigned int);
 // @fnv 0x005f5540
 // pdb: TESChallenge::Save | TESChallenge.obj | retail, vtable slot, high
 // pdb locals: itempint
 void __thiscall TESChallenge::Initialize()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
     TESIcon::Save(0x4e4f4349);
     BGSMessageIcon::Save(0x4f43494d);
-    TESScriptableForm::Save_0048cca0();
-    TESDescription::Save_00482cb0();
+    TESScriptableForm::TESScriptableForm_Save();
+    TESDescription::TESDescription_Save();
     if (TESForm_QEndianSwapOnSave())
         ((ChallengeData*)((char*)this + 0x54))->CHALLENGE_DATA_Endian();
     TESForm::TESForm___SaveData(&data, 0x18);
@@ -514,12 +514,12 @@ void __thiscall TESChallenge::Initialize()
     if (*(unsigned int*)((char*)this + 0x74))
     {
         unsigned int v1 = ((TESForm**)((char*)this + 0x74))[0]->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e53, v1);
+        TESForm_AddChunk_4(0x4d414e53, v1);
     }
     if (*(unsigned int*)((char*)this + 0x78))
     {
         unsigned int v2 = ((TESForm**)((char*)this + 0x78))[0]->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e58, v2);
+        TESForm_AddChunk_4(0x4d414e58, v2);
     }
     TESForm::FinishFormRecord();
 }
@@ -546,10 +546,10 @@ void __thiscall TESChallenge::CopyFromChallenge(TESForm* apCopy)
 
 // Calls the base save routine, then writes the 4-byte values at offsets 0x6C and 0x70 into the save buffer.
 // @fnv 0x005f5780
-// src: XBOX_PDB 0x005f5780
+// src: XBOX_RETAIL_PDB 0x82409368 (was XBOX_PDB)
 // pdb: TESChallenge::SaveGame | TESChallenge.obj | retail, vtable slot, high
 // pdb params: aiFlags
-void __thiscall TESChallenge::SaveGame_005f5780(BGSSaveFormBuffer* apSaveGameBuffer)
+void __thiscall TESChallenge::TESChallenge_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     reinterpret_cast<ChallengeLegacyFormIO*>(this)->SaveIfChanged(apSaveGameBuffer);
     apSaveGameBuffer->SaveData((char*)this + 0x6C, 4, 0);

@@ -58,12 +58,12 @@ struct S_Out
     int unk8;
     int unkc;
     S_Out* FUN_00dda690(S_Arr* a);
-    S_Out* FUN_00dda6e0(const char* name);
+    S_Out* hkDisplaySerializeOStream_Constructor(const char* name);
     void hkOArchive_write8u(unsigned v);
     void WriteInt(unsigned v);
     void WriteUInt16(unsigned v);
     void hkOArchive_writeRaw(const void* p, int n);
-    void ReleaseReference_00d60590();
+    void hkOArchive_Destructor();
 };
 struct S_Str : S_Arr
 {
@@ -132,12 +132,12 @@ int WriteCompilerInfo(const char* name)
     outStream.WriteUInt16(iVersionLen);
     outStream.hkOArchive_writeRaw(versionStr.data, iVersionLen);
     S_Out f;
-    f.FUN_00dda6e0(name);
+    f.hkDisplaySerializeOStream_Constructor(name);
     f.WriteInt(buffer.size);
     f.hkOArchive_writeRaw(buffer.data, buffer.size);
-    f.ReleaseReference_00d60590();
+    f.hkOArchive_Destructor();
     versionStr.clear(hkMemoryRouter_getInstance()->temp());
-    outStream.ReleaseReference_00d60590();
+    outStream.hkOArchive_Destructor();
     buffer.clear(hkMemoryRouter_getInstance()->heap());
     return 0;
 }

@@ -1,32 +1,32 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/nitrigon.cpp
 
-struct EB3830Point3
+struct NiPoint3_View183 // src: XBOX_DEBUG_PDB 0x825c1d88 (old: EB3830Point3)
 {
     float x;
     float y;
     float z;
 
-    EB3830Point3()
+    NiPoint3_View183()
     {}
-    EB3830Point3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ)
+    NiPoint3_View183(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ)
     {}
 
-    EB3830Point3 Cross(const EB3830Point3& pt) const
+    NiPoint3_View183 Cross(const NiPoint3_View183& pt) const
     {
-        return EB3830Point3(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
+        return NiPoint3_View183(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
     }
     void Unitize();
 };
 
-struct EB3830Triangle
+struct NiTrigon // src: XBOX_DEBUG_PDB 0x838f4a98 (old: EB3830Triangle)
 {
     int unk00;
     int unk04;
     int unk08;
-    EB3830Point3 m_kEdgeA;
-    EB3830Point3 m_kEdgeB;
+    NiPoint3_View183 m_kEdgeA;
+    NiPoint3_View183 m_kEdgeB;
 
-    EB3830Point3 NiTrigon_GetNormal() const;
+    NiPoint3_View183 NiTrigon_GetNormal() const;
 };
 
 // Computes the cross product of m_kEdgeA and m_kEdgeB, normalizes it, and returns the resulting vector.
@@ -34,9 +34,9 @@ struct EB3830Triangle
 // src: COMMUNITY 0x00eb3830
 // pdb: NiTrigon::GetNormal | NiTrigon.obj | debug, upstream name already matches, high
 // pdb locals: kNormal
-EB3830Point3 EB3830Triangle::NiTrigon_GetNormal() const
+NiPoint3_View183 NiTrigon::NiTrigon_GetNormal() const
 {
-    EB3830Point3 kNormal = m_kEdgeA.Cross(m_kEdgeB);
+    NiPoint3_View183 kNormal = m_kEdgeA.Cross(m_kEdgeB);
     kNormal.Unitize();
     return kNormal;
 }

@@ -10,7 +10,7 @@
 #include <string.h>
 #include "../../include/NiAVObject.h"
 #include "../../include/Tile3D.h"
-struct FUN_00a1c020_Class
+struct BSSimpleArray_View465 // src: XBOX_DEBUG_PDB 0x82fbef68 (confidence: medium) (old: FUN_00a1c020_Class)
 {
     void* AllocateShifted(unsigned int size);
 };
@@ -19,14 +19,14 @@ struct FUN_00a1e720_class
     void __thiscall BSMapBase_unsigned_int_ScrapHeap_SetValue(int a, int b, int c);
 };
 extern void* NiFreeAlias(void*);
-extern int DAT_01095524;
+extern int NiTArray_vftable_27; // src: EXE 0x01095524 (old: DAT_01095524)
 struct FUN_00a1e1a0_class
 {
     int m_vtbl;
     int m_field;
-    void __thiscall ReleaseStorage_00a1e1a0();
+    void __thiscall NiTArray_Destructor_17();
 };
-struct FUN_00a11d80_Class
+struct BSSimpleArray_View183 // src: XBOX_DEBUG_PDB 0x82fa3770 (old: FUN_00a11d80_Class)
 {
     void __thiscall InitAndClear();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
@@ -50,7 +50,7 @@ struct StrA
     unsigned int _Myres;
     bool _Inside(const char*);
     bool _Grow(unsigned int, bool);
-    StrA& UpdateState_00a0c570(const StrA&, unsigned int, unsigned int);
+    StrA& std_basic_string_append(const StrA&, unsigned int, unsigned int);
     StrA& std_string_append(const char* _Ptr, unsigned int _Count);
 };
 void* __cdecl _NiMalloc(unsigned int);
@@ -67,13 +67,13 @@ struct FUN_00a0d5f0_class
 void* _NiMalloc(unsigned int);
 void* _fnv_zlib_memset(void* dest, int val, unsigned int size);
 extern int DAT_01094e9c;
-struct FUN_00a0d8e0
+struct NiTMapBase_View238 // src: XBOX_DEBUG_PDB 0x82fb5678 (old: FUN_00a0d8e0)
 {
     int* m_vtbl;
     int m_uiItemCount;
     void* m_data;
     int m_auiShapeKeys;
-    FUN_00a0d8e0(int count);
+    NiTMapBase_View238(int count);
 };
 struct FUN_00a1c080_Class
 {
@@ -96,27 +96,27 @@ struct FUN_00a1e450_Class
 extern int DAT_010955e4;
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl _fnv_zlib_memset(void*, int, unsigned int);
-struct FUN_00a1eaa0
+struct NiTMapBase_View242 // src: XBOX_RETAIL_PDB 0x827ef408 (confidence: medium) (old: FUN_00a1eaa0)
 {
     int* vtbl;
     int count;
     int* data;
     int pad;
-    FUN_00a1eaa0(int n);
+    NiTMapBase_View242(int n);
 };
 extern int DAT_01095664;
 void* __cdecl NiMalloc(unsigned int size);
 void* __cdecl fnv_zlib_memset(void* dest, int c, unsigned int size);
-struct FUN_00a1ede0
+struct NiTMapBase_View245 // src: XBOX_DEBUG_PDB 0x82fc4d50 (old: FUN_00a1ede0)
 {
     int* m_vtbl;
     int m_uiItemCount;
     void* m_data;
     int m_auiShapeKeys;
-    FUN_00a1ede0(int count);
+    NiTMapBase_View245(int count);
 };
 extern void* NiMalloc(unsigned int);
-extern int DAT_0109568c;
+extern int NiTArray_vftable_28; // src: EXE 0x0109568c (old: DAT_0109568c)
 struct FUN_00a1eeb0_class
 {
     void* vtbl;
@@ -137,23 +137,23 @@ struct FUN_00a0d710_class
     FUN_00a0d710_class* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_int_int_Init(unsigned int size);
 };
 extern void __cdecl _NiFree(void*);
-struct FUN_00a1ee60_class
+struct NiTArray_View110 // src: XBOX_RETAIL_PDB 0x827ef718 (old: FUN_00a1ee60_class)
 {
     int* m_vtbl;
     void* m_data;
-    FUN_00a1ee60_class(unsigned short c);
-    FUN_00a1ee60_class* __thiscall FUN_00a1ee60(int freeMem);
+    NiTArray_View110(unsigned short c);
+    NiTArray_View110* __thiscall ScalarDeletingDestructor(int freeMem);
 };
-struct S00a0d390
+struct NiTMapBase_View // src: XBOX_DEBUG_PDB 0x82fb4d18 (old: S00a0d390)
 {
     int* m_vtbl;
     int m_field;
     void __thiscall ClearAll();
 };
-struct FUN_00a0d960_class : S00a0d390
+struct NiTMapBase_View239 : NiTMapBase_View // src: XBOX_DEBUG_PDB 0x82fb5800 (confidence: medium) (old: FUN_00a0d960_class)
 {
     void* m_data;
-    void ReleaseStorage_00a0d960();
+    void NiTMapBase_Destructor_36();
 };
 struct _BSAHelper
 {
@@ -169,9 +169,9 @@ struct FUN_00a1e520_class
     unsigned short m_live;
     void __thiscall Resize(unsigned int size);
 };
-struct FUN_00a0d2a0_Obj
+struct NiTStringTemplateMap_View15 // src: XBOX_RETAIL_PDB 0x827e65a8 (old: FUN_00a0d2a0_Obj)
 {
-    void FUN_00a0d2a0();
+    void NiTStringTemplateMap_Destructor_5();
 };
 struct FUN_00a0d5c0_Local
 {
@@ -183,9 +183,9 @@ struct FUN_00a0d5c0_Local
     int unk14;
     int unk18;
 };
-struct FUN_00a0d5c0_Class
+struct NiTStringTemplateMap_View16 // src: XBOX_RETAIL_PDB 0x827e67b8 (old: FUN_00a0d5c0_Class)
 {
-    int __thiscall FUN_00a0d5c0(int arg);
+    int __thiscall ScalarDeletingDestructor(int arg);
 };
 struct FUN_00a0d7c0_Arg
 {
@@ -193,7 +193,7 @@ struct FUN_00a0d7c0_Arg
     int unk04;
     int m08;
 };
-struct FUN_00a0d7c0_Sub
+struct NiTPointerAllocator_View5 // src: XBOX_DEBUG_PDB 0x8253df78 (old: FUN_00a0d7c0_Sub)
 {
     int unk00;
     void __thiscall Process(FUN_00a0d7c0_Arg* arg);
@@ -209,31 +209,31 @@ struct FUN_00a0d7c0_cls
     int unk00;
     int unk04;
     int unk08;
-    FUN_00a0d7c0_Sub m0c;
+    NiTPointerAllocator_View5 m0c;
     void ResetAndProcess(FUN_00a0d7c0_Arg* arg);
 };
 void NiFree(void*);
-struct FUN_00a1e880_class : S00a0d390
+struct NiTMapBase_View241 : NiTMapBase_View // src: XBOX_DEBUG_PDB 0x82fc43d8 (old: FUN_00a1e880_class)
 {
     void* m_data;
-    void SetVirtualTable_00a1e880();
+    void NiTMapBase_Destructor_37();
 };
-// FUN_00a1ea70 (unit_1a635d660b3a.cpp) - 48B scalar-deleting-destructor shape
+// ScalarDeletingDestructor (unit_1a635d660b3a.cpp) - 48B scalar-deleting-destructor shape
 // v0: verbatim transcription of IDA a1ea70..0xa1eaa0 (push ebp/mov/sub esp,20h/
-// mov[ebp-20h],ecx; call FUN_00a1e900(this); if(a2&1) MemoryManager::_g_memoryManager.Deallocate(this); return this)
+// mov[ebp-20h],ecx; call NiTStringTemplateMap_Destructor_6(this); if(a2&1) MemoryManager::_g_memoryManager.Deallocate(this); return this)
 // frame pinned via unused Q7 struct (probe2/probe3 verified sub esp,20h + this@-20h, zero extra insns)
-struct FUN_00a1e900_Class
+struct NiTStringTemplateMap_View19 // src: XBOX_RETAIL_PDB 0x827ef118 (old: FUN_00a1e900_Class)
 {
-    int __thiscall FUN_00a1e900();
+    int __thiscall NiTStringTemplateMap_Destructor_6();
 };
 extern MemoryManager _g_memoryManager;
 struct Q7
 {
     int v4, v8, vC, v10, v14, v18, v1C;
 };
-struct FUN_00a1ea70_Class
+struct NiTStringTemplateMap_View20 // src: XBOX_RETAIL_PDB 0x827ef3b0 (old: FUN_00a1ea70_Class)
 {
-    void* __thiscall FUN_00a1ea70(unsigned int a2);
+    void* __thiscall ScalarDeletingDestructor(unsigned int a2);
 };
 struct FUN_00a0c7a0_shell
 {
@@ -246,7 +246,7 @@ struct S_00a0c9f0_Node
     S_00a0c9f0_Node* m_pkPrev;
     int m_val;
 };
-struct S_00a0c9f0_Pool
+struct NiTPointerAllocator_View14 // src: XBOX_RETAIL_PDB 0x8221c658 (old: S_00a0c9f0_Pool)
 {
     int m_uiCount;
     S_00a0c9f0_Node* NiGeometry_AddProperty();
@@ -255,28 +255,28 @@ class S_00a0c9f0
 {
     S_00a0c9f0_Node* m_pkHead;
     S_00a0c9f0_Node* m_pkTail;
-    S_00a0c9f0_Pool m_kNodePool;
+    NiTPointerAllocator_View14 m_kNodePool;
 
   public:
     void __thiscall _NiTListBase_AddHead(int* pValue);
 };
-struct FUN_00a0d790_class : S00a0d390
+struct NiTMapBase_View237 : NiTMapBase_View // src: XBOX_DEBUG_PDB 0x82fb54c0 (old: FUN_00a0d790_class)
 {
     void* m_data;
-    void UpdateState_00a0d790();
+    void NiTMapBase_Destructor_35();
 };
 extern int DAT_01094e9c;
-extern void* __cdecl _NiFree_00aa10f0(void*);
-struct FUN_00a0d990_cls : S00a0d390
+extern void* __cdecl _NiFree_2(void*);
+struct NiTMapBase_View240 : NiTMapBase_View // src: XBOX_RETAIL_PDB 0x827e6658 (old: FUN_00a0d990_cls)
 {
     void* m_data;
-    int __thiscall FUN_00a0d990(int arg);
+    int __thiscall NiTMapBase_ScalarDeletingDestructor_69(int arg);
 };
-struct FUN_00a1ebc0
+struct NiTMapBase_View243 // src: XBOX_DEBUG_PDB 0x82fc4ad0 (old: FUN_00a1ebc0)
 {
     int m_field;
     void* m_data;
-    virtual ~FUN_00a1ebc0();
+    virtual ~NiTMapBase_View243();
 };
 
 struct CountedRange
@@ -294,15 +294,16 @@ static __inline unsigned short SaturateU16(unsigned int v)
     return v <= 0xffffu ? (unsigned short)v : 0xffffu;
 }
 
-struct FUN_00a0beb0 : CountedRange
+struct Tile_TextureAtlasEntry : CountedRange // src: XBOX_DEBUG_PDB 0x82fb1618 (old: FUN_00a0beb0)
 {
     CountedRange second, third;
     FloatBounds bounds;
-    FUN_00a0beb0();
+    Tile_TextureAtlasEntry();
 };
 
 // @fnv 0x00a0beb0
-FUN_00a0beb0::FUN_00a0beb0()
+// src: XBOX_DEBUG_PDB 0x82fb1618
+Tile_TextureAtlasEntry::Tile_TextureAtlasEntry()
 {
     CountedRange* a;
     CountedRange* b;
@@ -325,7 +326,7 @@ FUN_00a0beb0::FUN_00a0beb0()
     c->bottom = 0.0f;
 }
 
-struct S00a0d7f0 : S00a0d390
+struct NiTMapBase_View78 : NiTMapBase_View // src: XBOX_RETAIL_PDB 0x827e6810 (old: S00a0d7f0)
 {
     void* m_data;
     int m_live;
@@ -346,12 +347,13 @@ struct S00a0d7f0 : S00a0d390
         m_live = 0;
     }
 
-    void* __thiscall FUN_00a0d7f0(unsigned int flags);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_68(unsigned int flags);
 };
 
 // @fnv 0x00a0d7f0
+// src: XBOX_RETAIL_PDB 0x827e6810
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,int,int>::`scalar deleting destructor' | Tile.obj | retail, vtable slot, high
-void* __thiscall S00a0d7f0::FUN_00a0d7f0(unsigned int flags)
+void* __thiscall NiTMapBase_View78::NiTMapBase_ScalarDeletingDestructor_68(unsigned int flags)
 {
     m_vtbl = (int*)&DAT_01094e5c;
     RemoveAll();
@@ -361,7 +363,7 @@ void* __thiscall S00a0d7f0::FUN_00a0d7f0(unsigned int flags)
     return this;
 }
 
-extern NiFixedString* DAT_011f34cc;
+extern NiFixedString* Menu_pTileptrStr; // src: XBOX_RETAIL_PDB 0x8308daa4 (old: DAT_011f34cc)
 extern const char* DAT_0109b220;
 
 inline void NiFixedString::operator delete(void* pvMem)
@@ -371,14 +373,14 @@ inline void NiFixedString::operator delete(void* pvMem)
 
 
 // @fnv 0x00a1c790
-// src: GUESS 0x00a1c790 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x827ee8a0
 // pdb: Menu::StripFileName | Menu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Menu::KillSDM
 // pdb params: apFilename
 // pdb locals: pshort, plastBackslash, pstart
-void __cdecl Runtime_ReleaseStorage_00a1c790()
+void __cdecl Menu_KillSDM()
 {
-    delete DAT_011f34cc;
+    delete Menu_pTileptrStr;
 }
 
 __forceinline void StrMem::SetLength(unsigned int n)
@@ -400,22 +402,23 @@ __forceinline StrMem::StrMem()
 
 // Tile3D's constructor; derived from Tile (whose constructor 0x00709860 it calls) because this unit's StrMem carries the
 // inline string constructors the original expands for +0x40/+0x48, which the shared Tile3D's BSStringT members lack here.
-struct FUN_00a0bc80 : Tile
+struct Tile3D_View3 : Tile // src: EXE 0x010948ac (old: FUN_00a0bc80)
 {
     void* m_pParent;
     int unk3C;
     StrMem str40;
     StrMem str48;
-    FUN_00a0bc80();
+    Tile3D_View3();
     __forceinline void Dead2()
     {
         int aiF[2];
     }
-    virtual ~FUN_00a0bc80();
+    virtual ~Tile3D_View3();
 };
 
 // @fnv 0x00a0bc80
-FUN_00a0bc80::FUN_00a0bc80()
+// src: XBOX_RETAIL_PDB 0x827ecc40 (confidence: medium)
+Tile3D_View3::Tile3D_View3()
 {
     int aiD[7];
     Dead2();
@@ -478,11 +481,11 @@ struct StrB
     {
         StrTraitsB::assign(_Myptr()[_Mysize = _Newsize], char());
     }
-    StrB& UpdateState_00a0c570(const StrB& _Right, unsigned int _Roff, unsigned int _Count);
+    StrB& std_basic_string_append(const StrB& _Right, unsigned int _Roff, unsigned int _Count);
 };
 // @fnv 0x00a0c570
-// src: GUESS 0x00a0c570 (confidence: low)
-StrB& StrB::UpdateState_00a0c570(const StrB& _Right, unsigned int _Roff, unsigned int _Count)
+// src: XBOX_RETAIL_PDB 0x827e9a78
+StrB& StrB::std_basic_string_append(const StrB& _Right, unsigned int _Roff, unsigned int _Count)
 {
     if (_Right.size() < _Roff)
         FUN_00ec30e8();
@@ -506,6 +509,7 @@ struct FUN_00a1bc70_Base
     unsigned int m_08;
     unsigned int m_0c;
 // @fnv 0x00a1bc70
+// src: XBOX_DEBUG_PDB 0x82fbe928
 // pdb: FontManager::TextPage::TextPage | Font.obj | debug, call graph, medium
 // pdb params: apDoc, apChar, aiPageWidth, aiPageHeight
 // pdb locals: a
@@ -526,18 +530,18 @@ struct FUN_00a1bc70_Sub
     ~FUN_00a1bc70_Sub();
 };
 
-class FUN_00a1bc70 : public FUN_00a1bc70_Base
+class FontManager_TextPage : public FUN_00a1bc70_Base // src: XBOX_DEBUG_PDB 0x82fbc470 (old: FUN_00a1bc70)
 {
   public:
     FUN_00a1bc70_Sub m_10;
     unsigned int m_20[8];
     unsigned int m_40;
 
-    FUN_00a1bc70(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4);
+    FontManager_TextPage(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4);
     int CallStep(unsigned int a, unsigned int b);
 };
 
-FUN_00a1bc70::FUN_00a1bc70(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4)
+FontManager_TextPage::FontManager_TextPage(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4)
 {
     m_10.m_00 = 0;
     m_10.m_04 = a3;
@@ -681,17 +685,18 @@ class PointerMapE900 : public MapBaseE900
     }
 };
 
-class FUN_00a1e900 : public PointerMapE900
+class NiTStringTemplateMap_View18 : public PointerMapE900 // src: XBOX_RETAIL_PDB 0x827ef118 (old: FUN_00a1e900)
 {
   public:
-    virtual ~FUN_00a1e900();
+    virtual ~NiTStringTemplateMap_View18();
     bool m_bCopy;
 };
 
 // @fnv 0x00a1e900
+// src: XBOX_RETAIL_PDB 0x827ef118
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,XMLStorage *>,XMLStorage *>::~NiTStringTemplateMap<NiTPointerMap<char const *,XMLStorage *>,XMLStorage *> | Menu.obj | retail, call graph, medium
 // pdb locals: i, pkItem, pkSave
-FUN_00a1e900::~FUN_00a1e900()
+NiTStringTemplateMap_View18::~NiTStringTemplateMap_View18()
 {
     if (m_bCopy)
     {
@@ -747,14 +752,15 @@ class MapBaseE9F0
     unsigned int m_uiCount;
 };
 
-class FUN_00a1e9f0 : public MapBaseE9F0
+class NiTPointerMap_View69 : public MapBaseE9F0 // src: XBOX_RETAIL_PDB 0x827ef330 (confidence: medium) (old: FUN_00a1e9f0)
 {
   public:
-    virtual ~FUN_00a1e9f0();
+    virtual ~NiTPointerMap_View69();
 };
 
 // @fnv 0x00a1e9f0
-FUN_00a1e9f0::~FUN_00a1e9f0()
+// src: XBOX_RETAIL_PDB 0x827ef330 (confidence: medium)
+NiTPointerMap_View69::~NiTPointerMap_View69()
 {
     RemoveAll();
 }
@@ -773,7 +779,7 @@ struct PointerArrayBase
     virtual ~PointerArrayBase()
     {
         ClearAll();
-        _NiFree_00aa10f0(buckets);
+        _NiFree_2(buckets);
     }
     virtual void Reserved1();
     virtual void Reserved2();
@@ -805,16 +811,17 @@ struct KeyMapBase : PointerArrayBase
     }
 };
 
-struct FUN_00a1ec70 : KeyMapBase
+struct NiTStringTemplateMap_View21 : KeyMapBase // src: XBOX_RETAIL_PDB 0x827ef210 (old: FUN_00a1ec70)
 {
     bool freeKeys;
-    virtual ~FUN_00a1ec70();
+    virtual ~NiTStringTemplateMap_View21();
 };
 
 // @fnv 0x00a1ec70
+// src: XBOX_RETAIL_PDB 0x827ef210
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,Tile::BuildStorage *>,Tile::BuildStorage *>::~NiTStringTemplateMap<NiTPointerMap<char const *,Tile::BuildStorage *>,Tile::BuildStorage *> | Menu.obj | retail, call graph, medium
 // pdb locals: i, pkItem, pkSave
-FUN_00a1ec70::~FUN_00a1ec70()
+NiTStringTemplateMap_View21::~NiTStringTemplateMap_View21()
 {
     if (freeKeys)
     {
@@ -825,7 +832,7 @@ FUN_00a1ec70::~FUN_00a1ec70()
             {
                 BucketNode* saved = node;
                 node = node->next;
-                _NiFree_00aa10f0(saved->key);
+                _NiFree_2(saved->key);
             }
         }
     }
@@ -845,7 +852,7 @@ struct PointerArrayBase
     virtual ~PointerArrayBase()
     {
         ClearAll();
-        _NiFree_00aa10f0(buckets);
+        _NiFree_2(buckets);
     }
     virtual void Reserved1();
     virtual void Reserved2();
@@ -886,7 +893,7 @@ void __cdecl NiFreeD4D0(void* pvMem);
 
 
 
-class FUN_00a0d4d0
+class NiTMapBase_View69 // src: XBOX_RETAIL_PDB 0x827e66c8 (old: FUN_00a0d4d0)
 {
   public:
     static void operator delete(void* pvMem)
@@ -895,8 +902,9 @@ class FUN_00a0d4d0
     }
 
 // @fnv 0x00a0d4d0
+// src: XBOX_RETAIL_PDB 0x827e66c8
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,int>::`scalar deleting destructor' | Tile.obj | retail, vtable slot, high
-    virtual ~FUN_00a0d4d0()
+    virtual ~NiTMapBase_View69()
     {
         RemoveAll();
         NiFreeD4D0(m_ppkHashTable);
@@ -930,7 +938,7 @@ class FUN_00a0d4d0
 
 void* MakeMapD4D0()
 {
-    return new FUN_00a0d4d0;
+    return new NiTMapBase_View69;
 }
 
 void __cdecl NiFreeD520(void* pvMem);
@@ -974,14 +982,15 @@ class MapBaseD520
     NiTMapItem<const char*, void*>** m_ppkHashTable;
     unsigned int m_uiCount;
 };
-class FUN_00a0d520 : public MapBaseD520
+class NiTPointerMap_View65 : public MapBaseD520 // src: XBOX_RETAIL_PDB 0x827e6738 (old: FUN_00a0d520)
 {
 // @fnv 0x00a0d520
+// src: XBOX_RETAIL_PDB 0x827e6738
 // pdb: NiTPointerMap<char const *,int>::`scalar deleting destructor' | Tile.obj | retail, vtable slot, high
   public:
-    __forceinline FUN_00a0d520()
+    __forceinline NiTPointerMap_View65()
     {}
-    virtual ~FUN_00a0d520()
+    virtual ~NiTPointerMap_View65()
     {
         RemoveAll();
     }
@@ -989,7 +998,7 @@ class FUN_00a0d520 : public MapBaseD520
 
 void* MakeMapD520()
 {
-    return new FUN_00a0d520;
+    return new NiTPointerMap_View65;
 }
 
 void __cdecl NiFreeD840(void* pvMem);
@@ -1033,14 +1042,15 @@ class MapBaseD840
     NiTMapItem<const char*, void*>** m_ppkHashTable;
     unsigned int m_uiCount;
 };
-class FUN_00a0d840 : public MapBaseD840
+class NiTPointerMap_View67 : public MapBaseD840 // src: XBOX_RETAIL_PDB 0x827e6df0 (old: FUN_00a0d840)
 {
 // @fnv 0x00a0d840
+// src: XBOX_RETAIL_PDB 0x827e6df0
 // pdb: NiTPointerMap<Tile::Value *,Tile::Reaction *>::`scalar deleting destructor' | Tile.obj | retail, vtable slot, high
   public:
-    __forceinline FUN_00a0d840()
+    __forceinline NiTPointerMap_View67()
     {}
-    virtual ~FUN_00a0d840()
+    virtual ~NiTPointerMap_View67()
     {
         RemoveAll();
     }
@@ -1048,7 +1058,7 @@ class FUN_00a0d840 : public MapBaseD840
 
 void* MakeMapD840()
 {
-    return new FUN_00a0d840;
+    return new NiTPointerMap_View67;
 }
 
 void __cdecl NiFreeE7E0(void* pvMem);
@@ -1092,14 +1102,15 @@ class MapBaseE7E0
     NiTMapItem<const char*, void*>** m_ppkHashTable;
     unsigned int m_uiCount;
 };
-class FUN_00a1e7e0 : public MapBaseE7E0
+class NiTPointerMap_View68 : public MapBaseE7E0 // src: XBOX_RETAIL_PDB 0x827ef330 (old: FUN_00a1e7e0)
 {
 // @fnv 0x00a1e7e0
+// src: XBOX_RETAIL_PDB 0x827ef330
 // pdb: NiTPointerMap<char const *,XMLStorage *>::`scalar deleting destructor' | Menu.obj | retail, vtable slot, high
   public:
-    __forceinline FUN_00a1e7e0()
+    __forceinline NiTPointerMap_View68()
     {}
-    virtual ~FUN_00a1e7e0()
+    virtual ~NiTPointerMap_View68()
     {
         RemoveAll();
     }
@@ -1107,7 +1118,7 @@ class FUN_00a1e7e0 : public MapBaseE7E0
 
 void* MakeMapE7E0()
 {
-    return new FUN_00a1e7e0;
+    return new NiTPointerMap_View68;
 }
 
 void __cdecl NiFreeE8B0(void* pvMem);
@@ -1115,7 +1126,7 @@ void __cdecl NiFreeE8B0(void* pvMem);
 
 
 
-class FUN_00a1e8b0
+class NiTMapBase_View70 // src: XBOX_RETAIL_PDB 0x827ef2c0 (old: FUN_00a1e8b0)
 {
   public:
     static void operator delete(void* pvMem)
@@ -1124,8 +1135,9 @@ class FUN_00a1e8b0
     }
 
 // @fnv 0x00a1e8b0
+// src: XBOX_RETAIL_PDB 0x827ef2c0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,XMLStorage *>::`scalar deleting destructor' | Menu.obj | retail, vtable slot, high
-    virtual ~FUN_00a1e8b0()
+    virtual ~NiTMapBase_View70()
     {
         RemoveAll();
         NiFreeE8B0(m_ppkHashTable);
@@ -1159,7 +1171,7 @@ class FUN_00a1e8b0
 
 void* MakeMapE8B0()
 {
-    return new FUN_00a1e8b0;
+    return new NiTMapBase_View70;
 }
 
 struct C_00a1eb20
@@ -1197,11 +1209,12 @@ inline void operator delete(void* p)
     _g_memoryManager.Deallocate(p);
 }
 
-struct FUN_00a1eb20 : C_00a1eb20
+struct NiTPointerMap_View70 : C_00a1eb20 // src: XBOX_RETAIL_PDB 0x827ef478 (old: FUN_00a1eb20)
 {
 // @fnv 0x00a1eb20
+// src: XBOX_RETAIL_PDB 0x827ef478
 // pdb: NiTPointerMap<char const *,Tile::BuildStorage *>::`scalar deleting destructor' | Menu.obj | retail, vtable slot, high
-    virtual ~FUN_00a1eb20()
+    virtual ~NiTPointerMap_View70()
     {
         RemoveAll();
     }
@@ -1209,7 +1222,7 @@ struct FUN_00a1eb20 : C_00a1eb20
 
 void make_00a1eb20()
 {
-    new FUN_00a1eb20;
+    new NiTPointerMap_View70;
 }
 
 #include <string.h>
@@ -1283,9 +1296,9 @@ struct Base670
         while (m_field)
         {
             void* p1 = m_data;
-            _NiFree_00aa10f0(p1);
+            _NiFree_2(p1);
             void* p2 = m_data;
-            _NiFree_00aa10f0(p2);
+            _NiFree_2(p2);
             m_field--;
         }
     }
@@ -1296,21 +1309,22 @@ struct Base670
     virtual ~Base670()
     {
         ClearAll();
-        _NiFree_00aa10f0(m_data);
+        _NiFree_2(m_data);
     }
 };
-struct FUN_00a0d670 : Base670
+struct NiTPointerMap_View66 : Base670 // src: XBOX_RETAIL_PDB 0x827e6e70 (old: FUN_00a0d670)
 {
 // @fnv 0x00a0d670
+// src: XBOX_RETAIL_PDB 0x827e6e70
 // pdb: NiTPointerMap<int,int>::`scalar deleting destructor' | Tile.obj | retail, vtable slot, high
-    virtual ~FUN_00a0d670()
+    virtual ~NiTPointerMap_View66()
     {
         ClearAll();
     }
 };
 void Make670()
 {
-    delete new FUN_00a0d670;
+    delete new NiTPointerMap_View66;
 }
 
 struct TNode_a1be10

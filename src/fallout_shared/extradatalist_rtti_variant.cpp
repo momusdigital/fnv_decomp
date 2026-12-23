@@ -333,9 +333,9 @@ class LoadRef
     virtual bool v134();
     unsigned int GetFormID();        // 0x84e3a0
     void Actor_ClearDismemberedLimbs();                 // 0x8b6820
-    void Fn8b6ae0();                 // 0x8b6ae0
+    void Actor_CreateDismemberedLimbs();                 // 0x8b6ae0
     RefSub* GetSub();                // 0x5d43c0
-    void Fn8adc50();                 // 0x8adc50
+    void Actor_ClearProcessItems();                 // 0x8adc50
     class DelObj* GetObj();          // 0x4181e0
     void SetObj(class DelObj* obj);  // 0x575690
 };
@@ -760,9 +760,9 @@ class ProcMgr
     bool Check(unsigned int formID);  // 0x469860
 };
 extern unsigned int DAT_01183d30[];
-extern DataHandler* DAT_011ddf38;
-extern ProcMgr* DAT_011c3f2c;
-extern CrimeList DAT_011e0e80;
+extern DataHandler* pSaveLoadGame; // src: XBOX_RETAIL_PDB 0x83077260 (old: DAT_011ddf38)
+extern ProcMgr* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+extern CrimeList ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 TESForm* __cdecl LookupFormByID(unsigned int id);                 // 0x4839c0
 void __cdecl LogMessage(const char* fmt, ...);                    // 0x845cc0
 void* __cdecl BGSDestructibleObjectForm_GetSelfDamage(LoadRef* apRef, float afHealth);              // 0x477bc0
@@ -1167,14 +1167,14 @@ class ExtraDataLoader : public ExtraDataList
     void ResetB(bool a);                           // 0x41ab70
     void ExtraDataList_SetGhost(bool a);                           // 0x41a960
     void ResetD();                                 // 0x422670
-    void ExtraDataList_LoadGame_00428150(LoadBuffer* apLoadGameBuffer);
+    void ExtraDataList_LoadGame_2(LoadBuffer* apLoadGameBuffer);
 };
 // @fnv 0x00428150
-// src: EXE 0x00428150
+// src: XBOX_RETAIL_PDB 0x8227fbe8 (was EXE)
 // pdb: ExtraDataList::LoadGame | ExtraDataList.obj | retail, unique string literal, high
 // pdb params: aiFlags, aiCurrentFlags, apRef
 // pdb locals: icount, istartBufferPosition, iblockSize, bloadedScriptExtra, pactor, i, bimmediatelyRestoreSavedMovementData, iblockHeader, pheader, pform, cextratype, inum, fhealth, cuses, cWeaponModFlags, ftimeleft, fcharge, plock, ikeyID, itrapID, fscale, iownerID, pglobal, iglobalID ...
-void ExtraDataLoader::ExtraDataList_LoadGame_00428150(LoadBuffer* apLoadGameBuffer)
+void ExtraDataLoader::ExtraDataList_LoadGame_2(LoadBuffer* apLoadGameBuffer)
 {
     LoadRef* pRef = apLoadGameBuffer->GetRef();
     LoadRef* actor = apLoadGameBuffer->GetActor();
@@ -1386,7 +1386,7 @@ void ExtraDataLoader::ExtraDataList_LoadGame_00428150(LoadBuffer* apLoadGameBuff
                     int iCrimeType = -1;
                     apLoadGameBuffer->Read(&iCrimeID, 4);
                     apLoadGameBuffer->Read(&iCrimeType, 4);
-                    void* pInventoryObject = DAT_011e0e80.Find(iCrimeType, iCrimeID);
+                    void* pInventoryObject = ReferenceProcessLists.Find(iCrimeType, iCrimeID);
                     if (pInventoryObject != 0)
                     {
                         extra_->pList->AddHead(pInventoryObject);
@@ -1537,7 +1537,7 @@ void ExtraDataLoader::ExtraDataList_LoadGame_00428150(LoadBuffer* apLoadGameBuff
                 if (iMapID != 0)
                 {
                     p1A->pForm = CreateFormForType(0x17);
-                    DAT_011ddf38->AddChangedFormID(iMapID, p1A->pForm->GetFormID());
+                    pSaveLoadGame->AddChangedFormID(iMapID, p1A->pForm->GetFormID());
                     p1A->pForm->LoadGame(apLoadGameBuffer);
                 }
                 break;
@@ -1693,7 +1693,7 @@ void ExtraDataLoader::ExtraDataList_LoadGame_00428150(LoadBuffer* apLoadGameBuff
                 AddData(extra_);
                 if (!bAny)
                 {
-                    actor->Fn8b6ae0();
+                    actor->Actor_CreateDismemberedLimbs();
                 }
                 break;
             }
@@ -1739,7 +1739,7 @@ void ExtraDataLoader::ExtraDataList_LoadGame_00428150(LoadBuffer* apLoadGameBuff
                 {
                     actor->v115(0, 0);
                 }
-                else if (!DAT_011ddf38->IsBusy())
+                else if (!pSaveLoadGame->IsBusy())
                 {
                     actor->v115(0, 0);
                 }
@@ -1753,13 +1753,13 @@ void ExtraDataLoader::ExtraDataList_LoadGame_00428150(LoadBuffer* apLoadGameBuff
                 if (bFound0)
                 {
                     actor->GetSub()->Reset();
-                    actor->Fn8adc50();
+                    actor->Actor_ClearProcessItems();
                 }
                 if (actor != 0 && _extra->pBase != 0 && _extra->pBase2 != 0 && _extra->pBase->TESActorBaseData::GetUsesLeveledTemplate())
                 {
                     kObj = CreateBaseObj(_extra->pBase, _extra->pBase2);
                     DelObj* pCur = actor->GetObj();
-                    if (DAT_011c3f2c->Check(pCur->GetFormID()))
+                    if (pDataHandler->Check(pCur->GetFormID()))
                     {
                         delete pCur;
                     }

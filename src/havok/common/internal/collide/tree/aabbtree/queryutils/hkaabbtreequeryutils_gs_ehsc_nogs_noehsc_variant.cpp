@@ -43,7 +43,7 @@ struct S_00d1bcb0_Entry
     int m_kPointB;
 };
 typedef hkArray<S_00d1bcb0_Entry> S_00d1bcb0_Array;
-struct S_00d1bcb0
+struct hkAabbTreeQueryUtils_TreeTreeNodePairCollector_View // src: XBOX_RETAIL_PDB 0x829ff228 (old: S_00d1bcb0)
 {
     int unk00;
     S_00d1bcb0_Array* m_ppData;
@@ -67,20 +67,20 @@ extern "C" void* __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsi
 
 extern "C" void* __cdecl Object_CollectOverlappingTreeLeaves(void* p, int a, int b, int c, int d, int e);
 // @fnv 0x00d1d570
-// src: GUESS 0x00d1d570 (confidence: low)
-extern "C" void* __cdecl AabbTree_ProcessIfPresent_00d1d570(void* p, int a, int b)
+// src: XBOX_RETAIL_PDB 0x82a00ef8 (confidence: medium)
+extern "C" void* __cdecl hkAabbTreeQueryUtils_queryAabb(void* p, int a, int b)
 {
     if (!p)
         return p;
     return Object_CollectOverlappingTreeLeaves(p, a, b, 0, 0, 0);
 }
 
-extern "C" void __cdecl Object_ProcessEntries_00d1ca00();
+extern "C" void __cdecl hkAabbTreeQueryUtils_castRayBundleSpu();
 // @fnv 0x00d1d530
 // src: GUESS 0x00d1d530 (confidence: low)
 extern "C" void __cdecl AabbTree_ForwardCall_00d1d530()
 {
-    Object_ProcessEntries_00d1ca00();
+    hkAabbTreeQueryUtils_castRayBundleSpu();
 }
 
 extern int __cdecl Object_CollectRayTreeHits();

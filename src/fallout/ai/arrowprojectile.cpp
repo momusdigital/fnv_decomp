@@ -21,7 +21,7 @@ struct ActorList
 
 
 
-extern ProcessLists DAT_011e0e80;
+extern ProcessLists ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 
 // @fnv 0x008cddd0
 // src: XBOX_PDB 0x008cddd0
@@ -52,7 +52,7 @@ void ArrowProjectile_DeleteAttachedArrows(MobileObject* owner, bool bFlag)
                         if (projectile->ArrowProjectile_GetAttachedRef() == owner)
                         {
                             projectile->ArrowProjectile_ClearAttachedRef();
-                            if (!projectile->FUN_00440d80())
+                            if (!projectile->TESForm_GetDeleted())
                             {
                                 if (bFlag)
                                     projectile->MarkForDeletion(true);
@@ -60,7 +60,7 @@ void ArrowProjectile_DeleteAttachedArrows(MobileObject* owner, bool bFlag)
                                     projectile->EffectSetting_SetAreaSound(3);
                             }
                         }
-                        if (projectile->FUN_00440d80())
+                        if (projectile->TESForm_GetDeleted())
                             projectile->Set3D(0, true);
                     }
                     node = FUN_00726070(node);
@@ -83,10 +83,10 @@ void ArrowProjectile_DeleteAttachedArrows(MobileObject* owner, bool bFlag)
     if (bHigh)
     {
         MobileObject* object = 0;
-        for (unsigned int i = 0; i < DAT_011e0e80.FUN_00717e50()->ProcessArray_GetProcessLevelTail(0); i++)
+        for (unsigned int i = 0; i < ReferenceProcessLists.FOHUDEffectManager_GetPacker()->ProcessArray_GetProcessLevelTail(0); i++)
         {
             bool bStopped = false;
-            object = DAT_011e0e80.FUN_00717e50()->ProcessArray_GetItem(i);
+            object = ReferenceProcessLists.FOHUDEffectManager_GetPacker()->ProcessArray_GetItem(i);
             if (object->IsProjectile())
             {
                 ArrowProjectile* arrow = dynamic_cast<ArrowProjectile*>(object);
@@ -95,7 +95,7 @@ void ArrowProjectile_DeleteAttachedArrows(MobileObject* owner, bool bFlag)
                     if (reinterpret_cast<Projectile*>(arrow)->ArrowProjectile_GetAttachedRef() == owner)
                     {
                         reinterpret_cast<Projectile*>(arrow)->ArrowProjectile_ClearAttachedRef();
-                        if (!object->FUN_00440d80())
+                        if (!object->TESForm_GetDeleted())
                         {
                             if (bFlag)
                             {
@@ -108,7 +108,7 @@ void ArrowProjectile_DeleteAttachedArrows(MobileObject* owner, bool bFlag)
                             }
                         }
                     }
-                    if (arrow->FUN_00440d80())
+                    if (arrow->TESForm_GetDeleted())
                         arrow->Set3D(0, true);
                 }
             }
@@ -118,11 +118,11 @@ void ArrowProjectile_DeleteAttachedArrows(MobileObject* owner, bool bFlag)
     if (bLow)
     {
         MobileObject* object = 0;
-        for (unsigned int i = DAT_011e0e80.FUN_00717e50()->ProcessArray_GetProcessLevelHead(1);
-             i < DAT_011e0e80.FUN_00717e50()->ProcessArray_GetProcessLevelTail(1); i++)
+        for (unsigned int i = ReferenceProcessLists.FOHUDEffectManager_GetPacker()->ProcessArray_GetProcessLevelHead(1);
+             i < ReferenceProcessLists.FOHUDEffectManager_GetPacker()->ProcessArray_GetProcessLevelTail(1); i++)
         {
             bool bStopped = false;
-            object = DAT_011e0e80.FUN_00717e50()->ProcessArray_GetItem(i);
+            object = ReferenceProcessLists.FOHUDEffectManager_GetPacker()->ProcessArray_GetItem(i);
             if (object->IsProjectile())
             {
                 ArrowProjectile* arrow = dynamic_cast<ArrowProjectile*>(object);
@@ -131,13 +131,13 @@ void ArrowProjectile_DeleteAttachedArrows(MobileObject* owner, bool bFlag)
                     if (reinterpret_cast<Projectile*>(arrow)->ArrowProjectile_GetAttachedRef() == owner)
                     {
                         reinterpret_cast<Projectile*>(arrow)->ArrowProjectile_ClearAttachedRef();
-                        if (!object->FUN_00440d80())
+                        if (!object->TESForm_GetDeleted())
                         {
                             arrow->MarkForDeletion(true);
                             bStopped = true;
                         }
                     }
-                    if (arrow->FUN_00440d80())
+                    if (arrow->TESForm_GetDeleted())
                         arrow->Set3D(0, true);
                 }
             }

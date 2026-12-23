@@ -22,20 +22,21 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/teswaterlistener.cpp
 
-struct FUN_0062e750_shell
+struct TESWaterListener_View // src: XBOX_RETAIL_PDB 0x8243a298 (old: FUN_0062e750_shell)
 {
-    void* __thiscall FUN_0062e750(unsigned int flags);
-    void __thiscall FUN_0062e860();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall TESWaterListener_Destructor();
 };
 
 void __cdecl _Deallocate(void* p);
 
-// Calls FUN_0062e860, then deallocates this when flags has bit 0 set, and returns this.
+// Calls TESWaterListener_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0062e750
+// src: XBOX_RETAIL_PDB 0x8243a298
 // pdb: TESWaterListener::`scalar deleting destructor' | TESWaterListener.obj | retail, vtable slot, high
-void* FUN_0062e750_shell::FUN_0062e750(unsigned int flags)
+void* TESWaterListener_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0062e860();
+    TESWaterListener_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -94,10 +95,10 @@ unsigned int __cdecl GetOcclusionPlaneThreadID(BSOcclusionPlane* pPlane)
 extern "C" float __cdecl ExpFloat(float);
 
 // @fnv 0x00630aa0
-// src: COMMUNITY 0x00630aa0
+// src: XBOX_DEBUG_PDB 0x828232b8 (was COMMUNITY)
 // pdb: exp | TESWaterListener.obj | debug, object-file gap fill, medium
 // pdb params: _X
-float exp_00630aa0(float value)
+float crt_exp(float value)
 {
     return ExpFloat(value);
 }
@@ -133,7 +134,7 @@ float __cdecl SignOfFloat(float afValue)
     return result;
 }
 
-struct FUN_005631e0_shell
+struct bhkWorldObject_View4 // src: XBOX_DEBUG_PDB 0x826edbf8 (old: FUN_005631e0_shell)
 {
     int __thiscall MaskWithField(int a);
     bool __thiscall IsNonZero(int a);
@@ -142,14 +143,14 @@ struct FUN_005631e0_shell
 // @fnv 0x005631e0
 // pdb: bhkWorldObject::QFlags | TESObjectREFR.obj | debug, call graph, medium
 // pdb params: aiFlags
-bool __thiscall FUN_005631e0_shell::IsNonZero(int aiValue)
+bool __thiscall bhkWorldObject_View4::IsNonZero(int aiValue)
 {
     return MaskWithField(aiValue) != 0;
 }
 
 float __cdecl NI2HK_004a3e90(float);
 
-struct FUN_0062e710_shell
+struct TESWaterListener_View5 // src: XBOX_DEBUG_PDB 0x82820900 (old: FUN_0062e710_shell)
 {
     void __thiscall TESWaterListener_SetWaterHeight(float afWaterHeight, int auX, int auY);
 };
@@ -159,7 +160,7 @@ struct FUN_0062e710_shell
 // pdb: TESWaterListener::SetWaterHeight | TESWaterListener.obj | debug, call graph, high
 // pdb params: afWaterHeight, auX, auY
 // pdb locals: iindex
-void __thiscall FUN_0062e710_shell::TESWaterListener_SetWaterHeight(float afWaterHeight, int auX, int auY)
+void __thiscall TESWaterListener_View5::TESWaterListener_SetWaterHeight(float afWaterHeight, int auX, int auY)
 {
     int index = auX + auY * (*(int*)((char*)this + 0x28));
     *(float*)((*(int*)((char*)this + 0x20)) + index * 4) = NI2HK_004a3e90(afWaterHeight);
@@ -169,7 +170,7 @@ struct BSSimpleList_Ragdoll
 {
     void* __thiscall hkpMotion_getCenterOfMassInWorld();
 };
-struct FUN_006310c0_shell
+struct hkpRigidBody_View25 // src: XBOX_DEBUG_PDB 0x82823a78 (old: FUN_006310c0_shell)
 {
     void __thiscall hkpRigidBody_getCenterOfMassInWorld();
 };
@@ -177,13 +178,13 @@ struct FUN_006310c0_shell
 // @fnv 0x006310c0
 // src: XBOX_PDB 0x006310c0
 // pdb: hkpRigidBody::getCenterOfMassInWorld | TESWaterListener.obj | debug, upstream name already matches, high
-void FUN_006310c0_shell::hkpRigidBody_getCenterOfMassInWorld()
+void hkpRigidBody_View25::hkpRigidBody_getCenterOfMassInWorld()
 {
     ((BSSimpleList_Ragdoll*)((TESDataHandler*)this)->GetBGSRagdollList())->hkpMotion_getCenterOfMassInWorld();
 }
 
 void* __cdecl bhkEntity_Getbhk(const void* apEnt);
-struct FUN_00c9a520_shell
+struct bhkEntityListener_View3 // src: XBOX_RETAIL_PDB 0x8296b658 (old: FUN_00c9a520_shell)
 {
     void __thiscall bhkEntityListener_RemoveEntity(void* apEntity);
 };
@@ -198,10 +199,10 @@ struct FUN_0062e940_shell
 void __thiscall FUN_0062e940_shell::ProcessAndForward(const void* p)
 {
     void* q = bhkEntity_Getbhk(p);
-    ((FUN_00c9a520_shell*)this)->bhkEntityListener_RemoveEntity(q);
+    ((bhkEntityListener_View3*)this)->bhkEntityListener_RemoveEntity(q);
 }
 
-struct FUN_00576830_shell
+struct BGSZoneTargetListener_View // src: XBOX_DEBUG_PDB 0x82709a48 (old: FUN_00576830_shell)
 {
     void* __thiscall BGSZoneTargetListener_GetZoneEntry(BSOcclusionPlane* apZone);
 };
@@ -217,26 +218,26 @@ void* TESWaterListener_FindWater(BSOcclusionPlane* apWater)
     void* result = 0;
     unsigned int cull = GetOcclusionPlaneThreadID(apWater);
     if (cull)
-        result = reinterpret_cast<FUN_00576830_shell*>(reinterpret_cast<char*>(cull) + 0x14)->BGSZoneTargetListener_GetZoneEntry(apWater);
+        result = reinterpret_cast<BGSZoneTargetListener_View*>(reinterpret_cast<char*>(cull) + 0x14)->BGSZoneTargetListener_GetZoneEntry(apWater);
     return result;
 }
 
-struct FUN_0062b0a0_shell
+struct hkVector4_View15 // src: XBOX_DEBUG_PDB 0x82823798 (old: FUN_0062b0a0_shell)
 {
-    void* __thiscall FUN_0062b0a0(void* x, void* b);
+    void* __thiscall hkVector4_dot3(void* x, void* b);
 };
-struct FUN_00630100_shell
+struct hkVector4_View16 // src: XBOX_DEBUG_PDB 0x82822908 (old: FUN_00630100_shell)
 {
     void* __thiscall hkVector4_lengthSquared3(void* arg);
 };
-// Calls FUN_0062b0a0 with arg and this, then returns arg.
+// Calls hkVector4_dot3 with arg and this, then returns arg.
 // @fnv 0x00630100
 // src: COMMUNITY 0x00630100
 // pdb: hkVector4::lengthSquared3 | TESWaterListener.obj | debug, upstream name already matches, high
 // pdb locals: res
-void* __thiscall FUN_00630100_shell::hkVector4_lengthSquared3(void* arg)
+void* __thiscall hkVector4_View16::hkVector4_lengthSquared3(void* arg)
 {
-    ((FUN_0062b0a0_shell*)this)->FUN_0062b0a0(arg, this);
+    ((hkVector4_View15*)this)->hkVector4_dot3(arg, this);
     return arg;
 }
 
@@ -254,7 +255,7 @@ void* BSSimpleList_Ragdoll::hkpMotion_getCenterOfMassInWorld()
 
 struct UnkCall
 {
-    void __thiscall activate_00c9c1d0();
+    void __thiscall hkpEntity_activate();
 };
 struct VList
 {
@@ -283,7 +284,7 @@ struct VList
     virtual void f22();
     virtual void Target(float a, int b);
 };
-struct FUN_00631100_shell
+struct hkpRigidBody_View26 // src: XBOX_RETAIL_PDB 0x82437998 (old: FUN_00631100_shell)
 {
     void __thiscall hkpRigidBody_applyForce(float deltaTime, int force);
 };
@@ -293,15 +294,15 @@ struct FUN_00631100_shell
 // pdb: hkpRigidBody::applyForce | TESWaterListener.obj | retail, upstream name already matches, high
 // pdb params: deltaTime, force
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_00631100_shell::hkpRigidBody_applyForce(float deltaTime, int force)
+void __thiscall hkpRigidBody_View26::hkpRigidBody_applyForce(float deltaTime, int force)
 {
-    ((UnkCall*)this)->activate_00c9c1d0();
+    ((UnkCall*)this)->hkpEntity_activate();
     ((VList*)((TESDataHandler*)this)->GetBGSRagdollList())->Target(deltaTime, force);
 }
 
-struct FUN_00c9c1d0_shell
+struct hkpEntity_View6 // src: XBOX_RETAIL_PDB 0x8296c400 (old: FUN_00c9c1d0_shell)
 {
-    void __thiscall activate_00c9c1d0();
+    void __thiscall hkpEntity_activate();
 };
 struct ListCall00631140
 {
@@ -340,7 +341,7 @@ struct FUN_00631140_shell
 // pdb params: apRef, apCol
 void __thiscall FUN_00631140_shell::hkpRigidBody_applyForce_00631140(float afValue, int aiArg1, int aiArg2)
 {
-    ((FUN_00c9c1d0_shell*)this)->activate_00c9c1d0();
+    ((hkpEntity_View6*)this)->hkpEntity_activate();
     ((ListCall00631140*)((TESDataHandler*)this)->GetBGSRagdollList())->Target(afValue, aiArg1, aiArg2);
 }
 
@@ -348,25 +349,25 @@ struct AX
 {
     void __thiscall BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
-extern int DAT_0104e4bc;
+extern int BSSimpleArray_vftable_17; // src: EXE 0x0104e4bc (old: DAT_0104e4bc)
 
-struct FUN_00631750_shell
+struct BSSimpleArray_View256 // src: XBOX_DEBUG_PDB 0x828245f8 (confidence: medium) (old: FUN_00631750_shell)
 {
     void* __thiscall BSSimpleArray_hkpCollidable_const_1024_BSSimpleArray_hkpCollidable_const_1024();
 };
 
-// Sets the object's vtable pointer to DAT_0104e4bc, calls FUN_006b3eb0 with 0, 0, and returns this.
+// Sets the object's vtable pointer to BSSimpleArray_vftable_17, calls FUN_006b3eb0 with 0, 0, and returns this.
 // @fnv 0x00631750
 // src: XBOX_PDB 0x00631750
 // pdb: BSSimpleArray<hkpCollidable const *,1024>::BSSimpleArray<hkpCollidable const *,1024> | TESWaterListener.obj | debug, object-file run extension, low
-void* __thiscall FUN_00631750_shell::BSSimpleArray_hkpCollidable_const_1024_BSSimpleArray_hkpCollidable_const_1024()
+void* __thiscall BSSimpleArray_View256::BSSimpleArray_hkpCollidable_const_1024_BSSimpleArray_hkpCollidable_const_1024()
 {
-    *(void**)this = &DAT_0104e4bc;
+    *(void**)this = &BSSimpleArray_vftable_17;
     reinterpret_cast<AX*>(this)->BSSimpleArray_float_1024_InitialSetup(0, 0);
     return this;
 }
 
-struct FUN_00628f30_shell
+struct bhkWorldObject_View5 // src: XBOX_DEBUG_PDB 0x828164f0 (old: FUN_00628f30_shell)
 {
     int m0;
     int m4;
@@ -380,7 +381,7 @@ struct FUN_00628f30_shell
 // @fnv 0x00628f30
 // pdb: bhkWorldObject::SetFlags | LoadedAreaBound.obj | debug, call graph (shared callers), medium
 // pdb params: aiFlags, abTF
-void __thiscall FUN_00628f30_shell::SetFlag(int aiFlag, bool abSet)
+void __thiscall bhkWorldObject_View5::SetFlag(int aiFlag, bool abSet)
 {
     if (abSet)
         m16 |= aiFlag;
@@ -398,7 +399,7 @@ struct LS3de0
     unsigned int Find(unsigned int&, unsigned int, bool(__cdecl*)(int const*, int const*));
     void UpdateEntryValue(unsigned int, unsigned int);
 };
-struct FUN_0057b700_class
+struct ZoneEntry_View // src: XBOX_DEBUG_PDB 0x827105e8 (old: FUN_0057b700_class)
 {
     int ZoneEntry_GetTargetEntry(int);
     void ZoneEntry_RemoveTargetEntry(int);
@@ -410,7 +411,7 @@ bool __cdecl Actor_AreReferencedValuesEqual(int const*, int const*);
 // pdb params: afWaterLevel
 void EffectItem::Process(TESObjectREFR* aiKey, int auiValue)
 {
-    int ptarget2 = m_pEffectSetting ? ((FUN_0057b700_class*)this)->ZoneEntry_GetTargetEntry((int)aiKey) : 0;
+    int ptarget2 = m_pEffectSetting ? ((ZoneEntry_View*)this)->ZoneEntry_GetTargetEntry((int)aiKey) : 0;
     unsigned int uindex;
     if (ptarget2)
     {
@@ -418,7 +419,7 @@ void EffectItem::Process(TESObjectREFR* aiKey, int auiValue)
         if (uindex != (unsigned int)-1)
             ((LS3de0*)((char*)ptarget2 + 0x50))->UpdateEntryValue(uindex, 1);
         if (!((TeswaterlistenerOffset08View*)((char*)ptarget2 + 0x50))->GetFlags())
-            ((FUN_0057b700_class*)this)->ZoneEntry_RemoveTargetEntry(ptarget2);
+            ((ZoneEntry_View*)this)->ZoneEntry_RemoveTargetEntry(ptarget2);
     }
 }
 
@@ -431,21 +432,21 @@ struct WaterEntry;
 // Water-specific methods not yet declared by the shared extra-data header.
 struct WaterExtraDataAccess : ExtraDataList
 {
-    bool SetWaterZone(void*);
+    bool ExtraDataList_GetInWaterZone(void*);
     void ExtraDataList_SetInWaterZone(void*, int);
     WaterEntry* Find();
     int ExtraDataList_GetFirstWaterZone();
     NiTMap<unsigned int, void*>* ExtraDataList_GetWaterZoneMap();
 };
-struct FUN_006205e0_shell
+struct BGSZoneTargetListener_View7 // src: XBOX_RETAIL_PDB 0x8242d018 (old: FUN_006205e0_shell)
 {
     void BGSZoneTargetListener_RemoveZoneEntry(void*);
 };
-struct ref_0084e3a0_shell
+struct TESForm_View128 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: ref_0084e3a0_shell)
 {
     void* ref_0084e3a0();
 };
-struct FUN_006312d0_shell
+struct TESWaterListener_View10 // src: XBOX_RETAIL_PDB 0x82439400 (old: FUN_006312d0_shell)
 {
     void TESWaterListener_RemoveWaterZoneForReference(void* apWaterRef);
 };
@@ -454,7 +455,7 @@ struct FUN_006312d0_shell
 // pdb: TESWaterListener::RemoveWaterZoneForReference | TESWaterListener.obj | retail, upstream name already matches, high
 // pdb params: apWaterRef
 // pdb locals: pzone, pentry, pref
-void FUN_006312d0_shell::TESWaterListener_RemoveWaterZoneForReference(void* apWaterRef)
+void TESWaterListener_View10::TESWaterListener_RemoveWaterZoneForReference(void* apWaterRef)
 {
     void* pzone = TESWaterListener_FindWater((BSOcclusionPlane*)apWaterRef);
     if (pzone)
@@ -462,38 +463,38 @@ void FUN_006312d0_shell::TESWaterListener_RemoveWaterZoneForReference(void* apWa
         GameTimerRecord* pentry = (GameTimerRecord*)((GameTimerRecord*)pzone)->GetTime();
         while (pentry)
         {
-            TESObjectREFR* pActor = (TESObjectREFR*)((ref_0084e3a0_shell*)((char*)pentry + 0x10))->ref_0084e3a0();
+            TESObjectREFR* pActor = (TESObjectREFR*)((TESForm_View128*)((char*)pentry + 0x10))->ref_0084e3a0();
             if (pActor)
             {
-                while (((WaterExtraDataAccess*)pActor->GetExtra())->SetWaterZone(pzone))
+                while (((WaterExtraDataAccess*)pActor->GetExtra())->ExtraDataList_GetInWaterZone(pzone))
                     ((WaterExtraDataAccess*)pActor->GetExtra())->ExtraDataList_SetInWaterZone(pzone, 0);
             }
             pentry = (GameTimerRecord*)((FUN_0061fef0_Node*)pentry)->TargetEntry_QNextEntry();
         }
-        ((FUN_006205e0_shell*)((char*)this + 0x14))->BGSZoneTargetListener_RemoveZoneEntry(pzone);
+        ((BGSZoneTargetListener_View7*)((char*)this + 0x14))->BGSZoneTargetListener_RemoveZoneEntry(pzone);
     }
 }
 
 extern int g_TES;
-struct FUN_00631230_shell
+struct WaterZone_View // src: XBOX_RETAIL_PDB 0x824379f8 (old: FUN_00631230_shell)
 {
-    FUN_00631230_shell(TESObjectREFR*, void*);
+    WaterZone_View(TESObjectREFR*, void*);
     char m0[0x1c];
     void* pGroup;
 };
-struct FUN_00631180_shell
+struct TESWaterListener_View9 // src: XBOX_RETAIL_PDB 0x82437ce0 (old: FUN_00631180_shell)
 {
-    FUN_00631230_shell* TESWaterListener_CreateZoneEntry(TESObjectREFR*, void*);
+    WaterZone_View* TESWaterListener_CreateZoneEntry(TESObjectREFR*, void*);
 };
-// Allocates a FUN_00631230_shell for apRef and apCol, stores the result of a call on the effect setting's object into pGroup, and returns it.
+// Allocates a WaterZone_View for apRef and apCol, stores the result of a call on the effect setting's object into pGroup, and returns it.
 // @fnv 0x00631180
 // src: XBOX_PDB 0x00631180
 // pdb: TESWaterListener::CreateZoneEntry | TESWaterListener.obj | retail, upstream name already matches, high
 // pdb params: apRef, apCol
 // pdb locals: apWZone
-FUN_00631230_shell* FUN_00631180_shell::TESWaterListener_CreateZoneEntry(TESObjectREFR* apRef, void* apCol)
+WaterZone_View* TESWaterListener_View9::TESWaterListener_CreateZoneEntry(TESObjectREFR* apRef, void* apCol)
 {
-    FUN_00631230_shell* apWZone = new FUN_00631230_shell(apRef, apCol);
+    WaterZone_View* apWZone = new WaterZone_View(apRef, apCol);
     apWZone->pGroup = ((TESWaterSystem*)(void*)((EffectSetting*)g_TES)->GetEffectID())
                           ->GetWaterZone(apRef, (TESObjectREFR*)0, 0.0f);
     return apWZone;
@@ -548,7 +549,7 @@ struct LinkedNode : NodeHead, LinkBase
     RefList refs;
 };
 
-struct NodeOwner : FUN_0057b700_class
+struct NodeOwner : ZoneEntry_View
 {
     int unk00;
     int unk04;
@@ -644,19 +645,19 @@ struct FUN_00cb75d0
     FUN_00cb75d0();
     ~FUN_00cb75d0();
 };
-struct FUN_0061ffb0
+struct BGSZoneTargetListener_View5 // src: XBOX_RETAIL_PDB 0x8242c8e8 (confidence: medium) (old: FUN_0061ffb0)
 {
     virtual void Update();
     unsigned int state;
-    FUN_0061ffb0();
-    ~FUN_0061ffb0();
+    BGSZoneTargetListener_View5();
+    ~BGSZoneTargetListener_View5();
 };
 struct FUN_0048f200
 {
     FUN_0048f200();
     ~FUN_0048f200();
 };
-struct FUN_0062e630 : FUN_00cb75d0, FUN_0061ffb0
+struct TESWaterListener_View4 : FUN_00cb75d0, BGSZoneTargetListener_View5 // src: XBOX_DEBUG_PDB 0x82820838 (old: FUN_0062e630)
 {
     float scale;
     int* data;
@@ -665,17 +666,18 @@ struct FUN_0062e630 : FUN_00cb75d0, FUN_0061ffb0
     int predecessor;
     int successor;
     FUN_0048f200 synchronization;
-    FUN_0062e630(float afWaterLevel);
+    TESWaterListener_View4(float afWaterLevel);
 };
 // Initializes the object: sets scale to 1.0, enabled to 1, allocates data, calls SetValueAt with value, and clears predecessor and successor.
 // @fnv 0x0062e630
+// src: XBOX_DEBUG_PDB 0x82820838
 // pdb: TESWaterListener::TESWaterListener | TESWaterListener.obj | debug, call graph, high
 // pdb params: afWaterLevel
-FUN_0062e630::FUN_0062e630(float afWaterLevel) : scale(1.0f)
+TESWaterListener_View4::TESWaterListener_View4(float afWaterLevel) : scale(1.0f)
 {
     enabled = 1;
     data = new int;
-    reinterpret_cast<FUN_0062e710_shell*>(this)->TESWaterListener_SetWaterHeight(afWaterLevel, 0, 0);
+    reinterpret_cast<TESWaterListener_View5*>(this)->TESWaterListener_SetWaterHeight(afWaterLevel, 0, 0);
     predecessor = 0;
     successor = 0;
 }
@@ -684,32 +686,32 @@ struct S_0062f320_Tmp
 {
     int unk00;
 };
-struct S_0062f320_Type
+struct CFilter_View20 // src: XBOX_DEBUG_PDB 0x824fb8a0 (old: S_0062f320_Type)
 {
     int CFilter_GetLayer();
 };
-struct S_0062f320_Form
+struct bhkRigidBody_View18 // src: XBOX_DEBUG_PDB 0x82679950 (old: S_0062f320_Form)
 {
     int bhkRigidBody_GetMotionType();
-    S_0062f320_Type* bhkWorldObject_GetCollisionFilter(S_0062f320_Tmp* t);
+    CFilter_View20* bhkWorldObject_GetCollisionFilter(S_0062f320_Tmp* t);
 };
-extern int DAT_012681c0;
+extern int bhkRigidBody_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe98c (old: DAT_012681c0)
 const char* __cdecl bhkEntity_Getbhk(const char* apEnt);
-S_0062f320_Form* __cdecl NiObject_DynamicCast(int* table, const char* name);
-struct S_0062f320_This
+bhkRigidBody_View18* __cdecl NiObject_DynamicCast(int* table, const char* name);
+struct TESWaterListener_View11 // src: XBOX_RETAIL_PDB 0x82438068 (old: S_0062f320_This)
 {
-    S_0062f320_Form* TESWaterListener_GetRB(const char* apEntity);
+    bhkRigidBody_View18* TESWaterListener_GetRB(const char* apEntity);
 };
-// Looks up a form by name in DAT_012681c0, rejects it if FUN_00517630 returns 5, and returns it only when FUN_0043b4d0 yields one of the listed values.
+// Looks up a form by name in bhkRigidBody_ms_RTTI, rejects it if FUN_00517630 returns 5, and returns it only when FUN_0043b4d0 yields one of the listed values.
 // @fnv 0x0062f320
 // src: XBOX_PDB 0x0062f320
 // pdb: TESWaterListener::GetRB | TESWaterListener.obj | retail, upstream name already matches, high
 // pdb params: apEntity
 // pdb locals: pe, pb
-S_0062f320_Form* S_0062f320_This::TESWaterListener_GetRB(const char* apEntity)
+bhkRigidBody_View18* TESWaterListener_View11::TESWaterListener_GetRB(const char* apEntity)
 {
     const char* akey = bhkEntity_Getbhk(apEntity);
-    S_0062f320_Form* bform = NiObject_DynamicCast(&DAT_012681c0, akey);
+    bhkRigidBody_View18* bform = NiObject_DynamicCast(&bhkRigidBody_ms_RTTI, akey);
     if (bform->bhkRigidBody_GetMotionType() == 5)
     {
         return 0;
@@ -736,26 +738,26 @@ S_0062f320_Form* S_0062f320_This::TESWaterListener_GetRB(const char* apEntity)
 
 struct S_0062f5b0_Obj;
 
-struct S_0062f5b0_Ptr
+struct NiPointer_View25 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: S_0062f5b0_Ptr)
 {
     S_0062f5b0_Obj* unk0;
-    S_0062f5b0_Ptr(S_0062f5b0_Obj* p);
-    ~S_0062f5b0_Ptr();
+    NiPointer_View25(S_0062f5b0_Obj* p);
+    ~NiPointer_View25();
 };
 
-struct S_0062f5b0_Sub
+struct BSSimpleList_View45 // src: XBOX_DEBUG_PDB 0x82824388 (old: S_0062f5b0_Sub)
 {
-    void BSSimpleList_NiPointer_bhkAction_AddHead(const S_0062f5b0_Ptr& p);
+    void BSSimpleList_NiPointer_bhkAction_AddHead(const NiPointer_View25& p);
 };
 
 S_0062f5b0_Obj* __cdecl hkpGetRigidBody(void* a);
 
-struct S_0062f5b0_Cls
+struct TESWaterListener_View12 // src: XBOX_RETAIL_PDB 0x82438fd0 (old: S_0062f5b0_Cls)
 {
     int unk00;
     int unk04;
     int unk08;
-    S_0062f5b0_Sub unk0c;
+    BSSimpleList_View45 unk0c;
     bool __thiscall TESWaterListener_collidableEnterCallback(void* collidableA, int collidableB);
 };
 
@@ -765,11 +767,11 @@ struct S_0062f5b0_Cls
 // pdb: TESWaterListener::collidableEnterCallback | TESWaterListener.obj | retail, upstream name already matches, high
 // pdb params: collidableA, collidableB
 // pdb locals: bres
-bool S_0062f5b0_Cls::TESWaterListener_collidableEnterCallback(void* collidableA, int collidableB)
+bool TESWaterListener_View12::TESWaterListener_collidableEnterCallback(void* collidableA, int collidableB)
 {
     bool result = false;
     {
-        S_0062f5b0_Ptr p(hkpGetRigidBody(collidableA));
+        NiPointer_View25 p(hkpGetRigidBody(collidableA));
         unk0c.BSSimpleList_NiPointer_bhkAction_AddHead(p);
     }
     return result;
@@ -790,22 +792,23 @@ struct MemberObj
     void __thiscall BSSimpleList_NiPointer_bhkAction_Remove(LocalObj* p);
 };
 
-struct FUN_0062f630_cls
+struct TESWaterListener_View8 // src: XBOX_RETAIL_PDB 0x824385e0 (old: FUN_0062f630_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     MemberObj m_0c;
 
-    bool ApplyToMember(int collidableA, int collidableB);
+    bool collidableLeaveCallback(int collidableA, int collidableB);
 };
 
 // Builds a LocalObj from FUN_004b59f0(a), passes it to m_0c.FUN_00631620, then returns true.
 // @fnv 0x0062f630
+// src: XBOX_RETAIL_PDB 0x824385e0
 // pdb: TESWaterListener::collidableLeaveCallback | TESWaterListener.obj | retail, vtable slot, high
 // pdb params: collidableA, collidableB
 // pdb locals: bres
-bool FUN_0062f630_cls::ApplyToMember(int collidableA, int collidableB)
+bool TESWaterListener_View8::collidableLeaveCallback(int collidableA, int collidableB)
 {
     bool done = false;
     {
@@ -818,7 +821,7 @@ bool FUN_0062f630_cls::ApplyToMember(int collidableA, int collidableB)
 
 extern float g_fB630120Invalid;
 
-class B630120Grid
+class TESWaterListener_View3 // src: XBOX_DEBUG_PDB 0x82822998 (old: B630120Grid)
 {
   public:
     int unk00;
@@ -841,7 +844,7 @@ class B630120Grid
 // pdb: TESWaterListener::GetListener | TESWaterListener.obj | retail, object-file run extension, low
 // pdb params: apWater
 // pdb locals: pl, pcell, pw
-float B630120Grid::GetValue(unsigned int uiX, unsigned int uiY)
+float TESWaterListener_View3::GetValue(unsigned int uiX, unsigned int uiY)
 {
     unsigned int uiIndex = uiY * m_uiSize + uiX;
     return uiIndex < m_uiSize * m_uiSize ? m_pfValues[uiIndex] : g_fB630120Invalid;
@@ -851,38 +854,38 @@ struct FilterTmp_62e970
 {
     int unk00;
 };
-struct Filter_62e970
+struct CFilter_View15 // src: XBOX_DEBUG_PDB 0x824fb8a0 (old: Filter_62e970)
 {
     int CFilter_GetLayer();
 };
-struct Body_62e970
+struct bhkRigidBody_View2 // src: XBOX_DEBUG_PDB 0x826ea9c0 (old: Body_62e970)
 {
-    Filter_62e970* bhkWorldObject_GetCollisionFilter(FilterTmp_62e970* t);
+    CFilter_View15* bhkWorldObject_GetCollisionFilter(FilterTmp_62e970* t);
     void bhkRigidBody_GetLinearVelocity(NiPoint3& arPos);
     void bhkRigidBody_GetPosition(NiPoint3& arPos);
 };
 float __fastcall bhkRigidBody_GetMass(void* p);
 float NiAbs_00408820(float f);
-struct FloatSetting_62e970
+struct Setting_View33 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: FloatSetting_62e970)
 {
     float* Float();
 };
-extern FloatSetting_62e970 originalRuntimeFloatSetting984;
-extern FloatSetting_62e970 originalRuntimeFloatSetting985;
-extern FloatSetting_62e970 originalRuntimeFloatSetting986;
-struct Splash_62e970
+extern Setting_View33 originalRuntimeFloatSetting984;
+extern Setting_View33 fSplashSoundVelocityMult; // src: XBOX_RETAIL_PDB 0x83018d40 (old: originalRuntimeFloatSetting985)
+extern Setting_View33 fSplashSoundOutMult; // src: XBOX_RETAIL_PDB 0x83018d4c (old: originalRuntimeFloatSetting986)
+struct TESWaterSystem_View20 // src: XBOX_DEBUG_PDB 0x826285a8 (old: Splash_62e970)
 {
     void Play(NiPoint3 pos, float scale);
 };
-struct TES_62e970
+struct TES_View5 // src: XBOX_RETAIL_PDB 0x821f3ae8 (old: TES_62e970)
 {
     void* GetInteriorCell();
     bool UpdateTESState(NiPoint3& pos, float& height);
-    Splash_62e970* GetSplash();
+    TESWaterSystem_View20* GetSplash();
 };
-struct TaskQueue_62e970
+struct TaskQueueInterface_View // src: XBOX_DEBUG_PDB 0x8252d308 (old: TaskQueue_62e970)
 {
-    static TaskQueue_62e970* GetInstance();
+    static TaskQueueInterface_View* GetInstance();
     void QueueSplash(float afSplashingBodySize, NiPoint3* aSplashLocation);
     void QueueSplashFx(float afSize, NiPoint3* aLocation);
 };
@@ -890,7 +893,7 @@ bool AILinearTaskThreadManager_ShouldQueue3DTask();
 void __cdecl TESWaterListener_PlaySplashEffects(float afSplashingBodySize, NiPoint3 aSplashLocation);
 extern const float kSplashScale_62e970;
 
-struct WaterSplash_62e970
+struct TESWaterListener_View14 // src: XBOX_DEBUG_PDB 0x82820c50 (old: WaterSplash_62e970)
 {
     int unk00;
     int unk04;
@@ -900,14 +903,15 @@ struct WaterSplash_62e970
     int unk14;
     int unk18;
     float fCooldown;
-    void SpawnWaterSplash(Body_62e970* apBody, float afWaterHeight);
+    void TESWaterListener_PlaySplashEffects_2(bhkRigidBody_View2* apBody, float afWaterHeight);
 };
 
 // @fnv 0x0062e970
+// src: XBOX_DEBUG_PDB 0x82820c50
 // pdb: TESWaterListener::PlaySplashEffects | TESWaterListener.obj | debug, call graph (shared callers), high
 // pdb params: apBody, afWaterHeight
 // pdb locals: velocity, fmass, fsize, location, fverticalSpeed, flandHeight
-void WaterSplash_62e970::SpawnWaterSplash(Body_62e970* apBody, float afWaterHeight)
+void TESWaterListener_View14::TESWaterListener_PlaySplashEffects_2(bhkRigidBody_View2* apBody, float afWaterHeight)
 {
     FilterTmp_62e970 tmp4;
     float fMass;
@@ -925,24 +929,24 @@ void WaterSplash_62e970::SpawnWaterSplash(Body_62e970* apBody, float afWaterHeig
     fSpeed = NiAbs_00408820(vel.z);
     if (fSpeed < 0.001)
         return;
-    fScale = *originalRuntimeFloatSetting985.Float() * fSpeed + fMass;
+    fScale = *fSplashSoundVelocityMult.Float() * fSpeed + fMass;
     if (vel.z > 0.0)
-        fScale = fScale * *originalRuntimeFloatSetting986.Float();
+        fScale = fScale * *fSplashSoundOutMult.Float();
     NiPoint3 _pos;
     apBody->bhkRigidBody_GetPosition(_pos);
     fHeight4 = afWaterHeight;
-    if (!((TES_62e970*)g_TES)->GetInteriorCell() && ((TES_62e970*)g_TES)->UpdateTESState(_pos, fHeight4) &&
+    if (!((TES_View5*)g_TES)->GetInteriorCell() && ((TES_View5*)g_TES)->UpdateTESState(_pos, fHeight4) &&
         fHeight4 > afWaterHeight)
         return;
     _pos.z = afWaterHeight;
     if (!AILinearTaskThreadManager_ShouldQueue3DTask())
         TESWaterListener_PlaySplashEffects(fScale, _pos);
     else
-        TaskQueue_62e970::GetInstance()->QueueSplash(fScale, &_pos);
+        TaskQueueInterface_View::GetInstance()->QueueSplash(fScale, &_pos);
     if (!AILinearTaskThreadManager_ShouldQueue3DTask())
-        ((TES_62e970*)g_TES)->GetSplash()->Play(_pos, kSplashScale_62e970);
+        ((TES_View5*)g_TES)->GetSplash()->Play(_pos, kSplashScale_62e970);
     else
-        TaskQueue_62e970::GetInstance()->QueueSplashFx(kSplashScale_62e970, &_pos);
+        TaskQueueInterface_View::GetInstance()->QueueSplashFx(kSplashScale_62e970, &_pos);
     fCooldown = *originalRuntimeFloatSetting984.Float();
 }
 
@@ -961,13 +965,13 @@ class GlobalObject_0040c150
     const char* String();
 };
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting981;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting982;
+extern SettingT<GameSettingCollection> fSplashSoundHeavy; // src: XBOX_RETAIL_PDB 0x83018d10 (old: originalRuntimeFloatSetting981)
+extern SettingT<GameSettingCollection> fSplashSoundMedium; // src: XBOX_RETAIL_PDB 0x83018d1c (old: originalRuntimeFloatSetting982)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting983;
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting987;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting988;
-extern GlobalObject_0040e0b0 g_011d1458;
-extern GlobalObject_0040c150 g_011d12c0;
+extern SettingT<GameSettingCollection> fSplashScale3; // src: XBOX_RETAIL_PDB 0x83018d7c (old: originalRuntimeFloatSetting988)
+extern GlobalObject_0040e0b0 fSplashScale1; // src: XBOX_RETAIL_PDB 0x83018d64 (old: g_011d1458)
+extern GlobalObject_0040c150 sSplashParticles; // src: XBOX_RETAIL_PDB 0x83018d58 (old: g_011d12c0)
 
 extern PlayerCharacter* _g_thePlayer;
 
@@ -979,7 +983,7 @@ template <class T> struct TrivialValueArgument
 {
     unsigned int words[sizeof(T) / sizeof(unsigned int)];
 };
-void* __cdecl BSTempEffectParticle_Spawn_00689210(TESObjectCELL* apCell, float afLifetime, const char* apParticleFilename,
+void* __cdecl BSTempEffectParticle_Spawn_2(TESObjectCELL* apCell, float afLifetime, const char* apParticleFilename,
                            TrivialValueArgument<NiMatrix3> aRotation, TrivialValueArgument<NiPoint3> aPosition, float afScale,
                            int aiFlags, void* apFollowObject);
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
@@ -1014,12 +1018,12 @@ void __cdecl TESWaterListener_PlaySplashEffects(float afSplashingBodySize, NiPoi
     float fMult = 1.0f;
     BSSoundHandle kSound;
 
-    if (afSplashingBodySize > originalRuntimeFloatSetting981.Float()[0])
+    if (afSplashingBodySize > fSplashSoundHeavy.Float()[0])
     {
         kSound = static_cast<WaterSoundAudio*>(BSAudio::GetSingleton())->BSAudio_GetSoundHandleByEditorName("CWaterLarge", 0x102);
-        fMult = *g_011d1458.Float();
+        fMult = *fSplashScale1.Float();
     }
-    if (!kSound.IsValid() && afSplashingBodySize > originalRuntimeFloatSetting982.Float()[0])
+    if (!kSound.IsValid() && afSplashingBodySize > fSplashSoundMedium.Float()[0])
     {
         kSound = static_cast<WaterSoundAudio*>(BSAudio::GetSingleton())->BSAudio_GetSoundHandleByEditorName("CWaterMedium", 0x102);
         fMult = originalRuntimeFloatSetting987.Float()[0];
@@ -1027,7 +1031,7 @@ void __cdecl TESWaterListener_PlaySplashEffects(float afSplashingBodySize, NiPoi
     if (!kSound.IsValid() && afSplashingBodySize > originalRuntimeFloatSetting983.Float()[0])
     {
         kSound = static_cast<WaterSoundAudio*>(BSAudio::GetSingleton())->BSAudio_GetSoundHandleByEditorName("CWaterSmall", 0x102);
-        fMult = originalRuntimeFloatSetting988.Float()[0];
+        fMult = fSplashScale3.Float()[0];
     }
     if (kSound.IsValid())
     {
@@ -1038,7 +1042,7 @@ void __cdecl TESWaterListener_PlaySplashEffects(float afSplashingBodySize, NiPoi
         {
             NiMatrix3 kMat;
             kMat.MakeZRotation(RandomFloatTwoPi());
-            BSTempEffectParticle_Spawn_00689210(_g_thePlayer->GetParentCell(), 1.0f, g_011d12c0.String(),
+            BSTempEffectParticle_Spawn_2(_g_thePlayer->GetParentCell(), 1.0f, sSplashParticles.String(),
                          reinterpret_cast<const TrivialValueArgument<NiMatrix3>&>(kMat),
                          reinterpret_cast<const TrivialValueArgument<NiPoint3>&>(aSplashLocation), fMult, 1, 0);
         }
@@ -1070,11 +1074,11 @@ void FUN_00630d30_cls::AddComponentProductInPlace(const __m128* apFirst, const _
     m_vec = _mm_add_ps(m_vec, _mm_mul_ps(*apFirst, *apSecond));
 }
 
-class B631230Base
+class ZoneEntry_View3 // src: XBOX_DEBUG_PDB 0x82808778 (old: B631230Base)
 {
   public:
-    B631230Base(TESObjectREFR* apRef, unsigned int apCol);
-    virtual ~B631230Base();
+    ZoneEntry_View3(TESObjectREFR* apRef, unsigned int apCol);
+    virtual ~ZoneEntry_View3();
 
     int unk04;
     int unk08;
@@ -1084,7 +1088,7 @@ class B631230Base
 };
 
 // pdb: class WaterZone, size 0x20, bases: ZoneEntry, 2 members
-class WaterZone : public B631230Base // src: EXE 0x0104e4b0 (vtable; old: FUN_00631230)
+class WaterZone : public ZoneEntry_View3 // src: EXE 0x0104e4b0 (vtable; old: FUN_00631230)
 {
   public:
     float fWaterHeight; // src: XBOX_RETAIL_PDB +0x18 (old: m_fStartValue)
@@ -1097,7 +1101,7 @@ class WaterZone : public B631230Base // src: EXE 0x0104e4b0 (vtable; old: FUN_00
 // @fnv 0x00631230
 // pdb: WaterZone::WaterZone | TESWaterListener.obj | debug, object-file gap fill, medium
 // pdb params: apRef, apCol
-WaterZone::WaterZone(TESObjectREFR* pkActor, unsigned int uiType) : B631230Base(pkActor, uiType)
+WaterZone::WaterZone(TESObjectREFR* pkActor, unsigned int uiType) : ZoneEntry_View3(pkActor, uiType)
 {
     fWaterHeight = pkActor ? static_cast<const TESObjectREFR*>(pkActor)->GetPos()->z : 0.0f;
     pGroup = 0;
@@ -1172,7 +1176,7 @@ struct SettingWater
 {
     unsigned char* Bool();
 };
-extern SettingWater g_011cc5a8;
+extern SettingWater bAutoWaterUsesHavokShapes; // src: XBOX_RETAIL_PDB 0x83014590 (old: g_011cc5a8)
 void __cdecl ResetWater(int);
 void TESWaterSystem_SetCameraRelevantWaterHeight(float);
 void TESWaterSystem_SetCameraInPlaceableWater(unsigned char);
@@ -1264,7 +1268,7 @@ bool WaterManager::TESWaterListener_contactPointRemovedCallback(EventWater* CPoi
     if (!eb)
         return false;
     BGSPlaceableWater* i = dynamic_cast<BGSPlaceableWater*>(eb->GetBase());
-    if (!*g_011cc5a8.Bool() && i->IsRestricted())
+    if (!*bAutoWaterUsesHavokShapes.Bool() && i->IsRestricted())
         return false;
     Group* p = groups ? groups->Find(CPoint->water) : 0;
     Group* q = p;
@@ -1403,7 +1407,7 @@ struct WaterTaskQueue
 {
     void TaskQueueInterface_QueueWaterObjectForAdd(TESObjectREFR*, TESObjectREFR*, float);
 };
-WaterTaskQueue* __cdecl FUN_004537b0();
+WaterTaskQueue* __cdecl TaskQueueInterface_GetInstance();
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 struct TESWaterAccess
 {
@@ -1438,7 +1442,7 @@ bool WaterOwner::TESWaterListener_contactPointAddedCallback(WaterRequest* CPoint
             if (!f)
                 return false;
             BGSPlaceableWater* g = dynamic_cast<BGSPlaceableWater*>(f->GetBase());
-            if (!*g_011cc5a8.Bool() && g->IsRestricted())
+            if (!*bAutoWaterUsesHavokShapes.Bool() && g->IsRestricted())
                 return false;
             TESWaterSystem_SetCameraRelevantWaterHeight(static_cast<const TESObjectREFR*>(f)->GetPos()->z);
             TESWaterSystem_SetPlayerForceUnderwater(1);
@@ -1452,15 +1456,15 @@ bool WaterOwner::TESWaterListener_contactPointAddedCallback(WaterRequest* CPoint
     if (!b)
         return false;
     BGSPlaceableWater* c = dynamic_cast<BGSPlaceableWater*>(b->GetBase());
-    if (!*g_011cc5a8.Bool() && c->IsRestricted())
+    if (!*bAutoWaterUsesHavokShapes.Bool() && c->IsRestricted())
         return false;
     if (d == (TESObjectREFR*)_g_thePlayer)
         TESWaterSystem_SetCurrentWaterType((int)static_cast<const TESObject*>(c)->GetAssociatedWaterForm());
     void* a = updates.BGSZoneTargetListener_AddZoneTargetPair(CPoint, b, d, 0, 0);
     ((WaterContactReference*)d)->TESObjectREFR_SetInZone(a, 1);
-    if (AILinearTaskThreadManager_ShouldQueue3DTask() && FUN_004537b0())
+    if (AILinearTaskThreadManager_ShouldQueue3DTask() && TaskQueueInterface_GetInstance())
     {
-        FUN_004537b0()->TaskQueueInterface_QueueWaterObjectForAdd(b, d, 0.0f);
+        TaskQueueInterface_GetInstance()->TaskQueueInterface_QueueWaterObjectForAdd(b, d, 0.0f);
     }
     else
     {
@@ -1471,7 +1475,7 @@ bool WaterOwner::TESWaterListener_contactPointAddedCallback(WaterRequest* CPoint
     return true;
 }
 
-struct Holder0087b4f0
+struct TaskQueueInterface_View41 // src: XBOX_RETAIL_PDB 0x8261cc80 (old: Holder0087b4f0)
 {
     void TaskQueueInterface_QueueWaterObjectForRemove(int apWaterRef, int apObjectRef, float afWaterHeight);
 };
@@ -1483,13 +1487,13 @@ unsigned int __fastcall DetailedActorPathHandler_GetCurrentNodeIndex(char* p);
 struct ParamStruct
 {
     TESObjectREFR* unk00;
-    FUN_00628f30_shell* unk04;
+    bhkWorldObject_View5* unk04;
     TESObjectREFR* unk08;
     EffectItem* unk0c;
     int unk10;
 };
 
-struct WaterZoneRemoval : WaterSplash_62e970
+struct WaterZoneRemoval : TESWaterListener_View14
 {
     void TESWaterListener_RemoveReferenceFromZone(ParamStruct* apQR);
 };
@@ -1526,7 +1530,7 @@ void WaterZoneRemoval::TESWaterListener_RemoveReferenceFromZone(ParamStruct* apQ
 
     if (apQR->unk04)
     {
-        this->SpawnWaterSplash((Body_62e970*)apQR->unk04, static_cast<const TESObjectREFR*>(apQR->unk08)->GetPos()->z);
+        this->TESWaterListener_PlaySplashEffects_2((bhkRigidBody_View2*)apQR->unk04, static_cast<const TESObjectREFR*>(apQR->unk08)->GetPos()->z);
         apQR->unk04->SetFlag(0x80, false);
     }
 
@@ -1561,7 +1565,7 @@ void WaterZoneRemoval::TESWaterListener_RemoveReferenceFromZone(ParamStruct* apQ
     {
         if (AILinearTaskThreadManager_ShouldQueue3DTask() && TaskQueueInterface::GetSingleton())
         {
-            ((Holder0087b4f0*)TaskQueueInterface::GetSingleton())
+            ((TaskQueueInterface_View41*)TaskQueueInterface::GetSingleton())
                 ->TaskQueueInterface_QueueWaterObjectForRemove((int)apQR->unk08, (int)apQR->unk00, 0.0f);
         }
         else

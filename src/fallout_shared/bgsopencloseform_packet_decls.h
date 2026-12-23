@@ -8,7 +8,7 @@
 class NiProperty;
 class SkyShaderProperty;
 SkyShaderProperty* NiObject_DynamicCast(const NiRTTI*, NiProperty*);
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 #include "../../include/OBJECT_ACTION.h"
 class AIThreadManager
 {
@@ -24,12 +24,12 @@ class TaskQueueInterface
     void TaskQueueInterface_QueueSetOpenState(TESObjectREFR*, bool, bool);
 };
 
-class GlobalObject_0045cf30
+class SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
 };
-extern GlobalObject_0045cf30 g_011d7188;
+extern SettingT_View bCutDoors; // src: XBOX_RETAIL_PDB 0x83021100 (old: g_011d7188)
 extern const char DAT_01011f30[];
-extern const char g_011d22b0_arg1[];
+extern const char sCloseButton_arg1[];
 extern float DAT_0101ab70;
 void bhkNiCollisionObject_ResetSim(NiNode*, bool);
 #endif

@@ -33,16 +33,16 @@ void __fastcall DestroyNiProperty(NiProperty* property)
     property->NiObjectNET::~NiObjectNET();
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiAlphaProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4408 (old: g_011f4408)
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiAlphaProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4408 (old: g_011f4408)
 
 struct FUN_004392e0_shell
 {
-    GlobalObjectO2_00a7b610* GetGlobalObject();
+    NiRTTI_View3* GetGlobalObject();
 };
 
 // @fnv 0x004392e0
-GlobalObjectO2_00a7b610* FUN_004392e0_shell::GetGlobalObject()
+NiRTTI_View3* FUN_004392e0_shell::GetGlobalObject()
 {
     return &NiAlphaProperty_ms_RTTI;
 }
@@ -51,8 +51,9 @@ extern "C" void __cdecl ForwardCall_00439320();
 extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 // @fnv 0x004392f0
+// src: XBOX_DEBUG_PDB 0x824f7fb0
 // pdb: NiAlphaProperty::`scalar deleting destructor' | MultiBoundMarkerData.obj | debug, vtable slot, medium
-void* NiAlphaProperty::FUN_004392f0(unsigned int flags)
+void* NiAlphaProperty::NiAlphaProperty_ScalarDeletingDestructor(unsigned int flags)
 {
     this->NiAlphaProperty::ForwardCall_00439320();
     if (flags & 1)
@@ -60,11 +61,11 @@ void* NiAlphaProperty::FUN_004392f0(unsigned int flags)
     return this;
 }
 
-struct Call_439090_tgt
+struct NiPoint3_View180 // src: XBOX_DEBUG_PDB 0x824f79f0 (old: Call_439090_tgt)
 {
     bool _Call_439090(void*);
 };
-struct FUN_00439060_shell
+struct MultiBoundMarkerData_View2 // src: XBOX_DEBUG_PDB 0x824f7990 (old: FUN_00439060_shell)
 {
     bool MultiBoundMarkerData_Compare(void* arg);
 };
@@ -72,11 +73,11 @@ struct FUN_00439060_shell
 // src: XBOX_PDB 0x00439060
 // pdb: MultiBoundMarkerData::Compare | MultiBoundMarkerData.obj | debug, upstream name already matches, high
 // pdb params: apCompare
-bool FUN_00439060_shell::MultiBoundMarkerData_Compare(void* arg)
+bool MultiBoundMarkerData_View2::MultiBoundMarkerData_Compare(void* arg)
 {
     if (!arg)
         return true;
-    if (((Call_439090_tgt*)this)->_Call_439090(arg))
+    if (((NiPoint3_View180*)this)->_Call_439090(arg))
         return true;
     return false;
 }
@@ -226,10 +227,11 @@ struct CellRect
 bool __cdecl TES_LineVsRect(CellRect* pkRect, NiPoint3* pkStart, NiPoint3* pkEnd, NiPoint3* pkIntersect);
 
 // @fnv 0x00439940
+// src: XBOX_RETAIL_PDB 0x822906b0
 // pdb: MultiBoundMarkerData::MultiBoundIntersectsCell | MultiBoundMarkerData.obj | debug, object-file run extension, low
 // pdb params: apRef, aiCellX, aiCellY
 // pdb locals: pos, kY, ignore, ext, kZ, rot, boundverts, cellrect, kX, vertconn, i, startpt, j, endpt
-bool __cdecl BoundIntersectsCell(BoundRef* pRef, int m_iGridPositionX, int m_iGridCoordinateY)
+bool __cdecl MultiBoundMarkerData_MultiBoundIntersectsCell(BoundRef* pRef, int m_iGridPositionX, int m_iGridCoordinateY)
 {
     if (pRef && pRef->TESObjectREFR_IsMultiBoundRef())
     {
@@ -253,13 +255,13 @@ bool __cdecl BoundIntersectsCell(BoundRef* pRef, int m_iGridPositionX, int m_iGr
         kRot9.GetCol(2, kZ6);
         kZ6.ScaleComponents(kExtentLoc.z);
 
-        akCornersY[0] = kCenterZ.FUN_00439e90(kXY).FUN_00439e90(kY_).FUN_00439e90(kZ6);
-        akCornersY[1] = kCenterZ.FUN_00439e90(kXY).FUN_00439e90(kY_).SubtractIntoVector(kZ6);
-        akCornersY[2] = kCenterZ.FUN_00439e90(kXY).SubtractIntoVector(kY_).FUN_00439e90(kZ6);
-        akCornersY[3] = kCenterZ.FUN_00439e90(kXY).SubtractIntoVector(kY_).SubtractIntoVector(kZ6);
-        akCornersY[4] = kCenterZ.SubtractIntoVector(kXY).FUN_00439e90(kY_).FUN_00439e90(kZ6);
-        akCornersY[5] = kCenterZ.SubtractIntoVector(kXY).FUN_00439e90(kY_).SubtractIntoVector(kZ6);
-        akCornersY[6] = kCenterZ.SubtractIntoVector(kXY).SubtractIntoVector(kY_).FUN_00439e90(kZ6);
+        akCornersY[0] = kCenterZ.NiPoint3_OperatorAdd(kXY).NiPoint3_OperatorAdd(kY_).NiPoint3_OperatorAdd(kZ6);
+        akCornersY[1] = kCenterZ.NiPoint3_OperatorAdd(kXY).NiPoint3_OperatorAdd(kY_).SubtractIntoVector(kZ6);
+        akCornersY[2] = kCenterZ.NiPoint3_OperatorAdd(kXY).SubtractIntoVector(kY_).NiPoint3_OperatorAdd(kZ6);
+        akCornersY[3] = kCenterZ.NiPoint3_OperatorAdd(kXY).SubtractIntoVector(kY_).SubtractIntoVector(kZ6);
+        akCornersY[4] = kCenterZ.SubtractIntoVector(kXY).NiPoint3_OperatorAdd(kY_).NiPoint3_OperatorAdd(kZ6);
+        akCornersY[5] = kCenterZ.SubtractIntoVector(kXY).NiPoint3_OperatorAdd(kY_).SubtractIntoVector(kZ6);
+        akCornersY[6] = kCenterZ.SubtractIntoVector(kXY).SubtractIntoVector(kY_).NiPoint3_OperatorAdd(kZ6);
         akCornersY[7] = kCenterZ.SubtractIntoVector(kXY).SubtractIntoVector(kY_).SubtractIntoVector(kZ6);
 
         char aacFaces_2[8][4] = {{0, 1, 2, 4}, {3, 1, 2, 7}, {5, 1, 4, 7}, {6, 2, 4, 7}};

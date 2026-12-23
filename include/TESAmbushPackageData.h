@@ -14,8 +14,8 @@ public:
 
     void* Destroy(unsigned int flags);
     void SaveWithTag();
-    void SetLocationFromPackage(int apCopy);
-    bool Compare_0067af50(TESPackageData* apCompare);
+    void TESAmbushPackageData_Copy(int apCopy);
+    bool Compare(TESPackageData* apCompare);
 
     AF50Location* pAmbushLocation; // src: XBOX_RETAIL_PDB +0x4 (old: m_pkLocation)
 };

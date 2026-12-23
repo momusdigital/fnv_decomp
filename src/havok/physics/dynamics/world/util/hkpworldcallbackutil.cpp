@@ -212,7 +212,7 @@ struct Reference
 {
     int unk00, unk04, unk08;
     Metadata* metadata;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 extern void hkpWorld_removePhantomBatch();
 
@@ -306,7 +306,7 @@ void Owner::ClearReferences()
                     if (metadata)
                         metadata->flags &= ~32;
                 }
-                references[i]->FUN_00c905b0();
+                references[i]->hkReferencedObject_removeReference();
             }
             FUN_00ec61c0(references, 0, count * 4);
             count = 0;
@@ -2302,7 +2302,7 @@ static void RemoveZeroEntries(CallbackList* list)
         }
     }
 }
-// Calls game->m_kIslandActivationListeners callbacks with scene, then each scene entity's callbacks, bracketed by a field94 inc/dec; at zero may call FUN_00c91120 or FUN_00c91140.
+// Calls game->m_kIslandActivationListeners callbacks with scene, then each scene entity's callbacks, bracketed by a field94 inc/dec; at zero may call hkpWorld_internal_executePendingOperations or FUN_00c91140.
 // @fnv 0x00d00fe0
 // src: XBOX_RETAIL_PDB 0x00d00fe0
 // pdb: hkpWorldCallbackUtil::fireIslandActivated | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
@@ -2393,9 +2393,9 @@ void __cdecl hkpWorldCallbackUtil_fireIslandActivated(hkpWorld* game, Scene* isl
     if (--game->m_criticalOperationsLockCount == 0 && !game->m_blockExecutingPendingOperations)
     {
         if (game->m_pendingOperationsCount)
-            game->FUN_00c91120();
+            game->hkpWorld_internal_executePendingOperations();
         if (game->m_pendingOperationQueueCount == 1 && game->m_pendingBodyOperationsCount)
-            game->UpdateFields_00c91140();
+            game->hkpWorld_internal_executePendingBodyOperations();
     }
 }
 
@@ -2768,7 +2768,7 @@ struct S011b0_Island
 };
 
 
-// Calls the world's and each entity's listeners for isl with profiler records, then may run FUN_00c91120/FUN_00c91140 when w->m_iCriticalOperationsLockCount returns to 0 and m_9c is clear.
+// Calls the world's and each entity's listeners for isl with profiler records, then may run hkpWorld_internal_executePendingOperations/FUN_00c91140 when w->m_iCriticalOperationsLockCount returns to 0 and m_9c is clear.
 // @fnv 0x00d011b0
 // src: HAVOK_LIB 0x00d011b0
 // pdb: hkpWorldCallbackUtil::fireIslandDeactivated | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
@@ -2851,9 +2851,9 @@ void __cdecl hkpWorldCallbackUtil_fireIslandDeactivated(hkpWorld* apWorld, S011b
     if (--apWorld->m_criticalOperationsLockCount == 0 && !apWorld->m_blockExecutingPendingOperations)
     {
         if (apWorld->m_pendingOperationsCount)
-            apWorld->FUN_00c91120();
+            apWorld->hkpWorld_internal_executePendingOperations();
         if (apWorld->m_pendingOperationQueueCount == 1 && apWorld->m_pendingBodyOperationsCount)
-            apWorld->UpdateFields_00c91140();
+            apWorld->hkpWorld_internal_executePendingBodyOperations();
     }
 }
 

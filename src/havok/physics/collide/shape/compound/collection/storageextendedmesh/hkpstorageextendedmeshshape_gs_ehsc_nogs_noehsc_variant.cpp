@@ -42,7 +42,7 @@ struct Subpart
     unsigned int indexStride;
     unsigned char indexType, extrusion;
     unsigned short flags;
-    void UpdateState_00d4abf0(const Subpart&);
+    void hkpExtendedMeshShape_TrianglesSubpart_OperatorAssign(const Subpart&);
 };
 struct MaterialName
 {
@@ -85,8 +85,8 @@ static __declspec(noinline) int numIndices_00d49c20(int stride, int triangles)
         return triangles * 4;
     }
 }
-class GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 hkpNamedMeshMaterialClass, hkpStorageExtendedMeshShapeMaterialClass; // src: XBOX_RETAIL_PDB hkpStorageExtendedMeshShapeMaterialClass 0x01268c8c (old: DAT_01268c8c/g_01268c8c/g_kHkpMeshMaterialClass); hkpNamedMeshMaterialClass 0x01269bb4 (old: g_01269bb4/g_unk01269bb4)
+class hkClass_View7;
+extern hkClass_View7 hkpNamedMeshMaterialClass, hkpStorageExtendedMeshShapeMaterialClass; // src: XBOX_RETAIL_PDB hkpStorageExtendedMeshShapeMaterialClass 0x01268c8c (old: DAT_01268c8c/g_01268c8c/g_kHkpMeshMaterialClass); hkpNamedMeshMaterialClass 0x01269bb4 (old: g_01269bb4/g_unk01269bb4)
 
 template <class T> inline void initializeItems(T*, int)
 {}
@@ -194,7 +194,7 @@ void hkpStorageExtendedMeshShape::addTrianglesSubpart(SourceArg partIn)
 {
     Subpart* destination = hkpExtendedMeshShape_expandOneTriangleSubparts();
     const Subpart& source = *partIn.p;
-    destination->UpdateState_00d4abf0(source);
+    destination->hkpExtendedMeshShape_TrianglesSubpart_OperatorAssign(source);
     hkpStorageExtendedMeshShapeMeshSubpartStorage* created = new hkpStorageExtendedMeshShapeMeshSubpartStorage;
     hkArray<hkReferencedObject*>& mesh = reinterpret_cast<hkArray<hkReferencedObject*>&>(m_meshstorage);
     append(mesh, static_cast<hkReferencedObject*>(created));

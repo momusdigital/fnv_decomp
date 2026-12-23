@@ -54,7 +54,7 @@ unsigned char* __stdcall hkpMultiRayShape_castRayImpl(unsigned char* out, int a1
 void __stdcall nullsub_86(int a1, int a2, int a3)
 {}
 
-extern const hkClass DAT_01268910;
+extern const hkClass hkpShapeClass; // src: XBOX_RETAIL_PDB 0x830fef90 (old: DAT_01268910)
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -83,7 +83,7 @@ template <class T> static __forceinline void addArray(hkStatisticsCollector* col
 void MultiRayShapeOperations::calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const
 {
     addArray(collector, "Rays", m_rays);
-    hkReferencedObject::calcContentStatistics(collector, &DAT_01268910);
+    hkReferencedObject::calcContentStatistics(collector, &hkpShapeClass);
 }
 
 extern float DAT_0104da48;

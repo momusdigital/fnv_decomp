@@ -130,7 +130,7 @@ public:
     void TESObjectCELL_SetCollisionGeometryDisplay(bool abTF);
     bool TESObjectCELL_ToggleCollisionGeometry();
 
-    ExtraContainerChanges* FUN_00418520();
+    ExtraContainerChanges* ExtraDataList_GetContainerChanges();
     SeenData* ExtraDataList_GetSeenData();
     short ExtraDataList_GetCount();
     void ExtraDataList_DuplicateExtraListForContainer(ExtraDataList* source);
@@ -150,7 +150,7 @@ public:
     void ExtraDataList_SetReflectsRef(TESForm* apRef, bool bValue);
     void ExtraDataList_SetRefractsRef(TESForm* apRef, bool bValue);
     TESModel* ExtraDataList_GetModelSwap();
-    float FUN_00422450();
+    float GetRadiation();
     void SetWaterLightRef();
     bool ExtraDataList_GetWorn(bool flag);
     void ExtraDataList_SetCanNotWear(bool flag);

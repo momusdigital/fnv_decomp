@@ -5,31 +5,31 @@
 #include "../../../../include/NiQuatTransform.h"
 #include "../../../../include/NiObjectNET.h"
 class NiRTTI;
-struct FUN_00a40a40_shell : public NiBlendTransformInterpolator
+struct NiBlendTransformInterpolator_View3 : public NiBlendTransformInterpolator // src: XBOX_RETAIL_PDB 0x82ba7208 (old: FUN_00a40a40_shell)
 {
     void* NiBlendTransformInterpolator_GetRTTI();
 };
-extern "C" const NiRTTI* g_011f3e64;
-struct FUN_00a40a20_shell : public NiBlendTransformInterpolator
+extern "C" const NiRTTI* NiBlendTransformInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310541c (old: g_011f3e64)
+struct NiBlendTransformInterpolator_View2 : public NiBlendTransformInterpolator // src: XBOX_RETAIL_PDB 0x82ba71d8 (old: FUN_00a40a20_shell)
 {
     bool NiBlendTransformInterpolator_IsEqual(NiObject*);
 };
-struct FUN_00a36fd0_tgt
+struct NiBlendInterpolator_View6 // src: XBOX_RETAIL_PDB 0x82b9b290 (old: FUN_00a36fd0_tgt)
 {
     char NiBlendInterpolator_IsEqual(NiObject*);
 };
-class FUN_00a40980_base
+class NiBlendInterpolator_View11 // src: XBOX_RETAIL_PDB 0x82b9b3d0 (old: FUN_00a40980_base)
 {
   public:
-    virtual ~FUN_00a40980_base();
-    FUN_00a40980_base(int a, float b, int c);
+    virtual ~NiBlendInterpolator_View11();
+    NiBlendInterpolator_View11(int a, float b, int c);
     int m_i04;
 };
-class FUN_00a40980 : public FUN_00a40980_base
+class NiBlendTransformInterpolator_View : public NiBlendInterpolator_View11 // src: EXE 0x0109750c (old: FUN_00a40980)
 {
   public:
-    FUN_00a40980(int a, float b, int c);
-    virtual ~FUN_00a40980();
+    NiBlendTransformInterpolator_View(int a, float b, int c);
+    virtual ~NiBlendTransformInterpolator_View();
 };
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 struct NiBlendObject_b9169
@@ -38,7 +38,7 @@ struct NiBlendObject_b9169
     char m04[0x2c];
     NiBlendObject_b9169() throw();
 };
-struct NiBlendObjectDerived_b9169 : NiBlendObject_b9169
+struct NiBlendTransformInterpolator_View5 : NiBlendObject_b9169 // src: EXE 0x0109750c (old: NiBlendObjectDerived_b9169)
 {
     virtual void Update();
     static void* operator new(unsigned int size) throw()
@@ -46,11 +46,11 @@ struct NiBlendObjectDerived_b9169 : NiBlendObject_b9169
         return Object_DispatchCommandFour(size);
     }
 };
-struct NiUpdateOwner_b9169
+struct NiBlendInterpolator_View12 // src: XBOX_RETAIL_PDB 0x82b9b678 (old: NiUpdateOwner_b9169)
 {
     void NiBlendInterpolator_CopyMembers(NiBlendObject_b9169* pkDest, int kCloning);
 };
-struct FUN_00a40a50_cls : NiUpdateOwner_b9169
+struct NiBlendTransformInterpolator_View4 : NiBlendInterpolator_View12 // src: XBOX_RETAIL_PDB 0x82ba7218 (old: FUN_00a40a50_cls)
 {
     NiBlendObject_b9169* CreateBlendObject(int a1);
 };
@@ -161,7 +161,7 @@ template <class T> class AGPrimArray
     }
 };
 typedef AGPrimArray<const char*> AGViewerStrings;
-extern "C" const char* DAT_011f3e64;
+extern "C" const char* NiBlendTransformInterpolator_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x8310541c (old: DAT_011f3e64)
 void __stdcall NiBlendInterpolator_GetViewerStrings(AGViewerStrings* pkStrings);
 const char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
 void __stdcall NiBlendTransformInterpolator_GetViewerStrings(AGViewerStrings* pkStrings);

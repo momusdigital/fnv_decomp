@@ -13,7 +13,7 @@ void ImageSpaceEffectMenuBackground::ImageSpaceEffectMenuBG_Setup(ImageSpaceMana
     SetTextureArrayCount(1);
     pTextures.SetSize(3);
     m_pBackgroundTexture = new ImageSpaceTexture;
-    if (!DAT_011f941e)
+    if (!BSShaderManager_bHDR)
     {
         NiPointer<NiTexture> texture;
         BSShaderManager::GetTexture("Data\\Textures\\Interface\\Misc\\sepia.dds", true, texture, false, false);

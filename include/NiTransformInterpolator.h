@@ -36,7 +36,7 @@ class NiTransformInterpolator : public NiKeyBasedInterpolator
     virtual void vf58();
     virtual NiAnimationKey* GetChannelKeys(unsigned short) const;
     virtual unsigned char GetColorKeySize(unsigned short) const;
-    virtual void vf61(unsigned short);
+    virtual void NiBSplineInterpolator_GetAllocatedSize(unsigned short);
 
     void CopyMembers(NiTransformInterpolator*, CloningProcess&);
     void CopyMemberData(int);

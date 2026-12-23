@@ -25,7 +25,7 @@ bool LoadedReferenceMap::AddReference(TESObjectREFR* apRef)
 
 struct TESObjectSTAT;
 
-extern TESObjectSTAT* DAT_011ca264;
+extern TESObjectSTAT* pRadiationMarker; // src: XBOX_RETAIL_PDB 0x8306a348 (old: DAT_011ca264)
 
 TESObjectREFR* __fastcall _FNV_GetObjectReference(TESObjectREFR* object);
 unsigned int __fastcall _FNV_GetFormType(TESForm* object);
@@ -33,11 +33,11 @@ unsigned int __fastcall _FNV_GetFormType(TESForm* object);
 #include "../../include/BGSLoadedReferenceCollection.h"
 // Gets the form type of apRef's base object and adds apRef to the collection's per-type lists based on that type and extra data.
 // @fnv 0x005270b0
-// src: XBOX_PDB 0x005270b0
+// src: XBOX_RETAIL_PDB 0x8234a9b8 (was XBOX_PDB)
 // pdb: BGSLoadedReferenceCollection::RemoveReference | BGSLoadedReferenceCollection.obj | retail, call graph (shared callers), high
 // pdb params: apRef
 // pdb locals: eformType, prefMap
-void BGSLoadedReferenceCollection::RemoveReference_005270b0(TESObjectREFR* apRef)
+void BGSLoadedReferenceCollection::BGSLoadedReferenceCollection_RemoveReference(TESObjectREFR* apRef)
 {
     unsigned int eformType;
 
@@ -59,7 +59,7 @@ void BGSLoadedReferenceCollection::RemoveReference_005270b0(TESObjectREFR* apRef
     if (eformType == 0x2A || eformType == 0x2B)
         member78.RemoveSound(reinterpret_cast<TESSound*>(apRef));
 
-    if (_FNV_GetObjectReference(apRef) == reinterpret_cast<void*>(DAT_011ca264))
+    if (_FNV_GetObjectReference(apRef) == reinterpret_cast<void*>(pRadiationMarker))
         member90.RemoveSound(reinterpret_cast<TESSound*>(apRef));
 
     if (eformType == 0x51)

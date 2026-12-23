@@ -72,16 +72,16 @@ extern TESDataHandler* g_dataHandler;
 extern PlayerCharacter* g_thePlayer;
 extern TES* g_TES;
 extern bool DAT_011dcfa6, DAT_011dcfa7, DAT_011dcfb0, DAT_011dcfb1;
-extern TESSound* DAT_011dcfa8;
+extern TESSound* FalloutAudio_pNoActivationSound; // src: XBOX_RETAIL_PDB 0x83076040 (old: DAT_011dcfa8)
 extern unsigned int DAT_011dcfac;
-extern BGSAcousticSpace* DAT_011dcfb4;
+extern BGSAcousticSpace* FalloutAudio_pCurrentSpace; // src: XBOX_RETAIL_PDB 0x8307604c (old: DAT_011dcfb4)
 extern BGSAcousticSpace* DAT_011dcfb8;
 extern int DAT_011dcfc0;
-extern SettingT_GameSettingCollection_ DAT_011dd044, DAT_011dd094, DAT_011dd050, DAT_011dd06c, DAT_011dcfe4;
-extern SettingT_GameSettingCollection_ DAT_011f6dc0, DAT_011f6dcc, DAT_011f6dd8, DAT_011f6de4;
+extern SettingT_GameSettingCollection_ FalloutAudio_fASFadeStartTime, FalloutAudio_fASFadeInTime, FalloutAudio_fASFadeOutTime, FalloutAudio_fRegionLoopFadeInTime, FalloutAudio_fRegionLoopFadeOutTime; // src: XBOX_RETAIL_PDB 0x830279f8 (old: DAT_011dd044)
+extern SettingT_GameSettingCollection_ BSAudio_fDawnTime, BSAudio_fDayTime, BSAudio_fDuskTime, BSAudio_fNightTime; // src: XBOX_RETAIL_PDB 0x830327dc (old: DAT_011f6dc0)
 extern BSSoundHandle DAT_011dd0a0, DAT_011dd0d8;
 extern NiTPointerMap<unsigned int, BSSoundHandle*> DAT_011dd014;
 
 int Warning(const char*, ...);
-extern bool DAT_011ccb74;
+extern bool SkySound_ucThunderCount; // src: XBOX_RETAIL_PDB 0x8306cca8 (old: DAT_011ccb74)
 #endif

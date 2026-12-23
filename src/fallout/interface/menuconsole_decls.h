@@ -41,8 +41,8 @@ int BSMAX_00647b70(int, int);
 
 #include "../../../include/SETTING_VALUE.h"
 #include "../../../include/SettingT_GameSettingCollection_.h"
-extern SettingT_GameSettingCollection_ DAT_011d8cfc;
-extern SettingT_GameSettingCollection_ DAT_011d8d38;
+extern SettingT_GameSettingCollection_ iConsoleVisibleLines; // src: XBOX_RETAIL_PDB 0x83023acc (old: DAT_011d8cfc)
+extern SettingT_GameSettingCollection_ iConsoleFont; // src: XBOX_RETAIL_PDB 0x83023ad8 (old: DAT_011d8d38)
 extern bool DAT_011d8ce4;
 
 #include "../../../include/COMPILER_NAME.h"
@@ -65,8 +65,8 @@ class MenuSystem
     bool IsMenuClassVisible(int);
 };
 void* DynamicCastByRTTI(void*, NiNode*);
-extern unsigned char DAT_011f4428;
-const char* GetName_00700300(Tile*);
+extern unsigned char NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
+const char* Tile_GetName(Tile*);
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 67

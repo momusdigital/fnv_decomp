@@ -15,7 +15,7 @@
 // src/unmapped/bhkrigidbody_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
+char* __cdecl NiGetViewerString_11(const char*, const char*);
 void __cdecl bhkRigidBody_AddMotionType(StrArr* apStrings, int aeType);
 struct LinkedRecord
 {
@@ -103,7 +103,7 @@ struct S_00c8d440_Target
     virtual void v3();
     virtual void v4(unsigned int id, S_00c8d440_Arg arg);
 };
-extern S_00c8d440_Target* DAT_01268360;
+extern S_00c8d440_Target* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 void __stdcall bhkRigidBody_SetHavokAssertState(bool abEnabled);
 struct NativeData
 {
@@ -190,14 +190,14 @@ struct NativeThing
     unsigned int unk0e4;
     unsigned char motionType;
 };
-extern NiRTTI DAT_01267b70;
+extern NiRTTI bhkNiCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe610 (old: DAT_01267b70)
 struct NativeLink
 {
     NativeThing* object;
     unsigned int category;
 };
 NativeLink* bhkWorldObject_GetProperty(NativeLink*, NativeThing*, const NiRTTI*);
-extern unsigned char DAT_011afe59;
+extern unsigned char bhkWorld_bAddBipedWhenKeyframed; // src: XBOX_RETAIL_PDB 0x83035a29 (confidence: medium) (old: DAT_011afe59)
 struct BodyUpdate
 {
     virtual void v00();
@@ -425,8 +425,8 @@ struct BhkrigidbodyListNodeView
     ObjBase* m_00;
     BhkrigidbodyListNodeView* m_04;
 };
-extern char DAT_0126818c;
-extern char DAT_01268158;
+extern char bhkConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830febf4 (old: DAT_0126818c)
+extern char bhkAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe93c (old: DAT_01268158)
 struct C8EC60RTTI
 {
     const char* m_pcName;
@@ -487,28 +487,28 @@ class C8EC60Object
         return false;
     }
 };
-class C8EC60Constraint : public C8EC60Object
+class bhkConstraint_View13 : public C8EC60Object // src: XBOX_RETAIL_PDB 0x82994838 (old: C8EC60Constraint)
 {
   public:
     static const C8EC60RTTI ms_kRTTI;
 
     void* GetConstraint();
 };
-class C8EC60RefObject : public C8EC60Object
+class bhkWorldObject_View15 : public C8EC60Object // src: XBOX_DEBUG_PDB 0x832e6358 (old: C8EC60RefObject)
 {
   public:
     static const C8EC60RTTI ms_kRTTI;
 
     void* GetReferencedData();
 };
-class C8EC60Iterator
+class BSSimpleList_View13 // src: XBOX_RETAIL_PDB 0x8295a300 (old: C8EC60Iterator)
 {
   public:
     C8EC60Object* m_pkCurrent;
 
     void Next();
 };
-class C8EC60World
+class bhkRigidBody_View23 // src: XBOX_RETAIL_PDB 0x8295d8a8 (old: C8EC60World)
 {
   public:
     int unk00;
@@ -516,9 +516,9 @@ class C8EC60World
     int unk08;
     int unk0C;
     int unk10;
-    C8EC60Iterator m_kIterator;
+    BSSimpleList_View13 m_kIterator;
 
-    C8EC60Iterator* GetIterator()
+    BSSimpleList_View13* GetIterator()
     {
         return &m_kIterator;
     }
@@ -613,9 +613,9 @@ struct HavokObject
     void* source;
     HavokProperty* property;
 
-    void FUN_00a68bf0();
+    void NiAVObject_UpdateWorldLoc();
 };
-extern char DAT_012043f8;
+extern char bhkCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8309acb0 (old: DAT_012043f8)
 void __cdecl ApplyHavokOperation(HavokObject* apObject, int abFix, void* abAddRemainingConstraints);
 struct CloningProcess
 {
@@ -983,22 +983,22 @@ struct ScopedMemoryContext
         g_tlsMemContext = iOldContext;
     }
 };
-struct GlobalObject_004ee810
+struct BSSimpleList_View2 // src: XBOX_DEBUG_PDB 0x826333a8 (old: GlobalObject_004ee810)
 {
     void BSSimpleList_NiPointer_bhkAction_RemoveAll();
 };
-struct FUN_00c9d4c0_holder
+struct bhkEntity_View3 // src: XBOX_RETAIL_PDB 0x8296bcd0 (old: FUN_00c9d4c0_holder)
 {
     void bhkEntity_Kill();
 };
-struct Shell_c8da40 : public FUN_00c9d4c0_holder
+struct bhkRigidBody_View39 : public bhkEntity_View3 // src: XBOX_RETAIL_PDB 0x8295c2b0 (old: Shell_c8da40)
 {
     int unk;
     int unkCur;
     int unkValue;
     int unk0c;
     int uNewnk;
-    GlobalObject_004ee810 uTmpnk;
+    BSSimpleList_View2 uTmpnk;
 
     void bhkRigidBody_Kill();
 };
@@ -1007,8 +1007,8 @@ struct C8DAC0RTTI
     const char* m_pcName;
     const C8DAC0RTTI* m_pBaseRTTI;
 };
-extern char DAT_0126818c;
-extern char DAT_01268628;
+extern char bhkConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830febf4 (old: DAT_0126818c)
+extern char bhkFixedConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fece4 (old: DAT_01268628)
 class C8DAC0Object
 {
   public:
@@ -1069,10 +1069,10 @@ struct C8DAC0Node
     C8DAC0Object* m_pPointer;
     C8DAC0Node* m_pkNext;
 };
-class C8DAC0Owner
+class bhkRigidBody_View22 // src: XBOX_RETAIL_PDB 0x8295c2f0 (old: C8DAC0Owner)
 {
   public:
-    virtual ~C8DAC0Owner();
+    virtual ~bhkRigidBody_View22();
 
     unsigned int unk04;
     unsigned int unk08;
@@ -1162,7 +1162,7 @@ struct LinkNodePool
     void Free(LinkNode*);
 };
 extern LinkNodePool g_linkNodePool;
-class FUN_00c88990_cls
+class BSSimpleList_View33 // src: XBOX_RETAIL_PDB 0x8295a300 (old: FUN_00c88990_cls)
 {
   public:
     RefCountedObj* m_pEntryObject;
@@ -1181,7 +1181,7 @@ struct hkVector
         m_vComponents = v.m_vComponents;
     }
 };
-extern hkVector DAT_01267e30;
+extern hkVector hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 namespace c8d {
 struct Body
 {
@@ -1206,7 +1206,7 @@ hkVector Ent::GetCenterOfMassLocal_00c8d200()
     if (this && m_pPhysicsBody)
         p = &m_pPhysicsBody->m_kPos;
     else
-        p = &DAT_01267e30;
+        p = &hkVector4Zero;
     return *p;
 }
 }
@@ -1223,7 +1223,7 @@ struct Outer
     hkVector4 GetVec() const;
 };
 // Havok getAabb takes four SIMD columns (0x40 bytes), matching hkTransform.h.
-extern hkTransform DAT_01268370;
+extern hkTransform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 struct Aabb_c8d3
 {
     __m128 m_kMinimumCorner;
@@ -1324,11 +1324,11 @@ struct BuildSettings
     signed char motionType, response, quality, solver;
     unsigned char unkD8, unkD9, callback, unkDB;
 };
-struct FUN_00ca8c90;
+struct hkpRigidBody_View5;
 struct BodyAllocator
 {
     virtual void unused();
-    virtual FUN_00ca8c90* Allocate(unsigned int size);
+    virtual hkpRigidBody_View5* Allocate(unsigned int size);
 };
 struct BodyMemory
 {
@@ -1340,7 +1340,7 @@ struct BodyMemory
     }
 };
 BodyMemory* hkMemoryRouter_getInstance();
-struct FUN_00ca8c90
+struct hkpRigidBody_View5 // src: XBOX_RETAIL_PDB 0x8296e168 (old: FUN_00ca8c90)
 {
     unsigned int unk00;
     unsigned short allocationSize, references;
@@ -1478,12 +1478,12 @@ struct FUN_00ca8c90
     unsigned int unk214;
     unsigned int unk218;
     unsigned int unk21C;
-    FUN_00ca8c90(void* settings);
+    hkpRigidBody_View5(void* settings);
     void hkpRigidBody_setMotionType(int newState, int preferredActivationState, int collisionFilterUpdateMode);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
     static void* operator new(unsigned int size)
     {
-        FUN_00ca8c90* p = (FUN_00ca8c90*)hkMemoryRouter_getInstance()->AllocateBody(size);
+        hkpRigidBody_View5* p = (hkpRigidBody_View5*)hkMemoryRouter_getInstance()->AllocateBody(size);
         p->allocationSize = (unsigned short)size;
         return p;
     }
@@ -1539,7 +1539,7 @@ struct BodyBuild
     virtual void slot80();
     virtual void slot84();
     virtual void slot88();
-    virtual void SetBody(FUN_00ca8c90* body);
+    virtual void SetBody(hkpRigidBody_View5* body);
     virtual void slot90();
     virtual void slot94();
     virtual void slot98();
@@ -1575,7 +1575,7 @@ struct Matrix
 };
 struct Receiver
 {
-    void setTransformedPos_00c7f640(Matrix*, const __m128*);
+    void hkVector4_setTransformedPos(Matrix*, const __m128*);
 };
 struct BodySlot
 {
@@ -1640,7 +1640,7 @@ class WorldObject_c8ea
   public:
     virtual void v00();
     void bhkEntity_LoadBinary(char* arStream);
-    float FUN_0062ab20();
+    float bhkRigidBody_GetDynamicMass();
 };
 struct LoadStream_c8ea
 {
@@ -1719,11 +1719,11 @@ class Constraint_eb20
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3c();
     virtual void vf40();
     virtual void vf44();
@@ -1732,7 +1732,7 @@ class Constraint_eb20
     virtual void vf50();
     virtual void vf54();
     virtual void vf58();
-    virtual void vf5c();
+    virtual void hkpCharacterMotion_applyForce();
     virtual void vf60();
     virtual void vf64();
     virtual void vf68();
@@ -2020,7 +2020,7 @@ struct MemContextGuard_eb20
         tls_iMemContext_eb20 = m_iOldContext;
     }
 };
-extern char DAT_0126818c;
+extern char bhkConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830febf4 (old: DAT_0126818c)
 extern "C" unsigned long __readfsdword(unsigned long);
 extern unsigned int DAT_0126fd98;
 extern const float DAT_01017870;
@@ -2223,7 +2223,7 @@ struct RTTI
     const char* name;
     RTTI* parent;
 };
-extern const unsigned char* const g_01268310_arg1;
+extern const unsigned char* const bhkMalleableConstraint_ms_RTTI_arg1;
 struct Obj
 {
     virtual void v0();
@@ -2562,7 +2562,7 @@ struct KFVector4
 
     void setZero4()
     {
-        m_vComponents = DAT_01267e30.m_vComponents;
+        m_vComponents = hkVector4Zero.m_vComponents;
     }
     void setAdd4(const KFVector4& a, const KFVector4& b)
     {
@@ -2788,12 +2788,12 @@ struct KFRigidBody
     const KFVector4& GetLinearVelocityVector()
     {
         KFNativeBody* b = native;
-        return b ? b->linearVelocity : *(const KFVector4*)&DAT_01267e30;
+        return b ? b->linearVelocity : *(const KFVector4*)&hkVector4Zero;
     }
     const KFVector4& GetAngularVelocity()
     {
         KFNativeBody* b = native;
-        return b ? b->angularVelocity : *(const KFVector4*)&DAT_01267e30;
+        return b ? b->angularVelocity : *(const KFVector4*)&hkVector4Zero;
     }
     void SetLinearVelocity(const KFVector4& v)
     {
@@ -3129,7 +3129,7 @@ struct Inner160
     int unk34c;
     int m_350;
 };
-struct Linked160
+struct hkpRigidBody_View15 // src: XBOX_RETAIL_PDB 0x8237b178 (old: Linked160)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -3308,12 +3308,12 @@ struct This160
     virtual V4_160* V160ec(V4_160* out);
     virtual V4_160* V160f0(V4_160* in);
     unsigned int unk04;
-    Linked160* m_08;
+    hkpRigidBody_View15* m_08;
     void Object_DoNothing();
     float bhkRigidBody_GethkMaxLinearVelocity();
     void bhkRigidBody_SetNiPosition(float* arPos);
-    void bhkRigidBody_SetLinearVelocity_00561690(float* arVel);
-    void bhkRigidBody_SetAngularVelocity_005617c0(float* arVel);
+    void bhkRigidBody_SetLinearVelocity_2(float* arVel);
+    void bhkRigidBody_SetAngularVelocity_2(float* arVel);
     void bhkRigidBody_ApplyHardKeyframe(float* arPos, RotationArg160 arRot, unsigned int apSetPosLock);
 };
 struct SmartObj160
@@ -3331,7 +3331,7 @@ struct Vec50Obj
     void hkQuaternion_getAxis(V4_160* axisOut);
 };
 void __cdecl NI2HK(V4_160* arhkTran, float* arNiTran);
-extern float DAT_011afe64;
+extern float bhkWorld_fDeltaTime; // src: XBOX_RETAIL_PDB 0x83035a34 (old: DAT_011afe64)
 extern const __m128 DAT_010c71e0;
 extern double DAT_0106b798;
 extern "C" void _ReadWriteBarrier();
@@ -3369,7 +3369,7 @@ void This160::bhkRigidBody_ApplyHardKeyframe(float* arPos, RotationArg160 arRot,
     DotSpeed160 pair;
     SmartObj160* a3;
     a3 = (SmartObj160*)apSetPosLock;
-    Linked160* linked = this ? m_08 : 0;
+    hkpRigidBody_View15* linked = this ? m_08 : 0;
     Inner160* inner = linked->unk08;
     if (!inner)
         return;
@@ -3404,18 +3404,18 @@ void This160::bhkRigidBody_ApplyHardKeyframe(float* arPos, RotationArg160 arRot,
         inv = (float)fabs(*(volatile float*)&inv);
         if (!(*(volatile float*)&inv > DAT_010959f4))
         {
-            Linked160* lk = m_08;
-            V4_160* v1p = lk ? &lk->linear : (V4_160*)&DAT_01267e30;
+            hkpRigidBody_View15* lk = m_08;
+            V4_160* v1p = lk ? &lk->linear : (V4_160*)&hkVector4Zero;
             __m128 eps = _mm_set1_ps(threshold160::DAT_01017d00);
             if ((MaskBits160(_mm_cmple_ps(
-                     _mm_and_ps(_mm_sub_ps(_mm_load_ps((float*)v1p), *(const __m128*)&DAT_01267e30), DAT_01017d10),
+                     _mm_and_ps(_mm_sub_ps(_mm_load_ps((float*)v1p), *(const __m128*)&hkVector4Zero), DAT_01017d10),
                      eps)) != 15))
             {
                 _mm_store_ps((float*)&W.v60, eps);
                 if (lk)
                 {
                     Object_DoNothing();
-                    lk->OnTrigger((float*)&DAT_01267e30);
+                    lk->OnTrigger((float*)&hkVector4Zero);
                     Object_DoNothing();
                     eps = W.v60.v;
                 }
@@ -3426,10 +3426,10 @@ void This160::bhkRigidBody_ApplyHardKeyframe(float* arPos, RotationArg160 arRot,
             }
             __m128 eps2 = eps;
             lk = m_08;
-            V4_160* v2p = lk ? &lk->angular : (V4_160*)&DAT_01267e30;
+            V4_160* v2p = lk ? &lk->angular : (V4_160*)&hkVector4Zero;
             int mask2 =
                 _mm_movemask_ps(_mm_cmple_ps(
-                    _mm_and_ps(_mm_sub_ps(_mm_load_ps((float*)v2p), *(const __m128*)&DAT_01267e30), DAT_01017d10),
+                    _mm_and_ps(_mm_sub_ps(_mm_load_ps((float*)v2p), *(const __m128*)&hkVector4Zero), DAT_01017d10),
                     eps2)) &
                 0xf;
             if (mask2 != 0xf)
@@ -3437,14 +3437,14 @@ void This160::bhkRigidBody_ApplyHardKeyframe(float* arPos, RotationArg160 arRot,
                 if (lk)
                 {
                     Object_DoNothing();
-                    lk->hkpRigidBody_setAngularVelocity((float*)&DAT_01267e30);
+                    lk->hkpRigidBody_setAngularVelocity((float*)&hkVector4Zero);
                     Object_DoNothing();
                 }
             }
             return;
         }
     }
-    inv = DAT_011afe64;
+    inv = bhkWorld_fDeltaTime;
     if (inv == 0.0f)
         return;
     inv = 1.0f / inv;
@@ -3521,11 +3521,11 @@ void This160::bhkRigidBody_ApplyHardKeyframe(float* arPos, RotationArg160 arRot,
             if (--a3->ref04 == 0)
                 a3->unk00 = 0;
         }
-        bhkRigidBody_SetLinearVelocity_00561690((float*)&DAT_01267e30);
+        bhkRigidBody_SetLinearVelocity_2((float*)&hkVector4Zero);
     }
     else
     {
-        bhkRigidBody_SetLinearVelocity_00561690((float*)&W.v60);
+        bhkRigidBody_SetLinearVelocity_2((float*)&W.v60);
     }
     separate_v50.setMulInverse((float*)&separate_q, &W.outB);
     separate_v50.hkQuaternion_normalize();
@@ -3543,6 +3543,6 @@ void This160::bhkRigidBody_ApplyHardKeyframe(float* arPos, RotationArg160 arRot,
         __m128 axis = W.v70.v;
         W.v70.v = _mm_mul_ps(factor, axis);
     }
-    bhkRigidBody_SetAngularVelocity_005617c0((float*)&W.v70);
+    bhkRigidBody_SetAngularVelocity_2((float*)&W.v70);
 }
 }  // namespace fnv_00c8e160

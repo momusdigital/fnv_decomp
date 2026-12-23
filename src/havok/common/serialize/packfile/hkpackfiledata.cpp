@@ -24,7 +24,7 @@ struct FUN_00cb1930_Class
     unsigned long FindValueForKey(void* key, unsigned long def);
 };
 
-struct FUN_00e05140_Class
+struct hkPackfileData_View3 // src: XBOX_DEBUG_PDB 0x83737050 (old: FUN_00e05140_Class)
 {
     void* m_kPointA;
     void* m_kPointB;
@@ -34,7 +34,7 @@ struct FUN_00e05140_Class
 // @fnv 0x00e05140
 // src: XBOX_PDB 0x00e05140
 // pdb: hkPackfileData::getContentsTypeName | hkPackfileData.obj | debug, upstream name already matches, high
-unsigned long FUN_00e05140_Class::hkPackfileData_getContentsTypeName()
+unsigned long hkPackfileData_View3::hkPackfileData_getContentsTypeName()
 {
     if (m_iThirdValue)
         return ((FUN_00cb1930_Class*)((char*)this + 0x10))->FindValueForKey(m_iThirdValue, 0);
@@ -126,7 +126,7 @@ void UnkHolder::hkPackfileData_addImport(UnkRet* symbolName, int location)
     p->b = location;
 }
 
-struct FUN_00e05550_Class
+struct hkPackfileData_View9 // src: XBOX_RETAIL_PDB 0x82b0d850 (old: FUN_00e05550_Class)
 {
     char pad[0x4c];
     int* m_data;
@@ -142,7 +142,7 @@ void* __cdecl _D1A0E0GetMemoryRouter();
 // src: XBOX_RETAIL_PDB 0x00e05550
 // pdb: hkPackfileData::addExport | hkPackfileData.obj | retail, object-file gap fill, high
 // pdb params: symbolName, object
-void FUN_00e05550_Class::hkPackfileData_addExport(int symbolName, int object)
+void hkPackfileData_View9::hkPackfileData_addExport(int symbolName, int object)
 {
     int* p = (int*)((char*)this + 0x4c);
     void* router = _D1A0E0GetMemoryRouter();
@@ -163,7 +163,7 @@ struct FUN_00e05250_Archive
     unsigned char m_flag;
 };
 
-struct FUN_00e05250_Class
+struct hkPackfileData_View6 // src: XBOX_RETAIL_PDB 0x82b0d3d0 (old: FUN_00e05250_Class)
 {
     char m_auiShapeKeys[0x34];
     void* m_memoryData;
@@ -179,23 +179,24 @@ struct FUN_00e05250_Class
     int m_importsSize;
     int m_importsHashSize;
 
-    void WriteSections(FUN_00e05250_Archive* collector, int cls);
+    void calcContentStatistics(FUN_00e05250_Archive* collector, int cls);
 };
 
 typedef void(__thiscall* FUN_00e05250_Write)(FUN_00e05250_Archive*, int, const char*, void*, int, int);
 
-int __cdecl _FUN_00d06f80(void* p, int size);
+int __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
 
 // @fnv 0x00e05250
+// src: XBOX_RETAIL_PDB 0x82b0d3d0
 // pdb: hkPackfileData::calcContentStatistics | hkPackfileData.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void FUN_00e05250_Class::WriteSections(FUN_00e05250_Archive* collector, int)
+void hkPackfileData_View6::calcContentStatistics(FUN_00e05250_Archive* collector, int)
 {
     if ((m_memoryHashSize & 0x80000000) == 0 || collector->m_flag != 0)
     {
         void* data = m_memoryData;
         int size = (m_memoryHashSize & 0x3fffffff) * 4;
-        int hash = _FUN_00d06f80(data, size);
+        int hash = hkStatisticsCollector_getAllocatedSize(data, size);
 
         FUN_00e05250_Write write = reinterpret_cast<FUN_00e05250_Write>(collector->m_ppVirtualMethodTable[5]);
 
@@ -206,7 +207,7 @@ void FUN_00e05250_Class::WriteSections(FUN_00e05250_Archive* collector, int)
     {
         void* data = m_chunksData;
         int size = (m_chunksHashSize & 0x3fffffff) * 12;
-        int hash = _FUN_00d06f80(data, size);
+        int hash = hkStatisticsCollector_getAllocatedSize(data, size);
 
         FUN_00e05250_Write write = reinterpret_cast<FUN_00e05250_Write>(collector->m_ppVirtualMethodTable[5]);
 
@@ -217,7 +218,7 @@ void FUN_00e05250_Class::WriteSections(FUN_00e05250_Archive* collector, int)
     {
         void* data = m_exportsData;
         int size = (m_exportsHashSize & 0x3fffffff) * 8;
-        int hash = _FUN_00d06f80(data, size);
+        int hash = hkStatisticsCollector_getAllocatedSize(data, size);
 
         FUN_00e05250_Write write = reinterpret_cast<FUN_00e05250_Write>(collector->m_ppVirtualMethodTable[5]);
 
@@ -228,7 +229,7 @@ void FUN_00e05250_Class::WriteSections(FUN_00e05250_Archive* collector, int)
     {
         void* data = m_importsData;
         int size = (m_importsHashSize & 0x3fffffff) * 8;
-        int hash = _FUN_00d06f80(data, size);
+        int hash = hkStatisticsCollector_getAllocatedSize(data, size);
 
         FUN_00e05250_Write write = reinterpret_cast<FUN_00e05250_Write>(collector->m_ppVirtualMethodTable[5]);
 
@@ -240,11 +241,11 @@ struct ByteSink
 {
     void PutBytePair(char code, char param);
 };
-struct E06C20Writer
+struct hkpMoppCodeGenerator_View9 // src: XBOX_RETAIL_PDB 0x82b0f3f8 (old: E06C20Writer)
 {
     void hkpMoppCodeGenerator_addCommand32(int code, void* param);
 };
-struct FUN_00e06800_Class
+struct hkpMoppCodeGenerator_View12 // src: XBOX_RETAIL_PDB 0x82b0f148 (old: FUN_00e06800_Class)
 {
     void hkpMoppCodeGenerator_addCommand16(int code, void* param);
 };
@@ -263,12 +264,12 @@ void FUN_00e06d70_Class::WriteSize(unsigned int size)
     if (size < 0x100)
         ((ByteSink*)p)->PutBytePair(9, (char)size);
     else if (size < 0x10000)
-        ((FUN_00e06800_Class*)p)->hkpMoppCodeGenerator_addCommand16(0xa, (void*)size);
+        ((hkpMoppCodeGenerator_View12*)p)->hkpMoppCodeGenerator_addCommand16(0xa, (void*)size);
     else
-        ((E06C20Writer*)p)->hkpMoppCodeGenerator_addCommand32(0xb, (void*)size);
+        ((hkpMoppCodeGenerator_View9*)p)->hkpMoppCodeGenerator_addCommand32(0xb, (void*)size);
 }
 
-struct FUN_00e05100_cls
+struct hkPackfileData_View2 // src: XBOX_RETAIL_PDB 0x82b0d208 (confidence: medium) (old: FUN_00e05100_cls)
 {
     int unk00;
     int unk04;
@@ -278,12 +279,12 @@ struct FUN_00e05100_cls
 
 // @fnv 0x00e05100
 // src: GUESS 0x00e05100 (confidence: medium)
-void FUN_00e05100_cls::SetValue08(int value, int unused)
+void hkPackfileData_View2::SetValue08(int value, int unused)
 {
     m_iValue08 = value;
 }
 
-struct FUN_00e05240_cls
+struct hkPackfileData_View5 // src: XBOX_RETAIL_PDB 0x82b0d3c0 (old: FUN_00e05240_cls)
 {
     int m_00;
     int m_04;
@@ -299,7 +300,7 @@ struct FUN_00e05240_cls
 
 // @fnv 0x00e05240
 // src: XBOX_PDB 0x00e05240
-bool FUN_00e05240_cls::hkPackfileData_finishedObjects()
+bool hkPackfileData_View5::hkPackfileData_finishedObjects()
 {
     return m_20 != 0;
 }
@@ -369,20 +370,21 @@ struct PackfileImport
     void** location;
 };
 
-class FUN_00e05410_Owner
+class hkPackfileData_View8 // src: XBOX_RETAIL_PDB 0x82b0d690 (old: FUN_00e05410_Owner)
 {
   public:
     char m_pad00[0x4c];
     hkArray<PackfileExport> m_iSecondInteger;
     hkArray<PackfileImport> m_pHeadNode;
 
-    void CopyPairArrays(hkArray<PackfileImport>& impOut, hkArray<PackfileExport>& expOut) const throw();
+    void getImportsExports(hkArray<PackfileImport>& impOut, hkArray<PackfileExport>& expOut) const throw();
 };
 
 // @fnv 0x00e05410
+// src: XBOX_RETAIL_PDB 0x82b0d690
 // pdb: hkPackfileData::getImportsExports | hkPackfileData.obj | retail, vtable slot, high
 // pdb params: impOut, expOut
-void FUN_00e05410_Owner::CopyPairArrays(hkArray<PackfileImport>& impOut, hkArray<PackfileExport>& expOut) const
+void hkPackfileData_View8::getImportsExports(hkArray<PackfileImport>& impOut, hkArray<PackfileExport>& expOut) const
     throw()
 {
     impOut = m_pHeadNode;
@@ -394,7 +396,7 @@ struct FUN_00dce8d0_class
     unsigned long LookupHashEntry(unsigned long uiKey, unsigned long uiDefault);
 };
 
-struct FUN_00d874d0_s
+struct hkCachedHashMap_View8 // src: XBOX_RETAIL_PDB 0x82a79748 (old: FUN_00d874d0_s)
 {
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
 };
@@ -461,7 +463,7 @@ class hkPackfileData
     void* m_pvTopLevelObject;
     int m_iUnk0c;
     hkPointerMapE055 m_kTrackedTypes;
-    FUN_00d874d0_s m_kFinishedTypes;
+    hkCachedHashMap_View8 m_kFinishedTypes;
     int m_aiUnk20[3];
     hkClassRegistryE055* m_pkClassRegistry;
 
@@ -511,8 +513,8 @@ fail:
     return 0;
 }
 
-extern "C" const void* DAT_010ea51c;
-extern int DAT_0102e388;
+extern "C" const void* hkPackfileData_vftable; // src: EXE 0x010ea51c (old: DAT_010ea51c)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 void* hkMemoryRouter_getInstance();
 void __cdecl hkMemoryRouter_easyFree(void* heap, void* ptr);
@@ -561,7 +563,7 @@ struct Map2Type
     void FreeBuffer();
 };
 
-struct FUN_00e057c0_Class
+struct hkPackfileData_View // src: XBOX_RETAIL_PDB 0x82b0d578 (old: FUN_00e057c0_Class)
 {
     const void* vtable;
     int unk04;
@@ -577,15 +579,15 @@ struct FUN_00e057c0_Class
     hkArray<PackfileImport> m_kImports;
 
     void Clear();
-    void ReleaseEntries_00e057c0();
+    void hkPackfileData_Destructor();
 };
 
 // @fnv 0x00e057c0
-// src: GUESS 0x00e057c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b0db78
 // pdb: hkPackfileData::~hkPackfileData | hkPackfileData.obj | retail, object-file run extension, low
-void FUN_00e057c0_Class::ReleaseEntries_00e057c0()
+void hkPackfileData_View::hkPackfileData_Destructor()
 {
-    this->vtable = &DAT_010ea51c;
+    this->vtable = &hkPackfileData_vftable;
     this->Clear();
 
     int i;
@@ -630,25 +632,25 @@ void FUN_00e057c0_Class::ReleaseEntries_00e057c0()
 
     this->m_map1.ClearAndRelease();
 
-    this->vtable = (const void*)&DAT_0102e388;
+    this->vtable = (const void*)&hkBaseObject_vftable;
 }
 
-class FUN_00e057c0
+class hkPackfileData_View10 // src: XBOX_RETAIL_PDB 0x82b0db78 (old: FUN_00e057c0)
 {
   public:
-    ~FUN_00e057c0() throw();
+    ~hkPackfileData_View10() throw();
 };
 
-class hkObje05970 : public FUN_00e057c0
+class hkPackfileData_View14 : public hkPackfileData_View10 // src: XBOX_RETAIL_PDB 0x82b0de08 (old: hkObje05970)
 {
   public:
-    hkObje05970* FUN_00e05970(unsigned int uiFlags) throw();
+    hkPackfileData_View14* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
     {
         static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance())
             ->heap()
-            .blockFree(p, static_cast<hkObje05970*>(p)->GetAllocationSize());
+            .blockFree(p, static_cast<hkPackfileData_View14*>(p)->GetAllocationSize());
     }
     int GetAllocationSize() const
     {
@@ -656,20 +658,21 @@ class hkObje05970 : public FUN_00e057c0
     }
 };
 
-// Calls the base destructor, then deletes this object via hkObje05970::operator delete when uiFlags has bit 0 set, and returns this.
+// Calls the base destructor, then deletes this object via hkPackfileData_View14::operator delete when uiFlags has bit 0 set, and returns this.
 // @fnv 0x00e05970
+// src: XBOX_RETAIL_PDB 0x82b0de08
 // pdb: hkPackfileData::`scalar deleting destructor' | hkPackfileData.obj | retail, vtable slot, high
-hkObje05970* hkObje05970::FUN_00e05970(unsigned int uiFlags) throw()
+hkPackfileData_View14* hkPackfileData_View14::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
-    this->FUN_00e057c0::~FUN_00e057c0();
+    this->hkPackfileData_View10::~hkPackfileData_View10();
     if (uiFlags & 1)
-        hkObje05970::operator delete(this);
+        hkPackfileData_View14::operator delete(this);
     return this;
 }
 
 void* hkMemoryRouter_getInstance();
 void __cdecl hkMemoryRouter_easyFree(void* heap, void* ptr);
-char* __cdecl hkString_strDup_00cb1410(const char* src);
+char* __cdecl hkString_strDup_2(const char* src);
 inline void Crux53_FreeName(char* existing)
 {
     hkMemoryRouter* router = (hkMemoryRouter*)hkMemoryRouter_getInstance();
@@ -686,7 +689,7 @@ struct Crux53_Named
 void Crux53_Named::SetName(const char* newName)
 {
     Crux53_FreeName(name);
-    name = hkString_strDup_00cb1410(newName);
+    name = hkString_strDup_2(newName);
 }
 
 template <int SIZE> __forceinline void memCpyOneAlignedE051(void* dst, const void* src)
@@ -731,7 +734,7 @@ void hkListenerE051::hkPackfileData_removeExport(int object)
 }
 
 namespace fnv_00e051e0 {
-class FUN_00e051e0_C
+class hkPackfileData_View4 // src: XBOX_RETAIL_PDB 0x82b0d340 (old: FUN_00e051e0_C)
 {
   public:
     char unk00[0x58];
@@ -742,7 +745,7 @@ class FUN_00e051e0_C
 
 // Finds the import whose location equals pValue and removes it from the array.
 // @fnv 0x00e051e0
-void FUN_00e051e0_C::RemoveEntry(void* pValue)
+void hkPackfileData_View4::RemoveEntry(void* pValue)
 {
     for (int i = m_entries.m_iElementCount - 1; i >= 0; i--)
     {
@@ -766,14 +769,14 @@ struct FUN_00e05370_Callback
     int unknown4;
     void(__cdecl* invoke)(int);
 };
-struct FUN_00e05370_List
+struct hkMapBase_View29 // src: XBOX_RETAIL_PDB 0x82985370 (old: FUN_00e05370_List)
 {
     FUN_00e05370_Entry* data;
     int capacity;
     int lastIndex;
     void ResetEntries();
 };
-struct FUN_00e05370_Map
+struct hkCachedHashMap_View10 // src: XBOX_RETAIL_PDB 0x82a79aa0 (confidence: medium) (old: FUN_00e05370_Map)
 {
     int unknown0;
     int count;
@@ -784,21 +787,21 @@ struct FUN_00e05370_Map
     FUN_00e05370_Callback* GetValue(void* key, int defaultValue);
     void ClearEntries();
 };
-struct FUN_00e05370_Class
+struct hkPackfileData_View7 // src: XBOX_RETAIL_PDB 0x82b0d578 (old: FUN_00e05370_Class)
 {
     int unknown0;
     int unknown4;
     int field08;
     int unknownC;
-    FUN_00e05370_List list;
-    FUN_00e05370_Map map;
+    hkMapBase_View29 list;
+    hkCachedHashMap_View10 map;
     void Clear();
 };
 // Invokes each registered callback with its entry id, then resets field08 and clears the list and map.
 // @fnv 0x00e05370
 // pdb: hkPackfileData::callDestructors | hkPackfileData.obj | retail, vtable slot, high
 // pdb locals: assertBuf, ostr
-void FUN_00e05370_Class::Clear()
+void hkPackfileData_View7::Clear()
 {
     if (map.table && map.count > 0)
     {
@@ -826,14 +829,14 @@ void FUN_00e05370_Class::Clear()
     map.ClearEntries();
 }
 
-struct FUN_00cb1fe0_Class
+struct D3DXShader_DynamicBitSet_View3 // src: XBOX_RETAIL_PDB 0x82d982b8 (old: FUN_00cb1fe0_Class)
 {
     int __thiscall EnsureCapacity(void* arg1, int arg2);
 };
 
-struct FUN_00d87790_Class
+struct hkCachedHashMap_View16 // src: XBOX_RETAIL_PDB 0x82a79ae8 (old: FUN_00d87790_Class)
 {
-    void __thiscall FUN_00d87790(int ops);
+    void __thiscall hkCachedHashMap_Constructor(int ops);
 };
 
 struct FUN_01268B08_Obj
@@ -845,8 +848,8 @@ struct FUN_01268B08_Obj
     virtual int vf10();
 };
 
-extern "C" const void* DAT_010ea51c;
-extern FUN_01268B08_Obj* DAT_01268b08;
+extern "C" const void* hkPackfileData_vftable; // src: EXE 0x010ea51c (old: DAT_010ea51c)
+extern FUN_01268B08_Obj* hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
 
 struct S00e05700_Arr
 {
@@ -862,7 +865,7 @@ struct S00e05700_Arr
     }
 };
 
-struct S00e05700_Class
+struct hkPackfileData_View11 // src: XBOX_RETAIL_PDB 0x82b0da80 (old: S00e05700_Class)
 {
     const void* unk00;
     char unk04;
@@ -884,19 +887,19 @@ struct S00e05700_Class
     S00e05700_Arr arr4C;
     S00e05700_Arr arr58;
 
-    S00e05700_Class* __thiscall hkPackfileData_hkPackfileData();
+    hkPackfileData_View11* __thiscall hkPackfileData_hkPackfileData();
 };
 
-// Initializes fields, resets four arrays, and assigns DAT_01268b08->vf10()'s result to unk2C.
+// Initializes fields, resets four arrays, and assigns hkSingleton_s_instance_5->vf10()'s result to unk2C.
 // @fnv 0x00e05700
 // src: XBOX_PDB 0x00e05700
 // pdb: hkPackfileData::hkPackfileData | hkPackfileData.obj | retail, upstream name already matches, high
-S00e05700_Class* __thiscall S00e05700_Class::hkPackfileData_hkPackfileData()
+hkPackfileData_View11* __thiscall hkPackfileData_View11::hkPackfileData_hkPackfileData()
 {
     int zero = 0;
 
     unk06 = 1;
-    unk00 = reinterpret_cast<const void*>(&DAT_010ea51c);
+    unk00 = reinterpret_cast<const void*>(&hkPackfileData_vftable);
     unk08 = zero;
     unk0C = zero;
 
@@ -908,11 +911,11 @@ S00e05700_Class* __thiscall S00e05700_Class::hkPackfileData_hkPackfileData()
     void* audio = hkMemoryRouter_getInstance();
     void* audioObject = *reinterpret_cast<void**>(reinterpret_cast<char*>(audio) + 0x10);
 
-    reinterpret_cast<FUN_00cb1fe0_Class*>(first)->EnsureCapacity(audioObject, zero);
+    reinterpret_cast<D3DXShader_DynamicBitSet_View3*>(first)->EnsureCapacity(audioObject, zero);
 
     unsigned char flag = static_cast<unsigned char>(zero);
     int flagArg = *reinterpret_cast<int*>(&flag);
-    reinterpret_cast<FUN_00d87790_Class*>(reinterpret_cast<char*>(this) + 0x1C)->FUN_00d87790(flagArg);
+    reinterpret_cast<hkCachedHashMap_View16*>(reinterpret_cast<char*>(this) + 0x1C)->hkCachedHashMap_Constructor(flagArg);
 
     unk2C = 0;
     unk30 = 1;
@@ -921,7 +924,7 @@ S00e05700_Class* __thiscall S00e05700_Class::hkPackfileData_hkPackfileData()
     arr4C.reset(static_cast<int>(0x80000000u));
     arr58.reset(static_cast<int>(0x80000000u));
 
-    int result = DAT_01268b08->vf10();
+    int result = hkSingleton_s_instance_5->vf10();
 
     if (result != 0)
     {

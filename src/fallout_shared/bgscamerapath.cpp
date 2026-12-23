@@ -186,7 +186,7 @@ bool BGSCameraPath::Load(TESFile* apFile)
             unsigned int index;
             NiFormArray* paths;
         } removalInfo;
-        removalInfo.paths = DAT_011ca700->GetPathArray();
+        removalInfo.paths = pCameraPathManager->GetPathArray();
         removalInfo.index = removalInfo.paths->GetIndexOfForm(this);
         if (removalInfo.index != 0xffffffff)
         {
@@ -222,14 +222,14 @@ bool BGSCameraPath::Load(TESFile* apFile)
             break;
         }
         case 0x4d414e41: {
-            FUN_005a71d0 parentInfo;
+            TwoValues_View parentInfo;
             memset(&parentInfo, 0, 8);
             apFile->GetChunkData(&parentInfo, 8);
             if (apFile->IsEndianConversionRequired())
                 parentInfo.TwoValues_Endian();
             pParentPath = (BGSCameraPath*)parentInfo.parent;
             pPrevPath = (BGSCameraPath*)parentInfo.previous;
-            DAT_011ca700->AddCameraPath(this);
+            pCameraPathManager->AddCameraPath(this);
             break;
         }
         }
@@ -295,7 +295,7 @@ bool BGSCameraPath::InitParents()
     if (locals.parent)
         locals.paths = locals.parent->CreateChildArray();
     else
-        locals.paths = DAT_011ca700->GetPathArray();
+        locals.paths = pCameraPathManager->GetPathArray();
     if (locals.paths)
     {
         if (locals.previous)
@@ -400,20 +400,20 @@ struct BSSimpleList_shell
     bool _ref_008256d0();
 };
 
-struct FUN_00485e00_shell
+struct TESForm_View13 // src: XBOX_DEBUG_PDB 0x825965e0 (old: FUN_00485e00_shell)
 {
     void __thiscall TESForm___SaveData(int, int);
 };
 
-bool _FUN_00401500();
-void _FUN_00485990(unsigned int, void*, unsigned int);
+bool TESForm_QEndianSwapOnSave_2();
+void TESForm___AddChunkData(unsigned int, void*, unsigned int);
 void _FUN_00485910(unsigned int, unsigned int);
 
 // @fnv 0x0058ac10
-// src: XBOX_PDB 0x0058ac10
+// src: XBOX_RETAIL_PDB 0x823a3c30 (was XBOX_PDB)
 // pdb: BGSCameraPath::Save | BGSCameraPath.obj | retail, vtable slot, high
 // pdb locals: plist, ids, pprev, pshot, itempint
-void BGSCameraPath::Save_0058ac10()
+void BGSCameraPath::BGSCameraPath_Save()
 {
     BSSimpleList_shell* pShotList;
     IdentifierHistoryEntry ids;
@@ -441,20 +441,20 @@ void BGSCameraPath::Save_0058ac10()
                 ids.ipreviousID = pprev->GetFormID();
         }
 
-        if (_FUN_00401500())
-            reinterpret_cast<FUN_005a71d0*>(&ids)->TwoValues_Endian();
+        if (TESForm_QEndianSwapOnSave_2())
+            reinterpret_cast<TwoValues_View*>(&ids)->TwoValues_Endian();
 
-        _FUN_00485990(0x4d414e41, &ids, 8);
+        TESForm___AddChunkData(0x4d414e41, &ids, 8);
 
-        if (_FUN_00401500())
-            reinterpret_cast<FUN_005a71d0*>(&ids)->TwoValues_Endian();
+        if (TESForm_QEndianSwapOnSave_2())
+            reinterpret_cast<TwoValues_View*>(&ids)->TwoValues_Endian();
 
-        if (_FUN_00401500())
+        if (TESForm_QEndianSwapOnSave_2())
             reinterpret_cast<TESForm*>(&data)->TESForm::ClearData();
 
-        reinterpret_cast<FUN_00485e00_shell*>(this)->TESForm___SaveData(reinterpret_cast<int>(&data), 1);
+        reinterpret_cast<TESForm_View13*>(this)->TESForm___SaveData(reinterpret_cast<int>(&data), 1);
 
-        if (_FUN_00401500())
+        if (TESForm_QEndianSwapOnSave_2())
             reinterpret_cast<TESForm*>(&data)->TESForm::ClearData();
 
         pShotList = reinterpret_cast<BSSimpleList_shell*>(reinterpret_cast<TESForm*>(this)->TESForm::GetName());
@@ -473,7 +473,7 @@ void BGSCameraPath::Save_0058ac10()
 
 void* __cdecl __memcpy(void*, const void*, unsigned int);
 
-struct Cond_58a680
+struct TESCondition_View // src: XBOX_RETAIL_PDB 0x82480f70 (old: Cond_58a680)
 {
     void Copy(PerkEntryConditionSet* apCopy, void* apOwner);
 };
@@ -489,7 +489,7 @@ void BGSCameraPath::CopyFromForm(TESForm* apCopy)
     if (!p)
         return;
     CopyCommonData(p);
-    ((Cond_58a680*)GetConditions())->Copy(p->GetConditions(), 0);
+    ((TESCondition_View*)GetConditions())->Copy(p->GetConditions(), 0);
     __memcpy(&data, &p->data, sizeof(CameraShotData));
     BSSimpleList<BGSCameraShot*>* h = 0;
     ShotList.RemoveAll();
@@ -515,11 +515,11 @@ struct ConditionCompareStub
 
 // Compares this camera path against another form's camera path: base form, conditions, a data byte, and shot lists; returns true if any differ.
 // @fnv 0x0058a750
-// src: XBOX_PDB 0x0058a750
+// src: XBOX_RETAIL_PDB 0x823a3ac8 (was XBOX_PDB)
 // pdb: BGSCameraPath::Compare | BGSCameraPath.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist, pcomplist
-bool BGSCameraPath::Compare_0058a750(TESForm* apCompare)
+bool BGSCameraPath::BGSCameraPath_Compare(TESForm* apCompare)
 {
     BGSCameraPath* pathForm = dynamic_cast<BGSCameraPath*>(apCompare);
     if (!pathForm)
@@ -566,7 +566,7 @@ BGSCameraPath::~BGSCameraPath()
         }
         else
         {
-            NiFormArray* pArray = DAT_011ca700->GetPathArray();
+            NiFormArray* pArray = pCameraPathManager->GetPathArray();
             if (pArray)
             {
                 unsigned int uiPathIndex = pArray->GetIndexOfForm(this);
@@ -650,7 +650,7 @@ TESForm* BGSCameraPath::CreateDuplicateForm(bool abCreateEditorID, CameraPathMap
 
 struct CameraResponse
 {
-    bool __thiscall FUN_00680c30();
+    bool __thiscall TESCondition_IsTrue();
 };
 struct CameraFlag
 {
@@ -665,9 +665,9 @@ struct CameraFlag
 BGSCameraPath* BGSCameraPath::GetCameraPathToPlay(unsigned int apActionRef, unsigned int apTargetRef)
 {
     BGSCameraPath* result = 0;
-    if (!FUN_00440d80())
+    if (!TESForm_GetDeleted())
     {
-        if (FUN_00500940(apActionRef, apTargetRef)->FUN_00680c30())
+        if (FUN_00500940(apActionRef, apTargetRef)->TESCondition_IsTrue())
         {
             if (IsFlag80Set() || !FUN_00891170()->FUN_008256d0())
             {

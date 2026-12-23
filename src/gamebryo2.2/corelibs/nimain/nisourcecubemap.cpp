@@ -1,4 +1,4 @@
-extern "C" void* DAT_0109babc;
+extern "C" void* NiSourceCubeMap_vftable; // src: EXE 0x0109babc (old: DAT_0109babc)
 
 // NiNode.h and NiTexturingProperty.h currently declare incompatible NiTArray
 #include "../../../../include/BSFadeNode.h"
@@ -67,7 +67,7 @@ inline bool CreateCubeRendererData(NiRenderer* renderer, void* cube)
 
 extern "C"
 {
-    char __stdcall AttachToListener(NiStream* kStream);
+    char __stdcall NiSourceTexture_RegisterStreamables(NiStream* kStream);
 }
 
 // @fnv 0x00a60850
@@ -76,17 +76,17 @@ extern "C"
 // pdb params: kStream
 bool __stdcall NiSourceCubeMap_RegisterStreamables(NiStream& kStream)
 {
-    return AttachToListener(&kStream);
+    return NiSourceTexture_RegisterStreamables(&kStream);
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f4454;
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiSourceCubeMap_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e94 (old: g_011f4454)
 
 // @fnv 0x00a60cb0
 // src: COMMUNITY 0x00a60cb0
-GlobalObjectO2_00a7b610* __cdecl NiSourceCubeMap_GetRTTI()
+NiRTTI_View3* __cdecl NiSourceCubeMap_GetRTTI()
 {
-    return &g_011f4454;
+    return &NiSourceCubeMap_ms_RTTI;
 }
 
 // @fnv 0x00a60f30
@@ -97,7 +97,7 @@ NiSourceCubeMap* __cdecl CreateNiSourceCubeMap()
     {
         NiSourceCubeMap* n = static_cast<NiSourceCubeMap*>(p);
         n->NiSourceTexture::NiSourceTexture();
-        *(unsigned int*)(n) = (int)&DAT_0109babc;
+        *(unsigned int*)(n) = (int)&NiSourceCubeMap_vftable;
         n->m_eFace = 0;
         return n;
     }
@@ -106,8 +106,8 @@ NiSourceCubeMap* __cdecl CreateNiSourceCubeMap()
 
 // Calls FUN_00a5fae0 on pkObject, then compares four fields of this and pkObject and returns true only if all match.
 // @fnv 0x00a60880
-// src: GAMEBRYO_LIB 0x00a60880
-bool __thiscall NiSourceCubeMap::IsEqual_00a60880(NiObject* pkObject)
+// src: XBOX_RETAIL_PDB 0x82bf65c0 (was GAMEBRYO_LIB)
+bool __thiscall NiSourceCubeMap::NiSourceCubeMap_IsEqual(NiObject* pkObject)
 {
     if (NiSourceTexture_IsEqual(pkObject))
     {
@@ -155,13 +155,13 @@ bool __thiscall NiSourceCubeMap::CreateCubeOrRelease()
     return true;
 }
 
-char* __cdecl _FUN_00a7d330(char*);
+char* __cdecl NiGetViewerString_2(char*);
 
 // @fnv 0x00a61480
 void NiSourceCubeMap::AppendGlobalString(StrArr* pkStrings)
 {
     GetFileStrings(pkStrings);
-    char* psz = _FUN_00a7d330(*(char**)&g_011f4454);
+    char* psz = NiGetViewerString_2(*(char**)&NiSourceCubeMap_ms_RTTI);
     unsigned int uiSize = *(unsigned short*)((char*)pkStrings + 0xa);
     unsigned int uiCap = *(unsigned short*)((char*)pkStrings + 8);
     if (uiSize >= uiCap)
@@ -182,11 +182,11 @@ struct LegacyTextureStream
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 
 // @fnv 0x00a60ba0
-// src: XBOX_PDB 0x00a60ba0
+// src: XBOX_RETAIL_PDB 0x82bf6918 (was XBOX_PDB)
 // pdb: NiSourceCubeMap::LinkObject | NiSourceCubeMap.obj | retail, object-file run extension, low
 // pdb params: kStream
 // pdb locals: aspFaceSrcPixelDatas, ui
-void NiSourceCubeMap::LinkObject_00a60ba0(NiStream& kStream)
+void NiSourceCubeMap::NiSourceCubeMap_LinkObject(NiStream& kStream)
 {
     if (kStream.version() < 0x0A030006)
     {
@@ -237,7 +237,7 @@ inline void* operator new(unsigned int, void* p)
 }
 
 extern "C" char* DAT_0109b220;
-extern "C" unsigned char DAT_011a9594;
+extern "C" unsigned char NiSourceTexture_ms_bPreload; // src: XBOX_RETAIL_PDB 0x83043b64 (old: DAT_011a9594)
 
 // @fnv 0x00a60f60
 // pdb: NiSourceCubeMap::Create | NiSourceCubeMap.obj | debug, object-file run extension, low
@@ -270,7 +270,7 @@ NiSourceCubeMap* __cdecl CreateSpawnedCubeShell(char** ppName, NiRenderer* pOwne
     {
         pShell->m_eFace = 0;
     }
-    if (DAT_011a9594 != 0)
+    if (NiSourceTexture_ms_bPreload != 0)
     {
         pShell->LoadPixelDataFromFile();
         if (pOwner != 0 && !CreateCubeRendererData(pOwner, pShell))
@@ -405,8 +405,8 @@ inline void LoadEnum(NiStream& kStream, int& eValue)
 }
 
 // @fnv 0x00a612a0
-// src: XBOX_PDB 0x00a612a0
-void NiSourceCubeMap::LoadBinary_00a612a0(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x82bf7210 (was XBOX_PDB)
+void NiSourceCubeMap::NiSourceCubeMap_LoadBinary(NiStream& kStream)
 {
     if (kStream.version() < 0x0A030006)
     {
@@ -466,7 +466,7 @@ struct ProgramFactory_a60
     virtual void v02();
     virtual NiGPUProgram* CreateProgram(char* pcName, int iFlags, void* pvDefines);
 };
-ProgramFactory_a60* __cdecl FUN_00a76640();
+ProgramFactory_a60* __cdecl NiImageConverter_GetImageConverter();
 
 struct ShaderPass_a60
 {
@@ -495,7 +495,7 @@ void ShaderPass_a60::EnsureProgramCreated()
 {
     if (m_spShaderProgram.m_pObject == 0 && m_pcProgramName != DAT_0109b220)
     {
-        ProgramFactory_a60* pkFactory = FUN_00a76640();
+        ProgramFactory_a60* pkFactory = NiImageConverter_GetImageConverter();
         char* pcName = m_pcProgramName;
         m_spShaderProgram = pkFactory->CreateProgram(pcName, 0, m_pvDefines);
         m_pvDefines = 0;
@@ -521,7 +521,7 @@ struct CubeMapLoader
     void SetPath(void* p);
 };
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl _NiMalloc_2(unsigned int size);
 int __cdecl FUN_00ec65a6(char* dst, unsigned int n, const char* src);
 void __cdecl NiPath_Standardize(char* pcPath);
 void* __cdecl GetPathWithExtension(char* p);
@@ -550,13 +550,13 @@ void NiSourceCubeMap::LoadResources(char* apName0, char* apName1, char* apName2,
     NiRefObject* res[6];
     memset(res, 0, sizeof(res));
     char* names[6] = {apName0, apName1, apName2, apName3, apName4, apName5};
-    S00a60cc0_Mgr* mgr = (S00a60cc0_Mgr*)FUN_00a76640();
+    S00a60cc0_Mgr* mgr = (S00a60cc0_Mgr*)NiImageConverter_GetImageConverter();
     char buf[260];
     for (unsigned int idx = 0; idx < 6; idx++)
     {
         char* src = names[idx];
         unsigned int len = strlen(src) + 1;
-        char* copy = (char*)_NiMalloc_00aa1070(len);
+        char* copy = (char*)_NiMalloc_2(len);
         FUN_00ec65a6(copy, len, src);
         NiPath_Standardize(copy);
         void* tmp = GetPathWithExtension(copy);
@@ -595,15 +595,16 @@ void NiSourceCubeMap::LoadResources(char* apName0, char* apName1, char* apName2,
     S00a60cc0_ReleaseAll(res);
 }
 
-extern "C" void* DAT_0109babc;
-extern "C" void __cdecl FUN_00aa1460(void*, unsigned int);
+extern "C" void* NiSourceCubeMap_vftable; // src: EXE 0x0109babc (old: DAT_0109babc)
+extern "C" void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 extern "C" void _ReadWriteBarrier();
 
-// Releases pixels, calls FUN_00a5fca0, and calls FUN_00aa1460 with this and sizeof(NiSourceCubeMap) when flags & 1.
+// Releases pixels, calls FUN_00a5fca0, and calls NiMemObject_OperatorDelete with this and sizeof(NiSourceCubeMap) when flags & 1.
 // @fnv 0x00a61250
-void* NiSourceCubeMap::FUN_00a61250(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82bf71b8
+void* NiSourceCubeMap::ScalarDeletingDestructor(unsigned int flags)
 {
-    *(void**)this = &DAT_0109babc;
+    *(void**)this = &NiSourceCubeMap_vftable;
     _ReadWriteBarrier();
     NiRefObject* old = (NiRefObject*)m_spSrcPixelData.m_pObject;
     if (old)
@@ -614,7 +615,7 @@ void* NiSourceCubeMap::FUN_00a61250(unsigned int flags)
     }
     NiSourceTexture::~NiSourceTexture();
     if (flags & 1)
-        FUN_00aa1460(this, sizeof(NiSourceCubeMap));
+        NiMemObject_OperatorDelete(this, sizeof(NiSourceCubeMap));
     return this;
 }
 

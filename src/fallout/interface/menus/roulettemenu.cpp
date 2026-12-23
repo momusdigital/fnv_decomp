@@ -73,14 +73,14 @@ void RouletteMenu::SetTile(int aiIndex, Tile* tile)
 namespace fnv_007b8f70 {
 extern "C" void __cdecl _Deallocate(void*);
 
-// Calls FUN_007b9020, then deallocates this if flags has bit 1 set, and returns this.
+// Calls RouletteMenu_Destructor, then deallocates this if flags has bit 1 set, and returns this.
 }
 
 // @fnv 0x007b8f70
 // pdb: RouletteMenu::`scalar deleting destructor' | RouletteMenu.obj | retail, vtable slot, high
 void* __thiscall RouletteMenu::Destroy(unsigned int flags)
 {
-    this->FUN_007b9020();
+    this->RouletteMenu_Destructor();
     if (flags & 1)
         fnv_007b8f70::_Deallocate(this);
     return this;
@@ -150,17 +150,18 @@ struct B006815c0
 {
     B006815c0();
 };
-struct FUN_007b8fa0
+struct RouletteMenu_BetTileInfo_View // src: XBOX_DEBUG_PDB 0x82a9fef8 (old: FUN_007b8fa0)
 {
     SL s;
     unsigned char layoutPadding[0x10 - sizeof(SL)];
     B006815c0 b;
-    FUN_007b8fa0();
+    RouletteMenu_BetTileInfo_View();
 };
 // Initializes the object's SL member and B006815c0 member by running their default constructors.
 // @fnv 0x007b8fa0
+// src: XBOX_DEBUG_PDB 0x82a9fef8
 // pdb: RouletteMenu::BetTileInfo::BetTileInfo | RouletteMenu.obj | debug, object-file run extension, low
-FUN_007b8fa0::FUN_007b8fa0()
+RouletteMenu_BetTileInfo_View::RouletteMenu_BetTileInfo_View()
 {}
 
 struct ListX
@@ -206,33 +207,33 @@ struct Proc_S
     void* GetNext();
 };
 
-Proc_S* __cdecl _FUN_004b7210();
-extern RouletteMenu* DAT_011da878;
+Proc_S* __cdecl InterfaceManager_Instance();
+extern RouletteMenu* RouletteMenu_pMe; // src: XBOX_RETAIL_PDB 0x830732e4 (old: DAT_011da878)
 
-// If DAT_011da878 is set, sets tile 0xFA9 on the next tile set and writes 5 at offset 0x28 of DAT_011da878.
+// If RouletteMenu_pMe is set, sets tile 0xFA9 on the next tile set and writes 5 at offset 0x28 of RouletteMenu_pMe.
 // @fnv 0x007b9480
 // src: XBOX_RETAIL_PDB 0x007b9480
 // pdb: RouletteMenu::Close | RouletteMenu.obj | retail, call graph (shared callers), high
 void RouletteMenu_Close()
 {
-    if (DAT_011da878)
+    if (RouletteMenu_pMe)
     {
-        reinterpret_cast<Tile*>(_FUN_004b7210()->GetNext())->Set(0xFA9, 255.0f, true);
-        *reinterpret_cast<int*>(reinterpret_cast<char*>(DAT_011da878) + 0x28) = 5;
+        reinterpret_cast<Tile*>(InterfaceManager_Instance()->GetNext())->Set(0xFA9, 255.0f, true);
+        *reinterpret_cast<int*>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x28) = 5;
     }
 }
 
 namespace fnv_007bed30 {
-extern float const g_011e0218_arg1;
+extern float const fHealthBarWidth_arg1;
 
 struct Proc_S
 {
     void* GetNext(void);
 };
 
-Proc_S* __cdecl _FUN_004b7210();
+Proc_S* __cdecl InterfaceManager_Instance();
 
-// Calls GetNext on the result of _FUN_004b7210 and sets tile 4009 to g_011e0218_arg1 with true.
+// Calls GetNext on the result of InterfaceManager_Instance and sets tile 4009 to fHealthBarWidth_arg1 with true.
 }
 
 // @fnv 0x007bed30
@@ -240,10 +241,10 @@ Proc_S* __cdecl _FUN_004b7210();
 // pdb params: aiID, apTarget
 void RouletteMenu::SetTileValue(int, Tile*)
 {
-    using fnv_007bed30::g_011e0218_arg1;
+    using fnv_007bed30::fHealthBarWidth_arg1;
     using fnv_007bed30::Proc_S;
-    using fnv_007bed30::_FUN_004b7210;
-    ((Tile*)_FUN_004b7210()->GetNext())->Set(4009, g_011e0218_arg1, true);
+    using fnv_007bed30::InterfaceManager_Instance;
+    ((Tile*)InterfaceManager_Instance()->GetNext())->Set(4009, fHealthBarWidth_arg1, true);
 }
 
 
@@ -254,7 +255,7 @@ struct SceneObjectLookup
 
 extern double const DAT_01023128;
 extern double DAT_01076360;
-extern char DAT_011a9448;
+extern char NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 
 // @fnv 0x007bf570
 // src: XBOX_RETAIL_PDB 0x007bf570
@@ -292,7 +293,7 @@ void RouletteMenu::ShiftWheelTexture(int aiResult)
     facerotation = index * degreesperface;
     radianrotation = facerotation * DAT_01023128;
 
-    *reinterpret_cast<NiMatrix3*>(rotation) = *reinterpret_cast<const NiMatrix3*>(&DAT_011a9448);
+    *reinterpret_cast<NiMatrix3*>(rotation) = *reinterpret_cast<const NiMatrix3*>(&NiMatrix3_IDENTITY);
     reinterpret_cast<NiMatrix3*>(rotation)->MakeZRotation(static_cast<float>(radianrotation));
 
     pWheelObject = SceneObjectLookup::GetObjectByName(m_pRouletteWheel, "Roulette_Wheel:2");
@@ -302,7 +303,7 @@ void RouletteMenu::ShiftWheelTexture(int aiResult)
 }
 
 extern double DAT_01070e78;
-extern GO g_011da8a0;
+extern GO RouletteMenu_spModel; // src: XBOX_RETAIL_PDB 0x83073308 (old: g_011da8a0)
 
 // @fnv 0x007bf840
 // src: XBOX_PDB 0x007bf840
@@ -344,18 +345,18 @@ void RouletteMenu::SetBetChip()
     reinterpret_cast<NiAVObject*>(
         *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x3f14 +
                                   *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x3fe0) * 4))
-        ->NiAVObject_SetTranslate_004bc1f0(loc[0], loc[1], static_cast<float>(level * DAT_01070e78));
+        ->NiAVObject_SetTranslate_3(loc[0], loc[1], static_cast<float>(level * DAT_01070e78));
 
     reinterpret_cast<NiAVObject*>(
         *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x3f3c +
                                   *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x3fe0) * 4))
-        ->NiAVObject_SetTranslate_004bc1f0(loc[0], loc[1], 0.0f);
+        ->NiAVObject_SetTranslate_3(loc[0], loc[1], 0.0f);
 
     NiUpdateData update1(0.0f, false, false);
-    reinterpret_cast<NiNode*>(g_011da8a0.operator unsigned int())->Update(static_cast<const NiUpdateData&>(update1));
+    reinterpret_cast<NiNode*>(RouletteMenu_spModel.operator unsigned int())->Update(static_cast<const NiUpdateData&>(update1));
 }
 
-extern int DAT_011da86c;
+extern int RouletteMenu_iUT_X; // src: XBOX_RETAIL_PDB 0x830732d8 (old: DAT_011da86c)
 
 struct BSSimpleListTESRaceSize
 {
@@ -381,32 +382,32 @@ void RouletteMenu::HandleRouletteInput(int aiID, Tile* apTarget)
             int selected = GetBetIndex();
             if (selected < 159 && unk3fec < unk4000 && SetBet(selected))
             {
-                ((Tile*)DAT_011da878->m_pBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-                ((Tile*)DAT_011da878->m_pBetTile)->Set(DAT_011da86c, unk3fec);
+                ((Tile*)RouletteMenu_pMe->m_pBetTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+                ((Tile*)RouletteMenu_pMe->m_pBetTile)->Set(RouletteMenu_iUT_X, unk3fec);
                 if (unk3fec + unk3fe8 >= unk4000)
                 {
                     unk3fe8 = unk4000 - unk3fec;
-                    ((Tile*)DAT_011da878->m_pMaxBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-                    ((Tile*)DAT_011da878->m_pMaxBetTile)->Set(DAT_011da86c, unk3fe8);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(3, 128.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 128.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 128.0f);
+                    ((Tile*)RouletteMenu_pMe->m_pMaxBetTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+                    ((Tile*)RouletteMenu_pMe->m_pMaxBetTile)->Set(RouletteMenu_iUT_X, unk3fe8);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(3, 128.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 128.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 128.0f);
                 }
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(4, 255.0f);
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(5, 255.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(4, 255.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(5, 255.0f);
                 if (unk3fe8 == 0)
                 {
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(3, 128.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 128.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(3, 128.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 128.0f);
                 }
                 if (unk3fe4 == 10)
                 {
                     unk3fe8 = 0;
-                    ((Tile*)DAT_011da878->m_pMaxBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-                    ((Tile*)DAT_011da878->m_pMaxBetTile)->Set(DAT_011da86c, unk3fe8);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(3, 128.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 128.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 128.0f);
+                    ((Tile*)RouletteMenu_pMe->m_pMaxBetTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+                    ((Tile*)RouletteMenu_pMe->m_pMaxBetTile)->Set(RouletteMenu_iUT_X, unk3fe8);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(3, 128.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 128.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 128.0f);
                 }
             }
             break;
@@ -416,23 +417,23 @@ void RouletteMenu::HandleRouletteInput(int aiID, Tile* apTarget)
             if (selected2 < 159 && RemoveBet(selected2))
             {
                 static_cast<RouletteAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID("GAMERouletteDecreaseBet", 0x121).Play(false);
-                ((Tile*)DAT_011da878->m_pBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-                ((Tile*)DAT_011da878->m_pBetTile)->Set(DAT_011da86c, unk3fec);
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 255.0f);
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(3, 255.0f);
+                ((Tile*)RouletteMenu_pMe->m_pBetTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+                ((Tile*)RouletteMenu_pMe->m_pBetTile)->Set(RouletteMenu_iUT_X, unk3fec);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 255.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(3, 255.0f);
                 if (unk3e78->GetSize() == 0)
                 {
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(5, 128.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(4, 128.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(5, 128.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(4, 128.0f);
                 }
                 if (unk3fe4 == 9)
                 {
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(5, 255.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(4, 255.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(3, 255.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 255.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 255.0f);
-                    ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(8, 255.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(5, 255.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(4, 255.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(3, 255.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 255.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 255.0f);
+                    ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(8, 255.0f);
                 }
             }
             break;
@@ -441,12 +442,12 @@ void RouletteMenu::HandleRouletteInput(int aiID, Tile* apTarget)
             if (unk3e78 && !unk3e78->IsEmpty())
             {
                 SpinWheel();
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(5, 128.0f);
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(4, 128.0f);
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(3, 128.0f);
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 128.0f);
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 128.0f);
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(8, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(5, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(4, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(3, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(8, 128.0f);
                 unk0028 = 1;
                 FUN_004d5c60(40);
             }
@@ -463,23 +464,23 @@ void RouletteMenu::HandleRouletteInput(int aiID, Tile* apTarget)
                 unk3fe8 += 25;
             else
                 unk3fe8 += 100;
-            ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 255.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 255.0f);
             if (unk3fe8 + unk3fec >= unk3ff0)
             {
                 unk3fe8 = unk3ff0 - unk3fec;
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 128.0f);
             }
             if (unk3fec + unk3fe8 >= unk4000)
             {
                 unk3fe8 = unk4000 - unk3fec;
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 128.0f);
             }
             if (unk3fe4 != 10)
                 SetBetChip();
             if (oldBet != unk3fe8)
                 static_cast<RouletteAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID("GAMERouletteValidBet", 0x121).Play(false);
-            ((Tile*)DAT_011da878->m_pMaxBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-            ((Tile*)DAT_011da878->m_pMaxBetTile)->Set(DAT_011da86c, unk3fe8);
+            ((Tile*)RouletteMenu_pMe->m_pMaxBetTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+            ((Tile*)RouletteMenu_pMe->m_pMaxBetTile)->Set(RouletteMenu_iUT_X, unk3fe8);
             break;
         }
         case 7: {
@@ -494,23 +495,23 @@ void RouletteMenu::HandleRouletteInput(int aiID, Tile* apTarget)
                 unk3fe8 = unk3fe8 % 25 ? (unk3fe8 / 25) * 25 : unk3fe8 - 25;
             else
                 unk3fe8 = unk3fe8 % 100 ? (unk3fe8 / 100) * 100 : unk3fe8 - 100;
-            ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 255.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 255.0f);
             if (unk3fe8 <= unk3ffc && unk3ffc + unk3fec < unk4000)
             {
                 unk3fe8 = unk3ffc;
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 128.0f);
             }
             if (unk3fe8 <= 0)
             {
                 unk3fe8 = 0;
-                ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 128.0f);
+                ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 128.0f);
             }
             if (unk3fe4 != 10)
                 SetBetChip();
             if (oldBet2 != unk3fe8)
                 static_cast<RouletteAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID("GAMERouletteValidBet", 0x121).Play(false);
-            ((Tile*)DAT_011da878->m_pMaxBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-            ((Tile*)DAT_011da878->m_pMaxBetTile)->Set(DAT_011da86c, unk3fe8);
+            ((Tile*)RouletteMenu_pMe->m_pMaxBetTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+            ((Tile*)RouletteMenu_pMe->m_pMaxBetTile)->Set(RouletteMenu_iUT_X, unk3fe8);
             break;
         }
         }
@@ -531,7 +532,7 @@ struct FUN_007b52d0_shell
     void* DereferenceIfNotNull(void* a);
 };
 
-// Walks the object chain at DAT_011da878 slot aiId, calling FUN_00a012d0 on each node produced by AddEight with afValue.
+// Walks the object chain at RouletteMenu_pMe slot aiId, calling FUN_00a012d0 on each node produced by AddEight with afValue.
 // @fnv 0x007bf710
 // src: XBOX_RETAIL_PDB 0x007bf710
 // pdb: RouletteMenu::SetTileTextAlpha | RouletteMenu.obj | retail, call graph, high
@@ -539,8 +540,8 @@ struct FUN_007b52d0_shell
 // pdb locals: iter, pTileList
 void RouletteMenu::SetTileTextAlpha(int TI, float alpha)
 {
-    void* pObj = ((NiObjPtr*)(*(char**)((char*)DAT_011da878 + 0x2c + TI * 4) + 4))->Modelloader_GetReferencedThis();
-    char* pCur = *(char**)((char*)DAT_011da878 + 0x2c + TI * 4) + 4;
+    void* pObj = ((NiObjPtr*)(*(char**)((char*)RouletteMenu_pMe + 0x2c + TI * 4) + 4))->Modelloader_GetReferencedThis();
+    char* pCur = *(char**)((char*)RouletteMenu_pMe + 0x2c + TI * 4) + 4;
     while (pObj != 0 && pCur != 0 && *((FUN_0073ac90_shell*)pCur)->NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead() != 0)
     {
         (reinterpret_cast<Tile*>(*((FUN_006317a0_shell*)pCur)->AddEight(pObj, 0xfa9, alpha, 1))->*
@@ -551,7 +552,7 @@ void RouletteMenu::SetTileTextAlpha(int TI, float alpha)
 
 extern float DAT_0102caf8;
 
-struct S_007bf7a0_Val
+struct NiUpdateData_View13 // src: XBOX_DEBUG_PDB 0x824fe278 (old: S_007bf7a0_Val)
 {
     float f;
     char a;
@@ -559,13 +560,13 @@ struct S_007bf7a0_Val
     char c;
     char d;
     char e;
-    S_007bf7a0_Val(float f, char a, char b);
+    NiUpdateData_View13(float f, char a, char b);
 };
 struct S_007bf7a0_Inner
 {
-    void NiAVObject_Update(S_007bf7a0_Val* v);
+    void NiAVObject_Update(NiUpdateData_View13* v);
 };
-extern NiObjPtr DAT_011da8a0;
+extern NiObjPtr RouletteMenu_spModel_View; // src: XBOX_RETAIL_PDB 0x83073308 (old: DAT_011da8a0)
 // @fnv 0x007bf7a0
 // src: XBOX_PDB 0x007bf7a0
 // pdb: RouletteMenu::ResetBetChips | RouletteMenu.obj | retail, upstream name already matches, high
@@ -574,15 +575,15 @@ void RouletteMenu::ResetBetChips()
 {
     for (int i = 0; i < 10; i++)
     {
-        tilesA[i]->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, DAT_0102caf8);
-        tilesB[i]->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, DAT_0102caf8);
+        tilesA[i]->NiAVObject_SetTranslate_3(0.0f, 0.0f, DAT_0102caf8);
+        tilesB[i]->NiAVObject_SetTranslate_3(0.0f, 0.0f, DAT_0102caf8);
     }
-    S_007bf7a0_Val v(0.0f, 0, 0);
-    reinterpret_cast<S_007bf7a0_Inner*>(DAT_011da8a0.Modelloader_GetReferencedThis())->NiAVObject_Update(&v);
+    NiUpdateData_View13 v(0.0f, 0, 0);
+    reinterpret_cast<S_007bf7a0_Inner*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())->NiAVObject_Update(&v);
 }
 
 
-extern Setting g_011d3e08;
+extern Setting sEarningsText; // src: XBOX_RETAIL_PDB 0x8301c758 (old: g_011d3e08)
 
 struct NamedForm
 {
@@ -620,12 +621,12 @@ void RouletteMenu::UpdateEarningsString()
 {
     char acText[0x104];
     int iLabelLength;
-    BSsprintf(acText, 0x104, "%s %s%i", DAT_011da880->fullName.GetFullName(), g_011d3e08.String(),
+    BSsprintf(acText, 0x104, "%s %s%i", DAT_011da880->fullName.GetFullName(), sEarningsText.String(),
                  DAT_011da87c->iAmount);
     iLabelLength = BSStringLength(acText);
     if (iLabelLength < 0x17)
     {
-        BSsprintf(acText, 0x104, kNameFormat, DAT_011da880->fullName.GetFullName(), g_011d3e08.String());
+        BSsprintf(acText, 0x104, kNameFormat, DAT_011da880->fullName.GetFullName(), sEarningsText.String());
         for (int i = 0; i < 0x17 - iLabelLength; i++)
         {
             acText[iLabelLength - 1 + i] = ' ';
@@ -663,7 +664,7 @@ struct Player
 };
 struct Scene
 {
-    void DetachAllChildren_00572160();
+    void NiNode_DetachAllChildren();
 };
 struct Pointer
 {
@@ -735,7 +736,7 @@ struct Renderer
     virtual void Detach(Scene*);
     void RemoveAllLights();
 };
-Renderer* FUN_00450b80(int);
+Renderer* BSShaderManager_GetShadowSceneNode(int);
 struct Animation
 {
     bool FUN_008256d0();
@@ -775,18 +776,18 @@ struct Entry
     unsigned int unk60;
     ~Entry();
 };
-extern Player* DAT_011dea3c;
+extern Player* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern MenuRef* DAT_011da880;
-extern Cache* DAT_011c3b3c;
-extern Pointer DAT_011da8d0, DAT_011da8a0;
+extern Cache* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
+extern Pointer RouletteMenu_sp3DCamera_View, RouletteMenu_spModel_View; // src: XBOX_RETAIL_PDB 0x83073330 (confidence: medium) (old: DAT_011da8d0)
 extern void* DAT_011da87c;
-extern void* DAT_011da878;
+extern void* RouletteMenu_pMe; // src: XBOX_RETAIL_PDB 0x830732e4 (old: DAT_011da878)
 extern const char DAT_01075ff8[], DAT_01075fc4[], DAT_01070944[];
-void FUN_00406d30(char*, unsigned int, const char*);
+void BSstrcpy(char*, unsigned int, const char*);
 unsigned int BSstrlen(const char*);
 // The shared RouletteMenu lacks the nontrivial slot-array and pointer members
 // needed for this destructor's compiler-generated cleanup and exception states.
-struct FUN_007b9020 : Base
+struct RouletteMenu_View2 : Base // src: XBOX_RETAIL_PDB 0x8257c700 (old: FUN_007b9020)
 {
     unsigned int unk4;
     unsigned int unk8;
@@ -861,23 +862,24 @@ struct FUN_007b9020 : Base
     Pointer pointer;
     Scene* group;
     Scene* markers[3];
-    virtual ~FUN_007b9020();
+    virtual ~RouletteMenu_View2();
 };
 
 // Releases menu cache entries, detaches the renderer, clears scene pointers and deletes the animation object.
 // @fnv 0x007b9020
+// src: XBOX_RETAIL_PDB 0x8257c700
 // pdb: RouletteMenu::~RouletteMenu | RouletteMenu.obj | retail, string-set bridge, high
 // pdb locals: shadowname, tempstr, j, i
-FUN_007b9020::~FUN_007b9020()
+RouletteMenu_View2::~RouletteMenu_View2()
 {
-    DAT_011dea3c->SetLastAntiCheatTime();
-    DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_011da880->TESCasino_GetModel(9)->Path());
-    DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_01075ff8);
-    DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_01075fc4);
-    DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_011da880->TESCasino_GetModel(6)->Path());
+    crt_pPlayer->SetLastAntiCheatTime();
+    pModelLoader->ModelLoader_ReleaseFile(DAT_011da880->TESCasino_GetModel(9)->Path());
+    pModelLoader->ModelLoader_ReleaseFile(DAT_01075ff8);
+    pModelLoader->ModelLoader_ReleaseFile(DAT_01075fc4);
+    pModelLoader->ModelLoader_ReleaseFile(DAT_011da880->TESCasino_GetModel(6)->Path());
     char* extension = 0;
     char path[260];
-    FUN_00406d30(path, 260, DAT_011da880->TESCasino_GetModel(6)->Path());
+    BSstrcpy(path, 260, DAT_011da880->TESCasino_GetModel(6)->Path());
     for (unsigned int index = 0; index < BSstrlen(path); index++)
     {
         if (path[index] == '.')
@@ -888,18 +890,18 @@ FUN_007b9020::~FUN_007b9020()
     }
     if (extension)
     {
-        FUN_00406d30(extension, 15, DAT_01070944);
-        DAT_011c3b3c->ModelLoader_ReleaseFile(path);
+        BSstrcpy(extension, 15, DAT_01070944);
+        pModelLoader->ModelLoader_ReleaseFile(path);
     }
-    DAT_011da8d0.FUN_0066b0d0(0);
-    FUN_00450b80(1)->Detach(DAT_011da8a0.Modelloader_GetReferencedThis());
-    FUN_00450b80(1)->RemoveAllLights();
-    DAT_011da8a0.Modelloader_GetReferencedThis()->DetachAllChildren_00572160();
-    DAT_011da8a0.FUN_0066b0d0(0);
+    RouletteMenu_sp3DCamera_View.FUN_0066b0d0(0);
+    BSShaderManager_GetShadowSceneNode(1)->Detach(RouletteMenu_spModel_View.Modelloader_GetReferencedThis());
+    BSShaderManager_GetShadowSceneNode(1)->RemoveAllLights();
+    RouletteMenu_spModel_View.Modelloader_GetReferencedThis()->NiNode_DetachAllChildren();
+    RouletteMenu_spModel_View.FUN_0066b0d0(0);
     table = 0;
     wheel = 0;
     ball = 0;
-    DAT_011da8d0.FUN_0066b0d0(0);
+    RouletteMenu_sp3DCamera_View.FUN_0066b0d0(0);
     camera = 0;
     light = 0;
     target = 0;
@@ -920,7 +922,7 @@ FUN_007b9020::~FUN_007b9020()
     animation = 0;
     DAT_011da87c = 0;
     DAT_011da880 = 0;
-    DAT_011da878 = 0;
+    RouletteMenu_pMe = 0;
 }
 }
 
@@ -942,10 +944,10 @@ extern ModelLoader* g_modelLoader;
 struct Controller
 {
     void* NiControllerManager_GetSequenceByName(const NiFixedString&);
-    void FUN_0048fef0(float);
+    void NiControllerManager_DeactivateAll(float);
 };
 struct NiRTTI;
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 #include "../../../../include/NiMemObject.h"
 struct Scene : NiMemObject
 {
@@ -1005,9 +1007,9 @@ struct Scene : NiMemObject
     virtual void unused53();
     virtual void unused54();
     virtual void Attach(Scene*, bool);
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
-    void FUN_00450f90(bool);
-    Scene* FUN_00a5d680();
+    void NiAVObject_SetTranslate_3(float, float, float);
+    void NiAVObject_SetAppCulled(bool);
+    Scene* NiObject_Clone_2();
     void NiAVObject_Update(const NiUpdateData&);
     Controller* NiObjectNET_GetController(const NiRTTI*);
     Bound* NiAVObject_GetWorldBound();
@@ -1026,10 +1028,10 @@ struct SceneHolder
     SceneHolder& operator=(Scene*);
     Scene* Modelloader_GetReferencedThis();
 };
-extern SceneHolder g_011da8d0;
+extern SceneHolder RouletteMenu_sp3DCamera; // src: XBOX_RETAIL_PDB 0x83073330 (confidence: medium) (old: g_011da8d0)
 
 Scene* __cdecl BSUtilities_GetObjectByName(Scene*, const char*);
-Scene* __cdecl FUN_00450b80(int);
+Scene* __cdecl BSShaderManager_GetShadowSceneNode(int);
 void __cdecl NiTimeController_StartAnimations(Scene*);
 namespace RouletteStrings { int __cdecl strcpy_s(char*, unsigned int, const char*); }
 // @fnv 0x007b94c0
@@ -1044,11 +1046,11 @@ void RouletteMenu::Prepare3DElements()
     reinterpret_cast<Scene*&>(m_iNode) = g_modelLoader->LoadFile("Meshes\\terminals\\NV_Roulette\\NV_Roulette-Bet.NIF", 0, true, false, false, false);
     reinterpret_cast<Scene*&>(tilesA[0]) =
         g_modelLoader->LoadFile(((PathOwner*)DAT_011da880)->TESCasino_GetModel(6)->Path(), 0, true, false, false, false);
-    reinterpret_cast<Scene*&>(m_pTableNode)->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, 0.1f);
-    reinterpret_cast<Scene*&>(m_iNode)->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, 0.1f);
+    reinterpret_cast<Scene*&>(m_pTableNode)->NiAVObject_SetTranslate_3(0.0f, 0.0f, 0.1f);
+    reinterpret_cast<Scene*&>(m_iNode)->NiAVObject_SetTranslate_3(0.0f, 0.0f, 0.1f);
     reinterpret_cast<Scene*&>(m_pValidMarker) = BSUtilities_GetObjectByName(reinterpret_cast<Scene*&>(m_iNode), "Bet_Selector:0");
     reinterpret_cast<Scene*&>(m_pInvalidMarker) = BSUtilities_GetObjectByName(reinterpret_cast<Scene*&>(m_iNode), "Bet_Invalid:0");
-    reinterpret_cast<Scene*&>(m_pInvalidMarker)->FUN_00450f90(true);
+    reinterpret_cast<Scene*&>(m_pInvalidMarker)->NiAVObject_SetAppCulled(true);
     char* dot = 0;
     char path[260];
     RouletteStrings::strcpy_s(path, 260, ((PathOwner*)DAT_011da880)->TESCasino_GetModel(6)->Path());
@@ -1067,48 +1069,48 @@ void RouletteMenu::Prepare3DElements()
     }
     for (int j = 1; j < 10; j++)
     {
-        reinterpret_cast<Scene*&>(tilesA[j]) = reinterpret_cast<Scene*&>(tilesA[0])->FUN_00a5d680();
-        reinterpret_cast<Scene*&>(tilesB[j]) = reinterpret_cast<Scene*&>(tilesB[0])->FUN_00a5d680();
+        reinterpret_cast<Scene*&>(tilesA[j]) = reinterpret_cast<Scene*&>(tilesA[0])->NiObject_Clone_2();
+        reinterpret_cast<Scene*&>(tilesB[j]) = reinterpret_cast<Scene*&>(tilesB[0])->NiObject_Clone_2();
     }
     Scene* object = reinterpret_cast<Scene*&>(m_pRouletteWheel);
-    g_011da8d0 = BSUtilities_GetObjectByName(object, "object4");
-    (*(SceneHolder*)&g_011da8a0) = new RouletteSceneNode(0);
-    (*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(m_pRouletteWheel), true);
-    (*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(m_pTableNode), true);
-    (*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(m_iNode), true);
+    RouletteMenu_sp3DCamera = BSUtilities_GetObjectByName(object, "object4");
+    (*(SceneHolder*)&RouletteMenu_spModel) = new RouletteSceneNode(0);
+    (*(SceneHolder*)&RouletteMenu_spModel).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(m_pRouletteWheel), true);
+    (*(SceneHolder*)&RouletteMenu_spModel).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(m_pTableNode), true);
+    (*(SceneHolder*)&RouletteMenu_spModel).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(m_iNode), true);
     for (int k = 0; k < 10; k++)
-        (*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(tilesA[k]), true);
+        (*(SceneHolder*)&RouletteMenu_spModel).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(tilesA[k]), true);
     for (int l = 0; l < 10; l++)
-        (*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(tilesB[l]), true);
+        (*(SceneHolder*)&RouletteMenu_spModel).Modelloader_GetReferencedThis()->Attach(reinterpret_cast<Scene*&>(tilesB[l]), true);
     m_iChipNode = 3;
     ResetBetChips();
     SetBetChip();
     NiUpdateData found(0.0f, false, false);
-    (*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis()->NiAVObject_Update(found);
-    Controller* update = reinterpret_cast<Scene*&>(m_pRouletteWheel)->NiObjectNET_GetController(&DAT_011f36ac);
+    (*(SceneHolder*)&RouletteMenu_spModel).Modelloader_GetReferencedThis()->NiAVObject_Update(found);
+    Controller* update = reinterpret_cast<Scene*&>(m_pRouletteWheel)->NiObjectNET_GetController(&NiControllerManager_ms_RTTI);
     if (update)
     {
         reinterpret_cast<Controller*&>(m_pAnimCtrl) = update;
         spin1 = reinterpret_cast<Controller*&>(m_pAnimCtrl)->NiControllerManager_GetSequenceByName(NiFixedString("Spin_1"));
         spin2 = reinterpret_cast<Controller*&>(m_pAnimCtrl)->NiControllerManager_GetSequenceByName(NiFixedString("Spin_2"));
         spin3 = reinterpret_cast<Controller*&>(m_pAnimCtrl)->NiControllerManager_GetSequenceByName(NiFixedString("Spin_3"));
-        reinterpret_cast<Controller*&>(m_pAnimCtrl)->FUN_0048fef0(0.0f);
+        reinterpret_cast<Controller*&>(m_pAnimCtrl)->NiControllerManager_DeactivateAll(0.0f);
         NiTimeController_StartAnimations(reinterpret_cast<Scene*&>(m_pRouletteWheel));
     }
-    if (!g_011da8d0.Modelloader_GetReferencedThis())
-        g_011da8d0 = reinterpret_cast<Scene*>(BlackJackMenu_SetupCamera());
-    FUN_00450b80(1)->Attach((*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis(), true);
-    float radius = (*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis()->NiAVObject_GetWorldBound()->FUN_0084d030() * 4.0;
-    FUN_00450b80(1)->FUN_00b5ca70((*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis(), radius);
+    if (!RouletteMenu_sp3DCamera.Modelloader_GetReferencedThis())
+        RouletteMenu_sp3DCamera = reinterpret_cast<Scene*>(BlackJackMenu_SetupCamera());
+    BSShaderManager_GetShadowSceneNode(1)->Attach((*(SceneHolder*)&RouletteMenu_spModel).Modelloader_GetReferencedThis(), true);
+    float radius = (*(SceneHolder*)&RouletteMenu_spModel).Modelloader_GetReferencedThis()->NiAVObject_GetWorldBound()->FUN_0084d030() * 4.0;
+    BSShaderManager_GetShadowSceneNode(1)->FUN_00b5ca70((*(SceneHolder*)&RouletteMenu_spModel).Modelloader_GetReferencedThis(), radius);
     PrepareBetTiles();
 }
 
 namespace fnv_007bbcf0 {
-struct S148c0
+struct NiRenderer_View // src: XBOX_DEBUG_PDB 0x825c2108 (old: S148c0)
 {
     void RendererClearBufferHook(int, int);
 };
-S148c0* NiXenonRenderer_GetRenderer();
+NiRenderer_View* NiXenonRenderer_GetRenderer();
 struct Scene
 {
     void BSCullingProcess_PushCullMode(int);
@@ -1118,7 +1120,7 @@ struct Scene
 struct Owner
 {
     Scene* FUN_008d80e0();
-    void* FUN_006629f0();
+    void* BSFaceGenNiNode_GetAnimationData();
 };
 Owner* Main_GetWorldSceneGraph();
 struct Holder
@@ -1129,8 +1131,8 @@ struct Holder
     void* Modelloader_GetReferencedThis();
     void FUN_0066b0d0(void*);
 };
-extern Holder g_011da8d0;
-extern const float g_011db5ec_arg1;
+extern Holder RouletteMenu_sp3DCamera; // src: XBOX_RETAIL_PDB 0x83073330 (confidence: medium) (old: g_011da8d0)
+extern const float fRenderedTerminalFOV_arg1;
 void UpdateCameraFrustum(void*, float);
 // Exe 0x007bbcf0: unit-local Interface view; declarations and layout are preserved.
 struct RoulettemenuInterfaceView
@@ -1138,9 +1140,9 @@ struct RoulettemenuInterfaceView
     void* RaceSexMenu_GetProjectorFile();
 };
 RoulettemenuInterfaceView* InterfaceManager_GetSingleton();
-void* FUN_00450b80(int);
+void* BSShaderManager_GetShadowSceneNode(int);
 void BSShaderUtil_AccumulateScene(void*, void*, Scene*);
-void FUN_00b6c0d0(void*, void*, int);
+void BSShaderUtil_RenderScene(void*, void*, int);
 // @fnv 0x007bbcf0
 // src: COMMUNITY 0x007bbcf0
 void RouletteMenu_DrawScene()
@@ -1149,33 +1151,33 @@ void RouletteMenu_DrawScene()
     Owner* pOwner = Main_GetWorldSceneGraph();
     Scene* scene = pOwner->FUN_008d80e0();
     scene->BSCullingProcess_PushCullMode(1);
-    void* owner = g_011da8d0.Modelloader_GetReferencedThis();
-    UpdateCameraFrustum(owner, g_011db5ec_arg1);
+    void* owner = RouletteMenu_sp3DCamera.Modelloader_GetReferencedThis();
+    UpdateCameraFrustum(owner, fRenderedTerminalFOV_arg1);
     Holder node(InterfaceManager_GetSingleton()->RaceSexMenu_GetProjectorFile());
     scene->BSCullingProcess_SetAccumulator(node.Modelloader_GetReferencedThis());
-    void* existing = owner ? owner : pOwner->FUN_006629f0();
-    BSShaderUtil_AccumulateScene(existing, FUN_00450b80(1), scene);
-    FUN_00b6c0d0(existing, node.Modelloader_GetReferencedThis(), 0);
+    void* existing = owner ? owner : pOwner->BSFaceGenNiNode_GetAnimationData();
+    BSShaderUtil_AccumulateScene(existing, BSShaderManager_GetShadowSceneNode(1), scene);
+    BSShaderUtil_RenderScene(existing, node.Modelloader_GetReferencedThis(), 0);
     scene->BSCullingProcess_SetAccumulator(0);
     node.FUN_0066b0d0(0);
     scene->BSCullingProcess_PopCullMode();
 }
 }  // namespace fnv_007bbcf0
 
-struct FUN_00733f50
+struct CasinoData_View // src: XBOX_DEBUG_PDB 0x829f5ad0 (old: FUN_00733f50)
 {
     int formID;
     int amount;
     int unk08;
-    FUN_00733f50();
+    CasinoData_View();
 };
 struct BetList
 {
     RouletteBetStandIn** FUN_006815c0();
     BetList* FUN_00726070();
     bool FUN_008256d0();
-    void FUN_00726c60(FUN_00733f50*&);
-    void FUN_005ae3d0(FUN_00733f50*&);
+    void FUN_00726c60(CasinoData_View*&);
+    void FUN_005ae3d0(CasinoData_View*&);
 };
 
 struct PlayerForRoulette
@@ -1225,9 +1227,9 @@ struct PlayerForRoulette
     BetList* PlayerCharacter_GetCasinoDataList();
     bool IsCasinoAntiCheat();
     int GetAntiCheatTimeRemaining();
-    int FUN_00575610(void*);
+    int TESObjectREFR_GetInventoryObjectCount(void*);
 };
-extern PlayerForRoulette* DAT_011dea3c;
+extern PlayerForRoulette* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 // pdb: structure CasinoData, size 0xc (here 0x2c), 3 members
 struct CasinoData
 {
@@ -1245,7 +1247,7 @@ struct CasinoData
 };
 struct CasinoForRoulette
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int TESForm_GetFormID();
     CasinoData* TESCasino_GetData();
     void* TESCasino_GetChipType();
 };
@@ -1350,15 +1352,15 @@ struct InterfaceRoulette
 {
     Tile* CombatController_GetCombatState(const char*);
 };
-extern Setting g_011d2274, g_011d2d24, g_011d3abc, g_011d2424, g_011d3594, g_011d3804, g_011d3168, g_011d3300,
-    g_011d41e0, g_011d2c1c, g_011d2820, g_011d3354, g_011d487c, g_011d33fc;
+extern Setting sAntiCheatTimeRemainingText, sRouletteAntiCheatText, sGamblingBannedText_View, sGamblingBrokeText_View, sGamblingMinWinText, sCurrentBetText, sTotalBetText, sChipCountText,
+    sPlaceBetText, sRemoveBetText, sFinishBetText, sIncreaseBetText, sDecreaseBetText, sExit;
 extern const char DAT_01076274[], DAT_01049638[], DAT_01025cc4[], DAT_01076254[], DAT_01076200[], DAT_010761e4[];
 extern float DAT_010162c0, DAT_0101e704;
 extern double DAT_010704f0, DAT_010704e8;
 MenuVirtual* __cdecl Tile_GetMenuByClass(int);
 bool __cdecl QueueUIMessage(const char*, int, const char*, const char*, float, bool);
-void __cdecl Warning_005b5e40(const char*);
-float __stdcall FUN_00a01530(int);
+void __cdecl crt_Warning(const char*);
+float __stdcall Tile_GetMaximumDepth(int);
 Tile* __cdecl Tile_GetTileByName(Tile*, const char*);
 
 // @fnv 0x007bbe20
@@ -1369,12 +1371,12 @@ Tile* __cdecl Tile_GetTileByName(Tile*, const char*);
 Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int arg3, int exchange)
 {
     MenuVirtual* oldMenu = Tile_GetMenuByClass(0x43a);
-    InterfaceRoulette* list = (InterfaceRoulette*)_FUN_004b7210();
+    InterfaceRoulette* list = (InterfaceRoulette*)InterfaceManager_Instance();
     DAT_011da880 = casino;
-    BetList* tile = DAT_011dea3c->PlayerCharacter_GetCasinoDataList();
+    BetList* tile = crt_pPlayer->PlayerCharacter_GetCasinoDataList();
     while (tile && *tile->FUN_006815c0())
     {
-        if (((CasinoForRoulette*)DAT_011da880)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == (*tile->FUN_006815c0())->unk00)
+        if (((CasinoForRoulette*)DAT_011da880)->TESForm_GetFormID() == (*tile->FUN_006815c0())->unk00)
         {
             DAT_011da87c = *tile->FUN_006815c0();
             break;
@@ -1385,21 +1387,21 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
     }
     if (!DAT_011da87c)
     {
-        FUN_00733f50* entry = new FUN_00733f50;
-        entry->formID = ((CasinoForRoulette*)DAT_011da880)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        CasinoData_View* entry = new CasinoData_View;
+        entry->formID = ((CasinoForRoulette*)DAT_011da880)->TESForm_GetFormID();
         entry->amount = 0;
-        tile = DAT_011dea3c->PlayerCharacter_GetCasinoDataList();
+        tile = crt_pPlayer->PlayerCharacter_GetCasinoDataList();
         if (!tile || tile->FUN_008256d0())
             tile->FUN_00726c60(entry);
         else
             tile->FUN_005ae3d0(entry);
         DAT_011da87c = (RouletteBetStandIn*)entry;
     }
-    if (DAT_011dea3c->IsCasinoAntiCheat())
+    if (crt_pPlayer->IsCasinoAntiCheat())
     {
         char message[260];
-        BSsprintf(message, 260, DAT_01076274, g_011d2d24.String(), g_011d2274.String(),
-                     DAT_011dea3c->GetAntiCheatTimeRemaining());
+        BSsprintf(message, 260, DAT_01076274, sRouletteAntiCheatText.String(), sAntiCheatTimeRemainingText.String(),
+                     crt_pPlayer->GetAntiCheatTimeRemaining());
         QueueUIMessage(message, 0, DAT_01049638, 0, DAT_010162c0, false);
         static_cast<RouletteAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID(DAT_01025cc4, 0x121).Play(false);
         return 0;
@@ -1407,15 +1409,15 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
     if (DAT_011da87c->iAmount >= ((CasinoForRoulette*)DAT_011da880)->TESCasino_GetData()->limit)
     {
         char message[260];
-        BSsprintf(message, 260, g_011d3abc.String());
+        BSsprintf(message, 260, sGamblingBannedText_View.String());
         QueueUIMessage(message, 0, DAT_01049638, 0, DAT_010162c0, false);
         static_cast<RouletteAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID(DAT_01025cc4, 0x121).Play(false);
         return 0;
     }
-    if (DAT_011dea3c->FUN_00575610(((CasinoForRoulette*)DAT_011da880)->TESCasino_GetChipType()) < bet)
+    if (crt_pPlayer->TESObjectREFR_GetInventoryObjectCount(((CasinoForRoulette*)DAT_011da880)->TESCasino_GetChipType()) < bet)
     {
         char message[260];
-        BSsprintf(message, 260, g_011d2424.String());
+        BSsprintf(message, 260, sGamblingBrokeText_View.String());
         QueueUIMessage(message, 0, DAT_01049638, 0, DAT_010162c0, false);
         static_cast<RouletteAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID(DAT_01025cc4, 0x121).Play(false);
         return 0;
@@ -1423,7 +1425,7 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
     if (DAT_011da87c->iAmount < exchange && exchange != 0)
     {
         char message[260];
-        BSsprintf(message, 260, g_011d3594.String());
+        BSsprintf(message, 260, sGamblingMinWinText.String());
         QueueUIMessage(message, 0, DAT_01049638, 0, DAT_010162c0, false);
         static_cast<RouletteAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID(DAT_01025cc4, 0x121).Play(false);
         return 0;
@@ -1431,64 +1433,64 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
     if (oldMenu)
         delete oldMenu;
     Tile* ui = list->CombatController_GetCombatState(DAT_01076254)->Tile_ReadFile();
-    DAT_011da878 = static_cast<RouletteMenu*>(ui->Tile_GetMenu());
-    if (DAT_011da878 && ((MenuVirtual*)DAT_011da878)->GetID() == RouletteMenu_GetMenuID_())
+    RouletteMenu_pMe = static_cast<RouletteMenu*>(ui->Tile_GetMenu());
+    if (RouletteMenu_pMe && ((MenuVirtual*)RouletteMenu_pMe)->GetID() == RouletteMenu_GetMenuID_())
     {
-        ((RouletteMenu*)DAT_011da878)->unk3ffc = bet;
-        ((RouletteMenu*)DAT_011da878)->unk4000 = arg3;
-        ((RouletteMenu*)DAT_011da878)->unk3fe8 = bet;
-        ((RouletteMenu*)DAT_011da878)->unk3ff0 =
-            DAT_011dea3c->FUN_00575610(((CasinoForRoulette*)DAT_011da880)->TESCasino_GetChipType());
-        ((RouletteMenu*)DAT_011da878)->unk3FF4 = DAT_011dea3c->av.GetActorValueAsInteger(11);
-        ((RouletteMenu*)DAT_011da878)->unk3fec = 0;
-        DAT_011da878->FUN_00a1dc70(reinterpret_cast<TileMenu*>(ui), false);
-        if (!static_cast<unsigned char>(DAT_011da878->HasAllTiles()))
+        ((RouletteMenu*)RouletteMenu_pMe)->unk3ffc = bet;
+        ((RouletteMenu*)RouletteMenu_pMe)->unk4000 = arg3;
+        ((RouletteMenu*)RouletteMenu_pMe)->unk3fe8 = bet;
+        ((RouletteMenu*)RouletteMenu_pMe)->unk3ff0 =
+            crt_pPlayer->TESObjectREFR_GetInventoryObjectCount(((CasinoForRoulette*)DAT_011da880)->TESCasino_GetChipType());
+        ((RouletteMenu*)RouletteMenu_pMe)->unk3FF4 = crt_pPlayer->av.GetActorValueAsInteger(11);
+        ((RouletteMenu*)RouletteMenu_pMe)->unk3fec = 0;
+        RouletteMenu_pMe->Menu_SetMenuTile(reinterpret_cast<TileMenu*>(ui), false);
+        if (!static_cast<unsigned char>(RouletteMenu_pMe->HasAllTiles()))
         {
-            Warning_005b5e40(DAT_01076200);
-            ((RouletteMenu*)DAT_011da878)->unk0028 = 5;
+            crt_Warning(DAT_01076200);
+            ((RouletteMenu*)RouletteMenu_pMe)->unk0028 = 5;
             return 0;
         }
         if (ui->FUN_00a011b0(0xfa7) == DAT_010704f0 || ui->FUN_00a011b0(0xfa7) == DAT_010704e8)
-            ui->Tile_Set(0xfad, FUN_00a01530(1));
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pMaxBetTile)->Tile_Set_00a01350(DAT_011da870, g_011d3804.String(), true);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pMaxBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pMaxBetTile)
-            ->FUN_00700320(DAT_011da86c, ((RouletteMenu*)DAT_011da878)->unk3fe8);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pBetTile)->Tile_Set_00a01350(DAT_011da870, g_011d3168.String(), true);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pBetTile)->FUN_00700320(DAT_011da86c, 0);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pChipsTile)->Tile_Set_00a01350(DAT_011da870, g_011d3300.String(), true);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pChipsTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pChipsTile)
-            ->FUN_00700320(DAT_011da86c, ((RouletteMenu*)DAT_011da878)->unk3ff0);
+            ui->Tile_Set(0xfad, Tile_GetMaximumDepth(1));
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pMaxBetTile)->Tile_Set_4(DAT_011da870, sCurrentBetText.String(), true);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pMaxBetTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pMaxBetTile)
+            ->Tile_Set_2(RouletteMenu_iUT_X, ((RouletteMenu*)RouletteMenu_pMe)->unk3fe8);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pBetTile)->Tile_Set_4(DAT_011da870, sTotalBetText.String(), true);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pBetTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pBetTile)->Tile_Set_2(RouletteMenu_iUT_X, 0);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pChipsTile)->Tile_Set_4(DAT_011da870, sChipCountText.String(), true);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pChipsTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pChipsTile)
+            ->Tile_Set_2(RouletteMenu_iUT_X, ((RouletteMenu*)RouletteMenu_pMe)->unk3ff0);
         char name[64];
         if (BSStringLength(DAT_011da880->fullName.GetFullName()))
-            BSsprintf(name, 64, "%s %s", DAT_011da880->fullName.GetFullName(), g_011d3e08.String());
+            BSsprintf(name, 64, "%s %s", DAT_011da880->fullName.GetFullName(), sEarningsText.String());
         else
-            BSsprintf(name, 64, "%s %s", ((PlayerVirtual*)DAT_011da880)->GetName(), g_011d3e08.String());
-        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011da878) + 0x34)))->Tile_Set_00a01350(DAT_011da870, name, true);
-        Tile_GetTileByName((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011da878) + 0x34)), DAT_010761e4)->FUN_00700320(0xfa3, 0);
-        Tile_GetTileByName((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011da878) + 0x34)), DAT_010761e4)->Tile_SetChangeFlag(8);
-        DAT_011da878->UpdateEarningsString();
-        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011da878) + 0x38)))->Tile_Set_00a01350(0xfc4, g_011d41e0.String(), true);
-        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011da878) + 0x3c)))->Tile_Set_00a01350(0xfc4, g_011d2c1c.String(), true);
-        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011da878) + 0x40)))->Tile_Set_00a01350(0xfc4, g_011d2820.String(), true);
-        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011da878) + 0x44)))->Tile_Set_00a01350(0xfc4, g_011d3354.String(), true);
-        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011da878) + 0x48)))->Tile_Set_00a01350(0xfc4, g_011d487c.String(), true);
-        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011da878) + 0x4c)))->Tile_Set_00a01350(0xfc4, g_011d33fc.String(), true);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pInfoTile)->Tile_Set_00a01350(0xfc4, " ", true);
-        ((Tile*)((RouletteMenu*)DAT_011da878)->m_pInfoTile)->FUN_00700320(0xfa3, 1);
-        DAT_011da878->SetTileTextAlpha(5, DAT_0101e704);
-        DAT_011da878->SetTileTextAlpha(4, DAT_0101e704);
-        DAT_011da878->SetTileTextAlpha(7, DAT_0101e704);
-        DAT_011da878->Prepare3DElements();
-        DAT_011da878->FUN_00a1dc20(0);
+            BSsprintf(name, 64, "%s %s", ((PlayerVirtual*)DAT_011da880)->GetName(), sEarningsText.String());
+        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x34)))->Tile_Set_4(DAT_011da870, name, true);
+        Tile_GetTileByName((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x34)), DAT_010761e4)->Tile_Set_2(0xfa3, 0);
+        Tile_GetTileByName((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x34)), DAT_010761e4)->Tile_SetChangeFlag(8);
+        RouletteMenu_pMe->UpdateEarningsString();
+        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x38)))->Tile_Set_4(0xfc4, sPlaceBetText.String(), true);
+        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x3c)))->Tile_Set_4(0xfc4, sRemoveBetText.String(), true);
+        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x40)))->Tile_Set_4(0xfc4, sFinishBetText.String(), true);
+        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x44)))->Tile_Set_4(0xfc4, sIncreaseBetText.String(), true);
+        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x48)))->Tile_Set_4(0xfc4, sDecreaseBetText.String(), true);
+        ((Tile*)(*reinterpret_cast<Tile**>(reinterpret_cast<char*>(RouletteMenu_pMe) + 0x4c)))->Tile_Set_4(0xfc4, sExit.String(), true);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile)->Tile_Set_4(0xfc4, " ", true);
+        ((Tile*)((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile)->Tile_Set_2(0xfa3, 1);
+        RouletteMenu_pMe->SetTileTextAlpha(5, DAT_0101e704);
+        RouletteMenu_pMe->SetTileTextAlpha(4, DAT_0101e704);
+        RouletteMenu_pMe->SetTileTextAlpha(7, DAT_0101e704);
+        RouletteMenu_pMe->Prepare3DElements();
+        RouletteMenu_pMe->Menu_PrepForVisibility(0);
         return ui;
     }
     else
     {
-        if (DAT_011da878 && DAT_011da878->FUN_00726070())
-            delete (MenuVirtual*)DAT_011da878;
+        if (RouletteMenu_pMe && RouletteMenu_pMe->FUN_00726070())
+            delete (MenuVirtual*)RouletteMenu_pMe;
     }
     return 0;
 }
@@ -1508,12 +1510,12 @@ struct RouletteEntryNode
 struct RouletteObject
 {
     NiPoint3& GetTranslate_0043c490();
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void NiAVObject_SetTranslate_3(float, float, float);
     void Update(const NiUpdateData&);
 };
 struct RouletteScene
 {
-    RouletteObject* FUN_0043b4a0(int);
+    RouletteObject* NiNode_GetAt(int);
 };
 // Searches the entry list for the entry with the given id, subtracts its amount, removes its object, updates the scene, and deletes the entry.
 // @fnv 0x007bf150
@@ -1537,21 +1539,21 @@ bool RouletteMenu::RemoveBet(int aiIndex)
             {
                 unk3fe0 = (*node->FUN_006815c0())->objectIndex;
                 SetBetChip();
-                reinterpret_cast<RouletteScene*>(DAT_011da8a0.Modelloader_GetReferencedThis())
-                    ->FUN_0043b4a0(unk3fe0)
-                    ->NiAVObject_SetTranslate_004bc1f0(reinterpret_cast<float&>(unk3fd4), reinterpret_cast<float&>(unk3fd8),
-                                   reinterpret_cast<RouletteScene*>(DAT_011da8a0.Modelloader_GetReferencedThis())
-                                       ->FUN_0043b4a0(unk3fe0)
+                reinterpret_cast<RouletteScene*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())
+                    ->NiNode_GetAt(unk3fe0)
+                    ->NiAVObject_SetTranslate_3(reinterpret_cast<float&>(unk3fd4), reinterpret_cast<float&>(unk3fd8),
+                                   reinterpret_cast<RouletteScene*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())
+                                       ->NiNode_GetAt(unk3fe0)
                                        ->GetTranslate_0043c490()
                                        .z);
-                reinterpret_cast<RouletteScene*>(DAT_011da8a0.Modelloader_GetReferencedThis())
-                    ->FUN_0043b4a0(unk3fe0 + 10)
-                    ->NiAVObject_SetTranslate_004bc1f0(reinterpret_cast<float&>(unk3fd4), reinterpret_cast<float&>(unk3fd8), 0.0f);
-                reinterpret_cast<RouletteScene*>(DAT_011da8a0.Modelloader_GetReferencedThis())
-                    ->FUN_0043b4a0(unk3fe0)
+                reinterpret_cast<RouletteScene*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())
+                    ->NiNode_GetAt(unk3fe0 + 10)
+                    ->NiAVObject_SetTranslate_3(reinterpret_cast<float&>(unk3fd4), reinterpret_cast<float&>(unk3fd8), 0.0f);
+                reinterpret_cast<RouletteScene*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())
+                    ->NiNode_GetAt(unk3fe0)
                     ->Update(NiUpdateData(0.0f, false, false));
-                reinterpret_cast<RouletteScene*>(DAT_011da8a0.Modelloader_GetReferencedThis())
-                    ->FUN_0043b4a0(unk3fe0 + 10)
+                reinterpret_cast<RouletteScene*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())
+                    ->NiNode_GetAt(unk3fe0 + 10)
                     ->Update(NiUpdateData(0.0f, false, false));
             }
             --unk3fe4;
@@ -1621,32 +1623,33 @@ extern const char DAT_01073cb4[];
 extern int DAT_011daf6c;
 extern int DAT_011daf60;
 extern int DAT_011daf58;
-extern int DAT_011daf64;
+extern int TraitMenu_iUT_CurrPoints; // src: XBOX_RETAIL_PDB 0x83073844 (old: DAT_011daf64)
 extern int DAT_011daf68;
-extern int DAT_011daf78;
-extern int DAT_011daf5c;
-extern int DAT_011daf70;
-struct FUN_007e6780 : Menu
+extern int TraitMenu_iUT_Rank; // src: XBOX_RETAIL_PDB 0x83073858 (old: DAT_011daf78)
+extern int TraitMenu_iUT_Selected; // src: XBOX_RETAIL_PDB 0x8307383c (old: DAT_011daf5c)
+extern int TraitMenu_iUT_TextAlpha; // src: XBOX_RETAIL_PDB 0x83073850 (old: DAT_011daf70)
+struct TraitMenu_View : Menu // src: EXE 0x010779bc (old: FUN_007e6780)
 {
     unsigned char layoutExtension[0x54 - sizeof(Menu)];
     Member08 member54;
     List08 list84;
-    FUN_007e6780();
-    virtual ~FUN_007e6780();
+    TraitMenu_View();
+    virtual ~TraitMenu_View();
 };
 // Initializes eight global string handles by calling FUN_00a00940 with string constants and -1.
 // @fnv 0x007e6780
+// src: XBOX_RETAIL_PDB 0x825a38b0
 // pdb: TraitMenu::TraitMenu | TraitMenu.obj | retail, string-set bridge, high
-FUN_007e6780::FUN_007e6780()
+TraitMenu_View::TraitMenu_View()
 {
     DAT_011daf6c = Tile_AddUserTrait(DAT_01071ba0, -1);
     DAT_011daf60 = Tile_AddUserTrait(DAT_01071b94, -1);
     DAT_011daf58 = Tile_AddUserTrait(DAT_01071b88, -1);
-    DAT_011daf64 = Tile_AddUserTrait(DAT_01071b7c, -1);
+    TraitMenu_iUT_CurrPoints = Tile_AddUserTrait(DAT_01071b7c, -1);
     DAT_011daf68 = Tile_AddUserTrait(DAT_01071b70, -1);
-    DAT_011daf78 = Tile_AddUserTrait(DAT_01073cc0, -1);
-    DAT_011daf5c = Tile_AddUserTrait(DAT_01071b64, -1);
-    DAT_011daf70 = Tile_AddUserTrait(DAT_01073cb4, -1);
+    TraitMenu_iUT_Rank = Tile_AddUserTrait(DAT_01073cc0, -1);
+    TraitMenu_iUT_Selected = Tile_AddUserTrait(DAT_01071b64, -1);
+    TraitMenu_iUT_TextAlpha = Tile_AddUserTrait(DAT_01073cb4, -1);
 }
 
 int __fastcall NiAVObject_GetWorldTranslate(int);
@@ -1689,18 +1692,18 @@ int RouletteMenu::GetBetIndex()
 
 extern unsigned char DAT_011f426c;
 extern double DAT_0106b168;
-extern SettingT_GameSettingCollection_ DAT_011d3f4c;
-extern SettingT_GameSettingCollection_ DAT_011d4dbc;
-extern SettingT_GameSettingCollection_ DAT_011d4b88;
-extern SettingT_GameSettingCollection_ DAT_011d264c;
-extern SettingT_GameSettingCollection_ DAT_011d2dcc;
-extern SettingT_GameSettingCollection_ DAT_011d32f4;
-extern SettingT_GameSettingCollection_ DAT_011d2694;
-extern SettingT_GameSettingCollection_ DAT_011d1df0;
-extern SettingT_GameSettingCollection_ DAT_011d40c0;
-extern SettingT_GameSettingCollection_ DAT_011d2d30;
+extern SettingT_GameSettingCollection_ sPayoutText; // src: XBOX_RETAIL_PDB 0x8301c6d4 (old: DAT_011d3f4c)
+extern SettingT_GameSettingCollection_ sBetText; // src: XBOX_RETAIL_PDB 0x8301c6e0 (old: DAT_011d4dbc)
+extern SettingT_GameSettingCollection_ sFirstDozenText; // src: XBOX_RETAIL_PDB 0x8301c644 (old: DAT_011d4b88)
+extern SettingT_GameSettingCollection_ sSecondDozenText; // src: XBOX_RETAIL_PDB 0x8301c650 (old: DAT_011d264c)
+extern SettingT_GameSettingCollection_ sThirdDozenText; // src: XBOX_RETAIL_PDB 0x8301c65c (old: DAT_011d2dcc)
+extern SettingT_GameSettingCollection_ sTwoToOneText; // src: XBOX_RETAIL_PDB 0x8301c638 (old: DAT_011d32f4)
+extern SettingT_GameSettingCollection_ sEvenText; // src: XBOX_RETAIL_PDB 0x8301c680 (old: DAT_011d2694)
+extern SettingT_GameSettingCollection_ sRedText; // src: XBOX_RETAIL_PDB 0x8301c674 (old: DAT_011d1df0)
+extern SettingT_GameSettingCollection_ sBlackText; // src: XBOX_RETAIL_PDB 0x8301c668 (old: DAT_011d40c0)
+extern SettingT_GameSettingCollection_ sOddText; // src: XBOX_RETAIL_PDB 0x8301c68c (old: DAT_011d2d30)
 
-int __cdecl FUN_00406d30(char*, unsigned int, const char*);
+int __cdecl BSstrcpy(char*, unsigned int, const char*);
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 
 struct BoundRes
@@ -1709,7 +1712,7 @@ struct BoundRes
 };
 struct AVCalls
 {
-    void FUN_00450f90(int);
+    void NiAVObject_SetAppCulled(int);
     BoundRes* NiAVObject_GetWorldBound();
 };
 struct VObj
@@ -1822,8 +1825,8 @@ void RouletteMenu::PrepareBetTiles()
             {
 
                 local46 = (local23 / 24 + 1) / 2 + (local23 % 24 / 2) * 3;
-                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i \n%s: 35:1", DAT_011d4dbc.String(), local46,
-                             DAT_011d3f4c.String());
+                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i \n%s: 35:1", sBetText.String(), local46,
+                             sPayoutText.String());
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(local46);
                 if ((local46 % 2) == 0 && local46 < 11)
                     reinterpret_cast<Entry*>(m_aSlots)[local23].flag = 1;
@@ -1848,8 +1851,8 @@ void RouletteMenu::PrepareBetTiles()
 
                 local80 = (local23 / 24 + 1) / 2 + ((local23 - 1) % 24 / 2) * 3;
                 local83 = local80 + 3;
-                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i \n%s: 17:1", DAT_011d4dbc.String(), local80, local83,
-                             DAT_011d3f4c.String());
+                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i \n%s: 17:1", sBetText.String(), local80, local83,
+                             sPayoutText.String());
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(local80);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(local83);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].flag = 0;
@@ -1860,8 +1863,8 @@ void RouletteMenu::PrepareBetTiles()
                 idxC6 = (local23 / 24 + 1) / 2 + ((local23 + 1) % 24 / 2) * 3;
                 if (cA3 == 'D')
                 {
-                    BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %s,%i \n%s: 11:1", "0,00", DAT_011d4dbc.String(),
-                                 idxC6, DAT_011d3f4c.String());
+                    BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %s,%i \n%s: 11:1", "0,00", sBetText.String(),
+                                 idxC6, sPayoutText.String());
                     reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(37);
                     reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(0);
                     reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(idxC6);
@@ -1870,8 +1873,8 @@ void RouletteMenu::PrepareBetTiles()
                 }
                 else if (cA3 == 'F')
                 {
-                    BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %s,%i \n%s: 17:1", "00", DAT_011d4dbc.String(), idxC6,
-                                 DAT_011d3f4c.String());
+                    BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %s,%i \n%s: 17:1", "00", sBetText.String(), idxC6,
+                                 sPayoutText.String());
                     reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(37);
                     reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(idxC6);
                     reinterpret_cast<Entry*>(m_aSlots)[local23].flag = 0;
@@ -1879,8 +1882,8 @@ void RouletteMenu::PrepareBetTiles()
                 }
                 else
                 {
-                    BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %s,%i \n%s: 17:1", "0", DAT_011d4dbc.String(), idxC6,
-                                 DAT_011d3f4c.String());
+                    BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %s,%i \n%s: 17:1", "0", sBetText.String(), idxC6,
+                                 sPayoutText.String());
                     reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(0);
                     reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(idxC6);
                     reinterpret_cast<Entry*>(m_aSlots)[local23].flag = 0;
@@ -1894,8 +1897,8 @@ void RouletteMenu::PrepareBetTiles()
             {
 
                 idxD2 = (local23 % 24 / 2) * 3 + 1;
-                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i,%i \n%s: 11:1", DAT_011d4dbc.String(), idxD2,
-                             idxD2 + 1, idxD2 + 2, DAT_011d3f4c.String());
+                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i,%i \n%s: 11:1", sBetText.String(), idxD2,
+                             idxD2 + 1, idxD2 + 2, sPayoutText.String());
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(idxD2);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(idxD2 + 1);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(idxD2 + 2);
@@ -1906,9 +1909,9 @@ void RouletteMenu::PrepareBetTiles()
             {
 
                 localIndex7 = ((local23 - 1) % 24 / 2) * 3 + 1;
-                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i,%i,%i,%i,%i \n%s: 5:1", DAT_011d4dbc.String(),
+                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i,%i,%i,%i,%i \n%s: 5:1", sBetText.String(),
                              localIndex7, localIndex7 + 1, localIndex7 + 2, localIndex7 + 3, localIndex7 + 4,
-                             localIndex7 + 5, DAT_011d3f4c.String());
+                             localIndex7 + 5, sPayoutText.String());
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(localIndex7);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(localIndex7 + 1);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(localIndex7 + 2);
@@ -1920,8 +1923,8 @@ void RouletteMenu::PrepareBetTiles()
             }
             else if (local23 == 0)
             {
-                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: 0,00,1,2,3 \n%s: 6:1", DAT_011d4dbc.String(),
-                             DAT_011d3f4c.String());
+                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: 0,00,1,2,3 \n%s: 6:1", sBetText.String(),
+                             sPayoutText.String());
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(0);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(37);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(1);
@@ -1938,8 +1941,8 @@ void RouletteMenu::PrepareBetTiles()
 
                 idxF_ = (local23 / 24 + 1) / 2 + (local23 % 24 / 2) * 3;
                 localIndexVal = idxF_ + 1;
-                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i \n%s: 17:1", DAT_011d4dbc.String(), idxF_,
-                             localIndexVal, DAT_011d3f4c.String());
+                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i \n%s: 17:1", sBetText.String(), idxF_,
+                             localIndexVal, sPayoutText.String());
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(idxF_);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(localIndexVal);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].flag = 0;
@@ -1952,8 +1955,8 @@ void RouletteMenu::PrepareBetTiles()
                 localRemap_41 = idxGA + 1;
                 localRemap_36 = idxGA + 3;
                 localRemap_37 = localRemap_36 + 1;
-                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i,%i,%i \n%s: 8:1", DAT_011d4dbc.String(), idxGA,
-                             localRemap_41, localRemap_36, localRemap_37, DAT_011d3f4c.String());
+                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %i,%i,%i,%i \n%s: 8:1", sBetText.String(), idxGA,
+                             localRemap_41, localRemap_36, localRemap_37, sPayoutText.String());
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(idxGA);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(localRemap_41);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(localRemap_36);
@@ -1967,9 +1970,9 @@ void RouletteMenu::PrepareBetTiles()
                 gb4 = (cA3 != 'C') + 2;
                 gcVal = (cA3 != 'C') ? 37 : 0;
 
-                cA3 == 'C' ? FUN_00406d30(localRemap_51, 3, "0") : FUN_00406d30(localRemap_51, 3, "00");
-                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %s,%i,%i \n%s: 11:1", DAT_011d4dbc.String(), localRemap_51,
-                             ga9, gb4, DAT_011d3f4c.String());
+                cA3 == 'C' ? BSstrcpy(localRemap_51, 3, "0") : BSstrcpy(localRemap_51, 3, "00");
+                BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[local23].name, 64, "%s: %s,%i,%i \n%s: 11:1", sBetText.String(), localRemap_51,
+                             ga9, gb4, sPayoutText.String());
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(ga9);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(gb4);
                 reinterpret_cast<Entry*>(m_aSlots)[local23].sub.FUN_005ae3d0(gcVal);
@@ -1996,9 +1999,9 @@ void RouletteMenu::PrepareBetTiles()
         {
             local3 = reinterpret_cast<VObj*>(m_pTableNode)->Lookup(&NiFixedString(static_cast<const char*>(buf42)));
         }
-        ((AVCalls*)local3)->FUN_00450f90(1);
+        ((AVCalls*)local3)->NiAVObject_SetAppCulled(1);
         reinterpret_cast<Entry*>(m_aSlots)[local23].p = *((AVCalls*)local3)->NiAVObject_GetWorldBound()->FUN_006815c0();
-        FUN_00406d30(reinterpret_cast<Entry*>(m_aSlots)[local23].code, 8, buf42);
+        BSstrcpy(reinterpret_cast<Entry*>(m_aSlots)[local23].code, 8, buf42);
     }
 
     NiPoint3 diffA = ((NiPoint3&)reinterpret_cast<Entry*>(m_aSlots)[0].p).operator-(reinterpret_cast<Entry*>(m_aSlots)[1].p);
@@ -2017,9 +2020,9 @@ void RouletteMenu::PrepareBetTiles()
             localRemap_64 < 0.0 ? (localRemap_64 = (float)(localRemap_64 * -0.4900000095367431640625))
                                 : (localRemap_64 = (float)(localRemap_64 * 0.4900000095367431640625));
             m_afRadius[1] = m_afRadius[2] = m_afRadius[3] = localRemap_65 < localRemap_64 ? localRemap_65 : localRemap_64;
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA].name, 64, "%s: 00 \n%s: 35:1", DAT_011d4dbc.String(), DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 1].name, 64, "%s: 0,00 \n%s: 17:1", DAT_011d4dbc.String(), DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 2].name, 64, "%s: 0 \n%s: 35:1", DAT_011d4dbc.String(), DAT_011d3f4c.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA].name, 64, "%s: 00 \n%s: 35:1", sBetText.String(), sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 1].name, 64, "%s: 0,00 \n%s: 17:1", sBetText.String(), sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 2].name, 64, "%s: 0 \n%s: 35:1", sBetText.String(), sPayoutText.String());
             reinterpret_cast<Entry*>(m_aSlots)[kA].sub.FUN_005ae3d0(37);
             reinterpret_cast<Entry*>(m_aSlots)[kA + 1].sub.FUN_005ae3d0(37);
             reinterpret_cast<Entry*>(m_aSlots)[kA + 1].sub.FUN_005ae3d0(0);
@@ -2041,12 +2044,12 @@ void RouletteMenu::PrepareBetTiles()
             localRemap_64 < 0.0 ? (localRemap_64 = (float)(localRemap_64 * -0.4900000095367431640625))
                                 : (localRemap_64 = (float)(localRemap_64 * 0.4900000095367431640625));
             m_afRadius[4] = m_afRadius[7] = m_afRadius[10] = localRemap_65 < localRemap_64 ? localRemap_65 : localRemap_64;
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA].name, 64, "%s: %s \n%s: 2:1", DAT_011d4dbc.String(), DAT_011d4b88.String(),
-                         DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 3].name, 64, "%s: %s \n%s: 2:1", DAT_011d4dbc.String(), DAT_011d264c.String(),
-                         DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 6].name, 64, "%s: %s \n%s: 2:1", DAT_011d4dbc.String(), DAT_011d2dcc.String(),
-                         DAT_011d3f4c.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA].name, 64, "%s: %s \n%s: 2:1", sBetText.String(), sFirstDozenText.String(),
+                         sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 3].name, 64, "%s: %s \n%s: 2:1", sBetText.String(), sSecondDozenText.String(),
+                         sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 6].name, 64, "%s: %s \n%s: 2:1", sBetText.String(), sThirdDozenText.String(),
+                         sPayoutText.String());
             reinterpret_cast<Entry*>(m_aSlots)[kA].flag = 0;
             reinterpret_cast<Entry*>(m_aSlots)[kA + 3].flag = 0;
             reinterpret_cast<Entry*>(m_aSlots)[kA + 6].flag = 0;
@@ -2065,16 +2068,16 @@ void RouletteMenu::PrepareBetTiles()
                                 : (localRemap_64 = (float)(localRemap_64 * 0.4900000095367431640625));
             m_afRadius[5] = m_afRadius[6] = m_afRadius[8] = m_afRadius[9] = m_afRadius[11] = m_afRadius[12] =
                 localRemap_65 < localRemap_64 ? localRemap_65 : localRemap_64;
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA].name, 64, "%s: 1-18 \n%s: 1:1", DAT_011d4dbc.String(), DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 1].name, 64, "%s: %s \n%s: 1:1", DAT_011d4dbc.String(), DAT_011d2694.String(),
-                         DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 3].name, 64, "%s: %s \n%s: 1:1", DAT_011d4dbc.String(), DAT_011d1df0.String(),
-                         DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 4].name, 64, "%s: %s \n%s: 1:1", DAT_011d4dbc.String(), DAT_011d40c0.String(),
-                         DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 6].name, 64, "%s: %s \n%s: 1:1", DAT_011d4dbc.String(), DAT_011d2d30.String(),
-                         DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 7].name, 64, "%s: 19-36 \n%s: 1:1", DAT_011d4dbc.String(), DAT_011d3f4c.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA].name, 64, "%s: 1-18 \n%s: 1:1", sBetText.String(), sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 1].name, 64, "%s: %s \n%s: 1:1", sBetText.String(), sEvenText.String(),
+                         sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 3].name, 64, "%s: %s \n%s: 1:1", sBetText.String(), sRedText.String(),
+                         sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 4].name, 64, "%s: %s \n%s: 1:1", sBetText.String(), sBlackText.String(),
+                         sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 6].name, 64, "%s: %s \n%s: 1:1", sBetText.String(), sOddText.String(),
+                         sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 7].name, 64, "%s: 19-36 \n%s: 1:1", sBetText.String(), sPayoutText.String());
             reinterpret_cast<Entry*>(m_aSlots)[kA].flag = 0;
             reinterpret_cast<Entry*>(m_aSlots)[kA + 1].flag = 0;
             reinterpret_cast<Entry*>(m_aSlots)[kA + 3].flag = 0;
@@ -2098,12 +2101,12 @@ void RouletteMenu::PrepareBetTiles()
             localRemap_64 < 0.0 ? (localRemap_64 = (float)(localRemap_64 * -0.4900000095367431640625))
                                 : (localRemap_64 = (float)(localRemap_64 * 0.4900000095367431640625));
             m_afRadius[13] = m_afRadius[14] = m_afRadius[15] = localRemap_65 < localRemap_64 ? localRemap_65 : localRemap_64;
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA].name, 64, "%s: %s \n%s: 2:1", DAT_011d4dbc.String(), DAT_011d32f4.String(),
-                         DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 1].name, 64, "%s: %s \n%s: 2:1", DAT_011d4dbc.String(), DAT_011d32f4.String(),
-                         DAT_011d3f4c.String());
-            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 2].name, 64, "%s: %s \n%s: 2:1", DAT_011d4dbc.String(), DAT_011d32f4.String(),
-                         DAT_011d3f4c.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA].name, 64, "%s: %s \n%s: 2:1", sBetText.String(), sTwoToOneText.String(),
+                         sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 1].name, 64, "%s: %s \n%s: 2:1", sBetText.String(), sTwoToOneText.String(),
+                         sPayoutText.String());
+            BSsprintf(reinterpret_cast<Entry*>(m_aSlots)[kA + 2].name, 64, "%s: %s \n%s: 2:1", sBetText.String(), sTwoToOneText.String(),
+                         sPayoutText.String());
             reinterpret_cast<Entry*>(m_aSlots)[kA].flag = 0;
             reinterpret_cast<Entry*>(m_aSlots)[kA + 1].flag = 0;
             reinterpret_cast<Entry*>(m_aSlots)[kA + 2].flag = 0;
@@ -2216,11 +2219,11 @@ struct NiObj
     virtual void v37();
     virtual void v38();
     virtual NiObj* GetObjectByName(const FixedStr& arName);
-    void FUN_00450f90(bool abHidden);
-    bool GetAppCulled_00456610();
-    NiObj* FUN_0043b4a0(int i);
+    void NiAVObject_SetAppCulled(bool abHidden);
+    bool NiAVObject_GetAppCulled();
+    NiObj* NiNode_GetAt(int i);
     NiPoint3* GetTranslate_0043c490();
-    void NiAVObject_SetTranslate_004bc1f0(float x, float y, float z);
+    void NiAVObject_SetTranslate_3(float x, float y, float z);
     void NiAVObject_Update(const ColorFlags& arFlags);
 };
 NiObj* __cdecl BSUtilities_GetObjectByName(NiObj* apRoot, const char* apName);
@@ -2233,8 +2236,8 @@ struct AnimSeq
 
 struct AnimCtrl
 {
-    void FUN_0047aab0(AnimSeq* apSeq, int a2, int a3, float afWeight, float afTime, int a6);
-    void FUN_0047b220(AnimSeq* apSeq, float afTime);
+    void NiControllerManager_ActivateSequence(AnimSeq* apSeq, int a2, int a3, float afWeight, float afTime, int a6);
+    void NiControllerManager_DeactivateSequence(AnimSeq* apSeq, float afTime);
 };
 
 AudioMgr_BSAudio* __cdecl BSAudio_QInstance();
@@ -2244,18 +2247,18 @@ int __cdecl BSsprintf(char* apBuf, int aiSize, const char* apFormat, ...);
 void __cdecl DispatchMessageToSink(const char* apText, int a2, const char* apIcon, int aiSound, float afTime, int a6);
 
 
-extern Setting DAT_011d3114;
-extern Setting DAT_011d3db4;
-extern Setting DAT_011d3abc;
-extern Setting DAT_011d4e7c;
-extern Setting DAT_011d3a98;
-extern Setting DAT_011d2ff4;
-extern Setting DAT_011d5050;
-extern Setting DAT_011d3474;
-extern Setting DAT_011d3f88;
-extern Setting DAT_011d3f4c;
-extern Setting DAT_011d4dbc;
-extern Setting DAT_011d2424;
+extern Setting sPlural; // src: XBOX_RETAIL_PDB 0x8301a088 (old: DAT_011d3114)
+extern Setting sRemoveItemfromInventory; // src: XBOX_RETAIL_PDB 0x8301a0b8 (old: DAT_011d3db4)
+extern Setting sGamblingBannedText; // src: XBOX_RETAIL_PDB 0x8301c788 (old: DAT_011d3abc)
+extern Setting sAddItemtoInventory; // src: XBOX_RETAIL_PDB 0x8301a0a0 (old: DAT_011d4e7c)
+extern Setting sLuckyWinText; // src: XBOX_RETAIL_PDB 0x8301c71c (old: DAT_011d3a98)
+extern Setting sYouWinText; // src: XBOX_RETAIL_PDB 0x8301c6f8 (old: DAT_011d2ff4)
+extern Setting sCasinoChipText; // src: XBOX_RETAIL_PDB 0x8301c704 (old: DAT_011d5050)
+extern Setting sYouLoseText; // src: XBOX_RETAIL_PDB 0x8301c6ec (old: DAT_011d3474)
+extern Setting sYouBreakEvenText; // src: XBOX_RETAIL_PDB 0x8301c6c8 (old: DAT_011d3f88)
+extern Setting sPayoutText; // src: XBOX_RETAIL_PDB 0x8301c6d4 (old: DAT_011d3f4c)
+extern Setting sBetText; // src: XBOX_RETAIL_PDB 0x8301c6e0 (old: DAT_011d4dbc)
+extern Setting sGamblingBrokeText; // src: XBOX_RETAIL_PDB 0x8301c794 (old: DAT_011d2424)
 
 struct FormX
 {
@@ -2363,10 +2366,10 @@ struct PlayerX
     virtual void v94();
     virtual void RemoveItem(FormX* apForm, int a2, int aiCount, int a4, int a5, int a6, int a7, int a8, int a9,
                             int a10);
-    int FUN_00575610(FormX* apForm);
+    int TESObjectREFR_GetInventoryObjectCount(FormX* apForm);
     int Actor_GetPickUpSoundName(FormX* apForm, int a2, int a3);
 };
-extern PlayerX* DAT_011dea3c;
+extern PlayerX* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
 // This chip-change path uses the explicit init/cleanup pair, not the default lifecycle.
 
@@ -2387,7 +2390,7 @@ struct CasinoLimits
 
 struct NotifyObj
 {
-    void FUN_0060c9c0(int abEnabled);
+    void TESQuest_SetEnabled(int abEnabled);
 };
 
 struct CasinoX
@@ -2408,21 +2411,21 @@ struct InputX
 {
     GamepadX* Main_GetControls();
 };
-extern InputX* DAT_011dea0c;
+extern InputX* appMain; // src: XBOX_RETAIL_PDB 0x83077ddc (old: DAT_011dea0c)
 
 struct TimerX
 {
     int FUN_00825c00();
 };
-extern TimerX DAT_011f6394;
+extern TimerX appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
 
-extern NiObjPtr DAT_011da8a0;
-extern int DAT_011da86c;
+extern NiObjPtr RouletteMenu_spModel_View; // src: XBOX_RETAIL_PDB 0x83073308 (old: DAT_011da8a0)
+extern int RouletteMenu_iUT_X; // src: XBOX_RETAIL_PDB 0x830732d8 (old: DAT_011da86c)
 extern int DAT_011da870;
 
 bool __cdecl Interface_IsTopMenuID(int a1);
 float __cdecl NiAbs_00408820(float a1);
-double __cdecl FUN_00715d40();
+double __cdecl InterfaceManager_GetScreenWidth();
 double __cdecl InterfaceManager_GetRealScreenWidth();
 
 static float s_fSpinTime;
@@ -2433,10 +2436,10 @@ static bool s_bValidBet;
 }
 
 // @fnv 0x007bd2a0
-// src: XBOX_PDB 0x007bd2a0
+// src: XBOX_RETAIL_PDB 0x8257f9e8 (was XBOX_PDB)
 // pdb: RouletteMenu::DoIdle | RouletteMenu.obj | retail, unique string literal, high
 // pdb locals: ielaspedMillis, iyAxis, fyAxisRatio, bisMenuOnTop, iDebugAxis, fxAxisRatio, ixAxis, cimaxAxisValue, i, pstring, tempcont, pScript, UpdateData1, loc, iWinningLevel, totalWon, winmsg, iMax, iCurrentWinnings, betInfo, betindex, won, valueList, movementDamper ...
-void RouletteMenu::DoIdle_007bd2a0()
+void RouletteMenu::RouletteMenu_DoIdle()
 {
     using fnv_007bd2a0::InterfaceMgr;
     using fnv_007bd2a0::InterfaceManager_GetSingleton;
@@ -2452,22 +2455,22 @@ void RouletteMenu::DoIdle_007bd2a0()
     using fnv_007bd2a0::BSStringT_char_SPrintF;
     using fnv_007bd2a0::BSsprintf;
     using fnv_007bd2a0::DispatchMessageToSink;
-    using fnv_007bd2a0::DAT_011d3114;
-    using fnv_007bd2a0::DAT_011d3db4;
-    using fnv_007bd2a0::DAT_011d3abc;
-    using fnv_007bd2a0::DAT_011d4e7c;
-    using fnv_007bd2a0::DAT_011d3a98;
-    using fnv_007bd2a0::DAT_011d2ff4;
-    using fnv_007bd2a0::DAT_011d5050;
-    using fnv_007bd2a0::DAT_011d3474;
-    using fnv_007bd2a0::DAT_011d3f88;
-    using fnv_007bd2a0::DAT_011d3f4c;
-    using fnv_007bd2a0::DAT_011d4dbc;
-    using fnv_007bd2a0::DAT_011d2424;
+    using fnv_007bd2a0::sPlural;
+    using fnv_007bd2a0::sRemoveItemfromInventory;
+    using fnv_007bd2a0::sGamblingBannedText;
+    using fnv_007bd2a0::sAddItemtoInventory;
+    using fnv_007bd2a0::sLuckyWinText;
+    using fnv_007bd2a0::sYouWinText;
+    using fnv_007bd2a0::sCasinoChipText;
+    using fnv_007bd2a0::sYouLoseText;
+    using fnv_007bd2a0::sYouBreakEvenText;
+    using fnv_007bd2a0::sPayoutText;
+    using fnv_007bd2a0::sBetText;
+    using fnv_007bd2a0::sGamblingBrokeText;
     using fnv_007bd2a0::FormX;
     using fnv_007bd2a0::TESFullName_GetFullName;
     using fnv_007bd2a0::PlayerX;
-    using fnv_007bd2a0::DAT_011dea3c;
+    using fnv_007bd2a0::crt_pPlayer;
     using fnv_007bd2a0::CasinoStats;
     using fnv_007bd2a0::DAT_011da87c;
     using fnv_007bd2a0::CasinoLimits;
@@ -2476,15 +2479,15 @@ void RouletteMenu::DoIdle_007bd2a0()
     using fnv_007bd2a0::DAT_011da880;
     using fnv_007bd2a0::GamepadX;
     using fnv_007bd2a0::InputX;
-    using fnv_007bd2a0::DAT_011dea0c;
+    using fnv_007bd2a0::appMain;
     using fnv_007bd2a0::TimerX;
-    using fnv_007bd2a0::DAT_011f6394;
-    using fnv_007bd2a0::DAT_011da8a0;
-    using fnv_007bd2a0::DAT_011da86c;
+    using fnv_007bd2a0::appTimer;
+    using fnv_007bd2a0::RouletteMenu_spModel_View;
+    using fnv_007bd2a0::RouletteMenu_iUT_X;
     using fnv_007bd2a0::DAT_011da870;
     using fnv_007bd2a0::Interface_IsTopMenuID;
     using fnv_007bd2a0::NiAbs_00408820;
-    using fnv_007bd2a0::FUN_00715d40;
+    using fnv_007bd2a0::InterfaceManager_GetScreenWidth;
     using fnv_007bd2a0::InterfaceManager_GetRealScreenWidth;
     using fnv_007bd2a0::s_fSpinTime;
     using fnv_007bd2a0::s_iLastState;
@@ -2501,7 +2504,7 @@ void RouletteMenu::DoIdle_007bd2a0()
     }
     else if (bActive2)
     {
-        iElapsed = DAT_011f6394.FUN_00825c00() - m_iLastTime;
+        iElapsed = appTimer.FUN_00825c00() - m_iLastTime;
         if (iElapsed > 1000)
         {
             iElapsed = 0;
@@ -2530,8 +2533,8 @@ void RouletteMenu::DoIdle_007bd2a0()
     InterfaceManager_GetSingleton();
     if (InterfaceManager_Has360Controller())
     {
-        iStickX3 = DAT_011dea0c->Main_GetControls()->GetAxisState(0, 7);
-        iStickY5 = DAT_011dea0c->Main_GetControls()->GetAxisState(0, 8);
+        iStickX3 = appMain->Main_GetControls()->GetAxisState(0, 7);
+        iStickY5 = appMain->Main_GetControls()->GetAxisState(0, 8);
         if (NiAbs_00408820((float)iStickX3) <= 7849.0)
         {
             iStickX3 = 0;
@@ -2549,10 +2552,10 @@ void RouletteMenu::DoIdle_007bd2a0()
     }
     else
     {
-        fMoveX4 = -DAT_011dea0c->Main_GetControls()->Controls_GetMouseAxis(1) * (FUN_00715d40() / InterfaceManager_GetRealScreenWidth()) / 10.0;
-        fMoveY4 = DAT_011dea0c->Main_GetControls()->Controls_GetMouseAxis(2) * (FUN_00715d40() / InterfaceManager_GetRealScreenWidth()) / 10.0;
+        fMoveX4 = -appMain->Main_GetControls()->Controls_GetMouseAxis(1) * (InterfaceManager_GetScreenWidth() / InterfaceManager_GetRealScreenWidth()) / 10.0;
+        fMoveY4 = appMain->Main_GetControls()->Controls_GetMouseAxis(2) * (InterfaceManager_GetScreenWidth() / InterfaceManager_GetRealScreenWidth()) / 10.0;
     }
-    m_iLastTime = DAT_011f6394.FUN_00825c00();
+    m_iLastTime = appTimer.FUN_00825c00();
     s_iLastState = m_iFadeIndex;
     switch (m_iFadeIndex)
     {
@@ -2560,18 +2563,18 @@ void RouletteMenu::DoIdle_007bd2a0()
         if (FUN_0059bb30() != 2)
         {
             InterfaceManager_GetSingleton()->FUN_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
-            FUN_00726070()->FUN_00700320(0x1772, 1);
-            FUN_00a1d910();
+            FUN_00726070()->Tile_Set_2(0x1772, 1);
+            Menu_StartFadeOut();
             int iChipDiff;
-            if ((iChipDiff = m_iChips - DAT_011dea3c->FUN_00575610(DAT_011da880->TESCasino_GetChipType())) < 0)
+            if ((iChipDiff = m_iChips - crt_pPlayer->TESObjectREFR_GetInventoryObjectCount(DAT_011da880->TESCasino_GetChipType())) < 0)
             {
-                DAT_011dea3c->RemoveItem(DAT_011da880->TESCasino_GetChipType(), 0, -iChipDiff, 0, 0, 0, 0, 0, 1, 0);
+                crt_pPlayer->RemoveItem(DAT_011da880->TESCasino_GetChipType(), 0, -iChipDiff, 0, 0, 0, 0, 0, 1, 0);
                 BSString kLostMsg;
                 BSStringT_char_SPrintF(&kLostMsg, "%i %s%s %s", -iChipDiff, TESFullName_GetFullName(DAT_011da880->TESCasino_GetChipType()),
-                             DAT_011d3114.FUN_00403df0(), DAT_011d3db4.FUN_00403df0());
+                             sPlural.Setting_String_2(), sRemoveItemfromInventory.Setting_String_2());
                 DispatchMessageToSink(kLostMsg.CStr(), 0,
                                       "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds",
-                                      DAT_011dea3c->Actor_GetPickUpSoundName(DAT_011da880->TESCasino_GetChipType(), 1, 0), 2.0f, 0);
+                                      crt_pPlayer->Actor_GetPickUpSoundName(DAT_011da880->TESCasino_GetChipType(), 1, 0), 2.0f, 0);
             }
             else if (iChipDiff > 0)
             {
@@ -2580,17 +2583,17 @@ void RouletteMenu::DoIdle_007bd2a0()
                 kChange.AddObject(reinterpret_cast<TESForm*>(DAT_011da880->TESCasino_GetChipType()), iChipDiff, 0);
                 if (DAT_011da87c->iEarnings < DAT_011da880->GetFieldAt210())
                 {
-                    kChange.AddContainerToReference(reinterpret_cast<TESObjectREFR*>(DAT_011dea3c), false);
+                    kChange.AddContainerToReference(reinterpret_cast<TESObjectREFR*>(crt_pPlayer), false);
                 }
                 else
                 {
-                    kChange.AddContainerToReference(reinterpret_cast<TESObjectREFR*>(DAT_011dea3c), true);
+                    kChange.AddContainerToReference(reinterpret_cast<TESObjectREFR*>(crt_pPlayer), true);
                     BSString kWonMsg;
                     BSStringT_char_SPrintF(&kWonMsg, "%i %s%s %s\n%s", iChipDiff, TESFullName_GetFullName(DAT_011da880->TESCasino_GetChipType()),
-                                 DAT_011d3114.FUN_00403df0(), DAT_011d4e7c.FUN_00403df0(), DAT_011d3abc.FUN_00403df0());
+                                 sPlural.Setting_String_2(), sAddItemtoInventory.Setting_String_2(), sGamblingBannedText.Setting_String_2());
                     DispatchMessageToSink(kWonMsg.CStr(), 0,
                                           "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds",
-                                          DAT_011dea3c->Actor_GetPickUpSoundName(DAT_011da880->TESCasino_GetChipType(), 1, 0), 2.0f, 0);
+                                          crt_pPlayer->Actor_GetPickUpSoundName(DAT_011da880->TESCasino_GetChipType(), 1, 0), 2.0f, 0);
                 }
             }
             if (m_bLimitUp)
@@ -2598,7 +2601,7 @@ void RouletteMenu::DoIdle_007bd2a0()
                 NotifyObj* pNotify = DAT_011da880->TESCasino_GetQuest();
                 if (pNotify)
                 {
-                    pNotify->FUN_0060c9c0(1);
+                    pNotify->TESQuest_SetEnabled(1);
                 }
             }
         }
@@ -2611,54 +2614,54 @@ void RouletteMenu::DoIdle_007bd2a0()
         if (s_fSpinTime == 0.0)
         {
             reinterpret_cast<RouletteAudio*>(BSAudio_QInstance())->GetSoundHandleByEditorID("GAMERouletteSpin", 0x121).Play(false);
-            m_pInfoTile->FUN_00700320(0xfa3, 0);
-            reinterpret_cast<AnimCtrl*>(m_pAnimCtrl)->FUN_0047aab0(reinterpret_cast<AnimSeq*>(m_apSpinSeq[m_iRouletteResult]), 0, 0, 1.0f, 0.0f, 0);
+            m_pInfoTile->Tile_Set_2(0xfa3, 0);
+            reinterpret_cast<AnimCtrl*>(m_pAnimCtrl)->NiControllerManager_ActivateSequence(reinterpret_cast<AnimSeq*>(m_apSpinSeq[m_iRouletteResult]), 0, 0, 1.0f, 0.0f, 0);
             m_bSpinning = true;
             ShiftWheelTexture(m_iResult);
         }
         if (1)
         {
             ColorFlags kBallFlags(s_fSpinTime, true, false);
-            reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())->FUN_0043b4a0(0)->NiAVObject_Update(kBallFlags);
+            reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())->NiNode_GetAt(0)->NiAVObject_Update(kBallFlags);
         }
         if (reinterpret_cast<AnimSeq*>(m_apSpinSeq[m_iRouletteResult])->GetEndKeyTime_00508100() / 2.0 < s_fSpinTime && m_bSpinning)
         {
             ResetBetChips();
             m_iChipNode = 3;
-            NiPoint3 kPos = *reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())->FUN_0043b4a0(2)->GetTranslate_0043c490();
-            reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())->FUN_0043b4a0(m_iChipNode)->NiAVObject_SetTranslate_004bc1f0(kPos.x, kPos.y, 0.0f);
+            NiPoint3 kPos = *reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())->NiNode_GetAt(2)->GetTranslate_0043c490();
+            reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())->NiNode_GetAt(m_iChipNode)->NiAVObject_SetTranslate_3(kPos.x, kPos.y, 0.0f);
             SetBetChip();
             m_bSpinning = false;
         }
         if (reinterpret_cast<AnimSeq*>(m_apSpinSeq[m_iRouletteResult])->GetEndKeyTime_00508100() < s_fSpinTime)
         {
             m_iFadeIndex = 3;
-            reinterpret_cast<AnimCtrl*>(m_pAnimCtrl)->FUN_0047b220(reinterpret_cast<AnimSeq*>(m_apSpinSeq[m_iRouletteResult]), 0.0f);
+            reinterpret_cast<AnimCtrl*>(m_pAnimCtrl)->NiControllerManager_DeactivateSequence(reinterpret_cast<AnimSeq*>(m_apSpinSeq[m_iRouletteResult]), 0.0f);
         }
         break;
     case 3: {
         m_iFadeIndex = 4;
         int iWinnings = 0;
-        ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(5, 255.0f);
-        ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(3, 255.0f);
-        ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(4, 128.0f);
+        ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(5, 255.0f);
+        ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(3, 255.0f);
+        ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(4, 128.0f);
         if (m_iBet < m_iMinBet)
         {
-            ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 128.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 128.0f);
         }
         else
         {
-            ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 255.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 255.0f);
         }
         if (m_iBet > m_iMaxBet || m_iBet == m_iChips)
         {
-            ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 128.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 128.0f);
         }
         else
         {
-            ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(7, 255.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(7, 255.0f);
         }
-        ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(8, 255.0f);
+        ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(8, 255.0f);
         while (m_pBets && *m_pBets->FUN_006815c0())
         {
             bool bWon = false;
@@ -2780,8 +2783,8 @@ void RouletteMenu::DoIdle_007bd2a0()
         }
         iWinnings -= m_iTotalBet;
         m_iChips += iWinnings;
-        reinterpret_cast<Tile*>(m_pChipsTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-        m_pChipsTile->FUN_00700320(DAT_011da86c, m_iChips);
+        reinterpret_cast<Tile*>(m_pChipsTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+        m_pChipsTile->Tile_Set_2(RouletteMenu_iUT_X, m_iChips);
         DAT_011da87c->iEarnings += iWinnings;
         UpdateEarningsString();
         char szResult[0x104];
@@ -2789,45 +2792,45 @@ void RouletteMenu::DoIdle_007bd2a0()
         {
             if (m_bSingular)
             {
-                BSsprintf(szResult, 0x104, "%s %d %s%s", DAT_011d3a98.FUN_00403df0(), iWinnings,
-                             DAT_011d5050.FUN_00403df0(), DAT_011d3114.FUN_00403df0());
+                BSsprintf(szResult, 0x104, "%s %d %s%s", sLuckyWinText.Setting_String_2(), iWinnings,
+                             sCasinoChipText.Setting_String_2(), sPlural.Setting_String_2());
             }
             else
             {
-                BSsprintf(szResult, 0x104, "%s %d %s%s", DAT_011d2ff4.FUN_00403df0(), iWinnings,
-                             DAT_011d5050.FUN_00403df0(), DAT_011d3114.FUN_00403df0());
+                BSsprintf(szResult, 0x104, "%s %d %s%s", sYouWinText.Setting_String_2(), iWinnings,
+                             sCasinoChipText.Setting_String_2(), sPlural.Setting_String_2());
             }
             reinterpret_cast<RouletteAudio*>(BSAudio_QInstance())->GetSoundHandleByEditorID("GAMERouletteWin", 0x121).Play(false);
-            reinterpret_cast<Tile*>(((RouletteMenu*)DAT_011da878)->m_pInfoTile)->SetTraitFloat(0xfc4, 1.0f);
-            ((RouletteMenu*)DAT_011da878)->m_pInfoTile->Tile_Set_00a01350(0xfc4, szResult, true);
-            ((RouletteMenu*)DAT_011da878)->m_pInfoTile->FUN_00700320(0xfa3, 1);
+            reinterpret_cast<Tile*>(((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile)->SetTraitFloat(0xfc4, 1.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile->Tile_Set_4(0xfc4, szResult, true);
+            ((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile->Tile_Set_2(0xfa3, 1);
         }
         else if (iWinnings < 0)
         {
-            BSsprintf(szResult, 0x104, "%s %d %s%s", DAT_011d3474.FUN_00403df0(), -iWinnings,
-                         DAT_011d5050.FUN_00403df0(), DAT_011d3114.FUN_00403df0());
-            reinterpret_cast<Tile*>(((RouletteMenu*)DAT_011da878)->m_pInfoTile)->SetTraitFloat(0xfc4, 1.0f);
-            ((RouletteMenu*)DAT_011da878)->m_pInfoTile->Tile_Set_00a01350(0xfc4, szResult, true);
-            ((RouletteMenu*)DAT_011da878)->m_pInfoTile->FUN_00700320(0xfa3, 1);
+            BSsprintf(szResult, 0x104, "%s %d %s%s", sYouLoseText.Setting_String_2(), -iWinnings,
+                         sCasinoChipText.Setting_String_2(), sPlural.Setting_String_2());
+            reinterpret_cast<Tile*>(((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile)->SetTraitFloat(0xfc4, 1.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile->Tile_Set_4(0xfc4, szResult, true);
+            ((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile->Tile_Set_2(0xfa3, 1);
         }
         else
         {
-            BSsprintf(szResult, 0x104, "%s", DAT_011d3f88.FUN_00403df0());
-            reinterpret_cast<Tile*>(((RouletteMenu*)DAT_011da878)->m_pInfoTile)->SetTraitFloat(0xfc4, 1.0f);
-            ((RouletteMenu*)DAT_011da878)->m_pInfoTile->Tile_Set_00a01350(0xfc4, szResult, true);
-            ((RouletteMenu*)DAT_011da878)->m_pInfoTile->FUN_00700320(0xfa3, 1);
+            BSsprintf(szResult, 0x104, "%s", sYouBreakEvenText.Setting_String_2());
+            reinterpret_cast<Tile*>(((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile)->SetTraitFloat(0xfc4, 1.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile->Tile_Set_4(0xfc4, szResult, true);
+            ((RouletteMenu*)RouletteMenu_pMe)->m_pInfoTile->Tile_Set_2(0xfa3, 1);
         }
         m_iChipCount = 0;
         m_iChipNode = 3;
         m_iTotalBet = 0;
         m_iBet = 0;
-        reinterpret_cast<Tile*>(((RouletteMenu*)DAT_011da878)->m_pBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-        ((RouletteMenu*)DAT_011da878)->m_pBetTile->FUN_00700320(DAT_011da86c, m_iTotalBet);
+        reinterpret_cast<Tile*>(((RouletteMenu*)RouletteMenu_pMe)->m_pBetTile)->SetTraitFloat(RouletteMenu_iUT_X, 1.0f);
+        ((RouletteMenu*)RouletteMenu_pMe)->m_pBetTile->Tile_Set_2(RouletteMenu_iUT_X, m_iTotalBet);
         if (m_iBet == 0)
         {
             m_iBet = m_iMinBet;
-            reinterpret_cast<Tile*>(((RouletteMenu*)DAT_011da878)->m_pMaxBetTile)->SetTraitFloat(DAT_011da86c, (float)m_iBet);
-            ((RouletteMenu*)DAT_011da878)->m_pMaxBetTile->FUN_00700320(DAT_011da86c, m_iBet);
+            reinterpret_cast<Tile*>(((RouletteMenu*)RouletteMenu_pMe)->m_pMaxBetTile)->SetTraitFloat(RouletteMenu_iUT_X, (float)m_iBet);
+            ((RouletteMenu*)RouletteMenu_pMe)->m_pMaxBetTile->Tile_Set_2(RouletteMenu_iUT_X, m_iBet);
         }
         m_iFadeIndex = 4;
         int iMaxWin = DAT_011da880->TESCasino_GetData()->iMaxWin;
@@ -2849,7 +2852,7 @@ void RouletteMenu::DoIdle_007bd2a0()
         {
             RouletteMenu_Close();
         }
-        ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 255.0f);
+        ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 255.0f);
         break;
     }
     case 4:
@@ -2862,18 +2865,18 @@ void RouletteMenu::DoIdle_007bd2a0()
             m_fCursorY < (double)-13.3f ? m_fCursorY = -13.3f : 0.0f;
             m_fCursorX > 28.0 ? m_fCursorX = 28.0f : 0.0f;
             m_fCursorY > (double)13.1f ? m_fCursorY = 13.1f : 0.0f;
-            reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())->FUN_0043b4a0(2)->NiAVObject_SetTranslate_004bc1f0(m_fCursorX, m_fCursorY, m_fCursorZ);
-            reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())->FUN_0043b4a0(2)->NiAVObject_Update(ColorFlags(0.0f, false, false));
+            reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())->NiNode_GetAt(2)->NiAVObject_SetTranslate_3(m_fCursorX, m_fCursorY, m_fCursorZ);
+            reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())->NiNode_GetAt(2)->NiAVObject_Update(ColorFlags(0.0f, false, false));
             if (m_iChipCount < 10)
             {
-                reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())
-                    ->FUN_0043b4a0(m_iChipNode)
-                    ->NiAVObject_SetTranslate_004bc1f0(m_fCursorX, m_fCursorY,
-                                   reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())->FUN_0043b4a0(m_iChipNode)->GetTranslate_0043c490()->z);
-                reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())->FUN_0043b4a0(m_iChipNode + 10)->NiAVObject_SetTranslate_004bc1f0(m_fCursorX, m_fCursorY, 0.0f);
-                reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())->FUN_0043b4a0(m_iChipNode)->NiAVObject_Update(ColorFlags(0.0f, false, false));
-                reinterpret_cast<NiObj*>(DAT_011da8a0.Modelloader_GetReferencedThis())
-                    ->FUN_0043b4a0(m_iChipNode + 10)
+                reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())
+                    ->NiNode_GetAt(m_iChipNode)
+                    ->NiAVObject_SetTranslate_3(m_fCursorX, m_fCursorY,
+                                   reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())->NiNode_GetAt(m_iChipNode)->GetTranslate_0043c490()->z);
+                reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())->NiNode_GetAt(m_iChipNode + 10)->NiAVObject_SetTranslate_3(m_fCursorX, m_fCursorY, 0.0f);
+                reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())->NiNode_GetAt(m_iChipNode)->NiAVObject_Update(ColorFlags(0.0f, false, false));
+                reinterpret_cast<NiObj*>(RouletteMenu_spModel_View.Modelloader_GetReferencedThis())
+                    ->NiNode_GetAt(m_iChipNode + 10)
                     ->NiAVObject_Update(ColorFlags(0.0f, false, false));
             }
             int iHover = GetBetIndex();
@@ -2881,58 +2884,58 @@ void RouletteMenu::DoIdle_007bd2a0()
             {
                 if (m_pHighlight)
                 {
-                    m_pHighlight->FUN_00450f90(true);
+                    m_pHighlight->NiAVObject_SetAppCulled(true);
                 }
                 m_pHighlight = reinterpret_cast<NiAVObject*>(BSUtilities_GetObjectByName(reinterpret_cast<NiObj*>(m_pTableNode), m_aSlots[iHover].szNodeName));
                 if (m_pHighlight == 0)
                 {
                     m_pHighlight = m_pTableNode->GetObjectByName(NiFixedString(static_cast<const char*>(m_aSlots[iHover].szNodeName)));
                 }
-                m_pInfoTile->Tile_Set_00a01350(0xfc4, m_aSlots[iHover].szLabel, true);
-                if (m_pValidMarker->GetAppCulled_00456610())
+                m_pInfoTile->Tile_Set_4(0xfc4, m_aSlots[iHover].szLabel, true);
+                if (m_pValidMarker->NiAVObject_GetAppCulled())
                 {
                     if (s_bValidBet)
                     {
                         s_bValidBet = !s_bValidBet;
                         reinterpret_cast<RouletteAudio*>(BSAudio_QInstance())->GetSoundHandleByEditorID("GAMERouletteValidBet", 0x121).Play(false);
                     }
-                    m_pValidMarker->FUN_00450f90(false);
-                    m_pInvalidMarker->FUN_00450f90(true);
+                    m_pValidMarker->NiAVObject_SetAppCulled(false);
+                    m_pInvalidMarker->NiAVObject_SetAppCulled(true);
                 }
-                m_pHighlight->FUN_00450f90(false);
+                m_pHighlight->NiAVObject_SetAppCulled(false);
             }
             else
             {
                 char szInvalid[0x104];
-                BSsprintf(szInvalid, 0x104, "%s: \n%s: ", DAT_011d4dbc.FUN_00403df0(), DAT_011d3f4c.FUN_00403df0());
-                m_pInfoTile->Tile_Set_00a01350(0xfc4, szInvalid, true);
-                if (m_pInvalidMarker->GetAppCulled_00456610())
+                BSsprintf(szInvalid, 0x104, "%s: \n%s: ", sBetText.Setting_String_2(), sPayoutText.Setting_String_2());
+                m_pInfoTile->Tile_Set_4(0xfc4, szInvalid, true);
+                if (m_pInvalidMarker->NiAVObject_GetAppCulled())
                 {
                     if (!s_bValidBet)
                     {
                         s_bValidBet = !s_bValidBet;
                         reinterpret_cast<RouletteAudio*>(BSAudio_QInstance())->GetSoundHandleByEditorID("GAMERouletteInvalidBet", 0x121).Play(false);
                     }
-                    m_pValidMarker->FUN_00450f90(true);
-                    m_pInvalidMarker->FUN_00450f90(false);
+                    m_pValidMarker->NiAVObject_SetAppCulled(true);
+                    m_pInvalidMarker->NiAVObject_SetAppCulled(false);
                 }
                 if (m_pHighlight)
                 {
-                    m_pHighlight->FUN_00450f90(true);
+                    m_pHighlight->NiAVObject_SetAppCulled(true);
                 }
             }
         }
         if (m_iChips < m_iBet + m_iTotalBet)
         {
             m_iBet = m_iChips - m_iTotalBet;
-            reinterpret_cast<Tile*>(((RouletteMenu*)DAT_011da878)->m_pMaxBetTile)->SetTraitFloat(DAT_011da870, 1.0f);
-            ((RouletteMenu*)DAT_011da878)->m_pMaxBetTile->FUN_00700320(DAT_011da870, m_iBet);
-            ((RouletteMenu*)DAT_011da878)->SetTileTextAlpha(6, 128.0f);
+            reinterpret_cast<Tile*>(((RouletteMenu*)RouletteMenu_pMe)->m_pMaxBetTile)->SetTraitFloat(DAT_011da870, 1.0f);
+            ((RouletteMenu*)RouletteMenu_pMe)->m_pMaxBetTile->Tile_Set_2(DAT_011da870, m_iBet);
+            ((RouletteMenu*)RouletteMenu_pMe)->SetTileTextAlpha(6, 128.0f);
         }
         if (m_iChips < m_iMinBet)
         {
             char szBroke[0x104];
-            BSsprintf(szBroke, 0x104, DAT_011d2424.FUN_00403df0());
+            BSsprintf(szBroke, 0x104, sGamblingBrokeText.Setting_String_2());
             DispatchMessageToSink(szBroke, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_surprised.dds", 0,
                                   2.0f, 0);
             reinterpret_cast<RouletteAudio*>(BSAudio_QInstance())->GetSoundHandleByEditorID("UIPopUpMessageGeneral", 0x121).Play(false);

@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 
 class ActorX;
-class Range6aa4;
+class PathingRequest_View22;
 class MeshX;
 class InfoF;
 class ParamX;
@@ -39,17 +39,17 @@ public:
     int BuildNodePath(ActorX* apRequest, TriRef20* aStartNode, ParamX* apReturnNodeArray, int apReturnLinkArray);
     bool IsGoalNode(NavData6aa4* apNode);
 
-    int GetKeyForNode_006a94f0(NavMeshStandIn* pMesh, unsigned short usTri,
+    int NavMeshSearchFlee_GetKeyForNode(NavMeshStandIn* pMesh, unsigned short usTri,
                      float m_fPathingCostCur, NavSearchNode** ppNode);
-    int GetKeyForNode_006a94f0(MeshX* pMesh, unsigned short usTri);
-    int FUN_006a7e00(int aiKey);
-    void FUN_006a7c90(int aiKey, InfoF* aNodeData, float afHeuristic);
-    void FUN_006a7d60(ParamX* apReturnArray, int apReturnLinkArray, int abReturnBestPathIfFailed);
+    int NavMeshSearchFlee_GetKeyForNode(MeshX* pMesh, unsigned short usTri);
+    int AStarSearch_GetOrCreateAStarNode(int aiKey);
+    void AStarSearch_AddStartNode(int aiKey, InfoF* aNodeData, float afHeuristic);
+    void AStarSearch_Search(ParamX* apReturnArray, int apReturnLinkArray, int abReturnBestPathIfFailed);
 
     union
     {
         ActorX* m_pActor;
-        Range6aa4* m_pkActor;
+        PathingRequest_View22* m_pkActor;
     };
     TriRef20 StartNode; // src: XBOX_RETAIL_PDB +0x20a8 (old: m_kInfo)
     NiPoint3 AvoidNodeCenter; // src: XBOX_RETAIL_PDB +0x20bc (old: m_kStartPoint)

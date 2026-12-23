@@ -12,43 +12,43 @@ struct B2_4fe
     virtual ~B2_4fe();
     unsigned char pad[0x1c];
 };
-struct FUN_00511950 : public TESForm, public B2_4fe
+struct TESObjectANIO_View3 : public TESForm, public B2_4fe // src: XBOX_RETAIL_PDB 0x823388c0 (old: FUN_00511950)
 {
     int pAnim;
-    FUN_00511950();
-    virtual ~FUN_00511950();
+    TESObjectANIO_View3();
+    virtual ~TESObjectANIO_View3();
 };
 void operator delete(void*);
-struct FUN_005119e0_obj
+struct TESObjectANIO_View // src: XBOX_RETAIL_PDB 0x82338d18 (old: FUN_005119e0_obj)
 {
-    void FUN_00511a10();
+    void TESObjectANIO_Destructor();
     void* Destroy(unsigned int flags);
 };
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void __thiscall M();
 };
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void __thiscall M();
 };
-struct S_0048a520
+struct TESModelTextureSwap_View7 // src: XBOX_RETAIL_PDB 0x822d1968 (old: S_0048a520)
 {
     void __thiscall ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct _ref_0084e3a0_t
+struct TESForm_View126 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: _ref_0084e3a0_t)
 {
     unsigned int __thiscall _ref_0084e3a0();
 };
 unsigned int __cdecl _FUN_00485910(unsigned int, unsigned int);
-struct FUN_00511d10_shell
+struct TESObjectANIO_View4 // src: XBOX_RETAIL_PDB 0x82338bb0 (old: FUN_00511d10_shell)
 {
     void __thiscall TESObjectANIO_Save();
 };
-class B511A10Form
+class TESForm_View20 // src: XBOX_RETAIL_PDB 0x822cd648 (old: B511A10Form)
 {
   public:
-    virtual ~B511A10Form();
+    virtual ~TESForm_View20();
 
     unsigned char m_cFormType;
     unsigned int m_iFormFlags;
@@ -56,10 +56,10 @@ class B511A10Form
     void* m_pkSourceFile;
     void* m_pkNextSourceFile;
 };
-class B511A10TextureSwap
+class TESModelTextureSwap_View // src: XBOX_RETAIL_PDB 0x822d2340 (old: B511A10TextureSwap)
 {
   public:
-    virtual ~B511A10TextureSwap();
+    virtual ~TESModelTextureSwap_View();
 
     const char* m_pcModel;
     unsigned short m_usLength;
@@ -70,10 +70,10 @@ class B511A10TextureSwap
     void* m_pkSwapItem;
     void* m_pkSwapNext;
 };
-class FUN_00511a10_cls : public B511A10Form, public B511A10TextureSwap
+class TESObjectANIO_View2 : public TESForm_View20, public TESModelTextureSwap_View // src: XBOX_DEBUG_PDB 0x82672428 (old: FUN_00511a10_cls)
 {
   public:
-    virtual ~FUN_00511a10_cls();
+    virtual ~TESObjectANIO_View2();
     void ClearData();
 };
 

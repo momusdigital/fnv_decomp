@@ -27,7 +27,7 @@ struct ReadWriteLock
     unsigned int m_uiWriterThreadId;
 };
 typedef char _sizecheck_BSReadWriteLock[sizeof(ReadWriteLock) == 8 ? 1 : -1];
-struct FUN_00aa62e0_shell : public ReadWriteLock
+struct BSReadWriteLock_View3 : public ReadWriteLock // src: XBOX_DEBUG_PDB 0x830f4468 (old: FUN_00aa62e0_shell)
 {
     void BSReadWriteLock_UnlockWrite();
 };
@@ -39,7 +39,7 @@ __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* D
 // src: XBOX_PDB 0x00aa62e0
 // pdb: BSReadWriteLock::UnlockWrite | BSReadWriteLock.obj | debug, upstream name already matches, high
 // pdb locals: uicurrentThread
-void FUN_00aa62e0_shell::BSReadWriteLock_UnlockWrite()
+void BSReadWriteLock_View3::BSReadWriteLock_UnlockWrite()
 {
     m_uiLockState -= 1;
     if (m_uiLockState == 0x80000000)
@@ -55,9 +55,10 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 // @fnv 0x00aa6060
+// src: XBOX_RETAIL_PDB 0x8286b858
 // pdb: BSReadWriteLock::LockForWrite | BSReadWriteLock.obj | retail, call graph, high
 // pdb locals: uicurrentThread, uimarkedLock, uiunmarkedLock
-void __fastcall AcquireLock(ReadWriteLock* lock)
+void __fastcall BSReadWriteLock_LockForWrite(ReadWriteLock* lock)
 {
     unsigned int uiz;
     unsigned int uia;
@@ -89,7 +90,7 @@ extern "C"
     __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
     __declspec(dllimport) void __stdcall Sleep(unsigned long);
 }
-struct Lock00aa6120
+struct BSReadWriteLock_View4 // src: XBOX_RETAIL_PDB 0x8286b9e8 (old: Lock00aa6120)
 {
     unsigned int state;
     unsigned long owner;
@@ -99,7 +100,7 @@ struct Lock00aa6120
 // src: COMMUNITY 0x00aa6120
 // pdb: BSReadWriteLock::TryLockForRead | BSReadWriteLock.obj | retail, upstream name already matches, high
 // pdb locals: uicurrentThread, blocked, uioldLockCount
-bool Lock00aa6120::BSReadWriteLock_TryLockForRead()
+bool BSReadWriteLock_View4::BSReadWriteLock_TryLockForRead()
 {
     bool bLocked = false;
     unsigned long dwThreadId = GetCurrentThreadId();
@@ -131,7 +132,7 @@ extern "C"
     __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
     __declspec(dllimport) void __stdcall Sleep(unsigned long);
 }
-struct Lock00aa61b0
+struct BSReadWriteLock_View5 // src: XBOX_DEBUG_PDB 0x830f41a8 (old: Lock00aa61b0)
 {
     unsigned int state;
     unsigned long owner;
@@ -142,7 +143,7 @@ struct Lock00aa61b0
 // src: COMMUNITY 0x00aa61b0
 // pdb: BSReadWriteLock::TryLockForWrite | BSReadWriteLock.obj | debug, upstream name already matches, high
 // pdb locals: uicurrentThread, blocked
-bool Lock00aa61b0::BSReadWriteLock_TryLockForWrite()
+bool BSReadWriteLock_View5::BSReadWriteLock_TryLockForWrite()
 {
     bool bLocked = false;
     unsigned long dwThreadId = GetCurrentThreadId();
@@ -170,7 +171,7 @@ extern "C"
     __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
     __declspec(dllimport) void __stdcall Sleep(unsigned long);
 }
-struct Lock00aa6220
+struct BSReadWriteLock_View6 // src: XBOX_RETAIL_PDB 0x8286bb00 (old: Lock00aa6220)
 {
     unsigned int state;
     unsigned long owner;
@@ -181,7 +182,7 @@ struct Lock00aa6220
 // src: COMMUNITY 0x00aa6220
 // pdb: BSReadWriteLock::TryLockForWriteAndReserve | BSReadWriteLock.obj | retail, upstream name already matches, high
 // pdb locals: uicurrentThread, blocked, uilockCopy, uinewLock
-bool Lock00aa6220::BSReadWriteLock_TryLockForWriteAndReserve()
+bool BSReadWriteLock_View6::BSReadWriteLock_TryLockForWriteAndReserve()
 {
     bool bLocked = false;
     unsigned long dwThreadId = GetCurrentThreadId();
@@ -215,7 +216,7 @@ bool Lock00aa6220::BSReadWriteLock_TryLockForWriteAndReserve()
 }  // namespace fnv_00aa6220
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct Lock00aa62c0
+struct BSReadWriteLock_View7 // src: XBOX_DEBUG_PDB 0x830f43c8 (old: Lock00aa62c0)
 {
     long count;
     void BSReadWriteLock_UnlockRead();
@@ -223,7 +224,7 @@ struct Lock00aa62c0
 // @fnv 0x00aa62c0
 // src: XBOX_PDB 0x00aa62c0
 // pdb: BSReadWriteLock::UnlockRead | BSReadWriteLock.obj | debug, upstream name already matches, high
-void Lock00aa62c0::BSReadWriteLock_UnlockRead()
+void BSReadWriteLock_View7::BSReadWriteLock_UnlockRead()
 {
     InterlockedDecrement(&count);
 }

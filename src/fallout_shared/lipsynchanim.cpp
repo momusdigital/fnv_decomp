@@ -39,7 +39,7 @@ bool LipSyncAnimation::ApplyToAnimationData(BSFaceGenAnimationData* animation, f
 // pdb locals: pfloatBuffer
 void* LipSyncAnimation::DeleteThis(unsigned int flags)
 {
-    ReleaseStorage_004d5080();
+    LipSynchAnim_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -112,10 +112,11 @@ bool __cdecl LipSynchAnim_Decompress(NiBinaryStream*, char*, unsigned int, unsig
 
 // Reads a 12-byte header from the stream, decompresses or reads the payload into a buffer, parses it into an animation, and deletes the stream and buffer.
 // @fnv 0x004d5350
+// src: XBOX_RETAIL_PDB 0x8230d6a8
 // pdb: LipSynchAnim::LoadFromFile | LipSynchAnim.obj | debug, object-file run extension, low
 // pdb params: apFile
 // pdb locals: isize, pretval, pdata, LHead, pbuffer, nIndex, ibufferSize, pEnd
-LipSyncAnimation* __cdecl ReadAnimationFromStream(Stream* stream)
+LipSyncAnimation* __cdecl LipSynchAnim_LoadFromFile_2(Stream* stream)
 {
     Header headerTmp;
     char* buffer_;

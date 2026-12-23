@@ -13,9 +13,9 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/tesobjectclot.cpp
 
 // @fnv 0x005156b0
-// src: XBOX_PDB 0x005156b0
+// src: XBOX_DEBUG_PDB 0x82677088 (was XBOX_PDB)
 // pdb: TESObjectCLOT::InitializeData | TESObjectCLOT.obj | debug, object-file gap fill, medium
-void TESObjectCLOT::InitializeData_005156b0()
+void TESObjectCLOT::TESObjectCLOT_InitializeData()
 {
     TESEnchantableForm::SetCastingType(3);
 }
@@ -26,24 +26,24 @@ struct BipedModelSave : TESBipedModelForm
     void TESBipedModelForm_Save();
 };
 
-struct FUN_00485e00_shell
+struct TESForm_View13 // src: XBOX_DEBUG_PDB 0x825965e0 (old: FUN_00485e00_shell)
 {
     void TESForm_SaveData();
 };
 
 // @fnv 0x00515f40
-// src: XBOX_PDB 0x00515f40
+// src: XBOX_RETAIL_PDB 0x8233bd00 (was XBOX_PDB)
 // pdb: TESObjectCLOT::Save | TESObjectCLOT.obj | retail, vtable slot, high
-void TESObjectCLOT::Save_00515f40()
+void TESObjectCLOT::TESObjectCLOT_Save()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
-    TESScriptableForm::Save_0048cca0();
+    TESFullName::TESFullName_Save();
+    TESScriptableForm::TESScriptableForm_Save();
     TESEnchantableForm::Save();
     reinterpret_cast<BipedModelSave*>(reinterpret_cast<char*>(this) + 0x68)->TESBipedModelForm_Save();
     BGSDestructibleObjectForm::Save();
     BGSEquipType::Save();
-    reinterpret_cast<FUN_00485e00_shell*>(this)->TESForm_SaveData();
+    reinterpret_cast<TESForm_View13*>(this)->TESForm_SaveData();
     TESForm::FinishFormRecord();
 }
 
@@ -68,7 +68,7 @@ extern unsigned int _data_011c16bc;
 TESObjectCLOT::TESObjectCLOT()
 {
     TESForm::SetFormType(static_cast<ENUM_FORM_ID>(0x1a));
-    InitializeData_005156b0();
+    TESObjectCLOT_InitializeData();
 }
 
 namespace fnv_005156d0 {
@@ -113,30 +113,30 @@ extern "C" void* __cdecl _alloca(size_t);
 
 struct RecordReader
 {
-    unsigned char FUN_00472660();
+    unsigned char TESFile_GetTESForm_2();
     int TESFile_GetTESChunk();
-    bool FUN_004726f0();
+    bool TESFile_NextChunk();
     unsigned int GetField25C();
-    void ReadChunkInt(unsigned int*);
+    void TESFile_GetChunkData(unsigned int*);
     void ReadChunkData(unsigned short*);
-    void FUN_00472890(void*, unsigned int);
-    unsigned short FUN_00403570();
-    bool FUN_00401680();
+    void TESFile_GetChunkData_2(void*, unsigned int);
+    unsigned short TESFile_GetFormVersion();
+    bool TESFile_QEndian();
 };
 struct BipedFlags
 {
     void BSEndian_Thunk();
     void QuestPerkEntryData_Endian();
 };
-void __cdecl ReadFullName(TESFullName*, RecordReader*);
+void __cdecl TESFullName_LoadFullNameChunk(TESFullName*, RecordReader*);
 void __cdecl BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm*, RecordReader*);
-void __cdecl FUN_004892d0(TESModelTextureSwap*, RecordReader*);
+void __cdecl TESModel_LoadModelChunk(TESModelTextureSwap*, RecordReader*);
 void __cdecl TESModel_LoadModelTextureChunk(TESModelTextureSwap*, RecordReader*);
 void __cdecl LoadModelTextureSwapChunk(TESModelTextureSwap*, RecordReader*);
 struct ClothingLoader : TESObjectCLOT
 {
-    void CallWithThis(RecordReader*);
-    void FUN_00484ab0(int);
+    void TESForm_LoadForm(RecordReader*);
+    void TESForm_SetInitialized(int);
     void TESForm_LoadData(RecordReader*, int, int);
     bool ReadFromStream(RecordReader*);
 };
@@ -146,11 +146,11 @@ struct ClothingLoader : TESObjectCLOT
 // pdb locals: chunkid, formid, pMessage, tempint, stempval, olddata
 bool ClothingLoader::ReadFromStream(RecordReader* apFile)
 {
-    unsigned char marker = apFile->FUN_00472660();
+    unsigned char marker = apFile->TESFile_GetTESForm_2();
     if (marker != 0x1a)
         return false;
-    CallWithThis(apFile);
-    FUN_00484ab0(0);
+    TESForm_LoadForm(apFile);
+    TESForm_SetInitialized(0);
     int chunk;
     while ((chunk = apFile->TESFile_GetTESChunk()) != 0)
     {
@@ -158,7 +158,7 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
         {
         case 0x44494445: {
             char* pEditorId = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(pEditorId, 0x200);
+            apFile->TESFile_GetChunkData_2(pEditorId, 0x200);
             SetEditorID_AtRuntime(pEditorId);
             break;
         }
@@ -167,12 +167,12 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
             break;
         }
         case 0x4c4c5546: {
-            ReadFullName(this ? reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(this) + 0x30) : 0, apFile);
+            TESFullName_LoadFullNameChunk(this ? reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(this) + 0x30) : 0, apFile);
             break;
         }
         case 0x49524353: {
             unsigned int formID = 0;
-            apFile->ReadChunkInt(&formID);
+            apFile->TESFile_GetChunkData(&formID);
             TESScriptableForm::FUN_006ecd40(formID);
             TESScriptableForm::InitItem(this);
             break;
@@ -180,7 +180,7 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
         case 0x4d544945:
         case 0x4d414e45: {
             unsigned int formID = 0;
-            apFile->ReadChunkInt(&formID);
+            apFile->TESFile_GetChunkData(&formID);
             reinterpret_cast<TESEnchantableForm*>(reinterpret_cast<char*>(this) + 0x48)->SetFormEnchanting(reinterpret_cast<EnchantmentItem*>(formID));
             break;
         }
@@ -192,19 +192,19 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
             break;
         }
         case 0x54444d42: {
-            if (apFile->FUN_00403570() < 11)
+            if (apFile->TESFile_GetFormVersion() < 11)
             {
                 unsigned int bipedData;
-                apFile->FUN_00472890(&bipedData, 4);
-                if (apFile->FUN_00401680())
+                apFile->TESFile_GetChunkData_2(&bipedData, 4);
+                if (apFile->TESFile_QEndian())
                     reinterpret_cast<BipedFlags*>(&bipedData)->BSEndian_Thunk();
                 this->bipedFlags = ((unsigned char*)&bipedData)[2];
                 this->partMask = *(unsigned short*)&bipedData;
             }
             else
             {
-                apFile->FUN_00472890(&this->partMask, 8);
-                if (apFile->FUN_00401680())
+                apFile->TESFile_GetChunkData_2(&this->partMask, 8);
+                if (apFile->TESFile_QEndian())
                     reinterpret_cast<BipedFlags*>(&this->partMask)->QuestPerkEntryData_Endian();
             }
             this->bipedFlags &= ~0x10;
@@ -212,13 +212,13 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
         }
         case 0x54434d42: {
             char* buffer = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(buffer, 0);
+            apFile->TESFile_GetChunkData_2(buffer, 0);
             this->modelRDT.SetModelFilePath(buffer);
             break;
         }
         case 0x4c444f4d: {
             char* buffer = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(buffer, 0);
+            apFile->TESFile_GetChunkData_2(buffer, 0);
             this->bipedModel[0].SetModelFilePath(buffer);
             break;
         }
@@ -231,16 +231,16 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
             break;
         }
         case 0x44444f4d: {
-            FUN_004892d0(&this->bipedModel[0], apFile);
+            TESModel_LoadModelChunk(&this->bipedModel[0], apFile);
             break;
         }
         case 0x44534f4d: {
-            FUN_004892d0(&this->bipedModel[1], apFile);
+            TESModel_LoadModelChunk(&this->bipedModel[1], apFile);
             break;
         }
         case 0x32444f4d: {
             char* buffer = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(buffer, 0);
+            apFile->TESFile_GetChunkData_2(buffer, 0);
             this->groundModel[0].SetModelFilePath(buffer);
             break;
         }
@@ -254,25 +254,25 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
         }
         case 0x4e4f4349: {
             char* buffer = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(buffer, 0);
+            apFile->TESFile_GetChunkData_2(buffer, 0);
             this->icon[0].AssignTextureName(buffer);
             break;
         }
         case 0x4f43494d: {
             char* buffer = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(buffer, 0);
+            apFile->TESFile_GetChunkData_2(buffer, 0);
             this->messageIcon[0].SetMessageIconTextureName(buffer);
             break;
         }
         case 0x3243494d: {
             char* buffer = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(buffer, 0);
+            apFile->TESFile_GetChunkData_2(buffer, 0);
             this->messageIcon[1].SetMessageIconTextureName(buffer);
             break;
         }
         case 0x33444f4d: {
             char* buffer = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(buffer, 0);
+            apFile->TESFile_GetChunkData_2(buffer, 0);
             this->bipedModel[1].SetModelFilePath(buffer);
             break;
         }
@@ -286,7 +286,7 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
         }
         case 0x34444f4d: {
             char* buffer = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(buffer, 0);
+            apFile->TESFile_GetChunkData_2(buffer, 0);
             this->groundModel[1].SetModelFilePath(buffer);
             break;
         }
@@ -300,7 +300,7 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
         }
         case 0x324f4349: {
             char* buffer = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(buffer, 0);
+            apFile->TESFile_GetChunkData_2(buffer, 0);
             this->icon[1].AssignTextureName(buffer);
             break;
         }
@@ -311,7 +311,7 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
         }
         case 0x50595445: {
             unsigned int equipID = 0;
-            apFile->ReadChunkInt(&equipID);
+            apFile->TESFile_GetChunkData(&equipID);
             reinterpret_cast<BGSEquipType*>(reinterpret_cast<char*>(this) + 0x14c)->SetEquipType(static_cast<int>(equipID));
             break;
         }
@@ -322,13 +322,13 @@ bool ClothingLoader::ReadFromStream(RecordReader* apFile)
         default:
             break;
         }
-        if (!apFile->FUN_004726f0())
+        if (!apFile->TESFile_NextChunk())
             break;
     }
     return true;
 }
 
-struct FUN_005092f0_obj
+struct TESFurniture_View3 // src: XBOX_RETAIL_PDB 0x82331818 (old: FUN_005092f0_obj)
 {
     void TESForm_CopyAllComponents(TESForm* apCopy);
 };
@@ -349,7 +349,7 @@ void ClothingCopyView::TESObjectCLOT_Copy(TESForm* apCopy)
     TESObjectCLOT* pSourceClothing = dynamic_cast<TESObjectCLOT*>(apCopy);
     if (!pSourceClothing)
         return;
-    ((FUN_005092f0_obj*)this)->TESForm_CopyAllComponents(apCopy);
+    ((TESFurniture_View3*)this)->TESForm_CopyAllComponents(apCopy);
 }
 
 struct ClothingComparison

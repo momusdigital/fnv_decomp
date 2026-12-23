@@ -70,9 +70,9 @@ struct SpectatorThreatInfo
     char _pad[2];
     Helper62d0 spDebugGeometry; // src: XBOX_RETAIL_PDB +0x30 (old: spEffect)
     void __thiscall SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
-    void LoadGame_009f7170(BGSLoadFormBuffer* apLoadGameBuffer);
+    void SpectatorThreatInfo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     unsigned int __thiscall _ref_00726070();
-    SpectatorThreatInfo& UpdateState_009f7630(const SpectatorThreatInfo& that);
+    SpectatorThreatInfo& OperatorAssign(const SpectatorThreatInfo& that);
 };
 // @fnv 0x009f70b0
 // src: XBOX_DEBUG_PDB 0x009f70b0 (was COMMUNITY)
@@ -95,11 +95,11 @@ void __thiscall SpectatorThreatInfo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffe
 }
 
 // @fnv 0x009f7170
-// src: COMMUNITY 0x009f7170
+// src: XBOX_DEBUG_PDB 0x82ddf3b8 (was COMMUNITY)
 // pdb: SpectatorThreatInfo::LoadGame | SpectatorPackage.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
 // pdb locals: imodifiedPerceivedTime
-void SpectatorThreatInfo::LoadGame_009f7170(BGSLoadFormBuffer* apLoadGameBuffer)
+void SpectatorThreatInfo::SpectatorThreatInfo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->ReadTypedData(static_cast<void*>(reinterpret_cast<char*>(this) + 8), 4u);
     unsigned int imodifiedPerceivedTime = 0;
@@ -114,17 +114,17 @@ void SpectatorThreatInfo::LoadGame_009f7170(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->ReadFormIdentifier(reinterpret_cast<char*>(this) + 4);
 }
 
-struct FUN_009f73e0
+struct SpectatorPackage_View3 // src: XBOX_RETAIL_PDB 0x8275fba8 (old: FUN_009f73e0)
 {
-    void __thiscall FUN_009f7410();
+    void __thiscall SpectatorPackage_Destructor();
     void* __thiscall DeleteThis(unsigned int flags);
 };
 
 // @fnv 0x009f73e0
 // pdb: SpectatorPackage::`scalar deleting destructor' | SpectatorPackage.obj | retail, vtable slot, high
-void* FUN_009f73e0::DeleteThis(unsigned int flags)
+void* SpectatorPackage_View3::DeleteThis(unsigned int flags)
 {
-    FUN_009f7410();
+    SpectatorPackage_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -163,29 +163,29 @@ unsigned short Saver::SpectatorPackage_GetSaveSize()
     return size;
 }
 
-struct Base009f8770
+struct TESPackage_View23 // src: XBOX_RETAIL_PDB 0x824779c8 (old: Base009f8770)
 {
     void TESPackage_LoadGame();
 };
-struct Helper009f8770
+struct TESForm_View104 // src: XBOX_RETAIL_PDB 0x822cb810 (old: Helper009f8770)
 {
     void TESForm_LoadGameDataOLD(void*, int);
 };
-struct Holder009f8770
+struct SpectatorPackage_View15 // src: XBOX_RETAIL_PDB 0x8275d7f8 (old: Holder009f8770)
 {
     void SpectatorPackage_LoadGame();
 };
 // @fnv 0x009f8770
 // src: XBOX_PDB 0x009f8770
 // pdb: SpectatorPackage::LoadGame | SpectatorPackage.obj | retail, vtable slot, high
-void Holder009f8770::SpectatorPackage_LoadGame()
+void SpectatorPackage_View15::SpectatorPackage_LoadGame()
 {
-    ((Base009f8770*)this)->TESPackage_LoadGame();
-    ((Helper009f8770*)this)->TESForm_LoadGameDataOLD((char*)this + 0x84, 4);
-    ((Helper009f8770*)this)->TESForm_LoadGameDataOLD((char*)this + 0x88, 4);
+    ((TESPackage_View23*)this)->TESPackage_LoadGame();
+    ((TESForm_View104*)this)->TESForm_LoadGameDataOLD((char*)this + 0x84, 4);
+    ((TESForm_View104*)this)->TESForm_LoadGameDataOLD((char*)this + 0x88, 4);
 }
 
-struct FUN_009f8aa0_class
+struct BSSimpleArray_View179 // src: XBOX_DEBUG_PDB 0x82de1648 (old: FUN_009f8aa0_class)
 {
     int __thiscall BSSimpleArray_SpectatorThreatInfo_1024_CalcOffset(int);
     int __thiscall BSSimpleArray_SpectatorThreatInfo_1024_GetFirst();
@@ -193,12 +193,12 @@ struct FUN_009f8aa0_class
 // @fnv 0x009f8aa0
 // src: XBOX_DEBUG_PDB 0x009f8aa0 (was COMMUNITY)
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::GetFirst | SpectatorPackage.obj | debug, call graph (shared callers), high
-int __thiscall FUN_009f8aa0_class::BSSimpleArray_SpectatorThreatInfo_1024_GetFirst()
+int __thiscall BSSimpleArray_View179::BSSimpleArray_SpectatorThreatInfo_1024_GetFirst()
 {
     return BSSimpleArray_SpectatorThreatInfo_1024_CalcOffset(0);
 }
 
-struct FUN_009f8ac0_class
+struct BSSimpleArray_View458 // src: XBOX_DEBUG_PDB 0x82de1678 (old: FUN_009f8ac0_class)
 {
     int __thiscall BSSimpleArray_SpectatorThreatInfo_1024_CalcOffset(int a);
 };
@@ -206,13 +206,13 @@ struct FUN_009f8ac0_class
 // src: COMMUNITY 0x009f8ac0
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::operator[] | SpectatorPackage.obj | debug, call graph (shared callers), medium
 // pdb params: aiIndex
-int __thiscall FUN_009f8ac0_class::BSSimpleArray_SpectatorThreatInfo_1024_CalcOffset(int a)
+int __thiscall BSSimpleArray_View458::BSSimpleArray_SpectatorThreatInfo_1024_CalcOffset(int a)
 {
     return a * 0x34 + *(int*)((char*)this + 4);
 }
 
 extern int DAT_01093980;
-struct FUN_009f8ae0Class
+struct BSSimpleArray_View180 // src: XBOX_DEBUG_PDB 0x82de1748 (old: FUN_009f8ae0Class)
 {
     void* vtbl;
     void BSSimpleArray_SpectatorThreatInfo_1024_Initialize(int a, int b);
@@ -222,7 +222,7 @@ struct FUN_009f8ae0Class
 // src: XBOX_DEBUG_PDB 0x009f8ae0 (was EXE)
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::BSSimpleArray<SpectatorThreatInfo,1024> | SpectatorPackage.obj | debug, call graph, high
 // pdb params: aiReserveSize, aiInitialSize
-void* FUN_009f8ae0Class::BSSimpleArray_SpectatorThreatInfo_1024_ctor(int aiReserveSize, int aiInitialSize)
+void* BSSimpleArray_View180::BSSimpleArray_SpectatorThreatInfo_1024_ctor(int aiReserveSize, int aiInitialSize)
 {
     vtbl = &DAT_01093980;
     BSSimpleArray_SpectatorThreatInfo_1024_Initialize(aiReserveSize, aiInitialSize);
@@ -249,20 +249,20 @@ void ThreatRecordArray::BSSimpleArray_SpectatorThreatInfo_1024_dtor()
 
 // SpectatorThreatInfo records are 0x34 bytes. Keep this element view until a
 // shared header exposes the record and its deleting destructor.
-struct S009f9180
+struct SpectatorThreatInfo_View5 // src: XBOX_DEBUG_PDB 0x82de2388 (old: S009f9180)
 {
     char data[0x34];
-    void __thiscall FUN_009f9180(int);
+    void __thiscall ScalarDeletingDestructor(int);
 };
 
 // 0x006a8500 releases pBuffer through _Deallocate (virtual slot 2), then clears it.
-void __fastcall ReleaseSpectatorThreatArrayBuffer(BSSimpleArray<S009f9180, 1024>*);
+void __fastcall ReleaseSpectatorThreatArrayBuffer(BSSimpleArray<SpectatorThreatInfo_View5, 1024>*);
 
 // @fnv 0x009f8d00
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::Clear | SpectatorPackage.obj | retail, call graph, high
 // pdb params: abFreeMemory
 template <>
-void BSSimpleArray<S009f9180, 1024>::Clear(bool abFreeMemory)
+void BSSimpleArray<SpectatorThreatInfo_View5, 1024>::Clear(bool abFreeMemory)
 {
     if (pBuffer)
     {
@@ -277,17 +277,17 @@ void BSSimpleArray<S009f9180, 1024>::Clear(bool abFreeMemory)
     }
 }
 
-struct FUN_009f8d60_Class
+struct BSSimpleArray_View462 // src: XBOX_DEBUG_PDB 0x82de1ba0 (old: FUN_009f8d60_Class)
 {
-    void* __thiscall AllocateStorage_009f8d60(int size);
+    void* __thiscall BSSimpleArray__Allocate_2(int size);
 };
 
 // @fnv 0x009f8d60
-// src: GUESS 0x009f8d60 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82de1ba0
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::_Allocate | SpectatorPackage.obj | debug, vtable slot, medium
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
-void* __thiscall FUN_009f8d60_Class::AllocateStorage_009f8d60(int size)
+void* __thiscall BSSimpleArray_View462::BSSimpleArray__Allocate_2(int size)
 {
     void* memory = operator new(size * 0x34);
     return memory;
@@ -295,7 +295,7 @@ void* __thiscall FUN_009f8d60_Class::AllocateStorage_009f8d60(int size)
 
 extern "C" void* __cdecl Reallocate(void*, int);
 
-struct FUN_009f8d90
+struct BSSimpleArray_View463 // src: XBOX_DEBUG_PDB 0x82de1c18 (confidence: medium) (old: FUN_009f8d90)
 {
     void* __thiscall Reallocate(void* p, int n);
 };
@@ -303,20 +303,21 @@ struct FUN_009f8d90
 // @fnv 0x009f8d90
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::_Reallocate | SpectatorPackage.obj | debug, vtable slot, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __thiscall FUN_009f8d90::Reallocate(void* p, int n)
+void* __thiscall BSSimpleArray_View463::Reallocate(void* p, int n)
 {
     return ::Reallocate(p, n * 0x34);
 }
 
-struct FUN_009f8b10_class
+struct BSSimpleArray_View181 // src: XBOX_RETAIL_PDB 0x8275f470 (old: FUN_009f8b10_class)
 {
     void BSSimpleArray_SpectatorThreatInfo_1024_dtor();
-    void* FUN_009f8db0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x009f8db0
+// src: XBOX_RETAIL_PDB 0x8275f5f8
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::`scalar deleting destructor' | SpectatorPackage.obj | retail, vtable slot, high
-void* FUN_009f8b10_class::FUN_009f8db0(unsigned int flags)
+void* BSSimpleArray_View181::ScalarDeletingDestructor(unsigned int flags)
 {
     BSSimpleArray_SpectatorThreatInfo_1024_dtor();
     if (flags & 1)
@@ -329,10 +330,10 @@ void* FUN_009f8b10_class::FUN_009f8db0(unsigned int flags)
 // pdb params: apFirstAddr, aiCount
 // pdb locals: i
 template <>
-void BSSimpleArray<S009f9180, 1024>::ReleaseElements(S009f9180* a1, unsigned int a2)
+void BSSimpleArray<SpectatorThreatInfo_View5, 1024>::ReleaseElements(SpectatorThreatInfo_View5* a1, unsigned int a2)
 {
     for (int i = 0; i < a2; ++i)
-        a1[i].FUN_009f9180(0);
+        a1[i].ScalarDeletingDestructor(0);
 }
 
 // Exe 0x009f7fe0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
@@ -340,7 +341,7 @@ struct SpectatorpackageOffset08View
 {
     unsigned int GetFlags();
 };
-struct Holder_009f7fe0
+struct SpectatorPackage_View16 // src: XBOX_RETAIL_PDB 0x8275da30 (old: Holder_009f7fe0)
 {
     char _pad0[0x90];
     unsigned char _flag90;
@@ -350,7 +351,7 @@ struct Holder_009f7fe0
 };
 // @fnv 0x009f7fe0
 // src: XBOX_PDB 0x009f7fe0
-bool Holder_009f7fe0::SpectatorPackage_IsComplete()
+bool SpectatorPackage_View16::SpectatorPackage_IsComplete()
 {
     return _arrA0.GetFlags() == 0 || _flag90 != 0;
 }
@@ -359,7 +360,7 @@ struct PC7d
 {
     void TESForm_SaveGameDataOLD(unsigned int, int);
 };
-struct S00679120
+struct TESPackage_View67 // src: XBOX_RETAIL_PDB 0x82477770 (old: S00679120)
 {
     void SavePackage();
 };
@@ -375,7 +376,7 @@ struct Wrap
 // pdb: SpectatorPackage::SaveGame | SpectatorPackage.obj | retail, vtable slot, high
 void Wrap::SpectatorPackage_SaveGame()
 {
-    ((S00679120*)this)->SavePackage();
+    ((TESPackage_View67*)this)->SavePackage();
     ((PC7d*)this)->TESForm_SaveGameDataOLD((unsigned int)&u84, 4);
     ((PC7d*)this)->TESForm_SaveGameDataOLD((unsigned int)&u88, 4);
 }
@@ -384,7 +385,7 @@ struct TESObjectREFRHelper
 {
     void SetTargetingState(bool);
 };
-struct FUN_009f7230_class
+struct SpectatorThreatInfo_View3 // src: XBOX_DEBUG_PDB 0x82ddf4a0 (old: FUN_009f7230_class)
 {
     Actor* p;
     Actor* q;
@@ -395,7 +396,7 @@ TESForm* __cdecl GetFormByID(unsigned int);
 // src: COMMUNITY 0x009f7230
 // pdb: SpectatorThreatInfo::InitLoadGame | SpectatorPackage.obj | debug, upstream name already matches, high
 // pdb params: apLoadGameBuffer
-void FUN_009f7230_class::SpectatorThreatInfo_InitLoadGame(TESObjectREFRHelper* apLoadGameBuffer)
+void SpectatorThreatInfo_View3::SpectatorThreatInfo_InitLoadGame(TESObjectREFRHelper* apLoadGameBuffer)
 {
     p = p ? dynamic_cast<Actor*>(GetFormByID((unsigned int)p)) : 0;
     q = q ? dynamic_cast<Actor*>(GetFormByID((unsigned int)q)) : 0;
@@ -409,16 +410,16 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_009f8a80_class
+struct BSSimpleArray_View178 // src: XBOX_DEBUG_PDB 0x82de15e8 (old: FUN_009f8a80_class)
 {
     Flt* BSSimpleArray_SpectatorThreatInfo_1024_GetAt(unsigned int);
     void* _ref_00726070();
 };
-struct FUN_009f8c70_class
+struct BSSimpleArray_View461 // src: XBOX_DEBUG_PDB 0x82de19c8 (old: FUN_009f8c70_class)
 {
     void BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(unsigned int, unsigned int);
 };
-struct FUN_009f84d0_class
+struct SpectatorPackage_View10 // src: XBOX_RETAIL_PDB 0x8275f330 (old: FUN_009f84d0_class)
 {
     char _pad[0xA0];
     SpectatorpackageOffset08View arr;
@@ -430,23 +431,23 @@ struct FUN_009f84d0_class
 // pdb: SpectatorPackage::RemoveActorAsThreatSourceOrTarget | SpectatorPackage.obj | retail, upstream name already matches, high
 // pdb params: aActor
 // pdb locals: isize, i, scanInfo
-void FUN_009f84d0_class::SpectatorPackage_RemoveActorAsThreatSourceOrTarget(unsigned int aActor)
+void SpectatorPackage_View10::SpectatorPackage_RemoveActorAsThreatSourceOrTarget(unsigned int aActor)
 {
     int count = arr.GetFlags();
     for (int i = 0; i < count; ++i)
     {
-        Flt* item = reinterpret_cast<FUN_009f8a80_class*>(&arr)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i);
+        Flt* item = reinterpret_cast<BSSimpleArray_View178*>(&arr)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i);
         if (item->operator unsigned int() == aActor ||
-            reinterpret_cast<FUN_009f8a80_class*>(item)->_ref_00726070() == (void*)aActor)
+            reinterpret_cast<BSSimpleArray_View178*>(item)->_ref_00726070() == (void*)aActor)
         {
-            reinterpret_cast<FUN_009f8c70_class*>(&arr)->BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(i, 1);
+            reinterpret_cast<BSSimpleArray_View461*>(&arr)->BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(i, 1);
             --count;
             --i;
         }
     }
 }
 
-struct FUN_009f8660_class
+struct SpectatorPackage_View12 // src: XBOX_RETAIL_PDB 0x8275f3f8 (old: FUN_009f8660_class)
 {
     void SpectatorPackage_CopyThreatInfoList(BSSimpleArray<Actor*, 1024>& aArray);
 };
@@ -456,17 +457,17 @@ struct FUN_009f8660_class
 // pdb note: debug build links it to SpectatorPackage::CreateThreatArray
 // pdb params: apLoadGameBuffer
 // pdb locals: imodifiedPerceivedTime
-void FUN_009f8660_class::SpectatorPackage_CopyThreatInfoList(BSSimpleArray<Actor*, 1024>& aArray)
+void SpectatorPackage_View12::SpectatorPackage_CopyThreatInfoList(BSSimpleArray<Actor*, 1024>& aArray)
 {
     aArray.Clear(true);
-    unsigned int count = ((FUN_009f84d0_class*)this)->arr.GetFlags();
+    unsigned int count = ((SpectatorPackage_View10*)this)->arr.GetFlags();
     aArray.GrowCapacity(count << 1);
     {
         int i = 0;
         int j = 0;
         for (; j < (int)count; j++)
         {
-            Flt* form = ((FUN_009f8a80_class*)((char*)this + 0xa0))->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(j);
+            Flt* form = ((BSSimpleArray_View178*)((char*)this + 0xa0))->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(j);
             Actor* id = reinterpret_cast<Actor*>((unsigned int)*form);
             if (id)
                 aArray.Add(id);
@@ -474,35 +475,35 @@ void FUN_009f8660_class::SpectatorPackage_CopyThreatInfoList(BSSimpleArray<Actor
     }
 }
 
-struct FUN_00679a90_shell
+struct TESPackage_View54 // src: XBOX_RETAIL_PDB 0x824780f8 (old: FUN_00679a90_shell)
 {
-    void DispatchToSubobjects(void*);
+    void TESPackage_InitLoadGame_2(void*);
 };
-struct FUN_009f8a10 : FUN_00679a90_shell
+struct SpectatorPackage_View14 : TESPackage_View54 // src: XBOX_RETAIL_PDB 0x8275f0a0 (old: FUN_009f8a10)
 {
     void InitLoadGame(void* apLoadGameBuffer);
 };
 // @fnv 0x009f8a10
 // pdb: SpectatorPackage::InitLoadGame | SpectatorPackage.obj | retail, vtable slot, high
-void FUN_009f8a10::InitLoadGame(void* apLoadGameBuffer)
+void SpectatorPackage_View14::InitLoadGame(void* apLoadGameBuffer)
 {
     unsigned int i;
     unsigned int isaveGameCount8;
     SpectatorThreatInfo* threatInfo;
-    DispatchToSubobjects(apLoadGameBuffer);
+    TESPackage_InitLoadGame_2(apLoadGameBuffer);
     isaveGameCount8 = ((SpectatorpackageOffset08View*)((char*)this + 0xa0))->GetFlags();
     for (i = 0; i < isaveGameCount8; ++i)
     {
-        threatInfo = (SpectatorThreatInfo*)((FUN_009f8a80_class*)((char*)this + 0xa0))->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i);
-        ((FUN_009f7230_class*)threatInfo)->SpectatorThreatInfo_InitLoadGame((TESObjectREFRHelper*)apLoadGameBuffer);
+        threatInfo = (SpectatorThreatInfo*)((BSSimpleArray_View178*)((char*)this + 0xa0))->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i);
+        ((SpectatorThreatInfo_View3*)threatInfo)->SpectatorThreatInfo_InitLoadGame((TESObjectREFRHelper*)apLoadGameBuffer);
     }
 }
 
 // @fnv 0x009f7630
-// src: GUESS 0x009f7630 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8275d988
 // pdb: SpectatorThreatInfo::operator= | SpectatorPackage.obj | debug, call graph, medium
 // pdb params: __that
-SpectatorThreatInfo& SpectatorThreatInfo::UpdateState_009f7630(const SpectatorThreatInfo& that)
+SpectatorThreatInfo& SpectatorThreatInfo::OperatorAssign(const SpectatorThreatInfo& that)
 {
     pSource = that.pSource;
     pTarget = that.pTarget;
@@ -517,7 +518,7 @@ SpectatorThreatInfo& SpectatorThreatInfo::UpdateState_009f7630(const SpectatorTh
     return *this;
 }
 
-struct FUN_006797c0_shell
+struct TESPackage_View53 // src: XBOX_RETAIL_PDB 0x82477df0 (old: FUN_006797c0_shell)
 {
     void __thiscall TESPackage_SaveGame(void*);
 };
@@ -528,20 +529,20 @@ struct FUN_006797c0_shell
 
 struct SpectatorPackageSave : SpectatorPackage
 {
-    void __thiscall SpectatorPackage_SaveGame_009f87d0(BGSSaveFormBuffer* apSaveGameBuffer);
+    void __thiscall SpectatorPackage_SaveGame_2(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
 // @fnv 0x009f87d0
-// src: XBOX_PDB 0x009f87d0
+// src: XBOX_RETAIL_PDB 0x8275ef90 (was XBOX_PDB)
 // pdb: SpectatorPackage::SaveGame | SpectatorPackage.obj | retail, vtable slot, high
-void SpectatorPackageSave::SpectatorPackage_SaveGame_009f87d0(BGSSaveFormBuffer* apSaveGameBuffer)
+void SpectatorPackageSave::SpectatorPackage_SaveGame_2(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     int i;
     unsigned int threatInfo;
     unsigned int ipathTimeDelta;
     SpectatorThreatInfo* isaveGameCount;
 
-    reinterpret_cast<FUN_006797c0_shell*>(this)->TESPackage_SaveGame(apSaveGameBuffer);
+    reinterpret_cast<TESPackage_View53*>(this)->TESPackage_SaveGame(apSaveGameBuffer);
 
     i = g_timeGlobal.GetTime() - *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x80);
 
@@ -561,12 +562,12 @@ void SpectatorPackageSave::SpectatorPackage_SaveGame_009f87d0(BGSSaveFormBuffer*
     for (ipathTimeDelta = 0; ipathTimeDelta < threatInfo; ++ipathTimeDelta)
     {
         isaveGameCount = reinterpret_cast<SpectatorThreatInfo*>(
-            reinterpret_cast<FUN_009f8a80_class*>(reinterpret_cast<char*>(this) + 0xa0)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(ipathTimeDelta));
+            reinterpret_cast<BSSimpleArray_View178*>(reinterpret_cast<char*>(this) + 0xa0)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(ipathTimeDelta));
         isaveGameCount->SaveGame(apSaveGameBuffer);
     }
 }
 
-struct FUN_009f8a80_wrapper : FUN_009f8aa0_class
+struct BSSimpleArray_View457 : BSSimpleArray_View179 // src: XBOX_DEBUG_PDB 0x82de15e8 (old: FUN_009f8a80_wrapper)
 {
     int __thiscall BSSimpleArray_SpectatorThreatInfo_1024_GetAt(unsigned int a);
 };
@@ -574,17 +575,17 @@ struct FUN_009f8a80_wrapper : FUN_009f8aa0_class
 // src: COMMUNITY 0x009f8a80
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::GetAt | SpectatorPackage.obj | debug, call graph, medium
 // pdb params: aiIndex
-int FUN_009f8a80_wrapper::BSSimpleArray_SpectatorThreatInfo_1024_GetAt(unsigned int a)
+int BSSimpleArray_View457::BSSimpleArray_SpectatorThreatInfo_1024_GetAt(unsigned int a)
 {
     return BSSimpleArray_SpectatorThreatInfo_1024_CalcOffset((int)a);
 }
 
 // @fnv 0x009f8420
-// src: GUESS 0x009f8420 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8275f258
 // pdb: SpectatorPackage::HandleDeletedActor | SpectatorPackage.obj | retail, object-file run extension, low
 // pdb params: aActor
 // pdb locals: isize, i, scanInfo
-void SpectatorPackage::ProcessEntries_009f8420(Actor& aActor)
+void SpectatorPackage::HandleDeletedActor(Actor& aActor)
 {
     SpectatorThreatInfo* scanInfo;
     int isize_ = reinterpret_cast<SpectatorpackageOffset08View*>(reinterpret_cast<char*>(this) + 0xA0)->GetFlags();
@@ -593,11 +594,11 @@ void SpectatorPackage::ProcessEntries_009f8420(Actor& aActor)
     for (; i6 < isize_; ++i6)
     {
         scanInfo = reinterpret_cast<SpectatorThreatInfo*>(
-            reinterpret_cast<FUN_009f8a80_class*>(reinterpret_cast<char*>(this) + 0xA0)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i6));
+            reinterpret_cast<BSSimpleArray_View178*>(reinterpret_cast<char*>(this) + 0xA0)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i6));
 
         if (reinterpret_cast<Flt*>(scanInfo)->operator unsigned int() == reinterpret_cast<unsigned int>(&aActor))
         {
-            reinterpret_cast<FUN_009f8c70_class*>(reinterpret_cast<char*>(this) + 0xA0)->BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(i6, 1);
+            reinterpret_cast<BSSimpleArray_View461*>(reinterpret_cast<char*>(this) + 0xA0)->BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(i6, 1);
             isize_--;
             i6--;
         }
@@ -612,12 +613,12 @@ void SpectatorPackage::ProcessEntries_009f8420(Actor& aActor)
 
 
 
-struct FUN_009f8b30_class
+struct BSSimpleArray_View460 // src: XBOX_RETAIL_PDB 0x8275f4e0 (old: FUN_009f8b30_class)
 {
     void __thiscall BSSimpleArray_SpectatorThreatInfo_1024_SetSize(unsigned int aiNewSize, int abFreeMemory);
 };
 
-struct FUN_009f8900_class
+struct SpectatorPackage_View13 // src: XBOX_RETAIL_PDB 0x8275fab0 (old: FUN_009f8900_class)
 {
     unsigned char _pad00[0x80];
     unsigned int field80;
@@ -629,13 +630,13 @@ struct FUN_009f8900_class
     unsigned char field94[12];
     unsigned char _padA0[4];
 
-    void __thiscall SpectatorPackage_LoadGame_009f8900(BGSLoadFormBuffer* buffer);
+    void __thiscall LoadGame(BGSLoadFormBuffer* buffer);
 };
 
 // @fnv 0x009f8900
-// src: XBOX_PDB 0x009f8900
+// src: XBOX_RETAIL_PDB 0x8275fab0 (was XBOX_PDB)
 // pdb: SpectatorPackage::LoadGame | SpectatorPackage.obj | retail, vtable slot, high
-void FUN_009f8900_class::SpectatorPackage_LoadGame_009f8900(BGSLoadFormBuffer* apLoadGameBuffer)
+void SpectatorPackage_View13::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<TESPackage*>(this)->TESPackage::LoadGame(apLoadGameBuffer);
 
@@ -652,7 +653,7 @@ void FUN_009f8900_class::SpectatorPackage_LoadGame_009f8900(BGSLoadFormBuffer* a
     {
         unsigned int isaveGameCount = apLoadGameBuffer->ReadElementCount();
 
-        reinterpret_cast<FUN_009f8b30_class*>(reinterpret_cast<unsigned char*>(this) + 0xA0)
+        reinterpret_cast<BSSimpleArray_View460*>(reinterpret_cast<unsigned char*>(this) + 0xA0)
             ->BSSimpleArray_SpectatorThreatInfo_1024_SetSize(isaveGameCount, 1);
 
         {
@@ -660,10 +661,10 @@ void FUN_009f8900_class::SpectatorPackage_LoadGame_009f8900(BGSLoadFormBuffer* a
             for (i = 0; i < isaveGameCount; ++i)
             {
                 SpectatorThreatInfo* threatInfo = reinterpret_cast<SpectatorThreatInfo*>(
-                    reinterpret_cast<FUN_009f8a80_wrapper*>(reinterpret_cast<unsigned char*>(this) + 0xA0)
+                    reinterpret_cast<BSSimpleArray_View457*>(reinterpret_cast<unsigned char*>(this) + 0xA0)
                         ->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i));
 
-                threatInfo->LoadGame_009f7170(apLoadGameBuffer);
+                threatInfo->SpectatorThreatInfo_LoadGame(apLoadGameBuffer);
             }
         }
     }
@@ -725,11 +726,11 @@ void ThreatInfo::SpectatorThreatInfo_Update()
     m_iFirstInteger = ClampThreat(m_iFirstInteger, iLevel);
 }
 
-class Base_9f72f0
+class TESPackage_View24 // src: XBOX_RETAIL_PDB 0x82479a48 (old: Base_9f72f0)
 {
   public:
-    virtual ~Base_9f72f0();
-    Base_9f72f0();
+    virtual ~TESPackage_View24();
+    TESPackage_View24();
 };
 
 struct Vec3U
@@ -761,7 +762,7 @@ class SubB0
     unsigned int m_unk04;
 };
 
-class FUN_009f72f0 : public Base_9f72f0
+class SpectatorPackage_View : public TESPackage_View24 // src: EXE 0x0109381c (old: FUN_009f72f0)
 {
   public:
     unsigned int m_unk04;
@@ -803,15 +804,16 @@ class FUN_009f72f0 : public Base_9f72f0
     Vec3U m_v94;
     SubA0 m_a0;
     SubB0 m_b0;
-    FUN_009f72f0();
-    virtual ~FUN_009f72f0();
+    SpectatorPackage_View();
+    virtual ~SpectatorPackage_View();
     void SetPackageType(int a);
     void FUN_00984f60(int a);
 };
 
 // @fnv 0x009f72f0
+// src: XBOX_RETAIL_PDB 0x8275f650
 // pdb: SpectatorPackage::SpectatorPackage | SpectatorPackage.obj | retail, call graph (shared callers), high
-FUN_009f72f0::FUN_009f72f0() : m_v94(DAT_011f426c), m_a0(0x20, 0), m_b0(0)
+SpectatorPackage_View::SpectatorPackage_View() : m_v94(DAT_011f426c), m_a0(0x20, 0), m_b0(0)
 {
     SetPackageType(0x18);
     m_i80 = 0;
@@ -887,9 +889,9 @@ struct ObjectRef
 {
     ActorObject* NiAVObject_GetParent();
 };
-struct FUN_006708b0
+struct TESPackage_View32 // src: XBOX_RETAIL_PDB 0x82479ac8 (old: FUN_006708b0)
 {
-    virtual ~FUN_006708b0();
+    virtual ~TESPackage_View32();
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
@@ -930,13 +932,13 @@ struct FUN_006708b0
     unsigned int unk98;
     unsigned int unk9c;
 };
-struct FUN_009f8b10
+struct BSSimpleArray_View459 // src: XBOX_RETAIL_PDB 0x8275f470 (old: FUN_009f8b10)
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    ~FUN_009f8b10();
+    ~BSSimpleArray_View459();
 };
 struct FUN_0045cec0
 {
@@ -944,15 +946,16 @@ struct FUN_0045cec0
     void FUN_0066b0d0(int release);
     ~FUN_0045cec0();
 };
-struct FUN_009f7410 : FUN_006708b0
+struct SpectatorPackage_View7 : TESPackage_View32 // src: EXE 0x0109381c (old: FUN_009f7410)
 {
-    FUN_009f8b10 memberA0;
+    BSSimpleArray_View459 memberA0;
     FUN_0045cec0 memberB0;
-    virtual ~FUN_009f7410();
+    virtual ~SpectatorPackage_View7();
 };
 // @fnv 0x009f7410
+// src: XBOX_RETAIL_PDB 0x8275f720
 // pdb: SpectatorPackage::~SpectatorPackage | SpectatorPackage.obj | retail, object-file run extension, high
-FUN_009f7410::~FUN_009f7410()
+SpectatorPackage_View7::~SpectatorPackage_View7()
 {
     if (memberB0.Modelloader_GetReferencedThis())
     {
@@ -1284,13 +1287,13 @@ void Package::SpectatorPackage_AddThreatFromActorToCombatTarget(Parameter* aSour
 struct ThreatArray
 {
     virtual void ReleaseStorage();
-    virtual S009f9180* Allocate(unsigned int count);
-    S009f9180* data;
+    virtual SpectatorThreatInfo_View5* Allocate(unsigned int count);
+    SpectatorThreatInfo_View5* data;
     unsigned int size;
     unsigned int capacity;
     void BSSimpleArray_SpectatorThreatInfo_1024__ReallocateBuffer(unsigned int, unsigned int);
-    void BSSimpleArray_SpectatorThreatInfo_1024__ConstructItems(S009f9180*, unsigned int);
-    void FUN_009f8f60(S009f9180*, unsigned int);
+    void BSSimpleArray_SpectatorThreatInfo_1024__ConstructItems(SpectatorThreatInfo_View5*, unsigned int);
+    void BSSimpleArray__DestructItems_4(SpectatorThreatInfo_View5*, unsigned int);
     void BSSimpleArray_SpectatorThreatInfo_1024_SetSize(unsigned int aiNewSize, bool abFreeMemory);
 };
 // @fnv 0x009f8b30
@@ -1301,7 +1304,7 @@ void ThreatArray::BSSimpleArray_SpectatorThreatInfo_1024_SetSize(unsigned int ai
 {
     if (aiNewSize == 0)
     {
-        reinterpret_cast<BSSimpleArray<S009f9180, 1024>*>(this)->Clear(abFreeMemory);
+        reinterpret_cast<BSSimpleArray<SpectatorThreatInfo_View5, 1024>*>(this)->Clear(abFreeMemory);
     }
     else if (aiNewSize > capacity)
     {
@@ -1320,7 +1323,7 @@ void ThreatArray::BSSimpleArray_SpectatorThreatInfo_1024_SetSize(unsigned int ai
     }
     else if (aiNewSize < size)
     {
-        FUN_009f8f60(data + aiNewSize, size - aiNewSize);
+        BSSimpleArray__DestructItems_4(data + aiNewSize, size - aiNewSize);
         size = aiNewSize;
         if (abFreeMemory && aiNewSize <= capacity / 4)
         {
@@ -1337,13 +1340,13 @@ void ThreatArray::BSSimpleArray_SpectatorThreatInfo_1024_SetSize(unsigned int ai
 
 int __cdecl SpanIndex(int a, int b);
 
-struct FUN_009f8c70_cls
+struct BSSimpleArray_View39 // src: XBOX_DEBUG_PDB 0x82de19c8 (old: FUN_009f8c70_cls)
 {
     int unk00;
     char* m_pData;
     int m_uiItemCount;
 
-    void FUN_009f8f60(void* apElem, unsigned int auiArg);
+    void BSSimpleArray__DestructItems_4(void* apElem, unsigned int auiArg);
     void CopyElements(void* apDestAddr, void* apSrcAddr, int aiCount);
     void BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(unsigned int a1, unsigned int a2);
 };
@@ -1353,10 +1356,10 @@ struct FUN_009f8c70_cls
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::RemoveFast | SpectatorPackage.obj | debug, call graph (shared callers), medium
 // pdb params: aiIndex, aiHowMany
 // pdb locals: iitemsToMove
-void FUN_009f8c70_cls::BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(unsigned int a1, unsigned int a2)
+void BSSimpleArray_View39::BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(unsigned int a1, unsigned int a2)
 {
     int idx = SpanIndex(m_uiItemCount - a1 - a2, a2);
-    FUN_009f8f60(m_pData + a1 * 0x34, a2);
+    BSSimpleArray__DestructItems_4(m_pData + a1 * 0x34, a2);
     CopyElements(m_pData + a1 * 0x34, m_pData + m_uiItemCount * 0x34 - idx * 0x34, idx);
     m_uiItemCount = m_uiItemCount - a2;
 }
@@ -1371,18 +1374,18 @@ struct FUN_009f8e80_vec3
 
 extern FUN_009f8e80_vec3 DAT_011f426c;
 
-struct FUN_009f8e80_sub
+struct NiPointer_View18 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: FUN_009f8e80_sub)
 {
-    FUN_009f8e80_sub(int a);
-    ~FUN_009f8e80_sub();
-    void FUN_00633c90(int a);
+    NiPointer_View18(int a);
+    ~NiPointer_View18();
+    void NiPointer_Constructor_3(int a);
     void FUN_0066b0d0(int a);
 };
 
-class FUN_009f8e80_cls
+class SpectatorThreatInfo_View4 // src: XBOX_DEBUG_PDB 0x82de1e00 (old: FUN_009f8e80_cls)
 {
   public:
-    FUN_009f8e80_cls();
+    SpectatorThreatInfo_View4();
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
@@ -1393,12 +1396,13 @@ class FUN_009f8e80_cls
     unsigned char m_2c;
     unsigned char m_2d;
     unsigned short m_2e;
-    FUN_009f8e80_sub m_30;
+    NiPointer_View18 m_30;
 };
 
 // @fnv 0x009f8e80
+// src: XBOX_DEBUG_PDB 0x82de1e00
 // pdb: SpectatorThreatInfo::SpectatorThreatInfo | SpectatorPackage.obj | debug, object-file gap fill, medium
-FUN_009f8e80_cls::FUN_009f8e80_cls()
+SpectatorThreatInfo_View4::SpectatorThreatInfo_View4()
     : m_00(0), m_04(0), m_08(0), m_0c(0), m_10(0.0f), m_14(DAT_011f426c), m_20(DAT_011f426c), m_2c(0), m_2d(0), m_30(0)
 {
     m_30.FUN_0066b0d0(0);
@@ -1456,7 +1460,7 @@ void SpectatorInfo::SpectatorThreatInfo_GetAvoidNode(SpectatorVolume& nodeOut)
     }
 }
 
-struct FUN_009f7500_class
+struct SpectatorPackage_View4 // src: XBOX_RETAIL_PDB 0x8275f7f0 (old: FUN_009f7500_class)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1516,10 +1520,10 @@ extern void* __cdecl FUN_00ec43fb(void*, int, int*, int*, int);
 // pdb: SpectatorPackage::Copy | SpectatorPackage.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy, isize, i
-void FUN_009f7500_class::SpectatorPackage_Copy(void* apCopy)
+void SpectatorPackage_View4::SpectatorPackage_Copy(void* apCopy)
 {
     CopyFromPackage(apCopy);
-    FUN_009f7500_class* other = (FUN_009f7500_class*)FUN_00ec43fb(apCopy, 0, &DAT_01183028, &DAT_011a5fd8, 0);
+    SpectatorPackage_View4* other = (SpectatorPackage_View4*)FUN_00ec43fb(apCopy, 0, &DAT_01183028, &DAT_011a5fd8, 0);
     if (other != 0)
     {
         field80 = other->field80;
@@ -1529,12 +1533,12 @@ void FUN_009f7500_class::SpectatorPackage_Copy(void* apCopy)
         field94 = other->field94;
         field90 = other->field90;
         int count = other->arrA0.GetFlags();
-        ((FUN_009f8b30_class*)&arrA0)->BSSimpleArray_SpectatorThreatInfo_1024_SetSize(count, 1);
+        ((BSSimpleArray_View460*)&arrA0)->BSSimpleArray_SpectatorThreatInfo_1024_SetSize(count, 1);
         int i;
         for (i = 0; i < count; i++)
         {
-            ((SpectatorThreatInfo*)((FUN_009f8a80_class*)&arrA0)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i))
-                ->UpdateState_009f7630(*(SpectatorThreatInfo*)((FUN_009f8a80_class*)&other->arrA0)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i));
+            ((SpectatorThreatInfo*)((BSSimpleArray_View178*)&arrA0)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i))
+                ->OperatorAssign(*(SpectatorThreatInfo*)((BSSimpleArray_View178*)&other->arrA0)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(i));
         }
     }
 }
@@ -1565,7 +1569,7 @@ struct ThreatList
 };
 extern const NiPoint3 DAT_011f426c;
 extern const float DAT_01016248;
-float BSMAX_00404010(float, float);
+float BSMAX_2(float, float);
 float BSMIN(float, float);
 float FUN_004019d0(float);
 struct Package
@@ -1630,9 +1634,9 @@ void Package::SpectatorPackage_ComputeCenterPoint()
         Threat* threat = threats.BSSimpleArray_SpectatorThreatInfo_1024_GetAt(index);
         if (threat->hasSource && threat->hasTarget)
         {
-            minimumSlot0.x = BSMAX_00404010(threat->CopyVectorAtOffset14().x, threat->CopyPointAtOffset20_009f7080().x);
-            minimumSlot0.y = BSMAX_00404010(threat->CopyVectorAtOffset14().y, threat->CopyPointAtOffset20_009f7080().y);
-            minimumSlot0.z = BSMAX_00404010(threat->CopyVectorAtOffset14().z, threat->CopyPointAtOffset20_009f7080().z);
+            minimumSlot0.x = BSMAX_2(threat->CopyVectorAtOffset14().x, threat->CopyPointAtOffset20_009f7080().x);
+            minimumSlot0.y = BSMAX_2(threat->CopyVectorAtOffset14().y, threat->CopyPointAtOffset20_009f7080().y);
+            minimumSlot0.z = BSMAX_2(threat->CopyVectorAtOffset14().z, threat->CopyPointAtOffset20_009f7080().z);
             maximumSlot27.x = BSMIN(threat->CopyVectorAtOffset14().x, threat->CopyPointAtOffset20_009f7080().x);
             maximumSlot27.y = BSMIN(threat->CopyVectorAtOffset14().y, threat->CopyPointAtOffset20_009f7080().y);
             maximumSlot27.z = BSMIN(threat->CopyVectorAtOffset14().z, threat->CopyPointAtOffset20_009f7080().z);
@@ -1659,9 +1663,9 @@ void Package::SpectatorPackage_ComputeCenterPoint()
         Threat* nextThreat = threats.BSSimpleArray_SpectatorThreatInfo_1024_GetAt(index);
         if (nextThreat->hasSource)
         {
-            minimumSlot0.x = BSMAX_00404010(minimumSlot0.x, nextThreat->CopyVectorAtOffset14().x);
-            minimumSlot0.y = BSMAX_00404010(minimumSlot0.y, nextThreat->CopyVectorAtOffset14().y);
-            minimumSlot0.z = BSMAX_00404010(minimumSlot0.z, nextThreat->CopyVectorAtOffset14().z);
+            minimumSlot0.x = BSMAX_2(minimumSlot0.x, nextThreat->CopyVectorAtOffset14().x);
+            minimumSlot0.y = BSMAX_2(minimumSlot0.y, nextThreat->CopyVectorAtOffset14().y);
+            minimumSlot0.z = BSMAX_2(minimumSlot0.z, nextThreat->CopyVectorAtOffset14().z);
             maximumSlot27.x = BSMIN(maximumSlot27.x, nextThreat->CopyVectorAtOffset14().x);
             maximumSlot27.y = BSMIN(maximumSlot27.y, nextThreat->CopyVectorAtOffset14().y);
             maximumSlot27.z = BSMIN(maximumSlot27.z, nextThreat->CopyVectorAtOffset14().z);
@@ -1669,9 +1673,9 @@ void Package::SpectatorPackage_ComputeCenterPoint()
         }
         if (nextThreat->hasTarget)
         {
-            minimumSlot0.x = BSMAX_00404010(minimumSlot0.x, nextThreat->CopyPointAtOffset20_009f7080().x);
-            minimumSlot0.y = BSMAX_00404010(minimumSlot0.y, nextThreat->CopyPointAtOffset20_009f7080().y);
-            minimumSlot0.z = BSMAX_00404010(minimumSlot0.z, nextThreat->CopyPointAtOffset20_009f7080().z);
+            minimumSlot0.x = BSMAX_2(minimumSlot0.x, nextThreat->CopyPointAtOffset20_009f7080().x);
+            minimumSlot0.y = BSMAX_2(minimumSlot0.y, nextThreat->CopyPointAtOffset20_009f7080().y);
+            minimumSlot0.z = BSMAX_2(minimumSlot0.z, nextThreat->CopyPointAtOffset20_009f7080().z);
             maximumSlot27.x = BSMIN(maximumSlot27.x, nextThreat->CopyPointAtOffset20_009f7080().x);
             maximumSlot27.y = BSMIN(maximumSlot27.y, nextThreat->CopyPointAtOffset20_009f7080().y);
             maximumSlot27.z = BSMIN(maximumSlot27.z, nextThreat->CopyPointAtOffset20_009f7080().z);
@@ -1695,13 +1699,13 @@ void Package::SpectatorPackage_ComputeCenterPoint()
             continue;
         if (radiusThreat->hasSource)
         {
-            distance = midpointSlot20.SubtractIntoVector(radiusThreat->CopyVectorAtOffset14()).FUN_004a7290();
+            distance = midpointSlot20.SubtractIntoVector(radiusThreat->CopyVectorAtOffset14()).NiPoint3_SqrLength();
             if (distance >= radiusSquaredSlot57)
                 radiusSquaredSlot57 = distance;
         }
         if (radiusThreat->hasTarget)
         {
-            distance = midpointSlot20.SubtractIntoVector(radiusThreat->CopyPointAtOffset20_009f7080()).FUN_004a7290();
+            distance = midpointSlot20.SubtractIntoVector(radiusThreat->CopyPointAtOffset20_009f7080()).NiPoint3_SqrLength();
             if (distance >= radiusSquaredSlot57)
                 radiusSquaredSlot57 = distance;
         }
@@ -1792,7 +1796,7 @@ struct TargetView
 
 
 
-struct FUN_009f7f20_class
+struct SpectatorPackage_View9 // src: XBOX_RETAIL_PDB 0x8275eee0 (old: FUN_009f7f20_class)
 {
     UnknownObject64 u0, u1;
     UnknownObject32 u2;
@@ -1805,7 +1809,7 @@ struct FUN_009f7f20_class
 // pdb: SpectatorPackage::LookAtCombatants | SpectatorPackage.obj | retail, upstream name already matches, high
 // pdb params: apActor, bflag
 // pdb locals: ptarget, pactor
-void __thiscall FUN_009f7f20_class::SpectatorPackage_LookAtCombatants(MobileObject* apActor, unsigned char bflag)
+void __thiscall SpectatorPackage_View9::SpectatorPackage_LookAtCombatants(MobileObject* apActor, unsigned char bflag)
 {
     TargetView* AX;
     if (bflag != 0)
@@ -1813,20 +1817,20 @@ void __thiscall FUN_009f7f20_class::SpectatorPackage_LookAtCombatants(MobileObje
         if ((unsigned int)(((ThreatList*)((char*)this + 0xa0))->FUN_0044ddc0()) > 0)
         {
             TargetView* A5 =
-                (TargetView*)((Entry*)((FUN_009f8aa0_class*)((char*)this + 0xa0))->BSSimpleArray_SpectatorThreatInfo_1024_GetFirst())->FUN_00726070();
+                (TargetView*)((Entry*)((BSSimpleArray_View179*)((char*)this + 0xa0))->BSSimpleArray_SpectatorThreatInfo_1024_GetFirst())->FUN_00726070();
             AX = (A5 != 0 && A5->IsActor() != 0) ? A5 : (TargetView*)0;
             if (AX != 0)
             {
-                ((BaseProcess*)apActor->FUN_008d8520())->SetActorProcessState(reinterpret_cast<TESObjectREFR*>(AX));
+                ((BaseProcess*)apActor->BSShaderNoLightingProperty_GetBaseTexture())->SetActorProcessState(reinterpret_cast<TESObjectREFR*>(AX));
                 return;
             }
         }
     }
-    ((BaseProcess*)apActor->FUN_008d8520())->ClearCachedTargetReferences(true);
+    ((BaseProcess*)apActor->BSShaderNoLightingProperty_GetBaseTexture())->ClearCachedTargetReferences(true);
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int bytes);
-struct FUN_006e3850
+struct PathingAvoidNodeArray_View // src: XBOX_DEBUG_PDB 0x82974160 (old: FUN_006e3850)
 {
     void* begin;
     void* end;
@@ -1838,32 +1842,32 @@ struct FUN_006e3850
     {
         return Object_DispatchCommandFour(bytes);
     }
-    FUN_006e3850();
+    PathingAvoidNodeArray_View();
     int __thiscall FUN_0044ddc0();
     void __thiscall BSSimpleArray_PathingAvoidNode_1024_SetSize(int newCount, int preserve);
     void* __thiscall BSSimpleArray_PathingAvoidNode_1024_GetAt(int index);
 };
-struct ThreatItem_009f8570
+struct SpectatorThreatInfo_View6 // src: XBOX_RETAIL_PDB 0x8275d428 (old: ThreatItem_009f8570)
 {
     void __thiscall SpectatorThreatInfo_GetAvoidNode(void* nodeOut);
 };
-struct FUN_009f8570_class
+struct SpectatorPackage_View11 // src: XBOX_RETAIL_PDB 0x8275f9b8 (old: FUN_009f8570_class)
 {
-    FUN_006e3850* __thiscall SpectatorPackage_CreateAvoidNodeArray();
+    PathingAvoidNodeArray_View* __thiscall SpectatorPackage_CreateAvoidNodeArray();
 };
 // @fnv 0x009f8570
 // src: COMMUNITY 0x009f8570
 // pdb: SpectatorPackage::CreateAvoidNodeArray | SpectatorPackage.obj | retail, upstream name already matches, high
 // pdb locals: isize, pavoidNodeArray, i, nodeArrayIndex, scanInfo
-FUN_006e3850* __thiscall FUN_009f8570_class::SpectatorPackage_CreateAvoidNodeArray()
+PathingAvoidNodeArray_View* __thiscall SpectatorPackage_View11::SpectatorPackage_CreateAvoidNodeArray()
 {
-    FUN_006e3850* output = new FUN_006e3850;
+    PathingAvoidNodeArray_View* output = new PathingAvoidNodeArray_View;
     int total = reinterpret_cast<ThreatList*>(reinterpret_cast<char*>(this) + 0xa0)->FUN_0044ddc0();
     for (int index = 0; index < total; ++index)
     {
         int used;
-        ThreatItem_009f8570* item;
-        item = reinterpret_cast<ThreatItem_009f8570*>(
+        SpectatorThreatInfo_View6* item;
+        item = reinterpret_cast<SpectatorThreatInfo_View6*>(
             reinterpret_cast<ThreatList*>(reinterpret_cast<char*>(this) + 0xa0)->BSSimpleArray_SpectatorThreatInfo_1024_GetAt(index));
         used = output->FUN_0044ddc0();
         output->BSSimpleArray_PathingAvoidNode_1024_SetSize(used + 1, 1);
@@ -1873,17 +1877,17 @@ FUN_006e3850* __thiscall FUN_009f8570_class::SpectatorPackage_CreateAvoidNodeArr
 }
 
 extern const double DAT_01012060;
-unsigned int __cdecl FUN_00487f50();
+unsigned int __cdecl crt_Random();
 void* __cdecl GetTopicSubTypeName(int iType, int iFlags);
 
-extern Setting DAT_011cdc04;
-extern Setting DAT_011ccff0;
+extern Setting fAISocialchanceForConversation; // src: XBOX_RETAIL_PDB 0x830153ec (old: DAT_011cdc04)
+extern Setting fAISpectatorCommentTimer; // src: XBOX_RETAIL_PDB 0x83015440 (old: DAT_011ccff0)
 
 struct Timer9f7d
 {
     float FUN_0084d030();
 };
-extern Timer9f7d DAT_011f6394;
+extern Timer9f7d appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
 
 
 struct Candidate9f7d
@@ -1898,7 +1902,7 @@ struct List9f7d
 };
 
 
-struct FUN_009f7d70_cls
+struct SpectatorPackage_View8 // src: XBOX_RETAIL_PDB 0x8275ed60 (old: FUN_009f7d70_cls)
 {
     unsigned char unk00[0x88];
     float m_fTimer;
@@ -1913,33 +1917,33 @@ struct FUN_009f7d70_cls
 // pdb: SpectatorPackage::MakeCombatComment | SpectatorPackage.obj | retail, upstream name already matches, high
 // pdb params: apActor, bflag
 // pdb locals: ptarget, rnone, pactor, pTopic
-void FUN_009f7d70_cls::SpectatorPackage_MakeCombatComment(Actor* apActor, bool bflag)
+void SpectatorPackage_View8::SpectatorPackage_MakeCombatComment(Actor* apActor, bool bflag)
 {
     if (!bflag)
     {
-        apActor->MobileObject::FUN_008d8520()->SetCombatAlerted(false);
-        apActor->StopMoving_008b3ab0();
+        apActor->MobileObject::BSShaderNoLightingProperty_GetBaseTexture()->SetCombatAlerted(false);
+        apActor->Actor_StopMoving();
         return;
     }
     if (m_kTargets.FUN_0044ddc0() > 0)
     {
-        int iRoll = FUN_00487f50() % 100;
+        int iRoll = crt_Random() % 100;
         Actor* pkCandidate = m_kTargets.BSSimpleArray_SpectatorThreatInfo_1024_GetFirst()->FUN_00726070();
         Actor* pkTarget = (pkCandidate && pkCandidate->IsActor()) ? pkCandidate : 0;
         if (pkTarget)
         {
-            if (apActor->MobileObject::FUN_008d8520() && !apActor->MobileObject::FUN_008d8520()->IsDetecting() && iRoll < *DAT_011cdc04.Setting_Float_00403e20() &&
+            if (apActor->MobileObject::BSShaderNoLightingProperty_GetBaseTexture() && !apActor->MobileObject::BSShaderNoLightingProperty_GetBaseTexture()->IsDetecting() && iRoll < *fAISocialchanceForConversation.Setting_Float_2() &&
                 m_fTimer <= DAT_01012060)
             {
                 void* pkPackage = GetTopicSubTypeName(6, 0);
                 if (pkPackage)
                 {
                     apActor->EffectSetting_SetLight(pkTarget);
-                    apActor->MobileObject::FUN_008d8520()->ProcessDialogueTopic(reinterpret_cast<Actor*>(apActor), reinterpret_cast<TESTopic*>(pkPackage), false, false, true, false);
-                    m_fTimer = *DAT_011ccff0.Setting_Float_00403e20();
+                    apActor->MobileObject::BSShaderNoLightingProperty_GetBaseTexture()->ProcessDialogueTopic(reinterpret_cast<Actor*>(apActor), reinterpret_cast<TESTopic*>(pkPackage), false, false, true, false);
+                    m_fTimer = *fAISpectatorCommentTimer.Setting_Float_2();
                 }
             }
-            m_fTimer -= DAT_011f6394.FUN_0084d030();
+            m_fTimer -= appTimer.FUN_0084d030();
         }
     }
 }
@@ -1957,7 +1961,7 @@ struct Threat8020
     Actor* target;
     Actor* Modelloader_GetReferencedThis();
     Actor* FUN_00726070();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
     void SpectatorThreatInfo_Update();
 };
 struct ThreatList8020
@@ -1966,8 +1970,8 @@ struct ThreatList8020
     Threat8020* BSSimpleArray_SpectatorThreatInfo_1024_GetAt(int);
     void BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(int, int);
 };
-extern Setting originalRuntimeFloatSetting144;
-struct Package8020
+extern Setting fAISpectatorRememberThreatTimer; // src: XBOX_RETAIL_PDB 0x8301544c (old: originalRuntimeFloatSetting144)
+struct SpectatorPackage_View2 // src: XBOX_RETAIL_PDB 0x8275dc10 (old: Package8020)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -2020,7 +2024,7 @@ struct Package8020
 // pdb: SpectatorPackage::Update | SpectatorPackage.obj | retail, upstream name already matches, high
 // pdb params: pOwner
 // pdb locals: isize, bupdatedSomething, i, info, pcurrentTarget, ptarget, psource, state
-void Package8020::SpectatorPackage_Update(Actor* pOwner)
+void SpectatorPackage_View2::SpectatorPackage_Update(Actor* pOwner)
 {
     bool updated = false;
     int count = threats.FUN_0044ddc0();
@@ -2043,9 +2047,9 @@ void Package8020::SpectatorPackage_Update(Actor* pOwner)
         Threat8020* entry = threats.BSSimpleArray_SpectatorThreatInfo_1024_GetAt(j);
         Actor* actor = entry->Modelloader_GetReferencedThis();
         Actor* target = entry->FUN_00726070();
-        if (gm_GetTickCount() <= entry->GetHavokWorldObjectCountInSceneGraph_0084e3a0() + 2000)
+        if (gm_GetTickCount() <= entry->TESForm_GetFormID() + 2000)
             continue;
-        if (gm_GetTickCount() > entry->GetHavokWorldObjectCountInSceneGraph_0084e3a0() + *originalRuntimeFloatSetting144.Float() * 1000.0)
+        if (gm_GetTickCount() > entry->TESForm_GetFormID() + *fAISpectatorRememberThreatTimer.Float() * 1000.0)
         {
             threats.BSSimpleArray_SpectatorThreatInfo_1024_RemoveFast(j, 1);
             --count;
@@ -2053,16 +2057,16 @@ void Package8020::SpectatorPackage_Update(Actor* pOwner)
             updated = true;
             continue;
         }
-        if (target && (target->HasHealth(0) || target->FUN_00440d80() || target->GetIsParalyzed() || target->GetHasKnockedState()))
+        if (target && (target->HasHealth(0) || target->TESForm_GetDeleted() || target->GetIsParalyzed() || target->GetHasKnockedState()))
         {
             entry->target = 0;
             updated = true;
             continue;
         }
-        if (actor && actor->IsCharacter() && pOwner->MobileObject::FUN_008d8520())
+        if (actor && actor->IsCharacter() && pOwner->MobileObject::BSShaderNoLightingProperty_GetBaseTexture())
         {
-            DetectionStatePrefix* relation = pOwner->MobileObject::FUN_008d8520()
-                ? reinterpret_cast<DetectionStatePrefix*>(pOwner->MobileObject::FUN_008d8520()->GetDetectionState(
+            DetectionStatePrefix* relation = pOwner->MobileObject::BSShaderNoLightingProperty_GetBaseTexture()
+                ? reinterpret_cast<DetectionStatePrefix*>(pOwner->MobileObject::BSShaderNoLightingProperty_GetBaseTexture()->GetDetectionState(
                       actor, BaseProcess::_DetectionListType::BY_ME))
                 : 0;
             if (!relation || relation->count <= 0)

@@ -30,9 +30,9 @@ public:
     virtual ~ExtraWaterZoneMap();
     virtual bool Compare(BSExtraData* extra);
 
-    void FUN_004377f0();
-    void* FUN_004377c0(unsigned int flags);
-    void UpdatePriorityEntry(TESForm* form, bool flag);
+    void ExtraWaterZoneMap_Destructor();
+    void* ExtraWaterZoneMap_ScalarDeletingDestructor(unsigned int flags);
+    void ExtraWaterZoneMap_SetInWaterZone(TESForm* form, bool flag);
 
     WaterZoneMap m_map;
     void* pTarget;

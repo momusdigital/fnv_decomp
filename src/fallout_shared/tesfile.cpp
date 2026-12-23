@@ -235,7 +235,7 @@ bool TESFile::IsGroupOpen()
 }
 
 struct GlobalObject_00680890;
-extern GlobalObject_00680890 g_011c3400;
+extern GlobalObject_00680890 EffectSettingCollection_Instance; // src: XBOX_RETAIL_PDB 0x830638c4 (old: g_011c3400)
 TESForm** __fastcall _ref_006815c0(GlobalObject_00680890*);
 GlobalObject_00680890* __fastcall _ref_00726070(GlobalObject_00680890*);
 
@@ -247,7 +247,7 @@ GlobalObject_00680890* __fastcall _ref_00726070(GlobalObject_00680890*);
 void EffectSettingCollection_InitItems()
 {
     TESForm* pItem;
-    for (GlobalObject_00680890* pNode = &g_011c3400; pNode && (pItem = *_ref_006815c0(pNode));
+    for (GlobalObject_00680890* pNode = &EffectSettingCollection_Instance; pNode && (pItem = *_ref_006815c0(pNode));
          pNode = _ref_00726070(pNode))
     {
         // This no-argument virtual overload is absent from the shared header.
@@ -273,8 +273,8 @@ int __fastcall ExtraDataList_GetImpactSwap(BaseExtraList* apExtraList)
 extern float DAT_01019dd4;
 extern unsigned int DAT_01186740;
 void* __cdecl memset(void*, int, size_t);
-int __fastcall FUN_00471400(void*);
-bool __fastcall FUN_00471130(void*);
+int __fastcall TESFile_LoadTESInfo(void*);
+bool __fastcall TESFile_CloseTES(void*);
 void __cdecl _FNV_Warning(const char*, ...);
 
 // @fnv 0x00470710
@@ -318,9 +318,9 @@ TESFile::TESFile(const char* ppath, const char* pfilename, NiFile::OpenMode acce
     fileHeaderInfo.m_fRecordValue = DAT_01019dd4;
     if (!((TESFile*)this)->OpenTES(ppath, pfilename, accessmode, false))
         return;
-    if ((m_FileInfo.nFileSizeHigh != 0 || m_FileInfo.nFileSizeLow != 0) && FUN_00471400(this) != 0)
+    if ((m_FileInfo.nFileSizeHigh != 0 || m_FileInfo.nFileSizeLow != 0) && TESFile_LoadTESInfo(this) != 0)
         _FNV_Warning("MASTERFILE: File '%s' is not a valid TES file.", pfilename);
-    if (!::FUN_00471130(this))
+    if (!::TESFile_CloseTES(this))
         _FNV_Warning("MASTERFILE: Could not close file '%s'.", pfilename);
 }
 
@@ -348,7 +348,7 @@ int __cdecl strcat_s(char*, unsigned int, const char*);
 char* __cdecl strchr(char*, int);
 bool __fastcall TESDataHandler_GetClearingData(TESDataHandler*);
 void __fastcall ProcessGroups(TESFile*);
-void __fastcall FUN_00473960(TESFile*);
+void __fastcall TESFile_FreeDecompressedBuffer(TESFile*);
 int __cdecl BSSystemFile_DeleteFileA(const char*);
 int __cdecl FUN_00ec862c(const char*, const char*);
 void __cdecl MessageHandler_ForceNextWarningToDisplay();
@@ -370,7 +370,7 @@ bool TESFile::CloseTESFile()
         m_pFile = 0;
     }
 
-    FUN_00473960(this);
+    TESFile_FreeDecompressedBuffer(this);
 
     if (m_pLockedFile)
     {
@@ -492,16 +492,16 @@ int __fastcall BSFile_Tell(char* _this)
     return *(int*)(_this + 0x38) != -1 ? *(int*)(_this + 0x38) : *(int*)(_this + 0x150);
 }
 
-void __fastcall FUN_00473960(TESFile*);
+void __fastcall TESFile_FreeDecompressedBuffer(TESFile*);
 
 // @fnv 0x00472150
-// src: XBOX_PDB 0x00472150
+// src: XBOX_RETAIL_PDB 0x822bcc58 (was XBOX_PDB)
 // pdb: TESFile::NextForm | TESFile.obj | retail, call graph, high
 // pdb params: abSkipIgnored
 // pdb locals: bresult
-bool TESFile::NextForm_00472150(bool abSkipIgnored)
+bool TESFile::TESFile_NextForm(bool abSkipIgnored)
 {
-    FUN_00473960(this);
+    TESFile_FreeDecompressedBuffer(this);
     bool bresult = HasNextForm();
     while (bresult && abSkipIgnored &&
            m_currentform.form != kGroupFormType &&
@@ -539,12 +539,13 @@ void TESFile::ResetCurrentForm()
 }
 
 bool __fastcall ReadFormHeader(TESFile*);
-int __cdecl FindFormEnumIndex(unsigned int);
+int __cdecl TESForm_GetFormTypeFromFormString(unsigned int);
 
 // Keep the full enum index: the shared GetTESForm declaration returns only a byte.
 // @fnv 0x00472660
+// src: XBOX_RETAIL_PDB 0x822bc9c0
 // pdb: TESFile::GetTESForm | TESFile.obj | retail, call graph, high
-int __fastcall TESFileGetFormType(TESFile* file)
+int __fastcall TESFile_GetTESForm_2(TESFile* file)
 {
     if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(file) + 0x240) == 0)
     {
@@ -555,7 +556,7 @@ int __fastcall TESFileGetFormType(TESFile* file)
         file->ClearCurrentChunk();
         file->GetChunkID();
     }
-    return FindFormEnumIndex(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(file) + 0x240));
+    return TESForm_GetFormTypeFromFormString(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(file) + 0x240));
 }
 
 template <int> struct EndianSizeTag
@@ -634,7 +635,7 @@ bool TESFile::FindForm(TESForm* apForm)
         this->TESRewind(true);
         while (m_currentform.form == DAT_01187014)
         {
-            this->NextForm_00472150(true);
+            this->TESFile_NextForm(true);
         }
         unsigned int uiFormType = DAT_01187008[apForm->GetTypeID()].formID;
         unsigned int ifileformid = ((TESSound*)apForm)->Deallocate();
@@ -645,7 +646,7 @@ bool TESFile::FindForm(TESForm* apForm)
             {
                 if (((bool (__thiscall*)(TESForm*, void*, bool, bool))(*(void***)apForm)[0x44])(apForm, (char*)this + 0x240, true, false))
                 {
-                    this->NextForm_00472150(true);
+                    this->TESFile_NextForm(true);
                 }
                 else
                 {
@@ -660,7 +661,7 @@ bool TESFile::FindForm(TESForm* apForm)
             }
             else
             {
-                this->NextForm_00472150(true);
+                this->TESFile_NextForm(true);
             }
         }
     }
@@ -701,14 +702,14 @@ void __fastcall SetField22C(char* pThis, float)
 }
 }  // namespace fnv_00473ce0
 
-extern NiTPointerMap<unsigned int, unsigned int>* DAT_011c40b0;
-extern int DAT_011c40b4;
+extern NiTPointerMap<unsigned int, unsigned int>* TESFile_pOwnedTempIDMap; // src: XBOX_RETAIL_PDB 0x8306412c (old: DAT_011c40b0)
+extern int TESFile_iOwnerFileCount; // src: XBOX_RETAIL_PDB 0x83064130 (old: DAT_011c40b4)
 void* __fastcall NiTMap_unsigned_int_TESFile_NiTMap(void*, int, unsigned int);
 
-struct TempMap_00473f20
+struct NiTMap_View177 // src: XBOX_RETAIL_PDB 0x822bb4f8 (old: TempMap_00473f20)
 {
     int pad[4];
-    TempMap_00473f20(unsigned int n)
+    NiTMap_View177(unsigned int n)
     {
         NiTMap_unsigned_int_TESFile_NiTMap(this, 0, n);
     }
@@ -716,19 +717,20 @@ struct TempMap_00473f20
 
 // Creates the global ID-to-TESFile map if needed, maps aiID to apFile, and increments the counter when the file has no temp ID owner yet.
 // @fnv 0x00473f20
+// src: XBOX_RETAIL_PDB 0x822bc0d8
 // pdb: TESFile::SetTempIDOwnedByFile | TESFile.obj | debug, object-file gap fill, medium
 // pdb params: aiID, apFile
-void __cdecl RegisterTempFileID(unsigned int aiID, TESFile* apFile)
+void __cdecl TESFile_SetTempIDOwnedByFile(unsigned int aiID, TESFile* apFile)
 {
-    if (!DAT_011c40b0)
+    if (!TESFile_pOwnedTempIDMap)
     {
-        DAT_011c40b0 = (NiTPointerMap<unsigned int, unsigned int>*)(new TempMap_00473f20(1001));
+        TESFile_pOwnedTempIDMap = (NiTPointerMap<unsigned int, unsigned int>*)(new NiTMap_View177(1001));
     }
-    DAT_011c40b0->SetAt(aiID, (unsigned int)apFile);
+    TESFile_pOwnedTempIDMap->SetAt(aiID, (unsigned int)apFile);
     if (!apFile->GetTempIDOwner())
     {
         apFile->SetTempIDOwner(true);
-        DAT_011c40b4 = DAT_011c40b4 + 1;
+        TESFile_iOwnerFileCount = TESFile_iOwnerFileCount + 1;
     }
 }
 
@@ -824,9 +826,9 @@ void __fastcall NiTPrimitiveArray_unsigned_int_dtor(void* map)
     NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_dtor(map);
 }
 
-extern NiTPointerMap<unsigned int, unsigned int>* DAT_011c40b0;
+extern NiTPointerMap<unsigned int, unsigned int>* TESFile_pOwnedTempIDMap; // src: XBOX_RETAIL_PDB 0x8306412c (old: DAT_011c40b0)
 
-// Looks up aiID in DAT_011c40b0 and returns the mapped owner file value, or 0 if the map is null or the key is absent.
+// Looks up aiID in TESFile_pOwnedTempIDMap and returns the mapped owner file value, or 0 if the map is null or the key is absent.
 // @fnv 0x00474060
 // src: XBOX_RETAIL_PDB 0x00474060
 // pdb: TESFile::GetFileForTempID | TESFile.obj | retail, object-file run extension, high
@@ -835,7 +837,7 @@ extern NiTPointerMap<unsigned int, unsigned int>* DAT_011c40b0;
 unsigned int __cdecl TESFile_GetFileForTempID(unsigned int aiID)
 {
     unsigned int uiOwnerFile = 0;
-    if (DAT_011c40b0 && ((DummyPointerMap*)DAT_011c40b0)->GetAt(aiID, uiOwnerFile))
+    if (TESFile_pOwnedTempIDMap && ((DummyPointerMap*)TESFile_pOwnedTempIDMap)->GetAt(aiID, uiOwnerFile))
         return uiOwnerFile;
     return 0;
 }
@@ -849,12 +851,12 @@ int* MessageHandler_GetWarningFileName()
     return &DAT_01202c50;
 }
 
-extern void* DAT_011c54cc;
+extern void* TESForm_pFormBuffer; // src: XBOX_RETAIL_PDB 0x830654e8 (old: DAT_011c54cc)
 
 // @fnv 0x00473070
 void* __fastcall GetTESFileGlobalBuffer(TESFile* file)
 {
-    return DAT_011c54cc;
+    return TESForm_pFormBuffer;
 }
 
 // @fnv 0x00473930
@@ -877,7 +879,7 @@ void __cdecl TESFile_TransformReferencedInt64(__int64* pValue)
 }
 
 unsigned int __fastcall GetFieldAt3FC(TESFile*);
-struct LItem_006815c0
+struct NiPoint3_View220 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: LItem_006815c0)
 {
     void** _ref_006815c0();
 };
@@ -910,23 +912,23 @@ bool TESFile::GenIndexTable(void* pFileList, bool showerror)
     pfile = m_pMasterPtrs;
     size = 0;
     foundall = true;
-    while (pMList && *((LItem_006815c0*)pMList)->_ref_006815c0())
+    while (pMList && *((NiPoint3_View220*)pMList)->_ref_006815c0())
     {
         pFList = (BSSimpleList<TESFile*>*)pFileList;
-        while (pFList && *((LItem_006815c0*)pFList)->_ref_006815c0())
+        while (pFList && *((NiPoint3_View220*)pFList)->_ref_006815c0())
         {
-            pcheckfile = (TESFile*)*((LItem_006815c0*)pFList)->_ref_006815c0();
-            if (!_stricmp((const char*)*((LItem_006815c0*)pMList)->_ref_006815c0(), pcheckfile->GetFilename()))
+            pcheckfile = (TESFile*)*((NiPoint3_View220*)pFList)->_ref_006815c0();
+            if (!_stricmp((const char*)*((NiPoint3_View220*)pMList)->_ref_006815c0(), pcheckfile->GetFilename()))
             {
                 pfile[size] = pcheckfile;
                 break;
             }
             pFList = pFList->GetNext();
-            if (!pFList || !*((LItem_006815c0*)pFList)->_ref_006815c0())
+            if (!pFList || !*((NiPoint3_View220*)pFList)->_ref_006815c0())
             {
                 pfile[size] = 0;
                 if (showerror)
-                    _FNV_Warning("MASTERFILE: Missing Masterfile: %s", *((LItem_006815c0*)pMList)->_ref_006815c0());
+                    _FNV_Warning("MASTERFILE: Missing Masterfile: %s", *((NiPoint3_View220*)pMList)->_ref_006815c0());
                 foundall = false;
             }
         }
@@ -940,10 +942,10 @@ namespace fnv_00472bc0 {
 
 struct MyForm
 {
-    void FUN_00470650();
+    void FORM_Endian();
 };
 extern int DAT_00ffffff;
-bool FUN_00484b40(unsigned int formID);
+bool TESForm_IsDefaultForm(unsigned int formID);
 extern "C" void* __cdecl memset(void*, int, size_t);
 
 }  // namespace fnv_00472bc0
@@ -965,7 +967,7 @@ bool TESFile::ReadFormHeader()
         return false;
     }
     if (IsEndianConversionRequired())
-        ((MyForm*)&this->m_currentform.form)->FUN_00470650();
+        ((MyForm*)&this->m_currentform.form)->FORM_Endian();
     if (this->m_currentform.form != kGroupFormType &&
         this->m_currentform.form != DAT_011873c8)
     {
@@ -978,7 +980,7 @@ bool TESFile::ReadFormHeader()
         else
             this->m_currentform.iFormID = (this->cCompileIndex << 24) |
                                                  (this->m_currentform.iFormID & (unsigned int)&fnv_00472bc0::DAT_00ffffff);
-        if (FUN_00484b40(this->m_currentform.iFormID & (unsigned int)&fnv_00472bc0::DAT_00ffffff))
+        if (TESForm_IsDefaultForm(this->m_currentform.iFormID & (unsigned int)&fnv_00472bc0::DAT_00ffffff))
             this->m_currentform.iFormID = this->m_currentform.iFormID & (unsigned int)&fnv_00472bc0::DAT_00ffffff;
     }
     return true;
@@ -991,7 +993,7 @@ template <int N> struct EndianSizeTag
 };
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<1>);
 void* __cdecl __memcpy(void*, const void*, unsigned int);
-struct FUN_00472d30_CHUNK
+struct CHUNK_View2 // src: XBOX_DEBUG_PDB 0x8256e760 (old: FUN_00472d30_CHUNK)
 {
     unsigned int id;
     unsigned short size;
@@ -1006,7 +1008,7 @@ struct FUN_00472d30_CHUNK
 bool TESFile::ReadChunkHeader()
 {
     using namespace fnv_00472d30;
-    FUN_00472d30_CHUNK tempchunk;
+    CHUNK_View2 tempchunk;
     if (!IsCurrentFormCompressed())
     {
         if ((m_pFile)->Read(&tempchunk, 6) != 6)
@@ -1053,7 +1055,7 @@ struct S7010
     unsigned int Length();
 };
 extern BSStringT<char> g_menuParsedXML;
-extern int DAT_011c5490;
+extern int TESDescription_pCurrentDescription; // src: XBOX_RETAIL_PDB 0x830653f4 (old: DAT_011c5490)
 struct FormTypeInfo
 {
     unsigned char cType;
@@ -1061,7 +1063,7 @@ struct FormTypeInfo
 };
 extern FormTypeInfo DAT_01187000[];
 
-struct FUN_00482f40_t : Menu
+struct TESDescription_View3 : Menu // src: XBOX_RETAIL_PDB 0x822caa00 (old: FUN_00482f40_t)
 {
     void TESDescription_LoadDescription(TESForm* apForm, unsigned int aeChunk);
 };
@@ -1070,15 +1072,15 @@ struct FUN_00482f40_t : Menu
 // pdb: TESDescription::LoadDescription | TESDescription.obj | retail, upstream name already matches, high
 // pdb params: apForm, aeChunk
 // pdb locals: chunkid, pfile, bfoundchunk, formid, pMessage
-void FUN_00482f40_t::TESDescription_LoadDescription(TESForm* apForm, unsigned int aeChunk)
+void TESDescription_View3::TESDescription_LoadDescription(TESForm* apForm, unsigned int aeChunk)
 {
     unsigned char cType;
     bool bFound;
     if (!apForm)
         return;
-    if (DAT_011c5490 == (int)this && ((S7010*)&g_menuParsedXML)->Length())
+    if (TESDescription_pCurrentDescription == (int)this && ((S7010*)&g_menuParsedXML)->Length())
         return;
-    DAT_011c5490 = (int)this;
+    TESDescription_pCurrentDescription = (int)this;
     ((::BSStringT<char>*)&g_menuParsedXML)->Set(0, 0);
     {
         TESFile* pFile = apForm->GetFile(-1);
@@ -1215,9 +1217,9 @@ int TESFile::ReadTESInfo()
         m_Flags &= ~0x80;
     SetFileLanguage(m_Flags >> 24);
 
-    while (TESFileGetFormType(this) == 1)
-        this->NextForm_00472150(true);
-    inexttype = TESFileGetFormType(this);
+    while (TESFile_GetTESForm_2(this) == 1)
+        this->TESFile_NextForm(true);
+    inexttype = TESFile_GetTESForm_2(this);
     SetGroupMode(inexttype == 2 || inexttype == 0);
     this->TESRewind(true);
     return 0;
@@ -1334,12 +1336,12 @@ void TESFile::OpenGroup(FormRecordHeader* apGroupData)
     }
 }
 
-namespace fnv_00473490 { void __fastcall ClearGroupStackEntry(TESFile*); }
-struct FUN_004516b0_shell
+namespace fnv_00473490 { void __fastcall TESFile_CloseGroup(TESFile*); }
+struct TESDataHandler_View10 // src: XBOX_DEBUG_PDB 0x8252a168 (old: FUN_004516b0_shell)
 {
-    bool FUN_004516b0();
+    bool TESDataHandler_GetSaveLoad();
 };
-// Loops over groups from FUN_004732d0, calling FUN_004733a0 or FreeIfPresent depending on g_dataHandler's FUN_004516b0 result.
+// Loops over groups from FUN_004732d0, calling FUN_004733a0 or FreeIfPresent depending on g_dataHandler's TESDataHandler_GetSaveLoad result.
 // @fnv 0x00473830
 // pdb: TESFile::CloseAllOpenGroups | TESFile.obj | debug, object-file run extension, low
 // pdb locals: pgroup
@@ -1348,10 +1350,10 @@ void TESFile::ClearGroupStack()
     void* pgroup = GetCurrentGroup();
     while (pgroup)
     {
-        if (reinterpret_cast<FUN_004516b0_shell*>(g_dataHandler)->FUN_004516b0())
+        if (reinterpret_cast<TESDataHandler_View10*>(g_dataHandler)->TESDataHandler_GetSaveLoad())
             CloseGroup();
         else
-            fnv_00473490::ClearGroupStackEntry(this);
+            fnv_00473490::TESFile_CloseGroup(this);
         pgroup = GetCurrentGroup();
     }
 }
@@ -1361,9 +1363,10 @@ int __fastcall BSFile_Tell(char*);
 
 // Resets the form offset fields, seeks past the current form when it is not compressed, clears the current chunk and returns the chunk ID.
 // @fnv 0x00472000
+// src: XBOX_RETAIL_PDB 0x822bc6f0
 // pdb: TESFile::TESRewindChunk | TESFile.obj | debug, object-file run extension, low
 // pdb locals: currentoffset
-unsigned int __fastcall RewindTESFileForm(TESFile* file)
+unsigned int __fastcall TESFile_TESRewindChunk(TESFile* file)
 {
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(file) + 0x268) = 0;
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(file) + 0x26c) = 0;
@@ -1455,10 +1458,11 @@ void _Deallocate(void* p);
 
 // Calls FUN_004732d0 on this; if it returns non-null, calls FUN_0063f7b0 on the list at this+0x290 and deallocates the returned pointer.
 // @fnv 0x00473490
+// src: XBOX_DEBUG_PDB 0x825735b8
 // pdb: TESFile::CurrentGroupMayContainForm | TESFile.obj | debug, object-file run extension, low
 // pdb params: apForm
 // pdb locals: bsuccess, pgroup
-void __fastcall ClearGroupStackEntry(TESFile* file)
+void __fastcall TESFile_CloseGroup(TESFile* file)
 {
     void* p = file->GetCurrentGroup();
     if (p)
@@ -1473,10 +1477,10 @@ void __fastcall ClearGroupStackEntry(TESFile* file)
 // Nonvirtual operations not yet declared by the shared form header.
 struct TESFormFileAccess : TESForm
 {
-    void FUN_004f15a0(int);
+    void TESForm_SetFormType(int);
     bool TESForm_GetTemporary();
     void FUN_00403550(int);
-    void FUN_00484f50(TESFile*);
+    void TESForm_SetFile(TESFile*);
 };
 
 // @fnv 0x00472f60
@@ -1484,7 +1488,7 @@ struct TESFormFileAccess : TESForm
 // pdb params: apForm
 void TESFile::LoadForm(TESForm* apForm)
 {
-    ((TESFormFileAccess*)apForm)->FUN_004f15a0(TESFileGetFormType(this));
+    ((TESFormFileAccess*)apForm)->TESForm_SetFormType(TESFile_GetTESForm_2(this));
     if (((TESFormFileAccess*)apForm)->TESForm_GetTemporary())
     {
         ((TESFormFileAccess*)apForm)->FUN_00403550(GetFlags() | 0x4000);
@@ -1494,7 +1498,7 @@ void TESFile::LoadForm(TESForm* apForm)
         ((TESFormFileAccess*)apForm)->FUN_00403550(GetFlags());
     }
     ((void (__thiscall*)(TESForm*, unsigned int, bool))(*(void***)apForm)[0x4a])(apForm, GetFormID(), true);
-    ((TESFormFileAccess*)apForm)->FUN_00484f50(this);
+    ((TESFormFileAccess*)apForm)->TESForm_SetFile(this);
 }
 
 struct Fun472Param
@@ -1523,7 +1527,7 @@ int TESFile::WriteFormContents(TESForm* apParam)
 }
 
 int* __cdecl FUN_00ec85e3();
-void __cdecl Warning_005b5e40(const char* message);
+void __cdecl crt_Warning(const char* message);
 extern const char DAT_0101a174[];
 
 // @fnv 0x00473110
@@ -1539,7 +1543,7 @@ int __thiscall TESFile::EasyWrite(void* ptr, unsigned int count)
         {
             int error = *FUN_00ec85e3();
             m_lastError = TES_RETURN_CODE_TES_ERROR_WRITE_FAILURE;
-            Warning_005b5e40(DAT_0101a174);
+            crt_Warning(DAT_0101a174);
             return m_lastError;
         }
     }
@@ -1616,7 +1620,7 @@ void TESFile::CloseGroup()
             m_pFile->Seek(x->m_18, DAT_010a2480);
             EasyWrite(x, 0x18);
         }
-        fnv_00473490::ClearGroupStackEntry(this);
+        fnv_00473490::TESFile_CloseGroup(this);
     }
 }
 
@@ -1691,7 +1695,7 @@ void TESFile::StartAndEndGroupsForForm(TESForm* apForm)
             else
             {
                 FNV_Warning("FORMS: Failed to CreateGroupData for %s form '%s' (%08X)", apForm->TESForm_GetFormTypeString(),
-                            apForm->GetName(), apForm->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                            apForm->GetName(), apForm->TESForm_GetFormID());
                 return;
             }
         }
@@ -1703,12 +1707,12 @@ struct TESFormReferenceAccess : TESForm
     bool Check();
 };
 
-class FUN_00841250_pair
+class BSAnimNoteReceiver_BSAnimNoteReceiverType_View3 // src: XBOX_DEBUG_PDB 0x825dcf80 (confidence: medium) (old: FUN_00841250_pair)
 {
   public:
     unsigned int m_00;
     unsigned int m_04;
-    FUN_00841250_pair* Build(TESFormReferenceAccess* r, unsigned int v);
+    BSAnimNoteReceiver_BSAnimNoteReceiverType_View3* Build(TESFormReferenceAccess* r, unsigned int v);
 };
 
 class FUN_00841250_guard
@@ -1719,24 +1723,25 @@ class FUN_00841250_guard
     void Init();
 };
 
-class FUN_00841250_cls
+class BGSReconstructFormsMap_View // src: XBOX_RETAIL_PDB 0x825f0ff0 (old: FUN_00841250_cls)
 {
   public:
     void Helper(int v);
-    void Emit(void* p, FUN_00841250_pair v);
-    void ProcessRef(TESFormReferenceAccess* apForm, void* aiFormID, unsigned int aiFlags);
+    void Emit(void* p, BSAnimNoteReceiver_BSAnimNoteReceiverType_View3 v);
+    void BGSReconstructFormsMap_AddForm(TESFormReferenceAccess* apForm, void* aiFormID, unsigned int aiFlags);
 };
 
 // @fnv 0x00841250
+// src: XBOX_RETAIL_PDB 0x825f0ff0
 // pdb: BGSReconstructFormsMap::AddForm | BGSReconstructFormsInAllFilesMap.obj | retail, call graph, high
 // pdb params: apForm, aiFormID, aiFlags
 // pdb locals: iformID, tempFormData, pref
-void FUN_00841250_cls::ProcessRef(TESFormReferenceAccess* apForm, void* aiFormID, unsigned int aiFlags)
+void BGSReconstructFormsMap_View::BGSReconstructFormsMap_AddForm(TESFormReferenceAccess* apForm, void* aiFormID, unsigned int aiFlags)
 {
-    void* p = apForm ? (void*)apForm->GetHavokWorldObjectCountInSceneGraph_0084e3a0() : aiFormID;
+    void* p = apForm ? (void*)apForm->TESForm_GetFormID() : aiFormID;
     FUN_00841250_guard gTmp;
     gTmp.Init();
-    FUN_00841250_pair pr;
+    BSAnimNoteReceiver_BSAnimNoteReceiverType_View3 pr;
     TESFormReferenceAccess* r7;
     Emit(p, *pr.Build(apForm, aiFlags));
     if (apForm == 0)
@@ -1759,7 +1764,7 @@ void FUN_00841250_cls::ProcessRef(TESFormReferenceAccess* apForm, void* aiFormID
         }
         else
         {
-            if (apForm->FUN_00401170() == 0x43)
+            if (apForm->TESForm_GetFormType() == 0x43)
             {
                 Helper(4);
             }
@@ -1775,7 +1780,7 @@ struct FormPointReader
     unsigned char ReadFromFile(TESFile* pFile);
 };
 
-void __cdecl BSEndian_00401080(float*, EndianSizeTag<4>);
+void __cdecl BSEndian_2(float*, EndianSizeTag<4>);
 
 // @fnv 0x00438fc0
 // pdb: MultiBoundMarkerData::Load | MultiBoundMarkerData.obj | debug, object-file run extension, low
@@ -1791,9 +1796,9 @@ unsigned char FormPointReader::ReadFromFile(TESFile* pFile)
             pFile->GetChunkData(this, 12);
             if (pFile->IsEndianConversionRequired())
             {
-                BSEndian_00401080(&x, EndianSizeTag<4>());
-                BSEndian_00401080(&y, EndianSizeTag<4>());
-                BSEndian_00401080(&z, EndianSizeTag<4>());
+                BSEndian_2(&x, EndianSizeTag<4>());
+                BSEndian_2(&y, EndianSizeTag<4>());
+                BSEndian_2(&z, EndianSizeTag<4>());
             }
             result = 1;
         }
@@ -1968,22 +1973,22 @@ void TESFile::ClearTempIDOwner()
     if (GetTempIDOwner())
     {
         SetTempIDOwner(false);
-        if (--DAT_011c40b4 == 0)
+        if (--TESFile_iOwnerFileCount == 0)
         {
-            ((MapView*)DAT_011c40b0)->RemoveAll();
-            delete (MapView*)DAT_011c40b0;
-            DAT_011c40b0 = 0;
+            ((MapView*)TESFile_pOwnedTempIDMap)->RemoveAll();
+            delete (MapView*)TESFile_pOwnedTempIDMap;
+            TESFile_pOwnedTempIDMap = 0;
         }
         else
         {
             TempKeys position(100, 100);
             unsigned int keys = 0;
-            void* count = ((MapView*)DAT_011c40b0)->GetFirstPos();
+            void* count = ((MapView*)TESFile_pOwnedTempIDMap)->GetFirstPos();
             while (count)
             {
                 TESFile* key = 0;
                 unsigned int owner = 0;
-                ((MapView*)DAT_011c40b0)->GetNext(count, owner, key);
+                ((MapView*)TESFile_pOwnedTempIDMap)->GetNext(count, owner, key);
                 if (key == this)
                 {
                     position.SetAt(keys, owner);
@@ -1993,7 +1998,7 @@ void TESFile::ClearTempIDOwner()
             for (unsigned int i = 0; i < keys; ++i)
             {
                 unsigned int owner = position.GetAt(i);
-                ((MapView*)DAT_011c40b0)->RemoveAt(owner);
+                ((MapView*)TESFile_pOwnedTempIDMap)->RemoveAt(owner);
             }
         }
     }
@@ -2009,11 +2014,11 @@ struct AutoMemX
 struct TagX
 {
 };
-void BSEndian_00401080(void* p, TagX t);
+void BSEndian_2(void* p, TagX t);
 void* FormHeap_Allocate(unsigned int n);
-void FormHeapFreeAndLog_00401030(void* p);
-bool FindFormEnumIndex(int id);
-void Warning_005b5e40(const char* fmt, ...);
+void OperatorDelete(void* p);
+bool TESForm_GetFormTypeFromFormString(int id);
+void crt_Warning(const char* fmt, ...);
 extern int g_iDat01187020;
 void* AllocateProduct(void* opaque, unsigned int items, unsigned int size);
 void simpleFree(void* opaque, void* apPtr);
@@ -2034,9 +2039,9 @@ struct ZStreamX
     unsigned long m_ulAdler32Checksum;
     unsigned long reserved;
 };
-int FUN_00b43fe0(ZStreamX* s, const char* ver, int size);
-int FUN_00b44000(ZStreamX* s, int flush);
-int FUN_00b45db0(ZStreamX* s);
+int inflateInit_(ZStreamX* s, const char* ver, int size);
+int inflate_2(ZStreamX* s, int flush);
+int inflateEnd(ZStreamX* s);
 
 // Reads a compressed form buffer from m10, inflates it with ZLib into m420, and frees the source buffer on success or failure.
 }  // namespace fnv_004740a0
@@ -2051,7 +2056,7 @@ void TESFile::DecompressCurrentForm()
     AutoMemX kMem(0x30, 1, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESFile.cpp", 0xf8e);
     if (m_currentform.length && m_currentform.form != g_iDat01187020 && IsCurrentFormCompressed())
     {
-        bool bOk = fnv_004740a0::FindFormEnumIndex(m_currentform.form);
+        bool bOk = fnv_004740a0::TESForm_GetFormTypeFromFormString(m_currentform.form);
         if (!bOk)
             return;
         char* pBufferVal = (char*)FormHeap_Allocate(m_currentform.length + 1);
@@ -2059,14 +2064,14 @@ void TESFile::DecompressCurrentForm()
             return;
         if (m_pFile->Read(pBufferVal, m_currentform.length) != m_currentform.length)
         {
-            fnv_004740a0::Warning_005b5e40("TESFile: Failed to read in buffer data for compressed form.");
+            fnv_004740a0::crt_Warning("TESFile: Failed to read in buffer data for compressed form.");
         }
         else
         {
             unsigned int uiSize7 = *(unsigned int*)pBufferVal;
             char* pData4 = pBufferVal + 4;
             if (IsEndianConversionRequired())
-                BSEndian_00401080(&uiSize7, TagX());
+                BSEndian_2(&uiSize7, TagX());
             pBufferVal[m_currentform.length] = 0;
             pDecompressedFormBuffer = (char*)FormHeap_Allocate(uiSize7);
             iDecompressedFormBufferSize = uiSize7;
@@ -2078,45 +2083,45 @@ void TESFile::DecompressCurrentForm()
             kStream.m_uiAvailableInputBytes = 0;
             kStream.m_pNextInputByte = 0;
             kStream.state = acState;
-            int iRet6 = FUN_00b43fe0(&kStream, "1.2.1", 0x38);
+            int iRet6 = inflateInit_(&kStream, "1.2.1", 0x38);
             if (iRet6)
             {
-                FUN_00b45db0(&kStream);
-                fnv_004740a0::Warning_005b5e40("TESFile: Error initializing ZLib inflate stream.");
+                inflateEnd(&kStream);
+                fnv_004740a0::crt_Warning("TESFile: Error initializing ZLib inflate stream.");
                 ClearDecompressedFormBuffer();
-                FormHeapFreeAndLog_00401030(pBufferVal);
+                OperatorDelete(pBufferVal);
                 return;
             }
             kStream.m_uiAvailableInputBytes = m_currentform.length - 4;
             kStream.m_pNextInputByte = pData4;
             kStream.m_uiAvailableOutputBytes = uiSize7;
             kStream.m_pNextOutputByte = pDecompressedFormBuffer;
-            iRet6 = FUN_00b44000(&kStream, 0);
+            iRet6 = inflate_2(&kStream, 0);
             if (iRet6 == -2 || iRet6 == 2 || iRet6 == -3 || iRet6 == -4)
             {
-                FUN_00b45db0(&kStream);
-                fnv_004740a0::Warning_005b5e40("TESFile: Error inflating ZLib stream.");
+                inflateEnd(&kStream);
+                fnv_004740a0::crt_Warning("TESFile: Error inflating ZLib stream.");
                 ClearDecompressedFormBuffer();
-                FormHeapFreeAndLog_00401030(pBufferVal);
+                OperatorDelete(pBufferVal);
                 return;
             }
             if (iRet6 != 1)
             {
-                FUN_00b45db0(&kStream);
-                fnv_004740a0::Warning_005b5e40("TESFile: Error: ZLib stream did not terminate.");
+                inflateEnd(&kStream);
+                fnv_004740a0::crt_Warning("TESFile: Error: ZLib stream did not terminate.");
                 ClearDecompressedFormBuffer();
-                FormHeapFreeAndLog_00401030(pBufferVal);
+                OperatorDelete(pBufferVal);
                 return;
             }
-            FUN_00b45db0(&kStream);
+            inflateEnd(&kStream);
         }
-        FormHeapFreeAndLog_00401030(pBufferVal);
+        OperatorDelete(pBufferVal);
     }
 }
 
 namespace fnv_00472890 {
 
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 void* FUN_00401460(void*, const void*, unsigned int);
 extern unsigned int DAT_010a2480;
 
@@ -2152,7 +2157,7 @@ bool TESFile::GetChunkData(void* pdata, unsigned int maxSize)
             {
                 char* message;
                 FormatMessageA(0x1300, 0, GetLastError(), 0x400, (char*)&message, 0, 0);
-                fnv_00472890::Warning_005b5e40("MASTERFILE: First ReadFile() in GetChunkData failed with error:\n%s", message);
+                fnv_00472890::crt_Warning("MASTERFILE: First ReadFile() in GetChunkData failed with error:\n%s", message);
                 LocalFree(message);
                 return false;
             }
@@ -2176,7 +2181,7 @@ bool TESFile::GetChunkData(void* pdata, unsigned int maxSize)
         a[2] = (char)((m_currentform.form & 0xff0000) >> 16);
         a[3] = (char)((m_currentform.form & 0xff000000) >> 24);
         a[4] = 0;
-        fnv_00472890::Warning_005b5e40(
+        fnv_00472890::crt_Warning(
             "FORMS: Chunk size %d too big in chunk %s_ID in form %s_ID (%08X).\r\nMax size is %d, data truncated to \"%s\".\r\n",
             m_actualChunkSize, b, a, m_currentform.iFormID, maxSize, pdata);
     }
@@ -2189,7 +2194,7 @@ bool TESFile::GetChunkData(void* pdata, unsigned int maxSize)
             {
                 char* message;
                 FormatMessageA(0x1300, 0, GetLastError(), 0x400, (char*)&message, 0, 0);
-                fnv_00472890::Warning_005b5e40("MASTERFILE: Second ReadFile() in GetChunkData failed with error:\n%s", message);
+                fnv_00472890::crt_Warning("MASTERFILE: Second ReadFile() in GetChunkData failed with error:\n%s", message);
                 LocalFree(message);
                 return false;
             }
@@ -2223,7 +2228,7 @@ void* __cdecl memset(void*, int, unsigned int);
 int __fastcall BSFile_Tell(char*);
 void _FNV_Warning(const char*, ...);
 extern int DAT_010a2480;
-void __fastcall FUN_00473960(TESFile*);
+void __fastcall TESFile_FreeDecompressedBuffer(TESFile*);
 
 // Sets the record offset, seeks there when valid, reads a size, and resets record state on the invalid-offset and success paths.
 // @fnv 0x004723a0
@@ -2233,7 +2238,7 @@ void __fastcall FUN_00473960(TESFile*);
 bool TESFile::SetOffset(unsigned int newoffset)
 {
     unsigned int currentoffset;
-    FUN_00473960(this);
+    TESFile_FreeDecompressedBuffer(this);
     m_fileoffset = newoffset;
     if (m_fileoffset >= m_filesize)
     {

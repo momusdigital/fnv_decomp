@@ -66,16 +66,16 @@ AX* __thiscall AX::BSSimpleArray_NiAVObject_1024_ctor()
 namespace fnv_007530a0 {
 extern int DAT_01071aec;
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
-    void ResetVirtualTableAndClear_007530a0();
+    void BSSimpleArray_Destructor_37();
 };
 
 // @fnv 0x007530a0
-// src: GUESS 0x007530a0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82a14a90
 // pdb: BSSimpleArray<NiAVObject *,1024>::~BSSimpleArray<NiAVObject *,1024> | CaravanMenu.obj | debug, call graph, medium
-void GlobalObject_00869f00::ResetVirtualTableAndClear_007530a0()
+void BSSimpleArray_View::BSSimpleArray_Destructor_37()
 {
     *reinterpret_cast<int**>(this) = &DAT_01071aec;
     Clear(true);
@@ -84,7 +84,7 @@ void GlobalObject_00869f00::ResetVirtualTableAndClear_007530a0()
 
 extern int DAT_01071b00;
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     int* p;
     void Clear(bool);
@@ -94,7 +94,7 @@ struct GlobalObject_00869f00
 // @fnv 0x007530f0
 // src: XBOX_DEBUG_PDB 0x007530f0
 // pdb: BSSimpleArray<TESCaravanCard *,1024>::~BSSimpleArray<TESCaravanCard *,1024> | CaravanMenu.obj | debug, call graph (shared callers), high
-void GlobalObject_00869f00::BSSimpleArray_TESCaravanCard_1024_dtor()
+void BSSimpleArray_View::BSSimpleArray_TESCaravanCard_1024_dtor()
 {
     p = &DAT_01071b00;
     Clear(true);
@@ -104,17 +104,17 @@ namespace fnv_00753110 {
 struct AX
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
-    AX* SetVtableAndProcessState_00753110();
+    AX* BSSimpleArray_Constructor_20();
 };
 
 extern void* DAT_01071b14;
 
 // Sets the object's vtable pointer to DAT_01071b14, calls FUN_006b3eb0 with 0, 0, and returns this.
 // @fnv 0x00753110
-// src: GUESS 0x00753110 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82a156e0
 // pdb: BSSimpleArray<CaravanAIPackage *,1024>::_Deallocate | CaravanMenu.obj | debug, object-file run extension, low
 // pdb params: apBuffer
-AX* AX::SetVtableAndProcessState_00753110()
+AX* AX::BSSimpleArray_Constructor_20()
 {
     *reinterpret_cast<void**>(this) = &DAT_01071b14;
     BSSimpleArray_float_1024_InitialSetup(0, 0);
@@ -124,7 +124,7 @@ AX* AX::SetVtableAndProcessState_00753110()
 
 namespace fnv_00753210 {
 extern int DAT_01071b14;
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     int* p;
     void Clear(bool);
@@ -140,13 +140,13 @@ struct FUN_00753210Class
 void __thiscall FUN_00753210Class::UpdateState_00753210()
 {
     p = &DAT_01071b14;
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 }  // namespace fnv_00753210
 
-struct FUN_00754a00_cls
+struct ListBox_View65 // src: XBOX_DEBUG_PDB 0x82a18fb0 (old: FUN_00754a00_cls)
 {
-    void __thiscall SetTraitSelected(int a1, int a2);
+    void __thiscall SetSelection(int a1, int a2);
     void __thiscall ListBox_enum_ActorValue_Index_ToggleSelection(int a1);
 };
 
@@ -154,9 +154,9 @@ struct FUN_00754a00_cls
 // src: XBOX_PDB 0x00754930
 // pdb: ListBox<enum ActorValue::Index>::ToggleSelection | CharGenMenu.obj | debug, object-file run extension, low
 // pdb params: apSelectItem
-void __thiscall FUN_00754a00_cls::ListBox_enum_ActorValue_Index_ToggleSelection(int a1)
+void __thiscall ListBox_View65::ListBox_enum_ActorValue_Index_ToggleSelection(int a1)
 {
-    SetTraitSelected(a1, 2);
+    SetSelection(a1, 2);
 }
 
 struct FUN_00759540_class
@@ -184,15 +184,15 @@ unsigned char FUN_00759d80_Class::AnimatingText_IsDisplayFinished()
     return m_flag;
 }
 
-struct S007530c0
+struct BSSimpleArray_View495 // src: XBOX_DEBUG_PDB 0x82a14f90 (old: S007530c0)
 {
-    S007530c0* __thiscall BSSimpleArray_TESCaravanCard_1024_BSSimpleArray();
+    BSSimpleArray_View495* __thiscall BSSimpleArray_TESCaravanCard_1024_BSSimpleArray();
 };
 // Sets the vtable pointer to DAT_01071b00, calls FUN_006b3eb0 with 0, 0, and returns this.
 // @fnv 0x007530c0
 // src: EXE 0x007530c0
 // pdb: BSSimpleArray<TESCaravanCard *,1024>::BSSimpleArray<TESCaravanCard *,1024> | CaravanMenu.obj | debug, object-file run extension, low
-S007530c0* __thiscall S007530c0::BSSimpleArray_TESCaravanCard_1024_BSSimpleArray()
+BSSimpleArray_View495* __thiscall BSSimpleArray_View495::BSSimpleArray_TESCaravanCard_1024_BSSimpleArray()
 {
     *(int*)this = (int)&DAT_01071b00;
     ((AX*)this)->BSSimpleArray_float_1024_InitialSetup(0, 0);
@@ -221,32 +221,34 @@ void __thiscall FUN_0072ba80_shell::RemoveLastArrayElement()
 
 extern "C" void Deallocate(void*);
 
-struct FUN_00753180_Class
+struct BSSimpleArray_View152 // src: XBOX_DEBUG_PDB 0x82a14a90 (old: FUN_00753180_Class)
 {
-    void __thiscall ResetVirtualTableAndClear_007530a0();
-    void* __thiscall FUN_00753180(unsigned int flags);
+    void __thiscall BSSimpleArray_Destructor_37();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00753180
+// src: XBOX_RETAIL_PDB 0x825163d8
 // pdb: BSSimpleArray<NiAVObject *,1024>::`scalar deleting destructor' | CaravanMenu.obj | retail, vtable slot, high
-void* __thiscall FUN_00753180_Class::FUN_00753180(unsigned int flags)
+void* __thiscall BSSimpleArray_View152::ScalarDeletingDestructor(unsigned int flags)
 {
-    ResetVirtualTableAndClear_007530a0();
+    BSSimpleArray_Destructor_37();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void _Deallocate(void*);
-struct FUN_007531b0_Class
+struct BSSimpleArray_View394 // src: XBOX_RETAIL_PDB 0x82516440 (old: FUN_007531b0_Class)
 {
-    void* __thiscall FUN_007531b0(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x007531b0
+// src: XBOX_RETAIL_PDB 0x82516440
 // pdb: BSSimpleArray<TESCaravanCard *,1024>::`scalar deleting destructor' | CaravanMenu.obj | retail, vtable slot, high
-void* __thiscall FUN_007531b0_Class::FUN_007531b0(unsigned int flags)
+void* __thiscall BSSimpleArray_View394::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((GlobalObject_00869f00*)this)->BSSimpleArray_TESCaravanCard_1024_dtor();
+    ((BSSimpleArray_View*)this)->BSSimpleArray_TESCaravanCard_1024_dtor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -257,13 +259,14 @@ struct FUN_00753210_Class
 {
     void __thiscall UpdateState_00753210();
 };
-struct FUN_007531e0_Class
+struct BSSimpleArray_View395 // src: XBOX_RETAIL_PDB 0x825164a8 (old: FUN_007531e0_Class)
 {
-    void* __thiscall FUN_007531e0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x007531e0
+// src: XBOX_RETAIL_PDB 0x825164a8
 // pdb: BSSimpleArray<CaravanAIPackage *,1024>::`scalar deleting destructor' | CaravanMenu.obj | retail, vtable slot, high
-void* __thiscall FUN_007531e0_Class::FUN_007531e0(unsigned int flags)
+void* __thiscall BSSimpleArray_View395::ScalarDeletingDestructor(unsigned int flags)
 {
     ((FUN_00753210_Class*)this)->UpdateState_00753210();
     if (flags & 1)
@@ -287,16 +290,16 @@ AnimatingText::AnimatingText(const char* apString)
 }
 struct TileProcessor
 {
-    void ProcessAllTiles();
+    void ComputersMenu_AnimatingTextManager_ForceFinish();
 };
-struct FUN_00759470_Class
+struct ComputersMenu_View2 // src: XBOX_RETAIL_PDB 0x8252a3c8 (confidence: medium) (old: FUN_00759470_Class)
 {
     void UpdateNoteDisplay(BGSNote* a1);
 };
 // @fnv 0x00759470
-void FUN_00759470_Class::UpdateNoteDisplay(BGSNote* pNote)
+void ComputersMenu_View2::UpdateNoteDisplay(BGSNote* pNote)
 {
-    ((TileProcessor*)*((int*)this + 0x3a))->ProcessAllTiles();
+    ((TileProcessor*)*((int*)this + 0x3a))->ComputersMenu_AnimatingTextManager_ForceFinish();
     ((Tile*)*((int*)this + 0xb))->Set(0xfa3, 0);
     ((Tile*)*((int*)this + 0xc))->Set(0xfa9, 255);
     ((Tile*)*((int*)this + 0xc))->Set(0xfa3, 1);
@@ -312,7 +315,7 @@ void FUN_00759470_Class::UpdateNoteDisplay(BGSNote* pNote)
 
 extern const char $SG3295[];
 
-struct FUN_00759330 : public BSStringT<char>
+struct Font_TextData : public BSStringT<char> // src: XBOX_DEBUG_PDB 0x82a1ec78 (old: FUN_00759330)
 {
     int m_w;
     int m_h;
@@ -323,13 +326,14 @@ struct FUN_00759330 : public BSStringT<char>
     char m_ucUnknownByte[3];
     SL m_sl;
 
-    FUN_00759330(int w, int h, int s, int e, char c);
+    Font_TextData(int w, int h, int s, int e, char c);
 };
 
 // @fnv 0x00759330
+// src: XBOX_DEBUG_PDB 0x82a1ec78
 // pdb: Font::TextData::TextData | ComputersMenu.obj | debug, call graph (shared callers), high
 // pdb params: w, h, s, e, c
-FUN_00759330::FUN_00759330(int w, int h, int s, int e, char c)
+Font_TextData::Font_TextData(int w, int h, int s, int e, char c)
 {
     this->BSStringT<char>::operator=($SG3295);
     m_w = w;
@@ -350,18 +354,18 @@ struct FUN_00752cb0_Group
     BSSimpleArray<FUN_00752cb0_Inner*> items[7];
 };
 
-struct FUN_00752cb0_cls
+struct CaravanMenu_View3 // src: XBOX_DEBUG_PDB 0x82a14238 (old: FUN_00752cb0_cls)
 {
-    int __thiscall ProcessEntries_00752cb0(int a1, int a2);
+    int __thiscall CaravanMenu_GetValueOfCardValueInTrack(int a1, int a2);
 };
 
 // Counts up to 7 slots whose FUN_0044ddc0 value is positive and whose FUN_008d80e0 result equals a2, returning the count multiplied by a2.
 // @fnv 0x00752cb0
-// src: GUESS 0x00752cb0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82a14238
 // pdb: CaravanMenu::GetValueOfCardValueInTrack | CaravanMenu.obj | debug, object-file run extension, low
 // pdb params: aiTrack, aiCardValue
 // pdb locals: iRow, iReturnValue
-int __thiscall FUN_00752cb0_cls::ProcessEntries_00752cb0(int aiGroupIndex, int aiMatchValue)
+int __thiscall CaravanMenu_View3::CaravanMenu_GetValueOfCardValueInTrack(int aiGroupIndex, int aiMatchValue)
 {
     int i = 0;
     int count = 0;
@@ -379,32 +383,32 @@ int __thiscall FUN_00752cb0_cls::ProcessEntries_00752cb0(int aiGroupIndex, int a
 
 
 
-struct FUN_0057bd10_S
+struct BSSoundHandle_View3 // src: XBOX_DEBUG_PDB 0x82710f18 (confidence: medium) (old: FUN_0057bd10_S)
 {
-    FUN_0057bd10_S(int);
-    ~FUN_0057bd10_S();
+    BSSoundHandle_View3(int);
+    ~BSSoundHandle_View3();
     int unk00;
     char unk04;
     int unk08;
 };
 
-struct GlobalObject_0041a250
+struct BSSoundHandle_View // src: XBOX_DEBUG_PDB 0x824c4938 (old: GlobalObject_0041a250)
 {
-    GlobalObject_0041a250();
-    ~GlobalObject_0041a250();
-    void Assign(const FUN_0057bd10_S& src);
+    BSSoundHandle_View();
+    ~BSSoundHandle_View();
+    void Assign(const BSSoundHandle_View3& src);
     int unk00;
     char unk04;
     int unk08;
 };
 
-extern int DAT_011d93fc;
+extern int ContainerMenu_pCurrItem; // src: XBOX_RETAIL_PDB 0x830720b0 (old: DAT_011d93fc)
 
-class FUN_0075b0d0 : public Menu
+class ContainerMenu_View : public Menu // src: EXE 0x010721ac (old: FUN_0075b0d0)
 {
   public:
-    FUN_0075b0d0();
-    virtual ~FUN_0075b0d0();
+    ContainerMenu_View();
+    virtual ~ContainerMenu_View();
     unsigned char layoutPadding28[0x50];
     BSSimpleList<int*> list78;
     int unk80;
@@ -418,14 +422,15 @@ class FUN_0075b0d0 : public Menu
     ListBox_ItemChange___ listC8;
     int unkF8;
     int unkFC;
-    GlobalObject_0041a250 obj100;
+    BSSoundHandle_View obj100;
 };
 
 // @fnv 0x0075b0d0
+// src: XBOX_DEBUG_PDB 0x82a23008
 // pdb: ContainerMenu::ContainerMenu | ContainerMenu.obj | debug, call graph, medium
-FUN_0075b0d0::FUN_0075b0d0()
+ContainerMenu_View::ContainerMenu_View()
 {
-    DAT_011d93fc = 0;
+    ContainerMenu_pCurrItem = 0;
     unkF8 = 0;
     unk84 = 0;
     unk88 = 0;
@@ -434,7 +439,7 @@ FUN_0075b0d0::FUN_0075b0d0()
     unk8C = 0;
     unk94 = 3;
     {
-        FUN_0057bd10_S tmp(0);
+        BSSoundHandle_View3 tmp(0);
         obj100.Assign(tmp);
     }
 }
@@ -460,11 +465,11 @@ struct MenuListStub
 extern NiColorA g_defaultImageSpaceParam;
 extern int g_menuGlobalState;
 
-class FUN_0075f070 : public Menu
+class CreditsMenu_View : public Menu // src: XBOX_RETAIL_PDB 0x825315f8 (old: FUN_0075f070)
 {
   public:
-    FUN_0075f070();
-    virtual ~FUN_0075f070();
+    CreditsMenu_View();
+    virtual ~CreditsMenu_View();
     int unk28;
     int unk2C;
     NiPointer<MenuRefObj> unk30;
@@ -485,8 +490,9 @@ class FUN_0075f070 : public Menu
 
 // Initializes the menu's fields to zero/default values, assigns g_defaultImageSpaceParam to unk50, and resets g_menuGlobalState to 0.
 // @fnv 0x0075f070
+// src: XBOX_RETAIL_PDB 0x825315f8
 // pdb: CreditsMenu::CreditsMenu | CreditsMenu.obj | debug, call graph, medium
-FUN_0075f070::FUN_0075f070() : unk30(0), unk50(0.0f, 0.0f, 0.0f, 0.0f)
+CreditsMenu_View::CreditsMenu_View() : unk30(0), unk50(0.0f, 0.0f, 0.0f, 0.0f)
 {
     unk28 = 0;
     unk34 = 0;
@@ -513,7 +519,7 @@ int __cdecl CreditsMenu_GetMenuID_()
     return (int)1047u;
 }
 
-struct FUN_00752d40_Obj
+struct AlchemyItem_View5 // src: XBOX_DEBUG_PDB 0x824a4fa0 (old: FUN_00752d40_Obj)
 {
     int __thiscall TES_QPlaceableWaterCount();
     int __thiscall FUN_008d80e0();
@@ -581,7 +587,7 @@ struct FUN_00752d40_cls
     int unkAE0, unkAE4, unkAE8, unkAEC, unkAF0, unkAF4, unkAF8, unkAFC, unkB00, unkB04, unkB08, unkB0C;
     int unkB10, unkB14, unkB18, unkB1C, unkB20, unkB24, unkB28, unkB2C, unkB30, unkB34, unkB38, unkB3C;
     int unkB40;
-    BSSimpleArray<FUN_00752d40_Obj*> slots[8][7];
+    BSSimpleArray<AlchemyItem_View5*> slots[8][7];
     int __thiscall CaravanMenu_GetSumCardsB44WithSuit(int group, int type);
 };
 // Counts, over the filled slots of a group, the sum returned by FUN_008d80e0 for slots whose first entry's FUN_004036b0 equals type.
@@ -603,9 +609,9 @@ int __thiscall FUN_00752d40_cls::CaravanMenu_GetSumCardsB44WithSuit(int group, i
     return count;
 }
 
-struct Base759f90
+struct ListBoxBase_View3 // src: XBOX_DEBUG_PDB 0x829d8670 (old: Base759f90)
 {
-    Base759f90();
+    ListBoxBase_View3();
     virtual void v2();
     virtual void v3();
     virtual void v4();
@@ -616,7 +622,7 @@ struct Base759f90
     virtual void v9();
 };
 
-struct FUN_00759f90 : public Base759f90, public BSSimpleList<int*>
+struct FUN_00759f90 : public ListBoxBase_View3, public BSSimpleList<int*>
 {
     int unk0c;
     int unk10;
@@ -661,7 +667,7 @@ struct CaravanDecision
     int total, band, action, lane, row, card, score;
     void FUN_00403550(int);
     void FUN_00984f60(int);
-    void FUN_0041fd00(int);
+    void ExtraPatrolRefData_SetPatrolRefData(int);
     void FUN_00437730(int);
     void FUN_00600ab0(int);
     int NiAVObject_GetParent();
@@ -672,7 +678,7 @@ struct CaravanCard
 };
 typedef int(__cdecl* CaravanCompare)(const void*, const void*);
 int __cdecl CompareCalendarDays(const void*, const void*);
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 int __cdecl FUN_00ec7d40(int);
 struct PointerArray
 {
@@ -685,13 +691,13 @@ struct PointerArray
     int FUN_007cb2e0(void**);
     void BSSimpleArray_Sort(CaravanCompare);
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
-    void** FUN_006f2270();
+    void** BSSimpleArray_GetLast();
     void RemoveLastArrayElement();
 };
-struct FUN_00753110 : PointerArray
+struct BSSimpleArray_View393 : PointerArray // src: XBOX_DEBUG_PDB 0x82a156e0 (old: FUN_00753110)
 {
-    FUN_00753110();
-    virtual ~FUN_00753110();
+    BSSimpleArray_View393();
+    virtual ~BSSimpleArray_View393();
 };
 struct CaravanLane
 {
@@ -1392,10 +1398,10 @@ struct CaravanOwner : Menu
     int unknownde4, unknownde8;
     CaravanTotal laneTotals[6];
     void UpdateHandStats(int);
-    bool IsFlagSet_00740f10(unsigned int);
+    bool CaravanMenu_IsFlagSet(unsigned int);
     int CompareToTwentyOneToTwentySix(int);
     int GetRowValue(int, int);
-    int ProcessEntries_00752cb0(int, int);
+    int CaravanMenu_GetValueOfCardValueInTrack(int, int);
     int CaravanMenu_GetSumCardsB44WithSuit(int, int);
     bool CaravanMenu_IsValidCardPlacement(int, int, unsigned int, bool);
     CaravanDecision CaravanMenu_ProcessAI();
@@ -1404,7 +1410,7 @@ typedef char CaravanDecisionSize[(sizeof(CaravanDecision) == 28) ? 1 : -1];
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 1405
 typedef char CaravanArraySize[(sizeof(PointerArray) == 16) ? 1 : -1];
-typedef char CaravanChoicesSize[(sizeof(FUN_00753110) == 16) ? 1 : -1];
+typedef char CaravanChoicesSize[(sizeof(BSSimpleArray_View393) == 16) ? 1 : -1];
 #endif
 #line 1407
 // @fnv 0x0074fdc0
@@ -1487,14 +1493,14 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
     int local_38Value22;
     int local_34Value10;
     CaravanDecision selectedValue4;
-    FUN_00753110* choicesValue1;
+    BSSimpleArray_View393* choicesValue1;
 
     for (local_48Value18 = 0; local_48Value18 < 6; local_48Value18 = local_48Value18 + 1)
     {
         this->UpdateHandStats(local_48Value18);
     }
 
-    if ((this->IsFlagSet_00740f10(0x800)))
+    if ((this->CaravanMenu_IsFlagSet(0x800)))
     {
         openingValue36.FUN_00403550(4);
         if (mode < 1)
@@ -1737,11 +1743,11 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
         return openingValue36;
     }
     {
-        choicesValue1 = new FUN_00753110;
+        choicesValue1 = new BSSimpleArray_View393;
         currentValue29 = new CaravanDecision();
         for (local_a8Value19 = 3; local_a8Value19 < 6; local_a8Value19 = local_a8Value19 + 1)
         {
-            currentValue29->FUN_0041fd00(local_a8Value19);
+            currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
             local_acValue61 = laneTotals[local_a8Value19].total;
 
             if ((this->CompareToTwentyOneToTwentySix(local_acValue61)) < 0)
@@ -1788,7 +1794,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                     currentValue29 = new CaravanDecision();
                                     currentValue29->FUN_00437730(local_b4Value16);
                                     currentValue29->FUN_00600ab0(local_b0Value32);
-                                    currentValue29->FUN_0041fd00(local_a8Value19);
+                                    currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
                                 }
                                 local_b4Value16 = local_b4Value16 + 1;
                             }
@@ -1824,7 +1830,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                             currentValue29 = new CaravanDecision();
                             currentValue29->FUN_00437730(local_c0Value21);
                             currentValue29->FUN_00600ab0(local_b0Value32);
-                            currentValue29->FUN_0041fd00(local_a8Value19);
+                            currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
                         }
                     }
                 }
@@ -1887,7 +1893,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                                 currentValue29 = new CaravanDecision();
                                                 currentValue29->FUN_00437730(local_d0Value6);
                                                 currentValue29->FUN_00600ab0(local_c4Value23);
-                                                currentValue29->FUN_0041fd00(local_a8Value19);
+                                                currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
                                             }
                                         }
                                     }
@@ -1921,7 +1927,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                             {
 
                                                 laneLossValue16[local_104Value53] =
-                                                    (this->ProcessEntries_00752cb0(local_104Value53, local_e4Value13));
+                                                    (this->CaravanMenu_GetValueOfCardValueInTrack(local_104Value53, local_e4Value13));
                                             }
                                         }
                                         else
@@ -1957,7 +1963,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                                 currentValue29 = new CaravanDecision();
                                                 currentValue29->FUN_00437730(local_e0Value0);
                                                 currentValue29->FUN_00600ab0(local_c4Value23);
-                                                currentValue29->FUN_0041fd00(local_a8Value19);
+                                                currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
                                             }
                                         }
                                         else
@@ -2077,7 +2083,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                                     currentValue29 = new CaravanDecision();
                                                     currentValue29->FUN_00437730(local_e0Value0);
                                                     currentValue29->FUN_00600ab0(local_c4Value23);
-                                                    currentValue29->FUN_0041fd00(local_a8Value19);
+                                                    currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
                                                 }
                                             }
                                         }
@@ -2123,7 +2129,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                     currentValue29 = new CaravanDecision();
                                     currentValue29->FUN_00437730(local_130Value0);
                                     currentValue29->FUN_00600ab0(local_c4Value23);
-                                    currentValue29->FUN_0041fd00(local_a8Value19);
+                                    currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
                                 }
                             }
                         }
@@ -2168,7 +2174,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                             currentValue29 = new CaravanDecision();
                                             currentValue29->FUN_00437730(local_140Value41);
                                             currentValue29->FUN_00600ab0(local_138Value1);
-                                            currentValue29->FUN_0041fd00(local_a8Value19);
+                                            currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
                                         }
                                     }
                                 }
@@ -2199,7 +2205,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                     currentValue29 = new CaravanDecision();
                                     currentValue29->FUN_00437730(local_148Value2);
                                     currentValue29->FUN_00600ab0(local_138Value1);
-                                    currentValue29->FUN_0041fd00(local_a8Value19);
+                                    currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
                                 }
                             }
                         }
@@ -2241,7 +2247,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                         currentValue29 = new CaravanDecision();
                                         currentValue29->FUN_00437730(local_154Value1);
                                         currentValue29->FUN_00600ab0(local_14cValue41);
-                                        currentValue29->FUN_0041fd00(local_a8Value19);
+                                        currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_a8Value19);
                                     }
                                 }
                             }
@@ -2255,7 +2261,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
         }
         for (local_15cValue23 = 0; local_15cValue23 < 3; local_15cValue23++)
         {
-            currentValue29->FUN_0041fd00(local_15cValue23);
+            currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_15cValue23);
             for (local_160Value33 = 0; local_160Value33 < (((PointerArray*)((void*)((int)&hand)))->FUN_0044ddc0());
                  local_160Value33++)
             {
@@ -2295,7 +2301,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                 currentValue29 = new CaravanDecision();
                                 currentValue29->FUN_00437730(local_164Value11);
                                 currentValue29->FUN_00600ab0(local_160Value33);
-                                currentValue29->FUN_0041fd00(local_15cValue23);
+                                currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_15cValue23);
                             }
                             else
                             {
@@ -2308,7 +2314,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                     currentValue29 = new CaravanDecision();
                                     currentValue29->FUN_00437730(local_164Value11);
                                     currentValue29->FUN_00600ab0(local_160Value33);
-                                    currentValue29->FUN_0041fd00(local_15cValue23);
+                                    currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_15cValue23);
                                 }
                             }
 
@@ -2326,7 +2332,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                 currentValue29 = new CaravanDecision();
                                 currentValue29->FUN_00437730(local_164Value11);
                                 currentValue29->FUN_00600ab0(local_160Value33);
-                                currentValue29->FUN_0041fd00(local_15cValue23);
+                                currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_15cValue23);
                             }
 
                             break;
@@ -2368,7 +2374,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                         currentValue29 = new CaravanDecision();
                                         currentValue29->FUN_00437730(local_164Value11);
                                         currentValue29->FUN_00600ab0(local_160Value33);
-                                        currentValue29->FUN_0041fd00(local_15cValue23);
+                                        currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_15cValue23);
                                     }
                                 }
                                 else if (0x10 < local_170Value0)
@@ -2392,7 +2398,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                                         currentValue29 = new CaravanDecision();
                                         currentValue29->FUN_00437730(local_164Value11);
                                         currentValue29->FUN_00600ab0(local_160Value33);
-                                        currentValue29->FUN_0041fd00(local_15cValue23);
+                                        currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_15cValue23);
                                     }
                                 }
                             }
@@ -2431,7 +2437,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
 
                 if ((this->CompareToTwentyOneToTwentySix(laneTotals[local_17cValue5].total)) != 0)
                 {
-                    currentValue29->FUN_0041fd00(local_17cValue5);
+                    currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_17cValue5);
                     currentValue29->FUN_00403550(5);
                     if (mode < 1)
                     {
@@ -2461,7 +2467,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
                     }
                     ((PointerArray*)(choicesValue1))->FUN_007cb2e0((void**)&currentValue29);
                     currentValue29 = new CaravanDecision();
-                    currentValue29->FUN_0041fd00(local_17cValue5);
+                    currentValue29->ExtraPatrolRefData_SetPatrolRefData(local_17cValue5);
                 }
             }
         }
@@ -2491,7 +2497,7 @@ CaravanDecision CaravanOwner::CaravanMenu_ProcessAI()
         while (!(((PointerArray*)(choicesValue1))->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty()))
         {
 
-            currentValue29 = (CaravanDecision*)*(((PointerArray*)(choicesValue1))->FUN_006f2270());
+            currentValue29 = (CaravanDecision*)*(((PointerArray*)(choicesValue1))->BSSimpleArray_GetLast());
             ((PointerArray*)(choicesValue1))->RemoveLastArrayElement();
             delete currentValue29;
         }

@@ -246,7 +246,7 @@ void __fastcall LinkCollisionData(NiCollisionData* self, void*, void* stream)
     }
 }
 
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_2(const char*);
 
 // @fnv 0x00ead870
 // src: XBOX_PDB 0x00ead870
@@ -254,8 +254,8 @@ char* __cdecl _FUN_00a7d330(const char*);
 // pdb params: pkStrings
 void NiCollisionData::GetViewerStrings_00ead870(StrArr* pkStrings)
 {
-    FUN_00a81100(pkStrings);
-    char* pszDup = _FUN_00a7d330((const char*)NiCollisionData_ms_RTTI);
+    NiCollisionObject_GetViewerStrings(pkStrings);
+    char* pszDup = NiGetViewerString_2((const char*)NiCollisionData_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMaxSize;
     if (uiSize >= uiMax)
@@ -289,7 +289,7 @@ bool __stdcall NiCollisionData_RegisterStreamables(void* kStream)
     return MyColl_WriteToStream(kStream);
 }
 
-extern unsigned char DAT_010f18bc;
+extern unsigned char NiCollisionData_vftable; // src: EXE 0x010f18bc (old: DAT_010f18bc)
 extern unsigned int DAT_011f426c;
 
 inline void* __cdecl operator new(unsigned int, void* memory) { return memory; }
@@ -322,10 +322,10 @@ NiCollisionData::NiCollisionData() : NiCollisionObject((void*)0)
 
 }
 
-extern unsigned char DAT_010f18bc;
+extern unsigned char NiCollisionData_vftable; // src: EXE 0x010f18bc (old: DAT_010f18bc)
 extern unsigned char DAT_011f6238;
 
-struct FUN_00aa4060_shell
+struct MemoryManager_View38 // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00aa4060_shell)
 {
     void __thiscall MemoryManager_Deallocate(unsigned int);
 };
@@ -345,9 +345,9 @@ struct SpawnedObj
 void NiCollisionData::NiCollisionData_dtor()
 {
     unsigned int a = (unsigned int)m_pkWorldVertex;
-    *(void**)this = &DAT_010f18bc;
-    ((FUN_00aa4060_shell*)&DAT_011f6238)->MemoryManager_Deallocate(a);
-    ((FUN_00aa4060_shell*)&DAT_011f6238)->MemoryManager_Deallocate((unsigned int)m_pkWorldNormal);
+    *(void**)this = &NiCollisionData_vftable;
+    ((MemoryManager_View38*)&DAT_011f6238)->MemoryManager_Deallocate(a);
+    ((MemoryManager_View38*)&DAT_011f6238)->MemoryManager_Deallocate((unsigned int)m_pkWorldNormal);
     if (m_pkModelABV != 0)
     {
         delete m_pkModelABV;
@@ -1023,7 +1023,7 @@ NiObject* NiCollisionData::MakeClone(CloningProcess& arg)
     return result;
 }
 
-extern unsigned char DAT_0126fab0;
+extern unsigned char NiCollisionData_ms_bComputeWorldVelocity; // src: XBOX_RETAIL_PDB 0x83105820 (old: DAT_0126fab0)
 
 __forceinline NiPoint3 AddVelocity(const NiPoint3& kA, const NiPoint3& kB)
 {
@@ -1057,7 +1057,7 @@ void NiCollisionData::Unk_24(NiUpdateData& arData)
     {
         m_pkWorldABV->v5(m_pkModelABV, &m_pkSceneObject->m_kWorld);
     }
-    if (DAT_0126fab0)
+    if (NiCollisionData_ms_bComputeWorldVelocity)
     {
         NiAVObject* pkParent = (NiAVObject*)m_pkSceneObject->m_pkParent;
         if (pkParent)
@@ -1077,11 +1077,11 @@ void NiCollisionData::Unk_24(NiUpdateData& arData)
             if (pkData)
             {
                 m_kWorldVelocity =
-                    AddVelocity(pkData->m_kWorldVelocity, pkParent->m_kWorld.FUN_004b4500(&m_kLocalVelocity));
+                    AddVelocity(pkData->m_kWorldVelocity, pkParent->m_kWorld.NiMatrix3_OperatorMultiply_2(&m_kLocalVelocity));
             }
             else
             {
-                m_kWorldVelocity = pkParent->m_kWorld.FUN_004b4500(&m_kLocalVelocity);
+                m_kWorldVelocity = pkParent->m_kWorld.NiMatrix3_OperatorMultiply_2(&m_kLocalVelocity);
             }
         }
         else
@@ -1093,7 +1093,7 @@ void NiCollisionData::Unk_24(NiUpdateData& arData)
 }
 
 char* NiViewerStrings_NiGetViewerString_Title(char* pcText);
-char* __stdcall FormatName(const char* pcPrefix, int eMode);
+char* __stdcall NiCollisionData_GetViewerString_2(const char* pcPrefix, int eMode);
 
 void __cdecl AddCollisionObjectViewerStrings();
 
@@ -1109,13 +1109,13 @@ void NiCollisionData::AddViewerStrings(NiViewerStringsArray* strings)
     // The original callers also supply the collision owner in ECX to these
     // stateless formatters; preserve that calling convention.
     unsigned int propagationMode = m_ePropagationMode;
-    pkStrings->AddInline(((char* (__thiscall*)(NiCollisionData*, const char*, unsigned int))FormatName)(this, "m_ePropagationMode", propagationMode));
+    pkStrings->AddInline(((char* (__thiscall*)(NiCollisionData*, const char*, unsigned int))NiCollisionData_GetViewerString_2)(this, "m_ePropagationMode", propagationMode));
     unsigned int collisionMode = m_eCollisionMode;
     pkStrings->AddInline(((char* (__thiscall*)(NiCollisionData*, const char*, unsigned int))NiCollisionData_GetViewerString)(this, "m_eCollisionMode", collisionMode));
     if (m_pkModelABV)
         m_pkModelABV->AddViewerStrings("m_pkModelABV->Type", (NiTPrimitiveArray<char*>*)pkStrings);
-    pkStrings->AddInline(m_kLocalVelocity.GetViewerString_00a59af0("m_kLocalVelocity"));
-    pkStrings->AddInline(m_kWorldVelocity.GetViewerString_00a59af0("m_kWorldVelocity"));
+    pkStrings->AddInline(m_kLocalVelocity.NiPoint3_GetViewerString("m_kLocalVelocity"));
+    pkStrings->AddInline(m_kWorldVelocity.NiPoint3_GetViewerString("m_kWorldVelocity"));
 }
 
 extern const char str_010f19fc[];
@@ -1125,34 +1125,35 @@ extern const char str_010f19b0[];
 extern const char str_0109b2ec[];
 
 extern "C" unsigned int __cdecl strlen(const char*);
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
-void FUN_00a305b0(char* buf, unsigned int size, const char* fmt, const char* name);
+void* __cdecl _NiMalloc_2(unsigned int size);
+void NiSprintf_2(char* buf, unsigned int size, const char* fmt, const char* name);
 
 // Obtains a buffer sized from name length and formats name into it using the mode-selected format string.
 // @fnv 0x00eacfd0
+// src: XBOX_RETAIL_PDB 0x82bd7c10
 // pdb: NiCollisionData::GetViewerString | NiCollisionData.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eMode
 // pdb locals: pString, uiLen
-char* __stdcall FormatName(const char* pcPrefix, int eMode)
+char* __stdcall NiCollisionData_GetViewerString_2(const char* pcPrefix, int eMode)
 {
     unsigned int len = strlen(pcPrefix);
-    char* buf = (char*)_NiMalloc_00aa1070(len + 0x20);
+    char* buf = (char*)_NiMalloc_2(len + 0x20);
     switch (eMode)
     {
     case 0:
-        FUN_00a305b0(buf, len + 0x20, str_010f19fc, pcPrefix);
+        NiSprintf_2(buf, len + 0x20, str_010f19fc, pcPrefix);
         break;
     case 1:
-        FUN_00a305b0(buf, len + 0x20, str_010f19e0, pcPrefix);
+        NiSprintf_2(buf, len + 0x20, str_010f19e0, pcPrefix);
         break;
     case 2:
-        FUN_00a305b0(buf, len + 0x20, str_010f19c8, pcPrefix);
+        NiSprintf_2(buf, len + 0x20, str_010f19c8, pcPrefix);
         break;
     case 3:
-        FUN_00a305b0(buf, len + 0x20, str_010f19b0, pcPrefix);
+        NiSprintf_2(buf, len + 0x20, str_010f19b0, pcPrefix);
         break;
     default:
-        FUN_00a305b0(buf, len + 0x20, str_0109b2ec, pcPrefix);
+        NiSprintf_2(buf, len + 0x20, str_0109b2ec, pcPrefix);
         break;
     }
     return buf;

@@ -202,5 +202,5 @@ public:
     int SPECIALBookMenu_GetTotalPointsUsed();
     void RefreshPage();
     void LoadButtonAndTextImages();
-    void FUN_00a1d910();
+    void Menu_StartFadeOut();
 };

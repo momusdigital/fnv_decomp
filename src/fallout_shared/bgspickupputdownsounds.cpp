@@ -18,7 +18,7 @@ public:
     signed char TESCombatStyle_GetPowerAttackF();
     signed char GetByteAtOffset9A();
     signed char GetByteAtOffset9B();
-    signed char FUN_009e8670();
+    signed char PathingRequest_GetSoftGoalRadius();
 };
 #include "../../include/TESFullName.h"
 #include "../../include/TESObjectREFR.h"
@@ -132,10 +132,11 @@ struct BgspickupputdownsoundsOffset08View
 };
 // Copies pickup and putdown sound references when the component has the matching type.
 // @fnv 0x0047b5d0
+// src: XBOX_RETAIL_PDB 0x822c3a68
 // pdb: BGSPickupPutdownSounds::CopyComponent | BGSPickupPutdownSounds.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy
-void __fastcall CopyPickupPutdownSounds(BGSPickupPutdownSounds* sounds, PickupPutdownComponentArgument argument)
+void __fastcall BGSPickupPutdownSounds_CopyComponent(BGSPickupPutdownSounds* sounds, PickupPutdownComponentArgument argument)
 {
     BGSPickupPutdownSounds* source = dynamic_cast<BGSPickupPutdownSounds*>(argument.component);
     if (!source)
@@ -154,7 +155,7 @@ struct ItemList
 {
     void* GetItem();
 };
-extern "C" void __cdecl TESForm_AddChunk_00485910(int, int);
+extern "C" void __cdecl TESForm_AddChunk_4(int, int);
 // @fnv 0x0047b560
 // src: XBOX_RETAIL_PDB 0x0047b560
 // pdb: BGSPickupPutdownSounds::Save | BGSPickupPutdownSounds.obj | retail, call graph (shared callers), high
@@ -164,12 +165,12 @@ void __fastcall BGSPickupPutdownSounds_Save(BGSPickupPutdownSounds* sounds)
     if (((ItemList*)sounds)->GetItem())
     {
         unsigned int id = ((TESForm*)((ItemList*)sounds)->GetItem())->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e59, id);
+        TESForm_AddChunk_4(0x4d414e59, id);
     }
     if (((BgspickupputdownsoundsOffset08View*)sounds)->GetFlags())
     {
         unsigned int id = ((TESForm*)((BgspickupputdownsoundsOffset08View*)sounds)->GetFlags())->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e5a, id);
+        TESForm_AddChunk_4(0x4d414e5a, id);
     }
 }
 }  // namespace fnv_0047b560
@@ -183,10 +184,11 @@ struct BgspickupputdownsoundsOffset08View
 
 // Returns false only when the component has the matching type and both sound references match.
 // @fnv 0x0047b630
+// src: XBOX_RETAIL_PDB 0x822c3ac8
 // pdb: BGSPickupPutdownSounds::CompareComponent | BGSPickupPutdownSounds.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcompare
-bool __fastcall IsSamePickupPutdownSounds(BGSPickupPutdownSounds* sounds, PickupPutdownComponentArgument argument)
+bool __fastcall BGSPickupPutdownSounds_CompareComponent(BGSPickupPutdownSounds* sounds, PickupPutdownComponentArgument argument)
 {
     BGSPickupPutdownSounds* pickup = dynamic_cast<BGSPickupPutdownSounds*>(argument.component);
     if (pickup == 0)

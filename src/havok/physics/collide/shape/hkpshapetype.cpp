@@ -4,10 +4,10 @@
 #include "../../../../../include/hkpCollisionDispatcher.h"
 
 // @fnv 0x00d46410
-// src: GUESS 0x00d46410 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a2efd8
 // pdb: hkRegisterAlternateShapeTypes | hkpShapeType.obj | retail, call graph, low
 // pdb params: dis
-void hkpCollisionDispatcher_ProcessState_00d46410(hkpCollisionDispatcher* dispatcher)
+void hkRegisterAlternateShapeTypes(hkpCollisionDispatcher* dispatcher)
 {
     dispatcher->registerAlternateShapeType(1, 0x12);
     dispatcher->registerAlternateShapeType(3, 0x12);
@@ -32,7 +32,8 @@ void hkpCollisionDispatcher_ProcessState_00d46410(hkpCollisionDispatcher* dispat
 
 // Returns the HK_SHAPE_* name string for a Havok shape type id, or null when the id is unknown.
 // @fnv 0x00d464f0
-const char* __cdecl GetHavokShapeTypeName(int aiShapeType)
+// src: XBOX_RETAIL_PDB 0x82a2f130
+const char* __cdecl hkGetShapeTypeName(int aiShapeType)
 {
     switch (aiShapeType)
     {

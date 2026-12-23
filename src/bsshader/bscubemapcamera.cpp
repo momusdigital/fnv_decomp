@@ -122,7 +122,7 @@ struct RenderTexture : TextureRef
     int unk028;
     int unk02c;
     Ptr<Cube> cube;
-    void* FUN_00b6b260();
+    void* BSRenderedTexture_GetGroup();
 };
 struct Color
 {
@@ -366,7 +366,7 @@ struct UpdateData
     bool flag3;
     bool flag4;
 };
-struct FUN_00a69400
+struct NiCullingProcess_View2 // src: EXE 0x0109c28c (old: FUN_00a69400)
 {
     void* vtbl;
     int unk004;
@@ -385,10 +385,10 @@ struct FUN_00a69400
     };
     Plane planes[6];
     unsigned activePlanes;
-    FUN_00a69400(void*);
+    NiCullingProcess_View2(void*);
     void NiCullingProcess_SetFrustum(void*);
 };
-extern "C" void* DAT_0101e2ec;
+extern "C" void* BSCullingProcess_vftable; // src: EXE 0x0101e2ec (old: DAT_0101e2ec)
 struct CleanupRef
 {
     struct Methods
@@ -409,7 +409,7 @@ struct CleanupRef
     }
 };
 
-struct S00bd7bb0_Cull : FUN_00a69400
+struct BSCullingProcess_View5 : NiCullingProcess_View2 // src: XBOX_RETAIL_PDB 0x82246d30 (old: S00bd7bb0_Cull)
 {
     int unk090;
     int unk094;
@@ -424,18 +424,18 @@ struct S00bd7bb0_Cull : FUN_00a69400
     int unk0b8;
     int unk0bc, unk0c0;
     CleanupRef* ref;
-    S00bd7bb0_Cull(void* p) : FUN_00a69400(p)
+    BSCullingProcess_View5(void* p) : NiCullingProcess_View2(p)
     {
-        vtbl = &DAT_0101e2ec;
+        vtbl = &BSCullingProcess_vftable;
         unk090 = 0;
         unk0bc = 0;
         unk0c0 = 0;
         ref = 0;
     }
-    void FUN_004a0f60();
-    ~S00bd7bb0_Cull()
+    void BSCullingProcess_Destructor();
+    ~BSCullingProcess_View5()
     {
-        FUN_004a0f60();
+        BSCullingProcess_Destructor();
     }
     void ClearRef()
     {
@@ -465,7 +465,7 @@ struct RenderStateFields
     void* buckets;
     unsigned count;
 };
-struct GlobalObjectO2_00b8a9e0
+struct ImageSpaceShaderParam_View // src: XBOX_RETAIL_PDB 0x8224aa28 (old: GlobalObjectO2_00b8a9e0)
 {
     void* table;
     TextureArrayFields borrowedTypes, borrowedFilters;
@@ -481,26 +481,26 @@ struct GlobalObjectO2_00b8a9e0
     bool useTexOffset[3];
     TextureArrayFields inputTextures, inputFilterModes;
     RenderStateFields renderStates;
-    GlobalObjectO2_00b8a9e0();
-    ~GlobalObjectO2_00b8a9e0();
-    void FUN_00b8ab10(int, int);
+    ImageSpaceShaderParam_View();
+    ~ImageSpaceShaderParam_View();
+    void ImageSpaceShaderParam_InitConstantMap(int, int);
     void FUN_00b8a760(int, float, float, float, float);
 };
-inline void S00bd7bb0_SetRow(GlobalObjectO2_00b8a9e0& p, int row, float x, const float& y)
+inline void S00bd7bb0_SetRow(ImageSpaceShaderParam_View& p, int row, float x, const float& y)
 {
     p.FUN_00b8a760(row, x, y, 0.0f, 0.0f);
 }
-extern NiRenderer* DAT_011f9508;
-extern int DAT_011a9bd0, DAT_011a9bd4, DAT_011a9bd8, DAT_011a9bdc;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
+extern int NiColorA_BLACK, DAT_011a9bd4, DAT_011a9bd8, DAT_011a9bdc; // src: XBOX_RETAIL_PDB 0x83043c0c (old: DAT_011a9bd0)
 extern unsigned DAT_011f91b8;
 extern void* DAT_011f9520;
-extern ImageSpaceManager* DAT_011f91ac;
+extern ImageSpaceManager* BSShaderManager_pImageSpaceManager; // src: XBOX_RETAIL_PDB 0x83091f6c (old: DAT_011f91ac)
 extern int DAT_011ff9f0;
 void BSRenderedTexture_StartOffscreen(unsigned, void*);
-void BSShaderUtil_AccumulateScene(void*, void*, S00bd7bb0_Cull*);
-void FUN_00b6c0d0(void*, Scene*, int);
+void BSShaderUtil_AccumulateScene(void*, void*, BSCullingProcess_View5*);
+void BSShaderUtil_RenderScene(void*, Scene*, int);
 void BSShaderLightingProperty_SetLight(unsigned, Water*, float);
-void FUN_00b97fa0(int, int);
+void BSRenderState_SetAlphaBlendEnable(int, int);
 void BSRenderState_SetAlphaBlendFunc(int, int, int);
 void FUN_00b6b790();
 inline float Sin(float x)
@@ -608,17 +608,17 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
 {
     UpdateData updateData;
     Color savedColor;
-    *(int*)&savedColor.channels[0] = DAT_011a9bd0;
+    *(int*)&savedColor.channels[0] = NiColorA_BLACK;
     *(int*)&savedColor.channels[1] = DAT_011a9bd4;
     *(int*)&savedColor.channels[2] = DAT_011a9bd8;
     *(int*)&savedColor.channels[3] = DAT_011a9bdc;
     unsigned short mask = 0;
-    static_cast<NiDX9Renderer*>(DAT_011f9508)->GetBackgroundColor(reinterpret_cast<NiVector4*>(&savedColor));
+    static_cast<NiDX9Renderer*>(BSShaderManager_pRenderer)->GetBackgroundColor(reinterpret_cast<NiVector4*>(&savedColor));
     if (scene->mode == Scene::special)
     {
         mask = water->mask;
         Color c(4096.0f, 4096.0f, 4096.0f, 1.0f);
-        static_cast<NiDX9Renderer*>(DAT_011f9508)->SetBackgroundColor(reinterpret_cast<NiVector4*>(&c));
+        static_cast<NiDX9Renderer*>(BSShaderManager_pRenderer)->SetBackgroundColor(reinterpret_cast<NiVector4*>(&c));
     }
     for (int face = 0; face < 6; ++face)
     {
@@ -627,7 +627,7 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
         BSCubeMapCamera_SetupTransformation(face);
         Cube* cube = target ? target->cube : (const Ptr<Cube>&)Ptr<Cube>();
         cube->Select(face);
-        BSRenderedTexture_StartOffscreen(7, target->FUN_00b6b260());
+        BSRenderedTexture_StartOffscreen(7, target->BSRenderedTexture_GetGroup());
         unsigned bit = 0;
         switch (face)
         {
@@ -671,12 +671,12 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
                     }
                     scene->UpdateScene(this);
                     scene->flag = true;
-                    S00bd7bb0_Cull cull(0);
+                    BSCullingProcess_View5 cull(0);
                     cull.camera = this;
                     cull.NiCullingProcess_SetFrustum(&unk0dc);
                     cull.BSCullingProcess_SetAccumulator(scene);
                     BSShaderUtil_AccumulateScene(this, sceneData, &cull);
-                    FUN_00b6c0d0(this, scene, 0);
+                    BSShaderUtil_RenderScene(this, scene, 0);
                     cull.ClearRef();
                     if (held)
                     {
@@ -693,13 +693,13 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
                 BSCubeMapCamera_RenderGeomForLight(water);
             }
         }
-        FUN_00b97fa0(1, 1);
+        BSRenderState_SetAlphaBlendEnable(1, 1);
         BSRenderState_SetAlphaBlendFunc(6, 7, 0);
         void* destination = DAT_011f9520;
-        GlobalObjectO2_00b8a9e0 imageSpaceParams;
-        ImageSpaceManager* manager = DAT_011f91ac;
-        NiRenderer* renderer = DAT_011f9508;
-        imageSpaceParams.FUN_00b8ab10(2, 0);
+        ImageSpaceShaderParam_View imageSpaceParams;
+        ImageSpaceManager* manager = BSShaderManager_pImageSpaceManager;
+        NiRenderer* renderer = BSShaderManager_pRenderer;
+        imageSpaceParams.ImageSpaceShaderParam_InitConstantMap(2, 0);
         switch (face)
         {
         case 1: {
@@ -731,8 +731,8 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
             break;
         }
         --DAT_011ff9f0;
-        FUN_00b97fa0(0, 0);
+        BSRenderState_SetAlphaBlendEnable(0, 0);
         FUN_00b6b790();
     }
-    static_cast<NiDX9Renderer*>(DAT_011f9508)->SetBackgroundColor(reinterpret_cast<NiVector4*>(&savedColor));
+    static_cast<NiDX9Renderer*>(BSShaderManager_pRenderer)->SetBackgroundColor(reinterpret_cast<NiVector4*>(&savedColor));
 }

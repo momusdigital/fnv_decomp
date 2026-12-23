@@ -5,7 +5,7 @@ class MobileObject;
 class PathfindQueueStorage_magicprojectile
 {
 public:
-    void ProcessArray_RemoveActor_0096aaf0(MobileObject* apObject, int aeLevel);
+    void ProcessArray_RemoveActor_2(MobileObject* apObject, int aeLevel);
 };
 
 class MobileObject;
@@ -37,22 +37,22 @@ public:
 #include "../../../include/NiFixedString.h"
 #include "../../../include/NiPoint3.h"
 
-extern ActorDeletionQueue_magicprojectile DAT_011e0e80;
+extern ActorDeletionQueue_magicprojectile ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/magic/magicprojectile.cpp
 
-struct FUN_0081aa80_shell
+struct MagicFogProjectile_SpellTarget_View // src: XBOX_DEBUG_PDB 0x82b36af0 (old: FUN_0081aa80_shell)
 {
     void* m_kPointA;
     void* m_kPointB;
     void* m_iThirdValue;
-    FUN_0081aa80_shell* ComputeValue_0081aa80(void* a, void* b, void* c);
+    MagicFogProjectile_SpellTarget_View* MagicFogProjectile_SpellTarget_Constructor(void* a, void* b, void* c);
 };
 
 // Stores the three arguments into the object's fields and returns this.
 // @fnv 0x0081aa80
-// src: GUESS 0x0081aa80 (confidence: low)
-FUN_0081aa80_shell* FUN_0081aa80_shell::ComputeValue_0081aa80(void* pFirst, void* pSecond, void* pThird)
+// src: XBOX_DEBUG_PDB 0x82b36af0
+MagicFogProjectile_SpellTarget_View* MagicFogProjectile_SpellTarget_View::MagicFogProjectile_SpellTarget_Constructor(void* pFirst, void* pSecond, void* pThird)
 {
     m_kPointA = pFirst;
     m_kPointB = pSecond;
@@ -60,25 +60,26 @@ FUN_0081aa80_shell* FUN_0081aa80_shell::ComputeValue_0081aa80(void* pFirst, void
     return this;
 }
 
-struct Call741e0
+struct bhkCharacterController_View20 // src: XBOX_RETAIL_PDB 0x82943fa0 (old: Call741e0)
 {
-    void FUN_00c741e0(int arInfo);
+    void bhkCharacterController_Constructor(int arInfo);
 };
-extern int DAT_010795b8;
-extern int DAT_010795d4;
-extern int DAT_010795e4;
-struct FUN_00806eb0
+extern int bhkCharacterListenerSpell_vftable_410; // src: EXE 0x010795b8 (old: DAT_010795b8)
+extern int bhkCharacterListenerSpell_vftable_3e0; // src: EXE 0x010795d4 (old: DAT_010795d4)
+extern int bhkCharacterListenerSpell_vftable; // src: EXE 0x010795e4 (old: DAT_010795e4)
+struct bhkCharacterListenerSpell // src: XBOX_RETAIL_PDB 0x825bea08 (old: FUN_00806eb0)
 {
-    FUN_00806eb0(int a1, int a2);
+    bhkCharacterListenerSpell(int a1, int a2);
 };
-// Calls FUN_00c741e0 with a1, installs three vtable pointers at offsets 0x0, 0x3E0 and 0x410, and stores a2 at offset 0x650.
+// Calls bhkCharacterController_Constructor with a1, installs three vtable pointers at offsets 0x0, 0x3E0 and 0x410, and stores a2 at offset 0x650.
 // @fnv 0x00806eb0
-FUN_00806eb0::FUN_00806eb0(int aiArg, int aiValue)
+// src: XBOX_RETAIL_PDB 0x825bea08
+bhkCharacterListenerSpell::bhkCharacterListenerSpell(int aiArg, int aiValue)
 {
-    ((Call741e0*)this)->FUN_00c741e0(aiArg);
-    *(void**)this = (void*)&DAT_010795e4;
-    *(void**)((char*)this + 0x3E0) = (void*)&DAT_010795d4;
-    *(void**)((char*)this + 0x410) = (void*)&DAT_010795b8;
+    ((bhkCharacterController_View20*)this)->bhkCharacterController_Constructor(aiArg);
+    *(void**)this = (void*)&bhkCharacterListenerSpell_vftable;
+    *(void**)((char*)this + 0x3E0) = (void*)&bhkCharacterListenerSpell_vftable_3e0;
+    *(void**)((char*)this + 0x410) = (void*)&bhkCharacterListenerSpell_vftable_410;
     *(int*)((char*)this + 0x650) = aiValue;
 }
 
@@ -112,11 +113,11 @@ struct PC7d
 {
     void TESForm_SaveGameDataOLD(unsigned int, int);
 };
-struct FUN_00484d20_Class
+struct TESForm_View63 // src: XBOX_DEBUG_PDB 0x82593d68 (old: FUN_00484d20_Class)
 {
     void ForwardToSaveLoadGame(int, int);
 };
-struct FUN_00932070_shell
+struct MobileObject_View33 // src: XBOX_RETAIL_PDB 0x826b7600 (old: FUN_00932070_shell)
 {
     void SaveProcess(unsigned int);
 };
@@ -124,17 +125,17 @@ struct FUN_00932070_shell
 unsigned int __fastcall GetMagicItemID(MagicItem* item);
 
 // @fnv 0x0081e8c0
-// src: XBOX_PDB 0x0081e8c0
+// src: XBOX_RETAIL_PDB 0x825d3488 (was XBOX_PDB)
 // pdb: MagicProjectile::SaveGame | MagicProjectile.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: ispellID, icasterID
-void MagicProjectile::SaveGame_0081e8c0(unsigned int aiFlags)
+void MagicProjectile::MagicProjectile_SaveGame(unsigned int aiFlags)
 {
-    reinterpret_cast<FUN_00932070_shell*>(this)->SaveProcess(aiFlags);
+    reinterpret_cast<MobileObject_View33*>(this)->SaveProcess(aiFlags);
     unsigned int icasterID = m_magicCaster->GetCasterHandle();
-    reinterpret_cast<FUN_00484d20_Class*>(this)->ForwardToSaveLoadGame(reinterpret_cast<int>(&icasterID), 4);
+    reinterpret_cast<TESForm_View63*>(this)->ForwardToSaveLoadGame(reinterpret_cast<int>(&icasterID), 4);
     unsigned int ispellID = GetMagicItemID(m_magicItem);
-    reinterpret_cast<FUN_00484d20_Class*>(this)->ForwardToSaveLoadGame(reinterpret_cast<int>(&ispellID), 4);
+    reinterpret_cast<TESForm_View63*>(this)->ForwardToSaveLoadGame(reinterpret_cast<int>(&ispellID), 4);
     reinterpret_cast<PC7d*>(this)->TESForm_SaveGameDataOLD(
         reinterpret_cast<unsigned int>(&unkA4), 4);
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x48)
@@ -149,7 +150,7 @@ struct STR00
 {
     void TESForm_LoadGameDataOLD(void*, unsigned int);
 };
-struct FUN_00484d40_Host
+struct TESForm_View64 // src: XBOX_DEBUG_PDB 0x82593da8 (old: FUN_00484d40_Host)
 {
     void TESForm_LoadNumericID(unsigned int*, int);
 };
@@ -160,18 +161,18 @@ struct MobileLoadRecord
 };
 
 // @fnv 0x0081e980
-// src: XBOX_PDB 0x0081e980
+// src: XBOX_RETAIL_PDB 0x825d3548 (was XBOX_PDB)
 // pdb: MagicProjectile::LoadGame | MagicProjectile.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: ispellID, icasterID
-void __thiscall MagicProjectile::LoadGame_0081e980(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void __thiscall MagicProjectile::MagicProjectile_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     reinterpret_cast<MobileLoadRecord*>(this)->SetProcessLevel(aiFlags, aiCurrentFlags);
     unsigned int icasterID;
-    ((FUN_00484d40_Host*)this)->TESForm_LoadNumericID(&icasterID, 4);
+    ((TESForm_View64*)this)->TESForm_LoadNumericID(&icasterID, 4);
     m_magicCaster = reinterpret_cast<MagicCaster*>(icasterID);
     unsigned int ispellID;
-    ((FUN_00484d40_Host*)this)->TESForm_LoadNumericID(&ispellID, 4);
+    ((TESForm_View64*)this)->TESForm_LoadNumericID(&ispellID, 4);
     m_magicItem = reinterpret_cast<MagicItem*>(ispellID);
     ((STR00*)this)->TESForm_LoadGameDataOLD(&unkA4, 4);
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x48)
@@ -192,32 +193,33 @@ struct MagicprojectileOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_0081aa80
+struct MagicFogProjectile_SpellTarget // src: XBOX_DEBUG_PDB 0x82b36af0 (old: FUN_0081aa80)
 {
     Form* m_pForm;
     unsigned int m_uiCurrentValue;
-    FUN_0081aa80* m_pNext;
+    MagicFogProjectile_SpellTarget* m_pNext;
 
-    FUN_0081aa80(Form* pForm, unsigned int value, FUN_0081aa80* pNext);
+    MagicFogProjectile_SpellTarget(Form* pForm, unsigned int value, MagicFogProjectile_SpellTarget* pNext);
 };
 
 struct S3c60
 {
     unsigned char m_auiShapeKeys[0xc8];
-    FUN_0081aa80* m_pEntries;
+    MagicFogProjectile_SpellTarget* m_pEntries;
 
     int GetArchetype();
-    bool AddAudioFormEntry(Form* apSpellTarget, MagicprojectileOffset08View* apEffect);
+    bool MagicFogProjectile_CheckAddTarget(Form* apSpellTarget, MagicprojectileOffset08View* apEffect);
 };
 
 unsigned int __fastcall _ref_0084e3a0(MagicprojectileOffset08View* pAudio);
 void* __cdecl operator new(unsigned int);
 
 // @fnv 0x0081a960
+// src: XBOX_RETAIL_PDB 0x825cf020
 // pdb: MagicFogProjectile::CheckAddTarget | MagicFogProjectile.obj | retail, vtable slot, high
 // pdb params: apSpellTarget, apEffect
 // pdb locals: plist, ptarget, pnewEntry, peffect
-bool S3c60::AddAudioFormEntry(Form* apSpellTarget, MagicprojectileOffset08View* apEffect)
+bool S3c60::MagicFogProjectile_CheckAddTarget(Form* apSpellTarget, MagicprojectileOffset08View* apEffect)
 {
     if (!apSpellTarget || !apEffect)
         return false;
@@ -228,7 +230,7 @@ bool S3c60::AddAudioFormEntry(Form* apSpellTarget, MagicprojectileOffset08View* 
     Form* form = apSpellTarget->FUN_00800004();
     unsigned int value = _ref_0084e3a0(apEffect);
 
-    FUN_0081aa80* node = m_pEntries;
+    MagicFogProjectile_SpellTarget* node = m_pEntries;
     while (node)
     {
         if (node->m_pForm == form && node->m_uiCurrentValue == value)
@@ -236,7 +238,7 @@ bool S3c60::AddAudioFormEntry(Form* apSpellTarget, MagicprojectileOffset08View* 
         node = node->m_pNext;
     }
 
-    FUN_0081aa80* pNewEntry = new FUN_0081aa80(form, value, m_pEntries);
+    MagicFogProjectile_SpellTarget* pNewEntry = new MagicFogProjectile_SpellTarget(form, value, m_pEntries);
     m_pEntries = pNewEntry;
     return true;
 }
@@ -402,7 +404,7 @@ struct SaveManager
     void AddFormToList(MagicProjectile*);
 };
 
-extern SaveManager* DAT_011de45c;
+extern SaveManager* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 
 }  // namespace fnv_0081ea40
 
@@ -429,15 +431,15 @@ void MagicProjectile::ResolveMagicReferences(unsigned int aiFlags, unsigned int 
 
     reinterpret_cast<MobileObject*>(this)->SetProcessFlags(aiFlags, aiOldFlags);
 
-    DAT_011e0e80.ProcessLists_RemoveReference(reinterpret_cast<MobileObject*>(this),
+    ReferenceProcessLists.ProcessLists_RemoveReference(reinterpret_cast<MobileObject*>(this),
                        static_cast<int>(reinterpret_cast<MobileObject*>(this)->GetCurrentProcessLevel()));
 
-    DAT_011e0e80.ProcessLists_AddReference(reinterpret_cast<MobileObject*>(this),
+    ReferenceProcessLists.ProcessLists_AddReference(reinterpret_cast<MobileObject*>(this),
                        static_cast<int>(reinterpret_cast<MobileObject*>(this)->GetCurrentProcessLevel()), false, false,
                        0);
 
     if (!m_magicCaster || !m_magicItem)
-        DAT_011de45c->AddFormToList(this);
+        pSaveLoadGameOLD->AddFormToList(this);
 }
 
 struct EventData
@@ -479,7 +481,7 @@ struct Handler
     virtual void SetEvent(Event*);
     virtual void v17();
     virtual void SetValue(int);
-    void FUN_00818af0(int, const char*);
+    void MagicCaster_SetState(int, const char*);
     bool MagicCaster_CastSpell(Event*, int, bool);
 };
 extern char DAT_0107acc8[];
@@ -496,7 +498,7 @@ bool Handler::MagicCaster_CastSpell(Event* apSpell, int apDesiredTarget, bool ab
 {
     if (apSpell->data.HasDetrimentalEffect())
     {
-        FUN_00818af0(5, DAT_0107acc8);
+        MagicCaster_SetState(5, DAT_0107acc8);
         return false;
     }
     switch (apSpell->GetType())
@@ -515,7 +517,7 @@ bool Handler::MagicCaster_CastSpell(Event* apSpell, int apDesiredTarget, bool ab
     }
     if (HasError())
     {
-        FUN_00818af0(6, DAT_0107acac);
+        MagicCaster_SetState(6, DAT_0107acac);
         return false;
     }
     SetEvent(apSpell);
@@ -533,17 +535,18 @@ bool Handler::MagicCaster_CastSpell(Event* apSpell, int apDesiredTarget, bool ab
 
 // The shared MagicProjectile sound member adds destructor cleanup to this constructor.
 // Retain the original constructor layout until the shared definition supports it.
-struct FUN_0081dbb0 : MobileObject
+struct MagicProjectile_View5 : MobileObject // src: XBOX_DEBUG_PDB 0x82b3aa90 (old: FUN_0081dbb0)
 {
     float unk88, unk8c, unk90;
     int unk94, unk98, unk9c, unka0;
-    FUN_0081dbb0();
+    MagicProjectile_View5();
 };
 
 // Initializes the object, zeroes its float and int fields, allocates a HighProcess, and calls FUN_00575690 with the result of FUN_007af430.
 // @fnv 0x0081dbb0
+// src: XBOX_DEBUG_PDB 0x82b3aa90
 // pdb: MagicProjectile::MagicProjectile | MagicProjectile.obj | debug, object-file run extension, low
-FUN_0081dbb0::FUN_0081dbb0()
+MagicProjectile_View5::MagicProjectile_View5()
 {
     FUN_0046a010(true);
     unk90 = 0.0f;
@@ -585,26 +588,27 @@ struct MarkerErrorObj
 
 struct MarkerErrorMgr
 {
-    void FUN_004603b0(MarkerErrorObj* pNew);
+    void TESDataHandler_AddFormToDataHandler(MarkerErrorObj* pNew);
 };
 
-extern MarkerErrorObj* DAT_011dc774;
-extern MarkerErrorMgr* DAT_011c3f2c;
+extern MarkerErrorObj* MagicProjectile_pDummyObjectRef; // src: XBOX_RETAIL_PDB 0x83075870 (confidence: medium) (old: DAT_011dc774)
+extern MarkerErrorMgr* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 
-// Creates the marker_error.nif object on first call, registers it with DAT_011c3f2c, and returns the cached DAT_011dc774 instance.
+// Creates the marker_error.nif object on first call, registers it with pDataHandler, and returns the cached MagicProjectile_pDummyObjectRef instance.
 // @fnv 0x0081e310
+// src: XBOX_RETAIL_PDB 0x825d3208
 // pdb: MagicProjectile::GetDummyObjectReference | MagicProjectile.obj | retail, string-set bridge, high
 // pdb locals: pammoObject
-MarkerErrorObj* __cdecl GetMarkerErrorObj()
+MarkerErrorObj* __cdecl MagicProjectile_GetDummyObjectReference()
 {
-    if (DAT_011dc774 == 0)
+    if (MagicProjectile_pDummyObjectRef == 0)
     {
         MarkerErrorObj* pObj = new MarkerErrorObj();
         pObj->m_sub.v006("marker_error.nif");
-        DAT_011dc774 = pObj;
-        DAT_011c3f2c->FUN_004603b0(DAT_011dc774);
+        MagicProjectile_pDummyObjectRef = pObj;
+        pDataHandler->TESDataHandler_AddFormToDataHandler(MagicProjectile_pDummyObjectRef);
     }
-    return DAT_011dc774;
+    return MagicProjectile_pDummyObjectRef;
 }
 
 struct MADName
@@ -614,11 +618,11 @@ struct MADName
     ~MADName();
 };
 #include "../../../include/NiMemObject.h"
-struct FUN_00a75650 : NiMemObject
+struct NiMaterialProperty_View : NiMemObject // src: XBOX_DEBUG_PDB 0x825f4790 (old: FUN_00a75650)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c,
         unk40, unk44, unk48;
-    FUN_00a75650();
+    NiMaterialProperty_View();
     void FUN_004534f0(const float* pColor);
     void NiMaterialProperty_SetEmittance(const NiPoint3& kPoint);
 };
@@ -635,7 +639,7 @@ struct MADObject
     float GetFloatAt64();
     void AssignFixedString(const MADName& kName);
     void NiAVObject_SetTranslate(const void* pData);
-    void NiAVObject_AttachProperty(FUN_00a75650* pkProperty);
+    void NiAVObject_AttachProperty(NiMaterialProperty_View* pkProperty);
 };
 struct MADNode : MADObject
 {
@@ -646,15 +650,15 @@ struct MADNode : MADObject
 };
 struct MADCount
 {
-    int FUN_00404420();
+    int EffectItem_GetArea();
 };
 struct MADSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern MADSetting DAT_011d15e0;
+extern MADSetting fMagicUnitsPerFoot; // src: XBOX_RETAIL_PDB 0x83019720 (old: DAT_011d15e0)
 extern const char DAT_011f426c[];
-extern const float DAT_011a9b7c[];
+extern const float NiColor_WHITE[]; // src: XBOX_RETAIL_PDB 0x83043bb8 (old: DAT_011a9b7c)
 struct MADHandle
 {
     void* m_pObject;
@@ -678,14 +682,15 @@ struct MagicAreaOwner
     virtual void v110(), v111(), v112(), v113(), v114(), v115();
     virtual MADObject* Get3D();
     MADCount* CombatController_GetCombatState();
-    MADHandle FUN_00931ed0();
-    void CreateMagicAreaDisplay();
+    MADHandle MobileObject_DeleteCurrentProcess();
+    void MagicFogProjectile_BuildAreaEffectGeometry();
 };
 // Builds a sphere node named "MagicAreaDisplay" sized from the magic area count and setting, applies a material, and attaches it to the 3D root's node.
 // @fnv 0x0081aab0
+// src: XBOX_RETAIL_PDB 0x825d0860
 // pdb: MagicFogProjectile::BuildAreaEffectGeometry | MagicFogProjectile.obj | retail, vtable slot, high
 // pdb locals: pav, pnode, clr, pdebugSphere, pmat, farea
-void MagicAreaOwner::CreateMagicAreaDisplay()
+void MagicAreaOwner::MagicFogProjectile_BuildAreaEffectGeometry()
 {
     MADObject* pRoot = Get3D();
     if (!pRoot || pRoot->GetObjectByName(MADName("MagicAreaDisplay")))
@@ -695,15 +700,15 @@ void MagicAreaOwner::CreateMagicAreaDisplay()
     MADNode* pNode2 = pRoot->IsSceneNode();
     if (pNode2)
     {
-        float fRadius3 = CombatController_GetCombatState()->FUN_00404420() * *DAT_011d15e0.Setting_Float_00403e20() / pRoot->GetFloatAt64();
+        float fRadius3 = CombatController_GetCombatState()->EffectItem_GetArea() * *fMagicUnitsPerFoot.Setting_Float_2() / pRoot->GetFloatAt64();
         MADObject* pDisplaySphere = BSTestObjects_CreateSphere(fRadius3, 10, 10, 0);
         pDisplaySphere->AssignFixedString(MADName("MagicAreaDisplay"));
         pDisplaySphere->NiAVObject_SetTranslate(DAT_011f426c);
         NiPoint3 kZero_(0.0f, 0.0f, 0.0f);
-        GetLayerColor(FUN_00931ed0().m_pObject, kZero_);
-        FUN_00a75650* pMaterial = new FUN_00a75650;
-        pMaterial->FUN_004534f0(DAT_011a9b7c);
-        pMaterial->FUN_004534f0(DAT_011a9b7c);
+        GetLayerColor(MobileObject_DeleteCurrentProcess().m_pObject, kZero_);
+        NiMaterialProperty_View* pMaterial = new NiMaterialProperty_View;
+        pMaterial->FUN_004534f0(NiColor_WHITE);
+        pMaterial->FUN_004534f0(NiColor_WHITE);
         pMaterial->NiMaterialProperty_SetEmittance(kZero_);
         pDisplaySphere->NiAVObject_AttachProperty(pMaterial);
         pNode2->AttachChildInAvailableSlot(pDisplaySphere, true);
@@ -717,7 +722,7 @@ struct MagicprojectileInterfaceView
 {
     float FUN_007014e0(int);
 };
-extern MagicprojectileInterfaceView* DAT_011d8804;
+extern MagicprojectileInterfaceView* pFaderManager; // src: XBOX_RETAIL_PDB 0x83071688 (old: DAT_011d8804)
 
 extern const double DAT_01012060;
 extern const double DAT_010290d0;
@@ -730,7 +735,7 @@ extern const double DAT_010290d0;
 void MagicProjectile::Process(int afDelta)
 {
     float dt3;
-    float time = DAT_011e0e80.ProcessLists_GetSystemTimeClock();
+    float time = ReferenceProcessLists.ProcessLists_GetSystemTimeClock();
     dt3 = time - reinterpret_cast<float*>(this)[0xA4 / sizeof(float)];
 
     if (reinterpret_cast<float*>(this)[0xA4 / sizeof(float)] > time || reinterpret_cast<float*>(this)[0xA4 / sizeof(float)] < 0.0)
@@ -743,7 +748,7 @@ void MagicProjectile::Process(int afDelta)
     }
 
     reinterpret_cast<float*>(this)[0xA4 / sizeof(float)] = time;
-    if (DAT_011d8804->FUN_007014e0(1) > 0.0)
+    if (pFaderManager->FUN_007014e0(1) > 0.0)
         return;
     reinterpret_cast<float*>(this)[0x90 / sizeof(float)] += dt3;
     Update(dt3);
@@ -753,52 +758,52 @@ namespace fnv_0081e040 {
 
 struct S86a0
 {
-    int FUN_004086a0();
+    int EffectSetting_GetProjectileType();
 };
 
 void* __cdecl operator new(unsigned int size);
 
-struct FUN_0080f810
+struct MagicBallProjectile_View4 // src: XBOX_DEBUG_PDB 0x82b29298 (old: FUN_0080f810)
 {
     unsigned char m_data[0xc4];
 
-    FUN_0080f810(void* apCaster, int apSpell, GameTimerRecord* apDominantEffect, unsigned int apAVEffect, NiPoint3 aOrigin, NiPoint3 aRotation, unsigned int apData3D, unsigned int apLight);
+    MagicBallProjectile_View4(void* apCaster, int apSpell, GameTimerRecord* apDominantEffect, unsigned int apAVEffect, NiPoint3 aOrigin, NiPoint3 aRotation, unsigned int apData3D, unsigned int apLight);
 };
 
-struct FUN_00811980
+struct MagicBoltProjectile_View3 // src: XBOX_DEBUG_PDB 0x82b2bb20 (old: FUN_00811980)
 {
     unsigned char m_data[0xd8];
 
-    FUN_00811980(void* apCaster, int apSpell, GameTimerRecord* apDominantEffect, unsigned int apAVEffect, NiPoint3 aOrigin, NiPoint3 aRotation);
+    MagicBoltProjectile_View3(void* apCaster, int apSpell, GameTimerRecord* apDominantEffect, unsigned int apAVEffect, NiPoint3 aOrigin, NiPoint3 aRotation);
 };
 
-struct FUN_00819360
+struct MagicFogProjectile_View4 // src: XBOX_DEBUG_PDB 0x82b35198 (old: FUN_00819360)
 {
     unsigned char m_data[0xd0];
 
-    FUN_00819360(void* apCaster, int apSpell, GameTimerRecord* apDominantEffect, unsigned int apAVEffect, NiPoint3 aOrigin, NiPoint3 aRotation, unsigned int apData3D, unsigned int apLight);
+    MagicFogProjectile_View4(void* apCaster, int apSpell, GameTimerRecord* apDominantEffect, unsigned int apAVEffect, NiPoint3 aOrigin, NiPoint3 aRotation, unsigned int apData3D, unsigned int apLight);
 };
 
-struct FUN_00822920
+struct MagicSprayProjectile_View2 // src: XBOX_DEBUG_PDB 0x82b41eb8 (old: FUN_00822920)
 {
     unsigned char m_data[0xa8];
 
-    FUN_00822920(void* apCaster, int apSpell, GameTimerRecord* apDominantEffect, unsigned int apAVEffect, NiPoint3 aOrigin, NiPoint3 aRotation);
+    MagicSprayProjectile_View2(void* apCaster, int apSpell, GameTimerRecord* apDominantEffect, unsigned int apAVEffect, NiPoint3 aOrigin, NiPoint3 aRotation);
 };
 
-FUN_0080f810::FUN_0080f810(void*, int, GameTimerRecord*, unsigned int, NiPoint3, NiPoint3, unsigned int, unsigned int)
+MagicBallProjectile_View4::MagicBallProjectile_View4(void*, int, GameTimerRecord*, unsigned int, NiPoint3, NiPoint3, unsigned int, unsigned int)
 {}
 
-FUN_00811980::FUN_00811980(void*, int, GameTimerRecord*, unsigned int, NiPoint3, NiPoint3)
+MagicBoltProjectile_View3::MagicBoltProjectile_View3(void*, int, GameTimerRecord*, unsigned int, NiPoint3, NiPoint3)
 {}
 
-FUN_00819360::FUN_00819360(void*, int, GameTimerRecord*, unsigned int, NiPoint3, NiPoint3, unsigned int, unsigned int)
+MagicFogProjectile_View4::MagicFogProjectile_View4(void*, int, GameTimerRecord*, unsigned int, NiPoint3, NiPoint3, unsigned int, unsigned int)
 {}
 
-FUN_00822920::FUN_00822920(void*, int, GameTimerRecord*, unsigned int, NiPoint3, NiPoint3)
+MagicSprayProjectile_View2::MagicSprayProjectile_View2(void*, int, GameTimerRecord*, unsigned int, NiPoint3, NiPoint3)
 {}
 
-// Constructs one of four class instances based on projectile->FUN_004086a0() and passes it to DAT_011e0e80.
+// Constructs one of four class instances based on projectile->EffectSetting_GetProjectileType() and passes it to ReferenceProcessLists.
 // @fnv 0x0081e040
 // src: XBOX_PDB 0x0081e040
 // pdb: MagicProjectile::Launch | MagicProjectile.obj | retail, upstream name already matches, high
@@ -812,26 +817,26 @@ void __cdecl MagicProjectile_Launch(void* apCaster, unsigned int apData3D, unsig
 
     currentTime = apAVEffect ? (unsigned int)apAVEffect : apDominantEffect->GetTime();
 
-    switch (apAVEffect->FUN_004086a0())
+    switch (apAVEffect->EffectSetting_GetProjectileType())
     {
     case 0:
-        result = new FUN_0080f810(apCaster, apSpell, apDominantEffect, currentTime, aOrigin, aRotation, apData3D, apLight);
+        result = new MagicBallProjectile_View4(apCaster, apSpell, apDominantEffect, currentTime, aOrigin, aRotation, apData3D, apLight);
         break;
 
     case 1:
-        result = new FUN_00811980(apCaster, apSpell, apDominantEffect, currentTime, aOrigin, aRotation);
+        result = new MagicBoltProjectile_View3(apCaster, apSpell, apDominantEffect, currentTime, aOrigin, aRotation);
         break;
 
     case 3:
-        result = new FUN_00819360(apCaster, apSpell, apDominantEffect, currentTime, aOrigin, aRotation, apData3D, apLight);
+        result = new MagicFogProjectile_View4(apCaster, apSpell, apDominantEffect, currentTime, aOrigin, aRotation, apData3D, apLight);
         break;
 
     case 2:
-        result = new FUN_00822920(apCaster, apSpell, apDominantEffect, currentTime, aOrigin, aRotation);
+        result = new MagicSprayProjectile_View2(apCaster, apSpell, apDominantEffect, currentTime, aOrigin, aRotation);
         break;
     }
 
     if (result)
-        DAT_011e0e80.ProcessLists_AddReference(static_cast<MobileObject*>(result), 0, 0, 0, 0);
+        ReferenceProcessLists.ProcessLists_AddReference(static_cast<MobileObject*>(result), 0, 0, 0, 0);
 }
 }  // namespace fnv_0081e040

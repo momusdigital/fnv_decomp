@@ -108,7 +108,7 @@ TESANIMGROUP_ASSERT(sizeof(BSAnimGroupSequence) == 120);
 #endif
 #line 94
 TESANIMGROUP_ASSERT(offsetof(BSAnimGroupSequence, m_spAnimGroup) == 116);
-extern const char* DAT_01199bcc[];
+extern const char* pSoundPriorityBoneName[]; // src: XBOX_RETAIL_PDB 0x83012784 (old: DAT_01199bcc)
 
 // Combines powerArmor, move, weapon and group into a packed 16-bit animation group value via bit shifts.
 // @fnv 0x005f2370
@@ -265,8 +265,8 @@ void TESAnimGroup::FillPriorityArray(NiControllerSequence* apSeq)
     BSAnimGroupSequence* animSequence = static_cast<BSAnimGroupSequence*>(apSeq);
     for (int i = 0; i < 8; ++i)
     {
-        if (DAT_01199bcc[i])
-            m_ucSectionPriorities[i] = animSequence->GetPriority(DAT_01199bcc[i], 0);
+        if (pSoundPriorityBoneName[i])
+            m_ucSectionPriorities[i] = animSequence->GetPriority(pSoundPriorityBoneName[i], 0);
     }
 }
 
@@ -279,10 +279,11 @@ unsigned short TESAnimGroup::GetAnimGroupType_0047d3b0()
 
 // Calls the destructor, frees this when flags has bit 1 set, and returns this.
 // @fnv 0x005f22a0
+// src: XBOX_RETAIL_PDB 0x82407440
 // pdb: TESAnimGroup::`scalar deleting destructor' | TESAnimGroup.obj | retail, vtable slot, high
-void* TESAnimGroup::FUN_005f22a0(unsigned int flags)
+void* TESAnimGroup::TESAnimGroup_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_005f22d0();
+    this->TESAnimGroup_Destructor();
     if (flags & 1)
         TESAnimGroup::operator delete(this, sizeof(TESAnimGroup));
     return this;
@@ -345,8 +346,8 @@ template <typename T> unsigned int __cdecl BSStringLength(const T* str);
 const char* __cdecl _strrchr(const char*, int);
 int __cdecl __strnicmp(const char*, const char*, unsigned int);
 
-extern const char* DAT_01197794[];
-extern const char* DAT_011977a4[];
+extern const char* animMoveInfo[]; // src: XBOX_RETAIL_PDB 0x83010350 (old: DAT_01197794)
+extern const char* animWeaponInfo[]; // src: XBOX_RETAIL_PDB 0x83010360 (old: DAT_011977a4)
 
 // @fnv 0x005f38d0
 // src: COMMUNITY 0x005f38d0
@@ -370,16 +371,16 @@ void __cdecl TESAnimGroup_ParseAnimGroupFilename(const char* apModelName, unsign
         }
         for (n = 1; n < 4; ++n)
         {
-            if (__strnicmp(plastSlash, DAT_01197794[n], BSStringLength(DAT_01197794[n])) == 0)
+            if (__strnicmp(plastSlash, animMoveInfo[n], BSStringLength(animMoveInfo[n])) == 0)
             {
                 *aeMove = n;
-                plastSlash += BSStringLength(DAT_01197794[n]);
+                plastSlash += BSStringLength(animMoveInfo[n]);
                 break;
             }
         }
         for (n = 1; n < 12; ++n)
         {
-            if (__strnicmp(plastSlash, DAT_011977a4[n], BSStringLength(DAT_011977a4[n])) == 0)
+            if (__strnicmp(plastSlash, animWeaponInfo[n], BSStringLength(animWeaponInfo[n])) == 0)
             {
                 *aeWeapon = n;
                 break;
@@ -395,7 +396,7 @@ void TESAnimGroup::SetSpeed(NiPoint3* apSpeed)
     speed = *apSpeed;
 }
 
-extern char* PTR_s_Start_01199a50[][11];
+extern char* animGroupActionNames_View[][11]; // src: XBOX_RETAIL_PDB 0x83012608 (confidence: medium) (old: PTR_s_Start_01199a50)
 struct UShortArg
 {
     unsigned short v;
@@ -414,7 +415,7 @@ void __fastcall SetAnimGroupType(TESAnimGroup* self, UShortArg type)
     int i;
     for (i = 0; i < 5; i++)
     {
-        if (!*PTR_s_Start_01199a50[i][*(int*)&DAT_011977e4[TESAnimGroup::GetType(type.v)]])
+        if (!*animGroupActionNames_View[i][*(int*)&DAT_011977e4[TESAnimGroup::GetType(type.v)]])
             break;
     }
     self->frameCount = i;
@@ -431,7 +432,7 @@ void __fastcall SetAnimGroupType(TESAnimGroup* self, UShortArg type)
     }
 }
 
-extern int DAT_010484e8;
+extern int TESAnimGroup_vftable; // src: EXE 0x010484e8 (old: DAT_010484e8)
 
 void __cdecl operator delete(void*);
 
@@ -496,9 +497,10 @@ bool __cdecl IsIronSightsAction(ANIM_GROUP_ENUM);
 
 // Returns false for anim group 0xff, otherwise checks whether the group's type is an iron sights action.
 // @fnv 0x005f2720
+// src: XBOX_RETAIL_PDB 0x824075a8
 // pdb: TESAnimGroup::IsReloadAction | TESAnimGroup.obj | debug, object-file run extension, low
 // pdb params: asGroup
-bool IsIronSightsAnimGroup(unsigned short usAnimGroup)
+bool TESAnimGroup_IsIronSightsAction_2(unsigned short usAnimGroup)
 {
     if (usAnimGroup == 0xff)
         return false;
@@ -641,9 +643,9 @@ struct AnimGroupInfo
 };
 
 extern AnimGroupInfo DAT_011977d8[];
-extern const char* DAT_01199a50[][11];
+extern const char* animGroupActionNames[][11]; // src: XBOX_RETAIL_PDB 0x83012608 (confidence: medium) (old: DAT_01199a50)
 extern const char* DAT_01199b50[];
-extern const char* DAT_011a8244;
+extern const char* NiControllerSequence_pMorphTag; // src: XBOX_RETAIL_PDB 0x830438d8 (old: DAT_011a8244)
 extern TESDataHandler* g_dataHandler;
 
 // Parses a controller sequence's text keys to build a TESAnimGroup, setting parent, morph, blend, decal and sound data and warning on bad notes.
@@ -695,11 +697,11 @@ TESAnimGroup* TESAnimGroup_LoadAnimGroup(NiControllerSequence* apSequence, const
 
     ParseAnimationGroupFilename(apModelName, eanimMove, eanimWeapon, bpowerArmor);
 
-    if (apSequence && apSequence->GetName_00700300())
+    if (apSequence && apSequence->Tile_GetName())
     {
         unsigned int numKeys;
         char plocalKeyText[260];
-        TimedTextEntry* key = apSequence->GetName_00700300()->GetKeys(numKeys);
+        TimedTextEntry* key = apSequence->Tile_GetName()->GetKeys(numKeys);
         for (n = 0; n < numKeys; n++)
         {
             NiFixedString keyText(*(NiFixedString*)key[n].GetText());
@@ -726,7 +728,7 @@ TESAnimGroup* TESAnimGroup_LoadAnimGroup(NiControllerSequence* apSequence, const
                 {
                     if (*ptoken == '\r')
                         ptoken = TESAnimGroup::GetTextKey(ptoken);
-                    if (!__strnicmp(ptoken, DAT_011a8244, BSStringLength(DAT_011a8244)))
+                    if (!__strnicmp(ptoken, NiControllerSequence_pMorphTag, BSStringLength(NiControllerSequence_pMorphTag)))
                     {
                         if (!panimGroup->GetMorphKey())
                             panimGroup->SetMorphKey(ptoken[2]);
@@ -871,15 +873,15 @@ TESAnimGroup* TESAnimGroup_LoadAnimGroup(NiControllerSequence* apSequence, const
                                 if (action == -1)
                                     break;
                                 if (m == 2 && iactionIndex == 1 &&
-                                    !__strnicmp(ptoken, DAT_01199a50[3][DAT_011977d8[m].iSequenceType],
-                                                BSStringLength(DAT_01199a50[3][DAT_011977d8[m].iSequenceType])))
+                                    !__strnicmp(ptoken, animGroupActionNames[3][DAT_011977d8[m].iSequenceType],
+                                                BSStringLength(animGroupActionNames[3][DAT_011977d8[m].iSequenceType])))
                                     iactionIndex = action = (ANIM_GROUP_ACTION)3;
                                 if (DAT_011977d8[m].iSequenceType == 5 && iactionIndex == 2 &&
-                                    !__strnicmp(ptoken, DAT_01199a50[3][DAT_011977d8[m].iSequenceType],
-                                                BSStringLength(DAT_01199a50[3][DAT_011977d8[m].iSequenceType])))
+                                    !__strnicmp(ptoken, animGroupActionNames[3][DAT_011977d8[m].iSequenceType],
+                                                BSStringLength(animGroupActionNames[3][DAT_011977d8[m].iSequenceType])))
                                     iactionIndex = action = (ANIM_GROUP_ACTION)3;
-                                if (!__strnicmp(ptoken, DAT_01199a50[action][DAT_011977d8[m].iSequenceType],
-                                                BSStringLength(DAT_01199a50[action][DAT_011977d8[m].iSequenceType])))
+                                if (!__strnicmp(ptoken, animGroupActionNames[action][DAT_011977d8[m].iSequenceType],
+                                                BSStringLength(animGroupActionNames[action][DAT_011977d8[m].iSequenceType])))
                                 {
                                     if (!panimGroup)
                                     {
@@ -1004,8 +1006,8 @@ TESAnimGroup* TESAnimGroup_LoadAnimGroup(NiControllerSequence* apSequence, const
 
 // Returns true when the animation group's sType maps to one of the codes 0x5c through 0x65, otherwise false.
 // @fnv 0x005f26c0
-// src: COMMUNITY 0x005f26c0
-bool TESAnimGroup::IsPowerAttack_005f26c0()
+// src: XBOX_RETAIL_PDB 0x82406b30 (was COMMUNITY)
+bool TESAnimGroup::TESAnimGroup_IsPowerAttack()
 {
     switch (GetType(sType))
     {

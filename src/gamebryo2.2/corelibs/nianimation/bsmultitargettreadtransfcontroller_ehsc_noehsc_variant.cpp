@@ -6,12 +6,12 @@
 #include "../../../../include/NiPoint3.h"
 #include "../../../../include/NiQuatTransform.h"
 #include "../../../../include/NiInterpController.h"
-struct FUN_00a35950_shell : public BSMultiTargetTreadTransfController
+struct BSMultiTargetTreadTransfController_View7 : public BSMultiTargetTreadTransfController // src: XBOX_RETAIL_PDB 0x82b9e9c0 (confidence: medium) (old: FUN_00a35950_shell)
 {
     void* BSMultiTargetTreadTransfController_GetRTTI();
 };
-extern int g_011f36e4;
-struct FUN_00a35e90_shell : public BSMultiTargetTreadTransfController
+extern int BSMultiTargetTreadTransfController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104ca4 (old: g_011f36e4)
+struct BSMultiTargetTreadTransfController_View9 : public BSMultiTargetTreadTransfController // src: XBOX_DEBUG_PDB 0x8386a4c8 (old: FUN_00a35e90_shell)
 {
     char* BSMultiTargetTreadTransfController_GetInterpolatorID(unsigned short);
 };
@@ -51,9 +51,9 @@ struct FUN_00a35f70_struct
 {
     void __thiscall SetSlotEntry(unsigned short, void*, unsigned short, void*);
 };
-struct S_00a36050
+struct BSMultiTargetTreadTransfController_View3 // src: XBOX_RETAIL_PDB 0x82b9e9d0 (confidence: medium) (old: S_00a36050)
 {
-    void __thiscall ProcessEntries_00a35960();
+    void __thiscall BSMultiTargetTreadTransfController_Destructor();
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
@@ -111,7 +111,7 @@ struct Interp00a358b0
     virtual void SetActiveTimeRange(float afStartTime, float afEndTime) = 0;
     char _pad[48];
 };
-struct Ctrl00a358b0
+struct BSMultiTargetTreadTransfController_View4 // src: XBOX_RETAIL_PDB 0x82b9e8d8 (old: Ctrl00a358b0)
 {
     char _0[52];
     Interp00a358b0* m_base;
@@ -173,7 +173,7 @@ struct InterpStub_00a2fac0
 bool __stdcall NiMultiTargetTransformController_InterpolatorIsCorrectType(InterpStub_00a2fac0* pkInterpolator, unsigned short usIndex);
 // FUN_00a35900 : BSMultiTargetTreadTransfController entry getter.
 // Returns &m_pEntries[usIndex]; the stride is sizeof(TreadEntry) = 0x34.
-struct FUN_00a35900_cls
+struct BSMultiTargetTreadTransfController_View6 // src: XBOX_DEBUG_PDB 0x8386a9f0 (old: FUN_00a35900_cls)
 {
     int m_i00;
     int m_i04;
@@ -191,7 +191,7 @@ struct FUN_00a35900_cls
     TreadEntry* m_pEntries;
     TreadEntry* BSMultiTargetTreadTransfController_GetBlendInterpolator(unsigned short usIndex, int aParam1, int aParam2, int aParam3, int aParam4);
 };
-extern char DAT_01096694;
+extern char BSMultiTargetTreadTransfController_vftable; // src: EXE 0x01096694 (old: DAT_01096694)
 void* __cdecl Object_DispatchCommandFour(unsigned int size) throw();
 struct TreadInterpolator : NiInterpController
 {
@@ -208,7 +208,7 @@ struct TreadInterpolator : NiInterpController
     }
     TreadInterpolator() throw()
     {
-        *reinterpret_cast<void**>(this) = &DAT_01096694;
+        *reinterpret_cast<void**>(this) = &BSMultiTargetTreadTransfController_vftable;
         unk34 = 0;
         unk38 = 0;
         unk40 = 0;
@@ -220,14 +220,14 @@ struct TreadController
     TreadInterpolator* __thiscall CreateInterpolator(unsigned int kCloning);
     void __thiscall BSMultiTargetTreadTransfController_CopyMembers(TreadInterpolator* pkDest, unsigned int kCloning);
 };
-struct TreadElem_00a35b90
+struct BSBlendTreadTransfInterpolator_View3 // src: XBOX_RETAIL_PDB 0x82babe70 (confidence: medium) (old: TreadElem_00a35b90)
 {
     char unk00[0x34];
     void __thiscall Dtor();
 };
 void __cdecl FreeArr_00a35b90(void* apMemory, unsigned int aiSize);
-void __cdecl FreeObj_00a35b90(void* apMemory, unsigned int aiSize);
-struct FUN_00a35b90_cls
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int aiSize);
+struct BSBlendTreadTransfInterpolator_View // src: XBOX_RETAIL_PDB 0x82b9ecd8 (old: FUN_00a35b90_cls)
 {
     char unk00[0x34];
 
@@ -255,7 +255,7 @@ struct Target_00a35fe0
     int unk2C;
     unsigned int unk30;
 };
-struct FUN_00a35fe0_shell
+struct BSMultiTargetTreadTransfController_View10 // src: XBOX_RETAIL_PDB 0x82b9f178 (old: FUN_00a35fe0_shell)
 {
     int unk00;
     int unk04;
@@ -509,7 +509,7 @@ struct NodeA35
     int b;
     int c;
 };
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
+void* __cdecl _NiMalloc_2(unsigned int);
 void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
 struct TargetA35
 {
@@ -546,7 +546,7 @@ void TargetA35::BSMultiTargetTreadTransfController_AllocateStorage(unsigned shor
         entries = new (ArrayCount(usCount)) FUN_00a42f60[usCount];
         for (unsigned short i = 0; i < usCount; ++i)
             InterlockedIncrement(&entries[i].refs);
-        nodes = (NodeA35**)_NiMalloc_00aa1070(sizeof(NodeA35*) * ausLinkCount);
+        nodes = (NodeA35**)_NiMalloc_2(sizeof(NodeA35*) * ausLinkCount);
         FUN_00ec61c0(nodes, 0, sizeof(NodeA35*) * ausLinkCount);
         for (unsigned short i = 0; i < ausLinkCount; ++i)
             nodes[i] = new NodeA35();

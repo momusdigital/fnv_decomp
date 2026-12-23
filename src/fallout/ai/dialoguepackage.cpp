@@ -75,15 +75,16 @@ struct PC7d
 extern PC7d* g_thePlayer;
 // Retained: the checked DialoguePackage header lacks an explicit destructor and
 // the owning members needed for its implicit cleanup and exception unwinding.
-struct FUN_009edf40 : public TESPackage
+struct DialoguePackage_View4 : public TESPackage // src: EXE 0x01092f6c (old: FUN_009edf40)
 {
     Date d;
     Q* p;
-    ~FUN_009edf40();
+    ~DialoguePackage_View4();
 };
 // @fnv 0x009edf40
+// src: XBOX_RETAIL_PDB 0x82756b78
 // pdb: DialoguePackage::~DialoguePackage | DialoguePackage.obj | debug, object-file run extension, low
-FUN_009edf40::~FUN_009edf40()
+DialoguePackage_View4::~DialoguePackage_View4()
 {
     if (this == g_thePlayer->f208)
         g_thePlayer->f208 = 0;
@@ -128,26 +129,27 @@ bool __thiscall PackageFlagSupport::DialoguePackage_GetTargetContinueMoving()
     return reinterpret_cast<bool&>(bTargetContinueMoving);
 }
 
-struct FUN_0083b830 : SL
+struct Conversation_View2 : SL // src: XBOX_DEBUG_PDB 0x82b634b8 (old: FUN_0083b830)
 {
     int _c;
-    FUN_0083b830();
+    Conversation_View2();
 };
 // Initializes the _c member to 0.
 // @fnv 0x0083b830
+// src: XBOX_DEBUG_PDB 0x82b634b8
 // pdb: Conversation::Conversation | Conversation.obj | debug, call graph, medium
-FUN_0083b830::FUN_0083b830()
+Conversation_View2::Conversation_View2()
 {
     _c = 0;
 }
 
 // Calls CopyFromPackage on apCopy, then dynamic_casts apCopy to DialoguePackage and stores the result in pcopy.
 // @fnv 0x009ee060
-// src: XBOX_PDB 0x009ee060
+// src: XBOX_RETAIL_PDB 0x82755bc8 (was XBOX_PDB)
 // pdb: DialoguePackage::Copy | DialoguePackage.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void DialoguePackage::Copy_009ee060(TESForm* apCopy)
+void DialoguePackage::DialoguePackage_Copy(TESForm* apCopy)
 {
     CopyFromPackage(apCopy);
     DialoguePackage* pSourcePackage = dynamic_cast<DialoguePackage*>(apCopy);
@@ -172,7 +174,7 @@ struct PackageSaveSupport : TESPackage
 // Retained: Conversation.h is absent; 0x0083c270 and 0x0083ba50 are conversation.cpp save/index methods.
 struct Conversation
 {
-    void SaveGameBGS_0083c270(BGSSaveFormBuffer* buf);
+    void Conversation_SaveGame_2(BGSSaveFormBuffer* buf);
     short GetDialogueItemIndex(DialogueItem* apDialogueItem);
 };
 
@@ -212,7 +214,7 @@ void DialoguePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     {
         short scurrentResponseIndex;
         short scurrentItemIndex;
-        reinterpret_cast<fnv_009f01d0::Conversation*>(conversation)->SaveGameBGS_0083c270(apSaveGameBuffer);
+        reinterpret_cast<fnv_009f01d0::Conversation*>(conversation)->Conversation_SaveGame_2(apSaveGameBuffer);
         scurrentItemIndex =
             pCurrentItem
                 ? reinterpret_cast<fnv_009f01d0::Conversation*>(conversation)->GetDialogueItemIndex(pCurrentItem)
@@ -235,7 +237,7 @@ struct SaveManager : public TESSaveLoadGame
 
 struct Conversation
 {
-    unsigned short GetSaveSize_0083bb30();
+    unsigned short GetSaveSize();
 };
 
 
@@ -248,8 +250,8 @@ struct DialoguepackageInterfaceView
     static void __cdecl PrintDebugMessage(const char* format, int value1, int value2, const char* value3);
 };
 
-extern SaveManager* DAT_011de45c;
-extern Setting g_011de4e8;
+extern SaveManager* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+extern Setting bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 
 TESForm* _GetFormByNumericID(unsigned int formID);
 
@@ -257,10 +259,10 @@ TESForm* _GetFormByNumericID(unsigned int formID);
 
 // Accumulates the save size of the dialogue package from its saver, conversation and version-dependent fields, optionally logging the size and form details.
 // @fnv 0x009ef560
-// src: XBOX_PDB 0x009ef560
+// src: XBOX_RETAIL_PDB 0x82755c30 (was XBOX_PDB)
 // pdb: DialoguePackage::GetSaveSize | DialoguePackage.obj | retail, vtable slot, high
 // pdb locals: isize, itempStartSize, pheader, pform
-unsigned short DialoguePackage::GetSaveSize_009ef560()
+unsigned short DialoguePackage::DialoguePackage_GetSaveSize()
 {
     using namespace fnv_009ef560;
     unsigned short scurrentResponseIndex = 0;
@@ -273,7 +275,7 @@ unsigned short DialoguePackage::GetSaveSize_009ef560()
         scurrentResponseIndex += TESPackage::GetSaveSize();
         scurrentItemIndex = scurrentResponseIndex;
 
-        if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+        if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
         {
             scurrentResponseIndex += 4;
             scurrentResponseIndex += 2;
@@ -281,7 +283,7 @@ unsigned short DialoguePackage::GetSaveSize_009ef560()
 
         scurrentResponseIndex += 4;
 
-        if (DAT_011de45c->FUN_008df040() >= 0x6a)
+        if (pSaveLoadGameOLD->FUN_008df040() >= 0x6a)
         {
             scurrentResponseIndex += 1;
         }
@@ -291,14 +293,14 @@ unsigned short DialoguePackage::GetSaveSize_009ef560()
 
         if (m_pkConversation)
         {
-            scurrentResponseIndex += ((fnv_009ef560::Conversation*)m_pkConversation)->GetSaveSize_0083bb30();
+            scurrentResponseIndex += ((fnv_009ef560::Conversation*)m_pkConversation)->GetSaveSize();
             scurrentResponseIndex += 2;
             scurrentResponseIndex += 2;
         }
 
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
         {
-            apSaveGameBuffer = DAT_011de45c->GetHitSound();
+            apSaveGameBuffer = pSaveLoadGameOLD->GetHitSound();
 
             if (apSaveGameBuffer)
             {
@@ -327,12 +329,12 @@ namespace fnv_009f0740 {
 // The checked TESPackage header does not yet declare this reference helper.
 struct PackageReferenceSupport : TESPackage
 {
-    void DispatchToSubobjects(BGSLoadFormBuffer*);
+    void TESPackage_InitLoadGame_2(BGSLoadFormBuffer*);
 };
 
 struct Conversation
 {
-    void InitLoadGame_0083c420(BGSLoadFormBuffer*);
+    void Conversation_InitLoadGame_2(BGSLoadFormBuffer*);
 };
 
 TESForm* _GetFormByNumericID(unsigned int);
@@ -341,13 +343,13 @@ TESForm* _GetFormByNumericID(unsigned int);
 
 // Calls the base loader, resolves the stored form IDs to MobileObject/TESObjectREFR pointers, then loads the Conversation if present.
 // @fnv 0x009f0740
-// src: XBOX_PDB 0x009f0740
+// src: XBOX_RETAIL_PDB 0x82756a38 (was XBOX_PDB)
 // pdb: DialoguePackage::InitLoadGame | DialoguePackage.obj | retail, vtable slot, high
 // pdb locals: itargetActorID, iactorID, italkingActorID, icurrentItemIndex, icreationTime, icurrentResponseIndex
-void DialoguePackage::InitLoadGame_009f0740(BGSLoadFormBuffer* apLoadGameBuffer)
+void DialoguePackage::DialoguePackage_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     using namespace fnv_009f0740;
-    ((PackageReferenceSupport*)this)->DispatchToSubobjects(apLoadGameBuffer);
+    ((PackageReferenceSupport*)this)->TESPackage_InitLoadGame_2(apLoadGameBuffer);
 
     m_pkMobileObject =
         m_pkMobileObject
@@ -371,7 +373,7 @@ void DialoguePackage::InitLoadGame_009f0740(BGSLoadFormBuffer* apLoadGameBuffer)
 
     if (m_pkConversation)
     {
-        ((fnv_009f0740::Conversation*)m_pkConversation)->InitLoadGame_0083c420(apLoadGameBuffer);
+        ((fnv_009f0740::Conversation*)m_pkConversation)->Conversation_InitLoadGame_2(apLoadGameBuffer);
     }
 }
 
@@ -388,7 +390,7 @@ struct String114
     String114();            // 0x4037b0
     String114(String114*);  // 0x4047f0
     ~String114();           // 0x4037d0
-    void FUN_00438470(String114*);
+    void BSStringT_Set_2(String114*);
     void* Modelloader_GetReferencedThis();
 };
 struct Handle114
@@ -399,10 +401,10 @@ struct Handle114
     void* Modelloader_GetReferencedThis();
     Handle114& BSAudio_GetSoundHandleByFilename();
     Handle114& FUN_00418900(const Handle114&);
-    void FUN_00ad8be0(float, float);
-    void FUN_00ad8b60(float, float, float);
-    void FUN_00ad8f20(Obj114*);
-    void FUN_00ad8870(int, int);
+    void BSSoundHandle_SetMinMax(float, float);
+    void BSSoundHandle_SetPosition(float, float, float);
+    void BSSoundHandle_SetObjectToFollow(Obj114*);
+    void BSSoundHandle_PlayAfter(int, int);
 };
 struct Obj114
 {
@@ -840,18 +842,18 @@ struct Obj114
     unsigned int unk78;
     unsigned int unk7c;
     unsigned char flag80;
-    Obj114* FUN_008d8520();
+    Obj114* BSShaderNoLightingProperty_GetBaseTexture();
     void Conversation_FirstItem();
-    Obj114* FUN_0083c820();
-    void FUN_0083c7b0();
-    void NextResponse_0083c7e0();
+    Obj114* DialogueItem_GetCurrentResponse();
+    void DialogueItem_FirstResponse();
+    void DialogueItem_NextResponse();
     void Conversation_NextItem();
-    Obj114* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    Obj114* TESForm_GetFormID();
     Obj114* NiAVObject_GetParent();
     void MobileObject_StopCurrentDialogue();
     Obj114* BGSSaveFormBuffer_GetForm();
     Handle114 PlaySoundByFormID(Obj114*, int, unsigned int, int);
-    void FUN_0083c850(int);
+    void DialogueItem_RunResult(int);
     void SetFlag86(bool);
     Obj114* FUN_0044ddc0();
     bool GetField24();
@@ -868,10 +870,10 @@ struct Manager114
     Handle114 BSAudio_GetSoundHandleByFilename(char*, unsigned int, int);
     void BSAudioManager_SetCompletionCallback(void*, void (*)(), Obj114*);
 };
-extern Manager114* __cdecl BSAudioManager_QInstance_00ad9060();
+extern Manager114* __cdecl BSAudioManager_QInstance_2();
 void MobileObject_SoundFileCallBack();
 void MobileObject_DialogueConversationCallBack();
-extern Setting DAT_011e05ec, DAT_011d8928;
+extern Setting bBackgroundLoadLipFiles, bGeneralSubtitles; // src: XBOX_RETAIL_PDB 0x8302b2d8 (old: DAT_011e05ec)
 extern unsigned char DAT_011f122d;
 struct Player114
 {
@@ -1007,9 +1009,9 @@ struct Player114
     unsigned int unk204;
     void* process;
 };
-extern Player114* DAT_011dea3c;
-void __cdecl Warning_005b5e40(const char*, ...);
-void __cdecl FUN_00406d30(char*, unsigned int, void*);
+extern Player114* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+void __cdecl crt_Warning(const char*, ...);
+void __cdecl BSstrcpy(char*, unsigned int, void*);
 Manager114* __cdecl BSAudio_QInstance();
 float __cdecl BSAudio_GetMaxDialogDist();
 float __cdecl BSAudio_GetMinDialogDist();
@@ -1019,7 +1021,7 @@ void __cdecl Interface_ShowSubtitle(void*, Handle114, Vec114, Obj114*, int);
 struct PackageDialogueSupport : DialoguePackage
 {
     bool GetByteAtBC();
-    void FUN_00705b10(Obj114*);
+    void InterfaceManager_SetDragDroppingState(Obj114*);
     void DialoguePackage_Speak(bool abUseSound);
 };
 
@@ -1032,7 +1034,7 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
 {
     bool started15 = false;
     bool reset26 = true;
-    if ((reinterpret_cast<Obj114*&>(m_pkMobileObject) && !reinterpret_cast<Obj114*&>(m_pkMobileObject)->flag80) || reinterpret_cast<Obj114*&>(pActor)->FUN_008d8520()->v11c())
+    if ((reinterpret_cast<Obj114*&>(m_pkMobileObject) && !reinterpret_cast<Obj114*&>(m_pkMobileObject)->flag80) || reinterpret_cast<Obj114*&>(pActor)->BSShaderNoLightingProperty_GetBaseTexture()->v11c())
         return;
     if (!reinterpret_cast<bool&>(flags))
     {
@@ -1047,15 +1049,15 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
             }
             if (GetByteAtBC() && !reinterpret_cast<bool&>(bDoNotControlTargetMovement))
             {
-                reinterpret_cast<Obj114*&>(pTargetActor)->FUN_008d8520()->v644(1);
-                reinterpret_cast<Obj114*&>(pTargetActor)->FUN_008d8520()->v634(reinterpret_cast<Obj114*&>(pActor));
+                reinterpret_cast<Obj114*&>(pTargetActor)->BSShaderNoLightingProperty_GetBaseTexture()->v644(1);
+                reinterpret_cast<Obj114*&>(pTargetActor)->BSShaderNoLightingProperty_GetBaseTexture()->v634(reinterpret_cast<Obj114*&>(pActor));
             }
             reinterpret_cast<Obj114*&>(conversation)->Conversation_FirstItem();
-            reinterpret_cast<Obj114*&>(pCurrentItem) = reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820();
+            reinterpret_cast<Obj114*&>(pCurrentItem) = reinterpret_cast<Obj114*&>(conversation)->DialogueItem_GetCurrentResponse();
             if (reinterpret_cast<Obj114*&>(pCurrentItem))
             {
-                reinterpret_cast<Obj114*&>(pCurrentItem)->FUN_0083c7b0();
-                reinterpret_cast<Obj114*&>(pCurrentResponse) = reinterpret_cast<Obj114*&>(pCurrentItem)->FUN_0083c820();
+                reinterpret_cast<Obj114*&>(pCurrentItem)->DialogueItem_FirstResponse();
+                reinterpret_cast<Obj114*&>(pCurrentResponse) = reinterpret_cast<Obj114*&>(pCurrentItem)->DialogueItem_GetCurrentResponse();
             }
             else
             {
@@ -1066,8 +1068,8 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
         }
         else if (reinterpret_cast<Obj114*&>(pCurrentResponse))
         {
-            reinterpret_cast<Obj114*&>(pCurrentItem)->NextResponse_0083c7e0();
-            reinterpret_cast<Obj114*&>(pCurrentResponse) = reinterpret_cast<Obj114*&>(pCurrentItem)->FUN_0083c820();
+            reinterpret_cast<Obj114*&>(pCurrentItem)->DialogueItem_NextResponse();
+            reinterpret_cast<Obj114*&>(pCurrentResponse) = reinterpret_cast<Obj114*&>(pCurrentItem)->DialogueItem_GetCurrentResponse();
         }
         if (reinterpret_cast<Obj114*&>(pActor))
         {
@@ -1076,7 +1078,7 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
                 if (!reinterpret_cast<Obj114*&>(pCurrentResponse))
                 {
                     reinterpret_cast<Obj114*&>(conversation)->Conversation_NextItem();
-                    reinterpret_cast<Obj114*&>(pCurrentItem) = reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820();
+                    reinterpret_cast<Obj114*&>(pCurrentItem) = reinterpret_cast<Obj114*&>(conversation)->DialogueItem_GetCurrentResponse();
                 }
             }
             else if (!reinterpret_cast<Obj114*&>(pCurrentResponse))
@@ -1087,11 +1089,11 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
     {
         if (!reinterpret_cast<Obj114*&>(pCurrentResponse))
         {
-            reinterpret_cast<Obj114*&>(pCurrentItem)->FUN_0083c7b0();
-            reinterpret_cast<Obj114*&>(pCurrentResponse) = reinterpret_cast<Obj114*&>(pCurrentItem)->FUN_0083c820();
+            reinterpret_cast<Obj114*&>(pCurrentItem)->DialogueItem_FirstResponse();
+            reinterpret_cast<Obj114*&>(pCurrentResponse) = reinterpret_cast<Obj114*&>(pCurrentItem)->DialogueItem_GetCurrentResponse();
             if (!reinterpret_cast<Obj114*&>(pCurrentResponse))
-                Warning_005b5e40("AI: No responses found for conversation Topic Info (%08X).",
-                             reinterpret_cast<Obj114*&>(pCurrentItem)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                crt_Warning("AI: No responses found for conversation Topic Info (%08X).",
+                             reinterpret_cast<Obj114*&>(pCurrentItem)->TESForm_GetFormID()->TESForm_GetFormID());
         }
         if (reinterpret_cast<Obj114*&>(pCurrentResponse))
         {
@@ -1110,28 +1112,28 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
                     bool speak13 = true;
                     if (reinterpret_cast<Obj114*&>(pCurrentResponse)->BGSSaveFormBuffer_GetForm() && reinterpret_cast<bool&>(bSoundFile))
                     {
-                        Obj114* topic21 = reinterpret_cast<Obj114*&>(pCurrentResponse)->BGSSaveFormBuffer_GetForm()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                        Obj114* topic21 = reinterpret_cast<Obj114*&>(pCurrentResponse)->BGSSaveFormBuffer_GetForm()->TESForm_GetFormID();
                         Handle114 handle23 = speaker23->PlaySoundByFormID(topic21, 0, 0x40000102, 1);
-                        Manager114* manager3 = BSAudioManager_QInstance_00ad9060();
-                        manager3->BSAudioManager_SetCompletionCallback(handle23.Modelloader_GetReferencedThis(), MobileObject_SoundFileCallBack, reinterpret_cast<Obj114*&>(pActor)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                        Manager114* manager3 = BSAudioManager_QInstance_2();
+                        manager3->BSAudioManager_SetCompletionCallback(handle23.Modelloader_GetReferencedThis(), MobileObject_SoundFileCallBack, reinterpret_cast<Obj114*&>(pActor)->TESForm_GetFormID());
                         reinterpret_cast<bool&>(bSoundFile) = false;
                         speak13 = false;
                     }
                     if (speak13 && reinterpret_cast<bool&>(bSoundFile))
                     {
-                        text6.FUN_00438470(reinterpret_cast<Obj114*&>(pCurrentResponse)->TESDataHandler_GetWorldSpaceList());
-                        if (!speaker23->FUN_008d8520()->v37c() && !speaker23->FUN_008d8520()->v36c() &&
-                            *DAT_011e05ec.FUN_00408d60() && !speaker23->FUN_008d8520()->v378())
+                        text6.BSStringT_Set_2(reinterpret_cast<Obj114*&>(pCurrentResponse)->TESDataHandler_GetWorldSpaceList());
+                        if (!speaker23->BSShaderNoLightingProperty_GetBaseTexture()->v37c() && !speaker23->BSShaderNoLightingProperty_GetBaseTexture()->v36c() &&
+                            *bBackgroundLoadLipFiles.Setting_Bool() && !speaker23->BSShaderNoLightingProperty_GetBaseTexture()->v378())
                         {
                             reinterpret_cast<Obj114*&>(iEmotion) = reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_0044ddc0();
-                            reinterpret_cast<Obj114*&>(iEmotionValue) = reinterpret_cast<Obj114*&>(pCurrentResponse)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                            FUN_00705b10(reinterpret_cast<Obj114*&>(iEmotion));
+                            reinterpret_cast<Obj114*&>(iEmotionValue) = reinterpret_cast<Obj114*&>(pCurrentResponse)->TESForm_GetFormID();
+                            InterfaceManager_SetDragDroppingState(reinterpret_cast<Obj114*&>(iEmotion));
                             if (reinterpret_cast<Obj114*&>(pCurrentItem))
-                                reinterpret_cast<Obj114*&>(pCurrentItem)->FUN_0083c850(0);
+                                reinterpret_cast<Obj114*&>(pCurrentItem)->DialogueItem_RunResult(0);
                             reinterpret_cast<Obj114*&>(m_pkMobileObject) = speaker23;
                             speaker23->SetFlag86(reinterpret_cast<Obj114*&>(pCurrentResponse)->GetField24());
                             float duration13 = speaker23->v284(
-                                text6.Modelloader_GetReferencedThis(), &reinterpret_cast<Handle114&>(unk80), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_0044ddc0(), reinterpret_cast<Obj114*&>(pCurrentResponse)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
+                                text6.Modelloader_GetReferencedThis(), &reinterpret_cast<Handle114&>(unk80), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_0044ddc0(), reinterpret_cast<Obj114*&>(pCurrentResponse)->TESForm_GetFormID(),
                                 reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_006815c0()->BSStringT_char_Length(), reinterpret_cast<Obj114*&>(pCurrentResponse)->NiAVObject_GetParent(),
                                 reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_00441110(), reinterpret_cast<Obj114*&>(pTargetActor), 1, 0, 1, 1, reinterpret_cast<bool&>(unkA0));
                             if (reinterpret_cast<Obj114*&>(pTalkingActivator))
@@ -1146,16 +1148,16 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
                                     reinterpret_cast<Obj114*&>(pTalkingActivator)->SetFlag86(reinterpret_cast<Obj114*&>(pCurrentResponse)->GetField24());
                                     duration13 = reinterpret_cast<Obj114*&>(pTalkingActivator)->v284(
                                         text6.Modelloader_GetReferencedThis(), &reinterpret_cast<Handle114&>(unk80), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_0044ddc0(),
-                                        reinterpret_cast<Obj114*&>(pCurrentResponse)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_006815c0()->BSStringT_char_Length(),
+                                        reinterpret_cast<Obj114*&>(pCurrentResponse)->TESForm_GetFormID(), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_006815c0()->BSStringT_char_Length(),
                                         reinterpret_cast<Obj114*&>(pCurrentResponse)->NiAVObject_GetParent(), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_00441110(), target20, 0, 0, 0, 1, 1);
                                 }
                             }
-                            if (speaker23->FUN_008d8520()->v36c())
+                            if (speaker23->BSShaderNoLightingProperty_GetBaseTexture()->v36c())
                                 reinterpret_cast<bool&>(flags) = true;
                             else
                             {
-                                Manager114* manager228 = BSAudioManager_QInstance_00ad9060();
-                                manager228->BSAudioManager_SetCompletionCallback(reinterpret_cast<Handle114&>(unk80).Modelloader_GetReferencedThis(), MobileObject_DialogueConversationCallBack, reinterpret_cast<Obj114*&>(pActor)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                                Manager114* manager228 = BSAudioManager_QInstance_2();
+                                manager228->BSAudioManager_SetCompletionCallback(reinterpret_cast<Handle114&>(unk80).Modelloader_GetReferencedThis(), MobileObject_DialogueConversationCallBack, reinterpret_cast<Obj114*&>(pActor)->TESForm_GetFormID());
                                 if (reinterpret_cast<Obj114*&>(pActor) != reinterpret_cast<Obj114*&>(pTargetActor))
                                     reinterpret_cast<float&>(state) = 50.0f;
                                 speaker23->flag80 = 0;
@@ -1164,16 +1166,16 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
                         }
                         else
                         {
-                            if (speaker23->FUN_008d8520()->v36c() && !speaker23->FUN_008d8520()->v378())
+                            if (speaker23->BSShaderNoLightingProperty_GetBaseTexture()->v36c() && !speaker23->BSShaderNoLightingProperty_GetBaseTexture()->v378())
                                 return;
                             else
                             {
-                                if (!*DAT_011e05ec.FUN_00408d60() && reinterpret_cast<Obj114*&>(pCurrentItem))
-                                    reinterpret_cast<Obj114*&>(pCurrentItem)->FUN_0083c850(0);
+                                if (!*bBackgroundLoadLipFiles.Setting_Bool() && reinterpret_cast<Obj114*&>(pCurrentItem))
+                                    reinterpret_cast<Obj114*&>(pCurrentItem)->DialogueItem_RunResult(0);
                                 reinterpret_cast<Obj114*&>(m_pkMobileObject) = speaker23;
                                 speaker23->SetFlag86(reinterpret_cast<Obj114*&>(pCurrentResponse)->GetField24());
                                 speaker23->v284(text6.Modelloader_GetReferencedThis(), &reinterpret_cast<Handle114&>(unk80), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_0044ddc0(),
-                                                reinterpret_cast<Obj114*&>(pCurrentResponse)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_006815c0()->BSStringT_char_Length(),
+                                                reinterpret_cast<Obj114*&>(pCurrentResponse)->TESForm_GetFormID(), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_006815c0()->BSStringT_char_Length(),
                                                 reinterpret_cast<Obj114*&>(pCurrentResponse)->NiAVObject_GetParent(), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_00441110(), reinterpret_cast<Obj114*&>(pTargetActor), 1, 0, 0, 1,
                                                 reinterpret_cast<bool&>(unkA0));
                                 if (reinterpret_cast<Obj114*&>(pTalkingActivator))
@@ -1189,21 +1191,21 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
                                             reinterpret_cast<Obj114*&>(m_pkMobileObject) = reinterpret_cast<Obj114*&>(pTalkingActivator);
                                             reinterpret_cast<Obj114*&>(pTalkingActivator)->SetFlag86(reinterpret_cast<Obj114*&>(pCurrentResponse)->GetField24());
                                             reinterpret_cast<Obj114*&>(pTalkingActivator)->v284(text6.Modelloader_GetReferencedThis(), &reinterpret_cast<Handle114&>(unk80), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_0044ddc0(),
-                                                        reinterpret_cast<Obj114*&>(pCurrentResponse)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
+                                                        reinterpret_cast<Obj114*&>(pCurrentResponse)->TESForm_GetFormID(),
                                                         reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_006815c0()->BSStringT_char_Length(),
                                                         reinterpret_cast<Obj114*&>(pCurrentResponse)->NiAVObject_GetParent(), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_00441110(), target24, 0,
                                                         0, 0, 1, 1);
                                         }
                                     }
                                 }
-                                Manager114* manager334 = BSAudioManager_QInstance_00ad9060();
-                                manager334->BSAudioManager_SetCompletionCallback(reinterpret_cast<Handle114&>(unk80).Modelloader_GetReferencedThis(), MobileObject_DialogueConversationCallBack, reinterpret_cast<Obj114*&>(pActor)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                                Manager114* manager334 = BSAudioManager_QInstance_2();
+                                manager334->BSAudioManager_SetCompletionCallback(reinterpret_cast<Handle114&>(unk80).Modelloader_GetReferencedThis(), MobileObject_DialogueConversationCallBack, reinterpret_cast<Obj114*&>(pActor)->TESForm_GetFormID());
                                 speaker23->flag80 = 0;
                                 reset26 = false;
                                 reinterpret_cast<Obj114*&>(m_pkMobileObject) = speaker23;
-                                speaker23->FUN_008d8520()->v380(0);
+                                speaker23->BSShaderNoLightingProperty_GetBaseTexture()->v380(0);
                                 reinterpret_cast<bool&>(flags) = false;
-                                speaker23->FUN_008d8520()->v374(0);
+                                speaker23->BSShaderNoLightingProperty_GetBaseTexture()->v374(0);
                                 if (reinterpret_cast<Obj114*&>(pActor) != reinterpret_cast<Obj114*&>(pTargetActor))
                                     reinterpret_cast<float&>(state) = 2.0f;
                                 Obj114* obj21 = reinterpret_cast<Obj114*&>(m_pkMobileObject)->v1e4();
@@ -1214,10 +1216,10 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
                 }
                 if (reset26)
                 {
-                    if (reinterpret_cast<Obj114*&>(pActor)->FUN_008d8520())
-                        reinterpret_cast<Obj114*&>(pActor)->FUN_008d8520()->v44(reinterpret_cast<Obj114*&>(pActor), 0, 2, 0, 1, 1);
-                    if (reinterpret_cast<Obj114*&>(pActor) != reinterpret_cast<Obj114*&>(m_pkMobileObject) && reinterpret_cast<Obj114*&>(m_pkMobileObject) && reinterpret_cast<Obj114*&>(m_pkMobileObject)->FUN_008d8520())
-                        reinterpret_cast<Obj114*&>(pTargetActor)->FUN_008d8520()->v44(reinterpret_cast<Obj114*&>(pTargetActor), 0, 2, 0, 1, 1);
+                    if (reinterpret_cast<Obj114*&>(pActor)->BSShaderNoLightingProperty_GetBaseTexture())
+                        reinterpret_cast<Obj114*&>(pActor)->BSShaderNoLightingProperty_GetBaseTexture()->v44(reinterpret_cast<Obj114*&>(pActor), 0, 2, 0, 1, 1);
+                    if (reinterpret_cast<Obj114*&>(pActor) != reinterpret_cast<Obj114*&>(m_pkMobileObject) && reinterpret_cast<Obj114*&>(m_pkMobileObject) && reinterpret_cast<Obj114*&>(m_pkMobileObject)->BSShaderNoLightingProperty_GetBaseTexture())
+                        reinterpret_cast<Obj114*&>(pTargetActor)->BSShaderNoLightingProperty_GetBaseTexture()->v44(reinterpret_cast<Obj114*&>(pTargetActor), 0, 2, 0, 1, 1);
                 }
             }
             else if (actor18 && abUseSound)
@@ -1227,23 +1229,23 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
                 String114 copy14(reinterpret_cast<Obj114*&>(pCurrentResponse)->TESDataHandler_GetWorldSpaceList());
                 if (reinterpret_cast<Obj114*&>(pCurrentResponse)->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis())
                 {
-                    FUN_00406d30(path27, 512, reinterpret_cast<Obj114*&>(pCurrentResponse)->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis());
+                    BSstrcpy(path27, 512, reinterpret_cast<Obj114*&>(pCurrentResponse)->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis());
                     if (reinterpret_cast<Obj114*&>(m_pkMobileObject))
                     {
                         reinterpret_cast<Obj114*&>(m_pkMobileObject)->MobileObject_StopCurrentDialogue();
                         reinterpret_cast<Obj114*&>(m_pkMobileObject) = 0;
                     }
-                    text22.FUN_00438470(reinterpret_cast<Obj114*&>(pCurrentResponse)->TESDataHandler_GetWorldSpaceList());
+                    text22.BSStringT_Set_2(reinterpret_cast<Obj114*&>(pCurrentResponse)->TESDataHandler_GetWorldSpaceList());
                     if (reinterpret_cast<Obj114*&>(pTalkingActivator))
                     {
                         Obj114* data310 = reinterpret_cast<Obj114*&>(pTalkingActivator)->BGSSaveFormBuffer_GetForm();
                         reinterpret_cast<Obj114*&>(pTalkingActivator)->SetFlag86(reinterpret_cast<Obj114*&>(pCurrentResponse)->GetField24());
                         reinterpret_cast<Obj114*&>(m_pkMobileObject) = reinterpret_cast<Obj114*&>(pTalkingActivator);
-                        reinterpret_cast<Obj114*&>(pTalkingActivator)->v284(text22.Modelloader_GetReferencedThis(), &reinterpret_cast<Handle114&>(unk80), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_0044ddc0(), reinterpret_cast<Obj114*&>(pCurrentResponse)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
+                        reinterpret_cast<Obj114*&>(pTalkingActivator)->v284(text22.Modelloader_GetReferencedThis(), &reinterpret_cast<Handle114&>(unk80), reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_0044ddc0(), reinterpret_cast<Obj114*&>(pCurrentResponse)->TESForm_GetFormID(),
                                     reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_006815c0()->BSStringT_char_Length(), reinterpret_cast<Obj114*&>(pCurrentResponse)->NiAVObject_GetParent(),
                                     reinterpret_cast<Obj114*&>(pCurrentResponse)->FUN_00441110(), reinterpret_cast<Obj114*&>(pTargetActor), 0, 0, 0, 1, 1);
-                        Manager114* manager45 = BSAudioManager_QInstance_00ad9060();
-                        manager45->BSAudioManager_SetCompletionCallback(reinterpret_cast<Handle114&>(unk80).Modelloader_GetReferencedThis(), MobileObject_DialogueConversationCallBack, reinterpret_cast<Obj114*&>(pTalkingActivator)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                        Manager114* manager45 = BSAudioManager_QInstance_2();
+                        manager45->BSAudioManager_SetCompletionCallback(reinterpret_cast<Handle114&>(unk80).Modelloader_GetReferencedThis(), MobileObject_DialogueConversationCallBack, reinterpret_cast<Obj114*&>(pTalkingActivator)->TESForm_GetFormID());
                         reinterpret_cast<Obj114*&>(pTalkingActivator)->flag80 = 0;
                         reset26 = false;
                     }
@@ -1253,18 +1255,18 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
                         flags22 |= 2;
                         reinterpret_cast<Handle114&>(unk80).FUN_00418900(BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(path27, flags22, 0));
                         Vec114 position1 = actor18->v1f4();
-                        reinterpret_cast<Handle114&>(unk80).FUN_00ad8be0(BSAudio_GetMinDialogDist(), BSAudio_GetMaxDialogDist());
-                        reinterpret_cast<Handle114&>(unk80).FUN_00ad8b60(position1.x, position1.y, position1.z);
-                        reinterpret_cast<Handle114&>(unk80).FUN_00ad8f20(actor18->v1d0());
-                        reinterpret_cast<Handle114&>(unk80).FUN_00ad8870(1, 0);
+                        reinterpret_cast<Handle114&>(unk80).BSSoundHandle_SetMinMax(BSAudio_GetMinDialogDist(), BSAudio_GetMaxDialogDist());
+                        reinterpret_cast<Handle114&>(unk80).BSSoundHandle_SetPosition(position1.x, position1.y, position1.z);
+                        reinterpret_cast<Handle114&>(unk80).BSSoundHandle_SetObjectToFollow(actor18->v1d0());
+                        reinterpret_cast<Handle114&>(unk80).BSSoundHandle_PlayAfter(1, 0);
                     }
                 }
-                if ((this == DAT_011dea3c->process || DAT_011f122d) && reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820() &&
-                    reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820()->FUN_0083c820() &&
-                    reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820()->FUN_0083c820()->FUN_006815c0()->Modelloader_GetReferencedThis())
+                if ((this == crt_pPlayer->process || DAT_011f122d) && reinterpret_cast<Obj114*&>(conversation)->DialogueItem_GetCurrentResponse() &&
+                    reinterpret_cast<Obj114*&>(conversation)->DialogueItem_GetCurrentResponse()->DialogueItem_GetCurrentResponse() &&
+                    reinterpret_cast<Obj114*&>(conversation)->DialogueItem_GetCurrentResponse()->DialogueItem_GetCurrentResponse()->FUN_006815c0()->Modelloader_GetReferencedThis())
                 {
-                    if (*DAT_011d8928.FUN_00408d60() || (actor18->v100() && actor18->BSSoundHandle_BSSoundHandle_008c1bc0()))
-                        Interface_ShowSubtitle(reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820()->FUN_0083c820()->FUN_006815c0()->Modelloader_GetReferencedThis(), reinterpret_cast<Handle114&>(unk80),
+                    if (*bGeneralSubtitles.Setting_Bool() || (actor18->v100() && actor18->BSSoundHandle_BSSoundHandle_008c1bc0()))
+                        Interface_ShowSubtitle(reinterpret_cast<Obj114*&>(conversation)->DialogueItem_GetCurrentResponse()->DialogueItem_GetCurrentResponse()->FUN_006815c0()->Modelloader_GetReferencedThis(), reinterpret_cast<Handle114&>(unk80),
                                      actor18->v1f4(), reinterpret_cast<Obj114*&>(pTargetActor), 0);
                 }
                 if (reinterpret_cast<float&>(state) <= 0.0 && reinterpret_cast<Obj114*&>(pTargetActor) != actor18)
@@ -1360,11 +1362,11 @@ struct Sound
     virtual void v75();
     virtual int VCall130();
 };
-struct FUN_008579e0_shell
+struct TESSaveLoadGame_View28 // src: XBOX_RETAIL_PDB 0x82605c98 (old: FUN_008579e0_shell)
 {
     void __thiscall TESSaveLoadGame_LoadGameDataOLD(void* apData, unsigned int aiSize);
 };
-struct TimeGlobal : FUN_008579e0_shell
+struct TimeGlobal : TESSaveLoadGame_View28
 {
     unsigned int __thiscall GetTimeStamp();
 };
@@ -1372,9 +1374,9 @@ struct DialogueLoadRecord
 {
     unsigned int formID;
 };
-extern TESSaveLoadGame* DAT_011de45c;
-TESForm* __cdecl _ref_004839c0(unsigned int a);
-void __cdecl Warning_005b5e40(const char* fmt, ...);
+extern TESSaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int a);
+void __cdecl crt_Warning(const char* fmt, ...);
 void* __cdecl FUN_00ec43fb(void* a, int b, void* c, void* d, int e);
 extern char DAT_01015718;
 extern char DAT_010156a8;
@@ -1406,29 +1408,29 @@ void DialoguePackage::LoadSaveData()
     {
         unsigned short w18 = 0;
         int flag = 0;
-        if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+        if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
         {
             unsigned int i;
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&i, 4);
+            pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&i, 4);
             if (i != 0x424c4f4b)
             {
-                DialogueLoadRecord* rec = (DialogueLoadRecord*)DAT_011de45c->BGSProjectile_GetExplosion();
+                DialogueLoadRecord* rec = (DialogueLoadRecord*)pSaveLoadGameOLD->BGSProjectile_GetExplosion();
                 if (rec != 0)
                 {
-                    TESForm* pForm = _ref_004839c0(rec->formID);
-                    Warning_005b5e40(&DAT_01015718, &DAT_01093108, 0x239, rec->formID, ((Sound*)pForm)->VCall130(),
+                    TESForm* pForm = TESForm_GetFormByNumericID_2(rec->formID);
+                    crt_Warning(&DAT_01015718, &DAT_01093108, 0x239, rec->formID, ((Sound*)pForm)->VCall130(),
                                  *(unsigned char*)((char*)rec + 9), *(int*)((char*)rec + 5));
                 }
                 else
                 {
-                    Warning_005b5e40(&DAT_010156a8, &DAT_01093108, 0x239, DAT_011de45c->FUN_008df040());
+                    crt_Warning(&DAT_010156a8, &DAT_01093108, 0x239, pSaveLoadGameOLD->FUN_008df040());
                 }
             }
-            flag = DAT_011de45c->GetTimeStamp();
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&w18, 2);
+            flag = pSaveLoadGameOLD->GetTimeStamp();
+            pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&w18, 2);
         }
         ((PackageLoadSupport*)this)->TESForm_LoadGameDataOLD(&state, 4);
-        if ((int)DAT_011de45c->FUN_008df040() >= 0x6a)
+        if ((int)pSaveLoadGameOLD->FUN_008df040() >= 0x6a)
         {
             ((PackageLoadSupport*)this)->TESForm_LoadGameDataOLD(&flags, 1);
         }
@@ -1443,14 +1445,14 @@ void DialoguePackage::LoadSaveData()
         pTargetActor = (MobileObject*)a10;
         unsigned int a14;
         ((PackageLoadSupport*)this)->TESForm_LoadNumericID(&a14, 4);
-        topic = (unsigned int)dynamic_cast<TESTopic*>(_ref_004839c0(a14));
-        if ((int)DAT_011de45c->FUN_008df040() >= 0x20)
+        topic = (unsigned int)dynamic_cast<TESTopic*>(TESForm_GetFormByNumericID_2(a14));
+        if ((int)pSaveLoadGameOLD->FUN_008df040() >= 0x20)
         {
             unsigned short w34;
             ((PackageLoadSupport*)this)->TESForm_LoadGameDataOLD(&w34, 2);
             if (w34 != 0)
             {
-                conversation = (Conversation*)new FUN_0083b830;
+                conversation = (Conversation*)new Conversation_View2;
                 ((SLObj*)conversation)->LoadFromSave();
                 short w38;
                 ((PackageLoadSupport*)this)->TESForm_LoadGameDataOLD(&w38, 2);
@@ -1475,7 +1477,7 @@ void DialoguePackage::LoadSaveData()
                 }
             }
         }
-        if ((int)DAT_011de45c->FUN_008df040() < 0x20)
+        if ((int)pSaveLoadGameOLD->FUN_008df040() < 0x20)
         {
             unsigned int a40;
             ((PackageLoadSupport*)this)->TESForm_LoadGameDataOLD(&a40, 4);
@@ -1495,22 +1497,22 @@ void DialoguePackage::LoadSaveData()
                 pCurrentResponse = 0;
             }
         }
-        if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+        if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
         {
-            unsigned int ts = DAT_011de45c->GetTimeStamp();
-            DialogueLoadRecord* tag = (DialogueLoadRecord*)DAT_011de45c->BGSProjectile_GetExplosion();
+            unsigned int ts = pSaveLoadGameOLD->GetTimeStamp();
+            DialogueLoadRecord* tag = (DialogueLoadRecord*)pSaveLoadGameOLD->BGSProjectile_GetExplosion();
             if (tag != 0)
             {
-                TESForm* snd = _ref_004839c0(tag->formID);
+                TESForm* snd = TESForm_GetFormByNumericID_2(tag->formID);
                 if ((unsigned int)ts > (unsigned int)w18 + (unsigned int)flag)
                 {
-                    Warning_005b5e40(&DAT_01015588, (int)((unsigned int)ts - ((unsigned int)w18 + (unsigned int)flag)),
+                    crt_Warning(&DAT_01015588, (int)((unsigned int)ts - ((unsigned int)w18 + (unsigned int)flag)),
                                  &DAT_01093108, 0x288, tag->formID, ((Sound*)snd)->VCall130(),
                                  *(unsigned char*)((char*)tag + 9), *(int*)((char*)tag + 5));
                 }
                 else if ((unsigned int)ts < (unsigned int)w18 + (unsigned int)flag)
                 {
-                    Warning_005b5e40(&DAT_01015500, (int)(((unsigned int)w18 + (unsigned int)flag) - (unsigned int)ts),
+                    crt_Warning(&DAT_01015500, (int)(((unsigned int)w18 + (unsigned int)flag) - (unsigned int)ts),
                                  &DAT_01093108, 0x288, tag->formID, ((Sound*)snd)->VCall130(),
                                  *(unsigned char*)((char*)tag + 9), *(int*)((char*)tag + 5));
                 }
@@ -1519,13 +1521,13 @@ void DialoguePackage::LoadSaveData()
             {
                 if ((unsigned int)ts > (unsigned int)w18 + (unsigned int)flag)
                 {
-                    Warning_005b5e40(&DAT_010154a0, (int)((unsigned int)ts - ((unsigned int)w18 + (unsigned int)flag)),
-                                 &DAT_01093108, 0x288, DAT_011de45c->FUN_008df040());
+                    crt_Warning(&DAT_010154a0, (int)((unsigned int)ts - ((unsigned int)w18 + (unsigned int)flag)),
+                                 &DAT_01093108, 0x288, pSaveLoadGameOLD->FUN_008df040());
                 }
                 else if ((unsigned int)ts < (unsigned int)w18 + (unsigned int)flag)
                 {
-                    Warning_005b5e40(&DAT_01015440, (int)(((unsigned int)w18 + (unsigned int)flag) - (unsigned int)ts),
-                                 &DAT_01093108, 0x288, DAT_011de45c->FUN_008df040());
+                    crt_Warning(&DAT_01015440, (int)(((unsigned int)w18 + (unsigned int)flag) - (unsigned int)ts),
+                                 &DAT_01093108, 0x288, pSaveLoadGameOLD->FUN_008df040());
                 }
             }
         }
@@ -1553,9 +1555,9 @@ class Conversation
     Character* speaker;
     PlayerCharacter* listener;
     Conversation(Character* apSpeaker, PlayerCharacter* apTarget, TESTopic* apStartingTopic);
-    void InitLoadGameTES_0083c220();
+    void InitLoadGame();
     DialogueItem* GetDialogueItemByIndex(short index);
-    void FUN_0083c8a0(DialogueItem* item);
+    void DialogueItem_SetCurrentResponse(DialogueItem* item);
 };
 
 // The shared base does not yet declare this reference fixup helper.
@@ -1584,7 +1586,7 @@ void DialoguePackage::ResolveReferences()
     listener = dynamic_cast<Actor*>(TESForm_GetFormByNumericID(targetID));
 
     if (g_TESSaveLoadGame->FUN_008df040() >= 32 && conversation)
-        ((fnv_009eff60::Conversation*)conversation)->InitLoadGameTES_0083c220();
+        ((fnv_009eff60::Conversation*)conversation)->InitLoadGame();
     if (g_TESSaveLoadGame->FUN_008df040() < 32)
     {
         // Retain the saved conversation marker and its two serialized indices.
@@ -1602,7 +1604,7 @@ void DialoguePackage::ResolveReferences()
                 pCurrentResponse = pCurrentItem->GetResponseByIndex(responseIndex);
             else
                 pCurrentResponse = 0;
-            ((fnv_009eff60::Conversation*)conversation)->FUN_0083c8a0(pCurrentItem);
+            ((fnv_009eff60::Conversation*)conversation)->DialogueItem_SetCurrentResponse(pCurrentItem);
             ((DialogueItemSelection*)pCurrentItem)->SelectResponse(pCurrentResponse);
         }
     }
@@ -1626,13 +1628,13 @@ class DialogueSaveGameWriter
     DialogueSaveRecord* FUN_004fd3e0();
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern Setting g_011de4e8;
+extern Setting bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 // Retained: Conversation.h is absent; 0x0083bb30 and 0x0083ba50 are conversation.cpp size/index methods.
 class Conversation
 {
   public:
-    unsigned short GetSaveSize_0083bb30();
-    void SaveConversation();
+    unsigned short GetSaveSize();
+    void Conversation_SaveGame();
     short GetDialogueItemIndex(DialogueItem*);
 };
 TESForm* TESForm_GetFormByNumericID(unsigned int);
@@ -1643,10 +1645,10 @@ void FNV_Warning(const char*, ...);
 
 // Writes the DialoguePackage state, topic, quest, info, speaker, conversation item and response indices to the save-game writer, then patches the block size.
 // @fnv 0x009ef6e0
-// src: XBOX_PDB 0x009ef6e0
+// src: XBOX_RETAIL_PDB 0x82755d48 (was XBOX_PDB)
 // pdb: DialoguePackage::SaveGame | DialoguePackage.obj | retail, vtable slot, high
 // pdb locals: itargetActorID, itempStartPosition, iblockSize, iactorID, isize, itopicID, pblockSize, italkingActorID, iblockHeader, icurrentItemIndex, icurrentResponseIndex, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void DialoguePackage::SaveGame_009ef6e0()
+void DialoguePackage::DialoguePackage_SaveGame()
 {
     using namespace fnv_009ef6e0;
     SavePackage();
@@ -1654,7 +1656,7 @@ void DialoguePackage::SaveGame_009ef6e0()
     unsigned short* offset = 0;  // blockStart
     // Initial save position.
     unsigned int saved7 = ((DialogueSaveGameWriter*)fnv_009ef6e0::g_TESSaveLoadGame)->FUN_00825c00();
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
         saved7 = ((DialogueSaveGameWriter*)fnv_009ef6e0::g_TESSaveLoadGame)->FUN_00825c00();
     if (((DialogueSaveGameWriter*)fnv_009ef6e0::g_TESSaveLoadGame)->TESSaveLoadGame_UseSaveGameBlocks())
     {
@@ -1684,11 +1686,11 @@ void DialoguePackage::SaveGame_009ef6e0()
     ForwardToSaveLoadGame(&form5, 4);
     unsigned short countB = 0;  // count
     if (conversation)
-        countB = ((fnv_009ef6e0::Conversation*)conversation)->GetSaveSize_0083bb30();
+        countB = ((fnv_009ef6e0::Conversation*)conversation)->GetSaveSize();
     ((DialogueSaveGameWriter*)fnv_009ef6e0::g_TESSaveLoadGame)->TESSaveLoadGame_SaveGameDataOLD(&countB, 2);
     if (countB)
     {
-        ((fnv_009ef6e0::Conversation*)conversation)->SaveConversation();
+        ((fnv_009ef6e0::Conversation*)conversation)->Conversation_SaveGame();
         short itemIndex = -1;
         if (pCurrentItem)
             itemIndex = ((fnv_009ef6e0::Conversation*)conversation)->GetDialogueItemIndex(pCurrentItem);
@@ -1698,7 +1700,7 @@ void DialoguePackage::SaveGame_009ef6e0()
             responseIndex = pCurrentItem->GetResponseIndex(pCurrentResponse);
         TESForm_SaveGameDataOLD(&responseIndex, 2);
     }
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         unsigned int end = ((DialogueSaveGameWriter*)fnv_009ef6e0::g_TESSaveLoadGame)->FUN_00825c00();
         DialogueSaveRecord* record = ((DialogueSaveGameWriter*)fnv_009ef6e0::g_TESSaveLoadGame)->FUN_004fd3e0();
@@ -1729,10 +1731,10 @@ void DialoguePackage::SaveGame_009ef6e0()
 namespace fnv_009f0460 {
 // The approved BGSLoadFormBuffer header lacks these loading helpers.
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned id);
-struct List0083b830SV
+struct Conversation_View // src: XBOX_DEBUG_PDB 0x82b634b8 (old: List0083b830SV)
 {
     int a, b, c;
-    List0083b830SV();
+    Conversation_View();
     void* operator new(unsigned);
     void* GetDialogueItemByIndex(unsigned short i);
     void LoadGameBGS_0083c330(BGSLoadFormBuffer* buf);
@@ -1741,19 +1743,19 @@ struct List0083b830SV
 
 // Loads the base package, reads fields from the buffer, and conditionally loads a list with two indexed selections.
 // @fnv 0x009f0460
-// src: XBOX_PDB 0x009f0460
+// src: XBOX_RETAIL_PDB 0x827567f0 (was XBOX_PDB)
 // pdb: DialoguePackage::LoadGame | DialoguePackage.obj | retail, vtable slot, high
 // pdb locals: itargetActorID, istartBufferPosition, iblockSize, iactorID, itopicID, italkingActorID, iblockHeader, pheader, pform, isize, icurrentItemIndex, icurrentResponseIndex, icreationTime, icurrentBufferPosition
-void DialoguePackage::LoadGame_009f0460(BGSLoadFormBuffer* apLoadGameBuffer)
+void DialoguePackage::DialoguePackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     using namespace fnv_009f0460;
     TESPackage::LoadGame(reinterpret_cast< ::BGSLoadFormBuffer*>(apLoadGameBuffer));
-    apLoadGameBuffer->FUN_008648e0(&m_pkMobileObject);
-    apLoadGameBuffer->FUN_008648e0(&pActor);
-    apLoadGameBuffer->FUN_008648e0(&pTargetActor);
-    apLoadGameBuffer->FUN_008648e0(&pTalkingActivator);
-    apLoadGameBuffer->FUN_008648e0(&m_pkReference);
-    topic = (unsigned int)dynamic_cast<TESTopic*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(&m_pkMobileObject);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(&pActor);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(&pTargetActor);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(&pTalkingActivator);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(&m_pkReference);
+    topic = (unsigned int)dynamic_cast<TESTopic*>(TESForm_GetFormByNumericID(apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID()));
     apLoadGameBuffer->LoadData(&state, 4);
     apLoadGameBuffer->LoadData(&flags, 1);
     apLoadGameBuffer->LoadData(&bActorHeadTrack, 1);
@@ -1772,12 +1774,12 @@ void DialoguePackage::LoadGame_009f0460(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadData(&b, 1);
     if (b)
     {
-        conversation = (Conversation*)new List0083b830SV();
-        ((List0083b830SV*)conversation)->LoadGameBGS_0083c330(apLoadGameBuffer);
+        conversation = (Conversation*)new Conversation_View();
+        ((Conversation_View*)conversation)->LoadGameBGS_0083c330(apLoadGameBuffer);
         short i1 = -1;
         apLoadGameBuffer->LoadData(&i1, 2);
         if (i1 != -1)
-            pCurrentItem = (DialogueItem*)((List0083b830SV*)conversation)->GetDialogueItemByIndex(i1);
+            pCurrentItem = (DialogueItem*)((Conversation_View*)conversation)->GetDialogueItemByIndex(i1);
         short i2 = -1;
         apLoadGameBuffer->LoadData(&i2, 2);
         if (pCurrentItem && i2 != -1)

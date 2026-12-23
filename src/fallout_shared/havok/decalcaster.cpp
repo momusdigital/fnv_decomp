@@ -16,14 +16,15 @@ const void* __fastcall hkpCollidable_getOwner(const char*);
 struct DecalCaster
 {
     const RootContactPoint* DecalCaster_GetCollision(unsigned int);
-    unsigned int GetCollisionFlags(unsigned int);
+    unsigned int DecalCaster_GetAVObject(unsigned int);
 };
 // Looks up the entry at aiIndex, resolves its name to a collision object, casts it to NiAVObject and returns its flags, or 0 if absent.
 // @fnv 0x00623290
+// src: XBOX_RETAIL_PDB 0x8242eda0
 // pdb: DecalCaster::GetAVObject | DecalCaster.obj | debug, object-file gap fill, medium
 // pdb params: aiIndex
 // pdb locals: rpoint, pobj, pcol, pwo
-unsigned int DecalCaster::GetCollisionFlags(unsigned int aiIndex)
+unsigned int DecalCaster::DecalCaster_GetAVObject(unsigned int aiIndex)
 {
     unsigned int uiFlags;
     uiFlags = 0;

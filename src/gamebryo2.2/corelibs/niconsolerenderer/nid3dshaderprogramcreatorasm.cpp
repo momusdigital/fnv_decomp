@@ -79,7 +79,7 @@ bool PixelShaderCreator::CreateShaderProgram(PixelShaderInterface* shader)
     return true;
 }
 
-extern void* DAT_0126fa2c;
+extern void* NiD3DShaderProgramCreator_ms_pkD3DRenderer; // src: XBOX_RETAIL_PDB 0x8308d814 (old: DAT_0126fa2c)
 
 int NiShaderFactory_ReportError(int, int, const char*, long);
 
@@ -120,7 +120,7 @@ NiD3DVertexShader* VertexShaderCreatorAsm::NiD3DShaderProgramCreatorAsm_CreateVe
                                                         const char* pcEntryPoint, int iArg, void* hDecl,
                                                         unsigned int uiUsage, bool bSoftwareVP, int bRecoverable)
 {
-    NiD3DVertexShader* pkVertexShader = new NiD3DVertexShader(DAT_0126fa2c);
+    NiD3DVertexShader* pkVertexShader = new NiD3DVertexShader(NiD3DShaderProgramCreator_ms_pkD3DRenderer);
     if (!pkVertexShader)
         return 0;
 
@@ -158,7 +158,7 @@ inline NiD3DPixelShader::NiD3DPixelShader(NiD3DRenderer* pkRenderer)
 {}
 
 namespace fnv_00e97c60 {
-extern void* DAT_0126fa2c;
+extern void* NiD3DShaderProgramCreator_ms_pkD3DRenderer; // src: XBOX_RETAIL_PDB 0x8308d814 (old: DAT_0126fa2c)
 int NiShaderFactory_ReportError(int, int, const char*, long);
 
 struct ShaderCreatorAsmStub
@@ -190,7 +190,7 @@ NiD3DPixelShader* ShaderCreatorAsmStub::NiD3DShaderProgramCreatorAsm_CreatePixel
                                                          const char* pcEntryPoint, const char* pcShaderTarget,
                                                          int bRecoverable)
 {
-    NiD3DPixelShader* pkShader = new NiD3DPixelShader(static_cast<NiD3DRenderer*>(DAT_0126fa2c));
+    NiD3DPixelShader* pkShader = new NiD3DPixelShader(static_cast<NiD3DRenderer*>(NiD3DShaderProgramCreator_ms_pkD3DRenderer));
     if (!pkShader)
         return 0;
 
@@ -221,7 +221,7 @@ NiD3DPixelShader* ShaderCreatorAsmStub::NiD3DShaderProgramCreatorAsm_CreatePixel
 }
 }  // namespace fnv_00e97c60
 
-extern void* DAT_0126fa2c;
+extern void* NiD3DShaderProgramCreator_ms_pkD3DRenderer; // src: XBOX_RETAIL_PDB 0x8308d814 (old: DAT_0126fa2c)
 int NiShaderFactory_ReportError(int, int, const char*, long);
 struct Creator
 {
@@ -245,7 +245,7 @@ struct Creator
 // pdb locals: uiConstantSize, hShader, pkPixelShader, pvCode, uiCodeSize, pvConstantData
 NiD3DPixelShader* Creator::NiD3DShaderProgramCreatorAsm_CreatePixelShaderFromBuffer(void* pvBuffer, void* uiBufferSize, void* pcShaderName, int d, int e, int bRecoverable)
 {
-    NiD3DPixelShader* shader = new NiD3DPixelShader(static_cast<NiD3DRenderer*>(DAT_0126fa2c));
+    NiD3DPixelShader* shader = new NiD3DPixelShader(static_cast<NiD3DRenderer*>(NiD3DShaderProgramCreator_ms_pkD3DRenderer));
     if (!shader)
         return 0;
     GeometryRelatedType* first;
@@ -309,7 +309,7 @@ NiD3DVertexShader* VertexShaderCreatorHLSL::NiD3DShaderProgramCreatorAsm_CreateV
                                                          const char* pcDefines, void* hDecl, unsigned int uiUsage,
                                                          bool bSoftwareVP, int bRecoverable)
 {
-    NiD3DVertexShader* pkVertexShader = new NiD3DVertexShader(DAT_0126fa2c);
+    NiD3DVertexShader* pkVertexShader = new NiD3DVertexShader(NiD3DShaderProgramCreator_ms_pkD3DRenderer);
     if (!pkVertexShader)
         return 0;
 

@@ -125,11 +125,11 @@ class TESForm
   public:
     void SetFormType(ENUM_FORM_ID);
 };
-extern TESDataHandlerTypes::TESFaction* DAT_011cb550;
+extern TESDataHandlerTypes::TESFaction* pCreatureFaction; // src: XBOX_RETAIL_PDB 0x8306bc3c (confidence: medium) (old: DAT_011cb550)
 class TESDataHandler
 {
   public:
-    bool FUN_004516b0();
+    bool TESDataHandler_GetSaveLoad();
 };
 extern TESDataHandler* g_dataHandler;
 class TESAIForm

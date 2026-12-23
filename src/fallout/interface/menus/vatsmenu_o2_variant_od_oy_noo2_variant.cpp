@@ -29,7 +29,7 @@ struct GlobalObject2_0096a2d0
 {
     int x;
 };
-extern GlobalObject2_0096a2d0 g_011db150;
+extern GlobalObject2_0096a2d0 VATSMenu_xTargetList_View; // src: XBOX_RETAIL_PDB 0x83073a1c (old: g_011db150)
 void VATSMenu_ClearTargetList();
 struct FUN_007ebd30_This
 {
@@ -37,25 +37,25 @@ struct FUN_007ebd30_This
     float fValue;
     float __thiscall FUN_007ebd30();
 };
-extern int DAT_011db0d4;
+extern int VATSMenu_pVatsMenu; // src: XBOX_RETAIL_PDB 0x830739cc (old: DAT_011db0d4)
 void __cdecl VATSMenu_SetHeadingReached(int a1);
 // Exe 0x007f68a0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct VatsmenuOffset08View
 {
     unsigned int GetFlags();
 };
-extern int DAT_011f2250;
+extern int pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 struct Caller007efa10
 {
     void __thiscall UpdateQueueEntry(int a1, int a2, int a3);
 };
-struct FUN_007ef710_This
+struct VATSMenu_View7 // src: XBOX_RETAIL_PDB 0x825b0848 (old: FUN_007ef710_This)
 {
     char _pad[0xF8];
     bool m_bFirstFlag;
     bool __thiscall HandleKey(int aiKey);
 };
-struct FUN_0070ec70_This
+struct InterfaceManager_View26 // src: XBOX_DEBUG_PDB 0x829bae50 (confidence: medium) (old: FUN_0070ec70_This)
 {
     int __thiscall InterfaceManager_GetMouseWheel();
 };
@@ -66,7 +66,7 @@ struct FUN_007ef760_Owner
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(int, int);
-    void __thiscall DoWheelMove_007ef760(int aiID, Tile* apTarget);
+    void __thiscall VATSMenu_DoWheelMove(int aiID, Tile* apTarget);
 };
 struct Vec2Tmp
 {
@@ -85,12 +85,12 @@ struct StandIn
     VatsTargetEntryList* FindListEntryForTarget(TESObjectREFR* apTarget);
 };
 void __cdecl _FNV_Warning(char const*);
-void __cdecl _FUN_007037e0();
+void __cdecl Interface_EmergencyCloseAllMenusAndBreakStuff();
 void __cdecl ShutdownVats();
 Tile* VATSMenu_VatsMenuRenderTemplate(Tile* apParent, char const* axName);
 Tile* __cdecl FindNamedTile(Tile*, char const*);
 void __cdecl _FNV_Warning(char const*);
-void __cdecl _FUN_007037e0();
+void __cdecl Interface_EmergencyCloseAllMenusAndBreakStuff();
 void __cdecl ShutdownVats();
 Tile* __cdecl VATSMenu_VatsMenuGetTileByName(Tile* apTarget, char const* apName);
 extern GameTimerRecord g_timeGlobal;
@@ -124,7 +124,7 @@ struct __declspec(align(16)) B006815c0
 
 B006815c0* __cdecl NI2HK(B006815c0* arhkTran, const NiPoint3& arNiTran);
 
-class Class_007f68a0
+class bhkPickData_View3 // src: XBOX_DEBUG_PDB 0x825c5c68 (old: Class_007f68a0)
 {
   public:
     void bhkPickData_SetLength(B006815c0* arLength);
@@ -136,7 +136,7 @@ class Class_007f68a0
 // pdb: bhkPickData::SetLength | VATSMenu.obj | debug, call graph, high
 // pdb params: arLength
 // pdb locals: hkv
-void Class_007f68a0::bhkPickData_SetLength(const NiPoint3& arLength)
+void bhkPickData_View3::bhkPickData_SetLength(const NiPoint3& arLength)
 {
     B006815c0 vec;
     bhkPickData_SetLength(NI2HK(&vec, arLength));
@@ -150,56 +150,56 @@ struct Light007f6af0
 {
     float TESCombatStyle_GetWeaponMinRangeMult();
 };
-struct Anim007f6af0
+struct NiCamera_View2 // src: XBOX_DEBUG_PDB 0x8393f3d8 (confidence: medium) (old: Anim007f6af0)
 {
     void MapScreenToRay(int, int, NiPoint3*, NiPoint3*, int);
 };
 struct Node007f6af0
 {
-    Anim007f6af0* FUN_006629f0();
+    NiCamera_View2* BSFaceGenNiNode_GetAnimationData();
 };
 Node007f6af0* Main_GetWorldSceneGraph();
-extern float DAT_011a0b74;
-struct Filter007f6af0
+extern float fFarthestTarget; // src: XBOX_RETAIL_PDB 0x83025a7c (confidence: medium) (old: DAT_011a0b74)
+struct CFilter_View3 // src: XBOX_DEBUG_PDB 0x825c54f0 (old: Filter007f6af0)
 {
     int field_00;
-    Filter007f6af0()
+    CFilter_View3()
     {}
-    Filter007f6af0(int);
+    CFilter_View3(int);
     void CFilter_SetLayer(int);
     void CFilter_SetGroup(unsigned);
     unsigned CFilter_GetGroup();
 };
-struct Hit007f6af0
+struct hkpWorldRayCastOutput_View5 // src: XBOX_DEBUG_PDB 0x828d7b90 (old: Hit007f6af0)
 {
     int field_00[20];
     void* field_50;
     int field_54[3];
-    Hit007f6af0* hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(Hit007f6af0*);
+    hkpWorldRayCastOutput_View5* hkpWorldRayCastOutput_Constructor(hkpWorldRayCastOutput_View5*);
 };
 struct Hits007f6af0
 {
     int FUN_00726070();
-    Hit007f6af0* GetEntryAt(int);
+    hkpWorldRayCastOutput_View5* GetEntryAt(int);
 };
 struct Response007f6af0
 {
     Hits007f6af0* GetVoiceFilePath();
 };
-struct __declspec(align(16)) Collector007f6af0
+struct __declspec(align(16)) hkpAllRayHitCollector_View // src: XBOX_DEBUG_PDB 0x825c55a0 (old: Collector007f6af0)
 {
     int field_00[198];
-    Collector007f6af0();
-    virtual ~Collector007f6af0();
+    hkpAllRayHitCollector_View();
+    virtual ~hkpAllRayHitCollector_View();
 };
-struct __declspec(align(16)) Ray007f6af0
+struct __declspec(align(16)) bhkPickData_View // src: XBOX_DEBUG_PDB 0x825c5788 (old: Ray007f6af0)
 {
     char field_00[176];
-    Ray007f6af0();
+    bhkPickData_View();
     void bhkPickData_SetFilter(int);
     void bhkPickData_SetFrom(NiPoint3*);
     void bhkPickData_SetLength(NiPoint3 const&);
-    void bhkPickData_SetAllCollector(Collector007f6af0*);
+    void bhkPickData_SetAllCollector(hkpAllRayHitCollector_View*);
     Response007f6af0* DialoguePackage_GetCurrentDialogItem();
 };
 struct World007f6af0
@@ -254,25 +254,25 @@ struct World007f6af0
     virtual void v47();
     virtual void v48();
     virtual void v49();
-    virtual void v50(Ray007f6af0*);
+    virtual void v50(bhkPickData_View*);
 };
-struct PlayerFilter007f6af0
+struct CFilter_View19 // src: XBOX_DEBUG_PDB 0x825c5530 (old: PlayerFilter007f6af0)
 {
     int field_00;
     unsigned CFilter_GetGroup();
 };
-struct Player007f6af0
+struct MobileObject_View13 // src: XBOX_RETAIL_PDB 0x826b7438 (old: Player007f6af0)
 {
-    void FUN_00931ed0(PlayerFilter007f6af0*);
+    void MobileObject_DeleteCurrentProcess(CFilter_View19*);
     void* GetTarget();
 };
-extern Player007f6af0* DAT_011dea3c;
+extern MobileObject_View13* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 World007f6af0* __fastcall TESObjectCELL_GetbhkWorld(void*);
 void FUN_00c82870(int, unsigned __int64);
 void* GetAVObjectForCollidable(void*);
 TESObjectREFR* TESObjectREFR_FindReferenceFor3D(void*);
-extern ItemListContainer* DAT_011f21cc;
-struct Owner007f6af0
+extern ItemListContainer* pVATSTarget; // src: XBOX_RETAIL_PDB 0x8308ac00 (old: DAT_011f21cc)
+struct VATSMenu_View13 // src: XBOX_RETAIL_PDB 0x825ab3b8 (old: Owner007f6af0)
 {
     char field_00[0x10e];
     unsigned char field_10e;
@@ -282,42 +282,42 @@ struct Owner007f6af0
 // src: XBOX_PDB 0x007f6af0
 // pdb: VATSMenu::PickNewTarget | VATSMenu.obj | debug, upstream name already matches, high
 // pdb locals: collector, dir, origin, fltr, uimultiLayer, icolFilter, ptargetRef, fpickLength, pd, i, pav, pref, point, ptarget
-bool __fastcall VATSMenu_PickNewTarget(Owner007f6af0* self)
+bool __fastcall VATSMenu_PickNewTarget(VATSMenu_View13* self)
 {
     if (self->field_10e)
         return false;
-    float distance = DAT_011a0b74;
+    float distance = fFarthestTarget;
     NiPoint3 origin;
     NiPoint3 direction;
-    Main_GetWorldSceneGraph()->FUN_006629f0()->MapScreenToRay((int)((Light007f6af0*)InterfaceManager_GetSingleton())->TESCombatStyle_GetWeaponMinRangeMult(),
+    Main_GetWorldSceneGraph()->BSFaceGenNiNode_GetAnimationData()->MapScreenToRay((int)((Light007f6af0*)InterfaceManager_GetSingleton())->TESCombatStyle_GetWeaponMinRangeMult(),
                                                    (int)((Quest007f6af0*)InterfaceManager_GetSingleton())->QueuedModel_GetOverriddenVisualDistance(), &origin,
                                                    &direction, 0);
-    Ray007f6af0 ray;
+    bhkPickData_View ray;
     unsigned int mask = 0x140;
     FUN_00c82870(0x27, mask);
-    PlayerFilter007f6af0 playerFilter;
-    DAT_011dea3c->FUN_00931ed0(&playerFilter);
-    Filter007f6af0 filter(0);
+    CFilter_View19 playerFilter;
+    crt_pPlayer->MobileObject_DeleteCurrentProcess(&playerFilter);
+    CFilter_View3 filter(0);
     filter.CFilter_SetLayer(0x27);
     filter.CFilter_SetGroup(playerFilter.CFilter_GetGroup());
     ray.bhkPickData_SetFilter(filter.field_00);
     ray.bhkPickData_SetFrom(&origin);
     ray.bhkPickData_SetLength(direction * distance);
-    Collector007f6af0 collector;
+    hkpAllRayHitCollector_View collector;
     ray.bhkPickData_SetAllCollector(&collector);
-    World007f6af0* world = TESObjectCELL_GetbhkWorld(DAT_011dea3c->GetTarget());
+    World007f6af0* world = TESObjectCELL_GetbhkWorld(crt_pPlayer->GetTarget());
     world->v50(&ray);
     int unused = 0;
     for (int i = 0; i < ray.DialoguePackage_GetCurrentDialogItem()->GetVoiceFilePath()->FUN_00726070(); ++i)
     {
-        Hit007f6af0 hit;
-        hit.hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(ray.DialoguePackage_GetCurrentDialogItem()->GetVoiceFilePath()->GetEntryAt(i));
+        hkpWorldRayCastOutput_View5 hit;
+        hit.hkpWorldRayCastOutput_Constructor(ray.DialoguePackage_GetCurrentDialogItem()->GetVoiceFilePath()->GetEntryAt(i));
         void* object = GetAVObjectForCollidable(hit.field_50);
         TESObjectREFR* ref = TESObjectREFR_FindReferenceFor3D(object);
         if (object)
         {
             VatsTargetEntryList* entry = ((StandIn*)self)->FindListEntryForTarget(ref);
-            if (entry && *(ItemListContainer**)*entry->FUN_006815c0() == DAT_011f21cc)
+            if (entry && *(ItemListContainer**)*entry->FUN_006815c0() == pVATSTarget)
             {
                 return false;
             }
@@ -325,7 +325,7 @@ bool __fastcall VATSMenu_PickNewTarget(Owner007f6af0* self)
             {
                 VATSMenu_SetHeadingReached(0);
                 self->UpdateLimbHighlight();
-                DAT_011f21cc = *(ItemListContainer**)*entry->FUN_006815c0();
+                pVATSTarget = *(ItemListContainer**)*entry->FUN_006815c0();
                 return true;
             }
             ref = 0;

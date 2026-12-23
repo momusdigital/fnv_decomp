@@ -52,8 +52,8 @@ public:
     static void EnableBlockVisibility();
     static void EnableLODWaterProcessing(bool);
     bool FUN_00454b70();
-    void Update_006fca90(const NiPoint3&, int);
-    void UnloadAll_006fce00();
+    void BGSTerrainManager_Update(const NiPoint3&, int);
+    void BGSTerrainManager_UnloadAll();
     void TriggerLODApocalypse();
     static BGSTerrainManager* GetActiveManager();
     unsigned int GetBlockLevel();

@@ -63,7 +63,7 @@ void __cdecl tranformPhantom(hkpPhantom* phantom, const hkTransform& transformat
         current.m_kColumn1 = c1.q;
         current.m_kColumn2 = c2.q;
         current.m_vTranslation = t.q;
-        current.ProcessTransformedMatrixCopy_00cb23e0(transformation);
+        current.hkTransform_setMulEq(transformation);
         sp->hkpShapePhantom_setTransform(current);
         break;
     }

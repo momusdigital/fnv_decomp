@@ -204,17 +204,18 @@ BGSTextureSet* __cdecl BGSTextureSet_GetNullTextureSet()
 }
 
 void __cdecl _Deallocate(void*);
-struct S591140
+struct MESSAGEBOX_BUTTON // src: XBOX_DEBUG_PDB 0x82732a58 (old: S591140)
 {
-    void FUN_00591170();
-    void* FUN_00591140(unsigned int);
+    void MESSAGEBOX_BUTTON_Destructor();
+    void* MESSAGEBOX_BUTTON_ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00591170, deallocates this when flags has bit 1 set, and returns this.
+// Calls MESSAGEBOX_BUTTON_Destructor, deallocates this when flags has bit 1 set, and returns this.
 // @fnv 0x00591140
+// src: XBOX_DEBUG_PDB 0x82732a58
 // pdb: MESSAGEBOX_BUTTON::`scalar deleting destructor' | BGSMessage.obj | debug, object-file gap fill, medium
-void* S591140::FUN_00591140(unsigned int flags)
+void* MESSAGEBOX_BUTTON::MESSAGEBOX_BUTTON_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00591170();
+    MESSAGEBOX_BUTTON_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -247,16 +248,16 @@ void BGSTextureSetMethods::SetFullNameByType(int aeType, char const* apFilename)
         ((FullNameEx*)&pTextures[aeType])->SetFullName(apFilename);
 }
 
-struct FUN_0048e370_obj
+struct TESTexture_View6 // src: XBOX_DEBUG_PDB 0x825a5ce0 (old: FUN_0048e370_obj)
 {
     void TESTexture_Save(unsigned int);
 };
-struct FUN_00593320_shell
+struct DecalData_View4 // src: XBOX_RETAIL_PDB 0x823ac448 (old: FUN_00593320_shell)
 {
     void DecalData_Save(void*);
 };
-void __cdecl TESForm_AddChunk_00485950(unsigned int, unsigned int);
-extern unsigned int DAT_0118c574[6];
+void __cdecl TESForm_AddChunk_5(unsigned int, unsigned int);
+extern unsigned int BGSTextureSet_pTextTypeChunk[6]; // src: XBOX_RETAIL_PDB 0x83004cf0 (old: DAT_0118c574)
 // @fnv 0x00592810
 // pdb: BGSTextureSet::Save | BGSTextureSet.obj | retail, vtable slot, high
 // pdb locals: i
@@ -265,10 +266,10 @@ void BGSTextureSetMethods::SaveTextureSet()
     int i;
     TESForm::BeginFormRecord();
     for (i = 0; i < 6; ++i)
-        ((FUN_0048e370_obj*)&pTextures[i])->TESTexture_Save(DAT_0118c574[i]);
+        ((TESTexture_View6*)&pTextures[i])->TESTexture_Save(BGSTextureSet_pTextTypeChunk[i]);
     if (m_pDecalData)
-        ((FUN_00593320_shell*)m_pDecalData)->DecalData_Save((void*)0x54444f44);
-    TESForm_AddChunk_00485950(0x4d414e44, iFlags);
+        ((DecalData_View4*)m_pDecalData)->DecalData_Save((void*)0x54444f44);
+    TESForm_AddChunk_5(0x4d414e44, iFlags);
     TESForm::FinishFormRecord();
 }
 
@@ -277,7 +278,7 @@ struct FUN_005e79a0_t : public TESForm
     bool TESForm_CompareAllComponents(TESForm*);
 };
 
-struct FUN_005932e0_shell
+struct DecalData_View3 // src: XBOX_DEBUG_PDB 0x827364e8 (old: FUN_005932e0_shell)
 {
     bool DecalData_Compare(void*);
 };
@@ -309,12 +310,12 @@ bool BGSTextureSetMethods::CompareTextureSet(TESForm* apCompare)
             return true;
     }
 
-    if (reinterpret_cast<FUN_005932e0_shell*>(pcompare->m_pDecalData))
+    if (reinterpret_cast<DecalData_View3*>(pcompare->m_pDecalData))
     {
         if (!m_pDecalData)
             return true;
 
-        if (reinterpret_cast<FUN_005932e0_shell*>(m_pDecalData)->DecalData_Compare(reinterpret_cast<FUN_005932e0_shell*>(pcompare->m_pDecalData)))
+        if (reinterpret_cast<DecalData_View3*>(m_pDecalData)->DecalData_Compare(reinterpret_cast<DecalData_View3*>(pcompare->m_pDecalData)))
             return true;
     }
     else if (m_pDecalData)
@@ -368,7 +369,7 @@ void BGSTextureSetMethods::CopyFromTextureSet(TESForm* apCopy)
     TESForm::CopyFrom(pSourceTextureSet);
 }
 
-int FUN_00406d30(char*, unsigned int, const char*);
+int BSstrcpy(char*, unsigned int, const char*);
 
 // Looks up the texture filename for aeTextureType, builds a Data\Textures\ path, loads the texture via BSShaderManager::GetTexture and stores it in arspTexture.
 // @fnv 0x00592f30
@@ -381,7 +382,7 @@ void BGSTextureSetMethods::GetTexture(BSShaderProperty::TextureTypeEnum aeTextur
         pFilename = GetTexture(aeTextureType);
         if (pFilename && *pFilename)
         {
-            FUN_00406d30(acPath, 0x104, "Data\\Textures\\");
+            BSstrcpy(acPath, 0x104, "Data\\Textures\\");
             strcat_s(acPath, 0x104, pFilename);
             BSShaderManager::GetTexture(acPath, true, spTexture, true, false);
         }
@@ -397,7 +398,7 @@ struct ValueList
     int unk04;
     int unk08;
 
-    void FUN_00489100(int apFullName);
+    void TESFullName_SetFullName(int apFullName);
 };
 
 struct Owner
@@ -414,7 +415,7 @@ struct Owner
     void BGSTextureSet_SetTexturePath(unsigned int uiType, int iValue);
 };
 
-// Dispatches iValue to the ValueList member selected by uiType, calling FUN_00489100 on the matching list.
+// Dispatches iValue to the ValueList member selected by uiType, calling TESFullName_SetFullName on the matching list.
 // @fnv 0x00593030
 // src: COMMUNITY 0x00593030
 void Owner::BGSTextureSet_SetTexturePath(unsigned int uiType, int iValue)
@@ -422,22 +423,22 @@ void Owner::BGSTextureSet_SetTexturePath(unsigned int uiType, int iValue)
     switch (uiType)
     {
     case 0:
-        m_kList0.FUN_00489100(iValue);
+        m_kList0.TESFullName_SetFullName(iValue);
         break;
     case 1:
-        m_kList1.FUN_00489100(iValue);
+        m_kList1.TESFullName_SetFullName(iValue);
         break;
     case 2:
-        m_kList2.FUN_00489100(iValue);
+        m_kList2.TESFullName_SetFullName(iValue);
         break;
     case 3:
-        m_kList3.FUN_00489100(iValue);
+        m_kList3.TESFullName_SetFullName(iValue);
         break;
     case 4:
-        m_kList4.FUN_00489100(iValue);
+        m_kList4.TESFullName_SetFullName(iValue);
         break;
     case 5:
-        m_kList5.FUN_00489100(iValue);
+        m_kList5.TESFullName_SetFullName(iValue);
         break;
     }
 }

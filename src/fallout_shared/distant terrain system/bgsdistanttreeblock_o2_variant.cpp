@@ -5,7 +5,7 @@
 #include "../../../include/BGSDistantTreeBlockLoadTask.h"
 #include "../../../include/NP.h"
 
-extern NP DAT_012007c4;
+extern NP BSDistantTreeShader_spTextureAtlas; // src: XBOX_RETAIL_PDB 0x8309908c (old: DAT_012007c4)
 void BSDistantTreeShader_SetTextureAtlas(void* apTextureAtlas);
 void* __cdecl _Deallocate(void*);
 

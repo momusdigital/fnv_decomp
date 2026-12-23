@@ -13,14 +13,14 @@ void* __cdecl NiPSysUpdateTask_GetRTTI()
     return &NiPSysUpdateTask_ms_RTTI;
 }
 
-extern int DAT_010be45c;
-extern int DAT_01069674;
+extern int NiPSysUpdateTask_vftable; // src: EXE 0x010be45c (old: DAT_010be45c)
+extern int NiTask_vftable; // src: EXE 0x01069674 (old: DAT_01069674)
 extern int(__stdcall* DAT_00fdf1c4)(void*);
 // @fnv 0x00c25880
 void NiPSysUpdateTask::Destroy()
 {
     int(__stdcall * f)(void*) = DAT_00fdf1c4;
-    *(void* volatile*)this = (void*)&DAT_010be45c;
+    *(void* volatile*)this = (void*)&NiPSysUpdateTask_vftable;
     NiRefObject* p = reinterpret_cast<NiRefObject*>(reinterpret_cast<NiParticleSystem* volatile&>(m_pkParticleSystem));
     if (p)
     {
@@ -34,7 +34,7 @@ void NiPSysUpdateTask::Destroy()
         if (f(&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
-    *(void* volatile*)this = (void*)&DAT_01069674;
+    *(void* volatile*)this = (void*)&NiTask_vftable;
     this->NiRefObject::~NiRefObject();
 }
 
@@ -112,11 +112,11 @@ NiPSysUpdateTask* PopNiPSysUpdateTask()
 
 typedef unsigned int C25AC0size_t;
 
-struct C25AC0MemoryManager
+struct MemoryManager_View17 // src: XBOX_RETAIL_PDB 0x82219368 (old: C25AC0MemoryManager)
 {
     void Deallocate(void* apMem);
 };
-extern C25AC0MemoryManager g_C25AC0MemoryManager;
+extern MemoryManager_View17 g_C25AC0MemoryManager;
 
 inline void __cdecl operator delete(void* pvMem)
 {
@@ -190,7 +190,7 @@ extern PoolAlloc_00c25b30 DAT_011f6238;
 void* __cdecl NiTNewInterface_NiPSysUpdateTask_Allocate(unsigned int count);
 
 // The link-id set: { items, capacity, size, head }.
-struct LinkIDSet_00c25b30
+struct NiTSet_View4 // src: XBOX_RETAIL_PDB 0x827cd158 (confidence: medium) (old: LinkIDSet_00c25b30)
 {
     void** m_items;
     unsigned int m_cap;
@@ -203,7 +203,7 @@ struct LinkIDSet_00c25b30
 
 // Allocates a record block of count entries, appends a pointer to each entry to m_items (growing as needed), and links the block at the head of the list.
 // @fnv 0x00c25b30
-void LinkIDSet_00c25b30::AppendRecords(unsigned int count)
+void NiTSet_View4::AppendRecords(unsigned int count)
 {
     LinkRec_00c25b30* pBlock;
     unsigned int i;
@@ -291,7 +291,7 @@ void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* pv, unsigned int uiSize);
 
 __forceinline void NiPSysUpdateTask::Destruct()
 {
-    *(int* volatile*)this = &DAT_010be45c;
+    *(int* volatile*)this = &NiPSysUpdateTask_vftable;
     NiRefObject* pkObj = reinterpret_cast<NiRefObject*>(reinterpret_cast<NiParticleSystem* volatile&>(m_pkParticleSystem));
     if (pkObj)
     {
@@ -305,7 +305,7 @@ __forceinline void NiPSysUpdateTask::Destruct()
         if (InterlockedDecrement((volatile long*)&pkObjCur->m_uiRefCount) == 0)
             pkObjCur->DeleteThis();
     }
-    *(int**)this = &DAT_01069674;
+    *(int**)this = &NiTask_vftable;
     this->NiRefObject::~NiRefObject();
 }
 

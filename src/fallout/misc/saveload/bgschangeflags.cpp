@@ -26,8 +26,8 @@ void BGSChangeFlagsState::CombineFlags(bool enabled)
 // pdb params: this
 LocalFormChangeMask LocalFormChangeMask::HasFormChanged(LocalFormChangeMask changes, LocalFormChangeMask forced, int type, bool enabled)
 {
-    ((FormChangeRecord*)&changes)->FUN_00562210(forced.Modelloader_GetReferencedThis());
-    ((FormChangeRecord*)&changes)->FUN_00562210(0xffff0000);
+    ((FormChangeRecord*)&changes)->BGSChangeFlags_RemoveFlags(forced.Modelloader_GetReferencedThis());
+    ((FormChangeRecord*)&changes)->BGSChangeFlags_RemoveFlags(0xffff0000);
     if (enabled)
     {
         int formType = type;
@@ -35,7 +35,7 @@ LocalFormChangeMask LocalFormChangeMask::HasFormChanged(LocalFormChangeMask chan
         {
         case 59:
         case 60:
-            ((FormChangeRecord*)&changes)->FUN_00562210(0x400);
+            ((FormChangeRecord*)&changes)->BGSChangeFlags_RemoveFlags(0x400);
             break;
         }
     }
@@ -189,7 +189,8 @@ static const char kStr_Bad_Flag_Name[] = "Bad Flag Name";
 
 // Maps a change flag and form type to a display name, returning the enabled or disabled variant string, or "Bad Flag Name" if unknown.
 // @fnv 0x0083fef0
-const char* GetChangeFlagName(int flags, int aiFormType, bool enabled)
+// src: XBOX_RETAIL_PDB 0x825efc48
+const char* BGSChangeFlags_GetFlagName(int flags, int aiFormType, bool enabled)
 {
     int formType = aiFormType;
     if (flags == 1)

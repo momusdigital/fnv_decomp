@@ -148,7 +148,7 @@ const hkpShape* hkpSimpleMeshShape::GetShapeForKey(hkpShapeKey key, hkpShapeBuff
     return pkTriangle;
 }
 
-extern float DAT_011b2e90;
+extern float hkDefaultTriangleDegeneracyTolerance; // src: XBOX_RETAIL_PDB 0x8303765c (old: DAT_011b2e90)
 hkBool __cdecl IsDegenerateTriangle(const hkVector4&, const hkVector4&, const hkVector4&, float);
 // These arrays are at +8/+20 from the container this pointer, unlike hkGeometry at +0/+12.
 // Returns the index of the first triangle in m_uiTriangleCount that is not degenerate, or -1 if all are degenerate.
@@ -159,14 +159,14 @@ hkpShapeKey hkpSimpleMeshShape::GetFirstKey() const
     for (int i = 0; i < m_triangles.GetLogicalSize(); i++)
     {
         if (!IsDegenerateTriangle(m_vertices[m_triangles[i].m_a], m_vertices[m_triangles[i].m_b],
-                                  m_vertices[m_triangles[i].m_c], DAT_011b2e90))
+                                  m_vertices[m_triangles[i].m_c], hkDefaultTriangleDegeneracyTolerance))
             return i;
     }
     return -1;
 }
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size);
-extern char DAT_01269198;
+extern char hkpShapeCollectionClass; // src: XBOX_RETAIL_PDB 0x831001c4 (old: DAT_01269198)
 
 template <class T> inline void CollectArray(hkStatisticsCollector* collector, const char* name, int type, const hkArray<T>& a)
 {
@@ -187,7 +187,7 @@ void hkpSimpleMeshShape::calcContentStatistics(hkStatisticsCollector* collector,
     CollectArray(collector, "Vertices", 3, m_vertices);
     CollectArray(collector, "Triangles", 3, m_triangles);
     CollectArray(collector, "MaterialIds", 3, m_materialIndices);
-    CollectShapeStatistics(collector, reinterpret_cast<const hkClass*>(&DAT_01269198));
+    CollectShapeStatistics(collector, reinterpret_cast<const hkClass*>(&hkpShapeCollectionClass));
 }
 
 // @fnv 0x00e3c3b0
@@ -198,7 +198,7 @@ hkpShapeKey hkpSimpleMeshShape::GetNextShapeKey(hkpShapeKey oldKey) const
     for (int i = static_cast<int>(oldKey) + 1; i < m_triangles.GetLogicalSize(); ++i)
     {
         if (!IsDegenerateTriangle(m_vertices[m_triangles[i].m_a], m_vertices[m_triangles[i].m_b],
-                                  m_vertices[m_triangles[i].m_c], DAT_011b2e90))
+                                  m_vertices[m_triangles[i].m_c], hkDefaultTriangleDegeneracyTolerance))
             return i;
     }
     return 0xffffffffu;

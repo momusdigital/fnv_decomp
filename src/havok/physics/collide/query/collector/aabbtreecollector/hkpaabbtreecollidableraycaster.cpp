@@ -22,14 +22,14 @@ namespace fnv_00d9a240 {
 struct hkpAabbTreeCollidableRaycaster
 {
     void __thiscall testCollidable(void*);
-    float __thiscall addLeaf_00d9a240(void* leaf);
+    float __thiscall hkpAabbTreeCollidableRaycaster_addLeaf(void* leaf);
 };
 // @fnv 0x00d9a240
-// src: HAVOK_LIB 0x00d9a240
+// src: XBOX_RETAIL_PDB 0x82a8c3a8 (was HAVOK_LIB)
 // pdb: hkpAabbTreeCollidableRaycaster::addLeaf | hkpAabbTreeCollidableRaycaster.obj | retail, vtable slot, high
 // pdb params: leaf
 // pdb locals: assertBuf, ostr
-float __thiscall hkpAabbTreeCollidableRaycaster::addLeaf_00d9a240(void* leaf)
+float __thiscall hkpAabbTreeCollidableRaycaster::hkpAabbTreeCollidableRaycaster_addLeaf(void* leaf)
 {
     ((hkpAabbTreeCollidableRaycaster*)((char*)this - 4))->testCollidable(*(void**)((char*)leaf + 12));
     return *(float*)((char*)this + 0x18);
@@ -188,14 +188,14 @@ struct S_00d9a270_Heap
     virtual void ReleaseBlock(void* p, int nbytes);
 };
 
-struct S_00d9a270_Router
+struct hkMemoryRouter_View9 // src: XBOX_RETAIL_PDB 0x82953860 (old: S_00d9a270_Router)
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
     S_00d9a270_Heap* m_pStreamAllocator;
-    static S_00d9a270_Router* hkMemoryRouter_getInstance();
+    static hkMemoryRouter_View9* hkMemoryRouter_getInstance();
     S_00d9a270_Heap& heap()
     {
         return *m_pStreamAllocator;
@@ -208,7 +208,7 @@ struct S_00d9a270_Base
     {}
     void operator delete(void* p, unsigned int nbytes)
     {
-        S_00d9a270_Router::hkMemoryRouter_getInstance()->heap().ReleaseBlock(p, nbytes);
+        hkMemoryRouter_View9::hkMemoryRouter_getInstance()->heap().ReleaseBlock(p, nbytes);
     }
 };
 
@@ -217,7 +217,7 @@ struct S_00d9a270_Second
     virtual void unk0();
 };
 
-struct FUN_00d9a270 : S_00d9a270_Base, S_00d9a270_Second
+struct hkpAabbTreeCollidableRaycaster_View2 : S_00d9a270_Base, S_00d9a270_Second // src: XBOX_RETAIL_PDB 0x82a8c3e8 (old: FUN_00d9a270)
 {
     int unk8;
     int unkC;
@@ -225,13 +225,14 @@ struct FUN_00d9a270 : S_00d9a270_Base, S_00d9a270_Second
     int unk14;
     int unk18;
     int unk1C;
-    FUN_00d9a270();
-    // Empty virtual destructor for FUN_00d9a270, which inherits from S_00d9a270_Base and S_00d9a270_Second.
+    hkpAabbTreeCollidableRaycaster_View2();
+    // Empty virtual destructor for hkpAabbTreeCollidableRaycaster_View2, which inherits from S_00d9a270_Base and S_00d9a270_Second.
 // @fnv 0x00d9a270
+// src: XBOX_RETAIL_PDB 0x82a8c3e8
 // pdb: hkpAabbTreeCollidableRaycaster::`scalar deleting destructor' | hkpAabbTreeCollidableRaycaster.obj | retail, vtable slot, high
-    virtual ~FUN_00d9a270()
+    virtual ~hkpAabbTreeCollidableRaycaster_View2()
     {}
 };
 
-FUN_00d9a270::FUN_00d9a270()
+hkpAabbTreeCollidableRaycaster_View2::hkpAabbTreeCollidableRaycaster_View2()
 {}

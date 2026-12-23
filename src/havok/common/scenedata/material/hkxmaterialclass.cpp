@@ -21,11 +21,12 @@ struct CpuObject
     unsigned int unk00;
     unsigned short size;
     void Destroy();
-    CpuObject* FUN_00dfd9e0(unsigned int flags);
+    CpuObject* hkxMaterial_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfd9e0
+// src: XBOX_RETAIL_PDB 0x82b035c0
 // pdb: hkxMaterial::`scalar deleting destructor' | hkxMaterialClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfd9e0(unsigned int flags)
+CpuObject* CpuObject::hkxMaterial_ScalarDeletingDestructor(unsigned int flags)
 {
     Destroy();
     if (flags & 1)

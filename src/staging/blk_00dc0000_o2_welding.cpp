@@ -23,11 +23,11 @@ void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem) throw();
 
 extern const char DAT_010d8038[];
 
-struct S00ddf070_StringPtr
+struct hkStringPtr_View2 // src: XBOX_RETAIL_PDB 0x82984808 (old: S00ddf070_StringPtr)
 {
     const char* m_pcText;
-    S00ddf070_StringPtr* hkStringPtr_ctor(const char* string) throw();
-    S00ddf070_StringPtr* FUN_00cb0bd0(const S00ddf070_StringPtr& strRef) throw();
+    hkStringPtr_View2* hkStringPtr_ctor(const char* string) throw();
+    hkStringPtr_View2* hkStringPtr_Constructor_2(const hkStringPtr_View2& strRef) throw();
     void Object_UpdateFields_00cb0c00() throw();
     const char* cString() const
     {
@@ -35,20 +35,20 @@ struct S00ddf070_StringPtr
     }
 };
 
-struct S00ddf070_Node;
+struct hkMonitorStreamAnalyzer_Node_View4;
 
-struct S00ddf070_Node
+struct hkMonitorStreamAnalyzer_Node_View4 // src: XBOX_RETAIL_PDB 0x82b17528 (old: S00ddf070_Node)
 {
     float m_uiFilterValue[8];
     unsigned short m_uiItemCount[8];
-    hkArrayBase<S00ddf070_Node*> m_children;
+    hkArrayBase<hkMonitorStreamAnalyzer_Node_View4*> m_children;
     int unk3c;
     double m_dValue;
     int unk48;
     const char* m_name;
     int unk50;
     int unk54;
-    S00ddf070_Node* hkMonitorStreamAnalyzer_Node_ctor(S00ddf070_Node* parent, const char* name, int type) throw();
+    hkMonitorStreamAnalyzer_Node_View4* hkMonitorStreamAnalyzer_Node_ctor(hkMonitorStreamAnalyzer_Node_View4* parent, const char* name, int type) throw();
 };
 struct S00ddf070_Heap
 {
@@ -63,15 +63,15 @@ int __cdecl hkString_strCmp(const char* a, const char* b) throw();
 // src: HAVOK_LIB 0x00ddf070
 // pdb: _newNode | hkStreamStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: parent, name, size, allocSize, stringTable
-static S00ddf070_Node* _newNode(S00ddf070_Node* parent, const char* name, int value, int allocSize,
-                                                         hkArrayBase<S00ddf070_StringPtr>* stringTable)
+static hkMonitorStreamAnalyzer_Node_View4* _newNode(hkMonitorStreamAnalyzer_Node_View4* parent, const char* name, int value, int allocSize,
+                                                         hkArrayBase<hkStringPtr_View2>* stringTable)
 {
     if (allocSize == 0)
         allocSize = value;
     if (!name)
         name = DAT_010d8038;
 
-    S00ddf070_Node* child = 0;
+    hkMonitorStreamAnalyzer_Node_View4* child = 0;
     for (int i = 0; parent && i < parent->m_children.GetLogicalSize(); i++)
     {
         if (hkString_strCmp(parent->m_children[i]->m_name, name) == 0)
@@ -85,21 +85,21 @@ static S00ddf070_Node* _newNode(S00ddf070_Node* parent, const char* name, int va
         if (stringTable && name)
         {
             {
-                S00ddf070_StringPtr strName;
+                hkStringPtr_View2 strName;
                 strName.hkStringPtr_ctor(name);
                 S00ddf070_Heap& heap = *(S00ddf070_Heap*)&hkMemoryRouter_getInstance()->heap();
                 if (stringTable->m_iElementCount == (stringTable->m_iCapacityState & 0x3fffffff))
                     ResizeAudioStream(&heap, stringTable, 4);
-                S00ddf070_StringPtr* dest = stringTable->m_data + stringTable->m_iElementCount;
+                hkStringPtr_View2* dest = stringTable->m_data + stringTable->m_iElementCount;
                 if (dest)
-                    dest->FUN_00cb0bd0(strName);
+                    dest->hkStringPtr_Constructor_2(strName);
                 stringTable->m_iElementCount++;
                 strName.Object_UpdateFields_00cb0c00();
             }
             name = stringTable->back().cString();
         }
         void* mem = ((S00ddf070_Heap*)&hkMemoryRouter_getInstance()->heap())->AllocateMemoryBlock(0x58);
-        child = mem ? ((S00ddf070_Node*)mem)->hkMonitorStreamAnalyzer_Node_ctor(parent, name, 1) : 0;
+        child = mem ? ((hkMonitorStreamAnalyzer_Node_View4*)mem)->hkMonitorStreamAnalyzer_Node_ctor(parent, name, 1) : 0;
     }
     child->m_uiFilterValue[0] += (float)value;
     child->m_uiFilterValue[1] += (float)allocSize;
@@ -108,11 +108,11 @@ static S00ddf070_Node* _newNode(S00ddf070_Node* parent, const char* name, int va
     return child;
 }
 
-hkArrayBase<S00ddf070_StringPtr>* volatile g00ddf070_strings;
-S00ddf070_Node* volatile g00ddf070_parent;
+hkArrayBase<hkStringPtr_View2>* volatile g00ddf070_strings;
+hkMonitorStreamAnalyzer_Node_View4* volatile g00ddf070_parent;
 const char* volatile g00ddf070_name;
 int g00ddf070_v;
-S00ddf070_Node* volatile g00ddf070_out;
+hkMonitorStreamAnalyzer_Node_View4* volatile g00ddf070_out;
 void S00ddf070_Caller()
 {
     g00ddf070_out = _newNode(g00ddf070_parent, g00ddf070_name, g00ddf070_v, g00ddf070_v, g00ddf070_strings);

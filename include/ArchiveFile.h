@@ -26,14 +26,14 @@ public:
     unsigned int ReadAtOffset(char* output, unsigned int size, int offset);
     unsigned int ReadAtOffset(void* output, unsigned int size, int offset);
 
-    void FUN_00afb520();
-    void FUN_00afb5f0(int, int);
+    void ArchiveFile_Destructor();
+    void ArchiveFile_Open(int, int);
     void ArchiveFile_Seek(int byteCount, int seekFlags);
     int ArchiveFile_ReadF(void* buffer, unsigned int count);
     int ArchiveFile_ReadF(int buffer, int count);
     unsigned int ArchiveFile_Read(void* buffer, unsigned int size);
     unsigned int ArchiveFile_WriteF(void* buffer, unsigned int size);
-    void FUN_00afbfa0(int);
+    void ArchiveFile_SetEndianSwap(int);
     int ArchiveFile_ReadFromBuffer(void* buffer, unsigned int count);
 
     Archive* m_pArchive;

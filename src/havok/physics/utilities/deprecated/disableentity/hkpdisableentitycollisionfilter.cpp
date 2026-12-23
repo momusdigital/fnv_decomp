@@ -47,7 +47,7 @@ class hkpDisableEntityCollisionFilter : public CollisionFilterBaseLocal_00e467d0
     virtual ~hkpDisableEntityCollisionFilter() throw();
     virtual hkBool IsCollisionEnabled(const hkpCollidable& a, const hkpCollidable& b) const;
     virtual void EntityRemovedCallback(hkpEntity* entity);
-    hkBool removeEntity(hkpEntity* entity);
+    hkBool removeEntityFromFilter(hkpEntity* entity);
     void* DeleteInstance(unsigned char flags);
 
     hkArray<hkpEntity*> m_disabledEntities; // src: XBOX_RETAIL_PDB +0x34 (old: m_kDisabledEntities)
@@ -135,9 +135,10 @@ hkBool hkpDisableEntityCollisionFilter::IsCollisionEnabled(const hkpCollidable& 
 
 // Remove the entity by swapping in the last element; return whether it was found.
 // @fnv 0x00e46820
+// src: XBOX_RETAIL_PDB 0x82b5ce68
 // pdb: hkpDisableEntityCollisionFilter::removeEntityFromFilter | hkpDisableEntityCollisionFilter.obj | debug, call graph, medium
 // pdb params: new_entity
-hkBool hkpDisableEntityCollisionFilter::removeEntity(hkpEntity* entity)
+hkBool hkpDisableEntityCollisionFilter::removeEntityFromFilter(hkpEntity* entity)
 {
     if (!entity)
     {
@@ -166,7 +167,7 @@ void hkpDisableEntityCollisionFilter::EntityRemovedCallback(hkpEntity* entity)
 {
     if (entity)
     {
-        removeEntity(entity);
+        removeEntityFromFilter(entity);
         entity->removeEntityListener(this);
     }
 }

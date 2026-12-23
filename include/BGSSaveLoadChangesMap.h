@@ -28,6 +28,6 @@ public:
     bool RemoveAt(unsigned int formID);
     void SetAt(unsigned int formID, FormChangeRecord* changes);
     void Clear();
-    void FUN_00845c00();
+    void NiTPointerMap_Destructor_12();
     void Deallocate(void* block);
 };

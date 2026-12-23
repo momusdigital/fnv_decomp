@@ -30,11 +30,11 @@ public:
     void Run();
     unsigned int GetThreadID();
     bool TESAnimGroup_GetDecal();
-    void FUN_00aa6430(int aeStackSize, const char* apName, bool bSuspend);
-    void FUN_00aa6540(const char* apName);
-    void FUN_00aa6550(unsigned int priority);
-    void FUN_00aa6550(int priority);
-    void FUN_00aa6560(int aiPriority);
+    void BSThread_Initialize(int aeStackSize, const char* apName, bool bSuspend);
+    void BSThread_SetName(const char* apName);
+    void SetThreadProcessor(unsigned int priority);
+    void SetThreadProcessor(int priority);
+    void BSThread_SetThreadPriority(int aiPriority);
 
     BSThreadCriticalSectionPC CriticalSection;
     void* m_pThreadHandle;

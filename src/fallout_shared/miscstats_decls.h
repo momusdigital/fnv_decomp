@@ -11,7 +11,7 @@ struct MiscStatEntry
     const char* name;
     int value;
 };
-extern "C" MiscStatEntry* DAT_011c6d50[43];
+extern "C" MiscStatEntry* MiscStatManager_StatList[43]; // src: XBOX_RETAIL_PDB 0x83067448 (old: DAT_011c6d50)
 int StatsMenu_GetClassStatic();
 int Warning(const char*, ...);
 class TESForm;

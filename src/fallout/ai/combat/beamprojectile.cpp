@@ -38,26 +38,26 @@ void BeamProjectile::Projectile_SetRange(float value)
 // src: COMMUNITY 0x009abf10
 void BeamProjectile::RevertBGS_009abf10(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::RevertBGS_009c58e0(apLoadGameBuffer);
+    Projectile::Projectile_Revert(apLoadGameBuffer);
 }
 
 void BeamProjectile::LoadProjectile(BGSLoadFormBuffer* apLoadGameBuffer)
 {}
 
 // @fnv 0x009b4cf0
-// src: XBOX_PDB 0x009b4cf0
+// src: XBOX_RETAIL_PDB 0x826f5230 (was XBOX_PDB)
 // pdb: GrenadeProjectile::FinishLoadGame | GrenadeProjectile.obj | debug, object-file run extension, low
 // pdb params: apLoadGameBuffer
-void BeamProjectile::LoadGame_009b4cf0(BGSLoadFormBuffer* apLoadGameBuffer)
+void BeamProjectile::GrenadeProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     LoadProjectile(apLoadGameBuffer);
 }
 
 // @fnv 0x009bab00
-// src: COMMUNITY 0x009bab00
+// src: XBOX_RETAIL_PDB 0x826f5238 (was COMMUNITY)
 // pdb: MissileProjectile::InitLoadGame | MissileProjectile.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
-void BeamProjectile::InitLoadGame_009bab00(BGSLoadFormBuffer* apBuffer)
+void BeamProjectile::MissileProjectile_InitLoadGame(BGSLoadFormBuffer* apBuffer)
 {
     Projectile::InitLoadGame(apBuffer);
 }
@@ -82,11 +82,11 @@ void BeamProjectile::FinishLoadGame_009abef0(BGSLoadFormBuffer* apLoadGameBuffer
 }
 
 bool __cdecl NiObject_IsKindOf(NiRTTI const*, NiAVObject*);
-extern const NiRTTI g_01202680_arg1;
+extern const NiRTTI BSStripPSysData_ms_RTTI_arg1;
 extern const NiRTTI g_01202538_arg1;
-extern const NiRTTI g_01202508;
+extern const NiRTTI NiPSysCylinderEmitter_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b28 (old: g_01202508)
 extern NiPoint3 NiPoint3_ZERO;
-struct FUN_004d7d50_StandIn
+struct NiParticleSystem_View // src: XBOX_DEBUG_PDB 0x828bc648 (old: FUN_004d7d50_StandIn)
 {
     unsigned int NiParticleSystem_GetModifierCount();
     NiAVObject* GetByIndex(unsigned int i);
@@ -171,15 +171,15 @@ void BeamProjectile::ScaleBeamGeometryLength(NiAVObject* apGeometry, float afSca
         NiGeometryData* data = ((NiGeometry*)apGeometry)->GetModelData();
         if (data)
         {
-            if (NiObject_IsKindOf(&g_01202680_arg1, (NiAVObject*)data))
+            if (NiObject_IsKindOf(&BSStripPSysData_ms_RTTI_arg1, (NiAVObject*)data))
             {
                 if (NiObject_IsKindOf(&g_01202538_arg1, apGeometry))
                 {
-                    FUN_004d7d50_StandIn* node = (FUN_004d7d50_StandIn*)apGeometry;
+                    NiParticleSystem_View* node = (NiParticleSystem_View*)apGeometry;
                     for (unsigned int i = 0; i < node->NiParticleSystem_GetModifierCount(); i++)
                     {
                         NiAVObject* child = node->GetByIndex(i);
-                        if (NiObject_IsKindOf(&g_01202508, child))
+                        if (NiObject_IsKindOf(&NiPSysCylinderEmitter_ms_RTTI, child))
                         {
                             TESGrass* effect = (TESGrass*)child;
                             ((EffectSetting*)effect)->BSShaderProperty_SetDepthBias(effect->TESGrass::GetLowestAllowedSlope() * afScaleFactor);
@@ -218,11 +218,11 @@ void BeamProjectile::ScaleBeamGeometryLength(NiAVObject* apGeometry, float afSca
     }
 }
 
-struct FUN_005de0a0_shell
+struct Projectile_View13 // src: XBOX_DEBUG_PDB 0x827a0c90 (old: FUN_005de0a0_shell)
 {
     void Projectile_SetFlag(int, int);
 };
-struct FUN_009bda10_shell : FUN_005de0a0_shell
+struct Projectile_View24 : Projectile_View13 // src: XBOX_RETAIL_PDB 0x82735020 (old: FUN_009bda10_shell)
 {
     void Projectile_Initialize();
 };
@@ -238,19 +238,19 @@ struct HandleField
     operator TargetObject*();
 };
 // @fnv 0x00979280
-// src: XBOX_PDB 0x00979280
+// src: XBOX_RETAIL_PDB 0x826f53f8 (was XBOX_PDB)
 // pdb: BeamProjectile::Initialize | BeamProjectile.obj | retail, vtable slot, high
-void __thiscall BeamProjectile::Initialize_00979280()
+void __thiscall BeamProjectile::BeamProjectile_Initialize()
 {
-    ((FUN_005de0a0_shell*)this)->Projectile_SetFlag(0x10, 0);
-    ((FUN_005de0a0_shell*)this)->Projectile_SetFlag(1, 1);
-    ((FUN_005de0a0_shell*)this)->Projectile_SetFlag(2, 0);
-    ((FUN_005de0a0_shell*)this)->Projectile_SetFlag(8, 1);
-    ((FUN_005de0a0_shell*)this)->Projectile_SetFlag(0x20, 1);
-    ((FUN_005de0a0_shell*)this)->Projectile_SetFlag(0x100, 1);
-    ((FUN_005de0a0_shell*)this)->Projectile_SetFlag(0x80, 1);
-    ((FUN_005de0a0_shell*)this)->Projectile_SetFlag(0x2000, 1);
-    ((FUN_009bda10_shell*)this)->Projectile_Initialize();
+    ((Projectile_View13*)this)->Projectile_SetFlag(0x10, 0);
+    ((Projectile_View13*)this)->Projectile_SetFlag(1, 1);
+    ((Projectile_View13*)this)->Projectile_SetFlag(2, 0);
+    ((Projectile_View13*)this)->Projectile_SetFlag(8, 1);
+    ((Projectile_View13*)this)->Projectile_SetFlag(0x20, 1);
+    ((Projectile_View13*)this)->Projectile_SetFlag(0x100, 1);
+    ((Projectile_View13*)this)->Projectile_SetFlag(0x80, 1);
+    ((Projectile_View13*)this)->Projectile_SetFlag(0x2000, 1);
+    ((Projectile_View24*)this)->Projectile_Initialize();
     if (*(HandleField*)((char*)this + 0x150))
     {
         ((TargetObject*)*(HandleField*)((char*)this + 0x150))->FOHUDEffectManager_SetBlurIntensityHUD(GetFirstLightParameter());
@@ -262,7 +262,7 @@ struct Descriptor
 };
 struct Form
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct Reference
 {
@@ -572,8 +572,8 @@ struct Controller
     virtual void method289();
     virtual void Action(int);
 };
-extern Controller* DAT_011dea3c;
-extern Setting DAT_011cecdc;
+extern Controller* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern Setting iMineDisarmExperience; // src: XBOX_RETAIL_PDB 0x830176d8 (old: DAT_011cecdc)
 void FUN_004d5c60(int);
 struct BeamEffect
 {
@@ -804,7 +804,7 @@ bool BeamEffect::Projectile_DisarmPlacedExplosives(int apActionActor, bool abSil
                     Form* parent = TESObjectREFR_GetOwner();
                     if (parent)
                     {
-                        int iParentType = parent->FUN_00401170();
+                        int iParentType = parent->TESForm_GetFormType();
                         if (iParentType == 8)
                             container = parent;
                     }
@@ -813,8 +813,8 @@ bool BeamEffect::Projectile_DisarmPlacedExplosives(int apActionActor, bool abSil
                     (lifetime != 3.4028234663852886e+38 || Projectile_GetMineReactsToTarget(apActionActor, shooter, container)))
                 {
                     FUN_004d5c60(11);
-                    if (*DAT_011cecdc.Setting_Int() > 0)
-                        DAT_011dea3c->Action(*DAT_011cecdc.Setting_Int());
+                    if (*iMineDisarmExperience.Setting_Int() > 0)
+                        crt_pPlayer->Action(*iMineDisarmExperience.Setting_Int());
                 }
             }
         }
@@ -823,7 +823,7 @@ bool BeamEffect::Projectile_DisarmPlacedExplosives(int apActionActor, bool abSil
     return result;
 }
 
-struct S_00979140_Mat3
+struct NiMatrix3_View7 // src: XBOX_DEBUG_PDB 0x825e7968 (old: S_00979140_Mat3)
 {
     float unk00;
     float unk04;
@@ -834,11 +834,11 @@ struct S_00979140_Mat3
     float unk18;
     float unk1c;
     float unk20;
-    S_00979140_Mat3 FUN_004b45b0() const;
-    S_00979140_Mat3 FUN_0043f8d0(const S_00979140_Mat3& other) const;
+    NiMatrix3_View7 NiMatrix3_Inverse() const;
+    NiMatrix3_View7 NiMatrix3_OperatorMultiply(const NiMatrix3_View7& other) const;
 };
 
-struct S_00979140_UpdateData
+struct NiUpdateData_View16 // src: XBOX_DEBUG_PDB 0x824fe278 (old: S_00979140_UpdateData)
 {
     float unk00;
     unsigned char unk04;
@@ -846,7 +846,7 @@ struct S_00979140_UpdateData
     unsigned char unk06;
     unsigned char unk07;
     unsigned char unk08;
-    S_00979140_UpdateData(float time, bool a, bool b);
+    NiUpdateData_View16(float time, bool a, bool b);
 };
 
 struct S_00979140_Node
@@ -897,8 +897,8 @@ struct S_00979140_Node
     virtual void vf0ac();
     virtual void vf0b0();
     virtual void vf0b4();
-    virtual void vfb8(S_00979140_UpdateData* data);
-    const S_00979140_Mat3& NiAVObject_GetWorldRotate() const;
+    virtual void vfb8(NiUpdateData_View16* data);
+    const NiMatrix3_View7& NiAVObject_GetWorldRotate() const;
 };
 
 struct S_00979140_Holder
@@ -1050,9 +1050,9 @@ void BeamProjectile::Process3D()
         S_00979140_Node* other = ((Actor*)this)->Projectile_GetShooter() ? ((S_00979140_Holder*)((Actor*)this)->Projectile_GetShooter())->vf20c() : 0;
         if (other)
         {
-            S_00979140_UpdateData data(0.0f, false, false);
+            NiUpdateData_View16 data(0.0f, false, false);
             node2->vfb8(&data);
-            *(S_00979140_Mat3*)&m_kImpactTransform = ((S_00979140_Node*)GetNiNode())->NiAVObject_GetWorldRotate().FUN_0043f8d0(other->NiAVObject_GetWorldRotate().FUN_004b45b0());
+            *(NiMatrix3_View7*)&m_kImpactTransform = ((S_00979140_Node*)GetNiNode())->NiAVObject_GetWorldRotate().NiMatrix3_OperatorMultiply(other->NiAVObject_GetWorldRotate().NiMatrix3_Inverse());
         }
         float t2 = GetFirstLightParameter();
         if (t2 < 1.0)
@@ -1070,7 +1070,7 @@ struct FUN_00979510_sub88
 {
     unsigned char FUN_008256d0();
 };
-struct FUN_00979510_obj
+struct NiPoint3_View213 // src: XBOX_DEBUG_PDB 0x824f8e50 (old: FUN_00979510_obj)
 {
     void* SubtractIntoVector(float* out, void* x);
 };
@@ -1095,7 +1095,7 @@ unsigned char BeamProjectile::AddImpact(void* apCollidee, void* aContactPoint, v
         {
             if (((BeamHitHandler*)this)->ProcessHit(apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial))
             {
-                Projectile_SetRange(((FUN_00979510_res*)((FUN_00979510_obj*)aContactPoint)->SubtractIntoVector(&fOut, ((const BeamProjectile*)this)->GetPos()))
+                Projectile_SetRange(((FUN_00979510_res*)((NiPoint3_View213*)aContactPoint)->SubtractIntoVector(&fOut, ((const BeamProjectile*)this)->GetPos()))
                                        ->FUN_00457990());
                 return 1;
             }
@@ -1154,9 +1154,9 @@ struct Holder
     unsigned short FUN_0047d370();
 };
 
-extern char DAT_01202558;
-extern char DAT_012024e0;
-extern char DAT_01202508;
+extern char NiPSysData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b78 (old: DAT_01202558)
+extern char NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b00 (old: DAT_012024e0)
+extern char NiPSysCylinderEmitter_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83091b28 (old: DAT_01202508)
 extern BeamVertex DAT_011f426c;
 
 unsigned char __cdecl NiObject_IsKindOf(const void* typeDesc, const void* obj);
@@ -1173,15 +1173,15 @@ float BeamProjectile::FindBeamGeometryLength(NiGeometry* apGeometry)
     float best = 0.0f;
     if (actor != 0)
     {
-        if (NiObject_IsKindOf(&DAT_01202558, actor))
+        if (NiObject_IsKindOf(&NiPSysData_ms_RTTI, actor))
         {
-            if (NiObject_IsKindOf(&DAT_012024e0, apGeometry))
+            if (NiObject_IsKindOf(&NiParticleSystem_ms_RTTI, apGeometry))
             {
-                FUN_004d7d50_StandIn* owner = (FUN_004d7d50_StandIn*)apGeometry;
+                NiParticleSystem_View* owner = (NiParticleSystem_View*)apGeometry;
                 for (unsigned int i = 0; best == 0.0f && i < owner->NiParticleSystem_GetModifierCount(); ++i)
                 {
                     NiAVObject* item = owner->GetByIndex(i);
-                    if (NiObject_IsKindOf(&DAT_01202508, item))
+                    if (NiObject_IsKindOf(&NiPSysCylinderEmitter_ms_RTTI_View, item))
                     {
                         TESGrass* p = (TESGrass*)item;
                         best = p->TESGrass::GetLowestAllowedSlope();
@@ -1231,33 +1231,33 @@ done:
     return best;
 }
 
-struct S_00979a70_Vec3
+struct NiPoint3_View248 // src: XBOX_DEBUG_PDB 0x824f7cc0 (old: S_00979a70_Vec3)
 {
     float x, y, z;
     void ScaleComponents(float s);
 };
 
-struct S_00979a70_Obj;
+struct NiAVObject_View17;
 
-struct S_00979a70_Group
+struct NiNode_View21 // src: XBOX_DEBUG_PDB 0x824fb838 (old: S_00979a70_Group)
 {
-    unsigned int FUN_0043b480();
-    S_00979a70_Obj* FUN_0043b4a0(unsigned int i);
+    unsigned int NiNode_GetArrayCount();
+    NiAVObject_View17* NiNode_GetAt(unsigned int i);
 };
 
-struct S_00979a70_Obj
+struct NiAVObject_View17 // src: XBOX_DEBUG_PDB 0x825022d8 (old: S_00979a70_Obj)
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual S_00979a70_Group* v3();
-    S_00979a70_Vec3* GetTranslate_0043c490();
-    void NiAVObject_SetTranslate(S_00979a70_Vec3* v);
+    virtual NiNode_View21* v3();
+    NiPoint3_View248* GetTranslate_0043c490();
+    void NiAVObject_SetTranslate(NiPoint3_View248* v);
 };
 
-extern int DAT_011f4acc;
+extern int NiGeometry_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106140 (old: DAT_011f4acc)
 extern const double DAT_01012060;
-bool __cdecl NiObject_IsKindOf(const void* rtti, S_00979a70_Obj* obj);
+bool __cdecl NiObject_IsKindOf(const void* rtti, NiAVObject_View17* obj);
 
 
 // Scales node's vector by a/b when b exceeds DAT_01012060, then scales the node or recurses into its children.
@@ -1272,13 +1272,13 @@ void BeamProjectile::ScaleNode(NiAVObject* node, float fScale, float fDivisor)
         if (fDivisor > DAT_01012060)
         {
             float s = fScale / fDivisor;
-            S_00979a70_Vec3 v = *((S_00979a70_Obj*)node)->GetTranslate_0043c490();
+            NiPoint3_View248 v = *((NiAVObject_View17*)node)->GetTranslate_0043c490();
             v.ScaleComponents(s);
-            ((S_00979a70_Obj*)node)->NiAVObject_SetTranslate(&v);
+            ((NiAVObject_View17*)node)->NiAVObject_SetTranslate(&v);
         }
-        if (NiObject_IsKindOf(&DAT_011f4acc, (S_00979a70_Obj*)node))
+        if (NiObject_IsKindOf(&NiGeometry_ms_RTTI, (NiAVObject_View17*)node))
         {
-            S_00979a70_Obj* p = (S_00979a70_Obj*)node;
+            NiAVObject_View17* p = (NiAVObject_View17*)node;
             float den = (fDivisor > DAT_01012060) ? fDivisor : FindBeamGeometryLength((NiAVObject*)p);
             if (den != DAT_01012060)
             {
@@ -1288,12 +1288,12 @@ void BeamProjectile::ScaleNode(NiAVObject* node, float fScale, float fDivisor)
         }
         else
         {
-            S_00979a70_Group* n = ((S_00979a70_Obj*)node)->v3();
+            NiNode_View21* n = ((NiAVObject_View17*)node)->v3();
             if (n)
             {
-                for (unsigned int i = 0; i < n->FUN_0043b480(); i++)
+                for (unsigned int i = 0; i < n->NiNode_GetArrayCount(); i++)
                 {
-                    S_00979a70_Obj* child = n->FUN_0043b4a0(i);
+                    NiAVObject_View17* child = n->NiNode_GetAt(i);
                     ScaleNode((NiAVObject*)child, fScale, fDivisor);
                 }
             }
@@ -1319,9 +1319,9 @@ struct S9b8b10_Manager
     void VATS_SetFirstProjectile(int);
     void SetValue(int);
 };
-extern S9b8b10_Manager DAT_011f2250;
+extern S9b8b10_Manager pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 
-struct FUN_009b8b10_cls
+struct MissileProjectile_View // src: XBOX_RETAIL_PDB 0x8272ab08 (old: FUN_009b8b10_cls)
 {
     unsigned char unk00[0x88];
     S9b8b10_Sub88 m_k88;
@@ -1347,7 +1347,7 @@ struct FUN_009b8b10_cls
 // src: XBOX_PDB 0x009b8b10
 // pdb: MissileProjectile::ProcessImpacts | MissileProjectile.obj | retail, upstream name already matches, high
 // pdb locals: bprocessed, tempAutoEvent, bcontinueProcess, fminDistance
-bool FUN_009b8b10_cls::MissileProjectile_ProcessImpacts()
+bool MissileProjectile_View::MissileProjectile_ProcessImpacts()
 {
     bool bResult = false;
     if (!m_b90 && !m_k88.FUN_008256d0())
@@ -1363,10 +1363,10 @@ bool FUN_009b8b10_cls::MissileProjectile_ProcessImpacts()
     }
     if (bResult)
     {
-        if (DAT_011f2250.FUN_00441110() == this)
-            DAT_011f2250.VATS_SetFirstProjectile(0);
-        if (DAT_011f2250.BGSSaveFormBuffer_GetForm() == this)
-            DAT_011f2250.SetValue(0);
+        if (pVATS.FUN_00441110() == this)
+            pVATS.VATS_SetFirstProjectile(0);
+        if (pVATS.BGSSaveFormBuffer_GetForm() == this)
+            pVATS.SetValue(0);
         switch (m_i150)
         {
         case 1:

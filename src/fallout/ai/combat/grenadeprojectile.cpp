@@ -56,12 +56,12 @@ void GrenadeProjectile::ReportHavokDeactivation()
 }
 
 // @fnv 0x009b4d10
-// src: COMMUNITY 0x009b4d10
+// src: XBOX_RETAIL_PDB 0x82724788 (was COMMUNITY)
 // pdb: GrenadeProjectile::Revert | GrenadeProjectile.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void __thiscall GrenadeProjectile::RevertBGS_009b4d10(BGSLoadFormBuffer* apLoadGameBuffer)
+void __thiscall GrenadeProjectile::GrenadeProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::RevertBGS_009c58e0(apLoadGameBuffer);
+    Projectile::Projectile_Revert(apLoadGameBuffer);
     bFlag150 = 0;
 }
 
@@ -102,7 +102,7 @@ void GrenadeProjectile::DispatchReferenceSourceFiles(ObjHelper* pObjHelper, void
 // pdb: GrenadeProjectile::Process3D | GrenadeProjectile.obj | retail, vtable slot, high
 void GrenadeProjectile::SetLightEnabled()
 {
-    TESObjectREFR_SetLight_005726e0(GetNiNode(), !Projectile_IsFlagSet(0x200));
+    TESObjectREFR_SetLight_2(GetNiNode(), !Projectile_IsFlagSet(0x200));
 }
 
 // Constructs the base object, clears bFlag150, and sets the form type to 0x3e.
@@ -119,9 +119,9 @@ GrenadeProjectile::GrenadeProjectile(void* a1, void* a2, void* a3, NiPoint3 aPoi
 struct hkVector4;
 // The shared header does not declare the game's out-of-line scene-object accessor.
 NiAVObject* __fastcall GetCollisionSceneObject(bhkCollisionObject*);
-struct FUN_00624020_Class
+struct hkpCdBody_View // src: XBOX_DEBUG_PDB 0x8280ede8 (old: FUN_00624020_Class)
 {
-    FUN_00624020_Class* GetLastNode();
+    hkpCdBody_View* GetLastNode();
 };
 struct GPCdBody
 {
@@ -131,8 +131,8 @@ void* __cdecl hkpGetRigidBody(const void*);
 NiPoint3& __cdecl SetNiPoint3FromHkVector4(NiPoint3&, const hkVector4&);
 struct GPContact
 {
-    FUN_00624020_Class* pBodyA;
-    FUN_00624020_Class* pBodyB;
+    hkpCdBody_View* pBodyA;
+    hkpCdBody_View* pBodyB;
     int pad08, pad0c;
     GPCdBody* pPoint;
     int pad14, pad18, pad1c;
@@ -339,7 +339,7 @@ void GrenadeProjectile::InitProjectileFlags()
     }
 
     SetProjFlag(0x2000,
-                (GetProjectileBase()->GetHasExplosion() && !GetProjectileBase()->FUN_00975300() && !GetProjectileBase()->GetHasExplosionDetonates_005de080()) ? true : false);
+                (GetProjectileBase()->GetHasExplosion() && !GetProjectileBase()->BGSProjectile_GetHasExplosionAltTrigger() && !GetProjectileBase()->BGSProjectile_GetHasExplosionDetonates()) ? true : false);
     SetProjFlag(0x8000, true);
     SetProjFlag(0x40000, true);
     FinishSetup();
@@ -890,16 +890,16 @@ struct EventStatus
 
     bool GetHasExplosion();
 
-    bool FUN_00975300();
+    bool BGSProjectile_GetHasExplosionAltTrigger();
 
-    bool GetHasExplosionDetonates_005de080();
+    bool BGSProjectile_GetHasExplosionDetonates();
 };
 
-extern Ref* DAT_011dea3c;
+extern Ref* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
-extern Ref* DAT_011f21e8;
+extern Ref* pStranger; // src: XBOX_RETAIL_PDB 0x8308ac1c (old: DAT_011f21e8)
 
-extern Ref* DAT_011f21ec;
+extern Ref* pMissFortune; // src: XBOX_RETAIL_PDB 0x8308ac20 (old: DAT_011f21ec)
 
 extern float DAT_0102918c;
 
@@ -909,7 +909,7 @@ struct TargetSettings
 {
     bool VATS_IsInVats();
 };
-extern TargetSettings DAT_011f2250;
+extern TargetSettings pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 
 extern void __cdecl FalloutAudio_MysteriousStrangerKillsTarget();
 
@@ -920,9 +920,9 @@ struct FormID
     Ref* TESDataHandler_GetWorldSpaceList();
 };
 
-extern LoadedProjectile* __cdecl FUN_009b4d90();
+extern LoadedProjectile* __cdecl HitData_Constructor();
 
-extern void __cdecl InitFromObjects(Ref*, int, Ref*, int, Ref*);
+extern void __cdecl HitData_InitializeHitData_5(Ref*, int, Ref*, int, Ref*);
 
 struct ImpactProjectile : Ref
 {
@@ -1007,7 +1007,7 @@ struct ImpactProjectile : Ref
 
     EventStatus* FUN_004181e0();
 
-    void NotifyActorIfEligible(Ref*, int);
+    void Projectile_CombatHit(Ref*, int);
 
     void ApplyImpact(Ref*, const NiPoint3*, const NiPoint3*, Ref*, int);
 
@@ -1055,7 +1055,7 @@ bool ImpactProjectile::ProcessHits()
 
                     inverse = !aTarget->CheckFlag(0);
 
-                    NotifyActorIfEligible(aTarget, 0);
+                    Projectile_CombatHit(aTarget, 0);
                 }
                 else
                 {
@@ -1070,7 +1070,7 @@ bool ImpactProjectile::ProcessHits()
 
                     float jump = 0.0f;
 
-                    if (attacker && attacker->IsValidTarget() && DAT_011f2250.VATS_IsInVats() && Sky_GetMode())
+                    if (attacker && attacker->IsValidTarget() && pVATS.VATS_IsInVats() && Sky_GetMode())
 
                         jump = (float)Sky_GetMode()->GetShortAtOffset1C0();
 
@@ -1082,7 +1082,7 @@ bool ImpactProjectile::ProcessHits()
                         Ref* actor = aTarget;
                         ContactHelper helper(new LoadedProjectile());
 
-                        InitFromObjects(helper.Modelloader_GetReferencedThis(), 0, actor, 0, this);
+                        HitData_InitializeHitData_5(helper.Modelloader_GetReferencedThis(), 0, actor, 0, this);
 
                         inverse = !actor->CheckFlag(0);
 
@@ -1094,9 +1094,9 @@ bool ImpactProjectile::ProcessHits()
                         hit->reference->ApplyTime(delay, 0);
                     }
 
-                    if (aTarget->FUN_00477ba0() && Projectile_GetShooter() == DAT_011dea3c)
+                    if (aTarget->FUN_00477ba0() && Projectile_GetShooter() == crt_pPlayer)
 
-                        DAT_011dea3c->SetEffectValue(10, DAT_0102918c, 0);
+                        crt_pPlayer->SetEffectValue(10, DAT_0102918c, 0);
                 }
 
                 if (oldState != aTarget->TESObjectREFR_Get3D())
@@ -1106,17 +1106,17 @@ bool ImpactProjectile::ProcessHits()
             if (!aTarget || !(aTarget->FUN_0044ddc0() & 0x20))
             {
 
-                if (!FUN_004181e0()->GetHasExplosion() || FUN_004181e0()->FUN_00975300() || FUN_004181e0()->GetHasExplosionDetonates_005de080())
+                if (!FUN_004181e0()->GetHasExplosion() || FUN_004181e0()->BGSProjectile_GetHasExplosionAltTrigger() || FUN_004181e0()->BGSProjectile_GetHasExplosionDetonates())
                 {
 
                     if (!aChanged)
                     {
 
-                        if (DAT_011f21e8 && DAT_011f21e8 == Projectile_GetShooter() && aTarget && aTarget->IsActor())
+                        if (pStranger && pStranger == Projectile_GetShooter() && aTarget && aTarget->IsActor())
 
                             FalloutAudio_MysteriousStrangerKillsTarget();
 
-                        if (DAT_011f21ec && DAT_011f21ec == Projectile_GetShooter() && aTarget && aTarget->IsActor() &&
+                        if (pMissFortune && pMissFortune == Projectile_GetShooter() && aTarget && aTarget->IsActor() &&
                             aTarget->CheckFlag(0) && inverse)
 
                             FalloutAudio_MysteriousStrangerKillsTarget();

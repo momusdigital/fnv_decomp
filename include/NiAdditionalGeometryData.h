@@ -30,7 +30,7 @@ class NiAdditionalGeometryData : public NiObject
     bool __thiscall NiAdditionalGeometryData_IsEqual(const NiAdditionalGeometryData*);
     bool NiAdditionalGeometryData_GetDataStream(unsigned int uiStreamIndex, char** pucData, void** uiType, unsigned short* usCount,
                       int* uiTotalSize, int* uiUnitSize, int* uiStride);
-    void* FUN_00537cb0(unsigned int flags);
+    void* NiAdditionalGeometryData_ScalarDeletingDestructor(unsigned int flags);
 
     unsigned char unk08[0x24];
     unsigned int m_uiShaderDeclarationIndex;

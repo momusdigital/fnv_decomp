@@ -98,12 +98,12 @@ class RefractionImageSpaceEffect : public ImageSpaceEffect
     virtual ~RefractionImageSpaceEffect();
     ImageSpaceTexture m_kRefractionTexture;
     void Setup(ImageSpaceManager* manager, RefractionEffectParamLocalForm* param);
-    BSRenderedTexture* GetRefractionTexture(bool create);
+    BSRenderedTexture* ImageSpaceEffectRefraction_GetNormalsTexture(bool create);
 };
 
 #include "../../include/ImageSpaceManager.h"
 
-extern BSTextureManager* DAT_011f91a8;
+extern BSTextureManager* BSShaderManager_pTextureManager; // src: XBOX_RETAIL_PDB 0x83091f68 (old: DAT_011f91a8)
 extern int DAT_011bf400;
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds

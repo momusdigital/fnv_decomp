@@ -5,14 +5,14 @@
 #include "../../include/CIdvCamera.h"
 
 // @fnv 0x00b402d0
-// src: GUESS 0x00b402d0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82845500
 // pdb: CBillboardLeaf::operator= | BillboardLeaf.obj | debug, object-file gap fill, medium
 // pdb params: cRight
-CIdvCamera& CIdvCameraClone::UpdateState_00b402d0(CIdvCamera const& src)
+CIdvCamera& CIdvCameraClone::CBillboardLeaf_OperatorAssign(CIdvCamera const& src)
 {
     if (&src != this)
     {
-        CIdvCamera::AssignFields_00b3f0c0(src);
+        CIdvCamera::OperatorAssign(src);
         unk10 = static_cast<const CIdvCameraClone&>(src).unk10;
         unk14 = static_cast<const CIdvCameraClone&>(src).unk14;
         unk18 = static_cast<const CIdvCameraClone&>(src).unk18;
@@ -63,7 +63,7 @@ void* operator new(unsigned int);
 CIdvCamera& CIdvCameraClone::CloneCamera()
 {
     CIdvCameraClone* p = new CIdvCameraClone;
-    p->UpdateState_00b402d0(*this);
+    p->CBillboardLeaf_OperatorAssign(*this);
     return *p;
 }
 
@@ -91,29 +91,29 @@ char FUN_00b40800_t::GetNextChar()
     return *(char*)(p[3] + idx);
 }
 
-extern int DAT_010a58fc;
+extern int CBillboardLeaf_vftable; // src: EXE 0x010a58fc (old: DAT_010a58fc)
 
 // The shared camera header does not yet declare this parameterized initializer.
 // Keep its declarations here while using the shared camera layout.
 struct CIdvCameraInitializer : CIdvCameraClone
 {
-    void FUN_00b3f030();
-    CIdvCameraInitializer* __thiscall UpdateState_00b40070(NiPoint3* position, unsigned char value18, unsigned char value10,
+    void CIdvCamera_Constructor();
+    CIdvCameraInitializer* __thiscall CBillboardLeaf_Constructor(NiPoint3* position, unsigned char value18, unsigned char value10,
                                                 float value, int result);
 };
 
-// Calls FUN_00b3f030, sets unk00 to &DAT_010a58fc, stores value10, value18, value and result, zeroes three points, and copies position into unk04.
+// Calls CIdvCamera_Constructor, sets unk00 to &CBillboardLeaf_vftable, stores value10, value18, value and result, zeroes three points, and copies position into unk04.
 // @fnv 0x00b40070
-// src: GUESS 0x00b40070 (confidence: low)
-CIdvCameraInitializer* __thiscall CIdvCameraInitializer::UpdateState_00b40070(NiPoint3* position, unsigned char value18,
+// src: XBOX_RETAIL_PDB 0x828453c8
+CIdvCameraInitializer* __thiscall CIdvCameraInitializer::CBillboardLeaf_Constructor(NiPoint3* position, unsigned char value18,
                                                                 unsigned char value10, float value, int result)
 {
     NiPoint3* firstPointA;
     NiPoint3* thirdPointA;
     NiPoint3* secondPointA;
 
-    this->FUN_00b3f030();
-    *(void**)this = &DAT_010a58fc;
+    this->CIdvCamera_Constructor();
+    *(void**)this = &CBillboardLeaf_vftable;
     this->unk10 = value10;
     this->unk14 = -1;
     this->unk18 = value18;
@@ -142,18 +142,19 @@ CIdvCameraInitializer* __thiscall CIdvCameraInitializer::UpdateState_00b40070(Ni
 }
 
 extern float DAT_01016248;
-struct FUN_00b40850
+struct SIdvWindInfo // src: XBOX_RETAIL_PDB 0x82846270 (old: FUN_00b40850)
 {
     float unk00;
     float unk04;
     float unk08;
     float unk0C[3];
     float unk18;
-    FUN_00b40850();
+    SIdvWindInfo();
 };
 // Initialises the object's fields: unk00 and unk04 to DAT_01016248, unk08, unk0C's x/y/z and unk18 to 0.0f.
 // @fnv 0x00b40850
-FUN_00b40850::FUN_00b40850()
+// src: XBOX_RETAIL_PDB 0x82846270
+SIdvWindInfo::SIdvWindInfo()
 {
     unk00 = DAT_01016248;
     unk04 = DAT_01016248;
@@ -169,7 +170,7 @@ extern float DAT_0107d9a0;
 extern float DAT_01016410;
 extern float DAT_0101b268;
 
-class FUN_00b40a60_cls
+class SIdvTreeInfo // src: XBOX_DEBUG_PDB 0x8309f290 (old: FUN_00b40a60_cls)
 {
   public:
     unsigned int m_00;
@@ -187,7 +188,7 @@ class FUN_00b40a60_cls
     unsigned int m_30;
 
     void InitBase(int a, int b);
-    FUN_00b40a60_cls* InitializeFields_00b40a60();
+    SIdvTreeInfo* SIdvTreeInfo_Constructor();
 };
 
 struct FUN_00b40a60_loc
@@ -200,9 +201,9 @@ struct FUN_00b40a60_loc
 };
 
 // @fnv 0x00b40a60
-// src: GUESS 0x00b40a60 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8309f290
 // pdb: SIdvTreeInfo::SIdvTreeInfo | TreeInfo.obj | debug, call graph, low
-FUN_00b40a60_cls* FUN_00b40a60_cls::InitializeFields_00b40a60()
+SIdvTreeInfo* SIdvTreeInfo::SIdvTreeInfo_Constructor()
 {
     unsigned int pad;
     unsigned char* pFlag;
@@ -349,7 +350,7 @@ struct FnvScratch
 };
 
 // The allocator the original calls with (count, 0); it hands out count * 8 bytes.
-void* Runtime_UpdateState_00b42df0(unsigned int count, void* allocator);
+void* std__Allocate_17(unsigned int count, void* allocator);
 
 // The out-of-range reporter the original calls when the count is too large.
 void BxLengthError_Thunk();
@@ -376,7 +377,7 @@ bool FnvCamera::ReserveEntries(unsigned int count)
         }
         else
         {
-            unk0c = Runtime_UpdateState_00b42df0(count, 0);
+            unk0c = std__Allocate_17(count, 0);
             unk10 = unk0c;
             unk14 = (char*)unk0c + count * 8;
         }
@@ -390,12 +391,12 @@ struct FUN_00b42be0_cls
     unsigned int m_04;
     unsigned int m_08;
 
-    FUN_00b42be0_cls* InitializeFields_00b42be0(FUN_00b42be0_cls* src);
+    FUN_00b42be0_cls* std__Vb_reference_Constructor(FUN_00b42be0_cls* src);
 };
 
 // @fnv 0x00b42be0
-// src: GUESS 0x00b42be0 (confidence: low)
-FUN_00b42be0_cls* FUN_00b42be0_cls::InitializeFields_00b42be0(FUN_00b42be0_cls* src)
+// src: GUESS 0x00b42be0 (confidence: medium)
+FUN_00b42be0_cls* FUN_00b42be0_cls::std__Vb_reference_Constructor(FUN_00b42be0_cls* src)
 {
     unsigned int* x8;
     unsigned int* y;
@@ -444,7 +445,7 @@ int FUN_00b420a0_cls::CompareAndGetDelta(FUN_00b42980 const& arg)
 
 void* operator new(unsigned int);
 
-extern char DAT_010176f8[];
+extern char std_bad_alloc_vftable[]; // src: EXE 0x010176f8 (old: DAT_010176f8)
 extern char DAT_01140ef8[];
 
 struct FnvThrowObj
@@ -457,8 +458,8 @@ struct FnvThrowObj
 };
 
 // @fnv 0x00b42df0
-// src: GUESS 0x00b42df0 (confidence: low)
-void* __cdecl Runtime_UpdateState_00b42df0(unsigned int count, void* allocator)
+// src: GUESS 0x00b42df0 (confidence: high)
+void* __cdecl std__Allocate_17(unsigned int count, void* allocator)
 {
     if (count <= 0)
     {
@@ -469,7 +470,7 @@ void* __cdecl Runtime_UpdateState_00b42df0(unsigned int count, void* allocator)
         int value = 0;
         FnvThrowObj kObj;
         kObj.FUN_00ec78f1(&value);
-        kObj.vptr = DAT_010176f8;
+        kObj.vptr = std_bad_alloc_vftable;
         _CxxThrowException(&kObj, (_ThrowInfo*)DAT_01140ef8);
     }
     return operator new(count << 3);
@@ -485,7 +486,7 @@ struct S_00b41ae0_Bits
     unsigned int unk04;
     unsigned int unk08;
 
-    unsigned int* EvaluateValue_00b420f0();
+    unsigned int* std__Vb_reference__Getptr();
     S_00b41ae0_Bits* SetBit(bool bSet);
 };
 
@@ -496,11 +497,11 @@ S_00b41ae0_Bits* S_00b41ae0_Bits::SetBit(bool bSet)
     S_00b41ae0_Pad pad;
     if (bSet)
     {
-        *EvaluateValue_00b420f0() |= (1u << unk08);
+        *std__Vb_reference__Getptr() |= (1u << unk08);
     }
     else
     {
-        *EvaluateValue_00b420f0() &= ~(1u << unk08);
+        *std__Vb_reference__Getptr() &= ~(1u << unk08);
     }
     return this;
 }
@@ -546,12 +547,12 @@ const char* Gen::GetConstantString()
 namespace fnv_00b43d80 {
 struct Gen
 {
-    const char* ComputeValue_00b43d80();
+    const char* Normal_Name();
 };
 
 // @fnv 0x00b43d80
-// src: GUESS 0x00b43d80 (confidence: low)
-const char* Gen::ComputeValue_00b43d80()
+// src: XBOX_RETAIL_PDB 0x828476e8 (confidence: medium)
+const char* Gen::Normal_Name()
 {
     return "Normal";
 }
@@ -574,12 +575,12 @@ const char* Gen::GetConstantString()
 namespace fnv_00b43da0 {
 struct Gen
 {
-    const char* ComputeValue_00b43da0();
+    const char* SymGen_Name();
 };
 
 // @fnv 0x00b43da0
-// src: GUESS 0x00b43da0 (confidence: low)
-const char* Gen::ComputeValue_00b43da0()
+// src: XBOX_DEBUG_PDB 0x830a59f0 (confidence: medium)
+const char* Gen::SymGen_Name()
 {
     return "SymGen";
 }

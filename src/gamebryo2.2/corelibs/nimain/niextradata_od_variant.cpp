@@ -10,36 +10,37 @@
 
 #include "niextradata_packet.h"
 
-extern "C" void* __fastcall NiRTTI_UpdateState_00c6b910(void*);
-extern void* DAT_0103046c;
+extern "C" void* __fastcall bhkNiCollisionObject_Constructor(void*);
+extern void* bhkCollisionObject_vftable; // src: EXE 0x0103046c (old: DAT_0103046c)
 
-struct FUN_0066b640
+struct bhkNiCollisionObject_View2 // src: XBOX_RETAIL_PDB 0x82944678 (old: FUN_0066b640)
 {
     void* m_vft;
-    FUN_0066b640();
+    bhkNiCollisionObject_View2();
 };
 
 // @fnv 0x0066b640
 // pdb: bhkCollisionObject::bhkCollisionObject | BSTreeNode.obj | debug, object-file gap fill, medium
-FUN_0066b640::FUN_0066b640()
+bhkNiCollisionObject_View2::bhkNiCollisionObject_View2()
 {
-    NiRTTI_UpdateState_00c6b910(this);
-    m_vft = &DAT_0103046c;
+    bhkNiCollisionObject_Constructor(this);
+    m_vft = &bhkCollisionObject_vftable;
 }
 
-class FUN_00539f50 : public NiExtraData
+class NiBinaryExtraData_View : public NiExtraData // src: EXE 0x0102e394 (old: FUN_00539f50)
 {
   public:
     void Init(int iA, int iB);
 
-    FUN_00539f50(int iA, int iB);
-    virtual ~FUN_00539f50();
+    NiBinaryExtraData_View(int iA, int iB);
+    virtual ~NiBinaryExtraData_View();
 };
 
 // @fnv 0x00539f50
+// src: XBOX_RETAIL_PDB 0x82356098
 // pdb: NiBinaryExtraData::NiBinaryExtraData | TESLand.obj | retail, call graph, medium
 // pdb params: uiSize, pcBinaryData
-FUN_00539f50::FUN_00539f50(int iA, int iB)
+NiBinaryExtraData_View::NiBinaryExtraData_View(int iA, int iB)
 {
     Init(iA, iB);
 }

@@ -16,14 +16,14 @@ public:
     virtual void Start();
     virtual void Finish();
 
-    unsigned short __thiscall GetSaveSize_0080df90(Actor* apActor);
+    unsigned short __thiscall FrenzyEffect_GetSaveSize(Actor* apActor);
     void* __thiscall ConstructFrenzyEffect(void* a, void* b, void* c);
-    FrenzyEffect* Copy_0080dbf0();
-    void __thiscall SaveGame_0080dfd0(Actor* apActor);
-    void LoadGame_0080e000(Actor* apActor);
-    bool CheckTarget_0080dca0(MagicTarget* apTarget);
-    void Start_0080dd30();
-    void Finish_0080ddd0();
+    FrenzyEffect* FrenzyEffect_Copy();
+    void __thiscall FrenzyEffect_SaveGame(Actor* apActor);
+    void FrenzyEffect_LoadGame(Actor* apActor);
+    bool CheckTarget(MagicTarget* apTarget);
+    void FrenzyEffect_Start();
+    void FrenzyEffect_Finish();
 
     unsigned char bStartedInCombat; // src: XBOX_RETAIL_PDB +0x4c (old: exhausted)
 };

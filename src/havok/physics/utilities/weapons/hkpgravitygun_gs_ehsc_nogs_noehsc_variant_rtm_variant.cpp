@@ -43,7 +43,7 @@ inline hkSimdReal::hkSimdReal(float f)
 }
 
 // src: XBOX_PDB 0x00c7f640
-inline __declspec(noinline) void hkVector4::setTransformedPos_00c7f640(const hkTransform& t, const hkVector4& in)
+inline __declspec(noinline) void hkVector4::hkVector4_setTransformedPos(const hkTransform& t, const hkVector4& in)
 {
     __m128 v = *(__m128*)&in;
     __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), t.m_row1);
@@ -104,13 +104,13 @@ void hkpGravityGun::gravityGunPush(int viewTransform, int characterBody, int wor
     }
     else
     {
-        hkpRigidBody* body = FindVisibleRigidBodyToGrab(viewTransform, characterBody, world);
+        hkpRigidBody* body = pickBody(viewTransform, characterBody, world);
         if (body)
         {
             __m128 dir = *(const __m128*)viewTransform;
             v.q = dir;
             v.q = _mm_mul_ps(bcastE45(m_impulseAppliedWhenObjectNotPicked), v.q);
-            body->activate_00c9c1d0();
+            body->hkpEntity_activate();
             body->m_motion.SetCollisionShape(*(const hkVector4*)&v);
         }
     }
@@ -131,7 +131,7 @@ __declspec(noinline) void hkpGravityGun::gravityGunStep(float timeStep, const hk
         hkVector4 localPos;
         localPos.setAddMul4(m_capturedObjectPosition, m_capturedObjectsOffset, hkSimdReal((float)i));
         hkVector4 targetPos;
-        targetPos.setTransformedPos_00c7f640(viewTransform, localPos);
+        targetPos.hkVector4_setTransformedPos(viewTransform, localPos);
         hkpRigidBody* rb = (hkpRigidBody*)m_grabbedBodies.m_data[i];
         hkVector4 newLinearVelocity = (const hkVector4&)rb->m_motion.m_kTranslationalVelocity;
         newLinearVelocity.setInterpolate4(rb->m_motion.m_kTranslationalVelocity,
@@ -141,7 +141,7 @@ __declspec(noinline) void hkpGravityGun::gravityGunStep(float timeStep, const hk
         *(__m128*)&newLinearVelocity = _mm_add_ps(_mm_mul_ps(deltaPos, invDTimeVec), *(__m128*)&newLinearVelocity);
         if (!newLinearVelocity.equals4(rb->m_motion.m_kTranslationalVelocity, 0.001f))
         {
-            rb->activate_00c9c1d0();
+            rb->hkpEntity_activate();
             rb->m_motion.SetTranslationalVelocity(newLinearVelocity);
         }
         const float minSq = 1.0f;
@@ -152,7 +152,7 @@ __declspec(noinline) void hkpGravityGun::gravityGunStep(float timeStep, const hk
         {
             if (!newAngularVelocity.equals4(rb->m_motion.m_kAngularVelocity, 0.001f))
             {
-                rb->activate_00c9c1d0();
+                rb->hkpEntity_activate();
                 rb->m_motion.SetRotationalVelocity(newAngularVelocity);
             }
         }

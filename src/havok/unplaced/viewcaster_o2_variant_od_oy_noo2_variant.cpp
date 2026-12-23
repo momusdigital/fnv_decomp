@@ -861,7 +861,7 @@ TESObjectREFR* ViewCaster::FindActivateREFR(const NiPoint3* aOrigin, const NiPoi
                     NiAVObject* pkRoot = reinterpret_cast<NiAVObject*>(pkRef->GetNiNode());
                     while (!bHidden && pkWalk && pkWalk != pkRoot)
                     {
-                        bHidden |= pkWalk->GetAppCulled_00456610();
+                        bHidden |= pkWalk->NiAVObject_GetAppCulled();
                         pkWalk = reinterpret_cast<NiAVObject*>(pkWalk->GetParent());
                     }
                     if (bHidden)
@@ -926,7 +926,7 @@ TESObjectREFR* ViewCaster::FindActivateREFR(const NiPoint3* aOrigin, const NiPoi
                         if (pkRef->IsActor())
                         {
                             Process631* pkProcess = reinterpret_cast<Process631*>(static_cast<Actor*>(pkRef)->GetProcess());
-                            Controller631* pkController = reinterpret_cast<Controller631*>(static_cast<Actor*>(pkRef)->FUN_009306d0());
+                            Controller631* pkController = reinterpret_cast<Controller631*>(static_cast<Actor*>(pkRef)->MobileObject_GetCharController_2());
                             if (pkProcess && pkController && pkController->GetMode() == 1)
                             {
                                 int iState = pkProcess->GetState();
@@ -952,7 +952,7 @@ TESObjectREFR* ViewCaster::FindActivateREFR(const NiPoint3* aOrigin, const NiPoi
                         kIntersectionOffset.setSub4(kHit.GetPosition(), kFrom);
                         hkVector4 kWorldPosition;
                         kWorldPosition.setSub4(kTo, kFrom);
-                        kWorldPosition.normalize3_0062aea0();
+                        kWorldPosition.hkVector4_normalize3();
                         kWorldPosition.hkVector4_mul4(kWorldPosition.dot3(kIntersectionOffset));
                         hkVector4 kPerp;
                         kPerp.setSub4(kIntersectionOffset, kWorldPosition);

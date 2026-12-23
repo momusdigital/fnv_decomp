@@ -86,10 +86,11 @@ void NiSortAdjustNode::SetArraySize(unsigned int aSize)
 
 // Looks up aiNavMeshID in the map at offset 8 and returns whether GetAt found an entry.
 // @fnv 0x006e2050
+// src: XBOX_RETAIL_PDB 0x824c82e0
 // pdb: PathingLOSMap::IsNavMeshInMap | PathingLOSMap.obj | debug, object-file run extension, low
 // pdb params: aiNavMeshID
 // pdb locals: idummy
-bool PathingLOSMap::HasNavMeshEntry(unsigned int aiNavMeshID)
+bool PathingLOSMap::PathingLOSMap_IsNavMeshInMap(unsigned int aiNavMeshID)
 {
     unsigned int idummy;
     return NavMeshToOffsetMap.GetAt(aiNavMeshID, idummy);
@@ -205,7 +206,7 @@ bool PathingLOSMap::BuildNavMeshMap(NavMeshCollection* pNavMeshArray)
     iTotalTriangleCount = 0;
     for (i = 0; i < pNavMeshArray->FUN_0044ddc0(); i++)
     {
-        NavMeshToOffsetMap.SetAt(pNavMeshArray->FUN_00877a30(i).Modelloader_GetReferencedThis()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), iTotalTriangleCount);
+        NavMeshToOffsetMap.SetAt(pNavMeshArray->FUN_00877a30(i).Modelloader_GetReferencedThis()->TESForm_GetFormID(), iTotalTriangleCount);
         iTotalTriangleCount += pNavMeshArray->FUN_00877a30(i).Modelloader_GetReferencedThis()->NavMesh_GetTriangleCount();
         NavMeshes.AppendValue(pNavMeshArray->FUN_00877a30(i));
     }
@@ -224,7 +225,7 @@ bool PathingLOSMap::BuildNavMeshMap(NavMeshCollection* pNavMeshArray)
 struct SeqEntry
 {
     SeqEntry* Modelloader_GetReferencedThis();
-    Script* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    Script* TESForm_GetFormID();
 };
 
 struct SeqList
@@ -240,7 +241,7 @@ struct SubMatcher
 
 struct SpawnedTarget
 {
-    void FUN_0042f4c0(SeqEntry* entry);
+    void NavMeshPtr_OperatorAssign(SeqEntry* entry);
 };
 
 // Scans the sequence list, measuring each entry's script length; when a length exceeds limit, stores the remaining offset and passes the previous entry to target.
@@ -262,7 +263,7 @@ char PathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned int aiIndex, SpawnedT
     for (accum = 0; accum < ((SeqList*)((char*)this + 0x1c))->FUN_0044ddc0(); accum++)
     {
         unsigned int len;
-        Script* script = ((SeqList*)((char*)this + 0x1c))->FUN_00877a30(accum)->Modelloader_GetReferencedThis()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        Script* script = ((SeqList*)((char*)this + 0x1c))->FUN_00877a30(accum)->Modelloader_GetReferencedThis()->TESForm_GetFormID();
         if (!((SubMatcher*)((char*)this + 8))->FUN_00853130(script, &len))
         {
             return 0;
@@ -270,7 +271,7 @@ char PathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned int aiIndex, SpawnedT
         if (len > aiIndex)
         {
             *aRetTriangle = (unsigned short)(aiIndex - i);
-            aRetNavMesh->FUN_0042f4c0(((SeqList*)((char*)this + 0x1c))->FUN_00877a30(accum - 1));
+            aRetNavMesh->NavMeshPtr_OperatorAssign(((SeqList*)((char*)this + 0x1c))->FUN_00877a30(accum - 1));
             return 1;
         }
         else
@@ -279,7 +280,7 @@ char PathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned int aiIndex, SpawnedT
         }
     }
     *aRetTriangle = (unsigned short)(aiIndex - i);
-    aRetNavMesh->FUN_0042f4c0(((SeqList*)((char*)this + 0x1c))->FUN_00877a30(accum - 1));
+    aRetNavMesh->NavMeshPtr_OperatorAssign(((SeqList*)((char*)this + 0x1c))->FUN_00877a30(accum - 1));
     return 1;
 }
 
@@ -289,7 +290,7 @@ char PathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned int aiIndex, SpawnedT
 void* __cdecl BSTestObjects_CreateCircle(float, int, void*);
 void* __cdecl BSTestObjects_CreateCappedCylinder(float, float, float, int, int, void*);
 void __cdecl AddNoLightingPropertyRecurse(void*);
-void __cdecl FUN_00b57e30(void*, int, int);
+void __cdecl BSShaderManager_PrepareObject(void*, int, int);
 // This external call passes three trivial 12-byte vertices by value.  The
 // shared NiPoint3 copy constructor must not change that calling sequence.
 struct DebugTriangleVertex
@@ -358,14 +359,14 @@ NiSortAdjustNode* PathingLOSMap::CreateSortAdjustNode()
         for (unsigned int m = 0; m < 5; ++m)
         {
             void* ac = BSTestObjects_CreateCircle(this->fRadius, 0x24, &vec);
-            ((NiAVObject*)ac)->NiAVObject_SetTranslate_004bc1f0(this->Center, this->f40, (float)((double)m * 25.0 + this->f44));
+            ((NiAVObject*)ac)->NiAVObject_SetTranslate_3(this->Center, this->f40, (float)((double)m * 25.0 + this->f44));
             p4->AttachChildInAvailableSlot((NiAVObject*)ac, 1);
         }
         void* ac1 = BSTestObjects_CreateCappedCylinder(16.0f, 16.0f, 400.0f, 10, 10, &vec);
         ((NiSortAdjustNode*)ac1)->NiAVObject_SetTranslate(*(const NiPoint3*)&this->Center);
         p4->AttachChildInAvailableSlot((NiAVObject*)ac1, 1);
         AddNoLightingPropertyRecurse(p4);
-        FUN_00b57e30(p4, 0, 0);
+        BSShaderManager_PrepareObject(p4, 0, 0);
         rootNode->AttachChildInAvailableSlot((NiAVObject*)p4, 1);
     }
 

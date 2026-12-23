@@ -124,23 +124,24 @@ bool __fastcall SpawnModifiersEqual(const NiPSysSpawnModifier* modifier, void*, 
 }
 
 // NiPSysModifier's viewer-string entry point is not declared by its shared header.
-void __cdecl FUN_00c319e0();
+void __cdecl NiPSysModifier_GetViewerStrings();
 
-char* __cdecl _FUN_00a7d330(void* value);
-char* __cdecl NiGetViewerString_00a7d490(char const* pcPrefix, unsigned short usValue);
-char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
+char* __cdecl NiGetViewerString_2(void* value);
+char* __cdecl NiGetViewerString_6(char const* pcPrefix, unsigned short usValue);
+char* __cdecl NiGetViewerString_9(char const* name, float value);
 
 // Appends formatted spawn-setting name/value strings to the StrArr, growing it when full.
 // @fnv 0x00c24a50
+// src: XBOX_RETAIL_PDB 0x8287f830
 // pdb: NiPSysSpawnModifier::GetViewerStrings | NiPSysSpawnModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*, StrArr* strings)
+void __fastcall NiPSysSpawnModifier_GetViewerStrings(NiPSysSpawnModifier* modifier, void*, StrArr* strings)
 {
     typedef void (__thiscall* ViewerStrings)(NiPSysModifier*, StrArr*);
-    reinterpret_cast<ViewerStrings>(&FUN_00c319e0)(modifier, strings);
+    reinterpret_cast<ViewerStrings>(&NiPSysModifier_GetViewerStrings)(modifier, strings);
 
     {
-        char* value = _FUN_00a7d330(*reinterpret_cast<void* const*>(&NiPSysSpawnModifier_ms_RTTI));
+        char* value = NiGetViewerString_2(*reinterpret_cast<void* const*>(&NiPSysSpawnModifier_ms_RTTI));
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -148,7 +149,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
     }
 
     {
-        char* value = NiGetViewerString_00a7d490("Num Spawn Generations", modifier->m_usNumSpawnGenerations);
+        char* value = NiGetViewerString_6("Num Spawn Generations", modifier->m_usNumSpawnGenerations);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -156,7 +157,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
     }
 
     {
-        char* value = NiGetViewerString_00a7d550("Percentage Spawned", modifier->m_fPercentageSpawned);
+        char* value = NiGetViewerString_9("Percentage Spawned", modifier->m_fPercentageSpawned);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -164,7 +165,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
     }
 
     {
-        char* value = NiGetViewerString_00a7d490("Min Num to Spawn", modifier->m_usMinNumToSpawn);
+        char* value = NiGetViewerString_6("Min Num to Spawn", modifier->m_usMinNumToSpawn);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -172,7 +173,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
     }
 
     {
-        char* value = NiGetViewerString_00a7d490("Max Num to Spawn", modifier->m_usMaxNumToSpawn);
+        char* value = NiGetViewerString_6("Max Num to Spawn", modifier->m_usMaxNumToSpawn);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -180,7 +181,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
     }
 
     {
-        char* value = NiGetViewerString_00a7d550("Spawn Speed Chaos", modifier->m_fSpawnSpeedChaos);
+        char* value = NiGetViewerString_9("Spawn Speed Chaos", modifier->m_fSpawnSpeedChaos);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -188,7 +189,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
     }
 
     {
-        char* value = NiGetViewerString_00a7d550("Spawn Dir Chaos", modifier->m_fSpawnDirChaos);
+        char* value = NiGetViewerString_9("Spawn Dir Chaos", modifier->m_fSpawnDirChaos);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -196,7 +197,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
     }
 
     {
-        char* value = NiGetViewerString_00a7d550("Life Span", modifier->m_fLifeSpan);
+        char* value = NiGetViewerString_9("Life Span", modifier->m_fLifeSpan);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -204,7 +205,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
     }
 
     {
-        char* value = NiGetViewerString_00a7d550("Life Span Variation", modifier->m_fLifeSpanVar);
+        char* value = NiGetViewerString_9("Life Span Variation", modifier->m_fLifeSpanVar);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -213,7 +214,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_010be124;
+extern int NiPSysSpawnModifier_vftable; // src: EXE 0x010be124 (old: DAT_010be124)
 
 // @fnv 0x00c23d10
 // pdb: NiMatrix3::operator- | NiPSysSpawnModifier.obj | retail, object-file run extension, low
@@ -229,7 +230,7 @@ NiPSysSpawnModifier* __fastcall CloneSpawnModifier(NiPSysSpawnModifier* modifier
         pkNew->m_fPercentageSpawned = 1.0f;
         pkNew->m_fSpawnSpeedChaos = 0.0f;
         pkNew->m_fSpawnDirChaos = 0.0f;
-        *(int*)pkNew = (int)&DAT_010be124;
+        *(int*)pkNew = (int)&NiPSysSpawnModifier_vftable;
         pkNew->m_fLifeSpan = 0.0f;
         pkNew->m_usNumSpawnGenerations = 1;
         pkNew->m_fLifeSpanVar = 0.0f;
@@ -265,9 +266,10 @@ template <class T> __forceinline void StreamSaveBinary(NiStream& stream, const T
 
 // Saves the spawn modifier fields after calling the base class save routine.
 // @fnv 0x00c24920
+// src: XBOX_RETAIL_PDB 0x8287f668
 // pdb: NiPSysSpawnModifier::SaveBinary | NiPSysSpawnModifier.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void __fastcall SaveSpawnModifier(NiPSysSpawnModifier* modifier, void*, NiStream& stream)
+void __fastcall NiPSysSpawnModifier_SaveBinary(NiPSysSpawnModifier* modifier, void*, NiStream& stream)
 {
     modifier->NiPSysModifier::SaveBinary(stream);
     StreamSaveBinary(stream, modifier->m_usNumSpawnGenerations);

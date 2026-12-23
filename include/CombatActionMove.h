@@ -11,6 +11,6 @@ public:
     CombatActionMove(COMBAT_ACTION aeType);
 
     bool CheckIdentical(CombatController* apCombatController, int aiActionValue);
-    void Execute_0097bca0(CombatController* apCombatController, int aiActionValue);
-    float GetCost_0097bcc0(CombatController* apCombatController, int aiActionValue);
+    void CombatActionMove_Execute(CombatController* apCombatController, int aiActionValue);
+    float CombatActionMove_GetCost(CombatController* apCombatController, int aiActionValue);
 };

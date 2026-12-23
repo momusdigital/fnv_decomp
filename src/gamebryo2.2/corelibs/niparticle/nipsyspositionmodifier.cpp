@@ -220,17 +220,17 @@ void NiPSysModifier::NiPSysPositionModifier_LoadBinary(NiStream& kStream)
     NiPSysModifier::LoadBinary(kStream);
 }
 
-void __cdecl FUN_00c31830();
+void __cdecl NiPSysModifier_IsEqual();
 // @fnv 0x00c28b80
 // src: XBOX_PDB 0x00c28b80
 // pdb: NiPSysPositionModifier::IsEqual | NiPSysPositionModifier.obj | debug, upstream name already matches, high
 // pdb params: pkObject
 void __cdecl NiPSysPositionModifier_IsEqual()
 {
-    FUN_00c31830();
+    NiPSysModifier_IsEqual();
 }
 
-void __cdecl FUN_00c31950();
+void __cdecl NiPSysModifier_SaveBinary();
 
 // @fnv 0x00c28b70
 // src: XBOX_PDB 0x00c28b70
@@ -238,5 +238,5 @@ void __cdecl FUN_00c31950();
 // pdb params: kStream
 void __cdecl NiPSysPositionModifier_SaveBinary()
 {
-    FUN_00c31950();
+    NiPSysModifier_SaveBinary();
 }

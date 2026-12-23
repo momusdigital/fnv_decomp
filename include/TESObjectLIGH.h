@@ -36,7 +36,7 @@ public:
     NiAVObject* Get3DObject(TESObjectREFR* apRef);
 
     void ResetFormData();
-    void FUN_0050c9e0(int);
+    void TESObjectLIGH_SetSound(int);
     void SetSound(TESSound* sound);
     bool GetCanCarry();
     bool InvokeAction(unsigned int, unsigned int, bool, unsigned int, unsigned int);

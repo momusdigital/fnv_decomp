@@ -7,7 +7,7 @@ class ExtraRadius : public BSExtraData
 {
 public:
     bool Compare(BSExtraData* extra) override;
-    bool Compare_00436bd0(BSExtraData* extra);
+    bool ExtraRadius_Compare(BSExtraData* extra);
 
     ExtraRadius();
 

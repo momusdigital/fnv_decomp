@@ -7,7 +7,7 @@
 class hkpPlaneShape : public hkpHeightFieldShape
 {
 public:
-    virtual void vf12();
+    virtual void SetMapName();
 
     hkVector4 m_plane; // src: XBOX_RETAIL_PDB +0x10 (old: m_kTriangleNormal)
     hkVector4 m_aabbCenter; // src: XBOX_RETAIL_PDB +0x20 (old: m_kAabbCenter)

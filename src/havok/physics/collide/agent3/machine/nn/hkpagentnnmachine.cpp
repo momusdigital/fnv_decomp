@@ -75,7 +75,7 @@ void _hkAgentNnMachine_AssertTrackValidity(hkpAgentNnTrack* pArg)
     }
 }
 
-// GetNodePairValue (0x00cfdf60, 184 bytes)
+// hkAgentNnMachine_GetAgentType (0x00cfdf60, 184 bytes)
 //
 // Two "grid" objects are looked up in a 32-column byte table that is held by a
 // context object:
@@ -105,9 +105,10 @@ struct FnvCtx
 };
 
 // @fnv 0x00cfdf60
+// src: XBOX_RETAIL_PDB 0x829da000
 // pdb: hkAgentNnMachine_IsEntryOnTrack | hkpAgentNnMachine.obj | debug, object-file run extension, low
 // pdb params: track, entry
-void GetNodePairValue(FnvNode** ppA, FnvNode** ppB, FnvCtx* pCtx, int* pOutVal, int* pOutFlag)
+void hkAgentNnMachine_GetAgentType(FnvNode** ppA, FnvNode** ppB, FnvCtx* pCtx, int* pOutVal, int* pOutFlag)
 {
     FnvNode* pNodeA = *ppA;
     FnvNode* pNodeB = *ppB;
@@ -496,10 +497,11 @@ typedef void(__cdecl* FUN_00cfdc90_Fn)(FUN_00cfdc90_Obj* self, void* p, float a,
 
 // Looks up a per-slot callback from ctx and invokes it with obj, a payload pointer, x and y; for types 4 and 12 it also updates obj->unk18 from x/y.
 // @fnv 0x00cfdc90
+// src: XBOX_RETAIL_PDB 0x829d9c58
 // pdb: hkAgentNnMachine_WarpTimeInAgent | hkpAgentNnMachine.obj | debug, object-file run extension, low
 // pdb params: entry, oldTime, newTime, input
 // pdb locals: assertBuf, ostr
-void __cdecl DispatchSlotCallback(FUN_00cfdc90_Obj* obj, float x, float y, void* ctx)
+void __cdecl hkAgentNnMachine_WarpTimeInAgent(FUN_00cfdc90_Obj* obj, float x, float y, void* ctx)
 {
     switch (obj->type - 2)
     {

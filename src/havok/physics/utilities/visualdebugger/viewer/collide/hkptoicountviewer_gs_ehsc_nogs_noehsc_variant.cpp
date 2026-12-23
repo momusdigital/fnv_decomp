@@ -7,7 +7,7 @@ int __cdecl Object_GetG_D67960Value_00d67960();
 struct Item;
 struct Sink
 {
-    void removeEntityListener_00c9c670(Item*);
+    void hkpEntity_removeEntityListener(Item*);
 };
 struct Link
 {
@@ -17,7 +17,7 @@ struct Item
 {
     int value;
     Link link;
-    void ProcessState_00d67bc0(Sink*);
+    void hkpToiCountViewer_entityDeletedCallback(Sink*);
 };
 struct Prefix
 {
@@ -54,10 +54,10 @@ class WorldListener
     virtual void world2();
     int unk04;
 };
-class FUN_00ddccb0 : public PrimaryBase, public ProcessBase, public WorldListener
+class hkpWorldViewerBase_View6 : public PrimaryBase, public ProcessBase, public WorldListener // src: XBOX_RETAIL_PDB 0x82ae08e0 (old: FUN_00ddccb0)
 {
   public:
-    FUN_00ddccb0(int);
+    hkpWorldViewerBase_View6(int);
 };
 class hkpContactListener
 {
@@ -98,7 +98,7 @@ struct BSAudio
     void* allocator;
 };
 BSAudio* hkMemoryRouter_getInstance();
-class FUN_00d67ce0 : public FUN_00ddccb0,
+class hkpToiCountViewer_View7 : public hkpWorldViewerBase_View6, // src: XBOX_RETAIL_PDB 0x82a591a0 (old: FUN_00d67ce0)
                      public hkpContactListener,
                      public hkpWorldPostSimulationListener,
                      public hkpEntityListener
@@ -130,14 +130,14 @@ class FUN_00d67ce0 : public FUN_00ddccb0,
     virtual void entity4();
     virtual void entity5();
     CountArray counts;
-    FUN_00d67ce0(int context);
+    hkpToiCountViewer_View7(int context);
 };
 void* AllocateToiCountViewer();
-struct S_00d67e10_Registry
+struct hkProcessFactory_View13 // src: XBOX_RETAIL_PDB 0x82adbac0 (old: S_00d67e10_Registry)
 {
     int Register(const char* name, void* (*create)());
 };
-extern S_00d67e10_Registry* g_00d67e10_registry;
+extern hkProcessFactory_View13* g_00d67e10_registry;
 extern int g_00d67e10_toiCounterId;
 void RegisterToiCounter();
 struct BSAudio;
@@ -173,22 +173,22 @@ struct Base0 : BaseP, BaseQ, BaseC
 {
     ~Base0();
 };
-struct Iface1
+struct hkpContactListener_View4 // src: EXE 0x0104dd7c (old: Iface1)
 {
     virtual void i1();
-    ~Iface1()
+    ~hkpContactListener_View4()
     {}
 };
-struct Iface2
+struct hkpWorldPostSimulationListener_View // src: EXE 0x010ccf7c (old: Iface2)
 {
     virtual void i2();
-    ~Iface2()
+    ~hkpWorldPostSimulationListener_View()
     {}
 };
-struct Iface3
+struct hkpEntityListener_View11 // src: EXE 0x0102f13c (old: Iface3)
 {
     virtual void i3();
-    ~Iface3()
+    ~hkpEntityListener_View11()
     {}
 };
 struct MemberBase
@@ -204,10 +204,10 @@ struct Member : MemberBase
         Release(((AudioHeap*)hkMemoryRouter_getInstance())->heap);
     }
 };
-struct FUN_00d67fa0 : Base0, Iface1, Iface2, Iface3
+struct hkpToiCountViewer_View10 : Base0, hkpContactListener_View4, hkpWorldPostSimulationListener_View, hkpEntityListener_View11 // src: XBOX_RETAIL_PDB 0x82a595c0 (old: FUN_00d67fa0)
 {
     Member member;
-    ~FUN_00d67fa0();
+    ~hkpToiCountViewer_View10();
     virtual void p0();
 };
 struct Point3
@@ -265,19 +265,19 @@ struct Context
 {
     void ProcessQuery(Query* query);
 };
-struct FUN_00d67970_helper
+struct hkpWorld_View22 // src: XBOX_RETAIL_PDB 0x82963138 (old: FUN_00d67970_helper)
 {
     void __thiscall c93920(void* value);
     void __thiscall c93a20(void* value);
 };
-struct FUN_00d67970_class
+struct hkpToiCountViewer_View3 // src: XBOX_RETAIL_PDB 0x82a58d20 (old: FUN_00d67970_class)
 {
     void* unk00;
     void* unk04;
     void* unk08;
     void* unk0c;
 
-    void __thiscall hkpToiCountViewer_worldAddedCallback(FUN_00d67970_helper* helper);
+    void __thiscall hkpToiCountViewer_worldAddedCallback(hkpWorld_View22* helper);
 };
 struct OwnerBinding
 {
@@ -288,7 +288,7 @@ struct SubLink
     int unk00;
     void Attach(int* p);
 };
-struct FUN_00d67b90_cls
+struct hkpToiCountViewer_View4 // src: XBOX_RETAIL_PDB 0x82a58fa8 (old: FUN_00d67b90_cls)
 {
     int unk00;
     SubLink m_sub;
@@ -318,7 +318,7 @@ struct ItemNode
     ListItem** m_items;  // +0x6c
     int m_uiItemCount;   // +0x70
 };
-struct FUN_00d67bf0_cls
+struct hkpToiCountViewer_View5 // src: XBOX_RETAIL_PDB 0x82a59058 (old: FUN_00d67bf0_cls)
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14;
     ItemVisitor m_visitor;        // +0x18
@@ -337,7 +337,7 @@ struct SpawnedObject
     unsigned int unk00;
     unsigned int unk04;
     SpawnedObject* m_08;
-    void removeEntityListener_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
     void hkpWorld_removeContactListener(void* listener) throw();
     void ClearValue(void* listener) throw();
 };
@@ -405,7 +405,7 @@ struct Array
         }
     }
 };
-class FUN_00d67e30_cls
+class hkpToiCountViewer_View9 // src: XBOX_RETAIL_PDB 0x82a593e8 (old: FUN_00d67e30_cls)
 {
   public:
     unsigned int unk00;
@@ -429,7 +429,7 @@ __declspec(align(16)) struct SquaredLanes
 int __cdecl Object_GetSignedLargestComponentIndex(const __m128* v);
 struct PtrMapEntryObj
 {
-    void removeEntityListener_00c9c670(void* arg);
+    void hkpEntity_removeEntityListener(void* arg);
 };
 struct PtrMapEntry
 {
@@ -444,7 +444,7 @@ struct PtrMapStorage
 
     void clear();
 };
-struct FUN_00d67da0_cls
+struct hkpToiCountViewer_View8 // src: XBOX_RETAIL_PDB 0x82a592e0 (old: FUN_00d67da0_cls)
 {
     int unk00;
     int unk04;
@@ -559,15 +559,15 @@ struct D681E0Secondary
 {
     virtual void AdjustThisAndForward_00d681e0();
 };
-struct D681E0Object : D681E0Primary, D681E0Secondary
+struct hkpToiCountViewer_View : D681E0Primary, D681E0Secondary // src: XBOX_RETAIL_PDB 0x82a598b0 (old: D681E0Object)
 {
-    D681E0Object();
+    hkpToiCountViewer_View();
 
 // @fnv 0x00d681e0
 // src: GUESS 0x00d681e0 (confidence: low)
     virtual void AdjustThisAndForward_00d681e0();
 };
-D681E0Object::D681E0Object()
+hkpToiCountViewer_View::hkpToiCountViewer_View()
 {}
 // FUN_00d68200: thiscall adjustor thunk (sub ecx,0x28; jmp FUN_00d68230).
 // Written as multiple inheritance: the primary base is 0x28 bytes (vptr + 9 ints),

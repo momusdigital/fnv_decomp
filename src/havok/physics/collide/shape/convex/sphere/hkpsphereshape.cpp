@@ -10,33 +10,34 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkMonitorStream.h"
 
-extern char const* const g_01268970_arg1;
+extern char const* const hkpConvexTransformShapeBaseClass_arg1;
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const*, char const* const*);
 
 // @fnv 0x00cd8040
 // src: HAVOK_SRC 0x00cd8040
 void __cdecl hkpSphereShape_calcContentStatistics(char const* const* a1, char const* const* a2)
 {
-    hkReferencedObject_calcContentStatistics(a1, &g_01268970_arg1);
+    hkReferencedObject_calcContentStatistics(a1, &hkpConvexTransformShapeBaseClass_arg1);
 }
 
-extern int DAT_010cb5ac;
+extern int hkpSphereShape_vftable; // src: EXE 0x010cb5ac (old: DAT_010cb5ac)
 
-struct FUN_00cd8160
+struct hkpSphereShape_View2 // src: XBOX_RETAIL_PDB 0x829b27b0 (confidence: medium) (old: FUN_00cd8160)
 {
-    FUN_00cd8160(float radius);
+    hkpSphereShape_View2(float radius);
 };
 
 // @fnv 0x00cd8160
+// src: XBOX_RETAIL_PDB 0x829b27b0 (confidence: medium)
 // pdb: hkpSphereShape::hkpSphereShape | hkpSphereShape.obj | debug, object-file run extension, low
 // pdb params: radius
-FUN_00cd8160::FUN_00cd8160(float radius)
+hkpSphereShape_View2::hkpSphereShape_View2(float radius)
 {
     *(float*)((char*)this + 0x10) = radius;
     *(unsigned short*)((char*)this + 6) = 1;
     *(int*)((char*)this + 8) = 0;
     *(int*)((char*)this + 0xc) = 1;
-    *(int*)this = (int)&DAT_010cb5ac;
+    *(int*)this = (int)&hkpSphereShape_vftable;
 }
 
 // @fnv 0x00cd8050
@@ -116,7 +117,7 @@ extern unsigned long DAT_0126835c;
 extern const char DAT_010cb5f4[];
 extern const char DAT_010c41f8[];
 
-void* __cdecl Object_ProcessAndReturnValue_00cd85c0(void* pvResult, float fValue, int a, int b);
+void* __cdecl hkpSphereUtil_castRayUtil(void* pvResult, float fValue, int a, int b);
 
 class HostCD81
 {
@@ -144,7 +145,7 @@ void* HostCD81::RecordTimerCommands(void* pvResult, int a, int b)
         end += sizeof(hkMonitorStream::TimerCommand);
         pkStream->m_end.m_storage = end;
     }
-    Object_ProcessAndReturnValue_00cd85c0(pvResult, m_fValue, a, b);
+    hkpSphereUtil_castRayUtil(pvResult, m_fValue, a, b);
     pkStream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
     char* end2 = pkStream->m_end.m_storage;
     if (end2 < pkStream->m_capacityMinus16.m_storage)

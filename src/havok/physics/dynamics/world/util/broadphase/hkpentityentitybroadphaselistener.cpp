@@ -304,15 +304,16 @@ struct D10860Agent;
 D10860Agent* __cdecl FindEntryValue(const D10860Collidable* collA, const D10860Collidable* collB);
 void __cdecl hkpWorldAgentUtil_removeAgent(D10860Agent* agent);
 
-struct D10860Listener
+struct hkpEntityEntityBroadPhaseListener_View // src: XBOX_RETAIL_PDB 0x829f1168 (old: D10860Listener)
 {
-    void ProcessHandlePair(D10860HandlePair& pair);
+    void removeCollisionPair(D10860HandlePair& pair);
 };
 
 // @fnv 0x00d10860
+// src: XBOX_RETAIL_PDB 0x829f1168
 // pdb: hkpEntityEntityBroadPhaseListener::removeCollisionPair | hkpEntityEntityBroadPhaseListener.obj | retail, vtable slot, high
 // pdb params: pair
-void D10860Listener::ProcessHandlePair(D10860HandlePair& pair)
+void hkpEntityEntityBroadPhaseListener_View::removeCollisionPair(D10860HandlePair& pair)
 {
     D10860Collidable* collA = pair.m_kPointA->getOwner();
     D10860Collidable* collB = pair.m_kPointB->getOwner();

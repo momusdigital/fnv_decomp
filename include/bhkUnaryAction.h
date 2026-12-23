@@ -13,7 +13,7 @@ public:
     virtual void vf49();
 
     void Set(float x, float y, float z, float w);
-    void __thiscall FUN_00c86720();
+    void __thiscall bhkUnaryAction_Destructor();
     void hkVector4_add4(void*);
     void ProcessEntity(hkpUnaryAction* apWorld); // 0x00c86940: adds the Havok action to the world (body in globalfunc_o2_variant.cpp)
 

@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define UpdateShaderConstants UpdateShaderConstants_fnv_00bc4ed0
+#define UpdateShaderConstants BeamShader_CreateConstantMaps
 
 #define FNV64_NIPOINTER_INLINE_BODIES
 // bsshader/beamshader.cpp: BeamPassShader, BloodSplatterBeamShader, DistantLODShader (6 functions)
@@ -100,6 +100,7 @@ class DistantLODShader
 
 // Creates the shader constant maps for the shader if not already present, setting constants on the first map.
 // @fnv 0x00bc4ed0
+// src: XBOX_RETAIL_PDB 0x828ec458
 // pdb: BeamShader::CreateConstantMaps | BeamShader.obj | retail, string-set bridge, high
 // pdb locals: uiDefinedMatrixFlags, uiConstantMatrixFlags
 void DistantLODShader::UpdateShaderConstants()
@@ -164,26 +165,26 @@ bool BeamPassShader::BeamShader_LoadStagesAndPasses()
 
 struct Holder
 {
-    void FUN_00bc49a0();
+    void BeamShader_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 struct S
 {
     void* BeamShader_ScalarDtor(unsigned int);
 };
-// Calls FUN_00bc49a0 on this, deletes this with size 0xc0 when flag has bit 0 set, and returns this.
+// Calls BeamShader_Destructor on this, deletes this with size 0xc0 when flag has bit 0 set, and returns this.
 // @fnv 0x00bc4e70
 // src: XBOX_RETAIL_PDB 0x00bc4e70
 // pdb: BeamShader::`scalar deleting destructor' | BeamShader.obj | retail, object-file gap fill, high
 void* S::BeamShader_ScalarDtor(unsigned int auiFlags)
 {
-    ((Holder*)this)->FUN_00bc49a0();
+    ((Holder*)this)->BeamShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xc0);
     return this;
 }
 
-class FUN_00bc49a0 : public BSShader
+class BeamShader_View3 : public BSShader // src: XBOX_RETAIL_PDB 0x828ebe00 (old: FUN_00bc49a0)
 {
   public:
     static NiPointer<NiRefObject> ms_spShared;
@@ -208,13 +209,14 @@ class FUN_00bc49a0 : public BSShader
     NiPointer<NiD3DPass> m_spPass;
     NiPointer<NiRefObject> m_spVertexShaderObject;
     NiPointer<NiRefObject> m_spPixelShaderObject;
-    virtual ~FUN_00bc49a0();
+    virtual ~BeamShader_View3();
 };
 
 // Clears the shared pointer and the pass and two other reference-counted pointers, releasing them.
 // @fnv 0x00bc49a0
+// src: XBOX_RETAIL_PDB 0x828ebe00
 // pdb: BeamShader::~BeamShader | BeamShader.obj | retail, object-file run extension, low
-FUN_00bc49a0::~FUN_00bc49a0()
+BeamShader_View3::~BeamShader_View3()
 {
     ms_spShared = 0;
     m_spPass = 0;

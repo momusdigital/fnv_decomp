@@ -47,15 +47,16 @@ inline hkProcess::~hkProcess() throw()
 {}
 
 // @fnv 0x00ddb2f0
+// src: XBOX_RETAIL_PDB 0x82ade648
 // pdb: hkIArchive::read32u | hkInspectProcess.obj | debug, object-file run extension, low
 // pdb locals: t
-void __stdcall GetPunctuationChars(char** apOutString, int* apiLength)
+void __stdcall hkInspectProcess_getConsumableCommands(char** apOutString, int* apiLength)
 {
     *apOutString = "!\"#$%";
     *apiLength = 5;
 }
 
-extern hkProcess* DAT_01269cd0;
+extern hkProcess* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
 extern hkInspectProcess* hkInspectProcess_m_tag; // src: XBOX_RETAIL_PDB 0x01269cd4 (old: DAT_01269cd4)
 void __cdecl hkInspectProcess_create(hkProcess*);
 extern hkProcessFactory* hkProcessFactory_registerProcess;
@@ -94,13 +95,13 @@ extern hkInspectProcess* hkStatisticsProcess_m_tag; // src: XBOX_RETAIL_PDB 0x01
 // pdb: hkStatisticsProcess::registerProcess | hkStatisticsProcess.obj | retail, string-set bridge, high
 hkInspectProcess* __cdecl hkStatisticsProcess_registerProcess()
 {
-    return hkStatisticsProcess_m_tag = ((hkProcessFactory*)DAT_01269cd0)->RegisterProcess("Statistics", CreateImpl);
+    return hkStatisticsProcess_m_tag = ((hkProcessFactory*)hkSingleton_s_instance_12)->RegisterProcess("Statistics", CreateImpl);
 }
 
 
 // @fnv 0x00ddbeb0
-// src: GUESS 0x00ddbeb0 (confidence: low)
-hkInspectProcess* hkInspectProcess_GetDAT01269cd4()
+// src: XBOX_RETAIL_PDB 0x82adf688
+hkInspectProcess* hkInspectProcess_getProcessTag()
 {
     return hkInspectProcess_m_tag;
 }
@@ -136,8 +137,8 @@ struct hkInspectArray
 void __cdecl myTrackedObjectCallback(void* ptr);
 
 // These callbacks are not yet declared by ProcessContext's shared layout.
-extern "C" void FUN_00cd13c0();
-extern "C" void FUN_00cd1140();
+extern "C" void hkVisualDebugger_addTrackedObjectCallback();
+extern "C" void hkVisualDebugger_removeTrackedObjectCallback();
 typedef void (__thiscall* AddInspectCallback)(ProcessContext*, void(__cdecl*)(void*), void*);
 typedef void (__thiscall* RemoveInspectCallback)(ProcessContext*,
     void(__cdecl*)(void*, int, char, int, hkInspectProcess*));
@@ -153,7 +154,7 @@ hkInspectProcess::hkInspectProcess(const hkSourceListDDB6& contexts) throw()
     if (m_vdb)
     {
         reinterpret_cast<hkReferencedObject*>(m_vdb)->addReference();
-        reinterpret_cast<AddInspectCallback>(FUN_00cd13c0)(m_vdb, myTrackedObjectCallback, this);
+        reinterpret_cast<AddInspectCallback>(hkVisualDebugger_addTrackedObjectCallback)(m_vdb, myTrackedObjectCallback, this);
     }
 }
 
@@ -224,7 +225,7 @@ hkInspectProcess::~hkInspectProcess() throw()
     {
         for (int i = 0; i < pkContext->unk2c; i++)
             RemovePair(reinterpret_cast<hkProcessObjectDDB6*>(pkContext->unk28)[i].m_object);
-        reinterpret_cast<RemoveInspectCallback>(FUN_00cd1140)(m_vdb, myTrackedObjectCallback);
+        reinterpret_cast<RemoveInspectCallback>(hkVisualDebugger_removeTrackedObjectCallback)(m_vdb, myTrackedObjectCallback);
         reinterpret_cast<hkReferencedObject*>(m_vdb)->removeReference();
     }
     reinterpret_cast<hkArray<hkInspectEntryDDB6>*>(&m_autoUpdateList)->_clearAndDeallocate(fnv_00ddb670::hkMemoryRouter_getInstance().heap());
@@ -282,10 +283,10 @@ struct LayoutRulesDDB3
     unsigned char m_bReusePaddingOptimization;
     unsigned char m_bEmptyBaseClassOptimization;
 };
-extern const LayoutRulesDDB3 DAT_011b7b88;
+extern const LayoutRulesDDB3 hkStructureLayout_HostLayoutRules; // src: XBOX_RETAIL_PDB 0x8303c3a0 (old: DAT_011b7b88)
 
-class GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 g_0126cae8;
+class hkClass_View7;
+extern hkClass_View7 hkClassClass; // src: XBOX_RETAIL_PDB 0x83102e10 (old: g_0126cae8)
 
 struct TrackedObjectDDB3
 {
@@ -303,11 +304,11 @@ void hkInspectProcess::init()
         return;
     reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint32(0xd);
     reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(0x20);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteInt64(reinterpret_cast<int>(&g_0126cae8), 0);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(DAT_011b7b88.m_ucBytesInPointer);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(DAT_011b7b88.m_bLittleEndian);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(DAT_011b7b88.m_bReusePaddingOptimization);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(DAT_011b7b88.m_bEmptyBaseClassOptimization);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteInt64(reinterpret_cast<int>(&hkClassClass), 0);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(hkStructureLayout_HostLayoutRules.m_ucBytesInPointer);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(hkStructureLayout_HostLayoutRules.m_bLittleEndian);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(hkStructureLayout_HostLayoutRules.m_bReusePaddingOptimization);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(hkStructureLayout_HostLayoutRules.m_bEmptyBaseClassOptimization);
     hkArray<TrackedObjectDDB3>& kObjects = *reinterpret_cast<hkArray<TrackedObjectDDB3>*>(&m_vdb->unk28);
     for (int i = 0; i < kObjects.GetLogicalSize(); i++)
     {

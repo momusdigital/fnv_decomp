@@ -113,7 +113,7 @@ struct hkShape120D4F0
     }
 };
 
-class FUN_00d4f000
+class hkpWheelConstraintData_Atoms // src: XBOX_DEBUG_PDB 0x837129e8 (old: FUN_00d4f000)
 {
   public:
     hkShape00D4F0 m_s00;
@@ -124,13 +124,14 @@ class FUN_00d4f000
     hkShapeB0D4F0 m_sB0;
     hkShape120D4F0 m_s120;
 
-    FUN_00d4f000() throw();
+    hkpWheelConstraintData_Atoms() throw();
 };
 
 // Constructs the object by initialising its embedded shape members; the zero-fill branch is never taken because pcBegin equals pcEnd.
 // @fnv 0x00d4f000
+// src: XBOX_DEBUG_PDB 0x837129e8
 // pdb: hkpWheelConstraintData::`scalar deleting destructor' | hkpWheelConstraintData.obj | debug, object-file run extension, low
-FUN_00d4f000::FUN_00d4f000() throw()
+hkpWheelConstraintData_Atoms::hkpWheelConstraintData_Atoms() throw()
 {
     char* pcBegin = (char*)&m_sB0;
     char* pcEnd = (char*)&m_sB0;
@@ -138,7 +139,7 @@ FUN_00d4f000::FUN_00d4f000() throw()
         _fnv_zlib_memset(pcBegin, 0, pcEnd - pcBegin);
 }
 
-struct FUN_00cf4d80
+struct hkpBinaryAction_View // src: EXE 0x010cc320 (old: FUN_00cf4d80)
 {
     int unk00;
     int unk04;
@@ -165,25 +166,26 @@ struct FUN_00cf4d80
     float m_fDamping;
     bool m_bModifierActive;
     bool m_bEnableState;
-    FUN_00cf4d80(void* entityA, void* entityB, unsigned long userData);
+    hkpBinaryAction_View(void* entityA, void* entityB, unsigned long userData);
 };
-extern int DAT_010d08f4;
+extern int hkpSpringAction_vftable; // src: EXE 0x010d08f4 (old: DAT_010d08f4)
 extern float DAT_01013974;
 extern float DAT_0101e2bc;
-struct FUN_00d4d340 : FUN_00cf4d80
+struct hkpSpringAction_View3 : hkpBinaryAction_View // src: XBOX_RETAIL_PDB 0x82a38f58 (old: FUN_00d4d340)
 {
-    FUN_00d4d340(void* entityA, void* entityB, unsigned long userData);
+    hkpSpringAction_View3(void* entityA, void* entityB, unsigned long userData);
 };
 // Calls the base constructor, sets the vtable, m_fMass to 1.0, spring constant and damping from globals, and sets both bool flags to true.
 // @fnv 0x00d4d340
+// src: XBOX_RETAIL_PDB 0x82a38f58
 // pdb: hkpSpringAction::hkpSpringAction | hkpSpringAction.obj | retail, call graph (shared callers), high
 // pdb params: flag
-FUN_00d4d340::FUN_00d4d340(void* entityA, void* entityB, unsigned long userData) : FUN_00cf4d80(entityA, entityB, userData)
+hkpSpringAction_View3::hkpSpringAction_View3(void* entityA, void* entityB, unsigned long userData) : hkpBinaryAction_View(entityA, entityB, userData)
 {
     float* __restrict pf = &m_fSpringConstant;
     m_fMass = 1.0f;
     *pf = DAT_01013974;
-    *(int* __restrict*)this = &DAT_010d08f4;
+    *(int* __restrict*)this = &hkpSpringAction_vftable;
     m_fDamping = DAT_0101e2bc;
     *(volatile bool*)&m_bModifierActive = true;
     *(volatile bool*)&m_bEnableState = true;
@@ -222,7 +224,7 @@ void hkpStiffSpringWrapperD4D3::hkpSpringAction_setPositionsInWorldSpace(const h
 
 namespace fnv_00d4d410 {
 
-class hkpStiffSpringWrapperD4D41 : public hkBaseObject
+class hkpSpringAction_View4 : public hkBaseObject // src: XBOX_RETAIL_PDB 0x82a39070 (old: hkpStiffSpringWrapperD4D41)
 {
   public:
     void hkpSpringAction_setPositionsInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB);
@@ -242,16 +244,16 @@ class hkpStiffSpringWrapperD4D41 : public hkBaseObject
 // pdb: hkpSpringAction::setPositionsInBodySpace | hkpSpringAction.obj | retail, object-file gap fill, high
 // pdb params: pivotA, pivotB
 // pdb locals: pivotBW, pivotAW, assertBuf, ostr
-void hkpStiffSpringWrapperD4D41::hkpSpringAction_setPositionsInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB)
+void hkpSpringAction_View4::hkpSpringAction_setPositionsInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB)
 {
     hkpEntity* pkA = m_pEntityA;
     hkpEntity* pkB = m_pEntityB;
     m_kPivotInA = pivotA;
     m_kPivotInB = pivotB;
     hkVector4 kPivotAW;
-    kPivotAW.setTransformedPos_00c7f640(pkA->m_motion.m_kMotionState.m_transform, pivotA);
+    kPivotAW.hkVector4_setTransformedPos(pkA->m_motion.m_kMotionState.m_transform, pivotA);
     hkVector4 kPivotBW;
-    kPivotBW.setTransformedPos_00c7f640(pkB->m_motion.m_kMotionState.m_transform, pivotB);
+    kPivotBW.hkVector4_setTransformedPos(pkB->m_motion.m_kMotionState.m_transform, pivotB);
     hkVector4 kDiff;
     kDiff.setSub4(kPivotAW, kPivotBW);
     m_fSpringRestLength = kDiff.length3();
@@ -272,18 +274,18 @@ struct hkpCloneArgD4A0
     int m_type;
 };
 
-struct S00d4d4a0_Obj
+struct hkpSpringAction_View2 // src: XBOX_RETAIL_PDB 0x82a38f58 (old: S00d4d4a0_Obj)
 {
     static void* operator new(unsigned int size)
     {
-        S00d4d4a0_Obj* memory = reinterpret_cast<S00d4d4a0_Obj*>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+        hkpSpringAction_View2* memory = reinterpret_cast<hkpSpringAction_View2*>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
         memory->m_usMemSizeAndFlags = static_cast<unsigned short>(size);
         return memory;
     }
 
-    S00d4d4a0_Obj* FUN_00d4d340(void* entityA, void* entityB, void* userData);
+    hkpSpringAction_View2* hkpSpringAction_Constructor(void* entityA, void* entityB, void* userData);
 
-    S00d4d4a0_Obj* hkpSpringAction_clone(const hkpCloneArgD4A0& newEntities, const hkpCloneArgD4A0& newPhantoms) const;
+    hkpSpringAction_View2* hkpSpringAction_clone(const hkpCloneArgD4A0& newEntities, const hkpCloneArgD4A0& newPhantoms) const;
 
     unsigned int unk00;
     unsigned short m_usMemSizeAndFlags;
@@ -311,7 +313,7 @@ struct S00d4d4a0_Obj
 // pdb: hkpSpringAction::clone | hkpSpringAction.obj | retail, upstream name already matches, high
 // pdb params: newEntities, newPhantoms
 // pdb locals: assertBuf, ostr
-S00d4d4a0_Obj* S00d4d4a0_Obj::hkpSpringAction_clone(const hkpCloneArgD4A0& newEntities, const hkpCloneArgD4A0& newPhantoms) const
+hkpSpringAction_View2* hkpSpringAction_View2::hkpSpringAction_clone(const hkpCloneArgD4A0& newEntities, const hkpCloneArgD4A0& newPhantoms) const
 {
     if (newEntities.m_type != 2)
         return 0;
@@ -319,9 +321,9 @@ S00d4d4a0_Obj* S00d4d4a0_Obj::hkpSpringAction_clone(const hkpCloneArgD4A0& newEn
     if (newPhantoms.m_type != 0)
         return 0;
 
-    S00d4d4a0_Obj* clone = new S00d4d4a0_Obj;
+    hkpSpringAction_View2* clone = new hkpSpringAction_View2;
 
-    clone = clone->FUN_00d4d340(newEntities.m_kActorEntries->m_pEntityA, newEntities.m_kActorEntries->m_pEntityB, m_ulUserData);
+    clone = clone->hkpSpringAction_Constructor(newEntities.m_kActorEntries->m_pEntityA, newEntities.m_kActorEntries->m_pEntityB, m_ulUserData);
 
     clone->m_kPivotInA = m_kPivotInA;
     clone->m_kPivotInB = m_kPivotInB;

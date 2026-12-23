@@ -56,17 +56,17 @@ int FnvShapeGetter::GetUnk10()
     return unk10;
 }
 
-extern const hkClass g_01268910;
+extern const hkClass hkpShapeClass; // src: XBOX_RETAIL_PDB 0x830fef90 (old: g_01268910)
 
 // @fnv 0x00d2a600
 void hkpMultiSphereShape::calcContentStatistics(hkStatisticsCollector* pkCollector, const hkClass* pkClass) const
 {
-    hkReferencedObject::calcContentStatistics(pkCollector, &g_01268910);
+    hkReferencedObject::calcContentStatistics(pkCollector, &hkpShapeClass);
 }
 
-extern int DAT_010ce4bc;
+extern int hkpMultiSphereShape_vftable; // src: EXE 0x010ce4bc (old: DAT_010ce4bc)
 
-struct FUN_00d2a760
+struct hkpMultiSphereShape_View // src: XBOX_RETAIL_PDB 0x82a100e0 (old: FUN_00d2a760)
 {
     void* m_ppVirtualMethodTable;
     short unk04;
@@ -79,16 +79,17 @@ struct FUN_00d2a760
     int unk1C;
     LocalM128 m_kSpheres[8];
 
-    FUN_00d2a760(const hkVector4* spheres, int count);
+    hkpMultiSphereShape_View(const hkVector4* spheres, int count);
 };
 
 // @fnv 0x00d2a760
-FUN_00d2a760::FUN_00d2a760(const hkVector4* spheres, int count)
+// src: XBOX_RETAIL_PDB 0x82a100e0
+hkpMultiSphereShape_View::hkpMultiSphereShape_View(const hkVector4* spheres, int count)
 {
     m_iObjectReferenceCount = 1;
     m_ulUserData = 0;
     m_type = 0x15;
-    m_ppVirtualMethodTable = &DAT_010ce4bc;
+    m_ppVirtualMethodTable = &hkpMultiSphereShape_vftable;
     for (int i = 0; i < count; ++i)
         *(LocalM128*)&m_kSpheres[i] = *(const LocalM128*)&spheres[i];
     m_iSphereCount = count;
@@ -224,7 +225,7 @@ void d2a610_caller()
     d2a610_sink(r);
 }
 
-struct FUN_00d2a920
+struct hkpMultiSphereShape_View2 // src: XBOX_RETAIL_PDB 0x82a10248 (old: FUN_00d2a920)
 {
     int unk00;
     int unk04;
@@ -238,7 +239,7 @@ struct FUN_00d2a920
 
 // Copies m_iSphereCount hkVector4 entries from m_kSpheres into dst using 128-bit moves and returns dst.
 // @fnv 0x00d2a920
-hkVector4* FUN_00d2a920::CopySpheres(hkVector4* dst)
+hkVector4* hkpMultiSphereShape_View2::CopySpheres(hkVector4* dst)
 {
 
     for (int i = 0; i < m_iSphereCount; ++i)
@@ -254,7 +255,7 @@ struct RayCtx
     hkVector4 m_vTo;
 };
 
-class S00d2ab90_Shape : public hkpSphereRepShape
+class hkpMultiSphereShape_View3 : public hkpSphereRepShape // src: XBOX_RETAIL_PDB 0x82a10400 (old: S00d2ab90_Shape)
 {
   public:
     void* m_disp;
@@ -391,7 +392,7 @@ static int castRayInternal(const Sph_Seg* input, const Sph_V* m_spheres, int m_n
 // pdb: hkpMultiSphereShape::castRayImpl | hkpMultiSphereShape.obj | retail, upstream name already matches, high
 // pdb params: input, results
 // pdb locals: dist, idx
-char* S00d2ab90_Shape::hkpMultiSphereShape_castRayImpl(char* ok, RayCtx* in, void* p3)
+char* hkpMultiSphereShape_View3::hkpMultiSphereShape_castRayImpl(char* ok, RayCtx* in, void* p3)
 {
     int hitKeys[8];
     float hitFractions[8];
@@ -442,7 +443,7 @@ struct ShapeRayCastOutput
     }
 };
 
-// Pack unit supplies static noinline overloads for both helpers:
+// Pack unit supplies static overloads for both helpers:
 // a960 Sph_Seg form puts the hitKeys (int*) param in EAX;
 // a610 Out-first form puts the out param in EDI.
 

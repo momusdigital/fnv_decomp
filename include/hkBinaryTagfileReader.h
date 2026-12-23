@@ -30,11 +30,11 @@ public:
     __int64 ReadVarInt();
     void hkIArchive_readArrayGeneric(void* array, int elemsize, int arraySize) throw();
     void Reader_readBitfield(int numMembers, hkArray<char>& bout) throw();
-    void ForwardCall_00dd90d0(void* pvBuf, int iNumBytes) throw();
+    void hkIArchive_readRaw(void* pvBuf, int iNumBytes) throw();
     char* Reader_readString();
     void ReadByteArray(void* array, int elemsize, int arraySize);
     int ReadTag();
     int Reader_readClass();
     DataObjectImplReference Reader_readObject(int objectTag);
-    DataObjectImplReference ProcessEntries_00dc6e50();
+    DataObjectImplReference Reader_readObjectTree();
 };

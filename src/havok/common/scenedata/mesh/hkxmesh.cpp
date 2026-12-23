@@ -7,6 +7,7 @@ struct FUN_00e4ae20_MemoryManager
 {
     // Virtual destructor for the memory manager; performs no work.
 // @fnv 0x00e4ae20
+// src: XBOX_RETAIL_PDB 0x82b62938
 // pdb: hkxMesh::`scalar deleting destructor' | hkxMesh.obj | retail, vtable slot, high
     virtual ~FUN_00e4ae20_MemoryManager()
     {}
@@ -23,16 +24,16 @@ struct FUN_00e4ae20_Router
 
 FUN_00e4ae20_Router* _D1A0E0GetMemoryRouter();
 
-struct FUN_00e4ae20_Object
+struct hkxMesh_View // src: XBOX_RETAIL_PDB 0x82b62810 (old: FUN_00e4ae20_Object)
 {
     unsigned int m_iObjectReferenceCount;
     unsigned short m_iElementCount;
 
     void ClearArrays();
-    FUN_00e4ae20_Object* FUN_00e4ae20(unsigned int flags);
+    hkxMesh_View* ScalarDeletingDestructor(unsigned int flags);
 };
 
-FUN_00e4ae20_Object* FUN_00e4ae20_Object::FUN_00e4ae20(unsigned int flags)
+hkxMesh_View* hkxMesh_View::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ClearArrays();
 
@@ -45,7 +46,7 @@ FUN_00e4ae20_Object* FUN_00e4ae20_Object::FUN_00e4ae20(unsigned int flags)
     return this;
 }
 
-extern int DAT_010ec1dc;
+extern int hkxMesh_vftable; // src: EXE 0x010ec1dc (old: DAT_010ec1dc)
 
 struct FUN_00e4ad00_cls
 {
@@ -58,7 +59,7 @@ struct FUN_00e4ad00_cls
 // src: GUESS 0x00e4ad00 (confidence: low)
 FUN_00e4ad00_cls* FUN_00e4ad00_cls::SetVirtualTable_00e4ad00(unsigned int unusedArg)
 {
-    m_vptr = (int)&DAT_010ec1dc;
+    m_vptr = (int)&hkxMesh_vftable;
     return this;
 }
 
@@ -95,31 +96,32 @@ struct Array_CCE530
         capacityAndFlags = 0x80000000;
     }
 };
-struct FUN_00cce530
+struct hkGeometry_View // src: XBOX_RETAIL_PDB 0x829a7b50 (old: FUN_00cce530)
 {
     Array_CCE530 first;
     Array_CCE530 second;
-    ~FUN_00cce530();
+    ~hkGeometry_View();
 };
 // Destructor that destroys the two Array_CCE530 members, freeing their allocations through the memory manager.
 // @fnv 0x00cce530
+// src: XBOX_RETAIL_PDB 0x829a7b50
 // pdb: hkGeometry::~hkGeometry | bhkConvexVerticesShape.obj | retail, call graph, high
-FUN_00cce530::~FUN_00cce530()
+hkGeometry_View::~hkGeometry_View()
 {}
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_010ec1dc;
+extern "C++" int hkxMesh_vftable; // src: EXE 0x010ec1dc (old: DAT_010ec1dc)
 #else
-extern "C" int DAT_010ec1dc;
+extern "C" int hkxMesh_vftable; // src: EXE 0x010ec1dc (old: DAT_010ec1dc)
 #endif
-extern "C" int DAT_0102e388;
-struct FNV_00e4ad10_Ref
+extern "C" int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+struct hkReferencedObject_View27 // src: XBOX_RETAIL_PDB 0x8295f080 (old: FNV_00e4ad10_Ref)
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct FNV_00e4ad10_Array
 {
-    FNV_00e4ad10_Ref** objects;
+    hkReferencedObject_View27** objects;
     int length;
     int capacity;
 };
@@ -140,18 +142,18 @@ struct FNV_00e4ad10_Layout
 };
 extern "C" FUN_00e4ae20_Router* __cdecl hkMemoryRouter_getInstance();
 // @fnv 0x00e4ad10
-void FUN_00e4ae20_Object::ClearArrays()
+void hkxMesh_View::ClearArrays()
 {
     FNV_00e4ad10_Layout* object = reinterpret_cast<FNV_00e4ad10_Layout*>(this);
-    object->vtable = &DAT_010ec1dc;
+    object->vtable = &hkxMesh_vftable;
     FNV_00e4ad10_Allocator* heap = reinterpret_cast<FNV_00e4ad10_Allocator*>(hkMemoryRouter_getInstance()->m_pMemoryManager);
     int count = object->second.length;
-    FNV_00e4ad10_Ref** ppItems = object->second.objects;
+    hkReferencedObject_View27** ppItems = object->second.objects;
     for (int index = 0; index < count; index++)
     {
-        FNV_00e4ad10_Ref* entry = ppItems[index];
+        hkReferencedObject_View27* entry = ppItems[index];
         if (entry)
-            entry->FUN_00c905b0();
+            entry->hkReferencedObject_removeReference();
         ppItems[index] = 0;
     }
     object->second.length = 0;
@@ -165,9 +167,9 @@ void FUN_00e4ae20_Object::ClearArrays()
     ppItems = object->first.objects;
     for (int index = 0; index < count; index++)
     {
-        FNV_00e4ad10_Ref* entry = ppItems[index];
+        hkReferencedObject_View27* entry = ppItems[index];
         if (entry)
-            entry->FUN_00c905b0();
+            entry->hkReferencedObject_removeReference();
         ppItems[index] = 0;
     }
     object->first.length = 0;
@@ -176,7 +178,7 @@ void FUN_00e4ae20_Object::ClearArrays()
         heap->Free(object->first.objects, (size & 0x3fffffff) * 4);
     object->first.objects = 0;
     object->first.capacity = 0x80000000;
-    object->vtable = &DAT_0102e388;
+    object->vtable = &hkBaseObject_vftable;
 }
 
 class hkObjectE4AE
@@ -205,23 +207,23 @@ struct GeomArraysE4AB80
     int size;
     int capacityAndFlags;
 };
-struct GeomPairE4AB80
+struct hkGeometry_View4 // src: XBOX_RETAIL_PDB 0x829a7b50 (old: GeomPairE4AB80)
 {
     GeomArraysE4AB80 first;
     GeomArraysE4AB80 second;
-    void FUN_00cce530();
+    void hkGeometry_Destructor();
 };
 class TriangleInsertE4AB80
 {
   public:
     int InsertElements_Thunk(int allocator, int start, int values, int count);
 };
-class MeshSectionE4AB80
+class hkxMeshSection_View5 // src: XBOX_RETAIL_PDB 0x82b7e3d8 (old: MeshSectionE4AB80)
 {
   public:
     int unk00, unk04, unk08, unk0C, unk10, unk14;
     void* material;
-    void hkxMeshSection_appendGeometry(GeomPairE4AB80* geometryInOut, int materialIndex);
+    void hkxMeshSection_appendGeometry(hkGeometry_View4* geometryInOut, int materialIndex);
 };
 void ResizeAudioStream(void* mem, void* array, int sizeElem);
 template <class T> __forceinline void constructWithCopyRange(T* p, int n, T v)
@@ -246,7 +248,7 @@ void MeshE4AB80::CollectMeshSectionsWithRebasedIndices(GeoOutputE4AB80* output, 
         int baseVertex = output->vertices.m_iElementCount;
         if (materials != 0)
         {
-            void* material = ((MeshSectionE4AB80*)m_sections.m_data[iSectionIndex])->material;
+            void* material = ((hkxMeshSection_View5*)m_sections.m_data[iSectionIndex])->material;
             materialIndex = -1;
             int count = materials->m_iElementCount;
             for (int k = 0; k < count; ++k)
@@ -269,14 +271,14 @@ void MeshE4AB80::CollectMeshSectionsWithRebasedIndices(GeoOutputE4AB80* output, 
                 materials->m_iElementCount++;
             }
         }
-        GeomPairE4AB80 data;
+        hkGeometry_View4 data;
         data.first.capacityAndFlags = 0x80000000;
         data.second.capacityAndFlags = 0x80000000;
         data.first.data = 0;
         data.first.size = 0;
         data.second.data = 0;
         data.second.size = 0;
-        ((MeshSectionE4AB80*)m_sections.m_data[iSectionIndex])->hkxMeshSection_appendGeometry(&data, materialIndex);
+        ((hkxMeshSection_View5*)m_sections.m_data[iSectionIndex])->hkxMeshSection_appendGeometry(&data, materialIndex);
         for (int i = 0; i < data.second.size; ++i)
         {
             data.second.data[i].unk00 += baseVertex;
@@ -298,6 +300,6 @@ void MeshE4AB80::CollectMeshSectionsWithRebasedIndices(GeoOutputE4AB80* output, 
             void* al2 = r2->m_pMemoryManager;
             ((TriangleInsertE4AB80*)&output->triangles)->InsertElements_Thunk((int)al2, iTriangleStart, (int)pTriangles, tn);
         }
-        data.FUN_00cce530();
+        data.hkGeometry_Destructor();
     }
 }

@@ -5,7 +5,7 @@
 #include "../../../../include/StrArr.h"
 
 extern const float DAT_0109696c;
-extern const NiPoint3 DAT_011a9424;
+extern const NiPoint3 NiInterpolator_INVALID_POINT3; // src: XBOX_RETAIL_PDB 0x830439cc (old: DAT_011a9424)
 
 // @fnv 0x00a55b90
 // src: XBOX_RETAIL_PDB 0x00a55b90
@@ -25,7 +25,7 @@ bool NiBlendPoint3Interpolator::StoreSingleValue(float fTime, NiObjectNET* pkInt
         return true;
     }
 
-    m_kPoint3Value = DAT_011a9424;
+    m_kPoint3Value = NiInterpolator_INVALID_POINT3;
     kValue = m_kPoint3Value;
     return false;
 }
@@ -49,28 +49,28 @@ bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget,
     return bSuccess;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int x;
 };
-extern GlobalObjectO2_00a7b610 g_011f406c;
+extern NiRTTI_View3 NiBlendPoint3Interpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105654 (old: g_011f406c)
 // @fnv 0x00a55af0
 // src: COMMUNITY 0x00a55af0
-GlobalObjectO2_00a7b610* __cdecl NiBlendPoint3Interpolator_GetRTTI()
+NiRTTI_View3* __cdecl NiBlendPoint3Interpolator_GetRTTI()
 {
-    return &g_011f406c;
+    return &NiBlendPoint3Interpolator_ms_RTTI;
 }
 
-struct FUN_00a55ec0_shell : public NiBlendPoint3Interpolator
+struct NiBlendPoint3Interpolator_View5 : public NiBlendPoint3Interpolator // src: XBOX_RETAIL_PDB 0x82bc1c28 (old: FUN_00a55ec0_shell)
 {
     bool NiBlendPoint3Interpolator_IsEqual(NiObject*);
 };
 
-struct FUN_00a36fd0_tgt
+struct NiBlendInterpolator_View6 // src: XBOX_RETAIL_PDB 0x82b9b290 (old: FUN_00a36fd0_tgt)
 {
     bool NiBlendInterpolator_IsEqual(NiObject*);
 };
-struct Call_439090_tgt
+struct NiPoint3_View180 // src: XBOX_DEBUG_PDB 0x824f79f0 (old: Call_439090_tgt)
 {
     bool _Call_439090(const void*);
 };
@@ -81,49 +81,50 @@ struct Call_439090_tgt
 // pdb: NiBlendPoint3Interpolator::IsEqual | NiBlendPoint3Interpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool FUN_00a55ec0_shell::NiBlendPoint3Interpolator_IsEqual(NiObject* pkObject)
+bool NiBlendPoint3Interpolator_View5::NiBlendPoint3Interpolator_IsEqual(NiObject* pkObject)
 {
-    bool r = ((FUN_00a36fd0_tgt*)this)->NiBlendInterpolator_IsEqual(pkObject);
+    bool r = ((NiBlendInterpolator_View6*)this)->NiBlendInterpolator_IsEqual(pkObject);
     if (!r)
         return r;
-    r = ((Call_439090_tgt*)((char*)this + 0x30))->_Call_439090((char*)pkObject + 0x30);
+    r = ((NiPoint3_View180*)((char*)this + 0x30))->_Call_439090((char*)pkObject + 0x30);
     r = !r;
     return r;
 }
 
 namespace fnv_00a55ef0 {
-struct FUN_00a55ef0_shell : public NiBlendPoint3Interpolator
+struct NiBlendPoint3Interpolator_View6 : public NiBlendPoint3Interpolator // src: XBOX_RETAIL_PDB 0x82bc1cb8 (old: FUN_00a55ef0_shell)
 {
-    void AppendPoint3Value(void*);
+    void NiBlendPoint3Interpolator_GetViewerStrings(void*);
 };
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     void* p;
 };
-extern GlobalObjectO2_00a7b610 g_011f406c;
-char* NiViewerStrings_NiGetViewerString_Title(GlobalObjectO2_00a7b610);
+extern NiRTTI_View3 NiBlendPoint3Interpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105654 (old: g_011f406c)
+char* NiViewerStrings_NiGetViewerString_Title(NiRTTI_View3);
 struct ViewerBase
 {
     void NiBlendInterpolator_GetViewerStrings(void*);
 };
 struct ViewerPoint3
 {
-    char* GetViewerString_00a59af0(const char*);
+    char* NiPoint3_GetViewerString(const char*);
 };
 // @fnv 0x00a55ef0
+// src: XBOX_RETAIL_PDB 0x82bc1cb8
 // pdb: NiBlendPoint3Interpolator::GetViewerStrings | NiBlendPoint3Interpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00a55ef0_shell::AppendPoint3Value(void* pkStrings)
+void NiBlendPoint3Interpolator_View6::NiBlendPoint3Interpolator_GetViewerStrings(void* pkStrings)
 {
     ((ViewerBase*)this)->NiBlendInterpolator_GetViewerStrings(pkStrings);
     StrArr* arr = (StrArr*)pkStrings;
-    char* pElement = NiViewerStrings_NiGetViewerString_Title(g_011f406c);
+    char* pElement = NiViewerStrings_NiGetViewerString_Title(NiBlendPoint3Interpolator_ms_RTTI);
     unsigned int i = arr->m_usSize;
     if (i >= arr->m_usMaxSize)
         arr->SetSize(arr->m_usGrowBy + i);
     arr->SetAt(i, pElement);
-    pElement = ((ViewerPoint3*)((char*)this + 0x30))->GetViewerString_00a59af0("m_kPoint3Value");
+    pElement = ((ViewerPoint3*)((char*)this + 0x30))->NiPoint3_GetViewerString("m_kPoint3Value");
     i = arr->m_usSize;
     if (i >= arr->m_usMaxSize)
         arr->SetSize(arr->m_usGrowBy + i);
@@ -143,8 +144,8 @@ bool __stdcall NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiBlendPoint3
 }
 
 void __fastcall NiBlendInterpolator_NiBlendInterpolator(void*);
-extern int DAT_0109a49c;
-extern int _DAT_011a9424;
+extern int NiBlendPoint3Interpolator_vftable; // src: EXE 0x0109a49c (old: DAT_0109a49c)
+extern int NiInterpolator_INVALID_POINT3_View; // src: XBOX_RETAIL_PDB 0x830439cc (old: _DAT_011a9424)
 extern int _DAT_011a9428;
 extern int _DAT_011a942c;
 // @fnv 0x00a55a80
@@ -157,8 +158,8 @@ void* NiBlendPoint3Interpolator_CreateObject()
     if (p)
     {
         NiBlendInterpolator_NiBlendInterpolator(p);
-        *(void**)p = (void*)&DAT_0109a49c;
-        *(int*)((char*)p + 0x30) = _DAT_011a9424;
+        *(void**)p = (void*)&NiBlendPoint3Interpolator_vftable;
+        *(int*)((char*)p + 0x30) = NiInterpolator_INVALID_POINT3_View;
         *(int*)((char*)p + 0x34) = _DAT_011a9428;
         *(int*)((char*)p + 0x38) = _DAT_011a942c;
         *(unsigned char*)((char*)p + 0x3c) = 0;
@@ -167,7 +168,7 @@ void* NiBlendPoint3Interpolator_CreateObject()
     return 0;
 }
 
-struct FUN_00a37ec0_tgt
+struct NiBlendInterpolator_View10 // src: XBOX_RETAIL_PDB 0x82b9c268 (old: FUN_00a37ec0_tgt)
 {
     void NiBlendInterpolator_SaveBinary(NiStream&);
 };
@@ -175,7 +176,7 @@ struct NiColorSaveHelper
 {
     void SaveBinary(NiStream&);
 };
-struct FUN_00a37ec0_shell : public NiBlendPoint3Interpolator
+struct NiBlendPoint3Interpolator_View : public NiBlendPoint3Interpolator // src: XBOX_RETAIL_PDB 0x82bc16d8 (old: FUN_00a37ec0_shell)
 {
     void NiBlendPoint3Interpolator_SaveBinary(NiStream& kStream);
 };
@@ -183,9 +184,9 @@ struct FUN_00a37ec0_shell : public NiBlendPoint3Interpolator
 // src: XBOX_PDB 0x00a55ad0
 // pdb: NiBlendPoint3Interpolator::SaveBinary | NiBlendPoint3Interpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00a37ec0_shell::NiBlendPoint3Interpolator_SaveBinary(NiStream& kStream)
+void NiBlendPoint3Interpolator_View::NiBlendPoint3Interpolator_SaveBinary(NiStream& kStream)
 {
-    ((FUN_00a37ec0_tgt*)this)->NiBlendInterpolator_SaveBinary(kStream);
+    ((NiBlendInterpolator_View10*)this)->NiBlendInterpolator_SaveBinary(kStream);
     ((NiColorSaveHelper*)((char*)this + 0x30))->SaveBinary(kStream);
 }
 
@@ -210,7 +211,7 @@ struct CloneOwner
 {
     void NiBlendInterpolator_CopyMembers(void*, void*);
 };
-struct FUN_00a55b20_shell : public NiBlendPoint3Interpolator
+struct NiBlendPoint3Interpolator_View3 : public NiBlendPoint3Interpolator // src: XBOX_RETAIL_PDB 0x82bc1788 (old: FUN_00a55b20_shell)
 {
     void* NiBlendPoint3Interpolator_CreateClone(CloningProcess*);
 };
@@ -220,14 +221,14 @@ struct FUN_00a55b20_shell : public NiBlendPoint3Interpolator
 // pdb: NiBlendPoint3Interpolator::CreateClone | NiBlendPoint3Interpolator.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-void* FUN_00a55b20_shell::NiBlendPoint3Interpolator_CreateClone(CloningProcess* kCloning)
+void* NiBlendPoint3Interpolator_View3::NiBlendPoint3Interpolator_CreateClone(CloningProcess* kCloning)
 {
     NiBlendPoint3Interpolator* pkObject = static_cast<NiBlendPoint3Interpolator*>(BSFadeNode::operator new(0x40));
     if (pkObject)
     {
         NiBlendInterpolator_NiBlendInterpolator(pkObject);
-        *reinterpret_cast<void**>(pkObject) = &DAT_0109a49c;
-        *reinterpret_cast<int*>(reinterpret_cast<char*>(pkObject) + 0x30) = _DAT_011a9424;
+        *reinterpret_cast<void**>(pkObject) = &NiBlendPoint3Interpolator_vftable;
+        *reinterpret_cast<int*>(reinterpret_cast<char*>(pkObject) + 0x30) = NiInterpolator_INVALID_POINT3_View;
         *reinterpret_cast<int*>(reinterpret_cast<char*>(pkObject) + 0x34) = _DAT_011a9428;
         *reinterpret_cast<int*>(reinterpret_cast<char*>(pkObject) + 0x38) = _DAT_011a942c;
         *reinterpret_cast<char*>(reinterpret_cast<char*>(pkObject) + 0x3c) = 0;
@@ -248,14 +249,14 @@ void* FUN_00a55b20_shell::NiBlendPoint3Interpolator_CreateClone(CloningProcess* 
     return pkObject;
 }
 
-extern int DAT_0109a49c;
+extern int NiBlendPoint3Interpolator_vftable; // src: EXE 0x0109a49c (old: DAT_0109a49c)
 
-struct FUN_00a370b0_tgt
+struct NiBlendInterpolator_View7 // src: XBOX_RETAIL_PDB 0x82b9b3d0 (old: FUN_00a370b0_tgt)
 {
     void Init(void* a, float f, void* c);
 };
 
-struct FUN_00a55a10
+struct NiBlendPoint3Interpolator_View2 // src: XBOX_RETAIL_PDB 0x82bc15b8 (old: FUN_00a55a10)
 {
     int m_vptr;
     int unk04;
@@ -272,27 +273,28 @@ struct FUN_00a55a10
     NiPoint3 m_kPoint3Value;
     bool m_bValueValid;
 
-    FUN_00a55a10(void* a, float f, void* c);
+    NiBlendPoint3Interpolator_View2(void* a, float f, void* c);
 };
 
 // @fnv 0x00a55a10
-FUN_00a55a10::FUN_00a55a10(void* apArg, float f, void* c)
+// src: XBOX_RETAIL_PDB 0x82bc15b8
+NiBlendPoint3Interpolator_View2::NiBlendPoint3Interpolator_View2(void* apArg, float f, void* c)
 {
-    ((FUN_00a370b0_tgt*)this)->Init(apArg, f, c);
-    m_vptr = reinterpret_cast<int>(&DAT_0109a49c);
-    m_kPoint3Value = DAT_011a9424;
+    ((NiBlendInterpolator_View7*)this)->Init(apArg, f, c);
+    m_vptr = reinterpret_cast<int>(&NiBlendPoint3Interpolator_vftable);
+    m_kPoint3Value = NiInterpolator_INVALID_POINT3;
     m_bValueValid = false;
 }
 
-struct FUN_00a37980_tgt
+struct NiBlendInterpolator_View9 // src: XBOX_RETAIL_PDB 0x82b9bc38 (old: FUN_00a37980_tgt)
 {
     void NiBlendInterpolator_LoadBinary(NiObjectNET* kStream);
 };
-struct FUN_00a59be0_tgt
+struct NiColor_View7 // src: XBOX_RETAIL_PDB 0x82c07598 (old: FUN_00a59be0_tgt)
 {
-    void FUN_00a59be0(NiObjectNET* p);
+    void NiColor_LoadBinary(NiObjectNET* p);
 };
-struct FUN_00a55e60_cls : public NiBlendPoint3Interpolator
+struct NiBlendPoint3Interpolator_View4 : public NiBlendPoint3Interpolator // src: XBOX_RETAIL_PDB 0x82bc1ba0 (old: FUN_00a55e60_cls)
 {
     void NiBlendPoint3Interpolator_LoadBinary(NiObjectNET* kStream);
 };
@@ -300,12 +302,12 @@ struct FUN_00a55e60_cls : public NiBlendPoint3Interpolator
 // src: GAMEBRYO_LIB 0x00a55e60
 // pdb: NiBlendPoint3Interpolator::LoadBinary | NiBlendPoint3Interpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00a55e60_cls::NiBlendPoint3Interpolator_LoadBinary(NiObjectNET* kStream)
+void NiBlendPoint3Interpolator_View4::NiBlendPoint3Interpolator_LoadBinary(NiObjectNET* kStream)
 {
-    ((FUN_00a37980_tgt*)this)->NiBlendInterpolator_LoadBinary(kStream);
+    ((NiBlendInterpolator_View9*)this)->NiBlendInterpolator_LoadBinary(kStream);
     NiPoint3* pt = &m_kPoint3Value;
-    ((FUN_00a59be0_tgt*)pt)->FUN_00a59be0(kStream);
-    if (pt->x != DAT_011a9424.x || pt->y != DAT_011a9424.y || pt->z != DAT_011a9424.z)
+    ((NiColor_View7*)pt)->NiColor_LoadBinary(kStream);
+    if (pt->x != NiInterpolator_INVALID_POINT3.x || pt->y != NiInterpolator_INVALID_POINT3.y || pt->z != NiInterpolator_INVALID_POINT3.z)
     {
         m_bValidValue = true;
     }
@@ -382,7 +384,7 @@ bool BlendPointShell::NiBlendPoint3Interpolator_BlendValues(float fTime, NiObjec
     }
     if (!m_bValidValue)
     {
-        m_kPoint3Value = DAT_011a9424;
+        m_kPoint3Value = NiInterpolator_INVALID_POINT3;
         kValue = m_kPoint3Value;
         return false;
     }

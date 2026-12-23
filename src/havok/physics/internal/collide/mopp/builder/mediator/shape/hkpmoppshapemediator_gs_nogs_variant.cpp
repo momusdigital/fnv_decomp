@@ -25,7 +25,7 @@ struct FUN_00dd5210_Record
     int unk0c;
     int unk10;
 };
-struct FUN_00dd5210_Object
+struct hkpMoppShapeMediator_View2 // src: XBOX_RETAIL_PDB 0x82ad65a0 (old: FUN_00dd5210_Object)
 {
     int unk00;
     int unk04;
@@ -38,7 +38,7 @@ struct SpawnedBase
     virtual ~SpawnedBase()
     {}
 };
-class FUN_00dd52a0_cls : public SpawnedBase
+class hkpMoppShapeMediator_View3 : public SpawnedBase // src: XBOX_RETAIL_PDB 0x82ad6638 (old: FUN_00dd52a0_cls)
 {
   public:
     short unk04;
@@ -46,7 +46,7 @@ class FUN_00dd52a0_cls : public SpawnedBase
     hkpShapeContainer* m_src08;
     int m_result0c;
 
-    FUN_00dd52a0_cls* hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray);
+    hkpMoppShapeMediator_View3* hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray);
 };
 struct CpuAllocator
 {
@@ -67,8 +67,8 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void InitializeFields_00dd51d0();
-    CpuObject* FUN_00dd55a0(unsigned int flags);
+    void hkpMoppShapeMediator_Destructor();
+    CpuObject* hkpMoppShapeMediator_ScalarDeletingDestructor(unsigned int flags);
 };
 void __stdcall nullsub_83(int, int);
 struct FnvCpu_FUN_00dd5290_CpuObject

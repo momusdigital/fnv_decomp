@@ -1,7 +1,7 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/ballandsocket/hkpballandsocketconstraintdata.cpp
 
-struct FUN_00d541f0_class
+struct hkpBallAndSocketConstraintData_View3 // src: XBOX_DEBUG_PDB 0x834d8f20 (old: FUN_00d541f0_class)
 {
     void __thiscall hkpBallAndSocketConstraintData_setBodyToNotify(int bodyIdx);
 };
@@ -11,7 +11,7 @@ struct FUN_00d541f0_class
 // pdb: hkpBallAndSocketConstraintData::setBodyToNotify | hkpBallAndSocketConstraintData.obj | debug, upstream name already matches, high
 // pdb params: bodyIdx
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_00d541f0_class::hkpBallAndSocketConstraintData_setBodyToNotify(int bodyIdx)
+void __thiscall hkpBallAndSocketConstraintData_View3::hkpBallAndSocketConstraintData_setBodyToNotify(int bodyIdx)
 {
     *(reinterpret_cast<char*>(this) + 0x42) = 1 << bodyIdx;
 }
@@ -81,7 +81,7 @@ void FUN_00d541d0_class::hkpBallAndSocketConstraintData_setMaxLinearImpulse(floa
     unk44 = value;
 }
 
-struct FUN_00d54200_class
+struct hkpBallAndSocketConstraintData_View4 // src: XBOX_DEBUG_PDB 0x834d8ff8 (old: FUN_00d54200_class)
 {
     unsigned char __thiscall hkpBallAndSocketConstraintData_getNotifiedBodyIndex();
 };
@@ -89,7 +89,7 @@ struct FUN_00d54200_class
 // src: XBOX_PDB 0x00d54200
 // pdb: hkpBallAndSocketConstraintData::getNotifiedBodyIndex | hkpBallAndSocketConstraintData.obj | debug, upstream name already matches, high
 // pdb locals: assertBuf, ostr
-unsigned char FUN_00d54200_class::hkpBallAndSocketConstraintData_getNotifiedBodyIndex()
+unsigned char hkpBallAndSocketConstraintData_View4::hkpBallAndSocketConstraintData_getNotifiedBodyIndex()
 {
     return *(unsigned char*)((char*)this + 0x42) >> 1;
 }

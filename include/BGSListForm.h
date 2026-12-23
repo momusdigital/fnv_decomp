@@ -31,7 +31,7 @@ public:
     bool IsInList(BGSListForm*& form);
     void CopyConditionsFromListForm(TESForm* form);
     bool IsNotEqual(TESForm* form);
-    void Save_0058fcc0();
+    void BGSListForm_Save();
     int GetConditionIndex(TESForm* form);
     void SaveFormList(BGSSaveFormBuffer* buffer);
 };

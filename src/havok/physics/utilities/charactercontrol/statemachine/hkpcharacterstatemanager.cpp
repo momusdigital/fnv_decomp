@@ -23,23 +23,24 @@ void hkpCharacterStateManager::registerState(hkReferencedObject* state, int stat
     m_states[stateType] = state;
 }
 
-extern int DAT_010c9194;
-extern int _DAT_0102e388;
+extern int hkpCharacterStateManager_vftable; // src: EXE 0x010c9194 (old: DAT_010c9194)
+extern int hkBaseObject_vftable_View; // src: EXE 0x0102e388 (old: _DAT_0102e388)
 
-struct FUN_00cbc4a0
+struct hkpCharacterStateManager_View3 // src: XBOX_RETAIL_PDB 0x82992ec0 (old: FUN_00cbc4a0)
 {
     int* m_ppVirtualMethodTable;
     int m_auiShapeKeys;
     hkReferencedObject* m_states[11];
 
-    ~FUN_00cbc4a0();
+    ~hkpCharacterStateManager_View3();
 };
 
 // @fnv 0x00cbc4a0
+// src: XBOX_RETAIL_PDB 0x82992ec0
 // pdb: hkpCharacterStateManager::~hkpCharacterStateManager | hkpCharacterStateManager.obj | retail, object-file run extension, low
-FUN_00cbc4a0::~FUN_00cbc4a0()
+hkpCharacterStateManager_View3::~hkpCharacterStateManager_View3()
 {
-    m_ppVirtualMethodTable = reinterpret_cast<int*>(&DAT_010c9194);
+    m_ppVirtualMethodTable = reinterpret_cast<int*>(&hkpCharacterStateManager_vftable);
 
     for (int i = 0; i < 11; ++i)
     {
@@ -51,7 +52,7 @@ FUN_00cbc4a0::~FUN_00cbc4a0()
         }
     }
 
-    m_ppVirtualMethodTable = reinterpret_cast<int*>(&_DAT_0102e388);
+    m_ppVirtualMethodTable = reinterpret_cast<int*>(&hkBaseObject_vftable_View);
 }
 
 // 0x00cbc510 is the manager lookup bound by hkpcharactercontext.cpp: a pointer table at +0x08, not a character state.
@@ -59,12 +60,12 @@ struct CharacterStateSlotTable
 {
     int m_auiShapeKeys[2];
     hkReferencedObject* m_states[32];
-    hkReferencedObject* GetIndexedValue_00cbc510(int index);
+    hkReferencedObject* hkpCharacterStateManager_getState(int index);
 };
 
 // @fnv 0x00cbc510
-// src: GUESS 0x00cbc510 (confidence: low)
-hkReferencedObject* CharacterStateSlotTable::GetIndexedValue_00cbc510(int index)
+// src: XBOX_RETAIL_PDB 0x82992f68
+hkReferencedObject* CharacterStateSlotTable::hkpCharacterStateManager_getState(int index)
 {
     return m_states[index];
 }
@@ -84,18 +85,19 @@ struct FnvCpu_FUN_00cbc520_CpuAllocatorHolder
     FnvCpu_FUN_00cbc520_CpuAllocator* allocator;
 };
 FnvCpu_FUN_00cbc520_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00cbc520_CpuObject
+struct hkpCharacterStateManager_View2 // src: XBOX_RETAIL_PDB 0x82992ec0 (old: FnvCpu_FUN_00cbc520_CpuObject)
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00cbc4a0();
-    FnvCpu_FUN_00cbc520_CpuObject* FUN_00cbc520(unsigned int flags);
+    void hkpCharacterStateManager_Destructor();
+    hkpCharacterStateManager_View2* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00cbc520
+// src: XBOX_RETAIL_PDB 0x82992f78
 // pdb: hkpCharacterStateManager::`scalar deleting destructor' | hkpCharacterStateManager.obj | retail, vtable slot, high
-FnvCpu_FUN_00cbc520_CpuObject* FnvCpu_FUN_00cbc520_CpuObject::FUN_00cbc520(unsigned int flags)
+hkpCharacterStateManager_View2* hkpCharacterStateManager_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00cbc4a0();
+    hkpCharacterStateManager_Destructor();
     if (flags & 1)
     {
         FnvCpu_FUN_00cbc520_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

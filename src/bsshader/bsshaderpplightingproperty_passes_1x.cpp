@@ -21,7 +21,7 @@ extern const char DAT_010bc580[];
 extern const char DAT_010bc5e8[];
 extern const char DAT_010bc5f4[];
 
-struct FUN_00bdac00_t : BSShaderPPLightingProperty
+struct BSShaderPPLightingProperty_View24 : BSShaderPPLightingProperty // src: XBOX_RETAIL_PDB 0x828fbfa0 (old: FUN_00bdac00_t)
 {
     void* BSShaderPPLightingProperty_AddTexturePass_1x(NiGeometry*, ShadowSceneLight*, unsigned short*, bool, bool*, bool, bool, bool, bool, bool,
                        bool);
@@ -32,7 +32,7 @@ struct FUN_00bdac00_t : BSShaderPPLightingProperty
 // pdb: BSShaderPPLightingProperty::AddTexturePass_1x | BSShaderPPLightingProperty_Passes_1x.obj | retail, string-set bridge, high
 // pdb params: apGeom, apLight, asCount, abUpdateList, abFirst, abSkinned, abMultitexture, abFacegenBlend, abVertexColors, abTreeBranch, abHair
 // pdb locals: ppass, pname, perror
-void* FUN_00bdac00_t::BSShaderPPLightingProperty_AddTexturePass_1x(NiGeometry* apGeom, ShadowSceneLight* apLight, unsigned short* asCount,
+void* BSShaderPPLightingProperty_View24::BSShaderPPLightingProperty_AddTexturePass_1x(NiGeometry* apGeom, ShadowSceneLight* apLight, unsigned short* asCount,
                                    bool abUpdateList, bool* abFirst, bool abSkinned, bool abMultitexture,
                                    bool abFacegenBlend, bool abVertexColors, bool abTreeBranch, bool abHair)
 {

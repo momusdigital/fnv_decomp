@@ -195,7 +195,7 @@ int ElemPool::AllocElem(int aiArg1, int aiArg2, const Elem& arElem)
     return idx;
 }
 
-struct FUN_00d9ce00_Class
+struct hkAabbTree_NodeManager // src: XBOX_RETAIL_PDB 0x82a8ecd0 (old: FUN_00d9ce00_Class)
 {
     int base;
     int value;
@@ -207,7 +207,7 @@ struct FUN_00d9ce00_Class
 };
 
 // @fnv 0x00d9ce00
-int* FUN_00d9ce00_Class::PopItem(int first, int second, int* output)
+int* hkAabbTree_NodeManager::PopItem(int first, int second, int* output)
 {
     if (count == 0)
         hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_NodeManager_reserve(value + 0x80, first, second);
@@ -333,7 +333,7 @@ hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
 // The object that owns the two buffers: items of 48 bytes and items of 4
 // bytes, each with its own data pointer, item count and capacity.
-struct FUN_00d9c010_cls {
+struct hkAabbTree_NodeManager_View2 { // src: XBOX_RETAIL_PDB 0x82a8e698 (old: FUN_00d9c010_cls)
     void* m_data0;   // 0x00
     int m_count0;    // 0x04
     int m_capacity0; // 0x08
@@ -345,7 +345,7 @@ struct FUN_00d9c010_cls {
 
 // @fnv 0x00d9c010
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::NodeManager::~NodeManager | hkAabbTree.obj | retail, object-file run extension, low
-void FUN_00d9c010_cls::ClearBuffers()
+void hkAabbTree_NodeManager_View2::ClearBuffers()
 {
     {
         hkMemoryRouter* audio = hkMemoryRouter_getInstance();
@@ -374,7 +374,7 @@ namespace fnv_00d9c090 {
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00d9c090_cls {
+struct hkAabbTree_NodeManager_View3 { // src: XBOX_RETAIL_PDB 0x82a8e740 (old: FUN_00d9c090_cls)
     void* m_pData2;
     int m_iCount2;
     unsigned int m_uCapBits2;
@@ -388,7 +388,7 @@ struct FUN_00d9c090_cls {
 // @fnv 0x00d9c090
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::NodeManager::~NodeManager | hkAabbTree.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkAabbTree<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::hkAabbTree<hkAabbTreeData::hkAabbTreeAabb,unsigned int>
-void FUN_00d9c090_cls::ClearArrays()
+void hkAabbTree_NodeManager_View3::ClearArrays()
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -487,16 +487,16 @@ Glyph20* FUN_00d9c280_cls::PopGlyphRecord(int* outRecord, unsigned short* inChar
 }  // namespace fnv_00d9c280
 
 namespace fnv_00d9c320 {
-extern int DAT_010d40ac;
+extern int g_hkAabbTree_vftable; // src: EXE 0x010d40ac (old: DAT_010d40ac)
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct SubObject_b3483 {
+struct hkAabbTree_NodeManager_View6 { // src: XBOX_RETAIL_PDB 0x82a8e740 (old: SubObject_b3483)
     int unk00;
     void Release();
 };
 
-struct FUN_00d9c320_cls {
+struct hkAabbTree_View3 { // src: XBOX_RETAIL_PDB 0x82a8eb00 (old: FUN_00d9c320_cls)
     int m_vptr;
     int unk04;
     int unk08;
@@ -504,18 +504,18 @@ struct FUN_00d9c320_cls {
     int unk10;
     int unk14;
     int unk18;
-    SubObject_b3483 m_sub;
+    hkAabbTree_NodeManager_View6 m_sub;
 
     void BaseRelease();
-    FUN_00d9c320_cls* Destroy(unsigned char acFlags);
+    hkAabbTree_View3* Destroy(unsigned char acFlags);
 };
 
 // Sets the vtable, calls BaseRelease and the sub-object's Release, and if bit 0 of acFlags is set frees this object through the audio allocator.
 // @fnv 0x00d9c320
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::`scalar deleting destructor' | hkAabbTree.obj | retail, vtable slot, high
-FUN_00d9c320_cls* FUN_00d9c320_cls::Destroy(unsigned char acFlags)
+hkAabbTree_View3* hkAabbTree_View3::Destroy(unsigned char acFlags)
 {
-    m_vptr = (int)&DAT_010d40ac;
+    m_vptr = (int)&g_hkAabbTree_vftable;
     BaseRelease();
     m_sub.Release();
     if (acFlags & 1) {
@@ -558,7 +558,7 @@ inline void PushTreeNode(hkArrayBase<D9C360Node*>& stack, D9C360Node* n)
     stack.m_data[stack.m_iElementCount++] = n;
 }
 
-struct D9C360Tree {
+struct hkAabbTree_View8 { // src: XBOX_RETAIL_PDB 0x82a8eb98 (old: D9C360Tree)
     int unk00;
     int unk04;
     int unk08;
@@ -576,7 +576,7 @@ struct D9C360Tree {
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::checkConsistency | hkAabbTree.obj | retail, object-file gap fill, high
 // pdb params: root, skipNode
 // pdb locals: stack, childSkip0
-void D9C360Tree::hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_checkConsistency(D9C360Node* root, void* skipNode)
+void hkAabbTree_View8::hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_checkConsistency(D9C360Node* root, void* skipNode)
 {
     if (!root)
         return;
@@ -641,7 +641,7 @@ struct S_00d9d650_Node
     }
 };
 
-struct S_00d9d650_Pool
+struct hkAabbTree_NodeManager_View // src: XBOX_RETAIL_PDB 0x82a8ecd0 (old: S_00d9d650_Pool)
 {
     void hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_NodeManager_reserve(int size, S_00d9d650_Node** rootNode, int* rootIdx);
     S_00d9d650_Node* PopItem(S_00d9d650_Node** root, int* a, int* b);
@@ -656,9 +656,9 @@ struct S_00d9d650_Tree
     S_00d9d650_Node* m_pTreeNode;
     int m_14;
     int m_iNodeCount;
-    S_00d9d650_Pool m_kNodePool;
+    hkAabbTree_NodeManager_View m_kNodePool;
 
-    void ProcessEntries_00d9d1c0(S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Node* root, hkArray<int>& out, int depth);
+    void hkAabbTree_buildTreeInternal(S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Node* root, hkArray<int>& out, int depth);
     void MergeNode(S_00d9d650_Node* root, int a, int b);
     void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_checkConsistency(S_00d9d650_Node* root, int skipNode);
     void BuildTree(const S_00d9d650_Aabb* aabbs, const int* keys, int n, hkArray<int>& out) throw();
@@ -693,7 +693,7 @@ void S_00d9d650_Tree::BuildTree(const S_00d9d650_Aabb* aabbs, const int* keys, i
         }
         else
         {
-            ProcessEntries_00d9d1c0(tmp.m_data, keys, n, m_pTreeNode, out, 0);
+            hkAabbTree_buildTreeInternal(tmp.m_data, keys, n, m_pTreeNode, out, 0);
         }
         MergeNode(m_pTreeNode, m_14, 0x7fffffff);
         hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_checkConsistency(m_pTreeNode, 0);
@@ -718,7 +718,7 @@ struct Resolver_d9c520
 };
 
 
-struct Pool_d9c520
+struct hkAabbTree_View12 // src: XBOX_RETAIL_PDB 0x82a8ee10 (old: Pool_d9c520)
 {
     int unk00;
     int unk04;
@@ -738,7 +738,7 @@ struct Pool_d9c520
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::checkConsistency | hkAabbTree.obj | retail, object-file gap fill, high
 // pdb params: root, skipNode
 // pdb locals: stack, childSkip0
-void Pool_d9c520::hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_checkConsistency(Node_d9c520* root, int skipNode)
+void hkAabbTree_View12::hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_checkConsistency(Node_d9c520* root, int skipNode)
 {
     if (root != 0)
     {
@@ -797,7 +797,7 @@ public:
     void Hkaabbtree_AppendElement_Thunk(NodeD9C7* pkNode);
 };
 
-class FUN_00d9c7d0_C {
+class hkAabbTree_View4 { // src: XBOX_RETAIL_PDB 0x82a8f100 (old: FUN_00d9c7d0_C)
 public:
     char unk00[0x10];
     NodeD9C7* m_pkTreeNode;
@@ -815,7 +815,7 @@ public:
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::remove | hkAabbTree.obj | retail, call graph (shared callers), high
 // pdb params: leafIdx
 // pdb locals: toDeleteIdx
-void FUN_00d9c7d0_C::hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_remove(NodeD9C7* leafIdx)
+void hkAabbTree_View4::hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_remove(NodeD9C7* leafIdx)
 {
     if (!(m_pkTreeNode->m_usFlags & 0x8000)) {
         NodeD9C7* pkOther;
@@ -838,11 +838,11 @@ inline void hkVector4::set(float x, float y, float z, float w)
     m_vComponents = _mm_setr_ps(x, y, z, w);
 }
 
-extern hkVector4 DAT_01267e30;
+extern hkVector4 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 
-struct FUN_00d9c110_cls {
-    virtual ~FUN_00d9c110_cls();
+struct hkAabbTree_View9 { // src: XBOX_RETAIL_PDB 0x82a8e7e8 (old: FUN_00d9c110_cls)
+    virtual ~hkAabbTree_View9();
     unsigned int m10;
     unsigned int m14;
     unsigned int m18;
@@ -855,15 +855,16 @@ struct FUN_00d9c110_cls {
     hkVector4 m50;
     hkVector4 m60;
     hkVector4 m70;
-    FUN_00d9c110_cls();
+    hkAabbTree_View9();
 };
 
 // @fnv 0x00d9c110
+// src: XBOX_RETAIL_PDB 0x82a8e7e8
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::hkAabbTree<hkAabbTreeData::hkAabbTreeAabb,unsigned int> | hkAabbTree.obj | retail, call graph, high
 // pdb params: bitOffsetLow, bitOffsetHigh, bitScale
-FUN_00d9c110_cls::FUN_00d9c110_cls() {
-    m40 = DAT_01267e30;
-    m50 = DAT_01267e30;
+hkAabbTree_View9::hkAabbTree_View9() {
+    m40 = hkVector4Zero;
+    m50 = hkVector4Zero;
     hkVector4 v;
     v.set(1.0f, 1.0f, 1.0f, 0.0f);
     m10 = 0;
@@ -916,7 +917,7 @@ struct S_00d9af30_Pool {
     S_00d9af30_Node* m_pData;
     S_00d9af30_Node* __thiscall ComputeValue_00d9a4c0(int);
 };
-struct S_00d9af30 {
+struct XGRAPHICS_VerNode { // src: XBOX_DEBUG_PDB 0x83c45010 (old: S_00d9af30)
     int unk00;
     int unk04;
     int unk08;
@@ -931,7 +932,7 @@ struct S_00d9af30 {
 // @fnv 0x00d9af30
 // pdb: XGRAPHICS::VerNode::MergeNode | vercore.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: pn
-void __thiscall S_00d9af30::MergeNode(S_00d9af30_Node* apNode, int a, int b)
+void __thiscall XGRAPHICS_VerNode::MergeNode(S_00d9af30_Node* apNode, int a, int b)
 {
     apNode->unk2c = b;
     if ((apNode->m_flags & 0x80000000) == 0) {
@@ -955,7 +956,7 @@ struct S00d9a4c0_Cls {
     Block32* __thiscall ComputeValue_00d9a4c0(int key);
 };
 
-__declspec(noalias) void __stdcall ProcessEntries_00d9b240(int key, unsigned int* out);
+__declspec(noalias) void __stdcall hkAabbTree_removeLeafInternal(int key, unsigned int* out);
 
 struct MapD9 {
     int m00;
@@ -966,7 +967,7 @@ struct MapD9 {
     int m14;
     int m18;
     S00d9a4c0_Cls m1c;
-    void ProcessEntries_00d9afe0(int a1, int a2, int a3);
+    void hkAabbTree_addLeafInternal(int a1, int a2, int a3);
     void SetBlockForKey(int key, const Block32* src);
 };
 
@@ -981,13 +982,13 @@ void MapD9::SetBlockForKey(int key, const Block32* src) {
         return;
     }
     unsigned int tmp;
-    ProcessEntries_00d9b240(key, &tmp);
+    hkAabbTree_removeLeafInternal(key, &tmp);
     Block32* out = m1c.ComputeValue_00d9a4c0(key);
     __m128 hi = src->m10;
     __m128 lo = src->m00;
     out->m00 = lo;
     out->m10 = hi;
-    ProcessEntries_00d9afe0(m14, key, tmp);
+    hkAabbTree_addLeafInternal(m14, key, tmp);
 }
 
 extern __m128 DAT_010c7170;
@@ -998,7 +999,7 @@ struct S_00d9c180_Base
     virtual void Reserved0();
 };
 
-struct __declspec(align(16)) FUN_00d9c180 : S_00d9c180_Base
+struct __declspec(align(16)) hkAabbTree_View11 : S_00d9c180_Base // src: XBOX_RETAIL_PDB 0x82a8e878 (old: FUN_00d9c180)
 {
     int unk04;
     int unk08;
@@ -1016,14 +1017,15 @@ struct __declspec(align(16)) FUN_00d9c180 : S_00d9c180_Base
     hkVector4 unk50;
     hkVector4 unk60;
     hkVector4 unk70;
-    FUN_00d9c180(const hkVector4* a, const hkVector4* b, const hkVector4* c);
+    hkAabbTree_View11(const hkVector4* a, const hkVector4* b, const hkVector4* c);
 };
 
 // Copies three input vectors into fields, computes a reciprocal approximation into unk70, and sets unk10 and unk18 to zero and unk14 to 0x7fff.
 // @fnv 0x00d9c180
+// src: XBOX_RETAIL_PDB 0x82a8e878
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16,unsigned short> | hkAabbTree.obj | retail, object-file run extension, low
 // pdb params: bitOffsetLow, bitOffsetHigh, bitScale
-FUN_00d9c180::FUN_00d9c180(const hkVector4* apVecA, const hkVector4* apVecB, const hkVector4* apVecC)
+hkAabbTree_View11::hkAabbTree_View11(const hkVector4* apVecA, const hkVector4* apVecB, const hkVector4* apVecC)
 {
     unk40.m_vComponents = apVecA->m_vComponents;
     unk50.m_vComponents = apVecB->m_vComponents;
@@ -1039,27 +1041,28 @@ FUN_00d9c180::FUN_00d9c180(const hkVector4* apVecA, const hkVector4* apVecB, con
     unk14 = 0x7fff;
 }
 
-extern const void* DAT_010d40a4[];
+extern const void* hkAabbTree_vftable[]; // src: EXE 0x010d40a4 (old: DAT_010d40a4)
 
 struct TreeDeleteNodeManagerD9C2 {
     void ClearBuffers();
 };
 
-struct TreeDeleteD9C2 {
+struct hkAabbTree_View6 { // src: XBOX_RETAIL_PDB 0x82a8ea68 (old: TreeDeleteD9C2)
     const void** m_ppVirtualMethodTable;
     int unk04, unk08, unk0c, unk10, unk14, unk18;
     TreeDeleteNodeManagerD9C2 m_kNodeCollection;
 
     void UpdateState_00d9be30();
-    TreeDeleteD9C2* FUN_00d9c2e0(unsigned char flags);
+    hkAabbTree_View6* ScalarDeletingDestructor(unsigned char flags);
 };
 
 // Assigns a global address to a field, calls two member functions, optionally deallocates this when flags bit 0 is set, then returns this.
 // @fnv 0x00d9c2e0
+// src: XBOX_RETAIL_PDB 0x82a8ea68
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::`scalar deleting destructor' | hkAabbTree.obj | retail, vtable slot, high
-TreeDeleteD9C2* TreeDeleteD9C2::FUN_00d9c2e0(unsigned char flags)
+hkAabbTree_View6* hkAabbTree_View6::ScalarDeletingDestructor(unsigned char flags)
 {
-    m_ppVirtualMethodTable = DAT_010d40a4;
+    m_ppVirtualMethodTable = hkAabbTree_vftable;
     UpdateState_00d9be30();
     m_kNodeCollection.ClearBuffers();
     if (flags & 1) {

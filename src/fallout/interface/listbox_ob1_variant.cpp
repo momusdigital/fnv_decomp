@@ -8,7 +8,7 @@ public:
     PkgObj* ExtraDataList_GetPackageExtra();
     FormObj* ExtraDataList_GetScript();
     short ExtraDataList_GetCount();
-    void* FUN_004459e0(unsigned int flags);
+    void* ItemChange_ScalarDeletingDestructor(unsigned int flags);
 };
 #include "../../../include/BSSimpleArray.h"
 #include "../../../include/Tile.h"
@@ -30,14 +30,14 @@ struct G2
 };
 extern G2 g_011d8b54;
 void AddToHeadList(int* arg);
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool bClear);
 };
 extern int DAT_010703b4;
-struct FUN_00723f30_shell : GlobalObject_00869f00
+struct BSSimpleArray_View383 : BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x829d8058 (confidence: medium) (old: FUN_00723f30_shell)
 {
-    void SetVtableAndProcessState_00723f30();
+    void BSSimpleArray_Destructor_34();
 };
 struct AX
 {
@@ -50,26 +50,26 @@ struct FUN_00723f50_shell : AX
     AX* InitializeArrayView();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_00724140_shell
+struct ListBox_View48 // src: XBOX_DEBUG_PDB 0x829d56f0 (old: FUN_00724140_shell)
 {
-    void __thiscall FUN_00722880();
+    void __thiscall ListBox_Destructor_4();
     void* __thiscall Destroy(unsigned int flags);
 };
-struct FUN_007a51c0_shell
+struct ListBox_View165 // src: XBOX_DEBUG_PDB 0x82a81568 (old: FUN_007a51c0_shell)
 {
-    void FUN_007a51c0();
+    void ListBox_Destructor_16();
 };
 void _Deallocate(void* p);
-struct FUN_007a61f0_shell
+struct ListBox_View170 // src: XBOX_RETAIL_PDB 0x825681f0 (old: FUN_007a61f0_shell)
 {
-    void* FUN_007a61f0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 struct FUN_007a62e0_shell
 {
     int a;
     int b;
     char c;
-    FUN_007a62e0_shell* __thiscall InitializeFields_007a62e0(int param2, int* param3);
+    FUN_007a62e0_shell* __thiscall ListBoxItem_Constructor(int param2, int* param3);
 };
 struct RecursiveLock;
 struct NiAVObject;
@@ -83,33 +83,33 @@ struct ListboxSelectionCallView
     bool SetSelection(Tile* apItem, int apSelect);
     bool SetSelection_Thunk(Tile* apSelectItem);
 };
-struct FUN_007d8e80_shell
+struct ListBox_View191 // src: XBOX_DEBUG_PDB 0x82ac5768 (old: FUN_007d8e80_shell)
 {
-    void* FUN_007d8e80(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-void __fastcall FUN_007d6f80(void*);
+void __fastcall ListBox_Destructor_17(void*);
 void __cdecl _Deallocate(void*);
-struct FUN_007d8eb0_shell
+struct ListBox_View98 // src: XBOX_DEBUG_PDB 0x82ac38e8 (old: FUN_007d8eb0_shell)
 {
-    void __thiscall FUN_007d7d30();
-    void* __thiscall FUN_007d8eb0(unsigned int flags);
+    void __thiscall ListBox_Destructor_18();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl _Deallocate(void*);
 struct ListBoxSortList
 {
     void __thiscall Sort(int(__cdecl* cmp)(void*, void*));
 };
-struct FUN_00721410_class
+struct ListBox_View37 // src: XBOX_RETAIL_PDB 0x824ff078 (old: FUN_00721410_class)
 {
     ListBoxSortList list;
     void __thiscall ListBox_enum_ActorValue_Index_Synchronize();
     void __thiscall ListBox_enum_ActorValue_Index_Sort(void* apCompareFn);
 };
 extern "C" char str_010703dc[];
-struct FUN_00723fa0_shell : AX
+struct BSSimpleArray_View387 : AX // src: XBOX_DEBUG_PDB 0x829d8280 (old: FUN_00723fa0_shell)
 {
     int* vtable;
-    FUN_00723fa0_shell* __thiscall SetVirtualTableAndProcessState_00723fa0();
+    BSSimpleArray_View387* __thiscall BSSimpleArray_Constructor_18();
 };
 struct FUN_00723ff0_shell : AX
 {
@@ -117,18 +117,18 @@ struct FUN_00723ff0_shell : AX
     FUN_00723ff0_shell* Constructor();
 };
 extern int DAT_01070404;
-struct FUN_00724070_shell : GlobalObject_00869f00
+struct FUN_00724070_shell : BSSimpleArray_View
 {
     void SetVtableAndProcessState_00724070();
 };
-struct FUN_007241d0_shell : FUN_00723f30_shell
+struct BSSimpleArray_View390 : BSSimpleArray_View383 // src: XBOX_RETAIL_PDB 0x824fcbf8 (old: FUN_007241d0_shell)
 {
-    void* __thiscall FUN_007241d0(unsigned int flags);
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_77(unsigned int flags);
 };
-struct FUN_00724290_shell
+struct BSSimpleArray_View151 // src: XBOX_RETAIL_PDB 0x824fcd98 (old: FUN_00724290_shell)
 {
     void __thiscall SetVtableAndProcessState_00724070();
-    void* __thiscall FUN_00724290(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 struct FUN_007242c0_shell
 {
@@ -137,14 +137,14 @@ struct FUN_007242c0_shell
 int GetTileValueID(const char*, int);
 extern int DAT_011d8cd8;
 extern int DAT_011d8cdc;
-void __cdecl ProcessEntries_00724930();
-struct FUN_00721bc0_shell
+void __cdecl Synchronize();
+struct ListBox_View39 // src: XBOX_RETAIL_PDB 0x824ff0b0 (old: FUN_00721bc0_shell)
 {
     int x;
     void __thiscall SortEntriesAndRefresh(int(__cdecl* apCompareFn)(void*, void*));
-    void __thiscall ProcessEntries_00724930();
+    void __thiscall Synchronize();
 };
-struct FUN_00723030_Holder
+struct ListBox_View125 // src: XBOX_RETAIL_PDB 0x82506ad8 (old: FUN_00723030_Holder)
 {
     int _p0;
     int _p1;
@@ -152,143 +152,143 @@ struct FUN_00723030_Holder
     Tile* _t;
     bool IsTileMenu(Menu* p);
 };
-struct FUN_00725aa0_shell
+struct ListBox_View130 // src: XBOX_RETAIL_PDB 0x824fe4f0 (old: FUN_00725aa0_shell)
 {
     void __thiscall ProcessSlots();
 };
-struct FUN_00723310_shell
+struct ListBox_View126 // src: XBOX_RETAIL_PDB 0x824ff158 (old: FUN_00723310_shell)
 {
     ListBoxSortList list;
     void __thiscall SortListAndProcessSlots(int(__cdecl* apCompareFn)(void*, void*));
 };
-struct FUN_00723ac0_shell
+struct ListBox_View45 // src: XBOX_RETAIL_PDB 0x824ff190 (old: FUN_00723ac0_shell)
 {
     void __thiscall ListBox_unsigned_int_Synchronize();
     void __thiscall ListBox_unsigned_int_Sort(void* apCompareFn);
 };
-struct FUN_00723f00_shell : AX
+struct BSSimpleArray_View382 : AX // src: XBOX_DEBUG_PDB 0x829d8010 (old: FUN_00723f00_shell)
 {
     int* vtable;
-    FUN_00723f00_shell* __thiscall SetVirtualTableAndProcessState_00723f00();
+    BSSimpleArray_View382* __thiscall BSSimpleArray_Constructor_17();
 };
-struct FUN_00723fd0_shell : GlobalObject_00869f00
+struct BSSimpleArray_View389 : BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x829d82c8 (confidence: medium) (old: FUN_00723fd0_shell)
 {
-    void __thiscall UpdateState_00723fd0();
+    void __thiscall BSSimpleArray_Destructor_36();
 };
-struct FUN_00724090_shell
+struct ListBox_View46 // src: XBOX_DEBUG_PDB 0x829d2a60 (old: FUN_00724090_shell)
 {
-    void __thiscall FUN_00721150();
-    void* __thiscall FUN_00724090(unsigned int flags);
+    void __thiscall ListBox_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00721920_shell
+struct ListBox_View119 // src: XBOX_DEBUG_PDB 0x829d3a70 (old: FUN_00721920_shell)
 {
-    void __thiscall FUN_00721920();
+    void __thiscall ListBox_Destructor_2();
 };
-struct FUN_007240e0_shell
+struct ListBox_View127 // src: XBOX_RETAIL_PDB 0x824ff248 (old: FUN_007240e0_shell)
 {
-    void* __thiscall FUN_007240e0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00724110_This
+struct ListBox_View47 // src: XBOX_DEBUG_PDB 0x829d48b0 (old: FUN_00724110_This)
 {
-    void __thiscall FUN_007220d0();
-    void* __thiscall FUN_00724110(unsigned int flags);
+    void __thiscall ListBox_Destructor_3();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct S_00724170
+struct ListBox_View105 // src: XBOX_RETAIL_PDB 0x824ff3c8 (old: S_00724170)
 {
-    void __thiscall FUN_00723070();
-    void* __thiscall FUN_00724170(unsigned int flags);
+    void __thiscall ListBox_Destructor_5();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_007241a0_shell
+struct ListBox_View49 // src: XBOX_RETAIL_PDB 0x824ff448 (old: FUN_007241a0_shell)
 {
     void __thiscall FUN_00723820();
-    void* __thiscall FUN_007241a0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct Helper_00723fd0
+struct BSSimpleArray_View485 // src: XBOX_DEBUG_PDB 0x829d82c8 (confidence: medium) (old: Helper_00723fd0)
 {
-    void __thiscall UpdateState_00723fd0();
+    void __thiscall BSSimpleArray_Destructor_36();
 };
-struct FUN_00724230_shell
+struct BSSimpleArray_View391 // src: XBOX_RETAIL_PDB 0x824fccc8 (old: FUN_00724230_shell)
 {
-    void* __thiscall FUN_00724230(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00724260_shell
+struct BSSimpleArray_View150 // src: XBOX_RETAIL_PDB 0x824fcd30 (old: FUN_00724260_shell)
 {
     void __thiscall ResetVirtualTableAndClear_00724020();
-    void* __thiscall FUN_00724260(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct Member_007a8b10
+struct ListBox_View206 // src: XBOX_DEBUG_PDB 0x82a2d888 (old: Member_007a8b10)
 {
-    ~Member_007a8b10();
+    ~ListBox_View206();
 };
-struct FUN_007643c0_p07 : Member_007a8b10
+struct ListBox_View149 : ListBox_View206 // src: XBOX_RETAIL_PDB 0x82533c70 (old: FUN_007643c0_p07)
 {
-    Member_007a8b10* __thiscall DestroySelf(unsigned int flags);
+    ListBox_View206* __thiscall DestroySelf(unsigned int flags);
 };
 struct ListBoxSortList;
-struct FUN_007a6480_shell
+struct ListBox_View172 // src: XBOX_RETAIL_PDB 0x825682d0 (old: FUN_007a6480_shell)
 {
     void __thiscall ListBox_TESQuest_Synchronize();
 };
-struct FUN_007a22a0_shell
+struct ListBox_View158 // src: XBOX_RETAIL_PDB 0x82569510 (old: FUN_007a22a0_shell)
 {
-    void __thiscall SortEntriesAndRefresh_007a22a0(int(__cdecl* apCompareFn)(void*, void*));
+    void __thiscall ListBox_Sort_2(int(__cdecl* apCompareFn)(void*, void*));
 };
-struct FUN_007a30a0_Holder
+struct ListBox_View81 // src: XBOX_RETAIL_PDB 0x824fc588 (old: FUN_007a30a0_Holder)
 {
     int* __thiscall FindNodeValue(int, unsigned char);
     int __thiscall ListBox_ItemChange_GetTileAt(int, unsigned char);
 };
-struct FUN_007a80e0_shell
+struct ListBox_View179 // src: XBOX_RETAIL_PDB 0x82565ed0 (old: FUN_007a80e0_shell)
 {
     int* __thiscall ListBox_TESChallenge_Synchronize();
 };
-struct FUN_007a5700_shell
+struct ListBox_View166 // src: XBOX_RETAIL_PDB 0x82567e08 (old: FUN_007a5700_shell)
 {
     int* __thiscall SortEntriesAndInitializeSceneNodes(int(__cdecl* apCompareFn)(void*, void*));
 };
-struct FUN_007a1aa0_shell
+struct BSSimpleArray_View396 // src: XBOX_RETAIL_PDB 0x8256b6f8 (old: FUN_007a1aa0_shell)
 {
     void BSSimpleArray_BSStringT_char_1024_dtor();
 };
-struct FUN_007a6100_shell : FUN_007a1aa0_shell
+struct BSSimpleArray_View400 : BSSimpleArray_View396 // src: XBOX_RETAIL_PDB 0x8256b768 (old: FUN_007a6100_shell)
 {
-    void* __thiscall FUN_007a6100(unsigned int flags);
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_85(unsigned int flags);
 };
-struct FUN_007a6130_This
+struct ListBox_View86 // src: XBOX_DEBUG_PDB 0x82a7b660 (old: FUN_007a6130_This)
 {
-    void __thiscall FUN_007a1d60();
-    void* __thiscall FUN_007a6130(unsigned int flags);
+    void __thiscall ListBox_Destructor_12();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_007a6190Owner
+struct ListBox_View87 // src: XBOX_DEBUG_PDB 0x82a7e5d8 (old: FUN_007a6190Owner)
 {
-    void __thiscall FUN_007a37b0();
-    void* __thiscall FUN_007a6190(unsigned int flags);
+    void __thiscall ListBox_Destructor_14();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_007a86b0_Item
+struct BSStringT_View62 // src: XBOX_DEBUG_PDB 0x82a88d98 (old: FUN_007a86b0_Item)
 {
     int a;
     int b;
-    void __thiscall FUN_007a86b0(int);
+    void __thiscall BSStringT_ScalarDeletingDestructor(int);
 };
-struct FUN_007a63b0_holder
+struct BSSimpleArray_View401 // src: XBOX_RETAIL_PDB 0x82568270 (old: FUN_007a63b0_holder)
 {
-    void __thiscall BSSimpleArray_BSStringT_char_1024_DestructItems(FUN_007a86b0_Item*, unsigned int);
+    void __thiscall BSSimpleArray_BSStringT_char_1024_DestructItems(BSStringT_View62*, unsigned int);
 };
-struct FUN_007a63f0_shell
+struct BSSimpleArray_View154 // src: XBOX_DEBUG_PDB 0x82a838f8 (old: FUN_007a63f0_shell)
 {
-    void __thiscall UpdateState_007a63f0(unsigned int requested, unsigned int savedSize);
+    void __thiscall BSSimpleArray__InitialSetup_10(unsigned int requested, unsigned int savedSize);
     void __thiscall ConstructElements(int, unsigned int);
 };
-struct FUN_007d9000_shell
+struct ListBox_View193 // src: XBOX_RETAIL_PDB 0x8258c9d0 (old: FUN_007d9000_shell)
 {
     void __thiscall ApplySelectionAction(int a, int b);
 };
-struct FUN_007d7a80_shell
+struct ListBox_View185 // src: XBOX_DEBUG_PDB 0x82ac3288 (old: FUN_007d7a80_shell)
 {
     void __thiscall ListBox_StartMenu_Option_Select(int a);
 };
 void __cdecl UpdateSaveLoadList();
-struct FUN_007d8420_shell
+struct ListBox_View97 // src: XBOX_RETAIL_PDB 0x8258f600 (old: FUN_007d8420_shell)
 {
     ListBoxSortList list;
     void __thiscall SortList(int(__cdecl* apCompareFn)(void*, void*));
@@ -298,14 +298,14 @@ struct FUN_007a6fa0_shell
 {
     int* __thiscall FindNodeValue(int* a, unsigned char b);
 };
-struct FUN_007d86c0_shell
+struct ListBox_View187 // src: XBOX_DEBUG_PDB 0x82ac47a0 (old: FUN_007d86c0_shell)
 {
     int* __thiscall ListBox_BGSSaveLoadFileEntry_GetDataAt(int* apItem, unsigned char apSelect);
 };
 float __cdecl FUN_004e4430(float);
 int __cdecl BSMAX_00647b70(int, int);
 int Tile_TextToTrait(const char*);
-struct ListBox_71ad30 : ListBoxBase
+struct ListBox_View204 : ListBoxBase // src: XBOX_RETAIL_PDB 0x824f5cf8 (old: ListBox_71ad30)
 {
     void* pListItem;
     void* pListNext;
@@ -317,7 +317,7 @@ struct ListBox_71ad30 : ListBoxBase
     float m_fFirstListValue;
     void UpdateScrollPages();
 };
-struct FUN_007d8810_shell
+struct ListBox_View189 // src: XBOX_RETAIL_PDB 0x8258bab8 (old: FUN_007d8810_shell)
 {
     void* m0;
     void* m4;
@@ -329,18 +329,18 @@ extern int DAT_011d95ac;
 extern int DAT_011d95b0;
 extern int DAT_011dac94;
 extern int DAT_011dac98;
-struct FUN_007240c0
+struct ListBoxBase_View // src: XBOX_DEBUG_PDB 0x829d8670 (old: FUN_007240c0)
 {
     int* vptr;
-    FUN_007240c0();
+    ListBoxBase_View();
 };
 struct ListBox_SetSelectedTile_shell
 {
     void __thiscall SetSelectedTile(Tile* apItem, bool apSelect);
 };
-extern int DAT_01070220;
+extern int ListBox_vftable; // src: EXE 0x01070220 (old: DAT_01070220)
 extern unsigned int _data_011c16bc;
-struct FUN_00721060 : FUN_007240c0
+struct ListBox_View117 : ListBoxBase_View // src: XBOX_RETAIL_PDB 0x824fa8b8 (old: FUN_00721060)
 {
     SL sl;
     Tile* m_pListTile;
@@ -353,7 +353,7 @@ struct FUN_00721060 : FUN_007240c0
     float m_fThirdListValue;
     unsigned short usFlags;
 
-    FUN_00721060();
+    ListBox_View117();
 };
 struct TileValue;
 Tile* __cdecl FindNamedTile(Tile* apTarget, const char* apName);
@@ -364,7 +364,7 @@ extern "C" char str_0106f894[];
 extern "C" char str_0106f898[];
 extern "C" char str_0106f8ac[];
 extern "C" char str_0106f8c0[];
-struct FUN_00725c20_shell
+struct ListBox_View132 // src: XBOX_RETAIL_PDB 0x824f96d8 (old: FUN_00725c20_shell)
 {
     char padding_000[0x0c];
     Tile* highlightTile;
@@ -372,13 +372,13 @@ struct FUN_00725c20_shell
 
     void __thiscall UpdateHighlightTiles();
 };
-struct FUN_007a6bd0_shell
+struct ListBox_View174 // src: XBOX_RETAIL_PDB 0x82563bf0 (old: FUN_007a6bd0_shell)
 {
     char _base[0x0c];
     Tile* m_pListTile;
     bool __thiscall HasEnabledTrait();
 };
-struct FUN_007a79b0_shell
+struct ListBox_View177 // src: XBOX_RETAIL_PDB 0x82564b48 (old: FUN_007a79b0_shell)
 {
     char _pad[12];
     Tile* m_pListTile;
@@ -420,16 +420,16 @@ struct SubObject_00721150
 {
     ~SubObject_00721150();
 };
-struct FUN_00721150_cls
+struct ListBox_View36 // src: XBOX_DEBUG_PDB 0x829d2a60 (old: FUN_00721150_cls)
 {
-    virtual ~FUN_00721150_cls();
+    virtual ~ListBox_View36();
     SubObject_00721150 m_04;
 
     void __thiscall ListBox_enum_ActorValue_Index_RemoveAll();
 };
 extern "C" char str_01070244[];
 int __cdecl Tile_AddUserTrait(const char*, int);
-struct FUN_00721440_class
+struct ListBox_View6 // src: XBOX_RETAIL_PDB 0x824fad28 (old: FUN_00721440_class)
 {
     int unk00;
     int unk04;
@@ -442,12 +442,12 @@ struct FUN_00721440_class
     void __thiscall ListBox_enum_ActorValue_Index_UpdateHighlightBoxPos();
     bool __thiscall SelectObject(Tile* apHighlightItem);
 };
-extern int DAT_010702ec;
+extern int g_ListBox_vftable; // src: EXE 0x010702ec (old: DAT_010702ec)
 struct FUN_00721850_shell
 {
     void __thiscall ListBox_ItemChange_SetFlag(int a, int b);
 };
-struct FUN_00721850_cls : FUN_007240c0
+struct ListBox_View118 : ListBoxBase_View // src: XBOX_RETAIL_PDB 0x824fae08 (old: FUN_00721850_cls)
 {
     SL sl;
     Tile* m_pListTile;
@@ -460,17 +460,17 @@ struct FUN_00721850_cls : FUN_007240c0
     float m_fThirdListValue;
     unsigned short usFlags;
 
-    FUN_00721850_cls();
+    ListBox_View118();
 };
 struct CleanupMember_00721920
 {
     ~CleanupMember_00721920();
 };
-struct FUN_00721920
+struct ListBox_View38 // src: XBOX_DEBUG_PDB 0x829d3a70 (old: FUN_00721920)
 {
-    virtual ~FUN_00721920();
+    virtual ~ListBox_View38();
     CleanupMember_00721920 cleanup;
-    void __thiscall ReleaseStorage_00721990();
+    void __thiscall ListBox_RemoveAll();
 };
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
@@ -479,15 +479,15 @@ struct SubObj_007220d0
     int unk00;
     ~SubObj_007220d0();
 };
-class FUN_007220d0_cls
+class ListBox_View41 // src: XBOX_DEBUG_PDB 0x829d48b0 (old: FUN_007220d0_cls)
 {
   public:
     SubObj_007220d0 m_sub04;
 
     void Cleanup();
-    virtual ~FUN_007220d0_cls();
+    virtual ~ListBox_View41();
 };
-extern bool DAT_011d8909;
+extern bool bClosingAllSupportMenus; // src: XBOX_RETAIL_PDB 0x83071765 (old: DAT_011d8909)
 struct LBExtraObj
 {
     ~LBExtraObj();
@@ -522,7 +522,7 @@ struct LBListBox
 };
 extern "C" char _DAT_01070244[];
 int __cdecl Tile_AddUserTrait(const char*, int);
-struct ListBox_7223a0
+struct ListBox_View24 // src: XBOX_RETAIL_PDB 0x824fb9f8 (old: ListBox_7223a0)
 {
     int unk00;
     int unk04;
@@ -548,7 +548,7 @@ struct FUN_007227b0_target
 {
     void __thiscall ListBox_ItemChange_SetFlag(int, int);
 };
-struct FUN_007227b0_cls : FUN_007240c0
+struct ListBox_View121 : ListBoxBase_View // src: XBOX_RETAIL_PDB 0x824fbad8 (old: FUN_007227b0_cls)
 {
     FUN_007227b0_sub sub;
     int unk0c;
@@ -561,7 +561,7 @@ struct FUN_007227b0_cls : FUN_007240c0
     float f28;
     unsigned short w2c;
 
-    FUN_007227b0_cls();
+    ListBox_View121();
 };
 struct Member_00722880
 {
@@ -569,31 +569,31 @@ struct Member_00722880
 };
 Member_00722880::~Member_00722880()
 {}
-struct Helper_007228f0
+struct ListBox_View194 // src: XBOX_RETAIL_PDB 0x824fdc48 (old: Helper_007228f0)
 {
     void __thiscall Call();
 };
-void Helper_007228f0::Call()
+void ListBox_View194::Call()
 {}
 void __cdecl InterfaceManager_UnregisterListBox(void*);
-struct FUN_00722880
+struct ListBox_View122 // src: XBOX_DEBUG_PDB 0x829d56f0 (old: FUN_00722880)
 {
-    virtual ~FUN_00722880();
+    virtual ~ListBox_View122();
     Member_00722880 member4;
 };
 struct FUN_0046ffb0
 {
     ~FUN_0046ffb0();
 };
-struct FUN_00723070
+struct ListBox_View42 // src: XBOX_RETAIL_PDB 0x824fde20 (old: FUN_00723070)
 {
-    virtual ~FUN_00723070();
+    virtual ~ListBox_View42();
     FUN_0046ffb0 cleanupMember;
-    void ProcessEntries_007230e0();
+    void ListBox_RemoveAll_2();
 };
-void __cdecl InterfaceManager_UnregisterListBox(FUN_00723070* apLB);
-extern char DAT_0107038c;
-struct FUN_00723750 : FUN_007240c0, SL
+void __cdecl InterfaceManager_UnregisterListBox(ListBox_View42* apLB);
+extern char ListBox_vftable_4; // src: EXE 0x0107038c (old: DAT_0107038c)
+struct ListBox_View43 : ListBoxBase_View, SL // src: XBOX_RETAIL_PDB 0x824fc6a8 (old: FUN_00723750)
 {
     int m_0c;
     int m_10;
@@ -605,7 +605,7 @@ struct FUN_00723750 : FUN_007240c0, SL
     float m_28;
     short m_2c;
 
-    FUN_00723750();
+    ListBox_View43();
     void ListBox_ItemChange_SetFlag(int a, int b);
 };
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
@@ -614,16 +614,16 @@ class Member_00723820
   public:
     ~Member_00723820();
 };
-class FUN_00723820_cls
+class ListBox_View44 // src: XBOX_RETAIL_PDB 0x824fdff8 (old: FUN_00723820_cls)
 {
   public:
-    virtual ~FUN_00723820_cls();
+    virtual ~ListBox_View44();
     void Reset();
     Member_00723820 m_04;
 };
 extern "C" const char kListBoxEnabled[];
 int __cdecl Tile_AddUserTrait(const char* pcTrait, int iIndex);
-class B23AF0ListBox
+class ListBox_View3 // src: XBOX_RETAIL_PDB 0x824fcb18 (old: B23AF0ListBox)
 {
   public:
     bool IsEnabled();
@@ -654,12 +654,12 @@ struct ListOwner
     ListLink head;
     bool ContainsKey(int key);
 };
-struct FUN_00724360_Item
+struct NiPoint3_View96 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_00724360_Item)
 {
     int** FUN_006815c0();
     void* FUN_00726070();
 };
-struct FUN_00724360_cls
+struct ListBox_View8 // src: XBOX_RETAIL_PDB 0x824fe1d0 (old: FUN_00724360_cls)
 {
     int unk00;
     int unk04;
@@ -678,7 +678,7 @@ struct FUN_00724360_cls
 };
 extern "C" char str_01070244[];
 int __cdecl Tile_AddUserTrait(const char* name, int value);
-struct Owner_00724430
+struct ListBox_View207 // src: XBOX_RETAIL_PDB 0x824fa940 (old: Owner_00724430)
 {
     int unk00;
     int unk04;
@@ -697,7 +697,7 @@ struct Node00724930
     Item00724930** __thiscall FUN_006815c0();
     Node00724930* __thiscall FUN_00726070();
 };
-struct FUN_00724930_cls
+struct ListBox_View9 // src: XBOX_RETAIL_PDB 0x824fe298 (old: FUN_00724930_cls)
 {
     int unk00;
     int unk04;
@@ -711,9 +711,9 @@ struct FUN_00724930_cls
     float m_20;
 
     void __thiscall AccumulateTileHeight(Tile* apNewTile);
-    void __thiscall UpdateState_00724dd0();
+    void __thiscall ListBox_SetTotalListHeight();
     void __thiscall UpdateTraitDisplay();
-    void ProcessEntries_00724930();
+    void Synchronize();
 };
 float __cdecl FUN_004e4430(float);
 int __cdecl BSMAX_00647b70(int, int);
@@ -731,7 +731,7 @@ struct ScrollPageList
     int unk1C;
     float fTotal;
     unsigned int GetUnfilteredRaceCount();
-    void UpdateState_00724dd0();
+    void ListBox_SetTotalListHeight();
 };
 struct OwnerProxy
 {
@@ -744,7 +744,7 @@ struct OwnerProxy
     unsigned int ListBox_enum_MiscStatManager_MiscStatID_NumUnfiltered();
     void ListBox_enum_MiscStatManager_MiscStatID_SetTotalListHeight();
 };
-struct FUN_007255a0_cls
+struct ListBox_View129 // src: XBOX_RETAIL_PDB 0x824fbb60 (old: FUN_007255a0_cls)
 {
     int unk00;
     int unk04;
@@ -755,7 +755,7 @@ struct FUN_007255a0_cls
 int __cdecl Tile_AddUserTrait(const char* name, int len);
 extern "C" char str_0106f90c[];
 extern "C" char str_0106f8f8[];
-struct S725970
+struct ListBox_View104 // src: XBOX_RETAIL_PDB 0x824fd220 (old: S725970)
 {
     int unk00;
     int unk04;
@@ -767,11 +767,11 @@ struct S725970
     int unk1C;
     float fVal;
     unsigned int GetUnfilteredRaceCount();
-    void UpdateState_00725970();
+    void ListBox_SetTotalListHeight_2();
 };
 extern "C" const char kListBoxEnabled[];
 int __cdecl Tile_AddUserTrait(const char* pcTrait, int iIndex);
-class B726160Menu
+class ListBox_View109 // src: XBOX_RETAIL_PDB 0x824fc730 (old: B726160Menu)
 {
   public:
     int unk00;
@@ -792,7 +792,7 @@ struct Section
     Section();
     ~Section();
 };
-struct FUN_00730810 : Parent
+struct ListBox_View64 : Parent // src: XBOX_RETAIL_PDB 0x82506a50 (old: FUN_00730810)
 {
     Section section;
     void* container;
@@ -804,27 +804,27 @@ struct FUN_00730810 : Parent
     float lastSelection;
     float lastScrollbar;
     unsigned short flags;
-    FUN_00730810();
+    ListBox_View64();
     void __thiscall ListBox_ItemChange_SetFlag(int, int);
 };
-extern void* DAT_01070890;
-void __cdecl AddToHeadList(FUN_00730810*);
-struct FUN_00730e20_inner
+extern void* ListBox_vftable_7; // src: EXE 0x01070890 (old: DAT_01070890)
+void __cdecl AddToHeadList(ListBox_View64*);
+struct Tile_View9 // src: XBOX_RETAIL_PDB 0x827e8930 (old: FUN_00730e20_inner)
 {
     bool IsTraitNonZero(void* apKey);
 };
-struct FUN_00730e20_cls
+struct ListBox_View141 // src: XBOX_RETAIL_PDB 0x82505ba0 (old: FUN_00730e20_cls)
 {
     int m_00;
     int m_04;
     int m_08;
-    FUN_00730e20_inner* m_0c;
+    Tile_View9* m_0c;
     bool ListBox_ItemChange_IsEnabled();
 };
 int __cdecl Tile_AddUserTrait(const char* s, int n);
 extern "C" char _DAT_01070244[];
 int __cdecl Tile_AddUserTrait(const char*, int);
-struct Cls_764e40
+struct ListBox_View112 // src: XBOX_RETAIL_PDB 0x82533048 (old: Cls_764e40)
 {
     int unk00;
     int unk04;
@@ -849,20 +849,20 @@ struct Owner
     int* __thiscall FindItemData(int* key);
 };
 extern "C" char str_01070244[];
-struct FUN_007a23e0_cls
+struct ListBox_View16 // src: XBOX_RETAIL_PDB 0x82563a88 (old: FUN_007a23e0_cls)
 {
     int unk00[4];
     Tile* m_10;
     bool HasEnabledTrait();
     bool __thiscall ContainsKey(Tile* arg);
-    void UpdateHighlightTraits_007a6600();
+    void ListBox_UpdateHighlightBoxPos_3();
     bool ListBox_TESQuest_Destroy(Tile* apHighlightItem);
 };
 int __cdecl Tile_AddUserTrait(const char* name, int len);
-class B7A27F0Base
+class ListBoxBase_View2 // src: XBOX_DEBUG_PDB 0x829d8670 (old: B7A27F0Base)
 {
   public:
-    B7A27F0Base();
+    ListBoxBase_View2();
     virtual void VFunc00();
 };
 class B7A27F0List
@@ -875,10 +875,10 @@ class B7A27F0List
     B7A27F0List* m_pkNext;
 };
 void __cdecl AddToHeadList(void* pvListBox);
-class FUN_007a27f0_cls : public B7A27F0Base, public B7A27F0List
+class ListBox_View79 : public ListBoxBase_View2, public B7A27F0List // src: XBOX_RETAIL_PDB 0x82563b68 (old: FUN_007a27f0_cls)
 {
   public:
-    FUN_007a27f0_cls();
+    ListBox_View79();
     virtual void VFunc00();
 
     void SetSelectedTile(Tile* pkTile, bool bFlag);
@@ -894,14 +894,14 @@ class FUN_007a27f0_cls : public B7A27F0Base, public B7A27F0List
     float m_fItemHeight;
     short m_sFlags;
 };
-extern int DAT_01075594;
+extern int ListBox_vftable_8; // src: EXE 0x01075594 (old: DAT_01075594)
 struct FUN_007a36e0_m4
 {
     int m_00;
     FUN_007a36e0_m4();
     ~FUN_007a36e0_m4();
 };
-struct FUN_007a36e0_cls : FUN_007240c0
+struct ListBox_View82 : ListBoxBase_View // src: XBOX_RETAIL_PDB 0x82564398 (old: FUN_007a36e0_cls)
 {
     FUN_007a36e0_m4 m_04;
     int m_08;
@@ -917,13 +917,13 @@ struct FUN_007a36e0_cls : FUN_007240c0
 
     void ListBox_ItemChange_SetFlag(int a, int b);
 
-    FUN_007a36e0_cls();
+    ListBox_View82();
 };
-struct FUN_007a6310_Elem8
+struct BSStringT_View61 // src: XBOX_DEBUG_PDB 0x824a5118 (old: FUN_007a6310_Elem8)
 {
     int a;
     int b;
-    FUN_007a6310_Elem8();
+    BSStringT_View61();
 };
 void* __cdecl operator new(unsigned int size, void* where);
 void __cdecl operator delete(void* p, void* where);
@@ -937,7 +937,7 @@ struct FUN_007a6310_cls
 };
 extern "C" char str_01070244[];
 int __cdecl Tile_AddUserTrait(const char*, int);
-struct FUN_007a6550_shell
+struct ListBox_View173 // src: XBOX_RETAIL_PDB 0x825636a0 (old: FUN_007a6550_shell)
 {
     int unk00;
     int unk04;
@@ -947,7 +947,7 @@ struct FUN_007a6550_shell
     bool __thiscall HasEnabledTrait();
 };
 int Tile_AddUserTrait(const char* name, int len);
-struct FUN_007a7330_cls
+struct ListBox_View176 // src: XBOX_RETAIL_PDB 0x82564420 (old: FUN_007a7330_cls)
 {
     int unk00;
     int unk04;
@@ -956,7 +956,7 @@ struct FUN_007a7330_cls
 
     unsigned char IsEnabled();
 };
-struct FUN_007a81b0_cls
+struct ListBox_View180 // src: XBOX_RETAIL_PDB 0x82565340 (old: FUN_007a81b0_cls)
 {
     int m_00;
     int m_04;
@@ -965,11 +965,11 @@ struct FUN_007a81b0_cls
     bool IsEnabled();
 };
 int __cdecl Tile_AddUserTrait(const char* s, int n);
-extern int DAT_01077094;
-struct FUN_007240c0_Base
+extern int ListBox_vftable_10; // src: EXE 0x01077094 (old: DAT_01077094)
+struct ListBoxBase_View4 // src: XBOX_DEBUG_PDB 0x829d8670 (old: FUN_007240c0_Base)
 {
     const void* vtbl00;
-    FUN_007240c0_Base();
+    ListBoxBase_View4();
 };
 struct FUN_0096a2d0_List
 {
@@ -980,7 +980,7 @@ struct FUN_0096a2d0_List
     {}
 };
 void __cdecl AddToHeadList(void* p);
-struct FUN_007d7c60 : FUN_007240c0_Base
+struct ListBox_View94 : ListBoxBase_View4 // src: XBOX_RETAIL_PDB 0x8258d458 (old: FUN_007d7c60)
 {
     FUN_0096a2d0_List list04;
     int unk0C;
@@ -992,7 +992,7 @@ struct FUN_007d7c60 : FUN_007240c0_Base
     float unk24;
     float unk28;
     short unk2C;
-    FUN_007d7c60();
+    ListBox_View94();
     void ListBox_ItemChange_SetFlag(void* tile, bool flag);
 };
 struct Member_0046ffb0
@@ -1002,15 +1002,15 @@ struct Member_0046ffb0
 Member_0046ffb0::~Member_0046ffb0()
 {}
 void __cdecl InterfaceManager_UnregisterListBox(void*);
-struct FUN_007d7d30
+struct ListBox_View95 // src: XBOX_DEBUG_PDB 0x82ac38e8 (old: FUN_007d7d30)
 {
     Member_0046ffb0 m;
     void ListBox_BGSSaveLoadFileEntry_RemoveAll();
-    virtual ~FUN_007d7d30();
+    virtual ~ListBox_View95();
 };
 void** __fastcall FUN_006815c0(void* node);
 void* __fastcall FUN_00726070(void* node);
-struct FUN_007d8da0_cls
+struct ListBox_View190 // src: XBOX_DEBUG_PDB 0x82ac5518 (old: FUN_007d8da0_cls)
 {
     void ListBox_BGSSaveLoadFileEntry_DeselectAll(bool abUnfilteredOnly);
 };
@@ -1034,7 +1034,7 @@ struct HeightList
     int unk18;
     int unk1c;
     float totalHeight;
-    unsigned int __thiscall FUN_007d9ee0();
+    unsigned int __thiscall ListBox_NumUnfiltered_4();
     void __thiscall ListBox_StartMenu_Option_SetTotalListHeight();
 };
 float __cdecl FUN_004e4430(float);
@@ -1155,9 +1155,9 @@ struct RemovalInterface
 };
 RemovalInterface* InterfaceManager_GetSingleton();
 extern "C" char str_0106f8d0[];
-struct MenuBase_71f700
+struct Menu_View7 // src: XBOX_RETAIL_PDB 0x827ef990 (old: MenuBase_71f700)
 {
-    virtual ~MenuBase_71f700();
+    virtual ~Menu_View7();
     int unk04;
     int unk08;
     int unk0c;
@@ -1168,27 +1168,27 @@ struct MenuBase_71f700
     int unk20;
     int unk24;
 };
-struct Elem_71f700
+struct StatsMenu_HealingOption // src: XBOX_DEBUG_PDB 0x829d0cb0 (old: Elem_71f700)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~Elem_71f700();
+    ~StatsMenu_HealingOption();
 };
-struct List68_71f700
+struct StatsMenu_NamedEffectsList_View4 // src: XBOX_DEBUG_PDB 0x829d09d8 (confidence: medium) (old: List68_71f700)
 {
     int unk00;
     int unk04;
     int unk08;
-    ~List68_71f700();
+    ~StatsMenu_NamedEffectsList_View4();
 };
-struct Owned_71f700
+struct StatsMenu_StatusEffect_View3 // src: XBOX_DEBUG_PDB 0x829d0e40 (old: Owned_71f700)
 {
     int unk00;
-    ~Owned_71f700();
+    ~StatsMenu_StatusEffect_View3();
 };
-struct Effects_71f700
+struct StatsMenu_StatusEffectList_View // src: XBOX_DEBUG_PDB 0x829d0a68 (confidence: medium) (old: Effects_71f700)
 {
     int unk00;
     int unk04;
@@ -1253,9 +1253,9 @@ struct Effects_71f700
     int unkf0;
     int unkf4;
     int unkf8;
-    ~Effects_71f700();
+    ~StatsMenu_StatusEffectList_View();
 };
-struct ListBoxA_71f700
+struct ListBox_View198 // src: XBOX_DEBUG_PDB 0x829d2a60 (old: ListBoxA_71f700)
 {
     int unk00;
     int unk04;
@@ -1269,9 +1269,9 @@ struct ListBoxA_71f700
     int unk24;
     int unk28;
     int unk2c;
-    ~ListBoxA_71f700();
+    ~ListBox_View198();
 };
-struct ListBoxB_71f700
+struct ListBox_View199 // src: XBOX_DEBUG_PDB 0x829d3a70 (old: ListBoxB_71f700)
 {
     int unk00;
     int unk04;
@@ -1285,9 +1285,9 @@ struct ListBoxB_71f700
     int unk24;
     int unk28;
     int unk2c;
-    ~ListBoxB_71f700();
+    ~ListBox_View199();
 };
-struct ListBoxC_71f700
+struct ListBox_View200 // src: XBOX_DEBUG_PDB 0x829d48b0 (old: ListBoxC_71f700)
 {
     int unk00;
     int unk04;
@@ -1301,9 +1301,9 @@ struct ListBoxC_71f700
     int unk24;
     int unk28;
     int unk2c;
-    ~ListBoxC_71f700();
+    ~ListBox_View200();
 };
-struct ListBoxD_71f700
+struct ListBox_View201 // src: XBOX_DEBUG_PDB 0x829d56f0 (old: ListBoxD_71f700)
 {
     int unk00;
     int unk04;
@@ -1317,30 +1317,30 @@ struct ListBoxD_71f700
     int unk24;
     int unk28;
     int unk2c;
-    ~ListBoxD_71f700();
+    ~ListBox_View201();
 };
-struct ListBoxE_71f700
+struct ListBox_View202 // src: XBOX_DEBUG_PDB 0x829d6530 (confidence: medium) (old: ListBoxE_71f700)
 {
-    ~ListBoxE_71f700();
+    ~ListBox_View202();
 };
-extern int DAT_011dace0;
-void Object_UpdateFields_0071f8c0();
-struct FUN_0071f700 : MenuBase_71f700
+extern int StatsMenu_pMe; // src: XBOX_RETAIL_PDB 0x83073608 (old: DAT_011dace0)
+void StatsMenu_BodyPartController_DeleteInstance();
+struct StatsMenu_View2 : Menu_View7 // src: EXE 0x0106ffd4 (old: FUN_0071f700)
 {
-    Elem_71f700 elems[4];
-    List68_71f700 list68;
-    Owned_71f700* p74;
-    Owned_71f700* p78;
-    Owned_71f700* p7c;
-    Owned_71f700* p80;
-    Effects_71f700 effects;
-    ListBoxA_71f700 list180;
-    ListBoxA_71f700 list1b0;
-    ListBoxB_71f700 list1e0;
-    ListBoxC_71f700 list210;
-    ListBoxD_71f700 list240;
-    ListBoxE_71f700 list270;
-    virtual ~FUN_0071f700();
+    StatsMenu_HealingOption elems[4];
+    StatsMenu_NamedEffectsList_View4 list68;
+    StatsMenu_StatusEffect_View3* p74;
+    StatsMenu_StatusEffect_View3* p78;
+    StatsMenu_StatusEffect_View3* p7c;
+    StatsMenu_StatusEffect_View3* p80;
+    StatsMenu_StatusEffectList_View effects;
+    ListBox_View198 list180;
+    ListBox_View198 list1b0;
+    ListBox_View199 list1e0;
+    ListBox_View200 list210;
+    ListBox_View201 list240;
+    ListBox_View202 list270;
+    virtual ~StatsMenu_View2();
 };
 struct ItemS
 {
@@ -1352,7 +1352,7 @@ struct NodeS
     ItemS** FUN_006815c0();
     NodeS* FUN_00726070();
     void FUN_006ecd40(unsigned int flags);
-    void* FUN_004702f0(unsigned int flags);
+    void* BSSimpleList_ScalarDeletingDestructor(unsigned int flags);
 };
 struct OwnerS
 {
@@ -1401,25 +1401,25 @@ struct NavigationList : NavigationBase, NavigationNode
     bool ListBox_enum_ActorValue_Index_IsEnabled();
     Tile* ListBox_enum_ActorValue_Index_GetHighlightTarget(unsigned int aeButton);
 };
-float __cdecl FUN_004bd510(float value, float step);
+float __cdecl BSRoundToNearest(float value, float step);
 int __cdecl LBGetTraitID(const char* apName);
 struct LBClearList : LBListBox
 {
-    void UpdateState_00724dd0();
+    void ListBox_SetTotalListHeight();
     void UpdateTraitDisplay();
-    void ReleaseStorage_00721990();
+    void ListBox_RemoveAll();
 };
-float __cdecl FUN_004bd510(float a, float b);
+float __cdecl BSRoundToNearest(float a, float b);
 struct Item_721c60
 {
     Tile* tile;
 };
-struct Node_721c60
+struct NiPoint3_View137 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node_721c60)
 {
     Item_721c60* item;
-    Node_721c60* next;
+    NiPoint3_View137* next;
     Item_721c60** FUN_006815c0();
-    Node_721c60* FUN_00726070();
+    NiPoint3_View137* FUN_00726070();
 };
 struct Base_721c60
 {
@@ -1430,7 +1430,7 @@ struct Base_721c60
     virtual void VFunc10();
     virtual Tile* VFunc14(int index, bool flag);
 };
-struct Class_721c60 : Base_721c60, Node_721c60
+struct ListBox_View33 : Base_721c60, NiPoint3_View137 // src: XBOX_RETAIL_PDB 0x824faf28 (old: Class_721c60)
 {
     Tile* m_pScrollBar;
     Tile* m_pSelected;
@@ -1441,8 +1441,8 @@ struct Class_721c60 : Base_721c60, Node_721c60
     bool IsScrollBarTraitEnabled();
     Tile* ListBox_PerkRankData_HandleKeyboardInput(int aeButton);
 };
-extern int DAT_01070314;
-struct FUN_00722000 : FUN_007240c0
+extern int ListBox_vftable_2; // src: EXE 0x01070314 (old: DAT_01070314)
+struct ListBox_View40 : ListBoxBase_View // src: XBOX_RETAIL_PDB 0x824fb358 (old: FUN_00722000)
 {
     SL sl;
     Tile* m_pListTile;
@@ -1457,11 +1457,11 @@ struct FUN_00722000 : FUN_007240c0
 
     void ListBox_ItemChange_SetFlag(int, int);
 
-    FUN_00722000();
+    ListBox_View40();
 };
-struct ListBox_007228f0 : LBListBox
+struct ListBox_View30 : LBListBox // src: XBOX_RETAIL_PDB 0x824fdc48 (old: ListBox_007228f0)
 {
-    void UpdateState_00725970();
+    void ListBox_SetTotalListHeight_2();
     void UpdateSpeechChallengeTrait();
     void ListBox_StatsMenu_StatusEffect_FreeAllTiles();
 };
@@ -1480,9 +1480,9 @@ struct ListBoxClear
     bool ListBox_unsigned_int_GetFlag(unsigned int flags);
     void UpdateScrollTraits();
     void UpdateHighlightTiles();
-    void ProcessEntries_007230e0();
+    void ListBox_RemoveAll_2();
 };
-float __cdecl FUN_004bd510(float afValue, float afMin);
+float __cdecl BSRoundToNearest(float afValue, float afMin);
 struct LBKItem
 {
     Tile* pTile;
@@ -1514,7 +1514,7 @@ struct LBKListBox : LBKBase, LBKNode
     bool IsEnabled();
     Tile* GetTileByKey(int aeButton);
 };
-float __cdecl FUN_004bd510(float value, float one);
+float __cdecl BSRoundToNearest(float value, float one);
 struct ListBoxHelper
 {
     virtual void unk00();
@@ -1574,7 +1574,7 @@ class ListBox724 : public MenuBase724, public ItemList724
 };
 // Whether the list box tile is enabled (trait id resolved once and cached).
 int __cdecl C4FD0TraitNameToID(const char* pcName, int iDefault);
-class C4FD0ListBox
+class ListBox_View111 // src: XBOX_RETAIL_PDB 0x824fb610 (old: C4FD0ListBox)
 {
   public:
     int unk00;
@@ -1584,7 +1584,7 @@ class C4FD0ListBox
 
     bool ListBox_enum_MiscStatManager_MiscStatID_IsEnabled();
 };
-struct FUN_007254d0_t
+struct ListBox_View10 // src: XBOX_RETAIL_PDB 0x824fe428 (old: FUN_007254d0_t)
 {
     int unk00;
     int unk04;
@@ -1593,7 +1593,7 @@ struct FUN_007254d0_t
     Tile* selected;
     void UpdateSpeechChallengeTrait();
 };
-struct FUN_00725b70_cls
+struct ListBox_View131 // src: XBOX_RETAIL_PDB 0x824fc0b0 (old: FUN_00725b70_cls)
 {
     int m_00;
     int m_04;
@@ -1716,7 +1716,7 @@ struct IntListBox
     int __thiscall Count();
     Tile* ListBox_int_AddItem(int, const char*, int(__cdecl*)(BoxItem*, BoxItem*), const char*);
 };
-extern bool DAT_011d8909;
+extern bool bClosingAllSupportMenus; // src: XBOX_RETAIL_PDB 0x83071765 (old: DAT_011d8909)
 extern "C" char str_0106f8d0[];
 int Tile_TextToTrait(const char*);
 struct ClearExtra
@@ -1757,21 +1757,21 @@ struct C764930Item
     int unk04;
     bool m_bHidden;
 };
-class C764930ListNode
+class NiPoint3_View74 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: C764930ListNode)
 {
   public:
     C764930Item*& GetItem();
-    C764930ListNode* GetNext();
+    NiPoint3_View74* GetNext();
 
     C764930Item* m_pkItem;
-    C764930ListNode* m_pkNext;
+    NiPoint3_View74* m_pkNext;
 };
 class C764930MenuBase
 {
   public:
     virtual ~C764930MenuBase();
 };
-class C764930ListMenu : public C764930MenuBase, public C764930ListNode
+class ListBox_View4 : public C764930MenuBase, public NiPoint3_View74 // src: XBOX_RETAIL_PDB 0x8258cb50 (old: C764930ListMenu)
 {
   public:
     void AddTile(Tile* pkTile);
@@ -1788,7 +1788,7 @@ class C764930ListMenu : public C764930MenuBase, public C764930ListNode
     unsigned short unk1E;
     float m_fScroll;
 };
-struct Cls_764ef0
+struct ListBox_View113 // src: XBOX_RETAIL_PDB 0x82532c10 (old: Cls_764ef0)
 {
     int unk00;
     int unk04;
@@ -1812,7 +1812,7 @@ struct ScrollList
     unsigned int GetUnfilteredCount();
     void ListBox_int_SetTotalListHeight();
 };
-class FUN_007a3ac0_ListBox
+class ListBox_View17 // src: XBOX_RETAIL_PDB 0x82564808 (old: FUN_007a3ac0_ListBox)
 {
   public:
     void* vtbl;
@@ -1827,8 +1827,8 @@ class FUN_007a3ac0_ListBox
 
     bool ListBox_unsigned_int_GetFlag(unsigned int flags);
     void ListBox_TESObjectREFR_SetTotalListHeight();
-    void UpdateHighlightTraits_007a73e0();
-    void ProcessEntries_007a3ac0();
+    void ListBox_UpdateHighlightBoxPos_4();
+    void ListBox_RemoveAll_4();
 };
 struct NavItem
 {
@@ -1859,9 +1859,9 @@ struct Navigation
     int unk18;
     unsigned short count;
     bool Active();
-    Tile* ProcessEntries_007a4000(int aeButton);
+    Tile* ListBox_GetHighlightTarget_6(int aeButton);
 };
-struct ListBox_7a6600
+struct ListBox_View205 // src: XBOX_RETAIL_PDB 0x8255fc50 (old: ListBox_7a6600)
 {
     int unk00;
     int unk04;
@@ -1869,11 +1869,11 @@ struct ListBox_7a6600
     Tile* highlightTile;
     Tile* selectedTile;
 
-    void __thiscall UpdateHighlightTraits_007a6600();
+    void __thiscall ListBox_UpdateHighlightBoxPos_3();
 };
 // Whether the list box tile is enabled (trait id resolved once and cached).
 int __cdecl D7580TraitNameToID(const char* pcName, int iDefault);
-class D7580ListBox
+class ListBox_View114 // src: XBOX_RETAIL_PDB 0x8258b908 (old: D7580ListBox)
 {
   public:
     int unk00;
@@ -1922,7 +1922,7 @@ struct P240Owner : P240Base, P240List
 };
 // Selects a tile in the list box when the box is active and the tile is null or an enabled member of the list.
 int __cdecl C7D8950TraitNameToID(const char* pcName, int iDefault);
-class C7D8950ListBox
+class ListBox_View5 // src: XBOX_RETAIL_PDB 0x8258bb38 (old: C7D8950ListBox)
 {
   public:
     int unk00;
@@ -1962,7 +1962,7 @@ struct ListBoxX
 };
 struct ContNode;
 bool __fastcall FUN_008256d0(ContNode*);
-struct N6815c0
+struct NiPoint3_View227 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: N6815c0)
 {
     RemovalItem** FUN_006815c0();
 };
@@ -1974,14 +1974,14 @@ struct Item118
 {
     Tile* tile;
 };
-struct Node118
+struct NiPoint3_View127 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node118)
 {
     Item118* item;
-    Node118* next;
+    NiPoint3_View127* next;
     Item118*& FUN_006815c0();
-    Node118* FUN_00726070();
+    NiPoint3_View127* FUN_00726070();
 };
-float FUN_004bd510(float, float);
+float BSRoundToNearest(float, float);
 int Tile_TextToTrait(const char*);
 struct Box118
 {
@@ -1991,7 +1991,7 @@ struct Box118
     virtual void slot3();
     virtual void slot4();
     virtual Tile* GetTile(int, int);
-    Node118 head;
+    NiPoint3_View127 head;
     Tile* scroll;
     Tile* selected;
     int unk14, unk18;

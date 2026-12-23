@@ -59,8 +59,8 @@ struct SweepState
     SweepVectorLocal_00db4e40 ob;  // 120
 };
 
-void __cdecl hkTransform_setMulInverseMul_UpdateState_00db4b50(SweepObj* obj, float t, SweepState* st);
-float __cdecl Object_ProcessEntries_00db4ca0(SweepObj* obj, float* p, SweepVectorLocal_00db4e40* v, float a, float b, float c, float d, float e,
+void __cdecl hk4dGskCollideInitMatrices(SweepObj* obj, float t, SweepState* st);
+float __cdecl hk4dGskCollidePointWithPlaneFinal_2(SweepObj* obj, float* p, SweepVectorLocal_00db4e40* v, float a, float b, float c, float d, float e,
                            SweepOut* out);
 
 static inline __m128 Cross(const __m128& a, const __m128& b)
@@ -86,8 +86,8 @@ static inline __m128 Dot4xyz1(const __m128& a, const __m128& b)
 }
 
 // @fnv 0x00db4e40
-// src: GUESS 0x00db4e40 (confidence: low)
-void __cdecl Object_ProcessEntries_00db4e40(SweepObj* obj, float* p, SweepOut* out)
+// src: XBOX_RETAIL_PDB 0x82aae5b0
+void __cdecl hk4dGskCollidePointsWithPlane_2(SweepObj* obj, float* p, SweepOut* out)
 {
     float tEnd = 1.0f;
     float tCur = obj->m_80;
@@ -98,7 +98,7 @@ void __cdecl Object_ProcessEntries_00db4e40(SweepObj* obj, float* p, SweepOut* o
     do
     {
         SweepState st;
-        hkTransform_setMulInverseMul_UpdateState_00db4b50(obj, tCur, &st);
+        hk4dGskCollideInitMatrices(obj, tCur, &st);
         int i = *(volatile int*)&num;
         SweepVectorLocal_00db4e40* it = obj->m_items;
         float dt = tEnd - tCur;
@@ -135,7 +135,7 @@ void __cdecl Object_ProcessEntries_00db4e40(SweepObj* obj, float* p, SweepOut* o
                 {
                     float w = it->w;
                     tEnd = w;
-                    tEnd = Object_ProcessEntries_00db4ca0(obj, p, it, tPrev, tCur, w, dist, vel, out);
+                    tEnd = hk4dGskCollidePointWithPlaneFinal_2(obj, p, it, tPrev, tCur, w, dist, vel, out);
                 }
             }
             else
@@ -191,8 +191,8 @@ extern const __m128 DAT_010ec7f0;
 extern const double DAT_010290f0;
 
 // @fnv 0x00db49b0
-// src: GUESS 0x00db49b0 (confidence: low)
-static float HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(char* a, char* b, __m128* p, __m128* v0, __m128* v1, __m128* v2, float t)
+// src: XBOX_RETAIL_PDB 0x82aae170
+static float hk4dGskCalcPointVelocityAssumingAngularVelError(char* a, char* b, __m128* p, __m128* v0, __m128* v1, __m128* v2, float t)
 {
     float tmp;
     float d1;
@@ -252,5 +252,5 @@ float dbTime;
 float dbResult;
 void evaluatePlaneDistance()
 {
-    dbResult = HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(dbBodyA, dbBodyB, dbPlanes, dbPoint, dbDirection, dbVelocity, dbTime);
+    dbResult = hk4dGskCalcPointVelocityAssumingAngularVelError(dbBodyA, dbBodyB, dbPlanes, dbPoint, dbDirection, dbVelocity, dbTime);
 }

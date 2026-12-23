@@ -51,7 +51,7 @@ struct e34b50_reader
     virtual void q10();
     virtual void read(void* dest, const void* src, int size);
 };
-struct FUN_00e34b50_s : hkaDeltaCompressedAnimation
+struct hkaDeltaCompressedAnimation_View5 : hkaDeltaCompressedAnimation // src: XBOX_RETAIL_PDB 0x82b47020 (old: FUN_00e34b50_s)
 {
     // base vtable has the dtor pair (slots 0,1); fill up to slot 8
     virtual void v08();
@@ -81,7 +81,7 @@ struct BlkInfo
     unsigned int b;
     unsigned char c;
 };
-struct FUN_00e34c90_s : hkaDeltaCompressedAnimation
+struct hkaDeltaCompressedAnimation_View2 : hkaDeltaCompressedAnimation // src: XBOX_RETAIL_PDB 0x82b470b8 (old: FUN_00e34c90_s)
 {
     unsigned int GetCompressedBlockRange(unsigned int index, unsigned int count, BlkInfo* info);
     unsigned int GetMaxBlockSize();
@@ -152,7 +152,7 @@ struct S00e34c10_Cache
     unsigned char unk17;
     S00e34c10_Block blocks[2];
 };
-struct S00e34c10_Anim : hkaDeltaCompressedAnimation
+struct hkaDeltaCompressedAnimation_View3 : hkaDeltaCompressedAnimation // src: XBOX_RETAIL_PDB 0x82b470b8 (old: S00e34c10_Anim)
 {
     void __thiscall GetCompressedBlockRange(unsigned int blockIndex, int numBlocks, S00e34c10_Block* apBlocks);
     void __thiscall hkaDeltaCompressedAnimation_getDataChunks(unsigned int frame, int delta, S00e34c10_Cache* dataChunks, int numDataChunks);
@@ -190,7 +190,7 @@ struct DqArgs
     unsigned int m_quantOff;                  // +0x1c
 };
 // src: HAVOK_LIB 0x00e349c0
-static void _decompress_00e349c0(float* dst, DqArgs args)
+static void _decompress_2(float* dst, DqArgs args)
 {
     float* out = dst + args.m_offset;
     const float* offs = (const float*)args.m_offsetIdxOff;
@@ -205,7 +205,7 @@ static void _decompress_00e349c0(float* dst, DqArgs args)
         out[i] = offs[i] + scale[i] * (float)((q & bitMask) * width);
     }
 }
-static void decompressBlockToCache_00e34d80(hkaDeltaCompressedAnimation* anim, unsigned int pose, float* dst, unsigned int count);
+static void decompressBlockToCache_2(hkaDeltaCompressedAnimation* anim, unsigned int pose, float* dst, unsigned int count);
 // dummy callers negotiating the private conventions (never byte-compared)
 extern "C" void dq_args_fill(DqArgs* out);
 extern "C" float* dq_dst2_src(void);
@@ -218,7 +218,7 @@ void dq_call2(void)
 {
     DqArgs a;
     dq_args_fill(&a);
-    _decompress_00e349c0(dq_dst2_src(), a);
+    _decompress_2(dq_dst2_src(), a);
 }
 struct AnimationStatistics
 {
@@ -397,7 +397,7 @@ void __cdecl DecodeQuantizedBlock(const hkUint8*, const Quantization*, float*, i
 void __cdecl PrefixSum(float*, int);
 int __cdecl hkCalcQuantizedSize(int, const Quantization*);
 // src: HAVOK_LIB 0x00e349c0
-static void _decompress_00e349c0(float* output, DecodeParameters parameters)
+static void _decompress_2(float* output, DecodeParameters parameters)
 {
     Quantization quantization;
     quantization.preserved = parameters.preserved;

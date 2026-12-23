@@ -9,7 +9,7 @@ struct SlotEntry
 
 int __cdecl MatchSlotKey(void* p, SlotEntry* key);
 
-struct FUN_00db7ae0_cls
+struct hkStaticClassNameRegistry_View // src: XBOX_RETAIL_PDB 0x82ab0d28 (old: FUN_00db7ae0_cls)
 {
     int unk00;
     int unk04;
@@ -17,14 +17,15 @@ struct FUN_00db7ae0_cls
     SlotEntry** m_slots;
 
     void ResetSlots();
-    SlotEntry* FindSlotByKey(void* className);
+    SlotEntry* getClassByName(void* className);
 };
 
 // Resets the slot table, then scans m_slots for the first entry whose Key matches p via MatchSlotKey and returns it, or 0 if none match.
 // @fnv 0x00db7ae0
+// src: XBOX_RETAIL_PDB 0x82ab0d28
 // pdb: hkStaticClassNameRegistry::getClassByName | hkStaticClassNameRegistry.obj | retail, vtable slot, high
 // pdb params: className
-SlotEntry* FUN_00db7ae0_cls::FindSlotByKey(void* className)
+SlotEntry* hkStaticClassNameRegistry_View::getClassByName(void* className)
 {
     ResetSlots();
     int i = 0;
@@ -82,7 +83,7 @@ struct FUN_00c85750_Obj
     void* unk10;
 };
 
-struct FUN_00db7b70_Class
+struct hkStaticClassNameRegistry_View2 // src: XBOX_RETAIL_PDB 0x82ab0df8 (old: FUN_00db7b70_Class)
 {
     int unk00;
     int unk04;
@@ -91,7 +92,7 @@ struct FUN_00db7b70_Class
     int unk10;
     int unk14;
     void EnsureInitialized();
-    void AppendToArray(FUN_00db7b70_Array* classes);
+    void getClasses(FUN_00db7b70_Array* classes);
 };
 
 void* hkMemoryRouter_getInstance();
@@ -99,9 +100,10 @@ void __cdecl hkArrayUtil__reserve(void* mem, FUN_00db7b70_Array* array, int numE
 
 // Appends the null-terminated pointer list in unk0c to the array p, growing its capacity via the memory manager when needed.
 // @fnv 0x00db7b70
+// src: XBOX_RETAIL_PDB 0x82ab0df8
 // pdb: hkStaticClassNameRegistry::getClasses | hkStaticClassNameRegistry.obj | retail, vtable slot, high
 // pdb params: classes
-void FUN_00db7b70_Class::AppendToArray(FUN_00db7b70_Array* classes)
+void hkStaticClassNameRegistry_View2::getClasses(FUN_00db7b70_Array* classes)
 {
     this->EnsureInitialized();
 

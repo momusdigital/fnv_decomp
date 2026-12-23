@@ -120,7 +120,7 @@ class MemoryManager
         return iNumHeaps + iNumPhysicalHeaps;
     }
     void* GetEntryAt(unsigned int index);
-    void CheckMemoryIntegrity_00aa43a0(int unused);
+    void MemoryManager_CheckMemoryIntegrity(int unused);
     void FUN_00483710();
     IMemoryHeap* GetHeapByIndex(unsigned int index);
     IMemoryHeap* GetHeapForPointer(const void* apMem);

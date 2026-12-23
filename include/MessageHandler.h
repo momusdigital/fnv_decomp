@@ -19,6 +19,6 @@ public:
     void vprintf(const char* format, ...);
     void BSCoreMessage_DisableContextMessages(unsigned int);
     void* __thiscall BSCoreMessage_BSCoreMessage();
-    MessageHandler* __thiscall MessageHandler_00c3bcf0(bool b);
+    MessageHandler* __thiscall MessageHandler_Constructor(bool b);
     void* __thiscall DestroyAndFree(unsigned int flags);
 };

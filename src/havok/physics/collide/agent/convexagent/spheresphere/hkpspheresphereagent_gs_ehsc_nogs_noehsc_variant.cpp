@@ -13,9 +13,9 @@ struct S_00d3f660_Owner
     virtual void v4();
     virtual void Release(unsigned short id, void* arg);
 };
-struct S_00d3f660
+struct hkpSphereSphereAgent // src: XBOX_RETAIL_PDB 0x82a274d8 (old: S_00d3f660)
 {
-    virtual ~S_00d3f660();
+    virtual ~hkpSphereSphereAgent();
     int unk4;
     S_00d3f660_Owner* unk8;
     unsigned short unkC;

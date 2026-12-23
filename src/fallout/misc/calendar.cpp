@@ -14,15 +14,17 @@ char Calendar::GetGameHour()
 }
 
 // @fnv 0x00867950
+// src: XBOX_DEBUG_PDB 0x82bb41e0
 // pdb: Calendar::GetTimeScale | calendar.obj | debug, call graph, high
-float Calendar::GetGameTimeScale()
+float Calendar::Calendar_GetTimeScale()
 {
     return reinterpret_cast<TESGlobalValueReader*>(pHourGlobal)->GetValue();
 }
 
 // @fnv 0x00867ef0
+// src: XBOX_RETAIL_PDB 0x8260e978
 // pdb: Calendar::GetDayOfTheWeek | calendar.obj | debug, call graph, medium
-DAYS_OF_THE_WEEK Calendar::GetGameDayOfWeek()
+DAYS_OF_THE_WEEK Calendar::GetDayOfTheWeek()
 {
     return (DAYS_OF_THE_WEEK)(GetDaysPassed() % 7);
 }
@@ -58,25 +60,28 @@ unsigned int Calendar::GetDaysPassed()
 
 // Returns the value read from the global value reader if present, otherwise 12.0f.
 // @fnv 0x00867da0
+// src: XBOX_RETAIL_PDB 0x8260e890
 // pdb: Calendar::GetHour | calendar.obj | debug, call graph, medium
-float Calendar::GetGameTime()
+float Calendar::Calendar_GetHour()
 {
     return m_pHourGlobal ? reinterpret_cast<TESGlobalValueReader*>(m_pHourGlobal)->GetValue() : 12.0f;
 }
 
 // Returns the month from the calendar's global value reader, or August when no reader is set.
 // @fnv 0x00867d20
+// src: XBOX_RETAIL_PDB 0x8260e828
 // pdb: Calendar::GetMonth | calendar.obj | debug, call graph, medium
-CALENDAR_MONTH Calendar::GetCurrentMonth()
+CALENDAR_MONTH Calendar::GetMonth()
 {
     return m_pMonthGlobal ? (CALENDAR_MONTH)(char)reinterpret_cast<TESGlobalValueReader*>(m_pMonthGlobal)->GetValue()
                           : CALENDAR_MONTH_MONTH_AUGUST;
 }
 
 // @fnv 0x00867e30
+// src: XBOX_DEBUG_PDB 0x82bb4760
 // pdb: Calendar::GetHoursPassed | calendar.obj | debug, call graph, high
 // pdb locals: fdays
-unsigned int Calendar::GetGameHoursPassed()
+unsigned int Calendar::GetHoursPassed()
 {
     float fDays =
         m_pGameDaysPassedGlobal ? reinterpret_cast<TESGlobalValueReader*>(m_pGameDaysPassedGlobal)->GetValue() : 1.0f;
@@ -112,7 +117,7 @@ void Calendar::Update(float afSeconds)
         float fDay = reinterpret_cast<TESGlobalValueReader*>(m_pDayGlobal)->GetValue();
         float fMonth = reinterpret_cast<TESGlobalValueReader*>(m_pMonthGlobal)->GetValue();
         float fYear = reinterpret_cast<TESGlobalValueReader*>(m_pYearGlobal)->GetValue();
-        unsigned short usDaysInMonth = GetShortFromTable((char)fMonth);
+        unsigned short usDaysInMonth = Date_GetDaysInMonth((char)fMonth);
 
         while (fHour > 24.0)
         {
@@ -142,7 +147,7 @@ void Calendar::Update(float afSeconds)
     m_pHourGlobal->SetValue(fHour);
 }
 
-struct FUN_00867c60_shell : public Calendar
+struct Calendar_View5 : public Calendar // src: XBOX_RETAIL_PDB 0x8260e7f0 (old: FUN_00867c60_shell)
 {
     unsigned int Calendar_GetYear();
 };
@@ -153,7 +158,7 @@ struct FUN_00867c60_shell : public Calendar
 // pdb: Calendar::GetHoursPassed | calendar.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Calendar::GetYear
 // pdb locals: fdays
-unsigned int FUN_00867c60_shell::Calendar_GetYear()
+unsigned int Calendar_View5::Calendar_GetYear()
 {
     return (int)(*(TESGlobalValueReader**)this ? (*(TESGlobalValueReader**)this)->GetValue() : 77.0f);
 }
@@ -196,7 +201,7 @@ struct CalendarProxy : public Calendar
 const char* CalendarProxy::Calendar_GetDayOfWeekString()
 {
     DAYS_OF_THE_WEEK eday;
-    eday = GetGameDayOfWeek();
+    eday = GetDayOfTheWeek();
     if (eday != DAYS_OF_THE_WEEK_DAY_NONE && eday < DAYS_OF_THE_WEEK_DAY_COUNT)
         return static_cast<const StartMenu*>(DAT_011895b8[eday])->GetMenuTitle();
     return "Bad Day";
@@ -207,7 +212,7 @@ struct FUN_00526ac0_shell
 {
     float BSMultiBoundCapsule_QMultiBoundRadius();
 };
-struct FUN_00867ea0_shell
+struct Calendar_View8 // src: XBOX_DEBUG_PDB 0x82bb47d8 (old: FUN_00867ea0_shell)
 {
     char _pad[16];
     FUN_00526ac0_shell* m_ptr;
@@ -217,7 +222,7 @@ struct FUN_00867ea0_shell
 // src: COMMUNITY 0x00867ea0
 // pdb: Calendar::GetMinutesPassed | calendar.obj | debug, upstream name already matches, high
 // pdb locals: fdays
-float FUN_00867ea0_shell::Calendar_GetMinutesPassed()
+float Calendar_View8::Calendar_GetMinutesPassed()
 {
     float days = m_ptr ? m_ptr->BSMultiBoundCapsule_QMultiBoundRadius() : 1.0f;
     return days * 24.0 * DAT_01012638;
@@ -259,7 +264,7 @@ DateString CalendarDateFormatter::Calendar_GetDateString()
 
 struct Thing
 {
-    int FUN_00867d20();
+    int Calendar_GetMonth();
     int Calendar_GetSeason();
 };
 
@@ -271,7 +276,7 @@ struct Thing
 int Thing::Calendar_GetSeason()
 {
     int result = 0;
-    switch (FUN_00867d20())
+    switch (Calendar_GetMonth())
     {
     case 0:
     case 1:

@@ -77,14 +77,14 @@ NiSingleShaderMaterialLibrary::NiSingleShaderMaterialLibrary()
 {
 }
 
-extern int DAT_0109f7b4;
+extern int NiSingleShaderMaterialLibrary_vftable; // src: EXE 0x0109f7b4 (old: DAT_0109f7b4)
 void __cdecl _delete(void*, unsigned int);
-// Sets the vfptr to DAT_0109f7b4, clears _c and _d, calls the NiMaterialLibrary destructor, and deletes this with size 0x14 when flag bit 0 is set.
+// Sets the vfptr to NiSingleShaderMaterialLibrary_vftable, clears _c and _d, calls the NiMaterialLibrary destructor, and deletes this with size 0x14 when flag bit 0 is set.
 // @fnv 0x00a8fd30
 // pdb: NiSingleShaderMaterialLibrary::~NiSingleShaderMaterialLibrary | NiSingleShaderMaterialLibrary.obj | debug, object-file run extension, low
 void* NiSingleShaderMaterialLibrary::Destroy(unsigned int auiFlags)
 {
-    *(void**)this = (void*)&DAT_0109f7b4;
+    *(void**)this = (void*)&NiSingleShaderMaterialLibrary_vftable;
     m_pkLastLibrary = 0;
     m_uiLastDesc = 0;
     NiMaterialLibrary::~NiMaterialLibrary();

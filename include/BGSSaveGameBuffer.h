@@ -66,8 +66,8 @@ public:
     void BGSSaveFormBuffer_dtor();
     void ShiftBuffer(unsigned int, int);
     void WriteAtOffset(void*, unsigned int, unsigned int);
-    void FUN_00865c40(void*);
+    void BGSSaveGameBuffer_Save(void*);
     unsigned int StartVariableSizedValue();
-    void SaveVariableSizedValue_00865ff0(unsigned int, unsigned int);
+    void BGSSaveGameBuffer_SaveVariableSizedValue(unsigned int, unsigned int);
     void SaveVariableSizedValue(unsigned int);
 };

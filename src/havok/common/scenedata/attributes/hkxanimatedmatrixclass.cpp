@@ -5,11 +5,11 @@
 #include "../../../../../include/hkMemoryRouter.h"
 
 
-extern "C" int DAT_0102e388;
+extern "C" int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00e02650_cls
+struct hkxAnimatedMatrix // src: XBOX_RETAIL_PDB 0x82b09b58 (old: FUN_00e02650_cls)
 {
     int m_vptr;
     unsigned short m_uSize;
@@ -18,12 +18,12 @@ struct FUN_00e02650_cls
     int m_0c;
     unsigned int m_10;
 
-    FUN_00e02650_cls* Destroy(unsigned char acFlags);
+    hkxAnimatedMatrix* Destroy(unsigned char acFlags);
 };
 
 // @fnv 0x00e02650
 // pdb: hkxAnimatedMatrix::`scalar deleting destructor' | hkxAnimatedMatrixClass.obj | retail, vtable slot, high
-FUN_00e02650_cls* FUN_00e02650_cls::Destroy(unsigned char acFlags)
+hkxAnimatedMatrix* hkxAnimatedMatrix::Destroy(unsigned char acFlags)
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -37,7 +37,7 @@ FUN_00e02650_cls* FUN_00e02650_cls::Destroy(unsigned char acFlags)
     bool bFree = (acFlags & 1) != 0;
     m_08 = 0;
     m_10 = 0x80000000u;
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vftable;
     if (bFree)
     {
         hkMemoryRouter* pHolder2 = hkMemoryRouter_getInstance();

@@ -208,7 +208,7 @@ class SlotHost
     virtual void vf290();
     virtual void vf294(SlotHost* a);
 };
-class FUN_008f3550_cls : public SlotHost
+class HighProcess_View14 : public SlotHost // src: XBOX_RETAIL_PDB 0x8266fdb8 (old: FUN_008f3550_cls)
 {
   public:
     bool HighProcess_ProcessSleepOneHour(SlotHost* apActor, int afTimeDelta);
@@ -218,7 +218,7 @@ class FUN_008f3550_cls : public SlotHost
 // pdb: HighProcess::ProcessSleepOneHour | HighProcess.obj | retail, upstream name already matches, high
 // pdb params: apActor, afTimeDelta
 // pdb locals: pPack
-bool FUN_008f3550_cls::HighProcess_ProcessSleepOneHour(SlotHost* apActor, int afTimeDelta)
+bool HighProcess_View14::HighProcess_ProcessSleepOneHour(SlotHost* apActor, int afTimeDelta)
 {
     SlotHost* p = this->vf27c();
     if (p == 0)
@@ -238,7 +238,7 @@ bool FUN_008f3550_cls::HighProcess_ProcessSleepOneHour(SlotHost* apActor, int af
     return false;
 }
 
-class C8F3600Actor;
+class HighProcess_View7;
 
 class C8F3600Process
 {
@@ -322,10 +322,10 @@ class C8F3600Process
     virtual void pv04C();
     virtual void pv04D();
     virtual void pv04E();
-    virtual bool StartCombat(class C8F3600Actor* pkTarget, int iA, float fImpulseRadiusSquared, int iB);
+    virtual bool StartCombat(class HighProcess_View7* pkTarget, int iA, float fImpulseRadiusSquared, int iB);
 };
 
-class C8F3600Actor
+class HighProcess_View7 // src: XBOX_RETAIL_PDB 0x8266fe98 (old: C8F3600Actor)
 {
   public:
     virtual void av000();
@@ -493,9 +493,9 @@ class C8F3600Actor
     virtual void av0A2();
     virtual void av0A3();
     virtual void av0A4();
-    virtual void SetTarget(C8F3600Actor* pkTarget);
+    virtual void SetTarget(HighProcess_View7* pkTarget);
 
-    bool HighProcess_ProcessEatOneHour(C8F3600Actor* apActor, int afTimeDelta);
+    bool HighProcess_ProcessEatOneHour(HighProcess_View7* apActor, int afTimeDelta);
 };
 
 // @fnv 0x008f3600
@@ -503,7 +503,7 @@ class C8F3600Actor
 // pdb: HighProcess::ProcessEatOneHour | HighProcess.obj | retail, object-file run extension, high
 // pdb params: apActor, afTimeDelta
 // pdb locals: pPack
-bool C8F3600Actor::HighProcess_ProcessEatOneHour(C8F3600Actor* apActor, int afTimeDelta)
+bool HighProcess_View7::HighProcess_ProcessEatOneHour(HighProcess_View7* apActor, int afTimeDelta)
 {
     C8F3600Process* pkProcess = 0;
     pkProcess = GetProcess();
@@ -522,7 +522,7 @@ bool C8F3600Actor::HighProcess_ProcessEatOneHour(C8F3600Actor* apActor, int afTi
     return true;
 }
 
-class FUN_008e26a0_C
+class CombatController_View15 // src: XBOX_DEBUG_PDB 0x82c5e790 (confidence: medium) (old: FUN_008e26a0_C)
 {
   public:
     char unk00[0xe0];
@@ -534,7 +534,7 @@ class FUN_008e26a0_C
 // Returns m_fValue clamped to a minimum of 0.0f.
 // @fnv 0x008e26a0
 // src: XBOX_PDB 0x008e26a0
-float FUN_008e26a0_C::CombatController_GetCombatPosition()
+float CombatController_View15::CombatController_GetCombatPosition()
 {
     return m_fValue < 0.0 ? 0.0f : m_fValue;
 }

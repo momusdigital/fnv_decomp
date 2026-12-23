@@ -42,7 +42,7 @@ float Creature::GetAnimationSpeedMultiplier(ANIM_GROUP_ENUM group)
     return ((CreatureAnimationAccess*)this)->GetAnimData()->GetGroupSection(animGroup);
 }
 
-struct FUN_008d4a80_shell : public Creature
+struct Creature_View10 : public Creature // src: XBOX_DEBUG_PDB 0x82c4e430 (old: FUN_008d4a80_shell)
 {
     int Creature_MapActorValue(int);
 };
@@ -57,7 +57,7 @@ bool __cdecl GetFlag(Index, unsigned int);
 // src: COMMUNITY 0x008d4a80
 // pdb: Creature::MapActorValue | Creature.obj | debug, upstream name already matches, high
 // pdb params: aiWhich
-int FUN_008d4a80_shell::Creature_MapActorValue(int aiWhich)
+int Creature_View10::Creature_MapActorValue(int aiWhich)
 {
     if (ActorValue::GetFlag((ActorValue::Index)aiWhich, 0x400))
         return 0x2d;
@@ -68,31 +68,32 @@ struct SFTX
 {
     void SetFormType(int);
 };
-extern int DAT_01086f9c;
-extern int DAT_01086fe4;
-extern int DAT_01087014;
-extern int DAT_0108704c;
-extern int DAT_010870a0;
-extern int DAT_010870ac;
+extern int Creature_vftable_a8; // src: EXE 0x01086f9c (old: DAT_01086f9c)
+extern int Creature_vftable_a4; // src: EXE 0x01086fe4 (old: DAT_01086fe4)
+extern int Creature_vftable_94; // src: EXE 0x01087014 (old: DAT_01087014)
+extern int Creature_vftable_88; // src: EXE 0x0108704c (old: DAT_0108704c)
+extern int Creature_vftable_18; // src: EXE 0x010870a0 (old: DAT_010870a0)
+extern int Creature_vftable; // src: EXE 0x010870ac (old: DAT_010870ac)
 struct FUN_0087d4a0
 {
     FUN_0087d4a0(bool);
     ~FUN_0087d4a0();
     virtual void Dummy();
 };
-struct FUN_008d4500 : public FUN_0087d4a0
+struct Creature_View9 : public FUN_0087d4a0 // src: EXE 0x010870ac (old: FUN_008d4500)
 {
-    FUN_008d4500(bool);
+    Creature_View9(bool);
 };
 // @fnv 0x008d4500
+// src: XBOX_RETAIL_PDB 0x826675f8
 // pdb: Creature::Creature | Creature.obj | retail, object-file run extension, high
-FUN_008d4500::FUN_008d4500(bool abadd) : FUN_0087d4a0(abadd)
+Creature_View9::Creature_View9(bool abadd) : FUN_0087d4a0(abadd)
 {
-    *(void**)((char*)this + 0x18) = &DAT_010870a0;
-    *(void**)((char*)this + 0x88) = &DAT_0108704c;
-    *(void**)((char*)this + 0x94) = &DAT_01087014;
-    *(void**)((char*)this + 0xa4) = &DAT_01086fe4;
-    *(void**)((char*)this + 0xa8) = &DAT_01086f9c;
+    *(void**)((char*)this + 0x18) = &Creature_vftable_18;
+    *(void**)((char*)this + 0x88) = &Creature_vftable_88;
+    *(void**)((char*)this + 0x94) = &Creature_vftable_94;
+    *(void**)((char*)this + 0xa4) = &Creature_vftable_a4;
+    *(void**)((char*)this + 0xa8) = &Creature_vftable_a8;
     ((SFTX*)this)->SetFormType(0x3c);
     *((char*)this + 0x1b4) = 0;
     *(float*)((char*)this + 0x1b8) = -1.0f;
@@ -136,7 +137,7 @@ void FUN_008d4490_shell::SetRagdoll(bool bRagDoll)
     ((bool*)this)[0x1b4] = bRagDoll;
 }
 
-struct S008d48a0
+struct Creature_View3 // src: XBOX_DEBUG_PDB 0x82c4e430 (old: S008d48a0)
 {
     int Creature_MapActorValue(int, int);
     void Actor_SetActorValueInt(int);
@@ -145,12 +146,12 @@ struct S008d48a0
 // Calls FUN_008d4a80 with a and b, then passes the result to FUN_008806d0.
 // @fnv 0x008d48a0
 // src: COMMUNITY 0x008d48a0
-void S008d48a0::Creature_SetActorValueI(int aiFirst, int aiSecond)
+void Creature_View3::Creature_SetActorValueI(int aiFirst, int aiSecond)
 {
     this->Actor_SetActorValueInt(this->Creature_MapActorValue(aiFirst, aiSecond));
 }
 
-struct FUN_008d48d0_This
+struct Creature_View // src: XBOX_DEBUG_PDB 0x82c4e430 (old: FUN_008d48d0_This)
 {
     int Creature_MapActorValue(int, float);
     void Actor_SetActorValue(int);
@@ -159,12 +160,12 @@ struct FUN_008d48d0_This
 // Calls FUN_008d4a80 with aiWhich and aiValue, then passes the result to FUN_00880700.
 // @fnv 0x008d48d0
 // src: COMMUNITY 0x008d48d0
-void FUN_008d48d0_This::Creature_SetActorValueF(int aiWhich, float aiValue)
+void Creature_View::Creature_SetActorValueF(int aiWhich, float aiValue)
 {
     Actor_SetActorValue(Creature_MapActorValue(aiWhich, aiValue));
 }
 
-struct Unk008d49
+struct Creature_View4 // src: XBOX_DEBUG_PDB 0x82c4e430 (old: Unk008d49)
 {
     int Creature_MapActorValue(int, int, int);
     void Actor_TempModActorValueI(int);
@@ -173,12 +174,12 @@ struct Unk008d49
 // Calls FUN_008d4a80 with a, b and c, then passes the result to FUN_00880950.
 // @fnv 0x008d4900
 // src: COMMUNITY 0x008d4900
-void Unk008d49::Creature_TempModActorValueI(int aiArg1, int aiArg2, int aiArg3)
+void Creature_View4::Creature_TempModActorValueI(int aiArg1, int aiArg2, int aiArg3)
 {
     Actor_TempModActorValueI(Creature_MapActorValue(aiArg1, aiArg2, aiArg3));
 }
 
-struct FUN_008d4960_CLASS
+struct Creature_View2 // src: XBOX_DEBUG_PDB 0x82c4e430 (old: FUN_008d4960_CLASS)
 {
     int Creature_MapActorValue(int, int, int);
     void Actor_ModActorValueInt(int);
@@ -187,12 +188,12 @@ struct FUN_008d4960_CLASS
 // Computes a value from the three arguments via FUN_008d4a80 and passes the result to FUN_00880c70.
 // @fnv 0x008d4960
 // src: COMMUNITY 0x008d4960
-void FUN_008d4960_CLASS::Creature_PermanentModActorValueI(int aiArg1, int aiArg2, int aiArg3)
+void Creature_View2::Creature_PermanentModActorValueI(int aiArg1, int aiArg2, int aiArg3)
 {
     Actor_ModActorValueInt(Creature_MapActorValue(aiArg1, aiArg2, aiArg3));
 }
 
-struct Unk008d4a50
+struct Creature_View5 // src: XBOX_DEBUG_PDB 0x82c4e430 (old: Unk008d4a50)
 {
     int Creature_MapActorValue(int, float);
     void SetActorValue(int);
@@ -203,7 +204,7 @@ struct Unk008d4a50
 // src: COMMUNITY 0x008d4a50
 // pdb: Creature::ModActorBaseValue | Creature.obj | debug, object-file run extension, low
 // pdb params: aiWhich, afValue
-void Unk008d4a50::Creature_ModActorBaseValueF(int aiWhich, float aiValue)
+void Creature_View5::Creature_ModActorBaseValueF(int aiWhich, float aiValue)
 {
     SetActorValue(Creature_MapActorValue(aiWhich, aiValue));
 }
@@ -211,15 +212,16 @@ void Unk008d4a50::Creature_ModActorBaseValueF(int aiWhich, float aiValue)
 void _Deallocate(void*);
 struct S
 {
-    void FUN_008d45f0();
-    void* FUN_008d44d0(unsigned int);
+    void Creature_Constructor();
+    void* Creature_ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_008d45f0, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls Creature_Constructor, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x008d44d0
+// src: XBOX_DEBUG_PDB 0x82c4d9e8
 // pdb: Creature::`scalar deleting destructor' | Creature.obj | debug, object-file run extension, low
-void* S::FUN_008d44d0(unsigned int flags)
+void* S::Creature_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_008d45f0();
+    Creature_Constructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -235,7 +237,7 @@ struct H008d46f0
     virtual void f1();
     virtual int f2(int);
 };
-struct C008d46f0 : XActor
+struct Creature_View8 : XActor // src: XBOX_RETAIL_PDB 0x82667798 (old: C008d46f0)
 {
     char _pad[0xA3];
     H008d46f0 _h;
@@ -246,7 +248,7 @@ struct C008d46f0 : XActor
 // src: COMMUNITY 0x008d46f0
 // pdb: Creature::GetWeaponSkill | Creature.obj | retail, upstream name already matches, high
 // pdb locals: pcreature
-float C008d46f0::Creature_GetWeaponSkill()
+float Creature_View8::Creature_GetWeaponSkill()
 {
     TESCreature* pcreature;
     pcreature = dynamic_cast<TESCreature*>(GetActorBase());
@@ -278,7 +280,7 @@ struct Holder
 {
     int Creature_MapActorValue(int, float, int);
 };
-struct FUN_00880e00_OBJ
+struct Actor_View119 // src: XBOX_DEBUG_PDB 0x82bdbfa8 (confidence: medium) (old: FUN_00880e00_OBJ)
 {
     void Actor_ForceActorValue(int);
 };
@@ -291,7 +293,7 @@ struct FUN_008d4990_OBJ : Holder
 // src: COMMUNITY 0x008d4990
 void FUN_008d4990_OBJ::Creature_PermanentModActorValueF(int aiArg, float afArg, int aiArg2)
 {
-    ((FUN_00880e00_OBJ*)this)->Actor_ForceActorValue(Creature_MapActorValue(aiArg, afArg, aiArg2));
+    ((Actor_View119*)this)->Actor_ForceActorValue(Creature_MapActorValue(aiArg, afArg, aiArg2));
 }
 }  // namespace fnv_008d4990
 
@@ -327,13 +329,13 @@ void Holder::Creature_DamageModActorValueF(int aiArg, float afValue, void* a3)
 }
 }  // namespace fnv_008d49f0
 
-extern int DAT_011dffe4;
+extern int idepth; // src: XBOX_RETAIL_PDB 0x83079000 (old: DAT_011dffe4)
 
 struct bhkCollisionObject;
 
 bhkCollisionObject* __cdecl bhkNiCollisionObject_GetbhkNiCollisionObject(NiNode*);
 
-struct FUN_008d4ab0_shell
+struct Creature_View11 // src: XBOX_RETAIL_PDB 0x82667df8 (old: FUN_008d4ab0_shell)
 {
     bool Creature_FindRagDoll(NiAVObject*);
 };
@@ -343,7 +345,7 @@ struct FUN_008d4ab0_shell
 // pdb: Creature::FindRagDoll | Creature.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: pcol, bretVal, pnode
-bool FUN_008d4ab0_shell::Creature_FindRagDoll(NiAVObject* apObject)
+bool Creature_View11::Creature_FindRagDoll(NiAVObject* apObject)
 {
     bool bHasCollision = false;
     if (!apObject)
@@ -351,12 +353,12 @@ bool FUN_008d4ab0_shell::Creature_FindRagDoll(NiAVObject* apObject)
         return false;
     }
     bhkCollisionObject* collision = bhkNiCollisionObject_GetbhkNiCollisionObject(reinterpret_cast<NiNode*>(apObject));
-    ++DAT_011dffe4;
+    ++idepth;
     if (collision)
     {
         bHasCollision = true;
     }
-    else if (!collision && DAT_011dffe4 < 4)
+    else if (!collision && idepth < 4)
     {
         NiAVObject* parent = apObject ? apObject->IsSceneNode() : 0;
         if (parent)
@@ -364,7 +366,7 @@ bool FUN_008d4ab0_shell::Creature_FindRagDoll(NiAVObject* apObject)
             bHasCollision = Creature_FindRagDoll(reinterpret_cast<NiNode*>(parent)->NiNode_GetAtChecked(0));
         }
     }
-    --DAT_011dffe4;
+    --idepth;
     return bHasCollision;
 }
 
@@ -753,7 +755,7 @@ struct VProc
 
 void __cdecl BSShaderPPLightingProperty_SetRefractionRecurse(void*, bool, float, int, float, int);
 
-struct FUN_008c50f0_shell
+struct Actor_View271 // src: XBOX_RETAIL_PDB 0x8265ca20 (old: FUN_008c50f0_shell)
 {
     void ApplyModifier(bool arg1, float arg2);
 };
@@ -762,7 +764,7 @@ struct FUN_008c50f0_shell
 // pdb: Actor::SetRefraction | Actor_Magic.obj | debug, object-file run extension, low
 // pdb params: abEnable, afRefractionPower
 // pdb locals: pextraDataList, benable, fpower
-void FUN_008c50f0_shell::ApplyModifier(bool abEnabled, float afModifier)
+void Actor_View271::ApplyModifier(bool abEnabled, float afModifier)
 {
     float f = afModifier;
     bool b;
@@ -862,7 +864,7 @@ struct SubA4
     virtual float vfunc_18(int av);
 };
 
-struct FUN_008d4db0_shell
+struct Creature_View12 // src: XBOX_RETAIL_PDB 0x82668030 (old: FUN_008d4db0_shell)
 {
     char pad[0x1bc];
     float m_fSecondValue;
@@ -872,7 +874,7 @@ struct FUN_008d4db0_shell
 
 // @fnv 0x008d4db0
 // src: COMMUNITY 0x008d4db0
-float FUN_008d4db0_shell::Creature_GetArmorDamageThreshold()
+float Creature_View12::Creature_GetArmorDamageThreshold()
 {
     if (m_fSecondValue >= _gModifierZero)
         return m_fSecondValue;
@@ -895,7 +897,7 @@ float FUN_008d4db0_shell::Creature_GetArmorDamageThreshold()
 
 struct ActorAnimData
 {
-    NiControllerManager* GetControllerManager_00496940();
+    NiControllerManager* Animation_GetControllerManager();
 };
 NiFixedString* FixedStrings_QBip01Head();
 NiFixedString* FixedStrings_GetBip01_L_UpperArm();
@@ -1040,9 +1042,9 @@ void XActorQ::Creature_CheckMissingLimbs()
     ActorAnimData* pAnimData = GetAnimData();
     if (pAnimData)
     {
-        if (!pAnimData->GetControllerManager_00496940())
+        if (!pAnimData->Animation_GetControllerManager())
             return;
-        NiAVObjectPalette* pManager = pAnimData->GetControllerManager_00496940()->GetStringAtOffset();
+        NiAVObjectPalette* pManager = pAnimData->Animation_GetControllerManager()->GetStringAtOffset();
         if (static_cast<const TESCreature*>(pCreature)->GetNoLeftArm())
         {
             NiAVObject* pObject = pManager->FindAVObject(static_cast<const NiFixedString&>(*FixedStrings_GetBip01_L_UpperArm()));

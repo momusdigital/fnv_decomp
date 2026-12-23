@@ -3,7 +3,7 @@
 
 #include "../../include/layout_support.h"
 
-extern int DAT_010f20a8;
+extern int std_bad_exception_vftable; // src: EXE 0x010f20a8 (old: DAT_010f20a8)
 
 struct FUN_00ece2f0_cls
 {
@@ -16,7 +16,7 @@ struct FUN_00ece2f0_cls
 // src: GUESS 0x00ece2f0 (confidence: low)
 void FUN_00ece2f0_cls::SetVtableAndProcessState_00ece2f0()
 {
-    m_vptr = (int)&DAT_010f20a8;
+    m_vptr = (int)&std_bad_exception_vftable;
     FUN_00ec79a1();
 }
 

@@ -308,21 +308,21 @@ void TESWaterForm::SetNP(void* apValue)
 }
 
 // @fnv 0x005806e0
-// src: XBOX_PDB 0x005806e0
+// src: XBOX_RETAIL_PDB 0x8239a190 (was XBOX_PDB)
 // pdb: TESWaterForm::SaveGame | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
-void TESWaterForm::SaveGame_005806e0(BGSSaveFormBuffer* apSaveGameBuffer)
+void TESWaterForm::TESWaterForm_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESForm::SaveGame(apSaveGameBuffer);
     if (apSaveGameBuffer->GetChangeFlags(0x80000000).operator bool())
-        apSaveGameBuffer->FUN_00865df0(pRemappedWaterForm, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_2(pRemappedWaterForm, 0);
 }
 
 // @fnv 0x005807a0
-// src: COMMUNITY 0x005807a0
+// src: XBOX_RETAIL_PDB 0x8239a260 (was COMMUNITY)
 // pdb: TESWaterForm::Revert | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void TESWaterForm::Revert_005807a0(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESWaterForm::TESWaterForm_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::Revert((unsigned int)apLoadGameBuffer);
     if (static_cast<const BGSLoadFormBuffer*>(apLoadGameBuffer)->GetOldChangeFlags(0x80000000).operator bool())
@@ -330,7 +330,7 @@ void TESWaterForm::Revert_005807a0(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // BGSPlaceableWater.h does not yet declare the helper at 0x005802f0.
-struct FUN_005802f0_shell
+struct BGSPlaceableWater_View23 // src: XBOX_DEBUG_PDB 0x82718570 (old: FUN_005802f0_shell)
 {
     void BGSPlaceableWater_SetReflectsLODTrees(bool abValue);
 };
@@ -338,16 +338,16 @@ struct FUN_005802f0_shell
 // src: COMMUNITY 0x005802f0
 // pdb: BGSPlaceableWater::SetReflectsLODTrees | TESWaterForm.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_005802f0_shell::BGSPlaceableWater_SetReflectsLODTrees(bool abValue)
+void BGSPlaceableWater_View23::BGSPlaceableWater_SetReflectsLODTrees(bool abValue)
 {
     ((BGSPlaceableWater*)this)->BGSPlaceableWater_SetFlag(0x20, abValue);
 }
 
 // @fnv 0x00580730
-// src: XBOX_PDB 0x00580730
+// src: XBOX_RETAIL_PDB 0x8239a1e8 (was XBOX_PDB)
 // pdb: TESWaterForm::LoadGame | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void TESWaterForm::LoadGame_00580730(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESWaterForm::TESWaterForm_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::LoadGame(apLoadGameBuffer);
     if (apLoadGameBuffer->GetChangeFlags(0x80000000).operator bool())
@@ -365,22 +365,22 @@ const char* TESWaterForm::GetMaterialName()
 
 extern double g_d100;
 // @fnv 0x00580100
-// src: COMMUNITY 0x00580100
-float TESWaterForm::GetOpacity_00580100()
+// src: XBOX_RETAIL_PDB 0x82399e20 (was COMMUNITY)
+float TESWaterForm::TESWaterForm_GetAlpha()
 {
     return cAlpha / g_d100;
 }
 
 // TESForm.h does not yet declare the serialization helper at 0x00485e00.
-struct FUN_00485e00_shell
+struct TESForm_View13 // src: XBOX_DEBUG_PDB 0x825965e0 (old: FUN_00485e00_shell)
 {
     void TESForm_SaveData();
 };
 void TESForm_AddChunkArray(unsigned int aeChunkID, void* apData, unsigned int aiSize);
 void TESForm_AddChunk_3(unsigned int aeChunkID, unsigned char aiData);
-void TESForm_AddChunk_00485910(unsigned int id, unsigned int value);
+void TESForm_AddChunk_4(unsigned int id, unsigned int value);
 void AppendChunk(unsigned int id, void* data, unsigned int size);
-void TESForm_AddChunkArray_00485710(unsigned int aeChunkID, unsigned int* apData, unsigned int aiCount);
+void TESForm_AddChunkArray_2(unsigned int aeChunkID, unsigned int* apData, unsigned int aiCount);
 bool TESForm_QEndianSwapOnSave();
 
 // Serializes the water form: writes name, model, flags, form IDs, and a 0xc4-byte Data block, swapping endianness when needed.
@@ -391,7 +391,7 @@ void TESWaterForm::SaveWaterForm()
 {
     unsigned int auiFormIds[3];
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
     TESForm_AddChunkArray(0x4d414e4e, (void*)NoiseTexture.GetTextureResourceName(),
                  NoiseTexture.GetTextureNameLength() + 1);
     TESForm_AddChunk_3(0x4d414e41, cAlpha);
@@ -400,14 +400,14 @@ void TESWaterForm::SaveWaterForm()
     if (pWaterSound)
     {
         unsigned int itempint = pWaterSound->TESForm::GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e53, itempint);
+        TESForm_AddChunk_4(0x4d414e53, itempint);
     }
     if (pSpellItem)
     {
         unsigned int itempint = pSpellItem->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e58, itempint);
+        TESForm_AddChunk_4(0x4d414e58, itempint);
     }
-    ((FUN_00485e00_shell*)this)->TESForm_SaveData();
+    ((TESForm_View13*)this)->TESForm_SaveData();
     if (TESForm_QEndianSwapOnSave())
         Data.WaterShaderData_Endian();
     AppendChunk(0x4d414e44, &Data, 0xc4);
@@ -420,7 +420,7 @@ void TESWaterForm::SaveWaterForm()
         else
             auiFormIds[i] = 0;
     }
-    TESForm_AddChunkArray_00485710(0x4d414e47, auiFormIds, 3);
+    TESForm_AddChunkArray_2(0x4d414e47, auiFormIds, 3);
     TESForm::FinishFormRecord();
 }
 
@@ -429,11 +429,11 @@ void TESWaterForm::SaveWaterForm()
 extern int __cdecl _memcmp(const void*, const void*, unsigned int);
 
 // @fnv 0x0057ff10
-// src: XBOX_PDB 0x0057ff10
+// src: XBOX_RETAIL_PDB 0x8239a760 (was XBOX_PDB)
 // pdb: TESWaterForm::Compare | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool TESWaterForm::Compare_0057ff10(TESForm* apCompare)
+bool TESWaterForm::TESWaterForm_Compare(TESForm* apCompare)
 {
     TESWaterForm* pcomp;
 
@@ -472,17 +472,17 @@ bool TESWaterForm::Compare_0057ff10(TESForm* apCompare)
 }
 
 // BGSPlaceableWater.h lacks these three no-op helper declarations.
-struct FUN_00580310_t
+struct BGSPlaceableWater_View24 // src: XBOX_DEBUG_PDB 0x827185a8 (old: FUN_00580310_t)
 {
     void SetFlag400(bool);
 };
 
-struct FUN_005802d0_shell
+struct BGSPlaceableWater_View22 // src: XBOX_DEBUG_PDB 0x82718538 (old: FUN_005802d0_shell)
 {
     void BGSPlaceableWater_SetReflectsLODBuildings(bool);
 };
 
-struct FUN_00589f50_shell
+struct ExtraDataList_View397 // src: XBOX_RETAIL_PDB 0x82276988 (old: FUN_00589f50_shell)
 {
     void SetSound(void*);
 };
@@ -490,14 +490,14 @@ struct FUN_00589f50_shell
 void* __cdecl operator new(unsigned int);
 int _sprintf_s(char*, unsigned int, const char*, ...);
 
-void FUN_00580310_t::SetFlag400(bool)
+void BGSPlaceableWater_View24::SetFlag400(bool)
 {}
 
 // src: COMMUNITY 0x005802d0
-void FUN_005802d0_shell::BGSPlaceableWater_SetReflectsLODBuildings(bool)
+void BGSPlaceableWater_View22::BGSPlaceableWater_SetReflectsLODBuildings(bool)
 {}
 
-void FUN_00589f50_shell::SetSound(void*)
+void ExtraDataList_View397::SetSound(void*)
 {}
 
 // Returns the BGSPlaceableWater stored at offset 0x180, creating and initialising it with editor ID "PlaceableAutoWater" if it is null.
@@ -518,16 +518,16 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableAutoWater()
 
         (pPlaceableAutoWater)->BGSPlaceableWater_SetAutomaticWater(true);
 
-        reinterpret_cast<FUN_00580310_t*>(pPlaceableAutoWater)
+        reinterpret_cast<BGSPlaceableWater_View24*>(pPlaceableAutoWater)
             ->SetFlag400(true);
 
         (pPlaceableAutoWater)->BGSPlaceableWater_SetReflectsLODLand(true);
 
-        reinterpret_cast<FUN_005802d0_shell*>(
+        reinterpret_cast<BGSPlaceableWater_View22*>(
             pPlaceableAutoWater)
             ->BGSPlaceableWater_SetReflectsLODBuildings(true);
 
-        reinterpret_cast<FUN_005802f0_shell*>(
+        reinterpret_cast<BGSPlaceableWater_View23*>(
             pPlaceableAutoWater)
             ->BGSPlaceableWater_SetReflectsLODTrees(true);
 
@@ -536,7 +536,7 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableAutoWater()
         (pPlaceableAutoWater)
             ->SetEditorID_AtRuntime(ptempname);
 
-        reinterpret_cast<FUN_00589f50_shell*>(
+        reinterpret_cast<ExtraDataList_View397*>(
             pPlaceableAutoWater)
             ->SetSound(this);
     }
@@ -565,9 +565,9 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableLODWater()
         pPlaceableLODWater->BGSPlaceableWater_SetReflectsLand(false);
         pPlaceableLODWater->BGSPlaceableWater_SetReflectsLODLand(true);
 
-        reinterpret_cast<FUN_005802d0_shell*>(pPlaceableLODWater)->BGSPlaceableWater_SetReflectsLODBuildings(true);
+        reinterpret_cast<BGSPlaceableWater_View22*>(pPlaceableLODWater)->BGSPlaceableWater_SetReflectsLODBuildings(true);
 
-        reinterpret_cast<FUN_005802f0_shell*>(pPlaceableLODWater)->BGSPlaceableWater_SetReflectsLODTrees(false);
+        reinterpret_cast<BGSPlaceableWater_View23*>(pPlaceableLODWater)->BGSPlaceableWater_SetReflectsLODTrees(false);
 
         pPlaceableLODWater->BGSPlaceableWater_SetReflectsSky(true);
         pPlaceableLODWater->SetFlag80(false);
@@ -577,7 +577,7 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableLODWater()
 
         reinterpret_cast<TESForm*>(pPlaceableLODWater)->SetEditorID_AtRuntime(ptempname);
 
-        reinterpret_cast<FUN_00589f50_shell*>(pPlaceableLODWater)->SetSound(this);
+        reinterpret_cast<ExtraDataList_View397*>(pPlaceableLODWater)->SetSound(this);
     }
 
     return pPlaceableLODWater;
@@ -623,60 +623,60 @@ struct ByteArg
 {
     unsigned char c;
 };
-void BSEndian_00401080(void* p, ByteArg v);
+void BSEndian_2(void* p, ByteArg v);
 // @fnv 0x0057f3a0
 // src: XBOX_RETAIL_PDB 0x0057f3a0
 // pdb: WaterShaderData::Endian | TESWaterForm.obj | retail, call graph (shared callers), high
 void WaterShaderSettings::WaterShaderData_Endian()
 {
-    BSEndian_00401080((char*)this + 0x0, ByteArg());
-    BSEndian_00401080((char*)this + 0x4, ByteArg());
-    BSEndian_00401080((char*)this + 0x8, ByteArg());
-    BSEndian_00401080((char*)this + 0xc, ByteArg());
-    BSEndian_00401080((char*)this + 0x10, ByteArg());
-    BSEndian_00401080((char*)this + 0x14, ByteArg());
-    BSEndian_00401080((char*)this + 0x18, ByteArg());
-    BSEndian_00401080((char*)this + 0x1c, ByteArg());
-    BSEndian_00401080((char*)this + 0x20, ByteArg());
-    BSEndian_00401080((char*)this + 0x24, ByteArg());
-    BSEndian_00401080((char*)this + 0x28, ByteArg());
-    BSEndian_00401080((char*)this + 0x2c, ByteArg());
-    BSEndian_00401080((char*)this + 0x30, ByteArg());
-    BSEndian_00401080((char*)this + 0x38, ByteArg());
-    BSEndian_00401080((char*)this + 0x3c, ByteArg());
-    BSEndian_00401080((char*)this + 0x40, ByteArg());
-    BSEndian_00401080((char*)this + 0x44, ByteArg());
-    BSEndian_00401080((char*)this + 0x48, ByteArg());
-    BSEndian_00401080((char*)this + 0x4c, ByteArg());
-    BSEndian_00401080((char*)this + 0x50, ByteArg());
-    BSEndian_00401080((char*)this + 0x54, ByteArg());
-    BSEndian_00401080((char*)this + 0x58, ByteArg());
-    BSEndian_00401080((char*)this + 0x5c, ByteArg());
-    BSEndian_00401080((char*)this + 0x60, ByteArg());
-    BSEndian_00401080((char*)this + 0x64, ByteArg());
-    BSEndian_00401080((char*)this + 0x68, ByteArg());
-    BSEndian_00401080((char*)this + 0x6c, ByteArg());
-    BSEndian_00401080((char*)this + 0x70, ByteArg());
-    BSEndian_00401080((char*)this + 0x74, ByteArg());
-    BSEndian_00401080((char*)this + 0x78, ByteArg());
-    BSEndian_00401080((char*)this + 0x7c, ByteArg());
-    BSEndian_00401080((char*)this + 0x80, ByteArg());
-    BSEndian_00401080((char*)this + 0x84, ByteArg());
-    BSEndian_00401080((char*)this + 0x88, ByteArg());
-    BSEndian_00401080((char*)this + 0x8c, ByteArg());
-    BSEndian_00401080((char*)this + 0x90, ByteArg());
-    BSEndian_00401080((char*)this + 0x94, ByteArg());
-    BSEndian_00401080((char*)this + 0x98, ByteArg());
-    BSEndian_00401080((char*)this + 0x9c, ByteArg());
-    BSEndian_00401080((char*)this + 0xa0, ByteArg());
-    BSEndian_00401080((char*)this + 0xa4, ByteArg());
-    BSEndian_00401080((char*)this + 0xa8, ByteArg());
-    BSEndian_00401080((char*)this + 0xac, ByteArg());
-    BSEndian_00401080((char*)this + 0xb0, ByteArg());
-    BSEndian_00401080((char*)this + 0xb4, ByteArg());
-    BSEndian_00401080((char*)this + 0xb8, ByteArg());
-    BSEndian_00401080((char*)this + 0xbc, ByteArg());
-    BSEndian_00401080((char*)this + 0xc0, ByteArg());
+    BSEndian_2((char*)this + 0x0, ByteArg());
+    BSEndian_2((char*)this + 0x4, ByteArg());
+    BSEndian_2((char*)this + 0x8, ByteArg());
+    BSEndian_2((char*)this + 0xc, ByteArg());
+    BSEndian_2((char*)this + 0x10, ByteArg());
+    BSEndian_2((char*)this + 0x14, ByteArg());
+    BSEndian_2((char*)this + 0x18, ByteArg());
+    BSEndian_2((char*)this + 0x1c, ByteArg());
+    BSEndian_2((char*)this + 0x20, ByteArg());
+    BSEndian_2((char*)this + 0x24, ByteArg());
+    BSEndian_2((char*)this + 0x28, ByteArg());
+    BSEndian_2((char*)this + 0x2c, ByteArg());
+    BSEndian_2((char*)this + 0x30, ByteArg());
+    BSEndian_2((char*)this + 0x38, ByteArg());
+    BSEndian_2((char*)this + 0x3c, ByteArg());
+    BSEndian_2((char*)this + 0x40, ByteArg());
+    BSEndian_2((char*)this + 0x44, ByteArg());
+    BSEndian_2((char*)this + 0x48, ByteArg());
+    BSEndian_2((char*)this + 0x4c, ByteArg());
+    BSEndian_2((char*)this + 0x50, ByteArg());
+    BSEndian_2((char*)this + 0x54, ByteArg());
+    BSEndian_2((char*)this + 0x58, ByteArg());
+    BSEndian_2((char*)this + 0x5c, ByteArg());
+    BSEndian_2((char*)this + 0x60, ByteArg());
+    BSEndian_2((char*)this + 0x64, ByteArg());
+    BSEndian_2((char*)this + 0x68, ByteArg());
+    BSEndian_2((char*)this + 0x6c, ByteArg());
+    BSEndian_2((char*)this + 0x70, ByteArg());
+    BSEndian_2((char*)this + 0x74, ByteArg());
+    BSEndian_2((char*)this + 0x78, ByteArg());
+    BSEndian_2((char*)this + 0x7c, ByteArg());
+    BSEndian_2((char*)this + 0x80, ByteArg());
+    BSEndian_2((char*)this + 0x84, ByteArg());
+    BSEndian_2((char*)this + 0x88, ByteArg());
+    BSEndian_2((char*)this + 0x8c, ByteArg());
+    BSEndian_2((char*)this + 0x90, ByteArg());
+    BSEndian_2((char*)this + 0x94, ByteArg());
+    BSEndian_2((char*)this + 0x98, ByteArg());
+    BSEndian_2((char*)this + 0x9c, ByteArg());
+    BSEndian_2((char*)this + 0xa0, ByteArg());
+    BSEndian_2((char*)this + 0xa4, ByteArg());
+    BSEndian_2((char*)this + 0xa8, ByteArg());
+    BSEndian_2((char*)this + 0xac, ByteArg());
+    BSEndian_2((char*)this + 0xb0, ByteArg());
+    BSEndian_2((char*)this + 0xb4, ByteArg());
+    BSEndian_2((char*)this + 0xb8, ByteArg());
+    BSEndian_2((char*)this + 0xbc, ByteArg());
+    BSEndian_2((char*)this + 0xc0, ByteArg());
 }
 
 // @fnv 0x005800e0
@@ -692,11 +692,11 @@ void TESWaterForm::GetNoiseTexture(NiPointer<NiTexture>& aspTexture)
 
 // Copies water effect settings from apCopy into this, including flags, opacity, shader, spell item, and noise map texture.
 // @fnv 0x0057fde0
-// src: XBOX_PDB 0x0057fde0
+// src: XBOX_RETAIL_PDB 0x8239ad98 (was XBOX_PDB)
 // pdb: TESWaterForm::Copy | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void TESWaterForm::Copy_0057fde0(TESForm* apCopy)
+void TESWaterForm::TESWaterForm_Copy(TESForm* apCopy)
 {
     TESWaterForm* pcopy = dynamic_cast<TESWaterForm*>(apCopy);
     if (!pcopy)

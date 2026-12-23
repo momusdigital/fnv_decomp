@@ -22,7 +22,7 @@ extern "C" void _mm_store_ss(float* p, LocalM128 a);
 #include "../../../../../../../include/hkpSampledHeightFieldShape.h"
 #include "../../../../../../../include/hkpTriSampledHeightFieldCollection.h"
 
-struct FUN_00d263f0_t
+struct hkpTriSampledHeightFieldCollection_View4 // src: XBOX_RETAIL_PDB 0x82a0b1e8 (old: FUN_00d263f0_t)
 {
     char pad0[0x18];
     void* m_obj;    // +0x18
@@ -38,7 +38,7 @@ struct FUN_00d263f0_t
 // src: HAVOK_LIB 0x00d263f0
 // pdb: hkpTriSampledHeightFieldCollection::calcSizeForSpu | hkpTriSampledHeightFieldCollection.obj | retail, upstream name already matches, high
 // pdb params: input, spuBufferSizeLeft
-int FUN_00d263f0_t::hkpTriSampledHeightFieldCollection_calcSizeForSpu(int input, int spuBufferSizeLeft)
+int hkpTriSampledHeightFieldCollection_View4::hkpTriSampledHeightFieldCollection_calcSizeForSpu(int input, int spuBufferSizeLeft)
 {
     int iAdjusted = spuBufferSizeLeft - 0x40;
     void* obj = m_obj;
@@ -56,9 +56,9 @@ int FUN_00d263f0_t::hkpTriSampledHeightFieldCollection_calcSizeForSpu(int input,
     return -1;
 }
 
-struct FUN_00d26760_StandIn
+struct hkpTriSampledHeightFieldCollection_View9 // src: XBOX_RETAIL_PDB 0x82a0b620 (old: FUN_00d26760_StandIn)
 {
-    void FUN_00d26760();
+    void hkpTriSampledHeightFieldCollection_Destructor();
 };
 
 struct FUN_00d26880_MemoryManagerClient
@@ -76,18 +76,18 @@ struct FUN_00d26880_MemoryRouter
 
 FUN_00d26880_MemoryRouter* _D1A0E0GetMemoryRouter();
 
-struct FUN_00d26880_StandIn : public hkpTriSampledHeightFieldCollection
+struct hkpTriSampledHeightFieldCollection_View11 : public hkpTriSampledHeightFieldCollection // src: XBOX_RETAIL_PDB 0x82a0b7c8 (old: FUN_00d26880_StandIn)
 {
     hkpTriSampledHeightFieldCollection* hkpTriSampledHeightFieldCollection_Destroy(unsigned int flags);
 };
 
-// Runs FUN_00d26760 on this, then if flags bit 0 is set, frees this through the memory router's manager using the size at offset 4, and returns this.
+// Runs hkpTriSampledHeightFieldCollection_Destructor on this, then if flags bit 0 is set, frees this through the memory router's manager using the size at offset 4, and returns this.
 // @fnv 0x00d26880
 // src: COMMUNITY 0x00d26880
 // pdb: hkpTriSampledHeightFieldCollection::`scalar deleting destructor' | hkpTriSampledHeightFieldCollection.obj | retail, vtable slot, high
-hkpTriSampledHeightFieldCollection* FUN_00d26880_StandIn::hkpTriSampledHeightFieldCollection_Destroy(unsigned int flags)
+hkpTriSampledHeightFieldCollection* hkpTriSampledHeightFieldCollection_View11::hkpTriSampledHeightFieldCollection_Destroy(unsigned int flags)
 {
-    reinterpret_cast<FUN_00d26760_StandIn*>(this)->FUN_00d26760();
+    reinterpret_cast<hkpTriSampledHeightFieldCollection_View9*>(this)->hkpTriSampledHeightFieldCollection_Destructor();
 
     if (flags & 1u)
     {
@@ -141,7 +141,7 @@ int __stdcall Object_ReturnZero_00d26440(int arg0)
     return 0;
 }
 
-struct FUN_00d26450_Obj
+struct hkpTriSampledHeightFieldCollection_View5 // src: XBOX_RETAIL_PDB 0x82a0b280 (old: FUN_00d26450_Obj)
 {
     int unk00;
     int unk04;
@@ -154,19 +154,19 @@ struct FUN_00d26450_Obj
 };
 // @fnv 0x00d26450
 // src: XBOX_PDB 0x00d26450
-void* FUN_00d26450_Obj::hkpTriSampledHeightFieldCollection_getHeightFieldShape()
+void* hkpTriSampledHeightFieldCollection_View5::hkpTriSampledHeightFieldCollection_getHeightFieldShape()
 {
     return unk18;
 }
 
-struct S_d264d0_Coll : public hkpTriSampledHeightFieldCollection
+struct hkpTriSampledHeightFieldCollection_View3 : public hkpTriSampledHeightFieldCollection // src: XBOX_RETAIL_PDB 0x82a0b280 (old: S_d264d0_Coll)
 {
     hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection_getHeightFieldShape();
     void hkpTriSampledHeightFieldCollection_setWeldingInfo(unsigned int key, unsigned short weldingInfo);
 };
 
 // src: XBOX_PDB 0x00d26450
-__declspec(noinline) hkpSampledHeightFieldShape* S_d264d0_Coll::hkpTriSampledHeightFieldCollection_getHeightFieldShape()
+__declspec(noinline) hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection_View3::hkpTriSampledHeightFieldCollection_getHeightFieldShape()
 {
     return m_heightfield;
 }
@@ -177,24 +177,24 @@ __declspec(noinline) hkpSampledHeightFieldShape* S_d264d0_Coll::hkpTriSampledHei
 // pdb: hkpTriSampledHeightFieldCollection::setWeldingInfo | hkpTriSampledHeightFieldCollection.obj | debug, upstream name already matches, high
 // pdb params: key, weldingInfo
 // pdb locals: assertBuf, ostr
-void S_d264d0_Coll::hkpTriSampledHeightFieldCollection_setWeldingInfo(unsigned int key, unsigned short weldingInfo)
+void hkpTriSampledHeightFieldCollection_View3::hkpTriSampledHeightFieldCollection_setWeldingInfo(unsigned int key, unsigned short weldingInfo)
 {
     unsigned int count = hkpTriSampledHeightFieldCollection_getHeightFieldShape()->m_xRes;
     unsigned int idx = ((count - 1) * (key >> 16) + ((key >> 1) & 0x7fff)) * 2 | (key & 1);
     m_weldingInfo.m_data[idx] = weldingInfo;
 }
 
-extern int DAT_010ce390;
-extern int DAT_010ce370;
+extern int hkpTriSampledHeightFieldCollection_vftable; // src: EXE 0x010ce390 (old: DAT_010ce390)
+extern int hkpTriSampledHeightFieldCollection_vftable_10; // src: EXE 0x010ce370 (old: DAT_010ce370)
 
-void __stdcall FUN_00d21410(int a, int b);
+void __stdcall hkpShapeCollection_Constructor(int a, int b);
 
-struct Target26700
+struct hkReferencedObject_View65 // src: XBOX_RETAIL_PDB 0x8295efd0 (old: Target26700)
 {
-    void __thiscall FUN_00c90510();
+    void __thiscall hkReferencedObject_addReference();
 };
 
-struct FUN_00d26700
+struct hkpTriSampledHeightFieldCollection_View7 // src: XBOX_RETAIL_PDB 0x82a0b580 (old: FUN_00d26700)
 {
     void* m_vptr1;  // +0x00
     int m_04;
@@ -210,26 +210,27 @@ struct FUN_00d26700
     volatile int m_uiZ;  // +0x2c
     LocalM128 m_v;          // +0x30
 
-    FUN_00d26700(void* shape, float radius);
+    hkpTriSampledHeightFieldCollection_View7(void* shape, float radius);
 };
 
-// Initializes a FUN_00d26700 object with a pointer and float, sets vtable pointers and default values, then calls a method on the pointer.
+// Initializes a hkpTriSampledHeightFieldCollection_View7 object with a pointer and float, sets vtable pointers and default values, then calls a method on the pointer.
 // @fnv 0x00d26700
+// src: XBOX_RETAIL_PDB 0x82a0b580
 // pdb: hkpTriSampledHeightFieldCollection::hkpTriSampledHeightFieldCollection | hkpTriSampledHeightFieldCollection.obj | retail, object-file gap fill, high
 // pdb params: shape, radius
 // pdb locals: assertBuf, ostr
-FUN_00d26700::FUN_00d26700(void* shape, float radius)
+hkpTriSampledHeightFieldCollection_View7::hkpTriSampledHeightFieldCollection_View7(void* shape, float radius)
 {
-    FUN_00d21410(7, 2);
-    m_vptr1 = &DAT_010ce390;
-    m_vptr2 = &DAT_010ce370;
+    hkpShapeCollection_Constructor(7, 2);
+    m_vptr1 = &hkpTriSampledHeightFieldCollection_vftable;
+    m_vptr2 = &hkpTriSampledHeightFieldCollection_vftable_10;
     m_uiX = 0;
     m_uiY = 0;
     m_uiZ = 0x80000000;
     m_f = radius;
     m_p = shape;
     m_v = _mm_setzero_ps();
-    ((Target26700*)shape)->FUN_00c90510();
+    ((hkReferencedObject_View65*)shape)->hkReferencedObject_addReference();
 }
 
 // hkMemoryRouter is the shared Havok memory router: 0x00c85750 returns it, heap at +0x10.
@@ -254,47 +255,48 @@ __forceinline hkArray<T, Allocator>::~hkArray() throw()
     m_iCapacityState = 0x80000000;
 }
 
-struct RefD267 : public hkReferencedObject
+struct hkReferencedObject_View45 : public hkReferencedObject // src: XBOX_RETAIL_PDB 0x8295f080 (old: RefD267)
 {
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 
-class hkBase0D267
+class hkBaseObject_View17 // src: EXE 0x0102e388 (old: hkBase0D267)
 {
   public:
-    virtual ~hkBase0D267() throw()
+    virtual ~hkBaseObject_View17() throw()
     {}
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     int unk08[2];
 };
 
-class hkBase1D267
+class hkpShapeContainer_View4 // src: EXE 0x010c6fb0 (old: hkBase1D267)
 {
   public:
-    virtual ~hkBase1D267() throw()
+    virtual ~hkpShapeContainer_View4() throw()
     {}
     int unk14;
 };
 
-class FUN_00d26760 : public hkBase0D267, public hkBase1D267
+class hkpTriSampledHeightFieldCollection_View8 : public hkBaseObject_View17, public hkpShapeContainer_View4 // src: XBOX_RETAIL_PDB 0x82a0b620 (old: FUN_00d26760)
 {
   public:
-    RefD267* m_pkRef;
+    hkReferencedObject_View45* m_pkRef;
     int unk1C[2];
     hkArray<short> m_ppData;
 
-    virtual ~FUN_00d26760() throw();
+    virtual ~hkpTriSampledHeightFieldCollection_View8() throw();
 };
 
 // @fnv 0x00d26760
+// src: XBOX_RETAIL_PDB 0x82a0b620
 // pdb: hkpTriSampledHeightFieldCollection::~hkpTriSampledHeightFieldCollection | hkpTriSampledHeightFieldCollection.obj | retail, object-file gap fill, high
-FUN_00d26760::~FUN_00d26760() throw()
+hkpTriSampledHeightFieldCollection_View8::~hkpTriSampledHeightFieldCollection_View8() throw()
 {
-    m_pkRef->FUN_00c905b0();
+    m_pkRef->hkReferencedObject_removeReference();
 }
 
-struct FUN_00d26450_S
+struct hkpTriSampledHeightFieldCollection_View6 // src: XBOX_RETAIL_PDB 0x82a0b280 (old: FUN_00d26450_S)
 {
     hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection_getHeightFieldShape();
 };
@@ -311,7 +313,7 @@ struct FUN_00d267c0_Alloc
 void* hkMemoryRouter_getInstance(void);
 void hkArrayUtil__reserve(int mem, int array, int numElem, int sizeElem);
 
-struct FUN_00d267c0_t : FUN_00d26450_S
+struct hkpTriSampledHeightFieldCollection_View10 : hkpTriSampledHeightFieldCollection_View6 // src: XBOX_RETAIL_PDB 0x82a0b6b8 (old: FUN_00d267c0_t)
 {
     void hkpTriSampledHeightFieldCollection_initWeldingInfo(int weldingType);
 };
@@ -322,7 +324,7 @@ struct FUN_00d267c0_t : FUN_00d26450_S
 // pdb: hkpTriSampledHeightFieldCollection::initWeldingInfo | hkpTriSampledHeightFieldCollection.obj | retail, upstream name already matches, high
 // pdb params: weldingType
 // pdb locals: assertBuf, ostr
-void FUN_00d267c0_t::hkpTriSampledHeightFieldCollection_initWeldingInfo(int weldingType)
+void hkpTriSampledHeightFieldCollection_View10::hkpTriSampledHeightFieldCollection_initWeldingInfo(int weldingType)
 {
     if (weldingType != 6)
     {
@@ -405,7 +407,7 @@ struct S00d26510_Convex : public S00d26510_ShapeB
     }
 };
 
-struct S00d26510_Tri : public S00d26510_Convex
+struct hkpTriangleShape_View : public S00d26510_Convex // src: EXE 0x010c749c (old: S00d26510_Tri)
 {
     unsigned short m_kWeldingInfo;
     unsigned char m_eWeldingType;
@@ -421,23 +423,23 @@ struct S00d26510_Tri : public S00d26510_Convex
     {
         return p;
     }
-    S00d26510_Tri(float radius) : S00d26510_Convex(3, radius)
+    hkpTriangleShape_View(float radius) : S00d26510_Convex(3, radius)
     {
         m_kWeldingInfo = 0;
         m_eWeldingType = 6;
         m_kVertexTransform = _mm_setzero_ps();
         m_ucWeldingPadding = 0;
     }
-    virtual ~S00d26510_Tri();
+    virtual ~hkpTriangleShape_View();
 };
 
 struct S00d26510_Container
 {
     virtual ~S00d26510_Container();
-    virtual const S00d26510_ShapeB* AllocateStorage_00d26510(unsigned int key, void* buffer) const;
+    virtual const S00d26510_ShapeB* getChildShape(unsigned int key, void* buffer) const;
 };
 
-struct S00d26510_Coll : public S00d26510_Shape, public S00d26510_Container
+struct hkpTriSampledHeightFieldCollection_View2 : public S00d26510_Shape, public S00d26510_Container // src: XBOX_RETAIL_PDB 0x82a0b280 (old: S00d26510_Coll)
 {
     int unk14;
     hkpSampledHeightFieldShape* m_pHeightFieldShape;
@@ -449,27 +451,27 @@ struct S00d26510_Coll : public S00d26510_Shape, public S00d26510_Container
     LocalM128 m_kTriangleExtrusion;
 
     hkpSampledHeightFieldShape* getHF() const;
-    virtual const S00d26510_ShapeB* AllocateStorage_00d26510(unsigned int key, void* buffer) const;
+    virtual const S00d26510_ShapeB* getChildShape(unsigned int key, void* buffer) const;
 };
 
-__declspec(noinline) hkpSampledHeightFieldShape* S00d26510_Coll::getHF() const
+__declspec(noinline) hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection_View2::getHF() const
 {
     return m_pHeightFieldShape;
 }
 
 // Constructs a triangle shape in the provided buffer from heightfield vertices, welding data, and extrusion vector.
 // @fnv 0x00d26510
-// src: GUESS 0x00d26510 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a0b340
 // pdb: hkpTriSampledHeightFieldCollection::getChildShape | hkpTriSampledHeightFieldCollection.obj | retail, vtable slot, high
 // pdb params: key, buffer
 // pdb locals: p
-const S00d26510_ShapeB* S00d26510_Coll::AllocateStorage_00d26510(unsigned int key, void* buffer) const
+const S00d26510_ShapeB* hkpTriSampledHeightFieldCollection_View2::getChildShape(unsigned int key, void* buffer) const
 {
-    const S00d26510_Coll* coll = this;
+    const hkpTriSampledHeightFieldCollection_View2* coll = this;
     const hkpSampledHeightFieldShape* hf = coll->getHF();
     int x = (key & 0xffff) >> 1;
     int z = key >> 16;
-    S00d26510_Tri* tri = new (buffer) S00d26510_Tri(m_fSphereRadius);
+    hkpTriangleShape_View* tri = new (buffer) hkpTriangleShape_View(m_fSphereRadius);
     S00d26510_Vec vertices[4];
     for (int i = 0; i < 4; i++)
     {

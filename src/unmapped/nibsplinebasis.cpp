@@ -1,10 +1,10 @@
 
 
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiBSplineData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4034 (old: g_011f4034)
+class NiRTTI_View3;
+extern NiRTTI_View3 NiBSplineData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4034 (old: g_011f4034)
 // @fnv 0x00a52500
 // src: COMMUNITY 0x00a52500
-GlobalObjectO2_00a7b610* NiBSplineData_GetRTTI()
+NiRTTI_View3* NiBSplineData_GetRTTI()
 {
     return &NiBSplineData_ms_RTTI;
 }

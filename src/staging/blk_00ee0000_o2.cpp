@@ -4,7 +4,7 @@
 #include "../../include/layout_support.h"
 
 extern "C" void __cdecl _Call_a5d3a0();
-extern int DAT_011011ec;
+extern int NiShaderDeclaration_vftable; // src: EXE 0x011011ec (old: DAT_011011ec)
 
 struct FUN_00ee88b0
 {
@@ -16,7 +16,7 @@ struct FUN_00ee88b0
 FUN_00ee88b0::FUN_00ee88b0()
 {
     _Call_a5d3a0();
-    m_vftable = (int)&DAT_011011ec;
+    m_vftable = (int)&NiShaderDeclaration_vftable;
 }
 
 extern const char* _EmptyFS;
@@ -451,18 +451,18 @@ void __stdcall RtlUnwind_0(void* TargetFrame, void* TargetIp, void* ExceptionRec
     RtlUnwind(TargetFrame, TargetIp, ExceptionRecord, ReturnValue);
 }
 
-struct FUN_00ee88d0_base
+struct NiRefObject_View11 // src: XBOX_DEBUG_PDB 0x825b2058 (old: FUN_00ee88d0_base)
 {
-    virtual ~FUN_00ee88d0_base();
+    virtual ~NiRefObject_View11();
 };
 
-struct FUN_00ee88d0_cls : FUN_00ee88d0_base
+struct NiShaderDeclaration_View2 : NiRefObject_View11 // src: EXE 0x011011ec (old: FUN_00ee88d0_cls)
 {
-    virtual ~FUN_00ee88d0_cls();
+    virtual ~NiShaderDeclaration_View2();
 };
 
 // @fnv 0x00ee88d0
-FUN_00ee88d0_cls::~FUN_00ee88d0_cls()
+NiShaderDeclaration_View2::~NiShaderDeclaration_View2()
 {}
 
 class FUN_00eea550_cls
@@ -535,8 +535,8 @@ void CpuObject::NiMaterialResource_SetObjectType(int value)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern const char* _EmptyFS;
-extern volatile long DAT_011f4400;
-extern unsigned int UNK_0101dce4;
+extern volatile long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
+extern unsigned int NiRefObject_vftable; // src: EXE 0x0101dce4 (old: UNK_0101dce4)
 
 struct FixedStringOwner
 {
@@ -566,8 +566,8 @@ void FixedStringOwner::ReleaseStrings()
     if (m_firstString != _EmptyFS)
         InterlockedDecrement(reinterpret_cast<volatile long*>(const_cast<char*>(m_firstString) - 8));
 
-    m_vftable = &UNK_0101dce4;
-    InterlockedDecrement(&DAT_011f4400);
+    m_vftable = &NiRefObject_vftable;
+    InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -651,7 +651,7 @@ char* FnvCpu_FUN_00eea520_CpuObject::NiMaterialResource_GetDefaultValue()
     return reinterpret_cast<char*>(this) + 24;
 }
 
-extern volatile long DAT_011f4400;
+extern volatile long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 extern const char* _EmptyFS;
 struct FixedStringBase
 {
@@ -661,7 +661,7 @@ struct FixedStringBase
 };
 FixedStringBase::FixedStringBase() : m_unknown04(0)
 {
-    InterlockedIncrement(&DAT_011f4400);
+    InterlockedIncrement(&NiRefObject_ms_uiObjects);
 }
 struct StringValue
 {
@@ -677,16 +677,16 @@ struct MemberCount
     MemberCount() : m_iElementCount(0), m_pRayCursor(0), m_flags(0)
     {}
 };
-struct FUN_00eea580 : FixedStringBase
+struct NiMaterialResource_View : FixedStringBase // src: EXE 0x01101464 (old: FUN_00eea580)
 {
     StringValue m_pHeadNode, m_iSecondInteger, m_third, m_fourth, m_fifth;
     unsigned int m_sState;
     MemberCount m_counts;
-    FUN_00eea580();
+    NiMaterialResource_View();
     virtual void Release();
 };
 // @fnv 0x00eea580
-FUN_00eea580::FUN_00eea580()
+NiMaterialResource_View::NiMaterialResource_View()
 {
     m_sState = 1;
 }

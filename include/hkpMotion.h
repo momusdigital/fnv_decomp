@@ -61,7 +61,7 @@ public:
     virtual void ApplyImpulseAtPoint(const hkVector4& kImpulse, const hkVector4& kPoint);
     virtual void ApplyAngularImpulseToBodies(const hkVector4& kImpulse);
     virtual void vf58(float fTimestep, const hkVector4& kForce, const hkVector4& kPoint);
-    virtual void vf5c(float fTimestep, const hkVector4& kForce);
+    virtual void hkpCharacterMotion_applyForce(float fTimestep, const hkVector4& kForce);
     virtual void StepMotion(float deltaTime, const hkVector4& torque);
     virtual void getMotionStateAndVelocitiesAndDeactivationType(hkpMotion* motionOut);
 

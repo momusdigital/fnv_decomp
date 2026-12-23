@@ -16,7 +16,7 @@ struct GlobalMgr
 };
 
 extern "C" GlobalMgr DAT_011f6238;
-extern "C" int DAT_010c4b60;
+extern "C" int hkaRaycastInterface_vftable; // src: EXE 0x010c4b60 (old: DAT_010c4b60)
 
 struct FUN_00c74e70_cls
 {
@@ -25,13 +25,13 @@ struct FUN_00c74e70_cls
     FUN_00c74e70_cls* FUN_00c74e70(unsigned char acFlags);
 };
 
-// Sets the object's vtable pointer to DAT_010c4b60 and, when bit 0 of acFlags is set, releases the object through DAT_011f6238, returning this.
+// Sets the object's vtable pointer to hkaRaycastInterface_vftable and, when bit 0 of acFlags is set, releases the object through DAT_011f6238, returning this.
 // @fnv 0x00c74e70
 // pdb: hkQsTransform::setScale | bhkRagdollController.obj | debug, object-file run extension, low
 // pdb params: s
 FUN_00c74e70_cls* FUN_00c74e70_cls::FUN_00c74e70(unsigned char acFlags)
 {
-    m_vptr = (int)&DAT_010c4b60;
+    m_vptr = (int)&hkaRaycastInterface_vftable;
     if (acFlags & 1)
     {
         DAT_011f6238.Release(this);

@@ -1,5 +1,5 @@
 
-struct GlobalObject_0044fae0
+struct BSCriticalSection // src: XBOX_DEBUG_PDB 0x82511920 (old: GlobalObject_0044fae0)
 {
     void BSCriticalSection_Lock(int);
     void BSCriticalSection_Enter(int);
@@ -9,7 +9,7 @@ struct GlobalObject_0044fae0
 // src: XBOX_PDB 0x004538a0
 // pdb: BSCriticalSection::Enter | TES.obj | debug, upstream name already matches, high
 // pdb params: apName
-void GlobalObject_0044fae0::BSCriticalSection_Enter(int apName)
+void BSCriticalSection::BSCriticalSection_Enter(int apName)
 {
     BSCriticalSection_Lock(apName);
 }

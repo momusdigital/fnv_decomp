@@ -41,7 +41,7 @@ class EffectItem
     bool IsScriptBasedEffect();
     bool IsActorValueUsed();
     int GetAffectedActorValue();
-    int FUN_00403ea0();
+    int EffectItem_GetActorValueIndex();
     // EffectItem
     // void __cdecl EffectItem::*()
     // void __cdecl EffectItem::*()

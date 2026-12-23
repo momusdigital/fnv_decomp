@@ -4,21 +4,21 @@
 
 #include "havok/hkpBinaryAction.h"
 
-struct DDCC60World
+struct hkpPhysicsContext_View5 // src: XBOX_RETAIL_PDB 0x829ac558 (old: DDCC60World)
 {
     void removeReference(void);
 };
 
-struct S_00d49310_Lock
+struct hkStringPtr_View7 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: S_00d49310_Lock)
 {
-    ~S_00d49310_Lock(void);
+    ~hkStringPtr_View7(void);
 };
 
-extern int DAT_010cc320;
-extern int DAT_010cc2fc;
-extern int _DAT_0102e388;
+extern int hkpBinaryAction_vftable; // src: EXE 0x010cc320 (old: DAT_010cc320)
+extern int hkpAction_vftable; // src: EXE 0x010cc2fc (old: DAT_010cc2fc)
+extern int hkBaseObject_vftable_View; // src: EXE 0x0102e388 (old: _DAT_0102e388)
 
-struct FUN_00cf4de0_class
+struct hkpBinaryAction_View9 // src: XBOX_RETAIL_PDB 0x82acf878 (old: FUN_00cf4de0_class)
 {
     void hkpBinaryAction_dtor(void);
 };
@@ -27,30 +27,30 @@ struct FUN_00cf4de0_class
 // @fnv 0x00cf4de0
 // src: XBOX_RETAIL_PDB 0x00cf4de0
 // pdb: hkpBinaryAction::~hkpBinaryAction | hkpBinaryAction.obj | retail, object-file gap fill, high
-void FUN_00cf4de0_class::hkpBinaryAction_dtor(void)
+void hkpBinaryAction_View9::hkpBinaryAction_dtor(void)
 {
-    *(void**)this = &DAT_010cc320;
+    *(void**)this = &hkpBinaryAction_vftable;
     if (*(void**)((char*)this + 0x18))
     {
-        ((DDCC60World*)*(void**)((char*)this + 0x18))->removeReference();
+        ((hkpPhysicsContext_View5*)*(void**)((char*)this + 0x18))->removeReference();
         *(void**)((char*)this + 0x18) = 0;
     }
     if (*(void**)((char*)this + 0x1c))
     {
-        ((DDCC60World*)*(void**)((char*)this + 0x1c))->removeReference();
+        ((hkpPhysicsContext_View5*)*(void**)((char*)this + 0x1c))->removeReference();
         *(void**)((char*)this + 0x1c) = 0;
     }
-    *(void**)this = &DAT_010cc2fc;
-    ((S_00d49310_Lock*)((char*)this + 0x14))->~S_00d49310_Lock();
-    *(void**)this = &_DAT_0102e388;
+    *(void**)this = &hkpAction_vftable;
+    ((hkStringPtr_View7*)((char*)this + 0x14))->~hkStringPtr_View7();
+    *(void**)this = &hkBaseObject_vftable_View;
 }
 
-struct FUN_00c97510
+struct hkpWorld_View77 // src: XBOX_RETAIL_PDB 0x82967978 (old: FUN_00c97510)
 {
     void ProcessPointer(void*);
 };
 
-struct FUN_00cf4cc0_class
+struct hkpBinaryAction_View4 // src: XBOX_DEBUG_PDB 0x8360fe40 (old: FUN_00cf4cc0_class)
 {
     void hkpBinaryAction_entityRemovedCallback(void* entity);
 };
@@ -59,14 +59,14 @@ struct FUN_00cf4cc0_class
 // src: HAVOK_SRC 0x00cf4cc0
 // pdb: hkpBinaryAction::entityRemovedCallback | hkpBinaryAction.obj | debug, upstream name already matches, high
 // pdb params: entity
-void FUN_00cf4cc0_class::hkpBinaryAction_entityRemovedCallback(void* entity)
+void hkpBinaryAction_View4::hkpBinaryAction_entityRemovedCallback(void* entity)
 {
     void* p = *(void**)((char*)this + 8);
     if (p)
-        ((FUN_00c97510*)p)->ProcessPointer(this);
+        ((hkpWorld_View77*)p)->ProcessPointer(this);
 }
 
-struct FUN_00cf4d30_class
+struct hkpBinaryAction_View7 // src: XBOX_RETAIL_PDB 0x82acf758 (old: FUN_00cf4d30_class)
 {
     void hkpBinaryAction_setEntityB(void* entityB);
 };
@@ -86,7 +86,7 @@ struct WorldObj
 // pdb: hkpBinaryAction::setEntityB | hkpBinaryAction.obj | retail, call graph, high
 // pdb params: entityB
 // pdb locals: assertBuf, ostr
-void FUN_00cf4d30_class::hkpBinaryAction_setEntityB(void* entityB)
+void hkpBinaryAction_View7::hkpBinaryAction_setEntityB(void* entityB)
 {
     ((RefObj*)entityB)->RetainReference();
     if (*(void**)((char*)this + 0x1c))
@@ -94,7 +94,7 @@ void FUN_00cf4d30_class::hkpBinaryAction_setEntityB(void* entityB)
         WorldObj* pWorld = (WorldObj*)*(void**)((char*)this + 8);
         if (pWorld)
             pWorld->HandleWorldObjectPair(this, *(void**)((char*)this + 0x1c));
-        ((DDCC60World*)*(void**)((char*)this + 0x1c))->removeReference();
+        ((hkpPhysicsContext_View5*)*(void**)((char*)this + 0x1c))->removeReference();
         *(void**)((char*)this + 0x1c) = 0;
     }
     *(void**)((char*)this + 0x1c) = entityB;
@@ -109,7 +109,7 @@ struct RefObj
     void RetainReference(void);
 };
 
-struct FUN_00d4f850_class : hkReferencedObject
+struct hkpPrismaticConstraintData_View3 : hkReferencedObject // src: XBOX_RETAIL_PDB 0x82a3b6f0 (old: FUN_00d4f850_class)
 {
     void SetReferencedObject(hkReferencedObject* obj);
 };
@@ -117,17 +117,17 @@ struct FUN_00d4f850_class : hkReferencedObject
 // @fnv 0x00d4f850
 // pdb: hkpPrismaticConstraintData::setMotor | hkpPrismaticConstraintData.obj | debug, call graph (shared callers), medium
 // pdb params: motor
-void FUN_00d4f850_class::SetReferencedObject(hkReferencedObject* apObject)
+void hkpPrismaticConstraintData_View3::SetReferencedObject(hkReferencedObject* apObject)
 {
     if (apObject)
         ((RefObj*)apObject)->RetainReference();
-    if (*(DDCC60World**)((char*)this + 0xac))
-        (*(DDCC60World**)((char*)this + 0xac))->removeReference();
+    if (*(hkpPhysicsContext_View5**)((char*)this + 0xac))
+        (*(hkpPhysicsContext_View5**)((char*)this + 0xac))->removeReference();
     *(hkReferencedObject**)((char*)this + 0xac) = apObject;
 }
 }  // namespace fnv_00d4f850
 
-struct FUN_00cf4ce0_class
+struct hkpBinaryAction_View5 // src: XBOX_RETAIL_PDB 0x82acf6d0 (old: FUN_00cf4ce0_class)
 {
     int unk00;
     int unk04;
@@ -139,22 +139,22 @@ struct FUN_00cf4ce0_class
     void hkpBinaryAction_setEntityA(void* entityA);
 };
 
-struct FUN_00c90510_class
+struct hkReferencedObject_View4 // src: XBOX_RETAIL_PDB 0x8295efd0 (old: FUN_00c90510_class)
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
-struct FUN_00c905b0_class
+struct hkReferencedObject_View35 // src: XBOX_RETAIL_PDB 0x8295f080 (old: FUN_00c905b0_class)
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
-struct FUN_00c976a0_class
+struct hkpWorld_View78 // src: XBOX_RETAIL_PDB 0x82967b98 (old: FUN_00c976a0_class)
 {
     void RemoveActionFromEntity(void*, void*);
 };
 
-struct FUN_00c92bd0_class
+struct hkpWorld_View62 // src: XBOX_RETAIL_PDB 0x82961e20 (old: FUN_00c92bd0_class)
 {
     void hkpWorld_attachActionToEntity(void*, void*);
 };
@@ -164,22 +164,22 @@ struct FUN_00c92bd0_class
 // pdb: hkpBinaryAction::setEntityA | hkpBinaryAction.obj | retail, upstream name already matches, high
 // pdb params: entityA
 // pdb locals: assertBuf, ostr
-void FUN_00cf4ce0_class::hkpBinaryAction_setEntityA(void* entityA)
+void hkpBinaryAction_View5::hkpBinaryAction_setEntityA(void* entityA)
 {
-    ((FUN_00c90510_class*)entityA)->FUN_00c90510();
+    ((hkReferencedObject_View4*)entityA)->hkReferencedObject_addReference();
     if (unk18)
     {
         if (unk08)
         {
-            ((FUN_00c976a0_class*)unk08)->RemoveActionFromEntity(this, unk18);
+            ((hkpWorld_View78*)unk08)->RemoveActionFromEntity(this, unk18);
         }
-        ((FUN_00c905b0_class*)unk18)->FUN_00c905b0();
+        ((hkReferencedObject_View35*)unk18)->hkReferencedObject_removeReference();
         unk18 = 0;
     }
     unk18 = entityA;
     if (unk08)
     {
-        ((FUN_00c92bd0_class*)unk08)->hkpWorld_attachActionToEntity(this, entityA);
+        ((hkpWorld_View62*)unk08)->hkpWorld_attachActionToEntity(this, entityA);
     }
 }
 
@@ -205,19 +205,20 @@ struct Act : Ref
     Act(unsigned long u) : world(0), island(0), userData(u)
     {}
 };
-struct FUN_00cf4d80 : Act
+struct hkpBinaryAction_View : Act // src: EXE 0x010cc320 (old: FUN_00cf4d80)
 {
     void* a;
     void* b;
     void Init() throw();
-    virtual ~FUN_00cf4d80();
-    FUN_00cf4d80(void* entityA, void* entityB, unsigned long userData);
+    virtual ~hkpBinaryAction_View();
+    hkpBinaryAction_View(void* entityA, void* entityB, unsigned long userData);
 };
 // Constructs the object from two pointers and a userData value, calling Init() when either pointer is non-null.
 // @fnv 0x00cf4d80
+// src: XBOX_RETAIL_PDB 0x82acf7e0
 // pdb: hkpBinaryAction::hkpBinaryAction | hkpBinaryAction.obj | retail, call graph (shared callers), high
 // pdb params: flag
-FUN_00cf4d80::FUN_00cf4d80(void* entityA, void* entityB, unsigned long userData) : Act(userData), a(entityA), b(entityB)
+hkpBinaryAction_View::hkpBinaryAction_View(void* entityA, void* entityB, unsigned long userData) : Act(userData), a(entityA), b(entityB)
 {
     if (b || a)
         Init();
@@ -258,20 +259,21 @@ static __forceinline void hkArrayXcf4e30_AddBack(hkArrayBase<T>& self, const T& 
         self.m_iElementCount++;
     }
 
-class hkOwnerXcf4e30
+class hkpBinaryAction_View10 // src: XBOX_RETAIL_PDB 0x82acf900 (old: hkOwnerXcf4e30)
 {
   public:
     int unk00[6];
     void* m_kPointA;
     void* m_kPointB;
 
-    void GetPointers(hkArrayBase<void*>& entitiesOut);
+    void getEntities(hkArrayBase<void*>& entitiesOut);
 };
 
 // @fnv 0x00cf4e30
+// src: XBOX_RETAIL_PDB 0x82acf900
 // pdb: hkpBinaryAction::getEntities | hkpBinaryAction.obj | retail, vtable slot, high
 // pdb params: entitiesOut
-void hkOwnerXcf4e30::GetPointers(hkArrayBase<void*>& entitiesOut)
+void hkpBinaryAction_View10::getEntities(hkArrayBase<void*>& entitiesOut)
 {
     hkArrayXcf4e30_AddBack(entitiesOut, m_kPointA);
     hkArrayXcf4e30_AddBack(entitiesOut, m_kPointB);

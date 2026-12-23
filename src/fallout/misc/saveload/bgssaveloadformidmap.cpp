@@ -78,14 +78,14 @@ struct SaveLoadFile
 typedef char _sizecheck_BGSSaveLoadFile[sizeof(SaveLoadFile) == 272 ? 1 : -1];
 #endif
 #line 77
-struct FUN_00846e70_shell : public BGSSaveLoadFormIDMap
+struct BGSSaveLoadFormIDMap_View5 : public BGSSaveLoadFormIDMap // src: XBOX_RETAIL_PDB 0x825f5ef8 (old: FUN_00846e70_shell)
 {
     void BGSSaveLoadFormIDMap_Load(SaveLoadFile*);
 };
 
-struct FUN_00846d80_cls
+struct BGSSaveLoadFormIDMap_View3 // src: XBOX_DEBUG_PDB 0x82b77b78 (old: FUN_00846d80_cls)
 {
-    unsigned int RemapFormID(unsigned int);
+    unsigned int ConvertFormID(unsigned int);
 };
 void __cdecl ReadFileIntoBuffer(SaveLoadFile*, unsigned int*, unsigned int);
 // Clears the map, reads a count and that many form IDs from the file, converts each and stores both directions in the two maps.
@@ -94,7 +94,7 @@ void __cdecl ReadFileIntoBuffer(SaveLoadFile*, unsigned int*, unsigned int);
 // pdb: BGSSaveLoadFormIDMap::Load | BGSSaveLoadFormIDMap.obj | retail, call graph, high
 // pdb params: apFile
 // pdb locals: icount, i, iconvertedFormID, iformID, itempIndex
-void FUN_00846e70_shell::BGSSaveLoadFormIDMap_Load(SaveLoadFile* apFile)
+void BGSSaveLoadFormIDMap_View5::BGSSaveLoadFormIDMap_Load(SaveLoadFile* apFile)
 {
     Clear();
     unsigned int icount = 0;
@@ -103,7 +103,7 @@ void FUN_00846e70_shell::BGSSaveLoadFormIDMap_Load(SaveLoadFile* apFile)
     {
         unsigned int iformID = 0;
         ReadFileIntoBuffer(apFile, &iformID, 4);
-        unsigned int uiConvertedFormID = ((FUN_00846d80_cls*)this)->RemapFormID(iformID);
+        unsigned int uiConvertedFormID = ((BGSSaveLoadFormIDMap_View3*)this)->ConvertFormID(iformID);
         if (uiConvertedFormID)
             FormIDToIndexMap.SetAt(uiConvertedFormID, iCurrentIndex);
         IndexToFormIDMap.SetAt(iCurrentIndex, uiConvertedFormID);
@@ -125,10 +125,11 @@ unsigned char __thiscall FUN_00846de0_cls::GetByteAtOffset(unsigned char param_1
 extern FUN_00846de0_cls* g_BGSSaveLoadGame;
 // Remaps a form ID's mod index through g_BGSSaveLoadGame; returns the original ID if the index is 0xFF, or 0 if the remap fails.
 // @fnv 0x00846d80
+// src: XBOX_DEBUG_PDB 0x82b77b78
 // pdb: BGSSaveLoadFormIDMap::ConvertFormID | BGSSaveLoadFormIDMap.obj | debug, object-file run extension, low
 // pdb params: aiFormID
 // pdb locals: cnewFileIndex, cfileIndex
-unsigned int FUN_00846d80_cls::RemapFormID(unsigned int formID)
+unsigned int BGSSaveLoadFormIDMap_View3::ConvertFormID(unsigned int formID)
 {
     unsigned char modIndex = (unsigned char)(formID >> 24);
     if (modIndex == 0xFF)
@@ -142,7 +143,7 @@ unsigned int FUN_00846d80_cls::RemapFormID(unsigned int formID)
 }
 
 struct BGSSaveLoadFormIDMap;
-struct FUN_00846d20_shell : public BGSSaveLoadFormIDMap
+struct BGSSaveLoadFormIDMap_View2 : public BGSSaveLoadFormIDMap // src: XBOX_RETAIL_PDB 0x825f5d40 (old: FUN_00846d20_shell)
 {
     unsigned int BGSSaveLoadFormIDMap_GetFormID(unsigned int aiFormIDIndex);
 };
@@ -151,7 +152,7 @@ struct FUN_00846d20_shell : public BGSSaveLoadFormIDMap
 // pdb: BGSSaveLoadFormIDMap::GetFormID | BGSSaveLoadFormIDMap.obj | retail, upstream name already matches, high
 // pdb params: aiFormIDIndex
 // pdb locals: iformID
-unsigned int FUN_00846d20_shell::BGSSaveLoadFormIDMap_GetFormID(unsigned int aiFormIDIndex)
+unsigned int BGSSaveLoadFormIDMap_View2::BGSSaveLoadFormIDMap_GetFormID(unsigned int aiFormIDIndex)
 {
     if (g_dataHandler->FormIDExists(aiFormIDIndex))
         return aiFormIDIndex;
@@ -175,7 +176,7 @@ struct CleanupItem
 extern void __cdecl SlotFree(void* ptr);
 extern void __cdecl TailClear(void* ptr);
 
-class FUN_0044ee40_cls
+class BSStringT_View22 // src: XBOX_DEBUG_PDB 0x824a1420 (old: FUN_0044ee40_cls)
 {
   public:
     unsigned int unk00;
@@ -187,7 +188,7 @@ class FUN_0044ee40_cls
 
 // Frees each slot's item, frees the slot array, then clears the tail object.
 // @fnv 0x0044ee40
-void FUN_0044ee40_cls::ClearSlots()
+void BSStringT_View22::ClearSlots()
 {
     for (unsigned int u = 0; u < GetFriendHitSlotCount(); u++)
     {
@@ -231,13 +232,13 @@ typedef char _sizecheck_BGSSaveLoadFile[sizeof(SaveLoadFile) == 272 ? 1 : -1];
 #endif
 #line 225
 
-struct FUN_00846d20_shell : public BGSSaveLoadFormIDMap
+struct BGSSaveLoadFormIDMap_View2 : public BGSSaveLoadFormIDMap // src: XBOX_RETAIL_PDB 0x825f5d40 (old: FUN_00846d20_shell)
 {
     unsigned int BGSSaveLoadFormIDMap_GetFormID(unsigned int aiFormIDIndex);
 };
 void __cdecl ReadFileIntoBuffer(SaveLoadFile*, unsigned int*, unsigned int);
 
-struct FUN_00846e00_cls : public BGSSaveLoadFormIDMap
+struct BGSSaveLoadFormIDMap_View4 : public BGSSaveLoadFormIDMap // src: XBOX_RETAIL_PDB 0x825f5dc0 (old: FUN_00846e00_cls)
 {
     void BGSSaveLoadFormIDMap_Save(SaveLoadFile* apFile);
 };
@@ -248,13 +249,13 @@ struct FUN_00846e00_cls : public BGSSaveLoadFormIDMap
 // pdb: BGSSaveLoadFormIDMap::Save | BGSSaveLoadFormIDMap.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: icount, i, iformID
-void FUN_00846e00_cls::BGSSaveLoadFormIDMap_Save(SaveLoadFile* apFile)
+void BGSSaveLoadFormIDMap_View4::BGSSaveLoadFormIDMap_Save(SaveLoadFile* apFile)
 {
     unsigned int count = this->iCurrentIndex - 1;
     ReadFileIntoBuffer(apFile, &count, 4);
     for (unsigned int i = 1; i < this->iCurrentIndex; i++)
     {
-        unsigned int id = ((FUN_00846d20_shell*)this)->BGSSaveLoadFormIDMap_GetFormID(i);
+        unsigned int id = ((BGSSaveLoadFormIDMap_View2*)this)->BGSSaveLoadFormIDMap_GetFormID(i);
         ReadFileIntoBuffer(apFile, &id, 4);
     }
 }

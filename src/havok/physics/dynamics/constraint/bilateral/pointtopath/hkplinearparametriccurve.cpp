@@ -67,7 +67,7 @@ void CurvePointTransformer::hkpLinearParametricCurve_transformPoints(void const*
 {
     int pointCount = m_points.m_iElementCount;
     for (int i = 0; i < pointCount; ++i)
-        m_points.m_data[i].setTransformedPos_00c7f640(*static_cast<const hkTransform*>(transformation), m_points.m_data[i]);
+        m_points.m_data[i].hkVector4_setTransformedPos(*static_cast<const hkTransform*>(transformation), m_points.m_data[i]);
 }
 
 struct CurveSmoothingSetter : public hkpLinearParametricCurve
@@ -384,14 +384,15 @@ int __cdecl hkMath_hkFloatToInt(float f);
 class CurveDistanceInterpolator : public hkpLinearParametricCurve
 {
   public:
-    float GetInterpolatedValue(float t) const;
+    float hkpLinearParametricCurve_getLengthFromStart(float t) const;
 };
 
 // Linearly interpolates, or extrapolates past the ends, between entries of m_fClosestPointDistanceSquared.m_data at t using the index from FUN_00cbfef0.
 // @fnv 0x00e47c30
+// src: XBOX_RETAIL_PDB 0x82b5e670
 // pdb: hkpLinearParametricCurve::getLengthFromStart | hkpLinearParametricCurve.obj | retail, vtable slot, high
 // pdb params: t
-float CurveDistanceInterpolator::GetInterpolatedValue(float t) const
+float CurveDistanceInterpolator::hkpLinearParametricCurve_getLengthFromStart(float t) const
 {
     int i = hkMath_hkFloatToInt(t);
     float fInterval;
@@ -431,14 +432,15 @@ void* hkMemoryRouter_getInstance();
 
 struct CurveHelper : public hkpLinearParametricCurve
 {
-    void CopyPoints(hkArray<hkVector4>& pathPoints) const;
+    void hkpLinearParametricCurve_getPointsToDraw(hkArray<hkVector4>& pathPoints) const;
 };
 
 // Copies m_kPoints into out, growing out's buffer via the thread memory manager if its capacity is too small.
 // @fnv 0x00e47fa0
+// src: XBOX_RETAIL_PDB 0x82b5ea78
 // pdb: hkpLinearParametricCurve::getPointsToDraw | hkpLinearParametricCurve.obj | retail, vtable slot, high
 // pdb params: pathPoints
-void CurveHelper::CopyPoints(hkArray<hkVector4>& pathPoints) const
+void CurveHelper::hkpLinearParametricCurve_getPointsToDraw(hkArray<hkVector4>& pathPoints) const
 {
     Allocator* mgr = ((ThreadMemory*)hkMemoryRouter_getInstance())->m_pMemoryAllocator;
     int cap = pathPoints.m_iCapacityState & 0x3fffffff;

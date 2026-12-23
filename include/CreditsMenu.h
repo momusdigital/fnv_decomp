@@ -49,7 +49,7 @@ public:
 
     struct CreditBackgrounds
     {
-        void FUN_007614c0(const CreditTextureName&);
+        void BSSimpleArray_Add_6(const CreditTextureName&);
     };
 
     CreditsMenu();

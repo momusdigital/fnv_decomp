@@ -139,14 +139,14 @@ public:
 
     void SetComponents(float x, float y, float z);
     GskVectorCallLocal_00da8500 SubtractIntoVector(const GskVectorCallLocal_00da8500& vector);
-    GskVectorCallLocal_00da8500 FUN_00439e90(const GskVectorCallLocal_00da8500& vector);
+    GskVectorCallLocal_00da8500 NiPoint3_OperatorAdd(const GskVectorCallLocal_00da8500& vector);
     void ScaleComponents(float value);
-    void Unitize_004a0c10();
-    void normalize_005611c0();
+    void NiPoint3_Unitize_2();
+    void hkQuaternion_normalize_2();
     void setMul(const GskVectorCallLocal_00da8500* a, const GskVectorCallLocal_00da8500* b);
     void setMulInverse(const GskVectorCallLocal_00da8500* a, const GskVectorCallLocal_00da8500* b);
     void hkQuaternion_getAxis(GskVectorCallLocal_00da8500* vector);
-    void setTransformedPos_00c7f640(const Transform& transform, const GskVectorCallLocal_00da8500& point);
+    void hkVector4_setTransformedPos(const Transform& transform, const GskVectorCallLocal_00da8500& point);
     void hkQuaternion_setAxisAngle(const GskVectorCallLocal_00da8500* vector, float value);
     void FUN_00cb26e0(const hkRotation* rotation);
 
@@ -505,7 +505,7 @@ struct SpawnedDst
     float m_f20;
 };
 
-struct __declspec(align(16)) FUN_00da9880_cls
+struct __declspec(align(16)) hkpGsk_View2 // src: XBOX_DEBUG_PDB 0x8362b570 (old: FUN_00da9880_cls)
 {
     int m_i00;
     int m_i04;
@@ -587,7 +587,7 @@ struct __declspec(align(16)) FUN_00da9880_cls
 // src: XBOX_PDB 0x00da9880
 // pdb: hkpGsk::convertFeatureToClosestDistance | hkpGsk.obj | debug, upstream name already matches, high
 // pdb params: separatingNormal, out
-void FUN_00da9880_cls::hkpGsk_convertFeatureToClosestDistance(const SpawnedSrc* separatingNormal, SpawnedDst* out)
+void hkpGsk_View2::hkpGsk_convertFeatureToClosestDistance(const SpawnedSrc* separatingNormal, SpawnedDst* out)
 {
     out->m_f20 = *(const float*)((const char*)separatingNormal + 0xc);
     out->m_v00 = separatingNormal->m_v;
@@ -619,8 +619,8 @@ extern const signed char DAT_010cb440[];
 
 // For each i, when dist[a] and dist[b] are both non-negative, sets one to -1 from a dot-product test with p and v[3]; returns first index with dist > 0, else -1.
 // @fnv 0x00da8390
-// src: GUESS 0x00da8390 (confidence: low)
-static int __cdecl hkVector4_ProcessEntries_00da8390(const hkVector4* apVertices, const hkVector4* apPoint,
+// src: XBOX_RETAIL_PDB 0x82aa16f8
+static int __cdecl hkpGsk_checkTriangleBoundaries(const hkVector4* apVertices, const hkVector4* apPoint,
                                                      float* apDistances)
 {
     for (int i = 0; i < 3; ++i)
@@ -668,7 +668,7 @@ static int __cdecl hkVector4_ProcessEntries_00da8390(const hkVector4* apVertices
 
 int S00da8390_Call(const hkVector4* p, float* dist, const hkVector4* v)
 {
-    return hkVector4_ProcessEntries_00da8390(v, p, dist);
+    return hkpGsk_checkTriangleBoundaries(v, p, dist);
 }
 
 extern "C"
@@ -866,7 +866,7 @@ struct Collision_workspace
     int TestTriangleOrientationAndSwapVertices(Collision_vector*, Collision_vector*, int);
     int ClipPolygonAgainstSegment(Collision_vector*, Collision_vector*, int*, int*, SmallBool, int);
     __forceinline int updateSimplex(Collision_vector& edgeB);
-    SmallBool ProcessEntries_00da9b30(Collision_vcls*, Collision_vcls*, Collision_mat*, Collision_vector*, Collision_hit*);
+    SmallBool hkpGsk_linearCast(Collision_vcls*, Collision_vcls*, Collision_mat*, Collision_vector*, Collision_hit*);
 };
 static __forceinline __m128 broadcast(const float* value)
 {
@@ -905,9 +905,9 @@ static __forceinline int sign(__m128 v)
 extern const __m128 DAT_01017d10;
 extern const float DAT_0104da48, DAT_010c6090;
 extern const double DAT_010290f8;
-extern int __cdecl hkVector4_ProcessEntries_00da8390(const Collision_vector*, const Collision_vector*);
+extern int __cdecl hkpGsk_checkTriangleBoundaries(const Collision_vector*, const Collision_vector*);
 // src: GUESS 0x00da8fb0 (confidence: low)
-static int Hkpgsk_ProcessEntries_00da8fb0(const Collision_vector* vertices, const Collision_vector* point, float orientation)
+static int findClosestTriangle(const Collision_vector* vertices, const Collision_vector* point, float orientation)
 {
     __m128 v0 = vertices[0].simd(), v1 = vertices[1].simd(), v2 = vertices[2].simd(), v3 = vertices[3].simd();
     Collision_vector normals[3];
@@ -962,7 +962,7 @@ static int Hkpgsk_ProcessEntries_00da8fb0(const Collision_vector* vertices, cons
     if (dist[1] * DAT_010290f8 < dist[2])
         return index;
     Collision_vector projected = dots;
-    return hkVector4_ProcessEntries_00da8390(point, &projected);
+    return hkpGsk_checkTriangleBoundaries(point, &projected);
 }
 __forceinline void Collision_vector::normalize3(const __m128& zero, const __m128& three, const __m128& half)
 {
@@ -1040,7 +1040,7 @@ redispatch:
         goto redispatch;
     }
     case 12: {
-        int index = Hkpgsk_ProcessEntries_00da8fb0(b, a, 1.0f);
+        int index = findClosestTriangle(b, a, 1.0f);
         if (index < 0)
             goto finish;
         countB--;
@@ -1122,7 +1122,7 @@ redispatch:
         return 0;
     }
     case 33: {
-        int index = Hkpgsk_ProcessEntries_00da8fb0(a, b, DAT_01012054);
+        int index = findClosestTriangle(a, b, DAT_01012054);
         if (index < 0)
             goto finish;
         countA--;
@@ -1210,11 +1210,11 @@ finish:
 
 // GJK-style cast of path against shapeA (or shapeA minus transformed shapeB); returns true and updates hit's fraction and normal when it hits sooner.
 // @fnv 0x00da9b30
-// src: GUESS 0x00da9b30 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aa2bf0
 // pdb: hkpGsk::linearCast | hkpGsk.obj | retail, object-file run extension, low
 // pdb params: shapeA, shapeB, aRb, input, output
 // pdb locals: radiusAB, supportVertex, hitFraction, count, supportVertexB, zero, tmpv, rotSupportVertexB, supportB
-SmallBool Collision_workspace::ProcessEntries_00da9b30(Collision_vcls* shapeA, Collision_vcls* shapeB, Collision_mat* transform,
+SmallBool Collision_workspace::hkpGsk_linearCast(Collision_vcls* shapeA, Collision_vcls* shapeB, Collision_mat* transform,
                                             Collision_vector* path, Collision_hit* hit)
 {
     Collision_vector displacement;
@@ -1572,8 +1572,8 @@ static __forceinline void edgeToEdge(ContactVector* first, ContactVector* second
 }
 // Dispatches on contact shape pair to compute the contact normal and closest point via point-to-point, point-to-edge, point-to-triangle, or edge-to-edge routines.
 // @fnv 0x00da8a00
-// src: GUESS 0x00da8a00 (confidence: medium)
-void Object_ComputeContactPointAndNormal(ContactVector* first, ContactVector* second, int countA, int countB, const ContactVector& axis,
+// src: XBOX_RETAIL_PDB 0x82aa1b10
+void hkGskRecalcContactInternal(ContactVector* first, ContactVector* second, int countA, int countB, const ContactVector& axis,
                   ContactVector& point, ContactVector& out)
 {
     int pair = (countA << 3) | countB;
@@ -1647,8 +1647,8 @@ struct Int4
 
 // Weights the point against three face normals of a 4-vertex shape; returns -1, a face index, or the FUN_00da8390 result when two best distances are close.
 // @fnv 0x00da8fb0
-// src: GUESS 0x00da8fb0 (confidence: low)
-static int Hkpgsk_ProcessEntries_00da8fb0(const hkVector4* vertices, const hkVector4* point, float orient)
+// src: XBOX_RETAIL_PDB 0x82aa1fa0
+static int findClosestTriangle(const hkVector4* vertices, const hkVector4* point, float orient)
 {
     __m128 e21 = _mm_sub_ps(vertices[2].m_vComponents, vertices[1].m_vComponents);
     __m128 e02 = _mm_sub_ps(vertices[0].m_vComponents, vertices[2].m_vComponents);
@@ -1733,7 +1733,7 @@ static int Hkpgsk_ProcessEntries_00da8fb0(const hkVector4* vertices, const hkVec
         return bestIdx;
     }
     *(Int4*)dist = *(const Int4*)&weights;
-    return hkVector4_ProcessEntries_00da8390((const hkVector4*)vertices, (const hkVector4*)point, dist);
+    return hkpGsk_checkTriangleBoundaries((const hkVector4*)vertices, (const hkVector4*)point, dist);
 }
 
 hkVector4* g_v;
@@ -1743,7 +1743,7 @@ int g_out;
 
 void dummy()
 {
-    g_out = Hkpgsk_ProcessEntries_00da8fb0(g_v, g_p, g_f);
+    g_out = findClosestTriangle(g_v, g_p, g_f);
 }
 
 extern "C" __m128 _mm_load_ss(const float*);
@@ -2079,7 +2079,7 @@ class GapSolver
 };
 
 // src: GUESS 0x00da8390 (confidence: low)
-static int hkVector4_ProcessEntries_00da8390(const GapVector& point, const GapVector* tetra, GapVector& weights)
+static int hkpGsk_checkTriangleBoundaries(const GapVector& point, const GapVector* tetra, GapVector& weights)
 {
     for (int i = 0; i < 3; ++i)
     {
@@ -2107,7 +2107,7 @@ static int hkVector4_ProcessEntries_00da8390(const GapVector& point, const GapVe
     return -1;
 }
 // src: GUESS 0x00da8fb0 (confidence: low)
-static int Hkpgsk_ProcessEntries_00da8fb0(const GapVector& point, const GapVector* tetra, float sign)
+static int findClosestTriangle(const GapVector& point, const GapVector* tetra, float sign)
 {
     GapRotation normals;
     GapVector e0, e1, e2;
@@ -2160,7 +2160,7 @@ static int Hkpgsk_ProcessEntries_00da8fb0(const GapVector& point, const GapVecto
     if (scores[1] * DAT_010290f8 >= scores[0])
         return selected;
     GapVector fallback = distances;
-    return hkVector4_ProcessEntries_00da8390(point, tetra, fallback);
+    return hkpGsk_checkTriangleBoundaries(point, tetra, fallback);
 }
 static __forceinline void process_point_edge(GapVector* __restrict vertexA, GapVector* __restrict vertexB,
                                              GapValue<int>& dimB, GapVector& support, GapSolver::SupportTypes stype)
@@ -2439,7 +2439,7 @@ __forceinline GapSolver::ReduceDimensionResult GapSolver::reduce()
             continue;
         }
         case GSK_POINT_TETRA: {
-            int maxIndex = Hkpgsk_ProcessEntries_00da8fb0(verticesA[0], verticesB, 1.0f);
+            int maxIndex = findClosestTriangle(verticesA[0], verticesB, 1.0f);
             if (maxIndex >= 0)
             {
                 ;
@@ -2451,7 +2451,7 @@ __forceinline GapSolver::ReduceDimensionResult GapSolver::reduce()
             goto penetration;
         }
         case GSK_TETRA_POINT: {
-            int maxIndex = Hkpgsk_ProcessEntries_00da8fb0(verticesB[0], verticesA, -1.0f);
+            int maxIndex = findClosestTriangle(verticesB[0], verticesA, -1.0f);
             if (maxIndex >= 0)
             {
                 ;
@@ -2664,8 +2664,8 @@ static __forceinline GskVectorCallLocal_00da8500 subV(const GskVectorCallLocal_0
     return r;
 }
 // @fnv 0x00da9210
-// src: GUESS 0x00da9210 (confidence: low)
-static void Hkpgsk_ComputeValues_00da9210(SimplexDA* apSimplex, int* apCount, int flag, GskVectorCallLocal_00da8500* out, const GskVectorCallLocal_00da8500* apPoint)
+// src: XBOX_RETAIL_PDB 0x82aa21e0
+static void process_point_edge_2(SimplexDA* apSimplex, int* apCount, int flag, GskVectorCallLocal_00da8500* out, const GskVectorCallLocal_00da8500* apPoint)
 {
     GskVectorCallLocal_00da8500 vPoint;
     vPoint.q = apPoint->q;
@@ -2706,7 +2706,7 @@ static GskVectorCallLocal_00da8500 g_outDA;
 static GskVectorCallLocal_00da8500 g_ppDA;
 void CallerDA()
 {
-    Hkpgsk_ComputeValues_00da9210(&g_sxDA, &g_numDA, 1, &g_outDA, &g_ppDA);
+    process_point_edge_2(&g_sxDA, &g_numDA, 1, &g_outDA, &g_ppDA);
 }
 
 extern "C"
@@ -3017,18 +3017,18 @@ struct S00daac40_RayParams
     unsigned long unk4C;
 };
 
-class S00daac40_RayCastTarget
+class hkpWorldRayCastOutput_View6 // src: XBOX_RETAIL_PDB 0x82731008 (old: S00daac40_RayCastTarget)
 {
   public:
-    void ProcessEntries_009c1aa0(S00daac40_RayParams* p);
+    void hkpWorldRayCastOutput_OperatorAssign(S00daac40_RayParams* p);
 };
 
-class S00daac40_FUN_00daac40_cls
+class hkpGsk // src: XBOX_RETAIL_PDB 0x82aa2bf0 (old: S00daac40_FUN_00daac40_cls)
 {
   public:
     bool* hkpGsk_castRay(S00daac40_RayArgument<bool*> out, int p2, int p3,
                        S00daac40_RayArgument<S00daac40_RayParams*> p4);
-    void ProcessEntries_00da9b30(bool* hit, int p2, int zero, S00daac40_Mat3* m, int p3, S00daac40_RayParams* p);
+    void hkpGsk_linearCast(bool* hit, int p2, int zero, S00daac40_Mat3* m, int p3, S00daac40_RayParams* p);
 };
 
 // Records a GJK ray-cast profile tick, runs FUN_00da9b30 with an identity matrix, and sets out true when hit and local.m_z10 is non-zero.
@@ -3037,7 +3037,7 @@ class S00daac40_FUN_00daac40_cls
 // pdb: hkpGsk::castRay | hkpGsk.obj | retail, string-set bridge, high
 // pdb params: shape, input, output
 // pdb locals: I, tmpOutput, result
-bool* S00daac40_FUN_00daac40_cls::hkpGsk_castRay(S00daac40_RayArgument<bool*> out, int p2, int p3,
+bool* hkpGsk::hkpGsk_castRay(S00daac40_RayArgument<bool*> out, int p2, int p3,
                                                S00daac40_RayArgument<S00daac40_RayParams*> apRayParams)
 {
     volatile unsigned long ticks;
@@ -3065,7 +3065,7 @@ bool* S00daac40_FUN_00daac40_cls::hkpGsk_castRay(S00daac40_RayArgument<bool*> ou
     _mm_store_ps((float*)&m.r2, _mm_setzero_ps());
     m.r2.z = one;
 
-    this->ProcessEntries_00da9b30(&hit, p2, 0, &m, p3, &rayParams);
+    this->hkpGsk_linearCast(&hit, p2, 0, &m, p3, &rayParams);
 
     pProfBuf = (S00daac40_ProfBuf*)TlsGetValue(DAT_0126835c);
     if (pProfBuf->m_pCur < pProfBuf->m_pRecordEnd)
@@ -3080,7 +3080,7 @@ bool* S00daac40_FUN_00daac40_cls::hkpGsk_castRay(S00daac40_RayArgument<bool*> ou
 
     if (hit && rayParams.m_z10 != 0.0f)
     {
-        reinterpret_cast<S00daac40_RayCastTarget*>((S00daac40_RayParams*)apRayParams)->ProcessEntries_009c1aa0(&rayParams);
+        reinterpret_cast<hkpWorldRayCastOutput_View6*>((S00daac40_RayParams*)apRayParams)->hkpWorldRayCastOutput_OperatorAssign(&rayParams);
         bool* destination = out;
         *destination = true;
         return destination;

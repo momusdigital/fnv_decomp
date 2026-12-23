@@ -39,12 +39,12 @@ template <class T> class NiTNewInterface;
 
 #include "../../../include/NiTArray.h"
 
-struct Struct_004b0680
+struct BSAnimNoteReceiver_BSAnimNoteReceiverType // src: XBOX_DEBUG_PDB 0x825dcf80 (confidence: medium) (old: Struct_004b0680)
 {
     int m_val;
     void* m_ptr;
-    Struct_004b0680(int val, void* ptr);
-    ~Struct_004b0680();
+    BSAnimNoteReceiver_BSAnimNoteReceiverType(int val, void* ptr);
+    ~BSAnimNoteReceiver_BSAnimNoteReceiverType();
 };
 
 
@@ -70,12 +70,12 @@ class PathManagerImpl
     bool PathManagerImpl_TaskTryLock();
     void PathManagerImpl_TaskUnlock();
     bool GetByteAtOffsetC34();
-    void DispatchPathingMessage(const Struct_004b0680& item);
+    void DispatchPathingMessage(const BSAnimNoteReceiver_BSAnimNoteReceiverType& item);
 };
 
 class INISettingCollection;
 
-extern SettingT<INISettingCollection> g_011d77cc;
+extern SettingT<INISettingCollection> bBackgroundPathing; // src: XBOX_RETAIL_PDB 0x8302254c (old: g_011d77cc)
 
 struct DummyTimer
 {
@@ -95,7 +95,7 @@ class PathManager
 
     static PathManager* GetRandomGenerator();
     PathManagerImpl* Modelloader_GetReferencedThis();
-    DummyTimer* FUN_00717e50();
+    DummyTimer* FOHUDEffectManager_GetPacker();
 };
 
 extern "C" char DAT_0103a1bc[];

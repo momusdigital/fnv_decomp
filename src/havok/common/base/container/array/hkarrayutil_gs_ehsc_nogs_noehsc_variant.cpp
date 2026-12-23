@@ -24,7 +24,7 @@ struct CB1BC0Pair
     CB1BC0Key key;
     CB1BC0Key val;
 };
-struct CB1BC0Map
+struct hkMapBase_View2 // src: XBOX_RETAIL_PDB 0x82985540 (old: CB1BC0Map)
 {
     CB1BC0Pair* m_kPrimitiveElement;
     int m_iCapacityFlags;

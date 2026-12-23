@@ -32,7 +32,7 @@ bool __cdecl Script_GetInZoneConditionFunction(TESObjectREFR* apRefObject, void*
         void* found = 0;
         TESObjectCELL* cell = apRefObject->GetParentCell();
         if (cell)
-            found = cell->FUN_00546c20();
+            found = cell->TESObjectCELL_GetEncounterZone();
         if (!found)
         {
             TESWorldSpace* world = apRefObject->TESObjectREFR_GetWorldSpace();

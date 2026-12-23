@@ -79,23 +79,23 @@ struct CombatLoadBuffer
 
     void LoadData(void*, unsigned int);
 
-    unsigned int FUN_008648a0();
+    unsigned int BGSLoadGameBuffer_LoadFormID();
 
-    unsigned int FUN_00864a60();
+    unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();
 
-    void FUN_008648e0(void*);
+    void BGSLoadGameBuffer_LoadFormID_2(void*);
 };
 
 struct LoadStamp4
 {
     unsigned int value;
-    void FUN_009a5ff0(CombatLoadBuffer*);
+    void CombatTimeStamp_LoadGame(CombatLoadBuffer*);
 };
 
 struct LoadStamp8
 {
     unsigned int low, high;
-    void FUN_009a5f20(CombatLoadBuffer*);
+    void CombatTimer_LoadGame(CombatLoadBuffer*);
 };
 
 // The shared class has no constructor declaration; retain only this construction adapter.
@@ -145,7 +145,7 @@ struct LoadWeaponArray
     int unk00;
     TESObjectWEAP** data;
     unsigned int count, capacity;
-    void FUN_006f2290(unsigned int, bool);
+    void BSSimpleArray_SetSize_9(unsigned int, bool);
     TESObjectWEAP** BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
 };
 
@@ -154,7 +154,7 @@ struct LoadArrayA
     int unk00;
     LoadA* data;
     unsigned int count, capacity;
-    void FUN_009a3480(unsigned int, bool);
+    void BSSimpleArray_SetSize_12(unsigned int, bool);
     LoadA* BSSimpleArray_GroupMemberData_1024_GetAt(unsigned int);
 };
 
@@ -163,7 +163,7 @@ struct LoadArrayB
     int unk00;
     LoadB* data;
     unsigned int count, capacity;
-    void FUN_009a3610(unsigned int, bool);
+    void BSSimpleArray_SetSize_13(unsigned int, bool);
     LoadB* BSSimpleArray_CombatMember_1024_GetAt(unsigned int);
 };
 
@@ -376,23 +376,23 @@ void CombatLoadState::CombatState_LoadGame(CombatLoadBuffer* apLoadGameBuffer)
         state = 0;
 
     for (unsigned int i = 0; i < 6; i++)
-        weapons[i] = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
+        weapons[i] = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID()));
 
     {
 
-        unsigned int weaponCount = apLoadGameBuffer->FUN_00864a60();
+        unsigned int weaponCount = apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();
 
-        otherWeapons.FUN_006f2290(weaponCount, true);
+        otherWeapons.BSSimpleArray_SetSize_9(weaponCount, true);
 
         for (unsigned int i = 0; i < weaponCount; i++)
         {
 
             TESObjectWEAP** item = otherWeapons.BSSimpleArray_NiAVObject_1024_GetAt(i);
 
-            *item = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
+            *item = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID()));
         }
 
-        currentWeapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
+        currentWeapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID()));
 
         apLoadGameBuffer->LoadData(&value38, 4);
 
@@ -425,7 +425,7 @@ void CombatLoadState::CombatState_LoadGame(CombatLoadBuffer* apLoadGameBuffer)
 
         apLoadGameBuffer->LoadData(&flag77, 1);
 
-        explosion = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
+        explosion = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID()));
 
         apLoadGameBuffer->LoadData(&unk07c, 4);
 
@@ -449,28 +449,28 @@ void CombatLoadState::CombatState_LoadGame(CombatLoadBuffer* apLoadGameBuffer)
 
         apLoadGameBuffer->LoadData(&flagd8, 1);
 
-        apLoadGameBuffer->FUN_008648e0(&unk0dc);
+        apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(&unk0dc);
 
-        stamp094.FUN_009a5ff0(apLoadGameBuffer);
+        stamp094.CombatTimeStamp_LoadGame(apLoadGameBuffer);
 
-        stamp098.FUN_009a5ff0(apLoadGameBuffer);
+        stamp098.CombatTimeStamp_LoadGame(apLoadGameBuffer);
 
-        stamp09c.FUN_009a5ff0(apLoadGameBuffer);
+        stamp09c.CombatTimeStamp_LoadGame(apLoadGameBuffer);
 
-        stamp0a0.FUN_009a5ff0(apLoadGameBuffer);
+        stamp0a0.CombatTimeStamp_LoadGame(apLoadGameBuffer);
 
-        stamp0a4.FUN_009a5ff0(apLoadGameBuffer);
+        stamp0a4.CombatTimeStamp_LoadGame(apLoadGameBuffer);
 
-        stamp0a8.FUN_009a5f20(apLoadGameBuffer);
+        stamp0a8.CombatTimer_LoadGame(apLoadGameBuffer);
 
-        stamp0b0.FUN_009a5f20(apLoadGameBuffer);
+        stamp0b0.CombatTimer_LoadGame(apLoadGameBuffer);
 
-        stamp0c0.FUN_009a5ff0(apLoadGameBuffer);
+        stamp0c0.CombatTimeStamp_LoadGame(apLoadGameBuffer);
 
         if (apLoadGameBuffer->Version() >= 20)
         {
-            stamp0b8.FUN_009a5f20(apLoadGameBuffer);
-            stamp0e0.FUN_009a5ff0(apLoadGameBuffer);
+            stamp0b8.CombatTimer_LoadGame(apLoadGameBuffer);
+            stamp0e0.CombatTimeStamp_LoadGame(apLoadGameBuffer);
         }
 
         presence = 0;
@@ -525,9 +525,9 @@ void CombatLoadState::CombatState_LoadGame(CombatLoadBuffer* apLoadGameBuffer)
 
         {
 
-            unsigned int countA = apLoadGameBuffer->FUN_00864a60();
+            unsigned int countA = apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();
 
-            itemsA.FUN_009a3480(countA, true);
+            itemsA.BSSimpleArray_SetSize_12(countA, true);
 
             for (unsigned int i = 0; i < countA; i++)
             {
@@ -539,9 +539,9 @@ void CombatLoadState::CombatState_LoadGame(CombatLoadBuffer* apLoadGameBuffer)
 
             {
 
-                unsigned int countB = apLoadGameBuffer->FUN_00864a60();
+                unsigned int countB = apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();
 
-                itemsB.FUN_009a3610(countB, true);
+                itemsB.BSSimpleArray_SetSize_13(countB, true);
 
                 for (unsigned int i = 0; i < countB; i++)
                 {
@@ -551,7 +551,7 @@ void CombatLoadState::CombatState_LoadGame(CombatLoadBuffer* apLoadGameBuffer)
                     item->UnreachableLocation_LoadGame(apLoadGameBuffer);
                 }
 
-                stamp184.FUN_009a5ff0(apLoadGameBuffer);
+                stamp184.CombatTimeStamp_LoadGame(apLoadGameBuffer);
 
                 apLoadGameBuffer->LoadData(&flag188, 1);
 
@@ -567,50 +567,50 @@ void CombatLoadState::CombatState_LoadGame(CombatLoadBuffer* apLoadGameBuffer)
 
                         pairs[i] = new LoadBoundPair;
 
-                        apLoadGameBuffer->FUN_008648e0(pairs[i]);
+                        apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(pairs[i]);
 
-                        pairs[i]->object = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
+                        pairs[i]->object = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID()));
                     }
                 }
 
                 for (unsigned int i = 0; i < 2; i++)
                 {
 
-                    objects[i] = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
+                    objects[i] = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID()));
 
-                    objectStamps[i].FUN_009a5f20(apLoadGameBuffer);
+                    objectStamps[i].CombatTimer_LoadGame(apLoadGameBuffer);
                 }
 
                 apLoadGameBuffer->LoadData(&unk1bc, 4);
 
-                apLoadGameBuffer->FUN_008648e0(&unk1c0);
+                apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(&unk1c0);
 
                 apLoadGameBuffer->LoadData(&flag1c8, 1);
 
                 if (apLoadGameBuffer->Version() >= 15)
                     apLoadGameBuffer->LoadData(&unk228, 4);
 
-                stamp1cc.FUN_009a5f20(apLoadGameBuffer);
+                stamp1cc.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp1d4.FUN_009a5f20(apLoadGameBuffer);
+                stamp1d4.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp1dc.FUN_009a5f20(apLoadGameBuffer);
+                stamp1dc.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp1e4.FUN_009a5f20(apLoadGameBuffer);
+                stamp1e4.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp1ec.FUN_009a5f20(apLoadGameBuffer);
+                stamp1ec.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp1f4.FUN_009a5f20(apLoadGameBuffer);
+                stamp1f4.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp1fc.FUN_009a5f20(apLoadGameBuffer);
+                stamp1fc.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp20c.FUN_009a5f20(apLoadGameBuffer);
+                stamp20c.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp204.FUN_009a5f20(apLoadGameBuffer);
+                stamp204.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp214.FUN_009a5f20(apLoadGameBuffer);
+                stamp214.CombatTimer_LoadGame(apLoadGameBuffer);
 
-                stamp21c.FUN_009a5f20(apLoadGameBuffer);
+                stamp21c.CombatTimer_LoadGame(apLoadGameBuffer);
             }
         }
     }

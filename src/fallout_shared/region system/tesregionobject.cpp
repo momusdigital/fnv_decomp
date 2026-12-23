@@ -10,7 +10,7 @@ struct DoorH
 float DAT_01015f5c;
 double _DAT_010231b0;
 
-struct FUN_005471e0_shell
+struct TESObjectCELL_View78 // src: XBOX_RETAIL_PDB 0x82366930 (old: FUN_005471e0_shell)
 {
     float TESObjectCELL_GetWaterHeight();
 };
@@ -19,7 +19,7 @@ struct FUN_005471e0_shell
 // src: XBOX_PDB 0x005471e0
 // pdb: TESObjectCELL::GetWaterHeight | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb locals: pworld
-float FUN_005471e0_shell::TESObjectCELL_GetWaterHeight()
+float TESObjectCELL_View78::TESObjectCELL_GetWaterHeight()
 {
     if (!((TESObjectCELL*)this)->HasWater() || ((TESObjectCELL*)this)->IsInterior())
     {

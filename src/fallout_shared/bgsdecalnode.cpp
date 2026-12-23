@@ -10,51 +10,51 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/bgsdecalnode.cpp
 
-typedef struct GlobalObject_00a7b610
+typedef struct NiRTTI_View
 {
     int data;
-} GlobalObject_00a7b610;
+} NiRTTI_View;
 
-GlobalObject_00a7b610 g_011c7d34;
+NiRTTI_View BGSDecalNode_ms_RTTI;
 
 struct FUN_004ee0d0_shell
 {
-    GlobalObject_00a7b610* GetGlobalObject();
+    NiRTTI_View* GetGlobalObject();
 };
 
 // @fnv 0x004ee0d0
-GlobalObject_00a7b610* FUN_004ee0d0_shell::GetGlobalObject()
+NiRTTI_View* FUN_004ee0d0_shell::GetGlobalObject()
 {
-    return &g_011c7d34;
+    return &BGSDecalNode_ms_RTTI;
 }
 
 
-// Calls FUN_004ee1e0 on this, frees the node with operator delete when flags has bit 0 set, and returns this.
+// Calls BGSDecalNode_Destructor on this, frees the node with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x004ee0e0
 // pdb: BGSDecalNode::`scalar deleting destructor' | BGSDecalNode.obj | retail, vtable slot, high
 void* BGSDecalNode::DestroyDecalNode(unsigned int flags)
 {
-    this->FUN_004ee1e0();
+    this->BGSDecalNode_Destructor();
     if (flags & 1)
         BGSDecalNode::operator delete(this, 0xb4);
     return this;
 }
 
 // @fnv 0x004ee4d0
-// src: XBOX_PDB 0x004ee4d0
+// src: XBOX_RETAIL_PDB 0x82319e88 (was XBOX_PDB)
 // pdb: BGSDecalNode::AttachChild | BGSDecalNode.obj | debug, vtable slot, medium
 // pdb params: apAVObj, bFirstAvail
-void BGSDecalNode::AttachChild_004ee4d0(NiAVObject* apAVObj, bool abFirstAvailableSlot)
+void BGSDecalNode::BGSDecalNode_AttachChild(NiAVObject* apAVObj, bool abFirstAvailableSlot)
 {
     NiNode::AttachChildInAvailableSlot(apAVObj, abFirstAvailableSlot);
 }
 
 // @fnv 0x004ee560
-// src: GUESS 0x004ee560 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x826330b0
 // pdb: BGSDecalNode::DetachChild | BGSDecalNode.obj | debug, object-file gap fill, medium
 // pdb params: apDecal
 // pdb locals: spobject
-void BGSDecalNode::ProcessState_004ee560(int aiValue)
+void BGSDecalNode::BGSDecalNode_DetachChild(int aiValue)
 {
     GO g(0);
     InsertChild(reinterpret_cast<BSTempEffect*>(aiValue), &g);
@@ -142,21 +142,21 @@ void BGSDecalNode::RemoveEffect(void* apEffect)
 }
 
 
-struct GlobalObject_004ee810
+struct BSSimpleList_View2 // src: XBOX_DEBUG_PDB 0x826333a8 (old: GlobalObject_004ee810)
 {
     int data[2];
-    GlobalObject_004ee810();
+    BSSimpleList_View2();
 };
 
 NiFixedString const& FixedStrings_QSkinnedDecalNode();
 NiFixedString const& FixedStrings_QDecalNode();
 
-// Allocates a GlobalObject_004ee810 and sets the object's name from one of two fixed strings depending on flag.
+// Allocates a BSSimpleList_View2 and sets the object's name from one of two fixed strings depending on flag.
 // @fnv 0x004ee390
 // pdb: BGSDecalNode::Init | BGSDecalNode.obj | debug, object-file run extension, low
 void BGSDecalNode::InitNameAndData()
 {
-    pList = reinterpret_cast<BSSimpleList<GO>*>(new GlobalObject_004ee810);
+    pList = reinterpret_cast<BSSimpleList<GO>*>(new BSSimpleList_View2);
 
     if (flag)
         SetName(FixedStrings_QSkinnedDecalNode());
@@ -242,7 +242,7 @@ struct EffectsList
 {
     void FUN_005ae3d0(BGSDecalNode**);
 };
-extern EffectsList g_011c7d20;
+extern EffectsList BGSDecalNode_kDecalNodes; // src: XBOX_RETAIL_PDB 0x83067c34 (old: g_011c7d20)
 // @fnv 0x004ee120
 // pdb: BSSimpleList<NiPointer<BSTempEffect> >::RemoveHead | BGSDecalNode.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSDecalNode::BGSDecalNode
@@ -254,16 +254,16 @@ BGSDecalNode::BGSDecalNode(NiNode* parent, unsigned char flag) : NiNode(0)
     reinterpret_cast<Callback*>(parent)->v55(this, 1);
 
     float vecOffset[3];
-    reinterpret_cast<NiPoint3*>(vecOffset)->FUN_0043d410(0.0f, 0, 0);
+    reinterpret_cast<NiPoint3*>(vecOffset)->NiUpdateData_Constructor(0.0f, 0, 0);
     reinterpret_cast<Callback*>(parent)->NiAVObject_Update(reinterpret_cast<NiPoint3*>(vecOffset));
     BGSDecalNode* pSelf = this;
-    g_011c7d20.FUN_005ae3d0(&pSelf);
+    BGSDecalNode_kDecalNodes.FUN_005ae3d0(&pSelf);
 }
 
 struct FUN_004ee610_view
 {
     BSTempEffect* Modelloader_GetReferencedThis();
-    void FUN_00a59e00(int aValue);
+    void NiAVObject_Cull(int aValue);
 };
 
 struct FUN_004ee610_node
@@ -274,11 +274,11 @@ struct FUN_004ee610_node
 };
 
 // @fnv 0x004ee610
-// src: XBOX_PDB 0x004ee610
+// src: XBOX_RETAIL_PDB 0x8231a4b8 (was XBOX_PDB)
 // pdb: BGSDecalNode::OnVisible | BGSDecalNode.obj | retail, vtable slot, high
 // pdb params: arCuller
 // pdb locals: plist, pdecal
-void BGSDecalNode::OnVisible_004ee610(int arCuller)
+void BGSDecalNode::BGSDecalNode_OnVisible(int arCuller)
 {
     if (IsVisualObject())
     {
@@ -290,7 +290,7 @@ void BGSDecalNode::OnVisible_004ee610(int arCuller)
                 if (reinterpret_cast<FUN_004ee610_view*>(&local)->Modelloader_GetReferencedThis())
                 {
                     reinterpret_cast<FUN_004ee610_view*>(reinterpret_cast<FUN_004ee610_view*>(&local)->Modelloader_GetReferencedThis())
-                        ->FUN_00a59e00(arCuller);
+                        ->NiAVObject_Cull(arCuller);
                 }
                 node = node->FUN_00726070();
             }
@@ -339,7 +339,7 @@ struct NodeList
     void FUN_005ae3d0(NiNode* const& pkNode);
 };
 
-extern NodeList DAT_011c7d20;
+extern NodeList BGSDecalNode_kDecalNodes_View; // src: XBOX_RETAIL_PDB 0x83067c34 (old: DAT_011c7d20)
 
 }
 
@@ -348,5 +348,5 @@ extern NodeList DAT_011c7d20;
 BGSDecalNode::BGSDecalNode() : NiNode(0)
 {
     InitNameAndData();
-    s4ee050::DAT_011c7d20.FUN_005ae3d0(this);
+    s4ee050::BGSDecalNode_kDecalNodes_View.FUN_005ae3d0(this);
 }

@@ -19,14 +19,14 @@ NiImageConverter* NiImageConverter::GetSharedImageConverter()
 
 __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
-extern long volatile DAT_011f4400;
+extern long volatile NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 inline NiRefObject::NiRefObject() : m_uiRefCount(0)
 {
-    InterlockedIncrement(&DAT_011f4400);
+    InterlockedIncrement(&NiRefObject_ms_uiObjects);
 }
 inline NiRefObject::~NiRefObject()
 {
-    InterlockedDecrement(&DAT_011f4400);
+    InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 inline void NiRefObject::DecRef()
 {
@@ -39,7 +39,7 @@ inline void NiRefObject::AcquireReference()
 }
 struct Sub80
 {
-    void FUN_00a8ae50() throw();
+    void NiNIFImageReader_Constructor() throw();
 };
 struct NiImageConverter2 : NiRefObject
 {
@@ -48,7 +48,7 @@ struct NiImageConverter2 : NiRefObject
     char pad2[0x6ff];
     NiImageConverter2() throw()
     {
-        s.FUN_00a8ae50();
+        s.NiNIFImageReader_Constructor();
     }
     void* operator new(unsigned int n)
     {
@@ -62,8 +62,9 @@ inline void Rel(NiRefObject* o)
 }
 // Allocates a NiImageConverter2, releases the previous global converter, stores the new one in DAT_011f4a7c and increments its reference count.
 // @fnv 0x00a76ab0
+// src: XBOX_RETAIL_PDB 0x82c090a8
 // pdb: NiImageConverter::_SDMInit | NiImageConverter.obj | retail, call graph, high
-void CreateImageConverter()
+void NiImageConverter__SDMInit()
 {
     NiRefObject* p = new NiImageConverter2();
     if ((NiRefObject*)DAT_011f4a7c != p)
@@ -106,19 +107,20 @@ bool __fastcall NiDevImageConverter_IsASupportedMipmapGenerationFormat(const VTa
 namespace fnv_00a76650 {
 struct Sub80
 {
-    void FUN_00a8ae50() throw();
+    void NiNIFImageReader_Constructor() throw();
 };
 
-struct FUN_00a76650 : NiRefObject
+struct NiImageConverter_View : NiRefObject // src: XBOX_RETAIL_PDB 0x82c08c28 (old: FUN_00a76650)
 {
-    FUN_00a76650();
-    virtual ~FUN_00a76650();
+    NiImageConverter_View();
+    virtual ~NiImageConverter_View();
 };
-// Constructs the object and calls FUN_00a8ae50 on the Sub80 subobject at offset 0x80.
+// Constructs the object and calls NiNIFImageReader_Constructor on the Sub80 subobject at offset 0x80.
 // @fnv 0x00a76650
-FUN_00a76650::FUN_00a76650()
+// src: XBOX_RETAIL_PDB 0x82c08c28
+NiImageConverter_View::NiImageConverter_View()
 {
-    ((Sub80*)((char*)this + 0x80))->FUN_00a8ae50();
+    ((Sub80*)((char*)this + 0x80))->NiNIFImageReader_Constructor();
 }
 }  // namespace fnv_00a76650
 
@@ -130,13 +132,14 @@ struct Sub80
     void NiNIFImageReader_dtor() throw();
 };
 
-struct FUN_00a76680 : NiRefObject
+struct NiImageConverter_View2 : NiRefObject // src: XBOX_RETAIL_PDB 0x82c08ca8 (old: FUN_00a76680)
 {
-    virtual ~FUN_00a76680();
+    virtual ~NiImageConverter_View2();
 };
 // Frees the global DAT_011f4a78, clears it, then calls FUN_00a8ada0 on the sub-object at offset 0x80.
 // @fnv 0x00a76680
-FUN_00a76680::~FUN_00a76680()
+// src: XBOX_RETAIL_PDB 0x82c08ca8
+NiImageConverter_View2::~NiImageConverter_View2()
 {
     if (DAT_011f4a78)
         _NiFreeAlias(DAT_011f4a78);
@@ -286,7 +289,7 @@ NiPixelData* NiImageConverter::ConvertImageData(const NiPixelData& kSrc, const N
         }
     }
     void* pNewPixelData = BSFadeNode::operator new(0x74);
-    return pNewPixelData ? ((NiPixelData*)pNewPixelData)->NiPixelData_00a7c030(kSrc) : 0;
+    return pNewPixelData ? ((NiPixelData*)pNewPixelData)->NiPixelData_Constructor(kSrc) : 0;
 }
 
 struct FUN_00aa27d0
@@ -448,15 +451,16 @@ struct Sub80
     void NiNIFImageReader_dtor() throw();
 };
 
-struct FUN_00a76bb0 : NiRefObject
+struct NiImageConverter_View3 : NiRefObject // src: XBOX_RETAIL_PDB 0x82c09178 (old: FUN_00a76bb0)
 {
     char m_data[0x778];
-    virtual ~FUN_00a76bb0();
+    virtual ~NiImageConverter_View3();
     static void operator delete(void*, unsigned int);
 };
 // Frees and clears DAT_011f4a78, then calls FUN_00a8ada0 on the subobject at offset 0x80.
 // @fnv 0x00a76bb0
-FUN_00a76bb0::~FUN_00a76bb0()
+// src: XBOX_RETAIL_PDB 0x82c09178
+NiImageConverter_View3::~NiImageConverter_View3()
 {
     if (DAT_011f4a78)
         _NiFreeAlias(DAT_011f4a78);

@@ -131,10 +131,10 @@ struct S_00d056a0_Elem {
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     int unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
 };
-struct S_00d056a0 {
+struct hkQueue_View7 { // src: XBOX_DEBUG_PDB 0x8342dce8 (confidence: medium) (old: S_00d056a0)
     S_00d056a0_Elem* m_data;
     int m_iElementCount;
-    void UpdateFields_00d056a0();
+    void hkQueue_Destructor();
 };
 struct D057A0Element {
     int unk00;
@@ -170,7 +170,7 @@ struct D057A0Element {
     int unk78;
     int unk7C;
 };
-struct D057A0Queue {
+struct hkQueue_View { // src: XBOX_RETAIL_PDB 0x829e3088 (confidence: medium) (old: D057A0Queue)
     D057A0Element* m_data;
     int m_pRayCursor;
     int m_pFirstNode;
@@ -185,7 +185,7 @@ struct CallTarget {
 };
 int __cdecl hkSemaphoreBusyWait_release(CallTarget* apTarget, int aiValue);
 void __cdecl hkSemaphoreBusyWait_release(int value, int flag);
-struct FUN_00d04450_cls {
+struct hkJobQueue_View2 { // src: XBOX_RETAIL_PDB 0x829e1a68 (old: FUN_00d04450_cls)
     int unk00;
 
     void* hkJobQueue_lockQueue(void* dynamicDataStorage);
@@ -265,7 +265,7 @@ struct SpawnedEntry {
     unsigned char unk06;
     unsigned char unk07;
 };
-class FUN_00d04890_cls {
+class hkQueue_View3 { // src: XBOX_DEBUG_PDB 0x8342e358 (old: FUN_00d04890_cls)
 public:
     unsigned int unk00;
     unsigned int unk04;
@@ -434,7 +434,7 @@ struct D049D0Simulation {
     int unk18;
     int m_enabled;
 };
-struct D049D0World {
+struct hkJobQueue { // src: XBOX_RETAIL_PDB 0x829e1a68 (old: D049D0World)
     int unk00;
     int unk04;
     int unk08;
@@ -485,7 +485,7 @@ struct __declspec(align(16)) D04B90Object {
     int unk78;
     int unk7C;
 };
-struct D04B90World {
+struct hkJobQueue_View4 { // src: XBOX_RETAIL_PDB 0x829e24f0 (old: D04B90World)
     void addCopy(D04B90Object* job, void* priority);
     void AddObjectCopy(const D04B90Object* object, void* userData);
 };
@@ -538,11 +538,11 @@ struct TargetObj {
 };
 // The global handler array (17 entries) and the callbacks that go into it.
 extern HookFn g_hookTable[17];
-extern void __cdecl hookDefault_00d01e50(void*, void*);
-extern void __cdecl hookA_00d96600(void*, void*);
-extern void __cdecl hookB_00d969e0(void*, void*);
-extern void __cdecl hookC_00d967a0(void*, void*);
-extern void __cdecl hookD_00d968e0(void*, void*);
+extern void __cdecl hkpMultiThreadedSimulation_processNextJob(void*, void*);
+extern void __cdecl hkpJobQueueUtils_popIntegrateJob(void*, void*);
+extern void __cdecl hkpJobQueueUtils_finishIntegrateJob(void*, void*);
+extern void __cdecl hkpJobQueueUtils_popCollideJob(void*, void*);
+extern void __cdecl hkpJobQueueUtils_finishCollideJob(void*, void*);
 // Two more registration helpers, both cdecl with one pointer argument.
 void __cdecl hkpCollisionQueryJobQueueUtils_registerWithJobQueue(TargetObj* queue);
 void __cdecl hkpRayCastQueryJobQueueUtils_registerWithJobQueue(TargetObj* queue);
@@ -564,7 +564,7 @@ struct D04A20Operation {
     int m_data;
 };
 typedef hkArray<D04A20Operation> D04A20OperationArray;
-struct D04A20World {
+struct hkJobQueue_View3 { // src: XBOX_RETAIL_PDB 0x829e1c40 (old: D04A20World)
     int unk000;
     int unk004;
     int unk008;
@@ -676,7 +676,7 @@ struct D04A20World {
 };
 extern "C" __declspec(dllimport) unsigned long __stdcall TlsSetValue(unsigned long index, void* value);
 extern unsigned long g_dwTlsIndex;
-struct D05490Base
+struct hkCriticalSection_View2 // src: XBOX_RETAIL_PDB 0x829d1998 (old: D05490Base)
 {
     int m_i00;
     int m_i04;
@@ -684,7 +684,7 @@ struct D05490Base
     int m_i0c;
     int m_i10;
     int m_i14;
-    D05490Base(int spinCount) throw();
+    hkCriticalSection_View2(int spinCount) throw();
 };
 struct SrcCfg
 {
@@ -705,7 +705,7 @@ struct SubObj
     int m_i10;
     int m_i14;
     SubObj() throw();
-    void UpdateState_00d05b50(SrcCfg* p) throw();
+    void hkJobQueueHwSetup_OperatorAssign(SrcCfg* p) throw();
 };
 struct PoolEntry
 {
@@ -754,8 +754,8 @@ struct D05490Array
 void hkDefaultPopJobFunc();
 void hkDefaultFinishJobFunc();
 void defaultPopDispatchFunc();
-void Runtime_UpdateState_00d04570();
-struct FUN_00d05490 : D05490Base
+void defaultPopDispatchFunc_2();
+struct hkJobQueue_View5 : hkCriticalSection_View2 // src: XBOX_RETAIL_PDB 0x829e1c40 (old: FUN_00d05490)
 {
     void FinishInit() throw();
 
@@ -814,7 +814,7 @@ struct FUN_00d05490 : D05490Base
     Slot16 m_slots[11];
     D05490Array m_aiIndexedValues;
 
-    FUN_00d05490(SrcCfg* a1) throw();
+    hkJobQueue_View5(SrcCfg* a1) throw();
 };
 typedef int (__cdecl *DispatchHandler)(void*, void*, void*);
 int __cdecl defaultPopDispatchFunc(void* context, void* argument, void* item);
@@ -919,7 +919,7 @@ struct S_00d05020_Job {
     int unk78;
     int unk7C;
 };
-struct S_00d05020_Queue {
+struct hkQueue_View5 { // src: XBOX_RETAIL_PDB 0x829e3088 (confidence: medium) (old: S_00d05020_Queue)
     S_00d05020_Job* m_data;
     int m_pRayCursor;
     int m_pFirstNode;
@@ -966,7 +966,7 @@ struct S_00d05020_DynamicData {
     int unk20;
     int unk24;
     int unk28;
-    S_00d05020_Queue m_kQueues[8];
+    hkQueue_View5 m_kQueues[8];
 };
 struct S_00d05020_JobQueue {
     S_00d05020_DynamicData* hkJobQueue_lockQueue(char* dynamicDataStorage);
@@ -1075,7 +1075,7 @@ struct TimerSamples {
 struct JobFetchView {
     int ForwardWithZero(int job, int flags);
 };
-struct Dispatcher : FUN_00d05490 {
+struct Dispatcher : hkJobQueue_View5 {
     int hkJobQueue_processAllJobs();
 };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);

@@ -73,19 +73,19 @@ void NiSingleShaderMaterial::ReleaseShader()
     }
 }
 
-extern int DAT_010a21dc;
+extern int NiSingleShaderMaterial_vftable; // src: EXE 0x010a21dc (old: DAT_010a21dc)
 
 // NiMaterial's named initialization entry is not yet declared in its shared header.
 void InitializeMaterial();
 
 // @fnv 0x00aa06f0
-// src: EXE 0x00aa06f0
-NiSingleShaderMaterial* NiSingleShaderMaterial::NiSingleShaderMaterial_00aa06f0(void* arg1, char const* apcString, bool abCreateShader)
+// src: XBOX_RETAIL_PDB 0x82c407f0 (was EXE)
+NiSingleShaderMaterial* NiSingleShaderMaterial::NiSingleShaderMaterial_Constructor(void* arg1, char const* apcString, bool abCreateShader)
 {
     typedef void (__thiscall* InitializeMaterialEntry)(NiMaterial*, void*);
     reinterpret_cast<InitializeMaterialEntry>(InitializeMaterial)(this, arg1);
 
-    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&DAT_010a21dc);
+    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&NiSingleShaderMaterial_vftable);
 
     if (!apcString)
     {
@@ -156,7 +156,7 @@ NiShader* NiSingleShaderMaterial::GetCurrentShader(int pkGeom, int pkSkin, int p
     return 0;
 }
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 // Releases the shader reference and string buffer, runs base cleanup, and optionally frees the 0x18-byte object.
 // @fnv 0x00aa0870
@@ -165,7 +165,7 @@ void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
 NiSingleShaderMaterial* NiSingleShaderMaterial::Destroy(unsigned char acFlags)
 {
     long(__stdcall * pfnRelease)(long volatile*) = InterlockedDecrement;
-    *(int volatile*)this = (int)&DAT_010a21dc;
+    *(int volatile*)this = (int)&NiSingleShaderMaterial_vftable;
     NiShader* sp = *(NiShader* volatile*)&m_spCachedShader;
     if (sp != 0)
     {
@@ -181,7 +181,7 @@ NiSingleShaderMaterial* NiSingleShaderMaterial::Destroy(unsigned char acFlags)
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x18);
+        NiMemObject_OperatorDelete(this, 0x18);
     }
     return this;
 }

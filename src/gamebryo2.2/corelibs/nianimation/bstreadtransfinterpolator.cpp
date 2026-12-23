@@ -48,7 +48,8 @@ NiAnimationKey* BSTreadTransfInterpolator::GetChannelKeys(unsigned short arg1) c
 extern "C" void __cdecl __Dummy_00b6fef0(void* ptr, unsigned int flags);
 
 // @fnv 0x00a43a50
-void* BSTreadTransfInterpolator::FUN_00a43a50(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82bace18
+void* BSTreadTransfInterpolator::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BSTreadTransfInterpolator::~BSTreadTransfInterpolator();
     if (flags & 1)
@@ -135,7 +136,7 @@ class A43600BinaryStream
 
 class A43600Object;
 
-class A43600Stream
+class NiStream_View7 // src: XBOX_RETAIL_PDB 0x82bf0760 (old: A43600Stream)
 {
   public:
     void SerializeString(void* pkString);
@@ -309,12 +310,12 @@ inline void A43600BinaryStreamSave(A43600BinaryStream& kOstr, const T* pValue, u
     kOstr.BinaryWrite(pValue, uiNumEls * uiSize, &uiSize, 1);
 }
 
-template <class T> inline void A43600SaveBinary(A43600Stream& kStream, const T& value)
+template <class T> inline void A43600SaveBinary(NiStream_View7& kStream, const T& value)
 {
     A43600BinaryStreamSave(*kStream.m_pBackingStream, &value);
 }
 
-class A43600Color
+class NiQuatTransform_View2 // src: XBOX_RETAIL_PDB 0x82b99728 (old: A43600Color)
 {
   public:
     float r;
@@ -322,17 +323,17 @@ class A43600Color
     float b;
     float a;
 
-    void SaveBinary(A43600Stream& kStream);
+    void SaveBinary(NiStream_View7& kStream);
 };
 
 struct TreadTransformEntry
 {
-    A43600Color m_kColor0;
+    NiQuatTransform_View2 m_kColor0;
     int unk10;
     int unk14;
     int unk18;
     int unk1C;
-    A43600Color m_kColor1;
+    NiQuatTransform_View2 m_kColor1;
     int unk30;
     int unk34;
     int unk38;
@@ -341,10 +342,10 @@ struct TreadTransformEntry
 };
 
 // The approved base header does not declare this stream helper.
-class A43600Base
+class NiKeyBasedInterpolator_View // src: XBOX_DEBUG_PDB 0x83877820 (old: A43600Base)
 {
   public:
-    void SaveBinaryBase(A43600Stream& kStream);
+    void SaveBinaryBase(NiStream_View7& kStream);
 };
 
 // Saves the base data, entry count, each entry's name and two colors, then the target link ID to the stream.
@@ -354,8 +355,8 @@ class A43600Base
 // pdb locals: ui
 void BSTreadTransfInterpolator::SaveBinary(NiStream& arStream)
 {
-    A43600Stream& kStream = reinterpret_cast<A43600Stream&>(arStream);
-    reinterpret_cast<A43600Base*>(this)->SaveBinaryBase(kStream);
+    NiStream_View7& kStream = reinterpret_cast<NiStream_View7&>(arStream);
+    reinterpret_cast<NiKeyBasedInterpolator_View*>(this)->SaveBinaryBase(kStream);
     A43600SaveBinary(kStream, uiNumLinks);
     for (unsigned int i = 0; i < uiNumLinks; i++)
     {
@@ -383,25 +384,25 @@ inline BSTreadTransfInterpolator::BSTreadTransfInterpolator() throw()
 
 // Allocates a clone and copies the interpolator data.
 // @fnv 0x00a439e0
-// src: XBOX_PDB 0x00a439e0
+// src: XBOX_RETAIL_PDB 0x82bacdc8 (was XBOX_PDB)
 // pdb: BSTreadTransfInterpolator::CreateClone | BSTreadTransfInterpolator.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateClone_00a439e0(void* kCloning)
+BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateClone(void* kCloning)
 {
     BSTreadTransfInterpolator* pkClone = new BSTreadTransfInterpolator;
-    FUN_00a43690(pkClone, kCloning);
+    BSTreadTransfInterpolator_CopyMembers(pkClone, kCloning);
     return pkClone;
 }
 
 extern void* DAT_0109b220;
 
-struct a43840_Mem
+struct MemoryManager_View91 // src: XBOX_RETAIL_PDB 0x82219368 (old: a43840_Mem)
 {
     __declspec(nothrow) void __thiscall _DeallocateAlias(void*);
 };
 
-extern a43840_Mem DAT_011f6238;
+extern MemoryManager_View91 DAT_011f6238;
 
 // Frees the entry array; member and base destructors release the reference and interpolator data.
 // @fnv 0x00a43840

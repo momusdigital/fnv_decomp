@@ -52,7 +52,7 @@ void hkpGravityGun::gravityGunPull(hkTransform* viewTransform, hkpRigidBody* cha
     int argC = (int)characterBody;
     int arg10 = (int)world;
     hkpGravityGun* gun = this;
-    hkpRigidBody* target = gun->FindVisibleRigidBodyToGrab((int)direction, argC, arg10);
+    hkpRigidBody* target = gun->pickBody((int)direction, argC, arg10);
 
     if (target != 0)
     {
@@ -74,7 +74,7 @@ void hkpGravityGun::gravityGunPull(hkTransform* viewTransform, hkpRigidBody* cha
         hkVector4 impulse;
         _mm_store_ps((float*)&impulse, _mm_load_ps((const float*)direction));
         impulse.mul4(-gun->m_impulseAppliedWhenObjectNotPicked);
-        target->activate_00c9c1d0();
+        target->hkpEntity_activate();
         target->m_motion.SetCollisionShape(impulse);
     }
 }

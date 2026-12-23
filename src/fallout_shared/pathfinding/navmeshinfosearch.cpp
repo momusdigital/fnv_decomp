@@ -228,9 +228,9 @@ bool NavMeshInfoSearch::CollectConnections(const AStarNodeType* apNode,
 }
 
 // The shared types provide storage; only their missing out-of-line default initialization is declared here.
-struct NiPoint3DefaultConstruction : public NiPoint3
+struct NiPoint3_View228 : public NiPoint3 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: NiPoint3DefaultConstruction)
 {
-    NiPoint3DefaultConstruction();
+    NiPoint3_View228();
 };
 struct DoorAccessDataDefaultConstruction : public DoorAccessData
 {
@@ -241,9 +241,9 @@ struct DoorAccessDataDefaultConstruction : public DoorAccessData
 struct NavMeshInfoSearchConstruction : public AStarSearch<const NavMeshInfo*, TESObjectREFR*>
 {
     unsigned char m_kSearchStorage[0x2054];
-    NiPoint3DefaultConstruction a;
+    NiPoint3_View228 a;
     int i1;
-    NiPoint3DefaultConstruction b;
+    NiPoint3_View228 b;
     int i2;
     int i3;
     char pad2[8];
@@ -300,10 +300,11 @@ void NavMeshInfoMap::RegisterNavMeshInfo(TeleportableReference* pInfo)
 
 TESWorldSpace* __fastcall NavMeshInfo_GetWorldSpace(const NavMeshInfo*);
 // @fnv 0x006b8c50
+// src: XBOX_RETAIL_PDB 0x824a9fd0
 // pdb: NavMeshInfoSearch::Pathfind | NavMeshInfoSearch.obj | debug, call graph (shared callers), medium
 // pdb params: apActorLockData, aStartLocation, apStartMesh, aGoalLocation, apGoalMesh, apReturnNodes, apReturnLinks, aeDoorLockDisposition
 // pdb locals: fstartheuristic
-bool NavMeshInfoSearch::SetupNavMeshSearch(PathingActorData* apActorLockData, void* aStartLocation, void* apStartMesh,
+bool NavMeshInfoSearch::NavMeshInfoSearch_Pathfind(PathingActorData* apActorLockData, void* aStartLocation, void* apStartMesh,
                                            void* aGoalLocation, void* apGoalMesh, void* apReturnNodes,
                                            void* apReturnLinks, int aeDoorLockDisposition)
 {

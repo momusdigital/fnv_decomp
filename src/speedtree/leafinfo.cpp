@@ -78,16 +78,16 @@ FUN_00b2e680_cls::FUN_00b2e680_cls(const FUN_00b2e680_cls& src)
     *reinterpret_cast<NiPoint3*>(this->m_p48) = *reinterpret_cast<const NiPoint3*>(src.m_p48);
 }
 
-struct S_00b3cf40_Random
+struct CIdvRandom_View3 // src: XBOX_RETAIL_PDB 0x82845380 (old: S_00b3cf40_Random)
 {
-    S_00b3cf40_Random();
-    ~S_00b3cf40_Random();
-    float FUN_00b3f130(float lo, float fMax);
+    CIdvRandom_View3();
+    ~CIdvRandom_View3();
+    float CIdvRandom_GetUniform(float lo, float fMax);
 };
 
 static const float DAT_01022958 = 10000.0f;
 
-struct S_00b3cf40
+struct SIdvLeafInfo_View4 // src: XBOX_RETAIL_PDB 0x82841d68 (old: S_00b3cf40)
 {
     int unk00;
     int unk04;
@@ -118,13 +118,13 @@ struct S_00b3cf40
 // pdb: SIdvLeafInfo::InitTables | LeafInfo.obj | debug, object-file run extension, low
 // pdb params: nNumTextures
 // pdb locals: cDice, pTexCoord, nTotalSize, i, j
-void S_00b3cf40::Init(int size)
+void SIdvLeafInfo_View4::Init(int size)
 {
     m_iElementCount = size;
     m_iSlotIds = new float[m_uiItemCount];
-    S_00b3cf40_Random rng;
+    CIdvRandom_View3 rng;
     for (int iIndex = 0; iIndex < m_uiItemCount; iIndex++)
-        m_iSlotIds[iIndex] = rng.FUN_00b3f130(0.0f, DAT_01022958);
+        m_iSlotIds[iIndex] = rng.CIdvRandom_GetUniform(0.0f, DAT_01022958);
 
     m_verts = new float[size * 16];
     float* pfVert = m_verts;

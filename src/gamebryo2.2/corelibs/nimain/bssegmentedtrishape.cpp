@@ -13,7 +13,7 @@ void* __cdecl BSSegmentedTriShape_GetRTTI()
 }
 
 void __cdecl FinalizeEntries();
-void __cdecl FUN_00a745c0();
+void __cdecl NiTriShape_RenderImmediate();
 
 // @fnv 0x00a87120
 // src: XBOX_PDB 0x00a87120
@@ -22,7 +22,7 @@ void __cdecl FUN_00a745c0();
 void __cdecl BSSegmentedTriShape_RenderImmediate()
 {
     FinalizeEntries();
-    FUN_00a745c0();
+    NiTriShape_RenderImmediate();
 }
 
 struct FUN_00a86ff0_shell
@@ -45,19 +45,20 @@ void __thiscall FUN_00a86ff0_shell::SetEntryActive(unsigned int index)
 void __fastcall FUN_00a89760(void*);
 void __cdecl _delete(void*, unsigned int);
 extern "C" MemoryManager g_memoryManager;
-extern "C" void* DAT_0109e834;
+extern "C" void* BSSegmentedTriShape_vftable; // src: EXE 0x0109e834 (old: DAT_0109e834)
 
-struct FUN_00a87290_shell
+struct BSSegmentedTriShape_View4 // src: XBOX_RETAIL_PDB 0x82c1cd70 (old: FUN_00a87290_shell)
 {
-    void* __thiscall FUN_00a87290(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Sets the vtable, deallocates the pointer at offset 0xc4, calls FUN_00a89760 on this, and frees the object with _delete when flags has bit 0 set.
 // @fnv 0x00a87290
-void* __thiscall FUN_00a87290_shell::FUN_00a87290(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82c1cd70
+void* __thiscall BSSegmentedTriShape_View4::ScalarDeletingDestructor(unsigned int flags)
 {
     void* old = *(void**)((char*)this + 0xc4);
-    *(void**)this = &DAT_0109e834;
+    *(void**)this = &BSSegmentedTriShape_vftable;
     g_memoryManager.DeallocateAlias(old);
     FUN_00a89760(this);
     if (flags & 1)
@@ -137,8 +138,8 @@ void Target::DisableEntry(unsigned int index)
 }
 
 void __cdecl FinalizeEntries();
-void __cdecl FUN_00a74600();
-// Calls FinalizeEntries then FUN_00a74600 in sequence.
+void __cdecl NiTriShape_OnlyRenderImmediate();
+// Calls FinalizeEntries then NiTriShape_OnlyRenderImmediate in sequence.
 // @fnv 0x00a87130
 // src: XBOX_PDB 0x00a87130
 // pdb: BSSegmentedTriShape::OnlyRenderImmediate | BSSegmentedTriShape.obj | retail, upstream name already matches, high
@@ -146,7 +147,7 @@ void __cdecl FUN_00a74600();
 void __cdecl BSSegmentedTriShape_OnlyRenderImmediate()
 {
     FinalizeEntries();
-    FUN_00a74600();
+    NiTriShape_OnlyRenderImmediate();
 }
 
 struct InputState
@@ -273,14 +274,14 @@ struct EntryPod70
     }
 };
 
-struct FUN_00a871a0_cls : Target
+struct NiTriShape_View4 : Target // src: XBOX_DEBUG_PDB 0x83946c60 (old: FUN_00a871a0_cls)
 {
     void NiTriShape_CopyMembers(Target* apDst, unsigned int aFlag);
     void CopyEntries(Target* apDst, unsigned int aFlag);
 };
 // Calls FUN_00a744c0, frees apDst->entries, then copies unkC8 and active and deep-copies the entries array into apDst, or clears it when entries is null.
 // @fnv 0x00a871a0
-void FUN_00a871a0_cls::CopyEntries(Target* apDst, unsigned int aFlag)
+void NiTriShape_View4::CopyEntries(Target* apDst, unsigned int aFlag)
 {
     NiTriShape_CopyMembers(apDst, aFlag);
     if (apDst->entries != 0)
@@ -302,13 +303,13 @@ void FUN_00a871a0_cls::CopyEntries(Target* apDst, unsigned int aFlag)
     }
 }
 
-extern "C" void* DAT_0109e834;
+extern "C" void* BSSegmentedTriShape_vftable; // src: EXE 0x0109e834 (old: DAT_0109e834)
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct FUN_00a744a0_shell
+struct NiTriShape_View11 // src: XBOX_RETAIL_PDB 0x82c06f10 (old: FUN_00a744a0_shell)
 {
-    void FUN_00a744a0();
+    void NiTriShape_Constructor();
 };
 
 struct FUN_00a871a0_shell
@@ -331,8 +332,8 @@ Target* FUN_00a87340_cls::CreateTarget(unsigned int volatile flags)
     Target* obj = reinterpret_cast<Target*>(Object_DispatchCommandFour(0xd0));
     if (obj != 0)
     {
-        reinterpret_cast<FUN_00a744a0_shell*>(obj)->FUN_00a744a0();
-        obj->unk00 = (int)&DAT_0109e834;
+        reinterpret_cast<NiTriShape_View11*>(obj)->NiTriShape_Constructor();
+        obj->unk00 = (int)&BSSegmentedTriShape_vftable;
         obj->entries = 0;
         obj->unkC8 = 0;
         obj->active = 0;
@@ -515,7 +516,7 @@ static __forceinline void S_a873b0_BinRead(S_a873b0_Bin* bin, void* v, unsigned 
     unsigned int sz = bytes;
     bin->pos += bin->Read(bin, v, bytes, &sz, 1);
 }
-struct S_a873b0_Base
+struct NiParticleMeshes_View3 // src: XBOX_DEBUG_PDB 0x839b2f88 (old: S_a873b0_Base)
 {
     int unk00;
     int unk04;
@@ -568,7 +569,7 @@ struct S_a873b0_Base
     int unkc0;
     void NiParticleMeshes_LoadBinary(S_a873b0_Stream* s);
 };
-struct S_a873b0_T : S_a873b0_Base
+struct S_a873b0_T : NiParticleMeshes_View3
 {
     Entry* entries;
     unsigned int count;
@@ -682,7 +683,7 @@ struct S00a87040_Entry
     }
 };
 
-struct S00a87040_Obj
+struct BSSegmentedTriShape_View5 // src: XBOX_RETAIL_PDB 0x8220ec70 (old: S00a87040_Obj)
 {
     int unk00;
     int unk04;
@@ -745,7 +746,7 @@ struct S00a87040_Obj
 
 // Propagates flags and sums values from the last entry down to the first, then clears the active flag.
 // @fnv 0x00a87040
-void S00a87040_Obj::FinalizeEntries()
+void BSSegmentedTriShape_View5::FinalizeEntries()
 {
     if (active == 0)
         return;
@@ -794,14 +795,14 @@ struct ItemList
     unsigned short count;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int newCapacity);
+    void NiTArray_SetSize_2(unsigned int newCapacity);
 
     void FUN_0096ae90(unsigned int index, void** item);
     inline unsigned int SetAtGrow(unsigned int index, void* item)
     {
         if (index >= this->capacity)
         {
-            this->FUN_0096ad30(index + this->growBy);
+            this->NiTArray_SetSize_2(index + this->growBy);
         }
         this->FUN_0096ae90(index, &item);
         return index;
@@ -818,9 +819,9 @@ extern "C" const char DAT_0109e94c[];
 extern "C" const char DAT_0109e95c[];
 extern "C" void* BSSegmentedTriShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5b40 (old: g_011f5b40)
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* value);
-void* __cdecl NiGetViewerString_00a7d510(const char* fmt, unsigned int value);
+void* __cdecl NiGetViewerString_8(const char* fmt, unsigned int value);
 
-struct S00a87620_Obj
+struct BSSegmentedTriShape_View // src: XBOX_RETAIL_PDB 0x82c1d1e0 (old: S00a87620_Obj)
 {
     int unk00;
     int unk04;
@@ -874,19 +875,20 @@ struct S00a87620_Obj
     Entry* entries;
     unsigned int count;
     unsigned char active;
-    void FUN_00a74690(ItemList* list);
-    void AddToItemList(ItemList* pkStrings);
+    void NiTriShape_GetViewerStrings(ItemList* list);
+    void GetViewerStrings(ItemList* pkStrings);
 };
 
 // @fnv 0x00a87620
+// src: XBOX_RETAIL_PDB 0x82c1d1e0
 // pdb: BSSegmentedTriShape::GetViewerStrings | BSSegmentedTriShape.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: inumEmptySegments, i
-void S00a87620_Obj::AddToItemList(ItemList* pkStrings)
+void BSSegmentedTriShape_View::GetViewerStrings(ItemList* pkStrings)
 {
-    this->FUN_00a74690(pkStrings);
+    this->NiTriShape_GetViewerStrings(pkStrings);
     pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(BSSegmentedTriShape_ms_RTTI));
-    pkStrings->Add(NiGetViewerString_00a7d510(DAT_0109e95c, this->count));
+    pkStrings->Add(NiGetViewerString_8(DAT_0109e95c, this->count));
 
     if (this->entries != 0)
     {
@@ -897,12 +899,12 @@ void S00a87620_Obj::AddToItemList(ItemList* pkStrings)
             {
                 if (this->entries[i].enabled)
                 {
-                    void* item = NiGetViewerString_00a7d510(DAT_0109e94c, i);
+                    void* item = NiGetViewerString_8(DAT_0109e94c, i);
                     pkStrings->Add(item);
                 }
                 else
                 {
-                    void* item = NiGetViewerString_00a7d510(DAT_0109e938, i);
+                    void* item = NiGetViewerString_8(DAT_0109e938, i);
                     pkStrings->Add(item);
                 }
             }
@@ -911,6 +913,6 @@ void S00a87620_Obj::AddToItemList(ItemList* pkStrings)
                 nullCount++;
             }
         }
-        pkStrings->Add(NiGetViewerString_00a7d510(DAT_0109e928, nullCount));
+        pkStrings->Add(NiGetViewerString_8(DAT_0109e928, nullCount));
     }
 }

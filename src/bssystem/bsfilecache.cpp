@@ -33,7 +33,7 @@ BSFileCache::BSFileCache()
     pFileCacheCompletionCallback = 0;
 }
 
-struct FUN_00b011b0_shell : public BSFileCache
+struct BSFileCache_View5 : public BSFileCache // src: XBOX_DEBUG_PDB 0x830037e0 (old: FUN_00b011b0_shell)
 {
     bool BSWin32FileCache_IsFileCached(int);
 };
@@ -56,18 +56,18 @@ struct ST_00b011b0
 // src: COMMUNITY 0x00b011b0
 // pdb: BSFileCache::IsFileCached | BSFileCache.obj | debug, object-file gap fill, medium
 // pdb params: apFileName
-bool FUN_00b011b0_shell::BSWin32FileCache_IsFileCached(int a)
+bool BSFileCache_View5::BSWin32FileCache_IsFileCached(int a)
 {
     return ((ST_00b011b0*)this)->BSWin32FileCache_IsFileCached_0(((VT_00b011b0*)this)->v5(a));
 }
 
-struct FUN_00b01020
+struct BSFileCache_View3 // src: EXE 0x010a47cc (old: FUN_00b01020)
 {
-    virtual ~FUN_00b01020();
+    virtual ~BSFileCache_View3();
 };
 // @fnv 0x00b01020
 // pdb: BSFileCache::~BSFileCache | BSFileCache.obj | debug, object-file gap fill, medium
-FUN_00b01020::~FUN_00b01020()
+BSFileCache_View3::~BSFileCache_View3()
 {}
 
 struct Unk00b01040
@@ -142,7 +142,7 @@ bool C00b011e0::BSWin32FileCache_IsFileCached_0(int aiIndex)
 extern int DAT_011ad028;
 extern int DAT_011ad02c;
 
-struct FUN_00b012f0_shell
+struct BSFileCache_View6 // src: XBOX_DEBUG_PDB 0x83003990 (old: FUN_00b012f0_shell)
 {
     void BSFileCache_SetFileCacheList(int aEssentialFileCacheList, int aUnessentialFileCacheList);
 };
@@ -151,7 +151,7 @@ struct FUN_00b012f0_shell
 // src: COMMUNITY 0x00b012f0
 // pdb: BSFileCache::SetFileCacheList | BSFileCache.obj | debug, upstream name already matches, high
 // pdb params: aEssentialFileCacheList, aUnessentialFileCacheList
-void __thiscall FUN_00b012f0_shell::BSFileCache_SetFileCacheList(int aEssentialFileCacheList, int aUnessentialFileCacheList)
+void __thiscall BSFileCache_View6::BSFileCache_SetFileCacheList(int aEssentialFileCacheList, int aUnessentialFileCacheList)
 {
     DAT_011ad028 = aEssentialFileCacheList;
     DAT_011ad02c = aUnessentialFileCacheList;
@@ -162,13 +162,14 @@ struct FUN_00b01020_Holder
     void FUN_00b01020();
 };
 extern MemoryManager g_memoryManager;
-struct FUN_00b01310_shell
+struct BSFileCache_View7 // src: XBOX_RETAIL_PDB 0x82814e20 (old: FUN_00b01310_shell)
 {
-    void* FUN_00b01310(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00b01020 on this, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
+// Calls BSFileCache_View3 on this, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
 // @fnv 0x00b01310
-void* FUN_00b01310_shell::FUN_00b01310(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82814e20
+void* BSFileCache_View7::ScalarDeletingDestructor(unsigned int flags)
 {
     ((FUN_00b01020_Holder*)this)->FUN_00b01020();
     if (flags & 1)
@@ -176,7 +177,7 @@ void* FUN_00b01310_shell::FUN_00b01310(unsigned int flags)
     return this;
 }
 
-struct FUN_00b01340_Shell
+struct BSFileCache_View8 // src: XBOX_DEBUG_PDB 0x83003a80 (old: FUN_00b01340_Shell)
 {
     int BSFileCache_ParseCachedFileList(const char* apFileList, unsigned int aiCurrentPriority);
 };
@@ -184,7 +185,7 @@ struct FUN_00b01340_Shell
 // src: COMMUNITY 0x00b01340
 // pdb: BSFileCache::ParseCachedFileList | BSFileCache.obj | debug, upstream name already matches, high
 // pdb params: apFileList, aiCurrentPriority
-int FUN_00b01340_Shell::BSFileCache_ParseCachedFileList(const char* apFileList, unsigned int aiCurrentPriority)
+int BSFileCache_View8::BSFileCache_ParseCachedFileList(const char* apFileList, unsigned int aiCurrentPriority)
 {
     return 0;
 }
@@ -201,7 +202,7 @@ bool __thiscall FUN_00b01350_shell::_retn_0_(void* apCachedFile)
     return false;
 }
 
-struct FUN_00b01360_Cls
+struct BSFileCache_View9 // src: XBOX_DEBUG_PDB 0x83003c00 (old: FUN_00b01360_Cls)
 {
     void BSFileCache_WaitForFileCachingToFinish(int aiMaxWait, int aiPriority, int abUpdateLoadingBar, int cLoadingBarSection);
 };
@@ -209,7 +210,7 @@ struct FUN_00b01360_Cls
 // src: COMMUNITY 0x00b01360
 // pdb: BSFileCache::WaitForFileCachingToFinish | BSFileCache.obj | debug, upstream name already matches, high
 // pdb params: aiMaxWait, aiPriority, abUpdateLoadingBar, cLoadingBarSection
-void FUN_00b01360_Cls::BSFileCache_WaitForFileCachingToFinish(int aiMaxWait, int aiPriority, int abUpdateLoadingBar, int cLoadingBarSection)
+void BSFileCache_View9::BSFileCache_WaitForFileCachingToFinish(int aiMaxWait, int aiPriority, int abUpdateLoadingBar, int cLoadingBarSection)
 {}
 
 struct StandIn
@@ -225,7 +226,7 @@ void StandIn::ClearPointerAt60()
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ulMilliseconds);
 
-class B01130Task
+class BSFileCache_View // src: XBOX_RETAIL_PDB 0x82814c88 (old: B01130Task)
 {
   public:
     int unk00;
@@ -263,7 +264,7 @@ class B01130Task
 // @fnv 0x00b01130
 // src: COMMUNITY 0x00b01130
 // pdb: BSFileCache::ForcePauseAndWaitForIdle | BSFileCache.obj | retail, upstream name already matches, high
-void B01130Task::BSFileCache_ForcePauseAndWaitForIdle()
+void BSFileCache_View::BSFileCache_ForcePauseAndWaitForIdle()
 {
     if (!m_pvThread)
         return;
@@ -293,7 +294,7 @@ void S::BSFileCache_WaitIfPaused()
     bInPauseLoop = false;
 }
 
-struct FUN_00b010d0_cls : public BSFileCache
+struct BSFileCache_View4 : public BSFileCache // src: XBOX_RETAIL_PDB 0x82814c00 (old: FUN_00b010d0_cls)
 {
     void BSFileCache_PauseAndWaitForIdle();
 };
@@ -301,7 +302,7 @@ struct FUN_00b010d0_cls : public BSFileCache
 // @fnv 0x00b010d0
 // src: XBOX_RETAIL_PDB 0x00b010d0
 // pdb: BSFileCache::PauseAndWaitForIdle | BSFileCache.obj | retail, object-file run extension, high
-void FUN_00b010d0_cls::BSFileCache_PauseAndWaitForIdle()
+void BSFileCache_View4::BSFileCache_PauseAndWaitForIdle()
 {
     if (eFileCacheState == FILE_CACHING_IN_PROGRESS)
     {

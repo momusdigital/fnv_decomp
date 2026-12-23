@@ -21,9 +21,9 @@ public:
     virtual unsigned char GetFileIndex();
 
     void* Destroy(unsigned int flags);
-    void FUN_006f94a0();
+    void BGSDistantTreeBlockLoadTask_Destructor();
     void QueuedFile_Cancel(int aePreviousState, void* apTaskOwner);
-    void Cancel_006f9540(int a1, void* a2);
+    void BGSDistantTreeBlockLoadTask_Cancel(int a1, void* a2);
     void QueueMe();
     bool __thiscall FormatDescription(char* apDescription, unsigned int aiBufferSize);
 

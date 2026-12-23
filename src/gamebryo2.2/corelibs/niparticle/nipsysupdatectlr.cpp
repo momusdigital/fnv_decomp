@@ -3,52 +3,52 @@
 
 #include "../../../../include/StrArr.h"
 
-struct GlobalObjectO2_00a7b610;
+struct NiRTTI_View3;
 
-extern GlobalObjectO2_00a7b610 NiPSysUpdateCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202690 (old: DAT_01202690/g_01202690)
+extern NiRTTI_View3 NiPSysUpdateCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202690 (old: DAT_01202690/g_01202690)
 
 // @fnv 0x00c27130
 // src: COMMUNITY 0x00c27130
-GlobalObjectO2_00a7b610* __cdecl NiPSysUpdateCtlr_GetRTTI()
+NiRTTI_View3* __cdecl NiPSysUpdateCtlr_GetRTTI()
 {
     return &NiPSysUpdateCtlr_ms_RTTI;
 }
 
-extern char const* const g_011dfe40_arg1;
+extern char const* const BSDoorHavokController_ms_RTTI_arg1;
 
 // @fnv 0x00a6d280
 // src: COMMUNITY 0x00a6d280
 char const* const& __cdecl NiTimeController_GetRTTI()
 {
-    return g_011dfe40_arg1;
+    return BSDoorHavokController_ms_RTTI_arg1;
 }
 
-void __cdecl FUN_00a6d290();
+void __cdecl NiTimeController_Destructor();
 void __cdecl _delete(void*, unsigned int);
 struct S00c27140
 {
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_00a6d290, then deletes this with size 0x34 when bit 0 of a1 is set, and returns this.
+// Calls NiTimeController_Destructor, then deletes this with size 0x34 when bit 0 of a1 is set, and returns this.
 // @fnv 0x00c27140
 // pdb: NiPSysUpdateCtlr::TargetIsRequiredType | NiPSysUpdateCtlr.obj | debug, object-file run extension, low
 void* S00c27140::DestroyIfFlagged(unsigned int auiFlags)
 {
-    FUN_00a6d290();
+    NiTimeController_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x34);
     return this;
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
-extern char DAT_010be6b4[];
+extern char NiPSysUpdateCtlr_vftable[]; // src: EXE 0x010be6b4 (old: DAT_010be6b4)
 
 struct CtorBase_cls
 {
     void ctorBase();
 };
 
-struct FUN_00c27160_cls
+struct NiPSysUpdateCtlr_View // src: XBOX_RETAIL_PDB 0x82883a40 (old: FUN_00c27160_cls)
 {
     void* m_vtbl;
     unsigned int unk04;
@@ -57,31 +57,31 @@ struct FUN_00c27160_cls
     unsigned int unk10;
     float m_14;
     float m_18;
-    void FUN_00a6cfe0(void* obj, unsigned int a1);
+    void NiTimeController_CopyMembers(void* obj, unsigned int a1);
     void* NiPSysUpdateCtlr_CreateClone(unsigned int kCloning);
 };
 
-// Allocates a 0x34-byte object, runs its base constructor, zeroes m_14/m_18, sets its vtable, then passes it to FUN_00a6cfe0 with a1 and returns it.
+// Allocates a 0x34-byte object, runs its base constructor, zeroes m_14/m_18, sets its vtable, then passes it to NiTimeController_CopyMembers with a1 and returns it.
 // @fnv 0x00c27160
 // src: XBOX_PDB 0x00c27160
 // pdb: NiPSysUpdateCtlr::CreateClone | NiPSysUpdateCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-void* FUN_00c27160_cls::NiPSysUpdateCtlr_CreateClone(unsigned int kCloning)
+void* NiPSysUpdateCtlr_View::NiPSysUpdateCtlr_CreateClone(unsigned int kCloning)
 {
-    FUN_00c27160_cls* p = (FUN_00c27160_cls*)Object_DispatchCommandFour(0x34);
+    NiPSysUpdateCtlr_View* p = (NiPSysUpdateCtlr_View*)Object_DispatchCommandFour(0x34);
     if (p != 0)
     {
         ((CtorBase_cls*)p)->ctorBase();
         p->m_18 = 0.0f;
         p->m_14 = 0.0f;
-        p->m_vtbl = (void*)&DAT_010be6b4;
+        p->m_vtbl = (void*)&NiPSysUpdateCtlr_vftable;
     }
     else
     {
         p = 0;
     }
-    this->FUN_00a6cfe0(p, kCloning);
+    this->NiTimeController_CopyMembers(p, kCloning);
     return p;
 }
 
@@ -175,10 +175,10 @@ void FnvNode::NiPSysUpdateCtlr_SetTarget(FnvNode* pkTarget)
     }
 }
 
-void __stdcall FUN_00a6d830(StrArr*);
+void __stdcall NiTimeController_GetViewerStrings(StrArr*);
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     const char* m_pcName;
 };
@@ -190,7 +190,7 @@ struct GlobalObjectO2_00a7b610
 // pdb params: pkStrings
 void __stdcall NiPSysUpdateCtlr_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a6d830(pkStrings);
+    NiTimeController_GetViewerStrings(pkStrings);
     char* str = NiViewerStrings_NiGetViewerString_Title(NiPSysUpdateCtlr_ms_RTTI.m_pcName);
     unsigned int size = pkStrings->m_usSize;
     if (size >= pkStrings->m_usMaxSize)
@@ -222,9 +222,9 @@ template <class T> struct S_a6d590_Ptr
     }
 };
 
-struct S_a6d590_Base
+struct NiRefObject_View19 // src: XBOX_DEBUG_PDB 0x825b2058 (old: S_a6d590_Base)
 {
-    virtual ~S_a6d590_Base() throw();
+    virtual ~NiRefObject_View19() throw();
     int unk4;
     int unk8;
     int unkC;
@@ -238,21 +238,21 @@ struct S_a6d590_Base
     int unk2C;
 };
 
-struct S_a6d590 : S_a6d590_Base
+struct NiTimeController_View13 : NiRefObject_View19 // src: EXE 0x0109c874 (old: S_a6d590)
 {
     S_a6d590_Ptr<S_a6d590_RefObject> m_pReferencedObject;
-    __forceinline ~S_a6d590() throw()
+    __forceinline ~NiTimeController_View13() throw()
     {}
-    S_a6d590* DestroyAndFree(unsigned int uiFlags);
+    NiTimeController_View13* DestroyAndFree(unsigned int uiFlags);
 };
 
 // Runs the destructor, then frees the object with _delete when bit 0 of uiFlags is set, and returns this.
 // @fnv 0x00a6d590
-S_a6d590* S_a6d590::DestroyAndFree(unsigned int uiFlags)
+NiTimeController_View13* NiTimeController_View13::DestroyAndFree(unsigned int uiFlags)
 {
-    this->S_a6d590::~S_a6d590();
+    this->NiTimeController_View13::~NiTimeController_View13();
     if (uiFlags & 1)
-        _delete(this, sizeof(S_a6d590));
+        _delete(this, sizeof(NiTimeController_View13));
     return this;
 }
 
@@ -268,11 +268,11 @@ struct NiPtrA6D2
     void* m_pObject;
 };
 
-class FUN_00a5d3a0
+class NiObject_View15 // src: XBOX_DEBUG_PDB 0x83916698 (old: FUN_00a5d3a0)
 {
   public:
-    FUN_00a5d3a0() throw();
-    virtual ~FUN_00a5d3a0() throw();
+    NiObject_View15() throw();
+    virtual ~NiObject_View15() throw();
     int unk04;
 };
 
@@ -289,7 +289,7 @@ inline void SetBitA6D2(unsigned short& uFlags, bool bValue, unsigned short usMas
         uFlags &= ~usMask;
 }
 
-class FUN_00a6d220 : public FUN_00a5d3a0
+class NiTimeController_View9 : public NiObject_View15 // src: EXE 0x0109c874 (old: FUN_00a6d220)
 {
   public:
     enum
@@ -304,8 +304,8 @@ class FUN_00a6d220 : public FUN_00a5d3a0
         FORCEUPDATE_MASK = 0x0080
     };
 
-    FUN_00a6d220() throw();
-    virtual ~FUN_00a6d220() throw();
+    NiTimeController_View9() throw();
+    virtual ~NiTimeController_View9() throw();
 
     unsigned short m_uiObjectFlags;
     float m_fFrequency;
@@ -322,7 +322,8 @@ class FUN_00a6d220 : public FUN_00a5d3a0
 
 // Initializes the frequency, phase, and time fields, then updates the flags with (old flags & 0xff6c) | 0x4c.
 // @fnv 0x00a6d220
-FUN_00a6d220::FUN_00a6d220() throw()
+// src: XBOX_RETAIL_PDB 0x82bff9c0
+NiTimeController_View9::NiTimeController_View9() throw()
     : m_uiObjectFlags(0), m_fFrequency(1.0f), m_fPhase(0.0f), m_fLoKeyTime(a6d2::DAT_0109c820),
       m_fHiKeyTime(a6d2::DAT_01015f5c), m_fStartTime(a6d2::DAT_01015f5c), m_fLastTime(a6d2::DAT_01015f5c),
       m_fWeightAdjustedLastTime(0.0f), m_fControllerTime(a6d2::DAT_01015f5c), m_pkTarget(0)
@@ -335,7 +336,7 @@ extern "C" void _ReadWriteBarrier();
 extern float g_01015f5c;
 extern float g_010be6a8;
 extern double g_010241b0;
-extern char g_012024e8;
+extern char NiPSysEmitterCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b08 (old: g_012024e8)
 
 struct SpawnedTarget
 {
@@ -451,7 +452,7 @@ struct SpawnedOwner
     SpawnedItem* m_0C;
 };
 
-struct S00a36250
+struct NiTimeController_View11 // src: XBOX_RETAIL_PDB 0x822472a8 (old: S00a36250)
 {
     bool DontDoUpdate(float v);
 };
@@ -523,7 +524,7 @@ void SpawnedController::NiPSysUpdateCtlr_Update(const float* UpdateData)
     SpawnedTarget* pTarget = 0;
     while (pItem)
     {
-        if (StaticIsKindOf((const KindRtti*)&g_012024e8, pItem))
+        if (StaticIsKindOf((const KindRtti*)&NiPSysEmitterCtlr_ms_RTTI, pItem))
         {
             pHitItem = pItem;
             pTarget = pItem->m_3C;
@@ -541,7 +542,7 @@ void SpawnedController::NiPSysUpdateCtlr_Update(const float* UpdateData)
             }
         }
     }
-    bool handled = reinterpret_cast<S00a36250*>(this)->DontDoUpdate(*UpdateData);
+    bool handled = reinterpret_cast<NiTimeController_View11*>(this)->DontDoUpdate(*UpdateData);
     m_18 = 0.0f;
     m_14 = 0.0f;
     SpawnedOwner* owner = m_2C;

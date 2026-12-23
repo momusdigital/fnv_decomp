@@ -22,11 +22,11 @@ public:
     bool Load(TESFile* apFile);
 
     void ResetFormData();
-    bool FUN_00448bf0();
+    bool BGSAddonNode_IsMasterParticleSystem();
     unsigned int GetIndex();
     void SetIndex(unsigned int index);
     unsigned int GetGrass();
-    int FUN_0059e300();
+    int TESQuest_GetScriptLocals();
     unsigned short GetShortAtOffset58();
     bool IsMasterParticleSystem() const;
 

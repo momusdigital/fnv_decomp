@@ -45,12 +45,12 @@ Tile* __cdecl ItemModMenu::Create()
     }
 
     state.fileTile = ((InterfaceManager*)state.resourceProvider)->CombatController_GetCombatState()->ReadFile(DAT_01073c34);
-    DAT_011d9f54 = state.fileTile->GetMenu();
-    if (DAT_011d9f54 != 0 && DAT_011d9f54->GetClass() == ItemModMenu_GetClassStatic())
+    ItemModMenu_pMe = state.fileTile->GetMenu();
+    if (ItemModMenu_pMe != 0 && ItemModMenu_pMe->GetClass() == ItemModMenu_GetClassStatic())
     {
-        DAT_011d9f54->SetTileMenu((TileMenu*)state.fileTile, false);
-        ((InventoryMenu*)DAT_011d9f54)->Menu_SetRenderedMenu();
-        if (!DAT_011d9f54->ItemModMenu_IsWellFormedMenu())
+        ItemModMenu_pMe->SetTileMenu((TileMenu*)state.fileTile, false);
+        ((InventoryMenu*)ItemModMenu_pMe)->Menu_SetRenderedMenu();
+        if (!ItemModMenu_pMe->ItemModMenu_IsWellFormedMenu())
         {
             Warning(DAT_01073be0);
             return 0;
@@ -62,20 +62,20 @@ Tile* __cdecl ItemModMenu::Create()
             state.fileTile->Set(0xfad, Tile::GetInterfaceScale(), true);
         }
 
-        ((ListBox_ItemChange___*)((char*)DAT_011d9f54 + 0x60))
-            ->Initialize(((ItemModMenu*)DAT_011d9f54)->pTiles[1], DAT_01073bc4);
-        ((ListBox_ItemChange___*)((char*)DAT_011d9f54 + 0x60))->FUN_007a1930(false);
-        ((ItemModMenu*)DAT_011d9f54)->pTiles[5]->SetTraitFloat(DAT_011d9f44, 1.0f);
-        ((ItemModMenu*)DAT_011d9f54)->pTiles[10]->SetTraitFloat(DAT_011d9f44, 1.0f);
-        DAT_011d9f54->SetMenuVisibility(true);
+        ((ListBox_ItemChange___*)((char*)ItemModMenu_pMe + 0x60))
+            ->Initialize(((ItemModMenu*)ItemModMenu_pMe)->pTiles[1], DAT_01073bc4);
+        ((ListBox_ItemChange___*)((char*)ItemModMenu_pMe + 0x60))->FUN_007a1930(false);
+        ((ItemModMenu*)ItemModMenu_pMe)->pTiles[5]->SetTraitFloat(ItemModMenu_iUT_Value, 1.0f);
+        ((ItemModMenu*)ItemModMenu_pMe)->pTiles[10]->SetTraitFloat(ItemModMenu_iUT_Value, 1.0f);
+        ItemModMenu_pMe->SetMenuVisibility(true);
         return state.fileTile;
     }
 
     else
     {
-        if (DAT_011d9f54 != 0 && ((BSSimpleList<BGSPerkEntry*>*)DAT_011d9f54)->GetNext() != 0)
+        if (ItemModMenu_pMe != 0 && ((BSSimpleList<BGSPerkEntry*>*)ItemModMenu_pMe)->GetNext() != 0)
         {
-            state.oldMenu = DAT_011d9f54;
+            state.oldMenu = ItemModMenu_pMe;
             state.oldMenuCopy = state.oldMenu;
             if (state.oldMenuCopy != 0)
             {
@@ -94,21 +94,21 @@ Tile* __cdecl ItemModMenu::Create()
 // pdb: ItemModMenu::ItemModMenu | ItemModMenu.obj | retail, string-set bridge, high
 ItemModMenu::ItemModMenu()
 {
-    DAT_011d9f3c = Tile::GetTraitID(DAT_0106ed20);
-    DAT_011d9f44 = Tile::GetTraitID(DAT_0106ed18);
+    ItemModMenu_iUT_Title = Tile::GetTraitID(DAT_0106ed20);
+    ItemModMenu_iUT_Value = Tile::GetTraitID(DAT_0106ed18);
     DAT_011d9f48 = Tile::GetTraitID(DAT_01070244);
     DAT_011d9f4c = Tile::GetTraitID(DAT_01073b64);
-    DAT_011d9f40 = 0;
+    ItemModMenu_bIsEquipped = 0;
 }
 
 // @fnv 0x007b5400
 // pdb: RepairMenu::RepairMenu | RepairMenu.obj | retail, string-set bridge, high
 RepairMenu::RepairMenu()
 {
-    DAT_011da74c = Tile::GetTraitID(DAT_0106ed20);
-    DAT_011da754 = Tile::GetTraitID(DAT_0106ed18);
+    RepairMenu_iUT_Title = Tile::GetTraitID(DAT_0106ed20);
+    RepairMenu_iUT_Value = Tile::GetTraitID(DAT_0106ed18);
     DAT_011da750 = Tile::GetTraitID(DAT_01070244);
-    DAT_011da748 = Tile::GetTraitID(DAT_01075c44);
+    RepairMenu_iUT_IsRepairItem = Tile::GetTraitID(DAT_01075c44);
 }
 
 // @fnv 0x007833d0
@@ -184,14 +184,14 @@ bool ItemModMenu::HandleMenuInput(int aiButton, float afValue)
     return bhandled;
 }
 
-extern int _DAT_011d9f54;
+extern int ItemModMenu_pMe_View; // src: XBOX_RETAIL_PDB 0x83072b40 (old: _DAT_011d9f54)
 
 // @fnv 0x00783650
 // pdb: ItemModMenu::~ItemModMenu | ItemModMenu.obj | retail, upstream name already matches, high
 ItemModMenu::~ItemModMenu()
 {
     pTiles[8]->UpdateTrait(0xfa9);
-    _DAT_011d9f54 = 0;
+    ItemModMenu_pMe_View = 0;
 }
 
 
@@ -216,10 +216,11 @@ template <class T> struct ListBoxItem
 
 // Compares the visibility of the objects referenced by two list box items, returning -1, 1, or 0.
 // @fnv 0x00783810
+// src: XBOX_RETAIL_PDB 0x8254ded8
 // pdb: ItemModMenu::SortFunc | ItemModMenu.obj | debug, object-file gap fill, medium
 // pdb params: apItem1, apItem2
 // pdb locals: bisModEquipped1, iresult, bisModEquipped2
-int CompareItemVisibility(ListBoxItem<FUN_00783810_ListItem*>* apItem1, ListBoxItem<FUN_00783810_ListItem*>* apItem2)
+int ItemModMenu_SortFunc(ListBoxItem<FUN_00783810_ListItem*>* apItem1, ListBoxItem<FUN_00783810_ListItem*>* apItem2)
 {
     bool bVisibleA;
     int iresult = 0;
@@ -245,35 +246,36 @@ struct ModObject
 };
 struct ModEntry
 {
-    ModEntry* FUN_004bd570(int);
+    ModEntry* TESObjectWEAP_GetModItem(int);
 };
 // This child-list accessor is not declared by the shared list headers.
 struct ModTileList
 {
     Tile** FUN_007b5370();
 };
-extern ModObject* DAT_011d9f58;
+extern ModObject* ItemModMenu_pBrokenItem; // src: XBOX_RETAIL_PDB 0x83072b44 (old: DAT_011d9f58)
 extern double DAT_01012060;
 extern float DAT_01073c54;
 // @fnv 0x007836d0
+// src: XBOX_RETAIL_PDB 0x8254dd88
 // pdb: ItemModMenu::InitFunc | ItemModMenu.obj | debug, object-file gap fill, medium
 // pdb params: apTile, apItem
 // pdb locals: pweap, fitemHealth, mod
-void __cdecl UpdateTileFromObject(Tile* tile, ModObject* object)
+void __cdecl ItemModMenu_InitFunc(Tile* tile, ModObject* object)
 {
     if (!tile || !object)
         return;
     float value = object->ItemChange_GetItemHealth(1);
-    tile->FUN_00700320(0xfaa, 15);
-    tile->FUN_00700320(0xfa3, tile->FUN_00a011b0(0xfac) >= DAT_01012060 ? 1 : 0);
+    tile->Tile_Set_2(0xfaa, 15);
+    tile->Tile_Set_2(0xfa3, tile->FUN_00a011b0(0xfac) >= DAT_01012060 ? 1 : 0);
     tile->Tile_Set(0xfa3, 1.0f, true);
-    ModEntry* entry = DAT_011d9f58->FUN_0044ddc0();
-    if (DAT_011d9f58->ItemChange_GetModSlots())
+    ModEntry* entry = ItemModMenu_pBrokenItem->FUN_0044ddc0();
+    if (ItemModMenu_pBrokenItem->ItemChange_GetModSlots())
     {
         ModEntry* other = object->FUN_0044ddc0();
-        if (((DAT_011d9f58->ItemChange_GetModSlots() & 1) && other == entry->FUN_004bd570(1)) ||
-            ((DAT_011d9f58->ItemChange_GetModSlots() & 2) && other == entry->FUN_004bd570(2)) ||
-            ((DAT_011d9f58->ItemChange_GetModSlots() & 4) && other == entry->FUN_004bd570(4)))
+        if (((ItemModMenu_pBrokenItem->ItemChange_GetModSlots() & 1) && other == entry->TESObjectWEAP_GetModItem(1)) ||
+            ((ItemModMenu_pBrokenItem->ItemChange_GetModSlots() & 2) && other == entry->TESObjectWEAP_GetModItem(2)) ||
+            ((ItemModMenu_pBrokenItem->ItemChange_GetModSlots() & 4) && other == entry->TESObjectWEAP_GetModItem(4)))
         {
             (*reinterpret_cast<ModTileList*>(&tile->xChildren)->FUN_007b5370())->Tile_Set(0xfa9, DAT_01073c54, true);
         }
@@ -293,21 +295,22 @@ struct ItemListBoxCalls
     virtual void Method7();
 };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_011d9f58 __asm__("_DAT_011d9f58");
+extern "C++" int ItemModMenu_pBrokenItem __asm__("_DAT_011d9f58");
 #else
-extern "C" int DAT_011d9f58;
+extern "C" int ItemModMenu_pBrokenItem; // src: XBOX_RETAIL_PDB 0x83072b44 (old: DAT_011d9f58)
 #endif
 
 // @fnv 0x007846a0
+// src: XBOX_RETAIL_PDB 0x8254dcf0
 // pdb: RepairMenu::ResetMenu | RepairMenu.obj | retail, call graph, low
 // pdb note: debug build links it to ItemModMenu::ResetMenu
-void __cdecl ResetItemModMenu()
+void __cdecl ItemModMenu_ResetMenu()
 {
-    reinterpret_cast<ItemListBoxCalls*>(&static_cast<ItemModMenu*>(DAT_011d9f54)->lbItemModList)->Method7();
-    DAT_011d9f58 = 0;
-    DAT_011d9f54->HandleMouseoverTileAlt(0x0f, 0);
-    static_cast<ItemModMenu*>(DAT_011d9f54)->pTiles[8]->UpdateTrait(0xfa9);
-    static_cast<ItemModMenu*>(DAT_011d9f54)->pTiles[8]->FUN_00700320(0xfa3, 0);
+    reinterpret_cast<ItemListBoxCalls*>(&static_cast<ItemModMenu*>(ItemModMenu_pMe)->lbItemModList)->Method7();
+    ItemModMenu_pBrokenItem = 0;
+    ItemModMenu_pMe->HandleMouseoverTileAlt(0x0f, 0);
+    static_cast<ItemModMenu*>(ItemModMenu_pMe)->pTiles[8]->UpdateTrait(0xfa9);
+    static_cast<ItemModMenu*>(ItemModMenu_pMe)->pTiles[8]->Tile_Set_2(0xfa3, 0);
 }
 }  // namespace fnv_007846a0
 
@@ -565,7 +568,7 @@ class TileValueList
     Tile** FUN_007b5370(unsigned int);
 };
 BSAudio* BSAudio_QInstance();
-struct FUN_004f2770_Class
+struct Actor_View18 // src: XBOX_RETAIL_PDB 0x8264c298 (old: FUN_004f2770_Class)
 {
     virtual void v000();
     virtual void v001();
@@ -812,8 +815,8 @@ struct FUN_004f2770_Class
     virtual void UpdateRepairMenu();
     void Actor_QueueEquipObject(unsigned int, ContNode*, TESForm*, bool, bool, bool);
 };
-extern FUN_004f2770_Class* _g_thePlayer;
-extern ItemEntry* DAT_011d9f58;
+extern Actor_View18* _g_thePlayer;
+extern ItemEntry* ItemModMenu_pBrokenItem; // src: XBOX_RETAIL_PDB 0x83072b44 (old: DAT_011d9f58)
 class ItemModListW
 {
   public:
@@ -836,7 +839,7 @@ void Interface_SetInventoryMenuVisible(int, int, int);
 void ItemModMenu::HandleSelection(int aiID, Tile* apTarget)
 {
     using namespace fnv_007838a0;
-    using fnv_007838a0::DAT_011d9f58;
+    using fnv_007838a0::ItemModMenu_pBrokenItem;
     using fnv_007838a0::_g_thePlayer;
     using fnv_007838a0::ItemModMenu_InitItemModMenu;
     using fnv_007838a0::BSAudio_QInstance;
@@ -851,7 +854,7 @@ void ItemModMenu::HandleSelection(int aiID, Tile* apTarget)
         }
         else
         {
-            if (((ItemModListW*)&lbItemModList)->FUN_007a1910() != DAT_011d9f58)
+            if (((ItemModListW*)&lbItemModList)->FUN_007a1910() != ItemModMenu_pBrokenItem)
             {
                 ItemEntry* pEntry = ((ItemModListW*)&lbItemModList)->FUN_007a1910();
                 TESForm* pForm =
@@ -862,7 +865,7 @@ void ItemModMenu::HandleSelection(int aiID, Tile* apTarget)
                                                    true, false, false, false, false, false, true, false);
                     BSAudio_QInstance()->GetSoundHandleByEditorID("UIItemGunsSmallUp ", 0x121).Play(false);
                     ((ItemModListW*)&lbItemModList)->ListBox_ItemChange_RemoveItem(((ItemModListW*)&lbItemModList)->v1());
-                    ItemModMenu_InitItemModMenu(DAT_011d9f58, 0);
+                    ItemModMenu_InitItemModMenu(ItemModMenu_pBrokenItem, 0);
                     if (pEntry->ItemChange_GetWorn(false))
                     {
                         _g_thePlayer->UpdateRepairMenu();
@@ -874,13 +877,13 @@ void ItemModMenu::HandleSelection(int aiID, Tile* apTarget)
         break;
     case 12:
         InterfaceManager_PlayMenuSound(0x24);
-        if (DAT_011d9f40 == 1)
+        if (ItemModMenu_bIsEquipped == 1)
         {
             _g_thePlayer->Actor_QueueEquipObject(
-                ((TESObjectREFR_GetFlags_Helper*)DAT_011d9f58)->CallGetFlags(), fnv_007838a0::FUN_00726070((ContNode*)DAT_011d9f58),
-                *(TESForm**)&((B006815c0*)(const char*)*DAT_011d9f58)->B006815c0::B006815c0(), true, false, true);
-            DAT_011d9f58->ItemChange_RemoveIsModding();
-            DAT_011d9f40 = 0;
+                ((TESObjectREFR_GetFlags_Helper*)ItemModMenu_pBrokenItem)->CallGetFlags(), fnv_007838a0::FUN_00726070((ContNode*)ItemModMenu_pBrokenItem),
+                *(TESForm**)&((B006815c0*)(const char*)*ItemModMenu_pBrokenItem)->B006815c0::B006815c0(), true, false, true);
+            ItemModMenu_pBrokenItem->ItemChange_RemoveIsModding();
+            ItemModMenu_bIsEquipped = 0;
         }
         Interface_SetInventoryMenuVisible(1, 0, 0);
         break;
@@ -904,7 +907,7 @@ struct Entry78
 };
 struct Form78
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
     float TESObjectARMO_GetArmorRating();
 };
 struct Name78
@@ -916,7 +919,7 @@ struct Player78
     void QueueUnEquipObject(Form78*, int, void*, int, int, int);
 };
 extern Player78* _g_thePlayer;
-extern Entry78* g_011d9f58;
+extern Entry78* g_ItemModMenu_pBrokenItem; // src: XBOX_RETAIL_PDB 0x83072b44 (old: g_011d9f58)
 struct Box78
 {
     virtual void v0();
@@ -932,16 +935,16 @@ struct Box78
 };
 struct Setting78
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern Setting78 g_011d2c7c, g_011d20c4;
-float GetWeaponDamage(Form78*, float, Entry78*, int);
-float FUN_004bd510(float, float);
-float FUN_00646360(int, float);
+extern Setting78 sInventoryDamage_View, sInventoryDamageResistance_View; // src: XBOX_RETAIL_PDB 0x8301a97c (old: g_011d2c7c)
+float CombatFormulas_CalcWeaponDamageForDisplay(Form78*, float, Entry78*, int);
+float BSRoundToNearest(float, float);
+float CombatFormulas_CalcArmorRating(int, float);
 float FUN_00476b20(float);
 void ItemModMenu_Update();
-void UpdateTileFromObject(void*, void*);
-void CompareItemVisibility(void*, void*);
+void ItemModMenu_InitFunc(void*, void*);
+void ItemModMenu_SortFunc(void*, void*);
 bool InterfaceManager_Has360Controller();
 struct Input78
 {
@@ -1270,49 +1273,49 @@ void Interface_SetItemModMenuVisible(int, int, int);
 void ItemModMenu_InitItemModMenu(Entry78* apBrokenItem, bool bCheckEquip)
 {
     if (bCheckEquip)
-        DAT_011d9f40 = 0;
-    if (DAT_011d9f54)
+        ItemModMenu_bIsEquipped = 0;
+    if (ItemModMenu_pMe)
     {
         if (apBrokenItem)
-            g_011d9f58 = apBrokenItem;
-        if (g_011d9f58 && bCheckEquip && g_011d9f58->ItemChange_GetWorn(false))
+            g_ItemModMenu_pBrokenItem = apBrokenItem;
+        if (g_ItemModMenu_pBrokenItem && bCheckEquip && g_ItemModMenu_pBrokenItem->ItemChange_GetWorn(false))
         {
-            g_011d9f58->ItemChange_SetIsModding();
-            _g_thePlayer->QueueUnEquipObject(g_011d9f58->FUN_0044ddc0(), g_011d9f58->FUN_00726070(),
-                                       *g_011d9f58->Modelloader_GetReferencedThis()->FUN_006815c0(), 0, 0, 1);
-            DAT_011d9f40 = 1;
+            g_ItemModMenu_pBrokenItem->ItemChange_SetIsModding();
+            _g_thePlayer->QueueUnEquipObject(g_ItemModMenu_pBrokenItem->FUN_0044ddc0(), g_ItemModMenu_pBrokenItem->FUN_00726070(),
+                                       *g_ItemModMenu_pBrokenItem->Modelloader_GetReferencedThis()->FUN_006815c0(), 0, 0, 1);
+            ItemModMenu_bIsEquipped = 1;
         }
-        float condition = g_011d9f58->ItemChange_GetItemHealth(1) / 100.0;
-        ((ItemModMenu*)DAT_011d9f54)->pTiles[4]->Set(0x1004, condition, true);
-        ((ItemModMenu*)DAT_011d9f54)->pTiles[4]->Set(0xfa3, 1);
-        if (g_011d9f58->FUN_0044ddc0()->FUN_00401170() == 40)
+        float condition = g_ItemModMenu_pBrokenItem->ItemChange_GetItemHealth(1) / 100.0;
+        ((ItemModMenu*)ItemModMenu_pMe)->pTiles[4]->Set(0x1004, condition, true);
+        ((ItemModMenu*)ItemModMenu_pMe)->pTiles[4]->Set(0xfa3, 1);
+        if (g_ItemModMenu_pBrokenItem->FUN_0044ddc0()->TESForm_GetFormType() == 40)
         {
-            ((ItemModMenu*)DAT_011d9f54)->pTiles[5]->Set(DAT_011d9f3c, g_011d2c7c.FUN_00403df0(), true);
-            ((ItemModMenu*)DAT_011d9f54)
+            ((ItemModMenu*)ItemModMenu_pMe)->pTiles[5]->Set(ItemModMenu_iUT_Title, sInventoryDamage_View.Setting_String_2(), true);
+            ((ItemModMenu*)ItemModMenu_pMe)
                 ->pTiles[5]->Set(
-                    DAT_011d9f44,
-                    (int)FUN_004bd510(GetWeaponDamage(g_011d9f58->FUN_0044ddc0(), condition, apBrokenItem, 0), 1.0f));
-            ((ItemModMenu*)DAT_011d9f54)
-                ->pTiles[0]->Set(0xfc4, ((Name78*)((char*)g_011d9f58->FUN_0044ddc0() + 0x30))->TESModel_GetModel(), true);
+                    ItemModMenu_iUT_Value,
+                    (int)BSRoundToNearest(CombatFormulas_CalcWeaponDamageForDisplay(g_ItemModMenu_pBrokenItem->FUN_0044ddc0(), condition, apBrokenItem, 0), 1.0f));
+            ((ItemModMenu*)ItemModMenu_pMe)
+                ->pTiles[0]->Set(0xfc4, ((Name78*)((char*)g_ItemModMenu_pBrokenItem->FUN_0044ddc0() + 0x30))->TESModel_GetModel(), true);
         }
         else
         {
-            ((ItemModMenu*)DAT_011d9f54)->pTiles[5]->Set(DAT_011d9f3c, g_011d20c4.FUN_00403df0(), true);
-            ((ItemModMenu*)DAT_011d9f54)
-                ->pTiles[5]->Set(DAT_011d9f44, (int)FUN_00476b20(FUN_00646360(
-                                               (int)g_011d9f58->FUN_0044ddc0()->TESObjectARMO_GetArmorRating(), condition)));
+            ((ItemModMenu*)ItemModMenu_pMe)->pTiles[5]->Set(ItemModMenu_iUT_Title, sInventoryDamageResistance_View.Setting_String_2(), true);
+            ((ItemModMenu*)ItemModMenu_pMe)
+                ->pTiles[5]->Set(ItemModMenu_iUT_Value, (int)FUN_00476b20(CombatFormulas_CalcArmorRating(
+                                               (int)g_ItemModMenu_pBrokenItem->FUN_0044ddc0()->TESObjectARMO_GetArmorRating(), condition)));
         }
         if (apBrokenItem)
         {
-            (*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(DAT_011d9f54)->lbItemModList)).clear();
-            ((ItemModMenu*)DAT_011d9f54)->pTiles[3]->Set(0xfcc, g_011d9f58->GetIconFilename(0), true);
+            (*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(ItemModMenu_pMe)->lbItemModList)).clear();
+            ((ItemModMenu*)ItemModMenu_pMe)->pTiles[3]->Set(0xfcc, g_ItemModMenu_pBrokenItem->GetIconFilename(0), true);
             ItemModMenu_Update();
         }
-        (*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(DAT_011d9f54)->lbItemModList)).ListBox_ItemChange_Traverse(UpdateTileFromObject, 0, 0x7fffffff);
-        (*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(DAT_011d9f54)->lbItemModList)).sort(CompareItemVisibility);
+        (*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(ItemModMenu_pMe)->lbItemModList)).ListBox_ItemChange_Traverse(ItemModMenu_InitFunc, 0, 0x7fffffff);
+        (*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(ItemModMenu_pMe)->lbItemModList)).sort(ItemModMenu_SortFunc);
         if (apBrokenItem && InterfaceManager_Has360Controller())
-            ((Manager78*)InterfaceManager_GetSingleton())->InterfaceManager_SetCurrentFocusTarget((*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(DAT_011d9f54)->lbItemModList)).selected(1, 0, 0xfc3, 1));
-        ((ItemModMenu*)DAT_011d9f54)->HandleMouseover(15, reinterpret_cast<Tile*>((*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(DAT_011d9f54)->lbItemModList)).count()));
+            ((Manager78*)InterfaceManager_GetSingleton())->InterfaceManager_SetCurrentFocusTarget((*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(ItemModMenu_pMe)->lbItemModList)).selected(1, 0, 0xfc3, 1));
+        ((ItemModMenu*)ItemModMenu_pMe)->HandleMouseover(15, reinterpret_cast<Tile*>((*reinterpret_cast<Box78*>(&static_cast<ItemModMenu*>(ItemModMenu_pMe)->lbItemModList)).count()));
         if (apBrokenItem)
         {
             Interface_SetItemModMenuVisible(1, 0, 0);
@@ -1461,40 +1464,40 @@ int Compare(const char*, const char*);
 // pdb locals: pimodOne, pinventory, pweap, pnewItemGroup, pimodTwo, cSlots, pimodThree, pnewItem, pnewTile, pcurrItemObj, iitemCt, pcurrExtraObj
 void __cdecl ItemModMenu_Update()
 {
-    if (!DAT_011d9f58)
+    if (!ItemModMenu_pBrokenItem)
         return;
-    ModEntry* base3 = DAT_011d9f58->FUN_0044ddc0();
+    ModEntry* base3 = ItemModMenu_pBrokenItem->FUN_0044ddc0();
     ModEntry* mod4 = 0;
     ModEntry* kMod2_2 = 0;
     ModEntry* mod5 = 0;
-    char aFlags = DAT_011d9f58->ItemChange_GetModSlots();
+    char aFlags = ItemModMenu_pBrokenItem->ItemChange_GetModSlots();
     if (aFlags)
     {
         Tile* row = 0;
         Entry* entry = 0;
         if (aFlags & 1)
         {
-            mod4 = base3->FUN_004bd570(1);
+            mod4 = base3->TESObjectWEAP_GetModItem(1);
             entry = new Entry(mod4, 1);
-            row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
+            row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
             row->Set(DAT_011d9f4c, 1);
             reinterpret_cast<Tile*>(reinterpret_cast<TileWorkList*>(&row->xChildren)->At(
                 reinterpret_cast<TileWorkList*>(&row->xChildren)->First()))->Set(4003, 1);
         }
         if (aFlags & 2)
         {
-            kMod2_2 = base3->FUN_004bd570(2);
+            kMod2_2 = base3->TESObjectWEAP_GetModItem(2);
             entry = new Entry(kMod2_2, 1);
-            row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
+            row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
             row->Set(DAT_011d9f4c, 1);
             reinterpret_cast<Tile*>(reinterpret_cast<TileWorkList*>(&row->xChildren)->At(
                 reinterpret_cast<TileWorkList*>(&row->xChildren)->First()))->Set(4003, 1);
         }
         if (aFlags & 4)
         {
-            mod5 = base3->FUN_004bd570(4);
+            mod5 = base3->TESObjectWEAP_GetModItem(4);
             entry = new Entry(mod5, 1);
-            row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
+            row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
             row->Set(DAT_011d9f4c, 1);
             reinterpret_cast<Tile*>(reinterpret_cast<TileWorkList*>(&row->xChildren)->At(
                 reinterpret_cast<TileWorkList*>(&row->xChildren)->First()))->Set(4003, 1);
@@ -1502,7 +1505,7 @@ void __cdecl ItemModMenu_Update()
     }
     EntryNode listVal;
     Inventory* inv3 = Inventory::Get(gPlayer);
-    inv3->Collect(DAT_011d9f58->FUN_0044ddc0(), &listVal);
+    inv3->Collect(ItemModMenu_pBrokenItem->FUN_0044ddc0(), &listVal);
     for (EntryNode* node6 = &listVal; node6 && node6->Value(); node6 = node6->Next())
     {
         Tile* row = 0;
@@ -1514,7 +1517,7 @@ void __cdecl ItemModMenu_Update()
             {
                 if (entry->Object() != mod4 && entry->Object() != kMod2_2 && entry->Object() != mod5)
                 {
-                    row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
+                    row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
                     row->Set(DAT_011d9f4c, 1);
                 }
             }
@@ -1526,17 +1529,17 @@ void __cdecl ItemModMenu_Update()
                 {
                     entry->ExtraList()->Add(extra6->Value());
                 }
-                row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
+                row = (*reinterpret_cast<Rows*>(&reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->lbItemModList)).Add(entry, entry->Name(), 0, 0);
                 row->Set(DAT_011d9f4c, 1);
             }
         }
     }
     if (Compare(localeSetting.String(), "ENGLISH"))
     {
-        reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->FUN_00726070()->GetNamedChild("IMM_Headline_Title")->Set(4036, labelSetting.String(), true);
-        reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->pTiles[4]->Set(DAT_011d9f3c, otherSetting.String(), true);
-        reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->pTiles[9]->Set(DAT_011d9f3c, otherSetting.String(), true);
-        reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->pTiles[11]->Set(4036, thirdSetting.String(), true);
-        reinterpret_cast<ItemModMenu*>(_DAT_011d9f54)->pTiles[12]->Set(4036, fourthSetting.String(), true);
+        reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->FUN_00726070()->GetNamedChild("IMM_Headline_Title")->Set(4036, labelSetting.String(), true);
+        reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->pTiles[4]->Set(ItemModMenu_iUT_Title, otherSetting.String(), true);
+        reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->pTiles[9]->Set(ItemModMenu_iUT_Title, otherSetting.String(), true);
+        reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->pTiles[11]->Set(4036, thirdSetting.String(), true);
+        reinterpret_cast<ItemModMenu*>(ItemModMenu_pMe_View)->pTiles[12]->Set(4036, fourthSetting.String(), true);
     }
 }

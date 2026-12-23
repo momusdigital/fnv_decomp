@@ -22,10 +22,10 @@ class NiStencilProperty : public NiProperty
     void* DestroyAndFree(unsigned int flags);
     void Destroy();
     void DestroyBase();
-    bool IsEqual_00a6f070(NiObject* object);
-    void LoadBinary_00a6f500(NiStream& kStream);
-    void SaveBinary_00a6f740(NiStream* kStream);
-    void GetViewerStrings_00a6f7d0(StrArr* pcStrings);
+    bool NiStencilProperty_IsEqual(NiObject* object);
+    void NiStencilProperty_LoadBinary(NiStream& kStream);
+    void NiStencilProperty_SaveBinary(NiStream* kStream);
+    void NiStencilProperty_GetViewerStrings(StrArr* pcStrings);
 
     union
     {

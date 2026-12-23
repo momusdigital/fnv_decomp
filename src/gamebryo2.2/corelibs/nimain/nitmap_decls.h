@@ -1,10 +1,10 @@
 class BGSReconstructCellSubBlocksMap;
-class GlobalObject_004ee810
+class BSSimpleList_View2 // src: XBOX_DEBUG_PDB 0x826333a8 (old: GlobalObject_004ee810)
 {
   public:
     void BSSimpleList_NiPointer_bhkAction_RemoveAll();
 };
-extern GlobalObject_004ee810 g_011d6a30;
+extern BSSimpleList_View2 BSTempEffect_iNumDecals; // src: XBOX_RETAIL_PDB 0x8306e900 (old: g_011d6a30)
 extern unsigned int DAT_011d6a20;
 // 0x0048eff0 forwards a loader request to 0x00445370 with its flag set.
 // That callee uses fields through +0x2c; this is not a NiTMap operation.
@@ -12,6 +12,6 @@ extern unsigned int DAT_011d6a20;
 class ModelLoader
 {
   public:
-    void ReleaseKFFile_0048eff0(unsigned int key);
+    void ReleaseKFFile(unsigned int key);
     void ModelLoader_ReleaseKF(unsigned int apKFFileName, bool abDeleteIfUnreferenced);
 };

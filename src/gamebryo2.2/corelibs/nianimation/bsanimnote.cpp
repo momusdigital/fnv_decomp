@@ -9,13 +9,13 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp
 
-extern "C" void* g_011f3f00;
+extern "C" void* BSAnimNotes_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105518 (old: g_011f3f00)
 
 // @fnv 0x00a44920
 // src: COMMUNITY 0x00a44920
 void* __cdecl BSAnimNotes_GetRTTI()
 {
-    return &g_011f3f00;
+    return &BSAnimNotes_ms_RTTI;
 }
 
 struct TimedTextEntry
@@ -32,10 +32,10 @@ bool __thiscall BSAnimNote::vf35(const TimedTextEntry* apTextKey)
     return true;
 }
 
-extern int DAT_01097dd4;
+extern int BSAnimNotes_vftable; // src: EXE 0x01097dd4 (old: DAT_01097dd4)
 inline void* operator new(unsigned int, void* storage) { return storage; }
 
-// Allocates a 0x10-byte BSFadeNode, calls Init on it, sets its vtable to DAT_01097dd4, and returns the pointer or 0.
+// Allocates a 0x10-byte BSFadeNode, calls Init on it, sets its vtable to BSAnimNotes_vftable, and returns the pointer or 0.
 // @fnv 0x00a44940
 // src: EXE 0x00a44940
 // pdb: BSAnimNotes::CreateObject | BSAnimNote.obj | retail, upstream name already matches, high
@@ -46,7 +46,7 @@ void* __cdecl BSAnimNotes_CreateObject()
     if (p)
     {
         ::new (p) NiObject;
-        *(void**)(p) = &DAT_01097dd4;
+        *(void**)(p) = &BSAnimNotes_vftable;
         return p;
     }
     return 0;
@@ -56,10 +56,11 @@ bool __stdcall IsSameAs(NiObject*);
 
 // Returns true if apObject passes IsSameAs and its eType and fTime equal this object's eType and fTime.
 // @fnv 0x00a44880
+// src: XBOX_RETAIL_PDB 0x82bae130
 // pdb: BSAnimNote::IsEqual | BSAnimNote.obj | retail, object-file run extension, low
 // pdb params: apObject
 // pdb locals: bres, pkDest
-bool __fastcall AnimNoteMatches(BSAnimNote* self, void*, NiObject* apObject)
+bool __fastcall BSAnimNote_IsEqual(BSAnimNote* self, void*, NiObject* apObject)
 {
     if (IsSameAs(apObject))
     {
@@ -96,7 +97,7 @@ extern MemoryManager g_memoryManager;
 // pdb locals: ui
 void BSAnimNotes::BSAnimNotes_dtor()
 {
-    *(void**)this = (void*)&DAT_01097dd4;
+    *(void**)this = (void*)&BSAnimNotes_vftable;
     for (unsigned int i = 0; i < usNumNotes; ++i)
     {
         NiRefObject* p = NoteA[i];
@@ -148,10 +149,11 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 
 // Links the base object from the stream, then fills self->m_ppNotes with objects from the stream and increments each one's ref count.
 // @fnv 0x00a449c0
+// src: XBOX_RETAIL_PDB 0x82bae340
 // pdb: BSAnimNotes::LinkObject | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: i
-void __fastcall LinkAnimNotes(BSAnimNotes* self, void*, NiStream& kStream)
+void __fastcall BSAnimNotes_LinkObject(BSAnimNotes* self, void*, NiStream& kStream)
 {
     self->NiObject::LinkObject(kStream);
     for (int i = 0; i < self->usNumNotes; i++)
@@ -185,10 +187,11 @@ template <class T> inline void A4AF0LoadBinary(NiBinaryStream& kStream, T& rValu
 }
 
 // @fnv 0x00a44af0
+// src: XBOX_RETAIL_PDB 0x82bae540
 // pdb: BSAnimNotes::LoadBinary | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: i
-void __fastcall LoadAnimNotes(BSAnimNotes* self, void*, NiStream& kStream)
+void __fastcall BSAnimNotes_LoadBinary(BSAnimNotes* self, void*, NiStream& kStream)
 {
     self->NiObject::LoadBinary(kStream);
 
@@ -202,10 +205,10 @@ void __fastcall LoadAnimNotes(BSAnimNotes* self, void*, NiStream& kStream)
 
 // GetViewerStrings for an animation note: base strings, the time, and the note type.
 
-class C4BF0StringArray
+class NiTArray_View14 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: C4BF0StringArray)
 {
   public:
-    virtual ~C4BF0StringArray();
+    virtual ~NiTArray_View14();
     void SetSize(unsigned int uiMaxSize);
     void SetAt(unsigned int uiIndex, char* const& pcElement);
 
@@ -236,7 +239,7 @@ char* __cdecl C4BF0GetViewerString(const char* pcPrefix, const char* pcValue);
 // pdb params: apStrings
 void BSAnimNote::GetViewerStrings(NiViewerStringsArray* apStrings)
 {
-    C4BF0StringArray* pkStrings = reinterpret_cast<C4BF0StringArray*>(apStrings);
+    NiTArray_View14* pkStrings = reinterpret_cast<NiTArray_View14*>(apStrings);
     BaseGetViewerStrings(apStrings);
     pkStrings->Add(C4BF0GetViewerString("Time", fTime));
     switch (*(int*)eType)
@@ -280,9 +283,10 @@ template <class T> inline void WriteBinaryValue(NiStream& kStream, const T& valu
 
 // Calls the base routine, then writes the note type and time to the output stream.
 // @fnv 0x00a44a90
+// src: XBOX_RETAIL_PDB 0x82bae4b0
 // pdb: BSAnimNote::SaveBinary | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
-void __fastcall LinkAnimNote(BSAnimNote* self, void*, NiStream& kStream)
+void __fastcall BSAnimNote_SaveBinary(BSAnimNote* self, void*, NiStream& kStream)
 {
     self->NiObject::LinkObject(kStream);
     WriteBinaryValue(kStream, *(int*)self->eType);
@@ -297,10 +301,11 @@ template <class T> inline void B80SaveBinary(NiBinaryStream& kStream, const T& r
 
 // Saves the B80Notes object by calling the base B80Object save, writing self->m_usNumAnimNotes, and saving each NiObject link ID in self->m_ppNotes.
 // @fnv 0x00a44b80
+// src: XBOX_RETAIL_PDB 0x82bae5e8
 // pdb: BSAnimNotes::SaveBinary | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: ui
-void __fastcall SaveAnimNotes(BSAnimNotes* self, void*, NiStream& kStream)
+void __fastcall BSAnimNotes_SaveBinary(BSAnimNotes* self, void*, NiStream& kStream)
 {
     self->NiObject::LinkObject(kStream);
     B80SaveBinary(*kStream.m_pkOstr, self->usNumNotes);
@@ -316,9 +321,10 @@ template <class T> inline void StreamLoadBinary(NiBinaryStream& bs, T& val)
 
 // Reads a group from the load stream, then binary-reads two unsigned int fields (unk08, unk0C) into the object.
 // @fnv 0x00a44a30
+// src: XBOX_RETAIL_PDB 0x82bae420
 // pdb: BSAnimNote::LoadBinary | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
-void __fastcall LoadAnimNote(BSAnimNote* self, void*, NiStream* apLoadStream)
+void __fastcall BSAnimNote_LoadBinary(BSAnimNote* self, void*, NiStream* apLoadStream)
 {
     self->NiObject::LoadBinary(*apLoadStream);
     StreamLoadBinary(*apLoadStream->m_pkIstr, *(unsigned int*)self->eType);

@@ -29,7 +29,7 @@ struct Obj18
 struct NodeX
 {
     unsigned NiNode_GetChildCount();
-    Obj18* FUN_0043b4a0(unsigned i);
+    Obj18* NiNode_GetAt(unsigned i);
 };
 struct RootX
 {
@@ -83,18 +83,18 @@ void BGSTerrainChunkLoadTask::Run()
         {
             reinterpret_cast<PN&>(unk54).FUN_0066b0d0(kStreamVal.NiStream_GetObjectAt(0));
             reinterpret_cast<PV&>(unk48).FUN_0066b0d0(
-                reinterpret_cast<PN&>(unk54).Modelloader_GetReferencedThis()->FUN_0043b4a0(0));
+                reinterpret_cast<PN&>(unk54).Modelloader_GetReferencedThis()->NiNode_GetAt(0));
             if (reinterpret_cast<PN&>(unk54).Modelloader_GetReferencedThis()->NiNode_GetChildCount() > 1 && *g_kTerrainChunkSetting.Bool())
             {
                 reinterpret_cast<PQ&>(unk4c).FUN_0066b0d0(
-                    reinterpret_cast<PN&>(unk54).Modelloader_GetReferencedThis()->FUN_0043b4a0(1)->F18());
+                    reinterpret_cast<PN&>(unk54).Modelloader_GetReferencedThis()->NiNode_GetAt(1)->F18());
                 if (reinterpret_cast<PQ&>(unk4c).Modelloader_GetReferencedThis()->F28() &&
                     reinterpret_cast<PQ&>(unk4c).Modelloader_GetReferencedThis()->F28()->GetFlagOrValue() == 3)
                     reinterpret_cast<PQ&>(unk4c).FUN_0066b0d0(0);
             }
             if (reinterpret_cast<PN&>(unk54).Modelloader_GetReferencedThis()->NiNode_GetChildCount() > 2 && *g_kTerrainChunkSetting.Bool())
                 reinterpret_cast<PV&>(unk50).FUN_0066b0d0(
-                    reinterpret_cast<PN&>(unk54).Modelloader_GetReferencedThis()->FUN_0043b4a0(2)->F18());
+                    reinterpret_cast<PN&>(unk54).Modelloader_GetReferencedThis()->NiNode_GetAt(2)->F18());
         }
         else
         {

@@ -15,11 +15,11 @@ struct EqBase
     bool NiSequenceStreamHelper_IsEqual(NiObject*);
 };
 // @fnv 0x00a6f070
-// src: GAMEBRYO_LIB 0x00a6f070
+// src: XBOX_RETAIL_PDB 0x82c01340 (was GAMEBRYO_LIB)
 // pdb: NiStencilProperty::IsEqual | NiStencilProperty.obj | retail, vtable slot, high
 // pdb params: pkObject
 // pdb locals: pkStencil
-bool NiStencilProperty::IsEqual_00a6f070(NiObject* pkObject)
+bool NiStencilProperty::NiStencilProperty_IsEqual(NiObject* pkObject)
 {
     NiStencilProperty* pkStencil = (NiStencilProperty*)pkObject;
     if (((EqBase*)this)->NiSequenceStreamHelper_IsEqual(pkObject) &&
@@ -35,11 +35,11 @@ char* __cdecl NiSprintf(char* dst, unsigned int size, const char* fmt, ...);
 void* __cdecl NiMalloc(unsigned int size);
 
 // @fnv 0x00a6f2d0
-// src: XBOX_PDB 0x00a6f2d0
+// src: XBOX_RETAIL_PDB 0x82c01590 (was XBOX_PDB)
 // pdb: NiStencilProperty::GetViewerString | NiStencilProperty.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eFunc
 // pdb locals: pcString, uiLen
-char* NiStencilProperty_GetViewerString_00a6f2d0(const char* pcPrefix, int eMode)
+char* NiStencilProperty_GetViewerString_3(const char* pcPrefix, int eMode)
 {
     unsigned int length = strlen(pcPrefix) + 0x16;
     char* result = (char*)NiMalloc(length);
@@ -64,7 +64,7 @@ char* NiStencilProperty_GetViewerString_00a6f2d0(const char* pcPrefix, int eMode
     return result;
 }
 
-extern void* DAT_0101e07c;
+extern void* NiStencilProperty_vftable; // src: EXE 0x0101e07c (old: DAT_0101e07c)
 
 
 // @fnv 0x00a6f410
@@ -78,7 +78,7 @@ void* __cdecl NiStencilProperty_CreateObject()
     {
         ::new (p) NiProperty;
         p->mode = 0x4180;
-        *(void**)p = &DAT_0101e07c;
+        *(void**)p = &NiStencilProperty_vftable;
         p->flags = 0;
         p->mask = 0xffffffff;
         return p;
@@ -105,11 +105,11 @@ void NiStencilProperty__SDMShutdown()
 char* __cdecl NiSprintf(char* dst, unsigned int size, const char* fmt, ...);
 void* __cdecl NiMalloc(unsigned int size);
 // @fnv 0x00a6f1e0
-// src: XBOX_PDB 0x00a6f1e0
+// src: XBOX_RETAIL_PDB 0x82c014b8 (was XBOX_PDB)
 // pdb: NiStencilProperty::GetViewerString | NiStencilProperty.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eFunc
 // pdb locals: pcString, uiLen
-char* NiStencilProperty_GetViewerString_00a6f1e0(const char* pcPrefix, int eAct)
+char* NiStencilProperty_GetViewerString_2(const char* pcPrefix, int eAct)
 {
     unsigned int size = strlen(pcPrefix) + 22;
     char* result = (char*)NiMalloc(size);
@@ -152,7 +152,7 @@ NiObject* NiStencilProperty::MakeClone(CloningProcess& kCloning)
         if (pkObject)
         {
             ::new (pkObject) NiProperty;
-            *(void**)((char*)pkObject + 0x00) = &DAT_0101e07c;
+            *(void**)((char*)pkObject + 0x00) = &NiStencilProperty_vftable;
             pkObject->flags = 0;
             pkObject->mask = 0xffffffff;
             pkObject->mode = 0x4180;
@@ -237,10 +237,10 @@ struct Base
     void NiSequenceStreamHelper_SaveBinary(Stream*);
 };
 // @fnv 0x00a6f740
-// src: XBOX_PDB 0x00a6f740
+// src: XBOX_RETAIL_PDB 0x82c01b18 (was XBOX_PDB)
 // pdb: NiStencilProperty::SaveBinary | NiStencilProperty.obj | retail, vtable slot, high
 // pdb params: kStream
-void NiStencilProperty::SaveBinary_00a6f740(NiStream* kStream)
+void NiStencilProperty::NiStencilProperty_SaveBinary(NiStream* kStream)
 {
     Stream* stream = reinterpret_cast<Stream*>(kStream);
     ((Base*)this)->NiSequenceStreamHelper_SaveBinary(stream);
@@ -266,37 +266,37 @@ struct FUN_00a62a40_this
 {
     void AppendString(StrArr*);
 };
-extern char* DAT_011f4a0c;
+extern char* NiStencilProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106078 (old: DAT_011f4a0c)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 char* __cdecl NiGetViewerString(const char*, bool);
-char* __cdecl NiGetViewerString_00a7d510(const char*, unsigned int);
+char* __cdecl NiGetViewerString_8(const char*, unsigned int);
 char* __cdecl NiStencilProperty_GetViewerString(const char*, int);
-char* __cdecl NiStencilProperty_GetViewerString_00a6f1e0(const char*, int);
-char* __cdecl NiStencilProperty_GetViewerString_00a6f2d0(const char*, int);
+char* __cdecl NiStencilProperty_GetViewerString_2(const char*, int);
+char* __cdecl NiStencilProperty_GetViewerString_3(const char*, int);
 // @fnv 0x00a6f7d0
-// src: XBOX_PDB 0x00a6f7d0
+// src: XBOX_RETAIL_PDB 0x82c01be0 (was XBOX_PDB)
 // pdb: NiStencilProperty::GetViewerStrings | NiStencilProperty.obj | retail, string-set bridge, high
 // pdb params: pcStrings
-void NiStencilProperty::GetViewerStrings_00a6f7d0(StrArr* pcStrings)
+void NiStencilProperty::NiStencilProperty_GetViewerStrings(StrArr* pcStrings)
 {
     ((FUN_00a62a40_this*)this)->AppendString(pcStrings);
-    pcStrings->Append(NiViewerStrings_NiGetViewerString_Title(DAT_011f4a0c));
+    pcStrings->Append(NiViewerStrings_NiGetViewerString_Title(NiStencilProperty_ms_RTTI));
     bool enabled = (mode & 1) != 0;
     pcStrings->Append(NiGetViewerString("Enabled", enabled));
     unsigned int ref = reference;
-    pcStrings->Append(NiGetViewerString_00a7d510("m_uiRef", ref));
+    pcStrings->Append(NiGetViewerString_8("m_uiRef", ref));
     unsigned int m = mask;
-    pcStrings->Append(NiGetViewerString_00a7d510("m_uiMask", m));
+    pcStrings->Append(NiGetViewerString_8("m_uiMask", m));
     int testFunc = mode >> 12;
     pcStrings->Append(NiStencilProperty_GetViewerString("Test Funtion", testFunc));
     int failAction = (mode >> 1) & 7;
-    pcStrings->Append(NiStencilProperty_GetViewerString_00a6f1e0("Test Fail Action", failAction));
+    pcStrings->Append(NiStencilProperty_GetViewerString_2("Test Fail Action", failAction));
     int depthFailAction = (mode >> 4) & 7;
-    pcStrings->Append(NiStencilProperty_GetViewerString_00a6f1e0("Depth Fail Action", depthFailAction));
+    pcStrings->Append(NiStencilProperty_GetViewerString_2("Depth Fail Action", depthFailAction));
     int passAction = (mode >> 7) & 7;
-    pcStrings->Append(NiStencilProperty_GetViewerString_00a6f1e0("Test Pass Action", passAction));
+    pcStrings->Append(NiStencilProperty_GetViewerString_2("Test Pass Action", passAction));
     int drawMode = (mode >> 10) & 3;
-    pcStrings->Append(NiStencilProperty_GetViewerString_00a6f2d0("Draw Mode", drawMode));
+    pcStrings->Append(NiStencilProperty_GetViewerString_3("Draw Mode", drawMode));
 }
 
 // pdb: structure Reader, size 0x3c (here 0xc), 6 members
@@ -486,17 +486,17 @@ enum Draw
 };
 struct StencilLoadBase
 {
-    void FUN_00a5d7f0(Input&);
+    void NiProperty_LoadBinary(Input&);
 };
 // @fnv 0x00a6f500
-// src: XBOX_PDB 0x00a6f500
+// src: XBOX_RETAIL_PDB 0x82c018b8 (was XBOX_PDB)
 // pdb: NiStencilProperty::LoadBinary | NiStencilProperty.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: bEnable, eAct, eTest, eDrawMode
-void NiStencilProperty::LoadBinary_00a6f500(NiStream& kStream)
+void NiStencilProperty::NiStencilProperty_LoadBinary(NiStream& kStream)
 {
     Input& stream = reinterpret_cast<Input&>(kStream);
-    ((StencilLoadBase*)this)->FUN_00a5d7f0(stream);
+    ((StencilLoadBase*)this)->NiProperty_LoadBinary(stream);
     if (stream.version < 0x14010002)
     {
         bool enabled;
@@ -551,7 +551,7 @@ void NiStencilProperty__SDMInit()
     if (obj != 0)
     {
         ::new (obj) NiProperty;
-        *(void**)obj = &DAT_0101e07c;
+        *(void**)obj = &NiStencilProperty_vftable;
         obj->m_1c = 0;
         obj->m_20 = -1;
         obj->mode = 0x4180;

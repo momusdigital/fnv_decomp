@@ -80,7 +80,7 @@ FNV_STATIC_ASSERT(offsetof(BGSEntryPointPerkEntry, m_pConditions) == 0x10);
 class EB900Entry;
 struct PerkOperations
 {
-    void ClearConditions();
+    void BGSPerk_ClearData();
     void Save();
     void CopyFrom(int apCopy);
     void CopyFormComponents(int source);
@@ -90,7 +90,7 @@ struct PerkOperations
     EB900Entry* FindEntryByLevel(unsigned char level);
 };
 
-BGSPerkEntry* CreatePerkEntry(unsigned char type);
+BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(unsigned char type);
 
 void* __cdecl operator new[](unsigned int);
 void __cdecl operator delete[](void*);
@@ -267,7 +267,7 @@ bool BGSPerk::LoadForm(TESFile* apFile)
             if (prkeRecord.size != 3)
                 return false;
             apFile->GetChunkData(&prkeRecord.data, prkeRecord.size);
-            prkeRecord.entry = CreatePerkEntry(prkeRecord.data.type);
+            prkeRecord.entry = BGSPerkEntry_CreatePerkEntryOfType(prkeRecord.data.type);
             if (!prkeRecord.entry)
                 return false;
             prkeRecord.entry->LoadFromSaveData(&prkeRecord.data);
@@ -658,9 +658,10 @@ void* __fastcall PlayerCharacter_GetTeammates(void* this_ptr)
 
 // Allocates and returns a new perk entry object matching the given perk entry type, or null for unknown types.
 // @fnv 0x005e96e0
+// src: XBOX_RETAIL_PDB 0x82400620
 // pdb: BGSPerkEntry::CreatePerkEntryOfType | BGSPerk.obj | debug, object-file run extension, low
 // pdb params: aePerkEntryType
-BGSPerkEntry* CreatePerkEntry(int aePerkEntryType)
+BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(int aePerkEntryType)
 {
     switch (aePerkEntryType)
     {
@@ -925,12 +926,12 @@ void BGSAbilityPerkEntry::RemoveEntryPointEffect(Actor* apActor, bool bAlt)
     }
 }
 
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M();
 };
 
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void M();
 };
@@ -943,9 +944,9 @@ void AppendChunk(unsigned int, void*, int);
 // pdb locals: plist, pentry
 void PerkOperations::Save()
 {
-    ((FUN_004855a0*)this)->M();
-    ((TESFullName*)((char*)this + 0x18))->Save_00487010();
-    ((TESDescription*)((char*)this + 0x24))->Save_00482cb0();
+    ((TESForm_View70*)this)->M();
+    ((TESFullName*)((char*)this + 0x18))->TESFullName_Save();
+    ((TESDescription*)((char*)this + 0x24))->TESDescription_Save();
     ((TESTexture*)((char*)this + 0x2c))->Save(0x4e4f4349);
     ((PerkEntryConditionSet*)((char*)this + 0x40))->Save();
     if (TESForm_QEndianSwapOnSave())
@@ -961,7 +962,7 @@ void PerkOperations::Save()
             pPerkEntry->Save();
         pCurrentElementNext = pCurrentElementNext->GetNext();
     }
-    ((FUN_00485680*)this)->M();
+    ((TESForm_View71*)this)->M();
 }
 
 // @fnv 0x005e9940
@@ -1018,15 +1019,15 @@ extern unsigned int _data_011c16bc;
 // pdb: BGSPerk::~BGSPerk | BGSPerk.obj | retail, upstream name already matches, high
 BGSPerk::~BGSPerk()
 {
-    reinterpret_cast<PerkOperations*>(this)->ClearConditions();
+    reinterpret_cast<PerkOperations*>(this)->BGSPerk_ClearData();
 }
 
-struct FUN_005a4910_Class
+struct PlayerCharacter_View74 // src: XBOX_DEBUG_PDB 0x8274eca0 (old: FUN_005a4910_Class)
 {
-    unsigned int GetFieldD68(void) const;
+    unsigned int PlayerCharacter_GetTeammateCount(void) const;
 };
 
-extern FUN_005a4910_Class* _g_thePlayer;
+extern PlayerCharacter_View74* _g_thePlayer;
 void* __fastcall PlayerCharacter_GetTeammates(void*);
 
 // @fnv 0x005eb6a0
@@ -1053,7 +1054,7 @@ void PerkOperations::UpdateEntries(void* data, unsigned char value1, unsigned ch
             }
             else
             {
-                int count = static_cast<int>(_g_thePlayer->GetFieldD68());
+                int count = static_cast<int>(_g_thePlayer->PlayerCharacter_GetTeammateCount());
 
                 if (count > 0)
                 {
@@ -1085,12 +1086,12 @@ void PerkOperations::UpdateEntries(void* data, unsigned char value1, unsigned ch
 }
 
 namespace perk_removal {
-struct FUN_005a4910_Class
+struct PlayerCharacter_View74 // src: XBOX_DEBUG_PDB 0x8274eca0 (old: FUN_005a4910_Class)
 {
-    unsigned int GetFieldD68() const;
+    unsigned int PlayerCharacter_GetTeammateCount() const;
 };
 
-extern FUN_005a4910_Class* _g_thePlayer;
+extern PlayerCharacter_View74* _g_thePlayer;
 void* __fastcall PlayerCharacter_GetTeammates(void*);
 
 struct PerkOperations
@@ -1118,7 +1119,7 @@ void PerkOperations::RemoveEntries(BGSPerk* perk, bool flag)
             }
             else
             {
-                int playerLevel = static_cast<int>(_g_thePlayer->GetFieldD68());
+                int playerLevel = static_cast<int>(_g_thePlayer->PlayerCharacter_GetTeammateCount());
 
                 if (playerLevel > 0)
                 {
@@ -1218,13 +1219,13 @@ extern const char DAT_011861dc[];
 void* __cdecl FUN_00ec43fb(int, unsigned int, const char*, const char*, unsigned int);
 void __cdecl FUN_00401460(void*, void*, unsigned int);
 
-struct FUN_005eb1b0_node
+struct NiPoint3_View31 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_005eb1b0_node)
 {
     void*& FUN_006815c0();
-    FUN_005eb1b0_node* FUN_00726070();
+    NiPoint3_View31* FUN_00726070();
     void FUN_00905820(void* const& item);
     void* m_item;
-    FUN_005eb1b0_node* m_pkNext;
+    NiPoint3_View31* m_pkNext;
 };
 
 // @fnv 0x005eb1b0
@@ -1234,7 +1235,7 @@ struct FUN_005eb1b0_node
 void PerkOperations::CopyFrom(int apCopy)
 {
     BGSPerk* _copy;
-    FUN_005eb1b0_node* node2;
+    NiPoint3_View31* node2;
     BGSPerkEntry* entry2;
     void* result;
 
@@ -1247,14 +1248,14 @@ void PerkOperations::CopyFrom(int apCopy)
     FUN_00401460(&reinterpret_cast<BGSPerk*>(this)->Data, &_copy->Data, 5);
     CopyFormComponents(apCopy);
     reinterpret_cast<PerkConditionCopier*>(&reinterpret_cast<BGSPerk*>(this)->m_kConditions)->Copy(&_copy->m_kConditions, 0);
-    node2 = reinterpret_cast<FUN_005eb1b0_node*>(&_copy->m_kEntryList);
+    node2 = reinterpret_cast<NiPoint3_View31*>(&_copy->m_kEntryList);
     while (node2 != 0)
     {
         entry2 = (BGSPerkEntry*)node2->FUN_006815c0();
         if (entry2 != 0)
         {
             result = entry2->Duplicate();
-            reinterpret_cast<FUN_005eb1b0_node*>(&reinterpret_cast<BGSPerk*>(this)->m_kEntryList)->FUN_00905820(result);
+            reinterpret_cast<NiPoint3_View31*>(&reinterpret_cast<BGSPerk*>(this)->m_kEntryList)->FUN_00905820(result);
         }
         node2 = node2->FUN_00726070();
     }
@@ -1315,14 +1316,14 @@ class EB900Entry
     unsigned char GetLevel();
 };
 
-class EB900Node
+class NiPoint3_View79 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: EB900Node)
 {
   public:
     EB900Entry** Item();
-    EB900Node* Next();
+    NiPoint3_View79* Next();
 
     EB900Entry* m_item;
-    EB900Node* m_pkNext;
+    NiPoint3_View79* m_pkNext;
 };
 
 // Walks the m_kEntries list and returns the first entry whose GetLevel()+1 equals ucLevel, or null if none matches.
@@ -1333,7 +1334,7 @@ class EB900Node
 EB900Entry* PerkOperations::FindEntryByLevel(unsigned char ucLevel)
 {
     EB900Entry* pkFound = 0;
-    for (EB900Node* pkIter = reinterpret_cast<EB900Node*>(&reinterpret_cast<BGSPerk*>(this)->m_kEntryList); !pkFound && pkIter && *pkIter->Item(); pkIter = pkIter->Next())
+    for (NiPoint3_View79* pkIter = reinterpret_cast<NiPoint3_View79*>(&reinterpret_cast<BGSPerk*>(this)->m_kEntryList); !pkFound && pkIter && *pkIter->Item(); pkIter = pkIter->Next())
     {
         if ((*pkIter->Item())->GetLevel() + 1 == ucLevel)
             pkFound = *pkIter->Item();
@@ -1456,13 +1457,14 @@ struct ListCleanup
 };
 struct ConditionCleanup
 {
-    void FUN_00680fe0();
+    void TESCondition_ClearAllConditionItems();
 };
 // Deletes each item returned by the condition list cursor, then calls cleanup routines on the list and m_condition.
 // @fnv 0x005eaca0
+// src: XBOX_RETAIL_PDB 0x824007c8
 // pdb: BGSPerk::ClearData | BGSPerk.obj | retail, vtable slot, high
 // pdb locals: plist
-void PerkOperations::ClearConditions()
+void PerkOperations::BGSPerk_ClearData()
 {
     const ConditionList_t* cursor = reinterpret_cast<const ConditionList_t*>(&reinterpret_cast<BGSPerk*>(this)->m_kEntryList);
     while (cursor != 0)
@@ -1471,7 +1473,7 @@ void PerkOperations::ClearConditions()
         cursor = cursor->FUN_00726070();
     }
     reinterpret_cast<ListCleanup*>(&reinterpret_cast<BGSPerk*>(this)->m_kEntryList)->FUN_00470470();
-    reinterpret_cast<ConditionCleanup*>(&reinterpret_cast<BGSPerk*>(this)->m_kConditions)->FUN_00680fe0();
+    reinterpret_cast<ConditionCleanup*>(&reinterpret_cast<BGSPerk*>(this)->m_kConditions)->TESCondition_ClearAllConditionItems();
 }
 
 extern "C" int __cdecl sprintf_s(char*, size_t, const char*, ...);
@@ -1479,12 +1481,12 @@ int __cdecl AppendPerkDescription(char*, unsigned int, const char*);
 
 struct LocalizedText
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern LocalizedText _data_011d4678;
-extern LocalizedText _data_011d3b2c;
+extern LocalizedText sRequirementsText; // src: XBOX_RETAIL_PDB 0x8301ab2c (old: _data_011d4678)
+extern LocalizedText sLevelAbbrev; // src: XBOX_RETAIL_PDB 0x8301ab44 (old: _data_011d3b2c)
 extern LocalizedText _data_011d324c;
-extern LocalizedText _data_011d40e4;
+extern LocalizedText sRanksText; // src: XBOX_RETAIL_PDB 0x8301ab38 (old: _data_011d40e4)
 extern const char _data_01047040[];
 extern const char _data_01047038[];
 extern const char _data_01047034[];
@@ -1518,12 +1520,12 @@ void BGSPerk::GetDescription(char* apOutText, unsigned int aiOutSize)
         TESConditionItem* kItem = reinterpret_cast<PerkConditionLookup*>(&m_kConditions)->GetItemByIndex(0);
         if (Data.cLevel > 1)
         {
-            sprintf_s(apOutText, aiOutSize, _data_01047040, _data_011d4678.FUN_00403df0(), _data_011d3b2c.FUN_00403df0(),
+            sprintf_s(apOutText, aiOutSize, _data_01047040, sRequirementsText.Setting_String_2(), sLevelAbbrev.Setting_String_2(),
                       Data.cLevel);
         }
         else
         {
-            sprintf_s(apOutText, aiOutSize, _data_01047038, _data_011d4678.FUN_00403df0());
+            sprintf_s(apOutText, aiOutSize, _data_01047038, sRequirementsText.Setting_String_2());
             first = true;
         }
         bool foundVal = false;
@@ -1570,7 +1572,7 @@ void BGSPerk::GetDescription(char* apOutText, unsigned int aiOutSize)
                         reinterpret_cast<PerkConditionLookup*>(&m_kConditions)->GetItemByIndex(index + 1))
                     {
                         sprintf_s(message, 128, _data_01047028, ActorValue_GetActorValueAbbreviation(form), value,
-                                  (static_cast<int>(kItem->GetComparisonValue()) + offset), _data_011d324c.FUN_00403df0());
+                                  (static_cast<int>(kItem->GetComparisonValue()) + offset), _data_011d324c.Setting_String_2());
                     }
                     else if (reinterpret_cast<PerkConditionLookup*>(&m_kConditions)->GetItemByIndex(index + 1))
                     {
@@ -1620,7 +1622,7 @@ void BGSPerk::GetDescription(char* apOutText, unsigned int aiOutSize)
         if (!foundVal)
             AppendPerkDescription(apOutText, aiOutSize, _data_01047008);
         AppendPerkDescription(apOutText, aiOutSize, _data_01012648);
-        sprintf_s(message, 128, _data_01046ffc, _data_011d40e4.FUN_00403df0(), Data.m_ucRankCount);
+        sprintf_s(message, 128, _data_01046ffc, sRanksText.Setting_String_2(), Data.m_ucRankCount);
         AppendPerkDescription(apOutText, aiOutSize, message);
         AppendPerkDescription(apOutText, aiOutSize,
                               reinterpret_cast<TESDescription*>(reinterpret_cast<char*>(this) + 0x24)

@@ -17,10 +17,10 @@ struct S006e6ae0_Point3
 
 const S006e6ae0_Vector* __cdecl NI2HK(S006e6ae0_Vector* arhkTran, const S006e6ae0_Point3* arNiTran);
 
-class S006e6ae0_Aabb
+class ExtraFollowerSwimBreadcrumb_View2 // src: XBOX_DEBUG_PDB 0x824f2ec0 (old: S006e6ae0_Aabb)
 {
   public:
-    S006e6ae0_Aabb();  // FUN_00437c10
+    ExtraFollowerSwimBreadcrumb_View2();  // FUN_00437c10
     S006e6ae0_Vector m_kMinimumCorner;
     S006e6ae0_Vector m_kMaximumCorner;
 };
@@ -38,11 +38,11 @@ class S006e6ae0_Shape
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual void vf40();
     virtual void vf44();
@@ -54,7 +54,7 @@ class S006e6ae0_Shape
     virtual void vf5C();
     virtual int vf60();
     virtual void vf64();
-    virtual void vf68(const S006e6ae0_Aabb* pAabb, int iHandle);
+    virtual void vf68(const ExtraFollowerSwimBreadcrumb_View2* pAabb, int iHandle);
 };
 
 class S006e6ae0_Body
@@ -63,34 +63,34 @@ class S006e6ae0_Body
     S006e6ae0_Shape* FUN_006286d0();
 };
 
-class S006e6ae0_World
+class bhkWorld_View12 // src: XBOX_DEBUG_PDB 0x826bb648 (old: S006e6ae0_World)
 {
   public:
     void FUN_005533c0();
-    S006e6ae0_Body* FUN_00541c80();
+    S006e6ae0_Body* bhkWorld_OperatorMultiply();
 };
 
-class S006e6ae0_Owner2
+class TESObjectCELL_View120 // src: XBOX_DEBUG_PDB 0x8252e648 (old: S006e6ae0_Owner2)
 {
   public:
-    S006e6ae0_World* TESObjectCELL_GetbhkWorld();
+    bhkWorld_View12* TESObjectCELL_GetbhkWorld();
 };
 
-class S006e6ae0_Owner1
+class PathingLocation_View18 // src: XBOX_RETAIL_PDB 0x821ff168 (old: S006e6ae0_Owner1)
 {
   public:
-    S006e6ae0_Owner2* FUN_006dd4f0();
+    TESObjectCELL_View120* PathingLocation_GetCell();
 };
 
 class S006e6ae0_Node
 {
   public:
-    S006e6ae0_Owner1* GetOffsetC();
+    PathingLocation_View18* GetOffsetC();
 };
 
 int __cdecl hkAllocateStack_char(int n, int iFlags);
 
-class S006e6ae0_Object
+class PathingSearchRayCast_View6 // src: XBOX_RETAIL_PDB 0x824cc740 (old: S006e6ae0_Object)
 {
   public:
     void PathingSearchRayCast_CreateCache();
@@ -127,17 +127,17 @@ class S006e6ae0_Object
 // src: COMMUNITY 0x006e6ae0
 // pdb: PathingSearchRayCast::CreateCache | PathingSearchRayCast.obj | retail, upstream name already matches, high
 // pdb locals: pw, aabb, icacheSize
-void S006e6ae0_Object::PathingSearchRayCast_CreateCache()
+void PathingSearchRayCast_View6::PathingSearchRayCast_CreateCache()
 {
-    S006e6ae0_Aabb kAabb;
+    ExtraFollowerSwimBreadcrumb_View2 kAabb;
     NI2HK(&kAabb.m_kMinimumCorner, &m_kMin);
     NI2HK(&kAabb.m_kMaximumCorner, &m_kMax);
-    S006e6ae0_World* pkWorld = m_pkNode->GetOffsetC()->FUN_006dd4f0()->TESObjectCELL_GetbhkWorld();
+    bhkWorld_View12* pkWorld = m_pkNode->GetOffsetC()->PathingLocation_GetCell()->TESObjectCELL_GetbhkWorld();
     pkWorld->FUN_005533c0();
-    S006e6ae0_Shape* pkShape = pkWorld->FUN_00541c80()->FUN_006286d0();
+    S006e6ae0_Shape* pkShape = pkWorld->bhkWorld_OperatorMultiply()->FUN_006286d0();
     int iValue = pkShape->vf60();
     m_iHandle = hkAllocateStack_char(iValue, 0);
-    S006e6ae0_Shape* pkShape2 = pkWorld->FUN_00541c80()->FUN_006286d0();
+    S006e6ae0_Shape* pkShape2 = pkWorld->bhkWorld_OperatorMultiply()->FUN_006286d0();
     pkShape2->vf68(&kAabb, m_iHandle);
     pkWorld->FUN_005533c0();
 }

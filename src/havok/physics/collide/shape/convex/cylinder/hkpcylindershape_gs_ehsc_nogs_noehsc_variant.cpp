@@ -4,10 +4,10 @@
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/cylinder/hkpcylindershape.cpp
 #include "../../../../../../../include/hkpCylinderShape.h"
 int __cdecl hkpCylinderShape_ReturnConstant_0x12();
-extern char DAT_01268940[];
+extern char hkpConvexShapeClass[]; // src: XBOX_RETAIL_PDB 0x830fefc0 (old: DAT_01268940)
 void __cdecl hkReferencedObject_calcContentStatistics(void* collector, const char* cls);
 void __cdecl hkpCylinderShape_calcContentStatistics(void* item, const char*);
-struct C00d573e0 {
+struct hkpCylinderShape_View { // src: XBOX_RETAIL_PDB 0x82a45570 (confidence: medium) (old: C00d573e0)
     char  pad00[0x10];
     float f10;
     float f14;
@@ -18,27 +18,27 @@ struct C00d573e0 {
     void SetValue(float v);
 };
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
-extern char DAT_010305a8;
-extern char DAT_010d0f1c;
-extern float DAT_011b5be8;
+extern char hkpShape_vftable; // src: EXE 0x010305a8 (old: DAT_010305a8)
+extern char hkpCylinderShape_vftable; // src: EXE 0x010d0f1c (old: DAT_010d0f1c)
+extern float hkpCylinderShape_s_intRoundUpThreshold; // src: XBOX_RETAIL_PDB 0x8303a3f8 (old: DAT_011b5be8)
 // src: HAVOK_LIB 0x00d571d0
 static float minValueRoundedUpTo1()
 {
     return 0.0f;
 }
-struct S00d57b20_Obj {
+struct hkpCylinderShape_View8 { // src: XBOX_RETAIL_PDB 0x82a45c00 (old: S00d57b20_Obj)
     void* unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    S00d57b20_Obj* __thiscall hkpCylinderShape_hkpCylinderShape_00d57b20(int condition);
+    hkpCylinderShape_View8* __thiscall hkpCylinderShape_Constructor(int condition);
 };
 
 #include <xmmintrin.h>
 namespace fnv_00d57aa0 {
-extern int DAT_010d0f1c;
-extern float DAT_011b5be8;
+extern int hkpCylinderShape_vftable; // src: EXE 0x010d0f1c (old: DAT_010d0f1c)
+extern float hkpCylinderShape_s_intRoundUpThreshold; // src: XBOX_RETAIL_PDB 0x8303a3f8 (old: DAT_011b5be8)
 extern float DAT_01030ff0;
 
 // src: HAVOK_LIB 0x00d571d0
@@ -49,15 +49,15 @@ static __declspec(noinline) float minValueRoundedUpTo1()
 
 static __declspec(noinline) void __stdcall SetValue(float value)
 {
-    DAT_011b5be8 = value;
+    hkpCylinderShape_s_intRoundUpThreshold = value;
 }
 
-static __declspec(noinline) void InitPerpendiculars()
+static __declspec(noinline) void hkpCylinderShape_presetPerpendicularVector()
 {
-    DAT_011b5be8 = DAT_01030ff0;
+    hkpCylinderShape_s_intRoundUpThreshold = DAT_01030ff0;
 }
 
-struct S00d57aa0_Obj {
+struct hkpCylinderShape_View7 { // src: XBOX_RETAIL_PDB 0x82a45b48 (old: S00d57aa0_Obj)
     void* vft;
     short unk04;
     short unk06;
@@ -88,7 +88,7 @@ struct S00d57aa0_Obj {
 // src: XBOX_PDB 0x00d57aa0
 // pdb: hkpCylinderShape::hkpCylinderShape | hkpCylinderShape.obj | retail, object-file run extension, low
 // pdb params: flag
-void* __thiscall S00d57aa0_Obj::hkpCylinderShape_hkpCylinderShape(
+void* __thiscall hkpCylinderShape_View7::hkpCylinderShape_hkpCylinderShape(
     const float* a,
     const float* b,
     float c,
@@ -98,17 +98,17 @@ void* __thiscall S00d57aa0_Obj::hkpCylinderShape_hkpCylinderShape(
     unk06 = 1;
     unk08 = 0;
     unk0c = 2;
-    vft = &DAT_010d0f1c;
+    vft = &hkpCylinderShape_vftable;
 
-    if (DAT_011b5be8 < 0.0f) {
-        DAT_011b5be8 = 1.0f - minValueRoundedUpTo1();
+    if (hkpCylinderShape_s_intRoundUpThreshold < 0.0f) {
+        hkpCylinderShape_s_intRoundUpThreshold = 1.0f - minValueRoundedUpTo1();
     }
 
     _mm_store_ps(&unk20, _mm_load_ps(a));
     _mm_store_ps(&unk30, _mm_load_ps(b));
 
     SetValue(c);
-    InitPerpendiculars();
+    hkpCylinderShape_presetPerpendicularVector();
 
     unk18 = DAT_01030ff0;
     return this;

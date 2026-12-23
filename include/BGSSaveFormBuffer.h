@@ -72,16 +72,16 @@ public:
     Actor* GetActorReference();
 
     BGSChangeFlags FUN_00428110();
-    void FUN_0048c9d0(BGSSaveFormBuffer* buffer);
+    void TESReactionForm_SaveGame(BGSSaveFormBuffer* buffer);
     void FUN_0050f9c0(TESForm* form);
     void BGSSaveFormBuffer_RemoveChange(int aiFlags);
     void BGSSaveFormBuffer_RemoveChange(unsigned int aiFlags);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void FUN_00865db0(unsigned int aiFormID, int aiUnusuedMetaDataArg);
-    void FUN_00865db0(unsigned int value, unsigned int flags);
-    void FUN_00865df0(void* form, int flags = 0);
-    void FUN_00865e50(void* data, unsigned int size, int flags = 0);
+    unsigned int TESForm_GetFormID();
+    void BGSSaveGameBuffer_SaveFormID(unsigned int aiFormID, int aiUnusuedMetaDataArg);
+    void BGSSaveGameBuffer_SaveFormID(unsigned int value, unsigned int flags);
+    void BGSSaveGameBuffer_SaveFormID_2(void* form, int flags = 0);
+    void BGSSaveGameBuffer_SaveData(void* data, unsigned int size, int flags = 0);
     unsigned int StartVariableSizedValue();
     void SaveVariableSizedValue(unsigned int value);
-    void SaveVariableSizedValue_00865ff0(int aiVariableValue, unsigned int aiPosition);
+    void BGSSaveGameBuffer_SaveVariableSizedValue(int aiVariableValue, unsigned int aiPosition);
 };

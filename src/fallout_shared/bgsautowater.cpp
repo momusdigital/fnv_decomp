@@ -27,7 +27,7 @@ struct Flag512Receiver
     void NiAlphaProperty_SetBit(bool, unsigned int);
 };
 
-struct FUN_0049ed90_shell : Flag512Receiver
+struct NiAlphaProperty_View3 : Flag512Receiver // src: XBOX_DEBUG_PDB 0x824f8028 (old: FUN_0049ed90_shell)
 {
     void NiAlphaProperty_SetAlphaBlending(bool bAlpha);
 };
@@ -36,7 +36,7 @@ struct FUN_0049ed90_shell : Flag512Receiver
 // src: XBOX_PDB 0x0049ed90
 // pdb: NiAlphaProperty::SetAlphaBlending | MultiBoundMarkerData.obj | debug, upstream name already matches, high
 // pdb params: bAlpha
-void __thiscall FUN_0049ed90_shell::NiAlphaProperty_SetAlphaBlending(bool bAlpha)
+void __thiscall NiAlphaProperty_View3::NiAlphaProperty_SetAlphaBlending(bool bAlpha)
 {
     this->NiAlphaProperty_SetBit(bAlpha, 1);
 }
@@ -48,21 +48,22 @@ void __thiscall FUN_0049ed90_shell::NiAlphaProperty_SetAlphaBlending(bool bAlpha
 // pdb params: eFunc
 void NiObjectNET::NiStencilProperty_SetStencilFunction(unsigned short eFunc)
 {
-    SetField_00439360(eFunc, 0xf000, 0xc);
+    NiAlphaProperty_SetField(eFunc, 0xf000, 0xc);
 }
 
 // Calls FUN_00439360 with argument0, 0x380 and 7.
 struct AutoWaterStencilFlags : NiObjectNET
 {
-    void SetStencilFunction(unsigned short value);
+    void NiStencilProperty_SetStencilPassAction(unsigned short value);
 };
 
 // @fnv 0x0049ede0
+// src: XBOX_DEBUG_PDB 0x825bdd48
 // pdb: NiStencilProperty::SetStencilPassAction | BGSAutoWater.obj | debug, object-file gap fill, medium
 // pdb params: eAct
-void AutoWaterStencilFlags::SetStencilFunction(unsigned short argument0)
+void AutoWaterStencilFlags::NiStencilProperty_SetStencilPassAction(unsigned short argument0)
 {
-    SetField_00439360(argument0, 0x380, 7);
+    NiAlphaProperty_SetField(argument0, 0x380, 7);
 }
 
 // @fnv 0x0049ee10
@@ -71,7 +72,7 @@ void AutoWaterStencilFlags::SetStencilFunction(unsigned short argument0)
 // pdb params: eAct
 void NiObjectNET::NiStencilProperty_SetStencilPassZFailAction(unsigned short eAct)
 {
-    SetField_00439360(eAct, 0x70, 4);
+    NiAlphaProperty_SetField(eAct, 0x70, 4);
 }
 
 // Calls FUN_00439360 with the given unsigned short and the constants 0xc00 and 0xa.
@@ -81,7 +82,7 @@ void NiObjectNET::NiStencilProperty_SetStencilPassZFailAction(unsigned short eAc
 // pdb params: eDraw
 void NiObjectNET::NiStencilProperty_SetDrawMode(unsigned short eDraw)
 {
-    SetField_00439360(eDraw, 0xc00, 0xa);
+    NiAlphaProperty_SetField(eDraw, 0xc00, 0xa);
 }
 
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
@@ -102,20 +103,20 @@ void TaskQueueInterface::SetEnabledFlag(bool enabled)
     SetTaskFlagDWord(enabled, 0x8000);
 }
 
-extern void* DAT_0101e07c;
+extern void* NiStencilProperty_vftable; // src: EXE 0x0101e07c (old: DAT_0101e07c)
 
 // @fnv 0x0049ed70
 // pdb: NiStencilProperty::~NiStencilProperty | BGSAutoWater.obj | debug, call graph, medium
 void NiStencilProperty::Destroy()
 {
-    *reinterpret_cast<void**>(this) = &DAT_0101e07c;
+    *reinterpret_cast<void**>(this) = &NiStencilProperty_vftable;
     DestroyBase();
 }
 
 // Clears the bits in flags at offset 0x18 and inserts value shifted by shift into them.
 // @fnv 0x00439360
-// src: COMMUNITY 0x00439360
-void NiObjectNET::SetField_00439360(unsigned short value, unsigned int uiMask, unsigned int shift)
+// src: XBOX_DEBUG_PDB 0x824f8100 (was COMMUNITY)
+void NiObjectNET::NiAlphaProperty_SetField(unsigned short value, unsigned int uiMask, unsigned int shift)
 {
     *(unsigned short*)((char*)this + 0x18) =
         (*(unsigned short*)((char*)this + 0x18) & ~(unsigned short)uiMask) | (value << (unsigned short)shift);
@@ -163,20 +164,21 @@ struct FUN_0049eed0_item
     NiPoint3* BSSimpleArray_NiPoint3_1024_GetAt();
 };
 
-struct FUN_0049eed0_list
+struct BSStringT_View23 // src: XBOX_DEBUG_PDB 0x824a1420 (old: FUN_0049eed0_list)
 {
     int FUN_0059bb30();
     FUN_0049eed0_item* Modelloader_GetReferencedThis(int index);
 };
 
-struct FUN_0049eed0_target
+struct BSPolygon2D_View8 // src: XBOX_RETAIL_PDB 0x8285a8c8 (old: FUN_0049eed0_target)
 {
     bool ContainsMatchingTriple(NiPoint2 v);
 };
 
 // Iterates the list's items, builds a NiPoint2 from each item's NiPoint3 x/y, and returns true if the target accepts any of them.
 // @fnv 0x0049eed0
-bool AnyPointInListMatches(FUN_0049eed0_list* apList, FUN_0049eed0_target* apTarget)
+// src: XBOX_RETAIL_PDB 0x822e0878
+bool BGSAutoWater_IsPolyonInsidePolygon(BSStringT_View23* apList, BSPolygon2D_View8* apTarget)
 {
     for (int i8 = 0; i8 < apList->FUN_0059bb30(); i8++)
     {
@@ -194,25 +196,25 @@ bool AnyPointInListMatches(FUN_0049eed0_list* apList, FUN_0049eed0_target* apTar
 struct MeshPoint
 {
     float x, y, z;
-    bool FUN_00439090(const MeshPoint&);
+    bool NiPoint3_OperatorNotEquals(const MeshPoint&);
     bool HasEqualComponents(const MeshPoint&);
     MeshPoint* SetComponents(float, float, float);
     void FUN_006815c0();
 };
-struct FUN_00a69990
+struct NiPlane_View // src: XBOX_DEBUG_PDB 0x825bc5b0 (old: FUN_00a69990)
 {
     float x, y, z, w;
-    FUN_00a69990(const MeshPoint&, const MeshPoint&);
+    NiPlane_View(const MeshPoint&, const MeshPoint&);
     int ClassifyPoint(const MeshPoint*);
 };
-struct FUN_0049f1c0
+struct BSSimpleArray_View2 // src: XBOX_DEBUG_PDB 0x825be7b0 (old: FUN_0049f1c0)
 {
     MeshPoint* data;
     int size;
     int capacity;
     int allocator;
-    FUN_0049f1c0();
-    ~FUN_0049f1c0();
+    BSSimpleArray_View2();
+    ~BSSimpleArray_View2();
     void FUN_008454f0(bool);
     void AddItem(const MeshPoint&);
     bool ContainsPlane(const MeshPoint&);
@@ -221,16 +223,16 @@ struct FUN_0049f1c0
     int FUN_0044ddc0();
     MeshPoint& Object_GetIndexedValue_006a1440(int);
 };
-struct FUN_0049f640
+struct BSSimpleArray_View14 // src: XBOX_DEBUG_PDB 0x825bf1c0 (old: FUN_0049f640)
 {
-    FUN_0049f1c0* data;
+    BSSimpleArray_View2* data;
     int size;
     int capacity;
     int allocator;
-    FUN_0049f640();
-    ~FUN_0049f640();
-    void BSSimpleArray_BSSimpleArray_NiPoint3_1024_1024_Insert(int, const FUN_0049f1c0&);
-    FUN_0049f1c0& GetElementAddress16(int) const;
+    BSSimpleArray_View14();
+    ~BSSimpleArray_View14();
+    void BSSimpleArray_BSSimpleArray_NiPoint3_1024_1024_Insert(int, const BSSimpleArray_View2&);
+    BSSimpleArray_View2& GetElementAddress16(int) const;
 };
 struct ScriptProgram
 {
@@ -248,17 +250,17 @@ struct MeshInput
 {
     ScriptProgram* TESObjectCELL_GetLand();
     float TESObjectCELL_GetWaterHeight();
-    MeshMode* FUN_0054ddd0();
+    MeshMode* TESObjectCELL_GetWorldSpace();
 };
-extern FUN_0049f1c0* DAT_011c57ac;
-extern unsigned short DAT_0118ae90[];
+extern BSSimpleArray_View2* BGSAutoWater_pLineSegmentArray; // src: XBOX_RETAIL_PDB 0x83065f90 (old: DAT_011c57ac)
+extern unsigned short TESObjectLAND_pTriStripListBLOCK[]; // src: XBOX_RETAIL_PDB 0x83002fe0 (old: DAT_0118ae90)
 extern unsigned short DAT_0118ae92[];
 extern unsigned short DAT_0118ae94[];
-extern int __cdecl GetCellCornerFlags(MeshInput*, MeshPoint);
+extern int __cdecl BGSAutoWater_WhichCellEdge(MeshInput*, MeshPoint);
 extern int __cdecl NavMeshMath_SegmentPlaneIntersection(const MeshPoint&, const MeshPoint&, const MeshPoint&, const MeshPoint&, MeshPoint&);
 extern bool __cdecl FloatKeyedRecord_CompareKeys(const MeshPoint&, const MeshPoint&);
 extern bool __cdecl Runtime_CompareFirstFloats(const MeshPoint&, const MeshPoint&);
-// Builds triangle geometry from the mesh's vertex data, clipping against a plane and collecting boundary edges into DAT_011c57ac.
+// Builds triangle geometry from the mesh's vertex data, clipping against a plane and collecting boundary edges into BGSAutoWater_pLineSegmentArray.
 // @fnv 0x0049c930
 // src: XBOX_RETAIL_PDB 0x0049c930
 // pdb: BGSAutoWater::GatherLineSegments | BGSAutoWater.obj | retail, call graph, high
@@ -268,24 +270,24 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
 {
     ScriptProgram* mesh = apCell->TESObjectCELL_GetLand();
     float height = apCell->TESObjectCELL_GetWaterHeight();
-    if (!DAT_011c57ac)
-        DAT_011c57ac = new FUN_0049f1c0;
+    if (!BGSAutoWater_pLineSegmentArray)
+        BGSAutoWater_pLineSegmentArray = new BSSimpleArray_View2;
     else
-        DAT_011c57ac->FUN_008454f0(true);
+        BGSAutoWater_pLineSegmentArray->FUN_008454f0(true);
     if (mesh)
     {
         bool active8 = mesh->TESObjectLAND_HasVertices();
         if (!active8)
             mesh->TESObjectLAND_LoadVertices(0);
-        FUN_0049f640 _list1;
+        BSSimpleArray_View14 _list1;
         for (int i = 0; i < 4; i++)
         {
-            FUN_0049f1c0 temporary;
+            BSSimpleArray_View2 temporary;
             _list1.BSSimpleArray_BSSimpleArray_NiPoint3_1024_1024_Insert(i, temporary);
         }
         bool offset6 = false;
         float _saved = 0.0f;
-        if (apCell->FUN_0054ddd0() && apCell->FUN_0054ddd0()->IsFlag80Set())
+        if (apCell->TESObjectCELL_GetWorldSpace() && apCell->TESObjectCELL_GetWorldSpace()->IsFlag80Set())
         {
             _saved = mesh->TESObjectLAND_GetBaseHeight();
             offset6 = true;
@@ -295,7 +297,7 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
         {
             for (int triangle = 0; triangle < 1019; triangle++)
             {
-                unsigned short _type = DAT_0118ae90[triangle];
+                unsigned short _type = TESObjectLAND_pTriStripListBLOCK[triangle];
                 unsigned short _item = DAT_0118ae92[triangle];
                 unsigned short _color = DAT_0118ae94[triangle];
                 MeshPoint _cross = _readObject[side][_type];
@@ -307,19 +309,19 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
                     _delta.z += _saved;
                     _point.z += _saved;
                 }
-                if (_cross.FUN_00439090(_delta) && _cross.FUN_00439090(_point) && _delta.FUN_00439090(_point))
+                if (_cross.NiPoint3_OperatorNotEquals(_delta) && _cross.NiPoint3_OperatorNotEquals(_point) && _delta.NiPoint3_OperatorNotEquals(_point))
                 {
                     MeshPoint origin6;
                     origin6.SetComponents(0.0f, 0.0f, height);
                     MeshPoint normalVal;
                     normalVal.SetComponents(0.0f, 0.0f, 1.0f);
-                    FUN_00a69990 _created(normalVal, origin6);
+                    NiPlane_View _created(normalVal, origin6);
                     unsigned short count8 = 0;
                     bool _done = false;
                     bool _active = false;
-                    int _bound = GetCellCornerFlags(apCell, _cross);
-                    int aCount2 = GetCellCornerFlags(apCell, _delta);
-                    int _current = GetCellCornerFlags(apCell, _point);
+                    int _bound = BGSAutoWater_WhichCellEdge(apCell, _cross);
+                    int aCount2 = BGSAutoWater_WhichCellEdge(apCell, _delta);
+                    int _current = BGSAutoWater_WhichCellEdge(apCell, _point);
                     MeshPoint _orient;
                     _orient.FUN_006815c0();
                     int result3 = NavMeshMath_SegmentPlaneIntersection(_cross, _delta, origin6, normalVal, _orient);
@@ -327,7 +329,7 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
                     {
                         if (_cross.HasEqualComponents(_orient) || _delta.HasEqualComponents(_orient))
                             _done = true;
-                        DAT_011c57ac->AddItem(_orient);
+                        BGSAutoWater_pLineSegmentArray->AddItem(_orient);
                         ++count8;
                         if ((_bound & 1) && (aCount2 & 1))
                             _list1.GetElementAddress16(0).AddItem(_orient);
@@ -341,8 +343,8 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
                     else if (result3 == -1)
                     {
                         _active = true;
-                        DAT_011c57ac->AddItem(_cross);
-                        DAT_011c57ac->AddItem(_delta);
+                        BGSAutoWater_pLineSegmentArray->AddItem(_cross);
+                        BGSAutoWater_pLineSegmentArray->AddItem(_delta);
                         count8 += 2;
                     }
                     result3 = NavMeshMath_SegmentPlaneIntersection(_cross, _point, origin6, normalVal, _orient);
@@ -358,7 +360,7 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
                         }
                         if (add)
                         {
-                            DAT_011c57ac->AddItem(_orient);
+                            BGSAutoWater_pLineSegmentArray->AddItem(_orient);
                             ++count8;
                             if ((_bound & 1) && (_current & 1))
                                 _list1.GetElementAddress16(0).AddItem(_orient);
@@ -374,9 +376,9 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
                     {
                         _active = true;
                         for (int discard = 0; discard < count8; discard++)
-                            DAT_011c57ac->FUN_0049f510();
-                        DAT_011c57ac->AddItem(_cross);
-                        DAT_011c57ac->AddItem(_point);
+                            BGSAutoWater_pLineSegmentArray->FUN_0049f510();
+                        BGSAutoWater_pLineSegmentArray->AddItem(_cross);
+                        BGSAutoWater_pLineSegmentArray->AddItem(_point);
                         count8 = 2;
                     }
                     result3 = NavMeshMath_SegmentPlaneIntersection(_delta, _point, origin6, normalVal, _orient);
@@ -387,7 +389,7 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
                             addThird = false;
                         if (addThird)
                         {
-                            DAT_011c57ac->AddItem(_orient);
+                            BGSAutoWater_pLineSegmentArray->AddItem(_orient);
                             ++count8;
                             if ((aCount2 & 1) && (_current & 1))
                                 _list1.GetElementAddress16(0).AddItem(_orient);
@@ -403,15 +405,15 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
                     {
                         _active = true;
                         for (int discardThird = 0; discardThird < count8; discardThird++)
-                            DAT_011c57ac->FUN_0049f510();
-                        DAT_011c57ac->AddItem(_delta);
-                        DAT_011c57ac->AddItem(_point);
+                            BGSAutoWater_pLineSegmentArray->FUN_0049f510();
+                        BGSAutoWater_pLineSegmentArray->AddItem(_delta);
+                        BGSAutoWater_pLineSegmentArray->AddItem(_point);
                         count8 = 2;
                     }
                     if (count8 != 2)
                     {
                         for (int discardAll = 0; discardAll < count8; discardAll++)
-                            DAT_011c57ac->FUN_0049f510();
+                            BGSAutoWater_pLineSegmentArray->FUN_0049f510();
                     }
                     if (_bound == 9)
                     {
@@ -560,8 +562,8 @@ void BGSAutoWater_GatherLineSegments(MeshInput* apCell)
             {
                 if (_list1.GetElementAddress16(boundary).FUN_0044ddc0() > pair + 1)
                 {
-                    DAT_011c57ac->AddItem(_list1.GetElementAddress16(boundary).Object_GetIndexedValue_006a1440(pair));
-                    DAT_011c57ac->AddItem(_list1.GetElementAddress16(boundary).Object_GetIndexedValue_006a1440(pair + 1));
+                    BGSAutoWater_pLineSegmentArray->AddItem(_list1.GetElementAddress16(boundary).Object_GetIndexedValue_006a1440(pair));
+                    BGSAutoWater_pLineSegmentArray->AddItem(_list1.GetElementAddress16(boundary).Object_GetIndexedValue_006a1440(pair + 1));
                 }
             }
         }
@@ -580,22 +582,23 @@ struct CellOrigin
 struct Cell
 {
     CellOrigin* TESObjectCELL_GetLand();
-    int FUN_00544c30();
-    int FUN_00544c60();
+    int TESObjectCELL_GetDataX();
+    int TESObjectCELL_GetDataY();
 };
 // Offsets point by the cell origin, compares it against the four cell corners and returns a bitmask of which edges/corners it matches.
 // @fnv 0x0049ef60
-unsigned int __cdecl GetCellCornerFlags(Cell* cell, Pt point)
+// src: XBOX_RETAIL_PDB 0x822e0548
+unsigned int __cdecl BGSAutoWater_WhichCellEdge(Cell* cell, Pt point)
 {
     unsigned int f = 0;  // Edge mask: west=1, east=2, north=4, south=8.
     // Translate the point into the cell's coordinate system.
     NiPoint3 i = cell->TESObjectCELL_GetLand()->TESObjectLAND_GetWorldOffsetForBlock(false);
     point += i;
     // Cell corners: p=southwest, a=southeast, s=northwest, h=northeast.
-    NiPoint2 p(float(cell->FUN_00544c30() << 12), float(cell->FUN_00544c60() << 12));
-    NiPoint2 a(float((cell->FUN_00544c30() << 12) + 4096), float(cell->FUN_00544c60() << 12));
-    NiPoint2 s(float(cell->FUN_00544c30() << 12), float((cell->FUN_00544c60() << 12) + 4096));
-    NiPoint2 h(float((cell->FUN_00544c30() << 12) + 4096), float((cell->FUN_00544c60() << 12) + 4096));
+    NiPoint2 p(float(cell->TESObjectCELL_GetDataX() << 12), float(cell->TESObjectCELL_GetDataY() << 12));
+    NiPoint2 a(float((cell->TESObjectCELL_GetDataX() << 12) + 4096), float(cell->TESObjectCELL_GetDataY() << 12));
+    NiPoint2 s(float(cell->TESObjectCELL_GetDataX() << 12), float((cell->TESObjectCELL_GetDataY() << 12) + 4096));
+    NiPoint2 h(float((cell->TESObjectCELL_GetDataX() << 12) + 4096), float((cell->TESObjectCELL_GetDataY() << 12) + 4096));
     if (point.x == p.x && point.y == p.y)
         f |= 9;
     else if (point.x == a.x && point.y == a.y)
@@ -628,7 +631,7 @@ struct AVObj
 {
     void AssignFixedString(const NiFixedString&);
     void NiAVObject_AttachProperty(void*);
-    int FUN_0049ec60();
+    int NiGeometry_GetVertices();
     unsigned short NiGeometry_GetVertexCount() const;
 };
 struct NodeObj
@@ -636,7 +639,7 @@ struct NodeObj
     ~NodeObj();
     AVObj* GetModel_0056c7f0();
     AVObj* NiTimeController_GetNext();
-    int FUN_0049e3e0(unsigned int);
+    int BSPolygon2D_ScalarDeletingDestructor(unsigned int);
 };
 struct BufObj
 {
@@ -654,7 +657,7 @@ struct ParamObj
     float TESObjectCELL_GetWaterHeight();
     BufObj TESObjectCELL_GetLand(int);
     WaterForm* Actor_GetRadiationLevel();
-    void FUN_00548230(void*, bool);
+    void TESObjectCELL_AddReference(void*, bool);
 };
 struct Mgr
 {
@@ -663,18 +666,18 @@ struct Mgr
     void* AddEight(void*);
     void* FUN_0049f590(void**);
 };
-extern Mgr* DAT_011c57b0;
+extern Mgr* BGSAutoWater_pPolygonList; // src: XBOX_RETAIL_PDB 0x83065f94 (old: DAT_011c57b0)
 struct SettingObj
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Setting_Bool();
 };
-extern SettingObj DAT_011cc5a8;
+extern SettingObj bAutoWaterUsesHavokShapes; // src: XBOX_RETAIL_PDB 0x83014590 (old: DAT_011cc5a8)
 float __cdecl BSMIN(float, float);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 namespace std {
 float abs(float);
 }
-struct FUN_0055a2f0
+struct TESObjectREFR_View2 // src: XBOX_RETAIL_PDB 0x82394820 (old: FUN_0055a2f0)
 {
     virtual void vslot00();
     virtual void vslot01();
@@ -792,7 +795,7 @@ struct FUN_0055a2f0
     virtual void vslot71();
     virtual void vslot72();
     virtual void FUN_vt1cc(void*, bool);
-    FUN_0055a2f0();
+    TESObjectREFR_View2();
     int m_04;
     int m_08;
     int m_0c;
@@ -819,12 +822,12 @@ struct FUN_0055a2f0
     int m_60;
     int m_64;
     void TESObjectREFR_SetObjectReference(void*);
-    void FUN_00484490();
+    void TESForm_SetTemporary();
     void TESObjectREFR_InitHavokForPlaceableWater();
 };
-struct FUN_00b6abb0 : NiMemObject
+struct WaterShaderProperty_View5 : NiMemObject // src: XBOX_RETAIL_PDB 0x828a4d28 (old: FUN_00b6abb0)
 {
-    FUN_00b6abb0();
+    WaterShaderProperty_View5();
     int m_00;
     int m_04;
     int m_08;
@@ -918,7 +921,7 @@ struct AutoWaterFadeNode : BSFadeNode
     static void operator delete(void* memory, unsigned int size);
 };
 
-struct FUN_00c37ec0 : NiMemObject
+struct BSMultiBoundAABB_View : NiMemObject // src: XBOX_RETAIL_PDB 0x8284d680 (old: FUN_00c37ec0)
 {
     virtual void vslot00();
     virtual void vslot01();
@@ -967,7 +970,7 @@ struct FUN_00c37ec0 : NiMemObject
     virtual void vslot2c();
     virtual void vslot2d();
     virtual void FUN_vtb8(void*);
-    FUN_00c37ec0();
+    BSMultiBoundAABB_View();
     int m_04;
     int m_08;
     int m_0c;
@@ -978,7 +981,7 @@ struct FUN_00c37ec0 : NiMemObject
     int m_20;
     void BSMultiBound_SetHalfExtents(const NiPoint3&);
 };
-struct FUN_00c46970 : NiMemObject
+struct BSMultiBoundNode_View : NiMemObject // src: XBOX_RETAIL_PDB 0x82858988 (old: FUN_00c46970)
 {
     virtual void vslot00();
     virtual void vslot01();
@@ -1036,7 +1039,7 @@ struct FUN_00c46970 : NiMemObject
     virtual void vslot35();
     virtual void vslot36();
     virtual void FUN_vtdc(void*, bool);
-    FUN_00c46970();
+    BSMultiBoundNode_View();
     int m_04;
     int m_08;
     int m_0c;
@@ -1081,9 +1084,9 @@ struct FUN_00c46970 : NiMemObject
     int m_a8;
     int m_ac;
     int m_b0;
-    void FUN_00439920(void*);
+    void BSFaceGenNiNode_SetAnimationData(void*);
 };
-void __cdecl FUN_00b57e30(void*, int, int);
+void __cdecl BSShaderManager_PrepareObject(void*, int, int);
 
 // @fnv 0x0049e410
 // src: XBOX_RETAIL_PDB 0x0049e410
@@ -1105,19 +1108,19 @@ void __cdecl BGSAutoWater_GeneratePlaceableWater(ParamObj* apCell)
         } origin;
         {
             NodeObj* nodeX;
-            if (0 != DAT_011c57b0)
+            if (0 != BGSAutoWater_pPolygonList)
             {
                 (*reinterpret_cast<NiPoint3*>(&origin.position)).Set(apCell->TESObjectCELL_GetLand(0).TESObjectLAND_GetWorldOffsetForBlock()->x, apCell->TESObjectCELL_GetLand(0).TESObjectLAND_GetWorldOffsetForBlock()->y,
                                  apCell->TESObjectCELL_GetWaterHeight());
                 origin.hasWaterForm = false;
-                s = DAT_011c57b0->Modelloader_GetReferencedThis();
+                s = BGSAutoWater_pPolygonList->Modelloader_GetReferencedThis();
                 i = 0;
                 while (0 != s)
                 {
-                    i = DAT_011c57b0->DereferenceIfNotNull(s);
+                    i = BGSAutoWater_pPolygonList->DereferenceIfNotNull(s);
                     if (!!s)
                     {
-                        nodeX = *(NodeObj**)DAT_011c57b0->AddEight(s);
+                        nodeX = *(NodeObj**)BGSAutoWater_pPolygonList->AddEight(s);
                         if (nodeX->GetModel_0056c7f0() != 0 && nodeX->NiTimeController_GetNext() != 0)
                         {
                             {
@@ -1143,15 +1146,15 @@ void __cdecl BGSAutoWater_GeneratePlaceableWater(ParamObj* apCell)
                                                                     {
                                                                         BSFadeNode* p80;
                                                                         {
-                                                                            FUN_00c46970* oldNode2;
+                                                                            BSMultiBoundNode_View* oldNode2;
                                                                             {
                                                                                 float minX;
                                                                                 {
-                                                                                    FUN_00c37ec0* p7c;
+                                                                                    BSMultiBoundAABB_View* p7c;
                                                                                     {
-                                                                                        FUN_00b6abb0* geom;
+                                                                                        WaterShaderProperty_View5* geom;
                                                                                         {
-                                                                                            FUN_0055a2f0* p84;
+                                                                                            TESObjectREFR_View2* p84;
                                                                                             {
                                                                                                 float p50;
                                                                                                 {
@@ -1171,14 +1174,14 @@ void __cdecl BGSAutoWater_GeneratePlaceableWater(ParamObj* apCell)
                                                                                                                     NiFixedString(
                                                                                                                         "AutoWater"));
                                                                                                             p84 =
-                                                                                                                new FUN_0055a2f0;
+                                                                                                                new TESObjectREFR_View2;
                                                                                                             geom =
-                                                                                                                new FUN_00b6abb0;
+                                                                                                                new WaterShaderProperty_View5;
                                                                                                             nodeX
                                                                                                                 ->NiTimeController_GetNext()
                                                                                                                 ->NiAVObject_AttachProperty(
                                                                                                                     geom);
-                                                                                                            FUN_00b57e30(
+                                                                                                            BSShaderManager_PrepareObject(
                                                                                                                 nodeX
                                                                                                                     ->GetModel_0056c7f0(),
                                                                                                                 0, 0);
@@ -1207,7 +1210,7 @@ void __cdecl BGSAutoWater_GeneratePlaceableWater(ParamObj* apCell)
                                                                                                                 ->TESObjectREFR_SetLocationOnReferenceSimple(
                                                                                                                     (*reinterpret_cast<NiPoint3*>(&origin.position)));
                                                                                                             p7c =
-                                                                                                                new FUN_00c37ec0;
+                                                                                                                new BSMultiBoundAABB_View;
                                                                                                             val = 0.0f;
                                                                                                             maxY = 0.0f;
                                                                                                             n7c = 0.0f;
@@ -1219,7 +1222,7 @@ void __cdecl BGSAutoWater_GeneratePlaceableWater(ParamObj* apCell)
                                                                                                                     ->NiTimeController_GetNext();
                                                                                                             verts =
                                                                                                                 (NiPoint3*)bufA
-                                                                                                                    ->FUN_0049ec60();
+                                                                                                                    ->NiGeometry_GetVertices();
                                                                                                             for (
                                                                                                                 b = 0;
                                                                                                                 b <
@@ -1244,15 +1247,15 @@ void __cdecl BGSAutoWater_GeneratePlaceableWater(ParamObj* apCell)
                                                                                                                         n7c,
                                                                                                                         (*reinterpret_cast<NiPoint3*>(&oldNodeStorage))
                                                                                                                             .z);
-                                                                                                                    minX = BSMAX_00404010(
+                                                                                                                    minX = BSMAX_2(
                                                                                                                         minX,
                                                                                                                         (*reinterpret_cast<NiPoint3*>(&oldNodeStorage))
                                                                                                                             .x);
-                                                                                                                    p50 = BSMAX_00404010(
+                                                                                                                    p50 = BSMAX_2(
                                                                                                                         p50,
                                                                                                                         (*reinterpret_cast<NiPoint3*>(&oldNodeStorage))
                                                                                                                             .y);
-                                                                                                                    minZ = BSMAX_00404010(
+                                                                                                                    minZ = BSMAX_2(
                                                                                                                         minZ,
                                                                                                                         (*reinterpret_cast<NiPoint3*>(&oldNodeStorage))
                                                                                                                             .z);
@@ -1307,9 +1310,9 @@ void __cdecl BGSAutoWater_GeneratePlaceableWater(ParamObj* apCell)
                                                                                                             p6c->BSMultiBound_SetShape(
                                                                                                                 p7c);
                                                                                                             oldNode2 =
-                                                                                                                new FUN_00c46970;
+                                                                                                                new BSMultiBoundNode_View;
                                                                                                             oldNode2
-                                                                                                                ->FUN_00439920(
+                                                                                                                ->BSFaceGenNiNode_SetAnimationData(
                                                                                                                     p6c);
                                                                                                             p80->AttachChildInAvailableSlot(
                                                                                                                 reinterpret_cast<NiAVObject*>(oldNode2),
@@ -1324,12 +1327,12 @@ void __cdecl BGSAutoWater_GeneratePlaceableWater(ParamObj* apCell)
                                                                                                                 false);
                                                                                                             p80->NiAVObject_Update(
                                                                                                                 &res);
-                                                                                                            apCell->FUN_00548230(
+                                                                                                            apCell->TESObjectCELL_AddReference(
                                                                                                                 p84,
                                                                                                                 false);
-                                                                                                            p84->FUN_00484490();
-                                                                                                            if (*DAT_011cc5a8
-                                                                                                                        .FUN_00408d60() !=
+                                                                                                            p84->TESForm_SetTemporary();
+                                                                                                            if (*bAutoWaterUsesHavokShapes
+                                                                                                                        .Setting_Bool() !=
                                                                                                                     0 &&
                                                                                                                 !origin.hasWaterForm)
                                                                                                             {
@@ -1339,7 +1342,7 @@ void __cdecl BGSAutoWater_GeneratePlaceableWater(ParamObj* apCell)
                                                                                                             }
                                                                                                             delete nodeX;
                                                                                                             nodeX = 0;
-                                                                                                            DAT_011c57b0
+                                                                                                            BGSAutoWater_pPolygonList
                                                                                                                 ->FUN_0049f590(
                                                                                                                     &s);
                                                                                                         }
@@ -1375,8 +1378,8 @@ extern float DAT_0106c288;
 extern double DAT_01012060;
 extern double DAT_01012070;
 
-float __cdecl FUN_00408840(float v);
-NiPoint3 __cdecl FUN_004a3760(float t, const NiPoint3& point);
+float __cdecl crt_fabs(float v);
+NiPoint3 __cdecl OperatorMultiply(float t, const NiPoint3& point);
 
 // Computes the intersection of the line through p0 and p1 with the plane defined by (*reinterpret_cast<NiPoint3*>(&p2Storage)) and p3, writing the result to out.
 // @fnv 0x006b9a10
@@ -1396,7 +1399,7 @@ int __cdecl NavMeshMath_SegmentPlaneIntersection(const NiPoint3& aLineStart, con
     NiPoint3 v6 = aLineStart.SubtractIntoVector(aPlaneV0);
     f28 = aPlaneNormal.DotProduct(v1);
     f2 = -aPlaneNormal.DotProduct(v6);
-    if (f3 > FUN_00408840(f28))
+    if (f3 > crt_fabs(f28))
     {
         if (f2 == DAT_01012060)
         {
@@ -1412,7 +1415,7 @@ int __cdecl NavMeshMath_SegmentPlaneIntersection(const NiPoint3& aLineStart, con
     {
         return 0;
     }
-    apRet = aLineStart.FUN_00439e90(FUN_004a3760(f6, v1));
+    apRet = aLineStart.NiPoint3_OperatorAdd(OperatorMultiply(f6, v1));
     return 1;
 }
 
@@ -1433,10 +1436,10 @@ void BGSAutoWater_GeneratePlaceableWaterForCell(MeshInput* apCell)
     AutoMemHelper context(29, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\BGSAutoWater.cpp", 83);
     if (!apCell || !reinterpret_cast<TESObjectCELL*>(apCell)->HasWater())
         return;
-    if (DAT_011c57ac)
-        DAT_011c57ac->FUN_008454f0(true);
-    if (DAT_011c57b0)
-        reinterpret_cast<WaterPointerList*>(DAT_011c57b0)->FUN_004ed900();
+    if (BGSAutoWater_pLineSegmentArray)
+        BGSAutoWater_pLineSegmentArray->FUN_008454f0(true);
+    if (BGSAutoWater_pPolygonList)
+        reinterpret_cast<WaterPointerList*>(BGSAutoWater_pPolygonList)->FUN_004ed900();
     BGSAutoWater_GatherLineSegments(apCell);
     BGSAutoWater_GeneratePolygons(apCell);
     BGSAutoWater_GeneratePlaceableWater(reinterpret_cast<ParamObj*>(apCell));

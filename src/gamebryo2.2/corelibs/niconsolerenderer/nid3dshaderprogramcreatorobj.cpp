@@ -1,14 +1,15 @@
 
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int a);
+void* __cdecl _NiMalloc_2(unsigned int a);
 void* __cdecl memmove(void* d, const void* s, unsigned int n);
 int __cdecl NiShaderFactory_ReportError(int a, int b, const char* c);
 
 // Allocates a buffer of size b, copies a into it, stores the pointer and size in c and d, and returns false with an error if a or b is zero.
 // @fnv 0x00e98370
+// src: XBOX_RETAIL_PDB 0x827df808
 // pdb: NiD3DShaderProgramCreatorObj::LoadShaderCodeFromBuffer | NiD3DShaderProgramCreatorObj.obj | retail, string-set bridge, high
 // pdb params: pvBuffer, uiBufferSize, pvCode, uiCodeSize, pvConstantData, uiConstantSize, bRecoverable
-bool __stdcall CopyShaderBuffer(int pvBuffer, int uiBufferSize, int* pvCode, int* uiCodeSize, int* pvConstantData, int* uiConstantSize, int bRecoverable)
+bool __stdcall NiD3DShaderProgramCreatorObj_LoadShaderCodeFromBuffer(int pvBuffer, int uiBufferSize, int* pvCode, int* uiCodeSize, int* pvConstantData, int* uiConstantSize, int bRecoverable)
 {
     *pvCode = 0;
     *uiCodeSize = 0;
@@ -16,7 +17,7 @@ bool __stdcall CopyShaderBuffer(int pvBuffer, int uiBufferSize, int* pvCode, int
     *uiConstantSize = 0;
     if (pvBuffer != 0 && uiBufferSize != 0)
     {
-        void* pBuffer = _NiMalloc_00aa1070((unsigned int)uiBufferSize);
+        void* pBuffer = _NiMalloc_2((unsigned int)uiBufferSize);
         *pvCode = (int)pBuffer;
         memmove(pBuffer, (const void*)pvBuffer, (unsigned int)uiBufferSize);
         *uiCodeSize = uiBufferSize;
@@ -31,7 +32,7 @@ extern "C" const char str_010f1628[];
 extern "C" const char str_010f12a8[];
 
 extern "C" void* __cdecl FUN_00ec61c0(void* d, int v, unsigned int n);
-extern "C" void __cdecl _NiFree_00aa10f0(void* p);
+extern "C" void __cdecl _NiFree_2(void* p);
 extern "C" bool __cdecl NiD3DShaderProgramFactory_ResolveShaderFileName(const char* pcOriginalName, char* pcTrueName, unsigned int uiStringLen);
 
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char*, unsigned int, unsigned int, void*,
@@ -82,7 +83,7 @@ bool __stdcall NiD3DShaderProgramCreatorObj_LoadShaderCodeFromFile(const char* p
     }
 
     uiFileSize = GetFileSize(hFile, 0);
-    pBuffer = _NiMalloc_00aa1070(uiFileSize + 4);
+    pBuffer = _NiMalloc_2(uiFileSize + 4);
     if (pBuffer == 0)
     {
         return false;
@@ -92,7 +93,7 @@ bool __stdcall NiD3DShaderProgramCreatorObj_LoadShaderCodeFromFile(const char* p
     CloseHandle(hFile);
     if (uiBytesRead != uiFileSize)
     {
-        _NiFree_00aa10f0(pBuffer);
+        _NiFree_2(pBuffer);
         return false;
     }
     *uiCodeSize = uiFileSize;

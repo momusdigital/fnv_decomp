@@ -76,7 +76,7 @@ unsigned int TESModelList::BaseFormRecord(unsigned int type)
     return result;
 }
 
-struct FUN_00478690_shell
+struct BGSDestructibleObjectForm_View8 // src: XBOX_RETAIL_PDB 0x822c06e8 (old: FUN_00478690_shell)
 {
     void BGSDestructibleObjectForm_RemoveData();
 };
@@ -86,7 +86,7 @@ struct FUN_00478690_shell
 // @fnv 0x00478690
 // src: XBOX_PDB 0x00478690
 // pdb: BGSDestructibleObjectForm::ClearDataComponent | BGSDestructibleObjectForm.obj | retail, vtable slot, high
-void FUN_00478690_shell::BGSDestructibleObjectForm_RemoveData()
+void BGSDestructibleObjectForm_View8::BGSDestructibleObjectForm_RemoveData()
 {
     delete *(FileEntryListCollection**)((char*)this + 4);
     *(void**)((char*)this + 4) = 0;
@@ -94,7 +94,7 @@ void FUN_00478690_shell::BGSDestructibleObjectForm_RemoveData()
 
 class GameSettingCollection;
 template <class T> class SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting43;
+extern SettingT<GameSettingCollection> fCreatureCalcCombat; // src: XBOX_RETAIL_PDB 0x830128cc (old: originalRuntimeFloatSetting43)
 
 // Returns the byte at pThis+0x12d, adding the scaled level from the actor base data when it matches the PC level.
 // @fnv 0x005f8f70
@@ -112,12 +112,12 @@ unsigned char __fastcall TESCreature_GetCombatSkill(char* pThis)
         ucLevel =
             ucLevel +
             static_cast<unsigned char>(
-                slevel * reinterpret_cast<SettingT_GameSettingCollection_&>(originalRuntimeFloatSetting43).Float()->f);
+                slevel * reinterpret_cast<SettingT_GameSettingCollection_&>(fCreatureCalcCombat).Float()->f);
     }
     return ucLevel;
 }
 
-struct FUN_005fa180_cls : public ActorValueOwner
+struct TESCreature_View11 : public ActorValueOwner // src: XBOX_RETAIL_PDB 0x8240b998 (old: FUN_005fa180_cls)
 {
     char pad[0xc - 4];
     int TESCreature_GetActorValueI(ActorValue::Index aiWhich);
@@ -127,7 +127,7 @@ struct FUN_005fa180_cls : public ActorValueOwner
 // pdb: TESCreature::GetActorValue | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiWhich
 // pdb locals: iresult
-int FUN_005fa180_cls::TESCreature_GetActorValueI(ActorValue::Index aiWhich)
+int TESCreature_View11::TESCreature_GetActorValueI(ActorValue::Index aiWhich)
 {
     int result = 0;
     if (ActorValue::GetFlag(aiWhich, 0x400))
@@ -181,7 +181,7 @@ void TESModelList::LoadStringChunk(TESModelList* apModelList, TESFile* apFile)
             apFile->GetChunkData(pChunkBuffer, 0);
             while (*pString)
             {
-                AddModel_00489fa0(pString);
+                TESModelList_AddNIFFile(pString);
                 pString += BSStringLength(pString) + 1;
             }
         }
@@ -211,7 +211,7 @@ void FileEntryListCollection::ClearAndDeleteArray()
     iTextureListCount = 0;
 }
 
-struct FUN_0048a2c0_shell
+struct TESTextureListArray_View // src: XBOX_RETAIL_PDB 0x822d0ed8 (old: FUN_0048a2c0_shell)
 {
     void TESTextureListArray_Copy(PathingLocation*);
 };
@@ -231,10 +231,10 @@ void TESModelList::BaseFormRecord(BaseFormComponent* apCopyFC)
     {
         const char* filename = list->GetItem();
         if (filename)
-            AddModel_00489fa0(filename);
+            TESModelList_AddNIFFile(filename);
         list = list->GetNext();
     }
-    ((FUN_0048a2c0_shell*)((char*)this + 0xc))->TESTextureListArray_Copy(((PathingRequest*)source)->GetOrigin());
+    ((TESTextureListArray_View*)((char*)this + 0xc))->TESTextureListArray_Copy(((PathingRequest*)source)->GetOrigin());
 }
 
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
@@ -248,11 +248,11 @@ struct SoundListView
 };
 // If the string is not already present, allocates a copy of it, copies the text into it, and appends it to the list at this+4.
 // @fnv 0x00489fa0
-// src: COMMUNITY 0x00489fa0
+// src: XBOX_DEBUG_PDB 0x8259da08 (was COMMUNITY)
 // pdb: TESModelList::AddNIFFile | TESModelList.obj | debug, call graph, high
 // pdb params: apFilename
 // pdb locals: iFilenameLen, pnifFilename
-void TESModelList::AddModel_00489fa0(const char* apFilename)
+void TESModelList::TESModelList_AddNIFFile(const char* apFilename)
 {
     if (!ContainsFile(apFilename))
     {
@@ -342,7 +342,7 @@ bool TESModelList::ContainsFile(const char* filename)
 }
 
 unsigned int __cdecl BSstrlen(const char* text);
-void __cdecl FUN_00406d30(char* destination, unsigned int capacity, const char* source);
+void __cdecl BSstrcpy(char* destination, unsigned int capacity, const char* source);
 void __cdecl TESForm_AddChunkArray(void* aeChunkID, char* apData, unsigned int aiSize);
 
 // If the model list is non-empty, concatenates its strings into a new buffer, copies it to destination, frees it, then clears the list data.
@@ -383,7 +383,7 @@ void TESModelList::CopyModelListToBuffer(void* aeModelListID, unsigned int aeTex
             iVarTmp = iStack7->GetItem();
             if (iVarTmp != 0)
             {
-                FUN_00406d30(puStack_18, iStack_c, iVarTmp);
+                BSstrcpy(puStack_18, iStack_c, iVarTmp);
                 count9 = BSstrlen(iVarTmp) + 1;
                 puStack_18 = puStack_18 + count9;
                 iStack_c = iStack_c - count9;

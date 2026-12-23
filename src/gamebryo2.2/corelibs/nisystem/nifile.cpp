@@ -6,7 +6,7 @@
 // pdb params: pcName, eMode, uiSize
 NiFile* NiFile::GetFile(const char* pcName, OpenMode eMode, unsigned int uiSize)
 {
-    return DAT_011ac224(pcName, eMode, uiSize);
+    return NiFile_ms_pfnFileCreateFunc(pcName, eMode, uiSize);
 }
 // The dispatch helper retains the original unoptimized request construction.
 #pragma optimize("", off)

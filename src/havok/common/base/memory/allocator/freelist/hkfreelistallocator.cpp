@@ -124,25 +124,25 @@ void hkFreeListAllocator::FreeBlocks(void** blocks, int nblocks, int nbytes)
 
 // The shared class has no declaration for this return-this destruction wrapper.
 // @fnv 0x00d603e0
-// src: GUESS 0x00d603e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a4ee38
 // pdb: hkFreeListAllocator::`scalar deleting destructor' | hkFreeListAllocator.obj | retail, vtable slot, high
-hkFreeListAllocator* __fastcall hkFreeListAllocator_ProcessAndReturnValue_00d603e0(hkFreeListAllocator* self, void*, unsigned int uiFlags)
+hkFreeListAllocator* __fastcall hkFreeListAllocator_ScalarDeletingDestructor(hkFreeListAllocator* self, void*, unsigned int uiFlags)
 {
     self->hkFreeListAllocator::hkFreeListAllocator_dtor();
     return self;
 }
 
-struct FUN_00d61f30_shell
+struct hkStringBuf_View // src: XBOX_RETAIL_PDB 0x82a510a0 (old: FUN_00d61f30_shell)
 {
     void hkStringBuf_clear();
     void AppendStrings(int s0, int s1, int s2, int s3, int s4, int s5);
-    void AppendStringsAfterInitialization(int a, int b, int c, int d, int e, int f);
+    void setJoin(int a, int b, int c, int d, int e, int f);
 };
 
 // Calls FUN_00d61cc0, then forwards the six arguments to AppendStrings.
 // @fnv 0x00d61f30
-// src: GUESS 0x00d61f30 (confidence: medium)
-void FUN_00d61f30_shell::AppendStringsAfterInitialization(int a, int b, int c, int d, int e, int f)
+// src: XBOX_RETAIL_PDB 0x82a51378
+void hkStringBuf_View::setJoin(int a, int b, int c, int d, int e, int f)
 {
     hkStringBuf_clear();
     AppendStrings(a, b, c, d, e, f);
@@ -150,10 +150,10 @@ void FUN_00d61f30_shell::AppendStringsAfterInitialization(int a, int b, int c, i
 
 // Zeroes a six-int buffer, fills it with memory statistics, then stores the second element into unk20.
 // @fnv 0x00d5f850
-// src: HAVOK_LIB 0x00d5f850
+// src: XBOX_RETAIL_PDB 0x82a4df28 (was HAVOK_LIB)
 // pdb: hkFreeListAllocator::resetPeakMemoryStatistics | hkFreeListAllocator.obj | retail, vtable slot, high
 // pdb locals: s
-void hkFreeListAllocator::resetPeakMemoryStatistics_00d5f850()
+void hkFreeListAllocator::hkFreeListAllocator_resetPeakMemoryStatistics()
 {
     int buf[6];
     buf[0] = 0;
@@ -167,17 +167,17 @@ void hkFreeListAllocator::resetPeakMemoryStatistics_00d5f850()
 }
 
 // @fnv 0x00d5f970
-// src: HAVOK_LIB 0x00d5f970
+// src: XBOX_RETAIL_PDB 0x82a4e080 (was HAVOK_LIB)
 // pdb: hkFreeListAllocator::blockAlloc | hkFreeListAllocator.obj | retail, vtable slot, high
 // pdb params: nbytes
-void hkFreeListAllocator::blockAlloc_00d5f970(int nbytes)
+void hkFreeListAllocator::hkFreeListAllocator_blockAlloc(int nbytes)
 {
     bufAlloc(nbytes);
 }
 
 // @fnv 0x00d5fba0
-// src: GUESS 0x00d5fba0 (confidence: low)
-int hkFreeListAllocator::GetUnkA94_00d5fba0()
+// src: XBOX_RETAIL_PDB 0x82a4e388
+int hkFreeListAllocator::getMemorySoftLimit()
 {
     return unkA94;
 }
@@ -223,10 +223,10 @@ extern char g_vtbl60270[];
 
 // Initializes the object: sets the vtable, initializes sub-objects and item array, resets state, and allocates the size-class table slots.
 // @fnv 0x00d60270
-// src: HAVOK_LIB 0x00d60270
+// src: XBOX_RETAIL_PDB 0x82a4ec90 (was HAVOK_LIB)
 // pdb: hkFreeListAllocator::hkFreeListAllocator | hkFreeListAllocator.obj | retail, object-file gap fill, high
 // pdb params: server
-hkFreeListAllocator* hkFreeListAllocator::hkFreeListAllocator_00d60270(int server)
+hkFreeListAllocator* hkFreeListAllocator::hkFreeListAllocator_Constructor(int server)
 {
     *reinterpret_cast<void**>(this) = g_vtbl60270;
     reinterpret_cast<Sub4*>(&m_cs)->hkCriticalSection_ctor(0xfa0);
@@ -402,7 +402,7 @@ struct SizeClassPool
     unsigned int m_24;
     int m_28;
 
-    void* AllocateElement();
+    void* hkFreeList_addSpace();
 };
 
 void __cdecl hkSetOutOfMemoryState(int);
@@ -414,10 +414,10 @@ struct ScopedCs
 };
 
 // @fnv 0x00d5fd70
-// src: HAVOK_LIB 0x00d5fd70
+// src: XBOX_RETAIL_PDB 0x82a4e5f8 (was HAVOK_LIB)
 // pdb: hkFreeListAllocator::blockAllocBatch | hkFreeListAllocator.obj | retail, vtable slot, high
 // pdb params: blocksOut, nblocks, nbytes
-void hkFreeListAllocator::blockAllocBatch_00d5fd70(void** blocksOut, int nblocks, int nbytes)
+void hkFreeListAllocator::hkFreeListAllocator_blockAllocBatch(void** blocksOut, int nblocks, int nbytes)
 {
     ScopedCs guard;
     guard.owner = this;
@@ -462,7 +462,7 @@ void hkFreeListAllocator::blockAllocBatch_00d5fd70(void** blocksOut, int nblocks
             }
             else
             {
-                *cur = pool->AllocateElement();
+                *cur = pool->hkFreeList_addSpace();
                 cur++;
             }
             start = cur;
@@ -519,8 +519,8 @@ struct hkFreeListW
     {
         return _getNumBlocks(m_pFreeBlocks) + _getNumBlocks(m_activeBlocks);
     }
-    void CollectFreeNodes(hkFreeListBlock** blocks, int numBlocks);
-    void walkMemory_00dd78f0(hkMemoryWalkCallback callback, int pool, void* param);
+    void hkFreeList_getBlocks(hkFreeListBlock** blocks, int numBlocks);
+    void hkFreeList_walkMemory(hkMemoryWalkCallback callback, int pool, void* param);
 };
 
 struct hkMemoryAllocatorW
@@ -611,7 +611,7 @@ int hkFreeListAllocator::walkMemory(hkMemoryWalkCallback callback, void* param)
         {
             hkFreeListW* freeList = m_pFreeLists[i];
             int numListBlocks = freeList->getTotalNumBlocks();
-            freeList->CollectFreeNodes(cur, numListBlocks);
+            freeList->hkFreeList_getBlocks(cur, numListBlocks);
             cur += numListBlocks;
         }
     }
@@ -637,7 +637,7 @@ int hkFreeListAllocator::walkMemory(hkMemoryWalkCallback callback, void* param)
 
     for (int i = 0; i < m_iFreeListCount; i++)
     {
-        m_pFreeLists[i]->walkMemory_00dd78f0(callback, i + 1, param);
+        m_pFreeLists[i]->hkFreeList_walkMemory(callback, i + 1, param);
     }
     return 0;
 }
@@ -671,10 +671,10 @@ struct PoolFallbackAlloc
 
 // Returns apBlock to the pool free list for sizes up to 0x280 bytes, or to the embedded large allocator for larger sizes, updating m_iTotal.
 // @fnv 0x00d5f980
-// src: HAVOK_LIB 0x00d5f980
+// src: XBOX_RETAIL_PDB 0x82a4e0b8 (was HAVOK_LIB)
 // pdb: hkFreeListAllocator::blockFree | hkFreeListAllocator.obj | retail, vtable slot, high
 // pdb params: p, nbytes
-void hkFreeListAllocator::blockFree_00d5f980(void* p, int nbytes)
+void hkFreeListAllocator::hkFreeListAllocator_blockFree(void* p, int nbytes)
 {
     if (p == 0)
         return;
@@ -776,11 +776,11 @@ struct HkFLA_Sub
 
 // Gathers aggregate statistics from all elements into out while holding the critical section.
 // @fnv 0x00d5f750
-// src: HAVOK_LIB 0x00d5f750
+// src: XBOX_RETAIL_PDB 0x82a4ddc8 (was HAVOK_LIB)
 // pdb: hkFreeListAllocator::getMemoryStatistics | hkFreeListAllocator.obj | retail, vtable slot, high
 // pdb params: stats
 // pdb locals: freeStats
-void hkFreeListAllocator::getMemoryStatistics_00d5f750(HkFLA_Stats* stats)
+void hkFreeListAllocator::hkFreeListAllocator_getMemoryStatistics(HkFLA_Stats* stats)
 {
     CriticalSection* cs = &m_cs;
     EnterCriticalSection((void*)cs);
@@ -824,9 +824,9 @@ struct ItemObj
 
 // Locks m_cs, sets *p to 1, calls each item's method until its output byte is zero, then returns p.
 // @fnv 0x00d5f890
-// src: HAVOK_LIB 0x00d5f890
+// src: XBOX_RETAIL_PDB 0x82a4df88 (was HAVOK_LIB)
 // pdb: hkFreeListAllocator::isOk | hkFreeListAllocator.obj | retail, vtable slot, high
-bool* __thiscall hkFreeListAllocator::isOk_00d5f890(bool* __restrict pbSuccess)
+bool* __thiscall hkFreeListAllocator::isOk(bool* __restrict pbSuccess)
 {
     EnterCriticalSection(&m_cs);
     *pbSuccess = 1;
@@ -844,7 +844,7 @@ bool* __thiscall hkFreeListAllocator::isOk_00d5f890(bool* __restrict pbSuccess)
     return pbSuccess;
 }
 
-struct FUN_00d5fac0_item
+struct hkFreeList_View // src: XBOX_RETAIL_PDB 0x82ad8c70 (old: FUN_00d5fac0_item)
 {
     int unk00;
     int m_04;
@@ -861,7 +861,7 @@ struct FUN_00d5fac0_item
     void freeAllFreeBlocks();
 };
 
-struct FUN_00d5fac0_sub
+struct hkLargeBlockAllocator_View2 // src: XBOX_RETAIL_PDB 0x82ada9f0 (old: FUN_00d5fac0_sub)
 {
     int unk00;
     void PurgeAndSelectBlock();
@@ -882,7 +882,7 @@ void hkFreeListAllocator::garbageCollect()
         flag = false;
         for (int i = 0; i < m_uiItemCount; ++i)
         {
-            FUN_00d5fac0_item* p = reinterpret_cast<FUN_00d5fac0_item*>(m_apBlocks[i]);
+            hkFreeList_View* p = reinterpret_cast<hkFreeList_View*>(m_apBlocks[i]);
             int saved = p->m_28;
             if (p->findGarbage() < 0)
             {
@@ -896,7 +896,7 @@ void hkFreeListAllocator::garbageCollect()
             m_1c += (p->m_28 - saved) * p->m_04;
         }
     } while (flag && retry);
-    reinterpret_cast<FUN_00d5fac0_sub*>(m_server)->PurgeAndSelectBlock();
+    reinterpret_cast<hkLargeBlockAllocator_View2*>(m_server)->PurgeAndSelectBlock();
     LeaveCriticalSection(cs);
 }
 
@@ -920,7 +920,7 @@ struct hkPoolBucket
     char* bump;            // +0x20 next element inside the current block
     char* bumpEnd;         // +0x24 end of the current block
     int count;             // +0x28 number of elements handed out
-    void* AllocateElement();  // carve a new element out of a fresh block
+    void* hkFreeList_addSpace();  // carve a new element out of a fresh block
 };
 
 // Allocator used for requests that are too large for the size classes.
@@ -941,10 +941,10 @@ struct hkPoolLarge
 
 // Allocates a block of the requested size from the pool's free list, bump allocator, or large allocator, and updates the high-water mark for free memory.
 // @fnv 0x00d5fca0
-// src: HAVOK_LIB 0x00d5fca0
+// src: XBOX_RETAIL_PDB 0x82a4e4d0 (was HAVOK_LIB)
 // pdb: hkFreeListAllocator::bufAlloc | hkFreeListAllocator.obj | retail, vtable slot, high
 // pdb params: reqNumInOut
-void* hkFreeListAllocator::bufAlloc_00d5fca0(int* reqNumInOut)
+void* hkFreeListAllocator::hkFreeListAllocator_bufAlloc(int* reqNumInOut)
 {
     int size = *reqNumInOut;
     EnterCriticalSection(&this->m_lock);
@@ -962,7 +962,7 @@ void* hkFreeListAllocator::bufAlloc_00d5fca0(int* reqNumInOut)
         }
         else if (b->bump >= b->bumpEnd)
         {
-            result = b->AllocateElement();
+            result = b->hkFreeList_addSpace();
         }
         else
         {
@@ -995,9 +995,9 @@ struct QuitLargeBlockView
 
 // Frees each non-null free list, nulls later matching pointers, then calls the large-block allocator's cleanup.
 // @fnv 0x00d5ff50
-// src: HAVOK_LIB 0x00d5ff50
+// src: XBOX_RETAIL_PDB 0x82a4e878 (was HAVOK_LIB)
 // pdb: hkFreeListAllocator::quit | hkFreeListAllocator.obj | retail, vtable slot, high
-void hkFreeListAllocator::quit_00d5ff50()
+void hkFreeListAllocator::hkFreeListAllocator_quit()
 {
     if (m_iFreeListCount > 0)
     {
@@ -1031,7 +1031,7 @@ void hkFreeListAllocator::quit_00d5ff50()
     reinterpret_cast<QuitLargeBlockView*>(m_server)->ProcessAllItems();
 }
 
-extern "C" int DAT_010d1464;
+extern "C" int hkFreeListAllocator_vftable; // src: EXE 0x010d1464 (old: DAT_010d1464)
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 
 struct EmbeddedMember
@@ -1045,8 +1045,8 @@ struct EmbeddedMember
 // pdb: hkFreeListAllocator::~hkFreeListAllocator | hkFreeListAllocator.obj | retail, object-file gap fill, high
 void hkFreeListAllocator::hkFreeListAllocator_dtor()
 {
-    *reinterpret_cast<void**>(this) = &DAT_010d1464;
-    hkFreeListAllocator::quit_00d5ff50();
+    *reinterpret_cast<void**>(this) = &hkFreeListAllocator_vftable;
+    hkFreeListAllocator::hkFreeListAllocator_quit();
     FreeList* end = m_lastFreeList + 41;
     for (int i = 40; i >= 0; --i)
     {

@@ -125,13 +125,13 @@ struct Drawer
     void drawFramesD(int id, int tag);
     void drawPivotsD(int id, int tag);
 
-    void UpdateFields_00de7f20(const hkpConstraintInstanceD* constraint, hkDebugDisplayHandlerD* displayHandler, int id,
+    void hkpHingeDrawer_drawConstraint(const hkpConstraintInstanceD* constraint, hkDebugDisplayHandlerD* displayHandler, int id,
                       int tag);
 };
 
 // @fnv 0x00de7f20
-// src: GUESS 0x00de7f20 (confidence: low)
-void Drawer::UpdateFields_00de7f20(const hkpConstraintInstanceD* constraint, hkDebugDisplayHandlerD* displayHandler, int id,
+// src: XBOX_RETAIL_PDB 0x82aed680 (confidence: medium)
+void Drawer::hkpHingeDrawer_drawConstraint(const hkpConstraintInstanceD* constraint, hkDebugDisplayHandlerD* displayHandler, int id,
                           int tag)
 {
     hkpHingeConstraintDataD* data = constraint->m_data;

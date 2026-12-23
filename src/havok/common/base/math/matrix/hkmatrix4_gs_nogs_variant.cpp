@@ -4,7 +4,7 @@
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkmatrix4.cpp
 #include "../../../../../../include/hkMatrix4.h"
 
-struct CB20B0_Class
+struct hkTransform_View2 // src: XBOX_DEBUG_PDB 0x83355810 (old: CB20B0_Class)
 {
     void hkTransform_set4x4ColumnMajor(void* p);
 };
@@ -35,7 +35,7 @@ struct TargetBlockCDF
 {
     void hkMatrix3_setMul(SourceBlockCDF* aTb, int bTc);
 };
-struct FUN_00cdf230_cls
+struct hkpRagdollConstraintData_View8 // src: XBOX_RETAIL_PDB 0x829b9740 (old: FUN_00cdf230_cls)
 {
     int unk00;
     int unk04;
@@ -71,7 +71,7 @@ struct FUN_00de8910_Class
     float unk04;
     float unk08;
     float unk0c;
-    void UpdateState_00de8910(float s);
+    void hkMatrix4_invert(float s);
 };
 struct FUN_00de8da0_Class
 {
@@ -82,7 +82,7 @@ struct FUN_00de8da0_Class
     void hkMatrix4_setMul(void* dst, const float* src);
 };
 // src: GUESS 0x00de8910 (confidence: low)
-void FUN_00de8910_Class::UpdateState_00de8910(float s)
+void FUN_00de8910_Class::hkMatrix4_invert(float s)
 {
     unk00 = s;
     unsigned u = (unsigned)(int)s;
@@ -202,14 +202,14 @@ enum S00de92d0_Result
 };
 
 // local form of hkMatrix3: 0x00de92d0 needs inline construction/rows/vector operations; shared form gives 320 bytes vs exe 311.
-class S00de92d0_Matrix3
+class hkMatrix3_View9 // src: XBOX_RETAIL_PDB 0x829afa08 (old: S00de92d0_Matrix3)
 {
   public:
     S00de92d0_Vector4 m_kColumn0;
     S00de92d0_Vector4 m_kColumn1;
     S00de92d0_Vector4 m_kColumn2;
 
-    __forceinline S00de92d0_Matrix3()
+    __forceinline hkMatrix3_View9()
     {}
     __forceinline S00de92d0_Vector4& getColumn(int x)
     {
@@ -225,7 +225,7 @@ class S00de92d0_Matrix3
         getColumn(1).set(r0(1), r1(1), r2(1));
         getColumn(2).set(r0(2), r1(2), r2(2));
     }
-    S00de92d0_Result invert_00cd4f10(float epsilon);
+    S00de92d0_Result hkMatrix3_invert(float epsilon);
     __forceinline void multiplyVector(const S00de92d0_Vector4& v, S00de92d0_Vector4& resultOut) const
     {
         S00de92d0_Vector4 xb;
@@ -244,23 +244,23 @@ class S00de92d0_Matrix3
     }
 };
 
-class S00de92d0_GeometryProcessing
+class hkGeometryProcessing_View // src: XBOX_RETAIL_PDB 0x82aee938 (old: S00de92d0_GeometryProcessing)
 {
   public:
-    static bool __cdecl EvaluateValue_00de92d0(const S00de92d0_Vector4& p0, const S00de92d0_Vector4& p1,
+    static bool __cdecl intersectPlanes(const S00de92d0_Vector4& p0, const S00de92d0_Vector4& p1,
                                      const S00de92d0_Vector4& p2, S00de92d0_Vector4& intersection);
 };
 
 // @fnv 0x00de92d0
-// src: GUESS 0x00de92d0 (confidence: low)
-bool __cdecl S00de92d0_GeometryProcessing::EvaluateValue_00de92d0(const S00de92d0_Vector4& p0, const S00de92d0_Vector4& p1,
+// src: XBOX_RETAIL_PDB 0x82aee938
+bool __cdecl hkGeometryProcessing_View::intersectPlanes(const S00de92d0_Vector4& p0, const S00de92d0_Vector4& p1,
                                                         const S00de92d0_Vector4& p2, S00de92d0_Vector4& intersection)
 {
-    S00de92d0_Matrix3 m;
+    hkMatrix3_View9 m;
     S00de92d0_Vector4 d;
     d.set(-p0.getSimdAt(3), -p1.getSimdAt(3), -p2.getSimdAt(3), 0.0f);
     m.setRows(p0, p1, p2);
-    if (m.invert_00cd4f10(1.192092896e-07f) == S00de92d0_SUCCESS)
+    if (m.hkMatrix3_invert(1.192092896e-07f) == S00de92d0_SUCCESS)
     {
         m.multiplyVector(d, intersection);
         return true;

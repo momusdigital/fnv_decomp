@@ -99,14 +99,14 @@ extern const char* DAT_01188f84[5];
 class NiSourceTexture;
 class NiRTTI;
 extern TES* g_TES;
-extern NiRTTI DAT_011f444c;
+extern NiRTTI NiSourceTexture_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e8c (old: DAT_011f444c)
 bool NiObject_IsKindOf(const NiRTTI*, NiAVObject*);
 
 class TESTopic;
 template <class T> class BSSimpleList;
 extern NiNode* DAT_011c6328;
 extern NiControllerManager* DAT_011c6324;
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 const NiFixedString& BSXFlags_Tag();
 const NiFixedString& get_g_EditorMarker();
 const NiFixedString& get_g_EditorMarker0();
@@ -115,7 +115,7 @@ const NiFixedString& get_g_EditorMarker2();
 int BSstricmp(const char*, const char*);
 extern "C" int _strnicmp(const char*, const char*, unsigned int);
 
-extern NiRTTI DAT_012024e0;
+extern NiRTTI NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b00 (old: DAT_012024e0)
 int BSSM_ShaderPropertyIsLighting(NiProperty*);
 class TESObjectLIGH;
 
@@ -141,6 +141,6 @@ class RecipeCraftingInfo
     int m_iRequiredLevel, m_iSkill, CategoryID, SubCategoryID;
 };
 class INISettingCollection;
-extern SettingT<INISettingCollection> DAT_011d5a30;
+extern SettingT<INISettingCollection> BSFaceGenManager_bFixNormals; // src: XBOX_RETAIL_PDB 0x8301d728 (old: DAT_011d5a30)
 extern bool DAT_012677a3;
 #endif

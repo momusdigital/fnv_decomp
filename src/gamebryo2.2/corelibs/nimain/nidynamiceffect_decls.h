@@ -46,7 +46,7 @@ inline NiTListItem<NiNode*>* NiDynamicEffectNewListItem()
     Pool::ms_kPoolState.Unlock();
     return reinterpret_cast<NiTListItem<NiNode*>*>(item);
 }
-extern volatile long DAT_011a9b58;
+extern volatile long NiDynamicEffect_ms_iNextIndex; // src: XBOX_RETAIL_PDB 0x83043b88 (old: DAT_011a9b58)
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 50
 typedef char NiDynamicEffect_size_check[(sizeof(NiDynamicEffect) == 0xc4) ? 1 : -1];

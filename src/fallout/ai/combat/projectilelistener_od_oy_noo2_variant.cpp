@@ -71,10 +71,10 @@ class AllRayHits9C64 : public RayHitCollector9C64
     RayHitArray9C64 m_kHits;
 };
 
-class PickData9C64
+class bhkPickData_View2 // src: XBOX_DEBUG_PDB 0x825c5788 (old: PickData9C64)
 {
   public:
-    PickData9C64();
+    bhkPickData_View2();
     void SetFrom(const NiPoint3& kFrom);
     void SetTo(const NiPoint3& arLength);
     void SetCollector(AllRayHits9C64* pkCollector);
@@ -159,7 +159,7 @@ class Node9C64;
 
 class ExtraList9C64;
 
-class Ref9C64
+class BSFile_View22 // src: XBOX_DEBUG_PDB 0x83005080 (old: Ref9C64)
 {
   public:
     virtual void v000();
@@ -490,7 +490,7 @@ class Owner9C64
     virtual void v320();
     virtual void v324();
     virtual void v328();
-    virtual void Notify(Ref9C64* pkRef, NiPoint3* pkPoint, NiPoint3* pkNormal, void* pvObject, unsigned int uiData,
+    virtual void Notify(BSFile_View22* pkRef, NiPoint3* pkPoint, NiPoint3* pkNormal, void* pvObject, unsigned int uiData,
                         int iType);
     float GetLooking() const;
     Form9C64* GetForm();
@@ -519,15 +519,15 @@ class Event9C64
 
 extern NiRTTI bhkCollisionBox_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268444 (old: DAT_01268444/g_01268444/g_kRTTI9C64/g_pcCBEA40Name)
 
-Ref9C64* __cdecl GetReferenceFromObject(void* pvObject);
-NiPoint3& __cdecl FUN_00458620(NiPoint3& kOut, const hkVector4& kIn);
+BSFile_View22* __cdecl GetReferenceFromObject(void* pvObject);
+NiPoint3& __cdecl HK2NI_2(NiPoint3& kOut, const hkVector4& kIn);
 NiPoint3& __cdecl HK2NINS(NiPoint3& arNiP, const hkVector4& arhkV);
 void* __cdecl hkpGetPhantom(const void* pvObject);
 WorldObject9C64* __cdecl bhkEntity_Getbhk(void* apEnt);
 bool __cdecl Script_SetActionFlag(void* pvForm, ExtraList9C64* pkExtra, unsigned int uiFlag);
 bool __cdecl NiObject_IsKindOf(NiRTTI* pkRTTI, WorldObject9C64* pkObject);
 CollisionObject9C64* __cdecl FindFirstCollisionObject(Node9C64* ap3D);
-bool __cdecl Projectile_PickSceneGraph(PickData9C64* apPickData, Node9C64* apObject, bool abIgnoreHead, bool abSort);
+bool __cdecl Projectile_PickSceneGraph(bhkPickData_View2* apPickData, Node9C64* apObject, bool abIgnoreHead, bool abSort);
 
 class Listener9C64
 {
@@ -692,9 +692,9 @@ void Listener9C64::ProjectileListener_contactPointAddedCallback(void* apProxy, E
     Owner9C64* pkOwner = m_pkOwnerManager;
     if (!pkOwner)
         return;
-    Ref9C64* pkRef = GetReferenceFromObject(point->m_pvObject);
+    BSFile_View22* pkRef = GetReferenceFromObject(point->m_pvObject);
     NiPoint3 kPoint;
-    FUN_00458620(kPoint, point->GetPosition());
+    HK2NI_2(kPoint, point->GetPosition());
     NiPoint3 kNormal;
     HK2NINS(kNormal, point->GetPlaneNormal());
     void* pvObject = point->m_pvObject;
@@ -718,7 +718,7 @@ void Listener9C64::ProjectileListener_contactPointAddedCallback(void* apProxy, E
         WorldObject9C64* pkRefObject = pkCollision ? pkCollision->GetWorldObject() : 0;
         if (pkRefObject && (pkRefObject->GetFilter().IsFlagSet() || !pkRefObject->IsFixed()))
         {
-            PickData9C64 kPick;
+            bhkPickData_View2 kPick;
             NiPoint3 kFrom;
             NiPoint3 kRay;
             NiPoint3 kForward;

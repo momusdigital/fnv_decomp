@@ -41,7 +41,7 @@ int TargetClass::ComputeValue_00db7860()
 // FUN_00db7870 : constructor taking one argument. Installs the class vtable,
 // sets a 16-bit flag to 1 and stores the bitwise complement of the argument.
 
-extern int DAT_010d538c;
+extern int hkCrc32StreamWriter_vftable; // src: EXE 0x010d538c (old: DAT_010d538c)
 
 struct FUN_00db7870_cls
 {
@@ -57,7 +57,7 @@ struct FUN_00db7870_cls
 FUN_00db7870_cls::FUN_00db7870_cls(unsigned int value)
 {
     m_w06 = 1;
-    m_pVTable = (void*)&DAT_010d538c;
+    m_pVTable = (void*)&hkCrc32StreamWriter_vftable;
     m_dw08 = ~value;
 }
 

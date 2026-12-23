@@ -21,9 +21,9 @@ public:
         int unk0C;
 
         ~SoundState();
-        bool FUN_00ad8ce0();
-        void FUN_00ad88f0();
-        void FUN_00ad8d10();
+        bool BSSoundHandle_IsValid();
+        void BSSoundHandle_Stop();
+        void BSSoundHandle_Release();
     };
 
     struct LightState
@@ -65,9 +65,9 @@ public:
 
     void ClearTargetList();
     unsigned short GetSaveRecordSize(unsigned int);
-    unsigned short GetSaveSize_0081ad00(unsigned int aiFlags);
-    bool IsAboveZero();
-    void FUN_008196e0();
-    MagicCaster* FUN_009185e0();
+    unsigned short MagicFogProjectile_GetSaveSize(unsigned int aiFlags);
+    bool MagicLight_IsFading();
+    void MagicFogProjectile_Destructor();
+    MagicCaster* TrespassPackage_GetWarningMaxLevel();
     void* DestroyIfFlagged(unsigned int);
 };

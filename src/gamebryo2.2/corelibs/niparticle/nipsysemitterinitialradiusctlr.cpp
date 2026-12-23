@@ -4,13 +4,13 @@
 #include "../../../../include/NiPSysModifierFloatCtlr.h"
 #include "../../../../include/StrArr.h"
 
-extern "C" void* g_01202748;
+extern "C" void* NiPSysEmitterInitialRadiusCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091e40 (old: g_01202748)
 
 // @fnv 0x00c2b750
 // src: COMMUNITY 0x00c2b750
 void* __cdecl NiPSysEmitterInitialRadiusCtlr_GetRTTI()
 {
-    return &g_01202748;
+    return &NiPSysEmitterInitialRadiusCtlr_ms_RTTI;
 }
 
 // pdb: class NiPSysEmitterInitialRadiusCtlr, size 0x40, bases: NiPSysModifierFloatCtlr, 0 members
@@ -22,7 +22,7 @@ struct NiPSysEmitterInitialRadiusCtlr : NiPSysModifierFloatCtlr
 
     void GetTargetFloatValue_00c2b760(float& fOut) const;
     void SetTargetFloatValue_00c2b770(float value);
-    NiPSysEmitterInitialRadiusCtlr* CreateClone_00c2b780(void* pvProcess);
+    NiPSysEmitterInitialRadiusCtlr* CreateClone(void* pvProcess);
 };
 
 // @fnv 0x00c2b760
@@ -41,8 +41,8 @@ void __thiscall NiPSysEmitterInitialRadiusCtlr::SetTargetFloatValue_00c2b770(flo
 }
 
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
-// Appends the string returned by _FUN_00a7d330(g_01202748) to pkStrings, growing it via SetSize when full and storing it with SetAt.
+char* __cdecl NiGetViewerString_2(const char*);
+// Appends the string returned by NiGetViewerString_2(NiPSysEmitterInitialRadiusCtlr_ms_RTTI) to pkStrings, growing it via SetSize when full and storing it with SetAt.
 // @fnv 0x00c2b820
 // src: XBOX_PDB 0x00c2b820
 // pdb: NiPSysEmitterInitialRadiusCtlr::GetViewerStrings | NiPSysEmitterInitialRadiusCtlr.obj | retail, upstream name already matches, high
@@ -50,7 +50,7 @@ char* __cdecl _FUN_00a7d330(const char*);
 void __stdcall NiPSysEmitterInitialRadiusCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* psz = _FUN_00a7d330((const char*)g_01202748);
+    char* psz = NiGetViewerString_2((const char*)NiPSysEmitterInitialRadiusCtlr_ms_RTTI);
     unsigned int uiIdx = pkStrings->m_usSize;
     if (uiIdx >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIdx + pkStrings->m_usGrowBy);
@@ -61,8 +61,8 @@ void __stdcall NiPSysEmitterInitialRadiusCtlr_GetViewerStrings(StrArr* pkStrings
 void __cdecl FUN_00c32de0();
 
 // @fnv 0x00c2b780
-// src: XBOX_PDB 0x00c2b780
-NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::CreateClone_00c2b780(void* pvProcess)
+// src: XBOX_RETAIL_PDB 0x82889768 (was XBOX_PDB)
+NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::CreateClone(void* pvProcess)
 {
     NiPSysEmitterInitialRadiusCtlr* pkClone = new NiPSysEmitterInitialRadiusCtlr;
     typedef void (__thiscall* CopyModifierData)(NiPSysModifierFloatCtlr*, NiPSysModifierFloatCtlr*, void*);

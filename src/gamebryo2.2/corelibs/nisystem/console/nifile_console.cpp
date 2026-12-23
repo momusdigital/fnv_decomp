@@ -88,14 +88,14 @@ int S_00aa15f0::GetFileSize()
 // Installs the NiFile vtable, opens the file with fopen-style mode string
 // selected from the open mode, records good/bad and allocates a read buffer.
 
-extern int DAT_010a2490;
+extern int NiFile_vftable; // src: EXE 0x010a2490 (old: DAT_010a2490)
 extern const char kModeReadBinary[];
 extern const char kModeWriteBinary[];
 
 typedef struct _iobuf FILE;
 
 extern "C" int __cdecl FUN_00ec9a5e(FILE** ppFile, const char* name, const char* mode);
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl _NiMalloc_2(unsigned int size);
 
 struct NiBinaryStreamBase
 {
@@ -106,7 +106,7 @@ struct NiBinaryStreamBase
     virtual void vFirst();
 };
 
-struct FUN_00aa14d0_cls : NiBinaryStreamBase
+struct NiFile_View : NiBinaryStreamBase // src: EXE 0x010a2490 (old: FUN_00aa14d0_cls)
 {
     unsigned int m_uiBufferAllocSize;
     unsigned int m_uiBufferReadSize;
@@ -117,12 +117,13 @@ struct FUN_00aa14d0_cls : NiBinaryStreamBase
     unsigned int m_eMode;
     unsigned char m_bGood;
 
-    FUN_00aa14d0_cls(const char* name, unsigned int mode, unsigned int bufSize);
+    NiFile_View(const char* name, unsigned int mode, unsigned int bufSize);
     void NiFile_SetEndianSwap(unsigned int);
 };
 
 // @fnv 0x00aa14d0
-FUN_00aa14d0_cls::FUN_00aa14d0_cls(const char* name, unsigned int mode, unsigned int bufSize)
+// src: XBOX_RETAIL_PDB 0x8286f048
+NiFile_View::NiFile_View(const char* name, unsigned int mode, unsigned int bufSize)
 {
     NiFile_SetEndianSwap(0);
     m_uiTotalFileSize = 0;
@@ -140,7 +141,7 @@ FUN_00aa14d0_cls::FUN_00aa14d0_cls(const char* name, unsigned int mode, unsigned
     m_uiBufferReadSize = 0;
     m_uiPos = 0;
     if ((unsigned char)bOpened != 0 && bufSize > 0)
-        m_pBuffer = (char*)_NiMalloc_00aa1070(bufSize);
+        m_pBuffer = (char*)_NiMalloc_2(bufSize);
     else
         m_pBuffer = 0;
 }
@@ -158,7 +159,7 @@ bool __cdecl IsDirectory(const char* pcPath)
 
 int __cdecl FUN_00aa85c0(void*, int, int);
 
-struct FUN_00aa16d0_cls : NiFile
+struct NiFile_View2 : NiFile // src: XBOX_RETAIL_PDB 0x8286f520 (old: FUN_00aa16d0_cls)
 {
     void NiFile_Seek(unsigned int iOffset, unsigned int iWhence);
 };
@@ -168,7 +169,7 @@ struct FUN_00aa16d0_cls : NiFile
 // src: XBOX_PDB 0x00aa16d0
 // pdb: NiFile::Seek | NiFile_Xenon.obj | retail, upstream name already matches, high
 // pdb params: iNumBytes
-void FUN_00aa16d0_cls::NiFile_Seek(unsigned int iOffset, unsigned int iWhence)
+void NiFile_View2::NiFile_Seek(unsigned int iOffset, unsigned int iWhence)
 {
     if (!m_bGood)
     {
@@ -197,13 +198,13 @@ void FUN_00aa16d0_cls::NiFile_Seek(unsigned int iOffset, unsigned int iWhence)
     }
 }
 
-class AA1F10BinaryStream
+class NiBinaryStream_View3 // src: XBOX_RETAIL_PDB 0x828705a0 (confidence: medium) (old: AA1F10BinaryStream)
 {
   public:
     void* m_ppVirtualMethodTable;
     unsigned int m_uiStreamFlags;
-    unsigned int(__cdecl* m_pfnRead)(AA1F10BinaryStream*, void*, unsigned int, unsigned int*, unsigned int);
-    unsigned int(__cdecl* m_pfnWrite)(AA1F10BinaryStream*, const void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnRead)(NiBinaryStream_View3*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnWrite)(NiBinaryStream_View3*, const void*, unsigned int, unsigned int*, unsigned int);
 
     unsigned int BinaryRead(void* pvBuffer, unsigned int uiTotalBytes, unsigned int* puiComponentSizes,
                             unsigned int uiNumComponents)
@@ -226,7 +227,7 @@ class AA1F10BinaryStream
 // pdb: NiBinaryStream::GetLine | NiBinaryStream.obj | retail, object-file run extension, low
 // pdb params: pBuffer, uiMaxBytes
 // pdb locals: uiBytesRead, i, c, uiRead
-unsigned int AA1F10BinaryStream::ReadLine(char* pcLineBuffer, unsigned int uiMaxBytes)
+unsigned int NiBinaryStream_View3::ReadLine(char* pcLineBuffer, unsigned int uiMaxBytes)
 {
     unsigned int uiBytesRead = 0;
     unsigned int i = 0;
@@ -265,7 +266,7 @@ struct NiFileFlushExposer : NiFile
         return Flush();
     }
 };
-struct FUN_00aa18c0 : NiBinaryStream
+struct NiFile_View3 : NiBinaryStream // src: EXE 0x010a2490 (old: FUN_00aa18c0)
 {
     unsigned int m_uiBufferAllocSize;
     unsigned int m_uiBufferReadSize;
@@ -275,7 +276,7 @@ struct FUN_00aa18c0 : NiBinaryStream
     FILE* m_pFile;
     NiFile::OpenMode m_eMode;
     bool m_bGood;
-    virtual ~FUN_00aa18c0();
+    virtual ~NiFile_View3();
     void operator delete(void* p)
     {
         g_memoryManager._DeallocateAlias(p);
@@ -283,7 +284,7 @@ struct FUN_00aa18c0 : NiBinaryStream
 };
 // When m_bGood and m_pFile are set, flushes and closes the file, then frees m_pBuffer.
 // @fnv 0x00aa18c0
-FUN_00aa18c0::~FUN_00aa18c0()
+NiFile_View3::~NiFile_View3()
 {
     if (m_bGood && m_pFile)
     {

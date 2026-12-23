@@ -65,12 +65,13 @@ struct ListX
 {
     ~ListX();
 };
-struct FUN_004f3360 : ListX
+struct TESRegionDataList_View5 : ListX // src: XBOX_RETAIL_PDB 0x8231e830 (old: FUN_004f3360)
 {
-    ~FUN_004f3360();
+    ~TESRegionDataList_View5();
 };
 // @fnv 0x004f3360
-FUN_004f3360::~FUN_004f3360()
+// src: XBOX_RETAIL_PDB 0x8231e830
+TESRegionDataList_View5::~TESRegionDataList_View5()
 {
     ((RegionDataList*)(void*)this)->Clear();
 }
@@ -84,7 +85,7 @@ struct ProbeBase
     virtual unsigned int v10();
 };
 
-class FUN_004f33c0_cls
+class TESRegionDataList // src: XBOX_DEBUG_PDB 0x8263b380 (old: FUN_004f33c0_cls)
 {
   public:
     int TESRegionDataList_Find(unsigned int aFind);
@@ -97,7 +98,7 @@ class FUN_004f33c0_cls
 // src: COMMUNITY 0x004f33c0
 // pdb: TESRegionDataList::Add | TESRegionDataList.obj | debug, upstream name already matches, high
 // pdb params: apData
-bool FUN_004f33c0_cls::TESRegionDataList_Add(ProbeBase* apData)
+bool TESRegionDataList::TESRegionDataList_Add(ProbeBase* apData)
 {
     if (apData == 0 || TESRegionDataList_Find(apData->v10()))
     {

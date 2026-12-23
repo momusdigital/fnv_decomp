@@ -19,15 +19,16 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e01b30();
-    CpuObject* FUN_00e01be0(unsigned int flags);
+    void hkxSkinBinding_Destructor();
+    CpuObject* hkxSkinBinding_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00e01b30, then if bit 0 of flags is set, invokes the allocator's virtual method on this with size, and returns this.
+// Calls hkxSkinBinding_Destructor, then if bit 0 of flags is set, invokes the allocator's virtual method on this with size, and returns this.
 // @fnv 0x00e01be0
+// src: XBOX_RETAIL_PDB 0x82b08d28
 // pdb: hkxSkinBinding::`scalar deleting destructor' | hkxSkinBindingClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00e01be0(unsigned int flags)
+CpuObject* CpuObject::hkxSkinBinding_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e01b30();
+    hkxSkinBinding_Destructor();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

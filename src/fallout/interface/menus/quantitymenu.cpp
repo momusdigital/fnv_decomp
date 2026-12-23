@@ -22,20 +22,20 @@ void SleepWaitMenu::AssignTileByID(int index, Tile* tile)
 
 namespace fnv_007abdf0 {
 int __cdecl Interface_GetCurrentRenderedMenu();
-extern SleepWaitMenu* DAT_011da618;
-// If DAT_011da618 is set, sets its tile to 0x1772/1, then calls FUN_00a1d9e0 or FUN_00a1d910 depending on FUN_00707ad0.
+extern SleepWaitMenu* QuantityMenu_pMe; // src: XBOX_RETAIL_PDB 0x83073088 (old: DAT_011da618)
+// If QuantityMenu_pMe is set, sets its tile to 0x1772/1, then calls FUN_00a1d9e0 or Menu_StartFadeOut depending on FUN_00707ad0.
 // @fnv 0x007abdf0
 // src: XBOX_PDB 0x007abdf0
 // pdb: QuantityMenu::Close | QuantityMenu.obj | retail, upstream name already matches, high
 void QuantityMenu_Close()
 {
-    if (DAT_011da618)
+    if (QuantityMenu_pMe)
     {
-        DAT_011da618->FUN_00726070()->Set(0x1772, 1);
+        QuantityMenu_pMe->FUN_00726070()->Set(0x1772, 1);
         if (Interface_GetCurrentRenderedMenu())
-            DAT_011da618->InstantFadeOut();
+            QuantityMenu_pMe->InstantFadeOut();
         else
-            DAT_011da618->FUN_00a1d910();
+            QuantityMenu_pMe->Menu_StartFadeOut();
     }
 }
 }  // namespace fnv_007abdf0
@@ -67,11 +67,12 @@ struct MenuValueWatcher
     Tile* valueSource;
     int unk38, unk3c;
     float lastValue;
-    void UpdateThresholdCheck();
+    void QuantityMenu_DoIdle();
 };
 // @fnv 0x007ac170
+// src: XBOX_RETAIL_PDB 0x82570e20
 // pdb: QuantityMenu::DoIdle | QuantityMenu.obj | retail, vtable slot, high
-void MenuValueWatcher::UpdateThresholdCheck()
+void MenuValueWatcher::QuantityMenu_DoIdle()
 {
     if (NiAbs_00408820(valueSource->FUN_00a011b0(0xfc4) - lastValue) >= thresholdSource->FUN_00a011b0(0x1007))
     {
@@ -80,20 +81,20 @@ void MenuValueWatcher::UpdateThresholdCheck()
     }
 }
 
-extern Setting DAT_011d3ac8;
+extern Setting sHowMany; // src: XBOX_RETAIL_PDB 0x8301bac8 (old: DAT_011d3ac8)
 extern Setting DAT_011d38b8;
-extern Setting DAT_011d29f4;
-extern Setting DAT_011d3bc8;
+extern Setting sCancel; // src: XBOX_RETAIL_PDB 0x83019fbc (old: DAT_011d29f4)
+extern Setting fPopUpBackgroundOpacity; // src: XBOX_RETAIL_PDB 0x8301add8 (old: DAT_011d3bc8)
 // The tile offsets 0x28/0x38/0x3c and validator 0x007abdb0 match the shared SleepWaitMenu.
-extern SleepWaitMenu* DAT_011da618;
-extern void* DAT_011da614;
+extern SleepWaitMenu* QuantityMenu_pMe; // src: XBOX_RETAIL_PDB 0x83073088 (old: DAT_011da618)
+extern void* QuantityMenu_fpResultCallback; // src: XBOX_RETAIL_PDB 0x83073084 (old: DAT_011da614)
 InterfaceManager* InterfaceManager_GetSingleton();
 BSAudio* BSAudio_QInstance();
 int QuantityMenu_GetClassStatic();
 Menu* __cdecl Tile_GetMenuByClass(int id);
 int Interface_GetTopMenuID();
-void Warning_005b5e40(const char* msg);
-float FUN_00a01530();
+void crt_Warning(const char* msg);
+float Tile_GetMaximumDepth();
 int __cdecl MinInt(int a, int b);
 int __cdecl BSMAX_00647b70(int a, int b);
 static const char kMenuFile_7aba00[] = "Data\\Menus\\quantity_menu.xml";
@@ -118,53 +119,53 @@ Tile* __cdecl QuantityMenu_Create(int aiMaxAmount, void* afpCallback, int aiStar
     if (Interface_GetTopMenuID())
         flag_ = true;
     Tile* tile6 = im4->CombatController_GetCombatState()->Tile_ReadFile(kMenuFile_7aba00);
-    DAT_011da618 = static_cast<SleepWaitMenu*>(tile6->GetMenu());
-    if (DAT_011da618 && DAT_011da618->GetClass() == QuantityMenu_GetClassStatic())
+    QuantityMenu_pMe = static_cast<SleepWaitMenu*>(tile6->GetMenu());
+    if (QuantityMenu_pMe && QuantityMenu_pMe->GetClass() == QuantityMenu_GetClassStatic())
     {
-        DAT_011da618->FUN_00a1dc70(reinterpret_cast<TileMenu*>(tile6), false);
-        if (!DAT_011da618->QuantityMenu_IsWellFormedMenu())
+        QuantityMenu_pMe->Menu_SetMenuTile(reinterpret_cast<TileMenu*>(tile6), false);
+        if (!QuantityMenu_pMe->QuantityMenu_IsWellFormedMenu())
         {
-            Warning_005b5e40(kWarning_7aba00);
+            crt_Warning(kWarning_7aba00);
             return 0;
         }
         BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(kSound_7aba00, 0x121).Play(false);
         if (tile6->FUN_00a011b0(0xfa7) == 6006.0 || tile6->FUN_00a011b0(0xfa7) == 102.0)
         {
-            tile6->Tile_Set(0xfad, FUN_00a01530(), true);
+            tile6->Tile_Set(0xfad, Tile_GetMaximumDepth(), true);
         }
         int value9 = MinInt(aiStartAmount, aiMaxAmount);
         int bigStep = BSMAX_00647b70(aiMaxAmount / 20, 1);
         int smallStep = BSMAX_00647b70(aiMaxAmount / 4, 1);
         if (bigStep > 10)
             bigStep -= bigStep % 10;
-        DAT_011da618->m_pTiles[0]->FUN_00700320(0x1004, aiMaxAmount);
-        DAT_011da618->m_pTiles[0]->FUN_00700320(0x1006, value9);
-        DAT_011da618->m_pTiles[0]->FUN_00700320(0x1007, bigStep);
-        DAT_011da618->m_pTiles[0]->FUN_00700320(0x1008, smallStep);
-        DAT_011da618->m_pTiles[0]->Tile_Set(0xff0, 0.0f, true);
-        DAT_011da614 = afpCallback;
-        tile6->GetNamedChild(kChild1_7aba00)->Tile_Set_00a01350(0xfc4, DAT_011d3ac8.FUN_00403df0(), true);
-        DAT_011da618->m_pTiles[4]->Tile_Set_00a01350(0xfc4, DAT_011d38b8.FUN_00403df0(), true);
-        DAT_011da618->m_pTiles[5]->Tile_Set_00a01350(0xfc4, DAT_011d29f4.FUN_00403df0(), true);
+        QuantityMenu_pMe->m_pTiles[0]->Tile_Set_2(0x1004, aiMaxAmount);
+        QuantityMenu_pMe->m_pTiles[0]->Tile_Set_2(0x1006, value9);
+        QuantityMenu_pMe->m_pTiles[0]->Tile_Set_2(0x1007, bigStep);
+        QuantityMenu_pMe->m_pTiles[0]->Tile_Set_2(0x1008, smallStep);
+        QuantityMenu_pMe->m_pTiles[0]->Tile_Set(0xff0, 0.0f, true);
+        QuantityMenu_fpResultCallback = afpCallback;
+        tile6->GetNamedChild(kChild1_7aba00)->Tile_Set_4(0xfc4, sHowMany.Setting_String_2(), true);
+        QuantityMenu_pMe->m_pTiles[4]->Tile_Set_4(0xfc4, DAT_011d38b8.Setting_String_2(), true);
+        QuantityMenu_pMe->m_pTiles[5]->Tile_Set_4(0xfc4, sCancel.Setting_String_2(), true);
         if (flag_)
         {
-            DAT_011da618->FUN_00726070()
+            QuantityMenu_pMe->FUN_00726070()
                 ->GetNamedChild(kChild2_7aba00)
-                ->Tile_Set(0xfa9, *DAT_011d3bc8.Setting_Float_00403e20() * 255.0, true);
+                ->Tile_Set(0xfa9, *fPopUpBackgroundOpacity.Setting_Float_2() * 255.0, true);
         }
-        DAT_011da618->FUN_00a1dc20(false);
+        QuantityMenu_pMe->Menu_PrepForVisibility(false);
         return tile6;
     }
     else
     {
-        if (DAT_011da618 && DAT_011da618->FUN_00726070())
-            delete DAT_011da618;
+        if (QuantityMenu_pMe && QuantityMenu_pMe->FUN_00726070())
+            delete QuantityMenu_pMe;
     }
     return 0;
 }
 
 int TruncateFloatToInt(float value);
-float BSMAX_00404010(float a, float b);
+float BSMAX_2(float a, float b);
 float BSMIN(float a, float b);
 void __cdecl SleepWaitRefresh();
 extern void(__cdecl* g_pSleepWaitCallback)(int);
@@ -192,14 +193,14 @@ void SleepWaitMenu::HandleSelection(int aiID, Tile* apTarget)
     case 2: {
         float fScaledValue = m_pTiles[0]->GetFloat(0x1004);
         m_pTiles[0]->SetFloat(
-            0x1006, BSMIN(BSMAX_00404010(fValue + (aiID == 2 ? 1.0f : kNegOne), 0.0f), fScaledValue), true);
+            0x1006, BSMIN(BSMAX_2(fValue + (aiID == 2 ? 1.0f : kNegOne), 0.0f), fScaledValue), true);
         m_pTiles[0]->SetFloat(0xff0, 0.0f, true);
     }
     break;
     }
 }
 
-float BSMAX_00404010(float afA, float afB);
+float BSMAX_2(float afA, float afB);
 float BSMIN(float afA, float afB);
 
 struct QtyMenuStub : public Menu
@@ -209,14 +210,15 @@ struct QtyMenuStub : public Menu
     Tile* pTile30;
     Tile* pBarTile;
 
-    bool HandleQuantityKey(int aiButton, int afValue);
+    bool QuantityMenu_DoGamepad(int aiButton, int afValue);
 };
 
 // @fnv 0x007abf80
+// src: XBOX_RETAIL_PDB 0x82570cb0
 // pdb: QuantityMenu::DoGamepad | QuantityMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled, fjumpSize, fquantity, fmaxAmount, fstepSize
-bool QtyMenuStub::HandleQuantityKey(int aiButton, int afValue)
+bool QtyMenuStub::QuantityMenu_DoGamepad(int aiButton, int afValue)
 {
     bool bHandled = false;
     switch (aiButton)
@@ -227,7 +229,7 @@ bool QtyMenuStub::HandleQuantityKey(int aiButton, int afValue)
         float fScaledValue = pScrollTile->GetFloat(0x1004);
         float fStep = pScrollTile->GetFloat(0x1008);
         pScrollTile->SetFloat(
-            0x1006, BSMIN(BSMAX_00404010(fCur4 + (aiButton == 14 ? fStep : -fStep), 0.0f), fScaledValue), true);
+            0x1006, BSMIN(BSMAX_2(fCur4 + (aiButton == 14 ? fStep : -fStep), 0.0f), fScaledValue), true);
         pScrollTile->SetFloat(0xFF0, 0.0f, true);
         bHandled = true;
     }
@@ -238,7 +240,7 @@ bool QtyMenuStub::HandleQuantityKey(int aiButton, int afValue)
         float fMax2 = pScrollTile->GetFloat(0x1004);
         float fStep9 = pScrollTile->GetFloat(0x1007);
         pScrollTile->SetFloat(
-            0x1006, BSMIN(BSMAX_00404010(fCur3 + (aiButton == 16 ? fStep9 : -fStep9), 0.0f), fMax2), true);
+            0x1006, BSMIN(BSMAX_2(fCur3 + (aiButton == 16 ? fStep9 : -fStep9), 0.0f), fMax2), true);
         pScrollTile->SetFloat(0xFF0, 0.0f, true);
         bHandled = true;
     }

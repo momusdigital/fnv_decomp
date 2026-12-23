@@ -27,11 +27,11 @@ struct QHeadPtr
     QHeadPtr(IOTask* pHead);
     ~QHeadPtr();
 };
-struct C_00449210
+struct LockFreePriorityQueue // src: XBOX_DEBUG_PDB 0x8250c900 (confidence: medium) (old: C_00449210)
 {
     void LockFreePriorityQueue_NiPointer_IOTask_Push(int, QHeadPtr*);
 };
-struct FUN_0043d6b0_shell
+struct IOManager_View7 // src: XBOX_RETAIL_PDB 0x8229e090 (old: FUN_0043d6b0_shell)
 {
     void __thiscall IOManager_AddPostProcessTask(IOTask* apTask);
 };
@@ -40,8 +40,8 @@ struct FUN_0043d6b0_shell
 // src: XBOX_PDB 0x0043d6b0
 // pdb: IOManager::AddPostProcessTask | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apTask
-void FUN_0043d6b0_shell::IOManager_AddPostProcessTask(IOTask* apTask)
+void IOManager_View7::IOManager_AddPostProcessTask(IOTask* apTask)
 {
     QHeadPtr head(apTask);
-    (*(C_00449210**)((char*)this + 0x64))->LockFreePriorityQueue_NiPointer_IOTask_Push(apTask->GetPriority(), &head);
+    (*(LockFreePriorityQueue**)((char*)this + 0x64))->LockFreePriorityQueue_NiPointer_IOTask_Push(apTask->GetPriority(), &head);
 }

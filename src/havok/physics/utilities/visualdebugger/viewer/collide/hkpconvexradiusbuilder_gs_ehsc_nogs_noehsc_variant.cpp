@@ -41,8 +41,8 @@ struct D31Tbl2
 
 struct D31Mgr
 {
-    D31Pair* FUN_00d58d50();         // __thiscall
-    void FUN_00d59200(D31Arr* out);  // __thiscall, 1 stack arg
+    D31Pair* hkpConvexVerticesShape_getPlaneEquations();         // __thiscall
+    void hkpConvexVerticesShape_getOriginalVertices(D31Arr* out);  // __thiscall, 1 stack arg
 };
 
 struct D31Tbl
@@ -63,12 +63,12 @@ extern float DAT_0101b31c;
 // pdb locals: vertices
 static float _getPlaneToSurfaceDistance(int dummy, D31Mgr* mgr)
 {
-    D31Pair* pair = mgr->FUN_00d58d50();
+    D31Pair* pair = mgr->hkpConvexVerticesShape_getPlaneEquations();
     D31Arr out;
     out.data = 0;
     out.count = 0;
     out.capacityAndFlags = 0x80000000;
-    mgr->FUN_00d59200(&out);
+    mgr->hkpConvexVerticesShape_getOriginalVertices(&out);
     int pc = pair->count;
 
     float best = DAT_0101b31c;

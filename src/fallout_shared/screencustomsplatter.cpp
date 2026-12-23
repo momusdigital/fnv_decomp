@@ -34,13 +34,13 @@ class SplatterNode : public NiNode
     SplatterNode(unsigned short arraySize);
     static void operator delete(void*, unsigned int);
 };
-extern unsigned int DAT_011c77dc;
-extern unsigned char DAT_011c77e8, DAT_011c77e9;
-extern float DAT_011c77ec;
-extern NiPointer<NiNode> DAT_011c7810;
-extern NiPointer<NiTexture> DAT_011c7804, DAT_011c7808, DAT_011c780c;
-extern SettingT_GameSettingCollection_ DAT_011ce284, DAT_011ce918, DAT_011cede8;
-extern bool DAT_011f941e;
+extern unsigned int ScreenCustomSplatter_uiCount; // src: XBOX_RETAIL_PDB 0x830678b4 (old: DAT_011c77dc)
+extern unsigned char ScreenCustomSplatter_bEnabled, ScreenCustomSplatter_bSecondsForFade; // src: XBOX_RETAIL_PDB 0x830678c0 (old: DAT_011c77e8)
+extern float ScreenCustomSplatter_fFadeTime; // src: XBOX_RETAIL_PDB 0x830678c4 (old: DAT_011c77ec)
+extern NiPointer<NiNode> ScreenCustomSplatter_spRoot; // src: XBOX_RETAIL_PDB 0x83067900 (old: DAT_011c7810)
+extern NiPointer<NiTexture> ScreenCustomSplatter_spTextures, DAT_011c7808, DAT_011c780c; // src: XBOX_RETAIL_PDB 0x830678f0 (old: DAT_011c7804)
+extern SettingT_GameSettingCollection_ sBloodSplatterColor01OPTFilename, sBloodSplatterAlpha01OPTFilename, sBloodSplatterFlare01Filename; // src: XBOX_RETAIL_PDB 0x83017c24 (old: DAT_011ce284)
+extern bool BSShaderManager_bHDR; // src: XBOX_RETAIL_PDB 0x83034b89 (old: DAT_011f941e)
 
 #include "../../include/MEM_CONTEXT.h"
 class INISettingCollection;
@@ -53,18 +53,19 @@ class GraphicsRenderer
     unsigned int GetRenderTargetHeight();
 };
 NiRenderer* NiXenonRenderer_GetRenderer();
-extern SettingT<INISettingCollection> DAT_011c77f4;
-extern NiPointer<NiNode> DAT_011c781c;
-extern SettingT_GameSettingCollection_ DAT_011cfc2c;
-extern NiPoint3 DAT_011a9478;
+extern SettingT<INISettingCollection> bCustomSplatterEnabled; // src: XBOX_RETAIL_PDB 0x82fffa08 (old: DAT_011c77f4)
+extern NiPointer<NiNode> ScreenCustomSplatter_spCamera; // src: XBOX_RETAIL_PDB 0x83067914 (old: DAT_011c781c)
+extern SettingT_GameSettingCollection_ fBloodSplatterFadeStart; // src: XBOX_RETAIL_PDB 0x83017b88 (old: DAT_011cfc2c)
+extern NiPoint3 NiPoint3_UNIT_Y; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
 extern float DAT_01022960, DAT_01016248, DAT_0102295c, DAT_01022958, g_fDebrisRangeX, g_fDebrisRangeY;
 extern double DAT_01011598, DAT_01011588;
 
 // Releases each non-null portal entry; this is not the complete BSPortal destructor.
 // @fnv 0x00c50930
+// src: XBOX_DEBUG_PDB 0x830c4880
 // pdb: BSParticleSystemManager::ClearAllParticles | BSParticleSystemManager.obj | debug, object-file gap fill, medium
 // pdb locals: isize, i, pkChild, pmasterPSys
-void __fastcall ClearPortalEntries(BSPortal* portal)
+void __fastcall BSParticleSystemManager_ClearAllParticles(BSPortal* portal)
 {
     unsigned int count = portal->entries.count;
     for (unsigned int uiIndex = 0; uiIndex < count; uiIndex++)
@@ -82,16 +83,16 @@ void __fastcall ClearPortalEntries(BSPortal* portal)
 // pdb: ScreenCustomSplatter::Clear | ScreenCustomSplatter.obj | retail, upstream name already matches, high
 void ScreenCustomSplatter::Clear()
 {
-    if (DAT_011c77e8)
+    if (ScreenCustomSplatter_bEnabled)
     {
-        DAT_011c7810->NiNode_RemoveAllChildren();
-        DAT_011c77dc = 0;
-        DAT_011c77ec = 0.0f;
-        DAT_011c77e9 = 0;
-        SkyTextureManager::LoadTextureInBackground(&DAT_011c7808, DAT_011ce918.String());
-        SkyTextureManager::LoadTextureInBackground(&DAT_011c7804, DAT_011ce284.String());
-        if (DAT_011f941e)
-            SkyTextureManager::LoadTextureInBackground(&DAT_011c780c, DAT_011cede8.String());
+        ScreenCustomSplatter_spRoot->NiNode_RemoveAllChildren();
+        ScreenCustomSplatter_uiCount = 0;
+        ScreenCustomSplatter_fFadeTime = 0.0f;
+        ScreenCustomSplatter_bSecondsForFade = 0;
+        SkyTextureManager::LoadTextureInBackground(&DAT_011c7808, sBloodSplatterAlpha01OPTFilename.String());
+        SkyTextureManager::LoadTextureInBackground(&ScreenCustomSplatter_spTextures, sBloodSplatterColor01OPTFilename.String());
+        if (BSShaderManager_bHDR)
+            SkyTextureManager::LoadTextureInBackground(&DAT_011c780c, sBloodSplatterFlare01Filename.String());
     }
 }
 // @fnv 0x004deb30
@@ -101,16 +102,16 @@ void ScreenCustomSplatter::Init()
 {
     AutoMemContext mem(MEM_CONTEXT_MEM_CONTEXT_EFFECTS_OVERHEAD, true,
                        "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ScreenCustomSplatter.cpp", 189);
-    DAT_011c77e8 = DAT_011c77f4.Bool()[0];
-    if (DAT_011c77e8)
+    ScreenCustomSplatter_bEnabled = bCustomSplatterEnabled.Bool()[0];
+    if (ScreenCustomSplatter_bEnabled)
     {
         GraphicsRenderer* renderer = reinterpret_cast<GraphicsRenderer*>(NiXenonRenderer_GetRenderer());
         float fAspect = (float)renderer->GetRenderTargetWidth() / (float)renderer->GetRenderTargetHeight();
-        reinterpret_cast<NiPointer<NiAVObject>&>(DAT_011c781c) = new NiCamera;
-        DAT_011c781c->NiAVObject_SetTranslate(NiPoint3(0.0f, 0.0f, DAT_01022960));
+        reinterpret_cast<NiPointer<NiAVObject>&>(ScreenCustomSplatter_spCamera) = new NiCamera;
+        ScreenCustomSplatter_spCamera->NiAVObject_SetTranslate(NiPoint3(0.0f, 0.0f, DAT_01022960));
         NiUpdateData update1(0.0f, false, false);
-        DAT_011c781c->Update(update1);
-        reinterpret_cast<NiCamera*>(DAT_011c781c.operator->())->AimAt(NiPoint3::ZERO, DAT_011a9478);
+        ScreenCustomSplatter_spCamera->Update(update1);
+        reinterpret_cast<NiCamera*>(ScreenCustomSplatter_spCamera.operator->())->AimAt(NiPoint3::ZERO, NiPoint3_UNIT_Y);
         NiFrustum frustum;
         frustum.Init(false);
         frustum.ortho = false;
@@ -120,19 +121,19 @@ void ScreenCustomSplatter::Init()
         frustum.right = (float)(fAspect * DAT_01011588);
         frustum.farPlane = DAT_01022958;
         frustum.nearPlane = 1.0f;
-        reinterpret_cast<NiCamera*>(DAT_011c781c.operator->())->UpdateViewFrustum(frustum);
+        reinterpret_cast<NiCamera*>(ScreenCustomSplatter_spCamera.operator->())->UpdateViewFrustum(frustum);
         NiUpdateData update2(0.0f, false, false);
-        DAT_011c781c->Update(update2);
+        ScreenCustomSplatter_spCamera->Update(update2);
         g_fDebrisRangeX = frustum.right;
         g_fDebrisRangeY = frustum.top;
-        DAT_011c77ec = DAT_011cfc2c.Float()->f;
-        DAT_011c77e9 = 0;
-        reinterpret_cast<NiPointer<NiAVObject>&>(DAT_011c7810) = new SplatterNode(0);
-        DAT_011c77dc = 0;
-        SkyTextureManager::LoadTextureInBackground(&DAT_011c7808, DAT_011ce918.String());
-        SkyTextureManager::LoadTextureInBackground(&DAT_011c7804, DAT_011ce284.String());
-        if (DAT_011f941e)
-            SkyTextureManager::LoadTextureInBackground(&DAT_011c780c, DAT_011cede8.String());
+        ScreenCustomSplatter_fFadeTime = fBloodSplatterFadeStart.Float()->f;
+        ScreenCustomSplatter_bSecondsForFade = 0;
+        reinterpret_cast<NiPointer<NiAVObject>&>(ScreenCustomSplatter_spRoot) = new SplatterNode(0);
+        ScreenCustomSplatter_uiCount = 0;
+        SkyTextureManager::LoadTextureInBackground(&DAT_011c7808, sBloodSplatterAlpha01OPTFilename.String());
+        SkyTextureManager::LoadTextureInBackground(&ScreenCustomSplatter_spTextures, sBloodSplatterColor01OPTFilename.String());
+        if (BSShaderManager_bHDR)
+            SkyTextureManager::LoadTextureInBackground(&DAT_011c780c, sBloodSplatterFlare01Filename.String());
     }
 }
 
@@ -188,20 +189,20 @@ float BSShaderBloodSplatter_GetGlobalAlpha()
     return DAT_011ad878;
 }
 
-extern NiRTTI g_011c7820;
+extern NiRTTI BSCustomSplatterExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83067934 (old: g_011c7820)
 
 // @fnv 0x004dead0
 const NiRTTI* BSCustomSplatterExtraData::GetRTTI() const
 {
-    return &g_011c7820;
+    return &BSCustomSplatterExtraData_ms_RTTI;
 }
 
 // @fnv 0x004deb10
-// src: GUESS 0x004deb10 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8261dfe8
 // pdb: BSSplatterExtraData::~BSSplatterExtraData | ScreenSplatter.obj | debug, call graph, medium
-void BSCustomSplatterExtraData::ForwardCall_004deb10()
+void BSCustomSplatterExtraData::BSSplatterExtraData_Destructor()
 {
-    DestroyFields_00a7b300();
+    NiExtraData_Destructor();
 }
 
 // @fnv 0x004dea80
@@ -218,7 +219,7 @@ void __cdecl _delete(void*, unsigned int);
 // pdb params: this
 void* BSCustomSplatterExtraData::DestroyIfFlagged(unsigned int flags)
 {
-    ForwardCall_004deb10();
+    BSSplatterExtraData_Destructor();
     if (flags & 1)
         _delete(this, 0x1c);
     return this;
@@ -235,8 +236,8 @@ struct TimeGlobal
 {
     float FUN_0084d030();
 };
-extern TimeGlobal DAT_011f6394;
-extern SettingT_GameSettingCollection_ DAT_011ceeb4, DAT_011cf6a8;
+extern TimeGlobal appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
+extern SettingT_GameSettingCollection_ fBloodSplatterFlareOffsetScale, fBloodSplatterFlareMult; // src: XBOX_RETAIL_PDB 0x83017be8 (old: DAT_011ceeb4)
 float LinearInterpolate(float, float, float, float, float);
 float BSMIN(float, float);
 
@@ -247,35 +248,35 @@ float BSMIN(float, float);
 // pdb locals: ui, fglobalAlpha, uichildCount, felapsedtime, pchild, splatterData, ped, UpdateData, fComputedFadePct
 void ScreenCustomSplatter_Update()
 {
-    if (DAT_011c77e8)
+    if (ScreenCustomSplatter_bEnabled)
     {
-        unsigned int uiChildCount = reinterpret_cast<NiNode*>(DAT_011c7810.operator->())->FUN_0043b480();
-        float elapsed = DAT_011f6394.FUN_0084d030();
+        unsigned int uiChildCount = reinterpret_cast<NiNode*>(ScreenCustomSplatter_spRoot.operator->())->NiNode_GetArrayCount();
+        float elapsed = appTimer.FUN_0084d030();
         for (unsigned int index = 0; index < uiChildCount; ++index)
         {
             NiAVObject* child = static_cast<NiAVObject*>(
-                reinterpret_cast<NiNode*>(DAT_011c7810.operator->())->FUN_0043b4a0(index));
+                reinterpret_cast<NiNode*>(ScreenCustomSplatter_spRoot.operator->())->NiNode_GetAt(index));
             if (child)
             {
                 BSCustomSplatterExtraData* extra = static_cast<BSCustomSplatterExtraData*>(
-                    child->FUN_00a5bdd0(*BSCustomSplatterExtraData_GetTag()));
+                    child->NiObjectNET_GetExtraData(*BSCustomSplatterExtraData_GetTag()));
                 OpacityFadeState* data = extra->GetOffsetC();
                 data->elapsed += elapsed;
                 if (data->elapsed >= data->duration)
                 {
-                    DAT_011c77dc -= data->count;
-                    reinterpret_cast<NiNode*>(DAT_011c7810.operator->())->RemoveNthObject(index);
+                    ScreenCustomSplatter_uiCount -= data->count;
+                    reinterpret_cast<NiNode*>(ScreenCustomSplatter_spRoot.operator->())->RemoveNthObject(index);
                 }
                 else
                 {
-                    if (!DAT_011c77e9 && data->elapsed / data->duration >= DAT_011c77ec)
+                    if (!ScreenCustomSplatter_bSecondsForFade && data->elapsed / data->duration >= ScreenCustomSplatter_fFadeTime)
                     {
-                        data->opacity = 1.0f - LinearInterpolate(0.0f, 1.0f, DAT_011cfc2c.Float()->f * data->duration,
+                        data->opacity = 1.0f - LinearInterpolate(0.0f, 1.0f, fBloodSplatterFadeStart.Float()->f * data->duration,
                                                                  data->duration, data->elapsed);
                     }
-                    else if (DAT_011c77e9 && data->elapsed >= data->duration - DAT_011c77ec)
+                    else if (ScreenCustomSplatter_bSecondsForFade && data->elapsed >= data->duration - ScreenCustomSplatter_fFadeTime)
                     {
-                        float fFadeFraction = (data->duration - DAT_011c77ec) / data->duration;
+                        float fFadeFraction = (data->duration - ScreenCustomSplatter_fFadeTime) / data->duration;
                         data->opacity = 1.0f - LinearInterpolate(0.0f, 1.0f, fFadeFraction * data->duration,
                                                                  data->duration, data->elapsed);
                     }
@@ -284,8 +285,8 @@ void ScreenCustomSplatter_Update()
                 }
             }
         }
-        BSShaderBloodSplatter_SetFlareOffsetScale(DAT_011ceeb4.Float()->f);
-        BSShaderBloodSplatter_SetFlareMult(DAT_011cf6a8.Float()->f);
+        BSShaderBloodSplatter_SetFlareOffsetScale(fBloodSplatterFlareOffsetScale.Float()->f);
+        BSShaderBloodSplatter_SetFlareMult(fBloodSplatterFlareMult.Float()->f);
         float fade = BSShaderBloodSplatter_GetGlobalAlpha();
         if (fade < 1.0)
         {
@@ -385,13 +386,13 @@ void BSShaderBloodSplatterProperty_SetFadeSourceRecurse(SplatterGeometry* apObje
 // pdb locals: uicount, splatterData, UpdateData, pnode, ped
 void ScreenCustomSplatter_Activate(unsigned int auiCount, float afDuration, int aeType, float fSplatScale, float fOpacityScale)
 {
-    if (DAT_011c77e8)
+    if (ScreenCustomSplatter_bEnabled)
     {
         unsigned int uiNum_2 = auiCount;
         if (uiNum_2 > 0)
         {
             SplatterGeometry* pGeom = CreateDebrisNode(uiNum_2, fSplatScale, fOpacityScale);
-            DAT_011c77dc += uiNum_2;
+            ScreenCustomSplatter_uiCount += uiNum_2;
             SplatterParams kParams2;
             kParams2.fScale = 1.0f;
             kParams2.fStart = 0.0f;

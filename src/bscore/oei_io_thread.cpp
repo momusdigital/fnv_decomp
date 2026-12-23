@@ -57,17 +57,17 @@ unsigned int OEI::IO::IO_Thread::ThreadProc()
 
 extern MemoryManager g_memoryManager;
 
-struct FUN_00aa89d0_holder
+struct BSThread_View3 // src: XBOX_DEBUG_PDB 0x830f1ea0 (old: FUN_00aa89d0_holder)
 {
-    void FUN_00aa63c0();
-    FUN_00aa89d0_holder* Destroy(unsigned int flags);
+    void BSThread_Destructor();
+    BSThread_View3* Destroy(unsigned int flags);
 };
 
-// Calls FUN_00aa63c0, then frees this via g_memoryManager.Deallocate when flags has bit 0 set, and returns this.
+// Calls BSThread_Destructor, then frees this via g_memoryManager.Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00aa89d0
-FUN_00aa89d0_holder* FUN_00aa89d0_holder::Destroy(unsigned int flags)
+BSThread_View3* BSThread_View3::Destroy(unsigned int flags)
 {
-    FUN_00aa63c0();
+    BSThread_Destructor();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;

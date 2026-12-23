@@ -4,11 +4,11 @@
 class CombatFormulas // src: XBOX_DEBUG_PDB 0x00646360 (first debug link of 2 high-tier links to its methods; old: CombatDamageCalculator)
 {
   public:
-    static float CalculateWeaponDamage(ActorValueOwner*, TESObjectWEAP*, float, bool, InventoryStackRecord*, bool, bool, int,
+    static float CombatFormulas_CalcWeaponDamagePerSecond(ActorValueOwner*, TESObjectWEAP*, float, bool, InventoryStackRecord*, bool, bool, int,
                                        float, float, bool, bool, TESAmmo*);
     static float CalculateWeaponDamageForActor(TESObjectREFR*, TESObjectWEAP*, bool, InventoryStackRecord*);
     static float GetWeaponConditionDamageMultiplier(int);
-    static float GetActorValueMultiplier(ActorValueOwner*, ActorValue::Index, bool);
-    static float GetDamageMultiplier(float, float);
-    static float CalculateArmorDamageThreshold(unsigned short asArmorRating, float afcondition);
+    static float CombatFormulas_GetBodyPartCondition(ActorValueOwner*, ActorValue::Index, bool);
+    static float CombatFormulas_GetRandomBetween(float, float);
+    static float CalcArmorRating(unsigned short asArmorRating, float afcondition);
 };

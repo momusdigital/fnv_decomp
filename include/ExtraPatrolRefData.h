@@ -14,10 +14,10 @@ public:
     ExtraPatrolRefData();
     void SetSelectedMagicItem(PatrolRefData*);
     bool vf01(ExtraPatrolRefData* apCompare);
-    bool Compare_0041fd20(ExtraPatrolRefData* apCompare);
-    void* __thiscall FUN_0041fd80(unsigned int flags);
-    void __thiscall FUN_0041fdb0();
-    void ReleaseStorage_0041fe10();
+    bool ExtraPatrolRefData_Compare(ExtraPatrolRefData* apCompare);
+    void* __thiscall ExtraPrimitive_ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall ExtraPrimitive_Destructor();
+    void ExtraPatrolRefData_Clear();
 
     PatrolRefData* pPatrolData; // src: XBOX_RETAIL_PDB +0xc (old: pData)
 };

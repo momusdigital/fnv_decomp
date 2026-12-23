@@ -2,7 +2,7 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp
 
-struct FUN_00dba680_cls
+struct hkDataClass_View10 // src: XBOX_RETAIL_PDB 0x82ab44e0 (confidence: medium) (old: FUN_00dba680_cls)
 {
     void* vtbl;
     void* p1;
@@ -11,12 +11,12 @@ struct FUN_00dba680_cls
 };
 // @fnv 0x00dba680
 // src: XBOX_PDB 0x00dba680
-void __thiscall FUN_00dba680_cls::hkDataClass_getName()
+void __thiscall hkDataClass_View10::hkDataClass_getName()
 {
     void* self = *(void**)this;
     void** vt = *(void***)self;
-    void(__thiscall * f)(FUN_00dba680_cls*) = *(void(__thiscall*)(FUN_00dba680_cls*))vt[2];
-    f((FUN_00dba680_cls*)self);
+    void(__thiscall * f)(hkDataClass_View10*) = *(void(__thiscall*)(hkDataClass_View10*))vt[2];
+    f((hkDataClass_View10*)self);
 }
 
 struct FUN_00dbaab0_cls
@@ -63,7 +63,7 @@ struct Inner
     virtual void v1();
 };
 
-struct FUN_00dba6c0_cls
+struct hkDataClass_View11 // src: XBOX_RETAIL_PDB 0x82ab4558 (confidence: medium) (old: FUN_00dba6c0_cls)
 {
     Inner* m_p;
     void hkDataClass_getWorld();
@@ -71,7 +71,7 @@ struct FUN_00dba6c0_cls
 
 // @fnv 0x00dba6c0
 // src: XBOX_PDB 0x00dba6c0
-void FUN_00dba6c0_cls::hkDataClass_getWorld()
+void hkDataClass_View11::hkDataClass_getWorld()
 {
     m_p->v1();
 }
@@ -203,7 +203,7 @@ struct S_00dba890_Impl
     virtual void v2();
     virtual S_00dba890_Vec Get(int i);
 };
-struct S_00dba890_Wrap
+struct hkDataObject_View12 // src: XBOX_RETAIL_PDB 0x82ab4898 (old: S_00dba890_Wrap)
 {
     S_00dba890_Impl* m_pClassImpl;
     S_00dba890_Vec Get_Thunk(int i);
@@ -212,7 +212,7 @@ struct S_00dba890_Wrap
 // src: GUESS 0x00dba890 (confidence: medium)
 // pdb: hkDataObject::operator[] | hkDataObject.obj | retail, call graph, high
 // pdb params: name
-S_00dba890_Vec S_00dba890_Wrap::Get_Thunk(int i)
+S_00dba890_Vec hkDataObject_View12::Get_Thunk(int i)
 {
     return m_pClassImpl->Get(i);
 }
@@ -302,7 +302,7 @@ int Target::QueryAndWriteResult()
 }
 }  // namespace fnv_00dba920
 
-struct FUN_00dba980_cls
+struct hkDataObject_View10 // src: XBOX_RETAIL_PDB 0x82ab4a40 (confidence: medium) (old: FUN_00dba980_cls)
 {
     void* m_p00;
     bool hkDataObject_isNull() const;
@@ -310,7 +310,7 @@ struct FUN_00dba980_cls
 
 // @fnv 0x00dba980
 // src: XBOX_PDB 0x00dba980
-bool FUN_00dba980_cls::hkDataObject_isNull() const
+bool hkDataObject_View10::hkDataObject_isNull() const
 {
     return m_p00 == 0;
 }
@@ -364,7 +364,7 @@ struct FUN_00dba9c0_target
     virtual void Dispatch2c(void* arg);
 };
 
-struct FUN_00dba9c0_cls
+struct hkDataObject_Value_View // src: XBOX_DEBUG_PDB 0x8367c788 (old: FUN_00dba9c0_cls)
 {
     FUN_00dba9c0_target* target;
     void* payload;
@@ -374,7 +374,7 @@ struct FUN_00dba9c0_cls
 // @fnv 0x00dba9c0
 // src: XBOX_PDB 0x00dba9c0
 // pdb: hkDataObject::Value::asString | hkDataObject.obj | debug, upstream name already matches, high
-void FUN_00dba9c0_cls::hkDataObject_Value_asString()
+void hkDataObject_Value_View::hkDataObject_Value_asString()
 {
     target->Dispatch2c(payload);
 }
@@ -696,11 +696,11 @@ struct S_00dbac90_Obj
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual void vf40(void* arg);
 };
@@ -740,20 +740,20 @@ struct ValueProvider
     virtual void v19();
     virtual void* CreateValue(void* source);
 };
-struct FUN_00dba760_cls
+struct hkDataObject_View6 // src: XBOX_RETAIL_PDB 0x82ab4658 (old: FUN_00dba760_cls)
 {
     void* value;
     void hkDataObject_hkDataObject(void* newValue);
 };
-struct FUN_00dbaca0_cls
+struct hkDataArray_Value_View // src: XBOX_DEBUG_PDB 0x8367ca50 (confidence: medium) (old: FUN_00dbaca0_cls)
 {
     ValueProvider* provider;
     void* source;
-    FUN_00dba760_cls* CreateValueInto(FUN_00dba760_cls* output);
+    hkDataObject_View6* CreateValueInto(hkDataObject_View6* output);
 };
 // Calls provider->CreateValue(source) and stores the result into output via FUN_00dba760, then returns output.
 // @fnv 0x00dbaca0
-FUN_00dba760_cls* FUN_00dbaca0_cls::CreateValueInto(FUN_00dba760_cls* output)
+hkDataObject_View6* hkDataArray_Value_View::CreateValueInto(hkDataObject_View6* output)
 {
     output->hkDataObject_hkDataObject(provider->CreateValue(source));
     return output;
@@ -1109,7 +1109,7 @@ struct DBAFB0Result
     DBAFB0Result(int value);
 };
 
-struct DBAFB0Handle
+struct BSOcclusionQuery_View2 // src: XBOX_RETAIL_PDB 0x821f03c0 (old: DBAFB0Handle)
 {
     DBAFB0Source* m_pObservedSource;
     int m_key;
@@ -1122,7 +1122,7 @@ struct DBAFB0Handle
 // pdb: BSOcclusionQuery::GetResult | BSOcclusionQuery.obj | retail, upstream name already matches, high
 // pdb params: pResult, bFlush
 // pdb locals: dwflags, hRes
-DBAFB0Result DBAFB0Handle::GetResult()
+DBAFB0Result BSOcclusionQuery_View2::GetResult()
 {
     return DBAFB0Result(m_pObservedSource->getValue(m_key));
 }
@@ -1251,18 +1251,18 @@ struct RefObj
     int m_i08;
 };
 
-struct FUN_00dba780_cls
+struct hkDataObject_View7 // src: XBOX_DEBUG_PDB 0x8367c3c0 (old: FUN_00dba780_cls)
 {
     RefObj* m_pReference;
 
-    FUN_00dba780_cls* hkDataObject_ctor(FUN_00dba780_cls* o);
+    hkDataObject_View7* hkDataObject_ctor(hkDataObject_View7* o);
 };
 
 // @fnv 0x00dba780
 // src: XBOX_DEBUG_PDB 0x00dba780
 // pdb: hkDataObject::hkDataObject | hkDataObject.obj | debug, call graph (shared callers), high
 // pdb params: o
-FUN_00dba780_cls* FUN_00dba780_cls::hkDataObject_ctor(FUN_00dba780_cls* o)
+hkDataObject_View7* hkDataObject_View7::hkDataObject_ctor(hkDataObject_View7* o)
 {
     RefObj* pRef = o->m_pReference;
     m_pReference = pRef;
@@ -1361,7 +1361,7 @@ class ValueSource
     virtual FUN_00dba810_pair* v1(FUN_00dba810_pair* out);
 };
 
-struct FUN_00dba810_cls
+struct hkDataObject_View8 // src: XBOX_RETAIL_PDB 0x82ab4798 (old: FUN_00dba810_cls)
 {
     ValueSource* m_pSource;
 
@@ -1372,7 +1372,7 @@ struct FUN_00dba810_cls
 // @fnv 0x00dba810
 // pdb: hkDataObject::getHandle | hkDataObject.obj | retail, call graph (shared callers), high
 // pdb locals: h
-FUN_00dba810_pair FUN_00dba810_cls::GetSourcePair()
+FUN_00dba810_pair hkDataObject_View8::GetSourcePair()
 {
     FUN_00dba810_pair zeroPair;
     FUN_00dba810_pair tmpPair;
@@ -1398,17 +1398,17 @@ struct VTarget
     virtual void v3(void* a, void* b) = 0;
 };
 
-struct FUN_00dba870_cls
+struct hkDataObject_View9 // src: XBOX_RETAIL_PDB 0x82ab4858 (old: FUN_00dba870_cls)
 {
     VTarget* m_pFlagTarget;
-    void* __thiscall UpdateState_00dba870(void* a, void* b);
+    void* __thiscall hkDataObject_OperatorIndex(void* a, void* b);
 };
 
 // @fnv 0x00dba870
-// src: GUESS 0x00dba870 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82ab4858
 // pdb: hkDataObject::operator[] | hkDataObject.obj | retail, call graph (shared callers), high
 // pdb params: name
-void* FUN_00dba870_cls::UpdateState_00dba870(void* a, void* b)
+void* hkDataObject_View9::hkDataObject_OperatorIndex(void* a, void* b)
 {
     VTarget* target = this->m_pFlagTarget;
     target->v3(a, b);
@@ -1545,14 +1545,14 @@ struct FnvCpu_FUN_00dba910_CpuInterface
     virtual void slot0c();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dba910_CpuOwner
+struct hkDataObject_View11 // src: XBOX_RETAIL_PDB 0x82ab4978 (confidence: medium) (old: FnvCpu_FUN_00dba910_CpuOwner)
 {
     FnvCpu_FUN_00dba910_CpuInterface* target;
-    void ForwardCall_00dba910(int arg0);
+    void hkDataObject_hasMember(int arg0);
 };
 // @fnv 0x00dba910
-// src: GUESS 0x00dba910 (confidence: low)
-void FnvCpu_FUN_00dba910_CpuOwner::ForwardCall_00dba910(int arg0)
+// src: XBOX_RETAIL_PDB 0x82ab4978 (confidence: medium)
+void hkDataObject_View11::hkDataObject_hasMember(int arg0)
 {
     target->Invoke(arg0);
 }
@@ -1612,14 +1612,14 @@ struct FUN_00dba9d0_cls
 {
     InnerObj* m_00;
     void* m_04;
-    void* __thiscall GetWrappedDataObject(FUN_00dba760_cls* arg);
+    void* __thiscall GetWrappedDataObject(hkDataObject_View6* arg);
 };
 
 // Calls v13 on m_00 with m_04, passes the result to arg's FUN_00dba760, and returns arg.
 // @fnv 0x00dba9d0
 // src: GUESS 0x00dba9d0 (confidence: medium)
 // pdb: hkDataObject::Value::asObject | hkDataObject.obj | retail, call graph (shared callers), low
-void* __thiscall FUN_00dba9d0_cls::GetWrappedDataObject(FUN_00dba760_cls* arg)
+void* __thiscall FUN_00dba9d0_cls::GetWrappedDataObject(hkDataObject_View6* arg)
 {
     void* result = m_00->v13(m_04);
 
@@ -2279,7 +2279,7 @@ struct S_00dbaed0_Target
     virtual void vfn28(int index, S_00dbaed0_Elem* e);
 };
 
-struct S_00dbaed0_Obj
+struct hkDataClass_View9 // src: XBOX_RETAIL_PDB 0x82ab51d8 (old: S_00dbaed0_Obj)
 {
     S_00dbaed0_Target* m_target;
     int ForwardCall_00dba730();
@@ -2292,7 +2292,7 @@ struct S_00dbaed0_Obj
 // pdb: hkDataClass::getAllMemberInfo | hkDataObject.obj | retail, call graph (shared callers), high
 // pdb params: minfos
 // pdb locals: assertBuf, ostr
-void S_00dbaed0_Obj::hkDataClass_getAllMemberInfo(S_00dbaed0_Elem** minfos)
+void hkDataClass_View9::hkDataClass_getAllMemberInfo(S_00dbaed0_Elem** minfos)
 {
     int n = ForwardCall_00dba730();
     for (int i = 0; i < n; i++)
@@ -2306,10 +2306,10 @@ struct SpawnedPair
     int unk04;
 };
 
-struct FUN_00dbaf50_cls
+struct hkDataObject_View3 // src: XBOX_RETAIL_PDB 0x82ab4798 (old: FUN_00dbaf50_cls)
 {
     void Fill(SpawnedPair* apOut);
-    bool Equals(FUN_00dbaf50_cls* apOther);
+    bool Equals(hkDataObject_View3* apOther);
 };
 
 // Fills two SpawnedPair values via Fill and returns whether both of their fields are equal.
@@ -2317,7 +2317,7 @@ struct FUN_00dbaf50_cls
 // pdb: hkDataObject::operator== | hkDataObject.obj | retail, object-file run extension, low
 // pdb params: o
 // pdb locals: oh, h
-bool FUN_00dbaf50_cls::Equals(FUN_00dbaf50_cls* apOther)
+bool hkDataObject_View3::Equals(hkDataObject_View3* apOther)
 {
     SpawnedPair aLeft;
     SpawnedPair aRight;
@@ -2489,8 +2489,8 @@ void FUN_00dbac50_cls::DispatchToVTableSlot8(int aiArg)
 }
 
 // @fnv 0x00dba660
-// src: GUESS 0x00dba660 (confidence: high)
-void __cdecl Object_DoNothing_00dba660()
+// src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium)
+void __cdecl hkDataClass_Destructor()
 {}
 
 struct ObjectValue
@@ -2573,14 +2573,14 @@ struct DB8000_Router
     }
 };
 
-struct DB8000_Handle
+struct hkDataClass_View6 // src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium) (old: DB8000_Handle)
 {
     unsigned int m_00;
-    DB8000_Handle* SetField00(unsigned int value);
-    void Object_DoNothing_00dba660();
+    hkDataClass_View6* SetField00(unsigned int value);
+    void hkDataClass_Destructor();
 };
 
-struct DB8000_Ref
+struct hkDataObject_View // src: XBOX_RETAIL_PDB 0x82ab4658 (old: DB8000_Ref)
 {
     void* m_pRetainedObject;
     void hkDataObject_hkDataObject(void* p);
@@ -2647,7 +2647,7 @@ struct DB8000_Out
     }
 };
 
-typedef void(__cdecl* DB8000_Callback)(DB8000_Ref*);
+typedef void(__cdecl* DB8000_Callback)(hkDataObject_View*);
 
 struct DB8000_OpData
 {
@@ -2677,7 +2677,7 @@ typedef hkArray<DB8000_Item*> DB8000_ItemArray;
 
 extern int __cdecl hkString_strCmp(const char* a, const char* b);
 
-struct DB8000_Self
+struct hkDataWorldDict_View // src: XBOX_DEBUG_PDB 0x836a6b98 (old: DB8000_Self)
 {
     virtual void v0();
     virtual void v1();
@@ -2690,16 +2690,16 @@ struct DB8000_Self
     virtual void v8();
     virtual unsigned int vfn9(const char* name);
 
-    void hkDataWorldDict_renameClass(DB8000_Handle* klass, const char* newName);
-    void RenameClassMember(DB8000_Handle* klass, int oldName, int newName);
-    void addClassMember(DB8000_Handle* h, int name, int type, int typeName, int tupleCount);
-    void ProcessEntries_00dc7600(DB8000_Handle* klass, int name);
+    void hkDataWorldDict_renameClass(hkDataClass_View6* klass, const char* newName);
+    void RenameClassMember(hkDataClass_View6* klass, int oldName, int newName);
+    void addClassMember(hkDataClass_View6* h, int name, int type, int typeName, int tupleCount);
+    void hkDataWorldDict_removeClassMember(hkDataClass_View6* klass, int name);
     void InitAndRun(const char* name, DB8000_PtrArrayLocalForm* out);
-    void AssignRefCountedSlot(DB8000_Handle* klass, DB8000_Handle* parent);
+    void AssignRefCountedSlot(hkDataClass_View6* klass, hkDataClass_View6* parent);
     void CallWithReset(const char* name, DB8000_PtrArrayLocalForm* out);
-    void hkDataWorldDict_castObject(DB8000_Ref* obj, DB8000_Handle* castClass);
-    void ReleaseRef(DB8000_Handle* klass);
-    void hkDataWorldDict_setClassVersion(DB8000_Handle* klass, int newVersion);
+    void hkDataWorldDict_castObject(hkDataObject_View* obj, hkDataClass_View6* castClass);
+    void ReleaseRef(hkDataClass_View6* klass);
+    void hkDataWorldDict_setClassVersion(hkDataClass_View6* klass, int newVersion);
 };
 
 // Iterates items, selects a name, and dispatches recognized operations through self; some item fields also control reference handling.
@@ -2708,7 +2708,7 @@ struct DB8000_Self
 // pdb: applyPatchesFinally | hkVersionPatchManager.obj | retail, upstream name already matches, high
 // pdb params: worldToUpdate, patchInfos
 // pdb locals: patchIndex, klass, assertBuf, ostr, cinfo, objs, obj, newP, castClass
-static int __cdecl applyPatchesFinally(DB8000_Self* worldToUpdate, DB8000_ItemArray* patchInfos)
+static int __cdecl applyPatchesFinally(hkDataWorldDict_View* worldToUpdate, DB8000_ItemArray* patchInfos)
 {
     int i = 0;
     if (patchInfos->m_iElementCount > 0)
@@ -2739,7 +2739,7 @@ static int __cdecl applyPatchesFinally(DB8000_Self* worldToUpdate, DB8000_ItemAr
                 out.ClearAndRelease();
             }
 
-            DB8000_Handle hMain;
+            hkDataClass_View6 hMain;
             hMain.SetField00(worldToUpdate->vfn9(name));
 
             if (item->m_name0 != 0 && item->m_name1 != 0 && hkString_strCmp(item->m_name0, item->m_name1) != 0)
@@ -2763,7 +2763,7 @@ static int __cdecl applyPatchesFinally(DB8000_Self* worldToUpdate, DB8000_ItemAr
                                            op->m_data->m_0c);
                         break;
                     case 2:
-                        worldToUpdate->ProcessEntries_00dc7600(&hMain, op->m_data->m_00);
+                        worldToUpdate->hkDataWorldDict_removeClassMember(&hMain, op->m_data->m_00);
                         break;
                     case 4: {
                         DB8000_Callback pCallback = (DB8000_Callback)op->m_data->m_04;
@@ -2772,7 +2772,7 @@ static int __cdecl applyPatchesFinally(DB8000_Self* worldToUpdate, DB8000_ItemAr
                         worldToUpdate->InitAndRun(name, &arr4);
                         for (int kIndex = 0; kIndex < arr4.m_iElementCount; ++kIndex)
                         {
-                            DB8000_Ref ref4;
+                            hkDataObject_View ref4;
                             ref4.hkDataObject_hkDataObject(arr4.m_data[kIndex]);
                             pCallback(&ref4);
                             ref4.ReleaseStorage_00dba7f0();
@@ -2783,28 +2783,28 @@ static int __cdecl applyPatchesFinally(DB8000_Self* worldToUpdate, DB8000_ItemAr
                     case 7: {
                         const char* pString = (const char*)op->m_data->m_04;
                         unsigned int val = pString ? worldToUpdate->vfn9(pString) : 0;
-                        DB8000_Handle hSub7;
+                        hkDataClass_View6 hSub7;
                         hSub7.SetField00(val);
                         worldToUpdate->AssignRefCountedSlot(&hMain, &hSub7);
-                        hSub7.Object_DoNothing_00dba660();
+                        hSub7.hkDataClass_Destructor();
                         break;
                     }
                     case 5: {
                         DB8000_OpData* d = op->m_data;
-                        DB8000_Handle hSub5;
+                        hkDataClass_View6 hSub5;
                         hSub5.SetField00(worldToUpdate->vfn9((const char*)d->m_00));
                         DB8000_PtrArrayLocalForm arr5;
                         arr5.init();
                         worldToUpdate->CallWithReset(name, &arr5);
                         for (int kIndex = 0; kIndex < arr5.m_iElementCount; ++kIndex)
                         {
-                            DB8000_Ref ref5;
+                            hkDataObject_View ref5;
                             ref5.hkDataObject_hkDataObject(arr5.m_data[kIndex]);
                             worldToUpdate->hkDataWorldDict_castObject(&ref5, &hSub5);
                             ref5.ReleaseStorage_00dba7f0();
                         }
                         arr5.ClearAndRelease();
-                        hSub5.Object_DoNothing_00dba660();
+                        hSub5.hkDataClass_Destructor();
                         break;
                     }
                     default:
@@ -2824,19 +2824,19 @@ static int __cdecl applyPatchesFinally(DB8000_Self* worldToUpdate, DB8000_ItemAr
                 worldToUpdate->hkDataWorldDict_setClassVersion(&hMain, unk0c);
             }
 
-            hMain.Object_DoNothing_00dba660();
+            hMain.hkDataClass_Destructor();
             ++i;
         } while (i < patchInfos->m_iElementCount);
     }
     return 0;
 }
 
-volatile DB8000_Self* g_db8000_self;
+volatile hkDataWorldDict_View* g_db8000_self;
 volatile DB8000_ItemArray* g_db8000_items;
 int g_db8000_ret;
 void call_db8000()
 {
-    g_db8000_ret = applyPatchesFinally((DB8000_Self*)g_db8000_self, (DB8000_ItemArray*)g_db8000_items);
+    g_db8000_ret = applyPatchesFinally((hkDataWorldDict_View*)g_db8000_self, (DB8000_ItemArray*)g_db8000_items);
 }
 
 struct DataClassMemberAccess

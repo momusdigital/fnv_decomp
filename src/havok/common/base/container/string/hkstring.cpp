@@ -91,10 +91,10 @@ void __cdecl hkString_strNdup(int a, int b, int c);
 
 // Reads pListener from the BSAudio returned by FUN_00c85750 and passes it with a and b to FUN_00cb11b0.
 // @fnv 0x00cb13e0
-// src: HAVOK_LIB 0x00cb13e0
+// src: XBOX_RETAIL_PDB 0x82986230 (was HAVOK_LIB)
 // pdb: hkString::strNdup | hkString.obj | retail, object-file gap fill, high
 // pdb params: src, maxlen, alloc
-void __cdecl hkString_strNdup_00cb13e0(int src, int maxlen)
+void __cdecl hkString_strNdup_2(int src, int maxlen)
 {
     hkMemoryRouter router;
     int c = (int)hkMemoryRouter_getInstance()->pListener;
@@ -176,10 +176,10 @@ int __cdecl hkString_strDup(int a, int b);
 
 // Constructs a local hkMemoryRouter, reads pListener from FUN_00c85750()'s result, and passes it with a to FUN_00cb1160.
 // @fnv 0x00cb1410
-// src: HAVOK_LIB 0x00cb1410
+// src: XBOX_RETAIL_PDB 0x829862b8 (was HAVOK_LIB)
 // pdb: hkString::strDup | hkString.obj | retail, call graph, high
 // pdb params: src, alloc
-void __cdecl hkString_strDup_00cb1410(int aiValue)
+void __cdecl hkString_strDup_2(int aiValue)
 {
     hkMemoryRouter buf;
     int r = (int)hkMemoryRouter_getInstance()->pListener;
@@ -204,7 +204,8 @@ static __declspec(noinline) char* skip(char* p)
 
 // Finds needle in hay, skips spaces to an '=', then a quoted string, and passes the quoted text to sink; returns 1 on success, 0 otherwise.
 // @fnv 0x00d48440
-static __declspec(noinline) int ParseQuotedValue(const char* pText, const char* pKey, Sink* sink)
+// src: XBOX_RETAIL_PDB 0x82a32000
+static __declspec(noinline) int findTextValue(const char* pText, const char* pKey, Sink* sink)
 {
     const char* p = hkString_strStr(pText, pKey);
     if (!p)
@@ -226,7 +227,7 @@ static __declspec(noinline) int ParseQuotedValue(const char* pText, const char* 
 
 int __cdecl call_it(const char* a, const char* b, Sink* s)
 {
-    return ParseQuotedValue(a, b, s);
+    return findTextValue(a, b, s);
 }
 
 void __cdecl FUN_00ecddf1(int a, int b, int c, int d);

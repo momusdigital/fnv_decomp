@@ -67,9 +67,9 @@ struct PSClearStub
 };
 struct PSNodeStub
 {
-    void FUN_006cf120(bool);
+    void BSSimpleArray_Clear(bool);
 };
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
@@ -81,8 +81,8 @@ struct GlobalObject_00869f00
 void __fastcall PathingSolution_Clear(PathingSolution* self)
 {
     ((PSClearStub*)&self->member1)->Clear(true);
-    ((PSNodeStub*)&self->member2)->FUN_006cf120(true);
-    ((GlobalObject_00869f00*)&self->member3)->Clear(true);
+    ((PSNodeStub*)&self->member2)->BSSimpleArray_Clear(true);
+    ((BSSimpleArray_View*)&self->member3)->Clear(true);
     self->member1.firstValue = -1;
     self->member1.secondValue = -1;
     self->bIncompletePath = false;
@@ -95,10 +95,10 @@ struct SolutionNodePool
 };
 
 // @fnv 0x006e78b0
-// src: XBOX_PDB 0x006e78b0
+// src: XBOX_DEBUG_PDB 0x82979d20 (was XBOX_PDB)
 // pdb: PathingSolution::GetVirtualNode | PathBuilder.obj | debug, call graph (shared callers), medium
 // pdb params: aiIndex
-LocationDescriptor* PathingSolution::GetVirtualNode_006e78b0(unsigned int aiIndex)
+LocationDescriptor* PathingSolution::PathingSolution_GetVirtualNode(unsigned int aiIndex)
 {
     return (LocationDescriptor*)((SolutionNodePool*)&member1)->GetElementAddress30_006e8f40((void*)aiIndex);
 }
@@ -153,16 +153,17 @@ struct MemS
     char pad[0x18];
     MemS();
 };
-struct FUN_006e7b60 : BaseS
+struct PathingSpline : BaseS // src: XBOX_DEBUG_PDB 0x82963f38 (old: FUN_006e7b60)
 {
     MemS m1;
     MemS m2;
-    FUN_006e7b60();
+    PathingSpline();
 };
 // Constructs the object by running the BaseS constructor and default-constructing its two MemS members.
 // @fnv 0x006e7b60
+// src: XBOX_DEBUG_PDB 0x82963f38
 // pdb: PathingSpline::PathingSpline | PathingDebugGeometry.obj | debug, call graph, low
-FUN_006e7b60::FUN_006e7b60()
+PathingSpline::PathingSpline()
 {}
 
 extern NiPoint3 _NiPoint3_ZERO;
@@ -330,7 +331,7 @@ struct PathingControlPoint
     NiPoint3 Tangent;
 };
 typedef char _sizecheck_PathingSplineKey[sizeof(PathingControlPoint) == 24 ? 1 : -1];
-struct FUN_006e8450_shell : public SplineInterpolator
+struct PathingSpline_View4 : public SplineInterpolator // src: XBOX_DEBUG_PDB 0x82964058 (old: FUN_006e8450_shell)
 {
     void PathingSpline_SetKeys(void*, void*);
 };
@@ -345,7 +346,7 @@ struct FUN_006e7d10_caller
 // src: COMMUNITY 0x006e8450
 // pdb: PathingSpline::SetKeys | PathingDebugGeometry.obj | debug, upstream name already matches, high
 // pdb params: aKey1, aKey2
-void FUN_006e8450_shell::PathingSpline_SetKeys(void* aKey1, void* aKey2)
+void PathingSpline_View4::PathingSpline_SetKeys(void* aKey1, void* aKey2)
 {
     reinterpret_cast<FUN_006e7d10_caller*>(this->Key1)->PathingSolution_CopyVectorPair(aKey1);
     reinterpret_cast<FUN_006e7d10_caller*>(this->Key2)->PathingSolution_CopyVectorPair(aKey2);
@@ -422,7 +423,7 @@ float PathingSolution::GetTotalPathLength()
     return ftotalLength;
 }
 
-struct FUN_006e7d60_stub
+struct PathingSpline_View // src: XBOX_DEBUG_PDB 0x82964240 (old: FUN_006e7d60_stub)
 {
     float ComputeWeightedSum(float*, float*, float*, float*);
     NiPoint3 PathingSpline_InterpolateNoZ(char* aKey1, char* aKey2);
@@ -433,7 +434,7 @@ struct FUN_006e7d60_stub
 // pdb: PathingSpline::InterpolateNoZ | PathingDebugGeometry.obj | debug, upstream name already matches, high
 // pdb params: aKey1, aKey2
 // pdb locals: retVec
-NiPoint3 FUN_006e7d60_stub::PathingSpline_InterpolateNoZ(char* aKey1, char* aKey2)
+NiPoint3 PathingSpline_View::PathingSpline_InterpolateNoZ(char* aKey1, char* aKey2)
 {
     NiPoint3 vecResult;
     vecResult.x = ComputeWeightedSum((float*)aKey1, (float*)aKey2, (float*)(aKey1 + 0xc), (float*)(aKey2 + 0xc));
@@ -488,20 +489,20 @@ struct Dummy_006e8f80
 };
 struct PathingLocationExt
 {
-    NiPoint3 FUN_005c3420() const;
+    NiPoint3 PathingLocation_GetLocation() const;
 };
-PathingLocationExt& __fastcall FUN_00717e50(PathingGraphNode*);
+PathingLocationExt& __fastcall FOHUDEffectManager_GetPacker(PathingGraphNode*);
 // 0x006e7c40 writes t and four Hermite weights here: plain coefficient storage, without BSSpline methods.
 struct CubicHermiteWeights
 {
     float t, a, b, c, d;
 };
-struct FUN_006e7b60
+struct PathingSpline // src: XBOX_DEBUG_PDB 0x82963f38 (old: FUN_006e7b60)
 {
-    FUN_006e7b60();
-    ~FUN_006e7b60();
+    PathingSpline();
+    ~PathingSpline();
     void PathingSpline_SetKeys(const SplineLocationTangent&, const SplineLocationTangent&);
-    bool FindPointAtDistance(float, float, bool, float*, NiPoint3*, float);
+    bool PathingSpline_FindPointOnSpline(float, float, bool, float*, NiPoint3*, float);
     float PathingSpline_ApproxLength(float, float, unsigned int);
     CubicHermiteWeights SplinePath;
     SplineLocationTangent Key1;
@@ -529,17 +530,17 @@ bool PathingSolution::FindPointOnPath(float afCurrentParameter, float afDist, bo
             if (apNewParameter)
                 *apNewParameter = isize;
             if (apNewPoint)
-                *apNewPoint = fnv_006e7e70::FUN_00717e50(PathingSolution_GetLastNode()).FUN_005c3420();
+                *apNewPoint = fnv_006e7e70::FOHUDEffectManager_GetPacker(PathingSolution_GetLastNode()).PathingLocation_GetLocation();
             return false;
         }
         int icurrentSpline = (int)afCurrentParameter;
         float fcurrentParam = afCurrentParameter;
         float fdist = afDist;
-        fnv_006e7e70::FUN_006e7b60 spline;
+        fnv_006e7e70::PathingSpline spline;
         spline.PathingSpline_SetKeys(
             ((fnv_006e7e70::OwnS2*)((fnv_006e7e70::Dummy_006e8f80*)&member2)->GetPathingGraphNodeAddress(icurrentSpline))->GetLocationAndTangent(),
             ((fnv_006e7e70::OwnS2*)((fnv_006e7e70::Dummy_006e8f80*)&member2)->GetPathingGraphNodeAddress(icurrentSpline + 1))->GetLocationAndTangent());
-        bfound = spline.FindPointAtDistance(fcurrentParam - icurrentSpline, fdist, abForward, apNewParameter,
+        bfound = spline.PathingSpline_FindPointOnSpline(fcurrentParam - icurrentSpline, fdist, abForward, apNewParameter,
                                             apNewPoint, 1.0f);
         while (!bfound)
         {
@@ -551,13 +552,13 @@ bool PathingSolution::FindPointOnPath(float afCurrentParameter, float afDist, bo
                 if (apNewParameter)
                     *apNewParameter = isize;
                 if (apNewPoint)
-                    *apNewPoint = fnv_006e7e70::FUN_00717e50(PathingSolution_GetLastNode()).FUN_005c3420();
+                    *apNewPoint = fnv_006e7e70::FOHUDEffectManager_GetPacker(PathingSolution_GetLastNode()).PathingLocation_GetLocation();
                 return false;
             }
             spline.PathingSpline_SetKeys(
                 ((fnv_006e7e70::OwnS2*)((fnv_006e7e70::Dummy_006e8f80*)&member2)->GetPathingGraphNodeAddress(icurrentSpline))->GetLocationAndTangent(),
                 ((fnv_006e7e70::OwnS2*)((fnv_006e7e70::Dummy_006e8f80*)&member2)->GetPathingGraphNodeAddress(icurrentSpline + 1))->GetLocationAndTangent());
-            bfound = spline.FindPointAtDistance(0.0f, fdist, abForward, apNewParameter, apNewPoint, 1.0f);
+            bfound = spline.PathingSpline_FindPointOnSpline(0.0f, fdist, abForward, apNewParameter, apNewPoint, 1.0f);
         }
         if (apNewParameter)
             *apNewParameter += icurrentSpline;
@@ -572,7 +573,7 @@ bool PathingSolution::FindPointOnPath(float afCurrentParameter, float afDist, bo
             if (apNewParameter)
                 *apNewParameter = 0.0f;
             if (apNewPoint)
-                *apNewPoint = fnv_006e7e70::FUN_00717e50(fnv_006e7e70::FUN_006e8480(this)).FUN_005c3420();
+                *apNewPoint = fnv_006e7e70::FOHUDEffectManager_GetPacker(fnv_006e7e70::FUN_006e8480(this)).PathingLocation_GetLocation();
             return false;
         }
         int icurrentSpline = (int)afCurrentParameter;
@@ -582,11 +583,11 @@ bool PathingSolution::FindPointOnPath(float afCurrentParameter, float afDist, bo
             --icurrentSpline;
         float fcurrentParam = afCurrentParameter;
         float fdist = afDist;
-        fnv_006e7e70::FUN_006e7b60 spline;
+        fnv_006e7e70::PathingSpline spline;
         spline.PathingSpline_SetKeys(
             ((fnv_006e7e70::OwnS2*)((fnv_006e7e70::Dummy_006e8f80*)&member2)->GetPathingGraphNodeAddress(icurrentSpline))->GetLocationAndTangent(),
             ((fnv_006e7e70::OwnS2*)((fnv_006e7e70::Dummy_006e8f80*)&member2)->GetPathingGraphNodeAddress(icurrentSpline + 1))->GetLocationAndTangent());
-        bfound = spline.FindPointAtDistance(fcurrentParam - icurrentSpline, fdist, abForward, apNewParameter,
+        bfound = spline.PathingSpline_FindPointOnSpline(fcurrentParam - icurrentSpline, fdist, abForward, apNewParameter,
                                             apNewPoint, 1.0f);
         while (!bfound)
         {
@@ -598,13 +599,13 @@ bool PathingSolution::FindPointOnPath(float afCurrentParameter, float afDist, bo
                 if (apNewParameter)
                     *apNewParameter = 0.0f;
                 if (apNewPoint)
-                    *apNewPoint = fnv_006e7e70::FUN_00717e50(fnv_006e7e70::FUN_006e8480(this)).FUN_005c3420();
+                    *apNewPoint = fnv_006e7e70::FOHUDEffectManager_GetPacker(fnv_006e7e70::FUN_006e8480(this)).PathingLocation_GetLocation();
                 return false;
             }
             spline.PathingSpline_SetKeys(
                 ((fnv_006e7e70::OwnS2*)((fnv_006e7e70::Dummy_006e8f80*)&member2)->GetPathingGraphNodeAddress(icurrentSpline))->GetLocationAndTangent(),
                 ((fnv_006e7e70::OwnS2*)((fnv_006e7e70::Dummy_006e8f80*)&member2)->GetPathingGraphNodeAddress(icurrentSpline + 1))->GetLocationAndTangent());
-            bfound = spline.FindPointAtDistance(1.0f, fdist, abForward, apNewParameter, apNewPoint, 1.0f);
+            bfound = spline.PathingSpline_FindPointOnSpline(1.0f, fdist, abForward, apNewParameter, apNewPoint, 1.0f);
         }
         if (apNewParameter)
             *apNewParameter += icurrentSpline;
@@ -698,7 +699,7 @@ RetS OwnS::PathingSpline_Interpolate_1(float f)
 namespace fnv_006e7a10 {
 
 struct StageItemNode;
-StageItemNode* __fastcall FUN_00717e50(void*);
+StageItemNode* __fastcall FOHUDEffectManager_GetPacker(void*);
 struct NP3S
 {
     float x;
@@ -731,9 +732,9 @@ struct FUN_0052d240_obj
     int Key1[6];
     int Key2[6];
 };
-struct FUN_006e7b60 : public FUN_0052d240_obj
+struct PathingSpline : public FUN_0052d240_obj // src: XBOX_DEBUG_PDB 0x82963f38 (old: FUN_006e7b60)
 {
-    FUN_006e7b60();
+    PathingSpline();
 };
 struct OwnS
 {
@@ -753,10 +754,10 @@ void PathingSolution::GetLocationAtSplineParameter(float afCurrentSplineParamete
     int isize = GetObjectFlags() - 1;
     if ((int)uiNodeIndex >= isize)
     {
-        *(fnv_006e7a10::NP3S*)aOutLoc = ((fnv_006e7a10::LocS*)fnv_006e7a10::FUN_00717e50((void*)GetNode_006e7970(isize)))->GetLocation();
+        *(fnv_006e7a10::NP3S*)aOutLoc = ((fnv_006e7a10::LocS*)fnv_006e7a10::FOHUDEffectManager_GetPacker((void*)GetNode_006e7970(isize)))->GetLocation();
         return;
     }
-    fnv_006e7a10::FUN_006e7b60 spline;
+    fnv_006e7a10::PathingSpline spline;
     fnv_006e7a10::PathingSpline_SetParameter(&spline, remainder);
     *(fnv_006e7a10::RetS*)aOutLoc =
         ((fnv_006e7a10::OwnS*)&spline)
@@ -775,22 +776,22 @@ struct OwnS2
 {
     M24 GetLocationAndTangent();
 };
-struct FUN_006e7b60
+struct PathingSpline // src: XBOX_DEBUG_PDB 0x82963f38 (old: FUN_006e7b60)
 {
-    FUN_006e7b60();
+    PathingSpline();
     float fData[17];
 };
-struct FUN_0052d240_obj : public FUN_006e7b60
+struct FUN_0052d240_obj : public PathingSpline
 {
-    FUN_0052d240_obj() : FUN_006e7b60()
+    FUN_0052d240_obj() : PathingSpline()
     {}
     ~FUN_0052d240_obj();
 };
-struct FUN_006e8450_shell
+struct PathingSpline_View4 // src: XBOX_DEBUG_PDB 0x82964058 (old: FUN_006e8450_shell)
 {
     void PathingSpline_SetKeys(const M24&, const M24&);
 };
-struct FUN_006e9af0_S
+struct PathingSpline_View5 // src: XBOX_DEBUG_PDB 0x8297dc78 (old: FUN_006e9af0_S)
 {
     float PathingSpline_ApproxLength(float, float, unsigned int);
 };
@@ -811,15 +812,15 @@ float PathingSolution::GetSplineLengthAtParameter(float afParameter)
     fnv_006e84b0::FUN_0052d240_obj spline;
     for (int i = 0; i < inode; ++i)
     {
-        ((fnv_006e84b0::FUN_006e8450_shell*)&spline)
+        ((fnv_006e84b0::PathingSpline_View4*)&spline)
             ->PathingSpline_SetKeys(((fnv_006e84b0::OwnS2*)GetNode_006e7970(i))->GetLocationAndTangent(),
                            ((fnv_006e84b0::OwnS2*)GetNode_006e7970(i + 1))->GetLocationAndTangent());
-        ftotalLength += ((fnv_006e84b0::FUN_006e9af0_S*)&spline)->PathingSpline_ApproxLength(0.0f, 1.0f, 2);
+        ftotalLength += ((fnv_006e84b0::PathingSpline_View5*)&spline)->PathingSpline_ApproxLength(0.0f, 1.0f, 2);
     }
-    ((fnv_006e84b0::FUN_006e8450_shell*)&spline)
+    ((fnv_006e84b0::PathingSpline_View4*)&spline)
         ->PathingSpline_SetKeys(((fnv_006e84b0::OwnS2*)GetNode_006e7970(inode))->GetLocationAndTangent(),
                        ((fnv_006e84b0::OwnS2*)GetNode_006e7970(inode + 1))->GetLocationAndTangent());
-    ftotalLength += ((fnv_006e84b0::FUN_006e9af0_S*)&spline)->PathingSpline_ApproxLength(0.0f, afParameter - inode, 2);
+    ftotalLength += ((fnv_006e84b0::PathingSpline_View5*)&spline)->PathingSpline_ApproxLength(0.0f, afParameter - inode, 2);
     return ftotalLength;
 }
 
@@ -872,23 +873,23 @@ typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : 
 #line 869
 typedef char _sizecheck_PathingAvoidNode[sizeof(PathingAvoidNode) == 36 ? 1 : -1];
 
-struct FUN_006f5100_shell
+struct VirtualPathingNode_View15 // src: XBOX_RETAIL_PDB 0x824d9048 (old: FUN_006f5100_shell)
 {
     void VirtualPathingNode_LoadGame(BGSLoadFormBuffer*);
 };
-struct FUN_006e23b0_shell
+struct PathingNode_View5 // src: XBOX_RETAIL_PDB 0x824c9040 (old: FUN_006e23b0_shell)
 {
     void PathingNode_LoadGame(BGSLoadFormBuffer*);
 };
-struct FUN_006e90a0_shell
+struct BSSimpleArray_View128 // src: XBOX_RETAIL_PDB 0x824ce698 (old: FUN_006e90a0_shell)
 {
-    void FUN_006e90a0(unsigned int, bool);
-    FUN_006f5100_shell* BSSimpleArray_VirtualPathingNode_1024_GetAt(unsigned int);
+    void BSSimpleArray_SetSize_8(unsigned int, bool);
+    VirtualPathingNode_View15* BSSimpleArray_VirtualPathingNode_1024_GetAt(unsigned int);
 };
-struct FUN_006e9280_shell
+struct BSSimpleArray_View9 // src: XBOX_DEBUG_PDB 0x828f0588 (old: FUN_006e9280_shell)
 {
     void BSSimpleArray_PathingNode_1024_SetSize(unsigned int, bool);
-    FUN_006e23b0_shell* BSSimpleArray_PathingNode_1024_GetAt(unsigned int);
+    PathingNode_View5* BSSimpleArray_PathingNode_1024_GetAt(unsigned int);
 };
 struct _Mem_20a4
 {
@@ -911,19 +912,19 @@ void PathingSolution::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->BGSLoadGameBuffer::ReadTypedData((void*)&member1.secondValue, 4u);
     {
         unsigned int isaveGameCount = apLoadGameBuffer->BGSLoadGameBuffer::ReadElementCount();
-        ((FUN_006e90a0_shell*)&member1)->FUN_006e90a0(isaveGameCount, true);
+        ((BSSimpleArray_View128*)&member1)->BSSimpleArray_SetSize_8(isaveGameCount, true);
         for (unsigned int i = 0; i < isaveGameCount; i++)
         {
-            FUN_006f5100_shell* virtualNode = ((FUN_006e90a0_shell*)&member1)->BSSimpleArray_VirtualPathingNode_1024_GetAt(i);
+            VirtualPathingNode_View15* virtualNode = ((BSSimpleArray_View128*)&member1)->BSSimpleArray_VirtualPathingNode_1024_GetAt(i);
             virtualNode->VirtualPathingNode_LoadGame(apLoadGameBuffer);
         }
     }
     {
         unsigned int isaveGameCount = apLoadGameBuffer->BGSLoadGameBuffer::ReadElementCount();
-        ((FUN_006e9280_shell*)&member2)->BSSimpleArray_PathingNode_1024_SetSize(isaveGameCount, true);
+        ((BSSimpleArray_View9*)&member2)->BSSimpleArray_PathingNode_1024_SetSize(isaveGameCount, true);
         for (unsigned int i = 0; i < isaveGameCount; i++)
         {
-            FUN_006e23b0_shell* pathingNode = ((FUN_006e9280_shell*)&member2)->BSSimpleArray_PathingNode_1024_GetAt(i);
+            PathingNode_View5* pathingNode = ((BSSimpleArray_View9*)&member2)->BSSimpleArray_PathingNode_1024_GetAt(i);
             pathingNode->PathingNode_LoadGame(apLoadGameBuffer);
         }
     }
@@ -968,7 +969,7 @@ struct PathMagHelper
 
 void PathClampHelper(float* t, float lo, float hi);
 
-class FUN_006e9af0_cls
+class PathingSpline_View3 // src: XBOX_DEBUG_PDB 0x8297dc78 (old: FUN_006e9af0_cls)
 {
   public:
     void Eval(PathVec3* out, float t);
@@ -980,7 +981,7 @@ class FUN_006e9af0_cls
 // pdb: PathingSpline::ApproxLength | PathingSpline.obj | debug, call graph, high
 // pdb params: afStartParam, afEndParam, aiSubdivisions
 // pdb locals: lastPoint, ftotalDistance, i, t, newPoint, vec
-float FUN_006e9af0_cls::PathingSpline_ApproxLength(float afStartParam, float afEndParam, unsigned int aiSubdivisions)
+float PathingSpline_View3::PathingSpline_ApproxLength(float afStartParam, float afEndParam, unsigned int aiSubdivisions)
 {
     float sum_2;
     PathVec3 p9;
@@ -1015,11 +1016,11 @@ struct Node
 };
 struct Location
 {
-    NiPoint3 FUN_005c3420();
+    NiPoint3 PathingLocation_GetLocation();
 };
 struct Tail
 {
-    Location* FUN_00717e50();
+    Location* FOHUDEffectManager_GetPacker();
 };
 struct SplinePath
 {
@@ -1042,7 +1043,7 @@ NiPoint3 PathingSolution::GetPointAtDistance(float position, float distance)
     if (!GetNodeCount())
         return _NiPoint3_ZERO;
     if (position >= GetNodeCount() - 1)
-        return ((Tail*)PathingSolution_GetLastNode())->FUN_00717e50()->FUN_005c3420();
+        return ((Tail*)PathingSolution_GetLastNode())->FOHUDEffectManager_GetPacker()->PathingLocation_GetLocation();
     float remaining7 = distance;
     int index = (int)position;
     float parameterTmp = position - index;
@@ -1073,7 +1074,7 @@ NiPoint3 PathingSolution::GetPointAtDistance(float position, float distance)
     }
     else
     {
-        return ((Tail*)PathingSolution_GetLastNode())->FUN_00717e50()->FUN_005c3420();
+        return ((Tail*)PathingSolution_GetLastNode())->FOHUDEffectManager_GetPacker()->PathingLocation_GetLocation();
     }
 }
 
@@ -1081,7 +1082,7 @@ struct SaveBuffer
 {
     void SaveData(void*, unsigned int, int);
     void SaveVariableSizedValue(unsigned int);
-    void FUN_00865db0(unsigned int, int);
+    void BGSSaveGameBuffer_SaveFormID(unsigned int, int);
 };
 struct SaveEntryA
 {
@@ -1089,7 +1090,7 @@ struct SaveEntryA
 };
 struct SaveEntryB
 {
-    void SaveState_006e2350(SaveBuffer*);
+    void PathingNode_SaveGame(SaveBuffer*);
 };
 struct CountView
 {
@@ -1142,7 +1143,7 @@ void PathingSolutionOperations::SaveGame(SaveBuffer* buffer)
         for (unsigned int indexB6 = 0; indexB6 < countB8; ++indexB6)
         {
             SaveEntryB* entryB9 = ((SaveArrayB*)&member2)->GetEntry(indexB6);
-            entryB9->SaveState_006e2350(buffer);
+            entryB9->PathingNode_SaveGame(buffer);
         }
     }
     PathingAvoidNodeArray avoided5;
@@ -1161,35 +1162,36 @@ void PathingSolutionOperations::SaveGame(SaveBuffer* buffer)
         for (unsigned int indexD = 0; indexD < countD8; ++indexD)
         {
             unsigned int& entryD3 = ((SaveArrayD*)&member3)->GetEntry(indexD);
-            buffer->FUN_00865db0(entryD3, 0);
+            buffer->BGSSaveGameBuffer_SaveFormID(entryD3, 0);
         }
     }
 }
 
 void __cdecl BSClamp_float(float& arfValue, float afMin, float afMax);
 
-struct FUN_004a7290_point
+struct NiPoint3_View195 // src: XBOX_DEBUG_PDB 0x825cc5b0 (old: FUN_004a7290_point)
 {
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength() const;
 };
 
-struct FUN_006e9830_shell
+struct PathingSpline_View2 // src: XBOX_RETAIL_PDB 0x824cf230 (old: FUN_006e9830_shell)
 {
     char pad[0x14];
     NiPoint3 kStart;
     char padCur[0x2c - 0x20];
     NiPoint3 kEnd;
     NiPoint3 PathingSpline_Interpolate_1(float afT);
-    bool FindPointAtDistance(float afT, float afDistance, bool abForward, float* apfOutT, NiPoint3* apkOutPoint,
+    bool PathingSpline_FindPointOnSpline(float afT, float afDistance, bool abForward, float* apfOutT, NiPoint3* apkOutPoint,
                              float afTolerance);
 };
 
 // Binary-searches the segment parameter so the point is within tolerance of afDistance from the point at afT, writing the found t and point to the outputs.
 // @fnv 0x006e9830
+// src: XBOX_RETAIL_PDB 0x824cf230
 // pdb: PathingSpline::FindPointOnSpline | PathingSpline.obj | debug, call graph, medium
 // pdb params: afStartParameter, afDistance, abForward, apfReturnParameter, apReturnPoint, afEpsilon
 // pdb locals: fgoalDistMinusEpsSqr, fcurrentMinParam, fcurrentMaxParam, bfoundParam, currentLocation, fcurrentParam, startLocation, fgoalDistPlusEpsSqr, fdistSqr
-bool FUN_006e9830_shell::FindPointAtDistance(float afT, float afDistance, bool abForward, float* apfOutT,
+bool PathingSpline_View2::PathingSpline_FindPointOnSpline(float afT, float afDistance, bool abForward, float* apfOutT,
                                              NiPoint3* apkOutPoint, float afTolerance)
 {
     if (afDistance <= afTolerance)
@@ -1224,7 +1226,7 @@ bool FUN_006e9830_shell::FindPointAtDistance(float afT, float afDistance, bool a
     while (!bFound)
     {
         kPoint = PathingSpline_Interpolate_1(fCurrentAmountNext);
-        float _fLength = ((const FUN_004a7290_point*)&(_kOrigin - kPoint))->FUN_004a7290();
+        float _fLength = ((const NiPoint3_View195*)&(_kOrigin - kPoint))->NiPoint3_SqrLength();
         if ((_fLength < fNewMinSqr && abForward) || (_fLength > kFMaxSqr && !abForward))
         {
             if (fCurrentAmountNext >= 0.99f)

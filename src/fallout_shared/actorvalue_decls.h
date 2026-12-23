@@ -84,7 +84,7 @@ namespace ActorValue {
 void RegisterActorValue(Index, char*, Section, unsigned int, ActorValueDeriveCallback, ActorValueMappingCallback,
                         ActorValueModifiedCallback, int, ...);
 }
-extern bool DAT_011d6154;
+extern bool bActorValuesRegistered; // src: XBOX_RETAIL_PDB 0x8306de04 (old: DAT_011d6154)
 
 void AV_Aggression_HandleChange(ActorValueOwner*, ActorValue::Index, float, float, ActorValueOwner*);
 void SetProcessFlagIfActive(ActorValueOwner*, ActorValue::Index, float, float, ActorValueOwner*);
@@ -95,7 +95,7 @@ float AiFormulas_AVDeriveCriticalChance(ActorValueOwner*, ActorValue::Index);
 float AiFormulas_AVDeriveHealingRate(ActorValueOwner*, ActorValue::Index);
 void AV_HealRate_HandleChange(ActorValueOwner*, ActorValue::Index, float, float, ActorValueOwner*);
 float AiFormulas_AVDeriveHealth(ActorValueOwner*, ActorValue::Index);
-void UpdateActorValueFlag(ActorValueOwner*, ActorValue::Index, float, float, ActorValueOwner*);
+void Actor_HealthFatigueModifiedCallback(ActorValueOwner*, ActorValue::Index, float, float, ActorValueOwner*);
 float AiFormulas_AVDeriveFromPrimary(ActorValueOwner*, ActorValue::Index);
 float AV_DamageResist_CalculateDefault(ActorValueOwner*, ActorValue::Index);
 void Actor_ResetActorDTDR(ActorValueOwner*, ActorValue::Index, float, float, ActorValueOwner*);
@@ -118,11 +118,11 @@ float ActorValueOwner_GetTotalArmorDT(ActorValueOwner*, ActorValue::Index);
 FNV_STATIC_ASSERT(offsetof(ActorValueInfo, m_pName) == 0x38);
 FNV_STATIC_ASSERT(offsetof(ActorValueInfo, m_pDerivedValueFunction) == 0x4c);
 
-float BSMAX_00404010(float, float);
+float BSMAX_2(float, float);
 float BSMIN(float, float);
 namespace ActorValue {
 bool GetFlag(Index, unsigned int);
-float ClampValue(Index, float);
+float ActorValue_ClampActorValue(Index, float);
 }
 
 namespace ActorValue {
@@ -150,13 +150,13 @@ unsigned char ToArrayIndex(int, Index);
 bool ActorValue_IsAttribute(ActorValue::Index);
 int MinInt(int, int);
 extern "C" int __cdecl sprintf_s(char*, size_t, const char*, ...);
-class GlobalObject_0066ef90
+class ActorValue_View // src: XBOX_DEBUG_PDB 0x82895968 (old: GlobalObject_0066ef90)
 {
   public:
     ActorValueInfo* values[77];
-    GlobalObject_0066ef90();
+    ActorValue_View();
 };
-extern GlobalObject_0066ef90 g_011d61c8;
+extern ActorValue_View ActorValue_Instance; // src: XBOX_RETAIL_PDB 0x8306de68 (confidence: medium) (old: g_011d61c8)
 void* __cdecl operator new(size_t) throw();
 void __cdecl operator delete(void*);
 bool ActorValue_IsResistance(ActorValue::Index);

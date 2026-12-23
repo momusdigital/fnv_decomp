@@ -91,7 +91,7 @@ public:
     bool InitializeCasinoData();
     void Prepare3DElements();
     void* BlackJackMenu_SetupCamera();
-    void DoClick_007c2460(int, void*);
+    void SlotMachineMenu_DoClick(int, void*);
     void Update();
     void SwapBackfacingTextures();
     void SwapFrontfacingTextures();

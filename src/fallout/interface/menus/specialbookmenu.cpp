@@ -48,17 +48,17 @@ struct ModelLoader
 {
     void ModelLoader_ReleaseFile(const char*);
 };
-struct GlobalObject_00633c90
+struct NiPointer_View // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: GlobalObject_00633c90)
 {
     void* m_00;
 };
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
 extern ModelLoader* g_modelLoader;
-extern SPECIALBookMenu* DAT_011daa38;
-extern GlobalObject_00633c90 g_011daa9c;
+extern SPECIALBookMenu* SPECIALBookMenu_pSPECIALBookMenu; // src: XBOX_RETAIL_PDB 0x83073474 (old: DAT_011daa38)
+extern NiPointer_View SPECIALBookMenu_sp3DCamera; // src: XBOX_RETAIL_PDB 0x830734c8 (old: g_011daa9c)
 Menu* __cdecl FindMenuById(int);
 
 // @fnv 0x007c6120
@@ -74,18 +74,18 @@ void __cdecl SPECIALBookMenu_Close()
     g_modelLoader->ModelLoader_ReleaseFile("Meshes\\Terminals\\Babybook02.NIF");
     RemoveSpecialBookSceneChildren(NiAdditionalGeometryData::GetShadowSceneNodeForIndex(1));
     NiAdditionalGeometryData::GetShadowSceneNodeForIndex(1)->RemoveAllLights();
-    *(int*)((char*)DAT_011daa38 + 0x5c) = 0;
-    ((GO*)&g_011daa9c)->operator=(0);
+    *(int*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x5c) = 0;
+    ((GO*)&SPECIALBookMenu_sp3DCamera)->operator=(0);
     i = 0;
     for (; i < 9; ++i)
     {
-        ((GlobalObject_00869f00*)((char*)DAT_011daa38 + i * 32 + 0x60))->Clear(true);
-        ((GlobalObject_00869f00*)((char*)DAT_011daa38 + i * 32 + 0x70))->Clear(true);
+        ((BSSimpleArray_View*)((char*)SPECIALBookMenu_pSPECIALBookMenu + i * 32 + 0x60))->Clear(true);
+        ((BSSimpleArray_View*)((char*)SPECIALBookMenu_pSPECIALBookMenu + i * 32 + 0x70))->Clear(true);
     }
-    if (DAT_011daa38)
+    if (SPECIALBookMenu_pSPECIALBookMenu)
     {
         ((Tile*)menu5)->Set(0x1772, 1);
-        ((Menu*)DAT_011daa38)->LoadMenuData();
+        ((Menu*)SPECIALBookMenu_pSPECIALBookMenu)->LoadMenuData();
     }
 }
 
@@ -107,25 +107,26 @@ int SPECIALBookMenu::LoveTesterMenu_GetCurrentStatesActorValue()
 }
 
 
-struct FUN_007ca080
+struct SPECIALBookMenu_SpecialBookButton_View // src: XBOX_RETAIL_PDB 0x825865c8 (old: FUN_007ca080)
 {
     int m_00;
     int m_04;
     NiPointer<NiAVObject> m_pController;
     void* m_0c;
-    FUN_007ca080(int apButtonClick, int apRefresh, const char* apButtonName);
+    SPECIALBookMenu_SpecialBookButton_View(int apButtonClick, int apRefresh, const char* apButtonName);
 };
 
 // @fnv 0x007ca080
+// src: XBOX_RETAIL_PDB 0x825865c8
 // pdb: SPECIALBookMenu::SpecialBookButton::SpecialBookButton | SPECIALBookMenu.obj | retail, call graph, high
 // pdb params: apButtonClick, apRefresh, apButtonName
 // pdb locals: pobj
-FUN_007ca080::FUN_007ca080(int apButtonClick, int apRefresh, const char* apButtonName) : m_pController(0)
+SPECIALBookMenu_SpecialBookButton_View::SPECIALBookMenu_SpecialBookButton_View(int apButtonClick, int apRefresh, const char* apButtonName) : m_pController(0)
 {
     m_00 = apButtonClick;
     m_04 = apRefresh;
-    m_pController = DAT_011daa38->pRoot->GetObjectByName(NiFixedString(apButtonName));
-    NiAVObject* pAnimIdle = DAT_011daa38->pRoot->GetObjectByName(NiFixedString(apButtonName));
+    m_pController = SPECIALBookMenu_pSPECIALBookMenu->pRoot->GetObjectByName(NiFixedString(apButtonName));
+    NiAVObject* pAnimIdle = SPECIALBookMenu_pSPECIALBookMenu->pRoot->GetObjectByName(NiFixedString(apButtonName));
     m_0c = (!((NiAVObject*)pAnimIdle)->GetProperty(3)
                 ? 0
                 : (((NiTimeController*)((NiAVObject*)pAnimIdle)->GetProperty(3))->FUN_00441110() >= 8 &&
@@ -169,28 +170,28 @@ struct MenuOS
 };
 struct MenuLocale
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 struct MenuTime
 {
     float FUN_0084d030();
 };
 extern MenuOS* g_osGlobals;
-extern MenuLocale g_011c3cb4;
+extern MenuLocale sLanguage; // src: XBOX_RETAIL_PDB 0x82ffa880 (old: g_011c3cb4)
 extern MenuTime g_timeGlobal;
-extern bool DAT_011a0854;
-extern const char* DAT_011a0858[];
-extern const char* DAT_011a0878[];
-extern int DAT_011f36bc;
+extern bool bAnimForward; // src: XBOX_RETAIL_PDB 0x830254b0 (confidence: medium) (old: DAT_011a0854)
+extern const char* ReverseAnimations[]; // src: XBOX_RETAIL_PDB 0x830254b4 (confidence: medium) (old: DAT_011a0858)
+extern const char* Animations[]; // src: XBOX_RETAIL_PDB 0x830254d8 (confidence: medium) (old: DAT_011a0878)
+extern int NiMultiTargetTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c44 (old: DAT_011f36bc)
 bool __cdecl Interface_IsTopMenuID(int);
 int __cdecl BSstrcmp(const char*, const char*);
 NiTimeController* __cdecl NiObject_DynamicCast(const int*, NiTimeController*);
 // Checks a key press to trigger Handle(4,0), otherwise advances the scene's controller sequence by elapsed time and updates the scene.
 // @fnv 0x007c6200
-// src: XBOX_PDB 0x007c6200
+// src: XBOX_RETAIL_PDB 0x82585c18 (was XBOX_PDB)
 // pdb: SPECIALBookMenu::DoIdle | SPECIALBookMenu.obj | retail, vtable slot, high
 // pdb locals: update, pspecialBookGeomController, pspecialBookGeomControllerManager, pseq, pmt, UpdateData
-void SPECIALBookMenu::DoIdle_007c6200()
+void SPECIALBookMenu::SPECIALBookMenu_DoIdle()
 {
     if (!Interface_IsTopMenuID(0x424))
         return;
@@ -199,7 +200,7 @@ void SPECIALBookMenu::DoIdle_007c6200()
         NiTimeController* pController;
         {
             int scanCode = 30;
-            if (BSstrcmp(g_011c3cb4.FUN_00403df0(), "FRENCH") == 0)
+            if (BSstrcmp(sLanguage.Setting_String_2(), "FRENCH") == 0)
                 scanCode = 16;
             if (pInput->Controls_GetKeyboardButton(scanCode, 1))
             {
@@ -211,9 +212,9 @@ void SPECIALBookMenu::DoIdle_007c6200()
             {
                 NiTimeController* manager = pController;
                 NiControllerSequence* sequence = 0;
-                if (!DAT_011a0854 || pageIndex > 0)
+                if (!bAnimForward || pageIndex > 0)
                     sequence = manager->NiControllerManager_GetSequenceByName(
-                        NiFixedString(DAT_011a0854 ? DAT_011a0878[pageIndex] : DAT_011a0858[pageIndex]));
+                        NiFixedString(bAnimForward ? Animations[pageIndex] : ReverseAnimations[pageIndex]));
                 elapsed += g_timeGlobal.FUN_0084d030();
                 if (sequence)
                 {
@@ -229,7 +230,7 @@ void SPECIALBookMenu::DoIdle_007c6200()
                 }
                 for (; pController; pController = pController->GetNext())
                 {
-                    NiTimeController* castController = NiObject_DynamicCast(&DAT_011f36bc, pController);
+                    NiTimeController* castController = NiObject_DynamicCast(&NiMultiTargetTransformController_ms_RTTI, pController);
                     if (castController)
                     {
                         NiUpdateData updateData(elapsed, false, false);
@@ -330,11 +331,11 @@ bool SPECIALBookMenu::HandleSpecialBookKey(unsigned int aiButton, int afValue)
 
 class C7CA200NavMesh;
 
-class C7CA200Base
+class SPECIALBookMenu_SpecialBookButton // src: XBOX_RETAIL_PDB 0x825865c8 (old: C7CA200Base)
 {
   public:
-    C7CA200Base(int apButtonClick, int apRefresh, int apButtonName);
-    ~C7CA200Base();
+    SPECIALBookMenu_SpecialBookButton(int apButtonClick, int apRefresh, int apButtonName);
+    ~SPECIALBookMenu_SpecialBookButton();
 
     int unk00;
     int unk04;
@@ -343,11 +344,11 @@ class C7CA200Base
     int unk10;
 };
 
-class C7CA200NavMeshArray
+class BSSimpleArray_View53 // src: XBOX_DEBUG_PDB 0x829d8010 (old: C7CA200NavMeshArray)
 {
   public:
-    C7CA200NavMeshArray();
-    ~C7CA200NavMeshArray();
+    BSSimpleArray_View53();
+    ~BSSimpleArray_View53();
 
     unsigned int Add(C7CA200NavMesh*& rpkNavMesh);
 
@@ -357,22 +358,23 @@ class C7CA200NavMeshArray
     int unk0C;
 };
 
-class FUN_007ca200 : public C7CA200Base
+class SPECIALBookMenu_ActorValueButton : public SPECIALBookMenu_SpecialBookButton // src: XBOX_RETAIL_PDB 0x82587590 (old: FUN_007ca200)
 {
   public:
-    FUN_007ca200(int iArg1, int iArg2, int iArg3, int iArg4, int iNumNavMeshes, ...);
+    SPECIALBookMenu_ActorValueButton(int iArg1, int iArg2, int iArg3, int iArg4, int iNumNavMeshes, ...);
 
-    C7CA200NavMeshArray m_kNavMeshes;
+    BSSimpleArray_View53 m_kNavMeshes;
     int m_iArg4;
 };
 
 // Initializes the base with three arguments, stores iArg4, and adds iNumNavMeshes nav mesh pointers from the variadic argument list to m_kNavMeshes.
 // @fnv 0x007ca200
+// src: XBOX_RETAIL_PDB 0x82587590
 // pdb: SPECIALBookMenu::ActorValueButton::ActorValueButton | SPECIALBookMenu.obj | retail, call graph, high
 // pdb params: apButtonClick, apRefresh, apButtonName, aeActorValue, aiNumAffectedFields, pargs
 // pdb locals: i
-FUN_007ca200::FUN_007ca200(int iArg1, int iArg2, int iArg3, int iArg4, int iNumNavMeshes, ...)
-    : C7CA200Base(iArg1, iArg2, iArg3)
+SPECIALBookMenu_ActorValueButton::SPECIALBookMenu_ActorValueButton(int iArg1, int iArg2, int iArg3, int iArg4, int iNumNavMeshes, ...)
+    : SPECIALBookMenu_SpecialBookButton(iArg1, iArg2, iArg3)
 {
     m_iArg4 = iArg4;
 
@@ -382,7 +384,7 @@ FUN_007ca200::FUN_007ca200(int iArg1, int iArg2, int iArg3, int iArg4, int iNumN
     pcArgs = 0;
 }
 
-struct FUN_007ca2c0
+struct SPECIALBookMenu_SpecialBookTextItem // src: XBOX_RETAIL_PDB 0x82585690 (old: FUN_007ca2c0)
 {
     int m_00;
     NiTimeController* m_04;
@@ -390,17 +392,18 @@ struct FUN_007ca2c0
     NiAVObject* m_0c;
     NiAVObject* m_10;
     int m_14;
-    FUN_007ca2c0(int apRefreshFieldCallback, const char* apTextObjectName1, const char* apTextObjectName2, int aeActorValue);
+    SPECIALBookMenu_SpecialBookTextItem(int apRefreshFieldCallback, const char* apTextObjectName1, const char* apTextObjectName2, int aeActorValue);
 };
 // Stores the given ints, looks up two named objects under the scene root, and caches each object's property 3 controller when its value is between 8 and 12.
 // @fnv 0x007ca2c0
+// src: XBOX_RETAIL_PDB 0x82585690
 // pdb: SPECIALBookMenu::SpecialBookTextItem::SpecialBookTextItem | SPECIALBookMenu.obj | retail, call graph, high
 // pdb params: apRefreshFieldCallback, apTextObjectName1, apTextObjectName2, aeActorValue
-FUN_007ca2c0::FUN_007ca2c0(int apRefreshFieldCallback, const char* apTextObjectName1, const char* apTextObjectName2, int aeActorValue)
+SPECIALBookMenu_SpecialBookTextItem::SPECIALBookMenu_SpecialBookTextItem(int apRefreshFieldCallback, const char* apTextObjectName1, const char* apTextObjectName2, int aeActorValue)
 {
     m_00 = apRefreshFieldCallback;
     m_14 = aeActorValue;
-    m_0c = (NiAVObject*)DAT_011daa38->pRoot->GetObjectByName(NiFixedString(apTextObjectName1));
+    m_0c = (NiAVObject*)SPECIALBookMenu_pSPECIALBookMenu->pRoot->GetObjectByName(NiFixedString(apTextObjectName1));
     m_04 = (!m_0c->GetProperty(3) ? 0
                                   : (((NiTimeController*)m_0c->GetProperty(3))->FUN_00441110() >= 8 &&
                                      ((NiTimeController*)m_0c->GetProperty(3))->FUN_00441110() <= 12))
@@ -408,7 +411,7 @@ FUN_007ca2c0::FUN_007ca2c0(int apRefreshFieldCallback, const char* apTextObjectN
                : 0;
     if (apTextObjectName2)
     {
-        m_10 = (NiAVObject*)DAT_011daa38->pRoot->GetObjectByName(NiFixedString(apTextObjectName2));
+        m_10 = (NiAVObject*)SPECIALBookMenu_pSPECIALBookMenu->pRoot->GetObjectByName(NiFixedString(apTextObjectName2));
         m_08 = (!m_10->GetProperty(3) ? 0
                                       : (((NiTimeController*)m_10->GetProperty(3))->FUN_00441110() >= 8 &&
                                          ((NiTimeController*)m_10->GetProperty(3))->FUN_00441110() <= 12))
@@ -423,19 +426,19 @@ FUN_007ca2c0::FUN_007ca2c0(int apRefreshFieldCallback, const char* apTextObjectN
 
 // Based on an unverified GLM (Z.ai) / zai_glm_01 draft, round 4.
 
-struct G_011dea10_cls
+struct TES_View51 // src: XBOX_RETAIL_PDB 0x822a4d50 (old: G_011dea10_cls)
 {
 
-    void FUN_004568c0(char* apfilename, int* aspSourceTexture, int abNoFileOK, int d);
+    void TES_CreateTextureImage(char* apfilename, int* aspSourceTexture, int abNoFileOK, int d);
 };
 
-extern G_011dea10_cls* g_011dea10;
+extern TES_View51* tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: g_011dea10)
 
 void __cdecl BSsprintf(char* dst, int size, const char* a, const char* b, const char* c, ...);
 
-void __cdecl FUN_00406d30(char* dst, int n, const char* src);
+void __cdecl BSstrcpy(char* dst, int n, const char* src);
 
-void __cdecl FUN_004b7240(char* src, char* dst, int n);
+void __cdecl SwapPlatformLanguageTexturePath(char* src, char* dst, int n);
 
 bool __cdecl Interface_Has360Controller();
 
@@ -501,9 +504,9 @@ void SPECIALBookMenu::LoadButtonAndTextImages()
 
         BSsprintf(auStack_220, 0x104, str_01074c4c, str_01076cc0, str_01074c6c, auStack_110);
 
-        FUN_004b7240(auStack_220, auStack_218, 0x104);
+        SwapPlatformLanguageTexturePath(auStack_220, auStack_218, 0x104);
 
-        g_011dea10->FUN_004568c0(auStack_218, &spAVValues[auStack_110], 0, 0);
+        tes->TES_CreateTextureImage(auStack_218, &spAVValues[auStack_110], 0, 0);
     }
 
     for (iStack_228 = 1; iStack_228 < 5; iStack_228++)
@@ -511,73 +514,73 @@ void SPECIALBookMenu::LoadButtonAndTextImages()
 
         BSsprintf(auStack_220, 0x104, str_01074c4c, str_01076ca4, str_01074c40, iStack_228);
 
-        FUN_004b7240(auStack_220, auStack_218, 0x104);
+        SwapPlatformLanguageTexturePath(auStack_220, auStack_218, 0x104);
 
-        g_011dea10->FUN_004568c0(auStack_218, &m1a8[iStack_228], 0, 0);
+        tes->TES_CreateTextureImage(auStack_218, &m1a8[iStack_228], 0, 0);
     }
 
     if (Interface_Has360Controller())
 
-        FUN_00406d30(iStack_224, 5, str_0101fd1c);
+        BSstrcpy(iStack_224, 5, str_0101fd1c);
 
     else
 
-        FUN_00406d30(iStack_224, 5, str_0101fd24);
+        BSstrcpy(iStack_224, 5, str_0101fd24);
 
     BSsprintf(auStack_218, 0x104, str_01076c94, str_01076cc0, iStack_224, str_01074c38);
 
-    g_011dea10->FUN_004568c0(auStack_218, &m1c0, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &m1c0, 0, 0);
 
     BSsprintf(auStack_220, 0x104, str_01074c08, str_01076cc0, str_01074c24);
 
-    FUN_004b7240(auStack_220, auStack_218, 0x104);
+    SwapPlatformLanguageTexturePath(auStack_220, auStack_218, 0x104);
 
-    g_011dea10->FUN_004568c0(auStack_218, &spNextPageButtonImage, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &spNextPageButtonImage, 0, 0);
 
     BSsprintf(auStack_218, 0x104, str_01076c94, str_01076cc0, iStack_224, str_01074c1c);
 
-    g_011dea10->FUN_004568c0(auStack_218, &spPreviousPageButtonImage, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &spPreviousPageButtonImage, 0, 0);
 
     BSsprintf(auStack_220, 0x104, str_01074c08, str_01076cc0, str_01074c14);
 
-    FUN_004b7240(auStack_220, auStack_218, 0x104);
+    SwapPlatformLanguageTexturePath(auStack_220, auStack_218, 0x104);
 
-    g_011dea10->FUN_004568c0(auStack_218, &m1c8, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &m1c8, 0, 0);
 
     BSsprintf(auStack_218, 0x104, str_01076c94, str_01076cc0, iStack_224, str_01074c00);
 
-    g_011dea10->FUN_004568c0(auStack_218, &spOpenCloseBookButtonImage, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &spOpenCloseBookButtonImage, 0, 0);
 
     BSsprintf(auStack_218, 0x104, str_01076c94, str_01076cc0, iStack_224, str_01074bf8);
 
-    g_011dea10->FUN_004568c0(auStack_218, &m1d0, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &m1d0, 0, 0);
 
     BSsprintf(auStack_220, 0x104, str_01074c08, str_01076cc0, str_01074be8);
 
-    FUN_004b7240(auStack_220, auStack_218, 0x104);
+    SwapPlatformLanguageTexturePath(auStack_220, auStack_218, 0x104);
 
-    g_011dea10->FUN_004568c0(auStack_218, &spAVLeftArrowButtonImage, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &spAVLeftArrowButtonImage, 0, 0);
 
     BSsprintf(auStack_220, 0x104, str_01074c08, str_01076cc0, str_01074bd8);
 
-    FUN_004b7240(auStack_220, auStack_218, 0x104);
+    SwapPlatformLanguageTexturePath(auStack_220, auStack_218, 0x104);
 
-    g_011dea10->FUN_004568c0(auStack_218, &m1d8, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &m1d8, 0, 0);
 
     BSsprintf(auStack_220, 0x104, str_01074c08, str_01076cc0, str_01074bc8);
 
-    FUN_004b7240(auStack_220, auStack_218, 0x104);
+    SwapPlatformLanguageTexturePath(auStack_220, auStack_218, 0x104);
 
-    g_011dea10->FUN_004568c0(auStack_218, &spAVRightArrowButtonImage, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &spAVRightArrowButtonImage, 0, 0);
 
     BSsprintf(auStack_220, 0x104, str_01074c08, str_01076cc0, str_01074bb8);
 
-    FUN_004b7240(auStack_220, auStack_218, 0x104);
+    SwapPlatformLanguageTexturePath(auStack_220, auStack_218, 0x104);
 
-    g_011dea10->FUN_004568c0(auStack_218, &m1e0, 0, 0);
+    tes->TES_CreateTextureImage(auStack_218, &m1e0, 0, 0);
 }
 
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 
 
 extern SPECIALBookMenu* g_sceneHolder_7c9dc0;
@@ -585,9 +588,9 @@ extern SPECIALBookMenu* g_sceneHolder_7c9dc0;
 
 void __fastcall SetNegatedGlobal(void* p);
 
-extern bool DAT_011a0854;
-extern const char* DAT_011a0858[8];
-extern const char* DAT_011a0878[8];
+extern bool bAnimForward; // src: XBOX_RETAIL_PDB 0x830254b0 (confidence: medium) (old: DAT_011a0854)
+extern const char* ReverseAnimations[8]; // src: XBOX_RETAIL_PDB 0x830254b4 (confidence: medium) (old: DAT_011a0858)
+extern const char* Animations[8]; // src: XBOX_RETAIL_PDB 0x830254d8 (confidence: medium) (old: DAT_011a0878)
 
 
 // @fnv 0x007c9dc0
@@ -600,7 +603,7 @@ bool SPECIALBookMenu::TurnPage(bool bForward)
     bool turned = false;
     if (bForward)
     {
-        DAT_011a0854 = true;
+        bAnimForward = true;
         if (pageIndex < 9)
         {
             pageIndex++;
@@ -616,7 +619,7 @@ bool SPECIALBookMenu::TurnPage(bool bForward)
     }
     else
     {
-        DAT_011a0854 = false;
+        bAnimForward = false;
         if (pageIndex >= 1)
         {
             pageIndex--;
@@ -632,21 +635,21 @@ bool SPECIALBookMenu::TurnPage(bool bForward)
     }
     if (turned)
     {
-        NiControllerManager* found = (NiControllerManager*)g_sceneHolder_7c9dc0->pRoot->GetController(&DAT_011f36ac);
+        NiControllerManager* found = (NiControllerManager*)g_sceneHolder_7c9dc0->pRoot->GetController(&NiControllerManager_ms_RTTI);
         if (found)
         {
             NiControllerManager* manager = found;
             NiControllerSequence* sequence = 0;
-            if (!DAT_011a0854 || pageIndex > 0)
+            if (!bAnimForward || pageIndex > 0)
             {
                 sequence = manager->FindSequenceByName(
-                    NiFixedString(DAT_011a0854 ? DAT_011a0878[pageIndex] : DAT_011a0858[pageIndex]));
+                    NiFixedString(bAnimForward ? Animations[pageIndex] : ReverseAnimations[pageIndex]));
             }
             if (sequence)
             {
-                manager->FUN_0048fef0(0.0f);
+                manager->NiControllerManager_DeactivateAll(0.0f);
                 manager->ActivateControllerSequence(sequence, 0, true, 1.0f, 0.0f, 0);
-                manager->FUN_0047aa40(true);
+                manager->NiTimeController_SetActive(true);
                 SetNegatedGlobal(sequence);
             }
         }
@@ -659,16 +662,16 @@ extern "C" void* __cdecl FormHeap_Allocate(unsigned int size);
 
 void __cdecl CallVfunc60WithGlobalOffset(void* p);
 void __cdecl Runtime_TurnPageForwardAndInvokeCallbacks(void* p);
-void __cdecl Object_ProcessState_007ca8a0(void* p);
+void __cdecl SPECIALBookMenu_RefreshPreviousPageButton(void* p);
 void __cdecl Runtime_TurnPageBackwardAndInvokeCallbacks(void* p);
 void __cdecl DispatchSourceCallback(void* p);
-void __cdecl BSAudio_CloseBookMenuOrPlayInactiveSound(void* p);
+void __cdecl SPECIALBookMenu_CloseCallback(void* p);
 void __cdecl UpdateEntryRankText(void* p);
 void __cdecl DispatchStateCallback(void* p);
 void __cdecl UpdateLodVisibility(void* p);
-void __cdecl Object_UpdateFields_007ca700(void* p);
-void __cdecl Object_ProcessAndReturnValue_007ca960(void* p);
-void __cdecl Object_UpdateFields_007ca7a0(void* p);
+void __cdecl SPECIALBookMenu_RefreshLeftAVButton(void* p);
+void __cdecl SPECIALBookMenu_DecreaseActorValue(void* p);
+void __cdecl SPECIALBookMenu_RefreshRightAVButton(void* p);
 void __cdecl PlaySpecialBookSoundAndSetStat(void* p);
 
 typedef void(__cdecl* ItemCb)(void* p);
@@ -695,7 +698,7 @@ struct BkLight
     BkLight();
     void NiAVObject_SetTranslate(const BkColor& c);
     void SetEffectColor(const BkColor& c);
-    void FUN_0050dd50(const BkColor& c);
+    void NiLight_SetSpecularColor(const BkColor& c);
     void NiLight_SetDimmer(float fDimmer);
     void NiAVObject_Update(const BkPoint3& p);
 };
@@ -758,7 +761,7 @@ struct BkScene
     virtual void v54();
     virtual void AttachChildInAvailableSlot(void* child, int firstAvail);
     void* FUN_00b5ca70(NiNode* node, float radius);
-    void FUN_00b5c940(BkLight* l, int a);
+    void ShadowSceneNode_AddLight(BkLight* l, int a);
 };
 struct BkLoader
 {
@@ -799,12 +802,12 @@ struct BkDisplay : BkItemBase
     BkDisplay(ItemCb apRefreshFieldCallback, const char* apTextObjectName1, const char* apTextObjectName2, int aeActorValue);
 };
 
-extern BkLoader* DAT_011c3b3c;
-extern BkTimer DAT_011f6394;
-void __cdecl FUN_004b7660(NiNode* ap3D);
+extern BkLoader* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
+extern BkTimer appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
+void __cdecl SwapPlatformLanguageTextures(NiNode* ap3D);
 void __cdecl NiTimeController_StartAnimations(NiNode* pkObj);
 void* __cdecl NiObject_DynamicCast(void* rtti, NiTimeController* obj);
-BkScene* __cdecl FUN_00450b80(int a);
+BkScene* __cdecl BSShaderManager_GetShadowSceneNode(int a);
 
 
 // Loads the Babybook02.NIF scene, sets up its transform and animation, then creates and registers the displays and buttons for all nine menu groups.
@@ -827,32 +830,32 @@ void SPECIALBookMenu::InitBook()
     BkDisplay* valueX;
     BkDisplay* kMsg;
 
-    DAT_011daa38->m_pReferencedNode =
-        DAT_011c3b3c->ModelLoader_LoadFile("Meshes\\Terminals\\Babybook02.NIF", 0, 1, 0, 0, 0);
-    FUN_004b7660(DAT_011daa38->m_pReferencedNode);
-    DAT_011daa38->m_pReferencedNode->NiAVObject_SetScale(0.05f);
-    DAT_011daa38->m_pReferencedNode->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, -60.0f);
-    DAT_011daa38->m_pReferencedNode->SetLocalRotation(1.5707964f, 1.0f, 0.0f, 0.0f);
+    SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode =
+        pModelLoader->ModelLoader_LoadFile("Meshes\\Terminals\\Babybook02.NIF", 0, 1, 0, 0, 0);
+    SwapPlatformLanguageTextures(SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode);
+    SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode->NiAVObject_SetScale(0.05f);
+    SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode->NiAVObject_SetTranslate_3(0.0f, 0.0f, -60.0f);
+    SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode->SetLocalRotation(1.5707964f, 1.0f, 0.0f, 0.0f);
     akStart.Init(0.0f, 0, 0);
-    DAT_011daa38->m_pReferencedNode->Update((NiUpdateData&)akStart);
-    DAT_011daa38->m_fTime += DAT_011f6394.FUN_0084d030();
-    aPCtrl = DAT_011daa38->m_pReferencedNode->GetController(&DAT_011f36ac);
+    SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode->Update((NiUpdateData&)akStart);
+    SPECIALBookMenu_pSPECIALBookMenu->m_fTime += appTimer.FUN_0084d030();
+    aPCtrl = SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode->GetController(&NiControllerManager_ms_RTTI);
     if (aPCtrl)
     {
         NiControllerManager* mgr5 = (NiControllerManager*)aPCtrl;
         NiControllerSequence* pForwardSequence = mgr5->NiControllerManager_GetSequenceByName(NiFixedString("Forward"));
         if (pForwardSequence)
         {
-            mgr5->FUN_0048fef0(0.0f);
-            mgr5->FUN_0047aab0(pForwardSequence, 0, 1, 1.0f, 0.0f, 0);
-            mgr5->FUN_0047aa40(true);
+            mgr5->NiControllerManager_DeactivateAll(0.0f);
+            mgr5->NiControllerManager_ActivateSequence(pForwardSequence, 0, 1, 1.0f, 0.0f, 0);
+            mgr5->NiTimeController_SetActive(true);
             SetNegatedGlobal(pForwardSequence);
         }
     }
     NiTimeController_StartAnimations(m_pReferencedNode);
     for (; aPCtrl; aPCtrl = aPCtrl->GetNext())
     {
-        void* pMatch = NiObject_DynamicCast(&DAT_011f36bc, aPCtrl);
+        void* pMatch = NiObject_DynamicCast(&NiMultiTargetTransformController_ms_RTTI, aPCtrl);
         if (pMatch)
         {
             BkPoint3 pT4;
@@ -863,22 +866,22 @@ void SPECIALBookMenu::InitBook()
     }
     pos.Init(0.0f, 0, 0);
     m_pReferencedNode->Update((NiUpdateData&)pos);
-    aScale = DAT_011daa38->m_pReferencedNode->NiAVObject_GetWorldBound()->FUN_0084d030() * 20.0;
-    found = FUN_00450b80(1)->FUN_00b5ca70(DAT_011daa38->m_pReferencedNode->IsSceneNode(), aScale);
+    aScale = SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode->NiAVObject_GetWorldBound()->FUN_0084d030() * 20.0;
+    found = BSShaderManager_GetShadowSceneNode(1)->FUN_00b5ca70(SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode->IsSceneNode(), aScale);
     if (found == 0)
     {
         BkLight* apTargetLight = new BkLight();
         apTargetLight->NiAVObject_SetTranslate(BkColor(0.0f, 0.0f, 0.0f));
         apTargetLight->SetEffectColor(BkColor(0.85f, 0.85f, 0.85f));
-        apTargetLight->FUN_0050dd50(BkColor(aScale, 0.0f, 0.0f));
+        apTargetLight->NiLight_SetSpecularColor(BkColor(aScale, 0.0f, 0.0f));
         apTargetLight->NiLight_SetDimmer(1.0f);
         BkPoint3 kLightPos;
         kLightPos.Init(0.0f, 0, 0);
         apTargetLight->NiAVObject_Update(kLightPos);
-        FUN_00450b80(1)->AttachChildInAvailableSlot(apTargetLight, 1);
-        FUN_00450b80(1)->FUN_00b5c940(apTargetLight, 0);
+        BSShaderManager_GetShadowSceneNode(1)->AttachChildInAvailableSlot(apTargetLight, 1);
+        BSShaderManager_GetShadowSceneNode(1)->ShadowSceneNode_AddLight(apTargetLight, 0);
     }
-    FUN_00450b80(1)->AttachChildInAvailableSlot(DAT_011daa38->m_pReferencedNode, 1);
+    BSShaderManager_GetShadowSceneNode(1)->AttachChildInAvailableSlot(SPECIALBookMenu_pSPECIALBookMenu->m_pReferencedNode, 1);
 
     next = new BkButton(Runtime_TurnPageForwardAndInvokeCallbacks, CallVfunc60WithGlobalOffset, "LookInside_Btn:0");
     m_groups[0].buttons.FUN_007cb2e0(next);
@@ -886,11 +889,11 @@ void SPECIALBookMenu::InitBook()
     valueX = new BkDisplay(UpdateEntryRankText, "P1_PointVal:0", 0, 5);
     kMsg = new BkDisplay(DispatchStateCallback, "P1_Message:0", 0, -1);
     pDigits = new BkDisplay(UpdateLodVisibility, "P1_PointsRemainDigit1:0", "P1_PointsRemainDigit2:0", -1);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "P1_Decrease_Btn:0", 5, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "P1_Decrease_Btn:0", 5, 2, valueX, pDigits);
     pIncrease =
-        new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "P1_Increase_Btn:0", 5, 2, valueX, pDigits);
+        new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "P1_Increase_Btn:0", 5, 2, valueX, pDigits);
     next = new BkButton(Runtime_TurnPageForwardAndInvokeCallbacks, CallVfunc60WithGlobalOffset, "P1_RT_Btn:0");
-    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, Object_ProcessState_007ca8a0, "P1_LT_Btn:0");
+    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, SPECIALBookMenu_RefreshPreviousPageButton, "P1_LT_Btn:0");
     m_groups[1].displays.FUN_007cb2e0(valueX);
     m_groups[1].displays.FUN_007cb2e0(kMsg);
     m_groups[1].displays.FUN_007cb2e0(pDigits);
@@ -902,11 +905,11 @@ void SPECIALBookMenu::InitBook()
     valueX = new BkDisplay(UpdateEntryRankText, "P2_PointVal:0", 0, 6);
     kMsg = new BkDisplay(DispatchStateCallback, "P2_Message:0", 0, -1);
     pDigits = new BkDisplay(UpdateLodVisibility, "P2_PointsRemainDigit1:0", "P2_PointsRemainDigit2:0", -1);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "P2_Decrease_Btn:0", 6, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "P2_Decrease_Btn:0", 6, 2, valueX, pDigits);
     pIncrease =
-        new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "P2_Increase_Btn:0", 6, 2, valueX, pDigits);
+        new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "P2_Increase_Btn:0", 6, 2, valueX, pDigits);
     next = new BkButton(Runtime_TurnPageForwardAndInvokeCallbacks, CallVfunc60WithGlobalOffset, "P2_RT_Btn:0");
-    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, Object_ProcessState_007ca8a0, "P2_LT_Btn:0");
+    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, SPECIALBookMenu_RefreshPreviousPageButton, "P2_LT_Btn:0");
     m_groups[2].displays.FUN_007cb2e0(valueX);
     m_groups[2].displays.FUN_007cb2e0(kMsg);
     m_groups[2].displays.FUN_007cb2e0(pDigits);
@@ -918,11 +921,11 @@ void SPECIALBookMenu::InitBook()
     valueX = new BkDisplay(UpdateEntryRankText, "P3_PointVal:0", 0, 7);
     kMsg = new BkDisplay(DispatchStateCallback, "P3_Message:0", 0, -1);
     pDigits = new BkDisplay(UpdateLodVisibility, "P3_PointsRemainDigit1:0", "P3_PointsRemainDigit2:0", -1);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "P3_Decrease_Btn:0", 7, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "P3_Decrease_Btn:0", 7, 2, valueX, pDigits);
     pIncrease =
-        new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "P3_Increase_Btn:0", 7, 2, valueX, pDigits);
+        new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "P3_Increase_Btn:0", 7, 2, valueX, pDigits);
     next = new BkButton(Runtime_TurnPageForwardAndInvokeCallbacks, CallVfunc60WithGlobalOffset, "P3_RT_Btn:0");
-    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, Object_ProcessState_007ca8a0, "P3_LT_Btn:0");
+    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, SPECIALBookMenu_RefreshPreviousPageButton, "P3_LT_Btn:0");
     m_groups[3].displays.FUN_007cb2e0(valueX);
     m_groups[3].displays.FUN_007cb2e0(kMsg);
     m_groups[3].displays.FUN_007cb2e0(pDigits);
@@ -934,11 +937,11 @@ void SPECIALBookMenu::InitBook()
     valueX = new BkDisplay(UpdateEntryRankText, "P4_PointVal:0", 0, 8);
     kMsg = new BkDisplay(DispatchStateCallback, "P4_Message:0", 0, -1);
     pDigits = new BkDisplay(UpdateLodVisibility, "P4_PointsRemainDigit1:0", "P4_PointsRemainDigit2:0", -1);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "P4_Decrease_Btn:0", 8, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "P4_Decrease_Btn:0", 8, 2, valueX, pDigits);
     pIncrease =
-        new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "P4_Increase_Btn:0", 8, 2, valueX, pDigits);
+        new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "P4_Increase_Btn:0", 8, 2, valueX, pDigits);
     next = new BkButton(Runtime_TurnPageForwardAndInvokeCallbacks, CallVfunc60WithGlobalOffset, "P4_RT_Btn:0");
-    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, Object_ProcessState_007ca8a0, "P4_LT_Btn:0");
+    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, SPECIALBookMenu_RefreshPreviousPageButton, "P4_LT_Btn:0");
     m_groups[4].displays.FUN_007cb2e0(valueX);
     m_groups[4].displays.FUN_007cb2e0(kMsg);
     m_groups[4].displays.FUN_007cb2e0(pDigits);
@@ -950,11 +953,11 @@ void SPECIALBookMenu::InitBook()
     valueX = new BkDisplay(UpdateEntryRankText, "P5_PointVal:0", 0, 9);
     kMsg = new BkDisplay(DispatchStateCallback, "P5_Message:0", 0, -1);
     pDigits = new BkDisplay(UpdateLodVisibility, "P5_PointsRemainDigit1:0", "P5_PointsRemainDigit2:0", -1);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "P5_Decrease_Btn:0", 9, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "P5_Decrease_Btn:0", 9, 2, valueX, pDigits);
     pIncrease =
-        new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "P5_Increase_Btn:0", 9, 2, valueX, pDigits);
+        new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "P5_Increase_Btn:0", 9, 2, valueX, pDigits);
     next = new BkButton(Runtime_TurnPageForwardAndInvokeCallbacks, CallVfunc60WithGlobalOffset, "P5_RT_Btn:0");
-    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, Object_ProcessState_007ca8a0, "P5_LT_Btn:0");
+    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, SPECIALBookMenu_RefreshPreviousPageButton, "P5_LT_Btn:0");
     m_groups[5].displays.FUN_007cb2e0(valueX);
     m_groups[5].displays.FUN_007cb2e0(kMsg);
     m_groups[5].displays.FUN_007cb2e0(pDigits);
@@ -966,11 +969,11 @@ void SPECIALBookMenu::InitBook()
     valueX = new BkDisplay(UpdateEntryRankText, "P6_PointVal:0", 0, 10);
     kMsg = new BkDisplay(DispatchStateCallback, "P6_Message:0", 0, -1);
     pDigits = new BkDisplay(UpdateLodVisibility, "P6_PointsRemainDigit1:0", "P6_PointsRemainDigit2:0", -1);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "P6_Decrease_Btn:0", 10, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "P6_Decrease_Btn:0", 10, 2, valueX, pDigits);
     pIncrease =
-        new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "P6_Increase_Btn:0", 10, 2, valueX, pDigits);
+        new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "P6_Increase_Btn:0", 10, 2, valueX, pDigits);
     next = new BkButton(Runtime_TurnPageForwardAndInvokeCallbacks, CallVfunc60WithGlobalOffset, "P6_RT_Btn:0");
-    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, Object_ProcessState_007ca8a0, "P6_LT_Btn:0");
+    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, SPECIALBookMenu_RefreshPreviousPageButton, "P6_LT_Btn:0");
     m_groups[6].displays.FUN_007cb2e0(valueX);
     m_groups[6].displays.FUN_007cb2e0(kMsg);
     m_groups[6].displays.FUN_007cb2e0(pDigits);
@@ -982,11 +985,11 @@ void SPECIALBookMenu::InitBook()
     valueX = new BkDisplay(UpdateEntryRankText, "P7_PointVal:0", 0, 11);
     kMsg = new BkDisplay(DispatchStateCallback, "P7_Message:0", 0, -1);
     pDigits = new BkDisplay(UpdateLodVisibility, "P7_PointsRemainDigit1:0", "P7_PointsRemainDigit2:0", -1);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "P7_Decrease_Btn:0", 11, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "P7_Decrease_Btn:0", 11, 2, valueX, pDigits);
     pIncrease =
-        new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "P7_Increase_Btn:0", 11, 2, valueX, pDigits);
+        new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "P7_Increase_Btn:0", 11, 2, valueX, pDigits);
     next = new BkButton(Runtime_TurnPageForwardAndInvokeCallbacks, CallVfunc60WithGlobalOffset, "P7_RT_Btn:0");
-    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, Object_ProcessState_007ca8a0, "P7_LT_Btn:0");
+    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, SPECIALBookMenu_RefreshPreviousPageButton, "P7_LT_Btn:0");
     m_groups[7].displays.FUN_007cb2e0(valueX);
     m_groups[7].displays.FUN_007cb2e0(kMsg);
     m_groups[7].displays.FUN_007cb2e0(pDigits);
@@ -997,57 +1000,57 @@ void SPECIALBookMenu::InitBook()
 
     valueX = new BkDisplay(UpdateEntryRankText, "Index_StrengthPointVal:0", 0, 5);
     m_groups[8].displays.FUN_007cb2e0(valueX);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "Index_StrengthDecrease_Btn:0", 5, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "Index_StrengthDecrease_Btn:0", 5, 2, valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(declA);
-    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "Index_StrengthIncrease_Btn:0", 5, 2,
+    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "Index_StrengthIncrease_Btn:0", 5, 2,
                                  valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(pIncrease);
 
     valueX = new BkDisplay(UpdateEntryRankText, "Index_PerceptionPointVal:0", 0, 6);
     m_groups[8].displays.FUN_007cb2e0(valueX);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "Index_PerceptionDecrease_Btn:0", 6, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "Index_PerceptionDecrease_Btn:0", 6, 2, valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(declA);
-    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "Index_PerceptionIncrease_Btn:0", 6, 2,
+    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "Index_PerceptionIncrease_Btn:0", 6, 2,
                                  valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(pIncrease);
 
     valueX = new BkDisplay(UpdateEntryRankText, "Index_EndurancePointVal:0", 0, 7);
     m_groups[8].displays.FUN_007cb2e0(valueX);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "Index_EnduranceDecrease_Btn:0", 7, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "Index_EnduranceDecrease_Btn:0", 7, 2, valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(declA);
-    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "Index_EnduranceIncrease_Btn:0", 7, 2,
+    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "Index_EnduranceIncrease_Btn:0", 7, 2,
                                  valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(pIncrease);
 
     valueX = new BkDisplay(UpdateEntryRankText, "Index_CharismaPointVal:0", 0, 8);
     m_groups[8].displays.FUN_007cb2e0(valueX);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "Index_CharismaDecrease_Btn:0", 8, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "Index_CharismaDecrease_Btn:0", 8, 2, valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(declA);
-    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "Index_CharismaIncrease_Btn:0", 8, 2,
+    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "Index_CharismaIncrease_Btn:0", 8, 2,
                                  valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(pIncrease);
 
     valueX = new BkDisplay(UpdateEntryRankText, "Index_IntelligencePointVal:0", 0, 9);
     m_groups[8].displays.FUN_007cb2e0(valueX);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "Index_IntelligenceDecrease_Btn:0", 9, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "Index_IntelligenceDecrease_Btn:0", 9, 2, valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(declA);
-    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "Index_IntelligenceIncrease_Btn:0", 9, 2,
+    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "Index_IntelligenceIncrease_Btn:0", 9, 2,
                                  valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(pIncrease);
 
     valueX = new BkDisplay(UpdateEntryRankText, "Index_AgilityPointVal:0", 0, 10);
     m_groups[8].displays.FUN_007cb2e0(valueX);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "Index_AgilityDecrease_Btn:0", 10, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "Index_AgilityDecrease_Btn:0", 10, 2, valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(declA);
-    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "Index_AgilityIncrease_Btn:0", 10, 2,
+    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "Index_AgilityIncrease_Btn:0", 10, 2,
                                  valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(pIncrease);
 
     valueX = new BkDisplay(UpdateEntryRankText, "Index_LuckPointVal:0", 0, 11);
     m_groups[8].displays.FUN_007cb2e0(valueX);
-    declA = new BkStepButton(Object_ProcessAndReturnValue_007ca960, Object_UpdateFields_007ca700, "Index_LuckDecrease_Btn:0", 11, 2, valueX, pDigits);
+    declA = new BkStepButton(SPECIALBookMenu_DecreaseActorValue, SPECIALBookMenu_RefreshLeftAVButton, "Index_LuckDecrease_Btn:0", 11, 2, valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(declA);
-    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, Object_UpdateFields_007ca7a0, "Index_LuckIncrease_Btn:0", 11, 2,
+    pIncrease = new BkStepButton(PlaySpecialBookSoundAndSetStat, SPECIALBookMenu_RefreshRightAVButton, "Index_LuckIncrease_Btn:0", 11, 2,
                                  valueX, pDigits);
     m_groups[8].buttons.FUN_007cb2e0(pIncrease);
 
@@ -1055,9 +1058,9 @@ void SPECIALBookMenu::InitBook()
     m_groups[8].displays.FUN_007cb2e0(kMsg);
     pDigits = new BkDisplay(UpdateLodVisibility, (char*)"Index_PointsRemainDigit1:0", "Index_PointsRemainDigit2:0", -1);
     m_groups[8].displays.FUN_007cb2e0(pDigits);
-    next = new BkButton(BSAudio_CloseBookMenuOrPlayInactiveSound, DispatchSourceCallback, "AllDone_Btn:0");
+    next = new BkButton(SPECIALBookMenu_CloseCallback, DispatchSourceCallback, "AllDone_Btn:0");
     m_groups[8].buttons.FUN_007cb2e0(next);
-    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, Object_ProcessState_007ca8a0, "Index_LT_Btn:0");
+    pLeft = new BkButton(Runtime_TurnPageBackwardAndInvokeCallbacks, SPECIALBookMenu_RefreshPreviousPageButton, "Index_LT_Btn:0");
     m_groups[8].buttons.FUN_007cb2e0(pLeft);
 
     LoadButtonAndTextImages();
@@ -1154,7 +1157,7 @@ struct BookInterface
 BookInterface* __cdecl InterfaceManager_GetSingleton();
 struct RenderBuffer
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
 };
 struct BookRenderer
 {
@@ -1217,10 +1220,10 @@ BookRenderer* __cdecl NiXenonRenderer_GetRenderer();
 extern bool DAT_011f9426;
 extern float DAT_011ad84c;
 extern float DAT_011ad848;
-struct FUN_006815c0
+struct NiPoint3_View // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_006815c0)
 {
     float x, y, z;
-    FUN_006815c0();
+    NiPoint3_View();
 };
 class PickRecord
 {
@@ -1229,7 +1232,7 @@ public:
 };
 struct BookScene
 {
-    void MapScreenToRay(int, int, FUN_006815c0*, FUN_006815c0*, int);
+    void MapScreenToRay(int, int, NiPoint3_View*, NiPoint3_View*, int);
 };
 
 // Dispatches key values to page, stat, callback, and button handling; key 4 calls FUN_007c6120 when page index equals limit.
@@ -1309,19 +1312,19 @@ void SPECIALBookMenu::HandleKey(unsigned int aiID, int apTarget)
             int mouseY = (int)interfaceManager3->QueuedModel_GetOverriddenVisualDistance();
             if (DAT_011f9426)
                 mouseY = (int)(mouseY * (DAT_011ad848 - DAT_011ad84c) +
-                               NiXenonRenderer_GetRenderer()->GetBuffer()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() * DAT_011ad84c);
+                               NiXenonRenderer_GetRenderer()->GetBuffer()->TESForm_GetFormID() * DAT_011ad84c);
             for (unsigned int i = 0; i < groups[pageIndex].buttons.FUN_0044ddc0(); i++)
             {
-                FUN_006815c0 origin20;
-                FUN_006815c0 direction1;
+                NiPoint3_View origin20;
+                NiPoint3_View direction1;
                 NiPick pick(0, 8);
                 pick.SetByteAtOffset17(1);
                 pick.SetTarget_00705fc0(groups[pageIndex].buttons.BSSimpleArray_NiAVObject_1024_GetAt(i)->object.Modelloader_GetReferencedThis());
                 pick.FUN_006ecd40(0);
                 pick.SetByteAtOffset30(1);
-                ((BookScene*)((RawBookPtr*)&g_011daa9c)->Modelloader_GetReferencedThis())
+                ((BookScene*)((RawBookPtr*)&SPECIALBookMenu_sp3DCamera)->Modelloader_GetReferencedThis())
                     ->MapScreenToRay(mouseX, mouseY, &origin20, &direction1, 0);
-                if (pick.FUN_00e98e20((const NiPoint3&)origin20, (const NiPoint3&)direction1, 0))
+                if (pick.PickObjects((const NiPoint3&)origin20, (const NiPoint3&)direction1, 0))
                 {
                     unsigned int resultIndex = 0;
                     void* hit = pick.FUN_00500940(resultIndex)->ProcessArray_GetItem();

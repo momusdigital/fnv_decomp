@@ -42,7 +42,7 @@ struct FUN_00a32290_Elem
     char m_0f;
 };
 
-struct FUN_00a32290_Cls
+struct NiControllerSequence_View15 // src: XBOX_DEBUG_PDB 0x83862820 (old: FUN_00a32290_Cls)
 {
     int m_00;
     int m_04;
@@ -60,7 +60,7 @@ struct FUN_00a32290_Cls
 // pdb: NiControllerSequence::SetInterpsWeightAndTime | NiControllerSequence.obj | debug, upstream name already matches, high
 // pdb params: fWeight, fEaseSpinner, fTime
 // pdb locals: ui, kItem
-void FUN_00a32290_Cls::NiControllerSequence_SetInterpsWeightAndTime(float fWeight, float fEaseSpinner, float fTime)
+void NiControllerSequence_View15::NiControllerSequence_SetInterpsWeightAndTime(float fWeight, float fEaseSpinner, float fTime)
 {
     for (unsigned int uiIndex = 0; uiIndex < m_0c; ++uiIndex)
     {

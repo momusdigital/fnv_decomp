@@ -12,7 +12,7 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/misc/saveload/bgssaveloadstructs.cpp
 
-struct FUN_00847db0_shell
+struct BGSSaveGameBuffer_View6 // src: XBOX_DEBUG_PDB 0x82b78fb0 (old: FUN_00847db0_shell)
 {
     int m_00;
     int m_04;
@@ -24,7 +24,7 @@ struct FUN_00847db0_shell
 
 // @fnv 0x00847db0
 // src: XBOX_PDB 0x00847db0
-void FUN_00847db0_shell::BGSSaveGameBuffer_ClearPosition()
+void BGSSaveGameBuffer_View6::BGSSaveGameBuffer_ClearPosition()
 {
     m_0C = 0;
     m_10 = 0;
@@ -110,9 +110,9 @@ int FUN_00854900_shell::SizeTracker_GetTotalSize()
     return m_04 + m_08 + m_0c;
 }
 
-extern int DAT_011a2428[];
+extern int cSaveGameFormTypes[]; // src: XBOX_RETAIL_PDB 0x83028e20 (old: DAT_011a2428)
 
-// Masks the low 6 bits of the first byte and returns the entry at that index from DAT_011a2428.
+// Masks the low 6 bits of the first byte and returns the entry at that index from cSaveGameFormTypes.
 // @fnv 0x00853640
 // src: XBOX_PDB 0x00853640
 // pdb: BGSSaveLoadFormInfo::GetFormType | BGSSaveLoadStructs.obj | debug, upstream name already matches, high
@@ -120,7 +120,7 @@ extern int DAT_011a2428[];
 int __fastcall BGSSaveLoadFormInfo_GetFormType(unsigned char* pData)
 {
     unsigned char v = pData[0] & 0x3f;
-    return DAT_011a2428[v];
+    return cSaveGameFormTypes[v];
 }
 
 extern int DAT_011a11fc[1000];
@@ -139,7 +139,7 @@ int BGSSaveLoadGlobalData_GetGlobalDataName(unsigned int index)
     return result;
 }
 
-struct FUN_00854830_shell
+struct SizeTracker // src: XBOX_DEBUG_PDB 0x82b8d3b0 (old: FUN_00854830_shell)
 {
     int m_00;
     int m_04;
@@ -147,11 +147,12 @@ struct FUN_00854830_shell
     int m_0C;
     int m_10;
     int m_14;
-    FUN_00854830_shell();
+    SizeTracker();
 };
 
 // @fnv 0x00854830
-FUN_00854830_shell::FUN_00854830_shell()
+// src: XBOX_DEBUG_PDB 0x82b8d3b0
+SizeTracker::SizeTracker()
 {
     m_00 = 0;
     m_04 = 0;
@@ -162,7 +163,7 @@ FUN_00854830_shell::FUN_00854830_shell()
 }
 
 int __fastcall BGSSaveLoadFormInfo_GetFormType(unsigned char* param_1);
-struct FUN_00849220_shell
+struct BGSUnloadedFormBuffer_View3 // src: XBOX_DEBUG_PDB 0x82b7a1c8 (old: FUN_00849220_shell)
 {
     unsigned char* p;
     int __thiscall BGSUnloadedFormBuffer_GetFormType();
@@ -170,7 +171,7 @@ struct FUN_00849220_shell
 // @fnv 0x00849220
 // src: XBOX_PDB 0x00849220
 // pdb: BGSUnloadedFormBuffer::GetFormType | BGSSaveLoadGame.obj | debug, upstream name already matches, high
-int __thiscall FUN_00849220_shell::BGSUnloadedFormBuffer_GetFormType()
+int __thiscall BGSUnloadedFormBuffer_View3::BGSUnloadedFormBuffer_GetFormType()
 {
     return BGSSaveLoadFormInfo_GetFormType(p);
 }
@@ -186,7 +187,7 @@ struct BgssaveloadstructsOffset08View
 };
 struct BGSSaveLoadGame;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
-struct FUN_00853570_shell
+struct BGSNumericIDIndex_View2 // src: XBOX_RETAIL_PDB 0x82600f10 (old: FUN_00853570_shell)
 {
     void BGSNumericIDIndex_SetNumericID(unsigned int aiNumericID);
 };
@@ -195,7 +196,7 @@ struct FUN_00853570_shell
 // pdb: BGSNumericIDIndex::SetNumericID | BGSSaveLoadStructs.obj | retail, call graph (shared callers), high
 // pdb params: aiNumericID
 // pdb locals: iindex, ifileIndex
-void FUN_00853570_shell::BGSNumericIDIndex_SetNumericID(unsigned int aiNumericID)
+void BGSNumericIDIndex_View2::BGSNumericIDIndex_SetNumericID(unsigned int aiNumericID)
 {
     unsigned int iElementIndex = reinterpret_cast<FormIDConverter*>(reinterpret_cast<BgssaveloadstructsOffset08View*>(g_BGSSaveLoadGame)->GetFlags())
                               ->AddFormID(aiNumericID);
@@ -208,10 +209,10 @@ void FUN_00853570_shell::BGSNumericIDIndex_SetNumericID(unsigned int aiNumericID
 }
 
 extern "C" void* memset(void*, int, size_t);
-extern int DAT_011a2428[];
+extern int cSaveGameFormTypes[]; // src: XBOX_RETAIL_PDB 0x83028e20 (old: DAT_011a2428)
 extern unsigned int DAT_011de3e0;
 extern unsigned char DAT_011de360[];
-// Fills DAT_011de360 with 255, sets DAT_011de3e0 to 55, then stores each index i at DAT_011de360[DAT_011a2428[i]].
+// Fills DAT_011de360 with 255, sets DAT_011de3e0 to 55, then stores each index i at DAT_011de360[cSaveGameFormTypes[i]].
 // @fnv 0x008535e0
 // src: XBOX_PDB 0x008535e0
 // pdb: BGSSaveLoadFormInfo::InitSaveGameFormTypes | BGSSaveLoadStructs.obj | retail, upstream name already matches, high
@@ -221,10 +222,10 @@ void BGSSaveLoadFormInfo_InitSaveGameFormTypes()
     memset(&DAT_011de360, 255, 121);
     DAT_011de3e0 = 55;
     for (unsigned int uiIndex = 0; uiIndex < DAT_011de3e0; ++uiIndex)
-        DAT_011de360[DAT_011a2428[uiIndex]] = uiIndex;
+        DAT_011de360[cSaveGameFormTypes[uiIndex]] = uiIndex;
 }
 
-struct FUN_00853670_shell
+struct BGSSaveLoadFormInfo_View // src: XBOX_RETAIL_PDB 0x82601000 (old: FUN_00853670_shell)
 {
     unsigned char m0;
     void __thiscall BGSSaveLoadFormInfo_SetFormType(int);
@@ -238,7 +239,7 @@ void __cdecl _fnv_call_845cc0(char const*, ...);
 // pdb: BGSSaveLoadFormInfo::SetFormType | BGSSaveLoadStructs.obj | retail, string-set bridge, high
 // pdb params: aeFormType
 // pdb locals: csaveGameFormType
-void __thiscall FUN_00853670_shell::BGSSaveLoadFormInfo_SetFormType(int aeFormType)
+void __thiscall BGSSaveLoadFormInfo_View::BGSSaveLoadFormInfo_SetFormType(int aeFormType)
 {
     unsigned char type = DAT_011de360[aeFormType];
     if (type >= DAT_011de3e0)
@@ -250,17 +251,17 @@ void __thiscall FUN_00853670_shell::BGSSaveLoadFormInfo_SetFormType(int aeFormTy
 }
 
 void __cdecl operator delete(void*);
-struct FUN_00853880_shell
+struct BGSSaveLoadStatsMap // src: XBOX_RETAIL_PDB 0x826022a0 (old: FUN_00853880_shell)
 {
-    void __thiscall FUN_008538b0();
+    void __thiscall BGSSaveLoadStatsMap_Destructor();
     void* __thiscall Destroy(unsigned int flags);
 };
-// Calls FUN_008538b0, frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls BGSSaveLoadStatsMap_Destructor, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00853880
 // pdb: BGSSaveLoadStatsMap::`scalar deleting destructor' | BGSSaveLoadStructs.obj | retail, vtable slot, high
-void* __thiscall FUN_00853880_shell::Destroy(unsigned int flags)
+void* __thiscall BGSSaveLoadStatsMap::Destroy(unsigned int flags)
 {
-    FUN_008538b0();
+    BGSSaveLoadStatsMap_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -288,13 +289,13 @@ void FUN_008539e0_holder::BGSSaveLoadStatsMap_DestroyFile()
     m_ptr = 0;
 }
 
-struct FUN_00854920_shell : FUN_00854900_shell
+struct SizeTracker_View : FUN_00854900_shell // src: XBOX_DEBUG_PDB 0x82b8d4f8 (confidence: medium) (old: FUN_00854920_shell)
 {
     float __thiscall GetRatio();
 };
 // @fnv 0x00854920
 // pdb: SizeTracker::GetAverageSize | BGSSaveLoadStructs.obj | debug, object-file run extension, low
-float __thiscall FUN_00854920_shell::GetRatio()
+float __thiscall SizeTracker_View::GetRatio()
 {
     return (float)((double)(unsigned int)SizeTracker_GetTotalSize() / (double)(unsigned int)m_00);
 }
@@ -338,14 +339,15 @@ struct FormNameEntry
     TESForm* pForm;
     unsigned int m_18;
 
-    void __thiscall BuildFormName(char* apName, unsigned int aiNameSize);
+    void __thiscall SavedFormData_GetFormName(char* apName, unsigned int aiNameSize);
 };
 
 // @fnv 0x008536d0
+// src: XBOX_RETAIL_PDB 0x82601120
 // pdb: SavedFormData::GetFormName | BGSSaveLoadStructs.obj | retail, string-set bridge, high
 // pdb params: apName, aiNameSize
 // pdb locals: pref, pinfo
-void __thiscall FormNameEntry::BuildFormName(char* apName, unsigned int aiNameSize)
+void __thiscall FormNameEntry::SavedFormData_GetFormName(char* apName, unsigned int aiNameSize)
 {
     MobileObject* pRefr;
     TESTopicInfo* pTopicInfo;
@@ -402,14 +404,14 @@ struct SetAtHelper
     void SetAt(unsigned int, unsigned int);
 };
 
-struct FUN_00854af0
+struct SavedFormData // src: XBOX_DEBUG_PDB 0x82b8d760 (old: FUN_00854af0)
 {
     unsigned char m_data[25];
 
-    FUN_00854af0();
+    SavedFormData();
 };
 
-struct FUN_008549b0_shell
+struct BGSSaveLoadStatsMap_View4 // src: XBOX_RETAIL_PDB 0x82602090 (old: FUN_008549b0_shell)
 {
     void __thiscall BGSSaveLoadStatsMap_AddForm(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
                                  unsigned int, unsigned char);
@@ -420,10 +422,10 @@ struct FUN_008549b0_shell
 // pdb: BGSSaveLoadStatsMap::AddForm | BGSSaveLoadStructs.obj | retail, upstream name already matches, high
 // pdb params: aiFormID, apForm, aeFormType, aiChangeFlags, aiSize, aiOverhead, aiDebugOverhead, acVersion
 // pdb locals: plist, pformData
-void __thiscall FUN_008549b0_shell::BGSSaveLoadStatsMap_AddForm(unsigned int aiFormID, unsigned int apForm, unsigned int aeFormType, unsigned int aiChangeFlags,
+void __thiscall BGSSaveLoadStatsMap_View4::BGSSaveLoadStatsMap_AddForm(unsigned int aiFormID, unsigned int apForm, unsigned int aeFormType, unsigned int aiChangeFlags,
                                                  unsigned int aiSize, unsigned int aiOverhead, unsigned int aiDebugOverhead, unsigned char acVersion)
 {
-    FUN_00854af0* form = new FUN_00854af0();
+    SavedFormData* form = new SavedFormData();
 
     reinterpret_cast<unsigned int*>(form)[0] = aiFormID;
     reinterpret_cast<unsigned int*>(form)[5] = apForm;
@@ -446,13 +448,13 @@ void __thiscall FUN_008549b0_shell::BGSSaveLoadStatsMap_AddForm(unsigned int aiF
     }
 }
 
-struct FUN_00854c80_shell
+struct NiTMap_View158 // src: XBOX_DEBUG_PDB 0x82b8d990 (old: FUN_00854c80_shell)
 {
-    virtual ~FUN_00854c80_shell();
+    virtual ~NiTMap_View158();
     int m_04;
     int m_08;
     int m_0C;
-    FUN_00854c80_shell(int formType);
+    NiTMap_View158(int formType);
 };
 
 struct FUN_0096a2d0_shell
@@ -462,18 +464,19 @@ struct FUN_0096a2d0_shell
     FUN_0096a2d0_shell();
 };
 
-struct FUN_00853810 : FUN_00854c80_shell
+struct BGSSaveLoadStatsMap_View2 : NiTMap_View158 // src: EXE 0x01080174 (old: FUN_00853810)
 {
     FUN_0096a2d0_shell m_data;
     int m_18;
-    FUN_00853810();
-    virtual ~FUN_00853810();
+    BGSSaveLoadStatsMap_View2();
+    virtual ~BGSSaveLoadStatsMap_View2();
 };
 
 // Constructs the object with base form type 0x25 and initializes m_18 to 0.
 // @fnv 0x00853810
+// src: XBOX_RETAIL_PDB 0x82602218
 // pdb: BGSSaveLoadStatsMap::BGSSaveLoadStatsMap | BGSSaveLoadStructs.obj | debug, object-file gap fill, medium
-FUN_00853810::FUN_00853810() : FUN_00854c80_shell(0x25)
+BGSSaveLoadStatsMap_View2::BGSSaveLoadStatsMap_View2() : NiTMap_View158(0x25)
 {
     m_18 = 0;
 }
@@ -498,19 +501,20 @@ struct MapBase
     int unk0c;
     ~MapBase();
     void* FUN_004b9ba0();
-    void FUN_006b7f20(void*&, unsigned int&, StringListNode*&);
+    void ImpactSwap_AddSwappedImpactData(void*&, unsigned int&, StringListNode*&);
 };
-struct FUN_008538b0 : MapBase
+struct BGSSaveLoadStatsMap_View3 : MapBase // src: EXE 0x01080174 (old: FUN_008538b0)
 {
     StringListNode owned;
     ResourceView* resource;
-    ~FUN_008538b0();
+    ~BGSSaveLoadStatsMap_View3();
 };
 // Deletes resource, then frees every stored pointer in the map's buckets and in the owned list, walking each linked list.
 // @fnv 0x008538b0
+// src: XBOX_DEBUG_PDB 0x82b8c480
 // pdb: BGSSaveLoadStatsMap::~BGSSaveLoadStatsMap | BGSSaveLoadStructs.obj | debug, object-file run extension, low
 // pdb locals: plist, it, eformType
-FUN_008538b0::~FUN_008538b0()
+BGSSaveLoadStatsMap_View3::~BGSSaveLoadStatsMap_View3()
 {
     delete resource;
     void* position = FUN_004b9ba0();
@@ -518,7 +522,7 @@ FUN_008538b0::~FUN_008538b0()
     {
         unsigned int key = 0;
         StringListNode* list = 0;
-        FUN_006b7f20(position, key, list);
+        ImpactSwap_AddSwappedImpactData(position, key, list);
         while (list)
         {
             delete *list->FUN_006815c0();
@@ -535,16 +539,16 @@ FUN_008538b0::~FUN_008538b0()
 
 // Prepare a dialogue response for the speaker: reset it, fill it from the speaker/topic, then notify.
 
-class B4B10Response;
+class BGSSaveFormBuffer_View3;
 
-class B4B10DialogueManager
+class BGSSaveLoadManager_View2 // src: XBOX_RETAIL_PDB 0x825fdcc0 (old: B4B10DialogueManager)
 {
   public:
     int GetCurrentID();
 };
-extern B4B10DialogueManager* g_pkB4B10DialogueManager;
+extern BGSSaveLoadManager_View2* g_pkB4B10DialogueManager;
 
-class B4B10Response
+class BGSSaveFormBuffer_View3 // src: XBOX_RETAIL_PDB 0x8260c848 (old: B4B10Response)
 {
   public:
     void Reset();
@@ -552,22 +556,23 @@ class B4B10Response
     void SetSpeaker(TESForm* pkSpeaker);
 };
 
-void __cdecl B4B10SetupResponse(B4B10Response* apSaveGameBuffer, TESForm* pkSpeaker, int aiChangeFlags);
+void __cdecl B4B10SetupResponse(BGSSaveFormBuffer_View3* apSaveGameBuffer, TESForm* pkSpeaker, int aiChangeFlags);
 
-class B4B10Dialogue
+class BGSSaveLoadStatsMap_View // src: XBOX_DEBUG_PDB 0x82b8d790 (old: B4B10Dialogue)
 {
   public:
-    void SetupResponse(TESForm* pkSpeaker, int iTopic, B4B10Response* pkResponse);
+    void BGSSaveLoadStatsMap_SaveForm(TESForm* pkSpeaker, int iTopic, BGSSaveFormBuffer_View3* pkResponse);
 };
 
 // Resets and initialises the response from the speaker's voice type, form type and current dialogue ID, then sets the speaker and notifies it.
 // @fnv 0x00854b10
+// src: XBOX_DEBUG_PDB 0x82b8d790
 // pdb: BGSSaveLoadStatsMap::SaveForm | BGSSaveLoadStructs.obj | debug, object-file gap fill, medium
 // pdb params: apForm, aiChangeFlags, apSaveFormBuffer
-void B4B10Dialogue::SetupResponse(TESForm* pkSpeaker, int iTopic, B4B10Response* pkResponse)
+void BGSSaveLoadStatsMap_View::BGSSaveLoadStatsMap_SaveForm(TESForm* pkSpeaker, int iTopic, BGSSaveFormBuffer_View3* pkResponse)
 {
     pkResponse->Reset();
-    pkResponse->Init(reinterpret_cast<void*>(pkSpeaker->GetHavokWorldObjectCountInSceneGraph_0084e3a0()), iTopic, static_cast<const TESForm*>(pkSpeaker)->FNV_GetFormType(),
+    pkResponse->Init(reinterpret_cast<void*>(pkSpeaker->TESForm_GetFormID()), iTopic, static_cast<const TESForm*>(pkSpeaker)->FNV_GetFormType(),
                      g_pkB4B10DialogueManager->GetCurrentID());
     pkResponse->SetSpeaker(pkSpeaker);
     B4B10SetupResponse(pkResponse, pkSpeaker, iTopic);
@@ -610,7 +615,7 @@ struct SavedEntry
 struct SavedEntryMap
 {
     void* FUN_004b9ba0();
-    void FUN_006b7f20(void*&, unsigned int&, SavedEntry*&);
+    void ImpactSwap_AddSwappedImpactData(void*&, unsigned int&, SavedEntry*&);
 };
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 bool __cdecl BGSSaveLoadGlobalData_SaveGlobalData(unsigned int, SavedBuffer*);
@@ -619,7 +624,7 @@ struct SavedStats
     void LoadStats();
     void BGSSaveLoadStatsMap_AddForm(unsigned int, TESForm*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
                       unsigned char);
-    void SetupResponse(TESForm*, unsigned int, SavedBuffer*);
+    void BGSSaveLoadStatsMap_SaveForm(TESForm*, unsigned int, SavedBuffer*);
     void BGSSaveLoadStatsMap_AddMiscSaveStat(int, int, unsigned int);
 };
 // Iterates saved entries, applying each to stats via FUN_008549b0, then processes indices 0-11 and 1000 through FUN_0084bcd0 and FUN_00854c10.
@@ -633,7 +638,7 @@ void SavedStats::LoadStats()
     {
         unsigned int entryId = 0;
         SavedEntry* pEntry = 0;
-        buffer->FUN_006b7f20(position, entryId, pEntry);
+        buffer->ImpactSwap_AddSwappedImpactData(position, entryId, pEntry);
         if (pEntry->buffer.Modelloader_GetReferencedThis())
         {
             BGSSaveLoadStatsMap_AddForm(entryId, 0, pEntry->buffer.BGSUnloadedFormBuffer_GetFormType(), pEntry->topic, pEntry->buffer.BGSUnloadedFormBuffer_GetSize(),
@@ -644,7 +649,7 @@ void SavedStats::LoadStats()
             TESForm* form = TESForm_GetFormByNumericID(entryId);
             if (form)
             {
-                SetupResponse(form, pEntry->topic, &map);
+                BGSSaveLoadStatsMap_SaveForm(form, pEntry->topic, &map);
                 BGSSaveLoadStatsMap_AddForm(entryId, form, form->FNV_GetFormType(), pEntry->topic, map.GetDifference(),
                              map.GetValuePlusNine(), map.TESMain_GetThread(), map.GetVersion());
             }
@@ -846,8 +851,8 @@ void SaveLoadStatsDump::BGSSaveLoadStatsMap_OutputStats()
                             {
                                 MobileObject* qIpA = static_cast<MobileObject*>(qZWI);
                                 int qXMUYT = -1;
-                                if (qIpA->FUN_008d8520())
-                                    qXMUYT = qIpA->FUN_008d8520()->FUN_0045cd60();
+                                if (qIpA->BSShaderNoLightingProperty_GetBaseTexture())
+                                    qXMUYT = qIpA->BSShaderNoLightingProperty_GetBaseTexture()->FUN_0045cd60();
                                 switch (qXMUYT)
                                 {
                                 case -1:

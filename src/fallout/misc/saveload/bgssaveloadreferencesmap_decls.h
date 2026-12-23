@@ -23,7 +23,7 @@ class BGSSaveLoadReferencesMap
     NiTPointerMap<unsigned int, BGSCellNumericIDArrayMap*> WorldspaceReferencesMap; // src: XBOX_RETAIL_PDB +0x20 (old: m_kWorldspaceCellReferenceMaps)
 
     void Clear();
-    void LoadCellReferences(TESObjectCELL* cell, BGSReconstructFormsInAllFilesMap* forms);
+    void LoadReferencesForCell(TESObjectCELL* cell, BGSReconstructFormsInAllFilesMap* forms);
     void ReconstructFormID(unsigned int aiRefID, BGSReconstructFormsInAllFilesMap* apReconstructForms);
 };
 

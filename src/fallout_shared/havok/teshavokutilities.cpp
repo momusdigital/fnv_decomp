@@ -20,7 +20,7 @@ public:
     signed char TESCombatStyle_GetPowerAttackF();
     signed char GetByteAtOffset9A();
     signed char GetByteAtOffset9B();
-    signed char FUN_009e8670();
+    signed char PathingRequest_GetSoftGoalRadius();
 };
 #include "../../../include/bhkFilter.h"
 
@@ -102,13 +102,13 @@ TESObjectREFR* __cdecl TESHavokUtilities_FindCollidableRef(void* apCol)
     return result;
 }
 
-extern Setting originalRuntimeFloatSetting1034;
+extern Setting fGameplayImpulseScale; // src: XBOX_RETAIL_PDB 0x830191e4 (old: originalRuntimeFloatSetting1034)
 extern Setting originalRuntimeFloatSetting1035;
-extern Setting originalRuntimeFloatSetting1036;
+extern Setting fGameplayImpulseMultBiped; // src: XBOX_RETAIL_PDB 0x830191fc (old: originalRuntimeFloatSetting1036)
 extern Setting originalRuntimeFloatSetting1037;
-extern Setting originalRuntimeFloatSetting1038;
-extern Setting g_011d0d2c;
-extern Setting g_011d0f30;
+extern Setting fGameplayImpulseMinMass; // src: XBOX_RETAIL_PDB 0x83019220 (old: originalRuntimeFloatSetting1038)
+extern Setting fGameplayImpulseMultClutter; // src: XBOX_RETAIL_PDB 0x83019214 (old: g_011d0d2c)
+extern Setting fGameplayImpulseMultDebrisLarge; // src: XBOX_RETAIL_PDB 0x8301922c (old: g_011d0f30)
 
 // @fnv 0x0062b520
 // src: COMMUNITY 0x0062b520
@@ -128,29 +128,29 @@ float TESHavokUtilities_ScaleGameplayImpulseForce(float afBaseForce, bhkWorldObj
         break;
     case 8:
     case 29:
-        fMultiplier *= *originalRuntimeFloatSetting1036.Float();
+        fMultiplier *= *fGameplayImpulseMultBiped.Float();
         break;
     case 10:
         fMultiplier *= *originalRuntimeFloatSetting1037.Float();
         break;
     case 20:
-        fMultiplier *= *g_011d0f30.Float();
+        fMultiplier *= *fGameplayImpulseMultDebrisLarge.Float();
         break;
     default:
-        fMultiplier *= *g_011d0d2c.Float();
+        fMultiplier *= *fGameplayImpulseMultClutter.Float();
         break;
     }
     if (abUseMinMass)
     {
         float f = apPushedBody->bhkRigidBody_GetMass();
-        if (f < *originalRuntimeFloatSetting1038.Float())
-            fMultiplier *= f / *originalRuntimeFloatSetting1038.Float();
+        if (f < *fGameplayImpulseMinMass.Float())
+            fMultiplier *= f / *fGameplayImpulseMinMass.Float();
     }
-    fMultiplier *= *originalRuntimeFloatSetting1034.Float();
+    fMultiplier *= *fGameplayImpulseScale.Float();
     return fMultiplier * afBaseForce;
 }
 
-struct FUN_0043b5b0_shell
+struct hkpWorldObject_View5 // src: XBOX_DEBUG_PDB 0x824fb9f0 (old: FUN_0043b5b0_shell)
 {
     void hkpWorldObject_markForRead();
 };
@@ -158,12 +158,12 @@ struct TgtOps
 {
     void* GetSourceFiles();
 };
-struct FUN_0043b5f0_shell
+struct hkpWorldObject_View7 // src: XBOX_DEBUG_PDB 0x824fba40 (old: FUN_0043b5f0_shell)
 {
     void hkpWorldObject_unmarkForRead();
 };
 int __fastcall GetReferenceFlags(void*);
-struct FUN_0043b560_shell
+struct bhkWorldObject_View17 // src: XBOX_DEBUG_PDB 0x824fb980 (old: FUN_0043b560_shell)
 {
     void* GetSourceFilesFromObject();
 };
@@ -171,16 +171,16 @@ struct FUN_0043b560_shell
 // @fnv 0x0043b560
 // pdb: bhkWorldObject::GetCollidable | ModelLoader.obj | debug, call graph, high
 // pdb locals: pwo, pCollide
-void* FUN_0043b560_shell::GetSourceFilesFromObject()
+void* bhkWorldObject_View17::GetSourceFilesFromObject()
 {
     void* result = 0;
     {
-        FUN_0043b5b0_shell* obj = reinterpret_cast<FUN_0043b5b0_shell*>(GetReferenceFlags(this));
+        hkpWorldObject_View5* obj = reinterpret_cast<hkpWorldObject_View5*>(GetReferenceFlags(this));
         if (obj)
         {
             obj->hkpWorldObject_markForRead();
             result = reinterpret_cast<TgtOps*>(obj)->GetSourceFiles();
-            reinterpret_cast<FUN_0043b5f0_shell*>(obj)->hkpWorldObject_unmarkForRead();
+            reinterpret_cast<hkpWorldObject_View7*>(obj)->hkpWorldObject_unmarkForRead();
         }
     }
     return result;
@@ -203,9 +203,9 @@ void __cdecl TESHavokUtilities_RemoveHavokFromSceneGraph(NiAVObject* apObject)
         if (apObject->IsSceneNode() != 0)
         {
             NiNode* self = static_cast<NiNode*>(apObject);
-            for (unsigned int i = 0; i < self->FUN_0043b480(); i++)
+            for (unsigned int i = 0; i < self->NiNode_GetArrayCount(); i++)
             {
-                TESHavokUtilities_RemoveHavokFromSceneGraph(self->FUN_0043b4a0(i));
+                TESHavokUtilities_RemoveHavokFromSceneGraph(self->NiNode_GetAt(i));
             }
         }
     }
@@ -247,11 +247,12 @@ struct ShapeWrapper
 
 // Recursively walks an NiAVObject tree, adding collision shape counts to firstCount or secondCount depending on shape type.
 // @fnv 0x0062bd00
+// src: XBOX_RETAIL_PDB 0x82435cf8
 // pdb: TESHavokUtilities::GetTotalBuoyancy | TEShavokUtilities.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TESHavokUtilities::InspectHavokObjects
 // pdb params: apBody
 // pdb locals: fbuoyancy, pshape, fbodybuoyancy, pshapeCol, filter, icount, key
-void CountCollisionShapes(NiAVObject* object, unsigned int* firstCount, unsigned int* secondCount)
+void TESHavokUtilities_InspectHavokObjects(NiAVObject* object, unsigned int* firstCount, unsigned int* secondCount)
 {
     if (object)
     {
@@ -289,41 +290,42 @@ void CountCollisionShapes(NiAVObject* object, unsigned int* firstCount, unsigned
         {
             NiNode* node5 = static_cast<NiNode*>(object);
             for (unsigned int index2 = 0; index2 < node5->GetNumChildren(); ++index2)
-                CountCollisionShapes(node5->GetAt(index2), firstCount, secondCount);
+                TESHavokUtilities_InspectHavokObjects(node5->GetAt(index2), firstCount, secondCount);
         }
     }
 }
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting721;
+extern SettingT<GameSettingCollection> fPhysicsDamage1Mass; // src: XBOX_RETAIL_PDB 0x83017a68 (old: originalRuntimeFloatSetting721)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting722;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting723;
+extern SettingT<GameSettingCollection> fPhysicsDamage3Mass; // src: XBOX_RETAIL_PDB 0x83017a80 (old: originalRuntimeFloatSetting723)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting724;
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting725;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting726;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting728;
+extern SettingT<GameSettingCollection> fPhysicsDamageSpeedMult; // src: XBOX_RETAIL_PDB 0x83017abc (old: originalRuntimeFloatSetting726)
+extern SettingT<GameSettingCollection> fPhysicsDamage1SpeedMin; // src: XBOX_RETAIL_PDB 0x83017ad4 (old: originalRuntimeFloatSetting728)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting729;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting730;
-extern Setting g_011cf600;
-extern Setting g_011cf2fc;
+extern SettingT<GameSettingCollection> fPhysicsDamage3SpeedMin; // src: XBOX_RETAIL_PDB 0x83017aec (old: originalRuntimeFloatSetting730)
+extern Setting fPhysicsDamage1Damage; // src: XBOX_RETAIL_PDB 0x83017a8c (old: g_011cf600)
+extern Setting fPhysicsDamageSpeedBase; // src: XBOX_RETAIL_PDB 0x83017ab0 (old: g_011cf2fc)
 extern float DAT_01013974;
 // Selects a factor and threshold from value against several float settings, then returns factor times a distance-scaled multiplier or zero.
 // @fnv 0x0062be90
+// src: XBOX_RETAIL_PDB 0x82435350
 // pdb: TESHavokUtilities::InspectHavokObjects | TEShavokUtilities.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TESHavokUtilities::GetDamageForImpact
 // pdb params: apObject, aiConvexVerticesCount, aiShapeCollectionTriCount
 // pdb locals: pcol, prb, pshape, phk, pcollection, pconvex, pmopp, pmoppCollection, pnode, ui
-float __cdecl ComputeDistanceFactor(float value, float distance)
+float __cdecl TESHavokUtilities_GetDamageForImpact(float value, float distance)
 {
     float factor = 0.0f;
     float threshold = DAT_01013974;
-    if (value < *originalRuntimeFloatSetting721.Float())
+    if (value < *fPhysicsDamage1Mass.Float())
         factor = 0.0f;
     else if (value < *originalRuntimeFloatSetting722.Float())
     {
-        factor = *g_011cf600.Float();
-        threshold = *originalRuntimeFloatSetting728.Float();
+        factor = *fPhysicsDamage1Damage.Float();
+        threshold = *fPhysicsDamage1SpeedMin.Float();
     }
-    else if (value < *originalRuntimeFloatSetting723.Float())
+    else if (value < *fPhysicsDamage3Mass.Float())
     {
         factor = *originalRuntimeFloatSetting724.Float();
         threshold = *originalRuntimeFloatSetting729.Float();
@@ -331,10 +333,10 @@ float __cdecl ComputeDistanceFactor(float value, float distance)
     else
     {
         factor = *originalRuntimeFloatSetting725.Float();
-        threshold = *originalRuntimeFloatSetting730.Float();
+        threshold = *fPhysicsDamage3SpeedMin.Float();
     }
     float scale =
-        distance > threshold ? *g_011cf2fc.Float() + distance * *originalRuntimeFloatSetting726.Float() : 0.0;
+        distance > threshold ? *fPhysicsDamageSpeedBase.Float() + distance * *fPhysicsDamageSpeedMult.Float() : 0.0;
     return factor * scale;
 }
 
@@ -413,7 +415,7 @@ struct Ref
 {
     BGSAcousticSpace* GetNext();
 };
-struct FUN_0061f890_shell
+struct BGSAcousticSpaceListener_View3 // src: XBOX_RETAIL_PDB 0x8242c2a8 (old: FUN_0061f890_shell)
 {
     char pad[0x18];
     MapH m_map;
@@ -424,7 +426,7 @@ struct FUN_0061f890_shell
 // pdb: BGSAcousticSpaceListener::DequeueRemoval | BGSAcousticSpaceListener.obj | retail, upstream name already matches, high
 // pdb params: apRef, abDoRemoval
 // pdb locals: bfound
-bool FUN_0061f890_shell::BGSAcousticSpaceListener_DequeueRemoval(NiAVObject* apRef, bool abDoRemoval)
+bool BGSAcousticSpaceListener_View3::BGSAcousticSpaceListener_DequeueRemoval(NiAVObject* apRef, bool abDoRemoval)
 {
     bool removed = m_map.RemoveAt((unsigned int)apRef);
     if (removed && abDoRemoval)
@@ -459,14 +461,14 @@ struct __declspec(align(16)) PhysicsTransform
     __m128 vector;
     void FUN_006815c0();
     void hkVector4_sub4(unsigned int operation);
-    void normalize3_0062aea0();
+    void hkVector4_normalize3();
     void hkVector4_mul4(void* s);
     void hkVector4_add4(int value);
 };
 struct __declspec(align(16)) PhysicsData
 {
     __m128 vector;
-    void FUN_005dbf20(float size);
+    void hkSimdReal_Constructor(float size);
 };
 struct PhysicsState
 {
@@ -546,15 +548,16 @@ struct MaterialSelector
     int region;
     int kind;
 };
-extern float DAT_0119acc8[];
+extern float TESHavokUtilities_pfExplosionMult[]; // src: XBOX_RETAIL_PDB 0x83014310 (confidence: medium) (old: DAT_0119acc8)
 extern const float DAT_01016088;
 
 // Recursively updates the physics collision scale of a scene node and its children based on a size coefficient and material type.
 // @fnv 0x0062b660
+// src: XBOX_RETAIL_PDB 0x82435748
 // pdb: TESHavokUtilities::AddExplosionImpulse | TEShavokUtilities.obj | debug, call graph, medium
 // pdb params: apObject, aLocation, afMagnitude, apHitData
 // pdb locals: pcol, pnode, prb, epart, force, fbodyScale, fadjustedMagnitude, phk, I, pchild
-void __cdecl SetCollisionScale(NiAVObject* node, unsigned int operation, float size, MaterialSelector* material)
+void __cdecl TESHavokUtilities_AddExplosionImpulse(NiAVObject* node, unsigned int operation, float size, MaterialSelector* material)
 {
     if (node)
     {
@@ -565,7 +568,7 @@ void __cdecl SetCollisionScale(NiAVObject* node, unsigned int operation, float s
             if (body)
             {
                 int code = reinterpret_cast<bhkWorldObject*>(body)->bhkWorldObject_GetCollisionFilter().CFilter_GetBipedPart();
-                float coefficient = DAT_0119acc8[code];
+                float coefficient = TESHavokUtilities_pfExplosionMult[code];
                 if (material && material->kind != -1)
                 {
                     if ((material->kind == 1 || material->kind == 2) && code == 1)
@@ -586,10 +589,10 @@ void __cdecl SetCollisionScale(NiAVObject* node, unsigned int operation, float s
                 transform.FUN_006815c0();
                 body->UpdateTransform(&transform);
                 transform.hkVector4_sub4(operation);
-                transform.normalize3_0062aea0();
+                transform.hkVector4_normalize3();
                 PhysicsState* state = body->GetReferenceFlags();
                 PhysicsData volume;
-                volume.FUN_005dbf20(scale);
+                volume.hkSimdReal_Constructor(scale);
                 transform.hkVector4_mul4(&volume);
                 transform.hkVector4_add4(state->hkpRigidBody_getLinearVelocity());
                 state->OnTrigger(&transform);
@@ -598,10 +601,10 @@ void __cdecl SetCollisionScale(NiAVObject* node, unsigned int operation, float s
         NiNode* children = node->IsSceneNode();
         if (children)
         {
-            for (unsigned int i = 0; i < children->FUN_0043b480(); ++i)
+            for (unsigned int i = 0; i < children->NiNode_GetArrayCount(); ++i)
             {
-                NiAVObject* child = children->FUN_0043b4a0(i);
-                SetCollisionScale(child, operation, size, material);
+                NiAVObject* child = children->NiNode_GetAt(i);
+                TESHavokUtilities_AddExplosionImpulse(child, operation, size, material);
             }
         }
     }

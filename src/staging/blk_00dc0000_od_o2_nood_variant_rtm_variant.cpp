@@ -55,7 +55,7 @@ static __forceinline float distanceSquared(LocalM128 a, LocalM128 b)
     _mm_store_ss(&r, _mm_add_ss(_mm_shuffle_ps(d, d, 0xaa), yx));
     return r;
 }
-void __cdecl hkMemoryRouter_getInstance_ProcessEntries_00dd68d0(float tol, VecArray* arr, int* outCount);
+void __cdecl removeDuplicatePoints(float tol, VecArray* arr, int* outCount);
 class __declspec(align(16)) S00dced70_Object
 {
   public:
@@ -74,14 +74,14 @@ class __declspec(align(16)) S00dced70_Object
     int unk2C;
 };
 const void* __cdecl Runtime_GetVtableFromTemporary_00dced70();
-struct __declspec(align(16)) FUN_00dd1f00
+struct __declspec(align(16)) hkpMoppLongRayVirtualMachine_QueryInt // src: XBOX_DEBUG_PDB 0x8360be60 (old: FUN_00dd1f00)
 {
     LocalM128 unk00;
     int unk10;
     float unk14;
     int unk18;
     int unk1c;
-    FUN_00dd1f00(const FUN_00dd1f00& o);
+    hkpMoppLongRayVirtualMachine_QueryInt(const hkpMoppLongRayVirtualMachine_QueryInt& o);
 };
 struct Alloc_00dd6c10
 {
@@ -200,9 +200,9 @@ struct PlanePoint
         plane2 = other.plane2;
     }
 };
-int __cdecl Object_ProcessAndReturnValue_00dd6380(VecArr_00dd6c10* vectors, int first, int second, int third, PlanePoint* point);
+int __cdecl hkPlaneEquationUtil_findTriPlaneIntersectionPoint(VecArr_00dd6c10* vectors, int first, int second, int third, PlanePoint* point);
 // src: GUESS 0x00dd6510 (confidence: low)
-int __cdecl hkVector4_ProcessEntries_00dd6510(const LocalM128* normal, VecArr_00dd6c10* vectors, int first, int second,
+int __cdecl hkPlaneEquationUtil_findPlanarIntersections(const LocalM128* normal, VecArr_00dd6c10* vectors, int first, int second,
                                               PlanePoint* lower, PlanePoint* upper)
 {
     lower->plane0 = lower->plane1 = lower->plane2 = -1;
@@ -213,7 +213,7 @@ int __cdecl hkVector4_ProcessEntries_00dd6510(const LocalM128* normal, VecArr_00
         if (i == first || i == second)
             continue;
         PlanePoint point;
-        if (Object_ProcessAndReturnValue_00dd6380(vectors, first, second, i, &point) != 0)
+        if (hkPlaneEquationUtil_findTriPlaneIntersectionPoint(vectors, first, second, i, &point) != 0)
             continue;
         if (!initialized)
         {
@@ -250,7 +250,7 @@ int __cdecl hkVector4_ProcessEntries_00dd6510(const LocalM128* normal, VecArr_00
     }
     return 0;
 }
-int __cdecl hkVector4q_ProcessEntries_00dd6c10(VecArr_00dd6c10* vectors, int* first, int* second, PlanePoint* q, PlanePoint* p);
+int __cdecl hkPlaneEquationUtil_getStartingPoint(VecArr_00dd6c10* vectors, int* first, int* second, PlanePoint* q, PlanePoint* p);
 
 extern "C" double __cdecl fabs(double);
 inline float fabsf(float x)
@@ -269,10 +269,10 @@ struct TriangleProjectionData
 };
 
 // @fnv 0x00ddd2c0
-// src: GUESS 0x00ddd2c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82ae0f50
 // pdb: hkpMeshWeldingUtility::testWindingConsistency | hkpMeshWeldingUtility.obj | debug, object-file run extension, low
 // pdb params: localVertex0, localEdgeOrtho, localNormal, adjacentTriangle, adjacentNormal
-int __cdecl Object_ProcessEntries_00ddd2c0(const LocalM128* origin, const LocalM128* firstAxis, const LocalM128* secondAxis,
+int __cdecl hkpMeshWeldingUtility_testWindingConsistency(const LocalM128* origin, const LocalM128* firstAxis, const LocalM128* secondAxis,
                          const TriangleProjectionData* triangle, const LocalM128* direction)
 {
     float maximum = DAT_0104e148;

@@ -31,11 +31,11 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* pObject)
 }
 
 // @fnv 0x00c35fe0
-// src: XBOX_PDB 0x00c35fe0
+// src: XBOX_DEBUG_PDB 0x830b1218 (was XBOX_PDB)
 // pdb: BSMultiBound::CopyMembers | BSMultiBound.obj | debug, call graph, medium
 // pdb params: pDest, arCloneData
 // pdb locals: pshape
-void BSMultiBound::CopyMembers_00c35fe0(BSMultiBound* pkDest, int kCloning)
+void BSMultiBound::BSMultiBound_CopyMembers(BSMultiBound* pkDest, int kCloning)
 {
     CopyMembersStream((unsigned int)pkDest, (void*)kCloning);
     BSMultiBoundShape* pNewInstance = (BSMultiBoundShape*)spShape->MakeClone(*(CloningProcess*)kCloning);

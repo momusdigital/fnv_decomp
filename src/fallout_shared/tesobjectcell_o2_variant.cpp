@@ -45,7 +45,7 @@ void __thiscall FUN_00b5a9a0_List::NiTListBase_AddNodeTail(FUN_00b5a9a0_Node* no
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 void* __cdecl _fnv_zlib_memset(void* ptr, int value, unsigned int count);
 
-struct FUN_00bb39e0_shell
+struct STLSPData_View // src: XBOX_DEBUG_PDB 0x831f5500 (old: FUN_00bb39e0_shell)
 {
     int m_00;
     int m_04;
@@ -58,7 +58,7 @@ struct FUN_00bb39e0_shell
 // pdb: STLSPData::SetLeafMaps | SpeedTreeLeafShaderProperty.obj | debug, call graph (shared callers), high
 // pdb params: apLeafMaps, aiCount
 // pdb locals: icount
-void FUN_00bb39e0_shell::STLSPData_SetLeafMaps(const void* apLeafMaps, unsigned int aiCount)
+void STLSPData_View::STLSPData_SetLeafMaps(const void* apLeafMaps, unsigned int aiCount)
 {
     if (apLeafMaps && m_08)
     {

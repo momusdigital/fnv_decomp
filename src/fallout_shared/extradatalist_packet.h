@@ -37,15 +37,15 @@ struct FUN_004610d0_shell : public TESDataHandler
 {
     BSSimpleList<TESImageSpaceModifier*>* GetTESImageSpaceModifierList();
 };
-struct FUN_00555bc0_shell : public TESObjectCELL
+struct TESObjectCELL_View102 : public TESObjectCELL // src: XBOX_RETAIL_PDB 0x823650a8 (old: FUN_00555bc0_shell)
 {
     SeenData* FindSeenData();
 };
-struct FUN_00569140_shell : public TESObjectREFR
+struct TESObjectREFR_View131 : public TESObjectREFR // src: XBOX_DEBUG_PDB 0x826f7028 (old: FUN_00569140_shell)
 {
     LockExtraData* GetMyLock();
 };
-struct FUN_00569580_shell : public TESObjectREFR
+struct TESObjectREFR_View137 : public TESObjectREFR // src: XBOX_DEBUG_PDB 0x826f7750 (old: FUN_00569580_shell)
 {
     TESForm* GetOwnerForm();
 };

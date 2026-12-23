@@ -10,8 +10,8 @@
 #include "../../../../../include/hkReferencedObject.h"
 
 void* __cdecl hkMemoryRouter_getInstance();
-class GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 g_0126cae8;
+class hkClass_View7;
+extern hkClass_View7 hkClassClass; // src: XBOX_RETAIL_PDB 0x83102e10 (old: g_0126cae8)
 
 struct hkWrittenObjectQ
 {
@@ -31,7 +31,7 @@ typedef unsigned __int64 Wide;
 struct InputArchive
 {
     void hkIArchive_readArrayGeneric(void* array, int elemsize, int arraySize);
-    int ForwardCall_00dd90d0(void* data, int bytes);
+    int hkIArchive_readRaw(void* data, int bytes);
     __forceinline Wide readWide()
     {
         Wide value;
@@ -131,7 +131,7 @@ template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
 class InspectionClassAccess : public hkClass
 {
   public:
-    hkClassMember& FUN_00d46f60(int index);
+    hkClassMember& hkClass_getMember(int index);
 };
 static __forceinline int memberOffset(const hkClassMember& field) { return field.m_offset; }
 static __forceinline int memberKind(const hkClassMember& field) { return field.m_type; }
@@ -223,12 +223,12 @@ void InspectionCommandHandler::ExecuteCommand(unsigned char command)
         unsigned int bytes = inputArchive()->ReadTag();
         hkArray<unsigned char> payload(bytes);
         payload.setSize(bytes);
-        inputArchive()->ForwardCall_00dd90d0(payload.begin(), bytes);
+        inputArchive()->hkIArchive_readRaw(payload.begin(), bytes);
         if (objectID > 0 && classID > 0 && path.GetLogicalSize() > 0 && bytes > 0)
         {
             void* object = reinterpret_cast<void*>(unsigned int(objectID));
             InspectionClassAccess* type = reinterpret_cast<InspectionClassAccess*>(unsigned int(classID));
-            const hkClassMember& field = type->FUN_00d46f60(path[0]);
+            const hkClassMember& field = type->hkClass_getMember(path[0]);
             void* destination = _FindMemberItem(static_cast<char*>(object) + memberOffset(field), path, 0, memberKind(field),
                                              memberSubtype(field), &field);
             if (destination)
@@ -245,7 +245,7 @@ void InspectionCommandHandler::ExecuteCommand(unsigned char command)
             void* object = reinterpret_cast<void*>(unsigned int(objectID));
             hkClass* type = reinterpret_cast<hkClass*>(unsigned int(classID));
             hkArray<hkWrittenObjectQ> visited;
-            bool recurse = static_cast<const void*>(type) == &g_0126cae8 || (flags & 2);
+            bool recurse = static_cast<const void*>(type) == &hkClassClass || (flags & 2);
             writeObject(
                 object, type, recurse, reinterpret_cast<hkArrQLocalForm<hkWrittenObjectQ>*>(&visited));
             int count = trackedObjects().GetLogicalSize();

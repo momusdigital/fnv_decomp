@@ -116,7 +116,7 @@ void __stdcall hkpSimpleContactConstraintData_isValid(bool* p)
     *p = true;
 }
 
-extern unsigned char DAT_010cc934;
+extern unsigned char hkpSimpleContactConstraintData_vftable; // src: EXE 0x010cc934 (old: DAT_010cc934)
 
 struct PacketResult
 {
@@ -137,7 +137,7 @@ struct PacketResult
     void* ptr2c;
 };
 
-struct FUN_00d92f20
+struct hkpSimpleContactConstraintData_View6 // src: XBOX_RETAIL_PDB 0x82a84070 (old: FUN_00d92f20)
 {
     void* vtable;
     unsigned short unk04;
@@ -153,16 +153,17 @@ struct FUN_00d92f20
     hkpSimpleContactConstraintAtom* buffer28;
     unsigned int size2c;
 
-    FUN_00d92f20(void* constraint, const unsigned char* bodyA, const unsigned char* bodyB);
+    hkpSimpleContactConstraintData_View6(void* constraint, const unsigned char* bodyA, const unsigned char* bodyB);
 };
 
 // Initialises the object's vtable and fields, allocates a buffer sized from first[0xd1] and second[0xd1], and zeroes the packet result header fields.
 // @fnv 0x00d92f20
+// src: XBOX_RETAIL_PDB 0x82a84070
 // pdb: hkpSimpleContactConstraintData::hkpSimpleContactConstraintData | hkpSimpleContactConstraintData.obj | retail, object-file gap fill, high
 // pdb params: constraint, bodyA, bodyB
-FUN_00d92f20::FUN_00d92f20(void* constraint, const unsigned char* bodyA, const unsigned char* bodyB)
+hkpSimpleContactConstraintData_View6::hkpSimpleContactConstraintData_View6(void* constraint, const unsigned char* bodyA, const unsigned char* bodyB)
 {
-    vtable = &DAT_010cc934;
+    vtable = &hkpSimpleContactConstraintData_vftable;
     active06 = 1;
     field08 = 0;
     field0c = &field18;
@@ -196,9 +197,9 @@ struct S_00d92fd0_Atom
     int unk04, unk08, unk0c, unk10;
     S_00d92fd0_Atom* next;
     void nullsub_31(int a, float b, int c, int d, int e, int f);
-    void UpdateState_00d21d10(int a, float b, int c, int d, int e, int f);
-    void CopyData_00d21fc0(int a, float b, int c, int d, int e, int f);
-    void ProcessState_00d22260(int a, float b, int c, int d, int e, int f);
+    void hkpSoftContactModifierConstraintAtom_collisionResponseEndCallback(int a, float b, int c, int d, int e, int f);
+    void hkpMovingSurfaceModifierConstraintAtom_collisionResponseEndCallback(int a, float b, int c, int d, int e, int f);
+    void hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseEndCallback(int a, float b, int c, int d, int e, int f);
 };
 struct S_00d92fd0_Alloc : S_00d92690_Alloc
 {
@@ -225,19 +226,20 @@ struct S_00d92fd0_Holder
 };
 void __cdecl ResizeAudioStream(S_00d92690_Alloc* mem, S_00d92fd0_Arr* array, int sizeElem);
 
-struct S_00d92fd0_This
+struct hkpSimpleContactConstraintData_View9 // src: XBOX_RETAIL_PDB 0x82a84148 (old: S_00d92fd0_This)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     S_00d92fd0_Holder* holder;
-    void DispatchAtomHandlers(int cp, float impulseApplied, int inA, int velA, int inB, int velB);
+    void collisionResponseEndCallback(int cp, float impulseApplied, int inA, int velA, int inB, int velB);
 };
 
 // Collects atoms from holder->head with type >= 0x17 into a temporary array, then dispatches each in reverse order to a handler chosen by type.
 // @fnv 0x00d92fd0
+// src: XBOX_RETAIL_PDB 0x82a84148
 // pdb: hkpSimpleContactConstraintData::collisionResponseEndCallback | hkpSimpleContactConstraintData.obj | retail, vtable slot, high
 // pdb params: cp, impulseApplied, inA, velA, inB, velB
 // pdb locals: atoms, atom
-void S_00d92fd0_This::DispatchAtomHandlers(int cp, float impulseApplied, int inA, int velA, int inB, int velB)
+void hkpSimpleContactConstraintData_View9::collisionResponseEndCallback(int cp, float impulseApplied, int inA, int velA, int inB, int velB)
 {
     if (!holder->head)
         return;
@@ -261,13 +263,13 @@ void S_00d92fd0_This::DispatchAtomHandlers(int cp, float impulseApplied, int inA
             x->nullsub_31(cp, impulseApplied, inA, velA, inB, velB);
             break;
         case 0x17:
-            x->UpdateState_00d21d10(cp, impulseApplied, inA, velA, inB, velB);
+            x->hkpSoftContactModifierConstraintAtom_collisionResponseEndCallback(cp, impulseApplied, inA, velA, inB, velB);
             break;
         case 0x1a:
-            x->CopyData_00d21fc0(cp, impulseApplied, inA, velA, inB, velB);
+            x->hkpMovingSurfaceModifierConstraintAtom_collisionResponseEndCallback(cp, impulseApplied, inA, velA, inB, velB);
             break;
         case 0x1c:
-            x->ProcessState_00d22260(cp, impulseApplied, inA, velA, inB, velB);
+            x->hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseEndCallback(cp, impulseApplied, inA, velA, inB, velB);
             break;
         }
     }
@@ -280,19 +282,20 @@ void S_00d92fd0_This::DispatchAtomHandlers(int cp, float impulseApplied, int inA
 extern "C" void _ReadWriteBarrier(void);
 void __cdecl ResizeAudioStream(void*, void*, int);
 
-struct FUN_00d93140_cls
+struct hkpDynamicsCpIdMgr_View // src: XBOX_RETAIL_PDB 0x82a84310 (old: FUN_00d93140_cls)
 {
     unsigned char* m_data;
     unsigned int m_len;
     unsigned int m_cap;
-    unsigned int ReplaceOrAppendByte(unsigned char value);
+    unsigned int hkpDynamicsCpIdMgr_newId(unsigned char value);
 };
 
 // @fnv 0x00d93140
+// src: XBOX_RETAIL_PDB 0x82a84310
 // pdb: hkpDynamicsCpIdMgr::newId | hkpSimpleContactConstraintData.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArrayBase<hkpConstraintAtom *>::operator[]
 // pdb params: value
-unsigned int FUN_00d93140_cls::ReplaceOrAppendByte(unsigned char value)
+unsigned int hkpDynamicsCpIdMgr_View::hkpDynamicsCpIdMgr_newId(unsigned char value)
 {
     int i = (int)m_len - 1;
     while (i >= 0)
@@ -323,7 +326,7 @@ int __stdcall hkpSimpleContactConstraintData_ReturnZero(int arg)
     return 0;
 }
 
-struct FUN_00d92820_cls
+struct hkpSimpleContactConstraintData_View5 // src: XBOX_RETAIL_PDB 0x82a83938 (confidence: medium) (old: FUN_00d92820_cls)
 {
     int unk00;
     char* hkpSimpleContactConstraintData_getSimpleConstraintContactMgr();
@@ -331,7 +334,7 @@ struct FUN_00d92820_cls
 
 // @fnv 0x00d92820
 // src: XBOX_PDB 0x00d92820
-char* FUN_00d92820_cls::hkpSimpleContactConstraintData_getSimpleConstraintContactMgr()
+char* hkpSimpleContactConstraintData_View5::hkpSimpleContactConstraintData_getSimpleConstraintContactMgr()
 {
     return (char*)this - 0x14;
 }
@@ -348,8 +351,8 @@ struct hkNodeX
 
     void ScaleInverseInertia(int a1, int a2, int a3, int a4, int a5);
     void SetGlobalVectors(int a1, int a2, int a3, int a4, int a5);
-    void CopyMemory_00d21f50(int a1, int a2, int a3, int a4, int a5);
-    void UpdateFields_00d22160(int a1, int a2, int a3, int a4, int a5);
+    void hkpMovingSurfaceModifierConstraintAtom_collisionResponseBeginCallback(int a1, int a2, int a3, int a4, int a5);
+    void hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseBeginCallback(int a1, int a2, int a3, int a4, int a5);
 };
 
 struct hkHolderX
@@ -374,14 +377,15 @@ struct hkClsX
     int unk20;
     hkHolderX* unk24;
 
-    void DispatchNodeCallbacks(int cp, int inA, int velA, int inB, int velB);
+    void hkpSimpleContactConstraintData_collisionResponseBeginCallback(int cp, int inA, int velA, int inB, int velB);
 };
 
 // Walks the hkNodeX list from the holder's unk10 while type is at least 0x17, calling a type-specific function for types 0x17, 0x18, 0x1A and 0x1C.
 // @fnv 0x00d92830
+// src: XBOX_RETAIL_PDB 0x82a83940
 // pdb: hkpSimpleContactConstraintData::collisionResponseBeginCallback | hkpSimpleContactConstraintData.obj | retail, vtable slot, high
 // pdb params: cp, inA, velA, inB, velB
-void hkClsX::DispatchNodeCallbacks(int cp, int inA, int velA, int inB, int velB)
+void hkClsX::hkpSimpleContactConstraintData_collisionResponseBeginCallback(int cp, int inA, int velA, int inB, int velB)
 {
     hkHolderX* pHolder = unk24;
     if (pHolder->unk10 == 0)
@@ -398,10 +402,10 @@ void hkClsX::DispatchNodeCallbacks(int cp, int inA, int velA, int inB, int velB)
             node->SetGlobalVectors(cp, inA, velA, inB, velB);
             break;
         case 0x1A:
-            node->CopyMemory_00d21f50(cp, inA, velA, inB, velB);
+            node->hkpMovingSurfaceModifierConstraintAtom_collisionResponseBeginCallback(cp, inA, velA, inB, velB);
             break;
         case 0x1C:
-            node->UpdateFields_00d22160(cp, inA, velA, inB, velB);
+            node->hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseBeginCallback(cp, inA, velA, inB, velB);
             break;
         }
         node = node->next;
@@ -484,7 +488,7 @@ struct GenericConstraintAtomScheme
     }
 };
 // Exe 0x00d93140: opaque free-slot accessor on the byte IDs at data+0x0c.
-struct ContactAtomIdsCallView { int ReplaceOrAppendByte(int index); };
+struct ContactAtomIdsCallView { int hkpDynamicsCpIdMgr_newId(int index); };
 
 #include "../../../../../../include/hkpSimpleContactConstraintData.h"
 
@@ -546,7 +550,7 @@ int hkpSimpleContactConstraintData::allocateContactPoint(hkpConstraintOwner& con
         ReplaceEntry(m_constraint, oldAtom, m_atom, localAtom->m_sizeOfAllAtoms);
         m_atomSize = localAtom->m_sizeOfAllAtoms;
     }
-    return reinterpret_cast<ContactAtomIdsCallView*>(&m_idMgrA)->ReplaceOrAppendByte(size);
+    return reinterpret_cast<ContactAtomIdsCallView*>(&m_idMgrA)->hkpDynamicsCpIdMgr_newId(size);
 }
 
 // Dispatch contact callbacks and prepare new contact solver state.
@@ -944,12 +948,12 @@ struct S00d92900_QueryIn
     S00d92900_Instance* m_pConstraintChainInstance;
 };
 struct S00d92900_Mgr;
-struct S00d92900_Data
+struct hkpSimpleContactConstraintData_View7 // src: XBOX_RETAIL_PDB 0x82a83938 (confidence: medium) (old: S00d92900_Data)
 {
     S00d92900_Mgr* hkpSimpleContactConstraintData_getSimpleConstraintContactMgr();
 };
 // src: XBOX_PDB 0x00d92820
-__declspec(noinline) S00d92900_Mgr* S00d92900_Data::hkpSimpleContactConstraintData_getSimpleConstraintContactMgr()
+__declspec(noinline) S00d92900_Mgr* hkpSimpleContactConstraintData_View7::hkpSimpleContactConstraintData_getSimpleConstraintContactMgr()
 {
     return (S00d92900_Mgr*)((char*)this - 0x14);
 }
@@ -1026,7 +1030,7 @@ extern float hkpSimpleContactConstraintUtil_calculateSeparatingVelocity(const S0
                           const hkContactPoint* cp);
 extern void hkpWorldCallbackUtil_fireContactPointCallback(S00d92900_World* world, S00d92900_Event& event);
 extern void hkpEntityCallbackUtil_fireContactPointCallbackInternal(S00d92900_Body* entity, S00d92900_Event& event);
-extern void hkpSimpleCollisionResponse_solveSingleContact2(S00d92900_Data* constraintData, const hkContactPoint& cp, S00d92900_CollideParams& params,
+extern void hkpSimpleCollisionResponse_solveSingleContact2(hkpSimpleContactConstraintData_View7* constraintData, const hkContactPoint& cp, S00d92900_CollideParams& params,
                          S00d92900_Body* rigidBodyA, S00d92900_Body* rigidBodyB, S00d92900_Accum* bodyA, S00d92900_Accum* bodyB,
                          S00d92900_Output& output);
 extern void hkpWorldCallbackUtil_fireContactImpulseLimitBreached(S00d92900_World* world, const S00d92900_BreachInfo* breachedContacts, int numBreachedContacts);
@@ -1049,7 +1053,7 @@ template <typename T> static __forceinline T* S00d92900_addByteOffset(T* base, i
     return (T*)((char*)base + offset);
 }
 
-static __forceinline void dispatchContacts(S00d92900_Data* constraintData, const S00d92900_QueryIn* in,
+static __forceinline void dispatchContacts(hkpSimpleContactConstraintData_View7* constraintData, const S00d92900_QueryIn* in,
                                            hkpSimpleContactConstraintAtom* atom, int type, int& bound)
 {
     S00d92900_Instance* instance = in->m_pConstraintChainInstance;
@@ -1172,7 +1176,7 @@ static __forceinline void dispatchContacts(S00d92900_Data* constraintData, const
 // pdb: hkSimpleContactConstraintData_fireCallbacks | hkpSimpleContactConstraintData.obj | retail, upstream name already matches, high
 // pdb params: constraintData, in, atom, type
 // pdb locals: last_cpp, cppStriding, assertBuf, ostr, projectedVel, linBold, linAold, event, angAold, angBold, out2, params, bi
-void hkSimpleContactConstraintData_fireCallbacks(S00d92900_Data* constraintData, const S00d92900_QueryIn* in, hkpSimpleContactConstraintAtom* atom, int type)
+void hkSimpleContactConstraintData_fireCallbacks(hkpSimpleContactConstraintData_View7* constraintData, const S00d92900_QueryIn* in, hkpSimpleContactConstraintAtom* atom, int type)
 {
     int bound;
     dispatchContacts(constraintData, in, atom, type, bound);

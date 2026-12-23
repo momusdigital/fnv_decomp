@@ -75,13 +75,14 @@ TESForm* __cdecl GetFormByID(unsigned int);
 class TESSaveLoadGameUnitOperations : public TESSaveLoadGame
 {
 public:
-    void DeleteFormById(unsigned int id);
+    void TESSaveLoadGame_ClearFormID(unsigned int id);
 };
 // @fnv 0x0085a290
+// src: XBOX_DEBUG_PDB 0x82b9a620
 // pdb: TESSaveLoadGame::ClearFormID | TESSaveLoadGame.obj | debug, call graph, medium
 // pdb params: aiFormID
 // pdb locals: pform
-void TESSaveLoadGameUnitOperations::DeleteFormById(unsigned int uiFormId)
+void TESSaveLoadGameUnitOperations::TESSaveLoadGame_ClearFormID(unsigned int uiFormId)
 {
     TESForm* pForm = GetFormByID(uiFormId);
     if (pForm)
@@ -107,7 +108,7 @@ bool Crime::IsActorInList(Actor* apActor)
     return _list.IsInList(apActor);
 }
 
-struct FUN_009eba00_t
+struct Crime_View7 // src: XBOX_RETAIL_PDB 0x82754a80 (old: FUN_009eba00_t)
 {
     int m_uiItemCount;
     void Crime_RemoveActorKnowList(Actor* a);
@@ -116,7 +117,7 @@ struct FUN_009eba00_t
 // src: XBOX_RETAIL_PDB 0x009eba00
 // pdb: Crime::RemoveActorKnowList | AlarmPackage.obj | retail, call graph (shared callers), high
 // pdb params: apActor
-void FUN_009eba00_t::Crime_RemoveActorKnowList(Actor* apActor)
+void Crime_View7::Crime_RemoveActorKnowList(Actor* apActor)
 {
     reinterpret_cast<BSSimpleList<Actor*>*>(reinterpret_cast<char*>(this) + 0x1c)->Remove(apActor);
     m_uiItemCount = m_uiItemCount - 1;
@@ -127,7 +128,7 @@ struct BSSimpleListTESRaceSize
     bool _ref_008256d0();
     int GetSize();
 };
-struct FUN_009ebab0_host
+struct Crime_View9 // src: XBOX_RETAIL_PDB 0x82753bf0 (old: FUN_009ebab0_host)
 {
     char _pad[0x1C];
     BSSimpleListTESRaceSize _list;
@@ -136,7 +137,7 @@ struct FUN_009ebab0_host
 // Returns 0 if the race list reference check succeeds, otherwise returns the list size.
 // @fnv 0x009ebab0
 // pdb: Crime::GetRefCount | AlarmPackage.obj | debug, object-file gap fill, medium
-int FUN_009ebab0_host::GetRaceListSize()
+int Crime_View9::GetRaceListSize()
 {
     if (_list._ref_008256d0())
         return 0;
@@ -184,7 +185,7 @@ void AlarmPackageUnitOperations::AddHeadAtOffset(int* a)
 namespace fnv_009ec850 {
 struct MyList
 {
-    void _ref_00905330(const unsigned int&);
+    void BSSimpleList_Remove(const unsigned int&);
     bool _ref_008256d0();
 };
 }  // namespace fnv_009ec850
@@ -193,7 +194,7 @@ struct MyList
 // pdb params: apcrime, apActor
 void AlarmPackageUnitOperations::RemoveCrime(unsigned int a, Actor* pActor)
 {
-    reinterpret_cast<fnv_009ec850::MyList*>(&Crimes)->_ref_00905330(a);
+    reinterpret_cast<fnv_009ec850::MyList*>(&Crimes)->BSSimpleList_Remove(a);
     if (reinterpret_cast<fnv_009ec850::MyList*>(&Crimes)->_ref_008256d0())
         pActor->SetSpeakingState(0);
 }
@@ -246,38 +247,38 @@ void Crime::AddActor(Actor* apActor)
 }
 }  // namespace fnv_009eb9c0
 
-struct FUN_009eba30_t;
-struct FUN_009eba30_xl
+struct Crime_View8;
+struct BSSimpleList_View30 // src: XBOX_RETAIL_PDB 0x822af2b8 (confidence: medium) (old: FUN_009eba30_xl)
 {
-    void Remove(FUN_009eba30_t* const& c);
+    void Remove(Crime_View8* const& c);
 };
-struct FUN_0041cf00_shell
+struct ExtraDataList_View220 // src: XBOX_RETAIL_PDB 0x82272330 (old: FUN_0041cf00_shell)
 {
-    FUN_009eba30_xl* ExtraDataList_GetPlayerCrimeList();
+    BSSimpleList_View30* ExtraDataList_GetPlayerCrimeList();
 };
-struct FUN_009eba30_node
+struct NiPoint3_View117 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_009eba30_node)
 {
     Actor** FUN_006815c0();
-    FUN_009eba30_node* FUN_00726070();
+    NiPoint3_View117* FUN_00726070();
 };
-struct FUN_009eba30_t
+struct Crime_View8 // src: XBOX_RETAIL_PDB 0x82754ac8 (old: FUN_009eba30_t)
 {
     int BackgroundTask;
     char pad[0x18];
-    FUN_009eba30_node list;
+    NiPoint3_View117 list;
     void Crime_ClearActorKnowList();
 };
 // @fnv 0x009eba30
 // src: COMMUNITY 0x009eba30
 // pdb: Crime::ClearActorKnowList | AlarmPackage.obj | retail, upstream name already matches, high
 // pdb locals: plist, pact, pcrimelist
-void FUN_009eba30_t::Crime_ClearActorKnowList()
+void Crime_View8::Crime_ClearActorKnowList()
 {
-    FUN_009eba30_node* pnode = &list;
+    NiPoint3_View117* pnode = &list;
     while (pnode && *pnode->FUN_006815c0())
     {
         Actor* pActor = *pnode->FUN_006815c0();
-        FUN_009eba30_xl* pList = reinterpret_cast<FUN_0041cf00_shell*>(const_cast<ExtraDataList*>(pActor->GetExtra()))->ExtraDataList_GetPlayerCrimeList();
+        BSSimpleList_View30* pList = reinterpret_cast<ExtraDataList_View220*>(const_cast<ExtraDataList*>(pActor->GetExtra()))->ExtraDataList_GetPlayerCrimeList();
         if (pList)
             pList->Remove(this);
         pnode = pnode->FUN_00726070();
@@ -312,7 +313,7 @@ AlarmPackage::~AlarmPackage()
 
 void* __cdecl operator new(unsigned int);
 
-struct FUN_009ebae0_shell
+struct Crime_View10 // src: XBOX_DEBUG_PDB 0x82dcd970 (old: FUN_009ebae0_shell)
 {
     void Crime_AddEnemyFactions(Actor* apFaction);
 };
@@ -322,7 +323,7 @@ struct FUN_009ebae0_shell
 // src: XBOX_DEBUG_PDB 0x009ebae0
 // pdb: Crime::AddEnemyFactions | AlarmPackage.obj | debug, call graph, high
 // pdb params: apFaction
-void FUN_009ebae0_shell::Crime_AddEnemyFactions(Actor* apFaction)
+void Crime_View10::Crime_AddEnemyFactions(Actor* apFaction)
 {
     if (!*(BSSimpleList<Actor*>**)((char*)this + 0x38))
     {
@@ -375,11 +376,11 @@ struct Saver
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct GlobalObject_0045cf30
+struct SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern SettingT_View bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 
 TESForm* __cdecl _GetFormByNumericID(unsigned int);
 
@@ -484,7 +485,7 @@ unsigned short AlarmPackage::GetSaveSize()
         isaveGameCount += 4;
         isaveGameCount += 2;
     }
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         char* header = (char*)g_TESSaveLoadGame->GetHitSound();
         if (header)
@@ -506,7 +507,7 @@ unsigned short AlarmPackage::GetSaveSize()
     return isaveGameCount;
 }
 
-extern ProcessLists DAT_011e0e80;
+extern ProcessLists ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 
 namespace fnv_009ecec0 {
 struct CrimeNode : public BSSimpleList<Crime*>
@@ -532,14 +533,14 @@ void AlarmPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         if (pcrime)
         {
             char ccrimeType = (char)((BSSimpleList<Crime*>*)pcrime)->GetNext();
-            unsigned short icrimeIndex = DAT_011e0e80.Crime_CreateIndex(ccrimeType, pcrime);
+            unsigned short icrimeIndex = ReferenceProcessLists.Crime_CreateIndex(ccrimeType, pcrime);
             static_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SaveData(&ccrimeType, 1, 0);
             static_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SaveData(&icrimeIndex, 2, 0);
             isaveGameCount++;
         }
         pCurrentElementNext = static_cast<fnv_009ecec0::CrimeNode*>(pCurrentElementNext->GetNext());
     }
-    static_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SaveVariableSizedValue_00865ff0(isaveGameCount, isaveGameBufferPos);
+    static_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->BGSSaveGameBuffer_SaveVariableSizedValue(isaveGameCount, isaveGameBufferPos);
 }
 
 
@@ -559,7 +560,7 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         unsigned short icrimeIndex = 0;
         static_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->ReadTypedData(static_cast<void*>(&ccrimeType), 1u);
         static_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->ReadTypedData(static_cast<void*>(&icrimeIndex), 2u);
-        Crime* pcrime = DAT_011e0e80.ProcessLists_GetCrimeByIndex(ccrimeType, icrimeIndex);
+        Crime* pcrime = ReferenceProcessLists.ProcessLists_GetCrimeByIndex(ccrimeType, icrimeIndex);
         if (pcrime)
         {
             reinterpret_cast<G2*>((char*)this + 0x80)->AddHead((int*&)pcrime);
@@ -567,7 +568,7 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 }
 
-extern TESSaveLoadGame* DAT_011de45c;
+extern TESSaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 extern const char $SG7034[];
 extern const char $SG7035[];
 extern const char $SG7038[];
@@ -739,7 +740,7 @@ struct FUN_009ebb80_form
     }
 };
 
-struct FUN_009ebb80_shell
+struct Crime_View11 // src: XBOX_RETAIL_PDB 0x82753c50 (old: FUN_009ebb80_shell)
 {
     char pad[0x1c];
     BSSimpleListTESRaceSize list;
@@ -751,14 +752,14 @@ struct FUN_009ebb80_shell
 // src: COMMUNITY 0x009ebb80
 // pdb: Crime::GetSaveSize | AlarmPackage.obj | retail, upstream name already matches, high
 // pdb locals: isize, itempStartSize, pheader, pform
-unsigned short FUN_009ebb80_shell::Crime_GetSaveSize()
+unsigned short Crime_View11::Crime_GetSaveSize()
 {
     unsigned short usTotalSize = 0;
     {
         unsigned short usStartSize = usTotalSize;
         FUN_009ebb80_hit_sound* SoundAssetTmp;
 
-        if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+        if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
         {
             usTotalSize += 4;
             usTotalSize += 2;
@@ -768,9 +769,9 @@ unsigned short FUN_009ebb80_shell::Crime_GetSaveSize()
         usTotalSize += 0x10;
         usTotalSize += list.GetSize() * 4 + 2;
 
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
         {
-            SoundAssetTmp = reinterpret_cast<FUN_009ebb80_hit_sound*>(DAT_011de45c->GetHitSound());
+            SoundAssetTmp = reinterpret_cast<FUN_009ebb80_hit_sound*>(pSaveLoadGameOLD->GetHitSound());
 
             if (SoundAssetTmp)
             {
@@ -792,10 +793,10 @@ unsigned short FUN_009ebb80_shell::Crime_GetSaveSize()
 
 struct SaveLocal
 {
-    void FUN_00865e50(void*, unsigned int, int);
-    void FUN_00865df0(void*, int);
+    void BGSSaveGameBuffer_SaveData(void*, unsigned int, int);
+    void BGSSaveGameBuffer_SaveFormID_2(void*, int);
     unsigned int StartVariableSizedValue();
-    void SaveVariableSizedValue_00865ff0(int, unsigned int);
+    void BGSSaveGameBuffer_SaveVariableSizedValue(int, unsigned int);
 };
 struct AuxLocal
 {
@@ -832,18 +833,18 @@ struct Candidate
 // pdb locals: icount, plist, itempStartPosition, iblockSize, pcount, icriminalID, icrimetargetID, iownershipID, iobjectStolenID, pblockSize, iblockHeader, iactorID, pactor, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void Candidate::SaveToStream(SaveLocal* buffer)
 {
-    buffer->FUN_00865e50(&unk00, 4, 0);
-    buffer->FUN_00865e50(&unk04, 4, 0);
-    buffer->FUN_00865e50(&flag10, 1, 0);
-    buffer->FUN_00865e50(&unk18, 4, 0);
-    buffer->FUN_00865e50(&unk28, 4, 0);
-    buffer->FUN_00865e50(&flag2c, 1, 0);
-    buffer->FUN_00865e50(&unk30, 4, 0);
+    buffer->BGSSaveGameBuffer_SaveData(&unk00, 4, 0);
+    buffer->BGSSaveGameBuffer_SaveData(&unk04, 4, 0);
+    buffer->BGSSaveGameBuffer_SaveData(&flag10, 1, 0);
+    buffer->BGSSaveGameBuffer_SaveData(&unk18, 4, 0);
+    buffer->BGSSaveGameBuffer_SaveData(&unk28, 4, 0);
+    buffer->BGSSaveGameBuffer_SaveData(&flag2c, 1, 0);
+    buffer->BGSSaveGameBuffer_SaveData(&unk30, 4, 0);
     aux34.SaveTimeStamp(buffer);
-    buffer->FUN_00865df0(form08, 0);
-    buffer->FUN_00865df0(form0c, 0);
-    buffer->FUN_00865df0(form14, 0);
-    buffer->FUN_00865df0(form24, 0);
+    buffer->BGSSaveGameBuffer_SaveFormID_2(form08, 0);
+    buffer->BGSSaveGameBuffer_SaveFormID_2(form0c, 0);
+    buffer->BGSSaveGameBuffer_SaveFormID_2(form14, 0);
+    buffer->BGSSaveGameBuffer_SaveFormID_2(form24, 0);
     int count6 = 0;
     unsigned int pos1 = buffer->StartVariableSizedValue();
     NodeLocal* node9 = &list1c;
@@ -852,12 +853,12 @@ void Candidate::SaveToStream(SaveLocal* buffer)
         TESForm* item1 = *node9->FUN_006815c0();
         if (item1)
         {
-            buffer->FUN_00865df0(item1, 0);
+            buffer->BGSSaveGameBuffer_SaveFormID_2(item1, 0);
             ++count6;
         }
         node9 = node9->FUN_00726070();
     }
-    buffer->SaveVariableSizedValue_00865ff0(count6, pos1);
+    buffer->BGSSaveGameBuffer_SaveVariableSizedValue(count6, pos1);
     {
         int count7 = 0;
         unsigned int pos3 = buffer->StartVariableSizedValue();
@@ -867,12 +868,12 @@ void Candidate::SaveToStream(SaveLocal* buffer)
             TESForm* item6 = *nodeTmp->FUN_006815c0();
             if (item6)
             {
-                buffer->FUN_00865df0(item6, 0);
+                buffer->BGSSaveGameBuffer_SaveFormID_2(item6, 0);
                 ++count7;
             }
             nodeTmp = nodeTmp->FUN_00726070();
         }
-        buffer->SaveVariableSizedValue_00865ff0(count7, pos3);
+        buffer->BGSSaveGameBuffer_SaveVariableSizedValue(count7, pos3);
     }
 }
 
@@ -1078,16 +1079,16 @@ extern "C" Actor* g_thePlayer;
 struct Cls
 {
     char pad00[4];
-    Actor* ProcessLists_GetActorRefInHigh_00970b30(TESFaction* apFaction, bool abDetection, bool abClosetoPlayer);
+    Actor* ProcessLists_GetActorRefInHigh_2(TESFaction* apFaction, bool abDetection, bool abClosetoPlayer);
 };
 
 // Scans the actor array for a faction member passing the rank and process checks, optionally picking the one with the lowest value from FUN_005723b0.
 // @fnv 0x00970b30
-// src: XBOX_PDB 0x00970b30
+// src: XBOX_RETAIL_PDB 0x826ea6e0 (was XBOX_PDB)
 // pdb: ProcessLists::GetActorRefInHigh | ProcessLists.obj | retail, call graph (shared callers), high
 // pdb params: apNpc, abDetection
 // pdb locals: pmob, pretactor, i, pactor, pnpc
-Actor* Cls::ProcessLists_GetActorRefInHigh_00970b30(TESFaction* apFaction, bool abDetection, bool abClosetoPlayer)
+Actor* Cls::ProcessLists_GetActorRefInHigh_2(TESFaction* apFaction, bool abDetection, bool abClosetoPlayer)
 {
     Actor* pB = 0;
     Actor* g4 = 0;
@@ -1208,7 +1209,7 @@ void MyCand::WriteToSave()
     char* aa = 0;
     char* a9 = g_save->GetCurrentPosition();
 
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
         a9 = g_save->GetCurrentPosition();
 
     if (g_save->TESSaveLoadGame_UseSaveGameBlocks())
@@ -1260,7 +1261,7 @@ void MyCand::WriteToSave()
     }
     *(unsigned short*)a8 = a38;
 
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         char* a4 = g_save->GetCurrentPosition();
         FormRec* ang8 = static_cast<FormRec*>(g_save->FUN_004fd3e0());
@@ -1301,7 +1302,7 @@ struct List009
 };
 struct Field009
 {
-    void FUN_009a5ff0(BGSLoadFormBuffer*);
+    void CombatTimeStamp_LoadGame(BGSLoadFormBuffer*);
 };
 struct Host009
 {
@@ -1334,27 +1335,27 @@ void Host009::ReadFromStream(BGSLoadFormBuffer* apReader)
     apReader->LoadData(&j, 4);
     apReader->LoadData(&k, 1);
     apReader->LoadData(&l, 4);
-    field.FUN_009a5ff0(apReader);
-    apReader->FUN_008648e0(&c);
-    apReader->FUN_008648e0(&d);
-    f = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(reinterpret_cast<void*>(apReader->FUN_008648a0())));
-    apReader->FUN_008648e0(&h);
+    field.CombatTimeStamp_LoadGame(apReader);
+    apReader->BGSLoadGameBuffer_LoadFormID_2(&c);
+    apReader->BGSLoadGameBuffer_LoadFormID_2(&d);
+    f = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(reinterpret_cast<void*>(apReader->BGSLoadGameBuffer_LoadFormID())));
+    apReader->BGSLoadGameBuffer_LoadFormID_2(&h);
     {
-        unsigned count = apReader->FUN_00864a60();
+        unsigned count = apReader->BGSLoadGameBuffer_LoadVariableSizedValue();
         for (unsigned i = 0; i < count; i++)
         {
             void* item = 0;
-            apReader->FUN_008648e0(&item);
+            apReader->BGSLoadGameBuffer_LoadFormID_2(&item);
             list.FUN_005ae3d0(&item);
         }
     }
     strings = new List009;
     {
-        unsigned uiFactionCount = apReader->FUN_00864a60();
+        unsigned uiFactionCount = apReader->BGSLoadGameBuffer_LoadVariableSizedValue();
         for (unsigned uiFactionIndex = 0; uiFactionIndex < uiFactionCount; uiFactionIndex++)
         {
             void* pFaction = 0;
-            pFaction = dynamic_cast<TESFaction*>(TESForm_GetFormByNumericID(reinterpret_cast<void*>(apReader->FUN_008648a0())));
+            pFaction = dynamic_cast<TESFaction*>(TESForm_GetFormByNumericID(reinterpret_cast<void*>(apReader->BGSLoadGameBuffer_LoadFormID())));
             if (pFaction)
                 strings->FUN_005ae3d0(&pFaction);
         }
@@ -1366,11 +1367,11 @@ void Host009::ReadFromStream(BGSLoadFormBuffer* apReader)
     }
 }
 
-struct S00679120
+struct TESPackage_View67 // src: XBOX_RETAIL_PDB 0x82477770 (old: S00679120)
 {
     void SavePackage();
 };
-extern "C" void* _ref_004839c0(unsigned int formID);
+extern "C" void* TESForm_GetFormByNumericID_2(unsigned int formID);
 extern "C" void Log9EC990(const char* fmt, ...);
 extern "C" void Warn9EC990(const char* fmt, ...);
 
@@ -1380,12 +1381,12 @@ extern "C" void Warn9EC990(const char* fmt, ...);
 // pdb locals: icount, plist, itempStartPosition, iblockSize, pcount, pblockSize, iblockHeader, pcrime, ccrimeType, icrimeIndex, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void AlarmPackageUnitOperations::SaveGameLegacy()
 {
-    ((S00679120*)this)->SavePackage();
+    ((TESPackage_View67*)this)->SavePackage();
 
     unsigned short usVersion7 = 0;
     unsigned short* pSizeTmp = 0;
     unsigned int uiStart3 = g_TESSaveLoadGame->GetTimeStamp();
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
         uiStart3 = g_TESSaveLoadGame->GetTimeStamp();
 
     if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
@@ -1406,20 +1407,20 @@ void AlarmPackageUnitOperations::SaveGameLegacy()
         void* pv = pNodeX->GetItem();
         char cIndex2 = (char)((CrimeList*)pv)->FUN_00726070();
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&cIndex2, 1);
-        unsigned short usResult6 = DAT_011e0e80.Crime_CreateIndex((int)cIndex2, static_cast<Crime*>(pv));
+        unsigned short usResult6 = ReferenceProcessLists.Crime_CreateIndex((int)cIndex2, static_cast<Crime*>(pv));
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&usResult6, 2);
         m_usPassCountLocal++;
         pNodeX = pNodeX->GetNext();
     }
     *aPCount = m_usPassCountLocal;
 
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         unsigned int uiEnd = g_TESSaveLoadGame->GetTimeStamp();
         unsigned char* pRec9 = (unsigned char*)g_TESSaveLoadGame->GetHitSound();
         if (pRec9 != 0)
         {
-            FormWithID* pForm3 = (FormWithID*)_ref_004839c0(*(unsigned int*)pRec9);
+            FormWithID* pForm3 = (FormWithID*)TESForm_GetFormByNumericID_2(*(unsigned int*)pRec9);
             Log9EC990("SaveGame(): %-5i for form %08X %s with flags %08X ending at line %i in file %s",
                       uiEnd - uiStart3, *(unsigned int*)pRec9, pForm3->GetEditorID(), *(unsigned int*)(pRec9 + 5), 526,
                       "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Ai\\AlarmPackage.cpp");

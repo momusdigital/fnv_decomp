@@ -37,7 +37,7 @@ struct FUN_00dd5210_Record
     int unk10;
 };
 
-struct FUN_00dd5210_Object
+struct hkpMoppShapeMediator_View2 // src: XBOX_RETAIL_PDB 0x82ad65a0 (old: FUN_00dd5210_Object)
 {
     int unk00;
     int unk04;
@@ -50,7 +50,7 @@ struct FUN_00dd5210_Object
 // @fnv 0x00dd5210
 // pdb: hkpMoppShapeMediator::getPrimitives | hkpMoppShapeMediator.obj | retail, vtable slot, high
 // pdb params: primitives
-void FUN_00dd5210_Object::FillRecords(FUN_00dd5210_Record* primitives)
+void hkpMoppShapeMediator_View2::FillRecords(FUN_00dd5210_Record* primitives)
 {
     int count = unk0c;
     hkpShapeKey value = unk08->GetFirstKey();
@@ -73,7 +73,7 @@ struct SpawnedBase
     {}
 };
 
-class FUN_00dd52a0_cls : public SpawnedBase
+class hkpMoppShapeMediator_View3 : public SpawnedBase // src: XBOX_RETAIL_PDB 0x82ad6638 (old: FUN_00dd52a0_cls)
 {
   public:
     short unk04;
@@ -81,7 +81,7 @@ class FUN_00dd52a0_cls : public SpawnedBase
     hkpShapeContainer* m_src08;
     int m_result0c;
 
-    FUN_00dd52a0_cls* hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray);
+    hkpMoppShapeMediator_View3* hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray);
 };
 
 // Sets m_flag06 to 1, destroys the base, stores src and its child shape count, and returns this.
@@ -89,7 +89,7 @@ class FUN_00dd52a0_cls : public SpawnedBase
 // src: XBOX_RETAIL_PDB 0x00dd52a0
 // pdb: hkpMoppShapeMediator::hkpMoppShapeMediator | hkpMoppShapeMediator.obj | retail, call graph, high
 // pdb params: shapeArray
-FUN_00dd52a0_cls* FUN_00dd52a0_cls::hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray)
+hkpMoppShapeMediator_View3* hkpMoppShapeMediator_View3::hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray)
 {
     m_flag06 = 1;
     this->SpawnedBase::~SpawnedBase();
@@ -117,14 +117,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void InitializeFields_00dd51d0();
-    CpuObject* FUN_00dd55a0(unsigned int flags);
+    void hkpMoppShapeMediator_Destructor();
+    CpuObject* hkpMoppShapeMediator_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dd55a0
+// src: XBOX_DEBUG_PDB 0x836095f0
 // pdb: hkpMoppShapeMediator::`scalar deleting destructor' | hkpMoppShapeMediator.obj | debug, vtable slot, medium
-CpuObject* CpuObject::FUN_00dd55a0(unsigned int flags)
+CpuObject* CpuObject::hkpMoppShapeMediator_ScalarDeletingDestructor(unsigned int flags)
 {
-    InitializeFields_00dd51d0();
+    hkpMoppShapeMediator_Destructor();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

@@ -150,7 +150,7 @@ BGSEncounterZone* TESObjectREFR::FindEncounterZone()
 extern PlayerCharacter* g_thePlayer;
 class GameSettingCollection;
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting36;
+extern SettingT<GameSettingCollection> fLevelScalingMult; // src: XBOX_RETAIL_PDB 0x830027b0 (old: originalRuntimeFloatSetting36)
 
 // @fnv 0x00526190
 // pdb: BGSEncounterZone::GetCalcedZoneLevel | BGSEncounterZone.obj | debug, call graph, medium
@@ -165,7 +165,7 @@ unsigned short BGSEncounterZone::GetCalculatedLevel()
     }
     else
     {
-        level = (unsigned short)(GetByteAt1D() + (level - GetByteAt1D()) * originalRuntimeFloatSetting36.Float()[0]);
+        level = (unsigned short)(GetByteAt1D() + (level - GetByteAt1D()) * fLevelScalingMult.Float()[0]);
     }
     return level;
 }
@@ -206,10 +206,10 @@ void BGSEncounterZone::Save()
 }
 
 // @fnv 0x00526070
-// src: COMMUNITY 0x00526070
+// src: XBOX_DEBUG_PDB 0x8268c268 (was COMMUNITY)
 // pdb: BGSEncounterZone::SetDetachTime | BGSEncounterZone.obj | debug, call graph, high
 // pdb params: aiVal
-void BGSEncounterZone::SetDetachTime_00526070(unsigned int aiVal)
+void BGSEncounterZone::BGSEncounterZone_SetDetachTime(unsigned int aiVal)
 {
     GameData.m_uiDetachTime = aiVal;
     MarkAsModified(0x80000000);
@@ -237,14 +237,14 @@ struct GlobalObject2_0040c150
     int* Int();
 };
 
-GlobalObject2_0040c150 g_011ca160;
+GlobalObject2_0040c150 TESObjectCELL_iHoursToRespawnCell;
 
 // @fnv 0x00526100
 // src: XBOX_PDB 0x00526100
 // pdb: TESObjectCELL::GetHoursToRespawnCell | BGSEncounterZone.obj | debug, upstream name already matches, high
 int __cdecl TESObjectCELL_GetHoursToRespawnCell()
 {
-    return *g_011ca160.Int();
+    return *TESObjectCELL_iHoursToRespawnCell.Int();
 }
 }  // namespace fnv_00526100
 
@@ -286,7 +286,7 @@ void BGSEncounterZone::DetermineLevel()
 // pdb: class Calendar, size 0x1c (here 0x1), 7 members
 struct Calendar
 {
-    unsigned int GetGameHoursPassed();
+    unsigned int GetHoursPassed();
 };
 extern Calendar g_calendar;
 unsigned int __cdecl TESObjectCELL_GetHoursToRespawnCell();
@@ -308,7 +308,7 @@ bool __fastcall BGSEncounterZone_ShouldReset(BGSEncounterZone* apZone)
             unsigned int next = reinterpret_cast<unsigned int>(reinterpret_cast<TESObject*>(apZone)->GetNext());
             if (next)
             {
-                unsigned int now = g_calendar.GetGameHoursPassed();
+                unsigned int now = g_calendar.GetHoursPassed();
                 if (now - next <= TESObjectCELL_GetHoursToRespawnCell())
                     result = false;
             }
@@ -339,11 +339,11 @@ void BGSEncounterZone::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     if (apSaveGameBuffer->GetChangeFlags(2).operator bool())
     {
         ctempFlags = Data.cFlags & 1;
-        apSaveGameBuffer->FUN_00865e50(&ctempFlags, 1, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&ctempFlags, 1, 0);
     }
     if (apSaveGameBuffer->GetChangeFlags(0x80000000).operator bool())
     {
-        apSaveGameBuffer->FUN_00865e50(&GameData, 0x10, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&GameData, 0x10, 0);
     }
 }
 
@@ -359,11 +359,11 @@ void BGSEncounterZone::RevertAndClearIfChanged(BGSLoadFormBuffer* apLoadGameBuff
 
 // Loads the encounter zone from the buffer, reading a flag byte and, for version 8+, a 16-byte field at offset 0x20.
 // @fnv 0x005264a0
-// src: XBOX_PDB 0x005264a0
+// src: XBOX_RETAIL_PDB 0x82349f80 (was XBOX_PDB)
 // pdb: BGSEncounterZone::LoadGame | BGSEncounterZone.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 // pdb locals: ctempFlags, ptempData
-void BGSEncounterZone::LoadGame_005264a0(BGSLoadFormBuffer* apLoadGameBuffer)
+void BGSEncounterZone::BGSEncounterZone_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     unsigned char ctempFlags;
 
@@ -393,11 +393,11 @@ void BGSEncounterZone::LoadGame_005264a0(BGSLoadFormBuffer* apLoadGameBuffer)
 extern "C" int __cdecl memcmp(const void*, const void*, size_t);
 // Returns true when other is not a BGSEncounterZone, the base comparison returns true, or the Data bytes differ.
 // @fnv 0x00526000
-// src: XBOX_PDB 0x00526000
+// src: XBOX_RETAIL_PDB 0x82349b70 (was XBOX_PDB)
 // pdb: BGSEncounterZone::Compare | BGSEncounterZone.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool BGSEncounterZone::Compare_00526000(TESForm* apCompare)
+bool BGSEncounterZone::BGSEncounterZone_Compare(TESForm* apCompare)
 {
     BGSEncounterZone* zone = dynamic_cast<BGSEncounterZone*>(apCompare);
     if (!zone)
@@ -413,11 +413,11 @@ void* __cdecl _memcpy(void*, const void*, unsigned int);
 
 // Copies the base form and encounter-zone data from another BGSEncounterZone.
 // @fnv 0x00525fa0
-// src: XBOX_PDB 0x00525fa0
+// src: XBOX_RETAIL_PDB 0x82349ae8 (was XBOX_PDB)
 // pdb: BGSEncounterZone::Copy | BGSEncounterZone.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void BGSEncounterZone::Copy_00525fa0(TESForm* apCopy)
+void BGSEncounterZone::BGSEncounterZone_Copy(TESForm* apCopy)
 {
     BGSEncounterZone* other = dynamic_cast<BGSEncounterZone*>(apCopy);
     if (!other)

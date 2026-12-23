@@ -7,9 +7,9 @@
 // pdb: BSDLCSystemUtility::QInstance | BSDLCSystemUtility_Xenon.obj | retail, call graph, high
 DownloadableContentManager& DownloadableContentManager::BSDLCSystemUtility_QInstance()
 {
-    if (!DAT_011f7244)
-        DAT_011f7244 = new DownloadableContentManager;
-    return *DAT_011f7244;
+    if (!BSDLCSystemUtility_m_pInstance)
+        BSDLCSystemUtility_m_pInstance = new DownloadableContentManager;
+    return *BSDLCSystemUtility_m_pInstance;
 }
 
 // Returns the singleton instance, allocating a new one if DAT_011f7178 is null.
@@ -118,7 +118,7 @@ bool FUN_00af2470_class::return_0_1()
     return false;
 }
 
-struct FUN_00af2420_class
+struct BSAwardsSystemUtility // src: XBOX_RETAIL_PDB 0x82825608 (old: FUN_00af2420_class)
 {
     void FUN_00af25b0(void** p);
     bool BSAwardsSystemUtility_Unlock(int aiID);
@@ -129,7 +129,7 @@ struct FUN_00af2420_class
 // pdb: BSAwardsSystemUtility::Unlock | BSAwardsSystemUtility_Xenon.obj | retail, upstream name already matches, high
 // pdb params: aiID
 // pdb locals: data, rv, overlap, userID, ach
-bool FUN_00af2420_class::BSAwardsSystemUtility_Unlock(int aiID)
+bool BSAwardsSystemUtility::BSAwardsSystemUtility_Unlock(int aiID)
 {
     void* q = g_memoryManager.Allocate(4);
     void *p = q ? *(void**)q = (void*)aiID, q : 0;

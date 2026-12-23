@@ -25,7 +25,7 @@ struct FUN_00e39e60_class
 {
     int ComputeIndex(int param);
 };
-struct FUN_00e3f340_Class
+struct hkxEnvironment_View // src: XBOX_RETAIL_PDB 0x82b54198 (old: FUN_00e3f340_Class)
 {
     int __thiscall FindEntryByKey(int arg);
     void* __thiscall hkxEnvironment_getVariableValue(int name);
@@ -36,15 +36,15 @@ struct FUN_00e3f900_class
     int __thiscall ProcessAndReturnValue_00e3f900(int a);
 };
 int __cdecl hkaSplineCompressedAnimation_packMaskAndQuantizationType(int a, int floatQuatization);
-struct S_00df8990_Obj;
-extern void(__cdecl* DAT_0126ec04)(void*, void*, S_00df8990_Obj*);
-void __cdecl Runtime_ProcessEntries_00e2b9b0(void*, void*, S_00df8990_Obj*);
+struct hkpFixedBufferRayHitCollector_View2;
+extern void(__cdecl* g_FixedBufferRayHitCollectorAddRayHitCallbackFunc)(void*, void*, hkpFixedBufferRayHitCollector_View2*);
+void __cdecl Runtime_ProcessEntries_00e2b9b0(void*, void*, hkpFixedBufferRayHitCollector_View2*);
 void __cdecl Runtime_SetDAT0126ec04();
 extern int DAT_010eb3b8[];
 extern int DAT_010eb3d0[];
 int __cdecl hkaSplineCompressedAnimation_handleEndianQuaternion(int type, int dataInOut);
 void __cdecl AlignAndAdvance(char flags, int a, int b, int* p);
-extern int DAT_010eb770;
+extern int hkaMeshBinding_vftable; // src: EXE 0x010eb770 (old: DAT_010eb770)
 struct FUN_00e34800
 {
     int vtbl;
@@ -54,7 +54,7 @@ struct FUN_00e34800
     void __thiscall m(int);
     FUN_00e34800(int x);
 };
-struct CB2FC0Object
+struct hkRotation_View // src: XBOX_RETAIL_PDB 0x82987010 (old: CB2FC0Object)
 {
     void __thiscall hkRotation_set(void*);
 };
@@ -63,11 +63,11 @@ struct FUN_00e3b4d0_Class
     void __thiscall ApplyToBothObjects(void* a, void* b);
 };
 int __cdecl CompareStringsCaseInsensitive(int, int);
-struct FUN_00e3ec30_Class
+struct hkxNode_View // src: XBOX_RETAIL_PDB 0x82b53970 (confidence: medium) (old: FUN_00e3ec30_Class)
 {
-    int __thiscall ProcessEntries_00e3ec30(int arg);
+    int __thiscall findChildByName(int arg);
 };
-struct D481D0RefVariant
+struct hkRefVariant_View // src: XBOX_RETAIL_PDB 0x82a30cd8 (old: D481D0RefVariant)
 {
     void set(void*, const void*);
 };
@@ -77,7 +77,7 @@ struct FUN_00e3f8d0_class
 };
 struct FUN_00e29620_class
 {
-    void __thiscall ProcessEntries_00e29620(int param);
+    void __thiscall InvertMatrix6(int param);
 };
 void __cdecl Runtime_ForwardCall_00e298f0(FUN_00e29620_class* object, int param);
 struct SplitChunk
@@ -1129,13 +1129,13 @@ void __cdecl SwapBytesAndAdvance(int n, unsigned char** pp);
 void __cdecl FillInterpolatedValues(int count, float** array, float first, float last);
 unsigned int __cdecl hkaSplineCompressedAnimation_handleEndianKnots(unsigned char a1, unsigned int* a2);
 void __cdecl hkaSplineCompressedAnimation_handleEndianScalarControlPoints(unsigned char a1, unsigned int n, unsigned int type, unsigned int* dataInOut);
-void __cdecl Object_UpdateFields_00e31740(unsigned char flag, unsigned int a2, unsigned int* out);
+void __cdecl hkaSplineCompressedAnimation_handleEndianScalar(unsigned char flag, unsigned int a2, unsigned int* out);
 int __cdecl hkaSplineCompressedAnimation_handleEndianKnots(int a, int* c);
 void __cdecl AlignAndAdvance(int a, int result, int b, int* c);
-void __cdecl Object_UpdateFields_00e31780(int a, int b, int* c);
+void __cdecl hkaSplineCompressedAnimation_handleEndianRotation(int a, int b, int* c);
 int __cdecl FindKeyInterval(int a, int b, unsigned char key, unsigned char* t);
 unsigned char* StoreBoolFlag(unsigned char* pDest, int value);
-struct FUN_00e33910_item
+struct hkaSplineCompressedAnimation_TrackCompressionParams_View // src: XBOX_RETAIL_PDB 0x82b44e90 (old: FUN_00e33910_item)
 {
     int unk00;
     int unk04;
@@ -1146,18 +1146,18 @@ struct FUN_00e33910_item
     int unk18;
     bool* Test(bool* result);
 };
-class FUN_00e33910_cls
+class hkaSplineCompressedAnimation_PerTrackCompressionParams_View // src: XBOX_RETAIL_PDB 0x82b458f8 (confidence: medium) (old: FUN_00e33910_cls)
 {
   public:
-    FUN_00e33910_item* m_pItems;
+    hkaSplineCompressedAnimation_TrackCompressionParams_View* m_pItems;
     int m_uiItemCount;
     bool* AreAllItemsValid(bool* out);
 };
 extern "C" void _ReadWriteBarrier(void);
-extern int DAT_010eb770;
-struct SubObj_b4888
+extern int hkaMeshBinding_vftable; // src: EXE 0x010eb770 (old: DAT_010eb770)
+struct hkStringPtr_View20 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: SubObj_b4888)
 {
-    SubObj_b4888();
+    hkStringPtr_View20();
 };
 struct Base_b4888
 {
@@ -1169,13 +1169,13 @@ struct Base_b4888
     Base_b4888()
     {
         m_06 = 1;
-        *(int**)this = &DAT_010eb770;
+        *(int**)this = &hkaMeshBinding_vftable;
         m_08 = 0;
     }
 };
-struct FUN_00e347c0 : Base_b4888
+struct hkaMeshBinding_View : Base_b4888 // src: XBOX_RETAIL_PDB 0x82b46b18 (old: FUN_00e347c0)
 {
-    SubObj_b4888 m_0c;
+    hkStringPtr_View20 m_0c;
     unsigned int m_10;
     unsigned int m_14;
     unsigned int m_18;
@@ -1184,7 +1184,7 @@ struct FUN_00e347c0 : Base_b4888
     unsigned int m_24;
     unsigned int m_28;
 
-    FUN_00e347c0();
+    hkaMeshBinding_View();
 };
 struct S_00e34950_Foo
 {
@@ -1198,8 +1198,8 @@ struct S_00e34950_Foo
 
     S_00e34950_Foo* Init();
 };
-extern int DAT_010df9f4;
-class FUN_00e39a80
+extern int hkpVehicleDefaultBrake_vftable; // src: EXE 0x010df9f4 (old: DAT_010df9f4)
+class hkpVehicleDefaultBrake_View2 // src: XBOX_RETAIL_PDB 0x82b4d280 (old: FUN_00e39a80)
 {
   public:
     int m_vptr00;
@@ -1209,7 +1209,7 @@ class FUN_00e39a80
     int m_0c;
     int m_10;
     float m_14;
-    FUN_00e39a80();
+    hkpVehicleDefaultBrake_View2();
 };
 struct S_00e3a270_RefObj
 {
@@ -1220,7 +1220,7 @@ struct S_00e3a270_RefObj
     S_00e3a270_RefObj() : m_sReferenceCount(1)
     {}
 };
-struct FUN_00e3a270 : S_00e3a270_RefObj
+struct hkpTyremarksWheel_View2 : S_00e3a270_RefObj // src: EXE 0x010e00cc (old: FUN_00e3a270)
 {
     int unk08;
     int unk0c;
@@ -1228,7 +1228,7 @@ struct FUN_00e3a270 : S_00e3a270_RefObj
     int m_iElementCount;
     int m_iCapacityState;
 
-    FUN_00e3a270();
+    hkpTyremarksWheel_View2();
     virtual void FUN_vfn0();
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
@@ -1246,12 +1246,12 @@ struct S_00e3ae70_Array
     int iSize;
     unsigned int SimpleArrayStorage;
 };
-struct S_00e3ae70_cls
+struct hkpPoweredChainMapper_View // src: XBOX_RETAIL_PDB 0x82b4e120 (old: S_00e3ae70_cls)
 {
     void CollectSlotValues(unsigned int a1, unsigned int a2, S_00e3ae70_Array* pOut);
     void SetItemValues(unsigned int a1, unsigned int a2, float a3, float a4);
 };
-extern void* DAT_010eb98c;
+extern void* hkpStiffSpringChainData_vftable; // src: EXE 0x010eb98c (old: DAT_010eb98c)
 union ReleaseFlags
 {
     int releaseHandle;
@@ -1284,9 +1284,9 @@ struct S_00e3c5b0_Act
     int unk14;
     virtual void vf1();
 };
-struct S_00e3c5b0_Base : S_00e3c5b0_Obj, S_00e3c5b0_Act
+struct hkpShapeCollection_View5 : S_00e3c5b0_Obj, S_00e3c5b0_Act // src: XBOX_RETAIL_PDB 0x82a05898 (old: S_00e3c5b0_Base)
 {
-    S_00e3c5b0_Base(int type, int flag) throw();
+    hkpShapeCollection_View5(int type, int flag) throw();
 };
 struct S_00e3c5b0_Arr
 {
@@ -1300,14 +1300,14 @@ struct S_00e3c5b0_Arr
         cap = (int)0x80000000;
     }
 };
-struct FUN_00e3c5b0 : S_00e3c5b0_Base
+struct hkpSimpleMeshShape_View : hkpShapeCollection_View5 // src: XBOX_RETAIL_PDB 0x82b50bf8 (old: FUN_00e3c5b0)
 {
     S_00e3c5b0_Arr a;
     S_00e3c5b0_Arr b;
     S_00e3c5b0_Arr c;
     float unk3c;
     unsigned char unk40;
-    FUN_00e3c5b0(float f);
+    hkpSimpleMeshShape_View(float f);
 };
 struct FUN_00e3dfb0_arg
 {
@@ -1315,7 +1315,7 @@ struct FUN_00e3dfb0_arg
     unsigned short m_type;
     unsigned short unk06;
 };
-class FUN_00e3dfb0_cls
+class hkxVertexBuffer_View3 // src: XBOX_DEBUG_PDB 0x837e11a8 (old: FUN_00e3dfb0_cls)
 {
   public:
     int unk00;
@@ -1353,7 +1353,7 @@ struct FUN_00e3ec00_Class
 
     int __thiscall GetTotal();
 };
-struct S_00e3ed00_Foo;
+struct hkMemoryRouter_View;
 struct S_00e3ed00_Result
 {
     int unk00;
@@ -1364,11 +1364,11 @@ struct S_00e3ed00_Result
 };
 struct S_00e3ed00_List
 {
-    S_00e3ed00_Foo** elements;
+    hkMemoryRouter_View** elements;
     int count;
     int capacity;
 };
-struct S_00e3ed00_Foo
+struct hkMemoryRouter_View // src: XBOX_RETAIL_PDB 0x82953860 (old: S_00e3ed00_Foo)
 {
     int unk00;
     int unk04;
@@ -1380,11 +1380,11 @@ struct S_00e3ed00_Foo
     int unk1c;
     int unk20;
     int unk24;
-    S_00e3ed00_Foo** children;
+    hkMemoryRouter_View** children;
     int childCount;
 
     S_00e3ed00_Result* __thiscall hkMemoryRouter_getInstance();
-    int __thiscall AppendToTraversalList(S_00e3ed00_Foo* param1, S_00e3ed00_List* param2);
+    int __thiscall AppendToTraversalList(hkMemoryRouter_View* param1, S_00e3ed00_List* param2);
 };
 void __cdecl ResizeAudioStream(int mem, S_00e3ed00_List* array, int sizeElem);
 hkMemoryRouter& GetMemoryRouter();
@@ -1439,7 +1439,7 @@ template <class T> __forceinline void destructAll(T* t, int n)
 {
     destructAll2(t, n, hkTypeIsClass());
 }
-struct BaseE3EAA0
+struct hkxAttributeHolder_View3 // src: XBOX_RETAIL_PDB 0x82b53718 (old: BaseE3EAA0)
 {
     int unk04;
     int unk08;
@@ -1448,7 +1448,7 @@ struct BaseE3EAA0
     virtual void vf0();
     void Shutdown();
 };
-struct FUN_00e3ed80 : BaseE3EAA0
+struct hkxNode_View2 : hkxAttributeHolder_View3 // src: EXE 0x010e311c (old: FUN_00e3ed80)
 {
     hkStringPtr m_14;
     ReferenceCountedPointer m_18;
@@ -1456,7 +1456,7 @@ struct FUN_00e3ed80 : BaseE3EAA0
     hkArray<hkRefPtrE_blk_00e20000_o2_decl_variant> m_28;
     hkArray<Pair8> m_34;
     hkStringPtr m_40;
-    virtual ~FUN_00e3ed80();
+    virtual ~hkxNode_View2();
 };
 struct E3F0F0Less
 {
@@ -1486,7 +1486,7 @@ struct FUN_00e3f230_Entry
     unsigned int m_flagged;
     unsigned int unk04;
 };
-struct FUN_00e3f230_cls
+struct hkxEnvironment_View2 // src: XBOX_RETAIL_PDB 0x82b54198 (old: FUN_00e3f230_cls)
 {
     int unk00;
     int unk04;
@@ -1563,7 +1563,7 @@ class Base
     int unk0C;
     int GetUnk0C();
 };
-struct FUN_00e31080
+struct hkaSplineCompressedAnimation_TrackCompressionParams // src: XBOX_RETAIL_PDB 0x82b420e0 (old: FUN_00e31080)
 {
     float f0;
     float f4;
@@ -1577,7 +1577,7 @@ struct FUN_00e31080
     unsigned char b19;
     unsigned char b1a;
     unsigned char b1b;
-    FUN_00e31080();
+    hkaSplineCompressedAnimation_TrackCompressionParams();
 };
 bool* IsValidMode(bool* out, unsigned int mode);
 struct E3F290Entry
@@ -1602,7 +1602,7 @@ struct FUN_00e3f370_pair
     FUN_00e3f370_handle first;
     FUN_00e3f370_handle second;
 };
-struct FUN_00e3f370_cls
+struct hkxEnvironment_View3 // src: XBOX_RETAIL_PDB 0x82b54410 (old: FUN_00e3f370_cls)
 {
     int unk00;
     int unk04;

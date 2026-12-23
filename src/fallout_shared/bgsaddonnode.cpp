@@ -34,7 +34,7 @@ public:
     unsigned char cFlags;
     unsigned char layoutPadding3[1];
 };
-extern unsigned int DAT_011c8054;
+extern unsigned int BGSAddonNode_iMasterParticleSystemCount; // src: XBOX_RETAIL_PDB 0x83068604 (confidence: medium) (old: DAT_011c8054)
 TESForm* GetFormByID(unsigned int formID);
 int __cdecl Warning(const char* format, ...);
 #include <malloc.h>
@@ -134,10 +134,10 @@ bool BGSAddonNode::Load(TESFile* apFile)
             apFile->GetChunkData(reinterpret_cast<char*>(this) + 0x58, 4);
             if (reinterpret_cast<TESFileAccessor_bgsaddonnode*>(apFile)->GetChunkData())
                 reinterpret_cast<AddonNodeData*>(reinterpret_cast<char*>(this) + 0x58)->BSEndian_Thunk();
-            if (FUN_00448bf0())
+            if (BGSAddonNode_IsMasterParticleSystem())
             {
-                iMasterParticleSystemIndex = DAT_011c8054;
-                ++DAT_011c8054;
+                iMasterParticleSystemIndex = BGSAddonNode_iMasterParticleSystemCount;
+                ++BGSAddonNode_iMasterParticleSystemCount;
             }
             break;
         }
@@ -176,28 +176,30 @@ const NiFixedString& BGSAddonNodeSoundHandleExtra_Tag()
 }
 
 void _Deallocate(void*);
-struct Proxy_004f8b90
+struct BGSAddonNode_View // src: XBOX_RETAIL_PDB 0x82323500 (old: Proxy_004f8b90)
 {
-    void FUN_004f8bc0();
-    void* FUN_004f8b90(unsigned int);
+    void BGSAddonNode_Destructor();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x004f8b90
+// src: XBOX_RETAIL_PDB 0x82323500
 // pdb: BGSAddonNode::`scalar deleting destructor' | BGSAddonNode.obj | retail, vtable slot, high
-void* Proxy_004f8b90::FUN_004f8b90(unsigned int flags)
+void* BGSAddonNode_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004f8bc0();
+    BGSAddonNode_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 void _delete(void*, unsigned int);
-// Calls FUN_004f9270, deletes this with size 24 when bit 0 of flags is set, and returns this.
+// Calls BGSAddonNodeSoundHandleExtra_Destructor, deletes this with size 24 when bit 0 of flags is set, and returns this.
 // @fnv 0x004f9240
+// src: XBOX_DEBUG_PDB 0x8264d120
 // pdb: BGSAddonNodeSoundHandleExtra::`scalar deleting destructor' | BGSAddonNode.obj | debug, object-file run extension, low
-void* BGSAddonNodeSoundHandleExtra::FUN_004f9240(unsigned int flags)
+void* BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_004f9270();
+    this->BGSAddonNodeSoundHandleExtra_Destructor();
     if (flags & 1)
         _delete(this, 24);
     return this;
@@ -206,9 +208,9 @@ void* BGSAddonNodeSoundHandleExtra::FUN_004f9240(unsigned int flags)
 namespace fnv_004f9360 {
 // Calls FUN_004b9900(1) on DAT_011c8058 if it is non-null, then sets DAT_011c8058 to null.
 // @fnv 0x004f9360
-// src: GUESS 0x004f9360 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x823235c8
 // pdb: BGSAddonNodeSoundHandleExtra::KillSDM | BGSAddonNode.obj | debug, call graph, medium
-void Object_UpdateFields_004f9360()
+void BGSAddonNodeSoundHandleExtra_KillSDM()
 {
     NiFixedString* pName;
     {
@@ -220,36 +222,37 @@ void Object_UpdateFields_004f9360()
 }
 }  // namespace fnv_004f9360
 
-struct FUN_004fc940_cls
+struct BGSPlaceableWater_View21 // src: XBOX_RETAIL_PDB 0x823262b0 (old: FUN_004fc940_cls)
 {
     char _pad[0x4C];
     EffectSetting* fld4C;
-    void* GetCastSoundOrEffect();
+    void* GetWaterType();
 };
 // @fnv 0x004fc940
-void* FUN_004fc940_cls::GetCastSoundOrEffect()
+// src: XBOX_RETAIL_PDB 0x823262b0
+void* BGSPlaceableWater_View21::GetWaterType()
 {
     if (fld4C == 0 || ((TESForm*)this)->IsFormInitialized() == 0 || fld4C->GetCastSound() == 0)
         return fld4C;
     return fld4C->GetCastSound();
 }
 
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void TESForm_AddChunk_4(unsigned int, unsigned int);
 void AppendChunk(unsigned int, void*, unsigned int);
 bool TESForm_QEndianSwapOnSave();
-struct S_0048a520
+struct TESModelTextureSwap_View7 // src: XBOX_RETAIL_PDB 0x822d1968 (old: S_0048a520)
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M();
 };
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void M();
 };
-struct FUN_004f8fe0_shell : public BGSAddonNode
+struct BGSAddonNode_View3 : public BGSAddonNode // src: XBOX_RETAIL_PDB 0x82323160 (old: FUN_004f8fe0_shell)
 {
     void BGSAddonNode_SaveAlt();
 };
@@ -257,38 +260,38 @@ struct FUN_004f8fe0_shell : public BGSAddonNode
 // src: COMMUNITY 0x004f8fe0
 // pdb: BGSAddonNode::Save | BGSAddonNode.obj | retail, vtable slot, high
 // pdb locals: itempint
-void FUN_004f8fe0_shell::BGSAddonNode_SaveAlt()
+void BGSAddonNode_View3::BGSAddonNode_SaveAlt()
 {
-    reinterpret_cast<::FUN_004855a0*>(this)->M();
-    reinterpret_cast<S_0048a520*>(reinterpret_cast<char*>(this) + 0x30)
+    reinterpret_cast<::TESForm_View70*>(this)->M();
+    reinterpret_cast<TESModelTextureSwap_View7*>(reinterpret_cast<char*>(this) + 0x30)
         ->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    TESForm_AddChunk_00485910(0x41544144, iIndex);
+    TESForm_AddChunk_4(0x41544144, iIndex);
     if (pSound)
     {
         unsigned int itempint = pSound->TESForm::GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e53, itempint);
+        TESForm_AddChunk_4(0x4d414e53, itempint);
     }
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<AddonNodeData*>(reinterpret_cast<char*>(this) + 0x58)->BSEndian_Thunk();
     AppendChunk(0x4d414e44, reinterpret_cast<char*>(this) + 0x58, 4);
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<AddonNodeData*>(reinterpret_cast<char*>(this) + 0x58)->BSEndian_Thunk();
-    reinterpret_cast<::FUN_00485680*>(this)->M();
+    reinterpret_cast<::TESForm_View71*>(this)->M();
 }
 
-extern "C" NiRTTI g_011c806c;
+extern "C" NiRTTI BGSAddonNodeSoundHandleExtra_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83068648 (old: g_011c806c)
 
 // @fnv 0x004f9220
 const NiRTTI* BGSAddonNodeSoundHandleExtra::GetRTTI() const
 {
-    return &g_011c806c;
+    return &BGSAddonNodeSoundHandleExtra_ms_RTTI;
 }
 
 struct FUN_005e78f0_t
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-struct FUN_004f90a0_shell : BGSAddonNode
+struct BGSAddonNode_View4 : BGSAddonNode // src: XBOX_RETAIL_PDB 0x82323228 (old: FUN_004f90a0_shell)
 {
     void CopyFromAddonNode(TESForm* apCopy);
 };
@@ -296,7 +299,7 @@ struct FUN_004f90a0_shell : BGSAddonNode
 // pdb: BGSAddonNode::Copy | BGSAddonNode.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_004f90a0_shell::CopyFromAddonNode(TESForm* apCopy)
+void BGSAddonNode_View4::CopyFromAddonNode(TESForm* apCopy)
 {
     BGSAddonNode* pcopy = dynamic_cast<BGSAddonNode*>(apCopy);
     if (!pcopy)
@@ -312,7 +315,7 @@ struct FUN_005e79a0_t
     bool TESForm_CompareAllComponents(TESForm*);
 };
 
-struct FUN_004f9110_shell : BGSAddonNode
+struct BGSAddonNode_View5 : BGSAddonNode // src: XBOX_RETAIL_PDB 0x823232c0 (old: FUN_004f9110_shell)
 {
     bool BGSAddonNode_Compare(TESForm* apCompare);
 };
@@ -322,7 +325,7 @@ struct FUN_004f9110_shell : BGSAddonNode
 // pdb: BGSAddonNode::Compare | BGSAddonNode.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool FUN_004f9110_shell::BGSAddonNode_Compare(TESForm* apCompare)
+bool BGSAddonNode_View5::BGSAddonNode_Compare(TESForm* apCompare)
 {
     BGSAddonNode* pcomp;
 
@@ -358,16 +361,17 @@ BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra()
 
 extern TESDataHandler* g_dataHandler;
 
-class FUN_004f8bc0 : public TESBoundObject, public TESModelTextureSwap
+class BGSAddonNode_View2 : public TESBoundObject, public TESModelTextureSwap // src: XBOX_RETAIL_PDB 0x82322d48 (old: FUN_004f8bc0)
 {
   public:
-    virtual ~FUN_004f8bc0();
+    virtual ~BGSAddonNode_View2();
 };
 
 // Destructor that, when g_dataHandler is set, passes this object to TESDataHandler::RemoveAddonNode as a BGSAddonNode.
 // @fnv 0x004f8bc0
+// src: XBOX_RETAIL_PDB 0x82322d48
 // pdb: BGSAddonNode::~BGSAddonNode | BGSAddonNode.obj | debug, object-file gap fill, medium
-FUN_004f8bc0::~FUN_004f8bc0()
+BGSAddonNode_View2::~BGSAddonNode_View2()
 {
     if (g_dataHandler)
     {

@@ -68,16 +68,16 @@ struct MorphController
     virtual void MorphFunc() = 0;
 };
 extern int(__stdcall* DAT_00fdf1c4)(void*);
-extern int DAT_01069674;
+extern int NiTask_vftable; // src: EXE 0x01069674 (old: DAT_01069674)
 extern int(__stdcall* DAT_00fdf1c0)(void*);
-extern "C" void __cdecl FUN_00aa1460(void* apMemory, unsigned int aiSize);
+extern "C" void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int aiSize);
 extern "C" void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* apMemory, unsigned int aiSize);
-class A56DF0Heap
+class MemoryManager_View8 // src: XBOX_RETAIL_PDB 0x82219368 (old: A56DF0Heap)
 {
   public:
     void Deallocate(void* apMem);
 };
-extern A56DF0Heap g_kA56DF0Heap;
+extern MemoryManager_View8 g_kA56DF0Heap;
 void operator delete(void* pvMem)
 {
     g_kA56DF0Heap.Deallocate(pvMem);

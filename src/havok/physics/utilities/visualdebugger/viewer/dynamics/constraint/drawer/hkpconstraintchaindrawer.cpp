@@ -70,24 +70,24 @@ public:
     LocalVec Cross(const LocalVec& v) const;
     LocalVec ApplyScaled(float scale);
     LocalVec ApplyScaled(float scale) const;
-    void ProcessState_00acf580(unsigned n, Tok value);
+    void std_vector_resize_16(unsigned n, Tok value);
     LocalVec GetNegatedVector();
     LocalVec GetNegatedVector() const;
-    LocalVec FUN_0053d1a0(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v) const;
-    LocalVec FUN_00439e90(const LocalVec& v);
-    LocalVec FUN_00439e90(const LocalVec& v) const;
+    LocalVec NiPoint3_UnitCross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v) const;
+    LocalVec NiPoint3_OperatorAdd(const LocalVec& v);
+    LocalVec NiPoint3_OperatorAdd(const LocalVec& v) const;
     LocalVec SubtractIntoVector(const LocalVec& v);
     LocalVec SubtractIntoVector(const LocalVec& v) const;
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     void FUN_006815c0();
     void ScaleComponents(float scale);
     LocalVec& ComputeValue_0063c8a0(const LocalVec& v);
-    float FUN_004a7290();
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
     void SetQuaternionComponentsFromVector(const float* values);
     void FUN_00a38560();
     void NiQuaternion_ToRotation(void* value);
@@ -137,26 +137,26 @@ public:
     void normalize();
     void negate(const LocalVec& v);
 
-    void setTransformedPos_00c7f640(const void* matrix, const hkVector4& point);
-    void setTransformedPos_00c7f640(Mat4* matrix, void* point);
-    void setTransformedPos_00c7f640(const void* matrix, const LocalVec* point);
-    void setTransformedPos_00c7f640(const void* matrix, const void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const hkVector4& point);
+    void hkVector4_setTransformedPos(Mat4* matrix, void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const LocalVec* point);
+    void hkVector4_setTransformedPos(const void* matrix, const void* point);
     void hkVector4_setRotatedDir(Mat3* matrix, void* point);
     void hkVector4_setRotatedDir(const void* matrix, const LocalVec* point);
-    void Normalize_00b12790();
-    void Diff_00b13040(LocalVec* out, const LocalVec* v);
+    void CVec3_Normalize();
+    void CVec3_OperatorSubtract(LocalVec* out, const LocalVec* v);
     LocalVec* ScaleSwizzled(LocalVec* out, float factor);
     void AddVector(LocalVec* out, const LocalVec* v);
     float Dot(const LocalVec& v);
-    LocalVec* FUN_004a3c90(const LocalVec* v);
-    LocalVec* FUN_0062b0a0(LocalVec* out, LocalVec* v);
+    LocalVec* hkVector4_Constructor(const LocalVec* v);
+    LocalVec* hkVector4_dot3(LocalVec* out, LocalVec* v);
     LocalVec* hkVector4_lengthInverse3(LocalVec* target);
 
-    void FUN_00cf7690(Elem* value);
-    void UpdateState_00b1e970();
+    void hkpWorldOperationQueue_queueOperation(Elem* value);
+    void std_vector__Tidy_13();
     Iter begin();
     Iter end();
-    CIter UpdateState_00b33030(CIter first, CIter last);
+    CIter std_vector_erase_25(CIter first, CIter last);
     void m_vStrips_clear();
     unsigned int size() const;
     unsigned int capacity() const;
@@ -165,9 +165,9 @@ public:
     bool InitBuffer(unsigned int count);
     Elem* _Ucopy(Elem* first, Elem* last, Elem* out);
     LocalVec& CTreeEngine_SetLeafTextures(const LocalVec& v);
-    CMutIter ProcessAndReturnValue_00aceb80(CMutIter first, CMutIter last);
-    void ProcessState_00acac40();
-    LocalVec& ReleaseStorage_00ad61e0(const LocalVec& v);
+    CMutIter std_vector_erase_14(CMutIter first, CMutIter last);
+    void std_vector_clear_5();
+    LocalVec& std_vector_OperatorAssign_2(const LocalVec& v);
 };
 #include "../../../../../../../../../include/hkRotation.h"
 #include "../../../../../../../../../include/hkTransform.h"
@@ -400,8 +400,8 @@ void Obj::FireChainConstraints(ChainInstance* apChain, Listener* apListener, int
             pivotA = ((PoweredInfo*)data->m_pConstraintInfo)[iPair].m_kPivotInA;
             break;
         }
-        m50.setTransformedPos_00c7f640(&transformB, pivotB);
-        m40.setTransformedPos_00c7f640(&transformA, pivotA);
+        m50.hkVector4_setTransformedPos(&transformB, pivotB);
+        m40.hkVector4_setTransformedPos(&transformA, pivotA);
         hkpConstraintDrawer_drawPivots(aiArg1, aiArg2);
         hkpConstraintDrawer_drawBodyFrames(aiArg1, aiArg2);
         apListener->Fire(&m40, &m50, 0xffff0000, aiArg1, aiArg2);

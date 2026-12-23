@@ -27,7 +27,7 @@ public:
 
     ExtraActivateRef();
     ActivateEntry334* Find(TESObjectREFR* reference);
-    bool Compare_00433a20(BSExtraData* pOther);
+    bool ExtraActivateRef_Compare(BSExtraData* pOther);
     void Copy(BSExtraDataEx* apSource);
 
     ReferenceList references;

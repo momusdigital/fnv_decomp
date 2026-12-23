@@ -14,5 +14,5 @@ public:
     void SetValue(unsigned int key, unsigned int x, unsigned int y);
     bool Lookup(unsigned int key, CombatPair* val);
     ObjectName* FUN_00413f40();
-    void SaveGame_009856e0(CombatWriter*, SavedCombatState*);
+    void CombatTarget_SaveGame(CombatWriter*, SavedCombatState*);
 };

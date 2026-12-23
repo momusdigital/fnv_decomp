@@ -105,10 +105,10 @@ public:
     void ForEachAllocatedBlock(BlockCallback callback, void* param);
     PageRange getIterator();
     void* _allocLarge(unsigned int nb);
-    void* alloc_00dd84c0(unsigned int bytes);
+    void* hkLargeBlockAllocator_alloc(unsigned int bytes);
     void* criticalAlloc(unsigned int size);
     void criticalFree(void* block, unsigned int size);
-    hkLargeBlockAllocator* EvaluateValue_00dd8df0(int arg);
+    hkLargeBlockAllocator* ScalarDeletingDestructor(int arg);
 
     // Havok 7.1 hkLargeBlockAllocator.h: m_limitedListener 0x04, m_treemap 0x08,
     // m_leastAddr 0x0C, m_top 0x10, m_topsize 0x14, m_treebins[32] 0x18,

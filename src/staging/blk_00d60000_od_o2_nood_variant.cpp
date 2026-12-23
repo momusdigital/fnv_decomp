@@ -7,7 +7,7 @@
 
 namespace sd6ae50 {
 
-extern "C" const char DAT_010cc040[];
+extern "C" const char hkpConstraintInstance_vftable[]; // src: EXE 0x010cc040 (old: DAT_010cc040)
 
 struct FinishLoadedObjectFlag
 {
@@ -42,7 +42,7 @@ struct __declspec(align(16)) LoadedObject
     LoadedMember m_kMember;
 
     LoadedObject(FinishLoadedObjectFlag kFlag)
-        : m_pVtbl(DAT_010cc040), m_uiLogicalSize(0), m_usCapacity(0), m_usFlags(0x8000), m_kMember(kFlag)
+        : m_pVtbl(hkpConstraintInstance_vftable), m_uiLogicalSize(0), m_usCapacity(0), m_usFlags(0x8000), m_kMember(kFlag)
     {}
 };
 
@@ -332,8 +332,8 @@ extern "C" void __cdecl hk1dLinearBilateralConstraintBuildJacobian(D6Vec3* info,
 extern "C" Vec4* __cdecl D6GetArray(void);
 
 // @fnv 0x00d6c030
-// src: GUESS 0x00d6c030 (confidence: low)
-static void Runtime_UpdateState_00d6c030(D6Owner* a, Vec4* b, D6Idx* c, void* d, void* e)
+// src: XBOX_RETAIL_PDB 0x82a5e368
+static void buildJacobianFromLinAtom(D6Owner* a, Vec4* b, D6Idx* c, void* d, void* e)
 {
     D6Vec3 s;
     *(__m128*)&s.ax = *(__m128*)&a->f30;
@@ -349,5 +349,5 @@ volatile void* g_d6E;
 
 extern "C" void d6c030_dummy_caller(void)
 {
-    Runtime_UpdateState_00d6c030((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
+    buildJacobianFromLinAtom((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
 }

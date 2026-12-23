@@ -202,10 +202,10 @@ bool BGSMessage::IsFlagSet()
 
 // If apItem is non-null, appends it to the button list.
 // @fnv 0x005911d0
-// src: COMMUNITY 0x005911d0
+// src: XBOX_DEBUG_PDB 0x82732ad8 (was COMMUNITY)
 // pdb: BGSMessage::AddButton | BGSMessage.obj | debug, call graph, high
 // pdb params: apItem
-void BGSMessage::AddButton_005911d0(PerkButtonEntry* apItem)
+void BGSMessage::BGSMessage_AddButton(PerkButtonEntry* apItem)
 {
     if (apItem != 0)
     {
@@ -290,7 +290,7 @@ struct List0bc0
     Button0bc0*& FUN_006815c0();
     List0bc0* FUN_00726070();
 };
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_4(unsigned int, unsigned int);
 int __cdecl BSstrlen(const char*);
 void __cdecl TESForm_AddChunkArray(unsigned int, const char*, unsigned int);
 // @fnv 0x00590bc0
@@ -299,13 +299,13 @@ void __cdecl TESForm_AddChunkArray(unsigned int, const char*, unsigned int);
 void BGSMessage::WriteToStream()
 {
     BeginFormRecord();
-    TESDescription::Save_00482cb0();
-    TESFullName::Save_00487010();
-    unsigned int id = GetIcon() ? GetIcon()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() : 0;
-    TESForm_AddChunk_00485910(0x4d414e49, id);
-    TESForm_AddChunk_00485910(0x4d414e44, iFlags);
+    TESDescription::TESDescription_Save();
+    TESFullName::TESFullName_Save();
+    unsigned int id = GetIcon() ? GetIcon()->TESForm_GetFormID() : 0;
+    TESForm_AddChunk_4(0x4d414e49, id);
+    TESForm_AddChunk_4(0x4d414e44, iFlags);
     if (!GetIsMessageBox())
-        TESForm_AddChunk_00485910(0x4d414e54, iDisplayTime);
+        TESForm_AddChunk_4(0x4d414e54, iDisplayTime);
     List0bc0* node = reinterpret_cast<List0bc0*>(GetButtonList());
     while (node && !node->FUN_008256d0())
     {
@@ -314,7 +314,7 @@ void BGSMessage::WriteToStream()
         if (button->text.Modelloader_GetReferencedThis())
             TESForm_AddChunkArray(0x54585449, button->text.Modelloader_GetReferencedThis(), BSstrlen(button->text.Modelloader_GetReferencedThis()) + 1);
         else
-            TESForm_AddChunk_00485910(0x54585449, 0);
+            TESForm_AddChunk_4(0x54585449, 0);
         button->conditions.Save();
     }
     FinishFormRecord();
@@ -322,13 +322,13 @@ void BGSMessage::WriteToStream()
 
 struct ButtonConditionView
 {
-    bool FUN_00680b70(ButtonConditionView*);
+    bool TESCondition_Compare(ButtonConditionView*);
 };
 struct ButtonView
 {
     int text00, text04;
     ButtonConditionView conditions;
-    bool FUN_00501c30(ButtonView*);
+    bool BSStringT_OperatorNotEquals(ButtonView*);
 };
 struct ButtonListView
 {
@@ -362,9 +362,9 @@ bool BGSMessage::IsNotEqual(TESForm* apCompare)
     {
         ButtonView* rhs = *other->FUN_006815c0();
         ButtonView* lhs = *left->FUN_006815c0();
-        if (lhs->FUN_00501c30(rhs))
+        if (lhs->BSStringT_OperatorNotEquals(rhs))
             return true;
-        if (lhs->conditions.FUN_00680b70(&rhs->conditions))
+        if (lhs->conditions.TESCondition_Compare(&rhs->conditions))
             return true;
         other = other->FUN_00726070();
         left = left->FUN_00726070();

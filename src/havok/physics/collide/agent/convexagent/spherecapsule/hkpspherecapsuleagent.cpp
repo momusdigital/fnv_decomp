@@ -22,18 +22,18 @@ struct S_00d3ef70_AgentFuncs {
     bool m_bIsPredictive;
 };
 
-struct S_00d3ef70_Dispatcher {
+struct hkpCollisionDispatcher_View24 { // src: XBOX_RETAIL_PDB 0x829d7580 (old: S_00d3ef70_Dispatcher)
     void registerCollisionAgent(S_00d3ef70_AgentFuncs& f, int typeA, int typeB);
 };
 
 S_00d3ef70_Agent* hkpSphereCapsuleAgent_createCapsuleSphereAgent(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, void*);
 void hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_staticGetPenetrations(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
 void hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_staticGetClosestPoints(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-void Object_UpdateFields_00d3ac80(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&, S_00d3ef70_Collector*);
+void hkpSymmetricAgentLinearCast_staticLinearCast_6(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&, S_00d3ef70_Collector*);
 S_00d3ef70_Agent* hkMemoryRouter_getInstance_AllocateAndInitializeObject16(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, void*);
 void hkpSphereCapsuleAgent_staticGetPenetrations(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
 void staticGetClosestPoints(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-void Object_ProcessEntries_00daf8e0(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&, S_00d3ef70_Collector*);
+void hkpIterativeLinearCastAgent_staticLinearCast(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&, S_00d3ef70_Collector*);
 
 // Registers two collision agent function tables with the dispatcher for the type pairs (5,1) and (1,5).
 // @fnv 0x00d3ef70
@@ -41,14 +41,14 @@ void Object_ProcessEntries_00daf8e0(const S_00d3ef70_CdBody&, const S_00d3ef70_C
 // pdb: hkpSphereCapsuleAgent::registerAgent | hkpSphereCapsuleAgent.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: af
-void hkpSphereCapsuleAgent_registerAgent(S_00d3ef70_Dispatcher* dispatcher)
+void hkpSphereCapsuleAgent_registerAgent(hkpCollisionDispatcher_View24* dispatcher)
 {
     {
         S_00d3ef70_AgentFuncs agentFuncs;
         agentFuncs.m_pCreateFunc = hkpSphereCapsuleAgent_createCapsuleSphereAgent;
         agentFuncs.m_pQueryPenetrationsFunc = hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_staticGetPenetrations;
         agentFuncs.m_getClosestPointsFunc = hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_staticGetClosestPoints;
-        agentFuncs.m_pLinearCastFunc = Object_UpdateFields_00d3ac80;
+        agentFuncs.m_pLinearCastFunc = hkpSymmetricAgentLinearCast_staticLinearCast_6;
         agentFuncs.m_bIsFlipped = true;
         agentFuncs.m_bIsPredictive = false;
         dispatcher->registerCollisionAgent(agentFuncs, 5, 1);
@@ -58,7 +58,7 @@ void hkpSphereCapsuleAgent_registerAgent(S_00d3ef70_Dispatcher* dispatcher)
         agentFuncs.m_pCreateFunc = hkMemoryRouter_getInstance_AllocateAndInitializeObject16;
         agentFuncs.m_pQueryPenetrationsFunc = hkpSphereCapsuleAgent_staticGetPenetrations;
         agentFuncs.m_getClosestPointsFunc = staticGetClosestPoints;
-        agentFuncs.m_pLinearCastFunc = Object_ProcessEntries_00daf8e0;
+        agentFuncs.m_pLinearCastFunc = hkpIterativeLinearCastAgent_staticLinearCast;
         agentFuncs.m_bIsFlipped = false;
         agentFuncs.m_bIsPredictive = false;
         dispatcher->registerCollisionAgent(agentFuncs, 1, 5);
@@ -82,7 +82,7 @@ inline void InnerCls::v3() {}
 inline void InnerCls::v4() {}
 inline void InnerCls::v5(unsigned short a, int b) { a; b; }
 
-class FUN_00d3e2b0_cls {
+class hkpSphereCapsuleAgent_View { // src: XBOX_RETAIL_PDB 0x82a264a0 (old: FUN_00d3e2b0_cls)
 public:
     virtual void v0(int a);
     int m_i04;
@@ -94,10 +94,10 @@ public:
 // @fnv 0x00d3e2b0
 // pdb: hkpSphereCapsuleAgent::cleanup | hkpSphereCapsuleAgent.obj | retail, upstream name already matches, high
 // pdb params: constraintOwner
-inline void FUN_00d3e2b0_cls::v0(int aiValue) { aiValue; }
+inline void hkpSphereCapsuleAgent_View::v0(int aiValue) { aiValue; }
 
 // src: HAVOK_SRC 0x00d3e2b0
-void FUN_00d3e2b0_cls::hkpSphereCapsuleAgent_cleanup(int constraintOwner)
+void hkpSphereCapsuleAgent_View::hkpSphereCapsuleAgent_cleanup(int constraintOwner)
 {
     if (m_w0c != 0xffff) {
         m_pInner->v5(m_w0c, constraintOwner);
@@ -146,7 +146,7 @@ void __stdcall hkpSphereCapsuleAgent_getPenetrations(int a, int b, int c, int d)
     hkpSphereCapsuleAgent_staticGetPenetrations(a, b, c, d);
 }
 
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 
 struct FUN_00d3f040_tmp {
     const char* str;
@@ -156,7 +156,7 @@ struct FUN_00d3f040_tmp {
 
 void __cdecl hkpSphereCapsuleAgent_staticGetPenetrations(unsigned int a, unsigned int b, unsigned int c, FUN_00d3f040_tmp* p);
 
-// Builds a FUN_00d3f040_tmp with value a3, flag 0 and str pointing at DAT_010ce81c, then calls FUN_00d3e330(a1, a0, a2, &t).
+// Builds a FUN_00d3f040_tmp with value a3, flag 0 and str pointing at hkpSymmetricAgentFlipBodyCollector_vftable, then calls FUN_00d3e330(a1, a0, a2, &t).
 // @fnv 0x00d3f040
 // src: XBOX_RETAIL_PDB 0x00d3f040
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent>::staticGetPenetrations | hkpSphereCapsuleAgent.obj | retail, object-file gap fill, high
@@ -167,11 +167,11 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_staticGetPenetrat
     FUN_00d3f040_tmp t;
     t.value = collector;
     t.flag = 0;
-    t.str = &DAT_010ce81c;
+    t.str = &hkpSymmetricAgentFlipBodyCollector_vftable;
     hkpSphereCapsuleAgent_staticGetPenetrations(bodyB, bodyA, input, &t);
 }
 
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 struct AgentDispatchDescriptor {
     const void* dispatchTable;
     unsigned char isFlipped;
@@ -192,7 +192,7 @@ void CollisionDispatcher::hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_getP
     AgentDispatchDescriptor descriptor;
     descriptor.tag = collector;
     descriptor.isFlipped = false;
-    descriptor.dispatchTable = &DAT_010ce81c;
+    descriptor.dispatchTable = &hkpSymmetricAgentFlipBodyCollector_vftable;
     hkpSphereCapsuleAgent_getPenetrations(bodyB, bodyA, input, &descriptor);
 }
 

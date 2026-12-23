@@ -4,22 +4,23 @@
 
 extern int DAT_010b3574;
 extern int DAT_010b3598;
-struct H00b90150
+struct ImageSpaceShader_View7 // src: XBOX_RETAIL_PDB 0x82920200 (confidence: medium) (old: H00b90150)
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
-struct S00b90150
+struct ImageSpaceShaderHDRBlendInShader_View // src: XBOX_DEBUG_PDB 0x831b7318 (confidence: medium) (old: S00b90150)
 {
-    void* FUN_00b90150(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00b90150
+// src: XBOX_DEBUG_PDB 0x831b7318 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBlendInShader::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* S00b90150::FUN_00b90150(unsigned int auiFlags)
+void* ImageSpaceShaderHDRBlendInShader_View::ScalarDeletingDestructor(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010b3598;
     *(void**)((char*)this + 0x6c) = (void*)&DAT_010b3574;
-    ((H00b90150*)this)->FUN_00c03a20();
+    ((ImageSpaceShader_View7*)this)->ImageSpaceShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -27,22 +28,22 @@ void* S00b90150::FUN_00b90150(unsigned int auiFlags)
 
 extern int vftable_ImageSpaceShaderHDRBlendInShaderCinematicAlphamask;
 extern int DAT_010B3934;
-struct Helper00c03a20
+struct ImageSpaceShader_View9 // src: XBOX_RETAIL_PDB 0x82920200 (confidence: medium) (old: Helper00c03a20)
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
-struct StandIn00b904e0
+struct ImageSpaceShaderHDRBlendInShaderCinematicAlphamask_View // src: XBOX_DEBUG_PDB 0x831b7a40 (confidence: medium) (old: StandIn00b904e0)
 {
     void* DestroyImageSpaceShader(unsigned int);
 };
 // @fnv 0x00b904e0
 // pdb: ImageSpaceShaderHDRBlendInShaderCinematicAlphamask::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* StandIn00b904e0::DestroyImageSpaceShader(unsigned int auiFlags)
+void* ImageSpaceShaderHDRBlendInShaderCinematicAlphamask_View::DestroyImageSpaceShader(unsigned int auiFlags)
 {
     *(void**)this = (void*)&vftable_ImageSpaceShaderHDRBlendInShaderCinematicAlphamask;
     *(void**)((char*)this + 0x6c) = (void*)&DAT_010B3934;
-    ((Helper00c03a20*)this)->FUN_00c03a20();
+    ((ImageSpaceShader_View9*)this)->ImageSpaceShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -53,19 +54,20 @@ extern int DAT_010b3c58;
 void __cdecl _delete(void*, unsigned int);
 struct Caller
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
 };
 struct StandIn
 {
-    void* FUN_00b907f0(unsigned int);
+    void* ImageSpaceShaderHDRBrightPassFilter_ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00b907f0
+// src: XBOX_DEBUG_PDB 0x831b8088 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBrightPassFilter::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* StandIn::FUN_00b907f0(unsigned int auiFlags)
+void* StandIn::ImageSpaceShaderHDRBrightPassFilter_ScalarDeletingDestructor(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010b3c58;
     *(void**)((char*)this + 0x6c) = (void*)&vftable_ImageSpaceShaderHDRBrightPassFilter;
-    ((Caller*)this)->FUN_00c03a20();
+    ((Caller*)this)->ImageSpaceShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -74,22 +76,22 @@ void* StandIn::FUN_00b907f0(unsigned int auiFlags)
 extern int vftable_ImageSpaceShaderHDRLightAdapt;
 extern int DAT_010B42A4;
 void _delete(void*, unsigned int);
-struct C00c03a20
+struct ImageSpaceShader_View // src: XBOX_RETAIL_PDB 0x82920200 (confidence: medium) (old: C00c03a20)
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
 };
-struct S00b90e30
+struct ImageSpaceShaderHDRLightAdapt_View // src: XBOX_DEBUG_PDB 0x831b8d28 (confidence: medium) (old: S00b90e30)
 {
     void* DestroyImageSpaceShaderHDRLightAdapt(unsigned int);
 };
-// Sets the vtable and a field, calls FUN_00c03a20, and if flags bit 0 is set frees this with size 0xd0; returns this.
+// Sets the vtable and a field, calls ImageSpaceShader_Destructor, and if flags bit 0 is set frees this with size 0xd0; returns this.
 // @fnv 0x00b90e30
 // pdb: ImageSpaceShaderHDRLightAdapt::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* S00b90e30::DestroyImageSpaceShaderHDRLightAdapt(unsigned int flags)
+void* ImageSpaceShaderHDRLightAdapt_View::DestroyImageSpaceShaderHDRLightAdapt(unsigned int flags)
 {
     *(void**)this = (void*)&vftable_ImageSpaceShaderHDRLightAdapt;
     *(void**)((char*)this + 0x6c) = (void*)&DAT_010B42A4;
-    ((C00c03a20*)this)->FUN_00c03a20();
+    ((ImageSpaceShader_View*)this)->ImageSpaceShader_Destructor();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -98,18 +100,18 @@ void* S00b90e30::DestroyImageSpaceShaderHDRLightAdapt(unsigned int flags)
 extern void* vftable_ImageSpaceShaderHDRDownSample16;
 extern void* DAT_010B3DF4;
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00b90980_shell
+struct ImageSpaceShaderHDRDownSample16 // src: XBOX_DEBUG_PDB 0x831b83b0 (confidence: medium) (old: FUN_00b90980_shell)
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     void* DestroyImageSpaceShaderHDRDownSample16(unsigned int);
 };
 // @fnv 0x00b90980
 // pdb: ImageSpaceShaderHDRDownSample16::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* FUN_00b90980_shell::DestroyImageSpaceShaderHDRDownSample16(unsigned int auiFlags)
+void* ImageSpaceShaderHDRDownSample16::DestroyImageSpaceShaderHDRDownSample16(unsigned int auiFlags)
 {
     *(void**)this = &vftable_ImageSpaceShaderHDRDownSample16;
     *(void**)((char*)this + 0x6c) = &DAT_010B3DF4;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -120,38 +122,39 @@ extern int DAT_010B4914;
 void __cdecl _delete(void*, unsigned int);
 struct Unk914
 {
-    void FUN_00c03a20();
-    void* FUN_00b914a0(unsigned int);
+    void ImageSpaceShader_Destructor();
+    void* ImageSpaceShaderHDRDownSample16LightAdapt_ScalarDeletingDestructor(unsigned int);
 };
-// Sets the vtable and a member pointer, calls FUN_00c03a20, and if flags bit 0 is set deletes this with size 0xd0, returning this.
+// Sets the vtable and a member pointer, calls ImageSpaceShader_Destructor, and if flags bit 0 is set deletes this with size 0xd0, returning this.
 // @fnv 0x00b914a0
+// src: XBOX_DEBUG_PDB 0x831b9a58 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample16LightAdapt::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* Unk914::FUN_00b914a0(unsigned int flags)
+void* Unk914::ImageSpaceShaderHDRDownSample16LightAdapt_ScalarDeletingDestructor(unsigned int flags)
 {
     *(void**)this = &vftable_ImageSpaceShaderHDRDownSample16LightAdapt;
     *(void**)((char*)this + 0x6c) = &DAT_010B4914;
-    this->FUN_00c03a20();
+    this->ImageSpaceShader_Destructor();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
-void __cdecl FUN_00c03a20(void);
+void __cdecl ImageSpaceShader_Destructor(void);
 extern int vftable_ImageSpaceShaderHDRDownSample9;
 extern int vftable_ImageSpaceShaderHDRDownSample9_2;
 
-struct FUN_00b90b10_shell
+struct ImageSpaceShaderHDRDownSample9_View // src: XBOX_DEBUG_PDB 0x831b86d8 (confidence: medium) (old: FUN_00b90b10_shell)
 {
     void* DestroyImageSpaceShaderHDRDownSample9(unsigned int flags);
 };
 
 // @fnv 0x00b90b10
 // pdb: ImageSpaceShaderHDRDownSample9::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* FUN_00b90b10_shell::DestroyImageSpaceShaderHDRDownSample9(unsigned int flags)
+void* ImageSpaceShaderHDRDownSample9_View::DestroyImageSpaceShaderHDRDownSample9(unsigned int flags)
 {
     *(int*)this = (int)&vftable_ImageSpaceShaderHDRDownSample9;
     *(int*)((char*)this + 0x6c) = (int)&vftable_ImageSpaceShaderHDRDownSample9_2;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -161,16 +164,17 @@ extern int DAT_010b37a8;
 extern int DAT_010b3788;
 struct Candidate : ImageSpaceShaderHDRVariantFour
 {
-    void* FUN_00b902f0(unsigned int flags);
+    void* ImageSpaceShaderHDRBlendInShaderCinematic_ScalarDeletingDestructor(unsigned int flags);
 };
-// Sets two vtable pointers, calls FUN_00c03a20, and if flags bit 0 is set frees this with size 0xd0; returns this.
+// Sets two vtable pointers, calls ImageSpaceShader_Destructor, and if flags bit 0 is set frees this with size 0xd0; returns this.
 // @fnv 0x00b902f0
+// src: XBOX_DEBUG_PDB 0x831b76a8 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBlendInShaderCinematic::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* Candidate::FUN_00b902f0(unsigned int flags)
+void* Candidate::ImageSpaceShaderHDRBlendInShaderCinematic_ScalarDeletingDestructor(unsigned int flags)
 {
     *reinterpret_cast<void**>(this) = &DAT_010b37a8;
     *reinterpret_cast<void**>(static_cast<ImageSpaceShaderHDRSecondary*>(this)) = &DAT_010b3788;
-    reinterpret_cast<H00b90150*>(this)->FUN_00c03a20();
+    reinterpret_cast<ImageSpaceShader_View7*>(this)->ImageSpaceShader_Destructor();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -178,7 +182,7 @@ void* Candidate::FUN_00b902f0(unsigned int flags)
 
 extern int DAT_010b3af0;
 extern int DAT_010b3ad0;
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 struct Target
 {
     void* table;
@@ -209,25 +213,26 @@ struct Target
     unsigned int unk64;
     unsigned int unk68;
     void* secondary;
-    void FUN_00c03a20();
-    Target* FUN_00b90670(unsigned int flags);
+    void ImageSpaceShader_Destructor();
+    Target* ImageSpaceShaderHDRBlur_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00b90670
+// src: XBOX_DEBUG_PDB 0x831b7d68
 // pdb: ImageSpaceShaderHDRBlur::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-Target* Target::FUN_00b90670(unsigned int flags)
+Target* Target::ImageSpaceShaderHDRBlur_ScalarDeletingDestructor(unsigned int flags)
 {
     table = &DAT_010b3af0;
     secondary = &DAT_010b3ad0;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
-        FUN_00aa1460(this, 0xd0);
+        NiMemObject_OperatorDelete(this, 0xd0);
     return this;
 }
 
 extern int DAT_010b47a0;
 extern int DAT_010b477c;
 
-struct FUN_00b91300_cls
+struct ImageSpaceShaderHDRDownSample4LumClamp // src: XBOX_DEBUG_PDB 0x831b9700 (confidence: medium) (old: FUN_00b91300_cls)
 {
     void* table;
     unsigned int unk04;
@@ -258,20 +263,21 @@ struct FUN_00b91300_cls
     unsigned int unk68;
     void* secondary;
 
-    void FUN_00c03a20();
-    FUN_00b91300_cls* FUN_00b91300(unsigned int flags);
+    void ImageSpaceShader_Destructor();
+    ImageSpaceShaderHDRDownSample4LumClamp* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00b91300
+// src: XBOX_DEBUG_PDB 0x831b9700 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample4LumClamp::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b91300_cls* FUN_00b91300_cls::FUN_00b91300(unsigned int flags)
+ImageSpaceShaderHDRDownSample4LumClamp* ImageSpaceShaderHDRDownSample4LumClamp::ScalarDeletingDestructor(unsigned int flags)
 {
     table = reinterpret_cast<void*>(&DAT_010b47a0);
     secondary = reinterpret_cast<void*>(&DAT_010b477c);
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (flags & 1)
     {
-        FUN_00aa1460(this, 0xd0);
+        NiMemObject_OperatorDelete(this, 0xd0);
     }
     return this;
 }
@@ -562,11 +568,11 @@ struct FUN_00b90ca0_BaseB
 {
     virtual void unk00();
 };
-struct FUN_00b90ca0_Base : FUN_00b90ca0_BaseA, FUN_00b90ca0_BaseB
+struct ImageSpaceShader_View3 : FUN_00b90ca0_BaseA, FUN_00b90ca0_BaseB // src: XBOX_RETAIL_PDB 0x82920200 (confidence: medium) (old: FUN_00b90ca0_Base)
 {
-    ~FUN_00b90ca0_Base();
+    ~ImageSpaceShader_View3();
 };
-struct FUN_00b90ca0 : FUN_00b90ca0_Base
+struct ImageSpaceShaderHDRDownSample4_View : ImageSpaceShader_View3 // src: XBOX_DEBUG_PDB 0x831b8a00 (confidence: medium) (old: FUN_00b90ca0)
 {
     int unk70;
     int unk74;
@@ -592,12 +598,13 @@ struct FUN_00b90ca0 : FUN_00b90ca0_Base
     int unkc4;
     int unkc8;
     int unkcc;
-    virtual ~FUN_00b90ca0();
+    virtual ~ImageSpaceShaderHDRDownSample4_View();
 };
 
 // @fnv 0x00b90ca0
+// src: XBOX_DEBUG_PDB 0x831b8a00 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample4::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b90ca0::~FUN_00b90ca0()
+ImageSpaceShaderHDRDownSample4_View::~ImageSpaceShaderHDRDownSample4_View()
 {}
 
 // Adjustor thunk: this-adjusting thunk that converts a secondary-base pointer
@@ -733,11 +740,11 @@ struct FUN_00b90fc0_BaseB
 {
     virtual void unk00();
 };
-struct FUN_00b90fc0_Base : FUN_00b90fc0_BaseA, FUN_00b90fc0_BaseB
+struct ImageSpaceShader_View4 : FUN_00b90fc0_BaseA, FUN_00b90fc0_BaseB // src: XBOX_RETAIL_PDB 0x82920200 (confidence: medium) (old: FUN_00b90fc0_Base)
 {
-    ~FUN_00b90fc0_Base();
+    ~ImageSpaceShader_View4();
 };
-struct FUN_00b90fc0 : FUN_00b90fc0_Base
+struct ImageSpaceShaderHDRLumClamp_View : ImageSpaceShader_View4 // src: XBOX_DEBUG_PDB 0x831b9050 (confidence: medium) (old: FUN_00b90fc0)
 {
     int unk70;
     int unk74;
@@ -763,12 +770,13 @@ struct FUN_00b90fc0 : FUN_00b90fc0_Base
     int unkc4;
     int unkc8;
     int unkcc;
-    virtual ~FUN_00b90fc0();
+    virtual ~ImageSpaceShaderHDRLumClamp_View();
 };
 
 // @fnv 0x00b90fc0
+// src: XBOX_DEBUG_PDB 0x831b9050 (confidence: medium)
 // pdb: ImageSpaceShaderHDRLumClamp::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b90fc0::~FUN_00b90fc0()
+ImageSpaceShaderHDRLumClamp_View::~ImageSpaceShaderHDRLumClamp_View()
 {}
 
 namespace fnv_00b90ff0 {
@@ -823,11 +831,11 @@ Derived::Derived()
 
 extern "C" void __cdecl operator_delete_sized(void* pvMem, unsigned int uiSize);
 
-class B91160Primary
+class ImageSpaceShader // src: XBOX_RETAIL_PDB 0x82920200 (confidence: medium) (old: B91160Primary)
 {
   public:
-    B91160Primary();
-    virtual ~B91160Primary();
+    ImageSpaceShader();
+    virtual ~ImageSpaceShader();
 
     int unk04;
     int unk08;
@@ -863,15 +871,16 @@ class B91160Secondary
     virtual void vfn00();
 };
 
-class FUN_00b91160 : public B91160Primary, public B91160Secondary
+class ImageSpaceShaderHDRDownSample4LightAdapt_View : public ImageSpaceShader, public B91160Secondary // src: XBOX_DEBUG_PDB 0x831b93a8 (confidence: medium) (old: FUN_00b91160)
 {
     // The constructor body is empty.
 // @fnv 0x00b91160
+// src: XBOX_DEBUG_PDB 0x831b93a8 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample4LightAdapt::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
   public:
-    FUN_00b91160()
+    ImageSpaceShaderHDRDownSample4LightAdapt_View()
     {}
-    virtual ~FUN_00b91160()
+    virtual ~ImageSpaceShaderHDRDownSample4LightAdapt_View()
     {}
 
     static void* operator new(unsigned int, void* p)
@@ -913,7 +922,7 @@ class FUN_00b91160 : public B91160Primary, public B91160Secondary
 
 void* B91160Construct(void* pvMem)
 {
-    return new (pvMem) FUN_00b91160;
+    return new (pvMem) ImageSpaceShaderHDRDownSample4LightAdapt_View;
 }
 
 namespace fnv_00b91190 {
@@ -966,7 +975,7 @@ Derived::Derived()
 }  // namespace fnv_00b91190
 
 namespace fnv_00b91330 {
-// Adjustor thunk for FUN_00b91330: sub ecx,0x6c; jmp FUN_00b91300.
+// Adjustor thunk for FUN_00b91330: sub ecx,0x6c; jmp ScalarDeletingDestructor.
 // Primary base = vptr + 26 ints (4 + 26*4 = 0x6c); both bases declare the
 // claimed virtual, the derived class redeclares it and defines only its ctor.
 struct PrimaryBase
@@ -1071,14 +1080,14 @@ struct B906A0Secondary
     virtual void* FUN_00b906a0(unsigned int flags);
 };
 
-struct B906A0Derived : B906A0Primary, B906A0Secondary
+struct ImageSpaceShaderHDRBlur : B906A0Primary, B906A0Secondary // src: XBOX_DEBUG_PDB 0x831b7d68 (old: B906A0Derived)
 {
-    B906A0Derived();
+    ImageSpaceShaderHDRBlur();
 // @fnv 0x00b906a0
     virtual void* FUN_00b906a0(unsigned int flags);
 };
 
-B906A0Derived::B906A0Derived()
+ImageSpaceShaderHDRBlur::ImageSpaceShaderHDRBlur()
 {}
 
-static B906A0Derived g_b906a0;
+static ImageSpaceShaderHDRBlur g_b906a0;

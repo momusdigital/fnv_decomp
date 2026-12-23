@@ -27,7 +27,7 @@ class NiObject
     virtual bool RegisterStreamables(NiStream&);
     virtual const NiRTTI* GetStreamableRTTI();
     NiObject();
-    void FUN_00a5d3d0();
+    void NiRefObject_Destructor();
     void CopyMembersStream(unsigned int, void*);
     NiObject* Clone();
     void ResolveObjectPointer(NiPointer<NiObject>&);
@@ -93,14 +93,14 @@ class MemoryManager
     void Deallocate(void*);
 };
 extern MemoryManager g_memoryManager;
-extern unsigned int DAT_011c16bc;
+extern unsigned int MemoryManager_s_Instance; // src: XBOX_RETAIL_PDB 0x83090f50 (old: DAT_011c16bc)
 extern unsigned int DAT_0126fd98;
 extern unsigned char DAT_00f31ee0, DAT_00f31f10, DAT_00f306c8;
-extern unsigned char DAT_0102023c, DAT_010c5b54, DAT_010c5dc0, DAT_01268160;
-extern unsigned char DAT_011f426c, DAT_011f4270, DAT_011f4274, DAT_011a9448;
+extern unsigned char bhkSerializable_vftable, bhkRefObject_vftable, hkLimitedHingeConstraintCinfo_vftable, bhkRefObject_ms_RTTI; // src: EXE 0x0102023c (old: DAT_0102023c)
+extern unsigned char DAT_011f426c, DAT_011f4270, DAT_011f4274, NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 extern "C" void Call_a5d3a0();
 
-extern "C" void Call_439090();
+extern "C" void OperatorNotEquals();
 extern "C" void Call_4d9ae0();
 
 #endif

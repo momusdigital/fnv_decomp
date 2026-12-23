@@ -38,19 +38,19 @@ void __cdecl Interface_CreateVATSMenu()
 }
 
 Tile* Tile_GetMenuByClass(int);
-class Iface2
+class hkpWorldPostSimulationListener_View // src: EXE 0x010ccf7c (old: Iface2)
 {
   public:
     bool TESTextureList_GetTextureCount();
 };
 void SleepWaitMenu_Close();
 // @fnv 0x007055c0
-// src: GUESS 0x007055c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824e5298
 // pdb: Interface::CloseSleepMenu | Interface.obj | debug, object-file gap fill, medium
 // pdb locals: pmenu, ptile
-void Object_UpdateFields_007055c0()
+void Interface_CloseSleepMenu()
 {
-    if (InterfaceManager_GetSingleton() && ((Iface2*)InterfaceManager_GetSingleton())->TESTextureList_GetTextureCount())
+    if (InterfaceManager_GetSingleton() && ((hkpWorldPostSimulationListener_View*)InterfaceManager_GetSingleton())->TESTextureList_GetTextureCount())
     {
         const Tile* a = Tile_GetMenuByClass(0x3f4);
         SleepWaitMenu* b = a ? dynamic_cast<SleepWaitMenu*>(a->GetMenu()) : 0;

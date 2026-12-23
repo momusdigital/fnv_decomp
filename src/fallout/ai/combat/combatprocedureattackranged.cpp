@@ -11,12 +11,12 @@
 // preserves the original no-argument member-call convention.
 float __fastcall GetTimeoutTimerElapsed(TimeoutTimer* timer);
 
-extern void* DAT_01090ed4;
+extern void* CombatProcedureAttackRanged_vftable; // src: EXE 0x01090ed4 (old: DAT_01090ed4)
 
 // Methods not yet declared by the shared class keep their original ECX/stack ABI.
 Actor* __fastcall GetRangedActor(CombatProcedureAttackRanged* self);
 Actor* __fastcall GetRangedTarget(CombatProcedureAttackRanged* self);
-void __fastcall ResetRangedTask(CombatProcedureAttackRanged* self);
+void __fastcall CombatProcedureAttackRanged_StopFiring(CombatProcedureAttackRanged* self);
 
 
 // The base destructor is empty, but its out-of-line call is part of this unit.
@@ -33,7 +33,7 @@ struct RangedIntArgument { int value; };
 // pdb: CombatProcedureAttackRanged::~CombatProcedureAttackRanged | CombatProcedureAttackRanged.obj | debug, object-file gap fill, medium
 void __fastcall DestroyRangedProcedure(CombatProcedureAttackRanged* self)
 {
-    *(void**)self = &DAT_01090ed4;
+    *(void**)self = &CombatProcedureAttackRanged_vftable;
     DestroyRangedBase(self);
 }
 
@@ -61,10 +61,10 @@ void FUN_009d0a10_shell::SetByteAt142(unsigned char value)
 
 
 // @fnv 0x009d1dc0
-// src: XBOX_PDB 0x009d1dc0
+// src: XBOX_DEBUG_PDB 0x82da95b8 (was XBOX_PDB)
 // pdb: CombatProcedureAttackRanged::Disarmed | CombatProcedureAttackRanged.obj | debug, unique string literal, high
 // pdb params: apOpponent
-void CombatProcedureAttackRanged::Disarmed_009d1dc0(Actor* apOpponent)
+void CombatProcedureAttackRanged::CombatProcedureAttackRanged_Disarmed(Actor* apOpponent)
 {
     CombatProcedure_SetFailed("Disarmed");
 }
@@ -92,7 +92,7 @@ void __fastcall RunRangedProcedure(CombatProcedureAttackRanged* self)
     pattacker = GetRangedActor(self);
     self->RunProcedure();
     ((FUN_009d0a10_shell*)self->pCombatController)->SetByteAt142(0);
-    ResetRangedTask(self);
+    CombatProcedureAttackRanged_StopFiring(self);
     ((FUN_009d09f0_shell*)self->pCombatController)->SetByteAtOffsetC6(-1);
 }
 
@@ -574,7 +574,7 @@ class D1C30Process
 };
 
 
-class D1C30Owner
+class CombatController_View8 // src: XBOX_DEBUG_PDB 0x82d275a0 (old: D1C30Owner)
 {
   public:
     Actor* GetActor();
@@ -582,11 +582,12 @@ class D1C30Owner
 
 
 // @fnv 0x009d1c30
+// src: XBOX_RETAIL_PDB 0x8273f8b8
 // pdb: CombatProcedureAttackRanged::StopFiring | CombatProcedureAttackRanged.obj | retail, call graph, high
 // pdb locals: pattacker
-void __fastcall ResetRangedTask(CombatProcedureAttackRanged* self)
+void __fastcall CombatProcedureAttackRanged_StopFiring(CombatProcedureAttackRanged* self)
 {
-    Actor* pkActor = ((D1C30Owner*)self->pCombatController)->GetActor();
+    Actor* pkActor = ((CombatController_View8*)self->pCombatController)->GetActor();
     ((D1C30Process*)pkActor->GetProcess())->SetFlagB(0);
     ((D1C30Process*)pkActor->GetProcess())->SetFlagA(0);
     self->FiringTimer.Reset();
@@ -606,11 +607,12 @@ typedef FUN_009d1d30_Vec3* (__thiscall* RangedTrajectoryMethod)(CombatProcedureA
 
 // Writes m_14 to apDst when m_10 is 3, or recomputes m_14 via GetTrajectory for m_10 1 or 2, returning false otherwise.
 // @fnv 0x009d1d30
+// src: XBOX_RETAIL_PDB 0x8273f930
 // pdb: CombatProcedureAttackRanged::AimAtTarget | CombatProcedureAttackRanged.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CombatProcedureAttackRanged::GetTargetedPoint
 // pdb locals: pweapon, bresult, flookingArc, ffiringArc, pattacker
 struct RangedVectorArgument { FUN_009d1d30_Vec3* value; };
-bool __fastcall GetRangedVector(CombatProcedureAttackRanged* self, RangedVectorArgument apDst, RangedUIntArgument auiArg)
+bool __fastcall CombatProcedureAttackRanged_GetTargetedPoint(CombatProcedureAttackRanged* self, RangedVectorArgument apDst, RangedUIntArgument auiArg)
 {
     switch (static_cast<int>(self->eState))
     {
@@ -649,14 +651,15 @@ struct Holder04
     Target* GetCurrentWeapon();
 };
 
-float __cdecl BSMAX_00404010(float a, float b);
+float __cdecl BSMAX_2(float a, float b);
 bool __cdecl IsWithinAimLimits(Actor* apAttacker, void* arTargetLocation, float afArcAngle, float afLookingAngle);
 
 
 // @fnv 0x009d1de0
+// src: XBOX_DEBUG_PDB 0x82da95f0
 // pdb: CombatProcedureAttackRanged::AimAtTarget | CombatProcedureAttackRanged.obj | debug, call graph, high
 // pdb locals: pweapon, bresult, flookingArc, ffiringArc, pattacker
-bool __fastcall RangedCanShoot(CombatProcedureAttackRanged* self)
+bool __fastcall CombatProcedureAttackRanged_AimAtTarget(CombatProcedureAttackRanged* self)
 {
     if (((Sub14*)&self->TargetedPoint)->HasEqualComponents(&DAT_011f426c) != 0)
     {
@@ -664,7 +667,7 @@ bool __fastcall RangedCanShoot(CombatProcedureAttackRanged* self)
     }
     Actor* actor = GetRangedActor(self);
     Target* target = ((Holder04*)self->pCombatController)->GetCurrentWeapon();
-    float f2 = BSMAX_00404010(target->GetTarget(), DAT_0101e580) * DAT_01023128;
+    float f2 = BSMAX_2(target->GetTarget(), DAT_0101e580) * DAT_01023128;
     float fX = f2;
     bool r9 = IsWithinAimLimits(actor, &self->TargetedPoint, f2, fX);
     return r9;
@@ -675,7 +678,7 @@ struct RPoint
     float x, y, z;
     float Heading();
     RPoint operator-(const RPoint&) const;
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength() const;
     float FUN_00457990();
     bool Equal(const RPoint&);
     bool IsZero(const RPoint&);
@@ -964,7 +967,7 @@ struct RProcess
 };
 struct RActor
 {
-    RProcess* FUN_008d8520();
+    RProcess* BSShaderNoLightingProperty_GetBaseTexture();
     bool Actor_IsAttacking();
     unsigned char IsPathing();
     bool TryAttack(int);
@@ -1134,7 +1137,7 @@ struct RMap
 struct RAnimation
 {
     unsigned short Animation_GetGroup(int);
-    RMap* FUN_00497280();
+    RMap* Animation_GetAnimSequenceMap();
     int SequenceState(int);
     signed char AnimType(int);
 };
@@ -1166,7 +1169,7 @@ struct RTuning
 struct RState
 {
     bool Active();
-    bool GetHasBufferedDetection_0097ee90();
+    bool CombatState_GetHasBufferedDetection();
     RAngle AimDirection();
     void RefreshState();
     bool InCover();
@@ -1195,14 +1198,14 @@ struct RWorld
 {
     bool ProjectileClear(RActor*, RProjectile*, RPoint*, float);
 };
-extern RManager* DAT_011f1708;
+extern RManager* pCombatDialogueManager; // src: XBOX_RETAIL_PDB 0x8308a210 (old: DAT_011f1708)
 extern RWorld* BGSSaveLoadGlobalDataWorldspacePtr;
 struct RSetting
 {
     float* Float();
 };
-extern RSetting DAT_011ceef0, DAT_011cf21c, originalRuntimeFloatSetting387, originalRuntimeFloatSetting428,
-    originalRuntimeFloatSetting358;
+extern RSetting fAutomaticWeaponBurstFireTime, fAutomaticWeaponBurstCooldownTime, originalRuntimeFloatSetting387, fCombatFiringArcStationaryTurnMult,
+    fExplosiveProjectileBlockedWaitTime;
 extern RPoint NiPoint3_ZERO;
 extern float rangedMax;
 bool __cdecl TargetCone(RActor*, RPoint*, float, float);
@@ -1215,12 +1218,12 @@ bool __cdecl TraceShot(RActor*, RWeaponInfo*, float, RPoint, RPoint, RPoint*, RA
 float __cdecl ShotTravel(RWeaponInfo*, RPoint, RPoint, int, float);
 float __cdecl RandomFloat(float, float);
 bool __cdecl ProjectileNeedsEvent(RProjectile*);
-void __fastcall StartRangedAttack(CombatProcedureAttackRanged*, RangedBoolArgument);
+void __fastcall CombatProcedureAttackRanged_StartFiring(CombatProcedureAttackRanged*, RangedBoolArgument);
 void __fastcall RangedLook(CombatProcedureAttackRanged*, void*, const RPoint&, unsigned char);
 void __fastcall RangedClearLook(CombatProcedureAttackRanged*);
 typedef void (__thiscall* RangedStartMethod)(CombatProcedureAttackRanged*, bool);
 typedef void (__thiscall* RangedLookMethod)(CombatProcedureAttackRanged*, const RPoint&, unsigned char);
-#define RangedStartCall reinterpret_cast<RangedStartMethod>(StartRangedAttack)
+#define RangedStartCall reinterpret_cast<RangedStartMethod>(CombatProcedureAttackRanged_StartFiring)
 #define RangedLookCall reinterpret_cast<RangedLookMethod>(RangedLook)
 
 struct RHitPoint : RPoint
@@ -1257,12 +1260,12 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
     bool tooClose34 = false;
     RPoint destination;
     RangedTrajectoryCall(self, (FUN_009d1d30_Vec3*)&destination, 0);
-    bool ready = actor->FUN_008d8520()->IsReady() || actor->Actor_IsAttacking();
+    bool ready = actor->BSShaderNoLightingProperty_GetBaseTexture()->IsReady() || actor->Actor_IsAttacking();
     if (((RContext*)self->pCombatController)->Disabled())
         ready = false;
     if (self->eState != 0 && !ready)
     {
-        ResetRangedTask(self);
+        CombatProcedureAttackRanged_StopFiring(self);
         self->eState = 0;
     }
     if (ready)
@@ -1275,7 +1278,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
         if (target)
             targetPosition2.z = target->GetPosition()->z;
         RPoint rangeDelta = targetPosition2 - *actor->GetPosition();
-        float distance = rangeDelta.FUN_004a7290();
+        float distance = rangeDelta.NiPoint3_SqrLength();
         if (distance > maxRange * maxRange)
             ready = false;
         if (distance < minRange6 * minRange6)
@@ -1284,7 +1287,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
     if (combat2->Active())
         (*(RPoint*)&self->TargetedPoint) = destination;
 
-    if (combat2->Active() && combat2->GetHasBufferedDetection_0097ee90() && ready)
+    if (combat2->Active() && combat2->CombatState_GetHasBufferedDetection() && ready)
     {
         switch (self->eState)
         {
@@ -1293,12 +1296,12 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
             {
                 if (!self->FiringTimer.IsRunning() && combat2->AimDirection().Heading() != -rangedMax)
                 {
-                    float duration1 = *DAT_011ceef0.Float();
+                    float duration1 = *fAutomaticWeaponBurstFireTime.Float();
                     unsigned short group = animation0->Animation_GetGroup(4);
                     if (::GetType(group) == 80 || ::GetType(group) == 86)
                     {
                         RSequenceBase* sequence;
-                        if (animation0->FUN_00497280()->Lookup(group, sequence))
+                        if (animation0->Animation_GetAnimSequenceMap()->Lookup(group, sequence))
                         {
                             RGroup* animGroup0 = sequence->GetControllerSequence(-1)->Group();
                             float start = animGroup0->EventTime(0);
@@ -1310,8 +1313,8 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
                 }
                 if (self->FiringTimer.IsRunning() && self->FiringTimer.Expired())
                 {
-                    ResetRangedTask(self);
-                    self->CooldownTimer.Start(*DAT_011cf21c.Float());
+                    CombatProcedureAttackRanged_StopFiring(self);
+                    self->CooldownTimer.Start(*fAutomaticWeaponBurstCooldownTime.Float());
                     self->eState = 2;
                 }
             }
@@ -1351,7 +1354,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
         case 3:
             if (self->SuppressiveFireTimer.Expired())
             {
-                ResetRangedTask(self);
+                CombatProcedureAttackRanged_StopFiring(self);
                 self->eState = 0;
             }
             break;
@@ -1364,14 +1367,14 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
             break;
         }
     }
-    if (target && combat2->GetHasBufferedDetection_0097ee90())
-        DAT_011f1708->Notify(((RContext*)self->pCombatController), 2, 0, 0);
+    if (target && combat2->CombatState_GetHasBufferedDetection())
+        pCombatDialogueManager->Notify(((RContext*)self->pCombatController), 2, 0, 0);
     bool close2 = false;
     if (target)
     {
         float nearRange = *originalRuntimeFloatSetting387.Float() * weapon0->Range();
         RPoint nearDelta20 = *actor->GetPosition() - *target->GetPosition();
-        if (nearDelta20.FUN_004a7290() > nearRange * nearRange)
+        if (nearDelta20.NiPoint3_SqrLength() > nearRange * nearRange)
             close2 = true;
     }
     ((RContext*)self->pCombatController)->SetClose(close2);
@@ -1379,7 +1382,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
     {
         float angle = float(weapon0->GetTarget() * 0.01745329238474369);
         if (!actor->IsPathing())
-            angle *= *originalRuntimeFloatSetting428.Float();
+            angle *= *fCombatFiringArcStationaryTurnMult.Float();
         if ((*(RPoint*)&self->TargetedPoint).Equal(NiPoint3_ZERO) && TargetCone(actor, &(*(RPoint*)&self->TargetedPoint), angle, rangedMax))
             ((RContext*)self->pCombatController)->SetAim(4);
         else
@@ -1387,7 +1390,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
     }
     if (self->eState == 0)
     {
-        if (target && !combat2->InCover() && (combat2->Active() || (combat2->HasTarget() && combat2->GetHasBufferedDetection_0097ee90())))
+        if (target && !combat2->InCover() && (combat2->Active() || (combat2->HasTarget() && combat2->CombatState_GetHasBufferedDetection())))
         {
             if ((*(RPoint*)&self->TargetedPoint).Equal(NiPoint3_ZERO) || combat2->ValidPoint(&(*(RPoint*)&self->TargetedPoint)))
                 RangedLookCall(self, (*(RPoint*)&self->TargetedPoint), 2);
@@ -1404,7 +1407,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
         RangedLookCall(self, (*(RPoint*)&self->TargetedPoint), 4);
     if (self->eState == 2)
         return;
-    if (!RangedCanShoot(self) && !tooClose34)
+    if (!CombatProcedureAttackRanged_AimAtTarget(self) && !tooClose34)
         return;
     if (!self->FireDelayTimer.Expired())
         return;
@@ -1413,7 +1416,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
     if (automatic77)
     {
         bool canAttack = true;
-        attackFlag12 = actor->FUN_008d8520()->AttackFlag(actor);
+        attackFlag12 = actor->BSShaderNoLightingProperty_GetBaseTexture()->AttackFlag(actor);
         if (IsAttackAnim(animation0->Animation_GetGroup(4)))
         {
             int sequenceState = animation0->SequenceState(4);
@@ -1425,7 +1428,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
     }
     else
     {
-        switch (actor->FUN_008d8520()->AttackState())
+        switch (actor->BSShaderNoLightingProperty_GetBaseTexture()->AttackState())
         {
         case 4:
             if (animation0->SequenceState(4) == 3)
@@ -1481,7 +1484,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
             if (!blockedShot)
             {
                 self->eState = 0;
-                ResetRangedTask(self);
+                CombatProcedureAttackRanged_StopFiring(self);
                 self->SuppressiveFireTimer.Reset();
                 return;
             }
@@ -1507,7 +1510,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
         {
             fire24 = false;
             if (!self->ExplosiveProjectileBlockedTimer.IsRunning())
-                self->ExplosiveProjectileBlockedTimer.Start(*originalRuntimeFloatSetting358.Float());
+                self->ExplosiveProjectileBlockedTimer.Start(*fExplosiveProjectileBlockedWaitTime.Float());
             else if (self->ExplosiveProjectileBlockedTimer.Expired())
                 ((RContext*)self->pCombatController)->State()->SetProjectile(projectile);
         }
@@ -1549,7 +1552,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
                 attack20 = 32;
             break;
         }
-        actor->FUN_008d8520()->SetAttackFlag(attackFlag12);
+        actor->BSShaderNoLightingProperty_GetBaseTexture()->SetAttackFlag(attackFlag12);
         bool attacked = actor->TryAttack(attack20);
         if (attacked && !automatic77)
         {
@@ -1558,7 +1561,7 @@ void __fastcall UpdateRangedAttack(CombatProcedureAttackRanged* self)
             self->FireDelayTimer.Start(RandomFloat(minDelay, maxDelay));
         }
         if (projectile && ProjectileNeedsEvent(projectile))
-            DAT_011f1708->Notify(((RContext*)self->pCombatController), 2, 4, 1);
+            pCombatDialogueManager->Notify(((RContext*)self->pCombatController), 2, 4, 1);
     }
 }
 
@@ -2018,10 +2021,11 @@ class Mobile9D1
 
 // Sets the mobile actor's process active state, sets update flag 1, and resets the timer.
 // @fnv 0x009d1bc0
+// src: XBOX_RETAIL_PDB 0x8273f848
 // pdb: CombatProcedureAttackRanged::StartFiring | CombatProcedureAttackRanged.obj | retail, object-file run extension, high
 // pdb params: abAutomatic
 // pdb locals: pattacker
-void __fastcall StartRangedAttack(CombatProcedureAttackRanged* self, RangedBoolArgument bActive)
+void __fastcall CombatProcedureAttackRanged_StartFiring(CombatProcedureAttackRanged* self, RangedBoolArgument bActive)
 {
     Actor* pkActor = ((Mobile9D1*)self->pCombatController)->GetActor();
     ((Process9D1*)pkActor->GetProcess())->SetActive(bActive.value);
@@ -2041,7 +2045,7 @@ CombatProcedureAttackRanged::CombatProcedureAttackRanged()
 struct RangedVec
 {
     float x, y, z;
-    bool FUN_00439090(const void*);
+    bool NiPoint3_OperatorNotEquals(const void*);
 };
 struct RangedActor
 {
@@ -2059,20 +2063,21 @@ struct RangedDisplay
 };
 struct RangedSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern RangedSetting DAT_011cfb84;
+extern RangedSetting fCombatFiringArcStationaryTurnMult_View; // src: XBOX_RETAIL_PDB 0x830166a0 (old: DAT_011cfb84)
 void __cdecl CombatUtilities_GetAngleToProjectedPoint(RangedVec*, RangedActor*, RangedVec);
-float __cdecl FUN_004b1480(float);
+float __cdecl ClampAngle(float);
 float __cdecl GetAngleDelta(float, float, float*);
-float __cdecl FUN_00408840(float);
+float __cdecl crt_fabs(float);
 // Prints the ranged combat state, timer values, target location and weapon firing arc to the debug display.
 // @fnv 0x009d1e80
+// src: XBOX_RETAIL_PDB 0x8273fc90
 // pdb: CombatProcedureAttackRanged::DisplayDebugText | CombatProcedureAttackRanged.obj | retail, string-set bridge, high
 // pdb params: apDebugText, aeLocation, aeJustify
 // pdb locals: pweapon, pattacker, fheading, fdelta, rot, fdir, ffiringArc
 struct RangedDisplayArgument { RangedDisplay* value; };
-void __fastcall PrintRangedDebugInfo(CombatProcedureAttackRanged* self, RangedDisplayArgument display, RangedIntArgument iX, RangedIntArgument iY)
+void __fastcall CombatProcedureAttackRanged_DisplayDebugText(CombatProcedureAttackRanged* self, RangedDisplayArgument display, RangedIntArgument iX, RangedIntArgument iY)
 {
     RangedActor* actor = (RangedActor*)GetRangedActor(self);
     switch (self->eState)
@@ -2105,18 +2110,18 @@ void __fastcall PrintRangedDebugInfo(CombatProcedureAttackRanged* self, RangedDi
         display.value->Print(iX.value, iY.value, "Explosive Projectile Blocked Timer: %.02f/%.02f", GetTimeoutTimerElapsed(&self->ExplosiveProjectileBlockedTimer),
                        self->ExplosiveProjectileBlockedTimer.CombatTimer_GetTargetTime());
     Target* target = ((Holder04*)self->pCombatController)->GetCurrentWeapon();
-    if ((*(RangedVec*)&self->TargetedPoint).FUN_00439090(&DAT_011f426c) && target && target->GetTarget() > 0.0)
+    if ((*(RangedVec*)&self->TargetedPoint).NiPoint3_OperatorNotEquals(&DAT_011f426c) && target && target->GetTarget() > 0.0)
     {
         RangedVec unused;
         CombatUtilities_GetAngleToProjectedPoint(&unused, actor, (*(RangedVec*)&self->TargetedPoint));
         float limit = actor->GetAdjustedAngle();
-        unused.z = FUN_004b1480(unused.z);
+        unused.z = ClampAngle(unused.z);
         float arc = 0.0f;
-        float heading = FUN_00408840(GetAngleDelta(limit, unused.z, &arc));
+        float heading = crt_fabs(GetAngleDelta(limit, unused.z, &arc));
         float direction = target->GetTarget();
         if (!actor->IsPathing())
         {
-            direction *= *DAT_011cfb84.Setting_Float_00403e20();
+            direction *= *fCombatFiringArcStationaryTurnMult_View.Setting_Float_2();
             display.value->Print(iX.value, iY.value, "Weapon firing arc: ( %.2f/%.2f ) degrees (Stationary)",
                            heading * 2.0 * 57.2957763671875, direction);
         }
@@ -2136,14 +2141,15 @@ struct Holder2
 {
     Target2* GetCurrentWeapon();
 };
-void __cdecl ComputeTrajectory(FUN_009d1d30_Vec3* apAttacker, Actor* aTargetLocation, Actor* aTargetVelocity, unsigned int apReleasePoint, int apProjectile,
+void __cdecl CombatUtilities_GetProjectedPointForTarget_2(FUN_009d1d30_Vec3* apAttacker, Actor* aTargetLocation, Actor* aTargetVelocity, unsigned int apReleasePoint, int apProjectile,
                                float afProjectileSpeed, int abHighArc);
-// Computes and returns a vector using ComputeTrajectory, or returns the vector at DAT_011f426c if FUN_00996e00 returns null.
+// Computes and returns a vector using CombatUtilities_GetProjectedPointForTarget_2, or returns the vector at DAT_011f426c if FUN_00996e00 returns null.
 // @fnv 0x009d1c90
+// src: XBOX_RETAIL_PDB 0x822431b8
 // pdb: CombatProcedureAttackRanged::GetTargetedPoint | CombatProcedureAttackRanged.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CombatProcedureAttackRanged::CalculateTargetedPoint
 // pdb params: arTargetedPoint, arReleasePoint
-FUN_009d1d30_Vec3 __fastcall GetRangedTrajectory(CombatProcedureAttackRanged* self, RangedUIntArgument auiArg)
+FUN_009d1d30_Vec3 __fastcall CombatProcedureAttackRanged_CalculateTargetedPoint(CombatProcedureAttackRanged* self, RangedUIntArgument auiArg)
 {
     Actor* pActor2;
     FUN_009d1d30_Vec3 kResult3;
@@ -2153,6 +2159,6 @@ FUN_009d1d30_Vec3 __fastcall GetRangedTrajectory(CombatProcedureAttackRanged* se
     if (!pActor2)
         return *(FUN_009d1d30_Vec3*)&DAT_011f426c;
     pTarget = ((Holder2*)self->pCombatController)->GetCurrentWeapon();
-    ComputeTrajectory(&kResult3, GetRangedActor(self), pActor2, auiArg.value, pTarget->GetOrFallback(GetRangedActor(self)), 0.0f, 0);
+    CombatUtilities_GetProjectedPointForTarget_2(&kResult3, GetRangedActor(self), pActor2, auiArg.value, pTarget->GetOrFallback(GetRangedActor(self)), 0.0f, 0);
     return kResult3;
 }

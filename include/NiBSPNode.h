@@ -14,7 +14,7 @@ public:
 
     void LoadBinary_00a9a710(NiStream& stream);
     void SaveBinary_00a9a740(NiStream& stream);
-    void __thiscall UpdateWorldData_00a9a840(NiUpdateData& data);
+    void __thiscall NiBSPNode_UpdateWorldData(NiUpdateData& data);
     void __thiscall UpdateWorldPlane();
     void NiBSPNode_ApplyTransform(const NiMatrix3& kMat, const NiPoint3& kTrn, bool bOnLeft);
     void NiBSPNode_ApplyTransform(const BSPMatrix& kMat, const NiPoint3& kTrn, bool bOnLeft);

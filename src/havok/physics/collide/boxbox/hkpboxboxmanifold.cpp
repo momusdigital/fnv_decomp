@@ -1,7 +1,7 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/boxbox/hkpboxboxmanifold.cpp
 
-struct FUN_00db0920
+struct hkpBoxBoxManifold // src: XBOX_RETAIL_PDB 0x82aa9ce0 (confidence: medium) (old: FUN_00db0920)
 {
     struct Entry
     {
@@ -17,7 +17,7 @@ struct FUN_00db0920
 };
 // Scans entries backwards for one whose key0 and key1 match the two key bytes, writing 1 to result if found and 0 otherwise.
 // @fnv 0x00db09b0
-unsigned char* FUN_00db0920::ContainsKey(unsigned char* result, const unsigned char* key)
+unsigned char* hkpBoxBoxManifold::ContainsKey(unsigned char* result, const unsigned char* key)
 {
     for (int i = count - 1; i >= 0; --i)
     {
@@ -31,7 +31,7 @@ unsigned char* FUN_00db0920::ContainsKey(unsigned char* result, const unsigned c
     return result;
 }
 
-struct FUN_00db0920_cls
+struct hkpBoxBoxManifold_View // src: XBOX_RETAIL_PDB 0x82aa9ce0 (confidence: medium) (old: FUN_00db0920_cls)
 {
     struct Entry
     {
@@ -44,13 +44,13 @@ struct FUN_00db0920_cls
     unsigned char count;
     unsigned char flag22;
 
-    FUN_00db0920_cls* InitializeEmptyEntries();
+    hkpBoxBoxManifold_View* InitializeEmptyEntries();
 };
 
 // Zeroes all entry values, count, and flag fields, then returns this.
 // @fnv 0x00db0920
 // src: GUESS 0x00db0920 (confidence: medium)
-FUN_00db0920_cls* FUN_00db0920_cls::InitializeEmptyEntries()
+hkpBoxBoxManifold_View* hkpBoxBoxManifold_View::InitializeEmptyEntries()
 {
     unsigned short* pEntryValues = &entries[0].value;
     pEntryValues[0] = 0;
@@ -73,7 +73,7 @@ class BoxPointLookup
     unsigned char* ContainsKey(unsigned char* result, const unsigned char* key);
 };
 
-class BoxPointInsertion : public FUN_00db0920
+class BoxPointInsertion : public hkpBoxBoxManifold
 {
   public:
     int hkpBoxBoxManifold_addPoint(unsigned int bodyA, unsigned int bodyB, const unsigned char* fcp);
@@ -86,7 +86,7 @@ class BoxPointInsertion : public FUN_00db0920
 // pdb params: bodyA, bodyB, fcp
 int BoxPointInsertion::hkpBoxBoxManifold_addPoint(unsigned int bodyA, unsigned int bodyB, const unsigned char* fcp)
 {
-    FUN_00db0920* self = this;
+    hkpBoxBoxManifold* self = this;
     unsigned char count = self->count;
     if (count > 8)
     {

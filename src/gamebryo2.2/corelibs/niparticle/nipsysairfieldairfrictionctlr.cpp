@@ -26,7 +26,7 @@ void NiPSysAirFieldAirFrictionCtlr::GetTargetFloatValue_00c307d0(float& rfValue)
 }
 
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(int);
+char* __cdecl NiGetViewerString_2(int);
 // @fnv 0x00c30880
 // src: XBOX_PDB 0x00c30880
 // pdb: NiPSysAirFieldAirFrictionCtlr::GetViewerStrings | NiPSysAirFieldAirFrictionCtlr.obj | retail, upstream name already matches, high
@@ -34,7 +34,7 @@ char* __cdecl _FUN_00a7d330(int);
 void __stdcall NiPSysAirFieldAirFrictionCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* pcStr = _FUN_00a7d330(NiPSysAirFieldAirFrictionCtlr_ms_RTTI);
+    char* pcStr = NiGetViewerString_2(NiPSysAirFieldAirFrictionCtlr_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiAlloc = pkStrings->m_usMaxSize;
     if (uiSize >= uiAlloc)
@@ -46,9 +46,9 @@ void __stdcall NiPSysAirFieldAirFrictionCtlr_GetViewerStrings(StrArr* pkStrings)
 
 // These entry points are not declared by the shared controller headers yet.
 // Explicit-this function pointers retain their original thiscall ABI.
-bool __cdecl IsTargetParticleSystem();
+bool __cdecl NiPSysModifierCtlr_InterpTargetIsCorrectType();
 NiPSysModifier* __cdecl FUN_00c1b0f0();
-extern NiRTTI g_012027a8;
+extern NiRTTI NiPSysAirFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091ea0 (old: g_012027a8)
 
 // @fnv 0x00c306f0
 // pdb: NiPSysAirFieldInheritVelocityCtlr::IsEqual | NiPSysAirFieldInheritVelocityCtlr.obj | debug, object-file run extension, low
@@ -57,7 +57,7 @@ bool __fastcall HasModifierAfter(NiPSysAirFieldAirFrictionCtlr* controller, void
 {
     typedef bool (__thiscall* CheckTarget)(NiPSysAirFieldAirFrictionCtlr*, NiObjectNET*);
     typedef NiPSysModifier* (__thiscall* FindModifier)(NiObjectNET*, const NiFixedString*);
-    if (!((CheckTarget)&IsTargetParticleSystem)(controller, target))
+    if (!((CheckTarget)&NiPSysModifierCtlr_InterpTargetIsCorrectType)(controller, target))
         return false;
     NiPSysModifier* modifier = ((FindModifier)&FUN_00c1b0f0)(target, &controller->m_kModifierName);
     if (!modifier)
@@ -65,7 +65,7 @@ bool __fastcall HasModifierAfter(NiPSysAirFieldAirFrictionCtlr* controller, void
     const NiRTTI* item = modifier->GetRTTI();
     while (item)
     {
-        if (item == &g_012027a8)
+        if (item == &NiPSysAirFieldModifier_ms_RTTI)
             return true;
         item = item->m_pkBaseRTTI;
     }
@@ -87,7 +87,7 @@ void __fastcall SetAirFriction(NiPSysAirFieldAirFrictionCtlr* controller, void*,
     *(float*)((char*)pTarget + 0x58) = clamped;
 }
 
-extern "C" char g_010c06e4;
+extern "C" char NiPSysAirFieldAirFrictionCtlr_vftable; // src: EXE 0x010c06e4 (old: g_010c06e4)
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
@@ -108,7 +108,7 @@ NiPSysAirFieldAirFrictionCtlr* __fastcall CreateSpawnedObject(NiPSysAirFieldAirF
     if (obj != 0)
     {
         ((Initialize)&FUN_00c32d80)(obj);
-        *(void**)obj = (void*)&g_010c06e4;
+        *(void**)obj = (void*)&NiPSysAirFieldAirFrictionCtlr_vftable;
     }
     else
     {
@@ -140,7 +140,7 @@ void __cdecl NiPSysAirFieldAirFrictionCtlr_RegisterStreamables()
     BSFrustumFOVController_RegisterStreamables();
 }
 
-void __cdecl FUN_00c32e10();
+void __cdecl NiPSysModifierFloatCtlr_LinkObject();
 
 // @fnv 0x00c2b450
 // src: XBOX_PDB 0x00c2b450
@@ -148,7 +148,7 @@ void __cdecl FUN_00c32e10();
 // pdb params: kStream
 void __cdecl NiPSysAirFieldAirFrictionCtlr_LinkObject()
 {
-    FUN_00c32e10();
+    NiPSysModifierFloatCtlr_LinkObject();
 }
 
 void __cdecl NiColorExtraDataController_SaveBinary();

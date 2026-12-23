@@ -3,13 +3,13 @@
 
 #include "../../../../include/BSFadeNode.h"
 
-extern "C" void* g_011f3ef0;
+extern "C" void* BSGrabIKNote_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105508 (old: g_011f3ef0)
 
 // @fnv 0x00a44350
 // src: COMMUNITY 0x00a44350
 void* __cdecl BSGrabIKNote_GetRTTI()
 {
-    return &g_011f3ef0;
+    return &BSGrabIKNote_ms_RTTI;
 }
 
 struct FUN_00a44360_shell
@@ -30,7 +30,7 @@ void* __thiscall FUN_00a44360_shell::Destroy(unsigned int flags)
     return this;
 }
 
-struct FUN_00a44310_shell
+struct BSAnimNote_View // src: XBOX_RETAIL_PDB 0x82bae130 (old: FUN_00a44310_shell)
 {
     void* m_00;
     void* m_04;
@@ -44,7 +44,7 @@ struct FUN_00a44310_shell
 };
 
 // @fnv 0x00a44310
-bool FUN_00a44310_shell::Equals(const void* pOther)
+bool BSAnimNote_View::Equals(const void* pOther)
 {
     if (Matches(pOther) && m_10 == *(const unsigned int*)((const char*)pOther + 0x10) &&
         m_14 == *(const float*)((const char*)pOther + 0x14) &&
@@ -53,7 +53,7 @@ bool FUN_00a44310_shell::Equals(const void* pOther)
     return false;
 }
 
-extern int DAT_01097d34;
+extern int BSGrabIKNote_vftable; // src: EXE 0x01097d34 (old: DAT_01097d34)
 
 struct ViewerStrings;
 
@@ -73,7 +73,7 @@ struct BSGrabIKNote : ArmNoteBase
     float fGain; // src: XBOX_RETAIL_PDB +0x14 (old: m_fGain)
     unsigned int eState; // src: XBOX_RETAIL_PDB +0x18 (old: m_eAnimationState)
     void* Clone(CloningProcess* arCloneData);
-    void GetViewerStrings_00a44650(ViewerStrings* pkStrings);
+    void BSGrabIKNote_GetViewerStrings(ViewerStrings* pkStrings);
 };
 
 // @fnv 0x00a44380
@@ -89,7 +89,7 @@ void* __cdecl BSGrabIKNote_CreateObject()
         node->m_fTime = 0.0f;
         node->m_eType = 1;
         node->fGain = 0.0f;
-        node->m_ppVirtualMethodTable = &DAT_01097d34;
+        node->m_ppVirtualMethodTable = &BSGrabIKNote_vftable;
         node->eState = 0;
         return node;
     }
@@ -101,7 +101,7 @@ struct BSAnimNote_shell
     char __thiscall BSAnimNote_RegisterStreamables(NiStream&);
 };
 
-struct FUN_00a43f10_shell : BSAnimNote_shell
+struct BSGrabIKNote_View : BSAnimNote_shell // src: XBOX_DEBUG_PDB 0x83897dc0 (old: FUN_00a43f10_shell)
 {
     bool __thiscall BSGrabIKNote_RegisterStreamables(NiStream&);
 };
@@ -110,7 +110,7 @@ struct FUN_00a43f10_shell : BSAnimNote_shell
 // src: XBOX_PDB 0x00a43f10
 // pdb: BSGrabIKNote::RegisterStreamables | BSGrabIKNote.obj | debug, upstream name already matches, high
 // pdb params: arStream
-bool FUN_00a43f10_shell::BSGrabIKNote_RegisterStreamables(NiStream& arStream)
+bool BSGrabIKNote_View::BSGrabIKNote_RegisterStreamables(NiStream& arStream)
 {
     return BSAnimNote_shell::BSAnimNote_RegisterStreamables(arStream);
 }
@@ -132,7 +132,7 @@ void* BSGrabIKNote::Clone(CloningProcess* arCloneData)
         node->m_fTime = 0.0f;
         node->m_eType = 1;
         node->fGain = 0.0f;
-        node->m_ppVirtualMethodTable = (void*)&DAT_01097d34;
+        node->m_ppVirtualMethodTable = (void*)&BSGrabIKNote_vftable;
         node->eState = 0;
     }
     else
@@ -312,7 +312,7 @@ __forceinline void S_00a44530_Load(S_00a44530_Stream* s, void* v)
 {
     S_00a44530_BinRead(s->unk24c, v, 4, 1);
 }
-struct S_00a44530_Class
+struct BSAnimNote_View3 // src: XBOX_RETAIL_PDB 0x82bae420 (old: S_00a44530_Class)
 {
     int unk00;
     int unk04;
@@ -328,7 +328,7 @@ struct S_00a44530_Class
 // @fnv 0x00a44530
 // pdb: BSGrabIKNote::LoadBinary | BSGrabIKNote.obj | retail, object-file run extension, low
 // pdb params: arStream
-void __thiscall S_00a44530_Class::LoadFromStream(S_00a44530_Stream* stream)
+void __thiscall BSAnimNote_View3::LoadFromStream(S_00a44530_Stream* stream)
 {
     ReadBinaryFields(stream);
     S_00a44530_Load(stream, &unk10);
@@ -354,10 +354,10 @@ struct StreamOwner
     StreamFile* m_250;
 };
 
-class FUN_00a445c0_cls
+class BSAnimNote_View2 // src: XBOX_RETAIL_PDB 0x82bae4b0 (old: FUN_00a445c0_cls)
 {
   public:
-    void FUN_00a44a90(StreamOwner* stream);
+    void BSAnimNote_SaveBinary(StreamOwner* stream);
     void ReadFromStream(StreamOwner* stream);
 
   public:
@@ -378,9 +378,9 @@ static unsigned int StreamReadPart(StreamFile* f, void* buf)
 // @fnv 0x00a445c0
 // pdb: BSGrabIKNote::SaveBinary | BSGrabIKNote.obj | retail, object-file run extension, low
 // pdb params: arStream
-void FUN_00a445c0_cls::ReadFromStream(StreamOwner* stream)
+void BSAnimNote_View2::ReadFromStream(StreamOwner* stream)
 {
-    FUN_00a44a90(stream);
+    BSAnimNote_SaveBinary(stream);
     StreamFile* f = stream->m_250;
     f->m_04 += StreamReadPart(f, &m_10);
     f = stream->m_250;
@@ -390,7 +390,7 @@ void FUN_00a445c0_cls::ReadFromStream(StreamOwner* stream)
 }
 
 char* NiGetViewerStr(const char* pcPrefix, const char* pcValue);
-char* NiGetViewerString_00a7d550(const char* pcName, float fValue);
+char* NiGetViewerString_9(const char* pcName, float fValue);
 
 struct ViewerStrings
 {
@@ -414,10 +414,10 @@ struct ViewerStrings
 
 // Appends the arm, gain and state viewer strings to pkStrings after the base viewer strings.
 // @fnv 0x00a44650
-// src: XBOX_PDB 0x00a44650
+// src: XBOX_RETAIL_PDB 0x82badea0 (was XBOX_PDB)
 // pdb: BSGrabIKNote::GetViewerStrings | BSGrabIKNote.obj | retail, object-file run extension, low
 // pdb params: apStrings
-void BSGrabIKNote::GetViewerStrings_00a44650(ViewerStrings* pkStrings)
+void BSGrabIKNote::BSGrabIKNote_GetViewerStrings(ViewerStrings* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
     switch (eArm)
@@ -429,7 +429,7 @@ void BSGrabIKNote::GetViewerStrings_00a44650(ViewerStrings* pkStrings)
     default:
         pkStrings->Add(NiGetViewerStr("Arm", ""));
     }
-    pkStrings->Add(NiGetViewerString_00a7d550("Gain", fGain));
+    pkStrings->Add(NiGetViewerString_9("Gain", fGain));
     switch (eState)
     {
     case 1:
@@ -443,9 +443,9 @@ void BSGrabIKNote::GetViewerStrings_00a44650(ViewerStrings* pkStrings)
 
 struct TextKeyHandlerBase
 {
-    bool FUN_00a44930(const char* apTextKey);
+    bool BSAnimNote_ParseTextKey(const char* apTextKey);
 };
-struct S00a44430_Str
+struct NiString // src: XBOX_RETAIL_PDB 0x82c30a90 (old: S00a44430_Str)
 {
     int m_kHandle;
     void AssignString(const char* apStr);
@@ -458,7 +458,7 @@ extern const char str_01097dc4[];
 extern const char str_010477f4[];
 extern const char str_010639ec[];
 
-struct S00a44430_Obj : TextKeyHandlerBase
+struct BSGrabIKNote_View2 : TextKeyHandlerBase // src: XBOX_RETAIL_PDB 0x82badbb8 (old: S00a44430_Obj)
 {
     int m_00;
     int m_04;
@@ -476,9 +476,9 @@ struct S00a44430_Obj : TextKeyHandlerBase
 // pdb: BSGrabIKNote::ParseTextKey | BSGrabIKNote.obj | retail, string-set bridge, high
 // pdb params: apTextKey
 // pdb locals: bret, ptext, gainStr, gain
-bool S00a44430_Obj::BSGrabIKNote_ParseTextKey(const char* apTextKey)
+bool BSGrabIKNote_View2::BSGrabIKNote_ParseTextKey(const char* apTextKey)
 {
-    bool bret = FUN_00a44930(apTextKey);
+    bool bret = BSAnimNote_ParseTextKey(apTextKey);
     const char* ptext = (const char*)*(void**)((char*)apTextKey + 4);
     if (FUN_00ec8a19(ptext, str_01097dc4, 6) == 0)
     {
@@ -494,7 +494,7 @@ bool S00a44430_Obj::BSGrabIKNote_ParseTextKey(const char* apTextKey)
             ++ptext;
             int gainBuf[1];
             FUN_00ecc7b0((char*)gainBuf, ptext, 4);
-            S00a44430_Str gainStr;
+            NiString gainStr;
             gainStr.AssignString((const char*)gainBuf);
             if (!gainStr.NiString_ToFloat(&m_14))
                 bret = false;

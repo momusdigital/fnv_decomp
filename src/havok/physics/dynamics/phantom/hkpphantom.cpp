@@ -25,12 +25,12 @@ struct PhTag;
 // Data-free adapter for hkpPhantom methods missing from its shared declaration.
 // 0x00d07950 and 0x00d07ec0 access only hkpPhantom state, not hkpAabbPhantom bounds.
 struct PhantomOperations : hkpPhantom {
-    void NotifyListeners();
+    void hkpPhantom_firePhantomShapeSet();
     void hkpPhantom_removeNullPhantomListeners();
     void hkpPhantom_removeNullOverlapListeners();
     void RemoveListener(void* listener);
     void WriteToStream(PhArchive*, PhTag*);
-    void WritePhantomLists(PhArchive*, int);
+    void hkpPhantom_calcContentStatistics(PhArchive*, int);
     void hkpPhantom_setBoundingVolumeData(const hkAabb&);
     void hkpPhantom_firePhantomRemoved();
     void hkpPhantom_addPhantomListener(void*);
@@ -61,8 +61,9 @@ typedef unsigned int hkUint32;
 
 // Notifies phantom shape-set listeners in reverse, then compacts null entries.
 // @fnv 0x00d07bd0
+// src: XBOX_RETAIL_PDB 0x829e6468
 // pdb: hkpPhantom::firePhantomShapeSet | hkpPhantom.obj | retail, call graph, medium
-void PhantomOperations::NotifyListeners()
+void PhantomOperations::hkpPhantom_firePhantomShapeSet()
 {
     for (int i = m_phantomListeners.GetLogicalSize() - 1; i >= 0; i--) {
         if (m_phantomListeners[i] != 0)
@@ -108,16 +109,17 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void Write(int type, const char* name, void* ptr, int size, int extra);
 };
-extern PhTag DAT_01268808;
+extern PhTag hkpWorldObjectClass; // src: XBOX_RETAIL_PDB 0x830fee88 (old: DAT_01268808)
 int hkStatisticsCollector_getAllocatedSize(void* p, int size);
 
-// Writes the overlap and phantom lists to the archive via Write, after calling WriteToStream with DAT_01268808.
+// Writes the overlap and phantom lists to the archive via Write, after calling WriteToStream with hkpWorldObjectClass.
 // @fnv 0x00d07cf0
+// src: XBOX_RETAIL_PDB 0x829e6660
 // pdb: hkpPhantom::calcContentStatistics | hkpPhantom.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void PhantomOperations::WritePhantomLists(PhArchive* collector, int cls)
+void PhantomOperations::hkpPhantom_calcContentStatistics(PhArchive* collector, int cls)
 {
-    WriteToStream(collector, &DAT_01268808);
+    WriteToStream(collector, &hkpWorldObjectClass);
     int overlapCapacity = m_overlapListeners.m_iCapacityState;
     if (!(overlapCapacity & 0x80000000) || collector->m_flag) {
         void* base = m_overlapListeners.m_data;
@@ -201,8 +203,8 @@ extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_min_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_max_ps(LocalM128, LocalM128);
 
-extern float DAT_011b6d70;
-extern float DAT_01267e30;
+extern float hkVector4Util_hkAabbUint32MaxVal; // src: XBOX_RETAIL_PDB 0x8303b480 (old: DAT_011b6d70)
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 // World +0x78 is m_pCollisionInput; its quantization vectors are at +0x20, +0x30 and +0x40.
 struct CollisionInputQuantizationData {
@@ -242,12 +244,12 @@ __forceinline void zeroExpD07950(hkpCollidableBoundingVolumeData& b)
 void PhantomOperations::hkpPhantom_setBoundingVolumeData(const hkAabb& aabb)
 {
     CollisionInputQuantizationData* collisionInput = static_cast<CollisionInputQuantizationData*>(static_cast<hkpWorld*>(m_world)->m_collisionInput);
-    const LocalM128 vClampMax = *(const LocalM128*)&DAT_011b6d70;
+    const LocalM128 vClampMax = *(const LocalM128*)&hkVector4Util_hkAabbUint32MaxVal;
 
     LocalM128 vMin = _mm_add_ps(*(const LocalM128*)&collisionInput->m_vOffsetLow, *(const LocalM128*)&aabb.m_kMinimumCorner);
     vMin = _mm_mul_ps(vMin, *(const LocalM128*)&collisionInput->m_vScale);
     vMin = _mm_min_ps(vMin, vClampMax);
-    vMin = _mm_max_ps(vMin, *(const LocalM128*)&DAT_01267e30);
+    vMin = _mm_max_ps(vMin, *(const LocalM128*)&hkVector4Zero);
     hkVector4 kMinBoundsCur;
     *(LocalM128*)&kMinBoundsCur = vMin;
     hkUint32* outMin = m_kCollidable.m_boundingVolumeData.m_kMinimumCorner;
@@ -259,7 +261,7 @@ void PhantomOperations::hkpPhantom_setBoundingVolumeData(const hkAabb& aabb)
     LocalM128 vMax = _mm_add_ps(*(const LocalM128*)&collisionInput->m_vOffsetHigh, *(const LocalM128*)&aabb.m_kMaximumCorner);
     vMax = _mm_mul_ps(vMax, *(const LocalM128*)&collisionInput->m_vScale);
     vMax = _mm_min_ps(vMax, vClampMax);
-    vMax = _mm_max_ps(vMax, *(const LocalM128*)&DAT_01267e30);
+    vMax = _mm_max_ps(vMax, *(const LocalM128*)&hkVector4Zero);
     hkVector4 kMaxPoint;
     *(LocalM128*)&kMaxPoint = vMax;
     hkUint32* outMax = m_kCollidable.m_boundingVolumeData.m_kMaximumCorner;
@@ -345,11 +347,11 @@ inline void CopyPointerRange(void** destination, void** source, int byteCount)
 
 // Removes the given listener from m_kPhantomOverlapListeners by shifting subsequent entries down and decrementing the count.
 // @fnv 0x00d07c80
-// src: HAVOK_LIB 0x00d07c80
+// src: XBOX_RETAIL_PDB 0x829e65d0 (was HAVOK_LIB)
 // pdb: hkpPhantom::removePhantomOverlapListener | hkpPhantom.obj | debug, call graph, medium
 // pdb params: el
 // pdb locals: assertBuf, ostr
-void hkpPhantom::removePhantomOverlapListener_00d07c80(hkpPhantomOverlapListener* listener) throw()
+void hkpPhantom::hkpPhantom_removePhantomOverlapListener(hkpPhantomOverlapListener* listener) throw()
 {
     int index = FindListener(m_overlapListeners, listener);
     --m_overlapListeners.m_iElementCount;
@@ -370,11 +372,11 @@ void PhantomOperations::hkpPhantom_addPhantomListener(void* el)
 
 // Adds the given item to the owner's internal array of pointers.
 // @fnv 0x00d07de0
-// src: HAVOK_LIB 0x00d07de0
+// src: XBOX_RETAIL_PDB 0x829e67c8 (was HAVOK_LIB)
 // pdb: hkpPhantom::addPhantomOverlapListener | hkpPhantom.obj | retail, object-file gap fill, high
 // pdb params: el
 // pdb locals: assertBuf, ostr
-void hkpPhantom::addPhantomOverlapListener_00d07de0(hkpPhantomOverlapListener* el)
+void hkpPhantom::hkpPhantom_addPhantomOverlapListener(hkpPhantomOverlapListener* el)
 {
     void* pointer = el;
     m_overlapListeners.pushBack(pointer);

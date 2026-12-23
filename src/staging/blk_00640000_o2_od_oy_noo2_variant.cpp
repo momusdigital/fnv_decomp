@@ -9,9 +9,9 @@
 #include "../../include/NiTexture.h"
 #include "../../include/Setting.h"
 
-extern const NiPixelFormat DAT_011aa2e8;
-extern const NiPixelFormat DAT_011aa2a0;
-extern int DAT_011a9598;
+extern const NiPixelFormat NiPixelFormat_RGB24; // src: XBOX_RETAIL_PDB 0x83043df8 (old: DAT_011aa2e8)
+extern const NiPixelFormat NiPixelFormat_RGBA32; // src: XBOX_RETAIL_PDB 0x83043db0 (old: DAT_011aa2a0)
+extern int NiSourceTexture_ms_kDefaultPrefs; // src: XBOX_RETAIL_PDB 0x83043b68 (old: DAT_011a9598)
 
 double FloatFloor(float v);
 bool BSShaderManager_GetTintMipMaps();
@@ -19,7 +19,7 @@ void BSShaderUtil_TintUncompressedPixelDataByMipMap(void* apData);
 NiTexture* NiSourceTexture_Create(void* p, int a, void* b);
 NiTexture* BSShaderUtil_ConvertTexture(NiTexture* apTex, void* arFormat);
 
-extern Setting g_011d59ac;
+extern Setting BSFaceGenImage_bFaceMipMaps; // src: XBOX_RETAIL_PDB 0x8301d560 (old: g_011d59ac)
 
 struct NiPtrTex
 {
@@ -77,7 +77,7 @@ NiTexture* NiTexture::BSFaceGenImage_GetCompressedImage(float afUncompressedMin,
         float value;
         if (((NiTexture*)aFormat)->FUN_00726070() == 0)
         {
-            pixelData = new NiPixelData((*(int*)&m_pkRendererData), (*(int*)&m_pkPrev), &DAT_011aa2e8, 1, 1);
+            pixelData = new NiPixelData((*(int*)&m_pkRendererData), (*(int*)&m_pkPrev), &NiPixelFormat_RGB24, 1, 1);
             cursor = (unsigned char*)pixelData->NiPixelData_GetPixels(0, 0);
             for (unsigned int i = 0; i < (unsigned int)count; i++)
             {
@@ -97,7 +97,7 @@ NiTexture* NiTexture::BSFaceGenImage_GetCompressedImage(float afUncompressedMin,
         }
         else
         {
-            pixelData = new NiPixelData((*(int*)&m_pkRendererData), (*(int*)&m_pkPrev), &DAT_011aa2a0, 1, 1);
+            pixelData = new NiPixelData((*(int*)&m_pkRendererData), (*(int*)&m_pkPrev), &NiPixelFormat_RGBA32, 1, 1);
             cursor = (unsigned char*)pixelData->NiPixelData_GetPixels(0, 0);
             for (unsigned int i = 0; i < (unsigned int)count; i++)
             {
@@ -119,19 +119,19 @@ NiTexture* NiTexture::BSFaceGenImage_GetCompressedImage(float afUncompressedMin,
             }
         }
 
-        if (g_011d59ac.GetBoolValue())
+        if (BSFaceGenImage_bFaceMipMaps.GetBoolValue())
         {
-            createdTex = creator.GenerateMipmaps(pixelData, 0);
+            createdTex = creator.NiDevImageConverter_GenerateMipmapLevels(pixelData, 0);
             delete pixelData;
             if (BSShaderManager_GetTintMipMaps())
                 BSShaderUtil_TintUncompressedPixelDataByMipMap(createdTex);
-            result.FUN_0066b0d0(NiSourceTexture_Create(createdTex, 0, &DAT_011a9598));
+            result.FUN_0066b0d0(NiSourceTexture_Create(createdTex, 0, &NiSourceTexture_ms_kDefaultPrefs));
         }
         else
         {
             if (BSShaderManager_GetTintMipMaps())
                 BSShaderUtil_TintUncompressedPixelDataByMipMap(pixelData);
-            result.FUN_0066b0d0(NiSourceTexture_Create(pixelData, 0, &DAT_011a9598));
+            result.FUN_0066b0d0(NiSourceTexture_Create(pixelData, 0, &NiSourceTexture_ms_kDefaultPrefs));
         }
 
         if (((NiTexture*)aFormat)->FUN_00726070() == 1 || ((NiTexture*)aFormat)->FUN_00726070() == 0)

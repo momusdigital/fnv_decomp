@@ -71,22 +71,22 @@ static __forceinline void AddViewerString(NiViewerStringsArray* strings, const c
     strings->SetAt(index, text);
 }
 
-class GlobalObjectO2_00a7b610
+class NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
   public:
     const char* m_pcName;
-    const GlobalObjectO2_00a7b610* m_pBaseRTTI;
+    const NiRTTI_View3* m_pBaseRTTI;
     const char* GetName() const
     {
         return m_pcName;
     }
 };
-extern GlobalObjectO2_00a7b610 g_01268224;
+extern NiRTTI_View3 bhkShapePhantom_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fea04 (old: g_01268224)
 
 char* NiViewerStrings_NiGetViewerString_Title(const char* pcText);
 
-void HK2NI_00624b10(NiMatrix3* pkOut, const hkRotation* pkIn);
-void FUN_00458620(NiPoint3* pkOut, const hkVector4* pkIn);
+void HK2NI_4(NiMatrix3* pkOut, const hkRotation* pkIn);
+void HK2NI_2(NiPoint3* pkOut, const hkVector4* pkIn);
 
 
 // @fnv 0x00c9ed30
@@ -99,17 +99,17 @@ void bhkViewerObject_tesobjectrefr_o2_nood_variant::bhkShapePhantom_GetViewerStr
     MemContextGuard kGuard(16);
 
     bhkPhantom_GetViewerStrings(apStrings);
-    AddViewerString(apStrings, NiViewerStrings_NiGetViewerString_Title(g_01268224.GetName()));
+    AddViewerString(apStrings, NiViewerStrings_NiGetViewerString_Title(bhkShapePhantom_ms_RTTI.GetName()));
 
     hkTransform kTransform;
     bhkShapePhantom_GetTransform(kTransform);
 
     NiTransform kNiTransform;
-    HK2NI_00624b10(&kNiTransform.m_Rotate, reinterpret_cast<const hkRotation*>(&kTransform.m_row0));
-    FUN_00458620(&kNiTransform.m_Translate, reinterpret_cast<const hkVector4*>(&kTransform.m_row3));
+    HK2NI_4(&kNiTransform.m_Rotate, reinterpret_cast<const hkRotation*>(&kTransform.m_row0));
+    HK2NI_2(&kNiTransform.m_Translate, reinterpret_cast<const hkVector4*>(&kTransform.m_row3));
 
     AddViewerString(apStrings, kNiTransform.m_Rotate.GetViewerString("Rot"));
-    AddViewerString(apStrings, kNiTransform.m_Translate.GetViewerString_00a59af0("Trans"));
+    AddViewerString(apStrings, kNiTransform.m_Translate.NiPoint3_GetViewerString("Trans"));
 }
 
 namespace fnv_00cb3650 {
@@ -119,9 +119,9 @@ struct InitArgs
     float time;
     char flag0, flag1, flag2, flag3, flag4;
 };
-extern const char g_012683c8_arg0[];
-void __cdecl HK2NI_00624b10(void*, void*);
-void __cdecl FUN_00458620(void*, void*);
+extern const char bhkRigidBodyT_ms_RTTI_View_arg0[];
+void __cdecl HK2NI_4(void*, void*);
+void __cdecl HK2NI_2(void*, void*);
 
 extern "C" __declspec(thread) int tls_memContext;
 struct TlsScope
@@ -243,13 +243,13 @@ void Owner::bhkRigidBodyT_CreateDisplayGeometry(ArgObj* apNode)
     else
         body = new NiNode(0);
     {
-        body->SetName(NiFixedString(g_012683c8_arg0));
+        body->SetName(NiFixedString(bhkRigidBodyT_ms_RTTI_View_arg0));
         hkTransform hk;
         reinterpret_cast<hkRotation*>(&hk.m_row0)->hkRotation_set(*reinterpret_cast<const hkQuaternion*>(&rotation));
         hk.m_row3 = vec30;
         NiTransform t;
-        HK2NI_00624b10(&t.m_Rotate, &hk.m_row0);
-        FUN_00458620(&t.m_Translate, &hk.m_row3);
+        HK2NI_4(&t.m_Rotate, &hk.m_row0);
+        HK2NI_2(&t.m_Translate, &hk.m_row3);
         body->m_kLocal.m_Rotate = t.m_Rotate;
         body->m_kLocal.m_Translate = t.m_Translate;
         bhkRigidBody_CreateDisplayGeometry(body);
@@ -271,7 +271,7 @@ struct Arg_00c9f830
     __m128 unk30;
 };
 
-struct Obj_00c9f830
+struct bhkAabbPhantom_View // src: XBOX_RETAIL_PDB 0x82432698 (old: Obj_00c9f830)
 {
     void bhkWorldObject_CopyCinfo(Arg_00c9f830* arInfo);
     void bhkAabbPhantom_GetAabb(__m128* arB);
@@ -283,9 +283,9 @@ struct Obj_00c9f830
 // pdb: bhkAabbPhantom::CopyCinfo | bhkAabbPhantom.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: bound
-void Obj_00c9f830::bhkAabbPhantom_CopyCinfo(Arg_00c9f830* arInfo)
+void bhkAabbPhantom_View::bhkAabbPhantom_CopyCinfo(Arg_00c9f830* arInfo)
 {
-    register Obj_00c9f830* pThis = this;
+    register bhkAabbPhantom_View* pThis = this;
     register Arg_00c9f830* pArg = arInfo;
 
     pThis->bhkWorldObject_CopyCinfo(pArg);
@@ -297,12 +297,12 @@ void Obj_00c9f830::bhkAabbPhantom_CopyCinfo(Arg_00c9f830* arInfo)
     pArg->unk30 = tmp[1];
 }
 
-extern __m128 DAT_01267e30;
+extern __m128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern __m128 DAT_010c71b0;
 
 void __stdcall FUN_00cb31a0_sub_a(__m128* arPos);
 
-struct FUN_00cb31a0_cls
+struct bhkRigidBodyT_View // src: XBOX_RETAIL_PDB 0x82987968 (old: FUN_00cb31a0_cls)
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     __m128 m_20;
@@ -310,8 +310,8 @@ struct FUN_00cb31a0_cls
     __m128 m_40;
 
     void Sub_b(__m128* arRot);
-    void Sub_c(FUN_00cb31a0_cls* p);
-    void bhkRigidBodyT_PostInit(FUN_00cb31a0_cls* arInfo);
+    void Sub_c(bhkRigidBodyT_View* p);
+    void bhkRigidBodyT_PostInit(bhkRigidBodyT_View* arInfo);
 };
 
 // @fnv 0x00cb31a0
@@ -319,11 +319,11 @@ struct FUN_00cb31a0_cls
 // pdb: bhkRigidBodyT::PostInit | bhkRigidBodyT.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: cinfo, tempCinfo
-void FUN_00cb31a0_cls::bhkRigidBodyT_PostInit(FUN_00cb31a0_cls* arInfo)
+void bhkRigidBodyT_View::bhkRigidBodyT_PostInit(bhkRigidBodyT_View* arInfo)
 {
     m_30 = arInfo->m_30;
     m_20 = arInfo->m_40;
-    arInfo->m_30 = DAT_01267e30;
+    arInfo->m_30 = hkVector4Zero;
     arInfo->m_40 = DAT_010c71b0;
     FUN_00cb31a0_sub_a(&arInfo->m_30);
     Sub_b(&arInfo->m_40);
@@ -340,7 +340,7 @@ struct Cls
 {
     char pad[0x20];
     Sub m_20;
-    void FUN_00c8d130(__m128* arRot);
+    void bhkRigidBody_GetRotation_2(__m128* arRot);
     Arg* bhkRigidBodyT_GetRotation(Arg* arRot);
 };
 
@@ -357,21 +357,21 @@ struct Arg
 Arg* Cls::bhkRigidBodyT_GetRotation(Arg* arRot)
 {
     __m128 buf;
-    FUN_00c8d130(&buf);
+    bhkRigidBody_GetRotation_2(&buf);
     arRot->setMulInverse(&buf, &m_20);
     return arRot;
 }
 
-struct S00cb3250_Query
+struct hkQuaternion_View19 // src: XBOX_DEBUG_PDB 0x832ae350 (old: S00cb3250_Query)
 {
-    S00cb3250_Query(int iArg, void* pOwner);  // FUN_00c66320
+    hkQuaternion_View19(int iArg, void* pOwner);  // FUN_00c66320
     __m128 m_vComponents;
 };
 
-class S00cb3250_Object
+class bhkRigidBodyT_View4 // src: XBOX_RETAIL_PDB 0x82987a70 (old: S00cb3250_Object)
 {
   public:
-    void FUN_00c8d1a0(S00cb3250_Query* arRot);
+    void bhkRigidBody_SetRotation(hkQuaternion_View19* arRot);
     void bhkRigidBodyT_SetRotation(int arRot);
     unsigned int unk00;
     unsigned int unk04;
@@ -389,10 +389,10 @@ class S00cb3250_Object
 // pdb: bhkRigidBodyT::SetRotation | bhkRigidBodyT.obj | retail, upstream name already matches, high
 // pdb params: arRot
 // pdb locals: hkq
-void S00cb3250_Object::bhkRigidBodyT_SetRotation(int arRot)
+void bhkRigidBodyT_View4::bhkRigidBodyT_SetRotation(int arRot)
 {
-    S00cb3250_Query kQuery(arRot, &m_kOwner);
-    FUN_00c8d1a0(&kQuery);
+    hkQuaternion_View19 kQuery(arRot, &m_kOwner);
+    bhkRigidBody_SetRotation(&kQuery);
 }
 
 struct ShapeFrame
@@ -800,7 +800,7 @@ struct F9_Obj
     int unk168;
     int unk16C;
     F9_Obj(int shape, const hkTransform* transform, int collisionFilterInfo);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
     static void* operator new(unsigned int n)
     {
         F9_Alloc& h = hkMemoryRouter_getInstance()->heap();
@@ -881,7 +881,7 @@ void F9_Owner::bhkSimpleShapePhantom_Init(F9_Arg* arInfo)
     mat.hkRotation_renormalize();
     F9_Obj* o = new F9_Obj(arInfo->unk04, &mat, arInfo->unk00);
     add(o);
-    o->FUN_00c905b0();
+    o->hkReferencedObject_removeReference();
     post(arInfo);
 }
 
@@ -920,9 +920,9 @@ void PositionOwner::bhkBoxShape_BuildDisplayGeometry(NiNode* apNode, int iUnused
 {
     MemContextGuard kGuard(16);
     hkVector4 kPosition;
-    kPosition.m_vComponents = (this && m_pkSource) ? m_pkSource->m_vContactPosition.m_vComponents : DAT_01267e30;
+    kPosition.m_vComponents = (this && m_pkSource) ? m_pkSource->m_vContactPosition.m_vComponents : hkVector4Zero;
     NiPoint3 kPoint;
-    FUN_00458620(&kPoint, &kPosition);
+    HK2NI_2(&kPoint, &kPosition);
     kPoint.x *= 2.0;
     kPoint.y *= 2.0;
     kPoint.z *= 2.0;
@@ -1590,7 +1590,7 @@ struct C9FA20_Data
         m_30 = _mm_setzero_ps();
     }
 };
-struct C9FA20_Owner
+struct bhkAabbPhantom_View4 // src: XBOX_RETAIL_PDB 0x82970020 (old: C9FA20_Owner)
 {
     int unk00;
     int unk04;
@@ -1604,7 +1604,7 @@ struct C9FA20_Owner
 // pdb: bhkAabbPhantom::CreateCinfo | bhkAabbPhantom.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-C9FA20_Data* C9FA20_Owner::bhkAabbPhantom_CreateCinfo(bool* arCreated)
+C9FA20_Data* bhkAabbPhantom_View4::bhkAabbPhantom_CreateCinfo(bool* arCreated)
 {
     C9FA20_TlsGuard guard;
     *arCreated = m_pData == 0;
@@ -1900,11 +1900,11 @@ class RigidBodyTransformViewBase
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3c();
     virtual void vf40();
     virtual void vf44();
@@ -1913,7 +1913,7 @@ class RigidBodyTransformViewBase
     virtual void vf50();
     virtual void vf54();
     virtual void vf58();
-    virtual void vf5c();
+    virtual void hkpCharacterMotion_applyForce();
     virtual void vf60();
     virtual void vf64();
     virtual void vf68();

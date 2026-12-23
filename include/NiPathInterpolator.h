@@ -36,9 +36,9 @@ class NiPathInterpolator : public NiKeyBasedInterpolator
     virtual void vf58();
     virtual NiAnimationKey* GetChannelKeys(unsigned short usChannel) const;
     virtual unsigned char GetColorKeySize(unsigned short usChannel) const;
-    virtual void vf61(unsigned short usChannel);
+    virtual void NiBSplineInterpolator_GetAllocatedSize(unsigned short usChannel);
 
-    void GuaranteeTimeRange_00a3dc50(float m_fStartTime, float m_fMaximumDistance);
+    void GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance);
     void* GetKeyCount(short usChannel);
     int GetValueByIndex(short arg);
     int GetKeyArray(short usChannel);
@@ -46,16 +46,16 @@ class NiPathInterpolator : public NiKeyBasedInterpolator
     int GetChannelIndex(unsigned short usChannel);
     void* GenPathInterp(void* pData, int i1, int i2, float fTime);
     NiPoint3 GenPathInterp(int i1, int i2, float fTime);
-    void ProcessClone_00a3dc80(CloningProcess& kCloning);
-    bool RegisterStreamables_00a3dcc0(void* pkStream);
+    void NiPathInterpolator_ProcessClone(CloningProcess& kCloning);
+    bool NiPathInterpolator_RegisterStreamables(void* pkStream);
     void GetRange(float* pfMin, float* pfMax);
     void ReadFromStream(NiStream* source);
     void WriteToStream(NiStream* pStream);
     void AppendString(StrArr* pkStrings);
     void CopyMemberData(NiPathInterpolator* pDest, CloningProcess& kCloning);
-    void CopyMembers_00a3f2f0(NiPathInterpolator* pDest, CloningProcess& kCloning);
-    void LinkObject_00a3ee80(NiStream& stream);
-    bool IsEqual_00a3e7b0(NiObject* pkObject);
+    void NiPathInterpolator_CopyMembers(NiPathInterpolator* pDest, CloningProcess& kCloning);
+    void NiPathInterpolator_LinkObject(NiStream& stream);
+    bool NiPathInterpolator_IsEqual(NiObject* pkObject);
     bool BaseIsEqual(NiObject* pkObject);
     bool PartialLengthsEqual(NiPathInterpolator* pkPath);
     int GetPathKeys(int& uiNumKeys, int& eType, char& ucSize);

@@ -32,8 +32,8 @@ public:
 
     void* __thiscall DestroyAndFree(unsigned int flags);
     ~CombatCoverMap();
-    void* __thiscall FUN_00983100(unsigned int flags);
-    void __thiscall FUN_00983130();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall CombatCoverMap_Destructor();
 
     void* GetFirstPos();
     void GetNext(void*& pos, unsigned int& uiKey, ReservedCoverLocation*& pValue);

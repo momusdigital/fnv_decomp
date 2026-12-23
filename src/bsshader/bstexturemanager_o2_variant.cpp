@@ -127,7 +127,7 @@ struct TextureResourceList : NiTPointerListBase<NiTPointerAllocator<unsigned int
     char* RemovePos(void*& position);
 };
 
-struct FUN_00b6dd00_Owner
+struct BSTextureManager_View5 // src: XBOX_RETAIL_PDB 0x828a6920 (old: FUN_00b6dd00_Owner)
 {
     char m_acPad[0x78];
     TextureResourceList m_kList;
@@ -139,7 +139,7 @@ struct FUN_00b6dd00_Owner
 // pdb: BSTextureManager::Update | BSTextureManager.obj | retail, upstream name already matches, high
 // pdb params: apCamera, abMenuMode
 // pdb locals: it, ptexData
-void FUN_00b6dd00_Owner::BSTextureManager_Update(int apCamera, bool abMenuMode)
+void BSTextureManager_View5::BSTextureManager_Update(int apCamera, bool abMenuMode)
 {
     void* pvPos = *(void**)((char*)this + 0x78);
     while (pvPos)
@@ -287,7 +287,7 @@ struct Renderer
     virtual void slot49();
     virtual RenderTarget* GetTarget();
 };
-extern Renderer* DAT_011f9508;
+extern Renderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 extern Renderer* formatRenderer;
 extern int DAT_011bf400;
 struct ResourceList
@@ -312,7 +312,7 @@ struct EmptyList
     }
     ~EmptyList();
 };
-struct FUN_00b6dd80
+struct BSTextureManager_View2 // src: XBOX_RETAIL_PDB 0x828a69b0 (old: FUN_00b6dd80)
 {
     ResourceList active[5];
     ResourceList inactive[5];
@@ -324,14 +324,15 @@ struct FUN_00b6dd80
     NiPointer<Resource> other;
     void Query(Renderer*, int, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*,
                unsigned int*);
-    FUN_00b6dd80();
+    BSTextureManager_View2();
 };
 // @fnv 0x00b6dd80
+// src: XBOX_RETAIL_PDB 0x828a69b0
 // pdb: BSTextureManager::BSTextureManager | BSTextureManager.obj | retail, object-file gap fill, high
 // pdb locals: uishadowWidth, pgroup, uimainDBWidth, uimainRTWidth, uimainRTHeight, uimainDBHeight, uishadowHeight, emultiSamplePreference, prenderer, uflags, iEDRAMFormat, iD3DFormat, eMSAAType, i
-FUN_00b6dd80::FUN_00b6dd80()
+BSTextureManager_View2::BSTextureManager_View2()
 {
-    Renderer* renderer = DAT_011f9508;
+    Renderer* renderer = BSShaderManager_pRenderer;
     unsigned int width, height, unused1, unused2, samples, mode;
     unsigned int width2, height2;
     Format* format;
@@ -472,7 +473,7 @@ struct Ptr208
     ~Ptr208();
 };
 
-struct FUN_00b97a80
+struct ImageSpaceManager_View3 // src: XBOX_RETAIL_PDB 0x828c5e18 (old: FUN_00b97a80)
 {
     int unk000;
     PrimArray<void*> m_kArray;
@@ -664,15 +665,16 @@ struct FUN_00b97a80
     float m_f310;
     float m_f314;
 
-    FUN_00b97a80();
+    ImageSpaceManager_View3();
     void Reset();
 };
 
 // @fnv 0x00b97a80
+// src: XBOX_RETAIL_PDB 0x828c5f18
 // pdb: ImageSpaceManager::RenderEffect | ImageSpaceManager.obj | debug, object-file run extension, low
 // pdb params: aiEffect, apRenderer, apSourceBuffer, apDestinationBuffer, apParam, abEndFrame
 // pdb locals: tempMemContext, peffect
-FUN_00b97a80::FUN_00b97a80() : m_kArray(0x74, 1)
+ImageSpaceManager_View3::ImageSpaceManager_View3() : m_kArray(0x74, 1)
 {
     m_f214 = 0.0f;
     m_f218 = 0.0f;

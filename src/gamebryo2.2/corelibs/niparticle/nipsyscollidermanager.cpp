@@ -10,11 +10,11 @@
 #include "../../../../include/NiPSysData.h"
 
 extern "C" void* NiPSysColliderManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202780 (old: g_01202780)
-extern int DAT_010c008c;
+extern int NiPSysColliderManager_vftable; // src: EXE 0x010c008c (old: DAT_010c008c)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 void __cdecl _delete(void*, unsigned int);
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_2(void*);
 
 struct Owner
 {
@@ -54,7 +54,7 @@ NiPSysColliderManager* __cdecl NiPSysColliderManager_CreateObject()
     if (p)
     {
         reinterpret_cast<NiPSysPositionModifier*>(p)->NiPSysPositionModifier::NiPSysPositionModifier();
-        *(int**)p = &DAT_010c008c;
+        *(int**)p = &NiPSysColliderManager_vftable;
         p->m_spColliders = 0;
         return p;
     }
@@ -131,7 +131,7 @@ bool NiPSysColliderManager::RegisterStreamables(NiStream& kStream)
 // pdb params: kStream
 void NiPSysColliderManager::SaveBinary(NiStream& kStream)
 {
-    NiPSysModifier::FUN_00c31950(kStream);
+    NiPSysModifier::NiPSysModifier_SaveBinary(kStream);
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spColliders));
 }
 
@@ -158,7 +158,7 @@ void NiPSysColliderManager::GetViewerStrings(NiViewerStringsArray* strings)
 {
     StrArr* pkStrings = reinterpret_cast<StrArr*>(strings);
     static_cast<ModifierViewerStrings*>(static_cast<NiPSysModifier*>(this))->GetViewerStrings(pkStrings);
-    char* pcString = _FUN_00a7d330(NiPSysColliderManager_ms_RTTI);
+    char* pcString = NiGetViewerString_2(NiPSysColliderManager_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
@@ -208,7 +208,7 @@ NiObject* NiPSysColliderManager::MakeClone(CloningProcess& cp)
     if (pkNew != 0)
     {
         reinterpret_cast<NiPSysPositionModifier*>(pkNew)->NiPSysPositionModifier::NiPSysPositionModifier();
-        *(int**)pkNew = &DAT_010c008c;
+        *(int**)pkNew = &NiPSysColliderManager_vftable;
     }
     else
     {

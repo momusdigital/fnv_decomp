@@ -26,12 +26,12 @@ void hkpPhysicsContextWorldListener::WorldAddedCallback(hkpWorld* world) {
  reinterpret_cast<Context*>(world)->hkpWorld_addWorldPostSimulationListener(value);
 }
 
-struct S_00de2980_World { int ClearValue(hkpWorldPostSimulationListener* p); };
+struct hkpWorld_View96 { int ClearValue(hkpWorldPostSimulationListener* p); };
 // @fnv 0x00de2980
-// src: GUESS 0x00de2980 (confidence: low)
-void hkpPhysicsContextWorldListener::UpdateFields_00de2980(void* world) throw()
+// src: XBOX_RETAIL_PDB 0x82ae7a60
+void hkpPhysicsContextWorldListener::hkpContactPointViewer_worldRemovedCallback(void* world) throw()
 {
-    S_00de2980_World* pWorld = static_cast<S_00de2980_World*>(world);
+    hkpWorld_View96* pWorld = static_cast<hkpWorld_View96*>(world);
     pWorld->ClearValue(static_cast<hkpWorldPostSimulationListener*>(
         static_cast<hkpContactPointViewer*>(this)));
 }
@@ -47,11 +47,11 @@ hkpContactPointViewer::hkpContactPointViewer(void* contexts, void* color)
 
 struct ContactArray { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; void** data; int size; };
 __forceinline hkpWorldPostSimulationListener::~hkpWorldPostSimulationListener() throw() {
-    static_cast<hkpContactPointViewer*>(this)->hkpWorldViewerBase::FUN_00ddcc60();
+    static_cast<hkpContactPointViewer*>(this)->hkpWorldViewerBase::hkpWorldViewerBase_Destructor();
 }
 __forceinline hkpContactPointViewer::~hkpContactPointViewer() throw() {
     for (int i = 0; this->contacts && i < this->contacts->size; ++i)
-        this->hkpPhysicsContextWorldListener::UpdateFields_00de2980(this->contacts->data[i]);
+        this->hkpPhysicsContextWorldListener::hkpContactPointViewer_worldRemovedCallback(this->contacts->data[i]);
 }
 // @fnv 0x00de2a40
 // src: XBOX_RETAIL_PDB 0x00de2a40
@@ -111,16 +111,16 @@ struct S_00de2fa0_Base0 {
     int unk24;
 };
 
-struct S_00de2fa0 : S_00de2fa0_Base0, hkpWorldPostSimulationListener {
+struct hkpContactPointViewer_View : S_00de2fa0_Base0, hkpWorldPostSimulationListener { // src: XBOX_RETAIL_PDB 0x82ae7f00 (old: S_00de2fa0)
     virtual void postSimulationCallback(hkpWorld* a);
-    void drawAllContactPointsInIsland_00de2da0(void* island);
+    void hkpContactPointViewer_drawAllContactPointsInIsland(void* island);
 };
 
 // Writes profiler markers to the TLS stream, then iterates the array returned by vfn_0c and calls FUN_00de2da0 on each element.
 // @fnv 0x00de2fa0
 // pdb: hkpContactPointViewer::postSimulationCallback | hkpContactPointViewer.obj | retail, vtable slot, high
 // pdb params: world
-void S_00de2fa0::postSimulationCallback(hkpWorld* apArg) {
+void hkpContactPointViewer_View::postSimulationCallback(hkpWorld* apArg) {
     hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
     char* p = stream->m_end.m_storage;
     if (p < stream->m_capacityMinus16.m_storage) {
@@ -132,7 +132,7 @@ void S_00de2fa0::postSimulationCallback(hkpWorld* apArg) {
 
     S_00de2fa0_Array* arr = vfn_0c(apArg);
     for (int i = 0; i < arr->m_iElementCount; ++i) {
-        drawAllContactPointsInIsland_00de2da0(arr->m_data[i]);
+        hkpContactPointViewer_drawAllContactPointsInIsland(arr->m_data[i]);
     }
 
     hkMonitorStream* stream2 = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
@@ -179,7 +179,7 @@ struct HkDisplayConvexObj
     unsigned short m_u04;
     unsigned short unk06;
 
-    HkDisplayConvexObj* FUN_00de1d20(HkArrayPairBlock* a1);
+    HkDisplayConvexObj* hkDisplayConvex_Constructor(HkArrayPairBlock* a1);
 };
 
 HkAllocHolder* __cdecl hkMemoryRouter_getInstance() throw();
@@ -223,7 +223,7 @@ HkDisplayConvexObj* FUN_00de4340_cls::GetOrCreateConvex(HkArrayRaw* a1)
         h = hkMemoryRouter_getInstance();
         pMemory = h->m_pAllocator->Alloc(0x60);
         ((HkDisplayConvexObj*)pMemory)->m_u04 = 0x60;
-        m_pConvex = ((HkDisplayConvexObj*)pMemory)->FUN_00de1d20(pPairBlock);
+        m_pConvex = ((HkDisplayConvexObj*)pMemory)->hkDisplayConvex_Constructor(pPairBlock);
 
         h = hkMemoryRouter_getInstance();
         if (a1->m_iArrayLength == (int)(a1->m_uCapFlags & 0x3fffffffu))
@@ -431,11 +431,11 @@ struct Cont {
 };
 
 // @fnv 0x00de2da0
-// src: EXE 0x00de2da0
+// src: XBOX_RETAIL_PDB 0x82ae7f00 (was EXE)
 // pdb: hkpContactPointViewer::drawAllContactPointsInIsland | hkpContactPointViewer.obj | retail, string-set bridge, high
 // pdb params: island
 // pdb locals: HKLOOP_sectorIndex, contactPoints
-void hkpContactPointViewer::drawAllContactPointsInIsland_00de2da0(Cont* island)
+void hkpContactPointViewer::hkpContactPointViewer_drawAllContactPointsInIsland(Cont* island)
 
 {
 

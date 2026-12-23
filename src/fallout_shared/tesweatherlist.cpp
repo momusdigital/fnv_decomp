@@ -70,13 +70,14 @@ struct ListX
     ListX* m_next;
     ~ListX();
 };
-struct FUN_00582320 : ListX
+struct TESWeatherList_View4 : ListX // src: XBOX_RETAIL_PDB 0x8239cbe8 (old: FUN_00582320)
 {
-    ~FUN_00582320();
+    ~TESWeatherList_View4();
 };
 // @fnv 0x00582320
+// src: XBOX_RETAIL_PDB 0x8239cbe8
 // pdb: TESWeatherList::~TESWeatherList | TESWeatherList.obj | debug, object-file gap fill, medium
-FUN_00582320::~FUN_00582320()
+TESWeatherList_View4::~TESWeatherList_View4()
 {
     ((TESWeatherList*)this)->FlushList();
 }
@@ -101,11 +102,11 @@ FUN_00582570_Data* FUN_00582570_Data::ClearFields_00582570()
 }
 
 unsigned int __cdecl DialogueRandom();
-struct FUN_005827d0_list : public BSSimpleList<WeatherEntry*>
+struct TESWeatherList_View7 : public BSSimpleList<WeatherEntry*> // src: XBOX_RETAIL_PDB 0x8239caa0 (old: FUN_005827d0_list)
 {
     TESWeather* TESWeatherList_GetRandomWeather();
 };
-struct FUN_005827d0_node
+struct NiPoint3_View201 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_005827d0_node)
 {
     WeatherEntry*& _ref_006815c0();
 };
@@ -114,7 +115,7 @@ struct FUN_005827d0_node
 // src: XBOX_PDB 0x005827d0
 // pdb: TESWeatherList::GetRandomWeather | TESWeatherList.obj | retail, upstream name already matches, high
 // pdb locals: uiSum, pCurrentNode, uiLow, uiHigh, pEntry, uiRand, i
-TESWeather* FUN_005827d0_list::TESWeatherList_GetRandomWeather()
+TESWeather* TESWeatherList_View7::TESWeatherList_GetRandomWeather()
 {
     BSSimpleList<WeatherEntry*>* pCurrent7;
     {
@@ -122,13 +123,13 @@ TESWeather* FUN_005827d0_list::TESWeatherList_GetRandomWeather()
         pCurrent7 = this;
         while (pCurrent7)
         {
-            if (((FUN_005827d0_node*)pCurrent7)->_ref_006815c0())
+            if (((NiPoint3_View201*)pCurrent7)->_ref_006815c0())
             {
-                if (((FUN_005827d0_node*)pCurrent7)->_ref_006815c0()->pChanceVar)
-                    uiTotalChance5 += (unsigned int)((FUN_005827d0_node*)pCurrent7)
+                if (((NiPoint3_View201*)pCurrent7)->_ref_006815c0()->pChanceVar)
+                    uiTotalChance5 += (unsigned int)((NiPoint3_View201*)pCurrent7)
                                           ->_ref_006815c0()->pChanceVar->GetValue();
                 else
-                    uiTotalChance5 += ((FUN_005827d0_node*)pCurrent7)->_ref_006815c0()->uiChance;
+                    uiTotalChance5 += ((NiPoint3_View201*)pCurrent7)->_ref_006815c0()->uiChance;
             }
             pCurrent7 = pCurrent7->GetNext();
         }
@@ -146,7 +147,7 @@ TESWeather* FUN_005827d0_list::TESWeatherList_GetRandomWeather()
             pIter4 = this;
             while (pIter4)
             {
-                pEntry = ((FUN_005827d0_node*)pIter4)->_ref_006815c0();
+                pEntry = ((NiPoint3_View201*)pIter4)->_ref_006815c0();
                 if (pEntry)
                 {
                     unsigned int m_uiWeatherChance =
@@ -179,7 +180,7 @@ struct FUN_005827d0_shell
 {
     bool TESWeatherList_GetRandomWeather();
 };
-struct FUN_005825a0_shell : public TESWeatherList
+struct TESWeatherList_View5 : public TESWeatherList // src: XBOX_RETAIL_PDB 0x8239cc20 (old: FUN_005825a0_shell)
 {
     void CopyWeatherList(const TESWeatherList* apCopyWL, bool abAppend);
 };
@@ -187,7 +188,7 @@ struct FUN_005825a0_shell : public TESWeatherList
 // pdb: TESWeatherList::CopyComponent | TESWeatherList.obj | retail, call graph, high
 // pdb params: apCopyWL, abAppend
 // pdb locals: pCurrentNode, pNewEntry
-void FUN_005825a0_shell::CopyWeatherList(const TESWeatherList* apCopyWL, bool abAppend)
+void TESWeatherList_View5::CopyWeatherList(const TESWeatherList* apCopyWL, bool abAppend)
 {
     if (!apCopyWL)
         return;
@@ -214,7 +215,7 @@ struct BSSimpleListTESRaceSize
 bool __fastcall _ref_008256d0(void* pObject);
 int __cdecl _memcmp(const void* pDest, const void* pSrc, unsigned int uiSize);
 
-struct FUN_00582690_shell : public TESWeatherList
+struct TESWeatherList_View6 : public TESWeatherList // src: XBOX_DEBUG_PDB 0x8271b3f8 (old: FUN_00582690_shell)
 {
     bool TESWeatherList_CompareComponent(TESWeatherList* apCompareWL);
 };
@@ -225,7 +226,7 @@ struct FUN_00582690_shell : public TESWeatherList
 // pdb: TESWeatherList::CompareComponent | TESWeatherList.obj | debug, call graph, high
 // pdb params: apCompareWL
 // pdb locals: pThisNode, bFound, pCompNode
-bool FUN_00582690_shell::TESWeatherList_CompareComponent(TESWeatherList* apCompareWL)
+bool TESWeatherList_View6::TESWeatherList_CompareComponent(TESWeatherList* apCompareWL)
 {
     BSSimpleList<WeatherEntry*>* pThisNode;
     bool bFound;
@@ -268,22 +269,22 @@ bool FUN_00582690_shell::TESWeatherList_CompareComponent(TESWeatherList* apCompa
 L_end:;
 }
 
-class SrcListBase_b6402
+class TESRegionData_View5 // src: XBOX_RETAIL_PDB 0x8231c920 (old: SrcListBase_b6402)
 {
   public:
-    virtual ~SrcListBase_b6402();
+    virtual ~TESRegionData_View5();
     unsigned int m_04;
-    SrcListBase_b6402(class SrcRecord_b6402* aSrc);
+    TESRegionData_View5(class SrcRecord_b6402* aSrc);
 };
 
-class SrcListItem_b6402
+class TESWeatherList_View2 // src: XBOX_RETAIL_PDB 0x8239cba8 (old: SrcListItem_b6402)
 {
   public:
     unsigned int m_00;
     unsigned int m_04;
-    SrcListItem_b6402();
-    ~SrcListItem_b6402();
-    void CopyFrom(const SrcListItem_b6402* aSrc, bool abAppend);
+    TESWeatherList_View2();
+    ~TESWeatherList_View2();
+    void CopyFrom(const TESWeatherList_View2* aSrc, bool abAppend);
 };
 
 class SrcRecord_b6402
@@ -302,21 +303,21 @@ class SrcRecord_b6402
     virtual void v0a();
     virtual void v0b();
     unsigned int m_04;
-    SrcListItem_b6402 m_08;
+    TESWeatherList_View2 m_08;
 };
 
-class FUN_004f5140 : public SrcListBase_b6402
+class TESRegionDataWeather_View2 : public TESRegionData_View5 // src: EXE 0x01023e18 (old: FUN_004f5140)
 {
   public:
-    virtual ~FUN_004f5140();
-    SrcListItem_b6402 m_08;
+    virtual ~TESRegionDataWeather_View2();
+    TESWeatherList_View2 m_08;
 
-    FUN_004f5140(SrcRecord_b6402* aSrc);
+    TESRegionDataWeather_View2(SrcRecord_b6402* aSrc);
 };
 
 // Constructs a list copy from a source record, copying its item list without appending.
 // @fnv 0x004f5140
-FUN_004f5140::FUN_004f5140(SrcRecord_b6402* aSrc) : SrcListBase_b6402(aSrc)
+TESRegionDataWeather_View2::TESRegionDataWeather_View2(SrcRecord_b6402* aSrc) : TESRegionData_View5(aSrc)
 {
     m_08.CopyFrom(&aSrc->m_08, false);
 }
@@ -333,7 +334,7 @@ struct WeatherSaveEntry
 bool __cdecl IsEndianSwapNeeded();
 void __cdecl WriteWeatherData(void* apDest, void* apData, unsigned int auiSize);
 
-struct FUN_00582380_shell : public TESWeatherList
+struct TESWeatherList_View : public TESWeatherList // src: XBOX_RETAIL_PDB 0x8239c710 (old: FUN_00582380_shell)
 {
     int GetSize();
     void TESWeatherList_Save(void* aeChunkID);
@@ -345,7 +346,7 @@ struct FUN_00582380_shell : public TESWeatherList
 // pdb: TESWeatherList::Save | TESWeatherList.obj | retail, call graph, high
 // pdb params: aeChunkID
 // pdb locals: uiCount, tmpArray, pCurrentNode, i
-void FUN_00582380_shell::TESWeatherList_Save(void* aeChunkID)
+void TESWeatherList_View::TESWeatherList_Save(void* aeChunkID)
 {
     unsigned int ItemUpdateArray = GetSize();
     if (ItemUpdateArray > 0)

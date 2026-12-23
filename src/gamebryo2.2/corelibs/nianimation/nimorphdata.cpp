@@ -25,14 +25,14 @@ void* __cdecl NiMorphData_GetRTTI()
     return &NiMorphData_ms_RTTI;
 }
 
-extern int DAT_010976fc;
+extern int NiMorphData_vftable; // src: EXE 0x010976fc (old: DAT_010976fc)
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x00a41a00
 // pdb: NiMorphData::`scalar deleting destructor' | NiMorphData.obj | retail, object-file run extension, low
 void* __fastcall DestroyMorphData(NiMorphData* self, int, unsigned int auiFlags)
 {
     void* p = self->m_aMorphTargets;
-    *(void**)self = (void*)&DAT_010976fc;
+    *(void**)self = (void*)&NiMorphData_vftable;
     if (p)
         ((DestroyMorphTargetFn)DestroyMorphTarget)((NiMorphData::MorphTarget*)p, 3);
     ((NiRefObject*)self)->NiRefObject::~NiRefObject();
@@ -309,8 +309,8 @@ struct ViewerStrings
 extern "C" void* NiMorphData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3e74 (old: g_011f3e74)
 
 char* NiViewerStrings_NiGetViewerString_Title(const char* pcName);
-char* NiGetViewerString_00a7d510(const char* pcPrefix, unsigned int uiValue);
-char* NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
+char* NiGetViewerString_8(const char* pcPrefix, unsigned int uiValue);
+char* NiGetViewerString_11(const char* pcPrefix, const char* pcValue);
 
 void __stdcall AppendCameraPathEntries(ViewerStrings* pStrings);
 
@@ -326,18 +326,19 @@ inline const char* MorphTargetName(const NiMorphData::MorphTarget* target)
 
 // Appends the base object's strings, the target and vertex counts, a MorphTargets header, and each target's name to pkStrings.
 // @fnv 0x00a41ea0
+// src: XBOX_RETAIL_PDB 0x82ba8550
 // pdb: NiMorphData::GetViewerStrings | NiMorphData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 // pdb locals: ui, pkTarget
-void __fastcall AppendMorphViewerStrings(NiMorphData* self, int, ViewerStrings* pkStrings)
+void __fastcall NiMorphData_GetViewerStrings(NiMorphData* self, int, ViewerStrings* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
     pkStrings->Add(NiViewerStrings_NiGetViewerString_Title((const char*)NiMorphData_ms_RTTI));
-    pkStrings->Add(NiGetViewerString_00a7d510("m_uiNumTargets", self->m_uiNumTargets));
-    pkStrings->Add(NiGetViewerString_00a7d510("m_uiNumVertsPerTarget", self->m_uiNumVertsPerTarget));
+    pkStrings->Add(NiGetViewerString_8("m_uiNumTargets", self->m_uiNumTargets));
+    pkStrings->Add(NiGetViewerString_8("m_uiNumVertsPerTarget", self->m_uiNumVertsPerTarget));
     pkStrings->Add(NiViewerStrings_NiGetViewerString_Title("MorphTargets"));
     for (unsigned int i = 0; i < self->m_uiNumTargets; i++)
-        pkStrings->AddInl(NiGetViewerString_00a7d5e0("m_pcName", MorphTargetName(self->GetTarget(i))));
+        pkStrings->AddInl(NiGetViewerString_11("m_pcName", MorphTargetName(self->GetTarget(i))));
 }
 
 template <class T> inline unsigned int FNVReadElements(NiBinaryStream& stream, const T* data, unsigned int count)
@@ -347,9 +348,10 @@ template <class T> inline unsigned int FNVReadElements(NiBinaryStream& stream, c
 }
 // Reads count unsigned int elements from the input stream via FNVReadElements.
 // @fnv 0x00a41770
+// src: XBOX_RETAIL_PDB 0x828690f8
 // pdb: NiStreamLoadBinary<float> | BSDecalPVExtraData.obj | retail, call graph, high
 // pdb params: kStream, pValue, uiNumEls
-void __cdecl ReadElements(NiStream* kStream, const unsigned int* pValue, unsigned int uiNumEls)
+void __cdecl NiStreamLoadBinary_2(NiStream* kStream, const unsigned int* pValue, unsigned int uiNumEls)
 {
     NiBinaryStream* stream = &kStream->Istr();
     FNVReadElements(*stream, pValue, uiNumEls);
@@ -368,9 +370,10 @@ inline void* __cdecl operator new[](size_t uiSize)
 
 // Reads the name and optional morph weight, then allocates and fills the vertex positions.
 // @fnv 0x00a41940
+// src: XBOX_RETAIL_PDB 0x82ba7e70
 // pdb: NiMorphData::MorphTarget::LoadBinary | NiMorphData.obj | retail, object-file run extension, low
 // pdb params: kStream, uiNumVerts
-void __fastcall LoadMorphTarget(NiMorphData::MorphTarget* self, int, NiStream& kStream, unsigned int m_uiScaleCount)
+void __fastcall NiMorphData_MorphTarget_LoadBinary(NiMorphData::MorphTarget* self, int, NiStream& kStream, unsigned int m_uiScaleCount)
 {
     if (kStream.version() < 0x14010001)
         kStream.ReadFixedString(self->m_kName);

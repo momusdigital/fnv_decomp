@@ -12,12 +12,13 @@
 
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_00828590, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls SummonCreatureEffect_Destructor, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x00828560
+// src: XBOX_RETAIL_PDB 0x825dc910
 // pdb: SummonCreatureEffect::`scalar deleting destructor' | SummonCreatureEffect.obj | retail, vtable slot, high
-void* SummonCreatureEffect::FUN_00828560(unsigned int flags)
+void* SummonCreatureEffect::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00828590();
+    SummonCreatureEffect_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -33,11 +34,11 @@ int __thiscall SummonCreatureEffect::GetZero(int a, int b, int c)
 }
 
 // @fnv 0x00829720
-// src: XBOX_PDB 0x00829720
+// src: XBOX_RETAIL_PDB 0x825dc640 (was XBOX_PDB)
 // pdb: SummonCreatureEffect::GetSaveSize | SummonCreatureEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: isize
-unsigned short __thiscall SummonCreatureEffect::GetSaveSize_00829720(Actor* apActor)
+unsigned short __thiscall SummonCreatureEffect::SummonCreatureEffect_GetSaveSize(Actor* apActor)
 {
     unsigned short isize = 0;
     isize += AssociatedItemEffect::GetSaveSize(apActor);
@@ -62,12 +63,12 @@ void SummonCreatureEffect::LoadAssociatedItemEffect(Actor* apActor)
 {
     unsigned int id;
     unsigned char bforcedToZero;
-    FUN_00806e30(apActor);
+    AssociatedItemEffect_LoadGame(apActor);
     // This call consumes the forced-to-zero flag returned in AL by the numeric-ID loader.
     typedef void (__thiscall TESSaveLoadGame::*LoadNumericID)(unsigned int*, int);
     typedef unsigned char (__thiscall TESSaveLoadGame::*LoadNumericIDWithFlag)(unsigned int*, int);
     bforcedToZero = (g_TESSaveLoadGame->*reinterpret_cast<LoadNumericIDWithFlag>(
-        static_cast<LoadNumericID>(&TESSaveLoadGame::FUN_00857aa0)))(&id, 4);
+        static_cast<LoadNumericID>(&TESSaveLoadGame::TESSaveLoadGame_LoadNumericID)))(&id, 4);
     pSummonedCreature = (Actor*)id;
     g_TESSaveLoadGame->ReadTypedData(&bTargetSet, 1);
     if (!id && !bforcedToZero)
@@ -152,7 +153,7 @@ struct GlobalObject2_0040c150
 {
     int* Setting_Int();
 };
-extern GlobalObject2_0040c150 g_011d171c;
+extern GlobalObject2_0040c150 iMaxPlayerSummonedCreatures; // src: XBOX_RETAIL_PDB 0x83019e58 (old: g_011d171c)
 extern float DAT_01015f5c;
 
 // @fnv 0x00829970
@@ -183,7 +184,7 @@ void SummonCreatureEffect::LimitPlayerSummonedCreatures()
         }
         node = node->_ref_00726070();
     }
-    if (bestEffect && bestAge > *g_011d171c.Setting_Int())
+    if (bestEffect && bestAge > *iMaxPlayerSummonedCreatures.Setting_Int())
         bestEffect->Dispel(false);
 }
 
@@ -225,25 +226,25 @@ struct S_008287e0_Item
 struct S_008287e0_Temp
 {
     void PlaySequence(const char* apcSequenceName);
-    void* FUN_00490e40();
+    void* AnimIdle_GetSequence();
 };
 
-struct S_008287e0_Magic
+struct MagicItem_View6 // src: XBOX_RETAIL_PDB 0x8226ab70 (old: S_008287e0_Magic)
 {
-    void FUN_0040a420(bool abNow);
+    void MagicItem_Preload(bool abNow);
 };
 
 // @fnv 0x008287e0
-// src: XBOX_PDB 0x008287e0
+// src: XBOX_RETAIL_PDB 0x825dceb0 (was XBOX_PDB)
 // pdb: SummonCreatureEffect::Start | SummonCreatureEffect.obj | retail, unique string literal, high
 // pdb locals: psummonObject, move, psequenceName, pownerActor, peffect, summonLocation
-void SummonCreatureEffect::Start_008287e0()
+void SummonCreatureEffect::SummonCreatureEffect_Start()
 {
-    Actor* ref = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
+    Actor* ref = FUN_0059bb30() ? FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
     if (!ref)
         return;
 
-    AppearRotation = *ref->FUN_00430830();
+    AppearRotation = *ref->TESObjectREFR_GetAngleOnReference();
     AppearLocation = *static_cast<const Actor*>(ref)->GetPos();
     NiPoint3 point;
     if (SelectRecord(ref, (int)pSummonedCreature, &point))
@@ -252,14 +253,14 @@ void SummonCreatureEffect::Start_008287e0()
     const char* m_pIdleForm = "SpecialIdle_SummonEffect";
     NiPoint3 vel = 64.0f * NiPoint3(-NiSin_005c53d0(-AppearRotation.z), NiCos(-AppearRotation.z), 0.0f);
     void* m_kModelObjectsItem =
-        BSTempEffectParticle_Spawn(ref->FUN_008d6f30(), 1.0f, ((S_008287e0_Item*)GetHavokWorldObjectCountInSceneGraph_0084e3a0())->FUN_00825c00()->vfn05(), vel, AppearLocation, 1.0f, 7, 0);
+        BSTempEffectParticle_Spawn(ref->FUN_008d6f30(), 1.0f, ((S_008287e0_Item*)TESForm_GetFormID())->FUN_00825c00()->vfn05(), vel, AppearLocation, 1.0f, 7, 0);
     ((S_008287e0_Temp*)m_kModelObjectsItem)->PlaySequence(m_pIdleForm);
-    void* pAVObject = ((S_008287e0_Temp*)m_kModelObjectsItem)->FUN_00490e40();
+    void* pAVObject = ((S_008287e0_Temp*)m_kModelObjectsItem)->AnimIdle_GetSequence();
     fAppearTime = FindTimeForNoteKey(pAVObject, m_pIdleForm, "Hit");
 
     if (!bcached && FUN_0044ddc0())
     {
-        ((S_008287e0_Magic*)FUN_0044ddc0())->FUN_0040a420(false);
+        ((MagicItem_View6*)FUN_0044ddc0())->MagicItem_Preload(false);
         bcached = true;
     }
 }
@@ -281,9 +282,9 @@ SummonCreatureEffect::SummonCreatureEffect(MagicCaster* apCaster, MagicItem* apS
     bcached = 0;
 }
 
-struct FUN_0044ddc0_ret
+struct MagicItem_View3 // src: XBOX_RETAIL_PDB 0x8226ab70 (old: FUN_0044ddc0_ret)
 {
-    void FUN_0040a420(int abNow);
+    void MagicItem_Preload(int abNow);
 };
 
 // @fnv 0x00828610
@@ -301,7 +302,7 @@ SummonCreatureEffect* SummonCreatureEffect::CloneObject()
     obj->bPlacement = bPlacement;
     if (bcached != 0 && obj->bcached == 0 && FUN_0044ddc0())
     {
-        ((FUN_0044ddc0_ret*)FUN_0044ddc0())->FUN_0040a420(0);
+        ((MagicItem_View3*)FUN_0044ddc0())->MagicItem_Preload(0);
     }
     obj->bcached = bcached;
     return obj;
@@ -319,7 +320,7 @@ SummonCreatureEffect* __cdecl SummonCreatureEffect_Instantiate(MagicCaster* apCa
 
 struct FxnNode
 {
-    Actor* FUN_00822b40();
+    Actor* MagicTarget_GetTargetAsActor();
     int FUN_0045cd60();
     void HighProcess_FadeAndDelete(Actor* apActor);
     void FUN_0040b800(int a);
@@ -332,16 +333,16 @@ void __cdecl CommandEffect_CleanupCommandedActor(Actor* apTarget, Actor* apCaste
 // pdb locals: pownerActor
 void SummonCreatureEffect::CleanupSummonedCreature()
 {
-    Actor* a = (this->FUN_0059bb30() != 0) ? this->FUN_0059bb30()->FUN_00822b40() : 0;
+    Actor* a = (this->FUN_0059bb30() != 0) ? this->FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
     if (this->pSummonedCreature != 0 && a != 0)
     {
-        if (this->pSummonedCreature->FUN_008d8520() != 0 && ((FxnNode*)this->pSummonedCreature->FUN_008d8520())->FUN_0045cd60() == 0)
+        if (this->pSummonedCreature->BSShaderNoLightingProperty_GetBaseTexture() != 0 && ((FxnNode*)this->pSummonedCreature->BSShaderNoLightingProperty_GetBaseTexture())->FUN_0045cd60() == 0)
         {
             if (!this->pSummonedCreature->HasHealth(false))
             {
                 this->pSummonedCreature->Actor_Kill(0, 0.0f);
             }
-            ((FxnNode*)this->pSummonedCreature->FUN_008d8520())->HighProcess_FadeAndDelete(this->pSummonedCreature);
+            ((FxnNode*)this->pSummonedCreature->BSShaderNoLightingProperty_GetBaseTexture())->HighProcess_FadeAndDelete(this->pSummonedCreature);
             CommandEffect_CleanupCommandedActor(this->pSummonedCreature, a, 1);
         }
         else
@@ -358,10 +359,10 @@ void SummonCreatureEffect::CleanupSummonedCreature()
     }
 }
 
-extern int g_011dcc58;
-float __cdecl ComputeDirectionalFalloff(int owner, int key);
+extern int pSummonActor; // src: XBOX_RETAIL_PDB 0x83075d60 (old: g_011dcc58)
+float __cdecl SummonCreatureEffect_computeDesirability(int owner, int key);
 
-// Looks up two float values by id from g_011dcc58 and returns 0 if equal, 1 if the first is smaller, -1 otherwise.
+// Looks up two float values by id from pSummonActor and returns 0 if equal, 1 if the first is smaller, -1 otherwise.
 // @fnv 0x00828b20
 // src: XBOX_PDB 0x00828b20
 // pdb: SummonPosSort | SummonCreatureEffect.obj | debug, upstream name already matches, high
@@ -371,8 +372,8 @@ int __cdecl SummonPosSort(int p1, int p2)
 {
     int idA = p1;
     int idB = p2;
-    float valueA = ComputeDirectionalFalloff(g_011dcc58, idA);
-    float valueB = ComputeDirectionalFalloff(g_011dcc58, idB);
+    float valueA = SummonCreatureEffect_computeDesirability(pSummonActor, idA);
+    float valueB = SummonCreatureEffect_computeDesirability(pSummonActor, idB);
     if (valueA == valueB)
     {
         return 0;
@@ -388,16 +389,16 @@ int __cdecl SummonPosSort(int p1, int p2)
 }
 
 void __cdecl CommandEffect_UpdateCommandedActor(Actor* apTarget, Actor* apCaster);
-extern Actor* DAT_011dea3c;
+extern Actor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
 // @fnv 0x00828ba0
-// src: XBOX_PDB 0x00828ba0
+// src: XBOX_RETAIL_PDB 0x825dcd98 (was XBOX_PDB)
 // pdb: SummonCreatureEffect::Update | SummonCreatureEffect.obj | retail, vtable slot, high
 // pdb params: afSecondsElapsed
 // pdb locals: pownerActor
-void SummonCreatureEffect::Update_00828ba0(int afSecondsElapsed)
+void SummonCreatureEffect::SummonCreatureEffect_Update(int afSecondsElapsed)
 {
-    Actor* actor = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
+    Actor* actor = FUN_0059bb30() ? FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
     if (!actor || (bPlacement && (!pSummonedCreature || pSummonedCreature->HasHealth(false))))
     {
         Dispel(false);
@@ -406,7 +407,7 @@ void SummonCreatureEffect::Update_00828ba0(int afSecondsElapsed)
     if (m_fEffectMagnitude >= fAppearTime && !bPlacement)
     {
         DoSummon(actor);
-        if (actor == DAT_011dea3c)
+        if (actor == crt_pPlayer)
             LimitPlayerSummonedCreatures();
         bPlacement = 1;
     }
@@ -418,29 +419,30 @@ extern float DAT_0101b2d0;
 extern float DAT_01013d84;
 extern double DAT_01011588;
 
-struct S_00828dc0_Mat;
-struct S_00828dc0_Mat
+struct NiMatrix3_View6;
+struct NiMatrix3_View6 // src: XBOX_RETAIL_PDB 0x822e3ba0 (old: S_00828dc0_Mat)
 {
     float m0, m1, m2, m3, m4, m5, m6, m7, m8;
-    void FUN_004a0c90(float fAngle);
-    void FUN_004b45b0(S_00828dc0_Mat* out);
+    void NiMatrix3_MakeZRotation(float fAngle);
+    void NiMatrix3_Inverse(NiMatrix3_View6* out);
 };
 
-extern S_00828dc0_Mat DAT_011a9448;
+extern NiMatrix3_View6 NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 
-struct S_00828dc0_Obj
+struct NiPoint3_View246 // src: XBOX_DEBUG_PDB 0x824f8e50 (old: S_00828dc0_Obj)
 {
     void SubtractIntoVector(NiPoint3* out, int x);
 };
 
-void NiPoint3_TransformByMatrix3(NiPoint3* out, const NiPoint3* v, const S_00828dc0_Mat* m);
+void OperatorMultiply_2(NiPoint3* out, const NiPoint3* v, const NiMatrix3_View6* m);
 float NiAbs_00408820(float f);
 
 // @fnv 0x00828dc0
+// src: XBOX_DEBUG_PDB 0x82b4ada0
 // pdb: SummonCreatureEffect::computeDesirability | SummonCreatureEffect.obj | debug, object-file run extension, low
 // pdb params: summoner, aLocation
 // pdb locals: worldToCasterBody, fbestDistance, locationToActor, fgamma, fdist, rotationToActor, bodyPoint1, falpha, fbeta, fmaxDistance
-float ComputeDirectionalFalloff(Actor* actor, S_00828dc0_Obj* obj)
+float SummonCreatureEffect_computeDesirability(Actor* actor, NiPoint3_View246* obj)
 {
     float low = DAT_0101b2d0;
     float high = DAT_01013d84;
@@ -454,14 +456,14 @@ float ComputeDirectionalFalloff(Actor* actor, S_00828dc0_Obj* obj)
         scale = (high - dist) / (high - low);
     else
         scale = 0.0f;
-    NiPoint3 rot = *actor->FUN_00430830();
-    S_00828dc0_Mat matrix = DAT_011a9448;
-    matrix.FUN_004a0c90(rot.z);
-    S_00828dc0_Mat mInv;
-    matrix.FUN_004b45b0(&mInv);
+    NiPoint3 rot = *actor->TESObjectREFR_GetAngleOnReference();
+    NiMatrix3_View6 matrix = NiMatrix3_IDENTITY;
+    matrix.NiMatrix3_MakeZRotation(rot.z);
+    NiMatrix3_View6 mInv;
+    matrix.NiMatrix3_Inverse(&mInv);
     float localDir[sizeof(NiPoint3) / sizeof(float)];
-    NiPoint3_TransformByMatrix3(reinterpret_cast<NiPoint3*>(localDir), reinterpret_cast<NiPoint3*>(delta), &matrix);
-    reinterpret_cast<NiPoint3*>(localDir)->Unitize_004a0c10();
+    OperatorMultiply_2(reinterpret_cast<NiPoint3*>(localDir), reinterpret_cast<NiPoint3*>(delta), &matrix);
+    reinterpret_cast<NiPoint3*>(localDir)->NiPoint3_Unitize_2();
     float x = 1.0f - NiAbs_00408820(reinterpret_cast<NiPoint3*>(localDir)->x);
     x = x * x;
     float fy = (1.0f + reinterpret_cast<NiPoint3*>(localDir)->y) * DAT_01011588;
@@ -471,16 +473,16 @@ float ComputeDirectionalFalloff(Actor* actor, S_00828dc0_Obj* obj)
 extern TESSaveLoadGame* g_registrationManager;
 
 // @fnv 0x008297a0
-// src: XBOX_PDB 0x008297a0
+// src: XBOX_RETAIL_PDB 0x825dc690 (was XBOX_PDB)
 // pdb: SummonCreatureEffect::SaveGame | SummonCreatureEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: iformID
-void SummonCreatureEffect::SaveGame_008297a0(int apActor)
+void SummonCreatureEffect::SummonCreatureEffect_SaveGame(int apActor)
 {
-    FUN_00806de0((Actor*)apActor);
+    AssociatedItemEffect_SaveGame((Actor*)apActor);
     int id = 0;
     if (pSummonedCreature != 0)
-        id = pSummonedCreature->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        id = pSummonedCreature->TESForm_GetFormID();
     g_registrationManager->TESSaveLoadGame_SaveNumericID(&id, 4);
     g_registrationManager->TESSaveLoadGame_SaveGameDataOLD(&bTargetSet, 1);
     if (pSummonedCreature == 0)
@@ -491,18 +493,18 @@ void SummonCreatureEffect::SaveGame_008297a0(int apActor)
     }
 }
 
-struct S_008294e0_Str
+struct BSStringT_View29 // src: XBOX_DEBUG_PDB 0x824a7008 (old: S_008294e0_Str)
 {
     char* m_data;
     unsigned short m_len;
     unsigned short m_kMaximumCorner;
-    ~S_008294e0_Str();
+    ~BSStringT_View29();
     const char* Modelloader_GetReferencedThis();
 };
 
-struct S_008294e0_Named
+struct EffectSetting_View2 // src: XBOX_DEBUG_PDB 0x824a6e10 (old: S_008294e0_Named)
 {
-    S_008294e0_Str EffectSetting_GetEffectName();
+    BSStringT_View29 EffectSetting_GetEffectName();
 };
 
 struct S_008294e0_Proc
@@ -931,14 +933,14 @@ struct S_008294e0_Proc
     virtual void SetSomething(int a);
 };
 
-struct S_008294e0_Handler
+struct TESDataHandler_View24 // src: XBOX_RETAIL_PDB 0x822af790 (old: S_008294e0_Handler)
 {
     Actor* PlaceObjectReference(TESBoundObject* obj, NiPoint3* pos, NiPoint3* rot, int cell,
                                          int a, int b, int c);
 };
-extern S_008294e0_Handler* DAT_011c3f2c;
+extern TESDataHandler_View24* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 
-void __cdecl Warning_005b5e40(const char* fmt, ...);
+void __cdecl crt_Warning(const char* fmt, ...);
 void __cdecl CommandEffect_InitCommandedActor(Actor* apTarget, Actor* apCaster);
 
 // @fnv 0x008294e0
@@ -951,19 +953,19 @@ void SummonCreatureEffect::DoSummon(int pOwner)
     // This call passes a context argument to the shared cell lookup entry point.
     typedef LookTarget* (__thiscall TESForm::*CellLookup)();
     typedef int (__thiscall TESForm::*CellLookupWithContext)(int);
-    Actor* actor = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
+    Actor* actor = FUN_0059bb30() ? FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
     if (!actor)
         return;
     Actor* ref;
     TESBoundObject* pCreatureForm = dynamic_cast<TESBoundObject*>((TESForm*)FUN_006733e0());
     if (!pCreatureForm)
     {
-        Warning_005b5e40("GAME EFFECTS: %s effect has no associated creature.",
-                     ((S_008294e0_Named*)FUN_007df1d0())->EffectSetting_GetEffectName().Modelloader_GetReferencedThis());
+        crt_Warning("GAME EFFECTS: %s effect has no associated creature.",
+                     ((EffectSetting_View2*)ActiveEffect_GetEffectSetting())->EffectSetting_GetEffectName().Modelloader_GetReferencedThis());
     }
     else
     {
-        ref = DAT_011c3f2c->PlaceObjectReference(pCreatureForm, &AppearLocation, &AppearRotation,
+        ref = pDataHandler->PlaceObjectReference(pCreatureForm, &AppearLocation, &AppearRotation,
                                                  (actor->*reinterpret_cast<CellLookupWithContext>(static_cast<CellLookup>(&Actor::FUN_008d6f30)))(actor->TESObjectREFR_GetWorldSpace()), 0, 0, 0);
         if (ref)
         {
@@ -974,18 +976,18 @@ void SummonCreatureEffect::DoSummon(int pOwner)
                 pSummonedCreature->vfn_01fc(false);
                 pSummonedCreature->Unk_98();
                 CommandEffect_InitCommandedActor(pSummonedCreature, actor);
-                ((S_008294e0_Proc*)pSummonedCreature->FUN_008d8520())->SetSomething(1);
+                ((S_008294e0_Proc*)pSummonedCreature->BSShaderNoLightingProperty_GetBaseTexture())->SetSomething(1);
             }
             else
             {
-                Warning_005b5e40("GAME EFFECTS: %s summoned a non-actor.", actor->TESObjectREFR_GetFullName());
+                crt_Warning("GAME EFFECTS: %s summoned a non-actor.", actor->TESObjectREFR_GetFullName());
                 ref->SetDeleted(true);
             }
         }
         else if (!pCreatureForm)
         {
-            Warning_005b5e40("DEFAULT: %s effect unable to create reference.",
-                         ((S_008294e0_Named*)FUN_007df1d0())->EffectSetting_GetEffectName().Modelloader_GetReferencedThis());
+            crt_Warning("DEFAULT: %s effect unable to create reference.",
+                         ((EffectSetting_View2*)ActiveEffect_GetEffectSetting())->EffectSetting_GetEffectName().Modelloader_GetReferencedThis());
         }
     }
 }
@@ -993,13 +995,13 @@ void SummonCreatureEffect::DoSummon(int pOwner)
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 // Calls the base handler, resolves unk4C to an Actor via FUN_004839c0, and dispels the effect if the lookup fails.
 // @fnv 0x00829900
-// src: XBOX_PDB 0x00829900
+// src: XBOX_RETAIL_PDB 0x825dc808 (was XBOX_PDB)
 // pdb: SummonCreatureEffect::InitLoadGame | SummonCreatureEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: iformID
-void SummonCreatureEffect::InitLoadGame_00829900(void* apActor)
+void SummonCreatureEffect::SummonCreatureEffect_InitLoadGame(void* apActor)
 {
-    AssociatedItemEffect::FUN_00806e70((Actor*)apActor);
+    AssociatedItemEffect::AssociatedItemEffect_InitLoadGame((Actor*)apActor);
     int iFormId = (int)pSummonedCreature;
     if (iFormId)
     {

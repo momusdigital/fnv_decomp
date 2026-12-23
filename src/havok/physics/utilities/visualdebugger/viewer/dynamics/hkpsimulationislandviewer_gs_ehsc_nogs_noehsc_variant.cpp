@@ -64,7 +64,7 @@ struct S_00d65180_Base2
 {
     virtual void v0();
 };
-struct S_00d65180_Obj : S_00d65180_RefObj, S_00d65180_Base2
+struct hkpSimulationIslandViewer_View4 : S_00d65180_RefObj, S_00d65180_Base2 // src: XBOX_RETAIL_PDB 0x82a54b88 (old: S_00d65180_Obj)
 {
     int unkC;
     int unk10;
@@ -81,11 +81,11 @@ struct S_00d65180_Obj : S_00d65180_RefObj, S_00d65180_Base2
     int unk3C;
     int unk40;
     int unk44;
-    S_00d65180_Obj(void* arg) throw();
+    hkpSimulationIslandViewer_View4(void* arg) throw();
 };
 S_00d65180_Base2* hkpSimulationIslandViewer_create(void* contexts);
 extern int g_D651E0Value;
-int __cdecl Object_GetG_D651E0Value_00d651e0();
+int __cdecl hkpSimulationIslandViewer_getProcessTag();
 struct S_Elem2
 {
     void ClearValue(void* d) throw();
@@ -156,10 +156,10 @@ struct S_B20
 {
     virtual void b20v0();
 };
-struct FUN_00ddcc60 : S_B0, S_B8, S_B20
+struct hkpWorldViewerBase_View5 : S_B0, S_B8, S_B20 // src: XBOX_RETAIL_PDB 0x82ae0840 (old: FUN_00ddcc60)
 {
     S_P* m24;
-    virtual ~FUN_00ddcc60() throw();
+    virtual ~hkpWorldViewerBase_View5() throw();
 };
 struct S_D
 {
@@ -221,19 +221,19 @@ struct S_Arr
         m_cap = 0x80000000;
     }
 };
-struct FUN_00d64ae0 : FUN_00ddcc60, S_D
+struct hkpSimulationIslandViewer_View3 : hkpWorldViewerBase_View5, S_D // src: XBOX_RETAIL_PDB 0x82a54c60 (old: FUN_00d64ae0)
 {
     S_Arr m30;
     S_Arr m3c;
-    virtual ~FUN_00d64ae0() throw();
+    virtual ~hkpSimulationIslandViewer_View3() throw();
 };
 class RegistryOwner
 {
   public:
     void* Register(const char* viewerName, void (*creationFunction)());
 };
-extern RegistryOwner* DAT_01269cd0;
-extern void* DAT_01268fdc;
+extern RegistryOwner* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
+extern void* hkpSimulationIslandViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff64c (old: DAT_01268fdc)
 extern const char str_010d19d0[];
 extern void RegisterCallback();
 void hkpSimulationIslandViewer_registerViewer();
@@ -273,11 +273,11 @@ class hkBaseCD64A
   public:
     virtual ~hkBaseCD64A() throw();
 };
-class FUN_00ddccb0 : public hkBaseAD64A, public hkBaseBD64A, public hkBaseCD64A
+class hkpWorldViewerBase_View6 : public hkBaseAD64A, public hkBaseBD64A, public hkBaseCD64A // src: XBOX_RETAIL_PDB 0x82ae08e0 (old: FUN_00ddccb0)
 {
   public:
-    FUN_00ddccb0(void* contexts) throw();
-    virtual ~FUN_00ddccb0() throw();
+    hkpWorldViewerBase_View6(void* contexts) throw();
+    virtual ~hkpWorldViewerBase_View6() throw();
     hkWorldD64A* m_pOwningWorld;
 };
 struct FlagD64A
@@ -286,15 +286,15 @@ struct FlagD64A
     FlagD64A() : value(true)
     {}
 };
-class FUN_00d64a50 : public FUN_00ddccb0, public hkListenerD64A
+class hkpSimulationIslandViewer_View2 : public hkpWorldViewerBase_View6, public hkListenerD64A // src: XBOX_RETAIL_PDB 0x82a54b88 (old: FUN_00d64a50)
 {
   public:
     FlagD64A m_flagA;
     FlagD64A m_flagB;
     hkArray<void*> m_arrayA;
     hkArray<void*> m_arrayB;
-    FUN_00d64a50(void* pkInfo) throw();
-    virtual ~FUN_00d64a50() throw();
+    hkpSimulationIslandViewer_View2(void* pkInfo) throw();
+    virtual ~hkpSimulationIslandViewer_View2() throw();
 };
 struct Prim
 {
@@ -349,20 +349,20 @@ struct A2_00d65210
     A2_00d65210();
     virtual void FUN_00d65210();
 };
-struct Own_00d65210 : A1_00d65210, A2_00d65210
+struct hkpSimulationIslandViewer_View : A1_00d65210, A2_00d65210 // src: XBOX_RETAIL_PDB 0x82a555a0 (old: Own_00d65210)
 {
-    Own_00d65210();
+    hkpSimulationIslandViewer_View();
     virtual void key_fn();
 // @fnv 0x00d65210
     void FUN_00d65210();
 };
-Own_00d65210::Own_00d65210()
+hkpSimulationIslandViewer_View::hkpSimulationIslandViewer_View()
 {}
-void Own_00d65210::key_fn()
+void hkpSimulationIslandViewer_View::key_fn()
 {}
-Own_00d65210* make_00d65210()
+hkpSimulationIslandViewer_View* make_00d65210()
 {
-    static Own_00d65210 o;
+    static hkpSimulationIslandViewer_View o;
     return &o;
 }
 
@@ -377,7 +377,7 @@ extern DWORD DAT_0126835c;
 extern float DAT_0104da48;
 extern float DAT_0104e148;
 extern const char str_010c41f8[];
-extern void* DAT_01268fdc;
+extern void* hkpSimulationIslandViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff64c (old: DAT_01268fdc)
 extern "C" void _ReadWriteBarrier(void);
 unsigned __int64 __cdecl __rdtsc(void);
 
@@ -465,10 +465,10 @@ inline void GrowVec0c(hkArrayHeader* v, int need, int elemSize)
     ctx->Grow(v, need, elemSize);
 }
 
-struct FUN_00de1210
+struct hkDisplayAABB_View // src: EXE 0x010d80d0 (old: FUN_00de1210)
 {
-    virtual ~FUN_00de1210();
-    FUN_00de1210();
+    virtual ~hkDisplayAABB_View();
+    hkDisplayAABB_View();
     void hkDisplayAABB_setExtents(Vec4* pLo, Vec4* pHi);
     int unk04;
     int unk08;
@@ -503,7 +503,7 @@ struct FUN_00de1210
     int unk7c;
 };
 
-typedef FUN_00de1210 Elem;
+typedef hkDisplayAABB_View Elem;
 
 __forceinline void ConstructRange(Elem* first, int total)
 {
@@ -802,7 +802,7 @@ void ThisCls::hkpSimulationIslandViewer_postSimulationCallback(Param* world)
             } while (++z < world->active.count);
         }
         EmitObj* i = static_cast<ParentObject*>(this)->Parent::m_00;
-        i->v14(&offsets, (int)0xff0000ff, 0, (int)DAT_01268fdc);
+        i->v14(&offsets, (int)0xff0000ff, 0, (int)hkpSimulationIslandViewer_m_tag);
         Singleton* freeBoundsRouter;
         freeBoundsRouter = (Singleton*)hkMemoryRouter_getInstance();
         DeallocCtx* need = freeBoundsRouter->m_0c;
@@ -861,7 +861,7 @@ void ThisCls::hkpSimulationIslandViewer_postSimulationCallback(Param* world)
             } while (++z < islandsB.size());
         }
         EmitObj* i = static_cast<ParentObject*>(this)->Parent::m_00;
-        i->v14(&offsets, (int)0xff008000, 0, (int)DAT_01268fdc);
+        i->v14(&offsets, (int)0xff008000, 0, (int)hkpSimulationIslandViewer_m_tag);
         Singleton* offsetCount = (Singleton*)hkMemoryRouter_getInstance();
         DeallocCtx* val = offsetCount->m_10;
         offsets.m_iArrayLength = 0;

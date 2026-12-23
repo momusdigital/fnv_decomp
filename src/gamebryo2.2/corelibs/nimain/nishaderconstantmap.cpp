@@ -939,10 +939,11 @@ extern int __cdecl _NiStricmp(const char*, const char*);
 
 // Searches the shader constant map table for a case-insensitive name match and writes the matching entry's ID to uiMappingID, returning true if found.
 // @fnv 0x00a9c0e0
+// src: XBOX_RETAIL_PDB 0x82c205c8
 // pdb: NiShaderConstantMap::LookUpObjectMapping | NiShaderConstantMap.obj | retail, object-file run extension, low
 // pdb params: pcMapping, uiMappingID
 // pdb locals: ui, pkMapping
-bool __cdecl LookupShaderConstantMapping(const char* pcName, unsigned int* uiMappingID)
+bool __cdecl NiShaderConstantMap_LookUpObjectMapping(const char* pcName, unsigned int* uiMappingID)
 {
     unsigned int uiIndex;
     const NiShaderConstantMap::ShaderConstantMapEntry* pkMapping;
@@ -1033,7 +1034,8 @@ struct ShaderLights
 
 // Returns the enabled light of the requested type at index wanted from the classified, ambient or special list, or the primary/secondary light.
 // @fnv 0x00a9c130
-ShaderLight* GetLightByType(ShaderLights* lights, unsigned int type, unsigned int wanted)
+// src: XBOX_RETAIL_PDB 0x82c20648
+ShaderLight* NiShaderConstantMap_GetDynamicEffectForObject(ShaderLights* lights, unsigned int type, unsigned int wanted)
 {
     ShaderLight* result = 0;
     if (lights)

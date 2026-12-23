@@ -80,9 +80,9 @@ public:
     PacketCallLocal_00d6d450* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(PacketCallLocal_00d6d450* vector);
     void __thiscall SetQuaternionComponentsFromVector(const PacketCallLocal_00d6d450* vector);
-    PacketCallLocal_00d6d450& ComputeValue_00e531a0(int parameter);
-    PacketCallLocal_00d6d450 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    PacketCallLocal_00d6d450& hkaNURBS_Point_OperatorAddAssign(int parameter);
+    PacketCallLocal_00d6d450 hkaNURBS_Point_OperatorAdd(int parameter);
+    void hkQuaternion_normalize_2();
 
     void operator=(const PacketCallLocal_00d6d450& vector);
     float& operator()(int index);
@@ -197,8 +197,8 @@ struct FUN_00d6ce70_Cursor
 };
 
 // @fnv 0x00d6ce70
-// src: GUESS 0x00d6ce70 (confidence: low)
-void Hkpbuildjacobianfromatoms_UpdateState_00d6ce70(FUN_00d6ce70_Vector* v, FUN_00d6ce70_Scale* s, FUN_00d6ce70_Dest* dest, FUN_00d6ce70_Cursor* cursor)
+// src: XBOX_RETAIL_PDB 0x82a5f2b8
+void hk1dAngularVelocityMotorCommitJacobian(FUN_00d6ce70_Vector* v, FUN_00d6ce70_Scale* s, FUN_00d6ce70_Dest* dest, FUN_00d6ce70_Cursor* cursor)
 {
     dest->f1c = s->f08 * v->f00;
 
@@ -525,8 +525,8 @@ static inline void Ea70Step(const float* x, float* y, const Ea70Obj* self, const
 }
 
 // @fnv 0x00d6ea70
-// src: GUESS 0x00d6ea70 (confidence: low)
-static void hkSimpleContactConstraintDataBuildJacobian_ProcessEntries_00d6ea70(Ea70Src* src, Ea70Obj* self, int* alloc)
+// src: XBOX_RETAIL_PDB 0x82a60df0
+static void buildJacobianFromSoftContactModifier(Ea70Src* src, Ea70Obj* self, int* alloc)
 {
     float a;
     *alloc -= 16;
@@ -566,7 +566,7 @@ static void hkSimpleContactConstraintDataBuildJacobian_ProcessEntries_00d6ea70(E
 
 void Ea70_caller(Ea70Src* s, Ea70Obj* o, int* a)
 {
-    hkSimpleContactConstraintDataBuildJacobian_ProcessEntries_00d6ea70(s, o, a);
+    buildJacobianFromSoftContactModifier(s, o, a);
 }
 
 extern "C" __m128 _mm_add_ps(__m128 a, __m128 b);
@@ -582,7 +582,7 @@ struct S6edf0_Vec
     }
 };
 
-struct S6edf0_Quat
+struct hkVector4_View7 // src: XBOX_DEBUG_PDB 0x82823440 (old: S6edf0_Quat)
 {
     S6edf0_Vec v;
     void hkVector4_setRotatedDir(unsigned int quat, const S6edf0_Vec* direction);
@@ -656,17 +656,17 @@ extern const float DAT_01012054;
 struct S6edf0_Frames
 {
     hkMatrix3 rb;
-    S6edf0_Quat qb;
-    S6edf0_Quat qa;
+    hkVector4_View7 qb;
+    hkVector4_View7 qa;
     hkMatrix3 ra;
 };
 
 struct S6edf0_Frames2
 {
     hkMatrix3 ga;
-    S6edf0_Quat ib;
+    hkVector4_View7 ib;
     hkMatrix3 gb;
-    S6edf0_Quat ia;
+    hkVector4_View7 ia;
 };
 
 union S6edf0_Tag
@@ -681,8 +681,8 @@ void hkSolverBuildJacobianFromAtomsNotContact(unsigned short* p, S6edf0_Tag t, S
 
 // Builds motion data from src and ctx, then calls FUN_00d72190 if *ctx->m14 is 0x16 or FUN_00d6f460 otherwise, bracketed by two WriteVector calls.
 // @fnv 0x00d6edf0
-// src: GUESS 0x00d6edf0 (confidence: low)
-void hkMatrix3_UpdateState_00d6edf0(S6edf0_Ctx* ctx, S6edf0_Blob* src, unsigned int arg3)
+// src: XBOX_RETAIL_PDB 0x82a611f8
+void buildJacobianFromCenterOfMassChangerModifier(S6edf0_Ctx* ctx, S6edf0_Blob* src, unsigned int arg3)
 {
     S6edf0_Tag tag;
     __declspec(align(16)) PacketCallLocal_00d6d450 neg;
@@ -894,8 +894,8 @@ extern "C" unsigned int stub_a3(void);
 
 // Stores p30->grid[3], self->grid[3], self->grid[aux->idx] and aux's two floats in a local buffer, then calls ComputeAngularJacobian with a1 and a3.
 // @fnv 0x00d6d220
-// src: GUESS 0x00d6d220 (confidence: low)
-static void Object_UpdateFields_00d6d220(Aux* aux, Self* self, unsigned int a1, const Self* p30, unsigned int a3)
+// src: XBOX_RETAIL_PDB 0x82a5f690
+static void buildJacobianFromLinSoftAtom(Aux* aux, Self* self, unsigned int a1, const Self* p30, unsigned int a3)
 {
     __declspec(align(16)) Buf b;
     _mm_store_ps(b.g0, p30->grid[3]);
@@ -908,7 +908,7 @@ static void Object_UpdateFields_00d6d220(Aux* aux, Self* self, unsigned int a1, 
 
 void stub_caller(void)
 {
-    Object_UpdateFields_00d6d220(stub_aux(), stub_self(), stub_a1(), stub_p30(), stub_a3());
+    buildJacobianFromLinSoftAtom(stub_aux(), stub_self(), stub_a1(), stub_p30(), stub_a3());
 }
 
 extern "C" void __cdecl hk1dLinearLimitBuildJacobian(void* info, unsigned int a1, unsigned int a3);
@@ -920,8 +920,8 @@ struct F4
 
 // Builds a local buffer of three vectors and two floats from b, d and a2, then calls FUN_00dcfa30 with it, a1 and a3.
 // @fnv 0x00d6d280
-// src: GUESS 0x00d6d280 (confidence: low)
-static void Object_UpdateFields_00d6d280(char* b, char* d, unsigned int a1, char* a2, unsigned int a3)
+// src: XBOX_RETAIL_PDB 0x82a5f700
+static void buildJacobianFromLinLimitAtom(char* b, char* d, unsigned int a1, char* a2, unsigned int a3)
 {
     __declspec(align(16)) struct Buf
     {
@@ -943,7 +943,7 @@ static void Object_UpdateFields_00d6d280(char* b, char* d, unsigned int a1, char
 
 void S00d6d280_Entry(char* d, char* b, unsigned int a1, char* a2, unsigned int a3)
 {
-    Object_UpdateFields_00d6d280(b, d, a1, a2, a3);
+    buildJacobianFromLinLimitAtom(b, d, a1, a2, a3);
 }
 
 extern "C" void _ReadWriteBarrier(void);
@@ -974,7 +974,7 @@ extern "C" __m128 _mm_unpackhi_ps(__m128, __m128);
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
 extern "C" void _mm_store_ss(float*, __m128);
 
-extern __m128 DAT_01268370[3];
+extern __m128 hkTransformIdentity[3]; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 struct ConstraintMotion
 {
@@ -1069,12 +1069,12 @@ struct ConstraintEntry
 
 // Fills three ConstraintEntry slots in out from pivot pair pv and segment context c, computing cross terms, diagonal mass, and dot products.
 // @fnv 0x00d6c970
-// src: GUESS 0x00d6c970 (confidence: medium)
-void __cdecl Hkpbuildjacobianfromatoms_BuildThreeConstraintRows(PivotPair pv, SegCtx* apSegCtx, __m128* out)
+// src: XBOX_RETAIL_PDB 0x82a5ee10
+void __cdecl hkBallSocketConstraintBuildJacobian_noSchema(PivotPair pv, SegCtx* apSegCtx, __m128* out)
 {
     ConstraintMotion* pMotionA = apSegCtx->m_p30;
     ConstraintMotion* pMotionB = apSegCtx->m_p34;
-    const __m128* tp = DAT_01268370;
+    const __m128* tp = hkTransformIdentity;
     __m128* pEntry = out + 1;
     double K = DAT_010c9300;
     int n = 3;
@@ -1417,7 +1417,7 @@ struct S6f0c0_Bone
     PacketCallLocal_00d6d450 axis;
 };
 
-struct S6f0c0_Link
+struct hkpVelocityAccumulator_View2 // src: XBOX_RETAIL_PDB 0x82a63c28 (old: S6f0c0_Link)
 {
     int unk00;
     int unk04;
@@ -1451,7 +1451,7 @@ struct S6f0c0_Link
     int unk74;
     int unk78;
     int unk7c;
-    void InitializeFields_00d72030(S6f0c0_Link* prev);
+    void hkpVelocityAccumulator_Constructor(hkpVelocityAccumulator_View2* prev);
 };
 struct S6f0c0_Blob
 {
@@ -1467,8 +1467,8 @@ struct S6f0c0_Blob
     int unk24;
     int unk28;
     int unk2c;
-    S6f0c0_Link* link30;
-    S6f0c0_Link* link34;
+    hkpVelocityAccumulator_View2* link30;
+    hkpVelocityAccumulator_View2* link34;
     int unk38;
     int unk3c;
     int unk40;
@@ -1545,8 +1545,8 @@ void __cdecl Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance(const __m128*
 
 // Writes a bone record to the cursor, computes a direction vector from the bone axis and context dir, and emits two vector records.
 // @fnv 0x00d6f0c0
-// src: GUESS 0x00d6f0c0 (confidence: low)
-static void Object_UpdateFields_00d6f0c0(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0c0_Rec** cursor)
+// src: XBOX_RETAIL_PDB 0x82a615a8
+static void buildJacobianFromMovingSurfaceModifier(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0c0_Rec** cursor)
 {
     __m128 v;
     PacketCallLocal_00d6d450 dir = ctx->dir;
@@ -1555,19 +1555,19 @@ static void Object_UpdateFields_00d6f0c0(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0
     --*cursor;
     S6f0c0_Emit(src, cursor, (char*)&bone->data + bone->count * 32, bone->idx);
     bool neg = src->unk6c == 0;
-    S6f0c0_Link link;
-    S6f0c0_Link* lp = &link;
+    hkpVelocityAccumulator_View2 link;
+    hkpVelocityAccumulator_View2* lp = &link;
     __m128 vDir;
     const __m128& localDirection = *(__m128*)&dir;
     if (!neg)
     {
-        lp->InitializeFields_00d72030(src->link30);
+        lp->hkpVelocityAccumulator_Constructor(src->link30);
         vDir = localDirection;
         src->link30 = lp;
     }
     else
     {
-        lp->InitializeFields_00d72030(src->link34);
+        lp->hkpVelocityAccumulator_Constructor(src->link34);
         vDir = localDirection;
         src->link34 = lp;
         vDir = _mm_xor_ps(vDir, DAT_010c4c00);
@@ -1590,7 +1590,7 @@ static void Object_UpdateFields_00d6f0c0(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0
 
 void S6f0c0_Caller(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0c0_Rec** cursor)
 {
-    Object_UpdateFields_00d6f0c0(ctx, src, cursor);
+    buildJacobianFromMovingSurfaceModifier(ctx, src, cursor);
 }
 
 #include <math.h>
@@ -2240,7 +2240,7 @@ static void
                 apConstraint->notifications[n + 1] = apConstraint->identifier;
         }
     }
-    const V4* pAxis = (const V4*)DAT_01268370;
+    const V4* pAxis = (const V4*)hkTransformIdentity;
     for (int i = 0; i < 3; ++i, ++pAxis)
     {
         float strength = apConstraint->strength;
@@ -2606,9 +2606,9 @@ static void Hkpbuildjacobianfromatoms_BuildPulleySolverRecord(SolverGeometry* ge
     SolverRecord* error;
     error = *cursor;
     SolverVector unitA;
-    unitA.normalized(deltaA, DAT_01268370[0]);
+    unitA.normalized(deltaA, hkTransformIdentity[0]);
     SolverVector unitB;
-    unitB.normalized(deltaB, _mm_xor_ps(DAT_01268370[0], DAT_010c44d0));
+    unitB.normalized(deltaB, _mm_xor_ps(hkTransformIdentity[0], DAT_010c44d0));
     z.ratio = kIter.ratio;
     const float* scale = &z.ratio;
     unitB.v = _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(scale), _mm_load_ss(scale), 0), unitB.v);
@@ -2924,7 +2924,7 @@ struct Accum
     hkVec4 m_kCenterPosition;
     hkVec4 m_rot[3];
     Accum* CopySelectedFields(const Accum* src);
-    Accum* InitializeFields_00d72030(const Accum* src);
+    Accum* hkpVelocityAccumulator_Constructor(const Accum* src);
 };
 struct QueryIn
 {
@@ -3687,7 +3687,7 @@ static __forceinline void case6(const Atom*& atoms, QueryIn& in, hkTrans& baseA,
     float len = toFloat(_mm_sqrt_ss(dot3(d, d)));
     if (len <= 1.192092896e-07f)
     {
-        info.m_dir.q = DAT_01268370[0];
+        info.m_dir.q = hkTransformIdentity[0];
         len = 0.0f;
     }
     else
@@ -4337,8 +4337,8 @@ static __forceinline void cablePrepare(const CableInput& setup, const QueryIn& i
     if (toFloat(dot3(dA, dA)) > 1.192092896e-07f)
         dirA = normalize3_c20(dA);
     else
-        dirA = DAT_01268370[0];
-    dirB = DAT_01268370[0];
+        dirA = hkTransformIdentity[0];
+    dirB = hkTransformIdentity[0];
     if (toFloat(dot3(dB, dB)) > 1.192092896e-07f)
         dirB = normalize3_c20(dB);
     else
@@ -4593,12 +4593,12 @@ static __forceinline void case26(const Atom*& atoms, QueryIn& in, hkTrans& baseA
     Accum acc;
     if (!isBodyB)
     {
-        acc.InitializeFields_00d72030(in.m_pBodyA);
+        acc.hkpVelocityAccumulator_Constructor(in.m_pBodyA);
         in.m_pBodyA = &acc;
     }
     else
     {
-        acc.InitializeFields_00d72030(in.m_pBodyB);
+        acc.hkpVelocityAccumulator_Constructor(in.m_pBodyB);
         in.m_pBodyB = &acc;
         velocity.q = _mm_xor_ps(velocity.q, DAT_010c4c00);
     }
@@ -4940,8 +4940,8 @@ __forceinline void makePulleyRow(const PulleyRowWork& work, PulleyRowSchema* out
 }
 // Normalizes the two rope direction vectors, builds a pulley row from in and mat into *outCursor via makePulleyRow, and advances the cursor.
 // @fnv 0x00d6e300
-// src: GUESS 0x00d6e300 (confidence: low)
-static void Object_UpdateFields_00d6e300(PulleyRowQuery* apQuery, PulleyRowSchema** outCursor,
+// src: XBOX_RETAIL_PDB 0x82a60738
+static void hkPulleyConstraintBuildJacobian(PulleyRowQuery* apQuery, PulleyRowSchema** outCursor,
                                               PulleyRowGeometry* apGeometry)
 {
     PulleyRowWork work;
@@ -4957,7 +4957,7 @@ static void Object_UpdateFields_00d6e300(PulleyRowQuery* apQuery, PulleyRowSchem
     work.bodyB = apQuery->bodyB;
     PulleyRowBody* bodyA = work.bodyA;
     PulleyRowBody* bodyB = work.bodyB;
-    const __m128& fallback = ((const PulleyRowVector*)DAT_01268370)->vec;
+    const __m128& fallback = ((const PulleyRowVector*)hkTransformIdentity)->vec;
     PulleyRowVector normalizedA;
     if (float(work.n1.dot(work.n1)) > 1.1920928955078125e-7f)
     {
@@ -4992,6 +4992,6 @@ static void Object_UpdateFields_00d6e300(PulleyRowQuery* apQuery, PulleyRowSchem
 }
 void PulleyRow_use(PulleyRowQuery* in, PulleyRowSchema** cursor, PulleyRowGeometry* mat)
 {
-    Object_UpdateFields_00d6e300(in, cursor, mat);
+    hkPulleyConstraintBuildJacobian(in, cursor, mat);
 }
 }

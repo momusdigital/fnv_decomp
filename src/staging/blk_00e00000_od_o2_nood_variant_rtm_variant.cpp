@@ -29,8 +29,8 @@ struct __declspec(align(16)) FinishedObject
 void* __cdecl Runtime_EvaluateValue_00e005f0();
 // Havok type-registration helper: construct the class in finish-loading mode (flag 0) on the stack,
 // then return its static registration data.
-extern char DAT_010e8ab0[];
-struct __declspec(align(16)) S_00e00cd0_Obj
+extern char hkpFastMeshShape_vftable[]; // src: EXE 0x010e8ab0 (old: DAT_010e8ab0)
+struct __declspec(align(16)) hkpMeshShape_View12 // src: XBOX_RETAIL_PDB 0x82acd458 (confidence: medium) (old: S_00e00cd0_Obj)
 {
     void* m_vtbl;
     unsigned int m_04;
@@ -56,7 +56,7 @@ struct __declspec(align(16)) S_00e00cd0_Obj
     unsigned int m_54;
     unsigned int m_58;
     unsigned int m_5c;
-    S_00e00cd0_Obj(FinishingFlag flag);
+    hkpMeshShape_View12(FinishingFlag flag);
 };
 const char* __cdecl getVtablehkpFastMeshShape();
 // Havok vtable getter: finish-construct a throwaway instance in an aligned scratch buffer (the
@@ -71,9 +71,9 @@ inline void* operator new(unsigned int, void* pvWhere) throw()
 {
     return pvWhere;
 }
-struct __declspec(align(16)) hkObjectE01710
+struct __declspec(align(16)) hkxTextureInplace_View2 // src: EXE 0x010e9544 (old: hkObjectE01710)
 {
-    virtual ~hkObjectE01710();
+    virtual ~hkxTextureInplace_View2();
     int unk04;
     int unk08;
     int unk0c;
@@ -82,15 +82,15 @@ struct __declspec(align(16)) hkObjectE01710
     hkFinishMemberE01710 m_member18;
     hkFinishMemberE01710 m_member1c;
 
-    hkObjectE01710(FinishingFlag flag) : m_member18(flag), m_member1c(flag)
+    hkxTextureInplace_View2(FinishingFlag flag) : m_member18(flag), m_member1c(flag)
     {}
 };
-void* hkObjectE01710_AllocateStorage_00e01710();
+void* getVtablehkxTextureInplace();
 // RTTI identifies hkpNullCollisionFilter. The finish constructor installs its
 // primary and four interface type headers; its filter kind is at offset0x20.
-struct __declspec(align(16)) FUN_00e00a80
+struct __declspec(align(16)) hkpNullCollisionFilter_View6 // src: XBOX_RETAIL_PDB 0x82968c58 (old: FUN_00e00a80)
 {
-    virtual ~FUN_00e00a80();
+    virtual ~hkpNullCollisionFilter_View6();
     unsigned short memorySizeAndFlags;
     short referenceCount;
     void* collidableFilterInterface;
@@ -99,7 +99,7 @@ struct __declspec(align(16)) FUN_00e00a80
     void* rayCollidableFilterInterface;
     unsigned unk18, unk1c;
     unsigned filterType;
-    FUN_00e00a80(FinishingFlag);
+    hkpNullCollisionFilter_View6(FinishingFlag);
 };
 // Complete, naturally padded object representation backs the placement lifetime.
 struct __declspec(align(16)) FilterStorage402
@@ -115,10 +115,10 @@ struct __declspec(align(16)) FilterStorage402
     unsigned filterType;
 };
 unsigned Object_ProcessAndReturnValue_00e00a60();
-class __declspec(align(16)) S00e000e0_Object
+class __declspec(align(16)) hkpGenericConstraintData_View11 // src: XBOX_RETAIL_PDB 0x82a3c9b0 (old: S00e000e0_Object)
 {
   public:
-    S00e000e0_Object(FinishingFlag f);  // FUN_00d50c00
+    hkpGenericConstraintData_View11(FinishingFlag f);  // FUN_00d50c00
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -154,8 +154,8 @@ struct FUN_00e00290_sub
     void ReturnSelf(Handle_e00290 kHandle);
     int m_00;
 };
-extern int DAT_010cc040;
-extern int DAT_010d79e8;
+extern int hkpConstraintInstance_vftable; // src: EXE 0x010cc040 (old: DAT_010cc040)
+extern int hkpConstraintChainInstance_vftable; // src: EXE 0x010d79e8 (old: DAT_010d79e8)
 struct SmallArray_e00290
 {
     void* m_pData;
@@ -345,10 +345,10 @@ class __declspec(align(16)) S00e004d0_Object
     int unkDC;
 };
 const void* __cdecl Runtime_GetVtableFromTemporary_00e004d0();
-class __declspec(align(16)) S00e006b0_Object
+class __declspec(align(16)) hkpTriSampledHeightFieldBvTreeShape_View8 // src: XBOX_RETAIL_PDB 0x82b06fe0 (old: S00e006b0_Object)
 {
   public:
-    S00e006b0_Object(FinishingFlag flag);  // FUN_00e006d0
+    hkpTriSampledHeightFieldBvTreeShape_View8(FinishingFlag flag);  // FUN_00e006d0
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -363,10 +363,10 @@ class __declspec(align(16)) S00e006b0_Object
     int unk2C;
 };
 const void* __cdecl Runtime_GetVtableFromTemporary_00e006b0();
-class __declspec(align(16)) S00e00b80_Object
+class __declspec(align(16)) hkpGroupFilter_View9 // src: XBOX_RETAIL_PDB 0x82b075e8 (old: S00e00b80_Object)
 {
   public:
-    S00e00b80_Object(FinishingFlag flag);  // FUN_00e00ba0
+    hkpGroupFilter_View9(FinishingFlag flag);  // FUN_00e00ba0
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -433,10 +433,10 @@ class __declspec(align(16)) S00e00b80_Object
     int unkFC;
 };
 const void* __cdecl getVtablehkpGroupFilter();
-class __declspec(align(16)) S00e00f90_Object
+class __declspec(align(16)) hkpConvexPieceMeshShape_View4 // src: XBOX_RETAIL_PDB 0x82b07bb8 (old: S00e00f90_Object)
 {
   public:
-    S00e00f90_Object(FinishingFlag flag);  // FUN_00e00fb0
+    hkpConvexPieceMeshShape_View4(FinishingFlag flag);  // FUN_00e00fb0
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -451,10 +451,10 @@ class __declspec(align(16)) S00e00f90_Object
     int unk2C;
 };
 const void* __cdecl Runtime_GetVtableFromTemporary_00e00f90();
-class __declspec(align(16)) S00e01230_Object
+class __declspec(align(16)) hkpCollisionFilterList_View7 // src: XBOX_RETAIL_PDB 0x82b07f30 (old: S00e01230_Object)
 {
   public:
-    S00e01230_Object(FinishingFlag flag);  // FUN_00e01250
+    hkpCollisionFilterList_View7(FinishingFlag flag);  // FUN_00e01250
     virtual void vf00();
     int unk04;
     int unk08;
@@ -488,7 +488,7 @@ struct __declspec(align(16)) LoadedObject
     LoadedObject(FinishingFlag flag) : m_pHeadNode(flag), m_iSecondInteger(flag), m_third(flag)
     {}
 };
-const void* Runtime_UpdateState_00e01830();
+const void* getVtablehkxTextureFile();
 class __declspec(align(16)) S00e01e50_Object
 {
   public:
@@ -526,7 +526,7 @@ struct FUN_00e02180_sub
     void ReturnSelf(Handle_e02180 kHandle);
     int m_00;
 };
-extern int DAT_010e9ccc;
+extern int hkxMaterialShader_vftable; // src: EXE 0x010e9ccc (old: DAT_010e9ccc)
 struct __declspec(align(16)) FUN_00e02180_obj
 {
     int* m_pVtbl;
@@ -542,7 +542,7 @@ struct __declspec(align(16)) FUN_00e02180_obj
     int unk28;
     int unk2C;
 };
-int* __cdecl Object_ProcessAndReturnValue_00e02180();
+int* __cdecl getVtablehkxMaterialShader();
 class __declspec(align(16)) S00e02730_Object
 {
   public:
@@ -566,7 +566,7 @@ struct S_00e11530_Node
     int unk0c;
     LocalM128 bounds;
 };
-struct S_00e11530_Owner
+struct hkgpMesh_View27 // src: XBOX_RETAIL_PDB 0x82b1cc88 (old: S_00e11530_Owner)
 {
     int unk00;
     int unk04;
@@ -575,7 +575,7 @@ struct S_00e11530_Owner
     int unk10;
     S_00e11530_Node* unk14;
 
-    LocalM128* ProcessEntries_00e11530(LocalM128* out);
+    LocalM128* hkgpMesh_getBoundingBox(LocalM128* out);
 };
 struct VecQ
 {
@@ -593,8 +593,8 @@ struct __declspec(align(16)) RotationQ
 };
 struct ShapeQ
 {
-    void ProcessEntries_00e11a90(const TransformQ* t);
-    void UpdateFields_00e11b40(const RotationQ* r);
+    void hkgpMesh_applyTransform(const TransformQ* t);
+    void hkgpMesh_applyRotation(const RotationQ* r);
 };
 extern unsigned __int64 g_unk01268370[6];
 struct __declspec(align(16)) Rot
@@ -604,10 +604,10 @@ struct __declspec(align(16)) Rot
 #include "../../include/hkTransform.h"
 struct Owner
 {
-    void ProcessEntries_00e11a90(const hkTransform* xf);
-    void UpdateFields_00e11ca0(const LocalM128* src);
+    void hkgpMesh_applyTransform(const hkTransform* xf);
+    void hkgpMesh_applyTranslation(const LocalM128* src);
 };
-struct __declspec(align(16)) S00e00d70_Object
+struct __declspec(align(16)) hkpCylinderShape_View9 // src: XBOX_RETAIL_PDB 0x82a45c00 (old: S00e00d70_Object)
 {
     void* first;
     int unk04;
@@ -633,7 +633,7 @@ struct __declspec(align(16)) S00e00d70_Object
     int unk54;
     int unk58;
     int unk5c;
-    void hkpCylinderShape_hkpCylinderShape_00d57b20(FinishingFlag arg);
+    void hkpCylinderShape_Constructor(FinishingFlag arg);
 };
 int __cdecl hkpCylinderShape_hkpCylinderShape_00d57b20_EvaluateValue_00e00d70();
 namespace N {
@@ -820,8 +820,8 @@ struct EdgeMemory
 };
 EdgeMemory* hkMemoryRouter_getInstance();
 void hkArrayUtil__reserve(void*, void*, int, int);
-void FUN_00c90940(void*, void*, int);
-float Hkgpmesh_ComputeValues_00e13870(EdgeNode*, int);
+void hkArrayUtil__reserveMore(void*, void*, int);
+float hkgpMesh_tetrahedronVolume6(EdgeNode*, int);
 float ClampedAcos(float);
 template <class T> inline void EdgeAllocator::reserve(EdgeArray<T>& array, int needed, int elementSize)
 {
@@ -838,7 +838,7 @@ template <class T> inline void EdgeArray<T>::grow(int elementSize)
 {
     EdgeMemory* memory = hkMemoryRouter_getInstance();
     if (size == (capacity & 0x3fffffff))
-        FUN_00c90940(memory->allocator, this, elementSize);
+        hkArrayUtil__reserveMore(memory->allocator, this, elementSize);
 }
 template <class T> inline void EdgeAllocator::clear(EdgeArray<T>& array, int elementSize)
 {

@@ -188,7 +188,8 @@ __declspec(noinline) const hkClass* __fastcall GetParent(const hkClass* cls)
 }
 
 // @fnv 0x00d46f60
-const hkClassMember* __fastcall GetInheritedMember(const hkClass* cls, void*, int a1)
+// src: XBOX_RETAIL_PDB 0x82a2fff0
+const hkClassMember* __fastcall hkClass_getMember(const hkClass* cls, void*, int a1)
 {
     return &cls->getMember(a1);
 }
@@ -270,16 +271,16 @@ struct SmallFlag
     SmallFlag(const SmallFlag& rhs) : v(rhs.v)
     {}
 };
-// Really hkOArchive (vftable 0x010d14f8, ctor 0x00d60830, dtor 0x00d60590, FUN_00d60900 = hkOArchive::write16). 0x00d47490 has no
+// Really hkOArchive (vftable 0x010d14f8, ctor 0x00d60830, dtor 0x00d60590, hkOArchive_write16 = hkOArchive::write16). 0x00d47490 has no
 // EH frame although this unit is /EHsc and hkclass has no /EHs-c- variant unit, so this view keeps the explicit destructor call.
 struct hkOArchive_ExplicitDtorView
 {
     unsigned int unk00, unk04, unk08, unk0c;
     void __thiscall hkOArchive_ctor(void* stream, SmallFlag swap);
     void __thiscall WriteInt(int value);
-    void __thiscall FUN_00d60900(unsigned short value);
+    void __thiscall hkOArchive_write16(unsigned short value);
     int __thiscall hkOArchive_writeRaw(const void* data, int bytes);
-    void __thiscall ReleaseReference_00d60590();
+    void __thiscall hkOArchive_Destructor();
 };
 // 0x00d868a0 indexes 12-byte native-type properties at 0x011b6ab0, not hkTypeInfo objects.
 struct NativeTypeProperties
@@ -333,15 +334,15 @@ __declspec(noinline) void __fastcall SerializeClass(const hkClass* cls, void*, v
         if (info.m_enum)
             reinterpret_cast<EnumSerializer>(SerializeEnum)(GetMemberEnum(&member), stream);
         out.hkOArchive_writeRaw(info.m_name, hkString_strLen(info.m_name));
-        out.FUN_00d60900(info.m_type);
-        out.FUN_00d60900(info.m_subtype);
+        out.hkOArchive_write16(info.m_type);
+        out.hkOArchive_write16(info.m_subtype);
         if (altType != 0)
-            out.FUN_00d60900(altType);
-        out.FUN_00d60900(info.m_cArraySize);
-        out.FUN_00d60900(info.m_flags);
+            out.hkOArchive_write16(altType);
+        out.hkOArchive_write16(info.m_cArraySize);
+        out.hkOArchive_write16(info.m_flags);
     }
     out.WriteInt(cls->m_declaredMembers.m_iElementCount);
-    out.ReleaseReference_00d60590();
+    out.hkOArchive_Destructor();
 }
 
 struct FUN_00db7870
@@ -472,7 +473,7 @@ int __fastcall FindMemberIndexByName(const hkClass* cls, void*, const char* name
     return -1;
 }
 
-static __declspec(noinline) hkClass* FUN_00d46d50(hkClass* node)
+static __declspec(noinline) hkClass* CellMopp_GetParent(hkClass* node)
 {
     return node->m_parent;
 }
@@ -489,12 +490,12 @@ class ResultPtr
 // @fnv 0x00d470f0
 static __declspec(noinline) char* __stdcall GetLastNodeFlag(hkClass* apStartNode, hkClass* lastNode, ResultPtr out)
 {
-    hkClass* next = FUN_00d46d50(apStartNode);
+    hkClass* next = CellMopp_GetParent(apStartNode);
     while (next)
     {
         lastNode = next;
         apStartNode = next;
-        next = FUN_00d46d50(apStartNode);
+        next = CellMopp_GetParent(apStartNode);
     }
     char* dst = out.p;
     *dst = (lastNode->m_numImplementedInterfaces != 0);
@@ -512,10 +513,11 @@ int __fastcall LookupDefaultAddress(const hkClass*, void*, const char*, int*, co
 
 // Writes a member's default value using its reflected size.
 // @fnv 0x00d471c0
+// src: XBOX_RETAIL_PDB 0x82a303b8
 // pdb: hkClass::getDefault | hkClass.obj | retail, call graph (shared callers), low
 // pdb params: memberIndex, writer
 // pdb locals: member, defaultPtr, assertBuf, ostr
-int __fastcall WriteDefaultValue(const hkClass* cls, int, const char* memberIndex, hkStreamWriter* target)
+int __fastcall hkClass_getDefault_2(const hkClass* cls, int, const char* memberIndex, hkStreamWriter* target)
 {
     int value;
     const hkClassMember* p;
@@ -526,14 +528,14 @@ int __fastcall WriteDefaultValue(const hkClass* cls, int, const char* memberInde
     return result;
 }
 
-class FUN_00def160 : public hkReferencedObject,
+class hkpPairCollisionFilter_View7 : public hkReferencedObject, // src: XBOX_RETAIL_PDB 0x82af3b28 (old: FUN_00def160)
                      public hkpEntityListener,
                      public hkpConstraintListener,
                      public hkpActionListener,
                      public hkpPhantomListener
 {
   public:
-    virtual ~FUN_00def160();
+    virtual ~hkpPairCollisionFilter_View7();
 
     int unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
 };
@@ -541,14 +543,15 @@ class FUN_00def160 : public hkReferencedObject,
 hkpWorldPostSimulationListener::~hkpWorldPostSimulationListener() throw()
 {}
 
-class FUN_00d87bf0 : public FUN_00def160, public hkpWorldPostSimulationListener
+class hkpConstraintCollisionFilter_View4 : public hkpPairCollisionFilter_View7, public hkpWorldPostSimulationListener // src: XBOX_RETAIL_PDB 0x82a7a2e0 (old: FUN_00d87bf0)
 {
   public:
-    virtual ~FUN_00d87bf0();
+    virtual ~hkpConstraintCollisionFilter_View4();
 };
 
 // @fnv 0x00d87bf0
-FUN_00d87bf0::~FUN_00d87bf0()
+// src: XBOX_RETAIL_PDB 0x82a7a2e0
+hkpConstraintCollisionFilter_View4::~hkpConstraintCollisionFilter_View4()
 {}
 
 // @fnv 0x00d47280
@@ -713,10 +716,10 @@ static __declspec(noinline) int Object_ProcessAndReturnValue_00e03100(const hkCl
 }
 
 // @fnv 0x00e03240
-// src: GUESS 0x00e03240 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b0ac68
 // pdb: applyDefaultsFor | hkObjectCopier.obj | retail, object-file run extension, low
 // pdb params: klass, mem, memberIndex, writer
-int __cdecl hkClass_ProcessEntries_00e03240(const hkClass* holder, const hkClassMember* node, int value, int flags)
+int __cdecl applyDefaultsFor(const hkClass* holder, const hkClassMember* node, int value, int flags)
 {
     int result = reinterpret_cast<DefaultWriter>(WriteDefaultValueAddress)(holder, value, flags);
 
@@ -738,7 +741,7 @@ int __cdecl hkClass_ProcessEntries_00e03240(const hkClass* holder, const hkClass
         {
             const hkClassMember* child = &childHolder->getMember(index);
 
-            if (!hkClass_ProcessEntries_00e03240(childHolder, child, index, flags))
+            if (!applyDefaultsFor(childHolder, child, index, flags))
                 result = 0;
         }
     } while (--outerCount);

@@ -73,9 +73,9 @@ struct hkpBroadPhaseBorder : hkReferencedObject,
     __forceinline void createPhantom(hkpWorld* world, const hkAabb& aabb, int i)
     {
         hkpAabbPhantom* phantom =
-            static_cast<hkpAabbPhantom*>(hkReferencedObject::operator new(0xe0))->FUN_00cf2cb0(aabb, 0);
+            static_cast<hkpAabbPhantom*>(hkReferencedObject::operator new(0xe0))->hkpAabbPhantom_Constructor(aabb, 0);
         phantom->m_kCollidable.m_broadPhaseHandle.setType(3);
-        phantom->addPhantomOverlapListener_00d07de0(this);
+        phantom->hkpPhantom_addPhantomOverlapListener(this);
         m_kPhantoms[i] = phantom;
         world->hkpWorld_addPhantom(phantom);
     }

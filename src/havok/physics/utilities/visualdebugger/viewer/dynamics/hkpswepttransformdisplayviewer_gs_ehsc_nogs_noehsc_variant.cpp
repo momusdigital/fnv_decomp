@@ -60,12 +60,12 @@ struct SweptArrayPolicy
 };
 void __cdecl ResizeAudioStream(void *,void *,int);
 struct FUN_008cd6a0_Class { void hkRotation_set(void *); };
-struct ErrBuf { void FUN_00cb1600(char* buf, int bufSize); void ProcessAndReturnValue_00cc01c0(const char* s); void FUN_00cc00e0(); int unk00; int unk04; int unk08; };
+struct ErrBuf { void hkErrStream_Constructor(char* buf, int bufSize); void ProcessAndReturnValue_00cc01c0(const char* s); void FUN_00cc00e0(); int unk00; int unk04; int unk08; };
 struct TmpA { void hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment(); int unk00; int unk04; };
 struct TmpB { void hkpShapeDisplayBuilder_hkpShapeDisplayBuilder(TmpA* a); void hkpShapeDisplayBuilder_buildDisplayGeometries(int a, void* displayGeometries); int unk00; int unk04; int unk08; int unk0c; int unk10; };
 struct Reporter { virtual void v0(); virtual void v1(); virtual void v2(); virtual void report(int a, int b, const char* msg, const char* file, int line); };
-extern Reporter* DAT_01268360;
-extern int DAT_01268fd0; extern int DAT_01268fd4; extern int DAT_01268fd8;
+extern Reporter* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
+extern int hkpSweptTransformDisplayViewer_m_tag; extern int HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T1; extern int HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T0; // src: XBOX_RETAIL_PDB 0x830ff640 (old: DAT_01268fd0)
 struct Shape { virtual void release(int f); int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; };
 struct Disp { virtual void v0(); virtual void add(void* a, void* b, void* c, int d, int e); virtual void v2(); virtual void tag(int a, void* b, int c); };
 __declspec(align(16)) struct Mat { float a0,a1,a2,a3,b0,b1,b2,b3,c0,c1,c2,c3,d0,d1,d2,d3; };
@@ -173,9 +173,9 @@ void __fastcall hkpSweptTransformDisplayViewer_entityAddedCallback(hkpEntityList
             char buf[512];
             ErrBuf eb;
             
-            eb.FUN_00cb1600(buf, 0x200);
+            eb.hkErrStream_Constructor(buf, 0x200);
             eb.ProcessAndReturnValue_00cc01c0("Unable to build display geometry from hkpShape geometry data");
-            DAT_01268360->report(0, -1, (const char*)&buf, ".\\VisualDebugger\\Viewer\\Dynamics\\hkpSweptTransformDisplayViewer.cpp", 0xa8);
+            hkSingleton_s_instance_2->report(0, -1, (const char*)&buf, ".\\VisualDebugger\\Viewer\\Dynamics\\hkpSweptTransformDisplayViewer.cpp", 0xa8);
             eb.FUN_00cc00e0();
             SweptArray_removeAt(list, j);
         } }
@@ -198,18 +198,18 @@ void __fastcall hkpSweptTransformDisplayViewer_entityAddedCallback(hkpEntityList
         __m128 p2r = _mm_sub_ps(a->position1,
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(w, w, 0xaa), _mm_load_ps(&m2.c0)), _mm_add_ps(_mm_mul_ps(_mm_load_ps(&m2.b0), _mm_shuffle_ps(w, w, 0x55)), _mm_mul_ps(_mm_load_ps(&m2.a0), _mm_shuffle_ps(w, w, 0)))));
                 _mm_store_ps(&m2.d0, p2r);
-        Disp* d = ((Disp*)((hkpSweptTransformDisplayViewer*)((char*)listener - 0x28))->hkProcess::m_displayHandler); d->add(&list, &m1, id1, DAT_01268fd0, 0);
+        Disp* d = ((Disp*)((hkpSweptTransformDisplayViewer*)((char*)listener - 0x28))->hkProcess::m_displayHandler); d->add(&list, &m1, id1, hkpSweptTransformDisplayViewer_m_tag, 0);
         d = ((Disp*)((hkpSweptTransformDisplayViewer*)((char*)listener - 0x28))->hkProcess::m_displayHandler);
-        d->tag(DAT_01268fd8, id1, DAT_01268fd0);
+        d->tag(HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T0, id1, hkpSweptTransformDisplayViewer_m_tag);
         unsigned char* id2 = &a->unk12;
         b = &hkMemoryRouter_getInstance();
         if (ids->m_iElementCount == (ids->m_iCapacityState & 0x3fffffff)) ResizeAudioStream(b->m_pStreamAllocator, ids, 4);
         int* slot2 = ids->m_data + ids->m_iElementCount;
         for (int k = 0; k < 1; ++k) slot2[k] = (int)id2; ++ids->m_iElementCount;
         d = ((Disp*)((hkpSweptTransformDisplayViewer*)((char*)listener - 0x28))->hkProcess::m_displayHandler);
-        d->add(&list, &m2, id2, DAT_01268fd0, 0);
+        d->add(&list, &m2, id2, hkpSweptTransformDisplayViewer_m_tag, 0);
         d = ((Disp*)((hkpSweptTransformDisplayViewer*)((char*)listener - 0x28))->hkProcess::m_displayHandler);
-        d->tag(DAT_01268fd4, id2, DAT_01268fd0);
+        d->tag(HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T1, id2, hkpSweptTransformDisplayViewer_m_tag);
     }
     for (int i = 0; i < list.m_iElementCount; i++) { Shape* s = (Shape*)list.m_data[i];
         if (0 != s) s->release(1); }
@@ -217,7 +217,7 @@ void __fastcall hkpSweptTransformDisplayViewer_entityAddedCallback(hkpEntityList
 
 #include <windows.h>
 extern DWORD DAT_0126835c;
-extern int DAT_01268fd0;
+extern int hkpSweptTransformDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff640 (old: DAT_01268fd0)
 
 struct S_00d63e40_TimerCommand {
     const char* m_pCommandName;
@@ -255,7 +255,7 @@ struct __declspec(align(16)) S_00d63e40_V4 {
     const __m128& q() const { return *(const __m128*)this; }
 };
 
-struct S_00d63e40_Mat3 {
+struct hkRotation_View7 { // src: XBOX_RETAIL_PDB 0x82987010 (old: S_00d63e40_Mat3)
     S_00d63e40_V4 c0;
     S_00d63e40_V4 c1;
     S_00d63e40_V4 c2;
@@ -268,7 +268,7 @@ struct S_00d63e40_Handler {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void display(const S_00d63e40_Mat3* xf, const char* id, int tag);
+    virtual void display(const hkRotation_View7* xf, const char* id, int tag);
 };
 
 struct __declspec(align(16)) S_00d63e40_Entity {
@@ -422,17 +422,17 @@ void __fastcall hkpSweptTransformDisplayViewer_postSimulationCallback(hkpWorldPo
         for (int j = 0; j < arr.m_iElementCount; j++)
         {
             S_00d63e40_Entity* e = arr.m_data[j];
-            S_00d63e40_Mat3 m;
+            hkRotation_View7 m;
             m.hkRotation_set(&e->rot0);
             __m128 c = e->com.q();
             __m128 r = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(c, c, 0x55), m.c1.q()), _mm_mul_ps(_mm_shuffle_ps(c, c, 0), m.c0.q())), _mm_mul_ps(_mm_shuffle_ps(c, c, 0xaa), m.c2.q()));
             m.t.q() = _mm_sub_ps(e->pos0.q(), r);
-            ((S_00d63e40_Handler*)viewer->hkProcess::m_selectable)->display(&m, &e->id0, DAT_01268fd0);
+            ((S_00d63e40_Handler*)viewer->hkProcess::m_selectable)->display(&m, &e->id0, hkpSweptTransformDisplayViewer_m_tag);
             m.hkRotation_set(&e->rot1);
             c = e->com.q();
             r = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(c, c, 0x55), m.c1.q()), _mm_mul_ps(_mm_shuffle_ps(c, c, 0), m.c0.q())), _mm_mul_ps(_mm_shuffle_ps(c, c, 0xaa), m.c2.q()));
             m.t.q() = _mm_sub_ps(e->pos1.q(), r);
-            ((S_00d63e40_Handler*)viewer->hkProcess::m_selectable)->display(&m, &e->id1, DAT_01268fd0);
+            ((S_00d63e40_Handler*)viewer->hkProcess::m_selectable)->display(&m, &e->id1, hkpSweptTransformDisplayViewer_m_tag);
         }
     }
     S_00d63e40_Timer("Et");

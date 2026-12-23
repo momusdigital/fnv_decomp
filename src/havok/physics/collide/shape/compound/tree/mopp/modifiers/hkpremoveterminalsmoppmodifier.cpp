@@ -121,7 +121,7 @@ void hkpRemoveTerminalsMoppModifier::addTerminalRemoveInfo(int relativeMoppAddre
     entry->hi = relativeMoppAddress;
 }
 
-extern const hkTransform DAT_01268370;
+extern const hkTransform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 void __cdecl ConstructTemporaryObject(const hkpMoppCode* code, const hkAabb& aabb, hkpMoppModifier* modifier);
 
 inline hkUint32 shapeKey(const hkArray<hkUint32>& shapes, int i)
@@ -142,13 +142,13 @@ hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier(
         hkpShapeBuffer buffer;
         {
             const hkpShape* shape = shapeContainer->GetShapeForKey(shapeKey(shapesToRemove, 0), buffer);
-            shape->CalculateAabb(DAT_01268370, 0.0f, aabb);
+            shape->CalculateAabb(hkTransformIdentity, 0.0f, aabb);
         }
         for (int i = 1; i < shapesToRemove.GetLogicalSize(); i++)
         {
             const hkpShape* shape = shapeContainer->GetShapeForKey(shapeKey(shapesToRemove, i), buffer);
             hkAabb nextAabb;
-            shape->CalculateAabb(DAT_01268370, 0.0f, nextAabb);
+            shape->CalculateAabb(hkTransformIdentity, 0.0f, nextAabb);
             aabb.m_kMinimumCorner.setMin4(aabb.m_kMinimumCorner, nextAabb.m_kMinimumCorner);
             aabb.m_kMaximumCorner.setMax4(aabb.m_kMaximumCorner, nextAabb.m_kMaximumCorner);
         }
@@ -176,7 +176,7 @@ hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier(
 hkpRemoveTerminalsMoppModifier::~hkpRemoveTerminalsMoppModifier() throw()
 {}
 
-struct __declspec(align(16)) FUN_00e67230_Obj
+struct __declspec(align(16)) hkpMoppModifyVirtualMachine_View2 // src: XBOX_RETAIL_PDB 0x82b85478 (old: FUN_00e67230_Obj)
 {
     int storage[20];
     void hkpMoppModifyVirtualMachine_queryAabb(int a1, int a2, int a3);
@@ -188,6 +188,6 @@ struct __declspec(align(16)) FUN_00e67230_Obj
 // pdb locals: machine
 void __cdecl ConstructTemporaryObject(int a1, int a2, int a3)
 {
-    FUN_00e67230_Obj tmp;
+    hkpMoppModifyVirtualMachine_View2 tmp;
     tmp.hkpMoppModifyVirtualMachine_queryAabb(a1, a2, a3);
 }

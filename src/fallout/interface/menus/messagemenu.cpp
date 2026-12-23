@@ -30,28 +30,29 @@ void __cdecl Interface_DisableMessageMenu(bool abDisable)
     MessageMenu_DisableMessageMenu(abDisable);
 }
 
-struct Member_007a8b10
+struct ListBox_View206 // src: XBOX_DEBUG_PDB 0x82a2d888 (old: Member_007a8b10)
 {
     char pad[4];
-    ~Member_007a8b10();
+    ~ListBox_View206();
 };
-struct FUN_007a8b10 : public Menu
+struct MessageMenu_View2 : public Menu // src: EXE 0x0107566c (old: FUN_007a8b10)
 {
     Tile* m_pTiles[6];
-    Member_007a8b10 m40;
-    virtual ~FUN_007a8b10();
+    ListBox_View206 m40;
+    virtual ~MessageMenu_View2();
 };
-extern bool DAT_0119f348;
+extern bool Interface_bAllowPauseMenu; // src: XBOX_RETAIL_PDB 0x83023514 (old: DAT_0119f348)
 extern bool DAT_011da4ed;
 extern bool DAT_011da4ee;
-extern int DAT_011da4f0;
-// Destructor that sets DAT_0119f348 to true, clears DAT_011da4f0, and if DAT_011da4ed is set, sets DAT_011da4ee to true.
+extern int MessageMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072fa0 (old: DAT_011da4f0)
+// Destructor that sets Interface_bAllowPauseMenu to true, clears MessageMenu_pMe, and if DAT_011da4ed is set, sets DAT_011da4ee to true.
 // @fnv 0x007a8b10
+// src: XBOX_RETAIL_PDB 0x8256e0b8
 // pdb: MessageMenu::~MessageMenu | MessageMenu.obj | debug, object-file gap fill, medium
-FUN_007a8b10::~FUN_007a8b10()
+MessageMenu_View2::~MessageMenu_View2()
 {
-    DAT_0119f348 = true;
-    DAT_011da4f0 = 0;
+    Interface_bAllowPauseMenu = true;
+    MessageMenu_pMe = 0;
     if (DAT_011da4ed)
         DAT_011da4ee = true;
 }
@@ -64,28 +65,28 @@ class MessagemenuInterfaceView
     static bool __cdecl IsInDialog(void);
 };
 
-extern void* DAT_011da4f0;
+extern void* MessageMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072fa0 (old: DAT_011da4f0)
 Tile* __fastcall _ref_00726070(void*);
 int __cdecl Interface_GetCurrentRenderedMenu();
 void __fastcall InstantFadeOut(void*);
-void __fastcall FUN_00a1d910(void*);
-void __cdecl SetDialogMenuActive(int);
+void __fastcall Menu_StartFadeOut(void*);
+void __cdecl Interface_SetDialogPause(int);
 
 // @fnv 0x007a8df0
 // src: XBOX_PDB 0x007a8df0
 // pdb: MessageMenu::Close | MessageMenu.obj | retail, upstream name already matches, high
 void __cdecl MessageMenu_Close()
 {
-    if (DAT_011da4f0)
+    if (MessageMenu_pMe)
     {
-        _ref_00726070(DAT_011da4f0)->Set(0x1772, 1);
+        _ref_00726070(MessageMenu_pMe)->Set(0x1772, 1);
         if (Interface_GetCurrentRenderedMenu())
-            InstantFadeOut(DAT_011da4f0);
+            InstantFadeOut(MessageMenu_pMe);
         else
-            FUN_00a1d910(DAT_011da4f0);
+            Menu_StartFadeOut(MessageMenu_pMe);
 
         if (MessagemenuInterfaceView::IsInDialog() && !PlayerCharacter::UpdatePlayerStatus())
-            SetDialogMenuActive(0);
+            Interface_SetDialogPause(0);
     }
 }
 }  // namespace fnv_007a8df0
@@ -100,18 +101,19 @@ template <class T, unsigned int N> class BSSimpleArray;
 
 
 extern unsigned int DAT_011da4f4;
-extern BSSimpleArray<unsigned int, 1024> g_011da53c;
+extern BSSimpleArray<unsigned int, 1024> MessageMenu_xEntryList; // src: XBOX_RETAIL_PDB 0x83025130 (old: g_011da53c)
 
-// Returns the element at index DAT_011da4f4 from g_011da53c if that index is below the object's flags, otherwise 0.
+// Returns the element at index DAT_011da4f4 from MessageMenu_xEntryList if that index is below the object's flags, otherwise 0.
 // @fnv 0x007a92a0
+// src: XBOX_DEBUG_PDB 0x82a8b420
 // pdb: MessageMenu::GetQueueHead | MessageMenu.obj | debug, call graph, medium
 // pdb locals: preturn
-unsigned int __cdecl GetCurrentArrayElement()
+unsigned int __cdecl MessageMenu_GetQueueHead()
 {
     unsigned int uiResult = 0;
-    if (DAT_011da4f4 < reinterpret_cast<TESObjectREFR*>(&g_011da53c)->GetFlags())
+    if (DAT_011da4f4 < reinterpret_cast<TESObjectREFR*>(&MessageMenu_xEntryList)->GetFlags())
     {
-        uiResult = g_011da53c.GetAt(DAT_011da4f4);
+        uiResult = MessageMenu_xEntryList.GetAt(DAT_011da4f4);
     }
     return uiResult;
 }
@@ -122,13 +124,13 @@ class NiNode;
 class TileShaderProperty;
 namespace fnv_007aa070 {
 struct MenuValueDescriptor;
-struct FUN_007aa070_shell : public MessageMenu
+struct MessageMenu_View3 : public MessageMenu // src: XBOX_RETAIL_PDB 0x8256f860 (old: FUN_007aa070_shell)
 {
-    void HandleTileSelection(int, Tile*);
+    void DoClick(int, Tile*);
 };
 
 void* __cdecl InterfaceManager_GetSingleton(void);
-void* __cdecl GetCurrentArrayElement(void);
+void* __cdecl MessageMenu_GetQueueHead(void);
 void __cdecl MessageMenu_ClearMessageQueueHead(void);
 extern bool DAT_011da4ed;
 extern bool DAT_011da4ee;
@@ -138,9 +140,10 @@ using ::ListBox;
 
 // Resolves a tile by ID when none is given, and for ID 7 stores the list-box result into a global and runs the selection callbacks.
 // @fnv 0x007aa070
+// src: XBOX_RETAIL_PDB 0x8256f860
 // pdb: MessageMenu::DoClick | MessageMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
-void FUN_007aa070_shell::HandleTileSelection(int aiID, Tile* apTarget)
+void MessageMenu_View3::DoClick(int aiID, Tile* apTarget)
 {
     if (!apTarget && aiID >= 0 && aiID < 6)
     {
@@ -151,9 +154,9 @@ void FUN_007aa070_shell::HandleTileSelection(int aiID, Tile* apTarget)
         *(unsigned char*)((char*)InterfaceManager_GetSingleton() + 0xe4) =
             (unsigned char)(int)((ListBox<PerkForm*>*)((char*)this + 0x40))->GetSelectedData(apTarget);
         DAT_011da4ed = true;
-        if (GetCurrentArrayElement() && *(void(__cdecl**)())((char*)GetCurrentArrayElement() + 0x28))
+        if (MessageMenu_GetQueueHead() && *(void(__cdecl**)())((char*)MessageMenu_GetQueueHead() + 0x28))
         {
-            (*(void(__cdecl**)())((char*)GetCurrentArrayElement() + 0x28))();
+            (*(void(__cdecl**)())((char*)MessageMenu_GetQueueHead() + 0x28))();
         }
         DAT_011da4ed = false;
         if (DAT_011da4ee)
@@ -169,7 +172,7 @@ void FUN_007aa070_shell::HandleTileSelection(int aiID, Tile* apTarget)
 }  // namespace fnv_007aa070
 
 namespace fnv_007aa480 {
-struct Elem_007aa480
+struct MessageMenu_MessageMenuEntry // src: XBOX_DEBUG_PDB 0x82a8c808 (old: Elem_007aa480)
 {
     int Destroy(bool);
 };
@@ -179,7 +182,7 @@ struct GlobalObject_007ab590
     unsigned int& GetAt(int);
     void Clear(bool);
 };
-extern GlobalObject_007ab590 g_011da53c;
+extern GlobalObject_007ab590 MessageMenu_xEntryList; // src: XBOX_RETAIL_PDB 0x83025130 (old: g_011da53c)
 extern int DAT_011da4f4;
 // Iterates the global object's elements, calls Destroy(true) on each non-null one, then clears the object and resets DAT_011da4f4 to 0.
 // @fnv 0x007aa480
@@ -188,24 +191,24 @@ extern int DAT_011da4f4;
 // pdb locals: i
 void MessageMenu_ClearMessageQueue()
 {
-    for (unsigned int i = 0; i < g_011da53c.GetFlags(); i++)
+    for (unsigned int i = 0; i < MessageMenu_xEntryList.GetFlags(); i++)
     {
-        Elem_007aa480* p;
-        unsigned int v = g_011da53c.GetAt(i);
-        p = reinterpret_cast<Elem_007aa480*>(v);
+        MessageMenu_MessageMenuEntry* p;
+        unsigned int v = MessageMenu_xEntryList.GetAt(i);
+        p = reinterpret_cast<MessageMenu_MessageMenuEntry*>(v);
         p ? p->Destroy(true) : 0;
     }
-    g_011da53c.Clear(true);
+    MessageMenu_xEntryList.Clear(true);
     DAT_011da4f4 = 0;
 }
 }  // namespace fnv_007aa480
 
 namespace fnv_007aa530 {
-struct Elem_007aa530
+struct MessageMenu_MessageMenuEntry_View // src: XBOX_DEBUG_PDB 0x82a8c808 (old: Elem_007aa530)
 {
     int Destroy(bool);
 };
-struct Obj_007aa530
+struct MessageMenu_View5 // src: XBOX_RETAIL_PDB 0x8256e3f8 (old: Obj_007aa530)
 {
     void MessageMenu_LoadNextMessage();
 };
@@ -214,10 +217,10 @@ struct GlobalObject_007ab590
     unsigned int& GetAt(int);
     void Remove(unsigned int, bool);
 };
-extern GlobalObject_007ab590 g_011da53c;
+extern GlobalObject_007ab590 MessageMenu_xEntryList; // src: XBOX_RETAIL_PDB 0x83025130 (old: g_011da53c)
 extern int DAT_011da4f4;
-extern Obj_007aa530* DAT_011da4f0;
-int __cdecl GetCurrentArrayElement();
+extern MessageMenu_View5* MessageMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072fa0 (old: DAT_011da4f0)
+int __cdecl MessageMenu_GetQueueHead();
 void __cdecl MessageMenu_Close();
 // @fnv 0x007aa530
 // src: XBOX_RETAIL_PDB 0x007aa530
@@ -226,43 +229,43 @@ void __cdecl MessageMenu_Close();
 void MessageMenu_ClearMessageQueueHead()
 {
     unsigned int u;
-    if (GetCurrentArrayElement())
+    if (MessageMenu_GetQueueHead())
     {
-        u = g_011da53c.GetAt(DAT_011da4f4);
-        Elem_007aa530* p;
+        u = MessageMenu_xEntryList.GetAt(DAT_011da4f4);
+        MessageMenu_MessageMenuEntry_View* p;
         unsigned int v = u;
-        p = reinterpret_cast<Elem_007aa530*>(v);
+        p = reinterpret_cast<MessageMenu_MessageMenuEntry_View*>(v);
         p ? p->Destroy(true) : 0;
-        g_011da53c.Remove(DAT_011da4f4, true);
+        MessageMenu_xEntryList.Remove(DAT_011da4f4, true);
     }
-    if (!GetCurrentArrayElement())
+    if (!MessageMenu_GetQueueHead())
         MessageMenu_Close();
-    else if (DAT_011da4f0)
-        DAT_011da4f0->MessageMenu_LoadNextMessage();
+    else if (MessageMenu_pMe)
+        MessageMenu_pMe->MessageMenu_LoadNextMessage();
 }
 }  // namespace fnv_007aa530
 
 namespace fnv_007aa6b0 {
-extern Setting g_011c3ea4;
-extern bool DAT_011da4ec;
-extern int DAT_011da4f0;
+extern Setting iNumHWThreads; // src: XBOX_RETAIL_PDB 0x82ffa730 (old: g_011c3ea4)
+extern bool MessageMenu_bDisableMessageMenu; // src: XBOX_RETAIL_PDB 0x83072f9c (old: DAT_011da4ec)
+extern int MessageMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072fa0 (old: DAT_011da4f0)
 void __cdecl MessageMenu_Close();
 void __cdecl MessageMenu_Create();
-int __cdecl GetCurrentArrayElement();
+int __cdecl MessageMenu_GetQueueHead();
 void __cdecl Interface_QueueMenuCreate(int, int, int, int, int, int);
-// Stores the flag in DAT_011da4ec and calls FUN_007a8df0 or FUN_007a8ba0/FUN_00709470 depending on DAT_011da4f0 and GetCurrentArrayElement.
+// Stores the flag in MessageMenu_bDisableMessageMenu and calls FUN_007a8df0 or FUN_007a8ba0/FUN_00709470 depending on MessageMenu_pMe and MessageMenu_GetQueueHead.
 // @fnv 0x007aa6b0
 // src: XBOX_PDB 0x007aa6b0
 // pdb: MessageMenu::DisableMessageMenu | MessageMenu.obj | retail, upstream name already matches, high
 // pdb params: abDisable
 void MessageMenu_DisableMessageMenu(bool abDisable)
 {
-    DAT_011da4ec = abDisable;
-    if (DAT_011da4f0 && DAT_011da4ec)
+    MessageMenu_bDisableMessageMenu = abDisable;
+    if (MessageMenu_pMe && MessageMenu_bDisableMessageMenu)
         MessageMenu_Close();
-    if (!DAT_011da4f0 && !DAT_011da4ec && GetCurrentArrayElement())
+    if (!MessageMenu_pMe && !MessageMenu_bDisableMessageMenu && MessageMenu_GetQueueHead())
     {
-        if (*g_011c3ea4.Int() > 1)
+        if (*iNumHWThreads.Int() > 1)
             Interface_QueueMenuCreate(7, 0, 0, 0, 1, 0);
         else
             MessageMenu_Create();
@@ -274,24 +277,24 @@ struct Al_007ab000
 {
     char c;
 };
-struct Str_007ab000
+struct std_basic_string_View8 // src: XBOX_DEBUG_PDB 0x82a8d490 (old: Str_007ab000)
 {
     char data[0x1c];
-    ~Str_007ab000();
-    Str_007ab000(const Str_007ab000&, unsigned int, unsigned int, const Al_007ab000&);
-    Al_007ab000 EvaluateValue_007ab230() const;
-    Str_007ab000 Substr(unsigned int _Off, unsigned int _Count) const;
+    ~std_basic_string_View8();
+    std_basic_string_View8(const std_basic_string_View8&, unsigned int, unsigned int, const Al_007ab000&);
+    Al_007ab000 std_basic_string_get_allocator() const;
+    std_basic_string_View8 Substr(unsigned int _Off, unsigned int _Count) const;
 };
 // Returns a copy of the string constructed from this, _Off, _Count and the result of FUN_007ab230().
 // @fnv 0x007ab000
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::substr | MessageMenu.obj | debug, call graph, high
 // pdb params: _Off, _Count
-Str_007ab000 Str_007ab000::Substr(unsigned int _Off, unsigned int _Count) const
+std_basic_string_View8 std_basic_string_View8::Substr(unsigned int _Off, unsigned int _Count) const
 {
-    return Str_007ab000(*this, _Off, _Count, EvaluateValue_007ab230());
+    return std_basic_string_View8(*this, _Off, _Count, std_basic_string_get_allocator());
 }
 
-struct FUN_007abdb0_shell : public MessageMenu
+struct QuantityMenu_View : public MessageMenu // src: XBOX_DEBUG_PDB 0x82a8ff88 (old: FUN_007abdb0_shell)
 {
     bool QuantityMenu_IsWellFormedMenu();
 };
@@ -299,7 +302,7 @@ struct FUN_007abdb0_shell : public MessageMenu
 // Checks the six int entries at offset 0x28 and returns true only if none of them is zero.
 // @fnv 0x007abdb0
 // src: XBOX_PDB 0x007abdb0
-bool FUN_007abdb0_shell::QuantityMenu_IsWellFormedMenu()
+bool QuantityMenu_View::QuantityMenu_IsWellFormedMenu()
 {
     for (int i = 0; i < 6; ++i)
     {
@@ -317,12 +320,13 @@ struct DtorStandIn
 };
 struct DelStandIn
 {
-    void* FUN_007a8ae0(unsigned int flags);
+    void* MessageMenu_ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor on this object, then frees it with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x007a8ae0
+// src: XBOX_RETAIL_PDB 0x8256e3a0
 // pdb: MessageMenu::`scalar deleting destructor' | MessageMenu.obj | retail, vtable slot, high
-void* DelStandIn::FUN_007a8ae0(unsigned int flags)
+void* DelStandIn::MessageMenu_ScalarDeletingDestructor(unsigned int flags)
 {
     ((DtorStandIn*)this)->FUN_0083dec0();
     if (flags & 1)
@@ -359,7 +363,7 @@ void* DelStandIn::Destroy(unsigned int flags)
 
 InterfaceManager* __cdecl InterfaceManager_GetSingleton();
 int __cdecl Tile_TextToTrait(const char* apTraitName);
-struct FUN_007a8850
+struct MessageMenu_MessageMenuEntry_View2 // src: XBOX_DEBUG_PDB 0x82a8a7d0 (old: FUN_007a8850)
 {
     StrMem strMessage;
     int iIcon;
@@ -376,11 +380,12 @@ struct FUN_007a8850
     float fDisplayTime;
     float fBackgroundAlpha;
     int iFlags;
-    FUN_007a8850();
+    MessageMenu_MessageMenuEntry_View2();
 };
 // @fnv 0x007a8850
+// src: XBOX_DEBUG_PDB 0x82a8a7d0
 // pdb: MessageMenu::MessageMenuEntry::MessageMenuEntry | MessageMenu.obj | debug, call graph, high
-FUN_007a8850::FUN_007a8850()
+MessageMenu_MessageMenuEntry_View2::MessageMenu_MessageMenuEntry_View2()
 {
     iIcon = 0;
     bHasButtons = false;
@@ -401,13 +406,13 @@ int MessageMenu_GetMenuID_()
     return 1001;
 }
 
-extern char DAT_01202d54;
+extern char MessageHandler_bYesToAll; // src: XBOX_RETAIL_PDB 0x8308fcf4 (confidence: medium) (old: DAT_01202d54)
 
 // @fnv 0x007aa6a0
 // src: COMMUNITY 0x007aa6a0
 void MessageHandler_SetYesToAll(unsigned char value)
 {
-    DAT_01202d54 = value;
+    MessageHandler_bYesToAll = value;
 }
 
 namespace fnv_007aaf20 {
@@ -418,11 +423,11 @@ struct MessagemenuOffset08View
 };
 
 extern unsigned int DAT_011da4f4;
-extern unsigned char DAT_011da4ec;
-extern unsigned char DAT_011da594;
+extern unsigned char MessageMenu_bDisableMessageMenu; // src: XBOX_RETAIL_PDB 0x83072f9c (old: DAT_011da4ec)
+extern unsigned char bwasDisabled; // src: XBOX_RETAIL_PDB 0x83073014 (confidence: medium) (old: DAT_011da594)
 extern void __cdecl MessageMenu_Close(void);
 extern void __cdecl MessageMenu_DisableMessageMenu(unsigned char);
-extern MessagemenuOffset08View g_011da53c;
+extern MessagemenuOffset08View MessageMenu_xEntryList; // src: XBOX_RETAIL_PDB 0x83025130 (old: g_011da53c)
 
 // @fnv 0x007aaf20
 // src: XBOX_PDB 0x007aaf20
@@ -432,15 +437,15 @@ void __cdecl MessageMenu_SetPauseMenuMode(bool abFlag)
 {
     if (abFlag)
     {
-        DAT_011da4f4 = g_011da53c.GetFlags();
+        DAT_011da4f4 = MessageMenu_xEntryList.GetFlags();
         MessageMenu_Close();
-        DAT_011da594 = DAT_011da4ec;
+        bwasDisabled = MessageMenu_bDisableMessageMenu;
         MessageMenu_DisableMessageMenu(0);
     }
     else
     {
         DAT_011da4f4 = 0;
-        MessageMenu_DisableMessageMenu(DAT_011da594);
+        MessageMenu_DisableMessageMenu(bwasDisabled);
     }
 }
 }  // namespace fnv_007aaf20
@@ -450,7 +455,7 @@ struct Arr
     unsigned int* GetAt(int);
 };
 
-struct FUN_006f2270
+struct BSSimpleArray_View369 // src: XBOX_DEBUG_PDB 0x82948328 (confidence: medium) (old: FUN_006f2270)
 {
     int m0;
     int m1;
@@ -460,12 +465,12 @@ struct FUN_006f2270
 
 // @fnv 0x006f2270
 // pdb: BSSimpleArray<NavMeshInfo const *,1024>::GetLast | PathBuilder.obj | debug, call graph, medium
-unsigned int* FUN_006f2270::GetLast()
+unsigned int* BSSimpleArray_View369::GetLast()
 {
     return ((Arr*)this)->GetAt(m2 - 1);
 }
 
-struct FUN_007aafe0_Class
+struct std_basic_string_View13 // src: XBOX_DEBUG_PDB 0x82a8d450 (old: FUN_007aafe0_Class)
 {
     void std_basic_string_char_std_char_traits_char_std_allocator_char_find(void* _Ch, void* _Off);
     void FindSubstring(void* p, void* q, int n);
@@ -475,7 +480,7 @@ struct FUN_007aafe0_Class
 // src: XBOX_DEBUG_PDB 0x007aafe0
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find | MessageMenu.obj | debug, call graph, high
 // pdb params: _Ch, _Off
-void FUN_007aafe0_Class::std_basic_string_char_std_char_traits_char_std_allocator_char_find(void* _Ch, void* _Off)
+void std_basic_string_View13::std_basic_string_char_std_char_traits_char_std_allocator_char_find(void* _Ch, void* _Off)
 {
     FindSubstring(&_Ch, _Off, 1);
 }
@@ -500,7 +505,7 @@ void MessageMenuHandler::std_basic_string_char_std_char_traits_char_std_allocato
 
 void __cdecl FUN_00ec7c56(void);
 
-struct FUN_007aafb0_Class
+struct std_basic_string_View12 // src: XBOX_DEBUG_PDB 0x82a8d3e0 (old: FUN_007aafb0_Class)
 {
     int unk00;
     int unk04;
@@ -509,15 +514,15 @@ struct FUN_007aafb0_Class
     int unk10;
     int unk14;
     int __thiscall std_string__Myptr();
-    int __thiscall GetCharacterPointerChecked(unsigned int arg);
+    int __thiscall std_basic_string_OperatorIndex(unsigned int arg);
 };
 
 // If arg exceeds unk14, calls FUN_00ec7c56; then returns the result of FUN_0044a970() plus arg.
 // @fnv 0x007aafb0
-// src: GUESS 0x007aafb0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82a8d3e0
 // pdb: toupper | toupper.obj | debug, call graph, medium
 // pdb params: c
-int __thiscall FUN_007aafb0_Class::GetCharacterPointerChecked(unsigned int arg)
+int __thiscall std_basic_string_View12::std_basic_string_OperatorIndex(unsigned int arg)
 {
     if (arg > unk14)
     {
@@ -532,7 +537,7 @@ int __thiscall FUN_007aafb0_Class::GetCharacterPointerChecked(unsigned int arg)
 }
 
 // Assignment is not yet declared by the shared StrMem header.
-void __cdecl FUN_00438390();
+void __cdecl BSStringT_OperatorAssign();
 
 namespace MessageCreation {
 struct Text
@@ -568,7 +573,7 @@ void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 void* FormHeap_Allocate(unsigned int);
 int BSstrlen(const char*);
-void FUN_00406d30(char*, unsigned int, const char*);
+void BSstrcpy(char*, unsigned int, const char*);
 int BSstrcmp(const char*, const char*);
 extern const char DAT_01011584[], DAT_01020770[], DAT_01063d7c[];
 extern const double DAT_01017b70, DAT_01012060, DAT_0101e568;
@@ -577,23 +582,24 @@ struct Messages
 {
     unsigned int FUN_0044ddc0();
     Message** FUN_00877a30(unsigned int);
-    Message** FUN_006f2270();
-    void FUN_006f23d0(unsigned int, Message* const&);
+    Message** BSSimpleArray_GetLast();
+    void BSSimpleArray_Insert(unsigned int, Message* const&);
     void FUN_007cb2e0(Message* const&);
 };
-extern Messages DAT_011da53c;
-extern int DAT_011da4f0;
-extern bool DAT_011da4ec, DAT_011da4ef;
-extern Setting DAT_011c3ea4;
+extern Messages MessageMenu_xEntryList_View; // src: XBOX_RETAIL_PDB 0x83025130 (old: DAT_011da53c)
+extern int MessageMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072fa0 (old: DAT_011da4f0)
+extern bool MessageMenu_bDisableMessageMenu, MessageMenu_bDeferredCreation; // src: XBOX_RETAIL_PDB 0x83072f9c (old: DAT_011da4ec)
+extern Setting iNumHWThreads_View; // src: XBOX_RETAIL_PDB 0x82ffa730 (old: DAT_011c3ea4)
 bool Interface_InDialog();
 void Interface_QueueMenuCreate(int, int, int, int, int, bool);
 void MessageMenu_Create();
 // Builds a Message from the given title, text, icon, sound and buttons, inserts it into the message queue, and triggers the display update.
 // @fnv 0x007a8e60
+// src: XBOX_RETAIL_PDB 0x8256f3a8
 // pdb: MessageMenu::AddMessageToQueue | MessageMenu.obj | retail, call graph (shared callers), high
 // pdb params: axText, apcIconFilename, apcTitle, apcSound, afpResult, aiFirstButtonResult, aiWarningContext, axFirst, axList, abModal, aiXPosOverride, aiYPosOverride, afSecondsVisible, afBackgroundTextureOpacityOverride, afMenuWidthOverride
 // pdb locals: ititleLen, strbuttonName, pnewMessage, hotkeyIndex, strtemp, i
-bool QueueMessage(const char* axText, const char* apcIconFilename, const char* apcTitle, const char* apcSound, int afpResult,
+bool MessageMenu_AddMessageToQueue(const char* axText, const char* apcIconFilename, const char* apcTitle, const char* apcSound, int afpResult,
                   bool aiFirstButtonResult, int aiWarningContext, const char* axFirst, const char*** axList, bool abModal, int aiXPosOverride,
                   int aiYPosOverride, float afSecondsVisible, float afBackgroundTextureOpacityOverride, float afMenuWidthOverride)
 {
@@ -602,10 +608,10 @@ bool QueueMessage(const char* axText, const char* apcIconFilename, const char* a
     info->buttonCount = afpResult;
     info->hasButtons = aiFirstButtonResult;
     info->type = aiWarningContext;
-    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(FUN_00438390)(&info->message, apcIconFilename);
-    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(FUN_00438390)(&info->hotkeys, DAT_01011584);
-    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(FUN_00438390)(&info->title, axText);
-    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(FUN_00438390)(&info->sound, apcSound);
+    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(BSStringT_OperatorAssign)(&info->message, apcIconFilename);
+    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(BSStringT_OperatorAssign)(&info->hotkeys, DAT_01011584);
+    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(BSStringT_OperatorAssign)(&info->title, axText);
+    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(BSStringT_OperatorAssign)(&info->sound, apcSound);
     info->pause = abModal;
     info->tileID = aiXPosOverride;
     info->callback = aiYPosOverride;
@@ -617,7 +623,7 @@ bool QueueMessage(const char* axText, const char* apcIconFilename, const char* a
     if (iconLengthSlot11 > 0)
     {
         info->icon = new char[iconLengthSlot11 + 1];
-        FUN_00406d30(info->icon, iconLengthSlot11 + 1, apcTitle);
+        BSstrcpy(info->icon, iconLengthSlot11 + 1, apcTitle);
     }
     else
         info->icon = 0;
@@ -627,41 +633,41 @@ bool QueueMessage(const char* axText, const char* apcIconFilename, const char* a
         unsigned int hotkeySlot0 = text.std_basic_string_char_std_char_traits_char_std_allocator_char_find('&', 0);
         if (hotkeySlot0 != DAT_010173f0)
         {
-            info->hotkeys.FUN_00404820(text.Substr(hotkeySlot0 + 1, 1).std_string_debug_c_str());
+            info->hotkeys.BSStringT_OperatorAddAssign(text.Substr(hotkeySlot0 + 1, 1).std_string_debug_c_str());
             text.std_basic_string_char_std_char_traits_char_std_allocator_char_replace(hotkeySlot0, 1, DAT_01011584);
         }
         if (BSstrcmp(text.std_string_debug_c_str(), DAT_01020770))
-            info->buttons.FUN_00404820(text.std_string_debug_c_str());
-        info->buttons.FUN_00404820(DAT_01063d7c);
-        reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(FUN_00438390)(&buttonSlot11, (*axList += 1)[-1]);
+            info->buttons.BSStringT_OperatorAddAssign(text.std_string_debug_c_str());
+        info->buttons.BSStringT_OperatorAddAssign(DAT_01063d7c);
+        reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(BSStringT_OperatorAssign)(&buttonSlot11, (*axList += 1)[-1]);
     }
-    if (DAT_011da53c.FUN_0044ddc0())
+    if (MessageMenu_xEntryList_View.FUN_0044ddc0())
     {
-        for (unsigned int index = 0; index < DAT_011da53c.FUN_0044ddc0(); index++)
+        for (unsigned int index = 0; index < MessageMenu_xEntryList_View.FUN_0044ddc0(); index++)
         {
-            if (!(*DAT_011da53c.FUN_00877a30(index))->GetByteAtOffset56() && info->GetByteAtOffset56())
+            if (!(*MessageMenu_xEntryList_View.FUN_00877a30(index))->GetByteAtOffset56() && info->GetByteAtOffset56())
             {
-                DAT_011da53c.FUN_006f23d0(index, info);
+                MessageMenu_xEntryList_View.BSSimpleArray_Insert(index, info);
                 break;
             }
-            else if (*DAT_011da53c.FUN_00877a30(index) == *DAT_011da53c.FUN_006f2270())
+            else if (*MessageMenu_xEntryList_View.FUN_00877a30(index) == *MessageMenu_xEntryList_View.BSSimpleArray_GetLast())
             {
-                DAT_011da53c.FUN_007cb2e0(info);
+                MessageMenu_xEntryList_View.FUN_007cb2e0(info);
                 break;
             }
         }
     }
     else
-        DAT_011da53c.FUN_007cb2e0(info);
-    if (!DAT_011da4f0 && !DAT_011da4ec && (!Interface_InDialog() || abModal))
+        MessageMenu_xEntryList_View.FUN_007cb2e0(info);
+    if (!MessageMenu_pMe && !MessageMenu_bDisableMessageMenu && (!Interface_InDialog() || abModal))
     {
-        if (*DAT_011c3ea4.Setting_Int() > 1)
+        if (*iNumHWThreads_View.Setting_Int() > 1)
             Interface_QueueMenuCreate(7, 0, 0, 0, 1, !info->GetByteAtOffset56());
         else
             MessageMenu_Create();
     }
     else
-        DAT_011da4ef = true;
+        MessageMenu_bDeferredCreation = true;
     return true;
 }
 }
@@ -685,7 +691,7 @@ struct KeyString
     KeyString(const char*);
     ~KeyString();
     unsigned int FUN_00825c00();
-    char& GetCharacterPointerChecked(unsigned int);
+    char& std_basic_string_OperatorIndex(unsigned int);
 };
 extern "C" int __cdecl toupper(int);
 struct KeyedList
@@ -716,9 +722,9 @@ struct KeyMenu
 bool KeyMenu::HandleKeyInput(int aiKey)
 {
     bool handled = false;
-    if (GetCurrentArrayElement())
+    if (MessageMenu_GetQueueHead())
     {
-        if (aiKey == 1 && ((KeyBinding*)GetCurrentArrayElement())->type != 23)
+        if (aiKey == 1 && ((KeyBinding*)MessageMenu_GetQueueHead())->type != 23)
         {
             Select(7, buttons.At(buttons.GetRaceCount() - 1, false));
             handled = true;
@@ -728,12 +734,12 @@ bool KeyMenu::HandleKeyInput(int aiKey)
             Select(-1, buttons.CallVirtualZero());
             handled = true;
         }
-        else if (((KeyBinding*)GetCurrentArrayElement())->text.BSStringT_char_Length() > 0)
+        else if (((KeyBinding*)MessageMenu_GetQueueHead())->text.BSStringT_char_Length() > 0)
         {
-            KeyString text(((KeyBinding*)GetCurrentArrayElement())->text.Modelloader_GetReferencedThis());
+            KeyString text(((KeyBinding*)MessageMenu_GetQueueHead())->text.Modelloader_GetReferencedThis());
             for (unsigned int index = 0; index < text.FUN_00825c00(); index++)
             {
-                if (toupper(text.GetCharacterPointerChecked(index)) == toupper(aiKey))
+                if (toupper(text.std_basic_string_OperatorIndex(index)) == toupper(aiKey))
                 {
                     Select(7, buttons.At(index, false));
                     handled = true;
@@ -745,35 +751,36 @@ bool KeyMenu::HandleKeyInput(int aiKey)
     return handled;
 }
 
-struct FUN_007aa2a0_shell : MessageMenu
+struct MessageMenu_View : MessageMenu // src: XBOX_RETAIL_PDB 0x8256f960 (old: FUN_007aa2a0_shell)
 {
-    void UpdateMenuAction();
+    void DoIdle();
     int FUN_0059bb30();
-    void FUN_00a1db20();
-    void FUN_00a1d910();
+    void Menu_StartFadeIn();
+    void Menu_StartFadeOut();
     Tile* FUN_00726070();
 };
 struct TimerCalls
 {
-    void FUN_00771520();
+    void BSTimer_Update_2();
     unsigned int FUN_00825c00();
 };
 void __cdecl MessageMenu_ClearMessageQueueHead();
 extern double DAT_01012060;
 // @fnv 0x007aa2a0
+// src: XBOX_RETAIL_PDB 0x8256f960
 // pdb: MessageMenu::DoIdle | MessageMenu.obj | retail, vtable slot, high
 // pdb locals: pcurrMessage
-void FUN_007aa2a0_shell::UpdateMenuAction()
+void MessageMenu_View::DoIdle()
 {
-    reinterpret_cast<TimerCalls*>(&MMTimer)->FUN_00771520();
+    reinterpret_cast<TimerCalls*>(&MMTimer)->BSTimer_Update_2();
     static unsigned int lastCheckTime = reinterpret_cast<TimerCalls*>(&MMTimer)->FUN_00825c00();
     if (reinterpret_cast<TimerCalls*>(&MMTimer)->FUN_00825c00() - lastCheckTime < 200)
         return;
     {
         lastCheckTime = reinterpret_cast<TimerCalls*>(&MMTimer)->FUN_00825c00();
-        if (GetCurrentArrayElement())
+        if (MessageMenu_GetQueueHead())
         {
-            if (static_cast<unsigned char>(GetByteAtOffset56(reinterpret_cast<char*>(GetCurrentArrayElement()))) == 0)
+            if (static_cast<unsigned char>(GetByteAtOffset56(reinterpret_cast<char*>(MessageMenu_GetQueueHead()))) == 0)
             {
                 if (pTiles[0]->IsTraitNonZero(0xfa3))
                 {
@@ -781,7 +788,7 @@ void FUN_007aa2a0_shell::UpdateMenuAction()
                     {
                         if (uiMessageStartTime == 0)
                         {
-                            FUN_00a1db20();
+                            Menu_StartFadeIn();
                         }
                         else
                         {
@@ -793,7 +800,7 @@ void FUN_007aa2a0_shell::UpdateMenuAction()
                     {
                         if (FUN_0059bb30() == 1)
                         {
-                            unsigned int message = GetCurrentArrayElement();
+                            unsigned int message = MessageMenu_GetQueueHead();
                             if (!uiMessageStartTime)
                                 uiMessageStartTime = reinterpret_cast<TimerCalls*>(&MMTimer)->FUN_00825c00();
                             if (*reinterpret_cast<float*>(message + 0x44) > DAT_01012060)
@@ -802,14 +809,14 @@ void FUN_007aa2a0_shell::UpdateMenuAction()
                                     (unsigned int)(reinterpret_cast<TimerCalls*>(&MMTimer)->FUN_00825c00() -
                                                    uiMessageStartTime))
                                 {
-                                    if (message == *reinterpret_cast<FUN_006f2270*>(&g_011da53c)->GetLast())
+                                    if (message == *reinterpret_cast<BSSimpleArray_View369*>(&MessageMenu_xEntryList)->GetLast())
                                     {
-                                        FUN_00726070()->FUN_00700320(0x1772, 1);
+                                        FUN_00726070()->Tile_Set_2(0x1772, 1);
                                         MessageMenu_ClearMessageQueueHead();
                                     }
                                     else
                                     {
-                                        FUN_00a1d910();
+                                        Menu_StartFadeOut();
                                     }
                                 }
                             }
@@ -849,11 +856,11 @@ struct ActionMenuInfo
 };
 struct ActionMenuBase
 {
-    unsigned FUN_00401170();
+    unsigned TESForm_GetFormType();
 };
 struct ActionMenuOwner
 {
-    bool FUN_005021a0();
+    bool REFR_LOCK_IsLocked();
 };
 // These reference methods are not yet declared by the shared header.
 void __cdecl TESObjectREFR_GetTargetType();
@@ -884,43 +891,44 @@ template <class T> struct ActionMenuQueue
 {
     void FUN_007cb2e0(T const&);
 };
-extern ActionMenuQueue<ActionMenuEntry*> DAT_011da524;
-extern ActionMenuQueue<ActionMenuInfo*> DAT_011da53c;
-extern int DAT_011da4f0;
-extern bool DAT_011da4ec;
-extern Setting DAT_011c3ea4;
-extern Setting DAT_011d2280, DAT_011d3708, DAT_011d4f48, DAT_011d38dc, DAT_011d45a0, DAT_011d22b0,
-    DAT_011d29f4;
-extern Setting* DAT_011d5160[];
-extern TESObjectREFR* DAT_011dea3c;
+extern ActionMenuQueue<ActionMenuEntry*> MessageMenu_xPerkActivations; // src: XBOX_RETAIL_PDB 0x83025140 (old: DAT_011da524)
+extern ActionMenuQueue<ActionMenuInfo*> MessageMenu_xEntryList_View; // src: XBOX_RETAIL_PDB 0x83025130 (old: DAT_011da53c)
+extern int MessageMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072fa0 (old: DAT_011da4f0)
+extern bool MessageMenu_bDisableMessageMenu; // src: XBOX_RETAIL_PDB 0x83072f9c (old: DAT_011da4ec)
+extern Setting iNumHWThreads_View; // src: XBOX_RETAIL_PDB 0x82ffa730 (old: DAT_011c3ea4)
+extern Setting sActivationChoiceMessage, sPickpocket, sSteal, sSearch, sPick, sCloseButton,
+    sCancel;
+extern Setting* psTargetTypes[]; // src: XBOX_RETAIL_PDB 0x8306d118 (confidence: medium) (old: DAT_011d5160)
+extern TESObjectREFR* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern const char DAT_01011584[], DAT_01020770[], DAT_01063d7c[];
 extern const unsigned DAT_010173f0;
-void BSSimpleArray_UpdateState_007aae70();
+void MessageMenu_HandlePerkActivationResults();
 void MessageMenu_Create();
 void Interface_QueueMenuCreate(int, int, int, int, int, int);
-void FUN_00406d30(char*, unsigned, const char*);
+void BSstrcpy(char*, unsigned, const char*);
 unsigned BSstrlen(const char*);
 int BSstrcmp(const char*, const char*);
-int FUN_0047b250(TESObjectREFR*);
-bool FUN_00518f00(TESObjectREFR*, TESObjectREFR*, int, int);
+int BGSOpenCloseForm_GetOpenState(TESObjectREFR*);
+bool TESObjectDOOR_CanActorIgnoreLock(TESObjectREFR*, TESObjectREFR*, int, int);
 // Builds an ActionMenuInfo with title, hotkeys and buttons from the list's actions and the reference's action type, queues entries and the menu, and opens it.
 // @fnv 0x007aa720
+// src: XBOX_RETAIL_PDB 0x8256fc00
 // pdb: MessageMenu::AddMessageToQueue | MessageMenu.obj | retail, object-file run extension, high
 // pdb params: axText, apcIconFilename, apcTitle, apcSound, afpResult, aiFirstButtonResult, aiWarningContext, axFirst, axList, abModal, aiXPosOverride, aiYPosOverride, afSecondsVisible, afBackgroundTextureOpacityOverride, afMenuWidthOverride
 // pdb locals: ititleLen, strbuttonName, pnewMessage, hotkeyIndex, strtemp, i
-bool BuildActionMenu(ActionMenuList* apChoiceList, TESObjectREFR* apActivationTarget)
+bool MessageMenu_AddMessageToQueue_2(ActionMenuList* apChoiceList, TESObjectREFR* apActivationTarget)
 {
     ActionMenuInfo* menu4 = new ActionMenuInfo;
-    menu4->callback = BSSimpleArray_UpdateState_007aae70;
+    menu4->callback = MessageMenu_HandlePerkActivationResults;
     menu4->hasButtons = false;
     menu4->type = 0;
-    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(FUN_00438390)(&menu4->message, 0);
-    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(FUN_00438390)(&menu4->hotkeys, DAT_01011584);
-    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(FUN_00438390)(&menu4->title, DAT_011d2280.FUN_00403df0());
+    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(BSStringT_OperatorAssign)(&menu4->message, 0);
+    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(BSStringT_OperatorAssign)(&menu4->hotkeys, DAT_01011584);
+    reinterpret_cast<void (__thiscall*)(StrMem*, const char*)>(BSStringT_OperatorAssign)(&menu4->title, sActivationChoiceMessage.Setting_String_2());
     char label58[260];
     while (apChoiceList && !apChoiceList->FUN_008256d0())
     {
-        FUN_00406d30(label58, 260, (*apChoiceList->FUN_006815c0())->FUN_00726070());
+        BSstrcpy(label58, 260, (*apChoiceList->FUN_006815c0())->FUN_00726070());
         if ((*apChoiceList->FUN_006815c0())->GetKind() == 4)
         {
             if (!(*apChoiceList->FUN_006815c0())->FUN_00726070() || !(*apChoiceList->FUN_006815c0())->FUN_00413f40())
@@ -932,57 +940,57 @@ bool BuildActionMenu(ActionMenuList* apChoiceList, TESObjectREFR* apActivationTa
             entry29->label = (*apChoiceList->FUN_006815c0())->FUN_00726070();
             entry29->action = (*apChoiceList->FUN_006815c0())->FUN_00413f40();
             entry29->reference = apActivationTarget;
-            DAT_011da524.FUN_007cb2e0(entry29);
+            MessageMenu_xPerkActivations.FUN_007cb2e0(entry29);
             if (BSstrlen(label58) > 0)
             {
                 ActionMenuText text6(label58);
                 unsigned hotkey5 = text6.std_basic_string_char_std_char_traits_char_std_allocator_char_find('&', 0);
                 if (hotkey5 != DAT_010173f0)
                 {
-                    menu4->hotkeys.FUN_00404820(text6.Substr(hotkey5 + 1, 1).std_string_debug_c_str());
+                    menu4->hotkeys.BSStringT_OperatorAddAssign(text6.Substr(hotkey5 + 1, 1).std_string_debug_c_str());
                     text6.std_basic_string_char_std_char_traits_char_std_allocator_char_replace(hotkey5, 1, DAT_01011584);
                 }
                 if (BSstrcmp(text6.std_string_debug_c_str(), DAT_01020770))
                 {
-                    menu4->buttons.FUN_00404820(text6.std_string_debug_c_str());
-                    menu4->buttons.FUN_00404820(DAT_01063d7c);
+                    menu4->buttons.BSStringT_OperatorAddAssign(text6.std_string_debug_c_str());
+                    menu4->buttons.BSStringT_OperatorAddAssign(DAT_01063d7c);
                 }
             }
         }
         apChoiceList = apChoiceList->FUN_00726070();
     }
     int action3 = reinterpret_cast<int (__thiscall*)(TESObjectREFR*)>(TESObjectREFR_GetTargetType)(apActivationTarget);
-    unsigned type22 = reinterpret_cast<ActionMenuBase*>(apActivationTarget->BGSSaveFormBuffer_GetForm())->FUN_00401170();
+    unsigned type22 = reinterpret_cast<ActionMenuBase*>(apActivationTarget->BGSSaveFormBuffer_GetForm())->TESForm_GetFormType();
     ActionMenuOwner* owner15 = reinterpret_cast<ActionMenuOwner* (__thiscall*)(TESObjectREFR*)>(TESObjectREFR_GetLock)(apActivationTarget);
     ActionMenuBase* base7 = reinterpret_cast<ActionMenuBase*>(apActivationTarget->BGSSaveFormBuffer_GetForm());
     if (action3 == 1 && reinterpret_cast<bool (__thiscall*)(TESObjectREFR*)>(TESObjectREFR_IsCrimeToActivate)(apActivationTarget))
     {
-        FUN_00406d30(label58, 260, type22 == 42 ? DAT_011d3708.FUN_00403df0() : DAT_011d4f48.FUN_00403df0());
+        BSstrcpy(label58, 260, type22 == 42 ? sPickpocket.Setting_String_2() : sSteal.Setting_String_2());
     }
     else if (action3 == 2 && (type22 == 42 || type22 == 43))
     {
-        FUN_00406d30(label58, 260, DAT_011d38dc.FUN_00403df0());
+        BSstrcpy(label58, 260, sSearch.Setting_String_2());
     }
     else if (action3 == 8 && type22 == 28)
     {
-        bool isChair = FUN_0047b250(apActivationTarget) == 1 || FUN_0047b250(apActivationTarget) == 2;
-        if (owner15 && owner15->FUN_005021a0() && !reinterpret_cast<bool (__thiscall*)(TESObjectREFR*, TESObjectREFR*, bool)>(TESObjectREFR_IsAnOwner)(apActivationTarget, DAT_011dea3c, true) &&
-            (!base7 || !FUN_00518f00(apActivationTarget, DAT_011dea3c, 0, 1)))
+        bool isChair = BGSOpenCloseForm_GetOpenState(apActivationTarget) == 1 || BGSOpenCloseForm_GetOpenState(apActivationTarget) == 2;
+        if (owner15 && owner15->REFR_LOCK_IsLocked() && !reinterpret_cast<bool (__thiscall*)(TESObjectREFR*, TESObjectREFR*, bool)>(TESObjectREFR_IsAnOwner)(apActivationTarget, crt_pPlayer, true) &&
+            (!base7 || !TESObjectDOOR_CanActorIgnoreLock(apActivationTarget, crt_pPlayer, 0, 1)))
         {
-            FUN_00406d30(label58, 260, DAT_011d45a0.FUN_00403df0());
+            BSstrcpy(label58, 260, sPick.Setting_String_2());
         }
         else
         {
-            FUN_00406d30(label58, 260, isChair ? DAT_011d22b0.FUN_00403df0() : DAT_011d5160[action3]->FUN_00403df0());
+            BSstrcpy(label58, 260, isChair ? sCloseButton.Setting_String_2() : psTargetTypes[action3]->Setting_String_2());
         }
     }
     else if (action3 && action3 < 20)
     {
-        FUN_00406d30(label58, 260, DAT_011d5160[action3]->FUN_00403df0());
+        BSstrcpy(label58, 260, psTargetTypes[action3]->Setting_String_2());
     }
     else if (action3 == 0)
     {
-        FUN_00406d30(label58, 260, DAT_011d29f4.FUN_00403df0());
+        BSstrcpy(label58, 260, sCancel.Setting_String_2());
     }
     if (BSstrlen(label58) > 0)
     {
@@ -990,24 +998,24 @@ bool BuildActionMenu(ActionMenuList* apChoiceList, TESObjectREFR* apActivationTa
         unsigned hotkey5 = text6.std_basic_string_char_std_char_traits_char_std_allocator_char_find('&', 0);
         if (hotkey5 != DAT_010173f0)
         {
-            menu4->hotkeys.FUN_00404820(text6.Substr(hotkey5 + 1, 1).std_string_debug_c_str());
+            menu4->hotkeys.BSStringT_OperatorAddAssign(text6.Substr(hotkey5 + 1, 1).std_string_debug_c_str());
             text6.std_basic_string_char_std_char_traits_char_std_allocator_char_replace(hotkey5, 1, DAT_01011584);
         }
         if (BSstrcmp(text6.std_string_debug_c_str(), DAT_01020770))
         {
-            menu4->buttons.FUN_00404820(text6.std_string_debug_c_str());
-            menu4->buttons.FUN_00404820(DAT_01063d7c);
+            menu4->buttons.BSStringT_OperatorAddAssign(text6.std_string_debug_c_str());
+            menu4->buttons.BSStringT_OperatorAddAssign(DAT_01063d7c);
         }
     }
     ActionMenuEntry* entry29 = new ActionMenuEntry;
     entry29->label = label58;
     entry29->action = 0;
     entry29->reference = apActivationTarget;
-    DAT_011da524.FUN_007cb2e0(entry29);
-    DAT_011da53c.FUN_007cb2e0(menu4);
-    if (!DAT_011da4f0 && !DAT_011da4ec)
+    MessageMenu_xPerkActivations.FUN_007cb2e0(entry29);
+    MessageMenu_xEntryList_View.FUN_007cb2e0(menu4);
+    if (!MessageMenu_pMe && !MessageMenu_bDisableMessageMenu)
     {
-        if (*DAT_011c3ea4.Setting_Int() > 1)
+        if (*iNumHWThreads_View.Setting_Int() > 1)
             Interface_QueueMenuCreate(7, 0, 0, 0, 1, 0);
         else
             MessageMenu_Create();
@@ -1024,7 +1032,7 @@ struct MsgSize
 
 struct MsgFont
 {
-    MsgSize FUN_00a1b020(const char* apText, int aiFont, float afWidth, int aiFlags);
+    MsgSize FontManager_CalculateStringDimensions(const char* apText, int aiFont, float afWidth, int aiFlags);
 };
 
 struct MsgSound
@@ -1032,7 +1040,7 @@ struct MsgSound
     unsigned int unk0, unk4, unk8;
     ~MsgSound();
     bool IsNotEqual(int aiFlags);
-    void FUN_00ad8830(int abLoopPlayback);
+    void BSSoundHandle_Play(int abLoopPlayback);
 };
 
 struct MsgAudio
@@ -1047,7 +1055,7 @@ struct MsgString
     MsgString(const char* apText);
     ~MsgString();
     unsigned int FUN_00825c00();
-    unsigned int ProcessState_005103a0(const char* apDelimiter, unsigned int auiStart);
+    unsigned int std_basic_string_find(const char* apDelimiter, unsigned int auiStart);
     MsgString Substr(unsigned int auiStart, unsigned int auiLength);
     const char* std_string_debug_c_str();
 };
@@ -1113,19 +1121,19 @@ struct MsgMenu
     void MessageMenu_LoadNextMessage();
 };
 
-extern MsgMenu* DAT_011da4f0;
-extern bool DAT_0119f348;
+extern MsgMenu* MessageMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072fa0 (old: DAT_011da4f0)
+extern bool Interface_bAllowPauseMenu; // src: XBOX_RETAIL_PDB 0x83023514 (old: DAT_0119f348)
 extern const char DAT_01063d7c[];
 extern const float DAT_01016970;
-MsgData* GetCurrentArrayElement();
+MsgData* MessageMenu_GetQueueHead();
 MsgAudio* BSAudio_QInstance();
 MsgFont* FUN_005bd5b0();
 MsgInterface* InterfaceManager_GetSingleton();
 int __cdecl Tile_TextToTrait(const char* apTrait);
 int __cdecl BSMAX_00647b70(int a, int b);
 float __cdecl BSMIN(float a, float b);
-float __cdecl BSMAX_00404010(float a, float b);
-float __cdecl FUN_00715d40();
+float __cdecl BSMAX_2(float a, float b);
+float __cdecl InterfaceManager_GetScreenWidth();
 float __cdecl InterfaceManager_GetScreenHeight();
 float __cdecl InterfaceManager_GetRealScreenWidth();
 float __cdecl InterfaceManager_GetRealScreenHeight();
@@ -1147,9 +1155,9 @@ static const char s_szMinMenuWidth[] = "_MinMenuWidth";
 // pdb locals: fWrapWidth, ftotalButtonHeight, ibuttonCt, flistWidth, textDims, fmenuWidth, fhorizSpacing, currStartIndex, imaxButtonWidth, pcurrMessage, fminHeaderWidth, ftextWidth, ptemp, strbuttons, strcurrToken, ptextChildTile, fMenuY, fMainWidth, fScreenWidth, fScreenHeight, fMainHeight, fMenuX, fConvertedXPosOverride, fConvertedYPosOverride
 void MsgMenu::MessageMenu_LoadNextMessage()
 {
-    if (!GetCurrentArrayElement())
+    if (!MessageMenu_GetQueueHead())
         return;
-    MsgData* pMessagePtr = GetCurrentArrayElement();
+    MsgData* pMessagePtr = MessageMenu_GetQueueHead();
     float fIconHeightIn = 0.0f;
     float fTheTextHeight = 0.0f;
     float fButtonsWidth = 0.0f;
@@ -1157,23 +1165,23 @@ void MsgMenu::MessageMenu_LoadNextMessage()
     float fHorBuf = FUN_00726070()->FUN_00a011b0(Tile_TextToTrait(s_szHorBuf));
     if (pMessagePtr->kSound.BSStringT_char_Length() > 0 &&
         BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(pMessagePtr->kSound.Modelloader_GetReferencedThis(), 0x121).IsNotEqual(-1))
-        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(pMessagePtr->kSound.Modelloader_GetReferencedThis(), 0x121).FUN_00ad8830(0);
+        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(pMessagePtr->kSound.Modelloader_GetReferencedThis(), 0x121).BSSoundHandle_Play(0);
     else
-        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(s_szPopUp, 0x121).FUN_00ad8830(0);
-    DAT_011da4f0->m_pTiles[3]->Tile_Set_00a01350(0xfc4, pMessagePtr->kText.Modelloader_GetReferencedThis(), true);
+        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(s_szPopUp, 0x121).BSSoundHandle_Play(0);
+    MessageMenu_pMe->m_pTiles[3]->Tile_Set_4(0xfc4, pMessagePtr->kText.Modelloader_GetReferencedThis(), true);
     if (pMessagePtr->pIcon)
     {
-        DAT_011da4f0->m_pTiles[1]->Tile_Set_00a01350(0xfc4, pMessagePtr->pIcon, true);
-        DAT_011da4f0->m_pTiles[1]->FUN_00700320(0xfa3, 1);
+        MessageMenu_pMe->m_pTiles[1]->Tile_Set_4(0xfc4, pMessagePtr->pIcon, true);
+        MessageMenu_pMe->m_pTiles[1]->Tile_Set_2(0xfa3, 1);
         float fIconWidth =
-            pMessagePtr->uiWidth > 0 ? (float)pMessagePtr->uiWidth : DAT_011da4f0->m_pTiles[1]->FUN_00a011b0(0xfba);
+            pMessagePtr->uiWidth > 0 ? (float)pMessagePtr->uiWidth : MessageMenu_pMe->m_pTiles[1]->FUN_00a011b0(0xfba);
         fIconHeightIn =
-            FUN_005bd5b0()->FUN_00a1b020(pMessagePtr->pIcon, 6, fIconWidth != 0.0 ? fIconWidth : DAT_01016970, 0).x;
+            FUN_005bd5b0()->FontManager_CalculateStringDimensions(pMessagePtr->pIcon, 6, fIconWidth != 0.0 ? fIconWidth : DAT_01016970, 0).x;
         fIconHeightIn = fIconHeightIn + (pMessagePtr->uiWidth > 0 ? 0.0f : 100.0f);
     }
     else
     {
-        DAT_011da4f0->m_pTiles[1]->FUN_00700320(0xfa3, 0);
+        MessageMenu_pMe->m_pTiles[1]->Tile_Set_2(0xfa3, 0);
     }
     Tile* pItemNew = 0;
     unsigned int uiPosNum = 0;
@@ -1186,17 +1194,17 @@ void MsgMenu::MessageMenu_LoadNextMessage()
         MsgString kButtonText(pMessagePtr->kButtons.Modelloader_GetReferencedThis());
         for (iIndex = 0; uiPosNum < kButtonText.FUN_00825c00() - 1; iIndex++)
         {
-            MsgString kPart = kButtonText.Substr(uiPosNum, kButtonText.ProcessState_005103a0(DAT_01063d7c, uiPosNum) - uiPosNum);
+            MsgString kPart = kButtonText.Substr(uiPosNum, kButtonText.std_basic_string_find(DAT_01063d7c, uiPosNum) - uiPosNum);
             if (kPart.FUN_00825c00() > 0)
             {
                 Tile* pText = 0;
-                pItemNew = DAT_011da4f0->kButtons.ListBox_int_AddItem(
+                pItemNew = MessageMenu_pMe->kButtons.ListBox_int_AddItem(
                     pMessagePtr->cButtonBase + iIndex,
-                    kButtonText.Substr(uiPosNum, kButtonText.ProcessState_005103a0(DAT_01063d7c, uiPosNum) - uiPosNum)
+                    kButtonText.Substr(uiPosNum, kButtonText.std_basic_string_find(DAT_01063d7c, uiPosNum) - uiPosNum)
                         .std_string_debug_c_str(),
                     0, 0);
                 pText = pItemNew->GetNamedChild(s_szListItemText);
-                pItemNew->FUN_00700320(0xfaa, 7);
+                pItemNew->Tile_Set_2(0xfaa, 7);
                 if (pText)
                 {
                     float fItemWidth =
@@ -1204,19 +1212,19 @@ void MsgMenu::MessageMenu_LoadNextMessage()
                     fItemWidth = fItemWidth != 0.0 ? fItemWidth : DAT_01016970;
                     iMaxWidthCur =
                         BSMAX_00647b70(iMaxWidthCur,
-                                     (int)FUN_005bd5b0()->FUN_00a1b020(pText->Tile_GetString(0xfc4), 2, fItemWidth, 0).x);
+                                     (int)FUN_005bd5b0()->FontManager_CalculateStringDimensions(pText->Tile_GetString(0xfc4), 2, fItemWidth, 0).x);
                 }
                 fListHeightTmp = pItemNew->FUN_00a011b0(0xfb0) + fListHeightTmp;
             }
-            uiPosNum = kButtonText.ProcessState_005103a0(DAT_01063d7c, uiPosNum);
+            uiPosNum = kButtonText.std_basic_string_find(DAT_01063d7c, uiPosNum);
             if (uiPosNum < kButtonText.FUN_00825c00() - 1)
                 uiPosNum = uiPosNum + 1;
         }
     }
     if (pMessagePtr->kTitle.BSStringT_char_Length() > 0)
     {
-        DAT_011da4f0->m_pTiles[2]->Tile_Set_00a01350(0xfcc, pMessagePtr->kTitle.Modelloader_GetReferencedThis(), true);
-        DAT_011da4f0->m_pTiles[2]->FUN_00700320(0xfa3, 1);
+        MessageMenu_pMe->m_pTiles[2]->Tile_Set_4(0xfcc, pMessagePtr->kTitle.Modelloader_GetReferencedThis(), true);
+        MessageMenu_pMe->m_pTiles[2]->Tile_Set_2(0xfa3, 1);
         if (pMessagePtr->uiWidth > 0)
             fTheTextHeight = BSMIN(fTheTextHeight + 120.0, (float)pMessagePtr->uiWidth);
         else
@@ -1224,90 +1232,90 @@ void MsgMenu::MessageMenu_LoadNextMessage()
     }
     else
     {
-        DAT_011da4f0->m_pTiles[2]->FUN_00700320(0xfa3, 0);
+        MessageMenu_pMe->m_pTiles[2]->Tile_Set_2(0xfa3, 0);
     }
     if (pMessagePtr->uiWidth > 0)
         fButtonsWidth = BSMIN(iMaxWidthCur + 80.0, (float)pMessagePtr->uiWidth);
     else
         fButtonsWidth = iMaxWidthCur + 80.0;
-    DAT_011da4f0->m_pTiles[4]->Tile_Set(0xfb0, fListHeightTmp, false);
-    DAT_011da4f0->m_pTiles[4]->Tile_Set(0xfb1, fButtonsWidth, false);
-    DAT_011da4f0->kButtons.RebuildVisibleTiles();
+    MessageMenu_pMe->m_pTiles[4]->Tile_Set(0xfb0, fListHeightTmp, false);
+    MessageMenu_pMe->m_pTiles[4]->Tile_Set(0xfb1, fButtonsWidth, false);
+    MessageMenu_pMe->kButtons.RebuildVisibleTiles();
     if (pMessagePtr->uiWidth > 0)
         fButtonsWidth = BSMIN(fHorBuf * 2 + fButtonsWidth, (float)pMessagePtr->uiWidth);
     else
         fButtonsWidth = fHorBuf * 2 + fButtonsWidth;
     float fMaxWidthCur = DAT_01016970;
     if (pMessagePtr->uiWidth > 0)
-        fMaxWidthCur = FUN_00715d40() * (pMessagePtr->uiWidth / InterfaceManager_GetRealScreenWidth());
+        fMaxWidthCur = InterfaceManager_GetScreenWidth() * (pMessagePtr->uiWidth / InterfaceManager_GetRealScreenWidth());
     else
-        fMaxWidthCur = DAT_011da4f0->FUN_00726070()->FUN_00a011b0(Tile_TextToTrait(s_szMaxMenuWidth));
+        fMaxWidthCur = MessageMenu_pMe->FUN_00726070()->FUN_00a011b0(Tile_TextToTrait(s_szMaxMenuWidth));
     fMaxWidthCur = fMaxWidthCur - fHorBuf * 2;
-    if (DAT_011da4f0->m_pTiles[2]->IsTraitNonZero(0xfa3))
+    if (MessageMenu_pMe->m_pTiles[2]->IsTraitNonZero(0xfa3))
         fMaxWidthCur = fMaxWidthCur - 120.0;
-    DAT_011da4f0->m_pTiles[3]->Tile_Set(0xfba, fMaxWidthCur, true);
-    MsgSize kSizeFinal = FUN_005bd5b0()->FUN_00a1b020(pMessagePtr->kText.Modelloader_GetReferencedThis(), 2,
-                                                      DAT_011da4f0->m_pTiles[3]->FUN_00a011b0(0xfba), 0);
+    MessageMenu_pMe->m_pTiles[3]->Tile_Set(0xfba, fMaxWidthCur, true);
+    MsgSize kSizeFinal = FUN_005bd5b0()->FontManager_CalculateStringDimensions(pMessagePtr->kText.Modelloader_GetReferencedThis(), 2,
+                                                      MessageMenu_pMe->m_pTiles[3]->FUN_00a011b0(0xfba), 0);
     fTheTextHeight = fHorBuf * 2 + kSizeFinal.x + fTheTextHeight;
     if (kSizeFinal.z > 1.0)
     {
-        DAT_011da4f0->m_pTiles[1]->FUN_00700320(0xfb7, 1);
-        DAT_011da4f0->m_pTiles[3]->FUN_00700320(0xfb7, 1);
+        MessageMenu_pMe->m_pTiles[1]->Tile_Set_2(0xfb7, 1);
+        MessageMenu_pMe->m_pTiles[3]->Tile_Set_2(0xfb7, 1);
     }
     else
     {
-        DAT_011da4f0->m_pTiles[1]->FUN_00700320(0xfb7, 2);
-        DAT_011da4f0->m_pTiles[3]->FUN_00700320(0xfb7, 2);
+        MessageMenu_pMe->m_pTiles[1]->Tile_Set_2(0xfb7, 2);
+        MessageMenu_pMe->m_pTiles[3]->Tile_Set_2(0xfb7, 2);
     }
     if (pMessagePtr->uiWidth == 0)
     {
-        fWidths = BSMAX_00404010(fIconHeightIn, fTheTextHeight);
-        fWidths = BSMAX_00404010(fWidths, fButtonsWidth);
+        fWidths = BSMAX_2(fIconHeightIn, fTheTextHeight);
+        fWidths = BSMAX_2(fWidths, fButtonsWidth);
         fWidths = BSMIN(fWidths, FUN_00726070()->FUN_00a011b0(Tile_TextToTrait(s_szMaxMenuWidth)));
-        fWidths = BSMAX_00404010(fWidths, FUN_00726070()->FUN_00a011b0(Tile_TextToTrait(s_szMinMenuWidth)));
+        fWidths = BSMAX_2(fWidths, FUN_00726070()->FUN_00a011b0(Tile_TextToTrait(s_szMinMenuWidth)));
     }
     else
     {
-        fWidths = FUN_00715d40() * (pMessagePtr->uiWidth / InterfaceManager_GetRealScreenWidth());
-        fWidths = BSMIN(fWidths, FUN_00715d40() - InterfaceManager_GetScreenSafeX() * 2);
+        fWidths = InterfaceManager_GetScreenWidth() * (pMessagePtr->uiWidth / InterfaceManager_GetRealScreenWidth());
+        fWidths = BSMIN(fWidths, InterfaceManager_GetScreenWidth() - InterfaceManager_GetScreenSafeX() * 2);
     }
-    DAT_011da4f0->m_pTiles[0]->Tile_Set(0xfb1, fWidths, true);
-    DAT_0119f348 = pMessagePtr->iType == 0x17;
-    FUN_00726070()->FUN_00700320(0x1772, 0);
-    FUN_00726070()->FUN_00700320(0xfa3, 1);
+    MessageMenu_pMe->m_pTiles[0]->Tile_Set(0xfb1, fWidths, true);
+    Interface_bAllowPauseMenu = pMessagePtr->iType == 0x17;
+    FUN_00726070()->Tile_Set_2(0x1772, 0);
+    FUN_00726070()->Tile_Set_2(0xfa3, 1);
     if (!pMessagePtr->GetByteAtOffset56())
     {
-        DAT_011da4f0->m_pTiles[0]->Tile_Set(0xfa9, 0.0f, true);
+        MessageMenu_pMe->m_pTiles[0]->Tile_Set(0xfa9, 0.0f, true);
         if (InterfaceManager_GetSingleton()->InterfaceManager_IsMenuInStack(GetID()))
             Interface_PopFromEnterStack(GetID(), 1);
-        float fScreenWidth = FUN_00715d40();
-        float fMenuWidth = DAT_011da4f0->m_pTiles[0]->FUN_00a011b0(0xfb1);
+        float fScreenWidth = InterfaceManager_GetScreenWidth();
+        float fMenuWidth = MessageMenu_pMe->m_pTiles[0]->FUN_00a011b0(0xfb1);
         float fScreenHeight = InterfaceManager_GetScreenHeight();
-        float fMenuHeightNew = DAT_011da4f0->m_pTiles[0]->FUN_00a011b0(0xfb0);
+        float fMenuHeightNew = MessageMenu_pMe->m_pTiles[0]->FUN_00a011b0(0xfb0);
         float fXNew = (fScreenWidth - fMenuWidth) / 2.0;
         float fY = (fScreenHeight - fMenuHeightNew) / 2.0;
         if (pMessagePtr->iX > -1)
         {
             float fLeft = pMessagePtr->iX / InterfaceManager_GetRealScreenWidth() * fScreenWidth;
-            fXNew = BSMAX_00404010(fLeft, InterfaceManager_GetScreenSafeX());
+            fXNew = BSMAX_2(fLeft, InterfaceManager_GetScreenSafeX());
             fXNew = BSMIN(fXNew, fScreenWidth - fMenuWidth - InterfaceManager_GetScreenSafeX());
         }
         if (pMessagePtr->iY > -1)
         {
             float fTop = pMessagePtr->iY / InterfaceManager_GetRealScreenHeight() * fScreenHeight;
-            fY = BSMAX_00404010(fTop, InterfaceManager_GetScreenSafeY());
+            fY = BSMAX_2(fTop, InterfaceManager_GetScreenSafeY());
             fY = BSMIN(fY, fScreenHeight - fMenuHeightNew - InterfaceManager_GetScreenSafeY());
         }
-        DAT_011da4f0->m_pTiles[0]->Tile_Set(0xfa1, fXNew, true);
-        DAT_011da4f0->m_pTiles[0]->Tile_Set(0xfa2, fY, true);
+        MessageMenu_pMe->m_pTiles[0]->Tile_Set(0xfa1, fXNew, true);
+        MessageMenu_pMe->m_pTiles[0]->Tile_Set(0xfa2, fY, true);
     }
     else
     {
-        DAT_011da4f0->m_pTiles[0]->Tile_Set(0xfa9, 1.0f, true);
+        MessageMenu_pMe->m_pTiles[0]->Tile_Set(0xfa9, 1.0f, true);
         if (!InterfaceManager_GetSingleton()->InterfaceManager_IsMenuInStack(GetID()))
             Interface_AddToEnterStack(GetID(), 0);
     }
-    DAT_011da4f0->m_pTiles[5]->Tile_Set(0xfa9, pMessagePtr->fAlpha, true);
+    MessageMenu_pMe->m_pTiles[5]->Tile_Set(0xfa9, pMessagePtr->fAlpha, true);
 }
 
 }
@@ -1316,11 +1324,11 @@ namespace fnv_007a8ba0 {
 int __cdecl MessageMenu_GetMenuID_();
 void* __cdecl Tile_GetMenuByClass(int);
 int __cdecl Interface_GetTopMenuID();
-unsigned int __cdecl GetCurrentArrayElement();
+unsigned int __cdecl MessageMenu_GetQueueHead();
 unsigned char __cdecl Interface_InDialog();
-void __cdecl SetDialogMenuActive(int);
+void __cdecl Interface_SetDialogPause(int);
 void __cdecl Interface_SetGunScopeVisible(int);
-float __cdecl FUN_00a01530();
+float __cdecl Tile_GetMaximumDepth();
 void __cdecl ProgramFlow(const char*);
 
 struct VDel
@@ -1330,15 +1338,15 @@ struct VDel
 struct Helper
 {
     void* CombatController_GetCombatState(const char* s);
-    void FUN_00a1dc70(Tile* tile, int zero);
-    void FUN_0075a0d0(void* arg1, const char* arg2);
+    void Menu_SetMenuTile(Tile* tile, int zero);
+    void ListBox_Initialize(void* arg1, const char* arg2);
     void MessageMenu_LoadNextMessage();
-    void FUN_00a1dc20(int);
+    void Menu_PrepForVisibility(int);
     void* FUN_00726070();
 };
 
-extern int DAT_011da4f0;
-extern Setting DAT_011d3bc8;
+extern int MessageMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072fa0 (old: DAT_011da4f0)
+extern Setting fPopUpBackgroundOpacity; // src: XBOX_RETAIL_PDB 0x8301add8 (old: DAT_011d3bc8)
 extern double DAT_010704f0;
 extern double DAT_010704e8;
 extern double DAT_0101e568;
@@ -1360,12 +1368,12 @@ bool __cdecl MessageMenu_Create()
     if (Interface_GetTopMenuID())
         flag = 1;
     Tile* pTile = ((Tile*)((Helper*)B)->CombatController_GetCombatState("Data\\Menus\\message_menu.xml"))->Tile_ReadFile();
-    DAT_011da4f0 = (int)pTile->Tile_GetMenu();
-    if (DAT_011da4f0 != 0 &&
-        ((int(__thiscall*)(void*))((*(void***)DAT_011da4f0)[13]))((void*)DAT_011da4f0) == MessageMenu_GetMenuID_())
+    MessageMenu_pMe = (int)pTile->Tile_GetMenu();
+    if (MessageMenu_pMe != 0 &&
+        ((int(__thiscall*)(void*))((*(void***)MessageMenu_pMe)[13]))((void*)MessageMenu_pMe) == MessageMenu_GetMenuID_())
     {
-        ((Helper*)DAT_011da4f0)->FUN_00a1dc70(pTile, 0);
-        if (!((FUN_007abdb0_shell*)DAT_011da4f0)->QuantityMenu_IsWellFormedMenu())
+        ((Helper*)MessageMenu_pMe)->Menu_SetMenuTile(pTile, 0);
+        if (!((QuantityMenu_View*)MessageMenu_pMe)->QuantityMenu_IsWellFormedMenu())
         {
             ProgramFlow("Message Menu Creation Failed... Are your menu and art resources up to date?");
             return false;
@@ -1373,32 +1381,32 @@ bool __cdecl MessageMenu_Create()
         if (pTile->FUN_00a011b0(0xfa7) == DAT_010704f0 ||
             pTile->FUN_00a011b0(0xfa7) == DAT_010704e8)
         {
-            pTile->Tile_Set(0xfad, FUN_00a01530(), 1);
+            pTile->Tile_Set(0xfad, Tile_GetMaximumDepth(), 1);
         }
-        ((Helper*)((char*)DAT_011da4f0 + 0x40))
-            ->FUN_0075a0d0(*(void**)((char*)DAT_011da4f0 + 0x38), "MM_ButtonTemplate");
-        if (GetCurrentArrayElement() != 0)
+        ((Helper*)((char*)MessageMenu_pMe + 0x40))
+            ->ListBox_Initialize(*(void**)((char*)MessageMenu_pMe + 0x38), "MM_ButtonTemplate");
+        if (MessageMenu_GetQueueHead() != 0)
         {
-            ((Helper*)DAT_011da4f0)->MessageMenu_LoadNextMessage();
+            ((Helper*)MessageMenu_pMe)->MessageMenu_LoadNextMessage();
         }
         if (flag)
         {
-            ((Tile*)((Helper*)DAT_011da4f0)->FUN_00726070())->GetNamedChild("MM_Background")
-                ->Tile_Set(0xfa9, *DAT_011d3bc8.Setting_Float_00403e20() * DAT_0101e568, 1);
+            ((Tile*)((Helper*)MessageMenu_pMe)->FUN_00726070())->GetNamedChild("MM_Background")
+                ->Tile_Set(0xfa9, *fPopUpBackgroundOpacity.Setting_Float_2() * DAT_0101e568, 1);
         }
         if (Interface_InDialog())
         {
-            SetDialogMenuActive(1);
+            Interface_SetDialogPause(1);
         }
-        ((Helper*)DAT_011da4f0)->FUN_00a1dc20(0);
+        ((Helper*)MessageMenu_pMe)->Menu_PrepForVisibility(0);
         Interface_SetGunScopeVisible(0);
         return true;
     }
     else
     {
-        if (DAT_011da4f0 != 0 && ((Helper*)DAT_011da4f0)->FUN_00726070() != 0)
+        if (MessageMenu_pMe != 0 && ((Helper*)MessageMenu_pMe)->FUN_00726070() != 0)
         {
-            delete (VDel*)DAT_011da4f0;
+            delete (VDel*)MessageMenu_pMe;
         }
     }
     return false;

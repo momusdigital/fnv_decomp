@@ -39,7 +39,7 @@ struct TargetBase
 {
     void CastAgainstCollidable(volatile CastRecord20* value);
 };
-struct FUN_00df72c0_class
+struct hkCpuWorldLinearCastCollector_View5 // src: XBOX_RETAIL_PDB 0x82afbf60 (old: FUN_00df72c0_class)
 {
     int unk00;
     int unk04;
@@ -48,7 +48,7 @@ struct FUN_00df72c0_class
 // @fnv 0x00df72c0
 // pdb: hkCpuWorldLinearCastCollector::addLeaf | hkpCpuWorldLinearCastJob.obj | debug, vtable slot, medium
 // pdb params: leaf
-void FUN_00df72c0_class::ForwardToBase(volatile CastRecord20* value)
+void hkCpuWorldLinearCastCollector_View5::ForwardToBase(volatile CastRecord20* value)
 {
     value = value->value;
     char* p = (char*)this;
@@ -84,12 +84,13 @@ struct Param;
 struct This
 {
     float CastAgainstCollidable(Param*);
-    bool* SetResultTrue(bool*, Param*);
+    bool* hkCpuWorldLinearCastCollector_addMidPhaseHit(bool*, Param*);
 };
 // @fnv 0x00df7300
+// src: XBOX_RETAIL_PDB 0x82afbf70
 // pdb: hkCpuWorldLinearCastCollector::addMidPhaseHit | hkpCpuWorldLinearCastJob.obj | retail, vtable slot, high
 // pdb params: primId
-bool* This::SetResultTrue(bool* pbResult, Param* pParam)
+bool* This::hkCpuWorldLinearCastCollector_addMidPhaseHit(bool* pbResult, Param* pParam)
 {
     ((This*)((char*)this - 4))->CastAgainstCollidable(pParam);
     *pbResult = true;
@@ -280,7 +281,7 @@ struct DF7230Filter
     DF7230CollidableCollidableFilter m_collidableFilter;
 };
 
-struct DF7230CastCollector
+struct hkCpuWorldLinearCastCollector_View3 // src: XBOX_DEBUG_PDB 0x836e9918 (confidence: medium) (old: DF7230CastCollector)
 {
     int unk00;
     int unk04;
@@ -298,7 +299,7 @@ struct DF7230CastCollector
 // @fnv 0x00df7230
 // pdb: hkCpuWorldLinearCastCollector::testCollidable | hkpCpuWorldLinearCastJob.obj | debug, call graph (shared callers), medium
 // pdb params: collidable
-float DF7230CastCollector::CastAgainstCollidable(const DF7230Collidable* collidableB)
+float hkCpuWorldLinearCastCollector_View3::CastAgainstCollidable(const DF7230Collidable* collidableB)
 {
     const DF7230Shape* shapeB = collidableB->m_pCollisionShape;
     if (shapeB && (m_pCollidableA != collidableB))
@@ -340,17 +341,17 @@ struct FUN_00df7320_Shape
     signed char unk05;  // +0x05
 };
 
-struct FUN_00df7320_Collector
+struct hkCpuWorldLinearCastCollector_View2 // src: XBOX_RETAIL_PDB 0x82afbfb8 (old: FUN_00df7320_Collector)
 {
     float CastAgainstCollidable(FUN_00df7320_Shape* value);
-    float ProcessAndReturnValue_00df7320(FUN_00df7320_Shape* shape, FUN_00df7320_Shape* other);
+    float addBroadPhaseHandle(FUN_00df7320_Shape* shape, FUN_00df7320_Shape* other);
 };
 
 // @fnv 0x00df7320
-// src: GUESS 0x00df7320 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82afbfb8
 // pdb: hkCpuWorldLinearCastCollector::addBroadPhaseHandle | hkpCpuWorldLinearCastJob.obj | debug, vtable slot, medium
 // pdb params: broadPhaseHandle, castIndex
-float FUN_00df7320_Collector::ProcessAndReturnValue_00df7320(FUN_00df7320_Shape* shape, FUN_00df7320_Shape* other)
+float hkCpuWorldLinearCastCollector_View2::addBroadPhaseHandle(FUN_00df7320_Shape* shape, FUN_00df7320_Shape* other)
 {
     FUN_00df7320_Shape* target = (FUN_00df7320_Shape*)((char*)shape + shape->unk05);
     return CastAgainstCollidable(target);
@@ -413,15 +414,15 @@ struct DF71B0Secondary
     virtual void FUN_00df71b0();
 };
 
-struct DF71B0Object : DF71B0Primary, DF71B0Secondary
+struct hkCpuWorldLinearCastCollector_View : DF71B0Primary, DF71B0Secondary // src: XBOX_RETAIL_PDB 0x82afbec8 (old: DF71B0Object)
 {
-    DF71B0Object();
+    hkCpuWorldLinearCastCollector_View();
 
 // @fnv 0x00df71b0
     virtual void FUN_00df71b0();
 };
 
-DF71B0Object::DF71B0Object()
+hkCpuWorldLinearCastCollector_View::hkCpuWorldLinearCastCollector_View()
 {}
 
 struct S_00df71d0_Heap
@@ -446,16 +447,16 @@ struct S_00df71d0_Router
 
 S_00df71d0_Router* hkMemoryRouter_getInstance();
 
-struct S_00df71d0_B0
+struct hkpBroadPhaseCastCollector_View3 // src: EXE 0x010c3bb8 (old: S_00df71d0_B0)
 {
-    virtual ~S_00df71d0_B0()
+    virtual ~hkpBroadPhaseCastCollector_View3()
     {}
 };
-struct S_00df71d0_B1
+struct hkKdTreeCastCollector_View2 // src: EXE 0x010ccf8c (old: S_00df71d0_B1)
 {
     virtual void f1()
     {}
-    ~S_00df71d0_B1()
+    ~hkKdTreeCastCollector_View2()
     {}
 };
 struct S_00df71d0_B2
@@ -473,7 +474,7 @@ struct S_00df71d0_B3
     {}
 };
 
-struct FUN_00df71d0 : S_00df71d0_B0, S_00df71d0_B1, S_00df71d0_B2, S_00df71d0_B3
+struct hkCpuWorldLinearCastCollector_View4 : hkpBroadPhaseCastCollector_View3, hkKdTreeCastCollector_View2, S_00df71d0_B2, S_00df71d0_B3 // src: XBOX_RETAIL_PDB 0x82afbec8 (old: FUN_00df71d0)
 {
     int unk10;
     int unk14;
@@ -507,10 +508,11 @@ struct FUN_00df71d0 : S_00df71d0_B0, S_00df71d0_B1, S_00df71d0_B2, S_00df71d0_B3
     int unk84;
     int unk88;
     int unk8c;
-    FUN_00df71d0();
+    hkCpuWorldLinearCastCollector_View4();
 // @fnv 0x00df71d0
+// src: XBOX_RETAIL_PDB 0x82afbec8
 // pdb: hkCpuWorldLinearCastCollector::`scalar deleting destructor' | hkpCpuWorldLinearCastJob.obj | retail, vtable slot, high
-    virtual ~FUN_00df71d0()
+    virtual ~hkCpuWorldLinearCastCollector_View4()
     {}
     static void operator delete(void* p, unsigned int n)
     {
@@ -518,5 +520,5 @@ struct FUN_00df71d0 : S_00df71d0_B0, S_00df71d0_B1, S_00df71d0_B2, S_00df71d0_B3
     }
 };
 
-FUN_00df71d0::FUN_00df71d0()
+hkCpuWorldLinearCastCollector_View4::hkCpuWorldLinearCastCollector_View4()
 {}

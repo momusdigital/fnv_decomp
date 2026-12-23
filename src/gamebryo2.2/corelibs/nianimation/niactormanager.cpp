@@ -26,19 +26,20 @@ void ActorManagerPacket::NiActorManager__SDMInit()
 struct NodeA2
 {
     NodeA2* m_next;
-    void FUN_00a2dd70(int);
+    void NiActorManager_TimelineData_VectorDeletingDestructor(int);
 };
 extern int DAT_011f3e7c;
 extern int DAT_011f3e80;
-// Walks the list at DAT_011f3e7c, calls FUN_00a2dd70(3) on each node, then zeroes DAT_011f3e80 and DAT_011f3e7c.
+// Walks the list at DAT_011f3e7c, calls NiActorManager_TimelineData_VectorDeletingDestructor(3) on each node, then zeroes DAT_011f3e80 and DAT_011f3e7c.
 // @fnv 0x00a2de40
-void ClearNodeList()
+// src: XBOX_RETAIL_PDB 0x82b8f5e0
+void NiTAbstractPoolAllocator__SDMShutdown()
 {
     NodeA2* pNode = *(NodeA2**)&DAT_011f3e7c;
     while (pNode)
     {
         NodeA2* next = pNode->m_next;
-        pNode->FUN_00a2dd70(3);
+        pNode->NiActorManager_TimelineData_VectorDeletingDestructor(3);
         pNode = next;
     }
     *(volatile int*)&DAT_011f3e80 = 0;

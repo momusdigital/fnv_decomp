@@ -15,17 +15,17 @@ struct FormCollisionQuery : TESForm
 {
     bool BGSPlaceableWater_IsAutomaticWater();
 };
-extern TESForm* DAT_011ca238;
-extern TESForm* DAT_011ca230;
+extern TESForm* pRoomMarker; // src: XBOX_RETAIL_PDB 0x8306a31c (old: DAT_011ca238)
+extern TESForm* pBoundMarker; // src: XBOX_RETAIL_PDB 0x8306a314 (old: DAT_011ca230)
 
 struct ControllerB54
 {
     void NiAVObject_Update(NiUpdateData* pPoint);
 };
-struct NodeB54
+struct NiPoint3_View134 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: NodeB54)
 {
     TESObjectREFR** FUN_006815c0();
-    NodeB54* FUN_00726070();
+    NiPoint3_View134* FUN_00726070();
 };
 class SceneB54;
 struct ManagerB54
@@ -33,27 +33,27 @@ struct ManagerB54
     bool TES_IsBuffered(SceneB54* apCell);
     void* TES_GetCellPriority(SceneB54* apCell, int apPos);
 };
-extern ManagerB54* DAT_011dea10;
+extern ManagerB54* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 struct SettingsB54
 {
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
 extern SettingsB54* g_BGSSaveLoadGame;
-struct ModeB54
+struct TESActorBaseData_View16 // src: XBOX_DEBUG_PDB 0x82585e38 (old: ModeB54)
 {
-    bool FUN_0047c850();
+    bool TESActorBaseData_GetCanBeAllRaces();
 };
-extern ModeB54* DAT_011de45c;
+extern TESActorBaseData_View16* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 struct ProcessListB54
 {
     void RemoveActorFromTempChangeList(Actor* apActor);
 };
-extern ProcessListB54 DAT_011e0e80;
+extern ProcessListB54 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 struct LoaderB54
 {
     void ModelLoader_QueueReference(TESObjectREFR* apRef, void* aePriority, int abAllowQueueReferenceQueuing);
 };
-extern LoaderB54* DAT_011c3b3c;
+extern LoaderB54* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 void __cdecl Script_InitActionList(TESObjectREFR* pRef, void* p);
 void __cdecl Script_SetActionFlag(TESObjectREFR* pRef, void* p, int iFlags);
 
@@ -64,10 +64,10 @@ class SceneB54
     void RunScripts(int a, int b);
     bool TESObjectCELL_HandleExpiredReferences();
     void CalcLeveledCreatures(bool b);
-    void ProcessCellReferences();
-    void FUN_00541ac0();
+    void TESObjectCELL_UpdateReferences3DandProcess();
+    void TESObjectCELL_CellRefLockEnter();
     void TESObjectCELL_CellRefLockLeave();
-    NodeB54* GetRefList_009604f0();
+    NiPoint3_View134* GetRefList_009604f0();
     void TESObjectCELL_AttachReference3D(TESObjectREFR* apRef, int abOnTop);
     void SetupMopp();
     void SetState(int i);
@@ -85,7 +85,7 @@ void SceneB54::TESObjectCELL_AttachModels(bool abSetupMopp)
     RunScripts(0, 0);
     bool bState5 = TESObjectCELL_HandleExpiredReferences();
     CalcLeveledCreatures(bState5);
-    if (((ManagerB54*)DAT_011dea10)->TES_IsBuffered(this))
+    if (((ManagerB54*)g_tes)->TES_IsBuffered(this))
     {
         if (pController2)
         {
@@ -93,14 +93,14 @@ void SceneB54::TESObjectCELL_AttachModels(bool abSetupMopp)
             NiUpdateData kPoint_(0.0f, 0, 0);
             pController2->NiAVObject_Update(&kPoint_);
         }
-        ProcessCellReferences();
+        TESObjectCELL_UpdateReferences3DandProcess();
     }
     else
     {
-        FUN_00541ac0();
+        TESObjectCELL_CellRefLockEnter();
         int iPass4;
-        void* pCell9 = ((ManagerB54*)DAT_011dea10)->TES_GetCellPriority(this, 0);
-        NodeB54* pNode5 = GetRefList_009604f0();
+        void* pCell9 = ((ManagerB54*)g_tes)->TES_GetCellPriority(this, 0);
+        NiPoint3_View134* pNode5 = GetRefList_009604f0();
         int iCountA = 0;
         iPass4 = 0;
         while (iPass4 < 2 && pNode5)
@@ -116,7 +116,7 @@ void SceneB54::TESObjectCELL_AttachModels(bool abSetupMopp)
             if (pRef)
             {
                 bool bSpecial_2 = pRef->BGSSaveFormBuffer_GetForm() &&
-                                  (pRef->BGSSaveFormBuffer_GetForm() == DAT_011ca238 || pRef->BGSSaveFormBuffer_GetForm() == DAT_011ca230);
+                                  (pRef->BGSSaveFormBuffer_GetForm() == pRoomMarker || pRef->BGSSaveFormBuffer_GetForm() == pBoundMarker);
                 if (iPass4 == 0 && !bSpecial_2)
                     continue;
                 if (iPass4 == 1 && bSpecial_2)
@@ -129,15 +129,15 @@ void SceneB54::TESObjectCELL_AttachModels(bool abSetupMopp)
                 }
                 bool bDisabled4 = false;
                 bDisabled4 = pRef->FUN_00440da0();
-                if (!bDisabled4 && !pRef->FUN_00440d80())
+                if (!bDisabled4 && !pRef->TESForm_GetDeleted())
                 {
-                    if (pRef->IsActor() && (!DAT_011de45c->FUN_0047c850() || DAT_011de45c->FUN_0047c850()))
+                    if (pRef->IsActor() && (!pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces() || pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces()))
                     {
                         Actor* pActor7 = dynamic_cast<Actor*>(pRef);
                         if (pActor7)
                         {
                             pActor7->StartHighProcess();
-                            ((ProcessListB54*)&DAT_011e0e80)->RemoveActorFromTempChangeList(pActor7);
+                            ((ProcessListB54*)&ReferenceProcessLists)->RemoveActorFromTempChangeList(pActor7);
                         }
                     }
                     else if (pRef->IsProjectile())
@@ -145,11 +145,11 @@ void SceneB54::TESObjectCELL_AttachModels(bool abSetupMopp)
                         MobileObject* pTarget = static_cast<MobileObject*>(pRef);
                         pTarget->Unk_98();
                     }
-                    ((LoaderB54*)DAT_011c3b3c)->ModelLoader_QueueReference(pRef, pCell9, 0);
+                    ((LoaderB54*)pModelLoader)->ModelLoader_QueueReference(pRef, pCell9, 0);
                     if (pRef->GetNiNode())
                     {
                         bool bProcess3 = true;
-                        if (pRef->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x23)
+                        if (pRef->BGSSaveFormBuffer_GetForm()->TESForm_GetFormType() == 0x23)
                         {
                             TESForm* pBase2 = pRef->BGSSaveFormBuffer_GetForm();
                             if (static_cast<FormCollisionQuery*>(pBase2)->BGSPlaceableWater_IsAutomaticWater())

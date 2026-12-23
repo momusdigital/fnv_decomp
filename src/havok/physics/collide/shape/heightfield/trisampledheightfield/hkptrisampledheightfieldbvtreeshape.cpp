@@ -102,7 +102,7 @@ void TriSampledHeightFieldBvTreeShape::hkpTriSampledHeightFieldBvTreeShape_getCo
     m_childContainer.m_childShape->GetShapeContainer();
 }
 
-struct FUN_00d268b0_Obj : public hkpTriSampledHeightFieldBvTreeShape
+struct hkpTriSampledHeightFieldBvTreeShape_View : public hkpTriSampledHeightFieldBvTreeShape // src: XBOX_RETAIL_PDB 0x82a0b830 (old: FUN_00d268b0_Obj)
 {
     int __thiscall hkpTriSampledHeightFieldBvTreeShape_calcSizeForSpu(int input, int spuBufferSizeLeft);
 };
@@ -111,7 +111,7 @@ struct FUN_00d268b0_Obj : public hkpTriSampledHeightFieldBvTreeShape
 // src: HAVOK_LIB 0x00d268b0
 // pdb: hkpTriSampledHeightFieldBvTreeShape::calcSizeForSpu | hkpTriSampledHeightFieldBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: input, spuBufferSizeLeft
-int __thiscall FUN_00d268b0_Obj::hkpTriSampledHeightFieldBvTreeShape_calcSizeForSpu(int input, int spuBufferSizeLeft)
+int __thiscall hkpTriSampledHeightFieldBvTreeShape_View::hkpTriSampledHeightFieldBvTreeShape_calcSizeForSpu(int input, int spuBufferSizeLeft)
 {
     const hkpShape* childShape = m_childContainer.m_childShape;
     unsigned int result = (unsigned int)childShape->CalcSizeForSpu(
@@ -133,10 +133,11 @@ struct ShapeDispatch
     int unk10;
     int unk14;
     const hkpShape* shape;
-    void DispatchCallback(void* first, float value, void* last);
+    void hkpTriSampledHeightFieldBvTreeShape_getAabbImpl(void* first, float value, void* last);
 };
 // @fnv 0x00d26ae0
-void ShapeDispatch::DispatchCallback(void* first, float value, void* last)
+// src: XBOX_RETAIL_PDB 0x82a0bba8
+void ShapeDispatch::hkpTriSampledHeightFieldBvTreeShape_getAabbImpl(void* first, float value, void* last)
 {
     shape->CalculateAabb(*static_cast<const hkTransform*>(first), value, *static_cast<hkAabb*>(last));
 }
@@ -167,7 +168,7 @@ hkBool hkObjD26B::Query(void* input, void* output) throw()
 
 extern void __cdecl ComputeAabbFromTransform(int, int, float, char*);
 
-class FUN_00d268f0_Shape
+class hkpTriSampledHeightFieldBvTreeShape_View2 // src: XBOX_RETAIL_PDB 0x82a0b8a0 (old: FUN_00d268f0_Shape)
 {
   public:
     virtual void vf00();
@@ -180,28 +181,28 @@ class FUN_00d268f0_Shape
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void ProcessBuffer(int, int, float, int);
-    virtual void CollectHits(char*, int);
+    virtual void hkpTriSampledHeightFieldBvTreeShape_queryAabb(char*, int);
 };
 
-// Calls ComputeAabbFromTransform(a, b, c, &buffer), then calls CollectHits with that buffer and d.
+// Calls ComputeAabbFromTransform(a, b, c, &buffer), then calls hkpTriSampledHeightFieldBvTreeShape_queryAabb with that buffer and d.
 // @fnv 0x00d268f0
 // pdb: hkpTriSampledHeightFieldBvTreeShape::queryObb | hkpTriSampledHeightFieldBvTreeShape.obj | retail, vtable slot, high
 // pdb params: obbTransform, obbExtent, tolerance, hits
 // pdb locals: aabb
-void __thiscall FUN_00d268f0_Shape::ProcessBuffer(int obbTransform, int obbExtent, float tolerance, int hits)
+void __thiscall hkpTriSampledHeightFieldBvTreeShape_View2::ProcessBuffer(int obbTransform, int obbExtent, float tolerance, int hits)
 {
     hkAabb buffer;
 
     ComputeAabbFromTransform(obbTransform, obbExtent, tolerance, reinterpret_cast<char*>(&buffer));
-    CollectHits(reinterpret_cast<char*>(&buffer), hits);
+    hkpTriSampledHeightFieldBvTreeShape_queryAabb(reinterpret_cast<char*>(&buffer), hits);
 }
 
-extern int DAT_010c6fd0;
-extern int DAT_010ce404;
+extern int hkpSingleShapeContainer_vftable; // src: EXE 0x010c6fd0 (old: DAT_010c6fd0)
+extern int hkpTriSampledHeightFieldBvTreeShape_vftable; // src: EXE 0x010ce404 (old: DAT_010ce404)
 
-struct FUN_00d26b50
+struct hkpTriSampledHeightFieldBvTreeShape_View4 // src: XBOX_RETAIL_PDB 0x82a0bc58 (old: FUN_00d26b50)
 {
     const int* m_pVT;
     char pad4[2];
@@ -214,21 +215,22 @@ struct FUN_00d26b50
     hkpShape* m_pShape;
     char pad1d[4];
     unsigned char m_bE;
-    FUN_00d26b50(hkpShape* pShape, unsigned char doAabbRejection);
+    hkpTriSampledHeightFieldBvTreeShape_View4(hkpShape* pShape, unsigned char doAabbRejection);
 };
 
-// Initializes a FUN_00d26b50 object with default values, assigns pShape and bE, and calls pShape->FUN_00c90510().
+// Initializes a hkpTriSampledHeightFieldBvTreeShape_View4 object with default values, assigns pShape and bE, and calls pShape->FUN_00c90510().
 // @fnv 0x00d26b50
+// src: XBOX_RETAIL_PDB 0x82a0bc58
 // pdb: hkpTriSampledHeightFieldBvTreeShape::hkpTriSampledHeightFieldBvTreeShape | hkpTriSampledHeightFieldBvTreeShape.obj | retail, object-file gap fill, high
 // pdb params: c, doAabbRejection
-FUN_00d26b50::FUN_00d26b50(hkpShape* pShape, unsigned char doAabbRejection)
+hkpTriSampledHeightFieldBvTreeShape_View4::hkpTriSampledHeightFieldBvTreeShape_View4(hkpShape* pShape, unsigned char doAabbRejection)
 {
     m_uiValue1 = 1;
     m_iA = 0;
     m_iB = 8;
     m_bC = 1;
-    m_pVT = &DAT_010ce404;
-    m_pD = &DAT_010c6fd0;
+    m_pVT = &hkpTriSampledHeightFieldBvTreeShape_vftable;
+    m_pD = &hkpSingleShapeContainer_vftable;
     m_pShape = pShape;
     m_pShape->addReference();
     m_bE = doAabbRejection;
@@ -281,15 +283,16 @@ struct TriSampledHeightFieldBvTreeShapeq : public hkpTriSampledHeightFieldBvTree
     {
         return static_cast<const hkpTriSampledHeightFieldCollection*>(m_childContainer.m_childShape);
     }
-    void CollectHits(const hkAabb& aabbIn, hkArrayBase<hkUint32>& hits) const;
+    void hkpTriSampledHeightFieldBvTreeShape_queryAabb(const hkAabb& aabbIn, hkArrayBase<hkUint32>& hits) const;
 };
 
 // Appends shape keys for grid cells overlapping aabbIn to hits; with bounds checking, drops them if all sampled heights are above or below the AABB.
 // @fnv 0x00d26e50
+// src: XBOX_RETAIL_PDB 0x82a0bfe0
 // pdb: hkpTriSampledHeightFieldBvTreeShape::queryAabb | hkpTriSampledHeightFieldBvTreeShape.obj | retail, vtable slot, high
 // pdb params: aabbIn, hits
 // pdb locals: minZ, aabb, overlaps, maxX, minX, initialSize, maxZ, belowHeightField
-void TriSampledHeightFieldBvTreeShapeq::CollectHits(const hkAabb& aabbIn, hkArrayBase<hkUint32>& hits) const
+void TriSampledHeightFieldBvTreeShapeq::hkpTriSampledHeightFieldBvTreeShape_queryAabb(const hkAabb& aabbIn, hkArrayBase<hkUint32>& hits) const
 {
     hkAabb aabb(aabbIn);
 
@@ -386,7 +389,7 @@ void TriSampledHeightFieldBvTreeShapeq::CollectHits(const hkAabb& aabbIn, hkArra
     }
 }
 
-struct FUN_00d26b30_cls
+struct hkpTriSampledHeightFieldBvTreeShape_View3 // src: XBOX_RETAIL_PDB 0x82a0bc10 (old: FUN_00d26b30_cls)
 {
     int unk00;
     int unk04;
@@ -403,7 +406,7 @@ struct FUN_00d26b30_cls
 // src: HAVOK_LIB 0x00d26b30
 // pdb: hkpTriSampledHeightFieldBvTreeShape::castRayWithCollectorImpl | hkpTriSampledHeightFieldBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: input, cdBody, collector
-void FUN_00d26b30_cls::hkpTriSampledHeightFieldBvTreeShape_castRayWithCollectorImpl(int a, int b, int c, int d)
+void hkpTriSampledHeightFieldBvTreeShape_View3::hkpTriSampledHeightFieldBvTreeShape_castRayWithCollectorImpl(int a, int b, int c, int d)
 {
     const hkpSampledHeightFieldShape* shape = m_holder->getHeightFieldShape();
     // Preserve this forwarding entry point's four-word argument ABI.

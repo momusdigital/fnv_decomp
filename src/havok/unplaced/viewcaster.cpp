@@ -136,7 +136,7 @@ struct PathingCopyBlock
     int unk1C;
 };
 
-struct FUN_00632d40_shell : PathingCopyBase
+struct hkpRootCdPoint_View5 : PathingCopyBase // src: XBOX_DEBUG_PDB 0x82827160 (confidence: medium) (old: FUN_00632d40_shell)
 {
     int unk20;
     int unk24;
@@ -145,7 +145,7 @@ struct FUN_00632d40_shell : PathingCopyBase
     int unk4C;
     PathingCopyBlock unk50;
 
-    FUN_00632d40_shell& hkpRootCdPoint_hkpRootCdPoint(const FUN_00632d40_shell& other);
+    hkpRootCdPoint_View5& hkpRootCdPoint_hkpRootCdPoint(const hkpRootCdPoint_View5& other);
 };
 
 // Copy-assigns all members of the source object into this object and returns a reference to this.
@@ -153,7 +153,7 @@ struct FUN_00632d40_shell : PathingCopyBase
 // src: XBOX_PDB 0x00632d40
 // pdb: hkpRootCdPoint::hkpRootCdPoint | ViewCaster.obj | debug, call graph, medium
 // pdb params: __that
-FUN_00632d40_shell& FUN_00632d40_shell::hkpRootCdPoint_hkpRootCdPoint(const FUN_00632d40_shell& other)
+hkpRootCdPoint_View5& hkpRootCdPoint_View5::hkpRootCdPoint_hkpRootCdPoint(const hkpRootCdPoint_View5& other)
 {
     PathingCopyBase::operator=(other);
     unk20 = other.unk20;

@@ -100,11 +100,11 @@ extern void(__stdcall* DAT_00fdf100)(int*);
 
 struct FUN_009fa4e0_class
 {
-    int ProcessAndReturnValue_009fa4e0(int a, int b);
+    int CBasePin_SetSink(int a, int b);
 };
 // @fnv 0x009fa4e0
-// src: GUESS 0x009fa4e0 (confidence: low)
-int FUN_009fa4e0_class::ProcessAndReturnValue_009fa4e0(int a, int aiValue)
+// src: GUESS 0x009fa4e0 (confidence: high)
+int FUN_009fa4e0_class::CBasePin_SetSink(int a, int aiValue)
 {
     int* p = *(int**)((char*)a + 0x10);
     DAT_00fdf05c(p);
@@ -143,12 +143,12 @@ int __stdcall Runtime_UpdateState_009fa8b0(void* obj, int value)
 
 struct FUN_009fb020_class
 {
-    int ComputeValue_009fb020();
+    int CBaseAllocator_Alloc();
 };
 
 // @fnv 0x009fb020
-// src: GUESS 0x009fb020 (confidence: low)
-int FUN_009fb020_class::ComputeValue_009fb020()
+// src: GUESS 0x009fb020 (confidence: high)
+int FUN_009fb020_class::CBaseAllocator_Alloc()
 {
     if (*(int*)((char*)this + 0x38) > 0 && *(int*)((char*)this + 0x40) > 0 && *(int*)((char*)this + 0x44) > 0)
     {
@@ -159,7 +159,7 @@ int FUN_009fb020_class::ComputeValue_009fb020()
 
 struct FUN_009f9f70_class
 {
-    void __thiscall FUN_009f9f70();
+    void __thiscall CEnumPins_Destructor();
 };
 struct FUN_009fbb30_class
 {
@@ -168,7 +168,7 @@ struct FUN_009fbb30_class
 // @fnv 0x009fbb30
 void* __thiscall FUN_009fbb30_class::FUN_009fbb30(int aiFlags)
 {
-    ((FUN_009f9f70_class*)this)->FUN_009f9f70();
+    ((FUN_009f9f70_class*)this)->CEnumPins_Destructor();
     if (aiFlags & 1)
         operator delete(this);
     return this;
@@ -259,25 +259,25 @@ int __stdcall GetValueAtOffset8(int a)
 
 struct FUN_009fe2a0_class
 {
-    int __thiscall ProcessAndReturnValue_009fe2a0();
+    int __thiscall CAsyncIo_EndFlush();
 };
 
 // @fnv 0x009fdbd0
 // src: GUESS 0x009fdbd0 (confidence: low)
 int __stdcall Runtime_ForwardCall_009fdbd0(int a)
 {
-    return ((FUN_009fe2a0_class*)(*(int*)(a + 0xa4)))->ProcessAndReturnValue_009fe2a0();
+    return ((FUN_009fe2a0_class*)(*(int*)(a + 0xa4)))->CAsyncIo_EndFlush();
 }
 
 struct FUN_009fddd0_class
 {
-    void __thiscall ProcessAndReturnValue_009fd3c0();
+    void __thiscall CAsyncOutputPin_Destructor();
     FUN_009fddd0_class* __thiscall FUN_009fddd0(int);
 };
 // @fnv 0x009fddd0
 FUN_009fddd0_class* __thiscall FUN_009fddd0_class::FUN_009fddd0(int a)
 {
-    ProcessAndReturnValue_009fd3c0();
+    CAsyncOutputPin_Destructor();
     if (a & 1)
         delete this;
     return this;
@@ -324,8 +324,8 @@ long __stdcall Object_DecrementReferenceAndDelete(long* pObject)
 }
 
 // @fnv 0x009fa1a0
-// src: GUESS 0x009fa1a0 (confidence: medium)
-int __stdcall Object_DecrementReferenceAndDelete_009fa1a0(int* pObject)
+// src: GUESS 0x009fa1a0 (confidence: high)
+int __stdcall CEnumMediaTypes_Release(int* pObject)
 {
     int r = InterlockedDecrement((volatile long*)(pObject + 4));
     if (r == 0 && pObject)
@@ -336,36 +336,36 @@ int __stdcall Object_DecrementReferenceAndDelete_009fa1a0(int* pObject)
 extern int DAT_01093bcc;
 extern int DAT_01093bdc;
 extern int DAT_01093f14;
-int __stdcall Object_ProcessAndTransformResult_009f9980(int, int);
+int __stdcall crt_IsEqualGUID(int, int);
 int __stdcall GetObjectPointer(int, int);
 // @fnv 0x009fa580
-// src: GUESS 0x009fa580 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fa580(int a, int b, int c)
+// src: GUESS 0x009fa580 (confidence: high)
+int __stdcall CMediaSample_QueryInterface(int a, int b, int c)
 {
-    if (Object_ProcessAndTransformResult_009f9980(b, (int)&DAT_01093bdc) || Object_ProcessAndTransformResult_009f9980(b, (int)&DAT_01093bcc) ||
-        Object_ProcessAndTransformResult_009f9980(b, (int)&DAT_01093f14))
+    if (crt_IsEqualGUID(b, (int)&DAT_01093bdc) || crt_IsEqualGUID(b, (int)&DAT_01093bcc) ||
+        crt_IsEqualGUID(b, (int)&DAT_01093f14))
         return GetObjectPointer(a, c);
     return 0x80004002;
 }
 
-int __stdcall Runtime_UpdateState_009f9cd0(int a);
+int __stdcall CreateMediaType(int a);
 
 // @fnv 0x009fa8d0
-// src: GUESS 0x009fa8d0 (confidence: low)
-int __stdcall Runtime_UpdateState_009fa8d0(int p1, int* p2)
+// src: GUESS 0x009fa8d0 (confidence: high)
+int __stdcall CMediaSample_GetMediaType(int p1, int* p2)
 {
     if (!(*(unsigned char*)(p1 + 4) & 8))
     {
         *p2 = 0;
         return 1;
     }
-    *p2 = Runtime_UpdateState_009f9cd0(*(int*)(p1 + 0x3c));
+    *p2 = CreateMediaType(*(int*)(p1 + 0x3c));
     return *p2 ? 0 : 0x8007000e;
 }
 
 // @fnv 0x009faca0
-// src: GUESS 0x009faca0 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009faca0(int pSource, int* pOutput)
+// src: GUESS 0x009faca0 (confidence: high)
+int __stdcall CBaseAllocator_GetProperties(int pSource, int* pOutput)
 {
     if (!pOutput)
         return 0x80004003;
@@ -389,12 +389,12 @@ struct FUN_009fce60_class
 };
 struct FUN_009fcee0_class
 {
-    int* __thiscall ProcessAndReturnValue_009fcee0(int a, int b);
+    int* __thiscall CUnknown_Constructor(int a, int b);
 };
 // Calls FUN_009fce60 on the object at offset 4 with a, then stores b (or this if b is null) at offset 4 and zero at offset 8, returning this.
 // @fnv 0x009fcee0
-// src: GUESS 0x009fcee0 (confidence: low)
-int* __thiscall FUN_009fcee0_class::ProcessAndReturnValue_009fcee0(int aiValue, int apParent)
+// src: GUESS 0x009fcee0 (confidence: high)
+int* __thiscall FUN_009fcee0_class::CUnknown_Constructor(int aiValue, int apParent)
 {
     ((FUN_009fce60_class*)((char*)this + 4))->InitializeFields_009fce60(aiValue);
     *(int*)((char*)this + 4) = apParent ? apParent : (int)this;
@@ -403,17 +403,17 @@ int* __thiscall FUN_009fcee0_class::ProcessAndReturnValue_009fcee0(int aiValue, 
 }
 
 namespace fnv_009fcf10 {
-int __stdcall Object_ProcessAndTransformResult_009f9980(int a, int b);
+int __stdcall crt_IsEqualGUID(int a, int b);
 void __stdcall GetObjectPointer(int a, int b);
 extern int DAT_01093f14;
 
 // @fnv 0x009fcf10
-// src: GUESS 0x009fcf10 (confidence: low)
-int __stdcall Runtime_UpdateState_009fcf10(int aObject, int b, int* apOutInterface)
+// src: GUESS 0x009fcf10 (confidence: high)
+int __stdcall CUnknown_NonDelegatingQueryInterface(int aObject, int b, int* apOutInterface)
 {
     if (!apOutInterface)
         return 0x80004003;
-    if (Object_ProcessAndTransformResult_009f9980(b, (int)&DAT_01093f14))
+    if (crt_IsEqualGUID(b, (int)&DAT_01093f14))
     {
         GetObjectPointer(aObject, (int)apOutInterface);
         return 0;
@@ -442,40 +442,40 @@ void __fastcall Object_UpdateFields_009fd480(void* self)
 }
 
 extern int DAT_01093b4c;
-int __stdcall Object_ProcessAndTransformResult_009f9980(int a, int* b);
+int __stdcall crt_IsEqualGUID(int a, int* b);
 int __stdcall GetObjectPointer(int a, int b);
-int __stdcall Object_ProcessAndReturnValue_009fa260(int a, int b, int c);
+int __stdcall CBasePin_NonDelegatingQueryInterface(int a, int b, int c);
 // @fnv 0x009fd490
-// src: GUESS 0x009fd490 (confidence: low)
-int __stdcall Object_UpdateState_009fd490(int pThis, int b, int c)
+// src: GUESS 0x009fd490 (confidence: high)
+int __stdcall CAsyncOutputPin_NonDelegatingQueryInterface(int pThis, int b, int c)
 {
     if (!c)
         return 0x80004003;
-    if (Object_ProcessAndTransformResult_009f9980(b, &DAT_01093b4c))
+    if (crt_IsEqualGUID(b, &DAT_01093b4c))
     {
         *(int*)(pThis + 0xa0) = 1;
         return GetObjectPointer(pThis - 8, c);
     }
-    return Object_ProcessAndReturnValue_009fa260(pThis, b, c);
+    return CBasePin_NonDelegatingQueryInterface(pThis, b, c);
 }
 
-extern int __stdcall Object_ProcessAndTransformResult_009f9980(int a, int b);
+extern int __stdcall crt_IsEqualGUID(int a, int b);
 extern int DAT_01093f04;
 struct FUN_009fd530_class
 {
-    int __thiscall UpdateState_009fd530(int b);
+    int __thiscall CAsyncOutputPin_CheckMediaType(int b);
 };
 // @fnv 0x009fd530
-// src: GUESS 0x009fd530 (confidence: low)
-int __thiscall FUN_009fd530_class::UpdateState_009fd530(int b)
+// src: GUESS 0x009fd530 (confidence: high)
+int __thiscall FUN_009fd530_class::CAsyncOutputPin_CheckMediaType(int b)
 {
     int* lock = *(int**)((char*)this + 0x20);
     DAT_00fdf05c(lock);
     char* base = (char*)*(int**)((char*)this + 0x98);
-    if (Object_ProcessAndTransformResult_009f9980((int)(base + 0x1a0), b))
+    if (crt_IsEqualGUID((int)(base + 0x1a0), b))
     {
         char* p = base + 0x1b0;
-        if (Object_ProcessAndTransformResult_009f9980((int)p, (int)&DAT_01093f04) || Object_ProcessAndTransformResult_009f9980((int)p, b + 0x10))
+        if (crt_IsEqualGUID((int)p, (int)&DAT_01093f04) || crt_IsEqualGUID((int)p, b + 0x10))
         {
             DAT_00fdf100(lock);
             return 0;
@@ -512,19 +512,19 @@ int __thiscall FUN_009fe0c0_class::CloseStoredHandles()
 }
 }  // namespace fnv_009fe0c0
 
-int __stdcall Runtime_UpdateState_009fcf10(int a, int b, int c);
+int __stdcall CUnknown_NonDelegatingQueryInterface(int a, int b, int c);
 extern int DAT_01093c3c;
 extern int DAT_01093b7c;
 // Checks b against two type descriptors and forwards a (offset by 0xc or 0x10) with c to the matching handler, otherwise calls FUN_009fcf10.
 // @fnv 0x009fa260
-// src: GUESS 0x009fa260 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fa260(int a, int b, int c)
+// src: GUESS 0x009fa260 (confidence: high)
+int __stdcall CBasePin_NonDelegatingQueryInterface(int a, int b, int c)
 {
-    if (Object_ProcessAndTransformResult_009f9980(b, &DAT_01093c3c))
+    if (crt_IsEqualGUID(b, &DAT_01093c3c))
         return GetObjectPointer(a ? a + 0xc : 0, c);
-    if (Object_ProcessAndTransformResult_009f9980(b, &DAT_01093b7c))
+    if (crt_IsEqualGUID(b, &DAT_01093b7c))
         return GetObjectPointer(a ? a + 0x10 : 0, c);
-    return Runtime_UpdateState_009fcf10(a, b, c);
+    return CUnknown_NonDelegatingQueryInterface(a, b, c);
 }
 
 typedef int(__stdcall* FUN_009fa5d0_fp)(int);
@@ -537,30 +537,30 @@ int __stdcall Runtime_UpdateState_009fa5d0(int a)
     return (*(FUN_009fa5d0_fp*)&DAT_00fdf1c0)(a);
 }
 
-int __stdcall Runtime_UpdateState_009fcf10(int a, int b, int c);
+int __stdcall CUnknown_NonDelegatingQueryInterface(int a, int b, int c);
 extern int DAT_01093bec;
 extern int DAT_01093bfc;
 extern int DAT_01093f24;
 extern int DAT_01093b9c;
 // @fnv 0x009fb480
-// src: GUESS 0x009fb480 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fb480(int a, int b, int c)
+// src: GUESS 0x009fb480 (confidence: high)
+int __stdcall CBaseFilter_NonDelegatingQueryInterface(int a, int b, int c)
 {
-    if (Object_ProcessAndTransformResult_009f9980(b, &DAT_01093bec))
+    if (crt_IsEqualGUID(b, &DAT_01093bec))
         return GetObjectPointer(a ? a + 0xc : 0, c);
-    if (Object_ProcessAndTransformResult_009f9980(b, &DAT_01093bfc))
+    if (crt_IsEqualGUID(b, &DAT_01093bfc))
         return GetObjectPointer(a ? a + 0xc : 0, c);
-    if (Object_ProcessAndTransformResult_009f9980(b, &DAT_01093f24))
+    if (crt_IsEqualGUID(b, &DAT_01093f24))
         return GetObjectPointer(a ? a + 0xc : 0, c);
-    if (Object_ProcessAndTransformResult_009f9980(b, &DAT_01093b9c))
+    if (crt_IsEqualGUID(b, &DAT_01093b9c))
         return GetObjectPointer(a ? a + 0x10 : 0, c);
-    return Runtime_UpdateState_009fcf10(a, b, c);
+    return CUnknown_NonDelegatingQueryInterface(a, b, c);
 }
 
-extern int DAT_01093d84;
-extern int DAT_01093d9c;
-extern int DAT_01093de8;
-extern int DAT_01093e24;
+extern int CAsyncOutputPin_vftable_18; // src: EXE 0x01093d84 (old: DAT_01093d84)
+extern int CAsyncOutputPin_vftable_14; // src: EXE 0x01093d9c (old: DAT_01093d9c)
+extern int CAsyncOutputPin_vftable_8; // src: EXE 0x01093de8 (old: DAT_01093de8)
+extern int CAsyncOutputPin_vftable; // src: EXE 0x01093e24 (old: DAT_01093e24)
 extern int DAT_01093ed4;
 struct FUN_009fc890_class
 {
@@ -617,24 +617,24 @@ struct FUN_009fdd70_class
 FUN_009fdd70_class::FUN_009fdd70_class(int a, int b, int c, int d)
 {
     ((FUN_009fc890_class*)((char*)this + 8))->FUN_009fc890(0, b, d, a, L"Output", 1);
-    m_08 = (int)&DAT_01093de8;
+    m_08 = (int)&CAsyncOutputPin_vftable_8;
     m_a0 = b;
-    m_vft = (int)&DAT_01093e24;
-    m_14 = (int)&DAT_01093d9c;
-    m_18 = (int)&DAT_01093d84;
+    m_vft = (int)&CAsyncOutputPin_vftable;
+    m_14 = (int)&CAsyncOutputPin_vftable_14;
+    m_18 = (int)&CAsyncOutputPin_vftable_18;
     m_a4 = c;
 }
 
-int __stdcall Object_ProcessAndTransformResult_009f9980(int a, int b);
+int __stdcall crt_IsEqualGUID(int a, int b);
 struct FUN_009f9a50_class
 {
-    int __thiscall EvaluateValue_009f9a50();
+    int __thiscall CMediaType_IsPartiallySpecified();
 };
 // @fnv 0x009f9a50
-// src: GUESS 0x009f9a50 (confidence: low)
-int FUN_009f9a50_class::EvaluateValue_009f9a50()
+// src: GUESS 0x009f9a50 (confidence: high)
+int FUN_009f9a50_class::CMediaType_IsPartiallySpecified()
 {
-    if (Object_ProcessAndTransformResult_009f9980((int)this, (int)&DAT_01093f04) || Object_ProcessAndTransformResult_009f9980((int)((char*)this + 0x2c), (int)&DAT_01093f04))
+    if (crt_IsEqualGUID((int)this, (int)&DAT_01093f04) || crt_IsEqualGUID((int)((char*)this + 0x2c), (int)&DAT_01093f04))
         return 1;
     return 0;
 }
@@ -653,12 +653,12 @@ void __stdcall Runtime_ProcessState_009f9cb0(SpectatorPackage* apPackage)
     }
 }
 
-int __fastcall Object_UpdateFields_009fce80(int);
+int __fastcall CBaseObject_Destructor(int);
 // @fnv 0x009f9f50
 // src: GUESS 0x009f9f50 (confidence: low)
 int __fastcall Runtime_EvaluateValue_009f9f50(int p)
 {
-    return Object_UpdateFields_009fce80(p ? p + 4 : 0);
+    return CBaseObject_Destructor(p ? p + 4 : 0);
 }
 
 struct FUN_009fa1d0_vtbl
@@ -685,7 +685,7 @@ int __stdcall FUN_009fa1d0_s::ResetAndQueryVtbl()
     return 0;
 }
 
-extern int DAT_01093c9c;
+extern int CMediaSample_vftable; // src: EXE 0x01093c9c (old: DAT_01093c9c)
 int __stdcall Runtime_ProcessState_009f9cb0(int);
 struct FUN_009fa560_class
 {
@@ -711,7 +711,7 @@ struct FUN_009fa560_class
 // src: GUESS 0x009fa560 (confidence: low)
 void FUN_009fa560_class::UpdateFields_009fa560()
 {
-    *(int*)this = (int)&DAT_01093c9c;
+    *(int*)this = (int)&CMediaSample_vftable;
     if (m_3c)
         Runtime_ProcessState_009f9cb0(m_3c);
 }
@@ -719,8 +719,8 @@ void FUN_009fa560_class::UpdateFields_009fa560()
 extern void*(__stdcall* DAT_00fdf1c4)(int*);
 
 // @fnv 0x009fa5f0
-// src: GUESS 0x009fa5f0 (confidence: low)
-int __stdcall Object_UpdateState_009fa5f0(int* pObject)
+// src: GUESS 0x009fa5f0 (confidence: high)
+int __stdcall CMediaSample_Release(int* pObject)
 {
     int* p = (int*)((char*)pObject + 0x44);
     int result;
@@ -808,20 +808,20 @@ void __thiscall FUN_009fae70_class::ReleaseAndClearMember34()
 
 struct FUN_009fc580_class
 {
-    void ProcessState_009fb1c0();
+    void CMemAllocator_Destructor();
     FUN_009fc580_class* Destroy(bool);
 };
 // @fnv 0x009fc580
 FUN_009fc580_class* FUN_009fc580_class::Destroy(bool abFree)
 {
-    ProcessState_009fb1c0();
+    CMemAllocator_Destructor();
     if (abFree & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_01093cf8;
-extern int DAT_01093d28;
+extern int CMemAllocator_vftable_c; // src: EXE 0x01093cf8 (old: DAT_01093cf8)
+extern int CMemAllocator_vftable; // src: EXE 0x01093d28 (old: DAT_01093d28)
 struct FUN_009fcc20_class
 {
     int __thiscall InitializeAllocatorState(int a, int b, int c, int d, int e);
@@ -831,8 +831,8 @@ struct FUN_009fcc20_class
 int __thiscall FUN_009fcc20_class::Initialize(int a, int b, int c)
 {
     InitializeAllocatorState(a, b, c, 1, 1);
-    *(int*)this = (int)&DAT_01093d28;
-    *(int*)((char*)this + 0xc) = (int)&DAT_01093cf8;
+    *(int*)this = (int)&CMemAllocator_vftable;
+    *(int*)((char*)this + 0xc) = (int)&CMemAllocator_vftable_c;
     *(int*)((char*)this + 0x60) = 0;
     return (int)this;
 }
@@ -843,8 +843,8 @@ extern int DAT_011f3298;
 extern int(__stdcall* DAT_00fdf1c4)(int*);
 extern void(__stdcall* DAT_00fdf0a8)(int);
 // @fnv 0x009fce80
-// src: GUESS 0x009fce80 (confidence: low)
-void Object_UpdateFields_009fce80()
+// src: GUESS 0x009fce80 (confidence: high)
+void CBaseObject_Destructor()
 {
     if (DAT_00fdf1c4(&DAT_011f3298) == 0 && DAT_011f3294)
     {
@@ -1036,12 +1036,12 @@ struct OffsetStream
     SeekableStream* underlying;
     unsigned int unk1C;
     __int64 baseOffset;
-    int UpdateState_009f9db0(__int64* position);
+    int CBaseFilter_StreamTime(__int64* position);
 };
 
 // @fnv 0x009f9db0
-// src: GUESS 0x009f9db0 (confidence: low)
-int OffsetStream::UpdateState_009f9db0(__int64* position)
+// src: GUESS 0x009f9db0 (confidence: high)
+int OffsetStream::CBaseFilter_StreamTime(__int64* position)
 {
     if (underlying == 0)
     {
@@ -1088,10 +1088,10 @@ class FUN_009f9f70_member
     int unk00;
 };
 
-class FUN_009f9f70_cls
+class CEnumPins // src: EXE 0x01093c50 (old: FUN_009f9f70_cls)
 {
   public:
-    virtual ~FUN_009f9f70_cls();
+    virtual ~CEnumPins();
     int unk04;
     int unk08;
     FUN_009f9f70_holder* m_0c;
@@ -1102,7 +1102,8 @@ class FUN_009f9f70_cls
 
 // Destructor that fetches the leaf callback from m_0c and invokes it with the leaf and the holder's m_0c address.
 // @fnv 0x009f9f70
-FUN_009f9f70_cls::~FUN_009f9f70_cls()
+// src: GUESS 0x009f9f70 (confidence: high)
+CEnumPins::~CEnumPins()
 {
     FUN_009f9f70_holder* pLeafHolder = m_0c;
     FUN_009f9f70_leaf* pLeaf = pLeafHolder->m_0c;
@@ -1121,9 +1122,9 @@ int __stdcall GetInterfaceForObject(int pUnk, int pIid, int* ppvOut)
     {
         return 0x80004003;
     }
-    if (Object_ProcessAndTransformResult_009f9980(pIid, (int*)&DAT_01093c2c) == 0)
+    if (crt_IsEqualGUID(pIid, (int*)&DAT_01093c2c) == 0)
     {
-        if (Object_ProcessAndTransformResult_009f9980(pIid, (int*)&DAT_01093f14) == 0)
+        if (crt_IsEqualGUID(pIid, (int*)&DAT_01093f14) == 0)
         {
             *ppvOut = 0;
             return 0x80004002;
@@ -1163,8 +1164,8 @@ class CallerHolder
 };
 
 // @fnv 0x009fa090
-// src: GUESS 0x009fa090 (confidence: low)
-int __stdcall Runtime_UpdateState_009fa090(CallerHolder* apHolder)
+// src: GUESS 0x009fa090 (confidence: high)
+int __stdcall CEnumPins_Refresh(CallerHolder* apHolder)
 {
     CallerHolder* esi = apHolder;
     esi->m_10 = esi->m_0c->v14();
@@ -1228,7 +1229,7 @@ int __stdcall InitFromInterface(int a)
 }
 
 // Vtable of the class this function belongs to; supplied by the game data.
-extern int DAT_01093c74[];
+extern int CEnumMediaTypes_vftable[]; // src: EXE 0x01093c74 (old: DAT_01093c74)
 
 struct VkCallback
 {
@@ -1256,7 +1257,7 @@ struct FUN_009fa100_cls
 // @fnv 0x009fa100
 void FUN_009fa100_cls::InitVTableAndInvokeCallback()
 {
-    m_pVTable = DAT_01093c74;
+    m_pVTable = CEnumMediaTypes_vftable;
 
     VkInner* inner = m_pInner;
     VkCallback* callback = inner->m_pCallback;
@@ -1266,15 +1267,15 @@ void FUN_009fa100_cls::InitVTableAndInvokeCallback()
 extern int DAT_01093c1c;
 
 // @fnv 0x009fa120
-// src: GUESS 0x009fa120 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fa120(int a, int b, int* apOut)
+// src: GUESS 0x009fa120 (confidence: medium)
+int __stdcall CEnumMediaTypes_QueryInterface(int a, int b, int* apOut)
 {
     if (apOut == 0)
     {
         return 0x80004003;
     }
 
-    if (Object_ProcessAndTransformResult_009f9980(b, &DAT_01093c1c) || Object_ProcessAndTransformResult_009f9980(b, &DAT_01093f14))
+    if (crt_IsEqualGUID(b, &DAT_01093c1c) || crt_IsEqualGUID(b, &DAT_01093f14))
     {
         return GetObjectPointer(a, (int)apOut);
     }
@@ -1283,7 +1284,7 @@ int __stdcall Object_ProcessAndReturnValue_009fa120(int a, int b, int* apOut)
     return 0x80004002;
 }
 
-int __cdecl FormHeapFreeAndLog_00401030(int);
+int __cdecl OperatorDelete(int);
 
 class SubA4
 {
@@ -1316,7 +1317,7 @@ class FUN_009fa1f0_cls
 // @fnv 0x009fa1f0
 FUN_009fa1f0_cls::~FUN_009fa1f0_cls()
 {
-    FormHeapFreeAndLog_00401030(m_14);
+    OperatorDelete(m_14);
 }
 
 struct S_009fa2f0_table
@@ -1386,8 +1387,8 @@ struct FUN_009fa380_cls
 };
 
 // @fnv 0x009fa380
-// src: GUESS 0x009fa380 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fa380(FUN_009fa380_cls* apObj)
+// src: GUESS 0x009fa380 (confidence: high)
+int __stdcall CBasePin_DisconnectInternal(FUN_009fa380_cls* apObj)
 {
     int result;
     if (apObj->m_pChildObject != 0)
@@ -1422,8 +1423,8 @@ class FUN_009fa4a0_cls
 
 // Returns E_POINTER for a null value, otherwise calls the virtual v08 on the object at p-0xc and maps a negative result to 1.
 // @fnv 0x009fa4a0
-// src: GUESS 0x009fa4a0 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fa4a0(FUN_009fa4a0_cls* apObject, void* value)
+// src: GUESS 0x009fa4a0 (confidence: high)
+int __stdcall CBasePin_QueryAccept(FUN_009fa4a0_cls* apObject, void* value)
 {
     if (value == 0)
     {
@@ -1520,8 +1521,8 @@ copyOne:
 }
 
 // @fnv 0x009fa760
-// src: GUESS 0x009fa760 (confidence: low)
-int __stdcall Object_ComputeValue_009fa760(void* pObject, int* pStart, int* pEnd)
+// src: GUESS 0x009fa760 (confidence: high)
+int __stdcall CMediaSample_GetMediaTime(void* pObject, int* pStart, int* pEnd)
 {
     if (!(((unsigned char*)pObject)[4] & 0x20))
         return 0x80040251;
@@ -1569,14 +1570,14 @@ int __stdcall Object_GetField10_009fa8a0(FUN_009fa8a0_cls* a1)
 }
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_01093d28;
+extern "C++" int CMemAllocator_vftable; // src: EXE 0x01093d28 (old: DAT_01093d28)
 #else
-extern "C" int DAT_01093d28;
+extern "C" int CMemAllocator_vftable; // src: EXE 0x01093d28 (old: DAT_01093d28)
 #endif
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_01093cf8;
+extern "C++" int CMemAllocator_vftable_c; // src: EXE 0x01093cf8 (old: DAT_01093cf8)
 #else
-extern "C" int DAT_01093cf8;
+extern "C" int CMemAllocator_vftable_c; // src: EXE 0x01093cf8 (old: DAT_01093cf8)
 #endif
 struct EntryObject
 {
@@ -1584,18 +1585,18 @@ struct EntryObject
     int unk04;
     int unk08;
     void* volatile secondaryVtable;
-    void Object_UpdateState_009faf50(void* subobject);
-    void ReleaseStorage_009fb170();
+    void CBaseAllocator_Decommit(void* subobject);
+    void CMemAllocator_ReallyFree();
     void FUN_009fabb0();
-    void ProcessState_009fb1c0();
+    void CMemAllocator_Destructor();
 };
 struct CleanupGuard
 {
     EntryObject* const owner;
     CleanupGuard(EntryObject* obj) : owner(obj)
     {
-        obj->vtable = &DAT_01093d28;
-        obj->secondaryVtable = &DAT_01093cf8;
+        obj->vtable = &CMemAllocator_vftable;
+        obj->secondaryVtable = &CMemAllocator_vftable_c;
     }
     ~CleanupGuard()
     {
@@ -1603,12 +1604,12 @@ struct CleanupGuard
     }
 };
 // @fnv 0x009fb1c0
-// src: GUESS 0x009fb1c0 (confidence: low)
-void EntryObject::ProcessState_009fb1c0()
+// src: GUESS 0x009fb1c0 (confidence: high)
+void EntryObject::CMemAllocator_Destructor()
 {
     CleanupGuard cleanup(this);
-    Object_UpdateState_009faf50((void*)&secondaryVtable);
-    ReleaseStorage_009fb170();
+    CBaseAllocator_Decommit((void*)&secondaryVtable);
+    CMemAllocator_ReallyFree();
 }
 
 struct C9FB250GUID;
@@ -1630,7 +1631,7 @@ class C9FB250BaseObject
     const char* m_pName;
 };
 
-class FUN_009fb250 : public C9FB250BaseObject, public C9FB250Unknown
+class CMemoryHelper : public C9FB250BaseObject, public C9FB250Unknown // src: XBOX_RETAIL_PDB 0x82d15a68 (old: FUN_009fb250)
 {
   public:
     virtual long __stdcall QueryInterface(const C9FB250GUID& riid, void** ppv);
@@ -1641,7 +1642,7 @@ class FUN_009fb250 : public C9FB250BaseObject, public C9FB250Unknown
 // DECLARE_IUNKNOWN
 // @fnv 0x009fb250
 // pdb: CMemoryHelper::AddRef | leapfxlib.obj | retail, upstream name already matches, high
-unsigned long __stdcall FUN_009fb250::AddRef()
+unsigned long __stdcall CMemoryHelper::AddRef()
 {
     return m_pUnknown->AddRef();
 }
@@ -2116,8 +2117,8 @@ struct Device
     Worker* m_a4;
 };
 // @fnv 0x009fdaf0
-// src: GUESS 0x009fdaf0 (confidence: low)
-int __stdcall Runtime_UpdateState_009fdaf0(Device* device, int resource, BlkInterfaceView** output, int flags)
+// src: GUESS 0x009fdaf0 (confidence: high)
+int __stdcall CAsyncOutputPin_WaitForNext(Device* device, int resource, BlkInterfaceView** output, int flags)
 {
     if (output == 0)
         return 0x80004003;
@@ -2131,15 +2132,15 @@ int __stdcall Runtime_UpdateState_009fdaf0(Device* device, int resource, BlkInte
 
 struct FUN_009fe100_class
 {
-    void __thiscall ProcessAndReturnValue_009fe100(int a, int b, int c, int d);
+    void __thiscall CAsyncIo_SyncRead(int a, int b, int c, int d);
 };
 
 // Forwards the four integer arguments to the FUN_009fe100 method of the object stored at owner->m_a4.
 // @fnv 0x009fdb60
-// src: GUESS 0x009fdb60 (confidence: low)
-void __stdcall Object_ForwardCall_009fdb60(FUN_009fdd70_class* owner, int aiArg1, int aiArg2, int aiArg3, int aiArg4)
+// src: GUESS 0x009fdb60 (confidence: high)
+void __stdcall CAsyncOutputPin_SyncRead(FUN_009fdd70_class* owner, int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
-    ((FUN_009fe100_class*)owner->m_a4)->ProcessAndReturnValue_009fe100(aiArg1, aiArg2, aiArg3, aiArg4);
+    ((FUN_009fe100_class*)owner->m_a4)->CAsyncIo_SyncRead(aiArg1, aiArg2, aiArg3, aiArg4);
 }
 
 struct FUN_009fe090_class
@@ -2387,12 +2388,12 @@ struct FUN_009fded0_cls
     int m_1c;
     int m_20;
     int m_24;
-    int __thiscall UpdateState_009fded0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    int __thiscall CAsyncRequest_Request(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 };
 
 // @fnv 0x009fded0
-// src: GUESS 0x009fded0 (confidence: low)
-int __thiscall FUN_009fded0_cls::UpdateState_009fded0(int aiField00, int aiField04, int aiField08, int aiField0c, int aiField14,
+// src: GUESS 0x009fded0 (confidence: high)
+int __thiscall FUN_009fded0_cls::CAsyncRequest_Request(int aiField00, int aiField04, int aiField08, int aiField0c, int aiField14,
                                               int aiField10, int aiField18, int aiField1c, int aiField20)
 {
     m_00 = aiField00;
@@ -2565,14 +2566,14 @@ struct FUN_009fe3f0_class
     int m_68;
     int m_6c;
 
-    int __thiscall EvaluateValue_009fe3f0(int);
+    int __thiscall CAsyncIo_PutDoneItem(int);
 };
 
 extern void(__stdcall* DAT_00fdf0d0)(void*);
 
 // @fnv 0x009fe3f0
-// src: GUESS 0x009fe3f0 (confidence: low)
-int __thiscall FUN_009fe3f0_class::EvaluateValue_009fe3f0(int value)
+// src: GUESS 0x009fe3f0 (confidence: high)
+int __thiscall FUN_009fe3f0_class::CAsyncIo_PutDoneItem(int value)
 {
     if (m_50.AddNode(value))
     {
@@ -2627,17 +2628,17 @@ namespace fnv_009f9cd0 {
 extern void*(__stdcall* DAT_00fdf460)(unsigned long);
 extern void(__stdcall* DAT_00fdf45c)(void*);
 
-int __stdcall Runtime_CopyMemory_009f9bb0(void* obj, int a);
+int __stdcall CopyMediaType_2(void* obj, int a);
 
 // @fnv 0x009f9cd0
-// src: GUESS 0x009f9cd0 (confidence: low)
-int __stdcall Runtime_UpdateState_009f9cd0(int a)
+// src: GUESS 0x009f9cd0 (confidence: high)
+int __stdcall CreateMediaType(int a)
 {
     void* obj = DAT_00fdf460(0x48);
     if (obj == 0)
         return 0;
 
-    if (Runtime_CopyMemory_009f9bb0(obj, a) < 0)
+    if (CopyMediaType_2(obj, a) < 0)
     {
         DAT_00fdf45c(obj);
         return 0;
@@ -2819,11 +2820,11 @@ struct BlkVector4fView
 };
 
 extern int DAT_01093f04;
-int __stdcall Object_ProcessAndTransformResult_009f9980(int, int);
+int __stdcall crt_IsEqualGUID(int, int);
 
 static inline int operator==(const BlkVector4fView& a, const BlkVector4fView& b)
 {
-    return Object_ProcessAndTransformResult_009f9980((int)&a, (int)&b);
+    return crt_IsEqualGUID((int)&a, (int)&b);
 }
 
 static inline int operator!=(const BlkVector4fView& a, const BlkVector4fView& b)
@@ -2882,18 +2883,18 @@ int MediaType::MatchesPartialMediaType(const MediaType* ppartial) const
     return 1;
 }
 
-class S009f9d50_Value
+class SpectatorPackage_View5 // src: XBOX_DEBUG_PDB 0x82de03b8 (old: S009f9d50_Value)
 {
   public:
-    S009f9d50_Value& FUN_009f9c80(const S009f9d50_Value& kOther);  // operator=
-    S009f9d50_Value& ForwardCall_009f9d50(const S009f9d50_Value& kOther);
+    SpectatorPackage_View5& IsComplete(const SpectatorPackage_View5& kOther);  // operator=
+    SpectatorPackage_View5& ForwardCall_009f9d50(const SpectatorPackage_View5& kOther);
 };
 
 // @fnv 0x009f9d50
 // src: GUESS 0x009f9d50 (confidence: low)
-S009f9d50_Value& S009f9d50_Value::ForwardCall_009f9d50(const S009f9d50_Value& kOther)
+SpectatorPackage_View5& SpectatorPackage_View5::ForwardCall_009f9d50(const SpectatorPackage_View5& kOther)
 {
-    return FUN_009f9c80(kOther);
+    return IsComplete(kOther);
 }
 
 void __stdcall CopyN(unsigned short* dst, const char* src, unsigned int count);
@@ -3058,8 +3059,8 @@ void __stdcall CopyN(void* dst, void* src, int size);
 
 // Returns an error if output is null; else sets output->unk00 (calling its vtable unk04), unk08 (via CopyN) and unk04 from the source fields.
 // @fnv 0x009fa400
-// src: GUESS 0x009fa400 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fa400(S_009fa400_source* source, S_009fa400_output* output)
+// src: GUESS 0x009fa400 (confidence: high)
+int __stdcall CBasePin_QueryPinInfo(S_009fa400_source* source, S_009fa400_output* output)
 {
     if (output == 0)
         return 0x80004003;
@@ -3187,8 +3188,8 @@ struct S_009fa910_Foo
 int __stdcall Runtime_ProcessState_009f9cb0(int a);
 
 // @fnv 0x009fa910
-// src: GUESS 0x009fa910 (confidence: low)
-int __stdcall Runtime_UpdateState_009fa910(S_009fa910_Foo* obj, int value)
+// src: GUESS 0x009fa910 (confidence: high)
+int __stdcall CMediaSample_SetMediaType(S_009fa910_Foo* obj, int value)
 {
     if (obj->unk3c != 0)
     {
@@ -3202,7 +3203,7 @@ int __stdcall Runtime_UpdateState_009fa910(S_009fa910_Foo* obj, int value)
         return 0;
     }
 
-    obj->unk3c = Runtime_UpdateState_009f9cd0(value);
+    obj->unk3c = CreateMediaType(value);
     if (obj->unk3c == 0)
     {
         obj->unk04 &= 0xfffffff7;
@@ -3287,7 +3288,7 @@ long __stdcall CopySampleProperties(MediaSample* pSample, unsigned int cb, void*
 }
 
 struct MediaTypeSI;
-MediaTypeSI* __stdcall Runtime_UpdateState_009f9cd0(MediaTypeSI* a);
+MediaTypeSI* __stdcall CreateMediaType(MediaTypeSI* a);
 void __stdcall Runtime_ProcessState_009f9cb0(MediaTypeSI*);
 
 // AM_SAMPLE2_PROPERTIES
@@ -3372,7 +3373,7 @@ long __stdcall MediaSampleSI::SetSampleProperties(unsigned int cbProperties, con
             {
                 if (pProps->pMediaType == 0)
                     return 0x80004003L;
-                pMediaType = Runtime_UpdateState_009f9cd0(pProps->pMediaType);
+                pMediaType = CreateMediaType(pProps->pMediaType);
                 if (pMediaType == 0)
                     return 0x8007000eL;
             }
@@ -3552,7 +3553,7 @@ struct MediaEnumCount
     int unk00;
     ~MediaEnumCount()
     {
-        Object_UpdateFields_009fce80((int)this);
+        CBaseObject_Destructor((int)this);
     }
 };
 
@@ -3905,12 +3906,12 @@ struct EnumMediaTry
 void __stdcall Runtime_ProcessState_009f9cb0(MediaTypeTry* media);
 struct PinTry
 {
-    long ProcessAndReturnValue_009fbf00(void* receiver, MediaTypeTry* media);
-    long ProcessEntries_009fbfc0(void* receiver, MediaTypeTry* partial, EnumMediaTry* enumerator);
+    long CBasePin_AttemptConnection(void* receiver, MediaTypeTry* media);
+    long CBasePin_TryMediaTypes(void* receiver, MediaTypeTry* partial, EnumMediaTry* enumerator);
 };
 // @fnv 0x009fbfc0
-// src: GUESS 0x009fbfc0 (confidence: low)
-long PinTry::ProcessEntries_009fbfc0(void* receiver, MediaTypeTry* partial, EnumMediaTry* enumerator)
+// src: GUESS 0x009fbfc0 (confidence: high)
+long PinTry::CBasePin_TryMediaTypes(void* receiver, MediaTypeTry* partial, EnumMediaTry* enumerator)
 {
     long hr = enumerator->Reset();
     if (hr < 0)
@@ -3929,7 +3930,7 @@ long PinTry::ProcessEntries_009fbfc0(void* receiver, MediaTypeTry* partial, Enum
         }
         else
         {
-            hr = ProcessAndReturnValue_009fbf00(receiver, media);
+            hr = CBasePin_AttemptConnection(receiver, media);
             if (hr < 0 && failure >= 0 && hr != (long)0x80004005 && hr != (long)0x80070057 && hr != (long)0x8004022a)
                 failure = hr;
         }
@@ -3977,13 +3978,13 @@ class FUN_009fc0b0_cls
     int unk20;
     unsigned short unk24;
     unsigned char m_26;
-    int ProcessEntries_009fc0b0(void* arg1, void* arg2);
+    int CBasePin_AgreeMediaType(void* arg1, void* arg2);
 };
 
 // Returns Call9fbf00(arg1, arg2) if arg2's Call9f9a50() is 0; else tries twice (vtable slot 12 on arg1 or &m_0c, then Call9fbfc0), returning 0 or an HRESULT.
 // @fnv 0x009fc0b0
-// src: GUESS 0x009fc0b0 (confidence: low)
-int FUN_009fc0b0_cls::ProcessEntries_009fc0b0(void* arg1, void* arg2)
+// src: GUESS 0x009fc0b0 (confidence: high)
+int FUN_009fc0b0_cls::CBasePin_AgreeMediaType(void* arg1, void* arg2)
 {
     void* out = 0;
     int hr;
@@ -4224,8 +4225,8 @@ struct RecordView
 };
 
 // @fnv 0x009fc6d0
-// src: GUESS 0x009fc6d0 (confidence: low)
-int __stdcall Runtime_AllocateStorage_009fc6d0(ResultRec* record, FUN_009fc600** result)
+// src: GUESS 0x009fc6d0 (confidence: high)
+int __stdcall CEnumPins_Clone(ResultRec* record, FUN_009fc600** result)
 {
     if (!result)
         return (int)0x80004003;
@@ -4303,7 +4304,7 @@ struct FUN_009fc780 : RecBase
 // @fnv 0x009fc780
 FUN_009fc780::FUN_009fc780(RecOwner* owner, RecSource* src) : RecBase(owner)
 {
-    m_ppVirtualMethodTable = DAT_01093c74;
+    m_ppVirtualMethodTable = CEnumMediaTypes_vftable;
     m_04 = 0;
     m_10 = 1;
     owner->m_0c.AddRef();
@@ -4453,8 +4454,8 @@ class FUN_009fcab0_obj
 };
 
 // @fnv 0x009fcab0
-// src: GUESS 0x009fcab0 (confidence: low)
-int __stdcall Runtime_AllocateStorage_009fcab0(char* a, FUN_009fcab0_obj** out)
+// src: GUESS 0x009fcab0 (confidence: high)
+int __stdcall CBasePin_EnumMediaTypes(char* a, FUN_009fcab0_obj** out)
 {
     if (out == 0)
     {
@@ -4544,14 +4545,14 @@ struct S9fcc60_Sample
     int unk14;
     int unk18;
     S9fcc60_Sample* m_pNext;
-    __declspec(nothrow) S9fcc60_Sample* FUN_009fcb50(char* name, S9fcc60_Alloc* alloc, int* phr, unsigned char* buf,
+    __declspec(nothrow) S9fcc60_Sample* CMediaSample_Constructor(char* name, S9fcc60_Alloc* alloc, int* phr, unsigned char* buf,
                                                      int len);
 };
 
 struct S9fcc60_Base
 {
-    int ComputeValue_009fb020();
-    __declspec(nothrow) void ReleaseStorage_009fb170();
+    int CBaseAllocator_Alloc();
+    __declspec(nothrow) void CMemAllocator_ReallyFree();
 };
 
 __declspec(nothrow) void* __cdecl FormHeap_Allocate(unsigned int size);
@@ -4566,7 +4567,7 @@ int S9fcc60_Alloc::AllocateSampleBlocks()
 {
     S9fcc60_AutoLock lck(this);
 
-    int res = ((S9fcc60_Base*)this)->ComputeValue_009fb020();
+    int res = ((S9fcc60_Base*)this)->CBaseAllocator_Alloc();
     if (res < 0)
     {
         return res;
@@ -4577,7 +4578,7 @@ int S9fcc60_Alloc::AllocateSampleBlocks()
     }
     if (m_pBuffer)
     {
-        ((S9fcc60_Base*)this)->ReleaseStorage_009fb170();
+        ((S9fcc60_Base*)this)->CMemAllocator_ReallyFree();
     }
 
     int lAlignedSize = m_lSize + m_lPrefix;
@@ -4601,7 +4602,7 @@ int S9fcc60_Alloc::AllocateSampleBlocks()
     {
         int hr;
         S9fcc60_Sample* mem = (S9fcc60_Sample*)FormHeap_Allocate(0x48);
-        pSample = mem ? mem->FUN_009fcb50(0, this, &hr, pBlock + m_lPrefix, m_lSize) : 0;
+        pSample = mem ? mem->CMediaSample_Constructor(0, this, &hr, pBlock + m_lPrefix, m_lSize) : 0;
         if (pSample == 0)
         {
             return 0x8007000e;
@@ -4734,7 +4735,7 @@ struct FUN_009fd200_list
     int freeCount;
     FUN_009fd200_node* freeHead;
 };
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
+void __cdecl OperatorDelete(void* p);
 class FUN_009fd200_cls
 {
   public:
@@ -4775,7 +4776,7 @@ unsigned int FUN_009fd200_cls::RemoveNode(FUN_009fd200_node* node)
         }
         else
         {
-            FormHeapFreeAndLog_00401030(node);
+            OperatorDelete(node);
         }
         int* pCount = &list->count;
         *pCount -= 1;
@@ -5331,13 +5332,13 @@ class FUN_009fdf20_cls
     void* m_1c;
     int m_20;
     int m_24;
-    int ProcessAndReturnValue_009fdf20();
+    int CAsyncRequest_Complete();
 };
 
 // Calls m_04 methods unk05, unk01 and unk02, updates m_14 from the returned out value, and returns the status in m_24 (1 if m_14 changed).
 // @fnv 0x009fdf20
-// src: GUESS 0x009fdf20 (confidence: low)
-int FUN_009fdf20_cls::ProcessAndReturnValue_009fdf20()
+// src: GUESS 0x009fdf20 (confidence: high)
+int FUN_009fdf20_cls::CAsyncRequest_Complete()
 {
     int out;
     m_04->unk05();
@@ -5379,7 +5380,7 @@ void __cdecl Runtime_ForwardCall_009fdfd0()
     FUN_009fd320();
 }
 
-int __stdcall ProcessAndReturnValue_009fdf20(void);
+int __stdcall CAsyncRequest_Complete(void);
 
 struct Ctx : FUN_009fded0_cls
 {
@@ -5388,14 +5389,14 @@ struct Ctx : FUN_009fded0_cls
 class Fdfe0Cls : public S_9fe1a0_Class
 {
   public:
-    int __thiscall ProcessAndReturnValue_009fdfe0(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3, unsigned int* out,
+    int __thiscall CAsyncIo_SyncReadAligned(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3, unsigned int* out,
                                 unsigned int p5);
 };
 
 // Checks p0, p2, p3 against unk18 alignment, calls FUN_009fded0, stores ctx.m_14 to out, returns FUN_009fdf20 result.
 // @fnv 0x009fdfe0
-// src: GUESS 0x009fdfe0 (confidence: low)
-int __thiscall Fdfe0Cls::ProcessAndReturnValue_009fdfe0(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3,
+// src: GUESS 0x009fdfe0 (confidence: high)
+int __thiscall Fdfe0Cls::CAsyncIo_SyncReadAligned(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3,
                                       unsigned int* out, unsigned int p5)
 {
     if (out == 0)
@@ -5412,12 +5413,12 @@ int __thiscall Fdfe0Cls::ProcessAndReturnValue_009fdfe0(unsigned int p0, unsigne
             if ((p3 & (align - 1)) == 0)
             {
                 Ctx ctx;
-                int hr = ctx.UpdateState_009fded0((int)this, (int)unk18, (int)p0, (int)p1, (int)p2, 1, (int)p3, (int)p5, 0);
+                int hr = ctx.CAsyncRequest_Request((int)this, (int)unk18, (int)p0, (int)p1, (int)p2, 1, (int)p3, (int)p5, 0);
                 if (hr < 0)
                 {
                     return hr;
                 }
-                int r = ProcessAndReturnValue_009fdf20();
+                int r = CAsyncRequest_Complete();
                 *out = (unsigned int)ctx.m_14;
                 return r;
             }
@@ -5627,7 +5628,7 @@ long AsyncIoStandIn::StartThread()
 
 namespace fnv_009fe870 {
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* pkSection);
-void __cdecl FormHeapFreeAndLog_00401030(void* pvMemory);  // free
+void __cdecl OperatorDelete(void* pvMemory);  // free
 
 class OwnedLock
 {
@@ -5688,7 +5689,7 @@ FUN_009fe870::~FUN_009fe870()
     CloseStoredHandles();
     void* pvPos = m_kListB.m_pvHead;
     while (pvPos)
-        FormHeapFreeAndLog_00401030(m_kListB.PopAndGetValue(pvPos));
+        OperatorDelete(m_kListB.PopAndGetValue(pvPos));
     m_kListB.ClearList();
 }
 }  // namespace fnv_009fe870
@@ -5774,8 +5775,8 @@ struct S_009f9bb0_Rec
 };
 // Copies src into dst, allocates and copies the heap buffer when src->unk40 is set, and AddRefs the COM pointer in unk3c.
 // @fnv 0x009f9bb0
-// src: GUESS 0x009f9bb0 (confidence: low)
-int __stdcall Runtime_CopyMemory_009f9bb0(S_009f9bb0_Rec* dst, S_009f9bb0_Rec* src)
+// src: GUESS 0x009f9bb0 (confidence: high)
+int __stdcall CopyMediaType_2(S_009f9bb0_Rec* dst, S_009f9bb0_Rec* src)
 {
     *dst = *src;
     if (src->unk40)
@@ -5835,8 +5836,8 @@ struct S_009fa520_obj
 
 // Stores five values into the tail fields of S_009fa520_obj and returns 0.
 // @fnv 0x009fa520
-// src: GUESS 0x009fa520 (confidence: low)
-int __stdcall Object_ComputeValue_009fa520(S_009fa520_obj* obj, int a, int b, int c, int d, double e)
+// src: GUESS 0x009fa520 (confidence: high)
+int __stdcall CBasePin_NewSegment(S_009fa520_obj* obj, int a, int b, int c, int d, double e)
 {
     obj->unk74 = a;
     obj->unk78 = b;
@@ -5847,15 +5848,16 @@ int __stdcall Object_ComputeValue_009fa520(S_009fa520_obj* obj, int a, int b, in
 }
 
 // @fnv 0x009fcb50
-struct FUN_009fcb50
+// src: GUESS 0x009fcb50 (confidence: high)
+struct CMediaSample // src: EXE 0x01093c9c (old: FUN_009fcb50)
 {
     virtual void Update();
     int state04, state08, value0c, value10, value14, value18;
     int field1c, field20, field24, field28, field2c, field30, field34, field38;
     int state3c, state40, state44;
-    FUN_009fcb50(int unused1, int second, int FlushUsageData, int fourth, int fifth);
+    CMediaSample(int unused1, int second, int FlushUsageData, int fourth, int fifth);
 };
-FUN_009fcb50::FUN_009fcb50(int unused1, int second, int FlushUsageData, int fourth, int fifth) : state04(0), state08(0)
+CMediaSample::CMediaSample(int unused1, int second, int FlushUsageData, int fourth, int fifth) : state04(0), state08(0)
 {
     value0c = fourth;
     value10 = fifth;
@@ -6297,8 +6299,8 @@ FUN_009fddf0_cls::FUN_009fddf0_cls(int aBaseParam, int b, int c, int d)
 
 // Returns whether the first 16 bytes of b and a are identical using memcmp.
 // @fnv 0x009f9980
-// src: GUESS 0x009f9980 (confidence: low)
-int __stdcall Object_ProcessAndTransformResult_009f9980(const void* apFirst, const void* apSecond)
+// src: XBOX_DEBUG_PDB 0x82e2df08
+int __stdcall crt_IsEqualGUID(const void* apFirst, const void* apSecond)
 {
     return memcmp(apFirst, apSecond, 16) == 0;
 }
@@ -6966,7 +6968,7 @@ struct FltMediaFilter
     virtual long __stdcall GetClassID(void* pClsID) = 0;
     virtual long __stdcall Stop() = 0;
     virtual long __stdcall Pause() = 0;
-    virtual long __stdcall ProcessEntries_009fb860(__int64 tStart) = 0;
+    virtual long __stdcall CBaseFilter_Run(__int64 tStart) = 0;
 };
 
 struct FltMovieSetup
@@ -6997,12 +6999,12 @@ struct FltBaseFilter : FltUnknown, FltMediaFilter, FltMovieSetup
     long __stdcall GetClassID(void* pClsID);
     long __stdcall Stop();
     long __stdcall Pause();
-    long __stdcall ProcessEntries_009fb860(__int64 tStart);
+    long __stdcall CBaseFilter_Run(__int64 tStart);
 };
 
 // @fnv 0x009fb860
-// src: GUESS 0x009fb860 (confidence: low)
-long __stdcall FltBaseFilter::ProcessEntries_009fb860(__int64 tStart)
+// src: GUESS 0x009fb860 (confidence: high)
+long __stdcall FltBaseFilter::CBaseFilter_Run(__int64 tStart)
 {
     FltAutoLock cObjectLock(m_pLock);
 
@@ -7059,13 +7061,13 @@ class ConnectionPin
     int m_10;
     int m_14;
     void* m_18;
-    int ProcessAndReturnValue_009fbf00(void* a1, int a2);
+    int CBasePin_AttemptConnection(void* a1, int a2);
 };
 
 // Calls v10(a1) and v08(a2), stores a1 in m_18, calls methods on a1 plus v09 and v12; on failure calls v11, releases m_18 and returns the error.
 // @fnv 0x009fbf00
-// src: GUESS 0x009fbf00 (confidence: low)
-int ConnectionPin::ProcessAndReturnValue_009fbf00(void* a1, int a2)
+// src: GUESS 0x009fbf00 (confidence: high)
+int ConnectionPin::CBasePin_AttemptConnection(void* a1, int a2)
 {
     int hr = v10(a1);
     if (hr < 0)
@@ -7241,7 +7243,7 @@ struct SyncRequest
     int m_1c;
     int m_20;
     int m_24;
-    int UpdateState_009fded0(void* owner, AlignSource* src, __int64 position, unsigned int length, int aligned,
+    int CAsyncRequest_Request(void* owner, AlignSource* src, __int64 position, unsigned int length, int aligned,
                      unsigned char* buffer, void* context, unsigned int user);
 };
 
@@ -7254,26 +7256,26 @@ struct SyncReader
     int unk10;
     int unk14;
     AlignSource* m_18;
-    int ProcessAndReturnValue_009fdfe0(__int64 position, unsigned int length, unsigned char* buffer, unsigned int* out, unsigned int p6);
-    int ProcessAndReturnValue_009fe100(__int64 position, unsigned int length, unsigned char* buffer);
+    int CAsyncIo_SyncReadAligned(__int64 position, unsigned int length, unsigned char* buffer, unsigned int* out, unsigned int p6);
+    int CAsyncIo_SyncRead(__int64 position, unsigned int length, unsigned char* buffer);
 };
 
 // @fnv 0x009fe100
-// src: GUESS 0x009fe100 (confidence: low)
-int SyncReader::ProcessAndReturnValue_009fe100(__int64 position, unsigned int length, unsigned char* buffer)
+// src: GUESS 0x009fe100 (confidence: high)
+int SyncReader::CAsyncIo_SyncRead(__int64 position, unsigned int length, unsigned char* buffer)
 {
     if (((unsigned int)position & (m_18->GetAlignment() - 1)) == 0 && (length & (m_18->GetAlignment() - 1)) == 0 &&
         ((unsigned int)buffer & (m_18->GetAlignment() - 1)) == 0)
     {
         unsigned int actual;
-        return ProcessAndReturnValue_009fdfe0(position, length, buffer, &actual, 0);
+        return CAsyncIo_SyncReadAligned(position, length, buffer, &actual, 0);
     }
     else
     {
         SyncRequest ctx;
-        int hr = ctx.UpdateState_009fded0(this, m_18, position, length, 0, buffer, 0, 0);
+        int hr = ctx.CAsyncRequest_Request(this, m_18, position, length, 0, buffer, 0, 0);
         if (hr >= 0)
-            return ProcessAndReturnValue_009fdf20();
+            return CAsyncRequest_Complete();
         return hr;
     }
 }
@@ -7358,7 +7360,7 @@ int S_009fe370_Class::LockAndProcess()
 
 struct S_009fe420_Item
 {
-    void __thiscall ProcessAndReturnValue_009fdf20();
+    void __thiscall CAsyncRequest_Complete();
 };
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -7426,7 +7428,7 @@ struct S_009fe420_Cls
     void* unk78;
 
     S_009fe420_Item* __thiscall ProbeUnderLockAndResetEvent();
-    void __thiscall EvaluateValue_009fe3f0(S_009fe420_Item* item);
+    void __thiscall CAsyncIo_PutDoneItem(S_009fe420_Item* item);
     void __thiscall ProcessItems();
 };
 
@@ -7444,10 +7446,10 @@ void __thiscall S_009fe420_Cls::ProcessItems()
                 break;
             unk70 += 1;
         }
-        item->ProcessAndReturnValue_009fdf20();
+        item->CAsyncRequest_Complete();
         {
             S_009fe420_Lock lock(&unk1C);
-            EvaluateValue_009fe3f0(item);
+            CAsyncIo_PutDoneItem(item);
             if (--unk70 == 0 && unk74)
                 SetEvent(unk78);
         }
@@ -7566,19 +7568,19 @@ struct InterfaceOwner
 
 // Tests b against DAT_01093bbc then DAT_01093bac with FUN_009f9980, then calls FUN_009fcf10 or FUN_009fceb0 depending on the results and interfaceEnabled5c.
 // @fnv 0x009fac30
-// src: GUESS 0x009fac30 (confidence: low)
-void __stdcall Runtime_UpdateState_009fac30(int a, int b, int c)
+// src: GUESS 0x009fac30 (confidence: high)
+void __stdcall CBaseAllocator_NonDelegatingQueryInterface(int a, int b, int c)
 {
-    int result = Object_ProcessAndTransformResult_009f9980(b, &DAT_01093bbc);
+    int result = crt_IsEqualGUID(b, &DAT_01093bbc);
     InterfaceOwner* obj = (InterfaceOwner*)a;
 
     if (result == 0)
     {
-        result = Object_ProcessAndTransformResult_009f9980(b, &DAT_01093bac);
+        result = crt_IsEqualGUID(b, &DAT_01093bac);
 
         if (result == 0 || obj->interfaceEnabled5c == 0)
         {
-            Runtime_UpdateState_009fcf10((int)obj, b, c);
+            CUnknown_NonDelegatingQueryInterface((int)obj, b, c);
             return;
         }
     }
@@ -7845,8 +7847,8 @@ class S009faf50_CSGuard5
 };
 
 // @fnv 0x009faf50
-// src: GUESS 0x009faf50 (confidence: low)
-int __stdcall Object_UpdateState_009faf50(S009faf50_FUN_009faf50_rec* self)
+// src: GUESS 0x009faf50 (confidence: high)
+int __stdcall CBaseAllocator_Decommit(S009faf50_FUN_009faf50_rec* self)
 {
     int ok = 0;
     {
@@ -7902,8 +7904,8 @@ struct S_009fba40_A
 
 // Calls virtual v20 on the object at self-0x10 and returns 1 if it gives 0; otherwise creates a COM object, passes it to WriteRecordSet, releases it, returns 0.
 // @fnv 0x009fba40
-// src: GUESS 0x009fba40 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fba40(void* self)
+// src: GUESS 0x009fba40 (confidence: high)
+int __stdcall CBaseFilter_Register(void* self)
 {
     S_009fba40_A* a = (S_009fba40_A*)((char*)self - 0x10);
     int r = a->v20();
@@ -7922,8 +7924,8 @@ int __stdcall Object_ProcessAndReturnValue_009fba40(void* self)
 }
 
 // @fnv 0x009fbe40
-// src: GUESS 0x009fbe40 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fbe40(MediaEnumerator* self, int delta)
+// src: GUESS 0x009fbe40 (confidence: high)
+int __stdcall CEnumMediaTypes_Skip(MediaEnumerator* self, int delta)
 {
     if (delta == 0)
         return 0;
@@ -8088,8 +8090,8 @@ inline S9fcc60_Sample* RemoveAllocatorSample(S9fcc60_Alloc* allocator)
 }
 // Deletes all free samples from the allocator's free list and releases the underlying buffer via VirtualFree.
 // @fnv 0x009fb170
-// src: GUESS 0x009fb170 (confidence: low)
-void EntryObject::ReleaseStorage_009fb170()
+// src: GUESS 0x009fb170 (confidence: high)
+void EntryObject::CMemAllocator_ReallyFree()
 {
     S9fcc60_Alloc* self = reinterpret_cast<S9fcc60_Alloc*>(this);
     S9fcc60_Sample* node;
@@ -8107,8 +8109,8 @@ void EntryObject::ReleaseStorage_009fb170()
 }
 
 // @fnv 0x009fb650
-// src: GUESS 0x009fb650 (confidence: low)
-int __stdcall Object_UpdateState_009fb650(FltMediaFilter* self, void** pClock)
+// src: GUESS 0x009fb650 (confidence: high)
+int __stdcall CBaseFilter_GetSyncSource(FltMediaFilter* self, void** pClock)
 {
     if (pClock == 0)
     {
@@ -8130,8 +8132,8 @@ struct FUN_009fc600_30
     FUN_009fc600_30(SourceObj*, ResultRec*);
 };
 // @fnv 0x009fcdc0
-// src: GUESS 0x009fcdc0 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fcdc0(int a, FUN_009fc600** out)
+// src: GUESS 0x009fcdc0 (confidence: high)
+int __stdcall CBaseFilter_EnumPins(int a, FUN_009fc600** out)
 {
     if (!out)
         return 0x80004003;
@@ -8167,8 +8169,8 @@ int AsyncIoWait::ProcessItemsUntilStopEvent()
 }
 
 // @fnv 0x009fbab0
-// src: GUESS 0x009fbab0 (confidence: low)
-int __stdcall Object_UpdateState_009fbab0(void* self)
+// src: GUESS 0x009fbab0 (confidence: high)
+int __stdcall CBaseFilter_Unregister(void* self)
 {
     S_009fba40_A* a = (S_009fba40_A*)((char*)self - 0x10);
     int r = a->v20();
@@ -8208,8 +8210,8 @@ struct PinConnectionView_009fc390
 };
 
 // @fnv 0x009fc390
-// src: GUESS 0x009fc390 (confidence: low)
-int __stdcall Runtime_EvaluateValue_009fc390(PinConnectionView_009fc390* owner, S_009f9bb0_Rec* target)
+// src: GUESS 0x009fc390 (confidence: high)
+int __stdcall CBasePin_ConnectionMediaType(PinConnectionView_009fc390* owner, S_009f9bb0_Rec* target)
 {
     if (!target)
         return 0x80004003;
@@ -8217,7 +8219,7 @@ int __stdcall Runtime_EvaluateValue_009fc390(PinConnectionView_009fc390* owner, 
     PinCritSecLock guard(owner->lock);
     if (owner->connected != 0)
     {
-        Runtime_CopyMemory_009f9bb0(target, &owner->mediaType);
+        CopyMediaType_2(target, &owner->mediaType);
         return 0;
     }
 
@@ -8227,22 +8229,22 @@ int __stdcall Runtime_EvaluateValue_009fc390(PinConnectionView_009fc390* owner, 
 
 struct S009fd3c0_FUN_009fa1f0_class
 {
-    void FUN_009fa1f0();
+    void CBasePin_Destructor();
 };
 
-// Stores four data pointers at offsets 0, 8, 0x14 and 0x18, then calls FUN_009fa1f0 on the subobject at offset 8.
+// Stores four data pointers at offsets 0, 8, 0x14 and 0x18, then calls CBasePin_Destructor on the subobject at offset 8.
 // @fnv 0x009fd3c0
-// src: GUESS 0x009fd3c0 (confidence: low)
-__declspec(noinline) void FUN_009fddd0_class::ProcessAndReturnValue_009fd3c0()
+// src: GUESS 0x009fd3c0 (confidence: high)
+__declspec(noinline) void FUN_009fddd0_class::CAsyncOutputPin_Destructor()
 {
     char* base = reinterpret_cast<char*>(this);
 
-    *reinterpret_cast<int*>(base) = reinterpret_cast<int>(&DAT_01093e24);
-    *reinterpret_cast<int*>(base + 8) = reinterpret_cast<int>(&DAT_01093de8);
-    *reinterpret_cast<int*>(base + 0x14) = reinterpret_cast<int>(&DAT_01093d9c);
-    *reinterpret_cast<int*>(base + 0x18) = reinterpret_cast<int>(&DAT_01093d84);
+    *reinterpret_cast<int*>(base) = reinterpret_cast<int>(&CAsyncOutputPin_vftable);
+    *reinterpret_cast<int*>(base + 8) = reinterpret_cast<int>(&CAsyncOutputPin_vftable_8);
+    *reinterpret_cast<int*>(base + 0x14) = reinterpret_cast<int>(&CAsyncOutputPin_vftable_14);
+    *reinterpret_cast<int*>(base + 0x18) = reinterpret_cast<int>(&CAsyncOutputPin_vftable_18);
 
-    return reinterpret_cast<S009fd3c0_FUN_009fa1f0_class*>(base + 8)->FUN_009fa1f0();
+    return reinterpret_cast<S009fd3c0_FUN_009fa1f0_class*>(base + 8)->CBasePin_Destructor();
 }
 
 struct ReleaseWakeCall
@@ -8336,7 +8338,7 @@ extern void*(__stdcall* DAT_00fdf0b4)(void*, long, long, char const*);
 
 struct AllocatorInitView
 {
-    int* __thiscall ProcessAndReturnValue_009fcee0(int a, int b);
+    int* __thiscall CUnknown_Constructor(int a, int b);
 };
 
 struct AllocatorShell_9fcb90 : S9fcc60_Alloc
@@ -8351,7 +8353,7 @@ int __thiscall AllocatorShell_9fcb90::InitializeAllocatorState(int a, int b, int
 {
     S9fcc60_Alloc* fields = this;
 
-    reinterpret_cast<AllocatorInitView*>(this)->ProcessAndReturnValue_009fcee0(a, b);
+    reinterpret_cast<AllocatorInitView*>(this)->CUnknown_Constructor(a, b);
     DAT_00fdf054(&fields->m_CritSec);
 
     int value = e;
@@ -8544,13 +8546,13 @@ int AsyncPinMediaTypes::GetFirstMediaType(int position, MediaType* apMediaType)
 
 struct AsyncFlush : S_009fe420_Cls
 {
-    int ProcessAndReturnValue_009fe2a0();
+    int CAsyncIo_EndFlush();
 };
 
 // Locks unk1C, zeroes unk34, calls DAT_00fdf0d0 or DAT_00fdf1cc on unk6C depending on unk58, then unlocks and returns 0.
 // @fnv 0x009fe2a0
-// src: GUESS 0x009fe2a0 (confidence: low)
-int AsyncFlush::ProcessAndReturnValue_009fe2a0()
+// src: GUESS 0x009fe2a0 (confidence: high)
+int AsyncFlush::CAsyncIo_EndFlush()
 {
     unk1C.Lock();
     unk34 = 0;
@@ -8582,15 +8584,15 @@ static inline ::BasePinStub* PinOwnerFromInterface(::PinIface* pin)
 }
 
 // @fnv 0x009fc300
-// src: GUESS 0x009fc300 (confidence: low)
-int __stdcall Object_ProcessAndReturnValue_009fc300(::PinIface* self)
+// src: GUESS 0x009fc300 (confidence: high)
+int __stdcall CBasePin_Disconnect(::PinIface* self)
 {
     ::PinCritSecLock lock(PinOwnerFromInterface(self)->m_pLock);
     if (!PinOwnerFromInterface(self)->IsStopped())
     {
         return 0x80040224;
     }
-    int(__stdcall* const disconnect)(::FUN_009fa380_cls*) = &::Object_ProcessAndReturnValue_009fa380;
+    int(__stdcall* const disconnect)(::FUN_009fa380_cls*) = &::CBasePin_DisconnectInternal;
     return disconnect(reinterpret_cast< ::FUN_009fa380_cls*>(PinOwnerFromInterface(self)));
 }
 

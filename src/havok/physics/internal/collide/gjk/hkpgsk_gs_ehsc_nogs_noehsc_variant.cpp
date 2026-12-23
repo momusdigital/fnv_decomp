@@ -124,14 +124,14 @@ public:
 
     void SetComponents(float x, float y, float z);
     SimplexVectorCallLocal_00daa7e0 SubtractIntoVector(const SimplexVectorCallLocal_00daa7e0& vector);
-    SimplexVectorCallLocal_00daa7e0 FUN_00439e90(const SimplexVectorCallLocal_00daa7e0& vector);
+    SimplexVectorCallLocal_00daa7e0 NiPoint3_OperatorAdd(const SimplexVectorCallLocal_00daa7e0& vector);
     void ScaleComponents(float value);
-    void Unitize_004a0c10();
-    void normalize_005611c0();
+    void NiPoint3_Unitize_2();
+    void hkQuaternion_normalize_2();
     void setMul(const SimplexVectorCallLocal_00daa7e0* a, const SimplexVectorCallLocal_00daa7e0* b);
     void setMulInverse(const SimplexVectorCallLocal_00daa7e0* a, const SimplexVectorCallLocal_00daa7e0* b);
     void hkQuaternion_getAxis(SimplexVectorCallLocal_00daa7e0* vector);
-    void setTransformedPos_00c7f640(const Transform& transform, const SimplexVectorCallLocal_00daa7e0& point);
+    void hkVector4_setTransformedPos(const Transform& transform, const SimplexVectorCallLocal_00daa7e0& point);
     void hkQuaternion_setAxisAngle(const SimplexVectorCallLocal_00daa7e0* vector, float value);
     void FUN_00cb26e0(const hkRotation* rotation);
 

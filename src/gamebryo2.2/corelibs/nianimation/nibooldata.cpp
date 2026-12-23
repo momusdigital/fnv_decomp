@@ -59,25 +59,26 @@ void __fastcall GuaranteeBoolKeys(NiBoolData* data, void*, float m_fStartTime, f
     data->m_pkKeys = static_cast<BooleanKey*>(pkKeys);
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     void* pObject;
 };
 
-extern GlobalObjectO2_00a7b610 NiBoolData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4054 (old: g_011f4054)
+extern NiRTTI_View3 NiBoolData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4054 (old: g_011f4054)
 
 void __stdcall AppendCameraPathEntries(StrArr*);
-void* __cdecl _FUN_00a7d330(void*);
-char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
+void* __cdecl NiGetViewerString_2(void*);
+char* __cdecl NiGetViewerString_8(char const*, unsigned int);
 
 // @fnv 0x00a53ba0
+// src: XBOX_RETAIL_PDB 0x82baa768
 // pdb: NiBoolData::GetViewerStrings | NiBoolData.obj | retail, object-file run extension, low
 // pdb params: pStrings
-void __fastcall GetBoolViewerStrings(NiBoolData* data, void*, StrArr* apViewerStrings)
+void __fastcall NiBoolData_GetViewerStrings(NiBoolData* data, void*, StrArr* apViewerStrings)
 {
     AppendCameraPathEntries(apViewerStrings);
 
-    char* pString = static_cast<char*>(_FUN_00a7d330(NiBoolData_ms_RTTI.pObject));
+    char* pString = static_cast<char*>(NiGetViewerString_2(NiBoolData_ms_RTTI.pObject));
     unsigned int uiIndex = apViewerStrings->m_usSize;
     unsigned int uiCapacity = apViewerStrings->m_usMaxSize;
 
@@ -86,7 +87,7 @@ void __fastcall GetBoolViewerStrings(NiBoolData* data, void*, StrArr* apViewerSt
 
     apViewerStrings->SetAt(uiIndex, pString);
 
-    pString = NiGetViewerString_00a7d510("m_uiNumKeys", data->m_uiNumKeys);
+    pString = NiGetViewerString_8("m_uiNumKeys", data->m_uiNumKeys);
     uiIndex = apViewerStrings->m_usSize;
     uiCapacity = apViewerStrings->m_usMaxSize;
 
@@ -168,10 +169,11 @@ void __cdecl NiAnimationKey_CopySequence(unsigned int eContent, NiAnimationKey::
 
 // Clones this NiBoolData, processes its keys with the requested time range when present, and assigns the result to output.
 // @fnv 0x00a53910
+// src: XBOX_RETAIL_PDB 0x82baa438
 // pdb: NiBoolData::ReplaceAnim | NiBoolData.obj | retail, object-file run extension, low
 // pdb params: pkKeys, uiNumKeys, eType
 // pdb locals: pfnDeleteFunc
-void __fastcall CloneBoolDataForTimeRange(NiBoolData* data, void*, float startTime, float endTime, NiPointer<NiBoolData>& output)
+void __fastcall NiBoolData_GetSequenceData(NiBoolData* data, void*, float startTime, float endTime, NiPointer<NiBoolData>& output)
 {
     NiBoolData* original = 0;
     data->ResolveObjectPointer(reinterpret_cast<NiPointer<NiObject>&>(original));

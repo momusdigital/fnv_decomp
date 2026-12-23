@@ -2,8 +2,8 @@
 // src/fallout_shared/teswater_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-extern int DAT_0109cb9c;
-void __fastcall ReleaseStorage_00a5a390(void* p);
+extern int NiCamera_vftable; // src: EXE 0x0109cb9c (old: DAT_0109cb9c)
+void __fastcall NiAVObject_Destructor(void* p);
 
 struct FUN_00a6fae0_Class
 {
@@ -14,8 +14,8 @@ struct FUN_00a6fae0_Class
 // src: GUESS 0x00a6fae0 (confidence: low)
 void __thiscall FUN_00a6fae0_Class::UpdateFields_00a6fae0()
 {
-    *(int*)this = (int)&DAT_0109cb9c;
-    ReleaseStorage_00a5a390(this);
+    *(int*)this = (int)&NiCamera_vftable;
+    NiAVObject_Destructor(this);
 }
 
 // Lazily create the shader property for this geometry, picking the shader type by whether the geometry is skinned.
@@ -95,10 +95,10 @@ class B9F30Geometry
     B9F30SkinData* m_pkSkinData;
 };
 
-class B9F30Property
+class BSShaderProperty_RenderPass // src: XBOX_RETAIL_PDB 0x82237cf0 (old: B9F30Property)
 {
   public:
-    B9F30Property(B9F30Geometry* pkGeometry, int m_iPassId, ...);
+    BSShaderProperty_RenderPass(B9F30Geometry* pkGeometry, int m_iPassId, ...);
 
     static void* operator new(unsigned int uiSize)
     {
@@ -115,7 +115,7 @@ class B9F30Property
     int unk0C;
 };
 
-class B9F30Owner
+class WaterShaderProperty_View3 // src: XBOX_RETAIL_PDB 0x82248628 (old: B9F30Owner)
 {
   public:
     int unk000;
@@ -201,9 +201,9 @@ class B9F30Owner
     int unk140;
     int unk144;
     int unk148;
-    B9F30Property* m_pkProperty;
+    BSShaderProperty_RenderPass* m_pkProperty;
 
-    B9F30Property* WaterShaderProperty_GetWaterPass(B9F30Geometry* apGeometry);
+    BSShaderProperty_RenderPass* WaterShaderProperty_GetWaterPass(B9F30Geometry* apGeometry);
 };
 
 // @fnv 0x00b69f30
@@ -211,14 +211,14 @@ class B9F30Owner
 // pdb: WaterShaderProperty::GetWaterPass | WaterShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: apGeometry
 // pdb locals: bvertexcolors, pniagd, pbsagd
-B9F30Property* B9F30Owner::WaterShaderProperty_GetWaterPass(B9F30Geometry* apGeometry)
+BSShaderProperty_RenderPass* WaterShaderProperty_View3::WaterShaderProperty_GetWaterPass(B9F30Geometry* apGeometry)
 {
     if (!m_pkProperty)
     {
         if (apGeometry->m_pkSkinData->m_pkSkinInstance)
-            m_pkProperty = new B9F30Property(apGeometry, 0x289, true, 0, 0);
+            m_pkProperty = new BSShaderProperty_RenderPass(apGeometry, 0x289, true, 0, 0);
         else
-            m_pkProperty = new B9F30Property(apGeometry, 0x288, true, 0, 0);
+            m_pkProperty = new BSShaderProperty_RenderPass(apGeometry, 0x288, true, 0, 0);
     }
     return m_pkProperty;
 }

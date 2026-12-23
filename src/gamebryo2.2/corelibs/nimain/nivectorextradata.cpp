@@ -43,18 +43,19 @@ bool NiVectorExtraData::IsEqual_00a92020(NiObject* pObject)
     return false;
 }
 
-struct Holder00a92080
+struct NiVectorExtraData_View4 // src: XBOX_RETAIL_PDB 0x82c39bf0 (confidence: medium) (old: Holder00a92080)
 {
-    void* FUN_00a92080(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-void __cdecl DestroyFields_00a7b300();
+void __cdecl NiExtraData_Destructor();
 void __cdecl _delete(void*, unsigned int);
-extern int DAT_0109fb94;
+extern int NiVectorExtraData_vftable; // src: EXE 0x0109fb94 (old: DAT_0109fb94)
 // @fnv 0x00a92080
-void* Holder00a92080::FUN_00a92080(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82c39bf0 (confidence: medium)
+void* NiVectorExtraData_View4::ScalarDeletingDestructor(unsigned int flags)
 {
-    *(void**)this = (void*)&DAT_0109fb94;
-    DestroyFields_00a7b300();
+    *(void**)this = (void*)&NiVectorExtraData_vftable;
+    NiExtraData_Destructor();
     if (flags & 1)
         _delete(this, 0x1c);
     return this;
@@ -63,8 +64,8 @@ void* Holder00a92080::FUN_00a92080(unsigned int flags)
 struct CloningProcess
 {
 };
-extern int DAT_0109fb94;
-struct FUN_00a920b0_shell : NiVectorExtraData
+extern int NiVectorExtraData_vftable; // src: EXE 0x0109fb94 (old: DAT_0109fb94)
+struct NiVectorExtraData_View : NiVectorExtraData // src: XBOX_RETAIL_PDB 0x82c39c50 (old: FUN_00a920b0_shell)
 {
     NiObject* NiVectorExtraData_CreateClone(CloningProcess&);
 };
@@ -74,13 +75,13 @@ struct FUN_00a920b0_shell : NiVectorExtraData
 // pdb: NiVectorExtraData::CreateClone | NiVectorExtraData.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiObject* FUN_00a920b0_shell::NiVectorExtraData_CreateClone(CloningProcess& kCloning)
+NiObject* NiVectorExtraData_View::NiVectorExtraData_CreateClone(CloningProcess& kCloning)
 {
     NiVectorExtraData* pkObject = (NiVectorExtraData*)BSFadeNode::operator new(sizeof(NiVectorExtraData));
     if (pkObject)
     {
-        ((NiExtraData*)pkObject)->FUN_00a7b2e0();
-        *(void**)pkObject = (void*)&DAT_0109fb94;
+        ((NiExtraData*)pkObject)->NiExtraData_Constructor();
+        *(void**)pkObject = (void*)&NiVectorExtraData_vftable;
         pkObject->m_afVector[0] = pkObject->m_afVector[1] = pkObject->m_afVector[2] =
             pkObject->m_afVector[3] = 0.0f;
     }
@@ -99,20 +100,21 @@ NiObject* FUN_00a920b0_shell::NiVectorExtraData_CreateClone(CloningProcess& kClo
 // The shared NiExtraData header does not declare its StrArr viewer overload.
 extern void __fastcall GetExtraDataViewerStrings(NiExtraData* self, void*, StrArr* strings);
 
-char* __cdecl _FUN_00a7d330(char* pString);
+char* __cdecl NiGetViewerString_2(char* pString);
 void* __cdecl _NiMalloc(unsigned int uiSize);
 int __cdecl _NiSprintf(char* pBuffer, unsigned int uiSize, const char* pFormat, double EntryPointTwoValueFunctionData,
                        double fSecondFunctionValue, double fValue3, double fValue4);
 
 // @fnv 0x00a92290
+// src: XBOX_RETAIL_PDB 0x82c39f20
 // pdb: NiVectorExtraData::GetViewerStrings | NiVectorExtraData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 // pdb locals: pcVectorString
-void __fastcall AppendVectorViewerStrings(NiVectorExtraData* self, void* unused, StrArr* pStringArray)
+void __fastcall NiVectorExtraData_GetViewerStrings(NiVectorExtraData* self, void* unused, StrArr* pStringArray)
 {
     GetExtraDataViewerStrings(self, unused, pStringArray);
 
-    char* pcVectorString = _FUN_00a7d330(reinterpret_cast<char*>(NiVectorExtraData_ms_RTTI));
+    char* pcVectorString = NiGetViewerString_2(reinterpret_cast<char*>(NiVectorExtraData_ms_RTTI));
 
     unsigned int uiIndex = pStringArray->m_usSize;
     unsigned int ItemUpdateArray = pStringArray->m_usMaxSize;
@@ -310,7 +312,7 @@ static __forceinline void S_00a921f0_SaveFloat(S_00a921f0_Stream& s, const float
     s.m_pFile->Write(pf, sizeof(float), sizeof(float), 1);
 }
 
-class FUN_00a921f0_cls : public NiVectorExtraData
+class NiVectorExtraData_View3 : public NiVectorExtraData // src: XBOX_RETAIL_PDB 0x82c39e28 (old: FUN_00a921f0_cls)
 {
   public:
     void SaveToStream(S_00a921f0_Stream& kStream);
@@ -319,7 +321,7 @@ class FUN_00a921f0_cls : public NiVectorExtraData
 // @fnv 0x00a921f0
 // pdb: NiVectorExtraData::SaveBinary | NiVectorExtraData.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void FUN_00a921f0_cls::SaveToStream(S_00a921f0_Stream& kStream)
+void NiVectorExtraData_View3::SaveToStream(S_00a921f0_Stream& kStream)
 {
     NiExtraData::SaveBinary(reinterpret_cast<NiStream&>(kStream));
     S_00a921f0_SaveFloat(kStream, &m_afVector[0]);
@@ -343,13 +345,13 @@ struct S_00a92110_File
     }
 };
 
-struct FUN_00a59be0_tmp
+struct NiColor_View8 // src: XBOX_RETAIL_PDB 0x82c07598 (old: FUN_00a59be0_tmp)
 {
     float v[3];
-    void FUN_00a59be0(S_00a921f0_Stream* s);
+    void NiColor_LoadBinary(S_00a921f0_Stream* s);
 };
 
-class FUN_00a92110_cls : public NiVectorExtraData
+class NiVectorExtraData_View2 : public NiVectorExtraData // src: XBOX_RETAIL_PDB 0x82c39ce8 (old: FUN_00a92110_cls)
 {
   public:
     void NiVectorExtraData_LoadBinary(S_00a921f0_Stream* kStream);
@@ -360,13 +362,13 @@ class FUN_00a92110_cls : public NiVectorExtraData
 // pdb: NiVectorExtraData::LoadBinary | NiVectorExtraData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: kTmpVector3
-void FUN_00a92110_cls::NiVectorExtraData_LoadBinary(S_00a921f0_Stream* kStream)
+void NiVectorExtraData_View2::NiVectorExtraData_LoadBinary(S_00a921f0_Stream* kStream)
 {
     NiExtraData::LoadBinary(reinterpret_cast<NiStream&>(*kStream));
     if ((unsigned int)kStream->unk0d8 < 0x500000e)
     {
-        FUN_00a59be0_tmp tmp;
-        tmp.FUN_00a59be0(kStream);
+        NiColor_View8 tmp;
+        tmp.NiColor_LoadBinary(kStream);
         m_afVector[0] = tmp.v[0];
         m_afVector[1] = tmp.v[1];
         m_afVector[2] = tmp.v[2];

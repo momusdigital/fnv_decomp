@@ -29,7 +29,7 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     virtual void vf16();
 
-    void Shutdown_009cafc0();
+    void Shutdown();
     void UpdateWeaponFire();
     NiPoint3 GetPathingPoint();
     NiPoint3* GetPathingPoint(NiPoint3* out);
@@ -42,9 +42,9 @@ public:
     void CombatProcedureAttackGrenade_LoadGame(BGSLoadFormBuffer* buffer);
 
     Actor* CombatProcedure_GetAttacker();
-    Actor* GetTarget_00996e00();
+    Actor* CombatProcedure_GetTarget();
     void CombatProcedure_SetFailed(const char* message);
-    void ClearLookAtTarget_00996ea0();
+    void CombatProcedure_ClearLookAtTarget();
     void SetLookAtPoint(NiPoint3* point, int arg);
     void SetState();
     void* ActorGet();

@@ -79,7 +79,7 @@ bool FUN_005fdf60_shell::TESHair_CanBeMale()
 typedef char _sizecheck_TESRaceForm[sizeof(TESRaceForm) == 8 ? 1 : -1];
 #endif
 #line 78
-struct FUN_005fdfa0_shell : public TESHair
+struct TESHair_View5 : public TESHair // src: XBOX_RETAIL_PDB 0x82410700 (old: FUN_005fdfa0_shell)
 {
     bool IsHairValidForNPC(TESNPC*);
 };
@@ -88,7 +88,7 @@ struct FUN_005fdfa0_shell : public TESHair
 // pdb: TESHair::CanBeHairForNPC | TESHair.obj | retail, call graph (shared callers), medium
 // pdb params: apNPC
 // pdb locals: bretval
-bool FUN_005fdfa0_shell::IsHairValidForNPC(TESNPC* apNPC)
+bool TESHair_View5::IsHairValidForNPC(TESNPC* apNPC)
 {
     bool bretval = false;
     BGSQuestObjective* hair;
@@ -149,7 +149,7 @@ struct FUN_005e78f0_t
     void __thiscall TESForm_CopyAllComponents(TESForm* apCopy);
 };
 
-struct FUN_005fde80_shell
+struct TESHair_View4 // src: XBOX_RETAIL_PDB 0x824105d0 (old: FUN_005fde80_shell)
 {
     void __thiscall CopyFromHair(TESForm* apCopy);
 };
@@ -158,7 +158,7 @@ struct FUN_005fde80_shell
 // pdb: TESHair::Copy | TESHair.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void __thiscall FUN_005fde80_shell::CopyFromHair(TESForm* apCopy)
+void __thiscall TESHair_View4::CopyFromHair(TESForm* apCopy)
 {
     TESHair* pcopy = dynamic_cast<TESHair*>(apCopy);
     if (!pcopy)
@@ -169,44 +169,45 @@ void __thiscall FUN_005fde80_shell::CopyFromHair(TESForm* apCopy)
 
 struct S
 {
-    void FUN_005fdb90();
-    void* FUN_005fdb60(unsigned int);
+    void TESHair_Destructor();
+    void* TESHair_ScalarDeletingDestructor(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_005fdb90, then deallocates this when bit 0 of flags is set, and returns this.
+// Calls TESHair_Destructor, then deallocates this when bit 0 of flags is set, and returns this.
 // @fnv 0x005fdb60
+// src: XBOX_RETAIL_PDB 0x824108f8
 // pdb: TESHair::`scalar deleting destructor' | TESHair.obj | retail, vtable slot, high
-void* S::FUN_005fdb60(unsigned int flags)
+void* S::TESHair_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_005fdb90();
+    TESHair_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M();
 };
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void M();
 };
-struct S_00487010
+struct TESFullName_View8 // src: XBOX_RETAIL_PDB 0x822ce0f0 (old: S_00487010)
 {
-    void Save_00487010();
+    void TESFullName_Save();
 };
-struct FUN_0048e370_obj
+struct TESTexture_View6 // src: XBOX_DEBUG_PDB 0x825a5ce0 (old: FUN_0048e370_obj)
 {
     void TESTexture_Save(unsigned int);
 };
-struct FUN_004891d0_holder
+struct BSSendSceneGraphCommand_View // src: XBOX_DEBUG_PDB 0x8329ff50 (old: FUN_004891d0_holder)
 {
     void __thiscall WriteToBuffer(unsigned int a, unsigned int b);
 };
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
 
-struct FUN_005fdc50_shell
+struct TESHair_View3 // src: XBOX_RETAIL_PDB 0x82410398 (old: FUN_005fdc50_shell)
 {
     void TESHair_Save();
 };
@@ -214,14 +215,14 @@ struct FUN_005fdc50_shell
 // @fnv 0x005fdc50
 // src: XBOX_PDB 0x005fdc50
 // pdb: TESHair::Save | TESHair.obj | retail, upstream name already matches, high
-void FUN_005fdc50_shell::TESHair_Save()
+void TESHair_View3::TESHair_Save()
 {
-    reinterpret_cast<FUN_004855a0*>(this)->M();
-    reinterpret_cast<S_00487010*>(reinterpret_cast<char*>(this) + 0x18)->Save_00487010();
-    reinterpret_cast<FUN_004891d0_holder*>(reinterpret_cast<char*>(this) + 0x24)->WriteToBuffer(0x4c444f4d, 0x54444f4d);
-    reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x3c)->TESTexture_Save(0x4e4f4349);
+    reinterpret_cast<TESForm_View70*>(this)->M();
+    reinterpret_cast<TESFullName_View8*>(reinterpret_cast<char*>(this) + 0x18)->TESFullName_Save();
+    reinterpret_cast<BSSendSceneGraphCommand_View*>(reinterpret_cast<char*>(this) + 0x24)->WriteToBuffer(0x4c444f4d, 0x54444f4d);
+    reinterpret_cast<TESTexture_View6*>(reinterpret_cast<char*>(this) + 0x3c)->TESTexture_Save(0x4e4f4349);
     TESForm_AddChunk_3(0x41544144, reinterpret_cast<char*>(this)[0x48]);
-    reinterpret_cast<FUN_00485680*>(this)->M();
+    reinterpret_cast<TESForm_View71*>(this)->M();
 }
 
 struct HairComparisonEntry : public TESHair

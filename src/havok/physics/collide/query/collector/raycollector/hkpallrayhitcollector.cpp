@@ -6,7 +6,7 @@
 
 void __cdecl hkAlgorithm_quickSortRecursive_hknpCollisionResult_hkAlgorithm_less_hknpCollisionResult(void* owner, int a2, int a3, int a4);
 
-class FUN_00c855f0_cls
+class hkpAllRayHitCollector_View5 // src: XBOX_RETAIL_PDB 0x829565a0 (old: FUN_00c855f0_cls)
 {
   public:
     int unk00;
@@ -23,7 +23,7 @@ class FUN_00c855f0_cls
 // @fnv 0x00c855f0
 // src: COMMUNITY 0x00c855f0
 // pdb: hkpAllRayHitCollector::sortHits | hkpAllRayHitCollector.obj | retail, object-file run extension, high
-void FUN_00c855f0_cls::hknpAllHitsCollector_sortHits()
+void hkpAllRayHitCollector_View5::hknpAllHitsCollector_sortHits()
 {
     union
     {
@@ -100,7 +100,7 @@ struct EntryListNode
     unsigned int m_uCapFlags;
 };
 
-struct FUN_00c85520_cls
+struct hkpAllRayHitCollector_View4 // src: XBOX_RETAIL_PDB 0x82956490 (old: FUN_00c85520_cls)
 {
     int unk00;
     int unk04;
@@ -115,7 +115,7 @@ struct FUN_00c85520_cls
 // @fnv 0x00c85520
 // pdb: hkpAllRayHitCollector::addRayHit | hkpAllRayHitCollector.obj | retail, vtable slot, high
 // pdb params: cdBody, hitInfo
-void FUN_00c85520_cls::AddEntry(ChainOwner* cdBody, SourceEntry* hitInfo)
+void hkpAllRayHitCollector_View4::AddEntry(ChainOwner* cdBody, SourceEntry* hitInfo)
 {
     EntryListNode* pList = &m_kNode;
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();

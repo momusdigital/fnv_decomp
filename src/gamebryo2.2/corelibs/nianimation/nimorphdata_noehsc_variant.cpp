@@ -95,7 +95,7 @@ inline void* __cdecl operator new[](size_t size)
 }
 
 // The shared MorphTarget lacks LoadBinary; preserve its original thiscall entry point.
-void __fastcall LoadMorphTarget(NiMorphData::MorphTarget*, int, NiStream&, unsigned int);
+void __fastcall NiMorphData_MorphTarget_LoadBinary(NiMorphData::MorphTarget*, int, NiStream&, unsigned int);
 typedef void (__thiscall* LoadMorphTargetFn)(NiMorphData::MorphTarget*, NiStream&, unsigned int);
 inline void* NiMemObject::operator new[](size_t size)
 {
@@ -104,22 +104,23 @@ inline void* NiMemObject::operator new[](size_t size)
 
 typedef void*(__cdecl* KeyCreateFn)(NiStream& kStream, unsigned int uiNumKeys);
 typedef void(__cdecl* KeyFillFn)(void* pkKeys, unsigned int uiNumKeys, unsigned char ucSize);
-extern unsigned char DAT_011f3758[];
-extern KeyCreateFn DAT_011f3db0[];
-extern KeyFillFn DAT_011f3780[];
-int __cdecl FUN_00a305b0(char*, unsigned int, const char*, ...);
+extern unsigned char NiAnimationKey_ms_keysizes[]; // src: XBOX_RETAIL_PDB 0x83104d08 (old: DAT_011f3758)
+extern KeyCreateFn NiAnimationKey_ms_loaders[]; // src: XBOX_RETAIL_PDB 0x83105360 (confidence: medium) (old: DAT_011f3db0)
+extern KeyFillFn NiAnimationKey_ms_fillderived[]; // src: XBOX_RETAIL_PDB 0x83104d30 (old: DAT_011f3780)
+int __cdecl NiSprintf_2(char*, unsigned int, const char*, ...);
 struct MorphKeyHelpers
 {
-    static unsigned char GetKeySize(unsigned int type) { return DAT_011f3758[type]; }
-    static KeyCreateFn GetCreate(unsigned int type) { return DAT_011f3db0[type]; }
-    static KeyFillFn GetFill(unsigned int type) { return DAT_011f3780[type]; }
+    static unsigned char GetKeySize(unsigned int type) { return NiAnimationKey_ms_keysizes[type]; }
+    static KeyCreateFn GetCreate(unsigned int type) { return NiAnimationKey_ms_loaders[type]; }
+    static KeyFillFn GetFill(unsigned int type) { return NiAnimationKey_ms_fillderived[type]; }
 };
 
 // @fnv 0x00a41a40
+// src: XBOX_RETAIL_PDB 0x82ba7fb8
 // pdb: NiMorphData::LoadBinary | NiMorphData.obj | retail, string-set bridge, high
 // pdb params: stream
 // pdb locals: bRelativeTargets, uiI, uiNumKeys, aTargetVerts, acString, eType, pkMorphKeys, cf, ucSize, pkInterp, derived, uiJ
-void __fastcall LoadMorphData(NiMorphData* self, int, NiStream& kStream)
+void __fastcall NiMorphData_LoadBinary(NiMorphData* self, int, NiStream& kStream)
 {
     self->NiObject::LoadBinary(kStream);
     ReadBinaryValue(kStream, self->m_uiNumTargets);
@@ -144,7 +145,7 @@ void __fastcall LoadMorphData(NiMorphData* self, int, NiStream& kStream)
                 pkInterp->Collapse();
             }
             char acName[256];
-            FUN_00a305b0(acName, 256, "MT %d", i);
+            NiSprintf_2(acName, 256, "MT %d", i);
             SetMorphTargetName(&self->m_aMorphTargets[i], static_cast<const char*>(acName));
             NiPoint3* pkVerts = new NiPoint3[self->m_uiNumVertsPerTarget];
             for (unsigned int j = 0; j < self->m_uiNumVertsPerTarget; ++j)
@@ -153,7 +154,7 @@ void __fastcall LoadMorphData(NiMorphData* self, int, NiStream& kStream)
         }
         else
         {
-            ((LoadMorphTargetFn)LoadMorphTarget)(&self->m_aMorphTargets[i], kStream, self->m_uiNumVertsPerTarget);
+            ((LoadMorphTargetFn)NiMorphData_MorphTarget_LoadBinary)(&self->m_aMorphTargets[i], kStream, self->m_uiNumVertsPerTarget);
         }
     }
 }

@@ -9,7 +9,7 @@
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern char* EmptyFS;
 extern MemoryManager g_memoryManager;
-void Object_ProcessEntries_00a644a0(char** p);
+void NiTNewInterface_Deallocate_2(char** p);
 const char* __cdecl NiD3DGPUProgramCache_GetPlatformSpecificCodeID();
 extern "C" void* NiGPUProgramCache_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01270920 (old: g_01270920)
 void* __cdecl NiGPUProgramCache_GetRTTI();
@@ -27,11 +27,11 @@ struct Holder
     void ReleaseAll();
 };
 void __cdecl _delete(void*, unsigned int);
-struct S00e8ea20
+struct NiGPUProgramCache_View2 // src: XBOX_RETAIL_PDB 0x82c286a0 (old: S00e8ea20)
 {
     char _pad[0x44];
     char* _s;
-    void FUN_00ee9a60();
+    void NiGPUProgramCache_Destructor();
     void* ReleaseAndDestroy(unsigned int);
 };
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -99,7 +99,7 @@ class E8DF70Shader
     virtual unsigned int GetCodeSize();
     virtual const char* GetCode();
 };
-class E8DF70Writer
+class NiGPUProgramCache_View // src: XBOX_RETAIL_PDB 0x82c27c20 (old: E8DF70Writer)
 {
   public:
     void WriteName(E8DF70BinaryStream& kStream, const char* pcName);
@@ -130,7 +130,7 @@ struct S_00e8e1d0_Node
     unsigned key;
     S_00e8e1d0_Ptr val;
 };
-struct S_00e8e1d0_Map
+struct NiTFixedStringMapBase_View // src: XBOX_RETAIL_PDB 0x827c4c10 (old: S_00e8e1d0_Map)
 {
     virtual void vf0();
     virtual S_00e8e1d0_Node* Alloc() throw();
@@ -140,10 +140,10 @@ struct S_00e8e1d0_Map
     void AssignValueHolder(S_00e8e1d0_Node* n, const unsigned* k, S_00e8e1d0_Ptr v) throw();
     void NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_SetAt(const unsigned* kKey, S_00e8e1d0_Ptr val) throw();
 };
-extern int DAT_0101dce4;
-extern long DAT_011f4400;
+extern int NiRefObject_vftable; // src: EXE 0x0101dce4 (old: DAT_0101dce4)
+extern long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 void __cdecl ReleaseObjectArray(void* apData);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 struct FUN_00e8eb10_cls
 {
     int m_vptr;
@@ -177,15 +177,15 @@ struct W20Base
     __declspec(nothrow) void SetString(const NiFixedString&);
     __declspec(nothrow) void LoadCacheFile();
 };
-struct FUN_00e8e450 : W20Base
+struct NiD3DGPUProgramCache_View : W20Base // src: EXE 0x010f0094 (old: FUN_00e8e450)
 {
     int type;
     bool flag;
     NiFixedString suffix;
     virtual void foo();
-    __declspec(nothrow) FUN_00e8e450(int, const char*, int, const NiFixedString&, const char*, int, bool, int, bool);
+    __declspec(nothrow) NiD3DGPUProgramCache_View(int, const char*, int, const NiFixedString&, const char*, int, bool, int, bool);
 };
-__declspec(nothrow) void FUN_00a305b0(char*, unsigned int, const char*, ...);
+__declspec(nothrow) void NiSprintf_2(char*, unsigned int, const char*, ...);
 struct ShaderStream8e
 {
     virtual void v00();

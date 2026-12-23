@@ -37,8 +37,8 @@ public:
     TESQuest* GetQuest();
     TESTopic* GetAudioBackendData();
     TESTopic* Deallocate();
-    DialoguePolicy* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    bool FUN_0083c7b0();
-    bool NextResponse_0083c7e0();
-    void FUN_0083c850(int);
+    DialoguePolicy* TESForm_GetFormID();
+    bool DialogueItem_FirstResponse();
+    bool DialogueItem_NextResponse();
+    void DialogueItem_RunResult(int);
 };

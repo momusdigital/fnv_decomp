@@ -29,9 +29,9 @@ public:
     void CopyModelListToBuffer(CHUNK_ID modelChunkID, CHUNK_ID dataChunkID);
     void LoadStringChunk(TESModelList* apModelList, TESFile* file);
     bool ContainsFile(const char* filename);
-    void AddModel_00489fa0(const char* apFilename);
+    void TESModelList_AddNIFFile(const char* apFilename);
     void FUN_00489a60();
-    BSSimpleList<const char*>* FUN_00717e50();
+    BSSimpleList<const char*>* FOHUDEffectManager_GetPacker();
 
     BSSimpleList<const char*> nifFilenames; // src: XBOX_RETAIL_PDB +0x4 (old: m_kModelPaths)
     unsigned char TextureListArray[8]; // src: XBOX_RETAIL_PDB +0xc (old: m_kModelData)

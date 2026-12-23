@@ -38,11 +38,11 @@ struct BEB3890Body
 
 static const float NI_INFINITY = 3.402823466e+38f;
 
-class BEB3890Base
+class NiIntersector // src: XBOX_RETAIL_PDB 0x82bd9630 (old: BEB3890Base)
 {
   public:
-    BEB3890Base(float fA, float fB, float fC, int iD);
-    virtual ~BEB3890Base();
+    NiIntersector(float fA, float fB, float fC, int iD);
+    virtual ~NiIntersector();
 
     int unk04;
     int unk08;
@@ -60,7 +60,7 @@ class BEB3890Base
 };
 
 // pdb: class NiBoxCapsuleIntersector, size 0x50, bases: NiIntersector, 4 members
-class NiBoxCapsuleIntersector : public BEB3890Base // src: EXE 0x010f1af4 (vtable; old: FUN_00eb3890_cls)
+class NiBoxCapsuleIntersector : public NiIntersector // src: EXE 0x010f1af4 (vtable; old: FUN_00eb3890_cls)
 {
   public:
     NiBoxCapsuleIntersector(BEB3890Body* kBox, BEB3890Body* kCapsule, float fMaxTime, float fDerivativeTimeStep, float fPseudodistanceThreshold, int iMaxIterations);
@@ -79,7 +79,7 @@ class NiBoxCapsuleIntersector : public BEB3890Base // src: EXE 0x010f1af4 (vtabl
 // pdb params: kBox, kCapsule, fMaxTime, fDerivativeTimeStep, fPseudodistanceThreshold, iMaxIterations
 // pdb locals: i
 NiBoxCapsuleIntersector::NiBoxCapsuleIntersector(BEB3890Body* kBox, BEB3890Body* kCapsule, float fMaxTime, float fDerivativeTimeStep, float fPseudodistanceThreshold, int iMaxIterations)
-    : BEB3890Base(fMaxTime, fDerivativeTimeStep, fPseudodistanceThreshold, iMaxIterations), m_kBox(kBox), m_kCapsule(kCapsule)
+    : NiIntersector(fMaxTime, fDerivativeTimeStep, fPseudodistanceThreshold, iMaxIterations), m_kBox(kBox), m_kCapsule(kCapsule)
 {
     m_fInvRadiusSqr = 1.0f / (kCapsule->m_fBoundRadius * kCapsule->m_fBoundRadius);
     m_afParameter = NI_INFINITY;

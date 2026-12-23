@@ -101,7 +101,7 @@ public:
     virtual bool HandleControllerInput(int, Tile*);
 
     int GetMenuID_007e68a0();
-    void DoIdle_007e73c0();
+    void TraitMenu_DoIdle();
     bool HasAllNineTiles();
     void SetTileById(int, Tile*);
     void PopulatePerkList();

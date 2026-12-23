@@ -90,7 +90,7 @@ inline void* operator new(unsigned int, FnPlacement* p)
 extern "C" void __cdecl hkArrayUtil__reserve(hkMemoryAllocator*, void*, int, int);
 extern "C" void __cdecl ResizeAudioStream(hkMemoryAllocator*, void*, int);
 extern "C" void* __cdecl hkString_memSet(void*, int, unsigned int);
-extern "C" int DAT_010e0654;
+extern "C" int hkpPoweredChainMapper_vftable; // src: EXE 0x010e0654 (old: DAT_010e0654)
 
 template <class T> struct FnArray
 {
@@ -216,7 +216,7 @@ struct FnObject
     int reserved04;
     int reserved08;
     FnConstraint* constraint;
-    void __thiscall FUN_00c905b0() throw();
+    void __thiscall hkReferencedObject_removeReference() throw();
 };
 // Keep allocation and layout-only array initialization local to this unit.
 __forceinline hkpPoweredChainMapper* allocatePoweredChainMapper()
@@ -228,7 +228,7 @@ __forceinline hkpPoweredChainMapper* allocatePoweredChainMapper()
 }
 __forceinline void initializePoweredChainMapper(hkpPoweredChainMapper* p)
 {
-    *(void**)p = &DAT_010e0654;
+    *(void**)p = &hkpPoweredChainMapper_vftable;
     p->m_referenceCount = 1;
     ((FnArray<hkpPoweredChainMapperLinkInfo>&)p->m_links).initialize();
     ((FnArray<hkpPoweredChainMapperTarget>&)p->m_targets).initialize();
@@ -242,7 +242,7 @@ struct FnDiagnostic
     int stream;
     int cursor;
     int capacity;
-    void __thiscall FUN_00cb1600(char*, int) throw();
+    void __thiscall hkErrStream_Constructor(char*, int) throw();
     void __thiscall ProcessAndReturnValue_00cc01c0(const char*) throw();
     void __thiscall FUN_00cc00e0() throw();
 };
@@ -253,14 +253,14 @@ struct FnLogger
     virtual void reserved08();
     virtual void report(int, unsigned int, char*, const char*, int) throw();
 };
-extern "C" FnLogger* DAT_01268360;
+extern "C" FnLogger* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 inline void reportError(const char* message, unsigned int id, int line)
 {
     unsigned int buffer[128];
     FnDiagnostic diagnostic;
-    diagnostic.FUN_00cb1600((char*)buffer, 512);
+    diagnostic.hkErrStream_Constructor((char*)buffer, 512);
     diagnostic.ProcessAndReturnValue_00cc01c0(message);
-    DAT_01268360->report(1, id, (char*)buffer, ".\\Constraint\\Chain\\hkpPoweredChainMapper.cpp", line);
+    hkSingleton_s_instance_2->report(1, id, (char*)buffer, ".\\Constraint\\Chain\\hkpPoweredChainMapper.cpp", line);
     diagnostic.FUN_00cc00e0();
 }
 __forceinline int buildOffsets(hkpPoweredChainMapper* mapper, FnArray<int>& linkCounts)
@@ -333,7 +333,7 @@ hkpPoweredChainMapper* __cdecl hkpPoweredChainMapper_buildChainMapper(FnFlags co
             if (index > table.capacity)
             {
                 reportError("Internal error.", 0xabba99dd, 93);
-                obj->FUN_00c905b0();
+                obj->hkReferencedObject_removeReference();
                 mapper->removeReference();
                 return 0;
             }
@@ -345,7 +345,7 @@ hkpPoweredChainMapper* __cdecl hkpPoweredChainMapper_buildChainMapper(FnFlags co
             if (obj->constraint->getType() != 0x66)
             {
                 reportError("Internal error; invalid chain type.", 0xabba9d6d, 108);
-                obj->FUN_00c905b0();
+                obj->hkReferencedObject_removeReference();
                 mapper->removeReference();
                 return 0;
             }

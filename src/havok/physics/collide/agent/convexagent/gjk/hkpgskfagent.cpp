@@ -16,16 +16,16 @@ inline void* __cdecl operator new(std::size_t, GskAgentStorage storage) { return
 inline hkpCollisionDispatcher::CollisionAgentFunctionTable::CollisionAgentFunctionTable() {}
 
 void __cdecl TestGsk();
-void __cdecl FUN_00dac450();
-void __cdecl Object_ProcessEntries_00daf8e0();
+void __cdecl hkpGskBaseAgent_staticGetClosestPoints();
+void __cdecl hkpIterativeLinearCastAgent_staticLinearCast();
 
 // @fnv 0x00dacc70
 __declspec(noinline) void __cdecl hkpGskfAgent::InitAgentFunc(hkpCollisionDispatcher::CollisionAgentFunctionTable& f)
 {
     f.m_pCreateFunc = m_pVirtualFunction0;
     f.m_pQueryPenetrationsFunc = (hkpCollisionDispatcher::GetPenetrationsFunc)TestGsk;
-    f.m_pGetPenetrationsFunc = (hkpCollisionDispatcher::GetClosestPointsFunc)FUN_00dac450;
-    f.m_pLinearCastFunc = (hkpCollisionDispatcher::LinearCastFunc)Object_ProcessEntries_00daf8e0;
+    f.m_pGetPenetrationsFunc = (hkpCollisionDispatcher::GetClosestPointsFunc)hkpGskBaseAgent_staticGetClosestPoints;
+    f.m_pLinearCastFunc = (hkpCollisionDispatcher::LinearCastFunc)hkpIterativeLinearCastAgent_staticLinearCast;
     f.m_bIsFlipped = false;
     f.m_bIsPredictive = false;
 }

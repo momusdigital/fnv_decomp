@@ -30,8 +30,8 @@ public:
 
     void Unused();
     TESPatrolPackageData* __thiscall TESPatrolPackageData_TESPatrolPackageData(PatrolParams aParams);
-    void Copy_0067c4b0(TESPackageData* apCopy);
-    bool Compare_0067c500(TESPackageData* apCompare);
-    void Save_0067c570();
+    void TESPatrolPackageData_Copy(TESPackageData* apCopy);
+    bool TESPatrolPackageData_Compare(TESPackageData* apCompare);
+    void TESPatrolPackageData_Save();
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };

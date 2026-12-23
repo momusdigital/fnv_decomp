@@ -1,5 +1,5 @@
-extern "C" void* const DAT_010bfa54[];
-extern "C" void* const DAT_010bf0bc[];
+extern "C" void* const NiPSysEmitterInitialRadiusCtlr_vftable[]; // src: EXE 0x010bfa54 (old: DAT_010bfa54)
+extern "C" void* const NiPSysGrowFadeModifier_vftable[]; // src: EXE 0x010bf0bc (old: DAT_010bf0bc)
 
 // staging/blk_00c20000_o2.cpp: NiPSysParticle, NiPSysBoxEmitter, Host, NiPSysBoxEmitterWrapper and more (45 functions)
 
@@ -12,7 +12,7 @@ extern "C" void* const DAT_010bf0bc[];
 #include "../../include/NiPSysModifier.h"
 #include "../../include/NiPSysPositionModifier.h"
 
-extern int DAT_010be35c;
+extern int BSStripParticleSystem_vftable; // src: EXE 0x010be35c (old: DAT_010be35c)
 
 // @fnv 0x00c25820
 // src: EXE 0x00c25820
@@ -23,15 +23,15 @@ BSFadeNode* __cdecl BSStripParticleSystem_CreateObject()
     BSFadeNode* node = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x110));
     if (node)
     {
-        node->NiParticleSystem_00c1b5c0();
-        *reinterpret_cast<void**>(node) = reinterpret_cast<void*>(&DAT_010be35c);
+        node->NiParticleSystem_Constructor();
+        *reinterpret_cast<void**>(node) = reinterpret_cast<void*>(&BSStripParticleSystem_vftable);
         return node;
     }
     return 0;
 }
 
 namespace fnv_00c28b20 {
-extern "C" void* DAT_010bea54;
+extern "C" void* NiPSysPositionModifier_vftable; // src: EXE 0x010bea54 (old: DAT_010bea54)
 
 // Allocates a NiPSysPositionModifier, runs its constructor, sets its vtable, and returns it (or null on allocation failure).
 // @fnv 0x00c28b20
@@ -44,7 +44,7 @@ NiPSysPositionModifier* NiPSysPositionModifier_CreateObject()
     if (p)
     {
         p->NiPSysPositionModifier::NiPSysPositionModifier();
-        *reinterpret_cast<void**>(p) = &DAT_010bea54;
+        *reinterpret_cast<void**>(p) = &NiPSysPositionModifier_vftable;
         return p;
     }
     return 0;
@@ -53,7 +53,7 @@ NiPSysPositionModifier* NiPSysPositionModifier_CreateObject()
 
 namespace fnv_00c29d00 {
 void* __fastcall NiPSysModifierBoolCtlr_NiPSysModifierBoolCtlr(void* pcModifierName);
-extern int DAT_010bebbc;
+extern int NiPSysModifierActiveCtlr_vftable; // src: EXE 0x010bebbc (old: DAT_010bebbc)
 
 // @fnv 0x00c29d00
 // src: EXE 0x00c29d00
@@ -65,7 +65,7 @@ void* __cdecl NiPSysModifierActiveCtlr_CreateObject()
     if (p)
     {
         NiPSysModifierBoolCtlr_NiPSysModifierBoolCtlr(p);
-        *reinterpret_cast<void**>(p) = &DAT_010bebbc;
+        *reinterpret_cast<void**>(p) = &NiPSysModifierActiveCtlr_vftable;
         return p;
     }
     return 0;
@@ -73,7 +73,7 @@ void* __cdecl NiPSysModifierActiveCtlr_CreateObject()
 }  // namespace fnv_00c29d00
 
 namespace fnv_00c2a050 {
-extern int DAT_010beebc;
+extern int NiPSysInitialRotAngleVarCtlr_vftable; // src: EXE 0x010beebc (old: DAT_010beebc)
 
 // @fnv 0x00c2a050
 // src: EXE 0x00c2a050
@@ -86,7 +86,7 @@ BSFadeNode* __cdecl NiPSysInitialRotAngleVarCtlr_CreateObject()
     {
         BSFadeNode* q = reinterpret_cast<BSFadeNode*>(p);
         q->FUN_00c32d80();
-        *reinterpret_cast<int**>(p) = &DAT_010beebc;
+        *reinterpret_cast<int**>(p) = &NiPSysInitialRotAngleVarCtlr_vftable;
         return q;
     }
     return 0;
@@ -94,7 +94,7 @@ BSFadeNode* __cdecl NiPSysInitialRotAngleVarCtlr_CreateObject()
 }  // namespace fnv_00c2a050
 
 namespace fnv_00c2a870 {
-extern int DAT_010bf1ac;
+extern int NiPSysGravityStrengthCtlr_vftable; // src: EXE 0x010bf1ac (old: DAT_010bf1ac)
 
 // @fnv 0x00c2a870
 // src: EXE 0x00c2a870
@@ -106,7 +106,7 @@ void* __cdecl NiPSysGravityStrengthCtlr_CreateObject()
     if (p)
     {
         reinterpret_cast<BSFadeNode*>(p)->FUN_00c32d80();
-        *reinterpret_cast<void**>(p) = &DAT_010bf1ac;
+        *reinterpret_cast<void**>(p) = &NiPSysGravityStrengthCtlr_vftable;
         return p;
     }
     return 0;
@@ -114,9 +114,9 @@ void* __cdecl NiPSysGravityStrengthCtlr_CreateObject()
 }  // namespace fnv_00c2a870
 
 namespace fnv_00c2b110 {
-extern int DAT_010bf454;
+extern int NiPSysFieldMagnitudeCtlr_vftable; // src: EXE 0x010bf454 (old: DAT_010bf454)
 
-// Allocates a 0x40-byte BSFadeNode, constructs it, sets its vtable to DAT_010bf454, and returns the pointer or 0 on allocation failure.
+// Allocates a 0x40-byte BSFadeNode, constructs it, sets its vtable to NiPSysFieldMagnitudeCtlr_vftable, and returns the pointer or 0 on allocation failure.
 // @fnv 0x00c2b110
 // src: EXE 0x00c2b110
 // pdb: NiPSysFieldMagnitudeCtlr::CreateObject | NiPSysFieldMagnitudeCtlr.obj | retail, upstream name already matches, high
@@ -127,7 +127,7 @@ void* __cdecl NiPSysFieldMagnitudeCtlr_CreateObject()
     if (p)
     {
         ((BSFadeNode*)p)->FUN_00c32d80();
-        *reinterpret_cast<void**>(p) = &DAT_010bf454;
+        *reinterpret_cast<void**>(p) = &NiPSysFieldMagnitudeCtlr_vftable;
         return p;
     }
     return 0;
@@ -135,9 +135,9 @@ void* __cdecl NiPSysFieldMagnitudeCtlr_CreateObject()
 }  // namespace fnv_00c2b110
 
 namespace fnv_00c2b200 {
-extern int DAT_010bf554;
+extern int NiPSysFieldAttenuationCtlr_vftable; // src: EXE 0x010bf554 (old: DAT_010bf554)
 
-// Allocates a 0x40-byte BSFadeNode, calls Init on it, sets its vtbl to DAT_010bf554 and returns it, or returns 0 on allocation failure.
+// Allocates a 0x40-byte BSFadeNode, calls Init on it, sets its vtbl to NiPSysFieldAttenuationCtlr_vftable and returns it, or returns 0 on allocation failure.
 // @fnv 0x00c2b200
 // src: EXE 0x00c2b200
 // pdb: NiPSysFieldAttenuationCtlr::CreateObject | NiPSysFieldAttenuationCtlr.obj | retail, upstream name already matches, high
@@ -149,7 +149,7 @@ void* NiPSysFieldAttenuationCtlr_CreateObject()
     {
         BSFadeNode* obj = reinterpret_cast<BSFadeNode*>(node);
         obj->FUN_00c32d80();
-        *reinterpret_cast<void**>(node) = &DAT_010bf554;
+        *reinterpret_cast<void**>(node) = &NiPSysFieldAttenuationCtlr_vftable;
         return node;
     }
     return 0;
@@ -157,9 +157,9 @@ void* NiPSysFieldAttenuationCtlr_CreateObject()
 }  // namespace fnv_00c2b200
 
 namespace fnv_00c2b620 {
-extern "C" void* DAT_010bf954;
+extern "C" void* NiPSysEmitterLifeSpanCtlr_vftable; // src: EXE 0x010bf954 (old: DAT_010bf954)
 
-// Allocates a 0x40-byte BSFadeNode, calls Init on it, sets its vtable to DAT_010bf954 and returns it, or returns null if allocation fails.
+// Allocates a 0x40-byte BSFadeNode, calls Init on it, sets its vtable to NiPSysEmitterLifeSpanCtlr_vftable and returns it, or returns null if allocation fails.
 // @fnv 0x00c2b620
 // src: EXE 0x00c2b620
 // pdb: NiPSysEmitterLifeSpanCtlr::CreateObject | NiPSysEmitterLifeSpanCtlr.obj | retail, upstream name already matches, high
@@ -171,7 +171,7 @@ void* __cdecl NiPSysEmitterLifeSpanCtlr_CreateObject()
     {
         BSFadeNode* q = (BSFadeNode*)p;
         q->FUN_00c32d80();
-        *(void**)q = &DAT_010bf954;
+        *(void**)q = &NiPSysEmitterLifeSpanCtlr_vftable;
         return q;
     }
     return 0;
@@ -190,7 +190,7 @@ void* __cdecl NiPSysEmitterInitialRadiusCtlr_CreateObject()
     {
         BSFadeNode* obj = (BSFadeNode*)node;
         obj->FUN_00c32d80();
-        *reinterpret_cast<void**>(node) = (void*)DAT_010bfa54;
+        *reinterpret_cast<void**>(node) = (void*)NiPSysEmitterInitialRadiusCtlr_vftable;
         return node;
     }
     return 0;
@@ -198,7 +198,7 @@ void* __cdecl NiPSysEmitterInitialRadiusCtlr_CreateObject()
 }  // namespace fnv_00c2b720
 
 namespace fnv_00c2b870 {
-extern const void* DAT_010bfb54;
+extern const void* NiPSysEmitterDeclinationVarCtlr_vftable; // src: EXE 0x010bfb54 (old: DAT_010bfb54)
 
 // @fnv 0x00c2b870
 // src: EXE 0x00c2b870
@@ -210,7 +210,7 @@ BSFadeNode* __cdecl NiPSysEmitterDeclinationVarCtlr_CreateObject()
     if (p)
     {
         p->FUN_00c32d80();
-        *reinterpret_cast<const void**>(p) = &DAT_010bfb54;
+        *reinterpret_cast<const void**>(p) = &NiPSysEmitterDeclinationVarCtlr_vftable;
         return p;
     }
     return 0;
@@ -218,7 +218,7 @@ BSFadeNode* __cdecl NiPSysEmitterDeclinationVarCtlr_CreateObject()
 }  // namespace fnv_00c2b870
 
 namespace fnv_00c30600 {
-extern void* DAT_010c05e4;
+extern void* NiPSysAirFieldInheritVelocityCtlr_vftable; // src: EXE 0x010c05e4 (old: DAT_010c05e4)
 
 // @fnv 0x00c30600
 // src: EXE 0x00c30600
@@ -230,15 +230,15 @@ void* __cdecl NiPSysAirFieldInheritVelocityCtlr_CreateObject()
     if (p)
     {
         reinterpret_cast<BSFadeNode*>(p)->FUN_00c32d80();
-        *reinterpret_cast<void**>(p) = &DAT_010c05e4;
+        *reinterpret_cast<void**>(p) = &NiPSysAirFieldInheritVelocityCtlr_vftable;
         return p;
     }
     return 0;
 }
 }  // namespace fnv_00c30600
 
-void __fastcall FUN_00a6d220(void*);
-extern int DAT_010be6b4;
+void __fastcall NiTimeController_Constructor(void*);
+extern int NiPSysUpdateCtlr_vftable; // src: EXE 0x010be6b4 (old: DAT_010be6b4)
 
 // @fnv 0x00c270f0
 // src: EXE 0x00c270f0
@@ -249,9 +249,9 @@ BSFadeNode* __cdecl NiPSysUpdateCtlr_CreateObject()
     BSFadeNode* node = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x34));
     if (node)
     {
-        FUN_00a6d220(node);
+        NiTimeController_Constructor(node);
         *(float*)((char*)node + 0x18) = 0.0f;
-        *(int**)((char*)node + 0) = &DAT_010be6b4;
+        *(int**)((char*)node + 0) = &NiPSysUpdateCtlr_vftable;
         *(float*)((char*)node + 0x14) = 0.0f;
         return node;
     }
@@ -259,8 +259,8 @@ BSFadeNode* __cdecl NiPSysUpdateCtlr_CreateObject()
 }
 
 extern float _DAT_01015f5c;
-extern int DAT_010be8e4;
-void __fastcall FUN_00a6d220(void*);
+extern int NiPSysResetOnLoopCtlr_vftable; // src: EXE 0x010be8e4 (old: DAT_010be8e4)
+void __fastcall NiTimeController_Constructor(void*);
 
 // @fnv 0x00c283b0
 // src: EXE 0x00c283b0
@@ -271,15 +271,15 @@ BSFadeNode* __cdecl NiPSysResetOnLoopCtlr_CreateObject()
     BSFadeNode* p = (BSFadeNode*)BSFadeNode::operator new(0x38);
     if (p)
     {
-        FUN_00a6d220(p);
+        NiTimeController_Constructor(p);
         *(float*)((char*)p + 0x34) = _DAT_01015f5c;
-        *(int*)p = (int)&DAT_010be8e4;
+        *(int*)p = (int)&NiPSysResetOnLoopCtlr_vftable;
         return p;
     }
     return 0;
 }
 
-extern int DAT_010bfd54;
+extern int NiPSysEmitterCtlrData_vftable; // src: EXE 0x010bfd54 (old: DAT_010bfd54)
 // @fnv 0x00c2ba60
 // src: EXE 0x00c2ba60
 // pdb: NiPSysEmitterCtlrData::CreateObject | NiPSysEmitterCtlrData.obj | retail, upstream name already matches, high
@@ -297,7 +297,7 @@ BSFadeNode* __cdecl NiPSysEmitterCtlrData_CreateObject()
         *(int*)((char*)p + 24) = 0;
         *(int*)((char*)p + 28) = 0;
         *(int*)((char*)p + 32) = 0;
-        *(int*)p = (int)&DAT_010bfd54;
+        *(int*)p = (int)&NiPSysEmitterCtlrData_vftable;
     }
     else
     {
@@ -306,12 +306,12 @@ BSFadeNode* __cdecl NiPSysEmitterCtlrData_CreateObject()
     return p;
 }
 
-extern int DAT_010bff2c;
+extern int NiPSysDragFieldModifier_vftable; // src: EXE 0x010bff2c (old: DAT_010bff2c)
 extern int _NiPoint3_ZERO;
 extern int _DAT_011f4270;
 extern int _DAT_011f4274;
 
-struct FUN_00c31ff0
+struct NiPSysFieldModifier_View3 // src: XBOX_RETAIL_PDB 0x82890aa8 (old: FUN_00c31ff0)
 {
     void* vtbl;
     int m_04;
@@ -333,18 +333,18 @@ struct FUN_00c31ff0
     void Init();
 };
 
-// Allocates a 0x40-byte FUN_00c31ff0, calls Init, sets its vtbl and initializes m_30, m_34, m_38 and m_3c; returns null on allocation failure.
+// Allocates a 0x40-byte NiPSysFieldModifier_View3, calls Init, sets its vtbl and initializes m_30, m_34, m_38 and m_3c; returns null on allocation failure.
 // @fnv 0x00c2c7b0
 // src: EXE 0x00c2c7b0
 // pdb: NiPSysDragFieldModifier::CreateObject | NiPSysDragFieldModifier.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-FUN_00c31ff0* __cdecl NiPSysDragFieldModifier_CreateObject()
+NiPSysFieldModifier_View3* __cdecl NiPSysDragFieldModifier_CreateObject()
 {
-    FUN_00c31ff0* p = (FUN_00c31ff0*)BSFadeNode::operator new(0x40);
+    NiPSysFieldModifier_View3* p = (NiPSysFieldModifier_View3*)BSFadeNode::operator new(0x40);
     if (p)
     {
         p->Init();
-        p->vtbl = (void*)&DAT_010bff2c;
+        p->vtbl = (void*)&NiPSysDragFieldModifier_vftable;
         *(char*)&p->m_30 = 0;
         p->m_34 = _NiPoint3_ZERO;
         p->m_38 = _DAT_011f4270;
@@ -384,7 +384,7 @@ void NiPSysParticle::NiPSysFieldModifier_CopyMembers(NiPSysParticle* pkDest, Clo
     pkDest->m_pfTreeSize = m_pfTreeSize;
 }
 
-extern int DAT_010c01ec;
+extern int NiPSysBombModifier_vftable; // src: EXE 0x010c01ec (old: DAT_010c01ec)
 extern int DAT_011a946c;
 extern int DAT_011a9470;
 extern int DAT_011a9474;
@@ -400,7 +400,7 @@ NiPSysPositionModifier* NiPSysBombModifier_CreateObject()
     if (p)
     {
         p->NiPSysPositionModifier::NiPSysPositionModifier();
-        *reinterpret_cast<void**>(p) = &DAT_010c01ec;
+        *reinterpret_cast<void**>(p) = &NiPSysBombModifier_vftable;
         *reinterpret_cast<int*>(reinterpret_cast<char*>(p) + 0x18) = 0;
         *reinterpret_cast<int*>(reinterpret_cast<char*>(p) + 0x1c) = DAT_011a946c;
         *reinterpret_cast<int*>(reinterpret_cast<char*>(p) + 0x20) = DAT_011a9470;
@@ -414,25 +414,25 @@ NiPSysPositionModifier* NiPSysBombModifier_CreateObject()
     return 0;
 }
 
-struct FUN_00c31ff0_ctor_helper
+struct NiPSysFieldModifier_View4 // src: XBOX_RETAIL_PDB 0x82890aa8 (old: FUN_00c31ff0_ctor_helper)
 {
-    void FUN_00c31ff0();
+    void NiPSysFieldModifier_Constructor();
 };
 
-extern int DAT_010be604;
+extern int NiPSysVortexFieldModifier_vftable; // src: EXE 0x010be604 (old: DAT_010be604)
 
 // Allocates a 0x3c-byte object, runs its constructor, sets its vtable and initializes three fields at offsets 0x30-0x38, returning the object or null.
 // @fnv 0x00c26790
 // src: EXE 0x00c26790
 // pdb: NiPSysVortexFieldModifier::CreateObject | NiPSysVortexFieldModifier.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-FUN_00c31ff0* __cdecl NiPSysVortexFieldModifier_CreateObject()
+NiPSysFieldModifier_View3* __cdecl NiPSysVortexFieldModifier_CreateObject()
 {
-    FUN_00c31ff0* p = (FUN_00c31ff0*)BSFadeNode::operator new(0x3c);
+    NiPSysFieldModifier_View3* p = (NiPSysFieldModifier_View3*)BSFadeNode::operator new(0x3c);
     if (p)
     {
-        ((FUN_00c31ff0_ctor_helper*)p)->FUN_00c31ff0();
-        p->vtbl = (void*)&DAT_010be604;
+        ((NiPSysFieldModifier_View4*)p)->NiPSysFieldModifier_Constructor();
+        p->vtbl = (void*)&NiPSysVortexFieldModifier_vftable;
         *(int*)((char*)p + 0x30) = _NiPoint3_ZERO;
         *(int*)((char*)p + 0x34) = _DAT_011f4270;
         *(int*)((char*)p + 0x38) = _DAT_011f4274;
@@ -522,16 +522,17 @@ struct FUN_00c24c90
     int m_7c;
     FUN_00c24c90();
 };
-extern int DAT_010be514;
-// Allocates a 0x90-byte FUN_00c24c90, runs its constructor, sets the vtable to DAT_010be514 and clears m_7c, returning the object or null.
+extern int BSStripPSysData_vftable; // src: EXE 0x010be514 (old: DAT_010be514)
+// Allocates a 0x90-byte FUN_00c24c90, runs its constructor, sets the vtable to BSStripPSysData_vftable and clears m_7c, returning the object or null.
 // @fnv 0x00c25ca0
-FUN_00c24c90* __cdecl CreateFUN_00c24c90()
+// src: XBOX_RETAIL_PDB 0x82880ac0
+FUN_00c24c90* __cdecl BSStripPSysData_CreateObject()
 {
     FUN_00c24c90* p = (FUN_00c24c90*)BSFadeNode::operator new(0x90);
     if (p)
     {
         p->FUN_00c24c90::FUN_00c24c90();
-        p->m_vtbl = (void*)&DAT_010be514;
+        p->m_vtbl = (void*)&BSStripPSysData_vftable;
         p->m_7c = 0;
         return p;
     }
@@ -539,21 +540,21 @@ FUN_00c24c90* __cdecl CreateFUN_00c24c90()
 }
 
 extern float DAT_01022958;
-extern int DAT_010be774;
+extern int NiPSysTurbulenceFieldModifier_vftable; // src: EXE 0x010be774 (old: DAT_010be774)
 
 // Allocates a 0x3c-byte object, calls Init, sets fields at offsets 0x30/0x34/0x38 and the vtable pointer, then returns it (or null).
 // @fnv 0x00c27350
 // src: EXE 0x00c27350
 // pdb: NiPSysTurbulenceFieldModifier::CreateObject | NiPSysTurbulenceFieldModifier.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-FUN_00c31ff0* __cdecl NiPSysTurbulenceFieldModifier_CreateObject()
+NiPSysFieldModifier_View3* __cdecl NiPSysTurbulenceFieldModifier_CreateObject()
 {
-    FUN_00c31ff0* p = (FUN_00c31ff0*)BSFadeNode::operator new(0x3c);
+    NiPSysFieldModifier_View3* p = (NiPSysFieldModifier_View3*)BSFadeNode::operator new(0x3c);
     if (p)
     {
         p->Init();
         *(float*)((char*)p + 0x30) = 0.0f;
-        *(int*)p = (int)&DAT_010be774;
+        *(int*)p = (int)&NiPSysTurbulenceFieldModifier_vftable;
         *(float*)((char*)p + 0x38) = _DAT_01015f5c;
         *(float*)((char*)p + 0x34) = DAT_01022958;
         return p;
@@ -561,20 +562,20 @@ FUN_00c31ff0* __cdecl NiPSysTurbulenceFieldModifier_CreateObject()
     return 0;
 }
 
-extern int DAT_010be99c;
-// Allocates a 0x34-byte object, calls Init, sets a float at offset 0x30 to 0.0f and installs the vtable at DAT_010be99c, returning the object or null.
+extern int NiPSysRadialFieldModifier_vftable; // src: EXE 0x010be99c (old: DAT_010be99c)
+// Allocates a 0x34-byte object, calls Init, sets a float at offset 0x30 to 0.0f and installs the vtable at NiPSysRadialFieldModifier_vftable, returning the object or null.
 // @fnv 0x00c28570
 // src: EXE 0x00c28570
 // pdb: NiPSysRadialFieldModifier::CreateObject | NiPSysRadialFieldModifier.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-FUN_00c31ff0* __cdecl NiPSysRadialFieldModifier_CreateObject()
+NiPSysFieldModifier_View3* __cdecl NiPSysRadialFieldModifier_CreateObject()
 {
-    FUN_00c31ff0* p = (FUN_00c31ff0*)BSFadeNode::operator new(0x34);
+    NiPSysFieldModifier_View3* p = (NiPSysFieldModifier_View3*)BSFadeNode::operator new(0x34);
     if (p)
     {
         p->Init();
         *(float*)((char*)p + 0x30) = 0.0f;
-        p->vtbl = &DAT_010be99c;
+        p->vtbl = &NiPSysRadialFieldModifier_vftable;
         return p;
     }
     return 0;
@@ -582,7 +583,7 @@ FUN_00c31ff0* __cdecl NiPSysRadialFieldModifier_CreateObject()
 
 struct Host
 {
-    void UpdateFields_00c312a0();
+    void NiPSysModifierCtlr_Destructor();
     Host* DestroyIfRequested(bool bFree);
     static void __cdecl operator delete(void*, unsigned int);
 };
@@ -590,14 +591,14 @@ struct Host
 // @fnv 0x00c2a090
 Host* Host::DestroyIfRequested(bool bFree)
 {
-    UpdateFields_00c312a0();
+    NiPSysModifierCtlr_Destructor();
     if (bFree & 1)
         operator delete(this, 0x40);
     return this;
 }
 
-extern int DAT_010bf354;
-// Allocates a 0x40-byte object, constructs it, sets its vtable to DAT_010bf354, and returns it (or null on allocation failure).
+extern int NiPSysFieldMaxDistanceCtlr_vftable; // src: EXE 0x010bf354 (old: DAT_010bf354)
+// Allocates a 0x40-byte object, constructs it, sets its vtable to NiPSysFieldMaxDistanceCtlr_vftable, and returns it (or null on allocation failure).
 // @fnv 0x00c2b010
 // src: EXE 0x00c2b010
 // pdb: NiPSysFieldMaxDistanceCtlr::CreateObject | NiPSysFieldMaxDistanceCtlr.obj | retail, upstream name already matches, high
@@ -608,13 +609,13 @@ BSFadeNode* __cdecl NiPSysFieldMaxDistanceCtlr_CreateObject()
     if (p)
     {
         p->FUN_00c32d80();
-        *reinterpret_cast<void**>(p) = &DAT_010bf354;
+        *reinterpret_cast<void**>(p) = &NiPSysFieldMaxDistanceCtlr_vftable;
         return p;
     }
     return 0;
 }
 
-extern int DAT_010c0304;
+extern int NiPSysAgeDeathModifier_vftable; // src: EXE 0x010c0304 (old: DAT_010c0304)
 
 // Allocates a 0x20-byte NiPSysPositionModifier, constructs it, sets its vtable and clears fields at offsets 0x18 and 0x1c, returning the new object or null.
 // @fnv 0x00c2ef20
@@ -627,7 +628,7 @@ NiPSysPositionModifier* NiPSysAgeDeathModifier_CreateObject()
     if (p)
     {
         p->NiPSysPositionModifier::NiPSysPositionModifier();
-        *reinterpret_cast<void**>(p) = &DAT_010c0304;
+        *reinterpret_cast<void**>(p) = &NiPSysAgeDeathModifier_vftable;
         *(unsigned char*)((char*)p + 0x18) = 0;
         *(int*)((char*)p + 0x1c) = 0;
         return p;
@@ -636,7 +637,7 @@ NiPSysPositionModifier* NiPSysAgeDeathModifier_CreateObject()
 }
 
 namespace fnv_00c30790 {
-extern int DAT_010c06e4;
+extern int NiPSysAirFieldAirFrictionCtlr_vftable; // src: EXE 0x010c06e4 (old: DAT_010c06e4)
 
 // @fnv 0x00c30790
 // src: EXE 0x00c30790
@@ -648,14 +649,14 @@ void* NiPSysAirFieldAirFrictionCtlr_CreateObject(void)
     if (p)
     {
         p->FUN_00c32d80();
-        *(int*)p = (int)&DAT_010c06e4;
+        *(int*)p = (int)&NiPSysAirFieldAirFrictionCtlr_vftable;
         return p;
     }
     return 0;
 }
 }  // namespace fnv_00c30790
 
-extern int DAT_010bdff4;
+extern int NiPSysGravityModifier_vftable; // src: EXE 0x010bdff4 (old: DAT_010bdff4)
 extern int DAT_011a946c;
 extern int DAT_011a9470;
 extern int DAT_011a9474;
@@ -684,7 +685,7 @@ FUN_00c22a80_cls* FUN_00c22a80_cls::InitDefaults()
 {
     this->NiPSysPositionModifier::NiPSysPositionModifier();
     m_18 = 0;
-    *reinterpret_cast<int*>(this) = (int)&DAT_010bdff4;
+    *reinterpret_cast<int*>(this) = (int)&NiPSysGravityModifier_vftable;
     m_1c = DAT_011a946c;
     m_20 = DAT_011a9470;
     m_24 = DAT_011a9474;
@@ -697,9 +698,9 @@ FUN_00c22a80_cls* FUN_00c22a80_cls::InitDefaults()
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_010be124;
+extern int NiPSysSpawnModifier_vftable; // src: EXE 0x010be124 (old: DAT_010be124)
 
-struct FUN_00c23b20_cls
+struct NiPSysModifier_View4 // src: XBOX_RETAIL_PDB 0x82881878 (confidence: medium) (old: FUN_00c23b20_cls)
 {
     void* m_vtbl;
     int unk04;
@@ -726,7 +727,7 @@ struct FUN_00c23b20_cls
 // pdb locals: pkObject
 void* __cdecl NiPSysSpawnModifier_CreateObject()
 {
-    FUN_00c23b20_cls* p = (FUN_00c23b20_cls*)Object_DispatchCommandFour(0x34);
+    NiPSysModifier_View4* p = (NiPSysModifier_View4*)Object_DispatchCommandFour(0x34);
     if (p != 0)
     {
         p->ctorBase();
@@ -736,7 +737,7 @@ void* __cdecl NiPSysSpawnModifier_CreateObject()
         p->m_2c = 0.0f;
         p->m_18 = 1;
         p->m_30 = 0.0f;
-        p->m_vtbl = (void*)&DAT_010be124;
+        p->m_vtbl = (void*)&NiPSysSpawnModifier_vftable;
         p->m_20 = 1;
         p->m_22 = 1;
         return p;
@@ -786,9 +787,9 @@ NiPSysInitialRotSpeedVarCtlr* __cdecl CreateC29E50Object()
     return new NiPSysInitialRotSpeedVarCtlr;
 }
 
-extern int DAT_010bedbc;
+extern int NiPSysInitialRotSpeedCtlr_vftable; // src: EXE 0x010bedbc (old: DAT_010bedbc)
 
-// Allocates a ParticleFactoryObject, calls Initialize, sets its vtable to DAT_010bedbc, and returns it (or null on allocation failure).
+// Allocates a ParticleFactoryObject, calls Initialize, sets its vtable to NiPSysInitialRotSpeedCtlr_vftable, and returns it (or null on allocation failure).
 // @fnv 0x00c29f50
 // pdb: NiPSysInitialRotSpeedVarCtlr::`scalar deleting destructor' | NiPSysInitialRotSpeedVarCtlr.obj | debug, object-file run extension, low
 BSFadeNode* CreateParticleFactoryObject()
@@ -798,13 +799,13 @@ BSFadeNode* CreateParticleFactoryObject()
     if (object)
     {
         object->FUN_00c32d80();
-        *reinterpret_cast<void**>(object) = &DAT_010bedbc;
+        *reinterpret_cast<void**>(object) = &NiPSysInitialRotSpeedCtlr_vftable;
         return object;
     }
     return 0;
 }
 
-extern int DAT_010befbc;
+extern int NiPSysInitialRotAngleCtlr_vftable; // src: EXE 0x010befbc (old: DAT_010befbc)
 
 void* operator new(unsigned int, void* memory)
 {
@@ -819,7 +820,7 @@ BSFadeNode* CreateParticleObjectFactory()
     if (object)
     {
         object->FUN_00c32d80();
-        *reinterpret_cast<void**>(object) = &DAT_010befbc;
+        *reinterpret_cast<void**>(object) = &NiPSysInitialRotAngleCtlr_vftable;
         return object;
     }
     return 0;
@@ -842,16 +843,16 @@ void* __cdecl NiPSysGrowFadeModifier_CreateObject()
         *(float*)((char*)pObject + 0x20) = zero;
         *(short*)((char*)pObject + 0x1c) = 0;
         *(float*)((char*)pObject + 0x28) = zero;
-        *(int*)pObject = (int)DAT_010bf0bc;
+        *(int*)pObject = (int)NiPSysGrowFadeModifier_vftable;
         *(short*)((char*)pObject + 0x24) = 0;
         return pObject;
     }
     return NULL;
 }
 
-extern int DAT_010bf654;
+extern int NiPSysEmitterSpeedCtlr_vftable; // src: EXE 0x010bf654 (old: DAT_010bf654)
 
-// Allocates a ParticleEmitterAllocation, calls Initialize, sets its vtable to DAT_010bf654, and returns it (or null on allocation failure).
+// Allocates a ParticleEmitterAllocation, calls Initialize, sets its vtable to NiPSysEmitterSpeedCtlr_vftable, and returns it (or null on allocation failure).
 // @fnv 0x00c2b330
 // pdb: NiPSysFieldAttenuationCtlr::`scalar deleting destructor' | NiPSysFieldAttenuationCtlr.obj | debug, object-file run extension, low
 BSFadeNode* CreateParticleEmitterAllocation()
@@ -861,7 +862,7 @@ BSFadeNode* CreateParticleEmitterAllocation()
     if (emitter)
     {
         emitter->FUN_00c32d80();
-        *reinterpret_cast<void**>(emitter) = &DAT_010bf654;
+        *reinterpret_cast<void**>(emitter) = &NiPSysEmitterSpeedCtlr_vftable;
         return emitter;
     }
     return 0;
@@ -887,33 +888,34 @@ NiPSysPositionModifier* CreateNiPSysModC2D()
     return new NiPSysModC2D;
 }
 
-struct FUN_00c2e550_StandIn
+struct NiPSysBombModifier_View // src: XBOX_RETAIL_PDB 0x8288d0a0 (old: FUN_00c2e550_StandIn)
 {
-    unsigned int __thiscall FUN_00c2e550(unsigned char flags);
+    unsigned int __thiscall ScalarDeletingDestructor(unsigned char flags);
 };
 
 void __cdecl FUN_00c31750();
-void __cdecl FUN_00aa1460(void* object, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* object, unsigned int size);
 
 // @fnv 0x00c2e550
-unsigned int __thiscall FUN_00c2e550_StandIn::FUN_00c2e550(unsigned char flags)
+// src: XBOX_RETAIL_PDB 0x8288d0a0
+unsigned int __thiscall NiPSysBombModifier_View::ScalarDeletingDestructor(unsigned char flags)
 {
     FUN_00c31750();
     if ((flags & 1) != 0)
     {
-        FUN_00aa1460(this, 0x38);
+        NiMemObject_OperatorDelete(this, 0x38);
     }
     return reinterpret_cast<unsigned int>(this);
 }
 
 extern "C" char* DAT_0109b220;
-extern "C" void* DAT_010c08ac;
+extern "C" void* NiPSysModifierCtlr_vftable; // src: EXE 0x010c08ac (old: DAT_010c08ac)
 extern "C" void(__stdcall* DAT_00fdf1c0)(void*);
 extern "C" void(__stdcall* DAT_00fdf1c4)(void*);
 
 struct NiStringBaseHelper
 {
-    void FUN_00a38e00();
+    void NiSingleInterpController_Constructor();
 };
 
 struct FUN_00c31440_cls
@@ -941,8 +943,8 @@ struct FUN_00c31440_cls
 // @fnv 0x00c31440
 FUN_00c31440_cls* FUN_00c31440_cls::AssignString(char** src)
 {
-    reinterpret_cast<NiStringBaseHelper*>(this)->FUN_00a38e00();
-    vptr = (void*)&DAT_010c08ac;
+    reinterpret_cast<NiStringBaseHelper*>(this)->NiSingleInterpController_Constructor();
+    vptr = (void*)&NiPSysModifierCtlr_vftable;
     *(char* volatile*)&m_38 = DAT_0109b220;
     m_3c = 0;
     char* edi = *src;
@@ -963,7 +965,7 @@ FUN_00c31440_cls* FUN_00c31440_cls::AssignString(char** src)
 
 // Factory: allocates a 0x40-byte object, runs the FUN_00c32d80 base constructor and
 // installs this type's vtable (same pattern as ParticleObjectFactoryType / CreateParticleObjectFactory).
-extern int DAT_010bf754;
+extern int NiPSysEmitterPlanarAngleVarCtlr_vftable; // src: EXE 0x010bf754 (old: DAT_010bf754)
 // Allocates and constructs a PSysFactoryObject, returning the new instance.
 // @fnv 0x00c2b420
 // pdb: NiPSysEmitterSpeedCtlr::`scalar deleting destructor' | NiPSysEmitterSpeedCtlr.obj | debug, object-file run extension, low
@@ -973,15 +975,15 @@ BSFadeNode* __cdecl CreatePSysFactoryObject()
     if (object)
     {
         object->FUN_00c32d80();
-        *reinterpret_cast<void**>(object) = &DAT_010bf754;
+        *reinterpret_cast<void**>(object) = &NiPSysEmitterPlanarAngleVarCtlr_vftable;
         return object;
     }
     return 0;
 }
 
-extern int DAT_010bfc54;
+extern int NiPSysEmitterDeclinationCtlr_vftable; // src: EXE 0x010bfc54 (old: DAT_010bfc54)
 
-// Allocates a 0x40-byte object, constructs a FUN_00c32d80 base in place, sets its vtable to DAT_010bfc54 and returns it, or returns 0 on allocation failure.
+// Allocates a 0x40-byte object, constructs a FUN_00c32d80 base in place, sets its vtable to NiPSysEmitterDeclinationCtlr_vftable and returns it, or returns 0 on allocation failure.
 // @fnv 0x00c2b970
 // src: EXE 0x00c2b970
 // pdb: NiPSysEmitterDeclinationCtlr::CreateObject | NiPSysEmitterDeclinationCtlr.obj | retail, upstream name already matches, high
@@ -992,13 +994,13 @@ BSFadeNode* NiPSysEmitterDeclinationCtlr_CreateObject()
     if (obj)
     {
         obj->FUN_00c32d80();
-        *(int**)obj = &DAT_010bfc54;
+        *(int**)obj = &NiPSysEmitterDeclinationCtlr_vftable;
         return obj;
     }
     return 0;
 }
 
-extern int DAT_010bf854;
+extern int NiPSysEmitterPlanarAngleCtlr_vftable; // src: EXE 0x010bf854 (old: DAT_010bf854)
 // Allocates and constructs a new PSysFactoryObjectB52 and returns it.
 // @fnv 0x00c2b520
 // pdb: NiPSysEmitterPlanarAngleVarCtlr::`scalar deleting destructor' | NiPSysEmitterPlanarAngleVarCtlr.obj | debug, object-file run extension, low
@@ -1008,7 +1010,7 @@ BSFadeNode* __cdecl CreatePSysFactoryObjectB52()
     if (object)
     {
         object->FUN_00c32d80();
-        *reinterpret_cast<void**>(object) = &DAT_010bf854;
+        *reinterpret_cast<void**>(object) = &NiPSysEmitterPlanarAngleCtlr_vftable;
         return object;
     }
     return 0;
@@ -1167,18 +1169,18 @@ void TrailSystem::AddTrailPoint(unsigned short index, float unused)
     buffer->next = newNext;
 }
 
-extern int DAT_010c09cc;
+extern int NiPSysModifier_vftable; // src: EXE 0x010c09cc (old: DAT_010c09cc)
 extern char* DAT_0109b220;
 // Sets the vtable pointer, releases the name string, then destroys the NiObject base.
 // Kept as an explicit helper to preserve the original destruction sequence.
 // @fnv 0x00c31750
 void __fastcall DestroyPositionModifier(NiPSysPositionModifier* self)
 {
-    *reinterpret_cast<void* volatile*>(self) = &DAT_010c09cc;
+    *reinterpret_cast<void* volatile*>(self) = &NiPSysModifier_vftable;
     char* value = *reinterpret_cast<char* volatile*>(&self->m_kName.m_kHandle);
     if (value != DAT_0109b220)
         InterlockedDecrement(reinterpret_cast<volatile LONG*>(value - 8));
-    self->FUN_00a5d3d0();
+    self->NiRefObject_Destructor();
 }
 
 typedef int(__stdcall* HostRefFn)(void*);
@@ -1192,7 +1194,7 @@ struct Host_refobj
 
 struct Host_base
 {
-    void FUN_00a6d290();
+    void NiTimeController_Destructor();
 };
 
 struct Host_data
@@ -1212,17 +1214,17 @@ struct Host_data
     int unk30;
     Host_refobj* m_pEntryObject;
     void* m_pData;
-    void UpdateFields_00c312a0();
+    void NiPSysModifierCtlr_Destructor();
 };
 
-// Sets m_vptr, releases m_pData's header (unless DAT_0109b220), drops m_pEntryObject's refcount and destroys it at zero, then calls FUN_00a6d290.
+// Sets m_vptr, releases m_pData's header (unless DAT_0109b220), drops m_pEntryObject's refcount and destroys it at zero, then calls NiTimeController_Destructor.
 // @fnv 0x00c312a0
-// src: GUESS 0x00c312a0 (confidence: low)
-void Host_data::UpdateFields_00c312a0()
+// src: XBOX_RETAIL_PDB 0x828822b8
+void Host_data::NiPSysModifierCtlr_Destructor()
 {
     Host_data* self = this;
     HostRefFn release = (HostRefFn)DAT_00fdf1c4;
-    *(void* volatile*)&self->m_vptr = &DAT_010c08ac;
+    *(void* volatile*)&self->m_vptr = &NiPSysModifierCtlr_vftable;
     void* data = *(void* volatile*)&self->m_pData;
     if (data != DAT_0109b220)
     {
@@ -1236,5 +1238,5 @@ void Host_data::UpdateFields_00c312a0()
             obj->Destroy();
         }
     }
-    ((Host_base*)this)->FUN_00a6d290();
+    ((Host_base*)this)->NiTimeController_Destructor();
 }

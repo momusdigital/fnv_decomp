@@ -2,7 +2,7 @@
 // src/speedtree/branchinfo_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/speedtree/branchinfo.cpp
-struct S_00b3f310_Item
+struct CIdvBezierSpline_View7 // src: XBOX_RETAIL_PDB 0x828439c0 (old: S_00b3f310_Item)
 {
     int unk00;
     int unk04;
@@ -37,7 +37,7 @@ struct S_00b3f310_Item
     int unk78;
     int unk7c;
     int unk80;
-    S_00b3f310_Item();
+    CIdvBezierSpline_View7();
 };
 extern float DAT_01017870;
 extern float DAT_01018f5c;
@@ -45,7 +45,7 @@ extern float DAT_01017b78;
 extern float DAT_01016248;
 extern float DAT_0101622c;
 extern float DAT_0101e2bc;
-struct FUN_00b3f310
+struct SIdvBranchInfo_View // src: XBOX_RETAIL_PDB 0x82845b70 (old: FUN_00b3f310)
 {
     int unk00;
     int unk04;
@@ -70,23 +70,23 @@ struct FUN_00b3f310
     float unk48;
     float unk4c;
     int unk50;
-    S_00b3f310_Item* unk54;
-    S_00b3f310_Item* unk58;
+    CIdvBezierSpline_View7* unk54;
+    CIdvBezierSpline_View7* unk58;
     int unk5c;
-    S_00b3f310_Item* unk60;
-    S_00b3f310_Item* unk64;
-    S_00b3f310_Item* unk68;
-    S_00b3f310_Item* unk6c;
+    CIdvBezierSpline_View7* unk60;
+    CIdvBezierSpline_View7* unk64;
+    CIdvBezierSpline_View7* unk68;
+    CIdvBezierSpline_View7* unk6c;
     int unk70;
-    FUN_00b3f310();
+    SIdvBranchInfo_View();
 };
 
-struct S_00b3f310_Item_WithDtor : S_00b3f310_Item
+struct CIdvBezierSpline_View8 : CIdvBezierSpline_View7 // src: XBOX_RETAIL_PDB 0x82843a20 (old: S_00b3f310_Item_WithDtor)
 {
-    ~S_00b3f310_Item_WithDtor();
+    ~CIdvBezierSpline_View8();
 };
 
-struct FUN_00b3f310_Host : FUN_00b3f310
+struct FUN_00b3f310_Host : SIdvBranchInfo_View
 {
     void DeleteOwnedItems();
 };
@@ -95,15 +95,15 @@ struct FUN_00b3f310_Host : FUN_00b3f310
 // src: GUESS 0x00b3f620 (confidence: medium)
 void FUN_00b3f310_Host::DeleteOwnedItems()
 {
-    delete (S_00b3f310_Item_WithDtor*)unk58;
-    delete (S_00b3f310_Item_WithDtor*)unk5c;
-    delete (S_00b3f310_Item_WithDtor*)unk54;
-    delete (S_00b3f310_Item_WithDtor*)unk50;
-    delete (S_00b3f310_Item_WithDtor*)unk6c;
-    delete (S_00b3f310_Item_WithDtor*)unk64;
-    delete (S_00b3f310_Item_WithDtor*)unk68;
-    delete (S_00b3f310_Item_WithDtor*)unk60;
-    delete (S_00b3f310_Item_WithDtor*)unk70;
+    delete (CIdvBezierSpline_View8*)unk58;
+    delete (CIdvBezierSpline_View8*)unk5c;
+    delete (CIdvBezierSpline_View8*)unk54;
+    delete (CIdvBezierSpline_View8*)unk50;
+    delete (CIdvBezierSpline_View8*)unk6c;
+    delete (CIdvBezierSpline_View8*)unk64;
+    delete (CIdvBezierSpline_View8*)unk68;
+    delete (CIdvBezierSpline_View8*)unk60;
+    delete (CIdvBezierSpline_View8*)unk70;
 
     unk58 = 0;
     unk5c = 0;
@@ -116,30 +116,30 @@ void FUN_00b3f310_Host::DeleteOwnedItems()
     unk70 = 0;
 }
 
-struct FUN_0044a4c0
+struct CIdvFilename // src: XBOX_RETAIL_PDB 0x828288e8 (old: FUN_0044a4c0)
 {
     int iAl;
     char acBuf[16];
     int iSize;
     int iRes;
-    FUN_0044a4c0(const char* s);
-    FUN_0044a4c0(const FUN_0044a4c0& r);
-    ~FUN_0044a4c0()
+    CIdvFilename(const char* s);
+    CIdvFilename(const CIdvFilename& r);
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
-    void fopen_0044a730(bool b, unsigned n);
+    void std_basic_string__Tidy(bool b, unsigned n);
 };
-struct FUN_00b096a0
+struct std_runtime_error_View // src: XBOX_RETAIL_PDB 0x8282c8f8 (old: FUN_00b096a0)
 {
     int aiBase[9];
-    FUN_00b096a0(const FUN_0044a4c0& s);
-    virtual ~FUN_00b096a0();
+    std_runtime_error_View(const CIdvFilename& s);
+    virtual ~std_runtime_error_View();
 };
-struct FUN_00b09480 : FUN_00b096a0
+struct IdvFileError_View2 : std_runtime_error_View // src: EXE 0x010a51e0 (old: FUN_00b09480)
 {
-    FUN_00b09480(const FUN_0044a4c0& msg, bool bErrno);
-    virtual ~FUN_00b09480();
+    IdvFileError_View2(const CIdvFilename& msg, bool bErrno);
+    virtual ~IdvFileError_View2();
 };
 struct ByteVec
 {
@@ -148,7 +148,7 @@ struct ByteVec
     int i8;
     char* pFirst;
     char* pLast;
-    unsigned char& FUN_00b15170(unsigned n);
+    unsigned char& D3DXShader_CFragmentRegisterAllocator_GetElement(unsigned n);
 };
 struct Parser
 {
@@ -193,7 +193,7 @@ BranchQ* SIdvBranchInfo_Parse(Parser* cFile)
     BranchQ* pBranch = new BranchQ;
     int iToken = cFile->GetNextElement();
     if (iToken != 0x3f8)
-        throw FUN_00b09480("malformed branch data", false);
+        throw IdvFileError_View2("malformed branch data", false);
     iToken = cFile->GetNextElement();
     do
     {
@@ -248,13 +248,13 @@ BranchQ* SIdvBranchInfo_Parse(Parser* cFile)
             pBranch->afF[4] = cFile->CTreeFileAccess_ParseFloat();
             break;
         case 0x177f:
-            pBranch->bA = cFile->kData.FUN_00b15170(cFile->uiPos++) != 0;
+            pBranch->bA = cFile->kData.D3DXShader_CFragmentRegisterAllocator_GetElement(cFile->uiPos++) != 0;
             break;
         case 0x1780:
-            pBranch->bB = cFile->kData.FUN_00b15170(cFile->uiPos++) != 0;
+            pBranch->bB = cFile->kData.D3DXShader_CFragmentRegisterAllocator_GetElement(cFile->uiPos++) != 0;
             break;
         default:
-            throw FUN_00b09480("malformed general branch information", false);
+            throw IdvFileError_View2("malformed general branch information", false);
         }
         iToken = cFile->GetNextElement();
     } while (iToken != 0x3f9);

@@ -18,12 +18,12 @@ struct S_00b6fa40_Prop
     S_00b6fa40_Link* unk3c;
     void CopySourceValues(const float* f);
 };
-struct S_00b6fa40_Obj
+struct NiAVObject_View76 // src: XBOX_RETAIL_PDB 0x82214a80 (old: S_00b6fa40_Obj)
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual S_00b6fa40_Obj* v3();
+    virtual NiAVObject_View76* v3();
     virtual void v4();
     virtual void v5();
     virtual void v6();
@@ -67,10 +67,10 @@ struct S_00b6fa40_Obj
     int unk94;
     int unk98;
     int unk9c;
-    S_00b6fa40_Obj** unka0;
+    NiAVObject_View76** unka0;
     short unka4;
     unsigned short unka6;
-    S_00b6fa40_Prop* FUN_00a59d30(int mode);
+    S_00b6fa40_Prop* NiAVObject_GetProperty(int mode);
 };
 
 static inline int IsLighting(S_00b6fa40_Prop* p)
@@ -85,13 +85,13 @@ static inline int IsLighting(S_00b6fa40_Prop* p)
 // pdb: BSShaderNoLightingProperty::SetFalloffRecurse | BSShaderNoLightingProperty.obj | retail, upstream name already matches, high
 // pdb params: apObject, aFalloffData
 // pdb locals: pgeometry, pproperty, pnlprop, pnode, ucount, uindex, pchild
-void __cdecl BSShaderNoLightingProperty_SetFalloffRecurse(S_00b6fa40_Obj* apObject, const float* aFalloffData)
+void __cdecl BSShaderNoLightingProperty_SetFalloffRecurse(NiAVObject_View76* apObject, const float* aFalloffData)
 {
     if (!apObject)
         return;
     if (apObject->v7())
     {
-        S_00b6fa40_Prop* p = apObject->FUN_00a59d30(3);
+        S_00b6fa40_Prop* p = apObject->NiAVObject_GetProperty(3);
         if (!IsLighting(p))
             return;
         if (*aFalloffData != -1.0f)
@@ -117,13 +117,13 @@ void __cdecl BSShaderNoLightingProperty_SetFalloffRecurse(S_00b6fa40_Obj* apObje
         }
         return;
     }
-    S_00b6fa40_Obj* n = apObject->v3();
+    NiAVObject_View76* n = apObject->v3();
     if (n)
     {
         unsigned int count = n->unka6;
         for (unsigned int i = 0; i < count; i++)
         {
-            S_00b6fa40_Obj* c = n->unka0[i];
+            NiAVObject_View76* c = n->unka0[i];
             if (c)
             {
                 BSShaderNoLightingProperty_SetFalloffRecurse(c, aFalloffData);

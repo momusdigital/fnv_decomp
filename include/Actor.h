@@ -377,13 +377,13 @@ public:
     bool TESForm_IsStillLoading();
     bool GetShouldCheckMagicNode();
     bool IsRefractive();
-    int FUN_00931850();
+    int MobileObject_GetProcessLevel();
     bool Actor_CouldBeFollowing(TESObjectREFR*);   // 0x008bc860
     void* FUN_00568e50(); // 0x00568e50
     void Actor_SetPathingDoorReference(Actor*); // 0x008b3cb0
     void* BSFile_GetDevice(int); // 0x005d43c0, explicit folded argument
     template <class Point> void Actor_RequestRotate(Point, int); // 0x008bb520, preserve aggregate call ABI
-    BSSoundHandle FUN_00933150(unsigned int, bool, unsigned int, bool); // 0x00933150
+    BSSoundHandle MobileObject_PlaySound(unsigned int, bool, unsigned int, bool); // 0x00933150
     template <class Topic> void TESObjectREFR_SetSayToTopic(Topic*); // 0x0057ad20
     void TESObjectREFR_SetSayToResponseID(int); // 0x0057ad60
     bool Actor_ShouldRotateToTrack(TESObjectREFR*); // 0x008a40e0
@@ -395,32 +395,32 @@ public:
     bool Actor_CanMove(); // 0x008843a0
     void TESObjectREFR_Activate(Actor*, int, int, int); // 0x00573170
     template <class Point> bool Actor_SetPathfindingGoal(const Point&, TESObjectCELL*, void*, float, int); // 0x008b3690
-    bool TESObjectREFR_GetRefPersists_005653d0(); // 0x005653d0
+    bool TESObjectREFR_GetRefPersists_2(); // 0x005653d0
     template <class Point> bool Actor_SetPathfindingGoal(const Point&, void*, void*, float, int, int); // 0x008b3690
-    int FUN_00905230(); // 0x00905230
+    int PlayerCharacter_GetSandManDetectionValue(); // 0x00905230
     void Actor_SetPathfindingGoal(NiPoint3*, void*); // 0x008b3690: folded stack arguments
-    float FUN_00885560(float, int); // 0x00885560
+    float IsPointDeepUnderWater(float, int); // 0x00885560
     bool PlayAttackGroup(int aeAttack);   // 0x008935f0
     PathMover* Actor_GetAnimation();
     LookTarget* FUN_008d6f30();
-    bool FUN_0094df60();
-    NiPoint3* FUN_00430830();
+    bool PlayerCharacter_IsSleepingorResting();
+    NiPoint3* TESObjectREFR_GetAngleOnReference();
     void TESObjectREFR_SetLocationOnReference(const NiPoint3& arPos);
     bool Actor_IsInCombat();
     bool PlayerCharacter_Is3rdPerson();
     float Actor_GetEyeLevel();
-    NiPoint3* FUN_00436aa0();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    BaseProcess* FUN_008d8520();
+    NiPoint3* ExtraTalkingActor_Constructor();
+    int TESForm_GetFormID();
+    BaseProcess* BSShaderNoLightingProperty_GetBaseTexture();
     NiNode* TESObjectREFR_Get3D();
     BaseForm* BGSSaveFormBuffer_GetForm();
-    HandleRef FUN_00931ed0();
-    void FUN_008a1800(int aeLifeState);
+    HandleRef MobileObject_DeleteCurrentProcess();
+    void Actor_SetLifeState(int aeLifeState);
     bool GetTurretBehavior();
-    void UpdateMovement_00886cb0(float afDelta, int aiUnused);
+    void Actor_UpdateMovement(float afDelta, int aiUnused);
     void TESObjectREFR_GetSayToTopicInfo();
     void MobileObject_PutCreatedPackage(int a1, int a2, int a3);
-    Package* FUN_009344a0();
+    Package* MobileObject_GetCurrentPackage();
     void TESObjectREFR_GetWorldLocation(Position*);
     int __thiscall TESObjectREFR_GetWorldLocation(void* output);
     int __thiscall TESObjectREFR_GetWorldLocation(FourFloatVector* output);
@@ -443,10 +443,10 @@ public:
 
     bool DidPathingFail();
     bool IsWaitingOnPath();
-    int GetAnimAction_008a7570();
+    int Actor_GetAnimAction();
     float GetFatigueRatio();
     float GetWalkSpeed();
-    bool IsSwimming_005a2030();
+    bool Actor_IsSwimming();
     unsigned short Actor_GetAnimGroup(int, int, int, int);
     float Actor_GetAnimGroupDuration(int);
     void ForceMoveMode(int);
@@ -459,7 +459,7 @@ public:
     // Explicit aggregate result types retain their own return and copy conventions.
     template <class Result>
     Result TESObjectREFR_GetWorldLocation();
-    void FadeIn_008bcd20();
+    void Actor_FadeIn();
     void Actor_SetWantWeaponDrawn(bool);
     void MobileObject_UpdateTopicInfoSayOnce();                        // 0x00935ae0
     void DoDeathStuff();                        // 0x008b01c0
@@ -469,15 +469,15 @@ public:
     void Actor_StartGreetingPlayer(int);                     // 0x008bc3d0
     bool IsNodeKindSupported();                 // 0x008ba530
     bool FUN_008d8220();                        // 0x008d8220
-    bool FUN_005ce8f0();                        // 0x005ce8f0
+    bool Actor_GetForceSneak();                        // 0x005ce8f0
     bool Actor_IsTryingToEnterFurniture();                        // 0x008c13d0
     void Actor_SetPathfindingGoalAndAngle(Actor*, float, int);      // 0x008b37c0
     bool Actor_CanSpeak();                        // 0x00884480
     bool Actor_ShouldTalkTo(Actor*);                  // 0x00893190
-    bool FUN_005a03f0(int);                     // 0x005a03f0
+    bool PlayerCharacter_GetControlsDisabled_2(int);                     // 0x005a03f0
     void* Actor_GetClass();                       // 0x00884350
     void* Actor_GetActorBaseEnergyLevel();                       // 0x0087f990
-    unsigned int FUN_008846e0();                // 0x008846e0
+    unsigned int GetMoveMode();                // 0x008846e0
     bool Actor_IsAllowedToSwim();                        // 0x00884b50
     bool IsFlying();                            // 0x0087f350 (not FUN_: actor.cpp and actormover.cpp have a free __fastcall FUN_0087f350)
     bool IsFalling();                           // 0x0087f570 (named so it does not hide actor.cpp's free __fastcall FUN_0087f570)
@@ -493,9 +493,9 @@ public:
     bool TESObjectREFR_HasObjectId(void*);                   // 0x00575450
     bool Actor_PutItemInReference(TESForm*, int, TESObjectREFR*, unsigned int, int); // 0x00892e90 (ret 0x14)
     void Actor_EvaluatePackage(int, int);                // 0x008a6ce0
-    unsigned char FUN_005a3740();               // 0x005a3740
+    unsigned char GetInWater();               // 0x005a3740
     void TESObjectREFR_GetDeltaForAngle(NiPoint3&, float);        // 0x00572500
-    unsigned int FUN_008858c0(unsigned int, float, float); // 0x008858c0
+    unsigned int ModifyMoveModeForFollow(unsigned int, float, float); // 0x008858c0
     void Actor_AdjustSpeedForFollowing(float&, float, float);    // 0x008855f0
     void Actor_SetRunSpeed(float);                   // 0x00884ff0
     void Actor_SetWalkSpeed(float);                   // 0x00884fc0
@@ -503,7 +503,7 @@ public:
     void ClearPath();                           // 0x008b3ad0 (not FUN_: free __fastcall FUN_008b3ad0 exists in tesobjectrefr.cpp)
     void BuildRequest(PathingRequest*, const NiPoint3&, void*, float, int); // 0x008b38d0
     bool CallPathMgr(FurnitureMark*, TESObjectCELL*, TESWorldSpace*, float, float, int); // 0x008b3750
-    int FUN_00575610(TESForm*);
+    int TESObjectREFR_GetInventoryObjectCount(TESForm*);
     void Actor_QueueEquipObject(TESForm*, int, ExtraDataList*, bool, bool, bool);
     void QueueUnEquipObject(TESForm*, ExtraDataList*, bool, bool, bool, bool);
     float __thiscall GetCombatRating(float);
@@ -511,7 +511,7 @@ public:
     bool Actor_CanUseWeapon(Weapon*, int);
     bool Actor_IsReloading();
     void Actor_QueueReload();
-    float FUN_008be1b0();
+    float Actor_GetRadius();
     Weapon* Actor_GetCurrentWeapon();
     float GetHealthPercentage();
     ActorBase* FUN_004181e0();
@@ -521,8 +521,8 @@ public:
     void ProcessImpale();
     void TESObjectREFR_SetLocationOnReference(V* v);
     void UpdateNodeTransform(int a, int b);
-    float FUN_00931d70();
-    Obj* FUN_009306d0();
+    float MobileObject_GetLooking();
+    Obj* MobileObject_GetCharController_2();
     Obj* Projectile_GetShooter();
     float GetFirstLightParameter();
     float Projectile_GetDistanceMoved();
@@ -535,20 +535,20 @@ public:
     void HandleMissileImpact();
     bool IsCombatTargetHostile(Actor*);
     void SpawnProjectile(Actor*, bool, void*, int);
-    bool DoesFly_0087f390();
-    bool GetGhost_008ace90();
+    bool Actor_DoesFly();
+    bool Actor_GetGhost();
     using MobileObject::GetCurrentAIProcess;
     Animation* GetAnimation() const;
     void Actor_UpdateActorMover(float);
     unsigned short GetAnimGroup(ANIM_GROUP_ENUM, InventoryStackRecord*, bool, Animation*);
     // 0x00572380 is TESObjectREFR::GetLightLevelAtPoint(const NiPoint3&).
-    bool FUN_008b3bb0();
+    bool Actor_IsPathingComplete();
     bool IsPathing();
     bool Actor_SetPathfindingGoal(const NiPoint3&, void*, int);
     void PathToLocation(PathingRequest*, const NiPoint3&, void*, void*, float, int);
     bool SetPathingRequestAvoidNodes(PathingRequest&);
-    void Actor_RequestRotate_008bb5c0(float, bool);
-    void StopMoving_008b3ab0();
+    void Actor_RequestRotate_2(float, bool);
+    void Actor_StopMoving();
     Ref* TESObjectREFR_GetLinkedRef();
     void Actor_QueueEquipObject(Form*, int, int, int, int, int);
     bool Actor_IsProcessingTresPassAlarm();
@@ -595,7 +595,7 @@ public:
                                               PathingAvoidNodeArray*);
     void SetPathingRequestAvoidNodes(PathingRequest*);
     float GetCurrentMovementSpeed();
-    void Actor_MoveActorAndFollowers_008ad910(TESObjectREFR*, bool, bool);
+    void Actor_MoveActorAndFollowers_2(TESObjectREFR*, bool, bool);
     bool DispatchWithObj(TESObjectREFR*, float, void*);
     void GetApplicablePackages(BSSimpleList<TESPackage*>*, float);
     bool HasCombatState();
@@ -605,14 +605,14 @@ public:
     void RefreshPackageState();
     int TESObjectREFR_GetWorldSpace();
     void Actor_MoveActorAndFollowers(const NiPoint3&, float, int, int, int, int);
-    bool FUN_008b0190(int);
+    bool Actor_IsVisible(int);
     unsigned int ID();
     float GetRunSpeed();
     const NiPoint3& GetCachedMoveDelta();
     bool IsMoving_004938e0();
     float ProcessCoverLOSResult();
     bool QUpdateLighting();
-    bool FUN_004997b0();
+    bool Actor_IsSneaking();
     bool GetEssential();
     void StealAlarm(TESObjectREFR*, int, int, int, TESForm*);
     bool IsFirstActorFlagSet();
@@ -627,7 +627,7 @@ public:
     void Actor_RemoveFleeTarget(Actor*);
     bool FUN_00477ba0();
     bool TESObjectREFR_IsDead(int bNotEssential);
-    Scene* FUN_009185e0();
+    Scene* TrespassPackage_GetWarningMaxLevel();
     void MagicFogProjectile_InitHavok();
     float GetAlphaMult();
     void SetProcessValue(float);
@@ -635,9 +635,9 @@ public:
     void GetLightIntensity(float);
     void __thiscall Actor_SetGhost(bool);
     void __thiscall Kill(Actor*, float);
-    void FUN_00865e50(bool* pValue, int a, int b);
-    void FUN_005a9db0(Actor* apActor);
-    unsigned short GetLevel_0087f9f0();
+    void BGSSaveGameBuffer_SaveData(bool* pValue, int a, int b);
+    void ScriptLocals_SaveGame(Actor* apActor);
+    unsigned short Actor_GetLevel();
     float AdjustEffectElapsedTime(float, Actor*);
     void UpdateActorEquipmentState(TESObjectREFR*, float);
     void UpdateActorMovementState(bool);
@@ -679,7 +679,7 @@ public:
     void TESObjectREFR_AddLight(int iArg);
     void TESObjectREFR_RemoveLight(int abMagic);
     bool FUN_00440da0();
-    bool FUN_00440d80();
+    bool TESForm_GetDeleted();
     void Actor_Kill(Actor*, float);
     bool HasObjects(TESBoundObject*, int, int, unsigned int, int&);
     void Actor_SetForceUpdateQuest(int);
@@ -689,7 +689,7 @@ public:
     void Actor_ReloadTargets(int abReload);
     void Actor_InitLightingPropertyPtr(void* p);
     void Actor_UpdateWeaponConditionEffects(int a);
-    void* FUN_005715d0(int a, int b, int c);
+    void* TESObjectREFR_GetModel(int a, int b, int c);
     BipedAnim* GetBipedAnim(bool abFirstPerson);
     void TESObjectREFR_AttachWeapon(TESObjectWEAP* apWeapon);
     void TESObjectREFR_SetScale(float newscale);
@@ -700,15 +700,15 @@ public:
     float GetHeight() const;
     unsigned int GetZero(void*);
     bool Actor_CheckShouldSaveHavokData(unsigned int);
-    void SetAlert_008a5e40(bool);
+    void Actor_SetAlert(bool);
     void MobileObject_StopCurrentDialogue();
     void PlayerCharacter_UpdatePlayer3d();
     void QueueUnEquipObject(TESForm*, int, int, int, bool, int);
     bool UnEquipObject(class TESBoundObject*, int, class ExtraDataList*, bool, bool, bool);
     void __thiscall RemoveEntry(Entry*);
     void SetEffectValue(int, float, int);
-    bool FUN_008a3b30();
-    void FUN_008c3c40(int a, int b);
+    bool Actor_IsMoving();
+    void Actor_UpdateMagic(int a, int b);
     Refr* Actor_GetCurrentPackageLocation();
     Refr* Actor_GetCurrentPackageTarget();
     void* Actor_GetBestFoodItem();
@@ -739,7 +739,7 @@ public:
     Actor* NiAVObject_GetRotate_006a9540();
     Path* GetString();
     Context* GetNavMeshInfo_0068efb0();
-    NiPoint3 FUN_005c3420();
+    NiPoint3 PathingLocation_GetLocation();
     int FUN_007058c0();
     bool GetByteAtE0();
     NiPoint3* TESAmmo_GetAmmoEffectList();
@@ -765,15 +765,15 @@ public:
     float GetAdjustedAngle();
     using MobileObject::GetActorHeight;
     float GetActorHeight();
-    bool IsSwimming_005a2030() const;
+    bool Actor_IsSwimming() const;
     float Actor_GetSneakHeight(int abEyeLevel);
-    float TESObjectREFR_GetScale_00567400();
-    float GetGravity_00966980();
+    float TESObjectREFR_GetScale_2();
+    float BGSProjectile_GetGravity();
     bool GetHitScan() const;
     TESObjectWEAP* BGSProjectile_GetExplosion();
     TESObjectWEAP* GetCurrentCombatStyle();
     int GetFieldBC();
-    float FUN_00931d70() const;
+    float MobileObject_GetLooking() const;
     bool vfn_0100();
     CombatPoint3* vfn_01d8(CombatPoint3* p);
     CombatPoint3* vfn_01dc(CombatPoint3* p);

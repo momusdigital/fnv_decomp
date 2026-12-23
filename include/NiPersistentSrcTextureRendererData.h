@@ -39,9 +39,9 @@ public:
 
     void LinkPalette(NiStream& stream);
     void AppendToStrings(ViewerArray* pkStrings);
-    bool RegisterStreamables_00a98170(NiStream& stream);
-    bool IsEqual_00a982f0(NiObject* object);
-    void FUN_00a984b0(NiStream& stream);
+    bool NiPersistentSrcTextureRendererData_RegisterStreamables(NiStream& stream);
+    bool NiPersistentSrcTextureRendererData_IsEqual(NiObject* object);
+    void NiPersistentSrcTextureRendererData_SaveBinary(NiStream& stream);
     unsigned int GetWidth(unsigned int level = 0) const;
     unsigned int GetHeight(unsigned int level = 0) const;
     const unsigned int& GetMipmapLevels() const;

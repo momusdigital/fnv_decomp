@@ -113,8 +113,8 @@ unsigned char* PathingCoverLocation_ComputeKey(int aiBase, unsigned short ausInd
 }
 
 // @fnv 0x006e4820
-// src: XBOX_PDB 0x006e4820
-bool PathingCoverLocation::IsLedgeCover_006e4820()
+// src: XBOX_RETAIL_PDB 0x824ca9c0 (was XBOX_PDB)
+bool PathingCoverLocation::PathingCoverLocation_IsLedgeCover()
 {
     return cCoverHeight == 2;
 }
@@ -153,9 +153,9 @@ PathingCoverLocation& PathingCoverLocation::operator=(const PathingCoverLocation
     return *this;
 }
 
-struct FUN_006def40_Class
+struct PathingLocation_View14 // src: XBOX_RETAIL_PDB 0x824c4bd8 (old: FUN_006def40_Class)
 {
-    void FUN_006def40(BGSSaveFormBuffer* apSaveGameBuffer);
+    void PathingLocation_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 // Calls the base save routine, then writes three 12-byte blocks and seven single bytes from offsets 0x28 through 0x52 into the buffer.
 // @fnv 0x006e48a0
@@ -163,7 +163,7 @@ struct FUN_006def40_Class
 // pdb params: apSaveGameBuffer
 void PathingCoverLocation::SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    ((FUN_006def40_Class*)this)->FUN_006def40(apSaveGameBuffer);
+    ((PathingLocation_View14*)this)->PathingLocation_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&LeftVertex, 12, 0);
     apSaveGameBuffer->SaveData(&RightVertex, 12, 0);
     apSaveGameBuffer->SaveData(&EdgeDirection, 12, 0);
@@ -308,9 +308,9 @@ void CoverPathingRequestCover::CopyToCover(CoverPathingRequest* apDest)
 
 
 
-struct FUN_006e4650_class
+struct PathingCoverLocation_View // src: XBOX_RETAIL_PDB 0x824cada8 (old: FUN_006e4650_class)
 {
-    bool FUN_006dd610(NavMeshPtr& aRetNavMesh);
+    bool PathingLocation_GetNavMesh(NavMeshPtr& aRetNavMesh);
     unsigned short GetShortValueAtOffset24(NiPointer<PathingSolution>& sol);
     bool PathingCoverLocation_CheckDynamicCoverValid(int aiLastMovedTime);
 };
@@ -320,10 +320,10 @@ struct FUN_006e4650_class
 // pdb: PathingCoverLocation::CheckDynamicCoverValid | PathingRequestCover.obj | retail, upstream name already matches, high
 // pdb params: aiLastMovedTime
 // pdb locals: spnavMesh, spObstacle
-bool FUN_006e4650_class::PathingCoverLocation_CheckDynamicCoverValid(int aiLastMovedTime)
+bool PathingCoverLocation_View::PathingCoverLocation_CheckDynamicCoverValid(int aiLastMovedTime)
 {
     NavMeshPtr nm;
-    if (FUN_006dd610(nm))
+    if (PathingLocation_GetNavMesh(nm))
     {
         NiPointer<PathingSolution> sol(0);
         if (nm->GetObstacleForTriangle(GetShortValueAtOffset24(sol)) && *(int*)((char*)sol.operator->() + 0x70) == aiLastMovedTime)
@@ -332,30 +332,30 @@ bool FUN_006e4650_class::PathingCoverLocation_CheckDynamicCoverValid(int aiLastM
     return false;
 }
 
-struct S_006e4570_NavMesh : NavMesh
+struct TESForm_View119 : NavMesh // src: XBOX_DEBUG_PDB 0x824a09f0 (old: S_006e4570_NavMesh)
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int TESForm_GetFormID();
 };
 
-// Looks up a navmesh triangle via FUN_006dd640 and returns FUN_006e4630's result for that triangle and unk51, or null if lookup fails.
+// Looks up a navmesh triangle via PathingLocation_GetNavMeshAndTriangle and returns FUN_006e4630's result for that triangle and unk51, or null if lookup fails.
 // @fnv 0x006e4570
-// src: XBOX_PDB 0x006e4570
+// src: XBOX_RETAIL_PDB 0x824cac90 (was XBOX_PDB)
 // pdb: PathingCoverLocation::GetKey | PathingRequestCover.obj | debug, call graph, medium
 // pdb locals: spnavMesh, striangle
-unsigned char* PathingCoverLocation::GetKey_006e4570()
+unsigned char* PathingCoverLocation::PathingCoverLocation_GetKey()
 {
     NavMeshPtr navMesh;
     unsigned short triangleIndexA = 0;
-    if (FUN_006dd640(&navMesh, &triangleIndexA))
+    if (PathingLocation_GetNavMeshAndTriangle(&navMesh, &triangleIndexA))
     {
-        return PathingCoverLocation_ComputeKey(((S_006e4570_NavMesh*)navMesh.operator->())->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), triangleIndexA, cEdge);
+        return PathingCoverLocation_ComputeKey(((TESForm_View119*)navMesh.operator->())->TESForm_GetFormID(), triangleIndexA, cEdge);
     }
     return 0;
 }
 
-struct S_006e4740
+struct PathingCoverLocation_View2 // src: XBOX_RETAIL_PDB 0x824caec8 (old: S_006e4740)
 {
-    bool FUN_006dd610(NavMeshPtr& aRetNavMesh);
+    bool PathingLocation_GetNavMesh(NavMeshPtr& aRetNavMesh);
     unsigned short GetShortValueAtOffset24(NiPointer<PathingSolution>& sol);
     int PathingCoverLocation_GetDynamicCoverObstacleTimeStamp();
 };
@@ -363,10 +363,10 @@ struct S_006e4740
 // src: XBOX_PDB 0x006e4740
 // pdb: PathingCoverLocation::GetDynamicCoverObstacleTimeStamp | PathingRequestCover.obj | retail, upstream name already matches, high
 // pdb locals: spnavMesh, spObstacle
-int S_006e4740::PathingCoverLocation_GetDynamicCoverObstacleTimeStamp()
+int PathingCoverLocation_View2::PathingCoverLocation_GetDynamicCoverObstacleTimeStamp()
 {
     NavMeshPtr nm;
-    if (FUN_006dd610(nm))
+    if (PathingLocation_GetNavMesh(nm))
     {
         NiPointer<PathingSolution> sol(0);
         if (nm->GetObstacleForTriangle(GetShortValueAtOffset24(sol)))
@@ -380,7 +380,7 @@ int S_006e4740::PathingCoverLocation_GetDynamicCoverObstacleTimeStamp()
 struct PointCalc : NiPoint3
 {
     PointCalc SubtractIntoVector(const NiPoint3& other) const;
-    double FUN_004a7290() const;
+    double NiPoint3_SqrLength() const;
 };
 // @fnv 0x006e4840
 // src: XBOX_PDB 0x006e4840
@@ -391,14 +391,14 @@ bool PathingCoverLocation::IsLeftSideClosest(const NiPoint3& arPoint)
 {
     PointCalc vecA = ((const PointCalc&)LeftVertex).SubtractIntoVector(arPoint);
     PointCalc vecB = ((const PointCalc&)RightVertex).SubtractIntoVector(arPoint);
-    if (vecA.FUN_004a7290() < vecB.FUN_004a7290())
+    if (vecA.NiPoint3_SqrLength() < vecB.NiPoint3_SqrLength())
         return true;
     return false;
 }
 
 typedef unsigned int E41E0size_t;
 
-struct FUN_006e41e0
+struct PathingRequestCover_View // src: XBOX_RETAIL_PDB 0x824cac38 (old: FUN_006e41e0)
 {
     int unk04;
     int unk08;
@@ -459,13 +459,14 @@ struct FUN_006e41e0
     int unkE4;
     int unkE8;
 
-    FUN_006e41e0();
-    virtual ~FUN_006e41e0();
+    PathingRequestCover_View();
+    virtual ~PathingRequestCover_View();
 
     static void operator delete(void* pvMem, E41E0size_t uiSize);
 };
 
 // @fnv 0x006e41e0
+// src: XBOX_RETAIL_PDB 0x824cac38
 // pdb: PathingRequestCover::`scalar deleting destructor' | PathingRequestCover.obj | retail, vtable slot, high
-FUN_006e41e0::FUN_006e41e0()
+PathingRequestCover_View::PathingRequestCover_View()
 {}

@@ -84,7 +84,7 @@ inline float QuaternionSqrt(float value)
     volatile float result = (float)sqrt(value);
     return result;
 }
-extern const unsigned int DAT_011a9e98[3];
+extern const unsigned int crt_next[3]; // src: XBOX_RETAIL_PDB 0x83043b9c (old: DAT_011a9e98)
 __forceinline NiQuaternion::NiQuaternion()
 {}
 // Builds the quaternion components from a rotation matrix, using the trace branch or the largest-diagonal branch.
@@ -112,8 +112,8 @@ void NiQuaternion::FromRotationMatrix(const NiMatrix3& rot)
             uiAxis = 1;
         if (matrix[2][2] > matrix[uiAxis][uiAxis])
             uiAxis = 2;
-        unsigned int uiNextAxis = DAT_011a9e98[uiAxis];
-        unsigned int uiLastAxis = DAT_011a9e98[uiNextAxis];
+        unsigned int uiNextAxis = crt_next[uiAxis];
+        unsigned int uiLastAxis = crt_next[uiNextAxis];
         root = QuaternionSqrt(matrix[uiAxis][uiAxis] - matrix[uiNextAxis][uiNextAxis] -
                               matrix[uiLastAxis][uiLastAxis] + 1.0f);
         float* apComponents[3] = {&m_fX, &m_fY, &m_fZ};
@@ -154,13 +154,13 @@ void __fastcall NiQuaternion_Squad(NiQuaternion* self, int edx, float afTime, co
     self->Slerp(2.0f * afTime * (1.0f - afTime), q1, q2);
 }
 
-extern unsigned char DAT_011F3FE4;
+extern unsigned char NiBSplineTransformInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831055f4 (old: DAT_011F3FE4)
 
 // @fnv 0x00a4ffe0
 // src: COMMUNITY 0x00a4ffe0
 unsigned char* __cdecl NiBSplineTransformInterpolator_GetRTTI()
 {
-    return &DAT_011F3FE4;
+    return &NiBSplineTransformInterpolator_ms_RTTI;
 }
 
 extern float DAT_011F3FEC;
@@ -303,7 +303,7 @@ void NiQuaternion::Snap()
 struct Quaternion
 {
     float w, x, y, z;
-    Quaternion* MultiplyQuaternion(Quaternion* out, const Quaternion* right);
+    Quaternion* NiQuaternion_OperatorMultiply(Quaternion* out, const Quaternion* right);
 };
 Quaternion* __cdecl NiQuaternion_Log(Quaternion* out, const Quaternion* in);
 void __cdecl NiQuaternion_Exp(Quaternion* out, const Quaternion* in);
@@ -326,11 +326,11 @@ Quaternion* __cdecl NiQuaternion_Intermediate(Quaternion* output, const Quaterni
 
     Quaternion qProductNext;
     Quaternion qLogNext;
-    volatile Quaternion* pLogNext = NiQuaternion_Log(&qLogNext, inverse.MultiplyQuaternion(&qProductNext, next));
+    volatile Quaternion* pLogNext = NiQuaternion_Log(&qLogNext, inverse.NiQuaternion_OperatorMultiply(&qProductNext, next));
 
     Quaternion qProductPrev;
     Quaternion qLogPrev;
-    Quaternion* pLogPrev = NiQuaternion_Log(&qLogPrev, inverse.MultiplyQuaternion(&qProductPrev, previous));
+    Quaternion* pLogPrev = NiQuaternion_Log(&qLogPrev, inverse.NiQuaternion_OperatorMultiply(&qProductPrev, previous));
 
     inverse.w = pLogNext->w + pLogPrev->w;
     inverse.x = pLogNext->x + pLogPrev->x;
@@ -345,7 +345,7 @@ Quaternion* __cdecl NiQuaternion_Intermediate(Quaternion* output, const Quaterni
 
     Quaternion qExponential;
     NiQuaternion_Exp(&qExponential, &qScaled);
-    current->MultiplyQuaternion(output, &qExponential);
+    current->NiQuaternion_OperatorMultiply(output, &qExponential);
     return output;
 }
 

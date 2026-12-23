@@ -134,8 +134,8 @@ void __thiscall FUN_00dee7f0_class::hkpPointToPathConstraintData_getConstraintIn
     *(int*)((char*)a + 0xc) = 8;
 }
 
-extern int DAT_010da004;
-extern int _DAT_0102e388;
+extern int hkpPointToPathConstraintData_vftable; // src: EXE 0x010da004 (old: DAT_010da004)
+extern int hkBaseObject_vftable_View; // src: EXE 0x0102e388 (old: _DAT_0102e388)
 struct FUN_00dee7d0_class
 {
     void* m_vft;
@@ -151,10 +151,10 @@ struct FUN_00dee7d0_class
 void __thiscall FUN_00dee7d0_class::Destroy()
 {
     hkReferencedObject* p = m_obj;
-    m_vft = &DAT_010da004;
+    m_vft = &hkpPointToPathConstraintData_vftable;
     if (p)
         p->removeReference();
-    m_vft = &_DAT_0102e388;
+    m_vft = &hkBaseObject_vftable_View;
 }
 
 // @fnv 0x00dee740
@@ -164,9 +164,9 @@ int __cdecl Object_ComputeValue_00dee740()
     return 3;
 }
 
-struct FUN_00c7f640_Class
+struct hkVector4_View17 // src: XBOX_RETAIL_PDB 0x82936850 (old: FUN_00c7f640_Class)
 {
-    void __thiscall setTransformedPos_00c7f640(unsigned int arg, void* position);
+    void __thiscall hkVector4_setTransformedPos(unsigned int arg, void* position);
 };
 class FUN_00dee820_Class
 {
@@ -196,13 +196,13 @@ class FUN_00dee820_Class
     unsigned int unk58;
     unsigned int unk5c;
     unsigned int m_60;
-    void hkpPointToPathConstraintData_calcPivot(unsigned int a, FUN_00c7f640_Class* owner);
+    void hkpPointToPathConstraintData_calcPivot(unsigned int a, hkVector4_View17* owner);
 };
 // @fnv 0x00dee820
 // src: HAVOK_LIB 0x00dee820
-void FUN_00dee820_Class::hkpPointToPathConstraintData_calcPivot(unsigned int uiValue, FUN_00c7f640_Class* owner)
+void FUN_00dee820_Class::hkpPointToPathConstraintData_calcPivot(unsigned int uiValue, hkVector4_View17* owner)
 {
-    owner->setTransformedPos_00c7f640(uiValue, &m_60);
+    owner->hkVector4_setTransformedPos(uiValue, &m_60);
 }
 
 class hkObjectDEE8
@@ -238,11 +238,11 @@ inline hkpConstraintAtom::hkpConstraintAtom(AtomType type) : m_type(type)
 inline hkpBridgeConstraintAtom::hkpBridgeConstraintAtom() : hkpConstraintAtom(TYPE_BRIDGE)
 {}
 
-class FUN_00dee750 : public hkpConstraintData
+class hkpPointToPathConstraintData_View3 : public hkpConstraintData // src: EXE 0x010da004 (old: FUN_00dee750)
 {
   public:
-    FUN_00dee750() throw();
-    virtual ~FUN_00dee750() throw();
+    hkpPointToPathConstraintData_View3() throw();
+    virtual ~hkpPointToPathConstraintData_View3() throw();
 
     hkpBridgeAtoms m_kBridgeAtoms;
     void* m_path;
@@ -252,9 +252,10 @@ class FUN_00dee750 : public hkpConstraintData
 };
 
 // @fnv 0x00dee750
+// src: XBOX_RETAIL_PDB 0x82afa3e0
 // pdb: hkpPointToPathConstraintData::hkpPointToPathConstraintData | hkpPointToPathConstraintData.obj | retail, call graph (shared callers), medium
 // pdb params: f
-FUN_00dee750::FUN_00dee750() throw() : m_path(0), m_fFriction(0.0f), m_cOrientationConstraintType(1)
+hkpPointToPathConstraintData_View3::hkpPointToPathConstraintData_View3() throw() : m_path(0), m_fFriction(0.0f), m_cOrientationConstraintType(1)
 {
     m_kLocalTransforms[0].setIdentity();
     m_kLocalTransforms[1].setIdentity();
@@ -281,7 +282,7 @@ struct PathFrameScratch
     hkTransform res;
 };
 
-struct Obj_00dee870
+struct hkpPointToPathConstraintData_View4 // src: XBOX_RETAIL_PDB 0x82afa598 (old: Obj_00dee870)
 {
     int unk00;
     int unk04;
@@ -306,7 +307,7 @@ struct Obj_00dee870
 // pdb: hkpPointToPathConstraintData::setInWorldSpace | hkpPointToPathConstraintData.obj | retail, upstream name already matches, high
 // pdb params: ws_T_Aos, ws_T_Ros, pivotWs, path, os_T_Rks
 // pdb locals: os_T_Aks, os_T_RAks, ws_T_Rks, rightR, tangent, ks_T_Rks, pathPoint
-void Obj_00dee870::hkpPointToPathConstraintData_setInWorldSpace(void* ws_T_Aos, void* ws_T_Ros, void* pivotWs, void* path, void* os_T_Rks)
+void hkpPointToPathConstraintData_View4::hkpPointToPathConstraintData_setInWorldSpace(void* ws_T_Aos, void* ws_T_Ros, void* pivotWs, void* path, void* os_T_Rks)
 {
     hkTransform xform;
     hkTransform tmpMat;
@@ -355,7 +356,7 @@ struct hkpPointToPathAtoms
 class hkpPointToPathConstraintData : public hkpConstraintData
 {
   public:
-    void setInBodySpace_00deea00(const hkVector4& pivotA, const hkVector4& pivotB, hkpParametricCurve* path);
+    void setInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB, hkpParametricCurve* path);
 
     unsigned int unk0C, unk10, unk14;
     hkpParametricCurve* m_path;
@@ -365,11 +366,11 @@ class hkpPointToPathConstraintData : public hkpConstraintData
 
 // Replaces the parametric curve path, updating reference counts, and sets the bridge atom local frame translations from the given pivots.
 // @fnv 0x00deea00
-// src: XBOX_PDB 0x00deea00
+// src: XBOX_RETAIL_PDB 0x82afa758 (was XBOX_PDB)
 // pdb: hkpPointToPathConstraintData::setInBodySpace | hkpPointToPathConstraintData.obj | retail, object-file gap fill, high
 // pdb params: pivotA, pivotB, path
 // pdb locals: assertBuf, ostr
-void hkpPointToPathConstraintData::setInBodySpace_00deea00(const hkVector4& pivotA, const hkVector4& pivotB,
+void hkpPointToPathConstraintData::setInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB,
                                                 hkpParametricCurve* path)
 {
     if (path)
@@ -617,7 +618,7 @@ void PointToPathData::hkpPointToPathConstraintData_buildJacobian(const QueryIn& 
             m_path->FindNearestPoint(runtime->m_fValueAtOffset38, reinterpret_cast<const VectorQ&>(pivotInPathSpace),
                                      reinterpret_cast<VectorQ&>(pivotInPathSpace));
 
-        pathPointWs.setTransformedPos_00c7f640(pathToWorld, pivotInPathSpace);
+        pathPointWs.hkVector4_setTransformedPos(pathToWorld, pivotInPathSpace);
 
         m_path->GetTangentAt(runtime->m_fValueAtOffset38, reinterpret_cast<VectorQ&>(pivotInPathSpace));
         tangentWs.hkVector4_setRotatedDir(reinterpret_cast<const hkRotation&>(pathToWorld), pivotInPathSpace);
@@ -713,13 +714,14 @@ PathDeleteRouter* __cdecl hkMemoryRouter_getInstance();
 struct PathDeleteData : hkpPointToPathConstraintData
 {
     void __thiscall Destroy();
-    void* __thiscall FUN_00deef10(unsigned char flags);
+    void* __thiscall hkpPointToPathConstraintData_ScalarDeletingDestructor(unsigned char flags);
 };
 
 // Calls the base destructor, then if flags bit 0 is set, releases this block through the router heap using m_usMemSizeAndFlags, and returns this.
 // @fnv 0x00deef10
+// src: XBOX_RETAIL_PDB 0x82afacc8
 // pdb: hkpPointToPathConstraintData::`scalar deleting destructor' | hkpPointToPathConstraintData.obj | retail, vtable slot, high
-void* __thiscall PathDeleteData::FUN_00deef10(unsigned char flags)
+void* __thiscall PathDeleteData::hkpPointToPathConstraintData_ScalarDeletingDestructor(unsigned char flags)
 {
     Destroy();
     if (flags & 1)

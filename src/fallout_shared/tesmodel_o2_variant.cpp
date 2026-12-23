@@ -9,7 +9,7 @@
 typedef char _sizecheck_TESTextureList[sizeof(FileEntryList) == 8 ? 1 : -1];
 #endif
 #line 10
-struct FUN_008c1be0_shell
+struct bhkTTNode_View7 // src: XBOX_DEBUG_PDB 0x82c2e9d0 (confidence: medium) (old: FUN_008c1be0_shell)
 {
     void bhkTTNode_TESObjectREFR_GetFlags(int param_1);
 };
@@ -17,9 +17,9 @@ struct FUN_004898c0_shell
 {
     void BSArchive_GetFlag_(int param_1);
 };
-extern bool DAT_011acdf8;
+extern bool ArchiveManager_bUseArchives; // src: XBOX_RETAIL_PDB 0x83032fc8 (old: DAT_011acdf8)
 bool ArchiveManager_ArchivesEnabled();
-struct FUN_004890e0_shell
+struct TESModel_View10 // src: XBOX_RETAIL_PDB 0x822d01e8 (old: FUN_004890e0_shell)
 {
     void ForwardToMember();
 };

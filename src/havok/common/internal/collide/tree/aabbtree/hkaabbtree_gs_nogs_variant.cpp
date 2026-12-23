@@ -70,7 +70,7 @@ struct ElemPool {
     void Grow(int size, int rootNode, int rootIdx);
     int AllocElem(int a, int b, const Elem& e);
 };
-struct FUN_00d9ce00_Class
+struct hkAabbTree_NodeManager // src: XBOX_RETAIL_PDB 0x82a8ecd0 (old: FUN_00d9ce00_Class)
 {
     int base;
     int value;
@@ -213,7 +213,7 @@ struct S_00d9d650_Node
         m_28 |= 0x80000000;
     }
 };
-struct S_00d9d650_Pool
+struct hkAabbTree_NodeManager_View // src: XBOX_RETAIL_PDB 0x82a8ecd0 (old: S_00d9d650_Pool)
 {
     void hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_NodeManager_reserve(int size, S_00d9d650_Node** rootNode, int* rootIdx);
     S_00d9d650_Node* PopItem(S_00d9d650_Node** root, int* a, int* b);
@@ -227,9 +227,9 @@ struct S_00d9d650_Tree
     S_00d9d650_Node* m_pTreeNode;
     int m_14;
     int m_iNodeCount;
-    S_00d9d650_Pool m_kNodePool;
+    hkAabbTree_NodeManager_View m_kNodePool;
 
-    void ProcessEntries_00d9d1c0(S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Node* root, S_00d9d650_Array<int>& out, int depth);
+    void hkAabbTree_buildTreeInternal(S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Node* root, S_00d9d650_Array<int>& out, int depth);
     void MergeNode(S_00d9d650_Node* root, int a, int b);
     void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_checkConsistency(S_00d9d650_Node* root, int skipNode);
     void BuildTree(const S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Array<int>& out) throw();
@@ -255,7 +255,7 @@ struct TrackedArray_d9c520
     unsigned int count;
     int capacity;
 };
-struct Pool_d9c520
+struct hkAabbTree_View12 // src: XBOX_RETAIL_PDB 0x82a8ee10 (old: Pool_d9c520)
 {
     int unk00;
     int unk04;
@@ -279,7 +279,7 @@ class FreeListD9C7 {
 public:
     void Hkaabbtree_AppendElement_Thunk(NodeD9C7* pkNode);
 };
-class FUN_00d9c7d0_C {
+class hkAabbTree_View4 { // src: XBOX_RETAIL_PDB 0x82a8f100 (old: FUN_00d9c7d0_C)
 public:
     char unk00[0x10];
     NodeD9C7* m_pkTreeNode;
@@ -291,15 +291,15 @@ public:
     void hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal(NodeD9C7* pkNode, NodeD9C7** ppkOut);
     void hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_remove(NodeD9C7* leafIdx);
 };
-extern hkVector4 DAT_01267e30;
+extern hkVector4 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 struct Range {
     unsigned int m_kPointA;
     unsigned int m_kPointB;
     unsigned int m_iThirdValue;
     Range() : m_kPointA(0), m_kPointB(0), m_iThirdValue(0x80000000u) {}
 };
-struct FUN_00d9c110_cls {
-    virtual ~FUN_00d9c110_cls();
+struct hkAabbTree_View9 { // src: XBOX_RETAIL_PDB 0x82a8e7e8 (old: FUN_00d9c110_cls)
+    virtual ~hkAabbTree_View9();
     unsigned int m10;
     unsigned int m14;
     unsigned int m18;
@@ -312,7 +312,7 @@ struct FUN_00d9c110_cls {
     hkVector4 m50;
     hkVector4 m60;
     hkVector4 m70;
-    FUN_00d9c110_cls();
+    hkAabbTree_View9();
 };
 struct Handle_d9c4 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
@@ -331,7 +331,7 @@ extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_min_ps(__m128, __m128);
 extern "C" __m128 _mm_max_ps(__m128, __m128);
 
-extern const __m128 DAT_011b6d70;
+extern const __m128 hkVector4Util_hkAabbUint32MaxVal; // src: XBOX_RETAIL_PDB 0x8303b480 (old: DAT_011b6d70)
 
 struct S00d9c610_Aabb {
     hkVector4 m_kMinimumCorner;
@@ -363,9 +363,9 @@ __forceinline void S00d9c610_convertToUint32WithClip(const hkVector4& in, const 
 
 __forceinline void S00d9c610_convertAabbToUint32(const S00d9c610_Aabb& aabb, const hkVector4& offsetLow, const hkVector4& offsetHigh, const hkVector4& scale, S00d9c610_AabbUint32& aabbOut)
 {
-    hkVector4 maxVal; maxVal.m_vComponents = DAT_011b6d70;
-    S00d9c610_convertToUint32WithClip(aabb.m_kMinimumCorner, offsetLow, scale, DAT_01267e30, maxVal, aabbOut.m_kMinimumCorner);
-    S00d9c610_convertToUint32WithClip(aabb.m_kMaximumCorner, offsetHigh, scale, DAT_01267e30, maxVal, aabbOut.m_kMaximumCorner);
+    hkVector4 maxVal; maxVal.m_vComponents = hkVector4Util_hkAabbUint32MaxVal;
+    S00d9c610_convertToUint32WithClip(aabb.m_kMinimumCorner, offsetLow, scale, hkVector4Zero, maxVal, aabbOut.m_kMinimumCorner);
+    S00d9c610_convertToUint32WithClip(aabb.m_kMaximumCorner, offsetHigh, scale, hkVector4Zero, maxVal, aabbOut.m_kMaximumCorner);
 }
 
 struct S00d9c610_TreeAabb16 {
@@ -408,7 +408,7 @@ struct S00d9c610_NodeManager {
     S00d9c610_Node* GetEntryOffset(unsigned short idx);
 };
 
-struct S00d9c610_AabbTree {
+struct hkAabbTree_View5 { // src: XBOX_RETAIL_PDB 0x82a8d9d0 (old: S00d9c610_AabbTree)
     void* vtbl;
     unsigned int unk04, unk08, unk0c;
     S00d9c610_Node* m_pAabbRootNode;
@@ -420,7 +420,7 @@ struct S00d9c610_AabbTree {
     hkVector4 m_kAabbMin;
     hkVector4 m_kAabbMaximum;
     hkVector4 m_kAabbScale;
-    void ProcessEntries_00d9b580(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx);
+    void hkAabbTree_addLeafInternal_2(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx);
     unsigned short hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_add(const S00d9c610_Aabb& aabb, void* userData);
 };
 
@@ -429,7 +429,7 @@ struct S00d9c610_AabbTree {
 // pdb: hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::add | hkAabbTree.obj | retail, object-file gap fill, high
 // pdb params: aabb, userData
 // pdb locals: leaf, newInternalNodeIdx
-unsigned short S00d9c610_AabbTree::hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_add(const S00d9c610_Aabb& aabb, void* userData)
+unsigned short hkAabbTree_View5::hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_add(const S00d9c610_Aabb& aabb, void* userData)
 {
     S00d9c610_AabbUint32 qAabb;
     S00d9c610_convertAabbToUint32(aabb, m_kAabbMin, m_kAabbMaximum, m_kAabbScale, qAabb);
@@ -452,7 +452,7 @@ unsigned short S00d9c610_AabbTree::hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_un
     {
         unsigned short scratchNodeIdx;
         m_kNodeManager.PopGlyphRecord(m_pAabbRootNode, m_usManagerValue, scratchNodeIdx);
-        ProcessEntries_00d9b580(m_usManagerValue, leafIdx, scratchNodeIdx);
+        hkAabbTree_addLeafInternal_2(m_usManagerValue, leafIdx, scratchNodeIdx);
     }
     m_iNodeCount++;
     return leafIdx;

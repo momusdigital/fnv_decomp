@@ -109,7 +109,7 @@ void __fastcall BGSBipedModelList_Save(BGSBipedModelList* component)
 }
 
 void __cdecl _FUN_00485910(unsigned int, unsigned int);
-struct FUN_00479350_shell
+struct BGSEquipType_View2 // src: XBOX_DEBUG_PDB 0x82580900 (old: FUN_00479350_shell)
 {
     void BGSEquipType_Save();
 };
@@ -117,7 +117,7 @@ struct FUN_00479350_shell
 // src: COMMUNITY 0x00479350
 // pdb: BGSEquipType::Save | BGSEquipType.obj | debug, upstream name already matches, high
 // pdb locals: itempint
-void FUN_00479350_shell::BGSEquipType_Save()
+void BGSEquipType_View2::BGSEquipType_Save()
 {
     unsigned int tempint;
     tempint = *(unsigned int*)((char*)this + 4);

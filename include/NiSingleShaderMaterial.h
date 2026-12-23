@@ -24,7 +24,7 @@ public:
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -39,7 +39,7 @@ public:
     virtual void ReleaseShader();
     virtual void vf21();
 
-    NiSingleShaderMaterial* NiSingleShaderMaterial_00aa06f0(void* name, const char* filename, bool createShader);
+    NiSingleShaderMaterial* NiSingleShaderMaterial_Constructor(void* name, const char* filename, bool createShader);
     NiSingleShaderMaterial* Destroy(unsigned char flags);
     void BaseCleanup();
 

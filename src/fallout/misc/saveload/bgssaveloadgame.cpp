@@ -141,10 +141,10 @@ void BGSSaveLoadGame::FormReconstructionMap(TESObjectCELL* cell)
         return;
     LoadForm(reinterpret_cast<TESForm*>(cell));
     BGSReconstructFormsInAllFilesMap forms;
-    pReferencesMap->LoadCellReferences(cell, &forms);
-    SetLoadingMovedRefs_00849c00(true);
+    pReferencesMap->LoadReferencesForCell(cell, &forms);
+    BGSSaveLoadGame_SetLoadingMovedRefs(true);
     forms.BuildMap();
-    SetLoadingMovedRefs_00849c00(false);
+    BGSSaveLoadGame_SetLoadingMovedRefs(false);
     unsigned int iCount = forms.GetCount_00849c80();
     for (unsigned int index = 0; index < iCount; ++index)
     {
@@ -182,14 +182,14 @@ struct FormBufferContext
 typedef char _sizecheck_BGSUnloadedFormBuffer[sizeof(FormBufferContext) == 4 ? 1 : -1];
 #endif
 #line 181
-struct FUN_006665a0_shell : public FormBufferContext
+struct DoorTeleportData_View : public FormBufferContext // src: XBOX_DEBUG_PDB 0x824c5550 (old: FUN_006665a0_shell)
 {
     void ClearBuffer_006665a0();
 };
 
 // @fnv 0x006665a0
 // src: GUESS 0x006665a0 (confidence: medium)
-void FUN_006665a0_shell::ClearBuffer_006665a0()
+void DoorTeleportData_View::ClearBuffer_006665a0()
 {
     pBuffer = 0;
 }
@@ -268,8 +268,8 @@ struct TLSData_00849c00
 static __declspec(thread) TLSData_00849c00 g_tlsData_00849c00;
 
 // @fnv 0x00849c00
-// src: COMMUNITY 0x00849c00
-void BGSSaveLoadGame::SetLoadingMovedRefs_00849c00(bool abValue)
+// src: XBOX_DEBUG_PDB 0x82b7af08 (was COMMUNITY)
+void BGSSaveLoadGame::BGSSaveLoadGame_SetLoadingMovedRefs(bool abValue)
 {
     if (abValue)
         g_tlsData_00849c00.uiFlags |= 2;
@@ -286,7 +286,7 @@ unsigned int BGSReconstructFormsInAllFilesMap::GetCount_00849c80()
     return ((FormChangeMap*)((char*)this + 0x10))->GetCombinedFlags();
 }
 
-struct ST_00849cc0
+struct BGSSaveLoadGame_View15 // src: XBOX_RETAIL_PDB 0x825f7118 (old: ST_00849cc0)
 {
     char pad[0x10];
     BGSSaveLoadGame* pGame;
@@ -296,7 +296,7 @@ struct ST_00849cc0
 // src: COMMUNITY 0x00849cc0
 // pdb: BGSSaveLoadGame::HasReferenceChangedCells | BGSSaveLoadGame.obj | retail, upstream name already matches, high
 // pdb params: aiFormID
-bool ST_00849cc0::BGSSaveLoadGame_HasReferenceChangedCells(unsigned int aiFormID)
+bool BGSSaveLoadGame_View15::BGSSaveLoadGame_HasReferenceChangedCells(unsigned int aiFormID)
 {
     return pGame->ContainsReference(aiFormID);
 }
@@ -501,7 +501,7 @@ struct ReferencesMapH
 struct ReconstructFormsH
 {
     void BGSReconstructFormsInAllFilesMap_AddReference(TESObjectCELL* apParentCell, unsigned int aiRefID, bool aiFlags);
-    void BGSReconstructFormsInAllFilesMap_AddReference_008438b0(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, unsigned int aiRefID, bool aiFlags);
+    void BGSReconstructFormsInAllFilesMap_AddReference_2(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, unsigned int aiRefID, bool aiFlags);
 };
 unsigned int __cdecl BGSSaveLoadInitialData_LoadInitialDataStruct_0(SaveLoadFile* file, int type, ReferencePlacementData* data);
 TESForm* __cdecl BGSSaveLoadInitialData_CreateReference(unsigned int aiFormID, ReferencePlacementData* apReferenceInitialData, TESForm* apPreExistingForm);
@@ -586,7 +586,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(::SaveLoadFile* apFile, BGSLoadFo
                     (*(ReconstructFormsH**)((char*)this + 0x20))->BGSReconstructFormsInAllFilesMap_AddReference(pcell, iformID, false);
                 else
                     (*(ReconstructFormsH**)((char*)this + 0x20))
-                        ->BGSReconstructFormsInAllFilesMap_AddReference_008438b0(pworld, refData.m_iGridPositionX, refData.m_iGridCoordinateY, iformID, false);
+                        ->BGSReconstructFormsInAllFilesMap_AddReference_2(pworld, refData.m_iGridPositionX, refData.m_iGridCoordinateY, iformID, false);
                 apLoadGameBuffer->FUN_0042ce50(true);
                 apLoadGameBuffer->SetFormPending(true);
             }
@@ -764,15 +764,16 @@ void BGSSaveLoadGame::Destroy()
 class SaveLoadGameFileLists : public BGSSaveLoadGame
 {
 public:
-    void SaveCompiledFileList(void*);
+    void BGSSaveLoadGame_SavePluginList(void*);
     bool BGSSaveLoadGame_LoadPluginList(void*);
 };
 
 // @fnv 0x00847590
+// src: XBOX_RETAIL_PDB 0x825f60e0
 // pdb: BGSSaveLoadGame::SavePluginList | BGSSaveLoadGame.obj | retail, object-file run extension, low
 // pdb params: apFile
 // pdb locals: saveBuffer, apSaveGameBuffer, ccount, i, pfileName, pfile
-void SaveLoadGameFileLists::SaveCompiledFileList(void* apFile)
+void SaveLoadGameFileLists::BGSSaveLoadGame_SavePluginList(void* apFile)
 {
     BGSSaveGameBuffer buffer;
     BGSSaveGameBuffer* pbuffer = &buffer;
@@ -784,7 +785,7 @@ void SaveLoadGameFileLists::SaveCompiledFileList(void* apFile)
         const char* pFileName = pFile->GetName();
         pbuffer->SaveString(pFileName, 0);
     }
-    buffer.FUN_00865c40(apFile);
+    buffer.BGSSaveGameBuffer_Save(apFile);
 }
 
 
@@ -843,14 +844,14 @@ CF845 CF845::BGSChangeFlags_GetDifference(int aiFlags)
     return CF845(~aiFlags & field0);
 }
 
-struct S00852950
+struct BGSCellNumericIDArrayMap_View3 // src: XBOX_RETAIL_PDB 0x82600d78 (old: S00852950)
 {
     void GetOrCreateEntryAdd(int, int);
 };
 struct S00849a70
 {
     int _pad[4];
-    S00852950 _m;
+    BGSCellNumericIDArrayMap_View3 _m;
     void ForwardToMember(int, int);
 };
 // Calls GetOrCreateEntryAdd on the member _m, forwarding both integer arguments.
@@ -874,7 +875,7 @@ bool BGSSaveLoadGame::GetOldChange(TESForm* apForm, FormChangeMask aiChanges)
 }
 
 namespace fnv_0084a840 {
-void __cdecl BGSSaveLoadHistory_Destroy(unsigned char);
+void __cdecl BGSSaveLoadGlobalData_RevertGlobalData(unsigned char);
 }  // namespace fnv_0084a840
 
 // @fnv 0x0084a840
@@ -883,7 +884,7 @@ void __cdecl BGSSaveLoadHistory_Destroy(unsigned char);
 void BGSSaveLoadGame::RevertAllChanges()
 {
     SetDeferInitForms(true);
-    fnv_0084a840::BGSSaveLoadHistory_Destroy(1);
+    fnv_0084a840::BGSSaveLoadGlobalData_RevertGlobalData(1);
     RevertCurrentChanges(0, 0);
     ClearFormChanges();
     SetDeferInitForms(false);
@@ -923,7 +924,7 @@ void BGSSaveLoadGame::DeleteForm(TESForm* apForm)
 
 struct SaveLoadChangeHistory
 {
-    void AddNoteWithArguments(char const*, char*);
+    void BGSSaveLoadHistory_AddNoteVarArgs(char const*, char*);
 };
 // @fnv 0x0084ab00
 // src: XBOX_PDB 0x0084ab00
@@ -931,21 +932,22 @@ struct SaveLoadChangeHistory
 // pdb params: apText, aList
 void BGSSaveLoadGame::SaveGameWarningFunction(const char* apText, char* aList)
 {
-    ((SaveLoadChangeHistory*)pHistory)->AddNoteWithArguments(apText, aList);
+    ((SaveLoadChangeHistory*)pHistory)->BGSSaveLoadHistory_AddNoteVarArgs(apText, aList);
 }
 
-struct FUN_0084ba20
+struct NiTMapBase_View3 // src: XBOX_DEBUG_PDB 0x82b7edf0 (old: FUN_0084ba20)
 {
-    virtual ~FUN_0084ba20();
+    virtual ~NiTMapBase_View3();
 };
-struct FUN_0084b9c0 : public FUN_0084ba20
+struct NiTMap_View82 : public NiTMapBase_View3 // src: XBOX_RETAIL_PDB 0x825f8068 (old: FUN_0084b9c0)
 {
-    virtual ~FUN_0084b9c0();
+    virtual ~NiTMap_View82();
 };
 // Destructor that clears all entries from the object's pointer map via RemoveAll.
 // @fnv 0x0084b9c0
+// src: XBOX_DEBUG_PDB 0x82b7edb0
 // pdb: NiTMap<__int64,int>::~NiTMap<__int64,int> | BGSSaveLoadGame.obj | debug, call graph, high
-FUN_0084b9c0::~FUN_0084b9c0()
+NiTMap_View82::~NiTMap_View82()
 {
     ((NiTPointerMap<unsigned int, unsigned int>*)this)->RemoveAll();
 }
@@ -1042,14 +1044,14 @@ struct UnloadManager
 {
     int GetConstant27();
 };
-extern UnloadManager* DAT_011de134;
+extern UnloadManager* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
 
 bool __fastcall TESDataHandler_GetClearingData(TESDataHandler*);
 void __cdecl SaveGameWarning(const char*, ...);
 int __fastcall FNV_GetFormType(TESForm*);
 int __cdecl BGSSaveLoadInitialData_SaveInitialData(UnloadFormBuffer*, TESForm*, UnloadFlags);
 TESWorldSpace* __fastcall TESObjectREFR_GetWorldSpace(TESObjectREFR*);
-bool __fastcall FUN_00425fd0(TESObjectCELL*);
+bool __fastcall TESObjectCELL_GetInterior(TESObjectCELL*);
 
 // The shared FUN_00849730 takes int; this unit needs its original bool ABI.
 struct SaveLoadGameUnloading : public BGSSaveLoadGame
@@ -1088,7 +1090,7 @@ void SaveLoadGameUnloading::BGSSaveLoadGame_UnloadForm(TESForm* apForm, bool abU
         }
 
         UnloadFormBuffer buffer;
-        buffer.InitFormEntry(auiFormId, changes->flags, FNV_GetFormType(apForm), DAT_011de134->GetConstant27());
+        buffer.InitFormEntry(auiFormId, changes->flags, FNV_GetFormType(apForm), pSaveLoadManager->GetConstant27());
         buffer.FUN_0050f9c0(apForm);
         apForm->Unk_20(&buffer);
         UnloadFlags remainingFlags = changes->flags.BGSChangeFlags_GetDifference(buffer.FUN_00428110().Modelloader_GetReferencedThis());
@@ -1104,7 +1106,7 @@ void SaveLoadGameUnloading::BGSSaveLoadGame_UnloadForm(TESForm* apForm, bool abU
             TESObjectREFR* ref = (TESObjectREFR*)apForm;
             TESObjectCELL* cell = ref->GetParentCell();
             TESWorldSpace* world = TESObjectREFR_GetWorldSpace(ref);
-            if (cell && FUN_00425fd0(cell))
+            if (cell && TESObjectCELL_GetInterior(cell))
             {
                 ((UnloadRefsMap*)pReferencesMap)->ForwardToMember(((TESForm*)cell)->GetFormID(), auiFormId);
                 if (type == 6)
@@ -1125,7 +1127,7 @@ void SaveLoadGameUnloading::BGSSaveLoadGame_UnloadForm(TESForm* apForm, bool abU
     }
 }
 
-class FUN_00849a90_Iface
+class TESForm_View88 // src: XBOX_DEBUG_PDB 0x824acb18 (old: FUN_00849a90_Iface)
 {
   public:
     virtual unsigned char vSlot000();
@@ -1341,15 +1343,15 @@ class FUN_00849a90_Iface
 // pdb locals: pref, pprojectile
 bool BGSSaveLoadGame::ShouldUnloadForm(TESForm* apForm)
 {
-    FUN_00849a90_Iface* first;
-    FUN_00849a90_Iface* second;
-    if (((FUN_00849a90_Iface*)apForm)->Probe77c0() != 0)
+    TESForm_View88* first;
+    TESForm_View88* second;
+    if (((TESForm_View88*)apForm)->Probe77c0() != 0)
     {
         return false;
     }
-    if (((FUN_00849a90_Iface*)apForm)->vSlot060() != 0)
+    if (((TESForm_View88*)apForm)->vSlot060() != 0)
     {
-        first = (FUN_00849a90_Iface*)apForm;
+        first = (TESForm_View88*)apForm;
         if (first->vSlot137() != 0)
         {
             second = first;
@@ -1373,18 +1375,18 @@ struct ValueBase
 struct ParamOwner
 {
     char* GetHolderBase();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0(ParamOwner* a);
+    unsigned int TESForm_GetFormID(ParamOwner* a);
 };
 
 struct Sub34
 {
-    void FUN_00844700(unsigned int v);
+    void NiTMapBase_SetAt(unsigned int v);
 };
 
 
 extern const double DAT_01012060;
 
-// Calls v3(0x10) on the ValueBase at p's holder base + 0x100 and, if the result exceeds DAT_01012060, calls m_34.FUN_00844700 with p->FUN_0084e3a0(p).
+// Calls v3(0x10) on the ValueBase at p's holder base + 0x100 and, if the result exceeds DAT_01012060, calls m_34.NiTMapBase_SetAt with p->FUN_0084e3a0(p).
 // @fnv 0x0084a520
 // src: XBOX_RETAIL_PDB 0x0084a520
 // pdb: BGSSaveLoadGame::QueueInitPackageLocations | BGSSaveLoadGame.obj | retail, call graph (shared callers), high
@@ -1394,7 +1396,7 @@ void BGSSaveLoadGame::QueueInitPackageLocations(Actor* apActor)
 {
     if (((ValueBase*)(((ParamOwner*)apActor)->GetHolderBase() + 0x100))->v3(0x10) > DAT_01012060)
     {
-        ((Sub34*)QueuedInitPackageLocationsActorMap)->FUN_00844700(((ParamOwner*)apActor)->GetHavokWorldObjectCountInSceneGraph_0084e3a0((ParamOwner*)apActor));
+        ((Sub34*)QueuedInitPackageLocationsActorMap)->NiTMapBase_SetAt(((ParamOwner*)apActor)->TESForm_GetFormID((ParamOwner*)apActor));
     }
 }
 
@@ -1700,7 +1702,7 @@ namespace fnv_00847850 {
 struct W20File
 {
     char* _ref_006815c0();
-    unsigned int FUN_00846400();
+    unsigned int BGSSaveLoadFile_GetFilePosition();
     void BGSSaveLoadFile_Write(void*, int);
     void SeekSet(unsigned int);
 };
@@ -1817,10 +1819,10 @@ struct W20Buffer
     void InitFormEntry(unsigned int, unsigned int, int, unsigned char);
     void SetSpeakerIdle(W20Form*);
     W20Flags FUN_00428110();
-    void FUN_00865a30(W20File*);
+    void BGSSaveFormBuffer_Save(W20File*);
 };
-extern W20Manager* DAT_011de134;
-void FUN_0084dff0(W20History*, const char*, ...);
+extern W20Manager* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
+void BGSSaveLoadHistory_AddNote_2(W20History*, const char*, ...);
 void SaveGameWarning(const char*, ...);
 void ForwardToShell(W20File*, void*, int);
 unsigned int BGSSaveLoadFile_SaveGlobalDataRange0_C(W20File*);
@@ -1841,19 +1843,19 @@ void BGSSaveLoadGame::SaveGame(::SaveLoadFile* apFile)
     SetSaveGameSaving(true);
     char k[260];
     char ba[260];
-    fnv_00847850::DAT_011de134->GetFullFileName(((W20File*)apFile)->_ref_006815c0(), k);
-    fnv_00847850::DAT_011de134->GetVersionInfo(ba, 260);
-    fnv_00847850::FUN_0084dff0(((W20History*)pHistory), "***Saving game: %s (%s)", k, ba);
-    unsigned char j = fnv_00847850::DAT_011de134->GetConstant27();
+    fnv_00847850::pSaveLoadManager->GetFullFileName(((W20File*)apFile)->_ref_006815c0(), k);
+    fnv_00847850::pSaveLoadManager->GetVersionInfo(ba, 260);
+    fnv_00847850::BGSSaveLoadHistory_AddNote_2(((W20History*)pHistory), "***Saving game: %s (%s)", k, ba);
+    unsigned char j = fnv_00847850::pSaveLoadManager->GetConstant27();
     ForwardToShell(((W20File*)apFile), &j, 1);
-    ((SaveLoadGameFileLists*)this)->SaveCompiledFileList(((W20File*)apFile));
-    unsigned int e = ((W20File*)apFile)->FUN_00846400();
+    ((SaveLoadGameFileLists*)this)->BGSSaveLoadGame_SavePluginList(((W20File*)apFile));
+    unsigned int e = ((W20File*)apFile)->BGSSaveLoadFile_GetFilePosition();
     W20Header c;
     c.ClearObject();
     ((W20File*)apFile)->BGSSaveLoadFile_Write(&c, 110);
-    c.unk08 = ((W20File*)apFile)->FUN_00846400();
+    c.unk08 = ((W20File*)apFile)->BGSSaveLoadFile_GetFilePosition();
     c.unk14 = BGSSaveLoadFile_SaveGlobalDataRange0_C(((W20File*)apFile));
-    c.unk0c = ((W20File*)apFile)->FUN_00846400();
+    c.unk0c = ((W20File*)apFile)->BGSSaveLoadFile_GetFilePosition();
     W20Buffer l;
     void* p = pChangesMap->GetFirstPos();
     while (p)
@@ -1872,7 +1874,7 @@ void BGSSaveLoadGame::SaveGame(::SaveLoadFile* apFile)
             if (form)
             {
                 l.BGSSaveGameBuffer_ClearPosition();
-                l.InitFormEntry(j, e->flags.value, form->FNV_GetFormType(), fnv_00847850::DAT_011de134->GetConstant27());
+                l.InitFormEntry(j, e->flags.value, form->FNV_GetFormType(), fnv_00847850::pSaveLoadManager->GetConstant27());
                 l.SetSpeakerIdle(form);
                 form->v80(&l);
                 W20Flags k = l.FUN_00428110().BGSChangeFlags_GetDifference(e->flags.Modelloader_GetReferencedThis());
@@ -1883,7 +1885,7 @@ void BGSSaveLoadGame::SaveGame(::SaveLoadFile* apFile)
                     continue;
                 fnv_00847850::BGSSaveLoadInitialData_SaveInitialData(&l, form, e->flags.value);
                 form->v54(&l);
-                l.FUN_00865a30(((W20File*)apFile));
+                l.BGSSaveFormBuffer_Save(((W20File*)apFile));
                 c.unk1c++;
             }
             else
@@ -1892,13 +1894,13 @@ void BGSSaveLoadGame::SaveGame(::SaveLoadFile* apFile)
                     e->flags.Modelloader_GetReferencedThis());
         }
     }
-    c.unk10 = ((W20File*)apFile)->FUN_00846400();
+    c.unk10 = ((W20File*)apFile)->BGSSaveLoadFile_GetFilePosition();
     c.unk18 = BGSSaveLoadGlobalData_SaveFinalGlobalData(((W20File*)apFile));
-    c.unk00 = ((W20File*)apFile)->FUN_00846400();
+    c.unk00 = ((W20File*)apFile)->BGSSaveLoadFile_GetFilePosition();
     ((W20OtherMap*)pFormIDMap)->BGSSaveLoadFormIDMap_Save(((W20File*)apFile));
     ((W20OtherMap*)pWorldspaceFormIDMap)->BGSSaveLoadFormIDMap_Save(((W20File*)apFile));
-    c.unk04 = ((W20File*)apFile)->FUN_00846400();
-    fnv_00847850::FUN_0084dff0(((W20History*)pHistory), "---Finished saving game: %s", k);
+    c.unk04 = ((W20File*)apFile)->BGSSaveLoadFile_GetFilePosition();
+    fnv_00847850::BGSSaveLoadHistory_AddNote_2(((W20History*)pHistory), "---Finished saving game: %s", k);
     ((W20History*)pHistory)->SaveTo(((W20File*)apFile));
     ((W20File*)apFile)->SeekSet(e);
     ((W20File*)apFile)->BGSSaveLoadFile_Write(&c, 110);
@@ -1910,22 +1912,22 @@ struct FUN_00847450
 {
     ~FUN_00847450();
 };
-struct FUN_008473c0
+struct BGSSaveLoadFormIDMap_View6 // src: XBOX_DEBUG_PDB 0x82b78380 (confidence: medium) (old: FUN_008473c0)
 {
-    ~FUN_008473c0();
+    ~BGSSaveLoadFormIDMap_View6();
 };
 struct SaveFile;
-struct FUN_0084ded0
+struct BGSSaveLoadHistory_View2 // src: XBOX_RETAIL_PDB 0x825fbaf0 (old: FUN_0084ded0)
 {
     unsigned int vtable, capacity;
     void* entries;
     unsigned int size;
-    FUN_0084ded0();
+    BGSSaveLoadHistory_View2();
     void* FUN_00847450(unsigned int);
     void BGSSaveLoadHistory_Load(SaveFile*);
-    void BGSSaveLoadHistory_AddHistory(FUN_0084ded0*);
+    void BGSSaveLoadHistory_AddHistory(BGSSaveLoadHistory_View2*);
 };
-struct FUN_00846b60
+struct BGSSaveLoadFormIDMap_View // src: XBOX_RETAIL_PDB 0x825f5fe8 (old: FUN_00846b60)
 {
     unsigned int vtable, capacity;
     void* entries;
@@ -1933,9 +1935,9 @@ struct FUN_00846b60
     unsigned int secondVtable, secondCapacity;
     void* secondEntries;
     unsigned int secondSize, flags;
-    FUN_00846b60(unsigned int);
+    BGSSaveLoadFormIDMap_View(unsigned int);
     void BGSSaveLoadFormIDMap_Load(SaveFile*);
-    void* FUN_008473c0(unsigned int);
+    void* BGSSaveLoadFormIDMap_ScalarDeletingDestructor(unsigned int);
 };
 // Load-stage operations absent from the shared changes-map API; no added layout.
 struct SaveLoadChangesMapLoadAccess : BGSSaveLoadChangesMap
@@ -1954,14 +1956,14 @@ struct LoadHeader
 struct SaveFile
 {
     char* FUN_006815c0(char*);
-    void FUN_00846300(void*, unsigned int);
-    unsigned int FUN_00846400();
+    void BGSSaveLoadFile_Read(void*, unsigned int);
+    unsigned int BGSSaveLoadFile_GetFilePosition();
     void SeekSet(unsigned int);
     void BGSSaveLoadFile_SeekCurrent(unsigned int);
 };
 struct FormExtra : TESForm
 {
-    unsigned int FUN_00401170();
+    unsigned int TESForm_GetFormType();
     const char* TESForm_GetFormTypeString();
     void FUN_0046a010(bool);
 };
@@ -1969,27 +1971,27 @@ struct ReferenceExtra : FormExtra
 {
     unsigned int BGSSaveFormBuffer_GetForm();
 };
-struct FUN_008c71b0;
+struct CFilter_View2;
 struct FlagMethods
 {
     unsigned int flags;
     void FUN_00841100(unsigned int);
 };
-struct FUN_008c71b0
+struct CFilter_View2 // src: XBOX_DEBUG_PDB 0x825c54f0 (old: FUN_008c71b0)
 {
     unsigned int value;
-    FUN_008c71b0(unsigned int);
-    FUN_008c71b0(const FUN_008c71b0&);
+    CFilter_View2(unsigned int);
+    CFilter_View2(const CFilter_View2&);
 };
 // This overload preserves construction of the legacy flag in the argument slot.
 struct LoadFormBufferLegacyFlags
 {
-    void FUN_0086cf00(FUN_008c71b0);
+    void FUN_0086cf00(CFilter_View2);
 };
-struct FUN_0044dee0
+struct BGSUnloadedFormBuffer // src: XBOX_RETAIL_PDB 0x8260d258 (old: FUN_0044dee0)
 {
     unsigned int formId;
-    FUN_0044dee0();
+    BGSUnloadedFormBuffer();
     void BGSUnloadedFormBuffer_Load(SaveFile*);
 };
 struct BufferArray
@@ -2009,14 +2011,14 @@ struct FormQueue
 };
 struct ReferenceMap
 {
-    void FUN_00852b60();
+    void BGSSaveLoadReferencesMap_Clear();
 };
 struct LoadManagerPrefix
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     struct String
     {
-        void FUN_004037f0(char*, unsigned int);
+        void BSStringT_Set(char*, unsigned int);
     } name;
 };
 struct LoadManagerMethods
@@ -2096,19 +2098,19 @@ struct PlayerMethods : TESForm
 };
 struct HandlerMethods
 {
-    bool FUN_00469860(unsigned int);
+    bool TESDataHandler_IsFormIDCreated(unsigned int);
     void TESDataHandler_SetDontRemoveIDs(bool);
 };
 struct FinalizeMethods
 {
     void Menu_SetRenderedMenu();
 };
-extern GlobalTask* DAT_01202d98;
-extern PlayerMethods* DAT_011dea3c;
-extern FinalizeMethods DAT_011de7b8;
+extern GlobalTask* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
+extern PlayerMethods* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern FinalizeMethods appCalendar; // src: XBOX_RETAIL_PDB 0x83077c94 (old: DAT_011de7b8)
 extern const char DAT_0107f048[], DAT_0107efd0[], DAT_0107efb0[];
 extern void* __cdecl operator new(unsigned int);
-void __cdecl FUN_0084dff0(FUN_0084ded0*, const char*, ...);
+void __cdecl BGSSaveLoadHistory_AddNote_2(BGSSaveLoadHistory_View2*, const char*, ...);
 void __cdecl ReadFileIntoBuffer(SaveFile*, unsigned char*, unsigned int);
 void __cdecl StartMenu_SetMissingContentFlag(unsigned int);
 void __cdecl FUN_0084c270(unsigned int);
@@ -2117,7 +2119,7 @@ FormExtra* __cdecl TESForm_GetFormByNumericID(unsigned int);
 const char* __cdecl GetStringForByte(unsigned int);
 void __cdecl SaveGameWarning(const char*, ...);
 UnloadFlags __cdecl FUN_00841120(UnloadFlags, FormChangeMask, unsigned int, bool);
-void __cdecl FUN_0084f330(BGSLoadFormBuffer*, FormExtra*, FormChangeMask);
+void __cdecl BGSSaveLoadInitialData_LoadInitialData(BGSLoadFormBuffer*, FormExtra*, FormChangeMask);
 void __cdecl ShadowSceneNode_ProcessAllQueuedLights();
 void __cdecl BGSSaveLoadGlobalData_InitGlobalData_0();
 void __cdecl BGSSaveLoadGlobalData_FinishLoadGlobalData_0();
@@ -2140,49 +2142,49 @@ public:
 bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent)
 {
     unsigned int position5;
-    FUN_0084ded0* replacementState_2 = ((FUN_0084ded0*&)pHistory);
+    BGSSaveLoadHistory_View2* replacementState_2 = ((BGSSaveLoadHistory_View2*&)pHistory);
     unsigned int position;
-    ((FUN_0084ded0*&)pHistory) = new FUN_0084ded0;
+    ((BGSSaveLoadHistory_View2*&)pHistory) = new BGSSaveLoadHistory_View2;
     char finalName[260];
     char writeName[260];
-    ((LoadManagerMethods*)DAT_011de134)->GetFullFileName(((SaveFile*)apFile)->FUN_006815c0(finalName));
-    ((LoadManagerMethods*)DAT_011de134)->GetVersionInfo(writeName, 260);
-    FUN_0084dff0(((FUN_0084ded0*&)pHistory), DAT_0107f048, finalName, writeName);
+    ((LoadManagerMethods*)pSaveLoadManager)->GetFullFileName(((SaveFile*)apFile)->FUN_006815c0(finalName));
+    ((LoadManagerMethods*)pSaveLoadManager)->GetVersionInfo(writeName, 260);
+    BGSSaveLoadHistory_AddNote_2(((BGSSaveLoadHistory_View2*&)pHistory), DAT_0107f048, finalName, writeName);
     ReadFileIntoBuffer(((SaveFile*)apFile), &cCurrentMinorVersion, 1);
     {
-        FUN_00846b60* oldState5;
-        FUN_0084ded0* oldState9;
+        BGSSaveLoadFormIDMap_View* oldState5;
+        BGSSaveLoadHistory_View2* oldState9;
         bool restoring = ((SaveLoadGameFileLists*)this)->BGSSaveLoadGame_LoadPluginList(((SaveFile*)apFile));
         if (!restoring && !abIgnoreMissingContent)
         {
-            delete (FUN_00847450*)((FUN_0084ded0*&)pHistory);
-            ((FUN_0084ded0*&)pHistory) = replacementState_2;
+            delete (FUN_00847450*)((BGSSaveLoadHistory_View2*&)pHistory);
+            ((BGSSaveLoadHistory_View2*&)pHistory) = replacementState_2;
             cCurrentMinorVersion = 255;
             StartMenu_SetMissingContentFlag(1);
             return false;
         }
         delete (FUN_00847450*)replacementState_2;
-        ((ReferenceMap*&)pReferencesMap)->FUN_00852b60();
-        ((LoadManagerMethods*)DAT_011de134)->StartLoadGame();
-        DAT_01202d98->IOManager_Pause();
+        ((ReferenceMap*&)pReferencesMap)->BGSSaveLoadReferencesMap_Clear();
+        ((LoadManagerMethods*)pSaveLoadManager)->StartLoadGame();
+        pIOManager->IOManager_Pause();
         SetDeferInitForms(true);
-        DAT_011dea3c->FUN_00848e10();
+        crt_pPlayer->FUN_00848e10();
         {
             LoadHeader header;
             {
                 char readName[260];
                 header.ClearObject();
-                ((SaveFile*)apFile)->FUN_00846300(&header, 110);
-                position5 = ((SaveFile*)apFile)->FUN_00846400();
+                ((SaveFile*)apFile)->BGSSaveLoadFile_Read(&header, 110);
+                position5 = ((SaveFile*)apFile)->BGSSaveLoadFile_GetFilePosition();
                 ((SaveFile*)apFile)->SeekSet(header.formOffset);
-                oldState5 = ((FUN_00846b60*&)pFormIDMap);
-                ((FUN_00846b60*&)pFormIDMap) = new FUN_00846b60(5039);
-                ((FUN_00846b60*&)pFormIDMap)->BGSSaveLoadFormIDMap_Load(((SaveFile*)apFile));
-                ((FUN_00846b60*&)pWorldspaceFormIDMap)->BGSSaveLoadFormIDMap_Load(((SaveFile*)apFile));
-                oldState9 = ((FUN_0084ded0*&)pHistory);
-                ((FUN_0084ded0*&)pHistory) = new FUN_0084ded0;
-                ((FUN_0084ded0*&)pHistory)->BGSSaveLoadHistory_Load(((SaveFile*)apFile));
-                ((FUN_0084ded0*&)pHistory)->BGSSaveLoadHistory_AddHistory(oldState9);
+                oldState5 = ((BGSSaveLoadFormIDMap_View*&)pFormIDMap);
+                ((BGSSaveLoadFormIDMap_View*&)pFormIDMap) = new BGSSaveLoadFormIDMap_View(5039);
+                ((BGSSaveLoadFormIDMap_View*&)pFormIDMap)->BGSSaveLoadFormIDMap_Load(((SaveFile*)apFile));
+                ((BGSSaveLoadFormIDMap_View*&)pWorldspaceFormIDMap)->BGSSaveLoadFormIDMap_Load(((SaveFile*)apFile));
+                oldState9 = ((BGSSaveLoadHistory_View2*&)pHistory);
+                ((BGSSaveLoadHistory_View2*&)pHistory) = new BGSSaveLoadHistory_View2;
+                ((BGSSaveLoadHistory_View2*&)pHistory)->BGSSaveLoadHistory_Load(((SaveFile*)apFile));
+                ((BGSSaveLoadHistory_View2*&)pHistory)->BGSSaveLoadHistory_AddHistory(oldState9);
                 delete (FUN_00847450*)oldState9;
                 ((SaveFile*)apFile)->SeekSet(position5);
                 pOldChangesMap = pChangesMap;
@@ -2194,14 +2196,14 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                     SaveLoadChangesMapLoadAccess* pendingChanges = ((SaveLoadChangesMapLoadAccess*&)pChangesMap);
                     pChangesMap = pOldChangesMap;
                     pOldChangesMap = 0;
-                    position = ((SaveFile*)apFile)->FUN_00846400();
+                    position = ((SaveFile*)apFile)->BGSSaveLoadFile_GetFilePosition();
                     (*(BufferArray*)FormBufferArray).FUN_008454f0(false);
                     (*(BufferArray*)FormBufferArray).BSSimpleArray_TESObjectREFR_1024_SetReservedSize(header.formCount);
                     ((SaveLoadGameLoadStages*)this)->BGSSaveLoadGame_SetGlobalAllowChanges(false);
                     for (unsigned int index2 = 0; index2 < header.formCount; index2++)
                     {
                         BGSLoadFormBuffer* current = new BGSLoadFormBuffer;
-                        current->FUN_008644b0(((SaveFile*)apFile));
+                        current->BGSLoadFormBuffer_LoadHeader(((SaveFile*)apFile));
                         unsigned int typeX = current->GetFormType_008665b0();
                         unsigned int index = current->TESMain_GetThread();
                         FormChangeMask changed = current->FUN_00428110();
@@ -2217,14 +2219,14 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                         FormExtra* form_ = TESForm_GetFormByNumericID(index);
                         current->FUN_007037c0(form_);
                         unsigned int position3 = CheckInitialData(apFile, current, (FormIDConverter*)oldState5);
-                        current->FUN_00864580(((SaveFile*)apFile), position3);
+                        current->BGSLoadFormBuffer_SkipData(((SaveFile*)apFile), position3);
                         form_ = (FormExtra*)current->GetForm();
                         currentVal = reinterpret_cast<UnloadFlags&>(current->BGSLoadFormBuffer_GetOldChangeFlags());
                         bool overrideFlag3 = false;
                         if (form_)
                         {
                             bool invalid = false;
-                            if (form_->FUN_00401170() != typeX)
+                            if (form_->TESForm_GetFormType() != typeX)
                                 invalid = true;
                             else if (form_->GetIsReference())
                             {
@@ -2234,16 +2236,16 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                             }
                             if (invalid)
                             {
-                                if (((HandlerMethods*)g_dataHandler)->FUN_00469860(index))
+                                if (((HandlerMethods*)g_dataHandler)->TESDataHandler_IsFormIDCreated(index))
                                 {
                                     ClearForm(form_);
                                     current->FUN_007037c0(0);
-                                    ((LoadFormBufferLegacyFlags*)current)->FUN_0086cf00(FUN_008c71b0(0));
+                                    ((LoadFormBufferLegacyFlags*)current)->FUN_0086cf00(CFilter_View2(0));
                                     overrideFlag3 = true;
                                 }
                                 else
                                 {
-                                    if (form_->FUN_00401170() != typeX)
+                                    if (form_->TESForm_GetFormType() != typeX)
                                         SaveGameWarning(DAT_0107efd0, form_->GetName(), index,
                                                      GetStringForByte((unsigned char)typeX), form_->TESForm_GetFormTypeString());
                                     current->SetSkipForm_00848d90(true);
@@ -2272,7 +2274,7 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                     }
                     RevertCurrentChanges((int)pendingChanges, (int)oldState5);
                     ShadowSceneNode_ProcessAllQueuedLights();
-                    delete (FUN_008473c0*)oldState5;
+                    delete (BGSSaveLoadFormIDMap_View6*)oldState5;
                     ((HandlerMethods*)g_dataHandler)->TESDataHandler_SetDontRemoveIDs(false);
                     ClearFormChanges();
                     ((SaveFile*)apFile)->SeekSet(position);
@@ -2282,8 +2284,8 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                         if (current->GetSkipForm_00848dd0())
                         {
                             pChangesMap->RemoveChanges(current->TESMain_GetThread());
-                            current->FUN_008644b0(((SaveFile*)apFile));
-                            current->FUN_00864580(((SaveFile*)apFile), 0);
+                            current->BGSLoadFormBuffer_LoadHeader(((SaveFile*)apFile));
+                            current->BGSLoadFormBuffer_SkipData(((SaveFile*)apFile), 0);
                             delete current;
                             (*(BufferArray*)FormBufferArray).BSSimpleArray_TESAmmo_1024_SetAt(index2, (BGSLoadFormBuffer*)0);
                             continue;
@@ -2292,10 +2294,10 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                         FormExtra* form_ = (FormExtra*)current->GetForm();
                         if (form_)
                         {
-                            current->FUN_008644b0(((SaveFile*)apFile));
+                            current->BGSLoadFormBuffer_LoadHeader(((SaveFile*)apFile));
                             unsigned int typeX = current->GetFormType_008665b0();
                             bool invalid = false;
-                            if (form_->FUN_00401170() != typeX)
+                            if (form_->TESForm_GetFormType() != typeX)
                             {
                                 SaveGameWarning(DAT_0107efd0, form_->GetName(), index,
                                              GetStringForByte((unsigned char)typeX), form_->TESForm_GetFormTypeString());
@@ -2310,23 +2312,23 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                             if (invalid)
                             {
                                 pChangesMap->RemoveChanges(current->TESMain_GetThread());
-                                current->FUN_00864580(((SaveFile*)apFile), 0);
+                                current->BGSLoadFormBuffer_SkipData(((SaveFile*)apFile), 0);
                                 delete current;
                                 (*(BufferArray*)FormBufferArray).BSSimpleArray_TESAmmo_1024_SetAt(index2, (BGSLoadFormBuffer*)0);
                                 continue;
                             }
                             if (current->CheckValueMatchesField(((SaveFile*)apFile)) < 0 || ((SaveLoadGameLoadStages*)this)->IsFlag80Set())
                             {
-                                current->FUN_00864580(((SaveFile*)apFile), 0);
+                                current->BGSLoadFormBuffer_SkipData(((SaveFile*)apFile), 0);
                                 delete current;
                                 (*(BufferArray*)FormBufferArray).BSSimpleArray_TESAmmo_1024_SetAt(index2, (BGSLoadFormBuffer*)0);
                                 (*(BufferArray*)FormBufferArray).FUN_008454f0(true);
-                                DAT_011dea3c->FinalizeLoad(false);
+                                crt_pPlayer->FinalizeLoad(false);
                                 ((SaveLoadGameLoadStages*)this)->BGSSaveLoadGame_SetGlobalAllowChanges(true);
                                 SetDeferInitForms(false);
                                 return false;
                             }
-                            FUN_0084f330(current, form_, current->FUN_00428110());
+                            BGSSaveLoadInitialData_LoadInitialData(current, form_, current->FUN_00428110());
                             if (current->GetForm() && !((SaveLoadGameLoadStages*)this)->IsFlag80Set())
                             {
                                 form_->FUN_0046a010(true);
@@ -2335,7 +2337,7 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                         }
                         else
                         {
-                            FUN_0044dee0 subBuffer;
+                            BGSUnloadedFormBuffer subBuffer;
                             subBuffer.BGSUnloadedFormBuffer_Load(((SaveFile*)apFile));
                             ((SaveLoadChangesMapLoadAccess*)pChangesMap)->SetChangeBuffer(index, current->FUN_00428110(), subBuffer.formId);
                         }
@@ -2348,10 +2350,10 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                     LoadGlobalDataRanges(((SaveFile*)apFile), header.lastBlockOffset);
                     cCurrentMinorVersion = 255;
                     FUN_00850b40(readName);
-                    ((LoadManagerPrefix*)DAT_011de134)->name.FUN_004037f0(readName, 0);
-                    FUN_0084dff0(((FUN_0084ded0*&)pHistory), DAT_0107efb0, finalName);
+                    ((LoadManagerPrefix*)pSaveLoadManager)->name.BSStringT_Set(readName, 0);
+                    BGSSaveLoadHistory_AddNote_2(((BGSSaveLoadHistory_View2*&)pHistory), DAT_0107efb0, finalName);
                     ((SaveLoadGameLoadStages*)this)->BGSSaveLoadGame_SetGlobalAllowChanges(true);
-                    DAT_011de7b8.Menu_SetRenderedMenu();
+                    appCalendar.Menu_SetRenderedMenu();
                     SetDeferInitForms(false);
                     return true;
                 }
@@ -2376,7 +2378,7 @@ class LoadBufferArray
     BGSLoadGameBuffer*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
     void Clear(bool);
 };
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 
 extern TES* g_TES;
 extern TESObjectREFR* _g_thePlayer;
@@ -2394,7 +2396,7 @@ class PhysicsWorld
 class ChangeMap
 {
   public:
-    void FUN_00865360();
+    void BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers();
 };
 class LoadedMap
 {
@@ -2433,7 +2435,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels)
     using namespace fnv_008492b0;
     SetInitingForms(true);
     if (abLoadModels)
-        fnv_008492b0::DAT_01202d98->IOManager_ForceHighestPriority();
+        fnv_008492b0::pIOManager->IOManager_ForceHighestPriority();
     for (unsigned int i = 0; i < ((LoadBufferArray*)FormBufferArray)->GetSize(); ++i)
     {
         BGSLoadGameBuffer* buffer = ((LoadBufferArray*)FormBufferArray)->BSSimpleArray_NiAVObject_1024_GetAt(i);
@@ -2447,15 +2449,15 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels)
     if (abLoadModels)
     {
         g_TES->TES_QueueReferencesForAttachedCells();
-        fnv_008492b0::DAT_01202d98->IOManager_Resume();
-        fnv_008492b0::DAT_01202d98->IOManager_LoadAllQueuedPriorities();
+        fnv_008492b0::pIOManager->IOManager_Resume();
+        fnv_008492b0::pIOManager->IOManager_LoadAllQueuedPriorities();
         TESObjectCELL* cell = _g_thePlayer->GetParentCell();
         PhysicsWorld* world = cell ? (PhysicsWorld*)((CellPhysics*)cell)->TESObjectCELL_GetbhkWorld() : 0;
         if (world)
             world->bhkWorld_DeactivateAllIslands();
         g_TES->TES_ActivateAllSubmergedReferencesIslands();
     }
-    ((ChangeMap*)pQueuedSubBuffersMap)->FUN_00865360();
+    ((ChangeMap*)pQueuedSubBuffersMap)->BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers();
     for (unsigned int j = 0; j < ((LoadBufferArray*)FormBufferArray)->GetSize(); ++j)
     {
         BGSLoadGameBuffer* buffer = ((LoadBufferArray*)FormBufferArray)->BSSimpleArray_NiAVObject_1024_GetAt(j);
@@ -2513,7 +2515,7 @@ struct BufferArray_8495d0
     unsigned int Add(BGSLoadFormBuffer*& arpBuffer);
 };
 
-struct FormRef_8495d0
+struct TESForm_View11 // src: XBOX_DEBUG_PDB 0x82502e48 (old: FormRef_8495d0)
 {
     unsigned int GetID();
     const char* GetFormTypeName();
@@ -2535,7 +2537,7 @@ void BGSSaveLoadGame::LoadForm(TESForm* apForm)
     if (BGSSaveLoadGame_GetSaveGameLoading())
         return;
 
-    unsigned int auiFormId = ((FormRef_8495d0*)apForm)->GetID();
+    unsigned int auiFormId = ((TESForm_View11*)apForm)->GetID();
     FormChanges_8495d0* pChanges = (FormChanges_8495d0*)pChangesMap->FUN_009a4250(auiFormId);
     if (pChanges && pChanges->kUnloaded.GetBuffer())
     {
@@ -2545,7 +2547,7 @@ void BGSSaveLoadGame::LoadForm(TESForm* apForm)
             SaveGameWarning(
                 "SAVELOAD: (Load Error) Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.",
                 apForm->GetName(), auiFormId, GetFormTypeNameByID((unsigned char)iSavedFormType),
-                ((FormRef_8495d0*)apForm)->GetFormTypeName());
+                ((TESForm_View11*)apForm)->GetFormTypeName());
             pChangesMap->RemoveChanges(auiFormId);
             return;
         }
@@ -2554,7 +2556,7 @@ void BGSSaveLoadGame::LoadForm(TESForm* apForm)
         pChanges->kUnloaded.ResetReadPosition();
         pBuffer->SetForm(apForm);
         pBuffer->SetChangeFlags(pChanges->kFlags);
-        ((FormRef_8495d0*)apForm)->SetLoaded(true);
+        ((TESForm_View11*)apForm)->SetLoaded(true);
         ApplyChanges_8495d0(pBuffer, apForm, pChanges->kFlags);
         apForm->LoadGame(pBuffer);
         pBuffer->DeleteBuffer();
@@ -2639,8 +2641,8 @@ struct Pt3f
 };
 struct Obj84
 {
-    bool FUN_00425fd0();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    bool TESObjectCELL_GetInterior();
+    unsigned int TESForm_GetFormID();
 };
 struct Form84
 {
@@ -2770,12 +2772,12 @@ struct Form84
     virtual void vfn_1ec();
     virtual void vfn_1f0();
     virtual Pt3f* vfn_1f4();
-    int FUN_00401170();
+    int TESForm_GetFormType();
     unsigned int GetDetachTime();
-    bool FUN_00425fd0();
-    Obj84* FUN_0054ddd0();
-    unsigned int FUN_00544c30();
-    unsigned int FUN_00544c60();
+    bool TESObjectCELL_GetInterior();
+    Obj84* TESObjectCELL_GetWorldSpace();
+    unsigned int TESObjectCELL_GetDataX();
+    unsigned int TESObjectCELL_GetDataY();
     Obj84* FUN_008d6f30();
     Obj84* TESObjectREFR_GetWorldSpace();
     void TESObjectREFR_MoveToEditorLocation(int);
@@ -2794,10 +2796,10 @@ struct FormChanges84
 {
     FormChangeMask flags;
     Buf84 buffer;
-    bool FUN_004280f0(unsigned int);
+    bool BGSChangeFlags_CheckFlags(unsigned int);
     unsigned int Modelloader_GetReferencedThis();
     bool FUN_00822510(int);
-    void FUN_00562210(unsigned int);
+    void BGSChangeFlags_RemoveFlags(unsigned int);
 };
 
 struct RefMap84 : public BGSSaveLoadReferencesMap
@@ -2806,7 +2808,7 @@ struct RefMap84 : public BGSSaveLoadReferencesMap
     void RemoveReferenceFromCell(unsigned int, unsigned int, const Pt3f&);
     void BGSSaveLoadReferencesMap_RemoveReference(unsigned int, unsigned int);
 };
-struct Map84 : public FUN_0084ba20
+struct Map84 : public NiTMapBase_View3
 {
     int f04;
     int f08;
@@ -2829,7 +2831,7 @@ struct S84
     int f24;
     int f28;
     int f2c;
-    void FUN_00849280();
+    void ReferenceInitialData_Constructor();
 };
 struct S84mini
 {
@@ -2840,22 +2842,22 @@ struct S84mini
 };
 struct Calendar
 {
-    unsigned int FUN_00867e30();
+    unsigned int Calendar_GetHoursPassed();
 };
 extern Calendar g_calendar;
 struct DH84
 {
-    bool FUN_00469860(unsigned int);
+    bool TESDataHandler_IsFormIDCreated(unsigned int);
 };
 Form84* __cdecl TESForm_GetFormByNumericID(unsigned int);
 int __cdecl BGSSaveLoadInitialData_GetInitialDataType(unsigned int, int, unsigned int);
 int __cdecl BGSSaveLoadInitialData_LoadInitialDataStruct(void*, int, void*);
 unsigned int __cdecl TESObjectCELL_GetHoursToRespawnCell();
-int __cdecl PackShortPair(short, short);
+int __cdecl TESWorldSpace_GetKeyForCellCoord_2(short, short);
 int __cdecl FloatToInt(float);
 unsigned int __cdecl BGSSaveLoadInitialData_GetInitialDataTypeDataSize(int);
 unsigned int __cdecl LoadVariableSizedValueFromBuffer(unsigned int, unsigned int*);
-void __cdecl FUN_0084dff0(void*, const char*, ...);
+void __cdecl BGSSaveLoadHistory_AddNote_2(void*, const char*, ...);
 void __cdecl _fnv_call_845cc0(const char*, ...);
 
 
@@ -2869,7 +2871,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
     using namespace fnv_0084ab20;
     bool allowOld = SetThreadAllowChanges(false);
     Map84 map(0x25);
-    unsigned int start = g_calendar.FUN_00867e30();
+    unsigned int start = g_calendar.Calendar_GetHoursPassed();
     int count1 = 0;
     void* posA = pChangesMap->GetFirstPos();
     while (posA != 0)
@@ -2878,7 +2880,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
         FormChanges84* value = 0;
         pChangesMap->GetNext(posA, fid, reinterpret_cast<FormChangeRecord*&>(value));
         unsigned int idCopy = fid;
-        if (value->FUN_004280f0(0x40000000))
+        if (value->BGSChangeFlags_CheckFlags(0x40000000))
         {
             unsigned int size = 0;
             unsigned int maxXA = 0x7fffffff;
@@ -2907,15 +2909,15 @@ void BGSSaveLoadGame::CleanupExpiredData()
                 Form84* form = fnv_0084ab20::TESForm_GetFormByNumericID(fid);
                 if (form != 0)
                 {
-                    if (form->FUN_00401170() == 0x39)
+                    if (form->TESForm_GetFormType() == 0x39)
                     {
                         Form84* cell = form;
                         size = cell->GetDetachTime();
-                        if (!cell->FUN_00425fd0())
+                        if (!cell->TESObjectCELL_GetInterior())
                         {
-                            idCopy = cell->FUN_0054ddd0()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                            maxXA = cell->FUN_00544c30();
-                            fi = cell->FUN_00544c60();
+                            idCopy = cell->TESObjectCELL_GetWorldSpace()->TESForm_GetFormID();
+                            maxXA = cell->TESObjectCELL_GetDataX();
+                            fi = cell->TESObjectCELL_GetDataY();
                         }
                     }
                 }
@@ -2927,7 +2929,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                     unsigned __int64 key = (unsigned __int64)idCopy;
                     if (maxXA != 0x7fffffff)
                     {
-                        __int64 t = PackShortPair((short)maxXA, (short)fi);
+                        __int64 t = TESWorldSpace_GetKeyForCellCoord_2((short)maxXA, (short)fi);
                         key |= (t << 32);
                     }
                     map.InsertOrUpdate(key, size);
@@ -2954,7 +2956,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
             fm = 0;
             ev = 0;
             pChangesMap->GetNext(posA, fm, reinterpret_cast<FormChangeRecord*&>(ev));
-            if (((DH84*)g_dataHandler)->FUN_00469860(fm))
+            if (((DH84*)g_dataHandler)->TESDataHandler_IsFormIDCreated(fm))
                 continue;
             eg = 0;
             es = 0;
@@ -2970,7 +2972,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                 Form84* formT = fnv_0084ab20::TESForm_GetFormByNumericID(fm);
                 if (formT != 0)
                 {
-                    ek = (unsigned int)formT->FUN_00401170();
+                    ek = (unsigned int)formT->TESForm_GetFormType();
                     if (formT->vfn_f0())
                     {
                         ft = formT;
@@ -2991,7 +2993,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                     if (resA4 != 0)
                     {
                         S84 info;
-                        info.FUN_00849280();
+                        info.ReferenceInitialData_Constructor();
                         fnv_0084ab20::BGSSaveLoadInitialData_LoadInitialDataStruct(ev->buffer.BGSUnloadedFormBuffer_GetAdvancedBuffer(), resA4, &info);
                         eg = (unsigned int)info.f00;
                         es = (unsigned int)(FloatToInt(info.pt.x) >> 12);
@@ -3002,13 +3004,13 @@ void BGSSaveLoadGame::CleanupExpiredData()
                 {
                     Obj84* cellB = ft->FUN_008d6f30();
                     Obj84* worldB = ft->TESObjectREFR_GetWorldSpace();
-                    if (cellB != 0 && cellB->FUN_00425fd0())
+                    if (cellB != 0 && cellB->TESObjectCELL_GetInterior())
                     {
-                        eg = cellB->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                        eg = cellB->TESForm_GetFormID();
                     }
                     else if (worldB != 0)
                     {
-                        eg = worldB->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                        eg = worldB->TESForm_GetFormID();
                         Pt3f ptT = *ft->vfn_1f4();
                         es = (unsigned int)(FloatToInt(ptT.x) >> 12);
                         ej = (unsigned int)(FloatToInt(ptT.y) >> 12);
@@ -3020,22 +3022,22 @@ void BGSSaveLoadGame::CleanupExpiredData()
                 unsigned __int64 key2 = (unsigned __int64)eg;
                 if (es != 0x7fffffff)
                 {
-                    __int64 t2 = PackShortPair((short)es, (short)ej);
+                    __int64 t2 = TESWorldSpace_GetKeyForCellCoord_2((short)es, (short)ej);
                     key2 |= (t2 << 32);
                 }
                 unsigned int outVal = 0;
-                if (map.FindValueByKey(key2, &outVal) && ev->FUN_004280f0(4) && !ev->FUN_004280f0(2))
+                if (map.FindValueByKey(key2, &outVal) && ev->BGSChangeFlags_CheckFlags(4) && !ev->BGSChangeFlags_CheckFlags(2))
                 {
                     countA = countA + 1;
                     int res100 = fnv_0084ab20::BGSSaveLoadInitialData_GetInitialDataType(fm, (int)ek, *(unsigned int*)ev);
                     S84 info2;
-                    info2.FUN_00849280();
+                    info2.ReferenceInitialData_Constructor();
                     if (ev->buffer.Modelloader_GetReferencedThis() != 0 && res100 == 6)
                     {
                         fnv_0084ab20::BGSSaveLoadInitialData_LoadInitialDataStruct(ev->buffer.BGSUnloadedFormBuffer_GetAdvancedBuffer(), res100, &info2);
                         ((RefMap84*)pReferencesMap)->BGSSaveLoadReferencesMap_RemoveMovedReference(fm);
                         Form84* formX = fnv_0084ab20::TESForm_GetFormByNumericID((unsigned int)info2.f00);
-                        if (formX != 0 && formX->FUN_00401170() == 0x41)
+                        if (formX != 0 && formX->TESForm_GetFormType() == 0x41)
                         {
                             ((RefMap84*)pReferencesMap)
                                 ->RemoveReferenceFromCell((unsigned int)info2.f00, fm, info2.pt);
@@ -3079,7 +3081,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                             operator delete((void*)bx);
                             countC = countC + 1;
                         }
-                        ev->FUN_00562210(0xc);
+                        ev->BGSChangeFlags_RemoveFlags(0xc);
                     }
                     if (ft != 0)
                     {
@@ -3090,7 +3092,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
         }
         if (countA != 0)
         {
-            fnv_0084ab20::FUN_0084dff0(
+            fnv_0084ab20::BGSSaveLoadHistory_AddNote_2(
                 pHistory,
                 "CleanupExpiredData removed havok from %i refs: %i removed all changes and %i unloaded refs removed partial changes",
                 countA, countB, countC);
@@ -3131,7 +3133,7 @@ class RevertFormChangesView
     bool TestFormChangeFlags(TESForm*);
     void BGSReconstructFormsInAllFilesMap_AddForm(TESForm*, int);
     void BGSReconstructFormsInAllFilesMap_AddReference(TESForm*, unsigned int, int);
-    void FUN_008439e0();
+    void BGSReconstructFormsInAllFilesMap_ReconstructForms();
     void Clear();
 };
 class ReconstructScratch
@@ -3149,7 +3151,7 @@ class ReconstructScratch
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2c;
-    void FUN_00849280();
+    void ReferenceInitialData_Constructor();
     void ReferenceInitialData_GetOriginalLocationCellAndWorld(TESForm**, unsigned int*);
 };
 class SourceData
@@ -3168,7 +3170,7 @@ class StringRef
 class DataHandlerOps
 {
   public:
-    bool FUN_00469860(unsigned int);
+    bool TESDataHandler_IsFormIDCreated(unsigned int);
 };
 // The shared map does not declare this buffer-output overload.
 class SaveLoadChangesMapSourceAccess : public BGSSaveLoadChangesMap
@@ -3219,7 +3221,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(int apNewChangesMap, int apOldFormIDM
         current = fnv_00848e70::TESForm_GetFormByNumericID(form);
         if (current)
         {
-            if (((DataHandlerOps*)g_dataHandler)->FUN_00469860(form))
+            if (((DataHandlerOps*)g_dataHandler)->TESDataHandler_IsFormIDCreated(form))
             {
                 ClearForm(current);
                 ((BGSSaveLoadChangesMap*&)apNewChangesMap)->RemoveChanges(form);
@@ -3259,14 +3261,14 @@ void BGSSaveLoadGame::RevertCurrentChanges(int apNewChangesMap, int apOldFormIDM
                     ((SaveLoadChangesMapSourceAccess*)pChangesMap)->BGSSaveLoadChangesMap_GetChangeBuffer(&more, form);
                     {
                         ReconstructScratch scratch;
-                        scratch.FUN_00849280();
+                        scratch.ReferenceInitialData_Constructor();
                         fnv_00848e70::BGSSaveLoadInitialData_LoadInitialDataStruct(more.BGSUnloadedFormBuffer_GetAdvancedBuffer(), type, &scratch);
                         TESForm* reconstructed = 0;
                         old = 0;
                         scratch.ReferenceInitialData_GetOriginalLocationCellAndWorld(&reconstructed, &old);
                         if (reconstructed)
                         {
-                            if (g_TES->FUN_004511e0(reconstructed, 0))
+                            if (g_TES->TES_IsCellLoaded(reconstructed, 0))
                                 ((RevertFormChangesView*)pReconstructForms)->BGSReconstructFormsInAllFilesMap_AddReference(reconstructed, form, 8);
                         }
                     }
@@ -3275,7 +3277,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(int apNewChangesMap, int apOldFormIDM
             }
         }
     }
-    ((RevertFormChangesView*)pReconstructForms)->FUN_008439e0();
+    ((RevertFormChangesView*)pReconstructForms)->BGSReconstructFormsInAllFilesMap_ReconstructForms();
     ((RevertFormChangesView*)pReconstructForms)->Clear();
     delete pChangesMap;
     pChangesMap = ((BGSSaveLoadChangesMap*&)apNewChangesMap);

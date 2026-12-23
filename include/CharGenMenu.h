@@ -57,6 +57,6 @@ public:
     void InitAttributeList();
     void InitSkillList();
     void HandleSkillMenuCommand(int, Tile*);
-    bool __thiscall UpdateState_00754150(int, float);
+    bool __thiscall CharGenMenu_DoGamepad(int, float);
     bool __thiscall HandleButton(int, float);
 };

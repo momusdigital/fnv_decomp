@@ -13,7 +13,7 @@ struct FUN_00e43d00_arg2
     char pad_00[0x0f];
     unsigned char flag;
 };
-struct FUN_00e43d00_class
+struct hkpVehicleDefaultTransmission_View3 // src: XBOX_RETAIL_PDB 0x82b59908 (old: FUN_00e43d00_class)
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -37,7 +37,7 @@ struct FUN_00e43c30_state
     unsigned char m_reverse;
     signed char m_iGearCapacity;
 };
-struct FUN_00e43c30_class
+struct hkpVehicleDefaultTransmission_View // src: XBOX_DEBUG_PDB 0x837f1f70 (confidence: medium) (old: FUN_00e43c30_class)
 {
     char pad_00[0x10];
     float m_fPrimaryRatio;
@@ -62,7 +62,7 @@ struct StatusResult
 {
     unsigned char value;
 };
-struct FUN_00e43c80_s
+struct hkpVehicleDefaultTransmission_View2 // src: XBOX_RETAIL_PDB 0x82b59818 (old: FUN_00e43c80_s)
 {
     virtual void v0() = 0;
     virtual void v1() = 0;

@@ -27,8 +27,8 @@ struct HkpStandIn
 {
     virtual void v0() = 0;
 
-    void ForwardCall_00e490d0();
-    HkpStandIn* FUN_00e01010(int flags);
+    void hkpConvexPieceMeshShape_Destructor();
+    HkpStandIn* hkpConvexPieceMeshShape_ScalarDeletingDestructor(int flags);
 
     unsigned short value;
 };
@@ -37,10 +37,11 @@ HkpRouter* _D1A0E0GetMemoryRouter();
 
 // Calls FUN_00e490d0, then if flags has bit 0 set, releases this through the memory router's allocator with this->value as size, and returns this.
 // @fnv 0x00e01010
+// src: XBOX_RETAIL_PDB 0x82b07c40
 // pdb: hkpConvexPieceMeshShape::`scalar deleting destructor' | hkpConvexPieceMeshShapeClass.obj | retail, vtable slot, high
-HkpStandIn* HkpStandIn::FUN_00e01010(int flags)
+HkpStandIn* HkpStandIn::hkpConvexPieceMeshShape_ScalarDeletingDestructor(int flags)
 {
-    this->ForwardCall_00e490d0();
+    this->hkpConvexPieceMeshShape_Destructor();
 
     if (flags & 1)
     {
@@ -113,7 +114,7 @@ struct FUN_00e49290_Data
     int* p20;
 };
 
-struct FUN_00e49290_Class
+struct hkpConvexPieceMeshShape_View3 // src: XBOX_DEBUG_PDB 0x837fe7e0 (old: FUN_00e49290_Class)
 {
     unsigned char pad[8];
     FUN_00e49290_Data* data;
@@ -123,7 +124,7 @@ struct FUN_00e49290_Class
 };
 
 // src: HAVOK_LIB 0x00e49290
-int FUN_00e49290_Class::hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned int key)
+int hkpConvexPieceMeshShape_View3::hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned int key)
 {
     int result;
 
@@ -173,17 +174,17 @@ struct D : P, S
     Ptr m1c;
     __forceinline ~D()
     {}
-    void ForwardCall_00e490d0();
+    void hkpConvexPieceMeshShape_Destructor();
 };
 // Destroys the object by invoking its destructor.
 // @fnv 0x00e490d0
-// src: GUESS 0x00e490d0 (confidence: low)
-void D::ForwardCall_00e490d0()
+// src: XBOX_RETAIL_PDB 0x82b60180
+void D::hkpConvexPieceMeshShape_Destructor()
 {
     this->D::~D();
 }
 
-extern hkClass g_01269198;
+extern hkClass hkpShapeCollectionClass; // src: XBOX_RETAIL_PDB 0x831001c4 (old: g_01269198)
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -222,7 +223,7 @@ void hkpConvexPieceMeshShape::calcContentStatistics(hkStatisticsCollector* colle
     CollectArray(collector, "Stream", m_convexPieceStream->m_convexPieceSingleTriangles);
     CollectArray(collector, "Stream", m_convexPieceStream->m_convexPieceStream);
     collector->beginObject("DisplayMesh", m_displayMesh, 0);
-    CollectShapeStatistics(collector, &g_01269198);
+    CollectShapeStatistics(collector, &hkpShapeCollectionClass);
 }
 
 // Stores whether bit bitIndex % 31 of word bitIndex / 31, at bits[bits[0] + 1 + word], is set into *found, and returns found.

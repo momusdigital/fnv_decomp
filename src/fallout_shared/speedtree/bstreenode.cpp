@@ -26,12 +26,12 @@ unsigned int __thiscall FUN_00622430_shell::bhkTransformShape_GetCInfoSize()
     return 0x50;
 }
 
-extern NiRTTI g_011d5e70;
+extern NiRTTI BSTreeNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306dc80 (old: g_011d5e70)
 
 // @fnv 0x0066b5b0
 const NiRTTI* BSTreeNode::GetRTTI() const
 {
-    return &g_011d5e70;
+    return &BSTreeNode_ms_RTTI;
 }
 
 // @fnv 0x0066b5c0
@@ -58,8 +58,9 @@ NiNode* BSTreeNode::GetLeavesNode()
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 // @fnv 0x0066b680
+// src: XBOX_RETAIL_PDB 0x8246f5e0
 // pdb: BSTreeNode::`scalar deleting destructor' | BSTreeNode.obj | retail, vtable slot, high
-void* BSTreeNode::FUN_0066b680(unsigned int flags)
+void* BSTreeNode::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BSTreeNode::~BSTreeNode();
     if (flags & 1)
@@ -111,24 +112,24 @@ void __thiscall BSTreeNode::OnVisible(NiCullingProcess& arCuller)
     }
 }
 
-struct FUN_00c6c290_holder
+struct bhkNiCollisionObject_View15 // src: XBOX_RETAIL_PDB 0x82945230 (old: FUN_00c6c290_holder)
 {
-    void FUN_00c6c290();
+    void bhkNiCollisionObject_Destructor();
 };
 
-struct FUN_0066d410_shell : public FUN_00c6c290_holder
+struct bhkPCollisionObject_View6 : public bhkNiCollisionObject_View15 // src: XBOX_DEBUG_PDB 0x82892310 (confidence: medium) (old: FUN_0066d410_shell)
 {
-    void ForwardCall_0066d410();
+    void bhkPCollisionObject_Destructor();
 };
 
 // @fnv 0x0066d410
-// src: GUESS 0x0066d410 (confidence: low)
-void FUN_0066d410_shell::ForwardCall_0066d410()
+// src: XBOX_DEBUG_PDB 0x82892310 (confidence: medium)
+void bhkPCollisionObject_View6::bhkPCollisionObject_Destructor()
 {
-    FUN_00c6c290();
+    bhkNiCollisionObject_Destructor();
 }
 
-extern const NiRTTI g_012683d0;
+extern const NiRTTI bhkSPCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830feb80 (old: g_012683d0)
 
 struct FUN_0066d430_shell
 {
@@ -138,20 +139,21 @@ struct FUN_0066d430_shell
 // @fnv 0x0066d430
 const NiRTTI* FUN_0066d430_shell::GetRTTI() const
 {
-    return &g_012683d0;
+    return &bhkSPCollisionObject_ms_RTTI;
 }
 
 void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
 
-struct FUN_0066d440_shell
+struct bhkSPCollisionObject_View // src: XBOX_DEBUG_PDB 0x82892348 (confidence: medium) (old: FUN_0066d440_shell)
 {
     void ForwardCall_0066d470();
-    void* FUN_0066d440(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x0066d440
+// src: XBOX_DEBUG_PDB 0x82892348 (confidence: medium)
 // pdb: bhkSPCollisionObject::`scalar deleting destructor' | BSTreeNode.obj | debug, vtable slot, medium
-void* FUN_0066d440_shell::FUN_0066d440(unsigned int flags)
+void* bhkSPCollisionObject_View::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ForwardCall_0066d470();
     if (flags & 1)
@@ -159,18 +161,18 @@ void* FUN_0066d440_shell::FUN_0066d440(unsigned int flags)
     return this;
 }
 
-struct FUN_0066d470_shell
+struct bhkPCollisionObject_View // src: XBOX_DEBUG_PDB 0x82892310 (confidence: medium) (old: FUN_0066d470_shell)
 {
-    void ForwardCall_0066d410();
+    void bhkPCollisionObject_Destructor();
     void ForwardCall_0066d470();
 };
 
 // @fnv 0x0066d470
 // src: GUESS 0x0066d470 (confidence: low)
 // pdb: bhkSPCollisionObject::~bhkSPCollisionObject | BSTreeNode.obj | debug, call graph, medium
-void FUN_0066d470_shell::ForwardCall_0066d470()
+void bhkPCollisionObject_View::ForwardCall_0066d470()
 {
-    this->ForwardCall_0066d410();
+    this->bhkPCollisionObject_Destructor();
 }
 
 struct FUN_0066d510_shell
@@ -187,38 +189,39 @@ const void* FUN_0066d510_shell::bhkMultiSphereShape_GetRTTI()
     return &bhkMultiSphereShape_ms_RTTI;
 }
 
-struct FUN_0066d520_shell
+struct bhkMultiSphereShape_View2 // src: XBOX_RETAIL_PDB 0x8246e418 (old: FUN_0066d520_shell)
 {
-    void FUN_00cb78b0();
-    void* FUN_0066d520(unsigned int flags);
+    void bhkMultiSphereShape_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
 
 // @fnv 0x0066d520
+// src: XBOX_RETAIL_PDB 0x8246e418
 // pdb: bhkMultiSphereShape::`scalar deleting destructor' | BSTreeNode.obj | retail, vtable slot, high
-void* __thiscall FUN_0066d520_shell::FUN_0066d520(unsigned int flags)
+void* __thiscall bhkMultiSphereShape_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00cb78b0();
+    this->bhkMultiSphereShape_Destructor();
     if (flags & 1)
         __Dummy_00b6fef0(this, 0x14);
     return this;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
-GlobalObjectO2_00a7b610 g_012681b4;
+NiRTTI_View3 bhkTransformShape_ms_RTTI;
 
-struct FUN_0066d610_shell
+struct bhkTransformShape_View7 // src: XBOX_RETAIL_PDB 0x8246e500 (old: FUN_0066d610_shell)
 {
-    GlobalObjectO2_00a7b610* GetGlobalObject();
+    NiRTTI_View3* GetGlobalObject();
 };
 
 // @fnv 0x0066d610
-GlobalObjectO2_00a7b610* FUN_0066d610_shell::GetGlobalObject()
+NiRTTI_View3* bhkTransformShape_View7::GetGlobalObject()
 {
-    return &g_012681b4;
+    return &bhkTransformShape_ms_RTTI;
 }
 
 // @fnv 0x0066d730
@@ -228,23 +231,23 @@ unsigned int __thiscall bhkCapsuleShape::retn_48() const
     return 0x30;
 }
 
-struct FUN_0066da50_t
+struct hkArray_View14 // src: XBOX_DEBUG_PDB 0x82892d58 (old: FUN_0066da50_t)
 {
-    void FUN_0066da50();
+    void hkArray_Destructor_5();
 };
 
-struct FUN_0066d7a0_shell
+struct hkMultiSphereShapeCinfo_View // src: XBOX_RETAIL_PDB 0x82470140 (old: FUN_0066d7a0_shell)
 {
     int m0;
-    FUN_0066da50_t m1;
+    hkArray_View14 m1;
     void RunInner();
 };
 
 // @fnv 0x0066d7a0
 // pdb: hkMultiSphereShapeCinfo::~hkMultiSphereShapeCinfo | BSTreeNode.obj | debug, object-file gap fill, medium
-void FUN_0066d7a0_shell::RunInner()
+void hkMultiSphereShapeCinfo_View::RunInner()
 {
-    m1.FUN_0066da50();
+    m1.hkArray_Destructor_5();
 }
 
 // @fnv 0x0066b620
@@ -254,7 +257,7 @@ NiTriBasedGeom* BSTreeNode::GetLeafMesh()
     return static_cast<NiTriBasedGeom*>(m_spLeafMesh);
 }
 
-extern const char* const g_012683d0_arg1;
+extern const char* const bhkSPCollisionObject_ms_RTTI_arg1;
 
 struct FUN_0066d400_shell
 {
@@ -264,7 +267,7 @@ struct FUN_0066d400_shell
 // @fnv 0x0066d400
 const char* const* FUN_0066d400_shell::GetArg1Ptr()
 {
-    return &g_012683d0_arg1;
+    return &bhkSPCollisionObject_ms_RTTI_arg1;
 }
 
 // Gets the node's NiAVObject and sets its app-culled flag to the inverse of abVisible; returns false if there is no object.
@@ -295,12 +298,12 @@ bool __thiscall BSTreeNode::SetFrondVisible(bool abVisible)
     return true;
 }
 
-struct FUN_0066d3d0_shell
+struct bhkPCollisionObject_View5 // src: XBOX_DEBUG_PDB 0x82892268 (old: FUN_0066d3d0_shell)
 {
     void __thiscall bhkPCollisionObject_bhkPCollisionObject(void*);
 };
-extern int DAT_01066acc;
-struct FUN_0066d3a0_shell
+extern int bhkSPCollisionObject_vftable; // src: EXE 0x01066acc (old: DAT_01066acc)
+struct bhkSPCollisionObject_View4 // src: XBOX_DEBUG_PDB 0x828921e8 (old: FUN_0066d3a0_shell)
 {
     void* __thiscall bhkSPCollisionObject_bhkSPCollisionObject(void*);
 };
@@ -308,71 +311,71 @@ struct FUN_0066d3a0_shell
 // src: EXE 0x0066d3a0
 // pdb: bhkSPCollisionObject::bhkSPCollisionObject | BSTreeNode.obj | debug, call graph, high
 // pdb params: apObject
-void* __thiscall FUN_0066d3a0_shell::bhkSPCollisionObject_bhkSPCollisionObject(void* apObject)
+void* __thiscall bhkSPCollisionObject_View4::bhkSPCollisionObject_bhkSPCollisionObject(void* apObject)
 {
-    reinterpret_cast<FUN_0066d3d0_shell*>(this)->bhkPCollisionObject_bhkPCollisionObject(apObject);
-    *reinterpret_cast<void**>(this) = &DAT_01066acc;
+    reinterpret_cast<bhkPCollisionObject_View5*>(this)->bhkPCollisionObject_bhkPCollisionObject(apObject);
+    *reinterpret_cast<void**>(this) = &bhkSPCollisionObject_vftable;
     return this;
 }
 
 namespace fnv_0066d3d0 {
-struct FUN_00c6b950_shell
+struct bhkNiCollisionObject_View13 // src: XBOX_RETAIL_PDB 0x82944618 (old: FUN_00c6b950_shell)
 {
-    void* __thiscall FUN_00c6b950(unsigned int);
+    void* __thiscall bhkNiCollisionObject_Constructor_2(unsigned int);
 };
-extern void* DAT_01066b94;
+extern void* bhkPCollisionObject_vftable; // src: EXE 0x01066b94 (old: DAT_01066b94)
 
-struct FUN_0066d3d0_shell
+struct bhkPCollisionObject_View5 // src: XBOX_DEBUG_PDB 0x82892268 (old: FUN_0066d3d0_shell)
 {
     void* m0;
     void* __thiscall bhkPCollisionObject_bhkPCollisionObject(unsigned int a);
 };
 
-// Calls FUN_00c6b950 with a, then sets m0 to point at DAT_01066b94 and returns this.
+// Calls bhkNiCollisionObject_Constructor_2 with a, then sets m0 to point at bhkPCollisionObject_vftable and returns this.
 // @fnv 0x0066d3d0
 // src: EXE 0x0066d3d0
 // pdb: bhkPCollisionObject::bhkPCollisionObject | BSTreeNode.obj | debug, object-file run extension, low
 // pdb params: apObject
-void* __thiscall FUN_0066d3d0_shell::bhkPCollisionObject_bhkPCollisionObject(unsigned int a)
+void* __thiscall bhkPCollisionObject_View5::bhkPCollisionObject_bhkPCollisionObject(unsigned int a)
 {
-    ((FUN_00c6b950_shell*)this)->FUN_00c6b950(a);
-    m0 = &DAT_01066b94;
+    ((bhkNiCollisionObject_View13*)this)->bhkNiCollisionObject_Constructor_2(a);
+    m0 = &bhkPCollisionObject_vftable;
     return this;
 }
 }  // namespace fnv_0066d3d0
 
 extern "C" void __cdecl hkActionCinfo_hkActionCinfo();
-extern "C" void __cdecl FUN_0056e270();
-struct FUN_0056e120_shell
+extern "C" void __cdecl bhkTransform_Constructor();
+struct bhkTransform // src: XBOX_DEBUG_PDB 0x826fe320 (old: FUN_0056e120_shell)
 {
     void __thiscall bhkTransform_setIdentity();
 };
-struct FUN_0066d550_shell
+struct hkTransformShapeCinfo_View // src: XBOX_DEBUG_PDB 0x82892500 (old: FUN_0066d550_shell)
 {
     void* hkTransformShapeCinfo_ctor();
 };
 // @fnv 0x0066d550
 // src: XBOX_DEBUG_PDB 0x0066d550
 // pdb: hkTransformShapeCinfo::hkTransformShapeCinfo | BSTreeNode.obj | debug, call graph (shared callers), high
-void* FUN_0066d550_shell::hkTransformShapeCinfo_ctor()
+void* hkTransformShapeCinfo_View::hkTransformShapeCinfo_ctor()
 {
     ((void(__thiscall*)(void*))hkActionCinfo_hkActionCinfo)(this);
     ((unsigned int*)this)[1] = 0;
-    ((void(__thiscall*)(void*))FUN_0056e270)((char*)this + 0x10);
-    ((FUN_0056e120_shell*)((char*)this + 0x10))->bhkTransform_setIdentity();
+    ((void(__thiscall*)(void*))bhkTransform_Constructor)((char*)this + 0x10);
+    ((bhkTransform*)((char*)this + 0x10))->bhkTransform_setIdentity();
     return this;
 }
 
-struct FUN_00c8bed0_holder
+struct bhkTransformShape_View8 // src: XBOX_DEBUG_PDB 0x83369b60 (old: FUN_00c8bed0_holder)
 {
-    void __thiscall FUN_00c8bed0();
+    void __thiscall bhkTransformShape_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x0066d620
 // pdb: bhkTransformShape::`scalar deleting destructor' | BSTreeNode.obj | retail, vtable slot, high
 void* bhkTransformShape::Destroy(unsigned int flags)
 {
-    ((FUN_00c8bed0_holder*)this)->FUN_00c8bed0();
+    ((bhkTransformShape_View8*)this)->bhkTransformShape_Destructor();
     if (flags & 1)
         _delete(this, 0x14);
     return this;
@@ -396,7 +399,7 @@ void* __fastcall DestroyCapsuleShape(bhkCapsuleShape* shape, CapsuleDeleteFlags 
     return shape;
 }
 
-struct FUN_0056e900_shell
+struct hkConvexShapeCinfo // src: XBOX_DEBUG_PDB 0x826fec50 (old: FUN_0056e900_shell)
 {
     void __thiscall hkSphereRepShapeCinfo_ctor();
 };
@@ -404,7 +407,7 @@ struct FUN_006299a0_shell
 {
     void __thiscall ProcessAndReturnValue_006299a0();
 };
-struct FUN_0066d770_shell
+struct hkMultiSphereShapeCinfo // src: XBOX_DEBUG_PDB 0x828928b0 (old: FUN_0066d770_shell)
 {
     void* __thiscall hkMultiSphereShapeCinfo_hkMultiSphereShapeCinfo();
 };
@@ -412,9 +415,9 @@ struct FUN_0066d770_shell
 // @fnv 0x0066d770
 // src: XBOX_PDB 0x0066d770
 // pdb: hkMultiSphereShapeCinfo::hkMultiSphereShapeCinfo | BSTreeNode.obj | debug, upstream name already matches, high
-void* __thiscall FUN_0066d770_shell::hkMultiSphereShapeCinfo_hkMultiSphereShapeCinfo()
+void* __thiscall hkMultiSphereShapeCinfo::hkMultiSphereShapeCinfo_hkMultiSphereShapeCinfo()
 {
-    ((FUN_0056e900_shell*)this)->hkSphereRepShapeCinfo_ctor();
+    ((hkConvexShapeCinfo*)this)->hkSphereRepShapeCinfo_ctor();
     ((FUN_006299a0_shell*)((char*)this + 4))->ProcessAndReturnValue_006299a0();
     return this;
 }
@@ -557,18 +560,18 @@ BSTreeNode::~BSTreeNode()
 // pdb params: asLevel
 NiTriBasedGeom* BSTreeNode::GetFrondMesh(unsigned short asLevel)
 {
-    if (static_cast<BSTreeModel*>(m_spModel) == 0 || m_pFrondMeshes == 0 || asLevel >= m_spModel->FUN_006699d0())
+    if (static_cast<BSTreeModel*>(m_spModel) == 0 || m_pFrondMeshes == 0 || asLevel >= m_spModel->BSTreeModel_GetNumLeafLODLevels())
         return 0;
     return static_cast<NiTriBasedGeom*>(m_pFrondMeshes[asLevel]);
 }
 
-struct S_0066ba30_Str
+struct BSStringT_View28 // src: XBOX_DEBUG_PDB 0x824a5118 (old: S_0066ba30_Str)
 {
     char* m_data;
     unsigned short m_len;
     unsigned short m_kMaximumCorner;
-    S_0066ba30_Str();
-    ~S_0066ba30_Str();
+    BSStringT_View28();
+    ~BSStringT_View28();
 };
 struct S_0066ba30_Obj;
 // Validates the model, object array and object, then clears the node's old object, sets the new one and stores it at index.
@@ -578,10 +581,10 @@ struct S_0066ba30_Obj;
 // pdb locals: slevels, pnode, strtemp
 bool BSTreeNode::SetFrondGeometry(unsigned short asLevel, NiTriBasedGeom* apGeom)
 {
-    S_0066ba30_Str name5;
+    BSStringT_View28 name5;
     if (!m_spModel || !m_pFrondMeshes || !apGeom)
         return false;
-    unsigned short count = m_spModel->FUN_006699d0();
+    unsigned short count = m_spModel->BSTreeModel_GetNumLeafLODLevels();
     if (asLevel >= count)
         return false;
     NiNode* pNode2 = GetFrondNode();
@@ -643,56 +646,58 @@ void BSTreeNode::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned i
         reinterpret_cast<NiUpdateData&>(UpdateData), uFlags);
 }
 
-extern char DAT_01066c5c;
+extern char bhkMultiSphereShape_vftable; // src: EXE 0x01066c5c (old: DAT_01066c5c)
 extern unsigned int DAT_012683dc;
 
-struct FUN_0066d490_base
+struct bhkSphereRepShape_View4 // src: XBOX_RETAIL_PDB 0x8237b868 (old: FUN_0066d490_base)
 {
-    FUN_0066d490_base();
-    ~FUN_0066d490_base();
+    bhkSphereRepShape_View4();
+    ~bhkSphereRepShape_View4();
 };
 
-struct FUN_0066d490_cls : FUN_0066d490_base
+struct bhkMultiSphereShape_View : bhkSphereRepShape_View4 // src: XBOX_RETAIL_PDB 0x8246e3a0 (old: FUN_0066d490_cls)
 {
     void* m_vptr;
     void bhkMultiSphereShape_Init(unsigned int arInfo);
-    FUN_0066d490_cls(unsigned int a1);
+    bhkMultiSphereShape_View(unsigned int a1);
 };
 
 // Sets the vtable pointer, calls FUN_00cb7b80 with a1, and increments DAT_012683dc.
 // @fnv 0x0066d490
+// src: XBOX_RETAIL_PDB 0x8246e3a0
 // pdb: bhkMultiSphereShape::bhkMultiSphereShape | BSTreeNode.obj | debug, object-file run extension, low
 // pdb params: arInfo
-FUN_0066d490_cls::FUN_0066d490_cls(unsigned int a1)
+bhkMultiSphereShape_View::bhkMultiSphereShape_View(unsigned int a1)
 {
-    *(void* volatile*)&m_vptr = &DAT_01066c5c;
+    *(void* volatile*)&m_vptr = &bhkMultiSphereShape_vftable;
     this->bhkMultiSphereShape_Init(a1);
     DAT_012683dc = DAT_012683dc + 1;
 }
 
-extern char DAT_01066d44;
+extern char bhkTransformShape_vftable; // src: EXE 0x01066d44 (old: DAT_01066d44)
 extern unsigned int DAT_012681b0;
 
-struct FUN_0066d590_base
+struct bhkShape_View12 // src: XBOX_DEBUG_PDB 0x826fe9d8 (old: FUN_0066d590_base)
 {
-    FUN_0066d590_base();
-    ~FUN_0066d590_base();
+    bhkShape_View12();
+    ~bhkShape_View12();
 };
 
-struct FUN_0066d590_cls : FUN_0066d590_base
+struct bhkTransformShape_View4 : bhkShape_View12 // src: XBOX_DEBUG_PDB 0x82892550 (old: FUN_0066d590_cls)
 {
     void* m_vptr;
     void bhkTransformShape_Init(unsigned int arInfo);
-    FUN_0066d590_cls(unsigned int arInfo);
+    bhkTransformShape_View4(unsigned int arInfo);
 };
 
 // Sets the vtable pointer, calls FUN_00c8c5b0 with the given id, and increments DAT_012681b0.
 // @fnv 0x0066d590
+// src: XBOX_DEBUG_PDB 0x82892550
 // pdb: bhkTransformShape::bhkTransformShape | BSTreeNode.obj | debug, call graph, high
 // pdb params: arInfo
-FUN_0066d590_cls::FUN_0066d590_cls(unsigned int arInfo)
+bhkTransformShape_View4::bhkTransformShape_View4(unsigned int arInfo)
 {
-    *(void* volatile*)&m_vptr = &DAT_01066d44;
+    *(void* volatile*)&m_vptr = &bhkTransformShape_vftable;
     this->bhkTransformShape_Init(arInfo);
     DAT_012681b0 = DAT_012681b0 + 1;
 }
@@ -704,7 +709,7 @@ struct S_0066d880_List
 {
     void FUN_0096a610(char** item);
 };
-struct S_0066d880_Obj
+struct TESObjectREFR_View252 // src: XBOX_DEBUG_PDB 0x824d57d0 (old: S_0066d880_Obj)
 {
     unsigned char CombatProcedure_GetFinished();
     int FUN_008d6f30();
@@ -731,7 +736,7 @@ void BSTreeNode::GetViewerStrings(NiViewerStringsArray* pkStrings)
             BSsprintf(text, 0x20, "Type = Base");
         reinterpret_cast<S_0066d880_List*>(pkStrings)->FUN_0096a610(&text);
         text = new char[0x20];
-        BSsprintf(text, 0x20, "Seed = %d", reinterpret_cast<S_0066d880_Obj*>(m_spModel.operator->())->FUN_008d6f30());
+        BSsprintf(text, 0x20, "Seed = %d", reinterpret_cast<TESObjectREFR_View252*>(m_spModel.operator->())->FUN_008d6f30());
         reinterpret_cast<S_0066d880_List*>(pkStrings)->FUN_0096a610(&text);
     }
     else
@@ -749,7 +754,7 @@ extern void* __cdecl GetFltValueAtOffset16();
 
 // Retained until NiNode supports the original sized-only allocation cleanup:
 // its inherited unsized delete changes the constructor's exception tails.
-struct FUN_00a5ecb0
+struct NiNode_View13 // src: XBOX_RETAIL_PDB 0x821f1fa8 (old: FUN_00a5ecb0)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -794,7 +799,7 @@ struct FUN_00a5ecb0
     unsigned int unka0;
     unsigned int unka4;
     unsigned int unka8;
-    FUN_00a5ecb0(int initial);
+    NiNode_View13(int initial);
     static void* operator new(unsigned int size)
     {
         return Object_DispatchCommandFour(size);
@@ -802,7 +807,7 @@ struct FUN_00a5ecb0
     static void operator delete(void*, unsigned int);
 };
 
-struct FUN_0051cf00
+struct NiBillboardNode_View // src: XBOX_DEBUG_PDB 0x82681268 (old: FUN_0051cf00)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -849,16 +854,16 @@ struct FUN_0051cf00
     unsigned int unka8;
     unsigned int unkac;
     unsigned int unkb0;
-    FUN_0051cf00();
-    void SetMode_0051d000(int enabled);
-    void FUN_006404b0(float fAngle, float a, float b, float c);
+    NiBillboardNode_View();
+    void NiBillboardNode_SetMode(int enabled);
+    void NiAVObject_SetRotate_2(float fAngle, float a, float b, float c);
     static void* operator new(unsigned int size)
     {
         return Object_DispatchCommandFour(size);
     }
     static void operator delete(void*, unsigned int);
 };
-struct FUN_0066b640
+struct bhkNiCollisionObject_View2 // src: XBOX_RETAIL_PDB 0x82944678 (old: FUN_0066b640)
 {
     virtual void v00();
     virtual void v04();
@@ -897,7 +902,7 @@ struct FUN_0066b640
     virtual void v88();
     virtual void v8c(void*);
     unsigned int unk04, unk08, unk0c, unk10;
-    FUN_0066b640();
+    bhkNiCollisionObject_View2();
     void bhkNiCollisionObject_SetWorldObject(void* apWorldObject);
     static void* operator new(unsigned int size)
     {
@@ -915,14 +920,14 @@ BSTreeNode::BSTreeNode(void* apModel, void* apRigid) : m_spModel(0), m_spLeafMes
     BSFadeNode_SetLODMultType(6);
     m_spModel = reinterpret_cast<BSTreeModel*>(apModel);
     NiAVObject_SetSelectiveUpdate(1);
-    FUN_00a5ecb0* pkCurrentObject = new FUN_00a5ecb0(0);
+    NiNode_View13* pkCurrentObject = new NiNode_View13(0);
     NiNode::AddObjectAt(0, reinterpret_cast<NiAVObject*>(pkCurrentObject));
-    pkCurrentObject = new FUN_00a5ecb0(0);
+    pkCurrentObject = new NiNode_View13(0);
     NiNode::AddObjectAt(1, reinterpret_cast<NiAVObject*>(pkCurrentObject));
-    FUN_0066b640* pController;
-    FUN_0051cf00* controller = new FUN_0051cf00();
-    controller->SetMode_0051d000(1);
-    controller->FUN_006404b0(DAT_01016b78, 1.0f, 0.0f, 0.0f);
+    bhkNiCollisionObject_View2* pController;
+    NiBillboardNode_View* controller = new NiBillboardNode_View();
+    controller->NiBillboardNode_SetMode(1);
+    controller->NiAVObject_SetRotate_2(DAT_01016b78, 1.0f, 0.0f, 0.0f);
     NiNode::AddObjectAt(2, reinterpret_cast<NiAVObject*>(controller));
 
     unsigned short count;
@@ -937,7 +942,7 @@ BSTreeNode::BSTreeNode(void* apModel, void* apRigid) : m_spModel(0), m_spLeafMes
     {
         m_pBranchMeshes = 0;
     }
-    i = m_spModel.operator->()->FUN_006699d0();
+    i = m_spModel.operator->()->BSTreeModel_GetNumLeafLODLevels();
     if (i != 0)
     {
         m_pFrondMeshes = new NiPointer<NiTriBasedGeom>[i];
@@ -953,7 +958,7 @@ BSTreeNode::BSTreeNode(void* apModel, void* apRigid) : m_spModel(0), m_spLeafMes
     void* chosen = apRigid ? apRigid : m_spModel.operator->()->ConvertFloatToUInt();
     if (chosen)
     {
-        pController = new FUN_0066b640();
+        pController = new bhkNiCollisionObject_View2();
         pController->bhkNiCollisionObject_SetWorldObject(apRigid ? apRigid : m_spModel.operator->()->ConvertFloatToUInt());
         pController->v8c(this);
     }

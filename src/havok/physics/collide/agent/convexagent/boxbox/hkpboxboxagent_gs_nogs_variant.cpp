@@ -4,8 +4,8 @@
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/boxbox/hkpboxboxagent.cpp
 extern "C" void* __cdecl hkpBoxBoxAgent_createBoxBoxAgent(void);
 extern "C" void* __cdecl hkpBoxBoxAgent_staticGetPenetrations(void);
-extern "C" void* __cdecl FUN_00dac450(void);
-extern "C" void* __cdecl Object_ProcessEntries_00daf8e0(void);
+extern "C" void* __cdecl hkpGskBaseAgent_staticGetClosestPoints(void);
+extern "C" void* __cdecl hkpIterativeLinearCastAgent_staticLinearCast(void);
 struct FUN_00d408e0_1 {
     void* p1;
     void* p2;
@@ -14,7 +14,7 @@ struct FUN_00d408e0_1 {
     unsigned char b1;
     unsigned char b2;
 };
-void __cdecl Object_InitializeAgentFunctionTable_00d408e0(FUN_00d408e0_1* a);
+void __cdecl hkpBoxBoxAgent_initAgentFunc(FUN_00d408e0_1* a);
 struct S_00d40180_Target {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -27,8 +27,8 @@ struct S_00d40180_Entry {
     unsigned short unk0;
     unsigned short m_iOwnerObjectOffset;
 };
-struct S_00d40180 {
-    virtual ~S_00d40180();
+struct hkpBoxBoxAgent { // src: XBOX_RETAIL_PDB 0x82a28120 (old: S_00d40180)
+    virtual ~hkpBoxBoxAgent();
     int unk4;
     S_00d40180_Target* m_target;
     int unkC;
@@ -46,17 +46,17 @@ struct D41FD0AgentFuncs {
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-struct D41FD0CollisionDispatcher {
+struct hkpCollisionDispatcher_View12 { // src: XBOX_RETAIL_PDB 0x829d7580 (old: D41FD0CollisionDispatcher)
     void registerCollisionAgent(D41FD0AgentFuncs& f, int typeA, int typeB);
 };
 void __cdecl D41FD0CreateAgent();
 void __cdecl D41FD0StaticGetPenetrations();
 void __cdecl D41FD0StaticGetClosestPoints();
 void __cdecl D41FD0StaticLinearCast();
-void __cdecl hkpPredGskfAgent_registerAgent(D41FD0CollisionDispatcher* dispatcher);
+void __cdecl hkpPredGskfAgent_registerAgent(hkpCollisionDispatcher_View12* dispatcher);
 extern "C" const double DAT_010cf200;
-extern "C" char DAT_010cf1c4;
-extern "C" void* __cdecl FUN_00dacc00(void* a1, void* a2, void* a3, void* a4);
+extern "C" char hkpBoxBoxAgent_vftable; // src: EXE 0x010cf1c4 (old: DAT_010cf1c4)
+extern "C" void* __cdecl hkpGskfAgent_createGskfAgent(void* a1, void* a2, void* a3, void* a4);
 extern "C" void* __cdecl hkMemoryRouter_getInstance(void);
 class Allocator
 {

@@ -7,5 +7,5 @@ class CombatActionActivateCombatItem : public CombatAction
 {
 public:
     CombatActionActivateCombatItem(COMBAT_ACTION type);
-    void Execute_0097cf10(CombatController* apCombatController, int aiActionValue);
+    void CombatActionActivateCombatItem_Execute(CombatController* apCombatController, int aiActionValue);
 };

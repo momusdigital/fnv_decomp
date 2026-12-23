@@ -13,5 +13,5 @@ public:
     virtual void SetStepPosition(hkReal position, hkReal timestep);
     virtual void hkpFixedRigidMotion_getPositionAndVelocities(int* motion);
 
-    void FUN_00c86420(int deactivationClass) throw();
+    void hkpMotion_setDeactivationClass(int deactivationClass) throw();
 };

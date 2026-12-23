@@ -33,13 +33,13 @@ struct CombatgroupstrategyOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_00990a60_shell
+struct CombatGroupData_View7 // src: XBOX_DEBUG_PDB 0x82d4d218 (old: FUN_00990a60_shell)
 {
     unsigned int GetArrFlags();
 };
 
 // @fnv 0x00990a60
-unsigned int FUN_00990a60_shell::GetArrFlags()
+unsigned int CombatGroupData_View7::GetArrFlags()
 {
     return ((CombatgroupstrategyOffset08View*)(this + 0x28))->GetFlags();
 }
@@ -50,7 +50,7 @@ struct FUN_00844160_holder
     void __thiscall BSSimpleArray_GroupMemberData_1024_GetAt(int);
 };
 
-struct FUN_00990a80_shell
+struct CombatGroupData_View9 // src: XBOX_DEBUG_PDB 0x82d4d248 (old: FUN_00990a80_shell)
 {
     void __thiscall CombatGroupData_GetMeleeMember(int aiIndex);
 };
@@ -59,7 +59,7 @@ struct FUN_00990a80_shell
 // src: XBOX_DEBUG_PDB 0x00990a80
 // pdb: CombatGroupData::GetMeleeMember | CombatGroupStrategy.obj | debug, call graph, high
 // pdb params: aiIndex
-void __thiscall FUN_00990a80_shell::CombatGroupData_GetMeleeMember(int aiIndex)
+void __thiscall CombatGroupData_View9::CombatGroupData_GetMeleeMember(int aiIndex)
 {
     ((FUN_00844160_holder*)((char*)this + 0x28))->BSSimpleArray_GroupMemberData_1024_GetAt(aiIndex);
 }
@@ -69,7 +69,7 @@ struct FUN_00844160_shell
     void __thiscall BSSimpleArray_GroupMemberData_1024_GetAt(int state);
 };
 
-struct FUN_00990aa0_shell
+struct CombatGroupData_View12 // src: XBOX_DEBUG_PDB 0x82d4d280 (old: FUN_00990aa0_shell)
 {
     void __thiscall CombatGroupData_GetRangedMember(int aiIndex);
 };
@@ -82,7 +82,7 @@ void __thiscall FUN_00844160_shell::BSSimpleArray_GroupMemberData_1024_GetAt(int
 // src: XBOX_PDB 0x00990aa0
 // pdb: CombatGroupData::GetRangedMember | CombatGroupStrategy.obj | debug, upstream name already matches, high
 // pdb params: aiIndex
-void __thiscall FUN_00990aa0_shell::CombatGroupData_GetRangedMember(int aiIndex)
+void __thiscall CombatGroupData_View12::CombatGroupData_GetRangedMember(int aiIndex)
 {
     ((FUN_00844160_shell*)((char*)this + 0x18))->BSSimpleArray_GroupMemberData_1024_GetAt(aiIndex);
 }
@@ -133,7 +133,7 @@ struct Grp_Call2
 {
     bool __thiscall CombatGroup_CheckMemberTargetIntersection();
 };
-struct Holder904c0
+struct CombatGroupData_View13 // src: XBOX_RETAIL_PDB 0x82708010 (old: Holder904c0)
 {
     Grp_Call2* m_pCombatData;
     int _pad;
@@ -144,18 +144,18 @@ struct Holder904c0
 // @fnv 0x009904c0
 // src: XBOX_PDB 0x009904c0
 // pdb: CombatGroupData::GetMembersTargetsIntersecting | CombatGroupStrategy.obj | retail, upstream name already matches, high
-unsigned char __thiscall Holder904c0::CombatGroupData_GetMembersTargetsIntersecting()
+unsigned char __thiscall CombatGroupData_View13::CombatGroupData_GetMembersTargetsIntersecting()
 {
     if (m_iValue == -1)
         m_iValue = m_pCombatData->CombatGroup_CheckMemberTargetIntersection() != 0;
     return m_iValue == 1;
 }
 
-struct FUN_009905a0_shell
+struct CombatGroupData_View6 // src: XBOX_DEBUG_PDB 0x82d4cb68 (old: FUN_009905a0_shell)
 {
     void __thiscall CombatGroupData_ComputeMinMaxTargetDetection();
 };
-struct FUN_00990570_shell
+struct CombatGroupData_View5 // src: XBOX_DEBUG_PDB 0x82d4cb20 (old: FUN_00990570_shell)
 {
     unsigned int __thiscall CombatGroupData_GetMemberMaximumTargetDetection();
 };
@@ -164,10 +164,10 @@ struct FUN_00990570_shell
 // pdb: CombatGroupData::ComputeMinMaxTargetDetection | CombatGroupStrategy.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to CombatGroupData::GetMemberMaximumTargetDetection
 // pdb locals: imemberCount, i, pmember, pcombatController, itargetDetection
-unsigned int __thiscall FUN_00990570_shell::CombatGroupData_GetMemberMaximumTargetDetection()
+unsigned int __thiscall CombatGroupData_View5::CombatGroupData_GetMemberMaximumTargetDetection()
 {
     if (*(unsigned int*)((char*)this + 0x10) == 0x80000000)
-        ((FUN_009905a0_shell*)this)->CombatGroupData_ComputeMinMaxTargetDetection();
+        ((CombatGroupData_View6*)this)->CombatGroupData_ComputeMinMaxTargetDetection();
     return *(unsigned int*)((char*)this + 0x10);
 }
 
@@ -230,7 +230,7 @@ struct IntPair
     int _0;
     int _4;
 };
-struct FUN_00990aa0_helper
+struct CombatGroupData_View10 // src: XBOX_DEBUG_PDB 0x82d4d280 (old: FUN_00990aa0_helper)
 {
     IntPair* __thiscall CombatGroupData_GetRangedMember(int);
 };
@@ -245,7 +245,7 @@ void __thiscall CombatGroupStrategyAdvance::vf01(ActorCombatGroup* apGroup, Mark
     IntPair* pmember;
     for (i = 0; i < (int)((ActorCombatGroup*)apGroupData)->GetCount(); i++)
     {
-        pmember = ((FUN_00990aa0_helper*)apGroupData)->CombatGroupData_GetRangedMember(i);
+        pmember = ((CombatGroupData_View10*)apGroupData)->CombatGroupData_GetRangedMember(i);
         apGroup->SetElementValue(pmember->_4, 4);
     }
 }
@@ -271,7 +271,7 @@ char* __cdecl FUN_004812f0(const char* lhs, const char* rhs);
 int __cdecl CombatGroupStrategies_GetStrategy(int index);
 int __cdecl FUN_00eca7f4(int character);
 
-extern const char* DAT_011a4ed0[4];
+extern const char* pCombatGroupStrategyData[4]; // src: XBOX_RETAIL_PDB 0x8302cd50 (old: DAT_011a4ed0)
 
 // Copies apName into a 260-byte buffer, lowercases it, then compares it against four names and returns the matching index's value or 0.
 // @fnv 0x00990250
@@ -294,7 +294,7 @@ int CombatGroupStrategy_GetCombatGroupStrategyByName(const char* apName)
 
     for (unsigned int i = 0; i < 4; ++i)
     {
-        if (FUN_004812f0(DAT_011a4ed0[i], psearchName) != 0)
+        if (FUN_004812f0(pCombatGroupStrategyData[i], psearchName) != 0)
         {
             return CombatGroupStrategies_GetStrategy(i);
         }
@@ -303,17 +303,17 @@ int CombatGroupStrategy_GetCombatGroupStrategyByName(const char* apName)
     return 0;
 }
 
-struct FUN_00990a60_shell
+struct CombatGroupData_View7 // src: XBOX_DEBUG_PDB 0x82d4d218 (old: FUN_00990a60_shell)
 {
     unsigned int __thiscall GetArrFlags();
 };
 
-struct FUN_00990a80_member
+struct CombatGroupData_View8 // src: XBOX_DEBUG_PDB 0x82d4d248 (old: FUN_00990a80_member)
 {
     IntPair* __thiscall CombatGroupData_GetMeleeMember(unsigned int aiIndex);
 };
 
-struct FUN_00990aa0_member
+struct CombatGroupData_View11 // src: XBOX_DEBUG_PDB 0x82d4d280 (old: FUN_00990aa0_member)
 {
     IntPair* __thiscall CombatGroupData_GetRangedMember(unsigned int aiIndex);
 };
@@ -335,7 +335,7 @@ void CombatGroupStrategyFlank::vf01(ActorCombatGroup* apGroup, MarkerStruct* apG
     unsigned int irangedFlankers;
     unsigned int imeleeMemberCount;
 
-    imeleeMemberCount = reinterpret_cast<FUN_00990a60_shell*>(apGroupData)->GetArrFlags();
+    imeleeMemberCount = reinterpret_cast<CombatGroupData_View7*>(apGroupData)->GetArrFlags();
 
     {
         unsigned int i;
@@ -343,7 +343,7 @@ void CombatGroupStrategyFlank::vf01(ActorCombatGroup* apGroup, MarkerStruct* apG
 
         for (i = 0; i < imeleeMemberCount; ++i)
         {
-            pmember = reinterpret_cast<FUN_00990a80_member*>(apGroupData)->CombatGroupData_GetMeleeMember(i);
+            pmember = reinterpret_cast<CombatGroupData_View8*>(apGroupData)->CombatGroupData_GetMeleeMember(i);
             apGroup->SetElementValue(pmember->_4, 1);
         }
     }
@@ -366,7 +366,7 @@ void CombatGroupStrategyFlank::vf01(ActorCombatGroup* apGroup, MarkerStruct* apG
 
             for (i = irangedMemberCount - irangedFlankers; i < irangedMemberCount; ++i)
             {
-                pmember = reinterpret_cast<FUN_00990aa0_member*>(apGroupData)->CombatGroupData_GetRangedMember(i);
+                pmember = reinterpret_cast<CombatGroupData_View11*>(apGroupData)->CombatGroupData_GetRangedMember(i);
                 apGroup->SetElementValue(pmember->_4, 1);
             }
         }
@@ -397,7 +397,7 @@ struct IndexedMemberArray
     ~IndexedMemberArray();
     void InsertAtEnd(const IndexedMember&);
 };
-struct FUN_00990320
+struct CombatGroupData_View2 // src: XBOX_DEBUG_PDB 0x82d4c830 (old: FUN_00990320)
 {
     ActorCombatGroup* group;
     unsigned int activeCount;
@@ -407,13 +407,14 @@ struct FUN_00990320
     float strength;
     IndexedMemberArray normalMembers;
     IndexedMemberArray specialMembers;
-    FUN_00990320(ActorCombatGroup*);
+    CombatGroupData_View2(ActorCombatGroup*);
 };
 // @fnv 0x00990320
+// src: XBOX_DEBUG_PDB 0x82d4c830
 // pdb: CombatGroupData::CombatGroupData | CombatGroupStrategy.obj | debug, call graph, high
 // pdb params: apCombatGroup
 // pdb locals: imemberCount, i, pmember, pcombatState
-FUN_00990320::FUN_00990320(ActorCombatGroup* apCombatGroup)
+CombatGroupData_View2::CombatGroupData_View2(ActorCombatGroup* apCombatGroup)
     : group(apCombatGroup), activeCount(0), intersectionCount(-1), minimum(0x7fffffff), maximum(0x80000000), strength(0.0f)
 {
     unsigned int count = apCombatGroup->CombatGroup_GetMemberCount();
@@ -432,7 +433,7 @@ FUN_00990320::FUN_00990320(ActorCombatGroup* apCombatGroup)
     }
 }
 
-extern const float g_011dadbc_arg1;
+extern const float fSurgeryPlayerZoom_arg1;
 struct ContNode;
 ContNode* __fastcall FUN_00726070(ContNode* node);
 
@@ -449,15 +450,15 @@ bool CombatGroupStrategyFlank::CanFlank(MarkerStruct* apGroupData, ActorCombatGr
     {
         return false;
     }
-    if (!reinterpret_cast<GroupOps*>(apGroupData)->CombatGroup_CheckGroupStrategyChosenTimeStamp(2, g_011dadbc_arg1))
+    if (!reinterpret_cast<GroupOps*>(apGroupData)->CombatGroup_CheckGroupStrategyChosenTimeStamp(2, fSurgeryPlayerZoom_arg1))
     {
         return false;
     }
-    if ((int)reinterpret_cast<FUN_00990570_shell*>(apGroup)->CombatGroupData_GetMemberMaximumTargetDetection() <= 0)
+    if ((int)reinterpret_cast<CombatGroupData_View5*>(apGroup)->CombatGroupData_GetMemberMaximumTargetDetection() <= 0)
     {
         return false;
     }
-    if (reinterpret_cast<Holder904c0*>(apGroup)->CombatGroupData_GetMembersTargetsIntersecting())
+    if (reinterpret_cast<CombatGroupData_View13*>(apGroup)->CombatGroupData_GetMembersTargetsIntersecting())
     {
         return false;
     }
@@ -502,14 +503,14 @@ bool CombatGroupStrategy::CheckGroup(ActorCombatGroup* apGroup)
 
 extern const float DAT_01034294;
 
-struct FUN_00990c40_arg2
+struct CombatGroupData // src: XBOX_RETAIL_PDB 0x82708010 (old: FUN_00990c40_arg2)
 {
     int _ref_00726070();
     int CombatGroupData_GetMemberMaximumTargetDetection();
     unsigned char CombatGroupData_GetMembersTargetsIntersecting();
 };
 
-struct FUN_00990c40_arg1
+struct CombatGroup_View71 // src: XBOX_DEBUG_PDB 0x82d42548 (old: FUN_00990c40_arg1)
 {
     bool CombatGroup_CheckGroupStrategyChosenTimeStamp(int aiIndex, float afMinimumTimePassed);
 };
@@ -519,30 +520,30 @@ struct FUN_00990c40_arg1
 // pdb params: apGroup, apGroupData
 bool CombatGroupStrategyAmbush::CanFlank(MarkerStruct* apGroup, ActorCombatGroup* apGroupData)
 {
-    if (((FUN_00990c40_arg2*)apGroupData)->_ref_00726070() < 2)
+    if (((CombatGroupData*)apGroupData)->_ref_00726070() < 2)
     {
         return false;
     }
-    if (!((FUN_00990c40_arg1*)apGroup)->CombatGroup_CheckGroupStrategyChosenTimeStamp(3, DAT_01034294))
+    if (!((CombatGroup_View71*)apGroup)->CombatGroup_CheckGroupStrategyChosenTimeStamp(3, DAT_01034294))
     {
         return false;
     }
-    if (((FUN_00990c40_arg2*)apGroupData)->CombatGroupData_GetMemberMaximumTargetDetection() <= 0)
+    if (((CombatGroupData*)apGroupData)->CombatGroupData_GetMemberMaximumTargetDetection() <= 0)
     {
         return false;
     }
-    if (((FUN_00990c40_arg2*)apGroupData)->CombatGroupData_GetMembersTargetsIntersecting() != 0)
+    if (((CombatGroupData*)apGroupData)->CombatGroupData_GetMembersTargetsIntersecting() != 0)
     {
         return false;
     }
     return true;
 }
 
-struct Vec990d60
+struct NiPoint3_View157 // src: XBOX_DEBUG_PDB 0x824f8e50 (old: Vec990d60)
 {
     float x, y, z;
-    Vec990d60 SubtractIntoVector(const Vec990d60*);
-    double FUN_004a7290();
+    NiPoint3_View157 SubtractIntoVector(const NiPoint3_View157*);
+    double NiPoint3_SqrLength();
 };
 extern const double DAT_0101ece0;
 
@@ -580,8 +581,8 @@ bool CombatGroupStrategyAdvance::CanFlank(MarkerStruct* apGroup, ActorCombatGrou
         const TESObjectREFR* target8 = reinterpret_cast<const TESObjectREFR*>(handle5->CombatController_GetTarget());
         if (target8)
         {
-            Vec990d60 delta = reinterpret_cast<Vec990d60*>(static_cast<const TESObjectREFR*>(member9->actor)->GetPos())->SubtractIntoVector(reinterpret_cast<Vec990d60*>(target8->GetPos()));
-            if (delta.FUN_004a7290() < DAT_0101ece0)
+            NiPoint3_View157 delta = reinterpret_cast<NiPoint3_View157*>(static_cast<const TESObjectREFR*>(member9->actor)->GetPos())->SubtractIntoVector(reinterpret_cast<NiPoint3_View157*>(target8->GetPos()));
+            if (delta.NiPoint3_SqrLength() < DAT_0101ece0)
                 return false;
         }
     }
@@ -589,11 +590,11 @@ bool CombatGroupStrategyAdvance::CanFlank(MarkerStruct* apGroup, ActorCombatGrou
 }
 
 extern "C" void* __cdecl _alloca(size_t);
-extern const Vec990d60 DAT_011f426c;
-struct Centroid990640
+extern const NiPoint3_View157 DAT_011f426c;
+struct NiPoint3_View75 // src: XBOX_DEBUG_PDB 0x825ad948 (old: Centroid990640)
 {
     float x, y, z;
-    void ComputeValue_0063c8a0(const Vec990d60*);
+    void ComputeValue_0063c8a0(const NiPoint3_View157*);
     void ScaleByInverse(float);
 };
 struct MemberList990640
@@ -601,7 +602,7 @@ struct MemberList990640
     Member990d60* BSSimpleArray_GroupMemberData_1024_GetAt(unsigned int);
     IntPair& GetElement(unsigned int);
 };
-struct Strategy990640
+struct CombatGroup_View24 // src: XBOX_DEBUG_PDB 0x8274e2c8 (old: Strategy990640)
 {
     ActorCombatGroup* group;
     unsigned int activeCount;
@@ -617,22 +618,22 @@ struct Strategy990640
 // @fnv 0x00990640
 // pdb: CombatGroupData::SortRangedMembers | CombatGroupStrategy.obj | debug, object-file run extension, low
 // pdb locals: irangedMemberCount, plocations, pfsquaredDistances, center, i, groupMemberData, icurrent, fminDistance, j, fdistance
-void Strategy990640::SortMembersByTargetDistance()
+void CombatGroup_View24::SortMembersByTargetDistance()
 {
     // i: member count; a: positions; p: centroid; h: distances.
     unsigned int i = CombatGroup_GetMemberCount();
-    Vec990d60* a = (Vec990d60*)_alloca(i * sizeof(Vec990d60));
-    Vec990d60 p = DAT_011f426c;
+    NiPoint3_View157* a = (NiPoint3_View157*)_alloca(i * sizeof(NiPoint3_View157));
+    NiPoint3_View157 p = DAT_011f426c;
     for (unsigned int memberIndex = 0; memberIndex < i; ++memberIndex)
     {
         Member990d60* member = normalMembers.BSSimpleArray_GroupMemberData_1024_GetAt(memberIndex);
-        a[memberIndex] = *reinterpret_cast<Vec990d60*>(static_cast<const TESObjectREFR*>(member->actor)->GetPos());
-        ((Centroid990640*)&p)->ComputeValue_0063c8a0(&a[memberIndex]);
+        a[memberIndex] = *reinterpret_cast<NiPoint3_View157*>(static_cast<const TESObjectREFR*>(member->actor)->GetPos());
+        ((NiPoint3_View75*)&p)->ComputeValue_0063c8a0(&a[memberIndex]);
     }
-    ((Centroid990640*)&p)->ScaleByInverse((float)i);
+    ((NiPoint3_View75*)&p)->ScaleByInverse((float)i);
     float* h = (float*)_alloca(i * sizeof(float));
     for (unsigned int j = 0; j < i; ++j)
-        h[j] = a[j].SubtractIntoVector(&p).FUN_004a7290();
+        h[j] = a[j].SubtractIntoVector(&p).NiPoint3_SqrLength();
     for (unsigned int k = 0; k < i - 1; ++k)
     {
         unsigned int nearest = k;

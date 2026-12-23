@@ -1,5 +1,5 @@
 class Setting;
-extern "C" Setting DAT_011de0a4;
+extern "C" Setting bUseSaveGameHistory; // src: XBOX_RETAIL_PDB 0x83028b00 (old: DAT_011de0a4)
 
 // fallout/misc/saveload/bgssaveloadhistory.cpp: SaveLoadChangeHistory (12 functions)
 
@@ -20,9 +20,10 @@ extern "C" Setting DAT_011de0a4;
 
 // Calls FUN_009a4250 on the map stored at this object's first pointer with history and returns whether it succeeded.
 // @fnv 0x0084aad0
+// src: XBOX_RETAIL_PDB 0x825f6610
 // pdb: BGSSaveLoadGame::IsFormIDInUse | BGSSaveLoadGame.obj | debug, object-file gap fill, medium
 // pdb params: aiFormID
-bool SaveLoadChangeHistory::MatchesHistory(SaveLoadChangeHistory* history)
+bool SaveLoadChangeHistory::BGSSaveLoadGame_IsFormIDInUse(SaveLoadChangeHistory* history)
 {
     if (reinterpret_cast<BGSSaveLoadChangesMap*>(*reinterpret_cast<void**>(this))
             ->FUN_009a4250(reinterpret_cast<unsigned int>(history)))
@@ -35,7 +36,7 @@ void SaveLoadChangeHistory::AddNote(const char* format, ...)
 {
     va_list arguments;
     va_start(arguments, format);
-    AddNoteWithArguments(format, arguments);
+    BGSSaveLoadHistory_AddNoteVarArgs(format, arguments);
     va_end(arguments);
 }
 
@@ -49,23 +50,25 @@ void SaveLoadChangeHistory::Init()
 
 // Calls FUN_0084c2a0 twice, with (0, 12) and (1000, 1001), passing flags through to each call.
 // @fnv 0x0084c270
+// src: XBOX_RETAIL_PDB 0x825fb1a8
 // pdb: BGSSaveLoadGlobalData::RevertGlobalData | BGSSaveLoadGlobalData.obj | debug, call graph (shared callers), low
 // pdb params: abFullRevert
-void BGSSaveLoadHistory_Destroy(unsigned char flags)
+void BGSSaveLoadGlobalData_RevertGlobalData(unsigned char flags)
 {
     BGSSaveLoadGlobalData_RevertGlobalDataRange(0, 12, flags);
     BGSSaveLoadGlobalData_RevertGlobalDataRange(1000, 1001, flags);
 }
 
 // @fnv 0x0084e020
+// src: XBOX_RETAIL_PDB 0x825fbbf0
 // pdb: BGSSaveLoadHistory::AddNoteVarArgs | BGSSaveLoadHistory.obj | debug, object-file gap fill, medium
 // pdb params: apNote, aVarList
 // pdb locals: ptempString, isize, pstring
-void SaveLoadChangeHistory::AddNoteWithArguments(const char* format, char* arguments)
+void SaveLoadChangeHistory::BGSSaveLoadHistory_AddNoteVarArgs(const char* format, char* arguments)
 {
     BGSSaveLoadHistoryNoteLocals locals;
     int length;
-    if (!*reinterpret_cast<unsigned char*>(DAT_011de0a4.Bool()))
+    if (!*reinterpret_cast<unsigned char*>(bUseSaveGameHistory.Bool()))
         return;
     length = BSvsprintf(locals.buffer, format, arguments);
     if (length > 0)
@@ -108,18 +111,19 @@ struct HArr
     ~HArr();
     void GrowCapacity(unsigned int);
 };
-struct FUN_0084ded0 : public HArr
+struct BGSSaveLoadHistory_View2 : public HArr // src: XBOX_RETAIL_PDB 0x825fbaf0 (old: FUN_0084ded0)
 {
-    FUN_0084ded0();
+    BGSSaveLoadHistory_View2();
 };
 // @fnv 0x0084ded0
+// src: XBOX_RETAIL_PDB 0x825fbaf0
 // pdb: BGSSaveLoadHistory::BGSSaveLoadHistory | BGSSaveLoadHistory.obj | retail, call graph, high
-FUN_0084ded0::FUN_0084ded0()
+BGSSaveLoadHistory_View2::BGSSaveLoadHistory_View2()
 {
     GrowCapacity(0x40);
 }
 
-struct FUN_0084e2c0_shell : public SaveLoadChangeHistory
+struct BGSSaveLoadHistory_View4 : public SaveLoadChangeHistory // src: XBOX_RETAIL_PDB 0x825fbda0 (old: FUN_0084e2c0_shell)
 {
     void BGSSaveLoadHistory_AddHistory(SaveLoadChangeHistory*);
 };
@@ -135,7 +139,7 @@ struct HH84
 // pdb: BGSSaveLoadHistory::AddHistory | BGSSaveLoadHistory.obj | retail, call graph, high
 // pdb params: apHistory
 // pdb locals: icount, i, pstring
-void FUN_0084e2c0_shell::BGSSaveLoadHistory_AddHistory(SaveLoadChangeHistory* apHistory)
+void BGSSaveLoadHistory_View4::BGSSaveLoadHistory_AddHistory(SaveLoadChangeHistory* apHistory)
 {
     unsigned int icount = reinterpret_cast<HH84*>(apHistory)->GetReferenceFlags();
     for (unsigned int i = 0; i < icount; i++)
@@ -146,20 +150,21 @@ void FUN_0084e2c0_shell::BGSSaveLoadHistory_AddHistory(SaveLoadChangeHistory* ap
 }
 
 extern int _data_011c16bc;
-struct FUN_00822630
+struct BSSimpleArray_View406 // src: XBOX_DEBUG_PDB 0x82b40568 (old: FUN_00822630)
 {
-    ~FUN_00822630();
+    ~BSSimpleArray_View406();
 };
-struct FUN_0084df30 : FUN_00822630
+struct BGSSaveLoadHistory_View3 : BSSimpleArray_View406 // src: XBOX_RETAIL_PDB 0x825fbba8 (old: FUN_0084df30)
 {
     void DeleteAllElements();
-    ~FUN_0084df30();
+    ~BGSSaveLoadHistory_View3();
 };
 // @fnv 0x0084df30
+// src: XBOX_RETAIL_PDB 0x825fbba8
 // pdb: BGSSaveLoadHistory::Clear | BGSSaveLoadHistory.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSSaveLoadHistory::~BGSSaveLoadHistory
 // pdb locals: i
-FUN_0084df30::~FUN_0084df30()
+BGSSaveLoadHistory_View3::~BGSSaveLoadHistory_View3()
 {
     DeleteAllElements();
 }
@@ -189,7 +194,7 @@ void FUN_0084df90_shell::DeleteAllElements()
     reinterpret_cast<_Mem_20a4*>(this)->SetSize(0, false);
 }
 
-struct FUN_0084e250_shell
+struct BGSSaveLoadHistory_View // src: XBOX_RETAIL_PDB 0x825fbd00 (old: FUN_0084e250_shell)
 {
     int GetReferenceFlags();
     unsigned int& GetAt(int);
@@ -203,7 +208,7 @@ void __cdecl operator delete(void*);
 // src: XBOX_RETAIL_PDB 0x0084e250
 // pdb: BGSSaveLoadHistory::AddNote | BGSSaveLoadHistory.obj | retail, object-file gap fill, high
 // pdb params: apNote, varArgs
-void FUN_0084e250_shell::BGSSaveLoadHistory_AddNote(unsigned int uiStartIndex)
+void BGSSaveLoadHistory_View::BGSSaveLoadHistory_AddNote(unsigned int uiStartIndex)
 {
     int size = GetReferenceFlags();
     if (uiStartIndex >= (unsigned int)size)

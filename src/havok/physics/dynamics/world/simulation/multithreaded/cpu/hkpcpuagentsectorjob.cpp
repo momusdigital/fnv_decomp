@@ -110,7 +110,7 @@ struct CommandBuffer {
     void hkpFixedSizePhysicsCommandQueue_256_hkpFixedSizePhysicsCommandQueue_256();
     PhysicsCommand *end() { return (PhysicsCommand *)((char *)this + offset + size); }
 };
-extern int DAT_010d3df8, DAT_0102e388;
+extern int hkpDeferredConstraintOwner_vftable, hkBaseObject_vftable; // src: EXE 0x010d3df8 (old: DAT_010d3df8)
 struct AddCommand { char type; int object, critical; };
 struct RemoveCommand { char type; int object; };
 struct __declspec(align(16)) Owner {
@@ -228,7 +228,7 @@ struct MonitorRecord { const char *name; unsigned int time, field08; __forceinli
     } };
 struct Monitor { int field00; MonitorRecord *end; int field08; MonitorRecord *limit; };
 extern unsigned long DAT_0126835c;
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 __forceinline void profile(const char *name, unsigned long tlsIndex) {
     Monitor *m = (Monitor *)TlsGetValue(tlsIndex);
     MonitorRecord *p = m->end;
@@ -270,7 +270,7 @@ int hkCpuAgentSectorJob(Globals *tl, Queue *jobQueue, Job *nextJobOut) {
     memcpy(&context.time, &nextJobOut->time, sizeof(context.time));
     Owner owner;
     owner.references = 1;
-    owner.dispatch = &DAT_010d3df8;
+    owner.dispatch = &hkpDeferredConstraintOwner_vftable;
     owner.commands.hkpFixedSizePhysicsCommandQueue_256_hkpFixedSizePhysicsCommandQueue_256();
     Output output;
     output.toi.time = 3.402820018375656e38f;
@@ -304,7 +304,7 @@ int hkCpuAgentSectorJob(Globals *tl, Queue *jobQueue, Job *nextJobOut) {
             if (output.toi.time != 3.402820018375656e38) physics->hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(&output, current, &physics->toiQueue);
             owner.flush();
             current = next; next = prefetched;
-            if (DAT_01269200 == 1) break;
+            if (hkOutOfMemoryState == 1) break;
             if (prefetched) {
                 ++prefetched;
                 if ((char *)prefetched >= end) {
@@ -351,13 +351,13 @@ int hkCpuAgentSectorJob(Globals *tl, Queue *jobQueue, Job *nextJobOut) {
             if (output.end != output.contacts) entry->manager->process(entry->bodyA, entry->bodyB, &context, &output);
             if (output.toi.time != 3.402820018375656e38) tl->physics->hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(&output, entry, &tl->physics->toiQueue);
             owner.flush();
-            if (DAT_01269200 == 1) break;
+            if (hkOutOfMemoryState == 1) break;
         }
         storeResults(nextJobOut->batch->results[nextJobOut->index], owner);
         profile(str_010d3e14, DAT_0126835c);
     }
     int result = jobQueue->ProcessCallback(nextJobOut, nextJobOut, 0);
-    owner.dispatch = &DAT_0102e388;
+    owner.dispatch = &hkBaseObject_vftable;
     if (context.allocation) { Memory *m = hkMemoryRouter_getInstance(); Allocator *a = m->allocator; a->release(context.allocation, 512); }
     return result;
 }

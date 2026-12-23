@@ -20,16 +20,16 @@ hkReal hkpCylinderShape::getCylinderRadius() const {
     return m_cylRadius;
 }
 
-extern char DAT_01268940[];
+extern char hkpConvexShapeClass[]; // src: XBOX_RETAIL_PDB 0x830fefc0 (old: DAT_01268940)
 void __cdecl hkReferencedObject_calcContentStatistics(void* collector, const char* cls);
 // @fnv 0x00d571c0
 // src: XBOX_PDB 0x00d571c0
 void __cdecl hkpCylinderShape_calcContentStatistics(void* item, const char*)
 {
-    hkReferencedObject_calcContentStatistics(item, DAT_01268940);
+    hkReferencedObject_calcContentStatistics(item, hkpConvexShapeClass);
 }
 
-struct C00d573e0 {
+struct hkpCylinderShape_View { // src: XBOX_RETAIL_PDB 0x82a45570 (confidence: medium) (old: C00d573e0)
     char  pad00[0x10];
     volatile float f10;
     float f14;
@@ -41,7 +41,7 @@ struct C00d573e0 {
 };
 
 // @fnv 0x00d573e0
-void C00d573e0::SetValue(float afValue) {
+void hkpCylinderShape_View::SetValue(float afValue) {
     f14 = afValue;
     f2c = f10 + afValue;
     f3c = afValue + f10;
@@ -49,9 +49,9 @@ void C00d573e0::SetValue(float afValue) {
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
-extern char DAT_010305a8;
-extern char DAT_010d0f1c;
-extern float DAT_011b5be8;
+extern char hkpShape_vftable; // src: EXE 0x010305a8 (old: DAT_010305a8)
+extern char hkpCylinderShape_vftable; // src: EXE 0x010d0f1c (old: DAT_010d0f1c)
+extern float hkpCylinderShape_s_intRoundUpThreshold; // src: XBOX_RETAIL_PDB 0x8303a3f8 (old: DAT_011b5be8)
 
 // src: HAVOK_LIB 0x00d571d0
 static __declspec(noinline) float minValueRoundedUpTo1()
@@ -59,31 +59,31 @@ static __declspec(noinline) float minValueRoundedUpTo1()
     return 0.0f;
 }
 
-struct S00d57b20_Obj {
+struct hkpCylinderShape_View8 { // src: XBOX_RETAIL_PDB 0x82a45c00 (old: S00d57b20_Obj)
     void* unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    S00d57b20_Obj* __thiscall hkpCylinderShape_hkpCylinderShape_00d57b20(int condition);
+    hkpCylinderShape_View8* __thiscall hkpCylinderShape_Constructor(int condition);
 };
 
 // @fnv 0x00d57b20
-// src: HAVOK_LIB 0x00d57b20
+// src: XBOX_RETAIL_PDB 0x82a45c00 (was HAVOK_LIB)
 // pdb: hkpCylinderShape::hkpCylinderShape | hkpCylinderShape.obj | retail, object-file run extension, low
 // pdb params: flag
-S00d57b20_Obj* __thiscall S00d57b20_Obj::hkpCylinderShape_hkpCylinderShape_00d57b20(int condition)
+hkpCylinderShape_View8* __thiscall hkpCylinderShape_View8::hkpCylinderShape_Constructor(int condition)
 {
-    unk00 = &DAT_010305a8;
+    unk00 = &hkpShape_vftable;
 
     if (condition)
         unk0C = 0;
 
     unk0C = 0x12;
-    unk00 = &DAT_010d0f1c;
+    unk00 = &hkpCylinderShape_vftable;
 
-    if (condition && DAT_011b5be8 < 0.0f)
-        DAT_011b5be8 = 1.0f - minValueRoundedUpTo1();
+    if (condition && hkpCylinderShape_s_intRoundUpThreshold < 0.0f)
+        hkpCylinderShape_s_intRoundUpThreshold = 1.0f - minValueRoundedUpTo1();
 
     unk0C = 2;
     return this;
@@ -92,7 +92,7 @@ S00d57b20_Obj* __thiscall S00d57b20_Obj::hkpCylinderShape_hkpCylinderShape_00d57
 #include <xmmintrin.h>
 #include <math.h>
 namespace fnv_00d57220 {
-// Exe 0x00d57220 InitPerpendiculars: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d57220 hkpCylinderShape_presetPerpendicularVector: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -174,7 +174,7 @@ static __forceinline void Perp_d57220v(const Vec_d57220v& vectorIn, Vec_d57220v&
     biVectorOut(ok2) = -vectorIn(ok1);
 }
 
-struct Cyl_d57220 {
+struct hkpCylinderShape_View3 { // src: XBOX_RETAIL_PDB 0x82a45428 (old: Cyl_d57220)
     int unk00;
     int unk04;
     int unk08;
@@ -187,15 +187,16 @@ struct Cyl_d57220 {
     Vec_d57220v m_kVertexB;
     Vec_d57220v m_kPerpendicular1;
     Vec_d57220v m_kPerpendicular2;
-    void InitPerpendiculars();
+    void hkpCylinderShape_presetPerpendicularVector();
 };
 
 // Computes the direction between m_kVertexA and m_kVertexB, then derives two perpendicular vectors stored in m_kPerpendicular1 and m_kPerpendicular2.
 // @fnv 0x00d57220
+// src: XBOX_RETAIL_PDB 0x82a45428
 // pdb: assertRoundUpThreshold | hkpCylinderShape.obj | debug, object-file run extension, low
 // pdb params: intRoundUpThreshold
 // pdb locals: assertBuf, ostr
-void Cyl_d57220::InitPerpendiculars()
+void hkpCylinderShape_View3::hkpCylinderShape_presetPerpendicularVector()
 {
     Vec_d57220v dir;
     dir.q = _mm_sub_ps(m_kVertexB.q, m_kVertexA.q);
@@ -208,7 +209,7 @@ void Cyl_d57220::InitPerpendiculars()
 
 extern float DAT_01016248;
 
-struct S00d57830 {
+struct hkpCylinderShape_View6 { // src: XBOX_RETAIL_PDB 0x82a458e0 (confidence: medium) (old: S00d57830)
     void* m_ppVirtualMethodTable;
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
@@ -227,7 +228,7 @@ struct S00d57830 {
 // Stores (m_kVertexA + m_kVertexB) scaled by DAT_01016248 into *out.
 // @fnv 0x00d57830
 // src: XBOX_PDB 0x00d57830
-void S00d57830::hkpCylinderShape_getCentreImpl(__m128* out)
+void hkpCylinderShape_View6::hkpCylinderShape_getCentreImpl(__m128* out)
 {
     __m128 a = this->m_kVertexA;
     __m128 b = this->m_kVertexB;

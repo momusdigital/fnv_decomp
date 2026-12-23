@@ -38,43 +38,44 @@ void __cdecl SetWindMagnitudeRange(float afWindMagMin, float afWindMagMax)
     DAT_01200504 = afWindMagMax;
 }
 
-float tanf_0057dd90(float value);
+float crt_tanf(float value);
 
 // @fnv 0x0057dd70
-// src: XBOX_PDB 0x0057dd70
+// src: XBOX_DEBUG_PDB 0x827157f8 (was XBOX_PDB)
 // pdb: tan | TESTerrainLODManager.obj | debug, call graph (shared callers), high
 // pdb params: _X
-float tan_0057dd70(float _X)
+float crt_tan(float _X)
 {
-    return tanf_0057dd90(_X);
+    return crt_tanf(_X);
 }
 
 extern "C" double __cdecl FUN_00eca590(double);
 
 // @fnv 0x0057dd90
-// src: XBOX_PDB 0x0057dd90
+// src: XBOX_DEBUG_PDB 0x82715820 (was XBOX_PDB)
 // pdb: tanf | TESTerrainLODManager.obj | debug, object-file gap fill, medium
 // pdb params: _X
-float tanf_0057dd90(float value)
+float crt_tanf(float value)
 {
     return static_cast<float>(FUN_00eca590(value));
 }
 
 extern void* DAT_011ca43c;
 extern void* DAT_011ca440;
-extern int DAT_011ca444;
+extern int TESTerrainLODManager_iManagerCount; // src: XBOX_RETAIL_PDB 0x8306a414 (confidence: medium) (old: DAT_011ca444)
 
-struct FUN_0057ce90_shell
+struct TESTerrainLODManager_View2 // src: XBOX_DEBUG_PDB 0x82714798 (old: FUN_0057ce90_shell)
 {
-    ~FUN_0057ce90_shell();
+    ~TESTerrainLODManager_View2();
 };
 
-// Decrements DAT_011ca444; when it reaches zero, deletes DAT_011ca43c and DAT_011ca440 and clears both pointers.
+// Decrements TESTerrainLODManager_iManagerCount; when it reaches zero, deletes DAT_011ca43c and DAT_011ca440 and clears both pointers.
 // @fnv 0x0057ce90
+// src: XBOX_DEBUG_PDB 0x82714798
 // pdb: TESTerrainLODManager::~TESTerrainLODManager | TESTerrainLODManager.obj | debug, call graph, high
-FUN_0057ce90_shell::~FUN_0057ce90_shell()
+TESTerrainLODManager_View2::~TESTerrainLODManager_View2()
 {
-    if (--DAT_011ca444 == 0)
+    if (--TESTerrainLODManager_iManagerCount == 0)
     {
         if (DAT_011ca43c)
         {
@@ -115,57 +116,59 @@ struct TallGrassShaderProperty
 void __cdecl SetWindMagnitudeRange(float, float);
 extern void* DAT_011ca43c;
 extern void* DAT_011ca440;
-extern int DAT_011ca444;
-extern Setting g_011ca48c;
-extern Setting g_011ca510;
-extern Setting g_011ca524;
+extern int TESTerrainLODManager_iManagerCount; // src: XBOX_RETAIL_PDB 0x8306a414 (confidence: medium) (old: DAT_011ca444)
+extern Setting fGrassWindMagnitudeMin; // src: XBOX_RETAIL_PDB 0x830043d4 (old: g_011ca48c)
+extern Setting fGrassWindMagnitudeMax; // src: XBOX_RETAIL_PDB 0x830043e0 (old: g_011ca510)
+extern Setting iMinGrassSize; // src: XBOX_RETAIL_PDB 0x830043c8 (old: g_011ca524)
 
-struct FUN_0057cd10
+struct TESTerrainLODManager_View // src: XBOX_RETAIL_PDB 0x82398420 (old: FUN_0057cd10)
 {
     char _pad_0[1];
-    FUN_0057cd10();
+    TESTerrainLODManager_View();
 };
 
 // @fnv 0x0057cd10
+// src: XBOX_RETAIL_PDB 0x82398420
 // pdb: TESTerrainLODManager::TESTerrainLODManager | TESTerrainLODManager.obj | debug, call graph, medium
 // pdb locals: isizecap
-FUN_0057cd10::FUN_0057cd10()
+TESTerrainLODManager_View::TESTerrainLODManager_View()
 {
-    if (!DAT_011ca444)
+    if (!TESTerrainLODManager_iManagerCount)
     {
-        int isizecap = (TallGrassShaderProperty::GetCacheIdentifier() << 8) / *g_011ca524.Int();
+        int isizecap = (TallGrassShaderProperty::GetCacheIdentifier() << 8) / *iMinGrassSize.Int();
         if (!DAT_011ca43c)
             DAT_011ca43c = new NiPoint3[isizecap * isizecap];
         if (!DAT_011ca440)
             DAT_011ca440 = new int[isizecap * isizecap];
     }
-    DAT_011ca444++;
-    SetWindMagnitudeRange(*g_011ca48c.Float(), *g_011ca510.Float());
+    TESTerrainLODManager_iManagerCount++;
+    SetWindMagnitudeRange(*fGrassWindMagnitudeMin.Float(), *fGrassWindMagnitudeMax.Float());
 }
 
 namespace fnv_0057cf00 {
 extern double DAT_01011588;
 extern Setting DAT_011ca450;
-extern Setting g_011ca4ac;
-extern Setting g_011ca498;
-extern Setting g_011c63cc;
+extern Setting fGrassMinStartFadeDistance; // src: XBOX_RETAIL_PDB 0x8300438c (old: g_011ca4ac)
+extern Setting fGrassFadeRange; // src: XBOX_RETAIL_PDB 0x830043b0 (old: g_011ca498)
+extern Setting uGridsToLoad; // src: XBOX_RETAIL_PDB 0x82ffef54 (old: g_011c63cc)
 extern float DAT_011ca434;
 extern NiNode* DAT_011ca438;
 extern bool DAT_011ca430;
 
 // Computes a clamped max range from settings and stores it, then creates a named NiNode, attaches it at index 6, and sets a flag.
 // @fnv 0x0057cf00
+// src: XBOX_RETAIL_PDB 0x823985b0
 // pdb: TESTerrainLODManager::InitGrass | TESTerrainLODManager.obj | debug, object-file run extension, low
 // pdb locals: fmaxrange, pbasenode, tempMemContext
-void UpdateTerrainLODMaxRange()
+void TESTerrainLODManager_InitGrass()
 {
     AutoMemHelper tempMemContext(
         0x1c, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESTerrainLODManager.cpp", 0x90);
     float fmaxrange = 0.0f;
-    if (*DAT_011ca450.Float() >= *g_011ca4ac.Float() + 0.5f)
-        fmaxrange = *DAT_011ca450.Float() + *g_011ca498.Float();
-    if (fmaxrange > (float)(unsigned int)(*g_011c63cc.Int() << 12))
-        fmaxrange = (float)(unsigned int)(*g_011c63cc.Int() << 12);
+    if (*DAT_011ca450.Float() >= *fGrassMinStartFadeDistance.Float() + 0.5f)
+        fmaxrange = *DAT_011ca450.Float() + *fGrassFadeRange.Float();
+    if (fmaxrange > (float)(unsigned int)(*uGridsToLoad.Int() << 12))
+        fmaxrange = (float)(unsigned int)(*uGridsToLoad.Int() << 12);
     DAT_011ca434 = fmaxrange;
     ShadowSceneNode* pbasenode = NiAdditionalGeometryData::GetShadowSceneNodeForIndex(0);
     DAT_011ca438 = new NiNode(0);
@@ -295,28 +298,28 @@ struct TerrainNode
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
     void AssignFixedString(FixedName*);
-    void FUN_00b5d9f0(TerrainNode*, int);
+    void TaskQueueInterface_QueueObjectUpdate_2(TerrainNode*, int);
     void NiAVObject_Update(UpdateData*);
     void UpdateProperties();
 };
 struct Cell
 {
     float TESObjectCELL_GetDistanceFromPoint(NiPoint3*);
-    int FUN_00544c60();
-    int FUN_00544c30();
+    int TESObjectCELL_GetDataY();
+    int TESObjectCELL_GetDataX();
 };
 struct World
 {
     void* FUN_005f36f0();
-    Cell* FUN_00451900(int, int);
+    Cell* TES_GetGridCellCell(int, int);
 };
-extern World* DAT_011dea10;
-extern Setting DAT_011ca4f0, DAT_011ca480, DAT_011ca450, DAT_011ca498, DAT_011ca4ac;
-extern bool DAT_0118c000, DAT_011ca430, DAT_011f9ef0;
+extern World* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
+extern Setting bDrawShaderGrass, bGrassPointLighting, DAT_011ca450, fGrassFadeRange_View, fGrassMinStartFadeDistance_View; // src: XBOX_RETAIL_PDB 0x83004374 (old: DAT_011ca4f0)
+extern bool bUpdateShaderGrass, DAT_011ca430, TallGrassShaderProperty_bPointLighting; // src: XBOX_RETAIL_PDB 0x83004360 (old: DAT_0118c000)
 extern TerrainNode* DAT_011ca438;
-TerrainNode* FUN_00450b80(int);
+TerrainNode* BSShaderManager_GetShadowSceneNode(int);
 void RemoveAllGrass();
-void UpdateTerrainLODMaxRange();
+void TESTerrainLODManager_InitGrass();
 void TallGrassShaderProperty_SetFadeParameters(float, float, float, float);
 void TESTerrainLODManager_UpdateGrassForCell(Cell*, TerrainNode*, NiPoint3, NiPoint3, float, float, float);
 void TallGrassShaderProperty_RemoveFromCell(int, int);
@@ -328,21 +331,21 @@ void TallGrassShaderProperty_RemoveFromCell(int, int);
 void TESTerrainLODManager_UpdateGrass(NiPoint3 position, NiPoint3 direction, float scale)
 {
     AutoMemContext contextSlot1(28, true, DAT_010310d8, 177);
-    if (DAT_011dea10->FUN_005f36f0() || !*DAT_011ca4f0.FUN_00408d60() || !DAT_0118c000)
+    if (g_tes->FUN_005f36f0() || !*bDrawShaderGrass.Setting_Bool() || !bUpdateShaderGrass)
     {
         RemoveAllGrass();
         return;
     }
     if (!DAT_011ca430)
-        UpdateTerrainLODMaxRange();
-    DAT_011f9ef0 = *DAT_011ca480.FUN_00408d60();
-    float farDistanceSlot0 = *DAT_011ca450.Setting_Float_00403e20() + *DAT_011ca498.Setting_Float_00403e20();
-    float nearDistanceSlot2 = *DAT_011ca450.Setting_Float_00403e20();
-    if (*DAT_011ca450.Setting_Float_00403e20() < *DAT_011ca4ac.Setting_Float_00403e20() + 0.5f)
+        TESTerrainLODManager_InitGrass();
+    TallGrassShaderProperty_bPointLighting = *bGrassPointLighting.Setting_Bool();
+    float farDistanceSlot0 = *DAT_011ca450.Setting_Float_2() + *fGrassFadeRange_View.Setting_Float_2();
+    float nearDistanceSlot2 = *DAT_011ca450.Setting_Float_2();
+    if (*DAT_011ca450.Setting_Float_2() < *fGrassMinStartFadeDistance_View.Setting_Float_2() + 0.5f)
         return;
     if (!DAT_011ca438)
     {
-        TerrainNode* rootSlot0 = FUN_00450b80(0);
+        TerrainNode* rootSlot0 = BSShaderManager_GetShadowSceneNode(0);
         TerrainNode* foundSlot8 = rootSlot0->Find(FixedStrings_GetGrass());
         DAT_011ca438 = foundSlot8;
         if (!DAT_011ca438)
@@ -363,7 +366,7 @@ void TESTerrainLODManager_UpdateGrass(NiPoint3 position, NiPoint3 direction, flo
             --cellXSlot13;
         if (position.y < 0.0)
             --cellYSlot13;
-        Cell* cellSlot17 = DAT_011dea10->FUN_00451900(cellXSlot13, cellYSlot13);
+        Cell* cellSlot17 = g_tes->TES_GetGridCellCell(cellXSlot13, cellYSlot13);
         TwoComponentVector relativeSlot42(position.x, position.y);
         relativeSlot42.x -= float(cellXSlot13 << 12);
         relativeSlot42.y -= float(cellYSlot13 << 12);
@@ -371,7 +374,7 @@ void TESTerrainLODManager_UpdateGrass(NiPoint3 position, NiPoint3 direction, flo
         {
             for (int column = 0; column < 5; ++column)
             {
-                cellSlot17 = DAT_011dea10->FUN_00451900(cellXSlot13 + row - 2, cellYSlot13 + column - 2);
+                cellSlot17 = g_tes->TES_GetGridCellCell(cellXSlot13 + row - 2, cellYSlot13 + column - 2);
                 if (cellSlot17)
                 {
                     bool skip = true;
@@ -383,13 +386,13 @@ void TESTerrainLODManager_UpdateGrass(NiPoint3 position, NiPoint3 direction, flo
                         skip = false;
                     }
                     if (skip)
-                        TallGrassShaderProperty_RemoveFromCell(cellSlot17->FUN_00544c30(), cellSlot17->FUN_00544c60());
+                        TallGrassShaderProperty_RemoveFromCell(cellSlot17->TESObjectCELL_GetDataX(), cellSlot17->TESObjectCELL_GetDataY());
                 }
             }
         }
     }
-    if (DAT_011ca480.GetBoolValue())
-        FUN_00450b80(0)->FUN_00b5d9f0(DAT_011ca438, 0);
+    if (bGrassPointLighting.GetBoolValue())
+        BSShaderManager_GetShadowSceneNode(0)->TaskQueueInterface_QueueObjectUpdate_2(DAT_011ca438, 0);
     if (DAT_011ca438)
     {
         UpdateData update(0, false, false);
@@ -425,20 +428,20 @@ struct CellForm
     virtual void v1a4();
     virtual int Get1a8();
 };
-struct FUN_0045c620
+struct NiFrustumPlanes_View // src: XBOX_DEBUG_PDB 0x8253beb0 (old: FUN_0045c620)
 {
     NiPlane m_akPlanes[6];
     unsigned int m_uiActive;
     unsigned int m_uiPad;
-    FUN_0045c620();
+    NiFrustumPlanes_View();
     void SetFromFrustum(const void* kFrust, void* kXform);
 };
-struct Tmp53a510
+struct COORD_DATA_View3 // src: XBOX_DEBUG_PDB 0x826ab7c0 (old: Tmp53a510)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c;
-    void FUN_0053a510();
+    void COORD_DATA_Constructor();
 };
 NiRenderer* NiXenonRenderer_GetRenderer();
 struct CamNode
@@ -452,7 +455,7 @@ struct ModelOps
 };
 struct Node45
 {
-    ModelOps* FUN_006629f0();
+    ModelOps* BSFaceGenNiNode_GetAnimationData();
     float BSSceneGraph_GetCameraFOV();
 };
 Node45* Main_GetWorldSceneGraph();
@@ -467,7 +470,7 @@ struct Obj30
 };
 struct NiNodeHelper
 {
-    Node45* FUN_0043b4a0();
+    Node45* NiNode_GetAt();
 };
 struct FormKind
 {
@@ -475,20 +478,20 @@ struct FormKind
 };
 struct Mgr
 {
-    int FUN_0054ddd0();
+    int TESObjectCELL_GetWorldSpace();
     Obj30* TESObjectCELL_GetLand();
     float TESObjectCELL_GetWaterHeight();
-    int FUN_00544c30();
-    int FUN_00544c60();
+    int TESObjectCELL_GetDataX();
+    int TESObjectCELL_GetDataY();
     CellObj* TESObjectCELL_GetLandNode(unsigned int);
-    NiNodeHelper* FUN_00456fc0(int, unsigned int);
+    NiNodeHelper* TESObjectCELL_GetChildNode(int, unsigned int);
 };
-extern unsigned char DAT_011ca534;
+extern unsigned char btemptest; // src: XBOX_RETAIL_PDB 0x8306a47c (confidence: medium) (old: DAT_011ca534)
 int FUN_0057ce60();
 bool _TallGrassShaderProperty_ContainsChunk(const char*, const char*);
-CellForm* _ref_004839c0(int);
+CellForm* TESForm_GetFormByNumericID_2(int);
 void TallGrassShaderProperty_RemoveFromTerrainChunk(int);
-float __cdecl tan_0057dd70(float);
+float __cdecl crt_tan(float);
 int __cdecl TallGrassShaderProperty_Hash_2DPosition(float*);
 void __cdecl TESTerrainLODManager_CreateGrass(int, int, int, Obj30*, int, const NiPoint3*, int, NiPoint3, int*, int*, float,
                                     float, unsigned short, int, float, unsigned char, unsigned char);
@@ -502,14 +505,14 @@ void __cdecl TESTerrainLODManager_UpdateGrassForCell(Mgr* apCell, int apGrassNod
                           float afUpdateAngle)
 {
     int iQuad;
-    if (DAT_011ca534)
+    if (btemptest)
         return;
     int** ppEntries = 0;
     int iEntry;
     BSSimpleList<const char*> kModelList;
     CellForm* pBase = 0;
-    Tmp53a510 kHelper;
-    kHelper.FUN_0053a510();
+    COORD_DATA_View3 kHelper;
+    kHelper.COORD_DATA_Constructor();
     unsigned short usW = 0;
     unsigned char bFlagA6 = 0;
     unsigned char bFlagB = 0;
@@ -520,15 +523,15 @@ void __cdecl TESTerrainLODManager_UpdateGrassForCell(Mgr* apCell, int apGrassNod
     int iStart4 = FUN_0057ce60();
     int iDelta = iStart4 * 2;
     int iCount2 = 8;
-    if (apCell == 0 || apCell->FUN_0054ddd0() == 0 || apCell->TESObjectCELL_GetLand() == 0)
+    if (apCell == 0 || apCell->TESObjectCELL_GetWorldSpace() == 0 || apCell->TESObjectCELL_GetLand() == 0)
         return;
     float fScaleF4 = apCell->TESObjectCELL_GetWaterHeight();
     Obj30* pData30 = apCell->TESObjectCELL_GetLand();
-    int m_iGridPositionX = apCell->FUN_00544c30();
-    int iLodLevel5 = apCell->FUN_00544c60();
+    int m_iGridPositionX = apCell->TESObjectCELL_GetDataX();
+    int iLodLevel5 = apCell->TESObjectCELL_GetDataY();
     iSampleIdx = 0;
     apCameraDirection.z = 0.0f;
-    apCameraDirection.Unitize_004a0c10();
+    apCameraDirection.NiPoint3_Unitize_2();
     afUpdateAngle = afUpdateAngle * 2.0f;
     NiFrustum kFrust;
     kFrust.Init(false);
@@ -537,15 +540,15 @@ void __cdecl TESTerrainLODManager_UpdateGrassForCell(Mgr* apCell, int apGrassNod
     float kFAspectRatio = fW / fScreenH4;
     float fFactorB = 0.75 / (fW / fScreenH4);
     float fTheta = Main_GetWorldSceneGraph()->BSSceneGraph_GetCameraFOV() * 0.01745329238474369 * 0.5 + afUpdateAngle;
-    kFrust.m_fLeftBound = -tan_0057dd70(fTheta) * fFactorB;
-    kFrust.m_fRightBound = tan_0057dd70(fTheta) * fFactorB;
-    kFrust.m_fBottomBound = -tan_0057dd70(fTheta) * kFAspectRatio * fFactorB;
-    kFrust.m_fTopBound = tan_0057dd70(fTheta) * kFAspectRatio * fFactorB;
-    NiFrustum kViewFrustum_2 = ((CamNode*)Main_GetWorldSceneGraph()->FUN_006629f0())->GetViewFrustum();
+    kFrust.m_fLeftBound = -crt_tan(fTheta) * fFactorB;
+    kFrust.m_fRightBound = crt_tan(fTheta) * fFactorB;
+    kFrust.m_fBottomBound = -crt_tan(fTheta) * kFAspectRatio * fFactorB;
+    kFrust.m_fTopBound = crt_tan(fTheta) * kFAspectRatio * fFactorB;
+    NiFrustum kViewFrustum_2 = ((CamNode*)Main_GetWorldSceneGraph()->BSFaceGenNiNode_GetAnimationData())->GetViewFrustum();
     kFrust.m_fFarPlane = kViewFrustum_2.m_fFarPlane;
     kFrust.m_fNearPlane = kViewFrustum_2.m_fNearPlane;
-    FUN_0045c620 kTester;
-    kTester.SetFromFrustum(&kFrust, ((CamNode*)Main_GetWorldSceneGraph()->FUN_006629f0())->NiAVObject_GetWorldRotate());
+    NiFrustumPlanes_View kTester;
+    kTester.SetFromFrustum(&kFrust, ((CamNode*)Main_GetWorldSceneGraph()->BSFaceGenNiNode_GetAnimationData())->NiAVObject_GetWorldRotate());
     for (iQuad = 0; iQuad < 4; iQuad++)
     {
         CellObj* pCell = apCell->TESObjectCELL_GetLandNode(iQuad);
@@ -559,9 +562,9 @@ void __cdecl TESTerrainLODManager_UpdateGrassForCell(Mgr* apCell, int apGrassNod
             NiPoint3 kNone = NiPoint3::ZERO;
             float fDist = (apCameraPosition - *reinterpret_cast<NiBound*>(kBounds)->FUN_006815c0()).Length() -
                           reinterpret_cast<const NiBound*>(kBounds)->FUN_0084d030();
-            Node45* pAt = apCell->FUN_00456fc0(2, iQuad)->FUN_0043b4a0();
-            int eState = ((FormKind*)pAt->FUN_006629f0()->NiObjectNET_GetControllers())->FUN_0044ddc0();
-            unsigned char bProjectedOnScreen = pAt->FUN_006629f0()->NiObjectNET_GetControllers()->IsInFrustum(&kTester);
+            Node45* pAt = apCell->TESObjectCELL_GetChildNode(2, iQuad)->NiNode_GetAt();
+            int eState = ((FormKind*)pAt->BSFaceGenNiNode_GetAnimationData()->NiObjectNET_GetControllers())->FUN_0044ddc0();
+            unsigned char bProjectedOnScreen = pAt->BSFaceGenNiNode_GetAnimationData()->NiObjectNET_GetControllers()->IsInFrustum(&kTester);
             if ((eState == 1 || eState == 0 || bProjectedOnScreen) && fDist < fMaxRange)
             {
                 for (int iX = iStart4; iX < 0x10; iX += iDelta)
@@ -582,7 +585,7 @@ void __cdecl TESTerrainLODManager_UpdateGrassForCell(Mgr* apCell, int apGrassNod
                             {
                                 if (!_TallGrassShaderProperty_ContainsChunk((const char*)ppEntries[iEntry][1], (const char*)iV1b8))
                                 {
-                                    pBase = _ref_004839c0(ppEntries[iEntry][1]);
+                                    pBase = TESForm_GetFormByNumericID_2(ppEntries[iEntry][1]);
                                     if (pBase != 0)
                                     {
                                         usW = pBase->Get1a0();
@@ -632,14 +635,14 @@ template <class T> class NiPointer_0057de00
 };
 
 
-class FUN_00414430_Color
+class NiColorA_View5 // src: XBOX_DEBUG_PDB 0x824bfc88 (old: FUN_00414430_Color)
 {
   public:
     float r, g, b, a;
-    FUN_00414430_Color(float fR, float fG, float fB, float fA);
+    NiColorA_View5(float fR, float fG, float fB, float fA);
 };
 
-class FUN_0053a510_LandData
+class COORD_DATA_View // src: XBOX_DEBUG_PDB 0x826ab7c0 (old: FUN_0053a510_LandData)
 {
   public:
     int unk00;
@@ -662,16 +665,16 @@ class FUN_0053a510_LandData
     int unk44;
     int unk48;
     int unk4c;
-    FUN_0053a510_LandData();
+    COORD_DATA_View();
 };
 
 class LODLand
 {
   public:
     bool TESPackage_GetLockDoorsAtStart();
-    bool TESObjectLAND_GetCoordData(FUN_0053a510_LandData* cdata, NiPoint3* coord, int forcetovertex);
-    void TESObjectLAND_GetLandNormal(FUN_0053a510_LandData* cdata, NiPoint3* aNormal, NiPoint3* aFaceNormal);
-    void GetLandColor_0(FUN_0053a510_LandData* pkData, FUN_00414430_Color* pkColor);
+    bool TESObjectLAND_GetCoordData(COORD_DATA_View* cdata, NiPoint3* coord, int forcetovertex);
+    void TESObjectLAND_GetLandNormal(COORD_DATA_View* cdata, NiPoint3* aNormal, NiPoint3* aFaceNormal);
+    void GetLandColor_0(COORD_DATA_View* pkData, NiColorA_View5* pkColor);
 };
 
 class LODWorld
@@ -679,9 +682,9 @@ class LODWorld
   public:
     void GetLandHeightAt(NiPoint3* pkPos, float* pfHeight);
     void TES_GetLandNormal(NiPoint3* aCoord, NiPoint3* aNormal, NiPoint3* aFaceNormal);
-    void TES_GetLandColor(NiPoint3* acoord, FUN_00414430_Color* acolor);
+    void TES_GetLandColor(NiPoint3* acoord, NiColorA_View5* acolor);
 };
-extern LODWorld* DAT_011dea10;
+extern LODWorld* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 
 struct LODSettings
 {
@@ -697,7 +700,7 @@ struct LODSettings
     bool bUseSlope;
 };
 
-extern Setting DAT_011ca524;
+extern Setting iMinGrassSize_View; // src: XBOX_RETAIL_PDB 0x830043c8 (old: DAT_011ca524)
 extern NiPoint3* DAT_011ca43c;
 extern float* DAT_011ca440;
 
@@ -707,8 +710,8 @@ bool TallGrassShaderProperty_ContainsChunk(LODSettings* aiGrassID, void* alTerra
 float RandomFloatNeg1To1();
 float FloatFloor(float fValue);
 int TruncateFloatToInt(float fValue);
-int FUN_00944460(int iMin, int iMax);
-void PopulateGrassInstances(void* pvOwner, int iA, int iB, int iC, LODSettings* pkSettings, NiPoint3* pkPositions,
+int RandomInt(int iMin, int iMax);
+void TallGrassShaderProperty_AddGrass(void* pvOwner, int iA, int iB, int iC, LODSettings* pkSettings, NiPoint3* pkPositions,
                             float* pfValues, int iCount);
 
 // Samples a grid over the land, tests density and height/slope filters, and stores accepted positions and luminance values for the owner.
@@ -737,10 +740,10 @@ void TESTerrainLODManager_CreateGrass(int aiCellx, int aiCelly, int aiBlock, LOD
 
     float fLodSize = FUN_0057ce60() << 8;
     unsigned short usSteps = (int)(fLodSize / apGrassParam->m_fHorizontalSpacing);
-    unsigned short usMaxStepsNew = (FUN_0057ce60() << 8) / *DAT_011ca524.Setting_Int();
+    unsigned short usMaxStepsNew = (FUN_0057ce60() << 8) / *iMinGrassSize_View.Setting_Int();
     if (usSteps > usMaxStepsNew)
         usSteps = usMaxStepsNew;
-    FUN_0053a510_LandData kTheLandData;
+    COORD_DATA_View kTheLandData;
     unsigned short usCountOld = 0;
     for (int i = 0; i < usSteps; i++)
     {
@@ -794,7 +797,7 @@ void TESTerrainLODManager_CreateGrass(int aiCellx, int aiCelly, int aiBlock, LOD
                     (1.0f - fNewV) +
                 ((1.0f - fTextureCoordinateU) * fH01Out + fH11Info * fTextureCoordinateU) * fNewV;
             int iChanceRes = (unsigned int)(fDensityIn * 32768.0);
-            if (iChanceRes && FUN_00944460(0, 0x7fff) < iChanceRes)
+            if (iChanceRes && RandomInt(0, 0x7fff) < iChanceRes)
             {
                 float fGroundZ = 0.0f;
                 float fRandTmp = RandomFloatNeg1To1();
@@ -805,7 +808,7 @@ void TESTerrainLODManager_CreateGrass(int aiCellx, int aiCelly, int aiBlock, LOD
                 kPosPos.y = FloatFloor(kPosPos.y);
                 kPosPos.z = 0.0f;
                 bool bOnLand = apLand->TESObjectLAND_GetCoordData(&kTheLandData, &kPosPos, 0);
-                DAT_011dea10->GetLandHeightAt(&kPosPos, &fGroundZ);
+                g_tes->GetLandHeightAt(&kPosPos, &fGroundZ);
                 switch (iWaterState)
                 {
                 case 0:
@@ -840,13 +843,13 @@ void TESTerrainLODManager_CreateGrass(int aiCellx, int aiCelly, int aiBlock, LOD
                 if (bOnLand)
                     apLand->TESObjectLAND_GetLandNormal(&kTheLandData, &kNormal, &kSlopeValue);
                 else
-                    DAT_011dea10->TES_GetLandNormal(&kPosPos, &kNormal, &kSlopeValue);
+                    g_tes->TES_GetLandNormal(&kPosPos, &kNormal, &kSlopeValue);
                 if (apGrassParam->bUseSlope && apGrassParam->bSlopeOnly)
                     kNormal = kSlopeValue;
                 else if (apGrassParam->bUseSlope && !apGrassParam->bSlopeOnly)
                 {
                     kNormal = kNormal + kSlopeValue;
-                    kNormal.Unitize_004a0c10();
+                    kNormal.NiPoint3_Unitize_2();
                 }
                 if (kNormal.z < fMaxSlopeValue || kNormal.z > fMinSlopeRes)
                     continue;
@@ -862,11 +865,11 @@ void TESTerrainLODManager_CreateGrass(int aiCellx, int aiCelly, int aiBlock, LOD
                 kPosPos.x += kNormal.x;
                 kPosPos.y += kNormal.y;
                 kPosPos.z += kNormal.z;
-                FUN_00414430_Color kColor(0.0f, 0.0f, 0.0f, 0.0f);
+                NiColorA_View5 kColor(0.0f, 0.0f, 0.0f, 0.0f);
                 if (bOnLand)
                     apLand->GetLandColor_0(&kTheLandData, &kColor);
                 else
-                    DAT_011dea10->TES_GetLandColor(&kPosPos, &kColor);
+                    g_tes->TES_GetLandColor(&kPosPos, &kColor);
                 float fLuminanceNum = kColor.r * 0.31 + kColor.g * 0.37 + kColor.b * 0.32;
                 kOffsetOld = kPosPos - apPosition;
                 DAT_011ca43c[usCountOld] = kPosPos;
@@ -876,6 +879,6 @@ void TESTerrainLODManager_CreateGrass(int aiCellx, int aiCelly, int aiBlock, LOD
         }
     }
     if (usCountOld > 0)
-        PopulateGrassInstances(pvLandOwnerPos, aiCellx, aiCelly, apGrassNode, apGrassParam, DAT_011ca43c, DAT_011ca440, usCountOld);
+        TallGrassShaderProperty_AddGrass(pvLandOwnerPos, aiCellx, aiCelly, apGrassNode, apGrassParam, DAT_011ca43c, DAT_011ca440, usCountOld);
 }
 }  // namespace fnv_0057de00

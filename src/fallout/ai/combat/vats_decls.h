@@ -96,7 +96,7 @@ class VATS
     TESBoundObject* m_pCurrentWeaponObject;
     ExtraDataList* m_pWeaponExtraData;
     void Update(int mode, bool force);
-    float GetModeTimeMultiplier();
+    float GetPlayerUpdateMult();
 };
 FNV_STATIC_ASSERT(sizeof(VATS) == 0x48);
 FNV_STATIC_ASSERT(offsetof(VATS, eMode) == 8);
@@ -127,8 +127,8 @@ float BSTimer_QGlobalTimeMultiplierTarget();
 
 extern TimeGlobal g_timeGlobal;
 extern PlayerCharacter* g_thePlayer;
-extern VATS DAT_011f2250;
+extern VATS pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 extern bool DAT_011f21d0;
-extern SettingT_GameSettingCollection_ DAT_011cf374;
+extern SettingT_GameSettingCollection_ fVATSPlayerTimeUpdateMult; // src: XBOX_RETAIL_PDB 0x83016cd0 (old: DAT_011cf374)
 
 #endif

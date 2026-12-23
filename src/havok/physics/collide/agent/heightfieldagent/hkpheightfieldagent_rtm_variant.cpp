@@ -16,7 +16,7 @@
 
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/heightfieldagent/hkpheightfieldagent.cpp
-extern char DAT_010ceaa8[];
+extern char hkpHeightFieldAgent_vftable[]; // src: EXE 0x010ceaa8 (old: DAT_010ceaa8)
 
 
 BSAudio* hkMemoryRouter_getInstance();
@@ -29,22 +29,22 @@ struct SizeSource {
 struct SourceRef {
     SizeSource* m_p;
 };
-struct FUN_00d32060_Class {
+struct hkpHeightFieldAgent { // src: XBOX_RETAIL_PDB 0x82a1a630 (old: FUN_00d32060_Class)
     void* m_vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     int m_flag;
     hkArray<unsigned short> m_aiIndexedValues;
 
-    FUN_00d32060_Class* Init(const SourceRef& src, int b, int c, int flag);
+    hkpHeightFieldAgent* Init(const SourceRef& src, int b, int c, int flag);
 };
 extern void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(void*, void*, void*, void*);
 void __stdcall hkpHeightFieldAgent_getClosestPoints(void* apArg1, void* apArg2, void* apArg3, void* apArg4);
 typedef void (*S_00d321e0_Func)();
 void hkpHeightFieldAgent_createHeightFieldAAgent();
-void hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370();
-void hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0();
-void Hkpheightfieldagent_UpdateState_00d323f0();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_2();
+void hkpSymmetricAgentLinearCast_staticLinearCast_3();
 void AllocateTargetObj();
 void hkpHeightFieldAgent_staticGetPenetrations();
 void hkpHeightFieldAgent_staticGetClosestPoints();
@@ -57,10 +57,10 @@ struct S_00d321e0_AgentFuncs {
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-struct S_00d321e0_Dispatcher {
+struct hkpCollisionDispatcher_View21 { // src: XBOX_RETAIL_PDB 0x829d7580 (old: S_00d321e0_Dispatcher)
     void AppendRecordAndRegisterAgents(S_00d321e0_AgentFuncs& f, int typeA, int typeB);
 };
-void hkpHeightFieldAgent_registerAgent(S_00d321e0_Dispatcher* dispatcher);
+void hkpHeightFieldAgent_registerAgent(hkpCollisionDispatcher_View21* dispatcher);
 extern float g_D323B0MaxDistance;
 struct D323B0CollectorBase {
     virtual void unk00();
@@ -71,16 +71,16 @@ struct D323B0CollectorBase {
 
     D323B0CollectorBase() : m_fEarlyOutDistance(g_D323B0MaxDistance) {}
 };
-struct D323B0Collector : D323B0CollectorBase {
+struct hkpSymmetricAgentFlipCollector_View2 : D323B0CollectorBase { // src: EXE 0x010ce7fc (old: D323B0Collector)
     int m_iData;
 
-    D323B0Collector(int iData) : m_iData(iData) {}
+    hkpSymmetricAgentFlipCollector_View2(int iData) : m_iData(iData) {}
 
     virtual void unk00();
     virtual void unk04();
 };
 void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int csBody, int hfBody, int c, D323B0CollectorBase* collector);
-void __cdecl hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0(int aiArg1, int aiArg2, int aiArg3, int aiData);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_2(int aiArg1, int aiArg2, int aiArg3, int aiData);
 struct Handler {
     virtual void v0();
     virtual void v1();
@@ -112,14 +112,14 @@ extern "C" void __stdcall hkpHeightFieldAgent_getPenetrations(void* arg0, void* 
 {
     hkpHeightFieldAgent_staticGetPenetrations(arg0, arg1, arg2, arg3);
 }
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 void __cdecl hkpHeightFieldAgent_staticGetPenetrations(int csBody, int hfBody, int a3, void* a4);
 struct FUN_00d32370_cls {
     void* vt;
     unsigned char flag;
     int d;
 };
-void __cdecl hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370(int aiArg1, int aiArg2, int aiArg3, int a4);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_2(int aiArg1, int aiArg2, int aiArg3, int a4);
 #include <xmmintrin.h>
 #include "../../../../../../include/hkpCdPointCollector.h"
 namespace N {
@@ -384,7 +384,7 @@ struct S_00d32270_P
     float f10;
 };
 
-struct S_00d32270_cls
+struct hkHeightFieldRayForwardingCollector // src: XBOX_RETAIL_PDB 0x82a1a8e0 (old: S_00d32270_cls)
 {
     int unk00;
     float m_04;
@@ -417,7 +417,7 @@ static __forceinline float S_min(float a, float b) { return (b < a) ? b : a; }
 // pdb: hkHeightFieldRayForwardingCollector::addRayHit | hkpHeightFieldAgent.obj | retail, upstream name already matches, high
 // pdb params: cdBody, hitInfo
 // pdb locals: point
-void S_00d32270_cls::hkHeightFieldRayForwardingCollector_addRayHit(S_00d32270_Q* cdBody, S_00d32270_P* hitInfo)
+void hkHeightFieldRayForwardingCollector::hkHeightFieldRayForwardingCollector_addRayHit(S_00d32270_Q* cdBody, S_00d32270_P* hitInfo)
 {
     __declspec(align(16)) S_00d32270_In in(m_40, cdBody);
     float s = -m_20;

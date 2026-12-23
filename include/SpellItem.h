@@ -14,8 +14,8 @@ public:
     void SetValue(int value);
     int GetField38();
     int ContainsAnyFlag(unsigned int mask);
-    bool FUN_0040e210(int flag);
-    bool FUN_0040e210(unsigned int flag);
+    bool SpellItem_IsFlagSet(int flag);
+    bool SpellItem_IsFlagSet(unsigned int flag);
     bool ActiveEffect_IsExtendDuration();
     bool ContainsAnyFlag_Thunk();
 

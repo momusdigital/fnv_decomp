@@ -288,7 +288,7 @@ struct S_00d943d0_Ctx
     S_00d943d0_Inner* m_inner;
 };
 
-struct S_00d943d0_Obj
+struct hkJobQueue_View19 // src: XBOX_RETAIL_PDB 0x829e2870 (old: S_00d943d0_Obj)
 {
     void ProcessCallback(S_00d943d0_Item* oldJob, S_00d943d0_Item* jobOut, int waitStatus);
 };
@@ -302,7 +302,7 @@ void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(int collisionInput, int* en
 // src: HAVOK_LIB 0x00d943d0
 // pdb: hkCpuIntegrateMotionJob | hkpCpuIntegrateMotionJob.obj | retail, string-set bridge, high
 // pdb params: tl, jobQueue, jobInOut
-void __cdecl hkCpuIntegrateMotionJob(S_00d943d0_Ctx* tl, S_00d943d0_Obj* jobQueue, S_00d943d0_Item* jobInOut)
+void __cdecl hkCpuIntegrateMotionJob(S_00d943d0_Ctx* tl, hkJobQueue_View19* jobQueue, S_00d943d0_Item* jobInOut)
 {
     S_00d943d0_TimerBeginList("LtIntegrate", "StIntegrateMotions");
 

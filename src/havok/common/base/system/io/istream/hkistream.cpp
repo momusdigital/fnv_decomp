@@ -19,15 +19,16 @@ struct Record
 {
     void* vtable00;
     unsigned short unk04;
-    void SetVirtualTable_00dcc160();
-    Record* FUN_00dcca30(unsigned int flags);
+    void hkIstream_Destructor();
+    Record* hkIstream_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00dcc160, then if bit 0 of flags is set frees this through the manager's allocator using unk04 as size, and returns this.
 // @fnv 0x00dcca30
+// src: XBOX_RETAIL_PDB 0x82acc7c0
 // pdb: hkIstream::`scalar deleting destructor' | hkIStream.obj | retail, vtable slot, high
-Record* Record::FUN_00dcca30(unsigned int flags)
+Record* Record::hkIstream_ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVirtualTable_00dcc160();
+    hkIstream_Destructor();
     if (flags & 1)
     {
         Manager* manager = hkMemoryRouter_getInstance();

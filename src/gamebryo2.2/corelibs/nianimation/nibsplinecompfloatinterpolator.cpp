@@ -21,16 +21,16 @@ void NiBSplineCompFloatInterpolator::LoadBinary(NiStream& kStream)
     kStream.m_pkIstr->Read(m_afCompScalars);
 }
 
-extern int g_011f401c;
+extern int NiBSplineCompFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310561c (old: g_011f401c)
 
 // @fnv 0x00a51520
 // src: COMMUNITY 0x00a51520
 int* __cdecl NiBSplineCompFloatInterpolator_GetRTTI()
 {
-    return &g_011f401c;
+    return &NiBSplineCompFloatInterpolator_ms_RTTI;
 }
 
-struct FUN_00a52d20_shell
+struct NiBoolInterpolator_View3 // src: XBOX_DEBUG_PDB 0x83110f90 (old: FUN_00a52d20_shell)
 {
     int* m_p;
     int __thiscall NiBoolInterpolator_GetKeys(int* uiNumKeys, int* eType, char* ucSize);
@@ -40,7 +40,7 @@ struct FUN_00a52d20_shell
 // src: COMMUNITY 0x00a52d20
 // pdb: NiBoolInterpolator::GetKeys | NiPSysEmitterCtlr.obj | debug, upstream name already matches, high
 // pdb params: uiNumKeys, eType, ucSize
-int __thiscall FUN_00a52d20_shell::NiBoolInterpolator_GetKeys(int* uiNumKeys, int* eType, char* ucSize)
+int __thiscall NiBoolInterpolator_View3::NiBoolInterpolator_GetKeys(int* uiNumKeys, int* eType, char* ucSize)
 {
     int* p = *(int**)((char*)this + 0x10);
     if (p)
@@ -59,7 +59,7 @@ int __thiscall FUN_00a52d20_shell::NiBoolInterpolator_GetKeys(int* uiNumKeys, in
 // The unused fastcall register lets these free functions implement the original
 // member ABI. Call through a thiscall pointer so callers pass only ECX and stack arguments.
 void __fastcall NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, int, int a, int b);
-extern int DAT_010997f4;
+extern int NiBSplineFloatInterpolator_vftable; // src: EXE 0x010997f4 (old: DAT_010997f4)
 
 // @fnv 0x00a509f0
 // pdb: NiBSplineFloatInterpolator::NiBSplineFloatInterpolator | NiBSplineFloatInterpolator.obj | retail, call graph, medium
@@ -69,21 +69,21 @@ NiBSplineFloatInterpolator* __fastcall InitializeFloatInterpolator(NiBSplineFloa
                                                                   int a, int b, int c)
 {
     reinterpret_cast<void (__thiscall*)(NiBSplineInterpolator*, int, int)>(NiBSplineInterpolator_ctor)(self, a, c);
-    *(int*)self = (int)&DAT_010997f4;
+    *(int*)self = (int)&NiBSplineFloatInterpolator_vftable;
     self->m_kFloatCPHandle = b;
     return self;
 }
 
-char* __cdecl _FUN_00a7d330(const char*);
-void __fastcall SerializeToStrings(NiBSplineFloatInterpolator* self, int, StrArr* strings);
+char* __cdecl NiGetViewerString_2(const char*);
+void __fastcall NiBSplineFloatInterpolator_GetViewerStrings(NiBSplineFloatInterpolator* self, int, StrArr* strings);
 
 // @fnv 0x00a516e0
 // pdb: NiBSplineCompFloatInterpolator::GetViewerStrings | NiBSplineCompFloatInterpolator.obj | retail, object-file run extension, low
 // pdb params: pkStrings
 void __fastcall AppendString(NiBSplineCompFloatInterpolator* self, int, StrArr* pkStrings)
 {
-    reinterpret_cast<void (__thiscall*)(NiBSplineFloatInterpolator*, StrArr*)>(SerializeToStrings)(self, pkStrings);
-    char* pszString = _FUN_00a7d330((const char*)g_011f401c);
+    reinterpret_cast<void (__thiscall*)(NiBSplineFloatInterpolator*, StrArr*)>(NiBSplineFloatInterpolator_GetViewerStrings)(self, pkStrings);
+    char* pszString = NiGetViewerString_2((const char*)NiBSplineCompFloatInterpolator_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMaxSize;
     if (uiSize >= uiMax)
@@ -152,12 +152,12 @@ bool __fastcall EvaluateAtTime(NiBSplineCompFloatInterpolator* self, int, float 
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 static const float kMaxCompScalar = 3.402823466e+38F;
-extern int DAT_01099b2c;
+extern int NiBSplineCompFloatInterpolator_vftable; // src: EXE 0x01099b2c (old: DAT_01099b2c)
 
 inline void InitializeCompFloatInterpolator(NiBSplineCompFloatInterpolator* self)
 {
     reinterpret_cast<NiBSplineFloatInterpolator* (__thiscall*)(NiBSplineFloatInterpolator*, int, int, int)>(InitializeFloatInterpolator)(self, 0, 0xffff, 0);
-    *(int*)self = (int)&DAT_01099b2c;
+    *(int*)self = (int)&NiBSplineCompFloatInterpolator_vftable;
     float* pfScalars = self->m_afCompScalars;
     pfScalars[0] = kMaxCompScalar;
     pfScalars[1] = kMaxCompScalar;

@@ -11,7 +11,7 @@ class CombatActionAttackGrenadeFlushTarget : public CombatAction
 public:
     CombatActionAttackGrenadeFlushTarget(COMBAT_ACTION aeType);
 
-    bool CanExecute_0097b840(CombatController* apCombatController, CombatWorldStateArray* apWorldStateArray, int aiActionValue);
-    void Execute_0097b880(CombatController* apCombatController, int aiActionValue);
-    float GetCost_0097b980(CombatController* apCombatController, int aiActionValue);
+    bool CombatActionAttackGrenadeFlushTarget_CanExecute(CombatController* apCombatController, CombatWorldStateArray* apWorldStateArray, int aiActionValue);
+    void CombatActionAttackGrenadeFlushTarget_Execute(CombatController* apCombatController, int aiActionValue);
+    float CombatActionAttackGrenadeFlushTarget_GetCost(CombatController* apCombatController, int aiActionValue);
 };

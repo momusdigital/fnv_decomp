@@ -33,9 +33,9 @@ public:
     void ShowAttributeReductionMessage();
     void ApplyEffect();
     MagicTarget* FUN_0059bb30();
-    unsigned short __thiscall FUN_00802d90(Actor* apActor);
-    void FUN_00802db0(Actor* apActor);
-    void FUN_00802dd0(Actor* apActor);
+    unsigned short __thiscall ValueModifierEffect_GetSaveSize(Actor* apActor);
+    void ValueModifierEffect_SaveGame(Actor* apActor);
+    void ValueModifierEffect_LoadGame(Actor* apActor);
     void LimbConditionEffect_SaveGame(Actor* apActor);
     void __thiscall ValueModifierEffect_FinishInitLoadGame(Actor* apActor);
 };

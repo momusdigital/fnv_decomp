@@ -447,7 +447,7 @@ void Runtime_ProcessEntries_00e29a10(const S29cd0_hkLocalArray<S29cd0_int4>& clu
 }
 
 // src: GUESS 0x00e29920 (confidence: low)
-bool Object_ProcessAndReturnValue_00e29920(const S29cd0_hkVector4& points00, const S29cd0_hkVector4& points01,
+bool writeCommands(const S29cd0_hkVector4& points00, const S29cd0_hkVector4& points01,
                                        const S29cd0_hkVector4& rayVector0, const S29cd0_hkVector4& points10,
                                        const S29cd0_hkVector4& points11, const S29cd0_hkVector4& rayVector1,
                                        S29cd0_hkReal angleAllowance, S29cd0_hkReal distanceAllowance)
@@ -507,7 +507,7 @@ extern "C" void __cdecl hkTreeBundleRayCastUtil_autoBundleFromList(int* indices,
                 S29cd0_hkVector4 dir1;
                 dir1.setSub4(to1, from1);
                 dir1.fastNormalize3();
-                if (Object_ProcessAndReturnValue_00e29920(from, to, dir, from1, to1, dir1, cosVariance,
+                if (writeCommands(from, to, dir, from1, to1, dir1, cosVariance,
                                  len2 * S29cd0_hkSimdReal(distanceVariance2)))
                 {
                     cluster.AddBack(rayIdx);

@@ -77,7 +77,7 @@ struct Flt
 };
 
 
-struct FUN_004a8070_shell
+struct NiGeometry_View10 // src: XBOX_DEBUG_PDB 0x825cdd40 (old: FUN_004a8070_shell)
 {
     int NiGeometry_GetTextures();
 };
@@ -86,7 +86,7 @@ struct FUN_004a8070_shell
 // @fnv 0x004a8070
 // src: XBOX_DEBUG_PDB 0x004a8070
 // pdb: NiGeometry::GetTextures | BGSSceneInfo.obj | debug, call graph, high
-int FUN_004a8070_shell::NiGeometry_GetTextures()
+int NiGeometry_View10::NiGeometry_GetTextures()
 {
     return (int)((Script*)((unsigned int)(*(Flt*)((char*)this + 0xb8))))->GetText();
 }
@@ -114,7 +114,7 @@ int __cdecl MinInt(int iA, int iB)
     return result;
 }
 
-struct FUN_004a8f50_shell
+struct BGSTextureUseMap_View2 // src: XBOX_RETAIL_PDB 0x822eb1e8 (old: FUN_004a8f50_shell)
 {
     void NiTMap_NiTexture_TEX_USER_DATA_NiTMap(int a);
     void* BGSTextureUseMap_BGSTextureUseMap();
@@ -123,9 +123,9 @@ struct FUN_004a8f50_shell
 // @fnv 0x004a8f50
 // src: XBOX_PDB 0x004a8f50
 // pdb: BGSTextureUseMap::BGSTextureUseMap | BGSSceneInfo.obj | retail, upstream name already matches, high
-void* __thiscall FUN_004a8f50_shell::BGSTextureUseMap_BGSTextureUseMap()
+void* __thiscall BGSTextureUseMap_View2::BGSTextureUseMap_BGSTextureUseMap()
 {
-    ((FUN_004a8f50_shell*)((char*)this + 4))->NiTMap_NiTexture_TEX_USER_DATA_NiTMap(0x25);
+    ((BGSTextureUseMap_View2*)((char*)this + 4))->NiTMap_NiTexture_TEX_USER_DATA_NiTMap(0x25);
     return this;
 }
 
@@ -139,14 +139,14 @@ struct GlobalObject2_0045cfe0
     int* Int();
 };
 
-GlobalObject2_0045cfe0 g_011c59e0;
+GlobalObject2_0045cfe0 uActorMemoryBudgetCap;
 
 // @fnv 0x004a9100
 // src: XBOX_PDB 0x004a9100
 // pdb: BGSSceneInfo::GetActorMemoryBudgetCap | BGSSceneInfo.obj | debug, upstream name already matches, high
 int BGSSceneInfo_GetActorMemoryBudgetCap()
 {
-    return *g_011c59e0.Int();
+    return *uActorMemoryBudgetCap.Int();
 }
 
 // @fnv 0x004a95b0
@@ -156,43 +156,44 @@ SceneInfo& BSSimpleArray<SceneInfo, 1024>::GetAt(unsigned int a)
     return GetBufferElementAddress(a);
 }
 
-struct FUN_004a9630_shell
+struct NiTMap_View114 // src: XBOX_RETAIL_PDB 0x822ead98 (old: FUN_004a9630_shell)
 {
-    void* FUN_004a9630(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-struct FUN_004a9850_shell
+struct NiTMap_View115 // src: XBOX_DEBUG_PDB 0x825d11e0 (old: FUN_004a9850_shell)
 {
-    void FUN_004a9850();
+    void NiTMap_Destructor_5();
 };
 
 void __cdecl _Deallocate(void* p);
 
 // @fnv 0x004a9630
+// src: XBOX_RETAIL_PDB 0x822ead98
 // pdb: NiTMap<NiTexture *,TEX_USER_DATA *>::`scalar deleting destructor' | BGSSceneInfo.obj | retail, vtable slot, high
-void* FUN_004a9630_shell::FUN_004a9630(unsigned int flags)
+void* NiTMap_View114::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_004a9850_shell*)this)->FUN_004a9850();
+    ((NiTMap_View115*)this)->NiTMap_Destructor_5();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_0101ec68;
+extern int BGSSceneInfo_vftable; // src: EXE 0x0101ec68 (old: DAT_0101ec68)
 void* __cdecl memset(void*, int, unsigned int);
 
-struct FUN_004a7c40_shell
+struct BGSSceneInfo_View2 // src: XBOX_RETAIL_PDB 0x822e9b70 (old: FUN_004a7c40_shell)
 {
-    void* InitializeFields_004a7c40();
+    void* BGSSceneInfo_Constructor();
     void ClearToZero();
 };
 
 // @fnv 0x004a7c40
-// src: GUESS 0x004a7c40 (confidence: low)
-void* FUN_004a7c40_shell::InitializeFields_004a7c40()
+// src: XBOX_RETAIL_PDB 0x822e9b70
+void* BGSSceneInfo_View2::BGSSceneInfo_Constructor()
 {
-    *(int*)this = (int)&DAT_0101ec68;
-    ((FUN_004a7c40_shell*)((char*)this + 4))->ClearToZero();
+    *(int*)this = (int)&BGSSceneInfo_vftable;
+    ((BGSSceneInfo_View2*)((char*)this + 4))->ClearToZero();
     memset((char*)this + 4, 0, 0x40);
     *(int*)((char*)this + 0x44) = 0;
     return this;
@@ -228,7 +229,7 @@ void* BGSSceneInfo_shell::Destroy(unsigned int flags)
     return this;
 }
 
-extern int DAT_0101ec68;
+extern int BGSSceneInfo_vftable; // src: EXE 0x0101ec68 (old: DAT_0101ec68)
 
 struct FUN_004a7cd0_shell
 {
@@ -240,10 +241,10 @@ struct FUN_004a7cd0_shell
 // src: GUESS 0x004a7cd0 (confidence: low)
 void FUN_004a7cd0_shell::SetField0000()
 {
-    m_0000 = &DAT_0101ec68;
+    m_0000 = &BGSSceneInfo_vftable;
 }
 
-struct FUN_004a8030_shell
+struct NiGeometry_View9 // src: XBOX_DEBUG_PDB 0x825cdcd0 (old: FUN_004a8030_shell)
 {
     unsigned int NiGeometry_GetNormals();
 };
@@ -251,7 +252,7 @@ struct FUN_004a8030_shell
 // @fnv 0x004a8030
 // src: XBOX_PDB 0x004a8030
 // pdb: NiGeometry::GetNormals | BGSSceneInfo.obj | debug, upstream name already matches, high
-unsigned int FUN_004a8030_shell::NiGeometry_GetNormals()
+unsigned int NiGeometry_View9::NiGeometry_GetNormals()
 {
     return ((BSThread*)((Flt*)((char*)this + 0xb8))->operator unsigned int())->GetThreadID();
 }
@@ -260,66 +261,67 @@ struct Proc_S
 {
     void* GetNext();
 };
-struct This_004a8050
+struct NiGeometry_View17 // src: XBOX_DEBUG_PDB 0x825cdd10 (old: This_004a8050)
 {
     void* GetNextProc();
 };
 // Returns the result of GetNext() on the Proc_S pointer stored at offset 0xB8 of this object.
 // @fnv 0x004a8050
 // pdb: NiGeometry::GetColors | BGSSceneInfo.obj | debug, call graph, high
-void* This_004a8050::GetNextProc()
+void* NiGeometry_View17::GetNextProc()
 {
     return ((Proc_S*)(unsigned int)*(Flt*)((char*)this + 0xB8))->GetNext();
 }
 
-extern int DAT_0101ecec;
-struct FUN_004a95d0_shell
+extern int NiTMap_vftable_5; // src: EXE 0x0101ecec (old: DAT_0101ecec)
+struct NiTMap_View20 // src: XBOX_DEBUG_PDB 0x825d01d8 (old: FUN_004a95d0_shell)
 {
     void* NiTMap_NiTexture_TEX_USER_DATA_NiTMap(int a);
     void NiTMapBase_DFALL_NiTMapItem_NiTexture_TEX_USER_DATA_NiTexture_TEX_USER_DATA_NiTMapBase_DFALL_NiTMapItem_NiTexture_TEX_USER_DATA_NiTexture_TEX_USER_DATA(int a);
 };
 
-// Calls FUN_004a97e0(a), stores the address of DAT_0101ecec into this, and returns this.
+// Calls FUN_004a97e0(a), stores the address of NiTMap_vftable_5 into this, and returns this.
 // @fnv 0x004a95d0
 // src: EXE 0x004a95d0
-void* FUN_004a95d0_shell::NiTMap_NiTexture_TEX_USER_DATA_NiTMap(int a)
+void* NiTMap_View20::NiTMap_NiTexture_TEX_USER_DATA_NiTMap(int a)
 {
     NiTMapBase_DFALL_NiTMapItem_NiTexture_TEX_USER_DATA_NiTexture_TEX_USER_DATA_NiTMapBase_DFALL_NiTMapItem_NiTexture_TEX_USER_DATA_NiTexture_TEX_USER_DATA(a);
-    *(int*)this = (int)&DAT_0101ecec;
+    *(int*)this = (int)&NiTMap_vftable_5;
     return this;
 }
 
-extern int DAT_0101ed0c;
+extern int NiTMap_vftable_6; // src: EXE 0x0101ed0c (old: DAT_0101ed0c)
 
-struct FUN_004a9600_shell
+struct NiTMap_View21 // src: XBOX_DEBUG_PDB 0x825d0220 (old: FUN_004a9600_shell)
 {
     int m_0000;
-    void* InitializeFields_004a9600(void* arg);
+    void* NiTMap_Constructor(void* arg);
     void __thiscall NiTMapBase_DFALL_NiTMapItem_TESObjectCELL_bool_TESObjectCELL_bool_NiTMapBase_DFALL_NiTMapItem_TESObjectCELL_bool_TESObjectCELL_bool(void* arg);
 };
 
-// Calls FUN_004a98e0 on arg, stores the address of DAT_0101ed0c in m_0000, and returns this.
+// Calls FUN_004a98e0 on arg, stores the address of NiTMap_vftable_6 in m_0000, and returns this.
 // @fnv 0x004a9600
-// src: GUESS 0x004a9600 (confidence: low)
-void* FUN_004a9600_shell::InitializeFields_004a9600(void* arg)
+// src: XBOX_DEBUG_PDB 0x825d0220
+void* NiTMap_View21::NiTMap_Constructor(void* arg)
 {
     NiTMapBase_DFALL_NiTMapItem_TESObjectCELL_bool_TESObjectCELL_bool_NiTMapBase_DFALL_NiTMapItem_TESObjectCELL_bool_TESObjectCELL_bool(arg);
-    m_0000 = (int)&DAT_0101ed0c;
+    m_0000 = (int)&NiTMap_vftable_6;
     return this;
 }
 
-struct FUN_004a9970_shell
+struct NiTMap_View23 // src: XBOX_RETAIL_PDB 0x822eae18 (old: FUN_004a9970_shell)
 {
-    void FUN_004a9970();
-    void* FUN_004a9660(unsigned int flags);
+    void NiTMap_Destructor_6();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_004a9970, then deallocates this when flags has bit 1 set, and returns this.
+// Calls NiTMap_Destructor_6, then deallocates this when flags has bit 1 set, and returns this.
 // @fnv 0x004a9660
+// src: XBOX_RETAIL_PDB 0x822eae18
 // pdb: NiTMap<TESObjectCELL *,bool>::`scalar deleting destructor' | BGSSceneInfo.obj | retail, vtable slot, high
-void* FUN_004a9970_shell::FUN_004a9660(unsigned int flags)
+void* NiTMap_View23::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004a9970();
+    NiTMap_Destructor_6();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -365,15 +367,16 @@ struct Target
     virtual int v35();
     virtual int v36();
 };
-struct FUN_004a8090_shell
+struct NiGeometry_View11 // src: XBOX_DEBUG_PDB 0x825cdd80 (old: FUN_004a8090_shell)
 {
     char _pad[0xB8];
     Flt m_kHandle;
-    int CallTargetV36();
+    int NiGeometry_GetActiveVertexCount();
 };
 // @fnv 0x004a8090
+// src: XBOX_DEBUG_PDB 0x825cdd80
 // pdb: NiGeometry::GetActiveVertexCount | BGSSceneInfo.obj | debug, call graph, high
-int FUN_004a8090_shell::CallTargetV36()
+int NiGeometry_View11::NiGeometry_GetActiveVertexCount()
 {
     return ((Target*)(unsigned int)m_kHandle)->v36();
 }
@@ -398,13 +401,13 @@ struct GlobalObject_0045cfe0
 {
     int* Int();
 };
-struct CP_008c48d0
+struct TESObjectCELL_View16 // src: XBOX_RETAIL_PDB 0x82376258 (old: CP_008c48d0)
 {
     int GetPrevPath();
 };
-extern GlobalObject_0045cfe0 g_011c5b20;
-extern GlobalObject_0045cfe0 g_011c5ae0;
-extern GlobalObject2_0045cfe0 g_011c5c04;
+extern GlobalObject_0045cfe0 uLoadedAreaNonActorMemoryBudgetCap; // src: XBOX_RETAIL_PDB 0x82ffe300 (old: g_011c5b20)
+extern GlobalObject_0045cfe0 uWastelandLODBudgetAdjustment; // src: XBOX_RETAIL_PDB 0x82ffe30c (old: g_011c5ae0)
+extern GlobalObject2_0045cfe0 uCityLODBudgetAdjustment; // src: XBOX_RETAIL_PDB 0x82ffe318 (old: g_011c5c04)
 extern int g_TES;
 // @fnv 0x004a9050
 // src: XBOX_PDB 0x004a9050
@@ -412,8 +415,8 @@ extern int g_TES;
 // pdb locals: ival, pLODworld, pworld, iadjust
 int BGSSceneInfo_GetLoadedAreaNonActorMemoryBudgetCap()
 {
-    int iValue = *g_011c5b20.Int();
-    if (!((CP_008c48d0*)g_TES)->GetPrevPath())
+    int iValue = *uLoadedAreaNonActorMemoryBudgetCap.Int();
+    if (!((TESObjectCELL_View16*)g_TES)->GetPrevPath())
     {
         TESWorldSpace* pworld = (TESWorldSpace*)((TESSaveLoadGame*)g_TES)->GetHitSound();
         TESWorldSpace* pLODworld;
@@ -423,10 +426,10 @@ int BGSSceneInfo_GetLoadedAreaNonActorMemoryBudgetCap()
         if (pLODworld)
         {
             int iadjust = 0;
-            if (pLODworld->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 0x3c)
-                iadjust = *g_011c5ae0.Int();
+            if (pLODworld->TESForm_GetFormID() == 0x3c)
+                iadjust = *uWastelandLODBudgetAdjustment.Int();
             else
-                iadjust = *g_011c5c04.Int();
+                iadjust = *uCityLODBudgetAdjustment.Int();
             iValue -= iadjust;
         }
     }
@@ -435,30 +438,30 @@ int BGSSceneInfo_GetLoadedAreaNonActorMemoryBudgetCap()
 
 struct NiNode;
 
-struct GlobalObject_004a9e90
+struct NiTMap_View5 // src: XBOX_DEBUG_PDB 0x825d2b20 (old: GlobalObject_004a9e90)
 {
     void RemoveAll();
 };
 
-struct GlobalObject_004aa1b0
+struct NiTMap_View6 // src: XBOX_DEBUG_PDB 0x825d3318 (old: GlobalObject_004aa1b0)
 {
     void RemoveAll();
 };
 
-struct GlobalObject_004a9bf0
+struct NiTMap_View3 // src: XBOX_RETAIL_PDB 0x822eac18 (old: GlobalObject_004a9bf0)
 {
     void RemoveAll();
 };
 
-extern GlobalObject_004a9e90 g_011c5be8;
-extern GlobalObject_004aa1b0 g_011c5ad0;
+extern NiTMap_View5 g_011c5be8;
+extern NiTMap_View6 g_011c5ad0;
 extern BSSimpleArray<SceneInfo, 1024> DAT_011c5ab4;
-extern GlobalObject_004a9bf0 g_011c5c40;
+extern NiTMap_View3 g_011c5c40;
 extern unsigned char DAT_0118868d;
 
-struct FUN_004a8230_shell
+struct BGSSceneInfo_View // src: XBOX_RETAIL_PDB 0x822eb4f8 (old: FUN_004a8230_shell)
 {
-    void LoadSceneModels();
+    void BGSSceneInfo_CollectSceneDataFromAddonNodes();
     void BGSSceneInfo_CollectSceneDataRecursive(NiNode* ap3D, void* pStructToFill, bool abTrackActors, bool apParent);
     void BGSSceneInfo_CollectSceneDataFromNode(NiNode* apNode, bool abIncludeAddonNodes, bool abTrackActors);
 };
@@ -467,13 +470,13 @@ struct FUN_004a8230_shell
 // src: XBOX_DEBUG_PDB 0x004a8230
 // pdb: BGSSceneInfo::CollectSceneDataFromNode | BGSSceneInfo.obj | debug, call graph, high
 // pdb params: apNode, abIncludeAddonNodes, abTrackActors
-void FUN_004a8230_shell::BGSSceneInfo_CollectSceneDataFromNode(NiNode* apNode, bool abIncludeAddonNodes, bool abTrackActors)
+void BGSSceneInfo_View::BGSSceneInfo_CollectSceneDataFromNode(NiNode* apNode, bool abIncludeAddonNodes, bool abTrackActors)
 {
     g_011c5be8.RemoveAll();
     g_011c5ad0.RemoveAll();
 
     if (abIncludeAddonNodes && DAT_0118868d && DAT_011c5ab4.GetSize() == 0)
-        this->LoadSceneModels();
+        this->BGSSceneInfo_CollectSceneDataFromAddonNodes();
 
     memset((char*)this + 4, 0, 0x40);
 
@@ -511,55 +514,56 @@ struct SceneRecord
 };
 struct SceneSource
 {
-    unsigned int FUN_0045a120();
-    SceneRecord* FUN_004617e0(unsigned int);
+    unsigned int D3DArrayTexture_GetArraySize();
+    SceneRecord* TESDataHandler_GetAddonNode(unsigned int);
 };
 struct SceneLoader
 {
     void* ModelLoader_LoadFile(const char*, int, int, int, int, int);
     void ModelLoader_ReleaseFile(const char*);
 };
-extern SceneSource* DAT_011c3f2c;
-extern SceneLoader* DAT_011c3b3c;
+extern SceneSource* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+extern SceneLoader* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 extern char DAT_01016fac;
-extern int DAT_011f4428;
-void __cdecl FUN_00406d30(char*, unsigned int, const char*);
+extern int NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
+void __cdecl BSstrcpy(char*, unsigned int, const char*);
 void __cdecl FUN_00406d50(char*, unsigned int, const char*);
 void* __cdecl NiObject_DynamicCast(const void*, void*);
 bool __cdecl BSParticleSystemManager_IsValidMasterParticleSystem(void*);
 struct LoadScenes
 {
     void BGSSceneInfo_CollectSceneDataRecursive(void*, void*, int, int);
-    void LoadSceneModels();
+    void BGSSceneInfo_CollectSceneDataFromAddonNodes();
 };
 // Iterates all scenes, fills a SceneInfo per index, builds a model path from the scene description name, loads it, and registers it unless already loaded.
 // @fnv 0x004a80c0
+// src: XBOX_RETAIL_PDB 0x822eb4f8
 // pdb: BGSSceneInfo::CollectSceneDataFromAddonNodes | BGSSceneInfo.obj | debug, object-file run extension, low
 // pdb locals: iaddonNodeCount, i, paddonNode, sdis, bmaster, pav, ptemp
-void LoadScenes::LoadSceneModels()
+void LoadScenes::BGSSceneInfo_CollectSceneDataFromAddonNodes()
 {
-    unsigned int count = DAT_011c3f2c->FUN_0045a120();
+    unsigned int count = pDataHandler->D3DArrayTexture_GetArraySize();
     for (unsigned int uiSceneIndex = 0; uiSceneIndex < count; ++uiSceneIndex)
     {
         SceneInfo sceneInfo;
         sceneInfo.ClearToZero();
         DAT_011c5ab4.Insert(uiSceneIndex, sceneInfo);
-        SceneRecord* pSceneRecord = DAT_011c3f2c->FUN_004617e0(uiSceneIndex);
+        SceneRecord* pSceneRecord = pDataHandler->TESDataHandler_GetAddonNode(uiSceneIndex);
         if (pSceneRecord)
         {
             bool loaded = false;
             if (pSceneRecord->description.FUN_0048cee0())
             {
                 char cPath[260];
-                FUN_00406d30(cPath, 260, &DAT_01016fac);
+                BSstrcpy(cPath, 260, &DAT_01016fac);
                 FUN_00406d50(cPath, 260, pSceneRecord->description.Name());
-                void* model = DAT_011c3b3c->ModelLoader_LoadFile(cPath, 0, 1, 0, 0, 0);
+                void* model = pModelLoader->ModelLoader_LoadFile(cPath, 0, 1, 0, 0, 0);
                 if (model)
                 {
                     if (!BSParticleSystemManager_IsValidMasterParticleSystem(model))
-                        BGSSceneInfo_CollectSceneDataRecursive(NiObject_DynamicCast(&DAT_011f4428, model),
+                        BGSSceneInfo_CollectSceneDataRecursive(NiObject_DynamicCast(&NiNode_ms_RTTI, model),
                                                   &DAT_011c5ab4.GetAt(uiSceneIndex), 0, 0);
-                    DAT_011c3b3c->ModelLoader_ReleaseFile(cPath);
+                    pModelLoader->ModelLoader_ReleaseFile(cPath);
                 }
             }
         }
@@ -635,29 +639,29 @@ struct SceneGlobal
 {
     SceneManager* DetailedActorPathHandler_GetCurrentNodeIndex();
 };
-extern SceneGlobal* DAT_011dea10;
-struct FUN_004a9600
+extern SceneGlobal* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
+struct NiTMap_View2 // src: XBOX_DEBUG_PDB 0x825d0220 (old: FUN_004a9600)
 {
     int unk00, unk04, unk08, unk0c;
-    FUN_004a9600(unsigned int);
-    ~FUN_004a9600();
+    NiTMap_View2(unsigned int);
+    ~NiTMap_View2();
     bool NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_GetAt(SceneOwner*, bool*);
     void NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_SetAt(SceneOwner*, int);
     void FUN_00438af0();
 };
-struct FUN_0042f4e0
+struct NiTMap_View // src: XBOX_RETAIL_PDB 0x8227c5c8 (old: FUN_0042f4e0)
 {
     int unk00, unk04, unk08, unk0c;
-    FUN_0042f4e0(unsigned int);
-    ~FUN_0042f4e0();
+    NiTMap_View(unsigned int);
+    ~NiTMap_View();
     bool NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_GetAt(SceneItem*, bool*);
     void NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_SetAt(SceneItem*, int);
     void FUN_00438af0();
 };
 struct ScriptProgram
 {
-    unsigned short CallTargetV36();
-    int FUN_0049ec60();
+    unsigned short NiGeometry_GetActiveVertexCount();
+    int NiGeometry_GetVertices();
     int GetNextProc();
     int NiGeometry_GetNormals();
     int NiGeometry_GetTextures();
@@ -680,7 +684,7 @@ struct MeshGroup
     virtual void v2();
     virtual void v3();
     virtual int v4();
-    MeshPart* FUN_0043b4a0(int);
+    MeshPart* NiNode_GetAt(int);
 };
 struct MeshObject
 {
@@ -827,9 +831,9 @@ struct SceneCounter
 // pdb locals: plist, CellMap, preflist, next, RefMap, iter, pgroup, wnext, icellcount, bunused, witer, pref, ulmem, apRef, p3d, ptrigeom, pgeom, ivertcount, itotalsize
 void SceneCounter::BGSSceneInfo_CollectWaterSceneDataFromCell(SceneOwner* apCell)
 {
-    OuterList* j = DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex()->ComputeValue_005a8080();
-    FUN_004a9600 e(0x25);
-    FUN_0042f4e0 k(0x25);
+    OuterList* j = g_tes->DetailedActorPathHandler_GetCurrentNodeIndex()->ComputeValue_005a8080();
+    NiTMap_View2 e(0x25);
+    NiTMap_View k(0x25);
     void* ba = j->Modelloader_GetReferencedThis();
     void* l = 0;
     while (ba)
@@ -874,13 +878,13 @@ void SceneCounter::BGSSceneInfo_CollectWaterSceneDataFromCell(SceneOwner* apCell
         MeshGroup* p = h->v116();
         if (p && p->v4())
         {
-            MeshPart* h2 = p->FUN_0043b4a0(0);
+            MeshPart* h2 = p->NiNode_GetAt(0);
             ScriptProgram* b = h2->v7();
             if (b)
             {
                 int e2 = 0;
-                unsigned int j2 = b->CallTargetV36();
-                if (b->FUN_0049ec60())
+                unsigned int j2 = b->NiGeometry_GetActiveVertexCount();
+                if (b->NiGeometry_GetVertices())
                     e2 += j2 * 12;
                 if (b->GetNextProc())
                     e2 += j2 * 16;
@@ -905,8 +909,8 @@ struct SceneName
 struct StatObject;
 struct StatForm
 {
-    int FUN_00401170();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int TESForm_GetFormType();
+    int TESForm_GetFormID();
 };
 struct StatLink
 {
@@ -947,7 +951,7 @@ struct StatUnique
 struct StatTextureSet
 {
     void FUN_00853130(void*, int*);
-    void FUN_00844700(void*, int);
+    void NiTMapBase_SetAt(void*, int);
 };
 struct StatTextureCount
 {
@@ -956,14 +960,14 @@ struct StatTextureCount
 struct StatGeom
 {
     unsigned short BSShaderLightingProperty_GetNumberofActiveLights();
-    void* FUN_00b70590(void**);
+    void* BSShaderLightingProperty_GetFirstActiveLight(void**);
     void* BSShaderLightingProperty_GetNextActiveLight(void**);
 };
 struct ScriptExecutionContext
 {
-    unsigned short FUN_004a1ff0();
-    unsigned short CallTargetV36();
-    void* FUN_0049ec60();
+    unsigned short NiTriBasedGeom_GetActiveTriangleCount();
+    unsigned short NiGeometry_GetActiveVertexCount();
+    void* NiGeometry_GetVertices();
     void* GetNextProc();
     void* NiGeometry_GetNormals();
     void* NiGeometry_GetTextures();
@@ -1030,9 +1034,9 @@ struct StatObject
     virtual void Visit(void(__cdecl*)(void*, void*), int**);
     SceneName* FUN_00413f40();
     StatRef* QUserData();
-    unsigned int FUN_0043b480();
-    StatObject* FUN_0043b4a0(unsigned int);
-    void* FUN_00a59d30(int);
+    unsigned int NiNode_GetArrayCount();
+    StatObject* NiNode_GetAt(unsigned int);
+    void* NiAVObject_GetProperty(int);
     int FUN_00441110();
     bool FUN_004a2020(int);
     StatSkin* NiGeometry_GetModelData();
@@ -1043,19 +1047,19 @@ struct StatDetector
 {
     void TES_UnloadAddonNodes();
 };
-extern StatDetector* DAT_011dea10;
+extern StatDetector* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 
-extern StatUnique DAT_011c5b30;
+extern StatUnique BGSSceneInfo_Animated3DList; // src: XBOX_RETAIL_PDB 0x83066134 (confidence: medium) (old: DAT_011c5b30)
 
-extern StatTextureCount DAT_011c5a90;
-extern char DAT_01202de8, DAT_011c7d34, DAT_011f4a28, DAT_012024e0;
+extern StatTextureCount uLightExcessGeometryBudgetCap; // src: XBOX_RETAIL_PDB 0x82ffe174 (old: DAT_011c5a90)
+extern char BSValueNode_ms_RTTI_View, BGSDecalNode_ms_RTTI, NiLight_ms_RTTI, NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308f7a8 (old: DAT_01202de8)
 bool __cdecl NiObject_IsKindOf(const void*, const void*);
 void* __cdecl NiObject_DynamicCast(const void*, const void*);
 bool __cdecl TESObjectREFR_HasTimeControllers(StatObject*);
 StatActor* __cdecl bhkNiCollisionObject_GetbhkNiCollisionObject(StatObject*);
 int __cdecl BGSSceneInfo_GetHavokFaceCount(StatForm*);
-StatObject* __cdecl FUN_00450b80(int);
-void __cdecl AddToRefCountIfNotFlagged(void*, void*);
+StatObject* __cdecl BSShaderManager_GetShadowSceneNode(int);
+void __cdecl BGSSceneInfo_TexUseCB(void*, void*);
 int __cdecl strncmp(const char*, const char*, unsigned int);
 struct SceneStatistics
 {
@@ -1063,7 +1067,7 @@ struct SceneStatistics
     int counters[16];
     void BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, int* pStructToFill, bool abTrackActors, StatObject* apParent);
 };
-// Walks the scene object tree and accumulates per-category counts into output or counters, then calls DAT_011dea10->ClearQueuedFile().
+// Walks the scene object tree and accumulates per-category counts into output or counters, then calls g_tes->ClearQueuedFile().
 // @fnv 0x004a82d0
 // src: XBOX_RETAIL_PDB 0x004a82d0
 // pdb: BGSSceneInfo::CollectSceneDataRecursive | BGSSceneInfo.obj | retail, string-set bridge, high
@@ -1086,11 +1090,11 @@ void SceneStatistics::BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, i
             if (node3->FUN_00413f40()->FUN_0043b1b0() &&
                 !strncmp(node3->FUN_00413f40()->FUN_0043b1b0(), "FurnitureMarker", 15))
                 return;
-            if (NiObject_IsKindOf(&DAT_01202de8, node3))
+            if (NiObject_IsKindOf(&BSValueNode_ms_RTTI_View, node3))
             {
-                StatExtra* extra = (StatExtra*)NiObject_DynamicCast(&DAT_01202de8, node3);
+                StatExtra* extra = (StatExtra*)NiObject_DynamicCast(&BSValueNode_ms_RTTI_View, node3);
                 int index = extra->DialoguePackage_GetActorStartedConversation();
-                if (index >= 0 && index < (int)DAT_011c3f2c->FUN_0045a120() &&
+                if (index >= 0 && index < (int)pDataHandler->D3DArrayTexture_GetArraySize() &&
                     index < (int)DAT_011c5ab4.GetSize())
                 {
                     for (int i = 0; i < 16; i++)
@@ -1120,10 +1124,10 @@ void SceneStatistics::BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, i
                 if (TESObjectREFR_HasTimeControllers(ap3D))
                 {
                     counts[2]++;
-                    if (!DAT_011c5b30.BSSimpleList_TESLevSpell_IsInList(reference->BGSSaveFormBuffer_GetForm()->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+                    if (!BGSSceneInfo_Animated3DList.BSSimpleList_TESLevSpell_IsInList(reference->BGSSaveFormBuffer_GetForm()->TESForm_GetFormID()))
                     {
                         counts[3]++;
-                        DAT_011c5b30.FUN_00905820(reference->BGSSaveFormBuffer_GetForm()->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                        BGSSceneInfo_Animated3DList.FUN_00905820(reference->BGSSaveFormBuffer_GetForm()->TESForm_GetFormID());
                     }
                 }
                 StatNodeLink* link = (StatNodeLink*)reference->BSFile_GetDevice()->ExtraDataList_GetDecalRefs();
@@ -1132,7 +1136,7 @@ void SceneStatistics::BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, i
                     counts[14]++;
                     link = link->FUN_00726070();
                 }
-                switch (reference->BGSSaveFormBuffer_GetForm()->FUN_00401170())
+                switch (reference->BGSSaveFormBuffer_GetForm()->TESForm_GetFormType())
                 {
                 case 42:
                 case 43:
@@ -1156,10 +1160,10 @@ void SceneStatistics::BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, i
                 return;
             if (!actorNode || !addon)
             {
-                unsigned int childCount = node3->FUN_0043b480();
+                unsigned int childCount = node3->NiNode_GetArrayCount();
                 for (unsigned int child = 0; child < childCount; child++)
                 {
-                    StatObject* next = node3->FUN_0043b4a0(child);
+                    StatObject* next = node3->NiNode_GetAt(child);
                     BGSSceneInfo_CollectSceneDataRecursive(next, pStructToFill, false, node3);
                 }
             }
@@ -1174,13 +1178,13 @@ void SceneStatistics::BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, i
                 if (!actorGeometry || !addonGeometry)
                 {
                     counts[6]++;
-                    StatObject* property = (StatObject*)geometry->FUN_00a59d30(3);
+                    StatObject* property = (StatObject*)geometry->NiAVObject_GetProperty(3);
                     StatObject* textureProperty1 = !property ? 0 : property->FUN_00441110() != -1 ? property : 0;
                     if (textureProperty1)
                     {
                         int* textureCount = &counts[10];
-                        textureProperty1->Visit(AddToRefCountIfNotFlagged, &textureCount);
-                        if ((apParent && NiObject_IsKindOf(&DAT_011c7d34, apParent)) || textureProperty1->FUN_004a2020(26) ||
+                        textureProperty1->Visit(BGSSceneInfo_TexUseCB, &textureCount);
+                        if ((apParent && NiObject_IsKindOf(&BGSDecalNode_ms_RTTI, apParent)) || textureProperty1->FUN_004a2020(26) ||
                             textureProperty1->FUN_004a2020(27))
                             counts[14]++;
                     }
@@ -1194,14 +1198,14 @@ void SceneStatistics::BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, i
                     {
                         int textureSlots = shader1->BSShaderLightingProperty_GetNumberofActiveLights();
                         void* position1;
-                        void* texture1 = shader1->FUN_00b70590(&position1);
+                        void* texture1 = shader1->BSShaderLightingProperty_GetFirstActiveLight(&position1);
                         while (texture1)
                         {
                             int uses = 0;
                             ((StatTextureSet*)&g_011c5ad0)->FUN_00853130(texture1, &uses);
                             uses++;
-                            ((StatTextureSet*)&g_011c5ad0)->FUN_00844700(texture1, uses);
-                            if (uses == *DAT_011c5a90.Setting_Int())
+                            ((StatTextureSet*)&g_011c5ad0)->NiTMapBase_SetAt(texture1, uses);
+                            if (uses == *uLightExcessGeometryBudgetCap.Setting_Int())
                                 counts[13]++;
                             texture1 = shader1->BSShaderLightingProperty_GetNextActiveLight(&position1);
                         }
@@ -1209,10 +1213,10 @@ void SceneStatistics::BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, i
                     ScriptExecutionContext* data = geometry->GetData();
                     if (data)
                     {
-                        counts[7] += data->FUN_004a1ff0();
+                        counts[7] += data->NiTriBasedGeom_GetActiveTriangleCount();
                         int bytes = 0;
-                        int vertices = data->CallTargetV36();
-                        if (data->FUN_0049ec60())
+                        int vertices = data->NiGeometry_GetActiveVertexCount();
+                        if (data->NiGeometry_GetVertices())
                             bytes += vertices * 12;
                         if (data->GetNextProc())
                             bytes += vertices * 16;
@@ -1236,15 +1240,15 @@ void SceneStatistics::BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, i
             }
             else
             {
-                StatObject* particle = (StatObject*)NiObject_DynamicCast(&DAT_011f4a28, ap3D);
+                StatObject* particle = (StatObject*)NiObject_DynamicCast(&NiLight_ms_RTTI, ap3D);
                 if (particle)
                 {
-                    StatObject* manager = FUN_00450b80(0);
+                    StatObject* manager = BSShaderManager_GetShadowSceneNode(0);
                     if (manager && manager->ShadowSceneNode_GetLight(particle))
                         counts[12]++;
                 }
             }
-            StatObject* lines1 = (StatObject*)NiObject_DynamicCast(&DAT_012024e0, ap3D);
+            StatObject* lines1 = (StatObject*)NiObject_DynamicCast(&NiParticleSystem_ms_RTTI, ap3D);
             if (lines1)
             {
                 counts[5]++;
@@ -1252,53 +1256,53 @@ void SceneStatistics::BGSSceneInfo_CollectSceneDataRecursive(StatObject* ap3D, i
             }
         }
     }
-    DAT_011dea10->TES_UnloadAddonNodes();
+    g_tes->TES_UnloadAddonNodes();
 }
 }  // namespace fnv_004a82d0
 
 namespace fnv_004a8bb0 {
 struct Cell245
 {
-    NiNode* Get3D_00545cb0();
+    NiNode* TESObjectCELL_Get3D();
 };
-struct FUN_004a7c40
+struct BGSSceneInfo // src: XBOX_RETAIL_PDB 0x822e9b70 (old: FUN_004a7c40)
 {
-    virtual ~FUN_004a7c40();
+    virtual ~BGSSceneInfo();
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40,
         unk44;
-    FUN_004a7c40();
+    BGSSceneInfo();
     void SetDifficultyLevel(Cell245*);
     void BGSSceneInfo_CollectSceneDataFromNode(NiNode*, bool, bool);
     void BGSSceneInfo_CollectWaterSceneDataFromCell(Cell245*);
     unsigned int GetValueAt(int);
     float GetScaledSlotValue(int);
 };
-struct FUN_004aa340
+struct BGSTextureUseMap_View // src: XBOX_RETAIL_PDB 0x822eb1e8 (old: FUN_004aa340)
 {
     int unk00, unk04, unk08, unk0c, unk10;
-    FUN_004aa340();
-    ~FUN_004aa340();
+    BGSTextureUseMap_View();
+    ~BGSTextureUseMap_View();
     void CollectTexUseData(NiNode*, Cell245*, int);
     unsigned int BGSTextureUseMap_GetTotalTextureSize();
 };
 struct GlobalObject2_0096a2d0
 {
-    FUN_004a7c40* data;
+    BGSSceneInfo* data;
     void* next;
     GlobalObject2_0096a2d0();
     ~GlobalObject2_0096a2d0();
-    void FUN_005ae3d0(FUN_004a7c40*&);
+    void FUN_005ae3d0(BGSSceneInfo*&);
     bool _ref_008256d0();
-    FUN_004a7c40*& _ref_006815c0();
+    BGSSceneInfo*& _ref_006815c0();
     void FUN_0063f7b0();
 };
 struct TES245
 {
     Cell245* GetInteriorCell();
-    Cell245** GetGridCell_00457050(unsigned int, unsigned int);
+    Cell245** TES_GetGridCell(unsigned int, unsigned int);
 };
-extern TES245* DAT_011dea10;
-extern GlobalObject2_0045cfe0 DAT_011c63cc;
+extern TES245* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
+extern GlobalObject2_0045cfe0 uGridsToLoad_View; // src: XBOX_RETAIL_PDB 0x82ffef54 (old: DAT_011c63cc)
 struct Cost245
 {
     bool disabled;
@@ -1322,35 +1326,35 @@ void __cdecl BGSSceneInfo_CollectSceneDataForLoadedArea(float* cost, float* coun
     *cost = 0.0f;
     *count = 0.0f;
     BGSSceneInfo_ReloadBudgetCaps();
-    FUN_004aa340 list;
+    BGSTextureUseMap_View list;
     GlobalObject2_0096a2d0 map;
-    if (DAT_011dea10->GetInteriorCell())
+    if (g_tes->GetInteriorCell())
     {
-        Cell245* cell = DAT_011dea10->GetInteriorCell();
-        FUN_004a7c40* scene = new FUN_004a7c40;
+        Cell245* cell = g_tes->GetInteriorCell();
+        BGSSceneInfo* scene = new BGSSceneInfo;
         scene->SetDifficultyLevel(cell);
-        scene->BGSSceneInfo_CollectSceneDataFromNode(cell->Get3D_00545cb0(), addons, false);
+        scene->BGSSceneInfo_CollectSceneDataFromNode(cell->TESObjectCELL_Get3D(), addons, false);
         scene->BGSSceneInfo_CollectWaterSceneDataFromCell(cell);
-        list.CollectTexUseData(cell->Get3D_00545cb0(), cell, 0);
+        list.CollectTexUseData(cell->TESObjectCELL_Get3D(), cell, 0);
         map.FUN_005ae3d0(scene);
     }
     else
     {
-        unsigned int last = *(unsigned int*)DAT_011c63cc.Int() >> 1;
+        unsigned int last = *(unsigned int*)uGridsToLoad_View.Int() >> 1;
         unsigned int center = last - MinInt(last, 2);
         unsigned int first = last + MinInt(last, 2);
         for (unsigned int x = center; x <= first; x++)
         {
             for (unsigned int y = center; y <= first; y++)
             {
-                Cell245** entry = DAT_011dea10->GetGridCell_00457050(x, y);
+                Cell245** entry = g_tes->TES_GetGridCell(x, y);
                 if (*entry)
                 {
                     Cell245* scene2 = *entry;
-                    FUN_004a7c40* cell2 = new FUN_004a7c40;
+                    BGSSceneInfo* cell2 = new BGSSceneInfo;
                     cell2->SetDifficultyLevel(scene2);
-                    cell2->BGSSceneInfo_CollectSceneDataFromNode(scene2->Get3D_00545cb0(), addons, false);
-                    list.CollectTexUseData(scene2->Get3D_00545cb0(), scene2, 0);
+                    cell2->BGSSceneInfo_CollectSceneDataFromNode(scene2->TESObjectCELL_Get3D(), addons, false);
+                    list.CollectTexUseData(scene2->TESObjectCELL_Get3D(), scene2, 0);
                     cell2->BGSSceneInfo_CollectWaterSceneDataFromCell(scene2);
                     map.FUN_005ae3d0(cell2);
                 }
@@ -1359,7 +1363,7 @@ void __cdecl BGSSceneInfo_CollectSceneDataForLoadedArea(float* cost, float* coun
     }
     while (!map._ref_008256d0())
     {
-        FUN_004a7c40* current = map._ref_006815c0();
+        BGSSceneInfo* current = map._ref_006815c0();
         map.FUN_0063f7b0();
         *count += current->GetValueAt(9);
         for (int i = 0; i < 16; i++)
@@ -1377,7 +1381,7 @@ void __cdecl BGSSceneInfo_CollectSceneDataForLoadedArea(float* cost, float* coun
 
 // Return the skill-scaled value for a slot: the slot's integer value times its game-setting multiplier.
 
-class A8F70Setting
+class Setting_View // src: XBOX_DEBUG_PDB 0x824a60f0 (old: A8F70Setting)
 {
   public:
     float* GetFloat();
@@ -1385,7 +1389,7 @@ class A8F70Setting
 
 struct A8F70SlotInfo
 {
-    A8F70Setting* m_pkMultiplier;
+    Setting_View* m_pkMultiplier;
     int unk04;
     int unk08;
     int unk0C;

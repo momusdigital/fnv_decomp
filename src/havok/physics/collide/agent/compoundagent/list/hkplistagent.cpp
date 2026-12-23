@@ -2,7 +2,7 @@
 
 #include "../../../../../../../include/hkpListAgent.h"
 
-extern "C" void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(void*, void*);
+extern "C" void __cdecl hkAgent1nMachine_InvalidateTim(void*, void*);
 
 struct hkAgent1nMachine
 {
@@ -12,10 +12,10 @@ struct hkAgent1nMachine
 // @fnv 0x00d36850
 void __thiscall hkpListAgent::vf09(void* arg)
 {
-    hkpAgent1nSector_ProcessEntries_00da3510(&m_dispatcher[4], arg);
+    hkAgent1nMachine_InvalidateTim(&m_dispatcher[4], arg);
 }
 
-extern "C" void __cdecl Hkpshapecollectionagent_ForwardCall_00d36990(int, int, int, int);
+extern "C" void __cdecl hkpListAgent_linearCast_2(int, int, int, int);
 
 // @fnv 0x00d36b00
 // src: HAVOK_SRC 0x00d36b00
@@ -23,7 +23,7 @@ extern "C" void __cdecl Hkpshapecollectionagent_ForwardCall_00d36990(int, int, i
 // pdb params: bodyA, bodyB, input, collector
 void __stdcall hkpListAgent_getPenetrations(int bodyA, int bodyB, int input, int collector)
 {
-    Hkpshapecollectionagent_ForwardCall_00d36990(bodyA, bodyB, input, collector);
+    hkpListAgent_linearCast_2(bodyA, bodyB, input, collector);
 }
 
 extern "C" void __cdecl _hkAgent1nMachine_WarpTime(void*, float, float, int);

@@ -25,16 +25,16 @@ void* __fastcall NiPoint3InterpController_CreatePoseInterpolator(void* self, int
     return 0;
 }
 
-extern const char* const g_011f3f88_arg1;
+extern const char* const NiMaterialColorController_ms_RTTI_arg1;
 // @fnv 0x00a57ca0
 // src: COMMUNITY 0x00a57ca0
 const char* const* NiPoint3InterpController_GetRTTI()
 {
-    return &g_011f3f88_arg1;
+    return &NiMaterialColorController_ms_RTTI_arg1;
 }
 
 namespace fnv_00a57cb0 {
-extern const NiRTTI g_011f3f70;
+extern const NiRTTI NiPoint3Interpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105588 (old: g_011f3f70)
 typedef void(__thiscall* GetPoint3Fn)(void*, NiPoint3*);
 
 // Casts pkInterp to a NiPoint3 interpolator, reads a NiPoint3 from self via a virtual call, and passes it to the interpolator.
@@ -46,7 +46,7 @@ typedef void(__thiscall* GetPoint3Fn)(void*, NiPoint3*);
 void __fastcall NiPoint3InterpController_SynchronizePoseInterpolator(void* self, int, NiObject* pkInterp, int)
 {
     NiPoint3Interpolator* pkPoint3Interp =
-        !pkInterp ? 0 : (NiPoint3Interpolator*)pkInterp->DynamicCast(&g_011f3f70);
+        !pkInterp ? 0 : (NiPoint3Interpolator*)pkInterp->DynamicCast(&NiPoint3Interpolator_ms_RTTI);
     NiPoint3 kValue;
     (*(GetPoint3Fn**)self)[0xec / 4](self, &kValue);
     pkPoint3Interp->SetPoseValue(kValue);
@@ -57,8 +57,8 @@ struct ActorCombatGroup;
 #include "../../../../include/NiTMallocInterface.h"
 #include "../../../../include/NiTArray.h"
 typedef NiTArray<ActorCombatGroup*, NiTMallocInterface<ActorCombatGroup*> > CombatGroupArray;
-extern const char* const g_011f3f88_arg1;
-void __stdcall FUN_00a390a0(CombatGroupArray* a);
+extern const char* const NiMaterialColorController_ms_RTTI_arg1;
+void __stdcall NiSingleInterpController_GetViewerStrings(CombatGroupArray* a);
 ActorCombatGroup* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* s);
 
 // @fnv 0x00a57d10
@@ -67,24 +67,24 @@ ActorCombatGroup* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* s)
 // pdb params: pkStrings
 void __stdcall NiPoint3InterpController_GetViewerStrings(CombatGroupArray* pkStrings)
 {
-    FUN_00a390a0(pkStrings);
-    ActorCombatGroup* pGroup = NiViewerStrings_NiGetViewerString_Title(g_011f3f88_arg1);
+    NiSingleInterpController_GetViewerStrings(pkStrings);
+    ActorCombatGroup* pGroup = NiViewerStrings_NiGetViewerString_Title(NiMaterialColorController_ms_RTTI_arg1);
     unsigned int uiIndex = *(unsigned short*)((char*)pkStrings + 0xa);
     if (uiIndex >= *(unsigned short*)((char*)pkStrings + 8))
         pkStrings->SetSize(*(unsigned short*)((char*)pkStrings + 0xe) + uiIndex);
     pkStrings->SetAt(uiIndex, pGroup);
 }
 
-extern unsigned int DAT_011f404c;
+extern unsigned int NiBoolInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310543c (old: DAT_011f404c)
 
 // @fnv 0x00a532c0
 // src: COMMUNITY 0x00a532c0
 unsigned int* __cdecl NiBoolInterpolator_GetRTTI()
 {
-    return &DAT_011f404c;
+    return &NiBoolInterpolator_ms_RTTI;
 }
 
-struct S_00a53280_Foo
+struct NiBoolInterpolator_View2 // src: XBOX_RETAIL_PDB 0x82ba94d0 (old: S_00a53280_Foo)
 {
     void* unk00;
     int unk04;
@@ -93,7 +93,7 @@ struct S_00a53280_Foo
     void* unk10;
     int unk14;
 
-    void FUN_00a3ca10();
+    void NiKeyBasedInterpolator_Constructor();
     void* NiBoolInterpolator_NiBoolInterpolator(void* pkBoolData);
 };
 
@@ -103,11 +103,11 @@ extern void(__stdcall* FUN_00fdf1c0)(void*);
 // src: GAMEBRYO_LIB 0x00a53280
 // pdb: NiBoolInterpolator::NiBoolInterpolator | NiBoolInterpolator.obj | retail, call graph (shared callers), high
 // pdb params: pkBoolData
-void* S_00a53280_Foo::NiBoolInterpolator_NiBoolInterpolator(void* pkBoolData)
+void* NiBoolInterpolator_View2::NiBoolInterpolator_NiBoolInterpolator(void* pkBoolData)
 {
-    FUN_00a3ca10();
+    NiKeyBasedInterpolator_Constructor();
 
-    unk00 = (void*)&DAT_0109a0b4;
+    unk00 = (void*)&NiBoolInterpolator_vftable;
     unk0c = DAT_0109a914;
     unk10 = pkBoolData;
 

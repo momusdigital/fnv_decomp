@@ -82,13 +82,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -96,16 +96,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -115,13 +115,13 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 #include "../../include/CVec3.h"
 #include "../../include/NiMatrix3.h"
@@ -141,7 +141,7 @@ struct SpeedTreeLodData
     LeafLod* m_pLeafLod;
     void CLeafGeometry_Invalidate();
 };
-struct FUN_00b27870_Class
+struct CLeafGeometry_View3 // src: XBOX_RETAIL_PDB 0x828365f8 (old: FUN_00b27870_Class)
 {
     unsigned char m_bValueAt00;
     unsigned char m_auiShapeKeys[7];
@@ -157,7 +157,7 @@ struct FUN_00b27870_Class
 void* __cdecl _memmove(void* dest, const void* src, unsigned int count);
 extern "C" bool CSpeedTreeRT_GetTextureFlip();
 extern const float DAT_01012054;
-struct FUN_00b28720_Class
+struct CLeafGeometry_View4 // src: XBOX_RETAIL_PDB 0x828368a0 (old: FUN_00b28720_Class)
 {
     int unk00;
     int unk04;
@@ -210,18 +210,18 @@ inline float LocalVec3::CVec3_Distance(const LocalVec3& cVec) const
     int bits = (*reinterpret_cast<int*>(&squared) >> 1) + 0x1fc00000;
     return *reinterpret_cast<float*>(&bits);
 }
-struct GlobalObject_00b3f100
+struct CIdvRandom_View2 // src: XBOX_RETAIL_PDB 0x82845380 (old: GlobalObject_00b3f100)
 {
     float values[5];
     int count;
-    ~GlobalObject_00b3f100();
+    ~CIdvRandom_View2();
 };
 // SpeedTree idv CRegion: min/max as variable-length CVec (float[5] + size; dtor 0x00b3f100); FUN_00b3caa0 grows it
 // by a point, FUN_00b3c9a0 by another region. Not the shared 16-byte-aligned Bounds.
 // pdb: class CRegion, size 0x30, 2 members
 struct CRegion
 {
-    GlobalObject_00b3f100 m_cMin, m_cMax; // src: XBOX_RETAIL_PDB m_cMax +0x18 (old: hi); m_cMin +0x0 (old: lo)
+    CIdvRandom_View2 m_cMin, m_cMax; // src: XBOX_RETAIL_PDB m_cMax +0x18 (old: hi); m_cMin +0x0 (old: lo)
     CRegion();
 // src: GUESS 0x00b3caa0 (confidence: low)
     inline CRegion ComputeValue_00b3caa0(const LocalVec3& p) const
@@ -242,7 +242,7 @@ struct CRegion
         return result;
     }
 // src: GUESS 0x00b3c9a0 (confidence: low)
-    inline CRegion ProcessEntries_00b3c9a0(const CRegion& b) const
+    inline CRegion CRegion_OperatorAdd(const CRegion& b) const
     {
         CRegion result = *this;
         for (int i = 0; i < 3; ++i)
@@ -294,7 +294,7 @@ struct VectorStorage
         copyAllocator(tag);
     }
 };
-struct FUN_00449fd0 : VectorStorage
+struct std_vector_View8 : VectorStorage // src: XBOX_DEBUG_PDB 0x8250eec8 (old: FUN_00449fd0)
 {
     unsigned int maxSize() const;
     float* acquire(unsigned int n);
@@ -314,7 +314,7 @@ struct FUN_00449fd0 : VectorStorage
         }
         return true;
     }
-    inline FUN_00449fd0() : VectorStorage(AllocatorTag())
+    inline std_vector_View8() : VectorStorage(AllocatorTag())
     {
         float* initial = 0;
         first = initial;
@@ -366,14 +366,14 @@ struct FUN_00449fd0 : VectorStorage
             insert(where, f);
         }
     }
-    inline ~FUN_00449fd0()
+    inline ~std_vector_View8()
     {
         FUN_0065f240();
     }
     inline float& operator[](unsigned int n);
 };
 void __cdecl FUN_00ec7c56();
-inline float& FUN_00449fd0::operator[](unsigned int n)
+inline float& std_vector_View8::operator[](unsigned int n)
 {
     if (n >= (unsigned int)(last - first))
         FUN_00ec7c56();
@@ -407,7 +407,7 @@ void LeafGeometry::CLeafGeometry_ComputeExtents(CRegion& cExtents)
 {
     if (origins && sizes && lods)
     {
-        FUN_00449fd0 radii;
+        std_vector_View8 radii;
         for (int i = 0; i < textureCount; ++i)
         {
             LocalVec3 center(origins[i][0] * sizes[i][0], origins[i][1] * sizes[i][1], 0);
@@ -437,7 +437,7 @@ void LeafGeometry::CLeafGeometry_ComputeExtents(CRegion& cExtents)
                 bounds = bounds.ComputeValue_00b3caa0(LocalVec3(position.x, position.y - radius, position.z));
                 bounds = bounds.ComputeValue_00b3caa0(LocalVec3(position.x, position.y, position.z + radius));
                 bounds = bounds.ComputeValue_00b3caa0(LocalVec3(position.x, position.y, position.z - radius));
-                cExtents = cExtents.ProcessEntries_00b3c9a0(bounds);
+                cExtents = cExtents.CRegion_OperatorAdd(bounds);
             }
         }
     }
@@ -525,7 +525,7 @@ struct S00b28280_Lod
     float* m_pLeafNormals;
 };
 
-struct S00b28280_Leaf
+struct CLeafGeometry_View7 // src: XBOX_RETAIL_PDB 0x82836680 (old: S00b28280_Leaf)
 {
     char unk00;
     unsigned char m_bValueAt00;
@@ -552,7 +552,7 @@ struct S00b28280_Leaf
 // pdb: CLeafGeometry::Transform | LeafGeometry.obj | retail, call graph, high
 // pdb params: cTransform
 // pdb locals: fScalar, nLod, pLod, i, cCoord, pCoord, cOrigCoord, pOrigCoord, j
-void S00b28280_Leaf::CLeafGeometry_Transform(const Matrix4f& cTransform)
+void CLeafGeometry_View7::CLeafGeometry_Transform(const Matrix4f& cTransform)
 {
     if (m_pLeafLod && m_pRockingGroups)
     {
@@ -651,7 +651,7 @@ struct LeafSourceB28480
     int m_nTextureHeight;
     int m_nStyle;
 };
-struct LeafGeometryB28480
+struct CLeafGeometry // src: XBOX_RETAIL_PDB 0x82837708 (old: LeafGeometryB28480)
 {
     int unk00;
     int unk04;
@@ -674,7 +674,7 @@ struct LeafGeometryB28480
 // pdb: CLeafGeometry::Init | LeafGeometry.obj | retail, upstream name already matches, high
 // pdb params: usNumLeafLods, pvLeafLods, sLeafInfo
 // pdb locals: nSize, i
-void LeafGeometryB28480::CLeafGeometry_Init(unsigned short usNumLeafLods, int pvLeafLods, const LeafSourceB28480* sLeafInfo)
+void CLeafGeometry::CLeafGeometry_Init(unsigned short usNumLeafLods, int pvLeafLods, const LeafSourceB28480* sLeafInfo)
 {
     m_usValueAt28 = sLeafInfo->m_usValueAt28;
     m_nStyle = sLeafInfo->m_nStyle;

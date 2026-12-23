@@ -17,10 +17,10 @@ typedef void(__cdecl* NiPosKeyDeleteFunction)(PositionKeyInterpolator*);
 typedef void(__cdecl* NiFloatKeyDeleteFunction)(TimedAnimationKey*);
 extern NiRotKeyDeleteFunction DAT_011f38d0[NiAnimationKey::NUMKEYTYPES];
 extern NiPosKeyDeleteFunction DAT_011f38b8[NiAnimationKey::NUMKEYTYPES];
-extern NiFloatKeyDeleteFunction DAT_011f38a0[NiAnimationKey::NUMKEYTYPES];
+extern NiFloatKeyDeleteFunction NiAnimationKey_ms_deletes[NiAnimationKey::NUMKEYTYPES]; // src: XBOX_RETAIL_PDB 0x83104e50 (old: DAT_011f38a0)
 extern unsigned char DAT_011f3764[NiAnimationKey::NUMKEYTYPES];
 extern unsigned char DAT_011f375e[NiAnimationKey::NUMKEYTYPES];
-extern unsigned char DAT_011f3758[NiAnimationKey::NUMKEYTYPES];
+extern unsigned char NiAnimationKey_ms_keysizes[NiAnimationKey::NUMKEYTYPES]; // src: XBOX_RETAIL_PDB 0x83104d08 (old: DAT_011f3758)
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 25

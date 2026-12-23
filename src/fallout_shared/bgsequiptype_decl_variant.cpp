@@ -9,7 +9,7 @@
 
 void* __cdecl operator new(unsigned int);
 unsigned int __cdecl BSstrlen(const char*);
-int __cdecl FUN_00406d30(char*, unsigned int, const char*);
+int __cdecl BSstrcpy(char*, unsigned int, const char*);
 int __cdecl FUN_00406d50(char*, unsigned int, const char*);
 TESForm* __cdecl LookupFormByID(unsigned int formID);
 extern TESDataHandler* g_dataHandler;
@@ -31,10 +31,10 @@ void BGSEquipType_GenerateDefaultMenuIcons()
             entry = new BGSMenuIcon;
             entry->SetRefID(formIDB, true);
             char buffer[260];
-            FUN_00406d30(buffer, 260, "MenuIconEquipType");
+            BSstrcpy(buffer, 260, "MenuIconEquipType");
             FUN_00406d50(buffer, 260, g_iconNames[i]);
             entry->SetEditorID_AtRuntime(buffer);
-            FUN_00406d30(buffer, 260, "TypeIcons\\hot_keys_icon_");
+            BSstrcpy(buffer, 260, "TypeIcons\\hot_keys_icon_");
             FUN_00406d50(buffer, 260, g_iconNames[i]);
             FUN_00406d50(buffer, 260, ".dds");
             entry->SetTexture(buffer);

@@ -5,16 +5,16 @@ struct Str6a70
 {
     Str6a70& operator=(const char*);
 };
-struct FUN_00759f20_shell
+struct AnimatingText_View6 // src: XBOX_RETAIL_PDB 0x824e22d8 (old: FUN_00759f20_shell)
 {
-    FUN_00759f20_shell* AssignString(const char* s);
+    AnimatingText_View6* AssignString(const char* s);
     void AnimatingText_ResetBuffer();
 };
 // Assigns the string s to this object, calls FUN_006ffda0, and returns this.
 // @fnv 0x00759f20
 // pdb: AnimatingText::operator= | ComputersMenu.obj | debug, call graph, medium
 // pdb params: apString
-FUN_00759f20_shell* FUN_00759f20_shell::AssignString(const char* apString)
+AnimatingText_View6* AnimatingText_View6::AssignString(const char* apString)
 {
     *(Str6a70*)this = apString;
     AnimatingText_ResetBuffer();
@@ -50,7 +50,7 @@ struct TwTypewriter
     bool AnimatingText_GetFlashMode();
     const char* Modelloader_GetReferencedThis();
     unsigned int BSStringT_char_Length();
-    bool FUN_00700270(const char* apString);
+    bool BSStringT_OperatorNotEquals_2(const char* apString);
     void AnimatingText_Update();
 };
 
@@ -67,7 +67,7 @@ void TwTypewriter::AnimatingText_Update()
             m_pkCursor->Tile_Value_SetFloat_00a0a270(1.0f, 1);
         if (m_pkCursor && m_pkText && !Modelloader_GetReferencedThis())
             m_pkCursor->Tile_Value_SetFloat_00a0a270(0.0f, 1);
-        if (m_pkText && m_pString && FUN_00700270(m_pString))
+        if (m_pkText && m_pString && BSStringT_OperatorNotEquals_2(m_pString))
         {
             int iStartTmp = BSstrlen(m_pString);
             unsigned int uiCountZ = m_uiNextTime ? (Cmd_GetSessionTime_Execute() - m_uiNextTime) / m_uiInterval + 1 : 1;

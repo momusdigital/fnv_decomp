@@ -22,7 +22,7 @@ inline NiPSysModifier* NiParticleFindModifier(NiParticleSystem* owner, const NiF
 }
 // @fnv 0x00C31400
 // pdb: NiPSysModifierCtlr::GetModifierPointerFromName | NiPSysModifierCtlr.obj | debug, call graph, medium
-void __fastcall FindParticleModifier(NiPSysModifierCtlr* controller, void*)
+void __fastcall NiPSysModifierCtlr_GetModifierPointerFromName(NiPSysModifierCtlr* controller, void*)
 {
     controller->m_pkModifier = NiParticleFindModifier(
         static_cast<NiParticleSystem*>(controller->m_pkTarget), controller->m_kModifierName);

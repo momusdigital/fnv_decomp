@@ -8,7 +8,7 @@ struct P03MM
     void* __thiscall Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-extern void* DAT_0109ded8;
+extern void* BSPackedAdditionalGeometryData_NiBSPackedAGDDataBlock_vftable; // src: EXE 0x0109ded8 (old: DAT_0109ded8)
 
 struct NiAGDDataBlock
 {
@@ -30,7 +30,7 @@ NiAGDDataBlock* __cdecl CreateNiAGDDataBlock()
         pDataBlock->m_uiRef = 0;
         pDataBlock->m_uiSize = 0;
         pDataBlock->m_bFlag = 0;
-        *(void**)(void*)pDataBlock = (void*)&DAT_0109ded8;
+        *(void**)(void*)pDataBlock = (void*)&BSPackedAdditionalGeometryData_NiBSPackedAGDDataBlock_vftable;
         pDataBlock->m_bFlag2 = 0;
         return pDataBlock;
     }
@@ -94,10 +94,11 @@ void __fastcall ReleasePackedAGDBuffer(BSPackedAdditionalGeometryData::NiBSPacke
 }
 
 // @fnv 0x00a7f620
+// src: XBOX_RETAIL_PDB 0x82c12e30
 // pdb: BSPackedAdditionalGeometryData::IsEqual | BSPackedAdditionalGeometryData.obj | retail, vtable slot, high
 // pdb params: pkObject
 // pdb locals: pkData
-bool __fastcall IsPackedAdditionalGeometryDataEqual(BSPackedAdditionalGeometryData* pData,
+bool __fastcall BSPackedAdditionalGeometryData_IsEqual(BSPackedAdditionalGeometryData* pData,
                                                    void*, const NiAdditionalGeometryData* pkObject)
 {
     if (pData->NiAdditionalGeometryData_IsEqual(pkObject) && pData->m_uiShaderDeclarationIndex == pkObject->m_uiShaderDeclarationIndex &&

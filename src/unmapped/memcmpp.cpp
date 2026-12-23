@@ -1,5 +1,5 @@
 
-struct FUN_00a3dd00_class
+struct NiPathInterpolator_View3 // src: XBOX_DEBUG_PDB 0x8387c770 (old: FUN_00a3dd00_class)
 {
     void* m_p0;
     void* m_p1;
@@ -16,7 +16,7 @@ struct FUN_00a3dd00_class
 // pdb: NiPathInterpolator::GetPathKeys | NiPathInterpolator.obj | debug, upstream name already matches, high
 // pdb params: uiNumKeys, eType, ucSize
 // pdb locals: pkPathKeys
-int FUN_00a3dd00_class::NiPathInterpolator_GetPathKeys(int& uiNumKeys, int& eType, char& ucSize)
+int NiPathInterpolator_View3::NiPathInterpolator_GetPathKeys(int& uiNumKeys, int& eType, char& ucSize)
 {
     int result = 0;
     void* p = m_p6;

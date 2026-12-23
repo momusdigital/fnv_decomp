@@ -8,7 +8,7 @@
 struct Child { unsigned int unk00; unsigned int unk04; };
 struct Owner { unsigned int unk00; unsigned int unk04; Child* child; unsigned int hkpCollidableMediator_getNumPrimitives(); };
 // InitWalker: thiscall (2 stack args). Stores vptr, flag word and list, walks the item list when ctx != 0, returns this.
-extern int DAT_010d40b4;
+extern int hkpCollidableMediator_vftable; // src: EXE 0x010d40b4 (old: DAT_010d40b4)
 struct __declspec(align(16)) OutSlot {
     void* m_ptr;
     unsigned int unk04;
@@ -91,7 +91,7 @@ public:
     ItemListRec* m_08;
     ListWalker* InitWalker(ItemListRec* list, CtxRec* ctx);
 };
-struct FUN_00d9e010_cls {
+struct hkpCollidableMediator_View3 { // src: XBOX_DEBUG_PDB 0x835f4090 (old: FUN_00d9e010_cls)
     unsigned int unk00;
     unsigned int unk04;
     Child* child;
@@ -101,8 +101,8 @@ struct FUN_00d9e010_cls {
 
 #include <emmintrin.h>
 
-extern const __m128 DAT_011b6d70;
-extern const __m128 DAT_01267e30;
+extern const __m128 hkVector4Util_hkAabbUint32MaxVal; // src: XBOX_RETAIL_PDB 0x8303b480 (old: DAT_011b6d70)
+extern const __m128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 __forceinline hkAabb::hkAabb() {}
 
@@ -236,9 +236,9 @@ void __stdcall hkpCollidableMediator_projectPrimitive(const CollidableQ* primiti
         WorldQ* world = primitiveId->getOwner()->m_pOwningWorld;
         primitiveId->m_pCollisionShape->getAabb(primitiveId->m_pMotionState, 0.0f, aabb);
         BroadPhaseQ* bp = world->m_pJobSemaphore;
-        __m128 maxVal = DAT_011b6d70;
-        convertToUint32WithClip(aabb.m_kMinimumCorner.m_vComponents, bp->m_kVectorAt40, bp->m_vScale, maxVal, DAT_01267e30, aabb32.m_kMinimumCorner);
-        convertToUint32WithClip(aabb.m_kMaximumCorner.m_vComponents, bp->m_kVectorAt50, bp->m_vScale, maxVal, DAT_01267e30, aabb32.m_kMaximumCorner);
+        __m128 maxVal = hkVector4Util_hkAabbUint32MaxVal;
+        convertToUint32WithClip(aabb.m_kMinimumCorner.m_vComponents, bp->m_kVectorAt40, bp->m_vScale, maxVal, hkVector4Zero, aabb32.m_kMinimumCorner);
+        convertToUint32WithClip(aabb.m_kMaximumCorner.m_vComponents, bp->m_kVectorAt50, bp->m_vScale, maxVal, hkVector4Zero, aabb32.m_kMaximumCorner);
         aabb32.m_ucExpansionShift = 0;
         aabb32.m_ucExpansionMin[0] = 0;
         aabb32.m_ucExpansionMin[1] = 0;

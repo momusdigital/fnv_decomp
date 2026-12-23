@@ -12,17 +12,17 @@ template <>
 __declspec(noalias) void NiTArray<GetHitEffectParamLocalForm*, NiTMallocInterface<GetHitEffectParamLocalForm*> >::SetAt(
     unsigned int index, GetHitEffectParamLocalForm* const& element);
 
-// Updates two shader parameters from global constants using a computed angle, sets DAT_012003c4, and returns true.
+// Updates two shader parameters from global constants using a computed angle, sets ImageSpaceEffectBlur_fBlurRadius, and returns true.
 // @fnv 0x00c03740
 bool ImageSpaceEffectWithTwoTextures::UpdateParams(GetHitEffectParamLocalForm* param)
 {
     ImageSpaceShaderParam* shader = reinterpret_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[3]);
-    float angle = static_cast<float>(DAT_011f940c / DAT_01012640 * DAT_0104eea0);
+    float angle = static_cast<float>(BSShaderManager_fTimerValues / DAT_01012640 * DAT_0104eea0);
     shader->SetShaderConstantVector4(0, 0.0f, 0.0f, DAT_0120240c * DAT_012023fc, DAT_0120240c);
     float cosine = static_cast<float>(cos(angle));
     float sine = static_cast<float>(sin(angle));
     shader->SetShaderConstantVector4(1, sine * DAT_01202400, cosine * DAT_01202400, 1.0f, 1.0f);
-    DAT_012003c4 = DAT_010162c0;
+    ImageSpaceEffectBlur_fBlurRadius = DAT_010162c0;
     return true;
 }
 

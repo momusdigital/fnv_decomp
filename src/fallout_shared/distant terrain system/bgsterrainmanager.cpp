@@ -29,7 +29,7 @@ public:
 // 0x00485b60 is not declared by the shared headers; this preserves its ECX-only call ABI.
 unsigned int __fastcall GetTerrainReferenceID(TESObjectREFR* reference);
 
-// Returns null if path is missing or not found, otherwise opens the file and returns the result of ReadAnimationFromStream on it.
+// Returns null if path is missing or not found, otherwise opens the file and returns the result of LipSynchAnim_LoadFromFile_2 on it.
 // @fnv 0x004d52f0
 // pdb: LipSynchAnim::LoadFromFile | LipSynchAnim.obj | debug, object-file run extension, low
 // pdb params: apFilename
@@ -42,7 +42,7 @@ BGSTerrainManager* LoadBGSTerrainManager(const char* path)
         return 0;
     }
     file = FileFinder::GetFile(path, NiFile::READ_ONLY, 0x4000, 0x10);
-    return ReadAnimationFromStream(file);
+    return LipSynchAnim_LoadFromFile_2(file);
 }
 
 void __cdecl BGSTerrainChunk_ResetCullResults();
@@ -70,28 +70,28 @@ void __cdecl BGSTerrainManager_EnableLODWaterProcessing(bool abEnable)
     SetSoundListFlag(abEnable);
 }
 
-extern int DAT_011d8598;
+extern int BGSDistantTreeBlock_uiBlockCount; // src: XBOX_RETAIL_PDB 0x830712b0 (old: DAT_011d8598)
 
 // @fnv 0x006fcda0
 // src: COMMUNITY 0x006fcda0
 int __cdecl BGSDistantTreeBlock_GetBlockCount()
 {
-    return DAT_011d8598;
+    return BGSDistantTreeBlock_uiBlockCount;
 }
 
-struct FUN_006fd980_shell
+struct BGSTerrainNode_View3 // src: XBOX_RETAIL_PDB 0x824e10f8 (old: FUN_006fd980_shell)
 {
     void BGSTerrainNode_UnloadDataRecurse(int);
 };
 
 // If the root node is non-null, calls FUN_006fd980(7) on it.
 // @fnv 0x006fce00
-// src: XBOX_PDB 0x006fce00
+// src: XBOX_RETAIL_PDB 0x824df8b0 (was XBOX_PDB)
 // pdb: BGSDistantObjectBlock::QBlocksAreLoaded | BGSTerrainManager.obj | debug, object-file run extension, low
-void __thiscall BGSTerrainManager::UnloadAll_006fce00()
+void __thiscall BGSTerrainManager::BGSTerrainManager_UnloadAll()
 {
     if (pRootNode != 0)
-        ((FUN_006fd980_shell*)pRootNode)->BGSTerrainNode_UnloadDataRecurse(7);
+        ((BGSTerrainNode_View3*)pRootNode)->BGSTerrainNode_UnloadDataRecurse(7);
 }
 
 // pdb: class BGSTerrainChunk, size 0x30 (here 0x1), 14 members
@@ -115,7 +115,7 @@ NiTexture* BGSTerrainManager::GetDiffuseTextureForPoint(void* aPoint)
     return result;
 }
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Remove(unsigned int, bool);
 };
@@ -134,7 +134,7 @@ void BGSTerrainManager::ReleaseTree(TESObjectREFR* apTreeRef)
     {
         if (*((BSSimpleArray<TESObjectREFR*>*)(&TreesQueuedToHide))->GetAtPointer((int)i) == apTreeRef)
         {
-            ((GlobalObject_00869f00*)(&TreesQueuedToHide))->Remove(i, true);
+            ((BSSimpleArray_View*)(&TreesQueuedToHide))->Remove(i, true);
             icount--;
         }
         else
@@ -153,13 +153,13 @@ void __thiscall BGSTerrainManager::TriggerLODApocalypse()
     pRootNode->ProcessBlock();
 }
 
-struct GlobalObject_0045cf30
+struct SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
     unsigned char* Bool();
 };
-extern unsigned char DAT_0119f188;
-extern GlobalObject_0045cf30 g_011d86ac;
-struct FUN_006fea70_obj
+extern unsigned char BGSTerrainManager_bEnabled; // src: XBOX_RETAIL_PDB 0x83023180 (old: DAT_0119f188)
+extern SettingT_View bUseNewTerrainSystem; // src: XBOX_RETAIL_PDB 0x83023194 (old: g_011d86ac)
+struct BGSTerrainNode_View18 // src: XBOX_RETAIL_PDB 0x824e2180 (old: FUN_006fea70_obj)
 {
     void SetValue(int);
 };
@@ -168,8 +168,8 @@ struct FUN_006fea70_obj
 // pdb params: aViewPosition
 void BGSTerrainManager::UpdateMorphParameters(void* aViewPosition)
 {
-    if (DAT_0119f188 && *g_011d86ac.Bool() && pRootNode)
-        ((FUN_006fea70_obj*)pRootNode)->SetValue((int)aViewPosition);
+    if (BGSTerrainManager_bEnabled && *bUseNewTerrainSystem.Bool() && pRootNode)
+        ((BGSTerrainNode_View18*)pRootNode)->SetValue((int)aViewPosition);
 }
 
 // @fnv 0x006fce70
@@ -185,7 +185,7 @@ NiTexture* BGSTerrainManager::GetNormalTextureForPoint(void* aPoint)
     return result;
 }
 
-struct Unk006fec90
+struct BGSTerrainNode_View26 // src: XBOX_RETAIL_PDB 0x824e0780 (old: Unk006fec90)
 {
     int __thiscall BGSTerrainNode_GetChunkForPoint(int);
 };
@@ -197,11 +197,11 @@ BGSTerrainChunk* BGSTerrainManager::GetChunkForPoint(void* aPoint)
 {
     int unused = 0;
     if (pRootNode)
-        return (BGSTerrainChunk*)((Unk006fec90*)pRootNode)->BGSTerrainNode_GetChunkForPoint((int)aPoint);
+        return (BGSTerrainChunk*)((BGSTerrainNode_View26*)pRootNode)->BGSTerrainNode_GetChunkForPoint((int)aPoint);
     return 0;
 }
 
-struct FUN_006fed30_Callee
+struct BGSTerrainNode_View19 // src: XBOX_RETAIL_PDB 0x824e0870 (old: FUN_006fed30_Callee)
 {
     int __thiscall BGSTerrainNode_GetTreeBlockForPoint(int);
 };
@@ -213,7 +213,7 @@ BGSDistantTreeBlock* BGSTerrainManager::GetDistantTreeBlockForPoint(void* a)
 {
     int unused = 0;
     if (pRootNode)
-        return (BGSDistantTreeBlock*)((FUN_006fed30_Callee*)pRootNode)->BGSTerrainNode_GetTreeBlockForPoint((int)a);
+        return (BGSDistantTreeBlock*)((BGSTerrainNode_View19*)pRootNode)->BGSTerrainNode_GetTreeBlockForPoint((int)a);
     return 0;
 }
 
@@ -231,12 +231,12 @@ void BGSTerrainManager::AddTerrainReference(TESObjectREFR* a1)
     }
 }
 
-struct S_00587f40_Lock
+struct BSCriticalSection_View5 // src: XBOX_DEBUG_PDB 0x8252d490 (old: S_00587f40_Lock)
 {
     void BSCriticalSection_Enter(int apName);
-    void FUN_004538c0();
+    void BSCriticalSection_Leave();
 };
-extern S_00587f40_Lock DAT_011ca60c;
+extern BSCriticalSection_View5 TESWorldSpace_PersistentDataCritSection; // src: XBOX_RETAIL_PDB 0x8306a5ec (old: DAT_011ca60c)
 
 struct S_00587f40_List
 {
@@ -246,14 +246,14 @@ struct S_00587f40_List
     ~S_00587f40_List();
 };
 
-struct S_00587f40_Map
+struct ImpactSwap_View2 // src: XBOX_DEBUG_PDB 0x8272fed8 (confidence: medium) (old: S_00587f40_Map)
 {
     void* GetFirstPos();
     void GetNext(void*& pos, unsigned int& key, S_00587f40_List*& val);
     void RemoveAll();
 };
 
-struct S_00587f40
+struct TESWorldSpace_View14 // src: XBOX_RETAIL_PDB 0x823a1418 (old: S_00587f40)
 {
     int unk00;
     int unk04;
@@ -275,7 +275,7 @@ struct S_00587f40
     int unk44;
     int unk48;
     int unk4C;
-    S_00587f40_Map m_map;
+    ImpactSwap_View2 m_map;
     int unk54;
     int unk58;
     int unk5C;
@@ -287,9 +287,9 @@ struct S_00587f40
 // src: XBOX_RETAIL_PDB 0x00587f40
 // pdb: TESWorldSpace::ClearPersistentRefData | TESWorldSpace.obj | retail, call graph, high
 // pdb locals: iter, preflist, iignore
-void S_00587f40::TESWorldSpace_ClearPersistentRefData()
+void TESWorldSpace_View14::TESWorldSpace_ClearPersistentRefData()
 {
-    DAT_011ca60c.BSCriticalSection_Enter(0);
+    TESWorldSpace_PersistentDataCritSection.BSCriticalSection_Enter(0);
     m_kNode.RemoveAll();
     void* pos = m_map.GetFirstPos();
     while (pos)
@@ -304,7 +304,7 @@ void S_00587f40::TESWorldSpace_ClearPersistentRefData()
         }
     }
     m_map.RemoveAll();
-    DAT_011ca60c.FUN_004538c0();
+    TESWorldSpace_PersistentDataCritSection.BSCriticalSection_Leave();
 }
 
 // @fnv 0x006fcfa0
@@ -335,15 +335,15 @@ void __cdecl SetRectCenterAndHalfExtents(tagRECT*);
 
 extern TES* g_TES;
 
-extern NiNodeHolder_bgsterrainmanager DAT_011d86bc;
-extern GlobalObject_0045cf30 DAT_011d869c;
-extern GlobalObject_0045cf30 DAT_011d8680;
+extern NiNodeHolder_bgsterrainmanager BGSTerrainManager_spTreeNode; // src: XBOX_RETAIL_PDB 0x830714cc (confidence: medium) (old: DAT_011d86bc)
+extern SettingT_View bUseDistantObjectBlocks; // src: XBOX_RETAIL_PDB 0x830231a0 (old: DAT_011d869c)
+extern SettingT_View bUseDistantTrees; // src: XBOX_RETAIL_PDB 0x830231ac (old: DAT_011d8680)
 
 
 struct LodNode
 {
     void UpdateTerrainNode(const NiPoint3&, bool);
-    void UpdateBlock(const NiPoint3&, bool);
+    void BGSTerrainNode_UpdateBlocks(const NiPoint3&, bool);
     void BGSTerrainNode_UpdateTrees(const NiPoint3&);
 };
 
@@ -356,7 +356,7 @@ struct RefArray
     TESObjectREFR*& FUN_00877a30(unsigned int);
     unsigned int FUN_0044ddc0();
     void FUN_008454f0(bool);
-    void FUN_006f2290(unsigned int, bool);
+    void BSSimpleArray_SetSize_9(unsigned int, bool);
     void BSSimpleArray_TESAmmo_1024_SetAt(unsigned int, TESObjectREFR* const&);
 };
 
@@ -373,33 +373,33 @@ struct LocalRefArray
     TESObjectREFR*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
 };
 
-extern BGSTerrainManager* DAT_011d8670;
+extern BGSTerrainManager* BGSTerrainManager_pActiveManager; // src: XBOX_RETAIL_PDB 0x83071470 (confidence: medium) (old: DAT_011d8670)
 
 // @fnv 0x006fca90
-// src: XBOX_PDB 0x006fca90
+// src: XBOX_DEBUG_PDB 0x829a2210 (was XBOX_PDB)
 // pdb: BGSTerrainManager::Update | BGSTerrainManager.obj | debug, call graph, high
 // pdb params: aViewPosition, aWhatToUpdate
 // pdb locals: viewPos, kloadedrect, poldManager, bupdateLandAndBlocks, bupdateWaterVisibility, bupdateTrees, bupdateBlockVisibility, tempTreeList, uisize, i, ptrees, id
-void BGSTerrainManager::Update_006fca90(const NiPoint3& aViewPosition, int aWhatToUpdate)
+void BGSTerrainManager::BGSTerrainManager_Update(const NiPoint3& aViewPosition, int aWhatToUpdate)
 {
-    if (DAT_0119f188 && *g_011d86ac.Bool())
+    if (BGSTerrainManager_bEnabled && *bUseNewTerrainSystem.Bool())
     {
         NiPoint3 pos = aViewPosition;
         aWhatToUpdate |= 1;
         tagRECT rect;
-        g_TES->FUN_00451020(&rect, 0.0f);
+        g_TES->GetLoadedAreaRect(&rect, 0.0f);
         SetRectCenterAndHalfExtents(&rect);
-        if (DAT_011d8670 && DAT_011d8670 != this)
+        if (BGSTerrainManager_pActiveManager && BGSTerrainManager_pActiveManager != this)
         {
-            BGSTerrainManager* pOld = DAT_011d8670;
-            DAT_011d8670 = this;
-            pOld->UnloadAll_006fce00();
-            if (DAT_011d86bc)
+            BGSTerrainManager* pOld = BGSTerrainManager_pActiveManager;
+            BGSTerrainManager_pActiveManager = this;
+            pOld->BGSTerrainManager_UnloadAll();
+            if (BGSTerrainManager_spTreeNode)
             {
-                ((NiNode*)DAT_011d86bc)->DetachAllChildren_00572160();
+                ((NiNode*)BGSTerrainManager_spTreeNode)->NiNode_DetachAllChildren();
             }
         }
-        DAT_011d8670 = this;
+        BGSTerrainManager_pActiveManager = this;
         if (pRootNode)
         {
             bool b1 = (aWhatToUpdate & 1) != 0;
@@ -410,12 +410,12 @@ void BGSTerrainManager::Update_006fca90(const NiPoint3& aViewPosition, int aWhat
             {
                 ((LodNode*)pRootNode)->UpdateTerrainNode(pos, b4);
                 g_TES->TES_InitDistantTextureBlending();
-                if (*DAT_011d869c.Bool())
+                if (*bUseDistantObjectBlocks.Bool())
                 {
-                    ((LodNode*)pRootNode)->UpdateBlock(pos, b2);
+                    ((LodNode*)pRootNode)->BGSTerrainNode_UpdateBlocks(pos, b2);
                 }
             }
-            if (m_bShaderFeatureActive && *DAT_011d8680.Bool())
+            if (m_bShaderFeatureActive && *bUseDistantTrees.Bool())
             {
                 unsigned int count;
                 ((LodNode*)pRootNode)->BGSTerrainNode_UpdateTrees(pos);
@@ -440,7 +440,7 @@ void BGSTerrainManager::Update_006fca90(const NiPoint3& aViewPosition, int aWhat
                     if (kept.FUN_0044ddc0() > 0)
                     {
                         unsigned int keptCount = kept.FUN_0044ddc0();
-                        ((RefArray*)&TreesQueuedToHide)->FUN_006f2290(keptCount, true);
+                        ((RefArray*)&TreesQueuedToHide)->BSSimpleArray_SetSize_9(keptCount, true);
                         for (unsigned int j = 0; j < keptCount; j++)
                         {
                             ((RefArray*)&TreesQueuedToHide)->BSSimpleArray_TESAmmo_1024_SetAt(j, kept.BSSimpleArray_NiAVObject_1024_GetAt(j));

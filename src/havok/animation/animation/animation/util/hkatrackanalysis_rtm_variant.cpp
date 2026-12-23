@@ -36,7 +36,7 @@ struct TraceSink
     virtual void begin(unsigned int, const char*);
     virtual void end();
 };
-extern TraceSink* DAT_01268360;
+extern TraceSink* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 extern const char str_010ec758[];
 extern const char str_010ec724[];
 extern const char str_010ec74c[];
@@ -57,10 +57,10 @@ struct TextBuilder
     int state;
     int length;
     int bufferCapacity;
-    void FUN_00cb1600(char*, unsigned int);
+    void hkErrStream_Constructor(char*, unsigned int);
     TextBuilder* ProcessAndReturnValue_00cc01c0(const char*, int);
     TextBuilder* ProcessAndReturnValue_00cc01c0(const char*, float);
-    void EvaluateValue_00cc02d0();
+    void hkOstream_OperatorShiftLeft_3();
     void WriteFloat();
     void FUN_00cc00e0();
 };

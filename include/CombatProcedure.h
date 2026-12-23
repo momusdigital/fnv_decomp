@@ -64,12 +64,12 @@ public:
     void Initialize(CombatController*);
     void RunProcedure();
     void* DestroyIfFlagged(unsigned int flags);
-    void SetVirtualTable_009ca6c0();
-    void* GetTarget_00996e00();
-    void SetMoveMode_00996e20(int aiCombatMoveMode);
+    void CombatProcedure_Destructor();
+    void* CombatProcedure_GetTarget();
+    void CombatProcedure_SetMoveMode(int aiCombatMoveMode);
     void ClearMoveMode();
     void SetLookAtPoint(const NiPoint3& arLookAtPoint, unsigned char acPriority);
-    void ClearLookAtTarget_00996ea0();
+    void CombatProcedure_ClearLookAtTarget();
     void SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer);
-    void LoadGame_00996ef0(BGSLoadFormBuffer* buffer);
+    void CombatProcedure_LoadGame_2(BGSLoadFormBuffer* buffer);
 };

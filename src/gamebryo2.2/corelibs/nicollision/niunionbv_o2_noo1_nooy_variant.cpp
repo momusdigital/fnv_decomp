@@ -173,11 +173,11 @@ inline E9E8C0Item*& GetComparisonItem(NiUnionBV* volume, unsigned int index)
 // The shared header has no bool comparison overload for this entry point.
 // Keep its calling convention in a free helper, using the shared object layout.
 // @fnv 0x00e9e8c0
-// src: GUESS 0x00e9e8c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82bcb570
 // pdb: NiUnionBV::operator== | NiUnionBV.obj | retail, object-file gap fill, high
 // pdb params: kABV
 // pdb locals: kUnionABV, i
-bool __fastcall NiUnionBV_ProcessEntries_00e9e8c0(NiUnionBV* self, void*, NiUnionBV* pkOther)
+bool __fastcall NiUnionBV_OperatorEquals(NiUnionBV* self, void*, NiUnionBV* pkOther)
 {
     if (pkOther->F3() != 4)
         return false;
@@ -245,8 +245,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 
 extern "C" unsigned int __cdecl strlen(const char* s);
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
-int __cdecl FUN_00a305b0(char* buf, unsigned int count, const char* fmt, ...);
+void* __cdecl _NiMalloc_2(unsigned int size);
+int __cdecl NiSprintf_2(char* buf, unsigned int count, const char* fmt, ...);
 
 // The shared array declares its storage and transfers; this unit supplies
 // the inline add operation used by its viewer strings.
@@ -265,21 +265,21 @@ inline NiBoundingVolume* GetBoundingVolume(const NiTPrimitiveArray<NiBoundingVol
 }
 
 // @fnv 0x00e9f0b0
-// src: GAMEBRYO_SRC 0x00e9f0b0
+// src: XBOX_RETAIL_PDB 0x82bcc060 (was GAMEBRYO_SRC)
 // pdb: NiUnionBV::AddViewerStrings | NiUnionBV.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, pkStrings
 // pdb locals: pString, uiLen, i, pkABV, pChildPrefix
-void NiUnionBV::AddViewerStrings_00e9f0b0(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings)
+void NiUnionBV::NiUnionBV_AddViewerStrings(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings)
 {
     u32 uiLen = strlen(pcPrefix) + 12;
-    char* pcString = (char*)_NiMalloc_00aa1070(uiLen);
-    FUN_00a305b0(pcString, uiLen, "%s = UNION_BV", pcPrefix);
+    char* pcString = (char*)_NiMalloc_2(uiLen);
+    NiSprintf_2(pcString, uiLen, "%s = UNION_BV", pcPrefix);
     AddPrimitive(*pkStrings, pcString);
 
     for (u32 i = 0; i < m_kBoundingVolume.m_usSize; i++)
     {
-        char* pcChild = (char*)_NiMalloc_00aa1070(13);
-        FUN_00a305b0(pcChild, 13, "   child %i", i);
+        char* pcChild = (char*)_NiMalloc_2(13);
+        NiSprintf_2(pcChild, 13, "   child %i", i);
         GetBoundingVolume(m_kBoundingVolume, i)->AddViewerStrings(pcChild, pkStrings);
     }
 }
@@ -297,7 +297,7 @@ inline NiTArray<T, A>::NiTArray(unsigned int uiMaxSize, unsigned int uiGrowBy)
     m_usSize = 0;
     m_usESize = 0;
     if (m_usMaxSize > 0)
-        m_pBase = (T*)_NiMalloc_00aa1070(sizeof(T) * m_usMaxSize);
+        m_pBase = (T*)_NiMalloc_2(sizeof(T) * m_usMaxSize);
     else
         m_pBase = 0;
 }

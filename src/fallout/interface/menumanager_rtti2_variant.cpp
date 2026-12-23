@@ -9,7 +9,7 @@
 // it, then build the class's menu through an if/else-if chain over the ids.
 
 Tile* Tile_GetMenuByClass(int menuClass);
-bool IsStartMenuFlag1Set();
+bool StartMenu_PauseMenuIsActive();
 int MapMenu_GetClassStatic();
 int StartMenu_GetClassStatic();
 Tile* Interface_CreateMapMenu();
@@ -38,7 +38,7 @@ struct Mgr20
 void* Mgr20::MenuManager_ReloadMenu(int aiMenuClass)
 {
     Tile* pMenu = Tile_GetMenuByClass(aiMenuClass);
-    bool bFlag = IsStartMenuFlag1Set();
+    bool bFlag = StartMenu_PauseMenuIsActive();
     if (pMenu)
     {
         delete pMenu;
@@ -104,7 +104,7 @@ void* Mgr20::MenuManager_ReloadMenu(int aiMenuClass)
         BookMenu* pBookMenu = dynamic_cast<BookMenu*>(Tile_GetMenuByClass(0x3f0));
         if (pBookMenu)
         {
-            char* data = ((Tile*)pBookMenu)->FUN_00671d10();
+            char* data = ((Tile*)pBookMenu)->TESPackage_GetPackageTarget();
             TESObjectBOOK* pBookForm = dynamic_cast<TESObjectBOOK*>(((TESBoundObject*)data)->BGSSaveFormBuffer_GetForm());
             delete (Tile*)pBookMenu;
             pMenu = BookMenu_Create(pBookForm, data);

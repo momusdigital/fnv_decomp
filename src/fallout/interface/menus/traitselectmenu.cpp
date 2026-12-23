@@ -38,9 +38,9 @@ void __thiscall TraitSelectMenu::ClearCheckBox()
 
 
 // @fnv 0x007e7da0
-// src: COMMUNITY 0x007e7da0
+// src: XBOX_DEBUG_PDB 0x82ade338 (was COMMUNITY)
 // pdb: TraitSelectMenu::TraitSelectMenu | TraitSelectMenu.obj | retail, object-file run extension, low
-bool __thiscall TraitSelectMenu::HasTiles_007e7da0()
+bool __thiscall TraitSelectMenu::TraitSelectMenu_IsWellFormedMenu()
 {
     for (int i = 0; i < 0x12; ++i)
     {
@@ -53,53 +53,53 @@ bool __thiscall TraitSelectMenu::HasTiles_007e7da0()
 // @fnv 0x007e7b00: compiler-generated scalar deleting destructor.
 // pdb: TraitSelectMenu::`scalar deleting destructor' | TraitSelectMenu.obj | retail, vtable slot, high
 
-extern int DAT_011db00c;
+extern int TraitSelectMenu_pMe; // src: XBOX_RETAIL_PDB 0x830738cc (old: DAT_011db00c)
 // @fnv 0x007e7b30
 // pdb: TraitSelectMenu::~TraitSelectMenu | TraitSelectMenu.obj | debug, upstream name already matches, high
 TraitSelectMenu::~TraitSelectMenu()
 {
-    DAT_011db00c = 0;
+    TraitSelectMenu_pMe = 0;
 }
 
 namespace fnv_007e7de0 {
-struct FUN_00975d10_host
+struct ProcessLists_View54 // src: XBOX_RETAIL_PDB 0x826f1548 (old: FUN_00975d10_host)
 {
     void ProcessLists_Update3DAfterResting();
 };
-extern Menu* DAT_011db00c;
+extern Menu* TraitSelectMenu_pMe; // src: XBOX_RETAIL_PDB 0x830738cc (old: DAT_011db00c)
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
-extern FUN_00975d10_host DAT_011e0e80;
+extern ProcessLists_View54 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 // @fnv 0x007e7de0
 // src: XBOX_PDB 0x007e7de0
 // pdb: TraitSelectMenu::Close | TraitSelectMenu.obj | retail, upstream name already matches, high
 void TraitSelectMenu_Close()
 {
-    if (DAT_011db00c)
+    if (TraitSelectMenu_pMe)
     {
         if (!g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
-            DAT_011e0e80.ProcessLists_Update3DAfterResting();
-        DAT_011db00c->GetTile()->Set(0x1772, 1);
-        DAT_011db00c->LoadMenuData();
+            ReferenceProcessLists.ProcessLists_Update3DAfterResting();
+        TraitSelectMenu_pMe->GetTile()->Set(0x1772, 1);
+        TraitSelectMenu_pMe->LoadMenuData();
     }
 }
 }  // namespace fnv_007e7de0
 
 void* __cdecl InterfaceManager_GetSingleton();
-struct FUN_0070ec70_This
+struct InterfaceManager_View26 // src: XBOX_DEBUG_PDB 0x829bae50 (confidence: medium) (old: FUN_0070ec70_This)
 {
     int __thiscall InterfaceManager_GetMouseWheel();
 };
 extern float const runtimeFloatSettingDefault275;
 // Reads a value from FUN_004b7210 and calls FUN_007e8310 with 0.05f when it is negative or with runtimeFloatSettingDefault275 when it is positive.
 // @fnv 0x007e82b0
-// src: XBOX_PDB 0x007e82b0
+// src: XBOX_RETAIL_PDB 0x825a4b40 (was XBOX_PDB)
 // pdb: TraitSelectMenu::DoWheelMove | TraitSelectMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
-void __thiscall TraitSelectMenu::DoWheelMove_007e82b0(int, int)
+void __thiscall TraitSelectMenu::TraitSelectMenu_DoWheelMove(int, int)
 {
-    if (((FUN_0070ec70_This*)InterfaceManager_GetSingleton())->InterfaceManager_GetMouseWheel() < 0)
+    if (((InterfaceManager_View26*)InterfaceManager_GetSingleton())->InterfaceManager_GetMouseWheel() < 0)
         ScrollForm(0.05f);
-    if (((FUN_0070ec70_This*)InterfaceManager_GetSingleton())->InterfaceManager_GetMouseWheel() > 0)
+    if (((InterfaceManager_View26*)InterfaceManager_GetSingleton())->InterfaceManager_GetMouseWheel() > 0)
         ScrollForm(runtimeFloatSettingDefault275);
 }
 
@@ -126,8 +126,8 @@ void __thiscall TraitSelectMenu::SetTileByID(int aiID, Tile* apTile)
 }
 
 // @fnv 0x007e8280
-// src: XBOX_PDB 0x007e8280
-void __thiscall TraitSelectMenu::DoEnter_007e8280(int aiID, Tile* apTarget)
+// src: XBOX_DEBUG_PDB 0x82ade9e8 (was XBOX_PDB)
+void __thiscall TraitSelectMenu::TraitSelectMenu_DoEnter(int aiID, Tile* apTarget)
 {
     if (apTarget == 0 && aiID >= 0 && aiID < 0x12)
         apTarget = m_pTiles[aiID];
@@ -138,10 +138,10 @@ void __cdecl InterfaceManager_PlayMenuSound(int);
 
 
 // @fnv 0x007e7e30
-// src: XBOX_PDB 0x007e7e30
+// src: XBOX_RETAIL_PDB 0x825a48b8 (was XBOX_PDB)
 // pdb: TraitSelectMenu::DoClick | TraitSelectMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
-void TraitSelectMenu::DoClick_007e7e30(int aiID, Tile* apTarget)
+void TraitSelectMenu::TraitSelectMenu_DoClick(int aiID, Tile* apTarget)
 {
     if (apTarget == 0 && aiID >= 0 && aiID < 0x12)
     {
@@ -328,30 +328,30 @@ Tile* __cdecl TraitSelectMenu_Create()
     if (oldMenu)
         delete oldMenu;
     Tile* pTile = pManager->GetRoot()->ReadFile("Data\\Menus\\trait_select_menu.xml");
-    DAT_011db00c = (int)((TileOpen*)pTile)->GetMenu();
-    if (DAT_011db00c && ((TraitSelectMenu*)DAT_011db00c)->GetClass() == TraitSelectMenu_GetMenuID_0())
+    TraitSelectMenu_pMe = (int)((TileOpen*)pTile)->GetMenu();
+    if (TraitSelectMenu_pMe && ((TraitSelectMenu*)TraitSelectMenu_pMe)->GetClass() == TraitSelectMenu_GetMenuID_0())
     {
-        ((TraitSelectMenu*)DAT_011db00c)->SetTileMenu(reinterpret_cast<TileMenu*>(pTile), false);
-        if (!((TraitSelectMenu*)DAT_011db00c)->Init())
+        ((TraitSelectMenu*)TraitSelectMenu_pMe)->SetTileMenu(reinterpret_cast<TileMenu*>(pTile), false);
+        if (!((TraitSelectMenu*)TraitSelectMenu_pMe)->Init())
         {
             Warning("MENUS: Companion Wheel Menu Creation Failed... Are your menu and art resources up to date?");
             return 0;
         }
-        ((TraitSelectMenu*)DAT_011db00c)->scrollX = 0.0f;
-        ((TraitSelectMenu*)DAT_011db00c)->scrollY = 0.0f;
-        ((TraitSelectMenu*)DAT_011db00c)->Select(0, 0);
-        ((TraitSelectMenu*)DAT_011db00c)->lastTick = gm_GetTickCount();
+        ((TraitSelectMenu*)TraitSelectMenu_pMe)->scrollX = 0.0f;
+        ((TraitSelectMenu*)TraitSelectMenu_pMe)->scrollY = 0.0f;
+        ((TraitSelectMenu*)TraitSelectMenu_pMe)->Select(0, 0);
+        ((TraitSelectMenu*)TraitSelectMenu_pMe)->lastTick = gm_GetTickCount();
         ((BSAudio::GetSingleton()->*reinterpret_cast<TraitSoundFactory>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(
                 "UIPopUpMessageGeneral", 0x121, 0).*reinterpret_cast<TraitSoundPlay>(&BSSoundHandle::Play))();
         if (((TileOpen*)pTile)->GetValue(0xfa7) == 6006.0 || ((TileOpen*)pTile)->GetValue(0xfa7) == 102.0)
             ((TileOpen*)pTile)->SetValue(0xfad, DefaultDepth(), true);
-        ((TraitSelectMenu*)DAT_011db00c)->SetMenuVisibility(false);
+        ((TraitSelectMenu*)TraitSelectMenu_pMe)->SetMenuVisibility(false);
         return pTile;
     }
     else
     {
-        if (DAT_011db00c && ((TraitSelectMenu*)DAT_011db00c)->GetTile())
-            delete (TraitSelectMenu*)DAT_011db00c;
+        if (TraitSelectMenu_pMe && ((TraitSelectMenu*)TraitSelectMenu_pMe)->GetTile())
+            delete (TraitSelectMenu*)TraitSelectMenu_pMe;
     }
     return 0;
 }
@@ -359,9 +359,9 @@ Tile* __cdecl TraitSelectMenu_Create()
 int __cdecl Tile_TextToTrait(const char* name);
 bool __cdecl InterfaceManager_Has360Controller();
 int __cdecl FUN_00ec7d40(int value);
-extern short DAT_011d8a5e;
+extern short iXenonMenuStickDeadZone; // src: XBOX_RETAIL_PDB 0x830237f0 (confidence: medium) (old: DAT_011d8a5e)
 extern short DAT_011d8a62;
-struct FUN_00755680_shell
+struct InterfaceManager_View54 // src: XBOX_DEBUG_PDB 0x82a1a4d0 (old: FUN_00755680_shell)
 {
     bool InterfaceManager_GetMouseVisible();
 };
@@ -388,14 +388,14 @@ void TraitSelectMenu::UpdateScrollAnimation()
     bool overrideFlag3 = false;
     float horizontal = 0.0f;
     float vertical = 0.0f;
-    if ((InterfaceManager_GetSingleton(), InterfaceManager_Has360Controller()) && !static_cast<FUN_00755680_shell*>(InterfaceManager_GetSingleton())->InterfaceManager_GetMouseVisible())
+    if ((InterfaceManager_GetSingleton(), InterfaceManager_Has360Controller()) && !static_cast<InterfaceManager_View54*>(InterfaceManager_GetSingleton())->InterfaceManager_GetMouseVisible())
     {
-        if ((InterfaceManager_GetSingleton(), InterfaceManager_Has360Controller()) && !static_cast<FUN_00755680_shell*>(InterfaceManager_GetSingleton())->InterfaceManager_GetMouseVisible())
+        if ((InterfaceManager_GetSingleton(), InterfaceManager_Has360Controller()) && !static_cast<InterfaceManager_View54*>(InterfaceManager_GetSingleton())->InterfaceManager_GetMouseVisible())
         {
-            if (FUN_00ec7d40(DAT_011d8a5e) > 7849)
+            if (FUN_00ec7d40(iXenonMenuStickDeadZone) > 7849)
             {
                 overrideFlag3 = true;
-                horizontal = DAT_011d8a5e;
+                horizontal = iXenonMenuStickDeadZone;
             }
             if (FUN_00ec7d40(DAT_011d8a62) > 8689)
             {
@@ -428,7 +428,7 @@ void TraitSelectMenu::UpdateScrollAnimation()
             selectedTile->Tile_Set(4031, 32.0f, true);
         }
     }
-    if ((InterfaceManager_GetSingleton(), InterfaceManager_Has360Controller()) && !static_cast<FUN_00755680_shell*>(InterfaceManager_GetSingleton())->InterfaceManager_GetMouseVisible())
+    if ((InterfaceManager_GetSingleton(), InterfaceManager_Has360Controller()) && !static_cast<InterfaceManager_View54*>(InterfaceManager_GetSingleton())->InterfaceManager_GetMouseVisible())
     {
         unsigned int elapsed = gm_GetTickCount() - updateTick;
         updateTick = gm_GetTickCount();
@@ -450,7 +450,7 @@ int __cdecl Interface_PlayMenuSound(int);
 
 struct TraitPokeTile
 {
-    void SetTraitAndReset(int aiID, float afValue);
+    void Tile_Poke(int aiID, float afValue);
 };
 
 // Clamps currentPosition to [0,1], updates scroll tile position and value display, and sets _SetInCode on the scroll tile.
@@ -484,7 +484,7 @@ void TraitSelectMenu::ScrollForm(float afDeltaY)
             int iID2 = Tile_TextToTrait("_current_value");
             float fScaled5 = this->currentPosition * 10.0;
             this->scrollTile->Tile_Set(iID2, fScaled5, false);
-            ((TraitPokeTile*)this->scrollTile)->SetTraitAndReset(Tile_TextToTrait("_SetInCode"), 1.0f);
+            ((TraitPokeTile*)this->scrollTile)->Tile_Poke(Tile_TextToTrait("_SetInCode"), 1.0f);
         }
     }
 }
@@ -523,7 +523,7 @@ void __thiscall TraitSelectMenu::SetScroll(int aiID, bool abForce)
         }
 
         InterfaceManager_GetSingleton();
-        if (InterfaceManager_Has360Controller() && !reinterpret_cast<FUN_00755680_shell*>(InterfaceManager_GetSingleton())->InterfaceManager_GetMouseVisible())
+        if (InterfaceManager_Has360Controller() && !reinterpret_cast<InterfaceManager_View54*>(InterfaceManager_GetSingleton())->InterfaceManager_GetMouseVisible())
         {
             settings = reinterpret_cast<Tile*>(Tile_GetMenuByClass(0x434));
             if (settings != 0 && m_pTiles[15] != 0)

@@ -66,10 +66,10 @@ struct SpawnedElem {
 
 struct BeginArg { SpawnedElem* p; BeginArg(SpawnedElem* q):p(q){} };
 // @fnv 0x00d89ed0
-// src: GUESS 0x00d89ed0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a7c840
 // pdb: hkSolveApplyGravityByTheSteps | hkpSolver.obj | debug, call graph, medium
 // pdb params: info, accumulators, accumulatorsEnd
-void __cdecl Hkpsolver_ProcessEntries_00d89ed0(SpawnedOwner* owner, BeginArg begin, SpawnedElem* limit)
+void __cdecl hkSolveApplyGravityByTheSteps(SpawnedOwner* owner, BeginArg begin, SpawnedElem* limit)
 {
     SpawnedVec4 scale = owner->m_vec10;
     SpawnedElem* p = begin.p;
@@ -198,8 +198,8 @@ public:
     __forceinline static const Step_Vector4& getZero();
     Step_PlainQuad m_vComponents;
 };
-extern Step_Vector4 DAT_01267e30; 
-__forceinline const Step_Vector4& Step_Vector4::getZero() { return DAT_01267e30; }
+extern Step_Vector4 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
+__forceinline const Step_Vector4& Step_Vector4::getZero() { return hkVector4Zero; }
 // local form of hkMatrix3: 0x00d89f80 needs inline column access and original scalar aliases; shared form gives 1328 bytes vs exe 1044.
 class Step_Matrix3 {
 public:
@@ -216,8 +216,8 @@ public:
     __forceinline const Step_Vector4& getColumn(int x) const { return m_rotation.getColumn(x); }
     __forceinline static const Step_Transform& GetIdentityTransform();
 };
-extern Step_Transform DAT_01268370; 
-__forceinline const Step_Transform& Step_Transform::GetIdentityTransform() { return DAT_01268370; }
+extern Step_Transform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
+__forceinline const Step_Transform& Step_Transform::GetIdentityTransform() { return hkTransformIdentity; }
 class Step_Bool {
 public:
     __forceinline Step_Bool() {}

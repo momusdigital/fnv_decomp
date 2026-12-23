@@ -66,13 +66,13 @@ bool ScriptRunner::GetNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, unsig
             ScriptFunctionInfo* function = GetFunctionByOpcode(aeNextExp);
             if (function)
             {
-                SetErrorMessage(apScript,
+                ScriptError(apScript,
                                 "Unknown reference object for function '%s'.  Execution of script '%s' stopped.",
                                 function->pFunctionName, apScript->GetName());
             }
             else
             {
-                SetErrorMessage(apScript, "Unknown reference object.  Execution of script '%s' stopped.",
+                ScriptError(apScript, "Unknown reference object.  Execution of script '%s' stopped.",
                                 apScript->GetName());
             }
             return false;
@@ -496,7 +496,8 @@ int __cdecl BSvsprintf(char* buffer, char const* format, char* varArgs);
 
 // Formats a message into a local buffer, logs it via DebugLog or Warning, then zeroes the script header size and flags the runner as failed.
 // @fnv 0x005e2410
-void ScriptRunner::SetErrorMessage(Script* apScript, char* apFormat, ...)
+// src: XBOX_RETAIL_PDB 0x823f7398
+void ScriptRunner::ScriptError(Script* apScript, char* apFormat, ...)
 {
     char buffer[260];
     char* varArgs;

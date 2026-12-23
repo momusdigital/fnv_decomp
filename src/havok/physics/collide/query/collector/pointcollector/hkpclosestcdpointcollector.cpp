@@ -8,7 +8,7 @@
 
 const float C6D170_MAX_REAL = 3.40282e+38f;
 
-class C6D170Timer
+class hkpClosestCdPointCollector_View // src: XBOX_DEBUG_PDB 0x832bb7b8 (confidence: medium) (old: C6D170Timer)
 {
   public:
     int unk00;
@@ -30,7 +30,7 @@ class C6D170Timer
 
 // @fnv 0x00c6d170
 // pdb: hkpClosestCdPointCollector::reset | bhkCharacterController.obj | debug, vtable slot, medium
-void C6D170Timer::Reset()
+void hkpClosestCdPointCollector_View::Reset()
 {
     m_fTime = m_fRemaining = C6D170_MAX_REAL;
     m_iArrayLength = 0;
@@ -129,7 +129,7 @@ void S_cd3b20_cls::hkpClosestCdPointCollector_addCdPoint(S_cd3b20_cls* src)
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00c6d9c0
+struct hkpCdPointCollector_View6 // src: EXE 0x0104da3c (old: FUN_00c6d9c0)
 {
     int m_i04;
     int m_i08;
@@ -163,11 +163,12 @@ struct FUN_00c6d9c0
     int m_i78;
     int m_i7c;
 
-    FUN_00c6d9c0();
+    hkpCdPointCollector_View6();
 
 // @fnv 0x00c6d9c0
+// src: XBOX_RETAIL_PDB 0x8293d970
 // pdb: hkpClosestCdPointCollector::`scalar deleting destructor' | bhkCharacterController.obj | retail, vtable slot, high
-    virtual ~FUN_00c6d9c0()
+    virtual ~hkpCdPointCollector_View6()
     {}
 
     static void operator delete(void* apMemory)
@@ -178,11 +179,11 @@ struct FUN_00c6d9c0
         typedef void (__thiscall *FreeFunction)(hkMemoryAllocator*, void*, unsigned int);
         FreeFunction freeMemory = reinterpret_cast<FreeFunction>(
             (*reinterpret_cast<void***>(pAllocator))[2]);
-        freeMemory(pAllocator, apMemory, sizeof(FUN_00c6d9c0));
+        freeMemory(pAllocator, apMemory, sizeof(hkpCdPointCollector_View6));
     }
 };
 
-FUN_00c6d9c0::FUN_00c6d9c0()
+hkpCdPointCollector_View6::hkpCdPointCollector_View6()
 {
     m_i04 = 0;
 }

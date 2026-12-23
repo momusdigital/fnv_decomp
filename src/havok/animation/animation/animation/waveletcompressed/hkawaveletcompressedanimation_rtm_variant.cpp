@@ -20,7 +20,7 @@ struct FUN_00e2f8c0_Class
     int hkaWaveletCompressedAnimation_getNumDataChunks(unsigned int value, int unused);
 };
 void __stdcall hkaWaveletCompressedAnimation_sampleIndividualFloatTracks(int time, int tracks, unsigned int numTracks, void* floatTracksOut);
-struct FUN_00e2f7c0_Class : hkaWaveletCompressedAnimation
+struct hkaAnimation_View4 : hkaWaveletCompressedAnimation // src: XBOX_RETAIL_PDB 0x82b401b8 (old: FUN_00e2f7c0_Class)
 {
     virtual void v1();
     virtual void v2();
@@ -48,7 +48,7 @@ struct FUN_00e2f8b0_Obj
 
     int GetUnk28();
 };
-class FUN_00e2f860
+class hkaWaveletCompressedAnimation_CompressionParams // src: XBOX_RETAIL_PDB 0x82b40270 (old: FUN_00e2f860)
 {
   public:
     hkUint16 m_maxIterations;
@@ -63,7 +63,7 @@ class FUN_00e2f860
     hkReal m_linearLimit;
     hkReal m_fAngularLimit;
 
-    FUN_00e2f860();
+    hkaWaveletCompressedAnimation_CompressionParams();
 };
 class ObjE2F8
 {
@@ -91,11 +91,11 @@ struct e2f910_Cls
     virtual void vf1C(void* dest, int value, int count);
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual int vf40(int value);
 
@@ -393,7 +393,7 @@ struct hkJobDescE2FA
     hkSlotE2FA m_slot;
     hkSlotE2FA m_nextSlot;
 };
-class hkQueueE2FA
+class hkaWaveletCompressedAnimation_View // src: XBOX_RETAIL_PDB 0x82b40508 (old: hkQueueE2FA)
 {
   public:
     int unk00;
@@ -620,7 +620,7 @@ struct RecomposeParameters
 
     const float* dynamicFloats;
 };
-void __cdecl FUN_00e4e610(const hkUint16*, const hkUint16*, unsigned int, unsigned int, TrackStatistics*);
+void __cdecl hkaTrackAnalysis_calcDynamicStats(const hkUint16*, const hkUint16*, unsigned int, unsigned int, TrackStatistics*);
 void __cdecl hkaTrackAnalysis_recompose(const RecomposeParameters*, hkQsTransform*, float*);
 // src: HAVOK_LIB 0x00e300b0
 static void _decompress(WaveletParameters params, float* outputData)
@@ -690,11 +690,11 @@ struct DecompressParams
 void __cdecl FUN_00e592a0(float* dst, int numFloats);
 
 // @fnv 0x00e349c0
-// src: HAVOK_LIB 0x00e349c0
+// src: XBOX_RETAIL_PDB 0x82b46e08 (was HAVOK_LIB)
 // pdb: _decompress | hkaDeltaCompressedAnimation.obj | retail, call graph, medium
 // pdb params: params, outputData
 // pdb locals: qDesc, bDesc
-static void _decompress_00e349c0(float* dst, wav::DecompressParams params)
+static void _decompress_2(float* dst, wav::DecompressParams params)
 {
     const char* data = params.m_data;
     unsigned int offset = 0;
@@ -714,5 +714,5 @@ static void _decompress_00e349c0(float* dst, wav::DecompressParams params)
 
 void DecompressCaller(float* dst, wav::DecompressParams params)
 {
-    _decompress_00e349c0(dst, params);
+    _decompress_2(dst, params);
 }

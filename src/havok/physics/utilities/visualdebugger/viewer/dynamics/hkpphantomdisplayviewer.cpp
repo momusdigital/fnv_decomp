@@ -16,8 +16,8 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp
 
-extern int DAT_01269cd0;
-extern int DAT_01268ff0;
+extern int hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
+extern int hkpPhantomDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff660 (old: DAT_01268ff0)
 void* __cdecl hkpPhantomDisplayViewer_create();
 struct HKProcessFactory
 {
@@ -29,8 +29,8 @@ void* __cdecl hkProcessFactory_registerProcess(void* factory, const char* name, 
 // pdb: hkpPhantomDisplayViewer::registerViewer | hkpPhantomDisplayViewer.obj | retail, call graph, high
 void* __cdecl hkpPhantomDisplayViewer_registerViewer()
 {
-    DAT_01268ff0 = (int)((HKProcessFactory*)DAT_01269cd0)->RegisterProcess("Phantoms", (void*)&hkpPhantomDisplayViewer_create);
-    return (void*)DAT_01268ff0;
+    hkpPhantomDisplayViewer_m_tag = (int)((HKProcessFactory*)hkSingleton_s_instance_12)->RegisterProcess("Phantoms", (void*)&hkpPhantomDisplayViewer_create);
+    return (void*)hkpPhantomDisplayViewer_m_tag;
 }
 
 struct Container
@@ -74,20 +74,21 @@ void hkpPhantomDisplayViewer::removeWorld(void* world)
     }
 }
 
-struct FUN_00c93860_stub
+struct hkpWorld_View68 // src: XBOX_RETAIL_PDB 0x82962fd0 (old: FUN_00c93860_stub)
 {
     void hkpWorld_addPhantomListener(void* worldListener);
 };
 
-struct FUN_00d662c0_stub
+struct hkpPhantomDisplayViewer_View // src: XBOX_RETAIL_PDB 0x82a56d18 (old: FUN_00d662c0_stub)
 {
-    void AttachToIsland(void* world);
+    void hkpPhantomDisplayViewer_addWorld(void* world);
 };
 
 // @fnv 0x00d662c0
+// src: XBOX_RETAIL_PDB 0x82a56d18
 // pdb: hkpPhantomDisplayViewer::addWorld | hkpPhantomDisplayViewer.obj | retail, object-file gap fill, high
 // pdb params: world
-void FUN_00d662c0_stub::AttachToIsland(void* world)
+void hkpPhantomDisplayViewer_View::hkpPhantomDisplayViewer_addWorld(void* world)
 {
     char* pSelf = (char*)this;
     void* p1;
@@ -96,7 +97,7 @@ void FUN_00d662c0_stub::AttachToIsland(void* world)
     else
         p1 = 0;
     hkpWorld* edi = (hkpWorld*)world;
-    ((FUN_00c93860_stub*)edi)->hkpWorld_addPhantomListener(p1);
+    ((hkpWorld_View68*)edi)->hkpWorld_addPhantomListener(p1);
     void* p2;
     if (pSelf)
         p2 = pSelf + 0x2c;
@@ -119,7 +120,7 @@ void FUN_00d662c0_stub::AttachToIsland(void* world)
 
 void* _D1A0E0GetMemoryRouter();
 
-struct FUN_00d663f0_Class
+struct hkpUserShapePhantomTypeIdentifier_View // src: XBOX_RETAIL_PDB 0x82a56ec0 (confidence: medium) (old: FUN_00d663f0_Class)
 {
     void* m_unknown0;
     void* m_unknown1;
@@ -131,7 +132,7 @@ struct FUN_00d663f0_Class
 // @fnv 0x00d663f0
 // pdb: hkpUserShapePhantomTypeIdentifier::registerShapePhantomType | hkpPhantomDisplayViewer.obj | retail, object-file run extension, low
 // pdb params: t
-void __thiscall FUN_00d663f0_Class::AppendInt(int value)
+void __thiscall hkpUserShapePhantomTypeIdentifier_View::AppendInt(int value)
 {
     hkArray<int>& array = m_ppData;
     hkMemoryRouter* router = static_cast<hkMemoryRouter*>(_D1A0E0GetMemoryRouter());
@@ -176,25 +177,25 @@ void* hkpPhantomDisplayViewer::Destroy(int flags)
 }
 }  // namespace fnv_00d66b60
 
-struct FnvCpu_FUN_00d66370_CpuTarget
+struct hkpPhantomDisplayViewer_View5 // src: XBOX_RETAIL_PDB 0x82a56c80 (old: FnvCpu_FUN_00d66370_CpuTarget)
 {
     void removeWorld();
 };
-struct FnvCpu_FUN_00d66370_CpuOwner
+struct hkpPhantomDisplayViewer_View4 // src: XBOX_RETAIL_PDB 0x82a56e18 (old: FnvCpu_FUN_00d66370_CpuOwner)
 {
-    void ProcessState_00d66370();
+    void worldRemovedCallback();
 };
 // @fnv 0x00d66370
-// src: GUESS 0x00d66370 (confidence: low)
-void FnvCpu_FUN_00d66370_CpuOwner::ProcessState_00d66370()
+// src: XBOX_RETAIL_PDB 0x82a56e18
+void hkpPhantomDisplayViewer_View4::worldRemovedCallback()
 {
-    reinterpret_cast<FnvCpu_FUN_00d66370_CpuTarget*>(reinterpret_cast<char*>(this) + (-32))->removeWorld();
+    reinterpret_cast<hkpPhantomDisplayViewer_View5*>(reinterpret_cast<char*>(this) + (-32))->removeWorld();
 }
 
-// add ecx,-0x20; jmp AttachToIsland : override in Derived forwards to the primary base's virtual.
+// add ecx,-0x20; jmp hkpPhantomDisplayViewer_addWorld : override in Derived forwards to the primary base's virtual.
 struct PrimaryBase
 {
-    virtual void AttachToIsland();
+    virtual void hkpPhantomDisplayViewer_addWorld();
     int unk04;
     int unk08;
     int unk0C;
@@ -206,36 +207,36 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AttachToIsland_Thunk();
+    virtual void hkpPhantomDisplayViewer_worldAddedCallback();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
-    virtual void AttachToIsland_Thunk();
+    virtual void hkpPhantomDisplayViewer_worldAddedCallback();
 };
 
 Derived::Derived()
 {}
 
-// Calls the base constructor AttachToIsland on this object.
+// Calls the base constructor hkpPhantomDisplayViewer_addWorld on this object.
 // @fnv 0x00d66380
-// src: GUESS 0x00d66380 (confidence: medium)
-void Derived::AttachToIsland_Thunk()
+// src: XBOX_RETAIL_PDB 0x82a56e20
+void Derived::hkpPhantomDisplayViewer_worldAddedCallback()
 {
-    this->PrimaryBase::AttachToIsland();
+    this->PrimaryBase::hkpPhantomDisplayViewer_addWorld();
 }
 
-extern int DAT_01268ff0;
+extern int hkpPhantomDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff660 (old: DAT_01268ff0)
 
 // @fnv 0x00d66b10
-// src: GUESS 0x00d66b10 (confidence: low)
-int __cdecl Hkpphantomdisplayviewer_GetDAT01268ff0()
+// src: XBOX_RETAIL_PDB 0x82a578d8
+int __cdecl hkpPhantomDisplayViewer_getProcessTag()
 {
-    return DAT_01268ff0;
+    return hkpPhantomDisplayViewer_m_tag;
 }
 
-struct FUN_00d66330_StandIn
+struct hkpPhantomDisplayViewer_View2 // src: XBOX_RETAIL_PDB 0x82a56db0 (old: FUN_00d66330_StandIn)
 {
     void* m_ppVirtualMethodTable;
     void* unk04;
@@ -245,19 +246,19 @@ struct FUN_00d66330_StandIn
     void* unk14;
     void* unk18;
     hkpPhysicsContext* m_pShapeCollection;
-    void ProcessEntries_00d66330();
+    void init();
 };
 // @fnv 0x00d66330
-// src: GUESS 0x00d66330 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a56db0
 // pdb: hkpPhantomDisplayViewer::init | hkpPhantomDisplayViewer.obj | retail, vtable slot, high
-void FUN_00d66330_StandIn::ProcessEntries_00d66330()
+void hkpPhantomDisplayViewer_View2::init()
 {
     if (m_pShapeCollection)
     {
         for (int i = 0; i < m_pShapeCollection->m_numWorlds; ++i)
         {
-            reinterpret_cast<FUN_00d662c0_stub*>(reinterpret_cast<char*>(this) - 8)
-                ->AttachToIsland(m_pShapeCollection->m_ppWorlds[i]);
+            reinterpret_cast<hkpPhantomDisplayViewer_View*>(reinterpret_cast<char*>(this) - 8)
+                ->hkpPhantomDisplayViewer_addWorld(m_pShapeCollection->m_ppWorlds[i]);
         }
     }
 }
@@ -278,7 +279,7 @@ struct Callback
     virtual void notify(void* field, int global, void* value);
 };
 
-extern int DAT_01268ff0;
+extern int hkpPhantomDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff660 (old: DAT_01268ff0)
 
 struct OwnerBase
 {
@@ -323,7 +324,7 @@ void ViewerList::RemoveViewer(Viewer* pViewer)
                         entries[index] = entries[newCount];
 
                     ViewerOwner* owner = static_cast<ViewerOwner*>(this);
-                    owner->callback->notify(&pViewer->callbackState, DAT_01268ff0, pViewer->callbackState);
+                    owner->callback->notify(&pViewer->callbackState, hkpPhantomDisplayViewer_m_tag, pViewer->callbackState);
                     return;
                 }
                 return;
@@ -337,11 +338,11 @@ void ViewerList::RemoveViewer(Viewer* pViewer)
 }
 
 void* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00d66770_CpuBlock
+struct hkpPhantomDisplayViewer_View6 // src: XBOX_RETAIL_PDB 0x82a56f40 (old: FnvCpu_FUN_00d66770_CpuBlock)
 {
     unsigned int unk00;
     unsigned short size;
-    FnvCpu_FUN_00d66770_CpuBlock* FUN_00d66430(unsigned int value);
+    hkpPhantomDisplayViewer_View6* hkpPhantomDisplayViewer_Constructor(unsigned int value);
 };
 // @fnv 0x00d66770
 // src: XBOX_PDB 0x00d66770
@@ -350,10 +351,10 @@ struct FnvCpu_FUN_00d66770_CpuBlock
 void* __cdecl hkpPhantomDisplayViewer_create(unsigned int contexts)
 {
     hkMemoryRouter* pCpuHolder = static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance());
-    FnvCpu_FUN_00d66770_CpuBlock* pCpuBlock =
-        static_cast<FnvCpu_FUN_00d66770_CpuBlock*>(reinterpret_cast<hkMemoryAllocator*>(pCpuHolder->m_heap)->blockAlloc(60));
+    hkpPhantomDisplayViewer_View6* pCpuBlock =
+        static_cast<hkpPhantomDisplayViewer_View6*>(reinterpret_cast<hkMemoryAllocator*>(pCpuHolder->m_heap)->blockAlloc(60));
     pCpuBlock->size = 60;
-    pCpuBlock = pCpuBlock->FUN_00d66430(contexts);
+    pCpuBlock = pCpuBlock->hkpPhantomDisplayViewer_Constructor(contexts);
     if (pCpuBlock)
         return reinterpret_cast<char*>(pCpuBlock) + 8;
     return 0;
@@ -361,7 +362,7 @@ void* __cdecl hkpPhantomDisplayViewer_create(unsigned int contexts)
 
 namespace fnv_00e015d0 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-extern char DAT_0102e388;
+extern char hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 struct HavokArrayOwner : hkReferencedObject
 {
     hkArray<unsigned int> m_items;
@@ -381,7 +382,7 @@ HavokArrayOwner* HavokArrayOwner::DestroyHavokArrayOwner(unsigned int deletionFl
     }
     m_items.m_data = 0;
     m_items.m_iCapacityState = 0x80000000;
-    *reinterpret_cast<void**>(this) = &DAT_0102e388;
+    *reinterpret_cast<void**>(this) = &hkBaseObject_vftable;
     if (deletionFlags & 1)
     {
         hkMemoryRouter* router2 = hkMemoryRouter_getInstance();
@@ -391,19 +392,20 @@ HavokArrayOwner* HavokArrayOwner::DestroyHavokArrayOwner(unsigned int deletionFl
 }
 }  // namespace fnv_00e015d0
 
-class FUN_00d66430 : public hkpWorldViewerBase,
+class hkpPhantomDisplayViewer_View3 : public hkpWorldViewerBase, // src: XBOX_RETAIL_PDB 0x82a56f40 (old: FUN_00d66430)
                      protected hkpPhantomListener,
                      protected hkpWorldPostSimulationListener
 {
   public:
-    FUN_00d66430(const void* contexts);
+    hkpPhantomDisplayViewer_View3(const void* contexts);
     hkArray<void*> m_kContexts;
 };
 // Constructor that passes contexts to the shared viewer base; its own body is empty.
 // @fnv 0x00d66430
+// src: XBOX_RETAIL_PDB 0x82a56f40
 // pdb: hkpPhantomDisplayViewer::hkpPhantomDisplayViewer | hkpPhantomDisplayViewer.obj | retail, object-file run extension, low
 // pdb params: contexts
-FUN_00d66430::FUN_00d66430(const void* contexts) : hkpWorldViewerBase(contexts)
+hkpPhantomDisplayViewer_View3::hkpPhantomDisplayViewer_View3(const void* contexts) : hkpWorldViewerBase(contexts)
 {}
 
 namespace phantomViewerMemory {
@@ -674,11 +676,11 @@ struct DisplayGeometry : hkReferencedObject
     Transform transform;
     int type;
 };
-struct FUN_00de1210 : DisplayGeometry
+struct hkDisplayAABB_View : DisplayGeometry // src: EXE 0x010d80d0 (old: FUN_00de1210)
 {
     Aabb bounds;
-    FUN_00de1210();
-    virtual ~FUN_00de1210();
+    hkDisplayAABB_View();
+    virtual ~hkDisplayAABB_View();
     void hkDisplayAABB_setExtents(const hkVector4&, const hkVector4&);
 };
 struct Collidable
@@ -723,8 +725,8 @@ struct ProcessBase
     int unk10, unk14, unk18, unk1c;
 };
 
-extern int DAT_01268ff0;
-struct S00d667b0_Viewer : ProcessBase, hkpWorldPostSimulationListener
+extern int hkpPhantomDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff660 (old: DAT_01268ff0)
+struct hkpPhantomDisplayViewer_View7 : ProcessBase, hkpWorldPostSimulationListener // src: XBOX_RETAIL_PDB 0x82a57488 (old: S00d667b0_Viewer)
 {
     Phantom** tracked;
     int trackedCount;
@@ -735,24 +737,24 @@ struct S00d667b0_Viewer : ProcessBase, hkpWorldPostSimulationListener
         for (int i = 0; i < trackedCount; ++i)
         {
             Phantom* phantom = tracked[i];
-            displayHandler->m_bUpdateGeometry(phantom->collidable.motion, &phantom->collidable, DAT_01268ff0);
+            displayHandler->m_bUpdateGeometry(phantom->collidable.motion, &phantom->collidable, hkpPhantomDisplayViewer_m_tag);
         }
     }
 };
-extern int DAT_01268ff0;
-extern int DAT_01268ff4;
+extern int hkpPhantomDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff660 (old: DAT_01268ff0)
+extern int HK_DEFAULT_PHANTOM_COLOR; // src: XBOX_RETAIL_PDB 0x830ff664 (old: DAT_01268ff4)
 // Builds display geometry boxes from the phantom world's AABBs, submits them to the display handler, and updates tracked phantoms.
 // @fnv 0x00d667b0
 // pdb: hkpPhantomDisplayViewer::postSimulationCallback | hkpPhantomDisplayViewer.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: displayGeometries, phantomAabbGeometries, aabb
-void S00d667b0_Viewer::postSimulationCallback(hkpWorld* pkWorld)
+void hkpPhantomDisplayViewer_View7::postSimulationCallback(hkpWorld* pkWorld)
 {
     hkpWorld* world = pkWorld;
     Monitor(str_010d1c38);
     {
         const hkArray<hkpPhantom*>& phantoms = world->m_phantoms;
-        LocalArray<FUN_00de1210> boxes(phantoms.m_iElementCount);
+        LocalArray<hkDisplayAABB_View> boxes(phantoms.m_iElementCount);
         boxes.SetSizeAndGrow(phantoms.m_iElementCount);
         LocalArray<DisplayGeometry*> geometries(phantoms.m_iElementCount);
         geometries.SetSizeAndGrow(phantoms.m_iElementCount);
@@ -764,7 +766,7 @@ void S00d667b0_Viewer::postSimulationCallback(hkpWorld* pkWorld)
             geometries.data[i] = boxes.data + i;
         }
         DisplayHandler* handler = displayHandler;
-        handler->DisplayGeometryList(geometries, DAT_01268ff4, 0, DAT_01268ff0);
+        handler->DisplayGeometryList(geometries, HK_DEFAULT_PHANTOM_COLOR, 0, hkpPhantomDisplayViewer_m_tag);
         geometries.releaseAndReset();
         boxes.releaseLocal();
     }
@@ -906,8 +908,8 @@ ThunkH_Derived::ThunkH_Derived()
 {}
 
 namespace fnv_00d66530 {
-extern int DAT_01268ff0;
-extern int DAT_01268ff4;
+extern int hkpPhantomDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff660 (old: DAT_01268ff0)
+extern int HK_DEFAULT_PHANTOM_COLOR; // src: XBOX_RETAIL_PDB 0x830ff664 (old: DAT_01268ff4)
 extern const char str_010d196c[];
 extern const char str_010d1be8[];
 
@@ -965,7 +967,7 @@ struct Vw66530Global
     int unk04;
     hkArray<int> m_types;
 };
-extern Vw66530Global* DAT_01268fec;
+extern Vw66530Global* hkSingleton_s_instance_6; // src: XBOX_RETAIL_PDB 0x830ff65c (old: DAT_01268fec)
 
 struct Vw66530Logger
 {
@@ -974,14 +976,14 @@ struct Vw66530Logger
     virtual void v08();
     virtual void log(int a, int b, const char* msg, const char* file, int line);
 };
-extern Vw66530Logger* DAT_01268360;
+extern Vw66530Logger* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
-struct Vw66530Str
+struct hkErrStream_View20 // src: XBOX_RETAIL_PDB 0x82984d30 (old: Vw66530Str)
 {
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00cb1600(char* buf, int bufSize);
+    void hkErrStream_Constructor(char* buf, int bufSize);
     void ProcessAndReturnValue_00cc01c0(const char* s);
     void FUN_00cc00e0();
 };
@@ -992,7 +994,7 @@ struct Vw66530Obj
     int unk04;
     void hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment();
 };
-struct Vw66530Col
+struct hkpShapeDisplayBuilder_View // src: XBOX_RETAIL_PDB 0x82ae5878 (old: Vw66530Col)
 {
     int unk00;
     int unk04;
@@ -1011,7 +1013,7 @@ struct Vw66530Disp
     virtual void update(int b, Vw66530Info* info, int tag);
 };
 
-struct Vw66530Self
+struct hkpPhantomDisplayViewer_View8 // src: XBOX_RETAIL_PDB 0x82a570e0 (old: Vw66530Self)
 {
     int unk00;
     int unk04;
@@ -1025,7 +1027,7 @@ struct Vw66530Outer
     int unk04;
     int unk08;
     int unk0C;
-    Vw66530Self self;
+    hkpPhantomDisplayViewer_View8 self;
 };
 
 // For an allowed type and nonzero root, collects entries, drops and logs some, stores arg, then calls the dispatcher's add and update.
@@ -1034,19 +1036,19 @@ struct Vw66530Outer
 // pdb: hkpPhantomDisplayViewer::phantomAddedCallback | hkpPhantomDisplayViewer.obj | retail, string-set bridge, high
 // pdb params: phantom
 // pdb locals: displayGeometries, shapeBuilder, env, reportBuf, ostr
-void Vw66530Self::hkpPhantomDisplayViewer_phantomAddedCallback(Vw66530Arg* phantom)
+void hkpPhantomDisplayViewer_View8::hkpPhantomDisplayViewer_phantomAddedCallback(Vw66530Arg* phantom)
 {
     int root = phantom->m_info.unk00;
     Vw66530Info* info = &phantom->m_info;
     int type = phantom->getType();
     hkArrayBase<Vw66530Entry*> entries;
-    Vw66530Str str;
-    Vw66530Col col;
+    hkErrStream_View20 str;
+    hkpShapeDisplayBuilder_View col;
     Vw66530Obj o;
     int buf[0x80];
     bool bValid = true;
     if (type != 1 && type != 2)
-        bValid = DAT_01268fec->m_types.indexOf(type) != -1;
+        bValid = hkSingleton_s_instance_6->m_types.indexOf(type) != -1;
     if (!bValid || root == 0)
         goto done;
     o.hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment();
@@ -1057,17 +1059,17 @@ void Vw66530Self::hkpPhantomDisplayViewer_phantomAddedCallback(Vw66530Arg* phant
         Vw66530Entry* pEntry = entries.m_data[i];
         if (pEntry->unk50 == 6 && pEntry->unk08 == 0)
         {
-            str.FUN_00cb1600((char*)buf, 0x200);
+            str.hkErrStream_Constructor((char*)buf, 0x200);
             str.ProcessAndReturnValue_00cc01c0(str_010d196c);
-            DAT_01268360->log(0, -1, (char*)buf, str_010d1be8, 0x91);
+            hkSingleton_s_instance_2->log(0, -1, (char*)buf, str_010d1be8, 0x91);
             str.FUN_00cc00e0();
             entries.removeAt(i);
         }
     }
     m_args.pushBack(phantom);
     Vw66530Outer* outer = reinterpret_cast<Vw66530Outer*>((char*)this - 0x10);
-    outer->m_disp->add(&entries, info->unk08, info, DAT_01268ff0, root);
-    outer->m_disp->update(DAT_01268ff4, info, DAT_01268ff0);
+    outer->m_disp->add(&entries, info->unk08, info, hkpPhantomDisplayViewer_m_tag, root);
+    outer->m_disp->update(HK_DEFAULT_PHANTOM_COLOR, info, hkpPhantomDisplayViewer_m_tag);
     for (int k = 0; k < entries.m_iElementCount; k++)
         delete entries.m_data[k];
 done:

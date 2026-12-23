@@ -45,29 +45,29 @@ BSFileEntry* __cdecl TextureFileEntrySetter::FindEntryForTexture(const NiTexture
 // pdb locals: pitem
 void __cdecl TextureFileEntrySetter::SetTexture(NiTexture* apTex, const BSFileEntry* apEntry)
 {
-    if (DAT_011f4468)
+    if (BSTexturePalette_pEntryMap)
     {
         g_spinLock.Lock(0);
         unsigned int priority = GetTextureSizeLevel(apTex);
-        BSTexMapItem* item = BSTexturePalette_pTexMapA[priority].FindOrInsertTexture(apTex);
+        BSTexMapItem* item = BSTexturePalette_pTexMapA[priority].BSTexMap_SetAt(apTex);
         item->sPriority = (unsigned short)priority;
         if (!item->pFileEntry)
         {
             if (!apEntry)
                 apEntry = FindEntryForTexture(apTex);
             if (apEntry)
-                DAT_011f4468->SetAt(apEntry, item);
+                BSTexturePalette_pEntryMap->SetAt(apEntry, item);
         }
         if (--g_spinLock.m_uiRecursionCount == 0)
             g_spinLock.m_uiOwningThreadID = 0;
     }
 }
 
-struct FUN_00a61670_stub
+struct BSEntryMap_View3 // src: XBOX_RETAIL_PDB 0x82becd80 (old: FUN_00a61670_stub)
 {
     void BSEntryMap_Remove(void* apEntry);
 };
-struct FUN_00a61890_stub
+struct BSTexMap_View3 // src: XBOX_RETAIL_PDB 0x82bed020 (old: FUN_00a61890_stub)
 {
     void BSTexMap_Remove(void* apValue);
 };
@@ -81,15 +81,15 @@ extern int DAT_011f4484;
 bool BSTexturePalette_RemoveTexture(const void* apTexture)
 {
     bool bres = false;
-    if (DAT_011f4468)
+    if (BSTexturePalette_pEntryMap)
     {
         g_spinLock.Lock(0);
         BSTexMapItem* pitem = (BSTexMapItem*)BSTexturePalette_GetItemFor(apTexture);
         if (pitem)
         {
             if (pitem->pFileEntry)
-                ((FUN_00a61670_stub*)DAT_011f4468)->BSEntryMap_Remove(pitem->pFileEntry);
-            ((FUN_00a61890_stub*)((char*)BSTexturePalette_pTexMapA + pitem->sPriority * 0xb28))->BSTexMap_Remove(pitem);
+                ((BSEntryMap_View3*)BSTexturePalette_pEntryMap)->BSEntryMap_Remove(pitem->pFileEntry);
+            ((BSTexMap_View3*)((char*)BSTexturePalette_pTexMapA + pitem->sPriority * 0xb28))->BSTexMap_Remove(pitem);
             bres = true;
         }
         if (--DAT_011f4484 == 0)
@@ -100,7 +100,7 @@ bool BSTexturePalette_RemoveTexture(const void* apTexture)
 
 extern MemoryManager g_memoryManager;
 
-unsigned int __cdecl GetPathHash(const char*, bool);
+unsigned int __cdecl FindTexturePathOffset(const char*, bool);
 unsigned int __cdecl BSTexturePalette_GetContainerNumber(const char*);
 bool __cdecl BSTexturePalette_ArePathsEqual(const char*, const char*);
 
@@ -109,20 +109,21 @@ inline void* BSTexMapItem::operator new(size_t size)
     return g_memoryManager.Allocate(size);
 }
 
-struct FUN_00a617c0_shell : public TextureFileEntrySetter
+struct BSTexMap_View2 : public TextureFileEntrySetter // src: XBOX_RETAIL_PDB 0x82becef8 (old: FUN_00a617c0_shell)
 {
-    BSTexMapItem* FindOrInsertTexture(NiTexture* apTex);
+    BSTexMapItem* BSTexMap_SetAt(NiTexture* apTex);
 };
 
 // Looks up a texture by its path in a hash bucket, returning the matching item or inserting a new one and incrementing the count.
 // @fnv 0x00a617c0
+// src: XBOX_RETAIL_PDB 0x82becef8
 // pdb: BSTexMap::SetAt | BSTexturePalette.obj | retail, object-file run extension, low
 // pdb params: apValue
 // pdb locals: ioffset, pitem, iindex, pname
-BSTexMapItem* FUN_00a617c0_shell::FindOrInsertTexture(NiTexture* apTex)
+BSTexMapItem* BSTexMap_View2::BSTexMap_SetAt(NiTexture* apTex)
 {
     const char* path = apTex->GetPath().m_kHandle;
-    unsigned int offset = GetPathHash(path, true);
+    unsigned int offset = FindTexturePathOffset(path, true);
     path += offset;
     unsigned int hash = BSTexturePalette_GetContainerNumber(path);
 
@@ -141,7 +142,7 @@ BSTexMapItem* FUN_00a617c0_shell::FindOrInsertTexture(NiTexture* apTex)
     return reinterpret_cast<BSTexMapItem*>(pitem);
 }
 
-struct S_00a61b90_Map : TextureCacheMap
+struct BSTexMap_View6 : TextureCacheMap // src: XBOX_RETAIL_PDB 0x82bed0d0 (old: S_00a61b90_Map)
 {
     bool BSTexMap_GetAt(unsigned int aiIndex, const char* apName, NiTexture** arValue);
 };
@@ -153,10 +154,10 @@ struct S_00a61b90_Map : TextureCacheMap
 bool __cdecl FindTextureByPath(const char* path, NiTexture** ppTex)
 {
     bool found = false;
-    if (DAT_011f4468 != 0)
+    if (BSTexturePalette_pEntryMap != 0)
     {
         g_spinLock.Lock(0);
-        unsigned int offset = GetPathHash(path, true);
+        unsigned int offset = FindTexturePathOffset(path, true);
         const char* name = path + offset;
         unsigned int hash = BSTexturePalette_GetContainerNumber(path + offset);
         NiTexture* pOldTexture = *ppTex;
@@ -171,7 +172,7 @@ bool __cdecl FindTextureByPath(const char* path, NiTexture** ppTex)
         {
             if (iSlot-- == 0)
                 break;
-            found = static_cast<S_00a61b90_Map*>(BSTexturePalette_pTexMapA + iSlot)->BSTexMap_GetAt(hash, name, ppTex);
+            found = static_cast<BSTexMap_View6*>(BSTexturePalette_pTexMapA + iSlot)->BSTexMap_GetAt(hash, name, ppTex);
         } while (!found);
         if (--g_spinLock.m_uiRecursionCount == 0)
             g_spinLock.m_uiOwningThreadID = 0;
@@ -219,7 +220,7 @@ struct TexMap
     }
     void BSTexMap_Remove(BSTexMapItem* apValue);
 };
-extern unsigned char DAT_011f4461;
+extern unsigned char BSTexturePalette_bPartiallyPurgedS; // src: XBOX_RETAIL_PDB 0x83105bc5 (confidence: medium) (old: DAT_011f4461)
 extern int DAT_011a95fc;
 bool __cdecl BSTexturePalette_GetFirstPos(TexMapIter& arIterator);
 // src: XBOX_RETAIL_PDB 0x00a619b0
@@ -302,11 +303,11 @@ bool __cdecl BSTexturePalette_GetFirstPos(TexMapIter& arIterator)
 // pdb locals: icurrentCount, iterator, bnext, sptex, pcurItem, icurPri
 void __cdecl BSTexturePalette_PurgeUnusedTextures()
 {
-    if (DAT_011f4468)
+    if (BSTexturePalette_pEntryMap)
     {
         g_spinLock.Lock(0);
         int removed = 0;
-        DAT_011f4461 = 0;
+        BSTexturePalette_bPartiallyPurgedS = 0;
         TexMapIter it;
         if (BSTexturePalette_GetFirstPos(it))
         {
@@ -322,7 +323,7 @@ void __cdecl BSTexturePalette_PurgeUnusedTextures()
                 if (last && last->m_uiRefCount == 2)
                 {
                     if (olditem->pFileEntry)
-                        ((TexEntryMap*)DAT_011f4468)->BSEntryMap_Remove(olditem->pFileEntry);
+                        ((TexEntryMap*)BSTexturePalette_pEntryMap)->BSEntryMap_Remove(olditem->pFileEntry);
                     ((TexMap*)BSTexturePalette_pTexMapA)[oldmap].BSTexMap_Remove(olditem);
                     ++removed;
                 }

@@ -146,10 +146,11 @@ struct __declspec(align(16)) LocalSource
 
 // Copies the source, wraps flagged slots in new nodes, runs the flags init and FUN_00d41930, restores old objects, and returns result.val.
 // @fnv 0x00d40be0
+// src: XBOX_RETAIL_PDB 0x82a28c68
 // pdb: separatingDistanceUsingCapsuleRepresentations | hkpPredGskCylinderAgent3.obj | retail, object-file run extension, low
 // pdb params: input, entry, agentData
 // pdb locals: inputLocal, originalCdBodiesLocal, cdBodiesLocal, emptyCache, temporaryCdBodiesLocal, isReplacedWithCapsuleLocal, checkForCapsuleSeparatingDistance
-float __cdecl ComputeExtendedResult(LocalSource* source, void* apArg, FNVFlags* apFlags)
+float __cdecl separatingDistanceUsingCapsuleRepresentations(LocalSource* source, void* apArg, FNVFlags* apFlags)
 {
     LocalSource local_source;
     local_source.CopyBase(source);
@@ -280,9 +281,9 @@ void D40AF0Caller(D40AF0State* s, D40AF0Mask* m)
     convertCylinderCacheToCapsuleCache(s, m);
 }
 
-void __fastcall FUN_00c905b0(void* selfVal);
+void __fastcall hkReferencedObject_removeReference(void* selfVal);
 
-// For k in 0..1, if vals[k] is non-null, calls FUN_00c905b0 on **slots[k] and then stores vals[k] into *slots[k].
+// For k in 0..1, if vals[k] is non-null, calls hkReferencedObject_removeReference on **slots[k] and then stores vals[k] into *slots[k].
 // @fnv 0x00d409d0
 // src: HAVOK_LIB 0x00d409d0
 // pdb: restoreOriginalShapesInCdBodies | hkpPredGskCylinderAgent3.obj | retail, upstream name already matches, high
@@ -294,7 +295,7 @@ static void restoreOriginalShapesInCdBodies(void** cdBodies, void** originalCdBo
         if (cdBodies[k] != 0)
         {
             void* obj = originalCdBodies[k];
-            FUN_00c905b0(*(void**)*(void**)obj);
+            hkReferencedObject_removeReference(*(void**)*(void**)obj);
             *(void**)originalCdBodies[k] = cdBodies[k];
         }
     }
@@ -326,7 +327,7 @@ struct D40A10Holder
     }
 };
 
-struct D40A10Shape
+struct hkpCylinderShape_View4 // src: XBOX_RETAIL_PDB 0x82a453c0 (old: D40A10Shape)
 {
     int unk00;
     int unk04;
@@ -344,22 +345,22 @@ struct D40A10Shape
     float unk34;
     float unk38;
     float unk3c;
-    float FUN_00d571a0();
+    float hkpCylinderShape_getCylinderRadius();
 };
 
-struct D40A10Node
+struct hkpCapsuleShape_View2 // src: XBOX_DEBUG_PDB 0x834abfb0 (old: D40A10Node)
 {
     int unk00;
     short unk04;
     short unk06;
     int unk08;
     int unk0c;
-    D40A10Node* FUN_00d22590(float* vertexA, float* vertexB, float val);
+    hkpCapsuleShape_View2* hkpCapsuleShape_Constructor(float* vertexA, float* vertexB, float val);
 };
 
 struct D40A10Entry
 {
-    D40A10Node* m_node;
+    hkpCapsuleShape_View2* m_node;
     int m_uiEdgeIndex;
     int m_data;
     FNVTypeRecord* m_record;
@@ -371,7 +372,7 @@ struct D40A10Entry
     }
 };
 
-// For i in 0..1: if a[i] is set, builds a node via FUN_00d22590 into out[i], saves the object's old record in b[i] and replaces it with out[i]; else b[i] = 0.
+// For i in 0..1: if a[i] is set, builds a node via hkpCapsuleShape_Constructor into out[i], saves the object's old record in b[i] and replaces it with out[i]; else b[i] = 0.
 // @fnv 0x00d40a10
 // src: HAVOK_LIB 0x00d40a10
 // pdb: replaceCylindersWithCapsulesInCdBodies | hkpPredGskCylinderAgent3.obj | retail, upstream name already matches, high
@@ -385,12 +386,12 @@ static void replaceCylindersWithCapsulesInCdBodies(int* cdBodies, FNVTypeRecord*
     {
         if (cdBodies[i] != 0)
         {
-            D40A10Shape* shape = (D40A10Shape*)list[i]->record->unknown0;
-            D40A10Node* node = (D40A10Node*)((D40A10Holder*)hkMemoryRouter_getInstance())->heap().allocate(0x40);
+            hkpCylinderShape_View4* shape = (hkpCylinderShape_View4*)list[i]->record->unknown0;
+            hkpCapsuleShape_View2* node = (hkpCapsuleShape_View2*)((D40A10Holder*)hkMemoryRouter_getInstance())->heap().allocate(0x40);
             node->unk04 = 0x40;
             float t = shape->unk10;
-            float val = t + shape->FUN_00d571a0() + DAT_010cf218;
-            D40A10Node* pResult = node->FUN_00d22590(&shape->unk20, &shape->unk30, val);
+            float val = t + shape->hkpCylinderShape_getCylinderRadius() + DAT_010cf218;
+            hkpCapsuleShape_View2* pResult = node->hkpCapsuleShape_Constructor(&shape->unk20, &shape->unk30, val);
             new (dst) D40A10Entry(list[i]->record, list[i]->record->unknown8);
             dst->m_node = pResult;
             dst->m_uiEdgeIndex = -1;

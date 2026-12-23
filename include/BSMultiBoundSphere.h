@@ -22,12 +22,12 @@ public:
     virtual float GetRadius() const;
     virtual void SetGridPosition(const NiPoint3& center);
 
-    BSMultiBoundSphere* CreateClone_00c4fb30(CloningProcess& kCloning);
-    void CopyMembers_00c4fbc0(BSMultiBoundSphere* pkDest, CloningProcess& kCloning);
+    BSMultiBoundSphere* BSMultiBoundSphere_CreateClone(CloningProcess& kCloning);
+    void BSMultiBoundSphere_CopyMembers(BSMultiBoundSphere* pkDest, CloningProcess& kCloning);
 
     void DestroyBase();
     static void _delete(void* p, unsigned int size);
-    void* FUN_004a7bf0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
     void DestroyBase_Thunk();
     void CombatLocation_SetRadius(float radius);
     int CheckBound(BSMultiBound* bound);

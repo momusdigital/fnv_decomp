@@ -17,7 +17,7 @@ public:
     void UpdateAtmosphere(Sky* apSky, float afSecondsPassed);
     void FUN_008d0600(Sky* pWeatherSky, float fSeconds);
 
-    void FUN_00633190();
+    void Atmosphere_Destructor();
     void LoadGeometry(void*);
 
     NiPointer<NiNode> spAtmosphere; // src: XBOX_RETAIL_PDB +0x8 (old: m_spAtmosphere)

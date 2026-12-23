@@ -66,14 +66,14 @@ public:
     CombatPlanner();
     virtual ~CombatPlanner();
     virtual bool ExpandNode(CPNode* apNode, CPOutArray* apRetNodes);
-    virtual bool IsGoalNode_00995800(const AStarNode<CombatPlanNode *, CombatPlanLink *>* p);
+    virtual bool IsGoalNode(const AStarNode<CombatPlanNode *, CombatPlanLink *>* p);
 
     Owner* BuildPlan(void*, int);
     Owner* CreatePlan_0(void*, int);
     Owner* CreatePlan_0(void*, bool);
-    void* FUN_0097e460(unsigned int flags);
-    void FUN_0097e3e0();
-    void CleanUp_00995830();
+    void* ScalarDeletingDestructor(unsigned int flags);
+    void CombatPlanner_Destructor();
+    void CombatPlanner_CleanUp();
     int CombatPlanner_GetNodeKey(CombatPlanNode** ppkState);
     template <class State>
     int CombatPlanner_GetNodeKey(State** ppkState);

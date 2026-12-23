@@ -3,13 +3,13 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysemitterplanaranglectlr.cpp
 
-extern void* g_01202738;
+extern void* NiPSysEmitterPlanarAngleCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091e30 (old: g_01202738)
 
 // @fnv 0x00c2b550
 // src: COMMUNITY 0x00c2b550
 void* __cdecl NiPSysEmitterPlanarAngleCtlr_GetRTTI()
 {
-    return &g_01202738;
+    return &NiPSysEmitterPlanarAngleCtlr_ms_RTTI;
 }
 
 // pdb: class NiPSysEmitterPlanarAngleCtlr, size 0x40, bases: NiPSysModifierFloatCtlr, 0 members
@@ -28,8 +28,8 @@ void NiPSysEmitterPlanarAngleCtlr::UpdateFields_00c2b560(float& fValue)
 }
 
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
-// Grows pkStrings if full, then appends the string returned by _FUN_00a7d330(g_01202738) at index m_usSize.
+char* __cdecl NiGetViewerString_2(const char*);
+// Grows pkStrings if full, then appends the string returned by NiGetViewerString_2(NiPSysEmitterPlanarAngleCtlr_ms_RTTI) at index m_usSize.
 // @fnv 0x00c2b5d0
 // src: XBOX_PDB 0x00c2b5d0
 // pdb: NiPSysEmitterPlanarAngleCtlr::GetViewerStrings | NiPSysEmitterPlanarAngleCtlr.obj | retail, upstream name already matches, high
@@ -37,7 +37,7 @@ char* __cdecl _FUN_00a7d330(const char*);
 void __stdcall NiPSysEmitterPlanarAngleCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* pcString = _FUN_00a7d330((const char*)g_01202738);
+    char* pcString = NiGetViewerString_2((const char*)NiPSysEmitterPlanarAngleCtlr_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
@@ -58,7 +58,7 @@ inline void* operator new(unsigned int, void* object) throw()
     return object;
 }
 
-extern char g_010bf854;
+extern char NiPSysEmitterPlanarAngleCtlr_vftable; // src: EXE 0x010bf854 (old: g_010bf854)
 // The shared float-controller header does not yet declare its member-copy entry point.
 void __cdecl FUN_00c32de0();
 
@@ -75,7 +75,7 @@ void* NiPSysEmitterPlanarAngleCtlr::CreateTargetObj(void* arg)
     if (obj)
     {
         ::new (obj) NiPSysModifierFloatCtlr;
-        *(void**)obj = &g_010bf854;
+        *(void**)obj = &NiPSysEmitterPlanarAngleCtlr_vftable;
     }
     else
     {

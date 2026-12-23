@@ -22,7 +22,7 @@ public:
     ExtraPackageStartLocation(unsigned char aEtype);
     ExtraPackageStartLocation(TESWorldSpace* apWorld, TESObjectCELL* apIntCell,
                               const NiPoint3* aPt, float afzrotation);
-    bool Compare_00432770(BSExtraData* apCompare);
+    bool ExtraPackageStartLocation_Compare(BSExtraData* apCompare);
 
     extra_save::SForm* loc;
     float pos[3];

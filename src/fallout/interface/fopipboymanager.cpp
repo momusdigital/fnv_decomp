@@ -60,8 +60,8 @@ class PipboyColorStoreView_006b0570
 unsigned int NiMaterialProperty_GetType();
 unsigned int NiShadeProperty_GetType();
 NiAVObject* NiDynamicCast(const NiRTTI*, NiAVObject*);
-extern NiRTTI DAT_011f4428;
-extern SettingT_GameSettingCollection_ DAT_011db33c, DAT_011db34c;
+extern NiRTTI NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
+extern SettingT_GameSettingCollection_ fTabKnobMinPosition, fTabKnobMaxPosition; // src: XBOX_RETAIL_PDB 0x83025be8 (old: DAT_011db33c)
 extern PlayerCharacter* g_thePlayer;
 union INISettingValue
 {
@@ -69,9 +69,9 @@ union INISettingValue
 };
 class INISettingCollection;
 using ::SettingT;
-extern SettingT<INISettingCollection> DAT_011db2cc;
-extern SettingT_GameSettingCollection_ DAT_011db2dc, DAT_011db328, DAT_011db274;
-extern NiRTTI DAT_011f4acc;
+extern SettingT<INISettingCollection> bUsePipboyMode; // src: XBOX_RETAIL_PDB 0x83025ba0 (old: DAT_011db2cc)
+extern SettingT_GameSettingCollection_ fBlurIntensityPipboy, fBlurRadiusPipboy, fScanlineScalePipboy; // src: XBOX_RETAIL_PDB 0x83025bc4 (old: DAT_011db2dc)
+extern NiRTTI NiGeometry_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106140 (old: DAT_011f4acc)
 // Menu.h declares Interface for menu IDs; keep this unit's PC layout helper separate.
 class PipboyInterface
 {
@@ -96,7 +96,7 @@ typedef char FOPipboyManagerLightOffset[(offsetof(FOPipboyManager, b1stPersonLig
 typedef char InterfacePipboyManagerOffset[(offsetof(PipboyInterface, pPipboyManager) == 0x174) ? 1 : -1];
 typedef char NiUpdateDataSize[(sizeof(NiUpdateData) == 12) ? 1 : -1];
 typedef char NiMatrix3Size[(sizeof(NiMatrix3) == 36) ? 1 : -1];
-extern SettingT_GameSettingCollection_ DAT_011db514;
+extern SettingT_GameSettingCollection_ fScreenLightRadius; // src: XBOX_RETAIL_PDB 0x83025d58 (old: DAT_011db514)
 
 // @fnv 0x007f9070
 // src: XBOX_RETAIL_PDB 0x007f9070
@@ -110,23 +110,23 @@ void FOPipboyManager::InitButtons()
     if (button)
     {
         NiNode* node;
-        node = (NiNode*)NiDynamicCast(&DAT_011f4428,
+        node = (NiNode*)NiDynamicCast(&NiNode_ms_RTTI,
                                       ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01")));
         if (!node)
             node = (NiNode*)NiDynamicCast(
-                &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01:0")));
+                &NiNode_ms_RTTI, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01:0")));
         m_cPipBoyButtonAvailability[0] = node->NiNode_GetAtChecked(0u);
-        node = (NiNode*)NiDynamicCast(&DAT_011f4428,
+        node = (NiNode*)NiDynamicCast(&NiNode_ms_RTTI,
                                       ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton02")));
         if (!node)
             node = (NiNode*)NiDynamicCast(
-                &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton02:0")));
+                &NiNode_ms_RTTI, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton02:0")));
         m_cPipBoyButtonAvailability[1] = node->NiNode_GetAtChecked(0u);
-        node = (NiNode*)NiDynamicCast(&DAT_011f4428,
+        node = (NiNode*)NiDynamicCast(&NiNode_ms_RTTI,
                                       ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton03")));
         if (!node)
             node = (NiNode*)NiDynamicCast(
-                &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton03:0")));
+                &NiNode_ms_RTTI, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton03:0")));
         m_cPipBoyButtonAvailability[2] = node->NiNode_GetAtChecked(0u);
     }
     button = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("StatsGlow"));
@@ -164,8 +164,8 @@ void FOPipboyManager::InitKnobs()
     m_pGaugeObjects[2] = (NiGeometry*)(((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("TabKnob")));
     if (!m_pGaugeObjects[2])
         m_pGaugeObjects[2] = (NiGeometry*)(((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("TabKnob:0")));
-    fTabKnobPositions[0] = DAT_011db33c.Float()->f;
-    fTabKnobPositions[4] = DAT_011db34c.Float()->f;
+    fTabKnobPositions[0] = fTabKnobMinPosition.Float()->f;
+    fTabKnobPositions[4] = fTabKnobMaxPosition.Float()->f;
     float fStep = (fTabKnobPositions[4] - fTabKnobPositions[0]) / 4.0;
     for (unsigned int i = 1; i < 4; ++i)
         fTabKnobPositions[i] = fTabKnobPositions[i - 1] + fStep;
@@ -198,7 +198,7 @@ void FOPipboyManager::InitKnobs()
 void FOPipboyManager::OnMenuOpen()
 {
     NiNode* screenNode;
-    if (DAT_011db2cc.Bool()[0] && !IsUnk28Set() && g_thePlayer && g_thePlayer->GetNode(true))
+    if (bUsePipboyMode.Bool()[0] && !IsUnk28Set() && g_thePlayer && g_thePlayer->GetNode(true))
     {
         {
             struct Screens
@@ -210,10 +210,10 @@ void FOPipboyManager::OnMenuOpen()
             screenObjects.firstPerson = 0;
             screenNode = 0;
             screenNode = (NiNode*)NiDynamicCast(
-                &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen")));
+                &NiNode_ms_RTTI, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen")));
             if (!screenNode)
                 screenNode = (NiNode*)NiDynamicCast(
-                    &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen:0")));
+                    &NiNode_ms_RTTI, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen:0")));
             FORenderedMenu::OnMenuOpen();
             SetTarget_00705fc0(PipboyInterface::InterfaceManager_GetSingleton()->GetRoot());
             if (screenNode)
@@ -224,14 +224,14 @@ void FOPipboyManager::OnMenuOpen()
             else
             {
                 screenObjects.firstPerson = NiDynamicCast(
-                    &DAT_011f4acc, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen:0")));
+                    &NiGeometry_ms_RTTI, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen:0")));
                 if (screenObjects.firstPerson)
                     spPipboyRoot = screenObjects.firstPerson->GetParent();
             }
             NiTexturingProperty_Map_SetTexture(g_thePlayer->GetNode(true));
             if (screenNode)
             {
-                screenObjects.thirdPerson = NiDynamicCast(&DAT_011f4acc, screenNode->NiNode_GetAtChecked(0u));
+                screenObjects.thirdPerson = NiDynamicCast(&NiGeometry_ms_RTTI, screenNode->NiNode_GetAtChecked(0u));
                 sp3rdPersonPipboyRoot = screenNode->GetParent();
                 sp3rdPersonScreen = screenObjects.thirdPerson;
             }
@@ -269,9 +269,9 @@ void FOPipboyManager::OnMenuOpen()
             ((PipboyColorMethods*)this)->SetQuad(kColor);
             ((PipboyColorMethods*)this)->FORenderedMenu_SetTintColor(kColor);
         }
-        SetBlurIntensity(DAT_011db2dc.Float()->f);
-        TESQuest_SetScriptProcessingDelay(DAT_011db328.Float()->f);
-        SetScanlines(true, DAT_011db274.Float()->f);
+        SetBlurIntensity(fBlurIntensityPipboy.Float()->f);
+        TESQuest_SetScriptProcessingDelay(fBlurRadiusPipboy.Float()->f);
+        SetScanlines(true, fScanlineScalePipboy.Float()->f);
         bhkCharacterControllerCinfo_SetAvoidBox(true);
         SetPipBoyObjectVisibility(false, false, true);
         SetPipBoyObjectVisibility(true, false, true);
@@ -292,7 +292,7 @@ void FOPipboyManager::SetPipBoyObjectVisibility(bool ab3rdPerson, bool abShow, b
             pEffect = ((const NiNode*)pRoot)->GetObjectByName(NiFixedString("PipboyLightEffect:0"));
         if (pEffect)
         {
-            pEffect->FUN_00450f90(!abShow);
+            pEffect->NiAVObject_SetAppCulled(!abShow);
             if (abUpdateVariable)
             {
                 if (ab3rdPerson)
@@ -357,11 +357,11 @@ void FOPipboyManager::InitLight()
     {
         light->SetEffectColor(NiPoint3(0.0f, 0.0f, 0.0f));
         ((PipboyLightMethods*)light)->NiLight_SetAmbientColor(NiPoint3(0.0f, 0.0f, 0.0f));
-        light->FUN_0050c630(0.0f);
-        light->FUN_0050c660(0.0f);
-        light->FUN_0050c690(0.0f);
+        light->NiPointLight_SetConstantAttenuation(0.0f);
+        light->NiPointLight_SetLinearAttenuation(0.0f);
+        light->NiPointLight_SetQuadraticAttenuation(0.0f);
         light->NiLight_SetDimmer(1.0f);
-        light->FUN_0050dd50(NiPoint3(DAT_011db514.Float()->f, 0.0f, 0.0f));
+        light->NiLight_SetSpecularColor(NiPoint3(fScreenLightRadius.Float()->f, 0.0f, 0.0f));
         NiColorA color(0.0f, 0.0f, 0.0f, 0.0f);
         SystemColorManager::GetSingleton()->GetColor(4, color);
         ((NiPoint3*)&rgb)->NiPoint3::NiPoint3(color.r, color.g, color.b);
@@ -454,12 +454,13 @@ struct DtorStandIn
 };
 struct DelStandIn
 {
-    void* FUN_007f7cb0(unsigned int flags);
+    void* FOPipboyManager_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x007f7cb0
+// src: XBOX_RETAIL_PDB 0x825b25b8
 // pdb: FOPipboyManager::`scalar deleting destructor' | FOPipboyManager.obj | debug, object-file gap fill, medium
-void* DelStandIn::FUN_007f7cb0(unsigned int flags)
+void* DelStandIn::FOPipboyManager_ScalarDeletingDestructor(unsigned int flags)
 {
     ((DtorStandIn*)this)->FUN_0083dec0();
     if (flags & 1)
@@ -529,19 +530,19 @@ float __cdecl RandomFloat0To1();
 class FORenderedMenuPC : public FORenderedMenu
 {
   public:
-    void FUN_007fb250(float, float);
+    void FORenderedMenu_TriggerVertHold(float, float);
     void FUN_007fb2b0(float, float, float);
 };
 
-extern SettingT_GameSettingCollection_ g_011db3b0;
-extern SettingT_GameSettingCollection_ g_011db3bc;
-extern SettingT_GameSettingCollection_ g_011db3fc;
-extern SettingT_GameSettingCollection_ g_011db414;
-extern SettingT_GameSettingCollection_ g_011db43c;
-extern SettingT_GameSettingCollection_ g_011db480;
-extern SettingT_GameSettingCollection_ g_011db4b4;
-extern SettingT_GameSettingCollection_ g_011db4e0;
-extern SettingT_GameSettingCollection_ g_011db4ec;
+extern SettingT_GameSettingCollection_ fDefaultShudderFrequency; // src: XBOX_RETAIL_PDB 0x83025ce0 (old: g_011db3b0)
+extern SettingT_GameSettingCollection_ fDefaultShudderIntensity; // src: XBOX_RETAIL_PDB 0x83025cd4 (old: g_011db3bc)
+extern SettingT_GameSettingCollection_ fDefaultVertHoldSpeed; // src: XBOX_RETAIL_PDB 0x83025cbc (old: g_011db3fc)
+extern SettingT_GameSettingCollection_ fDefaultShudderDuration; // src: XBOX_RETAIL_PDB 0x83025cc8 (old: g_011db414)
+extern SettingT_GameSettingCollection_ fDefaultBurstIntensity; // src: XBOX_RETAIL_PDB 0x83025c8c (old: g_011db43c)
+extern SettingT_GameSettingCollection_ fDefaultBurstDuration; // src: XBOX_RETAIL_PDB 0x83025c80 (old: g_011db480)
+extern SettingT_GameSettingCollection_ fVertHoldChance; // src: XBOX_RETAIL_PDB 0x83025d10 (old: g_011db4b4)
+extern SettingT_GameSettingCollection_ fShudderChance; // src: XBOX_RETAIL_PDB 0x83025d1c (old: g_011db4e0)
+extern SettingT_GameSettingCollection_ fDefaultVertHoldDuration; // src: XBOX_RETAIL_PDB 0x83025cb0 (old: g_011db4ec)
 
 // The shared header does not yet declare the burst update.
 struct PipboyBurstMethods : public FOPipboyManager
@@ -558,14 +559,14 @@ void PipboyBurstMethods::FOPipboyManager_TriggerRandomEffect()
     float fchance;
 
     fchance = RandomFloat0To1();
-    if (fchance < g_011db4b4.Float()->f)
+    if (fchance < fVertHoldChance.Float()->f)
         ((FORenderedMenuPC*)PipboyInterface::InterfaceManager_GetSingleton()->GetPipboyManager())
-            ->FUN_007fb250(g_011db4ec.Float()->f, g_011db3fc.Float()->f);
-    if (fchance >= g_011db4b4.Float()->f && fchance < g_011db4b4.Float()->f + g_011db4e0.Float()->f)
+            ->FORenderedMenu_TriggerVertHold(fDefaultVertHoldDuration.Float()->f, fDefaultVertHoldSpeed.Float()->f);
+    if (fchance >= fVertHoldChance.Float()->f && fchance < fVertHoldChance.Float()->f + fShudderChance.Float()->f)
         ((FORenderedMenuPC*)PipboyInterface::InterfaceManager_GetSingleton()->GetPipboyManager())
-            ->FUN_007fb2b0(g_011db414.Float()->f, g_011db3bc.Float()->f, g_011db3b0.Float()->f);
+            ->FUN_007fb2b0(fDefaultShudderDuration.Float()->f, fDefaultShudderIntensity.Float()->f, fDefaultShudderFrequency.Float()->f);
     ((FORenderedMenuPC*)PipboyInterface::InterfaceManager_GetSingleton()->GetPipboyManager())
-        ->TriggerBurst(g_011db480.Float()->f, g_011db43c.Float()->f, 0.5f);
+        ->TriggerBurst(fDefaultBurstDuration.Float()->f, fDefaultBurstIntensity.Float()->f, 0.5f);
 }
 }  // namespace fnv_007f8a80
 
@@ -629,11 +630,11 @@ struct ReferenceLightData
     NiPointer<NiPointLight> m_pMenuLight;
 };
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 float __cdecl BSMIN(float, float);
-ReferenceLightData* __fastcall ProcessAndReturnValue_0057bd40(PlayerCharacter* apPlayer);
+ReferenceLightData* __fastcall TESObjectREFR_GetSpellEffectLight(PlayerCharacter* apPlayer);
 extern double _gModifierZero;
-extern SettingT_GameSettingCollection_ g_011db308;
+extern SettingT_GameSettingCollection_ fLightEffectLightFadeDuration; // src: XBOX_RETAIL_PDB 0x83025c24 (old: g_011db308)
 
 }  // namespace fnv_007fa810
 
@@ -649,25 +650,25 @@ void FOPipboyManager::UpdatePipboyLightFade(float afTime)
     float fdelta;
 
     fdelta = afTime - fLightEffectFadeStartTime;
-    ffade = BSMIN(fdelta / g_011db308.Float()->f, 1.0f);
-    ffade = BSMAX_00404010(0.0f, ffade);
+    ffade = BSMIN(fdelta / fLightEffectLightFadeDuration.Float()->f, 1.0f);
+    ffade = BSMAX_2(0.0f, ffade);
     if (fLightEffectFadeTarget == 0.0)
         ffade = 1.0f - ffade;
-    plightref = ProcessAndReturnValue_0057bd40(g_thePlayer);
+    plightref = TESObjectREFR_GetSpellEffectLight(g_thePlayer);
     if (plightref && plightref->m_pMenuLight)
         ((NiPointLight*)plightref->m_pMenuLight)->NiLight_SetDimmer(ffade);
 }
 
 namespace fnv_007ff960 {
 
-ShadowSceneNode* __cdecl FUN_00450b80(int);
+ShadowSceneNode* __cdecl BSShaderManager_GetShadowSceneNode(int);
 void __cdecl _FNV_Warning(const char*);
 
-extern SettingT_GameSettingCollection_ g_011db5f8;
-extern SettingT_GameSettingCollection_ g_011db608;
-extern SettingT_GameSettingCollection_ g_011db644;
-extern SettingT_GameSettingCollection_ g_011db650;
-extern SettingT_GameSettingCollection_ g_011db668;
+extern SettingT_GameSettingCollection_ fTermScreenLightColorB; // src: XBOX_RETAIL_PDB 0x83025eec (old: g_011db5f8)
+extern SettingT_GameSettingCollection_ fTermScreenLightColorR; // src: XBOX_RETAIL_PDB 0x83025ed4 (old: g_011db608)
+extern SettingT_GameSettingCollection_ fTermScreenLightRadius; // src: XBOX_RETAIL_PDB 0x83025ec8 (old: g_011db644)
+extern SettingT_GameSettingCollection_ fTermScreenLightBaseIntensity; // src: XBOX_RETAIL_PDB 0x83025ebc (old: g_011db650)
+extern SettingT_GameSettingCollection_ fTermScreenLightColorG; // src: XBOX_RETAIL_PDB 0x83025ee0 (old: g_011db668)
 
 class NiAVObjectPC : public NiAVObject
 {
@@ -690,7 +691,7 @@ void TerminalLightMethods::FORenderedTerminal_InitLight()
 {
     NiPointLight* plight;
 
-    if (!CreateMenuLight("Omni01", FUN_00450b80(1)))
+    if (!CreateMenuLight("Omni01", BSShaderManager_GetShadowSceneNode(1)))
     {
         _FNV_Warning("MENUS: Failed to create terminal light.  Terminal will only receive ambient light.");
         return;
@@ -699,16 +700,16 @@ void TerminalLightMethods::FORenderedTerminal_InitLight()
     if (plight)
     {
         ((PipboyLightMethods*)plight)->NiLight_SetAmbientColor(NiPoint3(0, 0, 0));
-        plight->FUN_0050c630(0);
-        plight->FUN_0050c660(0);
-        plight->FUN_0050c690(0);
+        plight->NiPointLight_SetConstantAttenuation(0);
+        plight->NiPointLight_SetLinearAttenuation(0);
+        plight->NiPointLight_SetQuadraticAttenuation(0);
         plight->NiLight_SetDimmer(1.0f);
-        plight->FUN_0050dd50(NiPoint3(g_011db644.Float()->f, 0, 0));
+        plight->NiLight_SetSpecularColor(NiPoint3(fTermScreenLightRadius.Float()->f, 0, 0));
         {
-            NiColor screenLightColor(g_011db608.Float()->f, g_011db668.Float()->f, g_011db5f8.Float()->f);
+            NiColor screenLightColor(fTermScreenLightColorR.Float()->f, fTermScreenLightColorG.Float()->f, fTermScreenLightColorB.Float()->f);
             FORenderedMenu_SetScreenLightColor(screenLightColor);
         }
-        SetIntensity(g_011db650.Float()->f);
+        SetIntensity(fTermScreenLightBaseIntensity.Float()->f);
         SetScreenLightFlickerIntensity(1.0f);
         NiUpdateData updateData(0, false, false);
         ((NiAVObjectPC*)plight)->Update(updateData);
@@ -743,7 +744,7 @@ void __cdecl FORenderedTerminal_PlayShutdownSound();
 void* __cdecl InterfaceManager_GetSingleton();
 struct Im7181
 {
-    void SetRenderedMenu(int);
+    void InterfaceManager_EnterRenderedMenu(int);
 };
 namespace ol4_00985000 {
 struct CGBase
@@ -759,7 +760,7 @@ struct FUN_007ffd50_shell
 {
     void FORenderedMenu_Close();
 };
-// Calls FUN_007ffe40, invokes VFn(1) on the parent if present, then sets procedure type 0 and calls SetRenderedMenu(0) on the FUN_004b7210 result.
+// Calls FUN_007ffe40, invokes VFn(1) on the parent if present, then sets procedure type 0 and calls InterfaceManager_EnterRenderedMenu(0) on the FUN_004b7210 result.
 // @fnv 0x007ffd50
 // src: COMMUNITY 0x007ffd50
 void FUN_007ffd50_shell::FORenderedMenu_Close()
@@ -772,18 +773,18 @@ void FUN_007ffd50_shell::FORenderedMenu_Close()
     }
     parent ? parent->VFn(1) : 0;
     ((ol4_00985000::CGBase*)this)->SetProcedureType(0);
-    ((Im7181*)InterfaceManager_GetSingleton())->SetRenderedMenu(0);
+    ((Im7181*)InterfaceManager_GetSingleton())->InterfaceManager_EnterRenderedMenu(0);
 }
 
 // FUN_007fa990: thiscall; calls on two module globals, three far virtual calls
-struct G02d98
+struct IOManager_View13 // src: XBOX_RETAIL_PDB 0x828533e8 (old: G02d98)
 {
     void LoadQueuedPriority(int);
 };
-class G11dea3c
+class BSShaderNoLightingProperty_View7 // src: XBOX_DEBUG_PDB 0x83183220 (old: G11dea3c)
 {
   public:
-    struct Obj* FUN_008d8520();
+    struct Obj* BSShaderNoLightingProperty_GetBaseTexture();
 };
 
 struct Obj
@@ -880,7 +881,7 @@ struct Obj
     virtual void v089() = 0;
     virtual void v090() = 0;
     virtual void v091() = 0;
-    virtual void v092(G11dea3c* a) = 0;
+    virtual void v092(BSShaderNoLightingProperty_View7* a) = 0;
     virtual void v093() = 0;
     virtual void v094() = 0;
     virtual void v095() = 0;
@@ -1069,12 +1070,12 @@ struct Obj
     virtual void v278() = 0;
     virtual void v279() = 0;
     virtual void v280() = 0;
-    virtual void v281(G11dea3c* a) = 0;
+    virtual void v281(BSShaderNoLightingProperty_View7* a) = 0;
     virtual void v282(int a) = 0;
 };
 
-extern unsigned int DAT_01202d98;
-extern unsigned int DAT_011dea3c;
+extern unsigned int pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
+extern unsigned int crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
 // The shared header does not yet declare this pipboy open helper.
 class PipboyOpenMethods : public FOPipboyManager
@@ -1084,18 +1085,18 @@ class PipboyOpenMethods : public FOPipboyManager
     void BSShaderAccumulator_SetRenderDecals(int a);
 };
 
-// Calls FUN_00c3dfa0(5) on DAT_01202d98, obtains an object from DAT_011dea3c, invokes v092, v282(1) and v281 on it, then FUN_007fadf0, OnMenuOpen and FUN_005db4c0(0).
+// Calls FUN_00c3dfa0(5) on pIOManager, obtains an object from crt_pPlayer, invokes v092, v282(1) and v281 on it, then FUN_007fadf0, OnMenuOpen and FUN_005db4c0(0).
 // @fnv 0x007fa990
 // src: XBOX_PDB 0x007fa990
 // pdb: FOPipboyManager::ResetPipBoyManager | FOPipboyManager.obj | retail, upstream name already matches, high
 // pdb locals: pproc
 void PipboyOpenMethods::FOPipboyManager_ResetPipBoyManager()
 {
-    reinterpret_cast<G02d98*>(DAT_01202d98)->LoadQueuedPriority(5);
-    Obj* obj = reinterpret_cast<G11dea3c*>(DAT_011dea3c)->FUN_008d8520();
-    obj->v092(reinterpret_cast<G11dea3c*>(DAT_011dea3c));
+    reinterpret_cast<IOManager_View13*>(pIOManager)->LoadQueuedPriority(5);
+    Obj* obj = reinterpret_cast<BSShaderNoLightingProperty_View7*>(crt_pPlayer)->BSShaderNoLightingProperty_GetBaseTexture();
+    obj->v092(reinterpret_cast<BSShaderNoLightingProperty_View7*>(crt_pPlayer));
     obj->v282(1);
-    obj->v281(reinterpret_cast<G11dea3c*>(DAT_011dea3c));
+    obj->v281(reinterpret_cast<BSShaderNoLightingProperty_View7*>(crt_pPlayer));
     ResetNifs();
     OnMenuOpen();
     BSShaderAccumulator_SetRenderDecals(0);
@@ -1128,25 +1129,25 @@ FOPipboyManager::FOPipboyManager()
     sp3rdPersonScreen = 0;
 }
 
-bool FUN_00705ea0();
+bool Interface_IsInGameLoadingMenuOpen();
 void Interface_HideMenus();
 
-// Destructor that, if FUN_00705ea0() returns true, calls FUN_00703610().
+// Destructor that, if Interface_IsInGameLoadingMenuOpen() returns true, calls FUN_00703610().
 // @fnv 0x007f7ce0
 // pdb: FOPipboyManager::~FOPipboyManager | FOPipboyManager.obj | retail, upstream name already matches, high
 FOPipboyManager::~FOPipboyManager()
 {
-    if (FUN_00705ea0())
+    if (Interface_IsInGameLoadingMenuOpen())
         Interface_HideMenus();
 }
 
 namespace fnv_007f8320 {
-extern float DAT_011db370;
+extern float flastTime; // src: XBOX_RETAIL_PDB 0x83073b68 (old: DAT_011db370)
 
 class NiAVObjectHelper : public NiAVObject
 {
   public:
-    void FUN_006404b0(float, float, float, float);
+    void NiAVObject_SetRotate_2(float, float, float, float);
 };
 
 // The shared header does not yet declare the knob animation update.
@@ -1164,7 +1165,7 @@ class PipboyKnobUpdateMethods : public FOPipboyManager
 void PipboyKnobUpdateMethods::FOPipboyManager_UpdateKnobs(float afTime)
 {
     bool bUpdated[3];
-    float fMoveElapsedTime = afTime - DAT_011db370;
+    float fMoveElapsedTime = afTime - flastTime;
     bUpdated[0] = false;
     bUpdated[1] = false;
     bUpdated[2] = false;
@@ -1193,32 +1194,32 @@ void PipboyKnobUpdateMethods::FOPipboyManager_UpdateKnobs(float afTime)
 
     if (m_pGaugeObjects[0] && bUpdated[0])
     {
-        ((NiAVObjectHelper*)(NiAVObject*)m_pGaugeObjects[0])->FUN_006404b0(fKnobPositions[0], 1.0f, 0.0f, 0.0f);
+        ((NiAVObjectHelper*)(NiAVObject*)m_pGaugeObjects[0])->NiAVObject_SetRotate_2(fKnobPositions[0], 1.0f, 0.0f, 0.0f);
         NiUpdateData updateData(0.0f, false, false);
         ((NiAVObject*)m_pGaugeObjects[0])->Update(updateData);
     }
 
     if (m_pGaugeObjects[1] && bUpdated[1])
     {
-        ((NiAVObjectHelper*)(NiAVObject*)m_pGaugeObjects[1])->FUN_006404b0(fKnobPositions[1], 0.0f, 0.0f, 1.0f);
+        ((NiAVObjectHelper*)(NiAVObject*)m_pGaugeObjects[1])->NiAVObject_SetRotate_2(fKnobPositions[1], 0.0f, 0.0f, 1.0f);
         NiUpdateData updateData(0.0f, false, false);
         ((NiAVObject*)m_pGaugeObjects[1])->Update(updateData);
     }
 
     if (m_pGaugeObjects[2] && bUpdated[2])
     {
-        ((NiAVObjectHelper*)(NiAVObject*)m_pGaugeObjects[2])->FUN_006404b0(fKnobPositions[2], 0.0f, 0.0f, 1.0f);
+        ((NiAVObjectHelper*)(NiAVObject*)m_pGaugeObjects[2])->NiAVObject_SetRotate_2(fKnobPositions[2], 0.0f, 0.0f, 1.0f);
         NiUpdateData updateData(0.0f, false, false);
         ((NiAVObject*)m_pGaugeObjects[2])->Update(updateData);
     }
 
-    DAT_011db370 = afTime;
+    flastTime = afTime;
 }
 }  // namespace fnv_007f8320
 
-extern SettingT_GameSettingCollection_ DAT_011db2bc;
+extern SettingT_GameSettingCollection_ fLightEffectFadeDuration; // src: XBOX_RETAIL_PDB 0x83025c18 (old: DAT_011db2bc)
 float __cdecl BSMIN(float, float);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 class FadeGeometry : public NiGeometry
 {
   public:
@@ -1237,8 +1238,8 @@ void FOPipboyManager::UpdateFade(float now)
         SetPipBoyObjectVisibility(false, true, false);
         NiNode* aTarget = spPipboyRoot;  // Root containing the light effect.
         float time = now - fLightEffectFadeStartTime;
-        float result = BSMIN(time / DAT_011db2bc.Float()->f, 1.0f);
-        result = BSMAX_00404010(0.0f, result);
+        float result = BSMIN(time / fLightEffectFadeDuration.Float()->f, 1.0f);
+        result = BSMAX_2(0.0f, result);
         if (fLightEffectFadeTarget == 0.0)
             result = 1.0f - result;
         NiAVObject* effect = ((const NiNode*)aTarget)->GetObjectByName(NiFixedString("PipboyLightEffect"));

@@ -3,13 +3,13 @@
 #include "../../../../include/NiPSysModifierFloatCtlr.h"
 #include "../../../../include/StrArr.h"
 
-extern "C" void* g_01202750;
+extern "C" void* NiPSysEmitterDeclinationVarCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091e48 (old: g_01202750)
 
 // @fnv 0x00c2b8b0
 // src: COMMUNITY 0x00c2b8b0
 void* __cdecl NiPSysEmitterDeclinationVarCtlr_GetRTTI()
 {
-    return &g_01202750;
+    return &NiPSysEmitterDeclinationVarCtlr_ms_RTTI;
 }
 
 // pdb: class NiPSysEmitterDeclinationVarCtlr, size 0x40, bases: NiPSysModifierFloatCtlr, 0 members
@@ -43,14 +43,14 @@ char* NiViewerStrings_NiGetViewerString_Title(char* s);
 void __stdcall NiPSysEmitterDeclinationVarCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* s = NiViewerStrings_NiGetViewerString_Title((char*)g_01202750);
+    char* s = NiViewerStrings_NiGetViewerString_Title((char*)NiPSysEmitterDeclinationVarCtlr_ms_RTTI);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
     pkStrings->SetAt(uiIndex, s);
 }
 
-extern int DAT_010bfb54;
+extern int NiPSysEmitterDeclinationVarCtlr_vftable; // src: EXE 0x010bfb54 (old: DAT_010bfb54)
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
@@ -76,7 +76,7 @@ struct SpawnedObject
     void FUN_00c32d80();
 };
 
-struct FUN_00c2b8d0_cls
+struct NiPSysEmitterDeclinationVarCtlr_View // src: XBOX_RETAIL_PDB 0x828898c8 (old: FUN_00c2b8d0_cls)
 {
     void FUN_00c32de0(SpawnedObject* obj, void* arg);
 
@@ -88,13 +88,13 @@ struct FUN_00c2b8d0_cls
 // pdb: NiPSysEmitterDeclinationVarCtlr::CreateClone | NiPSysEmitterDeclinationVarCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-SpawnedObject* FUN_00c2b8d0_cls::NiPSysEmitterDeclinationVarCtlr_CreateClone(void* kCloning)
+SpawnedObject* NiPSysEmitterDeclinationVarCtlr_View::NiPSysEmitterDeclinationVarCtlr_CreateClone(void* kCloning)
 {
     SpawnedObject* obj = (SpawnedObject*)Object_DispatchCommandFour(0x40);
     if (obj != 0)
     {
         obj->FUN_00c32d80();
-        obj->m_vtbl = &DAT_010bfb54;
+        obj->m_vtbl = &NiPSysEmitterDeclinationVarCtlr_vftable;
     }
     else
     {

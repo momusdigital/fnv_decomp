@@ -18,7 +18,7 @@ public:
     void readTransform(hkTransform& t);
     void readQuadVector4(hkVector4& v);
     void readGeometry(hkGeometry* g);
-    void UpdateFields_00ddada0(hkDisplayGeometry*& geometry);
+    void readDisplayGeometry(hkDisplayGeometry*& geometry);
 
     signed char readInt8();
     int readInt32();

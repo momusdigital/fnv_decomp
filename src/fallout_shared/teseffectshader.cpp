@@ -176,21 +176,22 @@ bool TESEffectShader::Load(TESFile* apFile)
 }
 
 // @fnv 0x00507040
-// src: XBOX_PDB 0x00507040
+// src: XBOX_DEBUG_PDB 0x82660e78 (was XBOX_PDB)
 // pdb: TESEffectShader::IsFlagSet | TESEffectShader.obj | debug, call graph (shared callers), high
 // pdb params: aeFlag
-bool TESEffectShader::IsFlagSet_00507040(unsigned int aeFlag)
+bool TESEffectShader::TESEffectShader_IsFlagSet(unsigned int aeFlag)
 {
     return *(unsigned char*)GetData() & aeFlag;
 }
 
-struct FUN_005050b0 : TESForm
+struct TESCombatStyle_View3 : TESForm // src: EXE 0x010266e4 (old: FUN_005050b0)
 {
-    ~FUN_005050b0();
+    ~TESCombatStyle_View3();
 };
 // @fnv 0x005050b0
+// src: XBOX_DEBUG_PDB 0x8265e428
 // pdb: TESCombatStyle::~TESCombatStyle | TESCombatStyle.obj | debug, object-file gap fill, medium
-FUN_005050b0::~FUN_005050b0()
+TESCombatStyle_View3::~TESCombatStyle_View3()
 {}
 
 // @fnv 0x00506370
@@ -337,14 +338,14 @@ bool TESEffectShader::Compare(TESForm* apCompare)
     return false;
 }
 
-struct FUN_0048e370_obj
+struct TESTexture_View6 // src: XBOX_DEBUG_PDB 0x825a5ce0 (old: FUN_0048e370_obj)
 {
     void TESTexture_Save(unsigned int);
 };
 
 void TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 
-bool _FUN_00401500();
+bool TESForm_QEndianSwapOnSave_2();
 
 // @fnv 0x005060f0
 // pdb: TESEffectShader::Save | TESEffectShader.obj | retail, vtable slot, high
@@ -360,7 +361,7 @@ void TESEffectShader::SaveForm()
     }
     else
     {
-        reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x14c)->TESTexture_Save(0x4e4f4349);
+        reinterpret_cast<TESTexture_View6*>(reinterpret_cast<char*>(this) + 0x14c)->TESTexture_Save(0x4e4f4349);
     }
 
     if (reinterpret_cast<TESModel*>(reinterpret_cast<char*>(this) + 0x158)->GetModelLength() == 0)
@@ -370,7 +371,7 @@ void TESEffectShader::SaveForm()
     }
     else
     {
-        reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x158)->TESTexture_Save(0x324f4349);
+        reinterpret_cast<TESTexture_View6*>(reinterpret_cast<char*>(this) + 0x158)->TESTexture_Save(0x324f4349);
     }
 
     if (reinterpret_cast<TESModel*>(reinterpret_cast<char*>(this) + 0x164)->GetModelLength() == 0)
@@ -380,7 +381,7 @@ void TESEffectShader::SaveForm()
     }
     else
     {
-        reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x164)->TESTexture_Save(0x374d414e);
+        reinterpret_cast<TESTexture_View6*>(reinterpret_cast<char*>(this) + 0x164)->TESTexture_Save(0x374d414e);
     }
 
     BGSDebris* psaveAddon = Data.pAddonModels;
@@ -390,14 +391,14 @@ void TESEffectShader::SaveForm()
             ? reinterpret_cast<BGSDebris*>(Data.pAddonModels->GetFormID())
             : 0;
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
     {
         Data.Endian();
     }
 
     TESForm::TESForm___SaveData(&Data, sizeof(Data));
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
     {
         Data.Endian();
     }
@@ -472,7 +473,7 @@ void TESEffectShader::StartTextureShader(NiAVObject* apObject, BSShaderPPLightin
                                : 0) != 0)
             {
                 bool bApply = true;
-                if (IsFlagSet_00507040(0x20))
+                if (TESEffectShader_IsFlagSet(0x20))
                 {
                     NiPropStub* pNameProp = reinterpret_cast<NiPropStub*>(apObject->GetProperty(2));
                     if (!(const char*)pNameProp->GetName() || BSstrcmp(pNameProp->GetName(), "skin"))
@@ -491,9 +492,9 @@ void TESEffectShader::StartTextureShader(NiAVObject* apObject, BSShaderPPLightin
             NiNode* pNode = apObject->IsSceneNode();
             if (pNode)
             {
-                for (unsigned int i = 0; i < pNode->FUN_0043b480(); i++)
+                for (unsigned int i = 0; i < pNode->NiNode_GetArrayCount(); i++)
                 {
-                    StartTextureShader(pNode->FUN_0043b4a0(i), apTexEffectData);
+                    StartTextureShader(pNode->NiNode_GetAt(i), apTexEffectData);
                 }
             }
         }
@@ -501,7 +502,7 @@ void TESEffectShader::StartTextureShader(NiAVObject* apObject, BSShaderPPLightin
 }
 
 struct S_00507c90_Ptr;
-struct S_00507c90_Item
+struct BSShaderPPLightingProperty_View2 // src: XBOX_RETAIL_PDB 0x8289a6e0 (old: S_00507c90_Item)
 {
     int FUN_00441110();
     S_00507c90_Ptr* FOPipboyManager_Get3rdPersonPipboyRoot();
@@ -522,8 +523,8 @@ void S_00507c90_Cls::ClearItemRef(NiAVObject* obj, S_00507c90_Ptr* ref)
     {
         if (obj->IsGeometry())
         {
-            S_00507c90_Item* t_ = reinterpret_cast<S_00507c90_Item*>(obj->GetProperty(3));
-            S_00507c90_Item* s;
+            BSShaderPPLightingProperty_View2* t_ = reinterpret_cast<BSShaderPPLightingProperty_View2*>(obj->GetProperty(3));
+            BSShaderPPLightingProperty_View2* s;
             if ((s = (!t_ ? 0 : (t_->FUN_00441110() >= 8 && t_->FUN_00441110() <= 12)) ? t_ : 0) != 0)
             {
                 if (s->FOPipboyManager_Get3rdPersonPipboyRoot() == ref)
@@ -535,8 +536,8 @@ void S_00507c90_Cls::ClearItemRef(NiAVObject* obj, S_00507c90_Ptr* ref)
             NiNode* list = obj->IsSceneNode();
             if (list)
             {
-                for (unsigned int i2 = 0; i2 < (unsigned int)list->FUN_0043b480(); i2++)
-                    ClearItemRef(list->FUN_0043b4a0(i2), ref);
+                for (unsigned int i2 = 0; i2 < (unsigned int)list->NiNode_GetArrayCount(); i2++)
+                    ClearItemRef(list->NiNode_GetAt(i2), ref);
             }
         }
     }
@@ -666,7 +667,7 @@ BSShaderPPLightingProperty::TextureEffectData* TESEffectShader::CreateEffectData
     data2->root = root;
     data2->target = target;
     data2->unk70 = (unsigned int)GetEffectShaderCount(this);
-    if (IsFlagSet_00507040(16))
+    if (TESEffectShader_IsFlagSet(16))
     {
         data2->edge.x += -1.0;
         data2->edge.y += -1.0;
@@ -687,7 +688,7 @@ struct ShaderState
     int unk54, unk58, unk5c, unk60, unk64, unk68, unk6c;
     unsigned int alpha;
 };
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 float __cdecl BSMIN(float, float);
 float __cdecl LinearInterpolate(float, float, float, float, float);
 struct ShaderUpdate
@@ -713,14 +714,14 @@ void ShaderUpdate::UpdateShaderState(ShaderState* state, float delta, float dura
         state->baseFill.w = UpdateFill(state->baseFill.w, delta, duration, mode);
         state->fill = state->baseFill;
         state->fill.w = FillPulse(time) * state->fill.w + state->fill.w;
-        state->fill.w = BSMIN(1.0f, BSMAX_00404010(0.0f, state->fill.w));
+        state->fill.w = BSMIN(1.0f, BSMAX_2(0.0f, state->fill.w));
         state->baseEdge.w = UpdateEdge(state->baseEdge.w, delta, duration, mode);
         state->edge = state->baseEdge;
         state->edge.w = EdgePulse(time) * state->edge.w + state->edge.w;
-        state->edge.w = BSMIN(1.0f, BSMAX_00404010(0.0f, state->edge.w));
+        state->edge.w = BSMIN(1.0f, BSMAX_2(0.0f, state->edge.w));
         state->u = USpeed() * delta + state->u;
         state->v = VSpeed() * delta + state->v;
-        float boundedTime = BSMIN(StartTime(), BSMAX_00404010(EndTime(), time));
+        float boundedTime = BSMIN(StartTime(), BSMAX_2(EndTime(), time));
         state->alpha = (unsigned int)LinearInterpolate(StartAlpha(), EndAlpha(), EndTime(), StartTime(), boundedTime);
     }
 }
@@ -729,309 +730,309 @@ struct SwapFlag
 {
     bool value;
 };
-extern "C" void __cdecl BSEndian_00401080(void* field, bool reverseBytes);
+extern "C" void __cdecl BSEndian_2(void* field, bool reverseBytes);
 // @fnv 0x00506850
 // pdb: EffectShaderData::Endian | TESEffectShader.obj | retail, upstream name already matches, high
 void EffectShaderData::Endian()
 {
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&eTextureBlendModeSource, needsEndianSwap.value);
+        BSEndian_2(&eTextureBlendModeSource, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&eTextureBlendOperation, needsEndianSwap.value);
+        BSEndian_2(&eTextureBlendOperation, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&eTextureZTestFunction, needsEndianSwap.value);
+        BSEndian_2(&eTextureZTestFunction, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&iFillColor, needsEndianSwap.value);
+        BSEndian_2(&iFillColor, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fFillAlphaFadeInTime, needsEndianSwap.value);
+        BSEndian_2(&fFillAlphaFadeInTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fFillAlphaFullTime, needsEndianSwap.value);
+        BSEndian_2(&fFillAlphaFullTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fFillAlphaFadeOutTime, needsEndianSwap.value);
+        BSEndian_2(&fFillAlphaFadeOutTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fFillAlphaPersistentPercent, needsEndianSwap.value);
+        BSEndian_2(&fFillAlphaPersistentPercent, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fFillAlphaPulseAmplitude, needsEndianSwap.value);
+        BSEndian_2(&fFillAlphaPulseAmplitude, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fFillAlphaPulseFrequency, needsEndianSwap.value);
+        BSEndian_2(&fFillAlphaPulseFrequency, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fFillTextureUAnimSpeed, needsEndianSwap.value);
+        BSEndian_2(&fFillTextureUAnimSpeed, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fFillTextureVAnimSpeed, needsEndianSwap.value);
+        BSEndian_2(&fFillTextureVAnimSpeed, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fEdgeExponentValue, needsEndianSwap.value);
+        BSEndian_2(&fEdgeExponentValue, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&iEdgeColor, needsEndianSwap.value);
+        BSEndian_2(&iEdgeColor, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fEdgeAlphaFadeInTime, needsEndianSwap.value);
+        BSEndian_2(&fEdgeAlphaFadeInTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fEdgeAlphaFullTime, needsEndianSwap.value);
+        BSEndian_2(&fEdgeAlphaFullTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fEdgeAlphaFadeOutTime, needsEndianSwap.value);
+        BSEndian_2(&fEdgeAlphaFadeOutTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fEdgeAlphaPersistentPercent, needsEndianSwap.value);
+        BSEndian_2(&fEdgeAlphaPersistentPercent, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fEdgeAlphaPulseAmplitude, needsEndianSwap.value);
+        BSEndian_2(&fEdgeAlphaPulseAmplitude, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fEdgeAlphaPulseFrequency, needsEndianSwap.value);
+        BSEndian_2(&fEdgeAlphaPulseFrequency, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fFillAlphaFullPercent, needsEndianSwap.value);
+        BSEndian_2(&fFillAlphaFullPercent, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fEdgeAlphaFullPercent, needsEndianSwap.value);
+        BSEndian_2(&fEdgeAlphaFullPercent, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&eTextureBlendModeDest, needsEndianSwap.value);
+        BSEndian_2(&eTextureBlendModeDest, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&eParticleBlendModeSource, needsEndianSwap.value);
+        BSEndian_2(&eParticleBlendModeSource, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&eParticleBlendOperation, needsEndianSwap.value);
+        BSEndian_2(&eParticleBlendOperation, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&eParticleZTestFunction, needsEndianSwap.value);
+        BSEndian_2(&eParticleZTestFunction, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&eParticleBlendModeDest, needsEndianSwap.value);
+        BSEndian_2(&eParticleBlendModeDest, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleFadeInTime, needsEndianSwap.value);
+        BSEndian_2(&fParticleFadeInTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleFullTime, needsEndianSwap.value);
+        BSEndian_2(&fParticleFullTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleFadeOutTime, needsEndianSwap.value);
+        BSEndian_2(&fParticleFadeOutTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleFull, needsEndianSwap.value);
+        BSEndian_2(&fParticleFull, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticlePersistent, needsEndianSwap.value);
+        BSEndian_2(&fParticlePersistent, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleLifetime, needsEndianSwap.value);
+        BSEndian_2(&fParticleLifetime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleLifeVar, needsEndianSwap.value);
+        BSEndian_2(&fParticleLifeVar, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleNormalSpeed, needsEndianSwap.value);
+        BSEndian_2(&fParticleNormalSpeed, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleNormalAcc, needsEndianSwap.value);
+        BSEndian_2(&fParticleNormalAcc, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&ParticleVelocity.x, needsEndianSwap.value);
+        BSEndian_2(&ParticleVelocity.x, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&ParticleVelocity.y, needsEndianSwap.value);
+        BSEndian_2(&ParticleVelocity.y, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&ParticleVelocity.z, needsEndianSwap.value);
+        BSEndian_2(&ParticleVelocity.z, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&ParticleAcceleration.x, needsEndianSwap.value);
+        BSEndian_2(&ParticleAcceleration.x, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&ParticleAcceleration.y, needsEndianSwap.value);
+        BSEndian_2(&ParticleAcceleration.y, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&ParticleAcceleration.z, needsEndianSwap.value);
+        BSEndian_2(&ParticleAcceleration.z, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleScale1, needsEndianSwap.value);
+        BSEndian_2(&fParticleScale1, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleScale2, needsEndianSwap.value);
+        BSEndian_2(&fParticleScale2, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleScale1Time, needsEndianSwap.value);
+        BSEndian_2(&fParticleScale1Time, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleScale2Time, needsEndianSwap.value);
+        BSEndian_2(&fParticleScale2Time, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&iParticleColor1, needsEndianSwap.value);
+        BSEndian_2(&iParticleColor1, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&iParticleColor2, needsEndianSwap.value);
+        BSEndian_2(&iParticleColor2, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&iParticleColor3, needsEndianSwap.value);
+        BSEndian_2(&iParticleColor3, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleColor1Alpha, needsEndianSwap.value);
+        BSEndian_2(&fParticleColor1Alpha, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleColor2Alpha, needsEndianSwap.value);
+        BSEndian_2(&fParticleColor2Alpha, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleColor3Alpha, needsEndianSwap.value);
+        BSEndian_2(&fParticleColor3Alpha, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleColor1Time, needsEndianSwap.value);
+        BSEndian_2(&fParticleColor1Time, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleColor2Time, needsEndianSwap.value);
+        BSEndian_2(&fParticleColor2Time, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleColor3Time, needsEndianSwap.value);
+        BSEndian_2(&fParticleColor3Time, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleNormalSpeedVar, needsEndianSwap.value);
+        BSEndian_2(&fParticleNormalSpeedVar, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleRotate, needsEndianSwap.value);
+        BSEndian_2(&fParticleRotate, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleRotateVar, needsEndianSwap.value);
+        BSEndian_2(&fParticleRotateVar, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleRotateSpeed, needsEndianSwap.value);
+        BSEndian_2(&fParticleRotateSpeed, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fParticleRotateSpeedVar, needsEndianSwap.value);
+        BSEndian_2(&fParticleRotateSpeedVar, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAlphaTestStartTime, needsEndianSwap.value);
+        BSEndian_2(&fAlphaTestStartTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAlphaTestEndTime, needsEndianSwap.value);
+        BSEndian_2(&fAlphaTestEndTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAlphaTestStartValue, needsEndianSwap.value);
+        BSEndian_2(&fAlphaTestStartValue, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAlphaTestEndValue, needsEndianSwap.value);
+        BSEndian_2(&fAlphaTestEndValue, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAlphaEdgeWidth, needsEndianSwap.value);
+        BSEndian_2(&fAlphaEdgeWidth, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&iAlphaEdgeColor, needsEndianSwap.value);
+        BSEndian_2(&iAlphaEdgeColor, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fExplosionSpeed, needsEndianSwap.value);
+        BSEndian_2(&fExplosionSpeed, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&iParticleTextureCountX, needsEndianSwap.value);
+        BSEndian_2(&iParticleTextureCountX, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&iParticleTextureCountY, needsEndianSwap.value);
+        BSEndian_2(&iParticleTextureCountY, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAddOnFadeInTime, needsEndianSwap.value);
+        BSEndian_2(&fAddOnFadeInTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAddOnFadeOutTime, needsEndianSwap.value);
+        BSEndian_2(&fAddOnFadeOutTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAddOnScaleStart, needsEndianSwap.value);
+        BSEndian_2(&fAddOnScaleStart, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAddOnScaleEnd, needsEndianSwap.value);
+        BSEndian_2(&fAddOnScaleEnd, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAddOnScaleInTime, needsEndianSwap.value);
+        BSEndian_2(&fAddOnScaleInTime, needsEndianSwap.value);
     }
     {
         SwapFlag needsEndianSwap = {};
-        BSEndian_00401080(&fAddOnScaleOutTime, needsEndianSwap.value);
+        BSEndian_2(&fAddOnScaleOutTime, needsEndianSwap.value);
     }
 }

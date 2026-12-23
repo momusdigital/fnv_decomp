@@ -134,7 +134,7 @@ static hkpShape* _createConvexDisplayFromPlanes(const VertexSource* planeEqs, co
     VertexArray_SetSizeAndGrow(vertices, numVertices);
     for (int i = 0; i < numVertices; i++)
     {
-        vertices[i].setTransformedPos_00c7f640(transform, localVertices[i]);
+        vertices[i].hkVector4_setTransformedPos(transform, localVertices[i]);
     }
 
     hkGeometry* geom = new hkGeometry;

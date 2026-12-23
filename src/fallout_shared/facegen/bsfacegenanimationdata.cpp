@@ -219,15 +219,15 @@ bool BSFaceGenKeyframeMultiple::SetQuantity_0064a4d0(unsigned int index, float v
     return false;
 }
 
-extern NiFixedString* DAT_011d5744;
+extern NiFixedString* BSFaceGenAnimationData_pTag; // src: XBOX_RETAIL_PDB 0x8306d704 (old: DAT_011d5744)
 
-// Allocates the "FAD" fixed string and stores it in DAT_011d5744.
+// Allocates the "FAD" fixed string and stores it in BSFaceGenAnimationData_pTag.
 // @fnv 0x00649e40
 // src: XBOX_RETAIL_PDB 0x00649e40 (was COMMUNITY)
 // pdb: BSFaceGenAnimationData::InitSDM | BSFaceGenAnimationData.obj | retail, call graph, high
 void BSFaceGenAnimationData_InitSDM()
 {
-    DAT_011d5744 = ::new NiFixedString("FAD");
+    BSFaceGenAnimationData_pTag = ::new NiFixedString("FAD");
 }
 
 extern const double gModifierZero;
@@ -484,9 +484,10 @@ namespace fnv_00649f70 {
 extern Setting originalRuntimeFloatSetting1271;
 extern const double DAT_01023128;
 // @fnv 0x00649f70
+// src: XBOX_RETAIL_PDB 0x8244e480
 // pdb: BSFaceGenAnimationData::GetTrackEyeZMinMax | BSFaceGenAnimationData.obj | debug, object-file gap fill, medium
 // pdb params: afMinOut, afMaxOut
-void ClampMinMaxFromSetting(float* afMin, float* afMax)
+void BSFaceGenAnimationData_GetTrackEyeZMinMax(float* afMin, float* afMax)
 {
     *afMax = *originalRuntimeFloatSetting1271.Float() * DAT_01023128;
     if (*afMax < _gModifierZero)
@@ -497,7 +498,7 @@ void ClampMinMaxFromSetting(float* afMin, float* afMax)
 }
 }  // namespace fnv_00649f70
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1273;
+extern SettingT<GameSettingCollection> BSFaceGenAnimationData_fTrackDeadZoneXY; // src: XBOX_RETAIL_PDB 0x8301d3cc (old: originalRuntimeFloatSetting1273)
 extern const double DAT_01023128;
 extern double _gModifierZero;
 void __cdecl BSFaceGenAnimationData_GetTrackEyeXYMinMax(float*, float*);
@@ -510,7 +511,7 @@ void BSFaceGenAnimationData_GetTrackDeadZoneXYMinMax(float* afMinOut, float* afM
 {
     float fMin;
     float fScaledValue;
-    *afMaxOut = *originalRuntimeFloatSetting1273.Float() * DAT_01023128;
+    *afMaxOut = *BSFaceGenAnimationData_fTrackDeadZoneXY.Float() * DAT_01023128;
     if (*afMaxOut < _gModifierZero)
         *afMaxOut = 0.0f;
     if (*afMaxOut > DAT_01064f50)
@@ -524,24 +525,25 @@ void BSFaceGenAnimationData_GetTrackDeadZoneXYMinMax(float* afMinOut, float* afM
 extern const double DAT_01023128;
 extern const double DAT_01064f50;
 extern double _gModifierZero;
-extern Setting originalRuntimeFloatSetting1274;
-void __cdecl ClampMinMaxFromSetting(float*, float*);
+extern Setting BSFaceGenAnimationData_fTrackDeadZoneZ; // src: XBOX_RETAIL_PDB 0x8301d3d8 (old: originalRuntimeFloatSetting1274)
+void __cdecl BSFaceGenAnimationData_GetTrackEyeZMinMax(float*, float*);
 
 // Computes a clamped max eye angle from a runtime float setting and writes its negation as the min angle.
 // @fnv 0x0064a070
+// src: XBOX_RETAIL_PDB 0x8244e588
 // pdb: BSFaceGenAnimationData::GetTrackDeadZoneZMinMax | BSFaceGenAnimationData.obj | debug, object-file run extension, low
 // pdb params: afMinOut, afMaxOut
 // pdb locals: fminEye, fmaxEye
-void __cdecl GetEyeAngleLimits(float* afMinOut, float* afMaxOut)
+void __cdecl BSFaceGenAnimationData_GetTrackDeadZoneZMinMax(float* afMinOut, float* afMaxOut)
 {
     float fminEye;
     float fmaxEye;
-    *afMaxOut = *originalRuntimeFloatSetting1274.Float() * DAT_01023128;
+    *afMaxOut = *BSFaceGenAnimationData_fTrackDeadZoneZ.Float() * DAT_01023128;
     if (*afMaxOut < _gModifierZero)
         *afMaxOut = 0.0f;
     if (*afMaxOut > DAT_01064f50)
         *afMaxOut = 1.5707963705062866f;
-    ClampMinMaxFromSetting(&fminEye, &fmaxEye);
+    BSFaceGenAnimationData_GetTrackEyeZMinMax(&fminEye, &fmaxEye);
     if (*afMaxOut > fmaxEye)
         *afMaxOut = fmaxEye;
     *afMinOut = *afMaxOut * -1.0;
@@ -553,11 +555,11 @@ typedef char _sizecheck_NiPoint2[sizeof(NiPoint2) == 8 ? 1 : -1];
 extern double _gModifierZero;
 float RandomFloat0To1();
 bool BSFaceGenManager_GetUseProceduralEyeBlinking();
-extern Setting originalRuntimeFloatSetting1263;
-extern Setting originalRuntimeFloatSetting1264;
-extern Setting originalRuntimeFloatSetting1265;
-extern Setting originalRuntimeFloatSetting1266;
-extern Setting originalRuntimeFloatSetting1276;
+extern Setting BSFaceGenAnimationData_fBlinkDownTime; // src: XBOX_RETAIL_PDB 0x8301d354 (old: originalRuntimeFloatSetting1263)
+extern Setting BSFaceGenAnimationData_fBlinkUpTime; // src: XBOX_RETAIL_PDB 0x8301d360 (old: originalRuntimeFloatSetting1264)
+extern Setting BSFaceGenAnimationData_fBlinkDelayMin; // src: XBOX_RETAIL_PDB 0x8301d36c (old: originalRuntimeFloatSetting1265)
+extern Setting BSFaceGenAnimationData_fBlinkDelayMax; // src: XBOX_RETAIL_PDB 0x8301d378 (old: originalRuntimeFloatSetting1266)
+extern Setting BSFaceGenAnimationData_fLookDownDisableBlinkingAmt; // src: XBOX_RETAIL_PDB 0x8301d408 (old: originalRuntimeFloatSetting1276)
 
 class FaceGenKeyframeCalls
 {
@@ -604,29 +606,29 @@ bool BSFaceGenAnimationData::UpdateFaceGenAnimation(float afTime)
     bool bchangedPhon;
 
     if (fnv_0064b630::BSFaceGenManager_GetUseProceduralEyeBlinking() && !*((bool*)this + 0x18e) && reinterpret_cast<NiTPointerList<BSFaceGenKeyframe*>*>((char*)this + 0x88)->IsEmpty() &&
-        *originalRuntimeFloatSetting1263.Float() > fnv_0064b630::_gModifierZero &&
-        *originalRuntimeFloatSetting1264.Float() > fnv_0064b630::_gModifierZero &&
-        *originalRuntimeFloatSetting1265.Float() > fnv_0064b630::_gModifierZero &&
-        *originalRuntimeFloatSetting1266.Float() >= *originalRuntimeFloatSetting1265.Float() &&
-        flookdown < *originalRuntimeFloatSetting1276.Float())
+        *BSFaceGenAnimationData_fBlinkDownTime.Float() > fnv_0064b630::_gModifierZero &&
+        *BSFaceGenAnimationData_fBlinkUpTime.Float() > fnv_0064b630::_gModifierZero &&
+        *BSFaceGenAnimationData_fBlinkDelayMin.Float() > fnv_0064b630::_gModifierZero &&
+        *BSFaceGenAnimationData_fBlinkDelayMax.Float() >= *BSFaceGenAnimationData_fBlinkDelayMin.Float() &&
+        flookdown < *BSFaceGenAnimationData_fLookDownDisableBlinkingAmt.Float())
     {
-        float fblinkdelay = *originalRuntimeFloatSetting1266.Float() - *originalRuntimeFloatSetting1265.Float();
+        float fblinkdelay = *BSFaceGenAnimationData_fBlinkDelayMax.Float() - *BSFaceGenAnimationData_fBlinkDelayMin.Float();
         float pmods[17];
         BSFaceGenManager::ApplyFaceGenValues(pmods, 17, false);
         pmods[0] = 0.0f;
         pmods[1] = 0.0f;
         this->AddModifierKeyframe(
-            pmods, *originalRuntimeFloatSetting1265.Float() + RandomFloat0To1() * fblinkdelay);
+            pmods, *BSFaceGenAnimationData_fBlinkDelayMin.Float() + RandomFloat0To1() * fblinkdelay);
         BSFaceGenManager::ApplyFaceGenValues(pmods, 17, false);
         pmods[0] = 1.0f;
         pmods[1] = 1.0f;
         this->AddModifierKeyframe(
-            pmods, *originalRuntimeFloatSetting1263.Float());
+            pmods, *BSFaceGenAnimationData_fBlinkDownTime.Float());
         BSFaceGenManager::ApplyFaceGenValues(pmods, 17, false);
         pmods[0] = 0.0f;
         pmods[1] = 0.0f;
         this->AddModifierKeyframe(
-            pmods, *originalRuntimeFloatSetting1264.Float());
+            pmods, *BSFaceGenAnimationData_fBlinkUpTime.Float());
     }
 
     if (afTime > fnv_0064b630::_gModifierZero)
@@ -727,13 +729,13 @@ bool BSFaceGenAnimationData::UpdateFaceGenAnimation(float afTime)
     return *((bool*)this + 0x18b);
 }
 
-extern unsigned char DAT_011d59e0;
+extern unsigned char BSFaceGenManager_bUseProceduralEyeBlinking; // src: XBOX_RETAIL_PDB 0x8306d84c (confidence: medium) (old: DAT_011d59e0)
 
 // @fnv 0x0064bcb0
 // src: XBOX_PDB 0x0064bcb0
 unsigned char __cdecl BSFaceGenManager_GetUseProceduralEyeBlinking()
 {
-    return DAT_011d59e0;
+    return BSFaceGenManager_bUseProceduralEyeBlinking;
 }
 
 struct BS_FACEGEN_MODIFIER
@@ -745,7 +747,7 @@ struct FaceGenArrayIndex
 {
     int value;
 };
-void __fastcall SetFaceGenArrayElement(BSFaceGenKeyframeMultiple*, FaceGenArrayIndex, float);
+void __fastcall BSFaceGenKeyframeMultiple_SetQuantityNoTest(BSFaceGenKeyframeMultiple*, FaceGenArrayIndex, float);
 
 // If the modifier index is below 0x11, forwards the index and value to the object at offset 0x38.
 // @fnv 0x00649c10
@@ -756,7 +758,7 @@ void BSFaceGenAnimationData::SetModifierKeyframeValue(BS_FACEGEN_MODIFIER aeModi
 {
     if (aeModifier.m < 0x11)
     {
-        SetFaceGenArrayElement(reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0x38), *reinterpret_cast<FaceGenArrayIndex*>(&aeModifier.m), afValue);
+        BSFaceGenKeyframeMultiple_SetQuantityNoTest(reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0x38), *reinterpret_cast<FaceGenArrayIndex*>(&aeModifier.m), afValue);
     }
 }
 
@@ -768,7 +770,7 @@ void BSFaceGenAnimationData::SetModifierKeyframeValue(BS_FACEGEN_MODIFIER aeModi
 void BSFaceGenAnimationData::SetExpressionValue(int aeExpression, float afValue)
 {
     if (aeExpression < 15)
-        SetFaceGenArrayElement(&kf10, *reinterpret_cast<FaceGenArrayIndex*>(&aeExpression), afValue);
+        BSFaceGenKeyframeMultiple_SetQuantityNoTest(&kf10, *reinterpret_cast<FaceGenArrayIndex*>(&aeExpression), afValue);
 }
 
 // Forwards aeModifier and afValue to the SetArrayElement handler at offset 0x94 when aeModifier is below 0x11.
@@ -779,7 +781,7 @@ void BSFaceGenAnimationData::SetExpressionValue(int aeExpression, float afValue)
 void BSFaceGenAnimationData::SetModifierValue(int aeModifier, float afValue)
 {
     if (aeModifier < 0x11)
-        SetFaceGenArrayElement(reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0x94), *reinterpret_cast<FaceGenArrayIndex*>(&aeModifier), afValue);
+        BSFaceGenKeyframeMultiple_SetQuantityNoTest(reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0x94), *reinterpret_cast<FaceGenArrayIndex*>(&aeModifier), afValue);
 }
 
 // If aePhoneme is below 0x10, forwards aePhoneme and afValue to m.SetArrayElement.
@@ -791,7 +793,7 @@ void BSFaceGenAnimationData::SetPhonemeValue(int aePhoneme, float afValue)
 {
     if (aePhoneme < 0x10)
     {
-        SetFaceGenArrayElement(&kfc8, *reinterpret_cast<FaceGenArrayIndex*>(&aePhoneme), afValue);
+        BSFaceGenKeyframeMultiple_SetQuantityNoTest(&kfc8, *reinterpret_cast<FaceGenArrayIndex*>(&aePhoneme), afValue);
     }
 }
 
@@ -804,29 +806,29 @@ void BSFaceGenAnimationData::SetPhonemeValue(int aePhoneme, float afValue)
 void BSFaceGenAnimationData::SetCustomMorphValue(BS_FACEGEN_CUSTOM_MORPH aeCustomMorph, float afValue)
 {
     if (aeCustomMorph < 1)
-        SetFaceGenArrayElement(reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0xfc), *reinterpret_cast<FaceGenArrayIndex*>(&aeCustomMorph), afValue);
+        BSFaceGenKeyframeMultiple_SetQuantityNoTest(reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0xfc), *reinterpret_cast<FaceGenArrayIndex*>(&aeCustomMorph), afValue);
 }
 
 // If aeExpression is below 15, forwards aeExpression and afValue to SetArrayElement on the member object.
 // @fnv 0x00649be0
-// src: GUESS 0x00649be0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82450be8
 // pdb: BSFaceGenAnimationData::SetAnimPhonemeValue | BSFaceGenAnimationData.obj | debug, object-file run extension, low
 // pdb params: aePhoneme, afValue
-void BSFaceGenAnimationData::SetExpressionValue_00649be0(int aeExpression, float afValue)
+void BSFaceGenAnimationData::SetAnimModifierValue(int aeExpression, float afValue)
 {
     if (aeExpression < 15)
-        SetFaceGenArrayElement(&kf24, *reinterpret_cast<FaceGenArrayIndex*>(&aeExpression), afValue);
+        BSFaceGenKeyframeMultiple_SetQuantityNoTest(&kf24, *reinterpret_cast<FaceGenArrayIndex*>(&aeExpression), afValue);
 }
 
 // If aePhoneme is below 0x10, forwards the phoneme index and value to the SetArrayElement object at offset 0x4C.
 // @fnv 0x00649c40
-// src: GUESS 0x00649c40 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82450c00
 // pdb: BSFaceGenAnimationData::`scalar deleting destructor' | BSFaceGenAnimationData.obj | debug, object-file run extension, low
-void BSFaceGenAnimationData::SetPhonemeValue_00649c40(int aePhoneme, float afValue)
+void BSFaceGenAnimationData::SetAnimPhonemeValue(int aePhoneme, float afValue)
 {
     if (aePhoneme < 0x10)
     {
-        SetFaceGenArrayElement(reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0x4C), *reinterpret_cast<FaceGenArrayIndex*>(&aePhoneme), afValue);
+        BSFaceGenKeyframeMultiple_SetQuantityNoTest(reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0x4C), *reinterpret_cast<FaceGenArrayIndex*>(&aePhoneme), afValue);
     }
 }
 
@@ -837,20 +839,20 @@ void BSFaceGenAnimationData::SetPhonemeValue_00649c40(int aePhoneme, float afVal
 void BSFaceGenAnimationData::SetCustomMorphKeyframeValue(int aeCustomMorph, float afValue)
 {
     if (aeCustomMorph < 1)
-        SetFaceGenArrayElement(&kf60, *reinterpret_cast<FaceGenArrayIndex*>(&aeCustomMorph), afValue);
+        BSFaceGenKeyframeMultiple_SetQuantityNoTest(&kf60, *reinterpret_cast<FaceGenArrayIndex*>(&aeCustomMorph), afValue);
 }
 
 void __cdecl _delete(void*, unsigned int);
 
 namespace fnv_00649ec0 {
-extern NiFixedString* DAT_011d5744;
-// Clears DAT_011d5744, deleting the previous fixed string if non-null.
+extern NiFixedString* BSFaceGenAnimationData_pTag; // src: XBOX_RETAIL_PDB 0x8306d704 (old: DAT_011d5744)
+// Clears BSFaceGenAnimationData_pTag, deleting the previous fixed string if non-null.
 // @fnv 0x00649ec0
-// src: GUESS 0x00649ec0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82450008
 // pdb: BSFaceGenAnimationData::KillSDM | BSFaceGenAnimationData.obj | debug, call graph, medium
-void Object_UpdateFields_00649ec0()
+void BSFaceGenAnimationData_KillSDM()
 {
-    NiFixedString* b = DAT_011d5744;
+    NiFixedString* b = BSFaceGenAnimationData_pTag;
     NiFixedString* a;
     void* c;
     a = b;
@@ -858,20 +860,21 @@ void Object_UpdateFields_00649ec0()
         c = a->NiFixedString_ScalarDtor(1);
     else
         c = 0;
-    DAT_011d5744 = 0;
+    BSFaceGenAnimationData_pTag = 0;
 }
 }  // namespace fnv_00649ec0
 
-extern NiRTTI g_011d57a4;
+extern NiRTTI BSFaceGenAnimationData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306d718 (old: g_011d57a4)
 
 // @fnv 0x006499c0
 const NiRTTI* BSFaceGenAnimationData::GetRTTI() const
 {
-    return &g_011d57a4;
+    return &BSFaceGenAnimationData_ms_RTTI;
 }
 
 // @fnv 0x00649a50
-void __fastcall SetFaceGenArrayElement(BSFaceGenKeyframeMultiple* frame, FaceGenArrayIndex aiIndex, float afValue)
+// src: XBOX_DEBUG_PDB 0x82849418
+void __fastcall BSFaceGenKeyframeMultiple_SetQuantityNoTest(BSFaceGenKeyframeMultiple* frame, FaceGenArrayIndex aiIndex, float afValue)
 {
     frame->pQuantities[aiIndex.value] = afValue;
 }
@@ -1036,7 +1039,7 @@ unsigned char BSFaceGenAnimationData::Check(int aiMode)
 
 unsigned char BSFaceGenManager_GetUseProceduralEyeBlinking();
 void BSFaceGenAnimationData_GetTrackEyeXYMinMax(float*, float*);
-void ClampMinMaxFromSetting(float*, float*);
+void BSFaceGenAnimationData_GetTrackEyeZMinMax(float*, float*);
 void BSClamp_float(float&, float, float);
 
 class BSFaceGenEyeData
@@ -1137,7 +1140,7 @@ void BSFaceGenEyeData::SetEyeHeadingAndPitch(float heading, float pitch)
     if (!BSFaceGenManager_GetUseProceduralEyeBlinking())
         return;
     BSFaceGenAnimationData_GetTrackEyeXYMinMax(&minHeading3, &maxHeading9);
-    ClampMinMaxFromSetting(&maxPitch6, &minPitch);
+    BSFaceGenAnimationData_GetTrackEyeZMinMax(&maxPitch6, &minPitch);
     BSClamp_float(heading, minHeading3, maxHeading9);
     BSClamp_float(pitch, maxPitch6, minPitch);
     if (heading >= 0.0)

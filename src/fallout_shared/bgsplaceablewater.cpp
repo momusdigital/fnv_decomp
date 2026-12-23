@@ -47,7 +47,7 @@ void BGSPlaceableWater::InitItem()
     }
 
     if (!Data.m_pOwningWater)
-        Data.m_pOwningWater = DAT_011ca53c;
+        Data.m_pOwningWater = pDefaultWater;
     SetInitializationState(true);
 }
 
@@ -118,12 +118,12 @@ bool BGSPlaceableWater::LoadForm(TESFile* apFile)
     return true;
 }
 
-struct FUN_004fc380_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View10 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651c10 (old: FUN_004fc380_shell)
 {
     void BGSPlaceableWater_SetReflectsLand(bool);
 };
 
-struct FUN_004fc990_t
+struct BGSPlaceableWater_View3 // src: XBOX_DEBUG_PDB 0x826525f0 (old: FUN_004fc990_t)
 {
     void __thiscall BGSPlaceableWater_SetFlag(int, bool);
 };
@@ -132,18 +132,18 @@ struct FUN_004fc990_t
 // src: COMMUNITY 0x004fc380
 // pdb: BGSPlaceableWater::SetReflectsLand | BGSPlaceableWater.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_004fc380_shell::BGSPlaceableWater_SetReflectsLand(bool abValue)
+void BGSPlaceableWater_View10::BGSPlaceableWater_SetReflectsLand(bool abValue)
 {
-    reinterpret_cast<FUN_004fc990_t*>(this)->BGSPlaceableWater_SetFlag(4, abValue);
+    reinterpret_cast<BGSPlaceableWater_View3*>(this)->BGSPlaceableWater_SetFlag(4, abValue);
 }
 
 namespace fnv_004fc450 {
-struct FUN_004fc450_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View16 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651d68 (old: FUN_004fc450_shell)
 {
     void BGSPlaceableWater_SetAutomaticWater(bool);
 };
 
-struct FUN_004fc990_t
+struct BGSPlaceableWater_View3 // src: XBOX_DEBUG_PDB 0x826525f0 (old: FUN_004fc990_t)
 {
     void BGSPlaceableWater_SetFlag(int aeFlag, bool abValue);
 };
@@ -152,9 +152,9 @@ struct FUN_004fc990_t
 // src: COMMUNITY 0x004fc450
 // pdb: BGSPlaceableWater::SetAutomaticWater | BGSPlaceableWater.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_004fc450_shell::BGSPlaceableWater_SetAutomaticWater(bool abValue)
+void BGSPlaceableWater_View16::BGSPlaceableWater_SetAutomaticWater(bool abValue)
 {
-    ((FUN_004fc990_t*)this)->BGSPlaceableWater_SetFlag(0x40000000, abValue);
+    ((BGSPlaceableWater_View3*)this)->BGSPlaceableWater_SetFlag(0x40000000, abValue);
 }
 }  // namespace fnv_004fc450
 
@@ -174,7 +174,7 @@ FUN_004fc790_shell* FUN_004fc790_shell::Reset()
     return this;
 }
 
-struct FUN_004fc420_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View15 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651d28 (old: FUN_004fc420_shell)
 {
     void BGSPlaceableWater_SetUnderwaterFog(bool);
 };
@@ -183,9 +183,9 @@ struct FUN_004fc420_shell : public BGSPlaceableWater
 // src: COMMUNITY 0x004fc420
 // pdb: BGSPlaceableWater::EnableUnderwaterFoggingPass | BGSPlaceableWater.obj | debug, object-file gap fill, medium
 // pdb params: abValue
-void FUN_004fc420_shell::BGSPlaceableWater_SetUnderwaterFog(bool abValue)
+void BGSPlaceableWater_View15::BGSPlaceableWater_SetUnderwaterFog(bool abValue)
 {
-    ((FUN_004fc990_t*)this)->BGSPlaceableWater_SetFlag(0x80000000, abValue == 0);
+    ((BGSPlaceableWater_View3*)this)->BGSPlaceableWater_SetFlag(0x80000000, abValue == 0);
 }
 
 struct FUN_005e78f0_t
@@ -193,7 +193,7 @@ struct FUN_005e78f0_t
     void __thiscall TESForm_CopyAllComponents(TESForm*);
 };
 void* __cdecl __memcpy(void*, const void*, unsigned int);
-struct FUN_004fc860_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View19 : public BGSPlaceableWater // src: XBOX_RETAIL_PDB 0x82326178 (old: FUN_004fc860_shell)
 {
     void BGSPlaceableWater_Copy(TESForm* apCopy);
 };
@@ -202,7 +202,7 @@ struct FUN_004fc860_shell : public BGSPlaceableWater
 // pdb: BGSPlaceableWater::Copy | BGSPlaceableWater.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_004fc860_shell::BGSPlaceableWater_Copy(TESForm* apCopy)
+void BGSPlaceableWater_View19::BGSPlaceableWater_Copy(TESForm* apCopy)
 {
     BGSPlaceableWater* pcopy;
     pcopy = dynamic_cast<BGSPlaceableWater*>(apCopy);
@@ -217,7 +217,7 @@ void FUN_004fc860_shell::BGSPlaceableWater_Copy(TESForm* apCopy)
 // src: COMMUNITY 0x004fc990
 // pdb: BGSPlaceableWater::SetFlag | BGSPlaceableWater.obj | debug, upstream name already matches, high
 // pdb params: aeFlag, abValue
-void FUN_004fc990_t::BGSPlaceableWater_SetFlag(int aeFlag, bool abValue)
+void BGSPlaceableWater_View3::BGSPlaceableWater_SetFlag(int aeFlag, bool abValue)
 {
     if (abValue)
         ((BGSPlaceableWater*)this)->GetExtraPartList()->flags |= aeFlag;
@@ -225,7 +225,7 @@ void FUN_004fc990_t::BGSPlaceableWater_SetFlag(int aeFlag, bool abValue)
         ((BGSPlaceableWater*)this)->GetExtraPartList()->flags &= ~aeFlag;
 }
 
-struct FUN_004fc360_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View9 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651bd8 (old: FUN_004fc360_shell)
 {
     void BGSPlaceableWater_SetReflectionEnabled(bool);
 };
@@ -234,12 +234,12 @@ struct FUN_004fc360_shell : public BGSPlaceableWater
 // src: COMMUNITY 0x004fc360
 // pdb: BGSPlaceableWater::SetReflectionEnabled | BGSPlaceableWater.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_004fc360_shell::BGSPlaceableWater_SetReflectionEnabled(bool abValue)
+void BGSPlaceableWater_View9::BGSPlaceableWater_SetReflectionEnabled(bool abValue)
 {
-    ((FUN_004fc990_t*)this)->BGSPlaceableWater_SetFlag(1, abValue);
+    ((BGSPlaceableWater_View3*)this)->BGSPlaceableWater_SetFlag(1, abValue);
 }
 
-struct FUN_004fc3a0_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View11 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651c48 (old: FUN_004fc3a0_shell)
 {
     void BGSPlaceableWater_SetReflectsLODLand(bool);
 };
@@ -248,12 +248,12 @@ struct FUN_004fc3a0_shell : public BGSPlaceableWater
 // src: COMMUNITY 0x004fc3a0
 // pdb: BGSPlaceableWater::SetReflectsLODLand | BGSPlaceableWater.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_004fc3a0_shell::BGSPlaceableWater_SetReflectsLODLand(bool abValue)
+void BGSPlaceableWater_View11::BGSPlaceableWater_SetReflectsLODLand(bool abValue)
 {
-    ((FUN_004fc990_t*)this)->BGSPlaceableWater_SetFlag(8, abValue);
+    ((BGSPlaceableWater_View3*)this)->BGSPlaceableWater_SetFlag(8, abValue);
 }
 
-struct FUN_004fc3c0_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View12 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651c80 (old: FUN_004fc3c0_shell)
 {
     void BGSPlaceableWater_SetReflectsSky(bool);
 };
@@ -262,12 +262,12 @@ struct FUN_004fc3c0_shell : public BGSPlaceableWater
 // src: COMMUNITY 0x004fc3c0
 // pdb: BGSPlaceableWater::SetReflectsSky | BGSPlaceableWater.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_004fc3c0_shell::BGSPlaceableWater_SetReflectsSky(bool abValue)
+void BGSPlaceableWater_View12::BGSPlaceableWater_SetReflectsSky(bool abValue)
 {
-    ((FUN_004fc990_t*)this)->BGSPlaceableWater_SetFlag(0x40, abValue);
+    ((BGSPlaceableWater_View3*)this)->BGSPlaceableWater_SetFlag(0x40, abValue);
 }
 
-struct FUN_004fc3e0_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View13 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651cb8 (old: FUN_004fc3e0_shell)
 {
     void BGSPlaceableWater_SetRefractionEnabled(bool);
 };
@@ -276,12 +276,12 @@ struct FUN_004fc3e0_shell : public BGSPlaceableWater
 // src: COMMUNITY 0x004fc3e0
 // pdb: BGSPlaceableWater::SetRefractionEnabled | BGSPlaceableWater.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_004fc3e0_shell::BGSPlaceableWater_SetRefractionEnabled(bool abValue)
+void BGSPlaceableWater_View13::BGSPlaceableWater_SetRefractionEnabled(bool abValue)
 {
-    ((FUN_004fc990_t*)this)->BGSPlaceableWater_SetFlag(0x200, abValue);
+    ((BGSPlaceableWater_View3*)this)->BGSPlaceableWater_SetFlag(0x200, abValue);
 }
 
-struct FUN_004fc400_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View14 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651cf0 (old: FUN_004fc400_shell)
 {
     void BGSPlaceableWater_SetRefractsLand(bool);
 };
@@ -290,12 +290,12 @@ struct FUN_004fc400_shell : public BGSPlaceableWater
 // src: XBOX_DEBUG_PDB 0x004fc400
 // pdb: BGSPlaceableWater::SetRefractsLand | BGSPlaceableWater.obj | debug, call graph, high
 // pdb params: abValue
-void FUN_004fc400_shell::BGSPlaceableWater_SetRefractsLand(bool abValue)
+void BGSPlaceableWater_View14::BGSPlaceableWater_SetRefractsLand(bool abValue)
 {
-    ((FUN_004fc990_t*)this)->BGSPlaceableWater_SetFlag(0x800, abValue);
+    ((BGSPlaceableWater_View3*)this)->BGSPlaceableWater_SetFlag(0x800, abValue);
 }
 
-struct FUN_004fc470_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View17 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651da0 (old: FUN_004fc470_shell)
 {
     void BGSPlaceableWater_SetObjectTexCoordsEnabled(bool);
 };
@@ -304,12 +304,12 @@ struct FUN_004fc470_shell : public BGSPlaceableWater
 // src: COMMUNITY 0x004fc470
 // pdb: BGSPlaceableWater::SetObjectTexCoordsEnabled | BGSPlaceableWater.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_004fc470_shell::BGSPlaceableWater_SetObjectTexCoordsEnabled(bool abValue)
+void BGSPlaceableWater_View17::BGSPlaceableWater_SetObjectTexCoordsEnabled(bool abValue)
 {
-    ((FUN_004fc990_t*)this)->BGSPlaceableWater_SetFlag(0x20000000, abValue);
+    ((BGSPlaceableWater_View3*)this)->BGSPlaceableWater_SetFlag(0x20000000, abValue);
 }
 
-struct FUN_004fc490_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View18 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651dd8 (old: FUN_004fc490_shell)
 {
     void BGSPlaceableWater_SetDepthEnabled(bool);
 };
@@ -318,9 +318,9 @@ struct FUN_004fc490_shell : public BGSPlaceableWater
 // src: COMMUNITY 0x004fc490
 // pdb: BGSPlaceableWater::SetDepthEnabled | BGSPlaceableWater.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_004fc490_shell::BGSPlaceableWater_SetDepthEnabled(bool abValue)
+void BGSPlaceableWater_View18::BGSPlaceableWater_SetDepthEnabled(bool abValue)
 {
-    ((FUN_004fc990_t*)this)->BGSPlaceableWater_SetFlag(0x10000000, abValue);
+    ((BGSPlaceableWater_View3*)this)->BGSPlaceableWater_SetFlag(0x10000000, abValue);
 }
 
 struct FUN_005e79a0_t
@@ -329,7 +329,7 @@ struct FUN_005e79a0_t
 };
 extern "C" int __cdecl memcmp(const void*, const void*, size_t);
 extern char DAT_01183028;
-struct FUN_004fc8c0_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View20 : public BGSPlaceableWater // src: XBOX_RETAIL_PDB 0x82326200 (old: FUN_004fc8c0_shell)
 {
     bool BGSPlaceableWater_Compare(TESForm* apCompare);
 };
@@ -338,7 +338,7 @@ struct FUN_004fc8c0_shell : public BGSPlaceableWater
 // pdb: BGSPlaceableWater::Compare | BGSPlaceableWater.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool FUN_004fc8c0_shell::BGSPlaceableWater_Compare(TESForm* apCompare)
+bool BGSPlaceableWater_View20::BGSPlaceableWater_Compare(TESForm* apCompare)
 {
     BGSPlaceableWater* pcomp = dynamic_cast<BGSPlaceableWater*>(apCompare);
     if (!pcomp)
@@ -350,7 +350,7 @@ bool FUN_004fc8c0_shell::BGSPlaceableWater_Compare(TESForm* apCompare)
     return false;
 }
 
-struct FUN_005802d0_shell : public FUN_004fc990_t
+struct BGSPlaceableWater_View22 : public BGSPlaceableWater_View3 // src: XBOX_DEBUG_PDB 0x82718538 (old: FUN_005802d0_shell)
 {
     void BGSPlaceableWater_SetReflectsLODBuildings(bool abValue);
 };
@@ -359,7 +359,7 @@ struct FUN_005802d0_shell : public FUN_004fc990_t
 // src: COMMUNITY 0x005802d0
 // pdb: BGSPlaceableWater::SetReflectsLODBuildings | TESWaterForm.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_005802d0_shell::BGSPlaceableWater_SetReflectsLODBuildings(bool abValue)
+void BGSPlaceableWater_View22::BGSPlaceableWater_SetReflectsLODBuildings(bool abValue)
 {
     BGSPlaceableWater_SetFlag(0x10, abValue);
 }
@@ -373,10 +373,10 @@ class ModelCallees
 class WaterFormCallees
 {
   public:
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
 };
 
-class FUN_004fc7b0_cls : public BGSPlaceableWater
+class BGSPlaceableWater_View : public BGSPlaceableWater // src: XBOX_RETAIL_PDB 0x823268a8 (old: FUN_004fc7b0_cls)
 {
   public:
     void BeginFormRecord();
@@ -392,7 +392,7 @@ void __cdecl AppendChunk(unsigned int chunkId, void* data, unsigned int size);
 // src: COMMUNITY 0x004fc7b0
 // pdb: BGSPlaceableWater::Save | BGSPlaceableWater.obj | retail, vtable slot, high
 // pdb locals: OutData
-void FUN_004fc7b0_cls::BGSPlaceableWater_SaveAlt()
+void BGSPlaceableWater_View::BGSPlaceableWater_SaveAlt()
 {
     BeginFormRecord();
     ((ModelCallees*)((char*)this + 0x30))->WriteToBuffer(0x4c444f4d, 0x54444f4d);
@@ -400,7 +400,7 @@ void FUN_004fc7b0_cls::BGSPlaceableWater_SaveAlt()
     waterFormData.FUN_004019f0();
     FUN_00401460(&waterFormData, &Data, 8);
     waterFormData.m_pOwningWater =
-        (TESWaterForm*)((Data.m_pOwningWater != 0) ? ((WaterFormCallees*)Data.m_pOwningWater)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() : 0);
+        (TESWaterForm*)((Data.m_pOwningWater != 0) ? ((WaterFormCallees*)Data.m_pOwningWater)->TESForm_GetFormID() : 0);
     if (TESForm_QEndianSwapOnSave())
     {
         waterFormData.TwoValues_Endian();
@@ -414,10 +414,11 @@ void FUN_004fc7b0_cls::BGSPlaceableWater_SaveAlt()
 }
 
 // @fnv 0x004fc240
+// src: XBOX_RETAIL_PDB 0x82326510
 // pdb: BGSPlaceableWater::`scalar deleting destructor' | BGSPlaceableWater.obj | retail, vtable slot, high
-struct FUN_004fc240 : public BGSPlaceableWater
+struct BGSPlaceableWater_View2 : public BGSPlaceableWater // src: XBOX_RETAIL_PDB 0x82326510 (old: FUN_004fc240)
 {
-    virtual ~FUN_004fc240();
+    virtual ~BGSPlaceableWater_View2();
 };
-FUN_004fc240::~FUN_004fc240()
+BGSPlaceableWater_View2::~BGSPlaceableWater_View2()
 {}

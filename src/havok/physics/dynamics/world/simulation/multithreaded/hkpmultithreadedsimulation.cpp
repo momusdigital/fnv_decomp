@@ -29,20 +29,21 @@ public:
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010c63bc;
+extern int hkpBroadPhaseListener_vftable; // src: EXE 0x010c63bc (old: DAT_010c63bc)
 
-struct FUN_00d04300
+struct hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_View2 // src: XBOX_RETAIL_PDB 0x8295f778 (old: FUN_00d04300)
 {
     int* m_p;
-    FUN_00d04300(bool del);
+    hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_View2(bool del);
 };
 
 // @fnv 0x00d04300
+// src: XBOX_RETAIL_PDB 0x8295f778
 // pdb: hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::`scalar deleting destructor' | hkpMultithreadedSimulation.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00d04300::FUN_00d04300(bool del)
+hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_View2::hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_View2(bool del)
 {
-    m_p = &DAT_010c63bc;
+    m_p = &hkpBroadPhaseListener_vftable;
     if (del & 1)
         Deallocate(this);
 }
@@ -238,7 +239,7 @@ struct Owner
     int unk54;
     Reserve* reserve;
 };
-struct FUN_00d0d020
+struct hkpContinuousSimulation_View12 // src: XBOX_RETAIL_PDB 0x829ed080 (old: FUN_00d0d020)
 {
     virtual void method0();
     int unk04, unk08;
@@ -259,7 +260,7 @@ struct FUN_00d0d020
     int unk44;
     int unk48;
     int unk4C;
-    __declspec(nothrow) FUN_00d0d020(World*);
+    __declspec(nothrow) hkpContinuousSimulation_View12(World*);
 };
 struct ListenerA
 {
@@ -290,20 +291,20 @@ struct Array
     Array() : data(0), count(0), capacity(0x80000000)
     {}
 };
-struct FUN_00cf6da0
+struct hkCriticalSection_View3 // src: XBOX_RETAIL_PDB 0x829d1998 (old: FUN_00cf6da0)
 {
     int debugInfo, lockCount, recursionCount;
     void* owningThread;
     void* semaphore;
     unsigned spinCount;
-    __declspec(nothrow) FUN_00cf6da0(int);
+    __declspec(nothrow) hkCriticalSection_View3(int);
 };
-struct FUN_00c90f30
+struct hkpMultithreadConfig // src: XBOX_RETAIL_PDB 0x8295f818 (old: FUN_00c90f30)
 {
     int value;
-    __declspec(nothrow) FUN_00c90f30();
+    __declspec(nothrow) hkpMultithreadConfig();
 };
-struct FUN_00d02c80 : FUN_00d0d020
+struct hkpMultiThreadedSimulation_View : hkpContinuousSimulation_View12 // src: EXE 0x010ccbc4 (old: FUN_00d02c80)
 {
     virtual void method0();
     ListenerA a;
@@ -311,10 +312,10 @@ struct FUN_00d02c80 : FUN_00d0d020
     ListenerC c;
     volatile bool enabled;
     Array first;
-    FUN_00cf6da0 firstLock;
+    hkCriticalSection_View3 firstLock;
     Array second;
-    FUN_00cf6da0 secondLock;
-    FUN_00c90f30 counter;
+    hkCriticalSection_View3 secondLock;
+    hkpMultithreadConfig counter;
     int unkB8, unkBC;
     int active;
     int unkC4;
@@ -332,7 +333,7 @@ struct FUN_00d02c80 : FUN_00d0d020
     int unkF4;
     int unkF8;
     int unkFC;
-    FUN_00cf6da0 queueLock;
+    hkCriticalSection_View3 queueLock;
     int unk118;
     int unk11C;
     int unk120;
@@ -343,14 +344,15 @@ struct FUN_00d02c80 : FUN_00d0d020
     int unk134;
     int unk138;
     int unk13C;
-    FUN_00cf6da0 workLock;
-    FUN_00d02c80(World*);
+    hkCriticalSection_View3 workLock;
+    hkpMultiThreadedSimulation_View(World*);
 };
 // @fnv 0x00d02c80
+// src: XBOX_RETAIL_PDB 0x829e0078
 // pdb: hkpMultiThreadedSimulation::hkpMultiThreadedSimulation | hkpMultithreadedSimulation.obj | retail, object-file gap fill, high
 // pdb params: world
-FUN_00d02c80::FUN_00d02c80(World* world)
-    : FUN_00d0d020(world), firstLock(4000), secondLock(4000), queueLock(4000), workLock(4000)
+hkpMultiThreadedSimulation_View::hkpMultiThreadedSimulation_View(World* world)
+    : hkpContinuousSimulation_View12(world), firstLock(4000), secondLock(4000), queueLock(4000), workLock(4000)
 {
 
     active = 0;
@@ -499,7 +501,7 @@ char* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, PairArray* array, int sizeElem);
 void __cdecl hkpWorldAgentUtil_addAgent(char* collA, char* collB, char* input);
 
-struct FUN_00d026e0_cls
+struct hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener // src: XBOX_RETAIL_PDB 0x829df800 (old: FUN_00d026e0_cls)
 {
     int unk00;
     char* m_04;
@@ -510,7 +512,7 @@ struct FUN_00d026e0_cls
 // @fnv 0x00d026e0
 // pdb: hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::addCollisionPair | hkpMultithreadedSimulation.obj | retail, vtable slot, high
 // pdb params: pair
-void FUN_00d026e0_cls::ProcessPair(int* pair)
+void hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener::ProcessPair(int* pair)
 {
     int a = pair[0];
     int x = a + *(signed char*)(a + 5);
@@ -573,18 +575,19 @@ void ResizeAudioStream(void* mem, PairList* array, unsigned int sizeElem);
 char* FindEntryValue(char* a, char* b);
 void hkpWorldAgentUtil_removeAgent(char* p);
 
-struct FUN_00d027c0_cls
+struct hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_View // src: XBOX_RETAIL_PDB 0x829df958 (old: FUN_00d027c0_cls)
 {
     int unk00;
     char* m_pSharedOwner;
 
-    void ProcessPairEntry(PairEntry* pair);
+    void removeCollisionPair(PairEntry* pair);
 };
 
 // @fnv 0x00d027c0
+// src: XBOX_RETAIL_PDB 0x829df958
 // pdb: hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::removeCollisionPair | hkpMultithreadedSimulation.obj | retail, vtable slot, high
 // pdb params: pair
-void FUN_00d027c0_cls::ProcessPairEntry(PairEntry* pair)
+void hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_View::removeCollisionPair(PairEntry* pair)
 {
     char* a = (char*)pair->m_pHeadNode;
     char* b = (char*)pair->m_iSecondInteger;
@@ -895,7 +898,7 @@ struct HkSub2
     void FUN_00cfa7d0(HkFloatHolder* h);
 };
 
-extern int DAT_01269210;
+extern int hkpWeldingUtility_m_sinCosTable; // src: XBOX_RETAIL_PDB 0x830ff810 (old: DAT_01269210)
 
 struct HkProcessor;
 
@@ -1039,7 +1042,7 @@ void HkProcessor::hkpMultiThreadedSimulation_processAgentNnEntries(int* entries,
         collector.sub1.hkpConstraintQueryIn_set(&world->unk1e0, &world->unk1d0, world->unk1b8);
         collector.owner = this;
         collector.unk118 = world->unk78->unk8;
-        collector.unk11c = &DAT_01269210;
+        collector.unk11c = &hkpWeldingUtility_m_sinCosTable;
         collector.world = world;
         hkCpuPostCollideJob(&collector, 0, &input2);
         if (collector.sub2.unk64)
@@ -1142,15 +1145,16 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00d02da0();
-    CpuObject* FUN_00d04320(unsigned int flags);
+    void hkpMultiThreadedSimulation_Destructor();
+    CpuObject* hkpMultiThreadedSimulation_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00d02da0, then if bit 0 of flags is set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
+// Calls hkpMultiThreadedSimulation_Destructor, then if bit 0 of flags is set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
 // @fnv 0x00d04320
+// src: XBOX_RETAIL_PDB 0x829e1960
 // pdb: hkpMultiThreadedSimulation::`scalar deleting destructor' | hkpMultithreadedSimulation.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00d04320(unsigned int flags)
+CpuObject* CpuObject::hkpMultiThreadedSimulation_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00d02da0();
+    hkpMultiThreadedSimulation_Destructor();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
@@ -1420,7 +1424,7 @@ struct ThreadState
     }
 };
 void* __cdecl hkpAgentSectorHeader_allocate(int, int);
-extern int DAT_01269210;
+extern int hkpWeldingUtility_m_sinCosTable; // src: XBOX_RETAIL_PDB 0x830ff810 (old: DAT_01269210)
 struct Processor;
 struct __declspec(align(16)) ProcessingContext
 {
@@ -1512,7 +1516,7 @@ void Processor::hkpMultiThreadedSimulation_processAgentNnEntriesFromMultipleIsla
                 context.processor = this;
                 context.delta = *(float*)&world->input->unk08;
                 context.owner = world;
-                context.shared = &DAT_01269210;
+                context.shared = &hkpWeldingUtility_m_sinCosTable;
                 hkCpuPostCollideJob(&context, 0, &job);
                 if (context.input.scratch)
                     ((ThreadState*)hkMemoryRouter_getInstance())->heap().freeBlock(context.input.scratch, 512);
@@ -1676,7 +1680,7 @@ struct EntityQ
     SimulationIslandQ* m_pSimulationIsland;
     int unkd0;
     int m_d4;
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
 struct SimulationIslandQ
@@ -1748,7 +1752,7 @@ void CollideSimQ::ProcessCollisionEntries(EntityQ** entities, int numEntities, v
                     int key = entity->m_d4;
                     if (!entitiesNeedingPsiCollisionDetection->LookupHashEntry(key, 0))
                     {
-                        entity->FUN_00c90510();
+                        entity->hkReferencedObject_addReference();
                         key = entity->m_d4;
                         entitiesNeedingPsiCollisionDetection->hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(getRouter().m_pStreamAllocator, key, entity);
                     }
@@ -1856,12 +1860,12 @@ namespace fnv_00d02da0 {
 // ---------------------------------------------------------------------------
 // The Havok multi-threaded simulation object.
 //
-// FUN_00d02da0 is the class destructor: it drops the four critical sections,
+// hkpMultiThreadedSimulation_Destructor is the class destructor: it drops the four critical sections,
 // hands the two streamed audio buffers back to the audio sink, resets the
 // three broad phase listeners and finally chains to the base class teardown.
 // ---------------------------------------------------------------------------
 
-extern int DAT_010c63bc;
+extern int hkpBroadPhaseListener_vftable; // src: EXE 0x010c63bc (old: DAT_010c63bc)
 
 // The audio sink reached through the global BSAudio instance.  Releasing a
 // streamed buffer is a virtual call: the routine lives in the fifth vtable
@@ -1926,7 +1930,7 @@ struct SimBase
     void hkpContinuousSimulation_dtor();
 };
 
-struct FUN_00d02da0 : SimBase
+struct hkpMultiThreadedSimulation_View2 : SimBase // src: XBOX_RETAIL_PDB 0x829e01b0 (old: FUN_00d02da0)
 {
     Listener m_listenerA;
     Listener m_listenerB;
@@ -1967,13 +1971,14 @@ struct FUN_00d02da0 : SimBase
     int unk138;
     int unk13c;
     CRITICAL_SECTION m_critical140;
-    ~FUN_00d02da0();
+    ~hkpMultiThreadedSimulation_View2();
 };
 
 // Destructor: deletes four critical sections, releases two buffers through the sink, resets three listener vtables, and calls BaseTeardown.
 // @fnv 0x00d02da0
+// src: XBOX_RETAIL_PDB 0x829e01b0
 // pdb: hkpMultiThreadedSimulation::~hkpMultiThreadedSimulation | hkpMultithreadedSimulation.obj | retail, object-file gap fill, high
-FUN_00d02da0::~FUN_00d02da0()
+hkpMultiThreadedSimulation_View2::~hkpMultiThreadedSimulation_View2()
 {
     DeleteCriticalSection(&m_critical140);
     DeleteCriticalSection(&m_critical100);
@@ -1997,7 +2002,7 @@ FUN_00d02da0::~FUN_00d02da0()
             sink->Release(m_audio6c.m_data, (items & 0x3fffffff) * 8);
         m_audio6c.Clear();
     }
-    m_listenerA.vptr = m_listenerB.vptr = m_listenerC.vptr = &DAT_010c63bc;
+    m_listenerA.vptr = m_listenerB.vptr = m_listenerC.vptr = &hkpBroadPhaseListener_vftable;
     hkpContinuousSimulation_dtor();
 }
 }  // namespace fnv_00d02da0
@@ -2040,7 +2045,7 @@ struct Logger
     virtual void unused2();
     virtual void Log(int level, unsigned int code, void* text, const char* file, int line);
 };
-extern Logger* DAT_01268360;
+extern Logger* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 struct MessageBuilder
 {
@@ -2130,7 +2135,7 @@ struct EventMeta
     char* begin14;
 };
 
-struct FUN_00d02e70_cls
+struct hkpMultiThreadedSimulation_View3 // src: XBOX_RETAIL_PDB 0x829e02b8 (old: FUN_00d02e70_cls)
 {
     int unk00;
     int unk04;
@@ -2156,7 +2161,7 @@ struct FUN_00d02e70_cls
 // pdb: hkpMultiThreadedSimulation::addToiEventWithCriticalSectionLock | hkpMultithreadedSimulation.obj | retail, string-set bridge, high
 // pdb params: processOutput, entry, criticalSection
 // pdb locals: assertBuf, ostr
-void FUN_00d02e70_cls::hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(char* processOutput, EventMeta* entry, CRITICAL_SECTION* criticalSection)
+void hkpMultiThreadedSimulation_View3::hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(char* processOutput, EventMeta* entry, CRITICAL_SECTION* criticalSection)
 {
     if (count34 == (capacity38 & 0x3fffffff))
     {
@@ -2164,7 +2169,7 @@ void FUN_00d02e70_cls::hkpMultiThreadedSimulation_addToiEventWithCriticalSection
         MessageBuilder message((char*)buffer, sizeof(buffer));
         message.ProcessAndReturnValue_00cc01c0(
             "Toi event queue full, consider using HK_COLLIDABLE_QUALITY_DEBRIS for some objects or increase hkpWorldCinfo::m_sizeOfToiEventQueue");
-        DAT_01268360->Log(1, 0xf0323454, (char*)buffer,
+        hkSingleton_s_instance_2->Log(1, 0xf0323454, (char*)buffer,
                           ".\\World\\Simulation\\Multithreaded\\hkpMultithreadedSimulation.cpp", 1015);
         message.FUN_00cc00e0();
         return;
@@ -2309,7 +2314,7 @@ void __cdecl sortPairList(PairList<TypedPair>& pairs)
     sortPairs(pairs.begin(), pairs.size(), pairLessThan);
 }
 
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 
 __declspec(selectany) extern const float DAT_0104da48 = 3.402820018375656e+38f;
 
@@ -3368,8 +3373,8 @@ struct StepWorld
 
     void IncrementCounter();
     void nullsub_6();
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
     void hkpWorld_unlock();
     int hkpWorld_getMemoryWatchDog();
 };
@@ -3774,7 +3779,7 @@ int Stepper::hkpMultiThreadedSimulation_finishMtStep(Job* jobQueue, Jobs* thread
                 }
             }
 
-            if (DAT_01269200 == 1)
+            if (hkOutOfMemoryState == 1)
                 break;
         }
 
@@ -3833,15 +3838,15 @@ int Stepper::hkpMultiThreadedSimulation_finishMtStep(Job* jobQueue, Jobs* thread
     {
 
         if (world->f08c)
-            world->FUN_00c91120();
+            world->hkpWorld_internal_executePendingOperations();
 
         if (world->f0a4 == 1 && world->f090)
-            world->UpdateFields_00c91140();
+            world->hkpWorld_internal_executePendingBodyOperations();
     }
 
     result = 0;
 
-    if (DAT_01269200 == 1)
+    if (hkOutOfMemoryState == 1)
     {
 
         result = 2;
@@ -3924,7 +3929,7 @@ int Stepper::hkpMultiThreadedSimulation_finishMtStep(Job* jobQueue, Jobs* thread
         v18();
         f0c0 = 0;
 
-        if (DAT_01269200 == 1)
+        if (hkOutOfMemoryState == 1)
             result = 3;
     }
 
@@ -6035,8 +6040,8 @@ struct SubObj
     {
         return m_78;
     }
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
 };
 
 struct ElemSub
@@ -6371,7 +6376,7 @@ struct Elem
     unsigned char unkE9_61;
     unsigned char unkE9_62;
     float m_14c;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct ParamObj
@@ -6507,7 +6512,7 @@ void ThisCls::hkpMultiThreadedSimulation_collideEntitiesNeedingPsiCollisionDetec
                 total++;
             }
         }
-        savedElem->FUN_00c905b0();
+        savedElem->hkReferencedObject_removeReference();
         i = entitiesNeedingPsiCollisionDetection->Next(i);
         Singleton* pSingleton4 = GetSingleton();
         DeallocCtx* ctx = pSingleton4->m_10;
@@ -6544,9 +6549,9 @@ void ThisCls::hkpMultiThreadedSimulation_collideEntitiesNeedingPsiCollisionDetec
     if (sub->m_94 == 0 && sub->m_9c == 0)
     {
         if (sub->m_8c != 0)
-            sub->FUN_00c91120();
+            sub->hkpWorld_internal_executePendingOperations();
         if (sub->m_a4 == 1 && sub->m_90 != 0)
-            sub->UpdateFields_00c91140();
+            sub->hkpWorld_internal_executePendingBodyOperations();
     }
     TraceBuffer* pTraceBuf2 = (TraceBuffer*)TlsGetValue(DAT_0126835c);
     if (pTraceBuf2->next < pTraceBuf2->end)

@@ -30,9 +30,10 @@ void NiPSysModifierCtlr::ProcessClone(CloningProcess& kCloning)
 // These routines are absent from the shared class declarations. The unused EDX
 // parameter preserves their thiscall stack arguments without another class copy.
 // @fnv 0x00c31500
+// src: XBOX_RETAIL_PDB 0x82882570
 // pdb: NiPSysModifierCtlr::SetTarget | NiPSysModifierCtlr.obj | retail, vtable slot, high
 // pdb params: pkTarget
-void __fastcall SetModifierTarget(NiPSysModifierCtlr* controller, void*, NiObjectNET* pkTarget)
+void __fastcall NiPSysModifierCtlr_SetTarget(NiPSysModifierCtlr* controller, void*, NiObjectNET* pkTarget)
 {
     controller->m_pkModifier = 0;
     controller->NiTimeController::SetTarget(pkTarget);
@@ -48,10 +49,11 @@ void __fastcall SaveModifierController(NiPSysModifierCtlr* controller, void*, Ni
 }
 
 // @fnv 0x00c313a0
+// src: XBOX_RETAIL_PDB 0x828823c0
 // pdb: NiPSysModifierCtlr::IsEqual | NiPSysModifierCtlr.obj | debug, call graph (shared callers), medium
 // pdb params: pkObject
 // pdb locals: pkDest
-unsigned char __fastcall IsModifierControllerEquivalent(NiPSysModifierCtlr* controller, void*, NiPSysModifierCtlr* other)
+unsigned char __fastcall NiPSysModifierCtlr_IsEqual(NiPSysModifierCtlr* controller, void*, NiPSysModifierCtlr* other)
 {
     if (!static_cast<const NiSingleInterpController*>(controller)->NiSingleInterpController::IsEqual(other))
         return 0;
@@ -71,10 +73,10 @@ unsigned char __fastcall IsModifierControllerEquivalent(NiPSysModifierCtlr* cont
     return controller->m_kModifierName.m_kHandle == other->m_kModifierName.m_kHandle;
 }
 
-extern int DAT_010c08ac;
+extern int NiPSysModifierCtlr_vftable; // src: EXE 0x010c08ac (old: DAT_010c08ac)
 extern int DAT_0109b220;
 extern int(__stdcall* DAT_00fdf1c4)(void* apMemory);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 void __fastcall DestroyTimeController(NiTimeController* controller);
 
@@ -85,7 +87,7 @@ void __fastcall DestroyTimeController(NiTimeController* controller);
 NiPSysModifierCtlr* __fastcall DestroyModifierController(NiPSysModifierCtlr* controller, void*, unsigned char acFlags)
 {
     int(__stdcall * pfnFree)(void*) = DAT_00fdf1c4;
-    *(volatile int*)controller = (int)&DAT_010c08ac;
+    *(volatile int*)controller = (int)&NiPSysModifierCtlr_vftable;
     char* pName = *(char* volatile*)&controller->m_kModifierName.m_kHandle;
     if (pName != (char*)DAT_0109b220)
     {
@@ -102,13 +104,13 @@ NiPSysModifierCtlr* __fastcall DestroyModifierController(NiPSysModifierCtlr* con
     DestroyTimeController(controller);
     if (acFlags & 1)
     {
-        FUN_00aa1460(controller, 0x40);
+        NiMemObject_OperatorDelete(controller, 0x40);
     }
     return controller;
 }
 
 namespace fnv_00c31530 {
-extern NiRTTI DAT_012024e0;
+extern NiRTTI NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b00 (old: DAT_012024e0)
 extern void* DAT_0109b220;
 
 struct NiParticleSystemRuntime
@@ -120,16 +122,17 @@ struct NiParticleSystemRuntime
 };
 
 // @fnv 0x00c31530
+// src: XBOX_RETAIL_PDB 0x828825b8
 // pdb: NiPSysModifierCtlr::InterpTargetIsCorrectType | NiPSysModifierCtlr.obj | retail, call graph (shared callers), high
 // pdb params: pkTarget
-bool __fastcall IsTargetParticleSystem(NiPSysModifierCtlr* controller, void*, NiParticleSystemRuntime* pkTarget)
+bool __fastcall NiPSysModifierCtlr_InterpTargetIsCorrectType(NiPSysModifierCtlr* controller, void*, NiParticleSystemRuntime* pkTarget)
 {
     if (pkTarget != 0)
     {
         const NiRTTI* pkRTTI = pkTarget->GetRTTI();
         while (pkRTTI != 0)
         {
-            if (pkRTTI == &DAT_012024e0)
+            if (pkRTTI == &NiParticleSystem_ms_RTTI)
             {
                 if (controller->m_kModifierName.m_kHandle != DAT_0109b220 && controller->m_pkTarget != 0)
                 {
@@ -157,7 +160,7 @@ void NiPSysModifierCtlr::LinkObject(NiStream& kStream)
         reinterpret_cast<NiParticleSystem*>(this)->FindModifier();
 }
 
-struct FUN_00c315b0_arr
+struct NiTArray_View38 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: FUN_00c315b0_arr)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -165,28 +168,28 @@ struct FUN_00c315b0_arr
     unsigned short m_iArrayLength;
     unsigned short unk0C;
     unsigned short m_iGrowBy;
-    void FUN_0096ad30(unsigned int newSize);
+    void NiTArray_SetSize_2(unsigned int newSize);
     void FUN_0096ae90(unsigned int index, void*& item);
 };
 
-extern void __stdcall FUN_00a390a0(FUN_00c315b0_arr* arr);
+extern void __stdcall NiSingleInterpController_GetViewerStrings(NiTArray_View38* arr);
 extern void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
-extern void* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, void* pcValue);
-extern void* DAT_012027c8;
+extern void* __cdecl NiGetViewerString_11(const char* pcPrefix, void* pcValue);
+extern void* NiPSysModifierCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091ba0 (old: DAT_012027c8)
 
 // @fnv 0x00c315b0
 // pdb: NiPSysModifierCtlr::GetViewerStrings | NiPSysModifierCtlr.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall AppendModifierInfo(NiPSysModifierCtlr* controller, void*, void* arg)
 {
-    FUN_00c315b0_arr* arr = (FUN_00c315b0_arr*)arg;
-    FUN_00a390a0(arr);
-    void* v1 = NiViewerStrings_NiGetViewerString_Title(DAT_012027c8);
+    NiTArray_View38* arr = (NiTArray_View38*)arg;
+    NiSingleInterpController_GetViewerStrings(arr);
+    void* v1 = NiViewerStrings_NiGetViewerString_Title(NiPSysModifierCtlr_ms_RTTI);
     unsigned int count = arr->m_iArrayLength;
     if (count >= arr->m_iCap)
     {
         arg = v1;
-        arr->FUN_0096ad30(count + arr->m_iGrowBy);
+        arr->NiTArray_SetSize_2(count + arr->m_iGrowBy);
     }
     else
     {
@@ -194,12 +197,12 @@ void __fastcall AppendModifierInfo(NiPSysModifierCtlr* controller, void*, void* 
     }
     arr->FUN_0096ae90(count, arg);
     void* pModifierName = controller->m_kModifierName.m_kHandle;
-    void* pNameString = NiGetViewerString_00a7d5e0("Modifier Name", pModifierName);
+    void* pNameString = NiGetViewerString_11("Modifier Name", pModifierName);
     count = arr->m_iArrayLength;
     if (count >= arr->m_iCap)
     {
         arg = pNameString;
-        arr->FUN_0096ad30(count + arr->m_iGrowBy);
+        arr->NiTArray_SetSize_2(count + arr->m_iGrowBy);
     }
     else
     {

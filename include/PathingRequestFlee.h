@@ -28,10 +28,10 @@ public:
     void SetCantOpenDoors(bool cantOpenDoors);
 
     void FUN_006d3b00(float);
-    void FUN_006d61e0(PathingAvoidNodeArray*);
-    void FUN_006d61e0(void*);
+    void PathingRequest_SetAvoidNodeArray(PathingAvoidNodeArray*);
+    void PathingRequest_SetAvoidNodeArray(void*);
     void PathingRequestClosePoint_SetMinDistance(float);
-    void FUN_006d1bc0(const PathingLocation&);
+    void PathingRequest_SetDestination(const PathingLocation&);
     void PathingRequest_SetNoDestination();
 
     float fMinFleeDistance; // src: XBOX_RETAIL_PDB +0xb0 (old: fleeRadius)

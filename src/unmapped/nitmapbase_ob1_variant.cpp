@@ -24,20 +24,20 @@ public:
 };
 
 extern int DAT_01189c40;
-struct FUN_00404b10_class
+struct SettingCollectionMap_View // src: XBOX_DEBUG_PDB 0x824a78b0 (old: FUN_00404b10_class)
 {
     void* m_p;
-    void __thiscall FUN_00404b90(int);
+    void __thiscall SettingCollectionMap_Constructor(int);
     void* __thiscall Initialize();
 };
-extern int DAT_01012188;
-struct FUN_00404d00_class
+extern int SettingCollection_vftable; // src: EXE 0x01012188 (old: DAT_01012188)
+struct SettingCollection_View6 // src: XBOX_DEBUG_PDB 0x824a7a40 (old: FUN_00404d00_class)
 {
     void* m_vtbl;
     unsigned char m_kPointB;
     int m_auiShapeKeys[0x41];
     int m_i;
-    FUN_00404d00_class();
+    SettingCollection_View6();
 };
 void* __cdecl FormHeap_Allocate(unsigned int size);
 extern void* DAT_011c8048;
@@ -51,11 +51,11 @@ struct SpawnedObj404a80
     }
 };
 void __cdecl EnsureSpawnedObj();
-class B90Base
+class SettingCollection_View5 // src: XBOX_DEBUG_PDB 0x824a7a40 (old: B90Base)
 {
   public:
-    B90Base();
-    virtual ~B90Base();
+    SettingCollection_View5();
+    virtual ~SettingCollection_View5();
 
     int unk004;
     int unk008;
@@ -130,11 +130,11 @@ struct B90Buffer
 
     int unk00;
 };
-class FUN_00404b90 : public B90Base
+class SettingCollectionMap_View4 : public SettingCollection_View5 // src: XBOX_DEBUG_PDB 0x824a78b0 (old: FUN_00404b90)
 {
   public:
-    FUN_00404b90(int iSize);
-    virtual ~FUN_00404b90();
+    SettingCollectionMap_View4(int iSize);
+    virtual ~SettingCollectionMap_View4();
 
     B90Buffer m_kBuffer;
 };
@@ -208,14 +208,14 @@ struct MapOwnerStandIn
     int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
     NiTPointerMap<unsigned int, void*> m_kFormatEntries;
 
-    void ReleaseStorage_00ec2e50();
+    void MoviePlayer_DeleteBinkPaths();
 };
 
 // @fnv 0x00ec2e50
-// src: GUESS 0x00ec2e50 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830aaf60
 // pdb: MoviePlayer::DeleteBinkPaths | MoviePlayer.obj | debug, object-file run extension, low
 // pdb locals: it, pfileName, ppath
-void MapOwnerStandIn::ReleaseStorage_00ec2e50()
+void MapOwnerStandIn::MoviePlayer_DeleteBinkPaths()
 {
     NiTMapIterator pos = m_kFormatEntries.GetFirstPos();
     while (pos)

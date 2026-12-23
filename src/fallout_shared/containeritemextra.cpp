@@ -146,21 +146,21 @@ bool __cdecl FloatEQ(float aX, float aY, float afPrecision)
         return aY - aX < afPrecision;
 }
 
-struct FUN_0040eb90_shell : public ContainerItemExtra
+struct ContainerItemExtra_View6 : public ContainerItemExtra // src: XBOX_DEBUG_PDB 0x824b85a0 (old: FUN_0040eb90_shell)
 {
     void ContainerItemExtra_AdjustHealthPercent(float);
 };
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 float __cdecl BSMIN(float, float);
 
 // @fnv 0x0040eb90
 // src: COMMUNITY 0x0040eb90
 // pdb: ContainerItemExtra::AdjustHealthPercent | ContainerItemExtra.obj | debug, upstream name already matches, high
 // pdb params: afHealthPerc
-void FUN_0040eb90_shell::ContainerItemExtra_AdjustHealthPercent(float afHealthPerc)
+void ContainerItemExtra_View6::ContainerItemExtra_AdjustHealthPercent(float afHealthPerc)
 {
-    m_fHealth = BSMAX_00404010(0.0f, BSMIN(1.0f, afHealthPerc));
+    m_fHealth = BSMAX_2(0.0f, BSMIN(1.0f, afHealthPerc));
 }
 
 struct Holder0040e9f0

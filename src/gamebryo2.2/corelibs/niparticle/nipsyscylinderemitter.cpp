@@ -32,7 +32,7 @@ void NiPSysCylinderEmitter::LoadBinary(NiStream& kStream)
     kStream.m_pkIstr->ReadFloat(m_fEmitterHeight);
 }
 
-extern void* DAT_010bd8b4;
+extern void* NiPSysCylinderEmitter_vftable; // src: EXE 0x010bd8b4 (old: DAT_010bd8b4)
 
 // @fnv 0x00c1fbf0
 // src: EXE 0x00c1fbf0
@@ -43,9 +43,9 @@ void* __cdecl NiPSysCylinderEmitter_CreateObject()
     BSFadeNode* pFadeNode = (BSFadeNode*)BSFadeNode::operator new(0x60);
     if (pFadeNode)
     {
-        pFadeNode->FUN_00c31af0();
+        pFadeNode->NiPSysVolumeEmitter_Constructor();
         *(float*)((char*)pFadeNode + 0x58) = 0.0f;
-        *(void**)pFadeNode = &DAT_010bd8b4;
+        *(void**)pFadeNode = &NiPSysCylinderEmitter_vftable;
         *(float*)((char*)pFadeNode + 0x5c) = 0.0f;
         return pFadeNode;
     }
@@ -73,9 +73,9 @@ BSFadeNode* NiPSysCylinderEmitter::CloneFadeNode(CloningProcess& kCloning)
     BSFadeNode* pkObject = (BSFadeNode*)BSFadeNode::operator new(0x60);
     if (pkObject)
     {
-        pkObject->FUN_00c31af0();
+        pkObject->NiPSysVolumeEmitter_Constructor();
         *(float*)((char*)pkObject + 0x58) = 0.0f;
-        *(void**)((char*)pkObject) = &DAT_010bd8b4;
+        *(void**)((char*)pkObject) = &NiPSysCylinderEmitter_vftable;
         *(float*)((char*)pkObject + 0x5c) = 0.0f;
     }
     else
@@ -88,32 +88,32 @@ BSFadeNode* NiPSysCylinderEmitter::CloneFadeNode(CloningProcess& kCloning)
     return pkObject;
 }
 
-extern void* g_01202508;
+extern void* NiPSysCylinderEmitter_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b28 (old: g_01202508)
 
-void __stdcall FUN_00c31db0(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
-char* __cdecl NiGetViewerString_00a7d550(char const*, float);
+void __stdcall NiPSysVolumeEmitter_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_2(void*);
+char* __cdecl NiGetViewerString_9(char const*, float);
 
 // @fnv 0x00c1fd00
 // pdb: NiPSysCylinderEmitter::GetViewerStrings | NiPSysCylinderEmitter.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiPSysCylinderEmitter::AppendShapeParams(StrArr* pkStrings)
 {
-    FUN_00c31db0(pkStrings);
+    NiPSysVolumeEmitter_GetViewerStrings(pkStrings);
 
-    char* string = _FUN_00a7d330(g_01202508);
+    char* string = NiGetViewerString_2(NiPSysCylinderEmitter_ms_RTTI);
     unsigned int index = pkStrings->m_usSize;
     if (!(index < pkStrings->m_usMaxSize))
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, string);
 
-    string = NiGetViewerString_00a7d550("Radius", m_fEmitterRadius);
+    string = NiGetViewerString_9("Radius", m_fEmitterRadius);
     index = pkStrings->m_usSize;
     if (!(index < pkStrings->m_usMaxSize))
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, string);
 
-    string = NiGetViewerString_00a7d550("Height", m_fEmitterHeight);
+    string = NiGetViewerString_9("Height", m_fEmitterHeight);
     index = pkStrings->m_usSize;
     if (!(index < pkStrings->m_usMaxSize))
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
@@ -168,7 +168,7 @@ void NiPSysCylinderEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform&
     kPosition.x = fRadius * fCos;
     kPosition.y = fRadius * fSin;
     kPosition.z = (RandomFloat0To1() - 0.5) * m_fEmitterHeight;
-    kPosition = static_cast<const NiTransform&>(kEmitterToPSys).ComputeValue_00524c40(kPosition);
+    kPosition = static_cast<const NiTransform&>(kEmitterToPSys).NiTransform_OperatorMultiply(kPosition);
     const NiMatrix3& kRotate = kEmitterToPSys.m_Rotate;
     NiPoint3 kResult;
     kResult.x = kRotate.m_pEntry[0][0] * kVelocity.x + kRotate.m_pEntry[0][1] * kVelocity.y +

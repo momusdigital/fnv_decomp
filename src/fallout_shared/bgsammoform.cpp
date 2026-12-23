@@ -81,17 +81,17 @@ bool __fastcall BGSAmmoForm_IsRockItLauncher(BGSAmmoForm* ammoForm)
 
 struct AmmoRecord
 {
-    int __thiscall FUN_00401170();
+    int __thiscall TESForm_GetFormType();
 };
 struct ComparisonInfo
 {
-    int __thiscall FUN_00484e60(int);
+    int __thiscall TESForm_GetFile(int);
     int __thiscall GetFormEditorIDLength();
-    unsigned int __thiscall GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int __thiscall TESForm_GetFormID();
 };
-void __cdecl ResolveFormID(void**, int);
+void __cdecl TESForm_AddCompileIndex(void**, int);
 void* __cdecl TESForm_GetFormByNumericID(void*);
-void __cdecl Warning_005b5e40(const char*, ...);
+void __cdecl crt_Warning(const char*, ...);
 extern const char str_0101a3c8[];
 extern const char str_0101a404[];
 extern const char str_0101a444[];
@@ -105,10 +105,10 @@ void BGSAmmoForm::InitItem(TESForm* apOwner)
     if (m_pAmmo)
     {
         void* oldAmmo = m_pAmmo;
-        ResolveFormID(&oldAmmo, reinterpret_cast<ComparisonInfo*>(apOwner)->FUN_00484e60(-1));
+        TESForm_AddCompileIndex(&oldAmmo, reinterpret_cast<ComparisonInfo*>(apOwner)->TESForm_GetFile(-1));
         m_pAmmo = static_cast<TESForm*>(TESForm_GetFormByNumericID(oldAmmo));
-        if (m_pAmmo && reinterpret_cast<AmmoRecord*>(m_pAmmo)->FUN_00401170() != 0x29 &&
-            reinterpret_cast<AmmoRecord*>(m_pAmmo)->FUN_00401170() != 0x55)
+        if (m_pAmmo && reinterpret_cast<AmmoRecord*>(m_pAmmo)->TESForm_GetFormType() != 0x29 &&
+            reinterpret_cast<AmmoRecord*>(m_pAmmo)->TESForm_GetFormType() != 0x55)
         {
             m_pAmmo = 0;
         }
@@ -118,18 +118,18 @@ void BGSAmmoForm::InitItem(TESForm* apOwner)
             {
                 if (reinterpret_cast<ComparisonInfo*>(apOwner)->GetFormEditorIDLength())
                 {
-                    Warning_005b5e40(str_0101a444, oldAmmo,
+                    crt_Warning(str_0101a444, oldAmmo,
                                  (reinterpret_cast<int(__thiscall*)(TESForm*)>(
                                      (*reinterpret_cast<void***>(apOwner))[0x130 / 4]))(apOwner));
                 }
                 else
                 {
-                    Warning_005b5e40(str_0101a404, oldAmmo, reinterpret_cast<DeallocHolder*>(apOwner)->_ref_0084e3a0());
+                    crt_Warning(str_0101a404, oldAmmo, reinterpret_cast<DeallocHolder*>(apOwner)->_ref_0084e3a0());
                 }
             }
             else
             {
-                Warning_005b5e40(str_0101a3c8, oldAmmo);
+                crt_Warning(str_0101a3c8, oldAmmo);
             }
         }
     }

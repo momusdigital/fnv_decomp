@@ -13,9 +13,9 @@ void AddMiscStat(MiscStatManager::MiscStat eStat, int delta)
 {
     if (delta == 0)
         return;
-    if (eStat < MS_COUNT && DAT_011c6d50[eStat])
+    if (eStat < MS_COUNT && MiscStatManager_StatList[eStat])
     {
-        DAT_011c6d50[eStat]->value += delta;
+        MiscStatManager_StatList[eStat]->value += delta;
         ChallengeManager::UpdateChallengeProgress(CHALLENGE_TYPE_CHALLENGE_TYPE_MISC_STAT, delta, 0, 0, (unsigned short)eStat, 0, 0);
         StatsMenu* menu = (StatsMenu*)((Tile*)Tile::FindMenuById(StatsMenu_GetClassStatic()))->GetMenu();
         if (menu)
@@ -27,25 +27,27 @@ void AddMiscStat(MiscStatManager::MiscStat eStat, int delta)
     }
 }
 
-// Copies each of the 0x2B ints from a1 into the second int field of the object pointed to by DAT_011c6d50[i].
+// Copies each of the 0x2B ints from a1 into the second int field of the object pointed to by MiscStatManager_StatList[i].
 // @fnv 0x004d5f20
-void CopyIntArrayToObjects(int* aiValues)
+// src: XBOX_RETAIL_PDB 0x8230db20
+void MiscStatManager_SetAll(int* aiValues)
 {
     for (int i = 0; i < 0x2B; ++i)
-        ((int*)DAT_011c6d50[i])[1] = aiValues[i];
+        ((int*)MiscStatManager_StatList[i])[1] = aiValues[i];
 }
 
-// Copies the second int of each of 43 entries from DAT_011c6d50 into the array pointed to by a1.
+// Copies the second int of each of 43 entries from MiscStatManager_StatList into the array pointed to by a1.
 // @fnv 0x004d5f60
-void CopyEntrySecondFields(int* paiOut)
+// src: XBOX_RETAIL_PDB 0x8230db60
+void MiscStatManager_GetAll(int* paiOut)
 {
     for (int i = 0; i < 43; ++i)
-        paiOut[i] = ((int*)DAT_011c6d50[i])[1];
+        paiOut[i] = ((int*)MiscStatManager_StatList[i])[1];
 }
 
-extern MiscStatEntry* DAT_011c6d50[];
+extern MiscStatEntry* MiscStatManager_StatList[]; // src: XBOX_RETAIL_PDB 0x83067448 (old: DAT_011c6d50)
 
-// Writes the misc stat count (43) and each stat's value from DAT_011c6d50 to the save buffer, using 0 for null entries.
+// Writes the misc stat count (43) and each stat's value from MiscStatManager_StatList to the save buffer, using 0 for null entries.
 // @fnv 0x004d5fa0
 // src: XBOX_RETAIL_PDB 0x004d5fa0
 // pdb: MiscStatManager::SaveGame | MiscStats.obj | retail, call graph, high
@@ -59,8 +61,8 @@ void MiscStatManager_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     for (; i < (unsigned int)nCount; ++i)
     {
         int nVal;
-        if (DAT_011c6d50[i])
-            nVal = *(int*)((char*)DAT_011c6d50[i] + 4);
+        if (MiscStatManager_StatList[i])
+            nVal = *(int*)((char*)MiscStatManager_StatList[i] + 4);
         else
             nVal = 0;
         int iSaveValue = nVal;

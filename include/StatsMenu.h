@@ -83,6 +83,6 @@ public:
     void RefreshMiscStat(MiscStatManager__MiscStatID value);
     void RefreshMiscStat(MiscStatManager::MiscStat value);
     void __thiscall RefreshHealingOptions();
-    void FUN_0071f700();
-    void* FUN_0071f6d0(unsigned int flags);
+    void StatsMenu_Destructor();
+    void* StatsMenu_ScalarDeletingDestructor(unsigned int flags);
 };

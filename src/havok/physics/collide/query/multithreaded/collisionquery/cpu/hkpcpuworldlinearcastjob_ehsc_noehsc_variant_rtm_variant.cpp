@@ -81,7 +81,7 @@ struct FUN_00df71c0_Class {
     float GetValue_00df71c0();
 };
 struct TargetBase { void CastAgainstCollidable(volatile Data *value); };
-struct FUN_00df72c0_class {
+struct hkCpuWorldLinearCastCollector_View5 { // src: XBOX_RETAIL_PDB 0x82afbf60 (old: FUN_00df72c0_class)
     int unk00;
     int unk04;
     void ForwardToBase(volatile Data *value);
@@ -221,7 +221,7 @@ struct DF7230LinearCastInput {
     const DF7230Dispatcher* m_pCollisionDispatcher;
 };
 
-struct DF7230CastCollector {
+struct hkCpuWorldLinearCastCollector_View3 { // src: XBOX_DEBUG_PDB 0x836e9918 (confidence: medium) (old: DF7230CastCollector)
     int unk00;
     int unk04;
     int unk08;
@@ -257,9 +257,9 @@ struct FUN_00df7320_Shape {
     signed char unk04;  // +0x04
     signed char unk05;  // +0x05
 };
-struct FUN_00df7320_Collector {
+struct hkCpuWorldLinearCastCollector_View2 { // src: XBOX_RETAIL_PDB 0x82afbfb8 (old: FUN_00df7320_Collector)
     float CastAgainstCollidable(FUN_00df7320_Shape* value);
-    float ProcessAndReturnValue_00df7320(FUN_00df7320_Shape* shape, FUN_00df7320_Shape* other);
+    float addBroadPhaseHandle(FUN_00df7320_Shape* shape, FUN_00df7320_Shape* other);
 };
 struct Base1 { virtual void FUN_00df7190(); };
 struct Base2 { virtual void FUN_00df7190(); };
@@ -274,13 +274,13 @@ struct DF71B0Primary {
 struct DF71B0Secondary {
     virtual void FUN_00df71b0();
 };
-struct DF71B0Object : DF71B0Primary, DF71B0Secondary {
-    DF71B0Object();
+struct hkCpuWorldLinearCastCollector_View : DF71B0Primary, DF71B0Secondary { // src: XBOX_RETAIL_PDB 0x82afbec8 (old: DF71B0Object)
+    hkCpuWorldLinearCastCollector_View();
 
 // @fnv 0x00df71b0
     virtual void FUN_00df71b0();
 };
-DF71B0Object::DF71B0Object()
+hkCpuWorldLinearCastCollector_View::hkCpuWorldLinearCastCollector_View()
 {
 }
 struct S_00df71d0_Heap {
@@ -306,7 +306,7 @@ struct S_00df71d0_B3 {
     virtual void f3() {}
     ~S_00df71d0_B3() {}
 };
-struct FUN_00df71d0 : hkpBroadPhaseCastCollector, hkKdTreeCastCollector, S_00df71d0_B2, S_00df71d0_B3 {
+struct hkCpuWorldLinearCastCollector_View4 : hkpBroadPhaseCastCollector, hkKdTreeCastCollector, S_00df71d0_B2, S_00df71d0_B3 { // src: XBOX_RETAIL_PDB 0x82afbec8 (old: FUN_00df71d0)
     int unk10;
     int unk14;
     int unk18;
@@ -339,13 +339,14 @@ struct FUN_00df71d0 : hkpBroadPhaseCastCollector, hkKdTreeCastCollector, S_00df7
     int unk84;
     int unk88;
     int unk8c;
-    FUN_00df71d0();
+    hkCpuWorldLinearCastCollector_View4();
 // @fnv 0x00df71d0
+// src: XBOX_RETAIL_PDB 0x82afbec8
 // pdb: hkCpuWorldLinearCastCollector::`scalar deleting destructor' | hkpCpuWorldLinearCastJob.obj | retail, vtable slot, high
-    virtual ~FUN_00df71d0() {}
+    virtual ~hkCpuWorldLinearCastCollector_View4() {}
     static void operator delete(void* p, unsigned int n) { hkMemoryRouter_getInstance()->heap().ReleaseBlock(p, n); }
 };
-FUN_00df71d0::FUN_00df71d0() {}
+hkCpuWorldLinearCastCollector_View4::hkCpuWorldLinearCastCollector_View4() {}
 
 typedef float hkReal;
 typedef signed char hkInt8;

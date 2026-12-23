@@ -24,36 +24,36 @@ struct Object
     void* unk00;
     unsigned short unk04;
     void hkpHavokSnapshot_ConvertListener_dtor();
-    Object* FUN_00cc0dd0(unsigned int flags);
+    Object* hkpHavokSnapshot_ConvertListener_ScalarDeletingDestructor(unsigned int flags);
 };
-struct D481D0StringPtr
+struct hkStringPtr_View9 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: D481D0StringPtr)
 {
     const char* m_pcText;
 
-    D481D0StringPtr();
+    hkStringPtr_View9();
     void operator=(const char* s);
 };
-struct D481D0Class
+struct hkClass_View10 // src: XBOX_RETAIL_PDB 0x82a2fd00 (confidence: medium) (old: D481D0Class)
 {
     const char* getName() const;
 };
 struct D481D0ReferencedObject;
-struct D481D0RefVariant
+struct hkRefVariant_View // src: XBOX_RETAIL_PDB 0x82a30cd8 (old: D481D0RefVariant)
 {
     D481D0ReferencedObject* m_ptr;
 
-    D481D0RefVariant() : m_ptr(0)
+    hkRefVariant_View() : m_ptr(0)
     {}
-    void set(D481D0ReferencedObject* obj, const D481D0Class* pClassInfo);
-    const D481D0Class* GetVariantValue() const;
+    void set(D481D0ReferencedObject* obj, const hkClass_View10* pClassInfo);
+    const hkClass_View10* GetVariantValue() const;
 };
 struct FUN_00d481d0
 {
-    D481D0StringPtr m_name;
-    D481D0StringPtr m_pClassName;
-    D481D0RefVariant m_pReferencedResource;
+    hkStringPtr_View9 m_name;
+    hkStringPtr_View9 m_pClassName;
+    hkRefVariant_View m_pReferencedResource;
 
-    FUN_00d481d0(const char* name, D481D0ReferencedObject* object, const D481D0Class* pClassInfo);
+    FUN_00d481d0(const char* name, D481D0ReferencedObject* object, const hkClass_View10* pClassInfo);
 };
 struct CC0D30Result
 {
@@ -69,8 +69,8 @@ struct CC0D30Registry
 extern CC0D30Registry g_CC0D30DefaultRegistry;
 CC0D30Result __cdecl hkpHavokSnapshot_saveUnderRootLevel(const void* data, const CC0D30Registry& registry, const void* pClassInfo, void* out,
                                   int flags);
-CC0D30Result __cdecl hkpHavokSnapshot_save_00cc0d30(const void* data, const void* writer, void* binaryFormat, int targetLayout);
-struct S_00cc0d60_A
+CC0D30Result __cdecl hkpHavokSnapshot_save_3(const void* data, const void* writer, void* binaryFormat, int targetLayout);
+struct hkpPhysicsData_View // src: XBOX_RETAIL_PDB 0x82a370a8 (old: S_00cc0d60_A)
 {
     int unk0;
     int unk4;
@@ -78,12 +78,12 @@ struct S_00cc0d60_A
     int unkC;
     int unk10;
     int unk14;
-    void FUN_00d4c220();
+    void hkpPhysicsData_Constructor();
     void hkpPhysicsData_populateFromWorld(void* world, int saveContactPoints);
-    void FUN_00d4c250();
+    void hkpPhysicsData_Destructor();
 };
-hkBool* hkpHavokSnapshot_save_00cc0d30(void** pa, S_00cc0d60_A* a, void* b, int c, int d);
-hkBool hkpHavokSnapshot_save_00cc0d60(void* a2, void* a3, int a4, int a5, int a6);
+hkBool* hkpHavokSnapshot_save_3(void** pa, hkpPhysicsData_View* a, void* b, int c, int d);
+hkBool hkpHavokSnapshot_save_4(void* a2, void* a3, int a4, int a5, int a6);
 struct Allocator
 {
     virtual void* unk0();
@@ -114,35 +114,35 @@ struct Obj70
 {
     unsigned int unk00;
     unsigned short m_04;
-    Obj70* FUN_00d4bab0(void* v);
+    Obj70* hkpStorageMeshShape_Constructor_2(void* v);
 };
 struct Obj110
 {
     unsigned int unk00;
     unsigned short m_04;
-    Obj110* FUN_00d4aa70(void* v);
+    Obj110* hkpStorageExtendedMeshShape_Constructor_2(void* v);
 };
 struct Obj80
 {
     unsigned int unk00;
     unsigned short m_04;
-    Obj80* FUN_00d49750(void* v);
+    Obj80* hkpStorageSampledHeightFieldShape_Constructor(void* v);
 };
 struct TypeMatcher
 {
     hkBool hkClass_isSuperClass(void* k);
 };
-struct GlobalObjectO2_00d472a0 : TypeMatcher
+struct hkClass_View7 : TypeMatcher // src: XBOX_RETAIL_PDB 0x82a2fd40 (old: GlobalObjectO2_00d472a0)
 {
 };
-extern GlobalObjectO2_00d472a0 g_01268f2c;
-extern GlobalObjectO2_00d472a0 g_01268e24;
-extern GlobalObjectO2_00d472a0 g_01268c5c;
-extern GlobalObjectO2_00d472a0 g_01268bcc;
-extern GlobalObjectO2_00d472a0 hkpStorageMeshShapeClass; // src: XBOX_RETAIL_PDB 0x01268eb4 (old: g_01268eb4/g_unk01268eb4)
-extern GlobalObjectO2_00d472a0 hkpStorageExtendedMeshShapeClass; // src: XBOX_RETAIL_PDB 0x01268d4c (old: DAT_01268d4c/g_01268d4c)
-extern GlobalObjectO2_00d472a0 hkpStorageSampledHeightFieldShapeClass; // src: XBOX_RETAIL_PDB 0x01268c14 (old: DAT_01268c14/g_01268c14)
-struct FUN_00cc08f0_cls
+extern hkClass_View7 hkpMeshShapeClass; // src: XBOX_RETAIL_PDB 0x830ff594 (old: g_01268f2c)
+extern hkClass_View7 hkpExtendedMeshShapeClass; // src: XBOX_RETAIL_PDB 0x830ff48c (old: g_01268e24)
+extern hkClass_View7 hkpSampledHeightFieldShapeClass; // src: XBOX_RETAIL_PDB 0x830ff2c4 (old: g_01268c5c)
+extern hkClass_View7 hkpRigidBodyClass; // src: XBOX_RETAIL_PDB 0x830ff24c (old: g_01268bcc)
+extern hkClass_View7 hkpStorageMeshShapeClass; // src: XBOX_RETAIL_PDB 0x01268eb4 (old: g_01268eb4/g_unk01268eb4)
+extern hkClass_View7 hkpStorageExtendedMeshShapeClass; // src: XBOX_RETAIL_PDB 0x01268d4c (old: DAT_01268d4c/g_01268d4c)
+extern hkClass_View7 hkpStorageSampledHeightFieldShapeClass; // src: XBOX_RETAIL_PDB 0x01268c14 (old: DAT_01268c14/g_01268c14)
+struct hkpHavokSnapshot_ConvertListener // src: XBOX_RETAIL_PDB 0x82998af0 (old: FUN_00cc08f0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -249,7 +249,7 @@ struct DirectoryString
     {}
     int ReplaceChar(char, char, int);
     int EndsWith(const char*) const;
-    DirectoryString& FUN_00d61df0(const char*);
+    DirectoryString& hkStringBuf_OperatorAddAssign(const char*);
     inline int length() const
     {
         return chars.count - 1;
@@ -279,11 +279,11 @@ struct InitBuffer : DirectoryString
         chars.data[0] = 0;
     }
 };
-struct FUN_00d61a50 : DirectoryString
+struct hkStringBuf_View4 : DirectoryString // src: XBOX_RETAIL_PDB 0x82a50e40 (old: FUN_00d61a50)
 {
-    __forceinline ~FUN_00d61a50()
+    __forceinline ~hkStringBuf_View4()
     {}
-    FUN_00d61a50(const char*);
+    hkStringBuf_View4(const char*);
 };
 
 struct DirectoryFlags
@@ -335,7 +335,7 @@ struct DirectoryOutput
     }
 };
 typedef const char*(__cdecl* DirectoryConvert)(const char*, DirectoryString&);
-extern DirectoryConvert DAT_011b3dc0;
+extern DirectoryConvert hkNativeFileSystem_s_havokToPlatformConvert; // src: XBOX_RETAIL_PDB 0x830384fc (old: DAT_011b3dc0)
 extern const char DAT_01063cbc[], DAT_0101ffbc[], DAT_01044c28[], DAT_010a2560[];
 enum DirectoryResult
 {
@@ -352,13 +352,13 @@ DirectoryResult __cdecl hkWin32ListDirectory(const char* pathIn, DirectoryOutput
 {
     InitBuffer path;
     {
-        FUN_00d61a50 normalized(pathIn);
+        hkStringBuf_View4 normalized(pathIn);
         if (normalized.length() > 0)
         {
             normalized.ReplaceChar('\\', '/', 1);
             if (!normalized.EndsWith(DAT_01063cbc))
-                normalized.FUN_00d61df0(DAT_01063cbc);
-            DAT_011b3dc0(normalized.text(), path);
+                normalized.hkStringBuf_OperatorAddAssign(DAT_01063cbc);
+            hkNativeFileSystem_s_havokToPlatformConvert(normalized.text(), path);
         }
     }
     DWORD attrs = GetFileAttributesA(path);
@@ -368,7 +368,7 @@ DirectoryResult __cdecl hkWin32ListDirectory(const char* pathIn, DirectoryOutput
     if (!valid)
         return DirectoryFailure;
     if (path.length())
-        path.FUN_00d61df0(DAT_0101ffbc);
+        path.hkStringBuf_OperatorAddAssign(DAT_0101ffbc);
     WIN32_FIND_DATAA found;
     HANDLE handle = FindFirstFileA(path, &found);
     hkBool more = handle != INVALID_HANDLE_VALUE;

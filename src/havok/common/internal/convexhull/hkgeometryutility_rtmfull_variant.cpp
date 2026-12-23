@@ -20,7 +20,7 @@ __forceinline void Vec4::operator=(const Vec4& q)
 
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp
 
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_View3 // src: XBOX_RETAIL_PDB 0x82a68828 (old: FUN_00d5a5e0_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -34,7 +34,7 @@ struct FUN_00d5a5e0_ctxA
     void FinishA();
 };
 
-struct FUN_00d5a5e0_ctxB
+struct hkgpConvexHull_BuildConfig // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a5e0_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -52,8 +52,8 @@ struct FUN_00d5a5e0_ctxB
 // pdb params: arInfo
 void __cdecl InitAndSetB(void* a1, int a2)
 {
-    FUN_00d5a5e0_ctxB b;
-    FUN_00d5a5e0_ctxA a;
+    hkgpConvexHull_BuildConfig b;
+    hkgpConvexHull_View3 a;
 
     a.InitA();
     b.InitB();
@@ -65,7 +65,7 @@ void __cdecl InitAndSetB(void* a1, int a2)
     a.FinishA();
 }
 
-struct FUN_00d5a630_ctxA
+struct hkgpConvexHull_View // src: XBOX_RETAIL_PDB 0x82a68620 (old: FUN_00d5a630_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -81,7 +81,7 @@ struct FUN_00d5a630_ctxA
     void FinishA();
 };
 
-struct FUN_00d5a630_ctxB
+struct hkgpConvexHull_BuildConfig_View // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a630_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -101,8 +101,8 @@ extern float DAT_0106ea1c;
 // pdb: bhkCharControllerShape::`scalar deleting destructor' | bhkCharControllerShape.obj | retail, object-file run extension, low
 void __cdecl hkGeometryUtility_createConvexGeometry(void* a1, int a2, int a3)
 {
-    FUN_00d5a630_ctxB b;
-    FUN_00d5a630_ctxA a;
+    hkgpConvexHull_BuildConfig_View b;
+    hkgpConvexHull_View a;
 
     a.InitA();
     b.InitB();
@@ -286,7 +286,7 @@ struct S00d5c060_Src
 
 char* __cdecl AllocateWithHeader(D5C110Allocator* alloc, int size);
 char* __cdecl hkMemoryRouter_easyFree(D5C110Allocator* owner, char* data);
-void __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(Vec4* self, char* data, int count, int flags, float scale);
+void __cdecl miniSphereRecurseCall(Vec4* self, char* data, int count, int flags, float scale);
 
 // @fnv 0x00d5c060
 // src: HAVOK_LIB 0x00d5c060
@@ -306,7 +306,7 @@ Vec4 hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* src, float s
         d[i].y = ((const float*)src->m_pData)[i * quad + 1];
         d[i].z = ((const float*)src->m_pData)[i * quad + 2];
     }
-    Hkgeometryutility_ProcessEntries_00d5beb0(&result, data, src->m_uiItemCount, 0, scale);
+    miniSphereRecurseCall(&result, data, src->m_uiItemCount, 0, scale);
     hkMemoryRouter_easyFree(&hkMemoryRouter_getInstance().heap(), data);
     return result;
 }
@@ -391,7 +391,7 @@ struct ObbGeom
 
     ObbGeom() : verts(0), numVerts(0), vcap(0x80000000), tris(0), numTris(0), tcap(0x80000000)
     {}
-    void FUN_00cce530();
+    void hkGeometry_Destructor();
 };
 
 struct ObbArr
@@ -413,10 +413,10 @@ struct ObbFlag
 void __cdecl hkArrayUtil__reserve(void*, void*, int, int);
 bool __cdecl getIsBoxGeometry(void* geom, void* halfExtents, void* transform, float tolerance);
 void __cdecl getMeanAndCovariance(void*, int, int, void*, void*, ObbFlag);
-void __cdecl HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(void*, void*, void*, void*, void*);
+void __cdecl hkGeometryUtility_getAxesFromCovariance(void*, void*, void*, void*, void*);
 
 // src: GUESS 0x00d5ae60 (confidence: low)
-static void Object_ProcessEntries_00d5ae60(const char* verts, const char* mat, int count, int stride, S4 extents,
+static void makeOBBUsingAxes(const char* verts, const char* mat, int count, int stride, S4 extents,
                                               S4 center)
 {
     int n = count / 3;
@@ -434,7 +434,7 @@ static void Object_ProcessEntries_00d5ae60(const char* verts, const char* mat, i
 }
 
 // src: GUESS 0x00d5b990 (confidence: low)
-static float Hkgeometryutility_UpdateState_00d5b990(S4 verts, S4 count, S4 src, int steps, int stride, char* dest)
+static float doSteepestDescent(S4 verts, S4 count, S4 src, int steps, int stride, char* dest)
 {
     *(int*)dest = stride + steps;
     int acc = verts.v + count.v + src.v + steps + stride + (int)dest;
@@ -490,7 +490,7 @@ void hkGeometryUtility_calcObb(const void* stridedVertsIn, ObbVec* halfExtents, 
             alloc.ReturnMemory(arr.m_data, (arr.m_cap & 0x3fffffff) * 16);
         arr.m_cap = 0x80000000;
         arr.m_data = 0;
-        geom.FUN_00cce530();
+        geom.hkGeometry_Destructor();
         return;
     }
 
@@ -502,22 +502,22 @@ void hkGeometryUtility_calcObb(const void* stridedVertsIn, ObbVec* halfExtents, 
     f.rot0.c1.q = _mm_setr_ps(DAT_01011d78, DAT_01012068, DAT_01011d78, DAT_01011d78);
     f.rot0.c2.q = _mm_setr_ps(DAT_01011d78, DAT_01011d78, DAT_01012068, DAT_01011d78);
 
-    Object_ProcessEntries_00d5ae60(data, (const char*)&f.rot0, count, 16, S4((int)&f.ext0), S4((int)&f.ctr0));
+    makeOBBUsingAxes(data, (const char*)&f.rot0, count, 16, S4((int)&f.ext0), S4((int)&f.ctr0));
     float vol0 = f.ext0.y() * f.ext0.x() * f.ext0.z();
     ObbFlag flag;
     flag.c = 0;
     getMeanAndCovariance((void*)data, count, 16, &f.cov, &f.ctr1, flag);
     char ok;
-    HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(&ok, &f.cov, &f.rot1.c0, &f.rot1.c1, &f.rot1.c2);
-    Object_ProcessEntries_00d5ae60(data, (const char*)&f.rot1, count, 16, S4((int)&f.ext1), S4((int)&f.ctr1));
+    hkGeometryUtility_getAxesFromCovariance(&ok, &f.cov, &f.rot1.c0, &f.rot1.c1, &f.rot1.c2);
+    makeOBBUsingAxes(data, (const char*)&f.rot1, count, 16, S4((int)&f.ext1), S4((int)&f.ctr1));
     float vol1 = f.ext1.y() * f.ext1.x() * f.ext1.z();
 
     if (mode == 2)
     {
-        vol0 = Hkgeometryutility_UpdateState_00d5b990(S4((int)data), S4(count), S4((int)&f.rot0), 20, 16, (char*)&f.rot0);
-        Object_ProcessEntries_00d5ae60(data, (const char*)&f.rot0, count, 16, S4((int)&f.ext0), S4((int)&f.ctr0));
-        vol1 = Hkgeometryutility_UpdateState_00d5b990(S4((int)data), S4(count), S4((int)&f.rot1), 20, 16, (char*)&f.rot1);
-        Object_ProcessEntries_00d5ae60(data, (const char*)&f.rot1, count, 16, S4((int)&f.ext1), S4((int)&f.ctr1));
+        vol0 = doSteepestDescent(S4((int)data), S4(count), S4((int)&f.rot0), 20, 16, (char*)&f.rot0);
+        makeOBBUsingAxes(data, (const char*)&f.rot0, count, 16, S4((int)&f.ext0), S4((int)&f.ctr0));
+        vol1 = doSteepestDescent(S4((int)data), S4(count), S4((int)&f.rot1), 20, 16, (char*)&f.rot1);
+        makeOBBUsingAxes(data, (const char*)&f.rot1, count, 16, S4((int)&f.ext1), S4((int)&f.ctr1));
     }
 
     LocalM128 pickedCtr;
@@ -552,7 +552,7 @@ void hkGeometryUtility_calcObb(const void* stridedVertsIn, ObbVec* halfExtents, 
         alloc2.ReturnMemory(arr.m_data, (arr.m_cap & 0x3fffffff) * 16);
     arr.m_cap = 0x80000000;
     arr.m_data = 0;
-    geom.FUN_00cce530();
+    geom.hkGeometry_Destructor();
 }
 }  // namespace fnv_00d5d270
 
@@ -567,7 +567,7 @@ extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 
 extern const float DAT_01012054;
 
-static Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* res, Vec4* p0, Vec4* p1, float t);
+static Vec4* makeSphere(Vec4* res, Vec4* p0, Vec4* p1, float t);
 
 // src: GUESS 0x00d5bb80 (confidence: low)
 static Vec4* Object_ProcessAndReturnValue_00d5bb80(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, float t)
@@ -590,10 +590,10 @@ static Vec4* Object_ComputeValue_00d5bce0(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p
 }
 
 // @fnv 0x00d5beb0
-// src: GUESS 0x00d5beb0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a49cd8 (confidence: medium)
 // pdb: miniSphereRecurseCall | hkGeometryUtility.obj | retail, object-file run extension, low
 // pdb params: verts, numVerts, supportSize, radiusEpsilon
-LocalM128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(LocalM128* out, Vec4* pts, int count, int depth, float t)
+LocalM128* __cdecl miniSphereRecurseCall(LocalM128* out, Vec4* pts, int count, int depth, float t)
 {
     Vec4 rA;
     Vec4 rB;
@@ -612,7 +612,7 @@ LocalM128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(LocalM128* out, Vec
         *out = *(LocalM128*)&rA;
         break;
     case 2:
-        *out = *(LocalM128*)Hkgeometryutilityfull_UpdateState_00d5bb10(&rA, (Vec4*)&pts[-1], (Vec4*)&pts[-2], t);
+        *out = *(LocalM128*)makeSphere(&rA, (Vec4*)&pts[-1], (Vec4*)&pts[-2], t);
         break;
     case 3:
         *out = *(LocalM128*)Object_ProcessAndReturnValue_00d5bb80(&rB, (Vec4*)&pts[-1], (Vec4*)&pts[-2], (Vec4*)&pts[-3], t);
@@ -642,7 +642,7 @@ LocalM128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(LocalM128* out, Vec
                 pts[k - 1].v = *(LocalM128*)&rA;
             }
 
-            *out = *Hkgeometryutility_ProcessEntries_00d5beb0((LocalM128*)&rB, pts + 1, i, depth + 1, t);
+            *out = *miniSphereRecurseCall((LocalM128*)&rB, pts + 1, i, depth + 1, t);
         }
     }
 
@@ -749,7 +749,7 @@ struct ObbWord
 
 extern "C" int obbMix(int);
 // src: GUESS 0x00d5ae60 (confidence: low)
-static void Object_ProcessEntries_00d5ae60(const float* verts, int count, int stride, ObbWord ext,
+static void makeOBBUsingAxes(const float* verts, int count, int stride, ObbWord ext,
                                               const ObbAxis* axes, ObbWord pos)
 {
     int triangles = count / 3;
@@ -767,7 +767,7 @@ static void Object_ProcessEntries_00d5ae60(const float* verts, int count, int st
 }
 
 // src: GUESS 0x00d5b0c0 (confidence: low)
-static float Object_ProcessAndReturnValue_00d5b0c0(const float* verts, int count, int stride, const ObbAxis* axes)
+static float getVolumeFromAxes(const float* verts, int count, int stride, const ObbAxis* axes)
 {
     ObbAxis tmp[3];
     tmp[0] = axes[0];
@@ -779,11 +779,11 @@ static float Object_ProcessAndReturnValue_00d5b0c0(const float* verts, int count
     tmp[2].cross(axes[0], axes[1]);
     tmp[2].normalize();
     ObbAxis position, extents;
-    Object_ProcessEntries_00d5ae60(verts, count, stride, ObbWord((int)&extents), tmp, ObbWord((int)&position));
+    makeOBBUsingAxes(verts, count, stride, ObbWord((int)&extents), tmp, ObbWord((int)&position));
     return extents(1) * extents(0) * extents(2);
 }
 // src: GUESS 0x00d5b440 (confidence: low)
-static void Object_ProcessEntries_00d5b440(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
+static void takeStepAxes(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -802,17 +802,17 @@ inline float obbRoot(float f)
     return (float)sqrt((double)f);
 }
 // @fnv 0x00d5b640
-// src: GUESS 0x00d5b640 (confidence: low)
-static float Object_ProcessEntries_00d5b640(const float* vertexArray, int numVertices, int striding,
+// src: XBOX_RETAIL_PDB 0x82a490a0
+static float lineMinimize(const float* vertexArray, int numVertices, int striding,
                                                const ObbAxis* axes, float stepIn, ObbAxis* direction, int maxIter)
 {
     float fb = 0;
     float fc = 0;
     float a = 0;
-    float fa = Object_ProcessAndReturnValue_00d5b0c0(vertexArray, numVertices, striding, axes);
+    float fa = getVolumeFromAxes(vertexArray, numVertices, striding, axes);
     ObbAxis tempAxes[3];
-    Object_ProcessEntries_00d5b440(axes, direction, stepIn, tempAxes);
-    float fTemp = Object_ProcessAndReturnValue_00d5b0c0(vertexArray, numVertices, striding, tempAxes);
+    takeStepAxes(axes, direction, stepIn, tempAxes);
+    float fTemp = getVolumeFromAxes(vertexArray, numVertices, striding, tempAxes);
     float b, c;
     if (fTemp < fa)
     {
@@ -822,8 +822,8 @@ static float Object_ProcessEntries_00d5b640(const float* vertexArray, int numVer
         for (int i = 0; i < maxIter; i++)
         {
             c *= double(1.2f);
-            Object_ProcessEntries_00d5b440(axes, direction, c, tempAxes);
-            fc = Object_ProcessAndReturnValue_00d5b0c0(vertexArray, numVertices, striding, tempAxes);
+            takeStepAxes(axes, direction, c, tempAxes);
+            fc = getVolumeFromAxes(vertexArray, numVertices, striding, tempAxes);
             if (fb < fc)
                 break;
             else
@@ -843,8 +843,8 @@ static float Object_ProcessEntries_00d5b640(const float* vertexArray, int numVer
         for (int i = 0; i < maxIter; i++)
         {
             b = (a + b) * 0.5;
-            Object_ProcessEntries_00d5b440(axes, direction, b, tempAxes);
-            fb = Object_ProcessAndReturnValue_00d5b0c0(vertexArray, numVertices, striding, tempAxes);
+            takeStepAxes(axes, direction, b, tempAxes);
+            fb = getVolumeFromAxes(vertexArray, numVertices, striding, tempAxes);
             if (fb < fa && fb < fc)
                 break;
             if (i == maxIter - 1)
@@ -862,8 +862,8 @@ static float Object_ProcessEntries_00d5b640(const float* vertexArray, int numVer
         if (lengthAb > lengthBc)
         {
             x = b - GoldenRatio * lengthAb;
-            Object_ProcessEntries_00d5b440(axes, direction, x, tempAxes);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(vertexArray, numVertices, striding, tempAxes);
+            takeStepAxes(axes, direction, x, tempAxes);
+            fx = getVolumeFromAxes(vertexArray, numVertices, striding, tempAxes);
             if (fx < fb)
             {
                 c = b;
@@ -880,8 +880,8 @@ static float Object_ProcessEntries_00d5b640(const float* vertexArray, int numVer
         else
         {
             x = b + GoldenRatio * lengthBc;
-            Object_ProcessEntries_00d5b440(axes, direction, x, tempAxes);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(vertexArray, numVertices, striding, tempAxes);
+            takeStepAxes(axes, direction, x, tempAxes);
+            fx = getVolumeFromAxes(vertexArray, numVertices, striding, tempAxes);
             if (fx < fb)
             {
                 a = b;
@@ -905,7 +905,7 @@ extern volatile int obbCount, obbStride, obbIter;
 extern volatile float obbStep, obbAnswer;
 void obbCaller()
 {
-    obbAnswer = Object_ProcessEntries_00d5b640(obbVerts, obbCount, obbStride, obbAxes, obbStep, obbDir, obbIter);
+    obbAnswer = lineMinimize(obbVerts, obbCount, obbStride, obbAxes, obbStep, obbDir, obbIter);
 }
 
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
@@ -1046,7 +1046,7 @@ __forceinline float axisInvSqrt(float f)
 }
 
 // src: GUESS 0x00d5ae60 (confidence: low)
-static void Object_ProcessEntries_00d5ae60(const float* data, int count, int stride, Axis& size, const Axis* axes,
+static void makeOBBUsingAxes(const float* data, int count, int stride, Axis& size, const Axis* axes,
                                               Axis& center)
 {
     Axis lower;
@@ -1099,7 +1099,7 @@ static void Object_ProcessEntries_00d5ae60(const float* data, int count, int str
 }
 
 // src: GUESS 0x00d5b0c0 (confidence: low)
-static float Object_ProcessAndReturnValue_00d5b0c0(const float* data, int count, int stride, const Axis* axes)
+static float getVolumeFromAxes(const float* data, int count, int stride, const Axis* axes)
 {
     Axis adjusted[3];
     adjusted[0] = axes[0];
@@ -1112,25 +1112,25 @@ static float Object_ProcessAndReturnValue_00d5b0c0(const float* data, int count,
     adjusted[2].normalize3();
     Axis center;
     Axis size;
-    Object_ProcessEntries_00d5ae60(data, count, stride, size, adjusted, center);
+    makeOBBUsingAxes(data, count, stride, size, adjusted, center);
     return size(0) * size(1) * size(2);
 }
 
 // src: GUESS 0x00d5b2a0 (confidence: low)
-static void Object_ProcessEntries_00d5b2a0(const float* data, int count, int stride, const Axis* axes, float delta,
+static void getVolumeGradient(const float* data, int count, int stride, const Axis* axes, float delta,
                                               Axis* direction)
 {
     Axis changed[3];
     changed[0] = axes[0];
     changed[1] = axes[1];
-    float base = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, axes);
+    float base = getVolumeFromAxes(data, count, stride, axes);
     float invDelta = 1 / delta;
     for (int row = 0; row < 2; ++row)
     {
         for (int col = 0; col < 3; ++col)
         {
             changed[row](col) += delta;
-            float volume = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            float volume = getVolumeFromAxes(data, count, stride, changed);
             direction[row](col) = (volume - base) * invDelta;
             changed[row](col) = axes[row](col);
         }
@@ -1146,7 +1146,7 @@ static void Object_ProcessEntries_00d5b2a0(const float* data, int count, int str
 }
 
 // src: GUESS 0x00d5b440 (confidence: low)
-static void Object_ProcessEntries_00d5b440(const Axis* input, Axis* direction, float step, Axis* output)
+static void takeStepAxes(const Axis* input, Axis* direction, float step, Axis* output)
 {
     for (int axis = 0; axis < 2; ++axis)
     {
@@ -1162,15 +1162,15 @@ static void Object_ProcessEntries_00d5b440(const Axis* input, Axis* direction, f
 }
 
 // src: GUESS 0x00d5b640 (confidence: low)
-static float Object_ProcessEntries_00d5b640(const float* data, int count, int stride, const Axis* axes, float start,
+static float lineMinimize(const float* data, int count, int stride, const Axis* axes, float start,
                                                Axis* direction, int limit)
 {
     float fb = 0, fc = 0;
     float a = 0;
-    float fa = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, axes);
+    float fa = getVolumeFromAxes(data, count, stride, axes);
     Axis changed[3];
-    Object_ProcessEntries_00d5b440(axes, direction, start, changed);
-    float trial = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+    takeStepAxes(axes, direction, start, changed);
+    float trial = getVolumeFromAxes(data, count, stride, changed);
     float b, c;
     if (fa > trial)
     {
@@ -1180,8 +1180,8 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
         for (int iter = 0; iter < limit; ++iter)
         {
             c *= 1.2f;
-            Object_ProcessEntries_00d5b440(axes, direction, c, changed);
-            fc = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            takeStepAxes(axes, direction, c, changed);
+            fc = getVolumeFromAxes(data, count, stride, changed);
             if (fc > fb)
                 break;
             else
@@ -1201,8 +1201,8 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
         for (int iter = 0; iter < limit; ++iter)
         {
             b = (a + b) * 0.5;
-            Object_ProcessEntries_00d5b440(axes, direction, b, changed);
-            fb = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            takeStepAxes(axes, direction, b, changed);
+            fb = getVolumeFromAxes(data, count, stride, changed);
             if (fa > fb && fc > fb)
                 break;
             if (iter == limit - 1)
@@ -1220,8 +1220,8 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
         if (bc < ab)
         {
             x = b - golden * ab;
-            Object_ProcessEntries_00d5b440(axes, direction, x, changed);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            takeStepAxes(axes, direction, x, changed);
+            fx = getVolumeFromAxes(data, count, stride, changed);
             if (fb > fx)
             {
                 c = b;
@@ -1238,8 +1238,8 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
         else
         {
             x = b + golden * bc;
-            Object_ProcessEntries_00d5b440(axes, direction, x, changed);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            takeStepAxes(axes, direction, x, changed);
+            fx = getVolumeFromAxes(data, count, stride, changed);
             if (fb > fx)
             {
                 a = b;
@@ -1258,13 +1258,13 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
 }
 
 // @fnv 0x00d5b990
-// src: GUESS 0x00d5b990 (confidence: low)
-static float Hkgeometryutility_UpdateState_00d5b990(const float* data, int count, int stride, const Axis* initial,
+// src: XBOX_RETAIL_PDB 0x82a49308
+static float doSteepestDescent(const float* data, int count, int stride, const Axis* initial,
                                                Axis* result, int limit)
 {
     float delta = 0.0001f;
     float step = 0.001f;
-    float volume = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, initial);
+    float volume = getVolumeFromAxes(data, count, stride, initial);
     result[0] = initial[0];
     result[1] = initial[1];
     result[2] = initial[2];
@@ -1275,13 +1275,13 @@ static float Hkgeometryutility_UpdateState_00d5b990(const float* data, int count
         previous[0] = result[0];
         previous[1] = result[1];
         previous[2] = result[2];
-        Object_ProcessEntries_00d5b2a0(data, count, stride, result, delta, direction);
-        step = Object_ProcessEntries_00d5b640(data, count, stride, result, step, direction, limit);
+        getVolumeGradient(data, count, stride, result, delta, direction);
+        step = lineMinimize(data, count, stride, result, step, direction, limit);
         if (step < 0.0)
             break;
-        Object_ProcessEntries_00d5b440(result, direction, step, result);
+        takeStepAxes(result, direction, step, result);
         float lastVolume = volume;
-        volume = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, result);
+        volume = getVolumeFromAxes(data, count, stride, result);
         if (lastVolume < volume)
         {
             volume = lastVolume;
@@ -1303,7 +1303,7 @@ extern Axis* volatile probeOutput;
 extern volatile float probeSink;
 void runProbe()
 {
-    probeSink = Hkgeometryutility_UpdateState_00d5b990(probeData, probeCount, probeStride, probeAxes, probeOutput, probeLimit);
+    probeSink = doSteepestDescent(probeData, probeCount, probeStride, probeAxes, probeOutput, probeLimit);
 }
 
 extern float DAT_01016248;
@@ -1361,8 +1361,8 @@ inline void setAdd(Vec4& vector, const Vec4& a, const Vec4& b)
 }
 
 // @fnv 0x00d5bb10
-// src: GUESS 0x00d5bb10 (confidence: low)
-Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* result, Vec4* first, Vec4* second, float radius)
+// src: XBOX_RETAIL_PDB 0x82a499f0
+Vec4* makeSphere(Vec4* result, Vec4* first, Vec4* second, float radius)
 {
     using namespace sphere_pair_build;
     const Vec4* a = reinterpret_cast<const Vec4*>(first);

@@ -19,9 +19,9 @@ public:
     P3 ApplyScaled(float scale);
     void Set(float fX, float fY, float fZ);
     float Length() const;
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength() const;
 
-    __declspec(noalias) void Unitize_004a0c10();
+    __declspec(noalias) void NiPoint3_Unitize_2();
     void FUN_006815c0();
     P3 SubtractIntoVector(P3* rhs);
     NiPoint3 SubtractIntoVector(const NiPoint3& rhs) const;

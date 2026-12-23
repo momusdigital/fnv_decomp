@@ -19,9 +19,9 @@ class CameraPathManager
     NiFormArray* GetPathArray();
     void AddCameraPath(BGSCameraPath*);
 };
-extern CameraPathManager* DAT_011ca700;
+extern CameraPathManager* pCameraPathManager; // src: XBOX_RETAIL_PDB 0x8306a798 (old: DAT_011ca700)
 BGSCameraPath* __cdecl GetTextureResourcePath();
-class FUN_005a71d0
+class TwoValues_View // src: XBOX_DEBUG_PDB 0x827b1380 (old: FUN_005a71d0)
 {
   public:
     unsigned int parent, previous;

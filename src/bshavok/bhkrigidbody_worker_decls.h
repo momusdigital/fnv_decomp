@@ -12,9 +12,9 @@
 #include "NiPoint3.h"
 class NiQuaternion;
 
-extern __declspec(align(16)) float DAT_01267e30;
-extern __declspec(align(16)) float DAT_012683b0;
-extern NiRTTI DAT_012681c0;
+extern __declspec(align(16)) float hkVector4Zero;
+extern __declspec(align(16)) float hkQuaternionIdentity;
+extern NiRTTI bhkRigidBody_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe98c (old: DAT_012681c0)
 extern float DAT_01022958;
 extern float DAT_010c60d8;
 

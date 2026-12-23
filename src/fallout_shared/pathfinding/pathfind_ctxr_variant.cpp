@@ -29,7 +29,7 @@ struct TriX
 };
 struct MeshX
 {
-    TriX* FUN_005582f0(unsigned short t);
+    TriX* NavMesh_GetTriangle(unsigned short t);
     const NiPoint3& GetVertex_0068f0a0(unsigned short v);
 };
 struct ArrD
@@ -614,7 +614,7 @@ bool __cdecl Pathing_FindClosePointViaNavMesh(void* apRequest, NiPoint3* apRetPt
         return false;
     Elem20 elem = *arrD3.GetIndexedValue_006b3160(arrD3.FUN_0044ddc0() - 1);
     NiPoint3 pts[3];
-    TriX* triPtr7 = ((MeshX*)elem.mesh)->FUN_005582f0(elem.tri);
+    TriX* triPtr7 = ((MeshX*)elem.mesh)->NavMesh_GetTriangle(elem.tri);
     *(NiPoint3*)&pts[0] = ((MeshX*)elem.mesh)->GetVertex_0068f0a0(triPtr7->GetVert_005582d0(0));
     *(NiPoint3*)&pts[1] = ((MeshX*)elem.mesh)->GetVertex_0068f0a0(triPtr7->GetVert_005582d0(1));
     *(NiPoint3*)&pts[2] = ((MeshX*)elem.mesh)->GetVertex_0068f0a0(triPtr7->GetVert_005582d0(2));

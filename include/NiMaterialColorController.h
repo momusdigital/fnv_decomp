@@ -9,7 +9,7 @@ public:
     virtual bool IsEqual(NiObject* object) const;
 
     NiMaterialColorController* Clone(CloningProcess& process);
-    const char* GetChannelName();
+    const char* GetCtlrID();
     NiMaterialColorController* Destroy(int flags);
 
     unsigned short m_uiObjectFlags;

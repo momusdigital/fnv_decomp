@@ -17,7 +17,7 @@ class CameraPathManager
     void CreateDefaultPath();
     static BGSCameraPath* GetTextureResourcePath();
     void UpdateCameraPaths();
-    void DestroyCameraPaths();
+    void BGSCameraPathManager_DestroyRootPathArrayForms();
     TESFile* BGSCameraPathManager_GetCameraPathToPlay(unsigned int apActionRef, unsigned int apTargetRef);
 
   protected:

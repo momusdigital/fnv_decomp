@@ -24,5 +24,5 @@ public:
     bool HavokError_isReportEnabled(const char* path, int value);
 
     int Warning(int type, int id, const char* desc, const char* file, int line);
-    void __thiscall enableAll_00625650();
+    void __thiscall HavokError_enableAll();
 };

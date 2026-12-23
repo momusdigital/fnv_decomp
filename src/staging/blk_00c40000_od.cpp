@@ -57,8 +57,8 @@ void __thiscall FUN_00c40990_Class::SetVtableAndProcessState_00c40990()
     *(int*)this = (int)&DAT_010c1670;
 }
 
-struct FUN_00c42b60_class {
-    int __thiscall CopyData_00c42b80();
+struct LockFreeQueue_LockFreeQueueInterface { // src: XBOX_RETAIL_PDB 0x82851500 (old: FUN_00c42b60_class)
+    int __thiscall LockFreeQueue_LockFreeQueueInterface_ScanForDeletedNodes_2();
     int a;
     int b;
     void ProcessEntries_00c42b60();
@@ -66,10 +66,10 @@ struct FUN_00c42b60_class {
 
 // @fnv 0x00c42b60
 // src: GUESS 0x00c42b60 (confidence: low)
-void FUN_00c42b60_class::ProcessEntries_00c42b60()
+void LockFreeQueue_LockFreeQueueInterface::ProcessEntries_00c42b60()
 {
     while (*(int*)((char*)this + 0xc))
-        CopyData_00c42b80();
+        LockFreeQueue_LockFreeQueueInterface_ScanForDeletedNodes_2();
 }
 
 void __cdecl EnsureArenaAllocated(void*);
@@ -100,26 +100,26 @@ int __thiscall FUN_00c430a0_class::BSXFlags_CreateClone(int)
     return (int)this;
 }
 
-struct FUN_00c430b0_class {
+struct BSXFlags_View3 { // src: XBOX_DEBUG_PDB 0x830bfed0 (old: FUN_00c430b0_class)
     void __thiscall NiIntegerExtraData_CopyMembers(int pDest, int kCloning);
-    void __thiscall ForwardCall_00c430b0(int a1, int a2);
+    void __thiscall CopyMembers(int a1, int a2);
 };
 
 // @fnv 0x00c430b0
-// src: GUESS 0x00c430b0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830bfed0
 // pdb: BSXFlags::CopyMembers | BSXFlags.obj | debug, object-file run extension, low
 // pdb params: pDest, arCloneData
-void __thiscall FUN_00c430b0_class::ForwardCall_00c430b0(int a1, int a2)
+void __thiscall BSXFlags_View3::CopyMembers(int a1, int a2)
 {
     NiIntegerExtraData_CopyMembers(a1, a2);
 }
 
 struct NiStream;
-struct FUN_00c430d0 : public NiIntegerExtraData { void LoadBinary(NiStream&); };
+struct BSXFlags_View9 : public NiIntegerExtraData { void LoadBinary(NiStream&); };
 // @fnv 0x00c430d0
 // pdb: BSXFlags::LoadBinary | BSXFlags.obj | debug, vtable slot, medium
 // pdb params: arStream
-void FUN_00c430d0::LoadBinary(NiStream& stream)
+void BSXFlags_View9::LoadBinary(NiStream& stream)
 {
     NiIntegerExtraData::LoadBinary(stream);
 }
@@ -144,7 +144,7 @@ bool NiBinaryExtraData::BSXFlags_RegisterStreamables(void* arStream)
 }
 
 struct FUN_00c43140_StandIn {
-    void FUN_00a9a4e0(int a);
+    void NiFloatExtraData_SaveBinary(int a);
     void BSXFlags_SaveBinary(int arStream);
 };
 
@@ -154,7 +154,7 @@ struct FUN_00c43140_StandIn {
 // pdb params: arStream
 void FUN_00c43140_StandIn::BSXFlags_SaveBinary(int arStream)
 {
-    FUN_00a9a4e0(arStream);
+    NiFloatExtraData_SaveBinary(arStream);
 }
 
 
@@ -175,16 +175,16 @@ char NiStringExtraData::BSXFlags_IsEqual(const char* apObject)
 }
 
 struct NiFixedString;
-extern NiFixedString* DAT_01202ddc;
+extern NiFixedString* BSXFlags_pTag; // src: XBOX_RETAIL_PDB 0x8308f79c (confidence: medium) (old: DAT_01202ddc)
 // @fnv 0x00c43470
 // src: XBOX_PDB 0x00c43470
 // pdb: BSXFlags::Init | BSXFlags.obj | debug, upstream name already matches, high
 void NiAVObject::BSXFlags_Init()
 {
-    SetName(*DAT_01202ddc);
+    SetName(*BSXFlags_pTag);
 }
 
-extern "C" void* g_01202de0;
+extern "C" void* BSXFlags_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308f7a0 (old: g_01202de0)
 
 struct FUN_00c43650_Class {
     void* __thiscall BSXFlags_GetRTTI();
@@ -194,11 +194,11 @@ struct FUN_00c43650_Class {
 // src: COMMUNITY 0x00c43650
 void* __thiscall FUN_00c43650_Class::BSXFlags_GetRTTI()
 {
-    return &g_01202de0;
+    return &BSXFlags_ms_RTTI;
 }
 
 
-struct FUN_00c43900_class {
+struct BSValueNode_View5 { // src: XBOX_DEBUG_PDB 0x830c0838 (old: FUN_00c43900_class)
     void __thiscall BSValueNode_LinkObject(void* arStream);
 };
 
@@ -206,12 +206,12 @@ struct FUN_00c43900_class {
 // src: XBOX_PDB 0x00c43900
 // pdb: BSValueNode::LinkObject | BSValueNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c43900_class::BSValueNode_LinkObject(void* arStream)
+void __thiscall BSValueNode_View5::BSValueNode_LinkObject(void* arStream)
 {
     ((NiNode*)this)->ReadChildListFromStream(arStream);
 }
 
-extern "C" void* g_01202de8;
+extern "C" void* BSValueNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308f7a8 (old: g_01202de8)
 
 struct FUN_00c43cf0_Class {
     void* __thiscall BSValueNode_GetRTTI();
@@ -221,7 +221,7 @@ struct FUN_00c43cf0_Class {
 // src: COMMUNITY 0x00c43cf0
 void* __thiscall FUN_00c43cf0_Class::BSValueNode_GetRTTI()
 {
-    return &g_01202de8;
+    return &BSValueNode_ms_RTTI;
 }
 
 struct FUN_00c43d60_cls {
@@ -239,19 +239,19 @@ char FUN_00c43d60_cls::InitSelfPointer(int aiUnused)
 
 extern "C" void __cdecl DoThreadShutdown(void*);
 
-struct FUN_00c44940_Class {
+struct BSParallelTaskThread_View3 { // src: XBOX_DEBUG_PDB 0x830c1ab8 (old: FUN_00c44940_Class)
     void __thiscall BSParallelTaskThread_OnShutdown();
 };
 
 // @fnv 0x00c44940
 // src: XBOX_PDB 0x00c44940
 // pdb: BSParallelTaskThread::OnShutdown | BSParallelTaskManager.obj | debug, upstream name already matches, high
-void __thiscall FUN_00c44940_Class::BSParallelTaskThread_OnShutdown()
+void __thiscall BSParallelTaskThread_View3::BSParallelTaskThread_OnShutdown()
 {
     DoThreadShutdown(this + 0x50);
 }
 
-struct FUN_00c44960_class {
+struct BSParallelTaskThread { // src: XBOX_DEBUG_PDB 0x830c1ae8 (old: FUN_00c44960_class)
     void __thiscall CallStoredCallback();
     void __thiscall BSParallelTaskThread_RunLinearTasks();
 };
@@ -259,9 +259,9 @@ struct FUN_00c44960_class {
 // @fnv 0x00c44960
 // src: XBOX_PDB 0x00c44960
 // pdb: BSParallelTaskThread::RunLinearTasks | BSParallelTaskManager.obj | debug, upstream name already matches, high
-void __thiscall FUN_00c44960_class::BSParallelTaskThread_RunLinearTasks()
+void __thiscall BSParallelTaskThread::BSParallelTaskThread_RunLinearTasks()
 {
-    ((FUN_00c44960_class**)((char*)this + 0x4c))[0]->CallStoredCallback();
+    ((BSParallelTaskThread**)((char*)this + 0x4c))[0]->CallStoredCallback();
 }
 
 struct FUN_00c44cb0_class {
@@ -278,21 +278,22 @@ void FUN_00c44cb0_class::CallStoredCallback()
     ((void (*)(void*))m1)(m2);
 }
 
-extern int DAT_010178bc;
+extern int BSTempNodeManager_vftable; // src: EXE 0x010178bc (old: DAT_010178bc)
 void __cdecl UpdateFields_00c5faa0(void*);
-struct FUN_00c44e20 {
+struct BSTempNodeManager_View { // src: XBOX_RETAIL_PDB 0x82857cd8 (old: FUN_00c44e20)
     void UpdateFields_00c5faa0();
-    ~FUN_00c44e20();
+    ~BSTempNodeManager_View();
 };
 // @fnv 0x00c44e20
+// src: XBOX_RETAIL_PDB 0x82857cd8
 // pdb: BSTempNodeManager::~BSTempNodeManager | BSTempNodeManager.obj | debug, call graph, medium
-FUN_00c44e20::~FUN_00c44e20()
+BSTempNodeManager_View::~BSTempNodeManager_View()
 {
-    *reinterpret_cast<int**>(this) = &DAT_010178bc;
+    *reinterpret_cast<int**>(this) = &BSTempNodeManager_vftable;
     UpdateFields_00c5faa0();
 }
 
-struct FUN_00c452a0_Class {
+struct BSRangeNode_View3 { // src: XBOX_DEBUG_PDB 0x830c25d8 (old: FUN_00c452a0_Class)
     void __thiscall ReadChildListFromStream(int kStream);
     void __thiscall BSRangeNode_LinkObject(int arStream);
 };
@@ -301,18 +302,18 @@ struct FUN_00c452a0_Class {
 // src: XBOX_PDB 0x00c452a0
 // pdb: BSRangeNode::LinkObject | BSRangeNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c452a0_Class::BSRangeNode_LinkObject(int arStream)
+void __thiscall BSRangeNode_View3::BSRangeNode_LinkObject(int arStream)
 {
     ReadChildListFromStream(arStream);
 }
 
 struct NiStream;
 
-struct FUN_00a5e5b0_helper {
+struct NiNode_View38 { // src: XBOX_RETAIL_PDB 0x82bf41f8 (old: FUN_00a5e5b0_helper)
     unsigned char RegisterChildStreamables(NiStream*);
 };
 
-struct FUN_00c452c0_class {
+struct BSDamageStage { // src: XBOX_DEBUG_PDB 0x830cbf10 (old: FUN_00c452c0_class)
     unsigned char BSRangeNode_RegisterStreamables(NiStream*);
 };
 
@@ -320,14 +321,14 @@ struct FUN_00c452c0_class {
 // src: XBOX_PDB 0x00c452c0
 // pdb: BSRangeNode::RegisterStreamables | BSRangeNode.obj | retail, upstream name already matches, high
 // pdb params: arStream
-unsigned char FUN_00c452c0_class::BSRangeNode_RegisterStreamables(NiStream* arStream)
+unsigned char BSDamageStage::BSRangeNode_RegisterStreamables(NiStream* arStream)
 {
-    if (!((FUN_00a5e5b0_helper*)this)->RegisterChildStreamables(arStream))
+    if (!((NiNode_View38*)this)->RegisterChildStreamables(arStream))
         return 0;
     return 1;
 }
 
-extern char const* const g_01202e7c_arg1;
+extern char const* const BSBlastNode_ms_RTTI_arg1;
 
 struct FUN_00c457d0_Class
 {
@@ -338,7 +339,7 @@ struct FUN_00c457d0_Class
 // src: COMMUNITY 0x00c457d0
 char const* const* __thiscall FUN_00c457d0_Class::BSRangeNode_GetRTTI()
 {
-    return &g_01202e7c_arg1;
+    return &BSBlastNode_ms_RTTI_arg1;
 }
 
 extern unsigned short DAT_01202e2c;
@@ -363,8 +364,8 @@ void NiPSysModifier::BSWindModifier_LinkObject(NiStream& arStream)
     NiPSysModifier::LinkObject(arStream);
 }
 
-struct FUN_00c46810_Class {
-    void __thiscall FUN_00c31670(int);
+struct BSWindModifier_View { // src: XBOX_DEBUG_PDB 0x830c3f20 (old: FUN_00c46810_Class)
+    void __thiscall NiPSysModifier_RegisterStreamables(int);
     void __thiscall BSWindModifier_RegisterStreamables(int);
 };
 
@@ -372,9 +373,9 @@ struct FUN_00c46810_Class {
 // src: XBOX_PDB 0x00c46810
 // pdb: BSWindModifier::RegisterStreamables | BSWindModifier.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c46810_Class::BSWindModifier_RegisterStreamables(int arStream)
+void __thiscall BSWindModifier_View::BSWindModifier_RegisterStreamables(int arStream)
 {
-    FUN_00c31670(arStream);
+    NiPSysModifier_RegisterStreamables(arStream);
 }
 
 // @fnv 0x00c46ca0
@@ -387,7 +388,7 @@ void NiNode::BSMultiBoundNode_LoadBinary(NiStream& arStream)
     arStream.ResetStreamState();
 }
 
-extern "C" void* g_01202e74;
+extern "C" void* BSMultiBoundNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fd50 (old: g_01202e74)
 
 struct FUN_00c47650_Class {
     void* __thiscall BSMultiBoundNode_GetRTTI();
@@ -397,7 +398,7 @@ struct FUN_00c47650_Class {
 // src: COMMUNITY 0x00c47650
 void* __thiscall FUN_00c47650_Class::BSMultiBoundNode_GetRTTI()
 {
-    return &g_01202e74;
+    return &BSMultiBoundNode_ms_RTTI;
 }
 
 struct P03MM { void* Allocate(unsigned int); void* AllocateScaled(unsigned int count); };
@@ -426,16 +427,16 @@ void __thiscall FUN_00c4a890::Deallocate(void* apMemory)
 namespace fnv_00c4a900 {
 struct P03MM {
     void* Allocate(unsigned int);
-    void* AllocateStorage_00c4a900(unsigned int a);
+    void* BSSimpleArray__Allocate_4(unsigned int a);
 };
 extern P03MM g_memoryManager;
 
 // @fnv 0x00c4a900
-// src: GUESS 0x00c4a900 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x830cad60
 // pdb: BSSimpleArray<BSCompoundFrustum::FunctionOp,1024>::_Allocate | BSCompoundFrustum.obj | debug, vtable slot, medium
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
-void* P03MM::AllocateStorage_00c4a900(unsigned int a)
+void* P03MM::BSSimpleArray__Allocate_4(unsigned int a)
 {
     void* r = g_memoryManager.Allocate(a * 12);
     return r;
@@ -458,7 +459,7 @@ void* __thiscall FUN_00c4a930_Class::AllocateArray(void* oldPtr, unsigned int co
 }
 }  // namespace fnv_00c4a930
 
-struct FUN_00c4aae0_class {
+struct BSRangeNode_View5 { // src: XBOX_RETAIL_PDB 0x828581f8 (old: FUN_00c4aae0_class)
     void __thiscall CopyStateTo(int a, int b);
     void __thiscall BSRangeNode_CopyMembers(int pDest, int arCloneData);
 };
@@ -467,12 +468,12 @@ struct FUN_00c4aae0_class {
 // src: XBOX_PDB 0x00c4aae0
 // pdb: BSRangeNode::CopyMembers | BSRangeNode.obj | retail, upstream name already matches, high
 // pdb params: pDest, arCloneData
-void __thiscall FUN_00c4aae0_class::BSRangeNode_CopyMembers(int pDest, int arCloneData)
+void __thiscall BSRangeNode_View5::BSRangeNode_CopyMembers(int pDest, int arCloneData)
 {
     CopyStateTo(pDest, arCloneData);
 }
 
-struct FUN_00c4ab40_class {
+struct BSBlastNode_View2 { // src: XBOX_DEBUG_PDB 0x830cb870 (old: FUN_00c4ab40_class)
     void __thiscall BSRangeNode_LoadBinary(int);
     void __thiscall BSBlastNode_LoadBinary(int);
 };
@@ -481,21 +482,21 @@ struct FUN_00c4ab40_class {
 // src: XBOX_PDB 0x00c4ab40
 // pdb: BSBlastNode::LoadBinary | BSBlastNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c4ab40_class::BSBlastNode_LoadBinary(int arStream)
+void __thiscall BSBlastNode_View2::BSBlastNode_LoadBinary(int arStream)
 {
     BSRangeNode_LoadBinary(arStream);
 }
 
-struct FUN_00c452a0_class {
+struct BSRangeNode_View10 { // src: XBOX_DEBUG_PDB 0x830c25d8 (old: FUN_00c452a0_class)
     void BSRangeNode_LinkObject(int arStream);
 };
 
 // src: XBOX_PDB 0x00c452a0
-void FUN_00c452a0_class::BSRangeNode_LinkObject(int arStream)
+void BSRangeNode_View10::BSRangeNode_LinkObject(int arStream)
 {
 }
 
-struct FUN_00c4ab60_class {
+struct BSBlastNode_View6 { // src: XBOX_DEBUG_PDB 0x830cb8a0 (old: FUN_00c4ab60_class)
     void BSBlastNode_LinkObject(int arStream);
 };
 
@@ -503,12 +504,12 @@ struct FUN_00c4ab60_class {
 // src: XBOX_PDB 0x00c4ab60
 // pdb: BSBlastNode::LinkObject | BSBlastNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c4ab60_class::BSBlastNode_LinkObject(int arStream)
+void BSBlastNode_View6::BSBlastNode_LinkObject(int arStream)
 {
-    ((FUN_00c452a0_class*)this)->BSRangeNode_LinkObject(arStream);
+    ((BSRangeNode_View10*)this)->BSRangeNode_LinkObject(arStream);
 }
 
-struct FUN_00c4abb0_class {
+struct BSBlastNode_View4 { // src: XBOX_DEBUG_PDB 0x830cb918 (old: FUN_00c4abb0_class)
     void BSRangeNode_SaveBinary(int);
     void BSBlastNode_SaveBinary(int arStream);
 };
@@ -517,12 +518,12 @@ struct FUN_00c4abb0_class {
 // src: XBOX_PDB 0x00c4abb0
 // pdb: BSBlastNode::SaveBinary | BSBlastNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c4abb0_class::BSBlastNode_SaveBinary(int arStream)
+void BSBlastNode_View4::BSBlastNode_SaveBinary(int arStream)
 {
     BSRangeNode_SaveBinary(arStream);
 }
 
-struct FUN_00c4abd0_class {
+struct BSBlastNode_View5 { // src: XBOX_DEBUG_PDB 0x830cb948 (old: FUN_00c4abd0_class)
     char BSRangeNode_IsEqual(int);
     char BSBlastNode_IsEqual(int apObject);
 };
@@ -533,13 +534,13 @@ struct FUN_00c4abd0_class {
 // pdb: BSBlastNode::IsEqual | BSBlastNode.obj | debug, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres
-char FUN_00c4abd0_class::BSBlastNode_IsEqual(int apObject)
+char BSBlastNode_View5::BSBlastNode_IsEqual(int apObject)
 {
     char result = BSRangeNode_IsEqual(apObject);
     return result;
 }
 
-extern "C" void* g_01202e7c;
+extern "C" void* BSBlastNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fd7c (old: g_01202e7c)
 
 struct FUN_00c4ac90_Class {
     void* __thiscall BSBlastNode_GetRTTI();
@@ -549,10 +550,10 @@ struct FUN_00c4ac90_Class {
 // src: COMMUNITY 0x00c4ac90
 void* __thiscall FUN_00c4ac90_Class::BSBlastNode_GetRTTI()
 {
-    return &g_01202e7c;
+    return &BSBlastNode_ms_RTTI;
 }
 
-struct FUN_00c4ad40_class {
+struct BSDebrisNode_View { // src: XBOX_DEBUG_PDB 0x830cbb08 (old: FUN_00c4ad40_class)
     void __thiscall CopyStateTo(int, int);
     void __thiscall BSDebrisNode_CopyMembers(int pDest, int arCloneData);
 };
@@ -561,14 +562,14 @@ struct FUN_00c4ad40_class {
 // src: XBOX_PDB 0x00c4ad40
 // pdb: BSDebrisNode::CopyMembers | BSDebrisNode.obj | debug, upstream name already matches, high
 // pdb params: pDest, arCloneData
-void __thiscall FUN_00c4ad40_class::BSDebrisNode_CopyMembers(int pDest, int arCloneData)
+void __thiscall BSDebrisNode_View::BSDebrisNode_CopyMembers(int pDest, int arCloneData)
 {
     CopyStateTo(pDest, arCloneData);
 }
 
 extern "C" void __cdecl BSRangeNode_LoadBinary(int);
 
-struct FUN_00c4ada0_Class {
+struct BSDebrisNode_View7 { // src: XBOX_DEBUG_PDB 0x830cbb90 (old: FUN_00c4ada0_Class)
     void __thiscall BSDebrisNode_LoadBinary(int arStream);
 };
 
@@ -576,17 +577,17 @@ struct FUN_00c4ada0_Class {
 // src: XBOX_PDB 0x00c4ada0
 // pdb: BSDebrisNode::LoadBinary | BSDebrisNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c4ada0_Class::BSDebrisNode_LoadBinary(int arStream)
+void __thiscall BSDebrisNode_View7::BSDebrisNode_LoadBinary(int arStream)
 {
     ((void (__thiscall*)(void*, int))BSRangeNode_LoadBinary)(this, arStream);
 }
 
 namespace fnv_00c4adc0 {
-struct FUN_00c4adc0_class {
+struct BSDebrisNode_View8 { // src: XBOX_DEBUG_PDB 0x830cbbc0 (old: FUN_00c4adc0_class)
     void __thiscall BSDebrisNode_LinkObject(int);
 };
 
-struct FUN_00c452a0_class {
+struct BSRangeNode_View10 { // src: XBOX_DEBUG_PDB 0x830c25d8 (old: FUN_00c452a0_class)
     void __thiscall BSRangeNode_LinkObject(int);
 };
 
@@ -594,13 +595,13 @@ struct FUN_00c452a0_class {
 // src: XBOX_PDB 0x00c4adc0
 // pdb: BSDebrisNode::LinkObject | BSDebrisNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c4adc0_class::BSDebrisNode_LinkObject(int arStream)
+void __thiscall BSDebrisNode_View8::BSDebrisNode_LinkObject(int arStream)
 {
-    ((FUN_00c452a0_class*)this)->BSRangeNode_LinkObject(arStream);
+    ((BSRangeNode_View10*)this)->BSRangeNode_LinkObject(arStream);
 }
 }  // namespace fnv_00c4adc0
 
-struct FUN_00c4ade0_class {
+struct BSDebrisNode_View2 { // src: XBOX_DEBUG_PDB 0x830cbbf0 (old: FUN_00c4ade0_class)
     unsigned char BSRangeNode_RegisterStreamables(int);
     unsigned char BSDebrisNode_RegisterStreamables(int);
 };
@@ -608,14 +609,14 @@ struct FUN_00c4ade0_class {
 // src: XBOX_PDB 0x00c4ade0
 // pdb: BSDebrisNode::RegisterStreamables | BSDebrisNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-unsigned char FUN_00c4ade0_class::BSDebrisNode_RegisterStreamables(int arStream)
+unsigned char BSDebrisNode_View2::BSDebrisNode_RegisterStreamables(int arStream)
 {
     if (!BSRangeNode_RegisterStreamables(arStream))
         return 0;
     return 1;
 }
 
-struct FUN_00c4ae10_Class {
+struct BSDebrisNode_View3 { // src: XBOX_DEBUG_PDB 0x830cbc38 (old: FUN_00c4ae10_Class)
     void BSRangeNode_SaveBinary(int);
     void BSDebrisNode_SaveBinary(int arStream);
 };
@@ -624,12 +625,12 @@ struct FUN_00c4ae10_Class {
 // src: XBOX_PDB 0x00c4ae10
 // pdb: BSDebrisNode::SaveBinary | BSDebrisNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c4ae10_Class::BSDebrisNode_SaveBinary(int arStream)
+void BSDebrisNode_View3::BSDebrisNode_SaveBinary(int arStream)
 {
     BSRangeNode_SaveBinary(arStream);
 }
 
-struct FUN_00c4ae30_class {
+struct BSDebrisNode_View4 { // src: XBOX_DEBUG_PDB 0x830cbc68 (old: FUN_00c4ae30_class)
     unsigned char BSRangeNode_IsEqual(unsigned int apObject);
     unsigned char BSDebrisNode_IsEqual(unsigned int apObject);
 };
@@ -640,13 +641,13 @@ struct FUN_00c4ae30_class {
 // pdb: BSDebrisNode::IsEqual | BSDebrisNode.obj | debug, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres
-unsigned char FUN_00c4ae30_class::BSDebrisNode_IsEqual(unsigned int apObject)
+unsigned char BSDebrisNode_View4::BSDebrisNode_IsEqual(unsigned int apObject)
 {
     unsigned char result = BSRangeNode_IsEqual(apObject);
     return result;
 }
 
-extern int g_01202e84;
+extern int BSDebrisNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fd84 (old: g_01202e84)
 
 struct FUN_00c4aef0_Class {
     int* __thiscall BSDebrisNode_GetRTTI();
@@ -656,10 +657,10 @@ struct FUN_00c4aef0_Class {
 // src: COMMUNITY 0x00c4aef0
 int* __thiscall FUN_00c4aef0_Class::BSDebrisNode_GetRTTI()
 {
-    return &g_01202e84;
+    return &BSDebrisNode_ms_RTTI;
 }
 
-struct FUN_00c4afa0_class {
+struct BSDamageStage_View { // src: XBOX_DEBUG_PDB 0x830cbe28 (old: FUN_00c4afa0_class)
     void __thiscall CopyStateTo(int a, int b);
     void __thiscall BSDamageStage_CopyMembers(int pDest, int arCloneData);
 };
@@ -668,12 +669,12 @@ struct FUN_00c4afa0_class {
 // src: XBOX_PDB 0x00c4afa0
 // pdb: BSDamageStage::CopyMembers | BSDamageStage1.obj | debug, upstream name already matches, high
 // pdb params: pDest, arCloneData
-void __thiscall FUN_00c4afa0_class::BSDamageStage_CopyMembers(int pDest, int arCloneData)
+void __thiscall BSDamageStage_View::BSDamageStage_CopyMembers(int pDest, int arCloneData)
 {
     CopyStateTo(pDest, arCloneData);
 }
 
-struct FUN_00c4b000_class {
+struct BSDamageStage_View2 { // src: XBOX_DEBUG_PDB 0x830cbeb0 (old: FUN_00c4b000_class)
     void __thiscall BSRangeNode_LoadBinary(int);
     void __thiscall BSDamageStage_LoadBinary(int arStream);
 };
@@ -682,12 +683,12 @@ struct FUN_00c4b000_class {
 // src: XBOX_PDB 0x00c4b000
 // pdb: BSDamageStage::LoadBinary | BSDamageStage1.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c4b000_class::BSDamageStage_LoadBinary(int arStream)
+void __thiscall BSDamageStage_View2::BSDamageStage_LoadBinary(int arStream)
 {
     BSRangeNode_LoadBinary(arStream);
 }
 
-struct FUN_00c4b020_Class {
+struct BSDamageStage_View3 { // src: XBOX_DEBUG_PDB 0x830cbee0 (old: FUN_00c4b020_Class)
     void __thiscall BSRangeNode_LinkObject(int);
     void __thiscall BSDamageStage_LinkObject(int arStream);
 };
@@ -696,25 +697,25 @@ struct FUN_00c4b020_Class {
 // src: XBOX_PDB 0x00c4b020
 // pdb: BSDamageStage::LinkObject | BSDamageStage1.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c4b020_Class::BSDamageStage_LinkObject(int arStream)
+void __thiscall BSDamageStage_View3::BSDamageStage_LinkObject(int arStream)
 {
     BSRangeNode_LinkObject(arStream);
 }
 
 namespace fnv_00c4b040 {
-struct FUN_00c452c0_class {
+struct BSDamageStage { // src: XBOX_DEBUG_PDB 0x830cbf10 (old: FUN_00c452c0_class)
     unsigned char BSRangeNode_RegisterStreamables(int);
     char IsNonZero(int a);
 };
 
 // src: XBOX_PDB 0x00c452c0
-unsigned char FUN_00c452c0_class::BSRangeNode_RegisterStreamables(int arStream) { return (unsigned char)arStream; }
+unsigned char BSDamageStage::BSRangeNode_RegisterStreamables(int arStream) { return (unsigned char)arStream; }
 
 // Returns 1 when FUN_00c452c0(a) is non-zero, otherwise returns 0.
 // @fnv 0x00c4b040
 // pdb: BSDamageStage::RegisterStreamables | BSDamageStage1.obj | debug, vtable slot, medium
 // pdb params: arStream
-char FUN_00c452c0_class::IsNonZero(int aiValue)
+char BSDamageStage::IsNonZero(int aiValue)
 {
     if (!BSRangeNode_RegisterStreamables(aiValue))
         return 0;
@@ -722,16 +723,16 @@ char FUN_00c452c0_class::IsNonZero(int aiValue)
 }
 }  // namespace fnv_00c4b040
 
-struct FUN_00c452f0_cls {
+struct BSRangeNode_View11 { // src: XBOX_RETAIL_PDB 0x828583c8 (old: FUN_00c452f0_cls)
     void __thiscall BSRangeNode_SaveBinary(int arStream);
 };
 
 // src: XBOX_PDB 0x00c452f0
-void __thiscall FUN_00c452f0_cls::BSRangeNode_SaveBinary(int arStream)
+void __thiscall BSRangeNode_View11::BSRangeNode_SaveBinary(int arStream)
 {
 }
 
-struct FUN_00c4b070_cls {
+struct BSDamageStage_View8 { // src: XBOX_DEBUG_PDB 0x830cbf58 (old: FUN_00c4b070_cls)
     void __thiscall BSDamageStage_SaveBinary(int arStream);
 };
 
@@ -739,35 +740,35 @@ struct FUN_00c4b070_cls {
 // src: XBOX_PDB 0x00c4b070
 // pdb: BSDamageStage::SaveBinary | BSDamageStage1.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c4b070_cls::BSDamageStage_SaveBinary(int arStream)
+void __thiscall BSDamageStage_View8::BSDamageStage_SaveBinary(int arStream)
 {
-    ((FUN_00c452f0_cls*)this)->BSRangeNode_SaveBinary(arStream);
+    ((BSRangeNode_View11*)this)->BSRangeNode_SaveBinary(arStream);
 }
 
-struct GlobalObject_00a7b610;
-extern GlobalObject_00a7b610 g_01202e8c;
+struct NiRTTI_View;
+extern NiRTTI_View BSDamageStage_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fd8c (old: g_01202e8c)
 
 struct FUN_00c4b210_Class {
-    GlobalObject_00a7b610* BSDamageStage_GetRTTI();
+    NiRTTI_View* BSDamageStage_GetRTTI();
 };
 
 // @fnv 0x00c4b210
 // src: COMMUNITY 0x00c4b210
-GlobalObject_00a7b610* FUN_00c4b210_Class::BSDamageStage_GetRTTI()
+NiRTTI_View* FUN_00c4b210_Class::BSDamageStage_GetRTTI()
 {
-    return &g_01202e8c;
+    return &BSDamageStage_ms_RTTI;
 }
 
-struct FUN_00c51550 { void __thiscall Copy(NiNode* a, void* b); };
+struct BSParticleSystemManager_View15 { void __thiscall Copy(NiNode* a, void* b); };
 // @fnv 0x00c51550
 // pdb: BSParticleSystemManager::CopyMembers | BSParticleSystemManager.obj | debug, call graph, medium
 // pdb params: pDest, arCloneData
-void __thiscall FUN_00c51550::Copy(NiNode* apNode, void* b)
+void __thiscall BSParticleSystemManager_View15::Copy(NiNode* apNode, void* b)
 {
     reinterpret_cast<NiNode*>(this)->NiNode::CopyMemberData(apNode, *static_cast<CloningProcess*>(b));
 }
 
-struct FUN_00c51570_Class {
+struct BSParticleSystemManager_View3 { // src: XBOX_DEBUG_PDB 0x830c5638 (old: FUN_00c51570_Class)
     void* __thiscall NiNode_GetViewerStrings(void* arg);
     void* __thiscall BSParticleSystemManager_GetViewerStrings(void* pkStrings);
 };
@@ -776,7 +777,7 @@ struct FUN_00c51570_Class {
 // src: XBOX_PDB 0x00c51570
 // pdb: BSParticleSystemManager::GetViewerStrings | BSParticleSystemManager.obj | debug, upstream name already matches, high
 // pdb params: pkStrings
-void* __thiscall FUN_00c51570_Class::BSParticleSystemManager_GetViewerStrings(void* pkStrings)
+void* __thiscall BSParticleSystemManager_View3::BSParticleSystemManager_GetViewerStrings(void* pkStrings)
 {
     return NiNode_GetViewerStrings(pkStrings);
 }
@@ -796,7 +797,7 @@ void FUN_00c516d0::DoIt()
     BaseT::~BaseT();
 }
 
-extern void* g_01203110;
+extern void* BSParticleSystemManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdc0 (old: g_01203110)
 
 struct FUN_00c516f0_Class {
     void* __thiscall BSParticleSystemManager_GetRTTI();
@@ -806,10 +807,10 @@ struct FUN_00c516f0_Class {
 // src: COMMUNITY 0x00c516f0
 void* __thiscall FUN_00c516f0_Class::BSParticleSystemManager_GetRTTI()
 {
-    return &g_01203110;
+    return &BSParticleSystemManager_ms_RTTI;
 }
 
-extern const char* const g_011df0c0_arg1;
+extern const char* const SceneGraph_ms_RTTI_arg1;
 
 struct FUN_00c52870_class
 {
@@ -820,7 +821,7 @@ struct FUN_00c52870_class
 // src: COMMUNITY 0x00c52870
 const char* const* FUN_00c52870_class::BSSceneGraph_GetRTTI()
 {
-    return &g_011df0c0_arg1;
+    return &SceneGraph_ms_RTTI_arg1;
 }
 
 struct FUN_00c54dc0_class {
@@ -835,46 +836,46 @@ int __thiscall FUN_00c54dc0_class::BSBound_CreateClone(int)
 
 struct NiStream;
 // @fnv 0x00c54e70
-// src: XBOX_PDB 0x00c54e70
+// src: XBOX_RETAIL_PDB 0x8285dce8 (was XBOX_PDB)
 // pdb: BSBound::LinkObject | BSBound.obj | debug, vtable slot, medium
 // pdb params: arStream
-void BSBound::LinkObject_00c54e70(NiStream& stream)
+void BSBound::BSBound_LinkObject(NiStream& stream)
 {
     NiExtraData::LinkObject(stream);
 }
 
 
-// Returns the logical negation of FUN_00a7b290(arg).
+// Returns the logical negation of NiExtraData_RegisterStreamables(arg).
 // @fnv 0x00c54e90
-// src: XBOX_PDB 0x00c54e90
+// src: XBOX_RETAIL_PDB 0x8285eaa8 (was XBOX_PDB)
 // pdb: BSBound::RegisterStreamables | BSBound.obj | retail, vtable slot, high
 // pdb params: arStream
-int BSBound::RegisterStreamables_00c54e90(int arStream)
+int BSBound::BSBound_RegisterStreamables(int arStream)
 {
-    return !FUN_00a7b290(arStream);
+    return !NiExtraData_RegisterStreamables(arStream);
 }
 
-extern "C" void* g_012031e8;
+extern "C" void* BSBound_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdf4 (old: g_012031e8)
 
-struct FUN_00c55320_Class {
+struct BSBound_View7 { // src: XBOX_RETAIL_PDB 0x8285ece0 (old: FUN_00c55320_Class)
     void* __thiscall BSBound_GetRTTI();
 };
 
 // @fnv 0x00c55320
 // src: COMMUNITY 0x00c55320
-void* __thiscall FUN_00c55320_Class::BSBound_GetRTTI()
+void* __thiscall BSBound_View7::BSBound_GetRTTI()
 {
-    return &g_012031e8;
+    return &BSBound_ms_RTTI;
 }
 
-struct FUN_00c5b5d0_class {
+struct BSPortalGraph_View11 { // src: XBOX_DEBUG_PDB 0x830dbd88 (old: FUN_00c5b5d0_class)
     unsigned int BSPortalGraph_GetAlwaysRenderArrayCount();
 };
 
 // @fnv 0x00c5b5d0
 // src: COMMUNITY 0x00c5b5d0
 // pdb: BSPortalGraph::GetAlwaysRenderArrayCount | BSPortalGraph.obj | debug, upstream name already matches, high
-unsigned int FUN_00c5b5d0_class::BSPortalGraph_GetAlwaysRenderArrayCount()
+unsigned int BSPortalGraph_View11::BSPortalGraph_GetAlwaysRenderArrayCount()
 {
     return *(unsigned short*)((char*)this + 0x48);
 }
@@ -892,7 +893,7 @@ void BSPSysMultiTargetEmitterCtlr::LinkObject(NiStream& kStream)
 }
 
 struct NiStream;
-struct FUN_00c1be10_shell {
+struct BSPSysMultiTargetEmitterCtlr_View { // src: XBOX_RETAIL_PDB 0x82862da0 (old: FUN_00c1be10_shell)
     bool RegisterEmitterInterpolatorStreamables(NiStream&);
     char BSPSysMultiTargetEmitterCtlr_RegisterStreamables(NiStream&);
 };
@@ -900,14 +901,14 @@ struct FUN_00c1be10_shell {
 // src: XBOX_PDB 0x00c5ccb0
 // pdb: BSPSysMultiTargetEmitterCtlr::RegisterStreamables | BSPSysMultiTargetEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: kStream
-char FUN_00c1be10_shell::BSPSysMultiTargetEmitterCtlr_RegisterStreamables(NiStream& kStream)
+char BSPSysMultiTargetEmitterCtlr_View::BSPSysMultiTargetEmitterCtlr_RegisterStreamables(NiStream& kStream)
 {
     if (!RegisterEmitterInterpolatorStreamables(kStream))
         return 0;
     return 1;
 }
 
-extern int g_01203340;
+extern int BSPSysMultiTargetEmitterCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fe80 (old: g_01203340)
 
 struct FUN_00c5cea0_Class {
     int* __thiscall BSPSysMultiTargetEmitterCtlr_GetRTTI();
@@ -917,21 +918,21 @@ struct FUN_00c5cea0_Class {
 // src: COMMUNITY 0x00c5cea0
 int* __thiscall FUN_00c5cea0_Class::BSPSysMultiTargetEmitterCtlr_GetRTTI()
 {
-    return &g_01203340;
+    return &BSPSysMultiTargetEmitterCtlr_ms_RTTI;
 }
 
-extern int DAT_010c2e7c;
+extern int BSScissorTriShape_vftable; // src: EXE 0x010c2e7c (old: DAT_010c2e7c)
 
-struct FUN_00a744a0 {
+struct NiTriShape_View10 { // src: EXE 0x0109d454 (old: FUN_00a744a0)
     void* vtbl;
-    FUN_00a744a0();
+    NiTriShape_View10();
 };
 
-FUN_00a744a0::FUN_00a744a0()
+NiTriShape_View10::NiTriShape_View10()
 {
 }
 
-struct FUN_00c5ceb0 : public FUN_00a744a0 {
+struct FUN_00c5ceb0 : public NiTriShape_View10 {
     FUN_00c5ceb0();
 };
 
@@ -939,39 +940,39 @@ struct FUN_00c5ceb0 : public FUN_00a744a0 {
 // pdb: BSScissorTriShape::BSScissorTriShape | BSScissorTriShape.obj | debug, call graph, medium
 FUN_00c5ceb0::FUN_00c5ceb0()
 {
-    vtbl = &DAT_010c2e7c;
+    vtbl = &BSScissorTriShape_vftable;
 }
 
 extern "C" void __fastcall FUN_00a89760(void*);
-extern int DAT_010c2e7c;
+extern int BSScissorTriShape_vftable; // src: EXE 0x010c2e7c (old: DAT_010c2e7c)
 
-struct FUN_00c5cfb0 {
+struct BSScissorTriShape_View { // src: EXE 0x010c2e7c (old: FUN_00c5cfb0)
     virtual void vfn();
     void FUN_00a89760();
-    ~FUN_00c5cfb0();
+    ~BSScissorTriShape_View();
 };
 
 // @fnv 0x00c5cfb0
 // pdb: BSScissorTriShape::~BSScissorTriShape | BSScissorTriShape.obj | debug, call graph, medium
-FUN_00c5cfb0::~FUN_00c5cfb0()
+BSScissorTriShape_View::~BSScissorTriShape_View()
 {
     FUN_00a89760();
 }
 
-struct Caller74690 {
-    void FUN_00a74690(NiTPrimitiveArray<char*>*);
+struct BSScissorTriShape { // src: XBOX_RETAIL_PDB 0x828641a8 (old: Caller74690)
+    void NiTriShape_GetViewerStrings(NiTPrimitiveArray<char*>*);
     void ForwardTo74690(NiTPrimitiveArray<char*>* p);
 };
 
 // @fnv 0x00c5d0f0
 // pdb: BSScissorTriShape::GetViewerStrings | BSScissorTriShape.obj | debug, vtable slot, medium
 // pdb params: pkStrings
-void Caller74690::ForwardTo74690(NiTPrimitiveArray<char*>* pStrArr)
+void BSScissorTriShape::ForwardTo74690(NiTPrimitiveArray<char*>* pStrArr)
 {
-    FUN_00a74690(pStrArr);
+    NiTriShape_GetViewerStrings(pStrArr);
 }
 
-extern "C" void* g_01203348;
+extern "C" void* BSScissorTriShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fe98 (old: g_01203348)
 
 struct FUN_00c5d2a0_Class {
     void* __thiscall BSScissorTriShape_GetRTTI();
@@ -981,7 +982,7 @@ struct FUN_00c5d2a0_Class {
 // src: COMMUNITY 0x00c5d2a0
 void* __thiscall FUN_00c5d2a0_Class::BSScissorTriShape_GetRTTI()
 {
-    return &g_01203348;
+    return &BSScissorTriShape_ms_RTTI;
 }
 
 struct FUN_00c5dcb0_class {
@@ -994,7 +995,7 @@ void FUN_00c5dcb0_class::SetShortAtOffsetBA(short asValue)
     *(short*)((char*)this + 0xba) = asValue;
 }
 
-extern "C" void* g_0120436c;
+extern "C" void* BSMasterParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83090edc (old: g_0120436c)
 
 struct FUN_00c5ec90_class
 {
@@ -1004,49 +1005,50 @@ struct FUN_00c5ec90_class
 // @fnv 0x00c5ec90
 void* __thiscall FUN_00c5ec90_class::GetGlobalPtr()
 {
-    return &g_0120436c;
+    return &BSMasterParticleSystem_ms_RTTI;
 }
 
-struct GlobalObject_00a7b610 {
-    GlobalObject_00a7b610* __thiscall GetGlobalInstance();
+struct NiRTTI_View { // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObject_00a7b610)
+    NiRTTI_View* __thiscall GetGlobalInstance();
 };
 
-extern GlobalObject_00a7b610 g_01204378;
+extern NiRTTI_View BSTextureData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83090f34 (old: g_01204378)
 
 // @fnv 0x00c5f560
-GlobalObject_00a7b610* __thiscall GlobalObject_00a7b610::GetGlobalInstance()
+NiRTTI_View* __thiscall NiRTTI_View::GetGlobalInstance()
 {
-    return &g_01204378;
+    return &BSTextureData_ms_RTTI;
 }
 
 namespace fnv_00c5f570 {
-extern int DAT_010c31a4;
+extern int BSNiNode_vftable; // src: EXE 0x010c31a4 (old: DAT_010c31a4)
 
 
-struct FUN_00c5f570 : NiNode {
-    FUN_00c5f570();
+struct BSNiNode_View4 : NiNode { // src: XBOX_DEBUG_PDB 0x830e3ab8 (old: FUN_00c5f570)
+    BSNiNode_View4();
 };
 
 // @fnv 0x00c5f570
+// src: XBOX_DEBUG_PDB 0x830e3ab8
 // pdb: BSNiNode::BSNiNode | BSNiNode.obj | debug, call graph (shared callers), high
-FUN_00c5f570::FUN_00c5f570() : NiNode(0)
+BSNiNode_View4::BSNiNode_View4() : NiNode(0)
 {
 }
 }  // namespace fnv_00c5f570
 
-extern int DAT_010c31a4;
-struct Unk_00a5e930 {
+extern int BSNiNode_vftable; // src: EXE 0x010c31a4 (old: DAT_010c31a4)
+struct NiNode_View53 { // src: XBOX_RETAIL_PDB 0x82bf4728 (old: Unk_00a5e930)
     void __thiscall UpdateFields_00c5faa0();
 };
-struct FUN_00c5faa0 {
+struct BSNiNode_View8 { // src: XBOX_RETAIL_PDB 0x82864f10 (old: FUN_00c5faa0)
     void UpdateFields_00c5faa0();
 };
 // @fnv 0x00c5faa0
 // src: GUESS 0x00c5faa0 (confidence: low)
-void FUN_00c5faa0::UpdateFields_00c5faa0()
+void BSNiNode_View8::UpdateFields_00c5faa0()
 {
-    *reinterpret_cast<int**>(this) = &DAT_010c31a4;
-    reinterpret_cast<Unk_00a5e930*>(this)->UpdateFields_00c5faa0();
+    *reinterpret_cast<int**>(this) = &BSNiNode_vftable;
+    reinterpret_cast<NiNode_View53*>(this)->UpdateFields_00c5faa0();
 }
 
 extern const char* const g_01201f84_arg1;
@@ -1098,8 +1100,8 @@ void NiPSysModifierSub::BSPSysStripUpdateModifier_LinkObject(NiStream& kStream)
 }
 }  // namespace fnv_00c5ff90
 
-struct FUN_00c5ffb0_Class {
-    void __thiscall FUN_00c31670(int param);
+struct BSPSysStripUpdateModifier_View { // src: XBOX_DEBUG_PDB 0x830e45a8 (old: FUN_00c5ffb0_Class)
+    void __thiscall NiPSysModifier_RegisterStreamables(int param);
     void __thiscall BSPSysStripUpdateModifier_RegisterStreamables(int kStream);
 };
 
@@ -1107,14 +1109,14 @@ struct FUN_00c5ffb0_Class {
 // src: XBOX_PDB 0x00c5ffb0
 // pdb: BSPSysStripUpdateModifier::RegisterStreamables | BSPSysStripUpdateModifier.obj | debug, upstream name already matches, high
 // pdb params: kStream
-void __thiscall FUN_00c5ffb0_Class::BSPSysStripUpdateModifier_RegisterStreamables(int kStream)
+void __thiscall BSPSysStripUpdateModifier_View::BSPSysStripUpdateModifier_RegisterStreamables(int kStream)
 {
-    FUN_00c31670(kStream);
+    NiPSysModifier_RegisterStreamables(kStream);
 }
 
 extern int DAT_010c30b8;
 void NiFreeAlias(void*);
-struct FUN_00c5eb60_Class {
+struct NiTPrimitiveArray_View50 { // src: XBOX_DEBUG_PDB 0x830e2440 (old: FUN_00c5eb60_Class)
     int m0;
     int m1;
     void ResetAndFreeAlias();
@@ -1122,38 +1124,40 @@ struct FUN_00c5eb60_Class {
 // Stores the address of DAT_010c30b8 into m0, then frees m1 through NiFreeAlias.
 // @fnv 0x00c5eb60
 // pdb: NiTPrimitiveArray<NiParticles *>::~NiTPrimitiveArray<NiParticles *> | BSMasterParticleSystem.obj | debug, object-file gap fill, medium
-void FUN_00c5eb60_Class::ResetAndFreeAlias()
+void NiTPrimitiveArray_View50::ResetAndFreeAlias()
 {
     m0 = (int)&DAT_010c30b8;
     void* alias = (void*)m1;
     NiFreeAlias(alias);
 }
 
-void __cdecl FUN_00c3f8c0();
-struct FUN_00c40930_Class {
-    void __thiscall FUN_00c3f8c0();
-    void* __thiscall FUN_00c40930(unsigned int flags);
+void __cdecl LockFreeMap_Destructor_6();
+struct LockFreeMap_View15 { // src: XBOX_RETAIL_PDB 0x82853780 (old: FUN_00c40930_Class)
+    void __thiscall LockFreeMap_Destructor_6();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c40930
+// src: XBOX_RETAIL_PDB 0x82853950 (confidence: medium)
 // pdb: BSTaskManager<__int64>::`scalar deleting destructor' | IOManager.obj | debug, object-file run extension, low
-void* __thiscall FUN_00c40930_Class::FUN_00c40930(unsigned int flags)
+void* __thiscall LockFreeMap_View15::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c3f8c0();
+    LockFreeMap_Destructor_6();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
 }
 
 namespace fnv_00c40960 {
-struct FUN_00c40960_Class {
-    void* __thiscall FUN_00c40960(int flags);
-    void __thiscall FUN_00c3fa70();
+struct BSTaskManager_View5 { // src: XBOX_RETAIL_PDB 0x828537f8 (old: FUN_00c40960_Class)
+    void* __thiscall ScalarDeletingDestructor(int flags);
+    void __thiscall BSTaskManager_Destructor();
 };
 // @fnv 0x00c40960
+// src: XBOX_RETAIL_PDB 0x828539a8
 // pdb: BSTaskManagerIterator<__int64>::BSTaskManagerIterator<__int64> | IOManager.obj | debug, object-file run extension, low
-void* __thiscall FUN_00c40960_Class::FUN_00c40960(int flags)
+void* __thiscall BSTaskManager_View5::ScalarDeletingDestructor(int flags)
 {
-    FUN_00c3fa70();
+    BSTaskManager_Destructor();
     if (flags & 1)
         reinterpret_cast<MemoryManager*>(&g_memoryManager)->Deallocate(this);
     return this;
@@ -1161,17 +1165,18 @@ void* __thiscall FUN_00c40960_Class::FUN_00c40960(int flags)
 }  // namespace fnv_00c40960
 
 namespace fnv_00c409b0 {
-struct FUN_00c409e0_Class {
-    void __thiscall SetVirtualTable_00c409e0();
+struct LockFreePriorityQueue_View6 { // src: XBOX_RETAIL_PDB 0x82851428 (old: FUN_00c409e0_Class)
+    void __thiscall LockFreePriorityQueue_Destructor();
 };
-struct FUN_00c409b0_Class {
-    void* __thiscall FUN_00c409b0(unsigned int flags);
+struct LockFreePriorityQueue_View5 { // src: XBOX_RETAIL_PDB 0x828514a8 (old: FUN_00c409b0_Class)
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c409b0
+// src: XBOX_RETAIL_PDB 0x828514a8
 // pdb: LockFreePriorityQueue<NiPointer<IOTask> >::`scalar deleting destructor' | IOManager.obj | retail, vtable slot, high
-void* __thiscall FUN_00c409b0_Class::FUN_00c409b0(unsigned int flags)
+void* __thiscall LockFreePriorityQueue_View5::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00c409e0_Class*)this)->SetVirtualTable_00c409e0();
+    ((LockFreePriorityQueue_View6*)this)->LockFreePriorityQueue_Destructor();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
@@ -1179,15 +1184,16 @@ void* __thiscall FUN_00c409b0_Class::FUN_00c409b0(unsigned int flags)
 }  // namespace fnv_00c409b0
 
 namespace fnv_00c40a70 {
-struct FUN_00c40a70_Class {
-    void __thiscall FUN_00c40aa0();
-    void* __thiscall FUN_00c40a70(unsigned int flags);
+struct LockFreeQueue_View6 { // src: XBOX_RETAIL_PDB 0x82853d18 (old: FUN_00c40a70_Class)
+    void __thiscall LockFreeQueue_Destructor_4();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c40a70
+// src: XBOX_RETAIL_PDB 0x82853d18
 // pdb: LockFreeQueue<NiPointer<IOTask> >::`scalar deleting destructor' | IOManager.obj | retail, vtable slot, high
-void* FUN_00c40a70_Class::FUN_00c40a70(unsigned int flags)
+void* LockFreeQueue_View6::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c40aa0();
+    LockFreeQueue_Destructor_4();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
@@ -1195,15 +1201,16 @@ void* FUN_00c40a70_Class::FUN_00c40a70(unsigned int flags)
 }  // namespace fnv_00c40a70
 
 namespace fnv_00c40b40 {
-struct FUN_00c40b40_class {
+struct LockFreeMap_LockFreeMapIterator_View15 { // src: XBOX_RETAIL_PDB 0x82850638 (old: FUN_00c40b40_class)
     int vtbl;
-    FUN_00c40b40_class* __thiscall FUN_00c40b40(int a);
+    LockFreeMap_LockFreeMapIterator_View15* __thiscall ScalarDeletingDestructor(int a);
 };
 // Sets the vtable pointer, and if bit 0 of a is set, deallocates this object through g_memoryManager; returns this.
 // @fnv 0x00c40b40
+// src: XBOX_RETAIL_PDB 0x82850638
 // pdb: LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::LockFreeMapIterator::`scalar deleting destructor' | IOManager.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00c40b40_class* __thiscall FUN_00c40b40_class::FUN_00c40b40(int a)
+LockFreeMap_LockFreeMapIterator_View15* __thiscall LockFreeMap_LockFreeMapIterator_View15::ScalarDeletingDestructor(int a)
 {
     vtbl = (int)&DAT_010c1670;
     if (a & 1)
@@ -1212,25 +1219,26 @@ FUN_00c40b40_class* __thiscall FUN_00c40b40_class::FUN_00c40b40(int a)
 }
 }  // namespace fnv_00c40b40
 
-void __cdecl SetVtableAndProcessState_00c43070(void*);
-struct FUN_00c43620_Class {
-    void __thiscall SetVtableAndProcessState_00c43070();
-    void* __thiscall FUN_00c43620(unsigned int flags);
+void __cdecl BSXFlags_Destructor(void*);
+struct BSXFlags_View4 { // src: XBOX_DEBUG_PDB 0x830bfe88 (old: FUN_00c43620_Class)
+    void __thiscall BSXFlags_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
     static void __cdecl operator delete(void* p, unsigned int size);
 };
 // @fnv 0x00c43620
+// src: XBOX_RETAIL_PDB 0x82854038
 // pdb: NiIntegerExtraData::`scalar deleting destructor' | BSXFlags.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSXFlags::`scalar deleting destructor'
 // pdb params: this
-void* __thiscall FUN_00c43620_Class::FUN_00c43620(unsigned int flags)
+void* __thiscall BSXFlags_View4::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_00c43070();
+    BSXFlags_Destructor();
     if (flags & 1)
         operator delete(this, 16);
     return this;
 }
 
-struct FUN_00c43850_Class {
+struct BSNiNode_View2 { // src: XBOX_DEBUG_PDB 0x830e4030 (old: FUN_00c43850_Class)
     void __thiscall ForwardToBase(void* dst, unsigned int size);
     void __thiscall BSNiNode_CopyMembers(void* pDest, unsigned int arCloneData);
 };
@@ -1238,7 +1246,7 @@ struct FUN_00c43850_Class {
 // src: XBOX_PDB 0x00c43850
 // pdb: BSNiNode::CopyMembers | BSNiNode.obj | debug, upstream name already matches, high
 // pdb params: pDest, arCloneData
-void __thiscall FUN_00c43850_Class::BSNiNode_CopyMembers(void* pDest, unsigned int arCloneData)
+void __thiscall BSNiNode_View2::BSNiNode_CopyMembers(void* pDest, unsigned int arCloneData)
 {
     int v;
     ForwardToBase(pDest, arCloneData);
@@ -1267,7 +1275,7 @@ void __cdecl CopyMainNameFromPath(int arSetting, char* apMainKey)
 }
 
 void __cdecl EnsureArenaAllocated(void*);
-struct FUN_00c448f0_Class {
+struct BSParallelTaskThread_View2 { // src: XBOX_DEBUG_PDB 0x830c1a60 (old: FUN_00c448f0_Class)
     char pad[0x50];
     int m50;
     int m54;
@@ -1278,7 +1286,7 @@ struct FUN_00c448f0_Class {
 // @fnv 0x00c448f0
 // src: XBOX_PDB 0x00c448f0
 // pdb: BSParallelTaskThread::OnStartup | BSParallelTaskManager.obj | debug, upstream name already matches, high
-void __thiscall FUN_00c448f0_Class::BSParallelTaskThread_OnStartup()
+void __thiscall BSParallelTaskThread_View2::BSParallelTaskThread_OnStartup()
 {
     m50 = 0;
     m54 = 0;
@@ -1287,11 +1295,11 @@ void __thiscall FUN_00c448f0_Class::BSParallelTaskThread_OnStartup()
     EnsureArenaAllocated(&m50);
 }
 
-struct FUN_00c44cd0_class {
+struct BSParallelTaskManager { // src: XBOX_DEBUG_PDB 0x830c1ee8 (old: FUN_00c44cd0_class)
     void __thiscall BSParallelTaskManager_StartThreads();
     void __thiscall WaitForWorkers();
 };
-struct FUN_00c44c40_class {
+struct BSParallelTaskManager_View3 { // src: XBOX_RETAIL_PDB 0x82858858 (old: FUN_00c44c40_class)
     void __thiscall BSParallelTaskManager_RunTask_0(int a1, int a2);
 };
 // Stores a1 and a2 into fields at offsets 4 and 8, sets the byte at 0xc, then calls FUN_00c44cd0, CallStoredCallback and WaitForWorkers before clearing the byte at 0xc.
@@ -1299,28 +1307,29 @@ struct FUN_00c44c40_class {
 // src: COMMUNITY 0x00c44c40
 // pdb: BSParallelTaskManager::RunTask | BSParallelTaskManager.obj | debug, object-file gap fill, medium
 // pdb params: apTaskFunc, apData
-void __thiscall FUN_00c44c40_class::BSParallelTaskManager_RunTask_0(int a1, int a2)
+void __thiscall BSParallelTaskManager_View3::BSParallelTaskManager_RunTask_0(int a1, int a2)
 {
     *(char*)((char*)this + 0xc) = 1;
     *(int*)((char*)this + 4) = a1;
     *(int*)((char*)this + 8) = a2;
-    ((FUN_00c44cd0_class*)this)->BSParallelTaskManager_StartThreads();
+    ((BSParallelTaskManager*)this)->BSParallelTaskManager_StartThreads();
     ((FUN_00c44cb0_class*)this)->CallStoredCallback();
-    ((FUN_00c44cd0_class*)this)->WaitForWorkers();
+    ((BSParallelTaskManager*)this)->WaitForWorkers();
     *(char*)((char*)this + 0xc) = 0;
 }
 
 namespace fnv_00c44df0 {
 extern MemoryManager _g_memoryManager;
-struct FUN_00c44df0_class {
-    void __thiscall FUN_008c77c0();
-    void* __thiscall FUN_00c44df0(unsigned int flags);
+struct BSParallelTaskThread_View { // src: XBOX_DEBUG_PDB 0x830c2090 (old: FUN_00c44df0_class)
+    void __thiscall BSLinearTaskThread_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c44df0
+// src: XBOX_DEBUG_PDB 0x830c2090
 // pdb: BSParallelTaskThread::`scalar deleting destructor' | BSParallelTaskManager.obj | debug, vtable slot, medium
-void* FUN_00c44df0_class::FUN_00c44df0(unsigned int flags)
+void* BSParallelTaskThread_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_008c77c0();
+    BSLinearTaskThread_Destructor();
     if (flags & 1)
         _g_memoryManager.Deallocate(this);
     return this;
@@ -1330,7 +1339,7 @@ void* FUN_00c44df0_class::FUN_00c44df0(unsigned int flags)
 struct FUN_00c455a0_Class {
     void __thiscall BSRangeNode_SetCurrent(unsigned char);
 };
-struct FUN_00c5fb60_Class {
+struct BSNiNode_View9 { // src: XBOX_RETAIL_PDB 0x82864f20 (old: FUN_00c5fb60_Class)
     void __thiscall ForwardToBase(int a, int b);
 };
 struct FUN_00c451b0_class {
@@ -1339,7 +1348,7 @@ struct FUN_00c451b0_class {
 // @fnv 0x00c451b0
 void __thiscall FUN_00c451b0_class::CopyStateTo(int pTarget, int b)
 {
-    ((FUN_00c5fb60_Class*)this)->ForwardToBase(pTarget, b);
+    ((BSNiNode_View9*)this)->ForwardToBase(pTarget, b);
     char c3 = *(char*)((char*)this + 0xae);
     *(char*)(pTarget + 0xae) = c3;
     char c1 = *(char*)((char*)this + 0xaf);
@@ -1376,16 +1385,17 @@ void __cdecl NiObjectGarbage_SetIncreaseSize(unsigned short auIncreaseBy)
 }
 
 struct CloningProcess;
-// The constructor at 0x00c465a0 installs BSWindModifier RTTI; CopyModifier copies its strength at +0x18.
+// The constructor at 0x00c465a0 installs BSWindModifier RTTI; BSWindModifier_CopyMembers copies its strength at +0x18.
 // pdb: class BSWindModifier, size 0x1c, bases: NiPSysModifier, 1 members
 struct BSWindModifier : public NiPSysModifier {
     float fStrength;
-    void __thiscall CopyModifier(BSWindModifier* dst, CloningProcess& proc);
+    void __thiscall BSWindModifier_CopyMembers(BSWindModifier* dst, CloningProcess& proc);
 };
 // @fnv 0x00c46700
+// src: XBOX_DEBUG_PDB 0x830c3e18
 // pdb: BSWindModifier::CopyMembers | BSWindModifier.obj | debug, call graph, medium
 // pdb params: apDest, arCloneData
-void __thiscall BSWindModifier::CopyModifier(BSWindModifier* dst, CloningProcess& proc)
+void __thiscall BSWindModifier::BSWindModifier_CopyMembers(BSWindModifier* dst, CloningProcess& proc)
 {
     this->CopyMembers(dst, proc);
     float f = this->fStrength;
@@ -1395,17 +1405,17 @@ void __thiscall BSWindModifier::CopyModifier(BSWindModifier* dst, CloningProcess
 struct SStream;
 struct SObj;
 void __cdecl CallAnimCallback(SStream*, SObj*);
-struct FUN_00c46830_class {
-    void __thiscall FUN_00c31950(NiStream* kStream);
+struct BSWindModifier_View2 { // src: XBOX_DEBUG_PDB 0x830c3f50 (old: FUN_00c46830_class)
+    void __thiscall NiPSysModifier_SaveBinary(NiStream* kStream);
     void __thiscall Load(NiStream* stream);
 };
-// Calls FUN_00c31950 on the stream, then CallAnimCallback with the stream and the object at this+0x18.
+// Calls NiPSysModifier_SaveBinary on the stream, then CallAnimCallback with the stream and the object at this+0x18.
 // @fnv 0x00c46830
 // pdb: BSWindModifier::SaveBinary | BSWindModifier.obj | debug, vtable slot, medium
 // pdb params: arStream
-void __thiscall FUN_00c46830_class::Load(NiStream* stream)
+void __thiscall BSWindModifier_View2::Load(NiStream* stream)
 {
-    FUN_00c31950(stream);
+    NiPSysModifier_SaveBinary(stream);
     CallAnimCallback(reinterpret_cast<SStream*>(stream), reinterpret_cast<SObj*>(this + 0x18));
 }
 
@@ -1430,25 +1440,26 @@ void __thiscall FUN_00c4a640_class::BSSimpleArray_NiFrustumPlanes_1024_CopyItems
 
 namespace fnv_00c4a990 {
 extern P03MM g_memoryManager;
-void __cdecl FUN_00c4a8e0(void*);
-struct FUN_00c4a990_class {
-    void __thiscall FUN_00c4a8e0();
-    void* __thiscall FUN_00c4a990(unsigned int flags);
+void __cdecl BSSimpleArray_Destructor_52(void*);
+struct BSSimpleArray_View195 { // src: XBOX_DEBUG_PDB 0x830cad20 (old: FUN_00c4a990_class)
+    void __thiscall BSSimpleArray_Destructor_52();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c4a990
+// src: XBOX_RETAIL_PDB 0x82856c20
 // pdb: BSSimpleArray<BSCompoundFrustum::FunctionOp,1024>::`scalar deleting destructor' | BSCompoundFrustum.obj | retail, vtable slot, high
-void* FUN_00c4a990_class::FUN_00c4a990(unsigned int flags)
+void* BSSimpleArray_View195::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c4a8e0();
+    BSSimpleArray_Destructor_52();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
 }
 }  // namespace fnv_00c4a990
 
-extern "C" void* g_01202e7c;
+extern "C" void* BSBlastNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fd7c (old: g_01202e7c)
 extern "C" void* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
-struct FUN_00c4ab00_Class {
+struct BSBlastNode_View { // src: XBOX_RETAIL_PDB 0x828596b0 (old: FUN_00c4ab00_Class)
     void __thiscall BSRangeNode_GetViewerStrings(int);
     void __thiscall BSBlastNode_GetViewerStrings(int apStrings);
 };
@@ -1456,7 +1467,7 @@ struct FUN_00c4ab00_Class {
 // src: XBOX_PDB 0x00c4ab00
 // pdb: BSBlastNode::GetViewerStrings | BSBlastNode.obj | retail, upstream name already matches, high
 // pdb params: apStrings
-void __thiscall FUN_00c4ab00_Class::BSBlastNode_GetViewerStrings(int apStrings)
+void __thiscall BSBlastNode_View::BSBlastNode_GetViewerStrings(int apStrings)
 {
     void* v;
     unsigned int x8;
@@ -1465,32 +1476,32 @@ void __thiscall FUN_00c4ab00_Class::BSBlastNode_GetViewerStrings(int apStrings)
     int pad3;
     int pad4;
     BSRangeNode_GetViewerStrings(apStrings);
-    v = g_01202e7c;
+    v = BSBlastNode_ms_RTTI;
     x8 = (unsigned int)NiViewerStrings_NiGetViewerString_Title(v);
     ((NiTPrimitiveArray<unsigned int>*)apStrings)->AddFirstEmpty(x8);
 }
 
-struct FUN_00c4f2d0_class {
+struct BSCullingProcess_View10 { // src: XBOX_DEBUG_PDB 0x830d0a80 (old: FUN_00c4f2d0_class)
     void __thiscall BSCullingProcess_PopCullMode();
 };
 // Decrements the counter at offset 0xbc, reads the item at that index from the array at 0x94, and stores it at 0x90.
 // @fnv 0x00c4f2d0
 // src: COMMUNITY 0x00c4f2d0
 // pdb: BSCullingProcess::PopCullMode | BSCullingProcess.obj | debug, upstream name already matches, high
-void __thiscall FUN_00c4f2d0_class::BSCullingProcess_PopCullMode()
+void __thiscall BSCullingProcess_View10::BSCullingProcess_PopCullMode()
 {
     *(int*)((char*)this + 0xbc) = *(int*)((char*)this + 0xbc) - 1;
     int item = *(int*)((char*)this + 0x94 + *(int*)((char*)this + 0xbc) * 4);
     *(int*)((char*)this + 0x90) = item;
 }
 
-struct FUN_00c5dcd0_Class {
+struct BSMasterParticleSystem_View8 { // src: XBOX_RETAIL_PDB 0x82866a60 (old: FUN_00c5dcd0_Class)
     void __thiscall BSMasterParticleSystem_AddEmitterObj(void* apEmitterObj);
 };
-struct FUN_00c50f30_Class {
-    FUN_00c5dcd0_Class* __thiscall GetEntryValue(int a);
+struct BSParticleSystemManager_View12 { // src: XBOX_DEBUG_PDB 0x830c4f78 (old: FUN_00c50f30_Class)
+    BSMasterParticleSystem_View8* __thiscall GetEntryValue(int a);
 };
-struct FUN_00c505c0_Class {
+struct BSParticleSystemManager_View9 { // src: XBOX_RETAIL_PDB 0x8285cde0 (old: FUN_00c505c0_Class)
     void __thiscall BSParticleSystemManager_AddEmitter(int a, void* b);
 };
 void __cdecl FNV_Warning(const char* fmt, ...);
@@ -1498,9 +1509,9 @@ void __cdecl FNV_Warning(const char* fmt, ...);
 // src: XBOX_PDB 0x00c505c0
 // pdb: BSParticleSystemManager::~BSParticleSystemManager | BSParticleSystemManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSParticleSystemManager::AddEmitter
-void FUN_00c505c0_Class::BSParticleSystemManager_AddEmitter(int aiIndex, void* pEmitter)
+void BSParticleSystemManager_View9::BSParticleSystemManager_AddEmitter(int aiIndex, void* pEmitter)
 {
-    FUN_00c5dcd0_Class* p = reinterpret_cast<FUN_00c50f30_Class*>(this)->GetEntryValue(aiIndex);
+    BSMasterParticleSystem_View8* p = reinterpret_cast<BSParticleSystemManager_View12*>(this)->GetEntryValue(aiIndex);
     if (p)
         p->BSMasterParticleSystem_AddEmitterObj(pEmitter);
     else {
@@ -1509,7 +1520,7 @@ void FUN_00c505c0_Class::BSParticleSystemManager_AddEmitter(int aiIndex, void* p
     }
 }
 
-struct FUN_00c50f30_class {
+struct BSParticleSystemManager_View13 { // src: XBOX_DEBUG_PDB 0x830c4f78 (old: FUN_00c50f30_class)
     int __thiscall GetEntryValue(int a);
 };
 
@@ -1517,7 +1528,7 @@ struct FUN_00c50f30_class {
 // pdb: BSParticleSystemManager::GetMasterParticleSystem | BSParticleSystemManager.obj | debug, call graph, medium
 // pdb params: auiIndex
 // pdb locals: pmasterPSys, uichildIndex
-int __thiscall FUN_00c50f30_class::GetEntryValue(int aiIndex)
+int __thiscall BSParticleSystemManager_View13::GetEntryValue(int aiIndex)
 {
     int r = 0;
     if (aiIndex < *(unsigned int*)(this + 0xb0)) {
@@ -1531,9 +1542,9 @@ int __thiscall FUN_00c50f30_class::GetEntryValue(int aiIndex)
     return r;
 }
 
-extern int DAT_0106c814;
-extern int DAT_010c256c;
-struct FUN_00c51640_Class {
+extern int BSTaskletData_vftable; // src: EXE 0x0106c814 (old: DAT_0106c814)
+extern int UpdateMasterPsysTaskletData_vftable; // src: EXE 0x010c256c (old: DAT_010c256c)
+struct UpdateMasterPsysTaskletData { // src: XBOX_DEBUG_PDB 0x830c5820 (old: FUN_00c51640_Class)
     const char* s;
     int i;
     unsigned char b;
@@ -1546,31 +1557,32 @@ struct FUN_00c51640_Class {
 // @fnv 0x00c51640
 // src: COMMUNITY 0x00c51640
 // pdb: UpdateMasterPsysTaskletData::UpdateMasterPsysTaskletData | BSParticleSystemManager.obj | debug, upstream name already matches, high
-void* __thiscall FUN_00c51640_Class::UpdateMasterPsysTaskletData_UpdateMasterPsysTaskletData()
+void* __thiscall UpdateMasterPsysTaskletData::UpdateMasterPsysTaskletData_UpdateMasterPsysTaskletData()
 {
-    s = (const char*)&DAT_0106c814;
+    s = (const char*)&BSTaskletData_vftable;
     *(unsigned char*)((char*)this + 4) = 0;
     s = "@yl";
     *(int*)((char*)this + 8) = 0;
     *(unsigned char*)((char*)this + 0xc) = 1;
     int* q = (int*)((char*)this + 0x10);
     *q = 0;
-    s = (const char*)&DAT_010c256c;
+    s = (const char*)&UpdateMasterPsysTaskletData_vftable;
     return this;
 }
 
-struct FUN_00878690_shell {
-    void __thiscall FUN_00c51df0();
+struct SceneGraph_View { // src: XBOX_DEBUG_PDB 0x82bcfc80 (old: FUN_00878690_shell)
+    void __thiscall BSSceneGraph_Destructor();
 };
 void __cdecl operator delete(void* ptr, unsigned int size);
-struct FUN_00c52830_class {
-    void* __thiscall FUN_00c52830(unsigned int flags);
+struct BSSceneGraph_View9 { // src: XBOX_RETAIL_PDB 0x828640d8 (old: FUN_00c52830_class)
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c52830
+// src: XBOX_RETAIL_PDB 0x828640d8
 // pdb: BSSceneGraph::`scalar deleting destructor' | BSSceneGraph.obj | retail, vtable slot, high
-void* __thiscall FUN_00c52830_class::FUN_00c52830(unsigned int flags)
+void* __thiscall BSSceneGraph_View9::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<FUN_00878690_shell*>(this)->FUN_00c51df0();
+    reinterpret_cast<SceneGraph_View*>(this)->BSSceneGraph_Destructor();
     if (flags & 1)
         operator delete(this, 0xc0);
     return this;
@@ -1579,16 +1591,17 @@ void* __thiscall FUN_00c52830_class::FUN_00c52830(unsigned int flags)
 namespace fnv_00c54d70 {
 extern MemoryManager _g_memoryManager;
 extern int DAT_010c2b2c;
-struct FUN_00c54d70_class {
+struct NiTArray_View115 { // src: XBOX_RETAIL_PDB 0x8285e5f0 (old: FUN_00c54d70_class)
     int* vtbl;
     void* data;
-    FUN_00c54d70_class* __thiscall FUN_00c54d70(unsigned int flags);
+    NiTArray_View115* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Sets the vtable pointer, deallocates the data pointer, and if flags has bit 0 set, deallocates this object.
 // @fnv 0x00c54d70
+// src: XBOX_RETAIL_PDB 0x8285e5f0
 // pdb: NiTArray<FurnitureMark,NiTNewInterface<FurnitureMark> >::`scalar deleting destructor' | BSFurnitureMarker.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00c54d70_class* __thiscall FUN_00c54d70_class::FUN_00c54d70(unsigned int flags)
+NiTArray_View115* __thiscall NiTArray_View115::ScalarDeletingDestructor(unsigned int flags)
 {
     vtbl = &DAT_010c2b2c;
     void* tmp2 = data;
@@ -1601,7 +1614,7 @@ FUN_00c54d70_class* __thiscall FUN_00c54d70_class::FUN_00c54d70(unsigned int fla
 }  // namespace fnv_00c54d70
 
 struct NiStream;
-struct FUN_00c54ec0_class {
+struct BSBound_View6 { // src: XBOX_RETAIL_PDB 0x8285ead8 (old: FUN_00c54ec0_class)
     void __thiscall BSBound_SaveBinary(NiStream& arStream);
 };
 // Saves the extra data helper and two NiColor members at offsets 0xc and 0x18 to the stream.
@@ -1609,22 +1622,23 @@ struct FUN_00c54ec0_class {
 // src: XBOX_PDB 0x00c54ec0
 // pdb: BSBound::SaveBinary | BSBound.obj | retail, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c54ec0_class::BSBound_SaveBinary(NiStream& arStream)
+void __thiscall BSBound_View6::BSBound_SaveBinary(NiStream& arStream)
 {
     ((NiExtraData*)this)->NiExtraData::SaveBinary(arStream);
     ((NiColor*)((char*)this + 0xc))->SaveBinary(arStream);
     ((NiColor*)((char*)this + 0x18))->SaveBinary(arStream);
 }
 
-struct FUN_00c55330_class {
-    void* __thiscall FUN_00c55330(unsigned int flags);
+struct BSBound_View8 { // src: XBOX_RETAIL_PDB 0x8285ecf0 (old: FUN_00c55330_class)
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
     void operator delete(void* p, unsigned int size);
 };
 // @fnv 0x00c55330
+// src: XBOX_RETAIL_PDB 0x8285ecf0
 // pdb: BSBound::`scalar deleting destructor' | BSBound.obj | retail, vtable slot, high
-void* __thiscall FUN_00c55330_class::FUN_00c55330(unsigned int flags)
+void* __thiscall BSBound_View8::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<NiExtraData*>(this)->DestroyFields_00a7b300();
+    reinterpret_cast<NiExtraData*>(this)->NiExtraData_Destructor();
     if (flags & 1)
         operator delete(this, 0x24);
     return this;
@@ -1633,28 +1647,29 @@ void* __thiscall FUN_00c55330_class::FUN_00c55330(unsigned int flags)
 namespace fnv_00c5bae0 {
 extern "C" void __cdecl operator delete(void*, unsigned int);
 
-struct FUN_00c5ac00_class {
-    void __thiscall FUN_00c5ac00();
-    void* __thiscall FUN_00c5bae0(unsigned int flags);
+struct BSPortalGraph_View { // src: XBOX_RETAIL_PDB 0x82862470 (old: FUN_00c5ac00_class)
+    void __thiscall BSPortalGraph_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00c5ac00, then frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls BSPortalGraph_Destructor, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c5bae0
+// src: XBOX_RETAIL_PDB 0x82862bf0
 // pdb: BSPortalGraph::`scalar deleting destructor' | BSPortalGraph.obj | retail, vtable slot, high
-void* __thiscall FUN_00c5ac00_class::FUN_00c5bae0(unsigned int flags)
+void* __thiscall BSPortalGraph_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c5ac00();
+    BSPortalGraph_Destructor();
     if (flags & 1)
         operator delete(this, 0x78);
     return this;
 }
 }  // namespace fnv_00c5bae0
 
-extern int DAT_010c2d54;
-struct FUN_00c1c280_class {
-    void __thiscall FUN_00c1c280(int a);
+extern int BSPSysMultiTargetEmitterCtlr_vftable; // src: EXE 0x010c2d54 (old: DAT_010c2d54)
+struct NiPSysEmitterCtlr_View2 { // src: XBOX_RETAIL_PDB 0x82874760 (old: FUN_00c1c280_class)
+    void __thiscall NiPSysEmitterCtlr_Constructor(int a);
 };
-struct FUN_00c5c3c0_class : FUN_00c1c280_class {
+struct FUN_00c5c3c0_class : NiPSysEmitterCtlr_View2 {
     int __thiscall InitWithParams(int a, int b, unsigned short c);
 };
 // @fnv 0x00c5c3c0
@@ -1662,39 +1677,39 @@ struct FUN_00c5c3c0_class : FUN_00c1c280_class {
 // pdb params: pcModifierName, apMasterParticleSystem, ausMaxFullEmitters
 int __thiscall FUN_00c5c3c0_class::InitWithParams(int aiArg, int aiValue, unsigned short ausValue)
 {
-    FUN_00c1c280(aiArg);
-    *(int*)this = (int)&DAT_010c2d54;
+    NiPSysEmitterCtlr_Constructor(aiArg);
+    *(int*)this = (int)&BSPSysMultiTargetEmitterCtlr_vftable;
     *(int*)(this + 0x5c) = aiValue;
     *(unsigned short*)(this + 0x60) = ausValue;
     return (int)this;
 }
 
-extern int DAT_010c2d54;
+extern int BSPSysMultiTargetEmitterCtlr_vftable; // src: EXE 0x010c2d54 (old: DAT_010c2d54)
 struct FUN_00c1c390_Class {
     void __thiscall FUN_00c1c390();
 };
-struct FUN_00c5c400_Class : FUN_00c1c390_Class {
+struct BSPSysMultiTargetEmitterCtlr_View9 : FUN_00c1c390_Class { // src: XBOX_DEBUG_PDB 0x830de368 (old: FUN_00c5c400_Class)
     void* vtbl;
     char pad[0x5c - 4];
     int m_0x5c;
     unsigned short m_0x60;
-    FUN_00c5c400_Class* __thiscall SetVirtualTableAndProcessState_00c5c400();
+    BSPSysMultiTargetEmitterCtlr_View9* __thiscall BSPSysMultiTargetEmitterCtlr_Constructor();
 };
 // @fnv 0x00c5c400
-// src: GUESS 0x00c5c400 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830de368
 // pdb: NiPSysEmitterCtlr::NiPSysEmitterCtlr | NiPSysEmitterCtlr.obj | retail, call graph, low
 // pdb note: debug build links it to BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr
 // pdb params: pcModifierName
-FUN_00c5c400_Class* __thiscall FUN_00c5c400_Class::SetVirtualTableAndProcessState_00c5c400()
+BSPSysMultiTargetEmitterCtlr_View9* __thiscall BSPSysMultiTargetEmitterCtlr_View9::BSPSysMultiTargetEmitterCtlr_Constructor()
 {
-    FUN_00c1c390_Class::FUN_00c1c390(); vtbl = (void*)&DAT_010c2d54; m_0x5c = 0; m_0x60 = 0; return this; }
+    FUN_00c1c390_Class::FUN_00c1c390(); vtbl = (void*)&BSPSysMultiTargetEmitterCtlr_vftable; m_0x5c = 0; m_0x60 = 0; return this; }
 
 struct NiStream;
 void __cdecl NiStreamSaveBinary_unsigned_short(NiStream&, unsigned short*);
-struct S_00c1be40 {
-    void FUN_00c1be40(NiStream& stream);
+struct NiPSysEmitterCtlr_View5 { // src: XBOX_RETAIL_PDB 0x82874100 (old: S_00c1be40)
+    void NiPSysEmitterCtlr_SaveBinary(NiStream& stream);
 };
-struct FUN_00c5cce0_Class {
+struct BSPSysMultiTargetEmitterCtlr_View11 { // src: XBOX_RETAIL_PDB 0x82863408 (old: FUN_00c5cce0_Class)
     char pad[0x5c];
     int m_0x5c;
     void __thiscall BSPSysMultiTargetEmitterCtlr_SaveBinary(NiStream& kStream);
@@ -1703,14 +1718,14 @@ struct FUN_00c5cce0_Class {
 // src: XBOX_PDB 0x00c5cce0
 // pdb: BSPSysMultiTargetEmitterCtlr::SaveBinary | BSPSysMultiTargetEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void __thiscall FUN_00c5cce0_Class::BSPSysMultiTargetEmitterCtlr_SaveBinary(NiStream& kStream)
+void __thiscall BSPSysMultiTargetEmitterCtlr_View11::BSPSysMultiTargetEmitterCtlr_SaveBinary(NiStream& kStream)
 {
-    ((S_00c1be40*)this)->FUN_00c1be40(kStream);
+    ((NiPSysEmitterCtlr_View5*)this)->NiPSysEmitterCtlr_SaveBinary(kStream);
     NiStreamSaveBinary_unsigned_short(kStream, (unsigned short*)((char*)this + 0x60));
     ((void (__thiscall*)(NiStream*, int))*((void***)*(void**)&kStream + 12))(&kStream, m_0x5c);
 }
 
-struct FUN_00c1be60_StandIn {
+struct BSPSysMultiTargetEmitterCtlr_View2 { // src: XBOX_RETAIL_PDB 0x82862dd0 (old: FUN_00c1be60_StandIn)
     unsigned char __thiscall NiPSysEmitterCtlr_IsEqual(void*);
     char BSPSysMultiTargetEmitterCtlr_IsEqual(void* pkObject);
 };
@@ -1719,7 +1734,7 @@ struct FUN_00c1be60_StandIn {
 // pdb: BSPSysMultiTargetEmitterCtlr::IsEqual | BSPSysMultiTargetEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-char FUN_00c1be60_StandIn::BSPSysMultiTargetEmitterCtlr_IsEqual(void* pkObject)
+char BSPSysMultiTargetEmitterCtlr_View2::BSPSysMultiTargetEmitterCtlr_IsEqual(void* pkObject)
 {
     if (!NiPSysEmitterCtlr_IsEqual(pkObject))
         return 0;
@@ -1733,14 +1748,15 @@ char FUN_00c1be60_StandIn::BSPSysMultiTargetEmitterCtlr_IsEqual(void* pkObject)
 
 namespace fnv_00c5ce10 {
 extern "C" void __cdecl operator delete(void*, unsigned int);
-struct FUN_00c5ce10_Class {
+struct BSPSysMultiTargetEmitterCtlr_View5 { // src: XBOX_RETAIL_PDB 0x82863478 (old: FUN_00c5ce10_Class)
     void __thiscall Constructor();
-    void* __thiscall FUN_00c5ce10(unsigned int a);
+    void* __thiscall ScalarDeletingDestructor(unsigned int a);
 };
 // Calls Constructor on this, deletes this with size 0x64 when bit 0 of a is set, and returns this.
 // @fnv 0x00c5ce10
+// src: XBOX_RETAIL_PDB 0x82863478
 // pdb: BSPSysMultiTargetEmitterCtlr::`scalar deleting destructor' | BSPSysMultiTargetEmitterCtlr.obj | retail, vtable slot, high
-void* FUN_00c5ce10_Class::FUN_00c5ce10(unsigned int uiFlags)
+void* BSPSysMultiTargetEmitterCtlr_View5::ScalarDeletingDestructor(unsigned int uiFlags)
 {
     this->Constructor();
     if (uiFlags & 1)
@@ -1749,29 +1765,30 @@ void* FUN_00c5ce10_Class::FUN_00c5ce10(unsigned int uiFlags)
 }
 }  // namespace fnv_00c5ce10
 
-struct FUN_00c5ced0 : FUN_00a744a0 {
-    FUN_00c5ced0(int a, int b, int c, int d);
+struct BSScissorTriShape_View2 : NiTriShape_View10 { // src: XBOX_DEBUG_PDB 0x830df6d8 (old: FUN_00c5ced0)
+    BSScissorTriShape_View2(int a, int b, int c, int d);
 };
 // Sets the vtable pointer and stores the four constructor arguments at offsets 0xc4, 0xc8, 0xcc and 0xd0.
 // @fnv 0x00c5ced0
+// src: XBOX_DEBUG_PDB 0x830df6d8
 // pdb: BSScissorTriShape::BSScissorTriShape | BSScissorTriShape.obj | debug, object-file gap fill, medium
 // pdb params: aiLeft, aiTop, aiRight, aiBottom
-FUN_00c5ced0::FUN_00c5ced0(int a, int b, int c, int d)
+BSScissorTriShape_View2::BSScissorTriShape_View2(int a, int b, int c, int d)
 {
-    *(int**)((char*)this + 0) = (int*)&DAT_010c2e7c;
+    *(int**)((char*)this + 0) = (int*)&BSScissorTriShape_vftable;
     *(int*)((char*)this + 0xc4) = a;
     *(int*)((char*)this + 0xc8) = b;
     *(int*)((char*)this + 0xcc) = c;
     *(int*)((char*)this + 0xd0) = d;
 }
 
-struct FUN_00c5cfd0_class {
-    void __thiscall UpdateState_00c5cfd0(int a, int b, int c, int d);
+struct BSScissorTriShape_View4 { // src: XBOX_DEBUG_PDB 0x830df848 (old: FUN_00c5cfd0_class)
+    void __thiscall SetScissorRect(int a, int b, int c, int d);
 };
 // Stores the four int arguments into the object's fields at offsets 0xc4, 0xc8, 0xcc and 0xd0.
 // @fnv 0x00c5cfd0
-// src: GUESS 0x00c5cfd0 (confidence: low)
-void __thiscall FUN_00c5cfd0_class::UpdateState_00c5cfd0(int a, int b, int c, int d)
+// src: XBOX_DEBUG_PDB 0x830df848
+void __thiscall BSScissorTriShape_View4::SetScissorRect(int a, int b, int c, int d)
 {
     *(int*)((char*)this + 0xc4) = a;
     *(int*)((char*)this + 0xc8) = b;
@@ -1786,14 +1803,14 @@ extern "C" void __cdecl PArrayPoint_InitSDM();
 extern "C" void __cdecl BSTextureData_InitSDM();
 extern "C" void __cdecl BSWArray_InitSDM();
 extern "C" void __cdecl BSXFlags_InitSDM();
-extern "C" unsigned char DAT_01204364;
+extern "C" unsigned char bMainInitialized; // src: XBOX_RETAIL_PDB 0x83090eb8 (old: DAT_01204364)
 
 // @fnv 0x00c5d4e0
 // src: COMMUNITY 0x00c5d4e0
 // pdb: BSMain::InitSDM | BSMain.obj | retail, upstream name already matches, high
 void __cdecl BSMain_InitSDM()
 {
-    if (!DAT_01204364) {
+    if (!bMainInitialized) {
         BSAttachPoints_InitSDM();
         BSBound_InitSDM();
         BSFurnitureMarker_InitSDM();
@@ -1801,33 +1818,33 @@ void __cdecl BSMain_InitSDM()
         BSTextureData_InitSDM();
         BSWArray_InitSDM();
         BSXFlags_InitSDM();
-        DAT_01204364 = 1;
+        bMainInitialized = 1;
     }
 }
 
-extern unsigned char DAT_01204364;
-void __cdecl Runtime_ReleaseStorage_00c655d0();
-void __cdecl Object_UpdateFields_00c552a0();
-void __cdecl Object_UpdateFields_00c54760();
-void __cdecl Runtime_ReleaseReference_00c61990();
-void __cdecl Object_UpdateFields_00c5f2e0();
-void __cdecl Object_UpdateFields_00c61760();
-void __cdecl Object_UpdateFields_00c435a0();
+extern unsigned char bMainInitialized; // src: XBOX_RETAIL_PDB 0x83090eb8 (old: DAT_01204364)
+void __cdecl BSAttachPoints_KillSDM();
+void __cdecl BSBound_KillSDM();
+void __cdecl BSFurnitureMarker_KillSDM();
+void __cdecl PArrayPoint_KillSDM();
+void __cdecl BSTextureData_KillSDM();
+void __cdecl BSWArray_KillSDM();
+void __cdecl BSXFlags_KillSDM();
 
 // @fnv 0x00c5d520
-// src: GUESS 0x00c5d520 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82864710
 // pdb: BSMain::KillSDM | BSMain.obj | retail, object-file run extension, low
-void __cdecl Object_UpdateFields_00c5d520()
+void __cdecl BSMain_KillSDM()
 {
-    if (DAT_01204364) {
-        Runtime_ReleaseStorage_00c655d0();
-        Object_UpdateFields_00c552a0();
-        Object_UpdateFields_00c54760();
-        Runtime_ReleaseReference_00c61990();
-        Object_UpdateFields_00c5f2e0();
-        Object_UpdateFields_00c61760();
-        Object_UpdateFields_00c435a0();
-        DAT_01204364 = 0;
+    if (bMainInitialized) {
+        BSAttachPoints_KillSDM();
+        BSBound_KillSDM();
+        BSFurnitureMarker_KillSDM();
+        PArrayPoint_KillSDM();
+        BSTextureData_KillSDM();
+        BSWArray_KillSDM();
+        BSXFlags_KillSDM();
+        bMainInitialized = 0;
     }
 }
 
@@ -1854,7 +1871,7 @@ void __thiscall FUN_00c5dea0_Class::BSMasterParticleSystem_ResetSystems()
     }
 }
 
-struct FUN_00c5e560_class {
+struct NiNode_View42 { // src: XBOX_RETAIL_PDB 0x821f5358 (old: FUN_00c5e560_class)
     void __thiscall NiNode_CopyMembers(NiNode* pkDest, void* kCloning);
 };
 // @fnv 0x00c5e560
@@ -1862,25 +1879,26 @@ struct FUN_00c5e560_class {
 // pdb: NiNode::CopyMembers | NiNode.obj | retail, upstream name already matches, high
 // pdb params: pkDest, kCloning
 // pdb locals: i, pkChild, pkClone
-void __thiscall FUN_00c5e560_class::NiNode_CopyMembers(NiNode* pkDest, void* kCloning)
+void __thiscall NiNode_View42::NiNode_CopyMembers(NiNode* pkDest, void* kCloning)
 {
     reinterpret_cast<NiNode*>(this)->NiNode::CopyMemberData(pkDest, *static_cast<CloningProcess*>(kCloning));
     *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pkDest) + 0xba) =
         *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 0xba);
 }
 
-struct FUN_00c5db90_Class {
-    void __thiscall FUN_00c5db90();
+struct BSMasterParticleSystem_View7 { // src: XBOX_RETAIL_PDB 0x82866e00 (old: FUN_00c5db90_Class)
+    void __thiscall BSMasterParticleSystem_Destructor();
 };
 void __cdecl operator delete(void* p, unsigned int size);
-struct FUN_00c5eb20_Class {
-    void* __thiscall FUN_00c5eb20(unsigned int flags);
+struct BSMasterParticleSystem_View16 { // src: XBOX_RETAIL_PDB 0x82867228 (old: FUN_00c5eb20_Class)
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c5eb20
+// src: XBOX_RETAIL_PDB 0x82867228
 // pdb: BSMasterParticleSystem::`scalar deleting destructor' | BSMasterParticleSystem.obj | retail, vtable slot, high
-void* __thiscall FUN_00c5eb20_Class::FUN_00c5eb20(unsigned int flags)
+void* __thiscall BSMasterParticleSystem_View16::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00c5db90_Class*)this)->FUN_00c5db90();
+    ((BSMasterParticleSystem_View7*)this)->BSMasterParticleSystem_Destructor();
     if (flags & 1) operator delete(this, 0xe0);
     return this;
 }
@@ -1891,13 +1909,14 @@ extern "C" void __cdecl NiFree(void*);
 struct P03MM_Deallocate {
     void __thiscall Deallocate(void*);
 };
-struct FUN_00c5eca0_Class {
-    int* __thiscall FUN_00c5eca0(int arg);
+struct NiTArray_View116 { // src: XBOX_RETAIL_PDB 0x82866630 (old: FUN_00c5eca0_Class)
+    int* __thiscall ScalarDeletingDestructor(int arg);
 };
 // @fnv 0x00c5eca0
+// src: XBOX_RETAIL_PDB 0x82866630
 // pdb: NiTArray<NiParticles *,NiTMallocInterface<NiParticles *> >::`scalar deleting destructor' | BSMasterParticleSystem.obj | retail, vtable slot, high
 // pdb params: this
-int* __thiscall FUN_00c5eca0_Class::FUN_00c5eca0(int aiFlags)
+int* __thiscall NiTArray_View116::ScalarDeletingDestructor(int aiFlags)
 {
     int* result;
     *(int*)this = (int)&DAT_010c30b8;
@@ -1911,20 +1930,21 @@ int* __thiscall FUN_00c5eca0_Class::FUN_00c5eca0(int aiFlags)
 
 void __cdecl operator delete(void* p, unsigned int size);
 
-struct FUN_00c5ed60_Class {
-    void __thiscall FUN_00c5ed60();
+struct BSTextureData_View8 { // src: XBOX_DEBUG_PDB 0x830ea938 (old: FUN_00c5ed60_Class)
+    void __thiscall BSTextureData_Destructor();
 };
 
-struct FUN_00c5f360_Class {
-    void* __thiscall FUN_00c5f360(unsigned int flags);
+struct BSTextureData_View12 { // src: XBOX_RETAIL_PDB 0x8286a088 (old: FUN_00c5f360_Class)
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00c5ed60 on this, then deletes this with size 0x1c if flags has bit 0 set, and returns this.
+// Calls BSTextureData_Destructor on this, then deletes this with size 0x1c if flags has bit 0 set, and returns this.
 // @fnv 0x00c5f360
+// src: XBOX_RETAIL_PDB 0x8286a088
 // pdb: BSTextureData::`scalar deleting destructor' | BSTextureData.obj | retail, vtable slot, high
-void* __thiscall FUN_00c5f360_Class::FUN_00c5f360(unsigned int flags)
+void* __thiscall BSTextureData_View12::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00c5ed60_Class*)this)->FUN_00c5ed60();
+    ((BSTextureData_View8*)this)->BSTextureData_Destructor();
     if (flags & 1)
         operator delete(this, 0x1c);
     return this;
@@ -1952,24 +1972,25 @@ void __thiscall FUN_00c5f500_class::BSSimpleArray_NiAVObject_1024_CopyTo_1024(FU
         other->data[i] = data[i];
 }
 
-struct FUN_00c5fc20_class {
-    void* __thiscall FUN_00c5fc20(unsigned int flags);
+struct BSNiNode_View3 { // src: XBOX_RETAIL_PDB 0x82864f10 (old: FUN_00c5fc20_class)
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
     void __cdecl operator delete(void* p, unsigned int size);
-    void __thiscall FUN_00c5faa0();
+    void __thiscall BSNiNode_Destructor();
 };
-// Calls FUN_00c5faa0, then frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls BSNiNode_View8, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c5fc20
+// src: XBOX_RETAIL_PDB 0x82864f38
 // pdb: BSNiNode::`scalar deleting destructor' | BSNiNode.obj | retail, vtable slot, high
-void* __thiscall FUN_00c5fc20_class::FUN_00c5fc20(unsigned int flags)
+void* __thiscall BSNiNode_View3::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c5faa0();
+    BSNiNode_Destructor();
     if (flags & 1)
         operator delete(this, 0xac);
     return this;
 }
 
 struct BaseForCall { bool NiNode_IsEqual(NiObject*); };
-struct FUN_00c439b0_class : BaseForCall {
+struct BSValueNode_View8 : BaseForCall { // src: XBOX_RETAIL_PDB 0x82855438 (old: FUN_00c439b0_class)
     char BSValueNode_IsEqual(NiObject* apObject);
 };
 // Calls FUN_00a5e600 on apParam; if true, returns whether this and apParam have equal p and byte at 0xac.
@@ -1978,7 +1999,7 @@ struct FUN_00c439b0_class : BaseForCall {
 // pdb: BSValueNode::IsEqual | BSValueNode.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres, pobj
-char FUN_00c439b0_class::BSValueNode_IsEqual(NiObject* apObject)
+char BSValueNode_View8::BSValueNode_IsEqual(NiObject* apObject)
 {
     bool result2 = NiNode_IsEqual(apObject);
     if (result2) {
@@ -2013,34 +2034,34 @@ NiPointer<NiRefObject>& NiPointer<NiRefObject>::operator=(const NiPointer<NiRefO
     return *this;
 }
 
-extern GlobalObject_00a7b610 g_01202e60;
+extern NiRTTI_View BSWindModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fd58 (old: g_01202e60)
 
 struct FUN_00c46960_Class {
-    GlobalObject_00a7b610* BSWindModifier_GetRTTI();
+    NiRTTI_View* BSWindModifier_GetRTTI();
 };
 
 // @fnv 0x00c46960
 // src: COMMUNITY 0x00c46960
-GlobalObject_00a7b610* FUN_00c46960_Class::BSWindModifier_GetRTTI()
+NiRTTI_View* FUN_00c46960_Class::BSWindModifier_GetRTTI()
 {
-    return &g_01202e60;
+    return &BSWindModifier_ms_RTTI;
 }
 
 struct Elem_00c48a10 { int p; int a; int b; };
-struct Arr_00c48a10 {
+struct BSSimpleArray_View210 { // src: XBOX_DEBUG_PDB 0x830c9f88 (old: Arr_00c48a10)
     int _0;
     Elem_00c48a10* m_pData;
     int _8;
     int m_iCapacity;
-    void FUN_00c4a1e0(int, bool);
+    void BSSimpleArray_SetSize_15(int, bool);
 };
-struct FUN_00c48a10_t {
+struct BSCompoundFrustum_View11 { // src: XBOX_RETAIL_PDB 0x828578a8 (old: FUN_00c48a10_t)
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
     int unk10;
-    Arr_00c48a10 m_kArray;
+    BSSimpleArray_View210 m_kArray;
     int _24;
     int m_iArrayLength;
     void ShiftElements(int aiShift, bool abFillNoop);
@@ -2050,7 +2071,7 @@ struct FUN_00c48a10_t {
 // pdb: BSCompoundFrustum::ShiftOps | BSCompoundFrustum.obj | retail, object-file gap fill, high
 // pdb params: aiShift, abFillNoop
 // pdb locals: ishift, i
-void FUN_00c48a10_t::ShiftElements(int aiShift, bool abFillNoop)
+void BSCompoundFrustum_View11::ShiftElements(int aiShift, bool abFillNoop)
 {
     int i;
     int j;
@@ -2063,7 +2084,7 @@ void FUN_00c48a10_t::ShiftElements(int aiShift, bool abFillNoop)
         if (m_iArrayLength + iShift >= iCap)
         {
             int iOldCap;
-            m_kArray.FUN_00c4a1e0((iOldCap = m_kArray.m_iCapacity) + (iShift > 10 ? iShift : 10), true);
+            m_kArray.BSSimpleArray_SetSize_15((iOldCap = m_kArray.m_iCapacity) + (iShift > 10 ? iShift : 10), true);
         }
         i = 0;
         for (i = m_iArrayLength + iShift - 1; i >= iShift; i--)
@@ -2144,11 +2165,11 @@ NiTArray<NiParticles*, NiTMallocInterface<NiParticles*> >::NiTArray(unsigned int
     }
 }
 
-extern int DAT_010c1b2c;
-struct FUN_00c5f570_Class {
-    void __thiscall FUN_00c5f570();
+extern int BSRangeNode_vftable; // src: EXE 0x010c1b2c (old: DAT_010c1b2c)
+struct BSNiNode_View5 { // src: XBOX_DEBUG_PDB 0x830e3ab8 (old: FUN_00c5f570_Class)
+    void __thiscall BSNiNode_Constructor();
 };
-struct FUN_00c450d0 : FUN_00c5f570_Class {
+struct BSRangeNode_View9 : BSNiNode_View5 { // src: XBOX_RETAIL_PDB 0x82857ef0 (old: FUN_00c450d0)
     int vtbl;
     unsigned char b0;
     unsigned char b1;
@@ -2246,43 +2267,44 @@ struct FUN_00c450d0 : FUN_00c5f570_Class {
     unsigned char ad;
     unsigned char ae;
     unsigned char af;
-    FUN_00c450d0();
+    BSRangeNode_View9();
 };
 // Calls the base constructor, installs the vtable, and initialises the bytes at offsets 0xac-0xaf to 1, 0, 0, 0xff.
 // @fnv 0x00c450d0
+// src: XBOX_RETAIL_PDB 0x82857ef0
 // pdb: BSRangeNode::BSRangeNode | BSRangeNode.obj | retail, call graph, medium
-FUN_00c450d0::FUN_00c450d0()
+BSRangeNode_View9::BSRangeNode_View9()
 {
-    FUN_00c5f570_Class::FUN_00c5f570();
-    vtbl = (int)&DAT_010c1b2c;
+    BSNiNode_View5::BSNiNode_Constructor();
+    vtbl = (int)&BSRangeNode_vftable;
     *(unsigned char*)((char*)this + 0xae) = 0;
     *(unsigned char*)((char*)this + 0xaf) = 0xff;
     *(unsigned char*)((char*)this + 0xad) = 0;
     *(unsigned char*)((char*)this + 0xac) = 1;
 }
 
-struct FUN_00c465a0_class {
+struct BSWindModifier_View6 { // src: XBOX_DEBUG_PDB 0x830c3c90 (old: FUN_00c465a0_class)
     void* operator new(unsigned int);
-    FUN_00c465a0_class();
+    BSWindModifier_View6();
     char pad[0x1c];
 };
-struct FUN_00c46670_class {
+struct BSWindModifier_View7 { // src: XBOX_RETAIL_PDB 0x82859150 (old: FUN_00c46670_class)
     void* __thiscall BSWindModifier_CreateClone(CloningProcess& arCloneData);
 };
-// Allocates a FUN_00c465a0_class object, passes it with process to CopyModifier, and returns the new object.
+// Allocates a BSWindModifier_View6 object, passes it with process to BSWindModifier_CopyMembers, and returns the new object.
 // @fnv 0x00c46670
 // src: XBOX_PDB 0x00c46670
 // pdb: BSWindModifier::CreateClone | BSWindModifier.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pobj
-void* __thiscall FUN_00c46670_class::BSWindModifier_CreateClone(CloningProcess& arCloneData)
+void* __thiscall BSWindModifier_View7::BSWindModifier_CreateClone(CloningProcess& arCloneData)
 {
-    BSWindModifier* p = (BSWindModifier*)new FUN_00c465a0_class;
-    ((BSWindModifier*)this)->CopyModifier(p, arCloneData);
+    BSWindModifier* p = (BSWindModifier*)new BSWindModifier_View6;
+    ((BSWindModifier*)this)->BSWindModifier_CopyMembers(p, arCloneData);
     return (void*)p;
 }
 
-struct FUN_00c465a0 {
+struct BSWindModifier_View5 { // src: XBOX_DEBUG_PDB 0x830c3c90 (old: FUN_00c465a0)
     char* p;
     int a;
     int b;
@@ -2290,20 +2312,20 @@ struct FUN_00c465a0 {
     int d;
     int e;
     int f;
-    FUN_00c465a0();
-    ~FUN_00c465a0();
+    BSWindModifier_View5();
+    ~BSWindModifier_View5();
     static void* operator new(unsigned int);
 };
-// Allocates and constructs a new FUN_00c465a0 object, returning its pointer.
+// Allocates and constructs a new BSWindModifier_View5 object, returning its pointer.
 // @fnv 0x00c46740
 // src: EXE 0x00c46740
 // pdb: BSWindModifier::CreateObject | BSWindModifier.obj | retail, upstream name already matches, high
-FUN_00c465a0* __cdecl BSWindModifier_CreateObject()
+BSWindModifier_View5* __cdecl BSWindModifier_CreateObject()
 {
-    return new FUN_00c465a0;
+    return new BSWindModifier_View5;
 }
 
-struct FUN_00c48fe0_Class {
+struct BSCompoundFrustum_View12 { // src: XBOX_DEBUG_PDB 0x830c8460 (old: FUN_00c48fe0_Class)
     int m_0000;
     int m_0004;
     int m_0008;
@@ -2325,7 +2347,7 @@ struct FUN_00c48fe0_Class {
 // pdb note: debug build links it to BSCompoundFrustum::QFuncOpCount
 // pdb params: apDestAddr, apSrcAddr, aiCount
 // pdb locals: i
-int FUN_00c48fe0_Class::CountTypeSevenAndEightEntries()
+int BSCompoundFrustum_View12::CountTypeSevenAndEightEntries()
 {
     int iCount = 0;
     for (int i = 0; i < m_0028; i++) {
@@ -2372,7 +2394,7 @@ void FUN_00c4a5a0_class::BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_Initial
 
 struct CloningProcess;
 struct NiFloatsExtraData;
-struct FUN_00c54dd0 : NiExtraData {
+struct BSBound_View5 : NiExtraData { // src: XBOX_DEBUG_PDB 0x830d5c70 (old: FUN_00c54dd0)
     void CopyMembers_00a7b330(NiBinaryExtraData*, CloningProcess*);
     int d;
     int e;
@@ -2390,14 +2412,14 @@ struct FUN_00c54dd0_3i {
 // src: XBOX_PDB 0x00a7b330
 // pdb: BSBound::CopyMembers | BSBound.obj | debug, object-file run extension, low
 // pdb params: pDest, arCloneData
-void FUN_00c54dd0::CopyMembers_00a7b330(NiBinaryExtraData* dest, CloningProcess* proc)
+void BSBound_View5::CopyMembers_00a7b330(NiBinaryExtraData* dest, CloningProcess* proc)
 {
     NiExtraData::CopyMembers_00a7b330(dest, proc);
     *(FUN_00c54dd0_3i*)((char*)dest + 0xc) = *(FUN_00c54dd0_3i*)((char*)this + 0xc);
     *(FUN_00c54dd0_3i*)((char*)dest + 0x18) = *(FUN_00c54dd0_3i*)((char*)this + 0x18);
 }
 
-struct Elem4 { void FUN_008228f0(int); };
+struct Elem4 { void NiPointer_ScalarDeletingDestructor(int); };
 struct FUN_0042fb60_shell { void FUN_0042fb60(char*, char*, unsigned int); };
 struct FUN_00c5bef0_class {
     char* m0;
@@ -2420,13 +2442,13 @@ void FUN_00c5bef0_class::RemoveRange(unsigned int uiStart, unsigned int b)
     count = aLimit < b ? aLimit : b;
     dst2 = m1 + uiStart * 4;
     for (i = 0; i < b; i++)
-        ((Elem4*)(dst2 + i * 4))->FUN_008228f0(0);
+        ((Elem4*)(dst2 + i * 4))->NiPointer_ScalarDeletingDestructor(0);
     ((FUN_0042fb60_shell*)this)->FUN_0042fb60(m1 + uiStart * 4, m1 + m2 * 4 - count * 4, count);
     m2 -= b;
 }
 
 void __cdecl NiStreamLoadBinary_unsigned_short(NiStream*, void const*);
-struct FUN_00c5cc30_class {
+struct BSPSysMultiTargetEmitterCtlr_View4 { // src: XBOX_RETAIL_PDB 0x82863388 (old: FUN_00c5cc30_class)
     void LoadBinary(NiStream&);
     void BSPSysMultiTargetEmitterCtlr_LoadBinary(NiStream&);
 };
@@ -2434,7 +2456,7 @@ struct FUN_00c5cc30_class {
 // src: XBOX_PDB 0x00c5cc30
 // pdb: BSPSysMultiTargetEmitterCtlr::LoadBinary | BSPSysMultiTargetEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00c5cc30_class::BSPSysMultiTargetEmitterCtlr_LoadBinary(NiStream& kStream)
+void BSPSysMultiTargetEmitterCtlr_View4::BSPSysMultiTargetEmitterCtlr_LoadBinary(NiStream& kStream)
 {
     LoadBinary(kStream);
     NiStreamLoadBinary_unsigned_short(&kStream, (void*)((char*)this + 0x60));
@@ -2444,24 +2466,24 @@ void FUN_00c5cc30_class::BSPSysMultiTargetEmitterCtlr_LoadBinary(NiStream& kStre
 }
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char const*);
-char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
-struct FUN_00c5d610_StandIn {
+char* __cdecl NiGetViewerString_8(char const*, unsigned int);
+struct SettingCollectionList_View8 { // src: XBOX_RETAIL_PDB 0x82298ba0 (old: FUN_00c5d610_StandIn)
     unsigned int SettingCollectionList_Setting_GetViewerStrings(NiTPrimitiveArray<unsigned int>&);
 };
-struct FUN_00c5d610_Class {
+struct RegSettingCollection_View { // src: XBOX_RETAIL_PDB 0x82864600 (old: FUN_00c5d610_Class)
     unsigned int __thiscall AddRegSettingsStrings(NiTPrimitiveArray<unsigned int>& apStringsA);
 };
 // @fnv 0x00c5d610
 // pdb: RegSettingCollection::GetViewerStrings | XRegSetting.obj | retail, string-set bridge, high
 // pdb params: apStringsA
 // pdb locals: I
-unsigned int FUN_00c5d610_Class::AddRegSettingsStrings(NiTPrimitiveArray<unsigned int>& apStringsA)
+unsigned int RegSettingCollection_View::AddRegSettingsStrings(NiTPrimitiveArray<unsigned int>& apStringsA)
 {
     char pad[0x38];
     unsigned int p = (unsigned int)NiViewerStrings_NiGetViewerString_Title("RegSettings");
     apStringsA.AddFirstEmpty(p);
-    unsigned int v6 = ((FUN_00c5d610_StandIn*)this)->SettingCollectionList_Setting_GetViewerStrings(apStringsA);
-    unsigned int p2 = (unsigned int)NiGetViewerString_00a7d510("Total RegSettings", v6);
+    unsigned int v6 = ((SettingCollectionList_View8*)this)->SettingCollectionList_Setting_GetViewerStrings(apStringsA);
+    unsigned int p2 = (unsigned int)NiGetViewerString_8("Total RegSettings", v6);
     apStringsA.AddFirstEmpty(p2);
     return v6;
 }
@@ -2483,7 +2505,7 @@ int __cdecl GetStateResult(int* apParams)
     return iResult;
 }
 
-struct FUN_00c5e620_Class {
+struct BSMasterParticleSystem_View13 { // src: XBOX_RETAIL_PDB 0x828668f8 (old: FUN_00c5e620_Class)
     void __thiscall BSMasterParticleSystem_LoadBinary(NiStream* kStream);
 };
 
@@ -2496,7 +2518,7 @@ struct NiStream_ReadMultipleLinkIDs_Helper {
 // src: XBOX_PDB 0x00c5e620
 // pdb: BSMasterParticleSystem::LoadBinary | BSMasterParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void __thiscall FUN_00c5e620_Class::BSMasterParticleSystem_LoadBinary(NiStream* kStream)
+void __thiscall BSMasterParticleSystem_View13::BSMasterParticleSystem_LoadBinary(NiStream* kStream)
 {
     reinterpret_cast<NiNode*>(this)->NiNode::LoadBinary(*kStream);
     NiStreamLoadBinary_unsigned_short(kStream, (char*)this + 0xba);
@@ -2547,40 +2569,40 @@ void FUN_00c42060_Class::SetArg(int arg)
     }
 }
 
-extern int DAT_010c1844;
+extern int BSTaskThread_vftable; // src: EXE 0x010c1844 (old: DAT_010c1844)
 
 // @fnv 0x00c42f00
 // pdb: BSTaskThread::~BSTaskThread | BSTaskManager_Xenon.obj | retail, object-file run extension, high
 void __fastcall DestroyResources(void* thisPtr)
 {
-    *(int*)thisPtr = (int)&DAT_010c1844;
+    *(int*)thisPtr = (int)&BSTaskThread_vftable;
     FreeLibrary(*(HMODULE*)((char*)thisPtr + 4));
     CloseHandle(*(void**)((char*)thisPtr + 4));
     CloseHandle(*(void**)((char*)thisPtr + 0x1c));
     CloseHandle(*(void**)((char*)thisPtr + 0x10));
 }
 
-extern int DAT_010a0d24;
-extern int DAT_010c1854;
-struct FUN_00c43070_shell {
-    void DestroyFields_00a7b300();
-    void SetVtableAndProcessState_00c43070();
+extern int NiIntegerExtraData_vftable; // src: EXE 0x010a0d24 (old: DAT_010a0d24)
+extern int BSXFlags_vftable; // src: EXE 0x010c1854 (old: DAT_010c1854)
+struct BSXFlags_View2 { // src: XBOX_DEBUG_PDB 0x830bfe88 (old: FUN_00c43070_shell)
+    void NiExtraData_Destructor();
+    void BSXFlags_Destructor();
 };
 // @fnv 0x00c43070
-// src: GUESS 0x00c43070 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830bfe88
 // pdb: BSXFlags::~BSXFlags | BSXFlags.obj | debug, call graph, medium
-void FUN_00c43070_shell::SetVtableAndProcessState_00c43070()
+void BSXFlags_View2::BSXFlags_Destructor()
 {
-    *reinterpret_cast<int**>(this) = &DAT_010c1854;
-    *reinterpret_cast<int**>(this) = &DAT_010a0d24;
-    DestroyFields_00a7b300();
+    *reinterpret_cast<int**>(this) = &BSXFlags_vftable;
+    *reinterpret_cast<int**>(this) = &NiIntegerExtraData_vftable;
+    NiExtraData_Destructor();
 }
 
 
 
-extern void* _g_01202de0;
+extern void* BSXFlags_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x8308f7a0 (old: _g_01202de0)
 
-// Returns the extra data attached to obj under DAT_01202ddc if its vfn_0008 matches _g_01202de0, otherwise null.
+// Returns the extra data attached to obj under BSXFlags_pTag if its vfn_0008 matches BSXFlags_ms_RTTI_View, otherwise null.
 // @fnv 0x00c43490
 // pdb: BSXFlags::Find | BSXFlags.obj | retail, call graph, high
 // pdb params: apObject
@@ -2590,13 +2612,13 @@ void* GetExtraDataChecked(NiAVObject* apObject)
     void* result5 = 0;
     if (apObject != 0) {
         NiExtraData* extra;
-        NiFixedString* name = DAT_01202ddc;
+        NiFixedString* name = BSXFlags_pTag;
         extra = apObject->GetExtraData(*name);
         bool ok2;
         if (extra == 0) {
             ok2 = false;
         } else {
-            ok2 = (extra->GetRTTI() == (void*)&_g_01202de0);
+            ok2 = (extra->GetRTTI() == (void*)&BSXFlags_ms_RTTI_View);
         }
         if (ok2) {
             result5 = extra;
@@ -2605,9 +2627,9 @@ void* GetExtraDataChecked(NiAVObject* apObject)
     return result5;
 }
 
-extern int DAT_010c195c;
+extern int BSValueNode_vftable; // src: EXE 0x010c195c (old: DAT_010c195c)
 
-struct FUN_00c43660 : FUN_00c5f570_Class {
+struct FUN_00c43660 : BSNiNode_View5 {
     char pad[0xb0];
     int f1;
     int f2;
@@ -2617,8 +2639,8 @@ struct FUN_00c43660 : FUN_00c5f570_Class {
 // pdb: BSNiNode::BSNiNode | BSNiNode.obj | retail, call graph, medium
 FUN_00c43660::FUN_00c43660()
 {
-    FUN_00c5f570();
-    *(int*)this = (int)&DAT_010c195c;
+    BSNiNode_Constructor();
+    *(int*)this = (int)&BSValueNode_vftable;
     f1 = 0;
     f2 = 0;
 }
@@ -2632,15 +2654,15 @@ void __cdecl NiStreamLoadBinary_char_00a643b0(NiStream& stream, unsigned int& va
 struct BSValueNode : NiNode {
     unsigned int m_field_ac;
     unsigned int m_field_b0;
-    void LoadBinary_00c438a0(NiStream& arStream);
+    void BSValueNode_LoadBinary(NiStream& arStream);
 };
 
 // @fnv 0x00c438a0
-// src: XBOX_PDB 0x00c438a0
+// src: XBOX_RETAIL_PDB 0x828556b8 (was XBOX_PDB)
 // pdb: BSValueNode::LoadBinary | BSValueNode.obj | retail, vtable slot, high
 // pdb params: arStream
 // pdb locals: ival
-void BSValueNode::LoadBinary_00c438a0(NiStream& arStream)
+void BSValueNode::BSValueNode_LoadBinary(NiStream& arStream)
 {
     unsigned int local2;
     NiNode::LoadBinary(arStream);
@@ -2652,7 +2674,7 @@ void BSValueNode::LoadBinary_00c438a0(NiStream& arStream)
     }
 }
 
-struct FUN_00c43920_class {
+struct BSValueNode_View6 { // src: XBOX_DEBUG_PDB 0x830c0868 (old: FUN_00c43920_class)
     char BSValueNode_RegisterStreamables(NiStream* arStream);
 };
 
@@ -2660,9 +2682,9 @@ struct FUN_00c43920_class {
 // src: XBOX_PDB 0x00c43920
 // pdb: BSValueNode::RegisterStreamables | BSValueNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-char FUN_00c43920_class::BSValueNode_RegisterStreamables(NiStream* arStream)
+char BSValueNode_View6::BSValueNode_RegisterStreamables(NiStream* arStream)
 {
-    if (!((FUN_00a5e5b0_helper*)this)->RegisterChildStreamables(arStream))
+    if (!((NiNode_View38*)this)->RegisterChildStreamables(arStream))
         return 0;
     return 1;
 }
@@ -2671,9 +2693,9 @@ struct MyBase {
     void __thiscall NiNode_SaveBinary(NiStream& stream);
 };
 
-void __cdecl Runtime_UpdateState_00a29550(NiStream& stream, unsigned char* p);
+void __cdecl NiStreamSaveBinary(NiStream& stream, unsigned char* p);
 
-struct FUN_00c43950_Class : MyBase {
+struct BSValueNode_View7 : MyBase { // src: XBOX_RETAIL_PDB 0x82855760 (old: FUN_00c43950_Class)
     void __thiscall BSValueNode_SaveBinary(NiStream& arStream);
 };
 
@@ -2682,53 +2704,55 @@ struct FUN_00c43950_Class : MyBase {
 // pdb: BSValueNode::SaveBinary | BSValueNode.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: ival
-void __thiscall FUN_00c43950_Class::BSValueNode_SaveBinary(NiStream& arStream)
+void __thiscall BSValueNode_View7::BSValueNode_SaveBinary(NiStream& arStream)
 {
     NiNode_SaveBinary(arStream);
     int b = *(int*)((char*)this + 0xb0);
     int a = b;
     CallAnimCallback((SStream*)&arStream, (SObj*)&a);
-    Runtime_UpdateState_00a29550(arStream, (unsigned char*)this + 0xac);
+    NiStreamSaveBinary(arStream, (unsigned char*)this + 0xac);
 }
 
-struct FUN_00c43cb0_class {
-    void __thiscall FUN_00c5faa0();
-    void* __thiscall FUN_00c43cb0(unsigned int flags);
+struct BSValueNode_View2 { // src: XBOX_DEBUG_PDB 0x830c0cb0 (old: FUN_00c43cb0_class)
+    void __thiscall BSNiNode_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00c5faa0, then frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls BSNiNode_View8, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c43cb0
+// src: XBOX_DEBUG_PDB 0x830c0cb0
 // pdb: BSValueNode::`scalar deleting destructor' | BSValueNode.obj | debug, vtable slot, medium
-void* FUN_00c43cb0_class::FUN_00c43cb0(unsigned int flags)
+void* BSValueNode_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c5faa0();
+    BSNiNode_Destructor();
     if (flags & 1)
         operator delete(this, 0xb8);
     return this;
 }
 
-struct FUN_00c457e0_class {
+struct BSRangeNode_View4 { // src: XBOX_RETAIL_PDB 0x828581a0 (old: FUN_00c457e0_class)
     char pad[0xb0];
-    void __thiscall FUN_00c5faa0();
-    void* __thiscall FUN_00c457e0(unsigned int flags);
+    void __thiscall BSNiNode_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00c5faa0, frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls BSNiNode_View8, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c457e0
-void* __thiscall FUN_00c457e0_class::FUN_00c457e0(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x828581a0
+void* __thiscall BSRangeNode_View4::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c5faa0();
+    BSNiNode_Destructor();
     if (flags & 1)
         operator delete(this, 0xb0);
     return this;
 }
 
-struct FUN_00c46230_Class {
+struct NiPointer_View59 { // src: XBOX_DEBUG_PDB 0x830c3410 (old: FUN_00c46230_Class)
     void* m0;
-    void __thiscall StoreAndAddReference_00c46230();
+    void __thiscall NiPointer_Constructor_5();
 };
 // @fnv 0x00c46230
-// src: GUESS 0x00c46230 (confidence: medium)
-void __thiscall FUN_00c46230_Class::StoreAndAddReference_00c46230()
+// src: XBOX_DEBUG_PDB 0x830c3410
+void __thiscall NiPointer_View59::NiPointer_Constructor_5()
 {
     void* tmp;
     m0 = 0;
@@ -2741,14 +2765,15 @@ void __thiscall FUN_00c46230_Class::StoreAndAddReference_00c46230()
 
 void __cdecl FUN_00c31750();
 
-struct FUN_00c46930_class {
+struct BSWindModifier_View4 { // src: XBOX_RETAIL_PDB 0x82859020 (old: FUN_00c46930_class)
     void __thiscall FUN_00c31750();
-    void* __thiscall FUN_00c46930(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00c46930
+// src: XBOX_RETAIL_PDB 0x82859020
 // pdb: BSWindModifier::`scalar deleting destructor' | BSWindModifier.obj | retail, vtable slot, high
-void* FUN_00c46930_class::FUN_00c46930(unsigned int flags)
+void* BSWindModifier_View4::ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00c31750();
     if (flags & 1)
@@ -2784,7 +2809,7 @@ struct NiStreamHelper {
     void* __thiscall GetLoadedObject();
 };
 
-struct FUN_00c46cd0_Class {
+struct BSMultiBoundNode_View8 { // src: XBOX_RETAIL_PDB 0x82858b08 (old: FUN_00c46cd0_Class)
     char pad[0xac];
     GO m_go;
 
@@ -2794,7 +2819,7 @@ struct FUN_00c46cd0_Class {
 // @fnv 0x00c46cd0
 // pdb: BSMultiBoundNode::LinkObject | BSMultiBoundNode.obj | retail, vtable slot, high
 // pdb params: arStream
-void FUN_00c46cd0_Class::LoadFromStream(void* arStream)
+void BSMultiBoundNode_View8::LoadFromStream(void* arStream)
 {
     void* unused1;
     void* unused2;
@@ -2803,22 +2828,23 @@ void FUN_00c46cd0_Class::LoadFromStream(void* arStream)
     m_go = reinterpret_cast<NiStreamHelper*>(arStream)->GetLoadedObject();
 }
 
-struct FUN_00c46af0 {
+struct BSMultiBoundNode_View3 { // src: XBOX_RETAIL_PDB 0x82858ca8 (old: FUN_00c46af0)
     void __thiscall Destruct();
-    void* __thiscall FUN_00c47610(unsigned int flags);
+    void* __thiscall BSMultiBoundNode_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls Destruct, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c47610
+// src: XBOX_RETAIL_PDB 0x82858ca8
 // pdb: BSMultiBoundNode::`scalar deleting destructor' | BSMultiBoundNode.obj | retail, vtable slot, high
-void* FUN_00c46af0::FUN_00c47610(unsigned int flags)
+void* BSMultiBoundNode_View3::BSMultiBoundNode_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c46af0::Destruct();
+    BSMultiBoundNode_View3::Destruct();
     if (flags & 1)
         operator delete(this, 0xb4);
     return this;
 }
 
-struct FUN_00c47a00_Class {
+struct BSCompoundFrustum_View6 { // src: XBOX_RETAIL_PDB 0x82856cf0 (old: FUN_00c47a00_Class)
     char pad0[0x18];
     char* m18;             // +0x18
     char pad1[0x4];
@@ -2831,38 +2857,38 @@ struct FUN_00c47a00_Class {
 // @fnv 0x00c47a00
 // src: COMMUNITY 0x00c47a00
 // pdb: BSCompoundFrustum::StartGroupIntersection | BSCompoundFrustum.obj | retail, upstream name already matches, high
-void FUN_00c47a00_Class::BSCompoundFrustum_StartGroupIntersection()
+void BSCompoundFrustum_View6::BSCompoundFrustum_StartGroupIntersection()
 {
     int count = m20;
     if (!(m28 + 1 < count))
     {
         int c = m20;
-        ((Arr_00c48a10*)((char*)this + 0x14))->FUN_00c4a1e0(c + 0xa, true);
+        ((BSSimpleArray_View210*)((char*)this + 0x14))->BSSimpleArray_SetSize_15(c + 0xa, true);
     }
     *(int*)(m18 + m28 * 0xc) = 4;
     m28 = m28 + 1;
 }
 
-struct FUN_00c47a70_Class {
+struct BSCompoundFrustum_View7 { // src: XBOX_RETAIL_PDB 0x82856d68 (old: FUN_00c47a70_Class)
     void BSCompoundFrustum_StartGroupUnion();
 };
 
 // @fnv 0x00c47a70
 // src: COMMUNITY 0x00c47a70
 // pdb: BSCompoundFrustum::StartGroupUnion | BSCompoundFrustum.obj | retail, upstream name already matches, high
-void FUN_00c47a70_Class::BSCompoundFrustum_StartGroupUnion()
+void BSCompoundFrustum_View7::BSCompoundFrustum_StartGroupUnion()
 {
     int cap = *(int*)((char*)this + 0x20);
     if (*(int*)((char*)this + 0x28) + 1 >= cap) {
         int c = *(int*)((char*)this + 0x20);
-        ((Arr_00c48a10*)((char*)this + 0x14))->FUN_00c4a1e0(c + 0xa, true);
+        ((BSSimpleArray_View210*)((char*)this + 0x14))->BSSimpleArray_SetSize_15(c + 0xa, true);
     }
     *(char*)this = 0;
     *(int*)(*(int*)((char*)this + 0x18) + *(int*)((char*)this + 0x28) * 0xc) = 5;
     *(int*)((char*)this + 0x28) = *(int*)((char*)this + 0x28) + 1;
 }
 
-struct FUN_006dc6e0_Class
+struct BSSimpleArray_View123 // src: XBOX_RETAIL_PDB 0x826fef10 (old: FUN_006dc6e0_Class)
 {
     virtual void* v0();
     virtual char* v4(unsigned int);
@@ -2881,7 +2907,7 @@ struct FUN_006dc6e0_Class
 // src: XBOX_PDB 0x00c4a4e0
 // pdb: BSSimpleArray<NiFrustumPlanes,1024>::_InitialSetup | BSCompoundFrustum.obj | debug, object-file run extension, low
 // pdb params: aiReserveSize, aiInitialSize
-void FUN_006dc6e0_Class::BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_ReallocateBuffer(unsigned int a, unsigned int b)
+void BSSimpleArray_View123::BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_ReallocateBuffer(unsigned int a, unsigned int b)
 {
     char* GetObject;
     {
@@ -2913,22 +2939,23 @@ void FUN_006dc6e0_Class::BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_Realloc
     }
 }
 
-struct FUN_00c4a960_Class {
-    void UpdateFields_00c4a840();
-    void* FUN_00c4a960(unsigned int flags);
+struct BSSimpleArray_View194 { // src: XBOX_DEBUG_PDB 0x830cac30 (old: FUN_00c4a960_Class)
+    void BSSimpleArray_Destructor_51();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00c4a840, then deallocates this via the memory manager if flags has bit 0 set, and returns this.
 // @fnv 0x00c4a960
+// src: XBOX_RETAIL_PDB 0x82856bb8
 // pdb: BSSimpleArray<NiFrustumPlanes,1024>::`scalar deleting destructor' | BSCompoundFrustum.obj | retail, vtable slot, high
-void* FUN_00c4a960_Class::FUN_00c4a960(unsigned int flags)
+void* BSSimpleArray_View194::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_00c4a840();
+    BSSimpleArray_Destructor_51();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
 }
 
-struct FUN_00c4ab80_class {
+struct BSBlastNode_View3 { // src: XBOX_RETAIL_PDB 0x828595a8 (old: FUN_00c4ab80_class)
     unsigned char BSRangeNode_RegisterStreamables(int);
     char BSBlastNode_RegisterStreamables(int arStream);
 };
@@ -2937,52 +2964,52 @@ struct FUN_00c4ab80_class {
 // src: XBOX_PDB 0x00c4ab80
 // pdb: BSBlastNode::RegisterStreamables | BSBlastNode.obj | retail, upstream name already matches, high
 // pdb params: arStream
-char FUN_00c4ab80_class::BSBlastNode_RegisterStreamables(int arStream)
+char BSBlastNode_View3::BSBlastNode_RegisterStreamables(int arStream)
 {
     if (!BSRangeNode_RegisterStreamables(arStream))
         return 0;
     return 1;
 }
 
-unsigned int __cdecl _FUN_00a7d330(int a);
+unsigned int __cdecl NiGetViewerString_2(int a);
 
-struct FUN_00c4ad60_class : public FUN_00c4ab00_Class {
+struct BSDebrisNode_View6 : public BSBlastNode_View { // src: XBOX_RETAIL_PDB 0x82859810 (old: FUN_00c4ad60_class)
     void __thiscall AddFirstEmptyFromGlobal(int apStrings);
 };
 
 // @fnv 0x00c4ad60
 // pdb: BSDebrisNode::GetViewerStrings | BSDebrisNode.obj | retail, vtable slot, high
 // pdb params: apStrings
-void FUN_00c4ad60_class::AddFirstEmptyFromGlobal(int apStrings)
+void BSDebrisNode_View6::AddFirstEmptyFromGlobal(int apStrings)
 {
     BSRangeNode_GetViewerStrings(apStrings);
 
     unsigned int result;
     {
-        int value = g_01202e84;
+        int value = BSDebrisNode_ms_RTTI;
         {
             int padding1;
             int padding2;
             int padding3;
             int padding4;
         }
-        result = _FUN_00a7d330(value);
+        result = NiGetViewerString_2(value);
     }
 
     reinterpret_cast<NiTPrimitiveArray<unsigned int>*>(apStrings)->
         AddFirstEmpty(result);
 }
 
-unsigned int __cdecl _FUN_00a7d330(void*);
+unsigned int __cdecl NiGetViewerString_2(void*);
 
-struct FUN_00c4afc0_class {
+struct BSDamageStage_View7 { // src: XBOX_RETAIL_PDB 0x828599b8 (old: FUN_00c4afc0_class)
     void __thiscall AddValueToArray(NiTPrimitiveArray<unsigned int>* apStrings);
 };
 
 // @fnv 0x00c4afc0
 // pdb: BSDamageStage::GetViewerStrings | BSDamageStage1.obj | retail, vtable slot, high
 // pdb params: apStrings
-void __thiscall FUN_00c4afc0_class::AddValueToArray(NiTPrimitiveArray<unsigned int>* apStrings)
+void __thiscall BSDamageStage_View7::AddValueToArray(NiTPrimitiveArray<unsigned int>* apStrings)
 {
     {
         int padding[4];
@@ -2991,15 +3018,15 @@ void __thiscall FUN_00c4afc0_class::AddValueToArray(NiTPrimitiveArray<unsigned i
     unsigned int p;
     void* value;
 
-    reinterpret_cast<FUN_00c4ab00_Class*>(this)->BSRangeNode_GetViewerStrings(reinterpret_cast<int>(apStrings));
+    reinterpret_cast<BSBlastNode_View*>(this)->BSRangeNode_GetViewerStrings(reinterpret_cast<int>(apStrings));
 
-    value = *reinterpret_cast<void**>(&g_01202e8c);
-    p = _FUN_00a7d330(value);
+    value = *reinterpret_cast<void**>(&BSDamageStage_ms_RTTI);
+    p = NiGetViewerString_2(value);
 
     apStrings->AddFirstEmpty(p);
 }
 
-struct FUN_00c4b090_class {
+struct BSDamageStage_View9 { // src: XBOX_DEBUG_PDB 0x830cbf88 (old: FUN_00c4b090_class)
     char BSDamageStage_IsEqual(int apObject);
 };
 
@@ -3009,9 +3036,9 @@ struct FUN_00c4b090_class {
 // pdb: BSDamageStage::IsEqual | BSDamageStage1.obj | debug, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres
-char FUN_00c4b090_class::BSDamageStage_IsEqual(int apObject)
+char BSDamageStage_View9::BSDamageStage_IsEqual(int apObject)
 {
-    char result = ((FUN_00c4abd0_class*)this)->BSRangeNode_IsEqual(apObject);
+    char result = ((BSBlastNode_View5*)this)->BSRangeNode_IsEqual(apObject);
     return result;
 }
 
@@ -3069,27 +3096,27 @@ struct A51BF0Base {
     static void* __cdecl operator new(unsigned int);
 };
 
-struct FUN_00a74480 : A51BF0Base {
+struct NiTriShape_View3 : A51BF0Base { // src: XBOX_RETAIL_PDB 0x82c06ed0 (old: FUN_00a74480)
     char pad[0xc4];
-    FUN_00a74480(unsigned int);
+    NiTriShape_View3(unsigned int);
 };
 
-struct FUN_00c4e160_Class {
-    FUN_00a74480* __thiscall BSPolygon2D_CreateTriShape(unsigned int);
+struct BSPolygon2D_View11 { // src: XBOX_DEBUG_PDB 0x830cf148 (old: FUN_00c4e160_Class)
+    NiTriShape_View3* __thiscall BSPolygon2D_CreateTriShape(unsigned int);
 };
 
-// Allocates and constructs a FUN_00a74480 object with the given value, returning the new instance.
+// Allocates and constructs a NiTriShape_View3 object with the given value, returning the new instance.
 // @fnv 0x00c4e160
 // src: XBOX_DEBUG_PDB 0x00c4e160
 // pdb: BSPolygon2D::CreateTriShape | BSPolygon.obj | debug, call graph, high
 // pdb params: data
-FUN_00a74480* __thiscall FUN_00c4e160_Class::BSPolygon2D_CreateTriShape(unsigned int data)
+NiTriShape_View3* __thiscall BSPolygon2D_View11::BSPolygon2D_CreateTriShape(unsigned int data)
 {
-    return new FUN_00a74480(data);
+    return new NiTriShape_View3(data);
 }
 }  // namespace fnv_00c4e160
 
-struct FUN_00c4f270_Class {
+struct BSCullingProcess_View9 { // src: XBOX_DEBUG_PDB 0x830d09c8 (old: FUN_00c4f270_Class)
     char pad[0x90];
     int m_type;
     char pad2[0x28];
@@ -3102,7 +3129,7 @@ struct FUN_00c4f270_Class {
 // src: COMMUNITY 0x00c4f270
 // pdb: BSCullingProcess::PushCullMode | BSCullingProcess.obj | debug, upstream name already matches, high
 // pdb params: aeType
-void __thiscall FUN_00c4f270_Class::BSCullingProcess_PushCullMode(int aeType)
+void __thiscall BSCullingProcess_View9::BSCullingProcess_PushCullMode(int aeType)
 {
     int saved = m_type;
     ((int*)((char*)this + 0x94))[m_uiItemCount] = saved;
@@ -3115,7 +3142,7 @@ struct A51BF0Base {
     static void* __cdecl operator new(unsigned int size);
 };
 
-struct FUN_00c5da70 : public A51BF0Base {
+struct BSMasterParticleSystem_View2 : public A51BF0Base { // src: EXE 0x010c2fb4 (old: FUN_00c5da70)
     char pad[0xdc];
 
     virtual void v00();
@@ -3177,26 +3204,26 @@ struct FUN_00c5da70 : public A51BF0Base {
 
     void BSMasterParticleSystem_UpdateParticleSystemList();
 
-    FUN_00c5da70();
+    BSMasterParticleSystem_View2();
 };
 
-FUN_00c5da70::FUN_00c5da70()
+BSMasterParticleSystem_View2::BSMasterParticleSystem_View2()
 {
 }
 
 unsigned char __cdecl BSParticleSystemManager_CheckEmitterRecurse(int, int);
-void __cdecl SetParticleSystemTarget(int, FUN_00c5da70*);
+void __cdecl SetParticleSystemTarget(int, BSMasterParticleSystem_View2*);
 
 // @fnv 0x00c513f0
 // pdb: BSParticleSystemManager::MakeMasterParticleSystem | BSParticleSystemManager.obj | debug, object-file gap fill, medium
 // pdb params: apBaseNode
 // pdb locals: pmasterPSys
-FUN_00c5da70* __cdecl CreateAndInitObject(int a)
+BSMasterParticleSystem_View2* __cdecl CreateAndInitObject(int a)
 {
-    FUN_00c5da70* result = 0;
+    BSMasterParticleSystem_View2* result = 0;
 
     if (BSParticleSystemManager_CheckEmitterRecurse(a, 0)) {
-        result = new FUN_00c5da70;
+        result = new BSMasterParticleSystem_View2;
         SetParticleSystemTarget(a, result);
         result->v55(a, 1);
         result->BSMasterParticleSystem_UpdateParticleSystemList();
@@ -3213,12 +3240,12 @@ struct A51BF0Base {
 
 int _data_011c16bc;
 
-struct FUN_00c503d0 : public A51BF0Base {
+struct BSParticleSystemManager_View7 : public A51BF0Base { // src: XBOX_RETAIL_PDB 0x8285c5c0 (old: FUN_00c503d0)
     char pad[0xb8];
-    FUN_00c503d0();
+    BSParticleSystemManager_View7();
 };
 
-struct FUN_00c514c0_Class : public FUN_00c51550 {
+struct BSParticleSystemManager_View14 : public BSParticleSystemManager_View15 { // src: XBOX_RETAIL_PDB 0x8285c920 (old: FUN_00c514c0_Class)
     void* __thiscall BSParticleSystemManager_CreateClone(void* kCloning);
 };
 
@@ -3227,9 +3254,9 @@ struct FUN_00c514c0_Class : public FUN_00c51550 {
 // pdb: BSParticleSystemManager::CreateClone | BSParticleSystemManager.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-void* __thiscall FUN_00c514c0_Class::BSParticleSystemManager_CreateClone(void* kCloning)
+void* __thiscall BSParticleSystemManager_View14::BSParticleSystemManager_CreateClone(void* kCloning)
 {
-    FUN_00c503d0* copy = new FUN_00c503d0;
+    BSParticleSystemManager_View7* copy = new BSParticleSystemManager_View7;
     Copy(reinterpret_cast<NiNode*>(copy), kCloning);
     return copy;
 }
@@ -3274,13 +3301,13 @@ struct FUN_00c5d260_view {
     void __thiscall Destruct();
     static void __cdecl operator delete(void* p, unsigned int sz);
 };
-struct FUN_00c5d260 : FUN_00c5d260_view {
+struct BSScissorTriShape_View5 : FUN_00c5d260_view { // src: XBOX_RETAIL_PDB 0x828642a8 (old: FUN_00c5d260)
     void* __thiscall FUN_00c5d260_method(unsigned int flags);
 };
 // Calls Destruct, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c5d260
 // pdb: BSScissorTriShape::`scalar deleting destructor' | BSScissorTriShape.obj | retail, object-file run extension, high
-void* __thiscall FUN_00c5d260::FUN_00c5d260_method(unsigned int flags)
+void* __thiscall BSScissorTriShape_View5::FUN_00c5d260_method(unsigned int flags)
 {
     reinterpret_cast<FUN_00c5d260_view*>(this)->Destruct();
     if (flags & 1)
@@ -3314,27 +3341,27 @@ struct A51BF0Base {
     static void* __cdecl operator new(unsigned int size);
 };
 
-struct FUN_00c5da70 : public A51BF0Base {
+struct BSMasterParticleSystem_View2 : public A51BF0Base { // src: EXE 0x010c2fb4 (old: FUN_00c5da70)
     char pad[0xe0];
 
-    FUN_00c5da70();
+    BSMasterParticleSystem_View2();
 };
 
-FUN_00c5da70::FUN_00c5da70()
+BSMasterParticleSystem_View2::BSMasterParticleSystem_View2()
 {
 }
 
-struct FUN_00c5e4d0_class : public FUN_00c5e560_class {
-    FUN_00c5da70* __thiscall CreateNode(void*);
+struct BSMasterParticleSystem_View12 : public NiNode_View42 { // src: XBOX_RETAIL_PDB 0x82867280 (old: FUN_00c5e4d0_class)
+    BSMasterParticleSystem_View2* __thiscall CreateNode(void*);
 };
 
 // @fnv 0x00c5e4d0
 // pdb: BSMasterParticleSystem::CreateClone | BSMasterParticleSystem.obj | retail, vtable slot, high
 // pdb params: kCloning
 // pdb locals: pkObject
-FUN_00c5da70* __thiscall FUN_00c5e4d0_class::CreateNode(void* kCloning)
+BSMasterParticleSystem_View2* __thiscall BSMasterParticleSystem_View12::CreateNode(void* kCloning)
 {
-    FUN_00c5da70* object = new FUN_00c5da70;
+    BSMasterParticleSystem_View2* object = new BSMasterParticleSystem_View2;
     this->NiNode_CopyMembers(reinterpret_cast<NiNode*>(object), kCloning);
     return object;
 }
@@ -3345,19 +3372,19 @@ struct A51BF0Base {
     static void* __cdecl operator new(unsigned int);
 };
 
-struct FUN_00c5da70_Class : public A51BF0Base {
+struct BSMasterParticleSystem_View5 : public A51BF0Base { // src: XBOX_RETAIL_PDB 0x828671a0 (old: FUN_00c5da70_Class)
     char pad[0xe0];
-    FUN_00c5da70_Class();
+    BSMasterParticleSystem_View5();
 };
 
-// Allocates and constructs a FUN_00c5da70_Class object, returning the new instance.
+// Allocates and constructs a BSMasterParticleSystem_View5 object, returning the new instance.
 // @fnv 0x00c5e5a0
 // src: EXE 0x00c5e5a0
 // pdb: BSMasterParticleSystem::CreateObject | BSMasterParticleSystem.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-FUN_00c5da70_Class* __cdecl BSMasterParticleSystem_CreateObject()
+BSMasterParticleSystem_View5* __cdecl BSMasterParticleSystem_CreateObject()
 {
-    FUN_00c5da70_Class* result = new FUN_00c5da70_Class;
+    BSMasterParticleSystem_View5* result = new BSMasterParticleSystem_View5;
     return result;
 }
 }  // namespace fnv_00c5e5a0
@@ -3365,10 +3392,10 @@ FUN_00c5da70_Class* __cdecl BSMasterParticleSystem_CreateObject()
 struct NiObjectNET_stub {
     void NiObjectNET_PostLinkObject(int);
 };
-struct FUN_00c5de70_stub {
+struct BSMasterParticleSystem_View11 { // src: XBOX_DEBUG_PDB 0x830e1478 (old: FUN_00c5de70_stub)
     void BSMasterParticleSystem_UpdateParticleSystemList();
 };
-struct FUN_00c5e6f0_class {
+struct BSMasterParticleSystem_View14 { // src: XBOX_RETAIL_PDB 0x82866c10 (old: FUN_00c5e6f0_class)
     void BSMasterParticleSystem_PostLinkObject(int kStream);
 };
 // Calls FUN_00a5c6a0 with a, then calls FUN_00c5de70 if the value at a+4 is below 0x10.
@@ -3376,15 +3403,15 @@ struct FUN_00c5e6f0_class {
 // src: XBOX_PDB 0x00c5e6f0
 // pdb: BSMasterParticleSystem::PostLinkObject | BSMasterParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00c5e6f0_class::BSMasterParticleSystem_PostLinkObject(int kStream)
+void BSMasterParticleSystem_View14::BSMasterParticleSystem_PostLinkObject(int kStream)
 {
     ((NiObjectNET_stub*)this)->NiObjectNET_PostLinkObject(kStream);
     if (*(unsigned int*)(kStream + 4) < 0x10) {
-        ((FUN_00c5de70_stub*)this)->BSMasterParticleSystem_UpdateParticleSystemList();
+        ((BSMasterParticleSystem_View11*)this)->BSMasterParticleSystem_UpdateParticleSystemList();
     }
 }
 
-struct FUN_00c5e720_Class {
+struct BSMasterParticleSystem_View15 { // src: XBOX_RETAIL_PDB 0x82866468 (old: FUN_00c5e720_Class)
     unsigned char BSMasterParticleSystem_RegisterStreamables(NiStream* kStream);
 };
 
@@ -3393,12 +3420,12 @@ struct FUN_00c5e720_Class {
 // pdb: BSMasterParticleSystem::RegisterStreamables | BSMasterParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: i, pkChild
-unsigned char FUN_00c5e720_Class::BSMasterParticleSystem_RegisterStreamables(NiStream* kStream)
+unsigned char BSMasterParticleSystem_View15::BSMasterParticleSystem_RegisterStreamables(NiStream* kStream)
 {
     unsigned int i;
     void* obj;
 
-    if (!((FUN_00a5e5b0_helper*)this)->RegisterChildStreamables(kStream))
+    if (!((NiNode_View38*)this)->RegisterChildStreamables(kStream))
         return 0;
 
     for (i = 0; i < *(unsigned short*)((char*)this + 0xd6); ++i)
@@ -3424,48 +3451,49 @@ struct A51BF0Base {
     static void* __cdecl operator new(unsigned int size);
 };
 
-struct FUN_00c5ecf0 : A51BF0Base {
+struct BSTextureData_View7 : A51BF0Base { // src: EXE 0x010c30f4 (old: FUN_00c5ecf0)
     char m_data[0x1c];
-    FUN_00c5ecf0();
+    BSTextureData_View7();
 };
 
-struct FUN_00c5ee00_Class {
+struct BSTextureData_View3 { // src: XBOX_RETAIL_PDB 0x8286a108 (old: FUN_00c5ee00_Class)
     void __thiscall BSTextureData_CopyMembers(A51BF0Base* pDest, int kCloning);
-    A51BF0Base* __thiscall CreateObjectWithValue(int kCloning);
+    A51BF0Base* __thiscall CreateClone(int kCloning);
 };
 
-// Allocates a FUN_00c5ecf0 object, passes it with value to FUN_00c5ee90, and returns the object.
+// Allocates a BSTextureData_View7 object, passes it with value to FUN_00c5ee90, and returns the object.
 // @fnv 0x00c5ee00
+// src: XBOX_RETAIL_PDB 0x8286a108
 // pdb: BSTextureData::CreateClone | BSTextureData.obj | retail, vtable slot, high
 // pdb params: kCloning
 // pdb locals: pkExtra
-A51BF0Base* __thiscall FUN_00c5ee00_Class::CreateObjectWithValue(int kCloning)
+A51BF0Base* __thiscall BSTextureData_View3::CreateClone(int kCloning)
 {
-    A51BF0Base* object = new FUN_00c5ecf0;
+    A51BF0Base* object = new BSTextureData_View7;
 
     this->BSTextureData_CopyMembers(object, kCloning);
     return object;
 }
 }  // namespace fnv_00c5ee00
 
-struct S_00a953b0_Node {
-    void __thiscall CopyMemberData(S_00a953b0_Node*, void*);
+struct BSFadeNode_View9 { // src: XBOX_DEBUG_PDB 0x8313cdb8 (confidence: medium) (old: S_00a953b0_Node)
+    void __thiscall CopyMemberData(BSFadeNode_View9*, void*);
 };
 
-struct FUN_00c5fb60_class : public S_00a953b0_Node {
-    void __thiscall ForwardToBase(S_00a953b0_Node*, void*);
+struct BSNiNode_View10 : public BSFadeNode_View9 { // src: XBOX_RETAIL_PDB 0x82864f20 (old: FUN_00c5fb60_class)
+    void __thiscall ForwardToBase(BSFadeNode_View9*, void*);
 };
 
 // @fnv 0x00c5fb60
-void FUN_00c5fb60_class::ForwardToBase(S_00a953b0_Node* apNode, void* apArg)
+void BSNiNode_View10::ForwardToBase(BSFadeNode_View9* apNode, void* apArg)
 {
     CopyMemberData(apNode, apArg);
 }
 
-struct FUN_00c25d40_Class {
+struct BSStripPSysData_View5 { // src: XBOX_RETAIL_PDB 0x82880bc8 (old: FUN_00c25d40_Class)
     void __thiscall ResetEntry(unsigned short);
 };
-struct FUN_00c5fd70_Class {
+struct BSPSysStripUpdateModifier_View4 { // src: XBOX_DEBUG_PDB 0x830e4298 (old: FUN_00c5fd70_Class)
     void __thiscall BSPSysStripUpdateModifier_Initialize(void* apData, unsigned short ausNewParticle);
 };
 // Forwards the unsigned short argument to the target object's ResetEntry method.
@@ -3474,21 +3502,21 @@ struct FUN_00c5fd70_Class {
 // pdb: BSPSysStripUpdateModifier::Initialize | BSPSysStripUpdateModifier.obj | debug, upstream name already matches, high
 // pdb params: apData, ausNewParticle
 // pdb locals: pstripData
-void __thiscall FUN_00c5fd70_Class::BSPSysStripUpdateModifier_Initialize(void* apData, unsigned short ausNewParticle)
+void __thiscall BSPSysStripUpdateModifier_View4::BSPSysStripUpdateModifier_Initialize(void* apData, unsigned short ausNewParticle)
 {
     void* t = apData;
-    ((FUN_00c25d40_Class*)t)->ResetEntry(ausNewParticle);
+    ((BSStripPSysData_View5*)t)->ResetEntry(ausNewParticle);
 }
 
-struct FUN_00c5ffd0 : NiPSysModifier {
+struct BSPSysStripUpdateModifier_View5 : NiPSysModifier { // src: XBOX_RETAIL_PDB 0x82865378 (old: FUN_00c5ffd0)
     void Method(NiStream* stream);
 };
 // @fnv 0x00c5ffd0
 // pdb: BSPSysStripUpdateModifier::SaveBinary | BSPSysStripUpdateModifier.obj | debug, vtable slot, medium
 // pdb params: kStream
-void FUN_00c5ffd0::Method(NiStream* stream)
+void BSPSysStripUpdateModifier_View5::Method(NiStream* stream)
 {
-    NiPSysModifier::FUN_00c31950(*stream);
+    NiPSysModifier::NiPSysModifier_SaveBinary(*stream);
     CallAnimCallback((SStream*)stream, (SObj*)((char*)this + 0x18));
 }
 
@@ -3544,12 +3572,12 @@ FUN_00c41050_Class* __thiscall FUN_00c41050_Class::AssignRef(S_0044dd60** other)
     return this;
 }
 
-struct FUN_00c42b60_class;
+struct LockFreeQueue_LockFreeQueueInterface;
 struct SpawnHeap_cls { void __thiscall MemoryManager_Deallocate(void* apMem); };
 extern "C" char DAT_011f6238;
 typedef void (__stdcall *S_00c422d0_IAT_Fn)(void*);
 extern "C" S_00c422d0_IAT_Fn DAT_0fdf050;
-struct S_00c422d0_Entry { unsigned int unk00; FUN_00c42b60_class* m_pObject; };
+struct S_00c422d0_Entry { unsigned int unk00; LockFreeQueue_LockFreeQueueInterface* m_pObject; };
 struct S_00c422d0_Foo {
     unsigned int m_uiItemCount;
     unsigned int m_unk04;
@@ -3561,9 +3589,9 @@ void __thiscall S_00c422d0_Foo::DestroyEntries()
 {
     unsigned int uiIndex;
     unsigned int V_h;
-    FUN_00c42b60_class* pItem;
-    FUN_00c42b60_class* pBase;
-    FUN_00c42b60_class* V_k;
+    LockFreeQueue_LockFreeQueueInterface* pItem;
+    LockFreeQueue_LockFreeQueueInterface* pBase;
+    LockFreeQueue_LockFreeQueueInterface* V_k;
     S_00c422d0_Entry* pObject;
     unsigned int V_n;
     for (uiIndex = 0; uiIndex < (V_h = m_uiItemCount); uiIndex++) {
@@ -3631,14 +3659,14 @@ struct S_00c437c0_Obj {
     static void* operator new(unsigned int);
     S_00c437c0_Obj();
 };
-struct S_00c437c0 : FUN_00c43850_Class {
+struct BSValueNode_View10 : BSNiNode_View2 { // src: XBOX_RETAIL_PDB 0x82855640 (old: S_00c437c0)
     S_00c437c0_Obj* CreateObject(unsigned int arCloneData);
 };
 // @fnv 0x00c437c0
 // pdb: BSValueNode::CreateClone | BSValueNode.obj | retail, vtable slot, high
 // pdb params: arCloneData
 // pdb locals: pobj
-S_00c437c0_Obj* S_00c437c0::CreateObject(unsigned int arCloneData)
+S_00c437c0_Obj* BSValueNode_View10::CreateObject(unsigned int arCloneData)
 {
     S_00c437c0_Obj* p = new S_00c437c0_Obj;
     this->BSNiNode_CopyMembers(p, arCloneData);
@@ -3659,7 +3687,7 @@ FUN_00c43660* __cdecl BSValueNode_CreateObject() {
     return new SpawnedObject_b9504();
 }
 
-class FUN_00c43be0_cls {
+class BSValueNode_View9 { // src: XBOX_RETAIL_PDB 0x82855578 (old: FUN_00c43be0_cls)
 public:
     int unk00;
     int unk04;
@@ -3715,7 +3743,7 @@ extern "C" int __cdecl FUN_00eca6d3(const char* s);
 // @fnv 0x00c43be0
 // pdb: BSValueNode::ParseNameForValue | BSValueNode.obj | retail, vtable slot, high
 // pdb locals: bres, icurrPos, pValue, uistrLen
-bool FUN_00c43be0_cls::HasTrailingSuffix()
+bool BSValueNode_View9::HasTrailingSuffix()
 {
     bool found3 = false;
     char* name = m_08;
@@ -3793,7 +3821,7 @@ class NiStream;
 
 void NiStreamLoadBinary_char_00a643b0(NiStream& kStream, bool& m_bHeaderParsed);
 
-class BSNodeC45 : public NiNode {
+class BSRangeNode_View2 : public NiNode { // src: XBOX_RETAIL_PDB 0x828582e8 (old: BSNodeC45)
 public:
     short unkAC;
     bool m_bFlagAE;
@@ -3808,7 +3836,7 @@ public:
 // pdb: BSRangeNode::LoadBinary | BSRangeNode.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cval
-void BSNodeC45::BSRangeNode_LoadBinary(NiStream& arStream)
+void BSRangeNode_View2::BSRangeNode_LoadBinary(NiStream& arStream)
 {
     NiNode::LoadBinary(arStream);
 
@@ -3825,8 +3853,8 @@ void BSNodeC45::BSRangeNode_LoadBinary(NiStream& arStream)
     SetFlag(m_bHeaderParsed);
 }
 
-struct S_00c45380_Base { bool NiNode_IsEqual(S_00c45380_Base*); };
-struct S_00c45380_Obj : S_00c45380_Base {
+struct NiNode_View49 { bool NiNode_IsEqual(NiNode_View49*); };
+struct BSRangeNode_View13 : NiNode_View49 { // src: XBOX_RETAIL_PDB 0x82857f58 (old: S_00c45380_Obj)
     int unk00;
     int unk04;
     int unk08;
@@ -3874,7 +3902,7 @@ struct S_00c45380_Obj : S_00c45380_Base {
     unsigned char unkAD;
     unsigned char unkAE;
     unsigned char unkAF;
-    char BSRangeNode_IsEqual(S_00c45380_Obj* apObject);
+    char BSRangeNode_IsEqual(BSRangeNode_View13* apObject);
 };
 
 // Calls FUN_00a5e600 on other, then if true compares unkAE, unkAF and unkAD against other's and returns the result.
@@ -3883,10 +3911,10 @@ struct S_00c45380_Obj : S_00c45380_Base {
 // pdb: BSRangeNode::IsEqual | BSRangeNode.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres, pobj
-char S_00c45380_Obj::BSRangeNode_IsEqual(S_00c45380_Obj* apObject) {
+char BSRangeNode_View13::BSRangeNode_IsEqual(BSRangeNode_View13* apObject) {
     bool r7 = NiNode_IsEqual(apObject);
     if (r7) {
-        S_00c45380_Obj* oB = apObject;
+        BSRangeNode_View13* oB = apObject;
         unsigned char a8, b, c5, d, e, f7;
         r7 = ((a8 = unkAE, b = oB->unkAE, a8 == b) && (c5 = unkAF, d = oB->unkAF, c5 == d) && (e = unkAD, f7 = oB->unkAD, e == f7)) ? 1 : 0;
     }
@@ -3904,13 +3932,13 @@ public:
 
 class GameLockB {
 public:
-    void FUN_00c46080();
+    void NiTArray_RemoveAll();
 };
 
 extern GameLockA DAT_01202e40;
 extern GameLockB DAT_01202e20;
 extern unsigned int DAT_01202e44;
-extern unsigned int DAT_011f4380;
+extern unsigned int NiObjectNET_ExtraDataCrit; // src: XBOX_RETAIL_PDB 0x83105980 (old: DAT_011f4380)
 
 void __cdecl TruncateStringToMaxLength();
 
@@ -3940,7 +3968,7 @@ void __cdecl NiObjectGarbage_ClearAll(unsigned char a1)
         DAT_01202e40.BSSpinLock_Lock(0);
     }
     if (flag) {
-        got = fnv_Import_TryEnterCriticalSection(&DAT_011f4380) ? true : false;
+        got = fnv_Import_TryEnterCriticalSection(&NiObjectNET_ExtraDataCrit) ? true : false;
         if (!got) {
             if (--DAT_01202e44 == 0) {
                 *reinterpret_cast<unsigned int*>(&DAT_01202e40) = 0;
@@ -3949,9 +3977,9 @@ void __cdecl NiObjectGarbage_ClearAll(unsigned char a1)
         }
     }
     if (flag) {
-        DAT_01202e20.FUN_00c46080();
+        DAT_01202e20.NiTArray_RemoveAll();
         TruncateStringToMaxLength();
-        fnv_Import_LeaveCriticalSection(&DAT_011f4380);
+        fnv_Import_LeaveCriticalSection(&NiObjectNET_ExtraDataCrit);
         if (--DAT_01202e44 == 0) {
             *reinterpret_cast<unsigned int*>(&DAT_01202e40) = 0;
         }
@@ -4109,23 +4137,23 @@ struct S_00c46420_Callback
     void* unk08;
 };
 
-struct S_00c46420_Class
+struct NiPointer_View85 // src: XBOX_RETAIL_PDB 0x8246ea10 (old: S_00c46420_Class)
 {
     S_00c46420_Callback* unk00;
 
-    void* FUN_00c46420(unsigned int flags);
+    void* VectorDeletingDestructor(unsigned int flags);
 };
 
-struct S_00aa4060_Class
+struct MemoryManager_View79 // src: XBOX_RETAIL_PDB 0x82219368 (old: S_00aa4060_Class)
 {
     void MemoryManager_Deallocate(void*);
 };
 
-extern S_00aa4060_Class DAT_011f6238;
+extern MemoryManager_View79 DAT_011f6238;
 
 extern "C" void* DAT_00fdf1c4;
 
-extern "C" void __cdecl UpdateState_00ae9290();
+extern "C" void __cdecl NiPointer_Destructor_3();
 extern "C" void __stdcall FUN_00ec5fce(
     void* object,
     int elementSize,
@@ -4134,9 +4162,10 @@ extern "C" void __stdcall FUN_00ec5fce(
 );
 
 // @fnv 0x00c46420
+// src: XBOX_RETAIL_PDB 0x8246ea10
 // pdb: NiPointer<BSTempEffect>::`vector deleting destructor' | GarbageCollector.obj | retail, call graph, medium
 // pdb params: this
-void* S_00c46420_Class::FUN_00c46420(unsigned int flags)
+void* NiPointer_View85::VectorDeletingDestructor(unsigned int flags)
 {
     if (flags & 2)
     {
@@ -4144,7 +4173,7 @@ void* S_00c46420_Class::FUN_00c46420(unsigned int flags)
             this,
             4,
             reinterpret_cast<int*>(this)[-1],
-            UpdateState_00ae9290
+            NiPointer_Destructor_3
         );
 
         if (flags & 1)
@@ -4180,9 +4209,9 @@ void* S_00c46420_Class::FUN_00c46420(unsigned int flags)
 namespace fnv_00c464c0 {
 extern int DAT_010c1c5c;
 
-class FUN_00c464c0_child {
+class NiPointer_View60 { // src: XBOX_RETAIL_PDB 0x8246ea10 (old: FUN_00c464c0_child)
 public:
-    void* FUN_00c46420(int aiMode);
+    void* VectorDeletingDestructor(int aiMode);
 };
 
 class AudioPool {
@@ -4191,25 +4220,26 @@ public:
 };
 extern AudioPool DAT_011f6238;
 
-struct FUN_00c464c0_cls {
+struct NiTArray_View113 { // src: XBOX_RETAIL_PDB 0x828593a8 (old: FUN_00c464c0_cls)
     int m_vptr;
-    FUN_00c464c0_child* m_04;
+    NiPointer_View60* m_04;
 
-    FUN_00c464c0_cls* FUN_00c464c0(unsigned int acFlags);
+    NiTArray_View113* ScalarDeletingDestructor(unsigned int acFlags);
 };
 
 // @fnv 0x00c464c0
+// src: XBOX_RETAIL_PDB 0x828593a8
 // pdb: NiTArray<NiPointer<NiRefObject>,NiTNewInterface<NiPointer<NiRefObject> > >::`scalar deleting destructor' | NiObjectGarbage.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00c464c0_cls* FUN_00c464c0_cls::FUN_00c464c0(unsigned int acFlags)
+NiTArray_View113* NiTArray_View113::ScalarDeletingDestructor(unsigned int acFlags)
 {
     m_vptr = (int)&DAT_010c1c5c;
-    FUN_00c464c0_child* pObj = m_04;
-    FUN_00c464c0_child* pChild_;
-    FUN_00c464c0_child* pExtra;
-    FUN_00c464c0_child* pSecond = pObj;
+    NiPointer_View60* pObj = m_04;
+    NiPointer_View60* pChild_;
+    NiPointer_View60* pExtra;
+    NiPointer_View60* pSecond = pObj;
     pChild_ = pSecond;
-    (pChild_ != 0) ? pChild_->FUN_00c46420(3) : 0;
+    (pChild_ != 0) ? pChild_->VectorDeletingDestructor(3) : 0;
     if (acFlags & 1) {
         DAT_011f6238.MemoryManager_Deallocate(this);
     }
@@ -4218,7 +4248,7 @@ FUN_00c464c0_cls* FUN_00c464c0_cls::FUN_00c464c0(unsigned int acFlags)
 }  // namespace fnv_00c464c0
 
 extern int DAT_010c1c5c;
-extern void* __cdecl Runtime_GetIndexedValue_00c46170(unsigned int count);
+extern void* __cdecl NiTNewInterface_Allocate_2(unsigned int count);
 
 
 // Sets the vtable, stores param1 and param2, zeroes two fields, and allocates m_result for param1 entries when param1 is greater than zero.
@@ -4238,14 +4268,14 @@ NiTArray<NiPointer<NiRefObject>, NiTNewInterface<NiPointer<NiRefObject> > >::NiT
     this->m_usESize = 0;
 
     if (this->m_usMaxSize > 0) {
-        this->m_pBase = (NiPointer<NiRefObject>*)Runtime_GetIndexedValue_00c46170(this->m_usMaxSize);
+        this->m_pBase = (NiPointer<NiRefObject>*)NiTNewInterface_Allocate_2(this->m_usMaxSize);
     } else {
         this->m_pBase = 0;
     }
 
 }
 
-class FUN_00c46860_cls {
+class BSWindModifier_View3 { // src: XBOX_RETAIL_PDB 0x828590f0 (old: FUN_00c46860_cls)
 public:
     unsigned int m_00;
     unsigned int m_04;
@@ -4255,8 +4285,8 @@ public:
     unsigned int m_14;
     float m_18;
 
-    bool unkCheck(FUN_00c46860_cls* other);
-    bool BSWindModifier_IsEqual(FUN_00c46860_cls* apObject);
+    bool unkCheck(BSWindModifier_View3* other);
+    bool BSWindModifier_IsEqual(BSWindModifier_View3* apObject);
 };
 
 // Calls unkCheck on other and, if it passes, returns whether m_18 equals other's m_18.
@@ -4265,10 +4295,10 @@ public:
 // pdb: BSWindModifier::IsEqual | BSWindModifier.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres, pw
-bool FUN_00c46860_cls::BSWindModifier_IsEqual(FUN_00c46860_cls* apObject) {
+bool BSWindModifier_View3::BSWindModifier_IsEqual(BSWindModifier_View3* apObject) {
     bool ok = unkCheck(apObject);
     if (ok) {
-        FUN_00c46860_cls* p = apObject;
+        BSWindModifier_View3* p = apObject;
         float a = m_18;
         ok = (a == p->m_18) ? 1 : 0;
     }
@@ -4350,12 +4380,12 @@ public:
     virtual void SaveLinkID(void* pvObject);
 };
 
-class C46D60Base {
+class NiNode_View26 { // src: XBOX_RETAIL_PDB 0x82bf4648 (old: C46D60Base)
 public:
     void NiNode_SaveBinary(C46D60Stream& kStream);
 };
 
-class C46D60Node : public C46D60Base {
+class BSMultiBoundNode_View6 : public NiNode_View26 { // src: XBOX_RETAIL_PDB 0x82858bc0 (old: C46D60Node)
 public:
     int unk00;
     int unk04;
@@ -4409,13 +4439,13 @@ public:
 // src: XBOX_PDB 0x00c46d60
 // pdb: BSMultiBoundNode::SaveBinary | BSMultiBoundNode.obj | retail, upstream name already matches, high
 // pdb params: arStream
-void C46D60Node::BSMultiBoundNode_SaveBinary(C46D60Stream& arStream) {
-    C46D60Base::NiNode_SaveBinary(arStream);
+void BSMultiBoundNode_View6::BSMultiBoundNode_SaveBinary(C46D60Stream& arStream) {
+    NiNode_View26::NiNode_SaveBinary(arStream);
     void* pkChild = m_pkChild;
     arStream.SaveLinkID(pkChild);
 }
 
-struct FUN_00c46da0_class : BaseForCall {
+struct BSMultiBoundNode_View9 : BaseForCall { // src: XBOX_RETAIL_PDB 0x82858c10 (old: FUN_00c46da0_class)
     bool __thiscall BSMultiBoundNode_IsEqual(NiObject* apObject);
 };
 // Calls FUN_00a5e600 on other, then returns whether the int at offset 0xAC matches between this and other.
@@ -4424,7 +4454,7 @@ struct FUN_00c46da0_class : BaseForCall {
 // pdb: BSMultiBoundNode::IsEqual | BSMultiBoundNode.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres, pkDest
-bool __thiscall FUN_00c46da0_class::BSMultiBoundNode_IsEqual(NiObject* apObject)
+bool __thiscall BSMultiBoundNode_View9::BSMultiBoundNode_IsEqual(NiObject* apObject)
 {
     bool result = NiNode_IsEqual(apObject);
     NiObject* comparison = apObject;
@@ -4440,7 +4470,7 @@ bool __thiscall FUN_00c46da0_class::BSMultiBoundNode_IsEqual(NiObject* apObject)
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct NewObject_b9649 {
+struct BSMultiBoundNode_View11 { // src: XBOX_RETAIL_PDB 0x82858988 (old: NewObject_b9649)
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -4486,15 +4516,15 @@ struct NewObject_b9649 {
     unsigned int unkA8;
     unsigned int unkAC;
     unsigned int unkB0;
-    NewObject_b9649();
+    BSMultiBoundNode_View11();
     static void* operator new(unsigned int size) { return Object_DispatchCommandFour(size); }
 };
 
-// Allocates and constructs a NewObject_b9649 via its operator new and returns the pointer.
+// Allocates and constructs a BSMultiBoundNode_View11 via its operator new and returns the pointer.
 // @fnv 0x00c46df0
 // pdb: BSMultiBoundNode::CreateObject | BSMultiBoundNode.obj | debug, object-file gap fill, medium
-NewObject_b9649* CreateNewObject() {
-    return new NewObject_b9649();
+BSMultiBoundNode_View11* CreateNewObject() {
+    return new BSMultiBoundNode_View11();
 }
 
 struct UpdateContext {
@@ -4552,7 +4582,7 @@ struct BoundTester : BoundBase {
  int state;
 };
 struct BoundReference { int unk00,unk04,unk08; BoundTester* object; };
-struct UpdateChild { void FUN_00a59e00(UpdateContext*); };
+struct UpdateChild { void NiAVObject_Cull(UpdateContext*); };
 struct UpdateOwner {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
  int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
@@ -4631,7 +4661,7 @@ void UpdateOwner::BSMultiBoundNode_OnVisible(UpdateContext* kCuller) {
  for (i=0;i<count;i++) {
   slot=&children[i];
   child=*slot;
-  if (child) child->FUN_00a59e00(kCuller);
+  if (child) child->NiAVObject_Cull(kCuller);
  }
  context4->state=oldState9;
 }
@@ -4643,7 +4673,7 @@ void UpdateOwner::BSMultiBoundNode_OnVisible(UpdateContext* kCuller) {
 //   {
 //       if (proc->unk90 == 3 || proc->unk90 == 1) return true;
 //       if (plane) {
-//           obj.FUN_0045c620();                  // 0x0045c620
+//           obj.NiFrustumPlanes_Constructor();                  // 0x0045c620
 //           plane->FUN_00c33870(pt, &obj);      // 0x00c33870
 //           Target* t = this->unkAC->unk0c;
 //           if (t->v40(&obj)) {                 // vtable slot 0xA0
@@ -4732,7 +4762,7 @@ struct FNV_Local {
     int unk58;
     int unk5C;
     int unk60;
-    void FUN_0045c620();
+    void NiFrustumPlanes_Constructor();
 };
 
 struct FNV_Target {
@@ -4856,7 +4886,7 @@ bool FNV_Owner::CheckProcStateAndPlane(FNV_Vec3 vecPoint, FNV_Proc* proc, FNV_Pl
     int b;                       // the second state, [ebp-0x78]
     if ((K = J->unk90) == 3 || (b = J->unk90) == 1) return true;
     if (plane) {
-        B.FUN_0045c620();        // the object's initialiser, 0x0045c620
+        B.NiFrustumPlanes_Constructor();        // the object's initialiser, 0x0045c620
         plane->BSOcclusionPlane_UpdateFrustumPlanes(vecPoint, &B);
         FNV_Holder* A = this->unkAC;             // [ebp-0x84]
         FNV_Target* volatile c = A->unk0c;      // [ebp-0x88]
@@ -5009,7 +5039,7 @@ struct ArrElem0C {
     unsigned int m_uiSize;
     void Resize(unsigned int aiNewSize, bool abFreeMemory);
 };
-struct Obj_c477f0 {
+struct BSCompoundFrustum_View16 { // src: XBOX_RETAIL_PDB 0x821f6ca8 (old: Obj_c477f0)
     unsigned char b00;
     ArrRec64 m_kArr04;
     ArrElem0C m_kArr14;
@@ -5018,14 +5048,14 @@ struct Obj_c477f0 {
     int unk2C;
     Rec64 m_kRec30;
     Vec12 m_kVec94;
-    void CopyTo(Obj_c477f0* dst);
+    void CopyTo(BSCompoundFrustum_View16* dst);
 };
 // Copies scalar fields, m_kVec94, m_kRec30 and both arrays (resizing the destination arrays first) from this object into dst.
 // @fnv 0x00c477f0
 // pdb: BSCompoundFrustum::CopyMembers | BSCompoundFrustum.obj | debug, object-file gap fill, medium
 // pdb params: apDest
 // pdb locals: i
-void Obj_c477f0::CopyTo(Obj_c477f0* apDest)
+void BSCompoundFrustum_View16::CopyTo(BSCompoundFrustum_View16* apDest)
 {
     unsigned int i;
     unsigned int j;
@@ -5071,7 +5101,7 @@ void Obj_c477f0::CopyTo(Obj_c477f0* apDest)
     }
 }
 
-class FUN_00c47980_sub
+class NiFrustumPlanes_View3 // src: XBOX_DEBUG_PDB 0x83947808 (old: FUN_00c47980_sub)
 {
 public:
     void SetFromFrustum(void* kFrust, void* kXform);
@@ -5146,7 +5176,7 @@ public:
     int z;
 };
 
-class FUN_00c47980_cls
+class BSCompoundFrustum_View5 // src: XBOX_RETAIL_PDB 0x82247eb8 (old: FUN_00c47980_cls)
 {
 public:
     void InitFromArg(FUN_00c47980_arg* a1);
@@ -5163,7 +5193,7 @@ public:
     int m_24;
     int m_28;
     int m_2c;
-    FUN_00c47980_sub m_30;
+    NiFrustumPlanes_View3 m_30;
     int unk34;
     int unk38;
     int unk3C;
@@ -5195,7 +5225,7 @@ public:
 // @fnv 0x00c47980
 // pdb: BSCompoundFrustum::SetCamera | BSCompoundFrustum.obj | debug, object-file gap fill, medium
 // pdb params: apCamera
-void FUN_00c47980_cls::InitFromArg(FUN_00c47980_arg* a1)
+void BSCompoundFrustum_View5::InitFromArg(FUN_00c47980_arg* a1)
 {
     if (a1 != 0)
     {
@@ -5209,20 +5239,20 @@ void FUN_00c47980_cls::InitFromArg(FUN_00c47980_arg* a1)
     m_A0 = 0;
 }
 
-struct Sub_c47ae0
+struct BSSimpleArray_View513 // src: XBOX_DEBUG_PDB 0x830c9f88 (old: Sub_c47ae0)
 {
     int unk00;
-    void FUN_00c4a1e0(int, bool);
+    void BSSimpleArray_SetSize_15(int, bool);
 };
 
-struct FUN_00c47ae0_cls
+struct BSCompoundFrustum_View8 // src: XBOX_RETAIL_PDB 0x82856de8 (old: FUN_00c47ae0_cls)
 {
     unsigned char m_00;
     int unk04;
     int unk08;
     int unk0C;
     int unk10;
-    Sub_c47ae0 m_14;
+    BSSimpleArray_View513 m_14;
     char* m_18;
     int unk1C;
     int m_20;
@@ -5234,13 +5264,13 @@ struct FUN_00c47ae0_cls
 // @fnv 0x00c47ae0
 // src: COMMUNITY 0x00c47ae0
 // pdb: BSCompoundFrustum::EndGroup | BSCompoundFrustum.obj | retail, upstream name already matches, high
-void FUN_00c47ae0_cls::BSCompoundFrustum_EndGroup()
+void BSCompoundFrustum_View8::BSCompoundFrustum_EndGroup()
 {
     int cap = m_20;
     if (m_28 + 1 >= cap)
     {
         int a = m_20;
-        m_14.FUN_00c4a1e0(a + 10, true);
+        m_14.BSSimpleArray_SetSize_15(a + 10, true);
     }
     m_00 = 0;
     *(int*)(m_18 + m_28 * 12) = 6;
@@ -5308,11 +5338,11 @@ int* NavEntryOwner::BSCompoundFrustum_GetActivePlaneState() {
 }
 
 namespace fnv_00c49100 {
-struct FUN_00aa42e0_holder;
+struct ScrapHeap_View5;
 
 struct GlobalGetter
 {
-    FUN_00aa42e0_holder* Get();
+    ScrapHeap_View5* Get();
 };
 
 extern unsigned char DAT_011f6238;
@@ -5332,7 +5362,7 @@ public:
     void BSCompoundFrustum_SetActivePlaneState(int* apPlaneState);
 };
 
-struct FUN_00aa42e0_holder
+struct ScrapHeap_View5 // src: XBOX_RETAIL_PDB 0x82246240 (old: FUN_00aa42e0_holder)
 {
     void Store(int* arg);
 };
@@ -5354,7 +5384,7 @@ void ActorTable::BSCompoundFrustum_SetActivePlaneState(int* apPlaneState)
         char* entry = m_08 + (i - 1) * 100;
         *(int*)(entry + 0x60) = value7;
     }
-    FUN_00aa42e0_holder* holder = reinterpret_cast<GlobalGetter*>(&DAT_011f6238)->Get();
+    ScrapHeap_View5* holder = reinterpret_cast<GlobalGetter*>(&DAT_011f6238)->Get();
     holder->Store(apPlaneState);
 }
 }  // namespace fnv_00c49100
@@ -5473,18 +5503,18 @@ bool DecisionTree::EvaluateQuery(SSNode* query) {
 
 extern int DAT_010c1e9c;
 
-struct FUN_00c4a1b0_cls
+struct BSSimpleArray_View478 // src: XBOX_DEBUG_PDB 0x830c9f40 (old: FUN_00c4a1b0_cls)
 {
     int m_vptr;
 
-    FUN_00c4a1b0_cls* SetVtableAndProcessState_00c4a1b0();
+    BSSimpleArray_View478* BSSimpleArray_Constructor_30();
 };
 
 // Sets m_vptr to &DAT_010c1e9c, calls FUN_00c4a5a0 with 0, 0, and returns this.
 // @fnv 0x00c4a1b0
-// src: GUESS 0x00c4a1b0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830c9f40
 // pdb: BSSimpleArray<BSCompoundFrustum::FunctionOp,1024>::BSSimpleArray<BSCompoundFrustum::FunctionOp,1024> | BSCompoundFrustum.obj | debug, object-file gap fill, medium
-FUN_00c4a1b0_cls* FUN_00c4a1b0_cls::SetVtableAndProcessState_00c4a1b0()
+BSSimpleArray_View478* BSSimpleArray_View478::BSSimpleArray_Constructor_30()
 {
     // two spare scratch words; they only shape the stack frame of the
     // original routine.
@@ -5496,7 +5526,7 @@ FUN_00c4a1b0_cls* FUN_00c4a1b0_cls::SetVtableAndProcessState_00c4a1b0()
     return this;
 }
 
-class CachedRef_b5611 {
+class BSSimpleArray_View54 { // src: XBOX_RETAIL_PDB 0x82856ae8 (confidence: medium) (old: CachedRef_b5611)
 public:
     virtual void v00();
     virtual void* v01(unsigned int a);
@@ -5514,7 +5544,7 @@ public:
 // pdb: BSSimpleArray<NiFrustumPlanes,1024>::_ReallocateBuffer | BSCompoundFrustum.obj | debug, object-file run extension, low
 // pdb params: aiNewSize, aiCopyCount
 // pdb locals: pnewBuffer
-void CachedRef_b5611::UpdateCachedRef(unsigned int uiKey, unsigned int a2)
+void BSSimpleArray_View54::UpdateCachedRef(unsigned int uiKey, unsigned int a2)
 {
     if (m_pCachedReference != 0) {
         if (a2 == m_key) {
@@ -5534,13 +5564,13 @@ void CachedRef_b5611::UpdateCachedRef(unsigned int uiKey, unsigned int a2)
     }
 }
 
-struct FUN_00c4a6e0_cls
+struct BSCompoundFrustum_View15 // src: XBOX_RETAIL_PDB 0x828564c8 (confidence: medium) (old: FUN_00c4a6e0_cls)
 {
     int unk00;
-    bool ProcessEntries(struct CallerObj_b3918* a1, struct EntrySet_b3918* a2);
+    bool ProcessEntries(struct NiBound_View* a1, struct EntrySet_b3918* a2);
 };
 
-struct CallerObj_b3918
+struct NiBound_View // src: XBOX_DEBUG_PDB 0x825ec360 (old: CallerObj_b3918)
 {
     int ClassifySphereAgainstPlane(void* kPlane);
 };
@@ -5576,7 +5606,7 @@ struct EntrySet_b3918
 
 // Iterates the six bits of m_60, calls ClassifySphereAgainstPlane on each 16-byte entry, clears bits returning 1, and returns false if any returns 2.
 // @fnv 0x00c4a6e0
-bool FUN_00c4a6e0_cls::ProcessEntries(CallerObj_b3918* apCaller, EntrySet_b3918* apEntries)
+bool BSCompoundFrustum_View15::ProcessEntries(NiBound_View* apCaller, EntrySet_b3918* apEntries)
 {
     int i;
     int tmp;
@@ -5631,54 +5661,55 @@ void* ParticleArrayAllocator::AllocateParticleArray(void* memory, unsigned int c
 }
 }  // namespace fnv_00c4a8b0
 
-struct FUN_00c4a8e0
+struct BSSimpleArray_View479 // src: XBOX_DEBUG_PDB 0x830cad20 (old: FUN_00c4a8e0)
 {
     virtual void vfn_00();
     virtual void vfn_04();
-    virtual ~FUN_00c4a8e0();
+    virtual ~BSSimpleArray_View479();
 };
 
 // Destructor that calls ReleaseBuffer with argument 1 on this object.
 // @fnv 0x00c4a8e0
+// src: XBOX_DEBUG_PDB 0x830cad20
 // pdb: BSSimpleArray<BSCompoundFrustum::FunctionOp,1024>::~BSSimpleArray<BSCompoundFrustum::FunctionOp,1024> | BSCompoundFrustum.obj | debug, object-file gap fill, medium
-FUN_00c4a8e0::~FUN_00c4a8e0()
+BSSimpleArray_View479::~BSSimpleArray_View479()
 {
     int unk04;
     ((FUN_00c4a9c0_class*)this)->ReleaseBuffer(1);
 }
 
-struct FUN_00c4b150_cls {
+struct BSDamageStage_View4 { // src: XBOX_RETAIL_PDB 0x82859970 (old: FUN_00c4b150_cls)
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C;
     int m_30;
-    void FUN_00a5dd70(int UpdateData, int uFlags);
+    void NiNode_UpdateDownwardPass(int UpdateData, int uFlags);
     void CallIfNotFlagged(int a1, int a2);
 };
-// Calls FUN_00a5dd70 with the two arguments unless bit 0 of m_30 is set.
+// Calls NiNode_UpdateDownwardPass with the two arguments unless bit 0 of m_30 is set.
 // @fnv 0x00c4b150
 // pdb: BSDamageStage::UpdateDownwardPass | BSDamageStage1.obj | debug, vtable slot, medium
 // pdb params: UpdateData, uFlags
-void FUN_00c4b150_cls::CallIfNotFlagged(int a1, int a2)
+void BSDamageStage_View4::CallIfNotFlagged(int a1, int a2)
 {
     if (!(bool)((m_30 & 1) != 0 ? 1 : 0)) {
-        FUN_00a5dd70(a1, a2);
+        NiNode_UpdateDownwardPass(a1, a2);
     }
 }
 
-struct S_c4b190_Base { void FUN_00a5ded0(int UpdateData, int uFlags); };
-struct S_c4b190 : S_c4b190_Base {
+struct NiNode_View51 { void NiNode_UpdateSelectedDownwardPass(int UpdateData, int uFlags); };
+struct BSDamageStage_View10 : NiNode_View51 { // src: XBOX_RETAIL_PDB 0x82859988 (old: S_c4b190)
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     int unk30;
     void CallBaseIfFlagClear(int a, int b);
 };
-// Calls the base FUN_00a5ded0 with a and b when bit 0 of unk30 is clear.
+// Calls the base NiNode_UpdateSelectedDownwardPass with a and b when bit 0 of unk30 is clear.
 // @fnv 0x00c4b190
 // pdb: BSDamageStage::UpdateSelectedDownwardPass | BSDamageStage1.obj | debug, vtable slot, medium
 // pdb params: UpdateData, uFlags
-void S_c4b190::CallBaseIfFlagClear(int a, int b) {
-    if (!(unsigned char)(-((unk30 & 1) != 0 ? -1 : 0))) FUN_00a5ded0(a, b);
+void BSDamageStage_View10::CallBaseIfFlagClear(int a, int b) {
+    if (!(unsigned char)(-((unk30 & 1) != 0 ? -1 : 0))) NiNode_UpdateSelectedDownwardPass(a, b);
 }
 
-struct S_00c4b1d0_Cls {
+struct BSDamageStage_View6 { // src: XBOX_DEBUG_PDB 0x830cc0b0 (old: S_00c4b1d0_Cls)
     int unk00;
     int unk04;
     int unk08;
@@ -5700,13 +5731,13 @@ struct S_00c4b1d0_Cls {
 // src: XBOX_PDB 0x00c4b1d0
 // pdb: BSDamageStage::UpdateRigidDownwardPass | BSDamageStage1.obj | debug, upstream name already matches, high
 // pdb params: UpdateData, uFlags
-void S_00c4b1d0_Cls::BSDamageStage_UpdateRigidDownwardPass(int UpdateData, int uFlags) {
+void BSDamageStage_View6::BSDamageStage_UpdateRigidDownwardPass(int UpdateData, int uFlags) {
     if (!(bool)(flags & 1 ? 1 : 0)) {
         NiNode_UpdateRigidDownwardPass(UpdateData, uFlags);
     }
 }
 
-class FUN_00c4b470_owner {
+class NiObjectNET_View19 { // src: XBOX_RETAIL_PDB 0x82beacb8 (old: FUN_00c4b470_owner)
 public:
     virtual void v00();
     virtual void v01();
@@ -5752,28 +5783,28 @@ public:
     unsigned int unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40;
     unsigned int unk44, unk48, unk4C, unk50, unk54, unk58, unk5C, unk60;
     unsigned int unk64, unk68, unk6C, unk70, unk74;
-    FUN_00c4b470_owner* unk78;
-    FUN_00c4b470_owner* NiObjectNET_GetController(void* p);
+    NiObjectNET_View19* unk78;
+    NiObjectNET_View19* NiObjectNET_GetController(void* p);
 };
 
-extern char DAT_011f36ac;
+extern char NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 
 // Looks up a node via FUN_00a5c570, calls its unk78 object's v35 with a2, and falls back to a1->v39 when a3 is nonzero.
 // @fnv 0x00c4b470
-// src: XBOX_PDB 0x00c4b470
+// src: XBOX_RETAIL_PDB 0x82859b88 (was XBOX_PDB)
 // pdb: BSUtilities::GetObjectByName | BSUtilities.obj | retail, object-file gap fill, high
 // pdb params: apScene, apName
-int __cdecl BSUtilities_GetObjectByName_00c4b470(FUN_00c4b470_owner* apScene, void** apName, unsigned char bTestScenegraph)
+int __cdecl BSUtilities_GetObjectByName_5(NiObjectNET_View19* apScene, void** apName, unsigned char bTestScenegraph)
 {
-    FUN_00c4b470_owner* node7;
+    NiObjectNET_View19* node7;
     int r7;
     void* cur;
-    FUN_00c4b470_owner* m78;
-    FUN_00c4b470_owner* obj;
+    NiObjectNET_View19* m78;
+    NiObjectNET_View19* obj;
     if (apScene == 0 || (cur = *apName) == 0) {
         return 0;
     }
-    node7 = apScene->NiObjectNET_GetController(&DAT_011f36ac);
+    node7 = apScene->NiObjectNET_GetController(&NiControllerManager_ms_RTTI);
     if (node7 != 0) {
         m78 = node7->unk78;
         obj = m78;
@@ -5790,14 +5821,14 @@ int __cdecl BSUtilities_GetObjectByName_00c4b470(FUN_00c4b470_owner* apScene, vo
 
 extern double DAT_01012060;
 
-struct FUN_00c4cdc0_child
+struct BSSimpleArray_View480 // src: XBOX_DEBUG_PDB 0x830cfaf8 (confidence: medium) (old: FUN_00c4cdc0_child)
 {
     void ReverseElements();
 };
 
-struct FUN_00c4cdc0_cls
+struct BSPolygon2D_View // src: XBOX_DEBUG_PDB 0x830cdd18 (old: FUN_00c4cdc0_cls)
 {
-    FUN_00c4cdc0_child* m_pChildObject;
+    BSSimpleArray_View480* m_pChildObject;
     double BSPolygon2D_Area();
     void BSPolygon2D_StoreConcaveVertices();
     void BSPolygon2D_Initialize();
@@ -5806,7 +5837,7 @@ struct FUN_00c4cdc0_cls
 // @fnv 0x00c4cdc0
 // src: COMMUNITY 0x00c4cdc0
 // pdb: BSPolygon2D::Initialize | BSPolygon.obj | debug, upstream name already matches, high
-void FUN_00c4cdc0_cls::BSPolygon2D_Initialize()
+void BSPolygon2D_View::BSPolygon2D_Initialize()
 {
     int unk04;
     int unk08;
@@ -5865,13 +5896,13 @@ void FUN_00c4cf00_cls::BSPolygon2D_RemoveZ()
     }
 }
 
-struct S_00c4dcf0 {
+struct BSPolygon2D_View12 { // src: XBOX_DEBUG_PDB 0x830ceb60 (old: S_00c4dcf0)
     int GetPointSide(float a, float b, float c, float d, float e, float f, float g, float h, float i);
 };
 // @fnv 0x00c4dcf0
 // pdb: BSSimpleArray<unsigned short,1024>::AddUninitialized | NavMesh.obj | retail, call graph (shared callers), medium
 // pdb locals: inewSize
-int S_00c4dcf0::GetPointSide(float afX1, float afY1, float afUnused1, float afX2, float afY2, float afUnused2, float afX3, float afY3, float afUnused3) {
+int BSPolygon2D_View12::GetPointSide(float afX1, float afY1, float afUnused1, float afX2, float afY2, float afUnused2, float afX3, float afY3, float afUnused3) {
     float r = (afX1 - afX2) * (afY3 - afY1) - (afY1 - afY2) * (afX3 - afX1);
     if (r < 0.0) {
         return 1;
@@ -5887,7 +5918,7 @@ struct S_00c4e0a0_Data {
     unsigned short* m_pValues;
 };
 
-struct S_00c4e0a0_Class {
+struct BSPolygon2D_View5 { // src: XBOX_DEBUG_PDB 0x830ced70 (old: S_00c4e0a0_Class)
     int unk00;
     int unk04;
     S_00c4e0a0_Data* m_pData;
@@ -5909,7 +5940,7 @@ struct S_00c4e0a0_Class {
 // pdb: BSPolygon2D::IsPointInsidePoly | BSPolygon.obj | debug, object-file gap fill, medium
 // pdb params: afPoint
 // pdb locals: i, v2, v1, v3
-bool S_00c4e0a0_Class::ContainsMatchingTriple(int arg1, int arg2) {
+bool BSPolygon2D_View5::ContainsMatchingTriple(int arg1, int arg2) {
     for (int i = 0; i < this->m_iArrayLength; i = i + 1) {
         int value0 = i * 3;
         int value1 = i * 3 + 1;
@@ -5932,7 +5963,7 @@ struct S_00c4e900_Elem {
     int b;
     int c;
 };
-struct S_00c4e900_Arr {
+struct BSSimpleArray_View505 { // src: XBOX_DEBUG_PDB 0x830cfaf8 (confidence: medium) (old: S_00c4e900_Arr)
     int unk00;
     S_00c4e900_Elem* data;
     int count;
@@ -5942,7 +5973,7 @@ struct S_00c4e900_Arr {
 // @fnv 0x00c4e900
 // pdb: BSSimpleArray<NiPoint3,1024>::Reverse | BSPolygon.obj | debug, call graph, medium
 // pdb locals: j, i
-void S_00c4e900_Arr::ReverseElements() {
+void BSSimpleArray_View505::ReverseElements() {
     int i = 0;
     int iRight = count - 1;
     for (; i < iRight; i++, iRight--) {
@@ -5953,7 +5984,7 @@ void S_00c4e900_Arr::ReverseElements() {
     }
 }
 
-extern unsigned char DAT_012030a4;
+extern unsigned char BSOcclusionQuery_s_bQueryInProgress; // src: XBOX_RETAIL_PDB 0x8308fd94 (old: DAT_012030a4)
 
 struct S_00c4ed70_Object {
     virtual void vfn_0000();
@@ -5965,7 +5996,7 @@ struct S_00c4ed70_Object {
     virtual void __stdcall vfn_0018(int);
 };
 
-struct S_00c4ed70_Class {
+struct BSOcclusionQuery_View9 { // src: XBOX_RETAIL_PDB 0x821f70d8 (old: S_00c4ed70_Class)
     S_00c4ed70_Object* m_pObject;
     bool __thiscall BSOcclusionQuery_Begin();
 };
@@ -5978,15 +6009,15 @@ void S_00c4ed70_Object::vfn_0010() {}
 void S_00c4ed70_Object::vfn_0014() {}
 void __stdcall S_00c4ed70_Object::vfn_0018(int) {}
 
-// If DAT_012030a4 is unset, sets it to 1, calls vfn_0018(2) on m_pObject, and returns true; otherwise returns false.
+// If BSOcclusionQuery_s_bQueryInProgress is unset, sets it to 1, calls vfn_0018(2) on m_pObject, and returns true; otherwise returns false.
 // @fnv 0x00c4ed70
 // src: COMMUNITY 0x00c4ed70
 // pdb: BSOcclusionQuery::Begin | BSOcclusionQuery.obj | retail, upstream name already matches, high
-bool __thiscall S_00c4ed70_Class::BSOcclusionQuery_Begin() {
-    if (DAT_012030a4) {
+bool __thiscall BSOcclusionQuery_View9::BSOcclusionQuery_Begin() {
+    if (BSOcclusionQuery_s_bQueryInProgress) {
         return false;
     } else {
-        DAT_012030a4 = 1;
+        BSOcclusionQuery_s_bQueryInProgress = 1;
     }
 
     m_pObject->vfn_0018(2);
@@ -5998,7 +6029,7 @@ bool __thiscall S_00c4ed70_Class::BSOcclusionQuery_Begin() {
 // called as m_p->vfn(1). MSVC passes this as the first __stdcall stack argument
 // (push 1 then push m_p), vtable slot 6 (+0x18), no ecx requirement at call.
 
-extern unsigned char DAT_012030a4;
+extern unsigned char BSOcclusionQuery_s_bQueryInProgress; // src: XBOX_RETAIL_PDB 0x8308fd94 (old: DAT_012030a4)
 
 struct FUN_00c4edb0_Virt {
     virtual void vfn_0000();
@@ -6010,18 +6041,18 @@ struct FUN_00c4edb0_Virt {
     virtual void __stdcall vfn_0018(int one);
 };
 
-struct FUN_00c4edb0_Class {
+struct BSOcclusionQuery_View6 { // src: XBOX_DEBUG_PDB 0x830d0168 (old: FUN_00c4edb0_Class)
     FUN_00c4edb0_Virt* m_p;
     void BSOcclusionQuery_End();
 };
 
-// If DAT_012030a4 is set, clears it and calls vfn_0018(1) on m_p.
+// If BSOcclusionQuery_s_bQueryInProgress is set, clears it and calls vfn_0018(1) on m_p.
 // @fnv 0x00c4edb0
 // src: COMMUNITY 0x00c4edb0
 // pdb: BSOcclusionQuery::End | BSOcclusionQuery.obj | debug, upstream name already matches, high
-void FUN_00c4edb0_Class::BSOcclusionQuery_End() {
-    if (DAT_012030a4) {
-        DAT_012030a4 = 0;
+void BSOcclusionQuery_View6::BSOcclusionQuery_End() {
+    if (BSOcclusionQuery_s_bQueryInProgress) {
+        BSOcclusionQuery_s_bQueryInProgress = 0;
         m_p->vfn_0018(1);
     }
 }
@@ -6079,9 +6110,9 @@ bool __thiscall DispatchOwner::BSOcclusionQuery_GetResultNoWait(int pResult, uns
 }
 
 namespace fnv_00c503d0 {
-struct FUN_00a5ecb0 {
+struct NiNode_View13 { // src: XBOX_RETAIL_PDB 0x821f1fa8 (old: FUN_00a5ecb0)
  virtual void v0();
- ~FUN_00a5ecb0();
+ ~NiNode_View13();
  int unk04;
  int unk08;
  int unk0c;
@@ -6124,23 +6155,24 @@ struct FUN_00a5ecb0 {
  int unka0;
  int unka4;
  int unka8;
- FUN_00a5ecb0(unsigned int);
+ NiNode_View13(unsigned int);
 };
 struct WorkerMemory { void* Allocate(unsigned int); };
 extern WorkerMemory DAT_011f6238;
 void* __cdecl FUN_00ec61c0(void*,int,unsigned int);
 struct WorkerTask { unsigned int value; };
 struct WorkerTaskManager { void GetTaskletValue(); };
-WorkerTaskManager& __stdcall FUN_00b00a00(WorkerTask*);
-struct FUN_00c503d0 : FUN_00a5ecb0 {
+WorkerTaskManager& __stdcall BSTaskletManager_QInstance(WorkerTask*);
+struct BSParticleSystemManager_View7 : NiNode_View13 { // src: XBOX_RETAIL_PDB 0x8285c5c0 (old: FUN_00c503d0)
     unsigned int* data;
     unsigned int count;
     WorkerTask* task;
-    FUN_00c503d0();
+    BSParticleSystemManager_View7();
 };
 // @fnv 0x00c503d0
+// src: XBOX_RETAIL_PDB 0x8285c5c0
 // pdb: BSParticleSystemManager::BSParticleSystemManager | BSParticleSystemManager.obj | debug, call graph, medium
-FUN_00c503d0::FUN_00c503d0() : FUN_00a5ecb0(0) {
+BSParticleSystemManager_View7::BSParticleSystemManager_View7() : NiNode_View13(0) {
     count = 10;
     void* allocated = DAT_011f6238.Allocate(40);
     data = (unsigned int*)allocated;
@@ -6150,25 +6182,25 @@ FUN_00c503d0::FUN_00c503d0() : FUN_00a5ecb0(0) {
     WorkerTask* storage = (WorkerTask*)DAT_011f6238.Allocate(4);
     WorkerTask* size = storage ? (storage->value = 0, storage) : 0;
     task = size;
-    FUN_00b00a00(task).GetTaskletValue();
+    BSTaskletManager_QInstance(task).GetTaskletValue();
 }
 }  // namespace fnv_00c503d0
 
-struct FUN_00c509a0_Class {
+struct BSParticleSystemManager_View { // src: XBOX_DEBUG_PDB 0x830c4910 (old: FUN_00c509a0_Class)
     void* __thiscall GetEntryValue(int);
     void __thiscall BSParticleSystemManager_RemoveMasterParticleSystem_00c51700(void*);
     void __thiscall BSParticleSystemManager_RemoveMasterParticleSystem(int);
 };
 
 extern "C" char DAT_010c2580;
-extern "C" void __cdecl Warning_005b5e40(void*, int);
+extern "C" void __cdecl crt_Warning(void*, int);
 
 // @fnv 0x00c509a0
 // src: XBOX_PDB 0x00c509a0
 // pdb: BSParticleSystemManager::RemoveMasterParticleSystem | BSParticleSystemManager.obj | debug, unique string literal, high
 // pdb params: auiIndex
 // pdb locals: pmasterPSys
-void FUN_00c509a0_Class::BSParticleSystemManager_RemoveMasterParticleSystem(int auiIndex)
+void BSParticleSystemManager_View::BSParticleSystemManager_RemoveMasterParticleSystem(int auiIndex)
 {
     int local1;
     int local2;
@@ -6178,46 +6210,46 @@ void FUN_00c509a0_Class::BSParticleSystemManager_RemoveMasterParticleSystem(int 
     if (p != 0) {
         this->BSParticleSystemManager_RemoveMasterParticleSystem_00c51700(p);
     } else {
-        Warning_005b5e40(&DAT_010c2580, auiIndex);
+        crt_Warning(&DAT_010c2580, auiIndex);
     }
 }
 
 // FUN_00c50dd0: clears (releases) the pointer held by the second argument's
 // smart-pointer holder. The two dword locals reproduce the original /Od frame
 // layout (named locals above the hidden 'this' spill at [ebp-0xc]).
-struct FUN_00c50dd0_Holder {
+struct NiPointer_View61 { // src: XBOX_DEBUG_PDB 0x824b9cc0 (confidence: medium) (old: FUN_00c50dd0_Holder)
     void* __thiscall FUN_0066b0d0(void* value);
 };
 
-struct FUN_00c50dd0_cls {
+struct BSParticleSystemManager_View10 { // src: XBOX_RETAIL_PDB 0x8285ca58 (old: FUN_00c50dd0_cls)
     int unk00;
-    void BSParticleSystemManager_DetachChildAt_00c50dd0(int* i, FUN_00c50dd0_Holder* aspAVObject);
+    void DetachChildAt(int* i, NiPointer_View61* aspAVObject);
 };
 
 // @fnv 0x00c50dd0
-// src: XBOX_PDB 0x00c50dd0
+// src: XBOX_RETAIL_PDB 0x8285ca58 (was XBOX_PDB)
 // pdb: BSParticleSystemManager::DetachChildAt | BSParticleSystemManager.obj | retail, vtable slot, high
 // pdb params: i
 // pdb locals: spobject
-void FUN_00c50dd0_cls::BSParticleSystemManager_DetachChildAt_00c50dd0(int* i, FUN_00c50dd0_Holder* aspAVObject)
+void BSParticleSystemManager_View10::DetachChildAt(int* i, NiPointer_View61* aspAVObject)
 {
     int m_iUnusedA;
     int m_iUnusedB;
     aspAVObject->FUN_0066b0d0(0);
 }
 
-struct S_00c50ea0_T {
+struct NiPointer_View86 { // src: XBOX_DEBUG_PDB 0x824b9cc0 (confidence: medium) (old: S_00c50ea0_T)
     void FUN_0066b0d0(int a);
 };
-struct S_00c50ea0 {
-    void BSParticleSystemManager_SetAt_00c50ea0(int i, int pkChild, S_00c50ea0_T* aspAVObject);
+struct BSParticleSystemManager_View17 { // src: XBOX_RETAIL_PDB 0x8285cad0 (old: S_00c50ea0)
+    void BSParticleSystemManager_SetAt_2(int i, int pkChild, NiPointer_View86* aspAVObject);
 };
 // @fnv 0x00c50ea0
-// src: XBOX_PDB 0x00c50ea0
+// src: XBOX_RETAIL_PDB 0x8285cad0 (was XBOX_PDB)
 // pdb: BSParticleSystemManager::SetAt | BSParticleSystemManager.obj | retail, vtable slot, high
 // pdb params: i, pkChild
 // pdb locals: spobject
-void S_00c50ea0::BSParticleSystemManager_SetAt_00c50ea0(int i, int pkChild, S_00c50ea0_T* aspAVObject)
+void BSParticleSystemManager_View17::BSParticleSystemManager_SetAt_2(int i, int pkChild, NiPointer_View86* aspAVObject)
 {
     int unk1;
     int unk2;
@@ -6225,7 +6257,7 @@ void S_00c50ea0::BSParticleSystemManager_SetAt_00c50ea0(int i, int pkChild, S_00
 }
 
 // Layout up to the item array (+0xa0) and the 16-bit item count (+0xa8).
-struct FUN_00c50ec0_cls {
+struct BSParticleSystemManager_View11 { // src: XBOX_DEBUG_PDB 0x830c4ef0 (old: FUN_00c50ec0_cls)
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -6276,7 +6308,7 @@ struct FUN_00c50ec0_cls {
 // pdb: BSParticleSystemManager::FindChildIndex | BSParticleSystemManager.obj | debug, call graph, high
 // pdb params: apChild
 // pdb locals: uichildCount, uichildIndex, pkChild
-int FUN_00c50ec0_cls::FindItemIndex(int apChild) {
+int BSParticleSystemManager_View11::FindItemIndex(int apChild) {
     unsigned int n = m_usElementCount;
     unsigned int i;
     for (i = 0; i < n; i++) {
@@ -6291,8 +6323,8 @@ int FUN_00c50ec0_cls::FindItemIndex(int apChild) {
 }
 
 
-extern const NiRTTI DAT_012024e0;
-extern const NiRTTI DAT_01203340;
+extern const NiRTTI NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b00 (old: DAT_012024e0)
+extern const NiRTTI BSPSysMultiTargetEmitterCtlr_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x8308fe80 (old: DAT_01203340)
 
 void __cdecl FNV_Warning(const char* fmt, ...);
 
@@ -6352,7 +6384,7 @@ bool __cdecl SetParticleSystemTarget(NiAVObject* pkObject, int iTarget)
             if (!pkObject)
                 bIsMaster = false;
             else
-                bIsMaster = pkObject->GetRTTI() == &DAT_012024e0;
+                bIsMaster = pkObject->GetRTTI() == &NiParticleSystem_ms_RTTI;
             if (bIsMaster)
             {
                 pkMaster = (MasterPSys*)pkObject;
@@ -6367,7 +6399,7 @@ bool __cdecl SetParticleSystemTarget(NiAVObject* pkObject, int iTarget)
                     if (!pkMod)
                         bIsEmitter = false;
                     else
-                        bIsEmitter = pkMod->GetRTTI() == &DAT_01203340;
+                        bIsEmitter = pkMod->GetRTTI() == &BSPSysMultiTargetEmitterCtlr_ms_RTTI_View;
                     if (bIsEmitter)
                     {
                         pkEmitter = pkMod;
@@ -6412,23 +6444,24 @@ bool __cdecl SetParticleSystemTarget(NiAVObject* pkObject, int iTarget)
     return true;
 }
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
-struct FUN_00c51590_cls {
+struct BSParticleSystemManager_View4 { // src: XBOX_RETAIL_PDB 0x8285c970 (old: FUN_00c51590_cls)
     int unk00;
 
     void BaseCleanup();
 
-    FUN_00c51590_cls* FUN_00c51590(unsigned int acFlags);
+    BSParticleSystemManager_View4* ScalarDeletingDestructor(unsigned int acFlags);
 };
 
 // @fnv 0x00c51590
+// src: XBOX_RETAIL_PDB 0x8285cd88
 // pdb: BSParticleSystemManager::`scalar deleting destructor' | BSParticleSystemManager.obj | retail, vtable slot, high
-FUN_00c51590_cls* FUN_00c51590_cls::FUN_00c51590(unsigned int acFlags)
+BSParticleSystemManager_View4* BSParticleSystemManager_View4::ScalarDeletingDestructor(unsigned int acFlags)
 {
     BaseCleanup();
     if (acFlags & 1) {
-        FUN_00aa1460(this, 0xb8);
+        NiMemObject_OperatorDelete(this, 0xb8);
     }
     return this;
 }
@@ -6442,12 +6475,13 @@ extern "C" void __cdecl FUN_00c516d0();
 extern "C" void __stdcall FUN_00ec5fce(void* objects, unsigned int objectSize, unsigned int count, void (__cdecl *destructor)());
 
 struct DynamicObject {
-    void FUN_00b00ec0();
-    void* FUN_00c515d0(unsigned int flags);
+    void BSXenonTaskletData_Destructor();
+    void* UpdateMasterPsysTaskletData_VectorDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c515d0
+// src: XBOX_DEBUG_PDB 0x830c5780
 // pdb: UpdateMasterPsysTaskletData::`vector deleting destructor' | BSParticleSystemManager.obj | debug, vtable slot, medium
-void* DynamicObject::FUN_00c515d0(unsigned int flags)
+void* DynamicObject::UpdateMasterPsysTaskletData_VectorDeletingDestructor(unsigned int flags)
 {
     if (flags & 2) {
         FUN_00ec5fce(this, 0x20, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) - 4), &FUN_00c516d0);
@@ -6456,7 +6490,7 @@ void* DynamicObject::FUN_00c515d0(unsigned int flags)
         }
         return reinterpret_cast<char*>(this) - 4;
     }
-    FUN_00b00ec0();
+    BSXenonTaskletData_Destructor();
     if (flags & 1) {
         DAT_011f6238.MemoryManager_Deallocate(this);
     }
@@ -6509,7 +6543,7 @@ struct FUN_00c516a0_Virtual {
     virtual void v41(void*, int);
 };
 
-struct FUN_00c516a0_Class {
+struct UpdateMasterPsysTaskletData_View { // src: XBOX_DEBUG_PDB 0x830c5860 (old: FUN_00c516a0_Class)
     int unk00;
     int unk04;
     int unk08;
@@ -6526,7 +6560,7 @@ struct FUN_00c516a0_Class {
 // @fnv 0x00c516a0
 // src: XBOX_PDB 0x00c516a0
 // pdb: UpdateMasterPsysTaskletData::Process | BSParticleSystemManager.obj | debug, upstream name already matches, high
-void __thiscall FUN_00c516a0_Class::UpdateMasterPsysTaskletData_Process()
+void __thiscall UpdateMasterPsysTaskletData_View::UpdateMasterPsysTaskletData_Process()
 {
     unk18->v41(unk1C, 0);
 }
@@ -6587,7 +6621,7 @@ struct ItemCtx_cls
     void InsertOrUpdate(Node_cls* a1, unsigned int v);
 };
 
-struct FUN_00c53280_cls
+struct NiBSBoneLODController_View5 // src: XBOX_DEBUG_PDB 0x830d21c8 (old: FUN_00c53280_cls)
 {
     void UpdateMaxValue(Node_cls* a1, ItemCtx_cls* a2, unsigned int* out);
 };
@@ -6596,7 +6630,7 @@ struct FUN_00c53280_cls
 // pdb: NiBSBoneLODController::BuildBoneMap | NiBSBoneLODController.obj | debug, object-file gap fill, medium
 // pdb params: pkBone, kBoneToLOD, uiCurrentLOD
 // pdb locals: uiLOD, uiOrigLOD, ui, pkChild, uiReturnedLOD
-void FUN_00c53280_cls::UpdateMaxValue(Node_cls* pNode, ItemCtx_cls* pContext, unsigned int* puiMax)
+void NiBSBoneLODController_View5::UpdateMaxValue(Node_cls* pNode, ItemCtx_cls* pContext, unsigned int* puiMax)
 {
     unsigned int bestX = *puiMax;
     unsigned int local2;
@@ -6669,15 +6703,16 @@ struct FNV_Base {
     ~FNV_Base();
 };
 
-struct FUN_00c53fa0_Class : public FNV_Base {
+struct BSFurnitureMarker_View4 : public FNV_Base { // src: EXE 0x010c2a94 (old: FUN_00c53fa0_Class)
     LocalInlineArrayDestructionView m_sub;    // +0x0c
-    ~FUN_00c53fa0_Class();
+    ~BSFurnitureMarker_View4();
 };
 
 // Destructor: sets m_sub's vtable to FNV_vtbl_NiTArrayBase and deallocates m_sub.m_pBase via FNV_g_memoryManager.
 // @fnv 0x00c53fa0
+// src: XBOX_DEBUG_PDB 0x830d47a8
 // pdb: BSFurnitureMarker::~BSFurnitureMarker | BSFurnitureMarker.obj | debug, call graph, medium
-FUN_00c53fa0_Class::~FUN_00c53fa0_Class()
+BSFurnitureMarker_View4::~BSFurnitureMarker_View4()
 {
     LocalInlineArrayDestructionView* p3 = &m_sub;
     p3->m_vtbl = &FNV_vtbl_NiTArrayBase;
@@ -6694,7 +6729,7 @@ struct SpawnedSubObject
     void Attach(int a1);
 };
 
-struct FUN_00c54e30_cls
+struct BSBound_View // src: XBOX_RETAIL_PDB 0x8285ea58 (old: FUN_00c54e30_cls)
 {
     int unk00;
     int unk04;
@@ -6709,7 +6744,7 @@ struct FUN_00c54e30_cls
 // @fnv 0x00c54e30
 // pdb: BSBound::LoadBinary | BSBound.obj | retail, vtable slot, high
 // pdb params: arStream
-void FUN_00c54e30_cls::BindAndAttachSubObjects(int arStream)
+void BSBound_View::BindAndAttachSubObjects(int arStream)
 {
     BindOwner(arStream);
     m_0c.Attach(arStream);
@@ -6721,10 +6756,10 @@ struct C00c541e0 {
     int unk00;
     int unk04;
     int unk08;
-    bool FUN_00a7b3d0(int other);
+    bool NiExtraData_IsEqual(int other);
 };
 
-struct C00c54f00 : C00c541e0 {
+struct BSBound_View2 : C00c541e0 { // src: XBOX_RETAIL_PDB 0x8285eb28 (old: C00c54f00)
     NiPoint3 m_vec0C;
     NiPoint3 m_vec18;
     bool BSBound_IsEqual(int apObject);
@@ -6736,11 +6771,11 @@ struct C00c54f00 : C00c541e0 {
 // pdb: BSBound::IsEqual | BSBound.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres, pobj
-bool C00c54f00::BSBound_IsEqual(int apObject)
+bool BSBound_View2::BSBound_IsEqual(int apObject)
 {
-    bool result = C00c541e0::FUN_00a7b3d0(apObject);
+    bool result = C00c541e0::NiExtraData_IsEqual(apObject);
     if (result) {
-        C00c54f00* pOther = (C00c54f00*)apObject;
+        BSBound_View2* pOther = (BSBound_View2*)apObject;
         {
             const NiPoint3& b = pOther->m_vec0C;
             const NiPoint3& a = m_vec0C;
@@ -6765,11 +6800,11 @@ void C55CD0DrawBox(const C55CD0Point3& arLeftCorner, const C55CD0Point3& arRight
                    unsigned int apLeftColor, unsigned int apRightColor);
 
 // @fnv 0x00c55cd0
-// src: GUESS 0x00c55cd0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830d6db0
 // pdb: BSTestObjects::CreateBox | BSTestObjects.obj | debug, object-file gap fill, medium
 // pdb params: arCenter, afRadius, apColor
 // pdb locals: rightCorner, leftCorner
-void Runtime_UpdateState_00c55cd0(const C55CD0Point3& aCenter, float fSize, unsigned int uiColor)
+void BSTestObjects_CreateBox_2(const C55CD0Point3& aCenter, float fSize, unsigned int uiColor)
 {
     C55CD0Point3 kMinBoundsCur = aCenter;
     kMinBoundsCur.y -= fSize;
@@ -6784,7 +6819,7 @@ struct S_00c5ae70_Result {
     int unk08;
 };
 
-struct S_00c5ae70_Inner2 {
+struct NiTPointerAllocator_View15 { // src: XBOX_RETAIL_PDB 0x8221c658 (old: S_00c5ae70_Inner2)
     int unk00;
     int unk04;
     int unk08;
@@ -6795,12 +6830,12 @@ struct S_00c5ae70_Inner2 {
 struct S_00c5ae70_Inner1 {
     int unk00;
     int unk04;
-    S_00c5ae70_Inner2 m_inner2;
+    NiTPointerAllocator_View15 m_inner2;
 
     void __thiscall NiTListBase_NiTPointerAllocator_unsigned_int_BSFaceGenKeyframe_AddNodeTail(S_00c5ae70_Result* result);
 };
 
-struct S_00c5ae70_Class {
+struct BSPortalGraph_View14 { // src: XBOX_RETAIL_PDB 0x82861ef0 (old: S_00c5ae70_Class)
     int unk00;
     int unk04;
     S_00c5ae70_Inner1 m_inner1;
@@ -6813,7 +6848,7 @@ struct S_00c5ae70_Class {
 // src: COMMUNITY 0x00c5ae70
 // pdb: BSPortalGraph::AddOccluder | BSPortalGraph.obj | retail, upstream name already matches, high
 // pdb params: apOccluder
-void __thiscall S_00c5ae70_Class::BSPortalGraph_AddOccluder(int apOccluder)
+void __thiscall BSPortalGraph_View14::BSPortalGraph_AddOccluder(int apOccluder)
 {
     S_00c5ae70_Result* res2;
     int ie;
@@ -6839,7 +6874,7 @@ struct FUN_00c3a250_Obj {
 void __thiscall FUN_00c3a250_Obj::FUN_00c3a250(int* a1) {
 }
 
-struct FUN_00c5aec0_Class {
+struct BSPortalGraph_View7 { // src: XBOX_RETAIL_PDB 0x82861f28 (old: FUN_00c5aec0_Class)
     int unk00;
     int unk04;
     void __thiscall BSPortalGraph_RemoveOccluder(int apOccluder);
@@ -6850,7 +6885,7 @@ struct FUN_00c5aec0_Class {
 // src: COMMUNITY 0x00c5aec0
 // pdb: BSPortalGraph::RemoveOccluder | BSPortalGraph.obj | retail, upstream name already matches, high
 // pdb params: apOccluder
-void __thiscall FUN_00c5aec0_Class::BSPortalGraph_RemoveOccluder(int apOccluder) {
+void __thiscall BSPortalGraph_View7::BSPortalGraph_RemoveOccluder(int apOccluder) {
     int dummy00;
     int dummy01;
     int dummy02;
@@ -6881,7 +6916,7 @@ struct FUN_00c5b190_Sub {
 };
 
 
-struct FUN_00c5b190_cls {
+struct BSPortalGraph_View9 { // src: XBOX_RETAIL_PDB 0x828621d0 (old: FUN_00c5b190_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -6896,7 +6931,7 @@ struct FUN_00c5b190_cls {
 // src: COMMUNITY 0x00c5b190
 // pdb: BSPortalGraph::RemovePortal | BSPortalGraph.obj | retail, upstream name already matches, high
 // pdb params: apPortal
-void FUN_00c5b190_cls::BSPortalGraph_RemovePortal(int apPortal) {
+void BSPortalGraph_View9::BSPortalGraph_RemovePortal(int apPortal) {
     int loc1;
     int loc2;
     int loc3;
@@ -6922,7 +6957,7 @@ void FUN_00c5b190_cls::BSPortalGraph_RemovePortal(int apPortal) {
 // Constructor: member routine that installs the class vtable pointer into
 // the object, clears the flag member at +0x5c and then hands the object to
 // the shared cleanup routine (FUN_00c1c300).
-extern int DAT_010c2d54;
+extern int BSPSysMultiTargetEmitterCtlr_vftable; // src: EXE 0x010c2d54 (old: DAT_010c2d54)
 
 struct FUN_00c5c440_cls
 {
@@ -6966,12 +7001,12 @@ void FUN_00c5c440_cls::Constructor()
     int iScratch2;
     int iScratch3;
 
-    m_pVTable = (void*)&DAT_010c2d54;
+    m_pVTable = (void*)&BSPSysMultiTargetEmitterCtlr_vftable;
     m_5c = 0;
     FUN_00c1c300();
 }
 
-struct FUN_00c5c400 {
+struct BSPSysMultiTargetEmitterCtlr_View8 { // src: XBOX_DEBUG_PDB 0x830de368 (old: FUN_00c5c400)
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -6998,19 +7033,19 @@ struct FUN_00c5c400 {
     unsigned int m_0x5c;
     unsigned int m_0x60;
     static void* __cdecl operator new(unsigned int size);
-    FUN_00c5c400();
+    BSPSysMultiTargetEmitterCtlr_View8();
 };
 // The factory at 0x00c5ca90 constructs a 0x64-byte multi-target controller, including its +0x60 count.
 struct MultiTargetEmitterCloneFactory : MultiTargetEmitterCloneWriter {
-    FUN_00c5c400* BSPSysMultiTargetEmitterCtlr_CreateClone(void* kCloning);
+    BSPSysMultiTargetEmitterCtlr_View8* BSPSysMultiTargetEmitterCtlr_CreateClone(void* kCloning);
 };
 // @fnv 0x00c5ca90
 // src: XBOX_PDB 0x00c5ca90
 // pdb: BSPSysMultiTargetEmitterCtlr::CreateClone | BSPSysMultiTargetEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-FUN_00c5c400* MultiTargetEmitterCloneFactory::BSPSysMultiTargetEmitterCtlr_CreateClone(void* kCloning) {
-    FUN_00c5c400* clone = new FUN_00c5c400;
+BSPSysMultiTargetEmitterCtlr_View8* MultiTargetEmitterCloneFactory::BSPSysMultiTargetEmitterCtlr_CreateClone(void* kCloning) {
+    BSPSysMultiTargetEmitterCtlr_View8* clone = new BSPSysMultiTargetEmitterCtlr_View8;
     BSPSysMultiTargetEmitterCtlr_CopyMembers(reinterpret_cast<MultiTargetEmitterCloneWriter*>(clone), kCloning);
     return clone;
 }
@@ -7026,8 +7061,8 @@ struct FUN_00c5cb50_pad {
     unsigned int unk0c;
 };
 
-struct FUN_00c5cb50_cls {
-    void FUN_00c1bdc0(int kCloning);
+struct BSPSysMultiTargetEmitterCtlr_View3 { // src: XBOX_RETAIL_PDB 0x82862e40 (old: FUN_00c5cb50_cls)
+    void NiPSysEmitterCtlr_ProcessClone(int kCloning);
     void BSPSysMultiTargetEmitterCtlr_ProcessClone(int kCloning);
 };
 
@@ -7036,14 +7071,14 @@ struct FUN_00c5cb50_cls {
 // pdb: BSPSysMultiTargetEmitterCtlr::ProcessClone | BSPSysMultiTargetEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, pkDest
-void FUN_00c5cb50_cls::BSPSysMultiTargetEmitterCtlr_ProcessClone(int kCloning)
+void BSPSysMultiTargetEmitterCtlr_View3::BSPSysMultiTargetEmitterCtlr_ProcessClone(int kCloning)
 {
     FUN_00c5cb50_pad pad;
     void* found;
     void* value;
     bool ok;
 
-    this->FUN_00c1bdc0(kCloning);
+    this->NiPSysEmitterCtlr_ProcessClone(kCloning);
     value = 0;
     ok = ((FUN_00a53c30_cls*)*(void**)kCloning)->FUN_00a53c30((unsigned int)this, &value);
     found = value;
@@ -7057,9 +7092,9 @@ public:
     static void operator delete(void* pvMem);
 };
 
-class BC5CBB0Controller : public BC5CBB0Object {
+class BSPSysMultiTargetEmitterCtlr_View7 : public BC5CBB0Object { // src: XBOX_DEBUG_PDB 0x830de368 (old: BC5CBB0Controller)
 public:
-    BC5CBB0Controller();
+    BSPSysMultiTargetEmitterCtlr_View7();
 
     int unk00;
     int unk04;
@@ -7088,14 +7123,14 @@ public:
     int unk60;
 };
 
-// Allocates and constructs a BC5CBB0Controller, returning it as a BC5CBB0Object pointer.
+// Allocates and constructs a BSPSysMultiTargetEmitterCtlr_View7, returning it as a BC5CBB0Object pointer.
 // @fnv 0x00c5cbb0
 // src: EXE 0x00c5cbb0
 // pdb: BSPSysMultiTargetEmitterCtlr::CreateObject | BSPSysMultiTargetEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 BC5CBB0Object* __cdecl BSPSysMultiTargetEmitterCtlr_CreateObject()
 {
-    BC5CBB0Controller* pkController = new BC5CBB0Controller;
+    BSPSysMultiTargetEmitterCtlr_View7* pkController = new BSPSysMultiTargetEmitterCtlr_View7;
     return pkController;
 }
 
@@ -7174,9 +7209,9 @@ EmitterObjectStub* EmitterOwnerStub::CreateAndAttachEmitterObject(int iParam) {
     return pkObject;
 }
 
-struct FUN_00c5d0a0_cls;
+struct NiTriShape_View6;
 struct FUN_00c5d0a0_Vec4 { int x; int y; int z; int w; };
-struct FUN_00c5d0a0_cls {
+struct NiTriShape_View6 { // src: XBOX_DEBUG_PDB 0x83946c60 (old: FUN_00c5d0a0_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -7227,14 +7262,14 @@ struct FUN_00c5d0a0_cls {
     int unkBC;
     int unkC0;
     FUN_00c5d0a0_Vec4 m_c4;
-    void Helper(FUN_00c5d0a0_cls* other, int b);
-    void CopyVec4AndHelper(FUN_00c5d0a0_cls* a1, int a2);
+    void Helper(NiTriShape_View6* other, int b);
+    void CopyVec4AndHelper(NiTriShape_View6* a1, int a2);
 };
 // Copies m_c4 into a1->m_c4, then calls Helper(a1, a2).
 // @fnv 0x00c5d0a0
 // pdb: BSScissorTriShape::CopyMembers | BSScissorTriShape.obj | debug, call graph, medium
 // pdb params: pDest, arCloneData
-void FUN_00c5d0a0_cls::CopyVec4AndHelper(FUN_00c5d0a0_cls* apOther, int aiArg) {
+void NiTriShape_View6::CopyVec4AndHelper(NiTriShape_View6* apOther, int aiArg) {
     apOther->m_c4 = m_c4;
     Helper(apOther, aiArg);
 }
@@ -7346,7 +7381,7 @@ struct ResetHelper {
     unsigned int unk00, unk04, unk08;
     void __thiscall Reset();
 };
-class FUN_00c5de30_cls {
+class BSMasterParticleSystem_View10 { // src: XBOX_DEBUG_PDB 0x830e1430 (old: FUN_00c5de30_cls)
 public:
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unk94, unk98, unk9C, unkA0, unkA4, unkA8;
     ResetHelper m_ac;
@@ -7354,13 +7389,13 @@ public:
     unsigned short unkBA;
     unsigned int unkBC;
     unsigned int m_c0;
-    void __thiscall UpdateState_00c5de30();
+    void __thiscall ClearAllEmitterObj();
 };
 // Clears m_b8 and m_c0 and resets the m_ac helper.
 // @fnv 0x00c5de30
-// src: GUESS 0x00c5de30 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830e1430
 // pdb: BSMasterParticleSystem::ClearAllEmitterObj | BSMasterParticleSystem.obj | debug, object-file gap fill, medium
-void FUN_00c5de30_cls::UpdateState_00c5de30() {
+void BSMasterParticleSystem_View10::ClearAllEmitterObj() {
     ResetHelper scratch;
     unsigned int scratchBuf[4];
     m_b8 = 0;
@@ -7372,7 +7407,7 @@ struct FUN_00c5de70_sub {
     void NiTArray_char_NiTMallocInterface_char_RemoveAll();
 };
 
-struct FUN_00c5de70_cls
+struct BSMasterParticleSystem_View3 // src: XBOX_DEBUG_PDB 0x830e1478 (old: FUN_00c5de70_cls)
 {
     int unk00;
     int unk04;
@@ -7426,7 +7461,7 @@ struct FUN_00c5de70_cls
     int unkC4;
     int unkC8;
     FUN_00c5de70_sub m_cc;
-    void WalkTree(FUN_00c5de70_cls* a, FUN_00c5de70_sub* b);
+    void WalkTree(BSMasterParticleSystem_View3* a, FUN_00c5de70_sub* b);
     void BSMasterParticleSystem_UpdateParticleSystemList();
 };
 
@@ -7434,14 +7469,14 @@ struct FUN_00c5de70_cls
 // @fnv 0x00c5de70
 // src: XBOX_PDB 0x00c5de70
 // pdb: BSMasterParticleSystem::UpdateParticleSystemList | BSMasterParticleSystem.obj | debug, upstream name already matches, high
-void FUN_00c5de70_cls::BSMasterParticleSystem_UpdateParticleSystemList()
+void BSMasterParticleSystem_View3::BSMasterParticleSystem_UpdateParticleSystemList()
 {
     int tmp;
     m_cc.NiTArray_char_NiTMallocInterface_char_RemoveAll();
     WalkTree(this, &m_cc);
 }
 
-extern int g_01203340;
+extern int BSPSysMultiTargetEmitterCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fe80 (old: g_01203340)
 
 struct FUN_00c5e010_Node {
     virtual void vf00();
@@ -7463,6 +7498,7 @@ struct FUN_00c5e010_Node {
 };
 
 // @fnv 0x00c5e010
+// src: XBOX_DEBUG_PDB 0x830e1678
 // pdb: BSMasterParticleSystem::~BSMasterParticleSystem | BSMasterParticleSystem.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSMasterParticleSystem::IsMasterParticleSystem
 inline void FUN_00c5e010_Node::vf00() {}
@@ -7470,7 +7506,7 @@ inline void FUN_00c5e010_Node::vf04() {}
 inline int FUN_00c5e010_Node::vf08() { return 0; }
 
 // src: GUESS 0x00c5e010 (confidence: low)
-bool __cdecl Runtime_ProcessEntries_00c5e010(int object) {
+bool __cdecl BSMasterParticleSystem_IsMasterParticleSystem(int object) {
     FUN_00c5e010_Node* initial =
         *reinterpret_cast<FUN_00c5e010_Node**>(
             reinterpret_cast<char*>(object) + 0x0C);
@@ -7482,7 +7518,7 @@ bool __cdecl Runtime_ProcessEntries_00c5e010(int object) {
             found = false;
         else
             found = current->vf08() ==
-                reinterpret_cast<int>(&g_01203340);
+                reinterpret_cast<int>(&BSPSysMultiTargetEmitterCtlr_ms_RTTI);
 
         if (found)
             return true;
@@ -7527,7 +7563,7 @@ struct Walk_TreeNode_cls
 
 struct Walk_Helper_cls
 {
-    void FUN_00c4c8d0(Walk_TreeNode_cls** p);
+    void NiTArray_Add_3(Walk_TreeNode_cls** p);
 };
 
 struct Walk_Walker_cls
@@ -7547,7 +7583,7 @@ void Walk_Walker_cls::WalkTree(Walk_TreeNode_cls* node, int pHelper)
     if (node->v12() != 0) {
         Walk_TreeNode_cls* j;
         j = node;
-        ((Walk_Helper_cls*)pHelper)->FUN_00c4c8d0(&j);
+        ((Walk_Helper_cls*)pHelper)->NiTArray_Add_3(&j);
         return;
     }
     {
@@ -7566,7 +7602,7 @@ void Walk_Walker_cls::WalkTree(Walk_TreeNode_cls* node, int pHelper)
     }
     }}
 
-struct S_00c5e3d0 {
+struct BSMasterParticleSystem_View { // src: XBOX_RETAIL_PDB 0x82866eb0 (old: S_00c5e3d0)
     int unk00;
     int unk04;
     int unk08;
@@ -7626,17 +7662,17 @@ struct S_00c5e3d0 {
     float unkdc;
     void BSMasterParticleSystem_ClearUnreferencedEmitters();
     bool BSMasterParticleSystem_ChildHasActiveParticles();
-    void FUN_00a5ded0(float* UpdateData, int uFlags);
+    void NiNode_UpdateSelectedDownwardPass(float* UpdateData, int uFlags);
     void BSMasterParticleSystem_UpdateSelectedDownwardPass(float* UpdateData, int uFlags);
 };
 struct S_00c5e3d0_pad { int a, b, c, d; float saved; };
-// Calls FUN_00c5e080, then if unkb8 > 0 or FUN_00c5eb90() adds *p to unkdc, passes the sum to FUN_00a5ded0, and restores *p.
+// Calls FUN_00c5e080, then if unkb8 > 0 or FUN_00c5eb90() adds *p to unkdc, passes the sum to NiNode_UpdateSelectedDownwardPass, and restores *p.
 // @fnv 0x00c5e3d0
 // src: XBOX_PDB 0x00c5e3d0
 // pdb: BSMasterParticleSystem::UpdateSelectedDownwardPass | BSMasterParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: foldTime
-void S_00c5e3d0::BSMasterParticleSystem_UpdateSelectedDownwardPass(float* UpdateData, int uFlags)
+void BSMasterParticleSystem_View::BSMasterParticleSystem_UpdateSelectedDownwardPass(float* UpdateData, int uFlags)
 {
     S_00c5e3d0_pad tmp;
     BSMasterParticleSystem_ClearUnreferencedEmitters();
@@ -7644,12 +7680,12 @@ void S_00c5e3d0::BSMasterParticleSystem_UpdateSelectedDownwardPass(float* Update
         unkdc += *UpdateData;
         tmp.saved = *UpdateData;
         *UpdateData = unkdc;
-        FUN_00a5ded0(UpdateData, uFlags);
+        NiNode_UpdateSelectedDownwardPass(UpdateData, uFlags);
         *UpdateData = tmp.saved;
     }
 }
 
-struct FUN_00c5e450_cls {
+struct BSMasterParticleSystem { // src: XBOX_RETAIL_PDB 0x82866eb0 (old: FUN_00c5e450_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -7720,7 +7756,7 @@ struct FUN_00c5e450_cls {
 // pdb: BSMasterParticleSystem::UpdateRigidDownwardPass | BSMasterParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: foldTime
-void FUN_00c5e450_cls::BSMasterParticleSystem_UpdateRigidDownwardPass(float* UpdateData, int uFlags)
+void BSMasterParticleSystem::BSMasterParticleSystem_UpdateRigidDownwardPass(float* UpdateData, int uFlags)
 {
     float saved;
     int a0;
@@ -7751,12 +7787,12 @@ public:
 void C5E7A0SaveShort(C5E7A0Stream& kStream, unsigned short* pusValue);
 void C5E7A0SaveUInt(C5E7A0Stream& kStream, unsigned int* value);
 
-class C5E7A0Node {
+class NiNode_View28 { // src: XBOX_RETAIL_PDB 0x82bf4648 (old: C5E7A0Node)
 public:
     void SaveBinary(C5E7A0Stream& kStream);
 };
 
-class C5E7A0Switch : public C5E7A0Node {
+class BSMasterParticleSystem_View4 : public NiNode_View28 { // src: XBOX_RETAIL_PDB 0x82866980 (old: C5E7A0Switch)
 public:
     int unk00;
     int unk04;
@@ -7819,15 +7855,15 @@ public:
 };
 
 // SaveBinary
-// Saves the node via C5E7A0Node::SaveBinary, then writes m_usFlags, the child count and each child's link ID to kStream.
+// Saves the node via NiNode_View28::SaveBinary, then writes m_usFlags, the child count and each child's link ID to kStream.
 // @fnv 0x00c5e7a0
 // src: XBOX_PDB 0x00c5e7a0
 // pdb: BSMasterParticleSystem::SaveBinary | BSMasterParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uichildCount, ui, pchildParticles
-void C5E7A0Switch::BSMasterParticleSystem_SaveBinary(C5E7A0Stream& kStream)
+void BSMasterParticleSystem_View4::BSMasterParticleSystem_SaveBinary(C5E7A0Stream& kStream)
 {
-    C5E7A0Node::SaveBinary(kStream);
+    NiNode_View28::SaveBinary(kStream);
     C5E7A0SaveShort(kStream, &m_usFlags);
     unsigned int ItemUpdateArray = m_usChildCount;
     C5E7A0SaveUInt(kStream, &ItemUpdateArray);
@@ -7840,8 +7876,8 @@ void C5E7A0Switch::BSMasterParticleSystem_SaveBinary(C5E7A0Stream& kStream)
 struct SwitchChild {
     virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0C();
     virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
+    virtual void vf20(); virtual void vf24(); virtual void NiGPUProgramCache_Clear(); virtual void vf2C();
+    virtual void vf30(); virtual void vf34(); virtual void PrintInfo(); virtual void vf3C();
     virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
     virtual void vf50(); virtual void vf54(); virtual void vf58();
     virtual bool IsEqual(SwitchChild* pOther);
@@ -7854,7 +7890,7 @@ struct BlkListNodeView {
     int m_element;
 };
 
-struct ListOwner_c5e830 : BaseForCall {
+struct BSMasterParticleSystem_View17 : BaseForCall { // src: XBOX_RETAIL_PDB 0x828664f0 (old: ListOwner_c5e830)
     int unk00;
     int unk04;
     int unk08;
@@ -7921,9 +7957,9 @@ struct ListOwner_c5e830 : BaseForCall {
 // pdb: BSMasterParticleSystem::IsEqual | BSMasterParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: leftIter, uiCount0, pkDest, rightIter, uiCount1, pleftObj, prightObj, i, pkChild1, pkChild0
-bool ListOwner_c5e830::BSMasterParticleSystem_IsEqual(NiObject* pkObject)
+bool BSMasterParticleSystem_View17::BSMasterParticleSystem_IsEqual(NiObject* pkObject)
 {
-    ListOwner_c5e830* kPOther;
+    BSMasterParticleSystem_View17* kPOther;
     BlkListNodeView* kPos8;
     BlkListNodeView* kPos4;
     int a7;
@@ -7937,7 +7973,7 @@ bool ListOwner_c5e830::BSMasterParticleSystem_IsEqual(NiObject* pkObject)
     if (!BaseForCall::NiNode_IsEqual(pkObject))
         return false;
 
-    kPOther = (ListOwner_c5e830*)pkObject;
+    kPOther = (BSMasterParticleSystem_View17*)pkObject;
     {
         BlkListNodeView* pHead4 = m_pkHead;
         kPos8 = pHead4;
@@ -8012,15 +8048,15 @@ NiObject* __cdecl CreateShaderAccumulator(void) {
 }
 
 
-struct FUN_00a645b0_cls {
+struct NiStream_View19 { // src: XBOX_RETAIL_PDB 0x82bf0a60 (old: FUN_00a645b0_cls)
     void __thiscall ReadLinkID();
 };
 
 void __cdecl NiStreamLoadBinary_float(int a, int* out);
 
-class FUN_00c5ef50_cls {
+class BSTextureData_View4 { // src: XBOX_RETAIL_PDB 0x82869ff8 (old: FUN_00c5ef50_cls)
 public:
-    void __thiscall FUN_00a7b4a0(int kStream);
+    void __thiscall NiExtraData_LoadBinary(int kStream);
     void __thiscall BSTextureData_LoadBinary(int kStream);
 };
 
@@ -8029,17 +8065,17 @@ public:
 // pdb: BSTextureData::LoadBinary | BSTextureData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: iSize, i
-void FUN_00c5ef50_cls::BSTextureData_LoadBinary(int kStream) {
+void BSTextureData_View4::BSTextureData_LoadBinary(int kStream) {
     int n;
-    FUN_00a7b4a0(kStream);
+    NiExtraData_LoadBinary(kStream);
     NiStreamLoadBinary_float(kStream, &n);
     for (int i = 0; i < n; ++i) {
-        ((FUN_00a645b0_cls*)kStream)->ReadLinkID();
+        ((NiStream_View19*)kStream)->ReadLinkID();
     }
     ((FUN_00c5f390_class*)((char*)this + 0xc))->BSSimpleArray_enum_hkpConstraintData_ConstraintType_1024_SetSize(n, 1);
 }
 
-class FUN_00c5f100_cls {
+class BSTextureData_View11 { // src: XBOX_DEBUG_PDB 0x830eae78 (old: FUN_00c5f100_cls)
 public:
     unsigned int unk00;
     unsigned int unk04;
@@ -8048,18 +8084,18 @@ public:
     void** m_ppItems;
     unsigned int m_uiCount;
 
-    bool Equals(FUN_00c5f100_cls* other);
+    bool Equals(BSTextureData_View11* other);
 };
 
 // Returns false if other is null or its item count or any item pointer differs from this object's; otherwise returns true.
 // @fnv 0x00c5f100
 // pdb: BSTextureData::KillSDM | BSTextureData.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSTextureData::IsEqual
-bool FUN_00c5f100_cls::Equals(FUN_00c5f100_cls* other) {
+bool BSTextureData_View11::Equals(BSTextureData_View11* other) {
     if (other == 0) {
         return false;
     }
-    FUN_00c5f100_cls* rhs3 = other;
+    BSTextureData_View11* rhs3 = other;
     unsigned int lhsCountB = m_uiCount;
     unsigned int rhsCount = rhs3->m_uiCount;
     if (lhsCountB != rhsCount) {
@@ -8143,7 +8179,7 @@ struct CloneNode : NiMemObject {
     unsigned int childCount;
     void* runtimeState;
 };
-struct CloneOwnerObj : FUN_00c5fb60_Class {
+struct CloneOwnerObj : BSNiNode_View9 {
     CloneNode* __thiscall BSNiNode_CreateClone(void* arCloneData);
 };
 // @fnv 0x00c5fac0
@@ -8204,7 +8240,7 @@ char* __cdecl ConcatPrefixAndSuffix(FUN_00c5fb80_rec* rec, const char* suffix)
     return FUN_00c5fb80_appendTail(buf3, total, suffix);
 }
 
-extern void* DAT_010c32c4;
+extern void* BSPSysStripUpdateModifier_vftable; // src: EXE 0x010c32c4 (old: DAT_010c32c4)
 
 struct FUN_00c5fd50_cls
 {
@@ -8218,7 +8254,7 @@ struct FUN_00c5fd50_cls
 // pdb: BSPSysStripUpdateModifier::~BSPSysStripUpdateModifier | BSPSysStripUpdateModifier.obj | debug, call graph, medium
 void FUN_00c5fd50_cls::UpdateState_00c5fd50()
 {
-    m_vtbl = &DAT_010c32c4;
+    m_vtbl = &BSPSysStripUpdateModifier_vftable;
     FUN_00c31750();
 }
 
@@ -8242,7 +8278,7 @@ struct ParticlePositionModifier {
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
-    void FUN_00c318b0(MyStream* stream);
+    void NiPSysModifier_LoadBinary(MyStream* stream);
     void BSPSysStripUpdateModifier_LoadBinary(MyStream* kStream);
 };
 
@@ -8252,7 +8288,7 @@ struct ParticlePositionModifier {
 // pdb params: kStream
 void ParticlePositionModifier::BSPSysStripUpdateModifier_LoadBinary(MyStream* kStream)
 {
-    FUN_00c318b0(kStream);
+    NiPSysModifier_LoadBinary(kStream);
     NiStreamLoadBinary_float(kStream, &unk18);
 }
 
@@ -8352,19 +8388,19 @@ struct KwLo {
     bool bArticulated;
 };
 
-struct ThisC43220 {
+struct BSXFlags_View6 { // src: XBOX_RETAIL_PDB 0x82854268 (old: ThisC43220)
     int f00;
     int f04;
     int f08;
     unsigned int m_flags;
-    void FUN_00a99d70(NiTPrimitiveArray<unsigned int>* arr);
+    void NiIntegerExtraData_GetViewerStrings(NiTPrimitiveArray<unsigned int>* arr);
     void AppendKeywordFlags(NiTPrimitiveArray<unsigned int>* apStrings);
 };
 
 // @fnv 0x00c43220
 // pdb: BSXFlags::GetViewerStrings | BSXFlags.obj | retail, string-set bridge, high
 // pdb params: apStrings
-void ThisC43220::AppendKeywordFlags(NiTPrimitiveArray<unsigned int>* apStrings)
+void BSXFlags_View6::AppendKeywordFlags(NiTPrimitiveArray<unsigned int>* apStrings)
 {
     unsigned int v6;
     unsigned int e4;
@@ -8379,8 +8415,8 @@ void ThisC43220::AppendKeywordFlags(NiTPrimitiveArray<unsigned int>* apStrings)
     void* s2;
     KwHi v8;
     KwLo obj;
-    this->FUN_00a99d70(apStrings);
-    s2 = g_01202de0;
+    this->NiIntegerExtraData_GetViewerStrings(apStrings);
+    s2 = BSXFlags_ms_RTTI;
     v6 = (unsigned int)NiViewerStrings_NiGetViewerString_Title(s2);
     apStrings->SetAtGrow(apStrings->m_usSize, v6);
     v8.bAnimated = (this->m_flags & 1) != 0;
@@ -8414,16 +8450,16 @@ void ThisC43220::AppendKeywordFlags(NiTPrimitiveArray<unsigned int>* apStrings)
 
 class BC45120CloningProcess;
 
-class BC45120Object {
+class BSRangeNode_View { // src: XBOX_RETAIL_PDB 0x82857ef0 (old: BC45120Object)
 public:
     static void* operator new(unsigned int uiSize);
     static void operator delete(void* pvMem);
 
-    BC45120Object();
-    virtual ~BC45120Object();
+    BSRangeNode_View();
+    virtual ~BSRangeNode_View();
 
-    void CopyMemberData(BC45120Object* pkDest, BC45120CloningProcess& kCloning);
-    BC45120Object* Clone(BC45120CloningProcess& arCloneData);
+    void CopyMemberData(BSRangeNode_View* pkDest, BC45120CloningProcess& kCloning);
+    BSRangeNode_View* Clone(BC45120CloningProcess& arCloneData);
 
     int unk04;
     int unk08;
@@ -8474,9 +8510,9 @@ public:
 // pdb: BSRangeNode::CreateClone | BSRangeNode.obj | retail, vtable slot, high
 // pdb params: arCloneData
 // pdb locals: pobj
-BC45120Object* BC45120Object::Clone(BC45120CloningProcess& arCloneData)
+BSRangeNode_View* BSRangeNode_View::Clone(BC45120CloningProcess& arCloneData)
 {
-    BC45120Object* pkClone = new BC45120Object;
+    BSRangeNode_View* pkClone = new BSRangeNode_View;
     CopyMemberData(pkClone, arCloneData);
     return pkClone;
 }
@@ -8726,15 +8762,16 @@ struct Target {
     float elapsed_dc;
     void BSMasterParticleSystem_ClearUnreferencedEmitters();
     unsigned char BSMasterParticleSystem_ChildHasActiveParticles();
-    void FUN_00a5dd70(float* UpdateData, int uFlags);
-    void UpdateTimed(float* UpdateData, int uFlags);
+    void NiNode_UpdateDownwardPass(float* UpdateData, int uFlags);
+    void BSMasterParticleSystem_UpdateDownwardPass(float* UpdateData, int uFlags);
 };
-// Calls FUN_00c5e080, then if count_b8 > 0 or FUN_00c5eb90() adds *time to elapsed_dc and calls FUN_00a5dd70 with elapsed_dc, restoring *time.
+// Calls FUN_00c5e080, then if count_b8 > 0 or FUN_00c5eb90() adds *time to elapsed_dc and calls NiNode_UpdateDownwardPass with elapsed_dc, restoring *time.
 // @fnv 0x00c5e350
+// src: XBOX_RETAIL_PDB 0x82867020
 // pdb: BSMasterParticleSystem::UpdateDownwardPass | BSMasterParticleSystem.obj | retail, vtable slot, high
 // pdb params: UpdateData, uFlags
 // pdb locals: foldTime
-void Target::UpdateTimed(float* UpdateData, int uFlags) {
+void Target::BSMasterParticleSystem_UpdateDownwardPass(float* UpdateData, int uFlags) {
     float savedTime;
     BSMasterParticleSystem_ClearUnreferencedEmitters();
     if (count_b8 > 0 || BSMasterParticleSystem_ChildHasActiveParticles()) {
@@ -8742,7 +8779,7 @@ void Target::UpdateTimed(float* UpdateData, int uFlags) {
         float previousTime, accumulatedTime, updateTime, deltaTime;
         savedTime = *UpdateData;
         *UpdateData = elapsed_dc;
-        FUN_00a5dd70(UpdateData, uFlags);
+        NiNode_UpdateDownwardPass(UpdateData, uFlags);
         *UpdateData = savedTime;
     }
 }
@@ -8760,7 +8797,7 @@ struct FDA0Key {
     int unk18;
 };
 
-class FDA0Data {
+class BSStripPSysData_View { // src: XBOX_RETAIL_PDB 0x82880c68 (old: FDA0Data)
 public:
     int unk00;
     int unk04;
@@ -8797,7 +8834,7 @@ public:
     void SetKeyTime(unsigned short usIndex, float fTime);
 };
 
-class FDA0Controller {
+class BSPSysStripUpdateModifier_View3 { // src: XBOX_RETAIL_PDB 0x82865228 (old: FDA0Controller)
 public:
     int unk00;
     int unk04;
@@ -8807,7 +8844,7 @@ public:
     int unk14;
     float m_fThreshold;
 
-    void UpdateKeyTimes(float afTime, FDA0Data* apData);
+    void UpdateKeyTimes(float afTime, BSStripPSysData_View* apData);
 };
 
 // For each key, if the elapsed time since its stored time exceeds m_fThreshold, resets that key's time to fTime.
@@ -8815,9 +8852,9 @@ public:
 // pdb: BSPSysStripUpdateModifier::Update | BSPSysStripUpdateModifier.obj | retail, vtable slot, high
 // pdb params: afTime, apData
 // pdb locals: pcurrentParticle, pstripData, usnumParticles, usi, fdeltaTime
-void FDA0Controller::UpdateKeyTimes(float afTime, FDA0Data* apData)
+void BSPSysStripUpdateModifier_View3::UpdateKeyTimes(float afTime, BSStripPSysData_View* apData)
 {
-    FDA0Data* pkData = apData;
+    BSStripPSysData_View* pkData = apData;
     unsigned short usKeyCount = apData->m_usKeyCount;
     FDA0Key* pkKey = apData->m_pKeyArray;
     for (unsigned short i = 0; i < usKeyCount; i++, pkKey++) {
@@ -9240,7 +9277,7 @@ bool NodeQueue::LockFreeMap_int64_NiPointer_BSTask_int64_LockFreeMapInterface_Ge
     return it;
 }
 
-struct C45440_Obj : FUN_00c450d0 {
+struct BSRangeNode_View7 : BSRangeNode_View9 { // src: XBOX_RETAIL_PDB 0x82857ef0 (old: C45440_Obj)
     int u64;
     int u68;
     int u6C;
@@ -9263,16 +9300,16 @@ struct C45440_Obj : FUN_00c450d0 {
     static void* __cdecl operator new(unsigned int size);
 };
 
-// Allocates and returns a new C45440_Obj instance via its operator new.
+// Allocates and returns a new BSRangeNode_View7 instance via its operator new.
 // @fnv 0x00c45440
 // pdb: BSRangeNode::CreateObject | BSRangeNode.obj | debug, object-file gap fill, medium
-C45440_Obj* __cdecl CreateC45440Obj(void) {
-    return new C45440_Obj;
+BSRangeNode_View7* __cdecl CreateC45440Obj(void) {
+    return new BSRangeNode_View7;
 }
 
 struct Animation;
 
-struct C5EDC0_AnimExtra {
+struct BSTextureData_View5 { // src: XBOX_DEBUG_PDB 0x830ea980 (old: C5EDC0_AnimExtra)
     int unk00;
     int unk04;
     int unk08;
@@ -9283,7 +9320,7 @@ struct C5EDC0_AnimExtra {
 // @fnv 0x00c5edc0
 // pdb: BSTextureData::AddValue | BSTextureData.obj | debug, object-file run extension, low
 // pdb params: aObject
-unsigned int C5EDC0_AnimExtra::AddAnimation(Animation* apAnim)
+unsigned int BSTextureData_View5::AddAnimation(Animation* apAnim)
 {
     unsigned int uiIndex;
     unsigned int ItemUpdateArray;
@@ -9333,7 +9370,7 @@ struct WorkerC44 {
     int unk38;
     SemaphoreC44 m_kCompletionSemaphore;
 };
-struct FUN_00c44d30_cls {
+struct BSParallelTaskManager_View4 { // src: XBOX_DEBUG_PDB 0x830c1f48 (confidence: medium) (old: FUN_00c44d30_cls)
     WorkerC44** m_ppkWorkers;
     void WaitForWorkers();
 };
@@ -9341,7 +9378,7 @@ struct FUN_00c44d30_cls {
 // @fnv 0x00c44d30
 // pdb: BSParallelTaskManager::WaitForThreads | BSParallelTaskManager.obj | debug, call graph, medium
 // pdb locals: i
-void FUN_00c44d30_cls::WaitForWorkers() {
+void BSParallelTaskManager_View4::WaitForWorkers() {
     for (unsigned int i = 0; i < 1; i++) {
         WorkerC44* pkWorker2 = m_ppkWorkers[i];
         SemaphoreC44* pkSemaphore = &pkWorker2->m_kCompletionSemaphore;
@@ -9350,20 +9387,20 @@ void FUN_00c44d30_cls::WaitForWorkers() {
     }
 }
 
-struct FUN_00c467c0_cls : ParticlePositionModifier {
+struct BSWindModifier_View8 : ParticlePositionModifier { // src: XBOX_DEBUG_PDB 0x830c3eb0 (old: FUN_00c467c0_cls)
     void BSWindModifier_LoadBinary(MyStream* arStream);
 };
-// Calls FUN_00c318b0 on stream, then FUN_00a26df0 on stream and unk18.
+// Calls NiPSysModifier_LoadBinary on stream, then FUN_00a26df0 on stream and unk18.
 // @fnv 0x00c467c0
 // src: XBOX_PDB 0x00c467c0
 // pdb: BSWindModifier::LoadBinary | BSWindModifier.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c467c0_cls::BSWindModifier_LoadBinary(MyStream* arStream) {
-    FUN_00c318b0(arStream);
+void BSWindModifier_View8::BSWindModifier_LoadBinary(MyStream* arStream) {
+    NiPSysModifier_LoadBinary(arStream);
     NiStreamLoadBinary_float(arStream, &unk18);
 }
 
-struct FUN_00c47b50Vec3;
+struct NiPlane_View3;
 
 struct FUN_00c47b50Transform { float v0; float v1; float v2; float v3; float v4; float v5; };
 
@@ -9379,25 +9416,25 @@ struct FUN_00c47b50Record {
 
 };
 
-struct FUN_00c47b50Vec3 {
+struct NiPlane_View3 { // src: XBOX_DEBUG_PDB 0x83933e08 (old: FUN_00c47b50Vec3)
 
     float x; float y; float z;
 
-    void SetPlaneFromThreePoints(FUN_00c47b50Vec3*, FUN_00c47b50Vec3*, FUN_00c47b50Transform*);
+    void SetPlaneFromThreePoints(NiPlane_View3*, NiPlane_View3*, FUN_00c47b50Transform*);
 
-    float DotProduct(FUN_00c47b50Vec3*);
-
-};
-
-struct FUN_00c47b50Arg {
-
-    void BSOcclusionPlane_GetVertices(FUN_00c47b50Vec3*);
-
-    void BSOcclusionPlane_UpdateFrustumPlanes(FUN_00c47b50Vec3, FUN_00c47b50Record*);
+    float DotProduct(NiPlane_View3*);
 
 };
 
-struct FUN_00c47b50Array {
+struct BSOcclusionPlane_View3 { // src: XBOX_RETAIL_PDB 0x8284a5e8 (old: FUN_00c47b50Arg)
+
+    void BSOcclusionPlane_GetVertices(NiPlane_View3*);
+
+    void BSOcclusionPlane_UpdateFrustumPlanes(NiPlane_View3, FUN_00c47b50Record*);
+
+};
+
+struct BSSimpleArray_View476 { // src: XBOX_RETAIL_PDB 0x82247af0 (old: FUN_00c47b50Array)
 
     int unk00;
 
@@ -9407,13 +9444,13 @@ struct FUN_00c47b50Array {
 
     int m_iCapacity;
 
-    void FUN_00c4a070(int, bool);
+    void BSSimpleArray_SetSize_14(int, bool);
 
 };
 
 struct FUN_00c47b50Elem { int value; int index; int unused; };
 
-struct FUN_00c47b50SmallArray {
+struct BSSimpleArray_View477 { // src: XBOX_DEBUG_PDB 0x830c9f88 (old: FUN_00c47b50SmallArray)
 
     int unk00;
 
@@ -9423,17 +9460,17 @@ struct FUN_00c47b50SmallArray {
 
     int m_iCapacity;
 
-    void FUN_00c4a1e0(int, bool);
+    void BSSimpleArray_SetSize_15(int, bool);
 
 };
 
-struct FUN_00c47b50Class {
+struct BSCompoundFrustum_View9 { // src: XBOX_RETAIL_PDB 0x82856e68 (old: FUN_00c47b50Class)
 
     int unk00;
 
-    FUN_00c47b50Array first;
+    BSSimpleArray_View476 first;
 
-    FUN_00c47b50SmallArray second;
+    BSSimpleArray_View477 second;
 
     int index;
 
@@ -9447,9 +9484,9 @@ struct FUN_00c47b50Class {
 
     int unk8c; int unk90;
 
-    FUN_00c47b50Vec3 position;
+    NiPlane_View3 position;
 
-    void UpdateRecords(FUN_00c47b50Arg*, int);
+    void UpdateRecords(BSOcclusionPlane_View3*, int);
 
 };
 
@@ -9459,29 +9496,29 @@ extern "C" double __cdecl FUN_00ec6cde(double);
 // pdb: BSCompoundFrustum::AddPortal | BSCompoundFrustum.obj | retail, object-file gap fill, high
 // pdb params: apPortal, abFinalRoom
 // pdb locals: kpoints, kplane
-void FUN_00c47b50Class::UpdateRecords(FUN_00c47b50Arg* apPortal, int abFinalRoom)
+void BSCompoundFrustum_View9::UpdateRecords(BSOcclusionPlane_View3* apPortal, int abFinalRoom)
 {
     long itemsCapacity5;
     int itemsCapacityAgain5;
     int recordsCapacity;
     long recordsCapacityAgain;
-    FUN_00c47b50Vec3 v1;
+    NiPlane_View3 v1;
     FUN_00c47b50Transform matrix8;
-    FUN_00c47b50Vec3 v;
-    FUN_00c47b50Vec3 aV2;
+    NiPlane_View3 v;
+    NiPlane_View3 aV2;
     float fStack_8;
     int iStack_5c7;
-    FUN_00c47b50Vec3* p5;
+    NiPlane_View3* p5;
 
     itemsCapacity5 = second.m_iCapacity;
     if (count + 2 >= itemsCapacity5) {
         itemsCapacityAgain5 = second.m_iCapacity;
-        second.FUN_00c4a1e0(itemsCapacityAgain5 + 10, true);
+        second.BSSimpleArray_SetSize_15(itemsCapacityAgain5 + 10, true);
     }
     recordsCapacity = first.m_iCapacity;
     if (1 + index >= recordsCapacity) {
         recordsCapacityAgain = first.m_iCapacity;
-        first.FUN_00c4a070(recordsCapacityAgain + 4, true);
+        first.BSSimpleArray_SetSize_14(recordsCapacityAgain + 4, true);
     }
     iStack_5c7 = 4;
     p5 = &v1;
@@ -9537,7 +9574,7 @@ struct S_00c4dd60_Words {
     bool __thiscall Contains(unsigned short* key);
 };
 
-struct S_00c4dd60_Owner {
+struct BSPolygon2D_View4 { // src: XBOX_RETAIL_PDB 0x8285aec0 (old: S_00c4dd60_Owner)
     S_00c4dd60_Table* m_pTable;
     S_00c4dd60_Words* m_pWords;
 
@@ -9550,7 +9587,7 @@ struct S_00c4dd60_Owner {
 // pdb: BSPolygon2D::IsAnEar | BSPolygon.obj | debug, object-file run extension, low
 // pdb params: aiIndex, aiPrev, aiNext
 // pdb locals: i, iindex, pt
-bool S_00c4dd60_Owner::IsKeyValid(int key, int aiExcludeA, int aiExcludeB)
+bool BSPolygon2D_View4::IsKeyValid(int key, int aiExcludeA, int aiExcludeB)
 {
     int w;
     S_00c4dd60_Vec2 pos2;
@@ -9587,7 +9624,7 @@ bool S_00c4dd60_Owner::IsKeyValid(int key, int aiExcludeA, int aiExcludeB)
     return true;
 }
 
-struct FUN_00c5ee90_cls : NiExtraData {
+struct BSTextureData_View9 : NiExtraData { // src: XBOX_DEBUG_PDB 0x830eab08 (old: FUN_00c5ee90_cls)
     FUN_00c5f500_class unk0C;
     void BSTextureData_CopyMembers(NiBinaryExtraData* pDest, CloningProcess* kCloning);
 };
@@ -9595,17 +9632,17 @@ struct FUN_00c5ee90_cls : NiExtraData {
 // src: XBOX_PDB 0x00c5ee90
 // pdb: BSTextureData::CopyMembers | BSTextureData.obj | debug, upstream name already matches, high
 // pdb params: pDest, kCloning
-void FUN_00c5ee90_cls::BSTextureData_CopyMembers(NiBinaryExtraData* pDest, CloningProcess* kCloning) {
-    FUN_00c5ee90_cls* other;
+void BSTextureData_View9::BSTextureData_CopyMembers(NiBinaryExtraData* pDest, CloningProcess* kCloning) {
+    BSTextureData_View9* other;
     NiExtraData::CopyMembers_00a7b330(pDest, kCloning);
-    unk0C.BSSimpleArray_NiAVObject_1024_CopyTo_1024(&((FUN_00c5ee90_cls*)pDest)->unk0C);
+    unk0C.BSSimpleArray_NiAVObject_1024_CopyTo_1024(&((BSTextureData_View9*)pDest)->unk0C);
 }
 
-struct FUN_00a63430_Obj {
-    unsigned int FUN_00a63430();
+struct NiStream_View15 { // src: XBOX_RETAIL_PDB 0x82bef6a0 (old: FUN_00a63430_Obj)
+    unsigned int NiStream_GetObjectFromLinkID();
 };
 
-struct FUN_00c5efb0_Class : NiExtraData {
+struct BSTextureData_View10 : NiExtraData { // src: XBOX_RETAIL_PDB 0x82869c68 (old: FUN_00c5efb0_Class)
     int unk0C;
     unsigned int* unk10;
     unsigned int unk14;
@@ -9618,14 +9655,14 @@ struct FUN_00c5efb0_Class : NiExtraData {
 // pdb: BSTextureData::LinkObject | BSTextureData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: i
-void FUN_00c5efb0_Class::BSTextureData_LinkObject(NiStream& kStream)
+void BSTextureData_View10::BSTextureData_LinkObject(NiStream& kStream)
 {
     unsigned int i;
     unsigned int count;
     NiExtraData::LinkObject(kStream);
     for (count = 0; count < (i = unk14); count++) {
         unsigned int* slot = unk10 + count;
-        *slot = ((FUN_00a63430_Obj*)&kStream)->FUN_00a63430();
+        *slot = ((NiStream_View15*)&kStream)->NiStream_GetObjectFromLinkID();
     }
 }
 
@@ -9637,7 +9674,7 @@ void FUN_00c5efb0_Class::BSTextureData_LinkObject(NiStream& kStream)
 
 struct SinkSave { unsigned int data[15]; };
 
-struct FUN_00c43d00_Host {
+struct INISettingCollection_View2 { // src: XBOX_RETAIL_PDB 0x82855a18 (old: FUN_00c43d00_Host)
     unsigned int SettingCollectionList_Setting_GetViewerStrings(NiTPrimitiveArray<unsigned int>& apStringsA);
     unsigned int INISettingCollection_GetViewerStrings(NiTPrimitiveArray<unsigned int>& apStringsA);
 };
@@ -9647,13 +9684,13 @@ struct FUN_00c43d00_Host {
 // pdb: INISettingCollection::GetViewerStrings | XINISetting.obj | retail, string-set bridge, high
 // pdb params: apStringsA
 // pdb locals: I
-unsigned int FUN_00c43d00_Host::INISettingCollection_GetViewerStrings(NiTPrimitiveArray<unsigned int>& apStringsA)
+unsigned int INISettingCollection_View2::INISettingCollection_GetViewerStrings(NiTPrimitiveArray<unsigned int>& apStringsA)
 {
     SinkSave save;
     unsigned int key = (unsigned int)NiViewerStrings_NiGetViewerString_Title("INISettings");
     ((NiTPrimitiveArray<unsigned int>*)&apStringsA)->AddFirstEmpty(key);
     unsigned int count = SettingCollectionList_Setting_GetViewerStrings(apStringsA);
-    unsigned int msg = (unsigned int)NiGetViewerString_00a7d510("Total INISettings", count);
+    unsigned int msg = (unsigned int)NiGetViewerString_8("Total INISettings", count);
     ((NiTPrimitiveArray<unsigned int>*)&apStringsA)->AddFirstEmpty(msg);
     return count;
 }
@@ -9766,7 +9803,7 @@ bool IniFile::INISettingCollection_WriteSetting(SetView* arSetting) {
     return result;
 }
 
-char* __cdecl NiGetViewerString_00a7d410(const char* pcPrefix, unsigned char ucValue);
+char* __cdecl NiGetViewerString_4(const char* pcPrefix, unsigned char ucValue);
 char* __cdecl NiGetViewerString(const char* pcPrefix, bool bValue);
 extern const char str_010c1c40[];
 extern const char str_010c1c3c[];
@@ -9802,7 +9839,7 @@ struct S_00c454c0_Byte8 {
     unsigned char unk06;
     unsigned char v;
 };
-struct S_00c454c0 {
+struct BSRangeNode_View6 { // src: XBOX_RETAIL_PDB 0x828584a0 (old: S_00c454c0)
     int unk00;
     int unk04;
     int unk08;
@@ -9858,21 +9895,21 @@ struct S_00c454c0 {
 // src: XBOX_PDB 0x00c454c0
 // pdb: BSRangeNode::GetViewerStrings | BSRangeNode.obj | retail, upstream name already matches, high
 // pdb params: apStrings
-void S_00c454c0::BSRangeNode_GetViewerStrings(NiTPrimitiveArray<char*>* apStrings) {
+void BSRangeNode_View6::BSRangeNode_GetViewerStrings(NiTPrimitiveArray<char*>* apStrings) {
     S_00c454c0_Pad pad;
     S_00c454c0_Low CNVal;
     NiNode_GetViewerStrings(apStrings);
     S_00c454c0_Byte8 aT1;
     aT1.v = unkae;
-    char* a = NiGetViewerString_00a7d410(str_010c1c40, aT1.v);
+    char* a = NiGetViewerString_4(str_010c1c40, aT1.v);
     apStrings->AddFirstEmpty(a);
     S_00c454c0_Byte8 t2;
     t2.v = unkaf;
-    char* b9 = NiGetViewerString_00a7d410(str_010c1c3c, t2.v);
+    char* b9 = NiGetViewerString_4(str_010c1c3c, t2.v);
     apStrings->AddFirstEmpty(b9);
     S_00c454c0_Byte8 t3;
     t3.v = unkad;
-    char* aC = NiGetViewerString_00a7d410(str_010c1c34, t3.v);
+    char* aC = NiGetViewerString_4(str_010c1c34, t3.v);
     apStrings->AddFirstEmpty(aC);
     S_00c454c0_Bool8 t4;
     t4.v = unkac != 0;
@@ -10026,7 +10063,7 @@ extern char str_010c1e34[];
 extern char str_010c1e28[];
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char const* name);
-unsigned int __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
+unsigned int __cdecl NiGetViewerString_11(const char* pcPrefix, const char* pcValue);
 
 struct E70Owner : UpdateOwner
 {
@@ -10043,11 +10080,11 @@ void E70Owner::BSMultiBoundNode_GetViewerStrings(NiTPrimitiveArray<char*>* apStr
 {
     NiNode_GetViewerStrings(apStrings);
 
-    void* _global = g_01202e74;
+    void* _global = BSMultiBoundNode_ms_RTTI;
     char* name5 = NiViewerStrings_NiGetViewerString_Title((const char*)_global);
     ((NiTPrimitiveArray<unsigned int>*)apStrings)->AddFirstEmpty(*(unsigned int*)&name5);
 
-    unsigned int value = NiGetViewerString_00a7d5e0(str_010c1e28,
+    unsigned int value = NiGetViewerString_11(str_010c1e28,
         replacement == 0 ? str_01090d1c : (replacement == 1 ? str_010c1e3c : str_010c1e34));
     ((NiTPrimitiveArray<unsigned int>*)apStrings)->AddFirstEmpty(value);
     {
@@ -10080,12 +10117,12 @@ struct Provider47250 {
     virtual void va0(); virtual void va4(NiBound*);
 };
 struct Ref47250 { unsigned int m_00,m_04,m_08; Provider47250* m_0c; };
-struct Node47250 {
+struct BSMultiBoundNode_View4 { // src: XBOX_RETAIL_PDB 0x82201990 (old: Node47250)
     unsigned int m_00[8]; NiBound* m_20;
     unsigned int m_24[3]; unsigned int m_30;
-    unsigned int m_34[27]; Node47250** m_a0;
+    unsigned int m_34[27]; BSMultiBoundNode_View4** m_a0;
     unsigned short m_a4,m_a6,m_a8,m_aa; Ref47250* m_ac;
-    void FUN_005467e0();
+    void NiAVObject_CreateBoundIfNone();
     void BSMultiBoundNode_UpdateWorldBound();
 };
 struct Pad47250 { unsigned int m_00,m_04,m_08; };
@@ -10094,22 +10131,22 @@ struct Pad47250 { unsigned int m_00,m_04,m_08; };
 // src: XBOX_PDB 0x00c47250
 // pdb: BSMultiBoundNode::UpdateWorldBound | BSMultiBoundNode.obj | retail, upstream name already matches, high
 // pdb locals: bstandardnodecompute, pshape, pkChild, isize, i
-void Node47250::BSMultiBoundNode_UpdateWorldBound() {
+void BSMultiBoundNode_View4::BSMultiBoundNode_UpdateWorldBound() {
     const NiBound* local14;
     float local35;
-    Node47250** local37;
+    BSMultiBoundNode_View4** local37;
     NiBound* local40;
     float local49;
     const NiBound* local69;
     Pad47250 local78;
     float local100;
-    Node47250** local104;
+    BSMultiBoundNode_View4** local104;
     NiBound* local108;
     Pad47250 local150;
     Provider47250* local154;
     Ref47250* local158;
     Ref47250* local163;
-    Node47250* local167;
+    BSMultiBoundNode_View4* local167;
     unsigned int local172;
     unsigned int local176;
     Provider47250* local260;
@@ -10119,7 +10156,7 @@ void Node47250::BSMultiBoundNode_UpdateWorldBound() {
         local158 = m_ac;
         local154 = local158->m_0c;
         local260 = local154;
-        if (local260) { FUN_005467e0(); local260->va4(m_20); local264 = false; }
+        if (local260) { NiAVObject_CreateBoundIfNone(); local260->va4(m_20); local264 = false; }
     }
     if (local264) {
         if (m_20 && (bool)(m_30 & 0x80000 ? 1 : 0)) {
@@ -10130,7 +10167,7 @@ void Node47250::BSMultiBoundNode_UpdateWorldBound() {
             local104 = &m_a0[local176]; local167 = *local104;
             if (local167) {
                 if (local167->m_20 && (local100 = local167->m_20->m_fRadius) != 0.0 ? 1 : 0) {
-                    FUN_005467e0();
+                    NiAVObject_CreateBoundIfNone();
                     local69 = local167->m_20 ? local167->m_20 : &DAT_011f4288;
                     local40 = m_20;
                     local49 = local69->m_fRadius;
@@ -10175,17 +10212,17 @@ struct QueryParam {
 };
 
 struct DecisionTreeExt : DecisionTree {
-    bool ProcessEntries_00c493a0(QueryParam* query);
+    bool BSCompoundFrustum_ProcessMultiBound(QueryParam* query);
 };
 
 // Checks the target against bounds unless skipBounds is set, then walks the nodes using vfn_9c/vfn_a0 on volumes and returns whether the end node's type is 2.
 // @fnv 0x00c493a0
-// src: GUESS 0x00c493a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830c89d0
 // pdb: BSCompoundFrustum::ProcessPlane | BSCompoundFrustum.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSCompoundFrustum::ProcessMultiBound
 // pdb params: apPlane
 // pdb locals: pplanes, bvis, iop, bpass
-bool DecisionTreeExt::ProcessEntries_00c493a0(QueryParam* query) {
+bool DecisionTreeExt::BSCompoundFrustum_ProcessMultiBound(QueryParam* query) {
     VolumeRecord* vol = 0;
     bool result5 = true;
     int iNodeIndex;
@@ -10229,17 +10266,17 @@ struct RecordArray {
     GraphRecord* data;
     int unk08;
     int capacity;
-    void FUN_00c4a1e0(int, bool);
+    void BSSimpleArray_SetSize_15(int, bool);
 };
 struct GraphHeap {
     void* Allocate(unsigned int, unsigned int);
     void Deallocate(void*);
 };
-struct GraphMemory { GraphHeap* FUN_00aa42e0(); };
+struct GraphMemory { GraphHeap* MemoryManager_GetThreadScrapHeap(); };
 extern GraphMemory _g_memoryManager;
 extern unsigned int DAT_010a2720;
 extern char DAT_010c1e44[];
-void __cdecl Warning_005b5e40(const char*);
+void __cdecl crt_Warning(const char*);
 void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 struct ControlGraph {
     bool ready;
@@ -10286,13 +10323,13 @@ void ControlGraph::BSCompoundFrustum_PrethreadOpList() {
         capacity = records.capacity;
         if (count + 3 >= capacity) {
             grow8 = records.capacity;
-            records.FUN_00c4a1e0(grow8 + 10, true);
+            records.BSSimpleArray_SetSize_15(grow8 + 10, true);
         }
         records.data[count].kind = 1;
         records.data[count + 1].kind = 2;
         records.data[count + 2].kind = 3;
         stackCapacity7 = count / 2;
-        heapA = _g_memoryManager.FUN_00aa42e0();
+        heapA = _g_memoryManager.MemoryManager_GetThreadScrapHeap();
         local26 = (int*)heapA->Allocate(stackCapacity7 * sizeof(int), DAT_010a2720);
         local26[0] = 0;
         depth5 = 0;
@@ -10381,7 +10418,7 @@ void ControlGraph::BSCompoundFrustum_PrethreadOpList() {
             }
         }
         if (!found3) {
-            Warning_005b5e40(DAT_010c1e44);
+            crt_Warning(DAT_010c1e44);
             first = endIndex9;
             ready = true;
             return;
@@ -10429,7 +10466,7 @@ struct S00c49fe0_Vt
     virtual void* v1(unsigned int n);
 };
 
-struct FUN_00c49fe0_Cls
+struct BSSimpleArray_View192 // src: XBOX_RETAIL_PDB 0x821fd5d0 (old: FUN_00c49fe0_Cls)
 {
     void* vtbl;
     void* data;
@@ -10437,14 +10474,15 @@ struct FUN_00c49fe0_Cls
     int unk0C;
 
     void BSSimpleArray_NiFrustumPlanes_1024_ConstructItems(void* data, int flag);
-    FUN_00c49fe0_Cls();
+    BSSimpleArray_View192();
 };
 
 // Sets vtbl to DAT_010c1e88 and zeroes data, unk08 and unk0C; the size is a constant 0, so the allocation path is never reached.
 // @fnv 0x00c49fe0
+// src: XBOX_RETAIL_PDB 0x821fd5d0
 // pdb: BSSimpleArray<NiFrustumPlanes,1024>::operator[] | BSCompoundFrustum.obj | debug, object-file run extension, low
 // pdb params: aiIndex
-FUN_00c49fe0_Cls::FUN_00c49fe0_Cls()
+BSSimpleArray_View192::BSSimpleArray_View192()
 {
     int u1;
     int u2;
@@ -10486,8 +10524,8 @@ struct c4a790_Side {
     int value;
 };
 
-struct c4a790_Owner {
-    bool BSCompoundFrustum_TestNotContained(CallerObj_b3918* apBound, c4a790_Obj* object);
+struct BSCompoundFrustum_View17 { // src: XBOX_DEBUG_PDB 0x830caa88 (old: c4a790_Owner)
+    bool BSCompoundFrustum_TestNotContained(NiBound_View* apBound, c4a790_Obj* object);
 };
 
 // Clears mask bit i while target->ClassifySphereAgainstPlane(plane i) returns 1; returns true if a masked plane returned another value, else false.
@@ -10496,7 +10534,7 @@ struct c4a790_Owner {
 // pdb: BSCompoundFrustum::TestNotContained | BSCompoundFrustum.obj | debug, upstream name already matches, high
 // pdb params: apBound, apPlanes
 // pdb locals: i, iSide
-bool c4a790_Owner::BSCompoundFrustum_TestNotContained(CallerObj_b3918* apBound, c4a790_Obj* apPlanes)
+bool BSCompoundFrustum_View17::BSCompoundFrustum_TestNotContained(NiBound_View* apBound, c4a790_Obj* apPlanes)
 {
     int i;
     c4a790_Side result;
@@ -10524,9 +10562,9 @@ extern int DAT_010c1e88;
 
 // Sets the vtable pointer to DAT_010c1e88 and calls ReleaseBuffer(1) on the object.
 // @fnv 0x00c4a840
-// src: GUESS 0x00c4a840 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830cac30
 // pdb: BSSimpleArray<NiFrustumPlanes,1024>::~BSSimpleArray<NiFrustumPlanes,1024> | BSCompoundFrustum.obj | debug, object-file gap fill, medium
-void FUN_00c4a960_Class::UpdateFields_00c4a840() {
+void BSSimpleArray_View194::BSSimpleArray_Destructor_51() {
     int x;
     *(int**)this = &DAT_010c1e88;
     ((FUN_00c4a9c0_class*)this)->ReleaseBuffer(1);
@@ -10595,11 +10633,11 @@ public:
     virtual void* v2();
 };
 
-extern char g_sentinel_0120436c;
+extern char BSMasterParticleSystem_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83090edc (old: g_sentinel_0120436c)
 
 bool BSParticleSystemManager_CheckEmitterRecurse(FUN_00c511f0_cls* apObject, FUN_00c511f0_cls* apMasterSystem);
 
-// If obj is non-null and obj->v2() equals &g_sentinel_0120436c, returns FUN_00c50f90(obj, obj); otherwise returns false.
+// If obj is non-null and obj->v2() equals &BSMasterParticleSystem_ms_RTTI_View, returns FUN_00c50f90(obj, obj); otherwise returns false.
 // @fnv 0x00c511f0
 // src: XBOX_PDB 0x00c511f0
 // pdb: BSParticleSystemManager::IsValidMasterParticleSystem | BSParticleSystemManager.obj | retail, upstream name already matches, high
@@ -10614,7 +10652,7 @@ bool __cdecl BSParticleSystemManager_IsValidMasterParticleSystem(FUN_00c511f0_cl
         if (apObject == 0) {
             gate = false;
         } else {
-            gate = apObject->v2() == (void*)&g_sentinel_0120436c;
+            gate = apObject->v2() == (void*)&BSMasterParticleSystem_ms_RTTI_View;
         }
         if (gate) {
             tmp = apObject;
@@ -10635,13 +10673,13 @@ bool __cdecl BSParticleSystemManager_IsValidMasterParticleSystem(FUN_00c511f0_cl
 // read because only a "computed" right operand makes MSVC9 /Od emit
 // `mov edx,[p] / fld [edx] / fdivr [ebp+8]` instead of the mirrored
 // `fld [ebp+8] / mov edx,[p] / fdiv [edx]`.
-extern "C" char DAT_01203144[];
-extern "C" char DAT_01203150[];
+extern "C" char BSSceneGraph_fNearDistance[]; // src: XBOX_RETAIL_PDB 0x83034528 (old: DAT_01203144)
+extern "C" char BSSceneGraph_fDefaultFOV[]; // src: XBOX_RETAIL_PDB 0x83034534 (old: DAT_01203150)
 extern "C" float DAT_01202800;
 extern "C" double DAT_01023128;
 extern "C" double DAT_01011588;
 struct C52020Dev;
-extern "C" C52020Dev* DAT_011f4748;
+extern "C" C52020Dev* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 
 double tan(double);
 
@@ -10802,12 +10840,12 @@ struct C52020Obj {
     float m_108;
     float m_10c;
     float m_110;
-    void FUN_00a6faf0(NiFrustum* apFrustum);
+    void NiCamera_SetViewFrustum(NiFrustum* apFrustum);
     void Update(const NiUpdateData& kData);
     void SceneGraph_SetCameraFOV(float m_fFirstFloat, unsigned char ucFlag, C52020Obj* pObj, unsigned char ucArg4);
 };
 
-// Builds a NiFrustum from m_fFirstFloat and a width/height ratio (from DAT_011f4748 when set), applies it to the target (pObj or m_ac) and calls Update.
+// Builds a NiFrustum from m_fFirstFloat and a width/height ratio (from NiRenderer_ms_pkRenderer when set), applies it to the target (pObj or m_ac) and calls Update.
 // @fnv 0x00c52020
 // src: COMMUNITY 0x00c52020
 // pdb: BSSceneGraph::SetCameraFOV | BSSceneGraph.obj | retail, call graph, high
@@ -10844,7 +10882,7 @@ void C52020Obj::SceneGraph_SetCameraFOV(float afFov, unsigned char ucFlag, C5202
         {
             if (ucArg4)
             {
-                aPtr = DAT_01203150 ? (float*)&DAT_01203150[4]
+                aPtr = BSSceneGraph_fDefaultFOV ? (float*)&BSSceneGraph_fDefaultFOV[4]
                                     : (DAT_01202800 = 0.0f, (float*)&DAT_01202800);
                 aKey = afFov / (((C52020Setting*)((char*)aPtr - 4))->m_fReserved,
                                ((C52020Setting*)((char*)aPtr - 4))->m_fValue);
@@ -10859,7 +10897,7 @@ void C52020Obj::SceneGraph_SetCameraFOV(float afFov, unsigned char ucFlag, C5202
     NiFrustum aTile;
     aTile.Init(false);
     aTile.farPlane = vfn_100();
-    aTmp = DAT_01203144 ? (float*)&DAT_01203144[4]
+    aTmp = BSSceneGraph_fNearDistance ? (float*)&BSSceneGraph_fNearDistance[4]
                         : (DAT_01202800 = 0.0f, (float*)&DAT_01202800);
     // the near-plane store inside the divisor is the original's assignment-expression
     // form: it is what produces `fld [near]/fdivr` (a plain two-statement version
@@ -10867,7 +10905,7 @@ void C52020Obj::SceneGraph_SetCameraFOV(float afFov, unsigned char ucFlag, C5202
     aPath = aTile.farPlane / (aTile.nearPlane = *aTmp);
     aTarget->m_fc = aPath;
 
-    aValue = DAT_011f4748;
+    aValue = NiRenderer_ms_pkRenderer;
     if (aValue)
     {
         aStart = (float)aValue->FUN_004dee70() * (aTarget->m_108 - aTarget->m_10c);
@@ -10901,7 +10939,7 @@ void C52020Obj::SceneGraph_SetCameraFOV(float afFov, unsigned char ucFlag, C5202
     aTile.bottom = -(float)tan(aHdr) * aState * aSize;
     aTile.top = (float)tan(aHdr) * aState * aSize;
 
-    aTarget->FUN_00a6faf0(&aTile);
+    aTarget->NiCamera_SetViewFrustum(&aTile);
 
     // The original initializes the stream record in place without a constructor call.
     union {
@@ -10918,7 +10956,7 @@ void C52020Obj::SceneGraph_SetCameraFOV(float afFov, unsigned char ucFlag, C5202
 
     if (ucArg4)
     {
-        aPData = DAT_01203150 ? (float*)&DAT_01203150[4]
+        aPData = BSSceneGraph_fDefaultFOV ? (float*)&BSSceneGraph_fDefaultFOV[4]
                               : (DAT_01202800 = 0.0f, (float*)&DAT_01202800);
         aHandle = afFov / (((C52020Setting*)((char*)aPData - 4))->m_fReserved,
                           ((C52020Setting*)((char*)aPData - 4))->m_fValue);
@@ -10926,13 +10964,13 @@ void C52020Obj::SceneGraph_SetCameraFOV(float afFov, unsigned char ucFlag, C5202
     }
 }
 
-extern "C" void* g_012031e8;
+extern "C" void* BSBound_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdf4 (old: g_012031e8)
 extern unsigned int DAT_010c1040;
 extern unsigned int DAT_010c2bf8;
 
 struct W5Sub {
     int pad;
-    unsigned int __thiscall GetViewerString_00a59af0(void* pPrefix);
+    unsigned int __thiscall NiPoint3_GetViewerString(void* pPrefix);
 };
 
 struct W5Big {
@@ -10956,28 +10994,28 @@ struct W5Self {
     int f10;
     int f14;
     W5Sub sub18;
-    void __thiscall FUN_00a7b580(NiTPrimitiveArray<unsigned int>* a1);
+    void __thiscall NiExtraData_GetViewerStrings(NiTPrimitiveArray<unsigned int>* a1);
     void __thiscall BSBound_GetViewerStrings(NiTPrimitiveArray<unsigned int>* apStrings);
 };
 
-// Calls FUN_00a7b580(a1), then a1->FUN_0096a610 with FUN_00a7d330(g_012031e8), then with the results of FUN_00a59af0 on subC and sub18.
+// Calls NiExtraData_GetViewerStrings(a1), then a1->FUN_0096a610 with FUN_00a7d330(BSBound_ms_RTTI), then with the results of FUN_00a59af0 on subC and sub18.
 // @fnv 0x00c550f0
 // src: XBOX_PDB 0x00c550f0
 // pdb: BSBound::GetViewerStrings | BSBound.obj | retail, string-set bridge, high
 // pdb params: apStrings
 void W5Self::BSBound_GetViewerStrings(NiTPrimitiveArray<unsigned int>* apStrings) {
-    FUN_00a7b580(apStrings);
+    NiExtraData_GetViewerStrings(apStrings);
     unsigned int r1;
     unsigned int p;
     unsigned int r2;
     {
         W5Big big;
-        big.p = g_012031e8;
+        big.p = BSBound_ms_RTTI;
         p = (unsigned int)NiViewerStrings_NiGetViewerString_Title(big.p);
         apStrings->AddFirstEmpty(p);
-        r1 = subC.GetViewerString_00a59af0(&DAT_010c1040);
+        r1 = subC.NiPoint3_GetViewerString(&DAT_010c1040);
         apStrings->AddFirstEmpty(r1);
-        r2 = sub18.GetViewerString_00a59af0(&DAT_010c2bf8);
+        r2 = sub18.NiPoint3_GetViewerString(&DAT_010c2bf8);
         apStrings->AddFirstEmpty(r2);
     }
 }
@@ -10988,18 +11026,18 @@ struct S_00c5b140_Node {
     void* unk08;
 };
 
-struct S_00c5b140_Allocator {
+struct NiTPointerAllocator_View16 { // src: XBOX_RETAIL_PDB 0x8221c658 (old: S_00c5b140_Allocator)
     S_00c5b140_Node* __thiscall NiGeometry_AddProperty();
 };
 
 struct S_00c5b140_List {
     int unk00;
     int unk04;
-    S_00c5b140_Allocator unk08;
+    NiTPointerAllocator_View16 unk08;
     void __thiscall NiTListBase_NiTPointerAllocator_unsigned_int_BSFaceGenKeyframe_AddNodeTail(S_00c5b140_Node* node);
 };
 
-struct S_00c5b140 {
+struct BSPortalGraph_View15 { // src: XBOX_RETAIL_PDB 0x82862198 (old: S_00c5b140)
     int unk00;
     int unk04;
     int unk08;
@@ -11014,7 +11052,7 @@ struct S_00c5b140 {
 // src: COMMUNITY 0x00c5b140
 // pdb: BSPortalGraph::AddPortal | BSPortalGraph.obj | retail, upstream name already matches, high
 // pdb params: apPortal
-void S_00c5b140::BSPortalGraph_AddPortal(void* apPortal)
+void BSPortalGraph_View15::BSPortalGraph_AddPortal(void* apPortal)
 {
     if (apPortal != 0) {
         // The original frame reserves seven dead slots between the two live
@@ -11027,7 +11065,7 @@ void S_00c5b140::BSPortalGraph_AddPortal(void* apPortal)
     }
 }
 
-extern void* DAT_01203328;
+extern void* BSPortalGraph_kAlwaysQueueCrit; // src: XBOX_RETAIL_PDB 0x8308fe64 (old: DAT_01203328)
 
 typedef NiTListItem<NiPointer<NiProperty> > SpawnNode;
 typedef NiTPointerList<NiPointer<NiProperty> > SpawnList;
@@ -11070,7 +11108,7 @@ struct LoopPadB { unsigned int a; unsigned int b; unsigned int c; unsigned int d
 // pdb locals: kiter, kaiter, pobj, paobj, kditer, kaditer, pdobj
 void SpawnedObject::BSPortalGraph_ProcessQueue()
 {
-    EnterCriticalSection((LPCRITICAL_SECTION)&DAT_01203328);
+    EnterCriticalSection((LPCRITICAL_SECTION)&BSPortalGraph_kAlwaysQueueCrit);
     void* value;
     SpawnNode* node;
     {
@@ -11103,11 +11141,11 @@ void SpawnedObject::BSPortalGraph_ProcessQueue()
         }
     }
     m_5c.RemoveAll();
-    LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_01203328);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&BSPortalGraph_kAlwaysQueueCrit);
 }
 
-unsigned int __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, int pvValue);
-unsigned int __cdecl NiGetViewerString_00a7d490(const char* pcPrefix, unsigned int usValue);
+unsigned int __cdecl NiGetViewerString_10(const char* pcPrefix, int pvValue);
+unsigned int __cdecl NiGetViewerString_6(const char* pcPrefix, unsigned int usValue);
 
 struct S00c5cd80_Scratch {
     int f00;
@@ -11124,7 +11162,7 @@ struct S00c5cd80_Scratch {
     int f2C;
 };
 
-struct S00c5cd80_Owner {
+struct BSPSysMultiTargetEmitterCtlr_View6 { // src: XBOX_RETAIL_PDB 0x828636f0 (old: S00c5cd80_Owner)
     int unk00;
     int unk04;
     int unk08;
@@ -11150,24 +11188,24 @@ struct S00c5cd80_Owner {
     int unk58;
     int m_5c;
     unsigned short m_60;
-    void FUN_00c1ce70(NiTPrimitiveArray<unsigned int>* a);
+    void NiPSysEmitterCtlr_GetViewerStrings(NiTPrimitiveArray<unsigned int>* a);
     void BSPSysMultiTargetEmitterCtlr_GetViewerStrings(NiTPrimitiveArray<unsigned int>* pkStrings);
 };
 
-// Calls FUN_00c1ce70, then appends to arg a global-derived entry, one for "Master Particle System" with m_5c, and one for "Max Full Emitters" with m_60.
+// Calls NiPSysEmitterCtlr_GetViewerStrings, then appends to arg a global-derived entry, one for "Master Particle System" with m_5c, and one for "Max Full Emitters" with m_60.
 // @fnv 0x00c5cd80
 // src: XBOX_PDB 0x00c5cd80
 // pdb: BSPSysMultiTargetEmitterCtlr::GetViewerStrings | BSPSysMultiTargetEmitterCtlr.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void S00c5cd80_Owner::BSPSysMultiTargetEmitterCtlr_GetViewerStrings(NiTPrimitiveArray<unsigned int>* pkStrings) {
+void BSPSysMultiTargetEmitterCtlr_View6::BSPSysMultiTargetEmitterCtlr_GetViewerStrings(NiTPrimitiveArray<unsigned int>* pkStrings) {
     S00c5cd80_Scratch j;
-    FUN_00c1ce70(pkStrings);
-    int global = g_01203340;
+    NiPSysEmitterCtlr_GetViewerStrings(pkStrings);
+    int global = BSPSysMultiTargetEmitterCtlr_ms_RTTI;
     unsigned int full = (unsigned int)NiViewerStrings_NiGetViewerString_Title((void*)global);
     pkStrings->AddFirstEmpty(full);
-    unsigned int named = NiGetViewerString_00a7d5a0("Master Particle System", m_5c);
+    unsigned int named = NiGetViewerString_10("Master Particle System", m_5c);
     pkStrings->AddFirstEmpty(named);
-    unsigned int slot = NiGetViewerString_00a7d490("Max Full Emitters", m_60);
+    unsigned int slot = NiGetViewerString_6("Max Full Emitters", m_60);
     pkStrings->AddFirstEmpty(slot);
 }
 
@@ -11193,7 +11231,7 @@ struct Limits_00c5e080 {
 // src: XBOX_PDB 0x00c5e080
 // pdb: BSMasterParticleSystem::ClearUnreferencedEmitters | BSMasterParticleSystem.obj | retail, upstream name already matches, high
 // pdb locals: uiemitterListSize, SaveFirstEmitterObjIter, pemitterObj
-void S_00c5e3d0::BSMasterParticleSystem_ClearUnreferencedEmitters()
+void BSMasterParticleSystem_View::BSMasterParticleSystem_ClearUnreferencedEmitters()
 {
     int p;
     unsigned int v;
@@ -11285,7 +11323,7 @@ struct C48Sub {
     C48Rec* m_08;
     int m_0c;
     int m_10;
-    void FUN_00c4a070(int, bool);
+    void BSSimpleArray_SetSize_14(int, bool);
 };
 
 struct C48Arr {
@@ -11293,7 +11331,7 @@ struct C48Arr {
     C48Entry* m_18;
     int m_1c;
     int m_20;
-    void FUN_00c4a1e0(int, bool);
+    void BSSimpleArray_SetSize_15(int, bool);
 };
 
 struct C48Obj {
@@ -11334,8 +11372,8 @@ void C48Owner::BSCompoundFrustum_BuildForPortal(C48Owner* apExistingFrustum, C48
     C48Rec* aDst4;
     C48Entry* sCur;
 
-    m_14.FUN_00c4a1e0(BN, true);
-    m_04.FUN_00c4a070(apExistingFrustum->m_24, true);
+    m_14.BSSimpleArray_SetSize_15(BN, true);
+    m_04.BSSimpleArray_SetSize_14(apExistingFrustum->m_24, true);
 
     for (PIn = 0; PIn < BN; PIn++) {
         ok = true;
@@ -11418,21 +11456,22 @@ float S_cls::BSPolygon2D_Area()
     return area8 * 0.5;
 }
 
-struct FUN_00c31720_base
+struct NiPSysModifier_View6 // src: XBOX_RETAIL_PDB 0x82881878 (confidence: medium) (old: FUN_00c31720_base)
 {
     void Init();
 };
 
 extern char g_unkVtable[];
 
-// Calls Init on the FUN_00c31720_base part, sets p to g_unkVtable, f to 1.0f and c to 4000.
+// Calls Init on the NiPSysModifier_View6 part, sets p to g_unkVtable, f to 1.0f and c to 4000.
 // @fnv 0x00c465a0
+// src: XBOX_DEBUG_PDB 0x830c3c90
 // pdb: NiPSysModifier::NiPSysModifier | NiPSysModifier.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to BSWindModifier::BSWindModifier
 // pdb params: kName, uiOrder
-FUN_00c465a0::FUN_00c465a0()
+BSWindModifier_View5::BSWindModifier_View5()
 {
-    reinterpret_cast<FUN_00c31720_base*>(this)->Init();
+    reinterpret_cast<NiPSysModifier_View6*>(this)->Init();
     p = g_unkVtable;
     *(float*)&f = 1.0f;
     c = 4000;
@@ -11440,8 +11479,8 @@ FUN_00c465a0::FUN_00c465a0()
 
 struct NiPoint3;
 struct NiPoint2;
-struct FUN_00c5cf30 : NiTriShape {
-    FUN_00c5cf30(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* pkNormal,
+struct BSScissorTriShape_View3 : NiTriShape { // src: EXE 0x010c2e7c (old: FUN_00c5cf30)
+    BSScissorTriShape_View3(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* pkNormal,
                       NiColorA* pkColor, NiPoint2* pkTexture, unsigned short usNumTextureSets,
                       NiGeometryDataFlags eNBTMethod, unsigned short usTriangles,
                       unsigned short* pusTriList, int aiLeft, int aiTop, int aiRight,
@@ -11449,8 +11488,9 @@ struct FUN_00c5cf30 : NiTriShape {
 };
 // Constructs the NiTriShape base, sets its vtable, and stores aiLeft, aiTop, aiRight and aiBottom at offsets 0xc4 through 0xd0.
 // @fnv 0x00c5cf30
+// src: XBOX_RETAIL_PDB 0x82864130
 // pdb: BSScissorTriShape::BSScissorTriShape | BSScissorTriShape.obj | retail, call graph, high
-FUN_00c5cf30::FUN_00c5cf30(unsigned short usVertices, NiPoint3* pkVertex,
+BSScissorTriShape_View3::BSScissorTriShape_View3(unsigned short usVertices, NiPoint3* pkVertex,
     NiPoint3* pkNormal, NiColorA* pkColor, NiPoint2* pkTexture,
     unsigned short usNumTextureSets, NiGeometryDataFlags eNBTMethod,
     unsigned short usTriangles, unsigned short* pusTriList, int aiLeft, int aiTop,
@@ -11526,7 +11566,7 @@ struct WorkerItemC44 {
 // src: COMMUNITY 0x00c44cd0
 // pdb: BSParallelTaskManager::StartThreads | BSParallelTaskManager.obj | debug, upstream name already matches, high
 // pdb locals: i
-void FUN_00c44cd0_class::BSParallelTaskManager_StartThreads() {
+void BSParallelTaskManager::BSParallelTaskManager_StartThreads() {
     for (unsigned int i = 0; i < 1; i++) {
         WorkerItemC44* item = (*(WorkerItemC44***)this)[i];
         SemaphoreC44* sem = &item->m_kCompletionSemaphore;
@@ -11543,7 +11583,7 @@ struct FUN_00c49f10_Entry {
     int unk08;
 };
 
-struct FUN_00c49f10_Obj {
+struct BSCompoundFrustum_View14 { // src: XBOX_DEBUG_PDB 0x830c9ae8 (old: FUN_00c49f10_Obj)
     int unk00;
     int unk04;
     int unk08;
@@ -11564,7 +11604,7 @@ struct FUN_00c49f10_Obj {
 // src: COMMUNITY 0x00c49f10
 // pdb: BSCompoundFrustum::VerifyGroups | BSCompoundFrustum.obj | debug, upstream name already matches, high
 // pdb locals: igroupstack, i
-void __thiscall FUN_00c49f10_Obj::BSCompoundFrustum_VerifyGroups() {
+void __thiscall BSCompoundFrustum_View14::BSCompoundFrustum_VerifyGroups() {
     int balance = 0;
 
     for (int index = 0; index < this->unk28; ++index) {
@@ -11669,7 +11709,7 @@ bool RegistryClose::RegSettingCollection_Close()
     return ok;
 }
 
-class C5F080Node : public NiExtraData {
+class BSTextureData_View6 : public NiExtraData { // src: XBOX_RETAIL_PDB 0x82869e18 (old: C5F080Node)
 
 public:
 
@@ -11693,7 +11733,7 @@ public:
 // pdb: BSTextureData::SaveBinary | BSTextureData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: i
-void C5F080Node::BSTextureData_SaveBinary(C5E7A0Stream& kStream)
+void BSTextureData_View6::BSTextureData_SaveBinary(C5E7A0Stream& kStream)
 
 {
 
@@ -11741,12 +11781,12 @@ void TaskThreadResume::BSTaskThread_StartThread()
     ResumeThread(threadHandle);
 }
 
-struct Base_00c452f0 {
+struct NiNode_View24 { // src: XBOX_RETAIL_PDB 0x82bf4648 (old: Base_00c452f0)
     void __thiscall NiNode_SaveBinary(NiStream& stream);
 };
 
 
-struct FUN_00c452f0_fields {
+struct BSRangeNode_View12 { // src: XBOX_RETAIL_PDB 0x828583c8 (old: FUN_00c452f0_fields)
     int m_00;
     int m_04;
     int m_08;
@@ -11803,18 +11843,18 @@ struct FUN_00c452f0_fields {
 // pdb: BSRangeNode::SaveBinary | BSRangeNode.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cval
-void FUN_00c452f0_fields::BSRangeNode_SaveBinary(int arStream)
+void BSRangeNode_View12::BSRangeNode_SaveBinary(int arStream)
 {
     unsigned char value;
 
-    ((Base_00c452f0*)this)->NiNode_SaveBinary(
+    ((NiNode_View24*)this)->NiNode_SaveBinary(
         *reinterpret_cast<NiStream*>(arStream));
 
     {
         unsigned char value_ae;
         value_ae = field_ae;
         value = value_ae;
-        Runtime_UpdateState_00a29550(
+        NiStreamSaveBinary(
             *reinterpret_cast<NiStream*>(arStream),
             &value);
 
@@ -11822,7 +11862,7 @@ void FUN_00c452f0_fields::BSRangeNode_SaveBinary(int arStream)
             unsigned char value_af;
             value_af = field_af;
             value = value_af;
-            Runtime_UpdateState_00a29550(
+            NiStreamSaveBinary(
                 *reinterpret_cast<NiStream*>(arStream),
                 &value);
 
@@ -11830,7 +11870,7 @@ void FUN_00c452f0_fields::BSRangeNode_SaveBinary(int arStream)
                 unsigned char value_ad;
                 value_ad = field_ad;
                 value = value_ad;
-                Runtime_UpdateState_00a29550(
+                NiStreamSaveBinary(
                     *reinterpret_cast<NiStream*>(arStream),
                     &value);
             }

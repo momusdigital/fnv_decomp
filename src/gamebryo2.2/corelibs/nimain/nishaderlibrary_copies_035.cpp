@@ -11,12 +11,12 @@ class RefCountedNamedObject : public NiRefObject
     const char* GetName();
 };
 
-struct Twin_0044ddc0 : public RefCountedNamedObject
+struct ItemChange_View77 : public RefCountedNamedObject // src: XBOX_DEBUG_PDB 0x824b0950 (old: Twin_0044ddc0)
 {
     const char* GetName();
 };
 // @fnv 0x0044ddc0
-const char* Twin_0044ddc0::GetName()
+const char* ItemChange_View77::GetName()
 {
     return m_pcName;
 }

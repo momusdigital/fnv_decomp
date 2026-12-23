@@ -44,7 +44,7 @@ struct SpawnedRefObject
         hkMemoryRouter::getInstance().m_heap->blockFree(p, n);
     }
     SpawnedRefObject(const hkVector4&, float);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct SpawnOwner
 {
@@ -96,14 +96,14 @@ struct SpawnOwner
     virtual void v45();
     virtual void v46();
     virtual void v47(SpawnSource*);
-    void bhkBoxShape_Init_00ca0190(SpawnSource*);
+    void bhkBoxShape_Init_2(SpawnSource*);
 };
 // @fnv 0x00ca0190
-// src: XBOX_PDB 0x00ca0190
+// src: XBOX_RETAIL_PDB 0x82976b20 (was XBOX_PDB)
 // pdb: bhkBoxShape::Init | bhkBoxShape.obj | retail, vtable slot, high
 // pdb params: arExt
 // pdb locals: ci
-void SpawnOwner::bhkBoxShape_Init_00ca0190(SpawnSource* arInfo)
+void SpawnOwner::bhkBoxShape_Init_2(SpawnSource* arInfo)
 {
     ThreadStateGuard kGuard;
     // Keep the SIMD temporary: VC9 /GS omits the original cookie for a shared hkVector4 temporary.
@@ -112,6 +112,6 @@ void SpawnOwner::bhkBoxShape_Init_00ca0190(SpawnSource* arInfo)
             _mm_setr_ps(arInfo->m_fVectorY, arInfo->m_fVectorZ, arInfo->m_fScalarPart, arInfo->m_fVectorX))),
         DAT_010c72bc);
     v35(pObject);
-    pObject->FUN_00c905b0();
+    pObject->hkReferencedObject_removeReference();
     v47(arInfo);
 }

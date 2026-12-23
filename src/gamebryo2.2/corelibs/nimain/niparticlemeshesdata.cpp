@@ -10,12 +10,12 @@
 #include "../../../../include/NiMemObject.h"
 #include "../../../../include/NiMatrix3.h"
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiParticleMeshesData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5f0c (old: DAT_011f5f0c/g_011f5f0c)
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiParticleMeshesData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5f0c (old: DAT_011f5f0c/g_011f5f0c)
 
 // @fnv 0x00a98b00
 // src: COMMUNITY 0x00a98b00
-GlobalObjectO2_00a7b610* __cdecl NiParticleMeshesData_GetRTTI()
+NiRTTI_View3* __cdecl NiParticleMeshesData_GetRTTI()
 {
     return &NiParticleMeshesData_ms_RTTI;
 }
@@ -47,8 +47,8 @@ void NiParticleMeshesData::SetActiveVertexCount(unsigned short usActive)
 
 // Registers the base NiLinesData streamables, then registers the streamables of the node at offset 0x70; returns false if the base call fails.
 // @fnv 0x00a98a80
-// src: XBOX_PDB 0x00a98a80
-bool NiParticleMeshesData::RegisterStreamables_00a98a80(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x82c35e40 (was XBOX_PDB)
+bool NiParticleMeshesData::NiParticleMeshesData_RegisterStreamables(NiStream& kStream)
 {
     if (!((NiLinesData*)this)->NiLinesData::RegisterStreamables(kStream))
         return 0;
@@ -85,10 +85,10 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 
 // Links the object to kStream, then swaps m_spRootNode to the stream's object, releasing the old one and retaining the new one.
 // @fnv 0x00a98d60
-// src: XBOX_PDB 0x00a98d60
+// src: XBOX_RETAIL_PDB 0x82c36358 (was XBOX_PDB)
 // pdb: NiParticleMeshesData::LinkObject | NiParticleMeshesData.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void NiParticleMeshesData::LinkObject_00a98d60(NiStream& kStream)
+void NiParticleMeshesData::NiParticleMeshesData_LinkObject(NiStream& kStream)
 {
     ((NiLinesData*)this)->NiLinesData::LinkObject(kStream);
     NiObject* pkNew = kStream.GetLoadedObject();
@@ -164,7 +164,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 // The shared base has no declaration for its particle-removal implementation.
 struct ParticleRemoval : NiParticlesData
 {
-    void FUN_00a964c0(unsigned short usParticle);
+    void NiParticlesData_RemoveParticle(unsigned short usParticle);
 };
 
 // @fnv 0x00a98bf0
@@ -184,7 +184,7 @@ void NiParticleMeshesData::RemoveParticleMesh(unsigned short usParticle)
         if (pkFinal)
             pkFinal->DecRefCount();
     }
-    ((ParticleRemoval*)this)->FUN_00a964c0(usParticle);
+    ((ParticleRemoval*)this)->NiParticlesData_RemoveParticle(usParticle);
 }
 
 extern "C" double __cdecl fabs(double);
@@ -232,7 +232,7 @@ NiParticleMeshesData* __cdecl NiParticleMeshesData_CreateObject()
     return pObject;
 }
 
-struct FUN_0096ad30_This
+struct NiTArray_View26 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: FUN_0096ad30_This)
 {
     int unk00;
     int unk04;
@@ -240,24 +240,24 @@ struct FUN_0096ad30_This
     unsigned short m_uiItemCount;
     unsigned short m_unk0C;
     unsigned short m_growth;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, void*);
 };
-void __stdcall FUN_00a97420(void*);
+void __stdcall NiParticlesData_GetViewerStrings(void*);
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
-// Calls FUN_00a97420 on p, fetches an item via FUN_00a7d330, grows the container if count reaches capacity, then stores the item at index count.
+// Calls NiParticlesData_GetViewerStrings on p, fetches an item via FUN_00a7d330, grows the container if count reaches capacity, then stores the item at index count.
 // @fnv 0x00a98de0
 // src: XBOX_PDB 0x00a98de0
 // pdb: NiParticleMeshesData::GetViewerStrings | NiParticleMeshesData.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
-void __stdcall NiParticleMeshesData_GetViewerStrings(FUN_0096ad30_This* pkStrings)
+void __stdcall NiParticleMeshesData_GetViewerStrings(NiTArray_View26* pkStrings)
 {
-    FUN_00a97420(pkStrings);
+    NiParticlesData_GetViewerStrings(pkStrings);
     void* item = NiViewerStrings_NiGetViewerString_Title(*(void**)&NiParticleMeshesData_ms_RTTI);
     unsigned int count = pkStrings->m_uiItemCount;
     unsigned int capacity = pkStrings->m_pRayCursor;
     if (count >= capacity)
-        pkStrings->FUN_0096ad30((unsigned int)pkStrings->m_growth + count);
+        pkStrings->NiTArray_SetSize_2((unsigned int)pkStrings->m_growth + count);
     pkStrings->FUN_0096ae90(count, &item);
 }
 

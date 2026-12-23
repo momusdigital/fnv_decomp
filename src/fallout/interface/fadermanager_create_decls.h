@@ -18,6 +18,6 @@ struct FaderSurfaceParameters
 
 bool is_bEyeFinity();
 
-extern NiTexture::TextureFormatPreferences DAT_011a9598;
+extern NiTexture::TextureFormatPreferences NiSourceTexture_ms_kDefaultPrefs; // src: XBOX_RETAIL_PDB 0x83043b68 (old: DAT_011a9598)
 
 #endif

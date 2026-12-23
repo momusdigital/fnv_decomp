@@ -11,8 +11,8 @@ public:
 
     ExtraActivateRefChildren();
 
-    void __thiscall FUN_00433830();
-    void* __thiscall FUN_00433800(unsigned int flags);
+    void __thiscall ExtraActivateRefChildren_Destructor();
+    void* __thiscall ExtraActivateRefChildren_ScalarDeletingDestructor(unsigned int flags);
 
     SL ChildList; // src: XBOX_RETAIL_PDB +0xc (old: m)
     float f;

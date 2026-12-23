@@ -85,7 +85,7 @@ struct S_Obj
 struct S_Stream
 {
     unsigned int __thiscall FUN_00a63460();
-    S_Obj* __thiscall FUN_00a63430();
+    S_Obj* __thiscall NiStream_GetObjectFromLinkID();
 };
 
 struct S_Arr
@@ -120,8 +120,8 @@ void __thiscall S_Class::BSNodeReferences_LinkObject(S_Stream* arStream)
             int pkParent[3];
             S_Obj* pkA;
             S_Obj* ref;
-            ref = arStream->FUN_00a63430();
-            pkA = arStream->FUN_00a63430();
+            ref = arStream->NiStream_GetObjectFromLinkID();
+            pkA = arStream->NiStream_GetObjectFromLinkID();
             if (ref && pkA)
             {
                 ref->vfn_dc(pkA, 0);

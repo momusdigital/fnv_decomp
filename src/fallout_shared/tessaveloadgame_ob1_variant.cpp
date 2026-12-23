@@ -42,19 +42,20 @@ struct HelperL
     }
     static void operator delete(void* pvMem);
 };
-extern int DAT_010c1604;
-struct FUN_00c3da50 : BaseListL
+extern int IOManager_vftable; // src: EXE 0x010c1604 (old: DAT_010c1604)
+struct IOManager_View9 : BaseListL // src: XBOX_DEBUG_PDB 0x830ba710 (old: FUN_00c3da50)
 {
     void* m_pFirstData;
     HelperL* m_pHelper;
     unsigned int m_68, m_6c, m_70, m_74, m_78, m_7c, m_80;
-    FUN_00c3da50();
+    IOManager_View9();
 };
 // @fnv 0x00c3da50
+// src: XBOX_DEBUG_PDB 0x830ba710
 // pdb: IOManager::IOManager | IOManager.obj | debug, call graph, high
-FUN_00c3da50::FUN_00c3da50() : BaseListL(10, 1, 120)
+IOManager_View9::IOManager_View9() : BaseListL(10, 1, 120)
 {
-    m_vtbl = &DAT_010c1604;
+    m_vtbl = &IOManager_vftable;
     m_70 = 0;
     m_78 = 0;
     m_6c = 0;
@@ -82,7 +83,7 @@ struct Ops006c6fe0
     void notify(void* owner);
 };
 
-struct C006c6fe0
+struct LockFreeQueue_LockFreeQueueInterface_View // src: XBOX_DEBUG_PDB 0x8293a510 (old: C006c6fe0)
 {
     Ops006c6fe0* ops;
     Ops006c6fe0** published;
@@ -149,24 +150,24 @@ struct C00449f80
     int unk0c;
     int unk10;
     void* unk14;
-    C006c6fe0* LockFreeMap_GetInterface_0(unsigned int a);
+    LockFreeQueue_LockFreeQueueInterface_View* LockFreeMap_GetInterface_0(unsigned int a);
 };
 
-struct S_00c3e490 : C00449f80
+struct LockFreeQueue_View25 : C00449f80 // src: XBOX_DEBUG_PDB 0x830bb200 (old: S_00c3e490)
 {
     int unk18;
     int unk1c;
     RecursiveSpinLock m_lock;
-    bool LockFreeQueue_NiPointer_IOTask_Pop_00c3e490(unsigned int a);
+    bool Pop(unsigned int a);
 };
 
 // @fnv 0x00c3e490
-// src: COMMUNITY 0x00c3e490
+// src: XBOX_DEBUG_PDB 0x830bb200 (was COMMUNITY)
 // pdb: LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::Remove | IOManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to LockFreeQueue<NiPointer<IOTask> >::Pop
 // pdb params: aiBucket, aData
 // pdb locals: bResult
-bool S_00c3e490::LockFreeQueue_NiPointer_IOTask_Pop_00c3e490(unsigned int a)
+bool LockFreeQueue_View25::Pop(unsigned int a)
 {
     m_lock.Lock(0);
     bool r = LockFreeMap_GetInterface_0(a)->TryDequeue();
@@ -251,7 +252,7 @@ __forceinline PointerEntry* InitializeEntries(PointerEntry* allocation, const un
     return allocation ? (InitializeLoop(allocation, count), allocation) : 0;
 }
 
-struct FUN_00c3ec80 : ArchiveFileManager
+struct LockFreeMap_View34 : ArchiveFileManager // src: XBOX_RETAIL_PDB 0x82850860 (old: FUN_00c3ec80)
 {
     void** unk04;
     unsigned int unk08;
@@ -261,12 +262,13 @@ struct FUN_00c3ec80 : ArchiveFileManager
     int unk18;
     int unk1c;
     Pair20 unk20;
-    FUN_00c3ec80(unsigned int a, unsigned int b, unsigned int c);
-    virtual ~FUN_00c3ec80();
+    LockFreeMap_View34(unsigned int a, unsigned int b, unsigned int c);
+    virtual ~LockFreeMap_View34();
 };
 
 // @fnv 0x00c3ec80
-FUN_00c3ec80::FUN_00c3ec80(unsigned int a, unsigned int b, unsigned int c)
+// src: XBOX_RETAIL_PDB 0x82850860
+LockFreeMap_View34::LockFreeMap_View34(unsigned int a, unsigned int b, unsigned int c)
 {
     HeapContextGuard context4_2(6);
     unk18 = 0;
@@ -301,7 +303,7 @@ class BaseQueueC4
     char m_acPad[0x40 - 4];
 };
 
-class FUN_00c3e4f0;
+class BSTaskManager_View9;
 class WorkerC4
 {
   public:
@@ -311,16 +313,16 @@ class WorkerC4
     }
     inline static void operator delete(void* pv)
     {}
-    WorkerC4(FUN_00c3e4f0* pkOwner, unsigned int uiID);
+    WorkerC4(BSTaskManager_View9* pkOwner, unsigned int uiID);
     void Start();
     char m_acData[0x34];
 };
 
-class FUN_00c3e4f0 : public BaseQueueC4
+class BSTaskManager_View9 : public BaseQueueC4 // src: XBOX_RETAIL_PDB 0x82853a00 (confidence: medium) (old: FUN_00c3e4f0)
 {
   public:
-    FUN_00c3e4f0(unsigned int uiReserved, unsigned int uiWorkers, unsigned int uiSlots);
-    virtual ~FUN_00c3e4f0();
+    BSTaskManager_View9(unsigned int uiReserved, unsigned int uiWorkers, unsigned int uiSlots);
+    virtual ~BSTaskManager_View9();
     bool m_bStopped;
     unsigned int m_uiCount44;
     unsigned int m_uiCount48;
@@ -331,7 +333,8 @@ class FUN_00c3e4f0 : public BaseQueueC4
 };
 
 // @fnv 0x00c3e4f0
-FUN_00c3e4f0::FUN_00c3e4f0(unsigned int uiReserved, unsigned int uiWorkers, unsigned int uiSlots)
+// src: XBOX_RETAIL_PDB 0x82853a00 (confidence: medium)
+BSTaskManager_View9::BSTaskManager_View9(unsigned int uiReserved, unsigned int uiWorkers, unsigned int uiSlots)
     : BaseQueueC4(uiReserved + uiWorkers, uiSlots, 0xc)
 {
     m_bStopped = false;
@@ -402,11 +405,11 @@ class IOQueueC3
     char m_acData[0x40];
 };
 
-class FUN_00c3e8b0
+class LockFreePriorityQueue_View2 // src: XBOX_RETAIL_PDB 0x82851300 (old: FUN_00c3e8b0)
 {
   public:
-    FUN_00c3e8b0(unsigned int uiSize, void* pvA, void* pvB);
-    virtual ~FUN_00c3e8b0();
+    LockFreePriorityQueue_View2(unsigned int uiSize, void* pvA, void* pvB);
+    virtual ~LockFreePriorityQueue_View2();
     IOQueueC3** m_ppkQueues;
     unsigned int m_uiSize;
     unsigned int m_uiCount;
@@ -415,7 +418,8 @@ class FUN_00c3e8b0
 extern const void* const g_apvLockFreePriorityQueueVtblC3[];
 
 // @fnv 0x00c3e8b0
-FUN_00c3e8b0::FUN_00c3e8b0(unsigned int uiSize, void* pvA, void* pvB)
+// src: XBOX_RETAIL_PDB 0x82851300
+LockFreePriorityQueue_View2::LockFreePriorityQueue_View2(unsigned int uiSize, void* pvA, void* pvB)
 {
     MemContextScopeC3 kScope(6);
     m_uiCount = 0;

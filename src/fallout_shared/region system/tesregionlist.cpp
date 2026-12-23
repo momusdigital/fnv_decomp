@@ -25,17 +25,17 @@ bool TESRegionList::AddRegion(TESRegion* apRegion)
 }
 
 void __cdecl operator delete(void*);
-struct FUN_004f6480_shell
+struct TESRegionList_View // src: XBOX_RETAIL_PDB 0x82321810 (old: FUN_004f6480_shell)
 {
-    void FUN_004f64b0();
+    void TESRegionList_Destructor();
     void* DestroyIfFlagged(unsigned int flags);
 };
-// Calls FUN_004f64b0, then deletes this object if bit 0 of flags is set, and returns this.
+// Calls TESRegionList_Destructor, then deletes this object if bit 0 of flags is set, and returns this.
 // @fnv 0x004f6480
 // pdb: TESRegionList::`scalar deleting destructor' | TESRegionList.obj | retail, vtable slot, high
-void* FUN_004f6480_shell::DestroyIfFlagged(unsigned int flags)
+void* TESRegionList_View::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_004f64b0();
+    TESRegionList_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -58,16 +58,17 @@ struct CachePair
 };
 extern CachePair caches[9];
 extern unsigned int instanceCount;
-struct FUN_004f64b0
+struct TESRegionList_View2 // src: EXE 0x010240a0 (old: FUN_004f64b0)
 {
-    virtual ~FUN_004f64b0();
+    virtual ~TESRegionList_View2();
     IntList regions;
     bool ownsCache;
     void TESRegionList_Clear();
 };
 // Calls FUN_004f6640, then if ownsCache and the instance count drops to zero, deletes both caches in each of the 9 slots.
 // @fnv 0x004f64b0
-FUN_004f64b0::~FUN_004f64b0()
+// src: XBOX_RETAIL_PDB 0x82321758
+TESRegionList_View2::~TESRegionList_View2()
 {
     TESRegionList_Clear();
     if (ownsCache && --instanceCount == 0)

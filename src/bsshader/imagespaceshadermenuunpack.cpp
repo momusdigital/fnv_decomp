@@ -105,7 +105,7 @@ struct ScreenSink
     virtual void vf0f();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -127,7 +127,7 @@ struct ScreenSink
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf2a();
     virtual void vf2b();
@@ -143,7 +143,7 @@ struct ScreenSink
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf3a();
     virtual void vf3b();
@@ -176,15 +176,15 @@ struct ScreenSink
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
     virtual void vf5a();
     virtual void vf5b();
-    virtual void vf5c();
+    virtual void hkpCharacterMotion_applyForce();
     virtual void vf5d();
     virtual void vf5e();
     virtual void vf5f();
     virtual void vf60();
-    virtual void vf61();
+    virtual void NiBSplineInterpolator_GetAllocatedSize();
     virtual void vf62();
     virtual void vf63();
     virtual void vf64(ColorA* c);
@@ -240,7 +240,7 @@ struct SurfaceHolder
     virtual void vf0f();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -262,7 +262,7 @@ struct SurfaceHolder
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf2a();
     virtual void vf2b();
@@ -288,7 +288,7 @@ struct SurfaceOwner
     virtual void vf0f();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -310,7 +310,7 @@ struct SurfaceOwner
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf2a();
     virtual void vf2b();
@@ -364,7 +364,7 @@ struct HudBase
     virtual void vf0f();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14(NiScreenElements* s);
     virtual void vf15();
@@ -386,7 +386,7 @@ struct HudBase
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf2a();
     virtual void vf2b();
@@ -402,7 +402,7 @@ struct HudBase
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf3a();
     virtual void vf3b();
@@ -494,9 +494,9 @@ struct HudOwner : HudBase, HudInner
 extern unsigned short DAT_011ae5e2;
 extern bool DAT_011ae5d4;
 extern RecEntry** DAT_011ae5dc;
-extern GlobalA* DAT_011f91ac;
-extern ScreenSink* DAT_011f4748;
-extern HudParam DAT_01202410;
+extern GlobalA* BSShaderManager_pImageSpaceManager; // src: XBOX_RETAIL_PDB 0x83091f6c (old: DAT_011f91ac)
+extern ScreenSink* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
+extern HudParam ImageSpaceShader_DefaultParam; // src: XBOX_RETAIL_PDB 0x8309ac00 (confidence: medium) (old: DAT_01202410)
 
 // Rebuilds the HUD NiScreenElements from RecEntry rectangles when DAT_011ae5d4 is set, then renders them through the HudOwner and ScreenSink.
 // @fnv 0x00bb7530
@@ -511,11 +511,11 @@ void HudInner::ImageSpaceShaderMenuUnpack_Render(int apGeometry, SurfaceOwner* a
     {
         HudParam* p = apParam;
         if (p == 0)
-            p = &DAT_01202410;
+            p = &ImageSpaceShader_DefaultParam;
         if (DAT_011ae5d4)
         {
             NiPointer<BSRenderedTexture> pTexture = (*unk2c)->ImageSpaceTexture_GetRenderedTexture();
-            ReleasePointer(DAT_011f91ac->unk200);
+            ReleasePointer(BSShaderManager_pImageSpaceManager->unk200);
             NiScreenElements* pScreenElements =
                 new NiScreenElements(new NiScreenElementsData(false, false, 1, 1, 1, 4, 1, 2, 1));
             int i = 0;
@@ -543,8 +543,8 @@ void HudInner::ImageSpaceShaderMenuUnpack_Render(int apGeometry, SurfaceOwner* a
                 static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject)->SetRectangle(i, fX, fY, fW, fH);
                 static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject)->NiScreenElementsData_UpdateBound();
                 NiScreenElementsData* pScreenElementsData = static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject);
-                pScreenElementsData->FUN_00a88130(i, 0, v4, v5, e0, e1);
-                static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject)->FUN_00a67050(0);
+                pScreenElementsData->SetTextures(i, 0, v4, v5, e0, e1);
+                static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject)->NiGeometryData_SetConsistency(0);
                 NiFixedString sName(NiGlobalStringTable::AddString("Interface: HUD Unpack Geometry"), 0);
                 pScreenElements->AssignFixedString(&sName);
             }
@@ -552,19 +552,19 @@ void HudInner::ImageSpaceShaderMenuUnpack_Render(int apGeometry, SurfaceOwner* a
             NiUpdateData ud;
             pScreenElements->NiAVObject_Update(&ud);
             pScreenElements->m_spShader = reinterpret_cast<NiShader*>((char*)this - 0x6c);
-            DAT_011f91ac->unk200 = pScreenElements;
+            BSShaderManager_pImageSpaceManager->unk200 = pScreenElements;
         }
-        NiScreenElements* spr = DAT_011f91ac->unk200;
+        NiScreenElements* spr = BSShaderManager_pImageSpaceManager->unk200;
         HudOwner* pHudOwner = (HudOwner*)((char*)this - 0x6c);
         pHudOwner->vf14(spr);
         pHudOwner->vf52(p);
         pHudOwner->ProcessEntries();
-        if (DAT_011f4748->unk200 == 1 || DAT_011f4748->unk200 == 2)
+        if (NiRenderer_ms_pkRenderer->unk200 == 1 || NiRenderer_ms_pkRenderer->unk200 == 2)
         {
-            if (DAT_011f4748->unk208 == true)
-                DAT_011f4748->vf64(&color);
+            if (NiRenderer_ms_pkRenderer->unk208 == true)
+                NiRenderer_ms_pkRenderer->vf64(&color);
         }
-        spr->NiScreenElements_Draw(DAT_011f4748);
+        spr->NiScreenElements_Draw(NiRenderer_ms_pkRenderer);
         DAT_011ae5d4 = false;
     }
 }

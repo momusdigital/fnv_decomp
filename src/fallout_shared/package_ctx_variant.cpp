@@ -11,19 +11,19 @@
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 class PackageInit;
-class FUN_00670b30
+class PackageLocation_View // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_00670b30)
 {
   public:
-    ~FUN_00670b30();
+    ~PackageLocation_View();
 };
-class FUN_0067f030 : public FUN_00670b30
+class PackageLocation : public PackageLocation_View // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_0067f030)
 {
   public:
     unsigned int type, value;
     float radius;
-    FUN_0067f030();
-    ~FUN_0067f030();
-    void FUN_0067f760(PackageInit*);
+    PackageLocation();
+    ~PackageLocation();
+    void PackageLocation_InitItem(PackageInit*);
     void PackageLocation_SetLocType(int);
 };
 class FUN_0067ff70
@@ -32,22 +32,22 @@ class FUN_0067ff70
     unsigned int type, target, count, unknown;
     FUN_0067ff70();
     ~FUN_0067ff70();
-    void FUN_006803b0(PackageInit*);
-    void FUN_006800b0(int);
+    void PackageTarget_InitItem(PackageInit*);
+    void PackageTarget_SetTargType(int);
 };
 struct ConditionInit
 {
-    void FUN_00680a20(PackageInit*);
+    void TESCondition_InitItem(PackageInit*);
 };
 struct IdleInit
 {
-    void FUN_00479b00(PackageInit*);
+    void BGSIdleCollection_InitItem(PackageInit*);
 };
 struct ProcedureInit
 {
     unsigned int unk00, unk04, unk08, unk0c;
-    void FUN_0041fd00(int);
-    void FUN_0067e190(PackageInit*);
+    void ExtraPatrolRefData_SetPatrolRefData(int);
+    void PackageEventAction_InitItem(PackageInit*);
 };
 struct PackageDataInit
 {
@@ -59,7 +59,7 @@ struct PackageDataInit
     unsigned char unk04, flag05;
 };
 int __cdecl MessageHandler_QWarningCount();
-void __cdecl ResolveFormID(unsigned int*, void*);
+void __cdecl TESForm_AddCompileIndex(unsigned int*, void*);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
 extern int DAT_0118627c, DAT_01183028;
@@ -152,22 +152,22 @@ class PackageInit
     PackageDataInit* data;
     unsigned int unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48;
     ProcedureInit begin, end, change;
-    bool FUN_004013e0();
-    FUN_0067f030* FUN_0055b980();
-    FUN_0067f030* FUN_00672dd0();
-    FUN_0067ff70* FUN_00671d10();
+    bool TESForm_GetInitialized();
+    PackageLocation* FUN_0055b980();
+    PackageLocation* TESPackage_GetPackageSecondLocation();
+    FUN_0067ff70* TESPackage_GetPackageTarget();
     ConditionInit* FUN_0087eaa0();
     IdleInit* FUN_005f36f0();
     unsigned int FUN_006733e0();
     void FUN_00673400(void*);
-    void* FUN_00484e60(int);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFile(int);
+    unsigned int TESForm_GetFormID();
     int GetPackType();
     bool AmbushGetLocationAtLinkedRef();
     bool SandboxGetLocationIsLinkedRef();
     void SetPackageTarget(FUN_0067ff70*);
-    void SetPackageLocation(FUN_0067f030*);
-    void FUN_00484ab0(int);
+    void SetPackageLocation(PackageLocation*);
+    void TESForm_SetInitialized(int);
     void TESPackage_InitItem();
 };
 // @fnv 0x00674930
@@ -176,41 +176,41 @@ class PackageInit
 // pdb locals: itempint, iwarncount, pdata, ploc
 void PackageInit::TESPackage_InitItem()
 {
-    if (FUN_004013e0())
+    if (TESForm_GetInitialized())
         return;
     int warningsA = MessageHandler_QWarningCount();
     if (FUN_0055b980())
-        FUN_0055b980()->FUN_0067f760(this);
-    if (FUN_00672dd0())
-        FUN_00672dd0()->FUN_0067f760(this);
-    if (FUN_00671d10())
-        FUN_00671d10()->FUN_006803b0(this);
+        FUN_0055b980()->PackageLocation_InitItem(this);
+    if (TESPackage_GetPackageSecondLocation())
+        TESPackage_GetPackageSecondLocation()->PackageLocation_InitItem(this);
+    if (TESPackage_GetPackageTarget())
+        TESPackage_GetPackageTarget()->PackageTarget_InitItem(this);
     if (FUN_0087eaa0())
-        FUN_0087eaa0()->FUN_00680a20(this);
+        FUN_0087eaa0()->TESCondition_InitItem(this);
     if (FUN_005f36f0())
-        FUN_005f36f0()->FUN_00479b00(this);
+        FUN_005f36f0()->BGSIdleCollection_InitItem(this);
     if (data)
         data->Init(this);
     unsigned int kCombatStyle = FUN_006733e0();
     if (kCombatStyle)
     {
-        ResolveFormID(&kCombatStyle, FUN_00484e60(-1));
+        TESForm_AddCompileIndex(&kCombatStyle, TESForm_GetFile(-1));
         FUN_00673400(dynamic_cast<TESCombatStyle*>(TESForm_GetFormByNumericID(kCombatStyle)));
         if (!FUN_006733e0())
             FNV_Warning("FORMS: Could not find combat style (%08X) on package '%s' (%08X).", kCombatStyle,
-                        GetDebugName(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                        GetDebugName(), TESForm_GetFormID());
     }
-    begin.FUN_0041fd00(0);
-    end.FUN_0041fd00(1);
-    change.FUN_0041fd00(2);
-    begin.FUN_0067e190(this);
-    end.FUN_0067e190(this);
-    change.FUN_0067e190(this);
+    begin.ExtraPatrolRefData_SetPatrolRefData(0);
+    end.ExtraPatrolRefData_SetPatrolRefData(1);
+    change.ExtraPatrolRefData_SetPatrolRefData(2);
+    begin.PackageEventAction_InitItem(this);
+    end.PackageEventAction_InitItem(this);
+    change.PackageEventAction_InitItem(this);
     if (warningsA != MessageHandler_QWarningCount())
     {
         FNV_Warning(
             "MASTERFILE: Warnings were generated for package '%s' (%08). This package will be disabled in game.",
-            GetDebugName(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            GetDebugName(), TESForm_GetFormID());
         packageFlags |= 0x8000;
     }
     switch (GetPackType())
@@ -222,9 +222,9 @@ void PackageInit::TESPackage_InitItem()
     case 14:
         if (AmbushGetLocationAtLinkedRef())
         {
-            if (!FUN_00671d10())
+            if (!TESPackage_GetPackageTarget())
                 SetPackageTarget(new FUN_0067ff70);
-            FUN_00671d10()->FUN_006800b0(3);
+            TESPackage_GetPackageTarget()->PackageTarget_SetTargType(3);
         }
         break;
     case 13: {
@@ -233,10 +233,10 @@ void PackageInit::TESPackage_InitItem()
             FUN_0055b980()->PackageLocation_SetLocType(6);
         if (!FUN_0055b980())
         {
-            FUN_0067f030* location = new FUN_0067f030;
+            PackageLocation* location = new PackageLocation;
             location->PackageLocation_SetLocType(6);
             SetPackageLocation(location);
-            delete static_cast<FUN_00670b30*>(location);
+            delete static_cast<PackageLocation_View*>(location);
         }
         break;
     }
@@ -245,5 +245,5 @@ void PackageInit::TESPackage_InitItem()
             FUN_0055b980()->PackageLocation_SetLocType(6);
         break;
     }
-    FUN_00484ab0(1);
+    TESForm_SetInitialized(1);
 }

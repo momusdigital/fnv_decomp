@@ -42,7 +42,7 @@ template <> float FaceGenMatrix<float>::GetTrace()
         unsigned int col = 0;
         for (; col < m_uiColumnCount; ++col)
         {
-            result += SquareFloat(*ForwardCall_0060b370(row, col).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt());
+            result += SquareFloat(*FR2MatrixVTC_OperatorIndex(row, col).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt());
         }
     }
     return result;
@@ -72,14 +72,14 @@ template <> FaceGenMatrix<float> FaceGenMatrix<float>::operator*(const FaceGenMa
         unsigned int j = 0;
         for (; j < m.m_uiColumnCount; ++j)
         {
-            *const_cast<float*>(result.ForwardCall_0060b370(i, j).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt()) = 0.0f;
+            *const_cast<float*>(result.FR2MatrixVTC_OperatorIndex(i, j).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt()) = 0.0f;
 
             k = 0;
             for (; k < m_uiColumnCount; ++k)
             {
-                *const_cast<float*>(result.ForwardCall_0060b370(i, j).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt())
-                    += *ForwardCall_0060b370(i, k).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt()
-                     * *const_cast<FaceGenMatrix<float>&>(m).ForwardCall_0060b370(k, j).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
+                *const_cast<float*>(result.FR2MatrixVTC_OperatorIndex(i, j).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt())
+                    += *FR2MatrixVTC_OperatorIndex(i, k).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt()
+                     * *const_cast<FaceGenMatrix<float>&>(m).FR2MatrixVTC_OperatorIndex(k, j).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
             }
         }
     }

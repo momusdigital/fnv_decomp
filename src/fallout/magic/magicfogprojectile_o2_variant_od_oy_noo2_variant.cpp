@@ -23,14 +23,14 @@ struct xSound
     xSound();
     ~xSound();
     xSound& operator=(const xSound&);
-    bool FUN_00ad8ce0();
-    void FUN_00ad8d10();
-    bool FUN_00ad89e0(float);
+    bool BSSoundHandle_IsValid();
+    void BSSoundHandle_Release();
+    bool BSSoundHandle_SetVolume(float);
     int m_iWordAt00, m_iWordAt04, m_8;
 };
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 extern xFltSetting xg_11d16f8;
 extern xFltSetting xg_11d1c28;
@@ -41,17 +41,17 @@ extern xFltSetting xg_11d15f8;
 float xFUN_00404010(float, float);
 struct xItem
 {
-    int FUN_004044d0();
-    int FUN_00404420();
+    int EffectItem_GetDuration();
+    int EffectItem_GetArea();
 };
-void xFUN_0080fae0(float);
+void MagicProjectile_AddTrackedProjectile(float);
 struct xRadius
 {
-    float FUN_009b0bd0();
+    float BGSExplosion_GetForce();
 };
 struct xSndForm
 {
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
 };
 struct xEffect
 {
@@ -63,7 +63,7 @@ struct xCtl
 };
 struct xCell
 {
-    void FUN_00548230(void*, bool);
+    void TESObjectCELL_AddReference(void*, bool);
 };
 struct xOwner
 {
@@ -73,7 +73,7 @@ struct xOwner
 struct xA
 {
     virtual void a0();
-    virtual void FUN_00484b60(unsigned int);
+    virtual void TESForm_AddChange(unsigned int);
     int m_iWordAt04, m_8, m_iThirdValue, m_10, m_14;
 };
 struct xB
@@ -122,11 +122,11 @@ struct xProj : xBase
     void MagicProjectile_Load3D(int);
     void MagicFogProjectile_Init3D();
     void MagicFogProjectile_InitHavok();
-    xCtl* FUN_009306d0();
+    xCtl* MobileObject_GetCharController_2();
     xCell* FUN_008d6f30();
     xSound PlaySoundByFormID(void*, int, unsigned int, int);
     void MagicProjectile_CheckShotBehindWall();
-    xActorV* FUN_009185e0();
+    xActorV* TrespassPackage_GetWarningMaxLevel();
 };
 // @fnv 0x00819360
 // pdb: MagicFogProjectile::MagicFogProjectile | MagicFogProjectile.obj | debug, call graph, high
@@ -134,9 +134,9 @@ struct xProj : xBase
 // pdb locals: initVelocity, pcaster, isoundFileID
 xProj::xProj(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, xP3 aOrigin, xP3 aRotation, void* apData3D, xOwner* apLight) : xBase(apCaster, apSpell, apDominantEffect, apAVEffect, aOrigin, aRotation)
 {
-    m_ac = xFUN_00404010((float)CombatController_GetCombatState()->FUN_004044d0(), *xg_11d1b74.Setting_Float_00403e20());
-    m_b0 = xFUN_00404010((float)CombatController_GetCombatState()->FUN_00404420(), *xg_11d15c8.Setting_Float_00403e20());
-    m_88 = ((xRadius*)GetAVEffect())->FUN_009b0bd0() * *xg_11d16f8.Setting_Float_00403e20();
+    m_ac = xFUN_00404010((float)CombatController_GetCombatState()->EffectItem_GetDuration(), *xg_11d1b74.Setting_Float_2());
+    m_b0 = xFUN_00404010((float)CombatController_GetCombatState()->EffectItem_GetArea(), *xg_11d15c8.Setting_Float_2());
+    m_88 = ((xRadius*)GetAVEffect())->BGSExplosion_GetForce() * *xg_11d16f8.Setting_Float_2();
     m_b4 = 0;
     m_a8 = 0.0f;
     m_b8 = 1.0f;
@@ -149,15 +149,15 @@ xProj::xProj(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, xP
     MagicFogProjectile_Init3D();
     MagicFogProjectile_InitHavok();
     xVec4 V(-xg_107ad40, 0.0f, 0.0f, 0.0f);
-    FUN_009306d0()->bhkCharacterProxy_SetLinearVelocity(&V);
-    FUN_008d6f30()->FUN_00548230(this, false);
+    MobileObject_GetCharController_2()->bhkCharacterProxy_SetLinearVelocity(&V);
+    FUN_008d6f30()->TESObjectCELL_AddReference(this, false);
     if (GetAVEffect()->BGSProjectile_GetExplosion())
     {
-        void* NAME = GetAVEffect()->BGSProjectile_GetExplosion()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        if (m_bc.FUN_00ad8ce0())
-            m_bc.FUN_00ad8d10();
+        void* NAME = GetAVEffect()->BGSProjectile_GetExplosion()->TESForm_GetFormID();
+        if (m_bc.BSSoundHandle_IsValid())
+            m_bc.BSSoundHandle_Release();
         m_bc = PlaySoundByFormID(NAME, 1, 0x40000102, 1);
-        m_bc.FUN_00ad89e0(1.0f);
+        m_bc.BSSoundHandle_SetVolume(1.0f);
     }
     if (apLight)
     {
@@ -166,7 +166,7 @@ xProj::xProj(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, xP
         m_cc->MagicLight_Fade(false, m_ac);
     }
     MagicProjectile_CheckShotBehindWall();
-    void* SHOOTER = FUN_009185e0() ? FUN_009185e0()->FUN_2c() : 0;
+    void* SHOOTER = TrespassPackage_GetWarningMaxLevel() ? TrespassPackage_GetWarningMaxLevel()->FUN_2c() : 0;
     if (SHOOTER != xg_player_11dea3c)
-        xFUN_0080fae0(*xg_11d15f8.Setting_Float_00403e20());
+        MagicProjectile_AddTrackedProjectile(*xg_11d15f8.Setting_Float_2());
 }

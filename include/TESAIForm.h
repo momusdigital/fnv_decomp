@@ -42,7 +42,7 @@ public:
     void CopyAIPackageList(const TESAIForm* apAIForm);
     void CopyAIDataFromAIDATA(PackedRecordData* data);
     void SetAIData(PackedRecordData* data);
-    void FUN_0047f0b0(PackedRecordData* data);
+    void TESAIForm_SetAIData(PackedRecordData* data);
     void TESAIForm_AddPackage(unsigned int package);
     void TESAIForm_SetResponsibility(int acResponsibility, bool abAddChange);
     void TESAIForm_SetAggression(int acAggression, bool abAddChange);
@@ -94,7 +94,7 @@ public:
     void DispatchToOuter(int flags);
     void SaveGame(BGSSaveFormBuffer* buffer);
     void LoadGame(BGSLoadFormBuffer* buffer);
-    void TESAIForm_LoadGame_0047f980(BGSLoadFormBuffer* buffer);
+    void TESAIForm_LoadGame_2(BGSLoadFormBuffer* buffer);
     unsigned int GetSaveSizeTES(unsigned int flags);
     void SaveGameTES(unsigned int flags);
     void LoadGameTES(unsigned int flags);

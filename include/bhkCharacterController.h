@@ -21,7 +21,7 @@ public:
     virtual void vf51();
     virtual void vf52();
 
-    void SetPosition_005620e0(void*);
+    void bhkCharacterController_SetPosition_2(void*);
     void bhkCharacterProxy_SetLinearVelocity(void*);
     float bhkCharacterController_GetFallStartHeight();
     void bhkCharacterController_QHitDamage();
@@ -29,7 +29,7 @@ public:
     float& GetVectorElement(int index);
     CollisionFilter bhkCharacterController_GetCollisionFilter();
     void bhkRigidBody_SetAngularVelocity(const NiPoint3& arVel);
-    void bhkRigidBody_SetAngularVelocity_005617c0(void* arVel);
+    void bhkRigidBody_SetAngularVelocity_2(void* arVel);
     void SetInactive();
     void bhkCharacterController_SetWorld(int);
     void hkSphere_setRadius(float);

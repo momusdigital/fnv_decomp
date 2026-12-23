@@ -17,9 +17,9 @@ class Animation
     BSAnimGroupSequence* GetPlayingSequence();
 };
 
-extern SettingT_GameSettingCollection_ g_011cde98;
-extern TESBoundObject* DAT_011ca244;
-extern TESBoundObject* DAT_011ca248;
+extern SettingT_GameSettingCollection_ iAIDistanceRadiusMinLocation; // src: XBOX_RETAIL_PDB 0x83015770 (old: g_011cde98)
+extern TESBoundObject* pXMarker; // src: XBOX_RETAIL_PDB 0x8306a328 (old: DAT_011ca244)
+extern TESBoundObject* pXMarkerHeading; // src: XBOX_RETAIL_PDB 0x8306a32c (old: DAT_011ca248)
 extern const float runtimeFloatSettingDefault94;
 extern float DAT_010249d8;
 float AiFormulas_ComputeRandomSandboxSubProcessDuration(void*, SANDBOX_PROCEDURE);

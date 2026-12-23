@@ -38,5 +38,5 @@ public:
     unsigned int NiStream_GetObjectCount();
     NiNode* NiStream_GetObjectAt(unsigned int i);
     void DestroyObject();
-    void* FUN_0043d150(unsigned int flags);
+    void* BSStream_ScalarDeletingDestructor(unsigned int flags);
 };

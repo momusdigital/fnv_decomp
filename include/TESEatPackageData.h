@@ -15,11 +15,11 @@ public:
     void vf07(BGSLoadFormBuffer* apLoadGameBuffer);
 
     void __thiscall Load(BGSLoadFormBuffer* apLoadGameBuffer);
-    void __thiscall Copy_0067ba40(int apCopy);
-    unsigned char __thiscall Compare_0067bb40(int apCompare);
-    void __thiscall Save_0067bbb0();
-    void ProcessState_0067bfa0(BGSLoadFormBuffer* apLoadGameBuffer);
-    void PackageLocation_LoadGame_0067fbe0(BGSLoadFormBuffer* apLoadGameBuffer);
+    void __thiscall TESEatPackageData_Copy(int apCopy);
+    unsigned char __thiscall Compare(int apCompare);
+    void __thiscall TESEatPackageData_Save();
+    void TESFollowPackageData_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void PackageLocation_LoadGame_2(BGSLoadFormBuffer* apLoadGameBuffer);
 
     LocationDescriptor* pSearchLocation; // src: XBOX_RETAIL_PDB +0x4 (old: m_pPackageTarget)
 };

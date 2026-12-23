@@ -17,7 +17,7 @@ public:
     static void __cdecl _SDMInit();
     void UpdateShaderMaterialCache(void*);
     void NiDX9MaterialManager_UpdateToDevice(void*);
-    void FUN_00aa0390();
+    void NiShaderFactory_Constructor();
     NiShaderFactory* Create();
 
     void* m_pkRenderer; // src: XBOX_RETAIL_PDB +0x24 (old: m_pOwnerShader)

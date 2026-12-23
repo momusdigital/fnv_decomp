@@ -4,7 +4,7 @@
 
 #include "../../include/layout_support.h"
 
-extern bool DAT_011acdf9;
+extern bool ArchiveManager_bInvalidateOlderFiles; // src: XBOX_RETAIL_PDB 0x8308de8e (old: DAT_011acdf9)
 int __cdecl _strcpy_s(char*, unsigned int, const char*);
 int __cdecl _strcat_s(char*, unsigned int, const char*);
 int __cdecl FUN_00ecbf05(const char* path, int mode);
@@ -28,7 +28,7 @@ struct FUN_00afb190_entry
         uiElapsedMilliseconds = (o & 0x7fffffff) | (uiElapsedMilliseconds & 0x80000000);
     }
 };
-struct FUN_00afb190_shell
+struct Archive_View // src: XBOX_RETAIL_PDB 0x8280d730 (old: FUN_00afb190_shell)
 {
     bool Archive_CheckInvalidateFile(FUN_00afb190_entry* apFile, const char* apFileName);
 };
@@ -37,10 +37,10 @@ struct FUN_00afb190_shell
 // pdb: Archive::CheckInvalidateFile | Archive.obj | retail, upstream name already matches, high
 // pdb params: apFile, apFileName
 // pdb locals: pfilename
-bool FUN_00afb190_shell::Archive_CheckInvalidateFile(FUN_00afb190_entry* apFile, const char* apFileName)
+bool Archive_View::Archive_CheckInvalidateFile(FUN_00afb190_entry* apFile, const char* apFileName)
 {
     char path[0x104];
-    if (DAT_011acdf9 && !apFile->IsChecked())
+    if (ArchiveManager_bInvalidateOlderFiles && !apFile->IsChecked())
     {
         if (apFileName)
         {

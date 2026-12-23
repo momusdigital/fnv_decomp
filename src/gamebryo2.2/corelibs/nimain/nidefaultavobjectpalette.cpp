@@ -34,6 +34,7 @@ struct NiDefaultPaletteNodeChildren
 };
 
 // @fnv 0x00a6e870
+// src: XBOX_RETAIL_PDB 0x82c009f8
 // pdb: RecurseAndAddObjectsToPalette | NiDefaultAVObjectPalette.obj | retail, call graph (shared callers), high
 // pdb params: apObj3D, apPalette
 // pdb locals: pnode, i
@@ -138,8 +139,8 @@ void __stdcall AssignSharedPtr(void* apTarget, void* apSource, void* apValue)
     *(void**)((char*)apTarget + 8) = apValue;
 }
 
-extern int DAT_0109ca08;
-extern int DAT_0109ca18;
+extern int g_NiTFixedStringMapBase_vftable; // src: EXE 0x0109ca08 (old: DAT_0109ca08)
+extern int g_NiTFixedStringMap_vftable; // src: EXE 0x0109ca18 (old: DAT_0109ca18)
 struct FUN_00a6eb20_Holder
 {
     void* __thiscall DestroyHolder(unsigned int);
@@ -149,9 +150,9 @@ struct FUN_00a6eb20_Holder
 void* __thiscall FUN_00a6eb20_Holder::DestroyHolder(unsigned int auiFlags)
 {
     PaletteObjectMapView* p = (PaletteObjectMapView*)this;
-    *(void**)this = (void*)&DAT_0109ca18;
+    *(void**)this = (void*)&g_NiTFixedStringMap_vftable;
     p->RemoveAll();
-    *(void**)this = (void*)&DAT_0109ca08;
+    *(void**)this = (void*)&g_NiTFixedStringMapBase_vftable;
     p->RemoveAll();
     NiFree(*(void**)((char*)this + 8));
     if (auiFlags & 1)
@@ -207,10 +208,11 @@ struct NodeChildrenView_cls
 };
 
 // @fnv 0x00a6e870
+// src: XBOX_RETAIL_PDB 0x82c009f8
 // pdb: RecurseAndAddObjectsToPalette | NiDefaultAVObjectPalette.obj | retail, call graph (shared callers), high
 // pdb params: apObj3D, apPalette
 // pdb locals: pnode, i
-void __cdecl AddObjectToPaletteRecursive(NiAVObject* apObj3D, NiDefaultAVObjectPalette* apPalette)
+void __cdecl RecurseAndAddObjectsToPalette(NiAVObject* apObj3D, NiDefaultAVObjectPalette* apPalette)
 {
     if (apObj3D == 0)
         return;
@@ -226,7 +228,7 @@ void __cdecl AddObjectToPaletteRecursive(NiAVObject* apObj3D, NiDefaultAVObjectP
     {
         do
         {
-            AddObjectToPaletteRecursive(node->m_children[i], apPalette);
+            RecurseAndAddObjectsToPalette(node->m_children[i], apPalette);
             i++;
         } while (i < node->m_usArraySize);
     }
@@ -253,11 +255,11 @@ void __cdecl RecurseAndRemoveObjectsFromPalette(NiAVObject* apObj3D, NiDefaultAV
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern "C" void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+extern "C" void* __cdecl _NiMalloc_2(unsigned int size);
 extern "C" void* __cdecl FUN_00ec61c0(void* buffer, int value, unsigned int size);
-extern "C" unsigned char DAT_01096284;
-extern "C" unsigned char DAT_01096114;
-extern "C" unsigned char DAT_0109618c;
+extern "C" unsigned char NiDefaultAVObjectPalette_vftable; // src: EXE 0x01096284 (old: DAT_01096284)
+extern "C" unsigned char NiTFixedStringMapBase_vftable; // src: EXE 0x01096114 (old: DAT_01096114)
+extern "C" unsigned char NiTFixedStringMap_vftable; // src: EXE 0x0109618c (old: DAT_0109618c)
 // The shared class has no initializing constructor declaration; this adapter adds initialization only.
 struct PaletteObject : NiDefaultAVObjectPalette
 {
@@ -267,28 +269,29 @@ struct PaletteObject : NiDefaultAVObjectPalette
     }
     __forceinline PaletteObject() throw()
     {
-        *(void**)this = &DAT_01096284;
+        *(void**)this = &NiDefaultAVObjectPalette_vftable;
         PaletteObjectMapView& hash = reinterpret_cast<PaletteObjectMapView&>(m_kObjectMap);
-        hash.m_ppVirtualMethodTable = (void**)&DAT_01096114;
+        hash.m_ppVirtualMethodTable = (void**)&NiTFixedStringMapBase_vftable;
         hash.m_uiHashSize = 37;
         hash.m_kItemCount.m_uiCount = 0;
-        hash.m_ppkHashTable = (NiTMapItem<NiFixedString, NiAVObject*>**)_NiMalloc_00aa1070(148);
+        hash.m_ppkHashTable = (NiTMapItem<NiFixedString, NiAVObject*>**)_NiMalloc_2(148);
         FUN_00ec61c0(hash.m_ppkHashTable, 0, hash.m_uiHashSize * 4);
-        hash.m_ppVirtualMethodTable = (void**)&DAT_0109618c;
+        hash.m_ppVirtualMethodTable = (void**)&NiTFixedStringMap_vftable;
         m_pkScene = 0;
     }
 };
 struct PaletteOwner
 {
     void __thiscall NiCollisionObject_CopyMembers(PaletteObject* palette, void* argument);
-    PaletteObject* __thiscall CreatePalette(void* argument);
+    PaletteObject* __thiscall NiDefaultAVObjectPalette_CreateClone(void* argument);
 };
 // Allocates a PaletteObject, initializes it via FUN_00aa1000 with argument, and returns it.
 // @fnv 0x00a6ef70
+// src: XBOX_RETAIL_PDB 0x82c011f0
 // pdb: NiDefaultAVObjectPalette::CreateClone | NiDefaultAVObjectPalette.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-PaletteObject* PaletteOwner::CreatePalette(void* argument)
+PaletteObject* PaletteOwner::NiDefaultAVObjectPalette_CreateClone(void* argument)
 {
     PaletteObject* palette = new PaletteObject;
     NiCollisionObject_CopyMembers(palette, argument);
@@ -354,11 +357,11 @@ template <class T> class BC1F550PrimitiveArray : public NiTArray<T, BC1F550Mallo
     virtual ~BC1F550PrimitiveArray();
 };
 
-class BC1F550Emitter
+class NiPSysEmitter_View4 // src: XBOX_RETAIL_PDB 0x8287c3d0 (old: BC1F550Emitter)
 {
   public:
-    BC1F550Emitter() throw();
-    virtual ~BC1F550Emitter();
+    NiPSysEmitter_View4() throw();
+    virtual ~NiPSysEmitter_View4();
 
     int unk04;
     int unk08;
@@ -382,11 +385,11 @@ class BC1F550Emitter
     int unk50;
 };
 
-class FUN_00c1f550_cls : public BC1F550Emitter
+class NiPSysMeshEmitter_View6 : public NiPSysEmitter_View4 // src: EXE 0x010bd7fc (old: FUN_00c1f550_cls)
 {
   public:
-    FUN_00c1f550_cls() throw();
-    virtual ~FUN_00c1f550_cls();
+    NiPSysMeshEmitter_View6() throw();
+    virtual ~NiPSysMeshEmitter_View6();
 
     BC1F550ObjectArray<BC1F550GeometryPointer<BC1F550Geometry> > m_kGeometryEmitters;
     BC1F550PrimitiveArray<unsigned int> m_kEmitterTypes;
@@ -396,9 +399,10 @@ class FUN_00c1f550_cls : public BC1F550Emitter
 };
 
 // @fnv 0x00c1f550
+// src: XBOX_RETAIL_PDB 0x82878840
 // pdb: NiPSysMeshEmitter::NiPSysMeshEmitter | NiPSysMeshEmitter.obj | retail, call graph, high
 // pdb params: pcName, pkGeomEmitter, eMeshEmissionType, eInitialVelocityType, kEmitAxis, fSpeed, fSpeedVar, fDeclination, fDeclinationVar, fPlanarAngle, fPlanarAngleVar, kInitialColor, fInitialRadius, fLifeSpan, fLifeSpanVar, fRadiusVar
-FUN_00c1f550_cls::FUN_00c1f550_cls() throw()
+NiPSysMeshEmitter_View6::NiPSysMeshEmitter_View6() throw()
     : m_kGeometryEmitters(1, 2), m_kEmitterTypes(0, 1), m_eInitVelocityType(0), m_eEmissionType(0),
       m_kEmitterPoint(g_kC1F550Zero)
 {}
@@ -706,12 +710,12 @@ void NiDefaultAVObjectPaletteViewer::NiDefaultAVObjectPalette_GetViewerStrings(V
 
 #include <string.h>
 #include "NiRefObject_inline.h"
-extern int DAT_0109ca08;
-extern int DAT_0109ca18;
+extern int g_NiTFixedStringMapBase_vftable; // src: EXE 0x0109ca08 (old: DAT_0109ca08)
+extern int g_NiTFixedStringMap_vftable; // src: EXE 0x0109ca18 (old: DAT_0109ca18)
 extern NiFixedString EmptyFS;
 
 void* __cdecl NiMalloc(unsigned int);
-void __cdecl _NiFree_00aa10f0(void*);
+void __cdecl _NiFree_2(void*);
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 // pdb: class Key, size 0x8 (here 0x4), 2 members
 struct Key
@@ -749,21 +753,21 @@ struct NidefaultavobjectpaletteMapView
     unsigned int count;
     __forceinline NidefaultavobjectpaletteMapView()
     {
-        vtable = &DAT_0109ca08;
+        vtable = &g_NiTFixedStringMapBase_vftable;
         size = 37;
         count = 0;
         buckets = (Item**)NiMalloc(148);
         fnv_zlib_memset(buckets, 0, size * 4);
-        vtable = &DAT_0109ca18;
+        vtable = &g_NiTFixedStringMap_vftable;
     }
     void __thiscall FUN_00aa01f0();
     __forceinline void Destroy()
     {
-        vtable = &DAT_0109ca18;
+        vtable = &g_NiTFixedStringMap_vftable;
         FUN_00aa01f0();
-        vtable = &DAT_0109ca08;
+        vtable = &g_NiTFixedStringMapBase_vftable;
         FUN_00aa01f0();
-        _NiFree_00aa10f0(buckets);
+        _NiFree_2(buckets);
     }
     __forceinline void* First() const
     {

@@ -18,11 +18,11 @@ class FalloutAudioMedia
     static bool IsRadioPlaying();
 };
 
-extern FalloutRadio::RadioStationState* DAT_011dd42c;
+extern FalloutRadio::RadioStationState* FalloutRadio_pCurrentPipboyStation; // src: XBOX_RETAIL_PDB 0x830766cc (old: DAT_011dd42c)
 extern bool DAT_011dd434;
-extern unsigned char DAT_011dd436;
+extern unsigned char FalloutRadio_bShutdown; // src: XBOX_RETAIL_PDB 0x830766d6 (old: DAT_011dd436)
 extern BSSoundHandle DAT_011dd5bc;
-extern BSSimpleList<FalloutRadio::RadioStationState*> DAT_011dd554;
+extern BSSimpleList<FalloutRadio::RadioStationState*> FalloutRadio_ActiveStationList; // src: XBOX_RETAIL_PDB 0x830767f0 (old: DAT_011dd554)
 
 void FalloutAudioMedia_MediaSetRadio(bool);
 
@@ -35,23 +35,23 @@ class Conversation
     bool Conversation_NextItem();
     void Conversation_PrecacheSounds();
     bool Conversation_FirstItem();
-    DialogueItem* FUN_0083c820();
+    DialogueItem* DialogueItem_GetCurrentResponse();
     ~Conversation();
 };
 TESTopic* GetTopicSubTypeName(int, int);
-FalloutRadio::RadioStationState* CreateRadioStationState(BGSTalkingActivator*, bool);
+FalloutRadio::RadioStationState* FalloutRadio_InitStation(BGSTalkingActivator*, bool);
 void FalloutRadio_UpdateStation(FalloutRadio::RadioStationState*);
-void AdvanceConversation(FalloutRadio::RadioStationState*, TESTopic*);
+void FalloutRadio_GetNextConversation(FalloutRadio::RadioStationState*, TESTopic*);
 bool FalloutRadio_GetIsDialogueOnlyRadio();
-void FUN_008304a0();
-void FUN_008304c0();
+void FalloutAudioMedia_MediaClose();
+void FalloutAudioMedia_MediaPlay();
 class ATM
 {
   public:
     void BSCriticalSection_Enter(const char*);
-    void FUN_004538c0();
+    void BSCriticalSection_Leave();
 };
-extern ATM g_011dd5e8;
+extern ATM FalloutRadio_RadioUpdateCriticalSection; // src: XBOX_RETAIL_PDB 0x83076840 (old: g_011dd5e8)
 // @fnv 0x00835be0
 // src: EXE 0x00835be0
 // pdb: FalloutRadio::StartRadioConversation | FalloutRadio.obj | retail, upstream name already matches, high
@@ -61,9 +61,9 @@ void FalloutRadio_StartRadioConversation(BGSTalkingActivator* apTargetStation, T
 {
     TESTopic* a = 0;
     FalloutRadio::RadioStationState* station = 0;
-    if (DAT_011dd436)
+    if (FalloutRadio_bShutdown)
         return;
-    BSSimpleList<FalloutRadio::RadioStationState*>* entries = &DAT_011dd554;
+    BSSimpleList<FalloutRadio::RadioStationState*>* entries = &FalloutRadio_ActiveStationList;
     while (entries && entries->GetItem())
     {
         if (entries->GetItem()->form == apTargetStation)
@@ -74,12 +74,12 @@ void FalloutRadio_StartRadioConversation(BGSTalkingActivator* apTargetStation, T
         entries = entries->GetNext();
     }
     if (!station)
-        station = CreateRadioStationState(apTargetStation, false);
+        station = FalloutRadio_InitStation(apTargetStation, false);
     a = apTopic ? apTopic : GetTopicSubTypeName(7, 0);
     if (!station || station->form->FUN_00440da0())
         return;
     bool f = station->station.IsFlag20Set();
-    g_011dd5e8.BSCriticalSection_Enter("FalloutRadio::StartRadioConversation");
+    FalloutRadio_RadioUpdateCriticalSection.BSCriticalSection_Enter("FalloutRadio::StartRadioConversation");
     if (station->station.conversation)
         while (station->station.conversation->Conversation_NextItem())
         {
@@ -90,16 +90,16 @@ void FalloutRadio_StartRadioConversation(BGSTalkingActivator* apTargetStation, T
         station->station.state = 1;
         FalloutRadio_UpdateStation(station);
     }
-    if (DAT_011dd42c == station && DAT_011dd434)
+    if (FalloutRadio_pCurrentPipboyStation == station && DAT_011dd434)
     {
         DAT_011dd5bc.Stop();
         DAT_011dd5bc.Release();
         if (FalloutRadio_GetIsDialogueOnlyRadio())
         {
-            FUN_008304a0();
+            FalloutAudioMedia_MediaClose();
             FalloutAudioMedia_MediaSetRadio(true);
             FalloutAudioMedia::PlayMedia(MEDIATYPE_MEDIA_RADIO, 0, 1000, false, false, 0.0f, 0);
-            FUN_008304c0();
+            FalloutAudioMedia_MediaPlay();
         }
     }
     BSSimpleList<FalloutRadio::RadioReceiver*>* b = &station->receivers;
@@ -110,11 +110,11 @@ void FalloutRadio_StartRadioConversation(BGSTalkingActivator* apTargetStation, T
         receiver->sound.Release();
         b = b->GetNext();
     }
-    AdvanceConversation(station, a);
+    FalloutRadio_GetNextConversation(station, a);
     station->station.state = 0;
     station->station.conversation->Conversation_PrecacheSounds();
     station->station.conversation->Conversation_FirstItem();
-    if (!station->station.conversation->FUN_0083c820())
+    if (!station->station.conversation->DialogueItem_GetCurrentResponse())
     {
         delete station->station.conversation;
         station->station.conversation = 0;
@@ -122,24 +122,24 @@ void FalloutRadio_StartRadioConversation(BGSTalkingActivator* apTargetStation, T
     }
     else
     {
-        if (DAT_011dd42c == station && DAT_011dd434)
+        if (FalloutRadio_pCurrentPipboyStation == station && DAT_011dd434)
         {
             DAT_011dd5bc.Stop();
             DAT_011dd5bc.Release();
             if (FalloutRadio_GetIsDialogueOnlyRadio())
             {
-                FUN_008304a0();
+                FalloutAudioMedia_MediaClose();
                 FalloutAudioMedia_MediaSetRadio(true);
                 FalloutAudioMedia::PlayMedia(MEDIATYPE_MEDIA_RADIO, 0, 1000, false, false, 0.0f, 0);
-                FUN_008304c0();
+                FalloutAudioMedia_MediaPlay();
             }
         }
-        station->station.conversation->FUN_0083c820()->SelectDefaultResponseList();
+        station->station.conversation->DialogueItem_GetCurrentResponse()->SelectDefaultResponseList();
     }
     if (station->station.state > 1)
         station->station.state = 0;
     station->station.nextUpdate = BSAudio::BSAudio_QInstance()->GetSynchTime() + 50;
     station->station.SetFlag80(true);
     station->station.FalloutRadio_StationState_SetContBroadcast(f);
-    g_011dd5e8.FUN_004538c0();
+    FalloutRadio_RadioUpdateCriticalSection.BSCriticalSection_Leave();
 }

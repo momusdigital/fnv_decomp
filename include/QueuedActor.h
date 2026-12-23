@@ -7,5 +7,5 @@ class QueuedActor : public QueuedReference
 {
 public:
     void QueuedReference_QueueModels();
-    void QueueDismemberedLimbLoads();
+    void QueuedActor_QueueModels();
 };

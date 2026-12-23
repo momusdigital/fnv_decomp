@@ -76,8 +76,8 @@ int __fastcall Object_HasEqualFloatComponents(const float* pThis, int, const flo
     return pThis[0] == q[0] && pThis[1] == q[1] && pThis[2] == q[2] && pThis[3] == q[3];
 }
 
-void __cdecl FUN_00a57010();
-extern void* _DAT_01097054;
+void __cdecl NiInterpolator_Destructor();
+extern void* NiKeyBasedInterpolator_vftable_View; // src: EXE 0x01097054 (old: _DAT_01097054)
 
 struct FUN_00a3ca30_shell
 {
@@ -89,17 +89,17 @@ struct FUN_00a3ca30_shell
 // src: GUESS 0x00a3ca30 (confidence: low)
 void FUN_00a3ca30_shell::UpdateState_00a3ca30()
 {
-    m = &_DAT_01097054;
-    FUN_00a57010();
+    m = &NiKeyBasedInterpolator_vftable_View;
+    NiInterpolator_Destructor();
 }
 
-extern void* _DAT_011f3740;
+extern void* NiKeyBasedInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104cfc (old: _DAT_011f3740)
 
 // @fnv 0x00a3ca40
 // src: COMMUNITY 0x00a3ca40
 void* __cdecl NiKeyBasedInterpolator_GetRTTI()
 {
-    return &_DAT_011f3740;
+    return &NiKeyBasedInterpolator_ms_RTTI;
 }
 
 struct FUN_00a3e9a0_src
@@ -109,7 +109,7 @@ struct FUN_00a3e9a0_src
     unsigned int m_08;
 };
 
-class FUN_00a3e9a0_cls
+class NiPathInterpolator_View2 // src: XBOX_RETAIL_PDB 0x82ba4638 (old: FUN_00a3e9a0_cls)
 {
   public:
     unsigned int unk00;
@@ -127,21 +127,21 @@ class FUN_00a3e9a0_cls
     float GetAccumulatedValue();
 };
 
-void __cdecl _NiFree_00aa10f0(float* p);
-void* __cdecl _NiMalloc_00aa1070(unsigned int n);
+void __cdecl _NiFree_2(float* p);
+void* __cdecl _NiMalloc_2(unsigned int n);
 
 // If m_24 is negative, allocates a float array sized from m_18->m_08, fills running sums via FUN_00a3e680, stores the last value in m_24, and returns m_24.
 // @fnv 0x00a3e9a0
 // pdb: NiPathInterpolator::GetTotalPathLength | NiPathInterpolator.obj | retail, object-file gap fill, high
 // pdb locals: uiNumPathKeys, ePathType, ucSize, ui0, ui1, fLength
-float FUN_00a3e9a0_cls::GetAccumulatedValue()
+float NiPathInterpolator_View2::GetAccumulatedValue()
 {
     if (m_24 < 0.0f)
     {
         unsigned int count = m_18 ? m_18->m_08 : 0;
         unsigned int bytes = count * 4;
-        _NiFree_00aa10f0(m_20);
-        m_20 = (float*)_NiMalloc_00aa1070(bytes);
+        _NiFree_2(m_20);
+        m_20 = (float*)_NiMalloc_2(bytes);
         m_20[0] = 0.0f;
         unsigned int uiIndex = 0;
         unsigned int last = count - 1;

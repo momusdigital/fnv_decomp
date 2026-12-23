@@ -768,10 +768,10 @@ public:
     char HasAllTiles();
     bool HasFlag(unsigned int flag);
     void Enable(int mask, int set);
-    bool IsFlagSet_00740f10(unsigned int flag);
+    bool CaravanMenu_IsFlagSet(unsigned int flag);
 
     int GetClass_0073bb30();
-    void FUN_0073bba0();
+    void CaravanMenu_Destructor();
     void* Destroy(unsigned int flags);
     bool RebuildCardLists();
     void InitCaravanTable();

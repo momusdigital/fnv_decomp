@@ -54,7 +54,7 @@ public:
     void __thiscall ProcessBlock();
     void Unload();
     void UpdateTerrainNode(void* context, bool update);
-    void UpdateBlock(int flags, bool update);
+    void BGSTerrainNode_UpdateBlocks(int flags, bool update);
     void UpdateVisibility(SceneUpdate* scene);
     void UpdateVisibility(NiNode* scene);
     void UpdateVisibility(NiNode* scene, int unused);

@@ -101,25 +101,25 @@ void* AlchemyItem::CombatController_GetTarget()
     return (void*)unk0C0;
 }
 
-struct FUN_004029d0_shell : public AlchemyItem
+struct AlchemyItem_View2 : public AlchemyItem // src: XBOX_DEBUG_PDB 0x824a3df8 (old: FUN_004029d0_shell)
 {
     bool AlchemyItem_IsFlagSet(int);
 };
 
 // @fnv 0x004029d0
 // src: XBOX_PDB 0x004029d0
-bool FUN_004029d0_shell::AlchemyItem_IsFlagSet(int aiFlag)
+bool AlchemyItem_View2::AlchemyItem_IsFlagSet(int aiFlag)
 {
     return (*((unsigned char*)this + 0xbc) & aiFlag) != 0;
 }
 
-extern int DAT_01011d68;
+extern int BaseFormComponent_vftable; // src: EXE 0x01011d68 (old: DAT_01011d68)
 
 // @fnv 0x00402d30
 // src: EXE 0x00402d30
 int* __fastcall BaseFormComponent_BaseFormComponent(int* this_ptr)
 {
-    *this_ptr = (int)&DAT_01011d68;
+    *this_ptr = (int)&BaseFormComponent_vftable;
     return this_ptr;
 }
 
@@ -136,7 +136,7 @@ MagicItemObject::MagicItemObject()
 {}
 
 namespace fnv_004029b0 {
-struct FUN_004029d0_shell
+struct AlchemyItem_View2 // src: XBOX_DEBUG_PDB 0x824a3df8 (old: FUN_004029d0_shell)
 {
     bool AlchemyItem_IsFlagSet(int);
     bool AlchemyItem_IsAutoCalc();
@@ -145,7 +145,7 @@ struct FUN_004029d0_shell
 // @fnv 0x004029b0
 // src: COMMUNITY 0x004029b0
 // pdb: AlchemyItem::IsAutoCalc | AlchemyItem.obj | debug, upstream name already matches, high
-bool FUN_004029d0_shell::AlchemyItem_IsAutoCalc()
+bool AlchemyItem_View2::AlchemyItem_IsAutoCalc()
 {
     return !AlchemyItem_IsFlagSet(1);
 }
@@ -153,7 +153,7 @@ bool FUN_004029d0_shell::AlchemyItem_IsAutoCalc()
 
 void _Deallocate(void* p);
 
-struct FUN_00402b10_shell : BaseFormComponent
+struct AlchemyItem_View10 : BaseFormComponent // src: XBOX_RETAIL_PDB 0x822651d8 (confidence: medium) (old: FUN_00402b10_shell)
 {
     void* FreeAndMaybeDeallocate(unsigned int flags);
 };
@@ -161,7 +161,7 @@ struct FUN_00402b10_shell : BaseFormComponent
 // Calls BaseFormComponent::Free, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00402b10
 // pdb: AlchemyItem::`scalar deleting destructor' | AlchemyItem.obj | retail, object-file run extension, low
-void* FUN_00402b10_shell::FreeAndMaybeDeallocate(unsigned int flags)
+void* AlchemyItem_View10::FreeAndMaybeDeallocate(unsigned int flags)
 {
     BaseFormComponent::Free();
     if (flags & 1)
@@ -175,14 +175,14 @@ template <int N> struct EndianSizeTag
 
 void __cdecl BSEndian(int*, EndianSizeTag<2>);
 
-struct FUN_00403720_shell
+struct AlchemyItemData // src: XBOX_DEBUG_PDB 0x824a5038 (old: FUN_00403720_shell)
 {
     void __thiscall SwapEndian();
 };
 
 // @fnv 0x00403720
 // pdb: AlchemyItemData::Endian | AlchemyItem.obj | debug, object-file run extension, low
-void __thiscall FUN_00403720_shell::SwapEndian()
+void __thiscall AlchemyItemData::SwapEndian()
 {
     BSEndian((int*)this, EndianSizeTag<2>());
     BSEndian((int*)((char*)this + 8), EndianSizeTag<2>());
@@ -191,12 +191,12 @@ void __thiscall FUN_00403720_shell::SwapEndian()
 }
 
 namespace fnv_00402a90 {
-struct FUN_004029d0_shell
+struct AlchemyItem_View2 // src: XBOX_DEBUG_PDB 0x824a3df8 (old: FUN_004029d0_shell)
 {
     bool AlchemyItem_IsFlagSet(int);
 };
 
-struct FUN_00402a90_shell
+struct AlchemyItem_View8 // src: XBOX_RETAIL_PDB 0x82264e80 (old: FUN_00402a90_shell)
 {
     bool AlchemyItem_IsFood();
 };
@@ -204,19 +204,19 @@ struct FUN_00402a90_shell
 // @fnv 0x00402a90
 // src: COMMUNITY 0x00402a90
 // pdb: AlchemyItem::IsFood | AlchemyItem.obj | retail, upstream name already matches, high
-bool FUN_00402a90_shell::AlchemyItem_IsFood()
+bool AlchemyItem_View8::AlchemyItem_IsFood()
 {
-    return ((FUN_004029d0_shell*)((char*)this - 0x3c))->AlchemyItem_IsFlagSet(2) && !((EffectItemList*)this)->HasDetrimentalEffect();
+    return ((AlchemyItem_View2*)((char*)this - 0x3c))->AlchemyItem_IsFlagSet(2) && !((EffectItemList*)this)->HasDetrimentalEffect();
 }
 }  // namespace fnv_00402a90
 
 namespace fnv_00402ae0 {
-struct FUN_004029d0_shell
+struct AlchemyItem_View2 // src: XBOX_DEBUG_PDB 0x824a3df8 (old: FUN_004029d0_shell)
 {
     bool AlchemyItem_IsFlagSet(int);
 };
 
-struct FUN_00402ae0_shell
+struct AlchemyItem_View9 // src: XBOX_DEBUG_PDB 0x824a3fa0 (old: FUN_00402ae0_shell)
 {
     bool AlchemyItem_IsMedicine();
 };
@@ -224,9 +224,9 @@ struct FUN_00402ae0_shell
 // @fnv 0x00402ae0
 // src: COMMUNITY 0x00402ae0
 // pdb: AlchemyItem::IsMedicine | AlchemyItem.obj | debug, upstream name already matches, high
-bool FUN_00402ae0_shell::AlchemyItem_IsMedicine()
+bool AlchemyItem_View9::AlchemyItem_IsMedicine()
 {
-    return ((FUN_004029d0_shell*)((char*)this - 0x3c))->AlchemyItem_IsFlagSet(4);
+    return ((AlchemyItem_View2*)((char*)this - 0x3c))->AlchemyItem_IsFlagSet(4);
 }
 }  // namespace fnv_00402ae0
 
@@ -254,36 +254,36 @@ void* MagicItemObjectMembers::FreeAndMaybeDeallocate(unsigned int flags)
     return this;
 }
 
-struct S_0048a520
+struct TESModelTextureSwap_View7 // src: XBOX_RETAIL_PDB 0x822d1968 (old: S_0048a520)
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct FUN_0048e370_obj
+struct TESTexture_View6 // src: XBOX_DEBUG_PDB 0x825a5ce0 (old: FUN_0048e370_obj)
 {
     void TESTexture_Save(unsigned int);
 };
-struct FUN_0047a240_shell
+struct BGSMessageIcon_View // src: XBOX_DEBUG_PDB 0x82582538 (old: FUN_0047a240_shell)
 {
-    void FUN_0047a240(unsigned int);
+    void BGSMessageIcon_Save(unsigned int);
 };
-struct S_00477f20
+struct BGSDestructibleObjectForm_View10 // src: XBOX_RETAIL_PDB 0x822bebf8 (old: S_00477f20)
 {
-    void FUN_00477f20(void);
+    void BGSDestructibleObjectForm_Save(void);
 };
-struct FUN_0047b560_holder
+struct BGSPickupPutdownSounds_View // src: XBOX_RETAIL_PDB 0x822c3a08 (old: FUN_0047b560_holder)
 {
     void BGSPickupPutdownSounds_Save(void);
 };
-struct FUN_00479350_shell
+struct BGSEquipType_View2 // src: XBOX_DEBUG_PDB 0x82580900 (old: FUN_00479350_shell)
 {
     void BGSEquipType_Save(void);
 };
-struct FUN_00485e00_shell
+struct TESForm_View13 // src: XBOX_DEBUG_PDB 0x825965e0 (old: FUN_00485e00_shell)
 {
     void TESForm_SaveData(void);
 };
 
-struct FUN_00402f10_shell
+struct AlchemyItem_View11 // src: XBOX_RETAIL_PDB 0x822646d0 (old: FUN_00402f10_shell)
 {
     void AlchemyItem_SaveMagicItemComponents();
 };
@@ -291,20 +291,20 @@ struct FUN_00402f10_shell
 // @fnv 0x00402f10
 // src: XBOX_PDB 0x00402f10
 // pdb: AlchemyItem::SaveMagicItemComponents | AlchemyItem.obj | retail, upstream name already matches, high
-void FUN_00402f10_shell::AlchemyItem_SaveMagicItemComponents()
+void AlchemyItem_View11::AlchemyItem_SaveMagicItemComponents()
 {
-    ((S_0048a520*)((char*)this + 0x1c))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    ((FUN_0048e370_obj*)((char*)this + 0x3c))->TESTexture_Save(0x4e4f4349);
-    ((FUN_0047a240_shell*)((char*)this + 0x48))->FUN_0047a240(0x4f43494d);
-    ((TESScriptableForm*)((char*)this + 0x58))->Save_0048cca0();
-    ((S_00477f20*)((char*)this + 0x74))->FUN_00477f20();
-    ((FUN_0047b560_holder*)((char*)this + 0x7c))->BGSPickupPutdownSounds_Save();
-    ((FUN_00479350_shell*)((char*)this + 0x6c))->BGSEquipType_Save();
-    ((FUN_00485e00_shell*)((char*)this - 0x30))->TESForm_SaveData();
+    ((TESModelTextureSwap_View7*)((char*)this + 0x1c))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    ((TESTexture_View6*)((char*)this + 0x3c))->TESTexture_Save(0x4e4f4349);
+    ((BGSMessageIcon_View*)((char*)this + 0x48))->BGSMessageIcon_Save(0x4f43494d);
+    ((TESScriptableForm*)((char*)this + 0x58))->TESScriptableForm_Save();
+    ((BGSDestructibleObjectForm_View10*)((char*)this + 0x74))->BGSDestructibleObjectForm_Save();
+    ((BGSPickupPutdownSounds_View*)((char*)this + 0x7c))->BGSPickupPutdownSounds_Save();
+    ((BGSEquipType_View2*)((char*)this + 0x6c))->BGSEquipType_Save();
+    ((TESForm_View13*)((char*)this - 0x30))->TESForm_SaveData();
 }
 
 namespace fnv_00403790 {
-struct FUN_00403720_shell
+struct AlchemyItemData // src: XBOX_DEBUG_PDB 0x824a5038 (old: FUN_00403720_shell)
 {
     void SwapEndian();
 };
@@ -315,15 +315,15 @@ struct FUN_00403790_shell
 // @fnv 0x00403790
 void FUN_00403790_shell::CallNestedAtOffsetB8()
 {
-    ((FUN_00403720_shell*)((char*)this + 0xb8))->SwapEndian();
+    ((AlchemyItemData*)((char*)this + 0xb8))->SwapEndian();
 }
 }  // namespace fnv_00403790
 
 class TESObjectSTAT;
-extern TESObjectSTAT* DAT_011ca234;
-extern TESObjectSTAT* DAT_011ca238;
-extern TESObjectSTAT* DAT_011ca23c;
-struct H0050fb90
+extern TESObjectSTAT* pPlaneMarker; // src: XBOX_RETAIL_PDB 0x8306a318 (old: DAT_011ca234)
+extern TESObjectSTAT* pRoomMarker; // src: XBOX_RETAIL_PDB 0x8306a31c (old: DAT_011ca238)
+extern TESObjectSTAT* pPortalMarker; // src: XBOX_RETAIL_PDB 0x8306a320 (old: DAT_011ca23c)
+struct TESObject_View // src: XBOX_DEBUG_PDB 0x8266eb58 (old: H0050fb90)
 {
     int _FNV_GetFormType();
     bool TESObject_IsOcclusionMarker();
@@ -332,13 +332,13 @@ struct H0050fb90
 // @fnv 0x0050fb90
 // src: XBOX_PDB 0x0050fb90
 // pdb: TESObject::IsOcclusionMarker | TESObject.obj | debug, upstream name already matches, high
-bool H0050fb90::TESObject_IsOcclusionMarker()
+bool TESObject_View::TESObject_IsOcclusionMarker()
 {
     if (!this)
         return false;
-    if (_FNV_GetFormType() == 0x20 && (DAT_011ca238 == reinterpret_cast<TESObjectSTAT*>(this) ||
-                                       DAT_011ca234 == reinterpret_cast<TESObjectSTAT*>(this) ||
-                                       DAT_011ca23c == reinterpret_cast<TESObjectSTAT*>(this)))
+    if (_FNV_GetFormType() == 0x20 && (pRoomMarker == reinterpret_cast<TESObjectSTAT*>(this) ||
+                                       pPlaneMarker == reinterpret_cast<TESObjectSTAT*>(this) ||
+                                       pPortalMarker == reinterpret_cast<TESObjectSTAT*>(this)))
         return true;
     return false;
 }
@@ -369,7 +369,7 @@ struct AlchMsgIcon
 // The shared component does not yet declare this loader helper.
 struct ScriptableFormLoader : TESScriptableForm
 {
-    void FUN_0048cd90(TESBoundObject*);
+    void TESScriptableForm_InitItem(TESBoundObject*);
 };
 struct AlchEquip
 {
@@ -389,11 +389,11 @@ struct AlchPickup
     void FUN_006ecd40(unsigned int);
     void FUN_00403550(unsigned int);
 };
-void __cdecl FUN_004892d0(AlchTexSwap*, TESFile*);
-void __cdecl FUN_0048e3d0(AlchTexture*, TESFile*);
-void __cdecl FUN_0047a290(AlchMsgIcon*, TESFile*);
+void __cdecl TESModel_LoadModelChunk(AlchTexSwap*, TESFile*);
+void __cdecl TESTexture_LoadTextureChunk(AlchTexture*, TESFile*);
+void __cdecl BGSMessageIcon_LoadMessageIcon(AlchMsgIcon*, TESFile*);
 void __cdecl BGSDestructibleObjectForm_LoadChunk(AlchDestr*, TESFile*);
-struct FUN_00403280_t : TESBoundObject,
+struct AlchemyItem_View12 : TESBoundObject, // src: XBOX_RETAIL_PDB 0x822648d0 (old: FUN_00403280_t)
                         AlchBase30,
                         AlchTexSwap,
                         AlchTexture,
@@ -413,7 +413,7 @@ struct FUN_00403280_t : TESBoundObject,
 // pdb: AlchemyItem::LoadMagicItemChunk | AlchemyItem.obj | retail, upstream name already matches, high
 // pdb params: apFile, apChunkID
 // pdb locals: isize, pdata, tempint, itempint
-void FUN_00403280_t::AlchemyItem_LoadMagicItemChunk(TESFile* apFile, int apChunkID)
+void AlchemyItem_View12::AlchemyItem_LoadMagicItemChunk(TESFile* apFile, int apChunkID)
 {
     switch (apChunkID)
     {
@@ -421,26 +421,26 @@ void FUN_00403280_t::AlchemyItem_LoadMagicItemChunk(TESFile* apFile, int apChunk
     case 0x54444f4d:
     case 0x44444f4d:
     case 0x44534f4d:
-        FUN_004892d0(this, apFile);
+        TESModel_LoadModelChunk(this, apFile);
         break;
     case 0x53444f4d: {
         unsigned int uiChunkSize = apFile->GetField25C();
         char* pChunkData = (char*)_alloca(uiChunkSize);
-        apFile->FUN_00472890(pChunkData, uiChunkSize);
+        apFile->TESFile_GetChunkData_2(pChunkData, uiChunkSize);
         AlchTexSwap::UnpackTextureSwapChunkData(pChunkData, uiChunkSize, apFile->GetFormVersion());
         break;
     }
     case 0x4e4f4349:
-        FUN_0048e3d0(this, apFile);
+        TESTexture_LoadTextureChunk(this, apFile);
         break;
     case 0x4f43494d:
-        FUN_0047a290(this, apFile);
+        BGSMessageIcon_LoadMessageIcon(this, apFile);
         break;
     case 0x49524353: {
         unsigned int formID = 0;
         apFile->GetChunkData(&formID);
         TESScriptableForm::FUN_006ecd40(formID);
-        FUN_0048cd90(this);
+        TESScriptableForm_InitItem(this);
         break;
     }
     case 0x54534544:
@@ -475,7 +475,7 @@ struct LH
 {
     bool IsInList(int&);
 };
-struct FUN_004036d0_shell
+struct AlchemyItem_View4 // src: XBOX_RETAIL_PDB 0x82265000 (old: FUN_004036d0_shell)
 {
     bool AlchemyItem_IsWater();
     static TESForm* LookupFormByEditorID(const char*);
@@ -485,7 +485,7 @@ struct FUN_004036d0_shell
 // src: XBOX_RETAIL_PDB 0x004036d0
 // pdb: AlchemyItem::IsWater | AlchemyItem.obj | retail, string-set bridge, high
 // pdb locals: pFormList
-bool FUN_004036d0_shell::AlchemyItem_IsWater()
+bool AlchemyItem_View4::AlchemyItem_IsWater()
 {
     BGSListForm* pWaterList = (BGSListForm*)LookupFormByEditorID("WaterLIST");
     if (pWaterList)
@@ -556,7 +556,7 @@ struct PickupC
     int unk08;
 };
 
-struct FUN_00402820 : MagicItemObject,
+struct AlchemyItem_View : MagicItemObject, // src: XBOX_RETAIL_PDB 0x82265330 (old: FUN_00402820)
                       ModelTexSwapC,
                       IconC,
                       MessageIconC,
@@ -573,16 +573,17 @@ struct FUN_00402820 : MagicItemObject,
     int unk0C8;
     IconC icon;
 
-    FUN_00402820();
-    ~FUN_00402820();
+    AlchemyItem_View();
+    ~AlchemyItem_View();
     void SetFormType(int type);
     void InitData();
 };
 
 // Initializes the object by setting its form type to 0x2f and calling InitData.
 // @fnv 0x00402820
+// src: XBOX_RETAIL_PDB 0x82265330
 // pdb: AlchemyItem::AlchemyItem | AlchemyItem.obj | retail, call graph, medium
-FUN_00402820::FUN_00402820()
+AlchemyItem_View::AlchemyItem_View()
 {
     SetFormType(0x2f);
     InitData();
@@ -639,7 +640,7 @@ struct PickupPart
     int unk08;
     ~PickupPart();
 };
-struct FUN_00402d50 : MagicItemObject,
+struct AlchemyItem_View3 : MagicItemObject, // src: XBOX_DEBUG_PDB 0x824a4468 (old: FUN_00402d50)
                       ModelPart,
                       IconPart,
                       MessagePart,
@@ -656,10 +657,11 @@ struct FUN_00402d50 : MagicItemObject,
     int unkc8;
     IconPart icon;
     void ClearData();
-    ~FUN_00402d50();
+    ~AlchemyItem_View3();
 };
 // @fnv 0x00402d50
-FUN_00402d50::~FUN_00402d50()
+// src: XBOX_RETAIL_PDB 0x82264d30 (confidence: medium)
+AlchemyItem_View3::~AlchemyItem_View3()
 {
     ClearData();
 }
@@ -771,7 +773,7 @@ struct FUN_00403590_sub
     virtual unsigned int v28();
 };
 
-class FUN_00403590_cls
+class AlchemyItem_View13 // src: XBOX_RETAIL_PDB 0x82264b58 (old: FUN_00403590_cls)
 {
   public:
     bool AlchemyItem_CompareMagicItemData(int apCompare);
@@ -782,7 +784,7 @@ class FUN_00403590_cls
 // pdb: AlchemyItem::CompareMagicItemData | AlchemyItem.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: palchemy
-bool FUN_00403590_cls::AlchemyItem_CompareMagicItemData(int apCompare)
+bool AlchemyItem_View13::AlchemyItem_CompareMagicItemData(int apCompare)
 {
     char* pObject = (char*)FUN_00ec43fb(apCompare, 0, &DAT_01183140, &DAT_011830cc, 0);
     if (pObject == 0)

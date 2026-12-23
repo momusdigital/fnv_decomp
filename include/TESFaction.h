@@ -47,7 +47,7 @@ public:
     bool IsHiddenFlagSet();
     unsigned int GetFormID();
     bool GetEvil();
-    void ForwardCall_0047eb90(bool value);
+    void TESFaction_SetPCAnEnemy(bool value);
 
     FactionSaveData data;
     TESReputation* pReputation; // src: XBOX_RETAIL_PDB +0x38 (old: pReputationData)

@@ -68,22 +68,22 @@ unsigned char __fastcall NiFloatInterpolator_GetKeyStride(const void* self, int,
     return *(const unsigned char*)(p + 0x14);
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int pad;
 };
-extern GlobalObjectO2_00a7b610 g_011f3738;
+extern NiRTTI_View3 NiFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104cf4 (old: g_011f3738)
 
 // @fnv 0x00a3c380
 // src: COMMUNITY 0x00a3c380
-const GlobalObjectO2_00a7b610* __cdecl NiFloatInterpolator_GetRTTI()
+const NiRTTI_View3* __cdecl NiFloatInterpolator_GetRTTI()
 {
-    return &g_011f3738;
+    return &NiFloatInterpolator_ms_RTTI;
 }
 
 struct FloatDataHelper : NiFloatData
 {
-    void FUN_00a3cc40(float a, float b);
+    void NiFloatData_GuaranteeKeysAtStartAndEnd(float a, float b);
 };
 struct FloatInterpView
 {
@@ -91,7 +91,7 @@ struct FloatInterpView
     FloatDataHelper* m_spFloatData;
 };
 
-// If m_spFloatData is set, forwards the two float arguments to its FUN_00a3cc40 method.
+// If m_spFloatData is set, forwards the two float arguments to its NiFloatData_GuaranteeKeysAtStartAndEnd method.
 // @fnv 0x00a3c540
 // src: XBOX_PDB 0x00a3c540
 // pdb: NiFloatInterpolator::GuaranteeTimeRange | NiFloatInterpolator.obj | debug, upstream name already matches, high
@@ -99,10 +99,10 @@ struct FloatInterpView
 void __fastcall NiFloatInterpolator_GuaranteeTimeRange(FloatInterpView* self, int edx, float m_fStartTime, float m_fMaximumDistance)
 {
     if (self->m_spFloatData)
-        self->m_spFloatData->FUN_00a3cc40(m_fStartTime, m_fMaximumDistance);
+        self->m_spFloatData->NiFloatData_GuaranteeKeysAtStartAndEnd(m_fStartTime, m_fMaximumDistance);
 }
 
-struct FUN_00a3c500_shell : NiFloatInterpolator
+struct NiFloatInterpolator_View9 : NiFloatInterpolator // src: XBOX_RETAIL_PDB 0x82ba1d60 (old: FUN_00a3c500_shell)
 {
     void SetFloatValue(float value);
 };
@@ -111,7 +111,7 @@ struct FUN_00a3c500_shell : NiFloatInterpolator
 // @fnv 0x00a3c500
 // pdb: NiFloatInterpolator::SetPoseValue | NiFloatInterpolator.obj | debug, object-file gap fill, medium
 // pdb params: fPoseValue
-void FUN_00a3c500_shell::SetFloatValue(float value)
+void NiFloatInterpolator_View9::SetFloatValue(float value)
 {
     if (reinterpret_cast<NiPointer<NiFloatData>*>(reinterpret_cast<char*>(this) + 0x10)->m_pObject)
     {
@@ -121,12 +121,12 @@ void FUN_00a3c500_shell::SetFloatValue(float value)
     *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xc) = value;
 }
 
-extern char DAT_01096f34;
+extern char NiFloatInterpolator_vftable; // src: EXE 0x01096f34 (old: DAT_01096f34)
 extern float DAT_0109a918;
 
 extern void(__stdcall* FUN_00fdf1c0)(int);
 
-struct S_00a3c340_Class
+struct NiFloatInterpolator_View5 // src: XBOX_RETAIL_PDB 0x82ba1b40 (old: S_00a3c340_Class)
 {
     void* unk00;
     int unk04;
@@ -135,18 +135,18 @@ struct S_00a3c340_Class
     void* unk10;
     int unk14;
 
-    void FUN_00a3ca10();
-    S_00a3c340_Class* Initialize(int arg);
+    void NiKeyBasedInterpolator_Constructor();
+    NiFloatInterpolator_View5* Initialize(int arg);
 };
 
 // @fnv 0x00a3c340
 // pdb: NiFloatInterpolator::NiFloatInterpolator | NiFloatInterpolator.obj | retail, call graph, medium
 // pdb params: pkFloatData
-S_00a3c340_Class* S_00a3c340_Class::Initialize(int arg)
+NiFloatInterpolator_View5* NiFloatInterpolator_View5::Initialize(int arg)
 {
-    FUN_00a3ca10();
+    NiKeyBasedInterpolator_Constructor();
 
-    unk00 = &DAT_01096f34;
+    unk00 = &NiFloatInterpolator_vftable;
     unk0c = DAT_0109a918;
     unk10 = (void*)arg;
 
@@ -160,11 +160,11 @@ S_00a3c340_Class* S_00a3c340_Class::Initialize(int arg)
 }
 
 // NiFloatInterpolator::NiFloatInterpolator(float)
-class FUN_00a3c390 : public NiKeyBasedInterpolator
+class NiFloatInterpolator_View7 : public NiKeyBasedInterpolator // src: EXE 0x01096f34 (old: FUN_00a3c390)
 {
   public:
-    FUN_00a3c390(float fPoseValue);
-    virtual ~FUN_00a3c390();
+    NiFloatInterpolator_View7(float fPoseValue);
+    virtual ~NiFloatInterpolator_View7();
 
     float m_fFloatValue;
     NiPointer<NiFloatData> m_spFloatData;
@@ -173,15 +173,16 @@ class FUN_00a3c390 : public NiKeyBasedInterpolator
 
 // Constructs a float interpolator, initialising the pose value from the argument and clearing the float data pointer and the extra field.
 // @fnv 0x00a3c390
+// src: XBOX_RETAIL_PDB 0x82ba1be0
 // pdb: NiFloatInterpolator::NiFloatInterpolator | NiFloatInterpolator.obj | retail, call graph, medium
 // pdb params: pkFloatData
-FUN_00a3c390::FUN_00a3c390(float fPoseValue) : m_fFloatValue(fPoseValue), m_spFloatData(0), m_uiLastKeyIndex(0)
+NiFloatInterpolator_View7::NiFloatInterpolator_View7(float fPoseValue) : m_fFloatValue(fPoseValue), m_spFloatData(0), m_uiLastKeyIndex(0)
 {}
 
 namespace fnv_00a3c3f0 {
 extern const volatile float DAT_0109a918;
 
-struct NiFloatInterpolatorShell_00a3c3f0 : NiFloatInterpolator
+struct NiFloatInterpolator_View10 : NiFloatInterpolator // src: XBOX_DEBUG_PDB 0x83876700 (old: NiFloatInterpolatorShell_00a3c3f0)
 {
     unsigned char NiFloatInterpolator_GetChannelPosed(unsigned int usChannel) const;
 };
@@ -191,7 +192,7 @@ struct NiFloatInterpolatorShell_00a3c3f0 : NiFloatInterpolator
 // src: GAMEBRYO_LIB 0x00a3c3f0
 // pdb: NiFloatInterpolator::GetChannelPosed | NiFloatInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
-unsigned char NiFloatInterpolatorShell_00a3c3f0::NiFloatInterpolator_GetChannelPosed(unsigned int usChannel) const
+unsigned char NiFloatInterpolator_View10::NiFloatInterpolator_GetChannelPosed(unsigned int usChannel) const
 {
     if (m_spFloatData.m_pObject)
         return 0;
@@ -242,7 +243,7 @@ class FloatDataRangeOps : public NiFloatData
     void NiFloatData_GetSequenceData(float m_fStartTime, float m_fMaximumDistance, NiPointer<NiFloatData>& spNewData) const throw();
 };
 
-class A3C640Interpolator
+class NiFloatInterpolator_View // src: XBOX_RETAIL_PDB 0x82ba1f38 (old: A3C640Interpolator)
 {
   public:
     int unk00;
@@ -252,10 +253,10 @@ class A3C640Interpolator
     FloatDataRangeOps* m_spFloatData;
     unsigned int m_uiLastKeyIndex;
 
-    A3C640Interpolator* NiInterpolator_GetSequenceInterpolator(float fStartTime, float fEndTime) const throw();
+    NiFloatInterpolator_View* NiInterpolator_GetSequenceInterpolator(float fStartTime, float fEndTime) const throw();
     void SetFloatData(NiFloatData* pkFloatData) throw();
 
-    A3C640Interpolator* NiFloatInterpolator_GetSequenceInterpolator(float fStartTime, float fEndTime) const;
+    NiFloatInterpolator_View* NiFloatInterpolator_GetSequenceInterpolator(float fStartTime, float fEndTime) const;
 };
 
 // @fnv 0x00a3c640
@@ -263,9 +264,9 @@ class A3C640Interpolator
 // pdb: NiFloatInterpolator::GetSequenceInterpolator | NiFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fStartTime, fEndTime
 // pdb locals: pkSeqInterp, spNewFloatData
-A3C640Interpolator* A3C640Interpolator::NiFloatInterpolator_GetSequenceInterpolator(float fStartTime, float fEndTime) const
+NiFloatInterpolator_View* NiFloatInterpolator_View::NiFloatInterpolator_GetSequenceInterpolator(float fStartTime, float fEndTime) const
 {
-    A3C640Interpolator* pkSeqInterp = NiInterpolator_GetSequenceInterpolator(fStartTime, fEndTime);
+    NiFloatInterpolator_View* pkSeqInterp = NiInterpolator_GetSequenceInterpolator(fStartTime, fEndTime);
     if (m_spFloatData && pkSeqInterp)
     {
         NiPointer<NiFloatData> spNewFloatData;
@@ -294,14 +295,14 @@ FNV_FORCEINLINE BA3C6D0FloatKey* GetFloatKeys(const NiFloatData& data, unsigned 
 static const float NI_INFINITY = 3.402823466e+38f;
 static const float INVALID_FLOAT = -NI_INFINITY;
 
-class BA3C6D0Interpolator
+class NiFloatInterpolator_View6 // src: XBOX_RETAIL_PDB 0x82ba2020 (old: BA3C6D0Interpolator)
 {
   public:
     bool TimeHasChanged(float fTime) const
     {
         return m_fLastTime != fTime;
     }
-    bool EvaluateFloatAtTime(float fTime, void* pkInterpTarget, float& fValue);
+    bool NiFloatInterpolator_Update(float fTime, void* pkInterpTarget, float& fValue);
 
     int unk00;
     int unk04;
@@ -312,10 +313,11 @@ class BA3C6D0Interpolator
 };
 
 // @fnv 0x00a3c6d0
+// src: XBOX_RETAIL_PDB 0x82ba2020
 // pdb: NiFloatInterpolator::Update | NiFloatInterpolator.obj | debug, object-file run extension, low
 // pdb params: fTime, pkInterpTarget, fValue
 // pdb locals: uiNumKeys, pkKeys, ucSize, eType
-bool BA3C6D0Interpolator::EvaluateFloatAtTime(float fTime, void* pkInterpTarget, float& fValue)
+bool NiFloatInterpolator_View6::NiFloatInterpolator_Update(float fTime, void* pkInterpTarget, float& fValue)
 {
     if (!TimeHasChanged(fTime))
     {
@@ -344,7 +346,7 @@ bool BA3C6D0Interpolator::EvaluateFloatAtTime(float fTime, void* pkInterpTarget,
     return true;
 }
 
-struct FUN_00a3c780_cls : NiFloatInterpolator
+struct NiFloatInterpolator_View4 : NiFloatInterpolator // src: XBOX_DEBUG_PDB 0x83876bf8 (old: FUN_00a3c780_cls)
 {
     void CopyBase(NiFloatInterpolator* dst, unsigned int uiArg);
     void NiFloatInterpolator_CopyMembers(NiFloatInterpolator* pkDest, unsigned int kCloning);
@@ -354,7 +356,7 @@ struct FUN_00a3c780_cls : NiFloatInterpolator
 // src: GAMEBRYO_LIB 0x00a3c780
 // pdb: NiFloatInterpolator::CopyMembers | NiFloatInterpolator.obj | debug, upstream name already matches, high
 // pdb params: pkDest, kCloning
-void FUN_00a3c780_cls::NiFloatInterpolator_CopyMembers(NiFloatInterpolator* pkDest, unsigned int kCloning)
+void NiFloatInterpolator_View4::NiFloatInterpolator_CopyMembers(NiFloatInterpolator* pkDest, unsigned int kCloning)
 {
     CopyBase(pkDest, kCloning);
     *(volatile float*)&pkDest->m_fFloatValue = m_fFloatValue;
@@ -421,7 +423,7 @@ char* __cdecl C940GetViewerString(const char* pcName);
 char* __cdecl C940GetViewerString(const char* pcPrefix, float fValue);
 char* __cdecl C940GetViewerString(const char* pcPrefix, void* pvValue);
 
-class C940FloatInterpolator
+class NiFloatInterpolator_View3 // src: XBOX_RETAIL_PDB 0x82ba2268 (old: C940FloatInterpolator)
 {
   public:
     int unk00;
@@ -439,7 +441,7 @@ class C940FloatInterpolator
 // src: XBOX_PDB 0x00a3c940
 // pdb: NiFloatInterpolator::GetViewerStrings | NiFloatInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void C940FloatInterpolator::NiFloatInterpolator_GetViewerStrings(C940StringArray* pkStrings)
+void NiFloatInterpolator_View3::NiFloatInterpolator_GetViewerStrings(C940StringArray* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
     pkStrings->Add(C940GetViewerString(g_pcC940ClassName));
@@ -513,7 +515,7 @@ template <class T> FNV_FORCEINLINE void NiPointerAssign(NiPointer<T>& sp, T* pOb
 
 extern float DAT_0109a918;
 
-class FUN_00a3c420_cls : public NiFloatInterpolator
+class NiFloatInterpolator_View8 : public NiFloatInterpolator // src: XBOX_DEBUG_PDB 0x83876768 (confidence: medium) (old: FUN_00a3c420_cls)
 {
   public:
     void CollapseConstantKeys();
@@ -523,7 +525,7 @@ class FUN_00a3c420_cls : public NiFloatInterpolator
 // @fnv 0x00a3c420
 // pdb: NiFloatInterpolator::Collapse | NiFloatInterpolator.obj | debug, object-file gap fill, medium
 // pdb locals: uiNumKeys, pkKeys, ucSize, eType, bCollapse, fValue, ui
-void FUN_00a3c420_cls::CollapseConstantKeys()
+void NiFloatInterpolator_View8::CollapseConstantKeys()
 {
     if (m_spFloatData.m_pObject)
     {
@@ -560,7 +562,7 @@ void FUN_00a3c420_cls::CollapseConstantKeys()
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 extern float DAT_0109a918;
-class A3C8D0_Object : public NiKeyBasedInterpolator
+class NiFloatInterpolator_View13 : public NiKeyBasedInterpolator // src: EXE 0x01096f34 (old: A3C8D0_Object)
 {
   public:
     float m_0C;
@@ -571,7 +573,7 @@ class A3C8D0_Object : public NiKeyBasedInterpolator
     {
         return Object_DispatchCommandFour(size);
     }
-    A3C8D0_Object() : m_0C(DAT_0109a918), m_10(0)
+    NiFloatInterpolator_View13() : m_0C(DAT_0109a918), m_10(0)
     {}
     virtual void vf00();
     virtual unsigned short GetKeyChannelCount() const;
@@ -580,21 +582,21 @@ class A3C8D0_Object : public NiKeyBasedInterpolator
     virtual void vf58();
     virtual NiAnimationKey* GetChannelKeys(unsigned short) const;
     virtual unsigned char GetColorKeySize(unsigned short) const;
-    virtual void vf61(unsigned short);
+    virtual void NiBSplineInterpolator_GetAllocatedSize(unsigned short);
 };
-struct A3C8D0_Owner
+struct NiFloatInterpolator_View2 // src: XBOX_DEBUG_PDB 0x83876bf8 (old: A3C8D0_Owner)
 {
-    void NiFloatInterpolator_CopyMembers(A3C8D0_Object* pkDest, int kCloning);
-    A3C8D0_Object* CreateObject(int kCloning);
+    void NiFloatInterpolator_CopyMembers(NiFloatInterpolator_View13* pkDest, int kCloning);
+    NiFloatInterpolator_View13* CreateObject(int kCloning);
 };
-// Allocates an A3C8D0_Object, calls FUN_00a3c780 with the object and arg, and returns the object.
+// Allocates an NiFloatInterpolator_View13, calls FUN_00a3c780 with the object and arg, and returns the object.
 // @fnv 0x00a3c8d0
 // pdb: NiFloatInterpolator::CreateClone | NiFloatInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
-A3C8D0_Object* A3C8D0_Owner::CreateObject(int kCloning)
+NiFloatInterpolator_View13* NiFloatInterpolator_View2::CreateObject(int kCloning)
 {
-    A3C8D0_Object* object = new A3C8D0_Object;
+    NiFloatInterpolator_View13* object = new NiFloatInterpolator_View13;
     NiFloatInterpolator_CopyMembers(object, kCloning);
     return object;
 }

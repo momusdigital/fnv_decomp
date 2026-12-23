@@ -13,7 +13,7 @@ class PathingLocationArray
 
 extern TES* g_TES;
 const BSSimpleArray<const NavMeshInfo*, 1024>* Pathing_GetPotentialNavMeshInfoForLocation(TESObjectCELL*);
-const BSSimpleArray<const NavMeshInfo*, 1024>* ForwardToPathing(TESWorldSpace*, unsigned int);
+const BSSimpleArray<const NavMeshInfo*, 1024>* Pathing_GetPotentialNavMeshInfoForLocation_2(TESWorldSpace*, unsigned int);
 
 
 

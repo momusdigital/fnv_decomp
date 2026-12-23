@@ -147,7 +147,7 @@ struct S_00eb3d90_Sphere
     NiPoint3 m_kCenterPosition;
     float m_fSphereRadius;
 };
-struct S_00eb3d90
+struct NiBoxSphereIntersector // src: XBOX_RETAIL_PDB 0x82bdde20 (old: S_00eb3d90)
 {
     int unk00;
     int unk04;
@@ -191,7 +191,7 @@ struct S_00eb3d90
 // pdb: NiBoxSphereIntersector::ComputeContactInformation | NiBoxSphereIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1
 // pdb locals: kMCenter, i, fDeltaVSqr, fEpsilon, kNormal1, kV0Unit
-void S_00eb3d90::NiBoxSphereIntersector_ComputeContactInformation(const NiPoint3& kV0, const NiPoint3& kV1)
+void NiBoxSphereIntersector::NiBoxSphereIntersector_ComputeContactInformation(const NiPoint3& kV0, const NiPoint3& kV1)
 {
     if (m_type == 2)
     {

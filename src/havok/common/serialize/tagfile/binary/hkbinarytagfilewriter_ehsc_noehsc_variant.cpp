@@ -47,14 +47,14 @@ struct UnkHolder
     int c;
     void __thiscall ProcessEntries_00dbedb0(UnkRet*, int);
 };
-struct FUN_00dc0380
+struct Writer_ListenerCache // src: XBOX_DEBUG_PDB 0x83692798 (old: FUN_00dc0380)
 {
     BSAudio* p;
     UnkHolder unk;
     int a;
     int b;
     int c;
-    FUN_00dc0380(BSAudio* v);
+    Writer_ListenerCache(BSAudio* v);
 };
 struct ObjectHandle
 {
@@ -97,13 +97,13 @@ struct SoundEntry
 };
 struct Receiver
 {
-    void __thiscall FUN_009ba760(void* sound);
+    void __thiscall hkDataObject_Constructor(void* sound);
     void __thiscall hkDataObject_ctor(void* o);
 };
 struct Description
 {
     int __thiscall FUN_009ba980();
-    void __thiscall FUN_009ba810(ResourceKey* key);
+    void __thiscall hkDataObject_getHandle(ResourceKey* key);
 };
 struct ResourceLookup
 {
@@ -143,7 +143,7 @@ struct SubObject
     int m_i08;
     void AllocBufferIfNotFlagged(hkMemoryAllocator* apAllocator);
 };
-struct FUN_00dc03d0_cls
+struct NiPick_Results // src: XBOX_RETAIL_PDB 0x82bc4898 (old: FUN_00dc03d0_cls)
 {
     int unk00;
     SubObject m_kSub;
@@ -181,12 +181,12 @@ struct FUN_00dc05b0_writer
     int unk50;
     int unk54;
     Dc0380Layout audio;
-    void __thiscall FUN_00dc0500(int, int);
+    void __thiscall Writer_Constructor(int, int);
     void __thiscall WriteInt(unsigned int);
     void __thiscall WriteVarint(unsigned int, unsigned int);
     void __thiscall WriteReferencedObjectRecursively(int, int);
-    void __thiscall ProcessEntries_00dc00b0(int);
-    void __thiscall ProcessState_00dc0460();
+    void __thiscall Writer_writeObject(int);
+    void __thiscall Writer_Destructor();
 };
 struct CallbackTarget
 {
@@ -280,7 +280,7 @@ struct FUN_00dbec60_cls
     void hkMapBase_struct_hkCppTypeInfoHash_struct_hkRttiParser_Node_const_struct_hkCppTypeInfoHash_resizeTable(AllocOwner* alloc, int count);
 };
 extern "C" int __cdecl hkString_strLen(const char* s);
-struct DBED30StringMap
+struct hkCachedHashMap_View7 // src: XBOX_RETAIL_PDB 0x82a79748 (old: DBED30StringMap)
 {
     void* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -295,7 +295,7 @@ struct DBED30Writer
     int unk04;
     int unk08;
     int unk0C;
-    DBED30StringMap m_pStringFunctions;
+    hkCachedHashMap_View7 m_pStringFunctions;
 
     void WriteSigned64BitInteger(__int64 i);
     void WriteByteArray(const void* buf, int nbytes);
@@ -308,7 +308,7 @@ struct Rec_00dbf0d0
     int unk08;             // capacity (low 30 bits) + flags
     void __thiscall PackBitsToBytes(unsigned char* dest);
 };
-void __cdecl fnv_grow_00c908c0(int mem, Rec_00dbf0d0* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserve_2(int mem, Rec_00dbf0d0* array, int numElem, int sizeElem);
 void __cdecl fnv_memset_00ec61c0(void* dest, int ch, int count);
 extern int DAT_01011584;
 struct S_00dc0500_Flag
@@ -325,15 +325,15 @@ struct S_00dc0500_Opt
     S_00dc0500_Opt(const S_00dc0500_Opt& o) : b(o.b)
     {}
 };
-struct FUN_00d60830
+struct hkOArchive_View14 // src: XBOX_RETAIL_PDB 0x82a4f340 (old: FUN_00d60830)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00d60830(BSAudio* a1, S_00dc0500_Opt f);
+    hkOArchive_View14(BSAudio* a1, S_00dc0500_Opt f);
 };
-struct S_00dc0500_Str
+struct hkCachedHashMap_View22 // src: XBOX_RETAIL_PDB 0x82a79748 (old: S_00dc0500_Str)
 {
     int unk00;
     int unk04;
@@ -341,9 +341,9 @@ struct S_00dc0500_Str
     int unk0c;
     void __thiscall hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(int* key, int val);
 };
-struct FUN_00d87790 : S_00dc0500_Str
+struct hkCachedHashMap : hkCachedHashMap_View22 // src: XBOX_RETAIL_PDB 0x82a79748 (old: FUN_00d87790)
 {
-    FUN_00d87790(S_00dc0500_Flag ops);
+    hkCachedHashMap(S_00dc0500_Flag ops);
 };
 struct S_00dc0500_Holder : UnkHolder
 {
@@ -364,49 +364,49 @@ struct S_00dc0500_Arr
     S_00dc0500_Arr() : a(0), b(0), c(0x80000000)
     {}
 };
-struct FUN_00dc0500 : FUN_00d60830
+struct Writer_View : hkOArchive_View14 // src: XBOX_RETAIL_PDB 0x82abc2c0 (confidence: medium) (old: FUN_00dc0500)
 {
-    FUN_00d87790 m_10;
-    FUN_00d87790 m_20;
+    hkCachedHashMap m_10;
+    hkCachedHashMap m_20;
     int m_30;
     S_00dc0500_Holder m_34;
     S_00dc0500_Arr m_40;
     S_00dc0500_Arr m_4c;
-    FUN_00dc0380 m_58;
-    FUN_00dc0500(BSAudio* a1, BSAudio* a2);
+    Writer_ListenerCache m_58;
+    Writer_View(BSAudio* a1, BSAudio* a2);
 };
 inline void* operator new(size_t, void* p) throw()
 {
     return p;
 }
-struct S_dbf1a0_Map
+struct hkCachedHashMap_View12 // src: XBOX_RETAIL_PDB 0x82a79748 (old: S_dbf1a0_Map)
 {
     int unk00;
     int unk04;
     int __thiscall GetValue(const char* name, int defValue) throw();
     void __thiscall hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val) throw();
 };
-struct S_dbf1a0_Handle
+struct hkDataClass_View // src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium) (old: S_dbf1a0_Handle)
 {
     void* m_ptr;
-    S_dbf1a0_Handle(void* p) throw()
+    hkDataClass_View(void* p) throw()
     {
         SetField00(p);
     }
-    S_dbf1a0_Handle() throw()
+    hkDataClass_View() throw()
     {
         m_ptr = 0;
     }
-    ~S_dbf1a0_Handle() throw()
+    ~hkDataClass_View() throw()
     {
-        Object_DoNothing_00dba660();
+        hkDataClass_Destructor();
     }
 
     void __thiscall SetField00(void* p) throw();
-    void __thiscall Object_DoNothing_00dba660() throw();
+    void __thiscall hkDataClass_Destructor() throw();
     const char* __thiscall hkDataClass_getName() const throw();
     int __thiscall ForwardCall_00dba690() const throw();
-    S_dbf1a0_Handle __thiscall SetShiftedValue() const throw();
+    hkDataClass_View __thiscall SetShiftedValue() const throw();
     int __thiscall ForwardCall_00dba6f0() const throw();
     void __thiscall DispatchRecords(void* arr) const throw();
 };
@@ -482,7 +482,7 @@ template <typename T> struct S_dbf1a0_Array
             alloc._bufFree<T>(m_data, m_iCapacityState & 0x3fffffff);
     }
 };
-struct S_dbf1a0_Writer
+struct NiD3DUtility // src: XBOX_DEBUG_PDB 0x82f945f0 (old: S_dbf1a0_Writer)
 {
     int unk00;
     int unk04;
@@ -492,11 +492,11 @@ struct S_dbf1a0_Writer
     int unk14;
     int unk18;
     int unk1c;
-    S_dbf1a0_Map m_map;
+    hkCachedHashMap_View12 m_map;
 
     void __thiscall WriteVarint(__int64 val) throw();
     void __thiscall WriteString(const char* str) throw();
-    int WriteHandle(const S_dbf1a0_Handle& h) throw();
+    int WriteHandle(const hkDataClass_View& h) throw();
 };
 class hkMemoryAllocatorDBE8;
 struct hkPairKeyDBE8
@@ -545,7 +545,7 @@ struct Wrap
     __declspec(nothrow) void ReleaseStorage_00dbab70();
     __declspec(nothrow) void ReleaseStorage_00dba7f0();
     __declspec(nothrow) ObjC ProcessAndReturnValue_00dbac20() const;
-    __declspec(nothrow) void Object_DoNothing_00dba660();
+    __declspec(nothrow) void hkDataClass_Destructor();
     __declspec(nothrow) Wrap InvokeCallbackInto(int v) const;
     ~Wrap()
     {
@@ -565,10 +565,10 @@ struct ObjC
     void* m_00;
     __declspec(nothrow) int ForwardCall_00dba730();
     __declspec(nothrow) void hkDataClass_getAllMemberInfo(hkArrayBase<Rec>& minfos);
-    __declspec(nothrow) void Object_DoNothing_00dba660();
+    __declspec(nothrow) void hkDataClass_Destructor();
     ~ObjC()
     {
-        Object_DoNothing_00dba660();
+        hkDataClass_Destructor();
     }
 };
 struct __declspec(align(8)) Obj2
@@ -622,13 +622,13 @@ struct Host
     __declspec(nothrow) void WriteVarint(__int64 v);
     __declspec(nothrow) void HashUInt(float f);
     __declspec(nothrow) void WriteFloatArray(void* p, int v);
-    __declspec(nothrow) void ProcessEntries_00dc00b0(const StringHandle& v);
+    __declspec(nothrow) void Writer_writeObject(const StringHandle& v);
     __declspec(nothrow) void WriteString(int v);
     __declspec(nothrow) void hkOArchive_writeRaw(void* p, int n);
     __declspec(nothrow) int IsTruthy(Pair* p);
 };
 struct S_00dbfef0_A;
-struct S_00dbfef0_B;
+struct hkDataClass_View3;
 struct S_00dbfef0_X
 {
     int unk00;
@@ -643,22 +643,22 @@ struct S_00dbfef0_Node
     float InvokeVirtualMethod_00dbaa00();
     int DispatchToInterface(int n);
     int hkDataObject_Value_asString();
-    int GetWrappedDataObject(S_00dbfef0_B* out);
+    int GetWrappedDataObject(hkDataClass_View3* out);
     void GetResult(S_00dbfef0_A* out);
 };
-struct S_00dbfef0_B
+struct hkDataClass_View3 // src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium) (old: S_00dbfef0_B)
 {
     S_00dbfef0_X* p;
     void ReleaseStorage_00dba7f0();
     int hkDataClass_getName();
-    void Object_DoNothing_00dba660();
+    void hkDataClass_Destructor();
 };
 struct S_00dbfef0_A
 {
     S_00dbfef0_Node* p;
     int InvokeVirtualMethod_00dbac00();
     int ForwardCall_00dbac10();
-    void ProcessAndReturnValue_00dbac20(S_00dbfef0_B* b);
+    void ProcessAndReturnValue_00dbac20(hkDataClass_View3* b);
     void ReleaseStorage_00dbab70();
 };
 struct S_00dbfef0_Sub
@@ -682,8 +682,8 @@ struct S_00dbfef0_Visitor
     void WriteVarint(__int64 v);
     void WriteString(int v);
     void WriteArray(S_00dbfef0_A* a, int n);
-    void ProcessEntries_00dc00b0(int v);
-    void WriteNode(S_00dbfef0_Node* node, S_00dbfef0_B b);
+    void Writer_writeObject(int v);
+    void WriteNode(S_00dbfef0_Node* node, hkDataClass_View3 b);
 };
 
 struct ObjImpl;
@@ -784,11 +784,11 @@ struct ObjCloner
     DataWorld* m_pOwningWorld;
     HandleMap m_kHandleMap;
     PtrArrayLocalForm<DataObj*> m_objs;
-    DataObj AllocateStorage_00dbedd0(const DataObj& src);
+    DataObj Writer_ListenerCache_callListenerAndCache(const DataObj& src);
 };
 // @fnv 0x00dbedd0
-// src: GUESS 0x00dbedd0 (confidence: low)
-DataObj ObjCloner::AllocateStorage_00dbedd0(const DataObj& src)
+// src: XBOX_RETAIL_PDB 0x82aba678
+DataObj ObjCloner::Writer_ListenerCache_callListenerAndCache(const DataObj& src)
 {
     if (m_pOwningWorld && !src.GetObjectKind())
     {

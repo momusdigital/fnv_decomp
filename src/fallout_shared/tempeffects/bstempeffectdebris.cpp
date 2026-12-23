@@ -22,7 +22,7 @@ void BSTempEffectDebris::SetIsForegroundEffect(bool foregroundElement)
     m_bShouldDelete = foregroundElement;
 }
 
-struct FUN_0050e620_S
+struct SettingT_View9 // src: XBOX_DEBUG_PDB 0x8266be40 (old: FUN_0050e620_S)
 {
     void IOTask_SetPriority(unsigned char);
     void IOTask_SetPriority_Thunk(unsigned char abRef);
@@ -31,19 +31,19 @@ struct FUN_0050e620_S
 // src: GUESS 0x0050e620 (confidence: medium)
 // pdb: SettingT<INISettingCollection>::operator== | TESLight.obj | debug, call graph, high
 // pdb params: abRef
-void FUN_0050e620_S::IOTask_SetPriority_Thunk(unsigned char abRef)
+void SettingT_View9::IOTask_SetPriority_Thunk(unsigned char abRef)
 {
     IOTask_SetPriority(abRef);
 }
 
-void __fastcall UpdateState_0061bcf0(void* param_1);
+void __fastcall NiTLargeArray_Destructor_2(void* param_1);
 
 // @fnv 0x00618940
 // src: GUESS 0x00618940 (confidence: low)
 // pdb: NiTLargePrimitiveArray<TESTopicInfo *>::~NiTLargePrimitiveArray<TESTopicInfo *> | TESTopic.obj | debug, object-file run extension, low
 void __fastcall Object_ForwardCall_00618940(void* thisPtr)
 {
-    UpdateState_0061bcf0(thisPtr);
+    NiTLargeArray_Destructor_2(thisPtr);
 }
 
 struct BGSEntryPointFunctionData;
@@ -61,7 +61,7 @@ int FUN_009b3120_shell::retn2()
     return 2;
 }
 
-extern void* g_011d6a90;
+extern void* BSTempEffectDebris_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306e9a4 (old: g_011d6a90)
 
 struct FUN_00682ac0_shell
 {
@@ -71,7 +71,7 @@ struct FUN_00682ac0_shell
 // @fnv 0x00682ac0
 void* FUN_00682ac0_shell::GetGlobalPtr() const
 {
-    return &g_011d6a90;
+    return &BSTempEffectDebris_ms_RTTI;
 }
 
 struct GlobalObject_006836f0
@@ -79,7 +79,7 @@ struct GlobalObject_006836f0
     void __thiscall BSPointerListBase_BSTempEffectDebris_AddHead(void** p);
 };
 
-extern GlobalObject_006836f0 g_011d6a74;
+extern GlobalObject_006836f0 BSTempEffectDebris_DebrisLimitList; // src: XBOX_RETAIL_PDB 0x8301f020 (old: g_011d6a74)
 
 // @fnv 0x00683310
 // src: COMMUNITY 0x00683310
@@ -88,7 +88,7 @@ extern GlobalObject_006836f0 g_011d6a74;
 void BSTempEffectDebris_AddtoDebrisCounter(void* abDebrisObject)
 {
     if (abDebrisObject)
-        g_011d6a74.BSPointerListBase_BSTempEffectDebris_AddHead(&abDebrisObject);
+        BSTempEffectDebris_DebrisLimitList.BSPointerListBase_BSTempEffectDebris_AddHead(&abDebrisObject);
 }
 
 struct FUN_00683460_shell
@@ -134,16 +134,17 @@ bool FUN_00683480_shell::MatchesValue_Thunk(int aiValue)
 
 struct StandIn
 {
-    void FUN_00682f40();
-    void* FUN_00682ad0(unsigned int);
+    void BSTempEffectDebris_Destructor();
+    void* BSTempEffectDebris_ScalarDeletingDestructor(unsigned int);
 };
 void _delete(void*, unsigned int);
-// Calls FUN_00682f40, then if the low bit of flags is set frees this with _delete and returns this.
+// Calls BSTempEffectDebris_Destructor, then if the low bit of flags is set frees this with _delete and returns this.
 // @fnv 0x00682ad0
+// src: XBOX_DEBUG_PDB 0x828b1d78
 // pdb: BSTempEffectDebris::`scalar deleting destructor' | BSTempEffectDebris.obj | debug, object-file run extension, low
-void* StandIn::FUN_00682ad0(unsigned int flags)
+void* StandIn::BSTempEffectDebris_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00682f40();
+    this->BSTempEffectDebris_Destructor();
     if (flags & 1)
         _delete(this, 0x24);
     return this;
@@ -193,10 +194,10 @@ class MemberPtr
     int m_p;
 };
 
-class FUN_00682c40 : public EffectBase
+class BSTempEffectDebris_View2 : public EffectBase // src: EXE 0x0106986c (old: FUN_00682c40)
 {
   public:
-    FUN_00682c40(int iArg, float fArg, int iVal, int a4, int a5, int a6, int a7, int a8, float f9, bool b10, char c11);
+    BSTempEffectDebris_View2(int iArg, float fArg, int iVal, int a4, int a5, int a6, int a7, int a8, float f9, bool b10, char c11);
     virtual void v0();
     void SpawnDebris(int a4, int a5, int a6, int a7, int a8, float f9, bool b10);
 
@@ -208,9 +209,10 @@ class FUN_00682c40 : public EffectBase
 
 // Constructs the effect: initialises the base and member pointer, stores iVal and c11, clears m_21, then calls SpawnDebris with the remaining arguments.
 // @fnv 0x00682c40
+// src: XBOX_RETAIL_PDB 0x82482fb0
 // pdb: BSTempEffectDebris::BSTempEffectDebris | BSTempEffectDebris.obj | debug, object-file run extension, low
 // pdb params: apCell, afLifetime, apFilename, apSourceRef, aPosition, aRotation, aStartLinearVelocity, aStartAngularVelocity, afScale, bUseCache, abAddDebrisCount
-FUN_00682c40::FUN_00682c40(int iArg, float fArg, int iVal, int a4, int a5, int a6, int a7, int a8, float f9, bool b10,
+BSTempEffectDebris_View2::BSTempEffectDebris_View2(int iArg, float fArg, int iVal, int a4, int a5, int a6, int a7, int a8, float f9, bool b10,
                            char c11)
     : EffectBase(iArg, fArg), m_18(0)
 {
@@ -223,7 +225,7 @@ FUN_00682c40::FUN_00682c40(int iArg, float fArg, int iVal, int a4, int a5, int a
 
 class B83330Item;
 
-class B83330List
+class ItemChange_View // src: XBOX_DEBUG_PDB 0x824b0950 (old: B83330List)
 {
   public:
     bool IsEmpty();
@@ -233,14 +235,15 @@ class B83330List
     B83330Item*& GetNext(void*& pkPos);
 };
 
-extern B83330List g_kB83330Menus;
+extern ItemChange_View g_kB83330Menus;
 
 // Removes pkItem from g_kB83330Menus by scanning the list until the matching entry is found and erased.
 // @fnv 0x00683330
+// src: XBOX_RETAIL_PDB 0x824829c8
 // pdb: BSTempEffectDebris::RemoveFromDebrisCounter | BSTempEffectDebris.obj | debug, object-file gap fill, medium
 // pdb params: abDebrisObject
 // pdb locals: bfound, iter
-void __cdecl RemoveMenuEntry(B83330Item* pkItem)
+void __cdecl BSTempEffectDebris_RemoveFromDebrisCounter(B83330Item* pkItem)
 {
     if (pkItem && !g_kB83330Menus.IsEmpty())
     {
@@ -266,7 +269,7 @@ typedef NiTListItem<void* > C683550Item;
 
 typedef void* C683550Iterator;
 
-class C683550PointerList
+class BSPointerListBase_View // src: XBOX_DEBUG_PDB 0x8281fb98 (old: C683550PointerList)
 {
   public:
     virtual void vfunc00();
@@ -285,7 +288,7 @@ class C683550PointerList
 // RemovePos
 // Removes the node at the given iterator position, advancing the iterator, and returns the stored element.
 // @fnv 0x00683550
-void* C683550PointerList::RemoveAt(C683550Iterator& kPos)
+void* BSPointerListBase_View::RemoveAt(C683550Iterator& kPos)
 {
     C683550Item* pkNode = (C683550Item*)kPos;
 
@@ -314,15 +317,15 @@ void* C683550PointerList::RemoveAt(C683550Iterator& kPos)
     return element;
 }
 
-struct FUN_006827b0
+struct BSTempEffect_View // src: XBOX_RETAIL_PDB 0x82482040 (old: FUN_006827b0)
 {
-    virtual ~FUN_006827b0();
+    virtual ~BSTempEffect_View();
     unsigned int unk04;
     float unk08;
     TESObjectCELL* unk0c;
     float unk10;
     unsigned char unk14;
-    FUN_006827b0(TESObjectCELL*, float);
+    BSTempEffect_View(TESObjectCELL*, float);
 };
 struct Ptr682
 {
@@ -340,26 +343,27 @@ struct B006815c0
 {
     float m00, m01, m02, m03, m04, m05, m06, m07, m08;
     B006815c0();
-    void FUN_00a59780(float, float, float);
+    void NiMatrix3_FromEulerAnglesZYX(float, float, float);
 };
 float NiATan2(float, float);
-struct FUN_00682b00 : FUN_006827b0
+struct BSTempEffectDebris_View : BSTempEffect_View // src: EXE 0x0106986c (old: FUN_00682b00)
 {
     Ptr682 node;
     const char* filename;
     bool useCounter;
     bool forceDelete;
-    virtual ~FUN_00682b00();
+    virtual ~BSTempEffectDebris_View();
     void SpawnDebris(void*, void*, B006815c0*, void*, void*, float, unsigned char);
-    FUN_00682b00(TESObjectCELL*, float, const char*, void*, void*, Vec682*, void*, void*, float, unsigned char, bool);
+    BSTempEffectDebris_View(TESObjectCELL*, float, const char*, void*, void*, Vec682*, void*, void*, float, unsigned char, bool);
 };
 // @fnv 0x00682b00
+// src: XBOX_RETAIL_PDB 0x82482e68
 // pdb: BSTempEffectDebris::BSTempEffectDebris | BSTempEffectDebris.obj | debug, object-file run extension, low
 // pdb params: apCell, afLifetime, apFilename, apSourceRef, aPosition, aDirection, aStartLinearVelocity, aStartAngularVelocity, afScale, bUseCache, abAddDebrisCount
 // pdb locals: dir, fz, particleRot, fxy
-FUN_00682b00::FUN_00682b00(TESObjectCELL* cell, float duration, const char* name, void* p4, void* p5, Vec682* direction,
+BSTempEffectDebris_View::BSTempEffectDebris_View(TESObjectCELL* cell, float duration, const char* name, void* p4, void* p5, Vec682* direction,
                            void* p7, void* p8, float f, unsigned char flag, bool abUseCounter)
-    : FUN_006827b0(cell, duration), node(0)
+    : BSTempEffect_View(cell, duration), node(0)
 {
     node.FUN_0066b0d0(0);
     filename = name;
@@ -370,7 +374,7 @@ FUN_00682b00::FUN_00682b00(TESObjectCELL* cell, float duration, const char* name
     float owner = scene.z;
     scene.z = 0.0f;
     float active = scene.FUN_00457990();
-    existing.FUN_00a59780(NiATan2(scene.x, scene.y), 0.0f, -NiATan2(owner, active));
+    existing.NiMatrix3_FromEulerAnglesZYX(NiATan2(scene.x, scene.y), 0.0f, -NiATan2(owner, active));
     SpawnDebris(p4, p5, &existing, p7, p8, f, flag);
 }
 
@@ -462,9 +466,9 @@ struct CellContext
 };
 struct SceneObject
 {
-    SceneObject* FUN_00a5d2c0(CloneContext&);
+    SceneObject* NiObject_Clone(CloneContext&);
     void NiAVObject_SetTranslate(int);
-    void SetRotate_0043fa80(int);
+    void NiAVObject_SetRotate(int);
     void NiAVObject_SetScale(float);
     void UpdateProperties();
     void NiAVObject_Update(UpdateContext&);
@@ -483,21 +487,21 @@ struct QueueService
 };
 struct EffectRegistry
 {
-    void ProcessLists_AddTempEffect(FUN_00682c40*);
+    void ProcessLists_AddTempEffect(BSTempEffectDebris_View2*);
 };
-extern ModelService* g_011c3b3c;
-extern QueueService* g_011dea10;
-extern EffectRegistry g_011e0e80;
-extern float DAT_011c3c08;
+extern ModelService* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: g_011c3b3c)
+extern QueueService* tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: g_011dea10)
+extern EffectRegistry ReferenceProcessLists_View; // src: XBOX_RETAIL_PDB 0x83079b50 (old: g_011e0e80)
+extern float fCellAppTime; // src: XBOX_RETAIL_PDB 0x83063fd0 (old: DAT_011c3c08)
 void BSShaderManager_SetObjectTypeRecurse(SceneObject*, int);
 void TESHavokUtilities_AddVelocity(SceneObject*, int, bool);
 void TESHavokUtilities_AddAngularVelocity(SceneObject*, int, bool);
 void BSTempEffectDebris_LimitDebrisObjects();
-struct DebrisEffect : FUN_00682c40
+struct DebrisEffect : BSTempEffectDebris_View2
 {
     void FUN_007e6580(bool);
-    CellContext* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void AttachCollisionObject(int);
+    CellContext* TESForm_GetFormID();
+    void BSTempEffectDebris_InitHavok(int);
     void SpawnDebris(int a4, int a5, int a6, int a7, int a8, float f9, bool b10);
 };
 // @fnv 0x00682d10
@@ -507,35 +511,35 @@ struct DebrisEffect : FUN_00682c40
 void DebrisEffect::SpawnDebris(int a4, int a5, int a6, int a7, int a8, float f9, bool abUseQueue)
 {
     FUN_007e6580(false);
-    SceneObject* update = g_011c3b3c->ModelLoader_LoadFile(m_1c, 0, true, false, false, false);
+    SceneObject* update = pModelLoader->ModelLoader_LoadFile(m_1c, 0, true, false, false, false);
     if (abUseQueue)
     {
-        if (g_011dea10)
-            g_011dea10->FindMatchingNode(update, &m_18);
+        if (tes)
+            tes->FindMatchingNode(update, &m_18);
         else
             m_18.FUN_0066b0d0(0);
     }
     else
     {
         CloneContext clone(1.0f);
-        m_18.FUN_0066b0d0((int)update->FUN_00a5d2c0(clone));
+        m_18.FUN_0066b0d0((int)update->NiObject_Clone(clone));
     }
-    if (!static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis() || !GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+    if (!static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis() || !TESForm_GetFormID())
         return;
-    SceneNode* model = GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetDynamicNode();
+    SceneNode* model = TESForm_GetFormID()->GetDynamicNode();
     if (model)
         model->AttachChildInAvailableSlot(static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis(), true);
     static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(a5);
-    static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis()->SetRotate_0043fa80(a6);
+    static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis()->NiAVObject_SetRotate(a6);
     static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis()->NiAVObject_SetScale(f9);
     BSShaderManager_SetObjectTypeRecurse(static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis(), 5);
-    AttachCollisionObject(a4);
+    BSTempEffectDebris_InitHavok(a4);
     static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis()->UpdateProperties();
-    UpdateContext node(DAT_011c3c08, true, false);
+    UpdateContext node(fCellAppTime, true, false);
     static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis()->NiAVObject_Update(node);
     TESHavokUtilities_AddVelocity(static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis(), a7, true);
     TESHavokUtilities_AddAngularVelocity(static_cast<ScenePointer&>(m_18).Modelloader_GetReferencedThis(), a8, true);
-    g_011e0e80.ProcessLists_AddTempEffect(this);
+    ReferenceProcessLists_View.ProcessLists_AddTempEffect(this);
     if ((unsigned char)m_20)
     {
         BSTempEffectDebris_AddtoDebrisCounter(this);
@@ -634,7 +638,7 @@ struct DebrisCounter
 {
     bool IsEnabled(int arg);
 };
-extern DebrisCounter g_011c3ea4;
+extern DebrisCounter iNumHWThreads; // src: XBOX_RETAIL_PDB 0x82ffa730 (old: g_011c3ea4)
 
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 struct TaskQueueInterface
@@ -646,10 +650,10 @@ struct TaskQueueInterface
 void bhkWorld_Activate(NiAVObject* apObject, bool abActivate, bool abRecurse, int c);
 void bhkWorld_RemoveObjects(NiAVObject* apObject, bool abRecurse, int abForce);
 
-class FUN_00682f40 : public BSTempEffect
+class BSTempEffectDebris_View3 : public BSTempEffect // src: EXE 0x0106986c (old: FUN_00682f40)
 {
   public:
-    virtual ~FUN_00682f40();
+    virtual ~BSTempEffectDebris_View3();
 
     DebrisPtr<DebrisNode> m_pSceneObject;
     const char* pFilename;
@@ -659,8 +663,9 @@ class FUN_00682f40 : public BSTempEffect
 };
 
 // @fnv 0x00682f40
+// src: XBOX_DEBUG_PDB 0x828b2288
 // pdb: BSTempEffectDebris::~BSTempEffectDebris | BSTempEffectDebris.obj | debug, object-file run extension, low
-FUN_00682f40::~FUN_00682f40()
+BSTempEffectDebris_View3::~BSTempEffectDebris_View3()
 {
     if (pFilename)
         g_modelLoader->QueueModelLoad((char*)pFilename, false, 1);
@@ -668,7 +673,7 @@ FUN_00682f40::~FUN_00682f40()
     {
         ((DebrisNode*)m_pSceneObject)->GetDebrisManager()->RemoveDebris(m_pSceneObject);
     }
-    if (g_011c3ea4.IsEnabled(1))
+    if (iNumHWThreads.IsEnabled(1))
     {
         bhkWorld_Activate(m_pSceneObject, true, true, 0);
         bhkWorld_RemoveObjects(m_pSceneObject, true, 0);
@@ -678,7 +683,7 @@ FUN_00682f40::~FUN_00682f40()
         TaskQueueInterface::GetInstance()->QueueHavokRemove(m_pSceneObject);
     }
     if (m_bForegroundEffect)
-        RemoveMenuEntry((B83330Item*)this);
+        BSTempEffectDebris_RemoveFromDebrisCounter((B83330Item*)this);
     m_pSceneObject = 0;
 }
 
@@ -686,7 +691,7 @@ struct GlobalObject_0040e0b0
 {
     float* Float();
 };
-extern GlobalObject_0040e0b0 g_011cfbfc;
+extern GlobalObject_0040e0b0 fDebrisFadeTime; // src: XBOX_RETAIL_PDB 0x83017498 (old: g_011cfbfc)
 extern const double _gModifierZero;
 
 struct FaceGenForm
@@ -706,8 +711,8 @@ struct WorldNode
     virtual void v001();
     virtual void v002();
     virtual WorldNode* IsSceneNode();
-    unsigned int FUN_0043b480();
-    WorldObj* FUN_0043b4a0(int i);
+    unsigned int NiNode_GetArrayCount();
+    WorldObj* NiNode_GetAt(int i);
 };
 struct WorldFade
 {
@@ -786,7 +791,7 @@ struct WorldActor
     virtual void v062();
     virtual void v063();
     virtual bool IsCollidable();
-    WorldFilter FUN_00931ed0();
+    WorldFilter MobileObject_DeleteCurrentProcess();
 };
 struct WorldHavok
 {
@@ -846,7 +851,7 @@ struct WorldHavok
     virtual void AddObject(WorldObj* pkObj, WorldNode* pk3D);
 };
 struct WorldCell;
-extern const void* const DAT_011f9140;
+extern const void* const BSFadeNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091eec (old: DAT_011f9140)
 WorldFade* NiObject_DynamicCast(const void* pkRTTI, WorldNode* pkObj);
 unsigned int bhkNiCollisionObject_GetbhkNiCollisionObject(WorldObj* pkObj);
 WorldHavok* __fastcall TESObjectCELL_GetbhkWorld(WorldCell* pkCell);
@@ -892,8 +897,8 @@ struct FUN_00683190_shell
     virtual void v036();
     virtual void v037();
     virtual WorldNode* Get3D();
-    WorldCell* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void AttachCollisionObject(WorldActor* pkActor);
+    WorldCell* TESForm_GetFormID();
+    void BSTempEffectDebris_InitHavok(WorldActor* pkActor);
 };
 // @fnv 0x006830a0
 // src: COMMUNITY 0x006830a0
@@ -912,13 +917,13 @@ bool BSFaceGenKeyframe::BSTempEffectDebris_Update(float afTimeDelta)
         float delta8 = GetTime() - ActorPackage_GetPackageStartTime();
         if (delta8 >= _gModifierZero)
         {
-            if (delta8 <= *g_011cfbfc.Float())
+            if (delta8 <= *fDebrisFadeTime.Float())
             {
                 FaceGenForm* obj2 = reinterpret_cast<FaceGenForm*>(reinterpret_cast<FUN_00683190_shell*>(this)->Get3D());
                 void* b = obj2 ? obj2->GetForm() : 0;
                 if (b)
                 {
-                    float v_ = delta8 / *g_011cfbfc.Float();
+                    float v_ = delta8 / *fDebrisFadeTime.Float();
                     RecursiveSetPropertyFadeAlpha(b, v_);
                 }
             }
@@ -929,16 +934,17 @@ bool BSFaceGenKeyframe::BSTempEffectDebris_Update(float afTimeDelta)
 
 // Resolves the object from the 3D node (via fade or child nodes), then adds it to the cell's havok world with the actor's collision filter.
 // @fnv 0x00683190
+// src: XBOX_RETAIL_PDB 0x82482800
 // pdb: BSTempEffectDebris::InitHavok | BSTempEffectDebris.obj | debug, object-file gap fill, medium
 // pdb params: apSourceRef
 // pdb locals: pav, tempAutoEvent, proot, pn, pcol, pcell, pw, pactor
-void FUN_00683190_shell::AttachCollisionObject(WorldActor* pkActor)
+void FUN_00683190_shell::BSTempEffectDebris_InitHavok(WorldActor* pkActor)
 {
     WorldNode* pk3D = Get3D();
     WorldObj* pkObj = (WorldObj*)pk3D;
     if (pk3D)
     {
-        WorldNode* pkNode = (WorldNode*)NiObject_DynamicCast(&DAT_011f9140, pk3D);
+        WorldNode* pkNode = (WorldNode*)NiObject_DynamicCast(&BSFadeNode_ms_RTTI, pk3D);
         if (pkNode)
         {
             pkObj = ((WorldFade*)pkNode)->NiNode_GetAtChecked(false);
@@ -947,17 +953,17 @@ void FUN_00683190_shell::AttachCollisionObject(WorldActor* pkActor)
         {
             pkNode = pk3D->IsSceneNode();
             unsigned int uiObjType = bhkNiCollisionObject_GetbhkNiCollisionObject(pkObj);
-            if (!uiObjType && pkNode && pkNode->FUN_0043b480() && pkNode->FUN_0043b4a0(0))
+            if (!uiObjType && pkNode && pkNode->NiNode_GetArrayCount() && pkNode->NiNode_GetAt(0))
             {
-                pkObj = pkNode->FUN_0043b4a0(0);
+                pkObj = pkNode->NiNode_GetAt(0);
                 unsigned int uiChildType = bhkNiCollisionObject_GetbhkNiCollisionObject(pkObj);
-                if (!uiChildType && pkNode && pkNode->FUN_0043b480() > 1 && pkNode->FUN_0043b4a0(1))
-                    pkObj = pkNode->FUN_0043b4a0(1);
+                if (!uiChildType && pkNode && pkNode->NiNode_GetArrayCount() > 1 && pkNode->NiNode_GetAt(1))
+                    pkObj = pkNode->NiNode_GetAt(1);
             }
         }
         if (pkObj)
         {
-            WorldCell* pkCell = GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            WorldCell* pkCell = TESForm_GetFormID();
             if (pkCell)
             {
                 WorldHavok* pkWorld = TESObjectCELL_GetbhkWorld(pkCell);
@@ -966,7 +972,7 @@ void FUN_00683190_shell::AttachCollisionObject(WorldActor* pkActor)
                     if (pkActor && pkActor->IsCollidable())
                     {
                         WorldActor* pkCollider = pkActor;
-                        bhkWorld_SetGroup(pkObj, pkCollider->FUN_00931ed0().CFilter_GetGroup(), 1, 1);
+                        bhkWorld_SetGroup(pkObj, pkCollider->MobileObject_DeleteCurrentProcess().CFilter_GetGroup(), 1, 1);
                     }
                     pkWorld->AddObject(pkObj, pk3D);
                 }
@@ -975,18 +981,18 @@ void FUN_00683190_shell::AttachCollisionObject(WorldActor* pkActor)
     }
 }
 
-extern void* g_011cf3e4;
+extern void* iDebrisMaxCount; // src: XBOX_RETAIL_PDB 0x830174a4 (old: g_011cf3e4)
 
 struct FUN_006833b0_glob
 {
     bool IsFieldCZero();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
     void* FUN_0044ddc0();
     void* GetSecondField(void* p);
     void** AddEight(void* p);
 };
 
-struct FUN_006833b0_cf
+struct Setting_View26 // src: XBOX_DEBUG_PDB 0x824b2150 (confidence: medium) (old: FUN_006833b0_cf)
 {
     unsigned int* Setting_Int();
 };
@@ -1006,17 +1012,17 @@ void BSTempEffectDebris_LimitDebrisObjects()
     void* p2;
     void* r;
 
-    if (!reinterpret_cast<FUN_006833b0_glob*>(&g_011d6a74)->IsFieldCZero())
+    if (!reinterpret_cast<FUN_006833b0_glob*>(&BSTempEffectDebris_DebrisLimitList)->IsFieldCZero())
     {
-        if (reinterpret_cast<FUN_006833b0_glob*>(&g_011d6a74)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() >
-            *reinterpret_cast<FUN_006833b0_cf*>(&g_011cf3e4)->Setting_Int())
+        if (reinterpret_cast<FUN_006833b0_glob*>(&BSTempEffectDebris_DebrisLimitList)->TESForm_GetFormID() >
+            *reinterpret_cast<Setting_View26*>(&iDebrisMaxCount)->Setting_Int())
         {
-            n = reinterpret_cast<FUN_006833b0_glob*>(&g_011d6a74)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() -
-                *reinterpret_cast<FUN_006833b0_cf*>(&g_011cf3e4)->Setting_Int();
-            for (p2 = reinterpret_cast<FUN_006833b0_glob*>(&g_011d6a74)->FUN_0044ddc0(); p2 != 0 && n > 0;
-                 p2 = reinterpret_cast<FUN_006833b0_glob*>(&g_011d6a74)->GetSecondField(p2))
+            n = reinterpret_cast<FUN_006833b0_glob*>(&BSTempEffectDebris_DebrisLimitList)->TESForm_GetFormID() -
+                *reinterpret_cast<Setting_View26*>(&iDebrisMaxCount)->Setting_Int();
+            for (p2 = reinterpret_cast<FUN_006833b0_glob*>(&BSTempEffectDebris_DebrisLimitList)->FUN_0044ddc0(); p2 != 0 && n > 0;
+                 p2 = reinterpret_cast<FUN_006833b0_glob*>(&BSTempEffectDebris_DebrisLimitList)->GetSecondField(p2))
             {
-                r = *reinterpret_cast<FUN_006833b0_glob*>(&g_011d6a74)->AddEight(p2);
+                r = *reinterpret_cast<FUN_006833b0_glob*>(&BSTempEffectDebris_DebrisLimitList)->AddEight(p2);
                 if (r != 0)
                 {
                     reinterpret_cast<FUN_006833b0_item*>(r)->SetFlag(1);

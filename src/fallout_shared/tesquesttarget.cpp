@@ -63,18 +63,19 @@ TESObjectREFR* RegionObjectEntry::GetReference(bool abAllowPickUpActor)
 }
 
 #include "../../include/PathingPath.h"
-struct FUN_0060ff70
+struct TESQuestTarget_View // src: XBOX_RETAIL_PDB 0x8241f2f8 (old: FUN_0060ff70)
 {
     unsigned char cFlags;
     PerkEntryConditionSet m_kInfoConditions;
     void* m_pReference;
     PathingPath m_auiData;
-    FUN_0060ff70();
+    TESQuestTarget_View();
 };
 
 // @fnv 0x0060ff70
+// src: XBOX_RETAIL_PDB 0x8241f2f8
 // pdb: TESQuestTarget::TESQuestTarget | TESQuestTarget.obj | retail, object-file run extension, low
-FUN_0060ff70::FUN_0060ff70()
+TESQuestTarget_View::TESQuestTarget_View()
 {
     m_pReference = 0;
     cFlags = 0;
@@ -85,16 +86,17 @@ struct TeleportPathHelper
     char _pad[0x10];
     ~TeleportPathHelper();
 };
-struct FUN_0060ffe0
+struct TESQuestTarget_View2 // src: XBOX_RETAIL_PDB 0x8241f340 (old: FUN_0060ffe0)
 {
     unsigned char cFlags;
     PerkEntryConditionSet mCond;
     void* m_pReference;
     TeleportPathHelper mPath;
-    ~FUN_0060ffe0();
+    ~TESQuestTarget_View2();
 };
 // Destructor for the object; the body is empty, so member destruction is handled by the compiler-generated code.
 // @fnv 0x0060ffe0
+// src: XBOX_RETAIL_PDB 0x8241f340
 // pdb: TESQuestTarget::~TESQuestTarget | TESQuestTarget.obj | retail, object-file run extension, low
-FUN_0060ffe0::~FUN_0060ffe0()
+TESQuestTarget_View2::~TESQuestTarget_View2()
 {}

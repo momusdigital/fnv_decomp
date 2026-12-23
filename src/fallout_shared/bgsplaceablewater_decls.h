@@ -20,7 +20,7 @@ class TESFileGetChunkData : public TESFile
     bool GetChunkData();
 };
 
-extern TESWaterForm* DAT_011ca53c;
+extern TESWaterForm* pDefaultWater; // src: XBOX_RETAIL_PDB 0x8306a484 (old: DAT_011ca53c)
 TESForm* GetFormByID(unsigned int formID);
 
 #endif

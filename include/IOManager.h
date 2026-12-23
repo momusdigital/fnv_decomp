@@ -50,7 +50,7 @@ public:
     void IOManager_ForceHighestPriority();
     void IOManager_Resume();
     void IOManager_AddPostProcessTask(IOManager* apTask);
-    void ProcessEntries_00c3fce0();
+    void BSTaskManager_CancelAllTasks();
     void CancelAllTasks();
 
     char unk04[0x18 - 0x04];

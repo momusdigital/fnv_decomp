@@ -89,7 +89,7 @@ class ProcessLists
     void CalculateAliveActorList();
     bool CanAddActorToList(Actor*, int);
     void ModelLoader_CancelReference(TESObjectREFR*);
-    ActorList* FUN_00717e50();
+    ActorList* FOHUDEffectManager_GetPacker();
     void ProcessLists_UpdateMiddleHighList(float, bool);
     void MiddleHighProcess_CalculateLightValue(float, bool);
     void MiddleHighProcess_CalculateLightValue(float, int);
@@ -97,7 +97,7 @@ class ProcessLists
     void ProcessLists_RunActorAnimationUpdates();
     void ProcessLists_ParallelActorAnimationMovementUpdates();
     float ProcessLists_GetSystemTimeClock();
-    void FUN_0096d4b0(float);
+    void SetSystemTimeClock(float);
     unsigned short Crime_CreateIndex(int, Crime*);
     Crime* ProcessLists_GetCrimeByIndex(int, unsigned short);
     void ProcessLists_UpdateNonRenderSafeStuff(float);
@@ -107,7 +107,7 @@ class ProcessLists
     void ProcessLists_AddReference(RefX*, int, bool, int, bool);
     void ProcessLists_RemoveReference(MobileObject*, int);                              // 0x0096d470: forwards to m_kMobileObjectProcessList (0x0096aaf0)
     TESObjectREFR* ProcessLists_GetActorRefInHigh(TESForm*, bool);                        // 0x00970a20
-    TESObjectREFR* ProcessLists_GetActorRefInHigh_00970b30(TESForm*, int, int);                    // 0x00970b30
+    TESObjectREFR* ProcessLists_GetActorRefInHigh_2(TESForm*, int, int);                    // 0x00970b30
     BSSimpleList<Actor*>* SendActorsYellAlarm(void*, void*);              // 0x009711e0
     BSSimpleList<Actor*>* CollectCombatTargets(int, void*);             // 0x009715c0
     Crime* FindCrime(Actor*, int, int aiCrimeType);                     // 0x00972570: searches m_pkCrimeLists[aiCrimeType]

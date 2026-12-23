@@ -136,7 +136,7 @@ void PathingLocation::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     if (hasMeshes)
     {
         if (pWorldSpace)
-            pNavMeshes = ForwardToPathing(pWorldSpace, iCellKey);
+            pNavMeshes = Pathing_GetPotentialNavMeshInfoForLocation_2(pWorldSpace, iCellKey);
         else if (pCell)
             pNavMeshes = Pathing_GetPotentialNavMeshInfoForLocation(pCell);
     }
@@ -306,7 +306,7 @@ bool PathingLocation::FindContainingTriangle(FindTriangleForLocationFilter* apFi
                 if (bounds)
                 {
                     NiPoint3 delta = bounds->DistanceFromPointToBounds(Location);
-                    float distance = delta.FUN_004a7290();
+                    float distance = delta.NiPoint3_SqrLength();
                     if (distance < nearest.minimumDistance)
                     {
                         nearest.minimumDistance = distance;
@@ -505,7 +505,7 @@ void PathingLocation::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     bool bhadNavMeshesArray;
 
     reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SaveData(&Location, 12, 0);
-    reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->FUN_00865db0(pNavMesh ? const_cast<NavMeshInfo*>(pNavMesh)->GetNavMeshID() : 0, 0);
+    reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->BGSSaveGameBuffer_SaveFormID(pNavMesh ? const_cast<NavMeshInfo*>(pNavMesh)->GetNavMeshID() : 0, 0);
     reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SerializeFormData(pCell, 0);
     reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SerializeFormData(pWorldSpace, 0);
     reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SaveData(&iCellKey, 4, 0);
@@ -517,8 +517,8 @@ void PathingLocation::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 
 unsigned int TESWorldSpace_GetKeyForWorldCoord(const NiPoint3&);
-unsigned int PackShortPair(int, int);
-const BSSimpleArray<const NavMeshInfo*, 1024>* ForwardToPathing(TESWorldSpace*, unsigned int);
+unsigned int TESWorldSpace_GetKeyForCellCoord_2(int, int);
+const BSSimpleArray<const NavMeshInfo*, 1024>* Pathing_GetPotentialNavMeshInfoForLocation_2(TESWorldSpace*, unsigned int);
 const BSSimpleArray<const NavMeshInfo*, 1024>* Pathing_GetPotentialNavMeshInfoForLocation(TESObjectCELL*);
 
 // Stores the position, resolves the nav-mesh array from the world or cell, marks all meshes reachable when exactly one mesh exists, and sets flags.
@@ -534,7 +534,7 @@ void PathingLocation::SetLocationData(const NiPoint3& aLocation, TESObjectCELL* 
         pWorldSpace = apWorldSpace;
         iCellKey = TESWorldSpace_GetKeyForWorldCoord(Location);
         pCell = 0;
-        pNavMeshes = ForwardToPathing(pWorldSpace, iCellKey);
+        pNavMeshes = Pathing_GetPotentialNavMeshInfoForLocation_2(pWorldSpace, iCellKey);
     }
     else
     {
@@ -542,7 +542,7 @@ void PathingLocation::SetLocationData(const NiPoint3& aLocation, TESObjectCELL* 
         if (apCell && !apCell->IsInterior())
         {
             pWorldSpace = apCell->GetParentWorldSpace();
-            iCellKey = PackShortPair(apCell->GetCellGridX(), apCell->GetCellGridY());
+            iCellKey = TESWorldSpace_GetKeyForCellCoord_2(apCell->GetCellGridX(), apCell->GetCellGridY());
             pCell = 0;
         }
         else
@@ -590,7 +590,7 @@ bool PathingLocation::IsCloseTo(void* aOtherLoc, float afTolerance)
             return false;
         }
     }
-    if (static_cast<const PathingLocation*>(aOtherLoc)->Location.Sub(Location).FUN_004a7290() > afTolerance * afTolerance)
+    if (static_cast<const PathingLocation*>(aOtherLoc)->Location.Sub(Location).NiPoint3_SqrLength() > afTolerance * afTolerance)
     {
         return false;
     }
@@ -614,24 +614,25 @@ void PathingLocationOwner::PathSmoother_AddPathingNode(const NiPoint3& position,
     PathSmoother_AddPathingNode_0(&location);
 }
 
-struct FUN_006f4da0
+struct VirtualPathingNode_View7 // src: XBOX_DEBUG_PDB 0x82994990 (old: FUN_006f4da0)
 {
     unsigned int flags;
     PathingLocation path;
     int context;
-    FUN_006f4da0(int, int);
+    VirtualPathingNode_View7(int, int);
 };
 
 // Initialises the path from source, stores contextValue, sets flags to 6 and adds bit 1 when the path check for 0 succeeds.
 // @fnv 0x006f4da0
+// src: XBOX_DEBUG_PDB 0x82994990
 // pdb: VirtualPathingNode::VirtualPathingNode | VirtualPathingNode.obj | debug, object-file run extension, low
 // pdb params: aLocation, apDoorRef
-FUN_006f4da0::FUN_006f4da0(int source, int contextValue) : path()
+VirtualPathingNode_View7::VirtualPathingNode_View7(int source, int contextValue) : path()
 {
     path = *reinterpret_cast<const PathingLocation*>(source);
     context = contextValue;
     flags = 6;
-    if (path.FUN_006dd6f0(0))
+    if (path.PathingLocation_ResolveNavMeshInfo(0))
         flags |= 1;
 }
 
@@ -800,12 +801,12 @@ extern double _gModifierZero;
 // pdb locals: ypoint1, xpoint1, ypoint2, xpoint2, point
 bool PathingLocation::IsValidLocation(float afRadius)
 {
-    FUN_006dd6f0(0);
-    if (!FUN_006dd6a0())
+    PathingLocation_ResolveNavMeshInfo(0);
+    if (!PathingLocation_HasNavMeshData())
         return false;
     if (afRadius <= _gModifierZero)
         return true;
-    NiPoint3 kLoc4 = FUN_005c3420();
+    NiPoint3 kLoc4 = PathingLocation_GetLocation();
     NiPoint3 kMinX2 = kLoc4;
     kMinX2.x -= afRadius;
     if (!PathingLocationTestPoint(this, &kMinX2, 0, 0))
@@ -953,7 +954,7 @@ class NLMeshInfoArray
     NavMeshInfo*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int uiIndex);  // GetAt
 };
 
-extern TES* DAT_011dea10;
+extern TES* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 extern const float DAT_01016970;  // FLT_MAX
 
 // @fnv 0x006ddc00
@@ -977,11 +978,11 @@ bool PathingLocation::IsPathingLocationValid()
             {
                 if (!bInside)
                 {
-                    NiPoint3 kTriCenter = kMeshPtr.Modelloader_GetReferencedThis()->FUN_00558220(usTriangle);
+                    NiPoint3 kTriCenter = kMeshPtr.Modelloader_GetReferencedThis()->NavMesh_GetCenter(usTriangle);
                     NavEdgeHit kResult = kMeshPtr.Modelloader_GetReferencedThis()
                                             ->FindInterectingEdge2(usTriangle, -1, kTriCenter, Location);
                     if (kResult.m_iEdgeNumber)
-                        Location = kResult.kPoint.ApplyScaled(0.9f).FUN_00439e90(kTriCenter.ApplyScaled(0.1f));
+                        Location = kResult.kPoint.ApplyScaled(0.9f).NiPoint3_OperatorAdd(kTriCenter.ApplyScaled(0.1f));
                 }
                 return true;
             }
@@ -999,7 +1000,7 @@ bool PathingLocation::IsPathingLocationValid()
         bool bValidFound = false;
         unsigned int uiNumMeshes = ((NLMeshInfoArray*)pNavMeshes)->FUN_0044ddc0();
         bool bClose = false;
-        if (DAT_011dea10->GetCellHeightAtPosition(reinterpret_cast<NiPoint3*>(&Location), reinterpret_cast<int>(pCell)) + 25.0 > Location.z)
+        if (g_tes->GetCellHeightAtPosition(reinterpret_cast<NiPoint3*>(&Location), reinterpret_cast<int>(pCell)) + 25.0 > Location.z)
             bClose = true;
         for (unsigned int i = 0; i < uiNumMeshes; i++)
         {
@@ -1020,7 +1021,7 @@ bool PathingLocation::IsPathingLocationValid()
             else if (pFoundNavMesh.AnimatingText_GetFullText())
             {
                 NiPoint3 kToCenter =
-                    Location.SubtractIntoVector(pFoundNavMesh.Modelloader_GetReferencedThis()->FUN_00558220(usTri));
+                    Location.SubtractIntoVector(pFoundNavMesh.Modelloader_GetReferencedThis()->NavMesh_GetCenter(usTri));
                 float fDist = kToCenter.GetSquaredXYLength();
                 float m_fGlyphExtent = kToCenter.z;
                 bool bGood = false;
@@ -1058,11 +1059,11 @@ bool PathingLocation::IsPathingLocationValid()
             NavMeshPtr spBest;
             if (const_cast<NavMeshInfo*>(pNavMesh)->ResolveNavMesh(spBest))
             {
-                NiPoint3 kTriCenter = spBest.Modelloader_GetReferencedThis()->FUN_00558220(usBestTri);
+                NiPoint3 kTriCenter = spBest.Modelloader_GetReferencedThis()->NavMesh_GetCenter(usBestTri);
                 NavEdgeHit kResult = spBest.Modelloader_GetReferencedThis()
                                         ->FindInterectingEdge2(usBestTri, -1, kTriCenter, Location);
                 if (kResult.m_iEdgeNumber)
-                    Location = kTriCenter.ApplyScaled(0.1f).FUN_00439e90(kResult.kPoint.ApplyScaled(0.9f));
+                    Location = kTriCenter.ApplyScaled(0.1f).NiPoint3_OperatorAdd(kResult.kPoint.ApplyScaled(0.9f));
                 return true;
             }
             else

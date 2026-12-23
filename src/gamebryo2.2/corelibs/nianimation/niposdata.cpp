@@ -66,7 +66,7 @@ inline FillPosKeys GetFillPosKeys(NiAnimationKey::KeyType type)
     return DAT_011f3798[type];
 }
 
-struct FUN_0096ad30_param;
+struct NiTArray_View27;
 
 // Methods not yet declared by NiPosData; all storage comes from the shared class.
 class NiPosDataOperations : public NiPosData
@@ -78,9 +78,9 @@ class NiPosDataOperations : public NiPosData
     bool Equals(const NiPosDataOperations*);
     void SaveToStream(NiStream&);
     void nullsub_3(NiStream&);
-    void AppendCameraPathEntries(FUN_0096ad30_param*);
-    void AddViewerEntries(FUN_0096ad30_param*);
-    void FUN_00a5d510(NiPosDataOperations**);
+    void AppendCameraPathEntries(NiTArray_View27*);
+    void NiPosData_GetViewerStrings(NiTArray_View27*);
+    void NiObject_CreateDeepCopy(NiPosDataOperations**);
     void NiPosData_GetSequenceData(float, float, NiPosDataOperations**);
 
     void IncRefCount()
@@ -138,7 +138,7 @@ void NiPosData::LoadBinary(NiStream& stream)
     }
 }
 
-extern int DAT_0109717c;
+extern int NiPosData_vftable; // src: EXE 0x0109717c (old: DAT_0109717c)
 struct BaseUnk
 {
     void _Call_a5d3a0();
@@ -159,7 +159,7 @@ NiPosData* NiPosData_CreateObject()
         p->m_pkKeys = 0;
         p->m_eType = NiAnimationKey::NOINTERP;
         p->m_ucKeySize = 0;
-        *(void**)p = (void*)&DAT_0109717c;
+        *(void**)p = (void*)&NiPosData_vftable;
         return p;
     }
     return 0;
@@ -182,7 +182,7 @@ void NiPosDataOperations::UpdateKeyRange(float afArg1, float afArg2)
 void NiPosDataOperations::DestroyPosData()
 {
     PositionKeyInterpolator* p = m_pkKeys;
-    *(int*)this = (int)&DAT_0109717c;
+    *(int*)this = (int)&NiPosData_vftable;
     if (p)
         DAT_011f38b8[m_eType](p);
     this->NiRefObject::~NiRefObject();
@@ -261,11 +261,11 @@ void NiPosDataOperations::SaveToStream(NiStream& kStream)
 }
 
 extern char str_01097164[];
-extern int DAT_011f3f68;
+extern int NiPosData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105580 (old: DAT_011f3f68)
 extern int __cdecl NiViewerStrings_NiGetViewerString_Title(int);
-extern int __cdecl NiGetViewerString_00a7d510(char*, int);
+extern int __cdecl NiGetViewerString_8(char*, int);
 
-struct FUN_0096ad30_param
+struct NiTArray_View27 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: FUN_0096ad30_param)
 {
     void* vtable;
     int unk04;
@@ -273,33 +273,34 @@ struct FUN_0096ad30_param
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, unsigned int*);
 };
 
 
 // @fnv 0x00a49380
+// src: XBOX_RETAIL_PDB 0x82bb3e58
 // pdb: NiPosData::GetViewerStrings | NiPosData.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPoint3Interpolator::NiPoint3Interpolator
 // pdb params: pStrings
-void NiPosDataOperations::AddViewerEntries(FUN_0096ad30_param* param)
+void NiPosDataOperations::NiPosData_GetViewerStrings(NiTArray_View27* param)
 {
     unsigned int value;
     unsigned int index;
 
     AppendCameraPathEntries(param);
-    value = NiViewerStrings_NiGetViewerString_Title(DAT_011f3f68);
+    value = NiViewerStrings_NiGetViewerString_Title(NiPosData_ms_RTTI);
     index = param->unk0A;
     if (index >= (unsigned int)param->unk08)
     {
-        param->FUN_0096ad30((unsigned int)param->unk0E + index);
+        param->NiTArray_SetSize_2((unsigned int)param->unk0E + index);
     }
     param->FUN_0096ae90(index, &value);
-    value = NiGetViewerString_00a7d510(str_01097164, m_uiNumKeys);
+    value = NiGetViewerString_8(str_01097164, m_uiNumKeys);
     index = param->unk0A;
     if (index >= (unsigned int)param->unk08)
     {
-        param->FUN_0096ad30((unsigned int)param->unk0E + index);
+        param->NiTArray_SetSize_2((unsigned int)param->unk0E + index);
     }
     param->FUN_0096ae90(index, &value);
 }
@@ -319,7 +320,7 @@ void NiPosDataOperations::NiPosData_GetSequenceData(float fStartTime, float fEnd
     unsigned int uiOut2;
     unsigned int uiOut1;
     tmp = 0;
-    FUN_00a5d510(&tmp);
+    NiObject_CreateDeepCopy(&tmp);
     NiPosDataOperations* p = tmp;
     if (p != 0)
     {

@@ -3,7 +3,7 @@
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/weapons/hkpballgun.cpp
 // Preserve the original intrinsic views: byte arrays change VC9 /GS instrumentation.
 #define _INCLUDED_MM2
-// Exe 0x00e470d0 fireBallGun: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e470d0 hkpBallGun_fireGun: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -66,7 +66,7 @@ struct hkQuadTransform
 
 struct hkpShapeBase : public hkReferencedObject
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 
     __forceinline void* operator new(unsigned int nbytes)
     {
@@ -78,15 +78,15 @@ struct hkpShapeBase : public hkReferencedObject
     {}
 };
 
-struct FUN_00cd8160 : public hkpShapeBase
+struct hkpSphereShape_View2 : public hkpShapeBase // src: XBOX_RETAIL_PDB 0x829b27b0 (confidence: medium) (old: FUN_00cd8160)
 {
-    FUN_00cd8160(hkReal radius) throw();
+    hkpSphereShape_View2(hkReal radius) throw();
     hkUint32 unk08, unk0C, unk10, unk14, unk18, unk1C;
 };
 
-struct FUN_00cf5ea0
+struct hkpRigidBodyCinfo_View // src: XBOX_RETAIL_PDB 0x829d02a0 (old: FUN_00cf5ea0)
 {
-    FUN_00cf5ea0() throw();
+    hkpRigidBodyCinfo_View() throw();
 
     hkUint32 m_uiCollisionFilterData;
     hkpShapeBase* m_pCollisionShape;
@@ -120,9 +120,9 @@ struct FUN_00cf5ea0
 // 0x00ca8c90 constructs hkpRigidBody; the shared header does not yet declare
 // its hkpRigidBodyCinfo overload. Cast only this external entry to its thiscall ABI.
 extern "C" void hkpRigidBody_ctor() throw();
-typedef hkpRigidBody* (__thiscall* BallGunBulletConstructor)(hkpRigidBody*, const FUN_00cf5ea0&);
+typedef hkpRigidBody* (__thiscall* BallGunBulletConstructor)(hkpRigidBody*, const hkpRigidBodyCinfo_View&);
 
-__forceinline hkpRigidBody* createBallGunBullet(const FUN_00cf5ea0& info)
+__forceinline hkpRigidBody* createBallGunBullet(const hkpRigidBodyCinfo_View& info)
 {
     hkpRigidBody* body = static_cast<hkpRigidBody*>(hkpShapeBase::operator new(sizeof(hkpRigidBody)));
     if (body)
@@ -193,8 +193,8 @@ template <typename T> struct CapacityGrowingArray
     }
 };
 
-void hkpInertiaTensorComputer_setShapeVolumeMassProperties(const hkpShapeBase* shape, hkReal mass, FUN_00cf5ea0& bodyInfo);
-int hkpWorldq_CastSphereAndStoreHit(hkpWorld* world, const hkVector4& start, hkReal radius, const hkVector4& end,
+void hkpInertiaTensorComputer_setShapeVolumeMassProperties(const hkpShapeBase* shape, hkReal mass, hkpRigidBodyCinfo_View& bodyInfo);
+int hkpFirstPersonGun_sweepSphere(hkpWorld* world, const hkVector4& start, hkReal radius, const hkVector4& end,
                  hkpBallGunSweepOutput& output);
 void hkpFirstPersonGun_calcVelocityToTarget(const hkVector4& position, const hkVector4& target, const hkVector4& gravity,
                   hkReal speed, hkVector4& velocityOut);
@@ -202,10 +202,11 @@ void hkpFirstPersonGun_calcVelocityToTarget(const hkVector4& position, const hkV
 // The shared hkpBallGun has no fireGun declaration yet; ECX carries the gun and
 // the unused EDX argument preserves the original thiscall stack arguments.
 // @fnv 0x00e470d0
+// src: XBOX_RETAIL_PDB 0x82b5dbc8
 // pdb: hkpBallGun::fireGun | hkpBallGun.obj | retail, vtable slot, high
 // pdb params: world, viewTransform
 // pdb locals: from, sweepEnd, target, sweepStart, ci, targetPos, rb
-void __fastcall fireBallGun(hkpBallGun* gun, void*, hkpWorld* world, const hkQuadTransform& viewTransform)
+void __fastcall hkpBallGun_fireGun(hkpBallGun* gun, void*, hkpWorld* world, const hkQuadTransform& viewTransform)
 {
     hkVector4 forward = viewTransform.m_kColumn0;
     hkVector4 eye = viewTransform.m_vTranslation;
@@ -214,8 +215,8 @@ void __fastcall fireBallGun(hkpBallGun* gun, void*, hkpWorld* world, const hkQua
     hkVector4 end;
     end.setAddMul4(start, forward, 200.0f);
 
-    FUN_00cf5ea0 ci;
-    ci.m_pCollisionShape = new FUN_00cd8160(gun->m_bulletRadius);
+    hkpRigidBodyCinfo_View ci;
+    ci.m_pCollisionShape = new hkpSphereShape_View2(gun->m_bulletRadius);
     ci.m_fViscosityFriction = gun->m_bulletMass;
     ci.m_fAllowedPenetrationDepth = 0.01f;
     ci.m_fSurfaceFriction = 0.2f;
@@ -229,7 +230,7 @@ void __fastcall fireBallGun(hkpBallGun* gun, void*, hkpWorld* world, const hkQua
     ci.m_vContactPosition.setAdd4(start, gun->m_bulletOffsetFromCenter);
 
     hkpBallGunSweepOutput output;
-    if (!hkpWorldq_CastSphereAndStoreHit(world, start, gun->m_bulletRadius, end, output))
+    if (!hkpFirstPersonGun_sweepSphere(world, start, gun->m_bulletRadius, end, output))
     {
         hkpFirstPersonGun_calcVelocityToTarget(ci.m_vContactPosition, output.m_vContactPosition, world->m_gravity, gun->m_bulletVelocity,
                      ci.m_kTranslationalVelocity);
@@ -247,7 +248,7 @@ void __fastcall fireBallGun(hkpBallGun* gun, void*, hkpWorld* world, const hkQua
     }
 
     hkpRigidBody* bullet = createBallGunBullet(ci);
-    ci.m_pCollisionShape->FUN_00c905b0();
+    ci.m_pCollisionShape->hkReferencedObject_removeReference();
     bullet->m_damageMultiplier = gun->m_damageMultiplier;
 
     for (i = 0; i < gun->m_listeners.m_iElementCount; i++)

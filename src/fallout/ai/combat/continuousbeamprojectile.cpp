@@ -19,10 +19,10 @@ int ContinuousBeamProjectile::Initialize()
 bool __cdecl Projectile_IsValidImpact(void*, void*, void*, void*);
 
 // @fnv 0x009ab9c0
-// src: XBOX_PDB 0x009ab9c0
+// src: XBOX_RETAIL_PDB 0x8271d1f0 (was XBOX_PDB)
 // pdb: ContinuousBeamProjectile::AddImpact | ContinuousBeamProjectile.obj | retail, vtable slot, high
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial
-bool ContinuousBeamProjectile::AddImpact_009ab9c0(void* apCollidee, NiPoint3* aContactPoint, void* aContactNormal, void* apTargetCollidable, void* aiKey, void* aeForceMaterial)
+bool ContinuousBeamProjectile::AddImpact(void* apCollidee, NiPoint3* aContactPoint, void* aContactNormal, void* apTargetCollidable, void* aiKey, void* aeForceMaterial)
 {
     if (Projectile_IsValidImpact(apCollidee, apTargetCollidable, this, GetActorBase()) && !Projectile_IsFlagSet(0x20) &&
         ProcessHit(apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial))
@@ -75,7 +75,7 @@ struct S_009ab280_Target
 {
     void FOHUDEffectManager_SetBlurIntensityHUD(float f);
 };
-struct S_009ab280_Sub
+struct BSStringT_View94 // src: XBOX_DEBUG_PDB 0x824a1420 (old: S_009ab280_Sub)
 {
     int unk00;
     S_009ab280_Target* Modelloader_GetReferencedThis();
@@ -166,7 +166,7 @@ struct S_009ab280_Owner
     int unk144;
     int unk148;
     int unk14c;
-    S_009ab280_Sub m150;
+    BSStringT_View94 m150;
     int unk154;
     int unk158;
     int unk15c;
@@ -188,7 +188,7 @@ struct S_009ab280_Owner
     int unk19c;
     ContinuousBeamProjectile* unk1a0;
 };
-void __cdecl Warning_005b5e40(const char* msg);
+void __cdecl crt_Warning(const char* msg);
 
 // Sets several flags via FUN_005de0a0, clears unk154, updates m150, and registers this as the owner's unk1a0 or logs an error and calls FUN_009bc8f0.
 // @fnv 0x009ab280
@@ -205,9 +205,9 @@ void ContinuousBeamProjectile::InitContinuousBeam()
     // The shared class does not yet name the trailing state at +0x154.
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x154) = 0;
     Projectile_Initialize();
-    if (reinterpret_cast<S_009ab280_Sub*>(&m_spUnk150)->Modelloader_GetReferencedThis())
+    if (reinterpret_cast<BSStringT_View94*>(&m_spUnk150)->Modelloader_GetReferencedThis())
     {
-        reinterpret_cast<S_009ab280_Sub*>(&m_spUnk150)->Modelloader_GetReferencedThis()->FOHUDEffectManager_SetBlurIntensityHUD(GetFirstLightParameter());
+        reinterpret_cast<BSStringT_View94*>(&m_spUnk150)->Modelloader_GetReferencedThis()->FOHUDEffectManager_SetBlurIntensityHUD(GetFirstLightParameter());
     }
     S_009ab280_Owner* owner = reinterpret_cast<S_009ab280_Owner*>(Projectile_GetShooter());
     if (owner)
@@ -220,7 +220,7 @@ void ContinuousBeamProjectile::InitContinuousBeam()
     }
     else
     {
-        Warning_005b5e40("Continuous Beam created without Shooter!");
+        crt_Warning("Continuous Beam created without Shooter!");
         Projectile_Kill();
     }
 }
@@ -233,14 +233,14 @@ struct ScPoint2
 {
     float x, y;
 };
-extern ScPoint3 g_kZero_011f426c;
+extern ScPoint3 NiPoint3_ZERO; // src: XBOX_RETAIL_PDB 0x8310586c (old: g_kZero_011f426c)
 struct ScRTTI
 {
     int unk;
 };
-extern ScRTTI g_kRTTI_01202558;
-extern ScRTTI g_kRTTI_012024e0;
-extern ScRTTI g_kRTTI_01202508;
+extern ScRTTI NiPSysData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b78 (old: g_kRTTI_01202558)
+extern ScRTTI NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b00 (old: g_kRTTI_012024e0)
+extern ScRTTI NiPSysCylinderEmitter_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b28 (old: g_kRTTI_01202508)
 
 struct ScTransform
 {
@@ -302,7 +302,7 @@ struct ScAccess
 struct ScGeom
 {
     ScGeomData* NiTimeController_GetNext();
-    bool FUN_00a67360(int bWriteAccess);
+    bool NiGeometryData_LockPackedVertexData(int bWriteAccess);
     void NiGeometryData_GetVerticesIterator(ScAccess* arIterator);
     void NiGeometryData_UnlockPackedVertexData();
     ScPoint3* BGSSaveFormBuffer_GetForm();
@@ -393,15 +393,15 @@ void ContinuousBeamProjectile::ScaleObject(NiAVObject* pkObject, float fScale)
         ScGeom* pkGeom = reinterpret_cast<ScAVObject*>(pkObject)->NiGeometry_GetModelData();
         if (pkGeom)
         {
-            if (NiObject_IsKindOf(&g_kRTTI_01202558, pkGeom))
+            if (NiObject_IsKindOf(&NiPSysData_ms_RTTI, pkGeom))
             {
-                if (NiObject_IsKindOf(&g_kRTTI_012024e0, pkObject))
+                if (NiObject_IsKindOf(&NiParticleSystem_ms_RTTI, pkObject))
                 {
                     ScAVObject* pkNode = reinterpret_cast<ScAVObject*>(pkObject);
                     for (unsigned int i = 0; i < pkNode->NiParticleSystem_GetModifierCount(); i++)
                     {
                         ScAVObject* pkChild = pkNode->GetByIndex(i);
-                        if (NiObject_IsKindOf(&g_kRTTI_01202508, pkChild))
+                        if (NiObject_IsKindOf(&NiPSysCylinderEmitter_ms_RTTI, pkChild))
                         {
                             ScChild* pkTarget = (ScChild*)pkChild;
                             pkTarget->BSShaderProperty_SetDepthBias(pkTarget->FUN_00639b20() * fScale);
@@ -413,12 +413,12 @@ void ContinuousBeamProjectile::ScaleObject(NiAVObject* pkObject, float fScale)
             {
                 ScAccess kAccess;
                 ScGeomData* pkData = pkGeom->NiTimeController_GetNext();
-                if (pkGeom->FUN_00a67360(1))
+                if (pkGeom->NiGeometryData_LockPackedVertexData(1))
                 {
                     pkGeom->NiGeometryData_GetVerticesIterator(&kAccess);
                     for (int j = 0; j < ((ScData*)pkData)->FUN_0047d370(); j++)
                     {
-                        ScPoint3 kPt = g_kZero_011f426c;
+                        ScPoint3 kPt = NiPoint3_ZERO;
                         kAccess.NiGeometryDataIteratorNiPoint3_Get(j, &kPt);
                         kPt.y *= fScale;
                         kAccess.FUN_0065b390(j, &kPt);
@@ -443,8 +443,8 @@ class AlignMatrix
 {
   public:
     float m_afEntry[9];
-    AlignMatrix FUN_004b45b0() const;                           // Transpose
-    AlignMatrix FUN_0043f8d0(const AlignMatrix& kOther) const;  // operator*
+    AlignMatrix NiMatrix3_Inverse() const;                           // Transpose
+    AlignMatrix NiMatrix3_OperatorMultiply(const AlignMatrix& kOther) const;  // operator*
 };
 
 class AlignSceneObject
@@ -655,12 +655,12 @@ void ContinuousBeamProjectile::UpdateAlignment()
         {
             NiUpdateData kData2(0.0f, false, false);
             pkObject2->UpdateWorldData(kData2);
-            reinterpret_cast<AlignMatrix&>(m_kImpactTransform.m_Rotate) = reinterpret_cast<AlignSceneObject*>(GetNiNode())->NiAVObject_GetWorldRotate().FUN_0043f8d0(pkTarget2->NiAVObject_GetWorldRotate().FUN_004b45b0());
+            reinterpret_cast<AlignMatrix&>(m_kImpactTransform.m_Rotate) = reinterpret_cast<AlignSceneObject*>(GetNiNode())->NiAVObject_GetWorldRotate().NiMatrix3_OperatorMultiply(pkTarget2->NiAVObject_GetWorldRotate().NiMatrix3_Inverse());
         }
     }
 }
 
-extern NiRTTI DAT_011f4acc;
+extern NiRTTI NiGeometry_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106140 (old: DAT_011f4acc)
 
 // If obj is non-null, scales its point when f2 > 0, then scales it or recursively processes its child nodes.
 // @fnv 0x009abd00
@@ -677,7 +677,7 @@ void ContinuousBeamProjectile::fn_9ABD00_Recurse(NiAVObject* apObject, float f1,
             apObject->NiAVObject_SetTranslate(translate8);
         }
 
-        if (NiObject_IsKindOf(&DAT_011f4acc, apObject))
+        if (NiObject_IsKindOf(&NiGeometry_ms_RTTI, apObject))
         {
             NiAVObject* target2 = apObject;
             float val3 = (f2 > 0.0f) ? f2 : this->FindBeamGeometryLength(target2);
@@ -692,9 +692,9 @@ void ContinuousBeamProjectile::fn_9ABD00_Recurse(NiAVObject* apObject, float f1,
             NiNode* pNode = apObject->IsSceneNode();
             if (pNode)
             {
-                for (unsigned int iIndex = 0; iIndex < pNode->FUN_0043b480(); ++iIndex)
+                for (unsigned int iIndex = 0; iIndex < pNode->NiNode_GetArrayCount(); ++iIndex)
                 {
-                    NiAVObject* pChild = pNode->FUN_0043b4a0(iIndex);
+                    NiAVObject* pChild = pNode->NiNode_GetAt(iIndex);
                     this->fn_9ABD00_Recurse(pChild, f1, f2);
                 }
             }

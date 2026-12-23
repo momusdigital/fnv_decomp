@@ -90,13 +90,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -104,16 +104,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -123,13 +123,13 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 
 extern double FUN_00ec6054(double);
@@ -145,7 +145,7 @@ __forceinline LocalVec3::LocalVec3()
 __forceinline LocalVec3::LocalVec3(float a, float b, float c) : x(a), y(b), z(c)
 {}
 // src: COMMUNITY 0x00b12790
-inline void LocalVec3::Normalize_00b12790()
+inline void LocalVec3::CVec3_Normalize()
 {
     float lengthSquared = x * x + y * y + z * z;
     float length = (float)FUN_00ec6054(lengthSquared);
@@ -232,16 +232,16 @@ struct Iterator
     {
         FUN_00b42980(value, owner);
     }
-    bool EvaluateValue_00b2ac30(Iterator*);
-    GameContext*& EvaluateValue_00b2ab50();
-    void ProcessAndReturnValue_00b2abc0();
+    bool std__Vector_const_iterator_OperatorEquals_2(Iterator*);
+    GameContext*& std__Vector_const_iterator_OperatorMultiply_4();
+    void std__Vector_const_iterator_OperatorIncrement_8();
     __forceinline bool operator!=(Iterator const& rhs)
     {
-        return !EvaluateValue_00b2ac30((Iterator*)&rhs);
+        return !std__Vector_const_iterator_OperatorEquals_2((Iterator*)&rhs);
     }
     __forceinline GameContext*& operator->()
     {
-        return EvaluateValue_00b2ab50();
+        return std__Vector_const_iterator_OperatorMultiply_4();
     }
 };
 struct Record
@@ -314,7 +314,7 @@ void Scene::CLightingEngine_ComputeLeafStaticLighting(int cTreeCenter, Record* p
         for (int i = 0; i < nNumLeafLods; ++i)
         {
             Iterator it = pLeafLods[i].begin();
-            for (; it != pLeafLods[i].end(); it.ProcessAndReturnValue_00b2abc0())
+            for (; it != pLeafLods[i].end(); it.std__Vector_const_iterator_OperatorIncrement_8())
             {
                 void* location = &it->location;
                 void* rotationW = &it->rotation;
@@ -329,8 +329,8 @@ void Scene::CLightingEngine_ComputeLeafStaticLighting(int cTreeCenter, Record* p
                     {
                         LocalVec3 dir(DAT_011ad168[j].position.x, DAT_011ad168[j].position.y, DAT_011ad168[j].position.z);
                         LocalVec3 normal_29 =
-                            DAT_011ad168[j].transformMode == DAT_01012060 ? dir : dir.Diff_00b13040(rotationW);
-                        normal_29.Normalize_00b12790();
+                            DAT_011ad168[j].transformMode == DAT_01012060 ? dir : dir.CVec3_OperatorSubtract(rotationW);
+                        normal_29.CVec3_Normalize();
                         float weight = normal_29.FUN_00b2a180(location);
                         if (weight >= maximumW2)
                         {
@@ -383,30 +383,30 @@ void Scene::CLightingEngine_ComputeLeafStaticLighting(int cTreeCenter, Record* p
     }
 }
 
-struct FUN_0044a4c0
+struct CIdvFilename // src: XBOX_RETAIL_PDB 0x828288e8 (old: FUN_0044a4c0)
 {
     int iAl;
     char acBuf[16];
     int iSize;
     int iRes;
-    FUN_0044a4c0(const char* s);
-    FUN_0044a4c0(const FUN_0044a4c0& r);
-    ~FUN_0044a4c0()
+    CIdvFilename(const char* s);
+    CIdvFilename(const CIdvFilename& r);
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
-    void fopen_0044a730(bool b, unsigned n);
+    void std_basic_string__Tidy(bool b, unsigned n);
 };
-struct FUN_00b096a0
+struct std_runtime_error_View // src: XBOX_RETAIL_PDB 0x8282c8f8 (old: FUN_00b096a0)
 {
     int aiBase[9];
-    FUN_00b096a0(const FUN_0044a4c0& s);
-    virtual ~FUN_00b096a0();
+    std_runtime_error_View(const CIdvFilename& s);
+    virtual ~std_runtime_error_View();
 };
-struct FUN_00b09480 : FUN_00b096a0
+struct IdvFileError_View2 : std_runtime_error_View // src: EXE 0x010a51e0 (old: FUN_00b09480)
 {
-    FUN_00b09480(const FUN_0044a4c0& msg, bool bErrno);
-    virtual ~FUN_00b09480();
+    IdvFileError_View2(const CIdvFilename& msg, bool bErrno);
+    virtual ~IdvFileError_View2();
 };
 struct ByteVec
 {
@@ -481,7 +481,7 @@ void LightQ::CLightingEngine_Parse(Parser* cFile)
                 afC[k] = cFile->CTreeFileAccess_ParseFloat();
             break;
         default:
-            throw FUN_00b09480("malformed lighting information", false);
+            throw IdvFileError_View2("malformed lighting information", false);
         }
         iToken = cFile->GetNextElement();
     } while (iToken != 0x1f41);

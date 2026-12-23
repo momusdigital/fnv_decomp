@@ -14,11 +14,11 @@ public:
     virtual void Start();
     virtual void Finish();
 
-    CalmEffect* Copy_0080a930();
-    bool CheckTarget_0080a9e0(MagicCaster* apTarget);
-    void Start_0080aa90();
-    void Update_0080ab10(float afSecondsElapsed);
-    void Finish_0080abf0();
+    CalmEffect* CalmEffect_Copy();
+    bool CheckTarget(MagicCaster* apTarget);
+    void CalmEffect_Start();
+    void CalmEffect_Update(float afSecondsElapsed);
+    void CalmEffect_Finish();
     bool __thiscall AbsorbEffect_CheckDeletedCaster(MagicCaster*);
-    bool __thiscall ClearCasterIfMatch(MagicCaster*);
+    bool __thiscall ActiveEffect_RevertActiveEffectList_2(MagicCaster*);
 };

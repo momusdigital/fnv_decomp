@@ -45,16 +45,16 @@ class TextureFileEntrySetter
 extern "C" FileFinder* g_fileFinder;
 extern "C" bool fnv_NiStreamGetTexture(const char*, NiPointer<NiTexture>&);
 NiTexture* CreateSpawnedCubeShell(const NiFixedString&, NiRenderer*, NiTexture::TextureFormatPreferences&);
-extern NiRenderer* DAT_011f9508;
-extern NiTexture::TextureFormatPreferences DAT_011a9598;
-extern NiRTTI DAT_011f444c;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
+extern NiTexture::TextureFormatPreferences NiSourceTexture_ms_kDefaultPrefs; // src: XBOX_RETAIL_PDB 0x83043b68 (old: DAT_011a9598)
+extern NiRTTI NiSourceTexture_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e8c (old: DAT_011f444c)
 extern const double DAT_01023128, DAT_010ad6d8;
-extern float DAT_011adcc8;
+extern float ParticleShader_fFOVAdjust; // src: XBOX_RETAIL_PDB 0x830350d0 (old: DAT_011adcc8)
 extern unsigned int DAT_011f91b8;
 extern void (*DAT_011f9f38)(), (*DAT_011f9f3c)();
 extern void (*DAT_011f9f40[16])(), (*DAT_011f9f80[16])();
 // The shipped setter was built without optimization.
-extern "C" NiTexture* DAT_011f95ec;
+extern "C" NiTexture* BSShaderManager_spShaderAccumulator; // src: XBOX_RETAIL_PDB 0x83092370 (old: DAT_011f95ec)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __cdecl BSShaderManager_SetAccumulator(NiTexture* apAccum);
 struct PropHelper
@@ -83,7 +83,7 @@ struct tagRECT
     long right;
     long bottom;
 };
-extern float DAT_011f95f4;
+extern float BSShaderManager_LoadedRange; // src: XBOX_RETAIL_PDB 0x83092378 (old: DAT_011f95f4)
 extern float DAT_011f95f8;
 extern float DAT_011f95fc;
 extern float DAT_011f9600;
@@ -106,25 +106,25 @@ NiObject* __cdecl CreateInterpDerivedBc36();
 NiObject* __cdecl VolumetricFogShaderProperty_CreateObject();
 NiObject* __cdecl HairShaderProperty_CreateObject();
 NiObject* __cdecl CreateShaderAccumulator();
-extern const char g_011f9140_arg0[];
+extern const char BSFadeNode_ms_RTTI_arg0[];
 extern const char g_011f9f00_arg0[];
-extern const char g_011fa010_arg0[];
-extern const char g_011fa018_arg0[];
+extern const char BSShaderPPLightingProperty_ms_RTTI_arg0[];
+extern const char WaterShaderProperty_ms_RTTI_arg0[];
 extern const char g_011fa05c_arg0[];
-extern const char g_011fa560_arg0[];
+extern const char BSShaderLightingProperty_ms_RTTI_arg0[];
 extern const char g_0120044c_arg0[];
-extern const char g_01200464_arg0[];
+extern const char BSShaderProperty_ms_RTTI_arg0[];
 extern const char g_012005b8_arg0[];
-extern const char g_012007b0_arg0[];
+extern const char Lighting30ShaderProperty_ms_RTTI_arg0[];
 extern const char g_012007c8_arg0[];
 extern const char g_012007d8_arg0[];
 extern const char g_01201f84_arg0[];
-extern const char g_01201f90_arg0[];
+extern const char BSMaterialEmittanceMultController_ms_RTTI_arg0[];
 extern const char g_01201f9c_arg0[];
-extern const char g_01201fa8_arg0[];
-extern const char g_01201fb0_arg0[];
-extern const char g_01201fb8_arg0[];
-extern const char g_01204378_arg0[];
+extern const char BSRefractionStrengthController_ms_RTTI_arg0[];
+extern const char VolumetricFogShaderProperty_ms_RTTI_arg0[];
+extern const char HairShaderProperty_ms_RTTI_arg0[];
+extern const char BSTextureData_ms_RTTI_arg0[];
 void BSShaderManager_RegisterStreamables();
 class B4F9A0Shader
 {
@@ -204,7 +204,7 @@ class B4F9A0Shader
     virtual void vfunc48();
     virtual void ClearCachedState();
 };
-class B4F9A0ShaderManager
+class BSShaderManager_View2 // src: XBOX_RETAIL_PDB 0x82895200 (confidence: medium) (old: B4F9A0ShaderManager)
 {
   public:
     static B4F9A0Shader* ms_apShaders[35];
@@ -296,8 +296,8 @@ class ShaderEntryBase
     virtual void vfn_120();
 };
 extern ShaderEntryBase* DAT_011f9548;
-extern char DAT_011f95d4;
-extern char DAT_0126f554;
+extern char BSShaderManager_spArmorReflectionCubeMap; // src: XBOX_RETAIL_PDB 0x83092358 (confidence: medium) (old: DAT_011f95d4)
+extern char NiD3DDefaultShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83111efc (old: DAT_0126f554)
 struct ImageSpaceTail
 {
     void Tail();
@@ -595,7 +595,7 @@ struct Renderer
     virtual void ve8();
     virtual void vfn_ec(AVObj*, int, int, int);
 };
-extern Renderer* DAT_011f4748;
+extern Renderer* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 inline bool IsExactB(Shader* s, RTTIStub* r)
 {
     bool b = s->vfn_8() == r;
@@ -634,12 +634,12 @@ struct BsshadermanagerShaderMapView : StringHashMapBase
 {
     virtual void vfn_8();
 };
-struct FUN_00b7ff40
+struct ShaderBuffer // src: XBOX_RETAIL_PDB 0x828eb9e0 (old: FUN_00b7ff40)
 {
     char* m_name;
     int m_unk04;
     BsshadermanagerShaderMapView m_map;
-    FUN_00b7ff40(int value);
+    ShaderBuffer(int value);
 };
 
 #include <math.h>
@@ -692,17 +692,17 @@ class PixelOwner
     }
 };
 
-extern const NiPixelFormat DAT_011aaac8;
+extern const NiPixelFormat NiPixelFormat_BGRA8888; // src: XBOX_RETAIL_PDB 0x830445d8 (old: DAT_011aaac8)
 
 extern const NiPixelFormat gNiPoint3StartupSrc;
 
-extern const NiPixelFormat DAT_011aa2e8;
+extern const NiPixelFormat NiPixelFormat_RGB24; // src: XBOX_RETAIL_PDB 0x83043df8 (old: DAT_011aa2e8)
 
-extern NiPointer<NiTexture> DAT_011f9514, DAT_011f9510, DAT_011f9518, DAT_011f951c;
+extern NiPointer<NiTexture> DAT_011f9514, DAT_011f9510, DAT_011f9518, BSShaderManager_pDefaultHeightMap; // src: XBOX_RETAIL_PDB 0x830922a0 (old: DAT_011f951c)
 
-extern NiPointer<NiTexture> DAT_011f9520, DAT_011f9524, DAT_011f9528, DAT_011f952c;
+extern NiPointer<NiTexture> DAT_011f9520, DAT_011f9524, DAT_011f9528, BSShaderManager_pDefaultTexEffectMap; // src: XBOX_RETAIL_PDB 0x830922b0 (old: DAT_011f952c)
 
-extern NiPointer<NiTexture> DAT_011f9544, DAT_011f9530, DAT_011f953c;
+extern NiPointer<NiTexture> BSShaderManager_spEyeReflectionCubeMap, DAT_011f9530, DAT_011f953c; // src: XBOX_RETAIL_PDB 0x83092354 (confidence: medium) (old: DAT_011f9544)
 
 extern NiPointer<NiTexture> DAT_011f9540, DAT_011f9534, DAT_011f9538;
 
@@ -799,7 +799,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
     NiPixelData* faceData;
     unsigned int* faceOffsets;
 
-    NiPixelFormat cubePixelFormat = DAT_011aaac8;
+    NiPixelFormat cubePixelFormat = NiPixelFormat_BGRA8888;
 
     PixelOwner cube(new NiPixelData(128, 128, cubePixelFormat, 1, 6));
 
@@ -1115,10 +1115,10 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name("BSShader_DefErrorMap");
-        DAT_011f9514 = NiSourceTexture_Create(error.object, name.m_kHandle, DAT_011a9598);
+        DAT_011f9514 = NiSourceTexture_Create(error.object, name.m_kHandle, NiSourceTexture_ms_kDefaultPrefs);
     }
 
-    PixelOwner normal(new NiPixelData(16, 16, DAT_011aa2e8, 1, 1));
+    PixelOwner normal(new NiPixelData(16, 16, NiPixelFormat_RGB24, 1, 1));
 
     pixel = normal.object->m_pucPixels + normal.object->m_puiOffsetInBytes[0];
 
@@ -1138,7 +1138,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name("BSShader_DefNormalMap");
-        DAT_011f9510 = NiSourceTexture_Create(normal.object, name.m_kHandle, DAT_011a9598);
+        DAT_011f9510 = NiSourceTexture_Create(normal.object, name.m_kHandle, NiSourceTexture_ms_kDefaultPrefs);
     }
 
     PixelOwner gloss(new NiPixelData(16, 16, gNiPoint3StartupSrc, 1, 1));
@@ -1163,10 +1163,10 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name("BSShader_DefNormalGlossMap");
-        DAT_011f9518 = NiSourceTexture_Create(gloss.object, name.m_kHandle, DAT_011a9598);
+        DAT_011f9518 = NiSourceTexture_Create(gloss.object, name.m_kHandle, NiSourceTexture_ms_kDefaultPrefs);
     }
 
-    normal.Assign(new NiPixelData(16, 16, DAT_011aa2e8, 1, 1));
+    normal.Assign(new NiPixelData(16, 16, NiPixelFormat_RGB24, 1, 1));
 
     pixel = normal.object->m_pucPixels + normal.object->m_puiOffsetInBytes[0];
 
@@ -1184,7 +1184,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name("BSShader_DefHeightMap");
-        DAT_011f951c = NiSourceTexture_Create(normal.object, name.m_kHandle, DAT_011a9598);
+        BSShaderManager_pDefaultHeightMap = NiSourceTexture_Create(normal.object, name.m_kHandle, NiSourceTexture_ms_kDefaultPrefs);
     }
 
     BSShaderManager::GetTexture("Data\\Textures\\Effects\\WindowEnvironmentMap01.dds", true, DAT_011f9520, true, false);
@@ -1213,7 +1213,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name("BSShader_HideSecretMap");
-        DAT_011f9528 = NiSourceTexture_Create(secret.object, name.m_kHandle, DAT_011a9598);
+        DAT_011f9528 = NiSourceTexture_Create(secret.object, name.m_kHandle, NiSourceTexture_ms_kDefaultPrefs);
     }
 
     PixelOwner effect(new NiPixelData(4, 4, gNiPoint3StartupSrc, 1, 1));
@@ -1238,7 +1238,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name("BSShader_DefTexEffectMap");
-        DAT_011f952c = NiSourceTexture_Create(effect.object, name.m_kHandle, DAT_011a9598);
+        BSShaderManager_pDefaultTexEffectMap = NiSourceTexture_Create(effect.object, name.m_kHandle, NiSourceTexture_ms_kDefaultPrefs);
     }
 
     char texturePath[260];
@@ -1247,31 +1247,31 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name("EyeReflectionCubeMap");
-        DAT_011f9544 = CreateCubeMap(texturePath, texturePath, texturePath, texturePath, texturePath, texturePath,
-                                    DAT_011f9508, name, DAT_011a9598);
+        BSShaderManager_spEyeReflectionCubeMap = CreateCubeMap(texturePath, texturePath, texturePath, texturePath, texturePath, texturePath,
+                                    BSShaderManager_pRenderer, name, NiSourceTexture_ms_kDefaultPrefs);
     }
 
     sprintf_s(texturePath, 260, "%sreflection.dds", "Data\\Textures\\Effects\\");
 
     {
         NiFixedString name("ArmorReflectionCubeMap");
-        reinterpret_cast<NiPointer<NiTexture>&>(DAT_011f95d4) =
-            CreateCubeMap(texturePath, texturePath, texturePath, texturePath, texturePath, texturePath, DAT_011f9508,
-                         name, DAT_011a9598);
+        reinterpret_cast<NiPointer<NiTexture>&>(BSShaderManager_spArmorReflectionCubeMap) =
+            CreateCubeMap(texturePath, texturePath, texturePath, texturePath, texturePath, texturePath, BSShaderManager_pRenderer,
+                         name, NiSourceTexture_ms_kDefaultPrefs);
     }
 
     sprintf_s(texturePath, 260, "%saniso.dds", "Data\\Textures\\Effects\\");
 
     {
         NiFixedString name(static_cast<const char*>(texturePath));
-        DAT_011f9530 = NiSourceTexture::Create(name, DAT_011a9598, true, false);
+        DAT_011f9530 = NiSourceTexture::Create(name, NiSourceTexture_ms_kDefaultPrefs, true, false);
     }
 
     sprintf_s(texturePath, 260, "%sNoiseMap.dds", "Data\\Textures\\Effects\\");
 
     {
         NiFixedString name(static_cast<const char*>(texturePath));
-        DAT_011f953c = NiSourceTexture::Create(name, DAT_011a9598, true, false);
+        DAT_011f953c = NiSourceTexture::Create(name, NiSourceTexture_ms_kDefaultPrefs, true, false);
     }
 
     PixelOwner noise(new NiPixelData(4, 4, gNiPoint3StartupSrc, 1, 1));
@@ -1293,10 +1293,10 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name("BSShader_EmptyNoiseMap");
-        DAT_011f9540 = NiSourceTexture_Create(noise.object, name.m_kHandle, DAT_011a9598);
+        DAT_011f9540 = NiSourceTexture_Create(noise.object, name.m_kHandle, NiSourceTexture_ms_kDefaultPrefs);
     }
 
-    PixelOwner attenuation(new NiPixelData(128, 128, DAT_011aa2e8, 1, 1));
+    PixelOwner attenuation(new NiPixelData(128, 128, NiPixelFormat_RGB24, 1, 1));
 
     pixel = attenuation.object->m_pucPixels + attenuation.object->m_puiOffsetInBytes[0];
 

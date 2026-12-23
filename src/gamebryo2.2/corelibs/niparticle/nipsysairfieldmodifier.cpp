@@ -30,13 +30,13 @@ inline NiBinaryStream& NiStream::Istr() { return **(NiBinaryStream**)((char*)thi
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysairfieldmodifier.cpp
 
-extern "C" void* g_012027a8;
+extern "C" void* NiPSysAirFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091ea0 (old: g_012027a8)
 
 // @fnv 0x00c2f590
 // src: COMMUNITY 0x00c2f590
 void* __cdecl NiPSysAirFieldModifier_GetRTTI()
 {
-    return &g_012027a8;
+    return &NiPSysAirFieldModifier_ms_RTTI;
 }
 
 void __cdecl FUN_00c31750(void);
@@ -65,7 +65,7 @@ struct CloningProcess
 
 struct AirTmp : NiPSysFieldModifier
 {
-    AirTmp* __thiscall FUN_00c2f5c0();
+    AirTmp* __thiscall NiPSysAirFieldModifier_Constructor();
     void __thiscall NiPSysAirFieldModifier_SetDirection(void*);
 };
 // @fnv 0x00c2fad0
@@ -77,7 +77,7 @@ NiObject* __thiscall NiPSysFieldModifier::Clone(CloningProcess& kCloning)
     AirTmp* pkObject;
     void* pMemory = BSFadeNode::operator new(0x68);
     if (pMemory)
-        pkObject = ((AirTmp*)pMemory)->FUN_00c2f5c0();
+        pkObject = ((AirTmp*)pMemory)->NiPSysAirFieldModifier_Constructor();
     else
         pkObject = 0;
     CopyMemberData(pkObject, kCloning);
@@ -92,7 +92,7 @@ void* __cdecl CreateAirTmp()
 {
     AirTmp* p = (AirTmp*)BSFadeNode::operator new(0x68);
     if (p)
-        return p->FUN_00c2f5c0();
+        return p->NiPSysAirFieldModifier_Constructor();
     return 0;
 }
 
@@ -107,7 +107,7 @@ struct TmpVec3
     int x;
     int y;
     int z;
-    void __thiscall Unitize_004a0c10();
+    void __thiscall NiPoint3_Unitize_2();
 };
 // Copies three ints from param into this+0x40 and this+0x4c, calls FUN_004a0c10, and replaces the vector with DAT_011a946c/70/74 if it equals DAT_011f426c/70/74.
 // @fnv 0x00c2f500
@@ -125,7 +125,7 @@ void AirTmp::NiPSysAirFieldModifier_SetDirection(void* kDirection)
     v->x = p[0];
     v->y = p[1];
     v->z = p[2];
-    v->Unitize_004a0c10();
+    v->NiPoint3_Unitize_2();
     if (*(float*)&v->x == DAT_011f426c && *(float*)&v->y == DAT_011f4270 && *(float*)&v->z == DAT_011f4274)
     {
         v->x = *(int*)&DAT_011a946c;
@@ -137,10 +137,10 @@ void AirTmp::NiPSysAirFieldModifier_SetDirection(void* kDirection)
 struct SubObject40
 {
     int unk00;
-    bool FUN_00439090(void* other);
+    bool NiPoint3_OperatorNotEquals(void* other);
 };
 
-struct FUN_00c2fb10_cls
+struct NiPSysAirFieldModifier_View2 // src: XBOX_RETAIL_PDB 0x8288ebb8 (old: FUN_00c2fb10_cls)
 {
     int unk00;
     int unk04;
@@ -160,7 +160,7 @@ struct FUN_00c2fb10_cls
     int unk3c;
     SubObject40 m_40;
 
-    bool FUN_00c32060(void* other);
+    bool NiPSysFieldModifier_IsEqual(void* other);
     bool NiPSysAirFieldModifier_IsEqual(void* pkObject);
 };
 
@@ -169,14 +169,14 @@ struct FUN_00c2fb10_cls
 // pdb: NiPSysAirFieldModifier::IsEqual | NiPSysAirFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool FUN_00c2fb10_cls::NiPSysAirFieldModifier_IsEqual(void* pkObject)
+bool NiPSysAirFieldModifier_View2::NiPSysAirFieldModifier_IsEqual(void* pkObject)
 {
-    FUN_00c2fb10_cls* p = (FUN_00c2fb10_cls*)pkObject;
-    if (FUN_00c32060(pkObject) == false)
+    NiPSysAirFieldModifier_View2* p = (NiPSysAirFieldModifier_View2*)pkObject;
+    if (NiPSysFieldModifier_IsEqual(pkObject) == false)
     {
         return false;
     }
-    if (p->m_40.FUN_00439090(&m_40))
+    if (p->m_40.NiPoint3_OperatorNotEquals(&m_40))
         return false;
     return true;
 }
@@ -238,11 +238,11 @@ class BC2F5C0Point3
 extern const BC2F5C0Point3 g_kC2F5C0UnitZ;
 extern const BC2F5C0Point3 g_kC2F5C0Zero;
 
-class BC2F5C0Modifier
+class NiPSysFieldModifier_View // src: XBOX_RETAIL_PDB 0x82890aa8 (old: BC2F5C0Modifier)
 {
   public:
-    BC2F5C0Modifier() throw();
-    virtual ~BC2F5C0Modifier();
+    NiPSysFieldModifier_View() throw();
+    virtual ~NiPSysFieldModifier_View();
 
     int unk04;
     int unk08;
@@ -257,11 +257,11 @@ class BC2F5C0Modifier
     int unk2C;
 };
 
-class FUN_00c2f5c0_cls : public BC2F5C0Modifier
+class NiPSysAirFieldModifier_View : public NiPSysFieldModifier_View // src: EXE 0x010c04cc (old: FUN_00c2f5c0_cls)
 {
   public:
-    FUN_00c2f5c0_cls() throw();
-    virtual ~FUN_00c2f5c0_cls();
+    NiPSysAirFieldModifier_View() throw();
+    virtual ~NiPSysAirFieldModifier_View();
 
     void SetDirection(const BC2F5C0Point3& kDirection);
 
@@ -271,16 +271,17 @@ class FUN_00c2f5c0_cls : public BC2F5C0Modifier
 
 // Initialises the modifier: sets direction to -unit Z, resets the point to zero, and sets the float to FLT_MAX.
 // @fnv 0x00c2f5c0
+// src: XBOX_RETAIL_PDB 0x8288e588 (confidence: medium)
 // pdb: NiPSysAirFieldModifier::NiPSysAirFieldModifier | NiPSysAirFieldModifier.obj | retail, call graph, low
 // pdb params: pcName, pkFieldObj, fMagnitude, fAttenuation, bUseMaxDistance, fMaxDistance, kDirection, fAirFriction, fInheritVelocity, bInheritRotation, bComponentOnly, bEnableSpread, fSpread
-FUN_00c2f5c0_cls::FUN_00c2f5c0_cls() throw()
+NiPSysAirFieldModifier_View::NiPSysAirFieldModifier_View() throw()
 {
     SetDirection(-g_kC2F5C0UnitZ);
     m_kPathOffset = g_kC2F5C0Zero;
     m_fFirstLightParameter = 3.402823466e+38f;
 }
 
-extern "C" void* g_012027a8;
+extern "C" void* NiPSysAirFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091ea0 (old: g_012027a8)
 
 struct ViewerStrings
 {
@@ -298,11 +299,11 @@ struct ViewerSub
     int unk04;
     int unk08;
 
-    void* GetViewerString_00a59af0(const char* pPrefix);
+    void* NiPoint3_GetViewerString(const char* pPrefix);
 };
 
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* g);
-void* __cdecl NiGetViewerString_00a7d550(const char* name, float value);
+void* __cdecl NiGetViewerString_9(const char* name, float value);
 void* __cdecl NiGetViewerString(const char* pcPrefix, bool bValue);
 
 struct FUN_00c303c0_cls
@@ -332,10 +333,10 @@ struct FUN_00c303c0_cls
     bool m_62;
     float m_64;
 
-    void FUN_00c322b0(ViewerStrings* s);
-    void FUN_0096ad30(unsigned int newSize);
+    void NiPSysFieldModifier_GetViewerStrings(ViewerStrings* s);
+    void NiTArray_SetSize_2(unsigned int newSize);
     void FUN_0096ae90(unsigned int index, void** value);
-    void BuildViewerStrings(ViewerStrings* pkStrings);
+    void NiPSysAirFieldModifier_GetViewerStrings(ViewerStrings* pkStrings);
 };
 
 static void AddViewerString(ViewerStrings* s, void* value)
@@ -344,26 +345,27 @@ static void AddViewerString(ViewerStrings* s, void* value)
     unsigned int count = s->m_0a;
     if (count >= s->m_08)
     {
-        arr->FUN_0096ad30(count + s->m_0e);
+        arr->NiTArray_SetSize_2(count + s->m_0e);
     }
     arr->FUN_0096ae90(count, &value);
 }
 
 // @fnv 0x00c303c0
+// src: XBOX_RETAIL_PDB 0x8288f590
 // pdb: NiPSysAirFieldModifier::GetViewerStrings | NiPSysAirFieldModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00c303c0_cls::BuildViewerStrings(ViewerStrings* pkStrings)
+void FUN_00c303c0_cls::NiPSysAirFieldModifier_GetViewerStrings(ViewerStrings* pkStrings)
 {
-    FUN_00c322b0(pkStrings);
-    void* v = NiViewerStrings_NiGetViewerString_Title(g_012027a8);
+    NiPSysFieldModifier_GetViewerStrings(pkStrings);
+    void* v = NiViewerStrings_NiGetViewerString_Title(NiPSysAirFieldModifier_ms_RTTI);
     AddViewerString(pkStrings, v);
-    v = m_40.GetViewerString_00a59af0("Direction");
+    v = m_40.NiPoint3_GetViewerString("Direction");
     AddViewerString(pkStrings, v);
-    v = m_4c.GetViewerString_00a59af0("Unit Direction");
+    v = m_4c.NiPoint3_GetViewerString("Unit Direction");
     AddViewerString(pkStrings, v);
-    v = NiGetViewerString_00a7d550("AirFriction", m_58);
+    v = NiGetViewerString_9("AirFriction", m_58);
     AddViewerString(pkStrings, v);
-    v = NiGetViewerString_00a7d550("Inherit Velocity", m_5c);
+    v = NiGetViewerString_9("Inherit Velocity", m_5c);
     AddViewerString(pkStrings, v);
     v = NiGetViewerString("Inherit Rotation", m_60);
     AddViewerString(pkStrings, v);
@@ -371,13 +373,13 @@ void FUN_00c303c0_cls::BuildViewerStrings(ViewerStrings* pkStrings)
     AddViewerString(pkStrings, v);
     v = NiGetViewerString("Enable Spread", m_62);
     AddViewerString(pkStrings, v);
-    v = NiGetViewerString_00a7d550("Spread", m_64);
+    v = NiGetViewerString_9("Spread", m_64);
     AddViewerString(pkStrings, v);
 }
 
 struct AirFieldModifier
 {
-    void __thiscall FUN_00c2e520(NiStream& kStream);
+    void __thiscall NiPSysBombModifier_LinkObject(NiStream& kStream);
     void __thiscall NiPSysAirFieldModifier_LinkObject(NiStream& kStream);
 };
 
@@ -387,7 +389,7 @@ struct AirFieldModifier
 // pdb params: kStream
 void __thiscall AirFieldModifier::NiPSysAirFieldModifier_LinkObject(NiStream& kStream)
 {
-    FUN_00c2e520(kStream);
+    NiPSysBombModifier_LinkObject(kStream);
 }
 
 struct FUN_00c61f60_class
@@ -621,12 +623,12 @@ template <class T> inline void ReadBinaryValue(NiStream* s, T& v)
 {
     S00c30170_Load(s->Istr(), &v, 1);
 }
-struct S00c30170_Pt
+struct NiColor_View9 // src: XBOX_RETAIL_PDB 0x82c07598 (old: S00c30170_Pt)
 {
     float x, y, z;
-    void __thiscall FUN_00a59be0(NiStream*);
+    void __thiscall NiColor_LoadBinary(NiStream*);
 };
-struct S00c30170_Obj
+struct NiPSysAirFieldModifier_View3 // src: XBOX_RETAIL_PDB 0x8288f258 (old: S00c30170_Obj)
 {
     int unk00;
     int unk04;
@@ -644,7 +646,7 @@ struct S00c30170_Obj
     int unk34;
     int unk38;
     int unk3c;
-    S00c30170_Pt m_40;
+    NiColor_View9 m_40;
     int unk4c;
     int unk50;
     int unk54;
@@ -663,10 +665,10 @@ struct S00c30170_Obj
 // pdb: NiPSysAirFieldModifier::LoadBinary | NiPSysAirFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: kBool
-void __thiscall S00c30170_Obj::NiPSysAirFieldModifier_LoadBinary(NiStream* kStream)
+void __thiscall NiPSysAirFieldModifier_View3::NiPSysAirFieldModifier_LoadBinary(NiStream* kStream)
 {
     LoadFromStream(kStream);
-    m_40.FUN_00a59be0(kStream);
+    m_40.NiColor_LoadBinary(kStream);
     ((AirTmp*)this)->NiPSysAirFieldModifier_SetDirection(&m_40);
     ReadBinaryValue(kStream, m_58);
     ReadBinaryValue(kStream, m_5c);
@@ -772,10 +774,10 @@ struct AirPoint3
     {}
     AirPoint3(float a, float b, float c) : x(a), y(b), z(c)
     {}
-    bool FUN_00439090(const AirPoint3&) const;
+    bool NiPoint3_OperatorNotEquals(const AirPoint3&) const;
     float FUN_00457910();
-    void Unitize_004a0c10();
-    AirPoint3 ProcessAndReturnValue_0053d280(float) const;
+    void NiPoint3_Unitize_2();
+    AirPoint3 NiPoint3_OperatorDivide(float) const;
     AirPoint3 operator+(const AirPoint3& v) const
     {
         return AirPoint3(x + v.x, y + v.y, z + v.z);
@@ -834,7 +836,7 @@ struct AirParticle
 };
 
 extern AirPoint3 NiPoint3_ZERO;
-extern AirPoint3 DAT_011af220;
+extern AirPoint3 NiPSysAirFieldModifier_m_ckUninitializePosition; // src: XBOX_RETAIL_PDB 0x83034af8 (confidence: medium) (old: DAT_011af220)
 extern float DAT_011af218;
 extern float DAT_011af21c;
 extern float DAT_011f4ae0[];
@@ -894,9 +896,9 @@ void AirModifier::NiPSysAirFieldModifier_Update(float fTime, NiPSysData* pkData)
     else
         fieldDirection = direction;
     AirPoint3 unitVelocity = NiPoint3_ZERO;
-    if (previousPosition.FUN_00439090(DAT_011af220) && previousTime != 3.4028234663852886e38 && previousTime != fTime)
+    if (previousPosition.NiPoint3_OperatorNotEquals(NiPSysAirFieldModifier_m_ckUninitializePosition) && previousTime != 3.4028234663852886e38 && previousTime != fTime)
     {
-        unitVelocity = ((AirVector(ownerWorld.m_Translate) - previousPosition) * inheritVelocity).ProcessAndReturnValue_0053d280(fTime - previousTime);
+        unitVelocity = ((AirVector(ownerWorld.m_Translate) - previousPosition) * inheritVelocity).NiPoint3_OperatorDivide(fTime - previousTime);
     }
     previousTime = fTime;
     previousPosition = AirVector(ownerWorld.m_Translate);
@@ -929,7 +931,7 @@ void AirModifier::NiPSysAirFieldModifier_Update(float fTime, NiPSysData* pkData)
             if (enableSpread)
             {
                 velocity = offset;
-                velocity.Unitize_004a0c10();
+                velocity.NiPoint3_Unitize_2();
                 float dot = fieldVelocity.Dot(velocity);
                 if (dot < fMinDot)
                     continue;

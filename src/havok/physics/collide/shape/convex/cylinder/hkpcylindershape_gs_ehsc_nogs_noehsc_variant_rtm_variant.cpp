@@ -27,14 +27,14 @@ int __cdecl hkpCylinderShape_ReturnConstant_0x12();
 // FUN_00d571a0: __thiscall getter returning the float at this+0x14,
 // which is hkpCylinderShape::m_fCylinderRadius in the pack's layout
 //  m_type 0xC, m_fSphereRadius 0x10, m_fCylinderRadius 0x14).
-extern char DAT_01268940[];
+extern char hkpConvexShapeClass[]; // src: XBOX_RETAIL_PDB 0x830fefc0 (old: DAT_01268940)
 void __cdecl hkReferencedObject_calcContentStatistics(void* collector, const char* cls);
 void __cdecl hkpCylinderShape_calcContentStatistics(void* item, const char*);
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
-extern char DAT_010305a8;
-extern char DAT_010d0f1c;
-extern float DAT_011b5be8;
+extern char hkpShape_vftable; // src: EXE 0x010305a8 (old: DAT_010305a8)
+extern char hkpCylinderShape_vftable; // src: EXE 0x010d0f1c (old: DAT_010d0f1c)
+extern float hkpCylinderShape_s_intRoundUpThreshold; // src: XBOX_RETAIL_PDB 0x8303a3f8 (old: DAT_011b5be8)
 // src: HAVOK_LIB 0x00d571d0
 static float minValueRoundedUpTo1()
 {
@@ -61,7 +61,7 @@ struct CylShapeAdapter : public hkpCylinderShape
     void __thiscall hkpCylinderShape_convertVertexIdsToVerticesImpl(const unsigned short* ids, int numIds, CylVec4* verticesOut) const;
 };
 
-extern float DAT_011b5be4;
+extern float hkpCylinderShape_s_virtualTesselationParameterInv; // src: XBOX_RETAIL_PDB 0x8303a3f4 (old: DAT_011b5be4)
 struct CylSimd
 {
     __m128 m_vValue;
@@ -85,7 +85,7 @@ void CylShapeAdapter::hkpCylinderShape_convertVertexIdsToVerticesImpl(const unsi
         int sinSign = (ids[0] >> 6) & 1;
         int isBaseA = (ids[0] >> 7) & 1;
         int cosSign = (ids[0] >> 5) & 1;
-        value *= DAT_011b5be4;
+        value *= hkpCylinderShape_s_virtualTesselationParameterInv;
         float other = CylSqrt(1.0f - value * value);
 
         float cosValue;
@@ -438,9 +438,9 @@ void hkpCylinderShape::CalculateAabb(const hkTransform& localToWorld, hkReal tol
 // is replaced by the first constructor.
 extern const float DAT_010cb428 = 1.4210854715202004e-14f;
 extern const double DAT_0103c7c8 = (double)0.05f;
-extern float DAT_011b5be0;
-extern float DAT_011b5be4;
-extern float DAT_011b5be8;
+extern float hkpCylinderShape_s_virtualTesselationParameter; // src: XBOX_RETAIL_PDB 0x8303a3f0 (old: DAT_011b5be0)
+extern float hkpCylinderShape_s_virtualTesselationParameterInv; // src: XBOX_RETAIL_PDB 0x8303a3f4 (old: DAT_011b5be4)
+extern float hkpCylinderShape_s_intRoundUpThreshold; // src: XBOX_RETAIL_PDB 0x8303a3f8 (old: DAT_011b5be8)
 
 struct CylinderSupportArithmetic {
     __m128 q;
@@ -512,8 +512,8 @@ void CylinderSupportShape::hkpCylinderShape_getSupportingVertexImpl(const hkVect
     }
 
     int isBaseA = (dir.dot(*reinterpret_cast<const CylinderSupportArithmetic*>(&axis)) <= 0.0f);
-    float factor = DAT_011b5be0;
-    float bias = DAT_011b5be8;
+    float factor = hkpCylinderShape_s_virtualTesselationParameter;
+    float bias = hkpCylinderShape_s_intRoundUpThreshold;
     int angleIndex = fnv_FloatToInt((float)((factor * minAbs - bias) + DAT_0103c7c8));
     vertexId = (sinLesser + 2 * (uSign + 2 * (vSign + 2 * isBaseA))) << 4;
     vertexId += angleIndex;
@@ -526,7 +526,7 @@ void CylinderSupportShape::hkpCylinderShape_getSupportingVertexImpl(const hkVect
     int baseBit = (id16 >> hkpCylinderShape::VERTEX_ID_ENCODING_IS_BASE_A_SHIFT) & 1;
     int sinSign = (id16 >> hkpCylinderShape::VERTEX_ID_ENCODING_SIN_SIGN_SHIFT) & 1;
     int cosSign = (id16 >> hkpCylinderShape::VERTEX_ID_ENCODING_COS_SIGN_SHIFT) & 1;
-    float s = half * DAT_011b5be4;
+    float s = half * hkpCylinderShape_s_virtualTesselationParameterInv;
     float c = sqrtf(1.0f - s * s);
 
     if (vertexId & (1 << hkpCylinderShape::VERTEX_ID_ENCODING_IS_SIN_LESSER_SHIFT))

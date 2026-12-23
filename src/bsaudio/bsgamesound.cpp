@@ -71,24 +71,24 @@ public:
     LocalVec Cross(const LocalVec& v) const;
     LocalVec ApplyScaled(float scale);
     LocalVec ApplyScaled(float scale) const;
-    void ProcessState_00acf580(unsigned n, Tok value);
+    void std_vector_resize_16(unsigned n, Tok value);
     LocalVec GetNegatedVector();
     LocalVec GetNegatedVector() const;
-    LocalVec FUN_0053d1a0(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v) const;
-    LocalVec FUN_00439e90(const LocalVec& v);
-    LocalVec FUN_00439e90(const LocalVec& v) const;
+    LocalVec NiPoint3_UnitCross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v) const;
+    LocalVec NiPoint3_OperatorAdd(const LocalVec& v);
+    LocalVec NiPoint3_OperatorAdd(const LocalVec& v) const;
     LocalVec SubtractIntoVector(const LocalVec& v);
     LocalVec SubtractIntoVector(const LocalVec& v) const;
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     void FUN_006815c0();
     void ScaleComponents(float scale);
     LocalVec& ComputeValue_0063c8a0(const LocalVec& v);
-    float FUN_004a7290();
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
     void SetQuaternionComponentsFromVector(const float* values);
     void FUN_00a38560();
     void NiQuaternion_ToRotation(void* value);
@@ -138,26 +138,26 @@ public:
     void normalize();
     void negate(const LocalVec& v);
 
-    void setTransformedPos_00c7f640(const void* matrix, const hkVector4& point);
-    void setTransformedPos_00c7f640(Mat4* matrix, void* point);
-    void setTransformedPos_00c7f640(const void* matrix, const LocalVec* point);
-    void setTransformedPos_00c7f640(const void* matrix, const void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const hkVector4& point);
+    void hkVector4_setTransformedPos(Mat4* matrix, void* point);
+    void hkVector4_setTransformedPos(const void* matrix, const LocalVec* point);
+    void hkVector4_setTransformedPos(const void* matrix, const void* point);
     void hkVector4_setRotatedDir(Mat3* matrix, void* point);
     void hkVector4_setRotatedDir(const void* matrix, const LocalVec* point);
-    void Normalize_00b12790();
-    void Diff_00b13040(LocalVec* out, const LocalVec* v);
+    void CVec3_Normalize();
+    void CVec3_OperatorSubtract(LocalVec* out, const LocalVec* v);
     LocalVec* ScaleSwizzled(LocalVec* out, float factor);
     void AddVector(LocalVec* out, const LocalVec* v);
     float Dot(const LocalVec& v);
-    LocalVec* FUN_004a3c90(const LocalVec* v);
-    LocalVec* FUN_0062b0a0(LocalVec* out, LocalVec* v);
+    LocalVec* hkVector4_Constructor(const LocalVec* v);
+    LocalVec* hkVector4_dot3(LocalVec* out, LocalVec* v);
     LocalVec* hkVector4_lengthInverse3(LocalVec* target);
 
-    void FUN_00cf7690(Elem* value);
-    void UpdateState_00b1e970();
+    void hkpWorldOperationQueue_queueOperation(Elem* value);
+    void std_vector__Tidy_13();
     Iter begin();
     Iter end();
-    CIter UpdateState_00b33030(CIter first, CIter last);
+    CIter std_vector_erase_25(CIter first, CIter last);
     void m_vStrips_clear();
     unsigned int size() const;
     unsigned int capacity() const;
@@ -166,9 +166,9 @@ public:
     bool InitBuffer(unsigned int count);
     Elem* _Ucopy(Elem* first, Elem* last, Elem* out);
     LocalVec& CTreeEngine_SetLeafTextures(const LocalVec& v);
-    CMutIter ProcessAndReturnValue_00aceb80(CMutIter first, CMutIter last);
-    void ProcessState_00acac40();
-    LocalVec& ReleaseStorage_00ad61e0(const LocalVec& v);
+    CMutIter std_vector_erase_14(CMutIter first, CMutIter last);
+    void std_vector_clear_5();
+    LocalVec& std_vector_OperatorAssign_2(const LocalVec& v);
 };
 #include "../../include/NiPoint3.h"
 
@@ -218,11 +218,11 @@ struct BSGameSoundOperations : BSGameSound
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
 
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* BSAudio_pAudioInstance; // src: XBOX_RETAIL_PDB 0x8308db20 (confidence: medium) (old: DAT_011f6d98)
 
 inline BSAudio* BSAudio::GetRandomGenerator()
 {
-    return DAT_011f6d98;
+    return BSAudio_pAudioInstance;
 }
 
 inline void(__cdecl* BSAudio::GetCallback())(char*)
@@ -351,7 +351,7 @@ bool BSGameSound::SetFilename(const char* apFilename, bool abAllowDiskAccess)
     return bResult;
 }
 
-extern float const g_011c7374_arg1;
+extern float const Renderer_fEnvMapLODStartFade_arg1;
 
 // Initializes the object's fields to zero/default values, sets flags at offset 0x10, and clears bit 0x8000.
 // @fnv 0x00ae95e0
@@ -375,7 +375,7 @@ void __fastcall BSGameSound_Init(BSGameSound* pObject)
     pObject->fEndTime = 0.0f;
     pObject->iWeatherFlags = 0;
     pObject->iSamplesPerSecond = 0;
-    pObject->fMaxDist = g_011c7374_arg1;
+    pObject->fMaxDist = Renderer_fEnvMapLODStartFade_arg1;
     pObject->fMinDist = 50.0f;
     pObject->iSoundSize = 0;
     pObject->iEnvironmentType = 0;
@@ -542,9 +542,9 @@ bool BSWin32AudioInitialization::CheckResult(int aiResult, const char* unused)
     return false;
 }
 
-struct FUN_00aeac20
+struct BSWin32GameSound_View // src: EXE 0x010a3bf4 (old: FUN_00aeac20)
 {
-    FUN_00aeac20(unsigned int a);
+    BSWin32GameSound_View(unsigned int a);
     static void* operator new(unsigned int)
     {
         return g_memoryManager.Allocate(0x230);
@@ -552,13 +552,13 @@ struct FUN_00aeac20
 };
 struct FUN_00aea5c0
 {
-    FUN_00aeac20* Create(unsigned int a);
+    BSWin32GameSound_View* Create(unsigned int a);
 };
-// Allocates a new FUN_00aeac20 object via the memory manager, constructing it with the given value, and returns it.
+// Allocates a new BSWin32GameSound_View object via the memory manager, constructing it with the given value, and returns it.
 // @fnv 0x00aea5c0
-FUN_00aeac20* FUN_00aea5c0::Create(unsigned int auiValue)
+BSWin32GameSound_View* FUN_00aea5c0::Create(unsigned int auiValue)
 {
-    return new FUN_00aeac20(auiValue);
+    return new BSWin32GameSound_View(auiValue);
 }
 
 namespace fnv_00aea700 {
@@ -666,7 +666,7 @@ void BSWin32Audio::Shutdown()
     }
 }
 
-extern "C" char DAT_011f6d9c, DAT_01202800, DAT_011f6238;
+extern "C" char BSAudio_bEnableAudio, DAT_01202800, DAT_011f6238; // src: XBOX_RETAIL_PDB 0x830327b8 (old: DAT_011f6d9c)
 extern "C" char DAT_010a3b10, DAT_010a3ae0, DAT_010a3a78, DAT_010a3a38, DAT_010a39f8, DAT_01100fa4;
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void*);
 extern "C" int __stdcall DirectSoundCreate8_00ee81e0(int, void*, int);
@@ -735,7 +735,7 @@ void BSWin32AudioInitialization::SetWindow(int aiWindow)
     this->hWnd = (void*)aiWindow;
     if (this->bInitialized)
         return;
-    if (*(const unsigned char*)((Text*)&DAT_011f6d9c)->Get())
+    if (*(const unsigned char*)((Text*)&BSAudio_bEnableAudio)->Get())
     {
         CoInitialize(0);
         iResult = DirectSoundCreate8_00ee81e0(0, &this->pDirectSound, 0);

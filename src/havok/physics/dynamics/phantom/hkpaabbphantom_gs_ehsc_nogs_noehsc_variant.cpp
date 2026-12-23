@@ -211,7 +211,7 @@ static inline void transformInversePos(hkVector4& out, const hkTransform& a, con
 }
 
 // The shared phantom header does not yet declare this collector ray-cast entry point.
-class Phantom_00cf2510 : public hkpAabbPhantom
+class hkpAabbPhantom_View3 : public hkpAabbPhantom // src: XBOX_RETAIL_PDB 0x829cf610 (old: Phantom_00cf2510)
 {
   public:
     void hkpAabbPhantom_castRay(const WorldRayCastInput& input, hkpRayHitCollector& collector) const;
@@ -222,7 +222,7 @@ class Phantom_00cf2510 : public hkpAabbPhantom
 // pdb: hkpAabbPhantom::castRay | hkpAabbPhantom.obj | retail, object-file run extension, low
 // pdb params: input, collector
 // pdb locals: sinput, assertBuf, ostr
-void Phantom_00cf2510::hkpAabbPhantom_castRay(const WorldRayCastInput& input, hkpRayHitCollector& collector) const
+void hkpAabbPhantom_View3::hkpAabbPhantom_castRay(const WorldRayCastInput& input, hkpRayHitCollector& collector) const
 {
     {
         hkMonitorStream& mStream = *(hkMonitorStream*)TlsGetValue(DAT_0126835c);

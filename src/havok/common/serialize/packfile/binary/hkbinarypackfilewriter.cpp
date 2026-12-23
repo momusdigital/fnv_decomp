@@ -6,40 +6,41 @@
 #include "../../../../../../include/Pair.h"
 
 
-struct GlobalObjectO2_00d472a0
+struct hkClass_View7 // src: XBOX_RETAIL_PDB 0x82a2fd40 (old: GlobalObjectO2_00d472a0)
 {
     int x;
 };
-extern GlobalObjectO2_00d472a0 g_0126ca58;
-extern GlobalObjectO2_00d472a0 g_0126ca88;
-extern GlobalObjectO2_00d472a0 g_0126cab8;
-extern GlobalObjectO2_00d472a0 g_0126cae8;
-extern int DAT_011b7a7c;
-extern int DAT_011b7aec;
-extern void* DAT_010d65bc;
-struct FUN_00dbdf30_s
+extern hkClass_View7 hkClassMemberClass; // src: XBOX_RETAIL_PDB 0x83102d80 (old: g_0126ca58)
+extern hkClass_View7 hkClassEnumItemClass; // src: XBOX_RETAIL_PDB 0x83102db0 (old: g_0126ca88)
+extern hkClass_View7 hkClassEnumClass; // src: XBOX_RETAIL_PDB 0x83102de0 (old: g_0126cab8)
+extern hkClass_View7 hkClassClass; // src: XBOX_RETAIL_PDB 0x83102e10 (old: g_0126cae8)
+extern int hkBinaryPackfileWriter_SECTION_TAG_CLASSNAMES; // src: XBOX_RETAIL_PDB 0x8303c294 (old: DAT_011b7a7c)
+extern int hkPackfileWriter_SECTION_TAG_TYPES; // src: XBOX_RETAIL_PDB 0x8303c304 (old: DAT_011b7aec)
+extern void* hkBinaryPackfileWriter_vftable; // src: EXE 0x010d65bc (old: DAT_010d65bc)
+struct hkPackfileWriter_View6 // src: XBOX_RETAIL_PDB 0x82ab9348 (old: FUN_00dbdf30_s)
 {
-    void hkPackfileWriter_setSectionForClass(GlobalObjectO2_00d472a0*, int);
+    void hkPackfileWriter_setSectionForClass(hkClass_View7*, int);
 };
-struct FUN_00dbc670
+struct hkBinaryPackfileWriter_View2 // src: XBOX_RETAIL_PDB 0x82ab7348 (old: FUN_00dbc670)
 {
     void* m_vft;
     void hkPackfileWriter_addSection(int);
-    FUN_00dbc670();
+    hkBinaryPackfileWriter_View2();
 };
-extern void FUN_00dbe4d0();
-// Calls FUN_00dbe4d0, sets m_vft, then calls FUN_00dbdef0 and FUN_00dbdf30 on four global objects with DAT_011b7aec.
+extern void hkPackfileWriter_Constructor();
+// Calls hkPackfileWriter_Constructor, sets m_vft, then calls FUN_00dbdef0 and FUN_00dbdf30 on four global objects with hkPackfileWriter_SECTION_TAG_TYPES.
 // @fnv 0x00dbc670
+// src: XBOX_RETAIL_PDB 0x82ab7348
 // pdb: hkBinaryPackfileWriter::hkBinaryPackfileWriter | hkBinaryPackfileWriter.obj | retail, call graph, high
-FUN_00dbc670::FUN_00dbc670()
+hkBinaryPackfileWriter_View2::hkBinaryPackfileWriter_View2()
 {
-    FUN_00dbe4d0();
-    m_vft = &DAT_010d65bc;
-    hkPackfileWriter_addSection(DAT_011b7a7c);
-    ((FUN_00dbdf30_s*)this)->hkPackfileWriter_setSectionForClass(&g_0126cae8, DAT_011b7aec);
-    ((FUN_00dbdf30_s*)this)->hkPackfileWriter_setSectionForClass(&g_0126ca58, DAT_011b7aec);
-    ((FUN_00dbdf30_s*)this)->hkPackfileWriter_setSectionForClass(&g_0126cab8, DAT_011b7aec);
-    ((FUN_00dbdf30_s*)this)->hkPackfileWriter_setSectionForClass(&g_0126ca88, DAT_011b7aec);
+    hkPackfileWriter_Constructor();
+    m_vft = &hkBinaryPackfileWriter_vftable;
+    hkPackfileWriter_addSection(hkBinaryPackfileWriter_SECTION_TAG_CLASSNAMES);
+    ((hkPackfileWriter_View6*)this)->hkPackfileWriter_setSectionForClass(&hkClassClass, hkPackfileWriter_SECTION_TAG_TYPES);
+    ((hkPackfileWriter_View6*)this)->hkPackfileWriter_setSectionForClass(&hkClassMemberClass, hkPackfileWriter_SECTION_TAG_TYPES);
+    ((hkPackfileWriter_View6*)this)->hkPackfileWriter_setSectionForClass(&hkClassEnumClass, hkPackfileWriter_SECTION_TAG_TYPES);
+    ((hkPackfileWriter_View6*)this)->hkPackfileWriter_setSectionForClass(&hkClassEnumItemClass, hkPackfileWriter_SECTION_TAG_TYPES);
 }
 
 // @fnv 0x00dbd720
@@ -49,18 +50,18 @@ unsigned int __cdecl Object_ComputeValue_00dbd720(unsigned int arg)
     return *reinterpret_cast<unsigned int*>(arg + 4) * 3 * 16;
 }
 
-struct FUN_00dbc6e0_s
+struct hkBinaryPackfileWriter_View3 // src: XBOX_RETAIL_PDB 0x82ab73f0 (old: FUN_00dbc6e0_s)
 {
     void* m_vft;
-    void FUN_00dbdf60();
-    void SetVirtualTableAndProcessState_00dbc6e0();
+    void hkPackfileWriter_Destructor();
+    void hkBinaryPackfileWriter_Destructor();
 };
 // @fnv 0x00dbc6e0
-// src: GUESS 0x00dbc6e0 (confidence: low)
-void FUN_00dbc6e0_s::SetVirtualTableAndProcessState_00dbc6e0()
+// src: XBOX_RETAIL_PDB 0x82ab73f0
+void hkBinaryPackfileWriter_View3::hkBinaryPackfileWriter_Destructor()
 {
-    m_vft = &DAT_010d65bc;
-    FUN_00dbdf60();
+    m_vft = &hkBinaryPackfileWriter_vftable;
+    hkPackfileWriter_Destructor();
 }
 
 struct CallbackTarget
@@ -70,7 +71,7 @@ struct CallbackTarget
     virtual void unk08();
     virtual void Send(void* value);
 };
-struct FUN_00dbd730_class
+struct hkSubStreamWriter // src: XBOX_RETAIL_PDB 0x82ab88b0 (old: FUN_00dbd730_class)
 {
     int unk00;
     int unk04;
@@ -79,7 +80,7 @@ struct FUN_00dbd730_class
 };
 // @fnv 0x00dbd730
 // pdb: hkSubStreamWriter::isOk | hkBinaryPackfileWriter.obj | retail, vtable slot, high
-void* FUN_00dbd730_class::ForwardToTarget(void* value)
+void* hkSubStreamWriter::ForwardToTarget(void* value)
 {
     target->Send(value);
     return value;
@@ -96,7 +97,7 @@ struct S_00dbd770_Inner
     virtual void unk18(void* p);
 };
 
-struct S_00dbd770
+struct hkSubStreamWriter_View2 // src: XBOX_RETAIL_PDB 0x82ab8920 (old: S_00dbd770)
 {
     int unk0;
     int unk4;
@@ -106,7 +107,7 @@ struct S_00dbd770
 
 // @fnv 0x00dbd770
 // pdb: hkSubStreamWriter::seekTellSupported | hkBinaryPackfileWriter.obj | retail, vtable slot, high
-void* S_00dbd770::ForwardToInner(void* apArg)
+void* hkSubStreamWriter_View2::ForwardToInner(void* apArg)
 {
     unk8->unk18(apArg);
     return apArg;
@@ -124,7 +125,7 @@ struct Inner
     virtual void f7();
     virtual int f8();
 };
-struct FUN_00dbd7d0_Class
+struct hkSubStreamWriter_View // src: XBOX_RETAIL_PDB 0x82ab8988 (old: FUN_00dbd7d0_Class)
 {
     int unk00;
     int unk04;
@@ -134,7 +135,7 @@ struct FUN_00dbd7d0_Class
 };
 // @fnv 0x00dbd7d0
 // pdb: hkSubStreamWriter::tell | hkBinaryPackfileWriter.obj | retail, vtable slot, high
-int FUN_00dbd7d0_Class::GetAdjustedValue()
+int hkSubStreamWriter_View::GetAdjustedValue()
 {
     return object->f8() - offset;
 }
@@ -147,18 +148,19 @@ struct Triple
     Triple() : x(0), y(0), z(0x80000000)
     {}
 };
-struct FUN_00dbd870
+struct hkRelocationInfo_View5 // src: XBOX_DEBUG_PDB 0x83687d00 (old: FUN_00dbd870)
 {
     Triple first;
     Triple second;
     Triple third;
     Triple fourth;
     int trailing;
-    FUN_00dbd870();
+    hkRelocationInfo_View5();
 };
 // Default-constructs four Triple members and sets trailing to 0.
 // @fnv 0x00dbd870
-FUN_00dbd870::FUN_00dbd870() : trailing(0)
+// src: XBOX_DEBUG_PDB 0x83687d00
+hkRelocationInfo_View5::hkRelocationInfo_View5() : trailing(0)
 {}
 
 struct FUN_00dbc6f0_cls_callee
@@ -174,7 +176,7 @@ struct FUN_00dbc6f0_cls_callee
     virtual int Count();
 };
 
-struct FUN_00dbc6f0_cls_store
+struct hkCachedHashMap_View19 // src: XBOX_RETAIL_PDB 0x82a79748 (old: FUN_00dbc6f0_cls_store)
 {
     int unk00;
     void Store(void* key, int val);
@@ -194,7 +196,7 @@ struct FUN_00dbc6f0_cls_owner
     int unk24;
     int unk28;
     int unk2C;
-    FUN_00dbc6f0_cls_store m_store;
+    hkCachedHashMap_View19 m_store;
     int unk34;
     int unk38;
     int unk3C;
@@ -204,7 +206,7 @@ struct FUN_00dbc6f0_cls_owner
     unsigned char m_byReverse;
 };
 
-struct FUN_00dbc6f0_cls_source
+struct hkClass_View6 // src: XBOX_RETAIL_PDB 0x82a2fd00 (confidence: medium) (old: FUN_00dbc6f0_cls_source)
 {
     int Lookup(int aiFlag);
     void* Resolve();
@@ -254,7 +256,7 @@ static inline int S_Rev(int v)
 // pdb: hkBinaryPackfileWriter::writeClassName | hkBinaryPackfileWriter.obj | retail, call graph, high
 // pdb params: context, k, absoluteDataStart
 // pdb locals: sig, s, u
-void __stdcall hkBinaryPackfileWriter_writeClassName(FUN_00dbc6f0_cls_owner* context, FUN_00dbc6f0_cls_source* k, int absoluteDataStart)
+void __stdcall hkBinaryPackfileWriter_writeClassName(FUN_00dbc6f0_cls_owner* context, hkClass_View6* k, int absoluteDataStart)
 {
     int x = k->Lookup(0);
     if (context->m_byReverse != 0)
@@ -306,7 +308,7 @@ struct S_00dbd790_Obj
     virtual void f6();
     virtual void f7(int a, int b);
 };
-struct S_00dbd790_Class
+struct hkSubStreamWriter_View3 // src: XBOX_RETAIL_PDB 0x82ab8960 (old: S_00dbd790_Class)
 {
     int unk00;
     int unk04;
@@ -316,7 +318,7 @@ struct S_00dbd790_Class
 };
 // Calls the object's f7 virtual method, passing a plus offset when b is zero and a otherwise, along with b.
 // @fnv 0x00dbd790
-void S_00dbd790_Class::DispatchToObject(int aiValue, int b)
+void hkSubStreamWriter_View3::DispatchToObject(int aiValue, int b)
 {
     object->f7(b == 0 ? aiValue + offset : aiValue, b);
 }
@@ -327,7 +329,7 @@ struct FUN_00dbd820_pair
     unsigned int second;
 };
 
-struct FUN_00dbd820_cls
+struct hkRelocationInfo_View4 // src: XBOX_RETAIL_PDB 0x82ab8a48 (old: FUN_00dbd820_cls)
 {
     FUN_00dbd820_pair* m_data;
     int m_iElementCount;
@@ -342,7 +344,7 @@ extern void __cdecl ResizeAudioStream(void* mem, void* array, unsigned int sizeE
 // pdb: hkRelocationInfo::addLocal | hkBinaryPackfileWriter.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkStringMap<int,hkContainerHeapAllocator>::hasKey
 // pdb params: fromOffset, toOffset
-void FUN_00dbd820_cls::AppendPair(FUN_00dbd820_pair aPair)
+void hkRelocationInfo_View4::AppendPair(FUN_00dbd820_pair aPair)
 {
     FUN_00dbd820_pair entry;
     entry.first = aPair.first;
@@ -378,44 +380,45 @@ struct S_00dbd8a0_Byte
     {}
 };
 
-struct S_00dbd8a0_Mem20
+struct hkPlatformObjectWriter_View9 // src: XBOX_RETAIL_PDB 0x82b0a2a0 (old: S_00dbd8a0_Mem20)
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00dbd8a0_Mem20(S_00dbd8a0_Sub* layout);
+    hkPlatformObjectWriter_View9(S_00dbd8a0_Sub* layout);
 };
 
-struct S_00dbd8a0_Mem30
+struct hkCachedHashMap_View21 // src: XBOX_RETAIL_PDB 0x82a79ae8 (old: S_00dbd8a0_Mem30)
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00dbd8a0_Mem30(S_00dbd8a0_Byte ops);
+    hkCachedHashMap_View21(S_00dbd8a0_Byte ops);
 };
 
 extern char DAT_011b7b89;
 
-struct FUN_00dbd8a0
+struct hkBinaryPackfileWriter_SaveContext // src: XBOX_RETAIL_PDB 0x82ab8ac0 (old: FUN_00dbd8a0)
 {
     S_00dbd8a0_Arg* unk00;
     Triple first;
     Triple second;
     int unk1c;
-    S_00dbd8a0_Mem20 unk20;
-    S_00dbd8a0_Mem30 unk30;
+    hkPlatformObjectWriter_View9 unk20;
+    hkCachedHashMap_View21 unk30;
     Triple third;
     bool unk4c;
-    FUN_00dbd8a0(S_00dbd8a0_Arg* options);
+    hkBinaryPackfileWriter_SaveContext(S_00dbd8a0_Arg* options);
 };
 
 // Initialises members from p: stores p, builds unk20 from p->unk04 and unk30 from byte 0, and sets unk4c by comparing DAT_011b7b89 with p->unk04.unk1.
 // @fnv 0x00dbd8a0
+// src: XBOX_RETAIL_PDB 0x82ab8ac0
 // pdb: hkBinaryPackfileWriter::SaveContext::SaveContext | hkBinaryPackfileWriter.obj | retail, call graph, high
 // pdb params: options
-FUN_00dbd8a0::FUN_00dbd8a0(S_00dbd8a0_Arg* options) : unk00(options), unk20(&options->unk04), unk30(S_00dbd8a0_Byte(0))
+hkBinaryPackfileWriter_SaveContext::hkBinaryPackfileWriter_SaveContext(S_00dbd8a0_Arg* options) : unk00(options), unk20(&options->unk04), unk30(S_00dbd8a0_Byte(0))
 {
     unk4c = DAT_011b7b89 != options->unk04.unk1;
 }
@@ -473,9 +476,9 @@ struct BDBD910Entry8
     int unk04;
 };
 
-struct BDBD910Entry52
+struct hkRelocationInfo_View // src: XBOX_RETAIL_PDB 0x82b09ed0 (old: BDBD910Entry52)
 {
-    ~BDBD910Entry52();
+    ~hkRelocationInfo_View();
 
     int unk00;
     int unk04;
@@ -492,10 +495,10 @@ struct BDBD910Entry52
     int unk30;
 };
 
-class BDBD910Member20
+class hkPlatformObjectWriter_View3 // src: XBOX_RETAIL_PDB 0x82b0a3d0 (old: BDBD910Member20)
 {
   public:
-    ~BDBD910Member20();
+    ~hkPlatformObjectWriter_View3();
 
     int unk00;
     int unk04;
@@ -503,10 +506,10 @@ class BDBD910Member20
     int unk0C;
 };
 
-class BDBD910Member30
+class hkCachedHashMap_View14 // src: XBOX_RETAIL_PDB 0x82a79b50 (old: BDBD910Member30)
 {
   public:
-    ~BDBD910Member30();
+    ~hkCachedHashMap_View14();
 
     int unk00;
     int unk04;
@@ -514,24 +517,25 @@ class BDBD910Member30
     int unk0C;
 };
 
-class FUN_00dbd910_cls
+class hkBinaryPackfileWriter_SaveContext_View // src: XBOX_RETAIL_PDB 0x82ab8b50 (old: FUN_00dbd910_cls)
 {
   public:
-    ~FUN_00dbd910_cls() throw();
+    ~hkBinaryPackfileWriter_SaveContext_View() throw();
 
     int unk00;
     hkArray<BDBD910Entry48> m_kArray04;
     hkArray<BDBD910Entry8> m_kArray10;
     int unk1C;
-    BDBD910Member20 m_kMember20;
-    BDBD910Member30 m_kMember30;
-    hkArray<BDBD910Entry52> m_kArray40;
+    hkPlatformObjectWriter_View3 m_kMember20;
+    hkCachedHashMap_View14 m_kMember30;
+    hkArray<hkRelocationInfo_View> m_kArray40;
 };
 
 // Destructor for the container class; the member arrays and members are destroyed automatically by their own destructors.
 // @fnv 0x00dbd910
+// src: XBOX_RETAIL_PDB 0x82ab8b50
 // pdb: hkBinaryPackfileWriter::SaveContext::~SaveContext | hkBinaryPackfileWriter.obj | retail, call graph, high
-FUN_00dbd910_cls::~FUN_00dbd910_cls() throw()
+hkBinaryPackfileWriter_SaveContext_View::~hkBinaryPackfileWriter_SaveContext_View() throw()
 {}
 
 namespace fnv_00dbd620 {
@@ -560,7 +564,7 @@ struct S_00dbd620_Writer
     void* unk0c;
 };
 
-struct S_00dbd620_Obj
+struct hkBinaryPackfileWriter_SaveContext_View3 // src: XBOX_RETAIL_PDB 0x82ab8ac0 (old: S_00dbd620_Obj)
 {
     void* unk00;
     int unk04;
@@ -582,18 +586,18 @@ struct S_00dbd620_Obj
     int unk44;
     int unk48;
     char unk4c;
-    S_00dbd620_Obj(S_00dbd620_Arg* options);
-    void FUN_00dbd8a0(S_00dbd620_Arg* p);
+    hkBinaryPackfileWriter_SaveContext_View3(S_00dbd620_Arg* options);
+    void hkBinaryPackfileWriter_SaveContext_Constructor(S_00dbd620_Arg* p);
 };
 
-struct S_00dbd620_Dtor
+struct hkBinaryPackfileWriter_SaveContext_View2 // src: XBOX_RETAIL_PDB 0x82ab8b50 (old: S_00dbd620_Dtor)
 {
     int unk00;
-    ~S_00dbd620_Dtor();
+    ~hkBinaryPackfileWriter_SaveContext_View2();
 };
 
-extern int DAT_010d65ec;
-extern int DAT_0102e388;
+extern int hkSubStreamWriter_vftable; // src: EXE 0x010d65ec (old: DAT_010d65ec)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 unsigned int __cdecl Object_ComputeValue_00dbd720(unsigned int arg);
 
@@ -605,7 +609,7 @@ static __declspec(noinline) void S_00dbd620_Helper(void* writer, void* stream, v
     *(int*)options += n + *(int*)numSections;
 }
 
-struct S_00dbd620_Owner
+struct hkBinaryPackfileWriter_View // src: XBOX_RETAIL_PDB 0x82ab74e8 (old: S_00dbd620_Owner)
 {
     void hkBinaryPackfileWriter_fillSectionTags(void* p);
     void hkBinaryPackfileWriter_writeAllObjects(void* context);
@@ -617,13 +621,13 @@ struct S_00dbd620_Owner
 // pdb: hkBinaryPackfileWriter::save | hkBinaryPackfileWriter.obj | retail, vtable slot, high
 // pdb params: origStream, options
 // pdb locals: context, subStream
-void* S_00dbd620_Owner::ProcessPoly(S_00dbd620_Poly* origStream, S_00dbd620_Arg* options)
+void* hkBinaryPackfileWriter_View::ProcessPoly(S_00dbd620_Poly* origStream, S_00dbd620_Arg* options)
 {
-    S_00dbd620_Obj obj(options);
+    hkBinaryPackfileWriter_SaveContext_View3 obj(options);
     S_00dbd620_Writer writer;
 
     writer.unk06 = 1;
-    writer.vtbl = &DAT_010d65ec;
+    writer.vtbl = &hkSubStreamWriter_vftable;
     writer.unk08 = origStream;
     writer.unk0c = writer.unk08->v8();
 
@@ -647,9 +651,9 @@ void* S_00dbd620_Owner::ProcessPoly(S_00dbd620_Poly* origStream, S_00dbd620_Arg*
 
     ((S_00dbd620_Poly*)&writer)->v5();
 
-    writer.vtbl = &DAT_0102e388;
+    writer.vtbl = &hkBaseObject_vftable;
 
-    ((S_00dbd620_Dtor*)&obj)->~S_00dbd620_Dtor();
+    ((hkBinaryPackfileWriter_SaveContext_View2*)&obj)->~hkBinaryPackfileWriter_SaveContext_View2();
 
     return 0;
 }
@@ -756,15 +760,15 @@ template <typename T> struct S_00db8670_ArrayLocalForm
     void SwapThreeInts(const S_00db8670_ArrayLocalForm& other) throw();
 };
 
-struct S_00db8670_MapBase64
+struct hkMapBase // src: XBOX_RETAIL_PDB 0x82985540 (old: S_00db8670_MapBase64)
 {
     void* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    S_00db8670_MapBase64() throw() : m_kPrimitiveElement(0), m_iCapacityFlags(0), m_iPairCount(-1)
+    hkMapBase() throw() : m_kPrimitiveElement(0), m_iCapacityFlags(0), m_iPairCount(-1)
     {}
-    ~S_00db8670_MapBase64() throw();
+    ~hkMapBase() throw();
 
     void ResizeToFit(S_00db8670_Heap& alloc, int numElements) throw();
     void hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate(S_00db8670_Heap& alloc) throw();
@@ -774,7 +778,7 @@ struct S_00db8670_MapBase64
     S_00db8670_Uint64 hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_getWithDefault(S_00db8670_Uint64 key, S_00db8670_Uint64 def) const throw();
 };
 
-struct S_00db8670_Map64 : S_00db8670_MapBase64
+struct S_00db8670_Map64 : hkMapBase
 {
     S_00db8670_Map64() throw()
     {
@@ -893,13 +897,13 @@ struct S_00db8670_MultiMap64
     }
 };
 
-struct S_00db8670_MultiMapUlong
+struct hkSerializeMultiMap // src: XBOX_RETAIL_PDB 0x82ab4118 (old: S_00db8670_MultiMapUlong)
 {
     S_00db8670_ArrayLocalForm<S_00db8670_ChainValue> m_kChainValues;
     S_00db8670_MapUlong m_pHashFunction;
     int m_iFreeListHead;
 
-    S_00db8670_MultiMapUlong() throw() : m_iFreeListHead(-1)
+    hkSerializeMultiMap() throw() : m_iFreeListHead(-1)
     {}
 
     int AllocateSlot() throw();
@@ -925,7 +929,7 @@ __declspec(noinline) void S_00db8670_MultiMap64::hkSerializeMultiMap_unsigned_in
     m_pHashFunction.InsertKeyValue((S_00db8670_Heap&)S_GetRouter().heap(), k, newHead);
 }
 // src: XBOX_PDB 0x00dc9ec0
-__declspec(noinline) void S_00db8670_MultiMapUlong::hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(S_00db8670_Ulong key, const int& value) throw()
+__declspec(noinline) void hkSerializeMultiMap::hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(S_00db8670_Ulong key, const int& value) throw()
 {
     int oldHead = (int)m_pHashFunction.LookupHashEntry(key, S_00db8670_Ulong(-1));
     int newHead = AllocateSlot();
@@ -938,15 +942,15 @@ struct S_00db8670_StringMapOps
 {
 };
 
-struct S_00db8670_StringMap
+struct hkCachedHashMap_View3 // src: XBOX_RETAIL_PDB 0x82a79748 (old: S_00db8670_StringMap)
 {
     void* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
     S_00db8670_StringMapOps m_pOperations;
 
-    S_00db8670_StringMap(S_00db8670_StringMapOps ops = S_00db8670_StringMapOps()) throw();
-    ~S_00db8670_StringMap() throw();
+    hkCachedHashMap_View3(S_00db8670_StringMapOps ops = S_00db8670_StringMapOps()) throw();
+    ~hkCachedHashMap_View3() throw();
 
     int GetValue(const char* key, int def) const throw();
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val) throw();
@@ -974,13 +978,13 @@ struct S_00db8670_PatchInfo
     int m_numComponent;
 };
 
-struct S_00db8670_UidFromClassVersion
+struct hkVersionPatchManager_UidFromClassVersion_View7 // src: XBOX_RETAIL_PDB 0x82ab10a0 (old: S_00db8670_UidFromClassVersion)
 {
-    S_00db8670_Uint64 ComputeValue_00db7d60(const char* name, int version) const throw();
+    S_00db8670_Uint64 hkVersionPatchManager_UidFromClassVersion_get(const char* name, int version) const throw();
 };
 
 // src: GUESS 0x00db7cb0 (confidence: low)
-__declspec(noinline) int __cdecl Hkversionpatchmanager_EvaluateValue_00db7cb0(const S_00db8670_PatchInfo* p) throw()
+__declspec(noinline) int __cdecl isValidPatch(const S_00db8670_PatchInfo* p) throw()
 {
     if (p->m_oldVersion == -1)
     {
@@ -997,16 +1001,16 @@ __declspec(noinline) int __cdecl Hkversionpatchmanager_EvaluateValue_00db7cb0(co
     return 1;
 }
 int __cdecl hkString_strCmp(const char* a, const char* b) throw();
-int __cdecl hkMemoryRouter_ProcessEntries_00db7e70(int from, int to, const S_00db8670_MultiMapUlong& deps, S_00db8670_MapUlong& visited) throw();
-int __cdecl walkDependencies(int curIndex, S_00db8670_ArrayLocalForm<int>& order, const S_00db8670_MultiMapUlong& incoming, int next,
+int __cdecl findPatchIndexInDependencies(int from, int to, const hkSerializeMultiMap& deps, S_00db8670_MapUlong& visited) throw();
+int __cdecl walkDependencies(int curIndex, S_00db8670_ArrayLocalForm<int>& order, const hkSerializeMultiMap& incoming, int next,
                          S_00db8670_ArrayLocalForm<int>& pending,
                          const S_00db8670_ArrayLocalForm<const S_00db8670_PatchInfo*>& patchInfos) throw();
 
-struct S_00db8670_PatchManager
+struct hkVersionPatchManager_View3 // src: XBOX_RETAIL_PDB 0x82ab1bc8 (old: S_00db8670_PatchManager)
 {
     int unk00;
     int unk04;
-    S_00db8670_UidFromClassVersion* m_pUidFromClassVersion;
+    hkVersionPatchManager_UidFromClassVersion_View7* m_pUidFromClassVersion;
     S_00db8670_ArrayLocalForm<const S_00db8670_PatchInfo*> m_kPatchInfos;
     S_00db8670_Map64 m_kPatchInfoIndexMap;
 
@@ -1019,13 +1023,13 @@ struct S_00db8670_PatchManager
 // src: XBOX_PDB 0x00db8670
 // pdb: hkVersionPatchManager::recomputePatchDependencies | hkVersionPatchManager.obj | retail, upstream name already matches, high
 // pdb locals: order, lastClassPatchIndexesFromClassName, incoming, allPatchInfos, pending, patchIndexFromClassName, idxNewSrcFromUid, multiIncoming, idxDstFromUid, i, assertBuf, ostr, curIdx, dstIdx, dpOutputIdx, prevIdx, done, startIndex
-int S_00db8670_PatchManager::hkVersionPatchManager_recomputePatchDependencies() throw()
+int hkVersionPatchManager_View3::hkVersionPatchManager_recomputePatchDependencies() throw()
 {
     S_00db8670_Map64 newClassIndexFromUid;
     S_00db8670_Map64& patchIndexFromUid = m_kPatchInfoIndexMap;
     S_00db8670_MultiMap64 patchesFromUid;
-    const S_00db8670_UidFromClassVersion* uidFromClassVersion = m_pUidFromClassVersion;
-    S_00db8670_MultiMapUlong patchesFromName;
+    const hkVersionPatchManager_UidFromClassVersion_View7* uidFromClassVersion = m_pUidFromClassVersion;
+    hkSerializeMultiMap patchesFromName;
 
     patchIndexFromUid.clear();
 
@@ -1033,13 +1037,13 @@ int S_00db8670_PatchManager::hkVersionPatchManager_recomputePatchDependencies() 
         for (int i = 0; i < m_kPatchInfos.GetLogicalSize(); i++)
         {
             const S_00db8670_PatchInfo* p = m_kPatchInfos[i];
-            if (!Hkversionpatchmanager_EvaluateValue_00db7cb0(p))
+            if (!isValidPatch(p))
             {
                 return 1;
             }
             if (p->m_oldVersion != -1)
             {
-                S_00db8670_Uint64 uid = m_pUidFromClassVersion->ComputeValue_00db7d60(p->m_oldName, p->m_oldVersion);
+                S_00db8670_Uint64 uid = m_pUidFromClassVersion->hkVersionPatchManager_UidFromClassVersion_get(p->m_oldName, p->m_oldVersion);
                 if (patchIndexFromUid.hasKey(uid))
                 {
                     return 1;
@@ -1052,7 +1056,7 @@ int S_00db8670_PatchManager::hkVersionPatchManager_recomputePatchDependencies() 
             }
             else
             {
-                S_00db8670_Uint64 uid = m_pUidFromClassVersion->ComputeValue_00db7d60(p->m_newName, p->m_newVersion);
+                S_00db8670_Uint64 uid = m_pUidFromClassVersion->hkVersionPatchManager_UidFromClassVersion_get(p->m_newName, p->m_newVersion);
                 if (newClassIndexFromUid.hasKey(uid))
                 {
                     return 1;
@@ -1062,15 +1066,15 @@ int S_00db8670_PatchManager::hkVersionPatchManager_recomputePatchDependencies() 
             if (p->m_newVersion != -1)
             {
                 const char* name = p->m_newName ? p->m_newName : p->m_oldName;
-                S_00db8670_Uint64 uid = uidFromClassVersion->ComputeValue_00db7d60(name, p->m_newVersion);
+                S_00db8670_Uint64 uid = uidFromClassVersion->hkVersionPatchManager_UidFromClassVersion_get(name, p->m_newVersion);
                 patchesFromUid.hkSerializeMultiMap_unsigned_int64_int_insert(uid, i);
             }
         }
     }
 
-    S_00db8670_StringMap newClassNames;
-    S_00db8670_MultiMapUlong dependencies;
-    S_00db8670_MultiMapUlong renames;
+    hkCachedHashMap_View3 newClassNames;
+    hkSerializeMultiMap dependencies;
+    hkSerializeMultiMap renames;
 
     for (int j = 0; j < m_kPatchInfos.GetLogicalSize(); j++)
     {
@@ -1086,7 +1090,7 @@ int S_00db8670_PatchManager::hkVersionPatchManager_recomputePatchDependencies() 
                 return 1;
             }
         }
-        S_00db8670_Uint64 uid = uidFromClassVersion->ComputeValue_00db7d60(name, version);
+        S_00db8670_Uint64 uid = uidFromClassVersion->hkVersionPatchManager_UidFromClassVersion_get(name, version);
         int iNewClassIndex;
         if (p->m_oldVersion == -1)
         {
@@ -1108,7 +1112,7 @@ int S_00db8670_PatchManager::hkVersionPatchManager_recomputePatchDependencies() 
             if (component.m_type == 6)
             {
                 const S_00db8670_DependsPatch* dep = (const S_00db8670_DependsPatch*)component.m_patch;
-                S_00db8670_Uint64 depUid = uidFromClassVersion->ComputeValue_00db7d60(dep->m_name, dep->m_version);
+                S_00db8670_Uint64 depUid = uidFromClassVersion->hkVersionPatchManager_UidFromClassVersion_get(dep->m_name, dep->m_version);
                 int depIndex = (int)patchIndexFromUid.FindValueForKey(depUid, S_00db8670_Uint64(-1));
                 if (depIndex != -1)
                 {
@@ -1131,7 +1135,7 @@ int S_00db8670_PatchManager::hkVersionPatchManager_recomputePatchDependencies() 
                 if (k != -1)
                 {
                     int lastIndex = FindEntry(uid, 0);
-                    S_00db8670_MultiMapUlong* target;
+                    hkSerializeMultiMap* target;
                     if (lastIndex == -1)
                     {
                         if (newClassNames.GetValue(name, -1) != -1)
@@ -1167,7 +1171,7 @@ int S_00db8670_PatchManager::hkVersionPatchManager_recomputePatchDependencies() 
         {
             S_00db8670_MapUlong visited;
             int value = renames.getValue(k);
-            if (!hkMemoryRouter_ProcessEntries_00db7e70(key, value, dependencies, visited))
+            if (!findPatchIndexInDependencies(key, value, dependencies, visited))
             {
                 dependencies.hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(key, value);
             }
@@ -1203,7 +1207,7 @@ int S_00db8670_PatchManager::hkVersionPatchManager_recomputePatchDependencies() 
         const S_00db8670_PatchInfo* p = m_kPatchInfos[i];
         if (p->m_oldName)
         {
-            patchIndexFromUid.insert(m_pUidFromClassVersion->ComputeValue_00db7d60(p->m_oldName, p->m_oldVersion), i);
+            patchIndexFromUid.insert(m_pUidFromClassVersion->hkVersionPatchManager_UidFromClassVersion_get(p->m_oldName, p->m_oldVersion), i);
         }
     }
     return 0;
@@ -1216,14 +1220,14 @@ struct Dbc860Triple
     int z;
 };
 
-struct Dbc860Frame
+struct hkRelocationInfo_View2 // src: XBOX_RETAIL_PDB 0x82b09ed0 (old: Dbc860Frame)
 {
     Dbc860Triple first;
     Dbc860Triple second;
     Dbc860Triple third;
     Dbc860Triple fourth;
     int trailing;
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
 };
 
 struct Dbc860Src
@@ -1275,7 +1279,7 @@ extern "C" void __cdecl CopyIfNonEmpty(void* dst, void* src, int n);
 extern "C" void __cdecl hkPackfileWriter_getCurrentVersion(void* dst, int n);
 extern int hkPackfileHeaderClass; // src: XBOX_RETAIL_PDB 0x0126c6c8 (old: DAT_0126c6c8/g_0126c6c8)
 
-// Builds a Dbc860Header and initializes a Dbc860Frame, then calls sink->Call with the value, header, DAT_0126c6c8, and frame.
+// Builds a Dbc860Header and initializes a hkRelocationInfo_View2, then calls sink->Call with the value, header, DAT_0126c6c8, and frame.
 // @fnv 0x00dbc860
 // src: XBOX_PDB 0x00dbc860
 // pdb: saveFileHeader | hkBinaryPackfileWriter.obj | retail, upstream name already matches, high
@@ -1284,7 +1288,7 @@ extern int hkPackfileHeaderClass; // src: XBOX_RETAIL_PDB 0x0126c6c8 (old: DAT_0
 static void __cdecl saveFileHeader(Dbc860Src* writer, int stream, int options, Dbc860Sink* numSections)
 {
     Dbc860Header header;
-    Dbc860Frame f;
+    hkRelocationInfo_View2 f;
 
     hkString_memSet(&header, -1, 0x40);
     header.magic0 = 0x57e0e057;
@@ -1317,7 +1321,7 @@ static void __cdecl saveFileHeader(Dbc860Src* writer, int stream, int options, D
     f.fourth.y = 0;
     f.trailing = 0;
     numSections->Call(stream, &header, &hkPackfileHeaderClass, &f);
-    f.FUN_00e028e0();
+    f.hkRelocationInfo_Destructor();
 }
 
 int g_dbc860_value;
@@ -1444,14 +1448,15 @@ struct S_00dbd7f0_RefObj
     }
 };
 
-struct FUN_00dbd7f0 : S_00dbd7f0_RefObj
+struct hkBinaryPackfileWriter_View4 : S_00dbd7f0_RefObj // src: XBOX_RETAIL_PDB 0x82ab73f0 (old: FUN_00dbd7f0)
 {
-    FUN_00dbd7f0();
-    virtual ~FUN_00dbd7f0();
+    hkBinaryPackfileWriter_View4();
+    virtual ~hkBinaryPackfileWriter_View4();
 };
 // @fnv 0x00dbd7f0
+// src: XBOX_RETAIL_PDB 0x82ab89d0
 // pdb: hkBinaryPackfileWriter::`scalar deleting destructor' | hkBinaryPackfileWriter.obj | retail, vtable slot, high
-FUN_00dbd7f0::FUN_00dbd7f0()
+hkBinaryPackfileWriter_View4::hkBinaryPackfileWriter_View4()
 {}
 }  // namespace fnv_00dbd7f0
 
@@ -1477,7 +1482,7 @@ struct BinaryWriter
     int state;
     int extra;
     void hkOArchive_ctor(void*, WriterBool);
-    void ReleaseReference_00d60590();
+    void hkOArchive_Destructor();
     void WriteInt(int);
     void hkOArchive_WriteSwapped_Thunk_00d60b00(int*, int);
 };
@@ -1504,7 +1509,7 @@ struct KeyLookup
 };
 struct RootObject
 {
-    int FUN_00d46d40();
+    int hkClass_getName();
 };
 struct RootEntry
 {
@@ -1630,7 +1635,7 @@ struct SectionContext
     Triple third;
     Triple fourth;
     int trailing;
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
 };
 extern int hkPackfileSectionHeaderClass; // src: XBOX_RETAIL_PDB 0x0126c698 (old: DAT_0126c698/g_0126c698)
 struct Serializer
@@ -1791,7 +1796,7 @@ void WriterOwner::hkBinaryPackfileWriter_doDeferredWrites(SourceData* source, in
         SectionContext context;
         context.trailing = 0;
         source->serializer.serialize(source->stream, &source->sections.data[s], &hkPackfileSectionHeaderClass, &context);
-        context.FUN_00e028e0();
+        context.hkRelocationInfo_Destructor();
     }
     source->stream->seek(24, 0);
     WriterBool p;
@@ -1804,10 +1809,10 @@ void WriterOwner::hkBinaryPackfileWriter_doDeferredWrites(SourceData* source, in
     section = roots[objectIndex].object;
     ptr.WriteInt(0);
     unsigned long index;
-    index = section->FUN_00d46d40();
+    index = section->hkClass_getName();
     ptr.WriteInt(source->keys.GetValue(index, -1));
-    ptr.ReleaseReference_00d60590();
-    values.ReleaseReference_00d60590();
+    ptr.hkOArchive_Destructor();
+    values.hkOArchive_Destructor();
 }
 
 // Grouped serialization and offset-table construction.
@@ -1826,14 +1831,14 @@ struct ClockObj
 struct FUN_00d46d40_s
 {
     const char* text;
-    const char* FUN_00d46d40();
+    const char* hkClass_getName();
 };
 
 struct FUN_00d874b0_class
 {
     char* SetBoolFromThreshold(char* buf, int v);
 };
-struct FUN_00dbdd40_s
+struct hkPackfileWriter_View4 // src: XBOX_RETAIL_PDB 0x82ab90a8 (old: FUN_00dbdd40_s)
 {
     int hkPackfileWriter_sectionTagToIndex(int sectionTag);
 };
@@ -1841,11 +1846,11 @@ struct FUN_00dce8d0_class
 {
     int LookupHashEntry(unsigned long a, unsigned long b);
 };
-struct FUN_00d60940_Class
+struct hkOArchive_View18 // src: XBOX_RETAIL_PDB 0x82a4f518 (old: FUN_00d60940_Class)
 {
     void WriteInt(unsigned int v);
 };
-struct FUN_00d607b0_s
+struct hkOArchive_View13 // src: XBOX_RETAIL_PDB 0x82a4f280 (old: FUN_00d607b0_s)
 {
     void writeVec(int v, int n);
 };
@@ -1861,7 +1866,7 @@ struct Ctx
     void* unk08;
     void* unk0c;
     void hkOArchive_ctor(ClockObj* c, int f);
-    void ReleaseReference_00d60590();
+    void hkOArchive_Destructor();
     void WriteSwapped(void* data, int elem, int count);
 };
 struct MapBool
@@ -1880,16 +1885,16 @@ struct LocObj
     int l04;
     int l08;
     int l0c;
-    void FUN_00d87790(MapBool ops);
+    void hkCachedHashMap_Constructor(MapBool ops);
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
-    void* FindStringKey(const char* s);
+    void* hkCachedHashMap_findKey(const char* s);
     MapBool SetBoolFromThreshold(int v);
     void FreeBuffer();
     void hkOArchive_InitializeWriterWithByteSwap(ClockObj* c, int f);
     void WriteSwapped(void* data, int elem, int bytes);
     void WriteInt(int v);
     void hkOArchive_writeRaw(int v, int n);
-    void ReleaseReference_00d60590();
+    void hkOArchive_Destructor();
 };
 struct Pair8
 {
@@ -1967,7 +1972,7 @@ struct Entry52
     int trailing;
     Entry52() : trailing(0)
     {}
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
 };
 struct Arr52
 {
@@ -2016,7 +2021,7 @@ struct ThisEntry
 };
 __forceinline const char* ThisEntry::getName()
 {
-    return ((FUN_00d46d40_s*)t04)->FUN_00d46d40();
+    return ((FUN_00d46d40_s*)t04)->hkClass_getName();
 }
 struct ThisSub
 {
@@ -2050,7 +2055,7 @@ struct ThisCls
     int GetOrAddString(int v);
     void hkBinaryPackfileWriter_writeAllObjects(Src* context);
 };
-extern int DAT_011b7aec;
+extern int hkPackfileWriter_SECTION_TAG_TYPES; // src: XBOX_RETAIL_PDB 0x8303c304 (old: DAT_011b7aec)
 void* hkMemoryRouter_getInstance();
 extern void __cdecl ResizeAudioStream(void* mem, void* array, unsigned int sizeElem);
 extern void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
@@ -2109,7 +2114,7 @@ struct Work
     int extra;
     Work() : extra(0)
     {}
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
 };
 
 template <class A> __forceinline void Reserve(A& array, BDBD910Allocator& alloc, int n, int size)
@@ -2126,7 +2131,7 @@ template <class A> __forceinline void Reserve(A& array, BDBD910Allocator& alloc,
 template <class T> __forceinline void Destroy(T* p, int count)
 {
     for (int i = 0; i < count; ++i)
-        p[i].FUN_00e028e0();
+        p[i].hkRelocationInfo_Destructor();
 }
 template <class T> __forceinline void Construct(T* p, int count)
 {
@@ -2207,22 +2212,22 @@ void ThisCls::hkBinaryPackfileWriter_writeAllObjects(Src* context)
     stats->start = context->clock1c->Get20();
     {
         LocObj locObj;
-        locObj.FUN_00d87790(MapBool(false));
+        locObj.hkCachedHashMap_Constructor(MapBool(false));
         void* tbl[4];
-        tbl[0] = &g_0126cae8;
-        tbl[1] = &g_0126ca58;
-        tbl[2] = &g_0126cab8;
-        tbl[3] = &g_0126ca88;
+        tbl[0] = &hkClassClass;
+        tbl[1] = &hkClassMemberClass;
+        tbl[2] = &hkClassEnumClass;
+        tbl[3] = &hkClassEnumItemClass;
         for (i = 0; i < 4; i++)
         {
             FUN_00d46d40_s* g = (FUN_00d46d40_s*)tbl[i];
-            const char* name = g->FUN_00d46d40();
+            const char* name = g->hkClass_getName();
             locObj.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(name, 1);
             hkBinaryPackfileWriter_writeClassName(context, tbl[i], stats->start);
         }
         for (j = 0, objectBytes = 0; j < entries.m_iElementCount; j++, objectBytes += sizeof(ThisEntry))
         {
-            void* found = locObj.FindStringKey(((ThisEntry*)((char*)entries.m_data + objectBytes))->getName());
+            void* found = locObj.hkCachedHashMap_findKey(((ThisEntry*)((char*)entries.m_data + objectBytes))->getName());
             MapBool has = locObj.SetBoolFromThreshold((int)found);
             if (!has)
             {
@@ -2243,7 +2248,7 @@ void ThisCls::hkBinaryPackfileWriter_writeAllObjects(Src* context)
     }
     Resize8(context->arr10, entries.m_iElementCount);
     Resize52(context->arr40, context->count08);
-    iResult = ((FUN_00dbdd40_s*)this)->hkPackfileWriter_sectionTagToIndex(DAT_011b7aec);
+    iResult = ((hkPackfileWriter_View4*)this)->hkPackfileWriter_sectionTagToIndex(hkPackfileWriter_SECTION_TAG_TYPES);
     for (counter = 1; counter < context->count08; counter++)
     {
         stats = context->unk04 + counter;
@@ -2349,9 +2354,9 @@ void ThisCls::hkBinaryPackfileWriter_writeAllObjects(Src* context)
                             int second = (map2c.data + (int)idx)->p1;
                             int av = context->arr10.m_data[foundIdx].p1;
                             flag = true;
-                            ((FUN_00d60940_Class*)&ctx)->WriteInt((unsigned int)av);
+                            ((hkOArchive_View18*)&ctx)->WriteInt((unsigned int)av);
                             int r = hkString_strLen((void*)second);
-                            ((FUN_00d607b0_s*)&ctx)->writeVec(second, r + 1);
+                            ((hkOArchive_View13*)&ctx)->writeVec(second, r + 1);
                             padUp(context->clock1c, 4);
                         }
                     }
@@ -2362,7 +2367,7 @@ void ThisCls::hkBinaryPackfileWriter_writeAllObjects(Src* context)
             }
             if (flag)
             {
-                ((FUN_00d60940_Class*)&ctx)->WriteInt((unsigned int)-1);
+                ((hkOArchive_View18*)&ctx)->WriteInt((unsigned int)-1);
                 padUp(context->clock1c, 16);
             }
         }
@@ -2370,20 +2375,20 @@ void ThisCls::hkBinaryPackfileWriter_writeAllObjects(Src* context)
         for (int k = 0; k < work.a4.m_iElementCount; k++)
         {
             Pair8* pr = work.a4.m_data + k;
-            ((FUN_00d60940_Class*)&ctx)->WriteInt((unsigned int)pr->p0);
+            ((hkOArchive_View18*)&ctx)->WriteInt((unsigned int)pr->p0);
             int r = hkString_strLen((void*)pr->p1);
-            ((FUN_00d607b0_s*)&ctx)->writeVec(pr->p1, r + 1);
+            ((hkOArchive_View13*)&ctx)->writeVec(pr->p1, r + 1);
             padUp(context->clock1c, 4);
         }
         if (work.a4.m_iElementCount != 0)
         {
-            ((FUN_00d60940_Class*)&ctx)->WriteInt((unsigned int)-1);
+            ((hkOArchive_View18*)&ctx)->WriteInt((unsigned int)-1);
             ((FUN_00d9ec10_cls*)&context->arr40.m_data[counter].fourth)->SwapThreeInts((int*)&work.a4);
             padUp(context->clock1c, 16);
         }
         stats->end6 = context->clock1c->Get20() - stats->start;
-        ctx.ReleaseReference_00d60590();
-        work.FUN_00e028e0();
+        ctx.hkOArchive_Destructor();
+        work.hkRelocationInfo_Destructor();
     }
 }
 

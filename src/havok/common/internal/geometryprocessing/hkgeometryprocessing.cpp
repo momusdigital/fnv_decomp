@@ -9,31 +9,32 @@
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/hkgeometryprocessing.cpp
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
+extern int IFunction_vftable; // src: EXE 0x010d9fc4 (old: DAT_010d9fc4)
 
-struct FUN_00dee620
+struct hkGeometryProcessing_IFunction // src: XBOX_RETAIL_PDB 0x82af38b0 (old: FUN_00dee620)
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction(int testFlag);
 };
 
 // @fnv 0x00dee620
+// src: XBOX_RETAIL_PDB 0x82af38b0
 // pdb: hkGeometryProcessing::IFunction<hkVector4,float>::`scalar deleting destructor' | hkGeometryProcessing.obj | retail, vtable slot, high
 // pdb params: this
-__thiscall FUN_00dee620::FUN_00dee620(int aiFlags)
+__thiscall hkGeometryProcessing_IFunction::hkGeometryProcessing_IFunction(int aiFlags)
 {
-    m_pVTable = &DAT_010d9fc4;
+    m_pVTable = &IFunction_vftable;
     if (aiFlags & 1)
         Deallocate(this);
 }
 
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
+extern "C" void __cdecl hkGeometryProcessing_generateUniformDistribution(void*, void*, void*, void*, int, int);
 // Forwards the four pointers to FUN_00dedf10 with two trailing int arguments set to 0.
 // @fnv 0x00dee5f0
 // src: HAVOK_LIB 0x00dee5f0
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth)
 {
-    hkVector4_ProcessEntries_00dedf10(first, second, third, fourth, 0, 0);
+    hkGeometryProcessing_generateUniformDistribution(first, second, third, fourth, 0, 0);
 }
 
 struct FUN_00dee6b0_Class
@@ -53,17 +54,18 @@ extern int DAT_010cd664;
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00dee6c0_cls
+struct hkGeometryProcessingInternals_NearestFeaturePolicy_View // src: XBOX_RETAIL_PDB 0x82af38f8 (old: FUN_00dee6c0_cls)
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkGeometryProcessingInternals_NearestFeaturePolicy_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // Sets the vtable pointer and, when acFlags has bit 0 set, frees this 0x40-byte object through the allocator from FUN_00c85750.
 // @fnv 0x00dee6c0
+// src: XBOX_RETAIL_PDB 0x82af38f8
 // pdb: hkGeometryProcessingInternals::NearestFeaturePolicy::`scalar deleting destructor' | hkGeometryProcessing.obj | retail, vtable slot, high
-FUN_00dee6c0_cls* FUN_00dee6c0_cls::FUN_00dee6c0(unsigned char acFlags)
+hkGeometryProcessingInternals_NearestFeaturePolicy_View* hkGeometryProcessingInternals_NearestFeaturePolicy_View::ScalarDeletingDestructor(unsigned char acFlags)
 {
     m_vptr = (int)&DAT_010cd664;
     if (acFlags & 1)
@@ -441,7 +443,7 @@ float FUN_00dee640_cls::UpdateNearestDistance(void* pair)
     return 1.0f;
 }
 
-extern GeometryQuad DAT_01267e30;
+extern GeometryQuad hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 struct Vertex
 {
@@ -536,10 +538,10 @@ struct Sub08_cls
 
 struct Sub20_cls
 {
-    Triangle* UpdateFields_00e241a0(Triangle* node);
+    Triangle* hkgpAbstractMeshDefinitions_List_allocate(Triangle* node);
 };
 
-struct FUN_00e19200_cls
+struct hkgpMesh_View25 // src: XBOX_RETAIL_PDB 0x82b26118 (old: FUN_00e19200_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -553,16 +555,16 @@ struct FUN_00e19200_cls
 // src: XBOX_RETAIL_PDB 0x00e19200
 // pdb: hkgpMesh::splitTriangle | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: triangle, position, updatePlanes
-void FUN_00e19200_cls::hkgpMesh_splitTriangle(Triangle* triangle, const __m128* position, int updatePlanes)
+void hkgpMesh_View25::hkgpMesh_splitTriangle(Triangle* triangle, const __m128* position, int updatePlanes)
 {
     PendingBlock stBlock;
     stBlock.m_40 = -1;
     stBlock.m_44 = -1;
     Vertex* v = m_08.hkgpAbstractMeshDefinitions_List_hkgpMeshBase_Vertex_hkgpAbstractMeshDefinitions_List_hkgpMeshBase_Vertex_hkgpMeshBase_BaseVertex_hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_hkContainerHeapAllocator_Item_hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_hkContainerHeapAllocator_allocate(&stBlock);
-    v->m_vHitNormal = DAT_01267e30;
+    v->m_vHitNormal = hkVector4Zero;
     v->m_vContactPosition = asGeometryQuad(*position);
-    Triangle* pTriangle1 = m_20.UpdateFields_00e241a0(triangle);
-    Triangle* pTriangle2 = m_20.UpdateFields_00e241a0(triangle);
+    Triangle* pTriangle1 = m_20.hkgpAbstractMeshDefinitions_List_allocate(triangle);
+    Triangle* pTriangle2 = m_20.hkgpAbstractMeshDefinitions_List_allocate(triangle);
     triangle->m_kVertices[0] = v;
     pTriangle1->m_kVertices[1] = v;
     pTriangle2->m_kVertices[2] = v;
@@ -1009,11 +1011,11 @@ inline float S00dea980_f(GeometryQuad v)
 }
 
 // @fnv 0x00dea980
-// src: GUESS 0x00dea980 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82af27d8
 // pdb: hkGeometryProcessing::nearestDistanceBetweenLines | hkGeometryProcessing.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGeometryProcessing::normalToOctahedron
 // pdb params: a0, a1, b0, b1, u, v
-float hkVector4_ProcessAndReturnValue_00dea980(const hkVector4* apFirst, const hkVector4* apSecond, const hkVector4* apThird)
+float hkGeometryProcessing_computeTriangleQuality(const hkVector4* apFirst, const hkVector4* apSecond, const hkVector4* apThird)
 {
     GeometryQuad vFirst = geometryQuad(*apFirst);
     GeometryQuad v1 = geometryQuad(*apSecond);
@@ -1073,8 +1075,8 @@ struct CentroidVector
 };
 
 // @fnv 0x00de9b50
-// src: GUESS 0x00de9b50 (confidence: low)
-CentroidVector __cdecl Hkgeometryprocessing_ComputeValues_00de9b50(const CentroidVector* apCentroidA, const CentroidVector* apCentroidB,
+// src: XBOX_RETAIL_PDB 0x82aef008
+CentroidVector __cdecl hkGeometryProcessing_computeMedian(const CentroidVector* apCentroidA, const CentroidVector* apCentroidB,
                                     const CentroidVector* apCentroidC)
 {
     GeometryQuad vSum = geometry_sse::_mm_load_ps((const float*)&apCentroidA->value);

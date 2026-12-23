@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define ProcessAcquire ProcessAcquire_fnv_00907d90
+#define ProcessAcquire EvaluateOrderAcquireList
 
 // src/fallout/ai/lowprocess_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
@@ -50,7 +50,7 @@ class TargetDoorController
     ~TargetDoorController();
 };
 
-extern TESValueForm DAT_011e0e80;
+extern TESValueForm ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 #include "../../../include/TESNPC.h"
 
 namespace acquire907_rework {
@@ -297,7 +297,7 @@ class AcquireActorReference
     AcquireActorBaseView* FUN_004181e0() const;
 };
 
-extern "C" TESBoundObject* DAT_011ca268;
+extern "C" TESBoundObject* pLockpick; // src: XBOX_RETAIL_PDB 0x8306a34c (old: DAT_011ca268)
 int __cdecl TESValueForm_GetFormValue(TESBoundObject* item);
 
 }
@@ -305,6 +305,7 @@ int __cdecl TESValueForm_GetFormValue(TESBoundObject* item);
 using namespace acquire907_rework;
 
 // @fnv 0x00907d90
+// src: XBOX_RETAIL_PDB 0x82698958
 // pdb: LowProcess::EvaluateOrderAcquireList | LowProcess.obj | debug, object-file gap fill, medium
 // pdb params: apActor
 // pdb locals: ballowBuying, ballowStealing, pRefItem, ballowKilling, ppack, pObj, pObject, pRef, badd, pactor, bbuyit, bkill, bsteal, pnpc, ivalue, pbuyactor, eUseItem, blockpick
@@ -353,7 +354,7 @@ void LowProcess::ProcessAcquire(Actor* arg)
                 {
                     pNPCA = dynamic_cast<TESNPC*>(pRefA->GetOwner());
                     if (pNPCA)
-                        pProjQ = (AcquireActorReference*)DAT_011e0e80.GetValueFromForm(pNPCA, false);
+                        pProjQ = (AcquireActorReference*)ReferenceProcessLists.GetValueFromForm(pNPCA, false);
                 }
                 if (pProjQ && bA7 && pProjQ->FUN_004181e0()->sub90.TESAIForm_SellBuysItem(pItemR))
                 {
@@ -398,7 +399,7 @@ void LowProcess::ProcessAcquire(Actor* arg)
                         {
                             int x = 0;
                             pNodeM->eType = 4;
-                            bool okD = reinterpret_cast<Act907*>(arg)->Actor_HasObjects(DAT_011ca268, 0, 1, 0, &x);
+                            bool okD = reinterpret_cast<Act907*>(arg)->Actor_HasObjects(pLockpick, 0, 1, 0, &x);
                             if (!okD && pRefA->GetLock())
                                 bValid7 = false;
                         }

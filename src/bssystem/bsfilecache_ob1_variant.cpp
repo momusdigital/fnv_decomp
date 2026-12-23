@@ -16,17 +16,17 @@ inline bool IsCachePaused(BSFileCache* m_pAabbCache)
            m_pAabbCache->eFileCacheState == FILE_CACHING_FORCE_PAUSED;
 }
 
-struct Cls00b01220
+struct AutoPauseFileCaching // src: XBOX_RETAIL_PDB 0x82814d28 (old: Cls00b01220)
 {
     unsigned char unk00;
-    Cls00b01220* __thiscall AutoPauseFileCaching_AutoPauseFileCaching(int apMessage);
+    AutoPauseFileCaching* __thiscall AutoPauseFileCaching_AutoPauseFileCaching(int apMessage);
 };
 
 // @fnv 0x00b01220
 // src: COMMUNITY 0x00b01220
 // pdb: AutoPauseFileCaching::AutoPauseFileCaching | BSFileCache.obj | retail, upstream name already matches, high
 // pdb params: apMessage
-Cls00b01220* __thiscall Cls00b01220::AutoPauseFileCaching_AutoPauseFileCaching(int apMessage)
+AutoPauseFileCaching* __thiscall AutoPauseFileCaching::AutoPauseFileCaching_AutoPauseFileCaching(int apMessage)
 {
     BSFileCache* pCache1 = FUN_00aff100();
     if (!IsCacheFinished(pCache1))
@@ -45,7 +45,7 @@ Cls00b01220* __thiscall Cls00b01220::AutoPauseFileCaching_AutoPauseFileCaching(i
 }
 
 BSFileCache* FUN_00aff100();
-class FUN_00b012a0_cls
+class AutoPauseFileCaching_View // src: XBOX_RETAIL_PDB 0x82814dc0 (old: FUN_00b012a0_cls)
 {
   public:
     unsigned char m_00;
@@ -54,7 +54,7 @@ class FUN_00b012a0_cls
 // @fnv 0x00b012a0
 // src: XBOX_RETAIL_PDB 0x00b012a0
 // pdb: AutoPauseFileCaching::~AutoPauseFileCaching | BSFileCache.obj | retail, object-file run extension, high
-void FUN_00b012a0_cls::AutoPauseFileCaching_dtor()
+void AutoPauseFileCaching_View::AutoPauseFileCaching_dtor()
 {
     BSFileCache* cache = FUN_00aff100();
     if (!IsCacheFinished(cache) && m_00 == 0)

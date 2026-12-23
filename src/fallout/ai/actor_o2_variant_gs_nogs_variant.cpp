@@ -26,19 +26,19 @@
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern MemoryManager g_memoryManager;
-extern "C" void* g_012685f8;
+extern "C" void* bhkStiffSpringConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fecb4 (old: g_012685f8)
 void* __cdecl bhkStiffSpringConstraint_GetRTTI();
 extern "C" void __cdecl _delete(void*, int);
-void __cdecl FUN_00cc58c0();
-struct FUN_00c7fa70_Class
+void __cdecl bhkStiffSpringConstraint_Destructor();
+struct bhkStiffSpringConstraint_View5 // src: XBOX_RETAIL_PDB 0x829506f0 (old: FUN_00c7fa70_Class)
 {
-    void* __thiscall FUN_00c7fa70(int);
+    void* __thiscall ScalarDeletingDestructor(int);
 };
-extern "C" void __cdecl FUN_0062d4b0();
-extern int DAT_01084e54;
-struct FUN_00cb9900_cls
+extern "C" void __cdecl hkpAllCdBodyPairCollector_Destructor();
+extern int bhkFilteredCdBodyCollector_vftable; // src: EXE 0x01084e54 (old: DAT_01084e54)
+struct bhkFilteredCdBodyCollector_View3 // src: XBOX_RETAIL_PDB 0x82991618 (old: FUN_00cb9900_cls)
 {
-    void __thiscall UpdateFields_00cb9900();
+    void __thiscall bhkFilteredCdBodyCollector_Destructor();
 };
 void __cdecl hkaPose_syncModelSpace();
 void __cdecl FUN_00cd9fe0();
@@ -53,13 +53,13 @@ struct Holder
     char pad[16];
     VObj* p;
 };
-Holder* _FUN_00c85750();
+Holder* hkMemoryRouter_getInstance_2();
 struct Outer
 {
     int _0;
     unsigned short _4;
-    void __thiscall FUN_00c7dc40();
-    Outer* __thiscall FUN_00c7e970(unsigned int);
+    void __thiscall hkaSkeleton_Destructor();
+    Outer* __thiscall hkaSkeleton_ScalarDeletingDestructor(unsigned int);
 };
 struct MyNode
 {
@@ -159,7 +159,7 @@ struct Target
     char pad[0x18];
     Target18* field_18;
 };
-struct FUN_00c6ffc0_Class
+struct bhkCharacterController_View10 // src: XBOX_RETAIL_PDB 0x8293e078 (old: FUN_00c6ffc0_Class)
 {
     Target* bhkCharacterController_FindDisplayGeometry();
     void bhkCharacterController_RemoveCollisionDebug();
@@ -228,7 +228,7 @@ struct RArr
     void ConstructElementArray(RElem*, int);
 };
 struct RCtx;
-RObj* __cdecl BSUtilities_GetObjectByName_00c4b470(RCtx*, RKey*, int);
+RObj* __cdecl BSUtilities_GetObjectByName_5(RCtx*, RKey*, int);
 void __cdecl CopyPoseFunctor(RCtx* ctx, RObj* obj, RArr* arr);
 void __cdecl bhkUtilFunctions_SetCOUseVel(int, void*);
 void __cdecl CopyPoseFunctor(void*, void*, void*);
@@ -237,7 +237,7 @@ inline unsigned char GetFlag6(unsigned short w)
     return (unsigned char)(w >> 6) & 1;
 }
 void __cdecl bhkRagdollController_CopyPoseTo3D(NiNode* apSkeleton, void* apPose, void* arPoseA, char* arbPrevUseVel, unsigned int* arePrevMotion);
-void NI2HK_00c74dd0(void*, NiTransform*);
+void NI2HK_5(void*, NiTransform*);
 extern bool DAT_01267c28;
 extern bool DAT_01267c34;
 extern bool DAT_01267c40;
@@ -250,7 +250,7 @@ struct RagScrapMarker
     unsigned int size;
     RagScrapMarker(unsigned int count)
     {
-        char** top = (char**)_FUN_00c85750();
+        char** top = (char**)hkMemoryRouter_getInstance_2();
         unsigned int size = (count * 48 + 0x7f) & ~0x7fu;
         char* old = *top;
         *top = old + size;
@@ -258,7 +258,7 @@ struct RagScrapMarker
     }
     ~RagScrapMarker()
     {
-        *(char**)_FUN_00c85750() = p;
+        *(char**)hkMemoryRouter_getInstance_2() = p;
     }
 };
 struct RagNode
@@ -291,7 +291,7 @@ struct RagMid
         return inner;
     }
 };
-struct FUN_00c7d630_t
+struct bhkRagdollController_View // src: XBOX_RETAIL_PDB 0x82946130 (old: FUN_00c7d630_t)
 {
     char pad0[0x48];
     RagMid* m_48;
@@ -324,12 +324,12 @@ struct FUN_00c7d890_cls
     void* _0;
     int _4;
     unsigned int _8;
-    void ProcessEntries_00c7d890();
+    void hkArray_Destructor_11();
 };
 void* __cdecl FUN_00ec7230(char*, char const*, unsigned int);
 void __stdcall BSSimpleArray_DetailedActorPathHandler_ActorAvoidanceData_1024__MoveItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount);
 void __cdecl hkaKeyFrameHierarchyUtility_initialize(void*, unsigned int);
-struct FUN_00cdb3e0_cls
+struct hkaRagdollRigidBodyController // src: XBOX_RETAIL_PDB 0x829b58a8 (old: FUN_00cdb3e0_cls)
 {
     char pad[0x2c];
     void hkaRagdollRigidBodyController_reinitialize();
@@ -410,7 +410,7 @@ template <class T> struct HkArray
         m_iCapacityState = 0x80000000;
     }
 };
-struct FUN_00c7c030
+struct hkaPose_View3 // src: XBOX_RETAIL_PDB 0x8294cf28 (old: FUN_00c7c030)
 {
     int unk00;
     HkArray<HkElem30> arr04;
@@ -418,7 +418,7 @@ struct FUN_00c7c030
     HkArray<int> arr1C;
     int unk28;
     HkArray<int> arr2C;
-    ~FUN_00c7c030();
+    ~hkaPose_View3();
 };
 struct FreeIface
 {
@@ -434,17 +434,18 @@ struct FUN_00c7d480_cls
     unsigned int m_04;
     unsigned int m_08;
     unsigned int m_0c;
-    void UpdateFields_00c7d480();
+    void hkLocalArray_Destructor();
 };
 struct ScopeGuard
 {
     FUN_00c7d480_cls* owner;
 // @fnv 0x00c7d480
+// src: GUESS 0x00c7d480 (confidence: medium)
     ScopeGuard(void* p) : owner((FUN_00c7d480_cls*)p)
     {}
     __forceinline ~ScopeGuard()
     {
-        Holder* h = _FUN_00c85750();
+        Holder* h = hkMemoryRouter_getInstance_2();
         FreeIface* a = (FreeIface*)h->p;
         unsigned int flags = owner->m_08;
         owner->m_04 = 0;
@@ -457,7 +458,7 @@ struct ScopeGuard
     }
 };
 // src: GUESS 0x00c7d480 (confidence: low)
-void FUN_00c7d480_cls::UpdateFields_00c7d480()
+void FUN_00c7d480_cls::hkLocalArray_Destructor()
 {
     ScopeGuard guard(this);
     unsigned int count = m_0c;
@@ -466,7 +467,7 @@ void FUN_00c7d480_cls::UpdateFields_00c7d480()
     {
         m_04 = 0;
     }
-    *(unsigned int*)_FUN_00c85750() = count;
+    *(unsigned int*)hkMemoryRouter_getInstance_2() = count;
 }
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 struct FUN_00c7d5c0_elem
@@ -480,12 +481,12 @@ struct FUN_00c7d5c0_cls
     int m_iArrayLength;
     unsigned int m_uCap;
 
-    void ProcessEntries_00c7d5c0();
+    void hkArray_Destructor_10();
 };
-extern unsigned int g_01268188;
-extern unsigned int g_012685f4;
-extern const char DAT_0108febc[];
-extern const char DAT_010c52bc[];
+extern unsigned int bhkConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830febf0 (old: g_01268188)
+extern unsigned int bhkStiffSpringConstraint_iCount; // src: XBOX_RETAIL_PDB 0x830fecb0 (old: g_012685f4)
+extern const char bhkConstraint_vftable[]; // src: EXE 0x0108febc (old: DAT_0108febc)
+extern const char bhkStiffSpringConstraint_vftable[]; // src: EXE 0x010c52bc (old: DAT_010c52bc)
 struct BaseObject
 {
     const char* classTable;
@@ -498,14 +499,14 @@ struct MiddleObject : BaseObject
     unsigned int initialized0c;
     MiddleObject() : initialized0c(0)
     {
-        classTable = DAT_0108febc;
-        ++g_01268188;
+        classTable = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
     }
     ~MiddleObject();
 };
-struct FUN_00c7f9e0 : MiddleObject
+struct bhkStiffSpringConstraint_View : MiddleObject // src: XBOX_RETAIL_PDB 0x8299e078 (old: FUN_00c7f9e0)
 {
-    FUN_00c7f9e0(void* context);
+    bhkStiffSpringConstraint_View(void* context);
     void SpawnAndAttach(void* arInfo);
 };
 extern __declspec(thread) int g_iCB9810AllocTag;
@@ -537,7 +538,7 @@ struct BCB9810Entry
     BCB9810Node* m_pkTreeNode;
     int unk0C;
 };
-class BCB9810Registry
+class bhkFilteredCdBodyCollector_View // src: XBOX_RETAIL_PDB 0x82991570 (old: BCB9810Registry)
 {
   public:
     void AppendTailPair(void* bodyA, BCB9810Node* bodyB);
@@ -548,7 +549,7 @@ class BCB9810Registry
     BCB9810Entry* m_pkEntryArray;
     int m_iArrayLength;
 };
-struct CE4360Iter
+struct hkaPose_View // src: XBOX_RETAIL_PDB 0x829b46b8 (old: CE4360Iter)
 {
     int* GetFirst();
     int* GetSecond();
@@ -590,16 +591,16 @@ struct CE4360Context
 };
 void __cdecl mapPose(CE4360Context* pkContext, int a, int b, int c, int d);
 void __cdecl hkaSkeletonMapper_mapPoseLocalSpace_00ce4330(CE4360Context* pkContext, int a, int b, int c);
-void __cdecl hkaSkeletonMapper_mapPose(CE4360Context* pkContext, CE4360Iter* pkFrom, CE4360Iter* pkTo, int iValue);
+void __cdecl hkaSkeletonMapper_mapPose(CE4360Context* pkContext, hkaPose_View* pkFrom, hkaPose_View* pkTo, int iValue);
 struct RTTI_c9b
 {
     const char* m_pcName;
     RTTI_c9b* m_pBaseRTTI;
 };
-extern unsigned char DAT_011f4428;
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_012043f8;
-extern float DAT_01267e30;
+extern unsigned char NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
+class NiRTTI_View3;
+extern NiRTTI_View3 bhkCollisionObject_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x8309acb0 (old: g_012043f8)
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 struct S
 {
     virtual void v00();
@@ -660,8 +661,8 @@ struct S
     virtual void v37();
     virtual void v38();
     virtual void SetMode(int iMode);
-    void bhkRigidBody_SetLinearVelocity_00561690(int);
-    void bhkRigidBody_SetAngularVelocity_005617c0(float* arVel);
+    void bhkRigidBody_SetLinearVelocity_2(int);
+    void bhkRigidBody_SetAngularVelocity_2(float* arVel);
 };
 struct Cast_c9b
 {
@@ -670,7 +671,7 @@ struct Cast_c9b
 };
 struct Ctrl_c9b
 {
-    Cast_c9b* FUN_00653290(GlobalObjectO2_00a7b610* pkType);
+    Cast_c9b* FUN_00653290(NiRTTI_View3* pkType);
 };
 class Obj_c9b
 {
@@ -691,7 +692,7 @@ __forceinline bool IsNode_c9b(Obj_c9b* pkObj)
     RTTI_c9b* pkRTTI = pkObj->GetRTTI();
     while (pkRTTI)
     {
-        if (pkRTTI == (RTTI_c9b*)&DAT_011f4428)
+        if (pkRTTI == (RTTI_c9b*)&NiNode_ms_RTTI)
             return true;
         pkRTTI = pkRTTI->m_pBaseRTTI;
     }
@@ -720,7 +721,7 @@ struct Head
     {}
 };
 
-struct FUN_00c7bfd0
+struct hkaSkeletonMapperUtils_Params // src: XBOX_DEBUG_PDB 0x832cc7e0 (old: FUN_00c7bfd0)
 {
     int m_00, m_04, m_08;
     float m_0c;
@@ -729,13 +730,13 @@ struct FUN_00c7bfd0
     Head m_38;
     int m_40, m_44, m_48;
     float m_4c, m_50;
-    FUN_00c7bfd0();
+    hkaSkeletonMapperUtils_Params();
 };
 // FUN_00cb9650 @ 0x00cb9650, 97 bytes, __cdecl caller-pops
 // flags: /MT /O2 /GS /EHsc /Gy
 // Recursive child-visitor: controller fetch/set via members, virtual node
 // fetch (vtable slot 3), loop over children (ptr @0xA0, count u16 @0xA6).
-struct FUN_00cb9650_Object
+struct NiObjectNET_View3 // src: XBOX_RETAIL_PDB 0x82beab40 (old: FUN_00cb9650_Object)
 {
     virtual void vf00();
     virtual void vf04();
@@ -745,8 +746,8 @@ struct FUN_00cb9650_Object
     void* NiObjectNET_GetController(const void* typeInfo);
     void NiObjectNET_RemoveController(int pkControl);
 };
-extern const char DAT_012683f4[];
-void __cdecl bhkForceController_RemoveForce(FUN_00cb9650_Object* apObject);
+extern const char bhkForceController_ms_RTTI[]; // src: XBOX_RETAIL_PDB 0x830feba4 (old: DAT_012683f4)
+void __cdecl bhkForceController_RemoveForce(NiObjectNET_View3* apObject);
 #include <xmmintrin.h>
 #include "../../../include/MemoryManager.h"
 #include "../../../include/bhkRagdollController.h"
@@ -785,8 +786,8 @@ struct RagController
 };
 extern "C" double __cdecl sqrt(double x);
 __int64 __cdecl BSPrecisionTimer_GetTimer();
-extern float DAT_011b02e4;
-extern float DAT_011ac39c;
+extern float bhkRagdollController_fPoseErrThreshold; // src: XBOX_RETAIL_PDB 0x83035bc0 (confidence: medium) (old: DAT_011b02e4)
+extern float BSPrecisionTimer_fFrequencyMS; // src: XBOX_RETAIL_PDB 0x83034980 (old: DAT_011ac39c)
 struct NodeC
 {
     int n000;
@@ -1087,7 +1088,7 @@ struct RagEntry
 };
 struct RagSystem
 {
-    void bhkWorld_Add_00c6b320(RagEntry* entry);
+    void bhkWorld_Add_3(RagEntry* entry);
 };
 struct RagWorld
 {
@@ -1342,7 +1343,7 @@ struct RagCtrl48
         {
             RagEntry* e = entries[i];
             if (!e->owner)
-                sys->bhkWorld_Add_00c6b320(e);
+                sys->bhkWorld_Add_3(e);
         }
     }
 };
@@ -1565,7 +1566,7 @@ static bool* CheckFloatsValid(const float* pData, int iCount, bool* pOut)
     *pOut = true;
     return pOut;
 }
-extern int DAT_01267b70;
+extern int bhkNiCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe610 (old: DAT_01267b70)
 struct S_Out
 {
     int unk00;
@@ -1700,7 +1701,7 @@ struct C7C2B0_Pair
 typedef hkArray<C7C2B0_Pair> C7C2B0_Array;
 template<> __forceinline hkArray<C7C2B0_Pair>::~hkArray()
 {
-        Holder* holder = _FUN_00c85750();
+        Holder* holder = hkMemoryRouter_getInstance_2();
         hkMemoryAllocator* heap = (hkMemoryAllocator*)holder->p;
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
@@ -1729,7 +1730,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 __forceinline void FreeObjX(void* p, unsigned int n)
 {
-    Holder* h = _FUN_00c85750();
+    Holder* h = hkMemoryRouter_getInstance_2();
     h->p->f2(p, n);
 }
 template <class T> struct HkArrX
@@ -1739,7 +1740,7 @@ template <class T> struct HkArrX
     int m_capFlags;
     ~HkArrX()
     {
-        hkMemoryRouter* h = (hkMemoryRouter*)_FUN_00c85750();
+        hkMemoryRouter* h = (hkMemoryRouter*)hkMemoryRouter_getInstance_2();
         HkAllocator* alloc = reinterpret_cast<HkAllocator*>(h->GetAllocator());
         m_iElementCount = 0;
         if (!(m_capFlags & 0x80000000))
@@ -1893,11 +1894,11 @@ struct X48
 };
 struct MapStd
 {
-    void FUN_00e92760(char* key, void** val);
-    void FUN_00e91fd0(char* key);
+    void NiTMapBase_GetAt_2(char* key, void** val);
+    void NiTMapBase_RemoveAt_2(char* key);
 };
-extern MapStd DAT_011b02f0;
-extern MapStd DAT_011b0300;
+extern MapStd bhkRagdollController_PoseMap; // src: XBOX_RETAIL_PDB 0x83035dd0 (old: DAT_011b02f0)
+extern MapStd bhkRagdollController_SkeletonMap; // src: XBOX_RETAIL_PDB 0x83035de0 (confidence: medium) (old: DAT_011b0300)
 struct BaseC7
 {
     virtual void vf0();
@@ -1906,7 +1907,7 @@ struct BaseC7
     virtual ~BaseC7()
     {}
 };
-struct FUN_00c7d900 : BaseC7
+struct bhkRagdollController_Destructor : BaseC7
 {
     int m_004;
     int m_008;
@@ -1928,7 +1929,7 @@ struct FUN_00c7d900 : BaseC7
     HkRef* m_p48;
     X48* m_p4c;
     int m_050;
-    FUN_00c7c030* m_p54;
+    hkaPose_View3* m_p54;
     int m_058;
     int m_05c;
     int m_060;
@@ -1941,7 +1942,7 @@ struct FUN_00c7d900 : BaseC7
     int m_07c;
     int m_080;
     RefPtr m_84;
-    FUN_00c7c030* m_p88;
+    hkaPose_View3* m_p88;
     int m_08c;
     int m_090;
     HkArrX<T48> m_94;
@@ -2070,7 +2071,7 @@ struct FUN_00c7d900 : BaseC7
     int m_29c;
     FixedStr9 m_2a0;
     RefPtr m_2a4;
-    ~FUN_00c7d900();
+    ~bhkRagdollController_Destructor();
 };
 
 extern __m128 DAT_010c7170;

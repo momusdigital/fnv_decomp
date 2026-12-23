@@ -19,9 +19,9 @@ public:
     virtual void CopyData(ActiveEffect* apDestination);
 
     void __thiscall FUN_00806c20(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect);
-    void __thiscall FUN_00806de0(Actor* apActor);
-    void FUN_00806e30(Actor* apActor);
-    void __thiscall FUN_00806e70(Actor* apActor);
+    void __thiscall AssociatedItemEffect_SaveGame(Actor* apActor);
+    void AssociatedItemEffect_LoadGame(Actor* apActor);
+    void __thiscall AssociatedItemEffect_InitLoadGame(Actor* apActor);
 
     TESForm* pAssociatedItem; // src: XBOX_RETAIL_PDB +0x48 (old: m_pAssociatedForm)
 };

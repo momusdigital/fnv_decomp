@@ -61,8 +61,8 @@ bool BSFaceGenModel::ApplyCoordinateTexturingToMesh(FaceGenCoordinates* apCoord,
     unsigned int kColor = 0; // texture width
     unsigned int uiHeight = 0;
     if (pTextureData->m_pTextureData->basis[0].GetPointerSpanCount_0065cea0()) {
-        kColor = pTextureData->m_pTextureData->basis[0].ProcessEntries_0065cec0(0)->width;
-        uiHeight = pTextureData->m_pTextureData->basis[0].ProcessEntries_0065cec0(0)->height;
+        kColor = pTextureData->m_pTextureData->basis[0].std_vector_OperatorIndex_2(0)->width;
+        uiHeight = pTextureData->m_pTextureData->basis[0].std_vector_OperatorIndex_2(0)->height;
     }
     if (!kColor || !uiHeight) {
         BSFaceGenManager_UnlockFaceGenAccess();
@@ -101,19 +101,19 @@ bool BSFaceGenModel::ApplyCoordinateTexturingToMesh(FaceGenCoordinates* apCoord,
         ItemUpdateArray = pTextureData->m_pTextureData->basis[uiWidth].GetPointerSpanCount_0065cea0();
     }
     for (unsigned int mode = 0; mode < ItemUpdateArray; ++mode) {
-        if (pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->width == uiRenderPassIndex) {}
+        if (pTextureData->m_pTextureData->basis[uiWidth].std_vector_OperatorIndex_2(mode)->width == uiRenderPassIndex) {}
         else ReportAssertionViolation("D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\FaceGen\\BSFaceGenModel.cpp", 1162);
-        if (pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->height == piAccum) {}
+        if (pTextureData->m_pTextureData->basis[uiWidth].std_vector_OperatorIndex_2(mode)->height == piAccum) {}
         else ReportAssertionViolation("D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\FaceGen\\BSFaceGenModel.cpp", 1163);
         FaceGenModeParameters modeData;
-        modeData.weight = static_cast<int>(*reinterpret_cast<FaceGenCoordinateBasis*>(apCoord->data + 64)[uiWidth].ForwardCall_0060b370(mode, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() * DAT_010231d8);
+        modeData.weight = static_cast<int>(*reinterpret_cast<FaceGenCoordinateBasis*>(apCoord->data + 64)[uiWidth].FR2MatrixVTC_OperatorIndex(mode, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() * DAT_010231d8);
         if (!modeData.weight)
             continue;
-        modeData.stride = pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->width + pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->rowPadding;
+        modeData.stride = pTextureData->m_pTextureData->basis[uiWidth].std_vector_OperatorIndex_2(mode)->width + pTextureData->m_pTextureData->basis[uiWidth].std_vector_OperatorIndex_2(mode)->rowPadding;
         for (unsigned int channel = 0; channel < 3; ++channel) {
             FaceGenChannelData channelData;
-            channelData.scale = static_cast<int>(pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->scale * DAT_010231d8) * modeData.weight;
-            channelData.row = pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->rows[channel].GetElementChecked_0065cc70(0);
+            channelData.scale = static_cast<int>(pTextureData->m_pTextureData->basis[uiWidth].std_vector_OperatorIndex_2(mode)->scale * DAT_010231d8) * modeData.weight;
+            channelData.row = pTextureData->m_pTextureData->basis[uiWidth].std_vector_OperatorIndex_2(mode)->rows[channel].std_vector_OperatorIndex(0);
             for (unsigned int y = 0; y < piAccum; ++y) {
                 for (unsigned int x = 0; x < uiRenderPassIndex; ++x)
                     uiOutWidth[(y * uiRenderPassIndex + x) * 3 + channel] += channelData.row[x] * channelData.scale;

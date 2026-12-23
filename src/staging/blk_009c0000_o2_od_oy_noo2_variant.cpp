@@ -87,14 +87,14 @@ struct xWorld
 };
 
 struct xCell;
-xWorld* __fastcall xFUN_004543c0(xCell*);
+xWorld* __fastcall TESObjectCELL_GetbhkWorld_2(xCell*);
 struct xOwner
 {
     xFilter bhkCharacterController_GetCollisionFilter();
 };
 struct xActor;
 float __fastcall xFUN_0070c3b0(xActor*);
-int xFUN_009c0d80(xPick*, xActor*, void*, int, int, float);
+int Projectile_ProcessTargetPick(xPick*, xActor*, void*, int, int, float);
 struct xActor
 {
     virtual void v0();
@@ -226,9 +226,9 @@ struct xActor
     char m_pad04[0xf8];
     xActor* m_fc;
     xCell* FUN_008d6f30();
-    float TESObjectREFR_GetScale_00567400();
-    xFilter FUN_00931ed0();
-    xOwner* FUN_009306d0();
+    float TESObjectREFR_GetScale_2();
+    xFilter MobileObject_DeleteCurrentProcess();
+    xOwner* MobileObject_GetCharController_2();
     void* FUN_004181e0();
     bool Projectile_PickAutoWater(xPick*, float*);
     void Projectile_SetRange(float);
@@ -250,26 +250,26 @@ bool xActor::Projectile_CheckShotBehindWall()
     xP3 DIR;
     MYPOS = *FUN_1f4();
     PLPOS = *xg_player_11dea3c->FUN_1f4();
-    PLPOS.z = PLPOS.z + xFUN_0070c3b0(xg_player_11dea3c) * xg_player_11dea3c->TESObjectREFR_GetScale_00567400();
+    PLPOS.z = PLPOS.z + xFUN_0070c3b0(xg_player_11dea3c) * xg_player_11dea3c->TESObjectREFR_GetScale_2();
     DIR = MYPOS - PLPOS;
-    xOwner* OWNER = FUN_009306d0();
+    xOwner* OWNER = MobileObject_GetCharController_2();
     xFilter FILTER(0);
     if (OWNER)
         FILTER = OWNER->bhkCharacterController_GetCollisionFilter();
     else
-        FILTER = xg_player_11dea3c->FUN_00931ed0();
+        FILTER = xg_player_11dea3c->MobileObject_DeleteCurrentProcess();
     FILTER.CFilter_SetLayer(6);
     PICK.bhkPickData_SetFilter(FILTER);
     PICK.bhkPickData_SetFrom(&PLPOS);
     PICK.bhkPickData_SetLength(&DIR);
     xAllHits HITS;
     PICK.bhkPickData_SetAllCollector(&HITS);
-    xWorld* WORLD = xFUN_004543c0(xg_player_11dea3c->FUN_008d6f30());
+    xWorld* WORLD = TESObjectCELL_GetbhkWorld_2(xg_player_11dea3c->FUN_008d6f30());
     bool RES = WORLD->FUN_c8(&PICK);
     float DIST = 3.402823466e+38F;
     RES = RES | Projectile_PickAutoWater(&PICK, &DIST);
     if (RES)
-        RES = xFUN_009c0d80(&PICK, this, FUN_004181e0(), 0, 1, DIST) != 0;
+        RES = Projectile_ProcessTargetPick(&PICK, this, FUN_004181e0(), 0, 1, DIST) != 0;
     if (RES)
         Projectile_SetRange(0.0f);
     return RES;

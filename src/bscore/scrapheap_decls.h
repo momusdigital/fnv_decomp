@@ -43,7 +43,7 @@ class ScrapHeapManager
     char* AllocateBuffer(unsigned int size);
     void ReleaseBufferContents(char* buffer, unsigned int offset, unsigned int size);
     void FreeBuffer(char* buffer, unsigned int size);
-    void FreeTailOfBlock(char* buffer, unsigned int offset, unsigned int size);
+    void ScrapHeapManager_ShrinkBuffer(char* buffer, unsigned int offset, unsigned int size);
     void RemoveEntry(unsigned int index);
 };
 

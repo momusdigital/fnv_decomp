@@ -26,7 +26,7 @@ struct Sub_dd5e60
     virtual void v28();
     virtual void v2C();
 };
-struct Own_dd5e60
+struct hkpConvexTranslateShape_View7 // src: XBOX_RETAIL_PDB 0x82ad71c0 (old: Own_dd5e60)
 {
     int unk00;
     int unk04;
@@ -44,8 +44,8 @@ struct Sub_dd5e70
     virtual void v08();
     virtual void v0C(const char* name, void* child, int flags);
 };
-extern int DAT_01268940;
-struct Own_dd5e70
+extern int hkpConvexShapeClass; // src: XBOX_RETAIL_PDB 0x830fefc0 (old: DAT_01268940)
+struct hkpConvexTranslateShape_View // src: XBOX_RETAIL_PDB 0x82ad71d8 (old: Own_dd5e70)
 {
     int unk00;
     int unk04;
@@ -58,7 +58,7 @@ struct Own_dd5e70
     void __thiscall hkReferencedObject_calcContentStatistics(Sub_dd5e70* collector, const int* cls);
     void __thiscall AttachChildAndAttribute(Sub_dd5e70* collector, int cls);
 };
-struct FUN_00dd5ea0_class
+struct hkpConvexTranslateShape_View5 // src: XBOX_RETAIL_PDB 0x82ad7248 (old: FUN_00dd5ea0_class)
 {
     int unk00;
     int unk04;
@@ -77,7 +77,7 @@ struct FUN_00dd5eb0_Sub
     virtual void v08();
     virtual float v0C(__m128* a);
 };
-struct FUN_00dd5eb0_cls
+struct hkpConvexTranslateShape_View6 // src: XBOX_RETAIL_PDB 0x82ad7250 (old: FUN_00dd5eb0_cls)
 {
     int unk00;
     int unk04;
@@ -94,7 +94,7 @@ struct FUN_00dd5eb0_cls
 // src: HAVOK_SRC 0x00dd5eb0
 // pdb: hkpConvexTranslateShape::getMaximumProjection | hkpConvexTranslateShape.obj | retail, upstream name already matches, high
 // pdb params: direction
-float FUN_00dd5eb0_cls::hkpConvexTranslateShape_getMaximumProjection(__m128* direction)
+float hkpConvexTranslateShape_View6::hkpConvexTranslateShape_getMaximumProjection(__m128* direction)
 {
     float d = m_18->v0C(direction);
     __m128 m = _mm_mul_ps(*direction, unk20);
@@ -124,7 +124,7 @@ struct Sub_dd5f10
     virtual void v38(float* a, float* b);
 };
 
-struct Own_dd5f10
+struct hkpConvexTranslateShape_View8 // src: XBOX_RETAIL_PDB 0x82ad72b8 (old: Own_dd5f10)
 {
     int unk00;
     int unk04;
@@ -142,7 +142,7 @@ struct Own_dd5f10
 // pdb: hkpConvexTranslateShape::getSupportingVertexImpl | hkpConvexTranslateShape.obj | retail, upstream name already matches, high
 // pdb params: direction, supportingVertexOut
 // pdb locals: assertBuf, ostr
-void __thiscall Own_dd5f10::hkpConvexTranslateShape_getSupportingVertexImpl(float* direction, float* supportingVertexOut)
+void __thiscall hkpConvexTranslateShape_View8::hkpConvexTranslateShape_getSupportingVertexImpl(float* direction, float* supportingVertexOut)
 {
     Sub_dd5f10* s = m_sub;
     s->v38(direction, supportingVertexOut);

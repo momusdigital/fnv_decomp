@@ -12,7 +12,7 @@
 // Keep the unit's original SSE intrinsic representation. The SDK's extra byte
 // arrays change VC9's /GS analysis even though they have the same layout.
 #define _INCLUDED_MM2
-// Exe 0x00db15a0 TestEdgeEdgeContact: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00db15a0 hkpBoxBoxCollisionDetection_isValidEdgeEdge: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -24,9 +24,9 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #include "../../../../../include/hkBool.h"
 
 // RemoveValueAt - drops slot <index> of the eight-slot table held by
-// FUN_00db0920: the last slot in use is moved into the hole and the used-slot
+// hkpBoxBoxManifold: the last slot in use is moved into the hole and the used-slot
 // counter goes down by one.
-struct FUN_00db0920
+struct hkpBoxBoxManifold // src: XBOX_RETAIL_PDB 0x82aa9ce0 (confidence: medium) (old: FUN_00db0920)
 {
     int values[8];        // +0x00: eight four-byte slots, low half holds the key
     unsigned char unk20;  // +0x20
@@ -36,7 +36,7 @@ struct FUN_00db0920
 };
 
 // @fnv 0x00db0900
-void FUN_00db0920::RemoveValueAt(int index)
+void hkpBoxBoxManifold::RemoveValueAt(int index)
 {
     // Stored through an alias on purpose: with a direct member store the
     // compiler hoists the count load above the store, the original does not.
@@ -139,7 +139,7 @@ struct BoxBoxCollisionDetection
     float m_fScalar;          // 0xb0
     float m_minNormalLength;  // 0xb4
 
-    hkBool TestEdgeEdgeContact(BoxBoxEdgeContact* contact);
+    hkBool hkpBoxBoxCollisionDetection_isValidEdgeEdge(BoxBoxEdgeContact* contact);
 };
 
 static __forceinline LocalM128 splat(const float& f)
@@ -184,10 +184,11 @@ static __forceinline float dot3(LocalM128 a, LocalM128 b)
 
 // Tests edge-edge contact between two boxes, computing closest points, normal.q(), and distance, returning true if a valid contact is found.
 // @fnv 0x00db15a0
+// src: XBOX_RETAIL_PDB 0x82aaaaf0
 // pdb: hkpBoxBoxCollisionDetection::isValidEdgeEdge | hkpBoxBoxCollisionDetection.obj | retail, object-file run extension, low
 // pdb params: fpp
 // pdb locals: vertexA_inA, d12, edgeB_inA, assertBuf, ostr, edgeA_inA
-hkBool BoxBoxCollisionDetection::TestEdgeEdgeContact(BoxBoxEdgeContact* contact)
+hkBool BoxBoxCollisionDetection::hkpBoxBoxCollisionDetection_isValidEdgeEdge(BoxBoxEdgeContact* contact)
 {
     int axisA = contact->m_featureA & 0xf;
     hkVector4 vertexSignA;

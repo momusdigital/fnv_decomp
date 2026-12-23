@@ -84,8 +84,8 @@ void CallerOfIt(ConvexShapeStub* s, ConvexShapeStub* o, SupportResult* r, const 
 }
 
 // @fnv 0x00e31180
-// src: GUESS 0x00e31180 (confidence: low)
-void Object_ProcessEntries_00e31180(const float* base, int stride, int count, int mul, int offset, __m128** dst)
+// src: XBOX_RETAIL_PDB 0x82b424e8 (confidence: medium)
+void hkaSplineCompressedAnimation_deinterleaveFloat(const float* base, int stride, int count, int mul, int offset, __m128** dst)
 {
     for (int i = 0; i < count; i++)
         (*dst)[i] = _mm_setr_ps(base[(stride * mul + offset) + i * stride], 0.0f, 0.0f, 0.0f);
@@ -114,7 +114,7 @@ inline void hkRotation::setIdentity()
 class FrameE3B
 {
   public:
-    void ProcessState_00e3b630(const void* pSource);
+    void hkpRotationalConstraintData_setInBodySpace(const void* pSource);
 
     int m_unk[8];
     hkRotation m_rotation;
@@ -123,8 +123,8 @@ class FrameE3B
 };
 
 // @fnv 0x00e3b630
-// src: GUESS 0x00e3b630 (confidence: low)
-void FrameE3B::ProcessState_00e3b630(const void* pSource)
+// src: XBOX_RETAIL_PDB 0x82b4f9d0
+void FrameE3B::hkpRotationalConstraintData_setInBodySpace(const void* pSource)
 {
     m_rotation.setIdentity();
     m_pChildAtom.hkRotation_set(*static_cast<const hkQuaternion*>(pSource));

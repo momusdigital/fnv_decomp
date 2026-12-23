@@ -36,7 +36,7 @@ public:
     virtual unsigned short GetTargetIndex(const NiFixedString& kID) const;
 
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
 
     unsigned int GetNumTargets() const;
     void CopyMemberData(NiGeomMorpherController* pkClone, CloningProcess& kCloning);

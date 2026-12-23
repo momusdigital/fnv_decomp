@@ -26,7 +26,7 @@ class NiSkinInstance : public NiObject
 
     bool IsCloneable(CloningProcess& kCloning);
     void CopyMemberData(NiSkinInstance* pkDest, CloningProcess& kCloning);
-    NiSkinInstance* CreateClone_00a86830(CloningProcess& kCloning);
+    NiSkinInstance* NiSkinInstance_CreateClone(CloningProcess& kCloning);
 
     NiSkinData* GetSkinData();
     NiSkinData* GetData();
@@ -36,8 +36,8 @@ class NiSkinInstance : public NiObject
     void BSMultiBound_SetShape(NiSkinPartition* pPartition);
     void BSMultiBound_SetShape(NiSkinInstance*);
     FaceObject** FUN_00825c00();
-    void __thiscall FUN_00a85580();
-    void* __thiscall FUN_006885a0(unsigned int flags);
+    void __thiscall NiSkinInstance_Destructor();
+    void* __thiscall NiSkinInstance_ScalarDeletingDestructor(unsigned int flags);
     void SetRootParent(NiNode* rootParent);
     void SetBone(unsigned int index, NiAVObject* bone);
     void SetBone(unsigned int index, FaceObject* bone);

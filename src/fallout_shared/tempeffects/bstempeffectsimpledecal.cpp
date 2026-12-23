@@ -126,12 +126,12 @@ NiFixedString* __cdecl FixedStrings_GetPermanentDecal()
     return DAT_011c622c;
 }
 
-extern NiRTTI g_011d6bf0;
+extern NiRTTI BSTempEffectSimpleDecal_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306ead4 (old: g_011d6bf0)
 
 // @fnv 0x0068acb0
 const NiRTTI* BSTempEffectSimpleDecal::GetRTTI() const
 {
-    return &g_011d6bf0;
+    return &BSTempEffectSimpleDecal_ms_RTTI;
 }
 
 // @fnv 0x0068c870
@@ -142,20 +142,21 @@ bool NiShadeProperty::GetSmooth()
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct S_0068b080
+struct BSTempEffectSimpleDecal_View6 // src: XBOX_RETAIL_PDB 0x824893b0 (old: S_0068b080)
 {
-    void FUN_0068b080();
+    void BSTempEffectSimpleDecal_Destructor();
 };
-struct S_0068ace0
+struct BSTempEffectSimpleDecal_View5 // src: XBOX_RETAIL_PDB 0x8248a438 (old: S_0068ace0)
 {
-    void* FUN_0068ace0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0068b080 on this, then frees this with _delete when flags has bit 0 set, and returns this.
+// Calls BSTempEffectSimpleDecal_Destructor on this, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x0068ace0
+// src: XBOX_RETAIL_PDB 0x8248a438
 // pdb: BSTempEffectSimpleDecal::`scalar deleting destructor' | BSTempEffectSimpleDecal.obj | debug, object-file gap fill, medium
-void* S_0068ace0::FUN_0068ace0(unsigned int flags)
+void* BSTempEffectSimpleDecal_View5::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((S_0068b080*)this)->FUN_0068b080();
+    ((BSTempEffectSimpleDecal_View6*)this)->BSTempEffectSimpleDecal_Destructor();
     if (flags & 1)
         _delete(this, 0x144);
     return this;
@@ -163,8 +164,8 @@ void* S_0068ace0::FUN_0068ace0(unsigned int flags)
 
 // Returns the larger of the two arguments, comparing the float against the double and returning a double.
 // @fnv 0x0068b050
-// src: COMMUNITY 0x0068b050
-double BSMAX_0068b050(double adValue, float afValue)
+// src: XBOX_DEBUG_PDB 0x828bd1b8 (was COMMUNITY)
+double BSMAX_3(double adValue, float afValue)
 {
     double dMax;
     if (afValue < adValue)
@@ -329,12 +330,12 @@ void BSTempEffectSimpleDecal::CleanUpMemory()
     reinterpret_cast<BSSimpleArray<DecalPointRecord*>*>(pNewIndexMap)->Clear(true);
 }
 
-extern Setting g_011c57fc;
-extern int DAT_0119c298;
-extern float DAT_0119c29c;
+extern Setting BGSDecalManager_iMaxDecals; // src: XBOX_RETAIL_PDB 0x82ffd204 (old: g_011c57fc)
+extern int BSTempEffectSimpleDecal_iCurrentMaxDecalCount; // src: XBOX_RETAIL_PDB 0x8301f2a0 (old: DAT_0119c298)
+extern float BSTempEffectSimpleDecal_fDecalEpsilon; // src: XBOX_RETAIL_PDB 0x8301f2a4 (old: DAT_0119c29c)
 
 float cos(float);
-double BSMAX_0068b050(double param_1, float param_2);
+double BSMAX_3(double param_1, float param_2);
 
 // Retain the placement layout used by 0x0068ad20: include/DecalData.h
 // defines a different 36-byte record, without pCell (+0x48), kColor (+0x60),
@@ -377,11 +378,11 @@ struct SimpleDecalParamsView
 
 // The shared decal stores raw bytes at 0xf8 rather than a BSSimpleArray member.
 // Keep this construction view until its automatic member lifetime is supported.
-class FUN_0068ad20 : public BSTempEffect
+class BSTempEffectSimpleDecal_View4 : public BSTempEffect // src: EXE 0x01069ddc (old: FUN_0068ad20)
 {
   public:
-    FUN_0068ad20(int apParent, float afLifetime, SimpleDecalParamsView* arDecalData);
-    virtual ~FUN_0068ad20();
+    BSTempEffectSimpleDecal_View4(int apParent, float afLifetime, SimpleDecalParamsView* arDecalData);
+    virtual ~BSTempEffectSimpleDecal_View4();
 
     char b18;
     char b19;
@@ -433,9 +434,10 @@ class FUN_0068ad20 : public BSTempEffect
 };
 
 // @fnv 0x0068ad20
+// src: XBOX_DEBUG_PDB 0x828bcd80
 // pdb: BSTempEffectSimpleDecal::BSTempEffectSimpleDecal | BSTempEffectSimpleDecal.obj | debug, call graph, high
 // pdb params: apParent, afLifetime, arDecalData
-FUN_0068ad20::FUN_0068ad20(int apParent, float afLifetime, SimpleDecalParamsView* arDecalData)
+BSTempEffectSimpleDecal_View4::BSTempEffectSimpleDecal_View4(int apParent, float afLifetime, SimpleDecalParamsView* arDecalData)
     : BSTempEffect(arDecalData->pCell, afLifetime), spNode20(0), spNode28(0), spNode10C(0),
       kPt134(0.0f, 0.0f, 0.0f)
 {
@@ -444,9 +446,9 @@ FUN_0068ad20::FUN_0068ad20(int apParent, float afLifetime, SimpleDecalParamsView
     b19 = 0;
     b1A = 0;
     unk30 = arDecalData->unk30;
-    if (DAT_0119c298 == -1)
+    if (BSTempEffectSimpleDecal_iCurrentMaxDecalCount == -1)
     {
-        DAT_0119c298 = *g_011c57fc.Int();
+        BSTempEffectSimpleDecal_iCurrentMaxDecalCount = *BGSDecalManager_iMaxDecals.Int();
     }
     unk108 = apParent;
     spNode10C = arDecalData->pNode;
@@ -464,8 +466,8 @@ FUN_0068ad20::FUN_0068ad20(int apParent, float afLifetime, SimpleDecalParamsView
     b124 = arDecalData->b70;
     unk1C = 0;
     spNode20 = 0;
-    DAT_0119c29c = cos((float)(arDecalData->f58 * 0.01745329238474369));
-    DAT_0119c29c = BSMAX_0068b050(0.01, DAT_0119c29c);
+    BSTempEffectSimpleDecal_fDecalEpsilon = cos((float)(arDecalData->f58 * 0.01745329238474369));
+    BSTempEffectSimpleDecal_fDecalEpsilon = BSMAX_3(0.01, BSTempEffectSimpleDecal_fDecalEpsilon);
     b125 = arDecalData->b73;
     f128 = arDecalData->f4C;
     b12C = arDecalData->b76;
@@ -483,16 +485,16 @@ void* __cdecl NiMaterialProperty_GetType();
 
 struct DecalEffect
 {
-    float FUN_00598040();
+    float TESObjectREFR_GetScale_3();
     void NiMaterialProperty_SetAlpha(float c);
 };
 struct DecalTarget
 {
-    void ProcessState_004ee560(void* effect);
+    void BGSDecalNode_DetachChild(void* effect);
 };
 struct DecalState
 {
-    DecalEffect* FUN_00a59d30(void* texture);
+    DecalEffect* NiAVObject_GetProperty(void* texture);
     DecalTarget* NiAVObject_GetParent();
 };
 struct DecalRef
@@ -514,7 +516,7 @@ struct DecalHost
     DecalRef decalRef;
     bool FUN_006828a0(float alpha);
     double ActorPackage_GetPackageStartTime();
-    double FUN_00488d50();
+    double ContainerItemExtra_QHealthPercent();
     bool UpdateDecalFade(float alpha);
 };
 // @fnv 0x0068c8e0
@@ -527,33 +529,33 @@ bool DecalHost::UpdateDecalFade(float alpha)
     DecalTarget* pDecalTarget;
     if (!changed && decalRef.Modelloader_GetReferencedThis())
     {
-        float elapsed = (float)(ActorPackage_GetPackageStartTime() - FUN_00488d50());
+        float elapsed = (float)(ActorPackage_GetPackageStartTime() - ContainerItemExtra_QHealthPercent());
         float intensity;
         if (elapsed >= DAT_01012060 && elapsed <= DAT_01012070)
         {
             intensity = (float)((1.0 - elapsed) / DAT_01012070);
-            DecalEffect* pDecalEffect = decalRef.Modelloader_GetReferencedThis()->FUN_00a59d30(NiMaterialProperty_GetType());
+            DecalEffect* pDecalEffect = decalRef.Modelloader_GetReferencedThis()->NiAVObject_GetProperty(NiMaterialProperty_GetType());
             DecalEffect* pEffect = pDecalEffect;
-            if (pEffect && pEffect->FUN_00598040() != intensity)
+            if (pEffect && pEffect->TESObjectREFR_GetScale_3() != intensity)
                 pEffect->NiMaterialProperty_SetAlpha(intensity);
             return true;
         }
         pDecalTarget = decalRef.Modelloader_GetReferencedThis()->NiAVObject_GetParent();
         if (pDecalTarget)
-            pDecalTarget->ProcessState_004ee560(this);
+            pDecalTarget->BGSDecalNode_DetachChild(this);
     }
     return changed;
 }
 
 // The shared NiTriShape lacks the single geometry-data constructor.
-class B68CA10Object
+class NiTriShape_View8 // src: XBOX_RETAIL_PDB 0x82c06ed0 (old: B68CA10Object)
 {
   public:
     static void* operator new(unsigned int uiSize);
     static void operator delete(void* pvMem, unsigned int);
 
-    B68CA10Object(unsigned int uiArg);
-    virtual ~B68CA10Object();
+    NiTriShape_View8(unsigned int uiArg);
+    virtual ~NiTriShape_View8();
 
     int unk04;
     int unk08;
@@ -605,24 +607,24 @@ class B68CA10Object
     int unkC0;
 };
 
-// Allocates and constructs a B68CA10Object with the given argument, returning the new object.
+// Allocates and constructs a NiTriShape_View8 with the given argument, returning the new object.
 // @fnv 0x0068ca10
 // pdb: BSTempEffectSimpleDecal::CreateTriShape | BSTempEffectSimpleDecal.obj | debug, object-file run extension, low
 // pdb params: data
-B68CA10Object* __cdecl CreateB68CA10Object(unsigned int uiArg)
+NiTriShape_View8* __cdecl CreateB68CA10Object(unsigned int uiArg)
 {
-    return new B68CA10Object(uiArg);
+    return new NiTriShape_View8(uiArg);
 }
 
 // NiTriShapeData declares this constructor throw(), which removes the original
 // exception cleanup from 0x0068ca90. Keep the throwing construction view.
-class B68CA90Geometry
+class NiTriShapeData_View3 // src: XBOX_RETAIL_PDB 0x82c0eba8 (old: B68CA90Geometry)
 {
   public:
     static void* operator new(unsigned int uiSize);
     static void operator delete(void* pvMem, unsigned int);
 
-    B68CA90Geometry(unsigned short usVertices, void* pvPositions, void* pvNormals, void* pvColors, void* pvTexture,
+    NiTriShapeData_View3(unsigned short usVertices, void* pvPositions, void* pvNormals, void* pvColors, void* pvTexture,
                     int iTextureSets, int iDataFlags, unsigned short usTriangles, void* pvTriList);
 
     int unk00;
@@ -656,7 +658,7 @@ class B68CA90Geometry
 // pdb locals: data
 int BSTempEffectSimpleDecal::CreateTriData_0068ca90()
 {
-    B68CA90Geometry* pkGeometry = new B68CA90Geometry((unsigned short)iDecalVertexCount, pFinalVertexArray, pFinalNormalArray, pFinalColorArray, pFinalTexcoordArray,
+    NiTriShapeData_View3* pkGeometry = new NiTriShapeData_View3((unsigned short)iDecalVertexCount, pFinalVertexArray, pFinalNormalArray, pFinalColorArray, pFinalTexcoordArray,
                                                       1, 0, (unsigned short)iDecalTriangleCount, pFinalIndexArray);
     return (int)pkGeometry;
 }
@@ -756,14 +758,14 @@ struct DecalNode
     DecalOwner* GetOwner();
 };
 
-extern int DAT_011c57ec;
+extern int BGSDecalManager_iDecalCount; // src: XBOX_RETAIL_PDB 0x8306600c (old: DAT_011c57ec)
 
 // The array at 0xf8 must be destroyed between the target and scene pointers.
 // Its lifetime is not represented by the shared decal's raw byte buffer.
-class FUN_0068b080 : public BSTempEffect
+class BSTempEffectSimpleDecal_View : public BSTempEffect // src: EXE 0x01069ddc (old: FUN_0068b080)
 {
   public:
-    virtual ~FUN_0068b080();
+    virtual ~BSTempEffectSimpleDecal_View();
     void CleanUpMemory();
 
     char b18;
@@ -831,11 +833,12 @@ class FUN_0068b080 : public BSTempEffect
     NiPointer<DecalNode> spNode10C;
 };
 
-// Releases the decal nodes, detaches the node from its owner, calls FUN_0068b220, and decrements DAT_011c57ec when b2D is set.
+// Releases the decal nodes, detaches the node from its owner, calls FUN_0068b220, and decrements BGSDecalManager_iDecalCount when b2D is set.
 // @fnv 0x0068b080
+// src: XBOX_RETAIL_PDB 0x824893b0
 // pdb: BSTempEffectSimpleDecal::~BSTempEffectSimpleDecal | BSTempEffectSimpleDecal.obj | debug, call graph, medium
 // pdb locals: ptrigeom
-FUN_0068b080::~FUN_0068b080()
+BSTempEffectSimpleDecal_View::~BSTempEffectSimpleDecal_View()
 {
     spNode10C = 0;
     unk108 = 0;
@@ -853,7 +856,7 @@ FUN_0068b080::~FUN_0068b080()
     CleanUpMemory();
     if (b2D)
     {
-        DAT_011c57ec--;
+        BGSDecalManager_iDecalCount--;
     }
 }
 
@@ -976,8 +979,8 @@ struct Graph
     NiColorA* GetNextProc();
     unsigned short NiGeometry_GetVertexCount();
     Graph* NiAVObject_GetParent();
-    unsigned int FUN_0043b480();
-    Graph* FUN_0043b4a0(unsigned int);
+    unsigned int NiNode_GetArrayCount();
+    Graph* NiNode_GetAt(unsigned int);
     void* GetTranslate_0043c490();
     void SetWorldPosition(void*);
     void* rotation();
@@ -1251,12 +1254,12 @@ struct Manager
 {
     void remove(BSTempEffectSimpleDecal*);
 };
-extern int DAT_011c57f4, DAT_011d6a20, DAT_0119c298;
-extern float DAT_011c3c08;
-extern EffectList g_011d6a30;
-extern Manager DAT_011e0e80;
-extern Setting g_011c5904;
-extern int g_011c7d34;
+extern int BGSDecalManager_iDecalDebugFlags, DAT_011d6a20, BSTempEffectSimpleDecal_iCurrentMaxDecalCount; // src: XBOX_RETAIL_PDB 0x83066014 (old: DAT_011c57f4)
+extern float fCellAppTime; // src: XBOX_RETAIL_PDB 0x83063fd0 (old: DAT_011c3c08)
+extern EffectList BSTempEffect_iNumDecals; // src: XBOX_RETAIL_PDB 0x8306e900 (old: g_011d6a30)
+extern Manager ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
+extern Setting BGSDecalManager_bDebugDecals_View; // src: XBOX_RETAIL_PDB 0x82ffd234 (old: g_011c5904)
+extern int BGSDecalNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83067c6c (old: g_011c7d34)
 NiFixedString* __cdecl FixedStrings_GetPermanentDecal();
 void* __cdecl FixedStrings_GetDecal();
 void __cdecl finalize(Graph*, int, int);
@@ -1323,7 +1326,7 @@ bool BSTempEffectSimpleDecal::FinalizeGeometry()
         else
         {
             BSShaderNoLightingProperty* cf = new BSShaderNoLightingProperty;
-            if (!disabled && pTextureSet && !(DAT_011c57f4 & 32))
+            if (!disabled && pTextureSet && !(BGSDecalManager_iDecalDebugFlags & 32))
             {
                 NiPointer<Graph> texture(0);
                 reinterpret_cast<TextureOwner*>(pTextureSet)->texturePart.texture(0, &texture);
@@ -1336,7 +1339,7 @@ bool BSTempEffectSimpleDecal::FinalizeGeometry()
             if (q)
                 cf->SetFlag(53, true);
             ((Graph*)(NiAVObject*)sp3D)->AttachProperty(cf);
-            if (DAT_011c57f4 & 32)
+            if (BGSDecalManager_iDecalDebugFlags & 32)
             {
                 Graph* geom = (Graph*)(NiAVObject*)sp3D;
                 NiColorA* colors = geom->GetNextProc();
@@ -1354,18 +1357,18 @@ bool BSTempEffectSimpleDecal::FinalizeGeometry()
         if (!bPermanent)
         {
             if (bForceFade)
-                DAT_011e0e80.remove(this);
+                ReferenceProcessLists.remove(this);
             else
             {
-                g_011d6a30.addTail((Graph*)this);
+                BSTempEffect_iNumDecals.addTail((Graph*)this);
                 DAT_011d6a20++;
-                if (DAT_011d6a20 > DAT_0119c298)
+                if (DAT_011d6a20 > BSTempEffectSimpleDecal_iCurrentMaxDecalCount)
                 {
-                    DAT_011e0e80.remove((BSTempEffectSimpleDecal*)(Graph*)g_011d6a30.head());
-                    g_011d6a30.removeHead();
+                    ReferenceProcessLists.remove((BSTempEffectSimpleDecal*)(Graph*)BSTempEffect_iNumDecals.head());
+                    BSTempEffect_iNumDecals.removeHead();
                     DAT_011d6a20--;
-                    if (*g_011c5904.Bool())
-                        warning("DECAL: Reached Max Decal Limit of %d! Removing oldest decal...", DAT_0119c298);
+                    if (*BGSDecalManager_bDebugDecals_View.Bool())
+                        warning("DECAL: Reached Max Decal Limit of %d! Removing oldest decal...", BSTempEffectSimpleDecal_iCurrentMaxDecalCount);
                 }
             }
         }
@@ -1374,10 +1377,10 @@ bool BSTempEffectSimpleDecal::FinalizeGeometry()
         bool b = false;
         if (k)
         {
-            for (unsigned int childIndex = 0; childIndex < k->FUN_0043b480(); childIndex++)
+            for (unsigned int childIndex = 0; childIndex < k->NiNode_GetArrayCount(); childIndex++)
             {
-                Graph* child = k->FUN_0043b4a0(childIndex);
-                if (child && matches(&g_011c7d34, child))
+                Graph* child = k->NiNode_GetAt(childIndex);
+                if (child && matches(&BGSDecalNode_ms_RTTI, child))
                 {
                     b = true;
                     ba = child;
@@ -1399,7 +1402,7 @@ bool BSTempEffectSimpleDecal::FinalizeGeometry()
         ((Graph*)(NiAVObject*)sp3D)->SetBodyOrientation(((Graph*)(NiAVObject*)spTargetNode)->rotation());
         ((Graph*)(NiAVObject*)sp3D)->setScale(((Graph*)(NiAVObject*)spTargetNode)->scale());
         ((Graph*)(NiAVObject*)sp3D)->refresh();
-        NiUpdateData j(DAT_011c3c08, false, false);
+        NiUpdateData j(fCellAppTime, false, false);
         ((Graph*)(NiAVObject*)sp3D)->update(j);
         ((SceneOps*)scene(0))->add(reinterpret_cast<Graph*>(this)->geometry(0));
         reinterpret_cast<Graph*>(pParentNode)->list->addHead((Graph*)this);
@@ -1418,7 +1421,7 @@ bool BSTempEffectSimpleDecal::FinalizeGeometry()
 
 struct DecalGeometry
 {
-    unsigned short FUN_004a1ff0();
+    unsigned short NiTriBasedGeom_GetActiveTriangleCount();
 };
 struct DecalGeometryRef
 {
@@ -1429,11 +1432,11 @@ struct DecalHeap
 {
     void* ScrapHeap_Allocate(unsigned, unsigned);
 };
-void* _NiMalloc_00aa1070(unsigned);
+void* _NiMalloc_2(unsigned);
 void* ourMemset(void*, int, unsigned);
-bool AreVectorsEqual(const DecalPoint*, const DecalPointRecord*, float);
+bool CloseTo_2(const DecalPoint*, const DecalPointRecord*, float);
 extern unsigned DAT_010a2720;
-extern float DAT_0119c29c;
+extern float BSTempEffectSimpleDecal_fDecalEpsilon; // src: XBOX_RETAIL_PDB 0x8301f2a4 (old: DAT_0119c29c)
 
 // @fnv 0x0068cb60
 // pdb: BSTempEffectSimpleDecal::ClipMeshWithIterators | BSTempEffectSimpleDecal.obj | retail, object-file run extension, low
@@ -1456,11 +1459,11 @@ bool BSTempEffectSimpleDecal::AddDecalGeometry(int count, int* paiIndices, Decal
         reinterpret_cast<NiColorA*&>(pTempColorArray) = (NiColorA*)vertex_->ScrapHeap_Allocate(8192, DAT_010a2720);
         pTempIndexArray = (unsigned short*)vertex_->ScrapHeap_Allocate(6144, DAT_010a2720);
         DecalGeometry* aMesh = reinterpret_cast<DecalGeometryRef&>(spTargetNode).Modelloader_GetReferencedThis();
-        int _numTriangles = aMesh->FUN_004a1ff0();
-        pOldToNewIndexArray = (short*)_NiMalloc_00aa1070(_numTriangles * 3 * 2);
+        int _numTriangles = aMesh->NiTriBasedGeom_GetActiveTriangleCount();
+        pOldToNewIndexArray = (short*)_NiMalloc_2(_numTriangles * 3 * 2);
         ourMemset(pOldToNewIndexArray, -1, _numTriangles * 3 * 2);
     }
-    float scale = 1.0f / (1.0f - DAT_0119c29c);
+    float scale = 1.0f / (1.0f - BSTempEffectSimpleDecal_fDecalEpsilon);
     for (int i = 0; i < count; ++i)
     {
         unsigned int mapped8 = paiIndices[i];
@@ -1477,7 +1480,7 @@ bool BSTempEffectSimpleDecal::AddDecalGeometry(int count, int* paiIndices, Decal
                 reinterpret_cast<DecalPoint*&>(pTempNormalArray)[used2] = vectors[i];
                 float a;
                 DecalPoint normal = reinterpret_cast<DecalPoint*&>(pTempNormalArray)[used2];
-                a = (reinterpret_cast<DecalPoint&>(pDecalNormal).DotProduct(normal) / normal.FUN_00457990() - DAT_0119c29c) * scale;
+                a = (reinterpret_cast<DecalPoint&>(pDecalNormal).DotProduct(normal) / normal.FUN_00457990() - BSTempEffectSimpleDecal_fDecalEpsilon) * scale;
                 reinterpret_cast<NiColorA*>(pTempColorArray)[used2] = NiColorA(fVertexColor.r, fVertexColor.g, fVertexColor.b, a > 0.0 ? a : 0.0f);
                 paiIndices[i] = used2;
                 used2++;
@@ -1487,7 +1490,7 @@ bool BSTempEffectSimpleDecal::AddDecalGeometry(int count, int* paiIndices, Decal
         {
             for (unsigned jA = 0; jA < reinterpret_cast<BSSimpleArray<DecalPointRecord*>&>(pNewIndexMap).GetSize(); ++jA)
             {
-                if (AreVectorsEqual(&points[i], reinterpret_cast<BSSimpleArray<DecalPointRecord*>&>(pNewIndexMap).GetAt(jA), 0.01f))
+                if (CloseTo_2(&points[i], reinterpret_cast<BSSimpleArray<DecalPointRecord*>&>(pNewIndexMap).GetAt(jA), 0.01f))
                 {
                     mapped8 = reinterpret_cast<BSSimpleArray<DecalPointRecord*>&>(pNewIndexMap).GetAt(jA)->index;
                     break;
@@ -1506,7 +1509,7 @@ bool BSTempEffectSimpleDecal::AddDecalGeometry(int count, int* paiIndices, Decal
                 reinterpret_cast<BSSimpleArray<DecalPointRecord*>&>(pNewIndexMap).Add(s);
                 reinterpret_cast<DecalPoint*&>(pTempNormalArray)[used2] = vectors[i];
                 DecalPoint normal = reinterpret_cast<DecalPoint*&>(pTempNormalArray)[used2];
-                float a = (reinterpret_cast<DecalPoint&>(pDecalNormal).DotProduct(normal) / normal.FUN_00457990() - DAT_0119c29c) * scale;
+                float a = (reinterpret_cast<DecalPoint&>(pDecalNormal).DotProduct(normal) / normal.FUN_00457990() - BSTempEffectSimpleDecal_fDecalEpsilon) * scale;
                 reinterpret_cast<NiColorA*>(pTempColorArray)[used2] = NiColorA(fVertexColor.r, fVertexColor.g, fVertexColor.b, a > 0.0 ? a : 0.0f);
                 paiIndices[i] = used2;
                 used2++;
@@ -1540,14 +1543,14 @@ struct FixedName
 };
 struct Geometry
 {
-    NiPoint3* FUN_0049ec60();
+    NiPoint3* NiGeometry_GetVertices();
     NiPoint3* NiGeometry_GetNormals();
     UnsignedShortBuffer* NiGeometry_GetModelData();
     FixedName& FUN_00413f40();
-    unsigned short FUN_004a1ff0();
+    unsigned short NiTriBasedGeom_GetActiveTriangleCount();
 };
-void __cdecl Warning_005b5e40(const char*, ...);
-extern float DAT_0119c29c;
+void __cdecl crt_Warning(const char*, ...);
+extern float BSTempEffectSimpleDecal_fDecalEpsilon; // src: XBOX_RETAIL_PDB 0x8301f2a4 (old: DAT_0119c29c)
 
 // Iterates triangle strips from the geometry, skips degenerate triangles, and clips those whose face normal faces along direction past a threshold.
 // @fnv 0x0068d230
@@ -1558,12 +1561,12 @@ extern float DAT_0119c29c;
 void BSTempEffectSimpleDecal::ClipMesh(Geometry* apAVObj)
 {
     Geometry* data = apAVObj;
-    NiPoint3* normals = data->FUN_0049ec60();
+    NiPoint3* normals = data->NiGeometry_GetVertices();
     NiPoint3* geometry = data->NiGeometry_GetNormals();
     UnsignedShortBuffer* vertices = data->NiGeometry_GetModelData();
     if (normals && !geometry)
     {
-        Warning_005b5e40("TEXTURES: Decal Parent '%s' has no normals!", (const char*)apAVObj->FUN_00413f40());
+        crt_Warning("TEXTURES: Decal Parent '%s' has no normals!", (const char*)apAVObj->FUN_00413f40());
         return;
     }
     if (!vertices)
@@ -1573,7 +1576,7 @@ void BSTempEffectSimpleDecal::ClipMesh(Geometry* apAVObj)
         NiPoint3 strip[9];
         unsigned short old;
         UnsignedShortBuffer* count = vertices;
-        int first = data->FUN_004a1ff0();
+        int first = data->NiTriBasedGeom_GetActiveTriangleCount();
         unsigned short* positions = count->FUN_00a75f10();
         unsigned second[9];
         unsigned short indices, bridge;
@@ -1600,7 +1603,7 @@ void BSTempEffectSimpleDecal::ClipMesh(Geometry* apAVObj)
             NiPoint3 edge2 = edge1 - edge3;
             NiPoint3 b = a - edge3;
             NiPoint3 c = edge2.Cross(b);
-            if (reinterpret_cast<NiPoint3&>(pDecalNormal).Dot(c) > c.Length() * DAT_0119c29c)
+            if (reinterpret_cast<NiPoint3&>(pDecalNormal).Dot(c) > c.Length() * BSTempEffectSimpleDecal_fDecalEpsilon)
             {
                 second[0] = old;
                 second[1] = indices;
@@ -1631,7 +1634,7 @@ struct Plane
 };
 extern const double DAT_01012070, DAT_01069ff0, DAT_01012060;
 extern const char DAT_01069f88[];
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 // Clips a polygon against a plane, emitting intersection vertices where edges cross it and dropping vertices outside, and returns the output vertex count.
 // @fnv 0x0068d820
 // src: XBOX_DEBUG_PDB 0x0068d820
@@ -1672,20 +1675,20 @@ int BSTempEffectSimpleDecal_ClipPolygonAgainstPlane(Plane* apPlane, int aiVertex
                     fraction = 1.0f;
                 if (fraction < DAT_01012060)
                 {
-                    Warning_005b5e40(DAT_01069f88, fraction);
+                    crt_Warning(DAT_01069f88, fraction);
                     fraction = 0.0f;
                 }
                 else if (fraction > DAT_01012070)
                 {
-                    Warning_005b5e40(DAT_01069f88, fraction);
+                    crt_Warning(DAT_01069f88, fraction);
                     fraction = 1.0f;
                 }
                 apOutIndex[output] = -1;
-                apOutVertex[output] = start4.ApplyScaled(1.0f - fraction).FUN_00439e90(_end.ApplyScaled(fraction));
+                apOutVertex[output] = start4.ApplyScaled(1.0f - fraction).NiPoint3_OperatorAdd(_end.ApplyScaled(fraction));
                 NiPoint3 _startAttr = apInNormal[previous];
                 NiPoint3 endAttr = apInNormal[current];
                 apOutNormal[output] =
-                    endAttr.ApplyScaled(1.0f - fraction).FUN_00439e90(_startAttr.ApplyScaled(fraction));
+                    endAttr.ApplyScaled(1.0f - fraction).NiPoint3_OperatorAdd(_startAttr.ApplyScaled(fraction));
                 ++output;
             }
         }
@@ -1700,20 +1703,20 @@ int BSTempEffectSimpleDecal_ClipPolygonAgainstPlane(Plane* apPlane, int aiVertex
                 float fraction2 = (normal3.DotProduct(start_) + -apPlane->FUN_0084d030()) / normal3.DotProduct(edge_);
                 if (fraction2 < DAT_01012060)
                 {
-                    Warning_005b5e40(DAT_01069f88, fraction2);
+                    crt_Warning(DAT_01069f88, fraction2);
                     fraction2 = 0.0f;
                 }
                 else if (fraction2 > DAT_01012070)
                 {
-                    Warning_005b5e40(DAT_01069f88, fraction2);
+                    crt_Warning(DAT_01069f88, fraction2);
                     fraction2 = 1.0f;
                 }
                 apOutIndex[output] = -1;
-                apOutVertex[output] = start_.ApplyScaled(1.0f - fraction2).FUN_00439e90(end2.ApplyScaled(fraction2));
+                apOutVertex[output] = start_.ApplyScaled(1.0f - fraction2).NiPoint3_OperatorAdd(end2.ApplyScaled(fraction2));
                 NiPoint3 startAttr6 = apInNormal[current];
                 NiPoint3 endAttr4 = apInNormal[previous];
                 apOutNormal[output] =
-                    endAttr4.ApplyScaled(1.0f - fraction2).FUN_00439e90(startAttr6.ApplyScaled(fraction2));
+                    endAttr4.ApplyScaled(1.0f - fraction2).NiPoint3_OperatorAdd(startAttr6.ApplyScaled(fraction2));
                 ++output;
             }
             apOutIndex[output] = apInIndex[current];
@@ -1726,7 +1729,7 @@ int BSTempEffectSimpleDecal_ClipPolygonAgainstPlane(Plane* apPlane, int aiVertex
 }
 }
 
-extern int DAT_011f4a20;
+extern int NiTriStrips_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310608c (old: DAT_011f4a20)
 extern int DAT_011f426c;
 extern char str_01069efc;
 
@@ -1734,22 +1737,22 @@ struct M3
 {
     float m[9];
     void FUN_006815c0();
-    void FUN_004b45b0(M3*);
-    NiPoint3 FUN_004b4500(NiPoint3*);
-    void FUN_00476930(int, NiPoint3*);
+    void NiMatrix3_Inverse(M3*);
+    NiPoint3 NiMatrix3_OperatorMultiply_2(NiPoint3*);
+    void NiMatrix3_GetRow(int, NiPoint3*);
 };
 struct V2
 {
     float x;
     float y;
-    V2* FUN_00452dc0(float, float);
+    V2* NiPoint2_Constructor(float, float);
 };
 struct H36
 {
     float m[9];
     void FUN_006815c0();
-    void FUN_004a0c90(float);
-    M3 FUN_0043f8d0(M3*);
+    void NiMatrix3_MakeZRotation(float);
+    M3 NiMatrix3_OperatorMultiply(M3*);
 };
 struct SubOut
 {
@@ -1786,19 +1789,19 @@ struct Obj10c
 struct Sing
 {
     unsigned char b0;
-    Sing* FUN_00408d60();
+    Sing* Setting_Bool();
 };
 
 bool __cdecl NiObject_IsKindOf(const char*, Param*);
 void __cdecl NiMatrix3_TransformVertices(M3*, const char*, int, NiPoint3*, NiPoint3*);
 void __cdecl BSUtilities_GetRotationZToVector(M3*, NiPoint3);
 int __cdecl CreateB68CA10Object(int);
-void __cdecl Warning_005b5e40(const char*, const char*);
-extern Sing DAT_011c5904;
+void __cdecl crt_Warning(const char*, const char*);
+extern Sing BGSDecalManager_bDebugDecals; // src: XBOX_RETAIL_PDB 0x82ffd234 (old: DAT_011c5904)
 
-struct FUN_00452dc0 : V2
+struct NiPoint2_View2 : V2 // src: XBOX_DEBUG_PDB 0x8252c290 (old: FUN_00452dc0)
 {
-    FUN_00452dc0(float, float);
+    NiPoint2_View2(float, float);
 };
 
 // @fnv 0x0068b4c0
@@ -1834,7 +1837,7 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(Param* apAVObj)
     reinterpret_cast<NiPoint3&>(aValue1).FUN_006815c0();
 
     reinterpret_cast<NiPoint3&>(bValue0).FUN_006815c0();
-    if (apAVObj && NiObject_IsKindOf((const char*)&DAT_011f4a20, apAVObj))
+    if (apAVObj && NiObject_IsKindOf((const char*)&NiTriStrips_ms_RTTI, apAVObj))
     {
 
         reinterpret_cast<NiPoint3&>(c34Value43) = reinterpret_cast<NiPoint3&>(pOrigin);
@@ -1851,8 +1854,8 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(Param* apAVObj)
         else
             m1Value12 = *apAVObj->NiAVObject_GetWorldRotate();
 
-        m1Value12.FUN_004b45b0(&mecValue16);
-        reinterpret_cast<NiPoint3&>(fValue3) = mecValue16.FUN_004b4500(&reinterpret_cast<NiPoint3&>(d40Value6));
+        m1Value12.NiMatrix3_Inverse(&mecValue16);
+        reinterpret_cast<NiPoint3&>(fValue3) = mecValue16.NiMatrix3_OperatorMultiply_2(&reinterpret_cast<NiPoint3&>(d40Value6));
 
         reinterpret_cast<NiPoint3&>(eValue2).FUN_006815c0();
         if (bModelSpace)
@@ -1874,10 +1877,10 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(Param* apAVObj)
         BSUtilities_GetRotationZToVector(&m2Value40, reinterpret_cast<NiPoint3&>(fValue3));
 
         hValue8.FUN_006815c0();
-        hValue8.FUN_004a0c90(fRotation);
-        m2Value40 = hValue8.FUN_0043f8d0(&m2Value40);
-        m2Value40.FUN_00476930(0, &reinterpret_cast<NiPoint3&>(aValue1));
-        m2Value40.FUN_00476930(1, &reinterpret_cast<NiPoint3&>(bValue0));
+        hValue8.NiMatrix3_MakeZRotation(fRotation);
+        m2Value40 = hValue8.NiMatrix3_OperatorMultiply(&m2Value40);
+        m2Value40.NiMatrix3_GetRow(0, &reinterpret_cast<NiPoint3&>(aValue1));
+        m2Value40.NiMatrix3_GetRow(1, &reinterpret_cast<NiPoint3&>(bValue0));
 
         dotValue29 = reinterpret_cast<NiPoint3&>(pDecalCenter).DotProduct(&reinterpret_cast<NiPoint3&>(aValue1));
         {
@@ -1904,9 +1907,9 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(Param* apAVObj)
         if (iDecalTriangleCount == 0)
         {
             bFinished = 1;
-            if (DAT_011c5904.FUN_00408d60()->b0)
+            if (BGSDecalManager_bDebugDecals.Setting_Bool()->b0)
             {
-                Warning_005b5e40(&str_01069efc, reinterpret_cast<Obj10c&>(spTargetNode).Modelloader_GetReferencedThis()->FUN_00413f40()->FUN_0043b1b0());
+                crt_Warning(&str_01069efc, reinterpret_cast<Obj10c&>(spTargetNode).Modelloader_GetReferencedThis()->FUN_00413f40()->FUN_0043b1b0());
             }
             resultValue23 = false;
         }
@@ -1945,11 +1948,11 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(Param* apAVObj)
                 }
                 if (bPermanent)
                 {
-                    reinterpret_cast<V2*>(pTempTexcoordArray)[iValue13] = FUN_00452dc0(1.0f - uValue22, vValue40);
+                    reinterpret_cast<V2*>(pTempTexcoordArray)[iValue13] = NiPoint2_View2(1.0f - uValue22, vValue40);
                 }
                 else
                 {
-                    reinterpret_cast<V2*>(pTempTexcoordArray)[iValue13] = FUN_00452dc0(uValue22, vValue40);
+                    reinterpret_cast<V2*>(pTempTexcoordArray)[iValue13] = NiPoint2_View2(uValue22, vValue40);
                 }
             }
             ResizeMeshBuffers();

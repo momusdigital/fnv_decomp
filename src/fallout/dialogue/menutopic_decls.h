@@ -23,5 +23,5 @@ class GlobalObject2_0040c150
   public:
     int* Int();
 };
-extern GlobalObject2_0040c150 g_011d0dc8;
+extern GlobalObject2_0040c150 iDialogueDummySpeakThisIntOrBelow; // src: XBOX_RETAIL_PDB 0x83019310 (old: g_011d0dc8)
 #endif

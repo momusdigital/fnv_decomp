@@ -13,8 +13,8 @@ public:
 
     void* ScalarDeletingDestructor(unsigned int flags);
     void Destroy();
-    bool Compare_004210c0(BSExtraData* apCompare);
-    void* FUN_00421130(unsigned int flags);
+    bool ExtraCollisionData_Compare(BSExtraData* apCompare);
+    void* ExtraCollisionData_ScalarDeletingDestructor(unsigned int flags);
     void ReleaseStorage();
 
     CollisionData* pCollisionData; // src: XBOX_RETAIL_PDB +0xc (old: m_pCollisionData)

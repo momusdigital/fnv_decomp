@@ -172,7 +172,7 @@ void NiMorphData::MorphTarget::SetTargetInterpolator(NiInterpolator* pInterpolat
 // pdb params: eTestFunc
 void NiObjectNET::NiAlphaProperty_SetTestMode(unsigned short eTestFunc)
 {
-    SetField_00439360(eTestFunc, 0x1c00, 10);
+    NiAlphaProperty_SetField(eTestFunc, 0x1c00, 10);
 }
 #pragma optimize("", on)
 
@@ -263,7 +263,7 @@ void __fastcall AssignFixedString(char* pThis, int, char** ppkName)
     }
 }
 
-struct FUN_00a5bfa0_shell : public NiObjectNET
+struct NiObjectNET_View15 : public NiObjectNET // src: XBOX_RETAIL_PDB 0x822328b0 (old: FUN_00a5bfa0_shell)
 {
     void ClearExtraData();
 };
@@ -280,7 +280,7 @@ struct NiExtraDataDeleteProxy : public NiObjectNET
 // @fnv 0x00a5bfa0
 // pdb: NiObjectNET::RemoveAllExtraData | NiObjectNET.obj | retail, call graph (shared callers), medium
 // pdb locals: i
-void FUN_00a5bfa0_shell::ClearExtraData()
+void NiObjectNET_View15::ClearExtraData()
 {
     EnterCriticalSection(&g_NiObjectNETExtraDataLock);
     for (short i = static_cast<short>(m_usExtraDataSize) - 1; i >= 0; --i)
@@ -294,22 +294,22 @@ void FUN_00a5bfa0_shell::ClearExtraData()
     LeaveCriticalSection(&g_NiObjectNETExtraDataLock);
 }
 
-extern int DAT_0109b23c;
+extern int NiTArray_vftable_35; // src: EXE 0x0109b23c (old: DAT_0109b23c)
 
 // @fnv 0x00a5c760
 // src: GUESS 0x00a5c760 (confidence: low)
 void __fastcall Object_UpdateFields_00a5c760(void** pThis)
 {
-    *pThis = &DAT_0109b23c;
+    *pThis = &NiTArray_vftable_35;
     NiFree(pThis[1]);
 }
 
-extern char const* const g_011f3e6c_arg1;
+extern char const* const NiFloatExtraDataController_ms_RTTI_arg1;
 // @fnv 0x00a57290
 // src: COMMUNITY 0x00a57290
 char const* const* __cdecl NiExtraDataController_GetRTTI()
 {
-    return &g_011f3e6c_arg1;
+    return &NiFloatExtraDataController_ms_RTTI_arg1;
 }
 
 struct VStream
@@ -560,7 +560,7 @@ struct CloningProcess
 typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 #endif
 #line 559
-struct FUN_00a5c290_shell : public NiObjectNET
+struct NiObjectNET_View17 : public NiObjectNET // src: XBOX_RETAIL_PDB 0x821ff5d8 (old: FUN_00a5c290_shell)
 {
     void NiObjectNET_CopyMembers(NiObjectNET*, CloningProcess*);
 };
@@ -572,11 +572,11 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern char* _EmptyFS;
 int strcpy_s(char*, unsigned int, const char*);
 void NiFree(void*);
-struct FUN_00a5d450_holder
+struct NiObject_View19 // src: XBOX_RETAIL_PDB 0x82beb370 (old: FUN_00a5d450_holder)
 {
     void CreateVertexBufferSet(NiBinaryExtraData*, CloningProcess*);
 };
-struct FUN_00a5b950_holder
+struct NiObjectNET_View12 // src: XBOX_DEBUG_PDB 0x839141c0 (old: FUN_00a5b950_holder)
 {
     void AssignFixedString(const NiFixedString&);
 };
@@ -633,11 +633,11 @@ struct VObj
 // pdb: NiObjectNET::CopyMembers | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: pkDest, kCloning
 // pdb locals: pcNamePlus, iQuantity, i, pkExtra, pkNewExtra
-void FUN_00a5c290_shell::NiObjectNET_CopyMembers(NiObjectNET* pkDest, CloningProcess* kCloning)
+void NiObjectNET_View17::NiObjectNET_CopyMembers(NiObjectNET* pkDest, CloningProcess* kCloning)
 {
     char* pcSuffixedName;
     int iNameLen;
-    ((FUN_00a5d450_holder*)this)->CreateVertexBufferSet((NiBinaryExtraData*)pkDest, kCloning);
+    ((NiObject_View19*)this)->CreateVertexBufferSet((NiBinaryExtraData*)pkDest, kCloning);
 
     if (kCloning->m_eCloneCopyMode == 1)
     {
@@ -666,7 +666,7 @@ void FUN_00a5c290_shell::NiObjectNET_CopyMembers(NiObjectNET* pkDest, CloningPro
             else
                 kName = NiGlobalStringTable::AddString(pcSuffixedName);
             char* kArg = kName;
-            ((FUN_00a5b950_holder*)pkDest)->AssignFixedString(reinterpret_cast<const NiFixedString&>(kArg));
+            ((NiObjectNET_View12*)pkDest)->AssignFixedString(reinterpret_cast<const NiFixedString&>(kArg));
             if (kName != _EmptyFS)
                 InterlockedDecrement((long*)(kName - 8));
             NiFree(pcSuffixedName);
@@ -707,7 +707,7 @@ struct ControllerPointerProxy
 };
 struct ControllerLinkProxy
 {
-    void FUN_00a67260(NiTimeController* replacement);
+    void NiGeometryData_SetAdditionalGeometryData(NiTimeController* replacement);
 };
 struct ControllerOwner : NiObjectNET
 {
@@ -750,7 +750,7 @@ void ControllerOwner::NiObjectNET_RemoveController(NiTimeController* pkControl)
     {
         ControllerPointerProxy retainedProxy = {pkControl};
         InterlockedIncrement(reinterpret_cast<volatile long*>(&pkControl->m_uiRefCount));
-        reinterpret_cast<ControllerLinkProxy*>(current)->FUN_00a67260(pkControl->m_spNext.m_pObject);
+        reinterpret_cast<ControllerLinkProxy*>(current)->NiGeometryData_SetAdditionalGeometryData(pkControl->m_spNext.m_pObject);
         NiTimeController* tail = pkControl->m_spNext.m_pObject;
         if (tail)
         {
@@ -831,8 +831,8 @@ C7B0ObjectNET* C7B0ObjectNET::DestroyObject(unsigned int uiFlags)
 }
 
 namespace fnv_00a5c820 {
-extern int DAT_0109b2d4;
-void* _NiMalloc_00aa1070(unsigned int);
+extern int NiTPrimitiveArray_vftable_20; // src: EXE 0x0109b2d4 (old: DAT_0109b2d4)
+void* _NiMalloc_2(unsigned int);
 
 struct ShortArray
 {
@@ -846,7 +846,7 @@ struct ShortArray
         m_usSize = 0;
         m_usESize = 0;
         m_pBase = 0;
-        m_ppVirtualMethodTable = &DAT_0109b2d4;
+        m_ppVirtualMethodTable = &NiTPrimitiveArray_vftable_20;
     }
     void NiTArray_unsigned_short_NiTMallocInterface_unsigned_short_SetSize(unsigned int);
     void SetEntry(unsigned int, const unsigned short&);
@@ -885,7 +885,7 @@ void ShortArray::NiTArray_unsigned_short_NiTMallocInterface_unsigned_short_SetSi
     m_usMaxSize = (unsigned short)uiMaxSize;
     if (uiMaxSize > 0)
     {
-        m_pBase = (unsigned short*)_NiMalloc_00aa1070(m_usMaxSize * sizeof(unsigned short));
+        m_pBase = (unsigned short*)_NiMalloc_2(m_usMaxSize * sizeof(unsigned short));
         for (i = 0; i < m_usSize; i++)
             m_pBase[i] = pSaveBase[i];
         for (i = m_usSize; i < m_usMaxSize; i++)
@@ -1146,12 +1146,12 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiMaxSize);
+    void NiTArray_SetSize_2(unsigned int uiMaxSize);
     void FUN_0096ae90(unsigned int uiIndex, char*& element);
     void SetAtGrow(unsigned int uiIndex, char*& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
+            NiTArray_SetSize_2(uiIndex + m_usGrowBy);
         FUN_0096ae90(uiIndex, element);
     }
     void Add(char*& element)
@@ -1159,9 +1159,9 @@ struct StrArray
         SetAtGrow(m_usSize, element);
     }
 };
-extern int DAT_011f4304;
+extern int NiObjectNET_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105904 (old: DAT_011f4304)
 char* NiViewerStrings_NiGetViewerString_Title(int);
-char* NiGetViewerString_00a7d5e0(const char*, ...);
+char* NiGetViewerString_11(const char*, ...);
 struct S
 {
     void* vtbl;
@@ -1174,7 +1174,7 @@ struct S
     void AppendCameraPathEntries(StrArray* pStrings);
     void NiObjectNET_GetViewerStrings(StrArray* pkStrings);
 };
-// Appends camera path entries, a string from DAT_011f4304, and a formatted m_kName string to the given StrArray.
+// Appends camera path entries, a string from NiObjectNET_ms_RTTI, and a formatted m_kName string to the given StrArray.
 // @fnv 0x00a5ca80
 // src: XBOX_PDB 0x00a5ca80
 // pdb: NiObjectNET::GetViewerStrings | NiObjectNET.obj | retail, string-set bridge, high
@@ -1182,14 +1182,14 @@ struct S
 void S::NiObjectNET_GetViewerStrings(StrArray* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
-    char* str = NiViewerStrings_NiGetViewerString_Title(DAT_011f4304);
+    char* str = NiViewerStrings_NiGetViewerString_Title(NiObjectNET_ms_RTTI);
     pkStrings->Add(str);
-    str = NiGetViewerString_00a7d5e0("m_kName", GetUnk08());
+    str = NiGetViewerString_11("m_kName", GetUnk08());
     pkStrings->Add(str);
 }
 
 #include <string.h>
-struct FUN_00a5bca0_shell : public NiObjectNET
+struct NiObjectNET_View13 : public NiObjectNET // src: XBOX_RETAIL_PDB 0x82246ba0 (old: FUN_00a5bca0_shell)
 {
     bool SetExtraDataName(NiExtraData*);
 };
@@ -1227,7 +1227,7 @@ void NiFree(void*);
 // pdb: NiObjectNET::AddExtraData | NiObjectNET.obj | retail, string-set bridge, medium
 // pdb note: debug build links it to NiExtraDataController::SetExtraDataName
 // pdb params: kKey, pkExtra
-bool FUN_00a5bca0_shell::SetExtraDataName(NiExtraData* pkExtra)
+bool NiObjectNET_View13::SetExtraDataName(NiExtraData* pkExtra)
 {
     if (!pkExtra)
         return false;
@@ -1253,7 +1253,7 @@ bool FUN_00a5bca0_shell::SetExtraDataName(NiExtraData* pkExtra)
     return ((Holder*)this)->NiObjectNET_InsertExtraData((NiTexture*)pkExtra);
 }
 
-struct FUN_00a5be90_shell : public NiObjectNET
+struct NiObjectNET_View14 : public NiObjectNET // src: XBOX_RETAIL_PDB 0x82bea6e0 (old: FUN_00a5be90_shell)
 {
     bool DeleteExtraDataByKey(const NiFixedString& kKey);
 };
@@ -1263,7 +1263,7 @@ struct FUN_00a5be90_shell : public NiObjectNET
 // pdb: NiObjectNET::RemoveExtraData | NiObjectNET.obj | retail, call graph, high
 // pdb params: kKey
 // pdb locals: sBottom, sTop, sMiddle, dtCompare
-bool FUN_00a5be90_shell::DeleteExtraDataByKey(const NiFixedString& kKey)
+bool NiObjectNET_View14::DeleteExtraDataByKey(const NiFixedString& kKey)
 {
     if (m_usExtraDataSize == 0)
         return false;

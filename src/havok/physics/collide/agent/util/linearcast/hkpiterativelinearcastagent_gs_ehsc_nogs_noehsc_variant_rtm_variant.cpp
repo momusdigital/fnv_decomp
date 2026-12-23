@@ -96,7 +96,7 @@ struct IterativeSweep_hkpCdPointCollector
 
 extern float DAT_0104da48;
 
-extern char DAT_010cebe0;
+extern char hkpSimpleClosestContactCollector_vftable; // src: EXE 0x010cebe0 (old: DAT_010cebe0)
 struct __declspec(align(16)) IterativeSweep_hkpSimpleClosestContactCollector
 {
     void* m_ppVirtualMethodTable;
@@ -106,7 +106,7 @@ struct __declspec(align(16)) IterativeSweep_hkpSimpleClosestContactCollector
     __forceinline IterativeSweep_hkpSimpleClosestContactCollector()
     {
         m_fEarlyOutDistance = m_kHitPoint.m_vSeparatingNormal.w = DAT_0104da48;
-        m_ppVirtualMethodTable = &DAT_010cebe0;
+        m_ppVirtualMethodTable = &hkpSimpleClosestContactCollector_vftable;
         m_bHit = false;
     }
 };
@@ -291,11 +291,11 @@ __forceinline IterativeSweep_hkpLinearCastFunc IterativeSweep_getLinearCastFunc(
 }
 
 // @fnv 0x00daf8e0
-// src: GUESS 0x00daf8e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aa8b20
 // pdb: hkpIterativeLinearCastAgent::staticLinearCast | hkpIterativeLinearCastAgent.obj | retail, object-file run extension, low
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: in2, startPointCollector, event, currentFraction, assertBuf, ostr, checkPointCollector, ms, bodyACopy
-void Object_ProcessEntries_00daf8e0(const IterativeSweep_hkpCdBody* bodyA, const IterativeSweep_hkpCdBody* bodyB,
+void hkpIterativeLinearCastAgent_staticLinearCast(const IterativeSweep_hkpCdBody* bodyA, const IterativeSweep_hkpCdBody* bodyB,
                   const IterativeSweep_hkpLinearCastCollisionInput* input,
                   IterativeSweep_hkpCdPointCollector* castCollector, IterativeSweep_hkpCdPointCollector* startCollector)
 {

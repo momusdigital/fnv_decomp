@@ -66,9 +66,9 @@ public:
     PacketCallLocal_00d323f0* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(PacketCallLocal_00d323f0* vector);
     void __thiscall SetQuaternionComponentsFromVector(const PacketCallLocal_00d323f0* vector);
-    PacketCallLocal_00d323f0& ComputeValue_00e531a0(int parameter);
-    PacketCallLocal_00d323f0 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    PacketCallLocal_00d323f0& hkaNURBS_Point_OperatorAddAssign(int parameter);
+    PacketCallLocal_00d323f0 hkaNURBS_Point_OperatorAdd(int parameter);
+    void hkQuaternion_normalize_2();
 
     void operator=(const PacketCallLocal_00d323f0& vector);
     float& operator()(int index);
@@ -140,7 +140,7 @@ __forceinline hkTransform::hkTransform(const hkTransform& other) {
     m_row3 = other.m_row3;
 }
 
-extern char DAT_010ceaa8[];
+extern char hkpHeightFieldAgent_vftable[]; // src: EXE 0x010ceaa8 (old: DAT_010ceaa8)
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
@@ -185,23 +185,23 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
     m_iElementCount = n;
 }
 
-struct FUN_00d32060_Class {
+struct hkpHeightFieldAgent { // src: XBOX_RETAIL_PDB 0x82a1a630 (old: FUN_00d32060_Class)
     void* m_vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     int m_flag;
     hkArray<unsigned short> m_aiIndexedValues;
 
-    FUN_00d32060_Class* Init(const SourceRef& src, int b, int c, int flag);
+    hkpHeightFieldAgent* Init(const SourceRef& src, int b, int c, int flag);
 };
 
 // Sets the vtable, flag and count fields, initialises the array, and if flag is set fills it with 0xffff up to src.m_p->GetCount().
 // @fnv 0x00d32060
-FUN_00d32060_Class* FUN_00d32060_Class::Init(const SourceRef& aSource, int aiUnused1, int aiUnused2, int aiFlags)
+hkpHeightFieldAgent* hkpHeightFieldAgent::Init(const SourceRef& aSource, int aiUnused1, int aiUnused2, int aiFlags)
 {
     m_sReferenceCount = 1;
     m_flag = aiFlags;
-    m_vtbl = DAT_010ceaa8;
+    m_vtbl = hkpHeightFieldAgent_vftable;
     m_aiIndexedValues.setOwnedData(0, 0, hkArrayBase<unsigned short>::DONT_DEALLOCATE_FLAG);
     if (aiFlags) {
         int n = aSource.m_p->GetCount();
@@ -216,16 +216,16 @@ hkMemoryRouter* hkMemoryRouter_getInstance();
 struct TargetObj {
     int unk00;
     unsigned short size;
-    TargetObj* FUN_00d32060(void* a1, void* a2, void* a3, void* a4);
+    TargetObj* hkpHeightFieldAgent_Constructor(void* a1, void* a2, void* a3, void* a4);
 };
 
-// Allocates a 0x18-byte TargetObj from the shared allocator, sets its size to 0x18, and returns the result of FUN_00d32060(a1, a2, a3, a4).
+// Allocates a 0x18-byte TargetObj from the shared allocator, sets its size to 0x18, and returns the result of hkpHeightFieldAgent_Constructor(a1, a2, a3, a4).
 // @fnv 0x00d32110
 TargetObj* AllocateTargetObj(void* apArg1, void* apArg2, void* apArg3, void* apArg4) {
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
     TargetObj* obj = (TargetObj*)((hkMemoryAllocator*)holder->m_heap)->blockAlloc(0x18);
     obj->size = 0x18;
-    return obj->FUN_00d32060(apArg1, apArg2, apArg3, apArg4);
+    return obj->hkpHeightFieldAgent_Constructor(apArg1, apArg2, apArg3, apArg4);
 }
 }  // namespace fnv_00d32110
 
@@ -239,9 +239,9 @@ void __stdcall hkpHeightFieldAgent_getClosestPoints(void* apArg1, void* apArg2, 
 typedef void (*S_00d321e0_Func)();
 
 void hkpHeightFieldAgent_createHeightFieldAAgent();
-void hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370();
-void hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0();
-void Hkpheightfieldagent_UpdateState_00d323f0();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_2();
+void hkpSymmetricAgentLinearCast_staticLinearCast_3();
 void AllocateTargetObj();
 void hkpHeightFieldAgent_staticGetPenetrations();
 void hkpHeightFieldAgent_staticGetClosestPoints();
@@ -256,7 +256,7 @@ struct S_00d321e0_AgentFuncs {
     bool m_bIsPredictive;
 };
 
-struct S_00d321e0_Dispatcher {
+struct hkpCollisionDispatcher_View21 { // src: XBOX_RETAIL_PDB 0x829d7580 (old: S_00d321e0_Dispatcher)
     void AppendRecordAndRegisterAgents(S_00d321e0_AgentFuncs& f, int typeA, int typeB);
 };
 
@@ -265,14 +265,14 @@ struct S_00d321e0_Dispatcher {
 // pdb: hkpHeightFieldAgent::registerAgent | hkpHeightFieldAgent.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: af
-void hkpHeightFieldAgent_registerAgent(S_00d321e0_Dispatcher* dispatcher)
+void hkpHeightFieldAgent_registerAgent(hkpCollisionDispatcher_View21* dispatcher)
 {
     {
         S_00d321e0_AgentFuncs af;
         af.m_pCreateFunc = hkpHeightFieldAgent_createHeightFieldAAgent;
-        af.m_pQueryPenetrationsFunc = hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370;
-        af.m_pGetPenetrationsFunc = hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0;
-        af.m_pLinearCastFunc = Hkpheightfieldagent_UpdateState_00d323f0;
+        af.m_pQueryPenetrationsFunc = hkpSymmetricAgentLinearCast_staticGetPenetrations_2;
+        af.m_pGetPenetrationsFunc = hkpSymmetricAgentLinearCast_staticGetClosestPoints_2;
+        af.m_pLinearCastFunc = hkpSymmetricAgentLinearCast_staticLinearCast_3;
         af.m_bIsFlipped = true;
         af.m_bIsPredictive = true;
         dispatcher->AppendRecordAndRegisterAgents(af, 0x19, 0x1a);
@@ -301,10 +301,10 @@ struct D323B0CollectorBase {
     D323B0CollectorBase() : m_fEarlyOutDistance(g_D323B0MaxDistance) {}
 };
 
-struct D323B0Collector : D323B0CollectorBase {
+struct hkpSymmetricAgentFlipCollector_View2 : D323B0CollectorBase { // src: EXE 0x010ce7fc (old: D323B0Collector)
     int m_iData;
 
-    D323B0Collector(int iData) : m_iData(iData) {}
+    hkpSymmetricAgentFlipCollector_View2(int iData) : m_iData(iData) {}
 
     virtual void unk00();
     virtual void unk04();
@@ -312,15 +312,15 @@ struct D323B0Collector : D323B0CollectorBase {
 
 void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int csBody, int hfBody, int c, D323B0CollectorBase* collector);
 
-// Constructs a D323B0Collector from d and passes it with b, a, c to FUN_00d319e0.
+// Constructs a hkpSymmetricAgentFlipCollector_View2 from d and passes it with b, a, c to FUN_00d319e0.
 // @fnv 0x00d323b0
-// src: GUESS 0x00d323b0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a1aa20
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticGetClosestPoints | hkpHeightFieldAgent.obj | retail, object-file run extension, low
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
-void __cdecl hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0(int aiArg1, int aiArg2, int aiArg3, int aiData)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_2(int aiArg1, int aiArg2, int aiArg3, int aiData)
 {
-    D323B0Collector collector(aiData);
+    hkpSymmetricAgentFlipCollector_View2 collector(aiData);
     hkpHeightFieldAgent_staticGetClosestPoints(aiArg2, aiArg1, aiArg3, &collector);
 }
 
@@ -372,7 +372,7 @@ extern "C" void __stdcall hkpHeightFieldAgent_getPenetrations(void* arg0, void* 
     hkpHeightFieldAgent_staticGetPenetrations(arg0, arg1, arg2, arg3);
 }
 
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 
 void __cdecl hkpHeightFieldAgent_staticGetPenetrations(int csBody, int hfBody, int a3, void* a4);
 
@@ -382,17 +382,17 @@ struct FUN_00d32370_cls {
     int d;
 };
 
-// Builds a FUN_00d32370_cls with vt set to DAT_010ce81c and d set to a4, then calls FUN_00d317d0 with a2, a1, a3 and the struct.
+// Builds a FUN_00d32370_cls with vt set to hkpSymmetricAgentFlipBodyCollector_vftable and d set to a4, then calls FUN_00d317d0 with a2, a1, a3 and the struct.
 // @fnv 0x00d32370
-// src: GUESS 0x00d32370 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a1a9d8
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticGetPenetrations | hkpHeightFieldAgent.obj | retail, object-file run extension, low
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
-void __cdecl hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370(int aiArg1, int aiArg2, int aiArg3, int a4) {
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_2(int aiArg1, int aiArg2, int aiArg3, int a4) {
     FUN_00d32370_cls local;
     local.flag = 0;
     local.d = a4;
-    local.vt = &DAT_010ce81c;
+    local.vt = &hkpSymmetricAgentFlipBodyCollector_vftable;
     hkpHeightFieldAgent_staticGetPenetrations(aiArg2, aiArg1, aiArg3, &local);
 }
 
@@ -417,24 +417,24 @@ struct Argument {
 };
 extern "C" const float DAT_0104da48;
 extern "C" const __m128 DAT_010c44d0;
-extern "C" const char UNK_010ce80c;
+extern "C" const char hkpSymmetricAgentFlipCastCollector_vftable; // src: EXE 0x010ce80c (old: UNK_010ce80c)
 extern "C" void __cdecl hkpHeightFieldAgent_ProcessSphereQueries(int, int, const CopyPacket*, const Argument*, const Argument*);
 
 // Copies a CopyPacket with its orientation sign-flipped and calls FUN_00d31d30 with one or two Argument descriptors built from the source.
 // @fnv 0x00d323f0
-// src: GUESS 0x00d323f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a1aa70 (confidence: medium)
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticLinearCast | hkpHeightFieldAgent.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkpProcessCollisionOutput::commitContactPoints
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: flip, flippedInput, startFlip
-void __cdecl Hkpheightfieldagent_UpdateState_00d323f0(int a, int b, const CopyPacket* source, int id1, int id2) {
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_3(int a, int b, const CopyPacket* source, int id1, int id2) {
     __m128 orient = _mm_load_ps(&source->orientation.x);
     __m128 inverted = _mm_xor_ps(orient, DAT_010c44d0);
     Argument first;
     first.scale = DAT_0104da48;
     CopyPacket copy = *source;
     _mm_store_ps(&copy.orientation.x, inverted);
-    const void* vptr = &UNK_010ce80c;
+    const void* vptr = &hkpSymmetricAgentFlipCastCollector_vftable;
     first.vtable = vptr;
     first.orientation = source->orientation;
     first.identifier = id1;
@@ -668,28 +668,28 @@ void __cdecl hkpHeightFieldAgent_staticGetPenetrations(int csBody, int hfBody, i
 namespace fnv_00d32190 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-extern char DAT_010ceaf4[];
+extern char hkpSymmetricAgent_vftable_2[]; // src: EXE 0x010ceaf4 (old: DAT_010ceaf4)
 
-struct FUN_00d32190_cls {
+struct hkpHeightFieldAgent_View { // src: XBOX_RETAIL_PDB 0x82a1a630 (old: FUN_00d32190_cls)
     void* m_vptr;
     unsigned short m_w04;
     unsigned short m_w06;
 
-    void FUN_00d32060(int a1, int a2, int a3, int a4);
+    void hkpHeightFieldAgent_Constructor(int a1, int a2, int a3, int a4);
 };
 
-// Allocates a 0x18 byte object via m_pAllocator, sets m_w04 to 0x18, calls FUN_00d32060, and sets m_vptr to DAT_010ceaf4.
+// Allocates a 0x18 byte object via m_pAllocator, sets m_w04 to 0x18, calls hkpHeightFieldAgent_Constructor, and sets m_vptr to hkpSymmetricAgent_vftable_2.
 // @fnv 0x00d32190
 // src: HAVOK_LIB 0x00d32190
 // pdb: hkpHeightFieldAgent::createHeightFieldAAgent | hkpHeightFieldAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
-FUN_00d32190_cls* __cdecl hkpHeightFieldAgent_createHeightFieldAAgent(int bodyA, int bodyB, int input, int mgr)
+hkpHeightFieldAgent_View* __cdecl hkpHeightFieldAgent_createHeightFieldAAgent(int bodyA, int bodyB, int input, int mgr)
 {
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
-    FUN_00d32190_cls* obj = (FUN_00d32190_cls*)((hkMemoryAllocator*)holder->m_heap)->blockAlloc(0x18);
+    hkpHeightFieldAgent_View* obj = (hkpHeightFieldAgent_View*)((hkMemoryAllocator*)holder->m_heap)->blockAlloc(0x18);
     obj->m_w04 = 0x18;
-    obj->FUN_00d32060(bodyB, bodyA, input, mgr);
-    obj->m_vptr = DAT_010ceaf4;
+    obj->hkpHeightFieldAgent_Constructor(bodyB, bodyA, input, mgr);
+    obj->m_vptr = hkpSymmetricAgent_vftable_2;
     return obj;
 }
 }  // namespace fnv_00d32190

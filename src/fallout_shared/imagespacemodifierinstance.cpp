@@ -31,7 +31,7 @@ public:
 #include "../../include/BSSimpleList.h"
 extern TES* g_TES;
 extern float DAT_0102d270;
-extern float DAT_011c96fc;
+extern float TESImageSpaceModifier_fCurrentTime; // src: XBOX_RETAIL_PDB 0x830698cc (old: DAT_011c96fc)
 
 // These callers use the original sound-handle return ABI and omit Play's flag.
 // Cast the shared declarations to the call signatures emitted by this unit.
@@ -312,7 +312,7 @@ void ImageSpaceModifierInstanceTemp::DestroyMembers()
 // @fnv 0x00529990
 float ImageSpaceModifierInstance::GetTime()
 {
-    return DAT_011c96fc;
+    return TESImageSpaceModifier_fCurrentTime;
 }
 
 // Explicit readable equivalent of the compiler's scalar deleting destructor.
@@ -389,34 +389,36 @@ struct NiPtrNode
     ~NiPtrNode();
     NiNode* m_pObject;
 };
-struct FUN_00a5d3d0
+struct NiRefObject_View8 // src: XBOX_DEBUG_PDB 0x825b2058 (old: FUN_00a5d3d0)
 {
     virtual void vfn_0();
-    ~FUN_00a5d3d0();
+    ~NiRefObject_View8();
     unsigned int m_uiRefCount;
 };
-struct FUN_005295c0 : public FUN_00a5d3d0
+struct ImageSpaceModifierInstance_View : public NiRefObject_View8 // src: EXE 0x0102d1cc (old: FUN_005295c0)
 {
     bool m_bHasBeenApplied;
     float fWaterLevelItem;
     NiPtrNode m_spTargetObject;
-    ~FUN_005295c0();
+    ~ImageSpaceModifierInstance_View();
 };
 // @fnv 0x005295c0
+// src: XBOX_RETAIL_PDB 0x8234d030
 // pdb: ImageSpaceModifierInstance::~ImageSpaceModifierInstance | ImageSpaceModifierInstance.obj | retail, call graph (shared callers), high
-FUN_005295c0::~FUN_005295c0()
+ImageSpaceModifierInstance_View::~ImageSpaceModifierInstance_View()
 {
     m_spTargetObject = 0;
 }
 
 struct InstanceDeleteFlags { unsigned int value; };
 
-extern "C" const char* const g_011f36dc_arg1;
+extern "C" const char* const NiControllerSequence_ms_RTTI_View_arg1;
 
 // @fnv 0x00529530
-const char* const* __fastcall GetInstanceArg1Ptr(ImageSpaceModifierInstance*)
+// src: XBOX_DEBUG_PDB 0x826936f8
+const char* const* __fastcall NiObject_GetRTTI(ImageSpaceModifierInstance*)
 {
-    return &g_011f36dc_arg1;
+    return &NiControllerSequence_ms_RTTI_View_arg1;
 }
 
 void* _delete(void*, unsigned int);
@@ -468,18 +470,20 @@ struct DebugStringBuffer { char* value; };
 int _sprintf_s(char*, unsigned int, const char*, ...);
 // Writes the DOF distance, range and strength values into apBuffer with _sprintf_s.
 // @fnv 0x0052a240
+// src: XBOX_RETAIL_PDB 0x8234ce60
 // pdb: ImageSpaceModifierInstanceDOF::PrintInfo | ImageSpaceModifierInstance.obj | retail, string-set bridge, high
 // pdb params: apBuffer
-void __fastcall FormatDofParams(ImageSpaceModifierInstanceDOF* self, DebugStringBuffer apBuffer)
+void __fastcall ImageSpaceModifierInstanceDOF_PrintInfo(ImageSpaceModifierInstanceDOF* self, DebugStringBuffer apBuffer)
 {
     _sprintf_s(apBuffer.value, 0x800, "  DOF  Distance: %f  Range: %f  Str: %f", self->fDistance, self->fImpulseRadiusSquared, self->fStrength);
 }
 
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 // @fnv 0x0052a880
+// src: XBOX_DEBUG_PDB 0x826955f0
 // pdb: ImageSpaceModifierInstanceDRB::PrintInfo | ImageSpaceModifierInstance.obj | debug, unique string literal, high
 // pdb params: apBuffer
-void __fastcall WriteDepthRadialBlurLabel(ImageSpaceModifierInstanceDRB* self, DebugStringBuffer apBuffer)
+void __fastcall ImageSpaceModifierInstanceDRB_PrintInfo(ImageSpaceModifierInstanceDRB* self, DebugStringBuffer apBuffer)
 {
     _sprintf_s(apBuffer.value, 0x800, "  Depth Radial Blur");
 }
@@ -493,9 +497,10 @@ bool TESImageSpaceModifier::GetAnimatable()
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 extern const char str_0102d408[];
 // @fnv 0x0052a530
+// src: XBOX_RETAIL_PDB 0x8234ceb8
 // pdb: ImageSpaceModifierInstanceRB::PrintInfo | ImageSpaceModifierInstance.obj | retail, string-set bridge, high
 // pdb params: apBuffer
-void ImageSpaceModifierInstanceRB::vf38(char* apBuffer)
+void ImageSpaceModifierInstanceRB::PrintInfo(char* apBuffer)
 {
     _sprintf_s(apBuffer, 0x800, str_0102d408, m_fRampUp, fStart, m_fRampDown, m_fRampDownStart, fStrength);
 }

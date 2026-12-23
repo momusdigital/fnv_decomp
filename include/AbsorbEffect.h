@@ -24,8 +24,8 @@ public:
     AbsorbEffect(MagicCaster* caster, MagicItem* apSpell, EffectItem* effect);
     void __thiscall Start3D();
     void __thiscall FinishInitLoadGame(Actor* apActor);
-    void CopyData_0082a650(ActiveEffect* apDestination);
-    void FUN_00802e20();
+    void TelekinesisEffect_CopyData(ActiveEffect* apDestination);
+    void AbsorbEffect_Destructor();
     void* __thiscall Destroy(unsigned int flags);
-    void Update3D_00803b70(float value);
+    void Update3D(float value);
 };

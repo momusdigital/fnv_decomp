@@ -10,13 +10,13 @@
 #include "../../../../../include/hkVector4.h"
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
-struct FUN_00dee620
+extern int IFunction_vftable; // src: EXE 0x010d9fc4 (old: DAT_010d9fc4)
+struct hkGeometryProcessing_IFunction // src: XBOX_RETAIL_PDB 0x82af38b0 (old: FUN_00dee620)
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction(int testFlag);
 };
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
+extern "C" void __cdecl hkGeometryProcessing_generateUniformDistribution(void*, void*, void*, void*, int, int);
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth);
 struct FUN_00dee6b0_Class
 {
@@ -26,11 +26,11 @@ struct FUN_00dee6b0_Class
 };
 extern int DAT_010cd664;
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00dee6c0_cls
+struct hkGeometryProcessingInternals_NearestFeaturePolicy_View // src: XBOX_RETAIL_PDB 0x82af38f8 (old: FUN_00dee6c0_cls)
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkGeometryProcessingInternals_NearestFeaturePolicy_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 #include <xmmintrin.h>
@@ -39,8 +39,8 @@ double __cdecl Atan2(float y, float x);
 
 
 // @fnv 0x00de98c0
-// src: GUESS 0x00de98c0 (confidence: low)
-void NiPoint3_UpdateFields_00de98c0(const NiPoint3* v, __m128* out)
+// src: XBOX_RETAIL_PDB 0x82aeee68
+void hkGeometryProcessing_normalToOctahedron(const NiPoint3* v, __m128* out)
 {
     float ly = v->y;
     float lx = v->x;
@@ -345,16 +345,16 @@ int __cdecl hkGeometryProcessing_checkTrianglesIntersection(const hkVector4* tri
 }
 
 struct Point4;
-extern Point4 DAT_01267e30;
+extern Point4 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 struct __declspec(align(16)) Point4
 {
     float x, y, z, w;
     __forceinline Point4()
     {
-        *this = DAT_01267e30;
+        *this = hkVector4Zero;
     }
 };
-extern Point4 DAT_01267e30;
+extern Point4 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 struct VertexArray
 {
     Point4* data;

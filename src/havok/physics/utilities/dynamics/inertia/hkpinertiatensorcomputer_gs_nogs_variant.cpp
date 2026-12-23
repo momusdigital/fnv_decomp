@@ -27,7 +27,7 @@ struct FUN_00cebe80_Struct
 };
 void __cdecl hkpInertiaTensorComputer_shiftInertiaToCom(FUN_00cebe80_Struct* pThis, float fParam2, float* pOut);
 void __cdecl AddInertiaTensor(float* param_1, float param_2, float* param_3);
-struct FUN_00cec6b0_cls
+struct InternalInertiaTensorComputer // src: XBOX_RETAIL_PDB 0x829c8bc8 (confidence: medium) (old: FUN_00cec6b0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;

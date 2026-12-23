@@ -14,8 +14,8 @@ public:
 
     void Reset();
     void SetSelectedMagicItem(PatrolReferenceData*);
-    void FUN_00420060();
-    void* FUN_00420030(unsigned int flags);
+    void ExtraOcclusionPlaneRefData_Destructor();
+    void* ExtraOcclusionPlaneRefData_ScalarDeletingDestructor(unsigned int flags);
 
     PatrolReferenceData* pData;
 };

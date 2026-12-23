@@ -13,5 +13,5 @@ unsigned int NiVertexColorProperty_GetType();
 bool DialogMenu_IsDialogActive();
 unsigned int HudMainMenu_GetMenuID();
 
-extern bool DAT_011d9514;
+extern bool DialogMenu_bDialogActive; // src: XBOX_RETAIL_PDB 0x83072198 (old: DAT_011d9514)
 extern bool DAT_011c70eb;

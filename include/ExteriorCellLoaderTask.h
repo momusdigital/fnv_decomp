@@ -15,5 +15,5 @@ public:
     virtual void GenerateKey();
     virtual void ChangePriority(IO_TASK_PRIORITY priority);
 
-    void Finish_00527ce0();
+    void ExteriorCellLoaderTask_Finish();
 };

@@ -120,7 +120,7 @@ class NiD3DVertexDeclaration : public NiD3DShaderDeclaration
   public:
     static NiD3DVertexDeclaration* Create(NiRenderer*, unsigned int, unsigned int);
 };
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 
 class BeamStage
 {

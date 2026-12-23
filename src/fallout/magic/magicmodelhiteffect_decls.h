@@ -25,9 +25,9 @@ class ModelLoader
 extern ModelLoader* g_modelLoader;
 extern TimeGlobal g_timeGlobal;
 extern PlayerCharacter* g_thePlayer;
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 SkyShaderProperty* __cdecl NiObject_DynamicCast(const NiRTTI*, NiProperty*);
-NiAVObject* __cdecl LoadAndCloneModel(const char*);
+NiAVObject* __cdecl MagicProjectile_Clone3D_2(const char*);
 void __cdecl BSUtilities_ProcessSelectiveUpdate(NiAVObject*);
 extern const char kMagicModelHitEffectName[];
 #endif

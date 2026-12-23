@@ -6,12 +6,13 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/loadedareabound.cpp
 
-// Calls FUN_006270f0, then deletes this with size 0x44 when flags has bit 0 set, and returns this.
+// Calls LoadedAreaBound_Destructor, then deletes this with size 0x44 when flags has bit 0 set, and returns this.
 // @fnv 0x006270c0
+// src: XBOX_RETAIL_PDB 0x82433280
 // pdb: LoadedAreaBound::`scalar deleting destructor' | LoadedAreaBound.obj | retail, vtable slot, high
-void* LoadedAreaBound::FUN_006270c0(unsigned int flags)
+void* LoadedAreaBound::LoadedAreaBound_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_006270f0();
+    this->LoadedAreaBound_Destructor();
     if (flags & 1)
         operator delete(this, 0x44);
     return this;
@@ -20,14 +21,14 @@ void* LoadedAreaBound::FUN_006270c0(unsigned int flags)
 struct Refr;
 struct ObjA
 {
-    bool FUN_00509420();
+    bool TESFurniture_CanSleepOn();
     bool FUN_005093f0();
 };
 struct Refr
 {
     int TESObjectREFR_GetSpace();
     bool TESObjectREFR_IsFurniture();
-    Refr* FUN_0067f390();
+    Refr* PackageLocation_GetLocReference();
     int PackageLocation_GetLocType();
     void* TESObjectREFR_GetOwner();
     bool TESObjectREFR_IsAnOwner(Actor* pOwner, bool b);
@@ -40,7 +41,7 @@ struct Obj44
     virtual void vtbl000();
     virtual void vtbl001();
     virtual int v008();
-    Refr* FUN_009f3390();
+    Refr* PatrolActorPackageData_GetCurrentReference();
 };
 struct Proc
 {
@@ -454,7 +455,7 @@ struct Pkg
     virtual void vtbl077();
     virtual void vtbl078();
     virtual bool v13c(Actor* a, int b, float c, int e);
-    int FUN_0041ca90();
+    int TESPackage_GetPackType();
 };
 struct TopicArr
 {
@@ -472,10 +473,10 @@ struct IOMgr
 {
     void LoadQueuedPriority(int aePriority);
 };
-extern TES* DAT_011dea10;
-extern IOMgr* DAT_01202d98;
+extern TES* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
+extern IOMgr* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 void* __fastcall TESObjectREFR_GetWorldSpace(Actor* a);
-void __cdecl FUN_006d6f80(void* apWorldSpace, void* apCell, NiPoint3* aLocation, NiPoint3* apRetPt);
+void __cdecl Pathing_FindClosestPointOnNavmesh(void* apWorldSpace, void* apCell, NiPoint3* aLocation, NiPoint3* apRetPt);
 struct ThisCls
 {
     int m_00;
@@ -490,7 +491,7 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
 {
     bool resultFlag;
     {
-        MgrNode* iter = DAT_011dea10->TES_GetBedChairList();
+        MgrNode* iter = g_tes->TES_GetBedChairList();
         Refr* currentReference;
         currentReference = 0;
         ObjA* chosen;
@@ -518,14 +519,14 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                         {
                             if (!j->IsMoving_004938e0())
                             {
-                                if (!j->FUN_008a3b30())
+                                if (!j->Actor_IsMoving())
                                 {
                                     if (j->GetSitSleepState() == 0)
                                     {
-                                        if (((Proc*)j->FUN_008d8520())->FUN_0045cd60() != 0)
+                                        if (((Proc*)j->BSShaderNoLightingProperty_GetBaseTexture())->FUN_0045cd60() != 0)
                                             continue;
                                         {
-                                            j->FUN_008c3c40(0, 0);
+                                            j->Actor_UpdateMagic(0, 0);
                                             int pObj4 = (int)j->TESObjectREFR_GetSpace();
                                             Refr* accepted = 0;
                                             bool visible = false;
@@ -533,27 +534,27 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                                             Refr* refr38;
                                             Refr* found = j->Actor_GetCurrentPackageLocation();
                                             refr38 = j->Actor_GetCurrentPackageTarget();
-                                            Pkg* tmp26 = (Pkg*)j->FUN_009344a0();
+                                            Pkg* tmp26 = (Pkg*)j->MobileObject_GetCurrentPackage();
                                             if (!!tmp26)
                                             {
-                                                if (tmp26->FUN_0041ca90() == 13)
+                                                if (tmp26->TESPackage_GetPackType() == 13)
                                                 {
                                                     Obj44* p5c;
-                                                    p5c = ((Proc*)j->FUN_008d8520())->v274();
+                                                    p5c = ((Proc*)j->BSShaderNoLightingProperty_GetBaseTexture())->v274();
                                                     if (0 != p5c)
                                                     {
                                                         if (p5c->v008() == 13)
                                                         {
                                                             Obj44* tmp78;
                                                             tmp78 = p5c;
-                                                            refr38 = (Refr*)tmp78->FUN_009f3390();
+                                                            refr38 = (Refr*)tmp78->PatrolActorPackageData_GetCurrentReference();
                                                         }
                                                     }
                                                 }
                                             }
                                             Refr* q = 0;
                                             if (found != 0)
-                                                q = found->FUN_0067f390();
+                                                q = found->PackageLocation_GetLocReference();
                                             if (found != 0)
                                             {
                                                 if (found->PackageLocation_GetLocType() == 6)
@@ -561,17 +562,17 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                                             }
                                             if (!q)
                                             {
-                                                q = j->FUN_008d8520() ? ((Proc*)j->FUN_008d8520())->v514() : 0;
+                                                q = j->BSShaderNoLightingProperty_GetBaseTexture() ? ((Proc*)j->BSShaderNoLightingProperty_GetBaseTexture())->v514() : 0;
                                             }
                                             long _object;
-                                            _object = ((Proc*)j->FUN_008d8520())->v4d4();
+                                            _object = ((Proc*)j->BSShaderNoLightingProperty_GetBaseTexture())->v4d4();
                                             unsigned int idx13 = -1;
                                             if (refr38 != 0 && refr38->TESObjectREFR_IsFurniture() &&
                                                 refr38->TESObjectREFR_GetSpace() == pObj4)
                                             {
                                                 accepted = refr38;
                                                 chosen = accepted->BGSSaveFormBuffer_GetForm();
-                                                if (chosen->FUN_00509420())
+                                                if (chosen->TESFurniture_CanSleepOn())
                                                     visible = true;
                                                 idx13 = accepted->TESObjectREFR_GetFirstFreeMarkerIndex(true);
                                                 if (idx13 == -1 || !accepted->TESObjectREFR_GetMarkerAtIndex(idx13, _object))
@@ -584,7 +585,7 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                                             {
                                                 accepted = q;
                                                 chosen = accepted->BGSSaveFormBuffer_GetForm();
-                                                if (chosen->FUN_00509420())
+                                                if (chosen->TESFurniture_CanSleepOn())
                                                     visible = true;
                                                 idx13 = accepted->TESObjectREFR_GetFirstFreeMarkerIndex(true);
                                                 if (idx13 == -1 || !accepted->TESObjectREFR_GetMarkerAtIndex(idx13, _object))
@@ -593,12 +594,12 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                                                     _x = true;
                                                 }
                                             }
-                                            else if (tmp26 != 0 && tmp26->FUN_0041ca90() == 4 &&
+                                            else if (tmp26 != 0 && tmp26->TESPackage_GetPackType() == 4 &&
                                                      tmp26->v13c(j, 0, -1.0f, 0))
                                             {
                                                 if (!j->Actor_IsSleeping())
                                                 {
-                                                    ((Proc*)j->FUN_008d8520())->v284(1);
+                                                    ((Proc*)j->BSShaderNoLightingProperty_GetBaseTexture())->v284(1);
                                                 }
                                                 while (0 != iter && !iter->FUN_008256d0() && accepted == 0)
                                                 {
@@ -610,14 +611,14 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                                                             currentReference->TESObjectREFR_IsAnOwner(j, true))
                                                         {
                                                             chosen = currentReference->BGSSaveFormBuffer_GetForm();
-                                                            if (chosen->FUN_00509420())
+                                                            if (chosen->TESFurniture_CanSleepOn())
                                                             {
                                                                 idx13 = currentReference->TESObjectREFR_GetFirstFreeMarkerIndex(true);
                                                                 if (idx13 == -1 ||
                                                                     !currentReference->TESObjectREFR_GetMarkerAtIndex(idx13, _object))
                                                                 {
                                                                     iter->RemoveMatchingItem(&currentReference);
-                                                                    iter = DAT_011dea10->TES_GetBedChairList();
+                                                                    iter = g_tes->TES_GetBedChairList();
                                                                     flag49 = true;
                                                                 }
                                                                 else
@@ -632,14 +633,14 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                                                         iter = iter->FUN_00726070();
                                                 }
                                             }
-                                            else if (tmp26 != 0 && tmp26->FUN_0041ca90() == 3 &&
+                                            else if (tmp26 != 0 && tmp26->TESPackage_GetPackType() == 3 &&
                                                      tmp26->v13c(j, 0, -1.0f, 0))
                                             {
                                                 if (j->Actor_GetBestFoodItem() != 0)
                                                 {
                                                     if (!j->IsEating())
                                                     {
-                                                        ((Proc*)j->FUN_008d8520())->v288(j, 1);
+                                                        ((Proc*)j->BSShaderNoLightingProperty_GetBaseTexture())->v288(j, 1);
                                                         j->Unk_80(1);
                                                     }
                                                     while (iter != 0 && !iter->FUN_008256d0() && accepted == 0)
@@ -660,7 +661,7 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                                                                         !currentReference->TESObjectREFR_GetMarkerAtIndex(idx13, _object))
                                                                     {
                                                                         iter->RemoveMatchingItem(&currentReference);
-                                                                        iter = DAT_011dea10->TES_GetBedChairList();
+                                                                        iter = g_tes->TES_GetBedChairList();
                                                                         flag4a = true;
                                                                     }
                                                                     else
@@ -685,7 +686,7 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                                                 NiPoint3* _origin;
                                                 _origin = (NiPoint3*)static_cast<const MobileObject*>(j)->GetPos();
                                                 NiPoint3 pt = *_origin;
-                                                FUN_006d6f80(TESObjectREFR_GetWorldSpace(j), j->FUN_008d6f30(), _origin, &pt);
+                                                Pathing_FindClosestPointOnNavmesh(TESObjectREFR_GetWorldSpace(j), j->FUN_008d6f30(), _origin, &pt);
                                                 j->TESObjectREFR_SetLocationOnReference(&pt);
                                                 j->TESObjectREFR_Update3DPosition();
                                             }
@@ -698,16 +699,16 @@ void ThisCls::ProcessLists_PlaceActorsinBedsOrChairs()
                 }
             }
             if (resultFlag)
-                DAT_01202d98->LoadQueuedPriority(0);
+                pIOManager->LoadQueuedPriority(0);
         }
-        DAT_011dea10->ClearList();
+        g_tes->ClearList();
     }
 }
 
 #include <xmmintrin.h>
-struct FUN_00437c10
+struct ExtraFollowerSwimBreadcrumb // src: XBOX_DEBUG_PDB 0x824f2ec0 (old: FUN_00437c10)
 {
-    FUN_00437c10();
+    ExtraFollowerSwimBreadcrumb();
     __m128 m_00;
     __m128 m_10;
 };
@@ -728,8 +729,8 @@ struct PickedObj
 
 struct Arg1
 {
-    PickedObj* hkAabb_contains(char* flag, FUN_00437c10* t);
-    int hkAabb_overlaps(FUN_00437c10* t);
+    PickedObj* hkAabb_contains(char* flag, ExtraFollowerSwimBreadcrumb* t);
+    int hkAabb_overlaps(ExtraFollowerSwimBreadcrumb* t);
 };
 
 struct ItemObj
@@ -768,7 +769,7 @@ struct TargetObj
     virtual void v12();
     virtual void v13();
     virtual void v14();
-    virtual void vfunc_0x3c(void* effectList, FUN_00437c10* t);
+    virtual void vfunc_0x3c(void* effectList, ExtraFollowerSwimBreadcrumb* t);
 };
 
 struct Arg3
@@ -776,21 +777,21 @@ struct Arg3
     TargetObj* FUN_006286d0();
 };
 
-struct FUN_00628df0_class
+struct LoadedAreaBound_View // src: XBOX_RETAIL_PDB 0x824332d8 (old: FUN_00628df0_class)
 {
-    void ProcessEntries_00628df0(Arg1* a1, Arg2* a2, Arg3* a3);
+    void CheckPhantomsOutsideAABB(Arg1* a1, Arg2* a2, Arg3* a3);
     void LoadedAreaBound_WarpActor(TESObjectREFR* apActor);
 };
 
 // For each a2 item with a string, calls a3's target vfunc_0x3c; if the a1 checks fail and the item type is 0x1e, passes its REFR to FUN_006295e0.
 // @fnv 0x00628df0
-// src: GUESS 0x00628df0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824332d8
 // pdb: LoadedAreaBound::FindWarpLocation | LoadedAreaBound.obj | retail, object-file run extension, low
 // pdb params: apRef, arCurLoc, arWarpLoc
 // pdb locals: pcell, pact, blocFound, rot, fheightNavMesh, tmpLoc, plocForm, warpLoc, boundAabb
-void FUN_00628df0_class::ProcessEntries_00628df0(Arg1* a1, Arg2* apItems, Arg3* apTarget)
+void LoadedAreaBound_View::CheckPhantomsOutsideAABB(Arg1* a1, Arg2* apItems, Arg3* apTarget)
 {
-    FUN_00437c10 tmp;
+    ExtraFollowerSwimBreadcrumb tmp;
     for (int i = 0; i < apItems->FUN_00726070(); ++i)
     {
         ItemObj* p38 = (ItemObj*)apItems->NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(i)->pItem->TESDataHandler_GetWorldSpaceList();

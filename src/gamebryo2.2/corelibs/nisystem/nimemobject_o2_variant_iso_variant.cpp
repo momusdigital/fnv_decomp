@@ -4,19 +4,20 @@
 #include "nimemobject_decls.h"
 #include "../../../../include/NiAllocator.h"
 
-struct FUN_00a5c200 : ::NiObjectWords
+struct NiObjectNET_View16 : ::NiObjectWords // src: XBOX_RETAIL_PDB 0x8223c958 (old: FUN_00a5c200)
 {
     ::FixedStringHandle name;
     void* controller;
     void* extraData;
     unsigned short extraDataSize, extraDataCapacity;
-    FUN_00a5c200();
+    NiObjectNET_View16();
 };
 // @fnv 0x00a5c200
+// src: XBOX_RETAIL_PDB 0x8223c958
 // pdb: NiObjectNET::NiObjectNET | NiObjectNET.obj | retail, call graph, medium
-FUN_00a5c200::FUN_00a5c200()
+NiObjectNET_View16::NiObjectNET_View16()
 {
-    words[0] = (unsigned int)::DAT_0109b244;
+    words[0] = (unsigned int)::NiObjectNET_vftable;
     name = ::EmptyFS;
     controller = 0;
     extraData = 0;
@@ -26,7 +27,7 @@ FUN_00a5c200::FUN_00a5c200()
 
 #include "../../../../include/NiMemObject.h"
 
-// NiMemManager stand-in: DAT_011f6080 holds the allocator, whose vftable has Allocate at +4 and Deallocate at +8.
+// NiMemManager stand-in: NiMemManager_ms_pkMemManager holds the allocator, whose vftable has Allocate at +4 and Deallocate at +8.
 namespace NiMemDetail {
 enum NiMemEventType
 {
@@ -40,7 +41,7 @@ class NiMemManager
     ::NiAllocator* m_pkAllocator;
     static NiMemManager& Get()
     {
-        return *static_cast<NiMemManager*>(::DAT_011f6080);
+        return *static_cast<NiMemManager*>(::NiMemManager_ms_pkMemManager);
     }
 };
 }

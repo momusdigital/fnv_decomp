@@ -108,7 +108,7 @@ struct GlobalObject_0096a2d0
             owner = 0;
     }
 };
-extern BSTextureManager* DAT_011f91a8;
+extern BSTextureManager* BSShaderManager_pTextureManager; // src: XBOX_RETAIL_PDB 0x83091f68 (old: DAT_011f91a8)
 extern NiBound DAT_011f4288;
 extern float DAT_010231d0;
 __forceinline NiBound* BoundOf(Item* i)
@@ -144,7 +144,7 @@ struct Owner
     void ShadowSceneNode_AddQueuedShadowLight(Item*);
     void ShadowSceneNode_AddQueuedLight(Item*);
     void ShadowSceneNode_UpdateQueuedDynamicLight(Item*);
-    void FUN_00b5d300(Item*);
+    void ShadowSceneNode_UpdateQueuedLight(Item*);
     void ShadowSceneNode_RemoveQueuedLight(NiPointer<Item>&);
     void ShadowSceneNode_ProcessQueuedLights();
 };
@@ -177,7 +177,7 @@ void Owner::ShadowSceneNode_ProcessQueuedLights()
             if (item->flag_fc)
                 ShadowSceneNode_UpdateQueuedDynamicLight(item);
             else
-                FUN_00b5d300(item);
+                ShadowSceneNode_UpdateQueuedLight(item);
         }
     }
     pos = list0f0.GetHeadPos();
@@ -191,7 +191,7 @@ void Owner::ShadowSceneNode_ProcessQueuedLights()
                 NiPointer<Item> spItem = item;
                 if (spItem)
                 {
-                    DAT_011f91a8->BSTextureManager_ReturnFrustumShadowTexture(spItem->field_10c);
+                    BSShaderManager_pTextureManager->BSTextureManager_ReturnFrustumShadowTexture(spItem->field_10c);
                     spItem->field_10c = 0;
                     ShadowSceneNode_RemoveQueuedLight(spItem);
                 }

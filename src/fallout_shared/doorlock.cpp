@@ -52,7 +52,7 @@ class InventoryChanges;
 
 
 
-class FUN_00411b00;
+class REFR_LOCK;
 
 class ActorData
 {
@@ -169,10 +169,10 @@ bool LockExtraData::IsLocked()
     return (cFlags & 1) != 0;
 }
 
-class FUN_00411b00 : public LockExtraData
+class REFR_LOCK : public LockExtraData // src: XBOX_DEBUG_PDB 0x824bc8d8 (old: FUN_00411b00)
 {
   public:
-    FUN_00411b00();
+    REFR_LOCK();
 };
 
 struct DoorLockCtorLocals
@@ -196,7 +196,7 @@ DoorAccessData::DoorAccessData(TESObjectREFR* pRef)
     data.pSourceLock = pRef->GetLock();
     if (data.pSourceLock != 0)
     {
-        m_pTeleportData = new FUN_00411b00;
+        m_pTeleportData = new REFR_LOCK;
         m_pTeleportData->pKey = data.pSourceLock->pKey;
         m_pTeleportData->m_uiLockState = data.pSourceLock->m_uiLockState;
         m_pTeleportData->cFlags = data.pSourceLock->cFlags;
@@ -424,7 +424,7 @@ struct TeleportableReference
 typedef char _sizecheck_DoorTeleportData[sizeof(TeleportableReference) == 32 ? 1 : -1];
 #endif
 #line 411
-struct FUN_00501e80_shell : public DoorAccessData
+struct DoorLock_View : public DoorAccessData // src: XBOX_RETAIL_PDB 0x8232b250 (old: FUN_00501e80_shell)
 {
     void DoorLock_SetFromDoorRef(TESObjectREFR*);
 };
@@ -434,7 +434,7 @@ struct FUN_00501e80_shell : public DoorAccessData
 // pdb: DoorLock::SetFromDoorRef | DoorLock.obj | retail, upstream name already matches, high
 // pdb params: apDoorRef
 // pdb locals: ptel, pDoorLock
-void FUN_00501e80_shell::DoorLock_SetFromDoorRef(TESObjectREFR* apDoorRef)
+void DoorLock_View::DoorLock_SetFromDoorRef(TESObjectREFR* apDoorRef)
 {
     ExtraRadioData* ptel;
     LockExtraData* pDoorLock;
@@ -448,7 +448,7 @@ void FUN_00501e80_shell::DoorLock_SetFromDoorRef(TESObjectREFR* apDoorRef)
     if (pDoorLock)
     {
         if (!m_pTeleportData)
-            m_pTeleportData = new FUN_00411b00;
+            m_pTeleportData = new REFR_LOCK;
         m_pTeleportData->pKey = pDoorLock->pKey;
         m_pTeleportData->m_uiLockState = pDoorLock->m_uiLockState;
         m_pTeleportData->cFlags = pDoorLock->cFlags;
@@ -474,12 +474,12 @@ PathingActorData& PathingActorData::CopyFrom(const ActorData& other)
     return *this;
 }
 
-struct FUN_00502180_shell
+struct TESObjectCELL_View51 // src: XBOX_DEBUG_PDB 0x8265a298 (confidence: medium) (old: FUN_00502180_shell)
 {
     bool IsFlag20Set();
 };
 // @fnv 0x00502180
-bool FUN_00502180_shell::IsFlag20Set()
+bool TESObjectCELL_View51::IsFlag20Set()
 {
     return (((unsigned char*)this)[0x24] & 0x20);
 }
@@ -506,7 +506,7 @@ struct LockActor
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -522,7 +522,7 @@ struct LockActor
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -532,7 +532,7 @@ struct LockActor
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -553,9 +553,9 @@ struct LockActor
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
     virtual void vf60();
-    virtual void vf61();
+    virtual void NiBSplineInterpolator_GetAllocatedSize();
     virtual void vf62();
     virtual void vf63();
     virtual void vf64();
@@ -772,11 +772,11 @@ struct LockActor
     LockCell* GetParentCell();
     bool Actor_IsAlarmed();
 };
-extern LockActor* DAT_011dea3c;
+extern LockActor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 struct DoorState
 {
     unsigned char level;
-    bool FUN_005021a0();
+    bool REFR_LOCK_IsLocked();
 };
 struct LockAccess
 {
@@ -799,19 +799,19 @@ bool LockAccess::CanAccessLock(LockActor* actor, int unused, bool flag)
     {
         if (!state && flag)
             a = true;
-        else if (state && !state->FUN_005021a0() && flag)
+        else if (state && !state->REFR_LOCK_IsLocked() && flag)
             a = true;
-        else if (actor != DAT_011dea3c && actor->GetParentCell() && actor->GetParentCell()->GetOwner() &&
+        else if (actor != crt_pPlayer && actor->GetParentCell() && actor->GetParentCell()->GetOwner() &&
                  actor->GetParentCell()->IsActorCellOwner(actor))
         {
             if (!cell || !cell->GetOwner() || cell->IsActorCellOwner(actor))
                 a = true;
         }
-        else if (actor != DAT_011dea3c && DoorLock_IsAnOwner(actor, true))
+        else if (actor != crt_pPlayer && DoorLock_IsAnOwner(actor, true))
             a = true;
         else if (actor->vf193() && actor->Actor_IsAlarmed())
             a = true;
-        else if (actor == DAT_011dea3c && DAT_011dea3c->vf274() && cell && state && state->level != 100)
+        else if (actor == crt_pPlayer && crt_pPlayer->vf274() && cell && state && state->level != 100)
         {
             if (!cell->IsInterior() || cell->IsFlag20Set())
                 a = true;
@@ -827,7 +827,7 @@ struct Nav
 };
 struct Position
 {
-    NiPoint3& FUN_00717e50();
+    NiPoint3& FOHUDEffectManager_GetPacker();
 };
 struct Door
 {
@@ -835,9 +835,9 @@ struct Door
 };
 struct Location
 {
-    bool FUN_006dd6f0(int);
+    bool PathingLocation_ResolveNavMeshInfo(int);
     Nav* TESMain_GetThread();
-    NiPoint3 FUN_005c3420() const;
+    NiPoint3 PathingLocation_GetLocation() const;
 };
 // pdb: structure ParentSpaceNode, size 0xc, 3 members
 struct ParentSpaceNode
@@ -846,18 +846,18 @@ struct ParentSpaceNode
     void* pWorldSpace; // src: XBOX_RETAIL_PDB +0x4 (old: unk04)
     void* pInteriorCell; // src: XBOX_RETAIL_PDB +0x8 (old: unk08)
 };
-struct FUN_006d5320
+struct TeleportLink_View // src: XBOX_DEBUG_PDB 0x82952170 (old: FUN_006d5320)
 {
     Door* unk00;
     NiPoint3 unk04;
-    FUN_006d5320();
+    TeleportLink_View();
 };
 struct DoorArray
 {
     int unk00, unk04, unk08, unk0C;
     unsigned FUN_0044ddc0();
     Door*& FUN_00877a30(unsigned);
-    void BSSimpleArray_TeleportLink_1024_Add(const FUN_006d5320&);
+    void BSSimpleArray_TeleportLink_1024_Add(const TeleportLink_View&);
 };
 struct Result
 {
@@ -1913,7 +1913,7 @@ struct BuilderBase
     int unk2048, unk204C;
     int unk2050, unk2054;
 };
-struct FUN_006b8340 : BuilderBase
+struct NavMeshInfoSearch_View : BuilderBase // src: XBOX_DEBUG_PDB 0x8291e800 (old: FUN_006b8340)
 {
     int unk2058, unk205C;
     int unk2060, unk2064;
@@ -1924,12 +1924,12 @@ struct FUN_006b8340 : BuilderBase
     int unk2088, unk208C;
     int unk2090, unk2094;
     int unk2098, unk209C;
-    FUN_006b8340();
-    ~FUN_006b8340();
-    bool SetupNavMeshSearch(int, const NiPoint3&, Nav*, const NiPoint3&, Nav*, PathBuilderDetailedPathInfos&, FUN_005e04c0&,
+    NavMeshInfoSearch_View();
+    ~NavMeshInfoSearch_View();
+    bool NavMeshInfoSearch_Pathfind(int, const NiPoint3&, Nav*, const NiPoint3&, Nav*, PathBuilderDetailedPathInfos&, FUN_005e04c0&,
                             int);
 };
-struct FUN_006f33b0 : BuilderBase
+struct TeleportDoorSearch_View : BuilderBase // src: XBOX_RETAIL_PDB 0x821fe2c0 (old: FUN_006f33b0)
 {
     int unk2058, unk205C;
     int unk2060, unk2064;
@@ -1943,23 +1943,24 @@ struct FUN_006f33b0 : BuilderBase
     int unk20A0, unk20A4;
     int unk20A8, unk20AC;
     int unk20B0;
-    FUN_006f33b0();
-    ~FUN_006f33b0();
+    TeleportDoorSearch_View();
+    ~TeleportDoorSearch_View();
     bool TeleportDoorSearch_BuildNodePath(Location*, Location*, Result*, int, float, int, int);
 };
 // Builds a path between two locations via a door-aware builder, records parent-space nodes and door entries in result, else falls back to InitDoorSearch.
 // @fnv 0x006d4f70
+// src: XBOX_RETAIL_PDB 0x824be498
 // pdb: Pathing::BuildLowPath | Pathfind.obj | retail, call graph, medium
 // pdb params: aOrigin, aDestination, apRetPath, apActorLockData, aeDoorLockDisp
 // pdb locals: teleSearch, infos, doors, infoSearch, space, i, link, nextSpace
-bool BuildPathWithDoors(Location* start, Location* end, Result* result, int a4, int a5)
+bool Pathing_BuildLowPath(Location* start, Location* end, Result* result, int a4, int a5)
 {
-    if (start->FUN_006dd6f0(0) && end->FUN_006dd6f0(0))
+    if (start->PathingLocation_ResolveNavMeshInfo(0) && end->PathingLocation_ResolveNavMeshInfo(0))
     {
-        FUN_006b8340 builder;
+        NavMeshInfoSearch_View builder;
         PathBuilderDetailedPathInfos infos;
         FUN_005e04c0 doors;
-        if (builder.SetupNavMeshSearch(a4, start->FUN_005c3420(), start->TESMain_GetThread(), end->FUN_005c3420(),
+        if (builder.NavMeshInfoSearch_Pathfind(a4, start->PathingLocation_GetLocation(), start->TESMain_GetThread(), end->PathingLocation_GetLocation(),
                                        end->TESMain_GetThread(), infos, doors, a5))
         {
             ParentSpaceNode node;
@@ -1971,9 +1972,9 @@ bool BuildPathWithDoors(Location* start, Location* end, Result* result, int a4, 
             {
                 if (doors.FUN_00877a30(i))
                 {
-                    FUN_006d5320 entry;
+                    TeleportLink_View entry;
                     entry.unk00 = doors.FUN_00877a30(i);
-                    entry.unk04 = doors.FUN_00877a30(i)->FUN_00568e50()->FUN_00717e50();
+                    entry.unk04 = doors.FUN_00877a30(i)->FUN_00568e50()->FOHUDEffectManager_GetPacker();
                     result->unk10.BSSimpleArray_TeleportLink_1024_Add(entry);
                     ParentSpaceNode next;
                     next.pWorldSpace = infos.FUN_00877a30(i + 1)->NavMeshInfo_GetWorldSpace();
@@ -1982,11 +1983,11 @@ bool BuildPathWithDoors(Location* start, Location* end, Result* result, int a4, 
                     result->BSSimpleArray_ParentSpaceNode_1024_Add(next);
                 }
             }
-            result->unk20 = start->FUN_005c3420();
-            result->unk2C = end->FUN_005c3420();
+            result->unk20 = start->PathingLocation_GetLocation();
+            result->unk2C = end->PathingLocation_GetLocation();
             return true;
         }
     }
-    FUN_006f33b0 fallback;
+    TeleportDoorSearch_View fallback;
     return fallback.TeleportDoorSearch_BuildNodePath(start, end, result, 0, 0.0f, a4, a5);
 }

@@ -114,7 +114,7 @@ NiFile* FileFinder::GetFile(const char* apName, NiFile::OpenMode aeMode, unsigne
     return pInputFile;
 }
 
-struct FUN_00afe220_shell : public FileFinder
+struct FileFinder_View4 : public FileFinder // src: XBOX_RETAIL_PDB 0x828131b8 (old: FUN_00afe220_shell)
 {
     int FileFinder_LookForFile(char*, unsigned int, unsigned int);
 };
@@ -125,8 +125,8 @@ unsigned int __cdecl _strlen(const char*);
 int __cdecl __strnicmp(const char*, const char*, unsigned int);
 int __cdecl _strcpy_s(char*, unsigned int, const char*);
 int __cdecl _strcat_s(char*, unsigned int, const char*);
-extern bool DAT_011acdf8;
-extern bool DAT_011acdf9;
+extern bool ArchiveManager_bUseArchives; // src: XBOX_RETAIL_PDB 0x83032fc8 (old: DAT_011acdf8)
+extern bool ArchiveManager_bInvalidateOlderFiles; // src: XBOX_RETAIL_PDB 0x8308de8e (old: DAT_011acdf9)
 struct PathArr_S
 {
     void* pVtbl;
@@ -153,12 +153,12 @@ struct FinderCalls_S
 // src: COMMUNITY 0x00afe220
 // pdb: FileFinder::LookForFile | FileFinder.obj | retail, upstream name already matches, high
 // pdb params: apFilePath, aiFlags
-int FUN_00afe220_shell::FileFinder_LookForFile(char* apFilePath, unsigned int aiFlags, unsigned int aiArchiveType)
+int FileFinder_View4::FileFinder_LookForFile(char* apFilePath, unsigned int aiFlags, unsigned int aiArchiveType)
 {
     char acFullPath[260];
     if (!(aiFlags & 1) && ArchiveManager_FindFile((int)apFilePath, aiArchiveType))
         return 2;
-    if (!DAT_011acdf8 || DAT_011acdf9)
+    if (!ArchiveManager_bUseArchives || ArchiveManager_bInvalidateOlderFiles)
         aiFlags = 0;
     if (reinterpret_cast<FinderCalls_S*>(this)->IsFlag2Clear(aiFlags, aiArchiveType) &&
         FUN_00ecbf05(apFilePath, 0) != -1)
@@ -192,7 +192,7 @@ bool __cdecl TESRenderer_GetFullScreen();
 int __fastcall GetBackgroundLoadingCount(IOManager* manager);
 int __fastcall GetPendingLoadingTaskCount(IOManager* manager);
 void* __fastcall GetLoadingStatusWindow(OSGlobals* globals);
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 extern OSGlobals* g_osGlobals;
 extern const char* DAT_011a2fe8;
 extern bool DAT_011c3bfc;
@@ -210,8 +210,8 @@ void Loader_S::UpdateLoadingStatus()
     {
         int iPost = CallVirtual17();
         int iRefs = ModelLoader_GetBackgroundCloningCount();
-        int iBackground = GetBackgroundLoadingCount(DAT_01202d98);
-        int iTasks = GetPendingLoadingTaskCount(DAT_01202d98);
+        int iBackground = GetBackgroundLoadingCount(pIOManager);
+        int iTasks = GetPendingLoadingTaskCount(pIOManager);
         if (iBackground || iRefs || iPost || iTasks)
         {
             char buffer[260];
@@ -346,7 +346,7 @@ BSSimpleList<Actor*>* __cdecl FileFinder_BuildSingleFileList(const char* apSearc
     if (!list7)
         list7 = new BSSimpleList<Actor*>;
     bool ok = false;
-    if (!DAT_011acdf8 || DAT_011acdf9)
+    if (!ArchiveManager_bUseArchives || ArchiveManager_bInvalidateOlderFiles)
         ok = FileFinder_PlatformFindSingleFile(apSearchName);
     if (!ok)
         ok = ArchiveManager_FindFile((int)apSearchName, aiArchiveType);
@@ -430,7 +430,7 @@ FileMatchList* FileFinder_BuildFileList(const char* apSearchName, const char* ap
     FileMatchList* matches = apFileList;
     if (!matches)
         matches = new FileMatchList;
-    if (!DAT_011acdf8 || DAT_011acdf9)
+    if (!ArchiveManager_bUseArchives || ArchiveManager_bInvalidateOlderFiles)
         CollectDirectoryEntries(apSearchName, apBaseFilename, matches);
     ArchiveManager_AddToFileList(matches, apSearchName, apBaseFilename, aiArchiveType);
     if (matches->IsEmpty())

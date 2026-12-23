@@ -96,7 +96,7 @@ bool MediaSet::Update(unsigned int ticks, bool abInCombat, MediaLocationControll
     }
     else if (!pController && Type == INCIDENTAL)
     {
-        if (DAT_011ca9fc > ticks)
+        if (MediaSet_uiLastUpdate > ticks)
             return true;
         UpdateIncidental(ticks);
     }
@@ -125,7 +125,7 @@ MediaSet::MediaSet()
     fFour = 0.0f;
     pSoundOne = 0;
     pSoundTwo = 0;
-    DAT_011ca9fc = 0;
+    MediaSet_uiLastUpdate = 0;
     uiLoopUpdate = 0;
     uiSeekTime = 0;
     bStarted = false;
@@ -554,7 +554,7 @@ void __cdecl _FUN_00485910(unsigned int, float);
 void MediaSet::SaveMediaSet()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
 
     _FUN_00485910(0x314d414e, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x44));
 
@@ -658,16 +658,17 @@ unsigned int GetRandomNumberInRange(int aiMin, int aiMax);
 
 struct MediaSetBattle : public MediaSet
 {
-    bool UpdateBattleMusic(unsigned int ticks);
+    bool MediaSet_UpdateIncidentals(unsigned int ticks);
 };
 
 // @fnv 0x00598890
+// src: XBOX_RETAIL_PDB 0x823afdf8
 // pdb: MediaSet::UpdateIncidentals | MediaSet.obj | retail, object-file run extension, high
 // pdb params: ticks
 // pdb locals: bDay, psky
-bool MediaSetBattle::UpdateBattleMusic(unsigned int ticks)
+bool MediaSetBattle::MediaSet_UpdateIncidentals(unsigned int ticks)
 {
-    if (ticks <= DAT_011ca9fc)
+    if (ticks <= MediaSet_uiLastUpdate)
     {
         return true;
     }
@@ -678,13 +679,13 @@ bool MediaSetBattle::UpdateBattleMusic(unsigned int ticks)
     if (m_bConditionWasTrue)
     {
         BSAudio::GetSingleton()->GetSoundHandleByFormID(pSoundOne->GetFormID(), 0x901).Play(false);
-        DAT_011ca9fc =
+        MediaSet_uiLastUpdate =
             GetRandomNumberInRange((int)(fOne * 1000.0), (int)(fThree * 1000.0)) + ticks;
     }
     else
     {
         BSAudio::GetSingleton()->GetSoundHandleByFormID(pSoundTwo->GetFormID(), 0x901).Play(false);
-        DAT_011ca9fc =
+        MediaSet_uiLastUpdate =
             GetRandomNumberInRange((int)(fTwo * 1000.0), (int)(fFour * 1000.0)) + ticks;
     }
     return true;
@@ -746,7 +747,7 @@ struct TextValue
 };
 struct StringRecord
 {
-    void FUN_004037f0(TextValue*);
+    void BSStringT_Set(TextValue*);
     void SetValues(TextValue value, float firstValue, float secondValue);
 };
 // @fnv 0x00599700
@@ -754,7 +755,7 @@ struct StringRecord
 // pdb params: l
 void StringRecord::SetValues(TextValue aTextValue, float afFirst, float afSecond)
 {
-    FUN_004037f0(aTextValue.Modelloader_GetReferencedThis(0));
+    BSStringT_Set(aTextValue.Modelloader_GetReferencedThis(0));
     reinterpret_cast<MediaSetEntry*>(this)->Attenuation = afFirst;
     reinterpret_cast<MediaSetEntry*>(this)->Percent = afSecond;
 }
@@ -763,7 +764,7 @@ struct LayerInfo : MediaSetEntry
 {
 
     const char* __thiscall Modelloader_GetReferencedThis(unsigned int index);
-    int __thiscall FUN_00408a80(const char* text);
+    int __thiscall BSStringT_StrCmp(const char* text);
     bool __thiscall MediaSet_MediaLayer_Compare(LayerInfo l);
 };
 // @fnv 0x00599a50
@@ -776,7 +777,7 @@ bool LayerInfo::MediaSet_MediaLayer_Compare(LayerInfo l)
         return true;
     if (Percent != l.Percent)
         return true;
-    if (FUN_00408a80(l.Modelloader_GetReferencedThis(0)))
+    if (BSStringT_StrCmp(l.Modelloader_GetReferencedThis(0)))
         return false;
     return true;
 }
@@ -795,9 +796,9 @@ bool __fastcall GetControllerCondition(MediaLocationController* controller);
 bool __cdecl FalloutAudioMedia_MediaIsPlaying(unsigned long, bool);
 unsigned int __cdecl FalloutAudioMedia_MediaGetDuration(unsigned long);
 void __cdecl StartFade(int, int);
-void __cdecl PlayAudioMedia(int, const char*, unsigned int, bool, bool, float, unsigned int);
-void __cdecl FUN_008304c0();
-extern unsigned int DAT_011ca9fc;
+void __cdecl FalloutAudioMedia_MediaOpen(int, const char*, unsigned int, bool, bool, float, unsigned int);
+void __cdecl FalloutAudioMedia_MediaPlay();
+extern unsigned int MediaSet_uiLastUpdate; // src: XBOX_RETAIL_PDB 0x8306ae20 (old: DAT_011ca9fc)
 
 // @fnv 0x00598060
 // pdb: MediaSet::UpdateLocation | MediaSet.obj | retail, call graph, low
@@ -849,7 +850,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
         {
             if (this->pSoundOne != 0 && !this->bStarted)
             {
-                BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0((int)this->pSoundOne->TESForm::GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x901).Play(false);
+                BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID((int)this->pSoundOne->TESForm::TESForm_GetFormID(), 0x901).Play(false);
             }
             ptrLocal = &this->pMLOne;
             this->bStarted = 1;
@@ -858,7 +859,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
         {
             if (this->bStarted && this->pSoundTwo != 0)
             {
-                BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0((int)this->pSoundTwo->TESForm::GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x901).Play(false);
+                BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID((int)this->pSoundTwo->TESForm::TESForm_GetFormID(), 0x901).Play(false);
             }
             ptrLocal = &this->pMLThree;
             this->bStarted = 0;
@@ -867,7 +868,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
         {
             if (this->bStarted && this->pSoundTwo != 0)
             {
-                BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0((int)this->pSoundTwo->TESForm::GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x901).Play(false);
+                BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID((int)this->pSoundTwo->TESForm::TESForm_GetFormID(), 0x901).Play(false);
             }
             ptrLocal = &this->pMLTwo;
             this->bStarted = 0;
@@ -886,14 +887,14 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
             }
             if (ptrLocal == &this->pMLOne)
             {
-                PlayAudioMedia(3, ptrLocal->Name.String(), 1000, true, true, ptrLocal->Attenuation, (unsigned int)local4);
+                FalloutAudioMedia_MediaOpen(3, ptrLocal->Name.String(), 1000, true, true, ptrLocal->Attenuation, (unsigned int)local4);
             }
             else
             {
-                PlayAudioMedia(3, ptrLocal->Name.String(), (unsigned int)(this->fThree * 1000.0), true, true,
+                FalloutAudioMedia_MediaOpen(3, ptrLocal->Name.String(), (unsigned int)(this->fThree * 1000.0), true, true,
                                ptrLocal->Attenuation, (unsigned int)local4);
             }
-            FUN_008304c0();
+            FalloutAudioMedia_MediaPlay();
         }
         else
         {
@@ -908,7 +909,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
     {
         if ((char)b4 == 0)
         {
-            if (auiTime > DAT_011ca9fc)
+            if (auiTime > MediaSet_uiLastUpdate)
             {
                 if (this->bStarted == 0)
                 {
@@ -929,22 +930,23 @@ struct DungeonController
 {
     void FUN_007037c0(unsigned int);
 };
-extern DungeonController* DAT_011dd374;
+extern DungeonController* FalloutAudioMedia_pCurrentMediaController; // src: XBOX_RETAIL_PDB 0x830765bc (old: DAT_011dd374)
 bool FalloutAudioMedia_MediaIsPlaying(unsigned long, bool);
 unsigned int FalloutAudioMedia_MediaGetDuration(unsigned long);
 void FalloutAudioMedia_MediaPause();
-void ResetThreadFlags();
+void FalloutAudioMedia_MediaUnPause();
 void StartFade(int, int);
 struct DungeonMediaSet : MediaSet
 {
-    bool UpdatePlayback(bool bInCombat, unsigned int ticks, int mType);
+    bool MediaSet_UpdateBattle(bool bInCombat, unsigned int ticks, int mType);
 };
-// Starts, refreshes or fades the media set's audio based on active, time and mediaType, updating DAT_011ca9fc and the playing flag.
+// Starts, refreshes or fades the media set's audio based on active, time and mediaType, updating MediaSet_uiLastUpdate and the playing flag.
 // @fnv 0x00598550
+// src: XBOX_RETAIL_PDB 0x823b07e8
 // pdb: MediaSet::UpdateBattle | MediaSet.obj | retail, call graph, high
 // pdb params: bInCombat, ticks, mType
 // pdb locals: bIsLoaded, dur, bShouldPlayIntro, bShouldPlayOutro
-bool DungeonMediaSet::UpdatePlayback(bool bInCombat, unsigned int ticks, int mType)
+bool DungeonMediaSet::MediaSet_UpdateBattle(bool bInCombat, unsigned int ticks, int mType)
 {
     bool changed;
     if (bInCombat)
@@ -955,7 +957,7 @@ bool DungeonMediaSet::UpdatePlayback(bool bInCombat, unsigned int ticks, int mTy
         {
             if (pSoundOne && !bStarted)
                 BSAudio::GetSingleton()->GetSoundHandleByFormID(pSoundOne->GetFormID(), 0x901).Play(false);
-            DAT_011ca9fc = ticks - 1;
+            MediaSet_uiLastUpdate = ticks - 1;
             bStarted = true;
             FalloutAudioMedia::PlayMedia((MEDIATYPE)mType, pMLOne.Name.String(),
                                          (unsigned int)(fTwo * 1000.0), true, true,
@@ -963,19 +965,19 @@ bool DungeonMediaSet::UpdatePlayback(bool bInCombat, unsigned int ticks, int mTy
             FalloutAudioMedia::EndMediaUpdate();
             FalloutAudioMedia_MediaPause();
         }
-        if (ticks > DAT_011ca9fc + fOne)
+        if (ticks > MediaSet_uiLastUpdate + fOne)
         {
-            ResetThreadFlags();
+            FalloutAudioMedia_MediaUnPause();
             bStarted = true;
         }
         unsigned int length = FalloutAudioMedia_MediaGetDuration(mType);
-        if (length && ticks > DAT_011ca9fc + length - 1000)
+        if (length && ticks > MediaSet_uiLastUpdate + length - 1000)
         {
             FalloutAudioMedia::PlayMedia((MEDIATYPE)mType, pMLOne.Name.String(),
                                          (unsigned int)(fTwo * 1000.0), true, true,
                                          pMLOne.Attenuation, 0);
             FalloutAudioMedia::EndMediaUpdate();
-            DAT_011ca9fc = ticks;
+            MediaSet_uiLastUpdate = ticks;
         }
     }
     else
@@ -990,9 +992,9 @@ bool DungeonMediaSet::UpdatePlayback(bool bInCombat, unsigned int ticks, int mTy
         {
             if (pSoundTwo)
                 BSAudio::GetSingleton()->GetSoundHandleByFormID(pSoundTwo->GetFormID(), 0x901).Play(false);
-            DAT_011ca9fc = ticks + fThree * 1000.0;
-            if (DAT_011dd374)
-                DAT_011dd374->FUN_007037c0(DAT_011ca9fc);
+            MediaSet_uiLastUpdate = ticks + fThree * 1000.0;
+            if (FalloutAudioMedia_pCurrentMediaController)
+                FalloutAudioMedia_pCurrentMediaController->FUN_007037c0(MediaSet_uiLastUpdate);
             bStarted = false;
         }
     }

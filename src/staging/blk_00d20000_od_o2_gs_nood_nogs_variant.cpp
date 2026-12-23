@@ -56,11 +56,11 @@ void __cdecl hkCollideCapsuleUtilCapsVsTri(const __m128*, float, const __m128*, 
                           ContactResult*, void*);
 
 // @fnv 0x00d39150
-// src: GUESS 0x00d39150 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83517970
 // pdb: hkCapsuleTriangleAgent3::sepNormal | hkpCapsuleTriangleAgent3.obj | debug, object-file run extension, low
 // pdb params: input, entry, agentData, separatingNormalOut
 // pdb locals: endPoints, points, triVertices
-void __cdecl hkCollideCapsuleUtilCapsVsTri_ProcessEntries_00d39150(BodyPair* bodies, void* unused, QueryInput* input, __m128* output)
+void __cdecl hkCapsuleTriangleAgent3_sepNormal(BodyPair* bodies, void* unused, QueryInput* input, __m128* output)
 {
     ShapeGeometry* shapeA = bodies->a->shape;
     CollisionBody* bodyB = bodies->b;

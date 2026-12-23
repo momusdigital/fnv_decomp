@@ -8,7 +8,7 @@
 #include "../../../../include/NiTMapItem.h"
 #include "../../../../include/NiVBBlock.h"
 
-// Keep local VBSetLocal_00e94b00: the shared header lacks the full block-array layout and
+// Keep local NiVBSet_View: the shared header lacks the full block-array layout and
 // constructor fields, including the trailing fields at offsets 0x2c and 0x30.
 struct VbNode;
 
@@ -31,7 +31,7 @@ template <> inline void NiTArray<NiVBBlock*, NiTMallocInterface<NiVBBlock*> >::R
     }
 
 // local form of NiVBSet: 0x00e94b00 needs the unit array at +0x1c and fields through +0x30; the shared form omits those fields.
-class VBSetLocal_00e94b00
+class NiVBSet_View // src: XBOX_RETAIL_PDB 0x827dc860 (old: VBSetLocal_00e94b00)
 {
 public:
     int unk00;
@@ -44,8 +44,8 @@ public:
     S_00e94b00_Arr arr;
     int unk2c;
     int unk30;
-    VBSetLocal_00e94b00();
-    ~VBSetLocal_00e94b00();
+    NiVBSet_View();
+    ~NiVBSet_View();
     VbNode* NiVBSet_AllocateChip(unsigned int size, bool bForceNewBlock);
     void FreeChip(unsigned int uiBlockIndex, unsigned int uiChipIndex);
 };
@@ -91,7 +91,7 @@ void __stdcall NiStaticGeometryGroup_ReleaseChip(NiGeometryBufferData* pkBuffDat
             if (pkChip->m_pkOwningStream)
             {
                 pkBlock = pkChip->m_pkTreeBlock;
-                reinterpret_cast<VBSetLocal_00e94b00*>(pkBlock->m_pBuffer)->FreeChip(pkBlock->m_uiIndex, pkChip->m_uiPosition);
+                reinterpret_cast<NiVBSet_View*>(pkBlock->m_pBuffer)->FreeChip(pkBlock->m_uiIndex, pkChip->m_uiPosition);
             }
             if (uiStream < pkBuffData->m_uiRegisterStreamCount)
                 pkBuffData->m_ppkVertexBuffers[uiStream] = 0;
@@ -104,7 +104,7 @@ void __cdecl _NiFreeAlias(void*);
 void __cdecl _delete(void*, unsigned int);
 extern int DAT_010f0f94;
 extern int DAT_010f0fb4;
-extern int DAT_010f0fd4;
+extern int NiStaticGeometryGroup_vftable; // src: EXE 0x010f0fd4 (old: DAT_010f0fd4)
 // Resets vtables, clears the map at offset 12, frees its buffer, calls cleanup, and optionally deletes the object.
 // @fnv 0x00e94890
 // pdb: NiVBDynamicSet::Create | NiDynamicGeometryGroup.obj | debug, object-file run extension, low
@@ -112,15 +112,15 @@ extern int DAT_010f0fd4;
 // pdb locals: pkSet
 void* NiStaticGeometryGroup::Destroy(unsigned int flag)
 {
-    *reinterpret_cast<void**>(this) = &DAT_010f0fd4;
-    Purge_00e946b0();
+    *reinterpret_cast<void**>(this) = &NiStaticGeometryGroup_vftable;
+    NiStaticGeometryGroup_Purge();
     GeometryMapBase* pSets = reinterpret_cast<GeometryMapBase*>(&m_kSets);
     *reinterpret_cast<void**>(pSets) = &DAT_010f0fb4;
     pSets->RemoveAll();
     *reinterpret_cast<void**>(pSets) = &DAT_010f0f94;
     pSets->RemoveAll();
     _NiFreeAlias(pSets->m_ppkHashTable);
-    FUN_00e98710();
+    NiGeometryGroup_Destructor();
     if (flag & 1)
         _delete(this, 0x1c);
     return this;
@@ -137,13 +137,14 @@ struct S
 {
     void* f0;
     void* f4;
-    void* FUN_00e94a80(unsigned int);
+    void* NiTArray_ScalarDeletingDestructor_42(unsigned int);
 };
 // Sets f0 to DAT_010f0f84, frees f4, and if flag bit 0 is set deallocates this via g_memoryManager, returning this.
 // @fnv 0x00e94a80
+// src: GUESS 0x00e94a80 (confidence: medium)
 // pdb: NiStaticGeometryGroup::`scalar deleting destructor' | NiStaticGeometryGroup.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiVBSet::`scalar deleting destructor'
-void* S::FUN_00e94a80(unsigned int flag)
+void* S::NiTArray_ScalarDeletingDestructor_42(unsigned int flag)
 {
     void* tmp = f4;
     f0 = &DAT_010f0f84;
@@ -214,8 +215,8 @@ NiStaticGeometryGroup* __cdecl NiStaticGeometryGroup_Create()
 }  // namespace fnv_00e94c00
 
 // @fnv 0x00e946b0
-// src: COMMUNITY 0x00e946b0
-void NiStaticGeometryGroup::Purge_00e946b0()
+// src: XBOX_RETAIL_PDB 0x827dce20 (was COMMUNITY)
+void NiStaticGeometryGroup::NiStaticGeometryGroup_Purge()
 {
     GeometryMapItem* pFirstNode = 0;
     GeometryMapBase* pMap = reinterpret_cast<GeometryMapBase*>(&m_kSets);
@@ -249,7 +250,7 @@ have_head:
     do
     {
         unsigned int key = node->m_key;
-        VBSetLocal_00e94b00* value = reinterpret_cast<VBSetLocal_00e94b00*>(node->m_val);
+        NiVBSet_View* value = reinterpret_cast<NiVBSet_View*>(node->m_val);
 
         if (node->m_pkNext != 0)
         {
@@ -279,7 +280,7 @@ have_head:
         pMap->RemoveAt(key);
         if (value != 0)
         {
-            value->VBSetLocal_00e94b00::~VBSetLocal_00e94b00();
+            value->NiVBSet_View::~NiVBSet_View();
             _delete(value, 0x34);
         }
     } while (node != 0);
@@ -339,9 +340,9 @@ struct S_00e948f0_Y
     NiGeometryBufferData* m_28;
 };
 
-extern S_00e948f0_Rtti DAT_011f4a88;
-extern S_00e948f0_Rtti DAT_011f4a70;
-extern unsigned int DAT_011bf558;
+extern S_00e948f0_Rtti NiTriShapeData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831060f4 (old: DAT_011f4a88)
+extern S_00e948f0_Rtti NiTriStripsData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831060dc (old: DAT_011f4a70)
+extern unsigned int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 bool __cdecl NiObject_IsKindOf(const S_00e948f0_Rtti* r, S_00e948f0_Obj* o);
 
 // The shared group has no declaration for the buffer-registration helper.
@@ -375,7 +376,7 @@ void __fastcall InitStaticGeometryData(NiStaticGeometryGroup* group, void*, S_00
         bool found = false;
         for (S_00e948f0_Rtti* r = apObj->GetRTTI(); r; r = r->m_base)
         {
-            if (r == &DAT_011f4a88)
+            if (r == &NiTriShapeData_ms_RTTI)
             {
                 found = true;
                 break;
@@ -385,7 +386,7 @@ void __fastcall InitStaticGeometryData(NiStaticGeometryGroup* group, void*, S_00
         {
             d->m_eRequestType = 4;
         }
-        else if (NiObject_IsKindOf(&DAT_011f4a70, apObj))
+        else if (NiObject_IsKindOf(&NiTriStripsData_ms_RTTI, apObj))
         {
             d->m_eRequestType = 5;
         }
@@ -395,9 +396,9 @@ void __fastcall InitStaticGeometryData(NiStaticGeometryGroup* group, void*, S_00
     bool hasB = apObj->m_24 != 0;
     bool hasC = hasB && (apObj->m_0c & 0xf000) != 0;
     unsigned int t = apObj->m_0c & 1;
-    if (t > DAT_011bf558)
+    if (t > NiD3DPass_ms_uiMaxTextureBlendStages)
     {
-        t = DAT_011bf558;
+        t = NiD3DPass_ms_uiMaxTextureBlendStages;
     }
     unsigned int flags = 0;
     if (hasA)
@@ -420,8 +421,9 @@ extern int DAT_011c0ce0;
 extern int DAT_011c0ce4;
 
 // @fnv 0x00e94b00
+// src: XBOX_RETAIL_PDB 0x827dd358
 // pdb: NiVBSet::NiVBSet | NiStaticGeometryGroup.obj | retail, object-file gap fill, high
-VBSetLocal_00e94b00::VBSetLocal_00e94b00()
+NiVBSet_View::NiVBSet_View()
 {
     unk0c = DAT_011c0ce0;
     unk04 = 0;
@@ -500,8 +502,8 @@ struct VbDesc
 // pdb locals: uiFlags, uiNumStreams, pkSet, pkChip, uiStride, uiIndex
 VbNode* __fastcall GetOrCreateNode(NiStaticGeometryGroup* group, void*, VbDesc* apDesc, unsigned int uiStrideIndex)
 {
-    VBSetLocal_00e94b00* pNode = 0;
-    VBSetLocal_00e94b00* object;
+    NiVBSet_View* pNode = 0;
+    NiVBSet_View* object;
     NiStaticGeometryGroup* owner = group;
     unsigned int key = apDesc->GetKey();
     unsigned int stride;
@@ -518,7 +520,7 @@ VbNode* __fastcall GetOrCreateNode(NiStaticGeometryGroup* group, void*, VbDesc* 
     }
     if (!owner->m_kSets.GetAt(key, reinterpret_cast<NiVBSet*&>(pNode)) || !(object = pNode))
     {
-        object = (VBSetLocal_00e94b00*)NiVBSet_Create(0x10000, owner->m_pkD3DDevice, key, usage, 0);
+        object = (NiVBSet_View*)NiVBSet_Create(0x10000, owner->m_pkD3DDevice, key, usage, 0);
         owner->m_kSets.SetAt(key, reinterpret_cast<NiVBSet*>(object));
     }
     unsigned int count = apDesc->GetCount();
@@ -551,7 +553,7 @@ inline void* operator new(unsigned int n, S00e94b80_Heap) throw()
 // pdb locals: pkSet
 void* __cdecl NiVBSet_Create(unsigned int uiBlockSize, void* pkD3DDevice, unsigned int uiFVF, unsigned int uiFlags, unsigned int uiIndex)
 {
-    VBSetLocal_00e94b00* object = new (s00e94b80_heap) VBSetLocal_00e94b00;
+    NiVBSet_View* object = new (s00e94b80_heap) NiVBSet_View;
     if (object)
     {
         object->unk0c = uiBlockSize;

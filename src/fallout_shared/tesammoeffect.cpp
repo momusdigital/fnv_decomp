@@ -97,7 +97,7 @@ bool __cdecl TESForm_QEndianSwapOnSave();
 void TESAmmoEffect::SaveAmmoEffect()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
     if (TESForm_QEndianSwapOnSave())
         ((ContainerItemExtraFileData*)((char*)this + 0x24))->Endian();
     TESForm::TESForm___SaveData((char*)this + 0x24, 0xc);
@@ -138,10 +138,11 @@ struct AmmoEffectList
     void FUN_00905820(AmmoEffectValue*&);
 };
 // @fnv 0x0059a030
+// src: XBOX_RETAIL_PDB 0x823b2420
 // pdb: TESAmmoEffect::ApplyAmmoEffect | TESAmmoEffect.obj | debug, object-file gap fill, medium
 // pdb params: aiEffectType, pEffectList, afOriginalValue
 // pdb locals: fReturnValue, pEffectsLocal, iOperation, pEffect, iEffect, fEffectModifier
-float ComputeAmmoEffectValue(int iEffectType, AmmoEffectList* pEffectList, float fBaseValue)
+float TESAmmoEffect_ApplyAmmoEffect(int iEffectType, AmmoEffectList* pEffectList, float fBaseValue)
 {
     float fResult = fBaseValue;
     if (!pEffectList)
@@ -212,12 +213,12 @@ class AmmoEffectSetting
     const char* String();
 };
 
-extern AmmoEffectSetting g_011caa94;
-extern AmmoEffectSetting g_011caa84;
-extern AmmoEffectSetting g_011caaa0;
-extern AmmoEffectSetting g_011caa78;
-extern AmmoEffectSetting g_011caaac;
-extern AmmoEffectSetting g_011caab8;
+extern AmmoEffectSetting sAmmoEffectDAM; // src: XBOX_RETAIL_PDB 0x83004e68 (old: g_011caa94)
+extern AmmoEffectSetting sAmmoEffectDR; // src: XBOX_RETAIL_PDB 0x83004e74 (old: g_011caa84)
+extern AmmoEffectSetting sAmmoEffectDT; // src: XBOX_RETAIL_PDB 0x83004e80 (old: g_011caaa0)
+extern AmmoEffectSetting sAmmoEffectSpread; // src: XBOX_RETAIL_PDB 0x83004e8c (old: g_011caa78)
+extern AmmoEffectSetting sAmmoEffectCondition; // src: XBOX_RETAIL_PDB 0x83004e98 (old: g_011caaac)
+extern AmmoEffectSetting sAmmoEffectFatigue; // src: XBOX_RETAIL_PDB 0x83004ea4 (old: g_011caab8)
 
 class AmmoEffectDesc
 {
@@ -255,22 +256,22 @@ void AmmoEffectDesc::TESAmmoEffect_BuildMenuString(char* astrResult, int auiResu
     switch (GetEffectType())
     {
     case 0:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caa94.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectDAM.String());
         break;
     case 1:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caa84.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectDR.String());
         break;
     case 2:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caaa0.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectDT.String());
         break;
     case 3:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caa78.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectSpread.String());
         break;
     case 4:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caaac.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectCondition.String());
         break;
     case 5:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caab8.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectFatigue.String());
         break;
     }
     _sprintf_s(astrResult, auiResultLen, "%s %s %.2f", nameText_2, opText, (double)GetValue());

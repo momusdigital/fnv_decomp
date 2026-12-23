@@ -18,7 +18,7 @@ class NavMeshTriangle
     void SetArrayValue(int edge, unsigned short value);    // 0x006907d0 ClearFlag(edge), Triangles[edge] = value
     void SetEdge(int edge, unsigned short value);          // 0x006907d0 (same function)
     bool GetFlag(int flag);                                // 0x00691140 m_uiTriangleFlags & flag
-    bool FUN_00691140(unsigned int flag);                  // 0x00691140 (same function)
+    bool NavMeshTriangle_GetFlag(unsigned int flag);                  // 0x00691140 (same function)
     void SetFlag_00691570(unsigned int flag);                  // 0x00691570 m_uiTriangleFlags |= flag
     bool HasFlag40();                                      // 0x00693b70 m_uiTriangleFlags & 0x40
     bool IsNoLargeCreature();                                   // 0x00693b90 GetFlag(0x10)

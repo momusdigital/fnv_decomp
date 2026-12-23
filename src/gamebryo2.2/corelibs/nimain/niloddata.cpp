@@ -21,28 +21,28 @@ const char* __cdecl NiLODData_GetRTTI()
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern long volatile DAT_011f4400;
-extern int DAT_0109b4f4;
+extern long volatile NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
+extern int NiObject_vftable; // src: EXE 0x0109b4f4 (old: DAT_0109b4f4)
 inline NiRefObject::NiRefObject() : m_uiRefCount(0)
 {
-    InterlockedIncrement(&DAT_011f4400);
+    InterlockedIncrement(&NiRefObject_ms_uiObjects);
 }
-// Initialises the object by storing the vtable pointer DAT_0109b4f4 into its first field.
+// Initialises the object by storing the vtable pointer NiObject_vftable into its first field.
 // @fnv 0x00a5d3a0
 // pdb: NiObject::NiObject | NiObject.obj | debug, upstream name already matches, high
 NiObject::NiObject()
 {
-    *(void**)this = (void*)&DAT_0109b4f4;
+    *(void**)this = (void*)&NiObject_vftable;
 }
 
 namespace fnv_00aa09f0 {
-extern int DAT_010a2254;
+extern int NiLODData_vftable; // src: EXE 0x010a2254 (old: DAT_010a2254)
 
 // Scalar deleting destructor; the flag controls whether storage is released.
 // @fnv 0x00aa09f0
 void* __fastcall DestroyNiLODData(NiLODData* self, void*, int flags)
 {
-    *reinterpret_cast<void**>(self) = &DAT_010a2254;
+    *reinterpret_cast<void**>(self) = &NiLODData_vftable;
     self->NiRefObject::~NiRefObject();
     if (flags & 1)
         NiObject::operator delete(self, sizeof(NiLODData));

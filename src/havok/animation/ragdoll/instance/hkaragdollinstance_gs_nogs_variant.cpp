@@ -3,9 +3,9 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp
 #include "havok/hkaRagdollInstance.h"
-extern int DAT_01268700;
+extern int hkQsTransformIdentity; // src: XBOX_RETAIL_PDB 0x830fedc0 (old: DAT_01268700)
 void __stdcall hkaRagdollInstance_getPoseWorldSpace(int, int, int);
-void __stdcall hkaRagdollInstance_getPoseWorldSpace_00ce18d0(int a);
+void __stdcall hkaRagdollInstance_getPoseWorldSpace_2(int a);
 struct FUN_00ce2430_Transform
 {
     unsigned char pad[0x30];
@@ -15,7 +15,7 @@ struct FUN_00ce2430_Data
     unsigned char pad[0x1c];
     int count;
 };
-struct FUN_00ce2430_Class
+struct hkaRagdollInstance_View2 // src: XBOX_RETAIL_PDB 0x829bcb20 (old: FUN_00ce2430_Class)
 {
     unsigned char pad[0x2c];
     FUN_00ce2430_Data* data;
@@ -30,9 +30,9 @@ struct MemoryManager
     virtual void release(void* object, unsigned short value);
 };
 #include "../../../../../include/hkMemoryRouter.h"
-struct FUN_00ce29b0_standin
+struct hkaRagdollInstance_View4 // src: XBOX_RETAIL_PDB 0x829bd320 (old: FUN_00ce29b0_standin)
 {
-    void FUN_00ce2600();
+    void hkaRagdollInstance_Destructor();
     void* Destroy(unsigned char deletingFlag);
 };
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
@@ -45,8 +45,8 @@ struct FnvVtObj
 };
 struct ReferenceObject : hkReferencedObject
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 struct ArrayAllocator
 {
@@ -103,7 +103,7 @@ struct RagdollInstance : hkReferencedObject
     void hkaRagdollInstance_commonInit(const ObjectArray<ReferenceObject*>& bodies, const ObjectArray<ReferenceObject*>& constraints,
                       ReferenceObject* skeleton);
 };
-struct FUN_00ce26f0_ObjectC
+struct hkpWorld_View83 // src: XBOX_RETAIL_PDB 0x8295f998 (confidence: medium) (old: FUN_00ce26f0_ObjectC)
 {
     float hkpWorld_getCurrentTime();
 };
@@ -111,19 +111,19 @@ struct FUN_00ce26f0_ObjectB
 {
     void* unk00;
     void* unk04;
-    FUN_00ce26f0_ObjectC* unk08;
+    hkpWorld_View83* unk08;
 };
 struct FUN_00ce26f0_ObjectA
 {
     FUN_00ce26f0_ObjectB* unk00;
 };
-struct FUN_00ce26f0_Class
+struct hkaRagdollInstance_View // src: XBOX_RETAIL_PDB 0x829bc180 (old: FUN_00ce26f0_Class)
 {
     int unk00;
     int unk04;
     FUN_00ce26f0_ObjectA* unk08;
 
-    void hkaRagdollInstance_getPoseWorldSpace_00ce18d0(FUN_00ce2430_Transform* a);
+    void hkaRagdollInstance_getPoseWorldSpace_2(FUN_00ce2430_Transform* a);
     void ApplyValueToTransforms(float a, FUN_00ce2430_Transform* b);
     void hkaRagdollInstance_getApproxCurrentPoseWorldSpace(FUN_00ce2430_Transform* a);
 };
@@ -282,7 +282,7 @@ class hkaRagdollInstanceR : public hkReferencedObjectR
     const hkaSkeletonR* m_pSkeleton;
 };
 #include <xmmintrin.h>
-struct FUN_00ce14b0_standin
+struct hkaPoseMatchingUtility_View3 // src: XBOX_RETAIL_PDB 0x829bbda0 (confidence: medium) (old: FUN_00ce14b0_standin)
 {
     int unk00;
     int unk04;
@@ -293,7 +293,7 @@ struct FUN_00ce14b0_standin
     unsigned short unk22;
     unsigned short unk24;
 
-    void UpdateState_00ce14b0(unsigned short a, unsigned short b, unsigned short c, const void* data);
+    void hkaPoseMatchingUtility_Constructor(unsigned short a, unsigned short b, unsigned short c, const void* data);
 };
 struct FUN_00ce1680_Body
 {
@@ -301,11 +301,11 @@ struct FUN_00ce1680_Body
     void* unk04;
     void* unk08;
 };
-struct FUN_00c94bd0_Obj
+struct hkpWorld_View76 // src: XBOX_RETAIL_PDB 0x82964860 (old: FUN_00c94bd0_Obj)
 {
     void hkpWorld_addEntityBatch(void* objects, int count, int flag);
 };
-struct FUN_00c97d30_Obj
+struct hkpWorld_View80 // src: XBOX_RETAIL_PDB 0x82968358 (old: FUN_00c97d30_Obj)
 {
     void hkpWorld_addConstraint(void* object);
 };
@@ -323,7 +323,7 @@ class FUN_00ce1680_Ragdoll : public hkReferencedObject
 
     int addToWorld(void* world, unsigned char flag);
 };
-extern int DAT_010cb830;
+extern int hkaRagdollInstance_vftable; // src: EXE 0x010cb830 (old: DAT_010cb830)
 void __cdecl hkArrayUtil__reserve(ArrayAllocator* heap, void* array, int numElements, int sizeOfElement);
 struct RouterRef_ce24
 {
@@ -392,7 +392,7 @@ extern "C"
     extern __m128 DAT_010c4c00;
     extern __m128 DAT_010c4c10;
 }
-void __cdecl Runtime_ProcessEntries_00ce2d10(unsigned int p0, void* p1, unsigned int p2, int p3, unsigned int p4);
+void __cdecl hkaSkeletonMapper_combineSparsePoseWithFullPose(unsigned int p0, void* p1, unsigned int p2, int p3, unsigned int p4);
 struct Vec4x3
 {
     __m128 r0;
@@ -400,12 +400,12 @@ struct Vec4x3
     __m128 r2;
 };
 void __cdecl hkaSkeletonMapper_additivePoseFromCombinedPoseAndReferencePose(unsigned int arg0, unsigned int arg1, unsigned int arg2, int count, unsigned int arg4);
-extern float DAT_01267e30;
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern float DAT_01017d00;
 extern float DAT_01017d10;
 struct UnkCall
 {
-    void activate_00c9c1d0();
+    void hkpEntity_activate();
     void hkpRigidBody_setPositionAndRotation(const hkVector4& pos, const hkQuaternion& rot);
 };
 struct hkpMotion
@@ -420,11 +420,11 @@ struct hkpMotion
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3c();
     virtual void SetTranslationalVelocity(const hkVector4& vel);
     virtual void SetRotationalVelocity(const hkVector4& vel);
@@ -464,12 +464,12 @@ struct hkpRigidBody : public UnkCall
 
     void SetTranslationalVelocity(const hkVector4& vel)
     {
-        activate_00c9c1d0();
+        hkpEntity_activate();
         m_pMotionState.SetTranslationalVelocity(vel);
     }
     void SetRotationalVelocity(const hkVector4& vel)
     {
-        activate_00c9c1d0();
+        hkpEntity_activate();
         m_pMotionState.SetRotationalVelocity(vel);
     }
 };
@@ -504,8 +504,8 @@ template <class T> struct InitArray : ObjectArray<T>
         this->m_iCapacityState = 0x80000000;
     }
 };
-extern "C" int DAT_010cb830;
-struct FUN_00ce2510
+extern "C" int hkaRagdollInstance_vftable; // src: EXE 0x010cb830 (old: DAT_010cb830)
+struct hkaRagdollInstance_View3 // src: XBOX_RETAIL_PDB 0x829bcce8 (old: FUN_00ce2510)
 {
     void* m_vptr;
     short m_iWordAt04;
@@ -516,5 +516,5 @@ struct FUN_00ce2510
     int m_2c;
 
     void hkaRagdollInstance_commonInit(int a, int b, int c);
-    FUN_00ce2510(int a, int b, int c, ObjectArray<int>* d);
+    hkaRagdollInstance_View3(int a, int b, int c, ObjectArray<int>* d);
 };

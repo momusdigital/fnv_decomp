@@ -130,7 +130,7 @@ struct FUN_009dcc80_target
 {
     NiPoint3 GetVec(float);
 };
-struct FUN_008b3b30_shell
+struct ExtraTalkingActor_View3 // src: XBOX_RETAIL_PDB 0x8228ac78 (old: FUN_008b3b30_shell)
 {
     NiPoint3* GetAddTopicList();
     NiPoint3 Actor_GetAnticipatedLocation(float f);
@@ -140,7 +140,7 @@ struct FUN_008b3b30_shell
 // src: COMMUNITY 0x008b3b30
 // pdb: Actor::RotateActor | Actor.obj | debug, object-file run extension, low
 // pdb params: afTargetAngle, abForceTurn
-NiPoint3 FUN_008b3b30_shell::Actor_GetAnticipatedLocation(float f)
+NiPoint3 ExtraTalkingActor_View3::Actor_GetAnticipatedLocation(float f)
 {
     if (f <= _gModifierZero)
     {
@@ -150,17 +150,18 @@ NiPoint3 FUN_008b3b30_shell::Actor_GetAnticipatedLocation(float f)
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_008d1f10_shell : public Character
+struct Character_View5 : public Character // src: XBOX_RETAIL_PDB 0x826666a8 (old: FUN_008d1f10_shell)
 {
-    void FUN_008d2060();
-    FUN_008d1f10_shell* FUN_008d1f10(unsigned int aiFlags);
+    void Character_Destructor();
+    Character_View5* ScalarDeletingDestructor(unsigned int aiFlags);
 };
-// Calls FUN_008d2060, then deallocates this if bit 0 of aiFlags is set, and returns this.
+// Calls Character_Destructor, then deallocates this if bit 0 of aiFlags is set, and returns this.
 // @fnv 0x008d1f10
+// src: XBOX_RETAIL_PDB 0x826666a8
 // pdb: Character::`scalar deleting destructor' | Character.obj | retail, object-file run extension, low
-FUN_008d1f10_shell* FUN_008d1f10_shell::FUN_008d1f10(unsigned int aiFlags)
+Character_View5* Character_View5::ScalarDeletingDestructor(unsigned int aiFlags)
 {
-    FUN_008d2060();
+    Character_Destructor();
     if (aiFlags & 1)
     {
         _Deallocate(this);
@@ -169,7 +170,7 @@ FUN_008d1f10_shell* FUN_008d1f10_shell::FUN_008d1f10(unsigned int aiFlags)
 }
 
 int __cdecl CombatFormulas_CalcHandToHandDamage(void*, int, float*, float*);
-struct FUN_008d24a0_shell : public Character
+struct Character_View9 : public Character // src: XBOX_RETAIL_PDB 0x826658c0 (old: FUN_008d24a0_shell)
 {
     int Character_GetAttackDamage();
 };
@@ -178,7 +179,7 @@ struct FUN_008d24a0_shell : public Character
 // src: COMMUNITY 0x008d24a0
 // pdb: Character::GetAttackDamage | Character.obj | retail, upstream name already matches, high
 // pdb locals: ffatigueDamage, fhealthDamage
-int FUN_008d24a0_shell::Character_GetAttackDamage()
+int Character_View9::Character_GetAttackDamage()
 {
     float fx = 0.0f;
     float fy = 0.0f;
@@ -186,7 +187,7 @@ int FUN_008d24a0_shell::Character_GetAttackDamage()
     return (int)fx;
 }
 
-struct FUN_008d32b0_shell : public Character
+struct Character_View4 : public Character // src: XBOX_RETAIL_PDB 0x826662e8 (old: FUN_008d32b0_shell)
 {
     unsigned short Actor_GetSaveSize(unsigned int);
     unsigned short Character_GetSaveSize(unsigned int aiFlags);
@@ -196,18 +197,18 @@ struct FUN_008d32b0_shell : public Character
 // pdb: Character::Revert | Character.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Character::GetSaveSize
 // pdb params: aiFlags
-unsigned short FUN_008d32b0_shell::Character_GetSaveSize(unsigned int aiFlags)
+unsigned short Character_View4::Character_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
     isize += Actor_GetSaveSize(aiFlags);
     return isize;
 }
 
-struct FUN_008a9380_target
+struct Actor_View187 // src: XBOX_RETAIL_PDB 0x8262e308 (old: FUN_008a9380_target)
 {
-    void SaveActorData(unsigned int);
+    void Actor_SaveGame_2(unsigned int);
 };
-struct FUN_008d32f0_shell
+struct Character_View12 // src: XBOX_RETAIL_PDB 0x82666360 (old: FUN_008d32f0_shell)
 {
     void Character_SaveGame(unsigned int apSaveGameBuffer);
 };
@@ -215,12 +216,12 @@ struct FUN_008d32f0_shell
 // src: XBOX_PDB 0x008d32f0
 // pdb: Character::SaveGame | Character.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
-void FUN_008d32f0_shell::Character_SaveGame(unsigned int apSaveGameBuffer)
+void Character_View12::Character_SaveGame(unsigned int apSaveGameBuffer)
 {
-    ((FUN_008a9380_target*)this)->SaveActorData(apSaveGameBuffer);
+    ((Actor_View187*)this)->Actor_SaveGame_2(apSaveGameBuffer);
 }
 
-struct FUN_008d3310_shell : public Character
+struct Character_View : public Character // src: XBOX_RETAIL_PDB 0x826663c0 (old: FUN_008d3310_shell)
 {
     void Actor_LoadGame(unsigned int, unsigned int);
     void Character_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags);
@@ -229,14 +230,14 @@ struct FUN_008d3310_shell : public Character
 // src: XBOX_PDB 0x008d3310
 // pdb: Character::LoadGame | Character.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, aiCurrentFlags
-void FUN_008d3310_shell::Character_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void Character_View::Character_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     Actor_LoadGame(aiFlags, aiCurrentFlags);
 }
 
 #include "../../../include/TESSaveLoadGame.h"
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-struct FUN_008d3330_shell : public Character
+struct Character_View6 : public Character // src: XBOX_RETAIL_PDB 0x826664c8 (old: FUN_008d3330_shell)
 {
     void Actor_RevertTES(unsigned int);
     void Character_RevertTES(unsigned int apLoadGameBuffer);
@@ -246,7 +247,7 @@ struct FUN_008d3330_shell : public Character
 // src: COMMUNITY 0x008d3330
 // pdb: Character::Revert | Character.obj | retail, object-file run extension, high
 // pdb params: aiFlags
-void FUN_008d3330_shell::Character_RevertTES(unsigned int apLoadGameBuffer)
+void Character_View6::Character_RevertTES(unsigned int apLoadGameBuffer)
 {
     Actor_RevertTES(apLoadGameBuffer);
     if (g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore())
@@ -256,7 +257,7 @@ void FUN_008d3330_shell::Character_RevertTES(unsigned int apLoadGameBuffer)
     }
 }
 
-struct FUN_008d3380_shell : public Character
+struct Character_View3 : public Character // src: XBOX_DEBUG_PDB 0x82c4c4a8 (confidence: medium) (old: FUN_008d3380_shell)
 {
     void Actor_InitLoadGame(unsigned int, unsigned int);
     void Character_InitLoadGame(unsigned int, unsigned int);
@@ -265,12 +266,12 @@ struct FUN_008d3380_shell : public Character
 // src: XBOX_PDB 0x008d3380
 // pdb: Character::InitLoadGame | Character.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags, aiOldFlags
-void FUN_008d3380_shell::Character_InitLoadGame(unsigned int a, unsigned int b)
+void Character_View3::Character_InitLoadGame(unsigned int a, unsigned int b)
 {
     Actor_InitLoadGame(a, b);
 }
 
-struct FUN_008d33a0_shell : public Character
+struct Actor_View56 : public Character // src: XBOX_DEBUG_PDB 0x82c121b0 (confidence: medium) (old: FUN_008d33a0_shell)
 {
     void Actor_SaveGame(BGSSaveFormBuffer*);
     void SaveFormData(BGSSaveFormBuffer*);
@@ -279,7 +280,7 @@ struct FUN_008d33a0_shell : public Character
 // @fnv 0x008d33a0
 // pdb: Character::SaveGame | Character.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void FUN_008d33a0_shell::SaveFormData(BGSSaveFormBuffer* apSaveGameBuffer)
+void Actor_View56::SaveFormData(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     Actor_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData((char*)this + 0x1c0, 1, 0);
@@ -297,7 +298,7 @@ void FUN_009396f0_shell::SetFieldD64(int value)
 }
 
 bool __fastcall PlayerCharacter_IsActually3rdPerson(bool*);
-struct FUN_00950ad0_shell : public PlayerCharacter
+struct PlayerCharacter_View37 : public PlayerCharacter // src: XBOX_DEBUG_PDB 0x82cea508 (old: FUN_00950ad0_shell)
 {
     BipedAnim* GetBipedAnimation(bool);
     BipedAnim* PlayerCharacter_GetCurrentBiped();
@@ -306,7 +307,7 @@ struct FUN_00950ad0_shell : public PlayerCharacter
 // @fnv 0x00950ad0
 // src: COMMUNITY 0x00950ad0
 // pdb: PlayerCharacter::GetCurrentBiped | PlayerCharacter.obj | debug, upstream name already matches, high
-BipedAnim* FUN_00950ad0_shell::PlayerCharacter_GetCurrentBiped()
+BipedAnim* PlayerCharacter_View37::PlayerCharacter_GetCurrentBiped()
 {
     return GetBipedAnimation(!PlayerCharacter_IsActually3rdPerson((bool*)this));
 }
@@ -323,7 +324,7 @@ struct MusicMarkerReference
 typedef char _sizecheck_AudioMarkerInfo[sizeof(MusicMarkerReference) == 8 ? 1 : -1];
 #endif
 #line 322
-struct FUN_009698a0_shell : public PlayerCharacter
+struct PlayerCharacter_View168 : public PlayerCharacter // src: XBOX_RETAIL_PDB 0x826d2aa8 (old: FUN_009698a0_shell)
 {
     MediaLocationController* GetMediaLocationController();
 };
@@ -331,7 +332,7 @@ struct FUN_009698a0_shell : public PlayerCharacter
 // @fnv 0x009698a0
 // pdb: PlayerCharacter::GetMediaLocationController | PlayerCharacter.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb locals: pMarker
-MediaLocationController* FUN_009698a0_shell::GetMediaLocationController()
+MediaLocationController* PlayerCharacter_View168::GetMediaLocationController()
 {
     if (*(MusicMarkerReference**)((char*)this + 0x7dc) && *(AudioMarkerDataCalls**)(*(char**)((char*)this + 0x7dc) + 4))
     {
@@ -435,7 +436,7 @@ struct Slot12cHolder
     virtual void Method12c(TESObjectREFR*);
 };
 
-struct FUN_008b1910_shell
+struct Actor_View202 // src: XBOX_RETAIL_PDB 0x82622e30 (old: FUN_008b1910_shell)
 {
     TESObjectREFR* Actor_SetUpTalkingActivatorActor(TESObjectREFR* apTarget, TESObjectREFR*& aptalkingactivator);
 };
@@ -445,7 +446,7 @@ struct FUN_008b1910_shell
 // pdb: Actor::SetUpTalkingActivatorActor | Actor.obj | retail, upstream name already matches, high
 // pdb params: apTarget, aptalkingactivator
 // pdb locals: pactitalk, pextratalk
-TESObjectREFR* FUN_008b1910_shell::Actor_SetUpTalkingActivatorActor(TESObjectREFR* apTarget, TESObjectREFR*& aptalkingactivator)
+TESObjectREFR* Actor_View202::Actor_SetUpTalkingActivatorActor(TESObjectREFR* apTarget, TESObjectREFR*& aptalkingactivator)
 {
     BGSTalkingActivator* m_pLinkedReference = (BGSTalkingActivator*)((TESObject*)apTarget)->GetNext();
     ((ExtraDataList_Accessor*)apTarget->GetExtraData())->ExtraDataList_SetTalkingActorExtra(m_pLinkedReference, apTarget);
@@ -498,9 +499,9 @@ struct FUN_0087d4a0
     ~FUN_0087d4a0();
 };
 
-struct FUN_008d1f40_t : public FUN_0087d4a0
+struct Character_View8 : public FUN_0087d4a0 // src: XBOX_RETAIL_PDB 0x82666700 (old: FUN_008d1f40_t)
 {
-    FUN_008d1f40_t(bool abadd);
+    Character_View8(bool abadd);
 };
 
 struct CharacterCallStandin
@@ -508,23 +509,24 @@ struct CharacterCallStandin
     void FUN_008d4e80();
 };
 
-extern int DAT_0108695c;
-extern int DAT_010869a4;
-extern int DAT_010869d4;
-extern int DAT_01086a0c;
-extern int DAT_01086a60;
-extern int DAT_01086a6c;
+extern int Character_vftable_a8; // src: EXE 0x0108695c (old: DAT_0108695c)
+extern int Character_vftable_a4; // src: EXE 0x010869a4 (old: DAT_010869a4)
+extern int Character_vftable_94; // src: EXE 0x010869d4 (old: DAT_010869d4)
+extern int Character_vftable_88; // src: EXE 0x01086a0c (old: DAT_01086a0c)
+extern int Character_vftable_18; // src: EXE 0x01086a60 (old: DAT_01086a60)
+extern int Character_vftable; // src: EXE 0x01086a6c (old: DAT_01086a6c)
 
 // @fnv 0x008d1f40
+// src: XBOX_RETAIL_PDB 0x82666700
 // pdb: Character::Character | Character.obj | retail, call graph (shared callers), high
-FUN_008d1f40_t::FUN_008d1f40_t(bool abadd) : FUN_0087d4a0(abadd)
+Character_View8::Character_View8(bool abadd) : FUN_0087d4a0(abadd)
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_01086a6c);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x18) = reinterpret_cast<int>(&DAT_01086a60);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x88) = reinterpret_cast<int>(&DAT_01086a0c);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x94) = reinterpret_cast<int>(&DAT_010869d4);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xA4) = reinterpret_cast<int>(&DAT_010869a4);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xA8) = reinterpret_cast<int>(&DAT_0108695c);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&Character_vftable);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x18) = reinterpret_cast<int>(&Character_vftable_18);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x88) = reinterpret_cast<int>(&Character_vftable_88);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x94) = reinterpret_cast<int>(&Character_vftable_94);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xA4) = reinterpret_cast<int>(&Character_vftable_a4);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xA8) = reinterpret_cast<int>(&Character_vftable_a8);
 
     reinterpret_cast<TESForm*>(this)->SetFormType(static_cast<ENUM_FORM_ID>(0x3B));
 
@@ -843,8 +845,8 @@ struct Audio
     BSSoundHandle GetHandle(const char*, int, int);
 };
 Audio* GetAudio();
-extern Setting DAT_011e060c;
-extern Setting DAT_011d8928;
+extern Setting fDBVoiceAttenuationIn2D; // src: XBOX_RETAIL_PDB 0x8302b2cc (old: DAT_011e060c)
+extern Setting bGeneralSubtitles; // src: XBOX_RETAIL_PDB 0x83023538 (old: DAT_011d8928)
 extern const double DAT_01017a40;
 void Callback();
 
@@ -1286,15 +1288,16 @@ struct Self
     unsigned int GetID();
     BSSoundHandle MakeStr(Obj*, int, int, int);
     bool Check();
-    BSSoundHandle PlaySoundOnObject(Arg* arg, int p2, bool p3, bool p4, int p5, bool p6);
+    BSSoundHandle Actor_VoiceSoundFunction(Arg* arg, int p2, bool p3, bool p4, int p5, bool p6);
 };
 
 // Creates a Proc from arg, registers a callback or builds an audio handle from the sub-object's name, plays it, and optionally spawns it.
 // @fnv 0x008a1bd0
+// src: XBOX_RETAIL_PDB 0x8262aa80
 // pdb: Actor::VoiceSoundFunction | Actor.obj | debug, object-file gap fill, medium
 // pdb params: apTopic, apTarget, abPlayerhead, abNeverSubtitle, abForceCorrectDuration, abSayTo
 // pdb locals: aSoundHand, pVoice, ftime, pResponse, ptopicinfo, bnosound, handle, isoundFileID, mgr, wavFileName, loc
-BSSoundHandle Self::PlaySoundOnObject(Arg* arg, int p2, bool p3, bool abSkipSpawn, int aiUnused, bool abWithCallback)
+BSSoundHandle Self::Actor_VoiceSoundFunction(Arg* arg, int p2, bool p3, bool abSkipSpawn, int aiUnused, bool abWithCallback)
 {
     BSSoundHandle result;
     Proc* proc = arg->Create(this, p2, 0, 0, 0);
@@ -1346,7 +1349,7 @@ BSSoundHandle Self::PlaySoundOnObject(Arg* arg, int p2, bool p3, bool abSkipSpaw
                     }
                     else
                     {
-                        result.SetStaticAttenuation(static_cast<unsigned short>((int)(*DAT_011e060c.GetFloat() * DAT_01017a40)));
+                        result.SetStaticAttenuation(static_cast<unsigned short>((int)(*fDBVoiceAttenuationIn2D.GetFloat() * DAT_01017a40)));
                     }
                     result.Play(false);
                     if (abWithCallback)
@@ -1362,7 +1365,7 @@ BSSoundHandle Self::PlaySoundOnObject(Arg* arg, int p2, bool p3, bool abSkipSpaw
                     MobileObject_SayToCallBack(GetID(), 1);
                 }
             }
-            if (*DAT_011d8928.Bool() || Check())
+            if (*bGeneralSubtitles.Bool() || Check())
             {
                 if (!abSkipSpawn)
                 {
@@ -1376,12 +1379,12 @@ BSSoundHandle Self::PlaySoundOnObject(Arg* arg, int p2, bool p3, bool abSkipSpaw
     return result;
 }
 
-struct FUN_008ac850_object
+struct CombatController_View12 // src: XBOX_DEBUG_PDB 0x82c141a0 (old: FUN_008ac850_object)
 {
-    void __thiscall SetWaterForm(void* value);
+    void __thiscall CombatController_SetCombatGroup(void* value);
 };
 
-struct FUN_008ac850_owner
+struct Actor_View189 // src: XBOX_RETAIL_PDB 0x82621ea8 (old: FUN_008ac850_owner)
 {
     virtual void* f0000();
     virtual void* f0001();
@@ -1649,22 +1652,22 @@ struct FUN_008ac850_owner
     virtual void* f0263();
     virtual void* f0264();
     virtual void* f0265();
-    virtual FUN_008ac850_object* f0266();
+    virtual CombatController_View12* f0266();
 
     void __thiscall Actor_SetCombatGroup(void* apGroup);
 };
 
-// Retrieves the object via f0266 and, if non-null, forwards value to its SetWaterForm method.
+// Retrieves the object via f0266 and, if non-null, forwards value to its CombatController_SetCombatGroup method.
 // @fnv 0x008ac850
 // src: COMMUNITY 0x008ac850
 // pdb: Actor::SetCombatGroup | Actor.obj | retail, upstream name already matches, high
 // pdb params: apGroup
 // pdb locals: pcombatController
-void __thiscall FUN_008ac850_owner::Actor_SetCombatGroup(void* apGroup)
+void __thiscall Actor_View189::Actor_SetCombatGroup(void* apGroup)
 {
-    FUN_008ac850_object* object = f0266();
+    CombatController_View12* object = f0266();
     if (object != 0)
-        object->SetWaterForm(apGroup);
+        object->CombatController_SetCombatGroup(apGroup);
 }
 
 // Pool of 1000 entry pointers (all null) plus three 4-slot tables, all cleared on construction.
@@ -1687,19 +1690,20 @@ class PoolEntryArray
     void SetAt(unsigned int uiIndex, PoolEntry* const& rpEntry);
 };
 
-class FUN_0096a850 : public PoolEntryArray
+class ProcessArray_View4 : public PoolEntryArray // src: XBOX_RETAIL_PDB 0x826e8b20 (confidence: medium) (old: FUN_0096a850)
 {
   public:
     void* m_apActive[4];
     void* m_apPending[4];
     void* m_apFree[4];
 
-    FUN_0096a850();
+    ProcessArray_View4();
 };
 
 // Constructs a PoolEntryArray with size 1000, nulls all 1000 entries, and clears the four active, pending and free slots.
 // @fnv 0x0096a850
-FUN_0096a850::FUN_0096a850() : PoolEntryArray(0, 1)
+// src: XBOX_RETAIL_PDB 0x826e8b20 (confidence: medium)
+ProcessArray_View4::ProcessArray_View4() : PoolEntryArray(0, 1)
 {
     SetSize(1000);
     for (unsigned int i = 0; i < 1000; i++)
@@ -2128,7 +2132,7 @@ struct ActorAVUpdater
     void UpdateAV(int aiAV, bool abFlag);
 };
 
-struct FUN_0093a8f0_shell : public Actor
+struct PlayerCharacter_View96 : public Actor // src: XBOX_RETAIL_PDB 0x826bf790 (old: FUN_0093a8f0_shell)
 {
     void PlayerCharacter_ModActorBaseValueI(int aiAV, int aiAmount);
 };
@@ -2138,7 +2142,7 @@ struct FUN_0093a8f0_shell : public Actor
 // pdb: PlayerCharacter::ModActorBaseValue | PlayerCharacter.obj | debug, object-file gap fill, medium
 // pdb params: aiWhich, aiValue
 // pdb locals: foldValue, foverride, boverride
-void FUN_0093a8f0_shell::PlayerCharacter_ModActorBaseValueI(int aiAV, int aiAmount)
+void PlayerCharacter_View96::PlayerCharacter_ModActorBaseValueI(int aiAV, int aiAmount)
 {
     float fOld = IsAVModifiable(aiAV) ? GetCurrentActorValue((ActorValue::Index)aiAV) : 0.0f;
     bool bFound4 = false;
@@ -2160,7 +2164,7 @@ extern "C" void* __cdecl CreatePackageByType(int);
 
 struct XA8a
 {
-    unsigned char GetExtraDataVersion();
+    unsigned char Actor_GetHasBeenEaten();
 };
 struct XAObj
 {
@@ -2168,7 +2172,7 @@ struct XAObj
     void FUN_00826b90(int);
     void SetPackageLocation(void*);
     void FUN_00984f60(int);
-    void* FUN_00671d10(int);
+    void* TESPackage_GetPackageTarget(int);
     void SetPackageTarget(void*);
 };
 struct XPObj
@@ -2192,8 +2196,8 @@ struct XVObj
 };
 struct XTmpObj
 {
-    void FUN_006800b0();
-    void FUN_00680110();
+    void PackageTarget_SetTargType();
+    void PackageTarget_SetTargReference();
     void FUN_00403550();
 };
 struct XMember
@@ -2810,7 +2814,7 @@ struct XObj
     void PlayerCharacter_InitiateCannibalPackage(void* apTarget);
     void PlayerCharacter_SetAIControlledPackage(int);
     void PlayerCharacter_ForceTemp3rdPerson(int);
-    XUpdatable* FUN_008d8520();
+    XUpdatable* BSShaderNoLightingProperty_GetBaseTexture();
     void* unk04[25];
     XMember* member68;
 };
@@ -2822,7 +2826,7 @@ struct XObj
 // pdb locals: pnew, ploc, ppack
 void XObj::PlayerCharacter_InitiateCannibalPackage(void* apTarget)
 {
-    if (((XA8a*)apTarget)->GetExtraDataVersion())
+    if (((XA8a*)apTarget)->Actor_GetHasBeenEaten())
         return;
     PlayerCharacter_SetAIControlledPackage(1);
     PlayerCharacter_ForceTemp3rdPerson(1);
@@ -2840,10 +2844,10 @@ void XObj::PlayerCharacter_InitiateCannibalPackage(void* apTarget)
     A5->SetPackageTarget(X);
     delete X;
     A5->FUN_00984f60(0x2F);
-    ((XTmpObj*)A5->FUN_00671d10(0))->FUN_006800b0();
-    ((XTmpObj*)A5->FUN_00671d10((int)apTarget))->FUN_00680110();
-    ((XTmpObj*)A5->FUN_00671d10(0))->FUN_00403550();
-    FUN_008d8520()->Update();
+    ((XTmpObj*)A5->TESPackage_GetPackageTarget(0))->PackageTarget_SetTargType();
+    ((XTmpObj*)A5->TESPackage_GetPackageTarget((int)apTarget))->PackageTarget_SetTargReference();
+    ((XTmpObj*)A5->TESPackage_GetPackageTarget(0))->FUN_00403550();
+    BSShaderNoLightingProperty_GetBaseTexture()->Update();
     Finish(A5, 0, 1);
 }
 
@@ -2882,7 +2886,7 @@ struct OtherBF : SlotsBF<133, EmptyBF>
 };
 struct TargetBF
 {
-    bool FUN_00678610();
+    bool TESPackage_IsInterruptPackage();
 };
 struct LocBF
 {
@@ -2896,8 +2900,8 @@ struct DataBF
     char data[16];
     DataBF();
     ~DataBF();
-    void FUN_006800b0(int);
-    void FUN_00680110(void*);
+    void PackageTarget_SetTargType(int);
+    void PackageTarget_SetTargReference(void*);
     void FUN_00403550(int);
 };
 struct PackBF
@@ -2908,14 +2912,14 @@ struct PackBF
     void SetPackageLocation(LocBF*);
     void SetPackageTarget(DataBF*);
     void FUN_00984f60(int);
-    DataBF* FUN_00671d10();
+    DataBF* TESPackage_GetPackageTarget();
 };
 void* __cdecl CreatePackageByType(int);
 struct GlobalBF
 {
     void PlayerCharacter_IssueStealWarning();
 };
-extern "C" char DAT_011dea3c;
+extern "C" char crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 // Actor.h lacks this package-assignment method; inherit its checked layout without duplicating it.
 struct PackageAssignment : Actor
 {
@@ -2933,7 +2937,7 @@ void PackageAssignment::Actor_InitiateStealWarning(void* apActor, int apOwner)
     ((OtherBF*)pCurrentProcess)->reset();
     ((ProcBF*)GetProcess())->set(true);
     void* old3 = ((ProcBF*)GetProcess())->get();
-    if (FUN_009344a0() && ((TargetBF*)FUN_009344a0())->FUN_00678610())
+    if (MobileObject_GetCurrentPackage() && ((TargetBF*)MobileObject_GetCurrentPackage())->TESPackage_IsInterruptPackage())
         Unk_A2();
     PackBF* pack = (PackBF*)CreatePackageByType(0x22);
     pack->SetPackageType(0x22);
@@ -2947,14 +2951,14 @@ void PackageAssignment::Actor_InitiateStealWarning(void* apActor, int apOwner)
     pack->SetPackageTarget(kDat);
     delete kDat;
     pack->FUN_00984f60(0x2a);
-    pack->FUN_00671d10()->FUN_006800b0(0);
-    pack->FUN_00671d10()->FUN_00680110(apActor);
-    pack->FUN_00671d10()->FUN_00403550(0);
+    pack->TESPackage_GetPackageTarget()->PackageTarget_SetTargType(0);
+    pack->TESPackage_GetPackageTarget()->PackageTarget_SetTargReference(apActor);
+    pack->TESPackage_GetPackageTarget()->FUN_00403550(0);
     ((ProcBF*)GetProcess())->clear();
     ((ProcBF*)GetProcess())->update(this);
     // Slot 0x2f4 takes a package and two flags; the shared Unk_BD declaration lacks its arguments.
     ((XObj*)this)->Finish((XAObj*)pack, 0, 1);
-    (*(GlobalBF**)&DAT_011dea3c)->PlayerCharacter_IssueStealWarning();
+    (*(GlobalBF**)&crt_pPlayer)->PlayerCharacter_IssueStealWarning();
 }
 
 struct AssignedProcess
@@ -3557,22 +3561,22 @@ struct AssignedActorView
 };
 struct AssignedPackageView
 {
-    bool FUN_00678610();
+    bool TESPackage_IsInterruptPackage();
 };
 struct AssignedTargetView;
 struct AssignedPackageDataView
 {
-    AssignedTargetView* FUN_00671d10();
+    AssignedTargetView* TESPackage_GetPackageTarget();
 };
 struct AssignedTargetView
 {
-    void FUN_006800b0(int);
-    void FUN_00680110(void*);
+    void PackageTarget_SetTargType(int);
+    void PackageTarget_SetTargReference(void*);
     void FUN_00403550(unsigned int);
 };
 struct AssignedExtraView
 {
-    void AllocateStorage_0041c930(void*, unsigned int, unsigned int, bool, bool, bool);
+    void ExtraDataList_SetPackageExtra(void*, unsigned int, unsigned int, bool, bool, bool);
 };
 struct AssignedArgument
 {
@@ -3581,7 +3585,7 @@ struct AssignedArgument
 struct AssignedCharacter : Character
 {
     bool Actor_IsInCombat();
-    AssignedPackageView* FUN_009344a0();
+    AssignedPackageView* MobileObject_GetCurrentPackage();
     AssignedExtraView* BSFile_GetDevice();
     void Character_InitiateCannibalPackage(AssignedArgument* argument);
 };
@@ -3597,7 +3601,7 @@ void AssignedCharacter::Character_InitiateCannibalPackage(AssignedArgument* argu
     ((AssignedProcess*)pCurrentProcess)->Attach(0, this);
     ((AssignedProcess*)GetProcess())->Detach(0);
     void* previousTarget = ((AssignedProcess*)GetProcess())->GetTarget();
-    if (FUN_009344a0() && FUN_009344a0()->FUN_00678610())
+    if (MobileObject_GetCurrentPackage() && MobileObject_GetCurrentPackage()->TESPackage_IsInterruptPackage())
         ((AssignedActorView*)this)->Reset();
     // Location data installed into the travel package.
     XPObj* package;
@@ -3614,13 +3618,13 @@ void AssignedCharacter::Character_InitiateCannibalPackage(AssignedArgument* argu
     location->SetPackageTarget(target);
     delete target;
     location->FUN_00984f60(47);
-    ((AssignedPackageDataView*)location)->FUN_00671d10()->FUN_006800b0(0);
-    ((AssignedPackageDataView*)location)->FUN_00671d10()->FUN_00680110(argument);
-    ((AssignedPackageDataView*)location)->FUN_00671d10()->FUN_00403550(0);
+    ((AssignedPackageDataView*)location)->TESPackage_GetPackageTarget()->PackageTarget_SetTargType(0);
+    ((AssignedPackageDataView*)location)->TESPackage_GetPackageTarget()->PackageTarget_SetTargReference(argument);
+    ((AssignedPackageDataView*)location)->TESPackage_GetPackageTarget()->FUN_00403550(0);
     ((AssignedProcess*)GetProcess())->Update();
     if (((AssignedProcess*)pCurrentProcess)->GetTarget())
     {
-        BSFile_GetDevice()->AllocateStorage_0041c930(
+        BSFile_GetDevice()->ExtraDataList_SetPackageExtra(
             ((AssignedProcess*)pCurrentProcess)->GetTarget(), ((AssignedProcess*)pCurrentProcess)->State23c(),
             ((AssignedProcess*)pCurrentProcess)->State128(), ((AssignedProcess*)pCurrentProcess)->State11c(),
             ((AssignedProcess*)pCurrentProcess)->State4e8(), ((AssignedProcess*)pCurrentProcess)->State5a4());

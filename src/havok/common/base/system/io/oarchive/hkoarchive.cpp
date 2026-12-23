@@ -139,7 +139,7 @@ int __fastcall ForwardValueToObject(hkOArchive* self, void*, int value)
     return value;
 }
 
-extern int DAT_010d14f8;
+extern int hkOArchive_vftable; // src: EXE 0x010d14f8 (old: DAT_010d14f8)
 
 // @fnv 0x00d60830
 // src: XBOX_RETAIL_PDB 0x00d60830
@@ -148,7 +148,7 @@ extern int DAT_010d14f8;
 hkOArchive* __fastcall hkOArchive_ctor(hkOArchive* self, void*, hkReferencedObject* apObject, char b)
 {
     self->m_referenceCount = 1;
-    *(int*)self = (int)&DAT_010d14f8;
+    *(int*)self = (int)&hkOArchive_vftable;
     self->m_writer = static_cast<hkStreamWriter*>(apObject);
     self->m_byteSwap.m_cBooleanValue = b;
     apObject->addReference();
@@ -309,7 +309,7 @@ void* __fastcall hkOArchive_getStreamWriter(hkOArchive* self, void*)
     return self->m_writer;
 }
 
-class hkMap64DBA
+class hkMapBase_View13 // src: XBOX_RETAIL_PDB 0x82985540 (old: hkMap64DBA)
 {
   public:
     void* m_kPrimitiveElement;
@@ -332,7 +332,7 @@ class ListMapDBA
     EntryDBA* m_entries;
     int m_iNumberOfEntries;
     int m_pRayCursor;
-    hkMap64DBA m_map;
+    hkMapBase_View13 m_map;
 
     int AllocateSlot();
     void hkSerializeMultiMap_unsigned_int64_int_insert(unsigned __int64 k, const int& value);

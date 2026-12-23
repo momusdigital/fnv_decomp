@@ -50,9 +50,9 @@ public:
 
     bool HasRecoverableActorValueEffect(ActorValue::Index);
     bool IsLastEffect(MagicItem*, ActiveEffect*);
-    void FUN_00824400(MagicItem*, int, int);
-    void FUN_00823c40(float);
-    Actor* FUN_00822b40();
+    void MagicTarget_Dispel_2(MagicItem*, int, int);
+    void MagicTarget_UpdateTarget(float);
+    Actor* MagicTarget_GetTargetAsActor();
 
     bool HasSpell(MagicItem*, bool);
     void DispelAllEffects();
@@ -73,7 +73,7 @@ public:
     bool HasActiveEffectOfArchetype(int archetype, bool include);
     void DispelMatchingActiveEffects(unsigned int formID, unsigned int flags, TESResponse* caster);
     void DispelMatchingActiveEffects(EffectItem*, MagicItem*, void*);
-    void MagicTarget_Dispel_008248e0(MagicItem* apItem, bool abImmediate);
+    void MagicTarget_Dispel_3(MagicItem* apItem, bool abImmediate);
     void MagicTarget_EvaluateSpellConditions();
     float MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem* apSpell);
     bool MagicTarget_HasDamageHealthEffect();

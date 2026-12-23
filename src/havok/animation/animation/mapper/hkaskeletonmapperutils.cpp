@@ -42,11 +42,11 @@ void __cdecl hkaSkeletonMapper_setMulWithScaling(hkQsTransform* out, const hkQsT
                           float weightA, float weightB);
 
 // @fnv 0x00ce5f90
-// src: HAVOK_LIB 0x00ce5f90
+// src: XBOX_RETAIL_PDB 0x829c1c38 (was HAVOK_LIB)
 // pdb: hkaSkeletonMapperUtils::computeMappingTransform | hkaSkeletonMapperUtils.obj | retail, object-file run extension, low
 // pdb params: type, a, b, mapOut, tolerance, defaultScale
 // pdb locals: assertBuf, ostr
-void __cdecl hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(hkQsTransform* out, const hkQsTransform* poseA, short boneA,
+void __cdecl hkaSkeletonMapperUtils_computeMappingTransform_2(hkQsTransform* out, const hkQsTransform* poseA, short boneA,
                           const hkQsTransform* poseB, short boneB, int mode, float weightA, float weightB)
 {
     hkaSkeletonMapper_setMulWithScaling(out, &poseA[boneA], &poseB[boneB], mode, weightA, weightB);
@@ -352,7 +352,7 @@ struct BonePairInfo
     hkVector4 m_vScale;
 };
 
-void hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(const void* data, const hkQsTransform* poseA, hkInt16 boneA, const hkQsTransform* poseB,
+void hkaSkeletonMapperUtils_computeMappingTransform_2(const void* data, const hkQsTransform* poseA, hkInt16 boneA, const hkQsTransform* poseB,
                   hkInt16 boneB, hkVector4* out, hkReal eps, hkReal weight);
 void Object_AccumulateBoneChainLength(const hkaSkeleton* skel, const hkQsTransform* poses, hkInt16 ancestor, hkInt16 bone,
                   hkReal* lengthOut, hkVector4* posOut);
@@ -371,7 +371,7 @@ void Object_BuildBonePairMapping(const void* data, const hkaSkeleton* skelA, con
     out->m_boneA1 = boneA1;
     out->m_boneB0 = boneB0;
     out->m_boneB1 = boneB1;
-    hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(data, poseA, boneA0, poseB, boneB0, &out->m_offset, 1e-5f, 1.0f);
+    hkaSkeletonMapperUtils_computeMappingTransform_2(data, poseA, boneA0, poseB, boneB0, &out->m_offset, 1e-5f, 1.0f);
 
     hkReal lenA;
     hkReal lenB;
@@ -384,7 +384,7 @@ void Object_BuildBonePairMapping(const void* data, const hkaSkeleton* skelA, con
     dirB.normalize3();
 
     __declspec(align(16)) hkQuaternion rot;
-    rot.ComputeValues_00cd9d10(dirB, dirA);
+    rot.hkQuaternion_setShortestRotation(dirB, dirA);
     *reinterpret_cast<LocalM128*>(&out->m_rotation) = *reinterpret_cast<const LocalM128*>(&rot);
     lenA = 1.0f / lenA;
     out->m_vScale.m_vComponents = _mm_set_ps1(lenA);
@@ -467,7 +467,7 @@ template <typename T> struct HkArrayLocalForm
     }
 };
 
-struct FUN_00ce9580
+struct hkaSkeletonMapperUtils_Params_View // src: XBOX_RETAIL_PDB 0x829c5310 (old: FUN_00ce9580)
 {
     int unk00;
     int unk04;
@@ -489,13 +489,14 @@ struct FUN_00ce9580
         int unk50;
     } tail;
 
-    FUN_00ce9580(const FUN_00ce9580& other);
+    hkaSkeletonMapperUtils_Params_View(const hkaSkeletonMapperUtils_Params_View& other);
 };
 
 // Copies scalar fields and tail from other, then deep-copies the three HkArrayLocalForm<HkElem8> members via their operator=.
 // @fnv 0x00ce9580
+// src: XBOX_RETAIL_PDB 0x829c5310
 // pdb: hkaSkeletonMapperUtils::Params::Params | hkaSkeletonMapperUtils.obj | retail, object-file run extension, low
-FUN_00ce9580::FUN_00ce9580(const FUN_00ce9580& other)
+hkaSkeletonMapperUtils_Params_View::hkaSkeletonMapperUtils_Params_View(const hkaSkeletonMapperUtils_Params_View& other)
     : unk00(other.unk00), unk04(other.unk04), unk08(other.unk08), unk0C(other.unk0C), unk10(other.unk10), arr14(),
       arr20(), arr2C(), unk38(other.unk38), unk39(other.unk39), tail(other.tail)
 {

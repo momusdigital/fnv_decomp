@@ -5,20 +5,20 @@
 #include "../../../../include/NiBinaryStream.h"
 #include "../../../../include/NiStream.h"
 
-extern "C" void* g_011f3f30;
+extern "C" void* NiStringPalette_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105548 (old: g_011f3f30)
 
-// Returns the address of the global g_011f3f30.
+// Returns the address of the global NiStringPalette_ms_RTTI.
 // @fnv 0x00a47140
 // src: COMMUNITY 0x00a47140
 void* __cdecl NiStringPalette_GetRTTI()
 {
-    return &g_011f3f30;
+    return &NiStringPalette_ms_RTTI;
 }
 
 void __cdecl _NiFreeAlias(void*);
 void __cdecl _delete(void*, unsigned int);
-extern int DAT_0109832c;
-struct S_00a47190 : NiObject
+extern int NiStringPalette_vftable; // src: EXE 0x0109832c (old: DAT_0109832c)
+struct NiStringPalette_View2 : NiObject // src: XBOX_RETAIL_PDB 0x82bb12a8 (old: S_00a47190)
 {
     void* m_08;
     int m_0C;
@@ -28,10 +28,10 @@ struct S_00a47190 : NiObject
 // Frees m_08, destroys the NiRefObject base, and deletes this with size 0x14 when flag bit 0 is set.
 // @fnv 0x00a47190
 // pdb: NiStringPalette::`scalar deleting destructor' | NiStringPalette.obj | retail, object-file gap fill, high
-void* S_00a47190::DestroyAndFree(unsigned int auiFlags)
+void* NiStringPalette_View2::DestroyAndFree(unsigned int auiFlags)
 {
     void* p = m_08;
-    *(void**)this = (void*)&DAT_0109832c;
+    *(void**)this = (void*)&NiStringPalette_vftable;
     _NiFreeAlias(p);
     this->NiRefObject::~NiRefObject();
     if (auiFlags & 1)
@@ -112,9 +112,9 @@ void S_00a47210::WriteToStream(NiStream& kStream)
     SerializeValue(kStream, m_uiSize);
 }
 
-struct S_00a470c0 : S_00a47190
+struct NiStringPalette_View : NiStringPalette_View2 // src: XBOX_RETAIL_PDB 0x82bb1170 (old: S_00a470c0)
 {
-    bool NiStringPalette_IsEqual(S_00a470c0* pkObject);
+    bool NiStringPalette_IsEqual(NiStringPalette_View* pkObject);
 };
 
 // Compares this object with another: checks the base comparison, matching m_0C and m_10, then byte-compares m_0C bytes at m_08; returns true if all match.
@@ -123,7 +123,7 @@ struct S_00a470c0 : S_00a47190
 // pdb: NiStringPalette::IsEqual | NiStringPalette.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool S_00a470c0::NiStringPalette_IsEqual(S_00a470c0* pkObject)
+bool NiStringPalette_View::NiStringPalette_IsEqual(NiStringPalette_View* pkObject)
 {
     if (IsSameAs(pkObject) && pkObject->m_0C == m_0C && pkObject->m_10 == m_10)
     {
@@ -159,30 +159,30 @@ fail:
     return false;
 }
 
-struct S_00a47150_Obj : NiObject
+struct NiStringPalette_View3 : NiObject // src: EXE 0x0109832c (old: S_00a47150_Obj)
 {
     void* m_08;
     int m_0C;
     int m_10;
-    S_00a47150_Obj() throw()
+    NiStringPalette_View3() throw()
     {
         m_08 = 0;
         m_0C = 0;
         m_10 = 0;
     }
-    virtual ~S_00a47150_Obj() throw();
+    virtual ~NiStringPalette_View3() throw();
 };
-// Allocates and constructs a new S_00a47150_Obj via its operator new and returns the pointer.
+// Allocates and constructs a new NiStringPalette_View3 via its operator new and returns the pointer.
 // @fnv 0x00a47150
 // src: EXE 0x00a47150
 // pdb: NiStringPalette::CreateObject | NiStringPalette.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-S_00a47150_Obj* __cdecl NiStringPalette_CreateObject()
+NiStringPalette_View3* __cdecl NiStringPalette_CreateObject()
 {
-    return new S_00a47150_Obj;
+    return new NiStringPalette_View3;
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl _NiMalloc_2(unsigned int size);
 __forceinline void NiBinaryStream::ReadComp(void* data, unsigned int byteCount, unsigned int componentSize)
 {
     unsigned int elementSize = componentSize;
@@ -205,7 +205,7 @@ void FUN_00a472b0_cls::ReadFromStream(NiStream* stream)
     stream->Istr().ReadComp(&m_uiCount0C, 4, 4);
     if (m_uiCount0C > 0)
     {
-        m_pBuf08 = _NiMalloc_00aa1070(m_uiCount0C);
+        m_pBuf08 = _NiMalloc_2(m_uiCount0C);
         stream->Istr().ReadComp(m_pBuf08, m_uiCount0C, 1);
     }
     stream->Istr().ReadComp(&m_uiExtra10, 4, 4);

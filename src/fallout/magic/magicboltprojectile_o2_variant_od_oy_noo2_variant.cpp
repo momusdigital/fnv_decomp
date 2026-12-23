@@ -11,9 +11,9 @@ struct FUN_00811930_shell : RefH
 {
     bool IsNotDeleted() const;
 };
-extern int DAT_011ae61c;
+extern int BoltShader_iSubSegments; // src: XBOX_RETAIL_PDB 0x83035920 (old: DAT_011ae61c)
 void BoltShader_SetSubSegmentCount(int value);
-struct FUN_008133d0_shell
+struct MagicBoltProjectile_View4 // src: XBOX_DEBUG_PDB 0x82b2d698 (confidence: medium) (old: FUN_008133d0_shell)
 {
     void MagicBoltProjectile_SetState(int value);
 };
@@ -37,16 +37,16 @@ struct xSound
     xSound();
     ~xSound();
     xSound& operator=(const xSound&);
-    bool FUN_00ad8ce0();
-    void FUN_00ad8d10();
-    bool FUN_00ad8b60(float, float, float);
-    void FUN_00ad8f20(void*);
-    bool FUN_00ad8830(bool);
+    bool BSSoundHandle_IsValid();
+    void BSSoundHandle_Release();
+    bool BSSoundHandle_SetPosition(float, float, float);
+    void BSSoundHandle_SetObjectToFollow(void*);
+    bool BSSoundHandle_Play(bool);
     int m_iWordAt00, m_iWordAt04, m_8;
 };
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 extern xFltSetting xg_11d16f8;
 extern xFltSetting xg_11d1c28;
@@ -67,20 +67,20 @@ struct xPtr
     void* Modelloader_GetReferencedThis();
     void* m_p;
 };
-int xFUN_0081e440(void*);
+int MagicProjectile_Clone3D(void*);
 struct xNodeA
 {
-    bool GetAppCulled_00456610();
+    bool NiAVObject_GetAppCulled();
 };
 struct xPC
 {
-    xNodeA* PlayerCharacter_Get3D_00950bb0(bool);
+    xNodeA* PlayerCharacter_Get3D_2(bool);
 };
 extern xPC* xg_pc_11dea3c;
 struct xAudio
 {
     static xAudio* BSAudio_QInstance();
-    struct xSound GetSoundHandleByFormID_00ad73b0(void*, unsigned int);
+    struct xSound BSAudio_GetSoundHandleByNumericID(void*, unsigned int);
 };
 struct xRefList
 {
@@ -91,14 +91,14 @@ struct xDH
     xRefList* GetOffset70Ptr();
 };
 extern xDH xg_11e0e80;
-void xFUN_0080fae0(float);
+void MagicProjectile_AddTrackedProjectile(float);
 struct xRadius
 {
-    float FUN_009b0bd0();
+    float BGSExplosion_GetForce();
 };
 struct xSndForm
 {
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
 };
 struct xEffect
 {
@@ -110,7 +110,7 @@ struct xCtl
 };
 struct xCell
 {
-    void FUN_00548230(void*, bool);
+    void TESObjectCELL_AddReference(void*, bool);
 };
 struct xOwner
 {
@@ -119,7 +119,7 @@ struct xOwner
 struct xA
 {
     virtual void a0();
-    virtual void FUN_00484b60(unsigned int);
+    virtual void TESForm_AddChange(unsigned int);
     int m_iWordAt04, m_8, m_iThirdValue, m_10, m_14;
 };
 struct xB
@@ -166,15 +166,15 @@ struct xProj : xBase
     xProj(xActorV* apCaster, int apSpell, int apDominantEffect, int apAVEffect, xP3 aOrigin, xP3 aRotation);
     xEffect* GetAVEffect();
     void MagicBoltProjectile_SetState(int);
-    xP3* FUN_00436aa0();
+    xP3* ExtraTalkingActor_Constructor();
     void TESObjectREFR_SetLocationOnReference(const xP3&);
     void InitEffect();
     void TESObjectREFR_Set3DSimple(void*);
     void MagicBoltProjectile_InitHavok();
-    xCtl* FUN_009306d0();
+    xCtl* MobileObject_GetCharController_2();
     xCell* FUN_008d6f30();
     void MagicProjectile_CheckShotBehindWall();
-    xActorV* FUN_009185e0();
+    xActorV* TrespassPackage_GetWarningMaxLevel();
 };
 // @fnv 0x00811980
 // pdb: MagicBoltProjectile::MagicBoltProjectile | MagicBoltProjectile.obj | debug, call graph, high
@@ -185,44 +185,44 @@ xProj::xProj(xActorV* apCaster, int apSpell, int apDominantEffect, int apAVEffec
 {
     xFUN_00811e00(*xg_11d16ec.Setting_Int());
     MagicBoltProjectile_SetState(0);
-    m_88 = ((xRadius*)GetAVEffect())->FUN_009b0bd0() * *xg_11d16f8.Setting_Float_00403e20();
+    m_88 = ((xRadius*)GetAVEffect())->BGSExplosion_GetForce() * *xg_11d16f8.Setting_Float_2();
     m_b0 = 0;
     m_c4 = 0;
     m_d4 = 0.0f;
-    if (apCaster->FUN_2c() == xg_player_11dea3c && xg_pc_11dea3c->PlayerCharacter_Get3D_00950bb0(true) &&
-        !xg_pc_11dea3c->PlayerCharacter_Get3D_00950bb0(true)->GetAppCulled_00456610())
+    if (apCaster->FUN_2c() == xg_player_11dea3c && xg_pc_11dea3c->PlayerCharacter_Get3D_2(true) &&
+        !xg_pc_11dea3c->PlayerCharacter_Get3D_2(true)->NiAVObject_GetAppCulled())
     {
-        xP3 POS = *FUN_00436aa0();
-        POS.z = POS.z + *xg_11d1ae4.Setting_Float_00403e20();
+        xP3 POS = *ExtraTalkingActor_Constructor();
+        POS.z = POS.z + *xg_11d1ae4.Setting_Float_2();
         TESObjectREFR_SetLocationOnReference(POS);
     }
-    xPtr OLD(xFUN_0081e440(GetAVEffect()));
+    xPtr OLD(MagicProjectile_Clone3D(GetAVEffect()));
     OLD.FUN_0066b0d0(0);
     InitEffect();
     TESObjectREFR_Set3DSimple(m_b4.Modelloader_GetReferencedThis());
     MagicBoltProjectile_InitHavok();
     xVec4 V(-xg_107a8b0, 0.0f, 0.0f, 0.0f);
-    FUN_009306d0()->bhkCharacterProxy_SetLinearVelocity(&V);
-    FUN_008d6f30()->FUN_00548230(this, false);
+    MobileObject_GetCharController_2()->bhkCharacterProxy_SetLinearVelocity(&V);
+    FUN_008d6f30()->TESObjectCELL_AddReference(this, false);
     MagicBoltProjectile_SetState(0);
     if (GetAVEffect()->BGSProjectile_GetExplosion())
     {
-        void* NAME = GetAVEffect()->BGSProjectile_GetExplosion()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        if (m_c8.FUN_00ad8ce0())
-            m_c8.FUN_00ad8d10();
+        void* NAME = GetAVEffect()->BGSProjectile_GetExplosion()->TESForm_GetFormID();
+        if (m_c8.BSSoundHandle_IsValid())
+            m_c8.BSSoundHandle_Release();
         if (m_c0.Modelloader_GetReferencedThis())
         {
-            m_c8 = xAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(NAME, 0x102);
-            xP3 POS2 = *FUN_00436aa0();
-            m_c8.FUN_00ad8b60(POS2.x, POS2.y, POS2.z);
-            m_c8.FUN_00ad8f20(m_c0.Modelloader_GetReferencedThis());
-            m_c8.FUN_00ad8830(true);
+            m_c8 = xAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID(NAME, 0x102);
+            xP3 POS2 = *ExtraTalkingActor_Constructor();
+            m_c8.BSSoundHandle_SetPosition(POS2.x, POS2.y, POS2.z);
+            m_c8.BSSoundHandle_SetObjectToFollow(m_c0.Modelloader_GetReferencedThis());
+            m_c8.BSSoundHandle_Play(true);
         }
     }
     MagicProjectile_CheckShotBehindWall();
-    void* SHOOTER = FUN_009185e0() ? FUN_009185e0()->FUN_2c() : 0;
+    void* SHOOTER = TrespassPackage_GetWarningMaxLevel() ? TrespassPackage_GetWarningMaxLevel()->FUN_2c() : 0;
     if (SHOOTER != xg_player_11dea3c)
-        xFUN_0080fae0(*xg_11d1758.Setting_Float_00403e20());
+        MagicProjectile_AddTrackedProjectile(*xg_11d1758.Setting_Float_2());
     else
     {
         xRefList* LIST = xg_11e0e80.GetOffset70Ptr();

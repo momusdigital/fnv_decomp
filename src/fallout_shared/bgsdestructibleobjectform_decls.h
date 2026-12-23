@@ -11,9 +11,9 @@ class TimeGlobal
     float FUN_0084d030();
 };
 extern TimeGlobal g_timeGlobal;
-extern Setting g_011c3ea4;
+extern Setting iNumHWThreads; // src: XBOX_RETAIL_PDB 0x82ffa730 (old: g_011c3ea4)
 
-extern BGSReconstructFormsInAllFilesMap g_011c4104;
+extern BGSReconstructFormsInAllFilesMap BGSDestructibleObjectForm_DestructibleObjects; // src: XBOX_RETAIL_PDB 0x82ffb3ec (old: g_011c4104)
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 class TaskQueueInterface
 {

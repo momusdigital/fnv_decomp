@@ -38,7 +38,7 @@ public:
     bool AStarSearch_NavMeshSearchNode_NavMeshSearchLink_GetPathToNode(AStarNodeType* pNode, unsigned int uiParam1,
         unsigned int uiParam2);
     bool Search(unsigned int uiParam1, unsigned int uiParam2, bool bUseBestNode);
-    void* __thiscall FUN_006b3850(unsigned int flags);
+    void* __thiscall AStarSearch_ScalarDeletingDestructor_3(unsigned int flags);
 };
 
 // Keep each matched template specialization with its primary declaration.
@@ -73,7 +73,7 @@ public:
     bool AStarSearch_NavMeshSearchNode_NavMeshSearchLink_GetPathToNode(AStarNodeType* pNode, unsigned int uiParam1,
         unsigned int uiParam2);
     bool Search(unsigned int uiParam1, unsigned int uiParam2, bool bUseBestNode);
-    void* __thiscall FUN_006b3850(unsigned int flags);
+    void* __thiscall AStarSearch_ScalarDeletingDestructor_3(unsigned int flags);
 };
 
 template <class NodeDataType> class AStarSearch<NodeDataType, NavMeshSearchLink>
@@ -108,7 +108,7 @@ public:
     bool AStarSearch_NavMeshSearchNode_NavMeshSearchLink_GetPathToNode(AStarNodeType* pNode, unsigned int uiParam1,
         unsigned int uiParam2);
     bool Search(unsigned int uiParam1, unsigned int uiParam2, bool bUseBestNode);
-    void* __thiscall FUN_006b3850(unsigned int flags);
+    void* __thiscall AStarSearch_ScalarDeletingDestructor_3(unsigned int flags);
 };
 
 template <>
@@ -131,7 +131,7 @@ public:
     AStarNodeType* ComputePath();
     bool AStarSearch_NavMeshSearchNode_NavMeshSearchLink_GetPathToNode(AStarNodeType*, unsigned int, unsigned int);
     bool Search(unsigned int, unsigned int, bool);
-    void* __thiscall FUN_006b3850(unsigned int);
+    void* __thiscall AStarSearch_ScalarDeletingDestructor_3(unsigned int);
 };
 
 #endif // FNV64_ASTARSEARCH_DEFINED

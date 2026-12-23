@@ -7,21 +7,22 @@
 #include "../../../../../../include/hkDataClassImpl.h"
 #include "../../../../../../include/hkBinaryTagfileReader.h"
 
-extern "C" void* DAT_010d6ce8;
+extern "C" void* hkBinaryTagfileReader_vftable; // src: EXE 0x010d6ce8 (old: DAT_010d6ce8)
 
-struct FUN_00dc5d30
+struct hkBinaryTagfileReader_View // src: XBOX_RETAIL_PDB 0x82ac2d10 (old: FUN_00dc5d30)
 {
     void* m_p;
     short m_usTrailingValue;
     short m_f;
-    FUN_00dc5d30();
+    hkBinaryTagfileReader_View();
 };
 
 // @fnv 0x00dc5d30
-FUN_00dc5d30::FUN_00dc5d30()
+// src: XBOX_RETAIL_PDB 0x82ac2d10
+hkBinaryTagfileReader_View::hkBinaryTagfileReader_View()
 {
     m_f = 1;
-    m_p = &DAT_010d6ce8;
+    m_p = &hkBinaryTagfileReader_vftable;
 }
 
 struct hkBinaryTagFileReaderVirtualObject
@@ -35,7 +36,7 @@ void __cdecl _FUN_00c856c0(void*, void*);
 // Not hkLargeBlockAllocator: 0x00dc6020 destroys a tagfile reader object (owned
 // object at +0x14, three hkArrays at +0x18/+0x24/+0x30) and tail-calls the hkIArchive
 // destructor body 0x00dd91f0 for the archive at +0. Real class name unknown.
-struct FUN_00dc6020_cls
+struct Reader_View2 // src: XBOX_RETAIL_PDB 0x82ac30f0 (old: FUN_00dc6020_cls)
 {
     void* m_p00;
     void* m_p04;
@@ -60,7 +61,7 @@ struct FUN_00dc6020_cls
 // @fnv 0x00dc6020
 // src: XBOX_RETAIL_PDB 0x00dc6020
 // pdb: Reader::~Reader | hkBinaryTagfileReader.obj | retail, call graph, high
-void FUN_00dc6020_cls::Reader_dtor()
+void Reader_View2::Reader_dtor()
 {
     if (m_p14)
         m_p14->FreeAllBlocks(1);
@@ -147,7 +148,7 @@ char* hkBinaryTagfileReader::Reader_readString()
     if (iLen > 0)
     {
         char* pcString = AllocateWithHeader(&readerHeap(hkMemoryRouter_getInstance()), iLen + 1);
-        ForwardCall_00dd90d0(pcString, iLen);
+        hkIArchive_readRaw(pcString, iLen);
         pcString[iLen] = 0;
         m_pStringFunctions.pushBack(pcString);
         return pcString;
@@ -427,7 +428,7 @@ __int64 hkBinaryTagfileReader::ReadVarInt()
     return uiValue;
 }
 
-struct FUN_00dc5d50_Local
+struct Reader_View // src: XBOX_RETAIL_PDB 0x82ac2fa8 (old: FUN_00dc5d50_Local)
 {
     void* unk00;
     void* unk04;
@@ -446,7 +447,7 @@ struct FUN_00dc5d50_Local
     void* unk38;
 
     void Reader_Reader(unsigned int, unsigned int);
-    void ProcessEntries_00dc6e50(unsigned int);
+    void Reader_readObjectTree(unsigned int);
     void Reader_dtor();
 };
 
@@ -457,9 +458,9 @@ struct FUN_00dc5d50_Local
 // pdb locals: reader
 unsigned int __stdcall hkBinaryTagfileReader_load(unsigned int a, unsigned int b, unsigned int c)
 {
-    FUN_00dc5d50_Local local;
+    Reader_View local;
     local.Reader_Reader(b, c);
-    local.ProcessEntries_00dc6e50(a);
+    local.Reader_readObjectTree(a);
     local.Reader_dtor();
     return a;
 }
@@ -491,7 +492,7 @@ struct S00dc5f30_HL
     unsigned int m_flags;
 };
 
-struct S00dc5f30_Obj
+struct Reader_View3 // src: XBOX_RETAIL_PDB 0x82ac2fa8 (old: S00dc5f30_Obj)
 {
     int unk00;
     int unk04;
@@ -505,7 +506,7 @@ struct S00dc5f30_Obj
 
     void Init(int, S00dc5f30_Tag);
 
-    S00dc5f30_Obj* Reader_Reader(int sr, int cont);
+    Reader_View3* Reader_Reader(int sr, int cont);
 };
 
 // Initializes the object with a0 and a1, sets m_p10 and m_n14, and adds three entries to the m_hl18 and m_hl24 lists.
@@ -513,7 +514,7 @@ struct S00dc5f30_Obj
 // src: XBOX_PDB 0x00dc5f30
 // pdb: Reader::Reader | hkBinaryTagfileReader.obj | retail, upstream name already matches, high
 // pdb params: sr, cont
-S00dc5f30_Obj* S00dc5f30_Obj::Reader_Reader(int sr, int cont)
+Reader_View3* Reader_View3::Reader_Reader(int sr, int cont)
 {
     Init(sr, S00dc5f30_Tag());
     m_p10 = (void*)cont;
@@ -640,7 +641,7 @@ class hkOstreamTF
   public:
     hkOstreamTF(void* pvBuffer, int iSize)
     {
-        FUN_00cb1600(pvBuffer, iSize);
+        hkErrStream_Constructor(pvBuffer, iSize);
     }
     void close()
     {
@@ -650,7 +651,7 @@ class hkOstreamTF
     {
         return ProcessAndReturnValue_00cc01c0(pcString);
     }
-    void FUN_00cb1600(void* buf, int bufSize);
+    void hkErrStream_Constructor(void* buf, int bufSize);
     void FUN_00cc00e0();
     hkOstreamTF& ProcessAndReturnValue_00cc01c0(const char* pcString);
     void* m_ppVirtualMethodTable;
@@ -666,7 +667,7 @@ class hkErrorTF
     virtual void v08();
     virtual int message(int eType, int aiSoundId, const char* pcDescription, const char* pcFile, int iLine);
 };
-extern hkErrorTF* DAT_01268360;
+extern hkErrorTF* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 struct hkDataObjectImplTF;
 struct MemberInfoTF
 {
@@ -687,10 +688,10 @@ class hkDataClassTF
     }
     void close()
     {
-        Object_DoNothing_00dba660();
+        hkDataClass_Destructor();
     }
     void SetField00(hkDataClassImpl* pkImpl);
-    void Object_DoNothing_00dba660();
+    void hkDataClass_Destructor();
     int ForwardCall_00dba730() const;
     void hkDataClass_getAllMemberInfo(hkArrayTFLocalForm<MemberInfoTF>& minfos) const;
     hkDataClassImpl* m_pClassImpl;
@@ -739,11 +740,11 @@ class hkDataObjectTF
     void hkDataObject_hkDataObject(hkDataObjectImplTF* pkImpl);
     void hkDataObject_ctor(const hkDataObjectTF& o);
     void ReleaseStorage_00dba7f0();
-    ValueRawTF* UpdateState_00dba870(ValueRawTF* out, const char* pcName);
+    ValueRawTF* hkDataObject_OperatorIndex(ValueRawTF* out, const char* pcName);
     ValueTF operator[](const char* pcName)
     {
         ValueRawTF raw;
-        return *UpdateState_00dba870(&raw, pcName);
+        return *hkDataObject_OperatorIndex(&raw, pcName);
     }
     hkDataObjectImplTF* getImplementation() const
     {
@@ -811,7 +812,7 @@ hkDataObjectTF hkBinaryTagfileReaderTF::Reader_readObject(int objectTag)
         unsigned int auiBuf[128];
         hkOstreamTF kOstr(auiBuf, sizeof(auiBuf));
         kOstr << "corrupt file";
-        if (DAT_01268360->message(3, 0x484994d5, (const char*)auiBuf, ".\\Tagfile\\Binary\\hkBinaryTagfileReader.cpp",
+        if (hkSingleton_s_instance_2->message(3, 0x484994d5, (const char*)auiBuf, ".\\Tagfile\\Binary\\hkBinaryTagfileReader.cpp",
                                   376))
             __debugbreak();
         kOstr.close();
@@ -829,7 +830,7 @@ hkDataObjectTF hkBinaryTagfileReaderTF::Reader_readObject(int objectTag)
         if (kUsedMembers[i])
         {
             ValueRawTF raw;
-            ValueRawTF* r = kObj.UpdateState_00dba870(&raw, kInfo.m_name);
+            ValueRawTF* r = kObj.hkDataObject_OperatorIndex(&raw, kInfo.m_name);
             Reader_readBinaryValue(r->m_pClassImpl, r->m_handle, kInfo);
         }
     }
@@ -953,7 +954,7 @@ struct TagClass
     void* object;
     int ForwardCall_00dba730();
     void hkDataClass_getAllMemberInfo(TagArray<TagMember>&);
-    void Object_DoNothing_00dba660();
+    void hkDataClass_Destructor();
 };
 struct TagReader
 {
@@ -1077,7 +1078,7 @@ void TagReader::Reader__readArrayItems(TagArrayRef* arr, int nelem)
         }
         members.releaseLocal();
         presentBits.releaseLocal();
-        pClassInfo.Object_DoNothing_00dba660();
+        pClassInfo.hkDataClass_Destructor();
         break;
     }
     }

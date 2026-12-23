@@ -11,8 +11,8 @@ template <class NodeDataType, class LinkDataType> struct AStarNode
 };
 // Returns true when the int at offset 0xdc of the node's m_p is zero, otherwise false.
 // @fnv 0x00995800
-// src: XBOX_PDB 0x00995800
-bool CombatPlanner::IsGoalNode_00995800(const AStarNode<CombatPlanNode*, CombatPlanLink*>* apNode)
+// src: XBOX_RETAIL_PDB 0x8270c178 (was XBOX_PDB)
+bool CombatPlanner::IsGoalNode(const AStarNode<CombatPlanNode*, CombatPlanLink*>* apNode)
 {
     if (*(const int*)((const char*)apNode->m_p + 0xdc) == 0)
         return true;
@@ -39,7 +39,7 @@ struct CPCondList
     CPCond* m_pkItem;
     CPCondList* m_pkNext;
     CPCond** FUN_006815c0();
-    CPCondList* FUN_0062d990();
+    CPCondList* TriggerEntry_QNextEntry();
 };
 
 struct CPEntry
@@ -69,7 +69,7 @@ class CPNode
 class CPGoals
 {
   public:
-    void FUN_006ecd40(class FUN_00995760_Aim* pkAim);
+    void FUN_006ecd40(class CombatPlanLinkData_View* pkAim);
 };
 
 class CPOwner
@@ -104,48 +104,48 @@ struct CPActionList
 CPActionList* CombatAction_GetActionsForTargetState(int iCond);
 bool IsValidCode(CPTarget* pkTarget);
 
-class FUN_00995760_Aim
+class CombatPlanLinkData_View // src: XBOX_DEBUG_PDB 0x82d55a50 (old: FUN_00995760_Aim)
 {
   public:
     int m_iValue;
-    FUN_00995760_Aim();
+    CombatPlanLinkData_View();
 };
 
-class FUN_004b0680_Pair
+class BSAnimNoteReceiver_BSAnimNoteReceiverType_View2 // src: XBOX_DEBUG_PDB 0x825dcf80 (confidence: medium) (old: FUN_004b0680_Pair)
 {
   public:
     int m_iKey;
     int m_iNext;
-    FUN_004b0680_Pair(int iItem, int iNext);
+    BSAnimNoteReceiver_BSAnimNoteReceiverType_View2(int iItem, int iNext);
 };
 
-class FUN_00994e60_State
+class CombatWorldStateArray_View // src: XBOX_DEBUG_PDB 0x82d77440 (old: FUN_00994e60_State)
 {
   public:
     int unk00[57];
-    FUN_00994e60_State(CombatPlanner::WorldState* pkState);
+    CombatWorldStateArray_View(CombatPlanner::WorldState* pkState);
     int CombatWorldStateArray_GetStateValue(CPTarget* pkFrom, CPTarget* pkTo);
     void CombatWorldStateArray_ApplyWorldState(int aeWorldState, int aiDesiredValue);
     bool CombatWorldStateArray_IsTrue(int aeWorldState, int aiDesiredValue);
-    void AppendPair(FUN_004b0680_Pair* pkPair, void* pvValue);
+    void AppendPair(BSAnimNoteReceiver_BSAnimNoteReceiverType_View2* pkPair, void* pvValue);
 };
 
-class FUN_00995780_Plan
+class CombatPlanLink_View // src: XBOX_DEBUG_PDB 0x82d55a68 (old: FUN_00995780_Plan)
 {
   public:
     int unk00;
     int unk04;
     int unk08;
     int m_iAim;
-    FUN_00995780_Plan(CPAction* apAction, CPTarget* aiDesiredValue, void* apParentNode);
+    CombatPlanLink_View(CPAction* apAction, CPTarget* aiDesiredValue, void* apParentNode);
 };
 
 struct CPOutItem
 {
     int unk00;
     float m_fCost;
-    FUN_00994e60_State* m_pkState;
-    FUN_00995780_Plan* m_pkPlan;
+    CombatWorldStateArray_View* m_pkState;
+    CombatPlanLink_View* m_pkPlan;
 };
 
 class CPOutArray
@@ -181,7 +181,7 @@ bool CombatPlanner::ExpandNode(CPNode* apNode, CPOutArray* apRetNodes)
                 CPTarget* pkTarget = pkCond->FUN_00726070();
                 if (IsValidCode(pkTarget))
                     pkTarget = apNode->m_pUserData->GetCombatGoal(pkTarget);
-                FUN_00995760_Aim kAim;
+                CombatPlanLinkData_View kAim;
                 ((CPOwner*)field_2058)->FUN_005e3fc0()->FUN_006ecd40(&kAim);
                 if (bValid)
                 {
@@ -190,9 +190,9 @@ bool CombatPlanner::ExpandNode(CPNode* apNode, CPOutArray* apRetNodes)
                         float fActionCost = pkAction->GetCost(((CPOwner*)field_2058), pkTarget);
                         if (fActionCost < DAT_0108dbf0)
                         {
-                            FUN_00994e60_State* pkState =
-                                new (field_20b8.ScrapHeap_Allocate(sizeof(FUN_00994e60_State), DAT_010a2720))
-                                    FUN_00994e60_State(&field_205c);
+                            CombatWorldStateArray_View* pkState =
+                                new (field_20b8.ScrapHeap_Allocate(sizeof(CombatWorldStateArray_View), DAT_010a2720))
+                                    CombatWorldStateArray_View(&field_205c);
 
                             CPCondList* pkEffect = pkAction->FUN_007d6bb0();
                             while (pkEffect && *pkEffect->FUN_006815c0())
@@ -200,7 +200,7 @@ bool CombatPlanner::ExpandNode(CPNode* apNode, CPOutArray* apRetNodes)
                                 CPCond* pkEffectCond = *pkEffect->FUN_006815c0();
                                 int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkEffectCond->FUN_00726070(), pkTarget);
                                 pkState->CombatWorldStateArray_ApplyWorldState(pkEffectCond->Modelloader_GetReferencedThis(), iCondValue);
-                                pkEffect = pkEffect->FUN_0062d990();
+                                pkEffect = pkEffect->TriggerEntry_QNextEntry();
                             }
 
                             CPCondList* pkSide = pkAction->FUN_00409140();
@@ -209,7 +209,7 @@ bool CombatPlanner::ExpandNode(CPNode* apNode, CPOutArray* apRetNodes)
                                 CPCond* pkSideCond = *pkSide->FUN_006815c0();
                                 int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkSideCond->FUN_00726070(), pkTarget);
                                 pkState->CombatWorldStateArray_ApplyWorldState(pkSideCond->Modelloader_GetReferencedThis(), iCondValue);
-                                pkSide = pkSide->FUN_0062d990();
+                                pkSide = pkSide->TriggerEntry_QNextEntry();
                             }
 
                             for (unsigned int j = 0; j < apNode->m_pUserData->m_uiNumEntries; j++)
@@ -218,8 +218,8 @@ bool CombatPlanner::ExpandNode(CPNode* apNode, CPOutArray* apRetNodes)
                                 int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkGoalCond->FUN_00726070(), pkTarget);
                                 if (!pkState->CombatWorldStateArray_IsTrue(pkGoalCond->Modelloader_GetReferencedThis(), iCondValue))
                                     pkState->AppendPair(
-                                        new (field_20b8.ScrapHeap_Allocate(sizeof(FUN_004b0680_Pair), DAT_010a2720))
-                                            FUN_004b0680_Pair(pkGoalCond->Modelloader_GetReferencedThis(), iCondValue),
+                                        new (field_20b8.ScrapHeap_Allocate(sizeof(BSAnimNoteReceiver_BSAnimNoteReceiverType_View2), DAT_010a2720))
+                                            BSAnimNoteReceiver_BSAnimNoteReceiverType_View2(pkGoalCond->Modelloader_GetReferencedThis(), iCondValue),
                                         apNode->m_pUserData->m_aEntries[j].m_pAssociatedData);
                             }
 
@@ -230,10 +230,10 @@ bool CombatPlanner::ExpandNode(CPNode* apNode, CPOutArray* apRetNodes)
                                 int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkPreCond->FUN_00726070(), pkTarget);
                                 if (!pkState->CombatWorldStateArray_IsTrue(pkPreCond->Modelloader_GetReferencedThis(), iCondValue))
                                     pkState->AppendPair(
-                                        new (field_20b8.ScrapHeap_Allocate(sizeof(FUN_004b0680_Pair), DAT_010a2720))
-                                            FUN_004b0680_Pair(pkPreCond->Modelloader_GetReferencedThis(), iCondValue),
+                                        new (field_20b8.ScrapHeap_Allocate(sizeof(BSAnimNoteReceiver_BSAnimNoteReceiverType_View2), DAT_010a2720))
+                                            BSAnimNoteReceiver_BSAnimNoteReceiverType_View2(pkPreCond->Modelloader_GetReferencedThis(), iCondValue),
                                         pkState);
-                                pkRequire = pkRequire->FUN_0062d990();
+                                pkRequire = pkRequire->TriggerEntry_QNextEntry();
                             }
 
                             fActionCost += m_fPathingCostCur;
@@ -246,9 +246,9 @@ bool CombatPlanner::ExpandNode(CPNode* apNode, CPOutArray* apRetNodes)
                                 pkResult->m_pkState = pkState;
                                 pkResult->m_fCost = 0.0f;
                             case 1: {
-                                FUN_00995780_Plan* pkPlan =
-                                    new (field_20b8.ScrapHeap_Allocate(sizeof(FUN_00995780_Plan), DAT_010a2720))
-                                        FUN_00995780_Plan(pkAction, pkTarget,
+                                CombatPlanLink_View* pkPlan =
+                                    new (field_20b8.ScrapHeap_Allocate(sizeof(CombatPlanLink_View), DAT_010a2720))
+                                        CombatPlanLink_View(pkAction, pkTarget,
                                                           apNode->m_pUserData->m_aEntries[i].m_pAssociatedData);
                                 pkPlan->m_iAim = kAim.m_iValue;
                                 pkResult->m_pkPlan = pkPlan;

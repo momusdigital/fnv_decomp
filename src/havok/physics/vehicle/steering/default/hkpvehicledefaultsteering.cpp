@@ -17,19 +17,19 @@ extern "C" LocalM128 _mm_add_ss(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 extern "C" void _mm_store_ss(float* p, LocalM128 a);
 
-struct S00e43f70_Vec
+struct hkVector4_View27 // src: XBOX_DEBUG_PDB 0x82823440 (old: S00e43f70_Vec)
 {
     LocalM128 q;
     void hkVector4_setRotatedDir(const void* quat, const void* direction);
 };
 
-struct S00e43f70_Obj
+struct hkpVehicleDefaultSteering_View2 // src: XBOX_RETAIL_PDB 0x82b59b70 (old: S00e43f70_Obj)
 {
     int unk00;
     int unk04;
     float unk08;
     float unk0c;
-    void hkpVehicleDefaultSteering_calcMainSteeringAngle(int deltaTime, char* vehicle, S00e43f70_Obj* filteredInfoOutput, float* steeringOutput);
+    void hkpVehicleDefaultSteering_calcMainSteeringAngle(int deltaTime, char* vehicle, hkpVehicleDefaultSteering_View2* filteredInfoOutput, float* steeringOutput);
 };
 
 // Stores a scaled product of two floats into a3, scaling it down when the dot product of two vectors exceeds the threshold in unk0c.
@@ -38,10 +38,10 @@ struct S00e43f70_Obj
 // pdb: hkpVehicleDefaultSteering::calcMainSteeringAngle | hkpVehicleDefaultSteering.obj | retail, upstream name already matches, high
 // pdb params: deltaTime, vehicle, filteredInfoOutput, steeringOutput
 // pdb locals: forward_ws
-void S00e43f70_Obj::hkpVehicleDefaultSteering_calcMainSteeringAngle(int deltaTime, char* vehicle, S00e43f70_Obj* filteredInfoOutput, float* steeringOutput)
+void hkpVehicleDefaultSteering_View2::hkpVehicleDefaultSteering_calcMainSteeringAngle(int deltaTime, char* vehicle, hkpVehicleDefaultSteering_View2* filteredInfoOutput, float* steeringOutput)
 {
     *steeringOutput = filteredInfoOutput->unk08 * unk08;
-    S00e43f70_Vec v;
+    hkVector4_View27 v;
     v.hkVector4_setRotatedDir(*(char**)(vehicle + 0x18) + 0xf0, *(char**)(vehicle + 0x1c) + 0x40);
     LocalM128 w = _mm_load_ps((const float*)(*(char**)(vehicle + 0x18) + 0x1b0));
     LocalM128 p = _mm_mul_ps(w, v.q);
@@ -72,7 +72,7 @@ class hkBaseE440
     virtual void vfn_10(float t, int a, int b, hkOutputE440* out);
 };
 
-class hkMaskedE440 : public hkBaseE440
+class hkpVehicleDefaultSteering_View4 : public hkBaseE440 // src: XBOX_RETAIL_PDB 0x82b59c00 (old: hkMaskedE440)
 {
   public:
     int unk04[3];
@@ -86,7 +86,7 @@ class hkMaskedE440 : public hkBaseE440
 // src: HAVOK_LIB 0x00e44010
 // pdb: hkpVehicleDefaultSteering::calcSteering | hkpVehicleDefaultSteering.obj | retail, upstream name already matches, high
 // pdb params: deltaTime, vehicle, filteredInfoOutput, steeringOutput
-void hkMaskedE440::hkpVehicleDefaultSteering_calcSteering(float deltaTime, int vehicle, int filteredInfoOutput, hkOutputE440* steeringOutput)
+void hkpVehicleDefaultSteering_View4::hkpVehicleDefaultSteering_calcSteering(float deltaTime, int vehicle, int filteredInfoOutput, hkOutputE440* steeringOutput)
 {
     vfn_10(deltaTime, vehicle, filteredInfoOutput, steeringOutput);
     for (int i = 0; i < m_numMask; i++)

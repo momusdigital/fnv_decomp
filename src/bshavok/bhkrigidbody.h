@@ -5,13 +5,13 @@
 #include "../../include/bhkRigidBody.h"
 
 #include "bhkrigidbody_worker_decls.h"
-extern NiRTTI DAT_012681c0;
+extern NiRTTI bhkRigidBody_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe98c (old: DAT_012681c0)
 
 #pragma optimize("", off)
 // @fnv 0x0056d530
 const NiRTTI* bhkRigidBody::GetRTTI() const
 {
-    return &DAT_012681c0;
+    return &bhkRigidBody_ms_RTTI;
 }
 
 // @fnv 0x0056d540
@@ -32,9 +32,9 @@ void bhkRigidBody::SetPosition(const NiPoint3& arPos)
         hkpRigidBody* body = (hkpRigidBody*)phkObject;
         if (body)
         {
-            ((void(__thiscall*)(bhkRigidBody*))NiD3DDefaultShader::SetShaderName)(this);
+            ((void(__thiscall*)(bhkRigidBody*))NiD3DDefaultShader_View::SetShaderName)(this);
             body->SetWorldPosition(arPos);
-            ((void(__thiscall*)(bhkRigidBody*))NiD3DDefaultShader::SetShaderName)(this);
+            ((void(__thiscall*)(bhkRigidBody*))NiD3DDefaultShader_View::SetShaderName)(this);
         }
     }
 }
@@ -49,9 +49,9 @@ void bhkRigidBody::SetRotation(const NiQuaternion& arRot)
         hkpRigidBody* body = (hkpRigidBody*)phkObject;
         if (body)
         {
-            ((void(__thiscall*)(bhkRigidBody*))NiD3DDefaultShader::SetShaderName)(this);
+            ((void(__thiscall*)(bhkRigidBody*))NiD3DDefaultShader_View::SetShaderName)(this);
             body->SetBodyOrientation(arRot);
-            ((void(__thiscall*)(bhkRigidBody*))NiD3DDefaultShader::SetShaderName)(this);
+            ((void(__thiscall*)(bhkRigidBody*))NiD3DDefaultShader_View::SetShaderName)(this);
         }
     }
 }
@@ -70,7 +70,7 @@ __forceinline const __m128& bhkRigidBody::PositionVector()
 {
     if (this && phkObject)
         return ((hkpRigidBodyMotionView*)phkObject)->m_vContactPosition;
-    return *(__m128*)&DAT_01267e30;
+    return *(__m128*)&hkVector4Zero;
 }
 #pragma optimize("t", on)
 // @fnv 0x00c8d0f0
@@ -86,7 +86,7 @@ __forceinline const __m128& bhkRigidBody::RotationVector()
 {
     if (this && phkObject)
         return ((hkpRigidBodyMotionView*)phkObject)->m_rotation;
-    return *(__m128*)&DAT_012683b0;
+    return *(__m128*)&hkQuaternionIdentity;
 }
 #pragma optimize("t", on)
 // @fnv 0x00c8d130
@@ -128,7 +128,7 @@ __forceinline const __m128& bhkRigidBody::FUN_00c8d240()
 {
     if (this && phkObject)
         return ((hkpRigidBodyMotionView*)phkObject)->m_vCenterOfMass1;
-    return *(__m128*)&DAT_01267e30;
+    return *(__m128*)&hkVector4Zero;
 }
 #pragma optimize("t", on)
 // @fnv 0x00c8d240
@@ -145,7 +145,7 @@ __forceinline const __m128& bhkRigidBody::GetCenterOfMassLocal_00c8d200()
 {
     if (this && phkObject)
         return ((hkpRigidBodyMotionView*)phkObject)->m_vCenterOfMassLocal;
-    return *(__m128*)&DAT_01267e30;
+    return *(__m128*)&hkVector4Zero;
 }
 #pragma optimize("t", on)
 // @fnv 0x00c8d200

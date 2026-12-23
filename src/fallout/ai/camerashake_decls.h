@@ -21,5 +21,5 @@ class FileFinder
     static FILE_LOCATION Exist(const char*, char*, unsigned int, unsigned int);
 };
 extern ModelLoader* g_modelLoader;
-extern NiNode* DAT_011dfecc;
+extern NiNode* pShakeNode; // src: XBOX_RETAIL_PDB 0x83078e54 (old: DAT_011dfecc)
 extern "C" int __cdecl sprintf_s(char*, unsigned int, const char*, ...);

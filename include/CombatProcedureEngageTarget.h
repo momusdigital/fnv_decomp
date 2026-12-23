@@ -40,8 +40,8 @@ public:
     Actor* GetActor();
     Actor* GetTarget();
     Actor* CombatProcedure_GetAttacker();
-    Actor* GetTarget_00996e00();
-    void SetMoveMode_00996e20(int mode);
+    Actor* CombatProcedure_GetTarget();
+    void CombatProcedure_SetMoveMode(int mode);
     void ClearMoveMode();
     bool CheckAndApply(bool mode);
     Ref* GetRef();

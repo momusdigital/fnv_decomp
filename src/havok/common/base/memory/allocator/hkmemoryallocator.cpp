@@ -63,10 +63,10 @@ struct SFun00cbf280Args
  * Slot +0x00 is modelled as the destructor, which is the usual MSVC arrangement
  * (inference: this unit gives no evidence about it).
  */
-class CFun00cbf280Owner
+class hkMemoryAllocator_View2 // src: XBOX_RETAIL_PDB 0x82997038 (old: CFun00cbf280Owner)
 {
   public:
-    virtual ~CFun00cbf280Owner();
+    virtual ~hkMemoryAllocator_View2();
 
     /* +0x04, +0x08: unknown, unreferenced by this unit. */
     virtual void* VtblSlot04();
@@ -108,7 +108,7 @@ class CFun00cbf280Owner
 // src: HAVOK_LIB 0x00cbf280
 // pdb: hkMemoryAllocator::bufRealloc | hkMemoryAllocator.obj | retail, upstream name already matches, high
 // pdb params: pold, oldNumBytes, reqBytesInOut
-void* CFun00cbf280Owner::hkMemoryAllocator_bufRealloc(void* pold, int oldNumBytes, SFun00cbf280Args* reqBytesInOut)
+void* hkMemoryAllocator_View2::hkMemoryAllocator_bufRealloc(void* pold, int oldNumBytes, SFun00cbf280Args* reqBytesInOut)
 {
     void* dest = this->Reserve(reqBytesInOut);
 
@@ -123,20 +123,20 @@ void* CFun00cbf280Owner::hkMemoryAllocator_bufRealloc(void* pold, int oldNumByte
     return dest;
 }
 
-extern int DAT_010c3b30;
+extern int hkMemoryAllocator_vftable; // src: EXE 0x010c3b30 (old: DAT_010c3b30)
 
-struct FUN_00cbf1a0_cls
+struct hkMemoryAllocator_View5 // src: XBOX_RETAIL_PDB 0x82996f38 (confidence: medium) (old: FUN_00cbf1a0_cls)
 {
     int m_vptr00;
 
-    void UpdateFields_00cbf1a0();
+    void hkMemoryAllocator_Destructor();
 };
 
 // @fnv 0x00cbf1a0
-// src: GUESS 0x00cbf1a0 (confidence: low)
-void FUN_00cbf1a0_cls::UpdateFields_00cbf1a0()
+// src: XBOX_RETAIL_PDB 0x82996f38 (confidence: medium)
+void hkMemoryAllocator_View5::hkMemoryAllocator_Destructor()
 {
-    m_vptr00 = (int)&DAT_010c3b30;
+    m_vptr00 = (int)&hkMemoryAllocator_vftable;
 }
 
 struct BhkTarget
@@ -154,7 +154,7 @@ void* BhkTarget::CallVirtual1WithDereferencedArg(void** p)
     return this->v1(*p);
 }
 
-class FUN_00cbf1e0_cls
+class hkMemoryAllocator_View7 // src: XBOX_RETAIL_PDB 0x82996f70 (old: FUN_00cbf1e0_cls)
 {
   public:
     virtual void f0();
@@ -168,7 +168,7 @@ class FUN_00cbf1e0_cls
 // src: HAVOK_LIB 0x00cbf1e0
 // pdb: hkMemoryAllocator::blockAllocBatch | hkMemoryAllocator.obj | retail, upstream name already matches, high
 // pdb params: ptrsOut, numPtrs, blockSize
-void FUN_00cbf1e0_cls::hkMemoryAllocator_blockAllocBatch(void** ptrsOut, int numPtrs, void* blockSize)
+void hkMemoryAllocator_View7::hkMemoryAllocator_blockAllocBatch(void** ptrsOut, int numPtrs, void* blockSize)
 {
     for (int i = 0; i < numPtrs; ++i)
     {

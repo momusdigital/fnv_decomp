@@ -59,7 +59,7 @@ class TESDataHandler
     bool LoadDescriptionForForm();
 };
 extern TESDataHandler* g_dataHandler;
-extern NiTPointerMap<unsigned int, TESObjectREFR*>* DAT_011c40b0;
+extern NiTPointerMap<unsigned int, TESObjectREFR*>* TESFile_pOwnedTempIDMap; // src: XBOX_RETAIL_PDB 0x8306412c (old: DAT_011c40b0)
 class TESWorldSpace
 {
   public:

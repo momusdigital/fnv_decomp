@@ -210,8 +210,8 @@ const NiFrustum& NiCamera::GetViewFrustum() const
 }
 #pragma optimize("", on)
 
-extern int DAT_0109cb9c;
-void __fastcall ReleaseStorage_00a5a390(void* pThis);
+extern int NiCamera_vftable; // src: EXE 0x0109cb9c (old: DAT_0109cb9c)
+void __fastcall NiAVObject_Destructor(void* pThis);
 
 #include "../../../../include/NiMemObject.h"
 
@@ -219,8 +219,8 @@ void __fastcall ReleaseStorage_00a5a390(void* pThis);
 // pdb: NiCamera::~NiCamera | NiCamera.obj | debug, object-file run extension, low
 void* __fastcall DestroyCamera(int* pThis, int, unsigned int flags)
 {
-    *pThis = (int)&DAT_0109cb9c;
-    ReleaseStorage_00a5a390(pThis);
+    *pThis = (int)&NiCamera_vftable;
+    NiAVObject_Destructor(pThis);
     if (flags & 1)
         NiMemObject::operator delete(pThis, 0x114);
     return pThis;
@@ -303,15 +303,15 @@ void FormatCameraPort();
 
 struct NiPoint3ViewerProxy
 {
-    char* GetViewerString_00a59af0(char const* pPrefix);
+    char* NiPoint3_GetViewerString(char const* pPrefix);
 };
 
 extern char const* const g_011f5e6c_arg1;
 
-char* __cdecl _FUN_00a7d330(char const* value);
-char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
+char* __cdecl NiGetViewerString_2(char const* value);
+char* __cdecl NiGetViewerString_9(char const* name, float value);
 
-struct FUN_00a71920_shell
+struct NiCamera_View8 // src: XBOX_RETAIL_PDB 0x82c03800 (old: FUN_00a71920_shell)
 {
     void NiCamera_GetViewerStrings(StrArr* pkStrings);
 };
@@ -320,7 +320,7 @@ struct FUN_00a71920_shell
 // src: XBOX_PDB 0x00a71920
 // pdb: NiCamera::GetViewerStrings | NiCamera.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
+void NiCamera_View8::NiCamera_GetViewerStrings(StrArr* pkStrings)
 {
     reinterpret_cast<CameraViewerAppender*>(this)->AppendViewerStrings(pkStrings);
 
@@ -328,7 +328,7 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
     unsigned int index;
     unsigned int size;
 
-    value = _FUN_00a7d330(g_011f5e6c_arg1);
+    value = NiGetViewerString_2(g_011f5e6c_arg1);
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
@@ -356,7 +356,7 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
     point.x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x68);
     point.y = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x74);
     point.z = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x80);
-    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->GetViewerString_00a59af0("m_kWorldDir");
+    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->NiPoint3_GetViewerString("m_kWorldDir");
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
@@ -366,7 +366,7 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
     point.x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x6c);
     point.y = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x78);
     point.z = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x84);
-    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->GetViewerString_00a59af0("m_kWorldUp");
+    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->NiPoint3_GetViewerString("m_kWorldUp");
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
@@ -376,21 +376,21 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
     point.x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x70);
     point.y = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x7c);
     point.z = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x88);
-    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->GetViewerString_00a59af0("m_kWorldRight");
+    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->NiPoint3_GetViewerString("m_kWorldRight");
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
         pkStrings->SetSize(static_cast<unsigned int>(pkStrings->m_usGrowBy) + index);
     pkStrings->SetAt(index, value);
 
-    value = NiGetViewerString_00a7d550("m_fMinNearPlaneDist", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xf8));
+    value = NiGetViewerString_9("m_fMinNearPlaneDist", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xf8));
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
         pkStrings->SetSize(static_cast<unsigned int>(pkStrings->m_usGrowBy) + index);
     pkStrings->SetAt(index, value);
 
-    value = NiGetViewerString_00a7d550("m_fMaxFarNearRatio", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xfc));
+    value = NiGetViewerString_9("m_fMaxFarNearRatio", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xfc));
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
@@ -660,10 +660,10 @@ bool ScreenCamera::ProjectToScreen(const NiPoint3& kPt, float& fBx, float& fBy, 
     return false;
 }
 
-class FUN_00a6ff10_StandIn
+class NiDynamicEffect_View // src: XBOX_DEBUG_PDB 0x83931f30 (old: FUN_00a6ff10_StandIn)
 {
   public:
-    bool FUN_00a59f00(NiStream& stream);
+    bool NiAVObject_RegisterStreamables(NiStream& stream);
     bool NiDynamicEffect_RegisterStreamables(NiStream& kStream);
 };
 
@@ -671,9 +671,9 @@ class FUN_00a6ff10_StandIn
 // src: XBOX_PDB 0x00a6ff10
 // pdb: NiDynamicEffect::RegisterStreamables | NiDynamicEffect.obj | debug, upstream name already matches, high
 // pdb params: kStream
-bool FUN_00a6ff10_StandIn::NiDynamicEffect_RegisterStreamables(NiStream& kStream)
+bool NiDynamicEffect_View::NiDynamicEffect_RegisterStreamables(NiStream& kStream)
 {
-    return FUN_00a59f00(kStream);
+    return NiAVObject_RegisterStreamables(kStream);
 }
 
 struct NiCameraHack : NiCamera
@@ -765,7 +765,7 @@ static inline float CamAbs(float fValue)
     return float(fabs(fValue));
 }
 
-struct FUN_00a6fdb0_t : public NiCamera
+struct NiCamera_View6 : public NiCamera // src: XBOX_DEBUG_PDB 0x83940730 (old: FUN_00a6fdb0_t)
 {
     bool NiCamera_WorldPtToScreenPt3(const NiPoint3& kPt, float& fBx, float& fBy, float& fBz, float fZeroTolerance) const;
 };
@@ -776,7 +776,7 @@ struct FUN_00a6fdb0_t : public NiCamera
 // pdb: NiCamera::WorldPtToScreenPt3 | NiCamera.obj | debug, call graph (shared callers), high
 // pdb params: kPt, fBx, fBy, fBz, fZeroTolerance
 // pdb locals: bret, fW, fInvW
-bool FUN_00a6fdb0_t::NiCamera_WorldPtToScreenPt3(const NiPoint3& kPt, float& fBx, float& fBy, float& fBz,
+bool NiCamera_View6::NiCamera_WorldPtToScreenPt3(const NiPoint3& kPt, float& fBx, float& fBy, float& fBz,
                                           float fZeroTolerance) const
 {
     bool bResult = false;
@@ -1121,7 +1121,7 @@ union FUN_00a70f60_FloatBits
     unsigned int i;
 };
 
-struct FUN_00a70f60_Obj
+struct NiCamera_View7 // src: XBOX_RETAIL_PDB 0x82c021f8 (old: FUN_00a70f60_Obj)
 {
     void __thiscall NiCamera_CopyMembers(NiCamera* pkDest, int kCloning);
 };
@@ -1132,11 +1132,11 @@ struct FUN_00a70f60_Obj
 // pdb: NiCamera::CopyMembers | NiCamera.obj | retail, upstream name already matches, high
 // pdb params: pkDest, kCloning
 // pdb locals: uiDestSize
-void __thiscall FUN_00a70f60_Obj::NiCamera_CopyMembers(NiCamera* pkDest, int kCloning)
+void __thiscall NiCamera_View7::NiCamera_CopyMembers(NiCamera* pkDest, int kCloning)
 {
     NiCamera* source = reinterpret_cast<NiCamera*>(this);
 
-    source->NiAVObject::CopyMembers_00a5ac90(pkDest, *reinterpret_cast<CloningProcess*>(kCloning));
+    source->NiAVObject::NiAVObject_CopyMembers(pkDest, *reinterpret_cast<CloningProcess*>(kCloning));
 
     FUN_00ec44d0(reinterpret_cast<char*>(pkDest) + 0x9C, reinterpret_cast<char*>(source) + 0x9C, 0x40);
 

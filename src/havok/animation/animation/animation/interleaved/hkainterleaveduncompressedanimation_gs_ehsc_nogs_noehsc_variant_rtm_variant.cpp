@@ -91,12 +91,12 @@ __forceinline void hkQsTransform::setInterpolate4(const hkQsTransform& a, const 
     v.setMul4(hkSimdReal(signedT), reinterpret_cast<const hkVector4&>(b.m_rotation));
     v.addMul4(hkSimdReal(oneMinusT), reinterpret_cast<const hkVector4&>(a.m_rotation));
     reinterpret_cast<hkVector4&>(out) = v;
-    out.normalize_005611c0();
+    out.hkQuaternion_normalize_2();
 
     m_rotation = out;
 }
 
-struct S00e3f9b0_Anim : public hkaInterleavedUncompressedAnimation
+struct hkaInterleavedUncompressedAnimation_View2 : public hkaInterleavedUncompressedAnimation // src: XBOX_RETAIL_PDB 0x82b54c38 (old: S00e3f9b0_Anim)
 {
     void hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const;
     void hkaInterleavedUncompressedAnimation_sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransform* transformTracksOut) const;
@@ -107,7 +107,7 @@ struct S00e3f9b0_Anim : public hkaInterleavedUncompressedAnimation
 // pdb: hkaInterleavedUncompressedAnimation::sampleIndividualTransformTracks | hkaInterleavedUncompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: time, tracks, numTracks, transformTracksOut
 // pdb locals: frame, delta
-void S00e3f9b0_Anim::hkaInterleavedUncompressedAnimation_sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks,
+void hkaInterleavedUncompressedAnimation_View2::hkaInterleavedUncompressedAnimation_sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks,
                                   hkQsTransform* transformTracksOut) const
 {
     int frame;

@@ -66,7 +66,7 @@ struct BB7290Entry
     int unk1C;
 };
 
-class BB7290Owner
+class BSDistantTreeShaderProperty // src: XBOX_RETAIL_PDB 0x828dc410 (old: BB7290Owner)
 {
   public:
     void BSDistantTreeShaderProperty_SetInstance(int uiInstance, float afX, float afY, float afZ, float afRotZ, float afScale);
@@ -104,7 +104,7 @@ class BB7290Owner
 // src: XBOX_RETAIL_PDB 0x00bb7290
 // pdb: BSDistantTreeShaderProperty::SetInstance | BSDistantTreeShaderProperty.obj | retail, object-file run extension, high
 // pdb params: uiInstance, afX, afY, afZ, afRotZ, afScale
-void BB7290Owner::BSDistantTreeShaderProperty_SetInstance(int uiInstance, float afX, float afY, float afZ, float afRotZ, float afScale)
+void BSDistantTreeShaderProperty::BSDistantTreeShaderProperty_SetInstance(int uiInstance, float afX, float afY, float afZ, float afRotZ, float afScale)
 {
     m_pkEntryArray[uiInstance].m_fVectorY = afX;
     m_pkEntryArray[uiInstance].m_fVectorZ = afY;
@@ -192,7 +192,7 @@ struct SkyEntry
     float unk14;
 };
 
-extern SkyEntry DAT_01269210[31];
+extern SkyEntry hkpWeldingUtility_m_sinCosTable[31]; // src: XBOX_RETAIL_PDB 0x830ff810 (old: DAT_01269210)
 
 inline float ClampMax(float afValue)
 {
@@ -210,37 +210,37 @@ void UpdateSkyEntries(float afA, float afB)
         {
             fAngleDifference = 3.1415927410125732 - fabs(fAngleDifference);
             float fDiff = fAngleDifference - afA;
-            DAT_01269210[i].unk00 = 1.0f;
-            DAT_01269210[i].unk04 = 0.0f;
+            hkpWeldingUtility_m_sinCosTable[i].unk00 = 1.0f;
+            hkpWeldingUtility_m_sinCosTable[i].unk04 = 0.0f;
             if (fDiff > afB)
             {
-                DAT_01269210[i].unk08 = cos(afB);
+                hkpWeldingUtility_m_sinCosTable[i].unk08 = cos(afB);
             }
             else
             {
-                DAT_01269210[i].unk08 = cos(fDiff > 0.0f ? fDiff : 0.0f);
+                hkpWeldingUtility_m_sinCosTable[i].unk08 = cos(fDiff > 0.0f ? fDiff : 0.0f);
             }
-            DAT_01269210[i].unk0C = cos(fDiff > 0.0f ? fDiff : 0.0f);
-            DAT_01269210[i].unk10 = cos(fAngleDifference);
-            DAT_01269210[i].unk14 = sin(fAngleDifference);
+            hkpWeldingUtility_m_sinCosTable[i].unk0C = cos(fDiff > 0.0f ? fDiff : 0.0f);
+            hkpWeldingUtility_m_sinCosTable[i].unk10 = cos(fAngleDifference);
+            hkpWeldingUtility_m_sinCosTable[i].unk14 = sin(fAngleDifference);
         }
         else
         {
-            DAT_01269210[i].unk00 = cos(fAngleDifference);
-            DAT_01269210[i].unk04 = sin(fAngleDifference);
-            DAT_01269210[i].unk08 = cos(ClampMax((float)(fAngleDifference + afA)));
+            hkpWeldingUtility_m_sinCosTable[i].unk00 = cos(fAngleDifference);
+            hkpWeldingUtility_m_sinCosTable[i].unk04 = sin(fAngleDifference);
+            hkpWeldingUtility_m_sinCosTable[i].unk08 = cos(ClampMax((float)(fAngleDifference + afA)));
             float fValue = fAngleDifference + afA;
             float fMin = 3.1415927410125732 - afB;
             if (fValue < fMin)
             {
-                DAT_01269210[i].unk0C = cos(fMin);
+                hkpWeldingUtility_m_sinCosTable[i].unk0C = cos(fMin);
             }
             else
             {
-                DAT_01269210[i].unk0C = cos(fValue < 3.1415927410125732 ? fValue : 3.1415927f);
+                hkpWeldingUtility_m_sinCosTable[i].unk0C = cos(fValue < 3.1415927410125732 ? fValue : 3.1415927f);
             }
-            DAT_01269210[i].unk10 = -1.0f;
-            DAT_01269210[i].unk14 = 0.0f;
+            hkpWeldingUtility_m_sinCosTable[i].unk10 = -1.0f;
+            hkpWeldingUtility_m_sinCosTable[i].unk14 = 0.0f;
         }
     }
 }

@@ -11,5 +11,5 @@ class NiRenderer;
 
 void* __cdecl operator new(unsigned int size);
 
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 #endif

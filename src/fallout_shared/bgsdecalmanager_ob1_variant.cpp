@@ -141,11 +141,11 @@ template <> __forceinline NiPointer<NiAccumulator>::operator NiAccumulator*() co
 
 // The shared declaration retains an opaque NiNodeX*: this parameter is a camera, while renderer +8 is an accumulator.
 // @fnv 0x00c4f070
-// src: XBOX_PDB 0x00c4f070
+// src: XBOX_RETAIL_PDB 0x82237660 (was XBOX_PDB)
 // pdb: BSCullingProcess::Process | BSCullingProcess.obj | retail, vtable slot, high
 // pdb params: apObject
 // pdb locals: pn, puiSaveActive
-void NiCullingProcess::BSCullingProcess_Process_00c4f070(NiNodeX* apCamera, NiAVObject* apScene, int apVisibleSet)
+void NiCullingProcess::BSCullingProcess_Process_2(NiNodeX* apCamera, NiAVObject* apScene, int apVisibleSet)
 {
     if (!apCamera || !apScene)
         return;

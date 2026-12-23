@@ -11,7 +11,7 @@ void* __cdecl NiPSysInitialRotSpeedVarCtlr_GetRTTI()
 }
 
 void __cdecl NiPSysModifierCtlr_NiPSysModifierCtlr(void);
-extern int DAT_010c0e44;
+extern int NiPSysModifierFloatCtlr_vftable; // src: EXE 0x010c0e44 (old: DAT_010c0e44)
 
 struct FUN_00c32d80
 {
@@ -24,14 +24,14 @@ struct FUN_00c32d80
 FUN_00c32d80::FUN_00c32d80()
 {
     NiPSysModifierCtlr_NiPSysModifierCtlr();
-    *(int*)this = (int)&DAT_010c0e44;
+    *(int*)this = (int)&NiPSysModifierFloatCtlr_vftable;
 }
 
 extern "C" void* NiPSysInitialRotSpeedVarCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026d8 (old: g_012026d8)
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(void* p);
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
 
-struct FUN_00c29f00_Array
+struct NiTArray_View36 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: FUN_00c29f00_Array)
 {
     void* unk00;
     void* unk04;
@@ -39,7 +39,7 @@ struct FUN_00c29f00_Array
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void FUN_0096ad30(unsigned int size);
+    void NiTArray_SetSize_2(unsigned int size);
     void FUN_0096ae90(unsigned int index, void** item);
 };
 
@@ -48,17 +48,17 @@ struct FUN_00c29f00_Array
 // src: XBOX_PDB 0x00c29f00
 // pdb: NiPSysInitialRotSpeedVarCtlr::GetViewerStrings | NiPSysInitialRotSpeedVarCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
-void __stdcall NiPSysInitialRotSpeedVarCtlr_GetViewerStrings(FUN_00c29f00_Array* pkStrings)
+void __stdcall NiPSysInitialRotSpeedVarCtlr_GetViewerStrings(NiTArray_View36* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
     void* item = NiViewerStrings_NiGetViewerString_Title(NiPSysInitialRotSpeedVarCtlr_ms_RTTI);
     unsigned int count = pkStrings->unk0A;
     if (count >= pkStrings->unk08)
-        pkStrings->FUN_0096ad30(count + pkStrings->unk0E);
+        pkStrings->NiTArray_SetSize_2(count + pkStrings->unk0E);
     pkStrings->FUN_0096ae90(count, &item);
 }
 
-extern "C" char DAT_010becbc;
+extern "C" char NiPSysInitialRotSpeedVarCtlr_vftable; // src: EXE 0x010becbc (old: DAT_010becbc)
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
 struct SpawnedCtlr
@@ -85,7 +85,7 @@ SpawnedCtlr* SpawnedHost::CreateSpawnedCtlr(void* a1)
     if (obj != 0)
     {
         obj->FUN_00c32d80();
-        *(void* volatile*)obj = &DAT_010becbc;
+        *(void* volatile*)obj = &NiPSysInitialRotSpeedVarCtlr_vftable;
     }
     else
     {

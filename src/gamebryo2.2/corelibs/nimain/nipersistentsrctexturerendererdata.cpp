@@ -26,9 +26,10 @@ extern char const* const DAT_0109f0a0;
 NiObject* __cdecl NiPersistentSrcTextureRendererData_CreateObject();
 
 // @fnv 0x00a98460
+// src: XBOX_DEBUG_PDB 0x83987cc0
 // pdb: NiPersistentSrcTextureRendererData::LinkObject | NiPersistentSrcTextureRendererData.obj | debug, object-file gap fill, medium
 // pdb params: kStream
-void __cdecl RegisterNiStreamFactory()
+void __cdecl NiPersistentSrcTextureRendererData_ResetStreamingFunctions()
 {
     NiStream::UnregisterObjectLoader((char const*)&DAT_0109f0a0);
     NiStream::RegisterObjectLoader((char const*)&DAT_0109f0a0, NiPersistentSrcTextureRendererData_CreateObject);
@@ -75,8 +76,8 @@ void NiPersistentSrcTextureRendererData::LinkPalette(NiStream& kStream)
 
 // Registers the object's streamables with kStream, then registers m_spPalette's streamables if it is set; returns false on failure.
 // @fnv 0x00a98170
-// src: XBOX_PDB 0x00a98170
-bool NiPersistentSrcTextureRendererData::RegisterStreamables_00a98170(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x82c2a840 (was XBOX_PDB)
+bool NiPersistentSrcTextureRendererData::NiPersistentSrcTextureRendererData_RegisterStreamables(NiStream& kStream)
 {
     if (!NiObject::RegisterStreamables(kStream))
         return false;
@@ -87,7 +88,7 @@ bool NiPersistentSrcTextureRendererData::RegisterStreamables_00a98170(NiStream& 
 }
 
 
-void __cdecl UpdateFields_00a98240();
+void __cdecl NiPersistentSrcTextureRendererData_Destructor();
 void __cdecl _delete(void*, unsigned int);
 
 // Calls FUN_00a98240, then deletes this with size 0x94 when f has bit 0 set, and returns this.
@@ -96,7 +97,7 @@ void __cdecl _delete(void*, unsigned int);
 // pdb params: kStream
 void* __fastcall DestroyIfFlagged(NiPersistentSrcTextureRendererData* self, void*, unsigned int auiFlags)
 {
-    UpdateFields_00a98240();
+    NiPersistentSrcTextureRendererData_Destructor();
     if (auiFlags & 1)
         _delete(self, 0x94);
     return self;
@@ -211,11 +212,11 @@ inline NiObject* PaletteObject(NiPalette* const& palette)
 }
 
 // @fnv 0x00a982f0
-// src: XBOX_PDB 0x00a982f0
+// src: XBOX_RETAIL_PDB 0x82c2aaa8 (was XBOX_PDB)
 // pdb: NiPersistentSrcTextureRendererData::IsEqual | NiPersistentSrcTextureRendererData.obj | retail, object-file run extension, low
 // pdb params: pkObject
 // pdb locals: pkPersistentSrcTextureRendererData, i
-bool NiPersistentSrcTextureRendererData::IsEqual_00a982f0(NiObject* pkObject)
+bool NiPersistentSrcTextureRendererData::NiPersistentSrcTextureRendererData_IsEqual(NiObject* pkObject)
 {
     if (!IsKindOf_s(&ms_kRTTI, pkObject))
         return false;
@@ -268,13 +269,13 @@ struct ViewerArray
     unsigned short size;
     unsigned short used;
     unsigned short grow;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, char* const*);
     void FUN_0096a610(char* const*);
     void SetAtGrow(unsigned int index, char* const& value)
     {
         if (index >= capacity)
-            FUN_0096ad30(index + grow);
+            NiTArray_SetSize_2(index + grow);
         FUN_0096ae90(index, &value);
     }
     unsigned int Add(char* const& value)
@@ -286,9 +287,9 @@ struct ViewerArray
 };
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-char* __cdecl NiGetViewerString_00a7d510(const char*, unsigned int);
-char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
-extern const char* DAT_011f5f04;
+char* __cdecl NiGetViewerString_8(const char*, unsigned int);
+char* __cdecl NiGetViewerString_11(const char*, const char*);
+extern const char* NiPersistentSrcTextureRendererData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831073e0 (old: DAT_011f5f04)
 
 inline unsigned int NiPersistentSrcTextureRendererData::GetWidth(unsigned int level) const
 {
@@ -322,44 +323,44 @@ inline unsigned int NiPersistentSrcTextureRendererData::GetFaceSizeInBytes() con
 void NiPersistentSrcTextureRendererData::AppendToStrings(ViewerArray* pkStrings)
 {
     NiObject::AddViewerStrings((NiViewerStringsArray*)pkStrings);
-    char* value = NiViewerStrings_NiGetViewerString_Title(DAT_011f5f04);
+    char* value = NiViewerStrings_NiGetViewerString_Title(NiPersistentSrcTextureRendererData_ms_RTTI);
     pkStrings->Add(value);
-    value = NiGetViewerString_00a7d510("Width", GetWidth());
+    value = NiGetViewerString_8("Width", GetWidth());
     pkStrings->Add(value);
-    value = NiGetViewerString_00a7d510("Height", GetHeight());
+    value = NiGetViewerString_8("Height", GetHeight());
     pkStrings->Add(value);
-    value = NiGetViewerString_00a7d510("MipmapLevels", GetMipmapLevels());
+    value = NiGetViewerString_8("MipmapLevels", GetMipmapLevels());
     pkStrings->Add(value);
-    value = NiGetViewerString_00a7d510("Faces", GetFaces());
+    value = NiGetViewerString_8("Faces", GetFaces());
     pkStrings->Add(value);
-    value = NiGetViewerString_00a7d510("TotalSizeInBytes", GetTotalSizeInBytes());
+    value = NiGetViewerString_8("TotalSizeInBytes", GetTotalSizeInBytes());
     pkStrings->Add(value);
-    value = NiGetViewerString_00a7d510("FaceSizeInBytes", GetFaceSizeInBytes());
+    value = NiGetViewerString_8("FaceSizeInBytes", GetFaceSizeInBytes());
     pkStrings->Add(value);
     switch (m_eTargetPlatform)
     {
     case 0: {
-        value = NiGetViewerString_00a7d5e0("TargetPlatform", "NI_ANY - Generic (default)");
+        value = NiGetViewerString_11("TargetPlatform", "NI_ANY - Generic (default)");
         pkStrings->FUN_0096a610(&value);
         break;
     }
     case 3: {
-        value = NiGetViewerString_00a7d5e0("TargetPlatform", "NI_DX9");
+        value = NiGetViewerString_11("TargetPlatform", "NI_DX9");
         pkStrings->FUN_0096a610(&value);
         break;
     }
     case 1: {
-        value = NiGetViewerString_00a7d5e0("TargetPlatform", "NI_XENON");
+        value = NiGetViewerString_11("TargetPlatform", "NI_XENON");
         pkStrings->FUN_0096a610(&value);
         break;
     }
     case 2: {
-        value = NiGetViewerString_00a7d5e0("TargetPlatform", "NI_PS3");
+        value = NiGetViewerString_11("TargetPlatform", "NI_PS3");
         pkStrings->FUN_0096a610(&value);
         break;
     }
     default:
-        value = NiGetViewerString_00a7d5e0("TargetPlatform", "UNKNOWN!");
+        value = NiGetViewerString_11("TargetPlatform", "UNKNOWN!");
         pkStrings->Add(value);
         break;
     }
@@ -607,15 +608,15 @@ inline void NiFree(void* p) throw()
     _NiFreeAlias(p);
 }
 
-extern "C" void __cdecl FUN_00aa1460(void*, unsigned int) throw();
+extern "C" void __cdecl NiMemObject_OperatorDelete(void*, unsigned int) throw();
 extern "C" void __cdecl RunRegistryHandlers() throw();
 extern "C" int __cdecl NiD3DShaderInterface_ShutdownShaderSystem() throw();
 extern "C" void __cdecl NiDX9AdditionalDepthStencilBufferData_ShutdownAll() throw();
 extern "C" void __cdecl ReleaseShaderNodes(void*) throw();
 extern "C" void __cdecl NiStream_UnregisterLoader(const char*) throw();
-void __cdecl RegisterNiStreamFactory() throw();
+void __cdecl NiPersistentSrcTextureRendererData_ResetStreamingFunctions() throw();
 
-extern int DAT_011bf558;
+extern int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 extern int DAT_0126f0ec;
 extern void* DAT_0126f108[256];
 
@@ -987,7 +988,7 @@ struct IDirect3DInterface_Custom
 
 struct E8B630_Obj
 {
-    void ProcessEntries_00e8b630() throw();
+    void NiDX9LightManager_Destructor() throw();
 };
 
 struct PrePackObject
@@ -1647,7 +1648,7 @@ FUN_00e75a70::~FUN_00e75a70() throw()
     {
         if (m_p8b8)
         {
-            for (unsigned int i = 0; i < (unsigned int)DAT_011bf558; i++)
+            for (unsigned int i = 0; i < (unsigned int)NiD3DPass_ms_uiMaxTextureBlendStages; i++)
             {
                 m_p8b8->Method55(i, 0);
             }
@@ -1698,7 +1699,7 @@ FUN_00e75a70::~FUN_00e75a70() throw()
     for (FreeListNode* p = (FreeListNode*)DAT_0126f0ec; p;)
     {
         FreeListNode* next = p->next;
-        FUN_00aa1460(p, 0x10);
+        NiMemObject_OperatorDelete(p, 0x10);
         p = next;
     }
     DAT_0126f0ec = 0;
@@ -1723,7 +1724,7 @@ FUN_00e75a70::~FUN_00e75a70() throw()
                 {
                     m_kMap610.RemoveAt(key);
                 }
-                FUN_00aa1460(val, 0x24);
+                NiMemObject_OperatorDelete(val, 0x24);
                 val = nextVal;
             }
         } while (pos610);
@@ -1824,8 +1825,8 @@ FUN_00e75a70::~FUN_00e75a70() throw()
     E8B630_Obj* object8c8 = m_p8c8;
     if (object8c8)
     {
-        object8c8->ProcessEntries_00e8b630();
-        FUN_00aa1460(object8c8, 0x23c);
+        object8c8->NiDX9LightManager_Destructor();
+        NiMemObject_OperatorDelete(object8c8, 0x23c);
     }
     m_p8c8 = 0;
 
@@ -1854,11 +1855,11 @@ FUN_00e75a70::~FUN_00e75a70() throw()
     ClearArrays();
     ResetPools();
     NiStream_UnregisterLoader("NiPersistentSrcTextureRendererData");
-    RegisterNiStreamFactory();
+    NiPersistentSrcTextureRendererData_ResetStreamingFunctions();
 }
 }  // namespace fnv_00e75a70
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl _NiMalloc_2(unsigned int size);
 
 
 // Allocates a pixel buffer and sets m_puiWidth, m_puiHeight, and m_puiOffsetInBytes for a mip map with uiLevels and uiFaces.
@@ -1868,7 +1869,7 @@ void NiPersistentSrcTextureRendererData::AllocateMipMap(unsigned int uiLevels, u
 {
     unsigned int uiStride = (uiBytes + 3) & ~3;
     unsigned int uiTotal = *(volatile unsigned int*)&uiFaces * uiStride;
-    m_pucPixels = (unsigned char*)_NiMalloc_00aa1070(uiTotal + uiLevels * 12 + 4);
+    m_pucPixels = (unsigned char*)_NiMalloc_2(uiTotal + uiLevels * 12 + 4);
     m_puiWidth = (unsigned int*)(m_pucPixels + uiTotal);
     m_puiHeight = m_puiWidth + uiLevels;
     m_puiOffsetInBytes = m_puiHeight + uiLevels;

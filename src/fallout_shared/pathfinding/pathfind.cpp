@@ -22,7 +22,7 @@ class MobileObject;
 class PathfindQueueStorage_pathfind_decls
 {
 public:
-    void ProcessArray_RemoveActor_0096aaf0(MobileObject* apActor, int aWhichList);
+    void ProcessArray_RemoveActor_2(MobileObject* apActor, int aWhichList);
 };
 
 class MobileObject;
@@ -128,19 +128,19 @@ public:
     float Length() const;
 
     PodPoint3& ScaleComponents(float scalar);
-    PodPoint3 FUN_00439e90(const PodPoint3& shift) const;
-    PodPoint3* FUN_00439e90(PodPoint3* output, const PodPoint3* other) const;
+    PodPoint3 NiPoint3_OperatorAdd(const PodPoint3& shift) const;
+    PodPoint3* NiPoint3_OperatorAdd(PodPoint3* output, const PodPoint3* other) const;
     PodPoint3 SubtractIntoVector(const PodPoint3& other) const;
     void SubtractIntoVector();
-    PodPoint3 FUN_004b3800(const PodPoint3& pt) const;
-    void Unitize_004a0c10();
+    PodPoint3 NiPoint3_Cross(const PodPoint3& pt) const;
+    void NiPoint3_Unitize_2();
     float FUN_00457910();
     float FUN_00457990() const;
-    double FUN_004a7290();
+    double NiPoint3_SqrLength();
     PodPoint3* FUN_006815c0();
     PodPoint3* SetComponents(float x, float y, float z);
-    void FUN_0043d410(float x, int y, int z);
-    char* GetViewerString_00a59af0(const char* text);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    char* NiPoint3_GetViewerString(const char* text);
 
     static void* operator new[](size_t size);
     static void operator delete[](void* memory);
@@ -161,7 +161,7 @@ public:
 // pdb params: apActor, aWhichList
 void ActorDeletionQueue_pathfind_decls::ProcessLists_RemoveReference(MobileObject* apActor, int aWhichList)
 {
-    storage.ProcessArray_RemoveActor_0096aaf0(apActor, aWhichList);
+    storage.ProcessArray_RemoveActor_2(apActor, aWhichList);
 }
 // Calls the pathing query with the given location, point, result and filter, using default flags 0 and mask 0xffff.
 // @fnv 0x006d7490
@@ -310,7 +310,7 @@ int PathBuilder::AppendPathNodeLocations(int index, BSSimpleArray<PathingLocatio
     }
     if (node->VirtualPathingNode_HasActualLocation())
     {
-        PathingLocation* location = &node->FUN_00717e50();
+        PathingLocation* location = &node->FOHUDEffectManager_GetPacker();
         if (!location->FindContainingTriangle(0))
             return 2;
         if (location->HasValidTriangle())
@@ -369,21 +369,22 @@ struct PathBuilderDetailedPathMeshes
 };
 struct HZ
 {
-    void FUN_0042fcb0(unsigned int, unsigned int);
+    void BSSimpleArray__InitialSetup(unsigned int, unsigned int);
 };
-struct FUN_006c6c60 : public PathBuilderDetailedPathMeshes
+struct BSScrapArray_View11 : public PathBuilderDetailedPathMeshes // src: XBOX_DEBUG_PDB 0x82939ce0 (old: FUN_006c6c60)
 {
     ScrapHeapBuffer* heap;
-    FUN_006c6c60();
-    ~FUN_006c6c60();
+    BSScrapArray_View11();
+    ~BSScrapArray_View11();
 };
-// Initializes heap from the memory manager and calls FUN_0042fcb0 with zero arguments.
+// Initializes heap from the memory manager and calls BSSimpleArray__InitialSetup with zero arguments.
 // @fnv 0x006c6c60
+// src: XBOX_DEBUG_PDB 0x82939ce0
 // pdb: BSScrapArray<NavMeshPtr,1024>::BSScrapArray<NavMeshPtr,1024> | NavMeshObstacleManager.obj | debug, call graph (shared callers), high
-FUN_006c6c60::FUN_006c6c60()
+BSScrapArray_View11::BSScrapArray_View11()
 {
     heap = MemoryManager_Instance()->GetGeneralAllocator();
-    ((HZ*)this)->FUN_0042fcb0(0, 0);
+    ((HZ*)this)->BSSimpleArray__InitialSetup(0, 0);
 }
 
 struct TESObjectCELL;
@@ -417,18 +418,18 @@ void ArrHelper::ConstructParentSpaceNodes(ParentSpaceNode* apNodes, unsigned int
     }
 }
 
-extern SettingT_GameSettingCollection_ g_011f2af8, g_011f2b04, g_011f2ba8;
+extern SettingT_GameSettingCollection_ fINIWiderAvoidanceConeAngle, fINIRunningAvoidanceConeAngle, fINIAvoidanceConeAngle; // src: XBOX_RETAIL_PDB 0x8302e4e8 (old: g_011f2af8)
 extern const double DAT_01023128;
-extern float DAT_011a5cf4, DAT_011a5cf8, DAT_011a5cfc;
+extern float DetailedActorPathHandler_fActorAvoidConeAngle, DetailedActorPathHandler_fWiderActorAvoidConeAngle, DetailedActorPathHandler_fRunningActorAvoidConeAngle; // src: XBOX_RETAIL_PDB 0x8302e450 (old: DAT_011a5cf4)
 float __cdecl NiCos(float);
 // @fnv 0x006d0870
 // src: COMMUNITY 0x006d0870
 // pdb: Pathing::Init | Pathfind.obj | retail, upstream name already matches, high
 bool Pathing_Init()
 {
-    DAT_011a5cf4 = NiCos(g_011f2ba8.Float()->f * DAT_01023128);
-    DAT_011a5cf8 = NiCos(g_011f2af8.Float()->f * DAT_01023128);
-    DAT_011a5cfc = NiCos(g_011f2b04.Float()->f * DAT_01023128);
+    DetailedActorPathHandler_fActorAvoidConeAngle = NiCos(fINIAvoidanceConeAngle.Float()->f * DAT_01023128);
+    DetailedActorPathHandler_fWiderActorAvoidConeAngle = NiCos(fINIWiderAvoidanceConeAngle.Float()->f * DAT_01023128);
+    DetailedActorPathHandler_fRunningActorAvoidConeAngle = NiCos(fINIRunningAvoidanceConeAngle.Float()->f * DAT_01023128);
     return true;
 }
 
@@ -438,16 +439,17 @@ struct NavMeshArr
     char b[16];
     ~NavMeshArr();
 };
-struct FUN_006d0b80
+struct PathBuilder_View2 // src: XBOX_RETAIL_PDB 0x821f50a0 (old: FUN_006d0b80)
 {
     char pad[0x14];
     PathBuilderDetailedPathInfos infos;
     NavMeshArr arr;
-    ~FUN_006d0b80();
+    ~PathBuilder_View2();
 };
 // @fnv 0x006d0b80
+// src: XBOX_DEBUG_PDB 0x8294d7d0
 // pdb: PathBuilder::~PathBuilder | Pathfind.obj | debug, call graph, medium
-FUN_006d0b80::~FUN_006d0b80()
+PathBuilder_View2::~PathBuilder_View2()
 {}
 
 // @fnv 0x006d2c00
@@ -489,7 +491,8 @@ struct PathStub
 };
 extern TES* g_TES;
 // @fnv 0x006d6f60
-void __cdecl ForwardToPathing(void* apArg1, void* apArg2)
+// src: XBOX_RETAIL_PDB 0x822405e8
+void __cdecl Pathing_GetPotentialNavMeshInfoForLocation_2(void* apArg1, void* apArg2)
 {
     ((PathStub*)g_TES->GetActiveCell())->FindNavMeshInfoForCellKey(apArg1, apArg2);
 }
@@ -506,7 +509,8 @@ bool NavMeshPtr::operator!=(const NavMeshPtr& other)
 }
 
 // @fnv 0x006d93d0
-bool __cdecl DoBoundsOverlap(const NiPoint3* bound1Min, const NiPoint3* bound1Max, const NiPoint3* bound2Min,
+// src: XBOX_RETAIL_PDB 0x824bb430
+bool __cdecl Pathing_DoAABBsOverlap(const NiPoint3* bound1Min, const NiPoint3* bound1Max, const NiPoint3* bound2Min,
                              const NiPoint3* bound2Max)
 {
     if (bound2Min->x >= bound1Max->x)
@@ -656,15 +660,15 @@ void* FUN_006d04e0_shell::BSSimpleArray_FastNavMeshTriHandle_1024_BSSimpleArray_
 
 void* __cdecl FUN_00ec7230(void*, void const*, unsigned int);
 
-struct FUN_006d0730_shell
+struct BSSimpleArray_View327 // src: XBOX_RETAIL_PDB 0x824b8668 (old: FUN_006d0730_shell)
 {
-    void ProcessEntries_006d0730(void* dst, void const* src, unsigned int count);
+    void _MoveItems(void* dst, void const* src, unsigned int count);
 };
 
 // @fnv 0x006d0730
-// src: GUESS 0x006d0730 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824b8668
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::_DeallocateBuffer | PathBuilder.obj | debug, object-file run extension, low
-void FUN_006d0730_shell::ProcessEntries_006d0730(void* pDest, void const* pSource, unsigned int count)
+void BSSimpleArray_View327::_MoveItems(void* pDest, void const* pSource, unsigned int count)
 {
     if (!(count > 0))
         return;
@@ -834,7 +838,7 @@ void __cdecl Pathing_FindConnectedNavmeshesForLocation(void* aLocation, float af
 
 extern "C" void* DAT_0106cbec;
 
-struct FUN_006dae60_shell
+struct BSSimpleArray_View116 // src: XBOX_DEBUG_PDB 0x82958dd0 (old: FUN_006dae60_shell)
 {
     void __thiscall BSSimpleArray_PathingCoverLocation_1024_InitialSetup(int, int);
     void* __thiscall BSSimpleArray_PathingCoverLocation_1024_ctor();
@@ -844,7 +848,7 @@ struct FUN_006dae60_shell
 // @fnv 0x006dae60
 // src: XBOX_DEBUG_PDB 0x006dae60
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::BSSimpleArray<PathingCoverLocation,1024> | Pathfind.obj | debug, call graph, high
-void* __thiscall FUN_006dae60_shell::BSSimpleArray_PathingCoverLocation_1024_ctor()
+void* __thiscall BSSimpleArray_View116::BSSimpleArray_PathingCoverLocation_1024_ctor()
 {
     *(void**)this = &DAT_0106cbec;
     BSSimpleArray_PathingCoverLocation_1024_InitialSetup(0, 0);
@@ -852,26 +856,26 @@ void* __thiscall FUN_006dae60_shell::BSSimpleArray_PathingCoverLocation_1024_cto
 }
 
 namespace fnv_006dae90 {
-struct FUN_006dbde0_shell
+struct BSSimpleArray_View339 // src: XBOX_DEBUG_PDB 0x8295b0b0 (old: FUN_006dbde0_shell)
 {
-    void __thiscall FUN_006dbde0(int);
+    void __thiscall BSSimpleArray_Clear_2(int);
 };
 
 extern int DAT_0106cbec;
 
-struct FUN_006dae90_shell
+struct BSSimpleArray_View330 // src: XBOX_DEBUG_PDB 0x82958e18 (old: FUN_006dae90_shell)
 {
     void* m;
-    void UpdateState_006dae90();
+    void BSSimpleArray_Destructor_26();
 };
 
 // @fnv 0x006dae90
-// src: GUESS 0x006dae90 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82958e18
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::~BSSimpleArray<PathingCoverLocation,1024> | Pathfind.obj | debug, call graph, medium
-void FUN_006dae90_shell::UpdateState_006dae90()
+void BSSimpleArray_View330::BSSimpleArray_Destructor_26()
 {
     m = &DAT_0106cbec;
-    ((FUN_006dbde0_shell*)this)->FUN_006dbde0(1);
+    ((BSSimpleArray_View339*)this)->BSSimpleArray_Clear_2(1);
 }
 }  // namespace fnv_006dae90
 
@@ -915,19 +919,19 @@ void __thiscall FUN_006d0540_shell::CopyOverlappingElements30(void* dst, void* s
     }
 }
 
-extern int DAT_0106b1cc;
+extern int BSSimpleArray_vftable_25; // src: EXE 0x0106b1cc (old: DAT_0106b1cc)
 struct S006d0420
 {
     void __thiscall BSSimpleArray_char_1024_InitialSetup(int, int);
     S006d0420* BSSimpleArray_bool_1024_BSSimpleArray_bool_1024();
 };
-// Sets the object's vtable pointer to DAT_0106b1cc, calls FUN_0069b940 with 0, 0, and returns this.
+// Sets the object's vtable pointer to BSSimpleArray_vftable_25, calls FUN_0069b940 with 0, 0, and returns this.
 // @fnv 0x006d0420
 // src: COMMUNITY 0x006d0420
 // pdb: BSSimpleArray<bool,1024>::BSSimpleArray<bool,1024> | PathBuilder.obj | debug, call graph (shared callers), low
 S006d0420* S006d0420::BSSimpleArray_bool_1024_BSSimpleArray_bool_1024()
 {
-    *(void**)this = (void*)&DAT_0106b1cc;
+    *(void**)this = (void*)&BSSimpleArray_vftable_25;
     BSSimpleArray_char_1024_InitialSetup(0, 0);
     return this;
 }
@@ -952,17 +956,17 @@ void* S006d0510::FUN_006d0510(unsigned int flags)
 
 void* __cdecl FUN_00ec7230(void*, void const*, unsigned int);
 
-struct FUN_006d07d0_shell
+struct BSSimpleArray_View328 // src: XBOX_RETAIL_PDB 0x824b8700 (confidence: medium) (old: FUN_006d07d0_shell)
 {
-    void __thiscall ProcessEntries_006d07d0(void* a, void* b, unsigned int c);
+    void __thiscall _MoveItems(void* a, void* b, unsigned int c);
 };
 
 // @fnv 0x006d07d0
-// src: GUESS 0x006d07d0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824b8700 (confidence: medium)
 // pdb: BSSimpleArray<PathBuilder::VirtualNodeSegment,1024>::_ReallocateBuffer | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: aiNewSize, aiCopyCount
 // pdb locals: pnewBuffer
-void __thiscall FUN_006d07d0_shell::ProcessEntries_006d07d0(void* a, void* b, unsigned int c)
+void __thiscall BSSimpleArray_View328::_MoveItems(void* a, void* b, unsigned int c)
 {
     if (c <= 0)
         return;
@@ -1014,15 +1018,15 @@ char FUN_006d7ee0_shell::GetByteAt(int idx)
     return ((const unsigned char*)m_18)[idx];
 }
 
-struct S0068f200
+struct NavMeshTriangle_View6 // src: XBOX_DEBUG_PDB 0x828c3340 (old: S0068f200)
 {
     unsigned char IsEdgeConnected();
 };
 struct S006949d0
 {
-    S0068f200* GetAt(unsigned short, int);
+    NavMeshTriangle_View6* GetAt(unsigned short, int);
 };
-struct Outer006d8910
+struct NavMesh_View13 // src: XBOX_DEBUG_PDB 0x82955970 (old: Outer006d8910)
 {
     unsigned char _pad[0x38];
     S006949d0 _arr;
@@ -1034,7 +1038,7 @@ struct Outer006d8910
 // pdb: NavMesh::GetNeighborCount | Pathfind.obj | debug, upstream name already matches, high
 // pdb params: apTriangle
 // pdb locals: cretValue, e
-unsigned char Outer006d8910::NavMesh_GetNeighborCount(unsigned short apTriangle)
+unsigned char NavMesh_View13::NavMesh_GetNeighborCount(unsigned short apTriangle)
 {
     unsigned char ucCount = 0;
     for (char i = 0; i < 3; ++i)
@@ -1049,14 +1053,14 @@ struct Unk
 {
     int f0;
     char f4;
-    Unk* InitializeFields_006d89d0(int a, char b);
+    Unk* CrossedTriangle_Constructor(int a, char b);
 };
 // Stores the two arguments into f0 and f4 and returns this.
 // @fnv 0x006d89d0
-// src: GUESS 0x006d89d0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82955b58
 // pdb: PathingLOSMap::GetNavMeshByIndex | Pathfind.obj | debug, object-file run extension, low
 // pdb params: aiNavMeshIndex
-Unk* Unk::InitializeFields_006d89d0(int aiValue, char b)
+Unk* Unk::CrossedTriangle_Constructor(int aiValue, char b)
 {
     f0 = aiValue;
     f4 = b;
@@ -1070,10 +1074,11 @@ struct NavMeshNormalAccessor
 
 // Gets the navmesh triangle for the location and writes its normal into normal, returning false if the location or triangle lookup fails.
 // @fnv 0x006d9100
+// src: XBOX_RETAIL_PDB 0x824bbba0
 // pdb: Pathing::GetNavmeshNormalForLocation | Pathfind.obj | debug, object-file gap fill, medium
 // pdb params: aLocation, aRetNormal
 // pdb locals: itriangle, spmesh
-bool GetPathingLocationNormal(PathingLocation& location, NiPoint3& normal)
+bool Pathing_GetNavmeshNormalForLocation(PathingLocation& location, NiPoint3& normal)
 {
     if (!location.FindContainingTriangle(0))
         return false;
@@ -1115,7 +1120,7 @@ unsigned int Arr16::BSSimpleArray_TeleportLink_1024_Add(Entry16* apEntry)
     return idx;
 }
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
@@ -1123,16 +1128,17 @@ struct FUN_006db330
 {
     virtual ~FUN_006db330();
 };
-struct FUN_006db350 : FUN_006db330
+struct BSScrapArray_View78 : FUN_006db330 // src: XBOX_DEBUG_PDB 0x829597b8 (old: FUN_006db350)
 {
-    virtual ~FUN_006db350();
+    virtual ~BSScrapArray_View78();
 };
 // Destructor that calls Clear(true) on the object at this address.
 // @fnv 0x006db350
+// src: XBOX_DEBUG_PDB 0x829597b8
 // pdb: BSScrapArray<PathingNode *,1024>::~BSScrapArray<PathingNode *,1024> | Pathfind.obj | debug, call graph, medium
-FUN_006db350::~FUN_006db350()
+BSScrapArray_View78::~BSScrapArray_View78()
 {
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 
 struct Vec12
@@ -1195,22 +1201,22 @@ struct NP3S
 {
     float x, y, z;
 };
-struct FUN_006f33b0
+struct TeleportDoorSearch_View // src: XBOX_RETAIL_PDB 0x821fe2c0 (old: FUN_006f33b0)
 {
     int data[0x20b8 / 4];
-    FUN_006f33b0();
-    ~FUN_006f33b0();
+    TeleportDoorSearch_View();
+    ~TeleportDoorSearch_View();
     bool TeleportDoorSearch_BuildNodePath(PathingLocation*, PathingLocation*, void*, int, float, PathingActorData*, int);
 };
-struct FUN_006f4990_shell
+struct TeleportPath_View2 // src: XBOX_RETAIL_PDB 0x824d8be8 (old: FUN_006f4990_shell)
 {
     void TeleportPath_Clear();
 };
-struct Arr_006cee30
+struct BSSimpleArray_View49 // src: XBOX_DEBUG_PDB 0x825be838 (old: Arr_006cee30)
 {
     void BSSimpleArray_ParentSpaceNode_1024_SetReservedSize(int);
 };
-struct Arr_006ceea0
+struct BSSimpleArray_View209 // src: XBOX_RETAIL_PDB 0x8224c4b8 (old: Arr_006ceea0)
 {
     void BSSimpleArray_TeleportLink_1024_SetReservedSize(int);
 };
@@ -1225,10 +1231,10 @@ bool __cdecl Pathing_BuildTeleportDoorPath(PathingLocation* aOrigin, PathingLoca
 {
     AutoMemHelper tempMemContext(
         0x2d, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Pathfinding\\Pathfind.cpp", 0x582);
-    FUN_006f33b0 search;
-    ((FUN_006f4990_shell*)apRetPath)->TeleportPath_Clear();
-    ((Arr_006cee30*)apRetPath)->BSSimpleArray_ParentSpaceNode_1024_SetReservedSize(10);
-    ((Arr_006ceea0*)((char*)apRetPath + 0x10))->BSSimpleArray_TeleportLink_1024_SetReservedSize(10);
+    TeleportDoorSearch_View search;
+    ((TeleportPath_View2*)apRetPath)->TeleportPath_Clear();
+    ((BSSimpleArray_View49*)apRetPath)->BSSimpleArray_ParentSpaceNode_1024_SetReservedSize(10);
+    ((BSSimpleArray_View209*)((char*)apRetPath + 0x10))->BSSimpleArray_TeleportLink_1024_SetReservedSize(10);
     if (search.TeleportDoorSearch_BuildNodePath(aOrigin, aDestination, apRetPath, aRestrictions, afMaxDist, apActorLockData,
                               aeDoorLockDisp))
     {
@@ -1321,9 +1327,9 @@ struct HArr
 
 
 
-struct CP_008c48d0
+struct TESObjectCELL_View16 // src: XBOX_RETAIL_PDB 0x82376258 (old: CP_008c48d0)
 {
-    CP_008c48d0* GetPrevPath();
+    TESObjectCELL_View16* GetPrevPath();
     int TESObjectCELL_FindTeleportDoorsForLocation(int arLocation, float distance, TESSound* apRetDoors);
 };
 
@@ -1340,16 +1346,16 @@ int __cdecl Pathing_FindTeleportDoorsForLocation(void* apSpace, int arLocation, 
     if (apRetDoors->Deallocate() < 0x20)
         reinterpret_cast<HArr*>(apRetDoors)->GrowCapacity(0x20);
 
-    CP_008c48d0* path = 0;
+    TESObjectCELL_View16* path = 0;
 
     if (reinterpret_cast<TESForm*>(apSpace)->_FNV_GetFormType() == 0x41)
     {
-        CP_008c48d0* current = reinterpret_cast<CP_008c48d0*>(apSpace);
+        TESObjectCELL_View16* current = reinterpret_cast<TESObjectCELL_View16*>(apSpace);
         path = current->GetPrevPath();
     }
     else
     {
-        path = reinterpret_cast<CP_008c48d0*>(apSpace);
+        path = reinterpret_cast<TESObjectCELL_View16*>(apSpace);
     }
 
     if (path == 0)
@@ -1363,9 +1369,9 @@ struct _Mem_2064
     ~_Mem_2064();
 };
 
-extern bool __cdecl GetNavMeshHeight(PathingLocation*, void*);
+extern bool __cdecl Pathing_GetNavMeshZForLocation_2(PathingLocation*, void*);
 
-// Builds a PathingLocation from pos, cell and world, then returns the result of GetNavMeshHeight on it with arg.
+// Builds a PathingLocation from pos, cell and world, then returns the result of Pathing_GetNavMeshZForLocation_2 on it with arg.
 // @fnv 0x006d97b0
 // src: XBOX_PDB 0x006d97b0
 // pdb: Pathing::GetNavMeshZForLocation | Pathfind.obj | debug, object-file run extension, low
@@ -1374,20 +1380,21 @@ extern bool __cdecl GetNavMeshHeight(PathingLocation*, void*);
 bool Pathing_GetNavMeshZForLocation(NiPoint3 const& pos, TESObjectCELL* cell, TESWorldSpace* world, void* arg)
 {
     PathingLocation loc(pos, cell, world);
-    return GetNavMeshHeight(&loc, arg);
+    return Pathing_GetNavMeshZForLocation_2(&loc, arg);
 }
 
 
-struct FUN_00697980_t
+struct NavMesh_View11 // src: XBOX_DEBUG_PDB 0x828da078 (old: FUN_00697980_t)
 {
     bool ComputeTriangleZForLocation(unsigned short, const NiPoint3&, float, float, float&);
 };
 
 // @fnv 0x006d9830
+// src: XBOX_DEBUG_PDB 0x82957470
 // pdb: Pathing::GetNavMeshZForLocation | Pathfind.obj | debug, call graph, high
 // pdb params: aLocation, aRetHeight
 // pdb locals: spmesh, usTriangle
-bool GetNavMeshHeight(PathingLocation* aLocation, float* aRetHeight)
+bool Pathing_GetNavMeshZForLocation_2(PathingLocation* aLocation, float* aRetHeight)
 {
     if (!aLocation->FindContainingTriangle(0))
     {
@@ -1410,7 +1417,7 @@ bool GetNavMeshHeight(PathingLocation* aLocation, float* aRetHeight)
         return false;
     }
 
-    if (!reinterpret_cast<FUN_00697980_t*>(reinterpret_cast<GO&>(navMeshPtr).operator unsigned int())
+    if (!reinterpret_cast<NavMesh_View11*>(reinterpret_cast<GO&>(navMeshPtr).operator unsigned int())
              ->ComputeTriangleZForLocation(m_usTriangleID, aLocation->GetLocation(), 180.0f, 180.0f, *aRetHeight))
     {
         *aRetHeight = aLocation->GetLocation().z;
@@ -1421,17 +1428,17 @@ bool GetNavMeshHeight(PathingLocation* aLocation, float* aRetHeight)
 }
 
 namespace fnv_006d91d0 {
-struct S2f850
+struct BSSimpleArray_View11 // src: XBOX_RETAIL_PDB 0x82283340 (old: S2f850)
 {
     unsigned int AppendValue(NavMeshPtr const&);
 };
 
-struct CP_008c48d0
+struct TESObjectCELL_View16 // src: XBOX_RETAIL_PDB 0x82376258 (old: CP_008c48d0)
 {
     int GetPrevPath(void);
 };
 
-struct FUN_00453980_shell
+struct TES_View23 // src: XBOX_RETAIL_PDB 0x822a2798 (old: FUN_00453980_shell)
 {
     int GetGlobalInt(void);
 };
@@ -1458,16 +1465,16 @@ bool Pathing_GetAllLoadedNavmeshes(BSSimpleArray<NavMeshPtr, 1024>* apRetNavMesh
     NavMeshCollection* parray;
     unsigned int i;
 
-    if (reinterpret_cast<CP_008c48d0*>(g_TES)->GetPrevPath())
+    if (reinterpret_cast<TESObjectCELL_View16*>(g_TES)->GetPrevPath())
     {
         parray = reinterpret_cast<NavMeshCollection*>(
-            reinterpret_cast<EffectSetting*>(reinterpret_cast<CP_008c48d0*>(g_TES)->GetPrevPath())->GetEffectID());
+            reinterpret_cast<EffectSetting*>(reinterpret_cast<TESObjectCELL_View16*>(g_TES)->GetPrevPath())->GetEffectID());
 
         if (parray)
         {
             for (i = 0; i < GetReferenceFlags(parray); ++i)
             {
-                reinterpret_cast<S2f850*>(apRetNavMeshes)->AppendValue(parray->GetNavMeshAt(i));
+                reinterpret_cast<BSSimpleArray_View11*>(apRetNavMeshes)->AppendValue(parray->GetNavMeshAt(i));
             }
         }
     }
@@ -1475,7 +1482,7 @@ bool Pathing_GetAllLoadedNavmeshes(BSSimpleArray<NavMeshPtr, 1024>* apRetNavMesh
     {
         int isize;
 
-        isize = reinterpret_cast<FUN_00453980_shell*>(g_TES)->GetGlobalInt();
+        isize = reinterpret_cast<TES_View23*>(g_TES)->GetGlobalInt();
 
         {
             unsigned int i;
@@ -1499,7 +1506,7 @@ bool Pathing_GetAllLoadedNavmeshes(BSSimpleArray<NavMeshPtr, 1024>* apRetNavMesh
 
                         for (i = 0; i < GetReferenceFlags(parray); ++i)
                         {
-                            reinterpret_cast<S2f850*>(apRetNavMeshes)->AppendValue(parray->GetNavMeshAt(i));
+                            reinterpret_cast<BSSimpleArray_View11*>(apRetNavMeshes)->AppendValue(parray->GetNavMeshAt(i));
                         }
                     }
                 }
@@ -1514,11 +1521,11 @@ bool Pathing_GetAllLoadedNavmeshes(BSSimpleArray<NavMeshPtr, 1024>* apRetNavMesh
 namespace fnv_006ad1b0 {
 MemoryManager* __cdecl MemoryManager_Instance();
 
-class D1B0Base
+class BSSimpleArray_View55 // src: XBOX_DEBUG_PDB 0x82907508 (old: D1B0Base)
 {
   public:
-    D1B0Base();
-    virtual ~D1B0Base();
+    BSSimpleArray_View55();
+    virtual ~BSSimpleArray_View55();
 
     void Init(unsigned int uiSize, unsigned int ItemUpdateArray);
 
@@ -1527,19 +1534,20 @@ class D1B0Base
     int unk0C;
 };
 
-class FUN_006ad1b0 : public D1B0Base
+class BSScrapArray_View64 : public BSSimpleArray_View55 // src: XBOX_DEBUG_PDB 0x82909190 (old: FUN_006ad1b0)
 {
   public:
-    FUN_006ad1b0(unsigned int aiReserveSize, unsigned int aiInitialSize, ScrapHeapBuffer* apHeap);
-    virtual ~FUN_006ad1b0();
+    BSScrapArray_View64(unsigned int aiReserveSize, unsigned int aiInitialSize, ScrapHeapBuffer* apHeap);
+    virtual ~BSScrapArray_View64();
 
     ScrapHeapBuffer* m_pkHeap;
 };
 
 // @fnv 0x006ad1b0
+// src: XBOX_DEBUG_PDB 0x82909190
 // pdb: BSScrapArray<NavMeshSearchNode,1024>::BSScrapArray<NavMeshSearchNode,1024> | NavMeshSearchSLPoint.obj | debug, call graph, high
 // pdb params: aiReserveSize, aiInitialSize, apHeap
-FUN_006ad1b0::FUN_006ad1b0(unsigned int aiReserveSize, unsigned int aiInitialSize, ScrapHeapBuffer* apHeap)
+BSScrapArray_View64::BSScrapArray_View64(unsigned int aiReserveSize, unsigned int aiInitialSize, ScrapHeapBuffer* apHeap)
 {
     m_pkHeap = apHeap ? apHeap : MemoryManager_Instance()->GetGeneralAllocator();
     Init(aiReserveSize, aiInitialSize);
@@ -1561,18 +1569,19 @@ class B6AD250Base
     ScrapHeapBuffer* m_pHeapAllocator;
 };
 
-class FUN_006ad250_cls : public B6AD250Base
+class BSScrapArray_View65 : public B6AD250Base // src: XBOX_DEBUG_PDB 0x82909218 (old: FUN_006ad250_cls)
 {
   public:
-    FUN_006ad250_cls(int aiReserveSize, int aiInitialSize, ScrapHeapBuffer* apHeap);
-    virtual ~FUN_006ad250_cls();
+    BSScrapArray_View65(int aiReserveSize, int aiInitialSize, ScrapHeapBuffer* apHeap);
+    virtual ~BSScrapArray_View65();
 };
 
 // Stores the given allocator, or the memory manager's default allocator when none is given, then calls Init with the size and grow-by values.
 // @fnv 0x006ad250
+// src: XBOX_DEBUG_PDB 0x82909218
 // pdb: BSScrapArray<NavMeshSearchLink,1024>::BSScrapArray<NavMeshSearchLink,1024> | NavMeshSearchSLPoint.obj | debug, call graph, high
 // pdb params: aiReserveSize, aiInitialSize, apHeap
-FUN_006ad250_cls::FUN_006ad250_cls(int aiReserveSize, int aiInitialSize, ScrapHeapBuffer* apHeap)
+BSScrapArray_View65::BSScrapArray_View65(int aiReserveSize, int aiInitialSize, ScrapHeapBuffer* apHeap)
 {
     m_pHeapAllocator = apHeap ? apHeap : MemoryManager_Instance()->GetGeneralAllocator();
     Init(aiReserveSize, aiInitialSize);
@@ -1581,8 +1590,8 @@ FUN_006ad250_cls::FUN_006ad250_cls(int aiReserveSize, int aiInitialSize, ScrapHe
 // Two-segment side test: returns true when segment (a,b) and (c,d) straddle each other.
 // Tests whether segments a-b and c-d intersect by checking the signs of cross products of their endpoints.
 // @fnv 0x006ba010
-// src: XBOX_PDB 0x006ba010
-bool NavMeshMath_Find2DIntersection_006ba010(const NiPoint3* apSeg1Start, const NiPoint3* apSeg1End, const NiPoint3* apSeg2Start,
+// src: XBOX_RETAIL_PDB 0x824aa658 (was XBOX_PDB)
+bool NavMeshMath_Find2DIntersection_4(const NiPoint3* apSeg1Start, const NiPoint3* apSeg1End, const NiPoint3* apSeg2Start,
                   const NiPoint3* apSeg2End)
 {
     float t_ = (apSeg1Start->x - apSeg2End->x) * (apSeg1End->y - apSeg2End->y) -
@@ -1609,7 +1618,7 @@ struct TwoComponentVector
     TwoComponentVector AddPointComponents(const TwoComponentVector& rhs) const;
     double GetSquaredXYLength() const;
 };
-extern "C" TwoComponentVector __cdecl FUN_00532fd0(float scale, const TwoComponentVector& value);
+extern "C" TwoComponentVector __cdecl OperatorMultiply_3(float scale, const TwoComponentVector& value);
 extern "C" const double DAT_01012060;
 
 // Computes a point from four 2D points using cross products and returns a or b when crossB*total exceeds DAT_01012060, otherwise the interpolated point.
@@ -1632,7 +1641,7 @@ TwoComponentVector* __cdecl NavMeshMath_ClosestPointOnSegmentToLine(TwoComponent
     intersection = (crossA + total) - crossB;
     float fraction = crossA / (crossA - intersection);
 
-    TwoComponentVector crossC = apPointC->AddPointComponents(FUN_00532fd0(fraction, apPointD->Subtract(apPointC)));
+    TwoComponentVector crossC = apPointC->AddPointComponents(OperatorMultiply_3(fraction, apPointD->Subtract(apPointC)));
     if (crossB * total > DAT_01012060)
     {
         if (crossC.Subtract(apPointA).GetSquaredXYLength() < crossC.Subtract(apPointB).GetSquaredXYLength())
@@ -1653,7 +1662,7 @@ TwoComponentVector* __cdecl NavMeshMath_ClosestPointOnSegmentToLine(TwoComponent
     }
 }
 
-class FUN_006d0680_cls
+class BSSimpleArray_View31 // src: XBOX_DEBUG_PDB 0x8294c910 (old: FUN_006d0680_cls)
 {
   public:
     virtual void v00();
@@ -1663,18 +1672,18 @@ class FUN_006d0680_cls
     int m_04;
     int unk08;
     int m_0c;
-    void ProcessEntries_006d0730(int a, int b, int c);
+    void _MoveItems(int a, int b, int c);
     void FUN_006a8500();
-    void UpdateFields_006d0680(int a1, int a2);
+    void _ReallocateBuffer(int a1, int a2);
 };
 
 // Updates m_04 from a1 via v04/v0c, rebuilding through FUN_006d0730 and FUN_006a8500 when a2 differs from m_0c, and records a1 in m_0c on first use.
 // @fnv 0x006d0680
-// src: GUESS 0x006d0680 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8294c910
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::_ReallocateBuffer | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: aiNewSize, aiCopyCount
 // pdb locals: pnewBuffer
-void FUN_006d0680_cls::UpdateFields_006d0680(int a1, int a2)
+void BSSimpleArray_View31::_ReallocateBuffer(int a1, int a2)
 {
     if (m_04 != 0)
     {
@@ -1685,7 +1694,7 @@ void FUN_006d0680_cls::UpdateFields_006d0680(int a1, int a2)
         else
         {
             int tmp = v04(a1);
-            ProcessEntries_006d0730(tmp, m_04, a2);
+            _MoveItems(tmp, m_04, a2);
             FUN_006a8500();
             m_04 = tmp;
         }
@@ -1698,15 +1707,15 @@ void FUN_006d0680_cls::UpdateFields_006d0680(int a1, int a2)
 }
 
 void* __cdecl Memory_ReturnPlacementAddress(unsigned int bytes, void* heap);
-struct S006d1520_Container
+struct BSSimpleArray_View203 // src: XBOX_DEBUG_PDB 0x82948a28 (old: S006d1520_Container)
 {
     unsigned int AdvanceCounter();
     void* GetElementAddress30_006e8f40(unsigned int value);
 };
-struct FUN_006f4d00
+struct VirtualPathingNode_View6 // src: XBOX_DEBUG_PDB 0x82994900 (old: FUN_006f4d00)
 {
     unsigned int m00, m04, m08, m0c, m10, m14, m18, m1c, m20, m24, m28, m2c;
-    FUN_006f4d00(const PathingLocation& aLocation);
+    VirtualPathingNode_View6(const PathingLocation& aLocation);
     static __forceinline void* operator new(unsigned int bytes, void* heap)
     {
         return Memory_ReturnPlacementAddress(bytes, heap);
@@ -1718,31 +1727,32 @@ struct FUN_006f4d00
 // the missing member-call interface, without duplicating PathingSolution's layout.
 struct PathingSolutionPointAppender
 {
-    unsigned int AddPathingLocation(const NiPoint3& pos, TESObjectCELL* cell, TESWorldSpace* world);
+    unsigned int PathingSolution_AddVirtualPathingNode_2(const NiPoint3& pos, TESObjectCELL* cell, TESWorldSpace* world);
 };
 // @fnv 0x006d1520
+// src: XBOX_DEBUG_PDB 0x8294e080
 // pdb: PathingSolution::AddVirtualPathingNode | Pathfind.obj | debug, call graph, medium
 // pdb params: aLocation, apCell, apWorldSpace
 // pdb locals: loc, pnode, inewNodeIndex
-unsigned int PathingSolutionPointAppender::AddPathingLocation(const NiPoint3& pos, TESObjectCELL* cell, TESWorldSpace* world)
+unsigned int PathingSolutionPointAppender::PathingSolution_AddVirtualPathingNode_2(const NiPoint3& pos, TESObjectCELL* cell, TESWorldSpace* world)
 {
     void* heap;
     unsigned int index;
     {
         PathingLocation location(pos, cell, world);
-        location.FUN_006dd6f0(0);
-        index = reinterpret_cast<S006d1520_Container*>(&((PathingSolution*)this)->member1)->AdvanceCounter();
-        heap = reinterpret_cast<S006d1520_Container*>(&((PathingSolution*)this)->member1)->GetElementAddress30_006e8f40(index);
-        new (heap) FUN_006f4d00(location);
+        location.PathingLocation_ResolveNavMeshInfo(0);
+        index = reinterpret_cast<BSSimpleArray_View203*>(&((PathingSolution*)this)->member1)->AdvanceCounter();
+        heap = reinterpret_cast<BSSimpleArray_View203*>(&((PathingSolution*)this)->member1)->GetElementAddress30_006e8f40(index);
+        new (heap) VirtualPathingNode_View6(location);
         return index;
     }
 }
 
-class S_006d5340_Obj
+class PathBuilder_View3 // src: XBOX_RETAIL_PDB 0x821f50a0 (old: S_006d5340_Obj)
 {
   public:
-    S_006d5340_Obj(int apRequest, int apSolution);
-    ~S_006d5340_Obj();
+    PathBuilder_View3(int apRequest, int apSolution);
+    ~PathBuilder_View3();
     int Method(int a, int b);
     int unk00;
     int unk04;
@@ -1759,14 +1769,15 @@ class S_006d5340_Obj
     int unk30;
 };
 
-// Constructs an S_006d5340_Obj from a1 and a2, then returns the result of calling its Method with a3 and a4.
+// Constructs an PathBuilder_View3 from a1 and a2, then returns the result of calling its Method with a3 and a4.
 // @fnv 0x006d5340
+// src: XBOX_RETAIL_PDB 0x824bfc78
 // pdb: Pathing::UpdateSolution | Pathfind.obj | retail, object-file run extension, low
 // pdb params: apRequest, apSolution, aiCurrentVirtualNodeIndex, aCurrentActorLocation
 // pdb locals: builder
-int __cdecl ConstructAndCallMethod(int aiFirst, int aiSecond, int aiThird, int aiFourth)
+int __cdecl Pathing_UpdateSolution(int aiFirst, int aiSecond, int aiThird, int aiFourth)
 {
-    S_006d5340_Obj obj(aiFirst, aiSecond);
+    PathBuilder_View3 obj(aiFirst, aiSecond);
     return obj.Method(aiThird, aiFourth);
 }
 
@@ -1792,10 +1803,11 @@ struct DecompPathScope
 
 // Constructs a DecompPathScope from a and b, calls Query with c, and returns its result.
 // @fnv 0x006d5420
+// src: XBOX_RETAIL_PDB 0x824bfd60
 // pdb: Pathing::UpdateSolutionMoveToHigh | Pathfind.obj | retail, object-file gap fill, high
 // pdb params: apRequest, apSolution, aiCurrentVirtualNodeIndex
 // pdb locals: builder
-int __cdecl QueryPathScope(void* apRequest, void* apSolution, void* aiCurrentVirtualNodeIndex)
+int __cdecl Pathing_UpdateSolutionMoveToHigh(void* apRequest, void* apSolution, void* aiCurrentVirtualNodeIndex)
 {
     DecompPathScope scope(apRequest, apSolution);
     return scope.Query(aiCurrentVirtualNodeIndex);
@@ -1807,19 +1819,19 @@ struct Member3
     Member3();
 };
 
-struct FUN_006d6e50 : public PathingLocation
+struct PathingCoverLocation_View7 : public PathingLocation // src: EXE 0x0106cbc0 (old: FUN_006d6e50)
 {
     Member3 m_28;
     Member3 m_34;
     Member3 m_40;
     virtual void _v();
-    virtual ~FUN_006d6e50();
-    FUN_006d6e50(const NiPoint3& location, const NavMeshInfo* navMeshInfo, unsigned short m_usTriangleID);
+    virtual ~PathingCoverLocation_View7();
+    PathingCoverLocation_View7(const NiPoint3& location, const NavMeshInfo* navMeshInfo, unsigned short m_usTriangleID);
 };
 
 // Constructs a PathingLocation by forwarding location, navMeshInfo and the unsigned short to the base init helper.
 // @fnv 0x006d6e50
-FUN_006d6e50::FUN_006d6e50(const NiPoint3& location, const NavMeshInfo* navMeshInfo, unsigned short m_usTriangleID)
+PathingCoverLocation_View7::PathingCoverLocation_View7(const NiPoint3& location, const NavMeshInfo* navMeshInfo, unsigned short m_usTriangleID)
     : PathingLocation(location, navMeshInfo, m_usTriangleID)
 {}
 
@@ -1857,7 +1869,7 @@ struct SearchFinal
 {
     SearchFinal();
 };
-struct FUN_006ed100
+struct PathSmoother_View9 // src: XBOX_RETAIL_PDB 0x824d4bb0 (old: FUN_006ed100)
 {
     unsigned int unk00, unk04;
     SearchVector start, end;
@@ -1868,12 +1880,13 @@ struct FUN_006ed100
     SearchHeapB incoming, outgoing;
     SearchHeapC links;
     SearchFinal finalState;
-    FUN_006ed100();
+    PathSmoother_View9();
 };
 // Constructs the search grid: sets gridSize to 32.0 and initialises the open, closed, incoming, outgoing and links heaps from the pool.
 // @fnv 0x006ed100
+// src: XBOX_RETAIL_PDB 0x824d4bb0
 // pdb: PathSmoother::PathSmoother | PathSmoother.obj | retail, call graph (shared callers), high
-FUN_006ed100::FUN_006ed100()
+PathSmoother_View9::PathSmoother_View9()
     : gridSize(32.0f), open(0, 0, pool.FUN_006815c0()), closed(0, 0, pool.FUN_006815c0()),
       incoming(0, 0, pool.FUN_006815c0()), outgoing(0, 0, pool.FUN_006815c0()), links(0, 0, pool.FUN_006815c0())
 {}
@@ -1889,7 +1902,7 @@ struct CloseRequestAccess : PathingRequestClosePoint
 struct CloseMeshAccess : NavMesh
 {
     const NavMeshInfo* GetNavMeshInfo_0068efb0();
-    NiPoint3 FUN_00558220(unsigned short);
+    NiPoint3 NavMesh_GetCenter(unsigned short);
 };
 struct ClosePointAccess : NiPoint3
 {
@@ -1996,7 +2009,7 @@ struct ClosePointPair
     NiPoint3 second;
     ClosePointPair();
 };
-bool InitSolutionEndpoints(PathingRequestClosePoint*, PathingSolution*);
+bool Pathing_BuildFleePathNoNavMesh(PathingRequestClosePoint*, PathingSolution*);
 bool Pathing_FindClosestOpenEdge(PathingLocation*, float, ClosePointPair*);
 void Pathing_ComputeInitialTangentForActor(NiPoint3*, float, PathingLocation*, PathingLocation*, float);
 
@@ -2013,19 +2026,19 @@ bool Pathing_BuildFleePath(PathingRequestClosePoint* apRequest, PathingSolution*
     AutoMemHelper eb(45, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Pathfinding\\Pathfind.cpp",
                      179);
     if (!((CloseRequestAccess*)apRequest)->GetOffsetC().IsPathingLocationValid())
-        return InitSolutionEndpoints(apRequest, apSolution);
+        return Pathing_BuildFleePathNoNavMesh(apRequest, apSolution);
     NavMeshPtr h;
     unsigned short q = 0xffff;
     if (!((CloseRequestAccess*)apRequest)->GetOffsetC().FindNavMeshTriangle(h, q))
-        return InitSolutionEndpoints(apRequest, apSolution);
+        return Pathing_BuildFleePathNoNavMesh(apRequest, apSolution);
     if (!((CloseRequestAccess*)apRequest)->NiAVObject_GetRotate_006a9540()->PathingLocation_QUnused())
     {
-        if (!((CloseRequestAccess*)apRequest)->NiAVObject_GetRotate_006a9540()->FUN_006dd6f0(0))
-            return InitSolutionEndpoints(apRequest, apSolution);
+        if (!((CloseRequestAccess*)apRequest)->NiAVObject_GetRotate_006a9540()->PathingLocation_ResolveNavMeshInfo(0))
+            return Pathing_BuildFleePathNoNavMesh(apRequest, apSolution);
         NavMeshPtr targetMesh;
         unsigned short targetTriangle = 0xffff;
         if (!((CloseRequestAccess*)apRequest)->NiAVObject_GetRotate_006a9540()->FindNavMeshTriangle(targetMesh, targetTriangle))
-            return InitSolutionEndpoints(apRequest, apSolution);
+            return Pathing_BuildFleePathNoNavMesh(apRequest, apSolution);
     }
     CloseTriangle f;
     f.mesh = (CloseMeshAccess*)h.AnimatingText_GetFullText();
@@ -2037,7 +2050,7 @@ bool Pathing_BuildFleePath(PathingRequestClosePoint* apRequest, PathingSolution*
     if (!p.BuildNodePath(apRequest, &f, &ba, &s))
         return false;
     CloseTriangle i = ba.GetIndexedValue_006b3160(ba.GetFlags() - 1);
-    NiPoint3 e = i.mesh->FUN_00558220(i.triangle);
+    NiPoint3 e = i.mesh->NavMesh_GetCenter(i.triangle);
     PathingLocation b(e, i.mesh->GetNavMeshInfo_0068efb0());
     ClosePointPair k;
     if (Pathing_FindClosestOpenEdge((PathingLocation*)&b, ((CloseRequestAccess*)apRequest)->GetFloatAtOffset68(), &k))
@@ -2062,8 +2075,8 @@ bool Pathing_BuildFleePath(PathingRequestClosePoint* apRequest, PathingSolution*
             CloseNodeAccess* h = (CloseNodeAccess*)apSolution->GetNode_006e7970(1);
             if (j && h)
             {
-                PathingLocation e(j->FUN_00717e50());
-                PathingLocation p(h->FUN_00717e50());
+                PathingLocation e(j->FOHUDEffectManager_GetPacker());
+                PathingLocation p(h->FOHUDEffectManager_GetPacker());
                 PointStorage i;
                 Pathing_ComputeInitialTangentForActor(&reinterpret_cast<NiPoint3&>(i), ((CloseRequestAccess*)apRequest)->GetField90Float(), &e, &p,
                              ((CloseRequestAccess*)apRequest)->GetFloatAtOffset68());
@@ -2124,11 +2137,12 @@ struct PFRequest
 
 // Computes a goal point from the start location and avoid direction or a random angle, snaps its height, and adds start and goal points to the solution.
 // @fnv 0x006d12a0
+// src: XBOX_RETAIL_PDB 0x824bd1f0
 // pdb: Pathing::FindSafeStraightLinePathPoint | Pathfind.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Pathing::BuildFleePathNoNavMesh
 // pdb params: apStart, apTarget, afDistance, apRetPt
 // pdb locals: fwidth1, fwidth2, boundMax, fradius, boundMin, straightLineRequest, ftargetRadius, factorRadius
-bool __cdecl InitSolutionEndpoints(PFRequest* apRequest, PathingSolution* apSolution)
+bool __cdecl Pathing_BuildFleePathNoNavMesh(PFRequest* apRequest, PathingSolution* apSolution)
 {
     AutoMemContext kMemContext5((MEM_CONTEXT)0x2d, true,
                                 "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Pathfinding\\Pathfind.cpp",
@@ -2162,9 +2176,9 @@ bool __cdecl InitSolutionEndpoints(PFRequest* apRequest, PathingSolution* apSolu
             kGoal9.z = m_fGlyphExtent;
     }
 
-    ((PathingSolutionPointAppender*)apSolution)->AddPathingLocation(
+    ((PathingSolutionPointAppender*)apSolution)->PathingSolution_AddVirtualPathingNode_2(
         (const NiPoint3&)rkStart5, (TESObjectCELL*)pCellA, (TESWorldSpace*)uiSpace2);
-    ((PathingSolutionPointAppender*)apSolution)->AddPathingLocation(
+    ((PathingSolutionPointAppender*)apSolution)->PathingSolution_AddVirtualPathingNode_2(
         (const NiPoint3&)kGoal9, (TESObjectCELL*)pCellA, (TESWorldSpace*)uiSpace2);
     apSolution->unk18 = 0;
     apSolution->unk1c = 1;
@@ -2173,7 +2187,7 @@ bool __cdecl InitSolutionEndpoints(PFRequest* apRequest, PathingSolution* apSolu
 
 struct MeshView
 {
-    NiPoint3 FUN_00558220(unsigned short);
+    NiPoint3 NavMesh_GetCenter(unsigned short);
     const NavMeshInfo* GetNavMeshInfo_0068efb0();
 };
 struct RequestView;
@@ -2191,7 +2205,7 @@ struct RequestView
     RequestView(RequestView*);
     ~RequestView();
     PathingLocation* GetOffsetC();
-    void FUN_006d1bc0(PathingLocation*);
+    void PathingRequest_SetDestination(PathingLocation*);
 };
 struct NodeView
 {
@@ -2270,7 +2284,7 @@ struct DetailedBuilder
     bool AStarSearch_NavMeshSearchNode_NavMeshSearchLink_GetPathToNode(void*, TriangleArray*, MeshArray*);
     SearchResult* NavMeshSearchLOS_GetLOSMap();
 };
-bool __cdecl FUN_006d0900(RequestView*, PathingSolution*);
+bool __cdecl Pathing_BuildPath(RequestView*, PathingSolution*);
 // @fnv 0x006d1660
 // src: COMMUNITY 0x006d1660
 // pdb: Pathing::BuildLOSPath | Pathfind.obj | retail, upstream name already matches, high
@@ -2284,12 +2298,12 @@ bool __cdecl Pathing_BuildLOSPath(RequestView* apRequest, PathingSolution* apSol
         return false;
     NavMeshPtr h;
     unsigned short b = 65535;
-    if (!apRequest->GetOffsetC()->FUN_006dd640(&h, &b))
+    if (!apRequest->GetOffsetC()->PathingLocation_GetNavMeshAndTriangle(&h, &b))
         return false;
     MeshTriangle eb;
     eb.mesh = (MeshView*)h.AnimatingText_GetFullText();
     eb.triangle = b;
-    NiPoint3 i = apRequest->GetOffsetC()->FUN_005c3420();
+    NiPoint3 i = apRequest->GetOffsetC()->PathingLocation_GetLocation();
     bool a = false;
     bool f = false;
     DetailedBuilder p;
@@ -2313,12 +2327,12 @@ bool __cdecl Pathing_BuildLOSPath(RequestView* apRequest, PathingSolution* apSol
     if (q)
     {
         MeshTriangle p = ba.GetIndexedValue_006b3160(ba.FUN_0044ddc0() - 1);
-        NiPoint3 j = p.mesh->FUN_00558220(p.triangle);
+        NiPoint3 j = p.mesh->NavMesh_GetCenter(p.triangle);
         ((PathingSolutionReset*)apSolution)->PathingSolution_Clear();
         RequestView a(apRequest);
         PathingLocation h(j, p.mesh->GetNavMeshInfo_0068efb0(), p.triangle);
-        a.FUN_006d1bc0(&h);
-        q = FUN_006d0900(&a, apSolution);
+        a.PathingRequest_SetDestination(&h);
+        q = Pathing_BuildPath(&a, apSolution);
     }
     if (!q && (a || f))
     {
@@ -2332,10 +2346,10 @@ bool __cdecl Pathing_BuildLOSPath(RequestView* apRequest, PathingSolution* apSol
                 apSolution->AddVirtualPathingNode(&i, (void*)eb.mesh->GetNavMeshInfo_0068efb0());
                 apSolution->unk1c = 0;
             }
-            NodeView* a = (NodeView*)apSolution->GetVirtualNode_006e78b0(p);
+            NodeView* a = (NodeView*)apSolution->PathingSolution_GetVirtualNode(p);
             if (a)
             {
-                NiPoint3 endCenter = ((MeshView*)endMesh.Modelloader_GetReferencedThis())->FUN_00558220(endTriangle);
+                NiPoint3 endCenter = ((MeshView*)endMesh.Modelloader_GetReferencedThis())->NavMesh_GetCenter(endTriangle);
                 PathingLocation j(endCenter, ((MeshView*)endMesh.Modelloader_GetReferencedThis())->GetNavMeshInfo_0068efb0(),
                                       endTriangle);
                 a->VirtualPathingNode_SetLocation(&j);
@@ -2515,15 +2529,16 @@ struct RequestOps
 };
 struct MeshOps
 {
-    void FUN_00558220(NiPoint3*, unsigned short);
+    void NavMesh_GetCenter(NiPoint3*, unsigned short);
     const NavMeshInfo* GetNavMeshInfo_0068efb0();
 };
 // Validates both request locations, runs a search between their navmesh triangles, and fills result with the start and end points of the found path.
 // @fnv 0x006d1f80
+// src: XBOX_RETAIL_PDB 0x824bde88
 // pdb: Pathing::BuildPathToSafeStraightLine | Pathfind.obj | retail, object-file run extension, high
 // pdb params: apRequest, apSolution
 // pdb locals: endLocation, pathingNodes, pathSmoother, istartTri, spgoalNavMesh, goalNode, nodes, tempMemContext, straightLinePointSearch, spstartNavMesh, startNode, links, sgoalTri, endNode, startLocation
-bool BuildPathBetweenLocations(RequestOps* apRequest, PathingSolution* apSolution)
+bool Pathing_BuildPathToSafeStraightLine(RequestOps* apRequest, PathingSolution* apSolution)
 {
     AutoMemContext cf((MEM_CONTEXT)45, true,
                       "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Pathfinding\\Pathfind.cpp", 575);
@@ -2536,7 +2551,7 @@ bool BuildPathBetweenLocations(RequestOps* apRequest, PathingSolution* apSolutio
     MeshTriangle s;
     s.mesh = reinterpret_cast<NiPointer<NavMesh>&>(f).operator->();
     s.triangle = k;
-    NiPoint3 p = apRequest->GetOffsetC()->FUN_005c3420();
+    NiPoint3 p = apRequest->GetOffsetC()->PathingLocation_GetLocation();
     if (!apRequest->NiAVObject_GetRotate_006a9540()->IsPathingLocationValid())
         return false;
     NavMeshPtr ba;
@@ -2553,7 +2568,7 @@ bool BuildPathBetweenLocations(RequestOps* apRequest, PathingSolution* apSolutio
         return false;
     PathRecord h = q.GetIndexedValue_006b3160(q.FUN_0044ddc0() - 1);
     PointStorage e;
-    ((MeshOps*)h.mesh)->FUN_00558220(&reinterpret_cast<NiPoint3&>(e), h.triangle);
+    ((MeshOps*)h.mesh)->NavMesh_GetCenter(&reinterpret_cast<NiPoint3&>(e), h.triangle);
     apSolution->AddVirtualPathingNode(&p, (void*)((MeshOps*)s.mesh)->GetNavMeshInfo_0068efb0());
     apSolution->AddVirtualPathingNode(&e, (void*)((MeshOps*)h.mesh)->GetNavMeshInfo_0068efb0());
     apSolution->unk18 = 0;
@@ -2570,7 +2585,7 @@ bool BuildPathBetweenLocations(RequestOps* apRequest, PathingSolution* apSolutio
 struct RouteMesh
 {
     void* GetNavMeshInfo_0068efb0();
-    void GetEdgeVertices_0068f0c0(unsigned short, int, NiPoint3*, NiPoint3*);
+    void NavMesh_GetEdgeVertices(unsigned short, int, NiPoint3*, NiPoint3*);
 };
 struct RouteNode
 {
@@ -2581,38 +2596,38 @@ struct RouteNode
 };
 struct RoutePoint
 {
-    void SetFromFloat3(const NiPoint3&);
+    void NavMeshSearchNode_SetCenter(const NiPoint3&);
     NiPoint3 FastNavMeshTriLocation_GetLocation();
 };
-struct FUN_0042f800
+struct BSSimpleArray_View12 // src: XBOX_DEBUG_PDB 0x824e31d0 (old: FUN_0042f800)
 {
     void* vtable;
     NavMeshPtr* data;
     unsigned int size, capacity;
-    FUN_0042f800();
-    ~FUN_0042f800();
+    BSSimpleArray_View12();
+    ~BSSimpleArray_View12();
     unsigned int FUN_0044ddc0();
     NavMeshPtr* FUN_00877a30(unsigned int);
 };
-struct FUN_005e0510
+struct BSSimpleArray_View24 // src: XBOX_DEBUG_PDB 0x827a3dd0 (old: FUN_005e0510)
 {
     void* vtable;
     void** data;
     unsigned int size, capacity;
-    FUN_005e0510();
-    ~FUN_005e0510();
+    BSSimpleArray_View24();
+    ~BSSimpleArray_View24();
     void FUN_007cb2e0(void* const&);
 };
-struct FUN_006abbb0
+struct BSScrapArray_View // src: XBOX_RETAIL_PDB 0x824a0fc0 (old: FUN_006abbb0)
 {
     void* vtable;
     RoutePoint* data;
     unsigned int size, capacity;
     void* allocator;
-    FUN_006abbb0();
-    ~FUN_006abbb0();
+    BSScrapArray_View();
+    ~BSScrapArray_View();
     void FUN_008454f0(unsigned int);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
     unsigned int FUN_0044ddc0();
     void SetPosition(unsigned int);
     RoutePoint* BSSimpleArray_CombatMember_1024_GetAt(unsigned int);
@@ -2624,18 +2639,18 @@ struct RouteEdge
     unsigned short triangle, flags;
     int index;
 };
-struct FUN_006ad250
+struct BSScrapArray_View8 // src: XBOX_RETAIL_PDB 0x824a0d98 (old: FUN_006ad250)
 {
     void* vtable;
     RouteEdge* data;
     unsigned int size, capacity;
     void* allocator;
-    FUN_006ad250(unsigned int, int, int);
-    ~FUN_006ad250();
+    BSScrapArray_View8(unsigned int, int, int);
+    ~BSScrapArray_View8();
     RouteEdge* BSSimpleArray_NiPoint3_1024_GetAt(unsigned int);
     void BSSimpleArray_NiPoint3_1024_RemoveRange(unsigned int, unsigned int, int);
 };
-struct FUN_006e2420
+struct PathingRequest_View2 // src: XBOX_DEBUG_PDB 0x829530d0 (old: FUN_006e2420)
 {
     void* vtable;
     int unk04;
@@ -2681,11 +2696,11 @@ struct FUN_006e2420
     int unka4;
     int unka8;
     int unkac;
-    FUN_006e2420();
-    ~FUN_006e2420();
-    void FUN_006d61e0(void*);
+    PathingRequest_View2();
+    ~PathingRequest_View2();
+    void PathingRequest_SetAvoidNodeArray(void*);
 };
-struct FUN_006a6a40
+struct NavMeshSearch_View // src: XBOX_RETAIL_PDB 0x82242278 (old: FUN_006a6a40)
 {
     void* vtable;
     void* nodeData;
@@ -2719,16 +2734,16 @@ struct FUN_006a6a40
     int unk2098;
     int unk209c;
     int unk20a0;
-    FUN_006a6a40();
-    ~FUN_006a6a40();
-    bool BuildNodePath(FUN_006e2420*, RouteNode*, RouteNode*, FUN_006abbb0*, FUN_006ad250*, FUN_005e0510*);
+    NavMeshSearch_View();
+    ~NavMeshSearch_View();
+    bool BuildNodePath(PathingRequest_View2*, RouteNode*, RouteNode*, BSScrapArray_View*, BSScrapArray_View8*, BSSimpleArray_View24*);
 };
-void __cdecl Pathing_GetAllLoadedNavmeshes(FUN_0042f800*);
-bool __cdecl Object_ProcessAndReturnValue_006ba7e0(NiPoint3*, NiPoint3*, NiPoint3*, NiPoint3*, NiPoint3*);
+void __cdecl Pathing_GetAllLoadedNavmeshes(BSSimpleArray_View12*);
+bool __cdecl NavMeshMath_LineSegmentToLine2DIntersection(NiPoint3*, NiPoint3*, NiPoint3*, NiPoint3*, NiPoint3*);
 bool __cdecl NavMeshMath_Find2DIntersection(NiPoint3*, NiPoint3*, NiPoint3*, NiPoint3*);
-void __cdecl ProgramFlow(FUN_006abbb0*, float, int);
+void __cdecl ProgramFlow(BSScrapArray_View*, float, int);
 void __cdecl ProgramFlow(RouteEdge*, unsigned int, float, int);
-extern bool DAT_011d74ec;
+extern bool bOutputDebugGeometry; // src: XBOX_RETAIL_PDB 0x8306fbf8 (confidence: medium) (old: DAT_011d74ec)
 extern const float DAT_01017868, DAT_0104ef80;
 // Builds mesh info, runs the path finder between start and end locations, trims and adjusts the resulting path points, and returns whether a path was found.
 // @fnv 0x006d5490
@@ -2736,17 +2751,17 @@ extern const float DAT_01017868, DAT_0104ef80;
 // pdb: Pathing::ComputeApproximatePathingDistance | Pathfind.obj | retail, upstream name already matches, high
 // pdb params: aStartLocation, aGoalLocation, apAvoidNodeArray, apReturnDistance, apReturnNodes
 // pdb locals: sstartTri, goalNode, keepSmartPointers, spGoalNavMesh, nodes, restrictSearchInfos, pnodes, startNode, startLocationNode, search, links, sgoalTri, spStartNavMesh, pathingRequest, startLocation, goalLocation, i, goalLocationNode, testEdge1, j, startNodeLink, startNodeCenter, testEdge2, ilink ...
-bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation* aStartLocation, PathingLocation* aGoalLocation, void* apAvoidNodeArray, float* apReturnDistance, FUN_006abbb0* apReturnNodes)
+bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation* aStartLocation, PathingLocation* aGoalLocation, void* apAvoidNodeArray, float* apReturnDistance, BSScrapArray_View* apReturnNodes)
 {
-    FUN_0042f800 meshes2;
+    BSSimpleArray_View12 meshes2;
     Pathing_GetAllLoadedNavmeshes(&meshes2);
-    FUN_005e0510 infos61;
+    BSSimpleArray_View24 infos61;
     for (unsigned int i = 0; i < meshes2.FUN_0044ddc0(); ++i)
         infos61.FUN_007cb2e0(((RouteMesh*)meshes2.FUN_00877a30(i)->Modelloader_GetReferencedThis())->GetNavMeshInfo_0068efb0());
     if (!aStartLocation->IsPathingLocationValid())
     {
         if (apReturnDistance)
-            *apReturnDistance = aGoalLocation->FUN_005c3420().SubtractIntoVector(aStartLocation->FUN_005c3420()).FUN_00457990();
+            *apReturnDistance = aGoalLocation->PathingLocation_GetLocation().SubtractIntoVector(aStartLocation->PathingLocation_GetLocation()).FUN_00457990();
         if (!aGoalLocation->IsPathingLocationValid())
             return true;
         return false;
@@ -2754,56 +2769,56 @@ bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation* aStartLo
     if (!aGoalLocation->IsPathingLocationValid())
     {
         if (apReturnDistance)
-            *apReturnDistance = aGoalLocation->FUN_005c3420().SubtractIntoVector(aStartLocation->FUN_005c3420()).FUN_00457990();
+            *apReturnDistance = aGoalLocation->PathingLocation_GetLocation().SubtractIntoVector(aStartLocation->PathingLocation_GetLocation()).FUN_00457990();
         return false;
     }
     NavMeshPtr startMesh70;
     unsigned short startTriangle13 = 0xffff;
-    if (!aStartLocation->FUN_006dd640(&startMesh70, &startTriangle13))
+    if (!aStartLocation->PathingLocation_GetNavMeshAndTriangle(&startMesh70, &startTriangle13))
     {
         if (apReturnDistance)
-            *apReturnDistance = aGoalLocation->FUN_005c3420().SubtractIntoVector(aStartLocation->FUN_005c3420()).FUN_00457990();
+            *apReturnDistance = aGoalLocation->PathingLocation_GetLocation().SubtractIntoVector(aStartLocation->PathingLocation_GetLocation()).FUN_00457990();
         return false;
     }
     RouteNode startNode7;
     startNode7.mesh = (RouteMesh*)startMesh70.AnimatingText_GetFullText();
     startNode7.triangle = startTriangle13;
-    NiPoint3 startPosition24 = aStartLocation->FUN_005c3420();
+    NiPoint3 startPosition24 = aStartLocation->PathingLocation_GetLocation();
     NavMeshPtr endMesh3;
     unsigned short endTriangle1 = 0xffff;
-    if (!aGoalLocation->FUN_006dd640(&endMesh3, &endTriangle1))
+    if (!aGoalLocation->PathingLocation_GetNavMeshAndTriangle(&endMesh3, &endTriangle1))
     {
         if (apReturnDistance)
-            *apReturnDistance = aGoalLocation->FUN_005c3420().SubtractIntoVector(aStartLocation->FUN_005c3420()).FUN_00457990();
+            *apReturnDistance = aGoalLocation->PathingLocation_GetLocation().SubtractIntoVector(aStartLocation->PathingLocation_GetLocation()).FUN_00457990();
         return false;
     }
     RouteNode endNode1;
     endNode1.mesh = (RouteMesh*)endMesh3.AnimatingText_GetFullText();
     endNode1.triangle = endTriangle1;
-    NiPoint3 endPosition1 = aGoalLocation->FUN_005c3420();
-    FUN_006a6a40 finder20;
-    FUN_006abbb0 localPath23;
-    FUN_006abbb0* path8 = apReturnNodes ? apReturnNodes : &localPath23;
+    NiPoint3 endPosition1 = aGoalLocation->PathingLocation_GetLocation();
+    NavMeshSearch_View finder20;
+    BSScrapArray_View localPath23;
+    BSScrapArray_View* path8 = apReturnNodes ? apReturnNodes : &localPath23;
     path8->FUN_008454f0(0);
-    if (path8->GetHavokWorldObjectCountInSceneGraph_0084e3a0() < 32)
+    if (path8->TESForm_GetFormID() < 32)
         path8->SetPosition(32);
-    FUN_006ad250 edges33(32, 0, 0);
-    FUN_006e2420 filter1;
-    filter1.FUN_006d61e0(apAvoidNodeArray);
+    BSScrapArray_View8 edges33(32, 0, 0);
+    PathingRequest_View2 filter1;
+    filter1.PathingRequest_SetAvoidNodeArray(apAvoidNodeArray);
     if (!finder20.BuildNodePath(&filter1, &startNode7, &endNode1, path8, &edges33, &infos61))
     {
         if (apReturnDistance)
-            *apReturnDistance = aGoalLocation->FUN_005c3420().SubtractIntoVector(aStartLocation->FUN_005c3420()).FUN_00457990();
+            *apReturnDistance = aGoalLocation->PathingLocation_GetLocation().SubtractIntoVector(aStartLocation->PathingLocation_GetLocation()).FUN_00457990();
         return false;
     }
     RoutePoint* first4 = path8->BSSimpleArray_CombatMember_1024_GetAt(0);
-    first4->SetFromFloat3(aStartLocation->FUN_005c3420());
+    first4->NavMeshSearchNode_SetCenter(aStartLocation->PathingLocation_GetLocation());
     if (path8->FUN_0044ddc0() > 1)
     {
         RoutePoint* last = path8->BSSimpleArray_CombatMember_1024_GetAt(path8->FUN_0044ddc0() - 1);
-        last->SetFromFloat3(aGoalLocation->FUN_005c3420());
+        last->NavMeshSearchNode_SetCenter(aGoalLocation->PathingLocation_GetLocation());
     }
-    if (DAT_011d74ec)
+    if (bOutputDebugGeometry)
         ProgramFlow(path8, 0.0f, 0);
     if (path8->FUN_0044ddc0() > 2 && (apReturnDistance || apReturnNodes))
     {
@@ -2813,7 +2828,7 @@ bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation* aStartLo
             NiPoint3 origin520 = current692->FastNavMeshTriLocation_GetLocation();
             RouteEdge* edge96 = edges33.BSSimpleArray_NiPoint3_1024_GetAt(i);
             NiPoint3 left938, right314;
-            edge96->mesh->GetEdgeVertices_0068f0c0(edge96->triangle, edge96->index, &left938, &right314);
+            edge96->mesh->NavMesh_GetEdgeVertices(edge96->triangle, edge96->index, &left938, &right314);
             unsigned int j752 = i + 2;
             for (j752 = i + 2; j752 < path8->FUN_0044ddc0(); ++j752)
             {
@@ -2822,17 +2837,17 @@ bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation* aStartLo
                 unsigned int edgeIndex47 = j752 - 1;
                 RouteEdge* nextEdge20 = edges33.BSSimpleArray_NiPoint3_1024_GetAt(edgeIndex47);
                 NiPoint3 newLeft12, newRight5;
-                nextEdge20->mesh->GetEdgeVertices_0068f0c0(nextEdge20->triangle, nextEdge20->index, &newLeft12, &newRight5);
+                nextEdge20->mesh->NavMesh_GetEdgeVertices(nextEdge20->triangle, nextEdge20->index, &newLeft12, &newRight5);
                 NiPoint3 intersection30;
-                if (Object_ProcessAndReturnValue_006ba7e0(&newLeft12, &newRight5, &origin520, &left938, &intersection30))
+                if (NavMeshMath_LineSegmentToLine2DIntersection(&newLeft12, &newRight5, &origin520, &left938, &intersection30))
                     left938 = intersection30;
                 else
                     left938 = newLeft12;
-                if (Object_ProcessAndReturnValue_006ba7e0(&newLeft12, &newRight5, &origin520, &right314, &intersection30))
+                if (NavMeshMath_LineSegmentToLine2DIntersection(&newLeft12, &newRight5, &origin520, &right314, &intersection30))
                     right314 = intersection30;
                 else
                     right314 = newRight5;
-                if (DAT_011d74ec)
+                if (bOutputDebugGeometry)
                     ProgramFlow(nextEdge20, j752 - 1, j752 % 2 == 0 ? 0.0f : DAT_01017868, 3);
                 if (!NavMeshMath_Find2DIntersection(&origin520, &nextPos12, &left938, &right314))
                     break;
@@ -2844,7 +2859,7 @@ bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation* aStartLo
                 edges33.BSSimpleArray_NiPoint3_1024_RemoveRange(i, remove, 0);
             }
         }
-        if (DAT_011d74ec)
+        if (bOutputDebugGeometry)
             ProgramFlow(path8, DAT_01017868, 2);
         for (unsigned int i = 1; i < path8->FUN_0044ddc0() - 1; ++i)
         {
@@ -2853,12 +2868,12 @@ bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation* aStartLo
             RouteEdge* edgeB6 = edges33.BSSimpleArray_NiPoint3_1024_GetAt(i - 1);
             NiPoint3 previousPosB26 = previousB9->FastNavMeshTriLocation_GetLocation();
             NiPoint3 leftB4, rightB31;
-            edgeB6->mesh->GetEdgeVertices_0068f0c0(edgeB6->triangle, edgeB6->index, &leftB4, &rightB31);
+            edgeB6->mesh->NavMesh_GetEdgeVertices(edgeB6->triangle, edgeB6->index, &leftB4, &rightB31);
             NiPoint3 aB4 = previousPosB26.SubtractIntoVector(leftB4), bB61 = previousPosB26.SubtractIntoVector(rightB31);
-            if (aB4.FUN_004a7290() < bB61.FUN_004a7290())
-                nodeB5->SetFromFloat3(leftB4);
+            if (aB4.NiPoint3_SqrLength() < bB61.NiPoint3_SqrLength())
+                nodeB5->NavMeshSearchNode_SetCenter(leftB4);
             else
-                nodeB5->SetFromFloat3(rightB31);
+                nodeB5->NavMeshSearchNode_SetCenter(rightB31);
         }
     }
     if (apReturnDistance)
@@ -2875,9 +2890,9 @@ bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation* aStartLo
             }
         }
     }
-    if (DAT_011d74ec)
+    if (bOutputDebugGeometry)
         ProgramFlow(path8, DAT_0104ef80, 1);
-    DAT_011d74ec = false;
+    bOutputDebugGeometry = false;
     return true;
 }
 
@@ -2915,9 +2930,9 @@ struct Triangle
 {
     bool HasFlags();
     unsigned short* BSSimpleArray_unsigned_short_1024_GetAt(unsigned int);
-    NiPoint3 FUN_00558220(unsigned short);
-    NiPoint3 FUN_006971e0(unsigned short);
-    void* FUN_005582f0();
+    NiPoint3 NavMesh_GetCenter(unsigned short);
+    NiPoint3 NavMesh_GetNormal(unsigned short);
+    void* NavMesh_GetTriangle();
     void GetPackedFlags(unsigned short, unsigned short*, bool*, bool*);
 };
 struct TriangleRef
@@ -2932,9 +2947,9 @@ struct NodeCollection
 struct CandidateSource;
 struct ParentNode
 {
-    Triangle* FUN_005582f0(unsigned short);
-    NiPoint3 FUN_00558220(unsigned short);
-    NiPoint3 FUN_006971e0(unsigned short);
+    Triangle* NavMesh_GetTriangle(unsigned short);
+    NiPoint3 NavMesh_GetCenter(unsigned short);
+    NiPoint3 NavMesh_GetNormal(unsigned short);
     void NavMesh_GetEdgeVertices_0(NiPoint3**, unsigned short, unsigned short);
     void* GetNavMeshInfo_0068efb0();
     NodeCollection* Sky_GetSunColor();
@@ -2944,15 +2959,15 @@ struct CandidateSource
     unsigned int pointer;
     CandidateSource();
     ~CandidateSource();
-    void FUN_0042fb00();
-    void Object_ForwardCall_0042fa40();
-    void FUN_0042f4c0(void*);
+    void NavMeshPtr_Constructor();
+    void NavMeshPtr_Destructor();
+    void NavMeshPtr_OperatorAssign(void*);
     ParentNode* Modelloader_GetReferencedThis();
     Triangle* GetNavMeshInfo_0068efb0();
     void NavMesh_GetEdgeVertices_0(NiPoint3**, unsigned short, unsigned short);
-    Triangle* FUN_005582f0(unsigned short);
-    NiPoint3 FUN_00558220(unsigned short);
-    NiPoint3 FUN_006971e0(unsigned short);
+    Triangle* NavMesh_GetTriangle(unsigned short);
+    NiPoint3 NavMesh_GetCenter(unsigned short);
+    NiPoint3 NavMesh_GetNormal(unsigned short);
 };
 struct SearchCollection
 {
@@ -2981,15 +2996,15 @@ struct ResultPath
     void SetVectors(const NiPoint3* end, const NiPoint3* start, const NiPoint3* normal);
     void SetCoverData(unsigned short edge, unsigned short left, unsigned short right, bool first, bool second,
                       unsigned char side);
-    void DestroyFields_006d32c0();
+    void PathingCoverLocation_Destructor();
     ~ResultPath();
 };
 extern const NiPoint3 DAT_011f426c;
 extern const float DAT_01016248;
 extern const double DAT_01012060;
 extern unsigned short __cdecl NavMeshTriangle_GetCoverLevel(float afHeight, int abRoundDown, int abRoundClosest);
-extern double __cdecl FUN_00408840(float value);
-extern bool __cdecl NavMeshMath_Find2DIntersection_006ba010(Vec2*, Vec2*, Vec2*, Vec2*);
+extern double __cdecl crt_fabs(float value);
+extern bool __cdecl NavMeshMath_Find2DIntersection_4(Vec2*, Vec2*, Vec2*, Vec2*);
 extern void __cdecl Pathing_FindConnectedNavmeshesForLocation(NiPoint3*, float, void*);
 
 // Collects triangles near a source point, scores them by distance and edge type, and inserts matching result paths into the output list in sorted order.
@@ -3015,7 +3030,7 @@ unsigned int __cdecl Pathing_GetCoverPoints(GeometrySource* apRequest, OutputLis
     apReturnArray->BSSimpleArray_PathingCoverLocation_1024_SetReservedSize(apRequest->GetFieldC8());
     SearchCollection candidatesVal(32, 0, 0);
     NiPoint3 sourcePoint33 = *apRequest->CombatGroup_GetLastSearchAreaUpdateTimer();
-    NiPoint3 alternativePoint20 = apRequest->GetOffsetC()->FUN_005c3420();
+    NiPoint3 alternativePoint20 = apRequest->GetOffsetC()->PathingLocation_GetLocation();
     bool useSourcePoint23 = true;
     if (sourcePoint33.HasEqualComponents(&DAT_011f426c))
     {
@@ -3038,21 +3053,21 @@ unsigned int __cdecl Pathing_GetCoverPoints(GeometrySource* apRequest, OutputLis
     const bool allowNearEdges22 = apRequest->GetByteAtOffsetD1();
     for (nodeIndex7 = 0; nodeIndex7 < meshesVal.FUN_0044ddc0(); ++nodeIndex7)
     {
-        kNodes.FUN_0042f4c0(meshesVal.FUN_00877a30(nodeIndex7));
+        kNodes.NavMeshPtr_OperatorAssign(meshesVal.FUN_00877a30(nodeIndex7));
         triangleCountTmp = (unsigned short)kNodes.Modelloader_GetReferencedThis()->Sky_GetSunColor()->FUN_0044ddc0();
         for (triangleIndexB = 0; triangleIndexB < triangleCountTmp; ++triangleIndexB)
         {
             linkedIndexVal = *kNodes.Modelloader_GetReferencedThis()->Sky_GetSunColor()->BSSimpleArray_unsigned_short_1024_GetAt(triangleIndexB);
-            triangle16 = kNodes.Modelloader_GetReferencedThis()->FUN_005582f0(linkedIndexVal);
+            triangle16 = kNodes.Modelloader_GetReferencedThis()->NavMesh_GetTriangle(linkedIndexVal);
             if (!triangle16->HasFlags())
                 continue;
-            triangleCenter = (const NiPoint3&)(kNodes.Modelloader_GetReferencedThis()->FUN_00558220(linkedIndexVal));
+            triangleCenter = (const NiPoint3&)(kNodes.Modelloader_GetReferencedThis()->NavMesh_GetCenter(linkedIndexVal));
             projected6 = (const NiPoint3&)(sourcePoint33 - ((NiPoint3&)triangleCenter));
-            distanceSquared4 = ((const NiPoint3&)projected6).FUN_004a7290();
+            distanceSquared4 = ((const NiPoint3&)projected6).NiPoint3_SqrLength();
             if (useSourcePoint23)
             {
                 NiPoint3 alternativeDelta = alternativePoint20 - ((NiPoint3&)triangleCenter);
-                if (((const NiPoint3&)alternativeDelta).FUN_004a7290() > maxDistanceSquared23)
+                if (((const NiPoint3&)alternativeDelta).NiPoint3_SqrLength() > maxDistanceSquared23)
                     continue;
             }
             else
@@ -3065,20 +3080,20 @@ unsigned int __cdecl Pathing_GetCoverPoints(GeometrySource* apRequest, OutputLis
             {
                 {
                     NiPoint3 delta = ((NiPoint3&)centerB) - ((NiPoint3&)triangleCenter);
-                    distanceSquared4 = ((const NiPoint3&)delta).FUN_004a7290();
-                    if (goal.FUN_00439090(const_cast<NiPoint3*>(&DAT_011f426c)))
+                    distanceSquared4 = ((const NiPoint3&)delta).NiPoint3_SqrLength();
+                    if (goal.NiPoint3_OperatorNotEquals(const_cast<NiPoint3*>(&DAT_011f426c)))
                     {
                         float distanceToGoal = delta.DotProduct(&goal);
                         distanceSquared4 += (distanceToGoal * distanceToGoal / distanceSquared4) * 2;
                     }
                 }
             }
-            else if (goal.FUN_00439090(const_cast<NiPoint3*>(&DAT_011f426c)))
+            else if (goal.NiPoint3_OperatorNotEquals(const_cast<NiPoint3*>(&DAT_011f426c)))
             {
                 float distanceToGoal = ((NiPoint3&)projected6).DotProduct(&goal);
                 distanceSquared4 += (distanceToGoal * distanceToGoal / distanceSquared4) * 2;
             }
-            if (FUN_00408840(projected6.z) > apRequest->TESCombatStyle_GetDodgeDuringAttackMult())
+            if (crt_fabs(projected6.z) > apRequest->TESCombatStyle_GetDodgeDuringAttackMult())
                 continue;
             dot =
                 (triangleCenter.x - center2D4.x) * sourceDelta_2.x + (triangleCenter.y - center2D4.y) * sourceDelta_2.y;
@@ -3086,7 +3101,7 @@ unsigned int __cdecl Pathing_GetCoverPoints(GeometrySource* apRequest, OutputLis
                 dot = -dot;
             if (apRequest->GetByteAtOffsetCD() || dot > DAT_01012060)
             {
-                endPoint7 = (const NiPoint3&)(kNodes.Modelloader_GetReferencedThis()->FUN_006971e0(linkedIndexVal));
+                endPoint7 = (const NiPoint3&)(kNodes.Modelloader_GetReferencedThis()->NavMesh_GetNormal(linkedIndexVal));
                 for (unsigned short side = 0; side < 2; ++side)
                 {
 
@@ -3117,7 +3132,7 @@ unsigned int __cdecl Pathing_GetCoverPoints(GeometrySource* apRequest, OutputLis
                     boundaryPoint6 = (const NiPoint3&)(*endpoints[0] + ((NiPoint3&)transformed11) * DAT_01016248);
                     movement_ = (const NiPoint3&)(((NiPoint3&)transformed11).Cross(((NiPoint3&)endPoint7)));
                     movement_.z = 0;
-                    ((NiPoint3&)movement_).Unitize_004a0c10();
+                    ((NiPoint3&)movement_).NiPoint3_Unitize_2();
                     finalPosition4 = (const NiPoint3&)(((NiPoint3&)boundaryPoint6) - ((NiPoint3&)movement_) * (float)apRequest->GetFloatAtOffset68());
                     final2D21.x = finalPosition4.x;
                     final2D21.y = finalPosition4.y;
@@ -3125,7 +3140,7 @@ unsigned int __cdecl Pathing_GetCoverPoints(GeometrySource* apRequest, OutputLis
                     start2D2.y = endpoints[0]->y;
                     end2D17.x = endpoints[1]->x;
                     end2D17.y = endpoints[1]->y;
-                    if (NavMeshMath_Find2DIntersection_006ba010(&final2D21, &center2D4, &start2D2, &end2D17))
+                    if (NavMeshMath_Find2DIntersection_4(&final2D21, &center2D4, &start2D2, &end2D17))
                     {
                         ResultPath result((NiPoint3*)&finalPosition4, kNodes.Modelloader_GetReferencedThis()->GetNavMeshInfo_0068efb0(), linkedIndexVal);
                         result.SetVectors(endpoints[1], endpoints[0], (NiPoint3*)&movement_);
@@ -5313,7 +5328,7 @@ struct Search
 PathingLocation __cdecl Pathing_FindClosestReachableLocation(PathingLocation& aStartLocation, PathingLocation& aGoalLocation, float afMaxPathingDistance)
 {
     Triangle fromVal;
-    if (aStartLocation.FUN_006dd6f0(0))
+    if (aStartLocation.PathingLocation_ResolveNavMeshInfo(0))
     {
         unsigned short triangleIndex;
         NavMeshPtr meshHandle;
@@ -5330,7 +5345,7 @@ PathingLocation __cdecl Pathing_FindClosestReachableLocation(PathingLocation& aS
     Triangle to;
     to.mesh = 0;
     to.index = 0xffff;
-    if (aGoalLocation.FUN_006dd6f0(0))
+    if (aGoalLocation.PathingLocation_ResolveNavMeshInfo(0))
     {
         unsigned short triangleIndex;
         NavMeshPtr meshHandle;
@@ -5343,7 +5358,7 @@ PathingLocation __cdecl Pathing_FindClosestReachableLocation(PathingLocation& aS
     Search aSearch;
     // PodPoint3 keeps this output storage uninitialized without calling NiPoint3's empty constructor.
     PodPoint3 position;
-    aSearch.FindPath(reinterpret_cast<NiPoint3&>(position), aStartLocation.FUN_005c3420<NiPoint3>(), fromVal, aGoalLocation.FUN_005c3420<NiPoint3>(), to, afMaxPathingDistance);
+    aSearch.FindPath(reinterpret_cast<NiPoint3&>(position), aStartLocation.PathingLocation_GetLocation<NiPoint3>(), fromVal, aGoalLocation.PathingLocation_GetLocation<NiPoint3>(), to, afMaxPathingDistance);
     PathingLocation result(aStartLocation);
     result.SetLocationSimple(&position);
     return result;
@@ -5390,7 +5405,7 @@ struct WeightList
 };
 
 extern const float DAT_01012054;
-void __cdecl MarkReachableTriangles(PathEntry* entry, NiPointer<PathNodeHolder>& holder, int flag, float scale,
+void __cdecl Pathing_ComputeLineOfSightMapForLocation(PathEntry* entry, NiPointer<PathNodeHolder>& holder, int flag, float scale,
                                     float weight);
 
 // Validates the source, creates and attaches a PathNodeHolder, fills it from entries with weights, counts positive/negative values, then finishes it.
@@ -5410,7 +5425,7 @@ bool __cdecl BuildPathNodeHolder(NiPointer<PathSource>& pSource, EntryListNode* 
     {
         PathEntry* entryB = entries->GetAt(iA);
         float weight4 = weights ? weights->GetAt(iA) : DAT_01012054;
-        MarkReachableTriangles(entryB, holder, 1, ((PathSource*)pSource)->GetScale(), weight4);
+        Pathing_ComputeLineOfSightMapForLocation(entryB, holder, 1, ((PathSource*)pSource)->GetScale(), weight4);
     }
     int pos2 = 0;
     int neg2 = 0;
@@ -5434,7 +5449,7 @@ bool __cdecl BuildPathNodeHolder(NiPointer<PathSource>& pSource, EntryListNode* 
 class P110Point : public NiPoint3
 {
   public:
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength() const;
     float DotProduct(const NiPoint3&) const;
 };
 class P110EdgeInfo
@@ -5445,7 +5460,7 @@ class P110EdgeInfo
 class P110Triangle
 {
   public:
-    bool FUN_00691140(unsigned int);
+    bool NavMeshTriangle_GetFlag(unsigned int);
 };
 struct P110VertexPair
 {
@@ -5456,11 +5471,11 @@ class P110Mesh
 {
   public:
     unsigned int NavMesh_GetTriangleCount();
-    P110Triangle* FUN_005582f0(unsigned short);
-    NiPoint3 FUN_00558220(unsigned short);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    P110Triangle* NavMesh_GetTriangle(unsigned short);
+    NiPoint3 NavMesh_GetCenter(unsigned short);
+    unsigned int TESForm_GetFormID();
     unsigned char NavMesh_GetNeighborCount(unsigned short);
-    int FindTriangleEdge(unsigned short, int, const NiPoint2&, const NiPoint2&, NiPoint2&);
+    int NavMesh_FindInterectingEdge(unsigned short, int, const NiPoint2&, const NiPoint2&, NiPoint2&);
     bool FindAdjacentEdge(unsigned short, int, P110Mesh*&, unsigned short&, int&);
     P110EdgeInfo* GetEdgeExtraInfo(unsigned short, int);
     P110VertexPair NavMesh_GetEdgeVertices_0(unsigned short, int);
@@ -5479,41 +5494,42 @@ class P110Data
     char GetByteAtOffset56();
     char GetByteAt39();
     void SetByteAtOffset38(char);
-    void FUN_004410f0(char);
+    void NiGeometryData_SetCompressFlags(char);
 };
-class P110DataPtr
+class BSStringT_View83 // src: XBOX_DEBUG_PDB 0x824a1420 (old: P110DataPtr)
 {
   public:
     P110Data* Modelloader_GetReferencedThis() const;
 };
-class FUN_006d89d0
+class CrossedTriangle // src: XBOX_DEBUG_PDB 0x82955b58 (old: FUN_006d89d0)
 {
   public:
     int index;
     unsigned char value;
-    FUN_006d89d0(int, char);
+    CrossedTriangle(int, char);
 };
 class P110Visited
 {
   public:
     void* table;
-    FUN_006d89d0* buffer;
+    CrossedTriangle* buffer;
     unsigned int count, reserved;
     ScrapHeapBuffer* heap;
     P110Visited(unsigned int, unsigned int, unsigned int);
     ~P110Visited();
-    void InsertAtEnd(const FUN_006d89d0&);
+    void InsertAtEnd(const CrossedTriangle&);
     unsigned int FUN_0044ddc0();
-    FUN_006d89d0& GetElement(unsigned int);
+    CrossedTriangle& GetElement(unsigned int);
 };
-void NiSinCos_004169a0(float, float&, float&);
+void NiSinCos_2(float, float&, float&);
 NiPoint2 NavMeshMath_ClosestPointOnSegmentToLine(const NiPoint2&, const NiPoint2&, const NiPoint2&, const NiPoint2&);
 
 // @fnv 0x006d7f40
+// src: XBOX_RETAIL_PDB 0x824be898
 // pdb: Pathing::ComputeLineOfSightMapForLocation | Pathfind.obj | debug, object-file run extension, low
 // pdb params: aLocation, aspRetMap, abClearUnseen, afSightRadius, afHeading
 // pdb locals: headingVector, goalTriangle, searchCenter, ilineOfSightTests, fsearchRadius, fsearchRadiusSquared, iIntersectionCount, spGoalMesh, goalLocation, n, icurrentTri, spmesh, itriangleOffset, icurrentOffset, start, end, currentTriangle, intersection, bLineOfSightFound, crossedTriangles, pcurrentNavMesh, center, vec, bskipTriangle ...
-bool __cdecl MarkReachableTriangles(PathingLocation* location, P110DataPtr* data, bool reset, float maxDistance,
+bool __cdecl Pathing_ComputeLineOfSightMapForLocation(PathingLocation* location, BSStringT_View83* data, bool reset, float maxDistance,
                                     float angle)
 {
     if (!data->Modelloader_GetReferencedThis()->FUN_006d8990())
@@ -5521,7 +5537,7 @@ bool __cdecl MarkReachableTriangles(PathingLocation* location, P110DataPtr* data
     float originTriangle;
     unsigned int direction = 0;
     unsigned int examined = 0;
-    if (!location->FUN_006dd6f0(0))
+    if (!location->PathingLocation_ResolveNavMeshInfo(0))
         return false;
     NavMeshPtr examinedCount;
     unsigned short intersections = 0xffff;
@@ -5529,24 +5545,24 @@ bool __cdecl MarkReachableTriangles(PathingLocation* location, P110DataPtr* data
         return false;
     if (reset)
         data->Modelloader_GetReferencedThis()->ClampNonPositiveTextChars();
-    NiPoint3 center = location->FUN_005c3420();
+    NiPoint3 center = location->PathingLocation_GetLocation();
     NiPoint3 radius = data->Modelloader_GetReferencedThis()->GetDest();
     float originMesh = data->Modelloader_GetReferencedThis()->TESCombatStyle_GetTargetingFOV();
     originTriangle = originMesh * originMesh;
     NiPoint3 origin = NiPoint3::ZERO;
     if (angle >= 0.0)
-        NiSinCos_004169a0(angle, origin.x, origin.y);
+        NiSinCos_2(angle, origin.x, origin.y);
     for (unsigned int meshIndex = 0; meshIndex < data->Modelloader_GetReferencedThis()->FUN_006d8990(); ++meshIndex)
     {
         NiPointer<NavMesh> mesh = data->Modelloader_GetReferencedThis()->PathingLOSMap_GetNavMesh(meshIndex);
         unsigned int triangle = 0;
-        if (!data->Modelloader_GetReferencedThis()->GetMapValue(((P110Mesh*)(NavMesh*)mesh)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), triangle))
+        if (!data->Modelloader_GetReferencedThis()->GetMapValue(((P110Mesh*)(NavMesh*)mesh)->TESForm_GetFormID(), triangle))
             continue;
         unsigned int offset = 0;
         while (offset < ((P110Mesh*)(NavMesh*)mesh)->NavMesh_GetTriangleCount())
         {
             while (data->Modelloader_GetReferencedThis()->GetByteAt(offset + triangle) != 127 ||
-                   ((P110Mesh*)(NavMesh*)mesh)->FUN_005582f0((unsigned short)offset)->FUN_00691140(0x20))
+                   ((P110Mesh*)(NavMesh*)mesh)->NavMesh_GetTriangle((unsigned short)offset)->NavMeshTriangle_GetFlag(0x20))
             {
                 ++offset;
                 if (offset >= ((P110Mesh*)(NavMesh*)mesh)->NavMesh_GetTriangleCount())
@@ -5556,12 +5572,12 @@ bool __cdecl MarkReachableTriangles(PathingLocation* location, P110DataPtr* data
                 break;
             ++examined;
             P110Mesh* point;
-            NiPoint3 current = ((P110Mesh*)(NavMesh*)mesh)->FUN_00558220((unsigned short)offset);
+            NiPoint3 current = ((P110Mesh*)(NavMesh*)mesh)->NavMesh_GetCenter((unsigned short)offset);
             if (originMesh != 0.0)
             {
                 NiPoint3 delta = current - radius;
                 delta.z *= 3.0;
-                if (((P110Point*)&delta)->FUN_004a7290() > originTriangle)
+                if (((P110Point*)&delta)->NiPoint3_SqrLength() > originTriangle)
                 {
                     ++offset;
                     continue;
@@ -5570,8 +5586,8 @@ bool __cdecl MarkReachableTriangles(PathingLocation* location, P110DataPtr* data
             if (maxDistance > 0.0 || angle >= 0.0)
             {
                 bool delta = false;
-                NiPoint3 reject = current - location->FUN_005c3420();
-                if (maxDistance > 0.0 && ((P110Point*)&reject)->FUN_004a7290() > maxDistance * maxDistance)
+                NiPoint3 reject = current - location->PathingLocation_GetLocation();
+                if (maxDistance > 0.0 && ((P110Point*)&reject)->NiPoint3_SqrLength() > maxDistance * maxDistance)
                     delta = true;
                 if (!delta && angle >= 0.0 && ((P110Point*)&origin)->DotProduct(reject) < 0.0)
                     delta = true;
@@ -5594,12 +5610,12 @@ bool __cdecl MarkReachableTriangles(PathingLocation* location, P110DataPtr* data
             bool visited = false;
             P110Visited currentOffset(64, 0, 0);
             currentOffset.InsertAtEnd(
-                FUN_006d89d0(currentTriangle + currentMesh, point->NavMesh_GetNeighborCount(currentTriangle)));
+                CrossedTriangle(currentTriangle + currentMesh, point->NavMesh_GetNeighborCount(currentTriangle)));
             if (currentTriangle == intersections && point == (P110Mesh*)(NavMesh*)examinedCount)
                 visited = true;
             else
             {
-                int edge = point->FindTriangleEdge(currentTriangle, -1, start, end, reached);
+                int edge = point->NavMesh_FindInterectingEdge(currentTriangle, -1, start, end, reached);
                 ++direction;
                 while (edge != -1)
                 {
@@ -5613,7 +5629,7 @@ bool __cdecl MarkReachableTriangles(PathingLocation* location, P110DataPtr* data
                             break;
                         if (nextEdge != point)
                         {
-                            if (!data->Modelloader_GetReferencedThis()->GetMapValue(nextEdge->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), currentMesh))
+                            if (!data->Modelloader_GetReferencedThis()->GetMapValue(nextEdge->TESForm_GetFormID(), currentMesh))
                                 break;
                             P110VertexPair vertices = nextEdge->NavMesh_GetEdgeVertices_0(nextMesh, nextTriangle);
                             NiPoint2 second(vertices.first->x, vertices.first->y);
@@ -5623,9 +5639,9 @@ bool __cdecl MarkReachableTriangles(PathingLocation* location, P110DataPtr* data
                         point = nextEdge;
                         currentTriangle = nextMesh;
                         currentOffset.InsertAtEnd(
-                            FUN_006d89d0(currentTriangle + currentMesh, point->NavMesh_GetNeighborCount(currentTriangle)));
+                            CrossedTriangle(currentTriangle + currentMesh, point->NavMesh_GetNeighborCount(currentTriangle)));
                         NiPoint2 next;
-                        edge = nextEdge->FindTriangleEdge(nextMesh, nextTriangle, reached, end, next);
+                        edge = nextEdge->NavMesh_FindInterectingEdge(nextMesh, nextTriangle, reached, end, next);
                         reached = next;
                         ++direction;
                         if (currentTriangle == intersections && point == (P110Mesh*)(NavMesh*)examinedCount)
@@ -5662,7 +5678,7 @@ bool __cdecl MarkReachableTriangles(PathingLocation* location, P110DataPtr* data
                     if (data->Modelloader_GetReferencedThis()->GetByteAt39() == -3)
                         break;
                     if (-(char)currentOffset.GetElement(d).value < data->Modelloader_GetReferencedThis()->GetByteAt39())
-                        data->Modelloader_GetReferencedThis()->FUN_004410f0(-(char)currentOffset.GetElement(d).value);
+                        data->Modelloader_GetReferencedThis()->NiGeometryData_SetCompressFlags(-(char)currentOffset.GetElement(d).value);
                 }
             }
             ++offset;
@@ -5701,31 +5717,31 @@ struct SearchCell;
 struct SearchObject
 {
 
-    void FUN_005c3420(Coordinate3* position);
+    void PathingLocation_GetLocation(Coordinate3* position);
 
-    SearchCell* FUN_006dd4f0();
+    SearchCell* PathingLocation_GetCell();
 
-    bool FUN_006dd6f0(int apFilter);
+    bool PathingLocation_ResolveNavMeshInfo(int apFilter);
 
-    bool FUN_006dd610(void* aRetNavMesh);
+    bool PathingLocation_GetNavMesh(void* aRetNavMesh);
 };
 
 struct GridCellMesh
 {
-    void* FUN_005875a0();
+    void* TESWorldSpace_GetCellFromCellCoord();
 };
 struct SearchCell
 {
 
-    bool FUN_00425fd0();
+    bool TESObjectCELL_GetInterior();
 
-    int FUN_00544c30();
+    int TESObjectCELL_GetDataX();
 
-    int FUN_00544c60();
+    int TESObjectCELL_GetDataY();
 
-    void* FUN_0054ddd0(int x, int y);
+    void* TESObjectCELL_GetWorldSpace(int x, int y);
 
-    int FUN_0054ddd0();
+    int TESObjectCELL_GetWorldSpace();
 };
 
 struct CellResult
@@ -5733,7 +5749,7 @@ struct CellResult
 
     SearchCell* FUN_0059bb30();
 
-    bool FUN_0069ad00(NavMeshPtr*);
+    bool NavMeshInfo_GetNavMesh(NavMeshPtr*);
 
     int GetNavMeshInfo_0068efb0();
     bool GetBounds_006969e0(SearchPoint*, SearchPoint*);
@@ -5756,7 +5772,7 @@ struct SearchList
 
     void Initialize();
 
-    void Object_ResetVirtualTableAndClear_006c6de0();
+    void BSSimpleArray_Destructor_23();
 
     void FUN_007cb2e0(void* const& target);
 
@@ -5787,7 +5803,7 @@ struct NavMeshLinks
 
     unsigned int GetReferenceFlags();
 
-    NavMeshPtr FUN_00464f60(unsigned int);
+    NavMeshPtr NavMeshArray_GetNavMeshByIndex(unsigned int);
 };
 
 struct SearchNavCell
@@ -5816,21 +5832,21 @@ extern float DAT_01015f5c, DAT_01016970;
 
 extern double DAT_01017a10;
 
-extern bool __cdecl DoBoundsOverlap(const SearchPoint*, const SearchPoint*, const SearchPoint*, const SearchPoint*);
+extern bool __cdecl Pathing_DoAABBsOverlap(const SearchPoint*, const SearchPoint*, const SearchPoint*, const SearchPoint*);
 
 extern void __cdecl FUN_006dd93d0(int);
 
-extern int __cdecl FUN_005875a0(void*);
+extern int __cdecl TESWorldSpace_GetCellFromCellCoord(void*);
 
 extern void __cdecl FUN_007cb2e0(SearchList*, void*);
 
 extern void __cdecl Initialize(SearchList*);
 
-extern void __cdecl Object_ResetVirtualTableAndClear_006c6de0(SearchList*);
+extern void __cdecl BSSimpleArray_Destructor_23(SearchList*);
 
-extern void __cdecl FUN_0042fb00(NavMeshPtr*);
+extern void __cdecl NavMeshPtr_Constructor(NavMeshPtr*);
 
-extern void __cdecl Object_ForwardCall_0042fa40(NavMeshPtr*);
+extern void __cdecl NavMeshPtr_Destructor(NavMeshPtr*);
 
 extern void __cdecl NavMeshPtr_NavMeshPtr(NavMeshPtr*, void*);
 
@@ -5845,9 +5861,9 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
 
     Coordinate3 coordinates;
 
-    aLocation->FUN_005c3420(&coordinates);
+    aLocation->PathingLocation_GetLocation(&coordinates);
 
-    SearchCell* centralCell = aLocation->FUN_006dd4f0();
+    SearchCell* centralCell = aLocation->PathingLocation_GetCell();
 
     if (!centralCell)
         return false;
@@ -5861,13 +5877,13 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
 
         SearchList located;
 
-        if (!centralCell->FUN_00425fd0())
+        if (!centralCell->TESObjectCELL_GetInterior())
         {
 
-            for (int x = centralCell->FUN_00544c30() - 1; x < centralCell->FUN_00544c30() + 2; ++x)
+            for (int x = centralCell->TESObjectCELL_GetDataX() - 1; x < centralCell->TESObjectCELL_GetDataX() + 2; ++x)
             {
 
-                for (int y = centralCell->FUN_00544c60() - 1; y < centralCell->FUN_00544c60() + 2; ++y)
+                for (int y = centralCell->TESObjectCELL_GetDataY() - 1; y < centralCell->TESObjectCELL_GetDataY() + 2; ++y)
                 {
 
                     SearchPoint candidateMin(static_cast<float>(x << 12), static_cast<float>(y << 12), DAT_01015f5c);
@@ -5878,10 +5894,10 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
 
                                              DAT_01016970);
 
-                    if (DoBoundsOverlap(&candidateMin, &candidateMax, &boxMin, &boxMax))
+                    if (Pathing_DoAABBsOverlap(&candidateMin, &candidateMax, &boxMin, &boxMax))
                     {
 
-                        void* mesh = ((GridCellMesh*)centralCell->FUN_0054ddd0(x, y))->FUN_005875a0();
+                        void* mesh = ((GridCellMesh*)centralCell->TESObjectCELL_GetWorldSpace(x, y))->TESWorldSpace_GetCellFromCellCoord();
 
                         located.FUN_007cb2e0(mesh);
                     }
@@ -5891,7 +5907,7 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
         else
         {
 
-            located.FUN_007cb2e0(aLocation->FUN_006dd4f0());
+            located.FUN_007cb2e0(aLocation->PathingLocation_GetCell());
         }
 
         if (located.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
@@ -5911,7 +5927,7 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
                 for (unsigned int k = 0; k < cell->DetailedActorPathHandler_GetCurrentNodeIndex()->GetReferenceFlags(); ++k)
                 {
 
-                    apRetNavMeshes->AppendValue(cell->DetailedActorPathHandler_GetCurrentNodeIndex()->FUN_00464f60(k));
+                    apRetNavMeshes->AppendValue(cell->DetailedActorPathHandler_GetCurrentNodeIndex()->NavMeshArray_GetNavMeshByIndex(k));
                 }
             }
         }
@@ -5919,10 +5935,10 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
     else
     {
 
-        if (aLocation->FUN_006dd6f0(0))
+        if (aLocation->PathingLocation_ResolveNavMeshInfo(0))
         {
             NavMeshPtr location;
-            if (!aLocation->FUN_006dd610(&location))
+            if (!aLocation->PathingLocation_GetNavMesh(&location))
                 return false;
             apRetNavMeshes->AppendValue(location);
         }
@@ -5967,7 +5983,7 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
 
                 NavMeshPtr location;
 
-                if (reinterpret_cast<CellResult*>(candidate)->FUN_0069ad00(&location))
+                if (reinterpret_cast<CellResult*>(candidate)->NavMeshInfo_GetNavMesh(&location))
                 {
 
                     if (apRetNavMeshes->FUN_00719b20(&location, 0, BSSimpleArray_NavMeshPtr_1024_DefaultEqualFunction_NavMeshPtr) != -1)
@@ -5984,7 +6000,7 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
                         continue;
                     }
 
-                    if (centralCell->FUN_00425fd0())
+                    if (centralCell->TESObjectCELL_GetInterior())
                     {
 
                         if (cell2 != centralCell)
@@ -5993,7 +6009,7 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
                             continue;
                         }
                     }
-                    else if (centralCell->FUN_0054ddd0() != cell2->FUN_0054ddd0())
+                    else if (centralCell->TESObjectCELL_GetWorldSpace() != cell2->TESObjectCELL_GetWorldSpace())
                     {
 
                         continue;
@@ -6005,7 +6021,7 @@ unsigned char __cdecl Pathing_FindNavmeshesForLocation(SearchObject* aLocation, 
 
                     if (((CellResult*)location.Modelloader_GetReferencedThis())->GetBounds_006969e0(&minimum, &kMaximum) &&
 
-                        DoBoundsOverlap(&minimum, &kMaximum, &boxMin, &boxMax))
+                        Pathing_DoAABBsOverlap(&minimum, &kMaximum, &boxMin, &boxMax))
                     {
 
                         apRetNavMeshes->AppendValue(location);
@@ -6073,7 +6089,7 @@ struct RadiusPoint : NiPoint3
 };
 struct MeshInfoAccessor
 {
-    bool FUN_0069ad00(NavMeshPtr&);
+    bool NavMeshInfo_GetNavMesh(NavMeshPtr&);
 };
 struct TriangleAccessor
 {
@@ -6088,16 +6104,17 @@ struct MeshAccessor
 {
     void ForwardToSub(const NiPoint3&, const NiPoint3&, TriangleIndices&);
     const NavMeshInfo* GetNavMeshInfo_0068efb0();
-    TriangleAccessor* FUN_005582f0(unsigned short);
+    TriangleAccessor* NavMesh_GetTriangle(unsigned short);
     EdgeVertices NavMesh_GetEdgeVertices_0(unsigned short, int);
 };
 bool __cdecl NavMeshMath_SegmentCircleIntersection(const NiPoint3*, const NiPoint3*, const NiPoint3&, float);
 
 // @fnv 0x006d9480
+// src: XBOX_RETAIL_PDB 0x824c0c60
 // pdb: Pathing::CheckCastSphere | Pathfind.obj | debug, object-file run extension, low
 // pdb params: aSphereCenter, afRadius, aCastVector
 // pdb locals: startLeft, goalRight, delta, startRight, rightVec, goalLeft, goalLocation
-bool __cdecl IsPathingLocationClear(PathingLocation* location, float radius)
+bool __cdecl Pathing_CheckSphere(PathingLocation* location, float radius)
 {
     TriangleReferences scratch;
     NearbyMeshes meshes;
@@ -6118,11 +6135,11 @@ bool __cdecl IsPathingLocationClear(PathingLocation* location, float radius)
     for (unsigned int k = 0; k < scratch.FUN_0044ddc0(); ++k)
     {
         NavMeshPtr mesh;
-        if (((MeshInfoAccessor*)scratch.GetElement(k).mesh)->FUN_0069ad00(mesh))
+        if (((MeshInfoAccessor*)scratch.GetElement(k).mesh)->NavMeshInfo_GetNavMesh(mesh))
         {
             for (int edge = 0; edge < 3; ++edge)
             {
-                if (!((MeshAccessor*)mesh.operator NavMesh*())->FUN_005582f0(scratch.GetElement(k).triangle)->IsEdgeConnected(edge))
+                if (!((MeshAccessor*)mesh.operator NavMesh*())->NavMesh_GetTriangle(scratch.GetElement(k).triangle)->IsEdgeConnected(edge))
                 {
                     EdgeVertices vertices =
                         ((MeshAccessor*)mesh.operator NavMesh*())->NavMesh_GetEdgeVertices_0(scratch.GetElement(k).triangle, edge);
@@ -6138,9 +6155,9 @@ bool __cdecl IsPathingLocationClear(PathingLocation* location, float radius)
 namespace fnv_006da7c0 {
 struct CellOps
 {
-    bool FUN_00425fd0();
-    int FUN_00544c30();
-    int FUN_00544c60();
+    bool TESObjectCELL_GetInterior();
+    int TESObjectCELL_GetDataX();
+    int TESObjectCELL_GetDataY();
 };
 struct PointArrayBench
 {
@@ -6223,7 +6240,7 @@ struct CloseRequestBench
     ~CloseRequestBench();
     void AssignPathingLocation(const PathingLocation&);
     void PathingRequestCover_SetThreat(const NiPoint3&);
-    void FUN_006d1bc0(const PathingLocation&);
+    void PathingRequest_SetDestination(const PathingLocation&);
 };
 struct CloseSolutionBench
 {
@@ -6284,13 +6301,13 @@ struct RequestBench
     ~RequestBench();
     void AssignPathingLocation(const PathingLocation&);
     void PathingRequestCover_SetThreat(const NiPoint3&);
-    void FUN_006d1bc0(const PathingLocation&);
+    void PathingRequest_SetDestination(const PathingLocation&);
 };
 extern const NiPoint3 DAT_011f426c;
 float __cdecl RandomFloat(float, float);
 bool __cdecl Pathing_FindPointOnNavMesh(void*, int, const NiPoint3&, float, NiPoint3&);
-bool __cdecl NavMeshMath_Find2DIntersection_006b9e90(const Point2Bench&, const Point2Bench&, const Point2Bench&, const Point2Bench&, Point2Bench&);
-extern "C" bool __cdecl NavMeshMath_Find2DIntersection_006ba010(const Point2Bench&, const Point2Bench&, const Point2Bench&, const Point2Bench&);
+bool __cdecl NavMeshMath_Find2DIntersection_3(const Point2Bench&, const Point2Bench&, const Point2Bench&, const Point2Bench&, Point2Bench&);
+extern "C" bool __cdecl NavMeshMath_Find2DIntersection_4(const Point2Bench&, const Point2Bench&, const Point2Bench&, const Point2Bench&);
 void __cdecl FNV_Warning(const char*);
 bool __cdecl Pathing_GetCoverPoints(CloseRequestBench*, CloseSolutionBench*);
 bool __cdecl BuildBench(RequestBench*, PathingSolution*);
@@ -6308,7 +6325,7 @@ float __cdecl Pathing_ProfilePathing(CellOps* apCell, const NiPoint3& aLoc, int 
     reinterpret_cast<NiPoint3&>(kCellSearchPosition) = DAT_011f426c;
     float kRange = 500.0f;
     kPosition = aiTestType;
-    bool m_fWorldTransformCoefficient4 = apCell->FUN_00425fd0();
+    bool m_fWorldTransformCoefficient4 = apCell->TESObjectCELL_GetInterior();
     float kPoints, kNavMesh, kTargetPoint;
     if (m_fWorldTransformCoefficient4)
     {
@@ -6319,13 +6336,13 @@ float __cdecl Pathing_ProfilePathing(CellOps* apCell, const NiPoint3& aLoc, int 
     }
     else
     {
-        kPoints = float(apCell->FUN_00544c30() << 12);
-        eType = float(apCell->FUN_00544c60() << 12);
+        kPoints = float(apCell->TESObjectCELL_GetDataX() << 12);
+        eType = float(apCell->TESObjectCELL_GetDataY() << 12);
         kNavMesh = kPoints + 4096.0;
         kTargetPoint = eType + 4096.0;
     }
     PathingLocation afWorldOriginY(aLoc, (TESObjectCELL*)apCell);
-    if (!afWorldOriginY.FUN_006dd6f0(0))
+    if (!afWorldOriginY.PathingLocation_ResolveNavMeshInfo(0))
         return 0.0f;
     afWorldOriginY.ResolveNavMesh(m_fGridOriginX);
     PointArrayBench kPointArrayBench(aiNum);
@@ -6360,8 +6377,8 @@ float __cdecl Pathing_ProfilePathing(CellOps* apCell, const NiPoint3& aLoc, int 
                                 kPointArrayBench.Object_GetIndexedValue_006a1440((k + 2) % aiNum).y);
             Point2Bench kPoint0(kPointArrayBench.Object_GetIndexedValue_006a1440((k + 3) % aiNum).x,
                                 kPointArrayBench.Object_GetIndexedValue_006a1440((k + 3) % aiNum).y);
-            kPoint3 = NavMeshMath_Find2DIntersection_006b9e90(kPoint1, bSecond, kPoint2, kPoint0, bFirst);
-            bool testResult = NavMeshMath_Find2DIntersection_006ba010(kPoint1, bSecond, kPoint2, kPoint0);
+            kPoint3 = NavMeshMath_Find2DIntersection_3(kPoint1, bSecond, kPoint2, kPoint0, bFirst);
+            bool testResult = NavMeshMath_Find2DIntersection_4(kPoint1, bSecond, kPoint2, kPoint0);
             if (kPoint3 != testResult)
                 FNV_Warning("PATHFINDING: Different");
             break;
@@ -6378,7 +6395,7 @@ float __cdecl Pathing_ProfilePathing(CellOps* apCell, const NiPoint3& aLoc, int 
             PathingLocation goal(&kPointArrayBench.Object_GetIndexedValue_006a1440(k), afWorldOriginY.GetWorldspaceSimple());
             RequestBench request;
             request.AssignPathingLocation(afWorldOriginY);
-            request.FUN_006d1bc0(goal);
+            request.PathingRequest_SetDestination(goal);
             PathingSolution solution;
             BuildBench(&request, &solution);
             break;
@@ -6399,19 +6416,20 @@ struct FUN_006db290_base
 };
 
 
-struct FUN_006db290_cls : public FUN_006db290_base
+struct BSScrapArray_View42 : public FUN_006db290_base // src: XBOX_DEBUG_PDB 0x82959730 (old: FUN_006db290_cls)
 {
-    FUN_006db290_cls(unsigned int a1, unsigned int a2, void* navMesh);
-    virtual ~FUN_006db290_cls();
+    BSScrapArray_View42(unsigned int a1, unsigned int a2, void* navMesh);
+    virtual ~BSScrapArray_View42();
     void BSSimpleArray_float_1024_InitialSetup(unsigned int a1, unsigned int a2);
     void* m_pNavMesh;
 };
 
 // Stores navMesh, or a default nav mesh obtained from FUN_00401020, then calls FUN_006b3eb0 with a1 and a2.
 // @fnv 0x006db290
+// src: XBOX_DEBUG_PDB 0x82959730
 // pdb: BSScrapArray<PathingNode *,1024>::BSScrapArray<PathingNode *,1024> | Pathfind.obj | debug, call graph, medium
 // pdb params: aiReserveSize, aiInitialSize, apHeap
-FUN_006db290_cls::FUN_006db290_cls(unsigned int a1, unsigned int a2, void* navMesh)
+BSScrapArray_View42::BSScrapArray_View42(unsigned int a1, unsigned int a2, void* navMesh)
 {
     m_pNavMesh = navMesh != 0 ? navMesh : MemoryManager_Instance()->GetGeneralAllocator();
     BSSimpleArray_float_1024_InitialSetup(a1, a2);
@@ -6423,7 +6441,7 @@ struct P048Request
 };
 struct P048Mesh
 {
-    void FUN_00558220(NiPoint3*, unsigned short);
+    void NavMesh_GetCenter(NiPoint3*, unsigned short);
     const NavMeshInfo* GetNavMeshInfo_0068efb0();
 };
 struct P048Node
@@ -8623,7 +8641,7 @@ bool __cdecl Pathing_BuildHidePath(P048Request* apRequest, PathingSolution* apSo
 {
     AutoMemContext context4((MEM_CONTEXT)45, true,
                             "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Pathfinding\\Pathfind.cpp", 501);
-    if (!apRequest->GetOffsetC()->FUN_006dd6f0(0))
+    if (!apRequest->GetOffsetC()->PathingLocation_ResolveNavMeshInfo(0))
         return false;
     NavMeshPtr mesh2;
     unsigned short triangle2 = 0xffff;
@@ -8640,7 +8658,7 @@ bool __cdecl Pathing_BuildHidePath(P048Request* apRequest, PathingSolution* apSo
         return false;
     P048Node end3 = *open2.GetIndexedValue_006b3160(open2.GetSize() - 1);
     PointStorage goal_2;
-    end3.mesh->FUN_00558220(&reinterpret_cast<NiPoint3&>(goal_2), end3.triangle);
+    end3.mesh->NavMesh_GetCenter(&reinterpret_cast<NiPoint3&>(goal_2), end3.triangle);
     apSolution->AddVirtualPathingNode(&origin6, (void*)startTmp.mesh->GetNavMeshInfo_0068efb0());
     apSolution->AddVirtualPathingNode(&goal_2, (void*)end3.mesh->GetNavMeshInfo_0068efb0());
     apSolution->unk18 = 0;
@@ -8941,7 +8959,7 @@ struct SearchStorage
 };
 struct MeshAccess
 {
-    NiPoint3 FUN_00558220(unsigned short);
+    NiPoint3 NavMesh_GetCenter(unsigned short);
     unsigned int GetNavMeshInfo_0068efb0();
 };
 struct TriangleCandidate
@@ -8992,7 +9010,7 @@ struct SearchPoint : NiPoint3
 struct PointOperations
 {
     float FUN_00457910();
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength() const;
 };
 struct RequestOperations
 {
@@ -9043,17 +9061,18 @@ struct RouteArray : SearchArrayFields
 };
 extern const char str_0106cb70[];
 extern const double DAT_01011590;
-float __cdecl FUN_00408840(float);
-bool __cdecl FUN_006d6f80(void*, unsigned int, const NiPoint3*, NiPoint3*);
+float __cdecl crt_fabs(float);
+bool __cdecl Pathing_FindClosestPointOnNavmesh(void*, unsigned int, const NiPoint3*, NiPoint3*);
 void __cdecl Pathing_GetAllLoadedNavmeshes(PathMeshArray*);
 
 // Local names below preserve MSVC9 /Od allocation ordering.
 // Their source meanings and slot rationale are recorded in reconstruction-notes.md.
 // @fnv 0x006d23d0
+// src: XBOX_RETAIL_PDB 0x824c1070
 // pdb: Pathing::BuildOptimalLocationPath | Pathfind.obj | debug, call graph, medium
 // pdb params: apRequest, apSolution
 // pdb locals: endLocation, pathingNodes, pathSmoother, nodes, keepSmartPointers, deltaToTarget, stri, optimalLocation, bcanFit, tempMemContext, attackerPos, fabsoluteMinDistance, startNode, targetPos, fmaxPathingDistance, optimalPathingLocation, search, links, fsquaredDistance, fminDistance, endNode, fmaxDistance, foptimalDistance, newOptimalLocation ...
-bool __cdecl BuildOptimalPathSolution(PathingRequestOptimalLocation* request, PathingSolution* solution)
+bool __cdecl Pathing_BuildOptimalLocationPath(PathingRequestOptimalLocation* request, PathingSolution* solution)
 {
     AutoMemContext ba((MEM_CONTEXT)45, true, str_0106cb70, 668);
     if (!((RequestOperations*)request)->GetOffsetC()->IsPathingLocationValid())
@@ -9072,24 +9091,24 @@ bool __cdecl BuildOptimalPathSolution(PathingRequestOptimalLocation* request, Pa
     NiPoint3 vDir = q - displacement;
     float p = ((PointOperations*)&vDir)->FUN_00457910();
     NiPoint3 loc = q - vDir * i;
-    float cf = FUN_00408840(i - p);
+    float cf = crt_fabs(i - p);
     SearchPoint a;
-    if (!FUN_006d6f80(((RequestOperations*)request)->GetOffsetC()->GetWorldspaceSimple(),
-                      (unsigned int)((RequestOperations*)request)->GetOffsetC()->FUN_006dd4f0(), &loc, &a))
+    if (!Pathing_FindClosestPointOnNavmesh(((RequestOperations*)request)->GetOffsetC()->GetWorldspaceSimple(),
+                      (unsigned int)((RequestOperations*)request)->GetOffsetC()->PathingLocation_GetCell(), &loc, &a))
         return false;
     NiPoint3 candidatePoints = a - loc;
-    if (((PointOperations*)&candidatePoints)->FUN_004a7290() > cf * cf)
+    if (((PointOperations*)&candidatePoints)->NiPoint3_SqrLength() > cf * cf)
         return false;
     PathingLocation tolerance(a, *((RequestOperations*)request)->GetOffsetC());
     TriangleCandidate b;
     b.mesh = (MeshAccess*)reinterpret_cast<NiPointer<NavMesh>&>(goal).operator->();
     b.triangle = tri_;
-    NiPoint3 pathMeshes = b.mesh->FUN_00558220(b.triangle);
+    NiPoint3 pathMeshes = b.mesh->NavMesh_GetCenter(b.triangle);
     b.center.x = pathMeshes.x;
     b.center.y = pathMeshes.y;
     b.center.z = pathMeshes.z;
     NiPoint3 h = ((RequestOperations*)request)->GetOffsetC()->GetLocation();
-    if (!tolerance.FUN_006dd6f0(0))
+    if (!tolerance.PathingLocation_ResolveNavMeshInfo(0))
         tolerance.SetUnused();
     CandidateSearch eb;
     CandidateArray memory(32, 0, 0);
@@ -9123,7 +9142,7 @@ bool __cdecl BuildOptimalPathSolution(PathingRequestOptimalLocation* request, Pa
     float route = ((RequestOperations*)request)->BSSceneGraph_GetCameraFOV();
     float remaining = ((RequestOperations*)request)->GetFieldB8Float();
     vDir = triangleFilter - q;
-    closestPoint = ((PointOperations*)&vDir)->FUN_004a7290();
+    closestPoint = ((PointOperations*)&vDir)->NiPoint3_SqrLength();
     if (closestPoint < remaining * remaining || closestPoint > route * route)
         return false;
     solution->AddVirtualPathingNode(&h, (void*)b.mesh->GetNavMeshInfo_0068efb0());
@@ -9140,26 +9159,26 @@ bool __cdecl BuildOptimalPathSolution(PathingRequestOptimalLocation* request, Pa
 void* operator new(unsigned int uiSize, void* pvMem);
 void operator delete(void* pvMem, void* pvPlace);
 
-struct FUN_006a0480
+struct FastNavMeshEdgeLocation // src: XBOX_DEBUG_PDB 0x828eaf28 (old: FUN_006a0480)
 {
-    FUN_006a0480();
+    FastNavMeshEdgeLocation();
     char m_acData[0x18];
 };
 
 struct Array6d0
 {
-    void ProcessEntries_006d05e0(FUN_006a0480* pkItems, unsigned int ItemUpdateArray);
+    void BSSimpleArray__ConstructItems_2(FastNavMeshEdgeLocation* pkItems, unsigned int ItemUpdateArray);
 };
 
 // @fnv 0x006d05e0
-// src: GUESS 0x006d05e0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8294c810
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::_DestructItems | PathBuilder.obj | debug, call graph (shared callers), low
 // pdb params: apFirstAddr, aiCount
 // pdb locals: i
-void Array6d0::ProcessEntries_006d05e0(FUN_006a0480* pkItems, unsigned int ItemUpdateArray)
+void Array6d0::BSSimpleArray__ConstructItems_2(FastNavMeshEdgeLocation* pkItems, unsigned int ItemUpdateArray)
 {
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
-        new (&pkItems[i]) FUN_006a0480;
+        new (&pkItems[i]) FastNavMeshEdgeLocation;
 }
 
 namespace fnv_006d74c0 {
@@ -9175,12 +9194,12 @@ struct EdgeInfo
 };
 struct MeshOps
 {
-    int FindTriangleEdge(unsigned short, int, const Vec2&, const Vec2&, Vec2&);
+    int NavMesh_FindInterectingEdge(unsigned short, int, const Vec2&, const Vec2&, Vec2&);
     bool GetMatchingEdge(unsigned short, int, NavMeshPtr&, unsigned short&, int&);
     EdgeInfo* GetEdgeExtraInfo(unsigned short, int);
     void NavMesh_GetEdgeVertices_0(NiPoint3**, unsigned short, int);
     const NavMeshInfo* GetNavMeshInfo_0068efb0();
-    NiPoint3 FUN_00558220(unsigned short);
+    NiPoint3 NavMesh_GetCenter(unsigned short);
 };
 struct EdgeRef
 {
@@ -9198,16 +9217,16 @@ extern Vec2 __cdecl NavMeshMath_ClosestPointOnSegmentToLine(const Vec2&, const V
 
 // Traces a 2D ray from start to end across navmesh triangles, applying an edge filter, and writes the resulting location to output.
 // @fnv 0x006d74c0
-// src: XBOX_PDB 0x006d74c0
+// src: XBOX_DEBUG_PDB 0x829544a8 (was XBOX_PDB)
 // pdb: Pathing::CheckLineOfSight | Pathfind.obj | debug, call graph (shared callers), high
 // pdb params: aStartLocation, aGoalLocation, apGoalNavMesh, ausGoalTriangle, apReturnIntersectionLocation, apFilter
 // pdb locals: spstartMesh, currentEdgeIndex, start, end, currentTriangle, intersection, usstartTri, pcurrentNavMesh, potherMesh, iotherEdge, usotherTri, bfoundMatchingEdge, otherEdge, thisEdge, pextra, newIntersection, otherEdgeVerts, otherEdgeVert1, otherEdgeVert2
-bool __cdecl Pathing_CheckLineOfSight_006d74c0(PathingLocation& aStartLocation, const NiPoint3& aGoalLocation, NavMesh* apGoalNavMesh,
+bool __cdecl Pathing_CheckLineOfSight_3(PathingLocation& aStartLocation, const NiPoint3& aGoalLocation, NavMesh* apGoalNavMesh,
                           unsigned short ausGoalTriangle, PathingLocation* apReturnIntersectionLocation, EdgeFilter* apFilter)
 {
     if (apReturnIntersectionLocation)
         *apReturnIntersectionLocation = aStartLocation;
-    if (!aStartLocation.FUN_006dd6f0(0))
+    if (!aStartLocation.PathingLocation_ResolveNavMeshInfo(0))
     {
         if (!apGoalNavMesh)
             return true;
@@ -9222,7 +9241,7 @@ bool __cdecl Pathing_CheckLineOfSight_006d74c0(PathingLocation& aStartLocation, 
     Vec2 crossing3;
     NiPointer<NavMesh> currentMesh5(reinterpret_cast<const NiPointer<NavMesh>&>(initialMesh));
     unsigned short triangle6 = initialTriangle;
-    int edges3 = ((MeshOps*)(NavMesh*)initialMesh)->FindTriangleEdge(triangle6, -1, origin3, destination2, crossing3);
+    int edges3 = ((MeshOps*)(NavMesh*)initialMesh)->NavMesh_FindInterectingEdge(triangle6, -1, origin3, destination2, crossing3);
     while (edges3 != -1)
     {
         NavMeshPtr nextMesh5;
@@ -9256,7 +9275,7 @@ bool __cdecl Pathing_CheckLineOfSight_006d74c0(PathingLocation& aStartLocation, 
             currentMesh5 = reinterpret_cast<const NiPointer<NavMesh>&>(nextMesh5);
             Vec2 nextCrossing;
             edges3 = ((MeshOps*)(NavMesh*)nextMesh5)
-                         ->FindTriangleEdge(triangleX, nextEdge4, crossing3, destination2, nextCrossing);
+                         ->NavMesh_FindInterectingEdge(triangleX, nextEdge4, crossing3, destination2, nextCrossing);
             crossing3 = nextCrossing;
         }
         else
@@ -9266,7 +9285,7 @@ bool __cdecl Pathing_CheckLineOfSight_006d74c0(PathingLocation& aStartLocation, 
                 apReturnIntersectionLocation->SetNavMeshInfo((void*)((MeshOps*)(NavMesh*)currentMesh5)->GetNavMeshInfo_0068efb0());
                 apReturnIntersectionLocation->SetTriangleIndex(triangle6);
                 apReturnIntersectionLocation->SetLocationSimple((void*)&NiPoint3(crossing3.x, crossing3.y,
-                                          ((MeshOps*)(NavMesh*)currentMesh5)->FUN_00558220(triangle6).z));
+                                          ((MeshOps*)(NavMesh*)currentMesh5)->NavMesh_GetCenter(triangle6).z));
             }
             return false;
         }

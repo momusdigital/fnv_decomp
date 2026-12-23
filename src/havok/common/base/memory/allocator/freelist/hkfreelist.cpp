@@ -46,20 +46,20 @@ class hkFreeList
     int _freeBlocks(Block* cur);
     __declspec(noinline) void freeAllMemory();
     void freeAllFreeBlocks();
-    void CollectFreeNodes(Block** blocks, int unused);
+    void hkFreeList_getBlocks(Block** blocks, int unused);
     void _init(int, int, int, int);
-    void init_00dd7510(int, int, int, int);
+    void hkFreeList_init(int, int, int, int);
     bool* ValidateFreeList(bool* result);
     unsigned int _calcNumFreeElements();
-    __declspec(noinline) int SumNodeCounts(Block* node);
+    __declspec(noinline) int hkFreeList__calculateBlockAllocatedSize(Block* node);
     int _calcTotalNumElements();
     void freeSmallFreeBlocks(unsigned int minSize);
     void calculateStatistics(FreeListStatistics* stats);
     void ResetFreeList();
     void _walkMemoryBlockList(Block*, FreeBlockWalkCallback, int, void*);
     int findGarbage();
-    void walkMemory_00dd78f0(hkMemoryWalkCallback callback, int pool, void* param);
-    void* AllocateElement();
+    void hkFreeList_walkMemory(hkMemoryWalkCallback callback, int pool, void* param);
+    void* hkFreeList_addSpace();
     int _calcBlockFree(Block*);
     hkBool incrementalFindGarbage(int, int&) throw();
 };
@@ -96,10 +96,10 @@ __declspec(noinline) void* hkFreeList_bestBlockSize(void* p, unsigned int n)
 
 // Calls FUN_00dd7200, then forwards the four int arguments to FUN_00dd74b0.
 // @fnv 0x00dd7510
-// src: HAVOK_LIB 0x00dd7510
+// src: XBOX_RETAIL_PDB 0x82ad8ed8 (was HAVOK_LIB)
 // pdb: hkFreeList::init | hkFreeList.obj | debug, object-file gap fill, medium
 // pdb params: elementSize, align, blockSize, memoryServer
-void hkFreeList::init_00dd7510(int a, int b, int c, int d)
+void hkFreeList::hkFreeList_init(int a, int b, int c, int d)
 {
     freeAllMemory();
     _init(a, b, c, d);
@@ -202,7 +202,8 @@ void hkFreeList::ResetFreeList()
 
 // Writes every node of the two free lists into the blocks array, following each list's next pointer until null.
 // @fnv 0x00dd7480
-void hkFreeList::CollectFreeNodes(Block** blocks, int)
+// src: XBOX_RETAIL_PDB 0x82ad8e20
+void hkFreeList::hkFreeList_getBlocks(Block** blocks, int)
 {
     Block* node = m_blocks;
     while (node != 0)
@@ -268,7 +269,8 @@ invalid:
 
 // Walks the linked list from pNode and sums the counter's count for each node, returning the total.
 // @fnv 0x00dd72a0
-int hkFreeList::SumNodeCounts(Block* pStartNode)
+// src: XBOX_RETAIL_PDB 0x82ad8b38
+int hkFreeList::hkFreeList__calculateBlockAllocatedSize(Block* pStartNode)
 {
     int iSum = 0;
     for (; pStartNode; pStartNode = pStartNode->m_next)
@@ -305,9 +307,10 @@ void hkFreeList::_walkMemoryBlockList(hkFreeList::Block* block, FreeBlockWalkCal
 
 // Returns an element from a reused free block or a newly allocated server block.
 // @fnv 0x00dd7540
+// src: XBOX_RETAIL_PDB 0x82ad8f80
 // pdb: hkFreeList::addSpace | hkFreeList.obj | retail, call graph (shared callers), medium
 // pdb locals: assertBuf, ostr
-void* hkFreeList::AllocateElement()
+void* hkFreeList::hkFreeList_addSpace()
 {
     hkFreeList::Block* pkBlock = m_freeBlocks;
     if (pkBlock)
@@ -650,7 +653,7 @@ struct FreeListStatistics
 // pdb params: stats
 void hkFreeList::calculateStatistics(FreeListStatistics* stats)
 {
-    stats->m_iTotal = SumNodeCounts(m_freeBlocks) + SumNodeCounts(m_blocks);
+    stats->m_iTotal = hkFreeList__calculateBlockAllocatedSize(m_freeBlocks) + hkFreeList__calculateBlockAllocatedSize(m_blocks);
     int iFirst = m_numFreeElements;
     int iLast = m_totalNumElements;
     stats->m_iStart = m_elementSize * iFirst;
@@ -848,10 +851,10 @@ inline void quickSortPointers(void** arr, int numElem)
 
 // Walks free blocks, then reports slots in active blocks through the callback with their allocation status.
 // @fnv 0x00dd78f0
-// src: HAVOK_LIB 0x00dd78f0
+// src: XBOX_RETAIL_PDB 0x82ad9550 (was HAVOK_LIB)
 // pdb: hkFreeList::walkMemory | hkFreeList.obj | retail, object-file gap fill, high
 // pdb params: callback, pool, param
-void hkFreeList::walkMemory_00dd78f0(hkMemoryWalkCallback callback, int pool, void* param)
+void hkFreeList::hkFreeList_walkMemory(hkMemoryWalkCallback callback, int pool, void* param)
 {
     _walkMemoryBlockList(m_freeBlocks, reinterpret_cast<FreeBlockWalkCallback>(callback), pool, param);
 

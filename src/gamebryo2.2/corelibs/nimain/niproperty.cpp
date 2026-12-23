@@ -48,7 +48,7 @@ void NiProperty::LoadBinary(NiStream& kStream)
     }
 }
 
-struct PropHack00a5d7c0
+struct NiProperty_View4 // src: XBOX_RETAIL_PDB 0x82247170 (old: PropHack00a5d7c0)
 {
     char _pad[12];
     NiTimeController* m_pControllers;
@@ -58,7 +58,7 @@ struct PropHack00a5d7c0
 // pdb: NiProperty::Update | NiProperty.obj | retail, vtable slot, high
 // pdb params: UpdateData
 // pdb locals: pkControl
-void PropHack00a5d7c0::UpdateControllerChain(NiUpdateData& UpdateData)
+void NiProperty_View4::UpdateControllerChain(NiUpdateData& UpdateData)
 {
     NiTimeController* pkControl = m_pControllers;
     while (pkControl)
@@ -86,15 +86,15 @@ struct FUN_00a62a40_this
     void AppendString(StrArr*);
 };
 extern char const* const g_011f4408_arg1;
-char* __cdecl _FUN_00a7d330(char const*);
-// Appends the string returned by _FUN_00a7d330(g_011f4408_arg1) to pkStrings, growing the array if it is full.
+char* __cdecl NiGetViewerString_2(char const*);
+// Appends the string returned by NiGetViewerString_2(g_011f4408_arg1) to pkStrings, growing the array if it is full.
 // @fnv 0x00a5d850
 // pdb: NiProperty::GetViewerStrings | NiProperty.obj | retail, call graph, high
 // pdb params: pkStrings
 void FUN_00a62a40_this::AppendString(StrArr* pkStrings)
 {
     NiObjectNET_GetViewerStrings(pkStrings);
-    char* pcStr = _FUN_00a7d330(g_011f4408_arg1);
+    char* pcStr = NiGetViewerString_2(g_011f4408_arg1);
     unsigned int uiSize = static_cast<const StrArr*>(pkStrings)->GetSize();
     if (uiSize >= pkStrings->GetMaxSize())
         pkStrings->SetSize(uiSize + pkStrings->GetGrowBy());

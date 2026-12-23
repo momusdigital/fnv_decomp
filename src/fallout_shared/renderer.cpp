@@ -27,14 +27,14 @@ bool Renderer::SetBackgroundColor(NiColor& arColor)
     return false;
 }
 
-// Returns true when DAT_011c70e9 is unset or FUN_005d4a40 returns true.
+// Returns true when Renderer_bSuspendedRestore is unset or FUN_005d4a40 returns true.
 // @fnv 0x00452540
 // pdb: Renderer::QCurrentThreadOwnsRenderer | Renderer.obj | retail, call graph, low
 // pdb note: debug build links it to Renderer::QCanResume
 // pdb locals: irendererThread
 bool Renderer::CanRender()
 {
-    return !DAT_011c70e9 || Cmd_Default_Execute();
+    return !Renderer_bSuspendedRestore || Cmd_Default_Execute();
 }
 
 double __cdecl FUN_00ec9ac0(double, double);
@@ -93,10 +93,10 @@ namespace fnv_004dd130 {
 extern "C" float __cdecl powf_004dd150(float, float);
 
 // @fnv 0x004dd130
-// src: XBOX_PDB 0x004dd130
+// src: XBOX_DEBUG_PDB 0x8261b188 (was XBOX_PDB)
 // pdb: pow | Renderer.obj | debug, call graph (shared callers), high
 // pdb params: _X, _Y
-float pow_004dd130(float _X, float _Y)
+float crt_pow(float _X, float _Y)
 {
     return powf_004dd150(_X, _Y);
 }
@@ -130,13 +130,13 @@ struct ShaderReference
     unsigned int _ref_00726070();
 };
 
-GO g_011c73b4;
+GO Renderer_spRenderer;
 
 void __cdecl BSShaderManager_Free(bool);
 void __cdecl MessageHandler_ForceNextWarningToDisplay();
 void __cdecl _FNV_Warning(const char*, ...);
 
-// Calls FUN_00b54630, and on final kill releases the renderer via FUN_00461300, warning if smart pointers remain, then clears g_011c73b4.
+// Calls FUN_00b54630, and on final kill releases the renderer via FUN_00461300, warning if smart pointers remain, then clears Renderer_spRenderer.
 // @fnv 0x004da4d0
 // src: XBOX_PDB 0x004da4d0
 // pdb: Renderer::Kill | Renderer.obj | retail, upstream name already matches, high
@@ -147,11 +147,11 @@ void __cdecl Renderer_Kill(bool abFinalKill)
 
     if (abFinalKill)
     {
-        if (g_011c73b4.operator unsigned int() && reinterpret_cast<ShaderReference*>(g_011c73b4.operator unsigned int())->_ref_00726070() != 1)
+        if (Renderer_spRenderer.operator unsigned int() && reinterpret_cast<ShaderReference*>(Renderer_spRenderer.operator unsigned int())->_ref_00726070() != 1)
         {
             MessageHandler_ForceNextWarningToDisplay();
 
-            if (reinterpret_cast<ShaderReference*>(g_011c73b4.operator unsigned int())->_ref_00726070() == 2)
+            if (reinterpret_cast<ShaderReference*>(Renderer_spRenderer.operator unsigned int())->_ref_00726070() == 2)
             {
                 _FNV_Warning(
                     "SHADERS: There is 1 object with a smart pointer to the renderer we are trying to release.");
@@ -160,12 +160,12 @@ void __cdecl Renderer_Kill(bool abFinalKill)
             {
                 _FNV_Warning(
                     "SHADERS: There are %d objects with smart pointers to the renderer we are trying to release.",
-                    reinterpret_cast<ShaderReference*>(g_011c73b4.operator unsigned int())->_ref_00726070() - 1);
+                    reinterpret_cast<ShaderReference*>(Renderer_spRenderer.operator unsigned int())->_ref_00726070() - 1);
             }
         }
     }
 
-    g_011c73b4.operator=(0);
+    Renderer_spRenderer.operator=(0);
 }
 
 namespace fnv_004da570 {
@@ -179,7 +179,7 @@ struct TgtOps : public FUN_004da650_shell
     void* GetPosition();
 };
 
-extern Setting g_011c72c0;
+extern Setting Renderer_sD3DDevice; // src: XBOX_RETAIL_PDB 0x82fff8f0 (old: g_011c72c0)
 extern char DAT_01021184[];
 
 void* __cdecl TESRenderer_GetSystemDesc();
@@ -204,15 +204,15 @@ bool __cdecl ProcessCustomINI()
                 void* position = target->GetPosition();
             }
 
-            if (__stricmp(g_011c72c0.String(), pcMenuState) != 0)
+            if (__stricmp(Renderer_sD3DDevice.String(), pcMenuState) != 0)
                 return true;
         }
     }
 
     ___insecure_strcpy(buffer, DAT_01021184);
-    FUN_00ec6380(buffer, g_011c72c0.String());
+    FUN_00ec6380(buffer, Renderer_sD3DDevice.String());
     FUN_00ec6380(buffer, DAT_01021184);
-    g_011c72c0.AssignStringValue(buffer);
+    Renderer_sD3DDevice.AssignStringValue(buffer);
     return false;
 }
 }  // namespace fnv_004da570
@@ -269,9 +269,10 @@ extern GRRendererPtr g_spGRRenderer;
 
 // Clears the gamma-dirty flag, stores g_fGRGamma, builds a 256-entry gamma ramp via GRApplyGamma and applies it to swap chain 0 with SetGammaRamp.
 // @fnv 0x004dcef0
+// src: XBOX_RETAIL_PDB 0x8230fb18
 // pdb: Renderer::UpdateGamma | Renderer.obj | retail, object-file run extension, low
 // pdb locals: kGammaRamp, eD3DFBFormat, us
-void __cdecl ApplyGammaRamp()
+void __cdecl Renderer_UpdateGamma()
 {
     GRRamp kRamp4;
     unsigned short i;
@@ -398,7 +399,7 @@ int __cdecl TESRenderer_GetDepthStencilFormat();
 int __cdecl TESRenderer_GetFrameBufferMode();
 int __cdecl TESRenderer_GetPresentInterval();
 bool __cdecl DispatchFormValue(int, int);
-int __cdecl FUN_00b4f4a0();
+int __cdecl BSShaderManager_GetShaderLevelString();
 int __cdecl FUN_00ec9774(void*, const char*, ...);
 int __cdecl FUN_00e76210(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall IMP_fdf2b8(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -416,21 +417,21 @@ extern int DAT_01189480;
 extern int DAT_01189478;
 extern int DAT_011a2fe8;
 extern int DAT_011c70cc;
-extern SettingT_GameSettingCollection_ DAT_011c7628;
-extern SettingT_GameSettingCollection_ DAT_011c7418;
-extern Setting DAT_011c73dc;
-extern Setting DAT_011c718c;
-extern Setting DAT_011c73f4;
-extern Setting DAT_011c7654;
-extern Setting DAT_011c75d4;
+extern SettingT_GameSettingCollection_ Renderer_iPresentInterval; // src: XBOX_RETAIL_PDB 0x82fff8b4 (old: DAT_011c7628)
+extern SettingT_GameSettingCollection_ Renderer_bAllowScreenShot; // src: XBOX_RETAIL_PDB 0x82fff46c (old: DAT_011c7418)
+extern Setting Renderer_iINIScreenWidth; // src: XBOX_RETAIL_PDB 0x82fff328 (old: DAT_011c73dc)
+extern Setting Renderer_iINIScreenHeight; // src: XBOX_RETAIL_PDB 0x82fff334 (old: DAT_011c718c)
+extern Setting Renderer_iMultiSamples; // src: XBOX_RETAIL_PDB 0x82fff430 (old: DAT_011c73f4)
+extern Setting Renderer_iLocationY; // src: XBOX_RETAIL_PDB 0x82fff364 (old: DAT_011c7654)
+extern Setting Renderer_iLocationX; // src: XBOX_RETAIL_PDB 0x82fff358 (old: DAT_011c75d4)
 extern Setting DAT_011c771c;
-extern Setting DAT_011c77b4;
-extern SettingT_GameSettingCollection_ DAT_011c76c0;
-extern RendererSetting DAT_011c7790;
+extern Setting Renderer_bFullScreen; // src: XBOX_RETAIL_PDB 0x82fff34c (old: DAT_011c77b4)
+extern SettingT_GameSettingCollection_ Renderer_bHighDynamicRange; // src: XBOX_RETAIL_PDB 0x82fff598 (old: DAT_011c76c0)
+extern RendererSetting Renderer_bTransparencyMultisampling; // src: XBOX_RETAIL_PDB 0x82fff460 (old: DAT_011c7790)
 extern unsigned char DAT_011f9421;
 extern char DAT_01021568;
 extern char DAT_01021518;
-extern GO DAT_011c73b4;
+extern GO Renderer_spRenderer_View; // src: XBOX_RETAIL_PDB 0x8306783c (confidence: medium) (old: DAT_011c73b4)
 extern char DAT_0102156c;
 
 struct DevObj
@@ -1255,7 +1256,7 @@ struct Sub130
 struct DbcObj
 {
     void* GetFieldAt204();
-    void* FUN_00717e50();
+    void* FOHUDEffectManager_GetPacker();
     Sub130* NiXAdapaterDesc_GetDeviceCaps_004dc120(int);
 };
 void* __cdecl Object_DispatchCommandFour(unsigned int);
@@ -1283,29 +1284,29 @@ extern int DAT_011ad814;
 extern int DAT_011ad818;
 extern int DAT_0126efc4;
 extern int DAT_0126efc8;
-extern SettingT_GameSettingCollection_ DAT_011c7284;
-extern SettingT_GameSettingCollection_ DAT_011c7784;
-extern SettingT_GameSettingCollection_ DAT_011c7680;
-extern SettingT_GameSettingCollection_ DAT_011c779c;
-extern SettingT_GameSettingCollection_ DAT_011c7254;
-extern SettingT_GameSettingCollection_ DAT_011c7538;
-extern SettingT_GameSettingCollection_ DAT_011c747c;
-extern SettingT_GameSettingCollection_ DAT_011c75b0;
-extern SettingT_GameSettingCollection_ DAT_011c7768;
-extern SettingT_GameSettingCollection_ DAT_011c73a4;
-extern SettingT_GameSettingCollection_ DAT_011c74e0;
-extern SettingT_GameSettingCollection_ DAT_011c7520;
-extern SettingT_GameSettingCollection_ DAT_011c72d8;
-extern SettingT_GameSettingCollection_ DAT_011c72e4;
-extern SettingT_GameSettingCollection_ DAT_011c7504;
-extern RendererSetting DAT_011c71dc;
-extern unsigned char DAT_011f941e;
+extern SettingT_GameSettingCollection_ Renderer_iWaterMultiSamples; // src: XBOX_RETAIL_PDB 0x82fff43c (old: DAT_011c7284)
+extern SettingT_GameSettingCollection_ Renderer_iWaterReflectWidth; // src: XBOX_RETAIL_PDB 0x82fff448 (old: DAT_011c7784)
+extern SettingT_GameSettingCollection_ Renderer_iWaterReflectHeight; // src: XBOX_RETAIL_PDB 0x82fff454 (old: DAT_011c7680)
+extern SettingT_GameSettingCollection_ Renderer_iTexMipMapSkip; // src: XBOX_RETAIL_PDB 0x82fff478 (old: DAT_011c779c)
+extern SettingT_GameSettingCollection_ Renderer_iTexMipMapMinimum; // src: XBOX_RETAIL_PDB 0x82fff484 (old: DAT_011c7254)
+extern SettingT_GameSettingCollection_ Renderer_bForcePow2Textures; // src: XBOX_RETAIL_PDB 0x82fff55c (old: DAT_011c7538)
+extern SettingT_GameSettingCollection_ Renderer_bUseResolvableDepth; // src: XBOX_RETAIL_PDB 0x82fff874 (old: DAT_011c747c)
+extern SettingT_GameSettingCollection_ Renderer_bUseFakeFullScreenMotionBlur; // src: XBOX_RETAIL_PDB 0x82fff880 (old: DAT_011c75b0)
+extern SettingT_GameSettingCollection_ Renderer_bUseBlurShader; // src: XBOX_RETAIL_PDB 0x82fff490 (old: DAT_011c7768)
+extern SettingT_GameSettingCollection_ Renderer_bIniAllow20HairShader; // src: XBOX_RETAIL_PDB 0x82fff538 (old: DAT_011c73a4)
+extern SettingT_GameSettingCollection_ Renderer_bForce1XShaders; // src: XBOX_RETAIL_PDB 0x82fff550 (old: DAT_011c74e0)
+extern SettingT_GameSettingCollection_ Renderer_iShadowMapResolution; // src: XBOX_RETAIL_PDB 0x82fff850 (old: DAT_011c7520)
+extern SettingT_GameSettingCollection_ Renderer_iActorShadowCountInt; // src: XBOX_RETAIL_PDB 0x82fff82c (old: DAT_011c72d8)
+extern SettingT_GameSettingCollection_ Renderer_iActorShadowCountExt; // src: XBOX_RETAIL_PDB 0x82fff820 (old: DAT_011c72e4)
+extern SettingT_GameSettingCollection_ Renderer_bUseRefractionShader; // src: XBOX_RETAIL_PDB 0x82fff3a0 (old: DAT_011c7504)
+extern RendererSetting Renderer_bShadowsOnGrass; // src: XBOX_RETAIL_PDB 0x82fff844 (old: DAT_011c71dc)
+extern unsigned char BSShaderManager_bHDR; // src: XBOX_RETAIL_PDB 0x83034b89 (old: DAT_011f941e)
 extern unsigned char DAT_011f94a8;
 extern unsigned char DAT_011f94a9;
 extern unsigned char DAT_011f9422;
 extern unsigned char DAT_011f91a3;
 extern unsigned char DAT_011f9440;
-extern unsigned char DAT_011f9181;
+extern unsigned char BSShaderManager_bOcclusionQuery; // src: XBOX_RETAIL_PDB 0x83091f51 (confidence: medium) (old: DAT_011f9181)
 extern unsigned char DAT_011c70eb;
 
 extern int DAT_011f9430;
@@ -1529,7 +1530,7 @@ extern char DAT_010213c4;
 extern char DAT_010213a8;
 extern char DAT_0102138c;
 extern unsigned char DAT_011f94a4;
-extern unsigned char DAT_011f94a6;
+extern unsigned char BSShaderManager_bUse30Lighting; // src: XBOX_RETAIL_PDB 0x8309224b (old: DAT_011f94a6)
 extern char DAT_01021388;
 extern char DAT_01021384;
 extern char DAT_01021368;
@@ -1550,79 +1551,79 @@ extern char DAT_010211dc;
 extern char DAT_010211c0;
 extern char DAT_010211a4;
 extern char DAT_01021188;
-extern Setting DAT_011c7b20;
-extern Setting DAT_011c7b6c;
-extern Setting DAT_011c7ac4;
-extern Setting DAT_011c7b48;
-extern SettingT_GameSettingCollection_ DAT_011c3ea4;
+extern Setting TESWaterSystem_bUseWaterShader; // src: XBOX_RETAIL_PDB 0x82fffe1c (old: DAT_011c7b20)
+extern Setting TESWaterSystem_bUseWaterReflections; // src: XBOX_RETAIL_PDB 0x82fffe58 (old: DAT_011c7b6c)
+extern Setting TESWaterSystem_bUseWaterDisplacements; // src: XBOX_RETAIL_PDB 0x82ffff18 (old: DAT_011c7ac4)
+extern Setting TESWaterSystem_bUseWaterHiRes; // src: XBOX_RETAIL_PDB 0x82fffe28 (old: DAT_011c7b48)
+extern SettingT_GameSettingCollection_ iNumHWThreads_View; // src: XBOX_RETAIL_PDB 0x82ffa730 (old: DAT_011c3ea4)
 bool __cdecl BSShaderManager_GetUseRefractionShader();
 int __cdecl ShaderBuffer_GetCurrentBufferType();
 void __cdecl FUN_00ec9907(void*);
 extern int DAT_011ad830;
-extern SettingT_GameSettingCollection_ DAT_011c752c;
+extern SettingT_GameSettingCollection_ Renderer_iShadowMode; // src: XBOX_RETAIL_PDB 0x82fff3b8 (old: DAT_011c752c)
 extern int DAT_011f91b0;
 extern int DAT_011f9490;
-extern float DAT_011f9190;
-extern float DAT_011f918c;
+extern float BSShaderManager_fSunlightDimmer; // src: XBOX_RETAIL_PDB 0x83091f60 (old: DAT_011f9190)
+extern float BSShaderManager_fTreeDimmer; // src: XBOX_RETAIL_PDB 0x83091f5c (old: DAT_011f918c)
 extern float DAT_011f9188;
 extern float DAT_011f9444;
 extern float DAT_011f9448;
 extern float DAT_011f944c;
 extern float DAT_011f9450;
 extern float DAT_011f9454;
-extern float DAT_011f9458;
+extern float BSShaderManager_fSpecularLODEnd; // src: XBOX_RETAIL_PDB 0x83092210 (confidence: medium) (old: DAT_011f9458)
 extern float DAT_011f945c;
-extern float DAT_011f9460;
+extern float BSShaderManager_fEnvMapLODEnd; // src: XBOX_RETAIL_PDB 0x83092218 (old: DAT_011f9460)
 extern float DAT_011f9464;
-extern float DAT_011f9468;
+extern float BSShaderManager_fEyeEnvMapLODEnd; // src: XBOX_RETAIL_PDB 0x83092220 (old: DAT_011f9468)
 extern float DAT_011f946c;
 extern float DAT_011f9470;
 extern float DAT_011f9474;
 extern float DAT_011f9478;
 extern float DAT_011f9428;
-extern float DAT_011ad834;
+extern float BSShaderManager_fShadowFadeTime; // src: XBOX_RETAIL_PDB 0x83034bb4 (old: DAT_011ad834)
 extern float DAT_011ad838;
 
 extern unsigned char DAT_011f9488;
 extern unsigned char DAT_011f9489;
-extern unsigned char DAT_011f94b4;
+extern unsigned char BSShaderManager_bMTRendering; // src: XBOX_RETAIL_PDB 0x8309226d (old: DAT_011f94b4)
 extern unsigned char DAT_011f9425;
 extern unsigned char DAT_011f948a;
-extern SettingT_GameSettingCollection_ DAT_011c7610;
-extern SettingT_GameSettingCollection_ DAT_011c710c;
-extern SettingT_GameSettingCollection_ DAT_011c7774;
-extern SettingT_GameSettingCollection_ DAT_011c7308;
-extern SettingT_GameSettingCollection_ DAT_011c76cc;
-extern Setting DAT_011c7488;
-extern Setting DAT_011c7170;
-extern Setting DAT_011c7574;
-extern Setting DAT_011c7510;
+extern SettingT_GameSettingCollection_ Renderer_bCreateShaderPackage; // src: XBOX_RETAIL_PDB 0x82fff8cc (old: DAT_011c7610)
+extern SettingT_GameSettingCollection_ Renderer_bMTRendering; // src: XBOX_RETAIL_PDB 0x82fff7f0 (old: DAT_011c710c)
+extern SettingT_GameSettingCollection_ Renderer_bLODNoiseAniso; // src: XBOX_RETAIL_PDB 0x82fff7fc (old: DAT_011c7774)
+extern SettingT_GameSettingCollection_ Renderer_b30GrassVS; // src: XBOX_RETAIL_PDB 0x82fff88c (old: DAT_011c7308)
+extern SettingT_GameSettingCollection_ Renderer_iShadowFilter; // src: XBOX_RETAIL_PDB 0x82fff868 (old: DAT_011c76cc)
+extern Setting Renderer_fSunlightDimmerHDR; // src: XBOX_RETAIL_PDB 0x82fff610 (old: DAT_011c7488)
+extern Setting Renderer_fSunlightDimmer; // src: XBOX_RETAIL_PDB 0x82fff58c (old: DAT_011c7170)
+extern Setting Renderer_fTreeDimmer; // src: XBOX_RETAIL_PDB 0x82fff634 (old: DAT_011c7574)
+extern Setting Renderer_fGrassDimmer; // src: XBOX_RETAIL_PDB 0x82fff640 (old: DAT_011c7510)
 extern Setting DAT_011c7740;
-extern Setting DAT_011c76b4;
+extern Setting Renderer_fLightLODRange; // src: XBOX_RETAIL_PDB 0x82fff6dc (old: DAT_011c76b4)
 extern Setting DAT_011c7568;
-extern Setting DAT_011c7400;
+extern Setting Renderer_fShadowLODRange; // src: XBOX_RETAIL_PDB 0x82fff718 (old: DAT_011c7400)
 extern Setting DAT_011c7598;
-extern Setting DAT_011c7634;
-extern Setting DAT_011c7374;
-extern Setting DAT_011c73e8;
-extern Setting DAT_011c7160;
-extern Setting DAT_011c72f0;
-extern Setting DAT_011c72cc;
-extern Setting DAT_011c7428;
-extern Setting DAT_011c72fc;
-extern Setting DAT_011c7344;
-extern Setting DAT_011c735c;
-extern Setting DAT_011c7464;
-extern Setting DAT_011c75e0;
-extern Setting DAT_011c73d0;
-extern Setting DAT_011c77cc;
-extern Setting DAT_011c75f8;
+extern Setting Renderer_fSpecularLODRange; // src: XBOX_RETAIL_PDB 0x82fff754 (old: DAT_011c7634)
+extern Setting Renderer_fEnvMapLODStartFade; // src: XBOX_RETAIL_PDB 0x82fff778 (old: DAT_011c7374)
+extern Setting Renderer_fEnvMapLODEnd; // src: XBOX_RETAIL_PDB 0x82fff784 (old: DAT_011c73e8)
+extern Setting Renderer_fEyeEnvMapLODStartFade; // src: XBOX_RETAIL_PDB 0x82fff790 (old: DAT_011c7160)
+extern Setting Renderer_fEyeEnvMapLODEnd; // src: XBOX_RETAIL_PDB 0x82fff79c (old: DAT_011c72f0)
+extern Setting Renderer_fDecalLODStartFade; // src: XBOX_RETAIL_PDB 0x82fff7b4 (old: DAT_011c72cc)
+extern Setting Renderer_fDecalLODEnd; // src: XBOX_RETAIL_PDB 0x82fff7c0 (old: DAT_011c7428)
+extern Setting Renderer_fSkinnedDecalLODStartFade; // src: XBOX_RETAIL_PDB 0x82fff7d8 (old: DAT_011c72fc)
+extern Setting Renderer_fSkinnedDecalLODEnd; // src: XBOX_RETAIL_PDB 0x82fff7e4 (old: DAT_011c7344)
+extern Setting Renderer_fShadowFadeTime; // src: XBOX_RETAIL_PDB 0x82fff8d8 (old: DAT_011c735c)
+extern Setting Renderer_fLODNoiseMipBias; // src: XBOX_RETAIL_PDB 0x82fff808 (old: DAT_011c7464)
+extern Setting Renderer_fLandLOFadeSeconds; // src: XBOX_RETAIL_PDB 0x82fff814 (old: DAT_011c75e0)
+extern Setting Renderer_fInterfaceTintB; // src: XBOX_RETAIL_PDB 0x82fff914 (old: DAT_011c73d0)
+extern Setting Renderer_fInterfaceTintG; // src: XBOX_RETAIL_PDB 0x82fff908 (old: DAT_011c77cc)
+extern Setting Renderer_fInterfaceTintR; // src: XBOX_RETAIL_PDB 0x82fff8fc (old: DAT_011c75f8)
 void __cdecl SetBSStringCapacity(int);
 
-extern Setting DAT_011c71ac;
+extern Setting Renderer_fGamma; // src: XBOX_RETAIL_PDB 0x82fff8a4 (old: DAT_011c71ac)
 void __cdecl Renderer_SetGamma(float);
-int __cdecl FUN_00b4f3e0();
-int __cdecl FUN_00b4f380(int);
+int __cdecl BSShaderManager_GetVSTarget();
+int __cdecl BSShaderManager_GetPSTarget(int);
 
 // Initializes the renderer device, queries GPU capabilities, writes RendererInfo.txt, and caches float/bool settings into globals.
 // @fnv 0x004da670
@@ -1642,9 +1643,9 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
     {
         _fclose(file32);
     }
-    DAT_011c6fb0 = *DAT_011c7628.Setting_Int();
-    DAT_0118947c = DAT_011c73dc.GetUInt();
-    DAT_01189480 = DAT_011c718c.GetUInt();
+    DAT_011c6fb0 = *Renderer_iPresentInterval.Setting_Int();
+    DAT_0118947c = Renderer_iINIScreenWidth.GetUInt();
+    DAT_01189480 = Renderer_iINIScreenHeight.GetUInt();
     if (DAT_011c771c.GetBoolValue())
     {
         InitEyefinityDisplayInfo();
@@ -1653,11 +1654,11 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
     {
         DAT_0118947c = (unsigned int)Get_1280();
         DAT_01189480 = (unsigned int)Get_720();
-        DAT_011c73f4.ProcessAndReturnValue_0045ce80((*DAT_011c73f4.Int() < 2) ? *DAT_011c73f4.Int() : 2);
+        Renderer_iMultiSamples.ProcessAndReturnValue_0045ce80((*Renderer_iMultiSamples.Int() < 2) ? *Renderer_iMultiSamples.Int() : 2);
     }
     if (TESRenderer_ValidateSettings(1))
     {
-        if (DAT_011c77b4.GetBoolValue())
+        if (Renderer_bFullScreen.GetBoolValue())
         {
             DAT_01189478 |= 4;
             DAT_011c6fbc = DAT_011c6fc0;
@@ -1674,10 +1675,10 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
             IMP_fdf310(&rect13, IMP_fdf2e8(DAT_011c6fc0, -16, IMP_fdf2ec(DAT_011c6fbc, -8)));
             int w3 = rect13.c - rect13.a;
             int h11 = rect13.d - rect13.b;
-            IMP_fdf2a4(DAT_011c6fc0, 0, DAT_011c75d4.GetUInt(), DAT_011c7654.GetUInt(), w3, h11, 0x40);
+            IMP_fdf2a4(DAT_011c6fc0, 0, Renderer_iLocationX.GetUInt(), Renderer_iLocationY.GetUInt(), w3, h11, 0x40);
         }
         DAT_011c70cc = 0;
-        if (*DAT_011c7418.FUN_00408d60())
+        if (*Renderer_bAllowScreenShot.Setting_Bool())
         {
             if (DAT_011c70cc == 0)
             {
@@ -1685,7 +1686,7 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
             }
         }
         bool flag2 = false;
-        if (DAT_011c77b4.GetBoolValue())
+        if (Renderer_bFullScreen.GetBoolValue())
         {
             if (IMP_fdf2b0(0x50) > 1)
             {
@@ -1701,7 +1702,7 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
                 }
             }
         }
-        DAT_011c73b4.operator=(reinterpret_cast<void*>(FUN_00e76210(Renderer_GetScreenWidth(), Renderer_GetScreenHeight(), TESRenderer_GetFlags(), TESRenderer_GetHWND(),
+        Renderer_spRenderer_View.operator=(reinterpret_cast<void*>(FUN_00e76210(Renderer_GetScreenWidth(), Renderer_GetScreenHeight(), TESRenderer_GetFlags(), TESRenderer_GetHWND(),
                                                TESRenderer_GetHWND(), TESRenderer_GetAdapterIndex(), TESRenderer_GetDeviceType(), TESRenderer_GetFrameBufferFormat(),
                                                TESRenderer_GetDepthStencilFormat(), TESRenderer_GetPresentInterval(), TESRenderer_GetSwapEffect(), TESRenderer_GetFrameBufferMode(),
                                                TESRenderer_GetBackBufferCount(), TESRenderer_GetRefreshRate(), flag2)));
@@ -1710,11 +1711,11 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
     {
         return 0;
     }
-    if (*DAT_011c73f4.Int() > 0)
+    if (*Renderer_iMultiSamples.Int() > 0)
     {
-        if (DispatchFormValue(*DAT_011c73f4.Int(), 0x71) || !*DAT_011c76c0.FUN_00408d60())
+        if (DispatchFormValue(*Renderer_iMultiSamples.Int(), 0x71) || !*Renderer_bHighDynamicRange.Setting_Bool())
         {
-            switch (DAT_011c73f4.GetUInt())
+            switch (Renderer_iMultiSamples.GetUInt())
             {
             default:
                 DAT_011c70cc = 0;
@@ -1733,24 +1734,24 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
         }
         else
         {
-            int ft = FUN_00b4f4a0();
+            int ft = BSShaderManager_GetShaderLevelString();
             (void)ft;
             _sprintf_s(buf21, 260, "%sRendererInfo.txt", BSUtilities_GetPersonalPath());
             file32 = FUN_00ec9a47(buf21, (const char*)&DAT_01021568);
             if (file32 != 0)
             {
-                FUN_00ec9774(file32, (const char*)&DAT_01021518, *DAT_011c73f4.Int());
+                FUN_00ec9774(file32, (const char*)&DAT_01021518, *Renderer_iMultiSamples.Int());
             }
-            DAT_011c7790.Setting_SetValueB(0);
+            Renderer_bTransparencyMultisampling.Setting_SetValueB(0);
             DAT_011f9421 = 0;
         }
     }
-    if (reinterpret_cast<RendObj*>(DAT_011c73b4.operator unsigned int()) != 0)
+    if (reinterpret_cast<RendObj*>(Renderer_spRenderer_View.operator unsigned int()) != 0)
     {
-        reinterpret_cast<RendObj*>(DAT_011c73b4.operator unsigned int())->vfn_b0(BSShaderManager_kBackgroundColor_Get());
+        reinterpret_cast<RendObj*>(Renderer_spRenderer_View.operator unsigned int())->vfn_b0(BSShaderManager_kBackgroundColor_Get());
         if (DAT_011c6fba != 0)
         {
-            RendObj* sub = reinterpret_cast<RendObj*>(DAT_011c73b4.operator unsigned int())->NiXenonRenderer_GetD3DDevice();
+            RendObj* sub = reinterpret_cast<RendObj*>(Renderer_spRenderer_View.operator unsigned int())->NiXenonRenderer_GetD3DDevice();
             if (sub != 0)
             {
                 sub->vfn_13c((float)TESRenderer_GetNPatchSegments());
@@ -1767,7 +1768,7 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
     NiTexture_SetMipmapByDefault(0);
     DbcObj* dbc15 = GetFltValueAt(TESRenderer_GetAdapterIndex());
     void* spells117 = dbc15->GetFieldAt204();
-    void* spells218 = dbc15->FUN_00717e50();
+    void* spells218 = dbc15->FOHUDEffectManager_GetPacker();
     (void)spells117;
     (void)spells218;
     if (dbc15 == 0)
@@ -1782,7 +1783,7 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
         CopyStringToGlobal((const char*)&DAT_0102149c);
         return 0;
     }
-    if (DAT_011c77b4.GetBoolValue())
+    if (Renderer_bFullScreen.GetBoolValue())
     {
         DAT_011c6fb9 = ((sub13013->f0c & 0x20000) != 0);
     }
@@ -1798,42 +1799,42 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
             wval40 = 0x60;
         }
     }
-    int hr62 = reinterpret_cast<RendObj*>(DAT_011c73b4.operator unsigned int())->NiDX9Renderer_GetDirect3D()->vfn_28(0, 1, 0x16, 0x80000, 3, 0x71);
+    int hr62 = reinterpret_cast<RendObj*>(Renderer_spRenderer_View.operator unsigned int())->NiDX9Renderer_GetDirect3D()->vfn_28(0, 1, 0x16, 0x80000, 3, 0x71);
     DAT_011c70ea = (int)(hr62 >= 0);
-    hr62 = reinterpret_cast<RendObj*>(DAT_011c73b4.operator unsigned int())->NiDX9Renderer_GetDirect3D()->vfn_28(0, 1, 0x16, 0x20000, 3, 0x71);
+    hr62 = reinterpret_cast<RendObj*>(Renderer_spRenderer_View.operator unsigned int())->NiDX9Renderer_GetDirect3D()->vfn_28(0, 1, 0x16, 0x20000, 3, 0x71);
     DAT_011f941f = (int)(hr62 >= 0);
-    DAT_011ad810 = *DAT_011c7284.Setting_Int();
-    DAT_011ad814 = *DAT_011c7784.Setting_Int();
-    DAT_011ad818 = *DAT_011c7680.Setting_Int();
+    DAT_011ad810 = *Renderer_iWaterMultiSamples.Setting_Int();
+    DAT_011ad814 = *Renderer_iWaterReflectWidth.Setting_Int();
+    DAT_011ad818 = *Renderer_iWaterReflectHeight.Setting_Int();
     DAT_011f9420 = ((sub13013->f40 & 0x400) != 0);
     bool b12;
     b12 = ((sub13013->f3c & 2) != 0 && (sub13013->f3c & 0x100) == 0) ? 0 : 1;
-    DAT_011f9183 = (b12 && !*DAT_011c7538.FUN_00408d60()) ? 1 : 0;
-    DAT_0126efc4 = *DAT_011c779c.Setting_Int();
-    DAT_0126efc8 = *DAT_011c7254.Setting_Int();
+    DAT_011f9183 = (b12 && !*Renderer_bForcePow2Textures.Setting_Bool()) ? 1 : 0;
+    DAT_0126efc4 = *Renderer_iTexMipMapSkip.Setting_Int();
+    DAT_0126efc8 = *Renderer_iTexMipMapMinimum.Setting_Int();
     DAT_011f9426 = DAT_011c70ec;
     if (DAT_011c70ec != 0)
     {
-        float rf = (float)(((double)(unsigned int)DAT_01189480 - *DAT_011c718c.Int()) /
+        float rf = (float)(((double)(unsigned int)DAT_01189480 - *Renderer_iINIScreenHeight.Int()) /
                            (double)(unsigned int)DAT_01189480 / 2.0);
         DAT_011ad840 = NiColorA(0.0f, 1.0f, 1.0f - rf, rf);
-        DAT_011f9430 = *DAT_011c73dc.Int();
-        DAT_011f9434 = *DAT_011c718c.Int();
+        DAT_011f9430 = *Renderer_iINIScreenWidth.Int();
+        DAT_011f9434 = *Renderer_iINIScreenHeight.Int();
     }
-    DAT_011f941e = (*DAT_011c76c0.FUN_00408d60() && DAT_011c70ea != 0) ? 1 : 0;
-    DAT_011f94a8 = *DAT_011c747c.FUN_00408d60();
-    DAT_011f94a9 = *DAT_011c75b0.FUN_00408d60();
-    DAT_011f9422 = (!DAT_011f941e && *DAT_011c7768.FUN_00408d60()) ? 1 : 0;
-    DAT_011f91a3 = *DAT_011c73a4.FUN_00408d60();
-    DetectGpuVendor(DAT_01189468, DAT_0118946c, *DAT_011c74e0.FUN_00408d60(), spells117, spells218, wval40);
+    BSShaderManager_bHDR = (*Renderer_bHighDynamicRange.Setting_Bool() && DAT_011c70ea != 0) ? 1 : 0;
+    DAT_011f94a8 = *Renderer_bUseResolvableDepth.Setting_Bool();
+    DAT_011f94a9 = *Renderer_bUseFakeFullScreenMotionBlur.Setting_Bool();
+    DAT_011f9422 = (!BSShaderManager_bHDR && *Renderer_bUseBlurShader.Setting_Bool()) ? 1 : 0;
+    DAT_011f91a3 = *Renderer_bIniAllow20HairShader.Setting_Bool();
+    DetectGpuVendor(DAT_01189468, DAT_0118946c, *Renderer_bForce1XShaders.Setting_Bool(), spells117, spells218, wval40);
     if (FUN_004dc060(0) < 5)
     {
-        DAT_011c71dc.Setting_SetValueB(0);
+        Renderer_bShadowsOnGrass.Setting_SetValueB(0);
     }
-    *(short*)&DAT_011ad830 = *reinterpret_cast<short*>(DAT_011c7520.Setting_Int());
+    *(short*)&DAT_011ad830 = *reinterpret_cast<short*>(Renderer_iShadowMapResolution.Setting_Int());
     if (BSRenderState_GetGPUVendor() == 1)
     {
-        hr62 = reinterpret_cast<RendObj*>(DAT_011c73b4.operator unsigned int())->NiDX9Renderer_GetDirect3D()->vfn_28(0, 1, 0x16, 0, 1, 0x434f5441);
+        hr62 = reinterpret_cast<RendObj*>(Renderer_spRenderer_View.operator unsigned int())->NiDX9Renderer_GetDirect3D()->vfn_28(0, 1, 0x16, 0, 1, 0x434f5441);
     }
     else if (BSRenderState_GetGPUVendor() == 2)
     {
@@ -1847,8 +1848,8 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
     {
         hr62 = (int)0x88760866;
     }
-    DAT_011f9421 = (hr62 >= 0 && *DAT_011c7790.Bool() && *DAT_011c73f4.Int() > 1) ? 1 : 0;
-    BSShaderManager_SetMaxShadowMaps(BSMAX_00647b70(*DAT_011c72e4.Setting_Int(), *DAT_011c72d8.Setting_Int()));
+    DAT_011f9421 = (hr62 >= 0 && *Renderer_bTransparencyMultisampling.Bool() && *Renderer_iMultiSamples.Int() > 1) ? 1 : 0;
+    BSShaderManager_SetMaxShadowMaps(BSMAX_00647b70(*Renderer_iActorShadowCountExt.Setting_Int(), *Renderer_iActorShadowCountInt.Setting_Int()));
     bool flag27 = true;
     if (BSRenderState_GetGPUVendor() == 2)
     {
@@ -1862,7 +1863,7 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
                 if (res > 1)
                 {
                     DAT_011f9440 = 1;
-                    DAT_011f9181 = 0;
+                    BSShaderManager_bOcclusionQuery = 0;
                 }
             }
             IMP_fdf0a8(hmod);
@@ -1909,7 +1910,7 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
                 if (countA23V9 < countB2V25)
                 {
                     DAT_011f9440 = 1;
-                    DAT_011f9181 = 0;
+                    BSShaderManager_bOcclusionQuery = 0;
                 }
             }
             else
@@ -1917,7 +1918,7 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
                 if (countB2V25 > 0)
                 {
                     DAT_011f9440 = 1;
-                    DAT_011f9181 = 0;
+                    BSShaderManager_bOcclusionQuery = 0;
                 }
             }
         gpuQueryDone:;
@@ -1935,7 +1936,7 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
         {
         }
     }
-    if (flag27 && *DAT_011c7504.FUN_00408d60())
+    if (flag27 && *Renderer_bUseRefractionShader.Setting_Bool())
     {
         BSShaderManager_EnableUseRefractionShader(1);
     }
@@ -2011,7 +2012,7 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
                 fmt33 = 0;
                 break;
             }
-            dev413 = reinterpret_cast<RendObj*>(DAT_011c73b4.operator unsigned int())->NiDX9Renderer_GetDirect3D();
+            dev413 = reinterpret_cast<RendObj*>(Renderer_spRenderer_View.operator unsigned int())->NiDX9Renderer_GetDirect3D();
             rr1 = dev413->vfn_28(0, 1, 0x16, 0, 3, fmt33);
             if (rr1 >= 0)
             {
@@ -2022,12 +2023,12 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
                 DAT_011f9194[li10] = 0;
             }
         }
-        dev53 = reinterpret_cast<RendObj*>(DAT_011c73b4.operator unsigned int())->NiDX9Renderer_GetDirect3D();
+        dev53 = reinterpret_cast<RendObj*>(Renderer_spRenderer_View.operator unsigned int())->NiDX9Renderer_GetDirect3D();
         r510 = dev53->vfn_28(0, 1, 0x16, 0x80000, 3, 0x24);
         DAT_011ad832 = (int)(r510 >= 0);
     }
-    Renderer_SetGamma(*DAT_011c71ac.Float());
-    int t1404 = FUN_00b4f4a0();
+    Renderer_SetGamma(*Renderer_fGamma.Float());
+    int t1404 = BSShaderManager_GetShaderLevelString();
     _sprintf_s(buf21, 260, "%sRendererInfo.txt", BSUtilities_GetPersonalPath());
     file32 = FUN_00ec9a47(buf21, (const char*)&DAT_01021568);
     if (file32 != 0)
@@ -2036,21 +2037,21 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
         FUN_00ec9774(file32, (const char*)&DAT_01021434, t1404);
         FUN_00ec9774(file32, (const char*)&DAT_01021418, sub13013->fcc & 0xffff);
         FUN_00ec9774(file32, (const char*)&DAT_010213fc, sub13013->fc4 & 0xffff);
-        FUN_00ec9774(file32, (const char*)&DAT_010213e0, FUN_00b4f3e0());
-        FUN_00ec9774(file32, (const char*)&DAT_010213c4, FUN_00b4f380(0));
-        FUN_00ec9774(file32, (const char*)&DAT_010213a8, FUN_00b4f380(1));
+        FUN_00ec9774(file32, (const char*)&DAT_010213e0, BSShaderManager_GetVSTarget());
+        FUN_00ec9774(file32, (const char*)&DAT_010213c4, BSShaderManager_GetPSTarget(0));
+        FUN_00ec9774(file32, (const char*)&DAT_010213a8, BSShaderManager_GetPSTarget(1));
         FUN_00ec9774(file32, (const char*)&DAT_0102138c, (int)wval40);
         FUN_00ec9774(file32, (const char*)&DAT_01021368,
                      DAT_011f94a4 ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_0102134c,
-                     DAT_011f94a6 ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
+                     BSShaderManager_bUse30Lighting ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_01021330, b12 ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_01021314,
                      DAT_011c70ea ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_010212f8,
                      DAT_011f941f ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_010212dc,
-                     DAT_011f941e ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
+                     BSShaderManager_bHDR ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_010212c0,
                      DAT_011f9422 ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_010212a4,
@@ -2060,50 +2061,50 @@ int __cdecl Renderer_Init(int ahWnd, int ahInstance)
         FUN_00ec9774(file32, (const char*)&DAT_01021268,
                      DAT_011f9440 ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_0102124c,
-                     DAT_011c7b20.GetBoolValue() ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
+                     TESWaterSystem_bUseWaterShader.GetBoolValue() ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_01021230,
-                     DAT_011c7b6c.GetBoolValue() ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
+                     TESWaterSystem_bUseWaterReflections.GetBoolValue() ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_01021214,
-                     DAT_011c7ac4.GetBoolValue() ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
+                     TESWaterSystem_bUseWaterDisplacements.GetBoolValue() ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_010211f8,
-                     DAT_011c7b48.GetBoolValue() ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
+                     TESWaterSystem_bUseWaterHiRes.GetBoolValue() ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_010211dc, DAT_011c70cc);
         FUN_00ec9774(file32, (const char*)&DAT_010211c0,
                      DAT_011f9421 ? (const char*)&DAT_01021388 : (const char*)&DAT_01021384);
         FUN_00ec9774(file32, (const char*)&DAT_010211a4, ShaderBuffer_GetCurrentBufferType());
-        FUN_00ec9774(file32, (const char*)&DAT_01021188, *DAT_011c3ea4.Setting_Int());
+        FUN_00ec9774(file32, (const char*)&DAT_01021188, *iNumHWThreads_View.Setting_Int());
         FUN_00ec9907(file32);
     }
-    DAT_011f9190 = *DAT_011c76c0.FUN_00408d60() ? *DAT_011c7488.Float() : *DAT_011c7170.Float();
-    DAT_011f918c = *DAT_011c7574.Float();
-    DAT_011f9188 = *DAT_011c7510.Float();
+    BSShaderManager_fSunlightDimmer = *Renderer_bHighDynamicRange.Setting_Bool() ? *Renderer_fSunlightDimmerHDR.Float() : *Renderer_fSunlightDimmer.Float();
+    BSShaderManager_fTreeDimmer = *Renderer_fTreeDimmer.Float();
+    DAT_011f9188 = *Renderer_fGrassDimmer.Float();
     DAT_011f9444 = *DAT_011c7740.Float();
-    DAT_011f9448 = *DAT_011c7740.Float() + *DAT_011c76b4.Float();
+    DAT_011f9448 = *DAT_011c7740.Float() + *Renderer_fLightLODRange.Float();
     DAT_011f944c = *DAT_011c7568.Float();
-    DAT_011f9450 = *DAT_011c7568.Float() + *DAT_011c7400.Float();
+    DAT_011f9450 = *DAT_011c7568.Float() + *Renderer_fShadowLODRange.Float();
     DAT_011f9454 = *DAT_011c7598.Float();
-    DAT_011f9458 = *DAT_011c7598.Float() + *DAT_011c7634.Float();
-    DAT_011f945c = *DAT_011c7374.Float();
-    DAT_011f9460 = *DAT_011c73e8.Float();
-    DAT_011f9464 = *DAT_011c7160.Float();
-    DAT_011f9468 = *DAT_011c72f0.Float();
-    DAT_011f946c = *DAT_011c72cc.Float();
-    DAT_011f9470 = *DAT_011c7428.Float();
-    DAT_011f9474 = *DAT_011c72fc.Float();
-    DAT_011f9478 = *DAT_011c7344.Float();
-    DAT_011f9488 = *DAT_011c7610.FUN_00408d60();
-    DAT_011ad834 = *DAT_011c735c.Float();
+    BSShaderManager_fSpecularLODEnd = *DAT_011c7598.Float() + *Renderer_fSpecularLODRange.Float();
+    DAT_011f945c = *Renderer_fEnvMapLODStartFade.Float();
+    BSShaderManager_fEnvMapLODEnd = *Renderer_fEnvMapLODEnd.Float();
+    DAT_011f9464 = *Renderer_fEyeEnvMapLODStartFade.Float();
+    BSShaderManager_fEyeEnvMapLODEnd = *Renderer_fEyeEnvMapLODEnd.Float();
+    DAT_011f946c = *Renderer_fDecalLODStartFade.Float();
+    DAT_011f9470 = *Renderer_fDecalLODEnd.Float();
+    DAT_011f9474 = *Renderer_fSkinnedDecalLODStartFade.Float();
+    DAT_011f9478 = *Renderer_fSkinnedDecalLODEnd.Float();
+    DAT_011f9488 = *Renderer_bCreateShaderPackage.Setting_Bool();
+    BSShaderManager_fShadowFadeTime = *Renderer_fShadowFadeTime.Float();
     DAT_011f9489 = 0;
-    DAT_011f94b4 = *DAT_011c710c.FUN_00408d60();
-    DAT_011f9425 = *DAT_011c7774.FUN_00408d60();
-    DAT_011f9428 = *DAT_011c7464.Float();
-    DAT_011ad838 = *DAT_011c75e0.Float();
-    DAT_011f91b0 = (*DAT_011c752c.Setting_Int() >= 0 && *DAT_011c752c.Setting_Int() <= 3) ? *DAT_011c752c.Setting_Int() : 3;
+    BSShaderManager_bMTRendering = *Renderer_bMTRendering.Setting_Bool();
+    DAT_011f9425 = *Renderer_bLODNoiseAniso.Setting_Bool();
+    DAT_011f9428 = *Renderer_fLODNoiseMipBias.Float();
+    DAT_011ad838 = *Renderer_fLandLOFadeSeconds.Float();
+    DAT_011f91b0 = (*Renderer_iShadowMode.Setting_Int() >= 0 && *Renderer_iShadowMode.Setting_Int() <= 3) ? *Renderer_iShadowMode.Setting_Int() : 3;
     DAT_011f9490 = DAT_011c70cc;
     DAT_011f961c =
-        NiColorA(*DAT_011c75f8.Float(), *DAT_011c77cc.Float(), *DAT_011c73d0.Float(), 1.0f);
-    SetBSStringCapacity(*DAT_011c76cc.Setting_Int());
-    DAT_011f948a = *DAT_011c7308.FUN_00408d60();
-    return (int)reinterpret_cast<RendObj*>(DAT_011c73b4.operator unsigned int());
+        NiColorA(*Renderer_fInterfaceTintR.Float(), *Renderer_fInterfaceTintG.Float(), *Renderer_fInterfaceTintB.Float(), 1.0f);
+    SetBSStringCapacity(*Renderer_iShadowFilter.Setting_Int());
+    DAT_011f948a = *Renderer_b30GrassVS.Setting_Bool();
+    return (int)reinterpret_cast<RendObj*>(Renderer_spRenderer_View.operator unsigned int());
 }
 }  // namespace fnv_004da670

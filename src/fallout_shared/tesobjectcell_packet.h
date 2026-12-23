@@ -31,10 +31,10 @@ class GarbageCollectorObjectPtr
   public:
     NiAVObject* operator->() const;
 };
-class GlobalObject_00633c90 : public GarbageCollectorObjectPtr
+class NiPointer_View : public GarbageCollectorObjectPtr // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: GlobalObject_00633c90)
 {
 };
-extern GlobalObject_00633c90 g_011deda4;
+extern NiPointer_View g_011deda4;
 struct InteriorCellData
 {
     char pad[0x20];
@@ -45,7 +45,7 @@ class CellLightingTemplate
   public:
     float TESCombatStyle_GetWeaponMinRangeMult();
 };
-extern BGSLoadedReferenceCollection* DAT_011c95c8;
+extern BGSLoadedReferenceCollection* pLoadedReferenceCollection; // src: XBOX_RETAIL_PDB 0x83069654 (old: DAT_011c95c8)
 class ActorCause;
 class ExteriorCellData
 {

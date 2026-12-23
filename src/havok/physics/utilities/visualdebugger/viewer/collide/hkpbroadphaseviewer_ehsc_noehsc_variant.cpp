@@ -6,16 +6,16 @@
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpbroadphaseviewer.cpp
 struct Container { int ClearValue(void* value); };
 struct Owner { int ClearAdjustedValue(Container* container); };
-struct FUN_00dd9380_StandIn {
+struct hkProcessFactory_View7 { // src: XBOX_RETAIL_PDB 0x82adbac0 (old: FUN_00dd9380_StandIn)
     int hkProcessFactory_registerProcess(const char* viewerName, void* creationFunction);
 };
-extern FUN_00dd9380_StandIn* DAT_01269cd0;
-extern int DAT_01269028;
+extern hkProcessFactory_View7* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
+extern int hkpBroadphaseViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff698 (old: DAT_01269028)
 extern char DAT_010c65b0;
 void hkpBroadphaseViewer_create();
 void __cdecl hkpBroadphaseViewer_registerViewer();
-extern int DAT_01269028;
-int Object_GetDAT_01269028_00d6ad60();
+extern int hkpBroadphaseViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff698 (old: DAT_01269028)
+int hkpBroadphaseViewer_getProcessTag();
 struct Target {
     void hkpWorld_addWorldPostSimulationListener(void* worldListener);
 };
@@ -32,7 +32,7 @@ struct FUN_00d6a8e0_cls {
     void CallTargetWithSelfOffset(Target* apTarget);
 };
 // ---------------------------------------------------------------------------
-// FUN_00d6a940  (0x00d6a940, 112 bytes) - the constructor of the game's
+// hkpBroadphaseViewer_View3  (0x00d6a940, 112 bytes) - the constructor of the game's
 // hkpBroadphaseViewer.
 //
 //   8b442404          mov eax,[esp+4]        ; the ctor argument
@@ -117,13 +117,13 @@ struct WorldViewerBase : PrimBase, ProcBase, CtxListenerBase {
 };
 // hkpBroadphaseViewer itself (the class is named after the function so that
 // its constructor's decorated name carries the tag the checker looks for)
-struct FUN_00d6a940 : WorldViewerBase, PostSimListener {
+struct hkpBroadphaseViewer_View3 : WorldViewerBase, PostSimListener { // src: XBOX_RETAIL_PDB 0x82a5cc10 (old: FUN_00d6a940)
     int unk2c;                     // +0x2c
     int unk30;                     // +0x30
     int unk34;                     // +0x34
-    FUN_00d6a940(void* a);
+    hkpBroadphaseViewer_View3(void* a);
 private:
-    ~FUN_00d6a940();               // never defined: keeps a second tagged
+    ~hkpBroadphaseViewer_View3();               // never defined: keeps a second tagged
                                    // symbol out of the object file
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
@@ -212,12 +212,12 @@ struct TailBase {
 struct SubObject {
     virtual ~SubObject() {}
 };
-struct FUN_00d6ac40_cls : PrimaryBase, MidBase, TailBase, SubObject {
+struct hkpBroadphaseViewer_View4 : PrimaryBase, MidBase, TailBase, SubObject { // src: XBOX_RETAIL_PDB 0x82a5cfd0 (old: FUN_00d6ac40_cls)
     SpawnedItem* m_pData;
     int m_iField30;
     unsigned int m_uiObjectFlags;
 
-    ~FUN_00d6ac40_cls() throw();
+    ~hkpBroadphaseViewer_View4() throw();
 };
 struct D6AD80Primary {
     virtual void vfunc00();
@@ -228,14 +228,14 @@ struct D6AD80Primary {
 struct D6AD80Secondary {
     virtual void AdjustThisAndForward_00d6ad80();
 };
-struct D6AD80Object : D6AD80Primary, D6AD80Secondary {
-    D6AD80Object();
+struct hkpBroadphaseViewer : D6AD80Primary, D6AD80Secondary { // src: XBOX_RETAIL_PDB 0x82a5d1d0 (old: D6AD80Object)
+    hkpBroadphaseViewer();
 
 // @fnv 0x00d6ad80
 // src: GUESS 0x00d6ad80 (confidence: low)
     virtual void AdjustThisAndForward_00d6ad80();
 };
-D6AD80Object::D6AD80Object()
+hkpBroadphaseViewer::hkpBroadphaseViewer()
 {
 }
 struct D6AD90Primary {
@@ -255,13 +255,13 @@ struct D6AD90Primary {
 struct D6AD90Secondary {
     virtual void FUN_00d6ad90();
 };
-struct D6AD90Object : D6AD90Primary, D6AD90Secondary {
-    D6AD90Object();
+struct hkpBroadphaseViewer_View : D6AD90Primary, D6AD90Secondary { // src: XBOX_RETAIL_PDB 0x82a5d1d0 (old: D6AD90Object)
+    hkpBroadphaseViewer_View();
 
 // @fnv 0x00d6ad90
     virtual void FUN_00d6ad90();
 };
-D6AD90Object::D6AD90Object()
+hkpBroadphaseViewer_View::hkpBroadphaseViewer_View()
 {
 }
 
@@ -378,7 +378,7 @@ static inline void S00d6a9b0_construct(T* t, int n)
     {
         T* p = t + i;
         if (p)
-            p->FUN_00de1210();
+            p->hkDisplayAABB_Constructor();
     }
 }
 
@@ -415,14 +415,14 @@ struct S00d6a9b0_Req : S00d6a9b0_Arr<S00d6a9b0_Blk>
     }
 };
 
-struct S00d6a9b0_Item
+struct hkDisplayAABB_View2 // src: XBOX_RETAIL_PDB 0x82ae5a30 (confidence: medium) (old: S00d6a9b0_Item)
 {
     virtual void v00(int flags);
     int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
     int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c;
-    void FUN_00de1210();
+    void hkDisplayAABB_Constructor();
     void hkDisplayAABB_setExtents(void* a, void* b);
 };
 
@@ -452,25 +452,25 @@ struct S00d6a9b0_Owner
     virtual void Fill(void* out, unsigned int mask, int zero, int flags);
 };
 
-extern int DAT_01269028;
+extern int hkpBroadphaseViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff698 (old: DAT_01269028)
 
-struct S00d6a9b0_Obj
+struct hkpBroadphaseViewer_View5 // src: XBOX_RETAIL_PDB 0x82a5ccd0 (old: S00d6a9b0_Obj)
 {
     int unk00;
-    S00d6a9b0_Arr<S00d6a9b0_Item> m_aiIndexedValues;
+    S00d6a9b0_Arr<hkDisplayAABB_View2> m_aiIndexedValues;
 
     void hkpBroadphaseViewer_postSimulationCallback(S00d6a9b0_Ctx* world);
 };
 
 struct ViewerPrefix { S00d6a9b0_Owner* m_pOwnerObject; int unk04; int unk08; int unk0c; };
-struct WholeViewer : ViewerPrefix, S00d6a9b0_Obj {};
+struct WholeViewer : ViewerPrefix, hkpBroadphaseViewer_View5 {};
 
 // @fnv 0x00d6a9b0
 // src: HAVOK_LIB 0x00d6a9b0
 // pdb: hkpBroadphaseViewer::postSimulationCallback | hkpBroadphaseViewer.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: displayGeometries, allAabbs
-void S00d6a9b0_Obj::hkpBroadphaseViewer_postSimulationCallback(S00d6a9b0_Ctx* world)
+void hkpBroadphaseViewer_View5::hkpBroadphaseViewer_postSimulationCallback(S00d6a9b0_Ctx* world)
 {
     S00d6a9b0_Mark("TthkpBroadphaseViewer");
 
@@ -481,7 +481,7 @@ void S00d6a9b0_Obj::hkpBroadphaseViewer_postSimulationCallback(S00d6a9b0_Ctx* wo
     if (req.m_iElementCount > m_aiIndexedValues.m_iElementCount)
         m_aiIndexedValues.SetSizeAndGrow(req.m_iElementCount);
 
-    S00d6a9b0_Arr<S00d6a9b0_Item*> ptrs;
+    S00d6a9b0_Arr<hkDisplayAABB_View2*> ptrs;
     ptrs.setSizePod(req.m_iElementCount);
     for (int k = req.m_iElementCount - 1; k >= 0; k--)
     {
@@ -490,7 +490,7 @@ void S00d6a9b0_Obj::hkpBroadphaseViewer_postSimulationCallback(S00d6a9b0_Ctx* wo
         ptrs.m_data[k] = m_aiIndexedValues.m_data + k;
     }
 
-    static_cast<WholeViewer*>(this)->m_pOwnerObject->Fill(&ptrs, 0xffff0000, 0, DAT_01269028);
+    static_cast<WholeViewer*>(this)->m_pOwnerObject->Fill(&ptrs, 0xffff0000, 0, hkpBroadphaseViewer_m_tag);
 
     S00d6a9b0_Mark("Et");
 }

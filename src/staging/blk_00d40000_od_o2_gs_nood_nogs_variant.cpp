@@ -16,7 +16,7 @@ struct ConstraintBasis
 {
     __m128 unk00, unk10;
     __m128 basisA[3], basisB[3];
-    void ComputeValues_00d4f3d0(const FloatMatrix3*, const FloatMatrix3*, const __m128*, const __m128*);
+    void hkpRagdollLimitsData_setInWorldSpace(const FloatMatrix3*, const FloatMatrix3*, const __m128*, const __m128*);
 };
 
 static __forceinline __m128 NormalizeAxis(__m128 value)
@@ -51,11 +51,11 @@ static __forceinline void Transform(const FloatMatrix3* m, const __m128* basis, 
 }
 
 // @fnv 0x00d4f3d0
-// src: GUESS 0x00d4f3d0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a3b580
 // pdb: hkpRagdollLimitsData::setInWorldSpace | hkpRagdollLimitsData.obj | retail, object-file run extension, low
 // pdb params: bodyATransform, bodyBTransform, twistAxisW, planeAxisW
 // pdb locals: assertBuf, ostr, constraintBaseInW
-void ConstraintBasis::ComputeValues_00d4f3d0(const FloatMatrix3* a, const FloatMatrix3* b, const __m128* axisA,
+void ConstraintBasis::hkpRagdollLimitsData_setInWorldSpace(const FloatMatrix3* a, const FloatMatrix3* b, const __m128* axisA,
                                    const __m128* axisB)
 {
     __m128 basis[3];

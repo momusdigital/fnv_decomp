@@ -17,7 +17,7 @@ class BSShaderParam;
 struct _D3DXMACRO;
 
 // pdb: class BSShader, size 0x6c, bases: NiD3DDefaultShader, 4 members
-class BSShader : public NiD3DDefaultShader
+class BSShader : public NiD3DDefaultShader_View
 {
 public:
     BSShader();

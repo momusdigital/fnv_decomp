@@ -12,9 +12,9 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/navmeshsearchclosepoint.cpp
 
 
-extern int DAT_0106b6fc;
+extern int NavMeshSearchClosePoint_vftable; // src: EXE 0x0106b6fc (old: DAT_0106b6fc)
 
-struct FUN_006a8b40_shell : NavMeshSearch
+struct NavMeshSearchClosePoint_View3 : NavMeshSearch // src: XBOX_DEBUG_PDB 0x82902198 (old: FUN_006a8b40_shell)
 {
     void NavMeshSearchClosePoint_dtor();
 };
@@ -22,15 +22,15 @@ struct FUN_006a8b40_shell : NavMeshSearch
 // @fnv 0x006a8b40
 // src: XBOX_DEBUG_PDB 0x006a8b40
 // pdb: NavMeshSearchClosePoint::~NavMeshSearchClosePoint | NavMeshSearchClosePoint.obj | debug, call graph, high
-void FUN_006a8b40_shell::NavMeshSearchClosePoint_dtor()
+void NavMeshSearchClosePoint_View3::NavMeshSearchClosePoint_dtor()
 {
-    reinterpret_cast<int**>(this)[0] = &DAT_0106b6fc;
+    reinterpret_cast<int**>(this)[0] = &NavMeshSearchClosePoint_vftable;
     NavMeshSearch::~NavMeshSearch();
 }
 
 void __cdecl Deallocate(void*);
 
-struct FUN_006a8b10_shell : FUN_006a8b40_shell
+struct NavMeshSearchClosePoint_View2 : NavMeshSearchClosePoint_View3 // src: XBOX_DEBUG_PDB 0x82902150 (old: FUN_006a8b10_shell)
 {
     void* DestroyIfFlagged(unsigned int flags);
 };
@@ -38,7 +38,7 @@ struct FUN_006a8b10_shell : FUN_006a8b40_shell
 // Calls FUN_006a8b40, then frees this via Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x006a8b10
 // pdb: NavMeshSearchClosePoint::`scalar deleting destructor' | NavMeshSearchClosePoint.obj | debug, vtable slot, medium
-void* FUN_006a8b10_shell::DestroyIfFlagged(unsigned int flags)
+void* NavMeshSearchClosePoint_View2::DestroyIfFlagged(unsigned int flags)
 {
     NavMeshSearchClosePoint_dtor();
     if (flags & 1)
@@ -119,7 +119,7 @@ bool NavMeshSearch::NavMeshSearchClosePoint_BuildNodePath(PathingRequest* apRequ
 }
 
 
-struct GetCenterX_006a6eb0
+struct NavMeshSearchNode_View2 // src: XBOX_DEBUG_PDB 0x828fcb20 (old: GetCenterX_006a6eb0)
 {
     NiPoint3* FastNavMeshTriLocation_GetLocation(NiPoint3* apOut);
 };
@@ -162,7 +162,7 @@ struct NMNodeArray
 
 struct NMSpace
 {
-    bool FUN_00518000();
+    bool TESObjectDOOR_IsMinimalUse();
 };
 
 struct NMForm
@@ -181,10 +181,10 @@ struct NMLock
     int unk14;
     NMLock(NMForm* apForm);
     ~NMLock();
-    bool FUN_00502450(void* apActorLockData, NMForm* apDoorRef, bool* abOutMustPick);
+    bool DoorLock_CanActorUnlockDoorLock(void* apActorLockData, NMForm* apDoorRef, bool* abOutMustPick);
 };
 
-extern SettingT_GameSettingCollection_ DAT_011d6ef0;
+extern SettingT_GameSettingCollection_ fPathingLargeActorRadius; // src: XBOX_RETAIL_PDB 0x830200fc (old: DAT_011d6ef0)
 
 unsigned int __cdecl DialogueRandom();
 NMForm* __cdecl TESForm_GetFormByNumericID(unsigned int auiFormID);
@@ -192,20 +192,21 @@ NMForm* __cdecl TESForm_GetFormByNumericID(unsigned int auiFormID);
 struct FUN_006a8dc0_shell
 {
     virtual void v00();
-    virtual bool AddAdjacentNodes(NMNode* apNode, NMNodeArray* apRetNodes);
-    unsigned int GetKeyForNode_006a94f0(NavMesh* apMesh, unsigned short ausTriangle);
-    int FUN_006a7e00(unsigned int aiKey, float afCost, NMSearchNode** aRetNode);
+    virtual bool NavMeshSearchClosePoint_GetNodeConnections(NMNode* apNode, NMNodeArray* apRetNodes);
+    unsigned int NavMeshSearchFlee_GetKeyForNode(NavMesh* apMesh, unsigned short ausTriangle);
+    int AStarSearch_GetOrCreateAStarNode(unsigned int aiKey, float afCost, NMSearchNode** aRetNode);
     void SetNodeData(NMSearchNode* apNode, NavMesh* apNavMesh, unsigned short aiTriangle);
 };
 
 // @fnv 0x006a8dc0
+// src: XBOX_RETAIL_PDB 0x8249ea30
 // pdb: NavMeshSearchClosePoint::GetNodeConnections | NavMeshSearchClosePoint.obj | retail, vtable slot, high
 // pdb params: apNode, apRetNodes
 // pdb locals: irandom, aNodeCenter, istep, istart, i, count, potherMesh, iotherEdge, usotherTri, fdoorMultiplier, pextra, fcost, pnode, doorID, pdoor, doorLock, bmustPick, lockData
-bool FUN_006a8dc0_shell::AddAdjacentNodes(NMNode* apNode, NMNodeArray* apRetNodes)
+bool FUN_006a8dc0_shell::NavMeshSearchClosePoint_GetNodeConnections(NMNode* apNode, NMNodeArray* apRetNodes)
 {
     struct { float x, y, z; } kTargetCenter;
-    ((GetCenterX_006a6eb0*)&apNode->pMesh)->FastNavMeshTriLocation_GetLocation((NiPoint3*)&kTargetCenter);
+    ((NavMeshSearchNode_View2*)&apNode->pMesh)->FastNavMeshTriLocation_GetLocation((NiPoint3*)&kTargetCenter);
     int iPick = DialogueRandom() % 6;
     int iBegin = iPick / 2;
     int iNext = (iPick & 1) + 1;
@@ -224,7 +225,7 @@ bool FUN_006a8dc0_shell::AddAdjacentNodes(NMNode* apNode, NMNodeArray* apRetNode
                 continue;
             }
             float fMult = 1.0f;
-            if (pMesh->FUN_005582f0(m_usTriangleIdentifier)->FUN_00691140(0x1000))
+            if (pMesh->NavMesh_GetTriangle(m_usTriangleIdentifier)->NavMeshTriangle_GetFlag(0x1000))
             {
                 if ((*(PathingRequest**)((char*)this + 0x2058))->FUN_0073cb80())
                 {
@@ -232,26 +233,26 @@ bool FUN_006a8dc0_shell::AddAdjacentNodes(NMNode* apNode, NMNodeArray* apRetNode
                 }
                 else
                 {
-                    unsigned int auiFormId = *pMesh->FUN_00699af0(m_usTriangleIdentifier);
+                    unsigned int auiFormId = *pMesh->NavMesh_RemoveObstacle(m_usTriangleIdentifier);
                     NMForm* pPathNodeDoor = TESForm_GetFormByNumericID(auiFormId);
                     if (pPathNodeDoor)
                     {
                         NMLock kLock(pPathNodeDoor);
                         void* actor = (*(PathingRequest**)((char*)this + 0x2058))->GetActorLockData();
                         bool locked;
-                        if (!kLock.FUN_00502450(actor, pPathNodeDoor, &locked))
+                        if (!kLock.DoorLock_CanActorUnlockDoorLock(actor, pPathNodeDoor, &locked))
                         {
                             continue;
                         }
-                        if (pPathNodeDoor->BGSSaveFormBuffer_GetForm()->FUN_00518000())
+                        if (pPathNodeDoor->BGSSaveFormBuffer_GetForm()->TESObjectDOOR_IsMinimalUse())
                         {
                             fMult = 100.0f;
                         }
                     }
                 }
             }
-            if ((*(PathingRequest**)((char*)this + 0x2058))->GetFloatAtOffset68() > DAT_011d6ef0.Float()->f &&
-                pMesh->FUN_005582f0(m_usTriangleIdentifier)->FUN_00691140(0x10))
+            if ((*(PathingRequest**)((char*)this + 0x2058))->GetFloatAtOffset68() > fPathingLargeActorRadius.Float()->f &&
+                pMesh->NavMesh_GetTriangle(m_usTriangleIdentifier)->NavMeshTriangle_GetFlag(0x10))
             {
                 continue;
             }
@@ -261,7 +262,7 @@ bool FUN_006a8dc0_shell::AddAdjacentNodes(NMNode* apNode, NMNodeArray* apRetNode
                 m_fPathingCostCur = fMult;
             }
             NMSearchNode* pNext;
-            switch (FUN_006a7e00(GetKeyForNode_006a94f0(pMesh, m_usTriangleIdentifier), m_fPathingCostCur, &pNext))
+            switch (AStarSearch_GetOrCreateAStarNode(NavMeshSearchFlee_GetKeyForNode(pMesh, m_usTriangleIdentifier), m_fPathingCostCur, &pNext))
             {
             case 0:
                 SetNodeData(pNext, pMesh, m_usTriangleIdentifier);
@@ -280,10 +281,10 @@ bool FUN_006a8dc0_shell::AddAdjacentNodes(NMNode* apNode, NMNodeArray* apRetNode
 
 struct PathingAvoidNodeArray_Sub : PathingAvoidNodeArray
 {
-    float SumNodeValues(const NiPoint3& arPoint);
+    float PathingAvoidNodeArray_GetCostForPoint(const NiPoint3& arPoint);
 };
 
-bool __cdecl IsPathingLocationClear(PathingLocation* loc, float f);
+bool __cdecl Pathing_CheckSphere(PathingLocation* loc, float f);
 
 extern double DAT_01012060;
 
@@ -292,33 +293,34 @@ struct NiPoint3_Sub : NiPoint3
     float GetLen() const;
 };
 
-struct FUN_006a90a0_Class : NavMeshSearch
+struct NavMeshSearchClosePoint_View4 : NavMeshSearch // src: XBOX_RETAIL_PDB 0x8249e8e0 (old: FUN_006a90a0_Class)
 {
-    bool IsNodeWithinSearchCriteria(NavMeshAStarNode* apNode);
+    bool IsGoalNode(NavMeshAStarNode* apNode);
 };
 
 // Computes the node center's distance to the request start, checks it against a threshold, validates the location, and compares avoid-node cost to DAT_01012060.
 // @fnv 0x006a90a0
+// src: XBOX_RETAIL_PDB 0x8249e8e0
 // pdb: NavMeshSearchClosePoint::IsGoalNode | NavMeshSearchClosePoint.obj | retail, vtable slot, high
 // pdb params: apNode
 // pdb locals: flength, fscore, nodeCenter, TempLoc
-bool FUN_006a90a0_Class::IsNodeWithinSearchCriteria(NavMeshAStarNode* apNode)
+bool NavMeshSearchClosePoint_View4::IsGoalNode(NavMeshAStarNode* apNode)
 {
     struct { float x, y, z; } pt;
-    ((GetCenterX_006a6eb0*)&apNode->pMesh)->FastNavMeshTriLocation_GetLocation((NiPoint3*)&pt);
+    ((NavMeshSearchNode_View2*)&apNode->pMesh)->FastNavMeshTriLocation_GetLocation((NiPoint3*)&pt);
 
     float fDist = ((NiPoint3_Sub*)&(static_cast<const PathingLocation*>((*reinterpret_cast<PathingRequest**>(&this->unk2058))->GetStartLoc())->GetLocation() - *reinterpret_cast<const NiPoint3*>(&pt)))->GetLen();
     if (fDist < reinterpret_cast<float&>(this->GoalNode))
         return false;
 
     PathingLocation nodeLocation(*reinterpret_cast<const NiPoint3*>(&pt), ((NavMesh*)apNode->pMesh)->GetNavMeshInfo_0068efb0());
-    if (!IsPathingLocationClear(&nodeLocation, (*reinterpret_cast<PathingRequest**>(&this->unk2058))->GetFloatAtOffset68()))
+    if (!Pathing_CheckSphere(&nodeLocation, (*reinterpret_cast<PathingRequest**>(&this->unk2058))->GetFloatAtOffset68()))
         return false;
 
     float fAvoidCost = 0.0f;
     if ((*reinterpret_cast<PathingRequest**>(&this->unk2058))->GetAvoidNodes())
     {
-        fAvoidCost = ((PathingAvoidNodeArray_Sub*)(*reinterpret_cast<PathingRequest**>(&this->unk2058))->GetAvoidNodes())->SumNodeValues(*reinterpret_cast<const NiPoint3*>(&pt));
+        fAvoidCost = ((PathingAvoidNodeArray_Sub*)(*reinterpret_cast<PathingRequest**>(&this->unk2058))->GetAvoidNodes())->PathingAvoidNodeArray_GetCostForPoint(*reinterpret_cast<const NiPoint3*>(&pt));
     }
     return fAvoidCost <= DAT_01012060;
 }

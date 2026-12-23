@@ -23,7 +23,7 @@ struct Object
 struct Buffer
 {
     int value;
-    void FUN_00cb0a60();
+    void hkStringPtr_Constructor();
     void Object_UpdateFields_00cb0c00();
     int Equals(int);
 };
@@ -35,8 +35,8 @@ struct Manager
     virtual void vf0c();
     virtual int vf10(int*);
 };
-extern Manager* DAT_01269b74;
-extern int DAT_011b7b88;
+extern Manager* hkSingleton_s_instance_11; // src: XBOX_RETAIL_PDB 0x831000f4 (old: DAT_01269b74)
+extern int hkStructureLayout_HostLayoutRules; // src: XBOX_RETAIL_PDB 0x8303c3a0 (old: DAT_011b7b88)
 IntResult hkTagfileReader_detectFormat(Object*);
 void hkSerializeUtil_detectFormat(Object*, int*);
 int hkString_memCmp(void*, const void*, int);
@@ -60,11 +60,11 @@ int hkSerializeUtil_isLoadable(Object* sr)
     if (hkTagfileReader_detectFormat(sr).value > 1)
         return 1;
     ParseState parseState;
-    parseState.buffer.FUN_00cb0a60();
+    parseState.buffer.hkStringPtr_Constructor();
     hkSerializeUtil_detectFormat(sr, &parseState.status);
     if (parseState.status == 2)
     {
-        if (hkString_memCmp(&parseState.bits, &DAT_011b7b88, 4) != 0)
+        if (hkString_memCmp(&parseState.bits, &hkStructureLayout_HostLayoutRules, 4) != 0)
             goto check3;
         if (parseState.buffer.Equals(hkVersionUtil_getCurrentVersion()) != 0)
         {
@@ -77,7 +77,7 @@ check3:
     if (parseState.status != 3)
         goto failure;
 manager:
-    if (DAT_01269b74->vf10(&parseState.status))
+    if (hkSingleton_s_instance_11->vf10(&parseState.status))
     {
         parseState.buffer.Object_UpdateFields_00cb0c00();
         return 1;

@@ -69,24 +69,25 @@ inline DFBFF0Allocator& heap(hkMemoryRouter& holder)
     return *reinterpret_cast<DFBFF0Allocator*>(holder.m_heap);
 }
 
-struct FUN_00dfbff0
+struct hkpVehicleDefaultSuspension_View // src: XBOX_RETAIL_PDB 0x82b016d8 (old: FUN_00dfbff0)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00dfbff0();
-    virtual ~FUN_00dfbff0();
+    hkpVehicleDefaultSuspension_View();
+    virtual ~hkpVehicleDefaultSuspension_View();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00dfbff0* b = static_cast<FUN_00dfbff0*>(p);
+        hkpVehicleDefaultSuspension_View* b = static_cast<hkpVehicleDefaultSuspension_View*>(p);
         heap(hkMemoryRouter_getInstance()).ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // Empty default constructor; the class's operator delete releases the block through the heap allocator of FUN_00c85750.
 // @fnv 0x00dfbff0
+// src: XBOX_RETAIL_PDB 0x82b016d8
 // pdb: hkpVehicleDefaultSuspension::`scalar deleting destructor' | hkpVehicleDefaultSuspensionClass.obj | retail, vtable slot, high
-FUN_00dfbff0::FUN_00dfbff0()
+hkpVehicleDefaultSuspension_View::hkpVehicleDefaultSuspension_View()
 {}
 }  // namespace fnv_00dfbff0

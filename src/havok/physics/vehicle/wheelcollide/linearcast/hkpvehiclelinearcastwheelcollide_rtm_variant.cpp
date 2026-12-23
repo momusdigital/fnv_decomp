@@ -40,7 +40,7 @@ inline void hkVector4::set(float x, float y, float z, float w)
     *reinterpret_cast<LocalM128*>(this) = _mm_setr_ps(x, y, z, w);
 }
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(int transform, int extents, int center, float tolerance, int output);
+void __cdecl hkAabbUtil_calcAabb_4(int transform, int extents, int center, float tolerance, int output);
 
 // The shared collide class supplies the layout; this unit's bounds method is
 // declared here because the shared header does not yet declare that method.
@@ -70,6 +70,6 @@ void __thiscall WheelBoundsCalculator::hkpVehicleLinearCastWheelCollide_calcAabb
     center.set(0.0f, -halfHeight, 0.0f, 0.0f);
 
     int transform = reinterpret_cast<int>(&m_wheelStates.m_data[index].m_kMotionTransform);
-    hkAabbUtil_calcAabb_00d26230(transform, reinterpret_cast<int>(&extents), reinterpret_cast<int>(&center), zero,
+    hkAabbUtil_calcAabb_4(transform, reinterpret_cast<int>(&extents), reinterpret_cast<int>(&center), zero,
                  reinterpret_cast<int>(&aabbOut));
 }

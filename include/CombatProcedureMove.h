@@ -47,17 +47,17 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     virtual void vf16();
 
-    void FUN_009d6ba0();
+    void CombatProcedureMove_Destructor();
     void* DestroyIfFlagged(unsigned int flags);
-    void Update_009d6ca0();
+    void CombatProcedureMove_Update();
     void UpdateCombatMovement();
     void ClearTargetRef(TESObjectREFR* apRef);
     void PrintDebugInfo(DebugDisplay* apDebugText, int aeLocation, int aeJustify);
     void StartedPlanning();
     void FinishedPlanning();
-    void SaveGame_009d8880(BGSSaveFormBuffer* apSaveGameBuffer);
-    void LoadGame_009d89a0(BGSLoadFormBuffer* apLoadGameBuffer);
-    void InitLoadGame_009d8ad0(unsigned int apLoadGameBuffer);
+    void CombatProcedureMove_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+    void CombatProcedureMove_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void CombatProcedureMove_InitLoadGame(unsigned int apLoadGameBuffer);
     float GetHidingTime();
     void UpdateOutput(OutputValue* output);
     bool CreatePath(Output052* arspAvoidNodeArray);

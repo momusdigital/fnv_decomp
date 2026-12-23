@@ -45,7 +45,7 @@ void __cdecl hkReferencedObject_lockInit(int lockMode)
     }
 }
 #include <xmmintrin.h>
-struct FUN_00c90e60_cls
+struct hkpSolverInfo_View // src: XBOX_DEBUG_PDB 0x832f27a8 (old: FUN_00c90e60_cls)
 {
     int unk00;
     float m_fBoundRadius;
@@ -65,12 +65,12 @@ struct FUN_00c90e60_cls
     float m_fRadiusOverHeight;
     float m_fHeightOverHalfRadius;
     float m_fHalfRadiusOverHeight;
-    void UpdateFields_00c90e60(float fRadius, float m_fGlyphExtent);
+    void hkpSolverInfo_setTauAndDamping(float fRadius, float m_fGlyphExtent);
 };
 // @fnv 0x00c90e60
-// src: GUESS 0x00c90e60 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x832f27a8
 // pdb: hkpContactMgrFactory::`scalar deleting destructor' | hkpWorld.obj | debug, object-file run extension, low
-void FUN_00c90e60_cls::UpdateFields_00c90e60(float fRadius, float m_fGlyphExtent)
+void hkpSolverInfo_View::hkpSolverInfo_setTauAndDamping(float fRadius, float m_fGlyphExtent)
 {
     m_fBoundRadius = fRadius;
     float fHalfRadius = fRadius * 0.5;

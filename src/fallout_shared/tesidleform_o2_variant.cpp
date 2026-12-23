@@ -11,11 +11,11 @@ template <int N> struct EndianSizeTag
 {
 };
 void __cdecl BSEndian(unsigned short*, EndianSizeTag<2>);
-struct FUN_005fea20_shell
+struct IDLE_DATA // src: XBOX_DEBUG_PDB 0x827d4368 (old: FUN_005fea20_shell)
 {
     void SwapEndian();
 };
-struct FUN_005ff190_shell
+struct TESIdleForm_View9 // src: XBOX_DEBUG_PDB 0x827d5168 (confidence: medium) (old: FUN_005ff190_shell)
 {
     char pad[0x38];
     unsigned char m_0x38;
@@ -34,12 +34,12 @@ struct FUN_005ff220_shell
 {
     void SetFlag40(bool bFlag);
 };
-struct FUN_005ff260_shell
+struct TESIdleForm_View10 // src: XBOX_RETAIL_PDB 0x82410e60 (confidence: medium) (old: FUN_005ff260_shell)
 {
     unsigned char m_3e;
     bool TESIdleForm_GetNoAttacking();
 };
-struct FUN_005ff4a0_shell : public TESIdleForm
+struct TESIdleForm_View11 : public TESIdleForm // src: XBOX_DEBUG_PDB 0x827d5648 (old: FUN_005ff4a0_shell)
 {
     unsigned int TESIdleForm_GetChildCount();
 };
@@ -47,11 +47,11 @@ struct FUN_005ff160_shell : public TESIdleForm
 {
     int GetFlagsMasked();
 };
-struct FUN_00600d90_shell
+struct NiTStringTemplateMap_View4 // src: XBOX_DEBUG_PDB 0x827d88f8 (old: FUN_00600d90_shell)
 {
-    void FUN_00600d90();
+    void NiTStringTemplateMap_Destructor_3();
 };
-struct FUN_00600d70_shell
+struct NiTStringMap_View7 // src: XBOX_DEBUG_PDB 0x827d88d0 (old: FUN_00600d70_shell)
 {
     void NiTStringMap_IDLE_ANIM_ROOT_dtor();
 };

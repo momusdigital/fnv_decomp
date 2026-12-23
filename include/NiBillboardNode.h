@@ -30,26 +30,26 @@ class NiBillboardNode : public NiNode
     using NiNode::IsEqual;
     using NiNode::UpdateDownwardPass;
 
-    void ForwardCall_0051cfe0();
+    void NiBillboardNode_Destructor();
     void* Destroy(unsigned int flags);
     void NiAVObject_SetSelectiveUpdate(bool value);
-    void SetMode_0051d000(int flags);
+    void NiBillboardNode_SetMode(int flags);
     void NiBillboardNode_SetUpdateControllers(int flags);
 
-    void UpdateSelectedDownwardPass_00a7da80(NiUpdateData& UpdateData, unsigned int uFlags);
-    void UpdateRigidDownwardPass_00a7dab0(NiUpdateData& UpdateData, unsigned int uFlags);
-    void UpdateDownwardPass_00a7dae0(NiUpdateData& UpdateData, unsigned int uFlags);
-    unsigned char IsEqual_00a7db30(NiObject* pkObject);
+    void NiBillboardNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
+    void NiBillboardNode_UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
+    void NiBillboardNode_UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
+    unsigned char NiBillboardNode_IsEqual(NiObject* pkObject);
     __declspec(noalias) bool NiBillboardNode_RotateToCenter(const BoardObject* camera, const BoardVector& kWorldTranslate,
                                         BoardVector& kCamD, BoardVector& kCamU, BoardVector& kCamR);
     void RotateToCamera(const BoardObject* pkCamera);
     void RotateToCamera(NiCullingProcess* pkCamera);
-    void OnVisible_00a7e610(NiCullingProcess* kCuller);
-    void UpdateWorldBound_00a7e630();
-    BillboardClone* CreateClone_00a7e710(void* kCloning);
-    void LoadBinary_00a7e7b0(NiStream& kStream);
-    void SaveBinary_00a7e850(NiStream& kStream);
-    void GetViewerStrings_00a7e890(StrArr* pkStrings);
+    void NiBillboardNode_OnVisible(NiCullingProcess* kCuller);
+    void NiBillboardNode_UpdateWorldBound();
+    BillboardClone* CreateClone(void* kCloning);
+    void NiBillboardNode_LoadBinary(NiStream& kStream);
+    void NiBillboardNode_SaveBinary(NiStream& kStream);
+    void NiBillboardNode_GetViewerStrings(StrArr* pkStrings);
 
     static const NiRTTI ms_kRTTI;
 

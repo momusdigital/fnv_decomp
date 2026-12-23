@@ -31,18 +31,18 @@ public:
     void FillPools(bool uiNumGenerations);
     void WriteToStream(NiStream& kStream);
 
-    void __thiscall SetActiveVertexCount_00c308d0(unsigned short usStartIndex);
+    void __thiscall SetActiveVertexCount(unsigned short usStartIndex);
     void __thiscall ProcessClone_00c30920(CloningProcess& kCloning);
-    bool __thiscall RegisterStreamables_00c30940(NiStream& kStream);
-    char __thiscall IsEqual_00c30970(NiMeshPSysData* pkOther);
-    void __thiscall FUN_00c309d0();
+    bool __thiscall NiMeshPSysData_RegisterStreamables(NiStream& kStream);
+    char __thiscall NiMeshPSysData_IsEqual(NiMeshPSysData* pkOther);
+    void __thiscall NiMeshPSysData_Destructor();
     void __thiscall ResolveAddedParticles_00c30a90();
-    void __thiscall LinkObject_00c30b70(NiStream& kStream);
-    void* __thiscall FUN_00c30bd0(unsigned int);
+    void __thiscall NiMeshPSysData_LinkObject(NiStream& kStream);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
     NiMeshPSysData* __thiscall FUN_00c30c00();
-    NiObject* __thiscall CreateClone_00c30c50(CloningProcess& kCloning);
+    NiObject* __thiscall NiMeshPSysData_CreateClone(CloningProcess& kCloning);
     void __thiscall RemoveParticle(unsigned short usParticle);
-    void __thiscall LoadBinary_00c31090(NiStream& kStream);
+    void __thiscall NiMeshPSysData_LoadBinary(NiStream& kStream);
 
     NiPointer<NiNode> m_spParticleMeshes; // src: XBOX_RETAIL_PDB +0x7c (old: m_pMeshNode)
     bool m_bFillPoolsOnLoad; // src: XBOX_RETAIL_PDB +0x80 (old: m_bUseDefaultPools)

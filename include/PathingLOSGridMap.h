@@ -25,13 +25,13 @@ public:
     virtual ~PathingLOSGridMap();
 
     void __thiscall ClearMap();
-    void __thiscall Initialize_006e0320(void* arCenter, float afRadius);
+    void __thiscall PathingLOSGridMap_Initialize(void* arCenter, float afRadius);
     void __thiscall Reset();
-    void __thiscall FUN_006e02a0();
+    void __thiscall PathingLOSGridMap_Destructor();
     void __thiscall Animation_ResetVtableAndFinishScriptRunLock();
-    void* __thiscall FUN_006e0270(unsigned int flags);
-    void FUN_006e04b0();
-    void* __thiscall FUN_006e0480(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void PathingLOSGrid_Destructor();
+    void* __thiscall PathingLOSGrid_ScalarDeletingDestructor(unsigned int flags);
 
     void __thiscall SetLocation(void* p, float f);
     void* __thiscall DestroyAndFree(unsigned int flags);

@@ -11,8 +11,8 @@ public:
     virtual ~bhkAabbPhantom();
     virtual WorldHolder* GetWorld();
 
-    void FUN_00c9f530();
-    void* FUN_0056e5e0(unsigned int flags);
+    void bhkAabbPhantom_Destructor();
+    void* bhkAabbPhantom_ScalarDeletingDestructor(unsigned int flags);
     void bhkPhantom_UpdateCFilter();
     static NiObject* __cdecl CreateObject();
 

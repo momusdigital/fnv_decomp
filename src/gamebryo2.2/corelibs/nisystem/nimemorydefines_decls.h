@@ -5,4 +5,4 @@ struct NiMemoryManagerState
 {
     NiAllocator* allocator;
 };
-extern NiMemoryManagerState* DAT_011f6080;
+extern NiMemoryManagerState* NiMemManager_ms_pkMemManager; // src: XBOX_RETAIL_PDB 0x83091934 (old: DAT_011f6080)

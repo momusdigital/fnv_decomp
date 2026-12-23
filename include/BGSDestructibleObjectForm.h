@@ -100,6 +100,6 @@ public:
     void EnsureCurrentEntry();
     DestructionStage** AllocateSpawnedItemArray(unsigned int);
     void BGSDestructibleObjectForm_RemoveData();
-    void FUN_004786e0(BaseFormComponent* apCopyFC);
+    void BGSDestructibleObjectForm_CopyComponent(BaseFormComponent* apCopyFC);
     DestructibleData* FUN_00726070();
 };

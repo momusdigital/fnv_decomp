@@ -19,19 +19,20 @@ void* __cdecl TileShaderProperty_GetRTTI()
 // pdb: class TallGrassShader, size 0x1d8 (here 0x40), bases: BSShader, 12 members
 struct TallGrassShader
 {
-    void InitializeConstants(unsigned int);
+    void BSShaderProperty_CheckCreateRenderPassArray(unsigned int);
     char _pad[0x38];
     unsigned int m_comb;
     BSShaderProperty::ShaderPassList* m_aiIndexedValues;
-    BSShaderProperty::ShaderPassList* SetupGeometryGroup(NiGeometry*, unsigned int, unsigned int, unsigned int,
+    BSShaderProperty::ShaderPassList* TileShaderProperty_GetRenderPasses(NiGeometry*, unsigned int, unsigned int, unsigned int,
                                                          unsigned int, unsigned int);
 };
 // @fnv 0x00bb7a60
-BSShaderProperty::ShaderPassList* TallGrassShader::SetupGeometryGroup(NiGeometry* apGeometry, unsigned int auiValue1,
+// src: XBOX_RETAIL_PDB 0x828dcca0
+BSShaderProperty::ShaderPassList* TallGrassShader::TileShaderProperty_GetRenderPasses(NiGeometry* apGeometry, unsigned int auiValue1,
                                                                       unsigned int auiValue2, unsigned int auiValue3,
                                                                       unsigned int auiValue4, unsigned int auiValue5)
 {
-    InitializeConstants(1);
+    BSShaderProperty_CheckCreateRenderPassArray(1);
     if (m_aiIndexedValues->m_uiCount == 0)
     {
         m_aiIndexedValues->Add(apGeometry, 0x42, true, 0, 0, 0, 0, 0);
@@ -169,7 +170,7 @@ struct BSShaderPropertyStreamIO
     void BSShaderProperty_LoadBinary(NiStream* stream);
     void BSShaderProperty_SaveBinary(NiStream* kStream);
 };
-void __cdecl _NiFree_00aa10f0(unsigned int v);
+void __cdecl _NiFree_2(unsigned int v);
 template <class T> inline void LoadBin(NiBinaryStream& kStream, T& val)
 {
     unsigned int uiSize = sizeof(T);
@@ -178,18 +179,18 @@ template <class T> inline void LoadBin(NiBinaryStream& kStream, T& val)
 
 // Loads the base property and tile mode, then reads and assigns the tile name.
 // @fnv 0x00bb7b60
-// src: XBOX_PDB 0x00bb7b60
+// src: XBOX_RETAIL_PDB 0x828dcdb8 (was XBOX_PDB)
 // pdb: TileShaderProperty::LoadBinary | TileShaderProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: pcstring
-void TileShaderProperty::LoadBinary_00bb7b60(NiStream* kStream)
+void TileShaderProperty::TileShaderProperty_LoadBinary(NiStream* kStream)
 {
     reinterpret_cast<BSShaderPropertyStreamIO*>(this)->BSShaderProperty_LoadBinary(kStream);
     LoadBin(*kStream->m_pkIstr, TexClampMode);
     char* v = 0;
     kStream->ReadStreamString(v);
     TextureFilename.Set(v, 0);
-    _NiFree_00aa10f0(reinterpret_cast<unsigned int>(v));
+    _NiFree_2(reinterpret_cast<unsigned int>(v));
 }
 
 template <class T> inline void SaveBin(NiBinaryStream& kStream, const T& val)
@@ -199,10 +200,10 @@ template <class T> inline void SaveBin(NiBinaryStream& kStream, const T& val)
 }
 // Saves the base property, tile mode and tile name.
 // @fnv 0x00bb7be0
-// src: XBOX_PDB 0x00bb7be0
+// src: XBOX_RETAIL_PDB 0x828dce40 (was XBOX_PDB)
 // pdb: TileShaderProperty::SaveBinary | TileShaderProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void TileShaderProperty::SaveBinary_00bb7be0(NiStream* kStream)
+void TileShaderProperty::TileShaderProperty_SaveBinary(NiStream* kStream)
 {
     reinterpret_cast<BSShaderPropertyStreamIO*>(this)->BSShaderProperty_SaveBinary(kStream);
     SaveBin(*kStream->m_pkOstr, TexClampMode);

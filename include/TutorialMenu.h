@@ -27,7 +27,7 @@ public:
     void DestroyMenu();
     bool DoGamepad_007e8e60(int aiButton, float afValue);
     bool HandleGamepadButton(int aiButton, float afValue);
-    void DoClick_007e8db0(int aiID, Tile* apTarget);
+    void TutorialMenu_DoClick(int aiID, Tile* apTarget);
     void ProcessAndTransformResult_007e8e20();
     void DecrementAndDispatch();
     void ShowPageByIndex(int aiPage);

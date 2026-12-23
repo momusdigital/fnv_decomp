@@ -6,10 +6,10 @@
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-extern int DAT_010ce8f4;
-extern int DAT_0102e388;
+extern int hkpBvTreeAgent_vftable; // src: EXE 0x010ce8f4 (old: DAT_010ce8f4)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
-struct FUN_00d2f380_cls
+struct hkpBvTreeAgent_View4 // src: XBOX_RETAIL_PDB 0x82a16f60 (old: FUN_00d2f380_cls)
 {
     int m_vptr00;
     int unk04;
@@ -25,9 +25,9 @@ struct FUN_00d2f380_cls
 // @fnv 0x00d2f380
 // pdb: hkpBvTreeAgent::~hkpBvTreeAgent | hkpMoppAgent.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArray<hkpBvTreeAgent::hkpBvAgentEntryInfo,hkContainerHeapAllocator>::clearAndDeallocate
-void FUN_00d2f380_cls::DestroyArray()
+void hkpBvTreeAgent_View4::DestroyArray()
 {
-    m_vptr00 = (int)&DAT_010ce8f4;
+    m_vptr00 = (int)&hkpBvTreeAgent_vftable;
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
     unsigned int uCapBits = m_uCapBits;
@@ -40,5 +40,5 @@ void FUN_00d2f380_cls::DestroyArray()
     }
     m_pData = 0;
     m_uCapBits = 0x80000000u;
-    m_vptr00 = (int)&DAT_0102e388;
+    m_vptr00 = (int)&hkBaseObject_vftable;
 }

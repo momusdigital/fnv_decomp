@@ -63,7 +63,7 @@ inline void copyVector(Vec4& dst, const Vec4& src)
     dst.m_vComponents = src.m_vComponents;
 }
 
-struct Cls_00de4e20
+struct hkDisplayPlane_View3 // src: XBOX_RETAIL_PDB 0x82aea358 (confidence: medium) (old: Cls_00de4e20)
 {
     LocalM128 unk00, unk10, unk20, unk30, unk40, unk50;
     Vec4 m_kPointA;
@@ -74,7 +74,7 @@ struct Cls_00de4e20
 };
 // @fnv 0x00de4e20
 // src: XBOX_PDB 0x00de4e20
-void __thiscall Cls_00de4e20::hkDisplayPlane_createPlanePoints(Vec4* out)
+void __thiscall hkDisplayPlane_View3::hkDisplayPlane_createPlanePoints(Vec4* out)
 {
     Vec4 cross;
     cross.setCross(m_kPointA, m_kPointB);
@@ -155,7 +155,7 @@ __declspec(align(16)) struct VecTemp4
 
 extern "C" void __cdecl hkArrayUtil__reserve(unsigned int mem, VecBuf* array, int numElem, int sizeElem);
 
-struct FUN_00de5050_cls
+struct hkDisplayPlane_View // src: XBOX_RETAIL_PDB 0x82aea5d8 (old: FUN_00de5050_cls)
 {
     void Fill(VecTemp4* out);
     void hkDisplayPlane_getWireframeGeometry(VecBuf* lines, unsigned int a);
@@ -166,7 +166,7 @@ struct FUN_00de5050_cls
 // pdb: hkDisplayPlane::getWireframeGeometry | hkDisplayPlane.obj | retail, upstream name already matches, high
 // pdb params: lines, a
 // pdb locals: points
-void FUN_00de5050_cls::hkDisplayPlane_getWireframeGeometry(VecBuf* lines, unsigned int a)
+void hkDisplayPlane_View::hkDisplayPlane_getWireframeGeometry(VecBuf* lines, unsigned int a)
 {
     int n = (int)(lines->m_iElementCount & 0x3fffffff);
     if (n < 12)
@@ -306,7 +306,7 @@ struct S_00de5110_Geometry
     {}
 };
 
-struct S_00de5110_Pyramid
+struct hkDisplayPlane_View2 // src: XBOX_RETAIL_PDB 0x82aea6e8 (old: S_00de5110_Pyramid)
 {
     int unk0;
     int unk4;
@@ -339,13 +339,14 @@ struct S_00de5110_Pyramid
     Vec4 m_apex;
 
     void hkDisplayPlane_createPlanePoints(Vec4* verts);
-    void BuildPyramidGeometry();
+    void buildGeometry();
 };
 
 // Allocates a Geometry, sets 5 vertices with the apex at index 4, and adds 4 triangles connecting the base to the apex.
 // @fnv 0x00de5110
+// src: XBOX_RETAIL_PDB 0x82aea6e8
 // pdb: hkDisplayPlane::buildGeometry | hkDisplayPlane.obj | retail, vtable slot, high
-void S_00de5110_Pyramid::BuildPyramidGeometry()
+void hkDisplayPlane_View2::buildGeometry()
 {
     m_pSourceGeometry = new S_00de5110_Geometry();
     m_pSourceGeometry->m_kVertices.SetSizeAndGrow(5);
@@ -377,7 +378,7 @@ struct Vec4i
     int w;
 };
 
-extern int DAT_010d828c;
+extern int hkDisplayPlane_vftable; // src: EXE 0x010d828c (old: DAT_010d828c)
 
 class FUN_00de4f20_cls
 {
@@ -419,7 +420,7 @@ FUN_00de4f20_cls* FUN_00de4f20_cls::InitializeFields_00de4f20(const Vec4i* p0, c
     *(float*)&m_rot1.s.y = one;
     *(float*)&m_rot2.s.z = one;
     _mm_store_ps((float*)&m_kAxisEndPoints.v, _mm_setzero_ps());
-    m_vptr = (int)&DAT_010d828c;
+    m_vptr = (int)&hkDisplayPlane_vftable;
     m_60 = *p0;
     m_70 = *p2;
     m_80 = *p1;
@@ -499,16 +500,17 @@ struct __declspec(novtable) S_00de4ff0_Base : S_00de4ff0_RefObj
     }
 };
 
-struct FUN_00de4ff0 : S_00de4ff0_Base
+struct hkDisplayPlane_View5 : S_00de4ff0_Base // src: EXE 0x010d828c (old: FUN_00de4ff0)
 {
-    FUN_00de4ff0() throw();
+    hkDisplayPlane_View5() throw();
 };
 
 // Constructor that zero-initialises the four vector fields m_vec60, m_vec70, m_vec80, and m_vec90 after the base class setup.
 // @fnv 0x00de4ff0
+// src: XBOX_RETAIL_PDB 0x82aea460
 // pdb: hkDisplayPlane::hkDisplayPlane | hkDisplayPlane.obj | retail, object-file run extension, low
 // pdb params: normal, perpToNormal, center, extent
-FUN_00de4ff0::FUN_00de4ff0() throw()
+hkDisplayPlane_View5::hkDisplayPlane_View5() throw()
 {
     m_vec90.setZero4();
     m_vec60.setZero4();

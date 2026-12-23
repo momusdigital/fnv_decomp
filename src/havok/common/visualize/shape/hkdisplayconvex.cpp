@@ -73,17 +73,18 @@ struct S_00de1d20_Mid : S_00de1d20_Base
     }
 };
 
-struct FUN_00de1d20 : S_00de1d20_Mid
+struct hkDisplayConvex_View : S_00de1d20_Mid // src: EXE 0x010d80e8 (old: FUN_00de1d20)
 {
-    FUN_00de1d20(int a);
+    hkDisplayConvex_View(int a);
     virtual void v1();
 };
 
 // Constructor that initializes the base class with the given int and stores it in the unk8 field.
 // @fnv 0x00de1d20
+// src: XBOX_RETAIL_PDB 0x82ae6a50 (confidence: medium)
 // pdb: hkDisplayConvex::hkDisplayConvex | hkDisplayConvex.obj | retail, object-file run extension, low
 // pdb params: geom
-FUN_00de1d20::FUN_00de1d20(int aiValue) : S_00de1d20_Mid(aiValue)
+hkDisplayConvex_View::hkDisplayConvex_View(int aiValue) : S_00de1d20_Mid(aiValue)
 {
     unk8 = aiValue;
 }

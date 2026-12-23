@@ -41,36 +41,36 @@ inline ChildArray<ChildPtr<NiAVObject> >& NiNode::GetChildren() {
     return *(ChildArray<ChildPtr<NiAVObject> >*)((char*)&m_kChildren + sizeof(void*));
 }
 struct PropHelper { TileShaderProperty* GetProperty(unsigned int auType); };
-struct FUN_00a08720_t {
+struct Tile_View35 { // src: XBOX_DEBUG_PDB 0x82fad770 (old: FUN_00a08720_t)
     void Tile_FadeIn3D(NiAVObject* apObject, float afPct);
 };
 typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
-struct FUN_00a0b110_shell : public Tile {
+struct Tile_View38 : public Tile { // src: XBOX_RETAIL_PDB 0x827e94b8 (old: FUN_00a0b110_shell)
     void Tile_PlayTileSound(int);
 };
-struct FUN_00a011f0_shell {
+struct Tile_View14 { // src: XBOX_RETAIL_PDB 0x827e88f0 (old: FUN_00a011f0_shell)
     char const* Tile_GetString(int);
 };
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* BSAudio_pAudioInstance; // src: XBOX_RETAIL_PDB 0x8308db20 (confidence: medium) (old: DAT_011f6d98)
 inline BSAudio* GetAudio() {
-    return DAT_011f6d98;
+    return BSAudio_pAudioInstance;
 }
 extern int DAT_01094e1c;
 void _NiFreeAlias(void*);
-struct S00a0d390
+struct NiTMapBase_View // src: XBOX_DEBUG_PDB 0x82fb4d18 (old: S00a0d390)
 {
     void* f0;
     int f4;
     void* f8;
     void ClearAll();
-    void ReleaseStorage_00a0d390();
+    void NiTMapBase_Destructor_34();
 };
-struct FUN_00a03c90_shell : public Tile {
+struct Tile_View22 : public Tile { // src: XBOX_RETAIL_PDB 0x827e6a08 (old: FUN_00a03c90_shell)
     Menu* Tile_GetMenu();
 };
 void __cdecl AutoTileLock_AutoTileLock();
 void __cdecl _FUN_00a04500();
-struct FUN_00a03d40_shell {
+struct Tile_View23 { // src: XBOX_RETAIL_PDB 0x827e5a00 (old: FUN_00a03d40_shell)
     Tile* Tile_GetMenuTile();
 };
 struct Tile_Helper {
@@ -95,12 +95,12 @@ struct __declspec(novtable) Base_00a0abe0 {
         _FUN_00a7b300(this);
     }
 };
-struct FUN_00a0abe0 : Base_00a0abe0 {
+struct Tile_Extra_View2 : Base_00a0abe0 { // src: EXE 0x01094cfc (old: FUN_00a0abe0)
     char pad_04[0x08];
     Member0C* member_0c;
     Member10* member_10;
 
-    virtual ~FUN_00a0abe0();
+    virtual ~Tile_Extra_View2();
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -109,17 +109,17 @@ struct Tile__TileTemplate {
 };
 class Tile__TileTemplateItem;
 typedef NiTPointerListBase<NiTPointerAllocator<unsigned int>, Tile__TileTemplateItem*> ItemList;
-struct FUN_00a0c190 : Tile__TileTemplate {
+struct Tile_TileTemplate_View : Tile__TileTemplate { // src: XBOX_DEBUG_PDB 0x82fb1a98 (old: FUN_00a0c190)
     NiFixedString m_str;
     char pad[8 - sizeof(NiFixedString)];
     ItemList m_items;
 
-    ~FUN_00a0c190();
+    ~Tile_TileTemplate_View();
 };
 struct TileValue_00a0a270 {
     void Tile_Value_SetFloat_00a0a270(float afValue, bool abClearActions);
 };
-struct TileValueOwner_00a01000 {
+struct Tile_View47 { // src: XBOX_RETAIL_PDB 0x82214c20 (old: TileValueOwner_00a01000)
     TileValue_00a0a270* GetOrCreateTraitValue(int aiTrait);
 };
 struct FUN_00a012d0_t {
@@ -151,9 +151,9 @@ template<class K, class V> struct BSMapBase {
         return false;
     }
 };
-extern BSMapBase<unsigned long, ScrapHeapBuffer*> DAT_011f32f4;
+extern BSMapBase<unsigned long, ScrapHeapBuffer*> Tile_xTextTable; // src: XBOX_RETAIL_PDB 0x8303203c (old: DAT_011f32f4)
 int Tile_TextToTrait(const char* apText);
-struct FUN_00a087d0_shell : public Tile {
+struct Tile_View36 : public Tile { // src: XBOX_RETAIL_PDB 0x827eba88 (old: FUN_00a087d0_shell)
     void Tile_SetParent(Tile*, Tile*);
 };
 struct TileFlags_00a087d0 {
@@ -163,21 +163,21 @@ struct TileFlags_00a087d0 {
 };
 typedef NiTPointerListBase<NiTPointerAllocator<unsigned int>, Script*> ScriptList_00a087d0;
 extern MemoryManager _g_memoryManager;
-struct TileCollection : FUN_00a0c190 {
+struct TileCollection : Tile_TileTemplate_View {
     ~TileCollection() { int a; int b; int c; int d; int e; }
     static void operator delete(void* p) { _g_memoryManager.Deallocate(p); }
 };
-struct FUN_00a0ad40 {
+struct Tile_BuildStorage_View3 { // src: XBOX_RETAIL_PDB 0x827eb518 (old: FUN_00a0ad40)
     TileCollection* pTemplate;
     BSSimpleList<TileCollection*> xList;
     int iUnk0C;
     bool bOwns;
-    ~FUN_00a0ad40();
+    ~Tile_BuildStorage_View3();
 };
-bool __cdecl FUN_00a0bb00(char const*);
+bool __cdecl Tile_IsValidUserTraitName(char const*);
 void __cdecl Tile_AddToTable(char const*, int);
-extern int DAT_011a6d74;
-extern BSMapBase<unsigned long, ScrapHeapBuffer*> DAT_011f32f4;
+extern int Tile_iTextTableUserNextID; // src: XBOX_RETAIL_PDB 0x83032030 (old: DAT_011a6d74)
+extern BSMapBase<unsigned long, ScrapHeapBuffer*> Tile_xTextTable; // src: XBOX_RETAIL_PDB 0x8303203c (old: DAT_011f32f4)
 int __cdecl Tile_AddUserTrait(char const* apString, int aiIndex);
 class ScrapMapShell {
 public:
@@ -199,7 +199,7 @@ struct FrameLocals {
     int unk14;
     ScrapHeapBuffer* heap;
 };
-extern ScrapListShell DAT_011f3308;
+extern ScrapListShell Tile_xTraitExtraData; // src: XBOX_RETAIL_PDB 0x83032050 (confidence: medium) (old: DAT_011f3308)
 ScrapHeapBuffer* __cdecl Tile_GetExtraDataFromTraitName(char const* apName);
 void __cdecl Tile_AddToTable(char const* apText, int aiIndex);
 struct TileNode;
@@ -287,7 +287,7 @@ typedef NiTPointerListBase<NiTPointerAllocator<unsigned int>, FlaggedTile*> Tile
 extern TileList g_kPendingTiles;
 extern TileList g_kRemovedTiles;
 void __cdecl Tile_AddDirtyTile(FlaggedTile* apTile);
-class A0B1F0Tile {
+class Tile_View5 { // src: XBOX_DEBUG_PDB 0x82fb0358 (old: A0B1F0Tile)
 public:
     int unk00;
     int unk04;
@@ -311,12 +311,12 @@ static inline NiAVObject* A0B1F0GetChild(NiNode* pkNode, unsigned int uiIndex) {
     else
         return pkNode->GetChildren().GetAt(uiIndex);
 }
-extern int DAT_01094d9c;
-class FUN_00a0d220_pool {
+extern int Tile_MenuStringMap_vftable; // src: EXE 0x01094d9c (old: DAT_01094d9c)
+class MemoryManager_View29 { // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00a0d220_pool)
 public:
     void MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00a0d220_pool DAT_011f6238;
+extern MemoryManager_View29 DAT_011f6238;
 struct FUN_00a0d220_frame {
     unsigned int unk00;
     unsigned int unk04;
@@ -326,13 +326,13 @@ struct FUN_00a0d220_frame {
     unsigned int unk14;
     unsigned int unk18;
 };
-struct FUN_00a0d220_cls {
+struct Tile_MenuStringMap { // src: XBOX_RETAIL_PDB 0x827e6f58 (old: FUN_00a0d220_cls)
     int m_vptr;
     int unk04;
 
     void BaseCleanup();
 
-    FUN_00a0d220_cls* FUN_00a0d220(unsigned int auiFlags);
+    Tile_MenuStringMap* ScalarDeletingDestructor(unsigned int auiFlags);
 };
 // Flags: /MT /Od /Oy- /GS /EHsc /Gy /Ob1
 //
@@ -350,7 +350,7 @@ struct FUN_00a0d220_cls {
 // The 0x20 frame comes from the 0x1C-byte scratch area the original kept in
 // the frame, so the same-sized local is declared here.
 // Callee reached through the embedded sub-object at this+0x0C.
-struct Sub_0043a010 {
+struct NiTPointerAllocator_View17 { // src: XBOX_RETAIL_PDB 0x8221c658 (old: Sub_0043a010)
     void NiGeometry_AddProperty();
 };
 // 0x1C bytes of scratch space held in the caller's frame.
@@ -369,7 +369,7 @@ struct FUN_00a0d280_cls {
     int m_00;
     int m_04;
     int m_08;
-    Sub_0043a010 m_sub;
+    NiTPointerAllocator_View17 m_sub;
 
     void ProcessState_00a0d280();
 };
@@ -377,7 +377,7 @@ struct MM {
     void* Allocate(unsigned int auiSize);
 };
 extern MM g_mm;
-class TileTemplate_00a0ae70 {
+class Tile_TileTemplate_View2 { // src: XBOX_DEBUG_PDB 0x82fb1998 (old: TileTemplate_00a0ae70)
 public:
     NiFixedString m_name;
     void* m_pOwnerObject;
@@ -385,7 +385,7 @@ public:
     int m_unk0c;
     int m_unk10;
 
-    TileTemplate_00a0ae70(const char* apName, void* apOwner) {
+    Tile_TileTemplate_View2(const char* apName, void* apOwner) {
         m_unk10 = 0;
         m_unk08 = 0;
         m_unk0c = 0;
@@ -395,13 +395,13 @@ public:
     static void* operator new(unsigned int auiSize) { return g_mm.Allocate(auiSize); }
 };
 struct TemplateList_00a0ae70 {
-    TileTemplate_00a0ae70* m_item;
+    Tile_TileTemplate_View2* m_item;
     TemplateList_00a0ae70* m_pkNext;
 
-    TemplateList_00a0ae70(TileTemplate_00a0ae70* apItem) : m_item(apItem), m_pkNext(0) {}
+    TemplateList_00a0ae70(Tile_TileTemplate_View2* apItem) : m_item(apItem), m_pkNext(0) {}
     static void* operator new(unsigned int auiSize) { return g_mm.Allocate(auiSize); }
 
-    void AddTail(TileTemplate_00a0ae70** apItem) {
+    void AddTail(Tile_TileTemplate_View2** apItem) {
         if (*apItem == 0) return;
         TemplateList_00a0ae70* pkNode = this;
         while (pkNode->m_pkNext != 0) {
@@ -415,16 +415,16 @@ struct TemplateList_00a0ae70 {
         }
     }
 };
-struct Storage_00a0ae70 {
+struct Tile_BuildStorage_View5 { // src: XBOX_RETAIL_PDB 0x827e98c8 (old: Storage_00a0ae70)
     int m_unk00;
     TemplateList_00a0ae70 m_kNode;
-    TileTemplate_00a0ae70* m_pTileTemplate;
+    Tile_TileTemplate_View2* m_pTileTemplate;
     bool m_owns;
 
-    TileTemplate_00a0ae70* Tile_BuildStorage_NewSubTemplate(const char* pName);
+    Tile_TileTemplate_View2* Tile_BuildStorage_NewSubTemplate(const char* pName);
 };
 struct NiTexture;
-struct FUN_00a07530_shell { void Tile_SetChangeFlag(int); };
+struct Tile_View28 { void Tile_SetChangeFlag(int); };
 struct A0B020Child {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
 };
@@ -433,7 +433,7 @@ struct A0B020List {
     NiTListItem<A0B020Child*>* GetHeadPos() const { return m_pkHead; }
     A0B020Child*& GetNext(NiTListItem<A0B020Child*>*& pos) { A0B020Child*& r = pos->m_element; pos = pos->m_pkNext; return r; }
 };
-class A0B020Tile {
+class Tile_View4 { // src: XBOX_RETAIL_PDB 0x827ea5e8 (old: A0B020Tile)
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual int GetType();
     A0B020List m_kChildList;
@@ -505,12 +505,12 @@ struct TileTemplateNew_ac80 {
     static void* operator new(unsigned int auiSize) { return ((TilePool_ac80*)&DAT_011f6238)->Game_DoHeapAlloc(auiSize); }
     static void operator delete(void* apMem) { DAT_011f6238.MemoryManager_Deallocate(apMem); }
 };
-struct FUN_00a0ac80 {
+struct Tile_BuildStorage { // src: XBOX_RETAIL_PDB 0x827e9840 (old: FUN_00a0ac80)
     TileCollection* pTemplate;
     TileTemplateList_ac80 xList;
     int iUnk0C;
     bool bOwns;
-    FUN_00a0ac80();
+    Tile_BuildStorage();
 };
 void AutoTileLock_AutoTileLock();
 void Object___imp__LeaveCriticalSection_Thunk();
@@ -535,7 +535,7 @@ inline bool HasValue(TileValueV* pList, int m_iValueId)
         pList = pList->m_pkNext;
     return pList != 0;
 }
-class TileV : public FUN_00a07530_shell
+class TileV : public Tile_View28
 {
 public:
     int unk00;
@@ -554,14 +554,14 @@ public:
     NiTListItem<TileV*>* GetHeadPos() { return m_pkChildList; }
     TileV*& GetNext(NiTListItem<TileV*>*& pos) { TileV*& element = pos->m_element; pos = pos->m_pkNext; return element; }
     float GetFloat(int);
-    void ProcessEntries_00a0b420(TileValueV* pValues, float fValue);
+    void Tile_RecursiveColorUpdate(TileValueV* pValues, float fValue);
 };
-void NiSinCos_004169a0(float,float&,float&);
-struct Mat { float m00,m01,m02,m10,m11,m12,m20,m21,m22; void FUN_0043f850(float fAngle) { float sn,cs; NiSinCos_004169a0(fAngle,sn,cs); float negativeSin=-sn; float cosine=cs; m00=cosine; m01=0; m02=negativeSin; m10=0; m11=1; m12=0; m20=sn; m21=0; m22=cosine; } NiPoint3 FUN_004b4500(const NiPoint3* v) { return NiPoint3(m00*v->x+m01*v->y+m02*v->z,m10*v->x+m11*v->y+m12*v->z,m20*v->x+m21*v->y+m22*v->z); } };
+void NiSinCos_2(float,float&,float&);
+struct Mat { float m00,m01,m02,m10,m11,m12,m20,m21,m22; void NiMatrix3_MakeYRotation(float fAngle) { float sn,cs; NiSinCos_2(fAngle,sn,cs); float negativeSin=-sn; float cosine=cs; m00=cosine; m01=0; m02=negativeSin; m10=0; m11=1; m12=0; m20=sn; m21=0; m22=cosine; } NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3* v) { return NiPoint3(m00*v->x+m01*v->y+m02*v->z,m10*v->x+m11*v->y+m12*v->z,m20*v->x+m21*v->y+m22*v->z); } };
 extern const NiPoint3 NiPoint3_ZERO;
 extern const double DAT_0106f290;
 struct Rtti { const char* name; Rtti* parent; };
-extern Rtti g_011f4a40;
+extern Rtti NiTriShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831060ac (old: g_011f4a40)
 struct Scene {
  virtual void v0(); virtual void v1(); virtual Rtti* GetRTTI();
  int unk04;
@@ -597,11 +597,11 @@ struct Scene {
  __forceinline unsigned Count() { return count; }
 };
 __forceinline void TranslateScene(Scene* object, Mat& rotation, const NiPoint3& center, const NiPoint3& pivot) {
- object->translation=(center+pivot)-rotation.FUN_004b4500(&pivot);
+ object->translation=(center+pivot)-rotation.NiMatrix3_OperatorMultiply_2(&pivot);
 }
 __forceinline void ReadSceneType(Scene* object, Rtti*& type, bool& valid) {
  type=object->GetRTTI();
- while(type) { if(type==&g_011f4a40) {valid=true;return;} type=type->parent; }
+ while(type) { if(type==&NiTriShape_ms_RTTI) {valid=true;return;} type=type->parent; }
  valid=false;
 }
 struct Link { Link* next; Link* prev; TileWork* item; };
@@ -660,7 +660,7 @@ struct Sub_00a0c020 {
 
     float GetVal() { return unk08; }
 };
-struct Target_00a0c020 {
+struct Tile_RefValueAction_View { // src: XBOX_DEBUG_PDB 0x82fb1818 (old: Target_00a0c020)
     int unk00;
     int unk04;
     int unk08;
@@ -669,7 +669,7 @@ struct Target_00a0c020 {
     float Tile_RefValueAction_QFloat();
 };
 extern void* DAT_010173f0;
-struct S00ac5490_Str {
+struct std_basic_string_View17 { // src: XBOX_RETAIL_PDB 0x82337210 (old: S00ac5490_Str)
     int unk00;
     int unk04;
     int unk08;
@@ -678,21 +678,21 @@ struct S00ac5490_Str {
     int unk14;
     int unk18;
     void Init(int a, int b);
-    S00ac5490_Str* Set(const S00ac5490_Str* src, int a, void* g);
+    std_basic_string_View17* Set(const std_basic_string_View17* src, int a, void* g);
     void Free(int a, int b);
-    __forceinline S00ac5490_Str(const S00ac5490_Str& o) {
+    __forceinline std_basic_string_View17(const std_basic_string_View17& o) {
         int e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17;
         Init(0, 0);
         Set(&o, 0, DAT_010173f0);
     }
-    ~S00ac5490_Str() { int g1, g2, g3, g4, g5; Free(1, 0); }
+    ~std_basic_string_View17() { int g1, g2, g3, g4, g5; Free(1, 0); }
 };
-struct S00ac5490_Base {
+struct FutBinaryFileC_View11 { // src: XBOX_DEBUG_PDB 0x83028cd8 (old: S00ac5490_Base)
     int unk04;
-    S00ac5490_Base(S00ac5490_Str a_fileId);
-    virtual ~S00ac5490_Base();
+    FutBinaryFileC_View11(std_basic_string_View17 a_fileId);
+    virtual ~FutBinaryFileC_View11();
 };
-struct FUN_00ac5490 : public S00ac5490_Base {
+struct BSFaceGenBinaryFile : public FutBinaryFileC_View11 { // src: EXE 0x010a2c38 (old: FUN_00ac5490)
     int unk08;
     int unk0C;
     int unk10;
@@ -709,20 +709,20 @@ struct FUN_00ac5490 : public S00ac5490_Base {
     int unk3C;
     int unk40;
     int unk44;
-    FUN_00ac5490(S00ac5490_Str apString);
+    BSFaceGenBinaryFile(std_basic_string_View17 apString);
 };
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-class FUN_009ff340;
-struct S009ff340_List { int FUN_0057c730(FUN_009ff340* const& p); };
+class Tile_View2;
+struct S009ff340_List { int FUN_0057c730(Tile_View2* const& p); };
 extern char DAT_011f3330;
-extern S009ff340_List DAT_011f3318;
-extern S009ff340_List DAT_011f3324;
-extern int DAT_011f32d8;
+extern S009ff340_List Tile_xDirtyTiles; // src: XBOX_RETAIL_PDB 0x8308d950 (old: DAT_011f3318)
+extern S009ff340_List Tile_xHibernatingTiles; // src: XBOX_RETAIL_PDB 0x8308d95c (old: DAT_011f3324)
+extern int Tile_iHibernatingTileCount; // src: XBOX_RETAIL_PDB 0x8308d93c (old: DAT_011f32d8)
 extern char str_01093f44[];
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 struct S009ff340_RefObj {
     virtual ~S009ff340_RefObj();
     virtual void DeleteThis();
@@ -734,12 +734,12 @@ struct S009ff340_Ptr {
     S009ff340_RefObj* m_obj;
     ~S009ff340_Ptr() { if (m_obj) m_obj->DecRefCount(); }
 };
-struct S009ff340_Str {
+struct BSStringT_View85 { // src: XBOX_RETAIL_PDB 0x82265078 (old: S009ff340_Str)
     int unk00;
     int unk04;
     int unk08;
-    void FUN_004037f0(int, int);
-    ~S009ff340_Str() { int scratch[13]; FUN_004037f0(0, 0); }
+    void BSStringT_Set(int, int);
+    ~BSStringT_View85() { int scratch[13]; BSStringT_Set(0, 0); }
 };
 struct S009ff340_M10 {
     int unk00;
@@ -761,11 +761,11 @@ struct S009ff340_Base04 {
     ~S009ff340_Base04() { FUN_004ed900(); }
 };
 inline void S009ff340_Detach(S009ff340_RefObj* p) { int scratch[10]; NiObjectGarbage_Add(p); }
-class FUN_009ff340 : public S009ff340_Base04 {
+class Tile_View2 : public S009ff340_Base04 { // src: EXE 0x0106ed9c (old: FUN_009ff340)
 public:
-    virtual ~FUN_009ff340();
+    virtual ~Tile_View2();
     S009ff340_M10 m10;
-    S009ff340_Str m20;
+    BSStringT_View85 m20;
     S009ff340_Ptr m2c;
     unsigned int flags;
     bool GetFlag(unsigned int m) { return (flags & m) != 0; }
@@ -773,7 +773,7 @@ public:
     void Tile_Release();
     
 };
-void Interface_TileIsBeingDeleted(FUN_009ff340*);
+void Interface_TileIsBeingDeleted(Tile_View2*);
 namespace tileext {
 
 class ExtraObject {
@@ -787,7 +787,7 @@ public:
     void DecRefCount() { if (!InterlockedDecrement((volatile long*)&m_uiRefCount)) DeleteThis(); }
 };
 
-extern const char* DAT_011f34cc;
+extern const char* Menu_pTileptrStr; // src: XBOX_RETAIL_PDB 0x8308daa4 (old: DAT_011f34cc)
 
 void AutoTileLock_AutoTileLock();
 void Object___imp__LeaveCriticalSection_Thunk();
@@ -807,8 +807,8 @@ struct ExtraNode {
     ExtraNode* m_pParentNode;
 
     ExtraNode* GetParent() { return m_pParentNode; }
-    static const char* GetKey() { return DAT_011f34cc; }
-    ExtraObject* FUN_00a5bdd0(const char* kKey);
+    static const char* GetKey() { return Menu_pTileptrStr; }
+    ExtraObject* NiObjectNET_GetExtraData(const char* kKey);
 };
 
 // @fnv 0x00a01630
@@ -822,9 +822,9 @@ int Tile_GetTileFromNode(ExtraNode* apNode)
     int iValue = 0;
     if (apNode)
     {
-        NiPointer<ExtraObject> spExtra = apNode->FUN_00a5bdd0(ExtraNode::GetKey());
+        NiPointer<ExtraObject> spExtra = apNode->NiObjectNET_GetExtraData(ExtraNode::GetKey());
         if (!spExtra && apNode->GetParent())
-            spExtra = apNode->GetParent()->FUN_00a5bdd0(ExtraNode::GetKey());
+            spExtra = apNode->GetParent()->NiObjectNET_GetExtraData(ExtraNode::GetKey());
         if (spExtra)
             iValue = spExtra->m_iValue;
     }
@@ -863,11 +863,11 @@ public:
 };
 class ListA01 {
 public:
-    RefObjectA01* FUN_00a5bdd0(void* kKey);
+    RefObjectA01* NiObjectNET_GetExtraData(void* kKey);
     unsigned short GetCount() const { return m_usElementCount; }
-    ActionA01* FindA(void* pKey) { return (ActionA01*)FUN_00a5bdd0(pKey); }
+    ActionA01* FindA(void* pKey) { return (ActionA01*)NiObjectNET_GetExtraData(pKey); }
     ActionA01* FindN(void* pKey);
-    RefObjectA01* FindR(void* pKey) { return FUN_00a5bdd0(pKey); }
+    RefObjectA01* FindR(void* pKey) { return NiObjectNET_GetExtraData(pKey); }
 
     int m_unk00;
     int m_unk04;
@@ -876,13 +876,13 @@ public:
     int m_unk10;
     unsigned short m_usElementCount;
 };
-extern void* DAT_011f34cc;
-inline void* GetActionKeyA01() { return DAT_011f34cc; }
+extern void* Menu_pTileptrStr; // src: XBOX_RETAIL_PDB 0x8308daa4 (old: DAT_011f34cc)
+inline void* GetActionKeyA01() { return Menu_pTileptrStr; }
 inline void IncRefA01(ActionA01*& pkObject) { pkObject->IncRefCount(); }
 inline void DecRefA01(ActionA01*& pkObject) { pkObject->DecRefCount(); }
 inline ActionA01* ListA01::FindN(void* pKey)
 {
-    ActionA01* pkFound = (ActionA01*)FUN_00a5bdd0(pKey);
+    ActionA01* pkFound = (ActionA01*)NiObjectNET_GetExtraData(pKey);
     return pkFound;
 }
 struct ClipRect { int left, top, right, bottom; };
@@ -950,11 +950,11 @@ struct ClipTile {
     ClipNode* model;
     __forceinline ClipNode* Model() { return model; }
     bool IsTraitNonZero(int);
-    bool FUN_00a03c60();
+    bool Tile_GetRenderedMenu();
     void Tile_ReClipChildren(float afx, float afy, float afx2, float afy2);
 };
-float __cdecl FUN_00706e40();
-float __cdecl FUN_00706e10();
+float __cdecl Interface_GetRealScreenWidth();
+float __cdecl Interface_GetRealScreenHeight();
 float __cdecl retn1280_0();
 float __cdecl CalculateScaledHeight();
 __forceinline float ClipMax(float a, float b) { return a > b ? a : b; }
@@ -1079,7 +1079,7 @@ public:
 unsigned int __cdecl BSstrlen(const char* text);
 unsigned int __cdecl BSMAX(unsigned int a, unsigned int b);
 void* __cdecl FormHeap_Allocate(unsigned int size);
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
+void __cdecl OperatorDelete(void* p);
 void* __cdecl FUN_00401460(void* dst, const void* src, unsigned int size);
 template <> inline void BSStringT<char>::SetLength(unsigned int length)
 {
@@ -1110,7 +1110,7 @@ template <> inline bool BSStringT<char>::Set(const char* apString, unsigned int 
             *pString = 0;
         if (oldString) {
             char* p = oldString;
-            FormHeapFreeAndLog_00401030(p);
+            OperatorDelete(p);
         }
         SetMaxLength(newLen);
     } else if (newLen) {
@@ -1121,7 +1121,7 @@ template <> inline bool BSStringT<char>::Set(const char* apString, unsigned int 
     } else {
         if (pString) {
             char* p = pString;
-            FormHeapFreeAndLog_00401030(p);
+            OperatorDelete(p);
         }
         pString = 0;
         newLen = 0;
@@ -1131,9 +1131,9 @@ template <> inline bool BSStringT<char>::Set(const char* apString, unsigned int 
     bool result = srcLen != 0;
     return result;
 }
-class FUN_00a0c220 {
+class Tile_TileTemplateItem { // src: XBOX_DEBUG_PDB 0x82fb1b58 (old: FUN_00a0c220)
 public:
-    FUN_00a0c220(int aiType, float afValue, const char* apText, int aiParam1, int aiParam2);
+    Tile_TileTemplateItem(int aiType, float afValue, const char* apText, int aiParam1, int aiParam2);
     int m_iType;
     float m_fValue;
     BSStringT<char> m_kText;
@@ -1173,36 +1173,36 @@ public:
     NiTMapItem<const char*, void*>** m_ppkHashTable;
     unsigned int m_uiCount;
 };
-class FUN_00a0d3c0 : public MapBaseD3C0 {
+class NiTPointerMap_View64 : public MapBaseD3C0 { // src: XBOX_DEBUG_PDB 0x82fb4cd8 (confidence: medium) (old: FUN_00a0d3c0)
 public:
-    virtual ~FUN_00a0d3c0();
+    virtual ~NiTPointerMap_View64();
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* value);
 extern int DAT_0109b220;
-extern const void* DAT_01094cfc[];
-extern "C" char* __cdecl FUN_00a5b690(const char* text);
-class FUN_00a7b2e0
+extern const void* Tile_Extra_vftable[]; // src: EXE 0x01094cfc (old: DAT_01094cfc)
+extern "C" char* __cdecl NiGlobalStringTable_AddString(const char* text);
+class NiExtraData_View10 // src: XBOX_RETAIL_PDB 0x8224a998 (old: FUN_00a7b2e0)
 {
 public:
     const void** vtable;
-    ~FUN_00a7b2e0();
+    ~NiExtraData_View10();
     int m_04;
     int m_08;
-    FUN_00a7b2e0();
+    NiExtraData_View10();
 };
-class FUN_00a1f610 : public FUN_00a7b2e0
+class Tile_Extra_View : public NiExtraData_View10 // src: XBOX_RETAIL_PDB 0x827efd38 (old: FUN_00a1f610)
 {
 public:
     int m_0c;
     int m_10;
-    FUN_00a1f610(int a, int b);
+    Tile_Extra_View(int a, int b);
     void AssignFixedString(const NiFixedString& name);
 };
 // Scalar deleting destructor of a Tile subclass: its inline destructor releases the tile's
 // resources unless flag 0x2000 is set, then the Tile base destructor runs and the memory goes
 // back to the game heap.
-struct TileBaseA0BBF0 {
-    virtual ~TileBaseA0BBF0();
+struct Tile_View3 { // src: XBOX_RETAIL_PDB 0x827eca38 (old: TileBaseA0BBF0)
+    virtual ~Tile_View3();
     int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C;
     unsigned int uiFlags;
@@ -1211,24 +1211,24 @@ struct TileBaseA0BBF0 {
     void Release();
     static void operator delete(void* p) { _g_memoryManager.Deallocate(p); }
 };
-struct FUN_00a0bbf0 : TileBaseA0BBF0 {
+struct TileText_View : Tile_View3 { // src: EXE 0x01094878 (old: FUN_00a0bbf0)
 // @fnv 0x00a0bbf0
 // pdb: TileText::`scalar deleting destructor' | Tile.obj | debug, vtable slot, medium
-    virtual ~FUN_00a0bbf0()
+    virtual ~TileText_View()
     {
         if (!GetFlag(0x2000))
             Release();
     }
 };
-TileBaseA0BBF0* CreateTileA0BBF0()
+Tile_View3* CreateTileA0BBF0()
 {
-    return new FUN_00a0bbf0;
+    return new TileText_View;
 }
-void __cdecl _NiFree_00aa10f0(void* p);
+void __cdecl _NiFree_2(void* p);
 
 struct A0D2A0_MapBase
 {
-    virtual ~A0D2A0_MapBase() { int unused[4]; (void)unused; ClearAll(); _NiFree_00aa10f0(m_ppkHashTable); }
+    virtual ~A0D2A0_MapBase() { int unused[4]; (void)unused; ClearAll(); _NiFree_2(m_ppkHashTable); }
     virtual void ClearAll();
     unsigned int m_uiHashSize;
     NiTMapItem<const char*, void*>** m_ppkHashTable;
@@ -1238,16 +1238,16 @@ struct A0D2A0_Map : A0D2A0_MapBase
 {
     virtual ~A0D2A0_Map() { ClearAll(); }
 };
-struct A0D2A0_StringMap : A0D2A0_Map
+struct NiTStringTemplateMap_View6 : A0D2A0_Map // src: XBOX_RETAIL_PDB 0x827e65a8 (old: A0D2A0_StringMap)
 {
     bool m_bCopy;
-    virtual ~A0D2A0_StringMap();
+    virtual ~NiTStringTemplateMap_View6();
 };
 void __cdecl S_00a04150_Free(void*);
 struct S_00a04150_Elem {
     virtual ~S_00a04150_Elem();
 };
-struct S_00a04150_Class {
+struct Tile_View43 { // src: XBOX_RETAIL_PDB 0x827e6a98 (old: S_00a04150_Class)
     int unk00;
     NiTPointerListBase<NiTPointerAllocator<unsigned int>, S_00a04150_Elem*> m_kNode;
     void Tile_DeleteChildren();
@@ -1319,12 +1319,12 @@ struct EvalTile {
  int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;
  unsigned flags;
  __forceinline bool Flag(unsigned mask) { return (flags&mask)!=0; }
- EvalReference* GetIndexedTraitValue(int,int);
+ EvalReference* Tile_GetUnderscoreValue(int,int);
  void Tile_FinalPostParse(int,float,const char*);
 };
 struct TraitLookup { bool FUN_00a1e380(int,int*); };
-extern TraitLookup DAT_011f3308;
-void __cdecl NotifyHandlersByKey(EvalValue*);
+extern TraitLookup Tile_xTraitExtraData; // src: XBOX_RETAIL_PDB 0x83032050 (confidence: medium) (old: DAT_011f3308)
+void __cdecl Tile_ValueChangeEvent(EvalValue*);
 __forceinline float Minimum(float a,float b) { return a<b?a:b; }
 __forceinline float Maximum(float a,float b) { return a>b?a:b; }
 __forceinline float FloorValue(float a) { return (float)FUN_00ec6940(a); }
@@ -1375,9 +1375,9 @@ void EvalValue::Tile_Value_SetFloat(bool update) {
    reference5=action43->GetReference();
    lookup4=0;
    text3=reference5->text;
-   if(reference5->trait>=10000) DAT_011f3308.FUN_00a1e380(reference5->trait,&lookup4);
+   if(reference5->trait>=10000) Tile_xTraitExtraData.FUN_00a1e380(reference5->trait,&lookup4);
    if(lookup4==-1) {
-    resolvedA=reference5->tile->GetIndexedTraitValue(reference5->trait,fnv_FloatToInt(fValue));
+    resolvedA=reference5->tile->Tile_GetUnderscoreValue(reference5->trait,fnv_FloatToInt(fValue));
     if(resolvedA) { operandTmp=resolvedA->value; text3=resolvedA->text; }
    }
   }
@@ -1450,7 +1450,7 @@ void EvalValue::Tile_Value_SetFloat(bool update) {
   changedVal3=true;
  }
  if(changedVal3 || update) {
-  NotifyHandlersByKey(this);
+  Tile_ValueChangeEvent(this);
   if(pTile && !pTile->Flag(0x2000)) {
    if(!pTile->ChangeValue(m_iValueId,fValue,pString)) pTile->Tile_FinalPostParse(m_iValueId,fValue,pString);
   }
@@ -1469,7 +1469,7 @@ extern "C" int __cdecl FUN_00ec65a6(char*, unsigned int, const char*);
 extern "C" char* __cdecl FUN_00ecc5f8(char*, const char*, char**);
 extern "C" unsigned int __cdecl FUN_00ec6130(const char*);
 extern void* __cdecl FormHeap_Allocate(unsigned);
-extern void __cdecl FormHeapFreeAndLog_00401030(void*);
+extern void __cdecl OperatorDelete(void*);
 extern void* __cdecl FUN_00401460(void*, const void*, unsigned);
 __forceinline void* __cdecl operator new[](unsigned size) { return ((TilePool_ac80*)&DAT_011f6238)->Game_DoHeapAlloc(size); }
 __forceinline void __cdecl operator delete[](void* data) { DAT_011f6238.MemoryManager_Deallocate(data); }
@@ -1518,7 +1518,7 @@ inline bool StrMem::Set(const char* apString, unsigned int aiMaxLen) {
     SetLength(length);
     return length != 0;
 }
-inline StrMem& StrMem::FUN_00404820(const char* apString) {
+inline StrMem& StrMem::BSStringT_OperatorAddAssign(const char* apString) {
     if (apString) {
         const char* current = String();
         if (current) {
@@ -1564,7 +1564,7 @@ bool __cdecl Tile_InsertIncludedFiles(Input02D40* apFile) {
             FUN_00ecc5f8(begin_2, str_01021184, &context_2);
             BSStringT_char_SPrintF(&tokenA, str_01094a4c, FUN_00ecc5f8(0, str_01021184, &context_2));
             Record02D40* record = Menu_GetXML(tokenA.String(), 0);
-            i.FUN_00404820(record->m04);
+            i.BSStringT_OperatorAddAssign(record->m04);
             delete record;
             char* next9 = FUN_00ec7750(begin_2 + skip, str_01094a64);
             FUN_00ec61c0(p9, 0, h);
@@ -1575,7 +1575,7 @@ bool __cdecl Tile_InsertIncludedFiles(Input02D40* apFile) {
                 FUN_00ec65a6(p9, h, begin_2 + skip);
                 a = true;
             }
-            i.FUN_00404820(p9);
+            i.BSStringT_OperatorAddAssign(p9);
 
         }
         delete[] apFile->m04;

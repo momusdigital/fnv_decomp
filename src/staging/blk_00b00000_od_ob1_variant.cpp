@@ -14,16 +14,16 @@ inline CVec3::CVec3()
 inline CVec3::CVec3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ)
 {
 }
-struct FUN_00b007d0_shell
+struct BSSystemDir_View2 // src: XBOX_RETAIL_PDB 0x828167b0 (old: FUN_00b007d0_shell)
 {
     int BSSystemDir_DoClose();
 };
-struct FUN_00b00860_shell
+struct BSSystemDir_View3 // src: XBOX_RETAIL_PDB 0x828168e0 (old: FUN_00b00860_shell)
 {
     void BSSystemDir_DoClose_Thunk();
 };
 extern int DAT_010a47b3;
-struct FUN_00b008e0_class
+struct BSContentPackage_View // src: XBOX_DEBUG_PDB 0x83005688 (old: FUN_00b008e0_class)
 {
     int* __thiscall BSContentPackage_FileName();
 };
@@ -40,7 +40,7 @@ struct FUN_00b01be0_Class
 {
     bool __thiscall IsFlag4Clear(unsigned int flags, unsigned int unused);
 };
-extern int DAT_010a48e8;
+extern int BSTaskletGroupData_vftable; // src: EXE 0x010a48e8 (old: DAT_010a48e8)
 struct FUN_00b029a0_class
 {
     void __thiscall SetVirtualTable_00b029a0();
@@ -59,28 +59,28 @@ extern int DAT_011f8af4;
 extern int DAT_011f8b38[16];
 struct TaskletManager
 {
-    int* __thiscall FUN_00b00a00();
+    int* __thiscall BSTaskletManager_QInstance();
 };
 TaskletManager& __cdecl GetTaskletManager();
 char BSTaskletManager_RegisterOnExitCallback(int apCallback);
-struct FUN_00b130a0
+struct SIdvBranchVertex // src: XBOX_DEBUG_PDB 0x8308a648 (old: FUN_00b130a0)
 {
     float a, b, c;
     float d, e, f;
-    FUN_00b130a0();
+    SIdvBranchVertex();
 };
 struct FUN_00afeac0_shell
 {
     int __thiscall OpenFile(int arg);
 };
-struct FUN_00b00900
+struct BSSystemFile_View4 // src: XBOX_DEBUG_PDB 0x83009900 (old: FUN_00b00900)
 {
     int m0;
     int m4;
     int m8;
     char mc;
     int OpenFile(int arg);
-    FUN_00b00900(int apName, int aeAccessMode, int aeOpenMode, char abAllowAsync);
+    BSSystemFile_View4(int apName, int aeAccessMode, int aeOpenMode, char abAllowAsync);
 };
 struct FUN_00b00cf0_vt
 {
@@ -107,16 +107,16 @@ void __fastcall CallVfn1OnAllEntries(int param_1);
 extern int DAT_011f8af0;
 extern int DAT_011f8af8[16];
 char BSTaskletManager_RegisterOnStartupCallback(int apCallback);
-struct FUN_00b01020
+struct BSFileCache_View3 // src: EXE 0x010a47cc (old: FUN_00b01020)
 {
-    virtual ~FUN_00b01020();
+    virtual ~BSFileCache_View3();
 };
-struct FUN_00b01c20 : public FUN_00b01020
+struct BSWin32FileCache_View : public BSFileCache_View3 // src: EXE 0x010a483c (old: FUN_00b01c20)
 {
-    virtual ~FUN_00b01c20();
+    virtual ~BSWin32FileCache_View();
 };
-extern int DAT_010a4880;
-extern int DAT_010a48ac;
+extern int BSWin32TaskletManager_vftable; // src: EXE 0x010a4880 (old: DAT_010a4880)
+extern int BSTaskletManager_vftable; // src: EXE 0x010a48ac (old: DAT_010a48ac)
 extern "C" __declspec(dllimport) void __stdcall FreeLibrary(void*);
 extern "C" __declspec(dllimport) void __stdcall DestroyWindow(void*);
 struct FUN_00b01f00_class
@@ -140,10 +140,10 @@ struct FUN_00b00820_tail
     unsigned int otherState;
     unsigned __int64 sequence;
 };
-struct FUN_00b00820_shell
+struct BSSystemDir // src: XBOX_RETAIL_PDB 0x828168a0 (old: FUN_00b00820_shell)
 {
-    FUN_00b00820_shell* BSSystemDir_BSSystemDir(unsigned int apcPath);
-    void FUN_00b006b0(unsigned int value);
+    BSSystemDir* BSSystemDir_BSSystemDir(unsigned int apcPath);
+    void DoOpen(unsigned int value);
 };
 struct FUN_00b00880_cls
 {
@@ -156,7 +156,7 @@ struct FUN_00b008a0_cls
     int unk00;
     void nullsub_329();
 };
-struct FUN_00b00ae0_class
+struct BSTaskletManager_View2 // src: XBOX_DEBUG_PDB 0x83009bb8 (old: FUN_00b00ae0_class)
 {
     virtual void virtual0();
     virtual void virtual1();
@@ -167,7 +167,7 @@ struct FUN_00b00ae0_class
     bool enabled;
     bool __thiscall BSTaskletManager_OpenTaskGroup(void** aGroup);
 };
-class FUN_00b00b40_cls
+class BSTaskletManager_View3 // src: XBOX_RETAIL_PDB 0x82818538 (old: FUN_00b00b40_cls)
 {
   public:
     virtual void v00();
@@ -188,7 +188,7 @@ class B00C20Item
 
     bool m_bShutDown;
 };
-class B00C20Pool
+class BSTaskletManager_View // src: XBOX_RETAIL_PDB 0x828185a8 (old: B00C20Pool)
 {
   public:
     virtual void vfn00();
@@ -210,7 +210,7 @@ struct FUN_00b00df0_sub
     long m_00;
     void* m_04;
 };
-class FUN_00b00df0_cls
+class BSTaskletManager_View5 // src: XBOX_RETAIL_PDB 0x82818728 (old: FUN_00b00df0_cls)
 {
   public:
     virtual void vfn_0();
@@ -233,9 +233,9 @@ class FUN_00b00df0_cls
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* destination, long exchange,
                                                                            long comparand);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-extern int DAT_0106c800;
-extern int DAT_0106c814;
-struct FUN_00b00ec0
+extern int BSWin32TaskletData_vftable; // src: EXE 0x0106c800 (old: DAT_0106c800)
+extern int BSTaskletData_vftable; // src: EXE 0x0106c814 (old: DAT_0106c814)
+struct BSXenonTaskletData_View3 // src: XBOX_RETAIL_PDB 0x828188a8 (old: FUN_00b00ec0)
 {
     int unk00;
     int unk04;
@@ -243,11 +243,11 @@ struct FUN_00b00ec0
     int unk0c;
     long m_10;
 
-    ~FUN_00b00ec0() throw();
+    ~BSXenonTaskletData_View3() throw();
 };
 extern "C" __declspec(dllimport) int __stdcall FindFirstFileA(const char* pattern);
 extern "C" __declspec(dllimport) int __stdcall FindClose(int handle);
-struct FUN_00b01510_cls
+struct Archive_View2 // src: XBOX_RETAIL_PDB 0x82817ca8 (old: FUN_00b01510_cls)
 {
     virtual void vfn_0();
     virtual void vfn_1();
@@ -295,12 +295,12 @@ class B02670Task
     void CompleteTask();
 };
 void FUN_00ec7c56();
-unsigned int Runtime_UpdateState_00b10730(unsigned int a, unsigned int b, unsigned int c);
+unsigned int stdext_unchecked_copy_12(unsigned int a, unsigned int b, unsigned int c);
 struct FUN_00b0e510_pair
 {
     unsigned int m_00;
     unsigned int m_04;
-    unsigned char ProcessEntries_00b10490(FUN_00b0e510_pair* other);
+    unsigned char std__Vector_const_iterator_OperatorNotEquals_2(FUN_00b0e510_pair* other);
 };
 struct FUN_00b0e510_tmp
 {
@@ -332,7 +332,7 @@ class FUN_00b0e510_cls
     unsigned int m_0c;
     unsigned int m_10;
 
-    FUN_00b0e510_pair* ProcessEntries_00b0e510(FUN_00b0e510_pair* out, unsigned int a0, unsigned int a1, unsigned int a2,
+    FUN_00b0e510_pair* std_vector_erase_18(FUN_00b0e510_pair* out, unsigned int a0, unsigned int a1, unsigned int a2,
                                     unsigned int a3);
 };
 extern void __cdecl FUN_00ec7c56();
@@ -340,10 +340,10 @@ struct FUN_00b10490_class
 {
     int first;
     int second;
-    bool __thiscall ProcessEntries_00b10490(const FUN_00b10490_class* rhs);
+    bool __thiscall std__Vector_const_iterator_OperatorNotEquals_2(const FUN_00b10490_class* rhs);
 };
 extern "C" MemoryManager DAT_011f6238;
-extern "C" char DAT_010176f8[];
+extern "C" char std_bad_alloc_vftable[]; // src: EXE 0x010176f8 (old: DAT_010176f8)
 extern "C" char DAT_01140ef8[];
 extern "C" void __stdcall FUN_00ec7894(void* err2, const char* msg);
 struct FUN_00b108e0_err
@@ -390,7 +390,7 @@ struct Flag
 {
     unsigned char v;
 };
-void __cdecl Object_UpdateFields_00b17740(int a, int b, int c, int d);
+void __cdecl stdext_unchecked_uninitialized_copy_21(int a, int b, int c, int d);
 struct BB17790Iterator
 {
     int* m_piPtr;
@@ -402,9 +402,9 @@ struct BB17790PtrCategory
 struct BB17790CheckedTag
 {
 };
-void __cdecl Object_ProcessEntries_00b17c20(BB17790Iterator kFirst, BB17790Iterator kLast, int* piDest, void* pvAllocator,
+void __cdecl std__Uninit_copy_12(BB17790Iterator kFirst, BB17790Iterator kLast, int* piDest, void* pvAllocator,
                           BB17790PtrCategory kCategory, BB17790CheckedTag kChecked);
-void __cdecl Runtime_UpdateState_00b17790(BB17790Iterator kFirst, BB17790Iterator kLast, int* piDest, void* pvAllocator);
+void __cdecl stdext_unchecked_uninitialized_copy_22(BB17790Iterator kFirst, BB17790Iterator kLast, int* piDest, void* pvAllocator);
 struct SortEntry
 {
     int unk00;
@@ -471,7 +471,7 @@ struct FUN_00b17e90_pad
     unsigned int u80;
 };
 void BxLengthError_Thunk();
-int* Object_AllocateElementStorage_00b16b00(unsigned int count, int zero);
+int* std__Allocate_10(unsigned int count, int zero);
 void* _memmove(void* pDst, const void* pSrc, unsigned int uiSize);
 struct BufferPos
 {
@@ -504,10 +504,10 @@ struct StripBuilder
     unsigned int baseIndex;
     void BuildStripIndices(unsigned short id, StripDestination* destination);
 };
-extern "C" char DAT_010176f8[];
+extern "C" char std_bad_alloc_vftable[]; // src: EXE 0x010176f8 (old: DAT_010176f8)
 extern "C" char DAT_01140ef8[];
 extern "C" void __stdcall FUN_00ec7894(void* err2, const char* msg);
-int* Object_AllocateElementStorage_00b16b00(unsigned int count, int zero);
+int* std__Allocate_10(unsigned int count, int zero);
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
@@ -622,11 +622,11 @@ struct VecIterStandIn
     {
         return m_aux ? m_aux->Getcont() : 0;
     }
-    VecIterStandIn& ProcessEntries_00b105b0(int off);
+    VecIterStandIn& std__Vector_const_iterator_OperatorAddAssign_17(int off);
 };
 // @fnv 0x00b105b0
-// src: GUESS 0x00b105b0 (confidence: low)
-VecIterStandIn& VecIterStandIn::ProcessEntries_00b105b0(int off)
+// src: GUESS 0x00b105b0 (confidence: high)
+VecIterStandIn& VecIterStandIn::std__Vector_const_iterator_OperatorAddAssign_17(int off)
 {
     {
         if (!(Has_container()))
@@ -692,11 +692,11 @@ struct IteratorBase470
 struct Iterator470 : IteratorBase470
 {
     const Element470* pointer;
-    Iterator470& ProcessEntries_00b0eb30();
+    Iterator470& std__Vector_const_iterator_OperatorIncrement_6();
 };
 // @fnv 0x00b0eb30
-// src: GUESS 0x00b0eb30 (confidence: low)
-Iterator470& Iterator470::ProcessEntries_00b0eb30()
+// src: GUESS 0x00b0eb30 (confidence: high)
+Iterator470& Iterator470::std__Vector_const_iterator_OperatorIncrement_6()
 {
     if (!IsContainerSet())
         FUN_00ec7c56();
@@ -714,11 +714,11 @@ Iterator470& Iterator470::ProcessEntries_00b0eb30()
 
 void __cdecl operator delete(void*);
 void FUN_00ec7c56();
-struct FUN_00b10e90;
+struct CIdvBranch_View2;
 struct TreeEntry
 {
     int x, y;
-    FUN_00b10e90* child;
+    CIdvBranch_View2* child;
 };
 struct StorageBase
 {
@@ -770,7 +770,7 @@ struct VectorStorage : StorageBase
         return first[index];
     }
 // src: GUESS 0x00b1fca0 (confidence: medium)
-    void ReleaseStorage_00b1fca0()
+    void std_vector__Tidy_16()
     {
         if (first)
         {
@@ -787,7 +787,7 @@ struct VectorStorage : StorageBase
     }
     __forceinline ~VectorStorage()
     {
-        ReleaseStorage_00b1fca0();
+        std_vector__Tidy_16();
     }
 };
 struct OtherStorage : StorageBase
@@ -798,7 +798,7 @@ struct OtherStorage : StorageBase
     OtherEntry* last;
     OtherEntry* end;
 // src: GUESS 0x00b15600 (confidence: medium)
-    void ReleaseEntries_00b15600()
+    void std_vector__Tidy_11()
     {
         if (first)
         {
@@ -815,10 +815,10 @@ struct OtherStorage : StorageBase
     }
     __forceinline ~OtherStorage()
     {
-        ReleaseEntries_00b15600();
+        std_vector__Tidy_11();
     }
 };
-struct FUN_00b10e90
+struct CIdvBranch_View2 // src: XBOX_DEBUG_PDB 0x83088698 (old: FUN_00b10e90)
 {
     int unk00;
     int unk04;
@@ -830,12 +830,13 @@ struct FUN_00b10e90
     int unk30;
     int unk34;
     OtherStorage other;
-    ~FUN_00b10e90();
+    ~CIdvBranch_View2();
 };
 // @fnv 0x00b10e90
+// src: XBOX_DEBUG_PDB 0x83088698
 // pdb: CIdvBranch::~CIdvBranch | Branch.obj | debug, object-file gap fill, medium
 // pdb locals: i
-FUN_00b10e90::~FUN_00b10e90()
+CIdvBranch_View2::~CIdvBranch_View2()
 {
     delete (char*)owned;
     owned = 0;
@@ -1243,7 +1244,7 @@ struct DceCont
     {}
 };
 
-int* __cdecl Runtime_SetVtableAndProcessState_00b10830(unsigned int count, int* hint);
+int* __cdecl std__Allocate_9(unsigned int count, int* hint);
 
 struct DceAllocVal
 {
@@ -1253,7 +1254,7 @@ struct DceAllocVal
     {}
     int* allocate(unsigned int count)
     {
-        return Runtime_SetVtableAndProcessState_00b10830(count, (int*)0);
+        return std__Allocate_9(count, (int*)0);
     }
     unsigned int max_size() const throw()
     {
@@ -1309,7 +1310,7 @@ struct DceVal : DceBase
         return alval.max_size();
     }
 // src: GUESS 0x00b0e730 (confidence: low)
-    bool UpdateState_00b0e730(unsigned int capacity)
+    bool std_vector__Buy_9(unsigned int capacity)
     {
         // Declined /Ob1 inline of this _Buy keeps these slots in the constructor frame.
         int s0, s1, s2, s3, s4, s5, s6, s7, s8, s9;
@@ -1345,7 +1346,7 @@ struct FUN_00b0dce0 : DceVal
 // pdb params: _Pos
 FUN_00b0dce0::FUN_00b0dce0() : DceVal()
 {
-    UpdateState_00b0e730(0);
+    std_vector__Buy_9(0);
 }
 
 // VS2008 SP1 retail (_SECURE_SCL=1, no iterator debugging) std::vector<char>::resize(size_type, char)
@@ -1406,7 +1407,7 @@ inline char* VcCheckedBase(char* const& _It)
 }
 
 // src: GUESS 0x00b10730 (confidence: low)
-inline char* Runtime_UpdateState_00b10730(char* _First, char* _Last, char* _Dest)  // stdext::unchecked_copy
+inline char* stdext_unchecked_copy_12(char* _First, char* _Last, char* _Dest)  // stdext::unchecked_copy
 {                                                                  // copy [_First, _Last) to [_Dest, ...)
     char* _Result = VcCopyOpt(VcCheckedBase(_First), VcCheckedBase(_Last), _Dest, VcIterRandom(_First, _Dest),
                               VcPtrCat(_First, _Dest), VcRangeCheckedTag());
@@ -1481,7 +1482,7 @@ struct VcConstIter : VcIterBase
 {  // _Vector_const_iterator
     char* _Myptr;
     VcConstIter(char* _Ptr, const VcContBase* _Pvector);
-    VcConstIter& ProcessEntries_00b10670(int _Off);  // operator+=
+    VcConstIter& std__Vector_const_iterator_OperatorAddAssign_18(int _Off);  // operator+=
     bool operator==(const VcConstIter& _Right) const
     {  // test for iterator equality
         if (!(this->_Has_container() && this->_Same_container(_Right)))
@@ -1494,7 +1495,7 @@ struct VcConstIter : VcIterBase
         return (_Myptr == _Right._Myptr);
     }
 // src: GUESS 0x00b10490 (confidence: low)
-    bool ProcessEntries_00b10490(const VcConstIter& _Right) const  // operator!=
+    bool std__Vector_const_iterator_OperatorNotEquals_2(const VcConstIter& _Right) const  // operator!=
     {                                                   // test for iterator inequality
         return (!(*this == _Right));
     }
@@ -1506,7 +1507,7 @@ struct VcIter : VcConstIter
     {}
     VcIter& operator+=(int _Off)
     {  // increment by integer
-        (*(VcConstIter*)this).ProcessEntries_00b10670(_Off);
+        (*(VcConstIter*)this).std__Vector_const_iterator_OperatorAddAssign_18(_Off);
         return (*this);
     }
     VcIter operator+(int _Off) const
@@ -1538,15 +1539,15 @@ struct VcVec : VcVecVal
     {  // make iterator from const_iterator
         return (VcIter(_Where._Myptr, this));
     }
-    void UpdateState_00b0ecf0(VcConstIter _Where, unsigned int _Count, const char& _Val);  // _Insert_n
+    void std_vector__Insert_n_17(VcConstIter _Where, unsigned int _Count, const char& _Val);  // _Insert_n
 // src: GUESS 0x00b0e510 (confidence: low)
-    VcIter ProcessEntries_00b0e510(VcConstIter _First_arg, VcConstIter _Last_arg)             // erase
+    VcIter std_vector_erase_18(VcConstIter _First_arg, VcConstIter _Last_arg)             // erase
     {                                                                              // erase [_First, _Last)
         VcIter _First = _Make_iter(_First_arg);
         VcIter _Last = _Make_iter(_Last_arg);
-        if (_First.ProcessEntries_00b10490(_Last))
+        if (_First.std__Vector_const_iterator_OperatorNotEquals_2(_Last))
         {  // worth doing, copy down over hole
-            char* _Ptr = Runtime_UpdateState_00b10730(_Last._Myptr, _Mylast, _First._Myptr);
+            char* _Ptr = stdext_unchecked_copy_12(_Last._Myptr, _Mylast, _First._Myptr);
             _Destroy(_Ptr, _Mylast);
             _Mylast = _Ptr;
         }
@@ -1556,7 +1557,7 @@ struct VcVec : VcVecVal
     {  // destroy [_First, _Last) using allocator
         VcDestroyRange(_First, _Last, this->_Alval);
     }
-    void ProcessState_00b0e200(unsigned int _Newsize, char _Val);
+    void std_vector_resize_17(unsigned int _Newsize, char _Val);
 };
 
 inline VcConstIter::VcConstIter(char* _Ptr, const VcContBase* _Pvector)
@@ -1573,7 +1574,7 @@ inline VcConstIter::VcConstIter(char* _Ptr, const VcContBase* _Pvector)
 }
 
 // src: GUESS 0x00b10670 (confidence: low)
-inline VcConstIter& VcConstIter::ProcessEntries_00b10670(int _Off)
+inline VcConstIter& VcConstIter::std__Vector_const_iterator_OperatorAddAssign_18(int _Off)
 {  // increment by integer
     if (!(this->_Has_container()))
     {
@@ -1595,13 +1596,13 @@ inline VcConstIter& VcConstIter::ProcessEntries_00b10670(int _Off)
 }
 
 // @fnv 0x00b0e200
-// src: GUESS 0x00b0e200 (confidence: low)
-void VcVec::ProcessState_00b0e200(unsigned int _Newsize, char _Val)
+// src: XBOX_RETAIL_PDB 0x8281e650 (confidence: medium)
+void VcVec::std_vector_resize_17(unsigned int _Newsize, char _Val)
 {  // determine new length, padding with _Val elements as needed
     if (size() < _Newsize)
-        UpdateState_00b0ecf0(end(), _Newsize - size(), _Val);
+        std_vector__Insert_n_17(end(), _Newsize - size(), _Val);
     else if (_Newsize < size())
-        ProcessEntries_00b0e510(begin() + _Newsize, end());
+        std_vector_erase_18(begin() + _Newsize, end());
 }
 
 typedef char ElQ_aceeb0;
@@ -1620,11 +1621,11 @@ inline CatQ_aceeb0 PtrCat_aceeb0(ElQ_aceeb0*&, ElQ_aceeb0*&)
     CatQ_aceeb0 c;
     return c;
 }
-void __cdecl Runtime_ProcessEntries_00ac20d0(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al, CatQ_aceeb0,
+void __cdecl std__Uninit_fill_n_5(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al, CatQ_aceeb0,
                           TagQ_aceeb0);
 inline void UFillN_aceeb0(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al)
 {
-    Runtime_ProcessEntries_00ac20d0(_First, _Count, _Val, _Al, PtrCat_aceeb0(_First, _First), TagQ_aceeb0());
+    std__Uninit_fill_n_5(_First, _Count, _Val, _Al, PtrCat_aceeb0(_First, _First), TagQ_aceeb0());
 }
 struct VecQ_aceeb0;
 inline void Dead2_q()
@@ -1646,7 +1647,7 @@ struct CItQ_aceeb0
     {
         return _Myaux == r._Myaux;
     }
-    CItQ_aceeb0& ProcessEntries_00b10670(int _Off);
+    CItQ_aceeb0& std__Vector_const_iterator_OperatorAddAssign_18(int _Off);
     int operator-(const CItQ_aceeb0& _Right) const
     {
         if (!(_Has() && _Same(_Right)))
@@ -1665,7 +1666,7 @@ struct ItQ_aceeb0 : CItQ_aceeb0
     {}
     ItQ_aceeb0& operator+=(int _Off)
     {
-        ProcessEntries_00b10670(_Off);
+        std__Vector_const_iterator_OperatorAddAssign_18(_Off);
         return *this;
     }
     ItQ_aceeb0 operator+(int _Off) const
@@ -1696,7 +1697,7 @@ struct VecQ_aceeb0
     {
         return ItQ_aceeb0(_Myfirst, this);
     }
-    void UpdateState_00b0ecf0(CItQ_aceeb0 _Where, unsigned int _Count, const ElQ_aceeb0& _Val);
+    void std_vector__Insert_n_17(CItQ_aceeb0 _Where, unsigned int _Count, const ElQ_aceeb0& _Val);
     ItQ_aceeb0 end()
     {
         return ItQ_aceeb0(_Mylast, this);
@@ -1706,7 +1707,7 @@ struct VecQ_aceeb0
         UFillN_aceeb0(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_aceeb0 ProcessAndReturnValue_00b0e3e0(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val);
+    ItQ_aceeb0 std_vector_insert_7(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val);
 };
 inline CItQ_aceeb0::CItQ_aceeb0(ElQ_aceeb0* _Ptr, const VecQ_aceeb0* _Pvector) : _Myaux(0)
 {
@@ -1719,11 +1720,11 @@ inline CItQ_aceeb0::CItQ_aceeb0(ElQ_aceeb0* _Ptr, const VecQ_aceeb0* _Pvector) :
     _Myptr = _Ptr;
 }
 // @fnv 0x00b0e3e0
-// src: GUESS 0x00b0e3e0 (confidence: low)
-ItQ_aceeb0 VecQ_aceeb0::ProcessAndReturnValue_00b0e3e0(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val)
+// src: GUESS 0x00b0e3e0 (confidence: high)
+ItQ_aceeb0 VecQ_aceeb0::std_vector_insert_7(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    UpdateState_00b0ecf0(_Where, 1, _Val);
+    std_vector__Insert_n_17(_Where, 1, _Val);
     return begin() + _Off;
 }
 
@@ -1744,11 +1745,11 @@ inline CatQ_aceeb0 PtrCat_aceeb0(ElQ_aceeb0*&, ElQ_aceeb0*&)
     CatQ_aceeb0 c;
     return c;
 }
-void __cdecl Runtime_ProcessEntries_00ac20d0(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al, CatQ_aceeb0,
+void __cdecl std__Uninit_fill_n_5(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al, CatQ_aceeb0,
                           TagQ_aceeb0);
 inline void UFillN_aceeb0(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al)
 {
-    Runtime_ProcessEntries_00ac20d0(_First, _Count, _Val, _Al, PtrCat_aceeb0(_First, _First), TagQ_aceeb0());
+    std__Uninit_fill_n_5(_First, _Count, _Val, _Al, PtrCat_aceeb0(_First, _First), TagQ_aceeb0());
 }
 struct VecQ_aceeb0;
 inline void Dead2_q()
@@ -1770,7 +1771,7 @@ struct CItQ_aceeb0
     {
         return _Myaux == r._Myaux;
     }
-    CItQ_aceeb0& ProcessEntries_00b105b0(int _Off);
+    CItQ_aceeb0& std__Vector_const_iterator_OperatorAddAssign_17(int _Off);
     int operator-(const CItQ_aceeb0& _Right) const
     {
         if (!(_Has() && _Same(_Right)))
@@ -1789,7 +1790,7 @@ struct ItQ_aceeb0 : CItQ_aceeb0
     {}
     ItQ_aceeb0& operator+=(int _Off)
     {
-        ProcessEntries_00b105b0(_Off);
+        std__Vector_const_iterator_OperatorAddAssign_17(_Off);
         return *this;
     }
     ItQ_aceeb0 operator+(int _Off) const
@@ -1820,7 +1821,7 @@ struct VecQ_aceeb0
     {
         return ItQ_aceeb0(_Myfirst, this);
     }
-    void ReleaseStorage_00b0f410(CItQ_aceeb0 _Where, unsigned int _Count, const ElQ_aceeb0& _Val);
+    void std_vector__Insert_n_18(CItQ_aceeb0 _Where, unsigned int _Count, const ElQ_aceeb0& _Val);
     ItQ_aceeb0 end()
     {
         return ItQ_aceeb0(_Mylast, this);
@@ -1830,7 +1831,7 @@ struct VecQ_aceeb0
         UFillN_aceeb0(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_aceeb0 ProcessAndReturnValue_00b0e600(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val);
+    ItQ_aceeb0 std_vector_insert_8(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val);
 };
 inline CItQ_aceeb0::CItQ_aceeb0(ElQ_aceeb0* _Ptr, const VecQ_aceeb0* _Pvector) : _Myaux(0)
 {
@@ -1843,11 +1844,11 @@ inline CItQ_aceeb0::CItQ_aceeb0(ElQ_aceeb0* _Ptr, const VecQ_aceeb0* _Pvector) :
     _Myptr = _Ptr;
 }
 // @fnv 0x00b0e600
-// src: GUESS 0x00b0e600 (confidence: low)
-ItQ_aceeb0 VecQ_aceeb0::ProcessAndReturnValue_00b0e600(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val)
+// src: GUESS 0x00b0e600 (confidence: high)
+ItQ_aceeb0 VecQ_aceeb0::std_vector_insert_8(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    ReleaseStorage_00b0f410(_Where, 1, _Val);
+    std_vector__Insert_n_18(_Where, 1, _Val);
     return begin() + _Off;
 }
 }  // namespace fnv_00b0e600
@@ -1872,13 +1873,13 @@ inline CatQ_ab9bc0 PtrCat_ab9bc0(ElQ_ab9bc0*&, ElQ_ab9bc0*&)
     CatQ_ab9bc0 c;
     return c;
 }
-void __cdecl Runtime_ProcessEntries_00ac20d0(ElQ_ab9bc0* _First, unsigned int _Count, const ElQ_ab9bc0& _Val, AlQ_ab9bc0& _Al, CatQ_ab9bc0,
+void __cdecl std__Uninit_fill_n_5(ElQ_ab9bc0* _First, unsigned int _Count, const ElQ_ab9bc0& _Val, AlQ_ab9bc0& _Al, CatQ_ab9bc0,
                           TagQ_ab9bc0);
 inline void UFillN_ab9bc0(ElQ_ab9bc0* _First, unsigned int _Count, const ElQ_ab9bc0& _Val, AlQ_ab9bc0& _Al)
 {
-    Runtime_ProcessEntries_00ac20d0(_First, _Count, _Val, _Al, PtrCat_ab9bc0(_First, _First), TagQ_ab9bc0());
+    std__Uninit_fill_n_5(_First, _Count, _Val, _Al, PtrCat_ab9bc0(_First, _First), TagQ_ab9bc0());
 }
-struct VecQ_ab9bc0;
+struct std_vector;
 inline void Dead2_q()
 {
     int a[2];
@@ -1889,7 +1890,7 @@ struct CItQ_ab9bc0
     ElQ_ab9bc0* _Myptr;
     CItQ_ab9bc0()
     {}
-    CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const VecQ_ab9bc0* _Pvector);
+    CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const std_vector* _Pvector);
     bool _Has() const
     {
         return _Myaux != 0;
@@ -1898,7 +1899,7 @@ struct CItQ_ab9bc0
     {
         return _Myaux == r._Myaux;
     }
-    CItQ_ab9bc0& ProcessEntries_00b104f0(int _Off);
+    CItQ_ab9bc0& std__Vector_const_iterator_OperatorAddAssign_16(int _Off);
     int operator-(const CItQ_ab9bc0& _Right) const
     {
         if (!(_Has() && _Same(_Right)))
@@ -1913,11 +1914,11 @@ struct ItQ_ab9bc0 : CItQ_ab9bc0
 {
     ItQ_ab9bc0()
     {}
-    ItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const VecQ_ab9bc0* _Pvector) : CItQ_ab9bc0(_Ptr, _Pvector)
+    ItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const std_vector* _Pvector) : CItQ_ab9bc0(_Ptr, _Pvector)
     {}
     ItQ_ab9bc0& operator+=(int _Off)
     {
-        ProcessEntries_00b104f0(_Off);
+        std__Vector_const_iterator_OperatorAddAssign_16(_Off);
         return *this;
     }
     ItQ_ab9bc0 operator+(int _Off) const
@@ -1927,7 +1928,7 @@ struct ItQ_ab9bc0 : CItQ_ab9bc0
         return (_Tmp += _Off);
     }
 };
-struct VecQ_ab9bc0
+struct std_vector // src: XBOX_DEBUG_PDB 0x83019990 (old: VecQ_ab9bc0)
 {
     void* _Myownedaux;
     int m04;
@@ -1948,7 +1949,7 @@ struct VecQ_ab9bc0
     {
         return ItQ_ab9bc0(_Myfirst, this);
     }
-    void InsertFilledElements_00b0fc00(CItQ_ab9bc0 _Where, unsigned int _Count, const ElQ_ab9bc0& _Val);
+    void std_vector__Insert_n_19(CItQ_ab9bc0 _Where, unsigned int _Count, const ElQ_ab9bc0& _Val);
     ItQ_ab9bc0 end()
     {
         return ItQ_ab9bc0(_Mylast, this);
@@ -1958,9 +1959,9 @@ struct VecQ_ab9bc0
         UFillN_ab9bc0(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_ab9bc0 ProcessAndReturnValue_00b0e880(CItQ_ab9bc0 _Where, const ElQ_ab9bc0& _Val);
+    ItQ_ab9bc0 std_vector_insert_9(CItQ_ab9bc0 _Where, const ElQ_ab9bc0& _Val);
 };
-inline CItQ_ab9bc0::CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const VecQ_ab9bc0* _Pvector) : _Myaux(0)
+inline CItQ_ab9bc0::CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const std_vector* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
         FUN_00ec7c56();
@@ -1971,11 +1972,11 @@ inline CItQ_ab9bc0::CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const VecQ_ab9bc0* _Pvector) :
     _Myptr = _Ptr;
 }
 // @fnv 0x00b0e880
-// src: GUESS 0x00b0e880 (confidence: low)
-ItQ_ab9bc0 VecQ_ab9bc0::ProcessAndReturnValue_00b0e880(CItQ_ab9bc0 _Where, const ElQ_ab9bc0& _Val)
+// src: GUESS 0x00b0e880 (confidence: high)
+ItQ_ab9bc0 std_vector::std_vector_insert_9(CItQ_ab9bc0 _Where, const ElQ_ab9bc0& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    InsertFilledElements_00b0fc00(_Where, 1, _Val);
+    std_vector__Insert_n_19(_Where, 1, _Val);
     return begin() + _Off;
 }
 }  // namespace fnv_00b0e880
@@ -2278,11 +2279,11 @@ struct B0E9Vec : B0E9Proxy
     {
         throw std::length_error(std::string(DAT_010173c4));
     }
-    bool ProcessAndReturnValue_00b0e9c0(unsigned int capacity);
+    bool std_vector__Buy_10(unsigned int capacity);
 };
 // @fnv 0x00b0e9c0
-// src: GUESS 0x00b0e9c0 (confidence: low)
-bool B0E9Vec::ProcessAndReturnValue_00b0e9c0(unsigned int capacity)
+// src: GUESS 0x00b0e9c0 (confidence: high)
+bool B0E9Vec::std_vector__Buy_10(unsigned int capacity)
 {
     first = 0, last = 0, end = 0;
     if (capacity == 0)
@@ -2336,14 +2337,14 @@ struct IxIterBase
 struct IxConstIterator : IxIterBase
 {
     int* _Myptr;
-    IxConstIterator& ProcessEntries_00b0ec20();
+    IxConstIterator& std__Vector_const_iterator_OperatorIncrement_7();
 };
 }
 using namespace iterb0e;
 
 // @fnv 0x00b0ec20
-// src: GUESS 0x00b0ec20 (confidence: low)
-IxConstIterator& IxConstIterator::ProcessEntries_00b0ec20()
+// src: GUESS 0x00b0ec20 (confidence: high)
+IxConstIterator& IxConstIterator::std__Vector_const_iterator_OperatorIncrement_7()
 {
     if (!this->_Has_container())
     {
@@ -2416,10 +2417,10 @@ inline void __cdecl ThrowVectorTooLong()
 {
     throw VectorLengthError("vector<T> too long");
 }
-inline char* __cdecl Object_ProcessAndReturnValue_00b10d60(char*, char*, char*, ByteAllocator&);
-inline void __cdecl Runtime_ProcessState_00b10cf0(char*, unsigned int, const char&);
-inline char* __cdecl Object_ProcessAndReturnValue_00b10a60(char*, char*, char*, ByteAllocator&);
-inline char* __cdecl Object_ProcessAndReturnValue_00b107a0(char*, char*, char*);
+inline char* __cdecl stdext_unchecked_uninitialized_copy_20(char*, char*, char*, ByteAllocator&);
+inline void __cdecl stdext_unchecked_fill_n(char*, unsigned int, const char&);
+inline char* __cdecl stdext__Unchecked_uninitialized_move_16(char*, char*, char*, ByteAllocator&);
+inline char* __cdecl stdext__Unchecked_move_backward_11(char*, char*, char*);
 struct ByteAllocator
 {
     __forceinline unsigned int max_size() const
@@ -2474,13 +2475,13 @@ inline char* ScalarCopy(char* _First, char* _Last, char* _Dest, ByteAllocator&, 
     return _Result;
 }
 // src: GUESS 0x00b10d60 (confidence: low)
-__declspec(noinline) inline char* __cdecl Object_ProcessAndReturnValue_00b10d60(char* _First, char* _Last, char* _Dest, ByteAllocator& _Al)
+__declspec(noinline) inline char* __cdecl stdext_unchecked_uninitialized_copy_20(char* _First, char* _Last, char* _Dest, ByteAllocator& _Al)
 {
     return ScalarCopy(_First, _Last, _Dest, _Al, PointerCategory(_First, _Dest), CheckedTag());
 }
 __forceinline char* UninitMove(char* _First, char* _Last, char* _Dest, ByteAllocator& _Al, ScalarTag, CheckedTag)
 {
-    return Object_ProcessAndReturnValue_00b10d60(_First, _Last, _Dest, _Al);
+    return stdext_unchecked_uninitialized_copy_20(_First, _Last, _Dest, _Al);
 }
 inline char* TailCopy(char* _First, char* _Last, char* _Dest, ByteAllocator& _Al)
 {
@@ -2492,7 +2493,7 @@ inline char* TailMove(char* _First, char* _Last, char* _Dest, ByteAllocator& _Al
     return TailCopy(_First, _Last, _Dest, _Al);
 }
 // src: GUESS 0x00b10a60 (confidence: low)
-inline char* __cdecl Object_ProcessAndReturnValue_00b10a60(char* _First, char* _Last, char* _Dest, ByteAllocator& _Al)
+inline char* __cdecl stdext__Unchecked_uninitialized_move_16(char* _First, char* _Last, char* _Dest, ByteAllocator& _Al)
 {
     return TailMove(CheckedBase(_First), CheckedBase(_Last), _Dest, _Al, MoveCategory(_Dest), CheckedTag());
 }
@@ -2519,13 +2520,13 @@ inline void CheckedFillN(char* _First, unsigned int _Count, const char& _Val, Ra
     FillN(CheckedBase(_First), _Count, _Val, CheckedTag());
 }
 // src: GUESS 0x00b10cf0 (confidence: low)
-__declspec(noinline) inline void __cdecl Runtime_ProcessState_00b10cf0(char* _First, unsigned int _Count, const char& _Val)
+__declspec(noinline) inline void __cdecl stdext_unchecked_fill_n(char* _First, unsigned int _Count, const char& _Val)
 {
     CheckedFillN(_First, _Count, _Val, IteratorCategory(_First), CheckedTag());
 }
 inline void UninitFill(char* _First, unsigned int _Count, const char& _Val, ByteAllocator&, ScalarTag, CheckedTag)
 {
-    Runtime_ProcessState_00b10cf0(_First, _Count, _Val);
+    stdext_unchecked_fill_n(_First, _Count, _Val);
 }
 inline void UncheckedFill(char* _First, unsigned int _Count, const char& _Val, ByteAllocator& _Al)
 {
@@ -2567,7 +2568,7 @@ inline char* BackMove(char* _First, char* _Last, char* _Dest, BidirectionalTag, 
     return BackScalar(CheckedBase(_First), _Last, _Dest, PointerCategory(_First, _Dest), CheckedTag());
 }
 // src: GUESS 0x00b107a0 (confidence: low)
-inline char* __cdecl Object_ProcessAndReturnValue_00b107a0(char* _First, char* _Last, char* _Dest)
+inline char* __cdecl stdext__Unchecked_move_backward_11(char* _First, char* _Last, char* _Dest)
 {
     return BackMove(CheckedBase(_First), CheckedBase(_Last), _Dest, IterRandom(_First, _Dest),
                     PointerCategory(_First, _Dest), CheckedTag());
@@ -2603,7 +2604,7 @@ struct ByteVector
     }
     inline char* _Umove2(char* _First, char* _Last, char* _Ptr)
     {
-        return Object_ProcessAndReturnValue_00b10a60(_First, _Last, _Ptr, _Alval);
+        return stdext__Unchecked_uninitialized_move_16(_First, _Last, _Ptr, _Alval);
     }
     __forceinline void _Destroy(char* _First, char* _Last)
     {
@@ -2616,16 +2617,16 @@ struct ByteVector
         DestroyRange(_First, _Last, _Alval);
     }
 // src: GUESS 0x00b0f3c0 (confidence: low)
-    __declspec(noinline) inline char* ProcessAndReturnValue_00b0f3c0(char* _Ptr, unsigned int _Count, const char& _Val)
+    __declspec(noinline) inline char* std_vector__Ufill_4(char* _Ptr, unsigned int _Count, const char& _Val)
     {
         UncheckedFill(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    void UpdateState_00b0ecf0(ByteIterator, unsigned int, const char&);
+    void std_vector__Insert_n_17(ByteIterator, unsigned int, const char&);
 };
 // @fnv 0x00b0ecf0
-// src: GUESS 0x00b0ecf0 (confidence: low)
-void ByteVector::UpdateState_00b0ecf0(ByteIterator _Where, unsigned int _Count, const char& _Val)
+// src: GUESS 0x00b0ecf0 (confidence: high)
+void ByteVector::std_vector__Insert_n_17(ByteIterator _Where, unsigned int _Count, const char& _Val)
 {
     unsigned int _Capacity = capacity();
     if (_Count == 0)
@@ -2670,7 +2671,7 @@ void ByteVector::UpdateState_00b0ecf0(ByteIterator _Where, unsigned int _Count, 
             _Umove(_Where.pointer, _Mylast, _Where.pointer + _Count);
             try
             {
-                ProcessAndReturnValue_00b0f3c0(_Mylast, _Count - (_Mylast - _Where.pointer), _Tmp);
+                std_vector__Ufill_4(_Mylast, _Count - (_Mylast - _Where.pointer), _Tmp);
             }
             catch (...)
             {
@@ -2685,7 +2686,7 @@ void ByteVector::UpdateState_00b0ecf0(ByteIterator _Where, unsigned int _Count, 
             char _Tmp = _Val;
             char* _Oldend = _Mylast;
             _Mylast = _Umove2(_Oldend - _Count, _Oldend, _Mylast);
-            Object_ProcessAndReturnValue_00b107a0(_Where.pointer, _Oldend - _Count, _Oldend);
+            stdext__Unchecked_move_backward_11(_Where.pointer, _Oldend - _Count, _Oldend);
             Fill(_Where.pointer, _Where.pointer + _Count, _Tmp);
         }
     }
@@ -2991,14 +2992,14 @@ struct B0MemoryInterface
     void* Allocate(unsigned int);
 };
 // src: GUESS 0x00b10830 (confidence: low)
-inline int* Runtime_SetVtableAndProcessState_00b10830(unsigned int count, int zero)
+inline int* std__Allocate_9(unsigned int count, int zero)
 {
     if (count > 0 && 0xffffffffU / count < sizeof(int))
         throw std::bad_alloc(0);
     return (int*)reinterpret_cast<B0MemoryInterface&>(g_memoryManager).Allocate(count * sizeof(int));
 }
-int* Object_ProcessAndReturnValue_00b177e0(int* first, int* last, int* dest, int* cont);
-void Runtime_ProcessState_00b36b10(int* dest, unsigned int n, const int* pVal);
+int* stdext_unchecked_uninitialized_copy_23(int* first, int* last, int* dest, int* cont);
+void stdext_unchecked_fill_n_2(int* dest, unsigned int n, const int* pVal);
 
 struct B0Allocator
 {
@@ -3006,7 +3007,7 @@ struct B0Allocator
     typedef int* pointer;
     __forceinline int* allocate(unsigned int _Count)
     {
-        return Runtime_SetVtableAndProcessState_00b10830(_Count, 0);
+        return std__Allocate_9(_Count, 0);
     }
     __forceinline void deallocate(int* _Ptr, unsigned int _Count)
     {
@@ -3044,7 +3045,7 @@ __forceinline B0Scalar b0category(int*&, int*&)
 }
 __forceinline int* b0copy_inner(int* _First, int* _Last, int* _Dest, B0Allocator& _Al, B0Scalar, B0Checked)
 {
-    return Object_ProcessAndReturnValue_00b177e0(_First, _Last, _Dest, &_Al.state);
+    return stdext_unchecked_uninitialized_copy_23(_First, _Last, _Dest, &_Al.state);
 }
 __forceinline int* b0copy(int* _First, int* _Last, int* _Dest, B0Allocator& _Al)
 {
@@ -3052,7 +3053,7 @@ __forceinline int* b0copy(int* _First, int* _Last, int* _Dest, B0Allocator& _Al)
 }
 __forceinline void b0fill_inner(int* _First, unsigned int _Count, const int& _Val, B0Allocator&, B0Scalar, B0Checked)
 {
-    Runtime_ProcessState_00b36b10(b0base(_First), _Count, &_Val);
+    stdext_unchecked_fill_n_2(b0base(_First), _Count, &_Val);
 }
 __forceinline void b0fill(int* _First, unsigned int _Count, const int& _Val, B0Allocator& _Al)
 {
@@ -3105,7 +3106,7 @@ inline int* b0moveback(int* first, int* last, int* dest, B0Random tag, B0Move, B
     return b0backward_inner(first, last, dest, tag, b0category(first, dest), B0Checked());
 }
 // src: GUESS 0x00b16a60 (confidence: low)
-inline int* Object_ProcessAndReturnValue_00b16a60(int* first, int* last, int* dest)
+inline int* stdext__Unchecked_move_backward_15(int* first, int* last, int* dest)
 {
     return b0moveback(b0base(first), b0base(last), dest, b0random(first, dest), b0move(dest), B0Checked());
 }
@@ -3170,7 +3171,7 @@ struct VecB0
     int* _Mylast;
     int* _Myend;
 // src: GUESS 0x00b167e0 (confidence: low)
-    inline int* __thiscall ProcessAndReturnValue_00b167e0(int* p, unsigned int n, const int& value)
+    inline int* __thiscall std_vector__Ufill_5(int* p, unsigned int n, const int& value)
     {
         fouter(p, n, value, _Alval);
         return p + n;
@@ -3199,12 +3200,12 @@ struct VecB0
     {
         b0destroy(firstArg, lastArg, _Alval);
     }
-    void __thiscall ReleaseStorage_00b0f410(int unused, int* _Where, unsigned int _Count, const int& _Val);
+    void __thiscall std_vector__Insert_n_18(int unused, int* _Where, unsigned int _Count, const int& _Val);
 };
 
 // @fnv 0x00b0f410
-// src: GUESS 0x00b0f410 (confidence: low)
-void VecB0::ReleaseStorage_00b0f410(int unused, int* _Where, unsigned int _Count, const int& _Val)
+// src: GUESS 0x00b0f410 (confidence: high)
+void VecB0::std_vector__Insert_n_18(int unused, int* _Where, unsigned int _Count, const int& _Val)
 {
     unsigned int _Capacity = capacity();
     if (_Count == 0)
@@ -3247,7 +3248,7 @@ void VecB0::ReleaseStorage_00b0f410(int unused, int* _Where, unsigned int _Count
         _Ucopy(_Where, _Mylast, _Where + _Count);
         try
         {
-            ProcessAndReturnValue_00b167e0(_Mylast, _Count - (_Mylast - _Where), _Tmp);
+            std_vector__Ufill_5(_Mylast, _Count - (_Mylast - _Where), _Tmp);
         }
         catch (...)
         {
@@ -3262,7 +3263,7 @@ void VecB0::ReleaseStorage_00b0f410(int unused, int* _Where, unsigned int _Count
         int _Tmp = _Val;
         int* _Oldend = _Mylast;
         _Mylast = _Utail(_Oldend - _Count, _Oldend, _Mylast);
-        Object_ProcessAndReturnValue_00b16a60(_Where, _Oldend - _Count, _Oldend);
+        stdext__Unchecked_move_backward_15(_Where, _Oldend - _Count, _Oldend);
         b0assign(_Where, _Where + _Count, _Tmp);
     }
 }
@@ -3363,11 +3364,11 @@ inline VectorRecord* __cdecl AllocatePoolArray(unsigned int count, const void* h
     return static_cast<VectorRecord*>(
         reinterpret_cast<RecordMemoryInterface&>(g_memoryManager).Allocate(count * sizeof(VectorRecord)));
 }
-VectorRecord* __cdecl Object_UpdateFields_00b10940(VectorRecord* first, VectorRecord* last, VectorRecord* destination,
+VectorRecord* __cdecl stdext_unchecked_uninitialized_copy_19(VectorRecord* first, VectorRecord* last, VectorRecord* destination,
                                    VectorAllocator& allocator);
-void __cdecl Speedtreert_ProcessEntries_00b10990(VectorRecord* destination, unsigned int count, const VectorRecord& value,
+void __cdecl std__Uninit_fill_n_15(VectorRecord* destination, unsigned int count, const VectorRecord& value,
                           VectorAllocator& allocator, VectorPointerCategory category, VectorUncheckedTag checked);
-VectorRecord* __cdecl Object_ProcessAndReturnValue_00b10b00(VectorRecord* first, VectorRecord* last, VectorRecord* destination,
+VectorRecord* __cdecl stdext__Unchecked_uninitialized_move_17(VectorRecord* first, VectorRecord* last, VectorRecord* destination,
                                    VectorAllocator& allocator);
 
 template <class T> inline VectorPointerCategory record_category(const T&, const T&)
@@ -3384,7 +3385,7 @@ template <class T>
 inline VectorRecord* uninit_move(T _First, T _Last, VectorRecord* _Dest, VectorAllocator& _Al, VectorMoveCategory,
                                  VectorUncheckedTag)
 {
-    return Object_UpdateFields_00b10940(_First, _Last, _Dest, _Al);
+    return stdext_unchecked_uninitialized_copy_19(_First, _Last, _Dest, _Al);
 }
 template <class T> inline VectorRecord* unchecked_move(T _First, T _Last, VectorRecord* _Dest, VectorAllocator& _Al)
 {
@@ -3405,7 +3406,7 @@ inline VectorRecord* tail_uninit_move(VectorRecord* _First, VectorRecord* _Last,
     return tail_unchecked_copy(_First, _Last, _Dest, _Al);
 }
 // src: GUESS 0x00b10b00 (confidence: low)
-inline VectorRecord* Object_ProcessAndReturnValue_00b10b00(VectorRecord* _First, VectorRecord* _Last, VectorRecord* _Dest, VectorAllocator& _Al)
+inline VectorRecord* stdext__Unchecked_uninitialized_move_17(VectorRecord* _First, VectorRecord* _Last, VectorRecord* _Dest, VectorAllocator& _Al)
 {
     return tail_uninit_move(checked_base(_First), checked_base(_Last), _Dest, _Al, move_category(_Dest),
                             VectorUncheckedTag());
@@ -3444,21 +3445,21 @@ inline T copy_backward_opt(T _First, T _Last, T _Dest, RecordRandomTag, VectorPo
 }
 template <class T>
 // src: GUESS 0x00b10b80 (confidence: low)
-inline T Object_ProcessAndReturnValue_00b10b80(T _First, T _Last, T _Dest, RecordRandomTag _First_dest_cat, VectorMoveCategory,
+inline T std__Move_backward_opt_13(T _First, T _Last, T _Dest, RecordRandomTag _First_dest_cat, VectorMoveCategory,
                       VectorUncheckedTag)
 {
     return copy_backward_opt(_First, _Last, _Dest, _First_dest_cat, record_category(_First, _Dest),
                              VectorUncheckedTag());
 }
 // src: GUESS 0x00b10890 (confidence: low)
-template <class T, class U> inline U Runtime_EvaluateValue_00b10890(T _First, T _Last, U _Dest)
+template <class T, class U> inline U stdext__Unchecked_move_backward_12(T _First, T _Last, U _Dest)
 {
-    return Object_ProcessAndReturnValue_00b10b80(checked_base(_First), checked_base(_Last), _Dest, random_category(_First, _Dest),
+    return std__Move_backward_opt_13(checked_base(_First), checked_base(_Last), _Dest, random_category(_First, _Dest),
                         move_category(_Dest), VectorUncheckedTag());
 }
 inline void unchecked_fill(VectorRecord* _First, unsigned int _Count, const VectorRecord& _Val, VectorAllocator& _Al)
 {
-    Speedtreert_ProcessEntries_00b10990(_First, _Count, _Val, _Al, record_category(_First, _First), VectorUncheckedTag());
+    std__Uninit_fill_n_15(_First, _Count, _Val, _Al, record_category(_First, _First), VectorUncheckedTag());
 }
 inline void destroy_range(VectorRecord* _First, VectorRecord* _Last, VectorAllocator& _Al, VectorPointerCategory)
 {
@@ -3510,7 +3511,7 @@ struct RecordVector
     }
     inline VectorRecord* copy_tail(VectorRecord* _First, VectorRecord* _Last, VectorRecord* _Ptr)
     {
-        return Object_ProcessAndReturnValue_00b10b00(_First, _Last, _Ptr, allocator);
+        return stdext__Unchecked_uninitialized_move_17(_First, _Last, _Ptr, allocator);
     }
     inline void destroy(VectorRecord* begin, VectorRecord* end)
     {
@@ -3520,11 +3521,11 @@ struct RecordVector
     {
         fill_records(begin, end, value);
     }
-    void InsertFilledElements_00b0fc00(VectorPosition where, unsigned int count, const VectorRecord& value);
+    void std_vector__Insert_n_19(VectorPosition where, unsigned int count, const VectorRecord& value);
 };
 // @fnv 0x00b0fc00
-// src: GUESS 0x00b0fc00 (confidence: medium)
-void RecordVector::InsertFilledElements_00b0fc00(VectorPosition where, unsigned int count, const VectorRecord& value)
+// src: GUESS 0x00b0fc00 (confidence: high)
+void RecordVector::std_vector__Insert_n_19(VectorPosition where, unsigned int count, const VectorRecord& value)
 {
     unsigned int newCapacity = capacity();
     if (count == 0)
@@ -3585,7 +3586,7 @@ void RecordVector::InsertFilledElements_00b0fc00(VectorPosition where, unsigned 
         VectorRecord _Tmp = value;
         VectorRecord* _Oldend = last;
         last = copy_tail(_Oldend - count, _Oldend, last);
-        Runtime_EvaluateValue_00b10890(where.pointer, _Oldend - count, _Oldend);
+        stdext__Unchecked_move_backward_12(where.pointer, _Oldend - count, _Oldend);
         fill_records(where.pointer, where.pointer + count, _Tmp);
     }
 }
@@ -3639,13 +3640,13 @@ struct VectorX104F0 : public ContainerBaseAuxX104F0
 class FUN_00b104f0_It : public IteratorBaseAuxX104F0
 {
   public:
-    FUN_00b104f0_It& ProcessEntries_00b104f0(int _Off);
+    FUN_00b104f0_It& std__Vector_const_iterator_OperatorAddAssign_16(int _Off);
     ElemX104F0* _Myptr;
 };
 
 // @fnv 0x00b104f0
-// src: GUESS 0x00b104f0 (confidence: low)
-FUN_00b104f0_It& FUN_00b104f0_It::ProcessEntries_00b104f0(int _Off)
+// src: GUESS 0x00b104f0 (confidence: high)
+FUN_00b104f0_It& FUN_00b104f0_It::std__Vector_const_iterator_OperatorAddAssign_16(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoX104F0();
@@ -3715,10 +3716,10 @@ void Mat3Rot::RotateYZ(float fYangle, float fZangle)
 
 
 // @fnv 0x00b13040
-// src: COMMUNITY 0x00b13040
+// src: XBOX_DEBUG_PDB 0x8305a4e0 (was COMMUNITY)
 // pdb: CVec3::operator- | FrondEngine.obj | debug, call graph, medium
 // pdb params: cVec
-inline CVec3 CVec3::Diff_00b13040(const CVec3& pt) const
+inline CVec3 CVec3::CVec3_OperatorSubtract(const CVec3& pt) const
 {
     return CVec3(x - pt.x, y - pt.y, z - pt.z);
 }
@@ -3733,7 +3734,7 @@ inline CVec3 CVec3::ScaleSwizzled(float scale) const
     return CVec3(scale * x, scale * y, scale * z);
 }
 // src: COMMUNITY 0x00b12790
-inline void CVec3::Normalize_00b12790()
+inline void CVec3::CVec3_Normalize()
 {
     float lengthSquared = x * x + y * y + z * z;
     float inverseLength = 1.0f / (float)FUN_00ec6054(lengthSquared);
@@ -3762,7 +3763,7 @@ inline void InitializeVector(CVec3* vector)
 struct FloatMatrix3
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    CVec3 TransformVector(const CVec3& cVec3) const
+    CVec3 CRotTransform_OperatorMultiply(const CVec3& cVec3) const
     {
         return CVec3(cVec3.z * m02 + (cVec3.y * m01 + cVec3.x * m00), cVec3.z * m12 + (cVec3.y * m11 + cVec3.x * m10),
                        cVec3.z * m22 + (cVec3.y * m21 + cVec3.x * m20));
@@ -3789,7 +3790,7 @@ struct FloatMatrix3
         *this = spin.Multiply(*this);
     }
 };
-inline CVec3 CVec3::FUN_00b12890(const FloatMatrix3& cTransform) const
+inline CVec3 CVec3::CVec3_OperatorMultiply_2(const FloatMatrix3& cTransform) const
 {
     return CVec3(cTransform.m20 * z + (cTransform.m10 * y + cTransform.m00 * x), cTransform.m21 * z + (cTransform.m11 * y + cTransform.m01 * x),
                    cTransform.m22 * z + (cTransform.m12 * y + cTransform.m02 * x));
@@ -3847,9 +3848,9 @@ template <class T> struct ConfigVector
 extern ConfigVector<Config*> DAT_011f8c58;
 struct RandomSource
 {
-    float FUN_00b3f130(float, float);
+    float CIdvRandom_GetUniform(float, float);
 };
-extern RandomSource DAT_011f8c05;
+extern RandomSource CIdvBranch_m_cRandom_View; // src: XBOX_RETAIL_PDB 0x8308f425 (old: DAT_011f8c05)
 extern CVec3 DAT_011f8c40;
 struct ParentNode
 {
@@ -3863,7 +3864,7 @@ struct Settings
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30;
     int parentDepth;
 };
-extern Settings* DAT_011f8bf4;
+extern Settings* CIdvBranch_m_pLeafInfo; // src: XBOX_RETAIL_PDB 0x8308f414 (old: DAT_011f8bf4)
 inline void DeadEnd()
 {
     int aiE[5];
@@ -3888,18 +3889,18 @@ void Effect::CIdvBranch_ComputeBud(ParentNode* pParent, float fSize, unsigned in
     TransformRecord::TransformData transforms[samplesCount];
     float distance = profile->GetCurve()->CIdvBezierSpline_Evaluate(fPercentOfParent) * fSize;
     float step = max_value(distance / profile->count, 0.01f);
-    float randomAngle = DAT_011f8c05.FUN_00b3f130(-180.0f, 180.0f);
-    CVec3 rotated = cBaseTransform.TransformVector(cZAxis);
+    float randomAngle = CIdvBranch_m_cRandom_View.CIdvRandom_GetUniform(-180.0f, 180.0f);
+    CVec3 rotated = cBaseTransform.CRotTransform_OperatorMultiply(cZAxis);
     TransformRecord::TransformData* from = &transforms[0];
     from->position = cBasePos;
     from->rotation = cBaseTransform;
     from->rotation.RotateAxis(randomAngle, rotated);
     from->rotation.UpdateState_00b134d0(arc);
-    from->direction = DAT_011f8c40.FUN_00b12890(from->rotation);
+    from->direction = DAT_011f8c40.CVec3_OperatorMultiply_2(from->rotation);
     TransformRecord::TransformData* pOther = &transforms[1];
     pOther->position = from->position.AddVector(from->direction.ScaleSwizzled(step));
-    CVec3 forward = transforms[1].position.Diff_00b13040(transforms[0].position);
-    forward.Normalize_00b12790();
+    CVec3 forward = transforms[1].position.CVec3_OperatorSubtract(transforms[0].position);
+    forward.CVec3_Normalize();
     CVec3 towardParent;
     InitializeVector(&towardParent);
     if (!pParent || !pParent->enabled)
@@ -3909,11 +3910,11 @@ void Effect::CIdvBranch_ComputeBud(ParentNode* pParent, float fSize, unsigned in
     else
     {
         CVec3 origin = pParent->transform->position;
-        if (DAT_011f8bf4->parentDepth != 0)
+        if (CIdvBranch_m_pLeafInfo->parentDepth != 0)
         {
             int level = 0;
             ParentNode* parent = pParent;
-            while (parent && level < DAT_011f8bf4->parentDepth)
+            while (parent && level < CIdvBranch_m_pLeafInfo->parentDepth)
             {
                 parent = parent->parent;
                 level++;
@@ -3921,9 +3922,9 @@ void Effect::CIdvBranch_ComputeBud(ParentNode* pParent, float fSize, unsigned in
             if (parent)
                 origin = parent->transform->position;
         }
-        towardParent = transforms[1].position.Diff_00b13040(origin);
+        towardParent = transforms[1].position.CVec3_OperatorSubtract(origin);
     }
-    towardParent.Normalize_00b12790();
+    towardParent.CVec3_Normalize();
     CIdvBranch_MakeLeaf(transforms[1].position, fPercentOfParent, this, forward, towardParent, fWindWeight, nWindGroup, vLeaves);
     DeadEnd();
 }
@@ -4015,7 +4016,7 @@ struct CheckedRange
 void FUN_00ec7c56();
 
 // src: GUESS 0x00b16950 (confidence: low)
-inline void Runtime_UpdateState_00b16950(unsigned int a, unsigned int b, unsigned int c, unsigned int d, RangeTag e)
+inline void std_sort(unsigned int a, unsigned int b, unsigned int c, unsigned int d, RangeTag e)
 {
     int a0, a6, aAC, aArg, aArr2, aAvailable, aAvoided, aB1, aB6, aBDD;
     int aBaactorPose, aBase6, aBaseObj, aBend, aBi, aBip, aBit, aBlend5, CNVal, CN_;
@@ -4098,7 +4099,7 @@ void CIdvBranch_SortBranchVector(CheckedRange* vAllBranches)
         FUN_00ec7c56();
     second = vAllBranches->owner;
     unsigned int mc5 = mc;
-    Runtime_UpdateState_00b16950(second, mc5, firstB, loTmp, tag);
+    std_sort(second, mc5, firstB, loTmp, tag);
 }
 }  // namespace fnv_00b138c0
 
@@ -4163,7 +4164,7 @@ struct BadAllocation
 };
 void* __cdecl FormHeap_Allocate(unsigned int);
 // src: GUESS 0x00b23aa0 (confidence: medium)
-inline Entry24* __cdecl Object_AllocateElementStorage_00b23aa0(unsigned int _Count, unsigned int)
+inline Entry24* __cdecl std__Allocate_12(unsigned int _Count, unsigned int)
 {
     if (_Count <= 0)
         _Count = 0;
@@ -4171,10 +4172,10 @@ inline Entry24* __cdecl Object_AllocateElementStorage_00b23aa0(unsigned int _Cou
         throw BadAllocation(0);
     return static_cast<Entry24*>(FormHeap_Allocate(_Count * sizeof(Entry24)));
 }
-Entry24* __cdecl Runtime_UpdateState_00b17790(Entry24*, Entry24*, Entry24*, void*);
+Entry24* __cdecl stdext_unchecked_uninitialized_copy_22(Entry24*, Entry24*, Entry24*, void*);
 void __cdecl CopyStructArray(Entry24*, unsigned int, const Entry24&, void*, PointerTag, RangeTag);
 
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 template <class T> inline MoveTag MoveCategory(const T&)
 {
     MoveTag _Cat;
@@ -4185,11 +4186,11 @@ template <class T, class U> inline PointerTag PointerCategory(T&, U&)
     PointerTag _Cat;
     return _Cat;
 }
-Entry24* Object_ProcessEntries_00b17c20(Entry24*, Entry24*, Entry24*, void*, PointerTag, RangeTag);
+Entry24* std__Uninit_copy_12(Entry24*, Entry24*, Entry24*, void*, PointerTag, RangeTag);
 // src: GUESS 0x00b17790 (confidence: low)
-inline Entry24* Runtime_UpdateState_00b17790(Entry24* _First, Entry24* _Last, Entry24* _Dest, void* _Al)
+inline Entry24* stdext_unchecked_uninitialized_copy_22(Entry24* _First, Entry24* _Last, Entry24* _Dest, void* _Al)
 {
-    return Object_ProcessEntries_00b17c20(CheckedBase(_First), CheckedBase(_Last), _Dest, _Al, PointerCategory(_First, _Dest),
+    return std__Uninit_copy_12(CheckedBase(_First), CheckedBase(_Last), _Dest, _Al, PointerCategory(_First, _Dest),
                         RangeTag());
 }
 struct EntryAllocator
@@ -4201,11 +4202,11 @@ struct EntryAllocator
     }
     inline Entry24* allocate(unsigned int _Count, const void* = 0)
     {
-        return Object_AllocateElementStorage_00b23aa0(_Count, 0);
+        return std__Allocate_12(_Count, 0);
     }
     inline void deallocate(Entry24* _Ptr, unsigned int)
     {
-        FormHeapFreeAndLog_00401030(_Ptr);
+        OperatorDelete(_Ptr);
     }
     inline void destroy(Entry24* _Ptr)
     {
@@ -4214,7 +4215,7 @@ struct EntryAllocator
 };
 inline Entry24* UninitMove(Entry24* _First, Entry24* _Last, Entry24* _Dest, EntryAllocator& _Al, MoveTag, RangeTag)
 {
-    return Runtime_UpdateState_00b17790(_First, _Last, _Dest, &_Al);
+    return stdext_unchecked_uninitialized_copy_22(_First, _Last, _Dest, &_Al);
 }
 template <class T> inline Entry24* unchecked_move(T _First, T _Last, Entry24* _Dest, EntryAllocator& _Al)
 {
@@ -4241,7 +4242,7 @@ inline Entry24* tail_uninit_move(Entry24* _First, Entry24* _Last, Entry24* _Dest
     return tail_unchecked_copy(_First, _Last, _Dest, _Al);
 }
 // src: GUESS 0x00b16e40 (confidence: low)
-inline Entry24* Object_ProcessAndReturnValue_00b16e40(Entry24* _First, Entry24* _Last, Entry24* _Dest, EntryAllocator& _Al)
+inline Entry24* stdext__Unchecked_uninitialized_move_19(Entry24* _First, Entry24* _Last, Entry24* _Dest, EntryAllocator& _Al)
 {
     return tail_uninit_move(CheckedBase(_First), CheckedBase(_Last), _Dest, _Al, MoveCategory(_Dest), RangeTag());
 }
@@ -4279,7 +4280,7 @@ template <class T> inline T move_backward(T _First, T _Last, T _Dest, RandomTag 
     return copy_backward_opt(_First, _Last, _Dest, _Cat, PointerCategory(_First, _Dest), RangeTag());
 }
 // src: GUESS 0x00b16a10 (confidence: low)
-template <class T, class U> inline U Runtime_EvaluateValue_00b16a10(T _First, T _Last, U _Dest)
+template <class T, class U> inline U stdext__Unchecked_move_backward_14(T _First, T _Last, U _Dest)
 {
     return move_backward(CheckedBase(_First), CheckedBase(_Last), _Dest, random_category(_First, _Dest),
                          MoveCategory(_Dest), RangeTag());
@@ -4335,7 +4336,7 @@ template <class _Ty> struct EntryVector24
     }
     inline Entry24* _Utail(Entry24* _First, Entry24* _Last, Entry24* _Ptr)
     {
-        return Object_ProcessAndReturnValue_00b16e40(_First, _Last, _Ptr, _Alval);
+        return stdext__Unchecked_uninitialized_move_19(_First, _Last, _Ptr, _Alval);
     }
     inline Entry24* _Ufill(Entry24* _Ptr, unsigned int _Count, const Entry24& _Val)
     {
@@ -4346,12 +4347,13 @@ template <class _Ty> struct EntryVector24
     {
         DestroyRange(_First, _Last, _Alval);
     }
-    void InsertFilledElements_00b157e0(void* unused, Entry24* _Where, unsigned int _Count, const Entry24& _Val);
+    void std_vector__Insert_n_20(void* unused, Entry24* _Where, unsigned int _Count, const Entry24& _Val);
 };
 // @fnv 0x00b157e0
+// src: GUESS 0x00b157e0 (confidence: high)
 template <class _Ty>
 // src: GUESS 0x00b157e0 (confidence: medium)
-void EntryVector24<_Ty>::InsertFilledElements_00b157e0(void* unused, Entry24* _Where, unsigned int _Count, const Entry24& _Val)
+void EntryVector24<_Ty>::std_vector__Insert_n_20(void* unused, Entry24* _Where, unsigned int _Count, const Entry24& _Val)
 {
     unsigned int _Capacity = capacity();
     if (_Count == 0)
@@ -4363,7 +4365,7 @@ void EntryVector24<_Ty>::InsertFilledElements_00b157e0(void* unused, Entry24* _W
         _Capacity = max_size() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
         if (_Capacity < size() + _Count)
             _Capacity = size() + _Count;
-        Entry24* _Newvec = Object_AllocateElementStorage_00b23aa0(_Capacity, 0);
+        Entry24* _Newvec = std__Allocate_12(_Capacity, 0);
         Entry24* _Ptr = _Newvec;
         try
         {
@@ -4409,12 +4411,12 @@ void EntryVector24<_Ty>::InsertFilledElements_00b157e0(void* unused, Entry24* _W
         Entry24 _Tmp = _Val;
         Entry24* _Oldend = _Mylast;
         _Mylast = _Utail(_Oldend - _Count, _Oldend, _Mylast);
-        Runtime_EvaluateValue_00b16a10(_Where, _Oldend - _Count, _Oldend);
+        stdext__Unchecked_move_backward_14(_Where, _Oldend - _Count, _Oldend);
         Fill(_Where, _Where + _Count, _Tmp);
     }
 }
 
-template void EntryVector24<Entry24>::InsertFilledElements_00b157e0(void*, Entry24*, unsigned int, const Entry24&);
+template void EntryVector24<Entry24>::std_vector__Insert_n_20(void*, Entry24*, unsigned int, const Entry24&);
 }  // namespace fnv_00b157e0
 
 struct UnchangedBaseB160
@@ -4449,12 +4451,12 @@ struct AllocB160
     }
     void deallocate(unsigned int* _Ptr, unsigned int _Count);
 };
-unsigned int* __cdecl Object_ProcessAndReturnValue_00b177e0(unsigned int* _First, unsigned int* _Last, unsigned int* _Dest, AllocB160& _Al);
+unsigned int* __cdecl stdext_unchecked_uninitialized_copy_23(unsigned int* _First, unsigned int* _Last, unsigned int* _Dest, AllocB160& _Al);
 struct LateAllocB160 : AllocB160
 {
 };
 // src: GUESS 0x00b177e0 (confidence: low)
-inline unsigned int* __cdecl Object_ProcessAndReturnValue_00b177e0(unsigned int* _First, unsigned int* _Last, unsigned int* _Dest,
+inline unsigned int* __cdecl stdext_unchecked_uninitialized_copy_23(unsigned int* _First, unsigned int* _Last, unsigned int* _Dest,
                                           LateAllocB160&)
 {
     if (_Last < _First)
@@ -4477,12 +4479,12 @@ inline unsigned int* __cdecl Object_ProcessAndReturnValue_00b177e0(unsigned int*
         *_Target++ = *_Source++;
     return _Result;
 }
-void __cdecl Runtime_ProcessState_00b36b10(unsigned int* _First, unsigned int _Count, const unsigned int& _Val);
+void __cdecl stdext_unchecked_fill_n_2(unsigned int* _First, unsigned int _Count, const unsigned int& _Val);
 inline void __cdecl CopyBackwardB160(unsigned int*, unsigned int*, unsigned int*);
 template <class I, class O, class A>
 inline O CopyCoreB160(I _First, I _Last, O _Dest, A& _Al, ScalarTagB160, CheckedTagB160)
 {
-    return Object_ProcessAndReturnValue_00b177e0(_First, _Last, _Dest, _Al);
+    return stdext_unchecked_uninitialized_copy_23(_First, _Last, _Dest, _Al);
 }
 template <class I, class O>
 inline O CopyCoreB160(I _First, I _Last, O _Dest, LateAllocB160& _Al, ScalarTagB160, CheckedTagB160)
@@ -4491,7 +4493,7 @@ inline O CopyCoreB160(I _First, I _Last, O _Dest, LateAllocB160& _Al, ScalarTagB
     I copySource, copyStop;
     O copyTarget, copyResult;
     unsigned int copyCount, copyBlocks, copyTail, copyRemainder;
-    return Object_ProcessAndReturnValue_00b177e0(_First, _Last, _Dest, _Al);
+    return stdext_unchecked_uninitialized_copy_23(_First, _Last, _Dest, _Al);
 }
 template <class I, class O, class A> inline O UninitializedCopyB160(I _First, I _Last, O _Dest, A& _Al)
 {
@@ -4501,7 +4503,7 @@ template <class I, class O, class A> inline O UninitializedCopyB160(I _First, I 
 template <class I, class D, class T, class A>
 inline void FillCoreB160(I _First, D _Count, const T& _Val, A&, ScalarTagB160, CheckedTagB160)
 {
-    Runtime_ProcessState_00b36b10(_First, _Count, _Val);
+    stdext_unchecked_fill_n_2(_First, _Count, _Val);
 }
 template <class I, class D, class T, class A>
 inline void UninitializedFillB160(I _First, D _Count, const T& _Val, A& _Al)
@@ -4523,7 +4525,7 @@ template <class I, class T> inline void FillB160(I _First, I _Last, const T& _Va
 {
     FillRangeB160(CheckedBaseB160(_First), CheckedBaseB160(_Last), _Val);
 }
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 struct StringB160
 {
     unsigned int allocator;
@@ -4565,7 +4567,7 @@ struct BadAllocB160 : ExceptionB160
 };
 void* __cdecl operator new(unsigned int);
 // src: GUESS 0x00b16b00 (confidence: medium)
-inline unsigned int* __cdecl Object_AllocateElementStorage_00b16b00(unsigned int _Count, unsigned int)
+inline unsigned int* __cdecl std__Allocate_10(unsigned int _Count, unsigned int)
 {
     if (_Count <= 0)
         _Count = 0;
@@ -4575,7 +4577,7 @@ inline unsigned int* __cdecl Object_AllocateElementStorage_00b16b00(unsigned int
 }
 inline void AllocB160::deallocate(unsigned int* _Ptr, unsigned int _Count)
 {
-    FormHeapFreeAndLog_00401030(_Ptr);
+    OperatorDelete(_Ptr);
 }
 struct IteratorB160
 {
@@ -4615,7 +4617,7 @@ struct ArrayB160
         DestroyRangeB160(_First, _Last, _Alval);
     }
 // src: GUESS 0x00b167e0 (confidence: low)
-    inline unsigned int* ProcessAndReturnValue_00b167e0(unsigned int* _Ptr, unsigned int _Count, const unsigned int& _Val)
+    inline unsigned int* std_vector__Ufill_5(unsigned int* _Ptr, unsigned int _Count, const unsigned int& _Val)
     {
         unsigned int* _First = _Ptr;
         unsigned int* _Last = _Ptr + _Count;
@@ -4634,11 +4636,11 @@ struct ArrayB160
             *_First++ = _Value;
         return _Last;
     }
-    void UpdateState_00b16070(IteratorB160 _Where, unsigned int _Count, const unsigned int& _Val);
+    void std_vector__Insert_n_21(IteratorB160 _Where, unsigned int _Count, const unsigned int& _Val);
 };
 // @fnv 0x00b16070
-// src: GUESS 0x00b16070 (confidence: low)
-void ArrayB160::UpdateState_00b16070(IteratorB160 _Where, unsigned int _Count, const unsigned int& _Val)
+// src: GUESS 0x00b16070 (confidence: high)
+void ArrayB160::std_vector__Insert_n_21(IteratorB160 _Where, unsigned int _Count, const unsigned int& _Val)
 {
     unsigned int _Capacity = capacity();
     if (_Count == 0)
@@ -4650,7 +4652,7 @@ void ArrayB160::UpdateState_00b16070(IteratorB160 _Where, unsigned int _Count, c
         _Capacity = max_size() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
         if (_Capacity < size() + _Count)
             _Capacity = size() + _Count;
-        unsigned int* _Newvec = Object_AllocateElementStorage_00b16b00(_Capacity, 0u);
+        unsigned int* _Newvec = std__Allocate_10(_Capacity, 0u);
         unsigned int* _Ptr = _Newvec;
         try
         {
@@ -4662,7 +4664,7 @@ void ArrayB160::UpdateState_00b16070(IteratorB160 _Where, unsigned int _Count, c
         catch (...)
         {
             _Destroy(_Newvec, _Ptr);
-            FormHeapFreeAndLog_00401030(_Newvec);
+            OperatorDelete(_Newvec);
             throw;
         }
         _Count += size();
@@ -4681,7 +4683,7 @@ void ArrayB160::UpdateState_00b16070(IteratorB160 _Where, unsigned int _Count, c
         _Ucopy(_Where.pointer, _Mylast, _Where.pointer + _Count);
         try
         {
-            ProcessAndReturnValue_00b167e0(_Mylast, _Count - (_Mylast - _Where.pointer), _Tmp);
+            std_vector__Ufill_5(_Mylast, _Count - (_Mylast - _Where.pointer), _Tmp);
         }
         catch (...)
         {
@@ -5218,8 +5220,8 @@ struct EUMB
     int unk14;
 };
 // @fnv 0x00b169c0
-// src: GUESS 0x00b169c0 (confidence: low)
-EUMB* __cdecl Object_ProcessAndReturnValue_00b169c0(EUMB* _First, EUMB* _Last, EUMB* _Dest)
+// src: GUESS 0x00b169c0 (confidence: high)
+EUMB* __cdecl stdext__Unchecked_move_backward_13(EUMB* _First, EUMB* _Last, EUMB* _Dest)
 {
     return (_Move_backward_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                                 _Move_catS(_Dest), _Range_checked_iterator_tagS()));
@@ -5606,8 +5608,8 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00b16dc0
-// src: GUESS 0x00b16dc0 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00b16dc0(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00b16dc0 (confidence: high)
+ElemMOVE* __cdecl stdext__Unchecked_uninitialized_move_18(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
@@ -6102,8 +6104,8 @@ struct E6EC0
     int unk14;
 };
 // @fnv 0x00b16ec0
-// src: GUESS 0x00b16ec0 (confidence: low)
-E6EC0* __cdecl Object_ProcessAndReturnValue_00b16ec0(E6EC0* _First, E6EC0* _Last, E6EC0* _Dest, random_access_iterator_tagS _First_dest_cat,
+// src: GUESS 0x00b16ec0 (confidence: high)
+E6EC0* __cdecl std__Move_backward_opt_14(E6EC0* _First, E6EC0* _Last, E6EC0* _Dest, random_access_iterator_tagS _First_dest_cat,
                             _Undefined_move_tagS, _Range_checked_iterator_tagS)
 {
     return _Copy_backward_optS(_First, _Last, _Dest, _First_dest_cat, _Ptr_catS(_First, _Dest),
@@ -6127,7 +6129,7 @@ struct PartitionBounds
     __forceinline PartitionBounds(SortEntry** const& left, SortEntry** const& right) : first(left), second(right)
     {}
 };
-void __cdecl Runtime_UpdateState_00b17530(SortEntry** first, SortEntry** middle, SortEntry** last, SortPredicate pred);
+void __cdecl std__Median(SortEntry** first, SortEntry** middle, SortEntry** last, SortPredicate pred);
 __forceinline void SwapEntries(SortEntry** left, SortEntry** right)
 {
     if (left != right)
@@ -6138,12 +6140,12 @@ __forceinline void SwapEntries(SortEntry** left, SortEntry** right)
     }
 }
 // @fnv 0x00b16f70
-// src: GUESS 0x00b16f70 (confidence: low)
-PartitionBounds __cdecl Runtime_ProcessEntries_00b16f70(SortEntry** _First, SortEntry** _Last, SortPredicate _Pred)
+// src: XBOX_RETAIL_PDB 0x82830988
+PartitionBounds __cdecl std__Unguarded_partition(SortEntry** _First, SortEntry** _Last, SortPredicate _Pred)
 {
     SortPredicate compare = _Pred;
     SortEntry** _Mid = _First + (_Last - _First) / 2;
-    Runtime_UpdateState_00b17530(_First, _Mid, _Last - 1, _Pred);
+    std__Median(_First, _Mid, _Last - 1, _Pred);
     SortEntry** _Pfirst = _Mid;
     SortEntry** _Plast = _Pfirst + 1;
     while (_First < _Pfirst && !compare(*(_Pfirst - 1), *_Pfirst) && !compare(*_Pfirst, *(_Pfirst - 1)))
@@ -6686,8 +6688,8 @@ struct CompareD10
 };
 
 // @fnv 0x00b174c0
-// src: GUESS 0x00b174c0 (confidence: low)
-void __cdecl Object_ProcessState_00b174c0(NodeD10** _First, NodeD10** _Last, CompareD10 _Pred)
+// src: XBOX_DEBUG_PDB 0x8308f598
+void __cdecl std_make_heap(NodeD10** _First, NodeD10** _Last, CompareD10 _Pred)
 {
     if (1 < _Last - _First)
         _Make_heapS(_Checked_baseS(_First), _Checked_baseS(_Last), _Pred, _Dist_typeS(_First), _Val_typeS(_First));
@@ -6733,8 +6735,8 @@ template <class It, class Pr> inline void med3(It a, It b, It c, Pr pred)
 }
 
 // @fnv 0x00b17530
-// src: GUESS 0x00b17530 (confidence: low)
-void Runtime_UpdateState_00b17530(SortEntry** first, SortEntry** mid, SortEntry** last, SortPred pred)
+// src: XBOX_RETAIL_PDB 0x82830868
+void std__Median(SortEntry** first, SortEntry** mid, SortEntry** last, SortPred pred)
 {
     if (40 < last - first)
     {
@@ -6814,7 +6816,7 @@ inline U copyBackwardOpt(T first, T last, U dest, Category, ScalarTag, RangeTag)
     return result;
 }
 // src: GUESS 0x00b17ac0 (confidence: low)
-inline SortItem** __cdecl Object_ProcessAndReturnValue_00b17ac0(SortItem** first, SortItem** last, SortItem** dest)
+inline SortItem** __cdecl stdext_unchecked_copy_backward(SortItem** first, SortItem** last, SortItem** dest)
 {
     return copyBackwardOpt(checkedBase(first), checkedBase(last), dest, iterRandom(first, dest),
                            ptrCategory(first, dest), RangeTag());
@@ -6825,8 +6827,8 @@ inline bool keyBefore(SortItem* left, SortItem* right)
     return left->GetKey() > right->GetKey();
 }
 // @fnv 0x00b17630
-// src: GUESS 0x00b17630 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00b17630(SortItem** first, SortItem** last)
+// src: XBOX_DEBUG_PDB 0x8308f708
+void __cdecl std__Insertion_sort(SortItem** first, SortItem** last)
 {
     if (first != last)
     {
@@ -6837,7 +6839,7 @@ void __cdecl Runtime_ProcessEntries_00b17630(SortItem** first, SortItem** last)
             SortItem* _Val = *_Next;
             if (keyBefore(_Val, *first))
             {
-                Object_ProcessAndReturnValue_00b17ac0(first, _Next, ++_Next1);
+                stdext_unchecked_copy_backward(first, _Next, ++_Next1);
                 *first = _Val;
             }
             else
@@ -7352,8 +7354,8 @@ struct CompareD10
 };
 
 // @fnv 0x00b17980
-// src: GUESS 0x00b17980 (confidence: low)
-void __cdecl Object_ProcessEntries_00b17980(NodeD10** _First, int _Hole, int _Bottom, NodeD10* _Val, CompareD10 _Pred)
+// src: XBOX_RETAIL_PDB 0x82830410
+void __cdecl std__Adjust_heap(NodeD10** _First, int _Hole, int _Bottom, NodeD10* _Val, CompareD10 _Pred)
 {
     int _Top = _Hole;
     int _Idx = 2 * _Hole + 2;
@@ -7870,8 +7872,8 @@ struct CompareD10
 };
 
 // @fnv 0x00b17a60
-// src: GUESS 0x00b17a60 (confidence: low)
-void __cdecl Object_ProcessState_00b17a60(NodeD10** _First, NodeD10** _Last, CompareD10 _Pred)
+// src: GUESS 0x00b17a60 (confidence: high)
+void __cdecl std_pop_heap(NodeD10** _First, NodeD10** _Last, CompareD10 _Pred)
 {
     if (1 < _Last - _First)
         _Pop_heap_0S(_Checked_baseS(_First), _Checked_baseS(_Last), _Pred, _Val_typeS(_First));
@@ -7899,8 +7901,8 @@ inline void Construct(ElQ* p, const ElQ& v)
     ::new (vp) ElQ(v);
 }
 // @fnv 0x00b17c20
-// src: GUESS 0x00b17c20 (confidence: low)
-ElQ* Object_ProcessEntries_00b17c20(ElQ* first, ElQ* last, ElQ* dest)
+// src: GUESS 0x00b17c20 (confidence: high)
+ElQ* std__Uninit_copy_12(ElQ* first, ElQ* last, ElQ* dest)
 {
     ElQ* next = dest;
     try
@@ -7948,8 +7950,8 @@ struct CompareD10
 };
 
 // @fnv 0x00b17d10
-// src: GUESS 0x00b17d10 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00b17d10(NodeD10** _First, int _Hole, int _Top, NodeD10* _Val, CompareD10 _Pred)
+// src: XBOX_RETAIL_PDB 0x8282fd28
+void __cdecl std__Push_heap(NodeD10** _First, int _Hole, int _Top, NodeD10* _Val, CompareD10 _Pred)
 {
     for (int _Idx = (_Hole - 1) / 2; _Top < _Hole && _Pred(*(_First + _Idx), _Val); _Idx = (_Hole - 1) / 2)
     {
@@ -8103,13 +8105,14 @@ inline bool VecVal::buy(unsigned int cap)
     return s29 == cap;
 }
 
-struct FUN_00b17db0 : VecVal
+struct std_vector_View10 : VecVal // src: XBOX_RETAIL_PDB 0x82830fb0 (old: FUN_00b17db0)
 {
-    FUN_00b17db0();
+    std_vector_View10();
 };
 
 // @fnv 0x00b17db0
-FUN_00b17db0::FUN_00b17db0()
+// src: GUESS 0x00b17db0 (confidence: high)
+std_vector_View10::std_vector_View10()
 {
     buy(0);
 }
@@ -8180,7 +8183,7 @@ inline void FillByCategory(_OutIt _First, _Diff _Count, const _Ty& _Val, _OutCat
     FillLoop(CheckedBase(_First), _Count, _Val, RangeCheckedTag());
 }
 // src: GUESS 0x00b10cf0 (confidence: low)
-inline void __cdecl Runtime_ProcessState_00b10cf0(char* _First, unsigned int _Count, const char& _Val)
+inline void __cdecl stdext_unchecked_fill_n(char* _First, unsigned int _Count, const char& _Val)
 {
     FillByCategory(_First, _Count, _Val, IteratorCategory(_First), RangeCheckedTag());
 }
@@ -8189,7 +8192,7 @@ template <class _FwdIt, class _Diff, class _Tval, class _Alloc>
 inline void UninitializedFillDispatch(_FwdIt _First, _Diff _Count, const _Tval& _Val, _Alloc&, ScalarPointerTag,
                                       RangeCheckedTag)
 {
-    Runtime_ProcessState_00b10cf0(_First, _Count, _Val);
+    stdext_unchecked_fill_n(_First, _Count, _Val);
 }
 
 template <class _FwdIt, class _Diff, class _Tval, class _Alloc>
@@ -8201,12 +8204,12 @@ inline void UninitializedFill(_FwdIt _First, _Diff _Count, const _Tval& _Val, _A
 struct ByteFillHost
 {
     FillAllocator allocator;
-    char* __thiscall ProcessAndReturnValue_00b0f3c0(char* _Ptr, unsigned int _Count, const char& _Val);
+    char* __thiscall std_vector__Ufill_4(char* _Ptr, unsigned int _Count, const char& _Val);
 };
 
 // @fnv 0x00b0f3c0
-// src: GUESS 0x00b0f3c0 (confidence: low)
-char* __thiscall ByteFillHost::ProcessAndReturnValue_00b0f3c0(char* _Ptr, unsigned int _Count, const char& _Val)
+// src: GUESS 0x00b0f3c0 (confidence: high)
+char* __thiscall ByteFillHost::std_vector__Ufill_4(char* _Ptr, unsigned int _Count, const char& _Val)
 {
     UninitializedFill(_Ptr, _Count, _Val, allocator);
     return _Ptr + _Count;
@@ -8255,13 +8258,13 @@ struct VectorX10670 : public ContainerBaseAuxX10670
 class FUN_00b10670_It : public IteratorBaseAuxX10670
 {
   public:
-    FUN_00b10670_It& ProcessEntries_00b10670(int _Off);
+    FUN_00b10670_It& std__Vector_const_iterator_OperatorAddAssign_18(int _Off);
     ElemX10670* _Myptr;
 };
 
 // @fnv 0x00b10670
-// src: GUESS 0x00b10670 (confidence: low)
-FUN_00b10670_It& FUN_00b10670_It::ProcessEntries_00b10670(int _Off)
+// src: GUESS 0x00b10670 (confidence: high)
+FUN_00b10670_It& FUN_00b10670_It::std__Vector_const_iterator_OperatorAddAssign_18(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoX10670();
@@ -8712,8 +8715,8 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Myend;
 };
 // @fnv 0x00b10730
-// src: GUESS 0x00b10730 (confidence: low)
-unsigned char* __cdecl Runtime_UpdateState_00b10730(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest)
+// src: GUESS 0x00b10730 (confidence: medium)
+unsigned char* __cdecl stdext_unchecked_copy_12(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest)
 {
     return (_Copy_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                        _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS()));
@@ -9199,8 +9202,8 @@ inline _BidIt2 _Move_backward_optS(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest,
                                _Range_checked_iterator_tagS());
 }
 // @fnv 0x00b107a0
-// src: GUESS 0x00b107a0 (confidence: low)
-unsigned char* __cdecl Object_ProcessAndReturnValue_00b107a0(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest)
+// src: GUESS 0x00b107a0 (confidence: high)
+unsigned char* __cdecl stdext__Unchecked_move_backward_11(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest)
 {
     return (_Move_backward_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                                 _Move_catS(_Dest), _Range_checked_iterator_tagS()));
@@ -9695,8 +9698,8 @@ struct EUMB
     int unk14;
 };
 // @fnv 0x00b10890
-// src: GUESS 0x00b10890 (confidence: low)
-EUMB* __cdecl Runtime_EvaluateValue_00b10890(EUMB* _First, EUMB* _Last, EUMB* _Dest)
+// src: GUESS 0x00b10890 (confidence: high)
+EUMB* __cdecl stdext__Unchecked_move_backward_12(EUMB* _First, EUMB* _Last, EUMB* _Dest)
 {
     return (_Move_backward_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                                 _Move_catS(_Dest), _Range_checked_iterator_tagS()));
@@ -10182,8 +10185,8 @@ inline _BidIt2 _Move_backward_optS(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest,
                                _Range_checked_iterator_tagS());
 }
 // @fnv 0x00b10a60
-// src: GUESS 0x00b10a60 (confidence: low)
-unsigned char* __cdecl Object_ProcessAndReturnValue_00b10a60(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest,
+// src: GUESS 0x00b10a60 (confidence: high)
+unsigned char* __cdecl stdext__Unchecked_uninitialized_move_16(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest,
                                     allocatorS<unsigned char>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
@@ -10571,8 +10574,8 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00b10b00
-// src: GUESS 0x00b10b00 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00b10b00(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00b10b00 (confidence: high)
+ElemMOVE* __cdecl stdext__Unchecked_uninitialized_move_17(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
@@ -11068,8 +11071,8 @@ struct E0B80
     int unk18;
 };
 // @fnv 0x00b10b80
-// src: GUESS 0x00b10b80 (confidence: low)
-E0B80* __cdecl Object_ProcessAndReturnValue_00b10b80(E0B80* _First, E0B80* _Last, E0B80* _Dest, random_access_iterator_tagS _First_dest_cat,
+// src: GUESS 0x00b10b80 (confidence: high)
+E0B80* __cdecl std__Move_backward_opt_13(E0B80* _First, E0B80* _Last, E0B80* _Dest, random_access_iterator_tagS _First_dest_cat,
                             _Undefined_move_tagS, _Range_checked_iterator_tagS)
 {
     return _Copy_backward_optS(_First, _Last, _Dest, _First_dest_cat, _Ptr_catS(_First, _Dest),
@@ -11556,8 +11559,8 @@ inline _BidIt2 _Move_backward_optS(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest,
                                _Range_checked_iterator_tagS());
 }
 // @fnv 0x00b10d60
-// src: GUESS 0x00b10d60 (confidence: low)
-unsigned char* __cdecl Object_ProcessAndReturnValue_00b10d60(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest)
+// src: GUESS 0x00b10d60 (confidence: medium)
+unsigned char* __cdecl stdext_unchecked_uninitialized_copy_20(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
@@ -12072,12 +12075,12 @@ inline void unchecked_uninitialized_fill_nS(_FwdIt _First, _Diff _Count, const _
 class FUN_00b167e0_Vector : public vectorS<int>
 {
   public:
-    pointer ProcessAndReturnValue_00b167e0(pointer _Ptr, size_type _Count, const int& _Val);
+    pointer std_vector__Ufill_5(pointer _Ptr, size_type _Count, const int& _Val);
 };
 
 // @fnv 0x00b167e0
-// src: GUESS 0x00b167e0 (confidence: low)
-FUN_00b167e0_Vector::pointer FUN_00b167e0_Vector::ProcessAndReturnValue_00b167e0(pointer _Ptr, size_type _Count, const int& _Val)
+// src: GUESS 0x00b167e0 (confidence: high)
+FUN_00b167e0_Vector::pointer FUN_00b167e0_Vector::std_vector__Ufill_5(pointer _Ptr, size_type _Count, const int& _Val)
 {
     unchecked_uninitialized_fill_nS(_Ptr, _Count, _Val, this->_Alval);
     return (_Ptr + _Count);
@@ -12572,8 +12575,8 @@ struct EUMB
     int unk14;
 };
 // @fnv 0x00b16a10
-// src: GUESS 0x00b16a10 (confidence: low)
-EUMB* __cdecl Runtime_EvaluateValue_00b16a10(EUMB* _First, EUMB* _Last, EUMB* _Dest)
+// src: GUESS 0x00b16a10 (confidence: high)
+EUMB* __cdecl stdext__Unchecked_move_backward_14(EUMB* _First, EUMB* _Last, EUMB* _Dest)
 {
     return (_Move_backward_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                                 _Move_catS(_Dest), _Range_checked_iterator_tagS()));
@@ -13059,8 +13062,8 @@ inline _BidIt2 _Move_backward_optS(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest,
                                _Range_checked_iterator_tagS());
 }
 // @fnv 0x00b16a60
-// src: GUESS 0x00b16a60 (confidence: low)
-int* __cdecl Object_ProcessAndReturnValue_00b16a60(int* _First, int* _Last, int* _Dest)
+// src: GUESS 0x00b16a60 (confidence: high)
+int* __cdecl stdext__Unchecked_move_backward_15(int* _First, int* _Last, int* _Dest)
 {
     return (_Move_backward_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                                 _Move_catS(_Dest), _Range_checked_iterator_tagS()));
@@ -13447,8 +13450,8 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00b16e40
-// src: GUESS 0x00b16e40 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00b16e40(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00b16e40 (confidence: high)
+ElemMOVE* __cdecl stdext__Unchecked_uninitialized_move_19(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
@@ -13884,8 +13887,8 @@ inline _FwdIt unchecked_uninitialized_copyS(_InIt _First, _InIt _Last, _FwdIt _D
                           _Range_checked_iterator_tagS()));
 }
 // @fnv 0x00b177e0
-// src: GUESS 0x00b177e0 (confidence: low)
-int* __cdecl Object_ProcessAndReturnValue_00b177e0(int* _First, int* _Last, int* _Dest)
+// src: GUESS 0x00b177e0 (confidence: medium)
+int* __cdecl stdext_unchecked_uninitialized_copy_23(int* _First, int* _Last, int* _Dest)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
@@ -14295,15 +14298,15 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Myend;
 };
 // @fnv 0x00b17ac0
-// src: GUESS 0x00b17ac0 (confidence: low)
-int* __cdecl Object_ProcessAndReturnValue_00b17ac0(int* _First, int* _Last, int* _Dest)
+// src: GUESS 0x00b17ac0 (confidence: high)
+int* __cdecl stdext_unchecked_copy_backward(int* _First, int* _Last, int* _Dest)
 {
     return (_Copy_backward_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                                 _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS()));
 }
 }  // namespace fnv_00b17ac0
 
-class FUN_00b00bc0_cls
+class BSTaskletManager_View4 // src: XBOX_DEBUG_PDB 0x83009d08 (old: FUN_00b00bc0_cls)
 {
   public:
     virtual void v00();
@@ -14329,7 +14332,7 @@ class FUN_00b00bc0_cls
 // src: COMMUNITY 0x00b00bc0
 // pdb: BSTaskletManager::CloseTaskGroup | BSTaskletManager.obj | debug, upstream name already matches, high
 // pdb params: aGroup
-bool FUN_00b00bc0_cls::BSTaskletManager_CloseTaskGroup(void** aGroup)
+bool BSTaskletManager_View4::BSTaskletManager_CloseTaskGroup(void** aGroup)
 {
     return IsEnabled() && Get(aGroup) ? v1c(Get(aGroup)) : false;
 }
@@ -14668,7 +14671,7 @@ template <class T> struct SecureSequence : VectorStorage<T>
     T* end;
     SecureSequence() : VectorStorage<T>()
     {
-        UpdateState_00b0e730(0);
+        std_vector__Buy_9(0);
     }
     ~SecureSequence()
     {
@@ -14688,8 +14691,8 @@ template <class T> struct SecureSequence : VectorStorage<T>
         first = 0, last = 0, end = 0;
     }
 // @fnv 0x00b0e730
-// src: GUESS 0x00b0e730 (confidence: low)
-    bool UpdateState_00b0e730(unsigned int capacity)
+// src: GUESS 0x00b0e730 (confidence: high)
+    bool std_vector__Buy_9(unsigned int capacity)
     {
         first = 0, last = 0, end = 0;
         if (capacity == 0)
@@ -14719,7 +14722,7 @@ template struct SecureSequence<int>;
 
 namespace fnv_00b16950 {
 void __cdecl FUN_00ec7c56();
-void* __cdecl Object_ProcessEntries_00b16b60(void* first, void* last, unsigned n, unsigned char cat);
+void* __cdecl std__Sort(void* first, void* last, unsigned n, unsigned char cat);
 inline void DeadBig()
 {
     int a[73];
@@ -14733,8 +14736,8 @@ __forceinline bool Same(void* p, void* a)
     return p == a;
 }
 // @fnv 0x00b16950
-// src: GUESS 0x00b16950 (confidence: low)
-void* __cdecl Runtime_UpdateState_00b16950(void* a, void* b, void* c, void* d, unsigned char cat)
+// src: GUESS 0x00b16950 (confidence: high)
+void* __cdecl std_sort(void* a, void* b, void* c, void* d, unsigned char cat)
 {
     void* h1;
     void* h2;
@@ -14744,7 +14747,7 @@ void* __cdecl Runtime_UpdateState_00b16950(void* a, void* b, void* c, void* d, u
     void* pL5 = d;
     void* pF = b;
     DeadBig();
-    return Object_ProcessEntries_00b16b60(pF, pL5, c0, cat);
+    return std__Sort(pF, pL5, c0, cat);
 }
 }  // namespace fnv_00b16950
 
@@ -14767,20 +14770,20 @@ inline CatQ_ab9bc0 PtrCat_ab9bc0(ElQ_ab9bc0*&, ElQ_ab9bc0*&)
     CatQ_ab9bc0 c;
     return c;
 }
-void __cdecl Runtime_ProcessEntries_00ac20d0(ElQ_ab9bc0* _First, unsigned int _Count, const ElQ_ab9bc0& _Val, AlQ_ab9bc0& _Al, CatQ_ab9bc0,
+void __cdecl std__Uninit_fill_n_5(ElQ_ab9bc0* _First, unsigned int _Count, const ElQ_ab9bc0& _Val, AlQ_ab9bc0& _Al, CatQ_ab9bc0,
                           TagQ_ab9bc0);
 inline void UFillN_ab9bc0(ElQ_ab9bc0* _First, unsigned int _Count, const ElQ_ab9bc0& _Val, AlQ_ab9bc0& _Al)
 {
-    Runtime_ProcessEntries_00ac20d0(_First, _Count, _Val, _Al, PtrCat_ab9bc0(_First, _First), TagQ_ab9bc0());
+    std__Uninit_fill_n_5(_First, _Count, _Val, _Al, PtrCat_ab9bc0(_First, _First), TagQ_ab9bc0());
 }
-struct VecQ_ab9bc0;
+struct std_vector;
 struct CItQ_ab9bc0
 {
     void* _Myaux;
     ElQ_ab9bc0* _Myptr;
     CItQ_ab9bc0()
     {}
-    CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const VecQ_ab9bc0* _Pvector);
+    CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const std_vector* _Pvector);
     bool _Has() const
     {
         return _Myaux != 0;
@@ -14789,7 +14792,7 @@ struct CItQ_ab9bc0
     {
         return _Myaux == r._Myaux;
     }
-    CItQ_ab9bc0& UpdateState_00b16890(int _Off);
+    CItQ_ab9bc0& std__Vector_const_iterator_OperatorAddAssign_19(int _Off);
     int operator-(const CItQ_ab9bc0& _Right) const
     {
         if (!(_Has() && _Same(_Right)))
@@ -14801,11 +14804,11 @@ struct ItQ_ab9bc0 : CItQ_ab9bc0
 {
     ItQ_ab9bc0()
     {}
-    ItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const VecQ_ab9bc0* _Pvector) : CItQ_ab9bc0(_Ptr, _Pvector)
+    ItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const std_vector* _Pvector) : CItQ_ab9bc0(_Ptr, _Pvector)
     {}
     ItQ_ab9bc0& operator+=(int _Off)
     {
-        UpdateState_00b16890(_Off);
+        std__Vector_const_iterator_OperatorAddAssign_19(_Off);
         return *this;
     }
     ItQ_ab9bc0 operator+(int _Off) const
@@ -14815,7 +14818,7 @@ struct ItQ_ab9bc0 : CItQ_ab9bc0
         return (_Tmp += _Off);
     }
 };
-struct VecQ_ab9bc0
+struct std_vector // src: XBOX_DEBUG_PDB 0x83019990 (old: VecQ_ab9bc0)
 {
     void* _Myownedaux;
     int m04;
@@ -14836,7 +14839,7 @@ struct VecQ_ab9bc0
     {
         return ItQ_ab9bc0(_Myfirst, this);
     }
-    void InsertFilledElements_00b157e0(CItQ_ab9bc0 _Where, unsigned int _Count, const ElQ_ab9bc0& _Val);
+    void std_vector__Insert_n_20(CItQ_ab9bc0 _Where, unsigned int _Count, const ElQ_ab9bc0& _Val);
     ItQ_ab9bc0 end()
     {
         return ItQ_ab9bc0(_Mylast, this);
@@ -14846,9 +14849,9 @@ struct VecQ_ab9bc0
         UFillN_ab9bc0(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_ab9bc0 UpdateState_00b154d0(CItQ_ab9bc0 _Where, const ElQ_ab9bc0& _Val);
+    ItQ_ab9bc0 std_vector_insert_10(CItQ_ab9bc0 _Where, const ElQ_ab9bc0& _Val);
 };
-inline CItQ_ab9bc0::CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const VecQ_ab9bc0* _Pvector) : _Myaux(0)
+inline CItQ_ab9bc0::CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const std_vector* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
         ::FUN_00ec7c56();
@@ -14856,11 +14859,11 @@ inline CItQ_ab9bc0::CItQ_ab9bc0(ElQ_ab9bc0* _Ptr, const VecQ_ab9bc0* _Pvector) :
     _Myptr = _Ptr;
 }
 // @fnv 0x00b154d0
-// src: GUESS 0x00b154d0 (confidence: low)
-ItQ_ab9bc0 VecQ_ab9bc0::UpdateState_00b154d0(CItQ_ab9bc0 _Where, const ElQ_ab9bc0& _Val)
+// src: GUESS 0x00b154d0 (confidence: high)
+ItQ_ab9bc0 std_vector::std_vector_insert_10(CItQ_ab9bc0 _Where, const ElQ_ab9bc0& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    InsertFilledElements_00b157e0(_Where, 1, _Val);
+    std_vector__Insert_n_20(_Where, 1, _Val);
     return begin() + _Off;
 }
 
@@ -14880,11 +14883,11 @@ inline CatQ_aceeb1 PtrCat_aceeb1(ElQ_aceeb1*&, ElQ_aceeb1*&)
     CatQ_aceeb1 c;
     return c;
 }
-void __cdecl Runtime_ProcessEntries_00ac20d0(ElQ_aceeb1* _First, unsigned int _Count, const ElQ_aceeb1& _Val, AlQ_aceeb1& _Al, CatQ_aceeb1,
+void __cdecl std__Uninit_fill_n_5(ElQ_aceeb1* _First, unsigned int _Count, const ElQ_aceeb1& _Val, AlQ_aceeb1& _Al, CatQ_aceeb1,
                           TagQ_aceeb1);
 inline void UFillN_aceeb1(ElQ_aceeb1* _First, unsigned int _Count, const ElQ_aceeb1& _Val, AlQ_aceeb1& _Al)
 {
-    Runtime_ProcessEntries_00ac20d0(_First, _Count, _Val, _Al, PtrCat_aceeb1(_First, _First), TagQ_aceeb1());
+    std__Uninit_fill_n_5(_First, _Count, _Val, _Al, PtrCat_aceeb1(_First, _First), TagQ_aceeb1());
 }
 struct VecQ_aceeb1;
 inline void Dead2_r()
@@ -14906,7 +14909,7 @@ struct CItQ_aceeb1
     {
         return _Myaux == r._Myaux;
     }
-    CItQ_aceeb1& UpdateState_00b2e330(int _Off);
+    CItQ_aceeb1& std__Vector_const_iterator_OperatorAddAssign_23(int _Off);
     int operator-(const CItQ_aceeb1& _Right) const
     {
         if (!(_Has() && _Same(_Right)))
@@ -14922,7 +14925,7 @@ struct ItQ_aceeb1 : CItQ_aceeb1
     {}
     ItQ_aceeb1& operator+=(int _Off)
     {
-        UpdateState_00b2e330(_Off);
+        std__Vector_const_iterator_OperatorAddAssign_23(_Off);
         return *this;
     }
     ItQ_aceeb1 operator+(int _Off) const
@@ -14953,7 +14956,7 @@ struct VecQ_aceeb1
     {
         return ItQ_aceeb1(_Myfirst, this);
     }
-    void UpdateState_00b16070(CItQ_aceeb1 _Where, unsigned int _Count, const ElQ_aceeb1& _Val);
+    void std_vector__Insert_n_21(CItQ_aceeb1 _Where, unsigned int _Count, const ElQ_aceeb1& _Val);
     ItQ_aceeb1 end()
     {
         return ItQ_aceeb1(_Mylast, this);
@@ -14963,7 +14966,7 @@ struct VecQ_aceeb1
         UFillN_aceeb1(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_aceeb1 UpdateState_00b156b0(CItQ_aceeb1 _Where, const ElQ_aceeb1& _Val);
+    ItQ_aceeb1 std_vector_insert_11(CItQ_aceeb1 _Where, const ElQ_aceeb1& _Val);
 };
 inline CItQ_aceeb1::CItQ_aceeb1(ElQ_aceeb1* _Ptr, const VecQ_aceeb1* _Pvector) : _Myaux(0)
 {
@@ -14973,11 +14976,11 @@ inline CItQ_aceeb1::CItQ_aceeb1(ElQ_aceeb1* _Ptr, const VecQ_aceeb1* _Pvector) :
     _Myptr = _Ptr;
 }
 // @fnv 0x00b156b0
-// src: GUESS 0x00b156b0 (confidence: low)
-ItQ_aceeb1 VecQ_aceeb1::UpdateState_00b156b0(CItQ_aceeb1 _Where, const ElQ_aceeb1& _Val)
+// src: GUESS 0x00b156b0 (confidence: high)
+ItQ_aceeb1 VecQ_aceeb1::std_vector_insert_11(CItQ_aceeb1 _Where, const ElQ_aceeb1& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    UpdateState_00b16070(_Where, 1, _Val);
+    std_vector__Insert_n_21(_Where, 1, _Val);
     return begin() + _Off;
 }
 
@@ -15005,8 +15008,8 @@ inline void CheckedFillN(bool* first, unsigned int count, const bool& value, Fil
 }
 
 // @fnv 0x00b10cf0
-// src: GUESS 0x00b10cf0 (confidence: low)
-void __cdecl Runtime_ProcessState_00b10cf0(bool* first, unsigned int count, const bool& value)
+// src: GUESS 0x00b10cf0 (confidence: medium)
+void __cdecl stdext_unchecked_fill_n(bool* first, unsigned int count, const bool& value)
 {
     CheckedFillN(first, count, value, IteratorCategory(first), CheckedTag());
 }
@@ -15311,8 +15314,8 @@ inline pair<_RanIt, _RanIt> _Unguarded_partition(_RanIt _First, _RanIt _Last, _P
 }
 
 // @fnv 0x00b16b60
-// src: GUESS 0x00b16b60 (confidence: low)
-void __cdecl Object_ProcessEntries_00b16b60(SortEntry** first, SortEntry** last, int ideal, SortPred_b16b60 pred)
+// src: XBOX_RETAIL_PDB 0x828318b0
+void __cdecl std__Sort(SortEntry** first, SortEntry** last, int ideal, SortPred_b16b60 pred)
 {
     int count;
     for (; 32 < (count = last - first) && 0 < ideal;)
@@ -15321,12 +15324,12 @@ void __cdecl Object_ProcessEntries_00b16b60(SortEntry** first, SortEntry** last,
         ideal /= 2, ideal += ideal / 2;
         if (mid.first - first < last - mid.second)
         {
-            Object_ProcessEntries_00b16b60(first, mid.first, ideal, pred);
+            std__Sort(first, mid.first, ideal, pred);
             first = mid.second;
         }
         else
         {
-            Object_ProcessEntries_00b16b60(mid.second, last, ideal, pred);
+            std__Sort(mid.second, last, ideal, pred);
             last = mid.first;
         }
     }
@@ -15366,14 +15369,14 @@ struct OwnedPointerSequence
     {
         _Destroy_rangeS(_First, _Last, _Alval);
     }
-    void UpdateState_00b17f50();
+    void std_vector__Tidy_12();
 };
 
 // @fnv 0x00b17f50
-// src: GUESS 0x00b17f50 (confidence: low)
+// src: GUESS 0x00b17f50 (confidence: high)
 // pdb: std::_Destroy_range<std::allocator<std::vector<SFrondGuide,std::allocator<SFrondGuide> > > > | FrondEngine.obj | retail, object-file run extension, low
 // pdb params: _First, _Last, _Al
-void OwnedPointerSequence::UpdateState_00b17f50()
+void OwnedPointerSequence::std_vector__Tidy_12()
 {
     if (_Myfirst != 0)
     {
@@ -15502,7 +15505,7 @@ struct SplineCurve
     static void operator delete(void* p);
 };
 
-class FUN_00b17fd0
+class CFrondEngine_View2 // src: XBOX_RETAIL_PDB 0x8283deb8 (old: FUN_00b17fd0)
 {
   public:
     int unk00;
@@ -15523,12 +15526,13 @@ class FUN_00b17fd0
     float unk78;
     int unk7C;
     int unk80;
-    FUN_00b17fd0();
+    CFrondEngine_View2();
 };
 
 // @fnv 0x00b17fd0
+// src: XBOX_RETAIL_PDB 0x8283deb8
 // pdb: CFrondEngine::CFrondEngine | FrondEngine.obj | retail, string-set bridge, high
-FUN_00b17fd0::FUN_00b17fd0()
+CFrondEngine_View2::CFrondEngine_View2()
     : unk00(0), unk04(0), unk38(1), unk3C(2), unk44(4), unk48(1), unk4C(false), unk68(4), unk6C(1.0f), unk70(0.0f),
       unk74(0.0f), unk78(0.05f), unk7C(2), unk80(1)
 {

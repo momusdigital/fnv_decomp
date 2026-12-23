@@ -42,15 +42,15 @@ struct LandSaveGroup5391
 struct FUN_005391d0_class
 {
     TESObjectCELL* __thiscall BGSSaveFormBuffer_GetForm();
-    bool __thiscall TESObjectLAND_SavesBefore_005391d0(LandSaveGroup5391* apGroupFORM);
+    bool __thiscall TESObjectLAND_SavesBefore_2(LandSaveGroup5391* apGroupFORM);
 };
 
 // @fnv 0x005391d0
-// src: XBOX_PDB 0x005391d0
+// src: XBOX_RETAIL_PDB 0x82354950 (was XBOX_PDB)
 // pdb: TESObjectLAND::SavesBefore | TESLand.obj | retail, vtable slot, high
 // pdb params: apForm
 // pdb locals: bretval, pformcell, pcellchild, pref
-bool FUN_005391d0_class::TESObjectLAND_SavesBefore_005391d0(LandSaveGroup5391* apGroupFORM)
+bool FUN_005391d0_class::TESObjectLAND_SavesBefore_2(LandSaveGroup5391* apGroupFORM)
 {
     bool bretval = false;
     if (apGroupFORM && apGroupFORM->typeTag == DAT_01187020)

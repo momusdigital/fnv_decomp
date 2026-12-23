@@ -67,7 +67,7 @@ struct CoordConstIter
     CoordConstIter(float* ptr, const ContainerBase* pVec);
     void DoNothing();
     bool IsNotIdentical(const CoordConstIter& other) const;
-    float* ProcessEntries_0064dda0() const;
+    float* std__Vector_const_iterator_OperatorMultiply() const;
     CoordConstIter operator++(int)
     {
         DeadQ1();
@@ -106,12 +106,12 @@ struct CoordVec : ContainerBase
         return CoordIter(m_pHeadNode, this);
         DeadQ1();
     }
-    CoordConstIter EvaluateValue_0065fd10() const;
+    CoordConstIter std_vector_begin() const;
     CoordConstIter end() const
     {
         return CoordConstIter(m_last, this);
     }
-    CoordVec& ProcessEntries_00aaef90(const CoordVec& rhs);
+    CoordVec& FR2MatrixVTC_OperatorSubtractAssign(const CoordVec& rhs);
 };
 inline CoordConstIter::CoordConstIter(float* ptr, const ContainerBase* pVec)
 {
@@ -122,19 +122,19 @@ inline CoordConstIter::CoordConstIter(float* ptr, const ContainerBase* pVec)
     m_ptr = ptr;
 }
 // @fnv 0x00aaef90
-// src: GUESS 0x00aaef90 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83013738
 // pdb: FR2MatrixVTC<float>::operator-= | FanControls.obj | debug, object-file run extension, low
 // pdb params: m
 // pdb locals: dptr, md
-CoordVec& CoordVec::ProcessEntries_00aaef90(const CoordVec& rhs)
+CoordVec& CoordVec::FR2MatrixVTC_OperatorSubtractAssign(const CoordVec& rhs)
 {
     (m_rows == rhs.m_rows && m_cols == rhs.m_cols)
         ? (void)0
         : ReportAssertionViolation("d:\\_fallout3\\platforms\\common\\code\\sdk\\facegen\\matrixVT.hpp", 0x29e);
     CoordIter it2 = begin();
-    CoordConstIter it1 = rhs.EvaluateValue_0065fd10();
+    CoordConstIter it1 = rhs.std_vector_begin();
     for (; it2.IsNotIdentical(end()) && it1.IsNotIdentical(rhs.end()); it2++, it1++)
-        *it2.ProcessEntries_0064dda0() -= (*it1.ProcessEntries_0064dda0());
+        *it2.std__Vector_const_iterator_OperatorMultiply() -= (*it1.std__Vector_const_iterator_OperatorMultiply());
     return *this;
     DeadQ2();
 }
@@ -195,18 +195,18 @@ struct MatrixOps
         return rows;
     }
 // src: GUESS 0x0060b370 (confidence: low)
-    MatrixRow ForwardCall_0060b370(unsigned int i)
+    MatrixRow FR2MatrixVTC_OperatorIndex(unsigned int i)
     {
         return MatrixRow(&data[0] + i * rows, rows);
     }
-    MatrixOps ProcessEntries_00aaf110(unsigned int, unsigned int, unsigned int, unsigned int);
+    MatrixOps FR2MatrixVTC_subMatrix(unsigned int, unsigned int, unsigned int, unsigned int);
 };
 // @fnv 0x00aaf110
-// src: GUESS 0x00aaf110 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83013918
 // pdb: FR2MatrixVTC<float>::subMatrix | FanControls.obj | debug, object-file run extension, low
 // pdb params: firstRow, firstCol, numRowsSub, numColsSub
 // pdb locals: retval, i
-MatrixOps MatrixOps::ProcessEntries_00aaf110(unsigned int startColumn, unsigned int startRow, unsigned int columnCount,
+MatrixOps MatrixOps::FR2MatrixVTC_subMatrix(unsigned int startColumn, unsigned int startRow, unsigned int columnCount,
                                   unsigned int rowCount)
 {
     if (startRow >= 0 && startColumn >= 0)
@@ -224,7 +224,7 @@ MatrixOps MatrixOps::ProcessEntries_00aaf110(unsigned int startColumn, unsigned 
     {
         for (unsigned int column = 0; column < temporary.getColumns(); column++)
         {
-            copyColumn(&temporary.ForwardCall_0060b370(column)[0], &ForwardCall_0060b370(column + startColumn)[startRow],
+            copyColumn(&temporary.FR2MatrixVTC_OperatorIndex(column)[0], &FR2MatrixVTC_OperatorIndex(column + startColumn)[startRow],
                        temporary.getRows());
         }
     }

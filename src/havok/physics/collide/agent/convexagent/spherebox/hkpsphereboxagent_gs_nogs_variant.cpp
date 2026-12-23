@@ -23,11 +23,11 @@ struct Registry
 void hkpSphereBoxAgent_createBoxSphereAgent();
 void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetPenetrations();
 void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetClosestPoints();
-void Object_UpdateFields_00d3ac80();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void CreateD3C380Obj();
 void hkpSphereBoxAgent_staticGetPenetrations();
 void hkpSphereBoxAgent_staticGetClosestPoints();
-void Object_ProcessEntries_00daf8e0();
+void hkpIterativeLinearCastAgent_staticLinearCast();
 void __cdecl hkpSphereBoxAgent_registerAgent(Registry* dispatcher);
 extern float DAT_0104da48;
 extern void __cdecl hkpSphereBoxAgent_staticGetClosestPoints(void*, void*, int, void*);
@@ -41,7 +41,7 @@ struct S_00d3c3c0_Holder
     virtual void v10();
     virtual void v14(unsigned int idx, int arg);
 };
-struct S_00d3c3c0_Obj
+struct hkpSphereBoxAgent_View2 // src: XBOX_RETAIL_PDB 0x82a244c0 (old: S_00d3c3c0_Obj)
 {
     virtual void v00(int flag);
     int unk04;
@@ -74,10 +74,10 @@ class D3CF80CollectorBase
 
     bool m_bHit;
 };
-class D3CF80Collector : public D3CF80CollectorBase
+class hkpSymmetricAgentFlipBodyCollector_View : public D3CF80CollectorBase // src: EXE 0x010ce81c (old: D3CF80Collector)
 {
   public:
-    D3CF80Collector(int iFilter) : m_iFilter(iFilter)
+    hkpSymmetricAgentFlipBodyCollector_View(int iFilter) : m_iFilter(iFilter)
     {}
     virtual void AddCdPoint(const void* pkEvent);
 
@@ -86,11 +86,11 @@ class D3CF80Collector : public D3CF80CollectorBase
 class D3CF80Agent
 {
   public:
-    void ForwardToD3C440(void* pkA, void* pkB, void* pkInput, D3CF80Collector* pkCollector);
+    void ForwardToD3C440(void* pkA, void* pkB, void* pkInput, hkpSymmetricAgentFlipBodyCollector_View* pkCollector);
     void CollectFilteredEvents(void* bodyA, void* bodyB, void* input, int collector);
 };
 extern void __cdecl hkpSphereBoxAgent_staticGetPenetrations(int a, int b, int input, int d);
-extern char DAT_010ce81c[];
+extern char hkpSymmetricAgentFlipBodyCollector_vftable[]; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 struct FlipCollectorLocal
 {
     void* unk00;
@@ -105,7 +105,7 @@ struct CpuCallData
     unsigned int value;
 };
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct CpuObject
 {
     void hkpSphereBoxAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);

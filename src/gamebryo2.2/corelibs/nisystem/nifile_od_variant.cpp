@@ -4,11 +4,11 @@
 #include "nifile_packet.h"
 // The dispatch helper retains the original unoptimized request construction.
 
-class FUN_00afe9f0
+class BSSimpleArray_View467 // src: XBOX_DEBUG_PDB 0x83002ad8 (old: FUN_00afe9f0)
 {
   public:
-    FUN_00afe9f0(int aiFlags);
-    ~FUN_00afe9f0();
+    BSSimpleArray_View467(int aiFlags);
+    ~BSSimpleArray_View467();
     int unk00;
 };
 
@@ -21,14 +21,15 @@ void FileFinder_AccessFile();
 void __cdecl NiFile_SetFileCreateFunc(void (*apfnCallback)(const char*, int, unsigned int));
 void __cdecl NiFile_SetFileAccessFunc(void (*apfnCallback)());
 
-class FUN_00afdc60 : public FUN_00afe9f0
+class FileFinder_View3 : public BSSimpleArray_View467 // src: XBOX_RETAIL_PDB 0x82813bb0 (old: FUN_00afdc60)
 {
   public:
-    FUN_00afdc60(int aiArg1, int aiArg2, bool abFlag);
+    FileFinder_View3(int aiArg1, int aiArg2, bool abFlag);
 };
 
 // @fnv 0x00afdc60
-FUN_00afdc60::FUN_00afdc60(int aiArg1, int aiArg2, bool abFlag) : FUN_00afe9f0(0)
+// src: XBOX_RETAIL_PDB 0x82813bb0
+FileFinder_View3::FileFinder_View3(int aiArg1, int aiArg2, bool abFlag) : BSSimpleArray_View467(0)
 {
     int aiUnused[3];
     (void)aiUnused;

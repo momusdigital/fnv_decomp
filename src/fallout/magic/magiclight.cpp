@@ -115,10 +115,10 @@ template <> NiPointer<NiRefObject>::~NiPointer() FNV64_NIPOINTER_EXCEPTION_SPEC;
 template <> NiPointer<NiRefObject>& NiPointer<NiRefObject>::operator=(NiRefObject*) FNV64_NIPOINTER_EXCEPTION_SPEC;
 
 
-class FUN_0081bf80 : public S4ee810
+class MagicLight : public S4ee810 // src: XBOX_DEBUG_PDB 0x82b297d8 (old: FUN_0081bf80)
 {
   public:
-    FUN_0081bf80(int a, int b);
+    MagicLight(int a, int b);
     void Init(int a, int b);
 
     int m_iFadeIndex;
@@ -131,9 +131,10 @@ class FUN_0081bf80 : public S4ee810
 
 // Initialises the base with 0, clears the solution reference, sets scale to 1.0, clears the done flag and values, then calls Init(a, b).
 // @fnv 0x0081bf80
+// src: XBOX_RETAIL_PDB 0x825d17e0
 // pdb: MagicLight::MagicLight | MagicLight.obj | retail, call graph (shared callers), medium
 // pdb params: aiLightID, apRef
-FUN_0081bf80::FUN_0081bf80(int a, int b) : S4ee810(0)
+MagicLight::MagicLight(int a, int b) : S4ee810(0)
 {
     m_iFadeIndex = 0;
     m_kSolution.operator=(static_cast<NiRefObject*>(0));
@@ -197,7 +198,7 @@ void MagicLightObject::CreatePointLight(unsigned int auiFormID, NiNode* apNode)
         kDiffuseColor /= 255.0f;
         ((NiPointLight*)m_pMenuLight)->SetEffectColor(reinterpret_cast<const NiPoint3&>(kDiffuseColor));
         MLPoint3 kAttenuation(g_fMagicLightAttenuation, 0.0f, 0.0f);
-        ((NiPointLight*)m_pMenuLight)->FUN_0050dd50(reinterpret_cast<const NiPoint3&>(kAttenuation));
+        ((NiPointLight*)m_pMenuLight)->NiLight_SetSpecularColor(reinterpret_cast<const NiPoint3&>(kAttenuation));
         ((NiPointLight*)m_pMenuLight)->NiLight_SetDimmer(pLightForm->GetRadius());
         ShadowSceneNode* pShadowNode5 = MLGetShadowSceneNode(0);
         if (pShadowNode5)
@@ -207,31 +208,32 @@ void MagicLightObject::CreatePointLight(unsigned int auiFormID, NiNode* apNode)
     }
 }
 
-ShadowSceneNode* FUN_00450b80(int i);
-class FUN_00418f40 : public NiPointer<NiNode>
+ShadowSceneNode* BSShaderManager_GetShadowSceneNode(int i);
+class REFR_LIGHT_View : public NiPointer<NiNode> // src: XBOX_DEBUG_PDB 0x824c5268 (old: FUN_00418f40)
 {
   public:
-    ~FUN_00418f40();
+    ~REFR_LIGHT_View();
     using NiPointer<NiNode>::operator=;
 };
-class FUN_0081c240
+class MagicLight_View3 // src: XBOX_RETAIL_PDB 0x825d1508 (old: FUN_0081c240)
 {
   public:
     NiPointer<NiAVObject> m_pReferencedObject;
     unsigned int m_uiValue1;
-    FUN_00418f40 m_spNode;
-    ~FUN_0081c240();
+    REFR_LIGHT_View m_spNode;
+    ~MagicLight_View3();
 };
 // Calls the referenced object's virtual method and the shadow scene node with m_spNode, then clears the members.
 // @fnv 0x0081c240
+// src: XBOX_RETAIL_PDB 0x825d1508
 // pdb: MagicLight::~MagicLight | MagicLight.obj | retail, object-file run extension, low
 // pdb locals: pnode
-FUN_0081c240::~FUN_0081c240()
+MagicLight_View3::~MagicLight_View3()
 {
     if (m_pReferencedObject)
         static_cast<NiNode*>(m_pReferencedObject.operator->())->RemoveObject(m_spNode);
     m_pReferencedObject = 0;
-    ShadowSceneNode* pShadow = FUN_00450b80(0);
+    ShadowSceneNode* pShadow = BSShaderManager_GetShadowSceneNode(0);
     if (pShadow)
         pShadow->ShadowSceneNode_RemoveLight(m_spNode);
     m_spNode = 0;

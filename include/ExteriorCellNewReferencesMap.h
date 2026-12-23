@@ -10,6 +10,6 @@ class ExteriorCellNewReferencesMap
 {
 public:
     virtual ~ExteriorCellNewReferencesMap();
-    void* FUN_00855410(unsigned int flags);
-    void FUN_00855440();
+    void* ExteriorCellNewReferencesMap_ScalarDeletingDestructor(unsigned int flags);
+    void ExteriorCellNewReferencesMap_Destructor();
 };

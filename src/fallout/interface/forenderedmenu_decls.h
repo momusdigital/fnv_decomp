@@ -40,18 +40,18 @@ bool __cdecl RandomBoolean(float afPercentTrue);
 
 class ShadowSceneLight;
 class NiLight;
-ShadowSceneNode* FUN_00450b80(unsigned int);
+ShadowSceneNode* BSShaderManager_GetShadowSceneNode(unsigned int);
 struct NiRTTI;
-extern NiRTTI DAT_011f4a98;
+extern NiRTTI NiPointLight_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106104 (old: DAT_011f4a98)
 NiAVObject* NiDynamicCast(const NiRTTI*, NiAVObject*);
 int Warning(const char*, ...);
 
 
 #include "../../../include/SETTING_VALUE.h"
 #include "../../../include/SettingT_GameSettingCollection_.h"
-extern SettingT_GameSettingCollection_ DAT_011db44c;
-extern SettingT_GameSettingCollection_ DAT_011db470;
-extern SettingT_GameSettingCollection_ DAT_011db3d8;
+extern SettingT_GameSettingCollection_ fDefaultBlurRadius; // src: XBOX_RETAIL_PDB 0x83025d64 (old: DAT_011db44c)
+extern SettingT_GameSettingCollection_ fDefaultBlurIntensity; // src: XBOX_RETAIL_PDB 0x83025d70 (old: DAT_011db470)
+extern SettingT_GameSettingCollection_ sInterfaceScanlinesTexture; // src: XBOX_RETAIL_PDB 0x83025db8 (old: DAT_011db3d8)
 
 unsigned int NiShadeProperty_GetType();
 unsigned int NiMaterialProperty_GetType();

@@ -48,7 +48,7 @@ struct FUN_00d522b0_P
 extern void* __cdecl hkMemoryRouter_getInstance(void);
 extern void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
-struct FUN_00d522b0_cls
+struct hkpConstraintConstructionKit_View5 // src: XBOX_RETAIL_PDB 0x82a3e890 (old: FUN_00d522b0_cls)
 {
     int m_00;
     FUN_00d522b0_P* m_04;
@@ -60,7 +60,7 @@ struct FUN_00d522b0_cls
 // pdb: hkpConstraintConstructionKit::setAngularLimit | hkpConstraintConstructionKit.obj | retail, object-file gap fill, high
 // pdb params: axis, min, max
 // pdb locals: limit, assertBuf, ostr
-int FUN_00d522b0_cls::hkpConstraintConstructionKit_setAngularLimit(unsigned char axis, float aX, float aY)
+int hkpConstraintConstructionKit_View5::hkpConstraintConstructionKit_setAngularLimit(unsigned char axis, float aX, float aY)
 {
     FUN_00d522b0_Vec* pCmds = &m_04->m_cmds;
     FUN_00d522b0_Ctx* ctx = (FUN_00d522b0_Ctx*)hkMemoryRouter_getInstance();
@@ -99,7 +99,7 @@ int FUN_00d522b0_cls::hkpConstraintConstructionKit_setAngularLimit(unsigned char
     return iOldVertexCount;
 }
 
-struct FUN_00d52140_cls
+struct hkpConstraintConstructionKit // src: XBOX_RETAIL_PDB 0x82a3e508 (old: FUN_00d52140_cls)
 {
     int unk00;
     int unk04;
@@ -119,7 +119,7 @@ struct FUN_00d52140_cls
 // pdb: hkpConstraintConstructionKit::setPivotsHelper | hkpConstraintConstructionKit.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, pivot
 // pdb locals: attachB, attachA
-int FUN_00d52140_cls::hkpConstraintConstructionKit_setPivotsHelper(char* bodyA, char* bodyB, const LocalM128* pivot)
+int hkpConstraintConstructionKit::hkpConstraintConstructionKit_setPivotsHelper(char* bodyA, char* bodyB, const LocalM128* pivot)
 {
     hkVector4 t1;
     hkVector4 t2;

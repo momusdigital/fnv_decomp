@@ -7,5 +7,5 @@ class CombatActionFlee : public CombatAction
 {
 public:
     CombatActionFlee(COMBAT_ACTION type);
-    void Execute_0097cdb0(CombatController* apCombatController, int aiActionValue);
+    void CombatActionFlee_Execute(CombatController* apCombatController, int aiActionValue);
 };

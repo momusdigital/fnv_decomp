@@ -133,7 +133,7 @@ void TESSpellList::InitItem(TESForm* apOwner)
                                 reinterpret_cast<BSSimpleList<BGSPerkEntry*>*>(listCursor.previous)->GetNext());
                         }
                         if (spellTypes.leveled)
-                            TESSpellList_AddSpell_0048d210(spellTypes.leveled);
+                            TESSpellList_AddSpell_2(spellTypes.leveled);
                     }
                 }
             }
@@ -142,16 +142,17 @@ void TESSpellList::InitItem(TESForm* apOwner)
 }
 
 #include "../../include/BSSimpleList.h"
-struct FUN_0048d060 : public BaseFormComponent
+struct TESSpellList_View : public BaseFormComponent // src: EXE 0x0101d628 (old: FUN_0048d060)
 {
     BSSimpleList<int> a;
     BSSimpleList<int> b;
-    ~FUN_0048d060();
+    ~TESSpellList_View();
     void ClearComponent();
 };
 // @fnv 0x0048d060
+// src: XBOX_RETAIL_PDB 0x822d4ff8
 // pdb: TESSpellList::~TESSpellList | TESSpellList.obj | retail, call graph, high
-FUN_0048d060::~FUN_0048d060()
+TESSpellList_View::~TESSpellList_View()
 {
     ClearComponent();
 }
@@ -190,30 +191,30 @@ bool FloatValueProvider::TESSpellList_AddSpell(SpellItem* apSpellIn)
     if (((LH*)reinterpret_cast<BaseProcess*>(this)->BaseProcess::GetCurrentProcessData())->IsInList(apSpellIn))
         return false;
     ((LH*)reinterpret_cast<BaseProcess*>(this)->BaseProcess::GetCurrentProcessData())->AddHead(apSpellIn);
-    if (this == static_cast<FloatValueProvider*>((ZX2*)g_thePlayer->GetActorBase()) && !g_dataHandler->FUN_004516b0())
+    if (this == static_cast<FloatValueProvider*>((ZX2*)g_thePlayer->GetActorBase()) && !g_dataHandler->TESDataHandler_GetSaveLoad())
         g_thePlayer->OnSpellRemoved(apSpellIn);
     return true;
 }
 
 namespace fnv_0048d290 {
-struct FUN_0048d290_shell : public TESSpellList
+struct TESSpellList_View2 : public TESSpellList // src: XBOX_DEBUG_PDB 0x825a3f18 (old: FUN_0048d290_shell)
 {
-    bool TESSpellList_AddSpell_0048d290(TESForm*);
+    bool TESSpellList_AddSpell_3(TESForm*);
 };
 
 struct ZX2
 {
     bool TESSpellList_AddSpell(SpellItem*);
-    bool TESSpellList_AddSpell_0048d210(TESLevSpell*);
+    bool TESSpellList_AddSpell_2(TESLevSpell*);
 };
 // @fnv 0x0048d290
-// src: XBOX_PDB 0x0048d290
+// src: XBOX_DEBUG_PDB 0x825a3f18 (was XBOX_PDB)
 // pdb: TESSpellList::AddSpell | TESSpellList.obj | debug, call graph, high
 // pdb params: apSpellIn
 // pdb locals: pspell, pleveledSpell
-bool FUN_0048d290_shell::TESSpellList_AddSpell_0048d290(TESForm* apSpellIn)
+bool TESSpellList_View2::TESSpellList_AddSpell_3(TESForm* apSpellIn)
 {
-    if (g_dataHandler->FUN_004516b0())
+    if (g_dataHandler->TESDataHandler_GetSaveLoad())
     {
         ((ZX2*)this)->TESSpellList_AddSpell((SpellItem*)apSpellIn);
         return true;
@@ -223,7 +224,7 @@ bool FUN_0048d290_shell::TESSpellList_AddSpell_0048d290(TESForm* apSpellIn)
     if (pSpell)
         return ((ZX2*)this)->TESSpellList_AddSpell(pSpell);
     else if (pLevSpell)
-        return ((ZX2*)this)->TESSpellList_AddSpell_0048d210(pLevSpell);
+        return ((ZX2*)this)->TESSpellList_AddSpell_2(pLevSpell);
     return false;
 }
 }  // namespace fnv_0048d290
@@ -234,15 +235,16 @@ struct TesspelllistListNodeView
     ActorPackageContext*& _ref_006815c0();
     TesspelllistListNodeView* _ref_00726070();
 };
-struct Holder_0048d830 : BaseProcess
+struct TESSpellList_View4 : BaseProcess // src: XBOX_DEBUG_PDB 0x825a4660 (old: Holder_0048d830)
 {
-    bool ContainsPackage(ActorPackageContext* apSpell);
+    bool TESSpellList_HasSpell(ActorPackageContext* apSpell);
 };
 // @fnv 0x0048d830
+// src: XBOX_DEBUG_PDB 0x825a4660
 // pdb: TESSpellList::HasSpell | TESSpellList.obj | debug, call graph, high
 // pdb params: apSpell
 // pdb locals: pList, spell
-bool Holder_0048d830::ContainsPackage(ActorPackageContext* apSpell)
+bool TESSpellList_View4::TESSpellList_HasSpell(ActorPackageContext* apSpell)
 {
     TesspelllistListNodeView* node = reinterpret_cast<TesspelllistListNodeView*>(BaseProcess::GetCurrentProcessData());
     while (node)
@@ -277,20 +279,20 @@ bool FUN_0048d880_shell::ContainsListItem(void* item)
     return false;
 }
 
-struct Helper00905330
+struct BSSimpleList_View34 // src: XBOX_RETAIL_PDB 0x822af2b8 (confidence: medium) (old: Helper00905330)
 {
-    void _ref_00905330(int&);
+    void BSSimpleList_Remove(int&);
 };
-struct Host0048d8d0 : BaseProcess
+struct TESSpellList_View5 : BaseProcess // src: XBOX_RETAIL_PDB 0x822d4fc0 (old: Host0048d8d0)
 {
     void ForwardToHelper(int);
 };
 // @fnv 0x0048d8d0
 // pdb: TESSpellList::RemoveSpell | TESSpellList.obj | debug, call graph, medium
 // pdb params: apSpell
-void Host0048d8d0::ForwardToHelper(int a)
+void TESSpellList_View5::ForwardToHelper(int a)
 {
-    ((Helper00905330*)BaseProcess::GetCurrentProcessData())->_ref_00905330(a);
+    ((BSSimpleList_View34*)BaseProcess::GetCurrentProcessData())->BSSimpleList_Remove(a);
 }
 
 struct SpellListHandle
@@ -301,7 +303,7 @@ struct SpellListHandle
 struct SpellListTask
 {
     SpellListHandle* GetOffsetC(TESLevSpell*& spell);
-    bool TESSpellList_AddSpell_0048d210(TESLevSpell* apSpellIn);
+    bool TESSpellList_AddSpell_2(TESLevSpell* apSpellIn);
 };
 struct PlayerBaseData
 {
@@ -345,10 +347,10 @@ struct PlayerProcessAccessor
     PlayerProcess* FUN_004181e0();
 };
 // @fnv 0x0048d210
-// src: XBOX_PDB 0x0048d210
+// src: XBOX_DEBUG_PDB 0x825a3e48 (was XBOX_PDB)
 // pdb: TESSpellList::AddSpell | TESSpellList.obj | debug, call graph, high
 // pdb params: apSpellIn
-bool SpellListTask::TESSpellList_AddSpell_0048d210(TESLevSpell* apSpellIn)
+bool SpellListTask::TESSpellList_AddSpell_2(TESLevSpell* apSpellIn)
 {
     if (!apSpellIn)
         return false;
@@ -445,14 +447,15 @@ struct LoadedSpells
     void* vtable;
     LoadedList spells;
     LoadedList leveledSpells;
-    void LoadSpellList(unsigned int, unsigned int);
+    void TESSpellList_LoadGame(unsigned int, unsigned int);
 };
 // Reads a spell-list block from the save buffer, clearing and refilling the spell and leveled-spell lists and warning on header or size mismatches.
 // @fnv 0x0048dca0
+// src: XBOX_RETAIL_PDB 0x822d4728
 // pdb: TESSpellList::LoadGame | TESSpellList.obj | retail, string-set bridge, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: icount, istartBufferPosition, iblockSize, i, iblockHeader, pheader, pform, ispellID, pspell, pleveledSpell, badd, icurrentBufferPosition
-void LoadedSpells::LoadSpellList(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void LoadedSpells::TESSpellList_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     int p;
     if (aiFlags & 16)
@@ -492,7 +495,7 @@ void LoadedSpells::LoadSpellList(unsigned int aiFlags, unsigned int aiCurrentFla
         for (p = 0; p < i; p++)
         {
             unsigned int b;
-            g_TESSaveLoadGame->FUN_00857aa0(&b, 4);
+            g_TESSaveLoadGame->TESSaveLoadGame_LoadNumericID(&b, 4);
             SpellItem* q = dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(b));
             TESLevSpell* cf = dynamic_cast<TESLevSpell*>(TESForm_GetFormByNumericID(b));
             if (q)
@@ -561,7 +564,7 @@ struct TESSpellListShell : TESSpellList
     TesspelllistListNodeView* _ref_00717e50();
     void TESSpellList_Save();
 };
-void __cdecl TESForm_AddChunk_00485910(unsigned int type, unsigned int formId);
+void __cdecl TESForm_AddChunk_4(unsigned int type, unsigned int formId);
 // @fnv 0x0048d330
 // src: XBOX_DEBUG_PDB 0x0048d330 (was COMMUNITY)
 // pdb: TESSpellList::Save | TESSpellList.obj | debug, call graph, high
@@ -576,7 +579,7 @@ void TESSpellListShell::TESSpellList_Save()
         if (!IsDeleted(reinterpret_cast<TESForm*>(spell)))
         {
             currentSpell = reinterpret_cast<TESForm*>(spell)->GetFormID();
-            TESForm_AddChunk_00485910(0x4f4c5053, currentSpell);
+            TESForm_AddChunk_4(0x4f4c5053, currentSpell);
         }
         currentLeveledSpell = currentLeveledSpell->_ref_00726070();
     }
@@ -588,7 +591,7 @@ void TESSpellListShell::TESSpellList_Save()
             if (!IsDeleted(reinterpret_cast<TESForm*>(formId)))
             {
                 unsigned int leveledFormId = reinterpret_cast<TESForm*>(formId)->GetFormID();
-                TESForm_AddChunk_00485910(0x4f4c5053, leveledFormId);
+                TESForm_AddChunk_4(0x4f4c5053, leveledFormId);
             }
             leveledSpell = leveledSpell->_ref_00726070();
         }
@@ -606,13 +609,13 @@ class TimeGlobal
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-class GlobalObject_0045cf30
+class SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
   public:
     unsigned char* Bool();
 };
 
-extern GlobalObject_0045cf30 g_011de4e8;
+extern SettingT_View bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 
 class ActorMagicSpellList
 {
@@ -632,15 +635,16 @@ extern "C" void ProgramFlow(const char* fmt, ...);
 class TESSpellList_Target : public TESSpellList
 {
   public:
-    void SaveSpellList(unsigned int aiFlags);
+    void TESSpellList_SaveGame(unsigned int aiFlags);
 };
 
 // If flags has bit 0x10, writes a BLOCK header and the spell count plus each spell's form ID to the save stream, with optional timing diagnostics.
 // @fnv 0x0048da20
+// src: XBOX_RETAIL_PDB 0x822d40a0
 // pdb: TESSpellList::SaveGame | TESSpellList.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: icount, itempStartPosition, iblockSize, pcount, pblockSize, iblockHeader, plist, pspell, ispellID, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void TESSpellList_Target::SaveSpellList(unsigned int aiFlags)
+void TESSpellList_Target::TESSpellList_SaveGame(unsigned int aiFlags)
 {
     if (aiFlags & 0x10)
     {
@@ -663,7 +667,7 @@ void TESSpellList_Target::SaveSpellList(unsigned int aiFlags)
         unsigned int posNow1;
 
         startPosData = reinterpret_cast<TimeGlobal*>(g_TESSaveLoadGame)->GetTimeStamp();
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
             startPosData = reinterpret_cast<TimeGlobal*>(g_TESSaveLoadGame)->GetTimeStamp();
 
         if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
@@ -707,7 +711,7 @@ void TESSpellList_Target::SaveSpellList(unsigned int aiFlags)
 
         *pNumSpells = spellCount1;
 
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
         {
             currentPos1 = reinterpret_cast<TimeGlobal*>(g_TESSaveLoadGame)->GetTimeStamp();
             createdObj2 = reinterpret_cast<TES*>(g_TESSaveLoadGame)->GetHitSound();
@@ -751,7 +755,7 @@ struct SpellNode
 
 struct SpellListAccess : TESSpellList
 {
-    SpellNode* FUN_00717e50();
+    SpellNode* FOHUDEffectManager_GetPacker();
     void TESSpellList_CopyComponent(BaseFormComponent* apCopyFC);
 };
 
@@ -769,8 +773,8 @@ void SpellListAccess::TESSpellList_CopyComponent(BaseFormComponent* apCopyFC)
 
     FreeSpellList();
 
-    SpellNode* f = reinterpret_cast<SpellListAccess*>(a)->FUN_00717e50();
-    SpellNode* b = FUN_00717e50();
+    SpellNode* f = reinterpret_cast<SpellListAccess*>(a)->FOHUDEffectManager_GetPacker();
+    SpellNode* b = FOHUDEffectManager_GetPacker();
     void* d;
     while (f != 0)
     {
@@ -800,17 +804,17 @@ struct S0048d8f0_Record
     unsigned char unk04;
     unsigned char flags[4];
 };
-struct S0048d8f0_SaveGame
+struct TESSaveLoadGame_View17 // src: XBOX_DEBUG_PDB 0x82ba6348 (old: S0048d8f0_SaveGame)
 {
     bool TESSaveLoadGame_UseSaveGameBlocks();
     S0048d8f0_Record* FUN_004fd3e0();
 };
-extern S0048d8f0_SaveGame* DAT_011de45c;
-struct S0048d8f0_SettingStub
+extern TESSaveLoadGame_View17* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+struct Setting_View46 // src: XBOX_DEBUG_PDB 0x824aeed8 (old: S0048d8f0_SettingStub)
 {
     unsigned char* Bool();
 };
-extern S0048d8f0_SettingStub g_011de4e8;
+extern Setting_View46 bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 struct S0048d8f0_FormStub
 {
     virtual void vfn_0();
@@ -899,7 +903,7 @@ struct S0048d8f0_SizedList
     S0048d8f0_SizedList* next;
     int GetSize();
 };
-struct S0048d8f0_SpellListSaveSizer
+struct TESSpellList_View6 // src: XBOX_RETAIL_PDB 0x822d3f60 (old: S0048d8f0_SpellListSaveSizer)
 {
     void* vtable;
     S0048d8f0_SizedList spells;
@@ -913,13 +917,13 @@ struct S0048d8f0_SpellListSaveSizer
 // pdb: TESSpellList::GetSaveSize | TESSpellList.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
 // pdb locals: isize, itempStartSize, pheader, pform
-unsigned short S0048d8f0_SpellListSaveSizer::TESSpellList_GetSaveSize(unsigned int aiFlags)
+unsigned short TESSpellList_View6::TESSpellList_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short size = 0;
     if (aiFlags & 0x10)
     {
         unsigned short start = size;
-        if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+        if (pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
         {
             size += 4;
             size += 2;
@@ -927,9 +931,9 @@ unsigned short S0048d8f0_SpellListSaveSizer::TESSpellList_GetSaveSize(unsigned i
         size += 2;
         size += spells.GetSize() * 4;
         size += leveledSpells.GetSize() * 4;
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
         {
-            S0048d8f0_Record* record = DAT_011de45c->FUN_004fd3e0();
+            S0048d8f0_Record* record = pSaveLoadGameOLD->FUN_004fd3e0();
             if (record)
             {
                 S0048d8f0_FormStub* form = LookupSaveForm(record->id);

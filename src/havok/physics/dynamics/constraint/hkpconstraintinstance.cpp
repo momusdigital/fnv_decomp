@@ -205,7 +205,7 @@ int __fastcall hkpConstraintInstance_getSimulationIsland(const hkpConstraintInst
 hkpConstraintData* __cdecl hkpConstraintDataCloningUtil_deepClone(const hkpConstraintData* data) throw();
 hkpConstraintData* __cdecl hkpConstraintDataCloningUtil_cloneIfCanHaveMotors(const hkpConstraintData* data) throw();
 
-class FUN_00cf3ea0 : public hkpConstraintInstance
+class hkpConstraintInstance_View4 : public hkpConstraintInstance // src: EXE 0x010cc040 (old: FUN_00cf3ea0)
 {
   public:
     static __forceinline void* operator new(unsigned int uiSize) throw()
@@ -215,7 +215,7 @@ class FUN_00cf3ea0 : public hkpConstraintInstance
         return p;
     }
     static void operator delete(void* p) throw();
-    FUN_00cf3ea0(hkpEntity* pkEntityA, hkpEntity* pkEntityB, hkpConstraintData* pkData,
+    hkpConstraintInstance_View4(hkpEntity* pkEntityA, hkpEntity* pkEntityB, hkpConstraintData* pkData,
                  ConstraintPriority ePriority) throw();
 };
 
@@ -227,11 +227,11 @@ static inline hkpConstraintData* getCloneData(const hkpConstraintInstance* insta
 
 // Creates a new constraint instance from this one according to eMode, copying the name and returning the new instance.
 // @fnv 0x00cf3fa0
-// src: HAVOK_LIB 0x00cf3fa0
+// src: XBOX_RETAIL_PDB 0x82a026e8 (was HAVOK_LIB)
 // pdb: hkpConstraintInstance::clone | hkpConstraintInstance.obj | retail, call graph (shared callers), high
 // pdb params: newEntityA, newEntityB, mode
 // pdb locals: assertBuf, ostr
-hkpConstraintInstance* hkpConstraintInstance::clone_00cf3fa0(hkpEntity* newEntityA, hkpEntity* newEntityB,
+hkpConstraintInstance* hkpConstraintInstance::hkpConstraintInstance_clone(hkpEntity* newEntityA, hkpEntity* newEntityB,
                                                                int mode) const throw()
 {
     hkpConstraintInstance* pkInstance;
@@ -240,11 +240,11 @@ hkpConstraintInstance* hkpConstraintInstance::clone_00cf3fa0(hkpEntity* newEntit
         if (isConstrainedToWorld().m_cBooleanValue)
         {
             hkpConstraintData* pkData = hkpConstraintDataCloningUtil_deepClone(getCloneData(this));
-            pkInstance = new FUN_00cf3ea0(newEntityA, 0, pkData, getPriority());
+            pkInstance = new hkpConstraintInstance_View4(newEntityA, 0, pkData, getPriority());
             pkData->removeReference();
         }
         else
-            pkInstance = new FUN_00cf3ea0(newEntityA, newEntityB, getCloneData(this), getPriority());
+            pkInstance = new hkpConstraintInstance_View4(newEntityA, newEntityB, getCloneData(this), getPriority());
     }
     else if (mode == CLONE_DATAS_WITH_MOTORS)
     {
@@ -252,20 +252,20 @@ hkpConstraintInstance* hkpConstraintInstance::clone_00cf3fa0(hkpEntity* newEntit
         if (!pkData)
         {
             pkData = getCloneData(this);
-            pkData->FUN_00c90510();
+            pkData->hkReferencedObject_addReference();
         }
-        pkInstance = new FUN_00cf3ea0(newEntityA, newEntityB, pkData, getPriority());
+        pkInstance = new hkpConstraintInstance_View4(newEntityA, newEntityB, pkData, getPriority());
         pkData->removeReference();
     }
     else
-        pkInstance = new FUN_00cf3ea0(newEntityA, newEntityB, getCloneData(this), getPriority());
+        pkInstance = new hkpConstraintInstance_View4(newEntityA, newEntityB, getCloneData(this), getPriority());
     pkInstance->m_name.Assign((const char*)((hkUlong)m_name.m_stringAndFlag & ~1));
     return pkInstance;
 }
 
 namespace fnv_00cf40b0 {
-extern void* DAT_010cc040;
-extern void* DAT_0102e388;
+extern void* hkpConstraintInstance_vftable; // src: EXE 0x010cc040 (old: DAT_010cc040)
+extern void* hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 void __cdecl hkpConstraintCallbackUtil_fireConstraintDeleted(void*) throw();
 static inline void hkDeallocate(void* p, int size) throw()
@@ -279,7 +279,7 @@ static inline void hkDeallocate(void* p, int size) throw()
 // pdb locals: assertBuf, ostr
 void __fastcall hkpConstraintInstance_dtor(hkpConstraintInstance* self)
 {
-    *(void**)self = &DAT_010cc040;
+    *(void**)self = &hkpConstraintInstance_vftable;
     hkpConstraintCallbackUtil_fireConstraintDeleted(self);
     if (self->m_entities[0])
         reinterpret_cast<hkReferencedObject*>(self->m_entities[0])->removeReference();
@@ -303,7 +303,7 @@ void __fastcall hkpConstraintInstance_dtor(hkpConstraintInstance* self)
         int capacity = self->m_listeners.m_iCapacityState & 0x3fff;
         hkDeallocate(self->m_listeners.m_data, capacity * 4);
     }
-    *(void**)self = &DAT_0102e388;
+    *(void**)self = &hkBaseObject_vftable;
 }
 }  // namespace fnv_00cf40b0
 
@@ -311,8 +311,9 @@ namespace fnv_00cf4160 {
 
 // Destructs the object, then frees it via operator delete when uiFlags has bit 0 set, and returns this.
 // @fnv 0x00cf4160
+// src: XBOX_RETAIL_PDB 0x82a02930
 // pdb: hkpConstraintInstance::`scalar deleting destructor' | hkpConstraintInstance.obj | retail, vtable slot, high
-hkpConstraintInstance* __fastcall FUN_00cf4160(hkpConstraintInstance* self, int, unsigned int uiFlags) throw()
+hkpConstraintInstance* __fastcall hkpConstraintInstance_ScalarDeletingDestructor(hkpConstraintInstance* self, int, unsigned int uiFlags) throw()
 {
     fnv_00cf40b0::hkpConstraintInstance_dtor(self);
     if (uiFlags & 1)
@@ -385,7 +386,7 @@ struct Matrix4f;
 struct CVector
 {
     LocalM128 m;
-    void setTransformedPos_00c7f640(Matrix4f*, CVector*);
+    void hkVector4_setTransformedPos(Matrix4f*, CVector*);
     void hkVector4_setRotatedDir(Matrix4f*, CVector*);
 };
 struct __declspec(align(16)) Matrix4f
@@ -414,12 +415,12 @@ struct ConstraintReference : ConstraintReferencedBase
     Matrix4f a, b, c, d;
     unsigned unk120;
     ConstraintReference* hkpMalleableConstraintData_getWrappedConstraintData();
-    void InitializeFields_00d541b0(CVector*, CVector*);
+    void hkpBallAndSocketConstraintData_setInBodySpace(CVector*, CVector*);
     void SetConstraintPivotFrames(CVector*, CVector*, CVector*, CVector*);
     void FUN_00cb8da0(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
     void SetBasis(CVector*, CVector*, CVector*);
-    void FUN_00d4fba0(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
-    void FUN_00cded30(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
+    void hkpPrismaticConstraintData_setInBodySpace(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
+    void hkpRagdollConstraintData_setInBodySpace(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
     void FUN_00d4e960(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
 };
 struct CPlaneData
@@ -447,7 +448,7 @@ struct CInstance
 };
 static __forceinline void point(CVector& v, Matrix4f* t)
 {
-    v.setTransformedPos_00c7f640(t, &v);
+    v.hkVector4_setTransformedPos(t, &v);
 }
 static __forceinline void rotate(CVector& v, Matrix4f* t)
 {
@@ -488,7 +489,7 @@ void CInstance::ApplyTransformToWorldConstraint(Matrix4f* apTransform)
             break;
         case 0:
             point(p->a.c1, apTransform);
-            p->InitializeFields_00d541b0(&p->a.c0, &p->a.c1);
+            p->hkpBallAndSocketConstraintData_setInBodySpace(&p->a.c0, &p->a.c1);
             return;
         case 1: {
             Matrix4f a, b;
@@ -527,7 +528,7 @@ void CInstance::ApplyTransformToWorldConstraint(Matrix4f* apTransform)
             point(bt, apTransform);
             rotate(bp, apTransform);
             rotate(ba, apTransform);
-            p->FUN_00d4fba0(&at, &bt, &ap, &bp, &aa, &ba);
+            p->hkpPrismaticConstraintData_setInBodySpace(&at, &bt, &ap, &bp, &aa, &ba);
             return;
         }
         case 7: {
@@ -540,7 +541,7 @@ void CInstance::ApplyTransformToWorldConstraint(Matrix4f* apTransform)
             point(b.c3, apTransform);
             rotate(b1, apTransform);
             rotate(tb.c0, apTransform);
-            p->FUN_00cded30(&a.c3, &b.c3, &ta.c1, &b1, &ta.c0, &tb.c0);
+            p->hkpRagdollConstraintData_setInBodySpace(&a.c3, &b.c3, &ta.c1, &b1, &ta.c0, &tb.c0);
             return;
         }
         case 8: {
@@ -582,10 +583,10 @@ struct TargetObj
 
 struct ReceiverObj
 {
-    void setTransformedPos_00c7f640(void* pTarget, hkVector4* pVec);
+    void hkVector4_setTransformedPos(void* pTarget, hkVector4* pVec);
 };
 
-class FUN_00cf3c90_cls
+class hkpConstraintInstance_View3 // src: XBOX_RETAIL_PDB 0x82a01cb0 (old: FUN_00cf3c90_cls)
 {
   public:
     char pad0[0xc];
@@ -603,14 +604,14 @@ class FUN_00cf3c90_cls
 // pdb: hkpConstraintInstance::getPivotsInWorld | hkpConstraintInstance.obj | retail, upstream name already matches, high
 // pdb params: pivotAinW, pivotBinW
 // pdb locals: pivotB, pivotA
-void FUN_00cf3c90_cls::hkpConstraintInstance_getPivotsInWorld(ReceiverObj* pivotAinW, ReceiverObj* pivotBinW)
+void hkpConstraintInstance_View3::hkpConstraintInstance_getPivotsInWorld(ReceiverObj* pivotAinW, ReceiverObj* pivotBinW)
 {
     LocalM128 vFirstVec = *(LocalM128*)GetDispatchTarget(m_obj0C);
     LocalM128 vSecondVec = *(LocalM128*)GetShapeData(m_obj0C);
 
     void* pSecondTargetPtr = m_target18->unk18;
-    pivotAinW->setTransformedPos_00c7f640(m_target14->unk18, reinterpret_cast<hkVector4*>(&vFirstVec));
-    pivotBinW->setTransformedPos_00c7f640(pSecondTargetPtr, reinterpret_cast<hkVector4*>(&vSecondVec));
+    pivotAinW->hkVector4_setTransformedPos(m_target14->unk18, reinterpret_cast<hkVector4*>(&vFirstVec));
+    pivotBinW->hkVector4_setTransformedPos(pSecondTargetPtr, reinterpret_cast<hkVector4*>(&vSecondVec));
 }
 
 union FUN_00cf3d00_Vec4
@@ -693,7 +694,7 @@ void __fastcall hkpConstraintInstance_setVirtualMassInverse(hkpConstraintInstanc
     hkpWorldConstraintUtil_addModifier(self, self->m_owner, buf);
 }
 
-extern char DAT_010cc040;
+extern char hkpConstraintInstance_vftable; // src: EXE 0x010cc040 (old: DAT_010cc040)
 
 // Sets the vtable pointer, zeroes most fields, sets m_6 to 1, m_1c to flag, m_1d to 1, m_26 to 0x8000, m_34 to -16, and calls m_28.Init().
 // @fnv 0x00cf3f40
@@ -703,7 +704,7 @@ extern char DAT_010cc040;
 hkpConstraintInstance* __fastcall hkpConstraintInstance_hkpConstraintInstance(hkpConstraintInstance* self, int, bool flag)
 {
     int z = 0;
-    *(void* volatile*)&*reinterpret_cast<void**>(self) = (void*)&DAT_010cc040;
+    *(void* volatile*)&*reinterpret_cast<void**>(self) = (void*)&hkpConstraintInstance_vftable;
     self->m_owner = 0;
     self->m_constraintModifiers = 0;
     *(volatile short*)&self->m_referenceCount = 1;

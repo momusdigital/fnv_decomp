@@ -5,20 +5,21 @@
 #include "../../../include/PathingRequest.h"
 #include "../../../include/PathingRequestClosePoint.h"
 
-extern float g_011c7b14_arg1;
+extern float TESWaterSystem_fSurfaceTileSize_arg1;
 
 // @fnv 0x006e3f30
 // pdb: PathingRequestClosePoint::PathingRequestClosePoint | PathingRequestClosePoint.obj | retail, call graph, high
 PathingRequestClosePoint::PathingRequestClosePoint() : PathingRequest()
 {
     fPointHeight = 128.0f;
-    m_fUnknownValue2 = g_011c7b14_arg1;
+    m_fUnknownValue2 = TESWaterSystem_fSurfaceTileSize_arg1;
 }
 
 // Runs the destructor and, when bit 0 of flags is set, frees the object with operator delete; returns this.
 // @fnv 0x006e3f70
+// src: XBOX_RETAIL_PDB 0x824ca6c8
 // pdb: PathingRequestClosePoint::`scalar deleting destructor' | PathingRequestClosePoint.obj | retail, vtable slot, high
-void* __thiscall PathingRequestClosePoint::FUN_006e3f70(unsigned int flags)
+void* __thiscall PathingRequestClosePoint::PathingRequestClosePoint_ScalarDeletingDestructor(unsigned int flags)
 {
     this->PathingRequestClosePoint::~PathingRequestClosePoint();
     if (flags & 1)

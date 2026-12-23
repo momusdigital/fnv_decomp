@@ -30,7 +30,7 @@ void AssociatedItemEffect::LoadGame(Actor* apActor)
 {
     unsigned int iformID;
     ActiveEffect::LoadGame(apActor);
-    g_TESSaveLoadGame->FUN_00857aa0(&iformID, 4u);
+    g_TESSaveLoadGame->TESSaveLoadGame_LoadNumericID(&iformID, 4u);
     pAssociatedItem = reinterpret_cast<TESForm*>(iformID);
 }
 
@@ -56,7 +56,7 @@ void AssociatedItemEffect::SaveGame(Actor* apActor)
     ActiveEffect::SaveGame(apActor);
     unsigned int iformID = 0;
     if (pAssociatedItem)
-        iformID = pAssociatedItem->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        iformID = pAssociatedItem->TESForm_GetFormID();
     g_TESSaveLoadGame->TESSaveLoadGame_SaveNumericID(&iformID, 4u);
 }
 

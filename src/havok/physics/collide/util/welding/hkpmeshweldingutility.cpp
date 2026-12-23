@@ -87,7 +87,7 @@ struct ComparisonResult
     }
 };
 // src: GUESS 0x00ddcda0 (confidence: low)
-__declspec(noinline) ComparisonResult Object_CompareField08_00ddcda0(const Record& left, const Record& right)
+__declspec(noinline) ComparisonResult OperatorLess(const Record& left, const Record& right)
 {
     return ComparisonResult(left.key > right.key);
 }
@@ -110,9 +110,9 @@ void hkAlgorithm_quickSortRecursive_struct_hkEntry_class_hkAlgorithm_less_struct
     __declspec(align(16)) Record pivotRecord = records[(left + right) >> 1];
     do
     {
-        while (Object_CompareField08_00ddcda0(records[i], pivotRecord))
+        while (OperatorLess(records[i], pivotRecord))
             ++i;
-        while (Object_CompareField08_00ddcda0(pivotRecord, records[j]))
+        while (OperatorLess(pivotRecord, records[j]))
             --j;
         if (j >= i)
         {
@@ -166,7 +166,7 @@ struct S_00ddecf0_Array
     void ForwardCall_00ddecd0(hkMemoryAllocator& heap, int index, const S_00ddecf0_Key& key);
 };
 
-struct S_00ddecf0
+struct hkHistogram // src: XBOX_RETAIL_PDB 0x82ae2a78 (confidence: medium) (old: S_00ddecf0)
 {
     int unk0;
     S_00ddecf0_Array m_keys;
@@ -177,7 +177,7 @@ struct S_00ddecf0
 // pdb: hkHistogram::addEntry | hkpMeshWeldingUtility.obj | retail, object-file run extension, low
 // pdb params: lo, hi, value
 // pdb locals: entry
-void S_00ddecf0::InsertKey(float t, float a, float b)
+void hkHistogram::InsertKey(float t, float a, float b)
 {
     int n = m_keys.m_iElementCount;
     for (int i = 0; i < n; i++)
@@ -245,7 +245,7 @@ struct Mgr
     virtual void Read(bool* out, unsigned int hash);
 };
 
-extern Mgr* DAT_01268360;
+extern Mgr* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 __declspec(align(16)) struct QueryBuffer
 {
@@ -392,10 +392,10 @@ bool* CheckSubQueries(bool* result, void* key, hkpShape* self)
     const hkpShape* sub = self->GetShapeContainer()->GetShapeForKey(
         reinterpret_cast<hkpShapeKey>(key), *reinterpret_cast<hkpShapeBuffer*>(&queryBuf));
     bool flag;
-    DAT_01268360->Read(&flag, 0xfe98751e);
+    hkSingleton_s_instance_2->Read(&flag, 0xfe98751e);
     if (flag)
     {
-        Mgr* mgr = DAT_01268360;
+        Mgr* mgr = hkSingleton_s_instance_2;
         mgr->Write(0xfe98751e, FlagTag(false));
     }
     *result = true;
@@ -410,7 +410,7 @@ bool* CheckSubQueries(bool* result, void* key, hkpShape* self)
     }
     if (flag)
     {
-        Mgr* mgr = DAT_01268360;
+        Mgr* mgr = hkSingleton_s_instance_2;
         mgr->Write(0xfe98751e, FlagTag(true));
     }
     return result;
@@ -518,13 +518,13 @@ inline bool WeldingVectorsEqual3(const hkVector4& a, const hkVector4& b)
 
 struct hkUtilDDCE
 {
-    static hkBool ForwardCall_00ddced0(const hkpTriangleShape& kA, const hkpTriangleShape& kB);
+    static hkBool hkAreTrianglesEqual(const hkpTriangleShape& kA, const hkpTriangleShape& kB);
 };
 
 // Returns true when the three vertices of kA and kB are all equal within epsilon.
 // @fnv 0x00ddced0
-// src: GUESS 0x00ddced0 (confidence: low)
-hkBool hkUtilDDCE::ForwardCall_00ddced0(const hkpTriangleShape& kA, const hkpTriangleShape& kB)
+// src: XBOX_RETAIL_PDB 0x82ae0b78
+hkBool hkUtilDDCE::hkAreTrianglesEqual(const hkpTriangleShape& kA, const hkpTriangleShape& kB)
 {
     return WeldingVectorsEqual3(kA.m_kVertexA, kB.m_kVertexA) && WeldingVectorsEqual3(kA.m_kVertexB, kB.m_kVertexB) &&
            WeldingVectorsEqual3(kA.m_kVertexC, kB.m_kVertexC);
@@ -872,7 +872,7 @@ static inline float clamp(float x, float lo, float hi)
     return x;
 }
 
-struct Track : public S_00ddecf0
+struct Track : public hkHistogram
 {
     float hkHistogram_evaluate();
 };
@@ -1057,10 +1057,10 @@ struct S00dde760_ScratchVector
     char* originalCursor;
 };
 
-extern "C" Matrix44 DAT_01268370;
+extern "C" Matrix44 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 extern "C" void __cdecl hkpMeshWeldingUtility_computeWeldingInfoMultiShape(const Matrix44*, int, int, S00dde760_ScratchVector*, int);
 
-// Copies DAT_01268370 into a local Item, allocates a scratch vector from the pool, and passes it to FUN_00dddcd0.
+// Copies hkTransformIdentity into a local Item, allocates a scratch vector from the pool, and passes it to FUN_00dddcd0.
 // @fnv 0x00dde760
 // src: XBOX_PDB 0x00dde760
 // pdb: hkpMeshWeldingUtility::computeWeldingInfo | hkpMeshWeldingUtility.obj | retail, upstream name already matches, high
@@ -1069,10 +1069,10 @@ extern "C" void __cdecl hkpMeshWeldingUtility_computeWeldingInfoMultiShape(const
 void __cdecl hkpMeshWeldingUtility_computeWeldingInfo(int collection, int bvTree, int weldingType, int weldOpenEdges)
 {
     Item item;
-    welding_simd::_mm_store_ps(&item.transform.row0.x, welding_simd::_mm_load_ps(&DAT_01268370.row0.x));
-    welding_simd::_mm_store_ps(&item.transform.row1.x, welding_simd::_mm_load_ps(&DAT_01268370.row1.x));
-    welding_simd::_mm_store_ps(&item.transform.row2.x, welding_simd::_mm_load_ps(&DAT_01268370.row2.x));
-    welding_simd::_mm_store_ps(&item.transform.row3.x, welding_simd::_mm_load_ps(&DAT_01268370.row3.x));
+    welding_simd::_mm_store_ps(&item.transform.row0.x, welding_simd::_mm_load_ps(&hkTransformIdentity.row0.x));
+    welding_simd::_mm_store_ps(&item.transform.row1.x, welding_simd::_mm_load_ps(&hkTransformIdentity.row1.x));
+    welding_simd::_mm_store_ps(&item.transform.row2.x, welding_simd::_mm_load_ps(&hkTransformIdentity.row2.x));
+    welding_simd::_mm_store_ps(&item.transform.row3.x, welding_simd::_mm_load_ps(&hkTransformIdentity.row3.x));
     item.payload = bvTree;
     S00dde760_ScratchVector vector;
     vector.elements = 0;
@@ -1094,7 +1094,7 @@ void __cdecl hkpMeshWeldingUtility_computeWeldingInfo(int collection, int bvTree
         reinterpret_cast<FUN_00ddea00_cls*>(destination)
             ->CopyFromSource(reinterpret_cast<const FUN_00ddea00_src*>(&item));
     ++vector.size;
-    hkpMeshWeldingUtility_computeWeldingInfoMultiShape(&DAT_01268370, collection, weldingType, &vector, weldOpenEdges);
+    hkpMeshWeldingUtility_computeWeldingInfoMultiShape(&hkTransformIdentity, collection, weldingType, &vector, weldOpenEdges);
     char* finalCursor = vector.originalCursor;
     if (finalCursor == reinterpret_cast<char*>(vector.elements))
         vector.size = 0;

@@ -88,7 +88,7 @@ struct ThreadStages : ::TaskThreadManager
 // pdb params: aiThreadIndex, aiStage
 extern "C" void __fastcall MTRenderingSystem_WaitOnThreadStage(ThreadStages* system, void*, int threadIndex, int stage)
 {
-    if (!::DAT_011f94b4)
+    if (!::BSShaderManager_bMTRendering)
         return;
 
     while (system->completed[threadIndex] < stage)
@@ -141,7 +141,7 @@ class CullingBaseInitialization
   public:
     void Initialize(NiVisibleArray*);
 };
-extern "C" const void* DAT_0101e2ec;
+extern "C" const void* BSCullingProcess_vftable; // src: EXE 0x0101e2ec (old: DAT_0101e2ec)
 
 class CullingProcessScope
 {
@@ -152,7 +152,7 @@ class CullingProcessScope
     {
         BSCullingProcess& culling = Get();
         reinterpret_cast<CullingBaseInitialization*>(&culling)->Initialize(0);
-        *reinterpret_cast<const void**>(&culling) = &DAT_0101e2ec;
+        *reinterpret_cast<const void**>(&culling) = &BSCullingProcess_vftable;
         culling.unk90 = 0;
         culling.unkBc = 0;
         culling.unkC0 = 0;
@@ -161,7 +161,7 @@ class CullingProcessScope
 
     __forceinline ~CullingProcessScope()
     {
-        Get().FUN_004a0f60();
+        Get().BSCullingProcess_Destructor();
     }
 
     __forceinline BSCullingProcess& Get()
@@ -255,7 +255,7 @@ class Class0xa4
 class TaskArg1
 {
   public:
-    void FUN_00c477f0(Class0xa4* obj);
+    void BSCompoundFrustum_CopyMembers(Class0xa4* obj);
 };
 
 void __cdecl BSShaderUtil_AccumulateScene(void* apCamera, void* apScene, BSCullingProcess* aCuller);
@@ -307,7 +307,7 @@ class AccumTaskReceiver : public ::TaskThreadManager
 void __fastcall MTRenderingSystem_AddAccumTask(AccumTaskReceiver* self, void*, NiRefObject* a1, TaskArg1* a2, NiRefObject* a3, void* a4,
                              void* a5, NiRefObject* a6, unsigned int a7, unsigned int a8, void* a9)
 {
-    if (::DAT_011f94b4)
+    if (::BSShaderManager_bMTRendering)
     {
         self->GetTask(a8).sp00 = a1;
         self->GetTask(a8).p04 = 0;
@@ -322,7 +322,7 @@ void __fastcall MTRenderingSystem_AddAccumTask(AccumTaskReceiver* self, void*, N
         {
             Class0xa4* obj = new Class0xa4();
             self->GetTask(a8).p04 = obj;
-            a2->FUN_00c477f0(obj);
+            a2->BSCompoundFrustum_CopyMembers(obj);
         }
     }
     else
@@ -375,7 +375,7 @@ struct RenderTaskManager : ::TaskThreadManager
 // pdb locals: ithreadIdx
 void __fastcall MTRenderingSystem_DestroyThreads(RenderTaskManager* manager)
 {
-    if (!::DAT_011f94b4)
+    if (!::BSShaderManager_bMTRendering)
         return;
     SemaphoreRelease release = &ReleaseSemaphore;
     for (unsigned int index = 0; index < 2; ++index)
@@ -431,7 +431,7 @@ void ThreadOwner::MTRenderingSystem_AddThread(int aiThreadIndex, unsigned int ai
     {
         m_threads[aiThreadIndex] = new RenderTaskThread(apfnTaskFunc);
         m_threads[aiThreadIndex]->Initialize(aeStackSize, apThreadName, false);
-        m_threads[aiThreadIndex]->FUN_00aa6550(aiHWThread);
+        m_threads[aiThreadIndex]->SetThreadProcessor(aiHWThread);
         m_threads[aiThreadIndex]->SetThreadPriority(0);
         if (!apThreadName)
         {
@@ -445,7 +445,7 @@ void ThreadOwner::MTRenderingSystem_AddThread(int aiThreadIndex, unsigned int ai
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lReleaseCount,
                                                                 long* lpPreviousCount);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
-class ThreadCoordinator_ba2f30
+class MTRenderingSystem_View4 // src: XBOX_RETAIL_PDB 0x82247718 (old: ThreadCoordinator_ba2f30)
 {
   public:
     BSLinearTaskThread* workers[2];
@@ -457,9 +457,9 @@ class ThreadCoordinator_ba2f30
 // src: COMMUNITY 0x00ba2f30
 // pdb: MTRenderingSystem::StartThreads | MTRenderingSystem.obj | retail, upstream name already matches, high
 // pdb locals: ithreadIdx, i
-void ThreadCoordinator_ba2f30::MTRenderingSystem_StartThreads()
+void MTRenderingSystem_View4::MTRenderingSystem_StartThreads()
 {
-    if (!DAT_011f94b4)
+    if (!BSShaderManager_bMTRendering)
         return;
     volatile unsigned int* current = counters;
     unsigned int remaining = 2;
@@ -482,9 +482,9 @@ void ThreadCoordinator_ba2f30::MTRenderingSystem_StartThreads()
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle,
                                                                              unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
-extern bool DAT_011f94b4;
+extern bool BSShaderManager_bMTRendering; // src: XBOX_RETAIL_PDB 0x8309226d (old: DAT_011f94b4)
 
-class FUN_00ba2fa0_C
+class MTRenderingSystem_View2 // src: XBOX_RETAIL_PDB 0x821facc8 (old: FUN_00ba2fa0_C)
 {
   public:
     BSLinearTaskThread* m_apThreads[2];
@@ -496,9 +496,9 @@ class FUN_00ba2fa0_C
 // src: COMMUNITY 0x00ba2fa0
 // pdb: MTRenderingSystem::WaitForThreads | MTRenderingSystem.obj | retail, upstream name already matches, high
 // pdb locals: ithreadIdx, i
-void FUN_00ba2fa0_C::MTRenderingSystem_WaitForThreads()
+void MTRenderingSystem_View2::MTRenderingSystem_WaitForThreads()
 {
-    if (DAT_011f94b4)
+    if (BSShaderManager_bMTRendering)
     {
         for (unsigned int i = 0; i < 2; i++)
         {
@@ -516,7 +516,8 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern MemoryManager g_memoryManager;
 namespace fnv_ba2ff0_cleanup {
 // @fnv 0x00ba2ff0
-void* __fastcall FUN_00ba2ff0(BSLinearTaskThread* self, void*, unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x828587e8 (confidence: medium)
+void* __fastcall BSLinearTaskThread_ScalarDeletingDestructor(BSLinearTaskThread* self, void*, unsigned int flags)
 {
     CloseHandle(self->completion.handle);
     CloseHandle(self->request.handle);
@@ -534,7 +535,7 @@ template <class T> inline NiPointer<T>::~NiPointer()
         m_pObject->DecRefCount();
 }
 
-struct FUN_00ba3030
+struct MTRenderingSystem_AccumTask // src: XBOX_RETAIL_PDB 0x828b87d8 (confidence: medium) (old: FUN_00ba3030)
 {
     NiPointer<NiRefObject> m_p1;
     int m_iValueAfterStandIn;
@@ -543,11 +544,12 @@ struct FUN_00ba3030
     NiPointer<NiRefObject> m_p3;
     int m_pad3[2];
 
-    ~FUN_00ba3030();
+    ~MTRenderingSystem_AccumTask();
 };
 
 // @fnv 0x00ba3030
-FUN_00ba3030::~FUN_00ba3030()
+// src: XBOX_RETAIL_PDB 0x828b87d8 (confidence: medium)
+MTRenderingSystem_AccumTask::~MTRenderingSystem_AccumTask()
 {}
 
 struct FUN_00ba30e0
@@ -597,7 +599,7 @@ class RenderingStageController : public TaskThreadManager
 // pdb params: aiThreadIndex, aiStage
 void RenderingStageController::MTRenderingSystem_SetThreadStage(int aiThreadIndex, int aiStage)
 {
-    if (DAT_011f94b4 && aiThreadIndex < 2)
+    if (BSShaderManager_bMTRendering && aiThreadIndex < 2)
     {
         Semaphore& signal = semaphores[aiThreadIndex];
         ReleaseSemaphore(signal.handle, 1, 0);
@@ -615,7 +617,7 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore,
 
 struct SubObjMt
 {
-    void FUN_00c47770();
+    void BSCompoundFrustum_Destructor();
 };
 
 extern MemoryManager g_memoryManager;
@@ -700,12 +702,12 @@ void MTRenderingSystem_TaskThreadCallback()
             SubObjMt* s = rec->unk04;
             if (s)
             {
-                s->FUN_00c47770();
+                s->BSCompoundFrustum_Destructor();
                 g_memoryManager.Deallocate(s);
                 rec->unk04 = 0;
             }
         }
-        if (DAT_011f94b4)
+        if (BSShaderManager_bMTRendering)
         {
             ReleaseSemaphore(DAT_012000b0, 1, 0);
             InterlockedIncrement(&DAT_012000ac);
@@ -715,7 +717,7 @@ void MTRenderingSystem_TaskThreadCallback()
 }  // namespace fnv_00ba3190
 
 void __cdecl ForwardCall_00ba2d70();
-void __cdecl FUN_00ba3030();
+void __cdecl MTRenderingSystem_AccumTask_Destructor();
 void __stdcall FUN_00ec5fce(void*, unsigned int, int, void(__cdecl*)());
 
 struct LinearTaskRecord
@@ -751,11 +753,11 @@ struct RenderTaskGroup
     RenderTaskRecord tasks[24];
     __forceinline ~RenderTaskGroup()
     {
-        FUN_00ec5fce(tasks, sizeof(RenderTaskRecord), 24, FUN_00ba3030);
+        FUN_00ec5fce(tasks, sizeof(RenderTaskRecord), 24, MTRenderingSystem_AccumTask_Destructor);
     }
 };
 
-struct FUN_00ba3620
+struct MTRenderingSystem_View3 // src: XBOX_RETAIL_PDB 0x828b8b90 (confidence: medium) (old: FUN_00ba3620)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -765,9 +767,10 @@ struct FUN_00ba3620
     unsigned int unk14;
     LinearTaskGroup linearTasks;
     RenderTaskGroup renderTasks;
-    ~FUN_00ba3620();
+    ~MTRenderingSystem_View3();
 };
 
 // @fnv 0x00ba3620
-FUN_00ba3620::~FUN_00ba3620()
+// src: XBOX_RETAIL_PDB 0x828b8b90 (confidence: medium)
+MTRenderingSystem_View3::~MTRenderingSystem_View3()
 {}

@@ -50,9 +50,10 @@ FormComponentArray::FormComponentArray()
 
 // Clears all component pointers, then stores form and dynamic_cast results for each supported component type into the component array.
 // @fnv 0x0047c070
+// src: XBOX_RETAIL_PDB 0x822c45c8
 // pdb: FormComponentCollection::InitFormComponentArray | FormComponentCollection.obj | retail, call graph, high
 // pdb params: apForm
-void FormComponentArray::InitializeFromForm(TESForm* apForm)
+void FormComponentArray::FormComponentCollection_InitFormComponentArray(TESForm* apForm)
 {
     ClearDataAllComponents();
     m_pComponents[0] = apForm;
@@ -95,7 +96,7 @@ void FormComponentArray::InitializeFromForm(TESForm* apForm)
     m_pComponents[37] = dynamic_cast<BGSPickupPutdownSounds*>(apForm);
 }
 
-struct FUN_0047c540_shell : public FormComponentArray
+struct FormComponentCollection_View : public FormComponentArray // src: XBOX_DEBUG_PDB 0x82585920 (old: FUN_0047c540_shell)
 {
     void FormComponentCollection_ClearFormComponentArray();
 };
@@ -105,7 +106,7 @@ void* __cdecl memset(void*, int, unsigned int);
 // @fnv 0x0047c540
 // src: COMMUNITY 0x0047c540
 // pdb: FormComponentCollection::ClearFormComponentArray | FormComponentCollection.obj | debug, upstream name already matches, high
-void FUN_0047c540_shell::FormComponentCollection_ClearFormComponentArray()
+void FormComponentCollection_View::FormComponentCollection_ClearFormComponentArray()
 {
     memset(this, 0, 0x98);
 }
@@ -139,7 +140,7 @@ struct Base_47c5b0
     virtual void f0();
     virtual void f1();
 };
-struct Holder_47c5b0
+struct FormComponentCollection_View4 // src: XBOX_RETAIL_PDB 0x822c4448 (old: Holder_47c5b0)
 {
     Base_47c5b0* arr[38];
     void FormComponentCollection_ClearDataAllComponents();
@@ -149,7 +150,7 @@ struct Holder_47c5b0
 // src: COMMUNITY 0x0047c5b0
 // pdb: FormComponentCollection::ClearDataAllComponents | FormComponentCollection.obj | retail, upstream name already matches, high
 // pdb locals: i
-void Holder_47c5b0::FormComponentCollection_ClearDataAllComponents()
+void FormComponentCollection_View4::FormComponentCollection_ClearDataAllComponents()
 {
     int i;
     for (i = 0; i < 38; i++)
@@ -167,7 +168,7 @@ struct BaseFormComponentInterface
     virtual bool Compare(BaseFormComponent*);
 };
 
-struct FUN_0047c670_shell : public FormComponentArray
+struct FormComponentCollection_View3 : public FormComponentArray // src: XBOX_RETAIL_PDB 0x822c4508 (confidence: medium) (old: FUN_0047c670_shell)
 {
     bool CompareComponents(FormComponentArray* other);
 };
@@ -176,7 +177,7 @@ struct FUN_0047c670_shell : public FormComponentArray
 // pdb: FormComponentCollection::CompareAllComponents | FormComponentCollection.obj | retail, object-file run extension, low
 // pdb params: apFCC
 // pdb locals: i
-bool FUN_0047c670_shell::CompareComponents(FormComponentArray* other)
+bool FormComponentCollection_View3::CompareComponents(FormComponentArray* other)
 {
     if (!other)
         return true;
@@ -193,7 +194,7 @@ bool FUN_0047c670_shell::CompareComponents(FormComponentArray* other)
     return false;
 }
 
-struct FUN_0047c600_cls : public FormComponentArray
+struct FormComponentCollection_View2 : public FormComponentArray // src: XBOX_RETAIL_PDB 0x822c44a8 (old: FUN_0047c600_cls)
 {
     void FormComponentCollection_CopyAllComponents(FormComponentArray* apFCC);
 };
@@ -204,7 +205,7 @@ struct FUN_0047c600_cls : public FormComponentArray
 // pdb: FormComponentCollection::CopyAllComponents | FormComponentCollection.obj | retail, upstream name already matches, high
 // pdb params: apFCC
 // pdb locals: i
-void FUN_0047c600_cls::FormComponentCollection_CopyAllComponents(FormComponentArray* apFCC)
+void FormComponentCollection_View2::FormComponentCollection_CopyAllComponents(FormComponentArray* apFCC)
 {
     if (apFCC == 0)
     {

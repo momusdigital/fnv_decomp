@@ -6,7 +6,7 @@
 // pdb: TESLevItem::GetMaxLevelDifference | TESLevItem.obj | debug, upstream name already matches, high
 int TESLevItem::GetMaxLevelDifference()
 {
-    return g_011c8f00.Int()->i;
+    return TESLevItem_iLevItemLevelDifferenceMax.Int()->i;
 }
 
 // @fnv 0x0050b560

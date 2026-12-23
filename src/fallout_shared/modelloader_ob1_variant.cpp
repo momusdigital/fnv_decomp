@@ -26,7 +26,7 @@ struct Fg_aaed70_CIter
     Fg_aaed70_CIter(float*, const void*);
     void DoNothing();
     bool IsNotIdentical(const Fg_aaed70_CIter&) const;
-    const float& ProcessEntries_0064dda0() const;
+    const float& std__Vector_const_iterator_OperatorMultiply() const;
     Fg_aaed70_CIter operator++(int)
     {
         Fg_aaed70_CIter tmp = *this;
@@ -50,7 +50,7 @@ struct Fg_aaed70_Iter : Fg_aaed70_CIter
         int w2;
         int w3;
         int w4;
-        return (float&)ProcessEntries_0064dda0();
+        return (float&)std__Vector_const_iterator_OperatorMultiply();
     }
     Fg_aaed70_Iter operator++(int)
     {
@@ -60,14 +60,14 @@ struct Fg_aaed70_Iter : Fg_aaed70_CIter
     }
 };
 
-struct Fg_aaed70_Mat
+struct FR2MatrixVTC_View8 // src: XBOX_DEBUG_PDB 0x8286e770 (old: Fg_aaed70_Mat)
 {
     Fg_aaed70_Vec data;
     unsigned int m18;
     unsigned int m1c;
 
-    Fg_aaed70_Mat(const Fg_aaed70_Mat&);
-    ~Fg_aaed70_Mat()
+    FR2MatrixVTC_View8(const FR2MatrixVTC_View8&);
+    ~FR2MatrixVTC_View8()
     {
         int v1;
         int v2;
@@ -85,20 +85,20 @@ struct Fg_aaed70_Mat
         int v14;
     }
 
-    Fg_aaed70_Mat(unsigned int r, unsigned int c) : data(), m18(r), m1c(c)
+    FR2MatrixVTC_View8(unsigned int r, unsigned int c) : data(), m18(r), m1c(c)
     {
         unsigned int n = m1c * m18;
         data.resize(n, 0.0f);
     }
-    Fg_aaed70_Mat ProcessEntries_00aaed70(const Fg_aaed70_Mat& m) const;
+    FR2MatrixVTC_View8 FR2MatrixVTC_OperatorSubtract(const FR2MatrixVTC_View8& m) const;
 };
 
 // @fnv 0x00aaed70
-// src: GUESS 0x00aaed70 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830135a0
 // pdb: FR2MatrixVTC<float>::operator- | FanControls.obj | debug, call graph, high
 // pdb params: m
 // pdb locals: d1, newMat, d2, nd
-Fg_aaed70_Mat Fg_aaed70_Mat::ProcessEntries_00aaed70(const Fg_aaed70_Mat& m) const
+FR2MatrixVTC_View8 FR2MatrixVTC_View8::FR2MatrixVTC_OperatorSubtract(const FR2MatrixVTC_View8& m) const
 {
     if (m18 == m.m18 && m1c == m.m1c)
     {
@@ -107,13 +107,13 @@ Fg_aaed70_Mat Fg_aaed70_Mat::ProcessEntries_00aaed70(const Fg_aaed70_Mat& m) con
     {
         ReportAssertionViolation("d:\\_fallout3\\platforms\\common\\code\\sdk\\facegen\\matrixVT.hpp", 0x1ca);
     }
-    Fg_aaed70_Mat ret(m18, m1c);
+    FR2MatrixVTC_View8 ret(m18, m1c);
     Fg_aaed70_Iter it3(ret.data._Myfirst, &ret.data);
     Fg_aaed70_CIter it9(data._Myfirst, &data);
     Fg_aaed70_CIter it2(m.data._Myfirst, &m.data);
     for (; it9.IsNotIdentical(data.end()); it9++, it2++, it3++)
     {
-        *it3 = it9.ProcessEntries_0064dda0() - it2.ProcessEntries_0064dda0();
+        *it3 = it9.std__Vector_const_iterator_OperatorMultiply() - it2.std__Vector_const_iterator_OperatorMultiply();
     }
     return ret;
 }
@@ -123,7 +123,7 @@ struct RttiX
     const char* m_pcName;
     const RttiX* m_pkBase;
 };
-extern RttiX DAT_011f4280;
+extern RttiX NiAVObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105878 (old: DAT_011f4280)
 extern RttiX NiTexturingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f49a4 (old: DAT_011f49a4/g_011f49a4/g_kTexturingPropertyRTTI)
 struct ObjX;
 struct MapX
@@ -146,7 +146,7 @@ struct ObjX
         int aiPad[10];
         return p;
     }
-    bool NiObject_IsKindOf_006532c0(const RttiX* pk);
+    bool BSFaceGenMorphData_IsKindOf(const RttiX* pk);
     bool IsKindOfX(const RttiX* pk)
     {
         const RttiX* r = GetRTTI();
@@ -260,7 +260,7 @@ void WalkX::BSStream_ObjectRefRec(ObjX* apObject, unsigned int aiLevels)
             if (!apObject)
                 pkNode = 0;
             else
-                pkNode = (NodeX*)(apObject->NiObject_IsKindOf_006532c0(&DAT_011f4280) ? apObject : 0);
+                pkNode = (NodeX*)(apObject->BSFaceGenMorphData_IsKindOf(&NiAVObject_ms_RTTI) ? apObject : 0);
             if (pkNode)
             {
                 if (aiLevels & 4)
@@ -306,7 +306,7 @@ void WalkX::BSStream_ObjectRefRec(ObjX* apObject, unsigned int aiLevels)
     }
 }
 
-extern unsigned char DAT_011f4304[];
+extern unsigned char NiObjectNET_ms_RTTI[]; // src: XBOX_RETAIL_PDB 0x83105904 (old: DAT_011f4304)
 struct StreamRTTI
 {
     const char* name;
@@ -754,7 +754,7 @@ struct TargetStream
     unsigned int unk5bc;
     unsigned int unk5c0;
     DummyPointerMap* map;
-    void FUN_00a644f0();
+    void NiStream_RemoveAllObjects();
     bool LoadRTTIAndObjects();
     void LoadObjectGroups();
     void NiStream_SetSelectiveUpdateFlagsForOldVersions();
@@ -790,7 +790,7 @@ bool TargetStream::BSStream_LoadStream()
         postIndex = 0;
         linkIndex = 0;
         loadIndex = 0;
-        FUN_00a644f0();
+        NiStream_RemoveAllObjects();
         bool groupB;
         unsigned int count;
         StreamObject* objectTmp;
@@ -832,7 +832,7 @@ bool TargetStream::BSStream_LoadStream()
             if (!objectTmp)
                 specialObject9 = 0;
             else
-                specialObject9 = objectTmp->IsKindOfType((StreamRTTI*)DAT_011f4304) ? objectTmp : 0;
+                specialObject9 = objectTmp->IsKindOfType((StreamRTTI*)NiObjectNET_ms_RTTI) ? objectTmp : 0;
             if (specialObject9 && LookupMapped(specialObject9))
             {
             }
@@ -849,7 +849,7 @@ bool TargetStream::BSStream_LoadStream()
             if (!objectTmp)
                 specialObject6 = 0;
             else
-                specialObject6 = objectTmp->IsKindOfType((StreamRTTI*)DAT_011f4304) ? objectTmp : 0;
+                specialObject6 = objectTmp->IsKindOfType((StreamRTTI*)NiObjectNET_ms_RTTI) ? objectTmp : 0;
             if (specialObject6 && LookupMapped(specialObject6))
             {
             }
@@ -872,7 +872,7 @@ namespace fnv_00c3afc0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct RttiY;
-extern RttiY DAT_011f4304;
+extern RttiY NiObjectNET_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105904 (old: DAT_011f4304)
 struct RefY
 {
     virtual void v0();
@@ -909,14 +909,14 @@ struct SpY
 struct ObjY : RefY
 {
     void* m8;
-    bool NiObject_IsKindOf_006532c0(const RttiY* pk);
+    bool BSFaceGenMorphData_IsKindOf(const RttiY* pk);
 };
-struct FUN_00a5d3a0 : RefY
+struct NiObject_View15 : RefY // src: XBOX_DEBUG_PDB 0x83916698 (old: FUN_00a5d3a0)
 {
-    FUN_00a5d3a0();
-    ~FUN_00a5d3a0();
+    NiObject_View15();
+    ~NiObject_View15();
 };
-struct Z : FUN_00a5d3a0
+struct Z : NiObject_View15
 {
     void* operator new(unsigned int n);
     void* m8;
@@ -945,7 +945,7 @@ struct ArrY
     unsigned int m_uiSize;
     int m10;
     unsigned int m_uiGrow;
-    void FUN_00a64fe0(unsigned int n);
+    void NiTLargeArray_SetSize(unsigned int n);
     void FUN_00cc1a10(unsigned int i, const SpY* p);
     unsigned int GetSize()
     {
@@ -957,7 +957,7 @@ struct ArrY
     {
         unsigned int i = m_uiSize;
         if (i >= m_uiCap)
-            FUN_00a64fe0(i + m_uiGrow);
+            NiTLargeArray_SetSize(i + m_uiGrow);
         FUN_00cc1a10(i, &sp);
     }
 };
@@ -1371,7 +1371,7 @@ bool WalkY::BSStream_RegisterSaveObject(ObjY* apObject)
         if (!apObject)
             pkNode2 = 0;
         else
-            pkNode2 = (ObjY*)(apObject->NiObject_IsKindOf_006532c0(&DAT_011f4304) ? apObject : 0);
+            pkNode2 = (ObjY*)(apObject->BSFaceGenMorphData_IsKindOf(&NiObjectNET_ms_RTTI) ? apObject : 0);
         if (pkNode2 && Lookup(pkNode2))
         {
             spNew9.AssignReferencedObject(new Z(pkNode2->m8));
@@ -1433,7 +1433,7 @@ class TaskPtr
 class Queue
 {
   public:
-    void FUN_00442600();
+    void BSTaskThread_SignalSemaphore();
 };
 class Target
 {
@@ -1511,14 +1511,14 @@ bool Target::BSTaskManager_int64_AddTask(Task* task)
     {
         IncrementBucket(bucket);
         InterlockedIncrement(&unk58);
-        unk50[priority]->FUN_00442600();
+        unk50[priority]->BSTaskThread_SignalSemaphore();
         return true;
     }
     return false;
 }
 
 extern int DAT_010c1670;
-extern int DAT_010c1664;
+extern int BSTaskManagerIterator_vftable; // src: EXE 0x010c1664 (old: DAT_010c1664)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct S00c3fce0_Iter
 {
@@ -1537,7 +1537,7 @@ struct S00c3fce0_Iter
         current = 0;
         tail = 0;
         flags = 0;
-        table = &DAT_010c1664;
+        table = &BSTaskManagerIterator_vftable;
     }
     __forceinline ~S00c3fce0_Iter()
     {
@@ -1617,15 +1617,15 @@ struct S00c3fce0_Tmp
     int t14;
     int t15;
 };
-struct S00c3fce0_cls
+struct BSTaskManager_View // src: XBOX_RETAIL_PDB 0x82295188 (old: S00c3fce0_cls)
 {
     bool LockFreeMap_int64_NiPointer_BSTask_int64_GetNext(S00c3fce0_Iter*, S00c3fce0_Key*, S00c3fce0_Ptr*, bool);
     void BSTaskManager_CancelTask(S00c3fce0_Obj*, int);
-    void ProcessEntries_00c3fce0();
+    void BSTaskManager_CancelAllTasks();
 };
 // @fnv 0x00c3fce0
-// src: GUESS 0x00c3fce0 (confidence: low)
-void S00c3fce0_cls::ProcessEntries_00c3fce0()
+// src: XBOX_RETAIL_PDB 0x82852f30
+void BSTaskManager_View::BSTaskManager_CancelAllTasks()
 {
     bool changed = true;
     int x1;
@@ -1648,9 +1648,9 @@ void S00c3fce0_cls::ProcessEntries_00c3fce0()
 
 __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_010c13f4;
-extern int DAT_01069d84;
-class FUN_00a5d3a0
+extern int BSNodeReferences_vftable; // src: EXE 0x010c13f4 (old: DAT_010c13f4)
+extern int NiTPrimitiveArray_vftable_12; // src: EXE 0x01069d84 (old: DAT_01069d84)
+class NiObject_View15 // src: XBOX_DEBUG_PDB 0x83916698 (old: FUN_00a5d3a0)
 {
   public:
     virtual void vf00();
@@ -1665,12 +1665,12 @@ class FUN_00a5d3a0
             DeleteThis();
     }
     virtual void DeleteThis();
-    FUN_00a5d3a0();
-    ~FUN_00a5d3a0();
+    NiObject_View15();
+    ~NiObject_View15();
 };
-extern int DAT_01069d7c;
+extern int NiTArray_vftable_17; // src: EXE 0x01069d7c (old: DAT_01069d7c)
 void* FUN_0096afc0(unsigned int);
-class C3B270_SubBase
+class NiTPrimitiveArray_View23 // src: XBOX_RETAIL_PDB 0x82487b98 (old: C3B270_SubBase)
 {
   public:
     void* table;
@@ -1679,7 +1679,7 @@ class C3B270_SubBase
 // src: COMMUNITY 0x0068ac40
     void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject(unsigned int uiMaxSize, unsigned int uiGrowBy)
     {
-        table = &DAT_01069d7c;
+        table = &NiTArray_vftable_17;
         capacity = (unsigned short)uiMaxSize;
         grow = (unsigned short)uiGrowBy;
         size = 0;
@@ -1691,17 +1691,17 @@ class C3B270_SubBase
             data = 0;
     }
 };
-class C3B270_Sub : public C3B270_SubBase
+class C3B270_Sub : public NiTPrimitiveArray_View23
 {
   public:
     __forceinline C3B270_Sub()
     {
         NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject(0, 1);
-        table = &DAT_01069d84;
+        table = &NiTPrimitiveArray_vftable_12;
     }
 };
 // pdb: class BSNodeReferences, size 0x18, bases: NiObject, 1 members
-class BSNodeReferences : public FUN_00a5d3a0 // src: EXE 0x010c13f4 (vtable; old: C3B270_Object)
+class BSNodeReferences : public NiObject_View15 // src: EXE 0x010c13f4 (vtable; old: C3B270_Object)
 {
   public:
     C3B270_Sub RefNodeA; // src: XBOX_RETAIL_PDB +0x8 (old: m_08)
@@ -1734,7 +1734,7 @@ struct C3B270_Ref
         return m_pObject;
     }
 };
-struct C3B270_Owner
+struct BSStream_View // src: XBOX_RETAIL_PDB 0x828550e8 (old: C3B270_Owner)
 {
     int unk000;
     int unk004;
@@ -2107,7 +2107,7 @@ struct C3B270_Owner
     int unk5C0;
     int m_5C4;
     C3B270_Ref m_5C8;
-    void FUN_00a66370(BSNodeReferences* pkObject);
+    void NiStream_InsertObject(BSNodeReferences* pkObject);
     bool NiStream_SaveStream();
     bool BSStream_SaveStream();
 };
@@ -2115,12 +2115,12 @@ struct C3B270_Owner
 // src: XBOX_PDB 0x00c3b270
 // pdb: BSStream::SaveStream | BSStream.obj | retail, upstream name already matches, high
 // pdb locals: bres
-bool C3B270_Owner::BSStream_SaveStream()
+bool BSStream_View::BSStream_SaveStream()
 {
     if (m_5C4)
     {
         m_5C8.AssignReferencedObject(new BSNodeReferences);
-        FUN_00a66370(m_5C8);
+        NiStream_InsertObject(m_5C8);
     }
     bool result = NiStream_SaveStream();
     m_5C8.AssignReferencedObject(0);

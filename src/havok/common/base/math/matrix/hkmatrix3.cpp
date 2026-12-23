@@ -1,5 +1,5 @@
 class hkMatrix3;
-extern "C" const hkMatrix3 DAT_01268370;
+extern "C" const hkMatrix3 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 #define FNV64_HKVECTOR4_OWN_ADD4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_ADDMUL4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
@@ -81,7 +81,7 @@ hkBool hkMatrix3::isOk_00cd4af0() const
 // @fnv 0x00cd4b50
 const hkMatrix3& __cdecl hkMatrix3::GetIdentityTransform() throw()
 {
-    return DAT_01268370;
+    return hkTransformIdentity;
 }
 
 static inline void matrixSwap(float& a, float& b)
@@ -544,8 +544,8 @@ static __forceinline MatrixInverseVector& inverseColumn(hkMatrix3& m, int i)
 
 // Computes the inverse via cofactor columns, returning 0 on success.
 // @fnv 0x00cd4f10
-// src: XBOX_PDB 0x00cd4f10
-int hkMatrix3::invert_00cd4f10(float epsilon)
+// src: XBOX_RETAIL_PDB 0x829afa08 (was XBOX_PDB)
+int hkMatrix3::hkMatrix3_invert(float epsilon)
 {
     MatrixInverseVector r0;
     r0.setCross(inverseColumn(*this, 1), inverseColumn(*this, 2));
@@ -685,7 +685,7 @@ class DiagMat
         c1 = v.c1;
         c2 = v.c2;
     }
-    int DiagonalizeMatrixJacobi(DiagMat& vectors, DiagVec& values, int maxIter, float epsilon) const;
+    int hkMatrix3_diagonalizeSymmetric(DiagMat& vectors, DiagVec& values, int maxIter, float epsilon) const;
     void hkMatrix3f_mul(const DiagMat& other);
     void hkMatrix3_setMul(const DiagMat& aTb, const DiagMat& bTc);
     void FUN_00cd4b60();
@@ -709,8 +709,8 @@ class DiagMat
 };
 // Diagonalizes the matrix via Jacobi rotations, accumulating eigenvectors in vectors and eigenvalues in values, returning 1 on failure.
 // @fnv 0x00cd56c0
-// src: GUESS 0x00cd56c0 (confidence: medium)
-int DiagMat::DiagonalizeMatrixJacobi(DiagMat& apEigenvectors, DiagVec& apEigenvalues, int aiMaxIterations, float epsilon) const
+// src: XBOX_RETAIL_PDB 0x829b0150
+int DiagMat::hkMatrix3_diagonalizeSymmetric(DiagMat& apEigenvectors, DiagVec& apEigenvalues, int aiMaxIterations, float epsilon) const
 {
     if (!((CMatrixOps*)this)->hkMatrix3_isSymmetric(epsilon))
         return 1;
@@ -816,7 +816,7 @@ void hkMatrix3::_setMul(const hkMatrix3& apLeft, const hkMatrix3& apRight)
 
 extern "C" LocalM128 _mm_load_ps(float const* p);
 
-struct FUN_00cd55b0_cls
+struct hkMatrix3_View5 // src: XBOX_DEBUG_PDB 0x833a94b8 (old: FUN_00cd55b0_cls)
 {
     void hkMatrix3_setMul(const void* aTb, int bTc);
 };
@@ -852,7 +852,7 @@ struct __declspec(align(16)) FUN_00cd5680_tmp
 void FUN_00cd5680_cls::hkMatrix3f_mul(int arg)
 {
     FUN_00cd5680_tmp tmp;
-    ((FUN_00cd55b0_cls*)&tmp)->hkMatrix3_setMul(this, arg);
+    ((hkMatrix3_View5*)&tmp)->hkMatrix3_setMul(this, arg);
     this->m_v0 = _mm_load_ps((float*)&tmp.unk00);
     this->m_v1 = _mm_load_ps((float*)&tmp.unk10);
     this->m_v2 = _mm_load_ps((float*)&tmp.unk20);

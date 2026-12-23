@@ -144,7 +144,7 @@ public:
     unsigned char EndianConvert(unsigned char);
     unsigned int EndianConvert(unsigned int);
     unsigned short EndianConvert(unsigned short);
-    bool FUN_0047c850();  // folded getter (TESActorBase::GetHasPLSpecTex)
+    bool TESActorBaseData_GetCanBeAllRaces();  // folded getter (TESActorBase::GetHasPLSpecTex)
     void* BGSProjectile_GetExplosion();  // folded with BGSProjectile::GetExplosion
     void* FUN_004fd3e0();  // folded with TES::GetWorldSpace
     bool TESSaveLoadGame_GetRevertBefore();  // 0x55f5b0 = TESSaveLoadGame::GetRevertBefore
@@ -160,15 +160,15 @@ public:
     void TESSaveLoadGame_SaveNumericID(unsigned int*, unsigned int);  // 0x857a10 = TESSaveLoadGame::SaveNumericID
     void TESSaveLoadGame_SaveNumericID(void*, int);  // 0x857a10 = TESSaveLoadGame::SaveNumericID
     void TESSaveLoadGame_SaveNumericID(void*, unsigned int);  // 0x857a10 = TESSaveLoadGame::SaveNumericID
-    void FUN_00857aa0(unsigned int*, int);  // 0x857aa0 = TESSaveLoadGame::LoadNumericID
-    void FUN_00857aa0(unsigned int*, unsigned int);  // 0x857aa0 = TESSaveLoadGame::LoadNumericID
-    void FUN_00857aa0(void*, unsigned int);  // 0x857aa0 = TESSaveLoadGame::LoadNumericID
-    void FUN_00857bd0(unsigned int);  // 0x857bd0 = TESSaveLoadGame::AdvanceBuffer
+    void TESSaveLoadGame_LoadNumericID(unsigned int*, int);  // 0x857aa0 = TESSaveLoadGame::LoadNumericID
+    void TESSaveLoadGame_LoadNumericID(unsigned int*, unsigned int);  // 0x857aa0 = TESSaveLoadGame::LoadNumericID
+    void TESSaveLoadGame_LoadNumericID(void*, unsigned int);  // 0x857aa0 = TESSaveLoadGame::LoadNumericID
+    void TESSaveLoadGame_AdvanceBuffer(unsigned int);  // 0x857bd0 = TESSaveLoadGame::AdvanceBuffer
     void SaveGlobals(BSFile*);  // 0x858480 = TESSaveLoadGame::SaveGlobals
     void* TESSaveLoadGame_CreateBuffer(unsigned int);  // 0x858600 = TESSaveLoadGame::CreateBuffer
-    void FUN_00858700(void*);  // 0x858700 = TESSaveLoadGame::DestroyBuffer
+    void TESSaveLoadGame_DestroyBuffer(void*);  // 0x858700 = TESSaveLoadGame::DestroyBuffer
     void TESSaveLoadGame_QueueAnimationLoad(void*, unsigned int);  // 0x85f010 = TESSaveLoadGame::QueueAnimationLoad
-    void FUN_0085f420(void*, unsigned int);  // 0x85f420 = TESSaveLoadGame::QueueCharControllerLoad
+    void TESSaveLoadGame_QueueCharControllerLoad(void*, unsigned int);  // 0x85f420 = TESSaveLoadGame::QueueCharControllerLoad
     void TESSaveLoadGame_StartLoadingSequence();  // 0x861ea0 = TESSaveLoadGame::StartLoadingSequence
     bool TESSaveLoadGame_UseSaveGameBlocks();  // 0x862110 = TESSaveLoadGame::UseSaveGameBlocks
     unsigned char FUN_008df040();  // 0x8df040 = TESSaveLoadGame::GetCurrentVersion

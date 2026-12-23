@@ -86,7 +86,7 @@ class BGSSaveLoadInitialData
                                                       InitialDataChangeMask eChangeFlags);
 };
 
-bool GetCellAndWorldspaceForForm(TESForm* apForm, TESObjectCELL*& apCell, TESWorldSpace*& apWorld);
+bool GetLocationCellOrWorld(TESForm* apForm, TESObjectCELL*& apCell, TESWorldSpace*& apWorld);
 int TruncateFloatToInt(float afValue);
 
 extern TESDataHandler* g_dataHandler;

@@ -32,14 +32,14 @@ class NiPointLight : public NiLight
     void SetSpecularColor(const NiPoint3& color);
     void IncRevisionID();
 
-    void FUN_0050c630(float value);
-    void FUN_0050c660(float value);
-    void FUN_0050c690(float value);
+    void NiPointLight_SetConstantAttenuation(float value);
+    void NiPointLight_SetLinearAttenuation(float value);
+    void NiPointLight_SetQuadraticAttenuation(float value);
     void NiLight_SetDimmer(float fDimmer);
-    void FUN_0050dd50(const NiPoint3& color);
+    void NiLight_SetSpecularColor(const NiPoint3& color);
     void FUN_004bc2c0();
-    bool IsEqual_00a7d730(NiObject* object);
-    void UpdateWorldData_00a7d7a0(NiUpdateData& update);
+    bool NiPointLight_IsEqual(NiObject* object);
+    void NiPointLight_UpdateWorldData(NiUpdateData& update);
 
     unsigned char storage[0xfc - sizeof(NiLight)];
 };

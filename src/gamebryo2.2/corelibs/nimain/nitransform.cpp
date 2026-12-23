@@ -49,9 +49,10 @@ void NiTransform::LoadBinary(NiStream& stream)
 // The shared class does not declare this comparison. The unused EDX argument
 // preserves the original member-call ABI while using NiTransform directly.
 // @fnv 0x00a86c30
+// src: XBOX_RETAIL_PDB 0x82c1c5f8
 // pdb: NiTransform::operator!= | NiTransform.obj | retail, call graph, high
 // pdb params: xform
-unsigned int __fastcall TransformNotEqual(const NiTransform* transform, void*, const NiTransform& other)
+unsigned int __fastcall NiTransform_OperatorNotEquals(const NiTransform* transform, void*, const NiTransform& other)
 {
     if (transform->m_Rotate == other.m_Rotate)
     {

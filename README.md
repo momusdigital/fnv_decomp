@@ -130,6 +130,10 @@ Search for one level with, for example, `grep -rn "GUESS .*confidence: low"`. Ra
 
 Renaming a `GUESS` name to a sourced one replaces the marker; renaming it to a better guess keeps `GUESS`.
 
+The `XBOX_RETAIL_PDB` and `XBOX_DEBUG_PDB` markers say `(confidence: medium)` when the link to the PC address is likely rather than
+near certain; without a rating they are high. A name ending in `_View` or `_View2` is another partial declaration of the same class, or
+of the same global. [PDB_NAMES.md](PDB_NAMES.md) has the measured accuracy of each group.
+
 Use one tag per name: the most reliable source that gives it, in the order of the table. Never copy code from any of
 these sources.
 

@@ -132,10 +132,10 @@ struct ArchiveManager
 void BGSTextureSet_ClearNullTextureSet();
 BGSTextureSet* __cdecl BGSTextureSet_GetNullTextureSet();
 void __cdecl _Deallocate(void*);
-struct S591140
+struct MESSAGEBOX_BUTTON // src: XBOX_DEBUG_PDB 0x82732a58 (old: S591140)
 {
-    void FUN_00591170();
-    void* FUN_00591140(unsigned int);
+    void MESSAGEBOX_BUTTON_Destructor();
+    void* MESSAGEBOX_BUTTON_ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
 struct FullNameEx
@@ -145,25 +145,25 @@ struct FullNameEx
     int _m2;
     void SetFullName(char const*);
 };
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M();
 };
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void M();
 };
-struct FUN_0048e370_obj
+struct TESTexture_View6 // src: XBOX_DEBUG_PDB 0x825a5ce0 (old: FUN_0048e370_obj)
 {
     void TESTexture_Save(unsigned int);
 };
-void __cdecl TESForm_AddChunk_00485950(unsigned int, unsigned int);
-extern unsigned int DAT_0118c574[6];
+void __cdecl TESForm_AddChunk_5(unsigned int, unsigned int);
+extern unsigned int BGSTextureSet_pTextTypeChunk[6]; // src: XBOX_RETAIL_PDB 0x83004cf0 (old: DAT_0118c574)
 struct FUN_005e79a0_t : public TESForm
 {
     bool TESForm_CompareAllComponents(TESForm*);
 };
-struct FUN_005932e0_shell
+struct DecalData_View3 // src: XBOX_DEBUG_PDB 0x827364e8 (old: FUN_005932e0_shell)
 {
     bool DecalData_Compare(void*);
 };
@@ -182,7 +182,7 @@ struct DecalDataCopier
 {
     void Copy(DecalData* apCopy);
 };
-int FUN_00406d30(char*, unsigned int, const char*);
+int BSstrcpy(char*, unsigned int, const char*);
 namespace s593030 {
 
 struct ValueList
@@ -191,7 +191,7 @@ struct ValueList
     int unk04;
     int unk08;
 
-    void FUN_00489100(int apFullName);
+    void TESFullName_SetFullName(int apFullName);
 };
 
 struct Owner
@@ -215,22 +215,22 @@ void Owner::BGSTextureSet_SetTexturePath(unsigned int uiType, int iValue)
     switch (uiType)
     {
     case 0:
-        m_kList0.FUN_00489100(iValue);
+        m_kList0.TESFullName_SetFullName(iValue);
         break;
     case 1:
-        m_kList1.FUN_00489100(iValue);
+        m_kList1.TESFullName_SetFullName(iValue);
         break;
     case 2:
-        m_kList2.FUN_00489100(iValue);
+        m_kList2.TESFullName_SetFullName(iValue);
         break;
     case 3:
-        m_kList3.FUN_00489100(iValue);
+        m_kList3.TESFullName_SetFullName(iValue);
         break;
     case 4:
-        m_kList4.FUN_00489100(iValue);
+        m_kList4.TESFullName_SetFullName(iValue);
         break;
     case 5:
-        m_kList5.FUN_00489100(iValue);
+        m_kList5.TESFullName_SetFullName(iValue);
         break;
     }
 }

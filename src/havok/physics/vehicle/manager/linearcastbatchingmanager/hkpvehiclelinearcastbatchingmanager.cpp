@@ -5,12 +5,12 @@
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
 
-struct FUN_00e42fe0
+struct hkpVehicleLinearCastBatchingManager_View3 // src: XBOX_RETAIL_PDB 0x82b58ac8 (confidence: medium) (old: FUN_00e42fe0)
 {
     int __thiscall GetCount();
 };
 
-struct FUN_00e43060
+struct hkpVehicleLinearCastBatchingManager_View6 // src: XBOX_RETAIL_PDB 0x82b58bb0 (old: FUN_00e43060)
 {
     void __thiscall DoWork(int a, int b, int* out);
 };
@@ -20,9 +20,9 @@ struct FUN_00e43060
 // pdb: hkpVehicleLinearCastBatchingManager::getTotalNumCommands | hkpVehicleLinearCastBatchingManager.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to hkpVehicleLinearCastBatchingManager::getLinearCastBatchFromBuffer
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_00e43060::DoWork(int iBaseOffset, int iUnused, int* paiOffsets)
+void __thiscall hkpVehicleLinearCastBatchingManager_View6::DoWork(int iBaseOffset, int iUnused, int* paiOffsets)
 {
-    int iCount = ((FUN_00e42fe0*)this)->GetCount();
+    int iCount = ((hkpVehicleLinearCastBatchingManager_View3*)this)->GetCount();
     unsigned int n = *(unsigned short*)((char*)this + 0x14);
     unsigned int pad = ((unsigned int)(n * 5) << 4) + 0xf;
     pad &= 0xfffffff0u;
@@ -39,7 +39,7 @@ void __thiscall FUN_00e43060::DoWork(int iBaseOffset, int iUnused, int* paiOffse
     paiOffsets[3] = iBaseOffset;
 }
 
-struct FUN_00e43010
+struct hkpVehicleLinearCastBatchingManager_View5 // src: XBOX_RETAIL_PDB 0x82b58b30 (old: FUN_00e43010)
 {
     int __thiscall ConvertReferences(int numJobs);
 };
@@ -47,9 +47,9 @@ struct FUN_00e43010
 // @fnv 0x00e43010
 // pdb: hkpVehicleLinearCastBatchingManager::getBufferSize | hkpVehicleLinearCastBatchingManager.obj | retail, vtable slot, high
 // pdb params: numJobs
-int __thiscall FUN_00e43010::ConvertReferences(int numJobs)
+int __thiscall hkpVehicleLinearCastBatchingManager_View5::ConvertReferences(int numJobs)
 {
-    int count = ((FUN_00e42fe0*)this)->GetCount();
+    int count = ((hkpVehicleLinearCastBatchingManager_View3*)this)->GetCount();
     unsigned int a = (unsigned int)(unsigned short)*(unsigned short*)((char*)this + 0x14);
     int iTotal = ((a * 5) << 4) + 0xf;
     iTotal &= 0xfffffff0;
@@ -88,7 +88,7 @@ struct FUN_00e42fe0_vehicle
     FUN_00e42fe0_counted* counted;
 };
 
-struct FUN_00e42fe0_impl
+struct hkpVehicleLinearCastBatchingManager_View4 // src: XBOX_RETAIL_PDB 0x82b58ac8 (confidence: medium) (old: FUN_00e42fe0_impl)
 {
     virtual void f00() = 0;
     void* field04;
@@ -101,7 +101,7 @@ struct FUN_00e42fe0_impl
 // Sums GetCount() over all vehicles in the array and returns the total.
 // @fnv 0x00e42fe0
 // src: GUESS 0x00e42fe0 (confidence: medium)
-int FUN_00e42fe0_impl::GetTotalVehicleCount()
+int hkpVehicleLinearCastBatchingManager_View4::GetTotalVehicleCount()
 {
     int total = 0;
     for (int i = 0; i < count; ++i)
@@ -259,13 +259,13 @@ struct Out433
     int m_0c;
 };
 
-struct S00e43320_Mgr
+struct hkpVehicleLinearCastBatchingManager_View // src: XBOX_RETAIL_PDB 0x82b58bb0 (old: S00e43320_Mgr)
 {
     void* vtbl;
     int unk04;
     Vehicle433** m_ppVehicles;
     int m_uiItemCount;
-    void FUN_00e43060(void* a, void* b, Out433* out);
+    void getLinearCastBatchFromBuffer(void* a, void* b, Out433* out);
     void hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, void* buffer);
 };
 
@@ -275,7 +275,7 @@ struct S00e43320_Mgr
 // pdb: hkpVehicleLinearCastBatchingManager::stepVehiclesUsingCastResults | hkpVehicleLinearCastBatchingManager.obj | retail, upstream name already matches, high
 // pdb params: stepInfo, numJobs, buffer
 // pdb locals: cdInfo
-void S00e43320_Mgr::hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, void* buffer)
+void hkpVehicleLinearCastBatchingManager_View::hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, void* buffer)
 {
     int i;
     {
@@ -291,9 +291,9 @@ void S00e43320_Mgr::hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastRes
         }
     }
     Out433 out;
-    S00e43320_Mgr* self = this;
+    hkpVehicleLinearCastBatchingManager_View* self = this;
     int count = self->m_uiItemCount;
-    FUN_00e43060(buffer, numJobs, &out);
+    getLinearCastBatchFromBuffer(buffer, numJobs, &out);
     char* savedVal = out.m_04;
     Slot433 slot;
     HkArr& arr = slot.m_aiIndexedValues;

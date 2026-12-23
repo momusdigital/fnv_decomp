@@ -113,16 +113,17 @@ struct BufferContext
     BufferManager* manager;
 };
 BufferContext* __cdecl hkMemoryRouter_getInstance();
-void __fastcall SetVirtualTable_00d24660(FUN_00e01140_cls*);
+void __fastcall hkpSampledHeightFieldShape_Destructor(FUN_00e01140_cls*);
 
-struct FUN_00e01180_cls : FUN_00e01140_cls
+struct hkpCompressedSampledHeightFieldShape_View : FUN_00e01140_cls // src: XBOX_RETAIL_PDB 0x82b07e28 (old: FUN_00e01180_cls)
 {
-    FUN_00e01180_cls* FUN_00e01180(unsigned int flags);
+    hkpCompressedSampledHeightFieldShape_View* ScalarDeletingDestructor(unsigned int flags);
 };
 // Releases the buffer through the manager, resets the buffer fields, calls FUN_00d24660, and destroys the object when flags has bit 0 set.
 // @fnv 0x00e01180
+// src: XBOX_RETAIL_PDB 0x82b07e28
 // pdb: hkpCompressedSampledHeightFieldShape::`scalar deleting destructor' | hkpCompressedSampledHeightFieldShapeClass.obj | retail, vtable slot, high
-FUN_00e01180_cls* FUN_00e01180_cls::FUN_00e01180(unsigned int flags)
+hkpCompressedSampledHeightFieldShape_View* hkpCompressedSampledHeightFieldShape_View::ScalarDeletingDestructor(unsigned int flags)
 {
     BufferContext* context = hkMemoryRouter_getInstance();
     BufferManager* manager = context->manager;
@@ -133,7 +134,7 @@ FUN_00e01180_cls* FUN_00e01180_cls::FUN_00e01180(unsigned int flags)
     }
     unk60 = 0;
     unk68 = 0x80000000;
-    SetVirtualTable_00d24660(this);
+    hkpSampledHeightFieldShape_Destructor(this);
     if (flags & 1)
     {
         BufferContext* context = hkMemoryRouter_getInstance();

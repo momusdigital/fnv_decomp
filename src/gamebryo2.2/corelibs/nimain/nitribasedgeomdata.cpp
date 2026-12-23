@@ -15,7 +15,7 @@ NiTriBasedGeomData::NiTriBasedGeomData(unsigned short ausVertexCount, NiPoint3* 
       m_usTriangles(ausTriangleCount)
 {}
 
-void __fastcall FUN_00a67c00(void* pThis);
+void __fastcall NiGeometryData_Constructor_2(void* pThis);
 extern void* vftable_NiTriBasedGeomData;
 
 // @fnv 0x00a8a970
@@ -23,7 +23,7 @@ extern void* vftable_NiTriBasedGeomData;
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod, usTriangles
 NiTriBasedGeomData* __fastcall InitializeTriBasedGeomData(NiTriBasedGeomData* pThis)
 {
-    FUN_00a67c00(pThis);
+    NiGeometryData_Constructor_2(pThis);
     pThis->m_usTriangles = 0;
     *(void**)pThis = &vftable_NiTriBasedGeomData;
     return pThis;
@@ -68,13 +68,13 @@ void NiTriBasedGeomData::SaveBinary(NiStream& kStream)
     output->m_uiStreamFlags += output->m_pfnWrite(output, &m_usTriangles, 2, &size, 1);
 }
 
-extern char const* const g_011f4a70_arg1;
+extern char const* const NiTriStripsData_ms_RTTI_View_arg1;
 
 // @fnv 0x00a8a9f0
 // src: COMMUNITY 0x00a8a9f0
 char const* const* __cdecl NiTriBasedGeomData_GetRTTI()
 {
-    return &g_011f4a70_arg1;
+    return &NiTriStripsData_ms_RTTI_View_arg1;
 }
 
 
@@ -84,19 +84,20 @@ char const* const* __cdecl NiTriBasedGeomData_GetRTTI()
 void RegisterGeometryFields();
 typedef void (__thiscall* RegisterGeometryFieldsFn)(NiGeometryData*, NiTPrimitiveArray<char*>*);
 
-extern char const* const g_011f4a70_arg1;
-char* __cdecl _FUN_00a7d330(char const* pString);
-char* __cdecl NiGetViewerString_00a7d490(char const* pcPrefix, unsigned short usValue);
+extern char const* const NiTriStripsData_ms_RTTI_View_arg1;
+char* __cdecl NiGetViewerString_2(char const* pString);
+char* __cdecl NiGetViewerString_6(char const* pcPrefix, unsigned short usValue);
 
-// Calls RegisterFields, then appends a string from g_011f4a70_arg1 and a formatted m_usTriangles entry to pkStrings, growing it when full.
+// Calls RegisterFields, then appends a string from NiTriStripsData_ms_RTTI_View_arg1 and a formatted m_usTriangles entry to pkStrings, growing it when full.
 // @fnv 0x00a8aab0
+// src: XBOX_RETAIL_PDB 0x82c32018
 // pdb: NiTriBasedGeomData::GetViewerStrings | NiTriBasedGeomData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall AppendTrianglesInfo(NiTriBasedGeomData* pThis, void*, NiTPrimitiveArray<char*>* pkStrings)
+void __fastcall NiTriBasedGeomData_GetViewerStrings(NiTriBasedGeomData* pThis, void*, NiTPrimitiveArray<char*>* pkStrings)
 {
     reinterpret_cast<RegisterGeometryFieldsFn>(&RegisterGeometryFields)(pThis, pkStrings);
 
-    char* pString = _FUN_00a7d330(g_011f4a70_arg1);
+    char* pString = NiGetViewerString_2(NiTriStripsData_ms_RTTI_View_arg1);
 
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiCapacity = pkStrings->m_usMaxSize;
@@ -108,7 +109,7 @@ void __fastcall AppendTrianglesInfo(NiTriBasedGeomData* pThis, void*, NiTPrimiti
 
     pkStrings->SetAt(uiSize, pString);
 
-    pString = NiGetViewerString_00a7d490("m_usTriangles", pThis->m_usTriangles);
+    pString = NiGetViewerString_6("m_usTriangles", pThis->m_usTriangles);
 
     uiSize = pkStrings->m_usSize;
     uiCapacity = pkStrings->m_usMaxSize;
@@ -131,10 +132,11 @@ void GeometryDataIsEqual();
 typedef bool (__thiscall* GeometryDataIsEqualFn)(NiGeometryData*, const NiGeometryData*);
 
 // @fnv 0x00a8a9c0
+// src: XBOX_RETAIL_PDB 0x82c31e68
 // pdb: NiTriBasedGeomData::IsEqual | NiTriBasedGeomData.obj | retail, call graph (shared callers), medium
 // pdb params: pkObject
 // pdb locals: pkData
-unsigned char __fastcall MatchesTriangleCount(NiTriBasedGeomData* pThis, void*, const NiGeometryData* pkObject)
+unsigned char __fastcall NiTriBasedGeomData_IsEqual(NiTriBasedGeomData* pThis, void*, const NiGeometryData* pkObject)
 {
     if (!reinterpret_cast<GeometryDataIsEqualFn>(&GeometryDataIsEqual)(pThis, pkObject))
         return false;

@@ -728,37 +728,37 @@ void MiscStatManager_Decrement(int aeID)
     MiscStatManager::AddMiscStat((MiscStatManager::MiscStat)aeID, -1);
 }
 
-struct FUN_0060d5e0_shell : TESRecipe
+struct TESQuest_View6 : TESRecipe // src: XBOX_DEBUG_PDB 0x827ecdb8 (old: FUN_0060d5e0_shell)
 {
     bool HasFlag8();
 };
 
 // @fnv 0x0060d5e0
 // pdb: TESQuest::GetAllowRepeatStages | TESQuest.obj | debug, call graph, high
-bool FUN_0060d5e0_shell::HasFlag8()
+bool TESQuest_View6::HasFlag8()
 {
     return (reinterpret_cast<unsigned char*>(this->GetIngredientList())[0] & 8) != 0;
 }
 
-struct FUN_0060da90_shell
+struct PlayerCharacter_View80 // src: XBOX_DEBUG_PDB 0x827ed450 (old: FUN_0060da90_shell)
 {
     void* GetOffsetPointer();
 };
 
 // @fnv 0x0060da90
-void* FUN_0060da90_shell::GetOffsetPointer()
+void* PlayerCharacter_View80::GetOffsetPointer()
 {
     return reinterpret_cast<char*>(this) + 0x6B0;
 }
 
-struct FUN_00737e30_shell
+struct TESCasino_View11 // src: XBOX_DEBUG_PDB 0x829f9de0 (confidence: medium) (old: FUN_00737e30_shell)
 {
     unsigned int m_210;
     unsigned int GetFieldAt210();
 };
 
 // @fnv 0x00737e30
-unsigned int FUN_00737e30_shell::GetFieldAt210()
+unsigned int TESCasino_View11::GetFieldAt210()
 {
     return ((unsigned int*)this)[0x210 / 4];
 }
@@ -803,7 +803,7 @@ void FUN_0060e680_shell::SetFlags(unsigned int auiFlags)
 
 extern "C" void* __cdecl _alloca(size_t);
 extern "C" void __cdecl _security_check_cookie(unsigned int);
-extern "C" unsigned int DAT_011c16bc;
+extern "C" unsigned int MemoryManager_s_Instance; // src: XBOX_RETAIL_PDB 0x83090f50 (old: DAT_011c16bc)
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 struct TaskQueueInterface
 {
@@ -963,14 +963,14 @@ struct FNV_EventObject
 extern "C" bool __cdecl TESForm_QEndianSwapOnSave();
 
 // @fnv 0x0060cd60
-// src: XBOX_PDB 0x0060cd60
+// src: XBOX_RETAIL_PDB 0x8241c5a8 (was XBOX_PDB)
 // pdb: TESQuest::Save | TESQuest.obj | retail, vtable slot, high
 // pdb locals: pList, pObjectiveList
-void TESQuest::Save_0060cd60()
+void TESQuest::TESQuest_Save()
 {
     BeginFormRecord();
-    TESScriptableForm::Save_0048cca0();
-    TESFullName::Save_00487010();
+    TESScriptableForm::TESScriptableForm_Save();
+    TESFullName::TESFullName_Save();
     TESIcon::Save(0x4e4f4349);
     if (TESForm_QEndianSwapOnSave())
     {
@@ -1095,11 +1095,11 @@ TESForm* __cdecl LookupFormByID(unsigned int formID);
 void __cdecl SaveGameSizeWarning(const char* message, ...);
 
 // @fnv 0x0060dba0
-// src: XBOX_PDB 0x0060dba0
+// src: XBOX_RETAIL_PDB 0x8241ca68 (was XBOX_PDB)
 // pdb: TESQuest::GetSaveSize | TESQuest.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize, itempStartSize, pstages, pstage, pstageitems, pheader, pform
-unsigned short TESQuest::GetSaveSize_0060dba0(unsigned int aiFlags)
+unsigned short TESQuest::TESQuest_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short size7 = 0;
     size7 += ((FormSaveSizeStub*)this)->GetSaveSize(aiFlags);
@@ -1166,11 +1166,11 @@ struct QuestScriptLocals : ScriptLocals
 };
 
 // @fnv 0x0060e6a0
-// src: COMMUNITY 0x0060e6a0
+// src: XBOX_RETAIL_PDB 0x8241d408 (was COMMUNITY)
 // pdb: TESQuest::Revert | TESQuest.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: pstages, pstage, pstageitems, pstageitem, pdate
-void TESQuest::RevertTES_0060e6a0(unsigned int aiFlags)
+void TESQuest::TESQuest_Revert(unsigned int aiFlags)
 {
     ((FUN_004534f0_shell*)this)->FUN_004534f0(aiFlags);
     if (aiFlags & 0x80000000)
@@ -1223,7 +1223,7 @@ struct QuestSaveManager
 struct QuestSaveItem
 {
     unsigned char BGSBodyPart_GetToHitChance();
-    Date* FUN_008d8520();
+    Date* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct QuestSaveItemNode
 {
@@ -1234,7 +1234,7 @@ struct QuestSaveStage
 {
     unsigned char TESTextureList_GetTextureCount();
     bool FUN_005dc960();
-    QuestSaveItemNode* FUN_00717e50();
+    QuestSaveItemNode* FOHUDEffectManager_GetPacker();
 };
 struct QuestSaveStageNode
 {
@@ -1243,15 +1243,15 @@ struct QuestSaveStageNode
 };
 
 void __cdecl ProgramFlow(const char*, ...);
-void __cdecl Warning_005b5e40(const char*, ...);
+void __cdecl crt_Warning(const char*, ...);
 
 // Writes the quest's save data: flags, stage and item lists, optional locals, debug size logging, and a block-size header when block saving is active.
 // @fnv 0x0060dd50
-// src: XBOX_PDB 0x0060dd50
+// src: XBOX_RETAIL_PDB 0x8241cbf0 (was XBOX_PDB)
 // pdb: TESQuest::SaveGame | TESQuest.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, cflags, pcount, pstages, ccount, pstage, ccount2, pcount2, cindex, bdone, pstageitems, pstageitem, cindex2, pdate, date, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void TESQuest::SaveGame_0060dd50(unsigned int aiFlags)
+void TESQuest::TESQuest_SaveGame(unsigned int aiFlags)
 {
     reinterpret_cast<QuestRecordIO*>(this)->TESForm_SaveGame(aiFlags);
     unsigned short h = 0;  // Reserved block size.
@@ -1289,14 +1289,14 @@ void TESQuest::SaveGame_0060dd50(unsigned int aiFlags)
                 unsigned char q = 0;  // Number of saved stage items.
                 unsigned char* cf = ((QuestSaveManager*)g_TESSaveLoadGame)->FUN_00825c00();
                 reinterpret_cast<QuestRecordIO*>(this)->TESForm_SaveGameDataOLD(&q, 1);
-                QuestSaveItemNode* s = stage->FUN_00717e50();  // Stage-item iterator.
+                QuestSaveItemNode* s = stage->FOHUDEffectManager_GetPacker();  // Stage-item iterator.
                 while (s)
                 {
                     QuestSaveItem* item = s->FUN_006815c0();
                     if (item)
                     {
                         unsigned char j = item->BGSBodyPart_GetToHitChance();  // Stage-item index.
-                        Date* p = item->FUN_008d8520();          // Log date, if present.
+                        Date* p = item->BSShaderNoLightingProperty_GetBaseTexture();          // Log date, if present.
                         reinterpret_cast<QuestRecordIO*>(this)->TESForm_SaveGameDataOLD(&j, 1);
                         if (p)
                         {
@@ -1342,13 +1342,13 @@ void TESQuest::SaveGame_0060dd50(unsigned int aiFlags)
         unsigned char* h = ((QuestSaveManager*)g_TESSaveLoadGame)->FUN_00825c00();
         unsigned char* j = p;  // Beginning of the saved block.
         if (h > j + 65535)
-            Warning_005b5e40("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
+            crt_Warning("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
                          "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESQuest.cpp", 4003);
         *(unsigned short*)p = (unsigned short)(h - j);
     }
 }
 
-extern "C" void* DAT_011de45c;
+extern "C" void* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 extern "C" char UNK_0104ad80[];
 extern "C" char UNK_0104adc0[];
 extern "C" char UNK_010156a8[];
@@ -1357,7 +1357,7 @@ extern "C" char UNK_01015588[];
 extern "C" char UNK_01015500[];
 extern "C" char UNK_010154a0[];
 extern "C" char UNK_01015440[];
-void __cdecl Warning_005b5e40(const char*, ...);
+void __cdecl crt_Warning(const char*, ...);
 void* __cdecl TESForm_GetFormByNumericID(void*);
 struct StreamReader
 {
@@ -1377,18 +1377,18 @@ struct QuestInput
 struct StageSave
 {
     void PackageSchedule_SetStartDayOfWeek(unsigned char);
-    void* FindItemByDoneFlag(unsigned char);
+    void* TESQuestStage_GetStageItem(unsigned char);
 };
 struct StageEntry
 {
-    void* FUN_008d8520();
+    void* BSShaderNoLightingProperty_GetBaseTexture();
     void FUN_00407800(void*);
 };
 struct SavedDate
 {
     unsigned int value;
     void CopyShortPair(const Date*);
-    void FUN_007b3fa0(unsigned int);
+    void RaceSexMenu_MenuOption_ScalarDeletingDestructor(unsigned int);
 };
 struct LogValue
 {
@@ -1411,26 +1411,26 @@ void TESQuest::LoadQuestData(unsigned int aiFlags, unsigned int aiCurrentFlags)
     ((QuestInput*)this)->TESForm_LoadGame(aiFlags, aiCurrentFlags);
     unsigned short sizeRead = 0;
     unsigned int start = 0;
-    if (((StreamReader*)DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (((StreamReader*)pSaveLoadGameOLD)->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int tag;
-        ((StreamReader*)DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&tag, 4);
+        ((StreamReader*)pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&tag, 4);
         if (tag != 0x424c4f4b)
         {
-            void* entry = ((StreamReader*)DAT_011de45c)->BGSProjectile_GetExplosion();
+            void* entry = ((StreamReader*)pSaveLoadGameOLD)->BGSProjectile_GetExplosion();
             if (entry)
             {
                 void* view = TESForm_GetFormByNumericID(*(void**)entry);
-                Warning_005b5e40(UNK_01015718, UNK_0104ad80, 0xfaf, *(void**)entry, ((TagMethod*)*(void**)view)[76](view),
+                crt_Warning(UNK_01015718, UNK_0104ad80, 0xfaf, *(void**)entry, ((TagMethod*)*(void**)view)[76](view),
                              *(unsigned char*)((char*)entry + 9), *(unsigned int*)((char*)entry + 5));
             }
             else
             {
-                Warning_005b5e40(UNK_010156a8, UNK_0104ad80, 0xfaf, ((StreamReader*)DAT_011de45c)->FUN_008df040());
+                crt_Warning(UNK_010156a8, UNK_0104ad80, 0xfaf, ((StreamReader*)pSaveLoadGameOLD)->FUN_008df040());
             }
         }
-        start = ((StreamReader*)DAT_011de45c)->FUN_00825c00();
-        ((StreamReader*)DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&sizeRead, 2);
+        start = ((StreamReader*)pSaveLoadGameOLD)->FUN_00825c00();
+        ((StreamReader*)pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&sizeRead, 2);
     }
     if (aiFlags & 2)
     {
@@ -1455,7 +1455,7 @@ void TESQuest::LoadQuestData(unsigned int aiFlags, unsigned int aiCurrentFlags)
             }
             else
             {
-                Warning_005b5e40(UNK_0104adc0, stageId, this->GetEditorName());
+                crt_Warning(UNK_0104adc0, stageId, this->GetEditorName());
             }
             {
                 unsigned char itemCount;
@@ -1466,17 +1466,17 @@ void TESQuest::LoadQuestData(unsigned int aiFlags, unsigned int aiCurrentFlags)
                     {
                         unsigned char itemId;
                         ((QuestInput*)this)->TESForm_LoadGameDataOLD(&itemId, 1);
-                        ((StreamReader*)DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&dateValue, 4);
+                        ((StreamReader*)pSaveLoadGameOLD)->TESSaveLoadGame_LoadGameDataOLD(&dateValue, 4);
                         if (questStage)
                         {
-                            StageEntry* item = (StageEntry*)questStage->FindItemByDoneFlag(itemId);
+                            StageEntry* item = (StageEntry*)questStage->TESQuestStage_GetStageItem(itemId);
                             if (item)
                             {
 
                                 if (((LogValue*)&dateValue)->Date_GetDate() == 0 &&
                                     ((LogValue*)&dateValue)->Date_GetYear() == 0)
                                 {
-                                    SavedDate* pOldDate = (SavedDate*)item->FUN_008d8520();
+                                    SavedDate* pOldDate = (SavedDate*)item->BSShaderNoLightingProperty_GetBaseTexture();
                                     if (pOldDate)
                                     {
                                         delete (Date*)pOldDate;
@@ -1485,7 +1485,7 @@ void TESQuest::LoadQuestData(unsigned int aiFlags, unsigned int aiCurrentFlags)
                                 }
                                 else
                                 {
-                                    SavedDate* pOldDate = (SavedDate*)item->FUN_008d8520();
+                                    SavedDate* pOldDate = (SavedDate*)item->BSShaderNoLightingProperty_GetBaseTexture();
                                     if (pOldDate)
                                     {
                                         pOldDate->CopyShortPair(&dateValue);
@@ -1513,7 +1513,7 @@ void TESQuest::LoadQuestData(unsigned int aiFlags, unsigned int aiCurrentFlags)
             {
                 static_cast<QuestScriptLocals*>(replacement)->ReadScriptLocals();
                 delete replacement;
-                ((StreamReader*)DAT_011de45c)->SetFlags(0x40000000);
+                ((StreamReader*)pSaveLoadGameOLD)->SetFlags(0x40000000);
             }
         }
         else
@@ -1521,32 +1521,32 @@ void TESQuest::LoadQuestData(unsigned int aiFlags, unsigned int aiCurrentFlags)
             static_cast<QuestScriptLocals*>(this->m_pScriptLocals)->ReadScriptLocals();
         }
     }
-    if (((StreamReader*)DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (((StreamReader*)pSaveLoadGameOLD)->TESSaveLoadGame_UseSaveGameBlocks())
     {
         void* entry;
         {
-            unsigned int actual = ((StreamReader*)DAT_011de45c)->FUN_00825c00();
-            entry = ((StreamReader*)DAT_011de45c)->BGSProjectile_GetExplosion();
+            unsigned int actual = ((StreamReader*)pSaveLoadGameOLD)->FUN_00825c00();
+            entry = ((StreamReader*)pSaveLoadGameOLD)->BGSProjectile_GetExplosion();
             if (entry)
             {
                 void* view = TESForm_GetFormByNumericID(*(void**)entry);
                 if (actual > start + sizeRead)
-                    Warning_005b5e40(UNK_01015588, actual - (start + sizeRead), UNK_0104ad80, 0x1010, *(void**)entry,
+                    crt_Warning(UNK_01015588, actual - (start + sizeRead), UNK_0104ad80, 0x1010, *(void**)entry,
                                  ((TagMethod*)*(void**)view)[76](view), *(unsigned char*)((char*)entry + 9),
                                  *(unsigned int*)((char*)entry + 5));
                 else if (actual < start + sizeRead)
-                    Warning_005b5e40(UNK_01015500, (start + sizeRead) - actual, UNK_0104ad80, 0x1010, *(void**)entry,
+                    crt_Warning(UNK_01015500, (start + sizeRead) - actual, UNK_0104ad80, 0x1010, *(void**)entry,
                                  ((TagMethod*)*(void**)view)[76](view), *(unsigned char*)((char*)entry + 9),
                                  *(unsigned int*)((char*)entry + 5));
             }
             else
             {
                 if (actual > start + sizeRead)
-                    Warning_005b5e40(UNK_010154a0, actual - (start + sizeRead), UNK_0104ad80, 0x1010,
-                                 ((StreamReader*)DAT_011de45c)->FUN_008df040());
+                    crt_Warning(UNK_010154a0, actual - (start + sizeRead), UNK_0104ad80, 0x1010,
+                                 ((StreamReader*)pSaveLoadGameOLD)->FUN_008df040());
                 else if (actual < start + sizeRead)
-                    Warning_005b5e40(UNK_01015440, (start + sizeRead) - actual, UNK_0104ad80, 0x1010,
-                                 ((StreamReader*)DAT_011de45c)->FUN_008df040());
+                    crt_Warning(UNK_01015440, (start + sizeRead) - actual, UNK_0104ad80, 0x1010,
+                                 ((StreamReader*)pSaveLoadGameOLD)->FUN_008df040());
             }
         }
     }
@@ -1554,9 +1554,9 @@ void TESQuest::LoadQuestData(unsigned int aiFlags, unsigned int aiCurrentFlags)
 
 // WriteToBuffer - data round worker13 v06
 struct F810Buf;
-struct F810Flags
+struct BGSChangeFlags_View // src: XBOX_DEBUG_PDB 0x824d8098 (old: F810Flags)
 {
-    bool FUN_004280f0();
+    bool BGSChangeFlags_CheckFlags();
 };
 struct F810Item1;
 struct F810Item2;
@@ -1578,12 +1578,12 @@ struct F810Item1
 {
     unsigned char TESTextureList_GetTextureCount();
     bool FUN_005dc960();
-    F810Node2* FUN_00717e50();
+    F810Node2* FOHUDEffectManager_GetPacker();
 };
 struct F810Item2
 {
     bool BGSBodyPart_GetToHitChance();
-    void* FUN_008d8520();
+    void* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct F810Node1
 {
@@ -1594,7 +1594,7 @@ struct F810Node1
 };
 struct F810Buf
 {
-    F810Flags* FUN_00428110(void* out, unsigned int tag);
+    BGSChangeFlags_View* FUN_00428110(void* out, unsigned int tag);
 };
 
 // Serializes changed quest flags, delay, stages, objectives, and script locals.
@@ -1629,15 +1629,15 @@ void TESQuest::WriteToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
     unsigned int cnt1;
     int idx0;
     SaveIfChanged(apSaveGameBuffer);
-    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&flag, 2)->FUN_004280f0())
+    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&flag, 2)->BGSChangeFlags_CheckFlags())
     {
-        apSaveGameBuffer->FUN_00865e50(&data.m_ucEntryType, 1, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&data.m_ucEntryType, 1, 0);
     }
-    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&flag2, 4)->FUN_004280f0())
+    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&flag2, 4)->BGSChangeFlags_CheckFlags())
     {
-        apSaveGameBuffer->FUN_00865e50(&data.fQuestDelayTime, 4, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&data.fQuestDelayTime, 4, 0);
     }
-    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&flags2, 0x80000000)->FUN_004280f0())
+    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&flags2, 0x80000000)->BGSChangeFlags_CheckFlags())
     {
         idx0 = 0;
         cnt1 = apSaveGameBuffer->StartVariableSizedValue();
@@ -1649,41 +1649,41 @@ void TESQuest::WriteToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
             {
                 rawD = itemD->TESTextureList_GetTextureCount();
                 flg = itemD->FUN_005dc960();
-                apSaveGameBuffer->FUN_00865e50(&rawD, 1, 0);
-                apSaveGameBuffer->FUN_00865e50(&flg, 1, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&rawD, 1, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&flg, 1, 0);
                 idxD = 0;
                 cntA = apSaveGameBuffer->StartVariableSizedValue();
-                listD = itemD->FUN_00717e50();
+                listD = itemD->FOHUDEffectManager_GetPacker();
                 while (listD != 0)
                 {
                     item2 = *listD->FUN_006815c0();
                     if (item2 != 0)
                     {
                         opts = item2->BGSBodyPart_GetToHitChance();
-                        val1 = item2->FUN_008d8520();
+                        val1 = item2->BSShaderNoLightingProperty_GetBaseTexture();
                         gotB = (val1 != 0);
-                        apSaveGameBuffer->FUN_00865e50(&opts, 1, 0);
-                        apSaveGameBuffer->FUN_00865e50(&gotB, 1, 0);
+                        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&opts, 1, 0);
+                        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&gotB, 1, 0);
                         if (gotB)
                         {
-                            apSaveGameBuffer->FUN_00865e50(val1, 4, 0);
+                            apSaveGameBuffer->BGSSaveGameBuffer_SaveData(val1, 4, 0);
                         }
                         idxD++;
                     }
                     listD = listD->FUN_00726070();
                 }
-                apSaveGameBuffer->SaveVariableSizedValue_00865ff0(idxD, cntA);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(idxD, cntA);
                 idx0++;
             }
             nodeC = nodeC->FUN_00726070();
         }
-        apSaveGameBuffer->SaveVariableSizedValue_00865ff0(idx0, cnt1);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(idx0, cnt1);
     }
-    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&tagD, 0x40000000)->FUN_004280f0())
+    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&tagD, 0x40000000)->BGSChangeFlags_CheckFlags())
     {
         m_pScriptLocals->SaveGame(apSaveGameBuffer);
     }
-    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&flagsE, 0x20000000)->FUN_004280f0())
+    if (reinterpret_cast<F810Buf*>(apSaveGameBuffer)->FUN_00428110(&flagsE, 0x20000000)->BGSChangeFlags_CheckFlags())
     {
         iterY = 0;
         cntY = apSaveGameBuffer->StartVariableSizedValue();
@@ -1697,20 +1697,20 @@ void TESQuest::WriteToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
                 if (valY != 0)
                 {
                     next0 = reinterpret_cast<F810Node3*>(entry->GetIndex());
-                    apSaveGameBuffer->FUN_00865e50(&next0, 4, 0);
-                    apSaveGameBuffer->FUN_00865e50(&valY, 4, 0);
+                    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&next0, 4, 0);
+                    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&valY, 4, 0);
                     iterY++;
                 }
             }
             head1 = head1->FUN_00726070();
         }
-        apSaveGameBuffer->SaveVariableSizedValue_00865ff0(iterY, cntY);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(iterY, cntY);
     }
 }
 
 struct StageItem
 {
-    Date* FUN_008d8520();
+    Date* BSShaderNoLightingProperty_GetBaseTexture();
     void FUN_00407800(Date*);
 };
 struct SItemNode
@@ -1721,7 +1721,7 @@ struct SItemNode
 struct Stage
 {
     void PackageSchedule_SetStartDayOfWeek(bool);
-    SItemNode* FUN_00717e50();
+    SItemNode* FOHUDEffectManager_GetPacker();
 };
 struct StageNode
 {
@@ -1737,10 +1737,10 @@ struct ObjNode
 void __cdecl TESTopic_ClearAllSaidOnceInfosForQuest(TESQuest*);
 
 // @fnv 0x0060d720
-// src: GUESS 0x0060d720 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8241c8d0
 // pdb: TESQuest::ResetQuest | TESQuest.obj | debug, call graph, low
 // pdb locals: plist, pstages, pstage, pstageitems, pstageitem, pdate
-void TESQuest::ProcessEntries_0060d720()
+void TESQuest::ResetQuest()
 {
     StageNode* aStageNode;
     ObjNode* objNode;
@@ -1757,11 +1757,11 @@ void TESQuest::ProcessEntries_0060d720()
             if (stage)
             {
                 stage->PackageSchedule_SetStartDayOfWeek(false);
-                itemNode = stage->FUN_00717e50();
+                itemNode = stage->FOHUDEffectManager_GetPacker();
                 while (itemNode)
                 {
                     stageItemA = *itemNode->FUN_006815c0();
-                    logDate3 = stageItemA ? stageItemA->FUN_008d8520() : 0;
+                    logDate3 = stageItemA ? stageItemA->BSShaderNoLightingProperty_GetBaseTexture() : 0;
                     if (logDate3)
                     {
                         stageItemA->FUN_00407800(0);
@@ -1790,7 +1790,7 @@ void TESQuest::ProcessEntries_0060d720()
     }
 
     TESTopic_ClearAllSaidOnceInfosForQuest(this);
-    FUN_0060c9c0(HasFlag0x10());
+    TESQuest_SetEnabled(HasFlag0x10());
     SetCompleted(false);
     SetFailed(false);
     SetDisplayedInHUD(false);

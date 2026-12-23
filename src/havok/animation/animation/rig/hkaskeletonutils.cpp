@@ -32,24 +32,24 @@ void hkaSkeletonUtils_unlockTranslations(hkaSkeleton* skeleton)
 }
 
 extern "C" void __cdecl hkaSkeletonUtils_transformLocalPoseToWorldPose(int, int, int*, int, int);
-extern int DAT_01268700;
+extern int hkQsTransformIdentity; // src: XBOX_RETAIL_PDB 0x830fedc0 (old: DAT_01268700)
 
-// Calls FUN_00cddad0 with a, b, the address of DAT_01268700, c and d.
+// Calls FUN_00cddad0 with a, b, the address of hkQsTransformIdentity, c and d.
 // @fnv 0x00cddcf0
 void __cdecl CallWithGlobal(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
-    hkaSkeletonUtils_transformLocalPoseToWorldPose(aiArg1, aiArg2, &DAT_01268700, aiArg3, aiArg4);
+    hkaSkeletonUtils_transformLocalPoseToWorldPose(aiArg1, aiArg2, &hkQsTransformIdentity, aiArg3, aiArg4);
 }
 
 extern "C" void __cdecl Object_ToLocal_Thunk(void* a, void* b, void* c, void* d, void* e);
-extern int DAT_01268700;
+extern int hkQsTransformIdentity; // src: XBOX_RETAIL_PDB 0x830fedc0 (old: DAT_01268700)
 
-// Calls FUN_00cddd20 with a, b, the address of DAT_01268700, c and d.
+// Calls FUN_00cddd20 with a, b, the address of hkQsTransformIdentity, c and d.
 // @fnv 0x00cddef0
 // src: COMMUNITY 0x00cddef0
 void hkaSkeletonUtils_transformModelPoseToLocalPose(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    Object_ToLocal_Thunk(apArg1, apArg2, &DAT_01268700, apArg3, apArg4);
+    Object_ToLocal_Thunk(apArg1, apArg2, &hkQsTransformIdentity, apArg3, apArg4);
 }
 
 extern "C" void __cdecl Atan2(float, float);
@@ -150,7 +150,7 @@ struct Logger
     virtual void v2();
     virtual void Report(int a, int code, void* msg, const char* file, int line);
 };
-extern Logger* DAT_01268360;
+extern Logger* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 struct Track
 {
     int pad[4];
@@ -189,7 +189,7 @@ int __cdecl hkaSkeletonUtils_bindByName(hkaSkeleton* skeleton, Src* anim, CmpFn 
         Msg m;
         m.Init(buf, 0x200);
         m.Add("Binding is not initiialized");
-        DAT_01268360->Report(1, 0x654e3435, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1b7);
+        hkSingleton_s_instance_2->Report(1, 0x654e3435, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1b7);
         m.Done();
         return 1;
     }
@@ -199,7 +199,7 @@ int __cdecl hkaSkeletonUtils_bindByName(hkaSkeleton* skeleton, Src* anim, CmpFn 
         Msg m;
         m.Init(buf, 0x200);
         m.Add("No track names present in animation");
-        DAT_01268360->Report(1, 0x654e3437, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1be);
+        hkSingleton_s_instance_2->Report(1, 0x654e3437, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1be);
         m.Done();
         return 1;
     }
@@ -213,7 +213,7 @@ int __cdecl hkaSkeletonUtils_bindByName(hkaSkeleton* skeleton, Src* anim, CmpFn 
             Msg m;
             m.Init(buf, 0x200);
             m.Add("No bone name for bone ", i).Fin();
-            DAT_01268360->Report(1, 0x654e3437, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1c8);
+            hkSingleton_s_instance_2->Report(1, 0x654e3437, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1c8);
             m.Done();
             return 1;
         }
@@ -238,7 +238,7 @@ int __cdecl hkaSkeletonUtils_bindByName(hkaSkeleton* skeleton, Src* anim, CmpFn 
             Msg m;
             m.Init(buf, 0x200);
             m.Add("No match for track ", (int)uiTrackKey).Add();
-            DAT_01268360->Report(1, 0x654e3438, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1de);
+            hkSingleton_s_instance_2->Report(1, 0x654e3438, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1de);
             m.Done();
             return 1;
         }
@@ -361,7 +361,8 @@ static __forceinline void S_00cde450_SetSize(S_00cde450_ByteArr& a, int n)
 }
 
 // @fnv 0x00cde450
-void __cdecl CollectReachableNodes(hkaSkeleton* g, short asStartIndex, S_00cde450_UShortArr* pOutList,
+// src: XBOX_RETAIL_PDB 0x829b8b18
+void __cdecl hkaSkeletonUtils_getDescendants(hkaSkeleton* g, short asStartIndex, S_00cde450_UShortArr* pOutList,
                                    bool abIncludeStart)
 {
     int iNodeCount = g->m_bones.m_iElementCount;
@@ -413,7 +414,7 @@ void __cdecl CollectReachableNodes(hkaSkeleton* g, short asStartIndex, S_00cde45
 
 extern "C" LocalM128 _mm_load_ss(const float* p);
 __forceinline V4::V4() {}
-extern "C" void __cdecl hkQsTransform_UpdateFields_00cde740(void* a, void* b, V4* v, void* c);
+extern "C" void __cdecl blendTwoTransforms(void* a, void* b, V4* v, void* c);
 // For each of count entries, calls FUN_00cde740 on 0x30-byte slots at idx[i]*0x30 offsets in b1, b2, b3, passing w as a float vector.
 // @fnv 0x00cdd550
 // src: GUESS 0x00cdd550 (confidence: low)
@@ -424,7 +425,7 @@ void __cdecl Hkaskeletonutils_ProcessIndexedTransformSlots(unsigned int count, c
     for (unsigned int i = 0; i < count; i++)
     {
         int off = idx[i] * 0x30;
-        hkQsTransform_UpdateFields_00cde740(b1 + off, b2 + off, &v, b3 + off);
+        blendTwoTransforms(b1 + off, b2 + off, &v, b3 + off);
     }
 }
 
@@ -691,9 +692,10 @@ struct S_00cdd600_Out
 };
 // Multiplies the scale vectors of a chain of bones starting at idx into r, then stores the result in out.
 // @fnv 0x00cdd600
+// src: XBOX_RETAIL_PDB 0x829b7d80
 // pdb: hkaSkeletonUtils::getModelSpaceScale | hkaSkeletonUtils.obj | debug, call graph, medium
 // pdb params: skeleton, poseLocal, boneId, scaleOut
-void __cdecl MultiplyBoneScales(hkaSkeleton* obj, hkQsTransform* bones, int aiStartIndex, S_00cdd600_Out out)
+void __cdecl hkaSkeletonUtils_getModelSpaceScale(hkaSkeleton* obj, hkQsTransform* bones, int aiStartIndex, S_00cdd600_Out out)
 {
     LocalM128 r = DAT_010c7170;
     for (; aiStartIndex != -1; aiStartIndex = obj->m_parentIndices.m_data[aiStartIndex])

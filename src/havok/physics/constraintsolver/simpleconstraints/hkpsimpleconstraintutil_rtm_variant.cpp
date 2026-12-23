@@ -65,7 +65,7 @@ struct ContactParams
 
 extern __m128 DAT_010c44d0;
 void __cdecl FUN_00df22f0(bool* flag);
-void __cdecl hkVector4_UpdateFields_00df5e80(ContactConstraint* c, void* bodyA, void* bodyB, hkVector4* outVel);
+void __cdecl hkSimpleConstraintUtil_getPointVelocity(ContactConstraint* c, void* bodyA, void* bodyB, hkVector4* outVel);
 extern "C" __m128 _mm_and_ps(__m128, __m128);
 extern __m128 DAT_010cbfc0;
 struct ContactBody
@@ -80,7 +80,7 @@ static __forceinline __m128 transform(const hkVector4& a, const hkVector4& b, co
                       _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), d.m_vComponents));
 }
 // src: GUESS 0x00df5d20 (confidence: low)
-void __cdecl Object_ProcessAndReturnValue_00df5d20(ContactConstraint* c, hkVector4* impulse, void* bodyA, void* bodyB)
+void __cdecl hkSimpleConstraintUtil_applyImpulse(ContactConstraint* c, hkVector4* impulse, void* bodyA, void* bodyB)
 {
     ContactBody* a = static_cast<ContactBody*>(bodyA);
     ContactBody* b = static_cast<ContactBody*>(bodyB);
@@ -219,13 +219,13 @@ static __forceinline float contactSolve(ContactConstraint* c, ContactParams* p, 
         finalImp = impulse.m_vComponents.m128_f32[0];
     }
 
-    Object_ProcessAndReturnValue_00df5d20(c, &impulse, bodyA, bodyB);
+    hkSimpleConstraintUtil_applyImpulse(c, &impulse, bodyA, bodyB);
     return finalImp;
 }
 
 // @fnv 0x00df5f80
-// src: GUESS 0x00df5f80 (confidence: low)
-float __cdecl Object_ProcessAndReturnValue_00df5f80(ContactConstraint* c, ContactParams* p, void* bodyA, void* bodyB)
+// src: XBOX_RETAIL_PDB 0x82af9f18
+float __cdecl hkSimpleConstraintUtil_Collide(ContactConstraint* c, ContactParams* p, void* bodyA, void* bodyB)
 {
     static bool s_keyValid = false;
     if (!s_keyValid)
@@ -238,7 +238,7 @@ float __cdecl Object_ProcessAndReturnValue_00df5f80(ContactConstraint* c, Contac
     }
 
     hkVector4 relVel;
-    hkVector4_UpdateFields_00df5e80(c, bodyA, bodyB, &relVel);
+    hkSimpleConstraintUtil_getPointVelocity(c, bodyA, bodyB, &relVel);
 
     if (relVel.m_vComponents.m128_f32[0] > p->m_minNormalVel)
     {

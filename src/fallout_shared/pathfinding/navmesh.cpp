@@ -83,7 +83,7 @@ InventoryStackRecord* MiddleHighProcess::GetActiveWeapon() const
 // pdb: NavMeshPtr::NavMeshPtr | ExtraDataList.obj | debug, call graph, high
 NavMeshStaticAvoidNode* NavMesh::NavMeshPtr_ctor()
 {
-    NiPointer_NavMesh_NiPointer_NavMesh_0042fd70(0);
+    NiPointer_Constructor(0);
     return (NavMeshStaticAvoidNode*)this;
 }
 
@@ -130,7 +130,7 @@ PathingLocation::PathingLocation(const CoordinateTriple& aLocation, NavMeshInfo*
     usTriangle = ausTriangleIndex;
 }
 
-extern int DAT_01014618;
+extern int ExtraNavMeshPortal_vftable; // src: EXE 0x01014618 (old: DAT_01014618)
 // @fnv 0x00416ad0
 // pdb: ExtraNavMeshPortal::`scalar deleting destructor' | ExtraDataList.obj | debug, object-file run extension, low
 ExtraNavMeshPortal::ExtraNavMeshPortal(TwoIntRecord v) : BSExtraData(0x5a), Portal(v)
@@ -158,7 +158,7 @@ void __fastcall Object_ReleaseReferencedObject(int* pObjectPtr)
 // pdb: NavMesh::`scalar deleting destructor' | NavMesh.obj | retail, vtable slot, high
 void* NavMesh::DestroyNavMesh(unsigned int flags)
 {
-    FUN_0068ed70();
+    NavMesh_Destructor();
     if (flags & 1)
     {
         NiMemObject::operator delete(this, 0x108);
@@ -198,7 +198,7 @@ EdgeV FloatValueProvider::NavMesh_GetEdgeVertices_0(unsigned short ausTriIndex, 
 {
     EdgeT edge;
     EdgeV ev;
-    GetEdge_0068efd0(&edge, ausTriIndex, aiEdgeIndex);
+    NavMesh_GetEdge(&edge, ausTriIndex, aiEdgeIndex);
     ev.a = &GetVertex_0068f0a0(edge.a);
     ev.b = &GetVertex_0068f0a0(edge.b);
     return ev;
@@ -244,7 +244,7 @@ TESWorldSpace* __fastcall NavMeshInfo_GetWorldSpace(const NavMeshInfo* apNavMesh
     return dynamic_cast<TESWorldSpace*>(NavMeshInfo_GetParentSpace(apNavMeshInfo));
 }
 
-TESForm* __cdecl _ref_004839c0(unsigned int);
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int);
 
 // @fnv 0x00690830
 // src: XBOX_PDB 0x00690830
@@ -255,7 +255,7 @@ TESForm* __fastcall NavMeshInfo_GetParentSpace(const NavMeshInfo* pThis)
     if (pThis->pParentSpace)
         return pThis->pParentSpace;
     else
-        return _ref_004839c0(pThis->ParentSpaceID);
+        return TESForm_GetFormByNumericID_2(pThis->ParentSpaceID);
 }
 
 struct BGSLoadFormBuffer;
@@ -402,37 +402,37 @@ NavMeshClosedDoorInfo::NavMeshClosedDoorInfo()
     iTriangleIndex = 0xFFFF;
 }
 
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
 struct Holder42
 {
     char* p;
-    Holder42* NiPointer_NavMesh_NiPointer_NavMesh_0042fd70(char*);
+    Holder42* NiPointer_Constructor(char*);
 };
 // Stores v in p and, when v is non-null, calls FUN_0040f6e0 on the object at v+0x1c; returns this.
 // @fnv 0x0042fd70
-// src: XBOX_PDB 0x0042fd70
+// src: XBOX_DEBUG_PDB 0x824e4e78 (was XBOX_PDB)
 // pdb: NiPointer<NavMesh>::NiPointer<NavMesh> | ExtraDataList.obj | debug, call graph (shared callers), high
 // pdb params: pObject
-Holder42* Holder42::NiPointer_NavMesh_NiPointer_NavMesh_0042fd70(char* pObject)
+Holder42* Holder42::NiPointer_Constructor(char* pObject)
 {
     p = pObject;
     if (p)
     {
-        ((G00559a40*)(p + 0x1c))->NiRefObject_IncRefCount();
+        ((NiRefObject_View12*)(p + 0x1c))->NiRefObject_IncRefCount();
     }
     return this;
 }
 
 // Looks up the two vertex indices of the given triangle edge and writes their positions into p0 and p1, returning true.
 // @fnv 0x0068f0c0
-// src: COMMUNITY 0x0068f0c0
+// src: XBOX_RETAIL_PDB 0x82235028 (was COMMUNITY)
 // pdb: NavMesh::GetEdgeVertices | NavMesh.obj | retail, call graph (shared callers), high
 // pdb params: ausTriIndex, aiEdgeIndex
 // pdb locals: edge, edgeVertices
-bool NavMesh::GetEdgeVertices_0068f0c0(unsigned short ausTriIndex, int aiEdgeIndex, NiPoint3* apRetVert1,
+bool NavMesh::NavMesh_GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex, NiPoint3* apRetVert1,
                                       NiPoint3* apRetVert2)
 {
     int iNext;
@@ -449,7 +449,7 @@ bool NavMesh::GetEdgeVertices_0068f0c0(unsigned short ausTriIndex, int aiEdgeInd
 }
 
 
-struct FUN_00690e10_shell
+struct NavMeshTriangle_View2 // src: XBOX_DEBUG_PDB 0x828c6708 (confidence: medium) (old: FUN_00690e10_shell)
 {
     char _pad0c[0x0c];
     unsigned int flags;
@@ -458,7 +458,7 @@ struct FUN_00690e10_shell
 
 // @fnv 0x00690e10
 // src: COMMUNITY 0x00690e10
-bool __thiscall FUN_00690e10_shell::NavMeshTriangle_HasEdgeExtraInfo()
+bool __thiscall NavMeshTriangle_View2::NavMeshTriangle_HasEdgeExtraInfo()
 {
     return (flags & 7) != 0;
 }
@@ -571,12 +571,12 @@ template <> BSSimpleArray<NiPointer<ObstacleUndoData>, 1024>::~BSSimpleArray()
 }
 
 namespace fnv_0042fd40 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
 
-struct FUN_0042fd40_shell
+struct NiPointer_View34 // src: XBOX_DEBUG_PDB 0x824e4e20 (old: FUN_0042fd40_shell)
 {
     void* NiPointer_NavMesh_NiPointer_NavMesh(void* arg);
 };
@@ -584,12 +584,12 @@ struct FUN_0042fd40_shell
 // Copies the value from arg into this and, if non-zero, calls FUN_0040f6e0 on the object at offset 0x1c of that value; returns this.
 // @fnv 0x0042fd40
 // src: COMMUNITY 0x0042fd40
-void* FUN_0042fd40_shell::NiPointer_NavMesh_NiPointer_NavMesh(void* apSource)
+void* NiPointer_View34::NiPointer_NavMesh_NiPointer_NavMesh(void* apSource)
 {
     *reinterpret_cast<unsigned int*>(this) = *reinterpret_cast<unsigned int*>(apSource);
     if (*reinterpret_cast<unsigned int*>(this) != 0)
     {
-        reinterpret_cast<G00559a40*>(*reinterpret_cast<unsigned int*>(this) + 0x1c)->NiRefObject_IncRefCount();
+        reinterpret_cast<NiRefObject_View12*>(*reinterpret_cast<unsigned int*>(this) + 0x1c)->NiRefObject_IncRefCount();
     }
     return this;
 }
@@ -657,23 +657,23 @@ template <> BSSimpleArray<NavMeshClosedDoorInfo, 1024>::~BSSimpleArray()
     Clear(true);
 }
 
-struct FUN_00691e70_shell
+struct NiTMapBase_View165 // src: XBOX_RETAIL_PDB 0x8248ba28 (old: FUN_00691e70_shell)
 {
-    void UpdateState_00691e70(unsigned char* param1, unsigned short param2, unsigned int param3);
+    void NiTMapBase_SetValue_3(unsigned char* param1, unsigned short param2, unsigned int param3);
 };
 
 // Stores a 16-bit value at offset 4 and a 32-bit value at offset 6 of the given buffer.
 // @fnv 0x00691e70
-// src: GUESS 0x00691e70 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8248ba28
 // pdb: BSSimpleArray<NavMeshClosedDoorInfo,1024>::_Reallocate | NavMesh.obj | debug, object-file run extension, low
 // pdb params: apBuffer, aiNewSizeInItem
-void __thiscall FUN_00691e70_shell::UpdateState_00691e70(unsigned char* pBuffer, unsigned short usValue, unsigned int uiValue)
+void __thiscall NiTMapBase_View165::NiTMapBase_SetValue_3(unsigned char* pBuffer, unsigned short usValue, unsigned int uiValue)
 {
     *reinterpret_cast<unsigned short*>(pBuffer + 4) = usValue;
     *reinterpret_cast<unsigned int*>(pBuffer + 6) = uiValue;
 }
 
-// Calls FUN_0042ffa0(0) on each of the count elements of arr.
+// Calls NavMeshPtr_ScalarDeletingDestructor(0) on each of the count elements of arr.
 // @fnv 0x0042fb20
 // pdb: BSSimpleArray<NavMeshPtr,1024>::_DestructItems | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: apFirstAddr, aiCount
@@ -681,7 +681,7 @@ void __thiscall FUN_00691e70_shell::UpdateState_00691e70(unsigned char* pBuffer,
 template <> void BSSimpleArray<NavMeshPtr, 1024>::ReleaseElements(NavMeshPtr* apItems, unsigned int count)
 {
     for (int i = 0; i < count; ++i)
-        apItems[i].FUN_0042ffa0(0);
+        apItems[i].NavMeshPtr_ScalarDeletingDestructor(0);
 }
 
 void __fastcall FreeNavMeshPtrArrayBuffer(BSSimpleArray<NavMeshPtr, 1024>* array);
@@ -753,7 +753,7 @@ bool NavMesh::MatchNavMesh(const NavMeshEdgeData& aThisEdge, NavMeshEdgeData& ap
 }
 
 void __cdecl AddPoint(unsigned int);
-struct FUN_00690fe0_shell
+struct NavMesh_View5 // src: XBOX_RETAIL_PDB 0x8248d7b0 (old: FUN_00690fe0_shell)
 {
     void __thiscall NavMesh_AddVertex(unsigned int aVertex);
 };
@@ -761,7 +761,7 @@ struct FUN_00690fe0_shell
 // src: COMMUNITY 0x00690fe0
 // pdb: NavMesh::AddVertex | NavMesh.obj | retail, upstream name already matches, high
 // pdb params: aVertex
-void __thiscall FUN_00690fe0_shell::NavMesh_AddVertex(unsigned int aVertex)
+void __thiscall NavMesh_View5::NavMesh_AddVertex(unsigned int aVertex)
 {
     ((void(__thiscall*)(void*, unsigned int))AddPoint)(this + 0x28, aVertex);
 }
@@ -788,7 +788,7 @@ struct Flt
 {
     operator unsigned int();
 };
-struct S006911c0
+struct NavMesh_View16 // src: XBOX_DEBUG_PDB 0x828c74e0 (old: S006911c0)
 {
     char _pad[0xA8];
     Flt _f;
@@ -798,7 +798,7 @@ struct S006911c0
 // @fnv 0x006911c0
 // src: COMMUNITY 0x006911c0
 // pdb: NavMesh::GetGridCellCount | NavMesh.obj | debug, upstream name already matches, high
-unsigned int S006911c0::NavMesh_GetGridCellCount()
+unsigned int NavMesh_View16::NavMesh_GetGridCellCount()
 {
     return (unsigned int)_f * (unsigned int)_f;
 }
@@ -829,7 +829,7 @@ int NavMeshGrid::GetCellIndex(NiPoint3 const& aPoint)
     }
 }
 
-struct Dummy914e0
+struct NavMeshGrid_View // src: XBOX_RETAIL_PDB 0x82496588 (confidence: medium) (old: Dummy914e0)
 {
     int fld0;
     void NavMeshGrid_IsTriangleInGridCell_0(unsigned short, int);
@@ -842,7 +842,7 @@ struct Dummy914e0
 // pdb note: debug build links it to NavMesh::GetStaticAvoidNode
 // pdb params: aiTriangle, aiIndex
 // pdb locals: parray
-void Dummy914e0::NavMeshGrid_IsTriangleInGridCell(unsigned short a, int b, int c)
+void NavMeshGrid_View::NavMeshGrid_IsTriangleInGridCell(unsigned short a, int b, int c)
 {
     NavMeshGrid_IsTriangleInGridCell_0(a, c * fld0 + b);
 }
@@ -852,7 +852,7 @@ struct S5460
 {
     unsigned int BSSimpleArray_NiPoint3_1024_AddUninitialized();
 };
-struct FUN_0069b310_S
+struct BSSimpleArray_View7 // src: XBOX_DEBUG_PDB 0x82d4b350 (old: FUN_0069b310_S)
 {
     int _pad0;
     NiPoint3* pElementBuffer;
@@ -860,7 +860,7 @@ struct FUN_0069b310_S
     unsigned int AddPoint(const NiPoint3&);
 };
 // @fnv 0x00691ab0
-unsigned int FUN_0069b310_S::AddPoint(const NiPoint3& aPoint)
+unsigned int BSSimpleArray_View7::AddPoint(const NiPoint3& aPoint)
 {
     unsigned int index = ((S5460*)this)->BSSimpleArray_NiPoint3_1024_AddUninitialized();
     ConstructBounds((EH*)&pElementBuffer[index], 1);
@@ -928,14 +928,14 @@ struct UnkHost
 {
     char _pad[12];
     Unk6b f2;
-    void ProcessState_00691f30(UnkParam*);
+    void NiTMap_DeleteItem_5(UnkParam*);
 };
 // Calls FUN_0065de30(0) on a1->f, then passes a1 to f2.FreeMemory.
 // @fnv 0x00691f30
-// src: GUESS 0x00691f30 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x828c99a8
 // pdb: NiTMap<unsigned short,NavMeshPOVData>::DeleteItem | NavMesh.obj | debug, vtable slot, medium
 // pdb params: pkItem
-void UnkHost::ProcessState_00691f30(UnkParam* pParam)
+void UnkHost::NiTMap_DeleteItem_5(UnkParam* pParam)
 {
     pParam->f.FUN_0065de30(0);
     f2.FreeMemory(pParam);
@@ -955,16 +955,17 @@ struct S3e60
 {
     Node680* BSSimpleArray_PathingAvoidNode_1024_GetAt(unsigned int);
 };
-struct Sdc990
+struct PathingAvoidNodeArray_View2 // src: XBOX_DEBUG_PDB 0x8295e308 (old: Sdc990)
 {
-    float SumNodeValues(int);
+    float PathingAvoidNodeArray_GetCostForPoint(int);
 };
 // Sums the values returned by EvaluateFalloff(a1) over all nodes obtained from FUN_006a1400 up to GetFlags() count.
 // @fnv 0x006dc990
+// src: XBOX_DEBUG_PDB 0x8295e308
 // pdb: PathingAvoidNodeArray::GetCostForPoint | PathingAvoidNode.obj | debug, call graph, high
 // pdb params: arPoint
 // pdb locals: isize, fcost, i, avoidNode
-float Sdc990::SumNodeValues(int arPoint)
+float PathingAvoidNodeArray_View2::PathingAvoidNodeArray_GetCostForPoint(int arPoint)
 {
     float fSum = 0.0f;
     unsigned int cnt = ((NavmeshOffset08View*)this)->GetFlags();
@@ -1116,7 +1117,7 @@ int S691210::NavMeshGrid_GetTrianglesForGridCell(unsigned int uiIndex)
 done:;
 }
 
-struct FUN_00691240_shell
+struct NavMesh_View6 // src: XBOX_RETAIL_PDB 0x8248c1c8 (old: FUN_00691240_shell)
 {
     char _pad_a8[0xa8];
     struct Inner
@@ -1128,26 +1129,26 @@ struct FUN_00691240_shell
 };
 
 // @fnv 0x00691240
-void __thiscall FUN_00691240_shell::ForwardToInner(int arg)
+void __thiscall NavMesh_View6::ForwardToInner(int arg)
 {
     inner.GetCellIndex(arg);
 }
 
 namespace fnv_00691590 {
-struct FUN_006915d0_helper
+struct PathingAvoidNode_View // src: XBOX_DEBUG_PDB 0x828c7be8 (old: FUN_006915d0_helper)
 {
     char _pad[36];
     unsigned short field24;
-    PathingAvoidNode* FUN_006915d0(NiPoint3 const&, float, float);
-    FUN_006915d0_helper* NavMeshStaticAvoidNode_NavMeshStaticAvoidNode_0(NiPoint3 const&, unsigned short, float, float);
+    PathingAvoidNode* PathingAvoidNode_Constructor(NiPoint3 const&, float, float);
+    PathingAvoidNode_View* NavMeshStaticAvoidNode_NavMeshStaticAvoidNode_0(NiPoint3 const&, unsigned short, float, float);
 };
-// Calls FUN_006915d0 with the position and two floats, stores the unsigned short in field24, and returns this.
+// Calls PathingAvoidNode_Constructor with the position and two floats, stores the unsigned short in field24, and returns this.
 // @fnv 0x00691590
 // src: COMMUNITY 0x00691590
-FUN_006915d0_helper* FUN_006915d0_helper::NavMeshStaticAvoidNode_NavMeshStaticAvoidNode_0(NiPoint3 const& akPosition, unsigned short ausValue, float c,
+PathingAvoidNode_View* PathingAvoidNode_View::NavMeshStaticAvoidNode_NavMeshStaticAvoidNode_0(NiPoint3 const& akPosition, unsigned short ausValue, float c,
                                                        float d)
 {
-    FUN_006915d0(akPosition, c, d);
+    PathingAvoidNode_Constructor(akPosition, c, d);
     field24 = ausValue;
     return this;
 }
@@ -1165,7 +1166,7 @@ NavMesh::~NavMesh()
     ExtraEdgeInfo.Clear(true);
     DoorPortals.Clear(true);
     CoverArray.Clear(true);
-    MeshGrid.Clear_0069d2d0();
+    MeshGrid.NavMeshGrid_Clear();
     if (pNavMeshInfo)
         ((TESRecipe*)pNavMeshInfo)->SetCategory(0u);
     if (pTriangleToObstacleMap)
@@ -1198,20 +1199,20 @@ template <> void BSSimpleArray<NavMeshPtr, 1024>::UpdateEntryValue(NavMeshPtr* p
 }
 
 namespace fnv_00690d50 {
-struct FUN_0069d2d0_s
+struct NavMeshGrid_View5 // src: XBOX_RETAIL_PDB 0x82496328 (old: FUN_0069d2d0_s)
 {
-    void Clear_0069d2d0();
+    void NavMeshGrid_Clear();
 };
-struct FUN_006b6a00_s
+struct NavMeshInfoMap_View // src: XBOX_RETAIL_PDB 0x824a82f0 (old: FUN_006b6a00_s)
 {
     void DeleteNavMeshInfo();
 };
-struct FUN_0084e3a0_s
+struct TESForm_View90 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: FUN_0084e3a0_s)
 {
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
 };
 extern TES g_TES;
-struct FUN_00690d50_shell
+struct NavMesh_View4 // src: XBOX_RETAIL_PDB 0x8248d9a0 (old: FUN_00690d50_shell)
 {
     void NavMesh_ClearNavMesh(bool abCheckout);
 };
@@ -1219,18 +1220,18 @@ struct FUN_00690d50_shell
 // src: COMMUNITY 0x00690d50
 // pdb: NavMesh::ClearNavMesh | NavMesh.obj | retail, upstream name already matches, high
 // pdb params: abCheckout
-void FUN_00690d50_shell::NavMesh_ClearNavMesh(bool abCheckout)
+void NavMesh_View4::NavMesh_ClearNavMesh(bool abCheckout)
 {
     ((BSSimpleArray<NavMeshVertex, 1024>*)((char*)this + 0x28))->Clear(true);
     ((BSSimpleArray<NavMeshTriangle, 1024>*)((char*)this + 0x38))->Clear(true);
     ((BSSimpleArray<EdgeExtraInfo, 1024>*)((char*)this + 0x48))->Clear(true);
-    ((FUN_0069d2d0_s*)((char*)this + 0xa8))->Clear_0069d2d0();
+    ((NavMeshGrid_View5*)((char*)this + 0xa8))->NavMeshGrid_Clear();
     ((BSSimpleArray<unsigned short, 1024>*)((char*)this + 0x78))->Clear(true);
     ((BSSimpleArray<NiPointer<ObstacleUndoData>, 1024>*)((char*)this + 0xd0))->RemoveAll(true);
     ((BSSimpleArray<NavMeshTriangleDoorPortal, 1024>*)((char*)this + 0x58))->Clear(true);
     if (*(void**)((char*)this + 0x104))
     {
-        ((FUN_006b6a00_s*)((TES*)*(int*)&g_TES)->GetActiveCell(((FUN_0084e3a0_s*)this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+        ((NavMeshInfoMap_View*)((TES*)*(int*)&g_TES)->GetActiveCell(((TESForm_View90*)this)->TESForm_GetFormID()))
             ->DeleteNavMeshInfo();
     }
 }
@@ -1255,18 +1256,18 @@ void NavMesh::RebuildTriangleList()
 }
 
 
-struct FUN_0069b030_S
+struct BSSimpleArray_View15 // src: XBOX_DEBUG_PDB 0x828df820 (old: FUN_0069b030_S)
 {
-    virtual ~FUN_0069b030_S();
+    virtual ~BSSimpleArray_View15();
     virtual int Write(unsigned int);
     void ConstructPairCells(int, unsigned int);
-    void UpdateFields_00692520(unsigned int requested, unsigned int savedSize);
+    void BSSimpleArray__InitialSetup_3(unsigned int requested, unsigned int savedSize);
 };
 
 // @fnv 0x00692520
-// src: GUESS 0x00692520 (confidence: low)
+// src: GUESS 0x00692520 (confidence: high)
 // pdb: BSSimpleArray<EdgeExtraInfo,1024>::_DeallocateBuffer | NavMesh.obj | debug, object-file run extension, low
-void FUN_0069b030_S::UpdateFields_00692520(unsigned int requested, unsigned int savedSize)
+void BSSimpleArray_View15::BSSimpleArray__InitialSetup_3(unsigned int requested, unsigned int savedSize)
 {
     ((int*)this)[1] = 0;
     ((int*)this)[2] = 0;
@@ -1288,7 +1289,7 @@ void FUN_0069b030_S::UpdateFields_00692520(unsigned int requested, unsigned int 
 }
 
 namespace fnv_00690e90 {
-struct FUN_00690e10_shell
+struct NavMeshTriangle_View2 // src: XBOX_DEBUG_PDB 0x828c6708 (confidence: medium) (old: FUN_00690e10_shell)
 {
     bool NavMeshTriangle_HasEdgeExtraInfo();
 };
@@ -1312,7 +1313,7 @@ void NavMesh::UpdateTriangleExtraInfo(unsigned short aiExtraInfo)
     itriSize4 = Triangles.GetSize();
     for (i = 0; i < itriSize4; ++i)
     {
-        if (reinterpret_cast<fnv_00690e90::FUN_00690e10_shell*>(&Triangles.GetAt((int)i))->NavMeshTriangle_HasEdgeExtraInfo())
+        if (reinterpret_cast<fnv_00690e90::NavMeshTriangle_View2*>(&Triangles.GetAt((int)i))->NavMeshTriangle_HasEdgeExtraInfo())
         {
             for (t = 0; t < 3; ++t)
             {
@@ -1372,17 +1373,17 @@ struct InfoView
     virtual void v34();
     virtual void v35();
     virtual void FillCellName(StrMem*);
-    unsigned int FUN_0054ddd0();
+    unsigned int TESObjectCELL_GetWorldSpace();
 };
 
 
 struct MeshView
 {
     char* Modelloader_GetReferencedThis();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
     unsigned int NavMesh_GetTriangleCount();
     unsigned int NavMeshInfo_GetWorldSpace();
-    bool FUN_00690860(NavMeshPtr*);
+    bool NavMeshInfo_GetNavMeshEvenDisabled(NavMeshPtr*);
 };
 
 struct EdgeInfoView
@@ -1418,9 +1419,9 @@ extern const char DAT_0106a2c8[];
 extern const char DAT_0106a260[];
 extern const char DAT_0106a1f0[];
 
-void __cdecl Warning_005b5e40(const char* fmt, ...);
+void __cdecl crt_Warning(const char* fmt, ...);
 int __cdecl FUN_00ec7595(double);
-double __cdecl FUN_00408840(float);
+double __cdecl crt_fabs(float);
 
 
 // @fnv 0x0068f6d0
@@ -1436,21 +1437,21 @@ bool NavMesh::CheckNavMesh(int abFix)
 
     for (unsigned int i = 0; i < Vertices.GetSize(); i++)
     {
-        if (FUN_00ec7595(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).x) == 0 || FUN_00408840(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).x) > DAT_0106ab98)
+        if (FUN_00ec7595(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).x) == 0 || crt_fabs(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).x) > DAT_0106ab98)
         {
-            Warning_005b5e40(DAT_0106ab40, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis());
+            crt_Warning(DAT_0106ab40, TESForm_GetFormID(), p.Modelloader_GetReferencedThis());
             hadError = true;
             break;
         }
-        if (FUN_00ec7595(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).y) == 0 || FUN_00408840(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).y) > DAT_0106ab98)
+        if (FUN_00ec7595(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).y) == 0 || crt_fabs(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).y) > DAT_0106ab98)
         {
-            Warning_005b5e40(DAT_0106aae8, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis());
+            crt_Warning(DAT_0106aae8, TESForm_GetFormID(), p.Modelloader_GetReferencedThis());
             hadError = true;
             break;
         }
-        if (FUN_00ec7595(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).z) == 0 || FUN_00408840(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).z) > DAT_0106ab98)
+        if (FUN_00ec7595(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).z) == 0 || crt_fabs(reinterpret_cast<NiPoint3&>(Vertices.GetAt(i)).z) > DAT_0106ab98)
         {
-            Warning_005b5e40(DAT_0106aa90, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis());
+            crt_Warning(DAT_0106aa90, TESForm_GetFormID(), p.Modelloader_GetReferencedThis());
             hadError = true;
             break;
         }
@@ -1458,7 +1459,7 @@ bool NavMesh::CheckNavMesh(int abFix)
 
     if (Triangles.GetSize() >= 0x7d0)
     {
-        Warning_005b5e40(DAT_0106aa28, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), Triangles.GetSize());
+        crt_Warning(DAT_0106aa28, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), Triangles.GetSize());
     }
 
     for (unsigned int j = 0; j < Triangles.GetSize(); j++)
@@ -1468,15 +1469,15 @@ bool NavMesh::CheckNavMesh(int abFix)
         {
             if (!triA->IsEdgeFlagSet(k) && triA->IsEdgeConnected(k) != 0 && triA->GetEdgeExtraInfo_0068f2c0(k) >= Triangles.GetSize())
             {
-                Warning_005b5e40(DAT_0106a9c0, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), j, k);
+                crt_Warning(DAT_0106a9c0, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), j, k);
                 triA->SetArrayValue(k, 0xffff);
                 hadError = true;
             }
         }
-        NiPoint3 normal = FUN_006971e0((unsigned short)j);
+        NiPoint3 normal = NavMesh_GetNormal((unsigned short)j);
         if (normal.z < 0.0f)
         {
-            Warning_005b5e40(DAT_0106a960, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), j);
+            crt_Warning(DAT_0106a960, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), j);
             SwapTriangleEdges((unsigned short)j);
             hadError = true;
         }
@@ -1484,14 +1485,14 @@ bool NavMesh::CheckNavMesh(int abFix)
 
     for (unsigned int b = 0; b < Triangles.GetSize(); b++)
     {
-        NavMeshTriangle* sh = FUN_005582f0((unsigned short)b);
+        NavMeshTriangle* sh = NavMesh_GetTriangle((unsigned short)b);
         for (long tri7 = 0; tri7 < 3; tri7++)
         {
             if (sh->IsEdgeFlagSet(tri7))
             {
                 if (sh->GetEdgeExtraInfo_0068f2c0(tri7) >= ExtraEdgeInfo.GetSize())
                 {
-                    Warning_005b5e40(DAT_0106a8f0, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), b, tri7);
+                    crt_Warning(DAT_0106a8f0, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), b, tri7);
                     sh->ClearFlag(tri7);
                     hadError = true;
                     continue;
@@ -1512,20 +1513,20 @@ bool NavMesh::CheckNavMesh(int abFix)
                 else
                 {
                     NavMeshPtr pTri;
-                    if (pRetrievedObject->m_04->FUN_00690860(&pTri))
+                    if (pRetrievedObject->m_04->NavMeshInfo_GetNavMeshEvenDisabled(&pTri))
                     {
                         if (pRetrievedObject->m_08 >= ((MeshView*)pTri.Modelloader_GetReferencedThis())->NavMesh_GetTriangleCount())
                         {
-                            Warning_005b5e40(DAT_0106a860, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), b, tri7,
-                                         ((MeshView*)pTri.Modelloader_GetReferencedThis())->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), pRetrievedObject->m_08);
+                            crt_Warning(DAT_0106a860, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), b, tri7,
+                                         ((MeshView*)pTri.Modelloader_GetReferencedThis())->TESForm_GetFormID(), pRetrievedObject->m_08);
                             UpdateTriangleExtraInfo(sh->GetEdgeExtraInfo_0068f2c0(tri7));
                             hadError = true;
                             continue;
                         }
                     }
-                    if (reinterpret_cast<InfoView*>(GetParentCell())->FUN_0054ddd0() != pRetrievedObject->m_04->NavMeshInfo_GetWorldSpace())
+                    if (reinterpret_cast<InfoView*>(GetParentCell())->TESObjectCELL_GetWorldSpace() != pRetrievedObject->m_04->NavMeshInfo_GetWorldSpace())
                     {
-                        Warning_005b5e40(DAT_0106a7d8, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), b, tri7,
+                        crt_Warning(DAT_0106a7d8, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), b, tri7,
                                      pRetrievedObject->m_04->Modelloader_GetReferencedThis());
                         UpdateTriangleExtraInfo(sh->GetEdgeExtraInfo_0068f2c0(tri7));
                         hadError = true;
@@ -1538,50 +1539,50 @@ bool NavMesh::CheckNavMesh(int abFix)
 
     for (unsigned int t4 = 0; t4 < Triangles.GetSize(); t4++)
     {
-        NavMeshTriangle* tri4 = FUN_005582f0((unsigned short)t4);
+        NavMeshTriangle* tri4 = NavMesh_GetTriangle((unsigned short)t4);
         if (tri4->GetVert_005582d0(0) == tri4->GetVert_005582d0(1))
         {
-            Warning_005b5e40(DAT_0106a770, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), t4, tri4->GetVert_005582d0(0));
+            crt_Warning(DAT_0106a770, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), t4, tri4->GetVert_005582d0(0));
             hadError = true;
         }
         if (tri4->GetVert_005582d0(0) == tri4->GetVert_005582d0(2))
         {
-            Warning_005b5e40(DAT_0106a708, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), t4, tri4->GetVert_005582d0(0));
+            crt_Warning(DAT_0106a708, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), t4, tri4->GetVert_005582d0(0));
             hadError = true;
         }
         if (tri4->GetVert_005582d0(1) == tri4->GetVert_005582d0(2))
         {
-            Warning_005b5e40(DAT_0106a6a0, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), t4, tri4->GetVert_005582d0(1));
+            crt_Warning(DAT_0106a6a0, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), t4, tri4->GetVert_005582d0(1));
             hadError = true;
         }
     }
 
     for (unsigned int e7 = 0; e7 < Triangles.GetSize(); e7++)
     {
-        NavMeshTriangle* tri5 = FUN_005582f0((unsigned short)e7);
+        NavMeshTriangle* tri5 = NavMesh_GetTriangle((unsigned short)e7);
         if (tri5->GetEdgeExtraInfo_0068f2c0(0) == tri5->GetEdgeExtraInfo_0068f2c0(1) && tri5->GetEdgeExtraInfo_0068f2c0(0) != 0xffff &&
             tri5->IsEdgeFlagSet(0) == tri5->IsEdgeFlagSet(1))
         {
-            Warning_005b5e40(DAT_0106a640, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), e7, tri5->GetEdgeExtraInfo_0068f2c0(0));
+            crt_Warning(DAT_0106a640, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), e7, tri5->GetEdgeExtraInfo_0068f2c0(0));
             hadError = true;
         }
         if (tri5->GetEdgeExtraInfo_0068f2c0(0) == tri5->GetEdgeExtraInfo_0068f2c0(2) && tri5->GetEdgeExtraInfo_0068f2c0(0) != 0xffff &&
             tri5->IsEdgeFlagSet(0) == tri5->IsEdgeFlagSet(2))
         {
-            Warning_005b5e40(DAT_0106a5e0, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), e7, tri5->GetEdgeExtraInfo_0068f2c0(0));
+            crt_Warning(DAT_0106a5e0, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), e7, tri5->GetEdgeExtraInfo_0068f2c0(0));
             hadError = true;
         }
         if (tri5->GetEdgeExtraInfo_0068f2c0(1) == tri5->GetEdgeExtraInfo_0068f2c0(2) && tri5->GetEdgeExtraInfo_0068f2c0(1) != 0xffff &&
             tri5->IsEdgeFlagSet(1) == tri5->IsEdgeFlagSet(2))
         {
-            Warning_005b5e40(DAT_0106a580, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), e7, tri5->GetEdgeExtraInfo_0068f2c0(1));
+            crt_Warning(DAT_0106a580, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), e7, tri5->GetEdgeExtraInfo_0068f2c0(1));
             hadError = true;
         }
     }
 
     for (unsigned int t6 = 0; t6 < Triangles.GetSize(); t6++)
     {
-        NavMeshTriangle* tri6 = FUN_005582f0((unsigned short)t6);
+        NavMeshTriangle* tri6 = NavMesh_GetTriangle((unsigned short)t6);
         for (long e6 = 0; 3 > e6; e6++)
         {
             int edge = e6;
@@ -1594,7 +1595,7 @@ bool NavMesh::CheckNavMesh(int abFix)
             {
                 if (tri3 == t6)
                     continue;
-                NavMeshTriangle* tri = FUN_005582f0((unsigned short)tri3);
+                NavMeshTriangle* tri = NavMesh_GetTriangle((unsigned short)tri3);
                 for (int t5 = 0; t5 < 3; t5++)
                 {
                     if (tri->GetVert_005582d0(t5) != pForm)
@@ -1610,7 +1611,7 @@ bool NavMesh::CheckNavMesh(int abFix)
                             continue;
                         if (e8 != tIn)
                         {
-                            Warning_005b5e40(DAT_0106a520, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), t6, tri3);
+                            crt_Warning(DAT_0106a520, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), t6, tri3);
                             hadError = true;
                         }
                         if (!tri6->IsEdgeFlagSet(e6))
@@ -1619,18 +1620,18 @@ bool NavMesh::CheckNavMesh(int abFix)
                             {
                                 if (tri->IsEdgeFlagSet(t5))
                                 {
-                                    Warning_005b5e40(DAT_0106a480, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), t6, e6, tri3, tri3,
+                                    crt_Warning(DAT_0106a480, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), t6, e6, tri3, tri3,
                                                  t5);
                                     hadError = true;
                                 }
                                 if (tri6->GetEdgeExtraInfo_0068f2c0(e6) != tri3)
                                 {
-                                    Warning_005b5e40(DAT_0106a418, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), t6, e6, tri3);
+                                    crt_Warning(DAT_0106a418, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), t6, e6, tri3);
                                     hadError = true;
                                 }
                                 if (tri->GetEdgeExtraInfo_0068f2c0(t5) != t6)
                                 {
-                                    Warning_005b5e40(DAT_0106a418, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), tri3, t5, t6);
+                                    crt_Warning(DAT_0106a418, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), tri3, t5, t6);
                                     hadError = true;
                                 }
                             }
@@ -1639,7 +1640,7 @@ bool NavMesh::CheckNavMesh(int abFix)
                         {
                             if (!tri->IsEdgeFlagSet(t5))
                             {
-                                Warning_005b5e40(DAT_0106a3b0, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), tri3, t5);
+                                crt_Warning(DAT_0106a3b0, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), tri3, t5);
                                 hadError = true;
                             }
                         }
@@ -1651,12 +1652,12 @@ bool NavMesh::CheckNavMesh(int abFix)
 
     for (unsigned int e10 = 0; e10 < Triangles.GetSize(); e10++)
     {
-        NavMeshTriangle* tri8 = FUN_005582f0((unsigned short)e10);
+        NavMeshTriangle* tri8 = NavMesh_GetTriangle((unsigned short)e10);
         for (int e9 = 0; 3 > e9; e9++)
         {
             if (!tri8->IsEdgeFlagSet(e9) && tri8->GetEdgeExtraInfo_0068f2c0(e9) != 0xffff)
             {
-                NavMeshTriangle* h = FUN_005582f0(tri8->GetEdgeExtraInfo_0068f2c0(e9));
+                NavMeshTriangle* h = NavMesh_GetTriangle(tri8->GetEdgeExtraInfo_0068f2c0(e9));
                 bool s = false;
                 int a;
                 for (a = 0; 3 > a; a++)
@@ -1669,7 +1670,7 @@ bool NavMesh::CheckNavMesh(int abFix)
                 }
                 if (!s)
                 {
-                    Warning_005b5e40(DAT_0106a330, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), e10, tri8->GetEdgeExtraInfo_0068f2c0(e9),
+                    crt_Warning(DAT_0106a330, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), e10, tri8->GetEdgeExtraInfo_0068f2c0(e9),
                                  tri8->GetEdgeExtraInfo_0068f2c0(e9));
                     hadError = true;
                 }
@@ -1685,7 +1686,7 @@ bool NavMesh::CheckNavMesh(int abFix)
                         q = 0;
                     if (tri8->GetVert_005582d0(bIdx) != h->GetVert_005582d0(q) || tri8->GetVert_005582d0(c) != h->GetVert_005582d0(c2))
                     {
-                        Warning_005b5e40(DAT_0106a2c8, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), e10, tri8->GetEdgeExtraInfo_0068f2c0(e9));
+                        crt_Warning(DAT_0106a2c8, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), e10, tri8->GetEdgeExtraInfo_0068f2c0(e9));
                         hadError = true;
                     }
                 }
@@ -1696,15 +1697,15 @@ bool NavMesh::CheckNavMesh(int abFix)
     for (unsigned int ci = 0; ci < CoverArray.GetSize(); ci++)
     {
         unsigned short triC = CoverArray.GetBufferEntry(ci);
-        NavMeshTriangle* coverTri = FUN_005582f0(triC);
+        NavMeshTriangle* coverTri = NavMesh_GetTriangle(triC);
         if (coverTri == 0)
         {
-            Warning_005b5e40(DAT_0106a260, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), ci, triC);
+            crt_Warning(DAT_0106a260, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), ci, triC);
             hadError = true;
         }
         else if (!coverTri->HasFlags())
         {
-            Warning_005b5e40(DAT_0106a1f0, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), p.Modelloader_GetReferencedThis(), ci, triC);
+            crt_Warning(DAT_0106a1f0, TESForm_GetFormID(), p.Modelloader_GetReferencedThis(), ci, triC);
             hadError = true;
         }
     }
@@ -1730,7 +1731,7 @@ struct ProbeResult
 struct ProbeArray
 {
     unsigned int GetReferenceFlags();
-    ProbeResult FUN_00464f60(unsigned int aiNavMeshIndex);
+    ProbeResult NavMeshArray_GetNavMeshByIndex(unsigned int aiNavMeshIndex);
 };
 
 struct ProbeHolder
@@ -1740,15 +1741,15 @@ struct ProbeHolder
 
 struct ProbeCell
 {
-    ProbeHolder* FUN_005875a0();
+    ProbeHolder* TESWorldSpace_GetCellFromCellCoord();
 };
 
 struct ProbeGrid
 {
-    bool FUN_00425fd0();
-    int FUN_00544c30();
-    int FUN_00544c60();
-    ProbeCell* FUN_0054ddd0(int x, int y);
+    bool TESObjectCELL_GetInterior();
+    int TESObjectCELL_GetDataX();
+    int TESObjectCELL_GetDataY();
+    ProbeCell* TESObjectCELL_GetWorldSpace(int x, int y);
 };
 
 bool __cdecl Cmd_Default_Execute(void* self, void* value, int mode, float x, float y);
@@ -1759,22 +1760,22 @@ bool __cdecl Cmd_Default_Execute(void* self, void* value, int mode, float x, flo
 // pdb locals: bret, fyBorder, ptopCell, prightCell, pleftCell, pbottomCell, x, y, fxBorder, i
 bool NavMesh::CheckNeighborCells()
 {
-    if (reinterpret_cast<ProbeGrid*>(GetParentCell())->FUN_00425fd0())
+    if (reinterpret_cast<ProbeGrid*>(GetParentCell())->TESObjectCELL_GetInterior())
     {
         return true;
     }
 
     bool result = true;
-    int cellX2 = reinterpret_cast<ProbeGrid*>(GetParentCell())->FUN_00544c30();
-    int cellY8 = reinterpret_cast<ProbeGrid*>(GetParentCell())->FUN_00544c60();
+    int cellX2 = reinterpret_cast<ProbeGrid*>(GetParentCell())->TESObjectCELL_GetDataX();
+    int cellY8 = reinterpret_cast<ProbeGrid*>(GetParentCell())->TESObjectCELL_GetDataY();
 
     float xWorld = (float)(cellX2 << 12);
-    ProbeHolder* kWest = reinterpret_cast<ProbeGrid*>(GetParentCell())->FUN_0054ddd0(cellX2 - 1, cellY8)->FUN_005875a0();
+    ProbeHolder* kWest = reinterpret_cast<ProbeGrid*>(GetParentCell())->TESObjectCELL_GetWorldSpace(cellX2 - 1, cellY8)->TESWorldSpace_GetCellFromCellCoord();
     if (kWest != 0 && kWest->DetailedActorPathHandler_GetCurrentNodeIndex() != 0)
     {
         for (unsigned int westIdx = 0; westIdx < kWest->DetailedActorPathHandler_GetCurrentNodeIndex()->GetReferenceFlags(); ++westIdx)
         {
-            if (!Cmd_Default_Execute(this, kWest->DetailedActorPathHandler_GetCurrentNodeIndex()->FUN_00464f60(westIdx).AnimatingText_GetFullText(), 1, xWorld, 0.0f))
+            if (!Cmd_Default_Execute(this, kWest->DetailedActorPathHandler_GetCurrentNodeIndex()->NavMeshArray_GetNavMeshByIndex(westIdx).AnimatingText_GetFullText(), 1, xWorld, 0.0f))
             {
                 result = false;
             }
@@ -1782,12 +1783,12 @@ bool NavMesh::CheckNeighborCells()
     }
 
     xWorld = (float)(cellX2 << 12) + 4096.0;
-    ProbeHolder* east = reinterpret_cast<ProbeGrid*>(GetParentCell())->FUN_0054ddd0(cellX2 + 1, cellY8)->FUN_005875a0();
+    ProbeHolder* east = reinterpret_cast<ProbeGrid*>(GetParentCell())->TESObjectCELL_GetWorldSpace(cellX2 + 1, cellY8)->TESWorldSpace_GetCellFromCellCoord();
     if (east != 0 && east->DetailedActorPathHandler_GetCurrentNodeIndex() != 0)
     {
         for (unsigned int eastIdx = 0; eastIdx < east->DetailedActorPathHandler_GetCurrentNodeIndex()->GetReferenceFlags(); ++eastIdx)
         {
-            if (!Cmd_Default_Execute(this, east->DetailedActorPathHandler_GetCurrentNodeIndex()->FUN_00464f60(eastIdx).AnimatingText_GetFullText(), 1, xWorld, 0.0f))
+            if (!Cmd_Default_Execute(this, east->DetailedActorPathHandler_GetCurrentNodeIndex()->NavMeshArray_GetNavMeshByIndex(eastIdx).AnimatingText_GetFullText(), 1, xWorld, 0.0f))
             {
                 result = false;
             }
@@ -1795,12 +1796,12 @@ bool NavMesh::CheckNeighborCells()
     }
 
     float yWorld = (float)(cellY8 << 12);
-    ProbeHolder* southVal = reinterpret_cast<ProbeGrid*>(GetParentCell())->FUN_0054ddd0(cellX2, cellY8 - 1)->FUN_005875a0();
+    ProbeHolder* southVal = reinterpret_cast<ProbeGrid*>(GetParentCell())->TESObjectCELL_GetWorldSpace(cellX2, cellY8 - 1)->TESWorldSpace_GetCellFromCellCoord();
     if (southVal != 0 && southVal->DetailedActorPathHandler_GetCurrentNodeIndex() != 0)
     {
         for (unsigned int southIdx = 0; southIdx < southVal->DetailedActorPathHandler_GetCurrentNodeIndex()->GetReferenceFlags(); ++southIdx)
         {
-            if (!Cmd_Default_Execute(this, southVal->DetailedActorPathHandler_GetCurrentNodeIndex()->FUN_00464f60(southIdx).AnimatingText_GetFullText(), 0, 0.0f, yWorld))
+            if (!Cmd_Default_Execute(this, southVal->DetailedActorPathHandler_GetCurrentNodeIndex()->NavMeshArray_GetNavMeshByIndex(southIdx).AnimatingText_GetFullText(), 0, 0.0f, yWorld))
             {
                 result = false;
             }
@@ -1808,12 +1809,12 @@ bool NavMesh::CheckNeighborCells()
     }
 
     yWorld = (float)(cellY8 << 12) + 4096.0;
-    ProbeHolder* north2 = reinterpret_cast<ProbeGrid*>(GetParentCell())->FUN_0054ddd0(cellX2, cellY8 + 1)->FUN_005875a0();
+    ProbeHolder* north2 = reinterpret_cast<ProbeGrid*>(GetParentCell())->TESObjectCELL_GetWorldSpace(cellX2, cellY8 + 1)->TESWorldSpace_GetCellFromCellCoord();
     if (north2 != 0 && north2->DetailedActorPathHandler_GetCurrentNodeIndex() != 0)
     {
         for (unsigned int northIdx = 0; northIdx < north2->DetailedActorPathHandler_GetCurrentNodeIndex()->GetReferenceFlags(); ++northIdx)
         {
-            if (!Cmd_Default_Execute(this, north2->DetailedActorPathHandler_GetCurrentNodeIndex()->FUN_00464f60(northIdx).AnimatingText_GetFullText(), 0, 0.0f, yWorld))
+            if (!Cmd_Default_Execute(this, north2->DetailedActorPathHandler_GetCurrentNodeIndex()->NavMeshArray_GetNavMeshByIndex(northIdx).AnimatingText_GetFullText(), 0, 0.0f, yWorld))
             {
                 result = false;
             }
@@ -1936,15 +1937,15 @@ void NavMeshTriangle::SetFlag_00691570(unsigned int aFlag)
 }
 
 // @fnv 0x0068efd0
-// src: COMMUNITY 0x0068efd0
+// src: XBOX_RETAIL_PDB 0x8248bc58 (was COMMUNITY)
 // pdb: NavMesh::GetVertex | NavMesh.obj | debug, call graph (shared callers), low
 // pdb params: asVertexIndex
-EdgeT* NavMesh::GetEdge_0068efd0(EdgeT* out, unsigned short tri, int idx)
+EdgeT* NavMesh::NavMesh_GetEdge(EdgeT* out, unsigned short tri, int idx)
 {
     EdgeT r;
-    r.a = FUN_005582f0(tri)->GetVert_005582d0(idx);
+    r.a = NavMesh_GetTriangle(tri)->GetVert_005582d0(idx);
     int m2 = (idx + 1) % 3;
-    r.b = FUN_005582f0(tri)->GetVert_005582d0(m2);
+    r.b = NavMesh_GetTriangle(tri)->GetVert_005582d0(m2);
     *out = r;
     return out;
 }
@@ -1975,20 +1976,20 @@ class D2d0Elem
     virtual ~D2d0Elem();
     int m_04;
 };
-struct D2d0Cls
+struct NavMeshGrid_View3 // src: XBOX_RETAIL_PDB 0x82496328 (old: D2d0Cls)
 {
     int m_00;
     int m_04, m_08;
     float m_0c;
     int m_10, m_14, m_18, m_1c, m_20;
     D2d0Elem* m_24;
-    void Clear_0069d2d0();
+    void NavMeshGrid_Clear();
 };
 // Deletes the m_24 array and clears it, resets m_00 to 0 and sets m_0c to DAT_01016970.
 // @fnv 0x0069d2d0
-// src: COMMUNITY 0x0069d2d0
+// src: XBOX_RETAIL_PDB 0x82496328 (was COMMUNITY)
 // pdb: NavMeshGrid::Clear | NavMeshGrid.obj | retail, call graph (shared callers), high
-void D2d0Cls::Clear_0069d2d0()
+void NavMeshGrid_View3::NavMeshGrid_Clear()
 {
     if (m_24)
     {
@@ -1999,7 +2000,7 @@ void D2d0Cls::Clear_0069d2d0()
     m_0c = DAT_01016970;
 }
 
-NiPointer<NavMesh> MakeNavMeshPointer(NavMesh* apNavMesh);
+NiPointer<NavMesh> NavMeshPtr_MakeNavMeshPtr(NavMesh* apNavMesh);
 // @fnv 0x0068f3b0
 // src: XBOX_PDB 0x0068f3b0
 // pdb: NavMesh::GetMatchingEdge | NavMesh.obj | debug, object-file run extension, low
@@ -2011,7 +2012,7 @@ bool NavMesh::GetMatchingEdge(unsigned short usTri, int m_iEdgeNumber, NiPointer
     NavMesh* pMesh = 0;
     if (FindAdjacentEdge(usTri, m_iEdgeNumber, &pMesh, a4, a5))
     {
-        apMeshOut = MakeNavMeshPointer(pMesh);
+        apMeshOut = NavMeshPtr_MakeNavMeshPtr(pMesh);
         return true;
     }
     else
@@ -2156,23 +2157,24 @@ bool NavMesh::GetMatchingEdge_1(const NavMeshEdgeRef* pkRef, NavMeshEdgeOut* pkO
     }
 }
 
-class FUN_00691f00
+class NiTMapBase_View41 // src: XBOX_DEBUG_PDB 0x828c9930 (old: FUN_00691f00)
 {
   public:
-    virtual ~FUN_00691f00();
+    virtual ~NiTMapBase_View41();
 
     void FUN_00438af0();
 };
 
-class FUN_00691ea0 : public FUN_00691f00
+class NiTMap_View136 : public NiTMapBase_View41 // src: XBOX_DEBUG_PDB 0x828c98f0 (old: FUN_00691ea0)
 {
   public:
-    virtual ~FUN_00691ea0();
+    virtual ~NiTMap_View136();
 };
 
 // @fnv 0x00691ea0
+// src: XBOX_DEBUG_PDB 0x828c98f0
 // pdb: NiTMap<unsigned short,NavMeshPOVData>::~NiTMap<unsigned short,NavMeshPOVData> | NavMesh.obj | debug, call graph (shared callers), high
-FUN_00691ea0::~FUN_00691ea0()
+NiTMap_View136::~NiTMap_View136()
 {
     FUN_00438af0();
 }

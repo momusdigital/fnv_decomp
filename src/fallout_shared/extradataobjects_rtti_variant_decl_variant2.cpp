@@ -102,18 +102,18 @@ template <> bool BSStringT<char>::Set(const BSStringT<char>& source)
     return length != 0;
 }
 
-void ResolveFormID(unsigned int*, TESFile*);
+void TESForm_AddCompileIndex(unsigned int*, TESFile*);
 TESForm* TESForm_GetFormByNumericID(unsigned int);
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 void __cdecl operator delete(void*);
 
 // Walks m_kDecalReferences, resolving each decal's m_pHitReference form ID against the given TESForm and removing entries that cannot be resolved.
 // @fnv 0x00433db0
-// src: XBOX_PDB 0x00433db0
+// src: XBOX_DEBUG_PDB 0x824ed798 (was XBOX_PDB)
 // pdb: ExtraDecalRefs::InitItem | ExtraDataObjects.obj | debug, unique string literal, high
 // pdb params: apOwner
 // pdb locals: preflist, plastlist, badvanced, pdata, pdecal, tempint
-void ExtraDecalRefs::InitItem_00433db0(TESForm* apOwner)
+void ExtraDecalRefs::ExtraDecalRefs_InitItem(TESForm* apOwner)
 {
     BSSimpleList<ReferenceIntersectionData*>* position = &m_kDecalReferences;
     BSSimpleList<ReferenceIntersectionData*>* previous = 0;
@@ -122,11 +122,11 @@ void ExtraDecalRefs::InitItem_00433db0(TESForm* apOwner)
         bool removed = false;
         ReferenceIntersectionData* decal = position->GetItem();
         unsigned int formID = reinterpret_cast<unsigned int>(decal->m_pHitReference);
-        ResolveFormID(&formID, apOwner->FUN_00484e60(-1));
+        TESForm_AddCompileIndex(&formID, apOwner->TESForm_GetFile(-1));
         TESObjectREFR* resolvedB = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID));
         if (!resolvedB)
         {
-            Warning_005b5e40("MASTERFILE: Unable to find decal reference %08X.", formID);
+            crt_Warning("MASTERFILE: Unable to find decal reference %08X.", formID);
             if (previous)
             {
                 previous->Remove(decal);

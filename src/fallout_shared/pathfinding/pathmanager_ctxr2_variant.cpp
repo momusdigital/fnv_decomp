@@ -9,7 +9,7 @@ class PathManagerImpl
     char pad[0x14c0];
 };
 
-class BSSpinLock_r006eb6b0
+class BSCriticalSection_View4 // src: XBOX_DEBUG_PDB 0x8252d490 (old: BSSpinLock_r006eb6b0)
 {
   public:
     void Lock(const char*);
@@ -47,7 +47,7 @@ struct FUN_006eb6b0_cls : public PathManagerImpl
 // pdb locals: it, prequest, ptaskData
 void FUN_006eb6b0_cls::PathManagerImpl_CancelCurrentPathsAndPause_0(int id)
 {
-    reinterpret_cast<BSSpinLock_r006eb6b0*>(reinterpret_cast<char*>(this) + 0xc38)
+    reinterpret_cast<BSCriticalSection_View4*>(reinterpret_cast<char*>(this) + 0xc38)
         ->Lock("PathManagerImpl::CancelCurrentPathsAndPause");
     PathingRequest* ref;
     int outA2;
@@ -64,5 +64,5 @@ void FUN_006eb6b0_cls::PathManagerImpl_CancelCurrentPathsAndPause_0(int id)
             }
         }
     }
-    reinterpret_cast<BSSpinLock_r006eb6b0*>(reinterpret_cast<char*>(this) + 0xc38)->Unlock();
+    reinterpret_cast<BSCriticalSection_View4*>(reinterpret_cast<char*>(this) + 0xc38)->Unlock();
 }

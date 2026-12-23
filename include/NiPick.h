@@ -103,10 +103,10 @@ public:
     void SetTarget_00705fc0(PickNode*);
     void SetByteAtOffset17(bool);
     void SetByteAtOffset17(int);
-    bool FUN_00e98e20(const NiPoint3&, const NiPoint3&, bool);
-    bool FUN_00e98e20(const NiPoint3&, const NiPoint3&, int);
-    bool FUN_00e98e20(NiPoint3*, NiPoint3*, int);
-    bool FUN_00e98e20(NiPoint3&, NiPoint3&, bool);
+    bool PickObjects(const NiPoint3&, const NiPoint3&, bool);
+    bool PickObjects(const NiPoint3&, const NiPoint3&, int);
+    bool PickObjects(NiPoint3*, NiPoint3*, int);
+    bool PickObjects(NiPoint3&, NiPoint3&, bool);
     Results* FUN_00500940();
     PickRecord* FUN_00500940(unsigned int);
     void FUN_006ecd40(int);

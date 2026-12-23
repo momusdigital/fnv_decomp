@@ -16,9 +16,10 @@ struct E02A40StreamWriter
 
 // Calls writer->write with buf and nbytes and returns nonzero if the number of bytes written differs from nbytes.
 // @fnv 0x00e02a40
+// src: XBOX_RETAIL_PDB 0x82b0a0c0
 // pdb: hkPlatformObjectWriter::writeRaw | hkPlatformObjectWriter.obj | retail, vtable slot, high
 // pdb params: writer, data, dataLen
-int __stdcall WriteAllOrFail(E02A40StreamWriter* writer, const void* data, int dataLen)
+int __stdcall hkPlatformObjectWriter_writeRaw(E02A40StreamWriter* writer, const void* data, int dataLen)
 {
     return writer->write(data, dataLen) != dataLen;
 }
@@ -37,7 +38,7 @@ char* OffsetView::hkPlatformObjectWriter_getLayout()
     return unk08 + 12;
 }
 
-struct FUN_00e02d40_helper
+struct hkPlatformObjectWriter_Cache_View // src: XBOX_RETAIL_PDB 0x82b0a528 (old: FUN_00e02d40_helper)
 {
     __declspec(nothrow) void hkPlatformObjectWriter_Cache_dtor();
 };
@@ -48,17 +49,17 @@ struct FUN_00e02c70_audio_iface
     virtual __declspec(nothrow) void v2(void* object, unsigned int value);
 };
 void* __cdecl hkMemoryRouter_getInstance();
-struct BaseE02c70
+struct hkBaseObject_View4 // src: EXE 0x0102e388 (old: BaseE02c70)
 {
     int unk04;
-    virtual __declspec(nothrow) ~BaseE02c70()
+    virtual __declspec(nothrow) ~hkBaseObject_View4()
     {}
 };
 // pdb: class hkPlatformObjectWriter, size 0x10, bases: hkObjectWriter, 2 members
-struct hkPlatformObjectWriter : BaseE02c70 // src: EXE 0x010ea370 (vtable; old: FUN_00e02c70_Class)
+struct hkPlatformObjectWriter : hkBaseObject_View4 // src: EXE 0x010ea370 (vtable; old: FUN_00e02c70_Class)
 {
     hkReferencedObject* m_copier; // src: XBOX_RETAIL_PDB +0x8 (old: unk08)
-    FUN_00e02d40_helper* m_cache; // src: XBOX_RETAIL_PDB +0xc (old: unk0c)
+    hkPlatformObjectWriter_Cache_View* m_cache; // src: XBOX_RETAIL_PDB +0xc (old: unk0c)
     virtual __declspec(nothrow) ~hkPlatformObjectWriter();
 };
 // @fnv 0x00e02c70
@@ -67,7 +68,7 @@ hkPlatformObjectWriter::~hkPlatformObjectWriter()
 {
     hkReferencedObject* reference = m_copier;
     reference->removeReference();
-    FUN_00e02d40_helper* pHelper = m_cache;
+    hkPlatformObjectWriter_Cache_View* pHelper = m_cache;
     if (pHelper)
     {
         pHelper->hkPlatformObjectWriter_Cache_dtor();
@@ -83,8 +84,8 @@ class Allocator
     virtual void* Alloc(unsigned int size);
 };
 
-extern char DAT_010ea370[];
-extern char DAT_011b7b88[4];
+extern char hkPlatformObjectWriter_vftable[]; // src: EXE 0x010ea370 (old: DAT_010ea370)
+extern char hkStructureLayout_HostLayoutRules[4]; // src: XBOX_RETAIL_PDB 0x8303c3a0 (old: DAT_011b7b88)
 
 struct IntTemp
 {
@@ -117,7 +118,7 @@ struct SpawnedSmall
     void* Make();
 };
 
-struct FUN_00e02bb0_cls
+struct hkPlatformObjectWriter_View // src: XBOX_RETAIL_PDB 0x82b0a118 (old: FUN_00e02bb0_cls)
 {
     void* m_vptr;
     unsigned short unk04;
@@ -126,7 +127,7 @@ struct FUN_00e02bb0_cls
     void* m_p0c;
 
     char* hkPlatformObjectWriter_getLayout();
-    FUN_00e02bb0_cls* hkPlatformObjectWriter_hkPlatformObjectWriter(int layout);
+    hkPlatformObjectWriter_View* hkPlatformObjectWriter_hkPlatformObjectWriter(int layout);
 };
 
 // Sets the vtable and flag, allocates and initialises a blob from a key and a1, and conditionally allocates a small object whose Make result is stored in m_p0c.
@@ -134,21 +135,21 @@ struct FUN_00e02bb0_cls
 // src: XBOX_PDB 0x00e02bb0
 // pdb: hkPlatformObjectWriter::hkPlatformObjectWriter | hkPlatformObjectWriter.obj | retail, upstream name already matches, high
 // pdb params: layout
-FUN_00e02bb0_cls* FUN_00e02bb0_cls::hkPlatformObjectWriter_hkPlatformObjectWriter(int layout)
+hkPlatformObjectWriter_View* hkPlatformObjectWriter_View::hkPlatformObjectWriter_hkPlatformObjectWriter(int layout)
 {
     m_w06 = 1;
-    m_vptr = DAT_010ea370;
+    m_vptr = hkPlatformObjectWriter_vftable;
     hkMemoryRouter* pAllocHolder = (hkMemoryRouter*)hkMemoryRouter_getInstance();
     SpawnedBlob* blob = (SpawnedBlob*)pAllocHolder->m_heap->blockAlloc(0x18);
     blob->m_w04 = 0x18;
     KeyRef key;
-    key.Set(&DAT_011b7b88);
+    key.Set(&hkStructureLayout_HostLayoutRules);
     m_p08 = blob->Init(&key, layout, IntTemp(2));
 
     unsigned char* pucData = (unsigned char*)hkPlatformObjectWriter_getLayout();
     SpawnedSmall* small = 0;
-    if (!(pucData[0] == (unsigned char)DAT_011b7b88[0] && pucData[1] == (unsigned char)DAT_011b7b88[1] &&
-          pucData[2] == (unsigned char)DAT_011b7b88[2] && pucData[3] == (unsigned char)DAT_011b7b88[3]))
+    if (!(pucData[0] == (unsigned char)hkStructureLayout_HostLayoutRules[0] && pucData[1] == (unsigned char)hkStructureLayout_HostLayoutRules[1] &&
+          pucData[2] == (unsigned char)hkStructureLayout_HostLayoutRules[2] && pucData[3] == (unsigned char)hkStructureLayout_HostLayoutRules[3]))
     {
         hkMemoryRouter* pAllocHolder2 = (hkMemoryRouter*)hkMemoryRouter_getInstance();
         small = (SpawnedSmall*)pAllocHolder2->m_heap->blockAlloc(0x24);
@@ -262,7 +263,7 @@ struct E02Sub
     void Object_DoNothing();
 };
 
-struct FUN_00e02d40_cls
+struct hkPlatformObjectWriter_Cache // src: XBOX_RETAIL_PDB 0x82b0a528 (old: FUN_00e02d40_cls)
 {
     int unk00;
     int unk04;
@@ -280,7 +281,7 @@ struct FUN_00e02d40_cls
 // @fnv 0x00e02d40
 // src: XBOX_RETAIL_PDB 0x00e02d40
 // pdb: hkPlatformObjectWriter::Cache::~Cache | hkPlatformObjectWriter.obj | retail, object-file gap fill, high
-void FUN_00e02d40_cls::hkPlatformObjectWriter_Cache_dtor()
+void hkPlatformObjectWriter_Cache::hkPlatformObjectWriter_Cache_dtor()
 {
     int i = 0;
     if (m_iArrayLength > 0)
@@ -316,13 +317,13 @@ namespace fnvc_adapt {
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 }
 
-struct E02DE0Map
+struct D3DXShader_DynamicBitSet_View2 // src: XBOX_RETAIL_PDB 0x82d982b8 (old: E02DE0Map)
 {
     void* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    E02DE0Map() : m_kPrimitiveElement(0), m_iCapacityFlags(0), m_iPairCount(-1)
+    D3DXShader_DynamicBitSet_View2() : m_kPrimitiveElement(0), m_iCapacityFlags(0), m_iPairCount(-1)
     {
         reserve(*reinterpret_cast<E02DE0Allocator*>((&fnvc_adapt::hkMemoryRouter_getInstance().heap())), 0);
     }
@@ -330,19 +331,20 @@ struct E02DE0Map
     void reserve(E02DE0Allocator& alloc, int numElements);
 };
 
-struct FUN_00e02de0
+struct hkPlatformObjectWriter_Cache_View2 // src: XBOX_RETAIL_PDB 0x82b0a608 (old: FUN_00e02de0)
 {
-    FUN_00e02de0();
+    hkPlatformObjectWriter_Cache_View2();
 
-    E02DE0Map m_map0;
-    E02DE0Map m_map1;
+    D3DXShader_DynamicBitSet_View2 m_map0;
+    D3DXShader_DynamicBitSet_View2 m_map1;
     hkArray<void*> m_ppData;
 };
 
 // Initializes the two maps and the array member by running their default constructors.
 // @fnv 0x00e02de0
+// src: XBOX_RETAIL_PDB 0x82b0a608
 // pdb: hkPlatformObjectWriter::Cache::Cache | hkPlatformObjectWriter.obj | retail, object-file gap fill, high
-FUN_00e02de0::FUN_00e02de0()
+hkPlatformObjectWriter_Cache_View2::hkPlatformObjectWriter_Cache_View2()
 {}
 
 namespace fnv_00e02e40 {
@@ -355,35 +357,36 @@ struct E02E40Allocator
 
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00e02e40
+struct hkPlatformObjectWriter_View2 // src: XBOX_RETAIL_PDB 0x82b0a3d0 (old: FUN_00e02e40)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00e02e40();
-    virtual ~FUN_00e02e40();
+    hkPlatformObjectWriter_View2();
+    virtual ~hkPlatformObjectWriter_View2();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00e02e40* b = static_cast<FUN_00e02e40*>(p);
+        hkPlatformObjectWriter_View2* b = static_cast<hkPlatformObjectWriter_View2*>(p);
         reinterpret_cast<E02E40Allocator*>((&hkMemoryRouter_getInstance().heap()))->ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // Default constructor with an empty body; the object layout includes m_usMemSizeAndFlags and m_sReferenceCount.
 // @fnv 0x00e02e40
+// src: XBOX_RETAIL_PDB 0x82b0a688
 // pdb: hkPlatformObjectWriter::`scalar deleting destructor' | hkPlatformObjectWriter.obj | retail, vtable slot, high
-FUN_00e02e40::FUN_00e02e40()
+hkPlatformObjectWriter_View2::hkPlatformObjectWriter_View2()
 {}
 }  // namespace fnv_00e02e40
 
-struct E02A80LayoutView : OffsetView
+struct hkPlatformObjectWriter_View4 : OffsetView // src: XBOX_RETAIL_PDB 0x82b0a118 (old: E02A80LayoutView)
 {
     char* hkPlatformObjectWriter_getLayout();
 };
 
 // src: XBOX_PDB 0x00e02a70
-__declspec(noinline) char* E02A80LayoutView::hkPlatformObjectWriter_getLayout()
+__declspec(noinline) char* hkPlatformObjectWriter_View4::hkPlatformObjectWriter_getLayout()
 {
     return unk08 + 12;
 }
@@ -429,7 +432,7 @@ struct E02A80Local
     int Seek(int pos, int origin);
 };
 
-struct E02A80Box
+struct hkRelocationInfo_View3 // src: XBOX_RETAIL_PDB 0x82b09ed0 (old: E02A80Box)
 {
     int unk00;
     int unk04;
@@ -447,7 +450,7 @@ struct E02A80Box
     void Finish();
 };
 
-struct E02A80_cls
+struct hkPlatformObjectWriter_View5 // src: XBOX_RETAIL_PDB 0x82b0a128 (old: E02A80_cls)
 {
     int unk00;
     int unk04;
@@ -463,13 +466,13 @@ struct E02A80_cls
 // pdb: hkPlatformObjectWriter::writeObject | hkPlatformObjectWriter.obj | retail, string-set bridge, high
 // pdb params: writer, dataIn, klass, reloc
 // pdb locals: dummyWriter, dummyReloc
-int E02A80_cls::hkPlatformObjectWriter_writeObject(E02A80Arg* writer, int dataIn, E02A80Helper* klass, int reloc)
+int hkPlatformObjectWriter_View5::hkPlatformObjectWriter_writeObject(E02A80Arg* writer, int dataIn, E02A80Helper* klass, int reloc)
 {
     E02A80Helper* pResolvedHelper;
     E02A80Helper* pHelper = unk0c;
     if (pHelper != 0)
     {
-        pResolvedHelper = pHelper->Resolve(klass, reinterpret_cast<E02A80LayoutView*>(this)->hkPlatformObjectWriter_getLayout());
+        pResolvedHelper = pHelper->Resolve(klass, reinterpret_cast<hkPlatformObjectWriter_View4*>(this)->hkPlatformObjectWriter_getLayout());
     }
     else
     {
@@ -480,10 +483,10 @@ int E02A80_cls::hkPlatformObjectWriter_writeObject(E02A80Arg* writer, int dataIn
     E02A80Arg* e;
     if (unk0c != 0 && hkString_strCmp(pResolvedHelper->Name(), str_010d66fc) == 0)
     {
-        b = unk0c->Resolve(reinterpret_cast<void*>(dataIn), reinterpret_cast<E02A80LayoutView*>(this)->hkPlatformObjectWriter_getLayout());
+        b = unk0c->Resolve(reinterpret_cast<void*>(dataIn), reinterpret_cast<hkPlatformObjectWriter_View4*>(this)->hkPlatformObjectWriter_getLayout());
         e = writer;
         a.Seek(e->unk20(), 0);
-        E02A80Box box;
+        hkRelocationInfo_View3 box;
         box.unk08 = (int)0x80000000;
         box.unk14 = (int)0x80000000;
         box.unk20 = (int)0x80000000;

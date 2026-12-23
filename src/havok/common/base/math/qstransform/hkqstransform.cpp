@@ -66,23 +66,23 @@ void hkQsTransform::setFromTransformNoScale(const hkTransform& transform)
     m_vScale.m_vComponents = DAT_010c7170.m_vComponents;
 }
 
-class CB2FC0Object
+class hkRotation_View // src: XBOX_RETAIL_PDB 0x82987010 (old: CB2FC0Object)
 {
   public:
     void hkRotation_set(void* snapshot);
 };
 
-class FUN_00ce50b0_cls
+class hkQsTransform_View // src: XBOX_RETAIL_PDB 0x829c0888 (old: FUN_00ce50b0_cls)
 {
   public:
-    void CopyRotationAndTranslationToTarget(CB2FC0Object* target);
+    void hkQsTransform_copyToTransformNoScale(hkRotation_View* target);
 };
 
 // @fnv 0x00ce50b0
-// src: GUESS 0x00ce50b0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x829c0888
 // pdb: hkQsTransform::copyToTransformNoScale | hkQsTransform.obj | retail, object-file run extension, low
 // pdb params: transformOut
-void FUN_00ce50b0_cls::CopyRotationAndTranslationToTarget(CB2FC0Object* target)
+void hkQsTransform_View::hkQsTransform_copyToTransformNoScale(hkRotation_View* target)
 {
     Matrix* self = (Matrix*)this;
     target->hkRotation_set(&self->values[4]);
@@ -96,7 +96,7 @@ struct FUN_008cd6a0_Class
     hkVector4 row0, row1, row2;
     void hkRotation_set(void*);
 };
-struct FUN_00cdf250_class
+struct hkMatrix3_View2 // src: XBOX_DEBUG_PDB 0x833a94b8 (old: FUN_00cdf250_class)
 {
     hkVector4 row0, row1, row2;
     void hkMatrix3_setMul(int*, int);
@@ -124,14 +124,14 @@ void QsTransformFloats::BuildMatrixFromRotationScaleAndPosition(int out)
 {
     FUN_008cd6a0_Class rotMatrix;
     rotMatrix.hkRotation_set(&rotationX);
-    FUN_00cdf250_class scaleMatrix;
+    hkMatrix3_View2 scaleMatrix;
     *(__m128*)&scaleMatrix.row0 = _mm_setzero_ps();
     scaleMatrix.row0.x = scaleX;
     *(__m128*)&scaleMatrix.row1 = _mm_setzero_ps();
     scaleMatrix.row1.y = scaleY;
     *(__m128*)&scaleMatrix.row2 = _mm_setzero_ps();
     scaleMatrix.row2.z = scaleZ;
-    FUN_00cdf250_class combinedMatrix;
+    hkMatrix3_View2 combinedMatrix;
     combinedMatrix.hkMatrix3_setMul((int*)&rotMatrix, (int)&scaleMatrix);
     TransformMatrix resultMatrix;
     *(__m128*)&resultMatrix.row0 = *(__m128*)&combinedMatrix.row0;

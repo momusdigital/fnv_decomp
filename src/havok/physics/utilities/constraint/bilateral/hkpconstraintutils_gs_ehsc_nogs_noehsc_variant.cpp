@@ -39,13 +39,13 @@ struct CloneDataA : CloneDataBase
     Block5 unk80;
     Block5b unk94;
     Block5 unka8;
-    CloneDataA* FUN_00d4f2a0();
+    CloneDataA* hkpRagdollLimitsData_Constructor();
     void hkpRagdollLimitsData_setConeLimitStabilization(hkBool flag);
 };
 struct CloneDataB : CloneDataBase
 {
     Block5 unk80;
-    CloneDataB* FUN_00d52fc0();
+    CloneDataB* hkpHingeLimitsData_Constructor();
 };
 struct SourceDataHeader
 {
@@ -89,7 +89,7 @@ struct Instance : hkReferencedObject
     void* unk14;
     void* unk18;
     unsigned char unk1c;
-    Instance* FUN_00cf3ea0(void* entityA, void* entityB, CloneDataBase* data, int priority);
+    Instance* hkpConstraintInstance_Constructor(void* entityA, void* entityB, CloneDataBase* data, int priority);
 };
 inline void* hkAlloc(int size)
 {
@@ -106,7 +106,7 @@ class FnvSink
     virtual void Slot2() throw();
     virtual void Write(int level, unsigned int hash, const char* msg, const char* file, int line) throw();
 };
-extern FnvSink* DAT_01268360;
+extern FnvSink* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 class MsgWriter
 {
   public:
@@ -180,7 +180,7 @@ struct FnvHolder2 : FnvHolder
 struct Conv
 {
     LocalM128 m;
-    void setTransformedPos_00c7f640(LocalM128* src, LocalM128* arg);
+    void hkVector4_setTransformedPos(LocalM128* src, LocalM128* arg);
 };
 
 // Constraint pivots followed by their transformed positions.
@@ -236,13 +236,13 @@ bool* hkpConstraintUtils_checkAndFixConstraint(bool* out, FnvHolder2* h, float t
             MsgWriter w;
             w.Init(buf, 0x200);
             w.Append("Pivot of child rigid body (A) is expected to be aligned with the constraint at setup time.");
-            DAT_01268360->Write(1, 0xabba5dffu, buf, ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 285);
+            hkSingleton_s_instance_2->Write(1, 0xabba5dffu, buf, ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 285);
             w.Finish();
         }
         b = h->unk18;
         a = h->unk14;
-        v.cb.setTransformedPos_00c7f640(&b->unkf0, &v.vb);
-        v.ca.setTransformedPos_00c7f640(&a->unkf0, &v.va);
+        v.cb.hkVector4_setTransformedPos(&b->unkf0, &v.vb);
+        v.ca.hkVector4_setTransformedPos(&a->unkf0, &v.va);
         {
             LocalM128 cbv = v.cb.m;
             LocalM128 cav = v.ca.m;

@@ -301,14 +301,14 @@ int EffectSetting::NormalizeEffectLoadedCount()
     return m_iActorValue;
 }
 
-struct FUN_004077c0_shell : public TESForm
+struct TESForm_View37 : public TESForm // src: XBOX_DEBUG_PDB 0x824acb18 (old: FUN_004077c0_shell)
 {
     bool TESForm_GetTemporary();
 };
 
 // @fnv 0x004077c0
 // src: XBOX_PDB 0x004077c0
-bool FUN_004077c0_shell::TESForm_GetTemporary()
+bool TESForm_View37::TESForm_GetTemporary()
 {
     return (*(unsigned int*)((char*)this + 8) & 0x4000) ? true : false;
 }
@@ -476,10 +476,11 @@ int __fastcall GetEffectCounterCount(EffectSetting* self)
 }
 
 // @fnv 0x004086a0
+// src: XBOX_DEBUG_PDB 0x824ae1b8
 // pdb: EffectSetting::GetProjectileType | EffectSetting.obj | debug, call graph (shared callers), medium
-int __fastcall GetEffectFlagMode(EffectSetting* self)
+int __fastcall EffectSetting_GetProjectileType(EffectSetting* self)
 {
-    return (self->IsFlagSet_00403e60(0x2000000) ? 2 : 0) + (self->IsFlagSet_00403e60(0x4000000) ? 1 : 0);
+    return (self->EffectSetting_IsFlagSet(0x2000000) ? 2 : 0) + (self->EffectSetting_IsFlagSet(0x4000000) ? 1 : 0);
 }
 
 // Steps the int at offset 0xAC one unit toward zero and returns the resulting value.
@@ -529,31 +530,34 @@ struct BSStringCompareArguments
     const BSStringT<char>* value;
     bool ignoreCase;
 };
-bool __fastcall BSStringsEqual(BSStringT<char>* self, BSStringArgument string);
-int __fastcall CompareBSStrings(BSStringT<char>* self, BSStringCompareArguments args);
+bool __fastcall BSStringT_OperatorEquals(BSStringT<char>* self, BSStringArgument string);
+int __fastcall BSStringT_StrCmp_2(BSStringT<char>* self, BSStringCompareArguments args);
 
 // @fnv 0x00501c30
+// src: XBOX_DEBUG_PDB 0x82659260
 // pdb: BSStringT<char>::operator!= | BGSTerminal.obj | debug, call graph, high
 // pdb params: arString
-bool __fastcall BSStringsNotEqual(BSStringT<char>* self, BSStringArgument string)
+bool __fastcall BSStringT_OperatorNotEquals(BSStringT<char>* self, BSStringArgument string)
 {
-    return !reinterpret_cast<bool (__thiscall*)(BSStringT<char>*, const BSStringT<char>*)>(BSStringsEqual)(
+    return !reinterpret_cast<bool (__thiscall*)(BSStringT<char>*, const BSStringT<char>*)>(BSStringT_OperatorEquals)(
         self, string.value);
 }
 
 // @fnv 0x00501c60
+// src: XBOX_DEBUG_PDB 0x826592c8
 // pdb: BSStringT<char>::operator== | BGSTerminal.obj | debug, object-file gap fill, medium
 // pdb params: arString
-bool __fastcall BSStringsEqual(BSStringT<char>* self, BSStringArgument string)
+bool __fastcall BSStringT_OperatorEquals(BSStringT<char>* self, BSStringArgument string)
 {
-    return !reinterpret_cast<int (__thiscall*)(BSStringT<char>*, const BSStringT<char>*, bool)>(CompareBSStrings)(
+    return !reinterpret_cast<int (__thiscall*)(BSStringT<char>*, const BSStringT<char>*, bool)>(BSStringT_StrCmp_2)(
         self, string.value, true);
 }
 
 // @fnv 0x00501c90
+// src: XBOX_DEBUG_PDB 0x82659308
 // pdb: BSStringT<char>::StrCmp | BGSTerminal.obj | debug, call graph, high
 // pdb params: arString, abIgnoreCase
-int __fastcall CompareBSStrings(BSStringT<char>* self, BSStringCompareArguments args)
+int __fastcall BSStringT_StrCmp_2(BSStringT<char>* self, BSStringCompareArguments args)
 {
     return self->StrCmp(static_cast<const char*>(*args.value), args.ignoreCase);
 }

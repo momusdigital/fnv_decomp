@@ -12,12 +12,12 @@ void ValidateHavokKeyCode(char* pKey);
 struct S_00e647e0_Shape;
 struct S_00e647e0_Input { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; S_00e647e0_Shape* m_pCollisionShape; };
 struct S_00e647e0_Local { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; };
-struct S_00e647e0 {
+struct hkpMoppEarlyExitObbVirtualMachine_View { // src: XBOX_RETAIL_PDB 0x82b80db8 (old: S_00e647e0)
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
     hkBool m_bHasHit; char unk41; char unk42; char unk43;
     S_00e647e0_Input* m_pRayCastInput;
-    void ComputeValues_00e645b0(const void* a, const void* b, const void* c, S_00e647e0_Local* out);
+    void hkpMoppEarlyExitObbVirtualMachine_generateQueryFromNode(const void* a, const void* b, const void* c, S_00e647e0_Local* out);
     void queryOBBOnTree(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
     hkBool SetupAndProcessShape(S_00e647e0_Input* input, const void* b, const void* c, const void* d);
 };
@@ -43,7 +43,7 @@ struct CollisionShapeRecord
 
 }
 
-extern hkError* DAT_01268360;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 extern char DAT_010d5100[];
 extern char DAT_010ecfbc[];
 
@@ -404,9 +404,9 @@ void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::queryOBBOnTree(const Collisio
                 // Keep the original explicit stream lifetime without automatic unwinding.
                 union { char bytes[sizeof(hkErrStream)]; void* alignment; } streamStorage;
                 hkErrStream& ostr = *reinterpret_cast<hkErrStream*>(streamStorage.bytes);
-                ostr.FUN_00cb1600(buf, sizeof(buf));
+                ostr.hkErrStream_Constructor(buf, sizeof(buf));
                 ostr.ProcessAndReturnValue_00cc01c0(DAT_010d5100);
-                if (DAT_01268360->message(3, 0x1298fedd, buf, DAT_010ecfbc, 0x156))
+                if (hkSingleton_s_instance_2->message(3, 0x1298fedd, buf, DAT_010ecfbc, 0x156))
                     __debugbreak();
                 ostr.FUN_00cc00e0();
             }

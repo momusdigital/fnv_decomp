@@ -35,7 +35,7 @@ struct S_00d1bcb0_Entry
     int m_kPointB;
 };
 typedef hkArray<S_00d1bcb0_Entry> S_00d1bcb0_Array;
-struct S_00d1bcb0
+struct hkAabbTreeQueryUtils_TreeTreeNodePairCollector_View // src: XBOX_RETAIL_PDB 0x829ff228 (old: S_00d1bcb0)
 {
     int unk00;
     S_00d1bcb0_Array* m_ppData;
@@ -59,20 +59,20 @@ extern "C" void* __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsi
 
 extern "C" void* __cdecl Object_CollectOverlappingTreeLeaves(void* p, int a, int b, int c, int d, int e);
 // @fnv 0x00d1d570
-// src: GUESS 0x00d1d570 (confidence: low)
-extern "C" void* __cdecl AabbTree_ProcessIfPresent_00d1d570(void* p, int a, int b)
+// src: XBOX_RETAIL_PDB 0x82a00ef8 (confidence: medium)
+extern "C" void* __cdecl hkAabbTreeQueryUtils_queryAabb(void* p, int a, int b)
 {
     if (!p)
         return p;
     return Object_CollectOverlappingTreeLeaves(p, a, b, 0, 0, 0);
 }
 
-extern "C" void __cdecl Object_ProcessEntries_00d1ca00();
+extern "C" void __cdecl hkAabbTreeQueryUtils_castRayBundleSpu();
 // @fnv 0x00d1d530
 // src: GUESS 0x00d1d530 (confidence: low)
 extern "C" void __cdecl AabbTree_ForwardCall_00d1d530()
 {
-    Object_ProcessEntries_00d1ca00();
+    hkAabbTreeQueryUtils_castRayBundleSpu();
 }
 
 #include <xmmintrin.h>
@@ -123,11 +123,11 @@ extern const __m128 kActiveMasks[];
 extern const int kBitMasks[];
 
 // @fnv 0x00d1ca00
-// src: GUESS 0x00d1ca00 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a001b0
 // pdb: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned short>::castRayBundleSpu | hkAabbTreeQueryUtils.obj | retail, object-file run extension, low
 // pdb params: tree, nodeSpu, escapeNode, rayBundle, collectors, earlyHitFractions
 // pdb locals: earlyHittFractionsV
-void Object_ProcessEntries_00d1ca00(RayTree* tree, Node* node, Node* endNode, const RayQuerySet* rayBundle, RayCollector** collectors,
+void hkAabbTreeQueryUtils_castRayBundleSpu(RayTree* tree, Node* node, Node* endNode, const RayQuerySet* rayBundle, RayCollector** collectors,
                   const float* maxDistances)
 {
     __m128 maxT = _mm_setr_ps(maxDistances[0], maxDistances[1], maxDistances[2], maxDistances[3]);

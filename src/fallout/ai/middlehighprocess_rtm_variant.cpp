@@ -81,14 +81,14 @@ struct FurnitureLocation
 struct FurniturePackage
 {
     FurnitureLocation* FUN_0055b980();
-    int FUN_0041ca90();
-    unsigned int FUN_00676280(::Actor*);
-    bool FUN_006728a0(::Actor*, float*);
+    int TESPackage_GetPackType();
+    unsigned int TESPackage_GetLocationRadius(::Actor*);
+    bool TESPackage_GetAcquireRadius(::Actor*, float*);
     ::NiPoint3 TESPackage_GetLocationCoord(::Actor*);
 };
 struct FurnitureCell
 {
-    bool FUN_00425fd0();
+    bool TESObjectCELL_GetInterior();
 };
 struct FurnitureRef : ::TESObjectREFR
 {
@@ -105,11 +105,11 @@ struct FurnitureList
 };
 struct FurnitureSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 struct FurnitureSearchManager
 {
-    void FUN_0046f280(::TESObjectCELL*, const ::NiPoint3&, float, const ::NiPoint3&, float,
+    void TESDataHandler_EnumReferencesCloseToPoint(::TESObjectCELL*, const ::NiPoint3&, float, const ::NiPoint3&, float,
                       void(__cdecl*)(::TESObjectREFR*, ::Actor*), ::Actor*);
 };
 struct FurnitureTime
@@ -117,10 +117,10 @@ struct FurnitureTime
     unsigned int FUN_00825c00();
 };
 extern bool DAT_011e040c;
-extern FurnitureSearchManager* DAT_011c3f2c;
+extern FurnitureSearchManager* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 extern FurnitureList DAT_011e0424;
-extern FurnitureSetting DAT_011cd24c;
-extern FurnitureTime DAT_011f6394;
+extern FurnitureSetting fAIFindBedChairsDistance; // src: XBOX_RETAIL_PDB 0x830153c8 (old: DAT_011cd24c)
+extern FurnitureTime appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
 void __cdecl EvaluateReferenceforSitSleep(::TESObjectREFR*, ::Actor*);
 struct SearchFurnitureProcess : ::MiddleHighProcess
 {
@@ -141,30 +141,30 @@ void SearchFurnitureProcess::MiddleHighProcess_FindBedChairs(::Actor* apActor, b
         return;
     FurnitureLocation* s = f->FUN_0055b980();
     float i = 0.0f;
-    if (f->FUN_0041ca90() == 3)
+    if (f->TESPackage_GetPackType() == 3)
     {
-        if (s && s->PackageLocation_GetLocType() == 1 && reinterpret_cast<FurnitureCell*>(s->FUN_0067f3e0())->FUN_00425fd0())
+        if (s && s->PackageLocation_GetLocType() == 1 && reinterpret_cast<FurnitureCell*>(s->FUN_0067f3e0())->TESObjectCELL_GetInterior())
             i = 3.402823466e38f;
         else
-            i = static_cast<float>(f->FUN_00676280(apActor));
+            i = static_cast<float>(f->TESPackage_GetLocationRadius(apActor));
     }
-    else if (!f->FUN_006728a0(apActor, &i))
+    else if (!f->TESPackage_GetAcquireRadius(apActor, &i))
     {
-        if (s && s->PackageLocation_GetLocType() == 1 && reinterpret_cast<FurnitureCell*>(s->FUN_0067f3e0())->FUN_00425fd0())
+        if (s && s->PackageLocation_GetLocType() == 1 && reinterpret_cast<FurnitureCell*>(s->FUN_0067f3e0())->TESObjectCELL_GetInterior())
             i = 3.402823466e38f;
         else
-            i = *DAT_011cd24c.Setting_Float_00403e20();
+            i = *fAIFindBedChairsDistance.Setting_Float_2();
     }
     if (apRefLoc)
     {
         ::NiPoint3* targetPosition = static_cast<const ::TESObjectREFR*>(apRefLoc)->GetPos();
-        reinterpret_cast<FurnitureSearchManager*>(DAT_011c3f2c)
-            ->FUN_0046f280(apRefLoc->GetParentCell(), *targetPosition, i, *targetPosition, i, EvaluateReferenceforSitSleep, apActor);
+        reinterpret_cast<FurnitureSearchManager*>(pDataHandler)
+            ->TESDataHandler_EnumReferencesCloseToPoint(apRefLoc->GetParentCell(), *targetPosition, i, *targetPosition, i, EvaluateReferenceforSitSleep, apActor);
     }
     else
     {
-        reinterpret_cast<FurnitureSearchManager*>(DAT_011c3f2c)
-            ->FUN_0046f280(a, p, i, f->TESPackage_GetLocationCoord(apActor), i, EvaluateReferenceforSitSleep, apActor);
+        reinterpret_cast<FurnitureSearchManager*>(pDataHandler)
+            ->TESDataHandler_EnumReferencesCloseToPoint(a, p, i, f->TESPackage_GetLocationCoord(apActor), i, EvaluateReferenceforSitSleep, apActor);
     }
     reinterpret_cast<FurnitureList*>(&RefListChairBed)->FUN_00470470();
     FurnitureList* cf = &DAT_011e0424;
@@ -201,14 +201,14 @@ void SearchFurnitureProcess::MiddleHighProcess_FindBedChairs(::Actor* apActor, b
             --item2;
         }
     }
-    nFurnitureListTimer = DAT_011f6394.FUN_00825c00();
+    nFurnitureListTimer = appTimer.FUN_00825c00();
 }
 
 }
 
 #include "../../../include/BSSimpleList.h"
 
-struct Holder91b580
+struct MiddleHighProcess_View52 // src: XBOX_DEBUG_PDB 0x82ca9578 (confidence: medium) (old: Holder91b580)
 {
     int unk00;
     int unk04;
@@ -241,7 +241,7 @@ struct Holder91b580
 // src: COMMUNITY 0x0091b580
 // pdb: MiddleHighProcess::SortObjectListByType | MiddleHighProcess.obj | debug, object-file gap fill, medium
 // pdb locals: pFirst, pSecond, iCount, bSwappedItems, pFirstData, pSecondData
-void Holder91b580::HighProcess_SortObjectsListByType()
+void MiddleHighProcess_View52::HighProcess_SortObjectsListByType()
 {
     BSSimpleList<TESClass*>* pOuter = &m_kNode;
     BSSimpleList<TESClass*>* pInner3 = 0;

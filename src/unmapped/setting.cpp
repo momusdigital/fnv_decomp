@@ -7,64 +7,66 @@
 #include "../../include/GameSettingCollection.h"
 #include "../../include/SettingCollectionMap.h"
 
-extern void __cdecl FUN_0044f700();
-extern void* DAT_0101772c;
-struct FUN_0044f600_class
+extern void __cdecl SettingCollectionList_Constructor();
+extern void* INISettingCollection_vftable; // src: EXE 0x0101772c (old: DAT_0101772c)
+struct INISettingCollection_View // src: XBOX_DEBUG_PDB 0x82527210 (confidence: medium) (old: FUN_0044f600_class)
 {
     void* vtbl;
-    void __thiscall FUN_0044f700();
+    void __thiscall SettingCollectionList_Constructor();
     void* __thiscall InitializeVtbl();
 };
 // @fnv 0x0044f600
-void* __thiscall FUN_0044f600_class::InitializeVtbl()
+void* __thiscall INISettingCollection_View::InitializeVtbl()
 {
-    FUN_0044f700();
-    vtbl = &DAT_0101772c;
+    SettingCollectionList_Constructor();
+    vtbl = &INISettingCollection_vftable;
     return this;
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_00877a10_Class
+struct SettingCollectionList_View3 // src: XBOX_DEBUG_PDB 0x825272c0 (old: FUN_00877a10_Class)
 {
     void __thiscall ForwardCall_00877a10();
 };
-struct FUN_0044f620_class
+struct INISettingCollection_View3 // src: XBOX_RETAIL_PDB 0x8229b950 (old: FUN_0044f620_class)
 {
-    void* __thiscall FUN_0044f620(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00877a10 on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0044f620
-void* __thiscall FUN_0044f620_class::FUN_0044f620(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x8229b950
+void* __thiscall INISettingCollection_View3::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00877a10_Class*)this)->ForwardCall_00877a10();
+    ((SettingCollectionList_View3*)this)->ForwardCall_00877a10();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 namespace fnv_0044f6d0 {
-struct FUN_00877a10_Class
+struct SettingCollectionList_View3 // src: XBOX_DEBUG_PDB 0x825272c0 (old: FUN_00877a10_Class)
 {
-    void __thiscall FUN_0044f650();
-    void* __thiscall FUN_0044f6d0(unsigned int flags);
+    void __thiscall SettingCollectionList_Destructor();
+    void* __thiscall SettingCollectionList_ScalarDeletingDestructor(unsigned int flags);
 };
 extern void __cdecl Deallocate(void*);
-// Calls FUN_0044f650, then deallocates this object if bit 0 of flags is set, and returns this.
+// Calls SettingCollectionList_Destructor, then deallocates this object if bit 0 of flags is set, and returns this.
 // @fnv 0x0044f6d0
+// src: XBOX_DEBUG_PDB 0x82527310
 // pdb: SettingCollectionList<Setting>::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* __thiscall FUN_00877a10_Class::FUN_0044f6d0(unsigned int flags)
+void* __thiscall SettingCollectionList_View3::SettingCollectionList_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0044f650();
+    SettingCollectionList_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }  // namespace fnv_0044f6d0
 
-struct FUN_00404920
+struct Setting_View14 // src: EXE 0x01012120 (old: FUN_00404920)
 {
-    FUN_00404920(int, int);
-    ~FUN_00404920();
+    Setting_View14(int, int);
+    ~Setting_View14();
 };
 struct FUN_0040e0b0
 {
@@ -72,13 +74,14 @@ struct FUN_0040e0b0
     virtual void v1(void*);
     static const void* vftable;
 };
-struct FUN_0040c150 : FUN_00404920
+struct SettingT_View21 : Setting_View14 // src: XBOX_RETAIL_PDB 0x82266880 (old: FUN_0040c150)
 {
-    FUN_0040c150(int a, int b);
+    SettingT_View21(int a, int b);
 };
 // @fnv 0x0040c150
+// src: XBOX_RETAIL_PDB 0x82266880
 // pdb: SettingT<GameSettingCollection>::InitCollection | EffectItem.obj | retail, call graph, high
-FUN_0040c150::FUN_0040c150(int aiArg1, int aiArg2) : FUN_00404920(aiArg1, aiArg2)
+SettingT_View21::SettingT_View21(int aiArg1, int aiArg2) : Setting_View14(aiArg1, aiArg2)
 {
     *(int*)this = (int)&FUN_0040e0b0::vftable;
     GameSettingCollection::Instance()->v1(this);
@@ -91,22 +94,23 @@ struct FUN_0040e130
     virtual void v0();
     virtual void v1(void*);
 };
-struct FUN_0044f440 : FUN_0040e130
+struct SettingT_View22 : FUN_0040e130 // src: XBOX_DEBUG_PDB 0x82527068 (confidence: medium) (old: FUN_0044f440)
 {
-    FUN_0044f440(int a, float b);
+    SettingT_View22(int a, float b);
     virtual void v0();
     virtual void v1(void*);
 };
-struct FUN_0044f560
+struct SettingT_View24 // src: XBOX_DEBUG_PDB 0x82527180 (confidence: medium) (old: FUN_0044f560)
 {
     static void* __cdecl GetCollection();
     virtual void v0();
     virtual void v1(void*);
 };
 // @fnv 0x0044f440
-FUN_0044f440::FUN_0044f440(int aiValue, float afValue) : FUN_0040e130(aiValue, afValue)
+// src: XBOX_DEBUG_PDB 0x82527068 (confidence: medium)
+SettingT_View22::SettingT_View22(int aiValue, float afValue) : FUN_0040e130(aiValue, afValue)
 {
-    ((FUN_0044f560*)FUN_0044f560::GetCollection())->v1(this);
+    ((SettingT_View24*)SettingT_View24::GetCollection())->v1(this);
 }
 
 extern int _data_011c16bc;
@@ -269,25 +273,26 @@ template <class T> class SettingCollection
     char path[260];
     void* handle;
 };
-class FUN_0044f650 : public SettingCollection<Setting>
+class SettingCollectionList_View4 : public SettingCollection<Setting> // src: XBOX_DEBUG_PDB 0x825272c0 (old: FUN_0044f650)
 {
   public:
     BSSimpleList<Setting*> settings;
-    virtual ~FUN_0044f650();
+    virtual ~SettingCollectionList_View4();
 };
 // Removes all entries from the settings list during destruction of the SettingCollection subclass.
 // @fnv 0x0044f650
+// src: XBOX_DEBUG_PDB 0x825272c0
 // pdb: SettingCollectionList<Setting>::~SettingCollectionList<Setting> | ModelLoader.obj | debug, object-file run extension, low
-FUN_0044f650::~FUN_0044f650()
+SettingCollectionList_View4::~SettingCollectionList_View4()
 {
     settings.RemoveAll();
 }
 
-class FUN_00404d00_class
+class SettingCollection_View6 // src: XBOX_DEBUG_PDB 0x824a7a40 (old: FUN_00404d00_class)
 {
   public:
-    FUN_00404d00_class();
-    virtual ~FUN_00404d00_class();
+    SettingCollection_View6();
+    virtual ~SettingCollection_View6();
     char unk004[0x108];
 };
 
@@ -299,16 +304,17 @@ class StrList
     void* m_pkTail;
 };
 
-class FUN_0044f700 : public FUN_00404d00_class
+class SettingCollectionList_View5 : public SettingCollection_View6 // src: XBOX_DEBUG_PDB 0x82527358 (old: FUN_0044f700)
 {
   public:
     StrList m_kList;
 
-    FUN_0044f700();
-    virtual ~FUN_0044f700();
+    SettingCollectionList_View5();
+    virtual ~SettingCollectionList_View5();
 };
 
 // Default constructor for a container that holds a StrList member.
 // @fnv 0x0044f700
-FUN_0044f700::FUN_0044f700()
+// src: XBOX_DEBUG_PDB 0x82527358
+SettingCollectionList_View5::SettingCollectionList_View5()
 {}

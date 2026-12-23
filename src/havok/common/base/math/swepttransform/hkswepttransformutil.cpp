@@ -469,7 +469,7 @@ struct BlobStream
     NiBinaryStream* istr;
 };
 
-extern char DAT_0102e368[];
+extern char hkpMoppCode_vftable[]; // src: EXE 0x0102e368 (old: DAT_0102e368)
 
 struct __declspec(align(16)) BlobVec
 {
@@ -521,7 +521,7 @@ struct BlobObject
 
     void Init()
     {
-        m_vtbl = DAT_0102e368;
+        m_vtbl = hkpMoppCode_vftable;
         m_usMemSizeAndFlags = 0x30;
         m_sReferenceCount = 1;
         m_data.init();

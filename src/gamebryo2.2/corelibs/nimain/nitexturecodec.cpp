@@ -17,7 +17,7 @@ struct PixelData
     static void* operator new(unsigned int n);
     PixelData(unsigned int uiWidth, unsigned int uiHeight, const NiPixelFormat& kFormat, unsigned int uiMipmapLevels, unsigned int uiFaces) throw();
 };
-extern NiPixelFormat DAT_011aa2a0;
+extern NiPixelFormat NiPixelFormat_RGBA32; // src: XBOX_RETAIL_PDB 0x83043db0 (old: DAT_011aa2a0)
 
 struct SrcData
 {
@@ -94,7 +94,7 @@ PixelData* Conv::ConvertTexture(SrcData* src)
     }
 
     PixelData* out =
-        new PixelData(src->GetWidth(), src->GetHeight(), DAT_011aa2a0, src->GetNumMipmapLevels(), src->GetFaceTotal());
+        new PixelData(src->GetWidth(), src->GetHeight(), NiPixelFormat_RGBA32, src->GetNumMipmapLevels(), src->GetFaceTotal());
     unsigned int mips = src->GetNumMipmapLevels();
     unsigned int faces = src->GetFaceTotal();
     {

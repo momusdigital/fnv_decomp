@@ -39,13 +39,13 @@ void BSAudioListener::SetRolloffFactor(float afRolloffFactor)
 }
 
 extern MemoryManager g_memoryManager;
-extern int DAT_010a3bb4;
+extern int BSAudioListener_vftable; // src: EXE 0x010a3bb4 (old: DAT_010a3bb4)
 
 // Sets the vtable pointer, clears the flags, and deallocates this when bit 0 is set; returns this.
 // @fnv 0x00aeabb0
 void* BSAudioListener::Destroy(unsigned int auiFlags)
 {
-    *reinterpret_cast<void**>(this) = &DAT_010a3bb4;
+    *reinterpret_cast<void**>(this) = &BSAudioListener_vftable;
     iEvironmentType = 0;
     if (auiFlags & 1)
         g_memoryManager.Deallocate(this);

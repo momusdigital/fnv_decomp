@@ -75,16 +75,17 @@ ShapeData* ShapeData::_SharedShapeData__SharedShapeData(ShapeRefArray* rigidBodi
     return this;
 }
 
-struct FUN_00d74980_Class
+struct _SharedShapeData_View2 // src: XBOX_RETAIL_PDB 0x82a66838 (old: FUN_00d74980_Class)
 {
     int* refs;
     int count;
-    int FindMappedValue(int value);
+    int _SharedShapeData_numberOfReferences(int value);
 };
 
 // Scans the refs array in groups of three and returns the third entry of the first group whose first or second entry equals value, otherwise 0.
 // @fnv 0x00d74980
-int FUN_00d74980_Class::FindMappedValue(int value)
+// src: XBOX_RETAIL_PDB 0x82a66838
+int _SharedShapeData_View2::_SharedShapeData_numberOfReferences(int value)
 {
     for (int i = 0; i < count; ++i)
     {
@@ -102,7 +103,7 @@ int FUN_00d74980_Class::FindMappedValue(int value)
 // helper FUN_00d739f0 and stores its result through the caller's out pointer.
 // Finally the context's cleanup pass runs and the function returns 0.
 
-struct FUN_00d74420_Context
+struct _SharedShapeData // src: XBOX_RETAIL_PDB 0x82a653e0 (old: FUN_00d74420_Context)
 {
     int m_kPointA;  // +0x00
     int m_kPointB;  // +0x04
@@ -112,7 +113,7 @@ struct FUN_00d74420_Context
     void SharedShapeData_dtor();
 };
 
-int hkpShape_ProcessEntries_00d739f0(int a1, int a2, FUN_00d74420_Context* ctx, int a3);
+int hkpTransformCollapseUtil_collapseTransformShape(int a1, int a2, _SharedShapeData* ctx, int a3);
 
 // @fnv 0x00d74420
 // pdb: hkpTransformCollapseUtil::collapseTransforms | hkpTransformCollapseUtil.obj | retail, object-file run extension, low
@@ -120,13 +121,13 @@ int hkpShape_ProcessEntries_00d739f0(int a1, int a2, FUN_00d74420_Context* ctx, 
 // pdb locals: sharedShapeData
 int RunContextOperation(int aiArg1, int aiArg2, int aiArg3, int* piOut)
 {
-    FUN_00d74420_Context ctx;
+    _SharedShapeData ctx;
     ctx.m_kPointA = 0;
     ctx.m_kPointB = 0;
     ctx.m_iThirdValue = 0x80000000;
     ctx._SharedShapeData_recursivelyParseShapeReferences(aiArg1);
     ctx._SharedShapeData_removeSingleReferencedShapeData();
-    *piOut = hkpShape_ProcessEntries_00d739f0(aiArg1, aiArg2, &ctx, aiArg3);
+    *piOut = hkpTransformCollapseUtil_collapseTransformShape(aiArg1, aiArg2, &ctx, aiArg3);
     ctx.SharedShapeData_dtor();
     return 0;
 }
@@ -173,11 +174,11 @@ int __cdecl RemapCollisionShapes(hkArray<hkpEntity*>& kEntities, int iA, int iB)
 
 // Appends pkEntity to a local hkArray and forwards it with iA and iB to RemapCollisionShapes, returning its result.
 // @fnv 0x00d748d0
-// src: GUESS 0x00d748d0 (confidence: high)
+// src: XBOX_RETAIL_PDB 0x82a66770
 // pdb: hkpTransformCollapseUtil::collapseTransforms | hkpTransformCollapseUtil.obj | retail, object-file run extension, low
 // pdb params: shape, options, resultsOut, shapeOut
 // pdb locals: sharedShapeData
-int __cdecl hkpEntity_RemapSingleEntityCollisionShapes(hkpEntity* pkEntity, int iA, int iB) throw()
+int __cdecl hkpTransformCollapseUtil_collapseTransforms(hkpEntity* pkEntity, int iA, int iB) throw()
 {
     hkArray<hkpEntity*> kEntities;
     kEntities.pushBack(pkEntity);
@@ -228,7 +229,7 @@ found:
 }
 
 extern const LocalM128 g_hkQuadXYZMask;
-extern int DAT_010d0e5c;
+extern int hkpConvexTranslateShape_vftable; // src: EXE 0x010d0e5c (old: DAT_010d0e5c)
 // Inline implementations retain this unit's original code generation.
 __forceinline float& hkVector4::operator()(int i) { return m_vComponents.m128_f32[i]; }
 __forceinline void hkVector4::setZero4() { m_vComponents = _mm_setzero_ps(); }
@@ -262,9 +263,9 @@ __forceinline const hkpConvexShape* hkpConvexTranslateShape::GetShapeForKey() co
 
 // Typed adapters for the original pointer-returning constructor entry points.
 // These allow construction without duplicating the shared abstract classes.
-extern "C" void FUN_00cf5990();
+extern "C" void hkpTransformShape_Constructor();
 extern "C" void hkpConvexTransformShape_hkpConvexTransformShape();
-extern "C" void FUN_00c9e340();
+extern "C" void hkpConvexTransformShapeBase_Constructor();
 __forceinline void* hkReferencedObject::operator new(std::size_t nbytes)
 {
     hkReferencedObject* b = static_cast<hkReferencedObject*>(hkMemoryRouter::getInstance().heap().blockAlloc(nbytes));
@@ -273,8 +274,8 @@ __forceinline void* hkReferencedObject::operator new(std::size_t nbytes)
 }
 __forceinline hkpConvexTranslateShape* hkpConvexTranslateShape::init(const hkpConvexShape* child, const hkVector4& translation)
 {
-    reinterpret_cast<void(__thiscall*)(hkpConvexTransformShapeBase*, int, float, const hkpConvexShape*, int)>(FUN_00c9e340)(this, HK_SHAPE_CONVEX_TRANSLATE, child->getRadius(), child, 1);
-    *reinterpret_cast<void**>(this) = &DAT_010d0e5c;
+    reinterpret_cast<void(__thiscall*)(hkpConvexTransformShapeBase*, int, float, const hkpConvexShape*, int)>(hkpConvexTransformShapeBase_Constructor)(this, HK_SHAPE_CONVEX_TRANSLATE, child->getRadius(), child, 1);
+    *reinterpret_cast<void**>(this) = &hkpConvexTranslateShape_vftable;
     m_translation.setXYZ0(translation);
     m_childShapeSize = 0;
     return this;
@@ -286,7 +287,7 @@ struct CacheEnt_d74480
     hkpShape* replacement;
     int unk08;
 };
-struct Cache_d74480
+struct _SharedShapeData_View // src: XBOX_RETAIL_PDB 0x82a668a0 (old: Cache_d74480)
 {
     CacheEnt_d74480* data;
     int count;
@@ -300,14 +301,15 @@ struct Arr_d74480
     int size;
     int capacity;
 };
-hkpShape* __cdecl hkpShape_ProcessEntries_00d739f0(hkpShape*, void*, Cache_d74480*, void*);
+hkpShape* __cdecl hkpTransformCollapseUtil_collapseTransformShape(hkpShape*, void*, _SharedShapeData_View*, void*);
 
 // Recursively processes a shape tree, replacing nodes with cached or newly allocated equivalents and storing results in the cache.
 // @fnv 0x00d74480
+// src: XBOX_RETAIL_PDB 0x82a661d8
 // pdb: hkpTransformCollapseUtil::collapseShapesRecursively | hkpTransformCollapseUtil.obj | retail, object-file run extension, low
 // pdb params: shape, options, sharedShapeData, resultsOut
 // pdb locals: newShapes, newShape
-hkpShape* __cdecl ProcessShape(hkpShape* shape, void* context, Cache_d74480* cache, void* settings)
+hkpShape* __cdecl hkpTransformCollapseUtil_collapseShapesRecursively(hkpShape* shape, void* context, _SharedShapeData_View* cache, void* settings)
 {
     for (int i = 0; i < cache->count; ++i)
     {
@@ -336,7 +338,7 @@ hkpShape* __cdecl ProcessShape(hkpShape* shape, void* context, Cache_d74480* cac
         for (int i = 0; i < count; ++i)
         {
             hkpShape* pChild = const_cast<hkpShape*>(list->m_childInfo.m_data[i].m_pCollisionShape);
-            hkpShape* n = ProcessShape(pChild, context, cache, settings);
+            hkpShape* n = hkpTransformCollapseUtil_collapseShapesRecursively(pChild, context, cache, settings);
             hkMemoryRouter* pRouter = &hkMemoryRouter::getInstance();
             if (childShapes.size == (childShapes.capacity & 0x3fffffff))
                 ResizeAudioStream(&pRouter->heap(), &childShapes, 4);
@@ -358,7 +360,7 @@ hkpShape* __cdecl ProcessShape(hkpShape* shape, void* context, Cache_d74480* cac
         }
         hkpShape* v = (hkpShape*)hkMemoryRouter::getInstance().heap().blockAlloc(0x70);
         v->m_memSizeAndFlags = 0x70;
-        v = reinterpret_cast<hkpListShape*>(v)->FUN_00cf5640(childShapes.data, count, 1);
+        v = reinterpret_cast<hkpListShape*>(v)->hkpListShape_Constructor(childShapes.data, count, 1);
         for (int i = 0; i < count; ++i)
             childShapes.data[i]->removeReference();
         cache->SetEntryValue(shape, v);
@@ -372,7 +374,7 @@ hkpShape* __cdecl ProcessShape(hkpShape* shape, void* context, Cache_d74480* cac
     case 15: {
         hkpTransformShape* xf = static_cast<hkpTransformShape*>(shape);
         hkpShape* pChild = const_cast<hkpShape*>(xf->m_childShape.getChild());
-        hkpShape* v = ProcessShape(pChild, context, cache, settings);
+        hkpShape* v = hkpTransformCollapseUtil_collapseShapesRecursively(pChild, context, cache, settings);
         hkpShape* n = v;
         if (pChild == v)
         {
@@ -384,18 +386,18 @@ hkpShape* __cdecl ProcessShape(hkpShape* shape, void* context, Cache_d74480* cac
         {
             hkpShape* mem = (hkpShape*)hkMemoryRouter::getInstance().heap().blockAlloc(0x70);
             mem->m_memSizeAndFlags = 0x70;
-            v = reinterpret_cast<hkpTransformShape*(__thiscall*)(hkpTransformShape*, const hkpShape*, const hkTransform&)>(FUN_00cf5990)(static_cast<hkpTransformShape*>(mem), n, xf->m_transform);
+            v = reinterpret_cast<hkpTransformShape*(__thiscall*)(hkpTransformShape*, const hkpShape*, const hkTransform&)>(hkpTransformShape_Constructor)(static_cast<hkpTransformShape*>(mem), n, xf->m_transform);
             n->removeReference();
             cache->SetEntryValue(shape, v);
         }
-        result = hkpShape_ProcessEntries_00d739f0(v, context, cache, settings);
+        result = hkpTransformCollapseUtil_collapseTransformShape(v, context, cache, settings);
         v->removeReference();
         break;
     }
     case 12: {
         hkpConvexTransformShapeBase* cv = static_cast<hkpConvexTransformShapeBase*>(shape);
         hkpShape* pChild = const_cast<hkpShape*>(cv->m_childShape.getChild());
-        hkpShape* v = ProcessShape(pChild, context, cache, settings);
+        hkpShape* v = hkpTransformCollapseUtil_collapseShapesRecursively(pChild, context, cache, settings);
         hkpShape* n = v;
         if (pChild == v)
         {
@@ -411,7 +413,7 @@ hkpShape* __cdecl ProcessShape(hkpShape* shape, void* context, Cache_d74480* cac
             n->removeReference();
             cache->SetEntryValue(shape, v);
         }
-        result = hkpShape_ProcessEntries_00d739f0(v, context, cache, settings);
+        result = hkpTransformCollapseUtil_collapseTransformShape(v, context, cache, settings);
         v->removeReference();
         break;
     }
@@ -419,7 +421,7 @@ hkpShape* __cdecl ProcessShape(hkpShape* shape, void* context, Cache_d74480* cac
         hkpConvexTransformShapeBase* cv = static_cast<hkpConvexTransformShapeBase*>(shape);
         hkpShape* v;
         hkpShape* pChild = const_cast<hkpShape*>(cv->m_childShape.getChild());
-        hkpShape* n = ProcessShape(pChild, context, cache, settings);
+        hkpShape* n = hkpTransformCollapseUtil_collapseShapesRecursively(pChild, context, cache, settings);
         if (pChild == n)
         {
             n->removeReference();
@@ -430,15 +432,15 @@ hkpShape* __cdecl ProcessShape(hkpShape* shape, void* context, Cache_d74480* cac
         {
             hkpConvexTranslateShape* pNewConvex = (hkpConvexTranslateShape*)hkMemoryRouter::getInstance().heap().blockAlloc(0x30);
             pNewConvex->m_memSizeAndFlags = 0x30;
-            reinterpret_cast<void(__thiscall*)(hkpConvexTransformShapeBase*, int, float, const hkpConvexShape*, int)>(FUN_00c9e340)(pNewConvex, 11, static_cast<hkpConvexShape*>(n)->m_radius, static_cast<hkpConvexShape*>(n), 1);
-            *reinterpret_cast<void**>(pNewConvex) = &DAT_010d0e5c;
+            reinterpret_cast<void(__thiscall*)(hkpConvexTransformShapeBase*, int, float, const hkpConvexShape*, int)>(hkpConvexTransformShapeBase_Constructor)(pNewConvex, 11, static_cast<hkpConvexShape*>(n)->m_radius, static_cast<hkpConvexShape*>(n), 1);
+            *reinterpret_cast<void**>(pNewConvex) = &hkpConvexTranslateShape_vftable;
             pNewConvex->m_translation.m_vComponents = _mm_and_ps(static_cast<hkpConvexTranslateShape*>(cv)->m_translation.m_vComponents, DAT_010c4c10);
             pNewConvex->m_childShapeSize = 0;
             v = pNewConvex;
             n->removeReference();
             cache->SetEntryValue(shape, v);
         }
-        result = hkpShape_ProcessEntries_00d739f0(v, context, cache, settings);
+        result = hkpTransformCollapseUtil_collapseTransformShape(v, context, cache, settings);
         v->removeReference();
         break;
     }
@@ -483,10 +485,10 @@ struct hkShapeMapD748
     void SharedShapeData_dtor() throw();
 };
 
-hkReferencedObject* __cdecl ProcessShape(hkReferencedObject* shape, void* context, hkShapeMapD748* map,
+hkReferencedObject* __cdecl hkpTransformCollapseUtil_collapseShapesRecursively(hkReferencedObject* shape, void* context, hkShapeMapD748* map,
                                          hkShapeOutputD748* out) throw();
 
-// Remaps each collision shape in refs via ProcessShape, storing results back into the entries and releasing the old references.
+// Remaps each collision shape in refs via hkpTransformCollapseUtil_collapseShapesRecursively, storing results back into the entries and releasing the old references.
 // @fnv 0x00d74850
 // pdb: hkpTransformCollapseUtil::collapseTransforms | hkpTransformCollapseUtil.obj | retail, object-file run extension, low
 // pdb params: shape, options, resultsOut, shapeOut
@@ -500,7 +502,7 @@ int __cdecl RemapCollisionShapes(hkShapeEntryArrayD748* refs, void* context, hkS
     {
         hkShapeEntryD748* entry = refs->m_data[i];
         hkReferencedObject* shape = entry->m_pCollisionShape;
-        hkReferencedObject* pRemappedShape = ProcessShape(shape, context, &map, out);
+        hkReferencedObject* pRemappedShape = hkpTransformCollapseUtil_collapseShapesRecursively(shape, context, &map, out);
         shape->removeReference();
         entry->m_pCollisionShape = pRemappedShape;
     }
@@ -653,7 +655,7 @@ retainShape:
             goto retainShape;
         }
         hkpTransformShape* p = static_cast<hkpTransformShape*>(hkReferencedObject::operator new(sizeof(hkpTransformShape)));
-        return reinterpret_cast<hkpTransformShape*(__thiscall*)(hkpTransformShape*, const hkpShape*, const hkTransform&)>(FUN_00cf5990)(p, pTransformShape->GetShapeForKey(), combined);
+        return reinterpret_cast<hkpTransformShape*(__thiscall*)(hkpTransformShape*, const hkpShape*, const hkTransform&)>(hkpTransformShape_Constructor)(p, pTransformShape->GetShapeForKey(), combined);
     }
     case HK_SHAPE_CONVEX_TRANSFORM: {
         const hkpConvexTransformShape* cts = static_cast<const hkpConvexTransformShape*>(shape);
@@ -691,7 +693,7 @@ retainShape:
     }
 
     hkpTransformShape* p = static_cast<hkpTransformShape*>(hkReferencedObject::operator new(sizeof(hkpTransformShape)));
-    return reinterpret_cast<hkpTransformShape*(__thiscall*)(hkpTransformShape*, const hkpShape*, const hkTransform&)>(FUN_00cf5990)(p, shape, transform);
+    return reinterpret_cast<hkpTransformShape*(__thiscall*)(hkpTransformShape*, const hkpShape*, const hkTransform&)>(hkpTransformShape_Constructor)(p, shape, transform);
 }
 
 struct RefPairD74

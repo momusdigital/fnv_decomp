@@ -150,17 +150,17 @@ void FUN_00403a00_class::BSStringT_char_SetMaxLength(unsigned int length)
     m3 = length <= 0xffff ? static_cast<unsigned short>(length) : 0xffff;
 }
 
-struct FUN_004046b0_arg
+struct BSStringT_View43 // src: XBOX_DEBUG_PDB 0x824a6fc0 (old: FUN_004046b0_arg)
 {
     void AssignFromString(unsigned int value);
 };
 
-struct FUN_004046b0_sub
+struct FOHUDEffectManager_View2 // src: XBOX_DEBUG_PDB 0x829c5178 (old: FUN_004046b0_sub)
 {
-    unsigned int FUN_00717e50();
+    unsigned int FOHUDEffectManager_GetPacker();
 };
 
-struct FUN_004046b0_cls
+struct EffectSetting_View // src: XBOX_DEBUG_PDB 0x824a6e10 (old: FUN_004046b0_cls)
 {
     int unk00;
     int unk04;
@@ -176,18 +176,18 @@ struct FUN_004046b0_cls
     int unk2C;
     int unk30;
     int unk34;
-    FUN_004046b0_sub m_38;
-    FUN_004046b0_arg* EffectSetting_GetEffectName(FUN_004046b0_arg* a1);
+    FOHUDEffectManager_View2 m_38;
+    BSStringT_View43* EffectSetting_GetEffectName(BSStringT_View43* a1);
 };
 
-// Calls AssignFromString on a1 with the result of m_38.FUN_00717e50, sets flag to 1, and returns a1.
+// Calls AssignFromString on a1 with the result of m_38.FOHUDEffectManager_GetPacker, sets flag to 1, and returns a1.
 // @fnv 0x004046b0
 // src: XBOX_DEBUG_PDB 0x004046b0
 // pdb: EffectSetting::GetEffectName | EffectItem.obj | debug, call graph (shared callers), high
-FUN_004046b0_arg* FUN_004046b0_cls::EffectSetting_GetEffectName(FUN_004046b0_arg* apArg)
+BSStringT_View43* EffectSetting_View::EffectSetting_GetEffectName(BSStringT_View43* apArg)
 {
     unsigned int flag = 0;
-    apArg->AssignFromString(m_38.FUN_00717e50());
+    apArg->AssignFromString(m_38.FOHUDEffectManager_GetPacker());
     flag |= 1;
     return apArg;
 }

@@ -12,7 +12,7 @@ struct State
     float scale;
     float parameter;
     hkVector4 position, axis, basis0, basis1, basis2, extra0, extra1;
-    void InitializeFields_00d72030(const State*);
+    void hkpVelocityAccumulator_Constructor(const State*);
 };
 struct Header
 {
@@ -28,7 +28,7 @@ struct Lin2AngJacobian
 {
     hkVector4 a, b, c;
 };
-extern unsigned char DAT_011b9414[];
+extern unsigned char hkpJacobianSchema_s_schemaSize[]; // src: XBOX_RETAIL_PDB 0x8303db84 (confidence: medium) (old: DAT_011b9414)
 static __forceinline float evaluate(const Lin2AngJacobian* command, const State* first, const State* second,
                                     bool firstTermFirst = false)
 {
@@ -63,11 +63,11 @@ static __forceinline float clampValue(float a)
     return 0.0f < a ? 0.0f : a;
 }
 // @fnv 0x00d9f6f0
-// src: GUESS 0x00d9f6f0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x835f8510
 // pdb: hkSolveGetToiViolatingConstraintVelocity | hkpSolverGetToiVelocities.obj | debug, call graph, medium
 // pdb params: i, schemas, accums, maxNumVelocities, velocitiesOut
 // pdb locals: com, mB, nonConstAccumB, numVelocities, nonConstAccumA, assertBuf, ostr, deltaSumVelB, deltaSumVelA, deltaVelA, deltaVelB
-int __cdecl hkVector4_ProcessEntries_00d9f6f0(void* unused, const Header* header, const State* states, int limit, float* output)
+int __cdecl hkSolveGetToiViolatingConstraintVelocity(void* unused, const Header* header, const State* states, int limit, float* output)
 {
     const State* first = states + header->first;
     const State* second = states + header->second;
@@ -98,13 +98,13 @@ int __cdecl hkVector4_ProcessEntries_00d9f6f0(void* unused, const Header* header
         case 26:
             do
             {
-                cursor += DAT_011b9414[*cursor];
+                cursor += hkpJacobianSchema_s_schemaSize[*cursor];
             } while (*cursor == static_cast<signed char>(opcode));
             break;
         case 27: {
-            firstLocal.InitializeFields_00d72030(first);
+            firstLocal.hkpVelocityAccumulator_Constructor(first);
             first = &firstLocal;
-            secondLocal.InitializeFields_00d72030(second);
+            secondLocal.hkpVelocityAccumulator_Constructor(second);
             second = &secondLocal;
             hkVector4 firstAxis, secondAxis, firstBasis, secondBasis;
             firstAxis.hkVector4_setMul3(cursor, &firstLocal.axis);

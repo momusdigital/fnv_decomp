@@ -6,17 +6,17 @@
 // src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp
-struct FUN_00cad480_Class
+struct hkpCharacterProxy_View16 // src: XBOX_RETAIL_PDB 0x8297fee8 (old: FUN_00cad480_Class)
 {
     void __thiscall hkpCharacterProxy_fireContactAdded(void* point);
 };
-struct S_00cad440;
+struct hkpCharacterProxy_View33;
 struct S_00cad440_Listener
 {
     virtual void unk0();
-    virtual void Notify(S_00cad440* src, void* a, void* b);
+    virtual void Notify(hkpCharacterProxy_View33* src, void* a, void* b);
 };
-struct S_00cad440
+struct hkpCharacterProxy_View33 // src: XBOX_RETAIL_PDB 0x8297fe88 (old: S_00cad440)
 {
     int unk0;
     int unk4;
@@ -54,15 +54,15 @@ struct S_00cad440
     int unk84;
     void hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input);
 };
-struct CAD4C0Owner;
+struct hkpCharacterProxy_View8;
 struct CAD4C0Listener
 {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08();
-    virtual void notify(CAD4C0Owner* owner, void* data);
+    virtual void notify(hkpCharacterProxy_View8* owner, void* data);
 };
-struct CAD4C0Owner
+struct hkpCharacterProxy_View8 // src: XBOX_RETAIL_PDB 0x8297ff40 (old: CAD4C0Owner)
 {
     int unk00;
     int unk04;
@@ -101,7 +101,7 @@ struct CAD4C0Owner
 
     void hkpCharacterProxy_fireContactRemoved(void* point);
 };
-struct FUN_00cad6f0_class
+struct hkpCharacterProxy_View18 // src: XBOX_RETAIL_PDB 0x82980208 (old: FUN_00cad6f0_class)
 {
     int unk00;
     int unk04;
@@ -139,11 +139,11 @@ struct FUN_00cad6f0_class
     int itemCount;
     void __thiscall RemoveItem(void* item);
 };
-struct FUN_00cade20_Class
+struct hkpCharacterProxy_View23 // src: XBOX_RETAIL_PDB 0x82980b40 (old: FUN_00cade20_Class)
 {
     void __thiscall hkpCharacterProxy_integrateImplementation(int, int, int, int, int, int);
 };
-struct FUN_00cafbd0_Class
+struct hkpCharacterProxy_View24 // src: XBOX_RETAIL_PDB 0x829831c0 (old: FUN_00cafbd0_Class)
 {
     void __thiscall hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth);
 };
@@ -200,15 +200,15 @@ struct S_00cac150_Scope
         g_tlsMemContext = m_oldContext;
     }
 };
-struct S_00cac150_Item1
+struct hkpEntity_View13 // src: XBOX_RETAIL_PDB 0x8296ca68 (old: S_00cac150_Item1)
 {
-    void removeEntityListener_00c9c670(void* arg);
+    void hkpEntity_removeEntityListener(void* arg);
 };
-struct S_00cac150_Item2
+struct hkpPhantom_View7 // src: XBOX_RETAIL_PDB 0x829e6540 (old: S_00cac150_Item2)
 {
     void RemoveListener(void* arg);
 };
-struct S_00cac150
+struct ahkpCharacterProxy_View4 // src: XBOX_RETAIL_PDB 0x8297eb60 (confidence: medium) (old: S_00cac150)
 {
     int unk00;
     int unk04;
@@ -245,10 +245,10 @@ struct S_00cac150
     int unk80;
     int unk84;
     int unk88;
-    S_00cac150_Item1** m_items1;
+    hkpEntity_View13** m_items1;
     int m_count1;
     int unk94;
-    S_00cac150_Item2** m_items2;
+    hkpPhantom_View7** m_items2;
     int m_count2;
 
     void ClearItems();
@@ -281,7 +281,7 @@ struct CpuObject
     unsigned int hkpCharacterProxy_getPosition();
 };
 extern float DAT_0101e2bc;
-struct FUN_00cacf10_cls
+struct hkpCharacterProxy_View3 // src: XBOX_RETAIL_PDB 0x8297f7c0 (old: FUN_00cacf10_cls)
 {
     int unk00;
     int unk04;
@@ -361,7 +361,7 @@ struct BhkElem
 };
 struct BhkTarget
 {
-    void removeEntityListener_00c9c670(void* v);
+    void hkpEntity_removeEntityListener(void* v);
 };
 struct BhkProxy
 {
@@ -420,7 +420,7 @@ extern "C" int __cdecl hkStatisticsCollector_getAllocatedSize(int p, int size);
 extern "C" char str_010c8444[];
 extern "C" char str_010c8450[];
 extern "C" char str_010c8460[];
-struct FUN_00cad900_cls
+struct hkpCharacterProxy_View19 // src: XBOX_RETAIL_PDB 0x82980508 (old: FUN_00cad900_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -466,16 +466,16 @@ struct FUN_00cad900_cls
 
     void hkpCharacterProxy_calcContentStatistics(FUN_00cad900_arg* collector, int cls);
 };
-extern char str_0102f13c[];
-extern char DAT_0104e3d0[];
-extern char DAT_010c84a4[];
-extern char DAT_010c8488[];
-extern char DAT_010c8470[];
-struct FUN_00cad500_Class
+extern char hkpEntityListener_vftable[]; // src: EXE 0x0102f13c (old: str_0102f13c)
+extern char hkpPhantomListener_vftable[]; // src: EXE 0x0104e3d0 (old: DAT_0104e3d0)
+extern char hkpCharacterProxy_vftable[]; // src: EXE 0x010c84a4 (old: DAT_010c84a4)
+extern char hkpCharacterProxy_vftable_8[]; // src: EXE 0x010c8488 (old: DAT_010c8488)
+extern char hkpCharacterProxy_vftable_c[]; // src: EXE 0x010c8470 (old: DAT_010c8470)
+struct hkpCharacterProxy_View17 // src: XBOX_RETAIL_PDB 0x8297ff98 (old: FUN_00cad500_Class)
 {
     void __thiscall hkpCharacterProxy_updateFromCinfo(void* info);
 };
-struct FUN_00cada70_cls
+struct hkpCharacterProxy_View21 // src: XBOX_RETAIL_PDB 0x82980700 (old: FUN_00cada70_cls)
 {
     void* m_vtbl;
     unsigned char unk04[2];
@@ -520,7 +520,7 @@ struct FUN_00cada70_cls
     unsigned int m_9c;
     unsigned int m_a0;
 
-    FUN_00cada70_cls* hkpCharacterProxy_ctor(void* info);
+    hkpCharacterProxy_View21* hkpCharacterProxy_ctor(void* info);
 };
 struct Query289
 {

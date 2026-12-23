@@ -70,7 +70,7 @@ void BGSTouchSpellForm::InitItem(TESForm* apOwner)
     }
 }
 
-extern int DAT_0101aef0;
+extern int BGSTouchSpellForm_vftable; // src: EXE 0x0101aef0 (old: DAT_0101aef0)
 
 // @fnv 0x0047bd10
 // src: EXE 0x0047bd10
@@ -78,7 +78,7 @@ extern int DAT_0101aef0;
 BGSTouchSpellForm* __fastcall BGSTouchSpellForm_BGSTouchSpellForm(BGSTouchSpellForm* pThis)
 {
     pThis->BaseFormComponent::BaseFormComponent();
-    *(int**)pThis = &DAT_0101aef0;
+    *(int**)pThis = &BGSTouchSpellForm_vftable;
     pThis->InitializeComponent();
     return pThis;
 }
@@ -114,7 +114,7 @@ bool BGSTouchSpellForm::IsEqualToBase(BaseFormComponent* apCompareFC)
     return false;
 }
 
-class C47AAF0Player
+class PlayerCharacter_View61 // src: XBOX_DEBUG_PDB 0x825833a8 (old: C47AAF0Player)
 {
   public:
     int unk000;
@@ -539,12 +539,13 @@ class C47AAF0Player
     unsigned char unk683;
     float m_fQuickKeyTimer;
 
-    void SetQuickKeysEnabled(bool bEnable);
+    void PlayerCharacter_SetBlockActivate(bool bEnable);
 };
 
 // Stores bEnable in m_bQuickKeysEnabled and sets m_fQuickKeyTimer to 5.0f when enabled, otherwise 0.0f.
 // @fnv 0x0047aaf0
-void C47AAF0Player::SetQuickKeysEnabled(bool bEnable)
+// src: XBOX_DEBUG_PDB 0x825833a8
+void PlayerCharacter_View61::PlayerCharacter_SetBlockActivate(bool bEnable)
 {
     m_bQuickKeysEnabled = bEnable;
     bEnable ? (m_fQuickKeyTimer = 5.0f) : (m_fQuickKeyTimer = 0.0f);

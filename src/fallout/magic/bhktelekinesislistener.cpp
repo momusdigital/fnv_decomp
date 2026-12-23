@@ -40,7 +40,7 @@ struct DelVirt
     virtual void v2();
     virtual ~DelVirt();
 };
-struct FUN_00807980_shell
+struct bhkTelekinesisListener_View3 // src: XBOX_RETAIL_PDB 0x825bf320 (old: FUN_00807980_shell)
 {
     void bhkTelekinesisListener_entityDeletedCallback(void*);
 };
@@ -49,13 +49,13 @@ struct FUN_00807980_shell
 // src: COMMUNITY 0x00807980
 // pdb: bhkTelekinesisListener::entityDeletedCallback | bhkTelekinesisListener.obj | retail, upstream name already matches, high
 // pdb params: apEntity
-void FUN_00807980_shell::bhkTelekinesisListener_entityDeletedCallback(void* apEntity)
+void bhkTelekinesisListener_View3::bhkTelekinesisListener_entityDeletedCallback(void* apEntity)
 {
     bhkTelekinesisListener_Remove((void*)((char*)this - 4), apEntity);
     delete (DelVirt*)((char*)this - 4);
 }
 
-struct FUN_008079e0_shell
+struct bhkTelekinesisListener_View // src: XBOX_DEBUG_PDB 0x82b1e6e0 (old: FUN_008079e0_shell)
 {
     void bhkTelekinesisListener_Finish(hkpEntity*);
     void bhkTelekinesisListener_entityDeactivatedCallback(hkpEntity* apEntity);
@@ -65,10 +65,10 @@ struct FUN_008079e0_shell
 // src: COMMUNITY 0x008079e0
 // pdb: bhkTelekinesisListener::entityDeactivatedCallback | bhkTelekinesisListener.obj | debug, upstream name already matches, high
 // pdb params: apEntity
-void FUN_008079e0_shell::bhkTelekinesisListener_entityDeactivatedCallback(hkpEntity* apEntity)
+void bhkTelekinesisListener_View::bhkTelekinesisListener_entityDeactivatedCallback(hkpEntity* apEntity)
 {
     if (*(unsigned char*)((char*)this + 0x10))
-        ((FUN_008079e0_shell*)((char*)this - 8))->bhkTelekinesisListener_Finish(apEntity);
+        ((bhkTelekinesisListener_View*)((char*)this - 8))->bhkTelekinesisListener_Finish(apEntity);
 }
 
 struct ITopic
@@ -76,34 +76,34 @@ struct ITopic
     virtual void u0();
     virtual int u1(int);
 };
-BSAudio* __cdecl _FUN_00c85750();
+BSAudio* __cdecl hkMemoryRouter_getInstance_2();
 // @fnv 0x00807bf0
 int GetTopicResult(int aiValue)
 {
     int result;
     {
-        ITopic* topic = (ITopic*)_FUN_00c85750()->GetAudioBackendData();
+        ITopic* topic = (ITopic*)hkMemoryRouter_getInstance_2()->GetAudioBackendData();
         result = topic->u1(aiValue);
     }
     return result;
 }
 
 namespace fnv_00807c20 {
-BSAudio* __cdecl _FUN_00c85750();
+BSAudio* __cdecl hkMemoryRouter_getInstance_2();
 struct UnkTopic
 {
     virtual void F0();
     virtual void F1();
     virtual void F2(void*, int);
 };
-// If a1 is non-null, gets an object from _FUN_00c85750 and calls its F2 with a1 and 16.
+// If a1 is non-null, gets an object from hkMemoryRouter_getInstance_2 and calls its F2 with a1 and 16.
 // @fnv 0x00807c20
-// src: GUESS 0x00807c20 (confidence: low)
-void Object_UpdateFields_00807c20(void* a1)
+// src: XBOX_DEBUG_PDB 0x83320228 (confidence: medium)
+void hkpEntity_ExtendedListeners_OperatorDelete(void* a1)
 {
     if (a1 != 0)
     {
-        void* v = _FUN_00c85750()->GetAudioBackendData();
+        void* v = hkMemoryRouter_getInstance_2()->GetAudioBackendData();
         ((UnkTopic*)v)->F2(a1, 16);
     }
 }
@@ -115,16 +115,17 @@ struct FUN_00807d10
     FUN_00807d10();
     ~FUN_00807d10();
 };
-struct FUN_00807c50
+struct hkpEntity_ExtendedListeners_View // src: XBOX_DEBUG_PDB 0x82b1ea20 (old: FUN_00807c50)
 {
     FUN_00807d10 m00;
     FUN_00807d10 m08;
-    FUN_00807c50();
+    hkpEntity_ExtendedListeners_View();
 };
 // Default constructor that default-constructs the two FUN_00807d10 members m00 and m08.
 // @fnv 0x00807c50
+// src: XBOX_DEBUG_PDB 0x82b1ea20
 // pdb: hkpEntity::ExtendedListeners::ExtendedListeners | bhkTelekinesisListener.obj | debug, object-file run extension, low
-FUN_00807c50::FUN_00807c50()
+hkpEntity_ExtendedListeners_View::hkpEntity_ExtendedListeners_View()
 {}
 
 // @fnv 0x00807cb0
@@ -158,43 +159,43 @@ Unk_807d10* Unk_807d10::InitializeFields()
 struct FUN_00807d40_shell
 {
     void ForwardCall_00807d40();
-    void ProcessState_00807d60();
+    void hkSmallArray_Destructor();
 };
 // @fnv 0x00807d40
 // src: GUESS 0x00807d40 (confidence: low)
 void FUN_00807d40_shell::ForwardCall_00807d40()
 {
-    ProcessState_00807d60();
+    hkSmallArray_Destructor();
 }
 
-int __cdecl Object_DispatchSizedBlock_00807dc0(int, int, int);
+int __cdecl hkDeallocateChunk_2(int, int, int);
 struct FUN_00807d60_shell
 {
-    void ProcessState_00807d60();
+    void hkSmallArray_Destructor();
 };
 // If the high bit of the field at offset 6 is clear, calls FUN_00807dc0 with the int at offset 0, the result of FUN_00807da0, and 0x18.
 // @fnv 0x00807d60
-// src: GUESS 0x00807d60 (confidence: low)
-void FUN_00807d60_shell::ProcessState_00807d60()
+// src: GUESS 0x00807d60 (confidence: medium)
+void FUN_00807d60_shell::hkSmallArray_Destructor()
 {
     if ((*(unsigned short*)((char*)this + 6) & 0x8000) == 0)
-        Object_DispatchSizedBlock_00807dc0(*(int*)this, ((FUN_00807da0_shell*)this)->GetMaskedValue0x3fff(), 0x18);
+        hkDeallocateChunk_2(*(int*)this, ((FUN_00807da0_shell*)this)->GetMaskedValue0x3fff(), 0x18);
 }
 
 namespace fnv_00807dc0 {
-BSAudio* _FUN_00c85750();
+BSAudio* hkMemoryRouter_getInstance_2();
 struct Topic
 {
     virtual void m0();
     virtual void m1();
     virtual void m2(int, int);
 };
-// Gets an object from _FUN_00c85750 and calls its virtual m2 with a and b*4.
+// Gets an object from hkMemoryRouter_getInstance_2 and calls its virtual m2 with a and b*4.
 // @fnv 0x00807dc0
-// src: GUESS 0x00807dc0 (confidence: low)
-void Object_DispatchSizedBlock_00807dc0(int aiArg1, int aiArg2)
+// src: GUESS 0x00807dc0 (confidence: medium)
+void hkDeallocateChunk_2(int aiArg1, int aiArg2)
 {
-    void* t = _FUN_00c85750()->GetAudioBackendData();
+    void* t = hkMemoryRouter_getInstance_2()->GetAudioBackendData();
     ((Topic*)t)->m2(aiArg1, aiArg2 * 4);
 }
 }  // namespace fnv_00807dc0
@@ -218,16 +219,16 @@ void Object_DispatchSizedBlock_00807dc0(int aiArg1, int aiArg2)
 //   ... return this->m_214;
 //
 // The allocation and the construction are ONE new-expression: MSVC calls the
-// class-scope allocation function with sizeof(FUN_00807c50) == 0x10, and then
+// class-scope allocation function with sizeof(hkpEntity_ExtendedListeners_View) == 0x10, and then
 // - only when the allocation did not return null - calls the constructor on the
 // fresh memory and keeps ITS return value (the pointer) as the value of the
-// new-expression.  Because FUN_00807c50 owns a sub-object with a non-trivial
+// new-expression.  Because hkpEntity_ExtendedListeners_View owns a sub-object with a non-trivial
 // destructor, the new-expression needs an exception frame, which is where the
 // `mov dword ptr [ebp-4],0` / `mov dword ptr [ebp-4],-1` state variable and
 // the /GS cookie come from.
 // ---------------------------------------------------------------------------
 
-// The 8-byte sub-object of FUN_00807c50 (a non-trivial destructor is what
+// The 8-byte sub-object of hkpEntity_ExtendedListeners_Constructor (a non-trivial destructor is what
 // forces the exception frame of the constructor and of the new-expression).
 struct FNV_807d10
 {
@@ -239,11 +240,11 @@ struct FNV_807d10
 };
 
 // The 16-byte object that is allocated and constructed by the accessor.
-struct FNV_807c50
+struct hkpEntity_ExtendedListeners // src: XBOX_DEBUG_PDB 0x82b1ea20 (old: FNV_807c50)
 {
     FNV_807d10 m_00;
     FNV_807d10 m_08;
-    FNV_807c50();
+    hkpEntity_ExtendedListeners();
 
     // The game's own heap helper; the class-scope allocation function is
     // what the original's "push 0x10 / call 0x807bf0" pair is.
@@ -256,20 +257,20 @@ struct FNV_807c50
 // Returns the extended listeners, allocating them first if needed.
 // Kept here because hkpEntity does not yet declare the accessor.
 // @fnv 0x00807b50
-FNV_807c50* __fastcall GetOrCreate807c50(hkpEntity* entity)
+hkpEntity_ExtendedListeners* __fastcall GetOrCreate807c50(hkpEntity* entity)
 {
     if (entity->m_extendedListeners == 0)
     {
-        entity->m_extendedListeners = reinterpret_cast<hkpEntityExtendedListeners*>(new FNV_807c50());
+        entity->m_extendedListeners = reinterpret_cast<hkpEntityExtendedListeners*>(new hkpEntity_ExtendedListeners());
     }
-    return reinterpret_cast<FNV_807c50*>(entity->m_extendedListeners);
+    return reinterpret_cast<hkpEntity_ExtendedListeners*>(entity->m_extendedListeners);
 }
 
 namespace TelekinesisRemovalDetail {
 struct ActivationArray
 {
     unsigned int __thiscall GetShortAtOffset4();
-    FUN_008079e0_shell*& __thiscall NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(unsigned int index);
+    bhkTelekinesisListener_View*& __thiscall NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(unsigned int index);
 };
 
 extern "C" hkpEntity* __fastcall Bipedanim_GetReferenceFlagsOrZero(void* body);
@@ -299,11 +300,11 @@ void __cdecl bhkTelekinesisListener_RemoveTelekinesisListeners(void* apBody)
                                     ->GetShortAtOffset4();
              ++index)
         {
-            FUN_008079e0_shell* listener =
+            bhkTelekinesisListener_View* listener =
                 reinterpret_cast<ActivationArray*>(GetOrCreate807c50(entity))
                     ->NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt((unsigned int)index);
             {
-                FUN_008079e0_shell* telekinesis = reinterpret_cast<FUN_008079e0_shell*>(
+                bhkTelekinesisListener_View* telekinesis = reinterpret_cast<bhkTelekinesisListener_View*>(
                     FNV_DynamicCast(listener, 0, reinterpret_cast<unsigned int>(&DAT_0119d900),
                                     reinterpret_cast<unsigned int>(&DAT_011a0eac), 0));
                 if (telekinesis != 0)

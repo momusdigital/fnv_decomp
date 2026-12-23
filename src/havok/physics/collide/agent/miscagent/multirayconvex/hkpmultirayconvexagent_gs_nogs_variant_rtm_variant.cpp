@@ -28,7 +28,7 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp
 void hkpMultiRayConvexAgent_staticGetPenetrations(int a, int b, int c, int d);
-struct FUN_00d37690_Class {
+struct hkpMultiRayConvexAgent_View { // src: XBOX_RETAIL_PDB 0x82a20818 (old: FUN_00d37690_Class)
     void __thiscall ForwardToFunction(int a, int b, int c, int d);
 };
 void hkpMultiRayConvexAgent_createMultiRayConvexAgent(int bodyA, int bodyB, int input, int mgr);
@@ -36,8 +36,8 @@ void FUN_00d37780(int bodyA, int bodyB, int input, int mgr);
 void hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_staticGetPenetrations(int bodyA, int bodyB, int input, int d);
 void hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_staticGetClosestPoints(int bodyA, int bodyB, int input, int collector);
 void hkpMultiRayConvexAgent_staticGetClosestPoints(int a, int b, int c, int d);
-void Object_ProcessEntries_00daf8e0();
-void Object_UpdateFields_00d3ac80();
+void hkpIterativeLinearCastAgent_staticLinearCast();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 struct FUN_00cfbbe0_Arg {
     void* f0;
     void* f1;
@@ -46,7 +46,7 @@ struct FUN_00cfbbe0_Arg {
     char f4;
     char f5;
 };
-struct FUN_00cfbbe0_Class {
+struct hkpCollisionDispatcher_View17 { // src: XBOX_RETAIL_PDB 0x829d7580 (old: FUN_00cfbbe0_Class)
     void __thiscall AppendRecordAndRegisterAgents(FUN_00cfbbe0_Arg* f, int typeA, int typeB);
 };
 void hkpMultiRayConvexAgent_registerAgent(int dispatcher);
@@ -73,16 +73,16 @@ struct S_00d37860_Base {
     bool m_bHit;
     S_00d37860_Base() : m_bHit(false) {}
 };
-struct S_00d37860_Collector : S_00d37860_Base {
+struct hkpSymmetricAgentFlipBodyCollector_View4 : S_00d37860_Base { // src: EXE 0x010ce81c (old: S_00d37860_Collector)
     int m_iFilter;
-    S_00d37860_Collector(int filter) : m_iFilter(filter) {}
+    hkpSymmetricAgentFlipBodyCollector_View4(int filter) : m_iFilter(filter) {}
     virtual void f1();
 };
-void hkpMultiRayConvexAgent_staticGetPenetrations(void* b, void* a, void* c, S_00d37860_Collector* collector);
+void hkpMultiRayConvexAgent_staticGetPenetrations(void* b, void* a, void* c, hkpSymmetricAgentFlipBodyCollector_View4* collector);
 void hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_staticGetPenetrations(void* bodyA, void* bodyB, void* input, int filter);
 struct Payload { const char* name; float value; int id; };
 extern float DAT_0104da48;
-extern const char DAT_010ce7fc[];
+extern const char hkpSymmetricAgentFlipCollector_vftable[]; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 void hkpMultiRayConvexAgent_staticGetClosestPoints(int, int, int, Payload*);
 void hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_staticGetClosestPoints(int bodyA, int bodyB, int input, int collector);
 struct D376B0Allocator;
@@ -134,9 +134,9 @@ public:
 
     void* m_ulUserData;
 };
-class FUN_00d376b0 : public D376B0Filter {
+class hkpMultiRayConvexAgent_View2 : public D376B0Filter { // src: EXE 0x010cedd4 (old: FUN_00d376b0)
 public:
-    FUN_00d376b0(const hkpCdBody& shape, void* ReportDiagnostic, void* unused1, void* userData);
+    hkpMultiRayConvexAgent_View2(const hkpCdBody& shape, void* ReportDiagnostic, void* unused1, void* userData);
     virtual void unk00();
 
     D376B0IndexArray m_ppIndices;

@@ -65,9 +65,9 @@ public:
     hkReal m_damping; // src: XBOX_RETAIL_PDB +0x28 (old: m_fMotorDamping)
     hkReal m_cfm; // src: XBOX_RETAIL_PDB +0x2c (old: m_fMaxErrorDistance)
 
-    void getRuntimeInfo_00e3af80(bool bFlag, unsigned int* pOut);
-    void getConstraintInfo_00e3af40(::ConstraintInfo& info);
-    void buildJacobian_00e3b0f0(const SixteenWordFloatRecord& inNotValid, QueryResultSchema& out) volatile;
+    void getRuntimeInfo(bool bFlag, unsigned int* pOut);
+    void getConstraintInfo(::ConstraintInfo& info);
+    void hkpStiffSpringChainData_buildJacobian(const SixteenWordFloatRecord& inNotValid, QueryResultSchema& out) volatile;
     hkpStiffSpringChainData* DestroyAndFree(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
@@ -78,8 +78,8 @@ public:
 };
 
 // @fnv 0x00e3af80
-// src: HAVOK_LIB 0x00e3af80
-void hkpStiffSpringChainData::getRuntimeInfo_00e3af80(bool bFlag, unsigned int* pOut)
+// src: XBOX_RETAIL_PDB 0x82b4f238 (was HAVOK_LIB)
+void hkpStiffSpringChainData::getRuntimeInfo(bool bFlag, unsigned int* pOut)
 {
     if (bFlag)
     {
@@ -102,8 +102,8 @@ int __cdecl hkpStiffSpringChainData_ReturnConstant_0x64()
 }
 
 // @fnv 0x00e3af40
-// src: HAVOK_LIB 0x00e3af40
-void hkpStiffSpringChainData::getConstraintInfo_00e3af40(::ConstraintInfo& info)
+// src: XBOX_RETAIL_PDB 0x82b4f1e0 (was HAVOK_LIB)
+void hkpStiffSpringChainData::getConstraintInfo(::ConstraintInfo& info)
 {
     info.m_kBridgeAtoms = &m_atoms;
     info.m_iSolverResultCount = 0;
@@ -129,7 +129,7 @@ hkpStiffSpringChainData* hkpStiffSpringChainData::DestroyAndFree(unsigned int ui
     return this;
 }
 
-extern "C" const LocalM128 DAT_01268370;
+extern "C" const LocalM128 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 struct QuantizedBoundsData;
 struct SolverSchemaHeader;
 struct SixteenWordFloatRecord
@@ -294,11 +294,11 @@ static __forceinline hkReal hkNormalizeWithLength3(SolverVectorStorage& v)
     return length;
 }
 // @fnv 0x00e3b0f0
-// src: XBOX_PDB 0x00e3b0f0
+// src: XBOX_RETAIL_PDB 0x82b4f498 (was XBOX_PDB)
 // pdb: hkpStiffSpringChainData::buildJacobian | hkpStiffSpringChainData.obj | retail, vtable slot, high
 // pdb params: inNotValid, out
 // pdb locals: newIn, accumulators, numConstraints, entities, baseAccum, assertBuf, ostr, bp
-void hkpStiffSpringChainData::buildJacobian_00e3b0f0(const SixteenWordFloatRecord& inNotValid, QueryResultSchema& out) volatile
+void hkpStiffSpringChainData::hkpStiffSpringChainData_buildJacobian(const SixteenWordFloatRecord& inNotValid, QueryResultSchema& out) volatile
 {
     AppendEventRecord(inNotValid, out, inNotValid.m_pByteBuffer, 8);
     SixteenWordFloatRecord in = inNotValid;
@@ -336,7 +336,7 @@ void hkpStiffSpringChainData::buildJacobian_00e3b0f0(const SixteenWordFloatRecor
         }
         else
         {
-            bp.m_kConstraintAxis.m_vComponents = DAT_01268370;
+            bp.m_kConstraintAxis.m_vComponents = hkTransformIdentity;
             length = 0.0f;
         }
         hkLoadVelocityAccumulators(&in);

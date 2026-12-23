@@ -223,7 +223,7 @@ void __fastcall BSFurnitureMarker_QMark(DummyThis* this_ptr, StackArg param_1)
     this_ptr->arr.GetElementAddress16(param_1.val);
 }
 
-struct FUN_005099c0_shell : public TESFurniture
+struct TESFurniture_View7 : public TESFurniture // src: XBOX_DEBUG_PDB 0x826649b0 (old: FUN_005099c0_shell)
 {
     float GetFurnitureHeading(unsigned int);
 };
@@ -242,7 +242,7 @@ extern FurnitureMarkerData DAT_01189fa4[];
 // pdb: TESFurniture::GetMarkerHeadingOffset | TESFurniture.obj | debug, call graph (shared callers), high
 // pdb params: aiIndex
 // pdb locals: fheading
-float FUN_005099c0_shell::GetFurnitureHeading(unsigned int aiIndex)
+float TESFurniture_View7::GetFurnitureHeading(unsigned int aiIndex)
 {
     float fheading = 0.0f;
     if (aiIndex > 0 && aiIndex <= 0x28)
@@ -252,15 +252,16 @@ float FUN_005099c0_shell::GetFurnitureHeading(unsigned int aiIndex)
     return fheading;
 }
 
-struct FUN_00508e00 : public TESObjectACTI
+struct TESFurniture_View5 : public TESObjectACTI // src: XBOX_RETAIL_PDB 0x823316c8 (old: FUN_00508e00)
 {
-    FUN_00508e00();
-    virtual ~FUN_00508e00();
+    TESFurniture_View5();
+    virtual ~TESFurniture_View5();
 };
 
 // @fnv 0x00508e00
+// src: XBOX_RETAIL_PDB 0x823316c8
 // pdb: TESFurniture::TESFurniture | TESFurniture.obj | retail, call graph, high
-FUN_00508e00::FUN_00508e00()
+TESFurniture_View5::TESFurniture_View5()
 {
     SetFormType((ENUM_FORM_ID)0x27);
     ((TESFurniture*)this)->ResetFormData();
@@ -269,55 +270,56 @@ FUN_00508e00::FUN_00508e00()
 
 void operator delete(void*);
 
-struct FUN_00508eb0_obj
+struct TESFurniture_View2 // src: XBOX_RETAIL_PDB 0x82331768 (old: FUN_00508eb0_obj)
 {
-    void FUN_00508ee0();
+    void TESFurniture_Destructor();
     void* Destroy(unsigned int flags);
 };
 
-// Calls FUN_00508ee0, then deletes this object if flags has bit 0 set, and returns this.
+// Calls TESFurniture_Destructor, then deletes this object if flags has bit 0 set, and returns this.
 // @fnv 0x00508eb0
 // pdb: TESFurniture::`scalar deleting destructor' | TESFurniture.obj | retail, vtable slot, high
-void* FUN_00508eb0_obj::Destroy(unsigned int flags)
+void* TESFurniture_View2::Destroy(unsigned int flags)
 {
-    FUN_00508ee0();
+    TESFurniture_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_00508ee0 : public TESObjectACTI
+struct TESFurniture_View6 : public TESObjectACTI // src: XBOX_RETAIL_PDB 0x82330c98 (old: FUN_00508ee0)
 {
-    virtual ~FUN_00508ee0();
+    virtual ~TESFurniture_View6();
 };
 
 // Destructor for this TESObjectACTI subclass that calls ClearData().
 // @fnv 0x00508ee0
+// src: XBOX_RETAIL_PDB 0x82330c98
 // pdb: TESFurniture::~TESFurniture | TESFurniture.obj | debug, object-file gap fill, medium
-FUN_00508ee0::~FUN_00508ee0()
+TESFurniture_View6::~TESFurniture_View6()
 {
     ClearData();
 }
 
-struct S_00487010
+struct TESFullName_View8 // src: XBOX_RETAIL_PDB 0x822ce0f0 (old: S_00487010)
 {
-    void Save_00487010();
+    void TESFullName_Save();
 };
-struct S_0048a520
+struct TESModelTextureSwap_View7 // src: XBOX_RETAIL_PDB 0x822d1968 (old: S_0048a520)
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct S_0048cca0
+struct TESScriptableForm_View3 // src: XBOX_RETAIL_PDB 0x822d39c0 (old: S_0048cca0)
 {
-    void Save_0048cca0();
+    void TESScriptableForm_Save();
 };
-struct S_00477f20
+struct BGSDestructibleObjectForm_View10 // src: XBOX_RETAIL_PDB 0x822bebf8 (old: S_00477f20)
 {
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
-void __cdecl TESForm_AddChunk_00485910(unsigned int, int);
+void __cdecl TESForm_AddChunk_4(unsigned int, int);
 
-struct FUN_00509280_obj : public TESFurniture
+struct TESFurniture_View : public TESFurniture // src: XBOX_RETAIL_PDB 0x82330f90 (old: FUN_00509280_obj)
 {
     void BeginFormRecord();
     void FinishFormRecord();
@@ -327,18 +329,18 @@ struct FUN_00509280_obj : public TESFurniture
 // @fnv 0x00509280
 // src: XBOX_PDB 0x00509280
 // pdb: TESFurniture::Save | TESFurniture.obj | retail, upstream name already matches, high
-void FUN_00509280_obj::TESFurniture_Save()
+void TESFurniture_View::TESFurniture_Save()
 {
     BeginFormRecord();
-    ((S_00487010*)((char*)this + 0x30))->Save_00487010();
-    ((S_0048a520*)((char*)this + 0x3c))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    ((S_0048cca0*)((char*)this + 0x5c))->Save_0048cca0();
-    ((S_00477f20*)((char*)this + 0x68))->FUN_00477f20();
-    TESForm_AddChunk_00485910(0x4d414e4d, m_iMarkerCount);
+    ((TESFullName_View8*)((char*)this + 0x30))->TESFullName_Save();
+    ((TESModelTextureSwap_View7*)((char*)this + 0x3c))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    ((TESScriptableForm_View3*)((char*)this + 0x5c))->TESScriptableForm_Save();
+    ((BGSDestructibleObjectForm_View10*)((char*)this + 0x68))->BGSDestructibleObjectForm_Save();
+    TESForm_AddChunk_4(0x4d414e4d, m_iMarkerCount);
     FinishFormRecord();
 }
 
-struct FUN_005092f0_obj : public TESFurniture
+struct TESFurniture_View3 : public TESFurniture // src: XBOX_RETAIL_PDB 0x82331818 (old: FUN_005092f0_obj)
 {
     void TESForm_CopyAllComponents(TESForm*);
     void CopyFromFurniture(TESForm* apCopy);
@@ -348,7 +350,7 @@ struct FUN_005092f0_obj : public TESFurniture
 // pdb: TESFurniture::Copy | TESFurniture.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_005092f0_obj::CopyFromFurniture(TESForm* apCopy)
+void TESFurniture_View3::CopyFromFurniture(TESForm* apCopy)
 {
     TESFurniture* pcopy = dynamic_cast<TESFurniture*>(apCopy);
     if (!pcopy)

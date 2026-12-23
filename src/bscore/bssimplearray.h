@@ -56,32 +56,32 @@ template <> BSSimpleArray<AStarNode<const NavMeshInfo*, TESObjectREFR*>*, 1024>:
     reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(this)->BSSimpleArray_float_1024_InitialSetup(0, false);
 }
 
-class GlobalObject_00719b80
+class BSSimpleArray_View44 // src: XBOX_DEBUG_PDB 0x829c8c18 (old: GlobalObject_00719b80)
 {
     void* vtable;
 
   public:
-    GlobalObject_00719b80();
+    BSSimpleArray_View44();
 };
 // @fnv 0x00719B80
 // pdb: BSSimpleArray<Tile *,1024>::BSSimpleArray<Tile *,1024> | InterfaceManager.obj | debug, call graph, medium
-GlobalObject_00719b80::GlobalObject_00719b80()
+BSSimpleArray_View44::BSSimpleArray_View44()
 {
     vtable = &DAT_0106f798;
     reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(this)->BSSimpleArray_float_1024_InitialSetup(0, false);
 }
 
-class GlobalObject_00788300
+class BSSimpleArray_View10 // src: XBOX_DEBUG_PDB 0x82a5d350 (old: GlobalObject_00788300)
 {
     void* vtable;
 
   public:
-    GlobalObject_00788300();
+    BSSimpleArray_View10();
 };
 // @fnv 0x00788300
 // pdb: BSSimpleArray<EffectItemData,1024>::_Deallocate | LevelUpMenu.obj | debug, object-file run extension, low
 // pdb params: apBuffer
-GlobalObject_00788300::GlobalObject_00788300()
+BSSimpleArray_View10::BSSimpleArray_View10()
 {
     vtable = &DAT_01073e50;
     reinterpret_cast<BSSimpleArrayPacketEffect*>(this)->FUN_007883b0(0, false);

@@ -33,38 +33,38 @@
 #include "../../include/BGSTerrainManager.h"
 #include "../../include/FaceGenMatrix.h"
 
-struct FUN_006427a0_Class
+struct NiAVObject_View51 // src: XBOX_DEBUG_PDB 0x8283ba08 (old: FUN_006427a0_Class)
 {
     void SetValue(float value);
 };
 
 // @fnv 0x006427a0
-void FUN_006427a0_Class::SetValue(float value)
+void NiAVObject_View51::SetValue(float value)
 {
     *(float*)((char*)this + 0x98) = value;
 }
 
-struct FUN_00642890_Class
+struct Sun_View3 // src: XBOX_DEBUG_PDB 0x8283bb10 (old: FUN_00642890_Class)
 {
     void Sun_StopSunOcclusion();
 };
 
 // @fnv 0x00642890
 // src: XBOX_PDB 0x00642890
-void FUN_00642890_Class::Sun_StopSunOcclusion()
+void Sun_View3::Sun_StopSunOcclusion()
 {
     ((char*)this)[0x24] = 0;
 }
 
 
-extern Setting g_011ce00c;
+extern Setting fFollowWalkZoneMult; // src: XBOX_RETAIL_PDB 0x83015dac (old: g_011ce00c)
 
 // @fnv 0x00643f70
 // pdb: AiFormulas::GetFollowRadiusWalk | AiFormulas.obj | debug, call graph, medium
 // pdb params: afbasePackRadius
 float ScaleByGlobalFloat(float value)
 {
-    return value * *reinterpret_cast<float*>(g_011ce00c.Float());
+    return value * *reinterpret_cast<float*>(fFollowWalkZoneMult.Float());
 }
 
 extern Setting originalRuntimeFloatSetting289;
@@ -97,7 +97,7 @@ struct Helper_00644400
     void BSSimpleArray_NavMeshTriangle_1024_InitialSetup(int, int);
 };
 
-extern int DAT_0104f3e8;
+extern int BSSimpleArray_vftable_18; // src: EXE 0x0104f3e8 (old: DAT_0104f3e8)
 
 struct FUN_006442b0_class
 {
@@ -105,28 +105,28 @@ struct FUN_006442b0_class
     void* BSSimpleArray_FollowerDist_1024_BSSimpleArray_FollowerDist_1024(int a);
 };
 
-// Sets the vftable to DAT_0104f3e8, calls FUN_00644400 with the argument twice, and returns this.
+// Sets the vftable to BSSimpleArray_vftable_18, calls FUN_00644400 with the argument twice, and returns this.
 // @fnv 0x006442b0
 // src: COMMUNITY 0x006442b0
 // pdb: BSSimpleArray<FollowerDist,1024>::BSSimpleArray<FollowerDist,1024> | AiFormulas.obj | debug, object-file run extension, low
 // pdb params: aiInitialSize
 void* FUN_006442b0_class::BSSimpleArray_FollowerDist_1024_BSSimpleArray_FollowerDist_1024(int aiValue)
 {
-    vftable = &DAT_0104f3e8;
+    vftable = &BSSimpleArray_vftable_18;
     ((Helper_00644400*)this)->BSSimpleArray_NavMeshTriangle_1024_InitialSetup(aiValue, aiValue);
     return this;
 }
 
-extern int DAT_0104f3e8;
+extern int BSSimpleArray_vftable_18; // src: EXE 0x0104f3e8 (old: DAT_0104f3e8)
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     int* p;
     void Clear(bool);
     void ResetPointer();
 };
 
-void GlobalObject_00869f00::Clear(bool b)
+void BSSimpleArray_View::Clear(bool b)
 {
     delete[] p;
     if (b)
@@ -135,9 +135,9 @@ void GlobalObject_00869f00::Clear(bool b)
 
 // @fnv 0x006442e0
 // pdb: BSSimpleArray<FollowerDist,1024>::~BSSimpleArray<FollowerDist,1024> | AiFormulas.obj | debug, call graph (shared callers), low
-void GlobalObject_00869f00::ResetPointer()
+void BSSimpleArray_View::ResetPointer()
 {
-    p = &DAT_0104f3e8;
+    p = &BSSimpleArray_vftable_18;
     Clear(true);
 }
 
@@ -268,7 +268,7 @@ void __thiscall FUN_0064db50_class::ApplyToCopy_Thunk(int aiArg1, int aiArg2)
 
 struct FUN_0064dbd0_Class
 {
-    void ProcessEntries_0064dda0();
+    void std__Vector_const_iterator_OperatorMultiply();
     void ForwardCall_0064dbd0();
 };
 // @fnv 0x0064dbd0
@@ -276,7 +276,7 @@ struct FUN_0064dbd0_Class
 // pdb: std::_Vector_const_iterator<std::_Vector_val<BSFaceGenRGBA,std::allocator<BSFaceGenRGBA> > >::operator-> | BSFaceGenImage.obj | debug, object-file run extension, low
 void FUN_0064dbd0_Class::ForwardCall_0064dbd0()
 {
-    ProcessEntries_0064dda0();
+    std__Vector_const_iterator_OperatorMultiply();
 }
 
 struct FUN_0064dc30_class
@@ -319,7 +319,7 @@ CF_0081c630* __fastcall InitAndReturn(CF_0081c630* pObject)
     return pObject;
 }
 
-extern "C" void __cdecl UpdateState_0064e2d0();
+extern "C" void __cdecl std_allocator_max_size();
 
 struct FUN_0064de90_class
 {
@@ -330,22 +330,22 @@ struct FUN_0064de90_class
 // src: COMMUNITY 0x0064de90
 void __thiscall FUN_0064de90_class::max_size_0064de90()
 {
-    ((void(__thiscall*)(void*))UpdateState_0064e2d0)(this + 8);
+    ((void(__thiscall*)(void*))std_allocator_max_size)(this + 8);
 }
 
-struct FUN_0064deb0_Class
+struct std_vector_View37 // src: XBOX_DEBUG_PDB 0x82850b28 (confidence: medium) (old: FUN_0064deb0_Class)
 {
     void Insert(int, int, int, int);
     void ForwardToFUN0064df50(int a, int b, int c, int d);
 };
 // Calls Insert with the four integer arguments a, b, c and d.
 // @fnv 0x0064deb0
-void FUN_0064deb0_Class::ForwardToFUN0064df50(int a, int b, int c, int d)
+void std_vector_View37::ForwardToFUN0064df50(int a, int b, int c, int d)
 {
     Insert(a, b, c, d);
 }
 
-extern "C" void __cdecl Range_ProcessWithMoveCategory_0064e3f0(int, int, int);
+extern "C" void __cdecl std__Destroy_range(int, int, int);
 
 struct FUN_0064dee0_Class
 {
@@ -356,7 +356,7 @@ struct FUN_0064dee0_Class
 // @fnv 0x0064dee0
 void __thiscall FUN_0064dee0_Class::ForwardToHelper(int aiArg1, int aiArg2)
 {
-    Range_ProcessWithMoveCategory_0064e3f0(aiArg1, aiArg2, (int)this + 8);
+    std__Destroy_range(aiArg1, aiArg2, (int)this + 8);
 }
 
 extern "C" void __cdecl Array_AllocateElements16Checked(int, int);
@@ -373,19 +373,19 @@ void __thiscall FUN_0064df30_class::ForwardCall_0064df30(int a)
     Array_AllocateElements16Checked(a, 0);
 }
 
-extern "C" void __cdecl Range_ForwardWithCategoryAndFlags_0064e630(void* a, void* b, void* c, void* d);
+extern "C" void __cdecl stdext__Unchecked_uninitialized_move_2(void* a, void* b, void* c, void* d);
 
 struct FUN_0064e480_Class
 {
-    void __thiscall ForwardCall_0064e480(void* a, void* b, void* c);
+    void __thiscall std_vector__Umove_2(void* a, void* b, void* c);
 };
 
 // Calls FUN_0064e630 with the three arguments and a pointer to this object's offset 8.
 // @fnv 0x0064e480
-// src: GUESS 0x0064e480 (confidence: low)
-void __thiscall FUN_0064e480_Class::ForwardCall_0064e480(void* a, void* b, void* c)
+// src: GUESS 0x0064e480 (confidence: medium)
+void __thiscall FUN_0064e480_Class::std_vector__Umove_2(void* a, void* b, void* c)
 {
-    Range_ForwardWithCategoryAndFlags_0064e630(a, b, c, (char*)this + 8);
+    stdext__Unchecked_uninitialized_move_2(a, b, c, (char*)this + 8);
 }
 
 struct FUN_0065e9a0_holder
@@ -395,8 +395,8 @@ struct FUN_0065e9a0_holder
 
 // Iterates over the range from a to b in steps of 4 and calls FUN_0065e9a0 on each element through c.
 // @fnv 0x0064e600
-// src: GUESS 0x0064e600 (confidence: low)
-void Object_ProcessEntries_0064e600(int* pBegin, int* pEnd, FUN_0065e9a0_holder* c)
+// src: GUESS 0x0064e600 (confidence: high)
+void std__Destroy_range_2(int* pBegin, int* pEnd, FUN_0065e9a0_holder* c)
 {
     for (; pBegin != pEnd; pBegin += 4)
     {
@@ -418,12 +418,12 @@ void __thiscall FUN_0064e7d0_class::CopyConstructBlock_Thunk(void* apFirst, void
     CopyConstructBlock(apFirst, apSecond);
 }
 
-extern "C" void __cdecl Object_DispatchIteratorRange_0064e920(int, int, int, int);
+extern "C" void __cdecl stdext_unchecked_uninitialized_copy(int, int, int, int);
 
 // @fnv 0x0064e840
 void __cdecl ForwardToHandler(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
-    Object_DispatchIteratorRange_0064e920(aiArg1, aiArg2, aiArg3, aiArg4);
+    stdext_unchecked_uninitialized_copy(aiArg1, aiArg2, aiArg3, aiArg4);
 }
 
 struct DecalStub
@@ -444,16 +444,17 @@ void DecalStub::NiMaterialProperty_SetShine(float c)
     NiMaterialProperty_SetChanged(1);
 }
 
-struct FUN_00657880_class
+struct FR2MatrixVTC_View11 // src: XBOX_RETAIL_PDB 0x8245af10 (old: FUN_00657880_class)
 {
-    bool ProcessAndReturnValue_00658160(int);
+    bool OperatorAssign(int);
     bool operator==(int other);
 };
 
 // @fnv 0x00657880
-bool FUN_00657880_class::operator==(int other)
+// src: XBOX_DEBUG_PDB 0x8286b520
+bool FR2MatrixVTC_View11::operator==(int other)
 {
-    return !ProcessAndReturnValue_00658160(other);
+    return !OperatorAssign(other);
 }
 
 struct FUN_00657be0_class
@@ -469,9 +470,9 @@ void FUN_00657be0_class::AddToA()
     a += b;
 }
 
-struct FUN_00658100
+struct std_allocator_View4 // src: XBOX_DEBUG_PDB 0x83013300 (old: FUN_00658100)
 {
-    void __thiscall Method_00658100();
+    void __thiscall max_size();
 };
 struct FUN_00657fd0
 {
@@ -480,22 +481,22 @@ struct FUN_00657fd0
 // @fnv 0x00657fd0
 void __thiscall FUN_00657fd0::Method_00657fd0()
 {
-    ((FUN_00658100*)((char*)this + 8))->Method_00658100();
+    ((std_allocator_View4*)((char*)this + 8))->max_size();
 }
 
-extern "C" void __cdecl Range_ProcessWithMoveCategory_00658bd0(int a1, int a2, int a3);
+extern "C" void __cdecl std__Destroy_range_3(int a1, int a2, int a3);
 
-struct FUN_00657ff0_Class
+struct std_vector_View90 // src: XBOX_DEBUG_PDB 0x8286c268 (old: FUN_00657ff0_Class)
 {
-    void ForwardCall_00657ff0(int a1, int a2);
+    void _Destroy(int a1, int a2);
 };
 
 // Calls FUN_00658bd0 with the two arguments and a pointer to this object's offset 8.
 // @fnv 0x00657ff0
-// src: GUESS 0x00657ff0 (confidence: low)
-void FUN_00657ff0_Class::ForwardCall_00657ff0(int a1, int a2)
+// src: XBOX_DEBUG_PDB 0x8286c268
+void std_vector_View90::_Destroy(int a1, int a2)
 {
-    Range_ProcessWithMoveCategory_00658bd0(a1, a2, (int)this + 8);
+    std__Destroy_range_3(a1, a2, (int)this + 8);
 }
 
 extern "C" void __cdecl Array_AllocateElements60Checked(int a, int b);
@@ -517,7 +518,7 @@ struct FUN_00658130
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
-    void __thiscall Call_00658130();
+    void __thiscall std_allocator_max_size_3();
 };
 
 struct FUN_00658040
@@ -532,25 +533,25 @@ struct FUN_00658040
 // @fnv 0x00658040
 void __thiscall FUN_00658040::Call_00658040()
 {
-    ((FUN_00658130*)((char*)this + 8))->Call_00658130();
+    ((FUN_00658130*)((char*)this + 8))->std_allocator_max_size_3();
 }
 
-extern "C" void __cdecl Object_DispatchIteratorRange_00658c60(int, int, int);
+extern "C" void __cdecl std__Destroy_range_4(int, int, int);
 
-struct FUN_00658060_Class
+struct std_vector_View91 // src: XBOX_DEBUG_PDB 0x8286c2e8 (old: FUN_00658060_Class)
 {
-    void __thiscall ForwardCall_00658060(int a, int b);
+    void __thiscall _Destroy(int a, int b);
 };
 
 // Calls FUN_00658c60 with the two arguments and a pointer to this object's offset 8.
 // @fnv 0x00658060
-// src: GUESS 0x00658060 (confidence: low)
-void __thiscall FUN_00658060_Class::ForwardCall_00658060(int a, int b)
+// src: XBOX_DEBUG_PDB 0x8286c2e8
+void __thiscall std_vector_View91::_Destroy(int a, int b)
 {
-    Object_DispatchIteratorRange_00658c60(a, b, (int)this + 8);
+    std__Destroy_range_4(a, b, (int)this + 8);
 }
 
-void __cdecl Object_AllocateStorage_00658ca0(int a, int b);
+void __cdecl std__Allocate(int a, int b);
 
 struct FUN_00658090_Class
 {
@@ -563,7 +564,7 @@ struct FUN_00658090_Class
 // pdb params: _Ptr, __formal
 void __thiscall FUN_00658090_Class::ForwardCall_00658090(int a)
 {
-    Object_AllocateStorage_00658ca0(a, 0);
+    std__Allocate(a, 0);
 }
 
 struct FUN_00658930_class
@@ -577,24 +578,24 @@ unsigned int FUN_00658930_class::GetShortAtOffsetA() const
     return *(const unsigned short*)((const char*)this + 0xa);
 }
 
-extern "C" void __cdecl FUN_00659230(int, int);
-extern int DAT_01065870;
+extern "C" void __cdecl NiTStringMap_Constructor_2(int, int);
+extern int g_BSTCaseInsensitiveStringMap_vftable; // src: EXE 0x01065870 (old: DAT_01065870)
 
-struct FUN_00658aa0_class
+struct NiTStringMap_View2 // src: XBOX_DEBUG_PDB 0x8286f290 (old: FUN_00658aa0_class)
 {
     void* vtbl;
-    void FUN_00659230(int a, int b);
-    FUN_00658aa0_class* __thiscall Initialize(int a, unsigned char b);
+    void NiTStringMap_Constructor_2(int a, int b);
+    NiTStringMap_View2* __thiscall Initialize(int a, unsigned char b);
 };
 
-// Calls FUN_00659230 with the two arguments, sets vtbl to &DAT_01065870, and returns this.
+// Calls NiTStringMap_Constructor_2 with the two arguments, sets vtbl to &g_BSTCaseInsensitiveStringMap_vftable, and returns this.
 // @fnv 0x00658aa0
 // pdb: NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >::DeleteItem | BSFaceGenManager.obj | debug, object-file run extension, low
 // pdb params: pkItem
-FUN_00658aa0_class* __thiscall FUN_00658aa0_class::Initialize(int a, unsigned char b)
+NiTStringMap_View2* __thiscall NiTStringMap_View2::Initialize(int a, unsigned char b)
 {
-    FUN_00659230(a, b);
-    vtbl = &DAT_01065870;
+    NiTStringMap_Constructor_2(a, b);
+    vtbl = &g_BSTCaseInsensitiveStringMap_vftable;
     return this;
 }
 
@@ -611,18 +612,18 @@ void BSFaceGenModelMap::FreeStringMapObject(NiTMapItem<const char*, void*>* pStr
         NiFreeAlias((void*)pStringMap->m_key);
 }
 
-struct FUN_00658d30_class
+struct NiTStringMap_View3 // src: XBOX_DEBUG_PDB 0x8286e3b0 (old: FUN_00658d30_class)
 {
-    void __thiscall FUN_00658d50();
-    void __thiscall ForwardCall_00658d30();
+    void __thiscall NiTStringTemplateMap_Destructor_4();
+    void __thiscall NiTStringMap_Destructor();
 };
 
 // @fnv 0x00658d30
-// src: GUESS 0x00658d30 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8286e3b0
 // pdb: NiTStringMap<NiPointer<BSFaceGenModelMap::Entry> >::~NiTStringMap<NiPointer<BSFaceGenModelMap::Entry> > | BSFaceGenManager.obj | debug, call graph (shared callers), high
-void __thiscall FUN_00658d30_class::ForwardCall_00658d30()
+void __thiscall NiTStringMap_View3::NiTStringMap_Destructor()
 {
-    FUN_00658d50();
+    NiTStringTemplateMap_Destructor_4();
 }
 
 struct FUN_00659170
@@ -676,7 +677,7 @@ void __cdecl ForEachItem(void* apBegin, void* end, FUN_00659310_* apVisitor)
         apVisitor->ForwardCall_00659310(apBegin);
 }
 
-extern int DAT_010658b0;
+extern int NiTMap_vftable_24; // src: EXE 0x010658b0 (old: DAT_010658b0)
 
 struct FUN_00659490_cls
 {
@@ -689,12 +690,12 @@ struct FUN_00659460_cls
     FUN_00659460_cls* Construct(int a);
 };
 
-// Calls InitArray with a, sets m to point at DAT_010658b0, and returns this.
+// Calls InitArray with a, sets m to point at NiTMap_vftable_24, and returns this.
 // @fnv 0x00659460
 FUN_00659460_cls* FUN_00659460_cls::Construct(int a)
 {
     ((FUN_00659490_cls*)this)->InitArray(a);
-    m = &DAT_010658b0;
+    m = &NiTMap_vftable_24;
     return this;
 }
 
@@ -799,24 +800,24 @@ void* FUN_0065db40_class::FaceGenData_Iterator_Clears()
     return this;
 }
 
-void __cdecl Runtime_UpdateState_0065e2d0(int, int, int);
+void __cdecl std__Destroy_range_5(int, int, int);
 
 struct FUN_0065db60_class
 {
-    void __thiscall ForwardCall_0065db60(int a, int b);
+    void __thiscall std_vector__Destroy_3(int a, int b);
 };
 
 // Calls FUN_0065e2d0 with the two arguments and a pointer to this object's offset 8.
 // @fnv 0x0065db60
-// src: GUESS 0x0065db60 (confidence: low)
-void __thiscall FUN_0065db60_class::ForwardCall_0065db60(int aiArg1, int aiArg2)
+// src: GUESS 0x0065db60 (confidence: high)
+void __thiscall FUN_0065db60_class::std_vector__Destroy_3(int aiArg1, int aiArg2)
 {
-    Runtime_UpdateState_0065e2d0(aiArg1, aiArg2, (int)this + 8);
+    std__Destroy_range_5(aiArg1, aiArg2, (int)this + 8);
 }
 
 struct FUN_0065e020_class
 {
-    void __thiscall ComputeValue_0065e020();
+    void __thiscall std_allocator_max_size_4();
 };
 
 struct FUN_0065db90_class
@@ -828,7 +829,7 @@ struct FUN_0065db90_class
 // src: GUESS 0x0065db90 (confidence: low)
 void __thiscall FUN_0065db90_class::ForwardCall_0065db90()
 {
-    ((FUN_0065e020_class*)((char*)this + 8))->ComputeValue_0065e020();
+    ((FUN_0065e020_class*)((char*)this + 8))->std_allocator_max_size_4();
 }
 
 extern "C" void __cdecl Array_AllocateElements12Checked(int, int);
@@ -845,7 +846,7 @@ void __thiscall FUN_0065dbb0_class::ForwardCall_0065dbb0(int arg)
     Array_AllocateElements12Checked(arg, 0);
 }
 
-extern "C" void __cdecl Object_DispatchIteratorRange_0065e360(int, int, int);
+extern "C" void __cdecl std__Destroy_range_6(int, int, int);
 
 struct FUN_0065dbf0_class
 {
@@ -855,10 +856,10 @@ struct FUN_0065dbf0_class
 // @fnv 0x0065dbf0
 void FUN_0065dbf0_class::CallWithThisOffset(int aiFirst, int aiSecond)
 {
-    Object_DispatchIteratorRange_0065e360(aiFirst, aiSecond, (int)this + 8);
+    std__Destroy_range_6(aiFirst, aiSecond, (int)this + 8);
 }
 
-extern "C" void __cdecl Object_UpdateFields_0065e3a0(int, int);
+extern "C" void __cdecl std__Allocate_2(int, int);
 
 struct FUN_0065dc20_class
 {
@@ -869,25 +870,25 @@ struct FUN_0065dc20_class
 // src: GUESS 0x0065dc20 (confidence: low)
 void __thiscall FUN_0065dc20_class::ForwardCall_0065dc20(int a)
 {
-    Object_UpdateFields_0065e3a0(a, 0);
+    std__Allocate_2(a, 0);
 }
 
-extern "C" void __cdecl Runtime_UpdateState_0065e3f0(int a, int b, int c);
+extern "C" void __cdecl std__Destroy_range_7(int a, int b, int c);
 
 struct FUN_0065dc60Class
 {
-    void ForwardCall_0065dc60(int a, int b);
+    void std_vector__Destroy_4(int a, int b);
 };
 
 // Calls FUN_0065e3f0 with the two arguments and a pointer to this object's offset 8.
 // @fnv 0x0065dc60
-// src: GUESS 0x0065dc60 (confidence: low)
-void FUN_0065dc60Class::ForwardCall_0065dc60(int aiArg1, int aiArg2)
+// src: GUESS 0x0065dc60 (confidence: high)
+void FUN_0065dc60Class::std_vector__Destroy_4(int aiArg1, int aiArg2)
 {
-    Runtime_UpdateState_0065e3f0(aiArg1, aiArg2, (int)this + 8);
+    std__Destroy_range_7(aiArg1, aiArg2, (int)this + 8);
 }
 
-extern "C" void __cdecl Runtime_UpdateState_0065e430(int, int);
+extern "C" void __cdecl std__Allocate_3(int, int);
 
 struct FUN_0065dd50_Class
 {
@@ -898,7 +899,7 @@ struct FUN_0065dd50_Class
 // src: GUESS 0x0065dd50 (confidence: low)
 void __thiscall FUN_0065dd50_Class::ForwardCall_0065dd50(int a)
 {
-    Runtime_UpdateState_0065e430(a, 0);
+    std__Allocate_3(a, 0);
 }
 
 struct FUN_0065dd70_Class
@@ -906,13 +907,13 @@ struct FUN_0065dd70_Class
     void __thiscall Helper_0065dd70();
 };
 
-extern "C" void __cdecl UpdateState_0065e0b0(void*);
+extern "C" void __cdecl std_allocator_max_size_7(void*);
 
 // @fnv 0x0065dd70
 // src: GUESS 0x0065dd70 (confidence: low)
 void __thiscall FUN_0065dd70_Class::Helper_0065dd70()
 {
-    ((void(__thiscall*)(void*))UpdateState_0065e0b0)((char*)this + 8);
+    ((void(__thiscall*)(void*))std_allocator_max_size_7)((char*)this + 8);
 }
 
 extern "C" void __cdecl Object_AllocateElementStorage(int, int);
@@ -929,50 +930,50 @@ void __thiscall FUN_0065ddc0_class::ForwardCall_0065ddc0(int a)
     Object_AllocateElementStorage(a, 0);
 }
 
-struct FUN_0065dde0_Class
+struct std_allocator // src: XBOX_DEBUG_PDB 0x83021938 (old: FUN_0065dde0_Class)
 {
-    void ComputeValue_0065e0e0();
+    void max_size();
     void ForwardCall_0065dde0();
 };
 
 // @fnv 0x0065dde0
 // src: GUESS 0x0065dde0 (confidence: low)
-void FUN_0065dde0_Class::ForwardCall_0065dde0()
+void std_allocator::ForwardCall_0065dde0()
 {
-    ((FUN_0065dde0_Class*)((char*)this + 8))->ComputeValue_0065e0e0();
+    ((std_allocator*)((char*)this + 8))->max_size();
 }
 
-extern "C" void __cdecl Range_ProcessWithMoveCategory_0065e510(int, int, int);
+extern "C" void __cdecl std__Destroy_range_9(int, int, int);
 
-struct FUN_0065de00_Class
+struct std_vector_View101 // src: XBOX_DEBUG_PDB 0x82876820 (old: FUN_0065de00_Class)
 {
-    void ForwardCall_0065de00(int a, int b);
+    void _Destroy(int a, int b);
 };
 
 // Calls FUN_0065e510 with the two arguments and a pointer to this object's offset 8.
 // @fnv 0x0065de00
-// src: GUESS 0x0065de00 (confidence: low)
-void FUN_0065de00_Class::ForwardCall_0065de00(int aiArg1, int aiArg2)
+// src: XBOX_DEBUG_PDB 0x82876820
+void std_vector_View101::_Destroy(int aiArg1, int aiArg2)
 {
-    Range_ProcessWithMoveCategory_0065e510(aiArg1, aiArg2, (int)this + 8);
+    std__Destroy_range_9(aiArg1, aiArg2, (int)this + 8);
 }
 
-extern "C" void __cdecl Object_DispatchIteratorRange_0065e5a0(int, int, int);
+extern "C" void __cdecl std__Destroy_range_10(int, int, int);
 
-struct FUN_0065de80_Class
+struct std_vector_View102 // src: XBOX_DEBUG_PDB 0x828768a0 (old: FUN_0065de80_Class)
 {
-    void ForwardCall_0065de80(int a, int b);
+    void _Destroy(int a, int b);
 };
 
 // Calls FUN_0065e5a0 with the two arguments and a pointer to this object's offset 8.
 // @fnv 0x0065de80
-// src: GUESS 0x0065de80 (confidence: low)
-void FUN_0065de80_Class::ForwardCall_0065de80(int aiArg1, int aiArg2)
+// src: XBOX_DEBUG_PDB 0x828768a0
+void std_vector_View102::_Destroy(int aiArg1, int aiArg2)
 {
-    Object_DispatchIteratorRange_0065e5a0(aiArg1, aiArg2, (int)this + 8);
+    std__Destroy_range_10(aiArg1, aiArg2, (int)this + 8);
 }
 
-extern "C" void __cdecl Object_ProcessAndReturnValue_0065e5e0(int, int);
+extern "C" void __cdecl std__Allocate_4(int, int);
 
 struct FUN_0065deb0_Class
 {
@@ -983,24 +984,24 @@ struct FUN_0065deb0_Class
 // src: GUESS 0x0065deb0 (confidence: low)
 void __thiscall FUN_0065deb0_Class::ForwardCall_0065deb0(int arg)
 {
-    Object_ProcessAndReturnValue_0065e5e0(arg, 0);
+    std__Allocate_4(arg, 0);
 }
 
-extern "C" void __cdecl Runtime_ForwardCall_0065e630(void*, void*, void*);
+extern "C" void __cdecl std__Destroy_range_11(void*, void*, void*);
 
-struct FUN_0065df10_class
+struct std_vector_View103 // src: XBOX_DEBUG_PDB 0x82876968 (old: FUN_0065df10_class)
 {
-    void __thiscall ForwardCall_0065df10(void* b, void* c);
+    void __thiscall _Destroy(void* b, void* c);
 };
 
 // @fnv 0x0065df10
-// src: GUESS 0x0065df10 (confidence: low)
-void __thiscall FUN_0065df10_class::ForwardCall_0065df10(void* apFirst, void* apSecond)
+// src: XBOX_DEBUG_PDB 0x82876968
+void __thiscall std_vector_View103::_Destroy(void* apFirst, void* apSecond)
 {
-    Runtime_ForwardCall_0065e630(apFirst, apSecond, (char*)this + 8);
+    std__Destroy_range_11(apFirst, apSecond, (char*)this + 8);
 }
 
-void __cdecl Runtime_UpdateState_0065e670(int a, int b);
+void __cdecl std__Allocate_5(int a, int b);
 
 struct FUN_0065df40_class
 {
@@ -1011,20 +1012,20 @@ struct FUN_0065df40_class
 // src: GUESS 0x0065df40 (confidence: low)
 void __thiscall FUN_0065df40_class::ForwardCall_0065df40(int a)
 {
-    Runtime_UpdateState_0065e670(a, 0);
+    std__Allocate_5(a, 0);
 }
 
-struct FUN_0065df60_class
+struct std_allocator_View // src: XBOX_DEBUG_PDB 0x8287b548 (old: FUN_0065df60_class)
 {
-    void UpdateState_0065e170();
+    void max_size();
     void ForwardCall_0065df60();
 };
 
 // @fnv 0x0065df60
 // src: GUESS 0x0065df60 (confidence: low)
-void FUN_0065df60_class::ForwardCall_0065df60()
+void std_allocator_View::ForwardCall_0065df60()
 {
-    ((FUN_0065df60_class*)((char*)this + 8))->UpdateState_0065e170();
+    ((std_allocator_View*)((char*)this + 8))->max_size();
 }
 
 extern "C" void __cdecl CallWithByteResult(int, int, int);
@@ -1047,13 +1048,13 @@ struct FUN_0065dfb0_Class
     void __thiscall ForwardCall_0065dfb0(int a);
 };
 
-extern "C" void __cdecl Object_AllocateElementStorage_0065e700(int a, int b);
+extern "C" void __cdecl std__Allocate_6(int a, int b);
 
 // @fnv 0x0065dfb0
 // src: GUESS 0x0065dfb0 (confidence: low)
 void __thiscall FUN_0065dfb0_Class::ForwardCall_0065dfb0(int a)
 {
-    Object_AllocateElementStorage_0065e700(a, 0);
+    std__Allocate_6(a, 0);
 }
 
 struct FUN_0065dfd0_class
@@ -1104,8 +1105,8 @@ struct FUN_0065e9a0_t
 };
 // Iterates from a to b in 8-byte steps, calling FUN_0065e9a0 on c for each element.
 // @fnv 0x0065e850
-// src: GUESS 0x0065e850 (confidence: low)
-void __cdecl Runtime_ProcessEntries_0065e850(void* pBegin, void* pEnd, void* pCallback)
+// src: GUESS 0x0065e850 (confidence: high)
+void __cdecl std__Destroy_range_12(void* pBegin, void* pEnd, void* pCallback)
 {
     for (; pBegin != pEnd; pBegin = (char*)pBegin + 8)
         ((FUN_0065e9a0_t*)pCallback)->PrintDebugMessage_Thunk(pBegin);
@@ -1118,8 +1119,8 @@ struct FUN_0065ea00_class
 
 // Iterates over the range from first to last in 0x34-byte steps, calling FUN_0065ea00 on each element via obj.
 // @fnv 0x0065e8e0
-// src: GUESS 0x0065e8e0 (confidence: low)
-void __cdecl Object_ProcessEntries_0065e8e0(void* first, void* last, FUN_0065ea00_class* obj)
+// src: XBOX_RETAIL_PDB 0x824621a0 (confidence: medium)
+void __cdecl std__Destroy_range_15(void* first, void* last, FUN_0065ea00_class* obj)
 {
     for (; first != last; first = (char*)first + 0x34)
         obj->ForwardCall_0065ea00(first);
@@ -1132,8 +1133,8 @@ struct FUN_0065ea60_class
 
 // Iterates from p to e in 0x58-byte steps, calling FUN_0065ea60 on obj for each element.
 // @fnv 0x0065e970
-// src: GUESS 0x0065e970 (confidence: low)
-void Runtime_ProcessEntries_0065e970(void* apBegin, void* apEnd, void* apTarget)
+// src: XBOX_RETAIL_PDB 0x824620c0
+void std__Destroy_range_18(void* apBegin, void* apEnd, void* apTarget)
 {
     for (; apBegin != apEnd; apBegin = (char*)apBegin + 0x58)
         ((FUN_0065ea60_class*)apTarget)->ForwardCall_0065ea60(apBegin);
@@ -1209,9 +1210,9 @@ void __thiscall FUN_0065ea60_cls::ForwardCall_0065ea60(void* a)
     Runtime_ForwardCall_0065eb50(a);
 }
 
-struct FUN_0065ee70_class
+struct std_vector_View106 // src: XBOX_DEBUG_PDB 0x8287ade0 (old: FUN_0065ee70_class)
 {
-    void __thiscall FUN_0065ee70();
+    void __thiscall std_vector_Destructor_6();
 };
 
 struct FUN_0065ee30_class
@@ -1223,7 +1224,7 @@ struct FUN_0065ee30_class
 // src: GUESS 0x0065ee30 (confidence: low)
 void __thiscall FUN_0065ee30_class::ForwardCall_0065ee30()
 {
-    ((FUN_0065ee70_class*)((char*)this + 4))->FUN_0065ee70();
+    ((std_vector_View106*)((char*)this + 4))->std_vector_Destructor_6();
 }
 
 extern "C" void __cdecl CallInterfaceWithResult(int, int, int);
@@ -1241,23 +1242,23 @@ void __thiscall FUN_0065f2b0_class::std_vector_float_std_allocator_float_Destroy
     CallInterfaceWithResult(aiArg1, aiArg2, (int)this + 8);
 }
 
-extern "C" void __cdecl Object_DispatchIteratorRange_0065f9a0(int, int, int);
+extern "C" void __cdecl std__Destroy_range_19(int, int, int);
 
-struct FUN_0065f400_class
+struct std_vector_View107 // src: XBOX_DEBUG_PDB 0x828786d8 (old: FUN_0065f400_class)
 {
-    void __thiscall ForwardCall_0065f400(int a, int b);
+    void __thiscall _Destroy(int a, int b);
 };
 
 // @fnv 0x0065f400
-// src: GUESS 0x0065f400 (confidence: low)
-void __thiscall FUN_0065f400_class::ForwardCall_0065f400(int aiArg1, int aiArg2)
+// src: XBOX_DEBUG_PDB 0x828786d8
+void __thiscall std_vector_View107::_Destroy(int aiArg1, int aiArg2)
 {
-    Object_DispatchIteratorRange_0065f9a0(aiArg1, aiArg2, (int)this + 8);
+    std__Destroy_range_19(aiArg1, aiArg2, (int)this + 8);
 }
 
-struct FUN_0065f7c0_Class
+struct std_allocator_View7 // src: XBOX_DEBUG_PDB 0x82879088 (old: FUN_0065f7c0_Class)
 {
-    void ComputeValue_0065f7c0();
+    void max_size();
 };
 
 struct FUN_0065f580_Class
@@ -1269,10 +1270,10 @@ struct FUN_0065f580_Class
 // src: GUESS 0x0065f580 (confidence: low)
 void FUN_0065f580_Class::ForwardCall_0065f580()
 {
-    ((FUN_0065f7c0_Class*)((char*)this + 8))->ComputeValue_0065f7c0();
+    ((std_allocator_View7*)((char*)this + 8))->max_size();
 }
 
-extern "C" void __cdecl Object_AllocateElementStorage_0065f9e0(int a, int b);
+extern "C" void __cdecl std__Allocate_7(int a, int b);
 
 struct FUN_0065f6c0_class
 {
@@ -1283,7 +1284,7 @@ struct FUN_0065f6c0_class
 // src: GUESS 0x0065f6c0 (confidence: low)
 void __thiscall FUN_0065f6c0_class::ForwardCall_0065f6c0(int aiValue)
 {
-    Object_AllocateElementStorage_0065f9e0(aiValue, 0);
+    std__Allocate_7(aiValue, 0);
 }
 
 extern "C" void* __cdecl AllocateChecked(void*, void*);
@@ -1300,49 +1301,49 @@ void* __thiscall FUN_0065f7a0_Class::std_allocator_char_allocate(void* arg)
     return AllocateChecked(arg, 0);
 }
 
-extern "C" void __cdecl Object_DispatchIteratorRange_0065fde0(int, int, int, int);
+extern "C" void __cdecl stdext_unchecked_uninitialized_copy_2(int, int, int, int);
 
 struct FUN_0065f890_class
 {
-    void __thiscall ForwardCall_0065f890(int a1, int a2, int a3);
+    void __thiscall std_vector__Ucopy(int a1, int a2, int a3);
 };
 
 // @fnv 0x0065f890
-// src: GUESS 0x0065f890 (confidence: low)
-void __thiscall FUN_0065f890_class::ForwardCall_0065f890(int aiArg1, int aiArg2, int aiArg3)
+// src: GUESS 0x0065f890 (confidence: medium)
+void __thiscall FUN_0065f890_class::std_vector__Ucopy(int aiArg1, int aiArg2, int aiArg3)
 {
-    Object_DispatchIteratorRange_0065fde0(aiArg1, aiArg2, aiArg3, (int)(this + 8));
+    stdext_unchecked_uninitialized_copy_2(aiArg1, aiArg2, aiArg3, (int)(this + 8));
 }
 
-extern "C" void __cdecl Object_ProcessAndReturnValue_0065fea0(int, int, int, int);
+extern "C" void __cdecl stdext_unchecked_uninitialized_copy_3(int, int, int, int);
 
 struct FUN_0065f930_Class
 {
-    void __thiscall ForwardCall_0065f930(int a, int b, int c);
+    void __thiscall std_vector__Ucopy_2(int a, int b, int c);
 };
 
 // Calls FUN_0065fea0 with the three arguments and a pointer to this object's offset 8.
 // @fnv 0x0065f930
-// src: GUESS 0x0065f930 (confidence: low)
-void __thiscall FUN_0065f930_Class::ForwardCall_0065f930(int aiArg1, int aiArg2, int aiArg3)
+// src: GUESS 0x0065f930 (confidence: medium)
+void __thiscall FUN_0065f930_Class::std_vector__Ucopy_2(int aiArg1, int aiArg2, int aiArg3)
 {
-    Object_ProcessAndReturnValue_0065fea0(aiArg1, aiArg2, aiArg3, (int)this + 8);
+    stdext_unchecked_uninitialized_copy_3(aiArg1, aiArg2, aiArg3, (int)this + 8);
 }
 
 extern "C" void _NiFreeAlias(void*);
-extern void* DAT_010658d0;
+extern void* NiTMapBase_vftable_38; // src: EXE 0x010658d0 (old: DAT_010658d0)
 
-struct FUN_00658e70_cls : public NiTPointerMap<int, int>
+struct NiTMapBase_View160 : public NiTPointerMap<int, int> // src: XBOX_DEBUG_PDB 0x8286e4d8 (old: FUN_00658e70_cls)
 {
-    void SetVtableAndProcessState_00658e70();
+    void NiTMapBase_Destructor_21();
 };
 
 // @fnv 0x00658e70
-// src: GUESS 0x00658e70 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8286e4d8
 // pdb: NiTMapBase<DFALL<NiTMapItem<char const *,NiPointer<BSFaceGenModelMap::Entry> > >,char const *,NiPointer<BSFaceGenModelMap::Entry> >::~NiTMapBase<DFALL<NiTMapItem<char const *,NiPointer<BSFaceGenModelMap::Entry> > >,char const *,NiPointer<BSFaceGenModelMap::Entry> > | BSFaceGenManager.obj | debug, call graph (shared callers), high
-void FUN_00658e70_cls::SetVtableAndProcessState_00658e70()
+void NiTMapBase_View160::NiTMapBase_Destructor_21()
 {
-    *reinterpret_cast<void**>(this) = &DAT_010658d0;
+    *reinterpret_cast<void**>(this) = &NiTMapBase_vftable_38;
     RemoveAll();
     _NiFreeAlias(reinterpret_cast<void*>(*reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 8)));
 }
@@ -1357,7 +1358,7 @@ struct FUN_00b64d60_Class
     void __thiscall UpdateQueries();
 };
 
-struct FUN_00642860_Class
+struct Sun_View2 // src: XBOX_DEBUG_PDB 0x8283bac0 (old: FUN_00642860_Class)
 {
     void Sun_StartSunOcclusion();
 };
@@ -1367,7 +1368,7 @@ struct FUN_00642860_Class
 // src: COMMUNITY 0x00642860
 // pdb: Sun::StartSunOcclusion | Sun.obj | debug, upstream name already matches, high
 // pdb locals: paccum
-void FUN_00642860_Class::Sun_StartSunOcclusion()
+void Sun_View2::Sun_StartSunOcclusion()
 {
     *reinterpret_cast<unsigned char*>(this + 0x24) = 1;
     unsigned int p = reinterpret_cast<Flt*>(this + 0x28)->operator unsigned int();
@@ -1375,7 +1376,7 @@ void FUN_00642860_Class::Sun_StartSunOcclusion()
         reinterpret_cast<FUN_00b64d60_Class*>(reinterpret_cast<void*>(p))->UpdateQueries();
 }
 
-extern Setting originalRuntimeFloatSetting332;
+extern Setting fAVDUnarmedDamageMult; // src: XBOX_RETAIL_PDB 0x83016098 (old: originalRuntimeFloatSetting332)
 extern Setting originalRuntimeFloatSetting333;
 
 // Returns a float setting scaled by collection->GetFloat(0x2d) plus an offset when index is 0x38, otherwise 0.0f.
@@ -1388,15 +1389,15 @@ float AiFormulas_AVDeriveUnarmedDamage(GameSettingCollection* apActor, int aiWhi
 {
     float result = 0.0f;
     if (aiWhich == 0x38)
-        result = *originalRuntimeFloatSetting332.Float() * apActor->GetFloat(0x2d) +
+        result = *fAVDUnarmedDamageMult.Float() * apActor->GetFloat(0x2d) +
                  *originalRuntimeFloatSetting333.Float();
     return result;
 }
 
 namespace fnv_00643f20 {
-extern Setting originalRuntimeFloatSetting287;
-extern Setting originalRuntimeFloatSetting288;
-float BSMAX_00404010(float a, float b);
+extern Setting fFollowSlowdownZoneWidth; // src: XBOX_RETAIL_PDB 0x83015d94 (old: originalRuntimeFloatSetting287)
+extern Setting fFollowStopZoneMinMult; // src: XBOX_RETAIL_PDB 0x83015da0 (old: originalRuntimeFloatSetting288)
+float BSMAX_2(float a, float b);
 // Returns FUN_00404010 called with value times the float setting and value minus another float setting.
 // @fnv 0x00643f20
 // src: COMMUNITY 0x00643f20
@@ -1404,8 +1405,8 @@ float BSMAX_00404010(float a, float b);
 // pdb params: afbasePackRadius
 float AiFormulas_GetFollowRadiusStop(float afbasePackRadius)
 {
-    return BSMAX_00404010(afbasePackRadius * *originalRuntimeFloatSetting288.Float(),
-                        afbasePackRadius - *originalRuntimeFloatSetting287.Float());
+    return BSMAX_2(afbasePackRadius * *fFollowStopZoneMinMult.Float(),
+                        afbasePackRadius - *fFollowSlowdownZoneWidth.Float());
 }
 }  // namespace fnv_00643f20
 
@@ -1488,10 +1489,10 @@ float ScaleByGameSetting(float value, float, bool abUseSecondSetting)
 }
 }  // namespace fnv_00644540
 
-extern Setting g_011ce840;
-extern Setting g_011cfd8c;
+extern Setting fBlockSkillBase; // src: XBOX_RETAIL_PDB 0x830170f0 (old: g_011ce840)
+extern Setting fBlockSkillMult; // src: XBOX_RETAIL_PDB 0x830170fc (old: g_011cfd8c)
 
-// Converts value to float and returns the sum of g_011ce840's float setting plus g_011cfd8c's float setting multiplied by that value.
+// Converts value to float and returns the sum of fBlockSkillBase's float setting plus fBlockSkillMult's float setting multiplied by that value.
 // @fnv 0x006463a0
 // src: XBOX_PDB 0x006463a0
 // pdb: CombatFormulas::CalcBlock | CombatFormulas.obj | debug, upstream name already matches, high
@@ -1501,7 +1502,7 @@ float CombatFormulas_CalcBlock(int aiSkill)
 {
     float f = (float)aiSkill;
     float result =
-        *reinterpret_cast<Setting*>(&g_011ce840)->Float() + *reinterpret_cast<Setting*>(&g_011cfd8c)->Float() * f;
+        *reinterpret_cast<Setting*>(&fBlockSkillBase)->Float() + *reinterpret_cast<Setting*>(&fBlockSkillMult)->Float() * f;
     return result;
 }
 
@@ -1516,8 +1517,8 @@ void __cdecl ClampUInt(unsigned int* puiValue, unsigned int low, unsigned int hi
 }
 
 extern double g_d100;
-extern Setting g_011d17d0;
-extern Setting originalRuntimeFloatSetting1216;
+extern Setting fMagicMedicineSkillBase; // src: XBOX_RETAIL_PDB 0x83019eb8 (old: g_011d17d0)
+extern Setting fMagicMedicineSkillMult; // src: XBOX_RETAIL_PDB 0x83019ec4 (old: originalRuntimeFloatSetting1216)
 // Computes carry weight from actor value 37 divided by g_d100, scaled by a setting and offset by another setting.
 // @fnv 0x00649530
 // src: COMMUNITY 0x00649530
@@ -1530,31 +1531,32 @@ float __cdecl CalculateMagicMedicine(ActorValueOwner* apOwner)
     {
         float b;
         a = (float)(apOwner->GetActorValueFloatByIndex((ActorValue::Index)37) / g_d100);
-        b = *g_011d17d0.Float() + a * *originalRuntimeFloatSetting1216.Float();
+        b = *fMagicMedicineSkillBase.Float() + a * *fMagicMedicineSkillMult.Float();
         return b;
     }
 }
 
 namespace fnv_00649580 {
 extern double g_d100;
-extern Setting g_011d1854;
+extern Setting fMagicSurvivalSkillBase; // src: XBOX_RETAIL_PDB 0x83019ed0 (old: g_011d1854)
 extern Setting originalRuntimeFloatSetting1217;
 // Reads actor value 44, divides it by g_d100, scales it by a runtime setting and adds another setting's float value, returning the sum.
 // @fnv 0x00649580
+// src: XBOX_RETAIL_PDB 0x8244e2c0
 // pdb: MagicFormulas::CalcDiseaseTransferChance | MagicFormulas.obj | debug, object-file run extension, low
 // pdb params: aiResistance
 // pdb locals: fresult
-float __cdecl GetActorValueScaledSetting(ActorValueOwner* apActorValueOwner)
+float __cdecl MagicFormulas_CalcSurvivalEffectivenessMult(ActorValueOwner* apActorValueOwner)
 {
     float v;
     float r;
     v = apActorValueOwner->GetActorValueFloatByIndex(44) / g_d100;
-    r = *g_011d1854.Float() + v * *originalRuntimeFloatSetting1217.Float();
+    r = *fMagicSurvivalSkillBase.Float() + v * *originalRuntimeFloatSetting1217.Float();
     return r;
 }
 }  // namespace fnv_00649580
 
-struct S_0064dac0
+struct NiPixelData_View7 // src: XBOX_DEBUG_PDB 0x8263abd8 (confidence: medium) (old: S_0064dac0)
 {
     int __thiscall NiPixelData_GetPixels(int, int);
 };
@@ -1563,7 +1565,7 @@ struct S_0064dac0
 // src: XBOX_PDB 0x0064dac0
 // pdb: NiPixelData::GetPixels | TESRegionDataLandscape.obj | debug, call graph, medium
 // pdb params: uiMipmapLevel, uiFace
-int __thiscall S_0064dac0::NiPixelData_GetPixels(int a, int b)
+int __thiscall NiPixelData_View7::NiPixelData_GetPixels(int a, int b)
 {
     return *(int*)((char*)this + 0x50) + b * *(int*)(*(int*)((char*)this + 0x5C) + *(int*)((char*)this + 0x60) * 4) +
            *(int*)(*(int*)((char*)this + 0x5C) + a * 4);
@@ -1610,64 +1612,64 @@ int* __thiscall Tgt::CopyPairAfterCallback(int* pOutPair, int aiUnused)
     return pOutPair;
 }
 
-struct FUN_0064e2d0_Holder
+struct std_allocator_View3 // src: XBOX_DEBUG_PDB 0x82851578 (old: FUN_0064e2d0_Holder)
 {
-    unsigned int __thiscall UpdateState_0064e2d0() const;
+    unsigned int __thiscall std_allocator_max_size() const;
 };
 // @fnv 0x0064e2d0
-// src: GUESS 0x0064e2d0 (confidence: low)
-unsigned int __thiscall FUN_0064e2d0_Holder::UpdateState_0064e2d0() const
+// src: XBOX_DEBUG_PDB 0x82851578
+unsigned int __thiscall std_allocator_View3::std_allocator_max_size() const
 {
     unsigned int _Count = 0xfffffff;
     return _Count > 0 ? _Count : 1;
 }
 
-struct FUN_0064e300_Class
+struct std_vector_View79 // src: XBOX_DEBUG_PDB 0x828513d0 (old: FUN_0064e300_Class)
 {
-    int __thiscall GetPointerSpanCount_0064e300();
+    int __thiscall std_vector_capacity();
 };
 // Returns 0 when the pointer at offset 0xc is null, otherwise the difference between the values at offsets 0x14 and 0xc shifted right by 4.
 // @fnv 0x0064e300
-// src: GUESS 0x0064e300 (confidence: low)
-int __thiscall FUN_0064e300_Class::GetPointerSpanCount_0064e300()
+// src: XBOX_DEBUG_PDB 0x828513d0
+int __thiscall std_vector_View79::std_vector_capacity()
 {
     return !*(int*)((char*)this + 0xc) ? 0 : (*(int*)((char*)this + 0x14) - *(int*)((char*)this + 0xc)) >> 4;
 }
 
 extern "C" void __cdecl Runtime_CopyToUninitializedStorage(int a, int b, int c, void* d);
 
-struct FUN_0064e340_class
+struct std_vector_View80 // src: XBOX_DEBUG_PDB 0x828514c0 (old: FUN_0064e340_class)
 {
-    void* __thiscall ProcessAndReturnValue_0064e340(int a, int b, int c);
+    void* __thiscall std_vector__Ufill_2(int a, int b, int c);
 };
 
 // Calls FUN_0064e550 with a, b, c and this+8, then returns a + (b << 4).
 // @fnv 0x0064e340
-// src: GUESS 0x0064e340 (confidence: low)
-void* __thiscall FUN_0064e340_class::ProcessAndReturnValue_0064e340(int pBase, int b, int c)
+// src: XBOX_DEBUG_PDB 0x828514c0
+void* __thiscall std_vector_View80::std_vector__Ufill_2(int pBase, int b, int c)
 {
     Runtime_CopyToUninitializedStorage(pBase, b, c, (char*)this + 8);
     return (char*)pBase + (b << 4);
 }
 
 char __cdecl std_Move_cat_unsigned_char(int*, int*);
-void __cdecl Object_ProcessEntries_0064e600(int, int, int, char);
-extern "C" void __cdecl Range_ProcessWithMoveCategory_0064e3f0(int, int, int);
+void __cdecl std__Destroy_range_2(int, int, int, char);
+extern "C" void __cdecl std__Destroy_range(int, int, int);
 // @fnv 0x0064e3f0
-// src: GUESS 0x0064e3f0 (confidence: low)
-extern "C" void __cdecl Range_ProcessWithMoveCategory_0064e3f0(int a, int b, int c)
+// src: GUESS 0x0064e3f0 (confidence: high)
+extern "C" void __cdecl std__Destroy_range(int a, int b, int c)
 {
     char v = std_Move_cat_unsigned_char(&a, &b);
-    Object_ProcessEntries_0064e600(a, b, c, v);
+    std__Destroy_range_2(a, b, c, v);
 }
 
 int __cdecl CallWithFlag(int* p);
-void __cdecl Object_ProcessEntries_0064e680(int a, int b, int c);
+void __cdecl std__Fill_2(int a, int b, int c);
 // @fnv 0x0064e4b0
-// src: GUESS 0x0064e4b0 (confidence: low)
-void __cdecl Runtime_ProcessRangeWithCallFlags_0064e4b0(int a, int b, int c)
+// src: XBOX_DEBUG_PDB 0x828518a0 (confidence: medium)
+void __cdecl std_fill(int a, int b, int c)
 {
-    Object_ProcessEntries_0064e680(CallWithFlag(&a), CallWithFlag(&b), c);
+    std__Fill_2(CallWithFlag(&a), CallWithFlag(&b), c);
 }
 
 struct FUN_0064e680_S
@@ -1679,8 +1681,8 @@ struct FUN_0064e680_S
 };
 // Copies the four-int struct pointed to by c into each struct from a up to b.
 // @fnv 0x0064e680
-// src: GUESS 0x0064e680 (confidence: low)
-void Object_ProcessEntries_0064e680(FUN_0064e680_S* apBegin, FUN_0064e680_S* apEnd, FUN_0064e680_S* apSource)
+// src: XBOX_DEBUG_PDB 0x82851ef0 (confidence: medium)
+void std__Fill_2(FUN_0064e680_S* apBegin, FUN_0064e680_S* apEnd, FUN_0064e680_S* apSource)
 {
     for (; apBegin != apEnd; apBegin++)
         *apBegin = *apSource;
@@ -1727,7 +1729,7 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_006505d0_class
+struct BSFaceGenModel_View2 // src: XBOX_DEBUG_PDB 0x82857210 (old: FUN_006505d0_class)
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -1737,15 +1739,15 @@ struct FUN_006505d0_class
 // Returns the value of the Flt object pointed to by m_8, or 0 if m_8 is null.
 // @fnv 0x006505d0
 // pdb: BSFaceGenModel::GetEGMFilename | BSFaceGenManager.obj | debug, call graph, high
-unsigned int __thiscall FUN_006505d0_class::GetFloatValue()
+unsigned int __thiscall BSFaceGenModel_View2::GetFloatValue()
 {
     return m_8 ? (unsigned int)*m_8 : 0;
 }
 }  // namespace fnv_006505d0
 
-struct Holder00aad6b0
+struct FanGenCtlsGrpC_View3 // src: XBOX_DEBUG_PDB 0x83011d60 (old: Holder00aad6b0)
 {
-    void __thiscall ProcessEntries_00aad6b0();
+    void __thiscall FanGenCtlsGrpC_geneticRandomSymmetrical();
 };
 // @fnv 0x00652fc0
 // src: GUESS 0x00652fc0 (confidence: low)
@@ -1755,17 +1757,17 @@ void __cdecl Object_ProcessState_00652fc0(float a1, int a2, int a3)
 {
     if (a3 != 0 && a2 != 0)
     {
-        ((Holder00aad6b0*)((char*)BSFaceGenManager::GetFaceGenManager(a1, a2, a3) + 0x118))->ProcessEntries_00aad6b0();
+        ((FanGenCtlsGrpC_View3*)((char*)BSFaceGenManager::GetFaceGenManager(a1, a2, a3) + 0x118))->FanGenCtlsGrpC_geneticRandomSymmetrical();
     }
 }
 
-struct Class_00658100
+struct std_allocator_View2 // src: XBOX_DEBUG_PDB 0x83013300 (old: Class_00658100)
 {
-    unsigned int __thiscall ComputeValue_00658100();
+    unsigned int __thiscall max_size();
 };
 // @fnv 0x00658100
-// src: GUESS 0x00658100 (confidence: low)
-unsigned int __thiscall Class_00658100::ComputeValue_00658100()
+// src: XBOX_DEBUG_PDB 0x83013300
+unsigned int __thiscall std_allocator_View2::max_size()
 {
     unsigned int v = 0x4444444;
     return v > 0 ? v : 1;
@@ -1773,13 +1775,13 @@ unsigned int __thiscall Class_00658100::ComputeValue_00658100()
 
 struct Dummy658130
 {
-    unsigned __thiscall UpdateState_00658130();
+    unsigned __thiscall std_allocator_max_size_3();
 };
 // @fnv 0x00658130
-// src: GUESS 0x00658130 (confidence: low)
+// src: GUESS 0x00658130 (confidence: high)
 // pdb: NiPointer<NiProperty>::NiPointer<NiProperty> | BSFaceGenManager.obj | debug, object-file run extension, low
 // pdb params: ptr
-unsigned __thiscall Dummy658130::UpdateState_00658130()
+unsigned __thiscall Dummy658130::std_allocator_max_size_3()
 {
     unsigned x = 0x1E1E1E1;
     return x > 0 ? x : 1;
@@ -1789,10 +1791,10 @@ unsigned char __cdecl std_Move_cat_unsigned_char(void*, void*);
 void __cdecl Object_InvokeCallbackForRange(int, int, int, unsigned char);
 // Computes a byte from a1 and a2 via FUN_0065e750, then passes a1, a2, a3 and that byte to FUN_00659260.
 // @fnv 0x00658bd0
-// src: GUESS 0x00658bd0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8245b950 (confidence: medium)
 // pdb: std::_Cons_val<std::allocator<float>,float,float> | BSFaceGenManager.obj | debug, object-file run extension, low
 // pdb params: _Alval, _Pdest, _Src
-void Range_ProcessWithMoveCategory_00658bd0(int a1, int a2, int a3)
+void std__Destroy_range_3(int a1, int a2, int a3)
 {
     unsigned char tmp = std_Move_cat_unsigned_char(&a1, &a2);
     Object_InvokeCallbackForRange(a1, a2, a3, tmp);
@@ -1803,10 +1805,10 @@ unsigned char __cdecl std_Move_cat_unsigned_char(int*, int*);
 void __cdecl ForEachItem(int, int, int, unsigned char);
 // Calls FUN_0065e750 on a and b to get a byte, then passes a, b, c and that byte to ForEachItem.
 // @fnv 0x00658c60
-// src: GUESS 0x00658c60 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8286e2c8 (confidence: medium)
 // pdb: std::_Destroy_range<std::allocator<FanFgResidualS> > | BSFaceGenManager.obj | debug, object-file run extension, low
 // pdb params: _First, _Last, _Al
-void Object_DispatchIteratorRange_00658c60(int a, int b, int c)
+void std__Destroy_range_4(int a, int b, int c)
 {
     unsigned char d = std_Move_cat_unsigned_char(&a, &b);
     ForEachItem(a, b, c, d);
@@ -1814,67 +1816,71 @@ void Object_DispatchIteratorRange_00658c60(int a, int b, int c)
 }  // namespace fnv_00658c60
 
 void __cdecl operator delete(void* p);
-struct FUN_00658bb0_Class
+struct BSTCaseInsensitiveStringMap_View8 // src: XBOX_DEBUG_PDB 0x8286de58 (old: FUN_00658bb0_Class)
 {
-    void __thiscall FUN_00658bb0();
+    void __thiscall BSTCaseInsensitiveStringMap_Destructor();
 };
-struct FUN_00658d00_Class
+struct BSTCaseInsensitiveStringMap_View9 // src: XBOX_RETAIL_PDB 0x82459c48 (old: FUN_00658d00_Class)
 {
-    void* __thiscall FUN_00658d00(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00658bb0 on this, deletes this when flags has bit 0 set, and returns this.
+// Calls BSTCaseInsensitiveStringMap_Destructor on this, deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x00658d00
+// src: XBOX_RETAIL_PDB 0x82459c48
 // pdb: BSTCaseInsensitiveStringMap<NiPointer<BSFaceGenModelMap::Entry> >::`scalar deleting destructor' | BSFaceGenManager.obj | retail, vtable slot, high
-void* __thiscall FUN_00658d00_Class::FUN_00658d00(unsigned int flags)
+void* __thiscall BSTCaseInsensitiveStringMap_View9::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<FUN_00658bb0_Class*>(this)->FUN_00658bb0();
+    reinterpret_cast<BSTCaseInsensitiveStringMap_View8*>(this)->BSTCaseInsensitiveStringMap_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 void _Deallocate(void*);
-struct FUN_00658ea0_cls
+struct NiTMapBase_View161 // src: XBOX_RETAIL_PDB 0x82458b68 (old: FUN_00658ea0_cls)
 {
-    void* __thiscall FUN_00658ea0(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00658ea0
+// src: XBOX_RETAIL_PDB 0x82458b68
 // pdb: NiTMapBase<DFALL<NiTMapItem<char const *,NiPointer<BSFaceGenModelMap::Entry> > >,char const *,NiPointer<BSFaceGenModelMap::Entry> >::`scalar deleting destructor' | BSFaceGenManager.obj | retail, vtable slot, high
-void* __thiscall FUN_00658ea0_cls::FUN_00658ea0(unsigned int flags)
+void* __thiscall NiTMapBase_View161::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00658e70_cls*)this)->SetVtableAndProcessState_00658e70();
+    ((NiTMapBase_View160*)this)->NiTMapBase_Destructor_21();
     if (flags & 1)
         _Deallocate((void*)this);
     return (void*)this;
 }
 
 void __cdecl operator delete(void* p);
-struct FUN_00658ed0_Class
+struct NiTMap_View55 // src: XBOX_DEBUG_PDB 0x8286e498 (old: FUN_00658ed0_Class)
 {
-    void __thiscall FUN_00658e10();
-    void* __thiscall FUN_00658ed0(unsigned int flags);
+    void __thiscall NiTMap_Destructor_18();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00658e10, frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls NiTMap_Destructor_18, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00658ed0
+// src: XBOX_RETAIL_PDB 0x82458bd8
 // pdb: NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >::`scalar deleting destructor' | BSFaceGenManager.obj | retail, vtable slot, high
-void* __thiscall FUN_00658ed0_Class::FUN_00658ed0(unsigned int flags)
+void* __thiscall NiTMap_View55::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00658e10();
+    NiTMap_Destructor_18();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_00658f00_Class : public FUN_00658d30_class
+struct NiTStringTemplateMap_View14 : public NiTStringMap_View3 // src: XBOX_RETAIL_PDB 0x82458c58 (old: FUN_00658f00_Class)
 {
-    FUN_00658f00_Class* __thiscall FUN_00658f00(unsigned int flags);
+    NiTStringTemplateMap_View14* __thiscall NiTStringTemplateMap_ScalarDeletingDestructor_4(unsigned int flags);
 };
 
 // @fnv 0x00658f00
+// src: XBOX_RETAIL_PDB 0x82458c58
 // pdb: NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::`scalar deleting destructor' | BSFaceGenManager.obj | retail, vtable slot, high
-FUN_00658f00_Class* __thiscall FUN_00658f00_Class::FUN_00658f00(unsigned int flags)
+NiTStringTemplateMap_View14* __thiscall NiTStringTemplateMap_View14::NiTStringTemplateMap_ScalarDeletingDestructor_4(unsigned int flags)
 {
-    this->FUN_00658d50();
+    this->NiTStringTemplateMap_Destructor_4();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -1899,13 +1905,14 @@ struct FUN_006a68b0_Class
     void ForwardCall_006a68b0();
 };
 void __cdecl operator delete(void*);
-struct FUN_00659140_Class
+struct DFALL_AllocNode_View2 // src: XBOX_RETAIL_PDB 0x8236b6d8 (old: FUN_00659140_Class)
 {
-    void* __thiscall FUN_00659140(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_006a68b0 on this, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x00659140
-void* __thiscall FUN_00659140_Class::FUN_00659140(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x8236b6d8
+void* __thiscall DFALL_AllocNode_View2::ScalarDeletingDestructor(unsigned int flags)
 {
     ((FUN_006a68b0_Class*)this)->ForwardCall_006a68b0();
     if (flags & 1)
@@ -1913,37 +1920,39 @@ void* __thiscall FUN_00659140_Class::FUN_00659140(unsigned int flags)
     return this;
 }
 
-extern int DAT_010658f0;
-struct FUN_00659230
+extern int NiTStringMap_vftable_3; // src: EXE 0x010658f0 (old: DAT_010658f0)
+struct NiTStringMap_View4 // src: XBOX_DEBUG_PDB 0x8286f290 (old: FUN_00659230)
 {
     void* vptr;
     void __thiscall InitializeWithGlobal(int a, unsigned char b);
-    FUN_00659230(int a, unsigned char b);
+    NiTStringMap_View4(int a, unsigned char b);
 };
-// Calls InitializeWithGlobal with the two arguments, then sets the vtable pointer to DAT_010658f0.
+// Calls InitializeWithGlobal with the two arguments, then sets the vtable pointer to NiTStringMap_vftable_3.
 // @fnv 0x00659230
-FUN_00659230::FUN_00659230(int a, unsigned char b)
+// src: XBOX_DEBUG_PDB 0x8286f290
+NiTStringMap_View4::NiTStringMap_View4(int a, unsigned char b)
 {
     InitializeWithGlobal(a, b);
-    vptr = (void*)&DAT_010658f0;
+    vptr = (void*)&NiTStringMap_vftable_3;
 }
 
 void _Deallocate(void*);
-struct S_006592c0
+struct NiTStringMap_View10 // src: XBOX_DEBUG_PDB 0x8286f3e8 (old: S_006592c0)
 {
-    void* FUN_006592c0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x006592c0
+// src: XBOX_DEBUG_PDB 0x8286f3e8
 // pdb: NiTStringMap<NiPointer<BSFaceGenModelMap::Entry> >::`scalar deleting destructor' | BSFaceGenManager.obj | debug, vtable slot, medium
-void* S_006592c0::FUN_006592c0(unsigned int flags)
+void* NiTStringMap_View10::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00658d30_class*)this)->ForwardCall_00658d30();
+    ((NiTStringMap_View3*)this)->NiTStringMap_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_01065890;
+extern int NiTStringTemplateMap_vftable_3; // src: EXE 0x01065890 (old: DAT_01065890)
 struct FUN_00659330_class
 {
     void* m_iWordAt00;
@@ -1953,69 +1962,71 @@ struct FUN_00659330_class
     unsigned char m_10;
     void* __thiscall InitializeWithGlobal(int a, unsigned char b);
 };
-// Calls Construct on this, then stores a pointer to DAT_01065890 and the byte b into the object's fields.
+// Calls Construct on this, then stores a pointer to NiTStringTemplateMap_vftable_3 and the byte b into the object's fields.
 // @fnv 0x00659330
 void* __thiscall FUN_00659330_class::InitializeWithGlobal(int a, unsigned char b)
 {
     ((FUN_00659460_cls*)this)->Construct(a);
-    m_iWordAt00 = &DAT_01065890;
+    m_iWordAt00 = &NiTStringTemplateMap_vftable_3;
     m_10 = b;
     return this;
 }
 
-struct FUN_00659380_cls
+struct FanLinCtlS_View2 // src: XBOX_DEBUG_PDB 0x8286f6d8 (confidence: medium) (old: FUN_00659380_cls)
 {
-    void __thiscall FUN_00659380(int a);
+    void __thiscall ScalarDeletingDestructor(int a);
 };
 
 // @fnv 0x00659360
 // src: GUESS 0x00659360 (confidence: low)
 void __cdecl Object_ForwardCall_00659360(int a)
 {
-    ((FUN_00659380_cls*)a)->FUN_00659380(0);
+    ((FanLinCtlS_View2*)a)->ScalarDeletingDestructor(0);
 }
 
-struct FUN_006593b0_class
+struct FanFgResidualS_View // src: XBOX_DEBUG_PDB 0x8286f720 (confidence: medium) (old: FUN_006593b0_class)
 {
-    void __thiscall FUN_006593b0(int a);
+    void __thiscall ScalarDeletingDestructor(int a);
 };
 // @fnv 0x00659370
 // src: GUESS 0x00659370 (confidence: low)
 void __cdecl Runtime_ForwardCall_00659370(int a)
 {
-    ((FUN_006593b0_class*)a)->FUN_006593b0(0);
+    ((FanFgResidualS_View*)a)->ScalarDeletingDestructor(0);
 }
 
 void __cdecl operator delete(void*);
-struct FUN_00659380_class
+struct FanLinCtlS // src: XBOX_DEBUG_PDB 0x8286f6d8 (confidence: medium) (old: FUN_00659380_class)
 {
-    void __thiscall FUN_006593e0();
-    void* __thiscall FUN_00659380(unsigned int flags);
+    void __thiscall FanLinCtlS_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_006593e0, then deletes this if flags has bit 0 set, and returns this.
+// Calls FanLinCtlS_Destructor, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x00659380
-void* __thiscall FUN_00659380_class::FUN_00659380(unsigned int flags)
+// src: XBOX_DEBUG_PDB 0x8286f6d8 (confidence: medium)
+void* __thiscall FanLinCtlS::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006593e0();
+    FanLinCtlS_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_00659440_Class
+struct FanFgResidualS_View3 // src: XBOX_RETAIL_PDB 0x8245acd8 (confidence: medium) (old: FUN_00659440_Class)
 {
-    void __thiscall FUN_00659440();
+    void __thiscall FanFgResidualS_Destructor();
 };
-struct FUN_006593b0_Class
+struct FanFgResidualS // src: XBOX_DEBUG_PDB 0x8286f720 (confidence: medium) (old: FUN_006593b0_Class)
 {
-    void* __thiscall FUN_006593b0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00659440 on this, then deallocates this when flags has bit 0 set, and returns this.
+// Calls FanFgResidualS_Destructor on this, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006593b0
-void* __thiscall FUN_006593b0_Class::FUN_006593b0(unsigned int flags)
+// src: XBOX_DEBUG_PDB 0x8286f720 (confidence: medium)
+void* __thiscall FanFgResidualS::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00659440_Class*)this)->FUN_00659440();
+    ((FanFgResidualS_View3*)this)->FanFgResidualS_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -2030,26 +2041,28 @@ struct FaceGenMatrixStorage
 {
     ~FaceGenMatrixStorage();
 };
-struct FUN_006593e0_Class
+struct FanLinCtlS_View4 // src: XBOX_DEBUG_PDB 0x8286f768 (confidence: medium) (old: FUN_006593e0_Class)
 {
     FaceGenMatrixStorage m_iWordAt00;
     char m_20[28];
     NarrowString m_40;
-    ~FUN_006593e0_Class();
+    ~FanLinCtlS_View4();
 };
 // @fnv 0x006593e0
-FUN_006593e0_Class::~FUN_006593e0_Class()
+// src: XBOX_DEBUG_PDB 0x8286f768 (confidence: medium)
+FanLinCtlS_View4::~FanLinCtlS_View4()
 {}
 
 namespace fnv_00659440 {
-struct FUN_00659440
+struct FanFgResidualS_View2 // src: XBOX_RETAIL_PDB 0x8245acd8 (confidence: medium) (old: FUN_00659440)
 {
     char pad[8];
     FaceGenMatrix<float> arr[4];
-    ~FUN_00659440();
+    ~FanFgResidualS_View2();
 };
 // @fnv 0x00659440
-FUN_00659440::~FUN_00659440()
+// src: XBOX_RETAIL_PDB 0x8245acd8 (confidence: medium)
+FanFgResidualS_View2::~FanFgResidualS_View2()
 {}
 }  // namespace fnv_00659440
 
@@ -2087,20 +2100,20 @@ void* __thiscall FUN_0065b3e0_Holder::GetPointerByFlag(bool abUseSecond)
 }
 
 unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_0065cc70_Holder
+struct std_vector_View94 // src: XBOX_DEBUG_PDB 0x82874430 (old: FUN_0065cc70_Holder)
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     int m_C;
-    int __thiscall GetElementChecked_0065cc70(unsigned int param);
+    int __thiscall std_vector_OperatorIndex(unsigned int param);
 };
 // Bounds-checks param against the holder's count, then returns the int stored at offset 0xc plus param.
 // @fnv 0x0065cc70
-// src: GUESS 0x0065cc70 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82874430
 // pdb: std::vector<signed char,std::allocator<signed char> >::operator[] | BSFaceGenModel.obj | debug, call graph (shared callers), medium
 // pdb params: _Pos
-int __thiscall FUN_0065cc70_Holder::GetElementChecked_0065cc70(unsigned int uiIndex)
+int __thiscall std_vector_View94::std_vector_OperatorIndex(unsigned int uiIndex)
 {
     if (uiIndex >= ((FUN_0065cc50_Class*)this)->GetFieldAtOffset10())
         FUN_00ec7c56();
@@ -2117,13 +2130,13 @@ struct TextureBasis
 unsigned int __cdecl FUN_00ec7c56();
 struct Holder : TextureBasis
 {
-    int ProcessEntries_0065cec0(unsigned int);
+    int std_vector_OperatorIndex_2(unsigned int);
 };
 // @fnv 0x0065cec0
-// src: GUESS 0x0065cec0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82874760
 // pdb: std::vector<FffModeTexS,std::allocator<FffModeTexS> >::operator[] | BSFaceGenModel.obj | debug, call graph, medium
 // pdb params: _Pos
-int Holder::ProcessEntries_0065cec0(unsigned int auiIndex)
+int Holder::std_vector_OperatorIndex_2(unsigned int auiIndex)
 {
     if (auiIndex >= TextureBasis::GetPointerSpanCount_0065cea0())
         FUN_00ec7c56();
@@ -2199,7 +2212,7 @@ void __thiscall FUN_0065d330Class::ClearAndFreeArray()
 {
     if (m_iThirdValue)
     {
-        ((FUN_0065dc60Class*)this)->ForwardCall_0065dc60(m_iThirdValue, m_10);
+        ((FUN_0065dc60Class*)this)->std_vector__Destroy_4(m_iThirdValue, m_10);
         ((FUN_0064df10_helper*)((char*)this + 8))->deallocate((void*)m_iThirdValue, (unsigned int)((m_14 - m_iThirdValue) >> 5));
     }
     m_iThirdValue = 0;
@@ -2208,20 +2221,20 @@ void __thiscall FUN_0065d330Class::ClearAndFreeArray()
 }
 }  // namespace fnv_0065d330
 
-void __cdecl Object_DispatchIteratorRange_0065e480(int a1, int a2, void* a3);
+void __cdecl std__Destroy_range_8(int a1, int a2, void* a3);
 struct FUN_0065dd90_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
-    void __thiscall ForwardCall_0065dd90(int a1, int a2);
+    void __thiscall std_vector__Destroy_5(int a1, int a2);
 };
 // Forwards the two arguments and the address of m_8 to FUN_0065e480.
 // @fnv 0x0065dd90
-// src: GUESS 0x0065dd90 (confidence: low)
-void __thiscall FUN_0065dd90_Class::ForwardCall_0065dd90(int aiArg1, int aiArg2)
+// src: GUESS 0x0065dd90 (confidence: high)
+void __thiscall FUN_0065dd90_Class::std_vector__Destroy_5(int aiArg1, int aiArg2)
 {
-    Object_DispatchIteratorRange_0065e480(aiArg1, aiArg2, &m_8);
+    std__Destroy_range_8(aiArg1, aiArg2, &m_8);
 }
 
 struct _Out_0044a170
@@ -2243,11 +2256,11 @@ _Out_0044a170* __thiscall FUN_0065ded0_Class::std_vector_float_std_allocator_flo
 
 struct FUN_0065e020_Cls
 {
-    int __thiscall ComputeValue_0065e020();
+    int __thiscall std_allocator_max_size_4();
 };
 // @fnv 0x0065e020
-// src: GUESS 0x0065e020 (confidence: low)
-int __thiscall FUN_0065e020_Cls::ComputeValue_0065e020()
+// src: GUESS 0x0065e020 (confidence: high)
+int __thiscall FUN_0065e020_Cls::std_allocator_max_size_4()
 {
     unsigned int val = 0x15555555;
     return val > 0 ? val : 1;
@@ -2255,11 +2268,11 @@ int __thiscall FUN_0065e020_Cls::ComputeValue_0065e020()
 
 struct FUN_0065e050_Holder
 {
-    int __thiscall UpdateState_0065e050();
+    int __thiscall std_allocator_max_size_5();
 };
 // @fnv 0x0065e050
-// src: GUESS 0x0065e050 (confidence: low)
-int __thiscall FUN_0065e050_Holder::UpdateState_0065e050()
+// src: GUESS 0x0065e050 (confidence: high)
+int __thiscall FUN_0065e050_Holder::std_allocator_max_size_5()
 {
     unsigned int x = 0x1fffffff;
     return x > 0 ? x : 1;
@@ -2267,11 +2280,11 @@ int __thiscall FUN_0065e050_Holder::UpdateState_0065e050()
 
 struct FUN_0065e080_S
 {
-    int __thiscall ComputeValue_0065e080();
+    int __thiscall std_allocator_max_size_6();
 };
 // @fnv 0x0065e080
-// src: GUESS 0x0065e080 (confidence: low)
-int __thiscall FUN_0065e080_S::ComputeValue_0065e080()
+// src: GUESS 0x0065e080 (confidence: high)
+int __thiscall FUN_0065e080_S::std_allocator_max_size_6()
 {
     unsigned int x = 0x7FFFFFF;
     return x > 0 ? x : 1;
@@ -2279,11 +2292,11 @@ int __thiscall FUN_0065e080_S::ComputeValue_0065e080()
 
 struct FUN_0065e0b0_Class
 {
-    unsigned int UpdateState_0065e0b0();
+    unsigned int std_allocator_max_size_7();
 };
 // @fnv 0x0065e0b0
-// src: GUESS 0x0065e0b0 (confidence: low)
-unsigned int FUN_0065e0b0_Class::UpdateState_0065e0b0()
+// src: GUESS 0x0065e0b0 (confidence: high)
+unsigned int FUN_0065e0b0_Class::std_allocator_max_size_7()
 {
     unsigned int value = 0x5D1745D;
     return value > 0 ? value : 1;
@@ -2300,25 +2313,25 @@ int FUN_0065e110_Holder::GetPositiveValue()
     return a > 0 ? a : 1;
 }
 
-struct S_0065e140
+struct std_allocator_View8 // src: XBOX_DEBUG_PDB 0x8287b510 (old: S_0065e140)
 {
-    unsigned int ComputeValue_0065e140();
+    unsigned int max_size();
 };
 // @fnv 0x0065e140
-// src: GUESS 0x0065e140 (confidence: low)
-unsigned int S_0065e140::ComputeValue_0065e140()
+// src: XBOX_DEBUG_PDB 0x8287b510
+unsigned int std_allocator_View8::max_size()
 {
     unsigned int v = 0x9249249;
     return v > 0 ? v : 1;
 }
 
-struct FUN_0065e170_Cls
+struct std_allocator_View6 // src: XBOX_DEBUG_PDB 0x8287b548 (old: FUN_0065e170_Cls)
 {
-    unsigned __thiscall UpdateState_0065e170();
+    unsigned __thiscall max_size();
 };
 // @fnv 0x0065e170
-// src: GUESS 0x0065e170 (confidence: low)
-unsigned __thiscall FUN_0065e170_Cls::UpdateState_0065e170()
+// src: XBOX_DEBUG_PDB 0x8287b548
+unsigned __thiscall std_allocator_View6::max_size()
 {
     unsigned int value = 0x2e8ba2e;
     return value > 0 ? value : 1;
@@ -2328,8 +2341,8 @@ namespace fnv_0065e2d0 {
 unsigned char __cdecl std_Move_cat_unsigned_char(int*, int*);
 void __cdecl Object_DestroyElementRange(int, int, int, unsigned char);
 // @fnv 0x0065e2d0
-// src: GUESS 0x0065e2d0 (confidence: low)
-void __cdecl Runtime_UpdateState_0065e2d0(int aiFirst, int aiSecond, int aiThird)
+// src: GUESS 0x0065e2d0 (confidence: high)
+void __cdecl std__Destroy_range_5(int aiFirst, int aiSecond, int aiThird)
 {
     unsigned char v = std_Move_cat_unsigned_char(&aiFirst, &aiSecond);
     Object_DestroyElementRange(aiFirst, aiSecond, aiThird, v);
@@ -2338,63 +2351,63 @@ void __cdecl Runtime_UpdateState_0065e2d0(int aiFirst, int aiSecond, int aiThird
 
 namespace fnv_0065e360 {
 bool __cdecl std_Move_cat_unsigned_char(void*, void*);
-void __cdecl Runtime_ProcessEntries_0065e850(int, int, int, bool);
+void __cdecl std__Destroy_range_12(int, int, int, bool);
 // Calls FUN_0065e750 on a and b to get a bool, then passes a, b, c and that bool to FUN_0065e850.
 // @fnv 0x0065e360
-// src: GUESS 0x0065e360 (confidence: low)
-void __cdecl Object_DispatchIteratorRange_0065e360(int aiFirst, int aiSecond, int aiThird)
+// src: GUESS 0x0065e360 (confidence: high)
+void __cdecl std__Destroy_range_6(int aiFirst, int aiSecond, int aiThird)
 {
     bool d = std_Move_cat_unsigned_char(&aiFirst, &aiSecond);
-    Runtime_ProcessEntries_0065e850(aiFirst, aiSecond, aiThird, d);
+    std__Destroy_range_12(aiFirst, aiSecond, aiThird, d);
 }
 }  // namespace fnv_0065e360
 
 namespace fnv_0065e3f0 {
 bool __cdecl std_Move_cat_unsigned_char(int*, int*);
-void __cdecl Object_ProcessEntries_0065e880(int, int, int, bool);
+void __cdecl std__Destroy_range_13(int, int, int, bool);
 // Calls FUN_0065e750 on a and b, then passes a, b, c and the returned bool to FUN_0065e880.
 // @fnv 0x0065e3f0
-// src: GUESS 0x0065e3f0 (confidence: low)
-void __cdecl Runtime_UpdateState_0065e3f0(int aiValueA, int aiValueB, int aiValueC)
+// src: GUESS 0x0065e3f0 (confidence: high)
+void __cdecl std__Destroy_range_7(int aiValueA, int aiValueB, int aiValueC)
 {
     bool tmp = std_Move_cat_unsigned_char(&aiValueA, &aiValueB);
-    Object_ProcessEntries_0065e880(aiValueA, aiValueB, aiValueC, tmp);
+    std__Destroy_range_13(aiValueA, aiValueB, aiValueC, tmp);
 }
 }  // namespace fnv_0065e3f0
 
 namespace fnv_0065e480 {
 unsigned char __cdecl std_Move_cat_unsigned_char(int* a, int* b);
-void __cdecl Runtime_ProcessEntries_0065e8b0(int a, int b, int c, int d);
+void __cdecl std__Destroy_range_14(int a, int b, int c, int d);
 // @fnv 0x0065e480
-// src: GUESS 0x0065e480 (confidence: low)
-void __cdecl Object_DispatchIteratorRange_0065e480(int aiFirst, int aiSecond, int aiThird)
+// src: GUESS 0x0065e480 (confidence: high)
+void __cdecl std__Destroy_range_8(int aiFirst, int aiSecond, int aiThird)
 {
     unsigned char v;
     v = std_Move_cat_unsigned_char(&aiFirst, &aiSecond);
-    Runtime_ProcessEntries_0065e8b0(aiFirst, aiSecond, aiThird, v);
+    std__Destroy_range_14(aiFirst, aiSecond, aiThird, v);
 }
 }  // namespace fnv_0065e480
 
 unsigned char __cdecl std_Move_cat_unsigned_char(void*, void*);
-void __cdecl Object_ProcessEntries_0065e8e0(int, int, int, unsigned char);
+void __cdecl std__Destroy_range_15(int, int, int, unsigned char);
 // Calls FUN_0065e750 on a and b to get a byte, then passes a, b, c and that byte to FUN_0065e8e0.
 // @fnv 0x0065e510
-// src: GUESS 0x0065e510 (confidence: low)
-void Range_ProcessWithMoveCategory_0065e510(int aiFirst, int aiSecond, int aiThird)
+// src: XBOX_RETAIL_PDB 0x824621a0
+void std__Destroy_range_9(int aiFirst, int aiSecond, int aiThird)
 {
     unsigned char v = std_Move_cat_unsigned_char(&aiFirst, &aiSecond);
-    Object_ProcessEntries_0065e8e0(aiFirst, aiSecond, aiThird, v);
+    std__Destroy_range_15(aiFirst, aiSecond, aiThird, v);
 }
 
 unsigned char __cdecl std_Move_cat_unsigned_char(void*, void*);
-void __cdecl Runtime_ProcessEntries_0065e910(int, int, int, int);
+void __cdecl std__Destroy_range_16(int, int, int, int);
 // Calls FUN_0065e750 on a and b to get a byte, then passes a, b, c and that byte to FUN_0065e910.
 // @fnv 0x0065e5a0
-// src: GUESS 0x0065e5a0 (confidence: low)
-void __cdecl Object_DispatchIteratorRange_0065e5a0(int aiFirst, int aiSecond, int aiThird)
+// src: XBOX_RETAIL_PDB 0x82461fe0
+void __cdecl std__Destroy_range_10(int aiFirst, int aiSecond, int aiThird)
 {
     unsigned char v = std_Move_cat_unsigned_char(&aiFirst, &aiSecond);
-    Runtime_ProcessEntries_0065e910(aiFirst, aiSecond, aiThird, v);
+    std__Destroy_range_16(aiFirst, aiSecond, aiThird, v);
 }
 
 namespace fnv_0065e630 {
@@ -2403,32 +2416,32 @@ struct DummyTag
     char dummy;
 };
 DummyTag __cdecl std_Move_cat_unsigned_char(void* a, void* b);
-void __cdecl Object_ProcessEntries_0065e940(void* a, void* b, void* c, int d);
+void __cdecl std__Destroy_range_17(void* a, void* b, void* c, int d);
 // Calls FUN_0065e750 on the addresses of a and b, then passes its dummy byte as the fourth argument to FUN_0065e940 along with a, b and c.
 // @fnv 0x0065e630
-// src: GUESS 0x0065e630 (confidence: low)
-void __cdecl Runtime_ForwardCall_0065e630(void* pFirst, void* pSecond, void* pThird)
+// src: XBOX_RETAIL_PDB 0x82462228
+void __cdecl std__Destroy_range_11(void* pFirst, void* pSecond, void* pThird)
 {
-    Object_ProcessEntries_0065e940(pFirst, pSecond, pThird, (unsigned char)std_Move_cat_unsigned_char(&pFirst, &pSecond).dummy);
+    std__Destroy_range_17(pFirst, pSecond, pThird, (unsigned char)std_Move_cat_unsigned_char(&pFirst, &pSecond).dummy);
 }
 }  // namespace fnv_0065e630
 
 namespace fnv_0065e6c0 {
 int __cdecl std_Move_cat_unsigned_char(void*, void*);
-void __cdecl Runtime_ProcessEntries_0065e970(int, int, int, int);
+void __cdecl std__Destroy_range_18(int, int, int, int);
 // @fnv 0x0065e6c0
 void __cdecl CallWithByteResult(int aiValue1, int aiValue2, int aiValue3)
 {
     unsigned char c;
     c = std_Move_cat_unsigned_char(&aiValue1, &aiValue2);
-    Runtime_ProcessEntries_0065e970(aiValue1, aiValue2, aiValue3, c);
+    std__Destroy_range_18(aiValue1, aiValue2, aiValue3, c);
 }
 }  // namespace fnv_0065e6c0
 
 // Iterates over 0x20-byte entries from a1 up to a2, calling a3->FUN_0065e9c0 on each entry.
 // @fnv 0x0065e880
-// src: GUESS 0x0065e880 (confidence: low)
-void __cdecl Object_ProcessEntries_0065e880(int a1, int a2, FUN_0065e9c0_class* a3)
+// src: GUESS 0x0065e880 (confidence: high)
+void __cdecl std__Destroy_range_13(int a1, int a2, FUN_0065e9c0_class* a3)
 {
     for (; a1 != a2; a1 += 0x20)
         a3->ForwardCall_0065e9c0(a1);
@@ -2436,8 +2449,8 @@ void __cdecl Object_ProcessEntries_0065e880(int a1, int a2, FUN_0065e9c0_class* 
 
 // Iterates over the range from a to b in 0x2c-byte steps, calling c->FUN_0065e9e0 on each element.
 // @fnv 0x0065e8b0
-// src: GUESS 0x0065e8b0 (confidence: low)
-void __cdecl Runtime_ProcessEntries_0065e8b0(char* pBegin, char* pEnd, FUN_0065e9e0_Class* c)
+// src: GUESS 0x0065e8b0 (confidence: high)
+void __cdecl std__Destroy_range_14(char* pBegin, char* pEnd, FUN_0065e9e0_Class* c)
 {
     for (; pBegin != pEnd; pBegin += 0x2c)
         c->ForwardCall_0065e9e0(pBegin);
@@ -2445,8 +2458,8 @@ void __cdecl Runtime_ProcessEntries_0065e8b0(char* pBegin, char* pEnd, FUN_0065e
 
 // Iterates over the range from _First to _Last in steps of 0x38, calling _Dest->FUN_0065ea20 on each element.
 // @fnv 0x0065e910
-// src: GUESS 0x0065e910 (confidence: low)
-void Runtime_ProcessEntries_0065e910(int _First, int _Last, FUN_0065ea20_Class* _Dest)
+// src: XBOX_RETAIL_PDB 0x82461fe0 (confidence: medium)
+void std__Destroy_range_16(int _First, int _Last, FUN_0065ea20_Class* _Dest)
 {
     for (; _First != _Last; _First += 0x38)
     {
@@ -2455,8 +2468,8 @@ void Runtime_ProcessEntries_0065e910(int _First, int _Last, FUN_0065ea20_Class* 
 }
 
 // @fnv 0x0065e940
-// src: GUESS 0x0065e940 (confidence: low)
-void Object_ProcessEntries_0065e940(int a, int b, FUN_0065ea40_class* c)
+// src: XBOX_RETAIL_PDB 0x82462228 (confidence: medium)
+void std__Destroy_range_17(int a, int b, FUN_0065ea40_class* c)
 {
     for (; a != b; a += 0x1c)
     {
@@ -2464,31 +2477,31 @@ void Object_ProcessEntries_0065e940(int a, int b, FUN_0065ea40_class* c)
     }
 }
 
-struct S_0065eb60
+struct FffModeGS_View5 // src: XBOX_DEBUG_PDB 0x82878070 (confidence: medium) (old: S_0065eb60)
 {
-    void __thiscall CopyFields_0065eb60(void* p);
+    void __thiscall OperatorAssign(void* p);
 };
 // @fnv 0x0065ea80
-// src: GUESS 0x0065ea80 (confidence: low)
-char* __cdecl Object_ProcessEntries_0065ea80(char* apSourceBegin, char* apSourceEnd, char* apDest)
+// src: GUESS 0x0065ea80 (confidence: medium)
+char* __cdecl std__Copy_opt_5(char* apSourceBegin, char* apSourceEnd, char* apDest)
 {
     for (; apSourceBegin != apSourceEnd; apDest += 0x1c, apSourceBegin += 0x1c)
     {
-        ((S_0065eb60*)apDest)->CopyFields_0065eb60(apSourceBegin);
+        ((FffModeGS_View5*)apDest)->OperatorAssign(apSourceBegin);
     }
     return apDest;
 }
 
-struct S_0065eb90
+struct FffModeTexS_View4 // src: XBOX_DEBUG_PDB 0x828780c0 (confidence: medium) (old: S_0065eb90)
 {
     void __thiscall FUN_0065eb90(int);
 };
 // @fnv 0x0065eac0
-// src: GUESS 0x0065eac0 (confidence: low)
-int Object_ProcessEntries_0065eac0(int pBegin, int pEnd, int pDest)
+// src: GUESS 0x0065eac0 (confidence: medium)
+int std__Copy_opt_6(int pBegin, int pEnd, int pDest)
 {
     for (; pBegin != pEnd; pDest += 0x58, pBegin += 0x58)
-        ((S_0065eb90*)pDest)->FUN_0065eb90(pBegin);
+        ((FffModeTexS_View4*)pDest)->FUN_0065eb90(pBegin);
     return pDest;
 }
 
@@ -2515,54 +2528,54 @@ void Object_ForwardCall_0065eb10(FUN_0065ec40_class* self, int a)
     self->FUN_0065ec40(0);
 }
 
-struct FUN_0065ec70_class
+struct FffTriDiffMorphS_View // src: XBOX_DEBUG_PDB 0x8287ab50 (confidence: medium) (old: FUN_0065ec70_class)
 {
-    void FUN_0065ec70(int a);
+    void ScalarDeletingDestructor(int a);
 };
 
 // @fnv 0x0065eb20
 // src: GUESS 0x0065eb20 (confidence: low)
-void __cdecl Object_ForwardCall_0065eb20(FUN_0065ec70_class* self)
+void __cdecl Object_ForwardCall_0065eb20(FffTriDiffMorphS_View* self)
 {
-    self->FUN_0065ec70(0);
+    self->ScalarDeletingDestructor(0);
 }
 
-struct FUN_0065ecd0_Class
+struct FffModeGS // src: XBOX_DEBUG_PDB 0x8287abe0 (confidence: medium) (old: FUN_0065ecd0_Class)
 {
-    void FUN_0065ecd0(int a);
+    void ScalarDeletingDestructor(int a);
 };
 // @fnv 0x0065eb40
 // src: GUESS 0x0065eb40 (confidence: low)
 void Object_ForwardCall_0065eb40(int a)
 {
-    ((FUN_0065ecd0_Class*)a)->FUN_0065ecd0(0);
+    ((FffModeGS*)a)->ScalarDeletingDestructor(0);
 }
 
-struct FUN_0065ed00_Class
+struct FffModeTexS_View2 // src: XBOX_DEBUG_PDB 0x8287ac28 (old: FUN_0065ed00_Class)
 {
-    void __thiscall FUN_0065ed00(int a);
+    void __thiscall ScalarDeletingDestructor(int a);
 };
 // @fnv 0x0065eb50
 // src: GUESS 0x0065eb50 (confidence: low)
 void __cdecl Runtime_ForwardCall_0065eb50(int a)
 {
-    ((FUN_0065ed00_Class*)a)->FUN_0065ed00(0);
+    ((FffModeTexS_View2*)a)->ScalarDeletingDestructor(0);
 }
 
 struct Sub_0065eed0
 {
     void __thiscall AssignVectorContents(const Sub_0065eed0*);
 };
-struct Owner_0065eb60
+struct FffModeGS_View4 // src: XBOX_DEBUG_PDB 0x82878070 (confidence: medium) (old: Owner_0065eb60)
 {
     float m_iWordAt00;
     Sub_0065eed0 m_iWordAt04;
-    Owner_0065eb60& __thiscall CopyFields_0065eb60(const Owner_0065eb60&);
+    FffModeGS_View4& __thiscall OperatorAssign(const FffModeGS_View4&);
 };
 // Copies the float member and the nested object from src into this object, then returns *this.
 // @fnv 0x0065eb60
-// src: GUESS 0x0065eb60 (confidence: medium)
-Owner_0065eb60& __thiscall Owner_0065eb60::CopyFields_0065eb60(const Owner_0065eb60& src)
+// src: XBOX_DEBUG_PDB 0x82878070 (confidence: medium)
+FffModeGS_View4& __thiscall FffModeGS_View4::OperatorAssign(const FffModeGS_View4& src)
 {
     m_iWordAt00 = src.m_iWordAt00;
     m_iWordAt04.AssignVectorContents(&src.m_iWordAt04);
@@ -2587,28 +2600,30 @@ void* FUN_0065ec10_class::FUN_0065ec10(unsigned int flags)
 }  // namespace fnv_0065ec10
 
 void __cdecl operator delete(void*);
-struct FUN_0065eca0_class
+struct FffTriStatMorphS // src: XBOX_DEBUG_PDB 0x8287ab98 (confidence: medium) (old: FUN_0065eca0_class)
 {
-    void __thiscall FUN_0065edd0();
-    void* __thiscall FUN_0065eca0(unsigned int flags);
+    void __thiscall FffTriStatMorphS_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_0065edd0, frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls FffTriStatMorphS_Destructor, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x0065eca0
-void* __thiscall FUN_0065eca0_class::FUN_0065eca0(unsigned int flags)
+// src: XBOX_DEBUG_PDB 0x8287ab98 (confidence: medium)
+void* __thiscall FffTriStatMorphS::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0065edd0();
+    FffTriStatMorphS_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_0065ecd0_class
+struct FffModeGS_View // src: XBOX_DEBUG_PDB 0x8287abe0 (confidence: medium) (old: FUN_0065ecd0_class)
 {
-    void* __thiscall FUN_0065ecd0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_0065ee30 on this, deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x0065ecd0
-void* __thiscall FUN_0065ecd0_class::FUN_0065ecd0(unsigned int flags)
+// src: XBOX_DEBUG_PDB 0x8287abe0 (confidence: medium)
+void* __thiscall FffModeGS_View::ScalarDeletingDestructor(unsigned int flags)
 {
     reinterpret_cast<FUN_0065ee30_class*>(this)->ForwardCall_0065ee30();
     if (flags & 1)
@@ -2617,39 +2632,41 @@ void* __thiscall FUN_0065ecd0_class::FUN_0065ecd0(unsigned int flags)
 }
 
 void __cdecl operator delete(void* p);
-struct FUN_0065ed00_class
+struct FffModeTexS // src: XBOX_DEBUG_PDB 0x8287ac28 (old: FUN_0065ed00_class)
 {
-    void __thiscall ForwardCall_0065ee50();
-    void* __thiscall FUN_0065ed00(unsigned int flags);
+    void __thiscall FffModeTexS_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_0065ee50, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x0065ed00
-void* FUN_0065ed00_class::FUN_0065ed00(unsigned int flags)
+// src: XBOX_DEBUG_PDB 0x8287ac28
+void* FffModeTexS::ScalarDeletingDestructor(unsigned int flags)
 {
-    ForwardCall_0065ee50();
+    FffModeTexS_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 namespace fnv_0065ed70 {
-struct S_0065c6a0
+struct std_vector_View137 // src: XBOX_DEBUG_PDB 0x82873ed0 (old: S_0065c6a0)
 {
-    ~S_0065c6a0();
+    ~std_vector_View137();
 };
 struct NarrowString
 {
     ~NarrowString();
 };
-struct FUN_0065ed70
+struct FffTriDiffMorphS_View3 // src: XBOX_DEBUG_PDB 0x8287acd0 (confidence: medium) (old: FUN_0065ed70)
 {
-    ~FUN_0065ed70();
+    ~FffTriDiffMorphS_View3();
     NarrowString m_pcFileName;
     char m_auiShapeKeys[27];
-    S_0065c6a0 m_data;
+    std_vector_View137 m_data;
 };
 // @fnv 0x0065ed70
-FUN_0065ed70::~FUN_0065ed70()
+// src: XBOX_DEBUG_PDB 0x8287acd0 (confidence: medium)
+FffTriDiffMorphS_View3::~FffTriDiffMorphS_View3()
 {}
 }  // namespace fnv_0065ed70
 
@@ -2658,41 +2675,42 @@ struct NarrowString
 {
     ~NarrowString();
 };
-struct FUN_0065edd0_t
+struct std_vector_View104 // src: XBOX_DEBUG_PDB 0x8250ef08 (old: FUN_0065edd0_t)
 {
-    void FUN_0044a040();
+    void std_vector_Destructor();
 };
-struct FUN_0065edd0_class
+struct FffTriStatMorphS_View3 // src: XBOX_DEBUG_PDB 0x8287ad08 (confidence: medium) (old: FUN_0065edd0_class)
 {
     NarrowString m_idv;
-    FUN_0065edd0_t m_obj;
-    ~FUN_0065edd0_class();
+    std_vector_View104 m_obj;
+    ~FffTriStatMorphS_View3();
 };
-// Destructor that calls FUN_0044a040 on the sub-object at offset 0x20 of this instance.
+// Destructor that calls std_vector_Destructor on the sub-object at offset 0x20 of this instance.
 // @fnv 0x0065edd0
-FUN_0065edd0_class::~FUN_0065edd0_class()
+// src: XBOX_DEBUG_PDB 0x8287ad08 (confidence: medium)
+FffTriStatMorphS_View3::~FffTriStatMorphS_View3()
 {
-    ((FUN_0065edd0_t*)((char*)this + 0x20))->FUN_0044a040();
+    ((std_vector_View104*)((char*)this + 0x20))->std_vector_Destructor();
 }
 }  // namespace fnv_0065edd0
 
-void FUN_0065f060();
+void std_vector_Destructor_7();
 void __stdcall FUN_0065ee50_Helper(void*, unsigned int, int, void (*)());
-struct FUN_0065ee50_S
+struct FffModeTexS_View3 // src: XBOX_RETAIL_PDB 0x82461a08 (old: FUN_0065ee50_S)
 {
     char m_auiShapeKeys[16];
     char m_aiIndexedValues[72];
-    void ForwardCall_0065ee50();
+    void FffModeTexS_Destructor();
 };
-// Calls FUN_0065ee50_Helper on the sub-object at this+16 with 24, 3 and FUN_0065f060.
+// Calls FUN_0065ee50_Helper on the sub-object at this+16 with 24, 3 and std_vector_Destructor_7.
 // @fnv 0x0065ee50
-// src: GUESS 0x0065ee50 (confidence: low)
-void FUN_0065ee50_S::ForwardCall_0065ee50()
+// src: XBOX_RETAIL_PDB 0x82461a08
+void FffModeTexS_View3::FffModeTexS_Destructor()
 {
-    FUN_0065ee50_Helper((void*)((char*)this + 16), 24, 3, FUN_0065f060);
+    FUN_0065ee50_Helper((void*)((char*)this + 16), 24, 3, std_vector_Destructor_7);
 }
 
-struct S_0065f2e0
+struct std_vector_View144 // src: XBOX_DEBUG_PDB 0x82878550 (old: S_0065f2e0)
 {
     int _0;
     int _4;
@@ -2700,11 +2718,11 @@ struct S_0065f2e0
     int m_iThirdValue;
     int _10;
     int m_14;
-    int GetPointerSpanCount_0065f2e0();
+    int capacity();
 };
 // @fnv 0x0065f2e0
-// src: GUESS 0x0065f2e0 (confidence: low)
-int S_0065f2e0::GetPointerSpanCount_0065f2e0()
+// src: XBOX_DEBUG_PDB 0x82878550
+int std_vector_View144::capacity()
 {
     return m_iThirdValue == 0 ? 0 : (m_14 - m_iThirdValue) / 6;
 }
@@ -2747,13 +2765,13 @@ _Out_0044a170* __thiscall FUN_0065f550_Class::CallWithSelf(_Out_0044a170* pOut)
 }
 }  // namespace fnv_0065f550
 
-struct S_0065f7c0
+struct std_allocator_View9 // src: XBOX_DEBUG_PDB 0x82879088 (old: S_0065f7c0)
 {
-    unsigned int ComputeValue_0065f7c0();
+    unsigned int max_size();
 };
 // @fnv 0x0065f7c0
-// src: GUESS 0x0065f7c0 (confidence: low)
-unsigned int S_0065f7c0::ComputeValue_0065f7c0()
+// src: XBOX_DEBUG_PDB 0x82879088
+unsigned int std_allocator_View9::max_size()
 {
     unsigned int v = 0x2AAAAAAA;
     return v > 0 ? v : 1;
@@ -2787,38 +2805,38 @@ void CallInterfaceWithResult(int aiValue1, int aiValue2, int aiValue3, int aiVal
 }  // namespace fnv_0065f960
 
 unsigned char __cdecl std_Move_cat_unsigned_char(void* a, void* b);
-void __cdecl Object_ProcessEntries_0065ff00(void* a, void* b, void* c, unsigned char d);
+void __cdecl std__Destroy_range_20(void* a, void* b, void* c, unsigned char d);
 // @fnv 0x0065f9a0
-// src: GUESS 0x0065f9a0 (confidence: low)
-void __cdecl Object_DispatchIteratorRange_0065f9a0(void* pFirst, void* pSecond, void* pThird)
+// src: XBOX_DEBUG_PDB 0x82879a60
+void __cdecl std__Destroy_range_19(void* pFirst, void* pSecond, void* pThird)
 {
     unsigned char r = std_Move_cat_unsigned_char(&pFirst, &pSecond);
-    Object_ProcessEntries_0065ff00(pFirst, pSecond, pThird, r);
+    std__Destroy_range_20(pFirst, pSecond, pThird, r);
 }
 
-struct FUN_0065fb10_Class
+struct std_vector_View110 // src: XBOX_RETAIL_PDB 0x82461be0 (old: FUN_0065fb10_Class)
 {
-    void __thiscall FUN_0065fb10(const FUN_0065fb10_Class& other);
+    void __thiscall std_vector_Constructor_4(const std_vector_View110& other);
 };
-struct FUN_0065fa80_Holder
+struct FffModeGS_View3 // src: XBOX_DEBUG_PDB 0x8287db20 (confidence: medium) (old: FUN_0065fa80_Holder)
 {
     float m_iWordAt00;
-    FUN_0065fb10_Class m_iWordAt04;
-    FUN_0065fa80_Holder& __thiscall AssignFields_0065fa80(const FUN_0065fa80_Holder& other);
+    std_vector_View110 m_iWordAt04;
+    FffModeGS_View3& __thiscall FffModeGS_Constructor(const FffModeGS_View3& other);
 };
 // @fnv 0x0065fa80
-// src: GUESS 0x0065fa80 (confidence: low)
-FUN_0065fa80_Holder& __thiscall FUN_0065fa80_Holder::AssignFields_0065fa80(const FUN_0065fa80_Holder& other)
+// src: XBOX_DEBUG_PDB 0x8287db20 (confidence: medium)
+FffModeGS_View3& __thiscall FffModeGS_View3::FffModeGS_Constructor(const FffModeGS_View3& other)
 {
     m_iWordAt00 = other.m_iWordAt00;
-    m_iWordAt04.FUN_0065fb10(other.m_iWordAt04);
+    m_iWordAt04.std_vector_Constructor_4(other.m_iWordAt04);
     return *this;
 }
 
 int __cdecl FUN_00ec7ce3(void* a1, unsigned int a2, void* a3, unsigned int a4);
 // @fnv 0x0065fe60
-// src: GUESS 0x0065fe60 (confidence: low)
-char* Object_ProcessAndReturnValue_0065fe60(char* pBegin, char* pEnd, char* pDest)
+// src: GUESS 0x0065fe60 (confidence: medium)
+char* std__Copy_opt_7(char* pBegin, char* pEnd, char* pDest)
 {
     char* end;
     {
@@ -2831,8 +2849,8 @@ char* Object_ProcessAndReturnValue_0065fe60(char* pBegin, char* pEnd, char* pDes
 }
 
 // @fnv 0x0065ff00
-// src: GUESS 0x0065ff00 (confidence: low)
-void __cdecl Object_ProcessEntries_0065ff00(char* _First, char* _Last, FUN_0065e9a0_holder* _Dest)
+// src: XBOX_DEBUG_PDB 0x82879a60 (confidence: medium)
+void __cdecl std__Destroy_range_20(char* _First, char* _Last, FUN_0065e9a0_holder* _Dest)
 {
     for (; _First != _Last; _First += 6)
         _Dest->PrintDebugMessage_Thunk((int*)_First);
@@ -2842,27 +2860,27 @@ extern "C" void __cdecl Runtime_CopyCheckedRange(int a, int b, int c, int d, int
 
 struct FUN_0065ff30_Class
 {
-    void __thiscall ForwardCall_0065ff30(int a, int b, int c, int d, int e);
+    void __thiscall std_vector__Ucopy_3(int a, int b, int c, int d, int e);
 };
 
 // @fnv 0x0065ff30
-// src: GUESS 0x0065ff30 (confidence: low)
-void __thiscall FUN_0065ff30_Class::ForwardCall_0065ff30(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
+// src: GUESS 0x0065ff30 (confidence: medium)
+void __thiscall FUN_0065ff30_Class::std_vector__Ucopy_3(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
     Runtime_CopyCheckedRange(aiArg1, aiArg2, aiArg3, aiArg4, aiArg5, (int)(this + 8));
 }
 
 struct FUN_0065ff60_class
 {
-    void __thiscall ForwardCall_0065ff60(int a, int b, int c, int d, int e);
+    void __thiscall std_vector__Ucopy_4(int a, int b, int c, int d, int e);
 };
-extern "C" void __cdecl Runtime_EvaluateValue_00660190(int a, int b, int c, int d, int e, int f);
+extern "C" void __cdecl stdext_unchecked_uninitialized_copy_4(int a, int b, int c, int d, int e, int f);
 // Passes the five arguments plus a pointer to this object's offset 8 to FUN_00660190.
 // @fnv 0x0065ff60
-// src: GUESS 0x0065ff60 (confidence: low)
-void __thiscall FUN_0065ff60_class::ForwardCall_0065ff60(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
+// src: GUESS 0x0065ff60 (confidence: medium)
+void __thiscall FUN_0065ff60_class::std_vector__Ucopy_4(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
-    Runtime_EvaluateValue_00660190(aiArg1, aiArg2, aiArg3, aiArg4, aiArg5, (int)(this + 8));
+    stdext_unchecked_uninitialized_copy_4(aiArg1, aiArg2, aiArg3, aiArg4, aiArg5, (int)(this + 8));
 }
 
 struct NiRTTI;
@@ -2875,7 +2893,7 @@ struct PropHelper
 void* DynamicCastByRTTI(const NiRTTI*, NiProperty*);
 extern int DAT_011f49e0;
 extern const char* const SkyShaderProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012005b8 (old: DAT_012005b8/g_012005b8)
-struct FUN_00642940_class
+struct Sun_View4 // src: XBOX_RETAIL_PDB 0x8243e1a8 (old: FUN_00642940_class)
 {
     int a;
     int b;
@@ -2899,7 +2917,7 @@ struct FUN_00642940_class
 // src: COMMUNITY 0x00642940
 // pdb: Sun::RemoveTextures | Sun.obj | retail, upstream name already matches, high
 // pdb locals: pssp, pprop
-void FUN_00642940_class::Sun_RemoveTextures()
+void Sun_View4::Sun_RemoveTextures()
 {
     void* pProperty;
     SkyShaderProperty* obj;
@@ -2954,7 +2972,7 @@ void FUN_00644400_Class::BSSimpleArray_NavMeshTriangle_1024_InitialSetup(unsigne
     }
 }
 
-struct FUN_00657e60_Class
+struct std_vector_View87 // src: XBOX_DEBUG_PDB 0x8286beb0 (old: FUN_00657e60_Class)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -2962,18 +2980,18 @@ struct FUN_00657e60_Class
     int m_iThirdValue;
     int m_10;
     int m_14;
-    void __thiscall ReleaseStorage_00657e60();
+    void __thiscall std_vector__Tidy_2();
 };
 // @fnv 0x00657e60
-// src: GUESS 0x00657e60 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x8286beb0
 // pdb: std::_Vector_val<FanFgResidualS,std::allocator<FanFgResidualS> >::_Vector_val<FanFgResidualS,std::allocator<FanFgResidualS> > | BSFaceGenManager.obj | debug, object-file run extension, low
 // pdb params: _Al
 // pdb locals: _Alproxy
-void __thiscall FUN_00657e60_Class::ReleaseStorage_00657e60()
+void __thiscall std_vector_View87::std_vector__Tidy_2()
 {
     if (m_iThirdValue)
     {
-        ((FUN_00658060_Class*)this)->ForwardCall_00658060(m_iThirdValue, m_10);
+        ((std_vector_View91*)this)->_Destroy(m_iThirdValue, m_10);
         ((FUN_0064df10_helper*)((char*)this + 8))->deallocate((void*)m_iThirdValue, (unsigned int)((m_14 - m_iThirdValue) / 0x88));
     }
     m_iThirdValue = 0;
@@ -2981,28 +2999,28 @@ void __thiscall FUN_00657e60_Class::ReleaseStorage_00657e60()
     m_14 = 0;
 }
 
-struct H_0060b3b0
+struct FR2MatrixVTC_View9 // src: XBOX_DEBUG_PDB 0x827e6f90 (old: H_0060b3b0)
 {
     float* GetElementPointerChecked(unsigned int a) const;
 };
 int __cdecl _memcmp(const void* a, const void* b, unsigned int n);
 // @fnv 0x00658160
-// src: GUESS 0x00658160 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8245af10
 // pdb: FR2MatrixVTC<float>::operator= | BSFaceGenManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to FR2MatrixVTC<float>::operator==
 // pdb params: m
-bool FUN_00657880_class::ProcessAndReturnValue_00658160(int other)
+bool FR2MatrixVTC_View11::OperatorAssign(int other)
 {
     if (*(unsigned int*)((char*)other + 0x18) != *(unsigned int*)((char*)this + 0x18) ||
         *(unsigned int*)((char*)other + 0x1c) != *(unsigned int*)((char*)this + 0x1c))
         return false;
     if (*(unsigned int*)((char*)this + 0x18) == 0 || *(unsigned int*)((char*)this + 0x1c) == 0)
         return true;
-    return _memcmp(((H_0060b3b0*)this)->GetElementPointerChecked(0), ((H_0060b3b0*)other)->GetElementPointerChecked(0),
+    return _memcmp(((FR2MatrixVTC_View9*)this)->GetElementPointerChecked(0), ((FR2MatrixVTC_View9*)other)->GetElementPointerChecked(0),
                    (*(unsigned int*)((char*)this + 0x18) << 2) * *(unsigned int*)((char*)this + 0x1c)) == 0;
 }
 
-struct FUN_0065d460_Class
+struct std_vector_View97 // src: XBOX_DEBUG_PDB 0x82875528 (old: FUN_0065d460_Class)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -3010,15 +3028,15 @@ struct FUN_0065d460_Class
     void* m_iThirdValue;
     void* m_10;
     void* m_14;
-    void __thiscall ReleaseStorage_0065d460();
+    void __thiscall std_vector__Tidy_5();
 };
 // @fnv 0x0065d460
-// src: GUESS 0x0065d460 (confidence: medium)
-void __thiscall FUN_0065d460_Class::ReleaseStorage_0065d460()
+// src: XBOX_DEBUG_PDB 0x82875528
+void __thiscall std_vector_View97::std_vector__Tidy_5()
 {
     if (m_iThirdValue)
     {
-        ((FUN_0065dd90_Class*)this)->ForwardCall_0065dd90((int)m_iThirdValue, (int)m_10);
+        ((FUN_0065dd90_Class*)this)->std_vector__Destroy_5((int)m_iThirdValue, (int)m_10);
         ((FUN_0064df10_helper*)((char*)this + 8))->deallocate(m_iThirdValue, (unsigned int)(((int)m_14 - (int)m_iThirdValue) / 44));
     }
     m_iThirdValue = 0;
@@ -3026,7 +3044,7 @@ void __thiscall FUN_0065d460_Class::ReleaseStorage_0065d460()
     m_14 = 0;
 }
 
-struct FUN_0065d660_Class
+struct std_vector_View98 // src: XBOX_DEBUG_PDB 0x828758e8 (old: FUN_0065d660_Class)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -3034,15 +3052,15 @@ struct FUN_0065d660_Class
     int m_iThirdValue;
     int m_10;
     int m_14;
-    void __thiscall ReleaseStorage_0065d660();
+    void __thiscall std_vector__Tidy_6();
 };
 // @fnv 0x0065d660
-// src: GUESS 0x0065d660 (confidence: medium)
-void __thiscall FUN_0065d660_Class::ReleaseStorage_0065d660()
+// src: XBOX_DEBUG_PDB 0x828758e8
+void __thiscall std_vector_View98::std_vector__Tidy_6()
 {
     if (m_iThirdValue)
     {
-        ((FUN_0065de80_Class*)this)->ForwardCall_0065de80(m_iThirdValue, m_10);
+        ((std_vector_View102*)this)->_Destroy(m_iThirdValue, m_10);
         ((FUN_0064df10_helper*)((char*)this + 8))->deallocate((void*)m_iThirdValue, (unsigned int)((m_14 - m_iThirdValue) / 0x38));
     }
     m_iThirdValue = 0;
@@ -3050,7 +3068,7 @@ void __thiscall FUN_0065d660_Class::ReleaseStorage_0065d660()
     m_14 = 0;
 }
 
-struct FUN_0065d860_class
+struct std_vector_View99 // src: XBOX_DEBUG_PDB 0x82875cc0 (old: FUN_0065d860_class)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -3058,15 +3076,15 @@ struct FUN_0065d860_class
     void* m_iThirdValue;
     void* m_10;
     void* m_14;
-    void __thiscall ReleaseStorage_0065d860();
+    void __thiscall std_vector__Tidy_7();
 };
 // @fnv 0x0065d860
-// src: GUESS 0x0065d860 (confidence: medium)
-void __thiscall FUN_0065d860_class::ReleaseStorage_0065d860()
+// src: XBOX_DEBUG_PDB 0x82875cc0
+void __thiscall std_vector_View99::std_vector__Tidy_7()
 {
     if (m_iThirdValue)
     {
-        ((FUN_0065df10_class*)this)->ForwardCall_0065df10(m_iThirdValue, m_10);
+        ((std_vector_View103*)this)->_Destroy(m_iThirdValue, m_10);
         ((FUN_0064df10_helper*)((char*)this + 8))->deallocate(m_iThirdValue, (int)((int)m_14 - (int)m_iThirdValue) / 0x1c);
     }
     m_iThirdValue = 0;
@@ -3080,9 +3098,9 @@ struct Elem_65eed0
 {
     short a, b, c;
 };
-Elem_65eed0* __cdecl Object_DispatchIteratorRange_0065f820(Elem_65eed0*, Elem_65eed0*, Elem_65eed0*);
+Elem_65eed0* __cdecl stdext_unchecked_copy_3(Elem_65eed0*, Elem_65eed0*, Elem_65eed0*);
 
-struct Vec_65eed0
+struct std_vector_View15 // src: XBOX_RETAIL_PDB 0x82461b90 (old: Vec_65eed0)
 {
     void* unk00;
     void* _Myfirstiter;
@@ -3090,50 +3108,50 @@ struct Vec_65eed0
     Elem_65eed0* _Myfirst;
     Elem_65eed0* _Mylast;
     Elem_65eed0* _Myend;
-    void UpdateFields_0065f320();
-    bool ProcessAndReturnValue_0065f380(unsigned int);
-    Elem_65eed0* ForwardCall_0065f890(Elem_65eed0*, Elem_65eed0*, Elem_65eed0*);
-    Vec_65eed0* AssignVectorContents(Vec_65eed0* _Right);
+    void std_vector_clear_2();
+    bool std_vector__Buy_6(unsigned int);
+    Elem_65eed0* std_vector__Ucopy(Elem_65eed0*, Elem_65eed0*, Elem_65eed0*);
+    std_vector_View15* AssignVectorContents(std_vector_View15* _Right);
 };
 
 // Assigns the contents of _Right into this vector, reusing, growing or reallocating storage depending on the two sizes.
 // @fnv 0x0065eed0
 // src: GUESS 0x0065eed0 (confidence: medium)
-Vec_65eed0* Vec_65eed0::AssignVectorContents(Vec_65eed0* _Right)
+std_vector_View15* std_vector_View15::AssignVectorContents(std_vector_View15* _Right)
 {
     if (this != _Right)
     {
         if (Object_GetPointerSpanCount_00657bc0((EGMDeltaList*)_Right) == 0)
         {
-            UpdateFields_0065f320();
+            std_vector_clear_2();
         }
         else if ((unsigned int)Object_GetPointerSpanCount_00657bc0((EGMDeltaList*)_Right) <= (unsigned int)Object_GetPointerSpanCount_00657bc0((EGMDeltaList*)this))
         {
-            Elem_65eed0* _Ptr = Object_DispatchIteratorRange_0065f820(_Right->_Myfirst, _Right->_Mylast, _Myfirst);
-            ((FUN_0065f400_class*)this)->ForwardCall_0065f400((int)_Ptr, (int)_Mylast);
+            Elem_65eed0* _Ptr = stdext_unchecked_copy_3(_Right->_Myfirst, _Right->_Mylast, _Myfirst);
+            ((std_vector_View107*)this)->_Destroy((int)_Ptr, (int)_Mylast);
             _Mylast = _Myfirst + Object_GetPointerSpanCount_00657bc0((EGMDeltaList*)_Right);
         }
-        else if ((unsigned int)Object_GetPointerSpanCount_00657bc0((EGMDeltaList*)_Right) <= (unsigned int)((S_0065f2e0*)this)->GetPointerSpanCount_0065f2e0())
+        else if ((unsigned int)Object_GetPointerSpanCount_00657bc0((EGMDeltaList*)_Right) <= (unsigned int)((std_vector_View144*)this)->capacity())
         {
             Elem_65eed0* _Ptr = _Right->_Myfirst + Object_GetPointerSpanCount_00657bc0((EGMDeltaList*)this);
-            Object_DispatchIteratorRange_0065f820(_Right->_Myfirst, _Ptr, _Myfirst);
-            _Mylast = ForwardCall_0065f890(_Ptr, _Right->_Mylast, _Mylast);
+            stdext_unchecked_copy_3(_Right->_Myfirst, _Ptr, _Myfirst);
+            _Mylast = std_vector__Ucopy(_Ptr, _Right->_Mylast, _Mylast);
         }
         else
         {
             if (_Myfirst != 0)
             {
-                ((FUN_0065f400_class*)this)->ForwardCall_0065f400((int)_Myfirst, (int)_Mylast);
+                ((std_vector_View107*)this)->_Destroy((int)_Myfirst, (int)_Mylast);
                 _Alval.deallocate(_Myfirst, _Myend - _Myfirst);
             }
-            if (ProcessAndReturnValue_0065f380(Object_GetPointerSpanCount_00657bc0((EGMDeltaList*)_Right)))
-                _Mylast = ForwardCall_0065f890(_Right->_Myfirst, _Right->_Mylast, _Myfirst);
+            if (std_vector__Buy_6(Object_GetPointerSpanCount_00657bc0((EGMDeltaList*)_Right)))
+                _Mylast = std_vector__Ucopy(_Right->_Myfirst, _Right->_Mylast, _Myfirst);
         }
     }
     return this;
 }
 
-struct FUN_0065f430_class
+struct std_vector_View108 // src: XBOX_DEBUG_PDB 0x8287b2e8 (old: FUN_0065f430_class)
 {
     void* m_iWordAt00;
     int m_iWordAt04;
@@ -3141,15 +3159,15 @@ struct FUN_0065f430_class
     void* m_iThirdValue;
     int m_10;
     int m_14;
-    void UpdateState_0065f430();
+    void std_vector__Tidy_9();
 };
 // @fnv 0x0065f430
-// src: GUESS 0x0065f430 (confidence: low)
-void FUN_0065f430_class::UpdateState_0065f430()
+// src: XBOX_DEBUG_PDB 0x8287b2e8
+void std_vector_View108::std_vector__Tidy_9()
 {
     if (m_iThirdValue)
     {
-        ((FUN_0065f400_class*)this)->ForwardCall_0065f400((int)m_iThirdValue, m_10);
+        ((std_vector_View107*)this)->_Destroy((int)m_iThirdValue, m_10);
         ((FUN_0064df10_helper*)((char*)this + 8))->deallocate(m_iThirdValue, (unsigned int)((m_14 - (int)m_iThirdValue) / 6));
     }
     m_iThirdValue = 0;
@@ -3157,7 +3175,7 @@ void FUN_0065f430_class::UpdateState_0065f430()
     m_14 = 0;
 }
 
-struct FUN_0064cc90_Class
+struct BSFaceGenAnimationData_View5 // src: XBOX_RETAIL_PDB 0x8244ff90 (old: FUN_0064cc90_Class)
 {
     void __thiscall BSFaceGenAnimationData_SetAnimHeadCulled(unsigned char abCulled);
 };
@@ -3167,7 +3185,7 @@ struct FUN_0064cc90_Class
 // src: XBOX_PDB 0x0064cc90
 // pdb: BSFaceGenAnimationData::SetAnimHeadCulled | BSFaceGenAnimationData.obj | retail, upstream name already matches, high
 // pdb params: abCulled
-void FUN_0064cc90_Class::BSFaceGenAnimationData_SetAnimHeadCulled(unsigned char abCulled)
+void BSFaceGenAnimationData_View5::BSFaceGenAnimationData_SetAnimHeadCulled(unsigned char abCulled)
 {
     if (abCulled == *(unsigned char*)((char*)this + 0x18f))
         return;
@@ -3191,7 +3209,7 @@ struct FUN_00659490_cls2
 FUN_00659490_cls2* FUN_00659490_cls2::InitArray(int count)
 {
     unsigned int size;
-    m_vtbl = &DAT_010658d0;
+    m_vtbl = &NiTMapBase_vftable_38;
     m_uiItemCount = count;
     m_auiShapeKeys = 0;
     size = m_uiItemCount << 2;
@@ -3200,7 +3218,7 @@ FUN_00659490_cls2* FUN_00659490_cls2::InitArray(int count)
     return this;
 }
 
-struct FUN_0065d050
+struct std_vector_View96 // src: XBOX_DEBUG_PDB 0x82874bd8 (old: FUN_0065d050)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -3208,15 +3226,16 @@ struct FUN_0065d050
     int m_iThirdValue;
     int m_10;
     int m_14;
-    void __thiscall Clear_0065d050();
+    void __thiscall _Tidy();
 };
 
 // @fnv 0x0065d050
-void FUN_0065d050::Clear_0065d050()
+// src: XBOX_DEBUG_PDB 0x82874bd8
+void std_vector_View96::_Tidy()
 {
     if (m_iThirdValue)
     {
-        ((FUN_0065db60_class*)this)->ForwardCall_0065db60(m_iThirdValue, m_10);
+        ((FUN_0065db60_class*)this)->std_vector__Destroy_3(m_iThirdValue, m_10);
         ((FUN_0064df10_helper*)((char*)this + 8))->deallocate((void*)m_iThirdValue, (m_14 - m_iThirdValue) / 0xc);
     }
     m_iThirdValue = 0;
@@ -3250,8 +3269,8 @@ void FUN_0065f240::Clear()
     m_cap = 0;
 }
 
-extern const StartMenu g_011d30b4;
-extern const StartMenu g_011d41a4;
+extern const StartMenu sPartCrippledByPlayerMessage; // src: XBOX_RETAIL_PDB 0x8301d28c (old: g_011d30b4)
+extern const StartMenu sFrenziedByPlayerMessage; // src: XBOX_RETAIL_PDB 0x8301d298 (old: g_011d41a4)
 
 int __cdecl _sprintf_s(char* buffer, unsigned int sizeOfBuffer, char const* format, ...);
 
@@ -3275,21 +3294,21 @@ void __cdecl FormatMenuText(int menuType, char const* text, char* buffer, unsign
     case 30:
         if (text)
         {
-            _sprintf_s(buffer, bufferSize, "%s %s", text, g_011d30b4.GetMenuTitle());
+            _sprintf_s(buffer, bufferSize, "%s %s", text, sPartCrippledByPlayerMessage.GetMenuTitle());
         }
         else
         {
-            _sprintf_s(buffer, bufferSize, "%s", g_011d30b4.GetMenuTitle());
+            _sprintf_s(buffer, bufferSize, "%s", sPartCrippledByPlayerMessage.GetMenuTitle());
         }
         break;
 
     case 31:
-        _sprintf_s(buffer, bufferSize, "%s", g_011d41a4.GetMenuTitle());
+        _sprintf_s(buffer, bufferSize, "%s", sFrenziedByPlayerMessage.GetMenuTitle());
         break;
     }
 }
 
-struct FUN_0064da80_Class
+struct NiPixelData_View2 // src: XBOX_DEBUG_PDB 0x8284fd28 (old: FUN_0064da80_Class)
 {
     int __thiscall NiPixelData_GetWidth(int uiMipmapLevel, int uiFace);
 };
@@ -3298,12 +3317,12 @@ struct FUN_0064da80_Class
 // src: COMMUNITY 0x0064da80
 // pdb: NiPixelData::GetWidth | BSFaceGenImage.obj | debug, upstream name already matches, high
 // pdb params: uiMipmapLevel, uiFace
-int __thiscall FUN_0064da80_Class::NiPixelData_GetWidth(int uiMipmapLevel, int uiFace)
+int __thiscall NiPixelData_View2::NiPixelData_GetWidth(int uiMipmapLevel, int uiFace)
 {
     return reinterpret_cast<int*>(*reinterpret_cast<int**>(reinterpret_cast<unsigned char*>(this) + 0x54))[uiMipmapLevel];
 }
 
-struct FUN_0064daa0_Class
+struct NiPixelData_View3 // src: XBOX_DEBUG_PDB 0x8284fdc0 (old: FUN_0064daa0_Class)
 {
     int __thiscall NiPixelData_GetHeight(int uiMipmapLevel, int uiFace);
 };
@@ -3311,7 +3330,7 @@ struct FUN_0064daa0_Class
 // src: COMMUNITY 0x0064daa0
 // pdb: NiPixelData::GetHeight | BSFaceGenImage.obj | debug, upstream name already matches, high
 // pdb params: uiMipmapLevel, uiFace
-int __thiscall FUN_0064daa0_Class::NiPixelData_GetHeight(int uiMipmapLevel, int uiFace)
+int __thiscall NiPixelData_View3::NiPixelData_GetHeight(int uiMipmapLevel, int uiFace)
 {
     return (*(int**)((char*)this + 0x58))[uiMipmapLevel];
 }
@@ -3363,7 +3382,7 @@ struct FUN_00658ad0_arg
     Helper62d0 m_8;
 };
 
-struct FUN_00658ad0_class
+struct NiTStringTemplateMap_View12 // src: XBOX_RETAIL_PDB 0x8289c798 (old: FUN_00658ad0_class)
 {
     void __thiscall AssignString(FUN_00658ad0_arg* pkItem, char* pcKey, GO val);
 };
@@ -3377,7 +3396,7 @@ extern unsigned int _data_011c16bc;
 // pdb: NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::SetValue | BSFaceGenManager.obj | retail, vtable slot, high
 // pdb params: pkItem, pcKey, val
 // pdb locals: uiLen
-void __thiscall FUN_00658ad0_class::AssignString(FUN_00658ad0_arg* pkItem, char* pcKey, GO val)
+void __thiscall NiTStringTemplateMap_View12::AssignString(FUN_00658ad0_arg* pkItem, char* pcKey, GO val)
 {
     if (*((unsigned char*)this + 0x10) != 0)
     {
@@ -3393,17 +3412,18 @@ void __thiscall FUN_00658ad0_class::AssignString(FUN_00658ad0_arg* pkItem, char*
     pkItem->m_8 = &val;
 }
 
-struct FUN_00658bb0 : FUN_00658d30_class
+struct BSTCaseInsensitiveStringMap_View7 : NiTStringMap_View3 // src: XBOX_DEBUG_PDB 0x8286de58 (old: FUN_00658bb0)
 {
-    ~FUN_00658bb0();
+    ~BSTCaseInsensitiveStringMap_View7();
 };
 
 // @fnv 0x00658bb0
+// src: XBOX_DEBUG_PDB 0x8286de58
 // pdb: BSTCaseInsensitiveStringMap<NiPointer<BSFaceGenModelMap::Entry> >::~BSTCaseInsensitiveStringMap<NiPointer<BSFaceGenModelMap::Entry> > | BSFaceGenManager.obj | debug, call graph (shared callers), medium
-FUN_00658bb0::~FUN_00658bb0()
+BSTCaseInsensitiveStringMap_View7::~BSTCaseInsensitiveStringMap_View7()
 {
-    *(void**)this = &DAT_01065870;
-    FUN_00658d30_class::ForwardCall_00658d30();
+    *(void**)this = &g_BSTCaseInsensitiveStringMap_vftable;
+    NiTStringMap_View3::NiTStringMap_Destructor();
 }
 
 struct FUN_0065d240_class
@@ -3437,7 +3457,7 @@ void FUN_0065d560_Class::ClearAndFreeBuffer()
 {
     if (*(int*)((char*)this + 0xc) != 0)
     {
-        ((FUN_0065de00_Class*)this)->ForwardCall_0065de00(*(int*)((char*)this + 0xc), *(int*)((char*)this + 0x10));
+        ((std_vector_View101*)this)->_Destroy(*(int*)((char*)this + 0xc), *(int*)((char*)this + 0x10));
         ((FUN_0064df10_helper*)((char*)this + 8))
             ->deallocate(*(void**)((char*)this + 0xc),
                          (*(int*)((char*)this + 0x14) - *(int*)((char*)this + 0xc)) / 0x34);
@@ -3447,13 +3467,13 @@ void FUN_0065d560_Class::ClearAndFreeBuffer()
     *(int*)((char*)this + 0x14) = 0;
 }
 
-struct FUN_0065da00_class
+struct std_vector_View100 // src: XBOX_DEBUG_PDB 0x82876098 (old: FUN_0065da00_class)
 {
-    void ReleaseStorage_0065da00();
+    void std_vector__Tidy_8();
 };
 // @fnv 0x0065da00
-// src: GUESS 0x0065da00 (confidence: medium)
-void FUN_0065da00_class::ReleaseStorage_0065da00()
+// src: XBOX_DEBUG_PDB 0x82876098
+void std_vector_View100::std_vector__Tidy_8()
 {
     if (*(int*)((char*)this + 0xc) != 0)
     {
@@ -3477,7 +3497,7 @@ struct FUN_0065dbd0_Class
 // src: GUESS 0x0065dbd0 (confidence: low)
 int FUN_0065dbd0_Class::ForwardCall_0065dbd0()
 {
-    return ((FUN_0065e050_Holder*)((char*)this + 8))->UpdateState_0065e050();
+    return ((FUN_0065e050_Holder*)((char*)this + 8))->std_allocator_max_size_5();
 }
 
 struct FUN_0065dc40_Class
@@ -3487,7 +3507,7 @@ struct FUN_0065dc40_Class
 // @fnv 0x0065dc40
 int FUN_0065dc40_Class::CallNestedMethod()
 {
-    return ((FUN_0065e080_S*)((char*)this + 8))->ComputeValue_0065e080();
+    return ((FUN_0065e080_S*)((char*)this + 8))->std_allocator_max_size_6();
 }
 
 struct FUN_0065de60_Class
@@ -3514,14 +3534,14 @@ struct FUN_0065def0_class
 // src: GUESS 0x0065def0 (confidence: low)
 unsigned int FUN_0065def0_class::ForwardCall_0065def0()
 {
-    return ((S_0065e140*)((char*)this + 8))->ComputeValue_0065e140();
+    return ((std_allocator_View8*)((char*)this + 8))->max_size();
 }
 
 // @fnv 0x0065eb30
 // src: GUESS 0x0065eb30 (confidence: low)
 void* __cdecl Runtime_ForwardCall_0065eb30(unsigned int a)
 {
-    return ((FUN_0065eca0_class*)a)->FUN_0065eca0(0);
+    return ((FffTriStatMorphS*)a)->ScalarDeletingDestructor(0);
 }
 
 struct CIdvFilenameDestructorHelper
@@ -3576,24 +3596,24 @@ unsigned int FUN_0065f6e0_Class::GetNestedValue()
 }
 
 extern const char DAT_0104f2ac;
-struct FUN_00404eb0
+struct AutoMemContext_View3 // src: XBOX_DEBUG_PDB 0x824a7ff8 (old: FUN_00404eb0)
 {
     int state;
-    FUN_00404eb0(int memContext, int overridable, const char* source, int aiLine);
-    ~FUN_00404eb0();
+    AutoMemContext_View3(int memContext, int overridable, const char* source, int aiLine);
+    ~AutoMemContext_View3();
 };
 struct FUN_00508050
 {
     float FUN_00508050_value();
 };
-struct FUN_00559450
+struct BSStringT_View50 // src: XBOX_DEBUG_PDB 0x824a1420 (old: FUN_00559450)
 {
     FUN_00508050* FUN_00559450_value();
 };
-struct FUN_006427c0_Class
+struct Sun_View // src: XBOX_DEBUG_PDB 0x8283ba20 (old: FUN_006427c0_Class)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
-    FUN_00559450 unk28;
+    BSStringT_View50 unk28;
     float Sun_GetSunOcclusionPercent();
 };
 // Returns the value from the object obtained via unk28, or 0.0f if that object is null.
@@ -3601,9 +3621,9 @@ struct FUN_006427c0_Class
 // src: COMMUNITY 0x006427c0
 // pdb: Sun::GetSunOcclusionPercent | Sun.obj | debug, upstream name already matches, high
 // pdb locals: tempMemContext, paccum
-float FUN_006427c0_Class::Sun_GetSunOcclusionPercent()
+float Sun_View::Sun_GetSunOcclusionPercent()
 {
-    FUN_00404eb0 scope(0x21, 1, &DAT_0104f2ac, 0x235);
+    AutoMemContext_View3 scope(0x21, 1, &DAT_0104f2ac, 0x235);
     FUN_00508050* value = unk28.FUN_00559450_value();
     if (value)
         return value->FUN_00508050_value();
@@ -3642,30 +3662,30 @@ struct Value_006428b0
     unsigned int unk68;
     float unk6c;
 };
-struct Link_006428b0
+struct NiAVObject_View70 // src: XBOX_RETAIL_PDB 0x82214a80 (old: Link_006428b0)
 {
-    Value_006428b0* FUN_00a59d30();
+    Value_006428b0* NiAVObject_GetProperty();
 };
-struct Container_006428b0
+struct BSStringT_View38 // src: XBOX_DEBUG_PDB 0x824a1420 (old: Container_006428b0)
 {
-    Link_006428b0* Modelloader_GetReferencedThis(int index);
+    NiAVObject_View70* Modelloader_GetReferencedThis(int index);
 };
-struct Object_006428b0
+struct Sun_View5 // src: XBOX_RETAIL_PDB 0x824470e0 (old: Object_006428b0)
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10;
-    Container_006428b0 unk14;
+    BSStringT_View38 unk14;
     float GetLinkedValueFloat();
 };
 // Looks up the value at container index 3, and if its FUN_00441110 result is 13, returns that value's unk6c float; otherwise returns 0.0f.
 // @fnv 0x006428b0
 // pdb: Sun::GetIntensity | Sun.obj | debug, object-file run extension, low
 // pdb locals: pshadeProperty
-float Object_006428b0::GetLinkedValueFloat()
+float Sun_View5::GetLinkedValueFloat()
 {
     Value_006428b0* value =
-        (unk14.Modelloader_GetReferencedThis(3)->FUN_00a59d30() == 0 ? false
-                                                    : unk14.Modelloader_GetReferencedThis(3)->FUN_00a59d30()->FUN_00441110() == 13)
-            ? unk14.Modelloader_GetReferencedThis(3)->FUN_00a59d30()
+        (unk14.Modelloader_GetReferencedThis(3)->NiAVObject_GetProperty() == 0 ? false
+                                                    : unk14.Modelloader_GetReferencedThis(3)->NiAVObject_GetProperty()->FUN_00441110() == 13)
+            ? unk14.Modelloader_GetReferencedThis(3)->NiAVObject_GetProperty()
             : 0;
     if (value)
         return value->unk6c;
@@ -3674,7 +3694,7 @@ float Object_006428b0::GetLinkedValueFloat()
 
 extern double DAT_010356d8;
 extern double DAT_01012060;
-float __cdecl FUN_00476b70(float afMin, float afMax);
+float __cdecl RandomFloat_2(float afMin, float afMax);
 
 // @fnv 0x006429e0
 // src: XBOX_PDB 0x006429e0
@@ -3684,23 +3704,23 @@ float __cdecl FUN_00476b70(float afMin, float afMax);
 float __cdecl AiFormulas_RandomHour(float afMin, float afMax)
 {
     float lo2 = (afMin > afMax) ? afMax + DAT_010356d8 : afMax;
-    float r = FUN_00476b70(afMin, lo2);
+    float r = RandomFloat_2(afMin, lo2);
     float s = r - DAT_010356d8;
     r = s >= DAT_01012060 ? s : r;
     return r;
 }
 
-extern Setting g_011cddec;
-extern Setting originalRuntimeFloatSetting112;
-extern Setting originalRuntimeFloatSetting117;
-extern Setting originalRuntimeFloatSetting113;
+extern Setting fDispTargetCharBase; // src: XBOX_RETAIL_PDB 0x8301520c (old: g_011cddec)
+extern Setting fDispTargetCharMult; // src: XBOX_RETAIL_PDB 0x83015218 (old: originalRuntimeFloatSetting112)
+extern Setting fDispTargetCharOffset; // src: XBOX_RETAIL_PDB 0x83015290 (old: originalRuntimeFloatSetting117)
+extern Setting fDispTargetKarmaMult; // src: XBOX_RETAIL_PDB 0x83015224 (old: originalRuntimeFloatSetting113)
 extern Setting originalRuntimeFloatSetting114;
-extern Setting g_011cdc28;
-extern Setting g_011cdfa8;
-extern Setting g_011cddc4;
-extern Setting g_011cd890;
-extern Setting originalRuntimeFloatSetting116;
-extern Setting g_011cd438;
+extern Setting fDispActorRespMult; // src: XBOX_RETAIL_PDB 0x8301523c (old: g_011cdc28)
+extern Setting fDispTargetRaceMult; // src: XBOX_RETAIL_PDB 0x83015248 (old: g_011cdfa8)
+extern Setting fDispTargetFactionMult; // src: XBOX_RETAIL_PDB 0x83015254 (old: g_011cddc4)
+extern Setting fDispTargetFactionRankBase; // src: XBOX_RETAIL_PDB 0x83015260 (old: g_011cd890)
+extern Setting fDispTargetWeaponBase; // src: XBOX_RETAIL_PDB 0x83015278 (old: originalRuntimeFloatSetting116)
+extern Setting fDispTargetDiseaseBase; // src: XBOX_RETAIL_PDB 0x83015284 (old: g_011cd438)
 
 // Sums base, a level-scaled term, and several setting-weighted terms (some skipped when flag is set) plus extra, returning the total.
 // @fnv 0x00642a60
@@ -3712,52 +3732,52 @@ int AiFormulas_GetActorDispositiontoTarget(int aiActorBaseDisp, int aiCharismaTa
                  bool abcreature)
 {
     int total = 0;
-    int levelPart6 = (int)(*g_011cddec.Float() +
-                           *originalRuntimeFloatSetting112.Float() * (aiCharismaTarget - *originalRuntimeFloatSetting117.Float()));
+    int levelPart6 = (int)(*fDispTargetCharBase.Float() +
+                           *fDispTargetCharMult.Float() * (aiCharismaTarget - *fDispTargetCharOffset.Float()));
     int part2 = 0;
     if (!abcreature)
     {
-        part2 = (int)(*originalRuntimeFloatSetting113.Float() * aiKarmaTarget *
-                      (*originalRuntimeFloatSetting114.Float() + *g_011cdc28.Float() * aiResponActor));
+        part2 = (int)(*fDispTargetKarmaMult.Float() * aiKarmaTarget *
+                      (*originalRuntimeFloatSetting114.Float() + *fDispActorRespMult.Float() * aiResponActor));
     }
-    int part3 = (int)*g_011cdfa8.Float() * aiRaceReactionTarget;
-    int part4 = (int)(aiFactionReactionTarget * *g_011cddc4.Float() * (*g_011cd890.Float() + aiFactionRankTarget * *g_011cddc4.Float()));
+    int part3 = (int)*fDispTargetRaceMult.Float() * aiRaceReactionTarget;
+    int part4 = (int)(aiFactionReactionTarget * *fDispTargetFactionMult.Float() * (*fDispTargetFactionRankBase.Float() + aiFactionRankTarget * *fDispTargetFactionMult.Float()));
     int part5 = 0;
     if (!abcreature)
     {
-        part5 = (int)*originalRuntimeFloatSetting116.Float() * aiWeaponStatusTarget;
+        part5 = (int)*fDispTargetWeaponBase.Float() * aiWeaponStatusTarget;
     }
-    int part9 = (int)*g_011cd438.Float() * aiDiseaseStatusTarget;
+    int part9 = (int)*fDispTargetDiseaseBase.Float() * aiDiseaseStatusTarget;
     total = aiActorBaseDisp + levelPart6 + part2 + part3 + part4 + part5 + part9 + aiTargetMod;
     return total;
 }
 
 extern Setting DAT_011cdf78;
-extern Setting DAT_011cdf44;
-extern Setting DAT_011cde50;
-extern Setting DAT_011cdce8;
+extern Setting fAVDPoisonResistEnduranceMult; // src: XBOX_RETAIL_PDB 0x83016068 (old: DAT_011cdf44)
+extern Setting fAVDRadResistEnduranceOffset; // src: XBOX_RETAIL_PDB 0x8301608c (old: DAT_011cde50)
+extern Setting fAVDRadResistEnduranceMult; // src: XBOX_RETAIL_PDB 0x83016080 (old: DAT_011cdce8)
 
-struct FUN_0066ef50_Class
+struct ActorValueOwner_View4 // src: XBOX_RETAIL_PDB 0x82471da0 (old: FUN_0066ef50_Class)
 {
-    double FUN_0066ef50(int aiWhich);
+    double ActorValueOwner_GetClampedActorFloatValue(int aiWhich);
 };
 
-// Returns a scaled value from the actor's FUN_0066ef50(7) plus a setting, multiplied by another setting, depending on the action (0x13 or 0x14); otherwise 0.
+// Returns a scaled value from the actor's ActorValueOwner_GetClampedActorFloatValue(7) plus a setting, multiplied by another setting, depending on the action (0x13 or 0x14); otherwise 0.
 // @fnv 0x00643e40
 // src: COMMUNITY 0x00643e40
 // pdb: AiFormulas::AVDeriveResistance | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: apActor, aiWhich
 // pdb locals: fresult
-float __cdecl AiFormulas_AVDeriveResistance(FUN_0066ef50_Class* apActor, int aiWhich)
+float __cdecl AiFormulas_AVDeriveResistance(ActorValueOwner_View4* apActor, int aiWhich)
 {
     float result = 0.0f;
     switch (aiWhich)
     {
     case 0x13:
-        result = (float)((apActor->FUN_0066ef50(7) + *DAT_011cdf78.Float()) * *DAT_011cdf44.Float());
+        result = (float)((apActor->ActorValueOwner_GetClampedActorFloatValue(7) + *DAT_011cdf78.Float()) * *fAVDPoisonResistEnduranceMult.Float());
         break;
     case 0x14:
-        result = (float)((apActor->FUN_0066ef50(7) + *DAT_011cde50.Float()) * *DAT_011cdce8.Float());
+        result = (float)((apActor->ActorValueOwner_GetClampedActorFloatValue(7) + *fAVDRadResistEnduranceOffset.Float()) * *fAVDRadResistEnduranceMult.Float());
         break;
     }
     return result;
@@ -3780,7 +3800,7 @@ unsigned char FUN_00644350_cls::IsGreaterThan(FUN_00644350_cls* other)
     return (m_8 == other->m_8) ? ((m_iWordAt04 > other->m_iWordAt04) ? 1 : 0) : ((m_8 > other->m_8) ? 1 : 0);
 }
 
-struct AVOwnerStub_646400
+struct ActorValueOwner_View // src: XBOX_RETAIL_PDB 0x82471da0 (old: AVOwnerStub_646400)
 {
     virtual float GetAV0(int index);
     virtual float GetBaseAV(int index);
@@ -3789,18 +3809,18 @@ struct AVOwnerStub_646400
     float GetScaledAV(int aiWhich);
 };
 
-struct FloatSetting_646400
+struct Setting_View34 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: FloatSetting_646400)
 {
     float* Float();
 };
 
-extern FloatSetting_646400 originalRuntimeFloatSetting762;
-extern FloatSetting_646400 originalRuntimeFloatSetting763;
-extern FloatSetting_646400 g_011ce78c;
-extern FloatSetting_646400 g_011ce064;
-extern FloatSetting_646400 g_011ceecc;
-extern FloatSetting_646400 gs_011cecd0;
-extern FloatSetting_646400 gs_011ce808;
+extern Setting_View34 originalRuntimeFloatSetting762;
+extern Setting_View34 fKnockdownCurrentHealthThreshold; // src: XBOX_RETAIL_PDB 0x83017db0 (old: originalRuntimeFloatSetting763)
+extern Setting_View34 fKnockdownAgilBase; // src: XBOX_RETAIL_PDB 0x83017204 (old: g_011ce78c)
+extern Setting_View34 fKnockdownAgilMult; // src: XBOX_RETAIL_PDB 0x83017210 (old: g_011ce064)
+extern Setting_View34 fKnockdownDamageBase; // src: XBOX_RETAIL_PDB 0x8301721c (old: g_011ceecc)
+extern Setting_View34 gs_011cecd0;
+extern Setting_View34 fKnockdownChance; // src: XBOX_RETAIL_PDB 0x83017234 (old: gs_011ce808)
 unsigned int DialogueRandom();
 
 // @fnv 0x00646400
@@ -3808,7 +3828,7 @@ unsigned int DialogueRandom();
 // pdb: CombatFormulas::CheckKnockdown | CombatFormulas.obj | retail, object-file run extension, low
 // pdb params: apActor, aiDamage
 // pdb locals: fcurrentHealth, bresult, fnewHealth, fpercentage, fmodAgility, fdamage, fchance, fagility, idieRoll
-bool ActorValueOwner_ShouldDamageKnockdownTarget(AVOwnerStub_646400* owner, int value)
+bool ActorValueOwner_ShouldDamageKnockdownTarget(ActorValueOwner_View* owner, int value)
 {
     bool result2 = false;
     float current4 = owner->GetCurAV(16);
@@ -3827,15 +3847,15 @@ bool ActorValueOwner_ShouldDamageKnockdownTarget(AVOwnerStub_646400* owner, int 
             {
                 float curPct = value / current4;
                 curPct = curPct * 100.0;
-                if (curPct > *originalRuntimeFloatSetting763.Float())
+                if (curPct > *fKnockdownCurrentHealthThreshold.Float())
                 {
                     float skill5 = owner->GetScaledAV(10) * 10.0;
-                    float denom4 = *g_011ce78c.Float() + *g_011ce064.Float() * skill5;
-                    float numer2 = *g_011ceecc.Float() + *gs_011cecd0.Float() * value;
+                    float denom4 = *fKnockdownAgilBase.Float() + *fKnockdownAgilMult.Float() * skill5;
+                    float numer2 = *fKnockdownDamageBase.Float() + *gs_011cecd0.Float() * value;
                     float chance7 = numer2 / denom4;
-                    if (chance7 >= *gs_011ce808.Float())
+                    if (chance7 >= *fKnockdownChance.Float())
                     {
-                        chance7 = *gs_011ce808.Float();
+                        chance7 = *fKnockdownChance.Float();
                     }
                     chance7 = chance7 * 1000.0;
                     int roll = DialogueRandom() % 1000;
@@ -3896,12 +3916,12 @@ class SettingValue
     float* GetValue();
 };
 
-extern SettingValue g_011cee24;
-extern SettingValue g_011cf314;
-extern SettingValue g_011ced28;
-extern SettingValue g_011ceb38;
+extern SettingValue fBloodSplatterCountBase; // src: XBOX_RETAIL_PDB 0x83017c3c (old: g_011cee24)
+extern SettingValue fBloodSplatterCountDamageBase; // src: XBOX_RETAIL_PDB 0x83017c48 (old: g_011cf314)
+extern SettingValue fBloodSplatterCountDamageMult; // src: XBOX_RETAIL_PDB 0x83017c54 (old: g_011ced28)
+extern SettingValue fBloodSplatterCountRandomMargin; // src: XBOX_RETAIL_PDB 0x83017c60 (old: g_011ceb38)
 
-float __cdecl FUN_00476b70(float afMin, float afMax);
+float __cdecl RandomFloat_2(float afMin, float afMax);
 int __cdecl BSMAX_00647b70(int a, int b);
 
 // @fnv 0x00647ae0
@@ -3910,9 +3930,9 @@ int __cdecl BSMAX_00647b70(int a, int b);
 // pdb locals: itotal, fbase, fdamage, frandom
 int __cdecl ComputeScaledSettingSum(float scale)
 {
-    float v5 = *g_011cee24.GetValue();
-    float v2 = *g_011cf314.GetValue() + scale * *g_011ced28.GetValue();
-    float v4 = FUN_00476b70(-(*g_011ceb38.GetValue()), *g_011ceb38.GetValue());
+    float v5 = *fBloodSplatterCountBase.GetValue();
+    float v2 = *fBloodSplatterCountDamageBase.GetValue() + scale * *fBloodSplatterCountDamageMult.GetValue();
+    float v4 = RandomFloat_2(-(*fBloodSplatterCountRandomMargin.GetValue()), *fBloodSplatterCountRandomMargin.GetValue());
     int r = BSMAX_00647b70(0, (int)(v5 + v2 + v4));
     return r;
 }
@@ -3929,21 +3949,21 @@ float __cdecl ScaleByInverseRatio(float fValue, float fScaledValue, float afSubt
     return fValue * fFactor;
 }
 
-struct S_00648ea0_Setting
+struct Setting_View49 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: S_00648ea0_Setting)
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Setting_Float_2();
 };
 
-extern S_00648ea0_Setting DAT_011d0c90;
-extern S_00648ea0_Setting DAT_011d07c0;
-extern S_00648ea0_Setting DAT_011d1110;
-extern S_00648ea0_Setting DAT_011d0a24;
-extern S_00648ea0_Setting DAT_011d00f0;
+extern Setting_View49 fSpeechChallengeMultiplier; // src: XBOX_RETAIL_PDB 0x830196a0 (old: DAT_011d0c90)
+extern Setting_View49 fSpeechChallengeSpeechBase; // src: XBOX_RETAIL_PDB 0x830196b8 (old: DAT_011d07c0)
+extern Setting_View49 DAT_011d1110;
+extern Setting_View49 DAT_011d0a24;
+extern Setting_View49 fSpeechAutoSuccessThreshold; // src: XBOX_RETAIL_PDB 0x83019694 (old: DAT_011d00f0)
 
 extern double DAT_01017a40;
 extern double DAT_01011588;
 
-// Computes a weighted product of two normalized values and returns it scaled by DAT_01017a40, clamped to 100 when it exceeds the DAT_011d00f0 threshold.
+// Computes a weighted product of two normalized values and returns it scaled by DAT_01017a40, clamped to 100 when it exceeds the fSpeechAutoSuccessThreshold threshold.
 // @fnv 0x00648ea0
 // src: XBOX_DEBUG_PDB 0x00648ea0
 // pdb: GamePlayFormulas::GetSpeechChallengeChance | GamePlayFormulas.obj | debug, call graph, high
@@ -3958,15 +3978,15 @@ int __cdecl GamePlayFormulas_GetSpeechChallengeChance(float afPlayerSpeech, floa
     float product3;
     int result;
 
-    normalized9 = 1.0 + *DAT_011d0c90.Setting_Float_00403e20() * (afPlayerSpeech - *DAT_011d07c0.Setting_Float_00403e20()) / DAT_01017a40;
-    normalized8 = 1.0 + *DAT_011d1110.Setting_Float_00403e20() * (afTargetDisposition - *DAT_011d0a24.Setting_Float_00403e20()) / DAT_01017a40;
+    normalized9 = 1.0 + *fSpeechChallengeMultiplier.Setting_Float_2() * (afPlayerSpeech - *fSpeechChallengeSpeechBase.Setting_Float_2()) / DAT_01017a40;
+    normalized8 = 1.0 + *DAT_011d1110.Setting_Float_2() * (afTargetDisposition - *DAT_011d0a24.Setting_Float_2()) / DAT_01017a40;
 
     weightInt2 = 100 - aiTopicDifficulty;
     weightFactor = weightInt2 / DAT_01017a40;
 
     product3 = normalized9 * normalized8 * weightFactor;
 
-    if (product3 > *DAT_011d00f0.Setting_Float_00403e20())
+    if (product3 > *fSpeechAutoSuccessThreshold.Setting_Float_2())
     {
         result = 100;
     }
@@ -3978,19 +3998,19 @@ int __cdecl GamePlayFormulas_GetSpeechChallengeChance(float afPlayerSpeech, floa
     return result;
 }
 
-extern int DAT_011d5744;
+extern int BSFaceGenAnimationData_pTag; // src: XBOX_RETAIL_PDB 0x8306d704 (old: DAT_011d5744)
 
 // @fnv 0x006499d0
 // src: COMMUNITY 0x006499d0
 int __cdecl Get_Ni_FAD()
 {
-    return DAT_011d5744;
+    return BSFaceGenAnimationData_pTag;
 }
 
 extern double DAT_01012060;
 extern double DAT_01012070;
 
-struct FUN_0064bda0_Class
+struct BSFaceGenAnimationData_View4 // src: XBOX_RETAIL_PDB 0x8244fbd8 (old: FUN_0064bda0_Class)
 {
     virtual void vf00();
     virtual void vf04();
@@ -4002,11 +4022,11 @@ struct FUN_0064bda0_Class
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3c();
     virtual void vf40();
     virtual void vf44();
@@ -4015,7 +4035,7 @@ struct FUN_0064bda0_Class
     virtual void vf50();
     virtual void vf54();
     virtual void vf58();
-    virtual void vf5c();
+    virtual void hkpCharacterMotion_applyForce();
     virtual void vf60();
     virtual void vf64();
     virtual void vf68();
@@ -4037,87 +4057,87 @@ struct FUN_0064bda0_Class
 // @fnv 0x0064bda0
 // pdb: BSFaceGenAnimationData::GetCurrentExpression | BSFaceGenAnimationData.obj | retail, upstream name already matches, high
 // pdb locals: fgreatestFVal, mostSignificantExpression, eexp, fval
-inline void FUN_0064bda0_Class::vf00()
+inline void BSFaceGenAnimationData_View4::vf00()
 {}
-inline void FUN_0064bda0_Class::vf04()
+inline void BSFaceGenAnimationData_View4::vf04()
 {}
-inline void FUN_0064bda0_Class::vf08()
+inline void BSFaceGenAnimationData_View4::vf08()
 {}
-inline void FUN_0064bda0_Class::vf0c()
+inline void BSFaceGenAnimationData_View4::vf0c()
 {}
-inline void FUN_0064bda0_Class::vf10()
+inline void BSFaceGenAnimationData_View4::vf10()
 {}
-inline void FUN_0064bda0_Class::vf14()
+inline void BSFaceGenAnimationData_View4::vf14()
 {}
-inline void FUN_0064bda0_Class::vf18()
+inline void BSFaceGenAnimationData_View4::vf18()
 {}
-inline void FUN_0064bda0_Class::vf1c()
+inline void BSFaceGenAnimationData_View4::vf1c()
 {}
-inline void FUN_0064bda0_Class::vf20()
+inline void BSFaceGenAnimationData_View4::vf20()
 {}
-inline void FUN_0064bda0_Class::vf24()
+inline void BSFaceGenAnimationData_View4::vf24()
 {}
-inline void FUN_0064bda0_Class::vf28()
+inline void BSFaceGenAnimationData_View4::NiGPUProgramCache_Clear()
 {}
-inline void FUN_0064bda0_Class::vf2c()
+inline void BSFaceGenAnimationData_View4::vf2c()
 {}
-inline void FUN_0064bda0_Class::vf30()
+inline void BSFaceGenAnimationData_View4::vf30()
 {}
-inline void FUN_0064bda0_Class::vf34()
+inline void BSFaceGenAnimationData_View4::vf34()
 {}
-inline void FUN_0064bda0_Class::vf38()
+inline void BSFaceGenAnimationData_View4::PrintInfo()
 {}
-inline void FUN_0064bda0_Class::vf3c()
+inline void BSFaceGenAnimationData_View4::vf3c()
 {}
-inline void FUN_0064bda0_Class::vf40()
+inline void BSFaceGenAnimationData_View4::vf40()
 {}
-inline void FUN_0064bda0_Class::vf44()
+inline void BSFaceGenAnimationData_View4::vf44()
 {}
-inline void FUN_0064bda0_Class::vf48()
+inline void BSFaceGenAnimationData_View4::vf48()
 {}
-inline void FUN_0064bda0_Class::vf4c()
+inline void BSFaceGenAnimationData_View4::vf4c()
 {}
-inline void FUN_0064bda0_Class::vf50()
+inline void BSFaceGenAnimationData_View4::vf50()
 {}
-inline void FUN_0064bda0_Class::vf54()
+inline void BSFaceGenAnimationData_View4::vf54()
 {}
-inline void FUN_0064bda0_Class::vf58()
+inline void BSFaceGenAnimationData_View4::vf58()
 {}
-inline void FUN_0064bda0_Class::vf5c()
+inline void BSFaceGenAnimationData_View4::hkpCharacterMotion_applyForce()
 {}
-inline void FUN_0064bda0_Class::vf60()
+inline void BSFaceGenAnimationData_View4::vf60()
 {}
-inline void FUN_0064bda0_Class::vf64()
+inline void BSFaceGenAnimationData_View4::vf64()
 {}
-inline void FUN_0064bda0_Class::vf68()
+inline void BSFaceGenAnimationData_View4::vf68()
 {}
-inline void FUN_0064bda0_Class::vf6c()
+inline void BSFaceGenAnimationData_View4::vf6c()
 {}
-inline void FUN_0064bda0_Class::vf70()
+inline void BSFaceGenAnimationData_View4::vf70()
 {}
-inline void FUN_0064bda0_Class::vf74()
+inline void BSFaceGenAnimationData_View4::vf74()
 {}
-inline void FUN_0064bda0_Class::vf78()
+inline void BSFaceGenAnimationData_View4::vf78()
 {}
-inline void FUN_0064bda0_Class::vf7c()
+inline void BSFaceGenAnimationData_View4::vf7c()
 {}
-inline void FUN_0064bda0_Class::vf80()
+inline void BSFaceGenAnimationData_View4::vf80()
 {}
-inline void FUN_0064bda0_Class::vf84()
+inline void BSFaceGenAnimationData_View4::vf84()
 {}
-inline void FUN_0064bda0_Class::vf88()
+inline void BSFaceGenAnimationData_View4::vf88()
 {}
-inline void FUN_0064bda0_Class::vf8c()
+inline void BSFaceGenAnimationData_View4::vf8c()
 {}
-inline void FUN_0064bda0_Class::vf90()
+inline void BSFaceGenAnimationData_View4::vf90()
 {}
-inline float FUN_0064bda0_Class::vf94(int)
+inline float BSFaceGenAnimationData_View4::vf94(int)
 {
     return 0.0f;
 }
 
 // src: XBOX_PDB 0x0064bda0
-int __thiscall FUN_0064bda0_Class::BSFaceGenAnimationData_GetCurrentExpression()
+int __thiscall BSFaceGenAnimationData_View4::BSFaceGenAnimationData_GetCurrentExpression()
 {
     int result = -1;
 
@@ -4143,23 +4163,23 @@ int __thiscall FUN_0064bda0_Class::BSFaceGenAnimationData_GetCurrentExpression()
     return result;
 }
 
-struct FUN_0040fbf0_lock
+struct BSSpinLock // src: XBOX_DEBUG_PDB 0x824ba590 (old: FUN_0040fbf0_lock)
 {
     void BSSpinLock_Lock(int);
     void BSSpinLock_Unlock();
 };
-struct FUN_0064be40_shell
+struct BSFaceGenAnimationData_View // src: XBOX_RETAIL_PDB 0x8244fbd8 (old: FUN_0064be40_shell)
 {
     bool BSFaceGenAnimationData_UpdateEyeTracking(float afTime, int apHeadNode);
     int BSFaceGenAnimationData_GetCurrentExpression();
-    void FUN_0064bf90(int deltaY, float* deltaX, float* limit, float elapsed);
+    void ModifyEyeHeadingAndPitchBasedOnExpression(int deltaY, float* deltaX, float* limit, float elapsed);
     void SetEyeHeadingAndPitch(float x, float y);
 };
-struct FUN_00403e20_setting
+struct Setting_View13 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: FUN_00403e20_setting)
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern FUN_00403e20_setting DAT_011d5924;
+extern Setting_View13 BSFaceGenAnimationData_fTrackSpeed; // src: XBOX_RETAIL_PDB 0x8301d384 (old: DAT_011d5924)
 void __cdecl BSClamp_float(float* value, float minimum, float maximum);
 
 // @fnv 0x0064be40
@@ -4167,9 +4187,9 @@ void __cdecl BSClamp_float(float* value, float minimum, float maximum);
 // pdb: BSFaceGenAnimationData::UpdateEyeTracking | BSFaceGenAnimationData.obj | retail, upstream name already matches, high
 // pdb params: afTime, apHeadNode
 // pdb locals: bres, fexpModDesiredPitch, feyeHeadingDelta, feyePitchDelta, fexpModDesiredHeading, fmaxAbsEyeDeltaThisTime, mostSignificantExpression
-bool FUN_0064be40_shell::BSFaceGenAnimationData_UpdateEyeTracking(float afTime, int apHeadNode)
+bool BSFaceGenAnimationData_View::BSFaceGenAnimationData_UpdateEyeTracking(float afTime, int apHeadNode)
 {
-    ((FUN_0040fbf0_lock*)((char*)this + 0x1a0))->BSSpinLock_Lock(0);
+    ((BSSpinLock*)((char*)this + 0x1a0))->BSSpinLock_Lock(0);
     bool updateNeeded = !*(bool*)((char*)this + 0x18e);
     if (updateNeeded)
     {
@@ -4178,17 +4198,17 @@ bool FUN_0064be40_shell::BSFaceGenAnimationData_UpdateEyeTracking(float afTime, 
         float deltaX = *(float*)((char*)this + 0x150);
         float limit = *(float*)((char*)this + 0x154);
         if (deltaY < 15)
-            FUN_0064bf90(deltaY, &deltaX, &limit, afTime);
+            ModifyEyeHeadingAndPitchBasedOnExpression(deltaY, &deltaX, &limit, afTime);
         float desiredX = deltaX - *(float*)((char*)this + 0x140);
         float stage = limit - *(float*)((char*)this + 0x144);
-        float desiredY = *DAT_011d5924.Setting_Float_00403e20() * afTime;
+        float desiredY = *BSFaceGenAnimationData_fTrackSpeed.Setting_Float_2() * afTime;
         BSClamp_float(&desiredX, -desiredY, desiredY);
         BSClamp_float(&stage, -desiredY, desiredY);
         *(float*)((char*)this + 0x140) += desiredX;
         *(float*)((char*)this + 0x144) += stage;
         SetEyeHeadingAndPitch(*(float*)((char*)this + 0x140), *(float*)((char*)this + 0x144));
     }
-    ((FUN_0040fbf0_lock*)((char*)this + 0x1a0))->BSSpinLock_Unlock();
+    ((BSSpinLock*)((char*)this + 0x1a0))->BSSpinLock_Unlock();
     return updateNeeded;
 }
 
@@ -4234,21 +4254,21 @@ struct S_0064ccf0_Obj
     virtual int vfn_94();
     virtual int vfn_98();
 };
-struct S_0064ccf0_Base
+struct NiRefObject_View16 // src: XBOX_DEBUG_PDB 0x825b1fb8 (old: S_0064ccf0_Base)
 {
     int unk04;
-    S_0064ccf0_Base();
-    virtual ~S_0064ccf0_Base();
+    NiRefObject_View16();
+    virtual ~NiRefObject_View16();
 };
-struct S_0064ccf0_Ptr
+struct NiPointer_View82 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: S_0064ccf0_Ptr)
 {
     S_0064ccf0_Obj* unk00;
-    S_0064ccf0_Ptr(S_0064ccf0_Obj* p);
-    ~S_0064ccf0_Ptr();
-    S_0064ccf0_Ptr& operator=(S_0064ccf0_Obj* p);
+    NiPointer_View82(S_0064ccf0_Obj* p);
+    ~NiPointer_View82();
+    NiPointer_View82& operator=(S_0064ccf0_Obj* p);
     operator S_0064ccf0_Obj*() const;
 };
-struct S_0064ccf0_Member
+struct std_vector_View136 // src: XBOX_DEBUG_PDB 0x82874070 (old: S_0064ccf0_Member)
 {
     int unk00;
     int unk04;
@@ -4256,25 +4276,26 @@ struct S_0064ccf0_Member
     int unk0c;
     int unk10;
     int unk14;
-    S_0064ccf0_Member();
-    ~S_0064ccf0_Member();
+    std_vector_View136();
+    ~std_vector_View136();
 };
-struct FUN_0064ccf0 : S_0064ccf0_Base
+struct BSFaceGenImage_View : NiRefObject_View16 // src: EXE 0x010653c4 (old: FUN_0064ccf0)
 {
-    S_0064ccf0_Ptr unk08;
-    S_0064ccf0_Member unk0c;
+    NiPointer_View82 unk08;
+    std_vector_View136 unk0c;
     int unk24;
     int unk28;
-    FUN_0064ccf0(S_0064ccf0_Obj* a);
-    virtual ~FUN_0064ccf0();
+    BSFaceGenImage_View(S_0064ccf0_Obj* a);
+    virtual ~BSFaceGenImage_View();
 };
 // Stores the given object pointer and, if non-null, caches its vfn_94 and vfn_98 results in unk24 and unk28; otherwise zeroes both.
 // @fnv 0x0064ccf0
+// src: XBOX_RETAIL_PDB 0x82452158
 // pdb: std::vector<BSFaceGenRGBA,std::allocator<BSFaceGenRGBA> >::_Assign_n | BSFaceGenImage.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSFaceGenImage::BSFaceGenImage
 // pdb params: _Count, _Val
 // pdb locals: _Tmp
-FUN_0064ccf0::FUN_0064ccf0(S_0064ccf0_Obj* pObj) : unk08(0)
+BSFaceGenImage_View::BSFaceGenImage_View(S_0064ccf0_Obj* pObj) : unk08(0)
 {
     unk08 = pObj;
     if (unk08)
@@ -4339,9 +4360,9 @@ struct PairDword
     bool IsNotIdentical(PairDword* other);
 };
 
-extern "C" int __cdecl Object_DispatchIteratorRange_0064e380(int, int, int);
+extern "C" int __cdecl stdext_unchecked_copy(int, int, int);
 
-class FUN_0064dc50_cls
+class std_vector_View18 // src: XBOX_DEBUG_PDB 0x828503c8 (old: FUN_0064dc50_cls)
 {
   public:
     int m_iWordAt00;
@@ -4351,12 +4372,12 @@ class FUN_0064dc50_cls
     int m_10;
     PairDword* std_vector_float_std_allocator_float_Make_iter(PairDword* out, int a, int b);
     void ForwardToHelper(int a, int b);
-    PairDword UpdateState_0064dc50(int p1, int p2, int p3, int p4);
+    PairDword std_vector_erase_2(int p1, int p2, int p3, int p4);
 };
 
 // @fnv 0x0064dc50
-// src: GUESS 0x0064dc50 (confidence: low)
-PairDword FUN_0064dc50_cls::UpdateState_0064dc50(int p1, int p2, int p3, int p4)
+// src: XBOX_DEBUG_PDB 0x828503c8
+PairDword std_vector_View18::std_vector_erase_2(int p1, int p2, int p3, int p4)
 {
     PairDword B;
     PairDword A;
@@ -4364,7 +4385,7 @@ PairDword FUN_0064dc50_cls::UpdateState_0064dc50(int p1, int p2, int p3, int p4)
     std_vector_float_std_allocator_float_Make_iter(&A, p3, p4);
     if (B.IsNotIdentical(&A))
     {
-        int r = Object_DispatchIteratorRange_0064e380(A.b, m_10, B.b);
+        int r = stdext_unchecked_copy(A.b, m_10, B.b);
         ForwardToHelper(r, m_10);
         m_10 = r;
     }
@@ -4399,7 +4420,7 @@ struct Ret8
     }
 };
 
-class FUN_0064dcf0_cls
+class std_vector_View9 // src: XBOX_DEBUG_PDB 0x828503c8 (old: FUN_0064dcf0_cls)
 {
   public:
     Vec2i* GetFirst(Vec2i* out);
@@ -4410,7 +4431,7 @@ class FUN_0064dcf0_cls
 };
 
 // @fnv 0x0064dcf0
-void FUN_0064dcf0_cls::ApplyToCopy(int a1, const BlkVector4fView* pSource)
+void std_vector_View9::ApplyToCopy(int a1, const BlkVector4fView* pSource)
 {
     BlkVector4fView local2 = *pSource;
     Vec2i t7;
@@ -4435,11 +4456,11 @@ struct FUN_0064dda0_cls
     unsigned int m_iWordAt04;
     unsigned char __thiscall CheckValid();
     FUN_0064dda0_target* __thiscall GetTarget();
-    unsigned int __thiscall ProcessEntries_0064dda0();
+    unsigned int __thiscall std__Vector_const_iterator_OperatorMultiply();
 };
 // @fnv 0x0064dda0
-// src: GUESS 0x0064dda0 (confidence: low)
-unsigned int __thiscall FUN_0064dda0_cls::ProcessEntries_0064dda0()
+// src: GUESS 0x0064dda0 (confidence: high)
+unsigned int __thiscall FUN_0064dda0_cls::std__Vector_const_iterator_OperatorMultiply()
 {
     if (!CheckValid())
         FUN_00ec7c56();
@@ -4556,15 +4577,15 @@ struct FUN_0064e630_flag
 };
 
 // @fnv 0x0064e630
-// src: GUESS 0x0064e630 (confidence: low)
-extern "C" void __cdecl Range_ForwardWithCategoryAndFlags_0064e630(void* apFirst, void* apSecond, void* c, void* d)
+// src: GUESS 0x0064e630 (confidence: medium)
+extern "C" void __cdecl stdext__Unchecked_uninitialized_move_2(void* apFirst, void* apSecond, void* c, void* d)
 {
     FUN_0064e630_flag zeroFlag = {};
     unsigned char zz = std_Move_cat_unsigned_char(&c);
     ForwardToHandler(CallWithFlag((int*)&apFirst), CallWithFlag((int*)&apSecond), c, d, zz, zeroFlag.m_flag);
 }
 
-extern "C" void __cdecl Object_ProcessAndReturnValue_0064e860(void* a1, void* a2, void* a3, unsigned char a4, unsigned char a5,
+extern "C" void __cdecl std__Copy_backward_opt_2(void* a1, void* a2, void* a3, unsigned char a4, unsigned char a5,
                                      unsigned char a6);
 struct SpawnedFlagBox
 {
@@ -4572,13 +4593,13 @@ struct SpawnedFlagBox
 };
 
 // @fnv 0x0064e6c0
-// src: GUESS 0x0064e6c0 (confidence: low)
-extern "C" void __cdecl Object_DispatchIteratorRange_0064e6c0(void* a1, void* a2, void* a3, unsigned char a4)
+// src: GUESS 0x0064e6c0 (confidence: medium)
+extern "C" void __cdecl std__Move_backward_opt(void* a1, void* a2, void* a3, unsigned char a4)
 {
     SpawnedFlagBox flagA3 = {};
     unsigned char flagB;
     flagB = std_Move_cat_unsigned_char(&a1, &a3);
-    Object_ProcessAndReturnValue_0064e860(a1, a2, a3, a4, flagB, flagA3.v);
+    std__Copy_backward_opt_2(a1, a2, a3, a4, flagB, flagA3.v);
 }
 
 struct S_0064e860_Block
@@ -4603,8 +4624,8 @@ struct S_0064e860_TagC
 void* __cdecl CopyBlocksBackward(S_0064e860_Block* a, S_0064e860_Block* b, int c, S_0064e860_TagA t1,
                                  S_0064e860_TagB t2, S_0064e860_TagC t3);
 // @fnv 0x0064e860
-// src: GUESS 0x0064e860 (confidence: low)
-S_0064e860_Block* __cdecl Object_ProcessAndReturnValue_0064e860(S_0064e860_Block* first, S_0064e860_Block* last, S_0064e860_Block* dest)
+// src: GUESS 0x0064e860 (confidence: medium)
+S_0064e860_Block* __cdecl std__Copy_backward_opt_2(S_0064e860_Block* first, S_0064e860_Block* last, S_0064e860_Block* dest)
 {
     S_0064e860_Block* result = dest - (last - first);
     CopyBlocksBackward(first, last, CallWithFlag((int*)&dest), S_0064e860_TagA(), S_0064e860_TagB(), S_0064e860_TagC());
@@ -4626,7 +4647,7 @@ void __cdecl CopyConstructBlock(void* apDest, S_0064e8c0_Blk* src)
     new (mem) S_0064e8c0_Blk(*src);
 }
 
-extern "C" void __cdecl Object_ProcessEntries_0064e9c0(int a, int b, int c, int d, int e, int f);
+extern "C" void __cdecl std__Uninit_copy(int a, int b, int c, int d, int e, int f);
 
 struct FlagBox5317
 {
@@ -4634,15 +4655,15 @@ struct FlagBox5317
 };
 
 // @fnv 0x0064e920
-// src: GUESS 0x0064e920 (confidence: low)
-extern "C" void __cdecl Object_DispatchIteratorRange_0064e920(int a, int b, int c, int iFourth)
+// src: GUESS 0x0064e920 (confidence: medium)
+extern "C" void __cdecl stdext_unchecked_uninitialized_copy(int a, int b, int c, int iFourth)
 {
     FlagBox5317 flag1 = {};
     unsigned char flag2 = std_Move_cat_unsigned_char((void*)&a, (void*)&c);
-    Object_ProcessEntries_0064e9c0(CallWithFlag((int*)&a), CallWithFlag((int*)&b), c, iFourth, flag2, flag1.v);
+    std__Uninit_copy(CallWithFlag((int*)&a), CallWithFlag((int*)&b), c, iFourth, flag2, flag1.v);
 }
 
-struct FUN_0064fcd0_Other
+struct BSFaceGenKeyframeMultiple_View // src: XBOX_DEBUG_PDB 0x8279f188 (old: FUN_0064fcd0_Other)
 {
     virtual int v00();
     virtual int v01();
@@ -4652,7 +4673,7 @@ struct FUN_0064fcd0_Other
     float __thiscall BSFaceGenKeyframeMultiple_GetQuantity(unsigned int index);
 };
 
-struct FUN_0064fcd0_Self
+struct BSFaceGenKeyframeMultiple_View2 // src: XBOX_RETAIL_PDB 0x82453288 (old: FUN_0064fcd0_Self)
 {
     virtual int v00();
     virtual int v01();
@@ -4680,7 +4701,7 @@ struct FUN_0064fcd0_Self
     int unk0c;
     unsigned int m_uiItemCount;
     void __thiscall SetQuantity_0064a4d0(unsigned int index, float value);
-    FUN_0064fcd0_Self* __thiscall CopyFrom(FUN_0064fcd0_Other* aOther);
+    BSFaceGenKeyframeMultiple_View2* __thiscall CopyFrom(BSFaceGenKeyframeMultiple_View* aOther);
 };
 
 // If the other object's v01 matches, copies its v03, its FUN_0044edb0(1) result and each FUN_005dd4e0 value into this object, then returns this.
@@ -4688,7 +4709,7 @@ struct FUN_0064fcd0_Self
 // pdb: BSFaceGenKeyframeMultiple::operator= | BSFaceGenKeyframe.obj | retail, call graph, high
 // pdb params: aOther
 // pdb locals: i
-FUN_0064fcd0_Self* FUN_0064fcd0_Self::CopyFrom(FUN_0064fcd0_Other* aOther)
+BSFaceGenKeyframeMultiple_View2* BSFaceGenKeyframeMultiple_View2::CopyFrom(BSFaceGenKeyframeMultiple_View* aOther)
 {
     if (this->v01() != aOther->v01())
     {
@@ -4708,20 +4729,21 @@ struct FUN_00438af0_cls
     void FUN_00438af0();
 };
 
-struct FUN_0064fe10_cls
+struct BSFaceGenModelMap_View3 // src: EXE 0x01065678 (old: FUN_0064fe10_cls)
 {
     virtual void unk00();
-    FUN_00658bb0 m_04;
+    BSTCaseInsensitiveStringMap_View7 m_04;
 
-    virtual ~FUN_0064fe10_cls();
+    virtual ~BSFaceGenModelMap_View3();
 };
 
 // Destructor that calls FUN_00438af0 on the member at m_04.
 // @fnv 0x0064fe10
+// src: XBOX_DEBUG_PDB 0x82856ae8
 // pdb: NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> > | BSFaceGenManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSFaceGenModelMap::~BSFaceGenModelMap
 // pdb params: uiHashSize, bCopy
-FUN_0064fe10_cls::~FUN_0064fe10_cls()
+BSFaceGenModelMap_View3::~BSFaceGenModelMap_View3()
 {
     reinterpret_cast<FUN_00438af0_cls*>(&m_04)->FUN_00438af0();
 }
@@ -4735,16 +4757,17 @@ struct PathingSolutionBase
     {}
 };
 
-struct FUN_00650100 : PathingSolutionBase
+struct BSFaceGenModelMap_Entry : PathingSolutionBase // src: EXE 0x0106569c (old: FUN_00650100)
 {
     NiPointer<PathingSolution> m_pPathingSolution;
-    FUN_00650100();
+    BSFaceGenModelMap_Entry();
 };
 
 // Constructs a PathingSolutionHolder, initialising its PathingSolution pointer to null.
 // @fnv 0x00650100
+// src: XBOX_DEBUG_PDB 0x82856d80
 // pdb: BSFaceGenModelMap::Entry::Entry | BSFaceGenManager.obj | debug, object-file gap fill, medium
-FUN_00650100::FUN_00650100() : m_pPathingSolution(0)
+BSFaceGenModelMap_Entry::BSFaceGenModelMap_Entry() : m_pPathingSolution(0)
 {}
 
 struct S_006503b0_Elem;
@@ -4763,7 +4786,7 @@ struct S_006503b0_Elem
     S_006503b0_Slot slot08;
     int FUN_00726070();
 };
-struct S_006503b0_List
+struct NiTMapBase_View4 // src: XBOX_DEBUG_PDB 0x82b75690 (confidence: medium) (old: S_006503b0_List)
 {
     int FUN_004b9ba0();
     void NiTMap_Ptr_GetNext(int* pos, int* out, S_006503b0_Slot* slot);
@@ -4771,10 +4794,10 @@ struct S_006503b0_List
 };
 void __cdecl BSFaceGenManager_LockFaceGenAccess();
 void __cdecl BSFaceGenManager_UnlockFaceGenAccess();
-struct S_006503b0_Owner
+struct BSFaceGenModelMap_View4 // src: XBOX_RETAIL_PDB 0x82458df8 (old: S_006503b0_Owner)
 {
     int unk00;
-    S_006503b0_List list04;
+    NiTMapBase_View4 list04;
     void BSFaceGenModelMap_RemoveAllUnusedModels();
 };
 // Iterates list04, removing each item whose nested slot reports 1, then calls FUN_00652140 and FUN_00652190 around the loop.
@@ -4782,7 +4805,7 @@ struct S_006503b0_Owner
 // src: COMMUNITY 0x006503b0
 // pdb: BSFaceGenModelMap::RemoveAllUnusedModels | BSFaceGenManager.obj | retail, upstream name already matches, high
 // pdb locals: spentry, pkey, itr
-void S_006503b0_Owner::BSFaceGenModelMap_RemoveAllUnusedModels()
+void BSFaceGenModelMap_View4::BSFaceGenModelMap_RemoveAllUnusedModels()
 {
     BSFaceGenManager_LockFaceGenAccess();
     int pos2 = list04.FUN_004b9ba0();
@@ -4892,13 +4915,13 @@ struct FUN_00657c50_cls
     void* __thiscall Get1(void* out);
     Holder_657c50* __thiscall Get3(void* out, void* a, void* x);
     void __thiscall Apply(int a, int b, int c, int d);
-    void* __thiscall UpdateState_00657c50(void* a, EntryPosition b, int c, int d);
+    void* __thiscall std_vector_insert(void* a, EntryPosition b, int c, int d);
 };
 
 // @fnv 0x00657c50
-// src: GUESS 0x00657c50 (confidence: low)
+// src: GUESS 0x00657c50 (confidence: high)
 // pdb: std::vector<FanLinCtlS,std::allocator<FanLinCtlS> >::_Tidy | BSFaceGenManager.obj | debug, object-file run extension, low
-void* FUN_00657c50_cls::UpdateState_00657c50(void* a, EntryPosition pair, int c, int d)
+void* FUN_00657c50_cls::std_vector_insert(void* a, EntryPosition pair, int c, int d)
 {
     Blk_657c50 t14;
     int t12;
@@ -4960,7 +4983,7 @@ bool FUN_00657cd0_cls::ReserveEntries(unsigned int idx)
     return true;
 }
 
-struct FUN_00657d50_cls
+struct std_vector_View86 // src: XBOX_DEBUG_PDB 0x8286bcd0 (old: FUN_00657d50_cls)
 {
     int m_00;
     int m_04;
@@ -4968,12 +4991,12 @@ struct FUN_00657d50_cls
     int m_0c;
     int m_10;
     int m_14;
-    void __thiscall UpdateState_00657d50();
+    void __thiscall std_vector__Tidy();
 };
 
-struct FUN_00657d50_callee_a
+struct std_vector_View85 // src: XBOX_DEBUG_PDB 0x8286c268 (old: FUN_00657d50_callee_a)
 {
-    void __thiscall ForwardCall_00657ff0(int a1, int a2);
+    void __thiscall _Destroy(int a1, int a2);
 };
 
 struct FUN_00657d50_callee_b
@@ -4982,14 +5005,14 @@ struct FUN_00657d50_callee_b
 };
 
 // @fnv 0x00657d50
-// src: GUESS 0x00657d50 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8286bcd0
 // pdb: std::_Vector_val<FanLinCtlS,std::allocator<FanLinCtlS> >::~_Vector_val<FanLinCtlS,std::allocator<FanLinCtlS> > | BSFaceGenManager.obj | debug, object-file run extension, low
 // pdb locals: _Alproxy
-void FUN_00657d50_cls::UpdateState_00657d50()
+void std_vector_View86::std_vector__Tidy()
 {
     if (m_0c != 0)
     {
-        reinterpret_cast<FUN_00657d50_callee_a*>(this)->ForwardCall_00657ff0(m_0c, m_10);
+        reinterpret_cast<std_vector_View85*>(this)->_Destroy(m_0c, m_10);
         reinterpret_cast<FUN_00657d50_callee_b*>(&m_08)->FUN_0064df10(m_0c, (m_14 - m_0c) / 60);
     }
     m_0c = 0;
@@ -5014,13 +5037,13 @@ struct FUN_00657dd0_cls
     char* m_10;
     char* m_14;
     unsigned int GetCount();
-    bool UpdateState_00657dd0(unsigned int index);
+    bool std_vector__Buy(unsigned int index);
 };
 
 // @fnv 0x00657dd0
-// src: GUESS 0x00657dd0 (confidence: low)
+// src: GUESS 0x00657dd0 (confidence: high)
 // pdb: std::vector<FanFgResidualS,std::allocator<FanFgResidualS> >::_Tidy | BSFaceGenManager.obj | debug, object-file run extension, low
-bool FUN_00657dd0_cls::UpdateState_00657dd0(unsigned int index)
+bool FUN_00657dd0_cls::std_vector__Buy(unsigned int index)
 {
     m_0c = 0;
     m_10 = 0;
@@ -5211,11 +5234,11 @@ extern "C" void __cdecl Array_AllocateElements60Checked(int aiValue, int aiUnuse
     FormHeap_Allocate(aiValue * 60);
 }
 
-class Base_b9895
+class std_vector_View76 // src: XBOX_DEBUG_PDB 0x8250eec8 (old: Base_b9895)
 {
   public:
-    Base_b9895();
-    ~Base_b9895();
+    std_vector_View76();
+    ~std_vector_View76();
 
     int m_00;
     int m_04;
@@ -5225,7 +5248,7 @@ class Base_b9895
     int m_14;
 };
 
-class FUN_00659000 : public Base_b9895
+class FR2MatrixVTC_View5 : public std_vector_View76 // src: XBOX_DEBUG_PDB 0x8286e850 (old: FUN_00659000)
 {
   public:
     void unk_Alloc(int size);
@@ -5233,21 +5256,22 @@ class FUN_00659000 : public Base_b9895
     int m_18;
     int m_1c;
 
-    FUN_00659000(int a, int b);
+    FR2MatrixVTC_View5(int a, int b);
 };
 
 // Initializes the base, stores the two arguments in m_18 and m_1c, then allocates m_1c * m_18 bytes via unk_Alloc.
 // @fnv 0x00659000
+// src: XBOX_DEBUG_PDB 0x8286e850
 // pdb: FR2MatrixVTC<float>::FR2MatrixVTC<float> | BSFaceGenManager.obj | debug, object-file run extension, low
 // pdb params: nr, nc
-FUN_00659000::FUN_00659000(int aiFirst, int aiSecond) : Base_b9895()
+FR2MatrixVTC_View5::FR2MatrixVTC_View5(int aiFirst, int aiSecond) : std_vector_View76()
 {
     m_18 = aiFirst;
     m_1c = aiSecond;
     unk_Alloc(m_1c * m_18);
 }
 
-struct FUN_0065cd70_Elem
+struct std_vector_View56 // src: XBOX_DEBUG_PDB 0x82874500 (old: FUN_0065cd70_Elem)
 {
     int unk00;
     int unk04;
@@ -5257,21 +5281,22 @@ struct FUN_0065cd70_Elem
     int unk14;
 
     void ClearAllElements();
-    ~FUN_0065cd70_Elem();
+    ~std_vector_View56();
 };
 
-struct FUN_00659600
+struct EGMData_View2 // src: XBOX_RETAIL_PDB 0x82462f80 (old: FUN_00659600)
 {
     int unk00;
-    FUN_0065cd70_Elem m_aiIndexedValues[2];
+    std_vector_View56 m_aiIndexedValues[2];
 
-    ~FUN_00659600();
+    ~EGMData_View2();
 };
 
 // @fnv 0x00659600
+// src: XBOX_RETAIL_PDB 0x82462f80
 // pdb: EGTData::EGTData | BSFaceGenModel.obj | debug, object-file run extension, low
 // pdb params: apEGTFilename
-FUN_00659600::~FUN_00659600()
+EGMData_View2::~EGMData_View2()
 {
     m_aiIndexedValues[0].ClearAllElements();
     m_aiIndexedValues[1].ClearAllElements();
@@ -5301,23 +5326,24 @@ struct PacketScope
     ~PacketScope();
 };
 void __cdecl fffReadEgtFile(PacketScope* fname, void* basisKey, PacketEntry* symm, PacketEntry* asym);
-struct FUN_00659670
+struct EGTData_View2 // src: XBOX_DEBUG_PDB 0x8286fad8 (old: FUN_00659670)
 {
     unsigned int mode;
     PacketEntry entries[2];
-    FUN_00659670(unsigned int selector);
+    EGTData_View2(unsigned int selector);
 };
 // Constructs a PacketScope from selector and calls FUN_00ab2640 with it, this, and the two entries.
 // @fnv 0x00659670
+// src: XBOX_DEBUG_PDB 0x8286fad8
 // pdb: EGTData::EGTData | BSFaceGenModel.obj | debug, object-file run extension, low
 // pdb params: aOther
-FUN_00659670::FUN_00659670(unsigned int selector)
+EGTData_View2::EGTData_View2(unsigned int selector)
 {
     PacketScope scope(selector);
     fffReadEgtFile(&scope, this, &entries[0], &entries[1]);
 }
 
-struct FUN_00659710_elem
+struct std_vector_View40 // src: XBOX_DEBUG_PDB 0x82874688 (old: FUN_00659710_elem)
 {
     int m_00;
     int m_04;
@@ -5326,21 +5352,22 @@ struct FUN_00659710_elem
     int m_10;
     int m_14;
     void Init();
-    ~FUN_00659710_elem();
+    ~std_vector_View40();
 };
 
-class FUN_00659710_cls
+class EGTData_View3 // src: XBOX_DEBUG_PDB 0x8286fbc8 (old: FUN_00659710_cls)
 {
   public:
     int m_00;
-    FUN_00659710_elem m_04[2];
-    ~FUN_00659710_cls();
+    std_vector_View40 m_04[2];
+    ~EGTData_View3();
 };
 
 // Destructor that calls Init on both elements of the m_04 array.
 // @fnv 0x00659710
+// src: XBOX_DEBUG_PDB 0x8286fbc8
 // pdb: EGTData::~EGTData | BSFaceGenModel.obj | debug, object-file run extension, low
-FUN_00659710_cls::~FUN_00659710_cls()
+EGTData_View3::~EGTData_View3()
 {
     m_04[0].Init();
     m_04[1].Init();
@@ -5362,47 +5389,49 @@ struct FUN_0065cfb0
 {
     ~FUN_0065cfb0();
 };
-struct FUN_0065c7c0 : FUN_0065cfb0
+struct std_vector_View44 : FUN_0065cfb0 // src: XBOX_DEBUG_PDB 0x828740b0 (old: FUN_0065c7c0)
 {
-    ~FUN_0065c7c0();
+    ~std_vector_View44();
     void ClearStorage();
 };
 // @fnv 0x0065c7c0
+// src: XBOX_DEBUG_PDB 0x828740b0
 // pdb: std::vector<FutVect4TC<int>,std::allocator<FutVect4TC<int> > >::~vector<FutVect4TC<int>,std::allocator<FutVect4TC<int> > > | BSFaceGenModel.obj | debug, object-file gap fill, medium
-FUN_0065c7c0::~FUN_0065c7c0()
+std_vector_View44::~std_vector_View44()
 {
     ClearStorage();
 }
 
 // Container default constructor: base storage takes a default allocator, then reserve nothing.
 
-class C5C820Allocator
+class NiPoint3_View176 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: C5C820Allocator)
 {
   public:
-    C5C820Allocator();
-    C5C820Allocator(const C5C820Allocator& kOther);
+    NiPoint3_View176();
+    NiPoint3_View176(const NiPoint3_View176& kOther);
 };
 
 class C5C820Storage
 {
   public:
-    C5C820Storage(C5C820Allocator kAlloc);
+    C5C820Storage(NiPoint3_View176 kAlloc);
     ~C5C820Storage();
     void* m_pFirst;
     void* m_pLast;
     void* m_pRecordEnd;
 };
 
-class FUN_0065c820 : public C5C820Storage
+class std_vector_View45 : public C5C820Storage // src: XBOX_DEBUG_PDB 0x828740e0 (old: FUN_0065c820)
 {
   public:
-    FUN_0065c820();
+    std_vector_View45();
     void Buy(unsigned int uiCapacity);
 };
 
 // @fnv 0x0065c820
+// src: XBOX_DEBUG_PDB 0x828740e0
 // pdb: std::vector<FR2Vect2TC<float>,std::allocator<FR2Vect2TC<float> > >::vector<FR2Vect2TC<float>,std::allocator<FR2Vect2TC<float> > > | BSFaceGenModel.obj | debug, call graph, medium
-FUN_0065c820::FUN_0065c820() : C5C820Storage(C5C820Allocator())
+std_vector_View45::std_vector_View45() : C5C820Storage(NiPoint3_View176())
 {
     Buy(0);
 }
@@ -5413,15 +5442,16 @@ struct FUN_0065cfb0_base
     ~FUN_0065cfb0_base();
 };
 
-struct FUN_0065c890_cls : FUN_0065cfb0_base
+struct std_vector_View46 : FUN_0065cfb0_base // src: XBOX_DEBUG_PDB 0x82874120 (old: FUN_0065c890_cls)
 {
     void ClearAndFree();
-    ~FUN_0065c890_cls();
+    ~std_vector_View46();
 };
 
 // @fnv 0x0065c890
+// src: XBOX_DEBUG_PDB 0x82874120
 // pdb: std::vector<FR2Vect2TC<float>,std::allocator<FR2Vect2TC<float> > >::~vector<FR2Vect2TC<float>,std::allocator<FR2Vect2TC<float> > > | BSFaceGenModel.obj | debug, object-file gap fill, medium
-FUN_0065c890_cls::~FUN_0065c890_cls()
+std_vector_View46::~std_vector_View46()
 {
     ClearAndFree();
 }
@@ -5433,17 +5463,18 @@ class ScopeBase_c960
     int unk04;
 };
 
-class FUN_0065c960_cls : public ScopeBase_c960
+class std_vector_View47 : public ScopeBase_c960 // src: XBOX_DEBUG_PDB 0x82874190 (old: FUN_0065c960_cls)
 {
   public:
-    ~FUN_0065c960_cls();
+    ~std_vector_View47();
     void unk08();
 };
 
 // Destructor that calls unk08 on the object before base destruction.
 // @fnv 0x0065c960
+// src: XBOX_DEBUG_PDB 0x82874190
 // pdb: std::vector<FffTriVtxLabelS,std::allocator<FffTriVtxLabelS> >::~vector<FffTriVtxLabelS,std::allocator<FffTriVtxLabelS> > | BSFaceGenModel.obj | debug, object-file gap fill, medium
-FUN_0065c960_cls::~FUN_0065c960_cls()
+std_vector_View47::~std_vector_View47()
 {
     this->unk08();
 }
@@ -5452,41 +5483,43 @@ struct Mem_65ca30
 {
     ~Mem_65ca30();
 };
-struct FUN_0065ca30
+struct std_vector_View49 // src: XBOX_DEBUG_PDB 0x82874200 (old: FUN_0065ca30)
 {
     Mem_65ca30 m_mem;
-    void ReleaseStorage_0065d460();
-    ~FUN_0065ca30();
+    void std_vector__Tidy_5();
+    ~std_vector_View49();
 };
 // @fnv 0x0065ca30
+// src: XBOX_DEBUG_PDB 0x82874200
 // pdb: std::vector<FffTriSurfLabelS,std::allocator<FffTriSurfLabelS> >::~vector<FffTriSurfLabelS,std::allocator<FffTriSurfLabelS> > | BSFaceGenModel.obj | debug, object-file gap fill, medium
-FUN_0065ca30::~FUN_0065ca30()
+std_vector_View49::~std_vector_View49()
 {
-    ReleaseStorage_0065d460();
+    std_vector__Tidy_5();
 }
 
-struct FUN_006815c0
+struct NiPoint3_View // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_006815c0)
 {
     int unk00;
-    FUN_006815c0();
-    FUN_006815c0(const FUN_006815c0&);
+    NiPoint3_View();
+    NiPoint3_View(const NiPoint3_View&);
 };
 struct FUN_0065d3a0
 {
-    FUN_0065d3a0(FUN_006815c0 value);
+    FUN_0065d3a0(NiPoint3_View value);
     ~FUN_0065d3a0();
 };
-struct FUN_0065ca90 : FUN_0065d3a0
+struct std_vector_View50 : FUN_0065d3a0 // src: XBOX_DEBUG_PDB 0x82874230 (old: FUN_0065ca90)
 {
-    FUN_0065ca90();
-    void __thiscall AllocateElementStorage_0065d4e0(int value);
+    std_vector_View50();
+    void __thiscall std_vector__Buy_3(int value);
 };
 // Constructs the base with a default value and initializes the object by calling FUN_0065d4e0 with 0.
 // @fnv 0x0065ca90
+// src: XBOX_DEBUG_PDB 0x82874230
 // pdb: std::vector<FffTriDiffMorphS,std::allocator<FffTriDiffMorphS> >::vector<FffTriDiffMorphS,std::allocator<FffTriDiffMorphS> > | BSFaceGenModel.obj | debug, call graph, medium
-FUN_0065ca90::FUN_0065ca90() : FUN_0065d3a0(FUN_006815c0())
+std_vector_View50::std_vector_View50() : FUN_0065d3a0(NiPoint3_View())
 {
-    AllocateElementStorage_0065d4e0(0);
+    std_vector__Buy_3(0);
 }
 
 namespace fnv_0065cb00 {
@@ -5494,14 +5527,15 @@ struct FUN_0065cfb0
 {
     ~FUN_0065cfb0();
 };
-struct FUN_0065cb00 : FUN_0065cfb0
+struct std_vector_View51 : FUN_0065cfb0 // src: XBOX_DEBUG_PDB 0x82874270 (old: FUN_0065cb00)
 {
     void ClearAndFreeBuffer();
-    ~FUN_0065cb00();
+    ~std_vector_View51();
 };
 // @fnv 0x0065cb00
+// src: XBOX_DEBUG_PDB 0x82874270
 // pdb: std::vector<FffTriDiffMorphS,std::allocator<FffTriDiffMorphS> >::~vector<FffTriDiffMorphS,std::allocator<FffTriDiffMorphS> > | BSFaceGenModel.obj | debug, object-file gap fill, medium
-FUN_0065cb00::~FUN_0065cb00()
+std_vector_View51::~std_vector_View51()
 {
     ClearAndFreeBuffer();
 }
@@ -5509,34 +5543,35 @@ FUN_0065cb00::~FUN_0065cb00()
 
 // Container default constructor: base storage takes a default allocator, then reserve nothing.
 
-class C5CB60Allocator
+class NiPoint3_View177 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: C5CB60Allocator)
 {
   public:
-    C5CB60Allocator();
-    C5CB60Allocator(const C5CB60Allocator& kOther);
+    NiPoint3_View177();
+    NiPoint3_View177(const NiPoint3_View177& kOther);
 };
 
 class C5CB60Storage
 {
   public:
-    C5CB60Storage(C5CB60Allocator kAlloc);
+    C5CB60Storage(NiPoint3_View177 kAlloc);
     ~C5CB60Storage();
     void* m_pFirst;
     void* m_pLast;
     void* m_pRecordEnd;
 };
 
-class FUN_0065cb60 : public C5CB60Storage
+class std_vector_View52 : public C5CB60Storage // src: XBOX_DEBUG_PDB 0x828742a0 (old: FUN_0065cb60)
 {
   public:
-    FUN_0065cb60();
+    std_vector_View52();
     void Buy(unsigned int uiCapacity);
 };
 
 // Constructs the storage with a default allocator and calls Buy(0) to initialise it.
 // @fnv 0x0065cb60
+// src: XBOX_DEBUG_PDB 0x828742a0
 // pdb: std::vector<FffTriStatMorphS,std::allocator<FffTriStatMorphS> >::vector<FffTriStatMorphS,std::allocator<FffTriStatMorphS> > | BSFaceGenModel.obj | debug, call graph, medium
-FUN_0065cb60::FUN_0065cb60() : C5CB60Storage(C5CB60Allocator())
+std_vector_View52::std_vector_View52() : C5CB60Storage(NiPoint3_View177())
 {
     Buy(0);
 }
@@ -5546,15 +5581,16 @@ struct FUN_0065cfb0
 {
     ~FUN_0065cfb0();
 };
-struct FUN_0065cbd0 : FUN_0065cfb0
+struct std_vector_View93 : FUN_0065cfb0 // src: XBOX_DEBUG_PDB 0x828742e0 (old: FUN_0065cbd0)
 {
-    ~FUN_0065cbd0();
+    ~std_vector_View93();
 };
 // Destructor that calls FUN_0065d660 on this object.
 // @fnv 0x0065cbd0
-FUN_0065cbd0::~FUN_0065cbd0()
+// src: XBOX_DEBUG_PDB 0x828742e0
+std_vector_View93::~std_vector_View93()
 {
-    ((FUN_0065d660_Class*)this)->ReleaseStorage_0065d660();
+    ((std_vector_View98*)this)->std_vector__Tidy_6();
 }
 }  // namespace fnv_0065cbd0
 
@@ -5563,16 +5599,17 @@ struct FUN_0065cfb0_Base
     ~FUN_0065cfb0_Base();
 };
 
-struct FUN_0065cd10 : FUN_0065cfb0_Base
+struct std_vector_View55 : FUN_0065cfb0_Base // src: XBOX_DEBUG_PDB 0x82874500 (old: FUN_0065cd10)
 {
-    void ReleaseStorage_0065d860();
-    ~FUN_0065cd10();
+    void std_vector__Tidy_7();
+    ~std_vector_View55();
 };
 
 // @fnv 0x0065cd10
-FUN_0065cd10::~FUN_0065cd10()
+// src: XBOX_DEBUG_PDB 0x82874500
+std_vector_View55::~std_vector_View55()
 {
-    ReleaseStorage_0065d860();
+    std_vector__Tidy_7();
 }
 
 struct B65CD70ConstIterator
@@ -5586,7 +5623,7 @@ struct B65CD70Iterator : public B65CD70ConstIterator
 };
 
 // clear(): erase(begin(), end())
-class B65CD70Vector
+class std_vector_View12 // src: XBOX_DEBUG_PDB 0x82875b48 (old: B65CD70Vector)
 {
   public:
     B65CD70Iterator begin();
@@ -5601,33 +5638,34 @@ class B65CD70Vector
 // src: GUESS 0x0065cd70 (confidence: high)
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string<char,std::char_traits<char>,std::allocator<char> > | TESObject.obj | debug, call graph (shared callers), low
 // pdb params: _Ptr
-void B65CD70Vector::ClearAllElements()
+void std_vector_View12::ClearAllElements()
 {
     erase(begin(), end());
 }
 
 namespace fnv_0065cdd0 {
-struct FUN_006815c0
+struct NiPoint3_View // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_006815c0)
 {
     int value;
-    FUN_006815c0();
-    FUN_006815c0(const FUN_006815c0&);
+    NiPoint3_View();
+    NiPoint3_View(const NiPoint3_View&);
 };
 struct FUN_0065d3a0
 {
-    FUN_0065d3a0(FUN_006815c0 value);
+    FUN_0065d3a0(NiPoint3_View value);
     ~FUN_0065d3a0();
-    void __thiscall ProcessAndReturnValue_0065d980(int value);
+    void __thiscall std_vector__Buy_5(int value);
 };
-struct FUN_0065cdd0 : FUN_0065d3a0
+struct std_vector_View95 : FUN_0065d3a0 // src: XBOX_DEBUG_PDB 0x82874648 (old: FUN_0065cdd0)
 {
-    FUN_0065cdd0();
+    std_vector_View95();
 };
 // Constructs the base with a default value and then calls FUN_0065d980 with 0.
 // @fnv 0x0065cdd0
-FUN_0065cdd0::FUN_0065cdd0() : FUN_0065d3a0(FUN_006815c0())
+// src: XBOX_DEBUG_PDB 0x82874648
+std_vector_View95::std_vector_View95() : FUN_0065d3a0(NiPoint3_View())
 {
-    ProcessAndReturnValue_0065d980(0);
+    std_vector__Buy_5(0);
 }
 }  // namespace fnv_0065cdd0
 
@@ -5640,18 +5678,19 @@ class C65CE40List
     int unk04;
 };
 
-class FUN_0065ce40 : public C65CE40List
+class std_vector_View57 : public C65CE40List // src: XBOX_DEBUG_PDB 0x82874688 (old: FUN_0065ce40)
 {
   public:
-    ~FUN_0065ce40();
+    ~std_vector_View57();
 
     void RemoveAll();
 };
 
 // Destructor that calls RemoveAll to clear the list's contents.
 // @fnv 0x0065ce40
+// src: XBOX_DEBUG_PDB 0x82874688
 // pdb: std::vector<FffModeTexS,std::allocator<FffModeTexS> >::begin | BSFaceGenModel.obj | debug, object-file run extension, low
-FUN_0065ce40::~FUN_0065ce40()
+std_vector_View57::~std_vector_View57()
 {
     RemoveAll();
 }
@@ -5662,7 +5701,7 @@ struct FNVPair8
     unsigned int hi;
 };
 
-class FUN_0065cef0_cls
+class std_vector_View13 // src: XBOX_RETAIL_PDB 0x824622e0 (confidence: medium) (old: FUN_0065cef0_cls)
 {
   public:
     FNVPair8* CallWithSelf(FNVPair8* out);
@@ -5675,7 +5714,7 @@ class FUN_0065cef0_cls
 // @fnv 0x0065cef0
 // src: XBOX_PDB 0x0065cef0
 // pdb: std::vector<FffModeTexS,std::allocator<FffModeTexS> >::clear | BSFaceGenModel.obj | debug, object-file run extension, low
-void FUN_0065cef0_cls::std_vector_FffModeTexS_std_allocator_FffModeTexS_clear()
+void std_vector_View13::std_vector_FffModeTexS_std_allocator_FffModeTexS_clear()
 {
     FNVPair8 tmpA3;
     FNVPair8 x;
@@ -5844,13 +5883,13 @@ struct FUN_0065d2b0_cls
     int m_10;
     int m_14;
     unsigned int GetCount();
-    bool UpdateState_0065d2b0(int n);
+    bool std_vector__Buy_2(int n);
 };
 
 // Resets the three fields, then either calls ThrowVectorTooLong when the count is below n or allocates n and sets the range from the result.
 // @fnv 0x0065d2b0
-// src: GUESS 0x0065d2b0 (confidence: low)
-bool FUN_0065d2b0_cls::UpdateState_0065d2b0(int aiCount)
+// src: GUESS 0x0065d2b0 (confidence: high)
+bool FUN_0065d2b0_cls::std_vector__Buy_2(int aiCount)
 {
     m_iThirdValue = 0;
     m_10 = 0;
@@ -5937,14 +5976,14 @@ class FUN_0065d4e0_cls
     unsigned int m_14;
 
     unsigned int GetCount();
-    bool AllocateElementStorage_0065d4e0(unsigned int n);
+    bool std_vector__Buy_3(unsigned int n);
 };
 
 void FUN_0065d4e0_GrowFail();
 
 // @fnv 0x0065d4e0
-// src: GUESS 0x0065d4e0 (confidence: medium)
-bool FUN_0065d4e0_cls::AllocateElementStorage_0065d4e0(unsigned int n)
+// src: GUESS 0x0065d4e0 (confidence: high)
+bool FUN_0065d4e0_cls::std_vector__Buy_3(unsigned int n)
 {
     m_0c = 0;
     m_10 = 0;
@@ -6024,9 +6063,9 @@ struct FNVPair8
     bool Compare(FNVPair8* other);
 };
 
-extern "C" unsigned int __cdecl Runtime_UpdateState_0065e1f0(unsigned int a, unsigned int b, unsigned int c);
+extern "C" unsigned int __cdecl stdext_unchecked_copy_2(unsigned int a, unsigned int b, unsigned int c);
 
-class FUN_0065d740_cls
+class std_vector_View19 // src: XBOX_DEBUG_PDB 0x82875b48 (old: FUN_0065d740_cls)
 {
   public:
     unsigned int unk00;
@@ -6035,13 +6074,13 @@ class FUN_0065d740_cls
     unsigned int unk0C;
     unsigned int m_10;
     void std_vector_float_std_allocator_float_Make_iter(FNVPair8* out, unsigned int a, unsigned int b);
-    void ForwardCall_0065df10(unsigned int a, unsigned int b);
-    FNVPair8* ProcessAndReturnValue_0065d740(FNVPair8* out, unsigned int a, unsigned int b, unsigned int c, unsigned int d);
+    void _Destroy(unsigned int a, unsigned int b);
+    FNVPair8* std_vector_erase_3(FNVPair8* out, unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 };
 
 // @fnv 0x0065d740
-// src: GUESS 0x0065d740 (confidence: low)
-FNVPair8* FUN_0065d740_cls::ProcessAndReturnValue_0065d740(FNVPair8* out, unsigned int a, unsigned int b, unsigned int c, unsigned int d)
+// src: XBOX_DEBUG_PDB 0x82875b48
+FNVPair8* std_vector_View19::std_vector_erase_3(FNVPair8* out, unsigned int a, unsigned int b, unsigned int c, unsigned int d)
 {
     FNVPair8 local1;
     FNVPair8 local7;
@@ -6050,8 +6089,8 @@ FNVPair8* FUN_0065d740_cls::ProcessAndReturnValue_0065d740(FNVPair8* out, unsign
     std_vector_float_std_allocator_float_Make_iter(&local7, c, d);
     if (local1.Compare(&local7))
     {
-        unsigned int t = Runtime_UpdateState_0065e1f0(local7.hi, m_10, local1.hi);
-        ForwardCall_0065df10(t, m_10);
+        unsigned int t = stdext_unchecked_copy_2(local7.hi, m_10, local1.hi);
+        _Destroy(t, m_10);
         m_10 = t;
     }
     *out = local1;
@@ -6142,13 +6181,13 @@ struct D980Vector
     D980Elem* _Myend;
 
     unsigned int max_size();
-    bool ProcessAndReturnValue_0065d980(unsigned int _Capacity);
+    bool std_vector__Buy_5(unsigned int _Capacity);
 };
 
 // Resets the vector's pointers, then allocates _Capacity elements via _Alval, setting _Myfirst, _Mylast and _Myend; returns false for zero capacity.
 // @fnv 0x0065d980
-// src: GUESS 0x0065d980 (confidence: low)
-bool D980Vector::ProcessAndReturnValue_0065d980(unsigned int _Capacity)
+// src: GUESS 0x0065d980 (confidence: high)
+bool D980Vector::std_vector__Buy_5(unsigned int _Capacity)
 {
     _Myfirst = 0;
     _Mylast = 0;
@@ -6198,14 +6237,14 @@ FUN_0065dae0_cls* __thiscall FUN_0065dae0_cls::FaceGenData_Iterator_IncBy6()
     return this;
 }
 
-struct FUN_0065e0e0_cls
+struct std_allocator_View5 // src: XBOX_DEBUG_PDB 0x83021938 (old: FUN_0065e0e0_cls)
 {
-    unsigned int ComputeValue_0065e0e0();
+    unsigned int max_size();
 };
 
 // @fnv 0x0065e0e0
-// src: GUESS 0x0065e0e0 (confidence: low)
-unsigned int FUN_0065e0e0_cls::ComputeValue_0065e0e0()
+// src: XBOX_DEBUG_PDB 0x83021938
+unsigned int std_allocator_View5::max_size()
 {
     unsigned int count = 0x4ec4ec4;
     return count > 0 ? count : 1;
@@ -6278,8 +6317,8 @@ class bad_alloc
 }
 
 // @fnv 0x0065e430
-// src: GUESS 0x0065e430 (confidence: low)
-void* __cdecl Runtime_UpdateState_0065e430(unsigned int count)
+// src: GUESS 0x0065e430 (confidence: high)
+void* __cdecl std__Allocate_3(unsigned int count)
 {
     if (count <= 0u)
         count = 0;
@@ -6359,8 +6398,8 @@ extern "C" void* __cdecl FormHeap_Allocate(unsigned int size);
 extern "C" int DAT_01140ef8;
 
 // @fnv 0x0065e5e0
-// src: GUESS 0x0065e5e0 (confidence: low)
-void* __cdecl Object_ProcessAndReturnValue_0065e5e0(unsigned int n)
+// src: XBOX_RETAIL_PDB 0x8281dfe0
+void* __cdecl std__Allocate_4(unsigned int n)
 {
     FUN_0065e5e0_Hldr h;
 
@@ -6396,8 +6435,8 @@ int __cdecl FormHeap_Allocate(unsigned int size);
 void __stdcall FUN_00ec7894(FUN_0065e670_cls* obj, char* msg);
 
 // @fnv 0x0065e670
-// src: GUESS 0x0065e670 (confidence: low)
-void __cdecl Runtime_UpdateState_0065e670(unsigned int count, int unused)
+// src: XBOX_RETAIL_PDB 0x82461140
+void __cdecl std__Allocate_5(unsigned int count, int unused)
 {
     if (count <= 0)
     {
@@ -6425,8 +6464,8 @@ struct LengthErrB9739
 };
 
 // @fnv 0x0065e700
-// src: GUESS 0x0065e700 (confidence: medium)
-void* __cdecl Object_AllocateElementStorage_0065e700(unsigned int count)
+// src: XBOX_DEBUG_PDB 0x8287bd18
+void* __cdecl std__Allocate_6(unsigned int count)
 {
     if (count <= 0)
     {
@@ -6454,17 +6493,17 @@ struct EmptyTag
 {
 };
 int __cdecl CallWithFlag(int*);
-int __cdecl Object_ProcessEntries_0065eac0(int, int, int, EmptyTag, EmptyTag, EmptyTag);
+int __cdecl std__Copy_opt_6(int, int, int, EmptyTag, EmptyTag, EmptyTag);
 // @fnv 0x0065e7c0
-// src: GUESS 0x0065e7c0 (confidence: low)
-int __cdecl Object_ProcessAndReturnValue_0065e7c0(int first, int last, int destination)
+// src: GUESS 0x0065e7c0 (confidence: medium)
+int __cdecl std__Copy_opt_4(int first, int last, int destination)
 {
     int result = ((last - first) / 88) * 88 + destination;
     {
         EmptyTag firstZero = {};
         EmptyTag secondZero = {};
         EmptyTag option;
-        Object_ProcessEntries_0065eac0(first, last, CallWithFlag(&destination), option, secondZero, firstZero);
+        std__Copy_opt_6(first, last, CallWithFlag(&destination), option, secondZero, firstZero);
     }
     return result;
 }
@@ -6476,17 +6515,18 @@ class FUN_0065f060_base
     int unk04;
 };
 
-class FUN_0065f060 : public FUN_0065f060_base
+class std_vector_View58 : public FUN_0065f060_base // src: XBOX_DEBUG_PDB 0x8286c090 (old: FUN_0065f060)
 {
   public:
-    ~FUN_0065f060();
+    ~std_vector_View58();
     void unk08();
 };
 
 // Destructor that calls unk08() on this object.
 // @fnv 0x0065f060
+// src: GUESS 0x0065f060 (confidence: medium)
 // pdb: std::vector<unsigned char,std::allocator<unsigned char> >::~vector<unsigned char,std::allocator<unsigned char> > | BSFaceGenManager.obj | debug, call graph, low
-FUN_0065f060::~FUN_0065f060()
+std_vector_View58::~std_vector_View58()
 {
     this->unk08();
 }
@@ -6498,7 +6538,7 @@ struct Alloc_65f0c0
 
 char* __cdecl Copy_65f8c0(char* first, char* last, char* dest);
 
-struct Vec_65f0c0
+struct std_vector_View5 // src: XBOX_RETAIL_PDB 0x82461a58 (old: Vec_65f0c0)
 {
     void* unk00;
     void* _Myfirstiter;
@@ -6513,13 +6553,13 @@ struct Vec_65f0c0
     void _Destroy(char* first, char* last);
     char* _Ucopy(char* first, char* last, char* dest);
     bool _Buy(unsigned int n);
-    Vec_65f0c0& CopyFields_0065f0c0(const Vec_65f0c0& _Right);
+    std_vector_View5& std_vector_OperatorAssign(const std_vector_View5& _Right);
 };
 
 // Copy-assigns _Right into this vector, reusing existing storage when possible and reallocating when _Right is larger than capacity.
 // @fnv 0x0065f0c0
-// src: GUESS 0x0065f0c0 (confidence: medium)
-Vec_65f0c0& Vec_65f0c0::CopyFields_0065f0c0(const Vec_65f0c0& _Right)
+// src: XBOX_RETAIL_PDB 0x82461a58
+std_vector_View5& std_vector_View5::std_vector_OperatorAssign(const std_vector_View5& _Right)
 {
     if (this != &_Right)
     {
@@ -6559,17 +6599,17 @@ struct Pair8_b6530
     int hi;
 };
 
-struct Vec_65eed0_callees_b6530
+struct std_vector_View35 // src: XBOX_DEBUG_PDB 0x82878aa0 (old: Vec_65eed0_callees_b6530)
 {
     Pair8_b6530* CallWithSelf(Pair8_b6530* out);
     Pair8_b6530* SetIteratorDataAndOwner(Pair8_b6530* out);
-    void ProcessAndReturnValue_0065f5a0(Pair8_b6530* out, Pair8_b6530 a, Pair8_b6530 b);
+    void std_vector_erase_4(Pair8_b6530* out, Pair8_b6530 a, Pair8_b6530 b);
 };
 
 // Reads two pairs via CallWithSelf and FUN_0044a170, then passes them to FUN_0065f5a0 to produce a result.
 // @fnv 0x0065f320
-// src: GUESS 0x0065f320 (confidence: low)
-void Vec_65eed0::UpdateFields_0065f320()
+// src: XBOX_RETAIL_PDB 0x82461b90
+void std_vector_View15::std_vector_clear_2()
 {
     Pair8_b6530 first;
     Pair8_b6530 firstTmp4;
@@ -6577,9 +6617,9 @@ void Vec_65eed0::UpdateFields_0065f320()
     Pair8_b6530 secondTmp;
     Pair8_b6530 result;
 
-    first = *((Vec_65eed0_callees_b6530*)this)->CallWithSelf(&firstTmp4);
-    second3 = *((Vec_65eed0_callees_b6530*)this)->SetIteratorDataAndOwner(&secondTmp);
-    ((Vec_65eed0_callees_b6530*)this)->ProcessAndReturnValue_0065f5a0(&result, second3, first);
+    first = *((std_vector_View35*)this)->CallWithSelf(&firstTmp4);
+    second3 = *((std_vector_View35*)this)->SetIteratorDataAndOwner(&secondTmp);
+    ((std_vector_View35*)this)->std_vector_erase_4(&result, second3, first);
 }
 
 namespace fnv_0065f4f0 {
@@ -6595,13 +6635,13 @@ class FUN_0065f4f0_cls
     FNVPair8* CallWithSelf(FNVPair8* out);
     FNVPair8* SetIteratorDataAndOwner(FNVPair8* out);
     void UnlinkEqualIteratorRange(FNVPair8* out, FNVPair8 y, FNVPair8 x);
-    void UpdateState_0065f4f0();
+    void std_vector_clear_3();
 };
 
 // Reads two FNVPair8 values via CallWithSelf and FUN_0044a170, then passes them to FUN_0065f700 to produce an output pair.
 // @fnv 0x0065f4f0
-// src: GUESS 0x0065f4f0 (confidence: low)
-void FUN_0065f4f0_cls::UpdateState_0065f4f0()
+// src: GUESS 0x0065f4f0 (confidence: high)
+void FUN_0065f4f0_cls::std_vector_clear_3()
 {
     FNVPair8 tmpA3;
     FNVPair8 x;
@@ -6623,7 +6663,7 @@ struct FNVPair8
     bool IsNotIdentical(FNVPair8* other);
 };
 
-class FUN_0065f5a0_cls
+class std_vector_View20 // src: XBOX_DEBUG_PDB 0x828786d8 (old: FUN_0065f5a0_cls)
 {
   public:
     int unk00;
@@ -6632,13 +6672,13 @@ class FUN_0065f5a0_cls
     int unk0c;
     int m_10;
     FNVPair8* std_vector_float_std_allocator_float_Make_iter(FNVPair8* out, int a, int b);
-    void ForwardCall_0065f400(int a, int b);
-    FNVPair8* ProcessAndReturnValue_0065f5a0(FNVPair8* out, int a, int b, int c, int d);
+    void _Destroy(int a, int b);
+    FNVPair8* std_vector_erase_4(FNVPair8* out, int a, int b, int c, int d);
 };
 
 // @fnv 0x0065f5a0
-// src: GUESS 0x0065f5a0 (confidence: low)
-FNVPair8* FUN_0065f5a0_cls::ProcessAndReturnValue_0065f5a0(FNVPair8* out, int a, int b, int c, int d)
+// src: XBOX_DEBUG_PDB 0x82878aa0
+FNVPair8* std_vector_View20::std_vector_erase_4(FNVPair8* out, int a, int b, int c, int d)
 {
     FNVPair8 A5;
     FNVPair8 B;
@@ -6647,8 +6687,8 @@ FNVPair8* FUN_0065f5a0_cls::ProcessAndReturnValue_0065f5a0(FNVPair8* out, int a,
     std_vector_float_std_allocator_float_Make_iter(&B, c, d);
     if (A5.IsNotIdentical(&B))
     {
-        int t = (int)Object_DispatchIteratorRange_0065f820((Elem_65eed0*)B.hi, (Elem_65eed0*)m_10, (Elem_65eed0*)A5.hi);
-        ForwardCall_0065f400(t, m_10);
+        int t = (int)stdext_unchecked_copy_3((Elem_65eed0*)B.hi, (Elem_65eed0*)m_10, (Elem_65eed0*)A5.hi);
+        _Destroy(t, m_10);
         m_10 = t;
     }
     *out = A5;
@@ -6757,14 +6797,14 @@ struct S_0065f8c0_IterTag
 S_0065f8c0_PtrTag __cdecl std_Move_cat_unsigned_char(char** first, char** dest);
 S_0065f8c0_IterTag __cdecl return_value(char** first, char** dest);
 char* __cdecl CallWithFlag(char** p);
-char* __cdecl Object_ProcessAndReturnValue_0065fe60(char* first, char* last, char* dest, S_0065f8c0_IterTag a, S_0065f8c0_PtrTag b,
+char* __cdecl std__Copy_opt_7(char* first, char* last, char* dest, S_0065f8c0_IterTag a, S_0065f8c0_PtrTag b,
                            S_0065f8c0_ChkTag c);
 
 // @fnv 0x0065f8c0
-// src: GUESS 0x0065f8c0 (confidence: low)
-char* __cdecl Object_DispatchIteratorRange_0065f8c0(char* first, char* last, char* dest)
+// src: GUESS 0x0065f8c0 (confidence: medium)
+char* __cdecl stdext_unchecked_copy_4(char* first, char* last, char* dest)
 {
-    return Object_ProcessAndReturnValue_0065fe60(CallWithFlag(&first), CallWithFlag(&last), dest, return_value(&first, &dest),
+    return std__Copy_opt_7(CallWithFlag(&first), CallWithFlag(&last), dest, return_value(&first, &dest),
                         std_Move_cat_unsigned_char(&first, &dest), S_0065f8c0_ChkTag());
 }
 
@@ -6783,8 +6823,8 @@ class bad_alloc
 };
 }
 // @fnv 0x0065f9e0
-// src: GUESS 0x0065f9e0 (confidence: medium)
-extern "C" void __cdecl Object_AllocateElementStorage_0065f9e0(int count, int unused)
+// src: XBOX_RETAIL_PDB 0x824610c8
+extern "C" void __cdecl std__Allocate_7(int count, int unused)
 {
     if ((unsigned int)count <= 0u)
     {
@@ -6825,8 +6865,8 @@ void* __cdecl AllocateChecked(unsigned int count)
 }
 }  // namespace fnv_0065fa30
 
-extern void FUN_0065f060();
-extern void FUN_0065fc10();
+extern void std_vector_Destructor_7();
+extern void std_vector_Constructor_5();
 void __stdcall FUN_00ecaebb(void* dst, void* src, unsigned int size, unsigned int count, void (*copyCtor)(),
                             void (*dtor)());
 
@@ -6848,7 +6888,7 @@ FUN_0065fab0_cls* FUN_0065fab0_cls::CopyFieldsAndConstructElementArray(FUN_0065f
     m_iWordAt04 = apSource->m_iWordAt04;
     m_8 = apSource->m_8;
     m_iThirdValue = apSource->m_iThirdValue;
-    FUN_00ecaebb((char*)this + 0x10, (char*)apSource + 0x10, 0x18, 3, FUN_0065fc10, FUN_0065f060);
+    FUN_00ecaebb((char*)this + 0x10, (char*)apSource + 0x10, 0x18, 3, std_vector_Constructor_5, std_vector_Destructor_7);
     return this;
 }
 
@@ -6931,7 +6971,7 @@ int __cdecl Object_DispatchIteratorRange_0065ffe0(int a, int b, int c, int d)
 }  // namespace fnv_0065ffe0
 
 #include "../../include/NiMemObject.h"
-struct FUN_0064ec10_obj
+struct BSFaceGenKeyframeMultiple_View3 // src: EXE 0x0106544c (old: FUN_0064ec10_obj)
 {
     virtual void v00();
     virtual void v01();
@@ -6952,7 +6992,7 @@ struct FUN_0064ec10_obj
     virtual void v16();
     virtual bool IsCopyable();
     int value04, value08, value0c, value10;
-    FUN_0064ec10_obj(const FUN_0064ec10_obj&);
+    BSFaceGenKeyframeMultiple_View3(const BSFaceGenKeyframeMultiple_View3&);
 };
 struct CloneComponent
 {
@@ -6963,7 +7003,7 @@ struct LinkedList
 {
     int head, tail, count;
     void* Modelloader_GetReferencedThis();
-    FUN_0064ec10_obj*& AddEight(void*);
+    BSFaceGenKeyframeMultiple_View3*& AddEight(void*);
     void* DereferenceIfNotNull(void*);
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(void* const&);
 };
@@ -6971,10 +7011,10 @@ struct CloneVector
 {
     float x, y, z;
 };
-struct FUN_00649680 : NiMemObject
+struct BSFaceGenAnimationData_View2 : NiMemObject // src: XBOX_RETAIL_PDB 0x82451240 (old: FUN_00649680)
 {
     int value00, value04, value08;
-    FUN_0064ec10_obj* extra;
+    BSFaceGenKeyframeMultiple_View3* extra;
     CloneComponent member10, member24, member38, member4c, member60, member74;
     LinkedList list88;
     CloneComponent member94, membera8;
@@ -7028,16 +7068,16 @@ struct FUN_00649680 : NiMemObject
     int value1b4;
     int value1b8;
     int value1bc;
-    FUN_00649680();
-    FUN_00649680* BSFaceGenAnimationData_CreateCopyBS();
+    BSFaceGenAnimationData_View2();
+    BSFaceGenAnimationData_View2* BSFaceGenAnimationData_CreateCopyBS();
 };
 // @fnv 0x0064c5a0
 // src: COMMUNITY 0x0064c5a0
 // pdb: BSFaceGenAnimationData::CreateCopyBS | BSFaceGenAnimationData.obj | retail, upstream name already matches, high
 // pdb locals: pretval, pcopy, iter, pcurrent, ptemp
-FUN_00649680* FUN_00649680::BSFaceGenAnimationData_CreateCopyBS()
+BSFaceGenAnimationData_View2* BSFaceGenAnimationData_View2::BSFaceGenAnimationData_CreateCopyBS()
 {
-    FUN_00649680* copy = new FUN_00649680;
+    BSFaceGenAnimationData_View2* copy = new BSFaceGenAnimationData_View2;
     copy->member10.CopyFrom(&member10);
     copy->member24.CopyFrom(&member24);
     copy->member74.CopyFrom(&member74);
@@ -7057,18 +7097,18 @@ FUN_00649680* FUN_00649680::BSFaceGenAnimationData_CreateCopyBS()
     copy->flag18f = flag18f;
     copy->flag190 = flag190;
     if (extra)
-        copy->extra = new FUN_0064ec10_obj(*extra);
+        copy->extra = new BSFaceGenKeyframeMultiple_View3(*extra);
     else
         copy->extra = 0;
     void* position;
-    FUN_0064ec10_obj* cloned;
+    BSFaceGenKeyframeMultiple_View3* cloned;
     position = list88.Modelloader_GetReferencedThis();
     while (position)
     {
-        FUN_0064ec10_obj* eligible0 = list88.AddEight(position);
-        FUN_0064ec10_obj* item0;
+        BSFaceGenKeyframeMultiple_View3* eligible0 = list88.AddEight(position);
+        BSFaceGenKeyframeMultiple_View3* item0;
         if (item0 = eligible0->IsCopyable() ? eligible0 : 0)
-            cloned = new FUN_0064ec10_obj(*item0);
+            cloned = new BSFaceGenKeyframeMultiple_View3(*item0);
         else
             cloned = 0;
         copy->list88.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(cloned);
@@ -7077,10 +7117,10 @@ FUN_00649680* FUN_00649680::BSFaceGenAnimationData_CreateCopyBS()
     position = listbc.Modelloader_GetReferencedThis();
     while (position)
     {
-        FUN_0064ec10_obj* item1 = listbc.AddEight(position);
-        FUN_0064ec10_obj* eligible1;
+        BSFaceGenKeyframeMultiple_View3* item1 = listbc.AddEight(position);
+        BSFaceGenKeyframeMultiple_View3* eligible1;
         if (eligible1 = item1->IsCopyable() ? item1 : 0)
-            cloned = new FUN_0064ec10_obj(*eligible1);
+            cloned = new BSFaceGenKeyframeMultiple_View3(*eligible1);
         else
             cloned = 0;
         copy->listbc.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(cloned);
@@ -7089,10 +7129,10 @@ FUN_00649680* FUN_00649680::BSFaceGenAnimationData_CreateCopyBS()
     position = listf0.Modelloader_GetReferencedThis();
     while (position)
     {
-        FUN_0064ec10_obj* eligible2 = listf0.AddEight(position);
-        FUN_0064ec10_obj* item2;
+        BSFaceGenKeyframeMultiple_View3* eligible2 = listf0.AddEight(position);
+        BSFaceGenKeyframeMultiple_View3* item2;
         if (item2 = eligible2->IsCopyable() ? eligible2 : 0)
-            cloned = new FUN_0064ec10_obj(*item2);
+            cloned = new BSFaceGenKeyframeMultiple_View3(*item2);
         else
             cloned = 0;
         copy->listf0.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(cloned);
@@ -7225,7 +7265,7 @@ class Owner653
     Handle653 m_kHandle;
 };
 
-class Ref653
+class BSFaceGenModel_View15 // src: XBOX_RETAIL_PDB 0x82457bd0 (old: Ref653)
 {
   public:
     int unk00;
@@ -7238,22 +7278,23 @@ class Ref653
 // Returns the object held by the owner's handle, or the object of a temporary empty handle when the owner pointer is null.
 // @fnv 0x00653180
 // pdb: BSFaceGenModel::GetMorph | BSFaceGenManager.obj | debug, object-file gap fill, medium
-Obj653* Ref653::GetHandleObject()
+Obj653* BSFaceGenModel_View15::GetHandleObject()
 {
     return (m_pkOwnerManager ? m_pkOwnerManager->m_kHandle : Handle653(0)).Get();
 }
 
-struct FUN_00657a80 : FUN_0065d3a0
+struct std_vector_View83 : FUN_0065d3a0 // src: XBOX_DEBUG_PDB 0x8286b880 (old: FUN_00657a80)
 {
-    FUN_00657a80();
+    std_vector_View83();
 };
 
 // Constructs the object, initialising the base with FUN_006815c0() and then calling FUN_00657dd0(0) on this.
 // @fnv 0x00657a80
+// src: XBOX_DEBUG_PDB 0x8286b880
 // pdb: std::vector<FanFgResidualS,std::allocator<FanFgResidualS> >::vector<FanFgResidualS,std::allocator<FanFgResidualS> > | BSFaceGenManager.obj | debug, object-file run extension, low
-FUN_00657a80::FUN_00657a80() : FUN_0065d3a0(FUN_006815c0())
+std_vector_View83::std_vector_View83() : FUN_0065d3a0(NiPoint3_View())
 {
-    ((FUN_00657dd0_cls*)this)->UpdateState_00657dd0(0);
+    ((FUN_00657dd0_cls*)this)->std_vector__Buy(0);
 }
 
 // Destructor: clear the contents, then the base container is destroyed.
@@ -7267,16 +7308,17 @@ class E7AF0Base
     unsigned int m_uiSize;
 };
 
-class FUN_00657af0 : public E7AF0Base
+class std_vector_View39 : public E7AF0Base // src: XBOX_DEBUG_PDB 0x8286b8c0 (old: FUN_00657af0)
 {
   public:
-    ~FUN_00657af0();
+    ~std_vector_View39();
     void Clear();
 };
 
 // @fnv 0x00657af0
+// src: XBOX_DEBUG_PDB 0x8286b8c0
 // pdb: std::vector<FanFgResidualS,std::allocator<FanFgResidualS> >::~vector<FanFgResidualS,std::allocator<FanFgResidualS> > | BSFaceGenManager.obj | debug, object-file gap fill, low
-FUN_00657af0::~FUN_00657af0()
+std_vector_View39::~std_vector_View39()
 {
     Clear();
 }
@@ -7333,12 +7375,12 @@ struct C658CA0Element
 
 // Clamps the element count to zero, throws C658CA0BadAlloc on overflow, and allocates count * sizeof(C658CA0Element) bytes.
 // @fnv 0x00658ca0
-// src: GUESS 0x00658ca0 (confidence: medium)
+// src: GUESS 0x00658ca0 (confidence: high)
 // pdb: BSTCaseInsensitiveStringMap<NiPointer<BSFaceGenModelMap::Entry> >::KeyToHashIndex | BSFaceGenManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to std::_Destroy_range<std::allocator<unsigned char> >
 // pdb params: apKey
 // pdb locals: iretVal
-C658CA0Element* __cdecl Object_AllocateStorage_00658ca0(unsigned int ItemUpdateArray, C658CA0Element*)
+C658CA0Element* __cdecl std__Allocate(unsigned int ItemUpdateArray, C658CA0Element*)
 {
     if (ItemUpdateArray <= 0)
         ItemUpdateArray = 0;
@@ -7354,27 +7396,28 @@ struct Node_658d50
     void* data;
 };
 
-struct Base_658d50
+struct NiTMap_View110 // src: XBOX_DEBUG_PDB 0x8286e498 (old: Base_658d50)
 {
-    virtual ~Base_658d50();
+    virtual ~NiTMap_View110();
 };
 
-struct FUN_00658d50 : Base_658d50
+struct NiTStringTemplateMap_View13 : NiTMap_View110 // src: XBOX_DEBUG_PDB 0x8286e3d8 (old: FUN_00658d50)
 {
     unsigned int count;
     Node_658d50** buckets;
     int unk0c;
     unsigned char flag;
-    ~FUN_00658d50();
+    ~NiTStringTemplateMap_View13();
 };
 
 void __cdecl NiFree(void* p);
 
 // If flag is set, walks every bucket, frees each node's data with NiFree, and advances to the next node.
 // @fnv 0x00658d50
+// src: XBOX_DEBUG_PDB 0x8286e3d8
 // pdb: NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::~NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> > | BSFaceGenManager.obj | debug, call graph (shared callers), high
 // pdb locals: i, pkItem, pkSave
-FUN_00658d50::~FUN_00658d50()
+NiTStringTemplateMap_View13::~NiTStringTemplateMap_View13()
 {
     if (this->flag)
     {
@@ -7391,53 +7434,55 @@ FUN_00658d50::~FUN_00658d50()
     }
 }
 
-struct ObjectCleanupBase658e10
+struct NiTMapBase_View254 // src: XBOX_DEBUG_PDB 0x8286e4d8 (old: ObjectCleanupBase658e10)
 {
-    virtual ~ObjectCleanupBase658e10();
+    virtual ~NiTMapBase_View254();
 };
-struct FUN_00658e10 : ObjectCleanupBase658e10
+struct NiTMap_View54 : NiTMapBase_View254 // src: XBOX_DEBUG_PDB 0x8286e498 (old: FUN_00658e10)
 {
     void FUN_00438af0();
-    virtual ~FUN_00658e10();
+    virtual ~NiTMap_View54();
 };
 // @fnv 0x00658e10
+// src: XBOX_DEBUG_PDB 0x8286e498
 // pdb: NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >::~NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> > | BSFaceGenManager.obj | debug, call graph, medium
-FUN_00658e10::~FUN_00658e10()
+NiTMap_View54::~NiTMap_View54()
 {
     FUN_00438af0();
 }
 
-struct FUN_00659080_Class
+struct DFALL_View3 // src: XBOX_DEBUG_PDB 0x8293aa80 (confidence: medium) (old: FUN_00659080_Class)
 {
-    void __thiscall UpdateFields_00659080(FUN_00659140_Class* obj);
+    void __thiscall DFALL_Deallocate_2(DFALL_AllocNode_View2* obj);
 };
-// If obj is non-null, calls its FUN_00659140 method with argument 1.
+// If obj is non-null, calls its ScalarDeletingDestructor method with argument 1.
 // @fnv 0x00659080
-// src: GUESS 0x00659080 (confidence: low)
-void FUN_00659080_Class::UpdateFields_00659080(FUN_00659140_Class* pObject)
+// src: XBOX_DEBUG_PDB 0x8293aa80 (confidence: medium)
+void DFALL_View3::DFALL_Deallocate_2(DFALL_AllocNode_View2* pObject)
 {
-    FUN_00659140_Class* a = pObject;
-    FUN_00659140_Class* p = a;
-    p ? p->FUN_00659140(1) : 0;
+    DFALL_AllocNode_View2* a = pObject;
+    DFALL_AllocNode_View2* p = a;
+    p ? p->ScalarDeletingDestructor(1) : 0;
 }
 
-struct FUN_0065c9c0 : FUN_0065d3a0
+struct std_vector_View48 : FUN_0065d3a0 // src: XBOX_DEBUG_PDB 0x828741c0 (old: FUN_0065c9c0)
 {
-    FUN_0065c9c0();
+    std_vector_View48();
     void AllocateBuffer(unsigned int flag);
 };
 // @fnv 0x0065c9c0
+// src: XBOX_DEBUG_PDB 0x828741c0
 // pdb: std::vector<FffTriSurfLabelS,std::allocator<FffTriSurfLabelS> >::vector<FffTriSurfLabelS,std::allocator<FffTriSurfLabelS> > | BSFaceGenModel.obj | debug, call graph, medium
-FUN_0065c9c0::FUN_0065c9c0() : FUN_0065d3a0(FUN_006815c0())
+std_vector_View48::std_vector_View48() : FUN_0065d3a0(NiPoint3_View())
 {
     AllocateBuffer(0);
 }
 
-class B65CCA0List
+class NiPoint3_View169 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: B65CCA0List)
 {
   public:
-    B65CCA0List();
-    B65CCA0List(const B65CCA0List& kOther);
+    NiPoint3_View169();
+    NiPoint3_View169(const NiPoint3_View169& kOther);
 
     void* m_pvHandle;
 };
@@ -7445,29 +7490,30 @@ class B65CCA0List
 class B65CCA0Base
 {
   public:
-    B65CCA0Base(B65CCA0List kList);
+    B65CCA0Base(NiPoint3_View169 kList);
     ~B65CCA0Base();
 
     int unk04;
 };
 
-class FUN_0065cca0_cls : public B65CCA0Base
+class std_vector_View54 : public B65CCA0Base // src: XBOX_DEBUG_PDB 0x828744c0 (old: FUN_0065cca0_cls)
 {
   public:
-    FUN_0065cca0_cls();
+    std_vector_View54();
 
     void Reset(int iFlags);
 };
 
 // @fnv 0x0065cca0
+// src: XBOX_DEBUG_PDB 0x828744c0
 // pdb: std::vector<FffModeGS,std::allocator<FffModeGS> >::vector<FffModeGS,std::allocator<FffModeGS> > | BSFaceGenModel.obj | debug, object-file run extension, low
-FUN_0065cca0_cls::FUN_0065cca0_cls() : B65CCA0Base(B65CCA0List())
+std_vector_View54::std_vector_View54() : B65CCA0Base(NiPoint3_View169())
 {
     Reset(0);
 }
 
 unsigned char* __cdecl return_value(unsigned char* out, int* a1, int* a2);
-void __cdecl Object_ProcessAndReturnValue_0065e760(int a, int b, int c, unsigned char d, unsigned char e, unsigned char f);
+void __cdecl std__Copy_opt_3(int a, int b, int c, unsigned char d, unsigned char e, unsigned char f);
 
 struct FlagA
 {
@@ -7475,13 +7521,13 @@ struct FlagA
 };
 
 // @fnv 0x0065e1f0
-// src: GUESS 0x0065e1f0 (confidence: low)
-void __cdecl Runtime_UpdateState_0065e1f0(int aiValueA, int aiValueB, int aiValueC)
+// src: GUESS 0x0065e1f0 (confidence: medium)
+void __cdecl stdext_unchecked_copy_2(int aiValueA, int aiValueB, int aiValueC)
 {
     FlagA FLAGA = {};
     unsigned char flagB = std_Move_cat_unsigned_char(&aiValueA, &aiValueC);
     unsigned char out;
-    Object_ProcessAndReturnValue_0065e760(CallWithFlag(&aiValueA), CallWithFlag(&aiValueB), aiValueC, *return_value(&out, &aiValueA, &aiValueC),
+    std__Copy_opt_3(CallWithFlag(&aiValueA), CallWithFlag(&aiValueB), aiValueC, *return_value(&out, &aiValueA, &aiValueC),
                  flagB, FLAGA.v);
 }
 
@@ -7522,8 +7568,8 @@ struct FUN_0044d6c0_class
 };
 
 // @fnv 0x0065e3a0
-// src: GUESS 0x0065e3a0 (confidence: low)
-void __cdecl Object_UpdateFields_0065e3a0(int aiCount, int)
+// src: GUESS 0x0065e3a0 (confidence: high)
+void __cdecl std__Allocate_2(int aiCount, int)
 {
     if ((unsigned int)aiCount <= 0u)
     {
@@ -7560,30 +7606,31 @@ struct B65E760CheckedTag
 };
 
 B65E760Item* __cdecl B65E760Unchecked(B65E760Item** ppkIter);
-B65E760Item* __cdecl Object_ProcessEntries_0065ea80(B65E760Item* pkCurrentObject, B65E760Item* pkLast, B65E760Item* pkDest,
+B65E760Item* __cdecl std__Copy_opt_5(B65E760Item* pkCurrentObject, B65E760Item* pkLast, B65E760Item* pkDest,
                                   B65E760IterCategory kCategory, B65E760ScalarTag kScalar, B65E760CheckedTag kChecked);
 
 // @fnv 0x0065e760
-// src: GUESS 0x0065e760 (confidence: low)
-B65E760Item* __cdecl Object_ProcessAndReturnValue_0065e760(B65E760Item* pkCurrentObject, B65E760Item* pkLast, B65E760Item* pkDest)
+// src: GUESS 0x0065e760 (confidence: medium)
+B65E760Item* __cdecl std__Copy_opt_3(B65E760Item* pkCurrentObject, B65E760Item* pkLast, B65E760Item* pkDest)
 {
     B65E760Item* pkResult = pkDest + (pkLast - pkCurrentObject);
     B65E760CheckedTag kChecked = {};
     B65E760ScalarTag kScalar = {};
     B65E760IterCategory kCategory4;
-    Object_ProcessEntries_0065ea80(pkCurrentObject, pkLast, B65E760Unchecked(&pkDest), kCategory4, kScalar, kChecked);
+    std__Copy_opt_5(pkCurrentObject, pkLast, B65E760Unchecked(&pkDest), kCategory4, kScalar, kChecked);
     return pkResult;
 }
 
-struct FUN_0065ee70 : FUN_0065cfb0
+struct std_vector_View105 : FUN_0065cfb0 // src: XBOX_DEBUG_PDB 0x8287ade0 (old: FUN_0065ee70)
 {
-    ~FUN_0065ee70();
+    ~std_vector_View105();
 };
 // Destructor that calls FUN_0065f430 on this object.
 // @fnv 0x0065ee70
-FUN_0065ee70::~FUN_0065ee70()
+// src: XBOX_DEBUG_PDB 0x8287ade0
+std_vector_View105::~std_vector_View105()
 {
-    ((FUN_0065f430_class*)this)->UpdateState_0065f430();
+    ((std_vector_View108*)this)->std_vector__Tidy_9();
 }
 
 // Copy-style range helper: unwrap both iterators and forward them with the iterator-category and range tags.
@@ -7601,21 +7648,22 @@ char* EA0CopyImpl(char* pcFirst, char* pcLast, char* pcDest, int iCount, EA0Cate
 
 // Copies iCount elements from the range [pcFirst, pcLast) to pcDest via EA0CopyImpl, unwrapping the iterators first.
 // @fnv 0x0065fea0
-// src: GUESS 0x0065fea0 (confidence: low)
-char* Object_ProcessAndReturnValue_0065fea0(char* pcFirst, char* pcLast, char* pcDest, int iCount)
+// src: GUESS 0x0065fea0 (confidence: medium)
+char* stdext_unchecked_uninitialized_copy_3(char* pcFirst, char* pcLast, char* pcDest, int iCount)
 {
     return EA0CopyImpl(EA0Unwrap(&pcFirst), EA0Unwrap(&pcLast), pcDest, iCount, EA0Category(&pcFirst, &pcDest),
                        EA0RangeTag());
 }
 
-struct FUN_00657b50 : FUN_0065d3a0
+struct std_vector_View84 : FUN_0065d3a0 // src: XBOX_DEBUG_PDB 0x8286b8f0 (old: FUN_00657b50)
 {
-    FUN_00657b50();
+    std_vector_View84();
 };
 // Constructs the object, passing FUN_006815c0() to the base constructor and then calling FUN_00657ee0(0) on this.
 // @fnv 0x00657b50
+// src: XBOX_DEBUG_PDB 0x8286b8f0
 // pdb: std::vector<unsigned char,std::allocator<unsigned char> >::vector<unsigned char,std::allocator<unsigned char> > | BSFaceGenManager.obj | debug, call graph, low
-FUN_00657b50::FUN_00657b50() : FUN_0065d3a0(FUN_006815c0())
+std_vector_View84::std_vector_View84() : FUN_0065d3a0(NiPoint3_View())
 {
     ((FUN_00657ee0_cls*)this)->AllocateElementStorage(0);
 }
@@ -7646,8 +7694,8 @@ It __cdecl ComputeIndexAndCall(int first, int last, It dest, RaTag cat, PtrCat p
 }
 // Copies the elements in [first, last) to dest, choosing the copy strategy from the iterator category tags.
 // @fnv 0x0065f820
-// src: GUESS 0x0065f820 (confidence: low)
-Elem_65eed0* __cdecl Object_DispatchIteratorRange_0065f820(Elem_65eed0* first, Elem_65eed0* last, Elem_65eed0* dest)
+// src: GUESS 0x0065f820 (confidence: medium)
+Elem_65eed0* __cdecl stdext_unchecked_copy_3(Elem_65eed0* first, Elem_65eed0* last, Elem_65eed0* dest)
 {
     using namespace c820;
     return c820::ComputeIndexAndCall(CallWithFlag((int*)&first), CallWithFlag((int*)&last), dest,
@@ -7666,8 +7714,8 @@ int __cdecl CopyRange(int first, int last, int dest, int al, PtrCat pc, RCTag rc
 }
 // Calls CopyRange with CallWithFlag applied to first and last, dest, al, and FUN_0065e750(first, dest).
 // @fnv 0x0065fde0
-// src: GUESS 0x0065fde0 (confidence: low)
-extern "C" void __cdecl Object_DispatchIteratorRange_0065fde0(int first, int last, int dest, int al)
+// src: GUESS 0x0065fde0 (confidence: medium)
+extern "C" void __cdecl stdext_unchecked_uninitialized_copy_2(int first, int last, int dest, int al)
 {
     using namespace de;
     de::CopyRange(CallWithFlag(&first), CallWithFlag(&last), dest, al, de::std_Move_cat_unsigned_char(first, dest), RCTag());
@@ -7679,17 +7727,17 @@ struct TagA
 };
 
 TagA* __cdecl return_value(TagA* flag, int* a, int* b);
-int __cdecl Object_ProcessAndReturnValue_0064e5a0(int a, int b, int c, TagA d, unsigned char e, TagA f);
+int __cdecl std__Copy_opt_2(int a, int b, int c, TagA d, unsigned char e, TagA f);
 
 // @fnv 0x0064e380
-// src: GUESS 0x0064e380 (confidence: low)
-extern "C" int __cdecl Object_DispatchIteratorRange_0064e380(int arg1, int arg2, int arg3)
+// src: GUESS 0x0064e380 (confidence: medium)
+extern "C" int __cdecl stdext_unchecked_copy(int arg1, int arg2, int arg3)
 {
     TagA flag1 = {};
     char flag2 = std_Move_cat_unsigned_char(&arg1, &arg3);
     TagA flag3;
 
-    return Object_ProcessAndReturnValue_0064e5a0(CallWithFlag(&arg1), CallWithFlag(&arg2), arg3, *return_value(&flag3, &arg1, &arg3), flag2,
+    return std__Copy_opt_2(CallWithFlag(&arg1), CallWithFlag(&arg2), arg3, *return_value(&flag3, &arg1, &arg3), flag2,
                         flag1);
 }
 
@@ -7702,8 +7750,8 @@ struct Tag
 void __cdecl SpawnCallee6(int a1, int a2, int a3, Tag a4, Tag a5, Tag a6);
 
 // @fnv 0x0064e5a0
-// src: GUESS 0x0064e5a0 (confidence: low)
-int __cdecl Object_ProcessAndReturnValue_0064e5a0(int a1, int a2, int a3)
+// src: GUESS 0x0064e5a0 (confidence: medium)
+int __cdecl std__Copy_opt_2(int a1, int a2, int a3)
 {
     int value = (((a2 - a1) >> 4) << 4) + a3;
     Tag x1 = {};
@@ -7753,8 +7801,8 @@ struct CheckedTag64e9
 
 // Copy-constructs each element of [_First, _Last) into _Dest via _Al, destroying already-built elements and rethrowing on exception.
 // @fnv 0x0064e9c0
-// src: GUESS 0x0064e9c0 (confidence: low)
-Elem64e9* __cdecl Object_ProcessEntries_0064e9c0(Elem64e9* _First, Elem64e9* _Last, Elem64e9* _Dest, Alloc64e9& _Al, NonscalarTag64e9,
+// src: GUESS 0x0064e9c0 (confidence: high)
+Elem64e9* __cdecl std__Uninit_copy(Elem64e9* _First, Elem64e9* _Last, Elem64e9* _Dest, Alloc64e9& _Al, NonscalarTag64e9,
                                CheckedTag64e9)
 {
     Elem64e9* _Next = _Dest;
@@ -7772,7 +7820,7 @@ Elem64e9* __cdecl Object_ProcessEntries_0064e9c0(Elem64e9* _First, Elem64e9* _La
     return _Dest;
 }
 
-class FUN_006624c0 : public NiMemObject
+class BSFaceGenBaseMorphExtraData_View2 : public NiMemObject // src: XBOX_RETAIL_PDB 0x82466d68 (old: FUN_006624c0)
 {
   public:
     int unk00;
@@ -7781,7 +7829,7 @@ class FUN_006624c0 : public NiMemObject
     int unk0C;
     int unk10;
     int unk14;
-    FUN_006624c0(NiTriBasedGeom* apMesh, int apAdditionalVertices, int aiAdditionalVerticesCount);
+    BSFaceGenBaseMorphExtraData_View2(NiTriBasedGeom* apMesh, int apAdditionalVertices, int aiAdditionalVerticesCount);
 };
 
 class FaceGenGeometryModel
@@ -7828,7 +7876,7 @@ bool BSFaceGenModel::CloneTriBasedGeom(NiPointer<NiTriBasedGeom>& out)
         pObjectInstance->BSMultiBound_SetShape(spSkinPartition);
     }
 
-    FUN_006624c0* pExtra3 = new FUN_006624c0(out, pMeshData->unk14, pMeshData->unk18);
+    BSFaceGenBaseMorphExtraData_View2* pExtra3 = new BSFaceGenBaseMorphExtraData_View2(out, pMeshData->unk14, pMeshData->unk18);
     if (pExtra3)
     {
         out->AddExtraData((NiExtraData*)pExtra3);
@@ -7860,13 +7908,13 @@ struct VecItemVector
 
     unsigned int max_size() const;
     static void _Xlen();
-    bool ProcessAndReturnValue_0065d7e0(unsigned int _Capacity);
+    bool std_vector__Buy_4(unsigned int _Capacity);
 };
 
 // Resets the vector pointers and allocates storage for _Capacity items, returning false when _Capacity is zero.
 // @fnv 0x0065d7e0
-// src: GUESS 0x0065d7e0 (confidence: low)
-bool VecItemVector::ProcessAndReturnValue_0065d7e0(unsigned int _Capacity)
+// src: GUESS 0x0065d7e0 (confidence: high)
+bool VecItemVector::std_vector__Buy_4(unsigned int _Capacity)
 {
     _Myfirst = 0, _Mylast = 0, _Myend = 0;
     if (_Capacity == 0)
@@ -7897,7 +7945,7 @@ struct S_0065fb10_Iter
     S_0065fb10_Elem* ptr;
     void* cont;
 };
-struct S_0065fb10_Base
+struct std_vector_View4 // src: XBOX_RETAIL_PDB 0x82461740 (old: S_0065fb10_Base)
 {
     int unk00;
     int unk04;
@@ -7905,31 +7953,32 @@ struct S_0065fb10_Base
     S_0065fb10_Elem* _Myfirst;
     S_0065fb10_Elem* _Mylast;
     S_0065fb10_Elem* _Myend;
-    S_0065fb10_Base(S_0065fb10_Alloc al);
-    ~S_0065fb10_Base();
+    std_vector_View4(S_0065fb10_Alloc al);
+    ~std_vector_View4();
     unsigned int Object_GetPointerSpanCount_00657bc0() const;
-    bool ProcessAndReturnValue_0065f380(unsigned int n);
-    S_0065fb10_Iter EvaluateValue_0065fd10() const;
-    S_0065fb10_Iter ProcessAndReturnValue_0065fd40() const;
-    S_0065fb10_Elem* ForwardCall_0065ff30(S_0065fb10_Iter first, S_0065fb10_Iter last, S_0065fb10_Elem* dest);
-    void UpdateState_0065f430();
+    bool std_vector__Buy_6(unsigned int n);
+    S_0065fb10_Iter std_vector_begin() const;
+    S_0065fb10_Iter std_vector_end() const;
+    S_0065fb10_Elem* std_vector__Ucopy_3(S_0065fb10_Iter first, S_0065fb10_Iter last, S_0065fb10_Elem* dest);
+    void std_vector__Tidy_9();
 };
-struct FUN_0065fb10 : S_0065fb10_Base
+struct std_vector_View109 : std_vector_View4 // src: XBOX_RETAIL_PDB 0x82461be0 (old: FUN_0065fb10)
 {
-    FUN_0065fb10(const FUN_0065fb10& other);
+    std_vector_View109(const std_vector_View109& other);
 };
 // @fnv 0x0065fb10
-FUN_0065fb10::FUN_0065fb10(const FUN_0065fb10& other) : S_0065fb10_Base(other._Alval)
+// src: XBOX_RETAIL_PDB 0x82461be0
+std_vector_View109::std_vector_View109(const std_vector_View109& other) : std_vector_View4(other._Alval)
 {
-    if (ProcessAndReturnValue_0065f380(other.Object_GetPointerSpanCount_00657bc0()))
+    if (std_vector__Buy_6(other.Object_GetPointerSpanCount_00657bc0()))
     {
         try
         {
-            _Mylast = ForwardCall_0065ff30(other.EvaluateValue_0065fd10(), other.ProcessAndReturnValue_0065fd40(), _Myfirst);
+            _Mylast = std_vector__Ucopy_3(other.std_vector_begin(), other.std_vector_end(), _Myfirst);
         }
         catch (...)
         {
-            UpdateState_0065f430();
+            std_vector__Tidy_9();
             throw;
         }
     }
@@ -7959,17 +8008,18 @@ struct SlotIdBuffer
     ~SlotIdBuffer();
 };
 
-struct FUN_0064ce20 : Base64ce20
+struct BSFaceGenImage_View2 : Base64ce20 // src: EXE 0x010653c4 (old: FUN_0064ce20)
 {
     ObjectPointer64ce20 m_object;
     SlotIdBuffer m_iSlotIds;
-    ~FUN_0064ce20();
+    ~BSFaceGenImage_View2();
 };
 
 // Calls FUN_0064db70 on m_iSlotIds, then sets m_object to 0.
 // @fnv 0x0064ce20
+// src: XBOX_RETAIL_PDB 0x82452228
 // pdb: BSFaceGenImage::~BSFaceGenImage | BSFaceGenImage.obj | debug, call graph, medium
-FUN_0064ce20::~FUN_0064ce20()
+BSFaceGenImage_View2::~BSFaceGenImage_View2()
 {
     m_iSlotIds.ClearAllElements();
     m_object = 0;
@@ -7997,39 +8047,40 @@ struct PtrCatE4E0
 CatTagE4E0 __cdecl std_Move_cat_unsigned_char(const ItE4E0& it);
 PtrCatE4E0 __cdecl return_value(const ItE4E0& a, const ItE4E0& b);
 int* __cdecl CallWithFlag(ItE4E0& it);
-void __cdecl Object_DispatchIteratorRange_0064e6c0(int* pFirst, int* pLast, ItE4E0 kDest, PtrCatE4E0 kPtrCat, CatTagE4E0 kCat,
+void __cdecl std__Move_backward_opt(int* pFirst, int* pLast, ItE4E0 kDest, PtrCatE4E0 kPtrCat, CatTagE4E0 kCat,
                           RangeTagE4E0 kRange);
 
 // Calls FUN_0064e6c0 with the raw pointers from kFirst and kLast, kDest, and tags computed from kFirst, kDest and a range tag.
 // @fnv 0x0064e4e0
-// src: GUESS 0x0064e4e0 (confidence: low)
-void __cdecl Object_DispatchIteratorRange_0064e4e0(ItE4E0 kFirst, ItE4E0 kLast, ItE4E0 kDest)
+// src: GUESS 0x0064e4e0 (confidence: medium)
+void __cdecl stdext__Unchecked_move_backward_2(ItE4E0 kFirst, ItE4E0 kLast, ItE4E0 kDest)
 {
-    Object_DispatchIteratorRange_0064e6c0(CallWithFlag(kFirst), CallWithFlag(kLast), kDest, return_value(kFirst, kDest), std_Move_cat_unsigned_char(kDest),
+    std__Move_backward_opt(CallWithFlag(kFirst), CallWithFlag(kLast), kDest, return_value(kFirst, kDest), std_Move_cat_unsigned_char(kDest),
                  RangeTagE4E0());
 }
 
-struct Allocator65C750
+struct NiPoint3_View165 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Allocator65C750)
 {
-    Allocator65C750();
-    Allocator65C750(const Allocator65C750& kOther);
+    NiPoint3_View165();
+    NiPoint3_View165(const NiPoint3_View165& kOther);
     int unk00;
 };
 struct Base65C750
 {
-    Base65C750(Allocator65C750 kAllocator);
+    Base65C750(NiPoint3_View165 kAllocator);
     ~Base65C750();
     int unk00;
 };
-struct FUN_0065c750 : public Base65C750
+struct std_vector_View43 : public Base65C750 // src: XBOX_DEBUG_PDB 0x82874070 (old: FUN_0065c750)
 {
-    FUN_0065c750();
+    std_vector_View43();
     void Init(int iCount);
 };
 
 // @fnv 0x0065c750
+// src: XBOX_DEBUG_PDB 0x82874070
 // pdb: std::vector<FutVect4TC<int>,std::allocator<FutVect4TC<int> > >::vector<FutVect4TC<int>,std::allocator<FutVect4TC<int> > > | BSFaceGenModel.obj | debug, call graph, medium
-FUN_0065c750::FUN_0065c750() : Base65C750(Allocator65C750())
+std_vector_View43::std_vector_View43() : Base65C750(NiPoint3_View165())
 {
     Init(0);
 }
@@ -8039,7 +8090,7 @@ struct ItQ
     int* p;
     int c;
 };
-struct FUN_0065fc10 : FUN_0065d3a0
+struct std_vector_View3 : FUN_0065d3a0 // src: XBOX_DEBUG_PDB 0x8286c090 (old: FUN_0065fc10)
 {
     int unk00;
     int unk04;
@@ -8049,25 +8100,26 @@ struct FUN_0065fc10 : FUN_0065d3a0
     int* m_kRayEnd;
     int GetFieldAtOffset10();
     bool AllocateElementStorage(unsigned int n);
-    ItQ ProcessAndReturnValue_0065fd40();
-    ItQ EvaluateValue_0065fd10();
-    int* ForwardCall_0065ff60(ItQ f, ItQ l, int* d);
-    void ReleaseStorage_00657f60();
-    FUN_0065fc10(FUN_0065fc10& r);
+    ItQ std_vector_end();
+    ItQ std_vector_begin();
+    int* std_vector__Ucopy_4(ItQ f, ItQ l, int* d);
+    void std_vector__Tidy_3();
+    std_vector_View3(std_vector_View3& r);
 };
 // Constructs the base from r.m_al; if FUN_00657ee0(r.FUN_0065cc50()) is true, sets m_last via FUN_0065ff60, calling FUN_00657f60 on exception.
 // @fnv 0x0065fc10
-FUN_0065fc10::FUN_0065fc10(FUN_0065fc10& arSource) : FUN_0065d3a0(*(FUN_006815c0*)&arSource.m_al)
+// src: GUESS 0x0065fc10 (confidence: high)
+std_vector_View3::std_vector_View3(std_vector_View3& arSource) : FUN_0065d3a0(*(NiPoint3_View*)&arSource.m_al)
 {
     if (AllocateElementStorage(arSource.GetFieldAtOffset10()))
     {
         try
         {
-            m_last = ForwardCall_0065ff60(arSource.EvaluateValue_0065fd10(), arSource.ProcessAndReturnValue_0065fd40(), m_pHeadNode);
+            m_last = std_vector__Ucopy_4(arSource.std_vector_begin(), arSource.std_vector_end(), m_pHeadNode);
         }
         catch (...)
         {
-            ReleaseStorage_00657f60();
+            std_vector__Tidy_3();
             FUN_00ec7894(0, 0);
         }
     }
@@ -8080,9 +8132,9 @@ class FloatSource
 };
 struct FloatGetterGlobal
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern FloatGetterGlobal DAT_011cfb5c, DAT_011cf264;
+extern FloatGetterGlobal fDamageGunWeapCondMult, fDamageGunWeapCondBase; // src: XBOX_RETAIL_PDB 0x83016b14 (old: DAT_011cfb5c)
 // Returns the value from src scaled by the sum of two global float values, or 0.0f if src is null.
 // @fnv 0x006479e0
 // src: COMMUNITY 0x006479e0
@@ -8097,36 +8149,37 @@ float CombatFormulas_CalcExplosionDamage(FloatSource* pExplosion)
     else
         result = 0.0f;
     float factor = result;
-    factor = (*DAT_011cf264.Setting_Float_00403e20() + (+*DAT_011cfb5c.Setting_Float_00403e20())) * factor;
+    factor = (*fDamageGunWeapCondBase.Setting_Float_2() + (+*fDamageGunWeapCondMult.Setting_Float_2())) * factor;
     return factor;
 }
 
 namespace ctor_0065c8f0 {
 
-struct FUN_006815c0
+struct NiPoint3_View // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_006815c0)
 {
-    FUN_006815c0();
-    FUN_006815c0(const FUN_006815c0& other);
+    NiPoint3_View();
+    NiPoint3_View(const NiPoint3_View& other);
 };
 
 struct FUN_0065d3a0
 {
-    FUN_0065d3a0(FUN_006815c0 al) throw();
+    FUN_0065d3a0(NiPoint3_View al) throw();
     ~FUN_0065d3a0();
-    void UpdateState_0065d2b0(int value);
+    void std_vector__Buy_2(int value);
 };
 
-struct FUN_0065c8f0 : FUN_0065d3a0
+struct std_vector_View92 : FUN_0065d3a0 // src: XBOX_DEBUG_PDB 0x82874150 (old: FUN_0065c8f0)
 {
-    FUN_0065c8f0();
+    std_vector_View92();
 };
 
-// Constructs a FUN_0065c8f0 object by delegating to the base FUN_0065d3a0 with a default FUN_006815c0 and calling FUN_0065d2b0 with 0.
+// Constructs a std_vector_View92 object by delegating to the base FUN_0065d3a0 with a default NiPoint3_View and calling FUN_0065d2b0 with 0.
 // @fnv 0x0065c8f0
+// src: XBOX_DEBUG_PDB 0x82874150
 // pdb: std::vector<FffTriVtxLabelS,std::allocator<FffTriVtxLabelS> >::vector<FffTriVtxLabelS,std::allocator<FffTriVtxLabelS> > | BSFaceGenModel.obj | debug, call graph, medium
-FUN_0065c8f0::FUN_0065c8f0() : FUN_0065d3a0(FUN_006815c0())
+std_vector_View92::std_vector_View92() : FUN_0065d3a0(NiPoint3_View())
 {
-    UpdateState_0065d2b0(0);
+    std_vector__Buy_2(0);
 }
 
 }
@@ -8173,7 +8226,7 @@ struct Alloc_f380
     Elem6_f380* ForwardCall_0065f6c0(unsigned int n);
 };
 void __cdecl ThrowVectorTooLong();
-struct VecF380
+struct std_vector_View72 // src: XBOX_RETAIL_PDB 0x82461740 (old: VecF380)
 {
     int unk00;
     int unk04;
@@ -8182,12 +8235,12 @@ struct VecF380
     Elem6_f380* _Mylast;
     Elem6_f380* _Myend;
     unsigned int ForwardCall_0065f580() const;
-    bool ProcessAndReturnValue_0065f380(unsigned int _Capacity);
+    bool std_vector__Buy_6(unsigned int _Capacity);
 };
 // Resets first/last/end pointers; returns false if _Capacity is 0, throws if it exceeds FUN_0065f580(), else allocates that many elements and returns true.
 // @fnv 0x0065f380
-// src: GUESS 0x0065f380 (confidence: low)
-bool VecF380::ProcessAndReturnValue_0065f380(unsigned int _Capacity)
+// src: XBOX_RETAIL_PDB 0x82461740
+bool std_vector_View72::std_vector__Buy_6(unsigned int _Capacity)
 {
     _Myfirst = 0;
     _Mylast = 0;
@@ -8206,21 +8259,21 @@ bool VecF380::ProcessAndReturnValue_0065f380(unsigned int _Capacity)
 }
 
 #include <math.h>
-extern Setting originalRuntimeFloatSetting86;
-extern Setting originalRuntimeFloatSetting87;
-extern Setting originalRuntimeFloatSetting90;
+extern Setting fSneakBaseValue; // src: XBOX_RETAIL_PDB 0x83015020 (old: originalRuntimeFloatSetting86)
+extern Setting fSneakMaxDistance; // src: XBOX_RETAIL_PDB 0x8301502c (old: originalRuntimeFloatSetting87)
+extern Setting fSneakSoundLosMult; // src: XBOX_RETAIL_PDB 0x8301505c (old: originalRuntimeFloatSetting90)
 extern Setting originalRuntimeFloatSetting92;
-extern Setting originalRuntimeFloatSetting93;
+extern Setting fSneakSoundsMult; // src: XBOX_RETAIL_PDB 0x83015080 (old: originalRuntimeFloatSetting93)
 extern Setting originalRuntimeFloatSetting97;
-extern Setting originalRuntimeFloatSetting98;
+extern Setting fSneakAlertMod; // src: XBOX_RETAIL_PDB 0x830150d4 (old: originalRuntimeFloatSetting98)
 extern Setting originalRuntimeFloatSetting99;
-extern Setting originalRuntimeFloatSetting100;
-extern Setting originalRuntimeFloatSetting101;
-extern Setting originalRuntimeFloatSetting102;
-extern Setting originalRuntimeFloatSetting150;
-extern Setting g_011cd080;
-extern Setting g_011cdb84;
-float BSMAX_00404010(float, float);
+extern Setting fSneakPerceptionSkillMax; // src: XBOX_RETAIL_PDB 0x830150ec (old: originalRuntimeFloatSetting100)
+extern Setting fSneakExteriorDistanceMult; // src: XBOX_RETAIL_PDB 0x830150f8 (old: originalRuntimeFloatSetting101)
+extern Setting fSneakDistanceAttenuationExponent; // src: XBOX_RETAIL_PDB 0x83015104 (old: originalRuntimeFloatSetting102)
+extern Setting fSneakCombatMod; // src: XBOX_RETAIL_PDB 0x830154a0 (old: originalRuntimeFloatSetting150)
+extern Setting fSneakActionMult; // src: XBOX_RETAIL_PDB 0x83015098 (old: g_011cd080)
+extern Setting fDetectionSneakLightMod; // src: XBOX_RETAIL_PDB 0x830150a4 (old: g_011cdb84)
+float BSMAX_2(float, float);
 
 // Sums a base setting with distance-falloff terms for quantity, value, level and resistance and returns it as int; a total between 0 and 1 becomes 1.
 // @fnv 0x00642bc0
@@ -8235,7 +8288,7 @@ int __cdecl AiFormulas_GetDetectedEvent(int aiPercep, int aiLineofSite, float af
     int n;      // Whether count is positive.
     int l = 0;  // Final integer result.
     // Total contribution, starting at the base setting.
-    float c = *originalRuntimeFloatSetting86.Float();
+    float c = *fSneakBaseValue.Float();
     // Second boolean modifier.
     int e = 0;
     // First boolean modifier.
@@ -8249,34 +8302,34 @@ int __cdecl AiFormulas_GetDetectedEvent(int aiPercep, int aiLineofSite, float af
         d = 1;
     // Skill contribution.
     float m = *originalRuntimeFloatSetting99.Float() +
-              (*originalRuntimeFloatSetting100.Float() - *originalRuntimeFloatSetting99.Float()) * (aiPercep / 10.0f);
-    m *= 1.0f + e * *originalRuntimeFloatSetting98.Float() + i * *originalRuntimeFloatSetting97.Float() +
-         d * *originalRuntimeFloatSetting150.Float();
+              (*fSneakPerceptionSkillMax.Float() - *originalRuntimeFloatSetting99.Float()) * (aiPercep / 10.0f);
+    m *= 1.0f + e * *fSneakAlertMod.Float() + i * *originalRuntimeFloatSetting97.Float() +
+         d * *fSneakCombatMod.Float();
     // Item value.
     int k = aiVisual;
     n = 0;
     if (aiLineofSite > 0)
         n = 1;
     // Effective range.
-    float a = abExterior ? *originalRuntimeFloatSetting101.Float() * *originalRuntimeFloatSetting87.Float()
-                      : *originalRuntimeFloatSetting87.Float();
+    float a = abExterior ? *fSneakExteriorDistanceMult.Float() * *fSneakMaxDistance.Float()
+                      : *fSneakMaxDistance.Float();
     // Range attenuation.
-    float g = BSMAX_00404010((a - afDistance) / a, 0.0f);
-    g = pow((double)g, (double)*originalRuntimeFloatSetting102.Float());
+    float g = BSMAX_2((a - afDistance) / a, 0.0f);
+    g = pow((double)g, (double)*fSneakDistanceAttenuationExponent.Float());
     // Attenuation adjusted for count.
     float j = g;
     if (!n)
-        j = g * *originalRuntimeFloatSetting90.Float();
+        j = g * *fSneakSoundLosMult.Float();
     // Scaled quantity.
-    int o = (int)*g_011cd080.Float() * aiActionSound;
+    int o = (int)*fSneakActionMult.Float() * aiActionSound;
     // Quantity contribution.
-    float q = BSMAX_00404010(j * *originalRuntimeFloatSetting93.Float() * o, 0.0f);
+    float q = BSMAX_2(j * *fSneakSoundsMult.Float() * o, 0.0f);
     // Level contribution multiplier.
-    float p = (*g_011cdb84.Float() + aiLightLevel) * *originalRuntimeFloatSetting92.Float();
+    float p = (*fDetectionSneakLightMod.Float() + aiLightLevel) * *originalRuntimeFloatSetting92.Float();
     // Resistance multiplier, using integer division.
     float h = (100 - aiBlindess) / 100;
     // Value contribution.
-    float b = BSMAX_00404010(k * g * p * h, 0.0f);
+    float b = BSMAX_2(k * g * p * h, 0.0f);
     // Attenuated skill contribution.
     float f = m * g;
     c = c + q + b;
@@ -8287,13 +8340,14 @@ int __cdecl AiFormulas_GetDetectedEvent(int aiPercep, int aiLineofSite, float af
     return l;
 }
 
-struct FUN_006443d0 : GlobalObject_00869f00
+struct BSSimpleArray_View72 : BSSimpleArray_View // src: XBOX_RETAIL_PDB 0x82449460 (old: FUN_006443d0)
 {
-    virtual ~FUN_006443d0();
+    virtual ~BSSimpleArray_View72();
 };
 // @fnv 0x006443d0
+// src: XBOX_RETAIL_PDB 0x82449460
 // pdb: BSSimpleArray<FollowerDist,1024>::`scalar deleting destructor' | AiFormulas.obj | retail, vtable slot, high
-FUN_006443d0::~FUN_006443d0()
+BSSimpleArray_View72::~BSSimpleArray_View72()
 {}
 
 namespace fnv_006592f0 {
@@ -8374,16 +8428,17 @@ void* FUN_0065ec40_Class::FUN_0065ec40(unsigned int flags)
 }  // namespace fnv_0065ec40
 
 namespace fnv_0065ec70 {
-struct FUN_0065ec70_class
+struct FffTriDiffMorphS_View // src: XBOX_DEBUG_PDB 0x8287ab50 (confidence: medium) (old: FUN_0065ec70_class)
 {
-    void __thiscall FUN_0065ed70();
-    void* __thiscall FUN_0065ec70(unsigned int flags);
+    void __thiscall FffTriDiffMorphS_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x0065ec70
-void* __thiscall FUN_0065ec70_class::FUN_0065ec70(unsigned int flags)
+// src: XBOX_DEBUG_PDB 0x8287ab50 (confidence: medium)
+void* __thiscall FffTriDiffMorphS_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0065ed70();
+    FffTriDiffMorphS_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -8400,16 +8455,17 @@ struct GridStorage
     unsigned int Size() const;
     void* At(unsigned int) const;
 };
-struct FUN_00658f30 : GridStorage
+struct FR2MatrixVTC_View12 : GridStorage // src: XBOX_DEBUG_PDB 0x8286e770 (old: FUN_00658f30)
 {
     unsigned int rows, columns;
-    FUN_00658f30(const FUN_00658f30&);
+    FR2MatrixVTC_View12(const FR2MatrixVTC_View12&);
 };
 // Copies rows and columns from other, allocates storage, and memcpys the grid data if both instances have allocated memory.
 // @fnv 0x00658f30
+// src: XBOX_DEBUG_PDB 0x8286e770
 // pdb: FR2MatrixVTC<float>::FR2MatrixVTC<float> | BSFaceGenManager.obj | debug, object-file run extension, low
 // pdb params: m
-FUN_00658f30::FUN_00658f30(const FUN_00658f30& other) : rows(other.rows), columns(other.columns)
+FR2MatrixVTC_View12::FR2MatrixVTC_View12(const FR2MatrixVTC_View12& other) : rows(other.rows), columns(other.columns)
 {
     Allocate(rows * columns);
     if (Size() && other.Size())

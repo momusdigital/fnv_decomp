@@ -17,7 +17,7 @@ class ModelLoader
 };
 extern ModelLoader* g_modelLoader;
 
-extern const NiRTTI DAT_012024e0;
+extern const NiRTTI NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b00 (old: DAT_012024e0)
 extern const char DAT_0104ed9c[];
 
 SkyShaderProperty* NiObject_DynamicCast(const NiRTTI* rtti, NiProperty* property);

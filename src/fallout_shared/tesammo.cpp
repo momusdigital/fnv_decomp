@@ -233,10 +233,10 @@ void FUN_00503240_shell::SwapEndianFields()
     BSEndian(reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x10), EndianSizeTag<4>());
 }
 
-struct FUN_00504420_shell
+struct TESCaravanMoney_View // src: XBOX_RETAIL_PDB 0x8232cbe8 (old: FUN_00504420_shell)
 {
     void __thiscall TESForm_LoadGame(unsigned int, unsigned int);
-    void __thiscall LoadGame_0048ea10(unsigned int, unsigned int);
+    void __thiscall TESValueForm_LoadGame(unsigned int, unsigned int);
     void __thiscall TESAmmo_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags);
 };
 
@@ -245,25 +245,25 @@ struct FUN_00504420_shell
 // src: XBOX_PDB 0x00504420
 // pdb: TESCaravanMoney::LoadGame | TESCaravan.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
-void __thiscall FUN_00504420_shell::TESAmmo_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void __thiscall TESCaravanMoney_View::TESAmmo_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     TESForm_LoadGame(aiFlags, aiCurrentFlags);
-    ((FUN_00504420_shell*)((char*)this + 0x78))->LoadGame_0048ea10(aiFlags, aiCurrentFlags);
+    ((TESCaravanMoney_View*)((char*)this + 0x78))->TESValueForm_LoadGame(aiFlags, aiCurrentFlags);
 }
 
-struct FUN_00504450_shell
+struct TESCaravanMoney_View5 // src: XBOX_RETAIL_PDB 0x8232b7a8 (confidence: medium) (old: FUN_00504450_shell)
 {
     void TESAmmo_SaveGame(unsigned int);
 };
 
-struct FUN_00484d60_holder
+struct TESForm_View65 // src: XBOX_DEBUG_PDB 0x82594408 (confidence: medium) (old: FUN_00484d60_holder)
 {
     void SaveIfChanged(unsigned int);
 };
 
-struct FUN_0048ea40_holder
+struct TESValueForm_View3 // src: XBOX_DEBUG_PDB 0x825a6bc0 (old: FUN_0048ea40_holder)
 {
-    void SaveGameBGS_0048ea40(unsigned int);
+    void TESValueForm_SaveGame_2(unsigned int);
 };
 
 // Forwards aiFlags to the method at offset 0 and to the method at offset 0x78 of this object.
@@ -272,10 +272,10 @@ struct FUN_0048ea40_holder
 // pdb: TESCaravanMoney::SaveGame | TESCaravan.obj | retail, vtable slot, medium
 // pdb note: debug build links it to TESCasinoChips::LoadGame
 // pdb params: aiFlags
-void FUN_00504450_shell::TESAmmo_SaveGame(unsigned int aiFlags)
+void TESCaravanMoney_View5::TESAmmo_SaveGame(unsigned int aiFlags)
 {
-    reinterpret_cast<FUN_00484d60_holder*>(this)->SaveIfChanged(aiFlags);
-    reinterpret_cast<FUN_0048ea40_holder*>(reinterpret_cast<char*>(this) + 0x78)->SaveGameBGS_0048ea40(aiFlags);
+    reinterpret_cast<TESForm_View65*>(this)->SaveIfChanged(aiFlags);
+    reinterpret_cast<TESValueForm_View3*>(reinterpret_cast<char*>(this) + 0x78)->TESValueForm_SaveGame_2(aiFlags);
 }
 
 struct BGSLoadFormBuffer;
@@ -287,7 +287,7 @@ class TESValueFormLoadGame_tesammo
 public:
     void LoadGame(BGSLoadFormBuffer* buffer);
 };
-struct FUN_00503a40_shell : TESForm
+struct TESCaravanMoney_View4 : TESForm // src: XBOX_RETAIL_PDB 0x8232cc20 (old: FUN_00503a40_shell)
 {
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
@@ -295,7 +295,7 @@ struct FUN_00503a40_shell : TESForm
 // @fnv 0x00503a40
 // pdb: TESCaravanMoney::LoadGame | TESCaravan.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
-void FUN_00503a40_shell::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESCaravanMoney_View4::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::LoadGame(apLoadGameBuffer);
     ((TESValueFormLoadGame_tesammo*)(this) + 0x78)->LoadGame(apLoadGameBuffer);
@@ -320,7 +320,7 @@ void Unk::QuestPerkEntryData_Endian()
 }
 }  // namespace fnv_00503210
 
-struct FUN_00484bf0
+struct TESForm_View60 // src: XBOX_RETAIL_PDB 0x822cb7e8 (old: FUN_00484bf0)
 {
     unsigned short GetSaveSize(unsigned int);
 };
@@ -328,7 +328,7 @@ struct FUN_0048e9b0
 {
     unsigned short GetSaveSize(unsigned int);
 };
-struct FUN_005039f0_class
+struct TESCaravanMoney_View3 // src: XBOX_RETAIL_PDB 0x8232cb60 (old: FUN_005039f0_class)
 {
     char _pad[0x78];
     FUN_0048e9b0 _o78;
@@ -339,37 +339,37 @@ struct FUN_005039f0_class
 // pdb: TESCaravanMoney::GetSaveSize | TESCaravan.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize
-unsigned short FUN_005039f0_class::TESAmmo_GetSaveSize(unsigned int aiFlags)
+unsigned short TESCaravanMoney_View3::TESAmmo_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short isize;
     isize = 0;
-    isize += ((FUN_00484bf0*)this)->GetSaveSize(aiFlags);
+    isize += ((TESForm_View60*)this)->GetSaveSize(aiFlags);
     isize += _o78.GetSaveSize(aiFlags);
     return isize;
 }
 
-struct FUN_0051b070_shell
+struct TESObjectMISC_View // src: XBOX_RETAIL_PDB 0x82340d20 (old: FUN_0051b070_shell)
 {
     void TESForm_SaveGame(unsigned int);
-    void SaveGame_0048e9e0(unsigned int);
+    void TESValueForm_SaveGame(unsigned int);
 };
-struct FUN_0059b850_shell
+struct TESCaravanMoney_View6 // src: XBOX_RETAIL_PDB 0x8232cba0 (old: FUN_0059b850_shell)
 {
-    FUN_0051b070_shell m0;
+    TESObjectMISC_View m0;
     char _pad[0x77];
-    FUN_0051b070_shell m78;
-    void TESAmmo_SaveGame_0059b850(unsigned int);
+    TESObjectMISC_View m78;
+    void TESCaravanMoney_SaveGame(unsigned int);
 };
 // Forwards aiFlags to FUN_00484c20 on m0 and to FUN_0048e9e0 on m78.
 // @fnv 0x0059b850
-// src: XBOX_PDB 0x0059b850
+// src: XBOX_RETAIL_PDB 0x8232cba0 (was XBOX_PDB)
 // pdb: TESCaravanMoney::SaveGame | TESCaravan.obj | retail, vtable slot, medium
 // pdb note: debug build links it to TESCaravanMoney::LoadGame
 // pdb params: aiFlags
-void FUN_0059b850_shell::TESAmmo_SaveGame_0059b850(unsigned int aiFlags)
+void TESCaravanMoney_View6::TESCaravanMoney_SaveGame(unsigned int aiFlags)
 {
     m0.TESForm_SaveGame(aiFlags);
-    m78.SaveGame_0048e9e0(aiFlags);
+    m78.TESValueForm_SaveGame(aiFlags);
 }
 
 // Stand-ins for TESAmmo's base components and members (destructor of TESAmmo).
@@ -545,17 +545,17 @@ bool AmmoMethods::TESAmmo_Compare(TESForm* apCompare)
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl TESForm_AddChunkArray(unsigned int, const void*, unsigned int);
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_4(unsigned int, unsigned int);
 struct AmmoSaveCalls
 {
     void BeginFormRecord();
     void FinishFormRecord();
-    void Save_00487010();
+    void TESFullName_Save();
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
     void TESTexture_Save(unsigned int);
-    void FUN_0047a240(unsigned int);
-    void Save_0048cca0();
-    void FUN_00477f20();
+    void BGSMessageIcon_Save(unsigned int);
+    void TESScriptableForm_Save();
+    void BGSDestructibleObjectForm_Save();
     void BGSPickupPutdownSounds_Save();
     void QuestPerkEntryData_Endian();
     void TESForm___SaveData(void*, unsigned int);
@@ -586,12 +586,12 @@ struct AmmoSave
 void AmmoSave::Save()
 {
     reinterpret_cast<AmmoSaveCalls*>(this)->BeginFormRecord();
-    reinterpret_cast<AmmoSaveCalls&>(fullName).Save_00487010();
+    reinterpret_cast<AmmoSaveCalls&>(fullName).TESFullName_Save();
     reinterpret_cast<AmmoSaveCalls&>(model).ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
     reinterpret_cast<AmmoSaveCalls&>(icon).TESTexture_Save(0x4e4f4349);
-    reinterpret_cast<AmmoSaveCalls&>(messageIcon).FUN_0047a240(0x4f43494d);
-    reinterpret_cast<AmmoSaveCalls&>(script).Save_0048cca0();
-    reinterpret_cast<AmmoSaveCalls&>(destructible).FUN_00477f20();
+    reinterpret_cast<AmmoSaveCalls&>(messageIcon).BGSMessageIcon_Save(0x4f43494d);
+    reinterpret_cast<AmmoSaveCalls&>(script).TESScriptableForm_Save();
+    reinterpret_cast<AmmoSaveCalls&>(destructible).BGSDestructibleObjectForm_Save();
     reinterpret_cast<AmmoSaveCalls&>(sounds).BGSPickupPutdownSounds_Save();
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<AmmoSaveCalls&>(data).QuestPerkEntryData_Endian();
@@ -627,7 +627,7 @@ void AmmoSave::Save()
         consumed = effect->GetItem();
         effect = effect->GetNext();
         unsigned int formID = consumed->GetFormID();
-        TESForm_AddChunk_00485910(0x4c494352, formID);
+        TESForm_AddChunk_4(0x4c494352, formID);
     }
     reinterpret_cast<AmmoSaveCalls*>(this)->FinishFormRecord();
 }
@@ -636,30 +636,30 @@ int __fastcall FNV_GetFormType(TESForm* pkForm);
 void* __memcpy(void* pvDest, const void* pvSrc, unsigned int uiSize);
 void* __fastcall hkpAabbPhantom_getAabb(char* pcObject);
 
-struct AmmoEffectNode503
+struct NiPoint3_View5 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: AmmoEffectNode503)
 {
     TESAmmoEffect* m_item;
-    AmmoEffectNode503* m_pkNext;
+    NiPoint3_View5* m_pkNext;
 
     TESAmmoEffect*& FUN_006815c0();
     void FUN_0063f7b0();
     void FUN_00905820(TESAmmoEffect*& pkItem);
 };
 
-bool __fastcall FUN_008256d0(AmmoEffectNode503* pkNode);
-AmmoEffectNode503* __fastcall FUN_00726070(AmmoEffectNode503* pkNode);
+bool __fastcall FUN_008256d0(NiPoint3_View5* pkNode);
+NiPoint3_View5* __fastcall FUN_00726070(NiPoint3_View5* pkNode);
 
 struct AmmoString503
 {
     const char* Modelloader_GetReferencedThis() const;
 };
 
-struct FUN_00503510_shell : public TESAmmo
+struct TESAmmo_View : public TESAmmo // src: XBOX_RETAIL_PDB 0x8232c628 (old: FUN_00503510_shell)
 {
     void TESForm_CopyAllComponents(TESForm* pkForm);
     void* GetBackTexture();
-    void FUN_004f15a0(int iType);
-    AmmoEffectNode503* TESAmmo_GetAmmoEffectList();
+    void TESForm_SetFormType(int iType);
+    NiPoint3_View5* TESAmmo_GetAmmoEffectList();
     void CopyFromAmmo(TESForm* apCopy);
 };
 
@@ -667,20 +667,20 @@ struct FUN_00503510_shell : public TESAmmo
 // pdb: TESAmmo::Copy | TESAmmo.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pCopy, pComp
-void FUN_00503510_shell::CopyFromAmmo(TESForm* apCopy)
+void TESAmmo_View::CopyFromAmmo(TESForm* apCopy)
 {
-    FUN_00503510_shell* pSourceAmmo = (FUN_00503510_shell*)dynamic_cast<TESAmmo*>(apCopy);
+    TESAmmo_View* pSourceAmmo = (TESAmmo_View*)dynamic_cast<TESAmmo*>(apCopy);
     if (!pSourceAmmo)
         return;
     TESForm_CopyAllComponents(apCopy);
     __memcpy(&data, pSourceAmmo->GetBackTexture(), 8);
     __memcpy(&NVdata, hkpAabbPhantom_getAabb((char*)pSourceAmmo), 0x14);
-    FUN_004f15a0(::FNV_GetFormType(pSourceAmmo));
+    TESForm_SetFormType(::FNV_GetFormType(pSourceAmmo));
     cDesc.Set(((AmmoString503*)&pSourceAmmo->cDesc)->Modelloader_GetReferencedThis(), 0);
     cAbbrev.Set(((AmmoString503*)&pSourceAmmo->cAbbrev)->Modelloader_GetReferencedThis(), 0);
     while (!FUN_008256d0(TESAmmo_GetAmmoEffectList()))
         TESAmmo_GetAmmoEffectList()->FUN_0063f7b0();
-    AmmoEffectNode503* pkNodeCur = pSourceAmmo->TESAmmo_GetAmmoEffectList();
+    NiPoint3_View5* pkNodeCur = pSourceAmmo->TESAmmo_GetAmmoEffectList();
     while (pkNodeCur && !FUN_008256d0(pkNodeCur))
     {
         TESAmmoEffect* pkEffect = pkNodeCur->FUN_006815c0();
@@ -698,10 +698,10 @@ struct AmmoEffect503
     void TESAmmoEffect_BuildMenuString(char* astrResult, unsigned int auiResultLen);
 };
 
-struct AmmoEffectNode503
+struct NiPoint3_View5 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: AmmoEffectNode503)
 {
     AmmoEffect503** FUN_006815c0();
-    AmmoEffectNode503* FUN_00726070();
+    NiPoint3_View5* FUN_00726070();
 };
 
 struct AmmoEffectList503 : public TESAmmoInitCalls
@@ -721,7 +721,7 @@ void AmmoEffectList503::TESAmmo_BuildMenuString(char* astrResult, unsigned int a
     char acName[256];
     acName[0] = 0;
 
-    AmmoEffectNode503* pkNode = (AmmoEffectNode503*)TESAmmo_GetAmmoEffectList();
+    NiPoint3_View5* pkNode = (NiPoint3_View5*)TESAmmo_GetAmmoEffectList();
     while (pkNode && *pkNode->FUN_006815c0())
     {
         (*pkNode->FUN_006815c0())->TESAmmoEffect_BuildMenuString(acName, 0x100);
@@ -745,11 +745,12 @@ void AmmoEffectList503::TESAmmo_BuildMenuString(char* astrResult, unsigned int a
 }
 }  // namespace fnv_00503a70
 
-struct FUN_00502850
+struct TESAmmo_View2 // src: XBOX_RETAIL_PDB 0x8232caa0 (old: FUN_00502850)
 {
-    virtual ~FUN_00502850();
+    virtual ~TESAmmo_View2();
 };
 // @fnv 0x00502850
+// src: XBOX_RETAIL_PDB 0x8232caa0
 // pdb: TESAmmo::`scalar deleting destructor' | TESAmmo.obj | retail, vtable slot, high
-FUN_00502850::~FUN_00502850()
+TESAmmo_View2::~TESAmmo_View2()
 {}

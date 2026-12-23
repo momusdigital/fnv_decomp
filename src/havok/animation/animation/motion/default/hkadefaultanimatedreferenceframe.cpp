@@ -48,9 +48,9 @@ struct E41090Bool
     }
 };
 
-struct FUN_00e41090
+struct hkaDefaultAnimatedReferenceFrame_MotionExtractionOptions // src: XBOX_RETAIL_PDB 0x82b56738 (old: FUN_00e41090)
 {
-    FUN_00e41090();
+    hkaDefaultAnimatedReferenceFrame_MotionExtractionOptions();
 
     int unk00;
     int unk04;
@@ -68,7 +68,8 @@ struct FUN_00e41090
 };
 
 // @fnv 0x00e41090
-FUN_00e41090::FUN_00e41090()
+// src: XBOX_RETAIL_PDB 0x82b56738
+hkaDefaultAnimatedReferenceFrame_MotionExtractionOptions::hkaDefaultAnimatedReferenceFrame_MotionExtractionOptions()
 {
     unk00 = 0;
     unk04 = 0;

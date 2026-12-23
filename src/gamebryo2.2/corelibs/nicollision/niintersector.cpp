@@ -30,7 +30,7 @@ struct SpawnedBase
     {}
 };
 
-class FUN_00eae720 : public SpawnedBase
+class NiIntersector_View : public SpawnedBase // src: EXE 0x010f1a84 (old: FUN_00eae720)
 {
   public:
     float m_fCoefficientA;
@@ -47,12 +47,13 @@ class FUN_00eae720 : public SpawnedBase
     float m_f30;
     float m_f34;
 
-    FUN_00eae720(float a, float b, float c, int d);
+    NiIntersector_View(float a, float b, float c, int d);
 };
 
 // Initializes the object's fields: stores d and a, b, c, computes 1/b, and sets several float fields to g_fltDefault.
 // @fnv 0x00eae720
-FUN_00eae720::FUN_00eae720(float a, float b, float c, int d)
+// src: XBOX_RETAIL_PDB 0x82bd9630
+NiIntersector_View::NiIntersector_View(float a, float b, float c, int d)
 {
     float fDefault = g_fltDefault;
     *(volatile float*)&m_f20 = fDefault;
@@ -112,16 +113,17 @@ char* FnvCpu_FUN_00eae710_CpuObject::NiIntersector_GetContactNormal()
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00eae770
+struct NiIntersector_View2 // src: EXE 0x010f1a84 (old: FUN_00eae770)
 {
-    virtual ~FUN_00eae770();
+    virtual ~NiIntersector_View2();
     void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
     }
 };
 // @fnv 0x00eae770
-FUN_00eae770::~FUN_00eae770()
+// src: XBOX_RETAIL_PDB 0x82bd9690
+NiIntersector_View2::~NiIntersector_View2()
 {}
 
 #include <float.h>
@@ -134,7 +136,7 @@ struct S_00eae7a0_Point
 static const float DAT_01011d78 = 0.0f;
 static const float DAT_010f1a7c = FLT_MAX;
 
-struct S_00eae7a0_Solver
+struct NiIntersector_View3 // src: XBOX_RETAIL_PDB 0x82bd96e8 (old: S_00eae7a0_Solver)
 {
     float m_fMaxX;     // 04
     float m_fStep;     // 08
@@ -158,7 +160,7 @@ struct S_00eae7a0_Solver
 // pdb: NiIntersector::Find | NiIntersector.obj | debug, call graph (shared callers), low
 // pdb params: kV0, kV1
 // pdb locals: fF1, fT0, fF0, fFDer0, fF2, fT1, fFDer1, i
-void S_00eae7a0_Solver::Solve(const S_00eae7a0_Point& apPointA, const S_00eae7a0_Point& apPointB)
+void NiIntersector_View3::Solve(const S_00eae7a0_Point& apPointA, const S_00eae7a0_Point& apPointB)
 {
     float x = 0.0f;
     float fValue = Evaluate(apPointA, apPointB, x);

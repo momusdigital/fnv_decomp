@@ -22,13 +22,14 @@
 #include "../../../../include/CombatProcedureAttackMelee.h"
 #include "../../../../include/CombatProcedureBeInCover.h"
 
-struct FUN_0097f450_shell
+struct CombatState_View26 // src: XBOX_DEBUG_PDB 0x82d2c6c8 (old: FUN_0097f450_shell)
 {
-    void SetAttacker(unsigned char bAttacker);
+    void CombatState_SetInventoryDirty(unsigned char bAttacker);
 };
 
 // @fnv 0x0097f450
-void FUN_0097f450_shell::SetAttacker(unsigned char bAttacker)
+// src: XBOX_DEBUG_PDB 0x82d2c6c8
+void CombatState_View26::CombatState_SetInventoryDirty(unsigned char bAttacker)
 {
     *reinterpret_cast<unsigned char*>(this + 0x77) = bAttacker;
 }
@@ -38,7 +39,7 @@ void FUN_0097f450_shell::SetAttacker(unsigned char bAttacker)
 // pdb: CombatProcedure::`scalar deleting destructor' | CombatProcedureActivateObject.obj | debug, vtable slot, medium
 void* __thiscall CombatProcedure::DestroyIfFlagged(unsigned int flags)
 {
-    SetVirtualTable_009ca6c0();
+    CombatProcedure_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -57,13 +58,14 @@ float FUN_009d1b10_shell::GetTarget()
     return m_fTarget;
 }
 
-struct FUN_009d4f30_shell
+struct CombatState_View66 // src: XBOX_DEBUG_PDB 0x82dacb28 (old: FUN_009d4f30_shell)
 {
-    void SetByteAtOffset188ToFF();
+    void ClearLastDodgeDirection();
 };
 
 // @fnv 0x009d4f30
-void FUN_009d4f30_shell::SetByteAtOffset188ToFF()
+// src: XBOX_DEBUG_PDB 0x82dacb28
+void CombatState_View66::ClearLastDodgeDirection()
 {
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x188) = 0xff;
 }
@@ -99,20 +101,20 @@ void CombatProcedure::SetLookAtPoint(const NiPoint3& arLookAtPoint, unsigned cha
 
 // Passes this procedure to the controller, then applies the returned look-at index.
 // @fnv 0x00996ea0
-// src: XBOX_PDB 0x00996ea0
+// src: XBOX_RETAIL_PDB 0x821f2158 (was XBOX_PDB)
 // pdb: CombatProcedure::ClearLookAtTarget | CombatProcedure.obj | retail, call graph (shared callers), high
-void __thiscall CombatProcedure::ClearLookAtTarget_00996ea0()
+void __thiscall CombatProcedure::CombatProcedure_ClearLookAtTarget()
 {
-    pCombatController->ClearLookAtTarget_00981720(
+    pCombatController->CombatController_ClearLookAtTarget(
         pCombatController->GetLookAtTargetIndex(
             static_cast<void*>(this)));
 }
 
 // @fnv 0x00996ef0
-// src: XBOX_PDB 0x00996ef0
+// src: XBOX_RETAIL_PDB 0x8270d3c8 (was XBOX_PDB)
 // pdb: CombatProcedure::LoadGame | CombatProcedure.obj | debug, vtable slot, medium
 // pdb params: apLoadGameBuffer
-void __thiscall CombatProcedure::LoadGame_00996ef0(BGSLoadFormBuffer* buffer)
+void __thiscall CombatProcedure::CombatProcedure_LoadGame_2(BGSLoadFormBuffer* buffer)
 {
     buffer->ReadTypedData(&eStatus, 4u);
 }
@@ -120,26 +122,27 @@ void __thiscall CombatProcedure::LoadGame_00996ef0(BGSLoadFormBuffer* buffer)
 // The melee unit calls 0x008b3a50 on an Actor; Actor::m_pActorMover is at +0x190,
 // and mover slot +0x10 resets movement data. Actor.h has no wrapper declaration.
 // @fnv 0x008b3a50
+// src: XBOX_RETAIL_PDB 0x82623840
 // pdb: Actor::ClearForcedMoveMode | Actor.obj | debug, call graph, medium
-void __fastcall ResetActorMovement(Actor* actor)
+void __fastcall Actor_ClearForcedMoveMode(Actor* actor)
 {
     actor->pActorMover->ResetMovementData();
 }
 
 
 // @fnv 0x00996e00
-// src: XBOX_PDB 0x00996e00
+// src: XBOX_RETAIL_PDB 0x8270d388 (was XBOX_PDB)
 // pdb: CombatProcedure::GetTarget | CombatProcedure.obj | debug, call graph, medium
-void* __thiscall CombatProcedure::GetTarget_00996e00()
+void* __thiscall CombatProcedure::CombatProcedure_GetTarget()
 {
     return pCombatController->CombatController_GetTarget();
 }
 
 // @fnv 0x00996e20
-// src: XBOX_PDB 0x00996e20
+// src: XBOX_RETAIL_PDB 0x8270d398 (was XBOX_PDB)
 // pdb: CombatProcedure::SetMoveMode | CombatProcedure.obj | debug, call graph, medium
 // pdb params: aiCombatMoveMode
-void __thiscall CombatProcedure::SetMoveMode_00996e20(int aiCombatMoveMode)
+void __thiscall CombatProcedure::CombatProcedure_SetMoveMode(int aiCombatMoveMode)
 {
     pCombatController->SetMoveMode(aiCombatMoveMode);
 }
@@ -153,7 +156,7 @@ void __thiscall CombatProcedure::ClearMoveMode()
 }
 
 void* operator new(unsigned int);
-void __cdecl Warning_005b5e40(int, const char*, int);
+void __cdecl crt_Warning(int, const char*, int);
 extern char DAT_0108ddac;
 // Returns a new CombatProcedure subclass for kind values 0 through 12; otherwise calls FUN_005b5e40 and returns null.
 // @fnv 0x00996f10
@@ -191,7 +194,7 @@ CombatProcedure* __cdecl CombatProcedure_CreateProcedure(int aiType)
     case 12:
         return new CombatProcedureEngageTarget();
     default:
-        Warning_005b5e40(1, &DAT_0108ddac, aiType);
+        crt_Warning(1, &DAT_0108ddac, aiType);
         return 0;
     }
 }

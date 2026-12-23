@@ -7,7 +7,8 @@
 #include "../../../../../../include/hkReferencedObject.h"
 
 // @fnv 0x00d0b5d0
-int __cdecl CompareByOffsetD4(const void* apFirst, const void* apSecond)
+// src: XBOX_RETAIL_PDB 0x829eb040
+int __cdecl hkpBroadPhaseBorder_EntityCmpLess(const void* apFirst, const void* apSecond)
 {
     return *(const char**)((const char*)apFirst + 0xd4) < *(const char**)((const char*)apSecond + 0xd4);
 }
@@ -24,7 +25,7 @@ struct Item : hkReferencedObject
     int unk20;
     int unk24;
     int unk28;
-    void removePhantomOverlapListener_00d07c80(void* owner);
+    void hkpPhantom_removePhantomOverlapListener(void* owner);
 };
 struct Manager
 {
@@ -44,11 +45,12 @@ struct AllocatorOwner
     int unk10;
     Manager* manager;
     Item* entries[6];
-    void ReleaseEntries();
+    void hkpBroadPhaseBorder_deactivate();
 };
 // @fnv 0x00d0b570
+// src: XBOX_RETAIL_PDB 0x829eafc0
 // pdb: hkpBroadPhaseBorder::deactivate | hkpBroadPhaseBorder.obj | retail, vtable slot, high
-void AllocatorOwner::ReleaseEntries()
+void AllocatorOwner::hkpBroadPhaseBorder_deactivate()
 {
     if (manager == 0)
         return;
@@ -58,7 +60,7 @@ void AllocatorOwner::ReleaseEntries()
     int count = 6;
     do
     {
-        (*pEntry)->removePhantomOverlapListener_00d07c80(owner);
+        (*pEntry)->hkpPhantom_removePhantomOverlapListener(owner);
         (*pEntry)->removeReference();
         *pEntry = 0;
         ++pEntry;
@@ -95,14 +97,15 @@ struct Dispatcher
     unsigned int unknown28;
     unsigned int unknown2c;
     int mode;
-    void DispatchItemByMode(DispatchItem* entity);
+    void hkpBroadPhaseBorder_maxPositionExceededCallback(DispatchItem* entity);
 };
 // Switches on mode: for modes 0 and 1 calls item->FUN_00ca8420(5,1,0); for mode 2, if item->owner equals owner, calls owner->ProcessTarget(&success, item).
 // @fnv 0x00d0b5f0
+// src: XBOX_RETAIL_PDB 0x829eb058
 // pdb: hkpBroadPhaseBorder::maxPositionExceededCallback | hkpBroadPhaseBorder.obj | retail, vtable slot, high
 // pdb params: entity
 // pdb locals: assertBuf, ostr
-void Dispatcher::DispatchItemByMode(DispatchItem* entity)
+void Dispatcher::hkpBroadPhaseBorder_maxPositionExceededCallback(DispatchItem* entity)
 {
     switch (mode)
     {
@@ -181,7 +184,7 @@ struct OwnerDest
     void ClearValue(void* p);
 };
 
-struct FUN_00d0b530_cls
+struct hkpBroadPhaseBorder_View4 // src: XBOX_RETAIL_PDB 0x829eaf58 (old: FUN_00d0b530_cls)
 {
     int unk00;
     int unk04;
@@ -195,7 +198,7 @@ struct FUN_00d0b530_cls
 // src: HAVOK_LIB 0x00d0b530
 // pdb: hkpBroadPhaseBorder::worldDeletedCallback | hkpBroadPhaseBorder.obj | retail, upstream name already matches, high
 // pdb params: world
-void FUN_00d0b530_cls::hkpBroadPhaseBorder_worldDeletedCallback(int world)
+void hkpBroadPhaseBorder_View4::hkpBroadPhaseBorder_worldDeletedCallback(int world)
 {
     m_0C->hkpWorld_removeWorldDeletionListener(((char*)this - 8) ? (void*)this : 0);
     m_0C->ClearValue(((char*)this - 8) ? (void*)((char*)this + 8) : 0);
@@ -204,7 +207,7 @@ void FUN_00d0b530_cls::hkpBroadPhaseBorder_worldDeletedCallback(int world)
 
 struct D0B630Entity;
 
-int __cdecl CompareByOffsetD4(const void* a, const void* b);
+int __cdecl hkpBroadPhaseBorder_EntityCmpLess(const void* a, const void* b);
 void __cdecl hkAlgorithm_quickSortRecursive_hkMonitorStreamAnalyzerPrintByTypeInfo_bool_cdecl_hkMonitorStreamAnalyzerPrintByTypeInfo_const_hkMonitorStreamAnalyzerPrintByTypeInfo_const(D0B630Entity** data, int lo, int hi, int(__cdecl* cmp)(const void*, const void*));
 void __cdecl hkReferencedObject_removeReferences(D0B630Entity** objects, int numObjects, int pointerStriding);
 
@@ -224,13 +227,13 @@ class D0B630Primary
 class D0B630Secondary
 {
   public:
-    virtual void FlushDeferredEntities(const void* event);
+    virtual void postSimulationCallback(const void* event);
 };
 
-class D0B630Collector : public D0B630Primary, public D0B630Secondary
+class hkpBroadPhaseBorder_View2 : public D0B630Primary, public D0B630Secondary // src: XBOX_RETAIL_PDB 0x829eb0d0 (old: D0B630Collector)
 {
   public:
-    virtual void FlushDeferredEntities(const void* world);
+    virtual void postSimulationCallback(const void* world);
 
     int unk14;
     int unk18;
@@ -246,14 +249,15 @@ class D0B630Collector : public D0B630Primary, public D0B630Secondary
 };
 
 // @fnv 0x00d0b630
+// src: XBOX_RETAIL_PDB 0x829eb0d0
 // pdb: hkpBroadPhaseBorder::postSimulationCallback | hkpBroadPhaseBorder.obj | retail, vtable slot, high
 // pdb params: world
-void D0B630Collector::FlushDeferredEntities(const void* world)
+void hkpBroadPhaseBorder_View2::postSimulationCallback(const void* world)
 {
     if (m_numDeferred)
     {
         if (m_numDeferred > 1)
-            hkAlgorithm_quickSortRecursive_hkMonitorStreamAnalyzerPrintByTypeInfo_bool_cdecl_hkMonitorStreamAnalyzerPrintByTypeInfo_const_hkMonitorStreamAnalyzerPrintByTypeInfo_const(m_deferred, 0, m_numDeferred - 1, CompareByOffsetD4);
+            hkAlgorithm_quickSortRecursive_hkMonitorStreamAnalyzerPrintByTypeInfo_bool_cdecl_hkMonitorStreamAnalyzerPrintByTypeInfo_const_hkMonitorStreamAnalyzerPrintByTypeInfo_const(m_deferred, 0, m_numDeferred - 1, hkpBroadPhaseBorder_EntityCmpLess);
         for (int i = 0; i < m_numDeferred; i++)
             entityAdded(m_deferred[i]);
         hkReferencedObject_removeReferences(m_deferred, m_numDeferred, sizeof(D0B630Entity*));
@@ -322,7 +326,7 @@ class D0B6A0Secondary
     virtual void HandleEvent(const D0B6A0Event& event);
 };
 
-class D0B6A0Collector : public D0B6A0Primary, public D0B6A0Secondary
+class hkpBroadPhaseBorder_View3 : public D0B6A0Primary, public D0B6A0Secondary // src: XBOX_RETAIL_PDB 0x829eb178 (old: D0B6A0Collector)
 {
   public:
     virtual void HandleEvent(const D0B6A0Event& event);
@@ -344,7 +348,7 @@ class D0B6A0Collector : public D0B6A0Primary, public D0B6A0Secondary
 // @fnv 0x00d0b6a0
 // pdb: hkpBroadPhaseBorder::collidableAddedCallback | hkpBroadPhaseBorder.obj | retail, vtable slot, high
 // pdb params: event
-void D0B6A0Collector::HandleEvent(const D0B6A0Event& event)
+void hkpBroadPhaseBorder_View3::HandleEvent(const D0B6A0Event& event)
 {
     const D0B6A0Collidable* collidable = event.m_kCollidable;
     if (collidable->m_type == 1)
@@ -370,16 +374,16 @@ namespace fnv_00d0bb20 {
 
 BSAudio* __cdecl hkMemoryRouter_getInstance();
 
-extern int DAT_010cd3c4;
-extern int DAT_010cd3b4;
-extern int DAT_010cd3a4;
-extern int DAT_010cd394;
-extern int DAT_010ccf7c;
-extern int DAT_010c925c;
-extern int DAT_010cb1c4;
-extern int DAT_0102e388;
+extern int hkpBroadPhaseBorder_vftable; // src: EXE 0x010cd3c4 (old: DAT_010cd3c4)
+extern int hkpBroadPhaseBorder_vftable_8; // src: EXE 0x010cd3b4 (old: DAT_010cd3b4)
+extern int hkpBroadPhaseBorder_vftable_c; // src: EXE 0x010cd3a4 (old: DAT_010cd3a4)
+extern int hkpBroadPhaseBorder_vftable_10; // src: EXE 0x010cd394 (old: DAT_010cd394)
+extern int hkpWorldPostSimulationListener_vftable; // src: EXE 0x010ccf7c (old: DAT_010ccf7c)
+extern int hkpPhantomOverlapListener_vftable; // src: EXE 0x010c925c (old: DAT_010c925c)
+extern int hkpWorldDeletionListener_vftable; // src: EXE 0x010cb1c4 (old: DAT_010cb1c4)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
-struct FUN_00d0bb20_cls
+struct hkpBroadPhaseBorder_View5 // src: XBOX_RETAIL_PDB 0x829eb6b0 (old: FUN_00d0bb20_cls)
 {
     int m_vptr00;
     int unk04;
@@ -399,20 +403,20 @@ struct FUN_00d0bb20_cls
 
 static inline void ResetBaseVptrs(int* vptrs)
 {
-    vptrs[4] = (int)&DAT_010ccf7c;
-    vptrs[3] = (int)&DAT_010c925c;
-    vptrs[2] = (int)&DAT_010cb1c4;
-    vptrs[0] = (int)&DAT_0102e388;
+    vptrs[4] = (int)&hkpWorldPostSimulationListener_vftable;
+    vptrs[3] = (int)&hkpPhantomOverlapListener_vftable;
+    vptrs[2] = (int)&hkpWorldDeletionListener_vftable;
+    vptrs[0] = (int)&hkBaseObject_vftable;
 }
 
 // @fnv 0x00d0bb20
 // pdb: hkpBroadPhaseBorder::~hkpBroadPhaseBorder | hkpBroadPhaseBorder.obj | retail, object-file run extension, low
-void FUN_00d0bb20_cls::Destroy()
+void hkpBroadPhaseBorder_View5::Destroy()
 {
-    m_vptr00 = (int)&DAT_010cd3c4;
-    m_vptr08 = (int)&DAT_010cd3b4;
-    m_vptr0c = (int)&DAT_010cd3a4;
-    m_vptr10 = (int)&DAT_010cd394;
+    m_vptr00 = (int)&hkpBroadPhaseBorder_vftable;
+    m_vptr08 = (int)&hkpBroadPhaseBorder_vftable_8;
+    m_vptr0c = (int)&hkpBroadPhaseBorder_vftable_c;
+    m_vptr10 = (int)&hkpBroadPhaseBorder_vftable_10;
     hkReferencedObject** pEntry = m_entries;
     int i = 6;
     do
@@ -439,10 +443,10 @@ void FUN_00d0bb20_cls::Destroy()
     unsigned int* puiCap = &m_uCapBits;
     m_pData = 0;
     *puiCap = 0x80000000u;
-    m_vptr10 = (int)&DAT_010ccf7c;
-    m_vptr0c = (int)&DAT_010c925c;
-    m_vptr08 = (int)&DAT_010cb1c4;
-    m_vptr00 = (int)&DAT_0102e388;
+    m_vptr10 = (int)&hkpWorldPostSimulationListener_vftable;
+    m_vptr0c = (int)&hkpPhantomOverlapListener_vftable;
+    m_vptr08 = (int)&hkpWorldDeletionListener_vftable;
+    m_vptr00 = (int)&hkBaseObject_vftable;
 }
 }  // namespace fnv_00d0bb20
 
@@ -536,9 +540,9 @@ struct Manager
 
 extern "C" Manager* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00d0bbf0
+struct hkpBroadPhaseBorder_View // src: XBOX_RETAIL_PDB 0x829eb6b0 (old: FUN_00d0bbf0)
 {
-    __declspec(noinline) virtual ~FUN_00d0bbf0();
+    __declspec(noinline) virtual ~hkpBroadPhaseBorder_View();
     unsigned short unk04;
     unsigned short unk06;
     void* unk08;
@@ -554,14 +558,15 @@ struct FUN_00d0bbf0
     static void operator delete(void* object)
     {
         Manager* manager = hkMemoryRouter_getInstance();
-        manager->allocator->Deallocate(object, ((FUN_00d0bbf0*)object)->unk04);
+        manager->allocator->Deallocate(object, ((hkpBroadPhaseBorder_View*)object)->unk04);
     }
 };
 
 // Empty destructor; the class's operator delete returns the block to the allocator using the size stored in unk04.
 // @fnv 0x00d0bbf0
+// src: XBOX_RETAIL_PDB 0x829eb8d8
 // pdb: hkpBroadPhaseBorder::`scalar deleting destructor' | hkpBroadPhaseBorder.obj | retail, vtable slot, high
-FUN_00d0bbf0::~FUN_00d0bbf0()
+hkpBroadPhaseBorder_View::~hkpBroadPhaseBorder_View()
 {}
 }  // namespace fnv_00d0bbf0
 

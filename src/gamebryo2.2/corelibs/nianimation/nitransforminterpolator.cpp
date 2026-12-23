@@ -177,18 +177,19 @@ bool NiTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, N
 }
 
 void __fastcall UpdateState_00a3ca30(void* pThis);
-void __cdecl FUN_00aa1460(void* p, unsigned int s);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int s);
 
 // @fnv 0x00a40410
+// src: XBOX_RETAIL_PDB 0x82ba69b8
 // pdb: NiTransformInterpolator::`scalar deleting destructor' | NiTransformInterpolator.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a40410(NiTransformInterpolator* pThis, int, unsigned int flags)
+void* __fastcall NiTransformInterpolator_ScalarDeletingDestructor(NiTransformInterpolator* pThis, int, unsigned int flags)
 {
     NiRefObject* pkData = *(NiRefObject**)((char*)pThis + 0x2c);
     if (pkData)
         pkData->DecRefCount();
     UpdateState_00a3ca30(pThis);
     if (flags & 1)
-        FUN_00aa1460(pThis, 0x48);
+        NiMemObject_OperatorDelete(pThis, 0x48);
     return pThis;
 }
 
@@ -300,12 +301,12 @@ int PositionChannelAccess::GetPositionKeys(unsigned int* puiValue, int* piValue,
     return 0;
 }
 
-extern "C" const char* g_011f3ee0_arg1;
+extern "C" const char* BSRotAccumTransfInterpolator_ms_RTTI_arg1;
 
 // @fnv 0x00a3fad0
 const NiRTTI* NiTransformInterpolator::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011f3ee0_arg1;
+    return (const NiRTTI*)&BSRotAccumTransfInterpolator_ms_RTTI_arg1;
 }
 
 // Time-range operations not yet declared by the shared header.
@@ -691,8 +692,8 @@ struct TransformViewerFields : NiQuatTransform
 {
     void GetTransformViewerStrings(StrArr*);
 };
-extern char* _FUN_00a7d330(char*);
-extern char* g_011f3ee0_arg1;
+extern char* NiGetViewerString_2(char*);
+extern char* BSRotAccumTransfInterpolator_ms_RTTI_arg1;
 }  // namespace fnv_00a404b0
 
 // @fnv 0x00a404b0
@@ -702,7 +703,7 @@ void NiTransformInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     using namespace fnv_00a404b0;
     ((InterpolatorViewerBase*)this)->GetBaseViewerStrings((StrArr*)pkStrings);
-    char* pString = _FUN_00a7d330(fnv_00a404b0::g_011f3ee0_arg1);
+    char* pString = NiGetViewerString_2(fnv_00a404b0::BSRotAccumTransfInterpolator_ms_RTTI_arg1);
     unsigned int count = ((StrArr*)pkStrings)->m_usSize;
     unsigned int size = ((StrArr*)pkStrings)->m_usMaxSize;
     if (count >= size)

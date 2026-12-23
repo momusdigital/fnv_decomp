@@ -136,16 +136,16 @@ void __cdecl NiD3DHLSLVertexShader_RecreateRendererData()
 }
 
 extern char* DAT_0109b220;
-extern unsigned int DAT_011f5fc4[];
+extern unsigned int NiShaderConstantMapEntry_ms_aeAttribType[]; // src: XBOX_RETAIL_PDB 0x83107398 (old: DAT_011f5fc4)
 extern const char str_010f14a0[];
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void __cdecl Object_DoNothing(const char*, ...);
 
-struct VS_00e972e0_Str
+struct NiFixedString_View6 // src: XBOX_RETAIL_PDB 0x822915e8 (old: VS_00e972e0_Str)
 {
     char* m_kHandle;
-    VS_00e972e0_Str& AssignInternedString(const VS_00e972e0_Str& other);
+    NiFixedString_View6& AssignInternedString(const NiFixedString_View6& other);
 };
 struct VS_00e972e0_Desc
 {
@@ -189,19 +189,19 @@ struct VS_00e972e0_Entry
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    VS_00e972e0_Str m_kName;
+    NiFixedString_View6 m_kName;
     unsigned int unk10;
     unsigned int m_uiValue1;
     unsigned int unk18;
     unsigned int m_uiValueAt1C;
     unsigned int m_uiValue4;
-    VS_00e972e0_Str m_kSecondaryString;
+    NiFixedString_View6 m_kSecondaryString;
     unsigned int unk28;
     unsigned int unk2c;
     const void* m_pConstantData;
     bool m_bOwnsData;
     bool m_bFlag1;
-    void NiShaderConstantMapEntry_SetVariableName(VS_00e972e0_Str& kName);
+    void NiShaderConstantMapEntry_SetVariableName(NiFixedString_View6& kName);
 };
 struct VS_00e972e0_Renderer
 {
@@ -385,7 +385,7 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstant(NiD3DHLSLVertexShader* p
             InterlockedIncrement((long*)(pkEntry->m_kSecondaryString.m_kHandle - 8));
         union
         {
-            VS_00e972e0_Str kVariable;
+            NiFixedString_View6 kVariable;
             unsigned int ItemUpdateArray;
         } temporary;
         temporary.kVariable.m_kHandle = pkEntry->m_kSecondaryString.m_kHandle;
@@ -417,7 +417,7 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstant(NiD3DHLSLVertexShader* p
     }
 
     bool bResult = false;
-    int eType = (int)DAT_011f5fc4[pkEntry->m_uiValue1 & 0xff];
+    int eType = (int)NiShaderConstantMapEntry_ms_aeAttribType[pkEntry->m_uiValue1 & 0xff];
     if (eType == 8 || eType == 9)
     {
         VS_00e972e0_Matrix kTranspose;
@@ -466,7 +466,7 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShad
     if (pkShader->m_pkConstantTable == 0 || pkShader->m_pkD3DDevice == 0)
         return false;
 
-    int eType = DAT_011f5fc4[pkEntry->m_uiValue1 & 0xff];
+    int eType = NiShaderConstantMapEntry_ms_aeAttribType[pkEntry->m_uiValue1 & 0xff];
     if (eType != 8 && eType != 9)
         return false;
 
@@ -485,7 +485,7 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShad
     } scratch;
     union
     {
-        VS_00e972e0_Str kName;
+        NiFixedString_View6 kName;
         unsigned int ItemUpdateArray;
         unsigned int index;
     } temporary;
@@ -494,7 +494,7 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShad
         if (pkEntry->m_kSecondaryString.m_kHandle != DAT_0109b220)
             InterlockedIncrement((long*)(pkEntry->m_kSecondaryString.m_kHandle - 8));
         temporary.kName.m_kHandle = pkEntry->m_kSecondaryString.m_kHandle;
-        VS_00e972e0_Str& kVariableName = temporary.kName;
+        NiFixedString_View6& kVariableName = temporary.kName;
         if (kVariableName.m_kHandle == DAT_0109b220)
         {
             kVariableName.AssignInternedString(pkEntry->m_kName);

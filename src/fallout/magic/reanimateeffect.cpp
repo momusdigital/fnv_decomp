@@ -12,14 +12,14 @@
 
 
 // @fnv 0x00827440
-// src: XBOX_PDB 0x00827440
+// src: XBOX_RETAIL_PDB 0x825dacb8 (was XBOX_PDB)
 // pdb: ReanimateEffect::GetSaveSize | ReanimateEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: isize
-unsigned short __thiscall ReanimateEffect::GetSaveSize_00827440(Actor* apActor)
+unsigned short __thiscall ReanimateEffect::ReanimateEffect_GetSaveSize(Actor* apActor)
 {
     unsigned short isize = 0;
-    isize += FUN_00804f80(apActor);
+    isize += ActiveEffect_GetSaveSize(apActor);
     isize += 4;
     isize += 4;
     isize += 0xc;
@@ -106,10 +106,10 @@ struct BodyVirt
 };
 // Reverts this form, then restores body motion if the actor has 3D and iState is below 0x32.
 // @fnv 0x008276e0
-// src: XBOX_PDB 0x008276e0
+// src: XBOX_RETAIL_PDB 0x825dadf8 (was XBOX_PDB)
 // pdb: ReanimateEffect::Revert | ReanimateEffect.obj | retail, vtable slot, high
 // pdb params: apActor
-void __thiscall ReanimateEffect::Revert_008276e0(Actor* apActor)
+void __thiscall ReanimateEffect::ReanimateEffect_Revert(Actor* apActor)
 {
     ((TESForm*)this)->TESForm::Revert((unsigned int)apActor);
     if (iState < 0x32 && apActor && apActor->GetNiNode() && pBody)
@@ -120,19 +120,19 @@ void __thiscall ReanimateEffect::Revert_008276e0(Actor* apActor)
 
 // Allocates and constructs a reanimation effect from the three arguments, returning the new object.
 // @fnv 0x008273c0
-// src: GUESS 0x008273c0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x825dac60
 // pdb: ReanimateEffect::Instantiate | ReanimateEffect.obj | retail, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-ReanimateEffect* Object_ConstructObject(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+ReanimateEffect* ReanimateEffect_Instantiate(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     return new ReanimateEffect(apCaster, apSpell, apEffect);
 }
 
 // @fnv 0x008274a0
-// src: XBOX_PDB 0x008274a0
+// src: XBOX_RETAIL_PDB 0x825dace8 (was XBOX_PDB)
 // pdb: ReanimateEffect::SaveGame | ReanimateEffect.obj | retail, vtable slot, high
 // pdb params: apActor
-void ReanimateEffect::SaveGame_008274a0(Actor* apActor)
+void ReanimateEffect::ReanimateEffect_SaveGame(Actor* apActor)
 {
     ActiveEffect::SaveGame(apActor);
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&m_4c, 4);
@@ -157,10 +157,10 @@ struct FUN_008266a0_copy60
 
 // Allocates a new effect from three fields of this, passes it to a17, copies fields at 0x48-0x6f into it and returns it.
 // @fnv 0x008266a0
-// src: XBOX_PDB 0x008266a0
+// src: XBOX_RETAIL_PDB 0x825daa98 (was XBOX_PDB)
 // pdb: ReanimateEffect::Copy | ReanimateEffect.obj | retail, vtable slot, high
 // pdb locals: presult
-ActiveEffect* ReanimateEffect::Copy_008266a0()
+ActiveEffect* ReanimateEffect::ReanimateEffect_Copy()
 {
     ActiveEffect* presult = reinterpret_cast<ActiveEffect*>(
         new ReanimateEffect(m_pEffectInstance, pSpell, pEffect));
@@ -385,10 +385,10 @@ void __cdecl CommandEffect_CleanupCommandedActor(Actor*, Actor*, int);
 
 
 // @fnv 0x00827230
-// src: XBOX_PDB 0x00827230
+// src: XBOX_RETAIL_PDB 0x825dab68 (was XBOX_PDB)
 // pdb: ReanimateEffect::Finish | ReanimateEffect.obj | retail, vtable slot, high
 // pdb locals: ptarget, pcaster
-void __thiscall ReanimateEffect::Finish_00827230()
+void __thiscall ReanimateEffect::ReanimateEffect_Finish()
 {
     if (g_dataHandler->TESDataHandler_GetClearingData())
         return;
@@ -537,16 +537,16 @@ struct BoneCollision
 {
     BodyVirt* bhkNiCollisionObject_GetWorldObject();
 };
-BoneCollision* FUN_0043b610(ReanimateNode*);
+BoneCollision* bhkCollisionObject_GetbhkCollisionObject(ReanimateNode*);
 void bhkWorld_SetMotion(ReanimateNode*, bool, bool, bool, bool);
-void Warning_005b5e40(const char*);
+void crt_Warning(const char*);
 // @fnv 0x00827580
 // pdb: ReanimateEffect::FinishInitLoadGame | ReanimateEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: pav, pmove, panimData, pcol
 void ReanimateEffect::UpdateReanimation(Actor* apActor)
 {
-    FUN_00805760(apActor);
+    ActiveEffect_FinishInitLoadGame(apActor);
     ReanimateNode* root = reinterpret_cast<ReanimateNode*>(apActor->GetNiNode());
     if (root)
     {
@@ -563,7 +563,7 @@ void ReanimateEffect::UpdateReanimation(Actor* apActor)
         ReanimateNode* spine = root->GetObject(BoneName("Bip01 Spine2"));
         if (spine)
         {
-            BoneCollision* collision8 = FUN_0043b610(spine);
+            BoneCollision* collision8 = bhkCollisionObject_GetbhkCollisionObject(spine);
             if (collision8)
             {
                 pBody = collision8->bhkNiCollisionObject_GetWorldObject();
@@ -572,7 +572,7 @@ void ReanimateEffect::UpdateReanimation(Actor* apActor)
         }
         else
         {
-            Warning_005b5e40("SAVELOAD: No Bip01 Spine2 bone for reanimation. Need a backup bone!");
+            crt_Warning("SAVELOAD: No Bip01 Spine2 bone for reanimation. Need a backup bone!");
         }
     }
 }
@@ -1602,11 +1602,11 @@ typedef TESObjectREFR* (__thiscall* ReanimationReferenceResolver)(TESObjectREFR*
 // The reference resolver at virtual slot 1 returns the candidate Character.
 // That return signature is not exposed by the shared TESObjectREFR declaration.
 // @fnv 0x00827340
-// src: XBOX_PDB 0x00827340
+// src: XBOX_RETAIL_PDB 0x825db770 (was XBOX_PDB)
 // pdb: ReanimateEffect::CheckTarget | ReanimateEffect.obj | retail, vtable slot, high
 // pdb params: apTarget
 // pdb locals: ptarget
-bool ReanimateEffect::CheckTarget_00827340(TESObjectREFR* apTarget)
+bool ReanimateEffect::CheckTarget(TESObjectREFR* apTarget)
 {
     Character* pChar = dynamic_cast<Character*>((*reinterpret_cast<ReanimationReferenceResolver**>(apTarget))[1](apTarget));
     if (pChar != 0 && pChar->HasHealth(false) && !pChar->Actor_IsReanimated() && GetReanimationCharacterState(pChar) != 6)

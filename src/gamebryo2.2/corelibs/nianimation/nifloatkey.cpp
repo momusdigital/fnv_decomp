@@ -63,12 +63,12 @@ void NiStreamLoadBinary_float(NiStream* pkStream, void* pValue)
     pkStream->GetBinaryStream()->Read(pValue);
 }
 
-struct Base_00a26eb0
+struct NiAnimationKey_View // src: XBOX_RETAIL_PDB 0x82ba2c60 (old: Base_00a26eb0)
 {
     int _0;
     void NiAnimationKey_LoadBinary(NiStream&);
 };
-struct Holder_00a26eb0 : Base_00a26eb0
+struct Holder_00a26eb0 : NiAnimationKey_View
 {
     float m;
     void LoadBaseAndMemberValue(NiStream&);
@@ -81,7 +81,7 @@ struct Holder_00a26eb0 : Base_00a26eb0
 // pdb params: stream
 void Holder_00a26eb0::LoadBaseAndMemberValue(NiStream& stream)
 {
-    Base_00a26eb0::NiAnimationKey_LoadBinary(stream);
+    NiAnimationKey_View::NiAnimationKey_LoadBinary(stream);
     stream.GetBinaryStream()->Read(static_cast<void*>(&m));
 }
 
@@ -222,7 +222,7 @@ float NiFloatKey::GetValueAtTime(float fTime, NiFloatKey* pkKeys, KeyType eType,
 }
 
 typedef void(__cdecl* FloatKeyInterpolation)(float, const NiFloatKey*, const NiFloatKey*, float*);
-extern FloatKeyInterpolation DAT_011f3c90[];
+extern FloatKeyInterpolation NiAnimationKey_ms_interps[]; // src: XBOX_RETAIL_PDB 0x83105240 (old: DAT_011f3c90)
 
 static inline const NiFloatKey& FloatKeyAt(const NiFloatKey* keys, unsigned int i, unsigned char keySize)
 {
@@ -263,7 +263,7 @@ float NiFloatKey::InterpolatePosition(float time, NiFloatKey* keys, KeyType type
     if (next < count)
     {
         float t = (time - lastTime) / (nextTime - lastTime);
-        DAT_011f3c90[type](t, &FloatKeyAt(keys, last, keySize), &FloatKeyAt(keys, next, keySize), &result);
+        NiAnimationKey_ms_interps[type](t, &FloatKeyAt(keys, last, keySize), &FloatKeyAt(keys, next, keySize), &result);
     }
     else
         result = FloatKeyAt(keys, last, keySize).m_fValue;

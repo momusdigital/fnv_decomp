@@ -13,35 +13,37 @@ SkyObject::SkyObject() : spRoot(static_cast<NiNode*>(0))
 void _Deallocate(void*);
 struct StandIn
 {
-    void FUN_0063f8d0();
-    void* FUN_0063f8a0(unsigned int);
+    void SkyObject_Destructor();
+    void* SkyObject_ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0063f8d0, then frees this via _Deallocate when flags has bit 1 set, and returns this.
+// Calls SkyObject_Destructor, then frees this via _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x0063f8a0
+// src: XBOX_RETAIL_PDB 0x82445800
 // pdb: SkyObject::`scalar deleting destructor' | SkyObject.obj | retail, vtable slot, high
-void* StandIn::FUN_0063f8a0(unsigned int flags)
+void* StandIn::SkyObject_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0063f8d0();
+    SkyObject_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct Mem_63f8d0
+struct NiPointer_View20 // src: XBOX_DEBUG_PDB 0x824b9cc0 (confidence: medium) (old: Mem_63f8d0)
 {
     void Reset(int);
-    ~Mem_63f8d0();
+    ~NiPointer_View20();
 };
-struct FUN_0063f8d0
+struct SkyObject_View2 // src: EXE 0x0104f0f8 (old: FUN_0063f8d0)
 {
     virtual void v0();
-    Mem_63f8d0 m_mem;
-    ~FUN_0063f8d0();
+    NiPointer_View20 m_mem;
+    ~SkyObject_View2();
 };
-// Destructor that resets the contained Mem_63f8d0 by calling Reset(0).
+// Destructor that resets the contained NiPointer_View20 by calling Reset(0).
 // @fnv 0x0063f8d0
+// src: XBOX_RETAIL_PDB 0x82445698
 // pdb: SkyObject::~SkyObject | SkyObject.obj | retail, call graph, high
-FUN_0063f8d0::~FUN_0063f8d0()
+SkyObject_View2::~SkyObject_View2()
 {
     m_mem.Reset(0);
 }

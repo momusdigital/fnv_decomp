@@ -40,27 +40,27 @@ struct FUN_00404d30_Owner
     bool GetFirstPos();
 };
 // 0x00845690: scalar deleting destructor around 0x008456c0.
-struct FUN_00845690_Owner
+struct BGSFormChanges // src: XBOX_DEBUG_PDB 0x82b74d90 (old: FUN_00845690_Owner)
 {
-    FUN_00845690_Owner* Destructor(unsigned int flags);
+    BGSFormChanges* Destructor(unsigned int flags);
     void Object_ForwardCall_008456c0();
 };
 class TESObjectCELL;
 class TESObjectCELL;
-extern void* DAT_01031fec[];
+extern void* NiTPointerMap_vftable_8[]; // src: EXE 0x01031fec (old: DAT_01031fec)
 // The NiTMapBase<NiTPointerAllocator<unsigned int>,int,TESObjectCELL *> constructor 0x005892c0.
 struct FUN_005892c0_MapBase
 {
     void InitArray(unsigned int size);
 };
 class TESForm;
-extern void* DAT_01019a3c[];
+extern void* NiTLargePrimitiveArray_vftable[]; // src: EXE 0x01019a3c (old: DAT_01019a3c)
 // RTTI: vftable 0x01019a3c is NiTLargePrimitiveArray<TESForm *>; 0x004701d0 is its constructor over the NiTLargeArray
 // constructor 0x004705e0.
-struct FUN_004701d0_TESFormLargeArray
+struct NiTLargePrimitiveArray_View // src: XBOX_DEBUG_PDB 0x82567720 (old: FUN_004701d0_TESFormLargeArray)
 {
     void* vtable;
-    FUN_004701d0_TESFormLargeArray(unsigned int size, unsigned int flags);
+    NiTLargePrimitiveArray_View(unsigned int size, unsigned int flags);
     void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_NiTLargeArray(unsigned int size, unsigned int flags);
 };
 void operator delete(void* pointer);

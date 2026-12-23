@@ -4,7 +4,7 @@
 #include "../../../../../include/hkReferencedObject.h"
 #include "../../../../../include/hkVtableClassRegistry.h"
 
-struct FUN_00d47770
+struct hkRefVariant_View2 // src: XBOX_RETAIL_PDB 0x82a30cd8 (old: FUN_00d47770)
 {
     hkReferencedObject* m_pObject;
     void __thiscall SetObject(hkReferencedObject* object, int extra);
@@ -13,7 +13,7 @@ struct FUN_00d47770
 // @fnv 0x00d47770
 // pdb: hkRefVariant::set | hkRefVariant.obj | debug, call graph, medium
 // pdb params: o, k
-void __thiscall FUN_00d47770::SetObject(hkReferencedObject* object, int extra)
+void __thiscall hkRefVariant_View2::SetObject(hkReferencedObject* object, int extra)
 {
     if (object)
         object->addReference();
@@ -22,7 +22,7 @@ void __thiscall FUN_00d47770::SetObject(hkReferencedObject* object, int extra)
     m_pObject = object;
 }
 
-extern hkVtableClassRegistry* DAT_01269b10;
+extern hkVtableClassRegistry* hkSingleton_s_instance_7; // src: XBOX_RETAIL_PDB 0x83100090 (old: DAT_01269b10)
 
 struct ReferencedObjectHolder
 {
@@ -37,11 +37,11 @@ void* ReferencedObjectHolder::hkRefVariant_getClass()
 {
     hkReferencedObject* object = m_pObject;
     if (object)
-        return const_cast<hkClass*>(DAT_01269b10->GetClassFromVirtualInstance(object));
+        return const_cast<hkClass*>(hkSingleton_s_instance_7->GetClassFromVirtualInstance(object));
     return 0;
 }
 
-extern int DAT_010cf9c8;
+extern int hkBinaryTagfileWriter_vftable; // src: EXE 0x010cf9c8 (old: DAT_010cf9c8)
 
 struct SetBlk
 {
@@ -60,7 +60,7 @@ extern "C" int stub_c(void);
 // the enable flag arrives in eax, the extra word in edx, the value on the
 // stack. The trailing stub_caller exists only so VC9 negotiates that
 // convention for the out-of-line body above.
-// If enable is set, builds a SetBlk with f06=1 and f00 pointing to DAT_010cf9c8, then calls DAT_010cf9d4; otherwise returns 1.
+// If enable is set, builds a SetBlk with f06=1 and f00 pointing to hkBinaryTagfileWriter_vftable, then calls DAT_010cf9d4; otherwise returns 1.
 // @fnv 0x00d48560
 // src: XBOX_RETAIL_PDB 0x00d48560
 // pdb: _saveTagfile | hkSerializeUtil.obj | retail, object-file gap fill, high
@@ -71,7 +71,7 @@ static __declspec(noinline) int _saveTagfile(int enable, int extra, int value)
     if (enable)
     {
         v.f06 = 1;
-        v.f00 = (void*)&DAT_010cf9c8;
+        v.f00 = (void*)&hkBinaryTagfileWriter_vftable;
         return DAT_010cf9d4(&v, value, enable, extra);
     }
     return 1;

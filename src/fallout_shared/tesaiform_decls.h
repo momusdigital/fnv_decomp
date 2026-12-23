@@ -36,10 +36,10 @@ class GlobalObject_0040e0b0
   public:
     char opaque[16];
 };
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting26, originalRuntimeFloatSetting27,
-    originalRuntimeFloatSetting28;
-extern GlobalObject_0040e0b0 g_011c52e4, g_011c52fc;
-extern float DAT_011c52a8, DAT_011c52ac, DAT_011c52b0, DAT_011c52b4, DAT_011c52b8;
+extern SettingT<GameSettingCollection> fConfidenceBrave, fConfidenceCautious,
+    fConfidenceCowardly;
+extern GlobalObject_0040e0b0 fConfidenceFoolhardy, fConfidenceAverage; // src: XBOX_RETAIL_PDB 0x82ffc05c (old: g_011c52e4)
+extern float pConfidenceLevelsA, DAT_011c52ac, DAT_011c52b0, DAT_011c52b4, DAT_011c52b8; // src: XBOX_RETAIL_PDB 0x83065170 (old: DAT_011c52a8)
 extern bool DAT_011c52c0;
 class TimeGlobal
 {

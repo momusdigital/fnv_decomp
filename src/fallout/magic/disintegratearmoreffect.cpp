@@ -13,7 +13,7 @@ public:
     ~InventoryItem();
     TESBoundObject* FUN_0044ddc0();
     int GetTargetFullName();
-    int FUN_004459e0(int);
+    int ItemChange_ScalarDeletingDestructor(int);
 };
 
 // Destroys the effect, deletes this if flags has bit 0 set, and returns this.
@@ -87,7 +87,7 @@ void DisintegrateArmorEffect::SaveGame(Actor* apActor)
             {
                 for (i2 = 0; i2 < 0x14; i2++)
                 {
-                    if (obj->TESBipedModelForm::FUN_00480af0(i2, false, false))
+                    if (obj->TESBipedModelForm::TESBipedModelForm_FillsBipedSlot(i2, false, false))
                     {
                         result = i2;
                         break;
@@ -402,7 +402,7 @@ struct Result
 };
 struct Node
 {
-    Result* FUN_00822b40();
+    Result* MagicTarget_GetTargetAsActor();
 };
 bool CombatController_GetShowVerboseMessages();
 int Interface_PrintLine(const char* fmt, ...);
@@ -414,7 +414,7 @@ void DisintegrateArmorEffect::Start()
     Result* p;
     InventoryItem* t;
     InventoryItem* u;
-    p = this->FUN_0059bb30() ? reinterpret_cast<::Node*>(this->FUN_0059bb30())->FUN_00822b40() : 0;
+    p = this->FUN_0059bb30() ? reinterpret_cast<::Node*>(this->FUN_0059bb30())->MagicTarget_GetTargetAsActor() : 0;
     if (p == 0)
         return;
     {
@@ -429,7 +429,7 @@ void DisintegrateArmorEffect::Start()
             }
             t = this->pArmor;
             u = t;
-            (void)((u != 0) ? u->FUN_004459e0(1) : 0);
+            (void)((u != 0) ? u->ItemChange_ScalarDeletingDestructor(1) : 0);
         }
     }
 }

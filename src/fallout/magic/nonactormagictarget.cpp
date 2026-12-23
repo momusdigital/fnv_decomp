@@ -35,33 +35,34 @@ class __declspec(novtable) NonActorMagicTarget;
 NonActorMagicTarget::~NonActorMagicTarget()
 {}
 
-struct B1_25ad0
+struct BSExtraData_View2 // src: XBOX_DEBUG_PDB 0x824b86a0 (old: B1_25ad0)
 {
     virtual void a();
     int m_04;
     int m_08;
-    B1_25ad0(int v);
-    ~B1_25ad0();
+    BSExtraData_View2(int v);
+    ~BSExtraData_View2();
 };
-struct B2_25ad0
+struct MagicCaster_View5 // src: XBOX_DEBUG_PDB 0x82b2fc08 (old: B2_25ad0)
 {
     virtual void b();
     int m_04;
     int m_08;
-    B2_25ad0();
+    MagicCaster_View5();
 };
-class FUN_00825ad0_cls : public B1_25ad0, public B2_25ad0
+class NonActorMagicCaster_View6 : public BSExtraData_View2, public MagicCaster_View5 // src: XBOX_RETAIL_PDB 0x825da078 (old: FUN_00825ad0_cls)
 {
   public:
     int m_18;
     int m_1c;
     int m_20;
-    FUN_00825ad0_cls(int v);
+    NonActorMagicCaster_View6(int v);
     virtual void Body();
 };
-// Initializes the base B1_25ad0 with 0x32, sets m_20 to v, and zeroes m_18 and m_1c.
+// Initializes the base BSExtraData_View2 with 0x32, sets m_20 to v, and zeroes m_18 and m_1c.
 // @fnv 0x00825ad0
-FUN_00825ad0_cls::FUN_00825ad0_cls(int aiValue) : B1_25ad0(0x32), B2_25ad0()
+// src: XBOX_RETAIL_PDB 0x825da078
+NonActorMagicCaster_View6::NonActorMagicCaster_View6(int aiValue) : BSExtraData_View2(0x32), MagicCaster_View5()
 {
     m_20 = aiValue;
     m_18 = 0;

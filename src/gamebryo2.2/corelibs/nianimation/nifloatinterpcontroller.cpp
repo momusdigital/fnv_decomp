@@ -9,15 +9,15 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nifloatinterpcontroller.cpp
 
-extern "C" void __stdcall FUN_00a390a0(StrArr*);
+extern "C" void __stdcall NiSingleInterpController_GetViewerStrings(StrArr*);
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 extern "C" const char* const g_011f3ec8_arg1;
-extern const NiRTTI g_011f3738;
+extern const NiRTTI NiFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104cf4 (old: g_011f3738)
 
 // These entry points supply the float constructor and pose setter that are
 // not yet declared by the shared NiFloatInterpolator header.
-extern "C" void FUN_00a3c390();
-extern "C" void FUN_00a3c500();
+extern "C" void NiFloatInterpolator_Constructor();
+extern "C" void NiFloatInterpolator_SetPoseValue();
 
 // @fnv 0x00a576c0
 // src: XBOX_PDB 0x00a576c0
@@ -25,7 +25,7 @@ extern "C" void FUN_00a3c500();
 // pdb params: pkStrings
 void __stdcall NiFloatInterpController_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a390a0(pkStrings);
+    NiSingleInterpController_GetViewerStrings(pkStrings);
     char* pStr = NiViewerStrings_NiGetViewerString_Title(g_011f3ec8_arg1);
     unsigned int idx = pkStrings->m_usSize;
     unsigned int cnt = pkStrings->m_usMaxSize;
@@ -45,7 +45,7 @@ NiFloatInterpolator* NiFloatInterpController::CreateFadeNodeFromValue(unsigned s
     UpdateFloatValue(&fValue);
     NiFloatInterpolator* pkInterp = static_cast<NiFloatInterpolator*>(BSFadeNode::operator new(sizeof(NiFloatInterpolator)));
     if (pkInterp)
-        return reinterpret_cast<NiFloatInterpolator* (__thiscall*)(NiFloatInterpolator*, float)>(&FUN_00a3c390)(pkInterp, fValue);
+        return reinterpret_cast<NiFloatInterpolator* (__thiscall*)(NiFloatInterpolator*, float)>(&NiFloatInterpolator_Constructor)(pkInterp, fValue);
     return 0;
 }
 
@@ -62,9 +62,9 @@ void NiFloatInterpController::SetInterpolatorValue(NiInterpolator* pkInterp, uns
     if (!pkInterp)
         pkFloatInterp = 0;
     else
-        pkFloatInterp = static_cast<NiFloatInterpolator*>(pkInterp->DynamicCast(&g_011f3738));
+        pkFloatInterp = static_cast<NiFloatInterpolator*>(pkInterp->DynamicCast(&NiFloatInterpolator_ms_RTTI));
     UpdateFloatValue(&fValue);
-    reinterpret_cast<void (__thiscall*)(NiFloatInterpolator*, float)>(&FUN_00a3c500)(pkFloatInterp, fValue);
+    reinterpret_cast<void (__thiscall*)(NiFloatInterpolator*, float)>(&NiFloatInterpolator_SetPoseValue)(pkFloatInterp, fValue);
 }
 
 // @fnv 0x00a57630

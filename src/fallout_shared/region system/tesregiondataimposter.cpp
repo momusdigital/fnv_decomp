@@ -133,18 +133,18 @@ TESRegionDataImposter::~TESRegionDataImposter()
     ClearList();
 }
 
-void __cdecl TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
-struct FUN_004f20b0_elem
+void __cdecl TESForm_AddChunkArray_2(unsigned int, unsigned int*, unsigned int);
+struct TESForm_View79 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: FUN_004f20b0_elem)
 {
     unsigned int Probe();
 };
-struct FUN_004f20b0_node
+struct NiPoint3_View29 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_004f20b0_node)
 {
-    FUN_004f20b0_elem** GetItem();
-    FUN_004f20b0_node* GetNext();
+    TESForm_View79** GetItem();
+    NiPoint3_View29* GetNext();
     int GetSize();
-    FUN_004f20b0_elem* item;
-    FUN_004f20b0_node* next;
+    TESForm_View79* item;
+    NiPoint3_View29* next;
 };
 // @fnv 0x004f20b0
 // pdb: TESRegionDataImposter::Save | TESRegionDataImposter.obj | retail, upstream name already matches, high
@@ -152,11 +152,11 @@ struct FUN_004f20b0_node
 void TESRegionDataImposter::Save()
 {
     TESRegionData::Save();
-    FUN_004f20b0_elem* pElem = 0;
-    int count = ((FUN_004f20b0_node*)&imposters)->GetSize();
+    TESForm_View79* pElem = 0;
+    int count = ((NiPoint3_View29*)&imposters)->GetSize();
     if (count)
     {
-        FUN_004f20b0_node* pNode = (FUN_004f20b0_node*)&imposters;
+        NiPoint3_View29* pNode = (NiPoint3_View29*)&imposters;
         unsigned int* pProbes = new unsigned int[count];
         for (unsigned int iIndex = 0; pNode && iIndex < (unsigned int)count; iIndex++)
         {
@@ -165,7 +165,7 @@ void TESRegionDataImposter::Save()
             pProbes[iIndex] = v2;
             pNode = pNode->GetNext();
         }
-        TESForm_AddChunkArray_00485710(0x44494452, pProbes, count);
+        TESForm_AddChunkArray_2(0x44494452, pProbes, count);
         delete pProbes;
     }
 }
@@ -176,7 +176,7 @@ struct Item4f11
 {
     bool TESRegionPointList_Validate(int);
 };
-struct Node4f11
+struct NiPoint3_View230 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node4f11)
 {
     Item4f11** FUN_006815c0();
 };
@@ -206,9 +206,9 @@ bool Obj4f11::TESRegion_Validate()
         return false;
     if (!m_pHead->CheckAllActionStates())
         return false;
-    while (pNode && *((Node4f11*)pNode)->FUN_006815c0())
+    while (pNode && *((NiPoint3_View230*)pNode)->FUN_006815c0())
     {
-        if (!(*((Node4f11*)pNode)->FUN_006815c0())->TESRegionPointList_Validate(1))
+        if (!(*((NiPoint3_View230*)pNode)->FUN_006815c0())->TESRegionPointList_Validate(1))
             return false;
         pNode = FUN_00726070(pNode);
     }

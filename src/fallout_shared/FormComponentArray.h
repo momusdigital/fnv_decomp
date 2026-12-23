@@ -16,7 +16,7 @@ class FormComponentArray
   public:
     BaseFormComponent* m_pComponents[38];  // +0x0, 152 bytes
     FormComponentArray();
-    void InitializeFromForm(TESForm* apForm);
+    void FormComponentCollection_InitFormComponentArray(TESForm* apForm);
     // void __cdecl FormComponentArray::*()
     // void __cdecl FormComponentArray::*()
     // void __cdecl FormComponentArray::*(TESForm*)

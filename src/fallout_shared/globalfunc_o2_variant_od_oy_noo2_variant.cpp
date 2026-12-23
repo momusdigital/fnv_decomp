@@ -13,7 +13,7 @@ class S004b4db0_SimdReal
     __m128 m_vValue;
 };
 
-class S004b4db0_Vector4
+class hkVector4_View23 // src: XBOX_DEBUG_PDB 0x825351c8 (old: S004b4db0_Vector4)
 {
   public:
     S004b4db0_SimdReal getComponent(int i) const;  // FUN_00458700
@@ -23,7 +23,7 @@ class S004b4db0_Vector4
 class S004b4db0_Quaternion
 {
   public:
-    S004b4db0_Quaternion& SetQuaternionComponentsFromVector(const S004b4db0_Vector4& v);
+    S004b4db0_Quaternion& SetQuaternionComponentsFromVector(const hkVector4_View23& v);
     float m_fVectorY;
     float m_fVectorZ;
     float m_fScalarPart;
@@ -32,7 +32,7 @@ class S004b4db0_Quaternion
 
 // @fnv 0x004b4db0
 // src: GUESS 0x004b4db0 (confidence: high)
-S004b4db0_Quaternion& S004b4db0_Quaternion::SetQuaternionComponentsFromVector(const S004b4db0_Vector4& v)
+S004b4db0_Quaternion& S004b4db0_Quaternion::SetQuaternionComponentsFromVector(const hkVector4_View23& v)
 {
     m_fVectorY = v.getComponent(0);
     m_fVectorZ = v.getComponent(1);

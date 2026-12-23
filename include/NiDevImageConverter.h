@@ -30,9 +30,9 @@ public:
     NiDevImageConverter();
     virtual ~NiDevImageConverter();
 
-    NiTexture* GenerateMipmaps(NiPixelData* pkSrc, int pkOptDest);
+    NiTexture* NiDevImageConverter_GenerateMipmapLevels(NiPixelData* pkSrc, int pkOptDest);
     void FUN_00a7b110();
-    void ProcessEntries_00a7aff0();
+    void NiDevImageConverter_Destructor();
 
     virtual bool CanConvertPixelFormat(const NiPixelFormat&, const NiPixelFormat&);
     virtual NiPixelData* ConvertImageData(const NiPixelData&, const NiPixelFormat&, NiPixelData*, bool);
@@ -56,11 +56,11 @@ public:
         const NiPixelFormat& kSrcFmt, const NiPixelFormat& kDesiredFmt);
 
     bool ReadFileWithReader(const char*, int&, int&, int&, int&, int&);
-    NiPixelData* ReadImageFile_00a77d10(const char* pcFilename, NiPixelData* pkOptDest, NiFile* apFile);
+    NiPixelData* NiDevImageConverter_ReadImageFile(const char* pcFilename, NiPixelData* pkOptDest, NiFile* apFile);
     bool QueryImageProperties(const char*, NiPixelFormat&, bool&, unsigned&, unsigned&, unsigned&) throw();
     NiPixelData* LoadPixelDataFromFile(const char*, NiPixelData*, int) throw();
-    NiPixelData* GenerateMipmaps(const NiPixelData* pkSrc, NiPixelData* pkOptDest) throw();
-    NiPixelData* GenerateMipmaps(NiPixelData* pkSrc, NiPixelData* pkOptDest);
+    NiPixelData* NiDevImageConverter_GenerateMipmapLevels(const NiPixelData* pkSrc, NiPixelData* pkOptDest) throw();
+    NiPixelData* NiDevImageConverter_GenerateMipmapLevels(NiPixelData* pkSrc, NiPixelData* pkOptDest);
     NiPixelData* ConvertPixelData(const NiPixelData& kSrc, const NiPixelFormat& kDstFmt,
         NiPixelData* pkOptDest, bool bMipmap) throw();
     const NiPixelFormat* GetDestinationPixelFormat(int a1, int a2, const NiPixelFormat& kSrc, int a4);

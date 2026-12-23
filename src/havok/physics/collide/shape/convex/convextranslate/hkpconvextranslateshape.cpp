@@ -43,7 +43,7 @@ struct Sub_dd5e60
     virtual void v2C();
 };
 
-struct Own_dd5e60
+struct hkpConvexTranslateShape_View7 // src: XBOX_RETAIL_PDB 0x82ad71c0 (old: Own_dd5e60)
 {
     int unk00;
     int unk04;
@@ -57,7 +57,7 @@ struct Own_dd5e60
 
 // @fnv 0x00dd5e60
 // src: HAVOK_SRC 0x00dd5e60
-void __thiscall Own_dd5e60::hkpConvexTranslateShape_getNumCollisionSpheresImpl()
+void __thiscall hkpConvexTranslateShape_View7::hkpConvexTranslateShape_getNumCollisionSpheresImpl()
 {
     m_sub->v2C();
 }
@@ -99,9 +99,9 @@ struct Sub_dd5e70
     virtual void v0C(const char* name, void* child, int flags);
 };
 
-extern int DAT_01268940;
+extern int hkpConvexShapeClass; // src: XBOX_RETAIL_PDB 0x830fefc0 (old: DAT_01268940)
 
-struct Own_dd5e70
+struct hkpConvexTranslateShape_View // src: XBOX_RETAIL_PDB 0x82ad71d8 (old: Own_dd5e70)
 {
     int unk00;
     int unk04;
@@ -118,13 +118,13 @@ struct Own_dd5e70
 // @fnv 0x00dd5e70
 // pdb: hkpConvexTranslateShape::calcContentStatistics | hkpConvexTranslateShape.obj | retail, vtable slot, high
 // pdb params: collector, cls
-void __thiscall Own_dd5e70::AttachChildAndAttribute(Sub_dd5e70* collector, int cls)
+void __thiscall hkpConvexTranslateShape_View::AttachChildAndAttribute(Sub_dd5e70* collector, int cls)
 {
     collector->v0C("Child", m_sub, 0);
-    hkReferencedObject_calcContentStatistics(collector, &DAT_01268940);
+    hkReferencedObject_calcContentStatistics(collector, &hkpConvexShapeClass);
 }
 
-struct FUN_00dd5ea0_class
+struct hkpConvexTranslateShape_View5 // src: XBOX_RETAIL_PDB 0x82ad7248 (old: FUN_00dd5ea0_class)
 {
     int unk00;
     int unk04;
@@ -136,7 +136,7 @@ struct FUN_00dd5ea0_class
 };
 // @fnv 0x00dd5ea0
 // src: HAVOK_SRC 0x00dd5ea0
-void* FUN_00dd5ea0_class::hkpConvexTranslateShape_getContainer()
+void* hkpConvexTranslateShape_View5::hkpConvexTranslateShape_getContainer()
 {
     return &unk14;
 }
@@ -162,7 +162,7 @@ struct ObjDD5F50
     virtual void __thiscall FUN_00dd5f50_v(const unsigned short* ids, int numIds, hkVector4* verticesOut);
 };
 
-struct ClsDD5F50
+struct hkpConvexTranslateShape_View2 // src: XBOX_RETAIL_PDB 0x82ad7318 (old: ClsDD5F50)
 {
     void* m_unk00;
     int m_04;
@@ -182,7 +182,7 @@ struct ClsDD5F50
 // src: HAVOK_SRC 0x00dd5f50
 // pdb: hkpConvexTranslateShape::convertVertexIdsToVerticesImpl | hkpConvexTranslateShape.obj | retail, upstream name already matches, high
 // pdb params: ids, numIds, verticesOut
-void ClsDD5F50::hkpConvexTranslateShape_convertVertexIdsToVerticesImpl(const unsigned short* ids, int numIds, hkVector4* verticesOut)
+void hkpConvexTranslateShape_View2::hkpConvexTranslateShape_convertVertexIdsToVerticesImpl(const unsigned short* ids, int numIds, hkVector4* verticesOut)
 {
     m_pContainedShape->FUN_00dd5f50_v(ids, numIds, verticesOut);
     for (int i = 0; i < numIds; i++)
@@ -265,7 +265,7 @@ class ShapeDD60
     virtual HkBoolDD RayCast(const RayInputDD60& input, RayOutputDD60& results) const;
 };
 
-class ConvexTranslateDD60
+class hkpConvexTranslateShape_View3 // src: XBOX_RETAIL_PDB 0x82ad7540 (old: ConvexTranslateDD60)
 {
   public:
     int pad[6];
@@ -281,7 +281,7 @@ class ConvexTranslateDD60
 // pdb: hkpConvexTranslateShape::castRayImpl | hkpConvexTranslateShape.obj | retail, upstream name already matches, high
 // pdb params: input, results
 // pdb locals: subInput
-HkBoolDD ConvexTranslateDD60::hkpConvexTranslateShape_castRayImpl(const RayInputDD60& input, RayOutputDD60& results) const
+HkBoolDD hkpConvexTranslateShape_View3::hkpConvexTranslateShape_castRayImpl(const RayInputDD60& input, RayOutputDD60& results) const
 {
     TimerMark("TtrcConvTransl");
     RayInputDD60 subInput;
@@ -313,7 +313,7 @@ struct FNV_dd6060_Shape
     virtual void v1C(const hkRotation* rotation, float distance, LocalM128* output) const;
 };
 
-struct FNV_dd6060_Class : hkpConvexTranslateShape
+struct hkpConvexTranslateShape_View4 : hkpConvexTranslateShape // src: XBOX_RETAIL_PDB 0x82ad74b8 (old: FNV_dd6060_Class)
 {
 
     void __thiscall hkpConvexTranslateShape_getAabbImpl(const hkRotation* localToWorld, float tolerance, LocalM128* out);
@@ -324,7 +324,7 @@ struct FNV_dd6060_Class : hkpConvexTranslateShape
 // src: HAVOK_SRC 0x00dd6060
 // pdb: hkpConvexTranslateShape::getAabbImpl | hkpConvexTranslateShape.obj | retail, upstream name already matches, high
 // pdb params: localToWorld, tolerance, out
-void FNV_dd6060_Class::hkpConvexTranslateShape_getAabbImpl(const hkRotation* localToWorld, float tolerance, LocalM128* out)
+void hkpConvexTranslateShape_View4::hkpConvexTranslateShape_getAabbImpl(const hkRotation* localToWorld, float tolerance, LocalM128* out)
 
 {
 

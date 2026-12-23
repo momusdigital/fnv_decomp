@@ -11,7 +11,7 @@ public:
     ExtraMultiBoundRef();
 
     bool Compare(BSExtraData* apCompare) override;
-    bool Compare_00435540(BSExtraData* apCompare);
+    bool ExtraMultiBoundRef_Compare(BSExtraData* apCompare);
 
     TESObjectREFR* m_pReference;
 };

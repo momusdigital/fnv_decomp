@@ -71,7 +71,7 @@ struct ExpressionInterfaceView
     static void __cdecl PrintDebugMessage(char const*, ...);
 };
 extern char const* g_expressionErrorStrings[];
-struct Holder5934d0
+struct CExpression_View // src: XBOX_DEBUG_PDB 0x82736790 (old: Holder5934d0)
 {
     int err;
     void SetError(int);
@@ -79,7 +79,7 @@ struct Holder5934d0
 // @fnv 0x005934d0
 // pdb: CExpression::SetError | Expression.obj | debug, object-file run extension, low
 // pdb params: errorCode
-void Holder5934d0::SetError(int aiErrorCode)
+void CExpression_View::SetError(int aiErrorCode)
 {
     err = aiErrorCode;
     ExpressionInterfaceView::PrintDebugMessage("%s", g_expressionErrorStrings[aiErrorCode]);
@@ -166,15 +166,16 @@ struct ExpressionConverter
     OperandStack operands;
     void setError(int);
     int next(char**, char*, int*, int, int);
-    char* ConvertToPostfix(const char*, unsigned int*);
+    char* CExpression_InfixToPostfix(const char*, unsigned int*);
 };
 // Converts the infix expression in data to postfix in postfix using an operator stack, returning postfix and setting length, or 0 on error.
 // @fnv 0x00593500
+// src: XBOX_RETAIL_PDB 0x823ac9d0
 // pdb: CExpression::GetNextToken | Expression.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CExpression::InfixToPostfix
 // pdb params: appInput, apToken, aeOperator, abEndian, apScriptData
 // pdb locals: i2, ch, bFirstPass, uiSize, tmp, i1, tok, stmp1Endian, sSize, bPartialOperator, bFound, pops, n, i, pop
-char* ExpressionConverter::ConvertToPostfix(const char* pInfix, unsigned int* puiLength)
+char* ExpressionConverter::CExpression_InfixToPostfix(const char* pInfix, unsigned int* puiLength)
 {
     char token[64];
     {

@@ -20,7 +20,7 @@ enum ENUM_FORM_ID;
 class TESForm : public BaseFormComponent
 {
   public:
-    bool FUN_00460340(); // exe 0x00460340: tests form flags (+8) bit 1 (altered)
+    bool TESForm_GetAltered(); // exe 0x00460340: tests form flags (+8) bit 1 (altered)
 
     unsigned char cFormType;
     unsigned int iFormFlags;
@@ -111,14 +111,14 @@ class TESForm : public BaseFormComponent
     virtual bool SetEditorID_AtRuntime(const char* edid);
     TESForm();
     bool IsActor() const;
-    void FUN_00485110(TESFile* apFile);
+    void TESForm_LoadForm(TESFile* apFile);
     void BeginFormRecord();
     void FinishFormRecord();
     void TESForm___SaveData(void* data, int aiSize);
     const char* TESForm_GetFormTypeString();
-    TESFile* FUN_00484e60(int aiIndex);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    unsigned int FUN_00401170();
+    TESFile* TESForm_GetFile(int aiIndex);
+    unsigned int TESForm_GetFormID();
+    unsigned int TESForm_GetFormType();
     int GetFormEditorIDLength();
     void TESForm_ClearDataAllComponents();
     bool GetMaster();

@@ -13,8 +13,8 @@ class ArmorAddonOperations : public TESObjectARMA
 {
   public:
     void* DestroyIfFlagged(unsigned int flags);
-    void SaveArmorGame(unsigned int apSaveGameBuffer);
-    void LoadArmorGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void TESObjectCLOT_SaveGame(unsigned int apSaveGameBuffer);
+    void TESObjectCLOT_LoadGame_2(BGSLoadFormBuffer* apLoadGameBuffer);
     void CopyArmor(TESForm* apCopy);
     bool CompareArmor(TESForm* apCompare);
     void SaveArmor();
@@ -228,22 +228,23 @@ TESObjectARMA::TESObjectARMA()
     ResetFormData();
 }
 
-struct FUN_00484d60_holder
+struct TESForm_View65 // src: XBOX_DEBUG_PDB 0x82594408 (confidence: medium) (old: FUN_00484d60_holder)
 {
     void SaveIfChanged(unsigned int);
 };
-struct FUN_0048ea40_holder
+struct TESValueForm_View3 // src: XBOX_DEBUG_PDB 0x825a6bc0 (old: FUN_0048ea40_holder)
 {
-    void SaveGameBGS_0048ea40(unsigned int);
+    void TESValueForm_SaveGame_2(unsigned int);
 };
 
 // @fnv 0x005144c0
+// src: XBOX_RETAIL_PDB 0x823399f8
 // pdb: TESObjectCLOT::SaveGame | TESObjectCLOT.obj | retail, vtable slot, high
 // pdb params: aiFlags
-void ArmorAddonOperations::SaveArmorGame(unsigned int apSaveGameBuffer)
+void ArmorAddonOperations::TESObjectCLOT_SaveGame(unsigned int apSaveGameBuffer)
 {
-    reinterpret_cast<FUN_00484d60_holder*>(this)->SaveIfChanged(apSaveGameBuffer);
-    reinterpret_cast<FUN_0048ea40_holder*>(reinterpret_cast<char*>(this) + 0x58)->SaveGameBGS_0048ea40(apSaveGameBuffer);
+    reinterpret_cast<TESForm_View65*>(this)->SaveIfChanged(apSaveGameBuffer);
+    reinterpret_cast<TESValueForm_View3*>(reinterpret_cast<char*>(this) + 0x58)->TESValueForm_SaveGame_2(apSaveGameBuffer);
 }
 
 struct TESFormBufferAccess
@@ -253,9 +254,10 @@ struct TESFormBufferAccess
 
 // Loads the form buffer via TESFormBufferAccess::LoadGame, then loads the value form at offset 0x58 via TESValueForm::LoadGame.
 // @fnv 0x005160a0
+// src: XBOX_RETAIL_PDB 0x8233bf18
 // pdb: TESObjectCLOT::LoadGame | TESObjectCLOT.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
-void ArmorAddonOperations::LoadArmorGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void ArmorAddonOperations::TESObjectCLOT_LoadGame_2(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<TESFormBufferAccess*>(this)->TESFormBufferAccess::LoadGame(apLoadGameBuffer);
     reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x58)
@@ -312,23 +314,23 @@ void ArmorAddonOperations::CopyArmor(TESForm* apCopy)
     ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(apCopy);
 }
 
-struct FUN_004855a0_shell
+struct TESForm_View7 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0_shell)
 {
     void M();
 };
-struct S_00487010
+struct TESFullName_View8 // src: XBOX_RETAIL_PDB 0x822ce0f0 (old: S_00487010)
 {
-    void Save_00487010();
+    void TESFullName_Save();
 };
-struct FUN_00479350_shell
+struct BGSEquipType_View2 // src: XBOX_DEBUG_PDB 0x82580900 (old: FUN_00479350_shell)
 {
     void BGSEquipType_Save();
 };
-struct FUN_00485e00_shell
+struct TESForm_View13 // src: XBOX_DEBUG_PDB 0x825965e0 (old: FUN_00485e00_shell)
 {
     void TESForm_SaveData();
 };
-struct FUN_00485680_shell
+struct TESForm_View72 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680_shell)
 {
     void M();
 };
@@ -344,17 +346,17 @@ struct BipedModelSaveAccess
 // pdb: TESObjectARMA::Save | TESObjectARMA.obj | retail, vtable slot, high
 void ArmorAddonOperations::SaveArmor()
 {
-    ((FUN_004855a0_shell*)this)->M();
-    ((S_00487010*)((char*)this + 0x30))->Save_00487010();
+    ((TESForm_View7*)this)->M();
+    ((TESFullName_View8*)((char*)this + 0x30))->TESFullName_Save();
     ((BipedModelSaveAccess*)((char*)this + 0x70))->TESBipedModelForm_Save();
-    ((FUN_00479350_shell*)((char*)this + 0x154))->BGSEquipType_Save();
-    ((FUN_00485e00_shell*)this)->TESForm_SaveData();
+    ((BGSEquipType_View2*)((char*)this + 0x154))->BGSEquipType_Save();
+    ((TESForm_View13*)this)->TESForm_SaveData();
     if (TESForm_QEndianSwapOnSave())
         ((ArmorDataEndianAccess*)((char*)this + 0x178))->Endian();
     AppendChunk(0x4d414e44, (char*)this + 0x178, 0xc);
     if (TESForm_QEndianSwapOnSave())
         ((ArmorDataEndianAccess*)((char*)this + 0x178))->Endian();
-    ((FUN_00485680_shell*)this)->M();
+    ((TESForm_View72*)this)->M();
 }
 
 extern int __cdecl _memcmp(const void* a, const void* b, unsigned int n);

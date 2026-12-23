@@ -25,7 +25,7 @@ struct ContactBody
     char unk100[0x10c - 0x100];
     float m_limitC;
 };
-bool Object_ProcessEntries_00d28560(void* unused, char** items, int count, int offset);
+bool hkRigidMotionUtilCanDeactivateFinal(void* unused, char** items, int count, int offset);
 inline void* operator new(unsigned int, void* p) throw()
 {
     return p;
@@ -51,10 +51,10 @@ class S00d2c8a0_Base
     int unk18;
     int unk1C;
 };
-class S00d2c8a0_Derived : public S00d2c8a0_Base
+class hkLiquidAction_View3 : public S00d2c8a0_Base // src: EXE 0x010ce740 (old: S00d2c8a0_Derived)
 {
   public:
-    S00d2c8a0_Derived(FinishingFlag flag) : S00d2c8a0_Base(flag)
+    hkLiquidAction_View3(FinishingFlag flag) : S00d2c8a0_Base(flag)
     {}
     virtual void vf04();
     LocalM128 m_kScaleFactors;
@@ -66,11 +66,11 @@ struct SortPair
     unsigned int val;
 };
 // @fnv 0x00d36520
-// src: GUESS 0x00d36520 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a1f290
 // pdb: hkAlgorithm::quickSortRecursive<hkShapeKeyPair,hkAlgorithm::less<hkShapeKeyPair> > | hkpCollectionCollectionAgent3.obj | retail, object-file run extension, low
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str
-extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, unsigned int extra)
+extern "C" void hkAlgorithm_quickSortRecursive_5(SortPair* arr, int lo, int hi, unsigned int extra)
 {
     int i;
     int j;
@@ -107,7 +107,7 @@ extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, un
         } while (i <= j);
         if (lo < j)
         {
-            Object_ProcessEntries_00d36520(arr, lo, j, extra);
+            hkAlgorithm_quickSortRecursive_5(arr, lo, j, extra);
         }
         if (i >= hi)
         {
@@ -124,7 +124,7 @@ void ReleaseHandles();
 void RemoveKeyFromTable();
 void InsertIntoSlotArray();
 void nullsub_15();
-void hkCollideCapsuleUtilCapsVsTri_ProcessEntries_00d39150();
+void hkCapsuleTriangleAgent3_sepNormal();
 void hkCapsuleTriangleAgent3_process();
 void __cdecl hkCapsuleTriangleAgent3_registerAgent3(hkpCollisionDispatcher* dispatcher);
 extern "C"
@@ -156,7 +156,7 @@ using ::_mm_store_ps;
 using ::_mm_xor_ps;
 extern float DAT_0104da48;
 extern LocalM128 DAT_010c44d0;
-extern char DAT_010ce80c;
+extern char hkpSymmetricAgentFlipCastCollector_vftable; // src: EXE 0x010ce80c (old: DAT_010ce80c)
 struct __declspec(align(16)) D2fInput
 {
     int unk00;
@@ -204,7 +204,7 @@ struct __declspec(align(16)) D2fCollector : D2fRayHitCollector
 struct D2fWorld
 {
     void hkpBvTreeAgent_linearCast(int a, int b, D2fInput* in, D2fCollector* c1, D2fCollector* c2);
-    void CopyData_00d2f460(int a1, int a2, const D2fInput* a3, int a4, void* a5);
+    void hkpSymmetricAgent_linearCast_2(int a1, int a2, const D2fInput* a3, int a4, void* a5);
 };
 
 namespace N {
@@ -234,11 +234,11 @@ class S00d2c960_Motion
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual void vf40();
     virtual void vf44();
@@ -249,10 +249,10 @@ class S00d2c960_Motion
     virtual void vf58(float fTime, void* pTarget, const N::LocalM128* pPosition);
 };
 
-class S00d2c960_Body
+class hkpEntity_View11 // src: XBOX_RETAIL_PDB 0x8296c400 (old: S00d2c960_Body)
 {
   public:
-    void activate_00c9c1d0();
+    void hkpEntity_activate();
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -328,7 +328,7 @@ class S00d2c960_Body
     N::LocalM128 m_kPathOffset;
 };
 
-class FUN_00d2c960_cls
+class hkLiquidAction_View // src: XBOX_RETAIL_PDB 0x82a13760 (old: FUN_00d2c960_cls)
 {
   public:
     unsigned int unk00;
@@ -337,7 +337,7 @@ class FUN_00d2c960_cls
     unsigned int unk0C;
     unsigned int unk10;
     unsigned int unk14;
-    S00d2c960_Body* m_pkBody;
+    hkpEntity_View11* m_pkBody;
     unsigned int unk1C;
     unsigned int m_kRoomNode;
 
@@ -349,11 +349,11 @@ class FUN_00d2c960_cls
 // pdb: hkLiquidAction::applyAction | hkLiquidAction.obj | retail, upstream name already matches, high
 // pdb params: stepInfo
 // pdb locals: ra, posA, assertBuf, ostr
-void FUN_00d2c960_cls::hkLiquidAction_applyAction(const S00d2c960_Info* stepInfo)
+void hkLiquidAction_View::hkLiquidAction_applyAction(const S00d2c960_Info* stepInfo)
 {
     float fTime = stepInfo->m_fTime;
-    S00d2c960_Body* pkBody = m_pkBody;
+    hkpEntity_View11* pkBody = m_pkBody;
     N::LocalM128 kPosition = pkBody->m_kPathOffset;
-    pkBody->activate_00c9c1d0();
+    pkBody->hkpEntity_activate();
     pkBody->m_kMotion.vf58(fTime, &m_kRoomNode, &kPosition);
 }

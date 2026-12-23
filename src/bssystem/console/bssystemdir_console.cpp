@@ -27,7 +27,7 @@ BSSystemFile__ErrorCode DirectoryIterator::BSSystemDir_NextEntry(bool& abIsCompl
 }
 
 extern "C" __declspec(dllimport) int __stdcall FindClose(void*);
-struct FUN_00b007d0_shell
+struct BSSystemDir_View2 // src: XBOX_RETAIL_PDB 0x828167b0 (old: FUN_00b007d0_shell)
 {
     int BSSystemDir_DoClose();
 };
@@ -35,7 +35,7 @@ struct FUN_00b007d0_shell
 // @fnv 0x00b007d0
 // src: COMMUNITY 0x00b007d0
 // pdb: BSSystemDir::DoClose | BSSystemDir_Xenon.obj | retail, upstream name already matches, high
-int FUN_00b007d0_shell::BSSystemDir_DoClose()
+int BSSystemDir_View2::BSSystemDir_DoClose()
 {
     if (*(int*)this != -1)
         FindClose(*(void**)this);

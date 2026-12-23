@@ -372,14 +372,14 @@ struct PlaneScanMath {
 // The original extraction call cannot throw; retain that contract around the shared declaration.
 __forceinline void GetShapeVertices(const hkpConvexVerticesShape* shape, hkArray<hkVector4>& vertices) throw()
 {
-    shape->FUN_00d59200(vertices);
+    shape->hkpConvexVerticesShape_getOriginalVertices(vertices);
 }
 
 // @fnv 0x00d59f40
-// src: GUESS 0x00d59f40 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a481b0
 // pdb: hkpConvexVerticesShape::sortPlanes | hkpConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb locals: vertices, planes, assertBuf, ostr
-void hkpConvexVerticesShape::ProcessEntries_00d59f40()
+void hkpConvexVerticesShape::sortPlanes()
 
 {
 

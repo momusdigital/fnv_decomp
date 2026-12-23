@@ -44,7 +44,7 @@ public:
     hkpBvTreeStreamAgent(const hkpCdBody& kBodyA, const hkpCdBody& kBodyB, const CollisionAgentContext& kInput, hkpContactMgr* pMgr);
     hkpBvTreeStreamAgent(void* pFirst, void* pSecond, void* pThird, void* pFourth);
     void Destroy();
-    void* __thiscall FUN_00d2eae0(unsigned int uFlags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int uFlags);
     hkResult prepareCollisionPartnersProcess(AgentSubtypeMarker& kInput, hkArray<hkpShapeKey>& kHitList);
 
     static void __cdecl RegisterCapsuleCapsuleAgent(hkpCollisionDispatcher* pDispatcher);

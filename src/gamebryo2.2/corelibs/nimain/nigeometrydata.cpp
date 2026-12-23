@@ -113,7 +113,7 @@ void NiGeometryData::SetCompressFlags(unsigned char ucCompressFlags)
 }
 #pragma optimize("", on)
 
-struct FUN_00a673d0_shell : public NiGeometryData
+struct NiGeometryData_View8 : public NiGeometryData // src: XBOX_RETAIL_PDB 0x82bf8270 (old: FUN_00a673d0_shell)
 {
     void NiGeometryData_UnlockPackedVertexData();
 };
@@ -122,7 +122,7 @@ struct FUN_00a673d0_shell : public NiGeometryData
 // src: COMMUNITY 0x00a673d0
 // pdb: NiGeometryData::UnlockPackedVertexData | NiGeometryData.obj | retail, upstream name already matches, high
 // pdb locals: pkAGD
-void FUN_00a673d0_shell::NiGeometryData_UnlockPackedVertexData()
+void NiGeometryData_View8::NiGeometryData_UnlockPackedVertexData()
 {
     if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x3a))
     {
@@ -136,20 +136,20 @@ void FUN_00a673d0_shell::NiGeometryData_UnlockPackedVertexData()
     }
 }
 
-extern NiObjectGroup* DAT_011f4880;
+extern NiObjectGroup* NiGeometryData_m_pkGroup; // src: XBOX_RETAIL_PDB 0x83105f00 (old: DAT_011f4880)
 // @fnv 0x00a669c0
 // src: COMMUNITY 0x00a669c0
 NiObjectGroup* __cdecl NiGeometryData_GetGroup()
 {
-    return DAT_011f4880;
+    return NiGeometryData_m_pkGroup;
 }
 
-extern NiObjectGroup* DAT_011f4880;
+extern NiObjectGroup* NiGeometryData_m_pkGroup; // src: XBOX_RETAIL_PDB 0x83105f00 (old: DAT_011f4880)
 // @fnv 0x00a669d0
 // src: XBOX_PDB 0x00a669d0
 void __stdcall NiGeometryData_SetGroup(NiObjectGroup* pkGroup)
 {
-    DAT_011f4880 = pkGroup;
+    NiGeometryData_m_pkGroup = pkGroup;
 }
 
 extern MemoryManager g_memoryManager;
@@ -175,14 +175,14 @@ inline void* operator new[](size_t uiSize, MemoryManager& memoryManager)
     return memoryManager.Allocate(uiSize);
 }
 
-struct FUN_00a67000_shell
+struct NiGeometryData_View6 // src: XBOX_RETAIL_PDB 0x82bf7d78 (old: FUN_00a67000_shell)
 {
     char pad[0x24];
     void* m_pvBuf;
     void FreeBuffer();
 };
 // @fnv 0x00a67000
-void FUN_00a67000_shell::FreeBuffer()
+void NiGeometryData_View6::FreeBuffer()
 {
     if (m_pvBuf)
     {
@@ -191,7 +191,7 @@ void FUN_00a67000_shell::FreeBuffer()
     }
 }
 
-struct FUN_00a67020_shell
+struct NiGeometryData_View7 // src: XBOX_RETAIL_PDB 0x82bf7dc0 (old: FUN_00a67020_shell)
 {
     char pad[0x10];
     NiBound m_kBound;
@@ -200,7 +200,7 @@ struct FUN_00a67020_shell
 // @fnv 0x00a67020
 // src: XBOX_PDB 0x00a67020
 // pdb: NiGeometryData::ClearNormals | NiGeometryData.obj | retail, object-file run extension, low
-void FUN_00a67020_shell::NiGeometryData_SetBound(NiBound* kBound)
+void NiGeometryData_View7::NiGeometryData_SetBound(NiBound* kBound)
 {
     if (kBound)
     {
@@ -210,12 +210,12 @@ void FUN_00a67020_shell::NiGeometryData_SetBound(NiBound* kBound)
     }
 }
 
-extern const char* const g_011f5b88_arg1;
+extern const char* const NiLinesData_ms_RTTI_arg1;
 // @fnv 0x00a67bf0
 // src: COMMUNITY 0x00a67bf0
 const char* const* __cdecl NiGeometryData_GetRTTI()
 {
-    return &g_011f5b88_arg1;
+    return &NiLinesData_ms_RTTI_arg1;
 }
 
 struct NiAdd
@@ -257,9 +257,9 @@ struct NiAdd
     virtual void v34();
     virtual bool v35();
 };
-struct _Call_a5d3a0
+struct NiObject_View27 // src: XBOX_DEBUG_PDB 0x83916698 (old: _Call_a5d3a0)
 {
-    _Call_a5d3a0();
+    NiObject_View27();
     virtual void bvf();
     int m_rc;
 };
@@ -280,7 +280,7 @@ struct SP
         return m_p;
     }
 };
-struct FUN_00a67c00 : _Call_a5d3a0
+struct NiGeometryData_View13 : NiObject_View27 // src: EXE 0x0109bf9c (old: FUN_00a67c00)
 {
     unsigned short m_usVertices;
     unsigned short m_usGeometryFlags;
@@ -298,13 +298,14 @@ struct FUN_00a67c00 : _Call_a5d3a0
     bool m_bIsDynamic;
     bool m_bBoundDirty;
     bool m_bVerticesDirty;
-    FUN_00a67c00();
+    NiGeometryData_View13();
 };
 // @fnv 0x00a67c00
+// src: XBOX_RETAIL_PDB 0x82bf8e08
 // pdb: NiGeometryData::NiGeometryData | NiGeometryData.obj | retail, call graph, high
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod
 // pdb locals: usActiveVertices
-FUN_00a67c00::FUN_00a67c00()
+NiGeometryData_View13::NiGeometryData_View13()
 {
     m_usVertices = 0;
     m_usTrianglePoints = 0;
@@ -325,14 +326,15 @@ FUN_00a67c00::FUN_00a67c00()
 }
 
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-struct FUN_00a68800_shell
+struct NiGeometryData_View3 // src: XBOX_RETAIL_PDB 0x82bf8ec0 (old: FUN_00a68800_shell)
 {
     void NiGeometryData_dtor();
-    void* FUN_00a68800(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00a68800
+// src: XBOX_RETAIL_PDB 0x82bf9df8
 // pdb: NiGeometryData::`scalar deleting destructor' | NiGeometryData.obj | retail, object-file gap fill, high
-void* FUN_00a68800_shell::FUN_00a68800(unsigned int flags)
+void* NiGeometryData_View3::ScalarDeletingDestructor(unsigned int flags)
 {
     NiGeometryData_dtor();
     if (flags & 1)
@@ -357,7 +359,7 @@ struct VObj
     virtual void f2();
     virtual void f3(int, int);
 };
-struct FUN_00a725d0_shell2
+struct NiAdditionalGeometryData_View11 // src: XBOX_RETAIL_PDB 0x82c04830 (old: FUN_00a725d0_shell2)
 {
     char pad[8];
     int m_uiValueCount;
@@ -372,7 +374,7 @@ struct FUN_00a725d0_shell2
 // pdb: NiAdditionalGeometryData::UnlockDataBlock | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: uiIndex
 // pdb locals: pkBlock
-void FUN_00a725d0_shell2::NiAdditionalGeometryData_UnlockDataBlock(unsigned int uiIndex)
+void NiAdditionalGeometryData_View11::NiAdditionalGeometryData_UnlockDataBlock(unsigned int uiIndex)
 {
     if (uiIndex < m_us)
     {
@@ -421,13 +423,13 @@ inline void NiObjectGroup::DecRefCount()
 {
     if (--m_uiRefCount == 0)
     {
-        ForwardCall_00a8a670();
+        NiObjectGroup_Destructor();
         _delete(this, 0x10);
     }
 }
 
 namespace fnv_00a67c70 {
-struct FUN_00a67c70_shell : public NiGeometryData
+struct NiGeometryData_View14 : public NiGeometryData // src: XBOX_RETAIL_PDB 0x82bf8ec0 (old: FUN_00a67c70_shell)
 {
     void NiGeometryData_dtor();
 };
@@ -435,7 +437,7 @@ struct FUN_00a67c70_shell : public NiGeometryData
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
 
 extern MemoryManager g_memoryManager;
-extern NiObjectGroup* DAT_011f4880;
+extern NiObjectGroup* NiGeometryData_m_pkGroup; // src: XBOX_RETAIL_PDB 0x83105f00 (old: DAT_011f4880)
 
 struct RefStub_a67c70
 {
@@ -449,9 +451,9 @@ inline void ReleaseRef_a67c70(RefStub_a67c70* p)
         p->DeleteThis();
 }
 
-struct FUN_00a67c00
+struct NiGeometryData_View13 // src: EXE 0x0109bf9c (old: FUN_00a67c00)
 {
-    virtual __forceinline ~FUN_00a67c00()
+    virtual __forceinline ~NiGeometryData_View13()
     {
         char* self = (char*)this;
         if (NiRenderer::ms_pRenderer)
@@ -462,16 +464,16 @@ struct FUN_00a67c00
             ReleaseRef_a67c70(spAdditional);
             spAdditional = 0;
         }
-        if (DAT_011f4880)
+        if (NiGeometryData_m_pkGroup)
         {
             if (*(void**)(self + 0x20))
-                DAT_011f4880->DecRefCount();
+                NiGeometryData_m_pkGroup->DecRefCount();
             if (*(void**)(self + 0x24))
-                DAT_011f4880->DecRefCount();
+                NiGeometryData_m_pkGroup->DecRefCount();
             if (*(void**)(self + 0x28))
-                DAT_011f4880->DecRefCount();
+                NiGeometryData_m_pkGroup->DecRefCount();
             if (*(void**)(self + 0x2c))
-                DAT_011f4880->DecRefCount();
+                NiGeometryData_m_pkGroup->DecRefCount();
         }
         else
         {
@@ -490,9 +492,9 @@ struct FUN_00a67c00
 // @fnv 0x00a67c70
 // src: XBOX_RETAIL_PDB 0x00a67c70
 // pdb: NiGeometryData::~NiGeometryData | NiGeometryData.obj | retail, object-file gap fill, high
-void FUN_00a67c70_shell::NiGeometryData_dtor()
+void NiGeometryData_View14::NiGeometryData_dtor()
 {
-    ((FUN_00a67c00*)this)->FUN_00a67c00::~FUN_00a67c00();
+    ((NiGeometryData_View13*)this)->NiGeometryData_View13::~NiGeometryData_View13();
 }
 }  // namespace fnv_00a67c70
 
@@ -619,7 +621,7 @@ int NiGeometryDataCmp::NiGeometryData_VertexCompare(unsigned short v0, unsigned 
     return 0;
 }
 
-struct FUN_00a66f90_cls : public NiGeometryData
+struct NiGeometryData_View2 : public NiGeometryData // src: XBOX_RETAIL_PDB 0x82bf7cb0 (old: FUN_00a66f90_cls)
 {
     unsigned int NiGeometryData_GetBlockAllocationSize();
     unsigned int FUN_00e7cd40_base();
@@ -630,7 +632,7 @@ struct FUN_00a66f90_cls : public NiGeometryData
 // src: XBOX_PDB 0x00a66f90
 // pdb: NiGeometryData::GetBlockAllocationSize | NiGeometryData.obj | retail, upstream name already matches, high
 // pdb locals: uiSize
-unsigned int FUN_00a66f90_cls::NiGeometryData_GetBlockAllocationSize()
+unsigned int NiGeometryData_View2::NiGeometryData_GetBlockAllocationSize()
 {
     unsigned int total;
 
@@ -661,9 +663,9 @@ unsigned int FUN_00a66f90_cls::NiGeometryData_GetBlockAllocationSize()
     return FUN_00e7cd40_base() + total;
 }
 
-void* _NiMalloc_00aa1070(unsigned int uiSize);
+void* _NiMalloc_2(unsigned int uiSize);
 
-class FUN_00a68820_cls
+class NiGeometryData_View4 // src: XBOX_RETAIL_PDB 0x82bf90c0 (old: FUN_00a68820_cls)
 {
   public:
     unsigned int unk00;
@@ -679,13 +681,13 @@ class FUN_00a68820_cls
 // pdb: NiGeometryData::IndexSort | NiGeometryData.obj | retail, object-file gap fill, high
 // pdb params: pusIndex0, pusIndex1, mask
 // pdb locals: i, usVertices
-void FUN_00a68820_cls::NiGeometryData_IndexSort(unsigned short** pusIndex0, unsigned short** pusIndex1,
+void NiGeometryData_View4::NiGeometryData_IndexSort(unsigned short** pusIndex0, unsigned short** pusIndex1,
                                           unsigned int mask)
 {
     unsigned short m_usPassCountLocal = m_08;
     unsigned int uiBytes = (unsigned int)m_usPassCountLocal * 2;
-    *pusIndex0 = (unsigned short*)_NiMalloc_00aa1070(uiBytes);
-    *pusIndex1 = (unsigned short*)_NiMalloc_00aa1070(uiBytes);
+    *pusIndex0 = (unsigned short*)_NiMalloc_2(uiBytes);
+    *pusIndex1 = (unsigned short*)_NiMalloc_2(uiBytes);
 
     for (unsigned short i = 0; i < m_usPassCountLocal; i++)
     {
@@ -701,12 +703,12 @@ void FUN_00a68820_cls::NiGeometryData_IndexSort(unsigned short** pusIndex0, unsi
 }
 
 
-extern char* DAT_011f4884;
+extern char* NiGeometryData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105f04 (old: DAT_011f4884)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char* pName);
-char* __cdecl NiGetViewerString_00a7d490(const char* pcPrefix, unsigned short usValue);
-char* __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, void* pvValue);
-char* __cdecl NiGetViewerString_00a7d4d0(const char* pcPrefix, int iValue);
-char* __cdecl NiGetViewerString_00a7d410(const char* pcPrefix, unsigned char ucValue);
+char* __cdecl NiGetViewerString_6(const char* pcPrefix, unsigned short usValue);
+char* __cdecl NiGetViewerString_10(const char* pcPrefix, void* pvValue);
+char* __cdecl NiGetViewerString_7(const char* pcPrefix, int iValue);
+char* __cdecl NiGetViewerString_4(const char* pcPrefix, unsigned char ucValue);
 
 struct BoundVal
 {
@@ -714,7 +716,7 @@ struct BoundVal
     float m_fCenterY;
     float m_fCenterZ;
     float m_fBoundRadius;
-    char* GetViewerString_00a7fb20(const char* pName);
+    char* NiBound_GetViewerString(const char* pName);
 };
 
 struct AddObj
@@ -779,42 +781,43 @@ struct GeomData : Base380
     bool m_bIsDynamic;
     bool m_bBoundDirty;
     bool m_bVerticesDirty;
-    void RegisterFields(StrArr* pkStrings);
+    void NiGeometryData_GetViewerStrings(StrArr* pkStrings);
 };
 
 // Appends this geometry's vertex, normal, color, texture, bound and flag fields to arr, then registers the additional-geometry object or a null entry.
 // @fnv 0x00a688b0
+// src: XBOX_RETAIL_PDB 0x82bf9ff0
 // pdb: NiGeometryData::GetViewerStrings | NiGeometryData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void GeomData::RegisterFields(StrArr* pkStrings)
+void GeomData::NiGeometryData_GetViewerStrings(StrArr* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
     char* pValue;
-    pValue = NiViewerStrings_NiGetViewerString_Title(DAT_011f4884);
+    pValue = NiViewerStrings_NiGetViewerString_Title(NiGeometryData_ms_RTTI);
     AppendValue(pkStrings, pValue);
-    pValue = NiGetViewerString_00a7d490("m_usVertices", m_usVertices);
+    pValue = NiGetViewerString_6("m_usVertices", m_usVertices);
     AppendValue(pkStrings, pValue);
-    pValue = NiGetViewerString_00a7d5a0("m_pkVertex", m_pkVertex);
+    pValue = NiGetViewerString_10("m_pkVertex", m_pkVertex);
     AppendValue(pkStrings, pValue);
-    pValue = NiGetViewerString_00a7d5a0("m_pkNormal", m_pkNormal);
+    pValue = NiGetViewerString_10("m_pkNormal", m_pkNormal);
     AppendValue(pkStrings, pValue);
     int iNBTMethod = m_usTrianglePoints & 0xf000;
-    pValue = NiGetViewerString_00a7d4d0("NormalBinormalTangent", iNBTMethod);
+    pValue = NiGetViewerString_7("NormalBinormalTangent", iNBTMethod);
     AppendValue(pkStrings, pValue);
-    pValue = m_kBound.GetViewerString_00a7fb20("m_kBound");
+    pValue = m_kBound.NiBound_GetViewerString("m_kBound");
     AppendValue(pkStrings, pValue);
-    pValue = NiGetViewerString_00a7d5a0("m_pkColor", m_pkColor);
+    pValue = NiGetViewerString_10("m_pkColor", m_pkColor);
     AppendValue(pkStrings, pValue);
     unsigned short usNumTextureSets = (unsigned short)(m_usTrianglePoints & 1);
-    pValue = NiGetViewerString_00a7d490("Num Texture Sets", usNumTextureSets);
+    pValue = NiGetViewerString_6("Num Texture Sets", usNumTextureSets);
     AppendValue(pkStrings, pValue);
-    pValue = NiGetViewerString_00a7d5a0("m_pkTexture", m_pkTexture);
+    pValue = NiGetViewerString_10("m_pkTexture", m_pkTexture);
     AppendValue(pkStrings, pValue);
-    pValue = NiGetViewerString_00a7d490("m_usDirtyFlags", m_usDirtyFlags);
+    pValue = NiGetViewerString_6("m_usDirtyFlags", m_usDirtyFlags);
     AppendValue(pkStrings, pValue);
-    pValue = NiGetViewerString_00a7d410("m_ucKeepFlags", m_ucKeepFlags);
+    pValue = NiGetViewerString_4("m_ucKeepFlags", m_ucKeepFlags);
     AppendValue(pkStrings, pValue);
-    pValue = NiGetViewerString_00a7d410("m_ucCompressFlags", m_ucCompressFlags);
+    pValue = NiGetViewerString_4("m_ucCompressFlags", m_ucCompressFlags);
     AppendValue(pkStrings, pValue);
     AddObj* pAddObj = m_spAdd;
     if (pAddObj)
@@ -823,7 +826,7 @@ void GeomData::RegisterFields(StrArr* pkStrings)
     }
     else
     {
-        pValue = NiGetViewerString_00a7d4d0("m_spAdditionalGeomData", 0);
+        pValue = NiGetViewerString_7("m_spAdditionalGeomData", 0);
         AppendValue(pkStrings, pValue);
     }
 }
@@ -836,9 +839,9 @@ struct Base302
     unsigned int references;
     Base302();
 };
-struct FUN_00a67b20 : Base302
+struct NiGeometryData_View12 : Base302 // src: EXE 0x0109bf9c (old: FUN_00a67b20)
 {
-    virtual ~FUN_00a67b20();
+    virtual ~NiGeometryData_View12();
     unsigned short vertices, id, dataFlags, dirtyFlags;
     NiBound bound;
     NiPoint3* vertex;
@@ -849,15 +852,16 @@ struct FUN_00a67b20 : Base302
     void* buffer;
     unsigned char keepFlags, compressFlags;
     bool locked, writeLocked, saveVertices;
-    FUN_00a67b20(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* pkNormal, NiColorA* pkColor, NiPoint2* pkTexture, unsigned short usNumTextureSets,
+    NiGeometryData_View12(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* pkNormal, NiColorA* pkColor, NiPoint2* pkTexture, unsigned short usNumTextureSets,
                  unsigned short eNBTMethod) throw();
 };
 // Initialises vertex/normal/color/texture pointers, sets data flags from textureSets and nbt, computes the bound, assigns a new id, and clears dirty flags.
 // @fnv 0x00a67b20
+// src: XBOX_RETAIL_PDB 0x82bf8ce8
 // pdb: NiGeometryData::NiGeometryData | NiGeometryData.obj | retail, call graph (shared callers), high
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod
 // pdb locals: usActiveVertices
-FUN_00a67b20::FUN_00a67b20(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* pkNormal, NiColorA* pkColor,
+NiGeometryData_View12::NiGeometryData_View12(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* pkNormal, NiColorA* pkColor,
                            NiPoint2* pkTexture, unsigned short usNumTextureSets, unsigned short eNBTMethod) throw()
     : vertices(usVertices), dataFlags(0), dirtyFlags(0), vertex(pkVertex), normal(pkNormal), color(pkColor),
       texture(pkTexture), additional(0), buffer(0), keepFlags(0), compressFlags(0), locked(false), writeLocked(false),
@@ -934,7 +938,7 @@ struct FUN_00a67720_res
     unsigned char m_ucC;
 };
 
-struct FUN_00a67720_obj
+struct NiAdditionalGeometryData_View8 // src: XBOX_RETAIL_PDB 0x82c04918 (old: FUN_00a67720_obj)
 {
     virtual void v0();
     virtual void v1();
@@ -978,12 +982,12 @@ struct FUN_00a67720_obj
                       unsigned int* uiUnitSize, unsigned int* uiStride);
 };
 
-class FUN_00a67720_cls
+class NiGeometryData_View11 // src: XBOX_RETAIL_PDB 0x82bf8718 (old: FUN_00a67720_cls)
 {
   public:
     unsigned int m_i00, m_i04, m_i08, m_i0c, m_i10, m_i14, m_i18, m_i1c, m_i20, m_i24, m_i28;
     unsigned int m_uiKey2c;
-    FUN_00a67720_obj* m_pEntryObject;
+    NiAdditionalGeometryData_View8* m_pEntryObject;
     unsigned int m_i34;
     unsigned short m_us38;
     bool m_bFlag3a;
@@ -1000,7 +1004,7 @@ static unsigned int Mode(bool f0, unsigned int key)
 // pdb: NiGeometryData::GetTextureSetIterator | NiGeometryData.obj | retail, object-file gap fill, high
 // pdb params: usSet, arIterator
 // pdb locals: pucData, pkAGD, bcompressed, uiStride, usCount, uiType, pkPackedAGD, uiStream, bResult, uiTotalSize, uiUnitSize, uiIndex
-void FUN_00a67720_cls::NiGeometryData_GetTextureSetIterator(unsigned int usSet, FUN_00a67720_res* arIterator)
+void NiGeometryData_View11::NiGeometryData_GetTextureSetIterator(unsigned int usSet, FUN_00a67720_res* arIterator)
 {
     unsigned int a, b, c, u, v, w;
     if (!m_bFlag3a)
@@ -1010,7 +1014,7 @@ void FUN_00a67720_cls::NiGeometryData_GetTextureSetIterator(unsigned int usSet, 
     b = 0;
     c = 0;
     a = 0;
-    FUN_00a67720_obj* obj = m_pEntryObject;
+    NiAdditionalGeometryData_View8* obj = m_pEntryObject;
     if (obj != 0 && obj->v35())
     {
         unsigned int key = obj->m_uiKey2c;
@@ -1227,7 +1231,7 @@ extern MemoryManager g_memoryManager;
 
 
 
-class GeometryDataA66A
+class NiGeometryData_View15 // src: XBOX_RETAIL_PDB 0x82bf75d8 (old: GeometryDataA66A)
 {
   public:
     int unk00, unk04;
@@ -1257,7 +1261,7 @@ class GeometryDataA66A
 // pdb: NiGeometryData::StoreNormalBinormalTangent | NiGeometryData.obj | retail, upstream name already matches, high
 // pdb params: eNBTMethod
 // pdb locals: pkNormal, uiFactor, uiIndex
-void GeometryDataA66A::NiGeometryData_StoreNormalBinormalTangent(unsigned int eNBTMethod)
+void NiGeometryData_View15::NiGeometryData_StoreNormalBinormalTangent(unsigned int eNBTMethod)
 {
     if (GetNormalBinormalTangentMethod() == eNBTMethod)
         return;
@@ -1394,7 +1398,7 @@ void RenderOwner::NiGeometryData_GetNormalsIterator(BoundOut* arIterator)
     }
 }
 
-class FUN_00a67dd0_cls
+class NiGeometryData_View // src: XBOX_RETAIL_PDB 0x82bf7a28 (old: FUN_00a67dd0_cls)
 {
   public:
     unsigned int NiGeometryData_ChoosePivot(unsigned short* pusIndex, unsigned int mask, int l, int r);
@@ -1408,7 +1412,7 @@ class FUN_00a67dd0_cls
 // pdb: NiGeometryData::IndexQSort | NiGeometryData.obj | retail, upstream name already matches, high
 // pdb params: pusIndex, mask, l, r
 // pdb locals: j, iPivot, i, usTmp
-void FUN_00a67dd0_cls::NiGeometryData_IndexQSort(unsigned short* pusIndex, unsigned int mask, int l, int r)
+void NiGeometryData_View::NiGeometryData_IndexQSort(unsigned short* pusIndex, unsigned int mask, int l, int r)
 {
     if (r <= l)
         return;
@@ -1500,7 +1504,7 @@ template <class T> FNV_FORCEINLINE void SerializeValue(SaveStream& kStream, cons
     WriteBinaryArray(*kStream.GetBinaryStream(), &value, 1);
 }
 
-extern NiObjectGroup* DAT_011f4880;
+extern NiObjectGroup* NiGeometryData_m_pkGroup; // src: XBOX_RETAIL_PDB 0x83105f00 (old: DAT_011f4880)
 
 struct NiGeometryDataSave : NiGeometryData
 {
@@ -1517,7 +1521,7 @@ void NiGeometryDataSave::NiGeometryData_SaveBinary(SaveStream& kStream)
 {
     NiObject::SaveBinary(kStream);
 
-    unsigned int uiObjectGroup = kStream.NiStream_GetIDFromGroup(DAT_011f4880);
+    unsigned int uiObjectGroup = kStream.NiStream_GetIDFromGroup(NiGeometryData_m_pkGroup);
     SerializeValue(kStream, uiObjectGroup);
 
     SerializeValue(kStream, m_usVertices);
@@ -1632,7 +1636,7 @@ bool SlotOwner::NiGeometryData_ContainsVertexData(int eParameter)
     return false;
 }
 
-struct FUN_00a67660_obj
+struct NiAdditionalGeometryData_View7 // src: XBOX_RETAIL_PDB 0x82c04918 (old: FUN_00a67660_obj)
 {
     virtual void v0();
     virtual void v1();
@@ -1683,12 +1687,12 @@ struct StreamOut_a676
     bool m_bFlag;
 };
 
-struct FUN_00a67660_cls
+struct NiGeometryData_View10 // src: XBOX_RETAIL_PDB 0x82bf8620 (old: FUN_00a67660_cls)
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
     unsigned int m_uiDefault;
     int unk2C;
-    FUN_00a67660_obj* m_pEntryObject;
+    NiAdditionalGeometryData_View7* m_pEntryObject;
     int unk34;
     unsigned short unk38;
     unsigned char m_bEnableState;
@@ -1701,7 +1705,7 @@ struct FUN_00a67660_cls
 // pdb: NiGeometryData::GetColorsIterator | NiGeometryData.obj | retail, object-file gap fill, high
 // pdb params: arIterator
 // pdb locals: pucData, pkAGD, bcompressed, uiStride, usCount, uiType, pkPackedAGD, uiStream, bResult, uiTotalSize, uiUnitSize, uiIndex
-void FUN_00a67660_cls::NiGeometryData_GetColorsIterator(StreamOut_a676* arIterator)
+void NiGeometryData_View10::NiGeometryData_GetColorsIterator(StreamOut_a676* arIterator)
 {
     if (!m_bEnableState)
         return;
@@ -1709,7 +1713,7 @@ void FUN_00a67660_cls::NiGeometryData_GetColorsIterator(StreamOut_a676* arIterat
     unsigned int uiStride = 0;
     unsigned int uiW = 0;
     unsigned int uiData = 0;
-    FUN_00a67660_obj* obj = m_pEntryObject;
+    NiAdditionalGeometryData_View7* obj = m_pEntryObject;
     if (obj && obj->v35())
     {
         unsigned int fl = obj->m_uiValue1;
@@ -1738,7 +1742,7 @@ struct Point3Equality : NiPoint3
     {
         return (x == pt.x && y == pt.y && z == pt.z);
     }
-    bool FUN_00439090(const NiPoint3& pt) const
+    bool NiPoint3_OperatorNotEquals(const NiPoint3& pt) const
     {
         return !(*this == pt);
     }
@@ -1794,7 +1798,7 @@ bool GeometryEquality::NiGeometryData_IsEqual(NiObject* pkObject)
     {
         for (i = 0; i < m_usVertices; i++)
         {
-            if (static_cast<Point3Equality*>(&m_pkVertex[i])->FUN_00439090(pkData->m_pkVertex[i]))
+            if (static_cast<Point3Equality*>(&m_pkVertex[i])->NiPoint3_OperatorNotEquals(pkData->m_pkVertex[i]))
                 return false;
         }
     }
@@ -1811,7 +1815,7 @@ bool GeometryEquality::NiGeometryData_IsEqual(NiObject* pkObject)
             ((m_usDataFlags & NBT_METHOD_MASK) == NBT_METHOD_NONE) ? m_usVertices : 3 * m_usVertices;
         for (i = 0; i < ItemUpdateArray; i++)
         {
-            if (static_cast<Point3Equality*>(&m_pkNormal[i])->FUN_00439090(pkData->m_pkNormal[i]))
+            if (static_cast<Point3Equality*>(&m_pkNormal[i])->NiPoint3_OperatorNotEquals(pkData->m_pkNormal[i]))
                 return false;
         }
     }
@@ -1843,7 +1847,7 @@ bool GeometryEquality::NiGeometryData_IsEqual(NiObject* pkObject)
         unsigned int ItemUpdateArray = (m_usDataFlags & TEXTURE_SET_MASK) * m_usVertices;
         for (i = 0; i < ItemUpdateArray; i++)
         {
-            if (m_pkTexture[i].ForwardCall_0051c330(pkData->m_pkTexture[i]))
+            if (m_pkTexture[i].NiPoint2_OperatorNotEquals(pkData->m_pkTexture[i]))
                 return false;
         }
     }
@@ -1878,7 +1882,7 @@ struct ElementEA0
 };
 
 extern MemoryManager g_memoryManager;
-extern void* DAT_011f4880;
+extern void* NiGeometryData_m_pkGroup; // src: XBOX_RETAIL_PDB 0x83105f00 (old: DAT_011f4880)
 extern char UNK_0109c040;
 extern char UNK_004a7800;
 
@@ -1953,7 +1957,7 @@ __forceinline void ReadNormalEA0(NiStream& stream, void* data, int count)
     ReadWrapped(reader, data, count * 12, 4);
 }
 
-__forceinline void ReadNiPoint2(NiStream& stream, void* pkValues, unsigned int uiNumValues)
+__forceinline void NiPoint2_LoadBinary(NiStream& stream, void* pkValues, unsigned int uiNumValues)
 {
     NiBinaryStream* reader = stream.m_pkIstr;
     for (unsigned int i = 0; i < 3; ++i)
@@ -1996,15 +2000,16 @@ class GeomEA0 : public ObjEA0
     bool m_bBoundDirty;
     bool m_bVerticesDirty;
 
-    void ReadBinary(NiStream& kStream);
+    void NiGeometryData_LoadBinary(NiStream& kStream);
 };
 
 // Reads geometry arrays and bound data from the stream, using buffer storage when available and otherwise allocating arrays.
 // @fnv 0x00a67ea0
+// src: XBOX_RETAIL_PDB 0x82bf91c0
 // pdb: NiGeometryData::LoadBinary | NiGeometryData.obj | retail, string-set bridge, high
 // pdb params: kStream
 // pdb locals: uiNumberOfNormals, bHasColor, usoldTextureSetCount, bHasVertex, bHasNormal, uiID, usNumTextureSets, uiQuantity, pignoredPointsA, uiextraQuantity
-void GeomEA0::ReadBinary(NiStream& kStream)
+void GeomEA0::NiGeometryData_LoadBinary(NiStream& kStream)
 {
     void* pvCur;
     ObjEA0::ReadGroup(kStream);
@@ -2012,7 +2017,7 @@ void GeomEA0::ReadBinary(NiStream& kStream)
     {
         int pkBuff;
         ReadEA0(kStream, &pkBuff, 4, 4);
-        DAT_011f4880 = kStream.GetObjectGroup(pkBuff);
+        NiGeometryData_m_pkGroup = kStream.GetObjectGroup(pkBuff);
     }
     ReadEA0(kStream, &m_usVertices, 2, 2);
     if (kStream.m_uiNifFileVersion >= 0x0a000110)
@@ -2164,7 +2169,7 @@ void GeomEA0::ReadBinary(NiStream& kStream)
         }
         if (kStream.m_BSStreamHeader.uiVersion < 0x13 || m_bVerticesDirty)
         {
-            ReadNiPoint2(kStream, m_pkTexture, bHasNormal);
+            NiPoint2_LoadBinary(kStream, m_pkTexture, bHasNormal);
             if ((unsigned short)uiTextureFlags > 1)
             {
                 unsigned int uiExtraCount = ((unsigned short)uiTextureFlags - 1) * m_usVertices;

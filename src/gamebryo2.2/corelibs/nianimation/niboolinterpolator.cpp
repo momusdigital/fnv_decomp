@@ -34,7 +34,7 @@ NiAnimationKey* NiBoolInterpolator::GetChannelKeys(unsigned short usChannel) con
 void __cdecl BSPackedAdditionalGeometryData_RegisterStreamables();
 void __cdecl bhkCharacterProxy_IsEqual();
 void __cdecl NiKeyBasedInterpolator_LinkObject();
-void __cdecl FUN_00a3cbf0();
+void __cdecl NiKeyBasedInterpolator_GetViewerStrings();
 
 // @fnv 0x00a3c5b0
 // src: XBOX_PDB 0x00a3c5b0
@@ -140,7 +140,7 @@ struct S_00a53680_Obj
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(int v);
+    virtual void SetMapName(int v);
 };
 struct S_00a53680_Stream : S_00a53680_Obj
 {
@@ -309,10 +309,10 @@ void NiBoolInterpolator::SaveBinary(NiStream& stream)
     reinterpret_cast<void (__thiscall*)(NiKeyBasedInterpolator*, NiStream*)>(&NiKeyBasedInterpolator_LinkObject)(this, &stream);
     S_00a53680_Stream* kStream = reinterpret_cast<S_00a53680_Stream*>(&stream);
     S_00a53680_Save(kStream->unk250, &m_bBoolValue, 1, 1);
-    kStream->vf12(reinterpret_cast<int>(m_spBoolData.m_pObject));
+    kStream->SetMapName(reinterpret_cast<int>(m_spBoolData.m_pObject));
 }
 
-struct FUN_00a536d0_arr
+struct NiTArray_View32 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: FUN_00a536d0_arr)
 {
     int unk00;
     int unk04;
@@ -320,47 +320,47 @@ struct FUN_00a536d0_arr
     unsigned short m_usElementCount;
     unsigned short boolValue;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int newSize);
+    void NiTArray_SetSize_2(unsigned int newSize);
     void FUN_0096ae90(unsigned int index, void* item);
 };
 
 void* NiViewerStrings_NiGetViewerString_Title(int value);
-void* NiGetViewerString_00a7d410(const char* pcPrefix, unsigned int ucValue);
-void* NiGetViewerString_00a7d5a0(const char* pcPrefix, void* pvValue);
-extern int DAT_011f404c;
+void* NiGetViewerString_4(const char* pcPrefix, unsigned int ucValue);
+void* NiGetViewerString_10(const char* pcPrefix, void* pvValue);
+extern int NiBoolInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310543c (old: DAT_011f404c)
 
 // @fnv 0x00a536d0
 // pdb: NiBoolInterpolator::GetViewerStrings | NiBoolInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiBoolInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
-    FUN_00a536d0_arr* pArr = reinterpret_cast<FUN_00a536d0_arr*>(pkStrings);
+    NiTArray_View32* pArr = reinterpret_cast<NiTArray_View32*>(pkStrings);
     void* v;
     unsigned int idx;
 
-    reinterpret_cast<void (__thiscall*)(NiKeyBasedInterpolator*, NiViewerStringsArray*)>(&FUN_00a3cbf0)(this, pkStrings);
-    v = NiViewerStrings_NiGetViewerString_Title(DAT_011f404c);
+    reinterpret_cast<void (__thiscall*)(NiKeyBasedInterpolator*, NiViewerStringsArray*)>(&NiKeyBasedInterpolator_GetViewerStrings)(this, pkStrings);
+    v = NiViewerStrings_NiGetViewerString_Title(NiBoolInterpolator_ms_RTTI);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_SetSize_2(idx + pArr->m_usGrowBy);
     }
     pArr->FUN_0096ae90(idx, &v);
 
-    v = NiGetViewerString_00a7d410("m_bBoolValue", m_bBoolValue);
+    v = NiGetViewerString_4("m_bBoolValue", m_bBoolValue);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_SetSize_2(idx + pArr->m_usGrowBy);
     }
     pArr->FUN_0096ae90(idx, &v);
 
     void* pBoolData = m_spBoolData.m_pObject;
-    v = NiGetViewerString_00a7d5a0("m_spBoolData", pBoolData);
+    v = NiGetViewerString_10("m_spBoolData", pBoolData);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_SetSize_2(idx + pArr->m_usGrowBy);
     }
     pArr->FUN_0096ae90(idx, &v);
 }

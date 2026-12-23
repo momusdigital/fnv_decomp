@@ -22,11 +22,11 @@ struct FormHelpers
 };
 // Casts apCopy to TESLevSpell and, if the cast succeeds, calls FUN_004851b0 on apCopy.
 // @fnv 0x0050bcd0
-// src: XBOX_PDB 0x0050bcd0
+// src: XBOX_RETAIL_PDB 0x82333a88 (was XBOX_PDB)
 // pdb: TESLevSpell::Copy | TESLevSpell.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pllcopy
-void TESLevSpell::Copy_0050bcd0(TESForm* apCopy)
+void TESLevSpell::TESLevSpell_Copy(TESForm* apCopy)
 {
     TESLevSpell* pllcopy = dynamic_cast<TESLevSpell*>(apCopy);
     if (!pllcopy)
@@ -71,7 +71,7 @@ bool TESLevSpell::LoadForm(TESFile* apFile)
     unsigned char formid = apFile->GetTESForm();
     if (formid != 0x4c)
         return false;
-    FUN_00485110(apFile);
+    TESForm_LoadForm(apFile);
     do
     {
         switch ((int)apFile->GetChunkID())
@@ -171,7 +171,7 @@ struct SpellEntryNode
 };
 struct SpellChoices
 {
-    SpellEntryNode* FUN_00717e50();
+    SpellEntryNode* FOHUDEffectManager_GetPacker();
 };
 struct FUN_0096a2d0
 {
@@ -197,7 +197,7 @@ FUN_0096a2d0* SpellListBuilder::TESLevSpell_GetLeveledSpells(void* actor, unsign
     FUN_0096a2d0* result = 0;
     if (((TESLevSpell*)this)->TESLeveledList::FUN_004878a0())
     {
-        SpellEntryNode* node = ((SpellChoices*)((char*)this + kLeveledListOffset))->FUN_00717e50();
+        SpellEntryNode* node = ((SpellChoices*)((char*)this + kLeveledListOffset))->FOHUDEffectManager_GetPacker();
         while (node)
         {
             SpellEntry* entry = *node->FUN_006815c0();
@@ -310,7 +310,7 @@ FUN_0096a2d0* SpellCollectionBuilder::CollectHeadParts(SpellOwner* pkOwner)
 extern int DAT_01183028;
 extern int DAT_01183140;
 extern int DAT_01187818;
-unsigned int __cdecl FUN_00487f50();
+unsigned int __cdecl crt_Random();
 unsigned int __cdecl FUN_00ec43fb(unsigned int, int, void*, void*, int);
 void* __cdecl GetSix(unsigned int);
 
@@ -328,7 +328,7 @@ struct TeslevspellListNodeView
 };
 struct ListData
 {
-    TeslevspellListNodeView* FUN_00717e50();
+    TeslevspellListNodeView* FOHUDEffectManager_GetPacker();
 };
 struct FormHandle
 {
@@ -350,7 +350,7 @@ void TESLevSpell::SelectLeveledSpell(void* desiredForm, unsigned short level, un
     unsigned char chanceNone = vfn_10();
     if (chanceNone > 0)
     {
-        int chanceRoll = (int)(FUN_00487f50() % 100);
+        int chanceRoll = (int)(crt_Random() % 100);
         if (chanceRoll < chanceNone)
             return;
     }
@@ -358,7 +358,7 @@ void TESLevSpell::SelectLeveledSpell(void* desiredForm, unsigned short level, un
     candidateCount = 1;
     maxLevel = 0;
     best = 0;
-    node = ((ListData*)((char*)this + kLeveledListOffset))->FUN_00717e50();
+    node = ((ListData*)((char*)this + kLeveledListOffset))->FOHUDEffectManager_GetPacker();
     while (node != 0 && *node->FUN_006815c0() != 0)
     {
         Entry* entryLevel = *node->FUN_006815c0();
@@ -381,7 +381,7 @@ void TESLevSpell::SelectLeveledSpell(void* desiredForm, unsigned short level, un
     }
     if (best != 0)
     {
-        unsigned int skip = FUN_00487f50() % candidateCount;
+        unsigned int skip = crt_Random() % candidateCount;
         node = best;
         while (skip != 0)
         {
@@ -412,11 +412,11 @@ void TESLevSpell::SelectLeveledSpell(void* desiredForm, unsigned short level, un
 
 // Returns true if apCompare is not a TESLevSpell or if FUN_00485270(pcomp) is true, otherwise false.
 // @fnv 0x0050bd10
-// src: XBOX_PDB 0x0050bd10
+// src: XBOX_RETAIL_PDB 0x82333af0 (was XBOX_PDB)
 // pdb: TESLevSpell::Compare | TESLevSpell.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool TESLevSpell::Compare_0050bd10(TESForm* apCompare)
+bool TESLevSpell::TESLevSpell_Compare(TESForm* apCompare)
 {
     TESLevSpell* pLevSpell = dynamic_cast<TESLevSpell*>(apCompare);
     if (!pLevSpell)

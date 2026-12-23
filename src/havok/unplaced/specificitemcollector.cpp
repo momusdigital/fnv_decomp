@@ -4,7 +4,7 @@
 void __fastcall SpecificItemCollector_dtor(void*);
 void __cdecl Deallocate(void*);
 
-struct FUN_0062a2f0
+struct SpecificItemCollector_View3 // src: XBOX_DEBUG_PDB 0x82819d70 (old: FUN_0062a2f0)
 {
     void* DeleteThis(unsigned int flags);
 };
@@ -12,7 +12,7 @@ struct FUN_0062a2f0
 // Calls FUN_0059cee0 on this, frees this via Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x0062a2f0
 // pdb: SpecificItemCollector::`scalar deleting destructor' | SpecificItemCollector.obj | debug, vtable slot, medium
-void* FUN_0062a2f0::DeleteThis(unsigned int flags)
+void* SpecificItemCollector_View3::DeleteThis(unsigned int flags)
 {
     SpecificItemCollector_dtor(this);
     if (flags & 1)
@@ -20,22 +20,22 @@ void* FUN_0062a2f0::DeleteThis(unsigned int flags)
     return this;
 }
 
-struct S_0062a320_Key
+struct CFilter_View4 // src: XBOX_DEBUG_PDB 0x824fb8a0 (old: S_0062a320_Key)
 {
     unsigned int m_uiFilterValue;
-    S_0062a320_Key(unsigned int v);
+    CFilter_View4(unsigned int v);
     unsigned int CFilter_GetLayer();
     unsigned int CFilter_GetGroup();
 };
 
-struct S_0062a320_Node
+struct hkpCollidable_View4 // src: XBOX_DEBUG_PDB 0x824fb920 (old: S_0062a320_Node)
 {
     unsigned int hkpCollidable_getCollisionFilterInfo();
 };
 
-struct S_0062a320_Arg
+struct hkpCdBody_View2 // src: XBOX_DEBUG_PDB 0x8280ede8 (old: S_0062a320_Arg)
 {
-    S_0062a320_Node* GetLastNode();
+    hkpCollidable_View4* GetLastNode();
 };
 
 struct S_0062a320_Data
@@ -47,13 +47,13 @@ struct S_0062a320_Data
     float unk10;
 };
 
-struct S_0062a320
+struct SpecificItemCollector_View2 // src: XBOX_DEBUG_PDB 0x82819db8 (old: S_0062a320)
 {
     char pad[0x70];
-    S_0062a320_Key unk70;
+    CFilter_View4 unk70;
     float unk74;
-    void SpecificItemCollector_addRayHit(S_0062a320_Arg* arBody, S_0062a320_Data* arHitInfo);
-    void hkpClosestRayHitCollector_addRayHit(S_0062a320_Arg* cdBody, S_0062a320_Data* hitInfo);
+    void SpecificItemCollector_addRayHit(hkpCdBody_View2* arBody, S_0062a320_Data* arHitInfo);
+    void hkpClosestRayHitCollector_addRayHit(hkpCdBody_View2* cdBody, S_0062a320_Data* hitInfo);
 };
 
 // @fnv 0x0062a320
@@ -61,12 +61,12 @@ struct S_0062a320
 // pdb: SpecificItemCollector::addRayHit | SpecificItemCollector.obj | debug, upstream name already matches, high
 // pdb params: arBody, arHitInfo
 // pdb locals: pcol, ifltr
-void S_0062a320::SpecificItemCollector_addRayHit(S_0062a320_Arg* arBody, S_0062a320_Data* arHitInfo)
+void SpecificItemCollector_View2::SpecificItemCollector_addRayHit(hkpCdBody_View2* arBody, S_0062a320_Data* arHitInfo)
 {
-    S_0062a320_Node* node = arBody->GetLastNode();
+    hkpCollidable_View4* node = arBody->GetLastNode();
     if (node)
     {
-        S_0062a320_Key nodeKey(node->hkpCollidable_getCollisionFilterInfo());
+        CFilter_View4 nodeKey(node->hkpCollidable_getCollisionFilterInfo());
         if (nodeKey.CFilter_GetLayer() != unk70.CFilter_GetLayer() || nodeKey.CFilter_GetGroup() == unk70.CFilter_GetGroup())
         {
             if (unk74 <= arHitInfo->unk10)

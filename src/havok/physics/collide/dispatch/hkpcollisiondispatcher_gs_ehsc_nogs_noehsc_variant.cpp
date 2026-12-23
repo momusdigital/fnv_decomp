@@ -11,8 +11,8 @@
 // src/havok/physics/collide/dispatch/hkpcollisiondispatcher_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/dispatch/hkpcollisiondispatcher.cpp
-extern int DAT_01268360;
-const char* GetHavokShapeTypeName(int type);
+extern int hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
+const char* hkGetShapeTypeName(int type);
 int hkString_snprintf(char* buf, int size, const char* fmt, ...);
 
 struct InlineStorageString
@@ -30,7 +30,7 @@ struct InlineStorageString
 // pdb locals: buf, assertBuf, ostr, str, reportBuf
 void hkpCollisionDispatcher::debugPrintTable()
 {
-    ((hkError*)DAT_01268360)->beginSection(0x5e4345e4, "hkpCollisionDispatcher::debugPrintTable");
+    ((hkError*)hkSingleton_s_instance_2)->beginSection(0x5e4345e4, "hkpCollisionDispatcher::debugPrintTable");
     if (!m_tableDiscrete || !m_tableContinuous)
     {
         return;
@@ -38,11 +38,11 @@ void hkpCollisionDispatcher::debugPrintTable()
     char buf[512];
     for (int i = 0; i < 32; ++i)
     {
-        InlineStorageString str("\nEntries for (continuous)", GetHavokShapeTypeName(i));
+        InlineStorageString str("\nEntries for (continuous)", hkGetShapeTypeName(i));
         {
             hkOstream stream(static_cast<void*>(buf), 512);
             stream.InvokeFromRequest(str);
-            ((hkError*)DAT_01268360)->message(0, -1, buf, ".\\Dispatch\\hkpCollisionDispatcher.cpp", 547);
+            ((hkError*)hkSingleton_s_instance_2)->message(0, -1, buf, ".\\Dispatch\\hkpCollisionDispatcher.cpp", 547);
         }
         for (int j = 1; j < 32; ++j)
         {
@@ -50,23 +50,23 @@ void hkpCollisionDispatcher::debugPrintTable()
             if (entry.m_priority < 100)
             {
                 char lineBuf[255];
-                const char* other = GetHavokShapeTypeName(j);
-                const char* a = GetHavokShapeTypeName(entry.m_iAgentTypeA);
-                const char* b = GetHavokShapeTypeName(entry.m_iAgentTypeB);
+                const char* other = hkGetShapeTypeName(j);
+                const char* a = hkGetShapeTypeName(entry.m_iAgentTypeA);
+                const char* b = hkGetShapeTypeName(entry.m_iAgentTypeB);
                 hkString_snprintf(lineBuf, 255, "vs %30s <%i:%s-%s>", other, entry.m_priority, a, b);
                 hkOstream stream(static_cast<void*>(buf), 512);
                 stream << lineBuf;
-                ((hkError*)DAT_01268360)->message(0, -1, buf, ".\\Dispatch\\hkpCollisionDispatcher.cpp", 562);
+                ((hkError*)hkSingleton_s_instance_2)->message(0, -1, buf, ".\\Dispatch\\hkpCollisionDispatcher.cpp", 562);
             }
         }
     }
     for (int i = 0; i < 32; ++i)
     {
-        InlineStorageString str("\nEntries for (discrete)", GetHavokShapeTypeName(i));
+        InlineStorageString str("\nEntries for (discrete)", hkGetShapeTypeName(i));
         {
             hkOstream stream(static_cast<void*>(buf), 512);
             stream.InvokeFromRequest(str);
-            ((hkError*)DAT_01268360)->message(0, -1, buf, ".\\Dispatch\\hkpCollisionDispatcher.cpp", 570);
+            ((hkError*)hkSingleton_s_instance_2)->message(0, -1, buf, ".\\Dispatch\\hkpCollisionDispatcher.cpp", 570);
         }
         for (int j = 1; j < 32; ++j)
         {
@@ -74,17 +74,17 @@ void hkpCollisionDispatcher::debugPrintTable()
             if (entry.m_priority < 100)
             {
                 char lineBuf[255];
-                const char* other = GetHavokShapeTypeName(j);
-                const char* a = GetHavokShapeTypeName(entry.m_iAgentTypeA);
-                const char* b = GetHavokShapeTypeName(entry.m_iAgentTypeB);
+                const char* other = hkGetShapeTypeName(j);
+                const char* a = hkGetShapeTypeName(entry.m_iAgentTypeA);
+                const char* b = hkGetShapeTypeName(entry.m_iAgentTypeB);
                 hkString_snprintf(lineBuf, 255, "vs %30s <%i:%s-%s>", other, entry.m_priority, a, b);
                 hkOstream stream(static_cast<void*>(buf), 512);
                 stream << lineBuf;
-                ((hkError*)DAT_01268360)->message(0, -1, buf, ".\\Dispatch\\hkpCollisionDispatcher.cpp", 585);
+                ((hkError*)hkSingleton_s_instance_2)->message(0, -1, buf, ".\\Dispatch\\hkpCollisionDispatcher.cpp", 585);
             }
         }
     }
-    ((hkError*)DAT_01268360)->endSection();
+    ((hkError*)hkSingleton_s_instance_2)->endSection();
 }
 
 InlineStorageString::~InlineStorageString()

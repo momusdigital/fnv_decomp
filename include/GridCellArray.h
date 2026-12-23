@@ -46,10 +46,10 @@ public:
     void AttachAllLand3D();
     void AttachToWorld(NiNode* root, unsigned int gridX, unsigned int gridY);
     void UpdateManagedNodeTransforms();
-    void RunAnimations_004baba0();
-    void UpdateRefSounds_004bac20();
+    void GridCellArray_RunAnimations();
+    void GridCellArray_UpdateRefSounds();
     void ShowLandBorders(bool show);
-    void ToggleCollisionGeometry_004bad40();
+    void GridCellArray_ToggleCollisionGeometry();
     void ShowPrimitives(bool abShow);
     void ClearCanopyShadowMaskTexture();
     void RecreateCanopyShadowMaskTexture();

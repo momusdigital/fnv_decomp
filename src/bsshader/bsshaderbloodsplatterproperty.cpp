@@ -13,7 +13,7 @@ struct S_00b81420_Property
 
 struct S_00b81420_Node;
 
-struct S_00b81420_AVObject
+struct NiAVObject_View77 // src: XBOX_RETAIL_PDB 0x82214a80 (old: S_00b81420_AVObject)
 {
     virtual void v0();
     virtual void v1();
@@ -25,14 +25,14 @@ struct S_00b81420_AVObject
     S_00b81420_Property* GetProperty(int type);
 };
 
-struct S_00b81420_Node : S_00b81420_AVObject
+struct S_00b81420_Node : NiAVObject_View77
 {
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     int unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
     int unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c;
-    S_00b81420_AVObject** m_ppObjects;
+    NiAVObject_View77** m_ppObjects;
     unsigned short m_usMaxSize;
     unsigned short m_usSize;
 };
@@ -43,7 +43,7 @@ struct S_00b81420_Node : S_00b81420_AVObject
 // pdb: BSShaderBloodSplatterProperty::SetFadeSourceRecurse | BSShaderBloodSplatterProperty.obj | retail, upstream name already matches, high
 // pdb params: apObject, apfAlphaSource
 // pdb locals: pgeometry, pproperty, pprop, pnode, ucount, uindex, pchild
-void BSShaderBloodSplatterProperty_SetFadeSourceRecurse(S_00b81420_AVObject* apObject, int apfAlphaSource)
+void BSShaderBloodSplatterProperty_SetFadeSourceRecurse(NiAVObject_View77* apObject, int apfAlphaSource)
 {
     if (!apObject)
         return;
@@ -61,7 +61,7 @@ void BSShaderBloodSplatterProperty_SetFadeSourceRecurse(S_00b81420_AVObject* apO
             unsigned int count = node->m_usSize;
             for (unsigned int i = 0; i < count; i++)
             {
-                S_00b81420_AVObject* child = node->m_ppObjects[i];
+                NiAVObject_View77* child = node->m_ppObjects[i];
                 if (child)
                     BSShaderBloodSplatterProperty_SetFadeSourceRecurse(child, apfAlphaSource);
             }
@@ -83,7 +83,7 @@ struct SpawnedP
     unsigned int unk0c;
     unsigned int m_10;
 
-    void FUN_00ba9ee0(unsigned int apGeometry, unsigned int ausPassEnum, unsigned int abFirstPass, unsigned int ausNumLights, unsigned int apSceneLight,
+    void BSShaderProperty_RenderPassArray_Add(unsigned int apGeometry, unsigned int ausPassEnum, unsigned int abFirstPass, unsigned int ausNumLights, unsigned int apSceneLight,
                       unsigned int apSceneLight1, unsigned int apSceneLight2, unsigned int apSceneLight3);
 };
 
@@ -94,11 +94,11 @@ struct SpawnedRec
 };
 
 extern SpawnedRec DAT_011fedd0[100];
-extern int DAT_011ff0f0;
+extern int BSShaderBloodSplatterProperty_pDD; // src: XBOX_RETAIL_PDB 0x83097a20 (confidence: medium) (old: DAT_011ff0f0)
 
-void __stdcall FUN_00ba95e0(int aiNumPasses);
+void __stdcall BSShaderProperty_CheckCreateRenderPassArray(int aiNumPasses);
 
-class FUN_00b81330_cls
+class BSShaderBloodSplatterProperty_View5 // src: XBOX_RETAIL_PDB 0x828b21e8 (old: FUN_00b81330_cls)
 {
   public:
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -117,27 +117,27 @@ class FUN_00b81330_cls
 // pdb: BSShaderBloodSplatterProperty::GetRenderPasses | BSShaderBloodSplatterProperty.obj | retail, upstream name already matches, high
 // pdb params: apGeom, aiEnabledPasses, asCount, auiRenderMode, apAccumulator, abUpdateList
 // pdb locals: idebugPasses, ambPass
-SpawnedP* FUN_00b81330_cls::BSShaderBloodSplatterProperty_GetRenderPasses(unsigned int apGeom, unsigned int aiEnabledPasses, unsigned int asCount, unsigned int auiRenderMode,
+SpawnedP* BSShaderBloodSplatterProperty_View5::BSShaderBloodSplatterProperty_GetRenderPasses(unsigned int apGeom, unsigned int aiEnabledPasses, unsigned int asCount, unsigned int auiRenderMode,
                                          unsigned int apAccumulator, unsigned int abUpdateList)
 {
     unsigned int uiCacheKey = (auiRenderMode << 8) | aiEnabledPasses;
     if (this->m_38 != uiCacheKey)
     {
-        FUN_00ba95e0(1);
+        BSShaderProperty_CheckCreateRenderPassArray(1);
         SpawnedP* s = this->m_3c;
         s->m_10 = 0;
         SpawnedP* p = this->m_3c;
 
         int flag = (this->m_64 != 0);
-        p->FUN_00ba9ee0(apGeom, flag + 0x2f0, 1, 0, 0, 0, 0, 0);
+        p->BSShaderProperty_RenderPassArray_Add(apGeom, flag + 0x2f0, 1, 0, 0, 0, 0, 0);
         this->m_38 = uiCacheKey;
     }
-    int count = DAT_011ff0f0;
+    int count = BSShaderBloodSplatterProperty_pDD;
     if (count < 100)
     {
         DAT_011fedd0[count].m_00 = apGeom;
         DAT_011fedd0[count].m_04 = this->m_3c->m_04->m_00;
-        DAT_011ff0f0 = count + 1;
+        BSShaderBloodSplatterProperty_pDD = count + 1;
     }
     return this->m_3c;
 }
@@ -294,7 +294,7 @@ struct StringArray
         if (index >= m_08)
         {
             home = value;
-            FUN_0096ad30(index + m_0e);
+            NiTArray_SetSize_2(index + m_0e);
         }
         else
         {
@@ -307,7 +307,7 @@ struct StringArray
         appendInner(home, value);
     }
 
-    void FUN_0096ad30(unsigned int v);
+    void NiTArray_SetSize_2(unsigned int v);
     void FUN_0096ae90(unsigned int v, unsigned int* out);
 };
 
@@ -339,15 +339,15 @@ struct StringOwner
     unsigned int unk5C;
     unsigned int children[2];
 
-    void WriteToSettingArray(StringArray* apStrings);
+    void BSShaderProperty_GetViewerStrings(StringArray* apStrings);
     void BSShaderBloodSplatterProperty_GetViewerStrings(unsigned int apStrings);
 };
 
 extern unsigned int BSShaderBloodSplatterProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011ff0f4 (old: DAT_011ff0f4/g_011ff0f4)
 unsigned int __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
 unsigned int __cdecl BSUtilities_GetTextureName(unsigned int apTexture);
-unsigned int __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, unsigned int pcValue);
-unsigned int __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, unsigned int pvValue);
+unsigned int __cdecl NiGetViewerString_11(const char* pcPrefix, unsigned int pcValue);
+unsigned int __cdecl NiGetViewerString_10(const char* pcPrefix, unsigned int pvValue);
 extern const char str_010ae79c[];
 
 // Appends a value and formatted child labels to a StringArray via append.
@@ -359,7 +359,7 @@ extern const char str_010ae79c[];
 void StringOwner::BSShaderBloodSplatterProperty_GetViewerStrings(unsigned int apStrings)
 {
     StringArray* pArray = (StringArray*)apStrings;
-    WriteToSettingArray(pArray);
+    BSShaderProperty_GetViewerStrings(pArray);
     pArray->append(apStrings, NiViewerStrings_NiGetViewerString_Title(BSShaderBloodSplatterProperty_ms_RTTI));
     for (unsigned int index = 0; index < 2; ++index)
     {
@@ -367,13 +367,13 @@ void StringOwner::BSShaderBloodSplatterProperty_GetViewerStrings(unsigned int ap
         label = BSUtilities_GetTextureName(label);
         if (label)
         {
-            unsigned int text = NiGetViewerString_00a7d5e0(str_010ae79c, label);
+            unsigned int text = NiGetViewerString_11(str_010ae79c, label);
             pArray->append(apStrings, text);
         }
         else
         {
             unsigned int child = children[index];
-            unsigned int text = NiGetViewerString_00a7d5a0(str_010ae79c, child);
+            unsigned int text = NiGetViewerString_10(str_010ae79c, child);
             pArray->append(apStrings, text);
         }
     }

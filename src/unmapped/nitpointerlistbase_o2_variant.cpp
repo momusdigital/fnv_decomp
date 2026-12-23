@@ -97,10 +97,10 @@ struct A5E930Buffer
     void* m_pBase;
 };
 
-class A5E930Base
+class NiAVObject_View20 // src: XBOX_RETAIL_PDB 0x82205280 (old: A5E930Base)
 {
   public:
-    virtual ~A5E930Base();
+    virtual ~NiAVObject_View20();
     virtual void DeleteThis();
     virtual void vfunc008();
     virtual void vfunc00C();
@@ -201,10 +201,10 @@ class A5E930Base
     int unk98;
 };
 
-class FUN_00a5e930 : public A5E930Base
+class NiNode_View39 : public NiAVObject_View20 // src: EXE 0x0109b5ac (old: FUN_00a5e930)
 {
   public:
-    virtual ~FUN_00a5e930() throw();
+    virtual ~NiNode_View39() throw();
 
     A5E930Buffer m_kBuffer;
     unsigned short unkA4;
@@ -212,14 +212,15 @@ class FUN_00a5e930 : public A5E930Base
 };
 
 // @fnv 0x00a5e930
+// src: XBOX_RETAIL_PDB 0x82bf4728
 // pdb: NiNode::~NiNode | NiNode.obj | retail, call graph, high
 // pdb locals: i
-FUN_00a5e930::~FUN_00a5e930() throw()
+NiNode_View39::~NiNode_View39() throw()
 {
     for (unsigned int i = 0; i < m_usChildCount; i++)
     {
         A5E930RefObject* pkChild = 0;
-        static_cast<A5E930Base*>(this)->GetChildAt(i, pkChild);
+        static_cast<NiAVObject_View20*>(this)->GetChildAt(i, pkChild);
         if (pkChild)
             pkChild->DecRefCount();
     }

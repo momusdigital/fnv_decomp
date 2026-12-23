@@ -75,37 +75,37 @@ BGSIdleMarker::BGSIdleMarker()
 
 // 0x005e7b10 is the compiler's scalar deleting destructor of BGSIdleMarker (vftable 0x0104664c slot 4).
 
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M();
 };
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void M();
 };
-struct FUN_004799f0_shell
+struct BGSIdleCollection_View3 // src: XBOX_RETAIL_PDB 0x822c1f80 (old: FUN_004799f0_shell)
 {
     void BGSIdleCollection_Save();
 };
-struct FUN_005e7ed0_shell
+struct BGSIdleMarker_View // src: XBOX_RETAIL_PDB 0x823fde48 (old: FUN_005e7ed0_shell)
 {
     void BGSIdleMarker_SaveAlt();
 };
 // @fnv 0x005e7ed0
 // src: COMMUNITY 0x005e7ed0
 // pdb: BGSIdleMarker::Save | BGSIdleMarker.obj | retail, vtable slot, high
-void FUN_005e7ed0_shell::BGSIdleMarker_SaveAlt()
+void BGSIdleMarker_View::BGSIdleMarker_SaveAlt()
 {
-    ((FUN_004855a0*)this)->M();
-    ((FUN_004799f0_shell*)((char*)this + 0x30))->BGSIdleCollection_Save();
-    ((FUN_00485680*)this)->M();
+    ((TESForm_View70*)this)->M();
+    ((BGSIdleCollection_View3*)((char*)this + 0x30))->BGSIdleCollection_Save();
+    ((TESForm_View71*)this)->M();
 }
 
 struct FUN_005e78f0_t
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-struct FUN_005e7f00_t
+struct BGSIdleMarker_View2 // src: XBOX_RETAIL_PDB 0x823fde88 (old: FUN_005e7f00_t)
 {
     void CopyFrom(TESForm* apCopy);
 };
@@ -114,7 +114,7 @@ struct FUN_005e7f00_t
 // pdb: BGSIdleMarker::Copy | BGSIdleMarker.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_005e7f00_t::CopyFrom(TESForm* apCopy)
+void BGSIdleMarker_View2::CopyFrom(TESForm* apCopy)
 {
     BGSIdleMarker* pcopy = dynamic_cast<BGSIdleMarker*>(apCopy);
     if (!pcopy)

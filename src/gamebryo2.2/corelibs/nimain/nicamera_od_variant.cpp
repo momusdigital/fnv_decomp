@@ -13,15 +13,16 @@
     } while (0)
 #undef FNV_READ_SCALAR
 
-struct FUN_0045c620
+struct NiFrustumPlanes_View // src: XBOX_DEBUG_PDB 0x8253beb0 (old: FUN_0045c620)
 {
     NiPlane arr[6];
     int x;
-    FUN_0045c620();
+    NiFrustumPlanes_View();
 };
 // @fnv 0x0045c620
+// src: XBOX_DEBUG_PDB 0x8253beb0
 // pdb: NiFrustumPlanes::NiFrustumPlanes | TES.obj | debug, call graph, medium
-FUN_0045c620::FUN_0045c620()
+NiFrustumPlanes_View::NiFrustumPlanes_View()
 {
     x = 0x3F;
 }

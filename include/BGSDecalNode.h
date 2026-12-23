@@ -31,12 +31,12 @@ class BGSDecalNode : public NiNode
     void InsertChild(BSTempEffect* effect);
     void RemoveDecals();
     static void RemoveAllDecals();
-    void FUN_004ee1e0();
+    void BGSDecalNode_Destructor();
     void FUN_004ee390();
     void AttachChild(BSTempEffect* apDecal, bool bFirstAvail);
-    void AttachChild_004ee4d0(NiAVObject* object, bool firstAvailable);
-    void ProcessState_004ee560(int value);
-    void OnVisible_004ee610(int arCuller);
+    void BGSDecalNode_AttachChild(NiAVObject* object, bool firstAvailable);
+    void BGSDecalNode_DetachChild(int value);
+    void BGSDecalNode_OnVisible(int arCuller);
     void* DestroyDecalNode(unsigned int flags);
 
     BSSimpleList<GO>* pList;

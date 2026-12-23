@@ -103,13 +103,13 @@ void NiPSysVolumeEmitter::GetPositionAndDirection(NiPoint3& kPosition, NiPoint3&
     }
 }
 
-extern char const* const g_01202508_arg1;
+extern char const* const NiPSysCylinderEmitter_ms_RTTI_arg1;
 
 // @fnv 0x00c31bc0
 // src: COMMUNITY 0x00c31bc0
 char const* const* __cdecl NiPSysVolumeEmitter_GetRTTI()
 {
-    return &g_01202508_arg1;
+    return &NiPSysCylinderEmitter_ms_RTTI_arg1;
 }
 
 void __cdecl FUN_00c31750(void);
@@ -156,7 +156,7 @@ bool NiPSysVolumeEmitter::IsEqual(NiObject* pkObject) const
     return true;
 }
 
-struct NameArray_b9457
+struct NiTArray_View41 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: NameArray_b9457)
 {
     char unk00[8];
     unsigned short m_usMax;
@@ -173,18 +173,18 @@ struct NameHolder_b9457
     void* m_pIntegerData;
 };
 
-extern void* DAT_012027d8;
+extern void* NiPSysVolumeEmitter_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b98 (old: DAT_012027d8)
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
-void* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, void* pcValue);
+void* __cdecl NiGetViewerString_11(const char* pcPrefix, void* pcValue);
 
 // @fnv 0x00c31db0
 // pdb: NiPSysVolumeEmitter::GetViewerStrings | NiPSysVolumeEmitter.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiPSysVolumeEmitter::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
-    NameArray_b9457* arr = (NameArray_b9457*)pkStrings;
+    NiTArray_View41* arr = (NiTArray_View41*)pkStrings;
     NiPSysEmitter::GetViewerStrings(pkStrings);
-    void* name = NiViewerStrings_NiGetViewerString_Title(DAT_012027d8);
+    void* name = NiViewerStrings_NiGetViewerString_Title(NiPSysVolumeEmitter_ms_RTTI);
     unsigned int uiIndex = arr->m_usNum;
     if (uiIndex >= arr->m_usMax)
     {
@@ -194,7 +194,7 @@ void NiPSysVolumeEmitter::GetViewerStrings(NiViewerStringsArray* pkStrings)
     if (m_pkEmitterObj != 0)
     {
         void* holderVal = ((NameHolder_b9457*)m_pkEmitterObj)->m_pIntegerData;
-        name = NiGetViewerString_00a7d5e0("Emitter Object", holderVal);
+        name = NiGetViewerString_11("Emitter Object", holderVal);
         uiIndex = arr->m_usNum;
         if (uiIndex >= arr->m_usMax)
         {

@@ -5,14 +5,14 @@
 #include "../../include/MemoryManager.h"
 #include "../../include/NiBound.h"
 
-struct FUN_00bb79d0_class
+struct TileShaderProperty_View5 // src: XBOX_RETAIL_PDB 0x828dcc40 (confidence: medium) (old: FUN_00bb79d0_class)
 {
     void __thiscall TileShaderProperty_SetUseScissorTest(bool value);
 };
 
 // @fnv 0x00bb79d0
 // src: COMMUNITY 0x00bb79d0
-void __thiscall FUN_00bb79d0_class::TileShaderProperty_SetUseScissorTest(bool value)
+void __thiscall TileShaderProperty_View5::TileShaderProperty_SetUseScissorTest(bool value)
 {
     *(char*)((char*)this + 0xac) = value;
 }
@@ -25,12 +25,12 @@ struct SharedData_S
 {
     char pad[0xc];
     int m_uiRefCount;
-    void ForwardCall_00a8a670();
+    void NiObjectGroup_Destructor();
     void DecRefCount()
     {
         if (--m_uiRefCount == 0)
         {
-            ForwardCall_00a8a670();
+            NiObjectGroup_Destructor();
             ::operator delete(this, 0x10);
         }
     }

@@ -20,7 +20,7 @@ inline hkLargeBlockAllocator::Chunk* hkLargeBlockAllocator::Page::getFooter() { 
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hklargeblockallocator.cpp
 
-struct FUN_00dd74b0_cls
+struct hkFreeList_View2 // src: XBOX_DEBUG_PDB 0x8361a840 (old: FUN_00dd74b0_cls)
 {
     void _init(int elementSize, int align, int blockSize, int memoryServer);
     void* hkFreeList_hkFreeList(int elementSize, int align, int blockSize, int memoryServer);
@@ -30,7 +30,7 @@ struct FUN_00dd74b0_cls
 // src: HAVOK_LIB 0x00dd7650
 // pdb: hkFreeList::hkFreeList | hkFreeList.obj | debug, upstream name already matches, high
 // pdb params: elementSize, align, blockSize, memoryServer
-void* __thiscall FUN_00dd74b0_cls::hkFreeList_hkFreeList(int elementSize, int align, int blockSize, int memoryServer)
+void* __thiscall hkFreeList_View2::hkFreeList_hkFreeList(int elementSize, int align, int blockSize, int memoryServer)
 {
     _init(elementSize, align, blockSize, memoryServer);
     return this;
@@ -46,8 +46,8 @@ void* __stdcall hkLargeBlockAllocator_getAllocatedSize(void* mem, void* size)
     return reinterpret_cast<char*>(reinterpret_cast<size_t*>(mem)[-3] & 0xfffffffc) - 0x10;
 }
 
-extern int DAT_0102e388;
-extern int DAT_010d7c80;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkIArchive_vftable; // src: EXE 0x010d7c80 (old: DAT_010d7c80)
 
 // Not an hkLargeBlockAllocator member: 0x00dd91f0 stores hkIArchive's vftable
 // (RTTI 0x010d7c80, base hkReferencedObject), releases m_streamReader at +8 and
@@ -56,10 +56,10 @@ extern int DAT_010d7c80;
 // src: GUESS 0x00dd91f0 (confidence: medium)
 void hkIArchive::ReleaseArchiveReader()
 {
-    *(int**)this = (int*)&DAT_010d7c80;
+    *(int**)this = (int*)&hkIArchive_vftable;
     if (m_streamReader)
         m_streamReader->removeReference();
-    *(int**)this = (int*)&DAT_0102e388;
+    *(int**)this = (int*)&hkBaseObject_vftable;
 }
 
 // Returns the value at a[-3] with the low two bits cleared.
@@ -264,8 +264,8 @@ struct HklargeblockallocatorListNodeView
     int value;
 };
 
-extern int DAT_010d7c34;
-extern int DAT_010d7c10;
+extern int hkLargeBlockAllocator_vftable; // src: EXE 0x010d7c34 (old: DAT_010d7c34)
+extern int hkFreeListAllocatorServer_vftable; // src: EXE 0x010d7c10 (old: DAT_010d7c10)
 
 struct ListTarget
 {
@@ -282,7 +282,7 @@ struct ListTarget
 // pdb: hkLargeBlockAllocator::~hkLargeBlockAllocator | hkLargeBlockAllocator.obj | retail, call graph (shared callers), high
 void hkLargeBlockAllocator::hkLargeBlockAllocator_dtor()
 {
-    *(int**)this = &DAT_010d7c34;
+    *(int**)this = &hkLargeBlockAllocator_vftable;
     ::HklargeblockallocatorListNodeView* sentinel = (::HklargeblockallocatorListNodeView*)&m_a4;
     ::HklargeblockallocatorListNodeView* node = ((::HklargeblockallocatorListNodeView*)&m_a4)->next;
     if (node != sentinel)
@@ -295,7 +295,7 @@ void hkLargeBlockAllocator::hkLargeBlockAllocator_dtor()
             node = next;
         } while (node != sentinel);
     }
-    *(int**)this = &DAT_010d7c10;
+    *(int**)this = &hkFreeListAllocatorServer_vftable;
 }
 
 struct tchunk
@@ -759,9 +759,9 @@ hkLargeBlockAllocator::PageRange hkLargeBlockAllocator::getIterator()
 }
 
 // @fnv 0x00dd8df0
-// src: GUESS 0x00dd8df0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82adb328
 // pdb: hkLargeBlockAllocator::`scalar deleting destructor' | hkLargeBlockAllocator.obj | retail, vtable slot, high
-hkLargeBlockAllocator* hkLargeBlockAllocator::EvaluateValue_00dd8df0(int arg)
+hkLargeBlockAllocator* hkLargeBlockAllocator::ScalarDeletingDestructor(int arg)
 {
     hkLargeBlockAllocator_dtor();
     return this;
@@ -840,11 +840,11 @@ inline void alignEnd(char*& p)
 
 // Rounds the requested size, tries allocation, then may extend the segment or request a page before allocating.
 // @fnv 0x00dd84c0
-// src: HAVOK_LIB 0x00dd84c0
+// src: XBOX_RETAIL_PDB 0x82ada598 (was HAVOK_LIB)
 // pdb: hkLargeBlockAllocator::alloc | hkLargeBlockAllocator.obj | retail, vtable slot, high
 // pdb params: bytes
 // pdb locals: reqSize
-void* hkLargeBlockAllocator::alloc_00dd84c0(unsigned int bytes)
+void* hkLargeBlockAllocator::hkLargeBlockAllocator_alloc(unsigned int bytes)
 {
     unsigned int uiAlignedSize;
     uiAlignedSize = (bytes + 31) & ~15;
@@ -1061,7 +1061,7 @@ void* hkLargeBlockAllocator::_allocLarge(unsigned int nb)
 
 inline hkLargeBlockAllocator::~hkLargeBlockAllocator()
 {
-    *(int**)this = &DAT_010d7c10;
+    *(int**)this = &hkFreeListAllocatorServer_vftable;
 }
 
 // Scalar deleting destructor entry: the shared destructor is nonvirtual.

@@ -28,8 +28,8 @@ class ExtraShell_inventorychanges_ctxr_variant : public ExtraDataList
 public:
     ExtraShell_inventorychanges_ctxr_variant();
 
-    int FUN_00418520();
-    bool FUN_00418750();
+    int ExtraDataList_GetContainerChanges();
+    bool ExtraDataList_HasLeveledItem();
     short ExtraDataList_GetCount();
     bool ExtraDataList_CompareList(ExtraShell_inventorychanges_ctxr_variant*);
     void ExtraDataList_SetCount(int);
@@ -37,7 +37,7 @@ public:
     signed char GetExtraByteValue();
     void ExtraDataList_RemoveHotkey();
     OpacityFadeState* GetOffsetC();
-    void FUN_0041aeb0();
+    void ExtraDataList_RemoveContainerChanges();
     void ExtraDataList_RemoveScript();
     void* ExtraDataList_GetModelSwap();
     RefNode* ExtraDataList_GetDroppedItemList();
@@ -118,7 +118,7 @@ struct _DummySimpleList
 {
     ExtraDataList** _ref_006815c0();
     _DummySimpleList* _ref_00726070();
-    void _ref_00905330(ExtraDataList**);
+    void BSSimpleList_Remove(ExtraDataList**);
 };
 struct XExtra
 {
@@ -136,10 +136,10 @@ ExtraNode* __fastcall _ref_00726070(ExtraNode*);
 ExtraDataList** __fastcall _ref_006815c0(ExtraNode*);
 struct ListRemover
 {
-    void _ref_00905330(ExtraDataList**);
+    void BSSimpleList_Remove(ExtraDataList**);
 };
 short __fastcall ExtraDataList_GetCount(const ExtraDataList*);
-struct FUN_0041d120_shell
+struct ExtraDataList_View224 // src: XBOX_RETAIL_PDB 0x82272468 (old: FUN_0041d120_shell)
 {
     bool ExtraDataList_IsExtraDefaultforContainer(int);
 };
@@ -151,9 +151,9 @@ struct ExtraEmptyShell
 {
     bool IsEmpty();
 };
-struct ExtraHelper_004bca80
+struct BaseExtraList_View5 // src: XBOX_RETAIL_PDB 0x8226fa28 (old: ExtraHelper_004bca80)
 {
-    virtual ~ExtraHelper_004bca80();
+    virtual ~BaseExtraList_View5();
     short ExtraDataList_GetCount();
     bool HasOnlyAllowedExtraData(int);
     int BaseExtraList_ItemsInList();
@@ -161,9 +161,9 @@ struct ExtraHelper_004bca80
 };
 struct ListHelper_004bca80
 {
-    ExtraHelper_004bca80** _ref_006815c0();
+    BaseExtraList_View5** _ref_006815c0();
     ListHelper_004bca80* _ref_00726070();
-    void _ref_00905330(ExtraHelper_004bca80**);
+    void BSSimpleList_Remove(BaseExtraList_View5**);
 };
 struct ExtraDataList_shell
 {
@@ -188,7 +188,7 @@ struct InventorychangesOffset08View
 {
     unsigned int GetFlags();
 };
-struct FUN_00418ab0_shell
+struct ExtraDataList_View135 // src: XBOX_DEBUG_PDB 0x824c4ba0 (old: FUN_00418ab0_shell)
 {
     bool ExtraDataList_GetWorn(bool);
 };
@@ -377,7 +377,7 @@ struct Animation
 typedef char _sizecheck_Animation[sizeof(Animation) == 316 ? 1 : -1];
 #endif
 #line 376
-struct FUN_004c0c90_shell : public Animation
+struct Animation_View67 : public Animation // src: XBOX_DEBUG_PDB 0x825fc208 (old: FUN_004c0c90_shell)
 {
     void Animation_SetAttackSpeed(float);
 };
@@ -386,7 +386,7 @@ struct FUN_004c94d0_shell
     unsigned char GetFlag() const;
 };
 bool __fastcall PlayerCharacter_IsHardcore(char* pThis);
-extern Setting originalRuntimeFloatSetting543;
+extern Setting fVATSPlaybackDelay; // src: XBOX_RETAIL_PDB 0x83016d3c (old: originalRuntimeFloatSetting543)
 extern GameTimerRecord g_timeGlobal;
 extern float xfCloseTimer;
 // pdb: class VATS, size 0x48 (here 0xc), 17 members
@@ -399,28 +399,28 @@ struct VATS
     void QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback);
 };
 extern unsigned int __cdecl BSStringCapacityMaximum(unsigned int, unsigned int);
-struct FUN_00766a10_shell
+struct AnimatingText_View15 // src: XBOX_DEBUG_PDB 0x82a31878 (old: FUN_00766a10_shell)
 {
     void AnimatingText_SetDisplayInterval(unsigned int aiInterval);
 };
-struct FUN_0042dec0_shell : public BaseExtraList
+struct ExtraDataList_View7 : public BaseExtraList // src: XBOX_DEBUG_PDB 0x824c71c0 (old: FUN_0042dec0_shell)
 {
     void ExtraDataList_RemoveHotkey();
     void RemoveExtra(unsigned char);
 };
-struct GetModHelper_4bcf00
+struct TESObjectWEAP_View43 // src: XBOX_RETAIL_PDB 0x822fafd8 (old: GetModHelper_4bcf00)
 {
     float GetModdedWeaponValue(int, int);
 };
-struct FUN_00418660_shell
+struct ExtraDataList_View120 // src: XBOX_RETAIL_PDB 0x82270750 (old: FUN_00418660_shell)
 {
     TESForm* ExtraDataList_GetOwner();
 };
-struct FUN_00418ba0_shell
+struct ExtraDataList_View139 // src: XBOX_RETAIL_PDB 0x82270e08 (old: FUN_00418ba0_shell)
 {
     bool ExtraDataList_HasWeaponMods();
 };
-struct FUN_0042e560_shell
+struct ExtraDataList_View367 // src: XBOX_RETAIL_PDB 0x822750a0 (old: FUN_0042e560_shell)
 {
     unsigned char ExtraDataList_GetWeaponModFlags();
 };
@@ -433,7 +433,7 @@ struct Holder_70
     _DummySimpleList* first;
     void ItemChange_RemoveIsModding();
 };
-struct FUN_004187d0_Class
+struct ExtraDataList_View126 // src: XBOX_RETAIL_PDB 0x82270918 (old: FUN_004187d0_Class)
 {
     BSExtraData* ExtraDataList_GetPoison();
 };
@@ -442,7 +442,7 @@ struct ExtraDataList_shell2 : public ExtraDataList
 {
     ScriptLocals* GetScriptLocalData();
 };
-extern StartMenu g_011d35b8;
+extern StartMenu sMissingName; // src: XBOX_RETAIL_PDB 0x8301a124 (old: g_011d35b8)
 struct IsEmptyNode
 {
     bool _ref_008256d0();
@@ -465,13 +465,13 @@ struct DAT_011c6444_type
     virtual void F3();
     virtual ~DAT_011c6444_type();
 };
-extern DAT_011c6444_type* DAT_011c6444;
+extern DAT_011c6444_type* InventoryChanges_pTempRef; // src: XBOX_RETAIL_PDB 0x83066afc (old: DAT_011c6444)
 void InventoryChanges_FreeTempRef();
-struct FUN_00474a40
+struct BGSAmmoForm_View5 // src: XBOX_DEBUG_PDB 0x82577668 (old: FUN_00474a40)
 {
     Script* GetScript();
 };
-struct FUN_00474a00
+struct BGSAmmoForm_View3 // src: XBOX_DEBUG_PDB 0x82577608 (old: FUN_00474a00)
 {
     TESForm* GetForm();
 };
@@ -486,7 +486,7 @@ struct Unk_004ca1a0
     void DestroyList();
 };
 void TESScriptableForm_SetFormScript(TESForm* a, unsigned int apScript);
-struct FUN_004ce340_stand
+struct InventoryChanges_View13 // src: XBOX_RETAIL_PDB 0x8230c518 (old: FUN_004ce340_stand)
 {
     void InventoryChanges_RemoveAllTypedItems(int apRef, int apStolenContainer, bool abStealing, bool abowner, bool abRemoveOwnership, bool abSilent, int aiFormType, int apDoNotRemoveList);
     void InventoryChanges_RemoveAllItems(int apRef, int apStolenContainer, bool abStealing, bool abowner, bool abRemoveOwnership, bool abSilent, int aiFormType, int apDoNotRemoveList);
@@ -768,7 +768,7 @@ struct QNode2
 struct FUN_004d0360_shell
 {
     QNode2* list;
-    bool FUN_004d0360();
+    bool InventoryChanges_HasQuestObject();
 };
 struct ContainerItemExtra;
 struct TESForm;
@@ -789,13 +789,13 @@ typedef char _sizecheck_ContainerObject[sizeof(InventoryItemEntry) == 12 ? 1 : -
 #endif
 #line 783
 struct ContNode;
-ContNode* __fastcall FUN_00717e50(void*);
+ContNode* __fastcall FOHUDEffectManager_GetPacker(void*);
 bool __fastcall FUN_008256d0(ContNode*);
 InventoryItemEntry** __fastcall FUN_006815c0(ContNode*);
 ContNode* __fastcall FUN_00726070(ContNode*);
-struct FUN_00410360
+struct ExtraDataList_View // src: XBOX_RETAIL_PDB 0x82275cc0 (old: FUN_00410360)
 {
-    FUN_00410360();
+    ExtraDataList_View();
     char pad[0x20];
 };
 struct FUN_00419ad0_S
@@ -803,7 +803,7 @@ struct FUN_00419ad0_S
     void ExtraDataList_SetCount(unsigned short);
 };
 void* __cdecl GetHealthForm(TESBoundObject*);
-struct FUN_0040ea20_S
+struct ContainerItemExtra_View5 // src: XBOX_RETAIL_PDB 0x8226e2f0 (old: FUN_0040ea20_S)
 {
     void ContainerItemExtra_AddToExtraDataList(ExtraDataList*, void*);
 };
@@ -811,9 +811,9 @@ struct FUN_005ae3d0_S
 {
     void FUN_005ae3d0(ExtraDataList**);
 };
-struct FUN_004c3380_S
+struct InventoryChanges_View23 // src: XBOX_RETAIL_PDB 0x82303118 (old: FUN_004c3380_S)
 {
-    void FUN_004c3380(InventoryStackRecord*, bool);
+    void InventoryChanges_AddChangeItem(InventoryStackRecord*, bool);
 };
 struct RefV_004d17a0
 {
@@ -837,33 +837,33 @@ struct RefV_004d17a0
     virtual void v11();
     virtual void MarkAsModified(unsigned int);
 };
-struct Extra_004d17a0
+struct ExtraDataList_View13 // src: XBOX_DEBUG_PDB 0x824c45e0 (old: Extra_004d17a0)
 {
-    virtual ~Extra_004d17a0();
+    virtual ~ExtraDataList_View13();
     void* ExtraDataList_GetLeveledItem();
     void ExtraDataList_RemoveLevelItemExtra();
     short ExtraDataList_GetCount();
 };
 struct ExtraNode_004d17a0
 {
-    Extra_004d17a0** _ref_006815c0();
+    ExtraDataList_View13** _ref_006815c0();
     ExtraNode_004d17a0* _ref_00726070();
     bool _ref_008256d0();
-    void _ref_00905330(Extra_004d17a0**);
+    void BSSimpleList_Remove(ExtraDataList_View13**);
 };
 struct ItemNode_004d17a0
 {
     InventoryStackRecord** _ref_006815c0();
     ItemNode_004d17a0* _ref_00726070();
     bool _ref_008256d0();
-    void _ref_00905330(InventoryStackRecord**);
+    void BSSimpleList_Remove(InventoryStackRecord**);
 };
 struct ItemCount_004d17a0
 {
     int _ref_00726070();
     void FUN_006ecd40(int);
 };
-struct FUN_00418c00_shell
+struct ExtraDataList_View140 // src: XBOX_RETAIL_PDB 0x82270e50 (old: FUN_00418c00_shell)
 {
     bool CheckExtraByType(int);
 };
@@ -875,7 +875,7 @@ struct TESTextureLoader
 {
     static const char* __cdecl GetTextureResourceName(TESForm*, TESObjectREFR*);
 };
-extern StartMenu g_011d33f0;
+extern StartMenu sMissingImage; // src: XBOX_RETAIL_PDB 0x8301a130 (old: g_011d33f0)
 struct MagicTargetDispel : MagicTarget
 {
     void Dispel(TESBoundObject*, bool);
@@ -883,12 +883,12 @@ struct MagicTargetDispel : MagicTarget
 struct ActorDispelView : MobileObject, MagicCaster, MagicTargetDispel
 {
 };
-struct FUN_004c0cf0_t
+struct InventoryChanges_View21 // src: XBOX_RETAIL_PDB 0x82302ad0 (old: FUN_004c0cf0_t)
 {
     void InventoryChanges_RemoveWorn(bool*, unsigned int, int, Actor*, ExtraDataList*, int, bool, InventoryStackRecord*, int);
 };
 int __fastcall FNV_GetFormType(TESForm*);
-bool __fastcall FUN_004c94d0(TESForm*);
+bool __fastcall TESAmmo_GetIsPlayable(TESForm*);
 bool __fastcall IsFlag80Clear(TESForm*);
 struct Flt
 {
@@ -899,32 +899,32 @@ struct ContEntry4cfe20
     int count;
     ::TESBoundObject* pObj;
 };
-struct ContNode4cfe20
+struct NiPoint3_View22 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: ContNode4cfe20)
 {
     bool _ref_008256d0();
     ContEntry4cfe20** _ref_006815c0();
-    ContNode4cfe20* _ref_00726070();
+    NiPoint3_View22* _ref_00726070();
 };
 struct ChangeCount4cfe20
 {
     int _ref_00726070();
 };
-struct ExtraNode4cfe20
+struct NiPoint3_View80 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: ExtraNode4cfe20)
 {
     ::ExtraDataList** _ref_006815c0();
-    ExtraNode4cfe20* _ref_00726070();
+    NiPoint3_View80* _ref_00726070();
 };
-struct ChangeNode4cfe20
+struct NiPoint3_View20 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: ChangeNode4cfe20)
 {
     bool _ref_008256d0();
     ::InventoryStackRecord** _ref_006815c0();
-    ChangeNode4cfe20* _ref_00726070();
+    NiPoint3_View20* _ref_00726070();
 };
 struct ExtraRef4cfe20
 {
     ::TESObjectREFR* ExtraDataList_GetReferencePointer();
 };
-struct FUN_00419d10
+struct ExtraDataList_View154 // src: XBOX_RETAIL_PDB 0x822712b8 (old: FUN_00419d10)
 {
     void SetExtra(void*);
 };
@@ -932,7 +932,7 @@ struct SaveFormIDHelper
 {
     void SerializeFormData(void*, int);
 };
-struct FUN_00426a30_shell
+struct ExtraDataList_View351 // src: XBOX_RETAIL_PDB 0x8227ed28 (old: FUN_00426a30_shell)
 {
     void ExtraDataList_SaveGame(BGSSaveFormBuffer*);
 };
@@ -942,20 +942,20 @@ struct SpawnedEntry
     unsigned int unk04;
     SpawnedEntry();
 };
-struct FUN_0042de90_obj
+struct ExtraDataList_View356 // src: XBOX_RETAIL_PDB 0x82274d50 (old: FUN_0042de90_obj)
 {
     signed char GetExtraByteValue();
 };
-class B4BDF00Form
+class TESForm_View19 // src: XBOX_DEBUG_PDB 0x824a0300 (old: B4BDF00Form)
 {
   public:
     int GetFormType();
 };
-unsigned int __cdecl FUN_004873d0(B4BDF00Form* pkWeapon);
-class B4BDF00Data;
-float __cdecl CombatFormulas_CalcWeaponDamage(void* apActor, B4BDF00Form* pkWeapon, float fScale, float afDamageMultiplier, int abIgnoreFatigue, int abIgnoreExplosion,
-                           B4BDF00Data* pkData, int abUseCurrentAmmo);
-class B4BDF00Data
+unsigned int __cdecl TESHealthForm_GetFormHealth(TESForm_View19* pkWeapon);
+class ItemChange_View17;
+float __cdecl CombatFormulas_CalcWeaponDamage(void* apActor, TESForm_View19* pkWeapon, float fScale, float afDamageMultiplier, int abIgnoreFatigue, int abIgnoreExplosion,
+                           ItemChange_View17* pkData, int abUseCurrentAmmo);
+class ItemChange_View17 // src: XBOX_RETAIL_PDB 0x822ff028 (old: B4BDF00Data)
 {
   public:
     float ItemChange_GetItemHealth(int iIndex);
@@ -963,17 +963,17 @@ class B4BDF00Data
 
     int unk00;
     int unk04;
-    B4BDF00Form* m_pkForm;
+    TESForm_View19* m_pkForm;
 };
 extern float DAT_01012054;
 extern double DAT_01012060;
 struct BookForm
 {
-    unsigned int FUN_00401170();
+    unsigned int TESForm_GetFormType();
     float TESObjectARMO_GetArmorRating();
 };
-unsigned int __cdecl FUN_004873d0(BookForm*);
-float __cdecl FUN_00646360(unsigned short, float);
+unsigned int __cdecl TESHealthForm_GetFormHealth(BookForm*);
+float __cdecl CombatFormulas_CalcArmorRating(unsigned short, float);
 void __cdecl FUN_00476b20(float);
 struct ItemChangeCalc
 {
@@ -1003,11 +1003,11 @@ struct ExtraListDeleter
 {
     virtual ~ExtraListDeleter();
 };
-struct RefBase_4bf330
+struct ItemChange_View70 // src: XBOX_DEBUG_PDB 0x824b0950 (old: RefBase_4bf330)
 {
     TESBoundObject* GetBaseObj_44ddc0();
 };
-struct Extra_4bf330
+struct ExtraDataList_View3 // src: XBOX_RETAIL_PDB 0x82270888 (old: Extra_4bf330)
 {
     char GetSlot_42de90();
     void Clear_42dec0();
@@ -1017,13 +1017,13 @@ struct Extra_4bf330
 };
 struct ExtraList_4bf330
 {
-    Extra_4bf330* item;
+    ExtraDataList_View3* item;
     ExtraList_4bf330* next;
     ~ExtraList_4bf330();
-    Extra_4bf330*& GetItem();
+    ExtraDataList_View3*& GetItem();
     ExtraList_4bf330* GetNext();
     bool IsEmpty();
-    void Remove(Extra_4bf330* const& item);
+    void Remove(ExtraDataList_View3* const& item);
 };
 extern const char g_inventoryChangesSourceFilename[];
 // pdb: class InventoryIterator, size 0x18 (here 0x1), 4 members
@@ -1047,10 +1047,10 @@ struct ContEntry4c6ba0
     int count;
     TESBoundObject* pObj;
 };
-struct ContNode4c6ba0
+struct NiPoint3_View78 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: ContNode4c6ba0)
 {
     ContEntry4c6ba0** FUN_006815c0();
-    ContNode4c6ba0* FUN_00726070();
+    NiPoint3_View78* FUN_00726070();
 };
 extern float g_fResetValue;
 struct NiPoint3b : NiPoint3
@@ -1061,13 +1061,13 @@ struct NiMatrix3Helper
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
     void _ref_006815c0();
-    void FUN_00a59540(float, float, float);
-    NiPoint3 _ref_004b4500(const NiPoint3&);
+    void NiMatrix3_FromEulerAnglesXYZ(float, float, float);
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3&);
 };
 struct PlacedRef : TESObjectREFR
 {
-    void* _ref_00575d70(int, bool, bool);
-    ExtraDataList* _ref_005d43c0();
+    void* TESObjectREFR_GetWorldSpace_2(int, bool, bool);
+    ExtraDataList* BSFile_GetDevice_2();
 };
 struct PlacedExtra
 {
@@ -1075,7 +1075,7 @@ struct PlacedExtra
 };
 struct DataHandler
 {
-    PlacedRef* _ref_004698a0(void*, const NiPoint3&, const NiPoint3&, TESObjectCELL*, void*);
+    PlacedRef* TESDataHandler_CreateReferenceAtLocation(void*, const NiPoint3&, const NiPoint3&, TESObjectCELL*, void*);
 };
 extern DataHandler* g_dataHandler;
 struct Placement
@@ -1095,8 +1095,8 @@ struct Stats
     virtual void v4();
     virtual void v8();
     virtual float vc(int);
-    float FUN_0066ef50(int);
-    int FUN_0066ef20(int);
+    float ActorValueOwner_GetClampedActorFloatValue(int);
+    int ActorValueOwner_GetClampedActorValue(int);
 };
 struct ProcessStand
 {
@@ -1459,13 +1459,13 @@ struct ActorStand
     int unkf8;
     int unkfc;
     Stats stats;
-    ProcessStand* FUN_008d8520();
+    ProcessStand* BSShaderNoLightingProperty_GetBaseTexture();
     float GetFatigueRatio();
     bool Actor_CanUseWeapon(Weapon*, bool);
 };
 struct Form
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct ValueComp
 {
@@ -1534,7 +1534,7 @@ struct Weapon : Form
     ValueComp value;
     int TESObjectWEAP_GetCombatWeaponType();
     int GetUnk15C();
-    int FUN_00446390();
+    int TESObjectWEAP_GetWeaponType();
 };
 struct Extra
 {
@@ -1573,21 +1573,21 @@ struct BaseNode
 };
 struct Container
 {
-    BaseNode* FUN_00717e50();
-    bool FUN_00481eb0(Weapon*);
+    BaseNode* FOHUDEffectManager_GetPacker();
+    bool TESContainer_HasObject(Weapon*);
 };
 struct Target
 {
     ItemList* changes;
     ActorStand* owner;
-    Container* FUN_004bffb0();
+    Container* InventoryChanges_GetOriginalContainer();
     InventoryStackRecord* InventoryChanges_GetWornItem(int, int);
-    InventoryStackRecord* FUN_004bfba0(Weapon*, bool, int);
+    InventoryStackRecord* InventoryChanges_GetObjectInList(Weapon*, bool, int);
     InventoryStackRecord* FindInventoryItem(Weapon*, bool*);
-    int FUN_004c8f30(Weapon*);
+    int InventoryChanges_GetObjectCount(Weapon*);
     InventoryStackRecord* SelectBestWeapon(ActorStand*, float*, int, bool);
 };
-unsigned int __cdecl FUN_004873d0(Weapon*);
+unsigned int __cdecl TESHealthForm_GetFormHealth(Weapon*);
 float __cdecl ComputeWeaponDamage(ActorStand*, Weapon*, float, int, InventoryStackRecord*, InventoryStackRecord*);
 float __cdecl ScaleByGameSetting(float, int, int);
 void* __cdecl operator new(unsigned int);
@@ -1605,20 +1605,20 @@ struct Product
 extern const char DAT_01020778[];
 struct OwnerProduct
 {
-    ContainerView* FUN_004bffb0();
+    ContainerView* InventoryChanges_GetOriginalContainer();
     Product* InventoryChanges_StartOEIFastInventoryIteration();
 };
 extern const double DAT_01020758;
-extern char* DAT_011dea3c;
+extern char* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern char DAT_01183128[];
 extern char DAT_01183a34[];
 bool __fastcall PlayerCharacter_IsHardcore(char*);
-float __cdecl FUN_0048ebc0(void*, bool);
-void __cdecl FUN_005e58f0(int, char*, float*);
+float __cdecl TESWeightForm_GetFormWeight(void*, bool);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int, char*, float*);
 int __cdecl FUN_00ec43fb(void*, int, const char*, const char*, int);
 struct ObjectForm
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
     float FUN_004be380(unsigned char);
 };
 struct InventoryEntry
@@ -1638,9 +1638,9 @@ struct InventoryNode
 };
 struct ActorProcessView
 {
-    BaseProcess* FUN_008d8520();
+    BaseProcess* BSShaderNoLightingProperty_GetBaseTexture();
 };
-struct FUN_004d43c0_cls
+struct InventoryChanges_View28 // src: XBOX_DEBUG_PDB 0x82613080 (old: FUN_004d43c0_cls)
 {
     ContNode* m_pFirstNode;
     int InventoryChanges_GetExtraDataListIndexForItem(int apObject, InventoryItemEntry* apExtra);
@@ -1668,9 +1668,9 @@ struct ItemChangeList
     ItemChangeNode* first;
     int GetExtraValueAtPosition(int form, int position);
 };
-struct Entry_004d4b00
+struct ItemChange_View22 // src: XBOX_DEBUG_PDB 0x82507e50 (old: Entry_004d4b00)
 {
-    ~Entry_004d4b00();
+    ~ItemChange_View22();
     int FUN_0044ddc0();
 };
 struct Iterator_004d4b00
@@ -1679,7 +1679,7 @@ struct Iterator_004d4b00
 };
 struct Output_004d4b00
 {
-    void FUN_005ae3d0(Entry_004d4b00**);
+    void FUN_005ae3d0(ItemChange_View22**);
 };
 struct Record90
 {
@@ -1695,7 +1695,7 @@ struct Load90
     Record90* BGSProjectile_GetExplosion();
     unsigned int FUN_00825c00();
     unsigned char FUN_008df040();
-    void FUN_00857bd0(unsigned int);
+    void TESSaveLoadGame_AdvanceBuffer(unsigned int);
 };
 extern Load90* g_TESSaveLoadGame;
 TESForm* TESForm_GetFormByNumericID(unsigned int);
@@ -1703,7 +1703,7 @@ void FNV_Warning(const char*, ...);
 unsigned short BSAnimGroupSequence_GetSequenceSaveSize();
 struct Seq90
 {
-    void LoadGame_004efbc0(float);
+    void BSAnimGroupSequence_LoadGame(float);
     float GetEndKeyTime_00508100();
 };
 struct Idle90
@@ -1799,13 +1799,13 @@ struct Manager90
     virtual Named90* v35(void*);
     Manager90* GetStringAtOffset();
     Seq90* NiControllerManager_GetSequenceByName(void*);
-    void FUN_0048fef0(float);
-    void FUN_0047aab0(Seq90*, int, int, float, float, int);
-    void FUN_0047aa40(bool);
+    void NiControllerManager_DeactivateAll(float);
+    void NiControllerManager_ActivateSequence(Seq90*, int, int, float, float, int);
+    void NiTimeController_SetActive(bool);
 };
 void* FixedStrings_QMagicNode();
 void* get_g_SpecialIdle_Cast();
-extern int DAT_011f36ac;
+extern int NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 Manager90* NiObject_DynamicCast(const int*, void*);
 struct Animation90 : Animation
 {
@@ -1814,13 +1814,13 @@ struct Animation90 : Animation
     void Animation_ForceSection(int, unsigned short, int, float, char);
     void Animation_ClearGroup(int, float);
     void Animation_UpdateBipOnly(float, void*, bool);
-    Manager90* GetControllerManager_00496940();
+    Manager90* Animation_GetControllerManager();
 };
 Idle90* AnimIdle_LoadAnimIdle(Actor90*, Animation90*, float);
-struct ExtraList_4bd5c0
+struct ExtraDataList_View38 // src: XBOX_RETAIL_PDB 0x82275cc0 (old: ExtraList_4bd5c0)
 {
-    ExtraList_4bd5c0();
-    virtual ~ExtraList_4bd5c0();
+    ExtraDataList_View38();
+    virtual ~ExtraDataList_View38();
     void CopyFrom(void* apOwner);
     void* pHead;
     int unk08;
@@ -1832,12 +1832,12 @@ struct ExtraList_4bd5c0
 };
 struct ExtraListList_4bd5c0
 {
-    ExtraList_4bd5c0* m_item;
+    ExtraDataList_View38* m_item;
     ExtraListList_4bd5c0* m_pkNext;
     ExtraListList_4bd5c0();
-    ExtraList_4bd5c0** GetItem();
-    void AddHead(ExtraList_4bd5c0*& item);
-    void Remove(ExtraList_4bd5c0* const& item);
+    ExtraDataList_View38** GetItem();
+    void AddHead(ExtraDataList_View38*& item);
+    void Remove(ExtraDataList_View38* const& item);
 };
 struct RefSlot
 {
@@ -1882,7 +1882,7 @@ struct EquipExtra
     int unk18;
     int unk1c;
     EquipExtra();
-    bool FUN_00418750();
+    bool ExtraDataList_HasLeveledItem();
     bool ExtraDataList_CompareList(EquipExtra*);
     short ExtraDataList_GetCount();
     void ExtraDataList_CopyList(EquipExtra*);
@@ -1909,7 +1909,7 @@ struct EquipEntry
 struct EquipBiped
 {
     bool FUN_00480d10();
-    bool FUN_004c0bd0();
+    bool TESBipedModelForm_IsHeavy();
     bool TESBipedModelForm_HasBackpack();
 };
 struct EquipForm
@@ -1943,7 +1943,7 @@ struct EquipForm
     int unk68;
     int unk6c;
     EquipBiped biped;
-    int FUN_00401170();
+    int TESForm_GetFormType();
     bool TESObjectWEAP_IsThrownWeapon();
     float TESObjectWEAP_GetSpeed();
 };
@@ -2550,7 +2550,7 @@ struct EquipActor
     int unk60;
     int unk64;
     EquipProcess* process;
-    EquipProcess* FUN_008d8520();
+    EquipProcess* BSShaderNoLightingProperty_GetBaseTexture();
     void Actor_ReloadTargets(int);
     EquipAnim* Actor_GetAnimation();
     void SetField1F0(EquipForm*);
@@ -2565,22 +2565,22 @@ struct EquipQueue
 {
     void TaskQueueInterface_QueueAttachWeapon(EquipActor*, EquipForm*);
 };
-EquipQueue* __cdecl FUN_004537b0();
+EquipQueue* __cdecl TaskQueueInterface_GetInstance();
 void __cdecl ApplyPerkModifiers(int, EquipActor*, ...);
 struct EquipInv
 {
     EquipChangeList* changes;
     EquipActor* owner;
     void InventoryChanges_ResetCachedWeights();
-    EquipEntry* FUN_004bfba0(EquipForm*, int, int);
-    EquipContainer* FUN_004bffb0();
+    EquipEntry* InventoryChanges_GetObjectInList(EquipForm*, int, int);
+    EquipContainer* InventoryChanges_GetOriginalContainer();
     void AddItemToInventory(EquipForm*, int, EquipActor*, EquipExtra*, bool, bool);
 };
 extern const char g_inventoryChangesSourceFilename[];
 struct BoundShell : TESBoundObject
 {
 
-    int FUN_00401170();
+    int TESForm_GetFormType();
 
     bool TESObjectWEAP_IsThrownWeapon();
 
@@ -2758,7 +2758,7 @@ struct W20Ref
     unsigned int GetFormID();
     void TESObjectREFR_SetHealth(float);
     float GetScale();
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool TESObjectREFR_GetRefPersists_2();
 };
 extern W20Ref* g_thePlayer;
 struct W20Inventory
@@ -2768,14 +2768,14 @@ struct W20Inventory
     float weight;
     float previous;
     bool dirty;
-    W20Entry* FUN_004bfba0(W20Form*, bool, int);
+    W20Entry* InventoryChanges_GetObjectInList(W20Form*, bool, int);
     void InventoryChanges_AddItem(W20Form*, int, int);
     void InventoryChanges_AddItem_0(W20Ref*, int, int, bool);
 };
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 void FNV_Warning(const char*, ...);
-int FUN_004873d0(W20Form*);
+int TESHealthForm_GetFormHealth(W20Form*);
 unsigned int FUN_0042f5a0(unsigned int, unsigned int);
 struct AddForm;
 struct AddRef;
@@ -2800,7 +2800,7 @@ struct AddExtra
     void ExtraDataList_SetReferencePointer(AddRef*);
     bool IsEmpty();
     void* ExtraDataList_GetScript();
-    bool FUN_00418750();
+    bool ExtraDataList_HasLeveledItem();
     short ExtraDataList_GetCount();
     void ExtraDataList_SetCount(short);
     bool ExtraDataList_CompareListForContainer(AddExtra*, bool, bool);
@@ -2813,7 +2813,7 @@ struct AddNode
     AddExtra*& FUN_006815c0();
     AddNode* FUN_00726070();
     void _ref_005ae3d0(AddExtra*&);
-    void _ref_00905330(AddExtra* const&);
+    void BSSimpleList_Remove(AddExtra* const&);
     int _ref_005ae380();
     bool _ref_008256d0();
 };
@@ -2983,14 +2983,14 @@ struct AddRef
     virtual void vf8();
     virtual void vfc();
     virtual bool isActor();
-    AddProcess* FUN_008d8520();
+    AddProcess* BSShaderNoLightingProperty_GetBaseTexture();
     AddExtra* BSFile_GetDevice();
 };
 struct AddForm
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
     bool TESObjectWEAP_IsThrownWeapon();
-    AddForm* _ref_00525980(AddRef*);
+    AddForm* TESObjectWEAP_GetCurrentAmmo_2(AddRef*);
 };
 struct AddContainer
 {
@@ -2998,7 +2998,7 @@ struct AddContainer
 };
 struct AddChanges
 {
-    void _ref_00905330(AddEntry* const&);
+    void BSSimpleList_Remove(AddEntry* const&);
 };
 struct AddInventory
 {
@@ -3006,9 +3006,9 @@ struct AddInventory
     AddRef* owner;
     float weight, previousWeight;
     bool dirty;
-    AddEntry* FUN_004bfba0(AddForm*, int, int);
-    void FUN_004c3380(AddEntry*, bool);
-    AddContainer* FUN_004bffb0();
+    AddEntry* InventoryChanges_GetObjectInList(AddForm*, int, int);
+    void InventoryChanges_AddChangeItem(AddEntry*, bool);
+    AddContainer* InventoryChanges_GetOriginalContainer();
     void InventoryChanges_AddItem(AddForm*, AddExtra*, int);
 };
 extern AddRef* addPlayer;
@@ -3033,15 +3033,15 @@ struct AmmoContainerNode
 };
 struct AmmoContainer
 {
-    AmmoContainerNode* FUN_00717e50();
-    bool FUN_00481eb0(TESAmmo*);
+    AmmoContainerNode* FOHUDEffectManager_GetPacker();
+    bool TESContainer_HasObject(TESAmmo*);
     int FUN_00482a90(TESAmmo*);
 };
 struct AmmoInventory
 {
     ItemList* changes;
-    AmmoContainer* FUN_004bffb0();
-    InventoryStackRecord* FUN_004bfba0(TESAmmo*, int, int);
+    AmmoContainer* InventoryChanges_GetOriginalContainer();
+    InventoryStackRecord* InventoryChanges_GetObjectInList(TESAmmo*, int, int);
     InventoryStackRecord* FindBestAmmoChange(AmmoScorer*, int);
 };
 struct Scope64
@@ -3052,12 +3052,12 @@ struct Scope64
 };
 struct Form64
 {
-    int FUN_00401170();
-    int FUN_00446390();
+    int TESForm_GetFormType();
+    int TESObjectWEAP_GetWeaponType();
 };
 struct Extra64
 {
-    bool FUN_00418750();
+    bool ExtraDataList_HasLeveledItem();
     bool ExtraDataList_IsExtraDefaultforContainer(int);
     short ExtraDataList_GetCount();
     void ExtraDataList_SetCount(int);
@@ -3091,7 +3091,7 @@ struct Change64
     void* GetExtraForm();
     Form64* FUN_0044ddc0();
     bool ItemChange_GetWorn(int);
-    bool FUN_004bcb70();
+    bool ItemChange_HasLeveledExtra();
 };
 struct BaseItem64
 {
@@ -3109,7 +3109,7 @@ struct BaseContainer64
 {
     BaseNode64* TESContainer_GetFilteredList();
     int FUN_00482a90(Form64*);
-    bool FUN_00481eb0(Form64*);
+    bool TESContainer_HasObject(Form64*);
 };
 struct ChangeNode64
 {
@@ -3119,47 +3119,47 @@ struct ChangeNode64
 struct Inventory64
 {
     ChangeNode64* changes;
-    BaseContainer64* FUN_004bffb0();
-    Change64* FUN_004bfba0(Form64*, int, int);
+    BaseContainer64* InventoryChanges_GetOriginalContainer();
+    Change64* InventoryChanges_GetObjectInList(Form64*, int, int);
     void* FUN_00726070();
     Change64* InventoryChanges_GetItembyIndex(int);
 };
 extern const char DAT_01020778[];
-struct InventoryForm4ca330
+struct TESObjectWEAP_View11 // src: XBOX_DEBUG_PDB 0x825086f0 (old: InventoryForm4ca330)
 {
-    int FUN_00401170();
-    int FUN_00446390();
+    int TESForm_GetFormType();
+    int TESObjectWEAP_GetWeaponType();
 };
-struct InventoryExtra4ca330
+struct ExtraDataList_View4 // src: XBOX_DEBUG_PDB 0x824c4630 (old: InventoryExtra4ca330)
 {
     bool ExtraDataList_IsExtraDefaultforContainer(int flag);
     bool ExtraDataList_GetWorn(int flag);
     short ExtraDataList_GetCount();
-    unsigned char FUN_00418750();
+    unsigned char ExtraDataList_HasLeveledItem();
     void ExtraDataList_SetCount(int count);
 };
-struct InventoryNode4ca330
+struct NiPoint3_View47 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: InventoryNode4ca330)
 {
-    InventoryExtra4ca330** FUN_006815c0();
-    InventoryNode4ca330* FUN_00726070();
+    ExtraDataList_View4** FUN_006815c0();
+    NiPoint3_View47* FUN_00726070();
     int FUN_005ae380();
 };
 struct InventoryRecord4ca330
 {
-    InventoryNode4ca330* m_extraList;
-    InventoryForm4ca330* m_form;
+    NiPoint3_View47* m_extraList;
+    TESObjectWEAP_View11* m_form;
     unsigned int m_flags;
 };
-struct InventoryChangeNode4ca330
+struct NiPoint3_View121 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: InventoryChangeNode4ca330)
 {
     InventoryStackRecord** FUN_006815c0();
-    InventoryChangeNode4ca330* FUN_00726070();
+    NiPoint3_View121* FUN_00726070();
 };
-struct InventoryBaseHost4ca330
+struct InventoryChanges_View12 // src: XBOX_DEBUG_PDB 0x825fad70 (old: InventoryBaseHost4ca330)
 {
-    InventoryChangeNode4ca330* first;
-    InventoryStackRecord* FUN_004bfba0(InventoryForm4ca330* form, int create, int unused);
-    TESContainer* FUN_004bffb0();
+    NiPoint3_View121* first;
+    InventoryStackRecord* InventoryChanges_GetObjectInList(TESObjectWEAP_View11* form, int create, int unused);
+    TESContainer* InventoryChanges_GetOriginalContainer();
     BSSimpleList<InventoryRecord4ca330*>* FUN_00726070();
 };
 struct InventoryOutputExtras4ca330
@@ -3167,23 +3167,23 @@ struct InventoryOutputExtras4ca330
     void* m_pFirstNode;
     void* m_pTail;
     InventoryOutputExtras4ca330();
-    void FUN_005ae3d0(InventoryExtra4ca330** extra);
-    void FUN_00905820(InventoryExtra4ca330** extra);
+    void FUN_005ae3d0(ExtraDataList_View4** extra);
+    void FUN_00905820(ExtraDataList_View4** extra);
 };
 struct InventoryOutput4ca330
 {
     InventoryOutputExtras4ca330* m_extraList;
     int m_uiItemCount;
-    InventoryForm4ca330* m_form;
+    TESObjectWEAP_View11* m_form;
     InventoryOutput4ca330();
-    void FUN_00403550(InventoryForm4ca330* form);
+    void FUN_00403550(TESObjectWEAP_View11* form);
 };
-struct InventoryOutputFromForm4ca330
+struct ItemChange_View63 // src: XBOX_RETAIL_PDB 0x822fb2d0 (old: InventoryOutputFromForm4ca330)
 {
     InventoryOutputExtras4ca330* m_extraList;
     int m_uiItemCount;
-    InventoryForm4ca330* m_form;
-    InventoryOutputFromForm4ca330(InventoryForm4ca330* apObject, int aiNumber);
+    TESObjectWEAP_View11* m_form;
+    ItemChange_View63(TESObjectWEAP_View11* apObject, int aiNumber);
 };
 struct InventoryCursor4ca330
 {
@@ -3192,11 +3192,11 @@ struct InventoryCursor4ca330
     unsigned int m_unknown08;
     InventoryOutput4ca330* m_pTileTemplate;
     TESContainer* m_sourceContainer;
-    InventoryChangeNode4ca330* m_secondPhase;
+    NiPoint3_View121* m_secondPhase;
     int m_phase;
-    InventoryNode4ca330* m_activeExtras;
-    InventoryNode4ca330* m_extrasToCount;
-    InventoryNode4ca330* m_extrasToCopy;
+    NiPoint3_View47* m_activeExtras;
+    NiPoint3_View47* m_extrasToCount;
+    NiPoint3_View47* m_extrasToCopy;
 };
 struct Obj4cb320;
 bool __cdecl IsCountable4cb320(Obj4cb320* apObj);
@@ -3205,28 +3205,28 @@ struct ContEntry4cb320
     int count;
     Obj4cb320* pObj;
 };
-struct ContNode4cb320
+struct NiPoint3_View21 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: ContNode4cb320)
 {
     bool IsEmpty();
     ContEntry4cb320** GetItem();
-    ContNode4cb320* GetNext();
+    NiPoint3_View21* GetNext();
 };
 struct CO4cb4b0
 {
     int count;
     TESObject* pObj;
 };
-struct CN4cb4b0
+struct NiPoint3_View18 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: CN4cb4b0)
 {
     bool _ref_008256d0();
     CO4cb4b0** _ref_006815c0();
-    CN4cb4b0* _ref_00726070();
+    NiPoint3_View18* _ref_00726070();
 };
 bool __cdecl TESContainer_IsGold(TESObject*);
 namespace InventoryCopy {
 typedef InventoryStackRecord Item;
-struct FUN_00410360;
-typedef FUN_00410360 Extra;
+struct ExtraDataList_View;
+typedef ExtraDataList_View Extra;
 struct ExtraNode;
 struct BaseNode;
 struct ItemNode;
@@ -3234,7 +3234,7 @@ struct Container;
 struct Inventory;
 struct FormView
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct CopiedForm
 {
@@ -3306,18 +3306,18 @@ struct CopiedForm
     virtual void v104();
     virtual void v108(TESBoundObject*);
 };
-struct FUN_00410360
+struct ExtraDataList_View // src: XBOX_RETAIL_PDB 0x82275cc0 (old: FUN_00410360)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
-    FUN_00410360();
+    ExtraDataList_View();
     static void* operator new(unsigned int);
     static void operator delete(void*);
     void* BaseExtraList_GetExtraData(int);
     void BaseExtraList_RemoveExtra(void*, int);
-    void ExtraDataList_CopyListForContainer(FUN_00410360*, int);
+    void ExtraDataList_CopyListForContainer(ExtraDataList_View*, int);
     void BaseExtraList_AddExtra(void*);
 };
-typedef FUN_00410360 Extra;
+typedef ExtraDataList_View Extra;
 struct ExtraNode
 {
     Extra** FUN_006815c0();
@@ -3346,26 +3346,26 @@ struct ItemNode
 };
 struct Container
 {
-    BaseNode* FUN_00717e50();
+    BaseNode* FOHUDEffectManager_GetPacker();
     int FUN_00482a90(TESBoundObject*);
 };
 struct Registry
 {
-    void FUN_004603b0(CopiedForm*);
+    void TESDataHandler_AddFormToDataHandler(CopiedForm*);
     void TESSaveLoadGame_AddCreatedBaseObject(CopiedForm*);
 };
-extern Registry* DAT_011c3f2c;
-extern Registry* DAT_011de45c;
-Inventory* __cdecl FUN_004bf220(void*);
+extern Registry* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+extern Registry* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+Inventory* __cdecl InventoryChanges_GetInventoryChanges(void*);
 void* __cdecl TESScriptableForm_GetFormScript(TESBoundObject*);
 CopiedForm* __cdecl CreateFormOfType(int);
 void __cdecl TESScriptableForm_SetFormScript(CopiedForm*, int);
 struct Inventory
 {
     ItemNode* head;
-    Container* FUN_004bffb0();
-    Item* FUN_004bfba0(TESBoundObject*, int, int);
-    void FUN_004c3380(Item*, int);
+    Container* InventoryChanges_GetOriginalContainer();
+    Item* InventoryChanges_GetObjectInList(TESBoundObject*, int, int);
+    void InventoryChanges_AddChangeItem(Item*, int);
     void InventoryChanges_DuplicateAllItems(void*, void*);
 };
 // @fnv 0x004cd9c0
@@ -3380,10 +3380,10 @@ void Inventory::InventoryChanges_DuplicateAllItems(void* apRef, void* apDupConta
     TESBoundObject* formSlot11 = 0;
     Item* copySlot14 = 0;
     Inventory* targetSlot4 = 0;
-    targetSlot4 = FUN_004bf220(apDupContainer);
+    targetSlot4 = InventoryChanges_GetInventoryChanges(apDupContainer);
     if (!targetSlot4)
         return;
-    BaseNode* baseSlot45 = FUN_004bffb0()->FUN_00717e50();
+    BaseNode* baseSlot45 = InventoryChanges_GetOriginalContainer()->FOHUDEffectManager_GetPacker();
     TESLevItem* leveledSlot24 = 0;
     while (baseSlot45 && !baseSlot45->FUN_008256d0())
     {
@@ -3391,8 +3391,8 @@ void Inventory::InventoryChanges_DuplicateAllItems(void* apRef, void* apDupConta
         leveledSlot24 = dynamic_cast<TESLevItem*>((*baseSlot45->FUN_006815c0())->form);
         if (formSlot11)
         {
-            int baseCountSlot31 = FUN_004bffb0()->FUN_00482a90(formSlot11);
-            Item* itemSlot25 = FUN_004bfba0(formSlot11, 1, 0);
+            int baseCountSlot31 = InventoryChanges_GetOriginalContainer()->FUN_00482a90(formSlot11);
+            Item* itemSlot25 = InventoryChanges_GetObjectInList(formSlot11, 1, 0);
             int totalSlot2 = 0;
             int magnitudeSlot60 = baseCountSlot31;
             if (magnitudeSlot60 < 0)
@@ -3406,11 +3406,11 @@ void Inventory::InventoryChanges_DuplicateAllItems(void* apRef, void* apDupConta
                 CopiedForm* clone = 0;
                 if (TESScriptableForm_GetFormScript(formSlot11))
                 {
-                    clone = CreateFormOfType(((FormView*)formSlot11)->FUN_00401170());
+                    clone = CreateFormOfType(((FormView*)formSlot11)->TESForm_GetFormType());
                     clone->v108(formSlot11);
                     TESScriptableForm_SetFormScript(clone, 0);
-                    DAT_011c3f2c->FUN_004603b0(clone);
-                    DAT_011de45c->TESSaveLoadGame_AddCreatedBaseObject(clone);
+                    pDataHandler->TESDataHandler_AddFormToDataHandler(clone);
+                    pSaveLoadGameOLD->TESSaveLoadGame_AddCreatedBaseObject(clone);
                     int quantity = baseCountSlot31;
                     if (itemSlot25)
                         quantity += itemSlot25->FUN_00726070();
@@ -3454,7 +3454,7 @@ void Inventory::InventoryChanges_DuplicateAllItems(void* apRef, void* apDupConta
                         }
                     }
                 }
-                targetSlot4->FUN_004c3380(copySlot14, 1);
+                targetSlot4->InventoryChanges_AddChangeItem(copySlot14, 1);
             }
         }
         baseSlot45 = baseSlot45->FUN_00726070();
@@ -3471,11 +3471,11 @@ void Inventory::InventoryChanges_DuplicateAllItems(void* apRef, void* apDupConta
             CopiedForm* clone2 = 0;
             if (GetItemScript(changedSlot20))
             {
-                clone2 = CreateFormOfType(((FormView*)changedSlot20->FUN_0044ddc0())->FUN_00401170());
+                clone2 = CreateFormOfType(((FormView*)changedSlot20->FUN_0044ddc0())->TESForm_GetFormType());
                 clone2->v108(changedSlot20->FUN_0044ddc0());
                 TESScriptableForm_SetFormScript(clone2, 0);
-                DAT_011c3f2c->FUN_004603b0(clone2);
-                DAT_011de45c->TESSaveLoadGame_AddCreatedBaseObject(clone2);
+                pDataHandler->TESDataHandler_AddFormToDataHandler(clone2);
+                pSaveLoadGameOLD->TESSaveLoadGame_AddCreatedBaseObject(clone2);
                 copySlot14 = new Item((TESBoundObject*)clone2, changedSlot20->FUN_00726070());
                 if (changedSlot20 && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis()) && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis())->FUN_005ae380())
                 {
@@ -3515,7 +3515,7 @@ void Inventory::InventoryChanges_DuplicateAllItems(void* apRef, void* apDupConta
                     }
                 }
             }
-            targetSlot4->FUN_004c3380(copySlot14, 1);
+            targetSlot4->InventoryChanges_AddChangeItem(copySlot14, 1);
             copySlot14 = 0;
         }
         nodeSlot26 = nodeSlot26->FUN_00726070();
@@ -3563,7 +3563,7 @@ struct MoveForm
     virtual void slot8c();
     virtual void slot90();
     virtual bool IsQuestItem();
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct MoveOwner;
 struct MoveOwnershipProxy
@@ -3613,9 +3613,9 @@ struct MoveBaseNode
 };
 struct MoveContainer
 {
-    MoveBaseNode* FUN_00717e50();
+    MoveBaseNode* FOHUDEffectManager_GetPacker();
     int FUN_00482a90(TESBoundObject*);
-    bool FUN_00481eb0(TESBoundObject*);
+    bool TESContainer_HasObject(TESBoundObject*);
 };
 struct MoveOwner
 {
@@ -3702,7 +3702,7 @@ struct MoveFormInfo
 {
     bool TESBipedModelForm_GetPlayable();
 };
-MoveFormInfo* FUN_00480db0(TESBoundObject*);
+MoveFormInfo* TESBipedModelForm_GetFormAsBipedModel(TESBoundObject*);
 bool TESContainer_IsGold(TESBoundObject*);
 int TESValueForm_GetFormValue(TESBoundObject*);
 
@@ -3711,8 +3711,8 @@ const char* TESFullName_GetFullName(TESBoundObject*);
 void BSStringT_char_SPrintF(BSStringT<char>*, const char*, ...);
 void DispatchMessageToSink(const char*, int, const char*, unsigned int, float, int);
 void Interface_UpdateInventory();
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting31;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting32;
+extern SettingT<GameSettingCollection> fPackRatThreshold; // src: XBOX_RETAIL_PDB 0x82ffefb0 (old: originalRuntimeFloatSetting31)
+extern SettingT<GameSettingCollection> fPackRatModifier; // src: XBOX_RETAIL_PDB 0x82ffefbc (old: originalRuntimeFloatSetting32)
 void __cdecl Actor_InventoryWeightModifiedCallback(ActorValueOwner*, int, float, float, int);
 struct WeightExtra
 {
@@ -3757,12 +3757,12 @@ struct WeightBaseNode
 };
 struct WeightContainer
 {
-    WeightBaseNode* FUN_00717e50();
-    bool FUN_00481eb0(TESBoundObject*);
+    WeightBaseNode* FOHUDEffectManager_GetPacker();
+    bool TESContainer_HasObject(TESBoundObject*);
 };
 struct ValueForm : TESForm
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int TESForm_GetFormID();
 };
 struct ValueBaseEntry
 {
@@ -3787,27 +3787,27 @@ struct ValueChangeNode
 };
 struct ValueContainer
 {
-    ValueBaseNode* FUN_00717e50();
-    bool FUN_00481eb0(ValueForm*);
+    ValueBaseNode* FOHUDEffectManager_GetPacker();
+    bool TESContainer_HasObject(ValueForm*);
 };
 int __cdecl TESValueForm_GetFormValue(ValueForm*);
-struct Extra4d1440
+struct ContainerItemExtra_View3 // src: XBOX_DEBUG_PDB 0x8259b890 (old: Extra4d1440)
 {
-    float FUN_00488d50();
+    float ContainerItemExtra_QHealthPercent();
 };
 struct Entry4d1440
 {
     int count;
     TESForm* pObj;
-    Extra4d1440* m_pExtraData;
+    ContainerItemExtra_View3* m_pExtraData;
 };
-struct Node4d1440
+struct NiPoint3_View55 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node4d1440)
 {
     bool _ref_008256d0();
     Entry4d1440** _ref_006815c0();
-    Node4d1440* _ref_00726070();
+    NiPoint3_View55* _ref_00726070();
 };
-struct Ref4d1440
+struct Actor_View61 // src: XBOX_RETAIL_PDB 0x8261d9d8 (old: Ref4d1440)
 {
     virtual void v00();
     virtual void v01();
@@ -3874,7 +3874,7 @@ struct Ref4d1440
     virtual void v3e();
     virtual void v3f();
     virtual bool IsActor();
-    unsigned short GetLevel_0087f9f0();
+    unsigned short Actor_GetLevel();
     int TESObjectREFR_GetCalcLevel(bool);
 };
 int __cdecl FUN_00ec7d40(int);
@@ -3969,7 +3969,7 @@ struct Item
     void FUN_00403550(Form*);
     void FUN_006ecd40(int);
     void ItemChange_RemoveOriginalChanges();
-    bool FUN_004bcb70();
+    bool ItemChange_HasLeveledExtra();
     int ItemChange_NumberLeveledExtra();
     bool ItemChange_GetWorn(int);
     int ItemChange_GetExtraTotalCount(int);
@@ -3992,16 +3992,16 @@ struct ItemNode
 };
 struct Container
 {
-    BaseNode* FUN_00717e50();
+    BaseNode* FOHUDEffectManager_GetPacker();
     int FUN_00482a90(TESBoundObject*);
-    bool FUN_00481eb0(TESBoundObject*);
+    bool TESContainer_HasObject(TESBoundObject*);
 };
 struct Inventory
 {
     ItemNode* head;
-    Container* FUN_004bffb0();
-    Item* FUN_004bfba0(TESBoundObject*, int, int);
-    void FUN_004c3380(Item*, int);
+    Container* InventoryChanges_GetOriginalContainer();
+    Item* InventoryChanges_GetObjectInList(TESBoundObject*, int, int);
+    void InventoryChanges_AddChangeItem(Item*, int);
     void InventoryChanges_CreateCopyofList(Inventory*, void*, bool);
 };
 // @fnv 0x004d26d0
@@ -4012,23 +4012,23 @@ struct Inventory
 void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef, bool bdontcopyquestitems)
 {
     AutoMemContext contextSlot2(0x36, true, DAT_01020778, 0x26b7);
-    BaseNode* baseSlot2 = FUN_004bffb0()->FUN_00717e50();
+    BaseNode* baseSlot2 = InventoryChanges_GetOriginalContainer()->FOHUDEffectManager_GetPacker();
     Item* transferSlot3 = 0;
     while (baseSlot2 && *baseSlot2->FUN_006815c0())
     {
         BaseEntry* entrySlot7 = *baseSlot2->FUN_006815c0();
         TESLevItem* leveledSlot21 = dynamic_cast<TESLevItem*>(entrySlot7->form);
         transferSlot3 = new Item;
-        int baseCountSlot38 = FUN_004bffb0()->FUN_00482a90(entrySlot7->form);
+        int baseCountSlot38 = InventoryChanges_GetOriginalContainer()->FUN_00482a90(entrySlot7->form);
         if (!transferSlot3->list)
             transferSlot3->list = new ExtraNode;
         if (entrySlot7 && !leveledSlot21)
         {
-            Item* current = FUN_004bfba0(entrySlot7->form, 1, 0);
+            Item* current = InventoryChanges_GetObjectInList(entrySlot7->form, 1, 0);
             if (current)
                 current->ItemChange_RemoveOriginalChanges();
             if (entrySlot7 && current &&
-                (((!current->FUN_004bcb70() || current->ItemChange_NumberLeveledExtra() < 1) && current->count + baseCountSlot38 == 0) ||
+                (((!current->ItemChange_HasLeveledExtra() || current->ItemChange_NumberLeveledExtra() < 1) && current->count + baseCountSlot38 == 0) ||
                  (current->FUN_0044ddc0()->v094() && bdontcopyquestitems) || current->ItemChange_GetWorn(0)))
             {
                 delete transferSlot3;
@@ -4053,7 +4053,7 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                         transferSlot3->list->FUN_00905820(scripted->FUN_006815c0());
                         scripted = scripted->FUN_00726070();
                     }
-                    apCopy->FUN_004c3380(transferSlot3, 1);
+                    apCopy->InventoryChanges_AddChangeItem(transferSlot3, 1);
                 }
                 else
                 {
@@ -4063,7 +4063,7 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                         extraA->ExtraDataList_SetOriginalReferenceExtra(apRef);
                         extraA->ExtraDataList_SetCount(transferSlot3->FUN_00726070());
                         transferSlot3->list->FUN_005ae3d0(&extraA);
-                        apCopy->FUN_004c3380(transferSlot3, 1);
+                        apCopy->InventoryChanges_AddChangeItem(transferSlot3, 1);
                     }
                     else
                     {
@@ -4088,7 +4088,7 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                     extraB->ExtraDataList_SetOriginalReferenceExtra(apRef);
                     transferSlot3->list->FUN_005ae3d0(&extraB);
                     if (!transferSlot3->ItemChange_GetWorn(0))
-                        apCopy->FUN_004c3380(transferSlot3, 1);
+                        apCopy->InventoryChanges_AddChangeItem(transferSlot3, 1);
                     extrasSlot23 = extrasSlot23->FUN_00726070();
                 }
                 if (current->ItemChange_GetExtraTotalCount(0) < baseCountSlot38 + current->count)
@@ -4106,7 +4106,7 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                         extraC->ExtraDataList_SetOriginalReferenceExtra(apRef);
                         extraC->ExtraDataList_SetCount(transferSlot3->FUN_00726070());
                         transferSlot3->list->FUN_005ae3d0(&extraC);
-                        apCopy->FUN_004c3380(transferSlot3, 1);
+                        apCopy->InventoryChanges_AddChangeItem(transferSlot3, 1);
                     }
                     else
                     {
@@ -4135,7 +4135,7 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
         if (!transferSlot3->list)
             transferSlot3->list = new ExtraNode;
         Item* changed = *nodeSlot1->FUN_006815c0();
-        if (changed && changed->FUN_00726070() > 0 && (!FUN_004bffb0() || !FUN_004bffb0()->FUN_00481eb0(changed->form)))
+        if (changed && changed->FUN_00726070() > 0 && (!InventoryChanges_GetOriginalContainer() || !InventoryChanges_GetOriginalContainer()->TESContainer_HasObject(changed->form)))
         {
             if (changed->ItemChange_GetExtraTotalCount(0) || changed->FUN_004bde40())
             {
@@ -4184,7 +4184,7 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                     transferSlot3->list->FUN_005ae3d0(&extraF);
                 }
                 if (!transferSlot3->ItemChange_GetWorn(0))
-                    apCopy->FUN_004c3380(transferSlot3, 1);
+                    apCopy->InventoryChanges_AddChangeItem(transferSlot3, 1);
                 else
                 {
                     if (*transferSlot3->list->FUN_006815c0())
@@ -4234,7 +4234,7 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                     if (!transferSlot3->ItemChange_GetWorn(0))
                     {
                         transferSlot3->FUN_006ecd40(changed->FUN_00726070());
-                        apCopy->FUN_004c3380(transferSlot3, 1);
+                        apCopy->InventoryChanges_AddChangeItem(transferSlot3, 1);
                     }
                     else
                     {
@@ -4252,7 +4252,7 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                     chosen->ExtraDataList_SetOriginalReferenceExtra(apRef);
                     chosen->ExtraDataList_SetCount(transferSlot3->FUN_00726070());
                     transferSlot3->list->FUN_005ae3d0(&chosen);
-                    apCopy->FUN_004c3380(transferSlot3, 1);
+                    apCopy->InventoryChanges_AddChangeItem(transferSlot3, 1);
                 }
             }
         }
@@ -4296,7 +4296,7 @@ struct CleanupItemNode
 struct CleanupInventory;
 struct CleanupReferenceExtra
 {
-    CleanupInventory* FUN_00418520();
+    CleanupInventory* ExtraDataList_GetContainerChanges();
 };
 struct CleanupReference
 {
@@ -4306,7 +4306,7 @@ struct CleanupReference
 struct CleanupInventory
 {
     CleanupItemNode* first;
-    CleanupItem* FUN_004bfba0(TESBoundObject*, int, int);
+    CleanupItem* InventoryChanges_GetObjectInList(TESBoundObject*, int, int);
     void InventoryChanges_ClearAllChangeItems();
 };
 // Save-game block loader (FUN_004d3cc0): block header checks, item list rebuild, size validation logs.
@@ -4330,7 +4330,7 @@ class SaveLoadGame
     unsigned char GetVersion();                   // 0x8df040
     unsigned int GetOffset();                     // 0x825c00
 };
-extern SaveLoadGame* DAT_011de45c;
+extern SaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 TESForm* LookupFormByID(unsigned int formID);
 // 0x4839c0
 void LogSaveError(const char* fmt, ...);
@@ -4352,7 +4352,7 @@ class LoadItemList
   public:
     void AddHead(LoadItem** item);  // 0x5ae3d0
 };
-class FUN_004d3cc0_cls
+class InventoryChanges_View14 // src: XBOX_RETAIL_PDB 0x8230b0a8 (old: FUN_004d3cc0_cls)
 {
   public:
     LoadItemList* pItems;
@@ -4364,18 +4364,18 @@ struct Blob4_4d4090
     int m_data;
     Blob4_4d4090(int v);
 };
-struct SaveBuffer_4d4090
+struct BGSSaveGameBuffer_View4 // src: XBOX_RETAIL_PDB 0x8260cd68 (old: SaveBuffer_4d4090)
 {
     virtual TESIdleForm* GetSpeakerIdle();
     Blob4_4d4090 GetChangeFlags();
     void SetChangeFlags(Blob4_4d4090 flags);
     void SetSpeakerIdle(TESIdleForm* idle);
     unsigned int StartVariableSizedValue();
-    void SaveVariableSizedValue_00865ff0(int, unsigned int);
+    void BGSSaveGameBuffer_SaveVariableSizedValue(int, unsigned int);
 };
-struct ItemSave_4d4090
+struct ItemChange_View64 // src: XBOX_RETAIL_PDB 0x822fc160 (old: ItemSave_4d4090)
 {
-    void SavePerkList(SaveBuffer_4d4090* buffer);
+    void SavePerkList(BGSSaveGameBuffer_View4* buffer);
 };
 struct WalkForm
 {
@@ -4417,7 +4417,7 @@ struct WalkForm
     virtual void slot35();
     virtual void slot36();
     virtual bool excluded();
-    int FUN_00401170();
+    int TESForm_GetFormType();
     bool TESObjectWEAP_IsEmbeddedWeapon();
 };
 struct WalkBiped
@@ -4437,7 +4437,7 @@ struct WalkBaseNode
 };
 struct WalkContainer
 {
-    WalkBaseNode* FUN_00717e50();
+    WalkBaseNode* FOHUDEffectManager_GetPacker();
     int GetObjectCount(WalkForm*);
 };
 struct WalkChange
@@ -4464,8 +4464,8 @@ struct WalkTemp
 struct WalkInventory
 {
     WalkNode* first;
-    WalkContainer* FUN_004bffb0();
-    void* FUN_004bfba0(WalkForm*, int, int);
+    WalkContainer* InventoryChanges_GetOriginalContainer();
+    void* InventoryChanges_GetObjectInList(WalkForm*, int, int);
     int IterateInventory(bool(__cdecl* apCallback)(WalkTemp*, void*), void* apData, int aiIterateFlags);
 };
 struct IterForm
@@ -4508,7 +4508,7 @@ struct IterForm
     virtual void slot35();
     virtual void slot36();
     virtual bool IsFiltered();
-    int FUN_00401170();
+    int TESForm_GetFormType();
     bool TESObjectWEAP_IsEmbeddedWeapon();
 };
 struct BipedIter
@@ -4539,7 +4539,7 @@ struct ChangeNodeIter
 };
 struct IterContainer
 {
-    BaseNodeIter* FUN_00717e50();
+    BaseNodeIter* FOHUDEffectManager_GetPacker();
     int GetObjectCount(IterForm*);
 };
 struct IterState
@@ -4556,8 +4556,8 @@ struct IterState
 struct InventoryIterOwner
 {
     ChangeNodeIter* changes;
-    IterContainer* FUN_004bffb0();
-    int FUN_004bfba0(IterForm*, int, int);
+    IterContainer* InventoryChanges_GetOriginalContainer();
+    int InventoryChanges_GetObjectInList(IterForm*, int, int);
     bool AdvanceInventoryIterator(IterState*, void**, int);
 };
 int __fastcall FNV_GetFormType(TESForm* pForm);
@@ -4567,7 +4567,7 @@ struct FUN_004bf630
 };
 struct TopicForm4d4
 {
-    int FUN_004bd570(unsigned int uiIndex);
+    int TESObjectWEAP_GetModItem(unsigned int uiIndex);
 };
 struct TopicList4d4
 {
@@ -4620,7 +4620,7 @@ struct InvArray
     InvEntry*& FUN_00877a30(unsigned);
     unsigned FUN_007cb2e0(InvEntry*&);
 };
-float __cdecl FUN_0048ebc0(void*, bool);
+float __cdecl TESWeightForm_GetFormWeight(void*, bool);
 struct InvHost
 {
     int unk0000;
@@ -5969,7 +5969,7 @@ struct Transfer4c37C37Obj
     virtual void Pad3ec_249();
     virtual void Pad3ec_250();
     virtual void Vcall3ec(int a, int b, int c, int d);
-    Transfer4c37Cont14c* FUN_008d8520();
+    Transfer4c37Cont14c* BSShaderNoLightingProperty_GetBaseTexture();
     int FUN_008d6f30();
     void* BGSSaveFormBuffer_GetForm();
     bool FUN_00440da0();
@@ -5980,17 +5980,17 @@ struct Transfer4c37C37Obj
     void PlayerCharacter_RewardKarma(int aiAmount);
     int Actor_GetCurrentWeapon();
 };
-struct Transfer4c37Form4
+struct ExtraDataList_View9 // src: XBOX_RETAIL_PDB 0x82270888 (old: Transfer4c37Form4)
 {
-    virtual ~Transfer4c37Form4();
+    virtual ~ExtraDataList_View9();
     int BaseExtraList_ItemsInList();
     int BaseExtraList_GetExtraData(int a);
     short ExtraDataList_GetCount();
     void ExtraDataList_RemoveHotkey();
 };
-struct Transfer4c37FirstObj
+struct BSSimpleList_View47 // src: XBOX_RETAIL_PDB 0x822af2b8 (confidence: medium) (old: Transfer4c37FirstObj)
 {
-    void _ref_00905330(Transfer4c37Form4** pp);
+    void BSSimpleList_Remove(ExtraDataList_View9** pp);
 };
 struct Transfer4c37Ret720
 {
@@ -6013,12 +6013,12 @@ struct Transfer4c37Obj20
     short ExtraDataList_GetCount();
     void ExtraDataList_RemoveOwnership();
     void* ExtraDataList_GetOwner();
-    bool FUN_004bca60();
+    bool BaseExtraList_IsExtraListEmpty();
 };
 struct Transfer4c37ItemObj;
-struct Transfer4c37EntryHeadS
+struct BSSimpleList_View11 // src: XBOX_RETAIL_PDB 0x822af2b8 (confidence: medium) (old: Transfer4c37EntryHeadS)
 {
-    void _ref_00905330(Transfer4c37ItemObj** pp);
+    void BSSimpleList_Remove(Transfer4c37ItemObj** pp);
     void FUN_005ae3d0(Transfer4c37Obj20** pp);
 };
 struct Transfer4c37Node84
@@ -6028,7 +6028,7 @@ struct Transfer4c37Node84
 };
 unsigned char __cdecl TESContainer_IsGold(int a);
 unsigned char __cdecl Interface_IsMenuIDVisible(int a, int b);
-int __fastcall FUN_00401170(int a);
+int __fastcall TESForm_GetFormType(int a);
 void* __cdecl FormHeap_Allocate(int a);
 struct Transfer4c37Obj96
 {
@@ -6051,7 +6051,7 @@ struct Transfer4c37MidObj
 };
 struct Transfer4c37AuxObj
 {
-    int FUN_005f0cc0();
+    int TESActorBase_GetSex();
 };
 struct Transfer4c37ResObj
 {
@@ -6113,7 +6113,7 @@ struct Transfer4c37ResObj
 };
 struct Transfer4c37M68Obj
 {
-    int FUN_00546a40();
+    int TESObjectCELL_GetOwner();
     unsigned char IsActorCellOwner(void* a);
 };
 struct Transfer4c37M00Obj
@@ -6124,7 +6124,7 @@ struct Transfer4c37LogObj
 {
     const char* FUN_004c69f0();
 };
-extern Transfer4c37LogObj DAT_011d31f8;
+extern Transfer4c37LogObj sCantRemoveWornItem; // src: XBOX_RETAIL_PDB 0x8301c41c (old: DAT_011d31f8)
 int __cdecl DispatchMessageToSink(const char*, int, const char*, int, float, int);
 void __cdecl Script_SetActionFlag(void* a, void* b, int c);
 struct Transfer4c37ItemObj
@@ -6135,22 +6135,22 @@ struct Transfer4c37ItemObj
     void* ExtraDataList_GetOwner();
     int ExtraDataList_GetReferencePointer();
     float ExtraDataList_GetScale();
-    bool FUN_00418750();
+    bool ExtraDataList_HasLeveledItem();
     Transfer4c37Ret720* ExtraDataList_GetLeveledItem();
     void* ExtraDataList_GetScript();
     void ExtraDataList_SetCount(int a);
     int ExtraDataList_RemoveLevelItemExtra();
     signed char GetExtraByteValue();
     virtual ~Transfer4c37ItemObj();
-    bool FUN_004bca60();
-    int FUN_0041b010(int a);
+    bool BaseExtraList_IsExtraListEmpty();
+    int ExtraDataList_RemoveWorn(int a);
     void ExtraDataList_RemoveReferencePointer();
     void ExtraDataList_SetOwnership(void* a);
 };
-struct Transfer4c37EntryFirst
+struct NiPoint3_View155 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Transfer4c37EntryFirst)
 {
     Transfer4c37ItemObj** _ref_006815c0();
-    Transfer4c37EntryFirst* FUN_00726070();
+    NiPoint3_View155* FUN_00726070();
 };
 struct Transfer4c37Tail470
 {
@@ -6159,9 +6159,9 @@ struct Transfer4c37Tail470
 struct Transfer4c37ThisHead
 {
     void FUN_00905820(InventoryStackRecord** pp);
-    void _ref_00905330(InventoryStackRecord** pp);
+    void BSSimpleList_Remove(InventoryStackRecord** pp);
 };
-struct Transfer4c37D7Obj
+struct TESFaction_View13 // src: XBOX_DEBUG_PDB 0x82587618 (old: Transfer4c37D7Obj)
 {
     bool GetEvil();
 };
@@ -6242,12 +6242,12 @@ struct Transfer4c37ActorValueView
 };
 struct Transfer4c37Glob20
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern Transfer4c37Glob20 DAT_011cde20;
+extern Transfer4c37Glob20 fKarmaModStealing; // src: XBOX_RETAIL_PDB 0x83015d40 (old: DAT_011cde20)
 int __cdecl TESActorBaseData_GetAlignmentForKarma(float a);
 int __cdecl FUN_00ec62c0(float a);
-struct Transfer4c37FormFull
+struct Actor_View318 // src: XBOX_RETAIL_PDB 0x82647a10 (old: Transfer4c37FormFull)
 {
     virtual void PadF_0();
     virtual void PadF_1();
@@ -6316,26 +6316,26 @@ struct Transfer4c37FormFull
     virtual bool Vcall100();
     int Actor_EquipObject(int apObject, int aiNumber, void* apExtra, int abNow, int abForceEquip, int abPlayPickUpSounds);
 };
-struct Transfer4c37C37This
+struct InventoryChanges_View3 // src: XBOX_DEBUG_PDB 0x825fa928 (old: Transfer4c37C37This)
 {
     int m00;
-    Transfer4c37FormFull* m04;
+    Actor_View318* m04;
     float m08;
     float m0c;
     unsigned char m10;
-    TESContainer* FUN_004bffb0();
-    InventoryStackRecord* FUN_004bfba0(int a, int b, int c);
+    TESContainer* InventoryChanges_GetOriginalContainer();
+    InventoryStackRecord* InventoryChanges_GetObjectInList(int a, int b, int c);
     void SetInventorySlotExtraData(InventoryStackRecord* e, void* f, int v);
     Transfer4c37ResObj* InventoryChanges_DropItemIntoWorld(void* apRef, int apObject, int ainumber, int apCreatedRef, int apPoint, int apRotate);
-    int kCreateReferenceCallAddr(Transfer4c37C37Obj* p0, int p1, unsigned char p2, int p3, Transfer4c37Form4* p4, unsigned char p5,
+    int kCreateReferenceCallAddr(Transfer4c37C37Obj* p0, int p1, unsigned char p2, int p3, ExtraDataList_View9* p4, unsigned char p5,
                      Transfer4c37C37Form* p6, int p7, int p8, unsigned char p9, unsigned char p10,
                      InventoryStackRecord* p11);
 };
-struct FUN_008c71b0
+struct CFilter_View2 // src: XBOX_DEBUG_PDB 0x825c54f0 (old: FUN_008c71b0)
 {
     unsigned int value;
-    FUN_008c71b0(unsigned int v);
-    FUN_008c71b0(const FUN_008c71b0& other);
+    CFilter_View2(unsigned int v);
+    CFilter_View2(const CFilter_View2& other);
 };
 struct LoadBuffer4160
 {
@@ -6344,11 +6344,11 @@ struct LoadBuffer4160
     void FUN_00428110(unsigned int* out);
     void BGSLoadFormBuffer_GetOldChangeFlags(unsigned int* out);
     void FUN_007037c0(int version);
-    void SetValue(FUN_008c71b0 flags);
+    void SetValue(CFilter_View2 flags);
     void SetValue(unsigned int flags);
-    void FUN_0086cf00(FUN_008c71b0 flags);
+    void FUN_0086cf00(CFilter_View2 flags);
     void FUN_0086cf00(unsigned int flags);
-    unsigned int FUN_00864a60();
+    unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();
 };
 struct ChangeList4160
 {
@@ -6362,7 +6362,7 @@ struct Inventory4160
 extern const char g_inventoryChangesSourceFilename[];
 struct MoveFormInfo_ex : public MoveFormInfo
 {
-    bool FUN_00480af0(int, int, void*);
+    bool TESBipedModelForm_FillsBipedSlot(int, int, void*);
 };
 void* __cdecl GetFormAsBipedModelList(Weapon*);
 extern const char DAT_01020778[];
@@ -6396,8 +6396,8 @@ struct CItemC5
 struct CTargetC5
 {
     ENodeC5* m_pFirstNode;
-    TESContainer* FUN_004bffb0();
-    CItemC5* FUN_004bfba0(TESBoundObject*, int, int);
+    TESContainer* InventoryChanges_GetOriginalContainer();
+    CItemC5* InventoryChanges_GetObjectInList(TESBoundObject*, int, int);
     void* InventoryChanges_GetBestFood();
 };
 struct ProcV6;
@@ -6468,7 +6468,7 @@ struct Actor6
     virtual void v062();
     virtual void v063();
     virtual bool v100();
-    ProcV6* FUN_008d8520();
+    ProcV6* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct ProcV6
 {
@@ -6599,7 +6599,7 @@ struct ContObj6
 struct Node1_6;
 struct Cont6
 {
-    Node1_6* FUN_00717e50();
+    Node1_6* FOHUDEffectManager_GetPacker();
 };
 struct Node1_6
 {
@@ -6648,7 +6648,7 @@ struct FUN_0096a2d0
     FUN_0096a2d0* FUN_00726070();
     void FUN_00905820(Extra* const&);
     void FUN_005ae3d0(Extra**);
-    void* FUN_004702f0(unsigned);
+    void* BSSimpleList_ScalarDeletingDestructor(unsigned);
 };
 struct Entry
 {
@@ -6664,12 +6664,12 @@ struct Node
 struct Container
 {
     int FUN_00482a90(Object*);
-    Node* FUN_00717e50();
+    Node* FOHUDEffectManager_GetPacker();
 };
 struct Inventory
 {
-    InventoryStackRecord* FUN_004bfba0(Object*, int, int);
-    Container* FUN_004bffb0();
+    InventoryStackRecord* InventoryChanges_GetObjectInList(Object*, int, int);
+    Container* InventoryChanges_GetOriginalContainer();
     InventoryStackRecord* InventoryChanges_GetInventoryItem(Object*, int);
 };
 // @fnv 0x004d0650
@@ -6679,11 +6679,11 @@ struct Inventory
 // pdb locals: pitem, temp, iOriginalcount, pextra, plist, pObj, pList
 InventoryStackRecord* Inventory::InventoryChanges_GetInventoryItem(Object* object, int arg)
 {
-    InventoryStackRecord* source3 = FUN_004bfba0(object, 1, arg);
+    InventoryStackRecord* source3 = InventoryChanges_GetObjectInList(object, 1, arg);
     InventoryStackRecord* result2 = 0;
     if (source3)
     {
-        int count2 = FUN_004bffb0()->FUN_00482a90(object);
+        int count2 = InventoryChanges_GetOriginalContainer()->FUN_00482a90(object);
         result2 = new InventoryStackRecord((TESBoundObject*)object, count2 + source3->FUN_00726070());
         if (((FUN_0096a2d0*)source3->Modelloader_GetReferencedThis()) && ((FUN_0096a2d0*)source3->Modelloader_GetReferencedThis())->FUN_005ae380())
         {
@@ -6716,7 +6716,7 @@ InventoryStackRecord* Inventory::InventoryChanges_GetInventoryItem(Object* objec
     }
     else
     {
-        Node* base6 = FUN_004bffb0()->FUN_00717e50();
+        Node* base6 = InventoryChanges_GetOriginalContainer()->FOHUDEffectManager_GetPacker();
         Object* form2 = 0;
         while (base6 && !base6->FUN_008256d0())
         {
@@ -6744,66 +6744,66 @@ struct InventoryScanExtra : ExtraDataList
 };
 // 0x004d2480  /MT /Od /Oy- /GS /EHsc /Gy
 // thiscall, 1 stack arg (ret 4) -> bool.  SEH from AutoMemHelper local.
-extern BSSpinLockUnlock_inventorychanges_ctxr_variant g_011c64e0;
+extern BSSpinLockUnlock_inventorychanges_ctxr_variant InventoryChanges_kRunScriptsLock; // src: XBOX_RETAIL_PDB 0x83066b54 (confidence: medium) (old: g_011c64e0)
 extern const char g_inventoryChangesSourceFilename[];
-struct Sh00568bb0
+struct TESObjectREFR_View255 // src: XBOX_RETAIL_PDB 0x8237cf80 (old: Sh00568bb0)
 {
     void TESObjectREFR_SetExtra(void* p);
 };
-struct Sh00575690
+struct TESObjectREFR_View256 // src: XBOX_RETAIL_PDB 0x8237ec20 (old: Sh00575690)
 {
     void TESObjectREFR_SetObjectReference(void* p);
 };
-struct Sh005d43c0
+struct BSFile_View24 // src: XBOX_DEBUG_PDB 0x83005080 (old: Sh005d43c0)
 {
     void* BSFile_GetDevice();
 };
-struct Sh00419f80
+struct ExtraDataList_View416 // src: XBOX_RETAIL_PDB 0x82271400 (old: Sh00419f80)
 {
     void ExtraDataList_SetScriptLocals(void* p);
 };
-struct Sh00411fd0
+struct ExtraDataList_View413 // src: XBOX_RETAIL_PDB 0x8226ff08 (old: Sh00411fd0)
 {
     void ExtraDataList_RemoveAllCopyableExtra(void* p);
 };
-struct Sh00418830
+struct ExtraDataList_View415 // src: XBOX_RETAIL_PDB 0x822709a8 (old: Sh00418830)
 {
     void* ExtraDataList_GetScriptLocals();
 };
-struct Sh00418800
+struct ExtraDataList_View414 // src: XBOX_RETAIL_PDB 0x82270960 (old: Sh00418800)
 {
     void* ExtraDataList_GetScript();
 };
 struct Sh005ac1e0
 {
-    bool FUN_005ac1e0(void* a, void* b, void* c, bool d);
+    bool Script_Run(void* a, void* b, void* c, bool d);
 };
 struct Sh0087ce80
 {
     void TESWorldSpace_SetClimate(void* p);
 };
-struct Sh00436aa0
+struct ExtraTalkingActor_View6 // src: XBOX_RETAIL_PDB 0x8228ac78 (old: Sh00436aa0)
 {
-    void* FUN_00436aa0();
+    void* ExtraTalkingActor_Constructor();
 };
 struct Sh0049eea0
 {
     void TESObjectREFR_SetLocationOnReferenceSimple(const void* p);
 };
-struct Sh004013e0
+struct TESForm_View122 // src: XBOX_DEBUG_PDB 0x824a0758 (old: Sh004013e0)
 {
     bool GetInitialized() const;
 };
-class FUN_008515f0
+class BGSSaveLoadFileEntry_View6 // src: XBOX_DEBUG_PDB 0x82b87688 (old: FUN_008515f0)
 {
   public:
     int a;
-    ~FUN_008515f0();
+    ~BGSSaveLoadFileEntry_View6();
 };
 class ListZ
 {
   public:
-    void RemoveMatchingItem(FUN_008515f0**);
+    void RemoveMatchingItem(BGSSaveLoadFileEntry_View6**);
     int FUN_005ae380();
 };
 class Holder
@@ -6811,7 +6811,7 @@ class Holder
   public:
     ListZ* m0;
     int m4;
-    void RemoveAndDelete(FUN_008515f0* p);
+    void RemoveAndDelete(BGSSaveLoadFileEntry_View6* p);
 };
 namespace charge4bd {
 struct C4Enchant
@@ -6842,11 +6842,11 @@ struct XNodeE17
     XExtra17** _ref_006815c0();
     XNodeE17* _ref_00726070();
     bool _ref_008256d0();
-    void _ref_00905330(XExtra17**);
+    void BSSimpleList_Remove(XExtra17**);
 };
-struct XNodeC17
+struct BSSimpleList_View48 // src: XBOX_RETAIL_PDB 0x822af2b8 (confidence: medium) (old: XNodeC17)
 {
-    void _ref_00905330(InventoryStackRecord**);
+    void BSSimpleList_Remove(InventoryStackRecord**);
 };
 struct XDism17Part17
 {
@@ -6881,11 +6881,11 @@ struct XExtra17
     int BaseExtraList_ItemsInList();
     char GetExtraByteValue();
     void ExtraDataList_SetCount(short);
-    bool FUN_004bca60();
+    bool BaseExtraList_IsExtraListEmpty();
     bool ExtraDataList_CompareListForContainer(XExtra17*, int, bool);
     short ExtraDataList_GetCount();
     void SetHotKey(unsigned char);
-    XDism17* FUN_0042e8c0();
+    XDism17* ExtraDataList_GetDismembermentExtra();
 };
 struct XChange17
 {
@@ -6901,7 +6901,7 @@ struct XBiped17
 struct XBiped17Sub17
 {
     bool FUN_00480d10();
-    bool FUN_004c0bd0();
+    bool TESBipedModelForm_IsHeavy();
 };
 struct XArmor17
 {
@@ -6919,7 +6919,7 @@ struct XTQ17
 };
 struct XRefr17
 {
-    void FUN_00571b50();
+    void TESObjectREFR_RemoveWeapon();
     void* TESObjectREFR_Get3D();
     void Actor_InitLightingPropertyPtr(void*);
 };
@@ -6937,14 +6937,14 @@ struct XListObj17
 };
 struct XInv17
 {
-    XNodeC17* pList;
+    BSSimpleList_View48* pList;
     XActor17* pRef;
-    InventoryStackRecord* FUN_004bfba0(unsigned int, int, int);
-    TESContainer* FUN_004bffb0();
+    InventoryStackRecord* InventoryChanges_GetObjectInList(unsigned int, int, int);
+    TESContainer* InventoryChanges_GetOriginalContainer();
 };
 void __fastcall InventoryChanges_ResetCachedWeights(InventoryChanges*);
-int __fastcall FUN_00401170(unsigned int);
-XBiped17* __cdecl FUN_00480db0(unsigned int);
+int __fastcall TESForm_GetFormType(unsigned int);
+XBiped17* __cdecl TESBipedModelForm_GetFormAsBipedModel(unsigned int);
 bool __fastcall TESObjectWEAP_IsThrownWeapon(TESObjectWEAP*);
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 extern XExtra17* DAT_011c6448;
@@ -7538,9 +7538,9 @@ struct XActor17
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40,
         unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64;
     XProcess17* process;
-    XProcess17* FUN_008d8520();
+    XProcess17* BSShaderNoLightingProperty_GetBaseTexture();
     XExtra17* BSFile_GetDevice();
-    void FUN_00571b50();
+    void TESObjectREFR_RemoveWeapon();
     void FUN_00483710();
     void* TESObjectREFR_Get3D();
     void Actor_InitLightingPropertyPtr(void*);
@@ -7600,7 +7600,7 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* apRef, TESObjectREFR* ap
                     MoveForm* modExtra_2 = 0;
                     if (original4)
                     {
-                        if (original4->FUN_00401170() == 8)
+                        if (original4->TESForm_GetFormType() == 8)
                             modExtra_2 = original4;
                         else
                             baseExtraA = original4;
@@ -7627,13 +7627,13 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* apRef, TESObjectREFR* ap
                                 if (copies > 1)
                                 {
                                     BSStringT_char_SPrintF(&formattedItem, DAT_0101c178, copies, TESFullName_GetFullName(form),
-                                                 moveVerb_r004cb5f0.FUN_00403df0(),
-                                                 movePlural_r004cb5f0.FUN_00403df0());
+                                                 moveVerb_r004cb5f0.Setting_String_2(),
+                                                 movePlural_r004cb5f0.Setting_String_2());
                                 }
                                 else
                                 {
                                     BSStringT_char_SPrintF(&formattedItem, DAT_01012058, TESFullName_GetFullName(form),
-                                                 movePlural_r004cb5f0.FUN_00403df0());
+                                                 movePlural_r004cb5f0.Setting_String_2());
                                 }
                                 char message4[260];
                                 BSsprintf(message4, 260, DAT_0101dcc4, DAT_010207c0,

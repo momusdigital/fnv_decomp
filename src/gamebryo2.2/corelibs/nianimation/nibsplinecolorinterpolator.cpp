@@ -15,13 +15,13 @@ unsigned int NiBSplineColorInterpolator::GetControlHandle(unsigned short usChann
     return m_kColorACPHandle;
 }
 
-extern char const* const g_011f4024_arg1;
+extern char const* const NiBSplineCompColorInterpolator_ms_RTTI_arg1;
 
 // @fnv 0x00a51aa0
 // src: COMMUNITY 0x00a51aa0
 char const* const* __cdecl NiBSplineColorInterpolator_GetRTTI()
 {
-    return &g_011f4024_arg1;
+    return &NiBSplineCompColorInterpolator_ms_RTTI_arg1;
 }
 
 // Declarations for base operations absent from the shared spline header.
@@ -33,7 +33,7 @@ struct SplineBaseOperations
     void AppendStrings(struct StringArray*);
     bool IsEqual(NiBSplineInterpolator*);
 };
-extern int DAT_01099d3c;
+extern int NiBSplineColorInterpolator_vftable; // src: EXE 0x01099d3c (old: DAT_01099d3c)
 // @fnv 0x00a51c60
 // src: EXE 0x00a51c60
 // pdb: NiBSplineColorInterpolator::CreateObject | NiBSplineColorInterpolator.obj | retail, upstream name already matches, high
@@ -44,7 +44,7 @@ void* NiBSplineColorInterpolator_CreateObject()
     if (p)
     {
         new (p) SplineBaseOperations(0, 0);
-        *(volatile int*)p = (int)&DAT_01099d3c;
+        *(volatile int*)p = (int)&NiBSplineColorInterpolator_vftable;
         ((volatile NiColorA*)&p->m_kColorAValue)->a =
             ((volatile NiColorA*)&p->m_kColorAValue)->b =
             ((volatile NiColorA*)&p->m_kColorAValue)->g =
@@ -79,7 +79,7 @@ NiBSplineInterpolator* __fastcall NiBSplineColorInterpolator_CreateClone(NiBSpli
     if (pkClone)
     {
         new (pkClone) SplineBaseOperations(0, 0);
-        *(volatile int*)pkClone = (int)&DAT_01099d3c;
+        *(volatile int*)pkClone = (int)&NiBSplineColorInterpolator_vftable;
         ((volatile NiColorA*)&pkClone->m_kColorAValue)->r = 0.0f;
         ((volatile NiColorA*)&pkClone->m_kColorAValue)->g = 0.0f;
         ((volatile NiColorA*)&pkClone->m_kColorAValue)->b = 0.0f;
@@ -116,9 +116,9 @@ void __fastcall NiBSplineColorInterpolator_SaveBinary(NiBSplineColorInterpolator
     }
 }
 
-extern char const* const g_011f4024_arg1;
+extern char const* const NiBSplineCompColorInterpolator_ms_RTTI_arg1;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char const*);
-char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
+char* __cdecl NiGetViewerString_8(char const*, unsigned int);
 template <class T> struct FnvStringMallocInterface
 {
 };
@@ -135,17 +135,18 @@ template <class T, class I> struct FnvStringPrimitiveArray
 };
 struct StringArray : FnvStringPrimitiveArray<char*, FnvStringMallocInterface<char*> > {};
 // @fnv 0x00a51d80
+// src: XBOX_RETAIL_PDB 0x82bbea80
 // pdb: NiBSplineColorInterpolator::GetViewerStrings | NiBSplineColorInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall AppendColorACPHandleStrings(NiBSplineColorInterpolator* self, void* unused, StringArray* array)
+void __fastcall NiBSplineColorInterpolator_GetViewerStrings(NiBSplineColorInterpolator* self, void* unused, StringArray* array)
 {
     ((SplineBaseOperations*)self)->AppendStrings(array);
-    char* value = NiViewerStrings_NiGetViewerString_Title(g_011f4024_arg1);
+    char* value = NiViewerStrings_NiGetViewerString_Title(NiBSplineCompColorInterpolator_ms_RTTI_arg1);
     unsigned int index = array->size;
     if (index >= array->capacity)
         array->SetSize(index + array->growth);
     array->SetAt(index, value);
-    value = NiGetViewerString_00a7d510("m_kColorACPHandle", self->m_kColorACPHandle);
+    value = NiGetViewerString_8("m_kColorACPHandle", self->m_kColorACPHandle);
     index = array->size;
     if (index >= array->capacity)
         array->SetSize(index + array->growth);
@@ -198,11 +199,12 @@ struct SplineCurveOperations
 };
 
 // @fnv 0x00a51b10
+// src: XBOX_RETAIL_PDB 0x82bbe660
 // pdb: NiBSplineColorInterpolator::Update | NiBSplineColorInterpolator.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiBSplineColorInterpolator::SetPoseValue
 // pdb params: fTime, pkInterpTarget, kValue
 // pdb locals: fNormTime, afValues
-bool __fastcall EvaluateColorAtTime(NiBSplineColorInterpolator* self, void* unused, float fTime, float fUnused, NiColorA* pColorOut)
+bool __fastcall NiBSplineColorInterpolator_Update(NiBSplineColorInterpolator* self, void* unused, float fTime, float fUnused, NiColorA* pColorOut)
 {
     // The colour is already the one of this time stamp.
     if (self->m_fLastTime == fTime)

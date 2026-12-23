@@ -152,8 +152,8 @@ public:
     int NormalizeEffectLoadedCount();
     void SaveAlt();
     int IncEffectLoadedCount();
-    bool FUN_007df1b0();
-    bool IsFlagSet_00403e60(unsigned int flags);
+    bool EffectSetting_IsScriptEffect();
+    bool EffectSetting_IsFlagSet(unsigned int flags);
     void BSShaderProperty_SetDepthBias(float value);
     int FUN_004087e0();
     int FUN_004089c0();

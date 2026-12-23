@@ -3,36 +3,36 @@
 
 #include "../../include/TESFlora.h"
 
-struct S_00477f20
+struct BGSDestructibleObjectForm_View10 // src: XBOX_RETAIL_PDB 0x822bebf8 (old: S_00477f20)
 {
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
-struct FUN_004855a0
-{
-    void M();
-};
-struct FUN_00485680
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M();
 };
-struct S_00487010
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
-    void Save_00487010();
+    void M();
 };
-struct S_0048a520
+struct TESFullName_View8 // src: XBOX_RETAIL_PDB 0x822ce0f0 (old: S_00487010)
+{
+    void TESFullName_Save();
+};
+struct TESModelTextureSwap_View7 // src: XBOX_RETAIL_PDB 0x822d1968 (old: S_0048a520)
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct S_0048cca0
+struct TESScriptableForm_View3 // src: XBOX_RETAIL_PDB 0x822d39c0 (old: S_0048cca0)
 {
-    void Save_0048cca0();
+    void TESScriptableForm_Save();
 };
-struct FUN_0048b5c0_shell
+struct TESProduceForm_View3 // src: XBOX_RETAIL_PDB 0x822d2428 (old: FUN_0048b5c0_shell)
 {
-    void FUN_0048b5c0();
+    void TESProduceForm_Save();
 };
 
-struct FUN_00508920_obj
+struct TESFlora_View7 // src: XBOX_RETAIL_PDB 0x823307e0 (old: FUN_00508920_obj)
 {
     void TESFlora_Save();
 };
@@ -40,16 +40,16 @@ struct FUN_00508920_obj
 // @fnv 0x00508920
 // src: XBOX_PDB 0x00508920
 // pdb: TESFlora::Save | TESFlora.obj | retail, upstream name already matches, high
-void FUN_00508920_obj::TESFlora_Save()
+void TESFlora_View7::TESFlora_Save()
 {
-    reinterpret_cast<FUN_004855a0*>(this)->M();
-    reinterpret_cast<S_00487010*>(reinterpret_cast<char*>(this) + 0x30)->Save_00487010();
-    reinterpret_cast<S_0048a520*>(reinterpret_cast<char*>(this) + 0x3c)
+    reinterpret_cast<TESForm_View70*>(this)->M();
+    reinterpret_cast<TESFullName_View8*>(reinterpret_cast<char*>(this) + 0x30)->TESFullName_Save();
+    reinterpret_cast<TESModelTextureSwap_View7*>(reinterpret_cast<char*>(this) + 0x3c)
         ->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    reinterpret_cast<S_0048cca0*>(reinterpret_cast<char*>(this) + 0x5c)->Save_0048cca0();
-    reinterpret_cast<S_00477f20*>(reinterpret_cast<char*>(this) + 0x68)->FUN_00477f20();
-    reinterpret_cast<FUN_0048b5c0_shell*>(reinterpret_cast<char*>(this) - 0xc)->FUN_0048b5c0();
-    reinterpret_cast<FUN_00485680*>(this)->M();
+    reinterpret_cast<TESScriptableForm_View3*>(reinterpret_cast<char*>(this) + 0x5c)->TESScriptableForm_Save();
+    reinterpret_cast<BGSDestructibleObjectForm_View10*>(reinterpret_cast<char*>(this) + 0x68)->BGSDestructibleObjectForm_Save();
+    reinterpret_cast<TESProduceForm_View3*>(reinterpret_cast<char*>(this) - 0xc)->TESProduceForm_Save();
+    reinterpret_cast<TESForm_View71*>(this)->M();
 }
 
 // The shared TESForm does not yet declare this out-of-line copy helper.
@@ -58,11 +58,11 @@ struct FloraFormCopy
     void TESForm_CopyAllComponents(TESForm*);
 };
 // @fnv 0x00508990
-// src: XBOX_PDB 0x00508990
+// src: XBOX_RETAIL_PDB 0x82330858 (was XBOX_PDB)
 // pdb: TESFlora::Copy | TESFlora.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void TESFlora::Copy_00508990(TESForm* apCopy)
+void TESFlora::TESFlora_Copy(TESForm* apCopy)
 {
     TESFlora* pcopy = dynamic_cast<TESFlora*>(apCopy);
     if (!pcopy)
@@ -71,56 +71,57 @@ void TESFlora::Copy_00508990(TESForm* apCopy)
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_00508510_shell
+struct TESFlora_View6 // src: XBOX_RETAIL_PDB 0x82330420 (old: FUN_00508510_shell)
 {
-    void __thiscall FUN_00508510();
+    void __thiscall TESFlora_Destructor();
 };
-struct FUN_00508dc0_shell
+struct TESFlora_View8 // src: XBOX_RETAIL_PDB 0x82330950 (old: FUN_00508dc0_shell)
 {
-    void* __thiscall FUN_00508dc0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00508510 on this, then deallocates this when flags has bit 0 set, and returns this.
+// Calls TESFlora_Destructor on this, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00508dc0
-void* __thiscall FUN_00508dc0_shell::FUN_00508dc0(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82330950
+void* __thiscall TESFlora_View8::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00508510_shell*)this)->FUN_00508510();
+    ((TESFlora_View6*)this)->TESFlora_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct S_005085b0_Sec;
-struct S_005085b0_Prim
+struct TESFlora_View;
+struct TESProduceForm_View4 // src: XBOX_RETAIL_PDB 0x822d25b0 (old: S_005085b0_Prim)
 {
     virtual void vf00();
     int unk04;
     int unk08;
-    void InitItem(S_005085b0_Sec* apOwner);
+    void InitItem(TESFlora_View* apOwner);
 };
-struct S_005085b0_Sec
+struct TESFlora_View // src: XBOX_RETAIL_PDB 0x823304b0 (old: S_005085b0_Sec)
 {
     int unk00;
-    unsigned char FUN_004013e0();
+    unsigned char TESForm_GetInitialized();
     void TESObjectACTI_InitItem();
-    void FUN_00484ab0(int flag);
+    void TESForm_SetInitialized(int flag);
     void TESFlora_InitItem();
 };
-struct S_005085b0_D : S_005085b0_Prim, S_005085b0_Sec
+struct S_005085b0_D : TESProduceForm_View4, TESFlora_View
 {
 };
-// If FUN_004013e0 returns 0, calls FUN_00510770, invokes ResolveIngredient on the containing object, then FUN_00484ab0(1).
+// If TESForm_GetInitialized returns 0, calls FUN_00510770, invokes ResolveIngredient on the containing object, then TESForm_SetInitialized(1).
 // @fnv 0x005085b0
 // src: XBOX_PDB 0x005085b0
 // pdb: TESFlora::InitItem | TESFlora.obj | retail, upstream name already matches, high
-void S_005085b0_Sec::TESFlora_InitItem()
+void TESFlora_View::TESFlora_InitItem()
 {
-    if (FUN_004013e0() != 0)
+    if (TESForm_GetInitialized() != 0)
     {
         return;
     }
     TESObjectACTI_InitItem();
     ((S_005085b0_D*)((char*)this - 0xc))->InitItem((S_005085b0_D*)((char*)this - 0xc));
-    FUN_00484ab0(1);
+    TESForm_SetInitialized(1);
 }
 
 extern "C" void* __cdecl _alloca(size_t uiSize);
@@ -129,10 +130,10 @@ struct FloraFile
 {
     unsigned int GetField25C();
     int TESFile_GetTESChunk();
-    bool FUN_004726f0();
-    void FUN_00472890(void* pdata, unsigned int maxSize);
-    void ReadChunkInt(unsigned int* puiFormID);
-    unsigned short FUN_00403570();
+    bool TESFile_NextChunk();
+    void TESFile_GetChunkData_2(void* pdata, unsigned int maxSize);
+    void TESFile_GetChunkData(unsigned int* puiFormID);
+    unsigned short TESFile_GetFormVersion();
 };
 
 struct FloraProduce
@@ -157,15 +158,15 @@ struct FloraScript
 {
     int unk00, unk04, unk08;
     void FUN_006ecd40(unsigned int auiFormId);
-    void FUN_0048cd90(FloraFormBase* apOwner);
+    void TESScriptableForm_InitItem(FloraFormBase* apOwner);
 };
 struct FloraDestructible
 {
     int unk00;
 };
 
-void __cdecl ReadFullName(FloraFullName* pkFullName, FloraFile* pkFile);
-void __cdecl FUN_004892d0(FloraModel* pkModel, FloraFile* pkFile);
+void __cdecl TESFullName_LoadFullNameChunk(FloraFullName* pkFullName, FloraFile* pkFile);
+void __cdecl TESModel_LoadModelChunk(FloraModel* pkModel, FloraFile* pkFile);
 void __cdecl BGSDestructibleObjectForm_LoadChunk(FloraDestructible* apDestruct, FloraFile* apFile);
 
 struct FloraFormBase
@@ -251,8 +252,8 @@ struct FloraFormBase
     virtual void SetEditorID(const char* pcEditorID);
     int unk04[0x2c / 4];
 
-    void CallWithThis(FloraFile* apFile);
-    void FUN_00484ab0(int i);
+    void TESForm_LoadForm(FloraFile* apFile);
+    void TESForm_SetInitialized(int i);
     virtual bool TESFlora_Load(FloraFile* pkFile) = 0;
 };
 
@@ -269,8 +270,8 @@ struct FloraFull : FloraProduce, FloraFormBase, FloraFullName, FloraModel, Flora
 // pdb locals: chunkid, pMessage, isize, pdata, tempint, tempChances
 bool FloraFull::TESFlora_Load(FloraFile* apFile)
 {
-    FloraFormBase::CallWithThis(apFile);
-    FloraFormBase::FUN_00484ab0(0);
+    FloraFormBase::TESForm_LoadForm(apFile);
+    FloraFormBase::TESForm_SetInitialized(0);
     int iChunk;
     while ((iChunk = apFile->TESFile_GetTESChunk()) != 0)
     {
@@ -278,7 +279,7 @@ bool FloraFull::TESFlora_Load(FloraFile* apFile)
         {
         case 0x44494445: {
             char* pcEditorID = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(pcEditorID, 0x200);
+            apFile->TESFile_GetChunkData_2(pcEditorID, 0x200);
             SetEditorID(pcEditorID);
             break;
         }
@@ -286,37 +287,37 @@ bool FloraFull::TESFlora_Load(FloraFile* apFile)
             LoadBounds(apFile);
             break;
         case 0x4c4c5546:
-            ReadFullName(this, apFile);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 0x4c444f4d:
         case 0x54444f4d:
         case 0x44444f4d:
         case 0x44534f4d:
-            FUN_004892d0(this, apFile);
+            TESModel_LoadModelChunk(this, apFile);
             break;
         case 0x53444f4d: {
             unsigned int uiSizeX = apFile->GetField25C();
             char* pcDataZ = (char*)_alloca(uiSizeX);
-            apFile->FUN_00472890(pcDataZ, uiSizeX);
-            FloraModel::UnpackTextureSwapChunkData(pcDataZ, uiSizeX, apFile->FUN_00403570());
+            apFile->TESFile_GetChunkData_2(pcDataZ, uiSizeX);
+            FloraModel::UnpackTextureSwapChunkData(pcDataZ, uiSizeX, apFile->TESFile_GetFormVersion());
             break;
         }
         case 0x49524353: {
             unsigned int uiScript = 0;
-            apFile->ReadChunkInt(&uiScript);
+            apFile->TESFile_GetChunkData(&uiScript);
             FloraScript::FUN_006ecd40(uiScript);
-            FloraScript::FUN_0048cd90(this);
+            FloraScript::TESScriptableForm_InitItem(this);
             break;
         }
         case 0x47494650: {
             unsigned int uiIngredient = 0;
-            apFile->ReadChunkInt(&uiIngredient);
+            apFile->TESFile_GetChunkData(&uiIngredient);
             FloraProduce::FUN_006ecd40(uiIngredient);
             break;
         }
         case 0x43504650: {
             int m_ucSortOrder;
-            apFile->FUN_00472890(&m_ucSortOrder, 4);
+            apFile->TESFile_GetChunkData_2(&m_ucSortOrder, 4);
             FloraProduce::SetAllProductionChances(&m_ucSortOrder);
             break;
         }
@@ -325,7 +326,7 @@ bool FloraFull::TESFlora_Load(FloraFile* apFile)
             BGSDestructibleObjectForm_LoadChunk(this, apFile);
             break;
         }
-        if (!apFile->FUN_004726f0())
+        if (!apFile->TESFile_NextChunk())
             break;
     }
     return true;
@@ -336,7 +337,7 @@ extern int DAT_01189f7c;
 
 void* __cdecl FUN_00ec43fb(void* apObject, long alDelta, void* apSourceType, void* apTargetType, long abFlag);
 
-struct FUN_005089d0_cls
+struct TESFlora_View2 // src: XBOX_RETAIL_PDB 0x823308c0 (old: FUN_005089d0_cls)
 {
     bool TESForm_CompareAllComponents(void* apCompare);
     bool TESFlora_Compare(void* apCompare);
@@ -347,7 +348,7 @@ struct FUN_005089d0_cls
 // pdb: TESFlora::Compare | TESFlora.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool FUN_005089d0_cls::TESFlora_Compare(void* apCompare)
+bool TESFlora_View2::TESFlora_Compare(void* apCompare)
 {
     void* pFound;
     pFound = FUN_00ec43fb(apCompare, 0, &DAT_01183028, &DAT_01189f7c, 0);

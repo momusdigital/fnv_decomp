@@ -19,9 +19,9 @@ void BSRenderedTexture::EndAllAndResetRendererState()
 void BSRenderState::SetDepthBufferEnabled(bool abEnabled, BSRENDERSTATE_LOCK aeLock)
 {
     unsigned int index = DAT_011ffa9c;
-    if (DAT_011ff9d8[index] == 0)
+    if (g_pRenderState[index] == 0)
         g_pkRenderer->device->SetRenderState(27, abEnabled, 0, 0);
-    DAT_011ff9d8[index] += aeLock;
+    g_pRenderState[index] += aeLock;
 }
 // @fnv 0x00b98380
 // pdb: BSRenderState::SetColorWriteEnable | BSRenderState_Xenon.obj | retail, call graph, high
@@ -29,7 +29,7 @@ void BSRenderState::SetDepthBufferEnabled(bool abEnabled, BSRENDERSTATE_LOCK aeL
 void BSRenderState::SetColorWriteMask(unsigned int auiMask, BSRENDERSTATE_LOCK aeLock)
 {
     unsigned int index = DAT_011ffcd0;
-    if (DAT_011ff9d8[index] == 0)
+    if (g_pRenderState[index] == 0)
         g_pkRenderer->device->SetRenderState(168, auiMask, 0, 0);
-    DAT_011ff9d8[index] += aeLock;
+    g_pRenderState[index] += aeLock;
 }

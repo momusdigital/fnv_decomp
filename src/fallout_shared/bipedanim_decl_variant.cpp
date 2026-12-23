@@ -23,7 +23,7 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority, NiPointer<QueuedHel
             if (object[i].m_pModel && object[i].m_pModel != (TESModel*)-1)
             {
                 modelFlags |= object[i].m_pModel->TESModel_GetSkinFlags();
-                if (IsSlotHidden((BIPED_OBJECT)i) && *DAT_011c5ef0.Bool() && BSFaceGenManager_GetUseFaceGenHeads() &&
+                if (IsSlotHidden((BIPED_OBJECT)i) && *bLoadHelmetsInBackground.Bool() && BSFaceGenManager_GetUseFaceGenHeads() &&
                     CanLoadHiddenBipedObjects())
                 {
                     RequestModelLoad(aePriority, apParent, pHelmetQueueEntry, (BIPED_OBJECT)i);

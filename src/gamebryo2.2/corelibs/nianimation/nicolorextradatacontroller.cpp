@@ -12,17 +12,17 @@
 
 extern "C"
 {
-    extern void* g_011f3fdc;
+    extern void* NiColorExtraDataController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831055ec (old: g_011f3fdc)
 }
 
 // @fnv 0x00a4fb00
 // src: COMMUNITY 0x00a4fb00
 void* __cdecl NiColorExtraDataController_GetRTTI()
 {
-    return &g_011f3fdc;
+    return &NiColorExtraDataController_ms_RTTI;
 }
 
-extern "C" void __cdecl FUN_00a572d0(void);
+extern "C" void __cdecl NiExtraDataController_Destructor(void);
 extern "C" void __cdecl __Dummy_00b6fef0(void* p, int size);
 
 // The shared controller has no deleting-destructor helper declaration.
@@ -31,7 +31,7 @@ extern "C" void __cdecl __Dummy_00b6fef0(void* p, int size);
 // pdb: NiColorExtraDataController::NiColorExtraDataController | NiColorExtraDataController.obj | debug, object-file run extension, low
 void* __fastcall FUN_00a4fb10(NiColorExtraDataController* self, void*, int aiFlags)
 {
-    FUN_00a572d0();
+    NiExtraDataController_Destructor();
     if (aiFlags & 1)
     {
         __Dummy_00b6fef0(self, 0x40);
@@ -41,9 +41,9 @@ void* __fastcall FUN_00a4fb10(NiColorExtraDataController* self, void*, int aiFla
 
 int* __fastcall InitTimeController(int* p);
 
-extern int DAT_0109947c;
+extern int NiColorExtraDataController_vftable; // src: EXE 0x0109947c (old: DAT_0109947c)
 
-// Allocates a 0x40-byte BSFadeNode, initialises it via InitTimeController, sets its vtable to DAT_0109947c, and returns it (or null on allocation failure).
+// Allocates a 0x40-byte BSFadeNode, initialises it via InitTimeController, sets its vtable to NiColorExtraDataController_vftable, and returns it (or null on allocation failure).
 // @fnv 0x00a4fac0
 // src: EXE 0x00a4fac0
 // pdb: NiColorExtraDataController::CreateObject | NiColorExtraDataController.obj | retail, upstream name already matches, high
@@ -54,15 +54,15 @@ void* __cdecl NiColorExtraDataController_CreateObject()
     if (mem)
     {
         int* p = InitTimeController((int*)mem);
-        *(int**)(int*)mem = &DAT_0109947c;
+        *(int**)(int*)mem = &NiColorExtraDataController_vftable;
         return mem;
     }
     return 0;
 }
 
-struct Holder_00a55f80
+struct NiBlendColorInterpolator_View // src: XBOX_RETAIL_PDB 0x82bc1d60 (old: Holder_00a55f80)
 {
-    void* __thiscall FUN_00a55f80(int, float, int);
+    void* __thiscall NiBlendColorInterpolator_Constructor(int, float, int);
 };
 // @fnv 0x00a4fa70
 // src: XBOX_PDB 0x00a4fa70
@@ -72,13 +72,13 @@ void* __stdcall NiColorExtraDataController_CreateBlendInterpolator(int usIndex, 
 {
     void* p = BSFadeNode::operator new(0x44);
     if (p)
-        return ((Holder_00a55f80*)p)->FUN_00a55f80(bManagerControlled, fWeightThreshold, ucArraySize);
+        return ((NiBlendColorInterpolator_View*)p)->NiBlendColorInterpolator_Constructor(bManagerControlled, fWeightThreshold, ucArraySize);
     return 0;
 }
 
 struct Interp9
 {
-    void* __thiscall FUN_00a3bd80(NiColorA c);
+    void* __thiscall NiColorInterpolator_Constructor(NiColorA c);
 };
 // @fnv 0x00a4fb30
 // src: XBOX_PDB 0x00a4fb30
@@ -90,7 +90,7 @@ void* __thiscall NiColorExtraDataController::CreatePoseInterpolator(unsigned sho
     if (mem)
     {
         Interp9* p = (Interp9*)mem;
-        return p->FUN_00a3bd80(reinterpret_cast<const NiColorA&>(static_cast<NiColorExtraData*>(m_spExtraData.m_pObject)->m_kColorA));
+        return p->NiColorInterpolator_Constructor(reinterpret_cast<const NiColorA&>(static_cast<NiColorExtraData*>(m_spExtraData.m_pObject)->m_kColorA));
     }
     return 0;
 }
@@ -112,19 +112,19 @@ void NiColorExtraDataController::SynchronizePoseInterpolator(NiInterpolator* pkI
 }
 
 
-struct Base57420
+struct NiExtraDataController_View // src: XBOX_RETAIL_PDB 0x82bc3400 (old: Base57420)
 {
-    void __thiscall FUN_00a57420(StrArr*);
+    void __thiscall NiExtraDataController_GetViewerStrings(StrArr*);
 };
-char* __cdecl _FUN_00a7d330(const char*);
-// Appends the string returned by _FUN_00a7d330(g_011f3fdc) to pkStrings, growing the array if its size has reached its allocation.
+char* __cdecl NiGetViewerString_2(const char*);
+// Appends the string returned by NiGetViewerString_2(NiColorExtraDataController_ms_RTTI) to pkStrings, growing the array if its size has reached its allocation.
 // @fnv 0x00a4fd90
 // pdb: NiColorExtraDataController::GetViewerStrings | NiColorExtraDataController.obj | retail, object-file run extension, low
 // pdb params: pkStrings
 void __thiscall NiColorExtraDataController::AppendString(StrArr* pkStrings)
 {
-    reinterpret_cast<Base57420*>(this)->FUN_00a57420(pkStrings);
-    char* pcString = _FUN_00a7d330((const char*)g_011f3fdc);
+    reinterpret_cast<NiExtraDataController_View*>(this)->NiExtraDataController_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_2((const char*)NiColorExtraDataController_ms_RTTI);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -193,11 +193,11 @@ bool __stdcall NiColorExtraDataController_InterpolatorIsCorrectType(NiInterpolat
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_0109947c;
+extern int NiColorExtraDataController_vftable; // src: EXE 0x0109947c (old: DAT_0109947c)
 
-extern "C" void FUN_00c312f0();
+extern "C" void NiPSysModifierCtlr_CopyMembers();
 
-// Allocates a 0x40-byte object, initialises it with InitTimeController and a vtable, then calls FUN_00c312f0 with arg and returns it.
+// Allocates a 0x40-byte object, initialises it with InitTimeController and a vtable, then calls NiPSysModifierCtlr_CopyMembers with arg and returns it.
 // @fnv 0x00a4fb80
 // pdb: NiColorExtraDataController::CreateClone | NiColorExtraDataController.obj | retail, object-file run extension, low
 // pdb params: kCloning
@@ -208,14 +208,14 @@ NiColorExtraDataController* __fastcall CreateObject(NiColorExtraDataController* 
     if (p != 0)
     {
         InitTimeController((int*)p);
-        *reinterpret_cast<void**>(p) = (void*)&DAT_0109947c;
+        *reinterpret_cast<void**>(p) = (void*)&NiColorExtraDataController_vftable;
     }
     else
     {
         p = 0;
     }
     typedef void (__thiscall *CopyMemberData)(NiColorExtraDataController*, NiColorExtraDataController*, unsigned int);
-    reinterpret_cast<CopyMemberData>(&FUN_00c312f0)(self, p, arg);
+    reinterpret_cast<CopyMemberData>(&NiPSysModifierCtlr_CopyMembers)(self, p, arg);
     return p;
 }
 

@@ -5,7 +5,7 @@
 #include "../../include/Tile.h"
 #include "../../include/VATSMenu.h"
 
-struct FUN_00726d50_class
+struct AnimatingText_View4 // src: XBOX_DEBUG_PDB 0x829e14d8 (old: FUN_00726d50_class)
 {
     void SetFlags(int a, int b);
     void AnimatingText_SetFlash(bool abOn);
@@ -15,26 +15,26 @@ struct FUN_00726d50_class
 // src: XBOX_PDB 0x00726d50
 // pdb: AnimatingText::SetFlash | MovingText.obj | debug, upstream name already matches, high
 // pdb params: abOn
-void FUN_00726d50_class::AnimatingText_SetFlash(bool abOn)
+void AnimatingText_View4::AnimatingText_SetFlash(bool abOn)
 {
     SetFlags(2, abOn);
 }
 
 extern int DAT_01070660;
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void* p;
     void Clear(bool);
     void InitFromGlobal();
 };
 
-void GlobalObject_00869f00::Clear(bool)
+void BSSimpleArray_View::Clear(bool)
 {}
 
 // @fnv 0x0072ce90
 // pdb: BSSimpleArray<TESRecipeCategory *,1024>::~BSSimpleArray<TESRecipeCategory *,1024> | RecipeMenu.obj | debug, object-file run extension, low
-void GlobalObject_00869f00::InitFromGlobal()
+void BSSimpleArray_View::InitFromGlobal()
 {
     p = &DAT_01070660;
     Clear(true);
@@ -53,22 +53,23 @@ void BSstrupr(char* apString1, int aiSize)
 
 
 void __cdecl Deallocate(void*);
-struct FUN_00726cf0 : ::BSStringT<char>
+struct AnimatingText_View12 : ::BSStringT<char> // src: XBOX_DEBUG_PDB 0x829e1380 (old: FUN_00726cf0)
 {
     void* m_p;
-    ~FUN_00726cf0();
+    ~AnimatingText_View12();
 };
 // Destructor that deallocates the pointer stored at offset 0x24 of this object.
 // @fnv 0x00726cf0
+// src: XBOX_DEBUG_PDB 0x829e1380
 // pdb: AnimatingText::~AnimatingText | MovingText.obj | debug, call graph (shared callers), medium
-FUN_00726cf0::~FUN_00726cf0()
+AnimatingText_View12::~AnimatingText_View12()
 {
     Deallocate(*(void**)((char*)this + 0x24));
 }
 
 // @fnv 0x00726d70
 // pdb: MovingText::Begin | MovingText.obj | debug, object-file gap fill, medium
-void FUN_00726d50_class::SetFlags(int auiFlags, int abSet)
+void AnimatingText_View4::SetFlags(int auiFlags, int abSet)
 {
     if (*(unsigned char*)&abSet)
         *(unsigned char*)((char*)this + 0x28) |= auiFlags;
@@ -96,18 +97,18 @@ StandIn* StandIn::Initialize()
     return this;
 }
 
-struct GlobalObject_0072ce30
+struct BSSimpleArray_View45 // src: XBOX_RETAIL_PDB 0x82502fc8 (old: GlobalObject_0072ce30)
 {
-    ~GlobalObject_0072ce30();
+    ~BSSimpleArray_View45();
     void* DestroyAndFree(unsigned int flags);
 };
 
 // Runs the destructor on this object, frees it with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x0072ce60
 // pdb: BSSimpleArray<TESRecipeCategory *,1024>::`scalar deleting destructor' | RecipeMenu.obj | retail, vtable slot, high
-void* GlobalObject_0072ce30::DestroyAndFree(unsigned int flags)
+void* BSSimpleArray_View45::DestroyAndFree(unsigned int flags)
 {
-    this->GlobalObject_0072ce30::~GlobalObject_0072ce30();
+    this->BSSimpleArray_View45::~BSSimpleArray_View45();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -121,18 +122,19 @@ struct p07
 {
     static void InterfaceManager_UnregisterListBox(void*);
 };
-struct FUN_007308e0 : public ListX
+struct ListBox_View : public ListX // src: XBOX_RETAIL_PDB 0x824f59b8 (old: FUN_007308e0)
 {
-    virtual ~FUN_007308e0();
+    virtual ~ListBox_View();
     void ListBox_ItemChange_RemoveAll();
 };
 // Calls FUN_00730950, then passes this to p07::FUN_007211c0.
 // @fnv 0x007308e0
+// src: XBOX_DEBUG_PDB 0x829f1570
 // pdb: BarterMenu::RemoveTransactItem | BarterMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ListBox<ItemChange *>::~ListBox<ItemChange *>
 // pdb params: aiAmountSelected
 // pdb locals: ptransactItem, ptransactList, ptransactExtra
-FUN_007308e0::~FUN_007308e0()
+ListBox_View::~ListBox_View()
 {
     ListBox_ItemChange_RemoveAll();
     p07::InterfaceManager_UnregisterListBox(this);
@@ -165,7 +167,7 @@ struct TileValue_00a0a270
 {
     void Tile_Value_SetFloat_00a0a270(float a, bool b);
 };
-struct FUN_00726db0_class
+struct AnimatingText_View13 // src: XBOX_DEBUG_PDB 0x829e1630 (old: FUN_00726db0_class)
 {
     int m_kPointA;
     int m_kPointB;
@@ -178,7 +180,7 @@ struct FUN_00726db0_class
 // src: COMMUNITY 0x00726db0
 // pdb: AnimatingText::SetVisibility | MovingText.obj | debug, upstream name already matches, high
 // pdb params: abOn
-void FUN_00726db0_class::AnimatingText_SetVisibility(bool abOn)
+void AnimatingText_View13::AnimatingText_SetVisibility(bool abOn)
 {
     if (m_t)
         m_t->Tile_Value_SetFloat_00a0a270(abOn ? 1.0f : 0.0f, true);
@@ -216,13 +218,13 @@ struct Inner_b9969
     unsigned char m_08;
 };
 
-struct Node_b9969
+struct NiPoint3_View140 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node_b9969)
 {
-    Node_b9969* Next();
+    NiPoint3_View140* Next();
     Inner_b9969** Slot();
 };
 
-struct FUN_00725aa0_cls
+struct ListBox_View11 // src: XBOX_RETAIL_PDB 0x824fe4f0 (old: FUN_00725aa0_cls)
 {
     int unk00;
     int unk04;
@@ -244,11 +246,11 @@ struct FUN_00725aa0_cls
 // @fnv 0x00725aa0
 // pdb: ListBox<TESReputation *>::Synchronize | MenuManager.obj | retail, call graph, medium
 // pdb locals: pnode
-void FUN_00725aa0_cls::ProcessSlots()
+void ListBox_View11::ProcessSlots()
 {
     m_1c = 0;
     m_20 = 0.0f;
-    for (Node_b9969* cur = this ? (Node_b9969*)&unk04 : 0; cur != 0 && *cur->Slot() != 0; cur = cur->Next())
+    for (NiPoint3_View140* cur = this ? (NiPoint3_View140*)&unk04 : 0; cur != 0 && *cur->Slot() != 0; cur = cur->Next())
     {
         if ((*cur->Slot())->m_08 == 0)
         {
@@ -264,7 +266,7 @@ extern double DAT_01012060;
 extern float __cdecl FUN_004e4430(float value);
 extern int __cdecl BSMAX_00647b70(int lower, int upper);
 extern int __cdecl Tile_TextToTrait(const char* name);
-struct FUN_00725f40_shell
+struct ListBox_View50 // src: XBOX_RETAIL_PDB 0x824fd380 (old: FUN_00725f40_shell)
 {
     int unk00;
     int unk04;
@@ -275,7 +277,7 @@ struct FUN_00725f40_shell
     int unk18;
     int unk1c;
     float unk20;
-    int GetUnfilteredItemCount();
+    int NumUnfiltered();
     void UpdateScrollTraits();
 };
 // Reads a float from unk0c, computes a scroll delta from unk20 versus that value, and writes it plus an item count to unk0c and unk14.
@@ -283,7 +285,7 @@ struct FUN_00725f40_shell
 // src: GUESS 0x00725f40 (confidence: medium)
 // pdb: ListBox<TESReputation *>::SetTotalListHeight | MenuManager.obj | retail, call graph, medium
 // pdb locals: inumPages, flistHeight
-void FUN_00725f40_shell::UpdateScrollTraits()
+void ListBox_View50::UpdateScrollTraits()
 {
     if (unk0c != 0)
     {
@@ -297,7 +299,7 @@ void FUN_00725f40_shell::UpdateScrollTraits()
                 if (unk20 > iStack_c)
                 {
                     iItemCount = BSMAX_00647b70(
-                        (int)FUN_004e4430((float)(unsigned int)GetUnfilteredItemCount() * (unk20 - iStack_c) / unk20) + 1, 2);
+                        (int)FUN_004e4430((float)(unsigned int)NumUnfiltered() * (unk20 - iStack_c) / unk20) + 1, 2);
                 }
                 if (iItemCount > 1)
                 {
@@ -318,7 +320,7 @@ struct FNVNodeLink
     void*** GetRef();
 };
 
-struct FUN_00726090_cls
+struct ListBox_View12 // src: XBOX_RETAIL_PDB 0x824fe5b8 (old: FUN_00726090_cls)
 {
     int unk00;
     void* m_04;
@@ -342,7 +344,7 @@ struct FUN_00726090_cls
 // src: XBOX_PDB 0x00726090
 // pdb: ListBox<unsigned int>::Synchronize | MenuManager.obj | retail, call graph, high
 // pdb locals: pnode
-void FUN_00726090_cls::ListBox_unsigned_int_Synchronize()
+void ListBox_View12::ListBox_unsigned_int_Synchronize()
 {
     m_1c = 0;
     m_20 = 0.0f;
@@ -373,13 +375,13 @@ struct Fnv72c700Holder
     unsigned char m_08;
 };
 
-struct Fnv72c700Node
+struct NiPoint3_View119 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Fnv72c700Node)
 {
-    Fnv72c700Node* FUN_00726070();
+    NiPoint3_View119* FUN_00726070();
     Fnv72c700Holder** FUN_006815c0();
 };
 
-struct FUN_0072c700_cls
+struct ListBox_View14 // src: XBOX_RETAIL_PDB 0x8258cb50 (old: FUN_0072c700_cls)
 {
     int unk00;
     int unk04;
@@ -393,37 +395,37 @@ struct FUN_0072c700_cls
     float m_20;
 
     void AccumulateTileHeight(Tile* apNewTile);
-    void UpdateScrollTraits_0072cba0();
-    void UpdateHighlightTraits();
-    void UpdateEntryMetrics_0072c700();
+    void ListBox_SetTotalListHeight_4();
+    void ListBox_UpdateHighlightBoxPos_2();
+    void Synchronize();
 };
 
 // @fnv 0x0072c700
-// src: GUESS 0x0072c700 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82504138
 // pdb: ListBox<TESConditionItem *>::Synchronize | RecipeMenu.obj | retail, call graph, medium
 // pdb locals: pnode
-void FUN_0072c700_cls::UpdateEntryMetrics_0072c700()
+void ListBox_View14::Synchronize()
 {
     m_1c = 0;
     m_20 = 0.0f;
-    for (Fnv72c700Node* cur = this != 0 ? (Fnv72c700Node*)((char*)this + 4) : 0; cur != 0 && *cur->FUN_006815c0() != 0;
+    for (NiPoint3_View119* cur = this != 0 ? (NiPoint3_View119*)((char*)this + 4) : 0; cur != 0 && *cur->FUN_006815c0() != 0;
          cur = cur->FUN_00726070())
     {
         if ((*cur->FUN_006815c0())->m_08 == 0)
         {
-            (*cur->FUN_006815c0())->m_00->FUN_00700320(0xfac, m_1c++);
+            (*cur->FUN_006815c0())->m_00->Tile_Set_2(0xfac, m_1c++);
             AccumulateTileHeight((*cur->FUN_006815c0())->m_00);
         }
     }
-    UpdateScrollTraits_0072cba0();
-    UpdateHighlightTraits();
+    ListBox_SetTotalListHeight_4();
+    ListBox_UpdateHighlightBoxPos_2();
 }
 
 extern double DAT_01012060;
 extern float __cdecl FUN_004e4430(float value);
 extern int __cdecl BSMAX_00647b70(int lower, int upper);
 extern int __cdecl Tile_TextToTrait(const char* name);
-struct FUN_0072cba0_cls
+struct ListBox_View62 // src: XBOX_RETAIL_PDB 0x82503258 (old: FUN_0072cba0_cls)
 {
     int unk00;
     int unk04;
@@ -437,15 +439,15 @@ struct FUN_0072cba0_cls
     float m_20;
 
     unsigned int GetVisibleCount();
-    void UpdateScrollTraits_0072cba0();
+    void ListBox_SetTotalListHeight_4();
 };
 
 // Computes a scroll item count from the tile's float at 0xfb0 versus m_20 and stores _scroll_delta and _number_of_items on the tiles.
 // @fnv 0x0072cba0
-// src: GUESS 0x0072cba0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82503258
 // pdb: ListBox<TESConditionItem *>::SetTotalListHeight | RecipeMenu.obj | retail, call graph, medium
 // pdb locals: inumPages, flistHeight
-void FUN_0072cba0_cls::UpdateScrollTraits_0072cba0()
+void ListBox_View62::ListBox_SetTotalListHeight_4()
 {
     if (unk0c)
     {

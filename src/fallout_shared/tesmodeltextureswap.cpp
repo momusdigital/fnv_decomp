@@ -93,7 +93,7 @@ bool TESModelTextureSwap::ApplyTextureSwapToNode(NiAVObject* object, BSMap<int, 
         NiNode* node = object->IsSceneNode();
         if (node)
         {
-            unsigned int count = node->FUN_0043b480();
+            unsigned int count = node->NiNode_GetArrayCount();
             for (unsigned int i = 0; i < count; i++)
             {
                 NiAVObject* child = node->GetAt(i);
@@ -245,7 +245,7 @@ void TESModel::LoadModelData(TESModel* model, TESFile* file)
     case 0x44534f4d: {
         unsigned char flags;
         file->GetChunkData(&flags, 1);
-        model->SetFlags_004893c0(flags);
+        model->TESModel_SetFlags(flags);
     }
     break;
     }
@@ -336,7 +336,7 @@ void BSShaderPPLightingProperty::SetTextureSet(BSTextureSet* apTextureSet)
 
 extern "C" int __cdecl _NiStricmp(const char*, const char*);
 
-struct FUN_0048af90_shell
+struct NiFixedString_View4 // src: XBOX_RETAIL_PDB 0x822d1308 (old: FUN_0048af90_shell)
 {
     const char* m_str;
     bool Equals(const char* a1);
@@ -346,7 +346,7 @@ struct FUN_0048af90_shell
 // @fnv 0x0048af90
 // pdb: NiFixedString::EqualsNoCase | TESModelTextureSwap.obj | retail, call graph, medium
 // pdb params: pcStr
-bool FUN_0048af90_shell::Equals(const char* apOther)
+bool NiFixedString_View4::Equals(const char* apOther)
 {
     if (m_str == apOther)
         return true;
@@ -611,7 +611,7 @@ class TextureSwapSerializationNode
 class ObjectRef
 {
   public:
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int TESForm_GetFormID();
 };
 
 char* __cdecl FormHeap_Allocate(unsigned int);
@@ -620,7 +620,7 @@ bool __cdecl TESForm_QEndianSwapOnSave();
 struct FUN_00401080_tag
 {
 };
-void __cdecl BSEndian_00401080(int*, FUN_00401080_tag);
+void __cdecl BSEndian_2(int*, FUN_00401080_tag);
 void __cdecl FUN_00401460(char*, unsigned int, unsigned int);
 
 // @fnv 0x0048a590
@@ -658,7 +658,7 @@ bool TESModelTextureSwap::SerializeList(char** apBuffer, unsigned int* auiSize)
         loA2 = count;
         if (TESForm_QEndianSwapOnSave())
         {
-            BSEndian_00401080(&loA2, FUN_00401080_tag());
+            BSEndian_2(&loA2, FUN_00401080_tag());
         }
         *(int*)_w = loA2;
         _w += 4;
@@ -669,7 +669,7 @@ bool TESModelTextureSwap::SerializeList(char** apBuffer, unsigned int* auiSize)
             r = BSstrlen(P + 8);
             if (TESForm_QEndianSwapOnSave())
             {
-                BSEndian_00401080(&loA2, FUN_00401080_tag());
+                BSEndian_2(&loA2, FUN_00401080_tag());
             }
             *(unsigned int*)_w = r;
             _w += 4;
@@ -677,7 +677,7 @@ bool TESModelTextureSwap::SerializeList(char** apBuffer, unsigned int* auiSize)
             _w += r;
             t = 0;
             if (*(unsigned int*)P != 0)
-                t = ((ObjectRef*)*(unsigned int*)P)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                t = ((ObjectRef*)*(unsigned int*)P)->TESForm_GetFormID();
             *(unsigned int*)_w = t;
             _w += 4;
             *(unsigned int*)_w = *((unsigned int*)P + 1);

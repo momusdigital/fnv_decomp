@@ -102,12 +102,12 @@ struct RTTI_Stub
         return m_pcName;
     }
 };
-extern RTTI_Stub g_0120436c;
+extern RTTI_Stub BSMasterParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83090edc (old: g_0120436c)
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* name);
-char* __cdecl NiGetViewerString_00a7d510(const char* label, unsigned int value);
-char* __cdecl NiGetViewerString_00a7d490(const char* pcPrefix, unsigned short usValue);
-char* __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, void* pvValue);
+char* __cdecl NiGetViewerString_8(const char* label, unsigned int value);
+char* __cdecl NiGetViewerString_6(const char* pcPrefix, unsigned short usValue);
+char* __cdecl NiGetViewerString_10(const char* pcPrefix, void* pvValue);
 
 inline NiFixedString::operator const char*() const
 {
@@ -217,14 +217,14 @@ struct MeshEmitter : EmitterBase
 void MeshEmitter::BSMasterParticleSystem_GetViewerStrings(ViewerStrings* pkStrings)
 {
     EmitterBase::GetViewerStrings(pkStrings);
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_0120436c.GetName()));
-    pkStrings->Add(NiGetViewerString_00a7d510("Index", m_uiMax));
-    pkStrings->Add(NiGetViewerString_00a7d490("Max Emitter Objs", m_usIndex));
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(BSMasterParticleSystem_ms_RTTI.GetName()));
+    pkStrings->Add(NiGetViewerString_8("Index", m_uiMax));
+    pkStrings->Add(NiGetViewerString_6("Max Emitter Objs", m_usIndex));
     pkStrings->Add(NiViewerStrings_NiGetViewerString_Title("Emitter Objs"));
     ListItem* kPos = m_kThirdFollowingStreamField.GetHeadPos();
     while (kPos)
     {
         NamedObject* pkObj = m_kThirdFollowingStreamField.GetNext(kPos);
-        pkStrings->Add(NiGetViewerString_00a7d5a0(pkObj->GetName() ? pkObj->GetName() : "No Name", pkObj));
+        pkStrings->Add(NiGetViewerString_10(pkObj->GetName() ? pkObj->GetName() : "No Name", pkObj));
     }
 }

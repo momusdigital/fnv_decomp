@@ -13,7 +13,7 @@ struct Body_e45e
     int unk[0x1a0 / 4];
     __m128 m_kInertiaAndMassInv;
     void hkpRigidBody_setMassInv(float mass);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
     float getMassInv() const
     {
         float w;
@@ -46,6 +46,6 @@ Body_e45e* World_e45e::hkpGravityGun_dropObject(int index)
     for (int i = 0; i < n; i += 4)
         *(unsigned int*)(dst + i) = *(const unsigned int*)(src + i);
     body->hkpRigidBody_setMassInv((float)(body->getMassInv() * DAT_01016408));
-    body->FUN_00c905b0();
+    body->hkReferencedObject_removeReference();
     return body;
 }

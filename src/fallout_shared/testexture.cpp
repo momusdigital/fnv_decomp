@@ -13,7 +13,7 @@ public:
     static void CopyStringToBuffer(char* destination, unsigned int size, const char* source);
 };
 
-char* __cdecl strrchr_0040ab30(char* string, int character);
+char* __cdecl crt_strrchr(char* string, int character);
 
 #include <malloc.h>
 #include <stdio.h>
@@ -35,7 +35,7 @@ void TESTexture::InitializeComponent()
 void TESTexture::GetAsSkinFile(const char* apTextureName, char* apSkinTextureName)
 {
     TaskQueueInterface::CopyStringToBuffer(apSkinTextureName, 0x104, apTextureName);
-    char* extension = strrchr_0040ab30(apSkinTextureName, '.');
+    char* extension = crt_strrchr(apSkinTextureName, '.');
     if (extension)
     {
         unsigned int prefixLength = extension - apSkinTextureName;
@@ -91,7 +91,7 @@ const char* TESTexture::GetAsNormalFile(BSStringT<char>& aOutFilename, const cha
         if (!apTextureName)
             return 0;
         TaskQueueInterface::CopyStringToBuffer(sourcePath, 260, apTextureName);
-        extension = strrchr_0040ab30(sourcePath, '.');
+        extension = crt_strrchr(sourcePath, '.');
         if (!extension)
             return 0;
         *extension = 0;
@@ -106,15 +106,16 @@ struct TFH
 {
     void InitializeComponent();
 };
-struct FUN_0048e2e0
+struct TESTexture_View5 // src: EXE 0x0101d7c4 (old: FUN_0048e2e0)
 {
     virtual void v();
     ::BSStringT<char> m;
-    ~FUN_0048e2e0();
+    ~TESTexture_View5();
 };
 // @fnv 0x0048e2e0
+// src: XBOX_DEBUG_PDB 0x825a5c48
 // pdb: TESTexture::~TESTexture | TESTexture.obj | debug, call graph, medium
-FUN_0048e2e0::~FUN_0048e2e0()
+TESTexture_View5::~TESTexture_View5()
 {
     ((TFH*)this)->InitializeComponent();
 }
@@ -134,7 +135,7 @@ bool __cdecl IsChunkTypeIcon(int aChunk)
 void __cdecl TESTexture_GetAsNormalFile(const char* apTextureName, char* apNormalTextureName)
 {
     TaskQueueInterface::CopyStringToBuffer(apNormalTextureName, 0x104, apTextureName);
-    char* dot = strrchr_0040ab30(apNormalTextureName, '.');
+    char* dot = crt_strrchr(apNormalTextureName, '.');
     if (dot != 0)
     {
         int offset = dot - apNormalTextureName;
@@ -159,7 +160,7 @@ struct FNStub
     const char* GetFullName();
 };
 
-struct FUN_0048e580_shell : FNStub
+struct TESTexture_View10 : FNStub // src: XBOX_DEBUG_PDB 0x825a5fe0 (confidence: medium) (old: FUN_0048e580_shell)
 {
     const char* __thiscall TESTexture_GetNormalMap(BSStringT<char>& result);
 };
@@ -168,7 +169,7 @@ struct FUN_0048e580_shell : FNStub
 // src: COMMUNITY 0x0048e580
 // pdb: TESTexture::GetAsNormalFile | TESTexture.obj | debug, object-file gap fill, medium
 // pdb params: aOutFilename
-const char* __thiscall FUN_0048e580_shell::TESTexture_GetNormalMap(BSStringT<char>& result)
+const char* __thiscall TESTexture_View10::TESTexture_GetNormalMap(BSStringT<char>& result)
 {
     return TESTexture::GetAsNormalFile(result, this->GetFullName());
 }
@@ -185,33 +186,33 @@ const char* TESTexture_shell::TESTexture_GetDefaultPath()
 }
 
 // @fnv 0x005fc1b0
-// src: XBOX_PDB 0x005fc1b0
-void TESEyes::InitializeData_005fc1b0()
+// src: XBOX_RETAIL_PDB 0x828428f0 (was XBOX_PDB)
+void TESEyes::TESEyes_InitializeData()
 {
     cFlags = 0;
 }
 
-struct FUN_005fdc30_shell
+struct TESHair_View2 // src: XBOX_RETAIL_PDB 0x82410388 (old: FUN_005fdc30_shell)
 {
     void TESHair_InitializeData();
 };
 
 // @fnv 0x005fdc30
 // src: XBOX_PDB 0x005fdc30
-void FUN_005fdc30_shell::TESHair_InitializeData()
+void TESHair_View2::TESHair_InitializeData()
 {
     ((char*)this)[0x48] = 0;
 }
 
 // @fnv 0x00617e80
-// src: XBOX_PDB 0x00617e80
+// src: XBOX_DEBUG_PDB 0x827fb4e8 (was XBOX_PDB)
 // pdb: TESSkill::InitializeData | TESSkill.obj | debug, object-file gap fill, medium
-void TESSkill::InitializeData_00617e80()
+void TESSkill::TESSkill_InitializeData()
 {
     ResetData();
 }
 
-struct FUN_005eac70_shell
+struct BGSPerk_View2 // src: XBOX_DEBUG_PDB 0x827b6be0 (old: FUN_005eac70_shell)
 {
     void BGSPerk_SetDefault();
 };
@@ -219,7 +220,7 @@ struct FUN_005eac70_shell
 // Clears the bytes at offsets 0x38, 0x39 and 0x3C of this and sets the bytes at 0x3A and 0x3B to 1.
 // @fnv 0x005eac70
 // src: COMMUNITY 0x005eac70
-void FUN_005eac70_shell::BGSPerk_SetDefault()
+void BGSPerk_View2::BGSPerk_SetDefault()
 {
     *(unsigned char*)((char*)this + 0x38) = 0;
     *(unsigned char*)((char*)this + 0x39) = 0;
@@ -228,14 +229,14 @@ void FUN_005eac70_shell::BGSPerk_SetDefault()
     *(unsigned char*)((char*)this + 0x3C) = 0;
 }
 
-struct FUN_00402c40_shell : public TESTexture
+struct TESIcon_View2 : public TESTexture // src: XBOX_DEBUG_PDB 0x824a43d8 (old: FUN_00402c40_shell)
 {
     void DestroyTexture();
 };
 
 // @fnv 0x00402c40
 // pdb: TESIcon::~TESIcon | AlchemyItem.obj | debug, call graph, medium
-void FUN_00402c40_shell::DestroyTexture()
+void TESIcon_View2::DestroyTexture()
 {
     TESTexture::~TESTexture();
 }
@@ -257,7 +258,7 @@ struct FNStub
     char const* GetFullName();
 };
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
-struct FUN_0048e370_shell
+struct TESTexture_View7 // src: XBOX_DEBUG_PDB 0x825a5ce0 (old: FUN_0048e370_shell)
 {
     void TESTexture_Save(unsigned int);
 };
@@ -266,7 +267,7 @@ struct FUN_0048e370_shell
 // src: XBOX_PDB 0x0048e370
 // pdb: TESTexture::Save | TESTexture.obj | debug, upstream name already matches, high
 // pdb params: aeTextureID
-void FUN_0048e370_shell::TESTexture_Save(unsigned int aeTextureID)
+void TESTexture_View7::TESTexture_Save(unsigned int aeTextureID)
 {
     if (((TESModel*)this)->GetModelLength())
         TESForm_AddChunkArray(aeTextureID, (void*)((FNStub*)this)->GetFullName(), ((TESModel*)this)->GetModelLength() + 1);
@@ -279,16 +280,17 @@ struct FNStub
 {
     char const* GetFullName(void);
 };
-struct FUN_0048e4a0_shell
+struct TESTexture_View8 // src: XBOX_RETAIL_PDB 0x822d5580 (old: FUN_0048e4a0_shell)
 {
-    void CopyTextureName(BaseFormComponent* apCopyFC);
+    void CopyComponent(BaseFormComponent* apCopyFC);
 };
 // Casts apCopyFC to TESTexture; if valid, stores its full name into the ::BSStringT<char> at offset 4 of this.
 // @fnv 0x0048e4a0
+// src: XBOX_RETAIL_PDB 0x822d5580
 // pdb: TESTexture::CopyComponent | TESTexture.obj | retail, object-file run extension, high
 // pdb params: apCopyFC
 // pdb locals: pcopy
-void FUN_0048e4a0_shell::CopyTextureName(BaseFormComponent* apCopyFC)
+void TESTexture_View8::CopyComponent(BaseFormComponent* apCopyFC)
 {
     TESTexture* pcopy = dynamic_cast<TESTexture*>(apCopyFC);
     if (!pcopy)
@@ -303,7 +305,7 @@ struct FNStub
     char* GetFullName();
 };
 int __cdecl BSstricmp(const char*, const char*);
-struct FUN_0048e4f0_shell : TESModel
+struct TESTexture_View9 : TESModel // src: XBOX_RETAIL_PDB 0x822d5228 (old: FUN_0048e4f0_shell)
 {
     bool TESTexture_CompareComponent(BaseFormComponent* apCompareFC);
 };
@@ -312,7 +314,7 @@ struct FUN_0048e4f0_shell : TESModel
 // pdb: TESTexture::CompareComponent | TESTexture.obj | retail, upstream name already matches, high
 // pdb params: apCompareFC
 // pdb locals: pcompare
-bool FUN_0048e4f0_shell::TESTexture_CompareComponent(BaseFormComponent* apCompareFC)
+bool TESTexture_View9::TESTexture_CompareComponent(BaseFormComponent* apCompareFC)
 {
     TESTexture* pcompare = dynamic_cast<TESTexture*>(apCompareFC);
     if (!pcompare)
@@ -335,15 +337,15 @@ struct FUN_00480ef0_obj;
 
 int __cdecl FUN_00ec43fb(FUN_00480ef0_obj* owner, int zero, char* name, char* table, int flags);
 
-struct FUN_00480ef0_sub
+struct TESModel_View8 // src: XBOX_RETAIL_PDB 0x822d0070 (old: FUN_00480ef0_sub)
 {
     int TESModel_GetModel();
 };
 
 struct FUN_00480ef0_obj
 {
-    int FUN_00401170();
-    int FUN_005f0cc0();
+    int TESForm_GetFormType();
+    int TESActorBase_GetSex();
     int FUN_00481230(int value);
     FUN_00480ef0_obj* TESObjectREFR_GetOwner();
 };
@@ -362,13 +364,13 @@ int __cdecl TESBipedModelForm_GetIcon(FUN_00480ef0_obj* apObj, int apRef)
     }
     if (apRef == 0)
     {
-        return ((FUN_00480ef0_sub*)((char*)found + 0x8c))->TESModel_GetModel();
+        return ((TESModel_View8*)((char*)found + 0x8c))->TESModel_GetModel();
     }
     FUN_00480ef0_obj* ref = ((FUN_00480ef0_obj*)apRef)->TESObjectREFR_GetOwner();
     int valueX = 0;
-    if (ref != 0 && ref->FUN_00401170() == 0x2a)
+    if (ref != 0 && ref->TESForm_GetFormType() == 0x2a)
     {
-        valueX = ref->FUN_005f0cc0();
+        valueX = ref->TESActorBase_GetSex();
     }
     return found->FUN_00481230(valueX);
 }

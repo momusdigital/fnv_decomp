@@ -29,23 +29,23 @@ void NiBSPNode::LoadBinary_00a9a710(NiStream& stream)
 }
 
 // @fnv 0x00a9a840
-// src: XBOX_PDB 0x00a9a840
+// src: XBOX_RETAIL_PDB 0x82c3fad8 (was XBOX_PDB)
 // pdb: NiBSPNode::UpdateWorldData | NiBSPNode.obj | debug, object-file gap fill, medium
 // pdb params: UpdateData
-void __thiscall NiBSPNode::UpdateWorldData_00a9a840(NiUpdateData& aUpdateData)
+void __thiscall NiBSPNode::NiBSPNode_UpdateWorldData(NiUpdateData& aUpdateData)
 {
     NiAVObject::UpdateWorldData(aUpdateData);
     UpdateWorldPlane();
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
-extern GlobalObjectO2_00a7b610 NiBSPNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5f54 (old: g_011f5f54)
+extern NiRTTI_View3 NiBSPNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5f54 (old: g_011f5f54)
 
 // @fnv 0x00a9adc0
 // src: COMMUNITY 0x00a9adc0
-GlobalObjectO2_00a7b610* __cdecl NiBSPNode_GetRTTI()
+NiRTTI_View3* __cdecl NiBSPNode_GetRTTI()
 {
     return &NiBSPNode_ms_RTTI;
 }
@@ -76,15 +76,16 @@ void NiBSPNode::SaveBinary_00a9a740(NiStream& stream)
 
 void __cdecl GetNodeViewerStrings();
 void __cdecl NiPlane_GetViewerString();
-char* __cdecl _FUN_00a7d330(GlobalObjectO2_00a7b610*);
+char* __cdecl NiGetViewerString_2(NiRTTI_View3*);
 
 // @fnv 0x00a9acf0
+// src: XBOX_RETAIL_PDB 0x82c40068
 // pdb: NiBSPNode::GetViewerStrings | NiBSPNode.obj | retail, string-set bridge, high
 // pdb params: pStrings
-void __fastcall AppendPlaneNames(NiBSPNode* apNode, void*, StrArr* apViewerStrings)
+void __fastcall NiBSPNode_GetViewerStrings(NiBSPNode* apNode, void*, StrArr* apViewerStrings)
 {
     ((void* (__thiscall*)(NiNode*, void*))GetNodeViewerStrings)((NiNode*)apNode, apViewerStrings);
-    char* pName = _FUN_00a7d330(*(GlobalObjectO2_00a7b610**)&NiBSPNode_ms_RTTI);
+    char* pName = NiGetViewerString_2(*(NiRTTI_View3**)&NiBSPNode_ms_RTTI);
     unsigned int uiIndex = *(unsigned short*)((char*)apViewerStrings + 0xa);
     if (uiIndex >= *(unsigned short*)((char*)apViewerStrings + 0x8))
         apViewerStrings->SetSize(uiIndex + *(unsigned short*)((char*)apViewerStrings + 0xe));
@@ -101,9 +102,9 @@ void __fastcall AppendPlaneNames(NiBSPNode* apNode, void*, StrArr* apViewerStrin
     apViewerStrings->SetAt(uiIndex, pName);
 }
 
-struct FUN_00a59e00_shell
+struct NiAVObject_View59 // src: XBOX_RETAIL_PDB 0x822272d8 (old: FUN_00a59e00_shell)
 {
-    void FUN_00a59e00(NiStream& stream);
+    void NiAVObject_Cull(NiStream& stream);
 };
 
 void __cdecl ClassifyPlanePoint();
@@ -150,8 +151,8 @@ struct BinaryDataRecord
 
 struct PtrPair
 {
-    FUN_00a59e00_shell* unk00;
-    FUN_00a59e00_shell* unk04;
+    NiAVObject_View59* unk00;
+    NiAVObject_View59* unk04;
 };
 
 // @fnv 0x00a9ac10
@@ -171,28 +172,28 @@ void __fastcall LoadFromStream(NiBSPNode* apNode, void*, NiStream& stream)
         r = ((int (__thiscall*)(NiPlane*, void*))ClassifyPlanePoint)((NiPlane*)((char*)apNode + 0xbc), &kTriple);
     }
     PtrPair* p = (PtrPair*)apNode->m_kChildren.m_pBase;
-    FUN_00a59e00_shell* a = p->unk00;
-    FUN_00a59e00_shell* b = p->unk04;
+    NiAVObject_View59* a = p->unk00;
+    NiAVObject_View59* b = p->unk04;
     if (r == 2)
     {
         if (b != 0)
         {
-            b->FUN_00a59e00(stream);
+            b->NiAVObject_Cull(stream);
         }
         if (a != 0)
         {
-            a->FUN_00a59e00(stream);
+            a->NiAVObject_Cull(stream);
         }
     }
     else
     {
         if (a != 0)
         {
-            a->FUN_00a59e00(stream);
+            a->NiAVObject_Cull(stream);
         }
         if (b != 0)
         {
-            b->FUN_00a59e00(stream);
+            b->NiAVObject_Cull(stream);
         }
     }
 }
@@ -216,13 +217,13 @@ bool __fastcall IsEqualWithBound(NiBSPNode* apNode, void*, NiObject* pkObject)
     return true;
 }
 
-extern char vtable_010a1024;
+extern char NiBSPNode_vftable; // src: EXE 0x010a1024 (old: vtable_010a1024)
 void* __cdecl Object_DispatchCommandFour(unsigned int bytes);
 void __cdecl InitializeNode();
 void __cdecl InitializePlane();
 struct ChildNode
 {
-    void FUN_0060bef0(unsigned int);
+    void NiTArray_SetSize(unsigned int);
 };
 
 // @fnv 0x00a9ae00
@@ -237,10 +238,10 @@ void* __fastcall NiBSPNode_CreateClone(NiBSPNode* apNode, void*, void* arg)
     if (memory)
     {
         ((void (__thiscall*)(NiNode*, int))InitializeNode)((NiNode*)memory, 0);
-        *(void**)memory = &vtable_010a1024;
+        *(void**)memory = &NiBSPNode_vftable;
         ((void (__thiscall*)(NiPlane*))InitializePlane)((NiPlane*)(memory + 0xac));
         ((void (__thiscall*)(NiPlane*))InitializePlane)((NiPlane*)(memory + 0xbc));
-        ((ChildNode*)(memory + 0x9c))->FUN_0060bef0(2);
+        ((ChildNode*)(memory + 0x9c))->NiTArray_SetSize(2);
         *(unsigned short*)(memory + 0xaa) = 0;
         result = memory;
     }

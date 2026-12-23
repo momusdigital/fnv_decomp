@@ -19,7 +19,7 @@
 #include "../../include/TESObject.h"
 
 class NiAVObject;
-extern BGSLoadedReferenceCollection* DAT_011c95c8;
+extern BGSLoadedReferenceCollection* pLoadedReferenceCollection; // src: XBOX_RETAIL_PDB 0x83069654 (old: DAT_011c95c8)
 
 void __cdecl operator delete(void* pointer);
 const char kTESObjectCELLCellRefLockEnter[] = "TESObjectCELL::CellRefLockEnter()";
@@ -27,10 +27,10 @@ unsigned int TESTerrainLODManager_GetGrassNode();
 NiAVObject* TESMain_GetWeatherRoot();
 
 
-struct FUN_0040f410 : BSExtraData
+struct ExtraProcessMiddleLow : BSExtraData // src: XBOX_DEBUG_PDB 0x824b9538 (old: FUN_0040f410)
 {
     unsigned int references;
-    FUN_0040f410();
+    ExtraProcessMiddleLow();
 };
 // BaseExtraList.h lacks the pointer-and-destroy removal overload at 0x00410020.
 // Keep only that declaration here; the data layout comes from the shared base.
@@ -45,10 +45,10 @@ struct RefList548
     TESObjectREFR*& FUN_006815c0();
     RefList548* FUN_00726070();
 };
-class GlobalObject_0096d020
+class ProcessLists_View // src: XBOX_RETAIL_PDB 0x826e9698 (old: GlobalObject_0096d020)
 {
   public:
-    void FUN_0096e870(MobileObject*);
+    void ProcessLists_AddActorToTempChangeList(MobileObject*);
 };
 // The shared cell header does not yet declare the loaded-3D reference operation.
 // This extension adds only that declaration; TESObjectCELL owns the layout.
@@ -100,58 +100,58 @@ class CellNavHandler
 class CellDataHandler
 {
   public:
-    bool FUN_004516b0();
+    bool TESDataHandler_GetSaveLoad();
 };
-extern CellDataHandler* DAT_011c3f2c;
+extern CellDataHandler* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 class CellTES
 {
   public:
-    bool FUN_004511e0(TESObjectCELL* pkCell, int iValue);
+    bool TES_IsCellLoaded(TESObjectCELL* pkCell, int iValue);
     int TES_GetCellPriority(TESObjectCELL* apCell, int apPos, int iB);
 };
-extern CellTES* DAT_011dea10;
+extern CellTES* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 class CellPlayer
 {
   public:
-    bool FUN_0094df60();
+    bool PlayerCharacter_IsSleepingorResting();
 };  // IsSleepingOrResting
-extern CellPlayer* DAT_011dea3c;
+extern CellPlayer* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 class CellSaveLoad
 {
   public:
-    bool FUN_0047c850();
+    bool TESActorBaseData_GetCanBeAllRaces();
 };
-extern CellSaveLoad* DAT_011de45c;
+extern CellSaveLoad* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 class CellModelLoader
 {
   public:
     void ModelLoader_QueueReference(RefX* apRef, int aePriority);
 };
-extern CellModelLoader* DAT_011c3b3c;
+extern CellModelLoader* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 class CellProcessLists
 {
   public:
-    void FUN_0096e870(RefX* apActor);
+    void ProcessLists_AddActorToTempChangeList(RefX* apActor);
 };
-extern CellProcessLists DAT_011e0e80;
+extern CellProcessLists ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 class CellNodeMap
 {
   public:
     bool RemoveKey(void* pvNode);
 };
-extern CellNodeMap DAT_011ca0f4;
+extern CellNodeMap TESObjectCELL_QueuedChildAttachMap; // src: XBOX_RETAIL_PDB 0x8300387c (old: DAT_011ca0f4)
 class CellTaskQueue
 {
   public:
     void TaskQueueInterface_QueueSet3DNull(RefX* pkRef);
 };
-CellTaskQueue* FUN_004537b0();
+CellTaskQueue* TaskQueueInterface_GetInstance();
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 // Declarations absent from TESObjectCELL.h; no duplicate cell layout or vtable.
 class CellReferenceAccess : public TESObjectCELL
 {
   public:
-    CellNavHandler* FUN_0054ddd0();
+    CellNavHandler* TESObjectCELL_GetWorldSpace();
     bool TESObjectCELL_GetAttached();
     bool TESObjectCELL_GetAttaching();
     void TESObjectCELL_AddScriptedRef(RefX* apRef);
@@ -169,16 +169,16 @@ void TESObjectCELL::AddReference(RefX* apRef, bool abOnTop)
         return;
     if (apRef->TESObjectREFR_GetVisibleDistant() && !apRef->FUN_00440da0())
         (*reinterpret_cast<unsigned short*>(formData + 0x84))++;
-    if (FUN_005516c0())
+    if (TESObjectCELL_GetPersistentCell())
     {
         CellRefLockEnter();
         reinterpret_cast<RefList*>(GetRefList_009604f0())->FUN_005ae3d0(apRef);
         CellRefLockLeave();
         apRef->BSFile_GetDevice()->ExtraDataList_SetPersistentCell(this);
-        CellNavHandler* pkHandler = static_cast<CellReferenceAccess*>(this)->FUN_0054ddd0();
+        CellNavHandler* pkHandler = static_cast<CellReferenceAccess*>(this)->TESObjectCELL_GetWorldSpace();
         if (pkHandler)
             pkHandler->AddToPersistentRefData(apRef);
-        if (!DAT_011c3f2c->FUN_004516b0())
+        if (!pDataHandler->TESDataHandler_GetSaveLoad())
             SetAltered(true);
         return;
     }
@@ -190,7 +190,7 @@ void TESObjectCELL::AddReference(RefX* apRef, bool abOnTop)
     apRef->SetParentCell(reinterpret_cast<TESObjectCELL*>(this));
     CellRefLockLeave();
     if (static_cast<CellReferenceAccess*>(this)->TESObjectCELL_GetAttached())
-        DAT_011c95c8->AddReference_00526f20((BGSPerkEntry*)apRef);
+        pLoadedReferenceCollection->BGSLoadedReferenceCollection_AddReference((BGSPerkEntry*)apRef);
     if ((*reinterpret_cast<void**>(formData + 0xA0)))
     {
         if ((!apRef->IsActor() || apRef->FUN_00440da0()) && apRef->TESObjectREFR_HasScript())
@@ -205,10 +205,10 @@ void TESObjectCELL::AddReference(RefX* apRef, bool abOnTop)
             apRef->AnimateNiNode();
     }
     bool bHandled = false;
-    if (!DAT_011c3f2c->FUN_004516b0() && !bHandled && !apRef->TESForm_GetDisabledOrDeleted())
+    if (!pDataHandler->TESDataHandler_GetSaveLoad() && !bHandled && !apRef->TESForm_GetDisabledOrDeleted())
     {
         void* pvNode = apRef->GetNiNode();
-        if (DAT_011dea10->FUN_004511e0(this, 0))
+        if (g_tes->TES_IsCellLoaded(this, 0))
         {
             bool bQueue = false;
             if (pvNode)
@@ -217,32 +217,32 @@ void TESObjectCELL::AddReference(RefX* apRef, bool abOnTop)
             {
                 if (!apRef->IsActor())
                     bQueue = true;
-                else if (!DAT_011dea3c->FUN_0094df60() && !static_cast<CellReferenceAccess*>(this)->TESObjectCELL_IsLoading())
+                else if (!crt_pPlayer->PlayerCharacter_IsSleepingorResting() && !static_cast<CellReferenceAccess*>(this)->TESObjectCELL_IsLoading())
                     bQueue = true;
                 if (bQueue)
                 {
-                    if (apRef->IsActor() && (!DAT_011de45c->FUN_0047c850() || DAT_011de45c->FUN_0047c850()))
+                    if (apRef->IsActor() && (!pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces() || pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces()))
                     {
                         if (static_cast<CellReferenceAccess*>(this)->TESObjectCELL_GetAttached() || static_cast<CellReferenceAccess*>(this)->TESObjectCELL_GetAttaching())
                             apRef->Unk_240();
                         else
                             apRef->Unk_24c();
                     }
-                    DAT_011c3b3c->ModelLoader_QueueReference(apRef, DAT_011dea10->TES_GetCellPriority(this, 0, 0));
+                    pModelLoader->ModelLoader_QueueReference(apRef, g_tes->TES_GetCellPriority(this, 0, 0));
                 }
             }
             if (!bQueue && apRef->IsActor())
-                DAT_011e0e80.FUN_0096e870(apRef);
+                ReferenceProcessLists.ProcessLists_AddActorToTempChangeList(apRef);
         }
         else
         {
-            DAT_011ca0f4.RemoveKey(apRef->GetNiNode());
-            if (apRef->IsActor() && !DAT_011dea3c->FUN_0094df60() && !DAT_011de45c->FUN_0047c850())
+            TESObjectCELL_QueuedChildAttachMap.RemoveKey(apRef->GetNiNode());
+            if (apRef->IsActor() && !crt_pPlayer->PlayerCharacter_IsSleepingorResting() && !pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces())
             {
                 if (!AILinearTaskThreadManager_ShouldQueue3DTask())
                     apRef->Set3D(0, false);
                 else
-                    FUN_004537b0()->TaskQueueInterface_QueueSet3DNull(apRef);
+                    TaskQueueInterface_GetInstance()->TaskQueueInterface_QueueSet3DNull(apRef);
             }
         }
     }
@@ -272,7 +272,7 @@ class ReferenceList
 // Verified native methods use only their typed receiver in ECX.
 ReferenceList* __fastcall GetRefList_009604f0(TESObjectCELL* cell);
 TESBoundObject* __fastcall BGSSaveFormBuffer_GetForm(TESObjectREFR* reference);
-bool __fastcall FUN_00440d80(const TESObjectREFR* reference);
+bool __fastcall TESForm_GetDeleted(const TESObjectREFR* reference);
 bool __fastcall FUN_00440da0(TESObjectREFR* reference);
 bool __fastcall FUN_00477ba0(TESObjectREFR* reference);
 void* __fastcall FUN_00568e50(TESObjectREFR* reference);
@@ -312,7 +312,7 @@ TESObjectREFR* __cdecl TESObjectCELL_PickRandomTeleportDoorInSpace(TESForm* apDo
         while (cursor4 && !cursor4->IsEmpty())
         {
             TESObjectREFR* reference = cursor4->GetItem();
-            if (BGSSaveFormBuffer_GetForm(reference)->GetFormType() == 28 && !FUN_00440d80(reference) && !FUN_00440da0(reference) &&
+            if (BGSSaveFormBuffer_GetForm(reference)->GetFormType() == 28 && !TESForm_GetDeleted(reference) && !FUN_00440da0(reference) &&
                 !FUN_00477ba0(reference))
             {
                 TESObjectDOOR* door = dynamic_cast<TESObjectDOOR*>(BGSSaveFormBuffer_GetForm(reference));
@@ -384,14 +384,14 @@ void TESObjectCELL::SaveGameTest()
             Actor* actor = dynamic_cast<Actor*>(reference);
             ContainerChanges550* changes =
                 reinterpret_cast<ContainerChanges550*>(
-                    static_cast<ReferenceAccess550*>(reference)->BSFile_GetDevice()->FUN_00418520());
+                    static_cast<ReferenceAccess550*>(reference)->BSFile_GetDevice()->ExtraDataList_GetContainerChanges());
             if (changes)
                 changes->InventoryChanges_RemoveAllItems(reference, g_thePlayer, false, false, true, false, -1, 0);
             // Actor.h still declares slot 0x460 without its reference and float parameters.
-            if (actor && !actor->FUN_00440da0() && !actor->FUN_00440d80())
+            if (actor && !actor->FUN_00440da0() && !actor->TESForm_GetDeleted())
                 reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*, float)>(
                     (*reinterpret_cast<void***>(actor))[0x118])(actor, g_thePlayer, 10.0f);
-            if (actor && !actor->GetEssential() && !actor->FUN_00440da0() && !actor->FUN_00440d80() &&
+            if (actor && !actor->GetEssential() && !actor->FUN_00440da0() && !actor->TESForm_GetDeleted() &&
                 !actor->HasHealth(false))
             {
                 actor->Alert(reinterpret_cast<PlayerCharacter*>(g_thePlayer), 0, 0, 0, 0, 0, 1, 0);
@@ -410,7 +410,7 @@ void* __cdecl operator new(unsigned int);
 
 // ExtraCell3D owns the reference count associated with the cell's loaded 3D.
 
-extern GlobalObject_0096d020 g_011e0e80;
+extern ProcessLists_View ReferenceProcessLists_View; // src: XBOX_RETAIL_PDB 0x83079b50 (old: g_011e0e80)
 
 // @fnv 0x00551480
 // src: XBOX_PDB 0x00551480
@@ -419,10 +419,10 @@ extern GlobalObject_0096d020 g_011e0e80;
 // pdb locals: pExtra, apList, pRef
 void Cell3DReferenceAccess::TESObjectCELL_SetLowestProcessToMiddleLow(bool abFlag)
 {
-    FUN_0040f410* extra = static_cast<FUN_0040f410*>((*reinterpret_cast<ExtraDataList*>(formData + 0x04)).GetExtraData(9));
+    ExtraProcessMiddleLow* extra = static_cast<ExtraProcessMiddleLow*>((*reinterpret_cast<ExtraDataList*>(formData + 0x04)).GetExtraData(9));
     if (!extra && abFlag)
     {
-        extra = new FUN_0040f410;
+        extra = new ExtraProcessMiddleLow;
         (*reinterpret_cast<ExtraDataList*>(formData + 0x04)).AddExtra(extra);
         CellRefLockEnter();
         RefList548* position = reinterpret_cast<RefList548*>(GetRefList_009604f0());
@@ -430,8 +430,8 @@ void Cell3DReferenceAccess::TESObjectCELL_SetLowestProcessToMiddleLow(bool abFla
         {
             MobileObject* mobile = dynamic_cast<MobileObject*>(position->FUN_006815c0());
             position = position->FUN_00726070();
-            if (mobile && !mobile->FUN_00440da0() && mobile->FUN_008d8520() && mobile->FUN_00931850() == 3)
-                g_011e0e80.FUN_0096e870(mobile);
+            if (mobile && !mobile->FUN_00440da0() && mobile->BSShaderNoLightingProperty_GetBaseTexture() && mobile->MobileObject_GetProcessLevel() == 3)
+                ReferenceProcessLists_View.ProcessLists_AddActorToTempChangeList(mobile);
         }
         CellRefLockLeave();
     }
@@ -686,7 +686,7 @@ struct RefNodeList
 class FormTypeView
 {
   public:
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };  // GetFormType
 class KeyRefView
 {
@@ -694,7 +694,7 @@ class KeyRefView
     FormTypeView* BGSSaveFormBuffer_GetForm();
 };
 
-extern NiColor DAT_011a9b7c;
+extern NiColor NiColor_WHITE; // src: XBOX_RETAIL_PDB 0x83043bb8 (old: DAT_011a9b7c)
 
 class LightForm
 {
@@ -748,7 +748,7 @@ class LightForm
     virtual void v02e();
     virtual void v02f();
     virtual NiColor* GetColor();  // +0xc0
-    int FUN_00401170();           // GetFormType
+    int TESForm_GetFormType();           // GetFormType
     unsigned int FUN_005e3fc0();  // packed RGB
     TESWeather* FUN_0059bb30();
 };
@@ -756,7 +756,7 @@ class LightForm
 class BaseLight
 {
   public:
-    int FUN_00401170();
+    int TESForm_GetFormType();
     unsigned int FUN_005e3fc0();
 };
 
@@ -772,7 +772,7 @@ struct SkyColorData
     int unk1c;
 };
 
-Sky* FUN_0046dd00();
+Sky* Sky_GetInstance();
 
 class PointLightNode
 {
@@ -788,7 +788,7 @@ class PointLightPtr
 class MapRefView
 {
   public:
-    LightForm* FUN_00569580();
+    LightForm* TESObjectREFR_GetEmittanceSource();
     BaseLight* BGSSaveFormBuffer_GetForm();
     PointLightPtr* TESObjectREFR_GetLight();
 };
@@ -806,7 +806,7 @@ template <class K, class V> struct CellRefMap
     int unk08;
     int unk0c;
     void* FUN_004b9ba0();                                    // GetFirstPos
-    void FUN_006b7f20(void*& rpvPos, K& rkKey, V& rkValue);  // GetNext
+    void ImpactSwap_AddSwappedImpactData(void*& rpvPos, K& rkKey, V& rkValue);  // GetNext
 };
 
 struct CellLoadedData
@@ -822,19 +822,19 @@ struct CellIntSetting
 {
     int* Setting_Int();
 };
-extern CellIntSetting DAT_011c3ea4;
+extern CellIntSetting iNumHWThreads_View; // src: XBOX_RETAIL_PDB 0x82ffa730 (old: DAT_011c3ea4)
 struct CellFloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern CellFloatSetting DAT_011ccccc;
+extern CellFloatSetting fWeatherFlashDirectional; // src: XBOX_RETAIL_PDB 0x83014d40 (old: DAT_011ccccc)
 struct CellTimer
 {
     float FUN_0084d030();
 };
-extern CellTimer DAT_011f6394;
+extern CellTimer appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
 extern float DAT_0118b698;
-extern float DAT_0118b694;
+extern float TESObjectCELL_fLodFadeTime; // src: XBOX_RETAIL_PDB 0x83003840 (old: DAT_0118b694)
 extern float DAT_0102f0e4;
 
 class ManagedTaskQueue : public CellTaskQueue
@@ -843,13 +843,13 @@ class ManagedTaskQueue : public CellTaskQueue
     void TaskQueueInterface_QueueCellTransformChildTask(NodeView* apNode);
     void TaskQueueInterface_QueueMorphControllerUpdate(NodeView* apNode);
 };
-void RunWithLock(NodeView* pkNode);
+void TESObjectCELL_QueueParticleUpdate(NodeView* pkNode);
 class CellShadowScene
 {
   public:
-    void FUN_00b5d9f0(NodeView* pkNode, int iValue);
+    void TaskQueueInterface_QueueObjectUpdate_2(NodeView* pkNode, int iValue);
 };
-CellShadowScene* FUN_00450b80(int iValue);
+CellShadowScene* BSShaderManager_GetShadowSceneNode(int iValue);
 unsigned int BSTreeManager_GetCamera();
 bool NodeInFrustum(NodeView* pkNode, unsigned int uiCamera);
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
@@ -862,7 +862,7 @@ class CellWaterView
 class CellWaterOwner
 {
   public:
-    CellWaterView* FUN_00586170();
+    CellWaterView* TESWorldSpace_GetTerrainManager();
 };
 
 // Update operations not yet declared in the shared cell header.
@@ -871,11 +871,11 @@ class CellUpdateAccess : public TESObjectCELL
   public:
     bool TESObjectCELL_GetAttached();
     SceneRoot* TESObjectCELL_GetbhkWorld();
-    NodeView* FUN_005497a0();
+    NodeView* TESObjectCELL_DynamicNode();
     bool TESObjectCELL_All3DWithVisibleDistantLoaded();
     bool TESObjectCELL_ShouldDisplayHighDetail();
     void TESObjectCELL_FadeToHighDetail();
-    CellWaterOwner* FUN_0054ddd0();
+    CellWaterOwner* TESObjectCELL_GetWorldSpace();
     int GetByteAtOffset38();
     void TESObjectCELL_UpdateManagedNodes(float afTime, bool abLargeOnly);
 };
@@ -896,42 +896,42 @@ void CellUpdateAccess::TESObjectCELL_UpdateManagedNodes(float afTime, bool abLar
     bool bThreaded = false;
     if (AILinearTaskThreadManager_ShouldQueue3DTask())
         bThreaded = true;
-    NodeView* pkDynamic = FUN_005497a0();
+    NodeView* pkDynamic = TESObjectCELL_DynamicNode();
     if (pkDynamic && !abLargeOnly)
     {
         NiUpdateData kData(afTime, false, bThreaded);
         pkDynamic->UpdateDownwardPass(kData, 0);
-        if (*DAT_011c3ea4.Setting_Int() > 1)
+        if (*iNumHWThreads_View.Setting_Int() > 1)
         {
-            ((ManagedTaskQueue*)FUN_004537b0())->TaskQueueInterface_QueueCellTransformChildTask(pkDynamic);
+            ((ManagedTaskQueue*)TaskQueueInterface_GetInstance())->TaskQueueInterface_QueueCellTransformChildTask(pkDynamic);
             if (bThreaded && static_cast<unsigned char>(kData.pad3))
-                RunWithLock(pkDynamic);
+                TESObjectCELL_QueueParticleUpdate(pkDynamic);
             if (bThreaded && static_cast<unsigned char>(kData.pad4))
-                ((ManagedTaskQueue*)FUN_004537b0())->TaskQueueInterface_QueueMorphControllerUpdate(pkDynamic);
+                ((ManagedTaskQueue*)TaskQueueInterface_GetInstance())->TaskQueueInterface_QueueMorphControllerUpdate(pkDynamic);
         }
     }
     if ((*reinterpret_cast<short*>(formData + 0x86)) > 0 && TESObjectCELL_All3DWithVisibleDistantLoaded() && TESObjectCELL_ShouldDisplayHighDetail())
         TESObjectCELL_FadeToHighDetail();
-    if ((*reinterpret_cast<bool*>(formData + 0xAE)) && FUN_0054ddd0() && GetByteAtOffset38() == 6)
+    if ((*reinterpret_cast<bool*>(formData + 0xAE)) && TESObjectCELL_GetWorldSpace() && GetByteAtOffset38() == 6)
     {
         (*reinterpret_cast<bool*>(formData + 0xAC)) = true;
         (*reinterpret_cast<bool*>(formData + 0xAA)) = false;
         (*reinterpret_cast<bool*>(formData + 0xAB)) = false;
-        if (FUN_0054ddd0())
-            FUN_0054ddd0()->FUN_00586170()->BGSTerrainManager_SetNeedsImmediateUpdate(1);
+        if (TESObjectCELL_GetWorldSpace())
+            TESObjectCELL_GetWorldSpace()->TESWorldSpace_GetTerrainManager()->BGSTerrainManager_SetNeedsImmediateUpdate(1);
         (*reinterpret_cast<bool*>(formData + 0xAE)) = false;
     }
     if ((*reinterpret_cast<bool*>(formData + 0xAA)))
     {
-        if (DAT_0118b698 * DAT_0118b694 <= (*reinterpret_cast<float*>(formData + 0xA4)))
+        if (DAT_0118b698 * TESObjectCELL_fLodFadeTime <= (*reinterpret_cast<float*>(formData + 0xA4)))
         {
-            if (FUN_0054ddd0() && !(*reinterpret_cast<bool*>(formData + 0xAC)))
-                FUN_0054ddd0()->FUN_00586170()->BGSTerrainManager_SetNeedsImmediateUpdate(1);
+            if (TESObjectCELL_GetWorldSpace() && !(*reinterpret_cast<bool*>(formData + 0xAC)))
+                TESObjectCELL_GetWorldSpace()->TESWorldSpace_GetTerrainManager()->BGSTerrainManager_SetNeedsImmediateUpdate(1);
             (*reinterpret_cast<bool*>(formData + 0xAC)) = true;
             (*reinterpret_cast<bool*>(formData + 0xAA)) = false;
             (*reinterpret_cast<bool*>(formData + 0xAB)) = false;
         }
-        (*reinterpret_cast<float*>(formData + 0xA4)) += DAT_011f6394.FUN_0084d030();
+        (*reinterpret_cast<float*>(formData + 0xA4)) += appTimer.FUN_0084d030();
     }
     if ((*reinterpret_cast<CellLoadedData**>(formData + 0xA0)))
     {
@@ -948,14 +948,14 @@ void CellUpdateAccess::TESObjectCELL_UpdateManagedNodes(float afTime, bool abLar
                     NiUpdateData kNodeData(afTime, false, bThreaded);
                     pkNode->UpdateDownwardPass(kNodeData, 0);
                     if (static_cast<unsigned char>(kNodeData.pad5))
-                        FUN_00450b80(0)->FUN_00b5d9f0(pkNode, 1);
-                    if (*DAT_011c3ea4.Setting_Int() > 1)
+                        BSShaderManager_GetShadowSceneNode(0)->TaskQueueInterface_QueueObjectUpdate_2(pkNode, 1);
+                    if (*iNumHWThreads_View.Setting_Int() > 1)
                     {
-                        ((ManagedTaskQueue*)FUN_004537b0())->TaskQueueInterface_QueueCellTransformChildTask(pkNode);
+                        ((ManagedTaskQueue*)TaskQueueInterface_GetInstance())->TaskQueueInterface_QueueCellTransformChildTask(pkNode);
                         if (bThreaded && static_cast<unsigned char>(kNodeData.pad3))
-                            RunWithLock(pkNode);
+                            TESObjectCELL_QueueParticleUpdate(pkNode);
                         if (bThreaded && static_cast<unsigned char>(kNodeData.pad4))
-                            ((ManagedTaskQueue*)FUN_004537b0())->TaskQueueInterface_QueueMorphControllerUpdate(pkNode);
+                            ((ManagedTaskQueue*)TaskQueueInterface_GetInstance())->TaskQueueInterface_QueueMorphControllerUpdate(pkNode);
                     }
                 }
             }
@@ -967,22 +967,22 @@ void CellUpdateAccess::TESObjectCELL_UpdateManagedNodes(float afTime, bool abLar
             {
                 KeyRefView* pkKeyNew = 0;
                 NodeView* pkActorNode = 0;
-                (*reinterpret_cast<CellLoadedData**>(formData + 0xA0))->kActors.FUN_006b7f20(pvPos, pkKeyNew, pkActorNode);
+                (*reinterpret_cast<CellLoadedData**>(formData + 0xA0))->kActors.ImpactSwap_AddSwappedImpactData(pvPos, pkKeyNew, pkActorNode);
                 if (pkActorNode && pkActorNode->NiAVObject_GetParent() != pkDynamic)
                 {
-                    if (pkKeyNew->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x25 && !NodeInFrustum(pkActorNode, BSTreeManager_GetCamera()))
+                    if (pkKeyNew->BGSSaveFormBuffer_GetForm()->TESForm_GetFormType() == 0x25 && !NodeInFrustum(pkActorNode, BSTreeManager_GetCamera()))
                         continue;
                     NiUpdateData kActorData(afTime, false, bThreaded);
                     pkActorNode->UpdateDownwardPass(kActorData, 0);
                     if (static_cast<unsigned char>(kActorData.pad5))
-                        FUN_00450b80(0)->FUN_00b5d9f0(pkActorNode, 1);
-                    if (*DAT_011c3ea4.Setting_Int() > 1)
+                        BSShaderManager_GetShadowSceneNode(0)->TaskQueueInterface_QueueObjectUpdate_2(pkActorNode, 1);
+                    if (*iNumHWThreads_View.Setting_Int() > 1)
                     {
-                        ((ManagedTaskQueue*)FUN_004537b0())->TaskQueueInterface_QueueCellTransformChildTask(pkActorNode);
+                        ((ManagedTaskQueue*)TaskQueueInterface_GetInstance())->TaskQueueInterface_QueueCellTransformChildTask(pkActorNode);
                         if (bThreaded && static_cast<unsigned char>(kActorData.pad3))
-                            RunWithLock(pkActorNode);
+                            TESObjectCELL_QueueParticleUpdate(pkActorNode);
                         if (bThreaded && static_cast<unsigned char>(kActorData.pad4))
-                            ((ManagedTaskQueue*)FUN_004537b0())->TaskQueueInterface_QueueMorphControllerUpdate(pkActorNode);
+                            ((ManagedTaskQueue*)TaskQueueInterface_GetInstance())->TaskQueueInterface_QueueMorphControllerUpdate(pkActorNode);
                     }
                 }
             }
@@ -991,11 +991,11 @@ void CellUpdateAccess::TESObjectCELL_UpdateManagedNodes(float afTime, bool abLar
             {
                 LightForm* pkForm = 0;
                 NiColor* pkUnused = 0;
-                (*reinterpret_cast<CellLoadedData**>(formData + 0xA0))->kColors.FUN_006b7f20(pvPos, pkForm, pkUnused);
+                (*reinterpret_cast<CellLoadedData**>(formData + 0xA0))->kColors.ImpactSwap_AddSwappedImpactData(pvPos, pkForm, pkUnused);
                 if (pkForm)
                 {
                     NiColor* pkColorPos = pkForm->GetColor();
-                    switch (pkForm->FUN_00401170())
+                    switch (pkForm->TESForm_GetFormType())
                     {
                     case 0x1e: {
                         LightForm* pkLightTmp = pkForm;
@@ -1013,14 +1013,14 @@ void CellUpdateAccess::TESObjectCELL_UpdateManagedNodes(float afTime, bool abLar
                             pkWeather = dynamic_cast<TESWeather*>(TESForm_GetFormByNumericID(0x15e));
                         if (pkWeather)
                         {
-                            Sky* pkSky = FUN_0046dd00();
+                            Sky* pkSky = Sky_GetInstance();
                             SkyColorData kSkyDataOut;
                             float fBlendRes;
                             int iIndexNew;
                             pkSky->FillColorBlend(&kSkyDataOut, pkWeather, 1.0f, &fBlendRes, &iIndexNew);
                             pkSky->FillColorBlendColors(&kSkyDataOut, pkWeather, 0, 4, &fBlendRes, &iIndexNew);
-                            float fValue = pkSky->Sky_GetFlash() * *DAT_011ccccc.Setting_Float_00403e20();
-                            pkSky->SetColor_0063c690(pkColorPos, &kSkyDataOut, fValue);
+                            float fValue = pkSky->Sky_GetFlash() * *fWeatherFlashDirectional.Setting_Float_2();
+                            pkSky->Sky_SetColor(pkColorPos, &kSkyDataOut, fValue);
                         }
                         break;
                     }
@@ -1032,16 +1032,16 @@ void CellUpdateAccess::TESObjectCELL_UpdateManagedNodes(float afTime, bool abLar
             {
                 MapRefView* pkLightRefTmp = 0;
                 void* pvLightData = 0;
-                (*reinterpret_cast<CellLoadedData**>(formData + 0xA0))->kMapReferences.FUN_006b7f20(pvPos, pkLightRefTmp, pvLightData);
+                (*reinterpret_cast<CellLoadedData**>(formData + 0xA0))->kMapReferences.ImpactSwap_AddSwappedImpactData(pvPos, pkLightRefTmp, pvLightData);
                 if (pvLightData)
                 {
-                    NiColor kColor = DAT_011a9b7c;
-                    LightForm* pkSource = pkLightRefTmp->FUN_00569580();
+                    NiColor kColor = NiColor_WHITE;
+                    LightForm* pkSource = pkLightRefTmp->TESObjectREFR_GetEmittanceSource();
                     if (!pkSource)
-                        pkSource = ((PlayerLightView*)DAT_011dea3c)->PlayerCharacter_GetCurrentRegion();
+                        pkSource = ((PlayerLightView*)crt_pPlayer)->PlayerCharacter_GetCurrentRegion();
                     if (pkSource)
                     {
-                        switch (pkSource->FUN_00401170())
+                        switch (pkSource->TESForm_GetFormType())
                         {
                         case 0x1e: {
                             LightForm* pkLightTmp = pkSource;
@@ -1059,20 +1059,20 @@ void CellUpdateAccess::TESObjectCELL_UpdateManagedNodes(float afTime, bool abLar
                                 pkWeather = dynamic_cast<TESWeather*>(TESForm_GetFormByNumericID(0x15e));
                             if (pkWeather)
                             {
-                                Sky* pkSky = FUN_0046dd00();
+                                Sky* pkSky = Sky_GetInstance();
                                 SkyColorData kSkyDataOut;
                                 float fBlendRes;
                                 int iIndexNew;
                                 pkSky->FillColorBlend(&kSkyDataOut, pkWeather, 1.0f, &fBlendRes, &iIndexNew);
                                 pkSky->FillColorBlendColors(&kSkyDataOut, pkWeather, 0, 4, &fBlendRes, &iIndexNew);
-                                float fValue = pkSky->Sky_GetFlash() * *DAT_011ccccc.Setting_Float_00403e20();
-                                pkSky->SetColor_0063c690(&kColor, &kSkyDataOut, fValue);
+                                float fValue = pkSky->Sky_GetFlash() * *fWeatherFlashDirectional.Setting_Float_2();
+                                pkSky->Sky_SetColor(&kColor, &kSkyDataOut, fValue);
                             }
                             break;
                         }
                         }
                     }
-                    if (pkLightRefTmp->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x1e)
+                    if (pkLightRefTmp->BGSSaveFormBuffer_GetForm()->TESForm_GetFormType() == 0x1e)
                     {
                         BaseLight* pkBaseRes = pkLightRefTmp->BGSSaveFormBuffer_GetForm();
                         unsigned int uiBaseColor = pkBaseRes->FUN_005e3fc0();

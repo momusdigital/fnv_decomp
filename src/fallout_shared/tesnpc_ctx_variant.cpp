@@ -25,7 +25,7 @@ extern PlayerCharacter* g_thePlayer;
 class ActorAnimData
 {
 public:
-    NiControllerManager* GetControllerManager_00496940();
+    NiControllerManager* Animation_GetControllerManager();
 };
 // The shared FaceGenMatrix omits the checked row-element accessor (0x0060b370).
 // This method-only adapter retains that API without duplicating matrix storage.
@@ -38,15 +38,15 @@ struct FaceGenCoordinateValue
 class FaceGenCoordinateBasis
 {
 public:
-    FaceGenCoordinateValue ForwardCall_0060b370(unsigned int, unsigned int);
+    FaceGenCoordinateValue FR2MatrixVTC_OperatorIndex(unsigned int, unsigned int);
 };
 
-class Helper009f8770
+class TESForm_View104 // src: XBOX_RETAIL_PDB 0x822cb810 (old: Helper009f8770)
 {
   public:
     void TESForm_LoadGameDataOLD(void* apDst, int aiSize);
 };
-class FUN_00484d40_Host
+class TESForm_View64 // src: XBOX_DEBUG_PDB 0x82593da8 (old: FUN_00484d40_Host)
 {
   public:
     void TESForm_LoadNumericID(unsigned int* apFormID, int aiSize);
@@ -56,28 +56,28 @@ class FUN_009611e0_shell
   public:
     int NiAVObject_GetParent();
 };
-class FUN_006141f0_shell
+class TESRace_View9 // src: XBOX_RETAIL_PDB 0x824219c0 (old: FUN_006141f0_shell)
 {
   public:
     void TESRace_GetFaceGenData(TESActorBase* apNPC, void* arNpcData, SEX aeSex, bool abNoModTextures);
 };
-class FUN_004eaf60_shell
+class PlayerCharacter_View69 // src: XBOX_DEBUG_PDB 0x8262b518 (old: FUN_004eaf60_shell)
 {
   public:
     bool PlayerCharacter_Is3rdPerson();
 };
-class FUN_0043c610_shell
+class QueuedFile_View4 // src: XBOX_DEBUG_PDB 0x824fd158 (old: FUN_0043c610_shell)
 {
   public:
-    void RunVirtualMethod28();
+    void QueuedFile_Finish();
 };
 class GlobalObject_0040c150
 {
   public:
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern GlobalObject_0040c150 g_011d2b38, g_011d2718, g_011d3e44;
-extern bool DAT_011c5cb4;
+extern GlobalObject_0040c150 sNPCModelBeast, sNPCModelFemale, sNPCModelMale; // src: XBOX_RETAIL_PDB 0x8301ae2c (old: g_011d2b38)
+extern bool bBipedAnimUpdateSkins; // src: XBOX_RETAIL_PDB 0x830661e8 (old: DAT_011c5cb4)
 int __fastcall Character_GetBiped(char* apRef);
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 void FNV_Warning(const char* apFormat, ...);
@@ -95,12 +95,12 @@ class PlayerFace
     void PlayerCharacter_SetFirstPerson(bool abFirst);
     void PlayerCharacter_Setup3rdPerson3D(NiNode* apNode, bool abFlag);
 };
-class FUN_005dd590
+class FaceGenNpcData // src: XBOX_DEBUG_PDB 0x8279f368 (old: FUN_005dd590)
 {
   public:
     int data[0x3c];
-    FUN_005dd590();
-    ~FUN_005dd590();
+    FaceGenNpcData();
+    ~FaceGenNpcData();
 };
 class FaceGenPaletteEntry
 {
@@ -137,10 +137,10 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
                 for (unsigned int c = 0; c < uiNumCols; c++)
                 {
                     float fValue;
-                    ((Helper009f8770*)this)->TESForm_LoadGameDataOLD(&fValue, 4);
-                    if (*((FaceGenCoordinateBasis*)&m_kFaceGenCoordinates[i][j])->ForwardCall_0060b370(r, c).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() != fValue)
+                    ((TESForm_View104*)this)->TESForm_LoadGameDataOLD(&fValue, 4);
+                    if (*((FaceGenCoordinateBasis*)&m_kFaceGenCoordinates[i][j])->FR2MatrixVTC_OperatorIndex(r, c).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() != fValue)
                     {
-                        *(float*)((FaceGenCoordinateBasis*)&m_kFaceGenCoordinates[i][j])->ForwardCall_0060b370(r, c).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() = fValue;
+                        *(float*)((FaceGenCoordinateBasis*)&m_kFaceGenCoordinates[i][j])->FR2MatrixVTC_OperatorIndex(r, c).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() = fValue;
                         bChanged = true;
                     }
                 }
@@ -153,7 +153,7 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
     else
         FNV_Warning("MODELS: %s has a bad current race when loading facegen", TESFullName::GetFullName());
     unsigned int uiNewRace;
-    ((FUN_00484d40_Host*)this)->TESForm_LoadNumericID(&uiNewRace, 4);
+    ((TESForm_View64*)this)->TESForm_LoadNumericID(&uiNewRace, 4);
     TESRace* pRace = dynamic_cast<TESRace*>(TESForm_GetFormByNumericID(uiNewRace));
     if (uiNewRace && !pRace)
         FNV_Warning("MODELS: NPC %s could not find race %08X", TESFullName::GetFullName(), uiNewRace);
@@ -166,7 +166,7 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
     else
         FNV_Warning("MODELS: %s has a bad new race when loading facegen", TESFullName::GetFullName());
     unsigned int uiNewHairFormID;
-    ((FUN_00484d40_Host*)this)->TESForm_LoadNumericID(&uiNewHairFormID, 4);
+    ((TESForm_View64*)this)->TESForm_LoadNumericID(&uiNewHairFormID, 4);
     TESHair* pReadHair = dynamic_cast<TESHair*>(TESForm_GetFormByNumericID(uiNewHairFormID));
     if (uiNewHairFormID && !pReadHair)
         FNV_Warning("MODELS: NPC %s could not find hair %08X", TESFullName::GetFullName(), uiNewHairFormID);
@@ -174,7 +174,7 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
         bChanged = true;
     m_pHair = pReadHair;
     unsigned int uiEyes;
-    ((FUN_00484d40_Host*)this)->TESForm_LoadNumericID(&uiEyes, 4);
+    ((TESForm_View64*)this)->TESForm_LoadNumericID(&uiEyes, 4);
     TESEyes* pCurEyeForm = dynamic_cast<TESEyes*>(TESForm_GetFormByNumericID(uiEyes));
     if (uiEyes && !pCurEyeForm)
         FNV_Warning("MODELS: NPC %s could not find eyes %08X", TESFullName::GetFullName(), uiEyes);
@@ -182,15 +182,15 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
         bChanged = true;
     m_pEyes = pCurEyeForm;
     float fScaleMultiplier;
-    ((Helper009f8770*)this)->TESForm_LoadGameDataOLD(&fScaleMultiplier, 4);
+    ((TESForm_View104*)this)->TESForm_LoadGameDataOLD(&fScaleMultiplier, 4);
     unsigned int uiCurHairColor;
-    ((Helper009f8770*)this)->TESForm_LoadGameDataOLD(&uiCurHairColor, 4);
+    ((TESForm_View104*)this)->TESForm_LoadGameDataOLD(&uiCurHairColor, 4);
     if (m_fHairLength != fScaleMultiplier || iHairColor != uiCurHairColor)
         bChanged = true;
     m_fHairLength = fScaleMultiplier;
     iHairColor = uiCurHairColor;
     bool bLoadedFemale;
-    ((Helper009f8770*)this)->TESForm_LoadGameDataOLD(&bLoadedFemale, 1);
+    ((TESForm_View104*)this)->TESForm_LoadGameDataOLD(&bLoadedFemale, 1);
     if (TESActorBaseData::GetFlag(1) != bLoadedFemale)
         bChanged = true;
     TESActorBaseData::UpdateFlagBit(1, bLoadedFemale, true);
@@ -206,9 +206,9 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
             {
                 NiControllerManager* pAnimManager = 0;
                 if (apCharacter->Actor_GetAnimation() &&
-                    ((ActorAnimData*)apCharacter->Actor_GetAnimation())->GetControllerManager_00496940())
+                    ((ActorAnimData*)apCharacter->Actor_GetAnimation())->Animation_GetControllerManager())
                     pAnimManager = (NiControllerManager*)((ActorAnimData*)apCharacter->Actor_GetAnimation())
-                                       ->GetControllerManager_00496940()
+                                       ->Animation_GetControllerManager()
                                        ->GetStringAtOffset();
                 NiControllerManager* pkManager = pAnimManager;
                 // TESObjectREFR slots 0x1B0 and 0x1AC return the face and head roots.
@@ -230,8 +230,8 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
                 UpdateBodyModel(apCharacter, (BipedAnim*)Character_GetBiped((char*)apCharacter));
             if ((NiNode*)apCharacter->vfn_1ac(false) && (NiNode*)apCharacter->vfn_1b0(false))
             {
-                FUN_005dd590 kData;
-                ((FUN_006141f0_shell*)GetFormRace())->TESRace_GetFaceGenData(this, &kData, SEX_SEX_MALE, false);
+                FaceGenNpcData kData;
+                ((TESRace_View9*)GetFormRace())->TESRace_GetFaceGenData(this, &kData, SEX_SEX_MALE, false);
                 BSFaceGenManager_PrepareHeadForShaders((NiNode*)apCharacter->vfn_1ac(false), &kData);
                 BSFaceGenManager_PrepareHeadForShaders((NiNode*)apCharacter->vfn_1b0(false), &kData);
             }
@@ -240,7 +240,7 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
         {
             NiNode* pParent = 0;
             ResetFaceGen();
-            bool bWasFirstPerson = ((FUN_004eaf60_shell*)g_thePlayer)->PlayerCharacter_Is3rdPerson();
+            bool bWasFirstPerson = ((PlayerCharacter_View69*)g_thePlayer)->PlayerCharacter_Is3rdPerson();
             ((PlayerFace*)g_thePlayer)->PlayerCharacter_SetFirstPerson(false);
             if (pNode && bPrevHadRace != bNowHasRace)
             {
@@ -248,25 +248,25 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
                 ((FaceRefr*)apCharacter)->TESObjectREFR_Set3D(0, true);
             }
             if (bNowHasRace)
-                SetModelFilePath(g_011d2b38.FUN_00403df0());
+                SetModelFilePath(sNPCModelBeast.Setting_String_2());
             else if (TESActorBase::GetSex() == SEX_SEX_FEMALE)
-                SetModelFilePath(g_011d2718.FUN_00403df0());
+                SetModelFilePath(sNPCModelFemale.Setting_String_2());
             else
-                SetModelFilePath(g_011d3e44.FUN_00403df0());
+                SetModelFilePath(sNPCModelMale.Setting_String_2());
             if (pParent)
             {
-                DAT_011c5cb4 = true;
+                bBipedAnimUpdateSkins = true;
                 NiNode* pNew3D = ((FaceRefr*)apCharacter)->Actor_Load3D(false);
                 if (!(NiNode*)apCharacter->vfn_1b0(false) && !(NiNode*)apCharacter->vfn_1ac(false))
                 {
                     TESNPC* m_pActorBaseFormItem = (TESNPC*)apCharacter->GetActorBase();
                     QHeadLocal kHead(m_pActorBaseFormItem, 0);
                     kHead.QueuedHead_Run();
-                    ((FUN_0043c610_shell*)&kHead)->RunVirtualMethod28();
+                    ((QueuedFile_View4*)&kHead)->QueuedFile_Finish();
                     kHead.QueuedHead_Attach(apCharacter, Character_GetBiped((char*)apCharacter));
                 }
                 pParent->AttachChildInAvailableSlot((NiAVObject*)pNew3D, true);
-                DAT_011c5cb4 = false;
+                bBipedAnimUpdateSkins = false;
                 if (apCharacter == (Actor*)g_thePlayer)
                     ((PlayerFace*)g_thePlayer)->PlayerCharacter_Setup3rdPerson3D(pNew3D, false);
                 apCharacter->AnimateNiNode();
@@ -326,10 +326,10 @@ struct ListT
     virtual void y37();
     virtual void y38();
     virtual ElemT* v39(const NiFixedString&);
-    unsigned int FUN_0043b480();
-    ElemT* FUN_0043b4a0(unsigned int);
+    unsigned int NiNode_GetArrayCount();
+    ElemT* NiNode_GetAt(unsigned int);
     NiObjectNET* FUN_0050d100();
-    int FUN_00a59d30(int);
+    int NiAVObject_GetProperty(int);
     void NiAVObject_RemoveProperty(int);
     void NiAVObject_AttachProperty(void*);
 };
@@ -346,31 +346,31 @@ struct ElemT
     virtual PartT* v7();
     NiFixedString& GetName();
 };
-struct FUN_00633c90
+struct NiPointer_View3 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: FUN_00633c90)
 {
-    FUN_00633c90(int);
-    ~FUN_00633c90();
+    NiPointer_View3(int);
+    ~NiPointer_View3();
     ListT* Modelloader_GetReferencedThis();
     void FUN_0066b0d0(PartT*);
     int f0;
 };
-struct FUN_004037b0
+struct BSStringT_View4 // src: XBOX_DEBUG_PDB 0x824a5118 (old: FUN_004037b0)
 {
-    FUN_004037b0();
-    ~FUN_004037b0();
+    BSStringT_View4();
+    ~BSStringT_View4();
     void* Modelloader_GetReferencedThis();
     int f0;
     int f4;
 };
 #include "../../include/NiMemObject.h"
 // NiMemObject's operator delete (0x00aa1460) takes the size; the shared header also declares a one-argument form.
-struct FUN_00a6aa40 : NiMemObject
+struct NiTexturingProperty_View : NiMemObject // src: XBOX_DEBUG_PDB 0x8263acf0 (old: FUN_00a6aa40)
 {
     static void operator delete(void*, unsigned int);
-    FUN_00a6aa40();
+    NiTexturingProperty_View();
     void SetBaseTexture(void*);
-    void FUN_004f3200(int);
-    void FUN_0060aeb0(int);
+    void NiTexturingProperty_SetBaseClampMode(int);
+    void NiTexturingProperty_SetBaseFilterMode(int);
     int f00;
     int f04;
     int f08;
@@ -386,16 +386,16 @@ struct FUN_00a6aa40 : NiMemObject
 };
 struct MgrT
 {
-    void FUN_004568c0(void*, FUN_00633c90*, int, int);
+    void TES_CreateTextureImage(void*, NiPointer_View3*, int, int);
 };
-extern MgrT* DAT_011dea10;
+extern MgrT* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 extern char DAT_0104aac0;
 extern char DAT_0104aab0;
 extern char DAT_0104aa80;
 extern char DAT_0104a64c;
 int __cdecl BSstrcmp(char const*, char const*);
 void __cdecl BSStringT_char_SPrintF(void*, const char*, ...);
-void __cdecl FUN_00b57e30(void*, int, int);
+void __cdecl BSShaderManager_PrepareObject(void*, int, int);
 // @fnv 0x0060a950
 // src: XBOX_PDB 0x0060a950
 // pdb: TESNPC::SwapEyes | TESNPC.obj | retail, upstream name already matches, high
@@ -403,17 +403,17 @@ void __cdecl FUN_00b57e30(void*, int, int);
 // pdb locals: pobj, spLeftEye, spRightEye, isizeArray, ichild, filename, sptexBase, ptexprop, pstateleft, pstateright, pshaderpropLightingLeft, pshadeleft, pshaderight, pshaderpropLightingRight
 void TESNPC::SwapEyes(TESEyes* apSwapToEyes)
 {
-    FUN_00633c90 a(0);
-    FUN_00633c90 eye(0);
+    NiPointer_View3 a(0);
+    NiPointer_View3 eye(0);
     ElemT* cur;
-    if (((FUN_00633c90*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis())
+    if (((NiPointer_View3*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis())
     {
         long count;
-        count = ((FUN_00633c90*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis()->FUN_0043b480();
+        count = ((NiPointer_View3*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis()->NiNode_GetArrayCount();
         unsigned int ptr;
         for (ptr = 0; ptr < count; ptr++)
         {
-            cur = ((FUN_00633c90*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis()->FUN_0043b4a0(ptr);
+            cur = ((NiPointer_View3*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis()->NiNode_GetAt(ptr);
             if (BSstrcmp((const char*)cur->GetName(), &DAT_0104aac0) == 0)
                 a.FUN_0066b0d0(cur->v7());
             if (BSstrcmp((const char*)cur->GetName(), &DAT_0104aab0) == 0)
@@ -421,13 +421,13 @@ void TESNPC::SwapEyes(TESEyes* apSwapToEyes)
         }
         if (a.Modelloader_GetReferencedThis() && eye.Modelloader_GetReferencedThis())
         {
-            FUN_004037b0 p40;
+            BSStringT_View4 p40;
             if (apSwapToEyes)
                 BSStringT_char_SPrintF(&p40, &DAT_0104a64c, apSwapToEyes->TESTexture::GetTextureResourceName());
             else
                 BSStringT_char_SPrintF(&p40, &DAT_0104aa80);
-            FUN_00633c90 c(0);
-            DAT_011dea10->FUN_004568c0(p40.Modelloader_GetReferencedThis(), &c, 0, 0);
+            NiPointer_View3 c(0);
+            g_tes->TES_CreateTextureImage(p40.Modelloader_GetReferencedThis(), &c, 0, 0);
             if (c.Modelloader_GetReferencedThis())
             {
                 NiObjectNET* x;
@@ -452,24 +452,24 @@ void TESNPC::SwapEyes(TESEyes* apSwapToEyes)
                         return;
                     }
                 }
-                FUN_00a6aa40* p44;
-                p44 = new FUN_00a6aa40;
+                NiTexturingProperty_View* p44;
+                p44 = new NiTexturingProperty_View;
                 p44->SetBaseTexture(c.Modelloader_GetReferencedThis());
-                p44->FUN_004f3200(3);
-                p44->FUN_0060aeb0(2);
-                if (a.Modelloader_GetReferencedThis()->FUN_00a59d30(5))
+                p44->NiTexturingProperty_SetBaseClampMode(3);
+                p44->NiTexturingProperty_SetBaseFilterMode(2);
+                if (a.Modelloader_GetReferencedThis()->NiAVObject_GetProperty(5))
                     a.Modelloader_GetReferencedThis()->NiAVObject_RemoveProperty(5);
                 a.Modelloader_GetReferencedThis()->NiAVObject_AttachProperty(p44);
-                if (eye.Modelloader_GetReferencedThis()->FUN_00a59d30(5))
+                if (eye.Modelloader_GetReferencedThis()->NiAVObject_GetProperty(5))
                     eye.Modelloader_GetReferencedThis()->NiAVObject_RemoveProperty(5);
                 eye.Modelloader_GetReferencedThis()->NiAVObject_AttachProperty(p44);
             }
         }
-        cur = ((FUN_00633c90*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis()->v39(NiFixedString((const char*)&DAT_0104aac0));
+        cur = ((NiPointer_View3*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis()->v39(NiFixedString((const char*)&DAT_0104aac0));
         if (cur)
-            FUN_00b57e30(cur, 0, 0);
-        cur = ((FUN_00633c90*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis()->v39(NiFixedString((const char*)&DAT_0104aab0));
+            BSShaderManager_PrepareObject(cur, 0, 0);
+        cur = ((NiPointer_View3*)&m_pkPrimaryFaceGenNode)->Modelloader_GetReferencedThis()->v39(NiFixedString((const char*)&DAT_0104aab0));
         if (cur)
-            FUN_00b57e30(cur, 0, 0);
+            BSShaderManager_PrepareObject(cur, 0, 0);
     }
 }

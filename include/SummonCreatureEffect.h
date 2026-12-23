@@ -22,8 +22,8 @@ public:
     virtual void Start();
     virtual void Finish();
 
-    void FUN_00828590();
-    void* FUN_00828560(unsigned int flags);
+    void SummonCreatureEffect_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
     SummonOwner* GetSummoner();
     void Unsummon();
     SummonCreatureEffect* CloneObject();
@@ -36,11 +36,11 @@ public:
     void LimitPlayerSummonedCreatures();
     void CleanupSummonedCreature();
     void LoadAssociatedItemEffect(Actor* apActor);
-    void Start_008287e0();
-    void Update_00828ba0(int afSecondsElapsed);
-    unsigned short __thiscall GetSaveSize_00829720(Actor* apActor);
-    void SaveGame_008297a0(int apActor);
-    void InitLoadGame_00829900(void* apActor);
+    void SummonCreatureEffect_Start();
+    void SummonCreatureEffect_Update(int afSecondsElapsed);
+    unsigned short __thiscall SummonCreatureEffect_GetSaveSize(Actor* apActor);
+    void SummonCreatureEffect_SaveGame(int apActor);
+    void SummonCreatureEffect_InitLoadGame(void* apActor);
 
     Actor* pSummonedCreature; // src: XBOX_RETAIL_PDB +0x4c (old: unk4C)
     unsigned char bTargetSet; // src: XBOX_RETAIL_PDB +0x50 (old: unk50)

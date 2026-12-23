@@ -57,22 +57,23 @@ struct E014D0MemoryRouter
 
 extern "C" E014D0MemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00e014d0
+struct hkMemoryMeshShape_View // src: XBOX_RETAIL_PDB 0x82b08250 (old: FUN_00e014d0)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00e014d0();
-    virtual ~FUN_00e014d0();
+    hkMemoryMeshShape_View();
+    virtual ~hkMemoryMeshShape_View();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00e014d0* b = static_cast<FUN_00e014d0*>(p);
+        hkMemoryMeshShape_View* b = static_cast<hkMemoryMeshShape_View*>(p);
         hkMemoryRouter_getInstance().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // @fnv 0x00e014d0
+// src: XBOX_RETAIL_PDB 0x82b08250
 // pdb: hkMemoryMeshShape::`scalar deleting destructor' | hkMemoryMeshShapeClass.obj | retail, vtable slot, high
-FUN_00e014d0::FUN_00e014d0()
+hkMemoryMeshShape_View::hkMemoryMeshShape_View()
 {}

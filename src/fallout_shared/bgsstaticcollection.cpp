@@ -77,32 +77,33 @@ struct B2_4fe
     ~B2_4fe();
     virtual void v2();
 };
-struct FUN_004fe260 : B1_4fe, B2_4fe
+struct BGSStaticCollection_View2 : B1_4fe, B2_4fe // src: XBOX_RETAIL_PDB 0x82327ea8 (old: FUN_004fe260)
 {
-    FUN_004fe260();
+    BGSStaticCollection_View2();
 };
 // Constructs the object and sets its form type to 0x21 via SetFormType.
 // @fnv 0x004fe260
+// src: XBOX_RETAIL_PDB 0x82327ea8
 // pdb: BGSStaticCollection::BGSStaticCollection | BGSStaticCollection.obj | retail, call graph, high
-FUN_004fe260::FUN_004fe260()
+BGSStaticCollection_View2::BGSStaticCollection_View2()
 {
     SetFormType(0x21);
 }
 
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M(void);
 };
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void M(void);
 };
-struct S_0048a520
+struct TESModelTextureSwap_View7 // src: XBOX_RETAIL_PDB 0x822d1968 (old: S_0048a520)
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
 
-struct FUN_004fe520_shell
+struct BGSStaticCollection_View3 // src: XBOX_RETAIL_PDB 0x82328090 (old: FUN_004fe520_shell)
 {
     void BGSStaticCollection_Save(void);
 };
@@ -111,25 +112,26 @@ struct FUN_004fe520_shell
 // @fnv 0x004fe520
 // src: XBOX_PDB 0x004fe520
 // pdb: BGSStaticCollection::Save | BGSStaticCollection.obj | retail, upstream name already matches, high
-void __thiscall FUN_004fe520_shell::BGSStaticCollection_Save(void)
+void __thiscall BGSStaticCollection_View3::BGSStaticCollection_Save(void)
 {
-    ((FUN_004855a0*)this)->M();
-    ((S_0048a520*)((char*)this + 0x30))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    ((FUN_00485680*)this)->M();
+    ((TESForm_View70*)this)->M();
+    ((TESModelTextureSwap_View7*)((char*)this + 0x30))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    ((TESForm_View71*)this)->M();
 }
 
 struct Dummy
 {
-    void FUN_004fe310();
-    void* FUN_004fe2e0(unsigned int);
+    void BGSStaticCollection_Destructor();
+    void* BGSStaticCollection_ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_004fe310, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BGSStaticCollection_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x004fe2e0
+// src: XBOX_RETAIL_PDB 0x82328220
 // pdb: BGSStaticCollection::`scalar deleting destructor' | BGSStaticCollection.obj | retail, vtable slot, high
-void* Dummy::FUN_004fe2e0(unsigned int flags)
+void* Dummy::BGSStaticCollection_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004fe310();
+    BGSStaticCollection_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -139,7 +141,7 @@ struct FUN_005e78f0_t
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-struct FUN_004fe5a0_t
+struct BGSStaticCollection_View4 // src: XBOX_RETAIL_PDB 0x82328138 (old: FUN_004fe5a0_t)
 {
     void BGSStaticCollection_Copy(TESForm*);
 };
@@ -149,7 +151,7 @@ struct FUN_004fe5a0_t
 // pdb: BGSStaticCollection::Copy | BGSStaticCollection.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_004fe5a0_t::BGSStaticCollection_Copy(TESForm* apCopy)
+void BGSStaticCollection_View4::BGSStaticCollection_Copy(TESForm* apCopy)
 {
     BGSStaticCollection* pcopy = dynamic_cast<BGSStaticCollection*>(apCopy);
     if (!pcopy)
@@ -157,15 +159,16 @@ void FUN_004fe5a0_t::BGSStaticCollection_Copy(TESForm* apCopy)
     ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(pcopy);
 }
 
-struct FUN_004fe310 : B1_4fe, B2_4fe
+struct BGSStaticCollection_View : B1_4fe, B2_4fe // src: XBOX_DEBUG_PDB 0x82654900 (old: FUN_004fe310)
 {
     void BGSStaticCollection_ClearData();
-    ~FUN_004fe310();
+    ~BGSStaticCollection_View();
 };
 
 // @fnv 0x004fe310
+// src: XBOX_DEBUG_PDB 0x82654900
 // pdb: BGSStaticCollection::~BGSStaticCollection | BGSStaticCollection.obj | debug, object-file run extension, low
-FUN_004fe310::~FUN_004fe310()
+BGSStaticCollection_View::~BGSStaticCollection_View()
 {
     BGSStaticCollection_ClearData();
 }

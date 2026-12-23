@@ -174,11 +174,11 @@ __forceinline void hkVector4::normalize3()
     hkQuadReal lenInv = lengthInverse3(*this).broadcast();
     m_vComponents = _mm_mul_ps(lenInv, m_vComponents);
 }
-extern "C" hkVector4 DAT_01267e30;
+extern "C" hkVector4 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 inline const hkVector4& __cdecl hkVector4::getZero()
 {
 
-    return DAT_01267e30;
+    return hkVector4Zero;
 }
 inline const hkVector4& hkMatrix3::getColumn(int x) const
 {
@@ -318,8 +318,8 @@ __forceinline void HingeConstraintDrawer::drawHinge(hkpConstraintInstance* const
     hkTransform refLocalToWorld;
     hkTransform attLocalToWorld;
     hkpConstraintDrawer_updateCommonParameters(constraint, refLocalToWorld, attLocalToWorld);
-    m_vVectorAtOffset50.setTransformedPos_00c7f640(refLocalToWorld, hkVector4::getZero());
-    m_vVectorAtOffset40.setTransformedPos_00c7f640(attLocalToWorld, hkVector4::getZero());
+    m_vVectorAtOffset50.hkVector4_setTransformedPos(refLocalToWorld, hkVector4::getZero());
+    m_vVectorAtOffset40.hkVector4_setTransformedPos(attLocalToWorld, hkVector4::getZero());
     hkpConstraintDrawer_drawBodyFrames(id, tag);
     hkpConstraintDrawer_drawPivots(id, tag);
     const hkVector4* baseA = &lhinge->m_atoms.m_kLocalRotations.m_rotationA.getColumn(0);
@@ -340,7 +340,7 @@ __forceinline void HingeConstraintDrawer::drawHinge(hkpConstraintInstance* const
     {
         hkReal thetaMax = lhinge->getMaxAngularLimit();
         hkReal thetaMin = lhinge->getMinAngularLimit();
-        m_fAngularLimit.UpdateState_00de4950(getArcRadiusForDraw(), thetaMin, thetaMax, getNumArcSegmentsForDraw(),
+        m_fAngularLimit.hkDisplaySemiCircle_setParameters(getArcRadiusForDraw(), thetaMin, thetaMax, getNumArcSegmentsForDraw(),
                                      m_vVectorAtOffset50, axisInWorld, axisPerpInWorld);
         hkArray<hkDisplayGeometry*> geometry;
         geometry.setSize(1);

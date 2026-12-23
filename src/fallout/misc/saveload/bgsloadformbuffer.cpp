@@ -66,7 +66,7 @@ void BGSLoadFormBuffer::SkipData(SaveLoadFile* file, unsigned int size)
         file->BGSSaveLoadFile_SeekCurrent(iSize - size);
 }
 
-struct Dummy84eaf0
+struct BGSNumericIDIndex // src: XBOX_DEBUG_PDB 0x82b83b40 (old: Dummy84eaf0)
 {
     void ClearNumericIDIndex();
 };
@@ -81,7 +81,7 @@ struct Dummy864490
 // pdb: BGSSaveLoadFormHeader::BGSSaveLoadFormHeader | BGSLoadFormBuffer.obj | debug, upstream name already matches, high
 FormLoadContext* __fastcall BGSSaveLoadFormHeader_BGSSaveLoadFormHeader(FormLoadContext* apObject)
 {
-    reinterpret_cast<Dummy84eaf0*>(apObject)->ClearNumericIDIndex();
+    reinterpret_cast<BGSNumericIDIndex*>(apObject)->ClearNumericIDIndex();
     reinterpret_cast<FormChangeMask*>(reinterpret_cast<char*>(apObject) + 3)->FormChangeMask::FormChangeMask();
     reinterpret_cast<Dummy864490*>(reinterpret_cast<char*>(apObject) + 7)->MOVABLE_STATIC_DATA_MOVABLE_STATIC_DATA();
     *(reinterpret_cast<unsigned char*>(apObject) + 8) = 0;

@@ -47,12 +47,12 @@ struct S_00ddfcd0_Array
     S_00ddfcd0_Array() throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 };
-struct S_00ddfcd0_Obj : S_00ddfcd0_RefObj
+struct hkpUserShapeDisplayBuilder : S_00ddfcd0_RefObj // src: EXE 0x010d80a4 (old: S_00ddfcd0_Obj)
 {
     S_00ddfcd0_Array m_ppData;
-    S_00ddfcd0_Obj() throw()
+    hkpUserShapeDisplayBuilder() throw()
     {}
-    virtual ~S_00ddfcd0_Obj() throw();
+    virtual ~hkpUserShapeDisplayBuilder() throw();
 };
 S_00ddfcd0_RefObj* hkpUserShapeDisplayBuildercreate();
 

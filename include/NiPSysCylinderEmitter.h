@@ -17,8 +17,8 @@ public:
     void AppendShapeParams(StrArr* strings);
     void ComputeVolumeInitialPositionAndVelocity(NiTransform& emitterToPSys, NiPoint3& position, NiPoint3& kVelocity);  // rotates by the transform (0x00524c40), velocity by its m_Rotate
 
-    bool __thiscall IsEqual_00c1f9e0(NiAVObject* pkObject);
-    bool __thiscall FUN_00c31b80(NiAVObject* pkObject);
+    bool __thiscall NiPSysCylinderEmitter_IsEqual(NiAVObject* pkObject);
+    bool __thiscall NiPSysVolumeEmitter_IsEqual(NiAVObject* pkObject);
 
     float m_fEmitterRadius; // src: XBOX_RETAIL_PDB +0x58 (old: m_fCylinderRadius)
     float m_fEmitterHeight; // src: XBOX_RETAIL_PDB +0x5c (old: m_fCylinderHeight)

@@ -52,7 +52,7 @@ struct MemoryContextScope
     }
 };
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-char* __cdecl NiGetViewerString_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_9(const char*, float);
 extern const float DAT_01016248;
 extern const float DAT_01017870;
 extern const float DAT_0101b2d0;
@@ -111,13 +111,13 @@ void MouseSpringDiagnostic::bhkMouseSpringAction_GetViewerStrings(StrArr* apStri
     info.maxForce = DAT_0101b2d0;
     info.objectDamping = str_0101ffc0;
     bhkMouseSpringAction_CopyCinfo(&info);
-    str = NiGetViewerString_00a7d550("Damping", info.damping);
+    str = NiGetViewerString_9("Damping", info.damping);
     AppendString(apStrings, str);
-    str = NiGetViewerString_00a7d550("Elasticity", info.elasticity);
+    str = NiGetViewerString_9("Elasticity", info.elasticity);
     AppendString(apStrings, str);
-    str = NiGetViewerString_00a7d550("Object Damping", info.objectDamping);
+    str = NiGetViewerString_9("Object Damping", info.objectDamping);
     AppendString(apStrings, str);
-    str = NiGetViewerString_00a7d550("Max Force", info.maxForce);
+    str = NiGetViewerString_9("Max Force", info.maxForce);
     AppendString(apStrings, str);
 }
 
@@ -183,7 +183,7 @@ struct MouseSpringAction
     MouseSpringAction(const hkVector4& positionInRbLocal, const hkVector4& mousePositionInWorld, float springDamping,
                       float springElasticity, float objectDamping, void* rb, int appliedCallbacks);
     void hkpMouseSpringAction_setMaxRelativeForce(float fMaxRelativeForce);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 
     int unk08;
     int unk0C;
@@ -223,7 +223,7 @@ struct MouseSpringOwner
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -239,7 +239,7 @@ struct MouseSpringOwner
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -249,7 +249,7 @@ struct MouseSpringOwner
     virtual void RegisterAction(struct MouseSpringAction* pkAction);
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -276,6 +276,6 @@ void MouseSpringOwner::bhkMouseSpringAction_Init(MouseSpringInfo* arInfo)
         arInfo->m_fSpringElasticity, arInfo->m_fObjectDamping, arInfo->m_pkBody, 0);
     pkAction->hkpMouseSpringAction_setMaxRelativeForce(arInfo->m_fMaxRelativeForce);
     RegisterAction(pkAction);
-    pkAction->FUN_00c905b0();
+    pkAction->hkReferencedObject_removeReference();
     finish(arInfo);
 }

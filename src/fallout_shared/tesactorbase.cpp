@@ -37,7 +37,7 @@ extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 extern ProcessLists g_kProcessLists;
 extern PlayerCharacter* g_thePlayer;
-extern "C" void* DAT_01047670;
+extern "C" void* Reset3DMobIterator_vftable; // src: EXE 0x01047670 (old: DAT_01047670)
 
 // @fnv 0x0048cee0
 SEX TESActorBase::GetSex()
@@ -77,7 +77,7 @@ void TESActorBase::NotifyFormIDChanged(int aiChangeFlags)
 void TESActorBase::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<TESForm*>(this)->TESForm::LoadGame(apLoadGameBuffer);
-    reinterpret_cast<TESActorBaseData*>(reinterpret_cast<char*>(this) + 0x30)->LoadGame_0047ea70(apLoadGameBuffer);
+    reinterpret_cast<TESActorBaseData*>(reinterpret_cast<char*>(this) + 0x30)->TESActorBaseData_LoadGame(apLoadGameBuffer);
     reinterpret_cast<Crime*>(reinterpret_cast<char*>(this) + 0x7c)->LoadGame(apLoadGameBuffer);
     reinterpret_cast<TESAttributes*>(reinterpret_cast<char*>(this) + 0xb8)->LoadDataIfChanged(apLoadGameBuffer);
     reinterpret_cast<TESAIForm*>(reinterpret_cast<char*>(this) + 0x90)->LoadGame(apLoadGameBuffer);
@@ -93,7 +93,7 @@ void TESActorBase::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // pdb: Reset3DMobIterator::Reset3DMobIterator | TESActorBase.obj | debug, upstream name already matches, high
 Reset3DMobIterator::Reset3DMobIterator()
 {
-    *reinterpret_cast<void**>(this) = &DAT_01047670;
+    *reinterpret_cast<void**>(this) = &Reset3DMobIterator_vftable;
 }
 
 // If reset is set, runs the 3D mob iterator over this actor base twice and resets the player's process 3D when this is the player's base.
@@ -166,9 +166,9 @@ struct VTableHolder_005f0b00
 };
 
 // @fnv 0x005f0b00
-// src: XBOX_PDB 0x005f0b00
+// src: XBOX_DEBUG_PDB 0x827c1620 (was XBOX_PDB)
 // pdb: TESActorBase::GetHealth | TESActorBase.obj | debug, call graph, high
-int TESActorBase::GetHealth_005f0b00()
+int TESActorBase::TESActorBase_GetHealth()
 {
     return ((VTableHolder_005f0b00*)((char*)this + 0xb0))->vfn_4();
 }
@@ -218,10 +218,10 @@ BGSBodyPartData* __fastcall TESActorBase_GetBodyPartData(TESActorBase* apActorBa
 
 
 // @fnv 0x005f0b30
-// src: COMMUNITY 0x005f0b30
+// src: XBOX_DEBUG_PDB 0x827c1660 (was COMMUNITY)
 // pdb: TESActorBase::SetHealth | TESActorBase.obj | debug, object-file gap fill, medium
 // pdb params: aiValue
-void TESActorBase::SetHealth_005f0b30(int aiValue)
+void TESActorBase::TESActorBase_SetHealth(int aiValue)
 {
     ((Reset3DMobIterator*)((char*)this + 0xb0))->FUN_006ecd40(aiValue);
 }
@@ -249,7 +249,7 @@ struct TesactorbaseOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_005f0f50_shell : TesactorbaseOffset08View
+struct TESActorBase_View7 : TesactorbaseOffset08View // src: XBOX_DEBUG_PDB 0x827c1ca0 (old: FUN_005f0f50_shell)
 {
     char TESActorBase_GetStartsDead();
 };
@@ -258,7 +258,7 @@ struct FUN_005f0f50_shell : TesactorbaseOffset08View
 // src: XBOX_DEBUG_PDB 0x005f0f50
 // pdb: TESActorBase::GetStartsDead | TESActorBase.obj | debug, call graph, high
 // pdb locals: iflags
-char __thiscall FUN_005f0f50_shell::TESActorBase_GetStartsDead()
+char __thiscall TESActorBase_View7::TESActorBase_GetStartsDead()
 {
     unsigned int flags = GetFlags();
     return (flags & 0x80000) != 0;
@@ -300,24 +300,24 @@ struct FNStub
 {
     const char* GetFullName();
 };
-struct FUN_00484d60_holder
+struct TESForm_View65 // src: XBOX_DEBUG_PDB 0x82594408 (confidence: medium) (old: FUN_00484d60_holder)
 {
     void SaveIfChanged(unsigned int);
 };
-struct FUN_0048e040_holder
+struct TESSpellList_View3 // src: XBOX_RETAIL_PDB 0x822d4288 (old: FUN_0048e040_holder)
 {
     void TESSpellList_SaveGameBGS(unsigned int);
 };
 // @fnv 0x005f1f30
-// src: XBOX_PDB 0x005f1f30
+// src: XBOX_RETAIL_PDB 0x82406480 (was XBOX_PDB)
 // pdb: TESActorBase::SaveGame | TESActorBase.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, ihealth, clength, pfullname, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void TESActorBase::SaveGame_005f1f30(unsigned int apSaveGameBuffer)
+void TESActorBase::TESActorBase_SaveGame_2(unsigned int apSaveGameBuffer)
 {
-    ((FUN_00484d60_holder*)this)->SaveIfChanged(apSaveGameBuffer);
+    ((TESForm_View65*)this)->SaveIfChanged(apSaveGameBuffer);
     ((TESActorBaseData*)((char*)this + 0x30))->SaveGame((BGSSaveFormBuffer*)apSaveGameBuffer);
-    ((FUN_0048e040_holder*)((char*)this + 0x7c))->TESSpellList_SaveGameBGS(apSaveGameBuffer);
+    ((TESSpellList_View3*)((char*)this + 0x7c))->TESSpellList_SaveGameBGS(apSaveGameBuffer);
     ((TESAttributes*)((char*)this + 0xb8))->SaveGame((BGSSaveFormBuffer*)apSaveGameBuffer);
     ((TESAIForm*)((char*)this + 0x90))->SaveGame((BGSSaveFormBuffer*)apSaveGameBuffer);
     if (((BGSLoadFormBuffer*)apSaveGameBuffer)->GetChangeFlags(0x20u).operator bool())
@@ -355,10 +355,10 @@ struct ItemTarget
     float TESObjectARMO_GetArmorRating();
     float TESObjectARMO_GetDamageThreshold();
 };
-int __cdecl FUN_004873d0(void*);
+int __cdecl TESHealthForm_GetFormHealth(void*);
 float __cdecl CombatFormulas_CalcWeaponDamage(void*, void*, float, float, int, int, int, int);
 float __cdecl ConvertUIntToFloat(unsigned int);
-double __cdecl FUN_00646360(unsigned short, float);
+double __cdecl CombatFormulas_CalcArmorRating(unsigned short, float);
 // Looks up a form by type and returns a value derived from the matching item, component or constant, defaulting to 0.0f.
 // @fnv 0x005f0d60
 // src: XBOX_PDB 0x005f0d60
@@ -370,7 +370,7 @@ float TESActorBase::GetDesirability(TESForm* apForm)
     float result = 0.0f;
     if (apForm)
     {
-        switch (apForm->FUN_00401170())
+        switch (apForm->TESForm_GetFormType())
         {
         case 41: {
             void* item = FUN_00ec43fb(apForm, 0, &DAT_01183028, &DAT_011840c4, 0);
@@ -380,7 +380,7 @@ float TESActorBase::GetDesirability(TESForm* apForm)
         }
         case 40: {
             void* item = FUN_00ec43fb(apForm, 0, &DAT_01183028, &DAT_01183998, 0);
-            if (item && FUN_004873d0(item))
+            if (item && TESHealthForm_GetFormHealth(item))
             {
                 float condition = 1.0f;
                 enum
@@ -408,11 +408,11 @@ float TESActorBase::GetDesirability(TESForm* apForm)
         }
         case 24: {
             ItemTarget* item = static_cast<ItemTarget*>(FUN_00ec43fb(apForm, 0, &DAT_01183028, &DAT_01183a34, 0));
-            if (item && FUN_004873d0(item))
+            if (item && TESHealthForm_GetFormHealth(item))
             {
                 float condition = 1.0f;
                 result =
-                    FUN_00646360(static_cast<unsigned short>(item->TESObjectARMO_GetArmorRating()), condition) + item->TESObjectARMO_GetDamageThreshold();
+                    CombatFormulas_CalcArmorRating(static_cast<unsigned short>(item->TESObjectARMO_GetArmorRating()), condition) + item->TESObjectARMO_GetDamageThreshold();
             }
             break;
         }
@@ -433,11 +433,11 @@ struct FormIDEntry
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct GlobalObject_0045cf30
+struct SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern SettingT_View bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 
 struct SaveSizeNamedForm
 {
@@ -538,11 +538,11 @@ struct SaveSizeContainer
 
 // Accumulates the save size of the actor base's parts and optionally logs the total with the current form's ID and editor ID.
 // @fnv 0x005f16f0
-// src: XBOX_PDB 0x005f16f0
+// src: XBOX_RETAIL_PDB 0x82406100 (was XBOX_PDB)
 // pdb: TESActorBase::GetSaveSize | TESActorBase.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize, itempStartSize, pheader, pform
-unsigned short TESActorBase::GetSaveSize_005f16f0(unsigned int aiFlags)
+unsigned short TESActorBase::TESActorBase_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short totalSize = 0;
     unsigned short startSize = totalSize;
@@ -568,7 +568,7 @@ unsigned short TESActorBase::GetSaveSize_005f16f0(unsigned int aiFlags)
         totalSize += 1;
         totalSize += BSStringLength(((FNStub*)((char*)this + 0xd0))->GetFullName());
     }
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         FormIDEntry* pFormHeader = (FormIDEntry*)g_TESSaveLoadGame->FUN_004fd3e0();
         if (pFormHeader)
@@ -599,14 +599,14 @@ struct SaveRecord
     unsigned char flagsByte3;
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-struct GlobalObject_0045cf30
+struct SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern SettingT_View bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 struct SaveInventory
 {
-    void SaveSpellList(unsigned int);
+    void TESSpellList_SaveGame(unsigned int);
 };
 struct SaveList
 {
@@ -705,17 +705,17 @@ void FNV_Warning(const char*, ...);
 }  // namespace fnv_005f18c0
 
 // @fnv 0x005f18c0
-// src: XBOX_PDB 0x005f18c0
+// src: XBOX_RETAIL_PDB 0x824062a0 (was XBOX_PDB)
 // pdb: TESActorBase::SaveGame | TESActorBase.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, ihealth, clength, pfullname, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void TESActorBase::SaveGame_005f18c0(unsigned int aiFlags)
+void TESActorBase::TESActorBase_SaveGame(unsigned int aiFlags)
 {
     using namespace fnv_005f18c0;
     unsigned short size = 0;
     unsigned short* pos2 = 0;
     unsigned int offset2 = fnv_005f18c0::g_TESSaveLoadGame->GetTimeStamp();
-    if (*fnv_005f18c0::g_011de4e8.Bool())
+    if (*fnv_005f18c0::bDebugSaveBuffer.Bool())
         offset2 = fnv_005f18c0::g_TESSaveLoadGame->GetTimeStamp();
     if (fnv_005f18c0::g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
     {
@@ -728,7 +728,7 @@ void TESActorBase::SaveGame_005f18c0(unsigned int aiFlags)
         ((SaveFormAccess*)this)->TESForm_SaveGame(aiFlags);
     ((TESAttributes*)((char*)this + 0xb8))->SaveGame(aiFlags);
     ((TESActorBaseData*)((char*)this + 0x30))->SaveGame(aiFlags);
-    ((SaveInventory*)((char*)this + 0x7c))->SaveSpellList(aiFlags);
+    ((SaveInventory*)((char*)this + 0x7c))->TESSpellList_SaveGame(aiFlags);
     ((TESAIForm*)((char*)this + 0x90))->TESAIForm::SaveGame(aiFlags);
     if (aiFlags & 0)
     {
@@ -743,7 +743,7 @@ void TESActorBase::SaveGame_005f18c0(unsigned int aiFlags)
         if (pos)
             ((SaveFormAccess*)this)->TESForm_SaveGameDataOLD(data, pos);
     }
-    if (*fnv_005f18c0::g_011de4e8.Bool())
+    if (*fnv_005f18c0::bDebugSaveBuffer.Bool())
     {
         unsigned int end = fnv_005f18c0::g_TESSaveLoadGame->GetTimeStamp();
         SaveRecord* record = (SaveRecord*)fnv_005f18c0::g_TESSaveLoadGame->GetHitSound();
@@ -774,7 +774,7 @@ void TESActorBase::SaveGame_005f18c0(unsigned int aiFlags)
 
 namespace fnv_005f1b30 {
 void* __cdecl memset(void*, int, unsigned int);
-void __cdecl Warning_005b5e40(const char*, ...);
+void __cdecl crt_Warning(const char*, ...);
 
 struct LoadHdr
 {
@@ -875,7 +875,7 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 struct Sub7C
 {
     int data;
-    void LoadSpellList(unsigned int, unsigned int);
+    void TESSpellList_LoadGame(unsigned int, unsigned int);
 };
 struct SubB0
 {
@@ -885,7 +885,7 @@ struct SubB0
 struct SubD0
 {
     int data;
-    void FUN_00489100(const char*);
+    void TESFullName_SetFullName(const char*);
 };
 
 struct LoadFormAccess
@@ -898,11 +898,11 @@ struct LoadFormAccess
 }  // namespace fnv_005f1b30
 
 // @fnv 0x005f1b30
-// src: XBOX_PDB 0x005f1b30
+// src: XBOX_RETAIL_PDB 0x824065b8 (was XBOX_PDB)
 // pdb: TESActorBase::LoadGame | TESActorBase.obj | retail, string-set bridge, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: istartBufferPosition, iblockSize, iblockHeader, pheader, pform, ihealth, clength, pfullname, icurrentBufferPosition
-void TESActorBase::LoadGame_005f1b30(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void TESActorBase::TESActorBase_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     using namespace fnv_005f1b30;
     FormName* form5;
@@ -921,14 +921,14 @@ void TESActorBase::LoadGame_005f1b30(unsigned int aiFlags, unsigned int aiCurren
             if (hdrB != 0)
             {
                 form5 = TESForm_GetFormByNumericID(hdrB->id);
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESActorBase.cpp", 596, hdrB->id,
                     form5->GetName(), hdrB->ver, *(int*)((char*)hdrB + 5));
             }
             else
             {
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Current version is %i",
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESActorBase.cpp", 596,
                     fnv_005f1b30::g_TESSaveLoadGame->FUN_008df040());
@@ -941,7 +941,7 @@ void TESActorBase::LoadGame_005f1b30(unsigned int aiFlags, unsigned int aiCurren
         ((LoadFormAccess*)this)->TESForm_LoadGame(aiFlags, aiCurrentFlags);
     ((TESAttributes*)((char*)this + 0xb8))->LoadGame(aiFlags, aiCurrentFlags);
     ((TESActorBaseData*)((char*)this + 0x30))->LoadGame(aiFlags, aiCurrentFlags);
-    ((Sub7C*)((char*)this + 0x7c))->LoadSpellList(aiFlags, aiCurrentFlags);
+    ((Sub7C*)((char*)this + 0x7c))->TESSpellList_LoadGame(aiFlags, aiCurrentFlags);
     ((TESAIForm*)((char*)this + 0x90))->TESAIForm::LoadGame(aiFlags, aiCurrentFlags);
     if (aiFlags & 0)
     {
@@ -957,7 +957,7 @@ void TESActorBase::LoadGame_005f1b30(unsigned int aiFlags, unsigned int aiCurren
         ((LoadFormAccess*)this)->TESForm_LoadGameDataOLD(&flagByte, 1);
         if (flagByte != 0)
             ((LoadFormAccess*)this)->TESForm_LoadGameDataOLD(nameBuf, flagByte);
-        ((SubD0*)((char*)this + 0xd0))->FUN_00489100(nameBuf);
+        ((SubD0*)((char*)this + 0xd0))->TESFullName_SetFullName(nameBuf);
     }
     if (fnv_005f1b30::g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
     {
@@ -971,7 +971,7 @@ void TESActorBase::LoadGame_005f1b30(unsigned int aiFlags, unsigned int aiCurren
             form25 = TESForm_GetFormByNumericID(hdr2A->id);
             if (endPos0 > usVarZ + curPosC)
             {
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                     endPos0 - (usVarZ + curPosC),
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESActorBase.cpp", 628, hdr2A->id,
@@ -979,7 +979,7 @@ void TESActorBase::LoadGame_005f1b30(unsigned int aiFlags, unsigned int aiCurren
             }
             else if (endPos0 < usVarZ + curPosC)
             {
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                     (usVarZ + curPosC) - endPos0,
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESActorBase.cpp", 628, hdr2A->id,
@@ -990,7 +990,7 @@ void TESActorBase::LoadGame_005f1b30(unsigned int aiFlags, unsigned int aiCurren
         {
             if (endPos0 > usVarZ + curPosC)
             {
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Current version is %i",
                     endPos0 - (usVarZ + curPosC),
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESActorBase.cpp", 628,
@@ -998,7 +998,7 @@ void TESActorBase::LoadGame_005f1b30(unsigned int aiFlags, unsigned int aiCurren
             }
             else if (endPos0 < usVarZ + curPosC)
             {
-                Warning_005b5e40(
+                crt_Warning(
                     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Current version is %i",
                     (usVarZ + curPosC) - endPos0,
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESActorBase.cpp", 628,

@@ -212,7 +212,7 @@ struct Object : Base {
     void hkpContinuousSimulation_removeToiEventsOfEntity(int);
     void ProcessEntries(int*, int, int, unsigned int);
 };
-extern int DAT_010cd45c;
+extern int hkpContinuousSimulation_vftable; // src: EXE 0x010cd45c (old: DAT_010cd45c)
 struct Callback { virtual void Invoke(int value); };
 struct Receiver {
     virtual void Slot00();
@@ -223,7 +223,7 @@ struct Receiver {
 };
 struct Manager { int unk00; int unk04; int unk08; int unk0c; int unk10; };
 Manager* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00d0d0d0_cls {
+struct hkpContinuousSimulation_View4 { // src: XBOX_RETAIL_PDB 0x829ed168 (old: FUN_00d0d0d0_cls)
     int unk00; int unk04; int unk08; int unk0c;
     int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c;
@@ -236,11 +236,11 @@ struct FUN_00d0d0d0_cls {
         void ProcessArgument(void* managerValue);
         void Object_DoNothing();
     } sub3c;
-    void SetVtableAndProcessState_00cf86d0();
+    void hkpSimulation_Destructor();
     void hkpContinuousSimulation_dtor();
 };
 void __cdecl hkpContinuousSimulation_processAgentCollideContinuous();
-struct S_00d0f2e0
+struct hkpContinuousSimulation_View9 // src: XBOX_DEBUG_PDB 0x83452810 (old: S_00d0f2e0)
 {
     void* hkpSimulation_processAgentsOfEntities(void* entities, void* numEntities, void* processInput, void (__cdecl *processingFunction)(), int findExtraContacts);
     void* hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous(void* entities, void* numEntities, void* input);
@@ -494,7 +494,7 @@ struct FilePool {
     unsigned int m_08;
     unsigned int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_getMemSize();
 };
-struct FUN_00d0c8d0_cls {
+struct hkpContinuousSimulation_View3 { // src: XBOX_RETAIL_PDB 0x829ec7c8 (old: FUN_00d0c8d0_cls)
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
@@ -581,7 +581,7 @@ struct HolderBase {
     void* m_10;
 };
 void __cdecl ResizeAudioStream(void* mem, NiPoint3* array, unsigned int sizeElem);
-int __cdecl hkVector4_ProcessEntries_00d9f6f0(int a, int b, int c, int d, void* e);
+int __cdecl hkSolveGetToiViolatingConstraintVelocity(int a, int b, int c, int d, void* e);
 int __cdecl hkLs_areVelocitiesOk(float psiTimeLeft, Entry* constraintStatus, void* velocities, int numVelocities, int processInput);
 unsigned char* __cdecl hkLs_toiCheckFinalValidityOfCriticalConstraints(unsigned char* pResult, SrcA* pSrc, NiPoint3* pVec, int a4, NiPoint3* dst);
 struct S_00d0d150_Vector4 {
@@ -688,13 +688,13 @@ static __forceinline T* S_00d0d150_Array_expandByUnchecked(hkArrayBase<T>& self,
             new (p + i) T;
         return self.m_data + oldsize;
     }
-struct S_00d0d150_ErrStream {
+struct hkErrStream_View24 { // src: XBOX_RETAIL_PDB 0x82984d30 (old: S_00d0d150_ErrStream)
     int unk0;
     int unk4;
     int unk8;
-    S_00d0d150_ErrStream(void* buf, int bufSize) throw();
-    ~S_00d0d150_ErrStream() throw();
-    S_00d0d150_ErrStream& operator<<(const char* s) throw();
+    hkErrStream_View24(void* buf, int bufSize) throw();
+    ~hkErrStream_View24() throw();
+    hkErrStream_View24& operator<<(const char* s) throw();
 };
 struct S_00d0d150_Error {
     virtual void vfn0();
@@ -702,7 +702,7 @@ struct S_00d0d150_Error {
     virtual void vfn8();
     virtual int message(int type, int id, const char* description, const char* file, int line) throw();
 };
-extern S_00d0d150_Error* DAT_01268360;
+extern S_00d0d150_Error* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 static __forceinline void S_00d0d150_memCpy4(void* dst, const void* src, int numWords)
 {
     const int* s = static_cast<const int*>(src);
@@ -710,7 +710,7 @@ static __forceinline void S_00d0d150_memCpy4(void* dst, const void* src, int num
     for (int i = 0; i != numWords; i++)
         *(d++) = *(s++);
 }
-struct S_00d0d150 {
+struct hkpContinuousSimulation_View15 { // src: XBOX_RETAIL_PDB 0x829ed240 (old: S_00d0d150)
     int unk00;
     int unk04;
     int unk08;
@@ -729,7 +729,7 @@ struct S_00d0d150 {
 };
 extern float DAT_0104da48;
 extern double DAT_0104e138;
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 struct ThingVCallObject {
     virtual void v00();
     virtual void v04();
@@ -1012,7 +1012,7 @@ struct ThingS {
     ThingBlock m_blk3040;
     ThingFlagBlock m_blk3080;
 };
-struct FUN_00d0daa0_cls {
+struct hkpContinuousSimulation_View5 { // src: XBOX_RETAIL_PDB 0x829ed240 (old: FUN_00d0daa0_cls)
     int unk00;
 
     void hkpContinuousSimulation_addToiEvent(ThingS* processOutput, ThingX* apX);
@@ -1020,7 +1020,7 @@ struct FUN_00d0daa0_cls {
 };
 void __cdecl hkAgentNnMachine_ProcessAgent(ThingX* apX, ThingP* apP, ThingS* apS, int aiValue);
 // Stand-in for the object at ms+0x20; its member is the thiscall helper.
-struct SlotObj_b2089
+struct hkVector4_View29 // src: XBOX_DEBUG_PDB 0x82823440 (old: SlotObj_b2089)
 {
     void hkVector4_setRotatedDir(void* quat, void* direction);
 };
@@ -1430,7 +1430,7 @@ extern char DAT_010cc634[];
 // TtIslandPostCollideCb
 extern char DAT_010c41f8[];
 // Et
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 struct Sub78 {
     int unk000;
     int unk004;
@@ -1656,8 +1656,6 @@ template<int Mode> static inline void TickWrite(const char* name, volatile unsig
         TimerCommand_ctsim* h = reinterpret_cast<TimerCommand_ctsim*>(s->m_kRayEnd.val());
         h->m_pCommandName = name;
         t = (unsigned int)__rdtsc();
-        if (Mode == 1) ;
-        if (Mode == 2) ;
         h->m_uiStartTicks = t;
         s->m_kRayEnd = (char*)(h + 1);
     }
@@ -1667,9 +1665,9 @@ static inline void ReleaseCtx(hkpWorld* c)
     --c->m_criticalOperationsLockCount;
     if (c->m_criticalOperationsLockCount != 0) return;
     if (c->m_blockExecutingPendingOperations != 0) return;
-    if (c->m_pendingOperationsCount) c->FUN_00c91120();
+    if (c->m_pendingOperationsCount) c->hkpWorld_internal_executePendingOperations();
     if (c->m_pendingOperationQueueCount != 1) return;
-    if (c->m_pendingBodyOperationsCount) c->UpdateFields_00c91140();
+    if (c->m_pendingBodyOperationsCount) c->hkpWorld_internal_executePendingBodyOperations();
 }
 struct ThisFull {
     int m_00; int m_04; int m_08;
@@ -1799,7 +1797,7 @@ struct D0C290Entry {
     int unk68;
     int unk6C;
 };
-class FUN_00d0c290_cls {
+class hkpContinuousSimulation_View11 { // src: XBOX_RETAIL_PDB 0x829ec080 (old: FUN_00d0c290_cls)
 public:
     int unk00;
     int unk04;
@@ -2090,7 +2088,7 @@ struct S_00d0e210_StepInfo {
 };
 void __cdecl hkSweptTransformUtil_freezeMotionState(float time, S_00d0e210_Motion* motionState) throw();
 void __cdecl hkpWorldAgentUtil_invalidateTim(S_00d0e210_Entity* entity, int collisionInput) throw();
-struct S_00d0e210_Sim {
+struct hkpContinuousSimulation_View16 { // src: XBOX_RETAIL_PDB 0x829ee5b8 (old: S_00d0e210_Sim)
     virtual void v00();
     virtual void v04();
     virtual void v08();
@@ -2149,7 +2147,7 @@ void __cdecl hkpWorldCallbackUtil_firePostSimulationCallback(hkpWorld* world);
 extern int g_D0FE00SimulationState;
 extern const char g_D0FE00TimerPostSimCb[];
 extern const char g_D0FE00TimerEnd[];
-struct D0FE00Simulation {
+struct hkpContinuousSimulation_View2 { // src: XBOX_RETAIL_PDB 0x829ef268 (old: D0FE00Simulation)
     virtual void vfunc00();
     virtual void vfunc04();
     virtual void vfunc08();
@@ -2379,9 +2377,9 @@ static __forceinline hkStepInfo& getContextTimeStep(hkpWorld* ctx) {
 static __forceinline void unlockContext(hkpWorld* ctx) {
     if (--ctx->m_criticalOperationsLockCount == 0 && !ctx->m_blockExecutingPendingOperations) {
         if (ctx->m_pendingOperationsCount)
-            ctx->FUN_00c91120();
+            ctx->hkpWorld_internal_executePendingOperations();
         if (ctx->m_pendingOperationQueueCount == 1 && ctx->m_pendingBodyOperationsCount)
-            ctx->UpdateFields_00c91140();
+            ctx->hkpWorld_internal_executePendingBodyOperations();
     }
 }
 struct S00d0e9c0_DwordPair { int a, b; };
@@ -2400,7 +2398,7 @@ struct S00d0e9c0_Key {
     unsigned int hi; unsigned int lo;
     __forceinline bool operator<(const S00d0e9c0_Key& o) const { return hi < o.hi || (hi == o.hi && lo < o.lo); }
 };
-struct S_00d0e9c0 {
+struct hkpContinuousSimulation_View { // src: XBOX_RETAIL_PDB 0x829eb940 (old: S_00d0e9c0)
     virtual void vfn0();
     virtual void vfn1();
     virtual void vfn2();
@@ -2619,7 +2617,7 @@ struct S00d0d8b0_Out {
     void reset() { m_firstFree = &m_akContactPoints[0]; m_fTimeOfImpact.m_uiCommandId = 3.40282e+38f; m_potential = 0; }
     bool hasToi() const { return m_fTimeOfImpact.m_uiCommandId != 3.40282e+38f; }
 };
-struct S00d0d8b0_Obj {
+struct hkpContinuousSimulation_View7 { // src: XBOX_RETAIL_PDB 0x829ed240 (old: S00d0d8b0_Obj)
     void hkpContinuousSimulation_addToiEvent(S00d0d8b0_Out* processOutput, ThingX* x);
     void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(S00d0d8b0_Coll* isle, ThingP* input);
 };
@@ -2880,7 +2878,7 @@ struct TraceStream {
 };
 __declspec(nothrow) void hkSweptTransformUtil_backStepMotionState(float,hkMotionState&) throw();
 __declspec(nothrow) void hkSolveUpload() throw();
-__declspec(nothrow) void hkpConstraintSolverResources_ProcessEntries_00d88670(Resources&,DynamicNode* const*,int) throw();
+__declspec(nothrow) void hkpConstraintSolverSetup_internalAddAccumulators(Resources&,DynamicNode* const*,int) throw();
 __declspec(nothrow) BoolFlag hkpConstraintSolverSetup_internalIsMemoryOkForNewAccumulators(Resources&,DynamicNode**,int) throw();
 __declspec(nothrow) BoolFlag CheckTotalsWithinLimits(Resources&,Constraint**,int) throw();
 __declspec(nothrow) void hkpConstraintSolverSetup_subSolve(Resources&,int) throw();
@@ -2956,7 +2954,7 @@ struct SolveConstraint {
 };
 struct SolveRecord { SolveConstraint* constraint; void* schema; float depth; };
 struct SolveViolation { SolveConstraint* constraint; const SolvePoint* point; const void* properties; };
-extern "C" __declspec(nothrow) int __cdecl hkVector4_ProcessEntries_00d9f6f0(void*,void*,void*,int,float*) throw();
+extern "C" __declspec(nothrow) int __cdecl hkSolveGetToiViolatingConstraintVelocity(void*,void*,void*,int,float*) throw();
 extern "C" __declspec(nothrow) int __cdecl hkLs_areVelocitiesOk(float,SolveRecord*,float*,int,void*) throw();
 __declspec(nothrow) BoolFlag hkLs_toiCheckFinalValidityOfCriticalConstraints(Resources& originalResources,const List<SchemaRecord>& originalRecords,ProcessInput& scene,List<Violation>* originalViolations) // src: XBOX_RETAIL_PDB 0x00d0ceb0
 {
@@ -2971,7 +2969,7 @@ __declspec(nothrow) BoolFlag hkLs_toiCheckFinalValidityOfCriticalConstraints(Res
     for(int i=0;i<records->GetLogicalSize();++i) {
         SolveRecord& record=records->begin()[i];
         if(record.constraint->priority!=5) continue;
-        int n=hkVector4_ProcessEntries_00d9f6f0(resources->solver,record.schema,resources->accumulators,256,velocities);
+        int n=hkSolveGetToiViolatingConstraintVelocity(resources->solver,record.schema,resources->accumulators,256,velocities);
         int violated=hkLs_areVelocitiesOk(resources->step->m_deltaTime,&record,velocities,n,&scene);
         if(violated<0) continue;
         if(!rejected) return BoolFlag(false);
@@ -3026,7 +3024,7 @@ struct S00d0db40_Island {
     int unk40, unk44, unk48;
     int m_iActorEntryCount;
 };
-struct S00d0db40_AgentSrc;
+struct hkpLinkedCollidable_View5;
 struct S00d0db40_Entry {
     S_00d0d150_AgentNnEntry* m_pCollisionAgent;
     hkpCollidable* m_kCollidable;
@@ -3057,12 +3055,12 @@ template<class T> struct SolArray : SolArrayBase<T> {
     __forceinline ~SolArray() { this->deallocate(S00d0db40_router()->heap()); }
 };
 typedef SolArray<S00d0db40_Entry> S00d0db40_EntryArray;
-struct S00d0db40_AgentSrc {
+struct hkpLinkedCollidable_View5 { // src: XBOX_RETAIL_PDB 0x829e6d90 (old: S00d0db40_AgentSrc)
     void hkpLinkedCollidable_getCollisionEntriesSorted(S00d0db40_EntryArray& entries) const;
 };
-struct S00d0db40_Entity {
+struct hkReferencedObject_View50 { // src: XBOX_RETAIL_PDB 0x8295efd0 (old: S00d0db40_Entity)
     int unk00, unk04, unk08, unk0c;
-    S00d0db40_AgentSrc m_src;
+    hkpLinkedCollidable_View5 m_src;
     int unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
@@ -3076,17 +3074,17 @@ struct S00d0db40_Entity {
     int unkd0;
     unsigned int m_iOwnerObjectOffset;
     __forceinline S00d0db40_Island* getIsland() const { return m_pCurrentSimulationIsland; }
-    __forceinline S00d0db40_AgentSrc* linked() { return &m_src; }
+    __forceinline hkpLinkedCollidable_View5* linked() { return &m_src; }
     __forceinline unsigned int uid() const { return m_iOwnerObjectOffset; }
-    void FUN_00c90510() const;
+    void hkReferencedObject_addReference() const;
 };
 struct SolCollisionData;
 
 struct S00d0db40_Pending {
     unsigned int LookupHashEntry(unsigned int key, unsigned int def) const;
     int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(hkMemoryAllocator* heap, unsigned int key, unsigned int value);
-    __forceinline S00d0db40_Entity* get(unsigned int key, S00d0db40_Entity* def) const { return (S00d0db40_Entity*)LookupHashEntry(key, (unsigned int)def); }
-    __forceinline int insert(unsigned int key, S00d0db40_Entity* value) { return hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(&S00d0db40_router()->heap(), key, (unsigned int)value); }
+    __forceinline hkReferencedObject_View50* get(unsigned int key, hkReferencedObject_View50* def) const { return (hkReferencedObject_View50*)LookupHashEntry(key, (unsigned int)def); }
+    __forceinline int insert(unsigned int key, hkReferencedObject_View50* value) { return hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(&S00d0db40_router()->heap(), key, (unsigned int)value); }
 };
 class SolVector {
     LocalM128 q;
@@ -3148,13 +3146,13 @@ struct SolTimerRecord : TimerCommand_ctsim {
         m_time0 = ticks;
     }
 };
-struct S00d0db40_Dyn {
+struct hkpContinuousSimulation_View8 { // src: XBOX_RETAIL_PDB 0x829ed240 (old: S00d0db40_Dyn)
     virtual void placeholder();
     int unk04, unk08;
     hkpWorld* m_pOwningWorld;
     void hkpContinuousSimulation_addToiEvent(const S00d0db40_Output&, const S_00d0d150_AgentNnEntry&);
 
-    void hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(S00d0db40_Entity** entities, int numEntities, const S00d0db40_Input& input, S00d0db40_Pending& entitiesNeedingPsiCollisionDetection);
+    void hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(hkReferencedObject_View50** entities, int numEntities, const S00d0db40_Input& input, S00d0db40_Pending& entitiesNeedingPsiCollisionDetection);
 };
 extern "C" void __cdecl hkAgentNnMachine_ProcessAgent(S_00d0d150_AgentNnEntry*, const S00d0db40_Input&, S00d0db40_Output&, hkpContactMgr*);
 // @fnv 0x00d0db40
@@ -3162,7 +3160,7 @@ extern "C" void __cdecl hkAgentNnMachine_ProcessAgent(S_00d0d150_AgentNnEntry*, 
 // pdb: hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly | hkpContinuousSimulation.obj | retail, upstream name already matches, high
 // pdb params: entities, numEntities, input, entitiesNeedingPsiCollisionDetection
 // pdb locals: totalNumEntities, processOutput, island, isProcessed, i, collisionEntriesTmp, assertBuf, ostr
-void S00d0db40_Dyn::hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(S00d0db40_Entity** entities, int numEntities, const S00d0db40_Input& input, S00d0db40_Pending& entitiesNeedingPsiCollisionDetection)
+void hkpContinuousSimulation_View8::hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(hkReferencedObject_View50** entities, int numEntities, const S00d0db40_Input& input, S00d0db40_Pending& entitiesNeedingPsiCollisionDetection)
 {
     S00d0db40_Island* island = entities[0]->getIsland();
     int numBytes = island->m_iActorEntryCount;
@@ -3180,15 +3178,15 @@ void S00d0db40_Dyn::hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhas
         }
     }
     for (int i = 0; i < numEntities; ++i) {
-        S00d0db40_Entity* entity = entities[i];
-        S00d0db40_AgentSrc* linked = entity->linked();
+        hkReferencedObject_View50* entity = entities[i];
+        hkpLinkedCollidable_View5* linked = entity->linked();
         visited[entity->m_uiUniqueId] = true;
         S00d0db40_EntryArray temporary;
         linked->hkpLinkedCollidable_getCollisionEntriesSorted(temporary);
         const S00d0db40_EntryArray& entries = temporary;
         for (int j = 0; j < entries.GetLogicalSize(); ++j) {
             const S00d0db40_Entry& pair = entries[j];
-            S00d0db40_Entity* other = (S00d0db40_Entity*)pair.m_kCollidable->getOwner();
+            hkReferencedObject_View50* other = (hkReferencedObject_View50*)pair.m_kCollidable->getOwner();
             if (other->getIsland() == island && visited[other->m_uiUniqueId]) continue;
             S_00d0d150_AgentNnEntry* agent = pair.m_pCollisionAgent;
             if (m_pOwningWorld->getCollisionDispatcher()->getCollisionQualityInfo(agent->m_cAgentType)->m_useContinuousPhysics && !m_pOwningWorld->getCollisionDispatcher()->getCollisionQualityInfo(agent->m_cAgentType)->m_useSimpleToiHandling) {
@@ -3196,7 +3194,7 @@ void S00d0db40_Dyn::hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhas
                 input.m_quality = input.m_pCollisionDispatcher->getCollisionQualityInfo(agent->m_cAgentType);
                 input.m_toiEnabled = input.m_quality->m_useContinuousPhysics;
                 hkAgentNnMachine_ProcessAgent(agent, input, output, (hkpContactMgr*)agent->m_pContactManager);
-                if (DAT_01269200 == 1) goto done;
+                if (hkOutOfMemoryState == 1) goto done;
                 if (!output.isEmpty()) {
                     hkpCollidable* a = agent->m_kCollidable[0];
                     hkpCollidable* b = agent->m_kCollidable[1];
@@ -3208,7 +3206,7 @@ void S00d0db40_Dyn::hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhas
             } else {
                 unsigned int lookupId = entity->uid();
                 if (!entitiesNeedingPsiCollisionDetection.get(lookupId, 0)) {
-                    entity->FUN_00c90510();
+                    entity->hkReferencedObject_addReference();
                     unsigned int id = entity->uid();
                     entitiesNeedingPsiCollisionDetection.insert(id, entity);
                 }

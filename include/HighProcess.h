@@ -221,14 +221,14 @@ public:
     virtual NiPoint3 GetActorNodePosition(Actor* apActor, DetectionListType aeType); // RTTI slot 7  // 0x008f6820
     virtual bool IsActorTargetValid(Actor* apActor, Actor* apTarget) const; // RTTI slot 127                          // 0x008ee370
     virtual const char* GetCurrentPackageName() const; // RTTI slot 416                              // 0x009016a0
-    virtual void vfn_868(Actor*, Actor*); // RTTI slot 538                                           // 0x00901c70 (slot 538)
+    virtual void ProcessUseIdleMarker(Actor*, Actor*); // RTTI slot 538                                           // 0x00901c70 (slot 538)
     virtual void ProcessAvoidRadiation(Actor*); // RTTI slot 506                                     // 0x00904540 (slot 506)
     virtual bool CanAttackTarget(Actor* apActor, Actor* apTarget) const; // RTTI slot 126                             // 0x00901990
     virtual bool IsCombatTargetForActor(Actor* apActor, Actor* apTarget) const; // RTTI slot 125                      // 0x00901800
-    virtual bool vfn_850(Actor*, Actor*); // RTTI slot 532                                           // 0x00901a20 (slot 532)
-    virtual bool vfn_80c(Actor*, int); // RTTI slot 515                                              // 0x008ee220 (slot 515)
+    virtual bool ProcessSandBoxDialogue(Actor*, Actor*); // RTTI slot 532                                           // 0x00901a20 (slot 532)
+    virtual bool HighProcess_CheckIfHasObject(Actor*, int); // RTTI slot 515                                              // 0x008ee220 (slot 515)
     virtual void ProcessAlarm(Actor*); // RTTI slot 497                                              // 0x008ecf20 (slot 497)
-    virtual void vfn_84c(Actor*, const NiPoint3*, float); // RTTI slot 531                           // 0x008ed420 (slot 531)
+    virtual void ProcessWander(Actor*, const NiPoint3*, float); // RTTI slot 531                           // 0x008ed420 (slot 531)
     virtual void ProcessAcquire(Actor*); // RTTI slot 500                                            // 0x008ebc60 (slot 500)
     void LowProcess_ProcessKill(Actor*);                                              // 0x008ebbe0
     virtual int GetDetectionCount(Actor* apTarget, DetectionListType aeType) const; // RTTI slot 181   // 0x008f6990 (slot 181)
@@ -236,11 +236,11 @@ public:
     virtual void ProcessActorReferences(Actor* apActor, Actor* apTarget, Actor* apAlly); // RTTI slot 387                    // 0x00904000 (slot 387)
     void CleanUpAfterProcessUseWeapon(Actor*);                                              // 0x008f9180
     void MiddleHighProcess_ClearShootingAction(Actor*);                                              // 0x0092bf20
-    bool FUN_008e7c00();                                                    // 0x008e7c00
+    bool LowProcess_GetPackageIdleDone();                                                    // 0x008e7c00
     virtual void UpdateActorPackage(Actor* apActor, bool abFlag, unsigned int aeMoveMode, bool abPursuit); // RTTI slot 166              // 0x008e0f80 (slot 166)
-    virtual bool vfn_840(Actor*); // RTTI slot 528                                                   // 0x008e8600 (slot 528)
+    virtual bool ProcessDialogueActivate(Actor*); // RTTI slot 528                                                   // 0x008e8600 (slot 528)
     virtual void ProcessAmbushWait(Actor*); // RTTI slot 501                                         // 0x008ee3e0 (slot 501)
-    virtual void vfn_7b4(Actor*); // RTTI slot 493                                                   // 0x008dfa10 (slot 493)
+    virtual void HighProcess_ProcessEscort(Actor*); // RTTI slot 493                                                   // 0x008dfa10 (slot 493)
     virtual void ProcessAccompany(Actor*); // RTTI slot 499                                          // 0x008e0b00 (slot 499)
     bool ProcessFollowOneHour(Actor*, float, bool);                         // 0x008f31d0
     bool ProcessEscortOneHour(Actor*, float);                                       // 0x008f2610
@@ -397,7 +397,7 @@ public:
     virtual void* vf540();
     unsigned char FindSpecialIdletoPlay(Actor* apActor, int apObject, Actor* apRef);   // 0x008ff0b0
     virtual void SetActorProcessTime(Actor* apActor, float afTimeDelta);   // slot 184: 0x00900830 (RTTI HighProcess vftable 0x01087864)
-    virtual void vfn_800(Actor* apTarget);   // slot 512: 0x00900020 (RTTI HighProcess vftable 0x01087864)
+    virtual void HighProcess_ProcessSummonCreatureDefend(Actor* apTarget);   // slot 512: 0x00900020 (RTTI HighProcess vftable 0x01087864)
     virtual bool ProcessUseWeapon(Actor* apActor);   // slot 503: 0x008f7730 (RTTI HighProcess vftable 0x01087864)
     bool UpdateCombatTarget(Actor* apActor, TESObjectREFR* apTarget, bool abHighArc);   // 0x008f74c0
     void UpdateActorBehavior(Actor* apActor);                                         // 0x008f9180
@@ -406,17 +406,17 @@ public:
     virtual void RefreshActorMovement(Actor*, bool); // slot 119: 0x008f7070
     virtual void ProcessSandman(Actor*); // slot 31: 0x00904f50
     virtual bool CanPerformActorAction(Actor*, float); // slot 29: 0x008f3940
-    virtual void vfn_818(Actor*); // slot 518: 0x008e2b00
+    virtual void HighProcess_EvaluateOrderAcquireList(Actor*); // slot 518: 0x008e2b00
     void HighProcess_SortObjectsListByType(); // 0x0091b580
     void HighProcess_SortObjectsListByValue(); // 0x0091b640
     void HandleActorInteraction(Actor*); // 0x008ec460
     void UpdateDialogue(Actor*, TopicX*, TESObjectREFR*, bool, bool, bool); // 0x008dbe30
     void UpdatePackageExecution(Actor*); // 0x008dddf0
-    void Update_008f4020(Actor*, float); // 0x008f4020
+    void HighProcess_Update(Actor*, float); // 0x008f4020
     void HighProcess_ProcessAccombanyOneHour(Actor*, float); // 0x008e0ad0
-    void FUN_0090dc60(Actor*, int, int, int); // 0x0090dc60: folded stack arguments
-    void FUN_008f3fe0(Actor*, float); // 0x008f3fe0
-    void FUN_008eeac0(Actor*); // 0x008eeac0
+    void LowProcess_ProcessPursue(Actor*, int, int, int); // 0x0090dc60: folded stack arguments
+    void ProcessAcquireOneHour(Actor*, float); // 0x008f3fe0
+    void ProcessSurfaceOneHour(Actor*); // 0x008eeac0
     void ProcessWanderOneHour(Actor*, float); // 0x008f36c0
     bool HighProcess_ProcessSleepOneHour(Actor*, float); // 0x008f3550
     bool ProcessEatOneHour(Actor*, float); // 0x008f3600

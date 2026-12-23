@@ -8,7 +8,7 @@ struct DATST
 {
     void __thiscall ProcessLists_StopCombatandAlarmonActor(Actor* apActor, int bNotAlarm);
 };
-extern DATST DAT_011e0e80;
+extern DATST ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 // @fnv 0x005c1b00
 // src: EXE 0x005c1b00
 bool Cmd_StopCombatAlarmOnActor_Execute(int a, int b, TESObjectREFR* c)
@@ -18,7 +18,7 @@ bool Cmd_StopCombatAlarmOnActor_Execute(int a, int b, TESObjectREFR* c)
         Actor* pkObject = dynamic_cast<Actor*>(c);
         if (pkObject)
         {
-            DAT_011e0e80.ProcessLists_StopCombatandAlarmonActor(pkObject, 0);
+            ReferenceProcessLists.ProcessLists_StopCombatandAlarmonActor(pkObject, 0);
             pkObject->Unk_10D(0);
         }
     }

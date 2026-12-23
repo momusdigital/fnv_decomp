@@ -7,8 +7,8 @@
 
 extern "C" void* NiPSysUpdateTask_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202580 (old: g_01202580)
 void* __cdecl NiPSysUpdateTask_GetRTTI();
-extern int DAT_010be45c;
-extern int DAT_01069674;
+extern int NiPSysUpdateTask_vftable; // src: EXE 0x010be45c (old: DAT_010be45c)
+extern int NiTask_vftable; // src: EXE 0x01069674 (old: DAT_01069674)
 extern int(__stdcall* DAT_00fdf1c4)(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -26,11 +26,11 @@ extern int DAT_011aeba8;
 extern int DAT_01202600;
 NiPSysUpdateTask* PopNiPSysUpdateTask();
 typedef unsigned int C25AC0size_t;
-struct C25AC0MemoryManager
+struct MemoryManager_View17 // src: XBOX_RETAIL_PDB 0x82219368 (old: C25AC0MemoryManager)
 {
     void Deallocate(void* apMem);
 };
-extern C25AC0MemoryManager g_C25AC0MemoryManager;
+extern MemoryManager_View17 g_C25AC0MemoryManager;
 inline void __cdecl operator delete(void* pvMem)
 {
     g_C25AC0MemoryManager.Deallocate(pvMem);
@@ -84,7 +84,7 @@ extern PoolAlloc_00c25b30 DAT_011f6238;
 // Builds the array of 20-byte link records (lives in another unit of the game).
 void* __cdecl NiTNewInterface_NiPSysUpdateTask_Allocate(unsigned int count);
 // The link-id set: { items, capacity, size, head }.
-struct LinkIDSet_00c25b30
+struct NiTSet_View4 // src: XBOX_RETAIL_PDB 0x827cd158 (confidence: medium) (old: LinkIDSet_00c25b30)
 {
     void** m_items;
     unsigned int m_cap;

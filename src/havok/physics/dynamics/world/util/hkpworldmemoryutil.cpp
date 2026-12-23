@@ -1,7 +1,7 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldmemoryutil.cpp
 
-struct S_00d01bc0_Node
+struct hkpSimulationIsland_View15 // src: XBOX_RETAIL_PDB 0x829e5df8 (old: S_00d01bc0_Node)
 {
     int unk00;
     int unk04;
@@ -21,7 +21,7 @@ struct S_00d01bc0_Iter
 {
     int m_key;
     int unk04;
-    S_00d01bc0_Node* m_node;
+    hkpSimulationIsland_View15* m_node;
 };
 
 struct S_00d01bc0_Sink
@@ -59,10 +59,10 @@ struct S_00d01bc0_Handler
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual void v5(S_00d01bc0_Node* node, int arg);
+    virtual void v5(hkpSimulationIsland_View15* node, int arg);
 };
 
-struct S_00d01bc0_Owner
+struct hkpWorld_View6 // src: XBOX_RETAIL_PDB 0x8295fb08 (old: S_00d01bc0_Owner)
 {
     int unk00;
     int unk04;
@@ -117,14 +117,14 @@ struct S_00d01bc0_Owner
 };
 
 S_00d01bc0_Global* __cdecl hkMemoryRouter_getInstance();
-void __cdecl PropagateStateToChildren(S_00d01bc0_Owner* owner, S_00d01bc0_Node* currentIsland);
+void __cdecl PropagateStateToChildren(hkpWorld_View6* owner, hkpSimulationIsland_View15* currentIsland);
 
 // @fnv 0x00d01bc0
 // src: HAVOK_LIB 0x00d01bc0
 // pdb: hkpWorldMemoryUtil::checkMemoryForIntegration | hkpWorldMemoryUtil.obj | retail, upstream name already matches, high
 // pdb params: world
 // pdb locals: memInfo, assertBuf, ostr
-void __cdecl hkpWorldMemoryUtil_checkMemoryForIntegration(S_00d01bc0_Owner* world)
+void __cdecl hkpWorldMemoryUtil_checkMemoryForIntegration(hkpWorld_View6* world)
 {
     world->IncrementCounter();
     unsigned int saved = world->m_uiItemCount;
@@ -138,7 +138,7 @@ void __cdecl hkpWorldMemoryUtil_checkMemoryForIntegration(S_00d01bc0_Owner* worl
             while (s != 0)
             {
                 int key = iter.m_key;
-                S_00d01bc0_Node* node = iter.m_node;
+                hkpSimulationIsland_View15* node = iter.m_node;
                 if (s != 0)
                 {
                     do
@@ -154,7 +154,7 @@ void __cdecl hkpWorldMemoryUtil_checkMemoryForIntegration(S_00d01bc0_Owner* worl
             }
             if (!hkMemoryRouter_getInstance()->sink()->v8(iter.m_key))
             {
-                S_00d01bc0_Node* node = iter.m_node;
+                hkpSimulationIsland_View15* node = iter.m_node;
                 if (!node->hkpSimulationIsland_isFullyConnected())
                 {
                     node->m_flags = (node->m_flags & 0xf7) | 4;
@@ -285,7 +285,7 @@ void __cdecl ProcessChildLoop(ParamObj* param)
 extern "C" void _ReadWriteBarrier(void);
 
 extern DWORD DAT_0126835c;
-extern DWORD DAT_01269200;
+extern DWORD hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 extern DWORD DAT_00fdf044;
 
 typedef LPVOID(WINAPI* PFN_TlsGetValue)(DWORD dwTlsIndex);
@@ -325,7 +325,7 @@ struct D01D20Holder
     TaskObj* m_pTask;
 };
 
-// If GetA is non-null and vtbl24 returns false, records profiler ticks around a vtbl10 call, then calls FUN_00d88040(0) if DAT_01269200 is set.
+// If GetA is non-null and vtbl24 returns false, records profiler ticks around a vtbl10 call, then calls FUN_00d88040(0) if hkOutOfMemoryState is set.
 // @fnv 0x00d01d20
 // src: HAVOK_LIB 0x00d01d20
 // pdb: hkpWorldMemoryUtil::watchHeapMemory | hkpWorldMemoryUtil.obj | retail, string-set bridge, high
@@ -367,7 +367,7 @@ void __cdecl hkpWorldMemoryUtil_watchHeapMemory(Src* pSrc)
             pBuf2->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
         }
     }
-    if (DAT_01269200 != 0)
+    if (hkOutOfMemoryState != 0)
     {
         hkSetOutOfMemoryState(0);
     }

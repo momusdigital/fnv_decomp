@@ -55,7 +55,7 @@ class ParentSpaceNode;
 class SandboxProcedureData;
 class TaskQueueParallelWork;
 class TaskQueueParallelManager;
-#define TASK_PROCESS(actor) ((actor)->MobileObject::FUN_008d8520())
+#define TASK_PROCESS(actor) ((actor)->MobileObject::BSShaderNoLightingProperty_GetBaseTexture())
 class BooleanFloatQuery
 {
   public:
@@ -103,7 +103,7 @@ void Script_SetAngleBase(TESObjectREFR*, unsigned char, float);  // @ref 0x005c0
 void Script_SetRigidBodyMassBase(TESObjectREFR*, float);                 // @ref 0x005d3c20 FUN_005d3c20
 void Script_DamageObjectBase(TESObjectREFR*, float);                 // @ref 0x005d4c20 FUN_005d4c20
 void TESObjectCELL_UpdateParticlesOnly(NiAVObject*);                       // @ref 0x005526f0 UpdateSceneGraph
-void UpdateControllersRecursive(NiAVObject*);             // @ref 0x00552790 UpdateControllersRecursive
+void TESObjectCELL_UpdateMorphControllersOnly(NiAVObject*);             // @ref 0x00552790 TESObjectCELL_UpdateMorphControllersOnly
 void Actor_RemovePickedUpObjectFromWorld(TESObjectREFR*, bool);                  // @ref 0x00892460 FUN_00892460
 void bhkWorld_Activate(NiAVObject*, bool, bool, int);          // @ref 0x00c6a270 FUN_00c6a270
 void _bhkWorld_AdjustForceAddCount(NiAVObject*, bool, bool, bool);         // @ref 0x00c69fc0 FUN_00c69fc0
@@ -130,14 +130,14 @@ class BSSimpleArray_SandBoxChoiceListItem_1024_
 };
 class INISettingCollection;
 using ::SettingT;                                                              // @ref 0x00408d60 Bool@?$SettingT
-void UpdateAnimObjFromTask(unsigned int, void*);                // @ref 0x0087cf50 UpdateAnimObjFromTask
+void CellUpdateParallelArrayTaskFunc(unsigned int, void*);                // @ref 0x0087cf50 CellUpdateParallelArrayTaskFunc
 void BSParallelTask_UpdateHavokSync(unsigned int, void*);                         // @ref 0x0087cfb0 FUN_0087cfb0
 void CreateDeferredCellNodeArray(BSScrapArray<NiPointer<NiAVObject>, 1024>*);  // @ref 0x0087d030 FUN_0087d030
 NiTMapBase<DFALL<NiTMapItem<unsigned int, CombatThreatRecord*> >, unsigned int, CombatThreatRecord*>*
-BGSDestructibleObjectForm_GetDestructibleObjects();                                            // @ref 0x0087ce70 FUN_0087ce70
-extern BSSimpleArray<ParentSpaceNode, 1024> DAT_011df244;  // @ref 0x011df244 DAT_011df244
+ActiveEffect_SetHitEffects();                                            // @ref 0x0087ce70 FUN_0087ce70
+extern BSSimpleArray<ParentSpaceNode, 1024> DeferredActorHavokSyncArray;  // @ref 0x011df244 DeferredActorHavokSyncArray
 extern BSSimpleArray<ParentSpaceNode, 1024> DAT_011df1c4;  // @ref 0x011df1c4 DAT_011df1c4
-extern SettingT<INISettingCollection> DAT_011df1b8;        // @ref 0x011df1b8 DAT_011df1b8
+extern SettingT<INISettingCollection> bTaskletCellTransformsUpdate;        // @ref 0x011df1b8 bTaskletCellTransformsUpdate
 extern TaskQueueParallelManager* DAT_01202df4;             // @ref 0x01202df4 DAT_01202df4
 extern TES* g_TES;
 extern PlayerCharacter* g_thePlayer;
@@ -498,7 +498,7 @@ struct CallTarget
     float Tail();
 };
 
-struct FUN_0087ce50_cls
+struct NiAVObject_View11 // src: XBOX_DEBUG_PDB 0x824fe2e8 (old: FUN_0087ce50_cls)
 {
     CallTarget* Head();
     float NiAVObject_GetWorldBoundRadius();
@@ -607,23 +607,23 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
         break;
     }
     case 4: {
-        if (DAT_011df244.GetSize() > 0)
+        if (DeferredActorHavokSyncArray.GetSize() > 0)
         {
             TaskQueueParallelWork kWork;
-            kWork.Construct(BSParallelTask_UpdateHavokSync, &DAT_011df244, DAT_011df244.GetSize());
+            kWork.Construct(BSParallelTask_UpdateHavokSync, &DeferredActorHavokSyncArray, DeferredActorHavokSyncArray.GetSize());
             DAT_01202df4->BSParallelTaskManager_RunTask_1(&kWork);
-            reinterpret_cast<BSSimpleArray_SandBoxChoiceListItem_1024_*>(&DAT_011df244)->Clear(false);
+            reinterpret_cast<BSSimpleArray_SandBoxChoiceListItem_1024_*>(&DeferredActorHavokSyncArray)->Clear(false);
         }
         if (DAT_011df1c4.GetSize() > 0)
         {
             BSScrapArray<NiPointer<NiAVObject>, 1024> nodeList;
             CreateDeferredCellNodeArray(&nodeList);
             TaskQueueParallelWork kWork;
-            kWork.Construct(UpdateAnimObjFromTask, &nodeList,
+            kWork.Construct(CellUpdateParallelArrayTaskFunc, &nodeList,
                             reinterpret_cast<BSSimpleArray<ParentSpaceNode, 1024>*>(&nodeList)->GetSize());
             DAT_01202df4->BSParallelTaskManager_RunTask_1(&kWork);
         }
-        if (!DAT_011df1b8.Bool()[0])
+        if (!bTaskletCellTransformsUpdate.Bool()[0])
             g_TES->TES_UpdateDeferredCellAnimationTransforms();
         break;
     }
@@ -635,10 +635,10 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
     case 5: {
         NiAVObject* pObject = static_cast<NiAVObject*>(arTask.m_akPackedTaskVariantData[1].pData);
         bool bTestMultibounds = false;
-        if (reinterpret_cast<FUN_0087ce50_cls*>(pObject)->NiAVObject_GetWorldBoundRadius() == 0.0)
+        if (reinterpret_cast<NiAVObject_View11*>(pObject)->NiAVObject_GetWorldBoundRadius() == 0.0)
             bTestMultibounds = true;
         TESObjectCELL_UpdateParticlesOnly(pObject);
-        if (bTestMultibounds && reinterpret_cast<FUN_0087ce50_cls*>(pObject)->NiAVObject_GetWorldBoundRadius() > 0.0)
+        if (bTestMultibounds && reinterpret_cast<NiAVObject_View11*>(pObject)->NiAVObject_GetWorldBoundRadius() > 0.0)
             reinterpret_cast<DetailedActorPathHandler*>(g_TES->GetDetailedActorPathHandler())
                 ->HandleReferenceUpdate(TESObjectREFR::GetReferenceFromNiAVObject(pObject), false, false);
         pObject->NiRefObject_DecRefCount();
@@ -646,7 +646,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
     }
     case 6: {
         NiAVObject* pObject = static_cast<NiAVObject*>(arTask.m_akPackedTaskVariantData[1].pData);
-        UpdateControllersRecursive(pObject);
+        TESObjectCELL_UpdateMorphControllersOnly(pObject);
         pObject->NiRefObject_DecRefCount();
         break;
     }
@@ -727,7 +727,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
         state.fAmount = arTask.m_akPackedTaskVariantData[2].fData;
         state.bAllowDestroyed = arTask.m_akPackedTaskVariantData[3].bData;
         state.bFound = false;
-        state.pMap = BGSDestructibleObjectForm_GetDestructibleObjects();
+        state.pMap = ActiveEffect_SetHitEffects();
         state.point = state.pMap->GetFirstPos();
         state.pValue = 0;
         while (state.point && !state.bFound)
@@ -994,7 +994,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
         bhkCharacterController* pController = pActor->GetPhysicsCharacterController();
         if (pController)
         {
-            pController->SetPosition_005620e0(static_cast<const TESObjectREFR*>(pActor)->GetPos());
+            pController->bhkCharacterController_SetPosition_2(static_cast<const TESObjectREFR*>(pActor)->GetPos());
             pController->bhkCharacterProxy_SetLinearVelocity(hkVector4_getZero());
             pController->bhkCharacterController_GetFallStartHeight();
             pController->bhkCharacterController_QHitDamage();
@@ -1010,7 +1010,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
     }
 }
 
-struct FUN_0043b370_cls
+struct NiAVObject_View34 // src: XBOX_DEBUG_PDB 0x824fb520 (old: FUN_0043b370_cls)
 {
     char pad[0x30];
     unsigned int flags;
@@ -1019,7 +1019,7 @@ struct FUN_0043b370_cls
 // Sets or clears the bits of m in flags depending on set.
 // @fnv 0x0043b370
 // src: XBOX_PDB 0x0043b370
-void FUN_0043b370_cls::NiAVObject_SetBit(bool set, unsigned int auiMask)
+void NiAVObject_View34::NiAVObject_SetBit(bool set, unsigned int auiMask)
 {
     if (set)
         flags |= auiMask;
@@ -1027,7 +1027,7 @@ void FUN_0043b370_cls::NiAVObject_SetBit(bool set, unsigned int auiMask)
         flags &= ~auiMask;
 }
 
-struct FUN_0047aa60_cls
+struct NiTimeController_View8 // src: XBOX_DEBUG_PDB 0x82583230 (confidence: medium) (old: FUN_0047aa60_cls)
 {
     char pad[8];
     unsigned short flags;
@@ -1036,7 +1036,7 @@ struct FUN_0047aa60_cls
 // Sets or clears the bits of flags selected by m, depending on set.
 // @fnv 0x0047aa60
 // src: XBOX_PDB 0x0047aa60
-void FUN_0047aa60_cls::NiTimeController_SetBit(bool set, unsigned short ausMask)
+void NiTimeController_View8::NiTimeController_SetBit(bool set, unsigned short ausMask)
 {
     if (set)
         flags |= ausMask;
@@ -1044,7 +1044,7 @@ void FUN_0047aa60_cls::NiTimeController_SetBit(bool set, unsigned short ausMask)
         flags &= ~ausMask;
 }
 
-struct FUN_0087b190_shell : public TaskQueueInterface
+struct TaskQueueInterface_View27 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c750 (old: FUN_0087b190_shell)
 {
     void TaskQueueInterface_QueueActorMoveCharController(Actor*);
 };
@@ -1054,7 +1054,7 @@ struct FUN_0087b190_shell : public TaskQueueInterface
 // pdb: TaskQueueInterface::QueueActorMoveCharController | TaskQueueInterface.obj | retail, object-file gap fill, high
 // pdb params: apActor
 // pdb locals: task
-void FUN_0087b190_shell::TaskQueueInterface_QueueActorMoveCharController(Actor* apActor)
+void TaskQueueInterface_View27::TaskQueueInterface_QueueActorMoveCharController(Actor* apActor)
 {
     char task[sizeof(BSPackedTask)];
     if (apActor)
@@ -1065,7 +1065,7 @@ void FUN_0087b190_shell::TaskQueueInterface_QueueActorMoveCharController(Actor* 
     }
 }
 
-struct FUN_0087b270_shell : public TaskQueueInterface
+struct TaskQueueInterface_View29 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c860 (old: FUN_0087b270_shell)
 {
     void TaskQueueInterface_QueueHavokMove(TESObjectREFR*);
 };
@@ -1075,7 +1075,7 @@ struct FUN_0087b270_shell : public TaskQueueInterface
 // pdb: TaskQueueInterface::QueueHavokMove | TaskQueueInterface.obj | retail, object-file gap fill, high
 // pdb params: apRef
 // pdb locals: task
-void FUN_0087b270_shell::TaskQueueInterface_QueueHavokMove(TESObjectREFR* apRef)
+void TaskQueueInterface_View29::TaskQueueInterface_QueueHavokMove(TESObjectREFR* apRef)
 {
     union
     {
@@ -1087,7 +1087,7 @@ void FUN_0087b270_shell::TaskQueueInterface_QueueHavokMove(TESObjectREFR* apRef)
     ProcessPackedTask(task);
 }
 
-struct FUN_0087b2b0_shell : public TaskQueueInterface
+struct TaskQueueInterface_View30 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c8d8 (old: FUN_0087b2b0_shell)
 {
     void TaskQueueInterface_QueueHavokDetach(TESObjectREFR*);
 };
@@ -1098,7 +1098,7 @@ struct FUN_0087b2b0_shell : public TaskQueueInterface
 // pdb: TaskQueueInterface::QueueHavokDetach | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: task
-void FUN_0087b2b0_shell::TaskQueueInterface_QueueHavokDetach(TESObjectREFR* apRef)
+void TaskQueueInterface_View30::TaskQueueInterface_QueueHavokDetach(TESObjectREFR* apRef)
 {
     union
     {
@@ -1110,7 +1110,7 @@ void FUN_0087b2b0_shell::TaskQueueInterface_QueueHavokDetach(TESObjectREFR* apRe
     ProcessPackedTask(u.task);
 }
 
-struct FUN_0087b400_shell : public TaskQueueInterface
+struct TaskQueueInterface_View31 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261cb00 (old: FUN_0087b400_shell)
 {
     void TaskQueueInterface_QueueSet3DNull(TESObjectREFR*);
 };
@@ -1120,7 +1120,7 @@ struct FUN_0087b400_shell : public TaskQueueInterface
 // pdb: TaskQueueInterface::QueueSet3DNull | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: task
-void FUN_0087b400_shell::TaskQueueInterface_QueueSet3DNull(TESObjectREFR* apRef)
+void TaskQueueInterface_View31::TaskQueueInterface_QueueSet3DNull(TESObjectREFR* apRef)
 {
     union
     {
@@ -1132,16 +1132,17 @@ void FUN_0087b400_shell::TaskQueueInterface_QueueSet3DNull(TESObjectREFR* apRef)
     ProcessPackedTask(u.task);
 }
 
-struct FUN_0087b650_shell : public TaskQueueInterface
+struct TaskQueueInterface_View35 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261cee8 (old: FUN_0087b650_shell)
 {
-    void QueueActorLocationTask(Actor*, void*);
+    void TaskQueueInterface_QueueActorSetPosition(Actor*, void*);
 };
 
 // @fnv 0x0087b650
+// src: XBOX_RETAIL_PDB 0x8261cee8
 // pdb: TaskQueueInterface::QueueActorSetPosition | TaskQueueInterface.obj | retail, object-file gap fill, high
 // pdb params: apActor, aLocation
 // pdb locals: task
-void FUN_0087b650_shell::QueueActorLocationTask(Actor* apActor, void* aLocation)
+void TaskQueueInterface_View35::TaskQueueInterface_QueueActorSetPosition(Actor* apActor, void* aLocation)
 {
     union
     {
@@ -1156,36 +1157,36 @@ void FUN_0087b650_shell::QueueActorLocationTask(Actor* apActor, void* aLocation)
     ProcessPackedTask(task);
 }
 
-struct FUN_0087cee0_shell : public bhkCharacterController
+struct bhkCharacterController_View33 : public bhkCharacterController // src: XBOX_DEBUG_PDB 0x82bd51f0 (old: FUN_0087cee0_shell)
 {
     bool bhkCharacterController_QHitDamage();
 };
 
 struct DummyFlags
 {
-    int FUN_00621270(int flag);
+    int bhkCharacterListener_GetFlag(int flag);
 };
 
 // @fnv 0x0087cee0
 // src: XBOX_PDB 0x0087cee0
 // pdb: bhkCharacterController::QHitDamage | TaskQueueInterface.obj | debug, upstream name already matches, high
-bool FUN_0087cee0_shell::bhkCharacterController_QHitDamage()
+bool bhkCharacterController_View33::bhkCharacterController_QHitDamage()
 {
-    return ((DummyFlags*)((char*)this + 0x410))->FUN_00621270(0x80) != 0;
+    return ((DummyFlags*)((char*)this + 0x410))->bhkCharacterListener_GetFlag(0x80) != 0;
 }
 
-struct FUN_0087cf10_shell
+struct BSParallelArrayTask // src: XBOX_DEBUG_PDB 0x82bd5230 (old: FUN_0087cf10_shell)
 {
     void* a;
     void* b;
     void* c;
     void* d;
-    FUN_0087cf10_shell* __thiscall Construct(void* a, void* b, void* c);
+    BSParallelArrayTask* __thiscall Construct(void* a, void* b, void* c);
 };
 
 // Stores the three arguments into fields a, b and c, clears field d, and returns this.
 // @fnv 0x0087cf10
-FUN_0087cf10_shell* __thiscall FUN_0087cf10_shell::Construct(void* apArg1, void* apArg2, void* apArg3)
+BSParallelArrayTask* __thiscall BSParallelArrayTask::Construct(void* apArg1, void* apArg2, void* apArg3)
 {
     this->a = apArg1;
     this->b = apArg2;
@@ -1216,7 +1217,7 @@ struct MobileObjectDialogueView
     bool IsInDialogueWithPlayer() const;
 };
 
-void __cdecl SetTlsValueAndReset(BSFadeNode* apObject, int aeMode);
+void __cdecl bhkNiCollisionObject_Synchronize(BSFadeNode* apObject, int aeMode);
 
 // @fnv 0x0087cfb0
 // src: COMMUNITY 0x0087cfb0
@@ -1231,12 +1232,12 @@ void __cdecl BSParallelTask_UpdateHavokSync(void* apData, int aiIndex)
         (*reinterpret_cast<RagH**>(reinterpret_cast<char*>(pentry->pActor) + 0xac))->bhkRagdollController_QRagdollAnimEnable() &&
         !pentry->pNode->NiNode_QNotVisible() &&
         !reinterpret_cast<MobileObjectDialogueView*>(pentry->pActor)->IsInDialogueWithPlayer())
-        SetTlsValueAndReset(pentry->pNode, 2);
+        bhkNiCollisionObject_Synchronize(pentry->pNode, 2);
 }
 
 extern int __cdecl InitScriptRunLock(void*);
 
-struct FUN_0087adf0_shell
+struct HitData_View4 // src: XBOX_DEBUG_PDB 0x82bd2d48 (old: FUN_0087adf0_shell)
 {
     int __thiscall InitScriptRunLockForSelf();
 };
@@ -1245,7 +1246,7 @@ struct FUN_0087adf0_shell
 // pdb: TaskQueueInterface::QueueIfActive | TaskQueueInterface.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to HitData::IncRefCount
 // pdb params: arTask
-int __thiscall FUN_0087adf0_shell::InitScriptRunLockForSelf()
+int __thiscall HitData_View4::InitScriptRunLockForSelf()
 {
     return InitScriptRunLock((char*)this + 0x60);
 }
@@ -1267,7 +1268,7 @@ float __cdecl GamePlayFormulas_AdjustExperiencePoints(float afXP, int aeDifficul
     return fConditionMult;
 }
 
-struct FUN_0087aa40_Holder
+struct TaskQueueInterface_View15 // src: XBOX_RETAIL_PDB 0x8261bff0 (old: FUN_0087aa40_Holder)
 {
     void TaskQueueInterface_QueueWeaponFire(int, int);
 };
@@ -1276,7 +1277,7 @@ struct FUN_0087aa40_Holder
 // pdb: TaskQueueInterface::QueueWeaponFire | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apWeapon, apRefObject
 // pdb locals: task
-void FUN_0087aa40_Holder::TaskQueueInterface_QueueWeaponFire(int apWeapon, int apRefObject)
+void TaskQueueInterface_View15::TaskQueueInterface_QueueWeaponFire(int apWeapon, int apRefObject)
 {
     char buf[32];
     ((int*)buf)[0] = 0x20;
@@ -1285,7 +1286,7 @@ void FUN_0087aa40_Holder::TaskQueueInterface_QueueWeaponFire(int apWeapon, int a
     ((TaskQueueInterface*)this)->ProcessPackedTask(*(BSPackedTask*)buf);
 }
 
-struct FUN_0087aa90_shell : TaskQueueInterface
+struct TaskQueueInterface_View16 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c070 (old: FUN_0087aa90_shell)
 {
     void TaskQueueInterface_QueueParallelTaskProcessing();
 };
@@ -1293,18 +1294,18 @@ struct FUN_0087aa90_shell : TaskQueueInterface
 // src: COMMUNITY 0x0087aa90
 // pdb: TaskQueueInterface::QueueParallelTaskProcessing | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb locals: task
-void FUN_0087aa90_shell::TaskQueueInterface_QueueParallelTaskProcessing()
+void TaskQueueInterface_View16::TaskQueueInterface_QueueParallelTaskProcessing()
 {
     char task[32];
     ((BSPackedTask&)task).m_akPackedTaskVariantData[0].iData = 4;
     ProcessPackedTask((BSPackedTask&)task);
 }
 
-struct GlobalObject_0045cf30
+struct SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011df214;
+extern SettingT_View bTaskletActorHavokSync; // src: XBOX_RETAIL_PDB 0x8302a2e0 (old: g_011df214)
 struct S5460
 {
     unsigned int BSSimpleArray_NiPoint2_1024_AddUninitialized();
@@ -1321,15 +1322,15 @@ struct S0087ab50
 // @fnv 0x0087ab50
 void S0087ab50::SetPairIfEnabled(unsigned int uiFirst, unsigned int uiSecond)
 {
-    if (*g_011df214.Bool())
+    if (*bTaskletActorHavokSync.Bool())
     {
-        unsigned int uiIndex = ((S5460*)&DAT_011df244)->BSSimpleArray_NiPoint2_1024_AddUninitialized();
-        ((S006950d0*)&DAT_011df244)->GetElement(uiIndex)[0] = uiFirst;
-        ((S006950d0*)&DAT_011df244)->GetElement(uiIndex)[1] = uiSecond;
+        unsigned int uiIndex = ((S5460*)&DeferredActorHavokSyncArray)->BSSimpleArray_NiPoint2_1024_AddUninitialized();
+        ((S006950d0*)&DeferredActorHavokSyncArray)->GetElement(uiIndex)[0] = uiFirst;
+        ((S006950d0*)&DeferredActorHavokSyncArray)->GetElement(uiIndex)[1] = uiSecond;
     }
 }
 
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
@@ -1339,9 +1340,9 @@ struct FakeTask
     void* p1;
     char rest[24];
 };
-struct FUN_0087abb0_shell : public TaskQueueInterface
+struct TaskQueueInterface_View18 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c0e8 (old: FUN_0087abb0_shell)
 {
-    void TaskQueueInterface_QueueMorphControllerUpdate(G00559a40*);
+    void TaskQueueInterface_QueueMorphControllerUpdate(NiRefObject_View12*);
 };
 // Builds a task with type 6 and the given object, calls the object's FUN_0040f6e0, then queues the packed task.
 // @fnv 0x0087abb0
@@ -1349,7 +1350,7 @@ struct FUN_0087abb0_shell : public TaskQueueInterface
 // pdb: TaskQueueInterface::QueueMorphControllerUpdate | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apNode
 // pdb locals: task
-void FUN_0087abb0_shell::TaskQueueInterface_QueueMorphControllerUpdate(G00559a40* apNode)
+void TaskQueueInterface_View18::TaskQueueInterface_QueueMorphControllerUpdate(NiRefObject_View12* apNode)
 {
     FakeTask task;
     task.i0 = 6;
@@ -1359,20 +1360,20 @@ void FUN_0087abb0_shell::TaskQueueInterface_QueueMorphControllerUpdate(G00559a40
 }
 
 namespace fnv_0087ac00 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
-struct Owner0087ac00 : public TaskQueueInterface
+struct TaskQueueInterface_View43 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c188 (old: Owner0087ac00)
 {
-    void TaskQueueInterface_QueueNodeAttach(G00559a40*, G00559a40*, bool, bool);
+    void TaskQueueInterface_QueueNodeAttach(NiRefObject_View12*, NiRefObject_View12*, bool, bool);
 };
 // @fnv 0x0087ac00
 // src: XBOX_RETAIL_PDB 0x0087ac00
 // pdb: TaskQueueInterface::QueueNodeAttach | TaskQueueInterface.obj | retail, call graph (shared callers), high
 // pdb params: apChildNode, apNewParetNode, abFirstAvailable, abUpdateProperties
 // pdb locals: task
-void Owner0087ac00::TaskQueueInterface_QueueNodeAttach(G00559a40* apChildNode, G00559a40* apNewParetNode, bool abFirstAvailable, bool abUpdateProperties)
+void TaskQueueInterface_View43::TaskQueueInterface_QueueNodeAttach(NiRefObject_View12* apChildNode, NiRefObject_View12* apNewParetNode, bool abFirstAvailable, bool abUpdateProperties)
 {
     union U
     {
@@ -1392,13 +1393,13 @@ void Owner0087ac00::TaskQueueInterface_QueueNodeAttach(G00559a40* apChildNode, G
 }  // namespace fnv_0087ac00
 
 namespace fnv_0087ac60 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
-struct FUN_0087AC60_Holder
+struct TaskQueueInterface_View6 // src: XBOX_RETAIL_PDB 0x8261c258 (old: FUN_0087AC60_Holder)
 {
-    void TaskQueueInterface_QueueNodeDetach(G00559a40*);
+    void TaskQueueInterface_QueueNodeDetach(NiRefObject_View12*);
 };
 // If a1 is non-null, builds a BSPackedTask with id 8 and a1 as data, calls a1->FUN_0040f6e0(), then queues the task via this.
 // @fnv 0x0087ac60
@@ -1406,7 +1407,7 @@ struct FUN_0087AC60_Holder
 // pdb: TaskQueueInterface::QueueNodeDetach | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: task
-void FUN_0087AC60_Holder::TaskQueueInterface_QueueNodeDetach(G00559a40* apObject)
+void TaskQueueInterface_View6::TaskQueueInterface_QueueNodeDetach(NiRefObject_View12* apObject)
 {
     if (apObject)
     {
@@ -1424,20 +1425,20 @@ void FUN_0087AC60_Holder::TaskQueueInterface_QueueNodeDetach(G00559a40* apObject
 }  // namespace fnv_0087ac60
 
 namespace fnv_0087acb0 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
-struct FUN_0087acb0_host : TaskQueueInterface
+struct TaskQueueInterface_View19 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c2b8 (old: FUN_0087acb0_host)
 {
-    void TaskQueueInterface_QueueBiped3DDetach(G00559a40*);
+    void TaskQueueInterface_QueueBiped3DDetach(NiRefObject_View12*);
 };
 // @fnv 0x0087acb0
 // src: XBOX_PDB 0x0087acb0
 // pdb: TaskQueueInterface::QueueBiped3DDetach | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: task
-void FUN_0087acb0_host::TaskQueueInterface_QueueBiped3DDetach(G00559a40* apObject)
+void TaskQueueInterface_View19::TaskQueueInterface_QueueBiped3DDetach(NiRefObject_View12* apObject)
 {
     if (apObject)
     {
@@ -1455,7 +1456,7 @@ void FUN_0087acb0_host::TaskQueueInterface_QueueBiped3DDetach(G00559a40* apObjec
 }  // namespace fnv_0087acb0
 
 namespace fnv_0087ad00 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
@@ -1466,16 +1467,16 @@ struct TaskBuf0087ad00
     void* v2;
     char rest[20];
 };
-struct H0087ad00
+struct TaskQueueInterface_View40 // src: XBOX_RETAIL_PDB 0x8261c318 (old: H0087ad00)
 {
-    void TaskQueueInterface_QueueSSNRemoveObject(G00559a40* a1, void* aiIndex);
+    void TaskQueueInterface_QueueSSNRemoveObject(NiRefObject_View12* a1, void* aiIndex);
 };
 // @fnv 0x0087ad00
 // src: COMMUNITY 0x0087ad00
 // pdb: TaskQueueInterface::QueueSSNRemoveObject | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apObject, aiIndex
 // pdb locals: task
-void H0087ad00::TaskQueueInterface_QueueSSNRemoveObject(G00559a40* apObject, void* aiIndex)
+void TaskQueueInterface_View40::TaskQueueInterface_QueueSSNRemoveObject(NiRefObject_View12* apObject, void* aiIndex)
 {
     if (apObject)
     {
@@ -1490,23 +1491,23 @@ void H0087ad00::TaskQueueInterface_QueueSSNRemoveObject(G00559a40* apObject, voi
 }  // namespace fnv_0087ad00
 
 namespace fnv_0087ad50 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
 struct Host : TaskQueueInterface
 {
-    void TaskQueueInterface_QueueObjectUpdate(G00559a40*);
+    void TaskQueueInterface_QueueObjectUpdate(NiRefObject_View12*);
 };
 struct HostBuf
 {
     int i0;
-    G00559a40* p1;
+    NiRefObject_View12* p1;
     char c[24];
 };
 // @fnv 0x0087ad50
 // src: COMMUNITY 0x0087ad50
-void Host::TaskQueueInterface_QueueObjectUpdate(G00559a40* a1)
+void Host::TaskQueueInterface_QueueObjectUpdate(NiRefObject_View12* a1)
 {
     if (a1)
     {
@@ -1520,20 +1521,20 @@ void Host::TaskQueueInterface_QueueObjectUpdate(G00559a40* a1)
 }  // namespace fnv_0087ad50
 
 namespace fnv_0087ada0 {
-struct FUN_0087adf0_shell
+struct HitData_View4 // src: XBOX_DEBUG_PDB 0x82bd2d48 (old: FUN_0087adf0_shell)
 {
     int InitScriptRunLockForSelf();
 };
-struct FUN_0087ada0_shell : public TaskQueueInterface
+struct TaskQueueInterface_View20 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c3d8 (old: FUN_0087ada0_shell)
 {
-    void TaskQueueInterface_QueueActorCreateBlood(int, FUN_0087adf0_shell*);
+    void TaskQueueInterface_QueueActorCreateBlood(int, HitData_View4*);
 };
 // @fnv 0x0087ada0
 // src: XBOX_PDB 0x0087ada0
 // pdb: TaskQueueInterface::QueueActorCreateBlood | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apTarget, apHitData
 // pdb locals: task
-void FUN_0087ada0_shell::TaskQueueInterface_QueueActorCreateBlood(int apTarget, FUN_0087adf0_shell* apHitData)
+void TaskQueueInterface_View20::TaskQueueInterface_QueueActorCreateBlood(int apTarget, HitData_View4* apHitData)
 {
     char buf[32];
     if (apHitData)
@@ -1548,27 +1549,27 @@ void FUN_0087ada0_shell::TaskQueueInterface_QueueActorCreateBlood(int apTarget, 
 }  // namespace fnv_0087ada0
 
 namespace fnv_0087ae10 {
-struct FUN_0087adf0_shell
+struct HitData_View4 // src: XBOX_DEBUG_PDB 0x82bd2d48 (old: FUN_0087adf0_shell)
 {
     int InitScriptRunLockForSelf();
 };
-struct FUN_0087ae10_shell : TaskQueueInterface
+struct TaskQueueInterface_View21 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c438 (old: FUN_0087ae10_shell)
 {
-    void TaskQueueInterface_QueueActorHitMe(int, FUN_0087adf0_shell*);
+    void TaskQueueInterface_QueueActorHitMe(int, HitData_View4*);
 };
 // @fnv 0x0087ae10
 // src: COMMUNITY 0x0087ae10
 // pdb: TaskQueueInterface::QueueActorHitMe | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apTarget, apHitData
 // pdb locals: task
-void FUN_0087ae10_shell::TaskQueueInterface_QueueActorHitMe(int apTarget, FUN_0087adf0_shell* apHitData)
+void TaskQueueInterface_View21::TaskQueueInterface_QueueActorHitMe(int apTarget, HitData_View4* apHitData)
 {
     char task[32];
     if (apHitData)
     {
         ((int*)task)[0] = 17;
         ((int*)task)[1] = apTarget;
-        ((FUN_0087adf0_shell**)task)[2] = apHitData;
+        ((HitData_View4**)task)[2] = apHitData;
         apHitData->InitScriptRunLockForSelf();
         ProcessPackedTask(*(BSPackedTask*)task);
     }
@@ -1605,13 +1606,14 @@ struct TaskBuf
 };
 struct TaskQueueProxy : public TaskQueueInterface
 {
-    void QueueDamageTask(TESObjectREFR* apObject, float afDamage, bool abSelfDamage);
+    void TaskQueueInterface_QueueUpdateDestructibleObject(TESObjectREFR* apObject, float afDamage, bool abSelfDamage);
 };
 // @fnv 0x0087af50
+// src: XBOX_RETAIL_PDB 0x8261c548
 // pdb: TaskQueueInterface::QueueUpdateDestructibleObject | TaskQueueInterface.obj | retail, object-file gap fill, high
 // pdb params: apObject, afDamage, abSelfDamage
 // pdb locals: task
-void TaskQueueProxy::QueueDamageTask(TESObjectREFR* apObject, float afDamage, bool abSelfDamage)
+void TaskQueueProxy::TaskQueueInterface_QueueUpdateDestructibleObject(TESObjectREFR* apObject, float afDamage, bool abSelfDamage)
 {
     TaskBuf task;
     if (apObject)
@@ -1632,7 +1634,7 @@ struct FUN_0087aff0_Buf
     void* p3;
     char rest[16];
 };
-struct FUN_0087aff0_This : TaskQueueInterface
+struct TaskQueueInterface_View23 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c5c8 (old: FUN_0087aff0_This)
 {
     void TaskQueueInterface_QueueActorKill(void* apActor, void* afDamage, void* apDismemberData);
 };
@@ -1641,7 +1643,7 @@ struct FUN_0087aff0_This : TaskQueueInterface
 // pdb: TaskQueueInterface::QueueActorKill | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apActor, afDamage, apDismemberData
 // pdb locals: task
-void FUN_0087aff0_This::TaskQueueInterface_QueueActorKill(void* apActor, void* afDamage, void* apDismemberData)
+void TaskQueueInterface_View23::TaskQueueInterface_QueueActorKill(void* apActor, void* afDamage, void* apDismemberData)
 {
     if (apActor)
     {
@@ -1654,7 +1656,7 @@ void FUN_0087aff0_This::TaskQueueInterface_QueueActorKill(void* apActor, void* a
     }
 }
 
-struct FUN_0087b040_shell : public TaskQueueInterface
+struct TaskQueueInterface_View24 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c608 (old: FUN_0087b040_shell)
 {
     void TaskQueueInterface_QueueActorMeleeAttack(Actor* apActor, bool abPowerAttack, bool abInCombatAttack);
 };
@@ -1664,7 +1666,7 @@ struct FUN_0087b040_shell : public TaskQueueInterface
 // pdb: TaskQueueInterface::QueueActorMeleeAttack | TaskQueueInterface.obj | retail, object-file gap fill, high
 // pdb params: apActor, abPowerAttack, abInCombatAttack
 // pdb locals: task
-void FUN_0087b040_shell::TaskQueueInterface_QueueActorMeleeAttack(Actor* apActor, bool abPowerAttack, bool abInCombatAttack)
+void TaskQueueInterface_View24::TaskQueueInterface_QueueActorMeleeAttack(Actor* apActor, bool abPowerAttack, bool abInCombatAttack)
 {
     if (apActor)
     {
@@ -1678,20 +1680,20 @@ void FUN_0087b040_shell::TaskQueueInterface_QueueActorMeleeAttack(Actor* apActor
 }
 
 namespace fnv_0087b0f0 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
-struct FUN_0087b0f0_shell : TaskQueueInterface
+struct TaskQueueInterface_View25 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c690 (old: FUN_0087b0f0_shell)
 {
-    void TaskQueueInterface_QueueHavokAdd(G00559a40*);
+    void TaskQueueInterface_QueueHavokAdd(NiRefObject_View12*);
 };
 // @fnv 0x0087b0f0
 // src: XBOX_PDB 0x0087b0f0
 // pdb: TaskQueueInterface::QueueHavokAdd | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: ap3D
 // pdb locals: task
-void FUN_0087b0f0_shell::TaskQueueInterface_QueueHavokAdd(G00559a40* ap3D)
+void TaskQueueInterface_View25::TaskQueueInterface_QueueHavokAdd(NiRefObject_View12* ap3D)
 {
     if (ap3D)
     {
@@ -1705,34 +1707,34 @@ void FUN_0087b0f0_shell::TaskQueueInterface_QueueHavokAdd(G00559a40* ap3D)
 }  // namespace fnv_0087b0f0
 
 namespace fnv_0087b140 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
-struct FUN_0087b140_Holder : public TaskQueueInterface
+struct TaskQueueInterface_View26 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c6f0 (old: FUN_0087b140_Holder)
 {
-    void TaskQueueInterface_QueueHavokRemove(G00559a40*);
+    void TaskQueueInterface_QueueHavokRemove(NiRefObject_View12*);
 };
 // @fnv 0x0087b140
 // src: XBOX_RETAIL_PDB 0x0087b140
 // pdb: TaskQueueInterface::QueueHavokRemove | TaskQueueInterface.obj | retail, object-file gap fill, high
 // pdb params: ap3D
 // pdb locals: task
-void FUN_0087b140_Holder::TaskQueueInterface_QueueHavokRemove(G00559a40* ap3D)
+void TaskQueueInterface_View26::TaskQueueInterface_QueueHavokRemove(NiRefObject_View12* ap3D)
 {
     char buf[32];
     if (ap3D)
     {
         ap3D->NiRefObject_IncRefCount();
         ((int*)buf)[0] = 20;
-        ((G00559a40**)buf)[1] = ap3D;
+        ((NiRefObject_View12**)buf)[1] = ap3D;
         ProcessPackedTask(*(BSPackedTask*)buf);
     }
 }
 }  // namespace fnv_0087b140
 
 namespace fnv_0087b1e0 {
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
@@ -1743,14 +1745,14 @@ union TaskUnion
 };
 struct Holder : TaskQueueInterface
 {
-    void TaskQueueInterface_QueueHavokMotionChange(G00559a40* ap3D, int aiType);
+    void TaskQueueInterface_QueueHavokMotionChange(NiRefObject_View12* ap3D, int aiType);
 };
 // @fnv 0x0087b1e0
 // src: XBOX_PDB 0x0087b1e0
 // pdb: TaskQueueInterface::QueueHavokMotionChange | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: ap3D, aiType
 // pdb locals: task
-void Holder::TaskQueueInterface_QueueHavokMotionChange(G00559a40* ap3D, int aiType)
+void Holder::TaskQueueInterface_QueueHavokMotionChange(NiRefObject_View12* ap3D, int aiType)
 {
     if (ap3D)
     {
@@ -1764,7 +1766,7 @@ void Holder::TaskQueueInterface_QueueHavokMotionChange(G00559a40* ap3D, int aiTy
 }
 }  // namespace fnv_0087b1e0
 
-struct FUN_0087b230_Holder : TaskQueueInterface
+struct TaskQueueInterface_View28 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c7e8 (old: FUN_0087b230_Holder)
 {
     void TaskQueueInterface_QueueHavokInit(int);
 };
@@ -1773,7 +1775,7 @@ struct FUN_0087b230_Holder : TaskQueueInterface
 // pdb: TaskQueueInterface::QueueHavokInit | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: task
-void FUN_0087b230_Holder::TaskQueueInterface_QueueHavokInit(int apRef)
+void TaskQueueInterface_View28::TaskQueueInterface_QueueHavokInit(int apRef)
 {
     char task[32];
     ((int*)task)[0] = 45;
@@ -1781,7 +1783,7 @@ void FUN_0087b230_Holder::TaskQueueInterface_QueueHavokInit(int apRef)
     ProcessPackedTask(*reinterpret_cast<BSPackedTask*>(task));
 }
 
-struct FUN_0087b440_holder
+struct TaskQueueInterface_View32 // src: XBOX_RETAIL_PDB 0x8261cb78 (old: FUN_0087b440_holder)
 {
     void TaskQueueInterface_QueueDismemberLimb(int, int, int, bool, bool);
 };
@@ -1790,7 +1792,7 @@ struct FUN_0087b440_holder
 // pdb: TaskQueueInterface::QueueDismemberLimb | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apActor, aeDismemberLocation, aeLimb, abExplode, abBodyBloodSpray
 // pdb locals: task
-void FUN_0087b440_holder::TaskQueueInterface_QueueDismemberLimb(int apActor, int aeDismemberLocation, int aeLimb, bool abExplode, bool abBodyBloodSpray)
+void TaskQueueInterface_View32::TaskQueueInterface_QueueDismemberLimb(int apActor, int aeDismemberLocation, int aeLimb, bool abExplode, bool abBodyBloodSpray)
 {
     char buf[32];
     ((int*)buf)[0] = 0x18;
@@ -1822,7 +1824,7 @@ void FakeTaskQueue::TaskQueueInterface_QueueWaterObjectForAdd(int apWaterRef, in
     ((TaskQueueInterface*)this)->ProcessPackedTask(*(BSPackedTask*)task);
 }
 
-struct Holder0087b4f0
+struct TaskQueueInterface_View41 // src: XBOX_RETAIL_PDB 0x8261cc80 (old: Holder0087b4f0)
 {
     void TaskQueueInterface_QueueWaterObjectForRemove(int apWaterRef, int apObjectRef, float afWaterHeight);
 };
@@ -1832,7 +1834,7 @@ struct Holder0087b4f0
 // pdb: TaskQueueInterface::QueueWaterObjectForRemove | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apWaterRef, apObjectRef, afWaterHeight
 // pdb locals: task
-void Holder0087b4f0::TaskQueueInterface_QueueWaterObjectForRemove(int apWaterRef, int apObjectRef, float afWaterHeight)
+void TaskQueueInterface_View41::TaskQueueInterface_QueueWaterObjectForRemove(int apWaterRef, int apObjectRef, float afWaterHeight)
 {
     char task[32];
     ((BSPackedTask*)task)->m_akPackedTaskVariantData[0].iData = 26;
@@ -1842,7 +1844,7 @@ void Holder0087b4f0::TaskQueueInterface_QueueWaterObjectForRemove(int apWaterRef
     ((TaskQueueInterface*)this)->ProcessPackedTask(*(BSPackedTask*)task);
 }
 
-struct FUN_0087b540_Holder : public TaskQueueInterface
+struct TaskQueueInterface_View33 : public TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261cd00 (old: FUN_0087b540_Holder)
 {
     void TaskQueueInterface_QueueObstacleDoorOpen(int);
 };
@@ -1851,7 +1853,7 @@ struct FUN_0087b540_Holder : public TaskQueueInterface
 // pdb: TaskQueueInterface::QueueObstacleDoorOpen | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apDoorRef
 // pdb locals: task
-void FUN_0087b540_Holder::TaskQueueInterface_QueueObstacleDoorOpen(int apDoorRef)
+void TaskQueueInterface_View33::TaskQueueInterface_QueueObstacleDoorOpen(int apDoorRef)
 {
     char buf[32];
     *reinterpret_cast<int*>(buf) = 0x1B;
@@ -1865,7 +1867,7 @@ struct TaskBuf87580
     int i1;
     char rest[24];
 };
-struct Holder87b580
+struct TaskQueueInterface_View42 // src: XBOX_RETAIL_PDB 0x8261cd78 (old: Holder87b580)
 {
     void TaskQueueInterface_QueueObstacleDoorClose(int);
 };
@@ -1875,7 +1877,7 @@ struct Holder87b580
 // pdb: TaskQueueInterface::QueueObstacleDoorClose | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apDoorRef
 // pdb locals: task
-void Holder87b580::TaskQueueInterface_QueueObstacleDoorClose(int apDoorRef)
+void TaskQueueInterface_View42::TaskQueueInterface_QueueObstacleDoorClose(int apDoorRef)
 {
     TaskBuf87580 t;
     t.i0 = 0x1c;
@@ -1883,7 +1885,7 @@ void Holder87b580::TaskQueueInterface_QueueObstacleDoorClose(int apDoorRef)
     reinterpret_cast<TaskQueueInterface*>(this)->ProcessPackedTask(*reinterpret_cast<const BSPackedTask*>(&t));
 }
 
-struct Unnamed_0087b5c0 : TaskQueueInterface
+struct TaskQueueInterface_View46 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261cdf0 (old: Unnamed_0087b5c0)
 {
     void TaskQueueInterface_QueueCharacterReset3D(int);
 };
@@ -1892,7 +1894,7 @@ struct Unnamed_0087b5c0 : TaskQueueInterface
 // pdb: TaskQueueInterface::QueueCharacterReset3D | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: task
-void Unnamed_0087b5c0::TaskQueueInterface_QueueCharacterReset3D(int apActor)
+void TaskQueueInterface_View46::TaskQueueInterface_QueueCharacterReset3D(int apActor)
 {
     char task[32];
     *(int*)&task[0] = 29;
@@ -1900,7 +1902,7 @@ void Unnamed_0087b5c0::TaskQueueInterface_QueueCharacterReset3D(int apActor)
     ProcessPackedTask(*(const BSPackedTask*)task);
 }
 
-struct FUN_0087b600_Holder : TaskQueueInterface
+struct TaskQueueInterface_View34 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261ce68 (old: FUN_0087b600_Holder)
 {
     void TaskQueueInterface_QueueSetOpenState(int apRef, bool abOpen, bool abSnap);
 };
@@ -1909,7 +1911,7 @@ struct FUN_0087b600_Holder : TaskQueueInterface
 // pdb: TaskQueueInterface::QueueSetOpenState | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apRef, abOpen, abSnap
 // pdb locals: task
-void FUN_0087b600_Holder::TaskQueueInterface_QueueSetOpenState(int apRef, bool abOpen, bool abSnap)
+void TaskQueueInterface_View34::TaskQueueInterface_QueueSetOpenState(int apRef, bool abOpen, bool abSnap)
 {
     char buf[32];
     ((int*)buf)[0] = 30;
@@ -1919,7 +1921,7 @@ void FUN_0087b600_Holder::TaskQueueInterface_QueueSetOpenState(int apRef, bool a
     ProcessPackedTask(*(BSPackedTask*)buf);
 }
 
-struct FUN_0087b6b0_shell : TaskQueueInterface
+struct TaskQueueInterface_View36 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261cf78 (old: FUN_0087b6b0_shell)
 {
     void TaskQueueInterface_QueueActorSetHavokWeapon(int apActor, bool abConstrain);
 };
@@ -1928,7 +1930,7 @@ struct FUN_0087b6b0_shell : TaskQueueInterface
 // pdb: TaskQueueInterface::QueueActorSetHavokWeapon | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apActor, abConstrain
 // pdb locals: task
-void FUN_0087b6b0_shell::TaskQueueInterface_QueueActorSetHavokWeapon(int apActor, bool abConstrain)
+void TaskQueueInterface_View36::TaskQueueInterface_QueueActorSetHavokWeapon(int apActor, bool abConstrain)
 {
     char task[32];
     ((BSPackedTask*)task)->m_akPackedTaskVariantData[0].iData = 0x23;
@@ -1937,7 +1939,7 @@ void FUN_0087b6b0_shell::TaskQueueInterface_QueueActorSetHavokWeapon(int apActor
     ProcessPackedTask(*(BSPackedTask*)task);
 }
 
-struct FUN_0087b700_shell : TaskQueueInterface
+struct TaskQueueInterface_View37 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261cff8 (old: FUN_0087b700_shell)
 {
     void TaskQueueInterface_QueueWaterSplashEffects(float, NiPoint3*);
 };
@@ -1946,7 +1948,7 @@ struct FUN_0087b700_shell : TaskQueueInterface
 // pdb: TaskQueueInterface::QueueWaterSplashEffects | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: afSplashingBodySize, aSplashLocation
 // pdb locals: task
-void FUN_0087b700_shell::TaskQueueInterface_QueueWaterSplashEffects(float afSplashingBodySize, NiPoint3* aSplashLocation)
+void TaskQueueInterface_View37::TaskQueueInterface_QueueWaterSplashEffects(float afSplashingBodySize, NiPoint3* aSplashLocation)
 {
     char task[32];
     ((BSPackedTask&)task).m_akPackedTaskVariantData[0].iData = 0x24;
@@ -1978,7 +1980,7 @@ void Holder::TaskQueueInterface_QueueAddRipple(float afSize, NiPoint3* aLocation
     ((TaskQueueInterface*)this)->ProcessPackedTask(*(BSPackedTask*)task);
 }
 
-struct FUN_0087b7c0_Proxy : TaskQueueInterface
+struct TaskQueueInterface_View38 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261d118 (old: FUN_0087b7c0_Proxy)
 {
     void TaskQueueInterface_QueueActorTriggerPain(int apActor, bool abVoice, bool abBlur);
 };
@@ -1987,7 +1989,7 @@ struct FUN_0087b7c0_Proxy : TaskQueueInterface
 // pdb: TaskQueueInterface::QueueActorTriggerPain | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apActor, abVoice, abBlur
 // pdb locals: task
-void FUN_0087b7c0_Proxy::TaskQueueInterface_QueueActorTriggerPain(int apActor, bool abVoice, bool abBlur)
+void TaskQueueInterface_View38::TaskQueueInterface_QueueActorTriggerPain(int apActor, bool abVoice, bool abBlur)
 {
     char buf[32];
     ((int*)buf)[0] = 0x26;
@@ -1997,7 +1999,7 @@ void FUN_0087b7c0_Proxy::TaskQueueInterface_QueueActorTriggerPain(int apActor, b
     ProcessPackedTask(*(BSPackedTask*)buf);
 }
 
-struct FUN_0087b810_Host : TaskQueueInterface
+struct TaskQueueInterface_View39 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261d198 (old: FUN_0087b810_Host)
 {
     void TaskQueueInterface_QueueActorApplyCriticalStage(int);
 };
@@ -2006,7 +2008,7 @@ struct FUN_0087b810_Host : TaskQueueInterface
 // pdb: TaskQueueInterface::QueueActorApplyCriticalStage | TaskQueueInterface.obj | retail, object-file gap fill, high
 // pdb params: apActor
 // pdb locals: task
-void FUN_0087b810_Host::TaskQueueInterface_QueueActorApplyCriticalStage(int apActor)
+void TaskQueueInterface_View39::TaskQueueInterface_QueueActorApplyCriticalStage(int apActor)
 {
     union U
     {
@@ -2039,13 +2041,14 @@ void Holder::TaskQueueInterface_QueueActorResetLoadedAnims(int apActor)
 
 struct MyOwner : public TaskQueueInterface
 {
-    void QueueTaskWithValue(int);
+    void TaskQueueInterface_QueueDeleteActiveEffect(int);
 };
 // @fnv 0x0087b890
+// src: XBOX_DEBUG_PDB 0x82bd38b8
 // pdb: TaskQueueInterface::QueueDeleteActiveEffect | TaskQueueInterface.obj | debug, object-file gap fill, medium
 // pdb params: apEffect
 // pdb locals: task
-void MyOwner::QueueTaskWithValue(int aiValue)
+void MyOwner::TaskQueueInterface_QueueDeleteActiveEffect(int aiValue)
 {
     union
     {
@@ -2059,14 +2062,14 @@ void MyOwner::QueueTaskWithValue(int aiValue)
 
 int __cdecl FinishScriptRunLock(void*);
 void __cdecl _Deallocate(void*);
-struct S_0087cea0
+struct HitData_View5 // src: XBOX_DEBUG_PDB 0x82bd51a8 (old: S_0087cea0)
 {
     void ReleaseScriptRunLock();
 };
 // Releases the script run lock at offset 0x60; if that fails, deallocates this object.
 // @fnv 0x0087cea0
 // pdb: HitData::DecRefCount | TaskQueueInterface.obj | debug, call graph (shared callers), high
-void S_0087cea0::ReleaseScriptRunLock()
+void HitData_View5::ReleaseScriptRunLock()
 {
     if (!FinishScriptRunLock((void*)((char*)this + 0x60)))
     {
@@ -2075,7 +2078,7 @@ void S_0087cea0::ReleaseScriptRunLock()
     }
 }
 
-struct Unk_0097fa10
+struct CombatController_View27 // src: XBOX_DEBUG_PDB 0x82d2ceb0 (old: Unk_0097fa10)
 {
     char _pad[128];
     ActorCombatGroup* m_pGroup;
@@ -2085,7 +2088,7 @@ struct Unk_0097fa10
 // src: XBOX_PDB 0x0097fa10
 // pdb: CombatController::IsActoraCombatTarget | CombatController.obj | debug, upstream name already matches, high
 // pdb params: apActor
-bool Unk_0097fa10::CombatController_IsActoraCombatTarget(Actor* apActor)
+bool CombatController_View27::CombatController_IsActoraCombatTarget(Actor* apActor)
 {
     return m_pGroup ? m_pGroup->ContainsActor(apActor) : false;
 }
@@ -2102,7 +2105,7 @@ void __thiscall FUN_0087a890_shell::CallVirtualMethod1(int a)
     ((void(__thiscall*)(void*, int))((void**)this->vtbl)[1])(this, a);
 }
 
-struct FUN_0087afa0_Holder : TaskQueueInterface
+struct TaskQueueInterface_View22 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c588 (old: FUN_0087afa0_Holder)
 {
     void TaskQueueInterface_QueuePickedUpObjectRemoval(void* apPickUpRef, bool abDelete);
 };
@@ -2111,7 +2114,7 @@ struct FUN_0087afa0_Holder : TaskQueueInterface
 // pdb: TaskQueueInterface::QueuePickedUpObjectRemoval | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apPickUpRef, abDelete
 // pdb locals: task
-void FUN_0087afa0_Holder::TaskQueueInterface_QueuePickedUpObjectRemoval(void* apPickUpRef, bool abDelete)
+void TaskQueueInterface_View22::TaskQueueInterface_QueuePickedUpObjectRemoval(void* apPickUpRef, bool abDelete)
 {
     struct TaskBuf
     {
@@ -2131,29 +2134,29 @@ void FUN_0087afa0_Holder::TaskQueueInterface_QueuePickedUpObjectRemoval(void* ap
 }
 
 namespace fnv_0087aad0 {
-struct GlobalObject_0045cf30
+struct SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
     unsigned char* Bool();
 };
-struct S2f850
+struct BSSimpleArray_View11 // src: XBOX_RETAIL_PDB 0x82283340 (old: S2f850)
 {
     unsigned int BSSimpleArray_NiPointer_NiAVObject_1024_Add(const GO&);
 };
-struct FUN_0087aad0_s
+struct TaskQueueInterface_View17 // src: XBOX_RETAIL_PDB 0x8261a9f8 (old: FUN_0087aad0_s)
 {
     void TaskQueueInterface_QueueCellTransformChildTask(int);
 };
-// If the global flag at DAT_011df1b8 is set, constructs a GO from a and passes it to FUN_006c61b0 on DAT_011df1c4.
+// If the global flag at bTaskletCellTransformsUpdate is set, constructs a GO from a and passes it to FUN_006c61b0 on DAT_011df1c4.
 // @fnv 0x0087aad0
 // src: COMMUNITY 0x0087aad0
 // pdb: TaskQueueInterface::QueueCellTransformChildTask | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apNode
-void FUN_0087aad0_s::TaskQueueInterface_QueueCellTransformChildTask(int apNode)
+void TaskQueueInterface_View17::TaskQueueInterface_QueueCellTransformChildTask(int apNode)
 {
-    if (*(unsigned char*)((GlobalObject_0045cf30*)(void*)&DAT_011df1b8)->Bool())
+    if (*(unsigned char*)((SettingT_View*)(void*)&bTaskletCellTransformsUpdate)->Bool())
     {
         GO t(apNode);
-        ((S2f850*)(void*)&DAT_011df1c4)->BSSimpleArray_NiPointer_NiAVObject_1024_Add(t);
+        ((BSSimpleArray_View11*)(void*)&DAT_011df1c4)->BSSimpleArray_NiPointer_NiAVObject_1024_Add(t);
     }
 }
 }  // namespace fnv_0087aad0
@@ -2198,7 +2201,7 @@ struct FunTask090
     char pc1d[3];
 };
 
-struct FUN_0087b090_shell
+struct TaskQueueInterface_View3 // src: XBOX_RETAIL_PDB 0x8261c648 (old: FUN_0087b090_shell)
 {
     void Q160(FunTask090*);
     void TaskQueueInterface_QueueActorKnockExplosion(unsigned int apActor, float afLocationX, float afLocationY, float afLocationZ, float afMagnitude);
@@ -2210,7 +2213,7 @@ struct FUN_0087b090_shell
 // pdb: TaskQueueInterface::QueueActorKnockExplosion | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apActor, afLocationX, afLocationY, afLocationZ, afMagnitude
 // pdb locals: task
-void FUN_0087b090_shell::TaskQueueInterface_QueueActorKnockExplosion(unsigned int apActor, float afLocationX, float afLocationY, float afLocationZ, float afMagnitude)
+void TaskQueueInterface_View3::TaskQueueInterface_QueueActorKnockExplosion(unsigned int apActor, float afLocationX, float afLocationY, float afLocationZ, float afMagnitude)
 {
     FunTask090 task;
     if (apActor != 0)
@@ -2225,23 +2228,23 @@ void FUN_0087b090_shell::TaskQueueInterface_QueueActorKnockExplosion(unsigned in
     }
 }
 
-struct FUN_0087a670
+struct TaskQueueInterface_View7 // src: XBOX_DEBUG_PDB 0x82bd2108 (old: FUN_0087a670)
 {
     unsigned int taskIdentifier;
     unsigned int taskFlags;
     void* taskContext;
     unsigned int taskState;
-    FUN_0087a670(unsigned int first, unsigned int second);
+    TaskQueueInterface_View7(unsigned int first, unsigned int second);
 };
-extern FUN_0087a670* DAT_011df1a8;
-// Allocates a FUN_0087a670 task object with the two given values and stores it in DAT_011df1a8.
+extern TaskQueueInterface_View7* DAT_011df1a8;
+// Allocates a TaskQueueInterface_View7 task object with the two given values and stores it in DAT_011df1a8.
 // @fnv 0x0087b8d0
 // src: COMMUNITY 0x0087b8d0
 // pdb: TaskQueueInterface::Instantiate | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apQueue, apSecondayQueue
 void __cdecl TaskQueueInterface_Instantiate(unsigned int apQueue, unsigned int apSecondayQueue)
 {
-    DAT_011df1a8 = new FUN_0087a670(apQueue, apSecondayQueue);
+    DAT_011df1a8 = new TaskQueueInterface_View7(apQueue, apSecondayQueue);
 }
 
 namespace fnv_0087b950 {
@@ -2279,20 +2282,21 @@ void __cdecl ClearTaskQueue()
 // @fnv 0x0087ce50
 // src: XBOX_DEBUG_PDB 0x0087ce50
 // pdb: NiAVObject::GetWorldBoundRadius | TaskQueueInterface.obj | debug, call graph, high
-float FUN_0087ce50_cls::NiAVObject_GetWorldBoundRadius()
+float NiAVObject_View11::NiAVObject_GetWorldBoundRadius()
 {
     return Head()->Tail();
 }
 
 // the map object is a concrete NiTMap (NiTMapBase is abstract)
-extern NiTMap<unsigned int, CombatThreatRecord*> DAT_011c4104;
+extern NiTMap<unsigned int, CombatThreatRecord*> BGSDestructibleObjectForm_DestructibleObjects; // src: XBOX_RETAIL_PDB 0x82ffb3ec (old: DAT_011c4104)
 
 // @fnv 0x0087ce70
+// src: XBOX_DEBUG_PDB 0x82bd5190
 NiTMapBase<DFALL<NiTMapItem<unsigned int, CombatThreatRecord*> >, unsigned int,
 // src: COMMUNITY 0x0087ce70
-           CombatThreatRecord*>* __cdecl BGSDestructibleObjectForm_GetDestructibleObjects()
+           CombatThreatRecord*>* __cdecl ActiveEffect_SetHitEffects()
 {
-    return &DAT_011c4104;
+    return &BGSDestructibleObjectForm_DestructibleObjects;
 }
 
 struct WrapperShell;
@@ -2362,10 +2366,11 @@ struct AnimObj
 };
 
 // @fnv 0x0087cf50
+// src: XBOX_DEBUG_PDB 0x82bd5278
 // pdb: CellUpdateParallelArrayTaskFunc | TaskQueueInterface.obj | debug, object-file run extension, low
 // pdb params: apData, aiIndex
 // pdb locals: pobj, parray, updateData
-void UpdateAnimObjFromTask(unsigned int auiTask, void* pvArg)
+void CellUpdateParallelArrayTaskFunc(unsigned int auiTask, void* pvArg)
 {
     TaskShell* pTask = reinterpret_cast<TaskShell*>(auiTask);
     AnimObj* pObj = pTask->BSSimpleArray_NiAVObject_1024_GetAt(pvArg)->Modelloader_GetReferencedThis();
@@ -2498,40 +2503,40 @@ struct PhysicsState
 };
 struct ActorController
 {
-    PhysicsState* FUN_00822b40();
+    PhysicsState* MagicTarget_GetTargetAsActor();
 };
 struct EntityRef
 {
     ActorController* FUN_0059bb30();
 };
-struct FUN_0087aec0_shell : TaskQueueInterface
+struct TaskQueueInterface_View2 : TaskQueueInterface // src: XBOX_RETAIL_PDB 0x8261c510 (old: FUN_0087aec0_shell)
 {
     void TaskQueueInterface_QueueMHEInstantiateHitEffects(EntityRef* apTarget);
-    void FUN_0087d160(const FakeTask& task);
+    void TaskQueueInterface_QueueIfActive(const FakeTask& task);
 };
 // @fnv 0x0087aec0
 // src: XBOX_PDB 0x0087aec0
 // pdb: TaskQueueInterface::QueueMHEInstantiateHitEffects | TaskQueueInterface.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 // pdb locals: task
-void FUN_0087aec0_shell::TaskQueueInterface_QueueMHEInstantiateHitEffects(EntityRef* apTarget)
+void TaskQueueInterface_View2::TaskQueueInterface_QueueMHEInstantiateHitEffects(EntityRef* apTarget)
 {
     if (apTarget)
     {
         FakeTask task;
         task.i0 = 0x12;
-        if (apTarget->FUN_0059bb30()->FUN_00822b40())
+        if (apTarget->FUN_0059bb30()->MagicTarget_GetTargetAsActor())
         {
-            if (apTarget->FUN_0059bb30()->FUN_00822b40()->IsEligible())
+            if (apTarget->FUN_0059bb30()->MagicTarget_GetTargetAsActor()->IsEligible())
             {
                 task.p1 = apTarget;
-                FUN_0087d160(task);
+                TaskQueueInterface_QueueIfActive(task);
             }
         }
         else
         {
             task.p1 = apTarget;
-            FUN_0087d160(task);
+            TaskQueueInterface_QueueIfActive(task);
         }
     }
 }
@@ -2634,14 +2639,14 @@ template <> NiPointer<NiAVObject>::~NiPointer();
 // The game calls its own instances of these helpers here (GetAt 0x6a7ad0, Add 0x6c61b0, Clear 0x6c6200,
 // NiNode child count/child accessors 0x43b480/0x43b4a0), so they get function-specific names that no other
 // function in the file binds elsewhere.
-class FUN_0087d030_NodeChildren : public NiNode
+class NiNode_View11 : public NiNode // src: XBOX_DEBUG_PDB 0x824fb838 (old: FUN_0087d030_NodeChildren)
 {
   public:
-    unsigned int FUN_0043b480();
+    unsigned int NiNode_GetArrayCount();
     NiAVObject* GetAt(unsigned int i);
 };
 
-class FUN_0087d030_ParentArray
+class ItemChange_View11 // src: XBOX_DEBUG_PDB 0x824b0950 (old: FUN_0087d030_ParentArray)
 {
   public:
     void** m_ppVirtualMethodTable;
@@ -2671,16 +2676,16 @@ class FUN_0087d030_ObjectArray
 // pdb locals: inumDeferredCells, icurCell, pNode, inumChildren, i, pChild
 void CreateDeferredCellNodeArray(BSScrapArray<NiPointer<NiAVObject>, 1024>* apArray)
 {
-    unsigned int uiParentCount = ((FUN_0087d030_ParentArray&)DAT_011df1c4).GetSize();
+    unsigned int uiParentCount = ((ItemChange_View11&)DAT_011df1c4).GetSize();
     for (unsigned int iParentIndex = 0; iParentIndex < uiParentCount; iParentIndex++)
     {
-        NiNode* pParent = ((FUN_0087d030_ParentArray&)DAT_011df1c4).GetAt(iParentIndex);
-        unsigned int uiChildCount = ((FUN_0087d030_NodeChildren*)pParent)->FUN_0043b480();
+        NiNode* pParent = ((ItemChange_View11&)DAT_011df1c4).GetAt(iParentIndex);
+        unsigned int uiChildCount = ((NiNode_View11*)pParent)->NiNode_GetArrayCount();
         if (uiChildCount > 10)
         {
             for (unsigned int iChildIndex = 0; iChildIndex < uiChildCount; iChildIndex++)
             {
-                NiAVObject* pChild = ((FUN_0087d030_NodeChildren*)pParent)->GetAt(iChildIndex);
+                NiAVObject* pChild = ((NiNode_View11*)pParent)->GetAt(iChildIndex);
                 if (pChild)
                 {
                     NiPointer<NiAVObject> spChild(pChild);
@@ -2694,5 +2699,5 @@ void CreateDeferredCellNodeArray(BSScrapArray<NiPointer<NiAVObject>, 1024>* apAr
             ((FUN_0087d030_ObjectArray*)apArray)->Add(spRetainedObject);
         }
     }
-    ((FUN_0087d030_ParentArray&)DAT_011df1c4).Clear(false);
+    ((ItemChange_View11&)DAT_011df1c4).Clear(false);
 }

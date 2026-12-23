@@ -115,11 +115,11 @@ public:
     DialogueActor* Second();
     DialogueActor* Target();
     void CopyFromPackage(TESForm*);
-    void Copy_009ee060(TESForm* apCopy);
-    unsigned short GetSaveSize_009ef560();
-    void SaveGame_009ef6e0();
-    void InitLoadGame_009f0740(BGSLoadFormBuffer* apLoadGameBuffer);
-    void LoadGame_009f0460(BGSLoadFormBuffer* apLoadGameBuffer);
+    void DialoguePackage_Copy(TESForm* apCopy);
+    unsigned short DialoguePackage_GetSaveSize();
+    void DialoguePackage_SaveGame();
+    void DialoguePackage_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void DialoguePackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     void LoadSaveData();
     void ResolveReferences();
     void* Destroy(unsigned int flags);
@@ -132,6 +132,6 @@ public:
     bool FUN_008e95a0(); // 0x008e95a0
     void FUN_008e9600(int); // 0x008e9600
     bool __thiscall DialoguePackage_GetTargetContinueMoving();
-    bool FUN_0087eed0();                     // 0x0087eed0 (HighProcess::Update 0x008eeec0)
+    bool GetContinueMoving();                     // 0x0087eed0 (HighProcess::Update 0x008eeec0)
     void DialoguePackage_Speak(bool process);
 };

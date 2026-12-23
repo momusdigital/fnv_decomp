@@ -6,7 +6,7 @@
 
 
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_View3 // src: XBOX_RETAIL_PDB 0x82a68828 (old: FUN_00d5a5e0_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -19,7 +19,7 @@ struct FUN_00d5a5e0_ctxA
     void SetB(int inputs, int geometry);
     void FinishA();
 };
-struct FUN_00d5a5e0_ctxB
+struct hkgpConvexHull_BuildConfig // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a5e0_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -31,7 +31,7 @@ struct FUN_00d5a5e0_ctxB
     void InitB();
 };
 void __cdecl InitAndSetB(void* a1, int a2);
-struct FUN_00d5a630_ctxA
+struct hkgpConvexHull_View // src: XBOX_RETAIL_PDB 0x82a68620 (old: FUN_00d5a630_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -46,7 +46,7 @@ struct FUN_00d5a630_ctxA
     void SetC(int a3);
     void FinishA();
 };
-struct FUN_00d5a630_ctxB
+struct hkgpConvexHull_BuildConfig_View // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a630_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -160,7 +160,7 @@ struct __declspec(align(16)) S00d5c060_Result
 };
 char* __cdecl AllocateWithHeader(D5C110Allocator* alloc, int size);
 char* __cdecl hkMemoryRouter_easyFree(D5C110Allocator* owner, char* data);
-void __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(S00d5c060_Result* self, char* data, int count, int flags, float scale);
+void __cdecl miniSphereRecurseCall(S00d5c060_Result* self, char* data, int count, int flags, float scale);
 S00d5c060_Result hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* stridedVertsIn, float radiusEpsilon);
 extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" float _mm_cvtss_f32(__m128);
@@ -176,7 +176,7 @@ struct MyPoint
     __m128 v;
 };
 // src: GUESS 0x00d5bb10 (confidence: low)
-static Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* res, Vec4* p0, Vec4* p1, float t)
+static Vec4* makeSphere(Vec4* res, Vec4* p0, Vec4* p1, float t)
 {
     res->x = 0.0f;
     Vec4 a = *p0;
@@ -202,7 +202,7 @@ static Vec4* Object_ComputeValue_00d5bce0(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p
     res->w = a.y;
     return res;
 }
-__m128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(__m128* out, MyPoint* pts, int count, int depth, float t);
+__m128* __cdecl miniSphereRecurseCall(__m128* out, MyPoint* pts, int count, int depth, float t);
 extern "C" __m128 _mm_add_ps(__m128, __m128);
 extern "C" __m128 _mm_sub_ps(__m128, __m128);
 extern "C" __m128 _mm_add_ss(__m128, __m128);
@@ -302,7 +302,7 @@ struct ObbWord
 };
 extern "C" int obbMix(int);
 // src: GUESS 0x00d5ae60 (confidence: low)
-static void Object_ProcessEntries_00d5ae60(const float* verts, int count, int stride, ObbWord ext,
+static void makeOBBUsingAxes(const float* verts, int count, int stride, ObbWord ext,
                                               const ObbAxis* axes, ObbWord pos)
 {
     int triangles = count / 3;
@@ -319,7 +319,7 @@ static void Object_ProcessEntries_00d5ae60(const float* verts, int count, int st
     ((ObbAxis*)pos.v)->operator()(0) = (float)stride;
 }
 // src: GUESS 0x00d5b0c0 (confidence: low)
-static float Object_ProcessAndReturnValue_00d5b0c0(const float* verts, int count, int stride, const ObbAxis* axes)
+static float getVolumeFromAxes(const float* verts, int count, int stride, const ObbAxis* axes)
 {
     ObbAxis tmp[3];
     tmp[0] = axes[0];
@@ -331,11 +331,11 @@ static float Object_ProcessAndReturnValue_00d5b0c0(const float* verts, int count
     tmp[2].cross(axes[0], axes[1]);
     tmp[2].normalize();
     ObbAxis position, extents;
-    Object_ProcessEntries_00d5ae60(verts, count, stride, ObbWord((int)&extents), tmp, ObbWord((int)&position));
+    makeOBBUsingAxes(verts, count, stride, ObbWord((int)&extents), tmp, ObbWord((int)&position));
     return extents(1) * extents(0) * extents(2);
 }
 // src: GUESS 0x00d5b440 (confidence: low)
-static void Object_ProcessEntries_00d5b440(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
+static void takeStepAxes(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -353,7 +353,7 @@ inline float obbRoot(float f)
 {
     return (float)sqrt((double)f);
 }
-static float Object_ProcessEntries_00d5b640(const float* vertexArray, int numVertices, int striding, const ObbAxis* axes, float stepIn,
+static float lineMinimize(const float* vertexArray, int numVertices, int striding, const ObbAxis* axes, float stepIn,
                           ObbAxis* direction, int maxIter);
 extern const float* volatile obbVerts;
 extern const ObbAxis* volatile obbAxes;
@@ -494,7 +494,7 @@ __forceinline float axisInvSqrt(float f)
     return 1.0f / axisSqrt(f);
 }
 // src: GUESS 0x00d5ae60 (confidence: low)
-static void Object_ProcessEntries_00d5ae60(const float* data, int count, int stride, Axis& size, const Axis* axes,
+static void makeOBBUsingAxes(const float* data, int count, int stride, Axis& size, const Axis* axes,
                                               Axis& center)
 {
     Axis lower;
@@ -546,7 +546,7 @@ static void Object_ProcessEntries_00d5ae60(const float* data, int count, int str
     center.addMul4(midpoint(2), axes[2]);
 }
 // src: GUESS 0x00d5b0c0 (confidence: low)
-static float Object_ProcessAndReturnValue_00d5b0c0(const float* data, int count, int stride, const Axis* axes)
+static float getVolumeFromAxes(const float* data, int count, int stride, const Axis* axes)
 {
     Axis adjusted[3];
     adjusted[0] = axes[0];
@@ -559,24 +559,24 @@ static float Object_ProcessAndReturnValue_00d5b0c0(const float* data, int count,
     adjusted[2].normalize3();
     Axis center;
     Axis size;
-    Object_ProcessEntries_00d5ae60(data, count, stride, size, adjusted, center);
+    makeOBBUsingAxes(data, count, stride, size, adjusted, center);
     return size(0) * size(1) * size(2);
 }
 // src: GUESS 0x00d5b2a0 (confidence: low)
-static void Object_ProcessEntries_00d5b2a0(const float* data, int count, int stride, const Axis* axes, float delta,
+static void getVolumeGradient(const float* data, int count, int stride, const Axis* axes, float delta,
                                               Axis* direction)
 {
     Axis changed[3];
     changed[0] = axes[0];
     changed[1] = axes[1];
-    float base = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, axes);
+    float base = getVolumeFromAxes(data, count, stride, axes);
     float invDelta = 1 / delta;
     for (int row = 0; row < 2; ++row)
     {
         for (int col = 0; col < 3; ++col)
         {
             changed[row](col) += delta;
-            float volume = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            float volume = getVolumeFromAxes(data, count, stride, changed);
             direction[row](col) = (volume - base) * invDelta;
             changed[row](col) = axes[row](col);
         }
@@ -591,7 +591,7 @@ static void Object_ProcessEntries_00d5b2a0(const float* data, int count, int str
     }
 }
 // src: GUESS 0x00d5b440 (confidence: low)
-static void Object_ProcessEntries_00d5b440(const Axis* input, Axis* direction, float step, Axis* output)
+static void takeStepAxes(const Axis* input, Axis* direction, float step, Axis* output)
 {
     for (int axis = 0; axis < 2; ++axis)
     {
@@ -606,15 +606,15 @@ static void Object_ProcessEntries_00d5b440(const Axis* input, Axis* direction, f
     output[2].normalize3();
 }
 // src: GUESS 0x00d5b640 (confidence: low)
-static float Object_ProcessEntries_00d5b640(const float* data, int count, int stride, const Axis* axes, float start,
+static float lineMinimize(const float* data, int count, int stride, const Axis* axes, float start,
                                                Axis* direction, int limit)
 {
     float fb = 0, fc = 0;
     float a = 0;
-    float fa = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, axes);
+    float fa = getVolumeFromAxes(data, count, stride, axes);
     Axis changed[3];
-    Object_ProcessEntries_00d5b440(axes, direction, start, changed);
-    float trial = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+    takeStepAxes(axes, direction, start, changed);
+    float trial = getVolumeFromAxes(data, count, stride, changed);
     float b, c;
     if (fa > trial)
     {
@@ -624,8 +624,8 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
         for (int iter = 0; iter < limit; ++iter)
         {
             c *= 1.2f;
-            Object_ProcessEntries_00d5b440(axes, direction, c, changed);
-            fc = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            takeStepAxes(axes, direction, c, changed);
+            fc = getVolumeFromAxes(data, count, stride, changed);
             if (fc > fb)
                 break;
             else
@@ -645,8 +645,8 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
         for (int iter = 0; iter < limit; ++iter)
         {
             b = (a + b) * 0.5;
-            Object_ProcessEntries_00d5b440(axes, direction, b, changed);
-            fb = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            takeStepAxes(axes, direction, b, changed);
+            fb = getVolumeFromAxes(data, count, stride, changed);
             if (fa > fb && fc > fb)
                 break;
             if (iter == limit - 1)
@@ -664,8 +664,8 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
         if (bc < ab)
         {
             x = b - golden * ab;
-            Object_ProcessEntries_00d5b440(axes, direction, x, changed);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            takeStepAxes(axes, direction, x, changed);
+            fx = getVolumeFromAxes(data, count, stride, changed);
             if (fb > fx)
             {
                 c = b;
@@ -682,8 +682,8 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
         else
         {
             x = b + golden * bc;
-            Object_ProcessEntries_00d5b440(axes, direction, x, changed);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            takeStepAxes(axes, direction, x, changed);
+            fx = getVolumeFromAxes(data, count, stride, changed);
             if (fb > fx)
             {
                 a = b;
@@ -700,7 +700,7 @@ static float Object_ProcessEntries_00d5b640(const float* data, int count, int st
     }
     return b;
 }
-static float Hkgeometryutility_UpdateState_00d5b990(const float* data, int count, int stride, const Axis* initial, Axis* result, int limit);
+static float doSteepestDescent(const float* data, int count, int stride, const Axis* initial, Axis* result, int limit);
 extern const float* volatile probeData;
 extern int volatile probeCount, probeStride, probeLimit;
 extern Axis* volatile probeAxes;
@@ -832,7 +832,7 @@ static __forceinline void IncludeBoundsPoint(const BoundsVector* axes, const cha
 }
 
 // src: GUESS 0x00d5ae60 (confidence: low)
-static void Object_ProcessEntries_00d5ae60(const BoundsVector* axes, const char* vertices, int count, int stride,
+static void makeOBBUsingAxes(const BoundsVector* axes, const char* vertices, int count, int stride,
 
                                               BoundsVector* halfExtents, BoundsVector* center)
 {
@@ -873,7 +873,7 @@ static void Object_ProcessEntries_00d5ae60(const BoundsVector* axes, const char*
 }
 
 // src: GUESS 0x00d5b0c0 (confidence: low)
-static float Object_ProcessAndReturnValue_00d5b0c0(const BoundsVector* input, int stride, const char* vertices, int count)
+static float getVolumeFromAxes(const BoundsVector* input, int stride, const char* vertices, int count)
 {
 
     // The zero comparison mask is dead when the bounds helper writes the extents.
@@ -909,7 +909,7 @@ static float Object_ProcessAndReturnValue_00d5b0c0(const BoundsVector* input, in
 
     NormalizeThree<false>(axes[2], cross, halfExtents.packed, three, half);
 
-    Object_ProcessEntries_00d5ae60(axes, vertices, count, stride, &halfExtents, &center);
+    makeOBBUsingAxes(axes, vertices, count, stride, &halfExtents, &center);
 
     return halfExtents.component[0] * halfExtents.component[1] * halfExtents.component[2];
 }
@@ -958,8 +958,8 @@ __forceinline void hkVector4::mul4(const float& s)
 }
 
 // @fnv 0x00d5b2a0
-// src: GUESS 0x00d5b2a0 (confidence: low)
-static void Object_ProcessEntries_00d5b2a0(int a1, int a2, int a3, float d, int outI, const float* p)
+// src: XBOX_RETAIL_PDB 0x82a48de0
+static void getVolumeGradient(int a1, int a2, int a3, float d, int outI, const float* p)
 
 {
 
@@ -971,7 +971,7 @@ static void Object_ProcessEntries_00d5b2a0(int a1, int a2, int a3, float d, int 
 
     *(__m128*)&tmp[4] = _mm_load_ps(p + 4);
 
-    float first = Object_ProcessAndReturnValue_00d5b0c0((const BoundsVector*)p, a3, (const char*)a1, a2);
+    float first = getVolumeFromAxes((const BoundsVector*)p, a3, (const char*)a1, a2);
 
     float invD = 1.0f / d;
 
@@ -987,7 +987,7 @@ static void Object_ProcessEntries_00d5b2a0(int a1, int a2, int a3, float d, int 
 
             columns[i].elements[k] = d + columns[i].elements[k];
 
-            out[i * 4 + k] = (Object_ProcessAndReturnValue_00d5b0c0((const BoundsVector*)tmp, a3, (const char*)a1, a2) - first) * invD;
+            out[i * 4 + k] = (getVolumeFromAxes((const BoundsVector*)tmp, a3, (const char*)a1, a2) - first) * invD;
 
             columns[i].elements[k] = p[i * 4 + k];
         }
@@ -1034,7 +1034,7 @@ extern volatile float volumeValue;
 void EvaluateVolumeGradient()
 {
 
-    Object_ProcessEntries_00d5b2a0((int)volumeVertices, volumeVertexCount, volumeVertexStride,
+    getVolumeGradient((int)volumeVertices, volumeVertexCount, volumeVertexStride,
 
                  volumeStep, (int)volumeGradient, volumeDirections);
 }
@@ -1042,7 +1042,7 @@ void EvaluateVolumeGradient()
 void EvaluateVolume()
 {
 
-    volumeValue = Object_ProcessAndReturnValue_00d5b0c0((const BoundsVector*)volumeDirections, volumeVertexStride,
+    volumeValue = getVolumeFromAxes((const BoundsVector*)volumeDirections, volumeVertexStride,
 
                                volumeVertices, volumeVertexCount);
 }

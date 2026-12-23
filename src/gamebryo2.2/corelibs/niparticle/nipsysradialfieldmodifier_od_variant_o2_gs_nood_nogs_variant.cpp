@@ -6,7 +6,7 @@
 #include "../../../../include/NiTransform.h"
 #include <string.h>
 
-extern "C" void* g_012026b0;
+extern "C" void* NiPSysRadialFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091da8 (old: g_012026b0)
 void* __cdecl NiPSysRadialFieldModifier_GetRTTI();
 
 inline NiPoint3::NiPoint3(float fX, float fY, float fZ)
@@ -79,7 +79,7 @@ struct ParticleSystem
     Particle* particles;
 };
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 extern "C" double __cdecl pow(double, double);
 inline float NiPow(float fBase, float fExponent)
 {
@@ -145,7 +145,7 @@ void RadialField::NiPSysRadialFieldModifier_Update(float time, ParticleSystem* s
             if (exponent != 0.0f && distanceSquared != 0.0f)
             {
                 change = ScalePoint((deltaTime * strength) /
-                                        BSMAX_00404010(1.0f, NiPow(distanceSquared, halfExponent) * attenuation),
+                                        BSMAX_2(1.0f, NiPow(distanceSquared, halfExponent) * attenuation),
                                     difference.x, difference);
             }
             else

@@ -3,7 +3,7 @@
 #ifndef NIFILE_PACKET_H
 #define NIFILE_PACKET_H
 
-extern NiFile*(__cdecl* DAT_011ac224)(const char*, NiFile::OpenMode, unsigned int);
+extern NiFile*(__cdecl* NiFile_ms_pfnFileCreateFunc)(const char*, NiFile::OpenMode, unsigned int);
 struct NiFileAccessRequest
 {
     const char* name;

@@ -5,22 +5,22 @@
 #include "../../../include/IOManager.h"
 #include "../../../include/LipTask.h"
 
-struct FUN_00c3d0e0_stub
+struct QueuedFileEntry_View4 // src: XBOX_RETAIL_PDB 0x8284f7e0 (old: FUN_00c3d0e0_stub)
 {
     bool __thiscall QueuedFileEntry_GetDescription(char* apDescription, unsigned int aiBufferSize, const char* apFileEntryTypeDescription);
 };
 
 
 // @fnv 0x00905e00
-// src: XBOX_PDB 0x00905e00
+// src: XBOX_DEBUG_PDB 0x82c8b598 (was XBOX_PDB)
 // pdb: LipTask::GetDescription | LipSyncBackgroundManager.obj | debug, unique string literal, high
 // pdb params: apDescription, aiBufferSize
-bool LipTask::GetDescription_00905e00(char* apDescription, unsigned int aiBufferSize)
+bool LipTask::LipTask_GetDescription(char* apDescription, unsigned int aiBufferSize)
 {
-    return reinterpret_cast<FUN_00c3d0e0_stub*>(this)->QueuedFileEntry_GetDescription(apDescription, aiBufferSize, "liptask");
+    return reinterpret_cast<QueuedFileEntry_View4*>(this)->QueuedFileEntry_GetDescription(apDescription, aiBufferSize, "liptask");
 }
 
-struct FUN_009060f0_shell
+struct LipSyncBackgroundManager_View6 // src: XBOX_DEBUG_PDB 0x82c8b8c8 (old: FUN_009060f0_shell)
 {
     virtual void v0();
     virtual void v1();
@@ -28,18 +28,19 @@ struct FUN_009060f0_shell
     virtual void v3();
     virtual void v4();
     virtual void v5(int arg);
-    void CallVirtual5(int arg);
+    void RemoveTask(int arg);
 };
 
 // @fnv 0x009060f0
+// src: XBOX_DEBUG_PDB 0x82c8b8c8
 // pdb: LipSyncBackgroundManager::RemoveTask | LipSyncBackgroundManager.obj | debug, call graph, medium
 // pdb params: apActor
-void FUN_009060f0_shell::CallVirtual5(int arg)
+void LipSyncBackgroundManager_View6::RemoveTask(int arg)
 {
     this->v5(arg);
 }
 
-struct FUN_00906160_shell
+struct LockFreeMap_View32 // src: XBOX_DEBUG_PDB 0x82c8b9a0 (old: FUN_00906160_shell)
 {
     virtual void v0();
     virtual void v1();
@@ -47,40 +48,41 @@ struct FUN_00906160_shell
     virtual void v3();
     virtual void v4();
     virtual void v5(int arg);
-    void __thiscall FUN_00906160(int a, int b, int c);
+    void __thiscall LockFreeMap_Constructor(int a, int b, int c);
 };
-struct FUN_00905e30_shell : FUN_00906160_shell
+struct LipSyncBackgroundManager_View5 : LockFreeMap_View32 // src: XBOX_DEBUG_PDB 0x82c8b5d8 (old: FUN_00905e30_shell)
 {
-    void* __thiscall EvaluateValue_00905e30();
+    void* __thiscall LipSyncBackgroundManager_Constructor();
 };
 // @fnv 0x00905e30
-// src: GUESS 0x00905e30 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82c8b5d8
 // pdb: LipSyncBackgroundManager::LipSyncBackgroundManager | LipSyncBackgroundManager.obj | debug, object-file gap fill, medium
-void* __thiscall FUN_00905e30_shell::EvaluateValue_00905e30()
+void* __thiscall LipSyncBackgroundManager_View5::LipSyncBackgroundManager_Constructor()
 {
-    FUN_00906160(10, 37, 12);
+    LockFreeMap_Constructor(10, 37, 12);
     return this;
 }
 
-struct FUN_00905dc0_shell
+struct LipTask_View2 // src: XBOX_RETAIL_PDB 0x82691738 (old: FUN_00905dc0_shell)
 {
     char _pad0[0x30];
     int _m30;
     char _pad1[4];
-    FUN_009060f0_shell* _m38;
+    LipSyncBackgroundManager_View6* _m38;
     void QueuedFile_Cancel(int, void*);
-    void HandleStateChange(int, void*);
+    void LipTask_Cancel(int, void*);
 };
-// Calls FUN_00c3cb70 with the previous state and task owner, then, unless the previous state is 5, calls CallVirtual5 on _m38 with _m30.
+// Calls FUN_00c3cb70 with the previous state and task owner, then, unless the previous state is 5, calls RemoveTask on _m38 with _m30.
 // @fnv 0x00905dc0
+// src: XBOX_RETAIL_PDB 0x82691738
 // pdb: LipTask::Cancel | LipSyncBackgroundManager.obj | retail, vtable slot, high
 // pdb params: aePreviousState, apTaskOwner
-void FUN_00905dc0_shell::HandleStateChange(int aePreviousState, void* apTaskOwner)
+void LipTask_View2::LipTask_Cancel(int aePreviousState, void* apTaskOwner)
 {
     QueuedFile_Cancel(aePreviousState, apTaskOwner);
     if (aePreviousState != 5)
     {
-        _m38->CallVirtual5(_m30);
+        _m38->RemoveTask(_m30);
     }
 }
 
@@ -314,9 +316,9 @@ struct UnkObj
 };
 struct UnkHolder
 {
-    UnkObj* FUN_008d8520();
+    UnkObj* BSShaderNoLightingProperty_GetBaseTexture();
 };
-struct FUN_00905d20_cls
+struct LipTask_View5 // src: XBOX_RETAIL_PDB 0x82691690 (old: FUN_00905d20_cls)
 {
     int unk00;
     int unk04;
@@ -332,7 +334,7 @@ struct FUN_00905d20_cls
     int unk2C;
     UnkHolder* m_30;
     int m_34;
-    FUN_009060f0_shell* m_38;
+    LipSyncBackgroundManager_View6* m_38;
     void LipTask_Finish();
 };
 
@@ -340,18 +342,18 @@ struct FUN_00905d20_cls
 // @fnv 0x00905d20
 // src: XBOX_PDB 0x00905d20
 // pdb: LipTask::Finish | LipSyncBackgroundManager.obj | retail, upstream name already matches, high
-void FUN_00905d20_cls::LipTask_Finish()
+void LipTask_View5::LipTask_Finish()
 {
-    if (m_30->FUN_008d8520() != 0)
+    if (m_30->BSShaderNoLightingProperty_GetBaseTexture() != 0)
     {
-        m_30->FUN_008d8520()->v224(m_34);
-        m_30->FUN_008d8520()->v220(0);
+        m_30->BSShaderNoLightingProperty_GetBaseTexture()->v224(m_34);
+        m_30->BSShaderNoLightingProperty_GetBaseTexture()->v220(0);
         if (m_34 == 0)
         {
-            m_30->FUN_008d8520()->v221(1);
+            m_30->BSShaderNoLightingProperty_GetBaseTexture()->v221(1);
         }
     }
-    m_38->CallVirtual5(reinterpret_cast<int>(m_30));
+    m_38->RemoveTask(reinterpret_cast<int>(m_30));
 }
 
 // LockFreeMapIterator<NiPointer<LipTask> > - a 13 byte polymorphic iterator
@@ -375,7 +377,7 @@ struct G
     int Modelloader_GetReferencedThis(int a);
 };
 
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 
 // LockFreeMap<MobileObject*, NiPointer<LipTask> > - the base of the class below
 struct BaseMap
@@ -385,19 +387,20 @@ struct BaseMap
     int unk00;
 };
 
-struct FUN_00905e50_Class : public BaseMap
+struct LipSyncBackgroundManager_View : public BaseMap // src: XBOX_RETAIL_PDB 0x82692128 (old: FUN_00905e50_Class)
 {
-    FUN_00905e50_Class();
-    ~FUN_00905e50_Class();
-    bool AdvanceRequest(It* arIterator, int* arKey, G* arData, int abSwitchBuckets);
-    void CallVirtual5(int a);
+    LipSyncBackgroundManager_View();
+    ~LipSyncBackgroundManager_View();
+    bool LockFreeMap_GetNext(It* arIterator, int* arKey, G* arData, int abSwitchBuckets);
+    void RemoveTask(int a);
 };
 
-// Destructor iterates an It until done, and for each successful AdvanceRequest call invokes CallVirtual5 and FUN_0044ac40 on the result of FUN_00559450.
+// Destructor iterates an It until done, and for each successful LockFreeMap_GetNext call invokes RemoveTask and FUN_0044ac40 on the result of FUN_00559450.
 // @fnv 0x00905e50
+// src: XBOX_RETAIL_PDB 0x82692128
 // pdb: LipSyncBackgroundManager::~LipSyncBackgroundManager | LipSyncBackgroundManager.obj | debug, object-file gap fill, medium
 // pdb locals: iterator, pactor, sptask
-FUN_00905e50_Class::~FUN_00905e50_Class()
+LipSyncBackgroundManager_View::~LipSyncBackgroundManager_View()
 {
     {
         It iter;
@@ -405,19 +408,19 @@ FUN_00905e50_Class::~FUN_00905e50_Class()
         {
             int n = 0;
             G g2(0);
-            if (AdvanceRequest(&iter, &n, &g2, 1))
+            if (LockFreeMap_GetNext(&iter, &n, &g2, 1))
             {
-                CallVirtual5(n);
-                DAT_01202d98->BSTaskManager_CancelTask(g2.Modelloader_GetReferencedThis(0));
+                RemoveTask(n);
+                pIOManager->BSTaskManager_CancelTask(g2.Modelloader_GetReferencedThis(0));
             }
         }
     }
 }
 
 namespace fnv_00905f30 {
-struct FUN_00905ba0
+struct LipTask_View3 // src: EXE 0x010885b8 (old: FUN_00905ba0)
 {
-    FUN_00905ba0(int owner, int actor, const char* tag);
+    LipTask_View3(int owner, int actor, const char* tag);
     int unk00;
     int unk04;
     int unk08;
@@ -437,9 +440,9 @@ struct FUN_00905ba0
 };
 struct S_00905f30_Ref
 {
-    S_00905f30_Ref(FUN_00905ba0* p);
+    S_00905f30_Ref(LipTask_View3* p);
     ~S_00905f30_Ref();
-    FUN_00905ba0* p;
+    LipTask_View3* p;
 };
 struct S_00905f30_Proc
 {
@@ -666,7 +669,7 @@ struct S_00905f30_Proc
     virtual void v220();
     virtual void SetTarget(int a);
 };
-struct S_00905f30_Actor
+struct BSShaderNoLightingProperty_View11 // src: XBOX_DEBUG_PDB 0x83183220 (old: S_00905f30_Actor)
 {
     int unk00;
     int unk04;
@@ -696,40 +699,41 @@ struct S_00905f30_Actor
     int unk64;
     S_00905f30_Proc* GetProc();
 };
-struct S_00905f30_Owner
+struct LipSyncBackgroundManager_View3 // src: XBOX_RETAIL_PDB 0x82691b50 (old: S_00905f30_Owner)
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual bool Enqueue(S_00905f30_Actor* a, const S_00905f30_Ref& r, int f);
-    void LipSyncBackgroundManager_CancelLipFile(S_00905f30_Actor* apActor);
-    void StartLipSyncTask(S_00905f30_Actor* actor, const char* tag);
+    virtual bool Enqueue(BSShaderNoLightingProperty_View11* a, const S_00905f30_Ref& r, int f);
+    void LipSyncBackgroundManager_CancelLipFile(BSShaderNoLightingProperty_View11* apActor);
+    void LipSyncBackgroundManager_BuildLipSynicFile(BSShaderNoLightingProperty_View11* actor, const char* tag);
 };
 
 // Creates a task for the actor and tag, enqueues it, clears the actor's proc target and adds the task to the manager.
 // @fnv 0x00905f30
+// src: XBOX_RETAIL_PDB 0x82691b50
 // pdb: LipSyncBackgroundManager::BuildLipSynicFile | LipSyncBackgroundManager.obj | debug, object-file gap fill, medium
 // pdb params: apActor, apFilename
 // pdb locals: pnewtask, tempMemContext, bresult
-void S_00905f30_Owner::StartLipSyncTask(S_00905f30_Actor* actor, const char* tag)
+void LipSyncBackgroundManager_View3::LipSyncBackgroundManager_BuildLipSynicFile(BSShaderNoLightingProperty_View11* actor, const char* tag)
 {
     AutoMemContext ctx(0x35, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Ai\\LipSyncBackgroundManager.cpp",
                        0x61);
     LipSyncBackgroundManager_CancelLipFile(actor);
-    FUN_00905ba0* task = new FUN_00905ba0((int)this, (int)actor, tag);
+    LipTask_View3* task = new LipTask_View3((int)this, (int)actor, tag);
     bool ok = Enqueue(actor, task, 0);
     actor->GetProc()->SetTarget(0);
-    DAT_01202d98->AddTask(reinterpret_cast<QIOTask*>(task));
+    pIOManager->AddTask(reinterpret_cast<QIOTask*>(task));
 }
 }  // namespace fnv_00905f30
 
-extern unsigned int DAT_011c16bc;
+extern unsigned int MemoryManager_s_Instance; // src: XBOX_RETAIL_PDB 0x83090f50 (old: DAT_011c16bc)
 extern char str_010885e8[];
 
 struct BGSTerrainManager;
 
-struct FUN_00905c50_Class
+struct LipTask_View // src: XBOX_RETAIL_PDB 0x82691600 (old: FUN_00905c50_Class)
 {
     int unk00;
     int unk04;
@@ -746,26 +750,27 @@ struct FUN_00905c50_Class
     UnkHolder* unk30;
     BGSTerrainManager* unk34;
 
-    int FUN_00c3cff0(int a1, int a2);
-    void InitTerrainManager();
+    int QueuedFileEntry_GetFile(int a1, int a2);
+    void LipTask_Run();
 };
 
-BGSTerrainManager* __cdecl ReadAnimationFromStream(void* apFile);
+BGSTerrainManager* __cdecl LipSynchAnim_LoadFromFile_2(void* apFile);
 
 // @fnv 0x00905c50
+// src: XBOX_RETAIL_PDB 0x82691600
 // pdb: LipTask::Run | LipSyncBackgroundManager.obj | retail, vtable slot, high
 // pdb locals: pfile, tempMemContext
-void FUN_00905c50_Class::InitTerrainManager()
+void LipTask_View::LipTask_Run()
 {
     void* file;
     AutoMemContext memoryContext7(0x35, true, str_010885e8, 0x15);
 
-    file = (void*)FUN_00c3cff0(4, 0x10);
+    file = (void*)QueuedFileEntry_GetFile(4, 0x10);
     if (file == 0)
     {
-        unk30->FUN_008d8520()->v220(0);
-        unk30->FUN_008d8520()->v221(1);
+        unk30->BSShaderNoLightingProperty_GetBaseTexture()->v220(0);
+        unk30->BSShaderNoLightingProperty_GetBaseTexture()->v221(1);
     }
 
-    unk34 = ReadAnimationFromStream(file);
+    unk34 = LipSynchAnim_LoadFromFile_2(file);
 }

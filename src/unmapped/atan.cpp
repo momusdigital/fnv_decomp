@@ -1,5 +1,5 @@
 
-float __cdecl atan2_004b5570(float, float);
+float __cdecl crt_atan2(float, float);
 
 // @fnv 0x004b5550
 // src: XBOX_PDB 0x004b5550
@@ -7,5 +7,5 @@ float __cdecl atan2_004b5570(float, float);
 // pdb params: fNumerator, fDenominator
 float __cdecl NiATan2(float fNumerator, float fDenominator)
 {
-    return atan2_004b5570(fNumerator, fDenominator);
+    return crt_atan2(fNumerator, fDenominator);
 }

@@ -12,9 +12,9 @@ public:
     virtual ~ExtraActorCause();
 
     ExtraActorCause();
-    void FUN_0042cb30();
+    void ExtraActorCause_Destructor();
     void SetActorCause(int apCause);
-    void* FUN_0042cb00(unsigned int flags);
+    void* ExtraActorCause_ScalarDeletingDestructor(unsigned int flags);
 
     NiPointer<ActorCause> spActorCause; // src: XBOX_RETAIL_PDB +0xc (old: actorCause)
 };

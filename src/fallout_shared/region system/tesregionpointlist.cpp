@@ -146,7 +146,7 @@ TESRegionList* TESObjectCELL::GetRegionList(bool abCreateIfNotFound)
     return result;
 }
 
-struct FUN_004f7dd0_shell : public RegionPointList
+struct TESRegionPointList_View3 : public RegionPointList // src: XBOX_RETAIL_PDB 0x82322890 (old: FUN_004f7dd0_shell)
 {
     void TESRegionPointList_Clear();
 };
@@ -159,7 +159,7 @@ extern float const DAT_01015f5c;
 // src: COMMUNITY 0x004f7dd0
 // pdb: TESRegionPointList::Clear | TESRegionPointList.obj | retail, upstream name already matches, high
 // pdb locals: pdelete
-void FUN_004f7dd0_shell::TESRegionPointList_Clear()
+void TESRegionPointList_View3::TESRegionPointList_Clear()
 {
     RegionPoint* pdelete = 0;
     while (reinterpret_cast<BSThread*>(this)->GetThreadID() > 0)
@@ -180,12 +180,12 @@ void FUN_004f7dd0_shell::TESRegionPointList_Clear()
 }
 
 namespace fnv_004f81e0 {
-struct FUN_004f81e0_shell : public RegionPointList
+struct TESRegionPointList_View9 : public RegionPointList // src: XBOX_RETAIL_PDB 0x82322a78 (old: FUN_004f81e0_shell)
 {
     bool TESRegionPointList_Validate(bool);
 };
 
-struct FUN_004f8220_stub
+struct TESRegionPointList_View10 // src: XBOX_RETAIL_PDB 0x823221b8 (old: FUN_004f8220_stub)
 {
     bool TESRegionPointList_SelfIntersects(bool);
 };
@@ -194,9 +194,9 @@ struct FUN_004f8220_stub
 // src: COMMUNITY 0x004f81e0
 // pdb: TESRegionPointList::Validate | TESRegionPointList.obj | retail, upstream name already matches, high
 // pdb params: abMinPointsTest
-bool FUN_004f81e0_shell::TESRegionPointList_Validate(bool abMinPointsTest)
+bool TESRegionPointList_View9::TESRegionPointList_Validate(bool abMinPointsTest)
 {
-    if ((abMinPointsTest && ((BSThread*)this)->GetThreadID() < 3) || ((FUN_004f8220_stub*)this)->TESRegionPointList_SelfIntersects(true))
+    if ((abMinPointsTest && ((BSThread*)this)->GetThreadID() < 3) || ((TESRegionPointList_View10*)this)->TESRegionPointList_SelfIntersects(true))
         return false;
     return true;
 }
@@ -211,7 +211,7 @@ class TESRegionPointDist : public RegionPoint
     float GetDistanceToOtherPoint(RegionPoint* apOther);
 };
 
-struct FUN_004f7ca0_shell : public RegionPointList
+struct TESRegionPointList : public RegionPointList // src: XBOX_RETAIL_PDB 0x82322790 (old: FUN_004f7ca0_shell)
 {
     bool CheckSomething(bool abClosePolygon);
     bool TESRegionPointList_Add(RegionPoint* apPoint, float afMaxDelta);
@@ -222,7 +222,7 @@ struct FUN_004f7ca0_shell : public RegionPointList
 // src: XBOX_RETAIL_PDB 0x004f7ca0
 // pdb: TESRegionPointList::Add | TESRegionPointList.obj | retail, object-file gap fill, high
 // pdb params: apPoint, afMaxDelta
-bool FUN_004f7ca0_shell::TESRegionPointList_Add(RegionPoint* apPoint, float afMaxDelta)
+bool TESRegionPointList::TESRegionPointList_Add(RegionPoint* apPoint, float afMaxDelta)
 {
     if (!apPoint)
     {
@@ -265,7 +265,7 @@ bool FUN_004f7ca0_shell::TESRegionPointList_Add(RegionPoint* apPoint, float afMa
 extern double const DAT_010231b0;
 extern float const DAT_01016970;
 
-struct FUN_004f7e80_shell : public RegionPointList
+struct TESRegionPointList_View4 : public RegionPointList // src: XBOX_DEBUG_PDB 0x8264a3c0 (old: FUN_004f7e80_shell)
 {
     float TESRegionPointList_GetMinX();
 };
@@ -278,7 +278,7 @@ void* __fastcall FUN_00726070(void* pNode);
 // src: COMMUNITY 0x004f7e80
 // pdb: TESRegionPointList::GetMinX | TESRegionPointList.obj | debug, upstream name already matches, high
 // pdb locals: fCurMinX, pcurrent
-float FUN_004f7e80_shell::TESRegionPointList_GetMinX()
+float TESRegionPointList_View4::TESRegionPointList_GetMinX()
 {
     float fMinValue = DAT_01016970;
     void* node2 = this;
@@ -306,7 +306,7 @@ struct RegionPointNode : BSSimpleList<RegionPoint*>
     RegionPointNode* FUN_00726070();
 };
 
-struct FUN_004f7fa0_shell : RegionPointList
+struct TESRegionPointList_View6 : RegionPointList // src: XBOX_DEBUG_PDB 0x8264a540 (old: FUN_004f7fa0_shell)
 {
     float TESRegionPointList_GetMinY();
 };
@@ -315,7 +315,7 @@ struct FUN_004f7fa0_shell : RegionPointList
 // src: XBOX_DEBUG_PDB 0x004f7fa0
 // pdb: TESRegionPointList::GetMinY | TESRegionPointList.obj | debug, call graph, high
 // pdb locals: fCurMinY, pcurrent
-float FUN_004f7fa0_shell::TESRegionPointList_GetMinY()
+float TESRegionPointList_View6::TESRegionPointList_GetMinY()
 {
     float minimumY = DAT_01016970;
     RegionPointNode* current = (RegionPointNode*)this;
@@ -339,7 +339,7 @@ float FUN_004f7fa0_shell::TESRegionPointList_GetMinY()
 
 extern const double DAT_010241b0;
 BSSimpleList<RegionPoint*>* __fastcall FUN_00726070(BSSimpleList<RegionPoint*>*);
-struct FUN_004f8030_shell : RegionPointList
+struct TESRegionPointList_View7 : RegionPointList // src: XBOX_DEBUG_PDB 0x8264a600 (old: FUN_004f8030_shell)
 {
     float GetMaxY();
 };
@@ -347,7 +347,7 @@ struct FUN_004f8030_shell : RegionPointList
 // @fnv 0x004f8030
 // pdb: TESRegionPointList::GetMaxY | TESRegionPointList.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb locals: pcurrent, fCurMaxY
-float FUN_004f8030_shell::GetMaxY()
+float TESRegionPointList_View7::GetMaxY()
 {
     float fMaximum = DAT_01015f5c;
     BSSimpleList<RegionPoint*>* pkPoint = this;
@@ -372,18 +372,19 @@ struct TESRegionPoint_ref : RegionPoint
 {
     RegionPoint* TESRegionPoint_Copy(int apCopyInto);
 };
-struct FUN_004f80c0_shell : RegionPointList
+struct TESRegionPointList_View8 : RegionPointList // src: XBOX_RETAIL_PDB 0x82322960 (old: FUN_004f80c0_shell)
 {
-    RegionPointList* CloneRegionPointList(RegionPointList* out);
+    RegionPointList* TESRegionPointList_Copy(RegionPointList* out);
 };
 // Builds a TESRegionPointList_ref from the points of the current list, cloning each point when the result owns its points, and returns it.
 // @fnv 0x004f80c0
+// src: XBOX_RETAIL_PDB 0x82322960
 // pdb: TESRegionPointList::Copy | TESRegionPointList.obj | debug, object-file run extension, low
 // pdb params: apCopyInto
 // pdb locals: pcopy, ppointCopy, pcurrent
-RegionPointList* FUN_004f80c0_shell::CloneRegionPointList(RegionPointList* apOutList)
+RegionPointList* TESRegionPointList_View8::TESRegionPointList_Copy(RegionPointList* apOutList)
 {
-    FUN_004f80c0_shell* current = this;
+    TESRegionPointList_View8* current = this;
     RegionPointList* result = apOutList ? apOutList : new TESRegionPointList_ref(m_bOwnsPointMemory);
     RegionPoint* clonedPoint = 0;
     while (current != 0)
@@ -401,7 +402,7 @@ RegionPointList* FUN_004f80c0_shell::CloneRegionPointList(RegionPointList* apOut
             reinterpret_cast<TESRegionPointList_ref*>(result)->TESRegionPointList_Add(_ref_006815c0(current), 0.0f);
         }
         current =
-            reinterpret_cast<FUN_004f80c0_shell*>(reinterpret_cast<TESRegionPointList_ref*>(current)->FUN_00726070());
+            reinterpret_cast<TESRegionPointList_View8*>(reinterpret_cast<TESRegionPointList_ref*>(current)->FUN_00726070());
     }
     return result;
 }
@@ -466,8 +467,8 @@ bool PointList::TESRegionPointList_SelfIntersects(bool abClosePolygon)
 }
 
 #include <string.h>
-void TESForm_AddChunk_00485910(unsigned int chunk, unsigned int value);
-void TESForm_AddChunkArray_00485710(unsigned int aeChunkID, void* apData, unsigned int aiCount);
+void TESForm_AddChunk_4(unsigned int chunk, unsigned int value);
+void TESForm_AddChunkArray_2(unsigned int aeChunkID, void* apData, unsigned int aiCount);
 struct RegionPointAccess : RegionPoint
 {
     NiPoint2& FUN_006815c0();
@@ -477,7 +478,7 @@ struct RegionNode : PointNode
     bool FUN_008256d0();
     RegionNode* FUN_00726070();
 };
-struct FUN_004f77c0_shell : RegionPointList
+struct TESRegionPointList_View2 : RegionPointList // src: XBOX_RETAIL_PDB 0x82321f30 (old: FUN_004f77c0_shell)
 {
     void TESRegionPointList_Save();
 };
@@ -486,9 +487,9 @@ struct FUN_004f77c0_shell : RegionPointList
 // src: COMMUNITY 0x004f77c0
 // pdb: TESRegionPointList::Save | TESRegionPointList.obj | retail, upstream name already matches, high
 // pdb locals: pList, iCount, pPoints, iCurrSize, iResizes, pTemp
-void FUN_004f77c0_shell::TESRegionPointList_Save()
+void TESRegionPointList_View2::TESRegionPointList_Save()
 {
-    TESForm_AddChunk_00485910(0x494c5052, m_uiDistanceInsideAtMax);
+    TESForm_AddChunk_4(0x494c5052, m_uiDistanceInsideAtMax);
     RegionNode* node = reinterpret_cast<RegionNode*>(this);
     if (!node->FUN_008256d0())
     {
@@ -512,7 +513,7 @@ void FUN_004f77c0_shell::TESRegionPointList_Save()
             node = node->FUN_00726070();
         }
         if (points)
-            TESForm_AddChunkArray_00485710(0x444c5052, blocks, points * 2);
+            TESForm_AddChunkArray_2(0x444c5052, blocks, points * 2);
         delete[] blocks;
     }
 }
@@ -523,7 +524,7 @@ RegionPoint*& __fastcall _ref_006815c0(void* pThis);
 float __fastcall AStarSearch_EvaluateValue_006a7f50(void* pThis);
 extern double const DAT_010241b0;
 
-struct FUN_004f7f10_cls : public RegionPointList
+struct TESRegionPointList_View5 : public RegionPointList // src: XBOX_DEBUG_PDB 0x8264a480 (old: FUN_004f7f10_cls)
 {
     float TESRegionPointList_GetMaxX();
 };
@@ -532,7 +533,7 @@ struct FUN_004f7f10_cls : public RegionPointList
 // src: COMMUNITY 0x004f7f10
 // pdb: TESRegionPointList::GetMaxX | TESRegionPointList.obj | debug, upstream name already matches, high
 // pdb locals: pcurrent, fCurMaxX
-float FUN_004f7f10_cls::TESRegionPointList_GetMaxX()
+float TESRegionPointList_View5::TESRegionPointList_GetMaxX()
 {
     float best3 = DAT_01015f5c;
     RegionPointNode* pNode = (RegionPointNode*)this;

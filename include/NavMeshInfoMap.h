@@ -47,9 +47,9 @@ public:
     void StartSave();
     void EndSave();
     void SetAlteredAndRevertNavMeshes(bool value);
-    bool FUN_00460340();
+    bool TESForm_GetAltered();
     bool ProcessBeforeSave();
-    bool SavesBefore_006b6910(TESForm* form);
+    bool NavMeshInfoMap_SavesBefore(TESForm* form);
     void RegisterNavMeshInfo(TeleportableReference* info);
     void RemoveNavMeshInfo(unsigned int auiNavMeshID);
     void RemoveNavMeshInfo(NavMesh* auiNavMeshID);

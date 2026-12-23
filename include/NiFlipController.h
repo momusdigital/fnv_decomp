@@ -28,20 +28,20 @@ public:
     virtual bool TargetIsRequired(NiObjectNET* object) const;
     virtual void UpdateFloatValue(float* value);
 
-    void* __thiscall FUN_00a4f820();
+    void* __thiscall NiFlipController_Constructor();
     void* GetEntryAt(int index);
     const char* __thiscall GetFormattedValue();
     void* GetSrc(unsigned int index);
     void __thiscall AttachTexture(void* pkTexture, unsigned int uiIndex);
-    void __thiscall CopyMembers_00a4f920(NiAlphaController* clone, CloningProcess& process);
-    bool __thiscall RegisterStreamables_00a4f350(NiStream& stream);
+    void __thiscall NiFlipController_CopyMembers(NiAlphaController* clone, CloningProcess& process);
+    bool __thiscall NiFlipController_RegisterStreamables(NiStream& stream);
     void* CreateFlipController(CloningProcess& process);
     void __thiscall GetFloatValue(float* value);
-    unsigned char __thiscall IsEqual_00a4f290(NiFlipController* object);
+    unsigned char __thiscall NiFlipController_IsEqual(NiFlipController* object);
     void __thiscall SaveToStream(NiStream* stream);
     void UpdateFlipController(NiUpdateDataF& update);
     void __thiscall LoadFromStream(NiStream* stream);
-    void __thiscall LinkObject_00a4f990(NiStream& stream) throw();
+    void __thiscall NiFlipController_LinkObject(NiStream& stream) throw();
     void CopyMemberData(NiFlipController* clone, CloningProcess& process);
     unsigned short GetField(unsigned short mask, unsigned short position) const;
     bool GetManagerControlled() const;

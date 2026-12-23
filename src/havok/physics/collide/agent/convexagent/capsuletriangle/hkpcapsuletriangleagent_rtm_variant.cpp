@@ -10,21 +10,21 @@
 void CreateObjectFromFactory();
 void Object_CollectPenetratingBodyPair();
 void staticGetClosestPoints();
-void Object_ProcessEntries_00daf8e0();
-void Object_InitializeAgentFunctionTable_00d3ab60(void* apObject);
+void hkpIterativeLinearCastAgent_staticLinearCast();
+void hkpCapsuleTriangleAgent_initAgentFunc(void* apObject);
 void __cdecl hkpCapsuleTriangleAgent_createTriangleCapsuleAgent();
-void __cdecl Object_UpdateFields_00d3ac80();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void __cdecl hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_staticGetPenetrations();
 void __cdecl hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_staticGetClosestPoints();
-void __cdecl Hkpcapsuletriangleagent_UpdateState_00d3ab90(void** apTable);
+void __cdecl hkpCapsuleTriangleAgent_initAgentFuncInverse(void** apTable);
 void __cdecl hkpMultiSphereTriangleAgent_createTriangleMultiSphereAgent();
 void __cdecl hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_staticGetPenetrations();
 void __cdecl hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_staticGetClosestPoints();
-void __cdecl Object_UpdateFields_00d3ac80();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void __cdecl CreateTriAgent();
 void __cdecl hkpMultiSphereTriangleAgent_staticGetPenetrations();
 void __cdecl hkpMultiSphereTriangleAgent_staticGetClosestPoints();
-void __cdecl Object_ProcessEntries_00daf8e0();
+void __cdecl hkpIterativeLinearCastAgent_staticLinearCast();
 typedef void(__cdecl* S_00d389f0_Func)();
 struct S_00d389f0_AgentFuncs
 {
@@ -35,11 +35,11 @@ struct S_00d389f0_AgentFuncs
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-struct S_00d389f0_Dispatcher
+struct hkpCollisionDispatcher_View22 // src: XBOX_RETAIL_PDB 0x829d7580 (old: S_00d389f0_Dispatcher)
 {
     void AppendRecordAndRegisterAgents(S_00d389f0_AgentFuncs& f, int typeA, int typeB);
 };
-void __cdecl hkpMultiSphereTriangleAgent_registerAgent(S_00d389f0_Dispatcher* dispatcher);
+void __cdecl hkpMultiSphereTriangleAgent_registerAgent(hkpCollisionDispatcher_View22* dispatcher);
 struct ReceiverBase
 {
     virtual void Release(unsigned int value);
@@ -54,13 +54,13 @@ struct NoteDispatcher
     virtual void Unknown10(unsigned int, void*);
     virtual void Dispatch(unsigned int id, void* value);
 };
-struct FUN_00d39930_class : ReceiverBase
+struct hkpCapsuleTriangleAgent_View : ReceiverBase // src: XBOX_RETAIL_PDB 0x82a22650 (old: FUN_00d39930_class)
 {
     NoteDispatcher* dispatcher;
     unsigned short receiverIds[3];
     void __thiscall DispatchToReceivers(void* constraintOwner);
 };
-extern const int DAT_010ce7fc;
+extern const int hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct CallbackState
 {
     const int* m_pIntegerValue;
@@ -71,8 +71,8 @@ void __cdecl staticGetClosestPoints(void* apFirst, void* apSecond, void* apThird
 void __cdecl hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_staticGetClosestPoints(void* bodyA, void* bodyB, void* input, int collector);
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 void __cdecl ComputeInverseLengths(void* value, void* self);
-extern char DAT_010ceefc[];
-extern char DAT_010cef38[];
+extern char hkpCapsuleTriangleAgent_vftable[]; // src: EXE 0x010ceefc (old: DAT_010ceefc)
+extern char hkpSymmetricAgentLinearCast_vftable[]; // src: EXE 0x010cef38 (old: DAT_010cef38)
 struct FUN_00d39980_cls
 {
     void* m_vptr;
@@ -169,12 +169,12 @@ struct __declspec(align(16)) MotionCallData
 };
 extern "C" float DAT_0104da48;
 extern "C" const __m128 DAT_010c44d0;
-extern "C" unsigned char UNK_010ce80c;
-extern "C" void __cdecl Object_ProcessEntries_00daf8e0(unsigned int second, unsigned int first, MotionPacket* packet,
+extern "C" unsigned char hkpSymmetricAgentFlipCastCollector_vftable; // src: EXE 0x010ce80c (old: UNK_010ce80c)
+extern "C" void __cdecl hkpIterativeLinearCastAgent_staticLinearCast(unsigned int second, unsigned int first, MotionPacket* packet,
                                      MotionCallData* primary, MotionCallData* secondary);
-void __cdecl Object_UpdateFields_00d3ac80(unsigned int first, unsigned int second, const MotionPacket* apPacket, unsigned int mode,
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6(unsigned int first, unsigned int second, const MotionPacket* apPacket, unsigned int mode,
                           unsigned int optionalMode);
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 struct FUN_00d3b160_tmp
 {
     const void* vt;
@@ -522,32 +522,32 @@ struct CollisionAgent
 typedef void(__cdecl* FnA_d3a280)(void*, void*, void*, CallbackState*);
 typedef void(__cdecl* FnB_daf8e0)(unsigned int, unsigned int, MotionPacket*, MotionCallData*, MotionCallData*);
 // src: GUESS 0x00d3ab60 (confidence: medium)
-__declspec(noinline) void Object_InitializeAgentFunctionTable_00d3ab60(void* p)
+__declspec(noinline) void hkpCapsuleTriangleAgent_initAgentFunc(void* p)
 {
     S_00d389f0_AgentFuncs* s = (S_00d389f0_AgentFuncs*)p;
     s->m_pCreateFunc = (S_00d389f0_Func)CreateObjectFromFactory;
     s->m_pQueryPenetrationsFunc = (S_00d389f0_Func)Object_CollectPenetratingBodyPair;
     s->m_getClosestPointsFunc = (S_00d389f0_Func)(FnA_d3a280)staticGetClosestPoints;
-    s->m_pLinearCastFunc = (S_00d389f0_Func)(FnB_daf8e0)Object_ProcessEntries_00daf8e0;
+    s->m_pLinearCastFunc = (S_00d389f0_Func)(FnB_daf8e0)hkpIterativeLinearCastAgent_staticLinearCast;
     s->m_bIsFlipped = 0;
     s->m_bIsPredictive = 0;
 }
 
 // @fnv 0x00d3abc0
-// src: GUESS 0x00d3abc0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a23378
 // pdb: hkpCapsuleTriangleAgent::registerAgent | hkpCapsuleTriangleAgent.obj | retail, call graph, medium
 // pdb params: dispatcher
 // pdb locals: af
-void __cdecl Object_UpdateFields_00d3abc0(S_00d389f0_Dispatcher* obj)
+void __cdecl hkpCapsuleTriangleAgent_registerAgent(hkpCollisionDispatcher_View22* obj)
 {
     S_00d389f0_AgentFuncs s;
     s.m_bIsFlipped = 0;
     s.m_bIsPredictive = 0;
-    Hkpcapsuletriangleagent_UpdateState_00d3ab90((void**)&s);
+    hkpCapsuleTriangleAgent_initAgentFuncInverse((void**)&s);
     obj->AppendRecordAndRegisterAgents(s, 3, 5);
     s.m_bIsFlipped = 0;
     s.m_bIsPredictive = 0;
-    Object_InitializeAgentFunctionTable_00d3ab60(static_cast<void*>(&s));
+    hkpCapsuleTriangleAgent_initAgentFunc(static_cast<void*>(&s));
     obj->AppendRecordAndRegisterAgents(s, 5, 3);
 }
 
@@ -565,16 +565,16 @@ struct FNVHookOwner
     void hkpCollisionDispatcher_registerCollisionAgent2(void* f, int typeA, int typeB);
 };
 // @fnv 0x00d3ac20
-// src: GUESS 0x00d3ac20 (confidence: low)
-void Object_UpdateFields_00d3ac20(FNVHookOwner* p)
+// src: XBOX_RETAIL_PDB 0x82a23448 (confidence: medium)
+void hkpCapsuleTriangleAgent_registerAgent2(FNVHookOwner* p)
 {
     FNVHookStruct h;
     h.unk10 = 0;
     h.unk11 = 0;
-    Hkpcapsuletriangleagent_UpdateState_00d3ab90((void**)&h);
+    hkpCapsuleTriangleAgent_initAgentFuncInverse((void**)&h);
     p->hkpCollisionDispatcher_registerCollisionAgent2(&h, 3, 5);
     h.unk10 = 0;
     h.unk11 = 0;
-    Object_InitializeAgentFunctionTable_00d3ab60(&h);
+    hkpCapsuleTriangleAgent_initAgentFunc(&h);
     p->hkpCollisionDispatcher_registerCollisionAgent2(&h, 5, 3);
 }

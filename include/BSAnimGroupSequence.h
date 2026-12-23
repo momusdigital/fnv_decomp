@@ -22,15 +22,15 @@ class BSAnimGroupSequence : public NiControllerSequence
     TESAnimGroup* GetAnimGroup() const;
     unsigned char GetPriority(const char*, unsigned int*);
     NiObject* __thiscall CreateClone(CloningProcess* arCloneData);
-    void GetViewerStrings_004eec40(NiTPrimitiveArray<const char*>* pkStrings);
+    void BSAnimGroupSequence_GetViewerStrings(NiTPrimitiveArray<const char*>* pkStrings);
     float GetScaledTime(float afTime);
     void ValidateTargets();
     bool AttachToOwner(NiAVObject* target, int argument);
-    unsigned short __thiscall GetSaveSize_004efb10();
-    void SaveGameTES_004efb20(float afTime);
-    void LoadGame_004efbc0(float afTime);
+    unsigned short __thiscall BSAnimGroupSequence_GetSaveSize();
+    void BSAnimGroupSequence_SaveGame(float afTime);
+    void BSAnimGroupSequence_LoadGame(float afTime);
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, float afTime);
-    void LoadGameBGS_004efd10(BGSLoadFormBuffer* apLoadGameBuffer, float afTime);
+    void BSAnimGroupSequence_LoadGame_2(BGSLoadFormBuffer* apLoadGameBuffer, float afTime);
 
     static bool PlaySounds(NiControllerSequence*, TESObjectREFR*);
     static bool __cdecl PlayAnimSounds(NiControllerSequenceX*, TESObjectREFR*);

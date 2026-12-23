@@ -24,12 +24,12 @@ class NiFloatInterpolator : public NiKeyBasedInterpolator
     virtual void vf58();
     virtual NiAnimationKey* GetChannelKeys(unsigned short channel) const;
     virtual unsigned char GetColorKeySize(unsigned short channel) const;
-    virtual void vf61(unsigned short channel);
+    virtual void NiBSplineInterpolator_GetAllocatedSize(unsigned short channel);
 
     void IncRefCount();
     void DecRefCount();
     bool Update(float time, NiObjectNET* target, float& result);
-    NiFloatInterpolator* FUN_00a3c390(float value);
+    NiFloatInterpolator* NiFloatInterpolator_Constructor(float value);
     void SetFloatValue(float value);
     void FUN_007fc2b0(NiFloatData* data);
     void SetKeyData(void* pkKeys, unsigned int uiNumKeys, unsigned int eType);

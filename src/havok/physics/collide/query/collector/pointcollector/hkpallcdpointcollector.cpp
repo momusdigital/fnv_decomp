@@ -7,13 +7,13 @@ struct FUN_00caba90_array
     unsigned int count;
     unsigned int capacity;
 };
-struct FUN_006212c0_shell
+struct hkpRootCdPoint_View3 // src: XBOX_RETAIL_PDB 0x8242d438 (old: FUN_006212c0_shell)
 {
-    void* InitializeFields_006212c0(void* source);
+    void* hkpRootCdPoint_OperatorAssign(void* source);
 };
 void* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
-struct FUN_00caba90_Class
+struct hkpAllCdPointCollector_View5 // src: XBOX_RETAIL_PDB 0x82983988 (old: FUN_00caba90_Class)
 {
     int unk00;
     int unk04;
@@ -25,7 +25,7 @@ struct FUN_00caba90_Class
 // @fnv 0x00caba90
 // pdb: hkpAllCdPointCollector::addRootCdPoint | hkpAllCdPointCollector.obj | retail, vtable slot, high
 // pdb params: event
-void* FUN_00caba90_Class::AppendItem(void* event)
+void* hkpAllCdPointCollector_View5::AppendItem(void* event)
 {
     FUN_00caba90_array* items = &array;
     void* manager = hkMemoryRouter_getInstance();
@@ -37,7 +37,7 @@ void* FUN_00caba90_Class::AppendItem(void* event)
     unsigned int index = items->count;
     char* item = (char*)items->data + index * 0x70;
     items->count = index + 1;
-    return ((FUN_006212c0_shell*)item)->InitializeFields_006212c0(event);
+    return ((hkpRootCdPoint_View3*)item)->hkpRootCdPoint_OperatorAssign(event);
 }
 
 struct ByteTag
@@ -163,7 +163,7 @@ __forceinline void S_00cab970_Path(S_00cab970_Cd* const volatile& body, S_00cab9
         } while (n >= 0);
     }
 }
-struct S_00cab970_Cls
+struct hkpAllCdPointCollector_View7 // src: XBOX_RETAIL_PDB 0x829837d8 (old: S_00cab970_Cls)
 {
     int unk00;
     int unk04;
@@ -177,7 +177,7 @@ struct S_00cab970_Cls
 // src: XBOX_PDB 0x00cab970
 // pdb: hkpAllCdPointCollector::addCdPoint | hkpAllCdPointCollector.obj | retail, upstream name already matches, high
 // pdb params: event
-void S_00cab970_Cls::hkpAllCdPointCollector_addCdPoint(const S_00cab970_Src* event)
+void hkpAllCdPointCollector_View7::hkpAllCdPointCollector_addCdPoint(const S_00cab970_Src* event)
 {
     S_00cab970_Entry& entry = arr.AllocatePair();
     entry.a.q = event->a.q;

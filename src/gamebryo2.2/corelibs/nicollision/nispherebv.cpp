@@ -35,10 +35,10 @@ public:
     float GetSquaredXYLength();
     float GetSquaredXYLength() const;
 
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     LocalPt3* SubtractIntoVector(LocalPt3* out, LocalPt3* other);
     LocalPt3 SubtractIntoVector(const LocalPt3& rhs);
-    bool FUN_00439090(LocalPt3* other);
+    bool NiPoint3_OperatorNotEquals(LocalPt3* other);
     float FUN_00457990() const;
 
     static const LocalPt3 ms_kFirstPoint;
@@ -158,7 +158,7 @@ int __fastcall SphereBVIsEqual(const NiSphereBV* self, void*, const NiBoundingVo
         self->m_kSphere);
 }
 
-extern int DAT_010f1854;
+extern int NiSphereBV_vftable; // src: EXE 0x010f1854 (old: DAT_010f1854)
 // The unused EDX argument keeps these file-local helpers compatible with the original thiscall entry points.
 // Initializes the sphere vtable, center and radius.
 // @fnv 0x00eab8a0
@@ -166,7 +166,7 @@ extern int DAT_010f1854;
 // pdb params: fRadius, kCenter
 NiSphereBV* __fastcall InitSphereFromParams(NiSphereBV* self, void*, float afValue, int const* paiParams)
 {
-    *(int*)self = (int)&DAT_010f1854;
+    *(int*)self = (int)&NiSphereBV_vftable;
     ((int*)self)[1] = paiParams[0];
     ((int*)self)[2] = paiParams[1];
     ((int*)self)[3] = paiParams[2];
@@ -175,7 +175,7 @@ NiSphereBV* __fastcall InitSphereFromParams(NiSphereBV* self, void*, float afVal
 }
 
 extern NiPoint3 _NiPoint3_ZERO;
-extern int DAT_010f1854;
+extern int NiSphereBV_vftable; // src: EXE 0x010f1854 (old: DAT_010f1854)
 struct P03MM
 {
     void* Allocate(unsigned int);
@@ -192,7 +192,7 @@ NiSphereBV* NiSphereBV_CreateFromStream(NiStream& kStream)
     NiSphereBV* p;
     if (mem)
     {
-        *(void**)mem = (void*)&DAT_010f1854;
+        *(void**)mem = (void*)&NiSphereBV_vftable;
         reinterpret_cast<NiPoint3&>(((NiSphereBV*)mem)->m_kSphere) = _NiPoint3_ZERO;
         ((NiSphereBV*)mem)->m_kSphere.m_fRadius = 1.0f;
         p = (NiSphereBV*)mem;
@@ -206,7 +206,7 @@ NiSphereBV* NiSphereBV_CreateFromStream(NiStream& kStream)
 }
 
 namespace fnv_00eac1d0 {
-extern int DAT_010f16f4;
+extern int NiBoundingVolume_vftable; // src: EXE 0x010f16f4 (old: DAT_010f16f4)
 struct P03MM
 {
     void __thiscall Deallocate(void*);
@@ -216,7 +216,7 @@ extern P03MM g_memoryManager;
 // @fnv 0x00eac1d0
 void* __fastcall InitAndMaybeFree(NiBoundingVolume* self, void*, bool abFree)
 {
-    *(void**)self = &DAT_010f16f4;
+    *(void**)self = &NiBoundingVolume_vftable;
     if (abFree & 1)
         g_memoryManager.Deallocate(self);
     return self;
@@ -229,7 +229,7 @@ struct P03MM
     void* Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-extern int DAT_010f1854;
+extern int NiSphereBV_vftable; // src: EXE 0x010f1854 (old: DAT_010f1854)
 extern int _NiPoint3_ZERO;
 extern int DAT_011f4270;
 extern int DAT_011f4274;
@@ -240,7 +240,7 @@ NiBoundingVolume* CreateNiBoundingVolume()
     void* p = g_memoryManager.Allocate(0x14);
     if (p)
     {
-        *(void**)p = (void*)&DAT_010f1854;
+        *(void**)p = (void*)&NiSphereBV_vftable;
         *(int*)((char*)p + 4) = _NiPoint3_ZERO;
         *(int*)((char*)p + 8) = DAT_011f4270;
         int k = DAT_011f4274;
@@ -258,7 +258,7 @@ struct P03MM
     void* Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-extern int DAT_010f1854;
+extern int NiSphereBV_vftable; // src: EXE 0x010f1854 (old: DAT_010f1854)
 }  // namespace fnv_00eacac0
 
 // @fnv 0x00eacac0
@@ -267,7 +267,7 @@ NiSphereBV* __fastcall CloneSphere(NiSphereBV* self, void*)
     NiSphereBV* pkClone = (NiSphereBV*)fnv_00eacac0::g_memoryManager.Allocate(20);
     if (pkClone)
     {
-        *(int*)pkClone = (int)&fnv_00eacac0::DAT_010f1854;
+        *(int*)pkClone = (int)&fnv_00eacac0::NiSphereBV_vftable;
         pkClone->m_kSphere = self->m_kSphere;
         return pkClone;
     }
@@ -359,8 +359,8 @@ bool CheckSweptSphereOverlap(float fTime, const NiBoundingVolume& kBV0, const Ni
 }
 
 extern "C" unsigned int __cdecl strlen(const char*);
-extern "C" void* __cdecl _NiMalloc_00aa1070(unsigned int);
-extern "C" int __cdecl FUN_00a305b0(char*, unsigned int, const char*, ...);
+extern "C" void* __cdecl _NiMalloc_2(unsigned int);
+extern "C" int __cdecl NiSprintf_2(char*, unsigned int, const char*, ...);
 extern const char str_010f18a4[];
 extern const char str_010f1898[];
 extern const char str_010f1884[];
@@ -373,12 +373,12 @@ struct Stream0
     unsigned short size0a;
     unsigned short unk0c;
     unsigned short grow0e;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, char**);
 };
 struct StringPart0
 {
-    char* GetViewerString_00a59af0(const char*);
+    char* NiPoint3_GetViewerString(const char*);
 };
 struct Display0
 {
@@ -387,35 +387,36 @@ struct Display0
     int unk08;
     int unk0c;
     float rate10;
-    void AppendFormattedText(char* pcPrefix, Stream0* pkStrings);
+    void NiSphereBV_AddViewerStrings(char* pcPrefix, Stream0* pkStrings);
 };
 // @fnv 0x00eacbe0
+// src: XBOX_RETAIL_PDB 0x82bd76b0
 // pdb: NiSphereBV::AddViewerStrings | NiSphereBV.obj | retail, unique string literal, high
 // pdb params: pcPrefix, pkStrings
 // pdb locals: pString, uiLen
-void Display0::AppendFormattedText(char* pcPrefix, Stream0* pkStrings)
+void Display0::NiSphereBV_AddViewerStrings(char* pcPrefix, Stream0* pkStrings)
 {
     char* original;
     unsigned int bytes = strlen(pcPrefix) + 13;
     original = pcPrefix;
-    pcPrefix = (char*)_NiMalloc_00aa1070(bytes);
-    FUN_00a305b0(pcPrefix, bytes, str_010f18a4, original);
+    pcPrefix = (char*)_NiMalloc_2(bytes);
+    NiSprintf_2(pcPrefix, bytes, str_010f18a4, original);
     unsigned int size = pkStrings->size0a;
     if (size >= pkStrings->capacity08)
-        pkStrings->FUN_0096ad30(size + pkStrings->grow0e);
+        pkStrings->NiTArray_SetSize_2(size + pkStrings->grow0e);
     pkStrings->FUN_0096ae90(size, &pcPrefix);
-    pcPrefix = child04.GetViewerString_00a59af0(str_010f1898);
+    pcPrefix = child04.NiPoint3_GetViewerString(str_010f1898);
     size = pkStrings->size0a;
     if (size >= pkStrings->capacity08)
-        pkStrings->FUN_0096ad30(size + pkStrings->grow0e);
+        pkStrings->NiTArray_SetSize_2(size + pkStrings->grow0e);
     pkStrings->FUN_0096ae90(size, &pcPrefix);
     bytes = strlen(original) + 30;
-    pcPrefix = (char*)_NiMalloc_00aa1070(bytes);
+    pcPrefix = (char*)_NiMalloc_2(bytes);
     int scaled = (int)(rate10 * DAT_01017a40);
-    FUN_00a305b0(pcPrefix, bytes, str_010f1884, (float)scaled / DAT_01017a40);
+    NiSprintf_2(pcPrefix, bytes, str_010f1884, (float)scaled / DAT_01017a40);
     size = pkStrings->size0a;
     if (size >= pkStrings->capacity08)
-        pkStrings->FUN_0096ad30(size + pkStrings->grow0e);
+        pkStrings->NiTArray_SetSize_2(size + pkStrings->grow0e);
     pkStrings->FUN_0096ae90(size, &pcPrefix);
 }
 
@@ -451,7 +452,7 @@ inline bool SpherePointsDiffer(const NiPoint3& a, const NiPoint3& b)
     return !SpherePointsEqual(a, b);
 }
 
-float NiSqrDistance_Compute_00eb1d20(const Segment3&, const Triangle3&, float*, float*, float*);
+float NiSqrDistance_Compute_3(const Segment3&, const Triangle3&, float*, float*, float*);
 float GetSquaredDistanceToTriangle(const NiPoint3&, const Triangle3&, float*, float*);
 
 // Builds a triangle from three points and tests whether the sphere's center swept along kV0-kV1 over fTime comes within the sphere radius of the triangle.
@@ -477,7 +478,7 @@ bool SphereTriangleSweepTest(float fTime, const NiSphereBV& kBV0, const NiPoint3
         seg.m_kLightVector = kDelta * fTime;
 
         float fSegP;
-        fSqrDistance = NiSqrDistance_Compute_00eb1d20(seg, kTriangle, &fSegP, &fTriP0, &fTriP1);
+        fSqrDistance = NiSqrDistance_Compute_3(seg, kTriangle, &fSegP, &fTriP0, &fTriP1);
     }
     else
     {
@@ -658,7 +659,7 @@ inline void ReadRawData(BinStrB0* p, float& f)
 
 inline NiSphereBV* __fastcall ConstructSphere(NiSphereBV* self, void*, const NiPoint3& center, float radius)
 {
-    *(void**)self = &DAT_010f1854;
+    *(void**)self = &NiSphereBV_vftable;
     reinterpret_cast<NiPoint3&>(self->m_kSphere) = center;
     self->m_kSphere.m_fRadius = radius;
     return self;
@@ -730,7 +731,7 @@ struct V3
     {
         return x * x + y * y + z * z;
     }
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
 };
 inline V3 operator*(float f, const V3& v)
 {
@@ -791,7 +792,7 @@ bool IntersectSpheres(float afDuration, const NiSphereBV& A, const V3& B, const 
                         if (fDistSq > 1.1920928955078125e-7f)
                         {
                             normal0 = vCenterDiff;
-                            normal0.Unitize_004a0c10();
+                            normal0.NiPoint3_Unitize_2();
                         }
                         else
                             normal0 = DAT_011a946c;
@@ -815,7 +816,7 @@ bool IntersectSpheres(float afDuration, const NiSphereBV& A, const V3& B, const 
                 if (flag)
                 {
                     normal0 = a;
-                    normal0.Unitize_004a0c10();
+                    normal0.NiPoint3_Unitize_2();
                     V3 n;
                     n = V3(-normal0.x, -normal0.y, -normal0.z);
                     normal1 = n;
@@ -835,14 +836,14 @@ bool IntersectSpheres(float afDuration, const NiSphereBV& A, const V3& B, const 
     if (fDistBSq > dotBB)
     {
         normal0 = reinterpret_cast<const V3&>(C.m_kSphere) - reinterpret_cast<const V3&>(A.m_kSphere);
-        normal0.Unitize_004a0c10();
+        normal0.NiPoint3_Unitize_2();
         float radius = A.m_kSphere.m_fRadius;
         local_point = reinterpret_cast<const V3&>(A.m_kSphere) + radius * normal0;
         normal1 = -normal0;
         return true;
     }
     normal1 = reinterpret_cast<const V3&>(A.m_kSphere) - reinterpret_cast<const V3&>(C.m_kSphere);
-    normal1.Unitize_004a0c10();
+    normal1.NiPoint3_Unitize_2();
     local_point = reinterpret_cast<const V3&>(C.m_kSphere) + C.m_kSphere.m_fRadius * normal1;
     normal0 = -normal1;
     return true;
@@ -855,7 +856,7 @@ struct Triangle
     LocalPt3 NiTrigon_GetNormal() const;
 };
 float __cdecl GetSquaredDistanceToTriangle(LocalPt3 const&, Triangle const&, float&, float&);
-LocalPt3 __cdecl FUN_004a3760(float, LocalPt3 const&);
+LocalPt3 __cdecl OperatorMultiply(float, LocalPt3 const&);
 struct Isect
 {
     float unk00;
@@ -885,7 +886,7 @@ struct Isect
     float unk60;
     float unk64;
     float unk68;
-    void FUN_00eb5e30(NiSphereBV const&, LocalPt3 const&, LocalPt3 const&, LocalPt3 const&, float, float, float, int);
+    void NiSphereTriIntersector_Constructor(NiSphereBV const&, LocalPt3 const&, LocalPt3 const&, LocalPt3 const&, float, float, float, int);
     void Solve(LocalPt3 const&, LocalPt3 const&);
     float NiIntersector_GetContactTime();
     int FUN_00be0aa0();
@@ -900,7 +901,8 @@ struct Query
 };
 // Computes the time and point of collision between a moving sphere and a moving triangle, returning true if they intersect.
 // @fnv 0x00eac3f0
-bool __cdecl SphereTriangleCollision(float time, NiSphereBV const& sphere, LocalPt3 const& sphereVelocity, LocalPt3 const& v0,
+// src: XBOX_RETAIL_PDB 0x82bd6f00
+bool __cdecl NiSphereBV_SphereTriFindIntersect(float time, NiSphereBV const& sphere, LocalPt3 const& sphereVelocity, LocalPt3 const& v0,
                                      LocalPt3 const& v1, LocalPt3 const& v2, LocalPt3 const& triangleVelocity, float& contactTime,
                                      LocalPt3& contactPoint, bool calcNormals, LocalPt3& sphereNormal, LocalPt3& triangleNormal)
 {
@@ -937,33 +939,33 @@ bool __cdecl SphereTriangleCollision(float time, NiSphereBV const& sphere, Local
         float extentSquared = query.k.radiusSquared * normalSquared;
         if (difference * difference > extentSquared)
         {
-            normal.Unitize_004a0c10();
+            normal.NiPoint3_Unitize_2();
             LocalPt3 vSupport;
             if (centerProjection > planeProjection)
             {
                 float direction = normal.Dot(vRelativeVelocity);
                 if (direction >= 0.0f)
                     return false;
-                vSupport = query.c - FUN_004a3760(sphere.m_kSphere.m_fRadius, normal);
+                vSupport = query.c - OperatorMultiply(sphere.m_kSphere.m_fRadius, normal);
             }
             else
             {
                 float direction = normal.Dot(vRelativeVelocity);
                 if (direction <= 0.0f)
                     return false;
-                vSupport = FUN_004a3760(sphere.m_kSphere.m_fRadius, normal) + query.c;
+                vSupport = OperatorMultiply(sphere.m_kSphere.m_fRadius, normal) + query.c;
             }
             planeProjection = v0.DotPlane(normal);
             float supportProjection = normal.Dot(vSupport);
             if (supportProjection > planeProjection + double(0.001f))
             {
-                if (normal.DotProduct(vSupport + FUN_004a3760(time, query.l)) > planeProjection + double(0.001f))
+                if (normal.DotProduct(vSupport + OperatorMultiply(time, query.l)) > planeProjection + double(0.001f))
                     return false;
             }
         }
     }
     Isect intersection;
-    intersection.FUN_00eb5e30(sphere, v0, v1, v2, time, 0.001f, 0.0001f, 32);
+    intersection.NiSphereTriIntersector_Constructor(sphere, v0, v1, v2, time, 0.001f, 0.0001f, 32);
     intersection.Solve(sphereVelocity, triangleVelocity);
     contactTime = intersection.NiIntersector_GetContactTime();
     if (intersection.FUN_00be0aa0() != 3 && intersection.FUN_00be0aa0() != 2)

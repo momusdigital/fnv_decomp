@@ -58,17 +58,17 @@ struct UnkHolder
 struct bhkRigidBody_shell
 {
     int bhkRigidBody_GetMotionType();
-    void* bhkRigidBody_GetLinearVelocity_00560d80();
-    void bhkRigidBody_SetLinearVelocity_00561690(void*);
+    void* bhkRigidBody_GetLinearVelocity_2();
+    void bhkRigidBody_SetLinearVelocity_2(void*);
 };
-bhkCollisionObject* __cdecl FUN_0043b610(NiAVObject*);
+bhkCollisionObject* __cdecl bhkCollisionObject_GetbhkCollisionObject(NiAVObject*);
 bool __cdecl bhkRigidBody_IsMotionTypeDynamic(int*);
-// LocalVec4_0062b930: 16-byte aligned vector stand-in for FUN_0062b930 (ctor 0x006815c0, set 0x004b4d50); it is not
+// NiPoint3_View53: 16-byte aligned vector stand-in for FUN_0062b930 (ctor 0x006815c0, set 0x004b4d50); it is not
 // bhkUnaryAction, whose constructor is 0x0056d410.
-struct __declspec(align(16)) LocalVec4_0062b930
+struct __declspec(align(16)) NiPoint3_View53 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: LocalVec4_0062b930)
 {
     char buf[16];
-    LocalVec4_0062b930();
+    NiPoint3_View53();
     void Set(float, float, float, float);
     void hkVector4_add4(void*);
 };
@@ -86,7 +86,7 @@ void __cdecl TESHavokUtilities_AddVelocity_0(NiAVObject* apObject, Vec3Arg* aVel
 {
     if (apObject)
     {
-        bhkCollisionObject* j = FUN_0043b610(apObject);
+        bhkCollisionObject* j = bhkCollisionObject_GetbhkCollisionObject(apObject);
         if (j)
         {
             bhkRigidBody_shell* e = (bhkRigidBody_shell*)j->bhkNiCollisionObject_GetWorldObject();
@@ -95,22 +95,22 @@ void __cdecl TESHavokUtilities_AddVelocity_0(NiAVObject* apObject, Vec3Arg* aVel
                 int c = e->bhkRigidBody_GetMotionType();
                 if (bhkRigidBody_IsMotionTypeDynamic(&c))
                 {
-                    LocalVec4_0062b930 l;
+                    NiPoint3_View53 l;
                     l.Set(*aVelocity->FUN_00560d30(0), *aVelocity->FUN_00560d30(1), *aVelocity->FUN_00560d30(2), 0.0f);
                     if (!abReset)
                     {
-                        l.hkVector4_add4(e->bhkRigidBody_GetLinearVelocity_00560d80());
+                        l.hkVector4_add4(e->bhkRigidBody_GetLinearVelocity_2());
                     }
-                    e->bhkRigidBody_SetLinearVelocity_00561690(&l);
+                    e->bhkRigidBody_SetLinearVelocity_2(&l);
                 }
             }
         }
         NiNode* k = apObject->IsSceneNode();
         if (k)
         {
-            for (unsigned int ba = 0; ba < k->FUN_0043b480(); ba++)
+            for (unsigned int ba = 0; ba < k->NiNode_GetArrayCount(); ba++)
             {
-                NiAVObject* b = k->FUN_0043b4a0(ba);
+                NiAVObject* b = k->NiNode_GetAt(ba);
                 TESHavokUtilities_AddVelocity_0(b, aVelocity, abReset);
             }
         }
@@ -123,7 +123,7 @@ struct xFilter
     unsigned int Modelloader_GetReferencedThis();
     unsigned int m_uiFilterValue;
 };
-unsigned int xFUN_005dbe10();
+unsigned int bhkCollisionFilter_GetNewSystemGroup();
 struct xDH;
 struct xCinfoSub
 {
@@ -160,7 +160,7 @@ int __fastcall xFUN_004ae750(void*);
 struct xNode;
 struct xWorld;
 struct xCell;
-xWorld* __fastcall xFUN_004543c0(xCell*);
+xWorld* __fastcall TESObjectCELL_GetbhkWorld_2(xCell*);
 struct xBodyV
 {
     virtual void v0();
@@ -348,18 +348,18 @@ struct xRef
 // pdb locals: info, pshape
 void xRef::Explosion_InitHavok()
 {
-    if (m_a0 == 0 && FUN_008d6f30() && xFUN_004543c0(FUN_008d6f30()))
+    if (m_a0 == 0 && FUN_008d6f30() && TESObjectCELL_GetbhkWorld_2(FUN_008d6f30()))
     {
         xCinfo CINFO;
         xShape* SHAPE = new xShape(Explosion_GetRadius(), true);
         CINFO.m_pCollisionShape = xFUN_004ae750(SHAPE);
-        CINFO.m_uiFilterInfo = xFilter(0x29, xFUN_005dbe10(), 0).Modelloader_GetReferencedThis();
+        CINFO.m_uiFilterInfo = xFilter(0x29, bhkCollisionFilter_GetNewSystemGroup(), 0).Modelloader_GetReferencedThis();
         if (FUN_1d0())
             CINFO.m_20.bhkTransform_NI2HK(FUN_1d0()->NiAVObject_GetWorldRotate());
         else
             CINFO.m_20.bhkTransform_setIdentity();
         m_a0.FUN_0066b0d0(new xBody(&CINFO));
-        m_a0->FUN_9c(xFUN_004543c0(FUN_008d6f30()));
+        m_a0->FUN_9c(TESObjectCELL_GetbhkWorld_2(FUN_008d6f30()));
     }
 }
 
@@ -1562,9 +1562,9 @@ bhkCollisionObject* __cdecl bhkNiCollisionObject_GetbhkNiCollisionObject(NiAVObj
 bhkCollisionObject* __cdecl FindFirstCollisionObject(NiAVObject* ap3D);
 WorldObject9BE* __cdecl bhkEntity_Getbhk(Entity9BE* apEnt);
 bool __cdecl Main_GetSceneIsComplex();
-float __cdecl FUN_00716440();
+float __cdecl BSTimer_QGlobalTimeMultiplier();
 void __cdecl NiMatrix3_TransformVertices(const Matrix9BE& rot, const NiPoint3& trn, int uiVertexCount, NiPoint3& pInVertex, NiPoint3& pOutVertex);
-void __cdecl CopyBlock48(NiAVObject* pkNode, int iFlag);
+void __cdecl BSShaderUtil_RecursiveSetPropertyWireframe(NiAVObject* pkNode, int iFlag);
 void __cdecl bhkWorld_EnableCollision(NiAVObject* apObject, int abEnable, int abRecurse, int abForce);
 void __cdecl bhkWorld_SetRestitution(NiAVObject* apObject, float afRestitution, int abRecurse, int abForce);
 void __cdecl bhkWorld_SetFriction(NiAVObject* apObject, float afFriction, int abRecurse, int abForce);
@@ -1636,7 +1636,7 @@ void ProjectilePhysicsReference::Projectile_InitHavok()
                 {
                     for (unsigned int i = 0; i < pkParent->NiNode_GetChildCount(); i++)
                     {
-                        NiAVObject* pkChild = pkParent->FUN_0043b4a0(i);
+                        NiAVObject* pkChild = pkParent->NiNode_GetAt(i);
                         pkCollision = bhkNiCollisionObject_GetbhkNiCollisionObject(pkChild);
                         if (pkCollision)
                         {
@@ -1679,7 +1679,7 @@ void ProjectilePhysicsReference::Projectile_InitHavok()
                 Target9BE* pkTarget = m_pkTarget;
                 kInfo.SetFilter(6, pkTarget->GetFilter().GetGroup());
                 if (pkTarget->m_kPerks.GetLevel(0x33) > 0)
-                    m_fGlyphExtent *= 1.0f / FUN_00716440();
+                    m_fGlyphExtent *= 1.0f / BSTimer_QGlobalTimeMultiplier();
             }
             kInfo.SetHeight(m_fGlyphExtent);
             kInfo.SetLayer(6);
@@ -1708,7 +1708,7 @@ void ProjectilePhysicsReference::Projectile_InitHavok()
                 if (pkWorld && pkWorld->IsActive())
                 {
                     pkController->SetState(0);
-                    CopyBlock48(pkController->GetNode(), 1);
+                    BSShaderUtil_RecursiveSetPropertyWireframe(pkController->GetNode(), 1);
                 }
                 bhkWorld_SetMotion(pkNode, 4, 1, 0, 1);
                 bReset = true;

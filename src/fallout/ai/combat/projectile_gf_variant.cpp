@@ -21,7 +21,7 @@ struct EventInfo
     char indexBytes[32];  // 0x20..0x40
     int unk40, unk44, unk48, unk4c;
     int eventHandle;  // 0x50
-    EventInfo* hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(EventInfo* entry);
+    EventInfo* hkpWorldRayCastOutput_Constructor(EventInfo* entry);
     EventInfo* CopyRayCastResultAndRootCollidable(EventInfo* entry);
 };
 struct EventCursor
@@ -92,10 +92,10 @@ struct __declspec(align(16)) Collector
     int unk08, unk0c;
     HitCollection hits;  // 0x10.. ; total size 0x340
     Collector();
-    void FUN_004a3bc0();
+    void hkpAllRayHitCollector_Destructor();
     ~Collector()
     {
-        FUN_004a3bc0();
+        hkpAllRayHitCollector_Destructor();
     }
 };
 struct SoundSource
@@ -130,8 +130,8 @@ struct AudioPlaybackHandle
     {
         FUN_00483710();
     }
-    void FUN_00ad8b60(float, float, float);
-    void FUN_00ad8830(int);
+    void BSSoundHandle_SetPosition(float, float, float);
+    void BSSoundHandle_Play(int);
 };
 struct AudioSystem
 {
@@ -145,7 +145,7 @@ struct WorldTarget
 struct Color
 {
     float red, green, blue, alpha;
-    void FUN_00414430(float, float, float, float);
+    void NiColorA_Constructor(float, float, float, float);
 };
 struct RenderElement
 {
@@ -154,23 +154,23 @@ struct RenderElement
 };
 struct AudioController
 {
-    void FUN_00458e20(RenderElement* element, float volume);
+    void TES_AddTempDebugObject(RenderElement* element, float volume);
 };
 struct FloatSetting
 {
     int type;
     float value;
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 struct FormTypeDescriptor;
 extern FormTypeDescriptor bhkCollisionBox_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268444 (old: DAT_01268444/g_01268444/g_kRTTI9C64/g_pcCBEA40Name)
-extern AudioController* DAT_011dea10;
-extern EventEntity* DAT_011dea3c;
-extern unsigned char DAT_011f20a4;
-extern FloatSetting DAT_011f210c;
+extern AudioController* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
+extern EventEntity* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern unsigned char Projectile_bDebugProjectiles; // src: XBOX_RETAIL_PDB 0x8308ab20 (old: DAT_011f20a4)
+extern FloatSetting fProjectileDebugDuration; // src: XBOX_RETAIL_PDB 0x8302dc6c (old: DAT_011f210c)
 extern float DAT_010162c0, DAT_01017870, DAT_0101712c;
 extern double DAT_010231b0, DAT_01088210;
-extern NiPoint3 DAT_011a9484;
+extern NiPoint3 NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 extern int GetAVObjectForCollidable(int aphkCol);
 extern EventEntity* TESObjectREFR_FindReferenceFor3D(int handle);
 extern int hkpGetPhantom(int handle);
@@ -215,7 +215,7 @@ int __cdecl Projectile_ProcessTargetPick(Scene* apPickData, Controller* apProjec
         for (int i = 0; !picked && i < apPickData->DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->FUN_00726070(); ++i)
         {
             EventInfo info;
-            info.hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(apPickData->DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(i));
+            info.hkpWorldRayCastOutput_Constructor(apPickData->DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(i));
             if (info.time > afWaterHitRatio)
                 continue;
             int handle = GetAVObjectForCollidable(info.eventHandle);
@@ -328,12 +328,12 @@ int __cdecl Projectile_ProcessTargetPick(Scene* apPickData, Controller* apProjec
                         apProjectile->Projectile_SetRange(away.Length());
                         apProjectile->Projectile_SetMovementDelta(away, false);
                     }
-                    ((DispatchFn)apProjectile->vtable[0x32c / 4])(apProjectile, 0, &dst, &DAT_011a9484, 0, -1, 8);
+                    ((DispatchFn)apProjectile->vtable[0x32c / 4])(apProjectile, 0, &dst, &NiPoint3_UNIT_Z, 0, -1, 8);
                 }
             }
             if (!picked && partialMatch)
             {
-                if (lastReference != 0 && lastReference == DAT_011dea3c)
+                if (lastReference != 0 && lastReference == crt_pPlayer)
                 {
                     NiPoint3 impact;
                     apPickData->bhkPickData_NiCalcHitPoint(&impact);
@@ -345,23 +345,23 @@ int __cdecl Projectile_ProcessTargetPick(Scene* apPickData, Controller* apProjec
                             AudioPlaybackHandle sound =
                                 BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(apProjectile->FUN_004181e0()->FUN_004fd3e0()->TESSound_GetFilename(),
                                                              flags, apProjectile->FUN_004181e0()->FUN_004fd3e0());
-                            sound.FUN_00ad8b60(impact.x, impact.y, impact.z);
-                            sound.FUN_00ad8830(0);
-                            if (DAT_011f20a4 != 0 && ((GetVisualFn)apProjectile->vtable[0x1d0 / 4])(apProjectile) != 0)
+                            sound.BSSoundHandle_SetPosition(impact.x, impact.y, impact.z);
+                            sound.BSSoundHandle_Play(0);
+                            if (Projectile_bDebugProjectiles != 0 && ((GetVisualFn)apProjectile->vtable[0x1d0 / 4])(apProjectile) != 0)
                             {
                                 Color color;
-                                color.FUN_00414430(0.0f, 1.0f, 1.0f, DAT_01017870);
+                                color.NiColorA_Constructor(0.0f, 1.0f, 1.0f, DAT_01017870);
                                 RenderElement* visual = CreateOctahedron(DAT_0101712c, &color, 1);
                                 visual->UpdateProperties();
                                 visual->NiAVObject_SetTranslate(((GetVisualFn)apProjectile->vtable[0x1d0 / 4])(apProjectile)->NiAVObject_GetWorldTranslate());
-                                DAT_011dea10->FUN_00458e20(visual, *DAT_011f210c.Setting_Float_00403e20());
+                                g_tes->TES_AddTempDebugObject(visual, *fProjectileDebugDuration.Setting_Float_2());
                             }
                         }
                     }
                 }
             }
             else if (apProjectile->FUN_004181e0()->FUN_004fd3e0() != 0 &&
-                     ((picked && lastReference != DAT_011dea3c) || !picked) && apProjectile->Projectile_GetShooter() != DAT_011dea3c &&
+                     ((picked && lastReference != crt_pPlayer) || !picked) && apProjectile->Projectile_GetShooter() != crt_pPlayer &&
                      BSAudio_QInstance()->TESMain_GetThread() != 0)
             {
                 NiPoint3 at, saved, direction, extra, position;
@@ -385,16 +385,16 @@ int __cdecl Projectile_ProcessTargetPick(Scene* apPickData, Controller* apProjec
                     AudioPlaybackHandle sound =
                         BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(apProjectile->FUN_004181e0()->FUN_004fd3e0()->TESSound_GetFilename(), flags,
                                                      apProjectile->FUN_004181e0()->FUN_004fd3e0());
-                    sound.FUN_00ad8b60(projected.x, projected.y, projected.z);
-                    sound.FUN_00ad8830(0);
-                    if (DAT_011f20a4 != 0)
+                    sound.BSSoundHandle_SetPosition(projected.x, projected.y, projected.z);
+                    sound.BSSoundHandle_Play(0);
+                    if (Projectile_bDebugProjectiles != 0)
                     {
                         Color color;
-                        color.FUN_00414430(0.0f, 1.0f, 1.0f, DAT_01017870);
+                        color.NiColorA_Constructor(0.0f, 1.0f, 1.0f, DAT_01017870);
                         RenderElement* visual = CreateOctahedron(DAT_0101712c, &color, 1);
                         visual->UpdateProperties();
                         visual->NiAVObject_SetTranslate(&projected);
-                        DAT_011dea10->FUN_00458e20(visual, *DAT_011f210c.Setting_Float_00403e20());
+                        g_tes->TES_AddTempDebugObject(visual, *fProjectileDebugDuration.Setting_Float_2());
                     }
                 }
             }

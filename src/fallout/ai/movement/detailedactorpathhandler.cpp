@@ -68,7 +68,7 @@ struct ActorAvoidanceData
 #include "../../../../include/ActorPathHandler.h"
 
 #include "../../../../include/CombatState.h"
-// The former float CombatState query called Actor::FUN_008be1b0 (0x008be1b0).
+// The former float CombatState query called Actor::Actor_GetRadius (0x008be1b0).
 #include "../../../../include/Setting.h"
 #include "../../../../include/TESPackage.h"
 
@@ -106,7 +106,7 @@ public:
 // Keep only that declaration on a layout-free extension of the shared class.
 struct PathingRequestQueries : PathingRequest
 {
-    unsigned char GetByteAtOffset9F();
+    unsigned char PathingRequest_GetWaitIfPlayerWaits();
 };
 #include "../../../../include/PlayerCharacter.h"
 #include "../../../../include/NiPoint3.h"
@@ -225,9 +225,9 @@ void __cdecl NiSinCosQ(float, float*, float*);
 
 // 0x009e1640 builds a Z rotation like NiMatrix3::MakeZRotation (0x004a0c90) but through the game's own sin/cos
 // (0x00639730): a game helper, not the Gamebryo inline.
-struct FUN_009e1640_ZRotation : public NiMatrix3
+struct NiMatrix3_View15 : public NiMatrix3 // src: XBOX_DEBUG_PDB 0x82dbfbd0 (old: FUN_009e1640_ZRotation)
 {
-    void SetRotationMatrix(float fAngle);
+    void NiMatrix3_MakeZRotationQ(float fAngle);
 };
 
 // NiMatrix3::operator*(const NiPoint3&) const (0x004b4500) seen through this unit's NiPoint3.
@@ -238,10 +238,11 @@ struct FUN_004b4500_ExtView : public NiMatrix3
 
 // Computes sin/cos of the angle and writes a 3x3 rotation matrix into the object's first nine floats.
 // @fnv 0x009e1640
+// src: XBOX_DEBUG_PDB 0x82dbfbd0
 // pdb: NiMatrix3::MakeZRotationQ | DetailedActorPathHandler.obj | debug, call graph, high
 // pdb params: fAngle
 // pdb locals: cs, sn
-void FUN_009e1640_ZRotation::SetRotationMatrix(float fAngle)
+void NiMatrix3_View15::NiMatrix3_MakeZRotationQ(float fAngle)
 {
     float fSin;
     float fCos;
@@ -259,7 +260,7 @@ void FUN_009e1640_ZRotation::SetRotationMatrix(float fAngle)
 }
 
 namespace fnv_009e27e0 {
-struct FUN_009e27e0_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View5 : public DetailedActorPathHandler // src: XBOX_DEBUG_PDB 0x82dc1128 (old: FUN_009e27e0_shell)
 {
     bool DetailedActorPathHandler_ComputeMinTetherDistance();
 };
@@ -270,7 +271,7 @@ extern double DAT_01011588;
 // @fnv 0x009e27e0
 // src: XBOX_PDB 0x009e27e0
 // pdb: DetailedActorPathHandler::ComputeMinTetherDistance | DetailedActorPathHandler.obj | debug, upstream name already matches, high
-bool FUN_009e27e0_shell::DetailedActorPathHandler_ComputeMinTetherDistance()
+bool DetailedActorPathHandler_View5::DetailedActorPathHandler_ComputeMinTetherDistance()
 {
     *(float*)((char*)this + 0x14) = 10.0f;
     *(float*)((char*)this + 0x18) = 20.0f;
@@ -307,32 +308,34 @@ bool DetailedActorPathHandler::GetPathingDelta(NiPoint3* aDelta)
 // Actor.h has no declaration for this query yet.
 struct ActorLookAtQuery : public Actor
 {
-    bool GetLookAtPosition(void*);
+    bool Actor_GetAnimationMoveDelta(void*);
 };
-struct S_009e3520
+struct DetailedActorPathHandler_View25 // src: XBOX_RETAIL_PDB 0x827499b8 (old: S_009e3520)
 {
     int pad0;
     ActorLookAtQuery* pActor;
     char pad1[0x14];
     float a;
     float speed;
-    void UpdateSpeed(float scale);
+    void ComputeSimpleMoveDelta(float scale);
 };
 // @fnv 0x009e3520
-void S_009e3520::UpdateSpeed(float scale)
+// src: XBOX_RETAIL_PDB 0x827499b8
+void DetailedActorPathHandler_View25::ComputeSimpleMoveDelta(float scale)
 {
-    if (!pActor->GetLookAtPosition(&a))
+    if (!pActor->Actor_GetAnimationMoveDelta(&a))
         speed = pActor->GetCurrentMovementSpeed() * scale;
 }
 
-struct FUN_009e5480_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View16 : public DetailedActorPathHandler // src: XBOX_DEBUG_PDB 0x82dc4a48 (old: FUN_009e5480_shell)
 {
-    void ResetPathState();
+    void DetailedActorPathHandler_ResetStaticAvoidance();
 };
 
 // Clears the flag at offset 0xde and sets the float at offset 0x88 to 0.0f.
 // @fnv 0x009e5480
-void FUN_009e5480_shell::ResetPathState()
+// src: XBOX_DEBUG_PDB 0x82dc4a48
+void DetailedActorPathHandler_View16::DetailedActorPathHandler_ResetStaticAvoidance()
 {
     *((bool*)this + 0xde) = false;
     *(float*)((char*)this + 0x88) = 0.0f;
@@ -456,7 +459,7 @@ struct bhkRagdollPenetrationUtil;
 struct bhkRigidBody;
 struct hkpRigidBody;
 
-extern int* DAT_011a3ff0[];
+extern int* Procedure_Action[]; // src: XBOX_RETAIL_PDB 0x8302baf8 (old: DAT_011a3ff0)
 
 struct Sky;
 
@@ -643,7 +646,7 @@ Actor* __cdecl DetailedActorPathHandler_GetFollowLeader(TES* apActor)
         TESPackage* ppack = pprocess->GetCurrentPackage();
         if (ppack)
         {
-            int iPackageType = DAT_011a3ff0[ppack->GetProcedureType()][pprocess->GetPackageState()];
+            int iPackageType = Procedure_Action[ppack->GetProcedureType()][pprocess->GetPackageState()];
             if (iPackageType == 6)
             {
                 TESObjectREFR* ptarget = pprocess->GetActorTargetReference();
@@ -657,9 +660,9 @@ Actor* __cdecl DetailedActorPathHandler_GetFollowLeader(TES* apActor)
     return pfollowLeader;
 }
 
-struct FUN_009e7610_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View18 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x82749ba0 (old: FUN_009e7610_shell)
 {
-    bool TurnTowardGoalAngle(float, bool, bool);
+    bool InitRotationMode(float, bool, bool);
 };
 
 float __cdecl fmod(float, float);
@@ -686,7 +689,7 @@ extern double _gModifierZero;
 extern float DAT_010923dc;
 extern float DAT_010923e0;
 extern float DAT_010923e4;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting220;
+extern SettingT<GameSettingCollection> fActorTurnAnimMinTime; // src: XBOX_RETAIL_PDB 0x83015908 (old: originalRuntimeFloatSetting220)
 
 struct VCallHelper_2bc
 {
@@ -869,10 +872,11 @@ struct VCallHelper_2bc
 };
 
 // @fnv 0x009e7610
+// src: XBOX_RETAIL_PDB 0x82749ba0
 // pdb: DetailedActorPathHandler::InitRotationMode | DetailedActorPathHandler.obj | retail, call graph (shared callers), high
 // pdb params: afGoalAngle, abForceTurn, abPathTransition
 // pdb locals: fdir, fabsoluteDelta, fangledelta, fepsilon
-bool FUN_009e7610_shell::TurnTowardGoalAngle(float afGoalAngle, bool abForceTurn, bool abPathTransition)
+bool DetailedActorPathHandler_View18::InitRotationMode(float afGoalAngle, bool abForceTurn, bool abPathTransition)
 {
     float fdir;
     float fabsoluteDelta;
@@ -916,7 +920,7 @@ bool FUN_009e7610_shell::TurnTowardGoalAngle(float afGoalAngle, bool abForceTurn
 
         if (!GetTurretBehavior(*reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 4)))
             *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x94) =
-                *reinterpret_cast<float*>(originalRuntimeFloatSetting220.Float());
+                *reinterpret_cast<float*>(fActorTurnAnimMinTime.Float());
 
         (*reinterpret_cast<Date**>(reinterpret_cast<char*>(this) + 8))->Date::~Date();
         return true;
@@ -925,15 +929,16 @@ bool FUN_009e7610_shell::TurnTowardGoalAngle(float afGoalAngle, bool abForceTurn
     return false;
 }
 
-struct FUN_009e8790_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View22 : public DetailedActorPathHandler // src: XBOX_DEBUG_PDB 0x82dc8510 (old: FUN_009e8790_shell)
 {
-    void ResetMoveState();
+    void DetailedActorPathHandler_ResetMoveModeAndDelta();
 };
 
 // Stores the mover's preferred move mode type at offset 0x60 and resets the vectors at 0x1c and 0xa0 and the float at 0x9c to zero.
 // @fnv 0x009e8790
+// src: XBOX_DEBUG_PDB 0x82dc8510
 // pdb: DetailedActorPathHandler::ResetMoveModeAndDelta | DetailedActorPathHandler.obj | debug, call graph, high
-void FUN_009e8790_shell::ResetMoveState()
+void DetailedActorPathHandler_View22::DetailedActorPathHandler_ResetMoveModeAndDelta()
 {
     *(unsigned int*)((char*)this + 0x60) = (*(ActorMover**)((char*)this + 0x8))->GetPreferredMoveModeType();
     *(NiPoint3*)((char*)this + 0x1c) = NiPoint3::ZERO;
@@ -1070,7 +1075,7 @@ typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : -1];
 typedef char _sizecheck_ActorValueOwner[sizeof(ActorValueOwner) == 4 ? 1 : -1];
 #endif
 #line 1061
-struct FUN_009e9390_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View23 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274ece8 (old: FUN_009e9390_shell)
 {
     void DetailedActorPathHandler_LoadGame(BGSLoadFormBuffer*);
 };
@@ -1081,7 +1086,7 @@ struct FUN_009e9390_shell : public DetailedActorPathHandler
 // pdb: DetailedActorPathHandler::LoadGame | DetailedActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, iloop, pForm
-void FUN_009e9390_shell::DetailedActorPathHandler_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void DetailedActorPathHandler_View23::DetailedActorPathHandler_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->ReadTypedData((char*)this + 0x1c, 0xc);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x28, 0xc);
@@ -1154,12 +1159,13 @@ struct DtorStandIn
 };
 struct DelStandIn
 {
-    void* FUN_009e0160(unsigned int flags);
+    void* DetailedActorPathHandler_ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor on this, then frees this when flags has bit 0 set, and returns this.
 // @fnv 0x009e0160
+// src: XBOX_RETAIL_PDB 0x8274f150
 // pdb: DetailedActorPathHandler::`scalar deleting destructor' | DetailedActorPathHandler.obj | retail, vtable slot, high
-void* DelStandIn::FUN_009e0160(unsigned int flags)
+void* DelStandIn::DetailedActorPathHandler_ScalarDeletingDestructor(unsigned int flags)
 {
     ((DtorStandIn*)this)->FUN_0083dec0();
     if (flags & 1)
@@ -1169,8 +1175,8 @@ void* DelStandIn::FUN_009e0160(unsigned int flags)
 }
 
 namespace fnv_009e0470 {
-float __cdecl BSMAX_00404010(float, float);
-float __cdecl GetDirectionAngle(const NiPoint3&);
+float __cdecl BSMAX_2(float, float);
+float __cdecl GetZAngleFromVector(const NiPoint3&);
 extern float DAT_01092470;
 extern const float g_011e0994_arg1;
 extern double DAT_0107d1b8;
@@ -1184,19 +1190,20 @@ float __cdecl abs(float);
 // 0x009E0470 uses the shared handler layout; only these missing method declarations remain local.
 struct PathTravelUpdate : public DetailedActorPathHandler
 {
-    void ResetMoveState();
+    void DetailedActorPathHandler_ResetMoveModeAndDelta();
     void DetailedActorPathHandler_ComputeMinTetherDistance();
-    void UpdatePathTether(float afPercentTraveled);
-    int UpdatePathingGoal();
-    int UpdatePathTravel(float afPercentTraveled, float afDeltaT);
+    void DetailedActorPathHandler_FindPathStartingLocation(float afPercentTraveled);
+    int DetailedActorPathHandler_CheckGoalReached();
+    int DetailedActorPathHandler_Init(float afPercentTraveled, float afDeltaT);
 };
 
 // Resets path-travel state, computes the goal angle from the actor's position and pathing solution, and updates the handler when afDeltaT is positive.
 // @fnv 0x009e0470
+// src: XBOX_RETAIL_PDB 0x8274e3a0
 // pdb: DetailedActorPathHandler::Init | DetailedActorPathHandler.obj | retail, vtable slot, high
 // pdb params: afPercentTraveled, afDeltaT
 // pdb locals: bpathTransition, fgoalAngle, dirVec
-int PathTravelUpdate::UpdatePathTravel(float afPercentTraveled, float afDeltaT)
+int PathTravelUpdate::DetailedActorPathHandler_Init(float afPercentTraveled, float afDeltaT)
 {
     eState = 1;
     if (eBlendRunning == 0)
@@ -1227,7 +1234,7 @@ int PathTravelUpdate::UpdatePathTravel(float afPercentTraveled, float afDeltaT)
 
     if (((NiPointer<PathingSolution>&)pCurrentPathingSolution)->GetObjectFlags() < 2)
     {
-        ResetMoveState();
+        DetailedActorPathHandler_ResetMoveModeAndDelta();
         bWaitingForUpdate = false;
         TetherTargetPoint = *((const Actor*)pActor)->GetPos();
         LastTetherPoint = TetherTargetPoint;
@@ -1241,7 +1248,7 @@ int PathTravelUpdate::UpdatePathTravel(float afPercentTraveled, float afDeltaT)
     }
     else
     {
-        fGoalRadiusSqr = BSMAX_00404010(((NiPointer<PathingRequest>&)spRequest)->GetCenterRadius() *
+        fGoalRadiusSqr = BSMAX_2(((NiPointer<PathingRequest>&)spRequest)->GetCenterRadius() *
                                           ((NiPointer<PathingRequest>&)spRequest)->GetCenterRadius(),
                                       0.1f);
         if (((PathingGraphNode*)((NiPointer<PathingSolution>&)pCurrentPathingSolution)->PathingSolution_GetLastNode())->PathingNode_IsTeleportDoorNode())
@@ -1252,7 +1259,7 @@ int PathTravelUpdate::UpdatePathTravel(float afPercentTraveled, float afDeltaT)
 
     DetailedActorPathHandler_ComputeMinTetherDistance();
     bool bpathTransition = bWaitingForUpdate;
-    UpdatePathTether(afPercentTraveled);
+    DetailedActorPathHandler_FindPathStartingLocation(afPercentTraveled);
     bIgnoreInitialRotation = false;
     bIgnoreInitialRotationKeepActorHeading = false;
     fIgnoreInitialRotationTetherParam = 0.0f;
@@ -1266,7 +1273,7 @@ int PathTravelUpdate::UpdatePathTravel(float afPercentTraveled, float afDeltaT)
         fIgnoreInitialRotationTetherParam = (float)((NiPointer<PathingSolution>&)pCurrentPathingSolution)->GetObjectFlags();
     }
 
-    if (!UpdatePathingGoal())
+    if (!DetailedActorPathHandler_CheckGoalReached())
     {
         float fgoalAngle;
         NiPoint3 dirVec;
@@ -1276,7 +1283,7 @@ int PathTravelUpdate::UpdatePathTravel(float afPercentTraveled, float afDeltaT)
         if (dirVec.Length() * DAT_0107d1b8 <= std::abs(dirVec.z))
             fgoalAngle = ((Actor*)pActor)->GetCurrentTargetDistance(false);
         else
-            fgoalAngle = GetDirectionAngle(dirVec);
+            fgoalAngle = GetZAngleFromVector(dirVec);
         if (!bpathTransition)
         {
             if (afPercentTraveled == _gModifierZero)
@@ -1294,35 +1301,35 @@ int PathTravelUpdate::UpdatePathTravel(float afPercentTraveled, float afDeltaT)
 }  // namespace fnv_009e0470
 
 namespace fnv_009e16e0 {
-struct FUN_009e16e0_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View3 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274a300 (old: FUN_009e16e0_shell)
 {
     int DetailedActorPathHandler_NoPathUpdate(float);
 };
 
 
-struct NP_0081c630
+struct NiPointer_View69 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: NP_0081c630)
 {
-    NP_0081c630& operator=(void*);
+    NiPointer_View69& operator=(void*);
 };
-struct GlobalObject_0041a250
+struct BSSoundHandle_View // src: XBOX_DEBUG_PDB 0x824c4938 (old: GlobalObject_0041a250)
 {
-    ~GlobalObject_0041a250();
+    ~BSSoundHandle_View();
 };
 namespace p07 {
 
-float __cdecl GetDirectionAngle(const NiPoint3&);
+float __cdecl GetZAngleFromVector(const NiPoint3&);
 }
 
 
-struct FUN_009e8790_shell
+struct DetailedActorPathHandler_View22 // src: XBOX_DEBUG_PDB 0x82dc8510 (old: FUN_009e8790_shell)
 {
-    void ResetMoveState();
+    void DetailedActorPathHandler_ResetMoveModeAndDelta();
 };
-struct FUN_009e4c60_shell
+struct DetailedActorPathHandler_View14 // src: XBOX_RETAIL_PDB 0x82749a48 (old: FUN_009e4c60_shell)
 {
     void UpdateLookingAngle(float, float);
 };
-struct FUN_009e7d70_shell
+struct DetailedActorPathHandler_View20 // src: XBOX_RETAIL_PDB 0x82749d10 (old: FUN_009e7d70_shell)
 {
     float DetailedActorPathHandler_UpdateRotation(float);
 };
@@ -1331,11 +1338,11 @@ namespace std {
 float __cdecl abs(float);
 }
 float __cdecl WrapAngle(float);
-struct FUN_005f0c80_shell
+struct TESActorBase_View6 // src: XBOX_DEBUG_PDB 0x827c1878 (old: FUN_005f0c80_shell)
 {
     bool IsImmobile();
 };
-bool __fastcall GetByteAtOffset70(void*);
+bool __fastcall CombatState_GetHasTargetLineOfSight(void*);
 bool __fastcall CombatState_GetHasTarget360LineOfSight(CombatState*);
 NiPoint3 __cdecl CombatUtilities_GetAttackerFiringLocation(Actor*);
 NiPoint3 __cdecl CombatUtilities_GetAngleToProjectedPoint(Actor*, NiPoint3);
@@ -1344,13 +1351,13 @@ bool __fastcall GetTurretBehavior(void*);
 float __cdecl GetAngleDelta(float, float, float*);
 extern double _gModifierZero;
 extern float DAT_010923dc;
-extern Setting originalRuntimeFloatSetting220;
+extern Setting fActorTurnAnimMinTime; // src: XBOX_RETAIL_PDB 0x83015908 (old: originalRuntimeFloatSetting220)
 extern const double DAT_01023128;
 extern double DAT_01092478;
-extern Setting g_011f2ac4;
-extern Setting g_011f2ad8;
-extern Setting g_011f2b10;
-extern Setting g_011f2c10;
+extern Setting fINICombatTurnSpeedScale; // src: XBOX_RETAIL_PDB 0x8302e530 (old: g_011f2ac4)
+extern Setting fINITurnSpeedScale; // src: XBOX_RETAIL_PDB 0x8302e524 (old: g_011f2ad8)
+extern Setting fINICreatureCombatTurnSpeedScale; // src: XBOX_RETAIL_PDB 0x8302e548 (old: g_011f2b10)
+extern Setting fINICreatureTurnSpeedScale; // src: XBOX_RETAIL_PDB 0x8302e53c (old: g_011f2c10)
 
 // Runs the actor path handler's state machine, turning the actor toward its look-at target and updating move mode and timers.
 // @fnv 0x009e16e0
@@ -1358,11 +1365,11 @@ extern Setting g_011f2c10;
 // pdb: DetailedActorPathHandler::NoPathUpdate | DetailedActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: afDeltaT
 // pdb locals: eresult, bimmobile, flookingAngle, lookatPoint, firingLocation, factangle, frotateMax, fgoalAngle, fgoalLookAngle, fdir, rot, fclampedAngleDelta, fangleDelta, inewMoveMode, delta
-int FUN_009e16e0_shell::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
+int DetailedActorPathHandler_View3::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
 {
     int eresult = -1;
-    bool bimmobile = ((FUN_005f0c80_shell*)((Actor*)*(Actor**)((char*)this + 4))->GetActorBase())->IsImmobile();
-    if (!fnv_009e16e0::GetTurretBehavior(*(Actor**)((char*)this + 4)) && !GetByteAtOffset70(*(void**)((char*)this + 8)) &&
+    bool bimmobile = ((TESActorBase_View6*)((Actor*)*(Actor**)((char*)this + 4))->GetActorBase())->IsImmobile();
+    if (!fnv_009e16e0::GetTurretBehavior(*(Actor**)((char*)this + 4)) && !CombatState_GetHasTargetLineOfSight(*(void**)((char*)this + 8)) &&
         !CombatState_GetHasTarget360LineOfSight(*(CombatState**)((char*)this + 8)))
     {
         switch (*(unsigned int*)((char*)this + 0xc8))
@@ -1372,24 +1379,24 @@ int FUN_009e16e0_shell::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
             eresult = 0;
             break;
         case 7:
-            ((FUN_009e8790_shell*)this)->ResetMoveState();
+            ((DetailedActorPathHandler_View22*)this)->DetailedActorPathHandler_ResetMoveModeAndDelta();
             *(unsigned int*)((char*)this + 0xc8) = 5;
             eresult = 5;
             break;
         case 6:
-            (*(Actor**)((char*)this + 4))->SetFurnitureHeading(((FUN_009e7d70_shell*)this)->DetailedActorPathHandler_UpdateRotation(afDeltaT));
+            (*(Actor**)((char*)this + 4))->SetFurnitureHeading(((DetailedActorPathHandler_View20*)this)->DetailedActorPathHandler_UpdateRotation(afDeltaT));
             *(NiPoint3*)((char*)this + 0x1c) = NiPoint3::ZERO;
             *(float*)((char*)this + 0x9c) = 0.0f;
             *(NiPoint3*)((char*)this + 0xa0) = NiPoint3::ZERO;
             *((char*)this + 0xe2) = 1;
-            (*(GlobalObject_0041a250**)((char*)this + 8))->GlobalObject_0041a250::~GlobalObject_0041a250();
+            (*(BSSoundHandle_View**)((char*)this + 8))->BSSoundHandle_View::~BSSoundHandle_View();
             if (!*((bool*)this + 0xdc))
                 *(unsigned int*)((char*)this + 0xc8) = 7;
             eresult = 0;
             break;
         case 5:
-            *(NP_0081c630*)((char*)this + 0xc) = 0;
-            *(NP_0081c630*)((char*)this + 0x10) = 0;
+            *(NiPointer_View69*)((char*)this + 0xc) = 0;
+            *(NiPointer_View69*)((char*)this + 0x10) = 0;
         case 0:
         case 4:
             if (!(*(ActorMover**)((char*)this + 8))->HasLookAtTarget())
@@ -1421,8 +1428,8 @@ int FUN_009e16e0_shell::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
                 float fCurrentAngle = WrapAngle((*(Actor**)((char*)this + 4))->GetCurrentTargetDistance(0));
                 NiPoint3 firingLocation = CombatUtilities_GetAttackerFiringLocation(*(Actor**)((char*)this + 4));
                 if (((NiPoint3*)&(firingLocation - lookatPoint))->GetSquaredXYLength() <
-                    (*(Actor**)((char*)this + 4))->FUN_008be1b0() *
-                        (*(Actor**)((char*)this + 4))->FUN_008be1b0() * 0.25)
+                    (*(Actor**)((char*)this + 4))->Actor_GetRadius() *
+                        (*(Actor**)((char*)this + 4))->Actor_GetRadius() * 0.25)
                     eresult = 0;
                 if (eresult == -1)
                 {
@@ -1431,11 +1438,11 @@ int FUN_009e16e0_shell::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
                     float fgoalAngle = WrapAngle(rot.z);
                     float fgoalLookAngle = rot.x;
                     float fangleDelta;
-                    if ((*(Actor**)((char*)this + 4))->FUN_008be1b0() >= g_d100)
+                    if ((*(Actor**)((char*)this + 4))->Actor_GetRadius() >= g_d100)
                     {
                         NiPoint3 delta = lookatPoint - *((const Actor*)*(Actor**)((char*)this + 4))->GetPos();
                         delta.z = 0.0f;
-                        fangleDelta = std::abs(GetAngleDelta(fCurrentAngle, p07::GetDirectionAngle((const NiPoint3&)delta), &fdir));
+                        fangleDelta = std::abs(GetAngleDelta(fCurrentAngle, p07::GetZAngleFromVector((const NiPoint3&)delta), &fdir));
                     }
                     else
                     {
@@ -1443,11 +1450,11 @@ int FUN_009e16e0_shell::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
                     }
                     float frotateMax = (*(Actor**)((char*)this + 4))->GetMaxRotationSpeed() * DAT_01023128 * afDeltaT;
                     if (!(*(Actor**)((char*)this + 4))->IsCreature())
-                        frotateMax *= ((Actor*)*(Actor**)((char*)this + 4))->HasCombatState() ? *g_011f2ac4.Float()
-                                                                                                : *g_011f2ad8.Float();
+                        frotateMax *= ((Actor*)*(Actor**)((char*)this + 4))->HasCombatState() ? *fINICombatTurnSpeedScale.Float()
+                                                                                                : *fINITurnSpeedScale.Float();
                     else
-                        frotateMax *= ((Actor*)*(Actor**)((char*)this + 4))->HasCombatState() ? *g_011f2b10.Float()
-                                                                                                : *g_011f2c10.Float();
+                        frotateMax *= ((Actor*)*(Actor**)((char*)this + 4))->HasCombatState() ? *fINICreatureCombatTurnSpeedScale.Float()
+                                                                                                : *fINICreatureTurnSpeedScale.Float();
                     float fclampedAngleDelta = fangleDelta;
                     if (fclampedAngleDelta > frotateMax)
                         fclampedAngleDelta = frotateMax;
@@ -1460,7 +1467,7 @@ int FUN_009e16e0_shell::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
                     else if (fangleDelta > DAT_010923dc)
                     {
                         if (!bimmobile)
-                            *(float*)((char*)this + 0x94) = *originalRuntimeFloatSetting220.Float() - afDeltaT;
+                            *(float*)((char*)this + 0x94) = *fActorTurnAnimMinTime.Float() - afDeltaT;
                         if (fdir == 1.0)
                         {
                             inewMoveMode = (*(ActorMover**)((char*)this + 8))->GetPreferredMoveModeType() | 0x20;
@@ -1483,15 +1490,15 @@ int FUN_009e16e0_shell::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
                         (*(Actor**)((char*)this + 4))->SetFurnitureHeading(fCurrentAngle);
                     flookingAngle = fgoalLookAngle;
                     if (bimmobile)
-                        ((FUN_009e4c60_shell*)this)->UpdateLookingAngle(afDeltaT, flookingAngle);
-                    (*(GlobalObject_0041a250**)((char*)this + 8))->GlobalObject_0041a250::~GlobalObject_0041a250();
+                        ((DetailedActorPathHandler_View14*)this)->UpdateLookingAngle(afDeltaT, flookingAngle);
+                    (*(BSSoundHandle_View**)((char*)this + 8))->BSSoundHandle_View::~BSSoundHandle_View();
                 }
             }
         }
         eresult = 0;
     }
     if (!bimmobile)
-        ((FUN_009e4c60_shell*)this)->UpdateLookingAngle(afDeltaT, flookingAngle);
+        ((DetailedActorPathHandler_View14*)this)->UpdateLookingAngle(afDeltaT, flookingAngle);
     return eresult;
 }
 }  // namespace fnv_009e16e0
@@ -1533,10 +1540,10 @@ float abs(float f);
 double _fabs(double d);
 float __cdecl WrapAngle(float afAngle);
 float __cdecl GetAngleDelta(float, float, float*);
-float __cdecl GetDirectionAngle(const NiPoint3& kPt);
-NiPoint3 __cdecl GetPitchYaw(NiPoint3 aStartLocation, NiPoint3 aProjectedPoint);
+float __cdecl GetZAngleFromVector(const NiPoint3& kPt);
+NiPoint3 __cdecl CombatUtilities_GetAngleToProjectedPoint_3(NiPoint3 aStartLocation, NiPoint3 aProjectedPoint);
 
-struct FUN_009e2aa0_shell
+struct DetailedActorPathHandler_View7 // src: XBOX_RETAIL_PDB 0x8274ad38 (old: FUN_009e2aa0_shell)
 {
     bool DetailedActorPathHandler_ComputeMoveMode(float afDeltaT);
 };
@@ -1547,7 +1554,7 @@ struct FUN_009e2aa0_shell
 // pdb: DetailedActorPathHandler::ComputeMoveMode | DetailedActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: afDeltaT
 // pdb locals: imoveSpeed, imoveDir, ilastMoveMode, actangle, fsign, angles, deltaToTargetPoint, fangledelta, fangle, frotate
-bool FUN_009e2aa0_shell::DetailedActorPathHandler_ComputeMoveMode(float afDeltaT)
+bool DetailedActorPathHandler_View7::DetailedActorPathHandler_ComputeMoveMode(float afDeltaT)
 {
     unsigned int uiMoveMode3;
     unsigned int uiMoveFlags3;
@@ -1570,7 +1577,7 @@ bool FUN_009e2aa0_shell::DetailedActorPathHandler_ComputeMoveMode(float afDeltaT
     }
     uiMoveMode3 = (*(ActorMover**)((char*)this + 8))->GetPreferredMoveModeType();
     uiMoveFlags3 = *(unsigned int*)((char*)this + 0x60) & 0x3f;
-    if ((*(Actor**)((char*)this + 4))->IsSwimming_005a2030() && (*(Actor**)((char*)this + 4))->IsCreature())
+    if ((*(Actor**)((char*)this + 4))->Actor_IsSwimming() && (*(Actor**)((char*)this + 4))->IsCreature())
     {
         *(unsigned int*)((char*)this + 0x60) = uiMoveMode3 | 1;
         return true;
@@ -1587,7 +1594,7 @@ bool FUN_009e2aa0_shell::DetailedActorPathHandler_ComputeMoveMode(float afDeltaT
         {
             (*(DetailedActorMover**)((char*)this + 8))->GetLookAtTargetPosition(kPoint);
             kPoint.Subtract(*(const NiPoint3*)((const MobileObject*)*(Actor**)((char*)this + 4))->GetPos());
-            fDesiredHeading_2 = GetDirectionAngle(kPoint);
+            fDesiredHeading_2 = GetZAngleFromVector(kPoint);
         }
         else if (*(bool*)((char*)this + 0xc1))
         {
@@ -1599,15 +1606,15 @@ bool FUN_009e2aa0_shell::DetailedActorPathHandler_ComputeMoveMode(float afDeltaT
             ((PathingRequestPath*)*(PathingRequestPtr*)((char*)this + 0xc))
                 ->GetLocationAtSplineParameter(*(float*)((char*)this + 0xc4), kPoint);
             kPoint.Subtract(*(const NiPoint3*)((const MobileObject*)*(Actor**)((char*)this + 4))->GetPos());
-            fDesiredHeading_2 = GetDirectionAngle(kPoint);
+            fDesiredHeading_2 = GetZAngleFromVector(kPoint);
         }
         else
         {
             static_cast<NiPoint3&>(kPoint) = NiPoint3::ZERO;
             fDesiredHeading_2 = (*(Actor**)((char*)this + 4))->GetCurrentTargetDistance(false);
         }
-        NiPoint3 kAngles = GetPitchYaw(*(const NiPoint3*)((const MobileObject*)*(Actor**)((char*)this + 4))->GetPos(), *(NiPoint3*)((char*)this + 0x34));
-        if ((*(Actor**)((char*)this + 4))->IsSwimming_005a2030() &&
+        NiPoint3 kAngles = CombatUtilities_GetAngleToProjectedPoint_3(*(const NiPoint3*)((const MobileObject*)*(Actor**)((char*)this + 4))->GetPos(), *(NiPoint3*)((char*)this + 0x34));
+        if ((*(Actor**)((char*)this + 4))->Actor_IsSwimming() &&
             _fabs(std::abs(kAngles.x) - 1.5707963267948966) < 0.2617993950843811)
             fDesiredHeadingAngle = fDesiredHeading_2;
         else
@@ -1622,7 +1629,7 @@ bool FUN_009e2aa0_shell::DetailedActorPathHandler_ComputeMoveMode(float afDeltaT
                 float fDegrees2 = fDesiredHeading * 57.2957763671875;
                 if (std::abs(fDegrees2) > 135.0 && ((Animation*)(*(Actor**)((char*)this + 4))->GetAnimData())->IsGroupQueued(4) &&
                     (_fabs(std::abs(kAngles.x) - 1.5707963267948966) >= 0.2617993950843811 ||
-                     !(*(Actor**)((char*)this + 4))->IsSwimming_005a2030()))
+                     !(*(Actor**)((char*)this + 4))->Actor_IsSwimming()))
                 {
                     uiMoveFlags3 = 2;
                 }
@@ -1717,9 +1724,9 @@ struct blob64
 };
 using ::NiMemObject;
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
-struct FUN_009e3560_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View9 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274b3b0 (old: FUN_009e3560_shell)
 {
-    void UpdatePathRotation(float);
+    void RotateMoveDelta(float);
 };
 
 struct TopicH
@@ -1731,7 +1738,7 @@ struct TopicH
 struct HighProcessVector
 {
     void Subtract(NiPoint3*);
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
 };
 
 struct NiPoint3b
@@ -1741,8 +1748,8 @@ struct NiPoint3b
 };
 
 
-float __cdecl GetDirectionAngle(NiPoint3 const&);
-NiPoint3b __cdecl NiPoint3_TransformByMatrix3(NiPoint3 const&, float const*);
+float __cdecl GetZAngleFromVector(NiPoint3 const&);
+NiPoint3b __cdecl OperatorMultiply_2(NiPoint3 const&, float const*);
 float __cdecl FUN_004f6e40(float);
 void __cdecl BSClamp_float(float&, float, float);
 
@@ -1754,9 +1761,10 @@ extern double const DAT_01064f50;
 
 // Updates the handler's rotation toward the target point, adjusting for water height, controller offset and move-mode angle.
 // @fnv 0x009e3560
-void FUN_009e3560_shell::UpdatePathRotation(float afDeltaT)
+// src: XBOX_RETAIL_PDB 0x8274b3b0
+void DetailedActorPathHandler_View9::RotateMoveDelta(float afDeltaT)
 {
-    if (((MobileObject*)pActor)->IsSwimming_005a2030())
+    if (((MobileObject*)pActor)->Actor_IsSwimming())
     {
         NiPoint3 deltaToTargetPoint = ((DetailedActorPathHandler*)this)->TetherTargetPoint;
         float fwaterHeight = ((MobileObject*)pActor)->GetRelevantWaterHeight();
@@ -1786,7 +1794,7 @@ void FUN_009e3560_shell::UpdatePathRotation(float afDeltaT)
             deltaToTargetPoint.z = 0.0f;
         }
         NiMatrix3 rot;
-        ((HighProcessVector*)&deltaToTargetPoint)->Unitize_004a0c10();
+        ((HighProcessVector*)&deltaToTargetPoint)->NiPoint3_Unitize_2();
         BSClamp_float(deltaToTargetPoint.z, -1.0f, 1.0f);
         float fangle;
         if (deltaToTargetPoint.z >= _gModifierZero)
@@ -1809,7 +1817,7 @@ void FUN_009e3560_shell::UpdatePathRotation(float afDeltaT)
             rot.MakeXRotation(fangle);
         }
         *(NiPoint3b*)&((DetailedActorPathHandler*)this)->MoveDelta =
-            NiPoint3_TransformByMatrix3(((DetailedActorPathHandler*)this)->MoveDelta, (const float*)&rot);
+            OperatorMultiply_2(((DetailedActorPathHandler*)this)->MoveDelta, (const float*)&rot);
         return;
     }
     NiPoint3 deltaToTargetPoint = ((DetailedActorPathHandler*)this)->bMovementBlocked
@@ -1817,7 +1825,7 @@ void FUN_009e3560_shell::UpdatePathRotation(float afDeltaT)
                                       : ((DetailedActorPathHandler*)this)->TetherTargetPoint;
     ((HighProcessVector*)&deltaToTargetPoint)->Subtract((NiPoint3*)((const MobileObject*)((MobileObject*)pActor))->GetPos());
     deltaToTargetPoint.z = 0.0f;
-    float fangleToTarget = GetDirectionAngle(deltaToTargetPoint);
+    float fangleToTarget = GetZAngleFromVector(deltaToTargetPoint);
     float fmoveModeAngle;
     switch (((DetailedActorPathHandler*)this)->GetActorStateFlags() & 0xf)
     {
@@ -1841,14 +1849,14 @@ void FUN_009e3560_shell::UpdatePathRotation(float afDeltaT)
     float fworldSpaceMoveModeAngle = ((MobileObject*)pActor)->GetCurrentTargetDistance(false) + fmoveModeAngle;
     float fdeltaAngle = fangleToTarget - fworldSpaceMoveModeAngle;
     NiMatrix3 MoveModeRot;
-    ((FUN_009e1640_ZRotation&)MoveModeRot).SetRotationMatrix(fdeltaAngle);
+    ((NiMatrix3_View15&)MoveModeRot).NiMatrix3_MakeZRotationQ(fdeltaAngle);
     ((DetailedActorPathHandler*)this)->MoveDelta =
         ((const NiMatrix3&)MoveModeRot).operator*(((DetailedActorPathHandler*)this)->MoveDelta);
 }
 }  // namespace fnv_009e3560
 
 namespace fnv_009e3d50 {
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 extern double _gModifierZero;
 
 
@@ -1884,7 +1892,7 @@ void PathSplineUpdate::UpdatePathing(float afDeltaT)
         return;
 
     NiMatrix3 kRotationBasis;
-    ((FUN_009e1640_ZRotation&)kRotationBasis).SetRotationMatrix(((Actor*)pActor)->GetCurrentTargetDistance(false));
+    ((NiMatrix3_View15&)kRotationBasis).NiMatrix3_MakeZRotationQ(((Actor*)pActor)->GetCurrentTargetDistance(false));
     NiPoint3 kForward = ((const NiMatrix3&)kRotationBasis).operator*(MoveDelta);
     float fDot;
     NiPoint3 kToTarget = ((const NiPoint3&)TetherTargetPoint) - *((const Actor*)pActor)->GetPos();
@@ -1896,8 +1904,8 @@ void PathSplineUpdate::UpdatePathing(float afDeltaT)
     fDot = ((const NiPoint3&)kForward).Dot(kToTarget);
     float fAheadDot = ((const NiPoint3&)kAhead).Dot(kToTarget);
     float fSqDist = kToTarget.SqrXYLength();
-    float fTargetDistSqr = ((const NiPoint3&)MoveDelta).FUN_004a7290() * 4.0;
-    fTargetDistSqr = BSMAX_00404010(fTargetDistSqr, *(float*)((char*)this + 0x14) * *(float*)((char*)this + 0x14));
+    float fTargetDistSqr = ((const NiPoint3&)MoveDelta).NiPoint3_SqrLength() * 4.0;
+    fTargetDistSqr = BSMAX_2(fTargetDistSqr, *(float*)((char*)this + 0x14) * *(float*)((char*)this + 0x14));
 
     if (fDot < _gModifierZero || fAheadDot < _gModifierZero || fSqDist < fTargetDistSqr)
     {
@@ -1967,7 +1975,7 @@ namespace std {
 float __cdecl abs(float);
 }
 
-float __cdecl GetDirectionAngle(const NiPoint3&);
+float __cdecl GetZAngleFromVector(const NiPoint3&);
 void __cdecl BSWrap(float&, float, float);
 void __cdecl BSClamp_float(float&, float, float);
 
@@ -1994,7 +2002,7 @@ struct Flt
 
 struct DetailedActorPathHandlerRot : public DetailedActorPathHandler
 {
-    void GetPathAngles(float*, float*);
+    void DetailedActorPathHandler_ComputeHeadingAndLooking(float*, float*);
     void UpdateLookingAngle(float, float);
     float DetailedActorPathHandler_UpdateHeading(float, float*);
 };
@@ -2008,7 +2016,7 @@ float DetailedActorPathHandlerRot::DetailedActorPathHandler_UpdateHeading(float 
 {
     float fPathHeading = 0.0f;
     float fSpeed = 0.0f;
-    GetPathAngles(&fPathHeading, &fSpeed);
+    DetailedActorPathHandler_ComputeHeadingAndLooking(&fPathHeading, &fSpeed);
     float fCurrentHeading = (*(Actor**)((char*)this + 4))->GetCurrentTargetDistance(0);
     BSWrap(fCurrentHeading, -3.1415927f, 3.1415927f);
     BSWrap(fPathHeading, -3.1415927f, 3.1415927f);
@@ -2039,7 +2047,7 @@ float DetailedActorPathHandlerRot::DetailedActorPathHandler_UpdateHeading(float 
             }
             fFacingAngle = (*(Actor**)((char*)this + 4))->GetCurrentTargetDistance(0);
             NiPoint3_sub toTarget = ((const NiPoint3_sub&)kGoal) - *(*(const Actor**)((char*)this + 4))->GetPos();
-            fTargetAngle = GetDirectionAngle(toTarget);
+            fTargetAngle = GetZAngleFromVector(toTarget);
             fAngleToTarget = fTargetAngle - fFacingAngle;
             BSWrap(fAngleToTarget, -3.1415927f, 3.1415927f);
             fScale = std::abs(fAngleToTarget) / DAT_01064f50;
@@ -2059,10 +2067,10 @@ float DetailedActorPathHandlerRot::DetailedActorPathHandler_UpdateHeading(float 
                 if ((*(*(const Actor**)((char*)this + 4))->GetPos() -
                      ((PathingGraphNode*)((PathingSolution*)(unsigned int)*(Flt*)&pCurrentPathingSolution)
                          ->PathingSolution_GetLastNode())
-                         ->FUN_00717e50()
-                         .FUN_005c3420<NiPoint3>())
+                         ->FOHUDEffectManager_GetPacker()
+                         .PathingLocation_GetLocation<NiPoint3>())
                         .GetSquaredXYLength() <
-                    (*(Actor**)((char*)this + 4))->FUN_008be1b0() * (*(Actor**)((char*)this + 4))->FUN_008be1b0())
+                    (*(Actor**)((char*)this + 4))->Actor_GetRadius() * (*(Actor**)((char*)this + 4))->Actor_GetRadius())
                     *afSlowDown = 0.5f;
             }
         }
@@ -2083,7 +2091,7 @@ struct PC7d : public Actor
 };
 
 
-struct GlobalObject_0044f440 : public Setting
+struct SettingT_View2 : public Setting // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
 };
 
@@ -2094,27 +2102,28 @@ struct Twin_0084d030
 
 
 Actor* __cdecl DetailedActorPathHandler_GetFollowLeader(Actor* apActor);
-void __cdecl UpdateAliveActorList();
+void __cdecl DetailedActorPathHandler_UpdateAvoidanceCandidateList();
 bool __cdecl DetailedActorPathHandler_CheckDetection(Actor* apActor, void* apHandler, Actor* apOtherActor, NiPoint3* aLocation, NiPoint3* aVelocityDir,
                           float afDistanceCheck, float afAvoidAngleCone, float* afOutDetection, bool abFlag);
 
 extern double _gModifierZero;
 extern const double DAT_01026998;
 extern double DAT_0106b798;
-extern float DAT_011a5cf4;
-extern float DAT_011a5cfc;
+extern float DetailedActorPathHandler_fActorAvoidConeAngle; // src: XBOX_RETAIL_PDB 0x8302e450 (old: DAT_011a5cf4)
+extern float DetailedActorPathHandler_fRunningActorAvoidConeAngle; // src: XBOX_RETAIL_PDB 0x8302e458 (old: DAT_011a5cfc)
 extern PC7d* g_thePlayer;
-extern unsigned int DAT_011f2aa0;
-extern GlobalObject_0044f440 g_011f2b8c;
-extern GlobalObject_0044f440 g_011f2b98;
-extern NiTPrimitiveArray<Actor*> g_011f2bf8;
+extern unsigned int DetailedActorPathHandler_AvoidanceCandidatesSize; // src: XBOX_RETAIL_PDB 0x8308b2b4 (old: DAT_011f2aa0)
+extern SettingT_View2 fINIAvoidanceAvoidAllRadius; // src: XBOX_RETAIL_PDB 0x8302e518 (old: g_011f2b8c)
+extern SettingT_View2 fINIAvoidanceTimeCheck; // src: XBOX_RETAIL_PDB 0x8302e4c4 (old: g_011f2b98)
+extern NiTPrimitiveArray<Actor*> DetailedActorPathHandler_AvoidanceCandidates; // src: XBOX_RETAIL_PDB 0x8302e56c (old: g_011f2bf8)
 extern Twin_0084d030 g_timeGlobal;
 
 // @fnv 0x009e5690
+// src: XBOX_RETAIL_PDB 0x8274fc70
 // pdb: DetailedActorPathHandler::BuildAvoidanceList | DetailedActorPathHandler.obj | debug, object-file run extension, low
 // pdb params: apActor, aspRequest, aMoveMode, aMoveDelta, apHandler, aRetCandidates
 // pdb locals: fmoveTime, favoidTime, fabsoluteMoveLength, favoidConeAngle, fabsoluteCheckDistance, fdetection, pfollowLeader, rot, worldSpaceMoveDir, fabsoluteMoveSpeed, unitWorldSpaceMoveDir, currentPos, fourRadius, fabsoluteAvoidDistance, i, pact, fflatDist2, toOtherActor, ftheirRadius, relativeMoveDir, fmoveLength, fcheckDistance, fmoveSpeed, favoidDistance ...
-void EvaluateAvoidance(Actor* apActor, PathingRequest* apRequest, unsigned int auiFlags, const NiPoint3* apDir,
+void DetailedActorPathHandler_BuildAvoidanceList(Actor* apActor, PathingRequest* apRequest, unsigned int auiFlags, const NiPoint3* apDir,
                        void* apData, BSSimpleArray<ActorAvoidanceData, 1024>* apList)
 {
     float fTime;
@@ -2125,7 +2134,7 @@ void EvaluateAvoidance(Actor* apActor, PathingRequest* apRequest, unsigned int a
     float fDistance;
     Actor* pTargetActor;
     NiMatrix3 kRot;
-    ((FUN_009e1640_ZRotation&)kRot).SetRotationMatrix(apActor->GetCurrentTargetDistance(false));
+    ((NiMatrix3_View15&)kRot).NiMatrix3_MakeZRotationQ(apActor->GetCurrentTargetDistance(false));
     NiPoint3 kIntersectionOffset = (const FUN_004b4500_ExtView&)kRot * *apDir;
     float fTravelTime;
     NiPoint3 kNormDir = kIntersectionOffset;
@@ -2135,27 +2144,27 @@ void EvaluateAvoidance(Actor* apActor, PathingRequest* apRequest, unsigned int a
     float fAheadDist;
 
     fTime = g_timeGlobal.GetStoredFloatValue();
-    fSpeed = *g_011f2b98.Float();
+    fSpeed = *fINIAvoidanceTimeCheck.Float();
     fScaleMultiplier = kNormDir.GetLengthSquared();
     fTravelTime = fScaleMultiplier / fTime;
     fAheadDist = fSpeed * fTravelTime;
     ((NiPoint3&)akStart) = (const NiPoint3&)*((const Actor*)apActor)->GetPos();
     fRadius = apRequest->GetFloatAtOffset68();
     fDistance = 0.0f;
-    fCosThreshold = DAT_011a5cf4;
+    fCosThreshold = DetailedActorPathHandler_fActorAvoidConeAngle;
     afValueAfterThirdFloat = fRadius + fAheadDist;
     pTargetActor = DetailedActorPathHandler_GetFollowLeader(apActor);
     if (auiFlags & 0x200)
-        fCosThreshold = DAT_011a5cfc;
+        fCosThreshold = DetailedActorPathHandler_fRunningActorAvoidConeAngle;
 
-    UpdateAliveActorList();
-    for (unsigned int i = 0; i < DAT_011f2aa0; i++)
+    DetailedActorPathHandler_UpdateAvoidanceCandidateList();
+    for (unsigned int i = 0; i < DetailedActorPathHandler_AvoidanceCandidatesSize; i++)
     {
         float fDistSq;
         float kDelta[3];
         float fLOS;
         Actor* pAvoidActor;
-        pAvoidActor = g_011f2bf8.GetAt(i);
+        pAvoidActor = DetailedActorPathHandler_AvoidanceCandidates.GetAt(i);
         if (pAvoidActor != apActor)
         {
             ((NiPoint3&)kDelta) = (const NiPoint3&)*((const Actor*)pAvoidActor)->GetPos();
@@ -2175,12 +2184,12 @@ void EvaluateAvoidance(Actor* apActor, PathingRequest* apRequest, unsigned int a
                 if (pAvoidActor->IsMoving_004938e0())
                 {
                     NiMatrix3 kOtherRot;
-                    ((FUN_009e1640_ZRotation&)kOtherRot).SetRotationMatrix(pAvoidActor->GetCurrentTargetDistance(false));
+                    ((NiMatrix3_View15&)kOtherRot).NiMatrix3_MakeZRotationQ(pAvoidActor->GetCurrentTargetDistance(false));
                     NiPoint3 kOtherOffset = (const FUN_004b4500_ExtView&)kOtherRot * (const NiPoint3&)pAvoidActor->GetCachedMoveDelta();
                     ((NiPoint3&)kRelOffset).Subtract(kOtherOffset);
                 }
                 fOffsetLength = ((NiPoint3&)kRelOffset).GetLengthSquared();
-                if (fDistSq > *g_011f2b8c.Float() * *g_011f2b8c.Float())
+                if (fDistSq > *fINIAvoidanceAvoidAllRadius.Float() * *fINIAvoidanceAvoidAllRadius.Float())
                 {
                     NiPoint3 kToOther = (const NiPoint3&)*((const Actor*)pAvoidActor)->GetPos();
                     kToOther.Subtract(((NiPoint3&)akStart));
@@ -2192,8 +2201,8 @@ void EvaluateAvoidance(Actor* apActor, PathingRequest* apRequest, unsigned int a
                 fTimeToTarget = fOffsetLength / fTime;
                 fOtherDist = fSpeed * fTimeToTarget;
                 fAvoidDist = fRadius + fOtherDist;
-                if (fAvoidDist < *g_011f2b8c.Float())
-                    fAvoidDist = *g_011f2b8c.Float();
+                if (fAvoidDist < *fINIAvoidanceAvoidAllRadius.Float())
+                    fAvoidDist = *fINIAvoidanceAvoidAllRadius.Float();
                 if (DetailedActorPathHandler_CheckDetection(apActor, apData, pAvoidActor, &((NiPoint3&)akStart), &((NiPoint3&)kRelOffset), fAvoidDist, fCosThreshold,
                                  &fDistance, false))
                     apList->AppendElement(ActorAvoidanceData(pAvoidActor, fDistance));
@@ -2213,23 +2222,24 @@ struct Flt
 {
     operator PathingSolution*() const;
 };
-struct FUN_009e3c00_cls
+struct DetailedActorPathHandler_View12 // src: XBOX_RETAIL_PDB 0x8274bb08 (old: FUN_009e3c00_cls)
 {
-    void AdvanceAlongPath(float);
+    void DetailedActorPathHandler_UpdateTetherPosition(float);
 };
-bool __cdecl GetNavMeshHeight(PathingLocation*, float*);
+bool __cdecl Pathing_GetNavMeshZForLocation_2(PathingLocation*, float*);
 extern const double DAT_01020998;
 extern double _gModifierZero;
-struct FUN_009e77d0_cls : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View19 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274d070 (old: FUN_009e77d0_cls)
 {
-    void UpdatePathTether(float);
+    void DetailedActorPathHandler_FindPathStartingLocation(float);
 };
 
 // @fnv 0x009e77d0
+// src: XBOX_RETAIL_PDB 0x8274d070
 // pdb: DetailedActorPathHandler::FindPathStartingLocation | DetailedActorPathHandler.obj | debug, object-file gap fill, medium
 // pdb params: afPercentTraveled
 // pdb locals: actorToTetherDir, fcheck5, newTetherLoc, botherSide, oldDirVec, actorLoc, factDotCheck, fcheck20, actorDirVec, fbestSplineT, fdot, fbestSqrTetherDist, itempNode, bpastGoal, ibestNode, ftempSplineT, fsqrDist, i, fheading, tetherNavMeshLoc, snapLocation
-void FUN_009e77d0_cls::UpdatePathTether(float afPercentTraveled)
+void DetailedActorPathHandler_View19::DetailedActorPathHandler_FindPathStartingLocation(float afPercentTraveled)
 {
     fPathLength = ((PathingSolution*)*(const Flt*)&pCurrentPathingSolution)->GetTotalPathLength();
     fCurrentSplineT = ((PathingSolution*)*(const Flt*)&pCurrentPathingSolution)
@@ -2242,7 +2252,7 @@ void FUN_009e77d0_cls::UpdatePathTether(float afPercentTraveled)
             iCurrentNodeIndex = ((PathingSolution*)*(const Flt*)&pCurrentPathingSolution)->GetObjectFlags() - 1;
             fCurrentSplineT = (float)iCurrentNodeIndex;
             TetherTargetPoint =
-                ((PathingGraphNode*)((PathingSolution*)*(const Flt*)&pCurrentPathingSolution)->PathingSolution_GetLastNode())->FUN_00717e50().FUN_005c3420<NiPoint3>();
+                ((PathingGraphNode*)((PathingSolution*)*(const Flt*)&pCurrentPathingSolution)->PathingSolution_GetLastNode())->FOHUDEffectManager_GetPacker().PathingLocation_GetLocation<NiPoint3>();
             LastTetherPoint = *((const TESObjectREFR*)*(TESObjectREFR**)((char*)this + 4))->GetPos();
             bWaitingForUpdate = false;
             return;
@@ -2318,21 +2328,21 @@ void FUN_009e77d0_cls::UpdatePathTether(float afPercentTraveled)
         {
             PathingLocation tetherNavMeshLoc((const NiPoint3&)TetherTargetPoint, *(::TESObjectREFR**)((char*)this + 4));
             NiPoint3 snapLocation = TetherTargetPoint;
-            GetNavMeshHeight(&tetherNavMeshLoc, &snapLocation.z);
+            Pathing_GetNavMeshZForLocation_2(&tetherNavMeshLoc, &snapLocation.z);
             float fheading = (*(MobileObject**)((char*)this + 4))->GetCurrentTargetDistance(false);
             (*(TESObjectREFR**)((char*)this + 4))
                 ->Actor_MoveActorAndFollowers(snapLocation, fheading, (*(TESObjectREFR**)((char*)this + 4))->GetParentCell(),
                                (*(TESObjectREFR**)((char*)this + 4))->GetParentWorldSpace(), 1, 1);
         }
-        ((FUN_009e3c00_cls*)this)->AdvanceAlongPath(0.0f);
+        ((DetailedActorPathHandler_View12*)this)->DetailedActorPathHandler_UpdateTetherPosition(0.0f);
     }
 }
 }  // namespace fnv_009e77d0
 
 namespace fnv_009e8000 {
-struct FUN_009e8000_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View21 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274d400 (old: FUN_009e8000_shell)
 {
-    int UpdatePathingGoal();
+    int DetailedActorPathHandler_CheckGoalReached();
 };
 
 struct Flt
@@ -2344,11 +2354,11 @@ float abs(float);
 }
 float BSMIN(float, float);
 unsigned int __fastcall GetObjectFlags(char*);
-int ConstructAndCallMethod(unsigned int, unsigned int, unsigned int, const NiPoint3&);
-bool __fastcall FUN_009e8670(unsigned int);
+int Pathing_UpdateSolution(unsigned int, unsigned int, unsigned int, const NiPoint3&);
+bool __fastcall PathingRequest_GetSoftGoalRadius(unsigned int);
 int Warning(const char*, ...);
 extern double DAT_01092508;
-extern float DAT_011a5d00;
+extern float DetailedActorPathHandler_fInnerGoalRadiusSqr; // src: XBOX_RETAIL_PDB 0x8302e45c (old: DAT_011a5d00)
 extern double _gModifierZero;
 
 
@@ -2365,9 +2375,10 @@ class PacketNodeRecord;
 
 // Checks the actor's distance to its pathing goal or transition node and returns a pathing status code (0, 2 or 5).
 // @fnv 0x009e8000
+// src: XBOX_RETAIL_PDB 0x8274d400
 // pdb: DetailedActorPathHandler::CheckGoalReached | DetailedActorPathHandler.obj | retail, string-set bridge, high
 // pdb locals: diff, bPast, icurrentSize, iupdateNode, bgoalReached, fdistanceSqr, fgoalRadiusTestSqr, goal, bvalidCheck, actorToTetherDir, fdot, tetherDir, fzdeltaThresold
-int FUN_009e8000_shell::UpdatePathingGoal()
+int DetailedActorPathHandler_View21::DetailedActorPathHandler_CheckGoalReached()
 {
     if (*(bool*)((char*)this + 0xdf))
     {
@@ -2391,7 +2402,7 @@ int FUN_009e8000_shell::UpdatePathingGoal()
                 unsigned int iupdateNode = *(unsigned short*)(*(char**)((char*)this + 8) + 0x42) > 0
                                                ? *(unsigned short*)(*(char**)((char*)this + 8) + 0x42) - 1
                                                : *(unsigned short*)(*(char**)((char*)this + 8) + 0x42);
-                switch (ConstructAndCallMethod((unsigned int)*(Flt*)((char*)this + 0x10),
+                switch (Pathing_UpdateSolution((unsigned int)*(Flt*)((char*)this + 0x10),
                                                (unsigned int)*(Flt*)((char*)this + 0xc), iupdateNode,
                                                *(const NiPoint3*)((const MobileObject*)*(MobileObject**)((char*)this + 4))->GetPos()))
                 {
@@ -2443,8 +2454,8 @@ int FUN_009e8000_shell::UpdatePathingGoal()
         if (bgoalReached)
         {
             bool bvalidCheck = true;
-            if (FUN_009e8670((unsigned int)*(Flt*)((char*)this + 0x10)) &&
-                *(float*)((char*)this + 0xac) > DAT_011a5d00 && fdistanceSqr > DAT_011a5d00)
+            if (PathingRequest_GetSoftGoalRadius((unsigned int)*(Flt*)((char*)this + 0x10)) &&
+                *(float*)((char*)this + 0xac) > DetailedActorPathHandler_fInnerGoalRadiusSqr && fdistanceSqr > DetailedActorPathHandler_fInnerGoalRadiusSqr)
             {
                 NiPoint3 tetherDir = *(NiPoint3*)((char*)this + 0x34) - *(NiPoint3*)((char*)this + 0x4c);
                 tetherDir.z = 0.0f;
@@ -2458,7 +2469,7 @@ int FUN_009e8000_shell::UpdatePathingGoal()
             }
             if (bvalidCheck)
             {
-                if (!(*(MobileObject**)((char*)this + 4))->IsSwimming_005a2030())
+                if (!(*(MobileObject**)((char*)this + 4))->Actor_IsSwimming())
                 {
                     if (std::abs(diff.z) <=
                         ((PathingRequest*)(unsigned int)*(Flt*)((char*)this + 0x10))->GetSmoothingRandomness())
@@ -2467,7 +2478,7 @@ int FUN_009e8000_shell::UpdatePathingGoal()
                     }
                     else if (*(unsigned int*)((char*)this + 0x64) + 1 >=
                                  GetObjectFlags((char*)(unsigned int)*(Flt*)((char*)this + 0xc)) &&
-                             !(*(MobileObject**)((char*)this + 4))->IsSwimming_005a2030())
+                             !(*(MobileObject**)((char*)this + 4))->Actor_IsSwimming())
                     {
                         Warning("PATHFINDING: Actor %s failed pathing due to goal Z difference %f, being too large",
                                 ((BGSCameraPath*)*(MobileObject**)((char*)this + 4))->HasNameForWarning()
@@ -2530,10 +2541,11 @@ NiPoint3 CombatUtilities_GetAngleToProjectedTarget(NiPoint3 aFiringLocation, TES
                         int aiParam3);
 
 // @fnv 0x009a86e0
+// src: XBOX_RETAIL_PDB 0x8271aa90
 // pdb: CombatUtilities::GetAngleToProjectedTarget | CombatUtilities.obj | debug, object-file gap fill, medium
 // pdb params: apAttacker, apTarget, afSpeed, afGravity, aeTargetSegmentInView
 // pdb locals: angle, shooterLocation
-NiPoint3 ComputeRelativeFiringAngle(TESObjectREFR* apAttacker, TESObjectREFR* apTarget, float afParam1,
+NiPoint3 CombatUtilities_GetAngleToProjectedTarget_2(TESObjectREFR* apAttacker, TESObjectREFR* apTarget, float afParam1,
                                       float afParam2, int aiParam3)
 {
     NiPoint3 firingPos = CombatUtilities_GetAttackerFiringLocation(apAttacker);
@@ -2561,15 +2573,16 @@ struct ClosedDoorPathFilter
     bool bStayedInDoor;
 
     virtual ~ClosedDoorPathFilter();
-    bool CheckDoorTransition(NavMesh* apNavMesh1, unsigned short aTriangle1, unsigned int aEdge1, NavMesh* apNavMesh2,
+    bool DoorInPathFilter_CanCrossEdge(NavMesh* apNavMesh1, unsigned short aTriangle1, unsigned int aEdge1, NavMesh* apNavMesh2,
                              unsigned short aTriangle2, unsigned int aEdge2);
 };
 
 // @fnv 0x009e26d0
+// src: XBOX_RETAIL_PDB 0x8274a850
 // pdb: DoorInPathFilter::CanCrossEdge | DetailedActorPathHandler.obj | retail, vtable slot, high
 // pdb params: hEdge, hMatchingEdge
 // pdb locals: bnextTri, bthisTri, pdoorInfo
-bool ClosedDoorPathFilter::CheckDoorTransition(NavMesh* apNavMesh1, unsigned short aTriangle1, unsigned int aEdge1,
+bool ClosedDoorPathFilter::DoorInPathFilter_CanCrossEdge(NavMesh* apNavMesh1, unsigned short aTriangle1, unsigned int aEdge1,
                                                NavMesh* apNavMesh2, unsigned short aTriangle2, unsigned int aEdge2)
 {
     bool bInDoor1 = false;
@@ -2622,16 +2635,17 @@ extern TESHelper* g_TES;
 
 extern PlayerCharacter* g_thePlayer;
 
-struct FUN_009e3110_t : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View8 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274b228 (old: FUN_009e3110_t)
 {
-    bool IsPathReachableToPlayer() const;
+    bool DetailedActorPathHandler_ComputePathPassesThroughPlayersArea() const;
 };
 
 // Scans pathing nodes from the current index onward, returning true if any node or its linked door lies in the player's cell or world space.
 // @fnv 0x009e3110
+// src: XBOX_RETAIL_PDB 0x8274b228
 // pdb: DetailedActorPathHandler::ComputePathPassesThroughPlayersArea | DetailedActorPathHandler.obj | retail, vtable slot, high
 // pdb locals: iscanNodes, bcompareCells, inumNodes, pplayerWorld, pplayerCell, pnode, ploc, ptel, plinkedDoor, pdoor
-bool FUN_009e3110_t::IsPathReachableToPlayer() const
+bool DetailedActorPathHandler_View8::DetailedActorPathHandler_ComputePathPassesThroughPlayersArea() const
 {
     unsigned int iscanNodes;
     bool bcompareCells;
@@ -2669,10 +2683,10 @@ bool FUN_009e3110_t::IsPathReachableToPlayer() const
         pnode = (const PathingGraphNode*)((PathingSolution*)(unsigned int)*(const Flt*)&pCurrentPathingSolution)->GetNode_006e7970(iscanNodes);
         if (!pnode)
             continue;
-        ploc = &pnode->FUN_00717e50();
+        ploc = &pnode->FOHUDEffectManager_GetPacker();
         if (bcompareCells)
         {
-            if (pplayerCell == (TESObjectCELL*)ploc->FUN_006dd4f0())
+            if (pplayerCell == (TESObjectCELL*)ploc->PathingLocation_GetCell())
                 return true;
         }
         else if (pplayerWorld == (TESWorldSpace*)ploc->FUN_00441110())
@@ -2715,14 +2729,14 @@ float bhkCharacterController::GetValue()
     return *(float*)((char*)this + 0x560);
 }
 
-struct FUN_009e3a70_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View10 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274b9c0 (old: FUN_009e3a70_shell)
 {
     NiPoint3 GetNextPathPoint();
 };
 // Returns the point of the next path node after the current index, the last node if none remain, or the actor's position when there is no path.
 // @fnv 0x009e3a70
 // pdb: DetailedActorPathHandler::GetNextNodeLocation | DetailedActorPathHandler.obj | retail, vtable slot, high
-NiPoint3 FUN_009e3a70_shell::GetNextPathPoint()
+NiPoint3 DetailedActorPathHandler_View10::GetNextPathPoint()
 {
     if (pCurrentPathingSolution && ((NiPointer<PathingSolution>&)pCurrentPathingSolution)->GetNodeCount() > 0)
     {
@@ -2748,12 +2762,12 @@ struct MobileObjectLookingHelper
 {
     float GetLooking() const;
 };
-struct ST_00931e50
+struct Projectile_View9 // src: XBOX_RETAIL_PDB 0x8272c9e8 (old: ST_00931e50)
 {
     void MobileObject_SetLooking(float);
 };
 
-struct FUN_009e4c60_t : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View15 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x82749a48 (old: FUN_009e4c60_t)
 {
     void UpdateLookingAngle(float afDeltaT, float afLookingAngle);
 };
@@ -2762,7 +2776,7 @@ struct FUN_009e4c60_t : public DetailedActorPathHandler
 // pdb: DetailedActorPathHandler::UpdateLooking | DetailedActorPathHandler.obj | retail, call graph (shared callers), high
 // pdb params: afDeltaT, afLookingAngle
 // pdb locals: frotateMax, fcurrentLooking, fdir, fclampedAngleDelta, fangleDelta
-void FUN_009e4c60_t::UpdateLookingAngle(float afDeltaT, float afLookingAngle)
+void DetailedActorPathHandler_View15::UpdateLookingAngle(float afDeltaT, float afLookingAngle)
 {
     float frotateMax;
     float fcurrentLooking;
@@ -2778,7 +2792,7 @@ void FUN_009e4c60_t::UpdateLookingAngle(float afDeltaT, float afLookingAngle)
     if (fclampedAngleDelta > frotateMax)
         fclampedAngleDelta = frotateMax;
     fcurrentLooking = fclampedAngleDelta * fdir + fcurrentLooking;
-    (*(ST_00931e50**)((char*)this + 4))->MobileObject_SetLooking(fcurrentLooking);
+    (*(Projectile_View9**)((char*)this + 4))->MobileObject_SetLooking(fcurrentLooking);
 }
 
 struct FUN_009e5ab0_Class
@@ -2800,25 +2814,26 @@ FUN_009e5ab0_Class* FUN_009e5ab0_Class::Init(int aiValue, float afValue)
 struct LH
 {
     bool IsInList(Actor* const&);
-    void _ref_00905330(Actor* const&);
+    void BSSimpleList_Remove(Actor* const&);
     bool _ref_008256d0();
 };
 
 
-extern unsigned int DAT_011f2aa0;
-extern NiTPrimitiveArray<Actor*> g_011f2bf8;
+extern unsigned int DetailedActorPathHandler_AvoidanceCandidatesSize; // src: XBOX_RETAIL_PDB 0x8308b2b4 (old: DAT_011f2aa0)
+extern NiTPrimitiveArray<Actor*> DetailedActorPathHandler_AvoidanceCandidates; // src: XBOX_RETAIL_PDB 0x8302e56c (old: g_011f2bf8)
 
-struct FUN_009e8690_shell : DetailedActorPathHandler
+struct DetailedActorPathHandler_View : DetailedActorPathHandler // src: XBOX_DEBUG_PDB 0x82dc6080 (old: FUN_009e8690_shell)
 {
-    void FUN_009e68c0();
-    void RemoveRefFromPathHandler(TESObjectREFR* apRef);
+    void DetailedActorPathHandler_ResetActorAvoidance();
+    void HandleDeletedReference(TESObjectREFR* apRef);
 };
 
 // @fnv 0x009e8690
+// src: XBOX_RETAIL_PDB 0x8274f910
 // pdb: DetailedActorPathHandler::HandleDeletedReference | DetailedActorPathHandler.obj | retail, vtable slot, high
 // pdb params: apRef
 // pdb locals: i
-void FUN_009e8690_shell::RemoveRefFromPathHandler(TESObjectREFR* apRef)
+void DetailedActorPathHandler_View::HandleDeletedReference(TESObjectREFR* apRef)
 {
     if (apRef == pCurrentDoor)
     {
@@ -2828,28 +2843,29 @@ void FUN_009e8690_shell::RemoveRefFromPathHandler(TESObjectREFR* apRef)
 
     if (apRef->IsActor())
     {
-        for (unsigned int i = 0; i < DAT_011f2aa0; ++i)
+        for (unsigned int i = 0; i < DetailedActorPathHandler_AvoidanceCandidatesSize; ++i)
         {
-            if (g_011f2bf8.GetAt(i) == apRef)
+            if (DetailedActorPathHandler_AvoidanceCandidates.GetAt(i) == apRef)
             {
-                g_011f2bf8.RemoveAt(i);
-                g_011f2bf8.Compact();
-                DAT_011f2aa0--;
+                DetailedActorPathHandler_AvoidanceCandidates.RemoveAt(i);
+                DetailedActorPathHandler_AvoidanceCandidates.Compact();
+                DetailedActorPathHandler_AvoidanceCandidatesSize--;
             }
         }
 
         if (((LH*)((char*)this + 0x58))->IsInList((Actor*)apRef))
         {
-            ((LH*)((char*)this + 0x58))->_ref_00905330((Actor*)apRef);
+            ((LH*)((char*)this + 0x58))->BSSimpleList_Remove((Actor*)apRef);
             if (((LH*)((char*)this + 0x58))->_ref_008256d0())
-                FUN_009e68c0();
+                DetailedActorPathHandler_ResetActorAvoidance();
         }
     }
 }
 
 
 // @fnv 0x009e20a0
-unsigned char __thiscall PathingRequestQueries::GetByteAtOffset9F()
+// src: XBOX_DEBUG_PDB 0x82dc0860
+unsigned char __thiscall PathingRequestQueries::PathingRequest_GetWaitIfPlayerWaits()
 {
     return *(reinterpret_cast<unsigned char*>(this) + 0x9f);
 }
@@ -2861,7 +2877,7 @@ struct LS3de0
 
 extern "C" unsigned int __cdecl _FUN_009a3830(unsigned int, unsigned int);
 
-struct FUN_009e2660_Class
+struct NiSkinPartition_BoneSet // src: XBOX_RETAIL_PDB 0x82c17bd8 (old: FUN_009e2660_Class)
 {
     bool Contains(unsigned int arg);
 };
@@ -2871,7 +2887,7 @@ struct FUN_009e2660_Class
 // pdb: NiSkinPartition::BoneSet::Contains | NiSkinPartition.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): kThat
 // pdb locals (unverified): uiThat, uiThis
-bool FUN_009e2660_Class::Contains(unsigned int auiValue)
+bool NiSkinPartition_BoneSet::Contains(unsigned int auiValue)
 {
     return ((LS3de0*)((char*)this + 0x30))->Find(auiValue, 0, (bool(__cdecl*)(int const*, int const*))_FUN_009a3830) !=
            -1;
@@ -2944,7 +2960,7 @@ struct NiRTTI;
 
 void* __cdecl hkVector4_getZero();
 int __fastcall GetReferenceFlags(void*);
-struct FUN_00cac910_shell
+struct hkpCharacterProxy_View11 // src: XBOX_DEBUG_PDB 0x83345a60 (old: FUN_00cac910_shell)
 {
     void* hkpCharacterProxy_getPosition();
 };
@@ -2962,7 +2978,7 @@ void* NiObject::bhkCharacterProxy_GethkPosition()
     if (code != 0)
     {
         NiObject::GetStreamableRTTI();
-        result = ((FUN_00cac910_shell*)code)->hkpCharacterProxy_getPosition();
+        result = ((hkpCharacterProxy_View11*)code)->hkpCharacterProxy_getPosition();
         NiObject::GetStreamableRTTI();
     }
     return result;
@@ -2977,31 +2993,32 @@ const NiPoint3& Actor::GetCachedMoveDelta()
 }
 
 void __fastcall SetVtable(void*);
-extern int DAT_01092484;
-struct FUN_009e2690
+extern int DoorInPathFilter_vftable; // src: EXE 0x01092484 (old: DAT_01092484)
+struct DoorInPathFilter // src: XBOX_DEBUG_PDB 0x82dc0f08 (old: FUN_009e2690)
 {
     void* f0;
     int f4;
     unsigned char f8;
     unsigned char f9;
     unsigned char f10;
-    FUN_009e2690(int);
+    DoorInPathFilter(int);
 };
-// Initializes the object: calls SetVtable, sets f0 to &DAT_01092484, stores a in f4, and sets f8, f9 to 0 and f10 to 1.
+// Initializes the object: calls SetVtable, sets f0 to &DoorInPathFilter_vftable, stores a in f4, and sets f8, f9 to 0 and f10 to 1.
 // @fnv 0x009e2690
+// src: XBOX_DEBUG_PDB 0x82dc0f08
 // pdb: DoorInPathFilter::DoorInPathFilter | DetailedActorPathHandler.obj | debug, call graph, high
 // pdb params: aDoor
-FUN_009e2690::FUN_009e2690(int aDoor)
+DoorInPathFilter::DoorInPathFilter(int aDoor)
 {
     SetVtable(this);
-    f0 = &DAT_01092484;
+    f0 = &DoorInPathFilter_vftable;
     f4 = aDoor;
     f8 = 0;
     f9 = 0;
     f10 = 1;
 }
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 struct DetailedPathRemainingDistanceQueries : DetailedActorPathHandler
 {
     float DetailedActorPathHandler_GetDistanceRemaining();
@@ -3014,7 +3031,7 @@ float DetailedPathRemainingDistanceQueries::DetailedActorPathHandler_GetDistance
 {
     float flength;
     flength = fPathLength - vfn_18();
-    flength = BSMAX_00404010(flength, 0.0f);
+    flength = BSMAX_2(flength, 0.0f);
     return flength;
 }
 
@@ -3080,20 +3097,21 @@ struct POD12
     int b;
     int c;
 };
-struct FUN_009e6870
+struct PathingAvoidNode_View6 // src: XBOX_DEBUG_PDB 0x82dc5fe8 (old: FUN_009e6870)
 {
     POD12 f0;
     NiPoint3 fC;
     float f18;
     float f1C;
     int f20;
-    FUN_009e6870(const POD12&, float, float, int);
+    PathingAvoidNode_View6(const POD12&, float, float, int);
 };
 // Initializes the object from a POD12 value and stores the two floats and the int into f18, f1C and f20.
 // @fnv 0x009e6870
+// src: XBOX_DEBUG_PDB 0x82dc5fe8
 // pdb: PathingAvoidNode::PathingAvoidNode | DetailedActorPathHandler.obj | debug, call graph, high
 // pdb params: arPoint, afRadius, afCost, aeType
-FUN_009e6870::FUN_009e6870(const POD12& arPoint, float afRadius, float afCost, int aeType) : f0(arPoint)
+PathingAvoidNode_View6::PathingAvoidNode_View6(const POD12& arPoint, float afRadius, float afCost, int aeType) : f0(arPoint)
 {
     f18 = afRadius;
     f1C = afCost;
@@ -3128,7 +3146,7 @@ struct SpObst : Flt
 {
     SpObst(unsigned int*);
 };
-char __fastcall GetByteAtOffset70(char*);
+char __fastcall CombatState_GetHasTargetLineOfSight(char*);
 
 struct Ref_009e2900
 {
@@ -3142,7 +3160,7 @@ struct Ref_009e2900
     virtual unsigned int GetFlags();
 };
 
-struct FUN_009e2900_t
+struct DetailedActorPathHandler_View6 // src: XBOX_RETAIL_PDB 0x8224e868 (old: FUN_009e2900_t)
 {
     void* vtbl;
     TESObjectREFR* pActor;
@@ -3150,16 +3168,17 @@ struct FUN_009e2900_t
     unsigned int pCurrentPathingSolution;
     char pad[0x70 - 0x10];
     float m_fSplineParameter;
-    NiPoint3 GetPathingPosition(float afDeltaT) const;
+    NiPoint3 ComputeApproximateLocation(float afDeltaT) const;
 };
 
 // @fnv 0x009e2900
+// src: XBOX_RETAIL_PDB 0x8224e868
 // pdb: DetailedActorPathHandler::ComputeApproximateLocation | DetailedActorPathHandler.obj | retail, vtable slot, high
 // pdb params: afDeltaT
 // pdb locals: sppath, fdistance, fspeed
-NiPoint3 FUN_009e2900_t::GetPathingPosition(float afDeltaT) const
+NiPoint3 DetailedActorPathHandler_View6::ComputeApproximateLocation(float afDeltaT) const
 {
-    if (!(unsigned char)GetByteAtOffset70(pRef))
+    if (!(unsigned char)CombatState_GetHasTargetLineOfSight(pRef))
     {
         SpObst pPathingSolution((unsigned int*)&pCurrentPathingSolution);
         if (pPathingSolution && ((PathingSolution*)(unsigned int)pPathingSolution)->GetNodeCount())
@@ -3187,9 +3206,9 @@ NiPoint3 FUN_009e2900_t::GetPathingPosition(float afDeltaT) const
 }  // namespace fnv_009e2900
 
 namespace fnv_009e3c00 {
-struct FUN_009e3c00_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View13 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274bb08 (old: FUN_009e3c00_shell)
 {
-    void AdvanceAlongPath(float);
+    void DetailedActorPathHandler_UpdateTetherPosition(float);
 };
 
 
@@ -3197,17 +3216,18 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_009e5480_shell
+struct DetailedActorPathHandler_View16 // src: XBOX_DEBUG_PDB 0x82dc4a48 (old: FUN_009e5480_shell)
 {
-    void ResetPathState();
+    void DetailedActorPathHandler_ResetStaticAvoidance();
 };
 extern double gModifierZero;
 
 // @fnv 0x009e3c00
+// src: XBOX_RETAIL_PDB 0x8274bb08
 // pdb: DetailedActorPathHandler::UpdateTetherPosition | DetailedActorPathHandler.obj | retail, call graph (shared callers), high
 // pdb params: afDist
 // pdb locals: newPoint, fnewSplineT
-void FUN_009e3c00_shell::AdvanceAlongPath(float afDist)
+void DetailedActorPathHandler_View13::DetailedActorPathHandler_UpdateTetherPosition(float afDist)
 {
     if (!((PathingSolution*)pCurrentPathingSolution)->GetNodeCount())
         return;
@@ -3218,7 +3238,7 @@ void FUN_009e3c00_shell::AdvanceAlongPath(float afDist)
         ((PathingSolution*)pCurrentPathingSolution)
             ->GetSplineLengthAtParameter(this->fCurrentSplineT);
     this->LastTetherPoint = this->TetherTargetPoint;
-    ((FUN_009e5480_shell*)this)->ResetPathState();
+    ((DetailedActorPathHandler_View16*)this)->DetailedActorPathHandler_ResetStaticAvoidance();
     NiPoint3 newPoint;
     float fnewSplineT;
     if (afDist >= gModifierZero)
@@ -3244,7 +3264,7 @@ struct BSSimpleListTESRaceSize
 {
     int GetSize();
 };
-struct FUN_007ff8e0_shell
+struct NiAVObject_View55 // src: XBOX_DEBUG_PDB 0x82afa648 (old: FUN_007ff8e0_shell)
 {
     bool NiAVObject_QFadedIn();
 };
@@ -3256,50 +3276,51 @@ struct CharacterControllerQueries : public bhkCharacterController
     float bhkCharacterController_QLODDistance() const;
 };
 
-struct FUN_009e54a0_ref
+struct NiPoint3_View216 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_009e54a0_ref)
 {
     Actor** _ref_006815c0();
 };
-struct GlobalObject_0044f440;
-extern int DAT_011e0e80;
+struct SettingT_View2;
+extern int ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 extern int DAT_011f2a9c;
-extern unsigned int DAT_011f2aa0;
+extern unsigned int DetailedActorPathHandler_AvoidanceCandidatesSize; // src: XBOX_RETAIL_PDB 0x8308b2b4 (old: DAT_011f2aa0)
 extern int DAT_011f2aa4;
-extern GlobalObject_0044f440 g_011f2bd0;
-extern NiTPrimitiveArray<Actor*> g_011f2bf8;
+extern SettingT_View2 fLODActorAvoidanceDistance; // src: XBOX_RETAIL_PDB 0x8302e554 (old: g_011f2bd0)
+extern NiTPrimitiveArray<Actor*> DetailedActorPathHandler_AvoidanceCandidates; // src: XBOX_RETAIL_PDB 0x8302e56c (old: g_011f2bf8)
 extern GameTimerRecord g_timeGlobal;
 
 // Rebuilds the actor list when the idle section changes: clears it, sizes it to the alive actor count, and adds qualifying actors.
 // @fnv 0x009e54a0
+// src: XBOX_RETAIL_PDB 0x8274f750
 // pdb: DetailedActorPathHandler::UpdateAvoidanceCandidateList | DetailedActorPathHandler.obj | debug, object-file run extension, low
 // pdb locals: inow, plist, ptheir3d, pobj
-bool UpdateAliveActorList()
+bool DetailedActorPathHandler_UpdateAvoidanceCandidateList()
 {
     int section = ((AnimIdle*)&g_timeGlobal)->GetSection();
     if (DAT_011f2aa4 != section)
     {
-        BSSimpleList<Actor*>* pActorList = ((ProcessLists*)&DAT_011e0e80)->GetAliveActorList();
+        BSSimpleList<Actor*>* pActorList = ((ProcessLists*)&ReferenceProcessLists)->GetAliveActorList();
         DAT_011f2aa4 = section;
-        g_011f2bf8.RemoveAll();
+        DetailedActorPathHandler_AvoidanceCandidates.RemoveAll();
         DAT_011f2a9c = ((BSSimpleListTESRaceSize*)pActorList)->GetSize();
-        g_011f2bf8.SetSize(DAT_011f2a9c);
-        DAT_011f2aa0 = 0;
+        DetailedActorPathHandler_AvoidanceCandidates.SetSize(DAT_011f2a9c);
+        DetailedActorPathHandler_AvoidanceCandidatesSize = 0;
         for (; pActorList; pActorList = pActorList->GetNext())
         {
-            Actor* actor = *((FUN_009e54a0_ref*)pActorList)->_ref_006815c0();
+            Actor* actor = *((NiPoint3_View216*)pActorList)->_ref_006815c0();
             if (!actor)
                 continue;
             NiNode* node = actor->GetNiNode();
             if (!node)
                 continue;
-            if (!((FUN_007ff8e0_shell*)node)->NiAVObject_QFadedIn())
+            if (!((NiAVObject_View55*)node)->NiAVObject_QFadedIn())
                 continue;
             if (actor->GetPhysicsCharacterController() && ((BSFadeNode*)node)->NiNode_QNotVisible() &&
                 ((CharacterControllerQueries*)actor->GetPhysicsCharacterController())->bhkCharacterController_QLODDistance() >
-                    *((Setting*)&g_011f2bd0)->Float())
+                    *((Setting*)&fLODActorAvoidanceDistance)->Float())
                 continue;
-            DAT_011f2aa0++;
-            g_011f2bf8.AddFirstEmpty(actor);
+            DetailedActorPathHandler_AvoidanceCandidatesSize++;
+            DetailedActorPathHandler_AvoidanceCandidates.AddFirstEmpty(actor);
         }
         return true;
     }
@@ -3474,9 +3495,9 @@ typedef char _sizecheck_ActorValueOwner[sizeof(ActorValueOwner) == 4 ? 1 : -1];
 typedef char _sizecheck_CachedValuesOwner[sizeof(CachedValuesOwner) == 4 ? 1 : -1];
 #endif
 #line 3449
-struct FUN_009e6ba0_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View17 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274cb30 (old: FUN_009e6ba0_shell)
 {
-    void UpdatePathingOrigin(PathingRequest*);
+    void SetWaitForUpdatedPath(PathingRequest*);
 };
 
 struct NiPoint3Ops : public NiPoint3
@@ -3487,18 +3508,18 @@ struct NiPoint3Ops : public NiPoint3
     float Length() const;
 };
 
-struct CellOps_9e6ba0
+struct TESObjectCELL_View30 // src: XBOX_DEBUG_PDB 0x824d5620 (old: CellOps_9e6ba0)
 {
     bool IsInterior();
 };
 
-struct WorldOps_9e6ba0
+struct TESWorldSpace_View17 // src: XBOX_RETAIL_PDB 0x823a10f8 (old: WorldOps_9e6ba0)
 {
-    CellOps_9e6ba0* GetCellByWorldPosition(const NiPoint3& pt);
+    TESObjectCELL_View30* GetCellByWorldPosition(const NiPoint3& pt);
 };
 
 
-struct PlayerOps_9e6ba0
+struct PlayerCharacter_View180 // src: XBOX_RETAIL_PDB 0x826bfff0 (old: PlayerOps_9e6ba0)
 {
     bool IsSleepingOrResting();
 };
@@ -3534,19 +3555,20 @@ struct PathHandlerOps : public ActorPathHandler
     void AdjustTether(float delta);
 };
 
-float __cdecl GetDirectionAngle(const NiPoint3& dir);
+float __cdecl GetZAngleFromVector(const NiPoint3& dir);
 bool __cdecl NavMeshMath_SegmentCircleIntersection(const NiPoint3* aSegmentStart, const NiPoint3* aSegmentEnd, const NiPoint3* aCircleCenter, float afCircleRadius);
 
-extern PlayerOps_9e6ba0* g_thePlayer;
-extern Setting g_011f2b68;
+extern PlayerCharacter_View180* g_thePlayer;
+extern Setting fINIRepathingWaitDistance; // src: XBOX_RETAIL_PDB 0x8302e500 (old: g_011f2b68)
 extern double DAT_01011588;
 
 // Validates the pathing solution and player state, then updates the tether and sets the request origin based on actor position, cell interior, and avoided actors.
 // @fnv 0x009e6ba0
+// src: XBOX_RETAIL_PDB 0x8274cb30
 // pdb: DetailedActorPathHandler::SetWaitForUpdatedPath | DetailedActorPathHandler.obj | retail, vtable slot, high
 // pdb params: apRequest
 // pdb locals: actorCurrent, bfixupTether, fwaitDist, fdiff, fnewLen, fupdateLen, newPathOrigin, bSetInitialTangent, finitialAngle, tetherTangent, plist, pavoidActor
-void FUN_009e6ba0_shell::UpdatePathingOrigin(PathingRequest* apRequest)
+void DetailedActorPathHandler_View17::SetWaitForUpdatedPath(PathingRequest* apRequest)
 {
     if (!(PathingSolution*)(NiPointerOps<PathingSolution>&)((DetailedActorPathHandler*)this)->pCurrentPathingSolution ||
         !((PathingSolution*)(NiPointerOps<PathingSolution>&)((DetailedActorPathHandler*)this)->pCurrentPathingSolution)
@@ -3586,9 +3608,9 @@ void FUN_009e6ba0_shell::UpdatePathingOrigin(PathingRequest* apRequest)
         float fnewLen = (((PathingRequestOps*)apRequest)->GetOrigin()->GetLocation<NiPoint3Ops>() -
                          ((PathingRequestOps*)apRequest)->GetDestination()->GetLocation<NiPoint3Ops>())
                             .Length();
-        float fwaitDist = *g_011f2b68.Float();
+        float fwaitDist = *fINIRepathingWaitDistance.Float();
         if (((DetailedActorPathHandler*)this)->MoveMode & 0x200)
-            fwaitDist += *g_011f2b68.Float();
+            fwaitDist += *fINIRepathingWaitDistance.Float();
         fwaitDist *= 2.0f;
         if (fnewLen < fwaitDist)
             fwaitDist = fnewLen * DAT_01011588;
@@ -3608,10 +3630,10 @@ void FUN_009e6ba0_shell::UpdatePathingOrigin(PathingRequest* apRequest)
 
     bool bfixupTether = true;
     if ((*(TESObjectREFR**)((char*)this + 4))->GetParentCell() &&
-        ((CellOps_9e6ba0*)(*(TESObjectREFR**)((char*)this + 4))->GetParentCell())->IsInterior())
+        ((TESObjectCELL_View30*)(*(TESObjectREFR**)((char*)this + 4))->GetParentCell())->IsInterior())
         bfixupTether = false;
     else if ((*(TESObjectREFR**)((char*)this + 4))->GetParentWorldSpace() &&
-             ((WorldOps_9e6ba0*)(*(TESObjectREFR**)((char*)this + 4))->GetParentWorldSpace())
+             ((TESWorldSpace_View17*)(*(TESObjectREFR**)((char*)this + 4))->GetParentWorldSpace())
                  ->GetCellByWorldPosition(((DetailedActorPathHandler*)this)->TetherTargetPoint))
         bfixupTether = false;
 
@@ -3632,7 +3654,7 @@ void FUN_009e6ba0_shell::UpdatePathingOrigin(PathingRequest* apRequest)
         ((PathingSolution*)(NiPointerOps<PathingSolution>&)((DetailedActorPathHandler*)this)->pCurrentPathingSolution)
             ->GetPoint(((DetailedActorPathHandler*)this)->fCurrentSplineT + 0.10000000149011612, tetherTangent);
         tetherTangent -= ((DetailedActorPathHandler*)this)->TetherTargetPoint;
-        finitialAngle = (GetDirectionAngle)(tetherTangent);
+        finitialAngle = (GetZAngleFromVector)(tetherTangent);
 
         if (!((BSSimpleListOps<Actor*>*)&((DetailedActorPathHandler*)this)->ActorAvoidList)->IsEmpty())
         {
@@ -3644,7 +3666,7 @@ void FUN_009e6ba0_shell::UpdatePathingOrigin(PathingRequest* apRequest)
                 pCurrentElementNext = pCurrentElementNext->GetNext();
                 if (NavMeshMath_SegmentCircleIntersection((*(const TESObjectREFR**)((char*)this + 4))->GetPos(),
                                  &((DetailedActorPathHandler*)this)->TetherTargetPoint, ((const Actor*)pavoidActor)->GetPos(),
-                                 pavoidActor->FUN_008be1b0()))
+                                 pavoidActor->Actor_GetRadius()))
                 {
                     newPathOrigin = *(*(const TESObjectREFR**)((char*)this + 4))->GetPos();
                     bSetInitialTangent = false;
@@ -3794,7 +3816,7 @@ typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : -1];
 typedef char _sizecheck_ActorValueOwner[sizeof(ActorValueOwner) == 4 ? 1 : -1];
 #endif
 #line 3757
-struct FUN_009e9760_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View24 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274fa90 (old: FUN_009e9760_shell)
 {
     void DetailedActorPathHandler_InitLoadGame(BGSLoadFormBuffer*);
 };
@@ -3807,25 +3829,25 @@ struct AvoidActorListNode
     bool _ref_008256d0();
     ::Actor** _ref_006815c0();
     void _ref_00726c60(::Actor* const&);
-    void _ref_00905330(::Actor* const&);
+    void BSSimpleList_Remove(::Actor* const&);
     AvoidActorListNode* _ref_00726070();
     void _ref_0063f7b0();
 };
 
-::TESForm* _ref_004839c0(unsigned int);
+::TESForm* TESForm_GetFormByNumericID_2(unsigned int);
 
 // @fnv 0x009e9760
 // src: XBOX_PDB 0x009e9760
 // pdb: DetailedActorPathHandler::InitLoadGame | DetailedActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: plist, plastList, pForm, bremove
-void FUN_009e9760_shell::DetailedActorPathHandler_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void DetailedActorPathHandler_View24::DetailedActorPathHandler_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     AvoidActorListNode* pCurrentElementNext;
     AvoidActorListNode* plastList;
 
     pCurrentDoor = pCurrentDoor
-                                 ? dynamic_cast< ::TESObjectREFR*>(_ref_004839c0((unsigned int)pCurrentDoor))
+                                 ? dynamic_cast< ::TESObjectREFR*>(TESForm_GetFormByNumericID_2((unsigned int)pCurrentDoor))
                                  : 0;
     pCurrentElementNext = (AvoidActorListNode*)&ActorAvoidList;
     plastList = 0;
@@ -3838,7 +3860,7 @@ void FUN_009e9760_shell::DetailedActorPathHandler_InitLoadGame(BGSLoadFormBuffer
         bremove = false;
         if (pForm)
         {
-            pForm = pForm ? dynamic_cast< ::Actor*>(_ref_004839c0((unsigned int)pForm)) : 0;
+            pForm = pForm ? dynamic_cast< ::Actor*>(TESForm_GetFormByNumericID_2((unsigned int)pForm)) : 0;
             if (pForm)
                 pCurrentElementNext->_ref_00726c60(pForm);
             else
@@ -3852,7 +3874,7 @@ void FUN_009e9760_shell::DetailedActorPathHandler_InitLoadGame(BGSLoadFormBuffer
         {
             if (plastList)
             {
-                plastList->_ref_00905330(*pCurrentElementNext->_ref_006815c0());
+                plastList->BSSimpleList_Remove(*pCurrentElementNext->_ref_006815c0());
                 pCurrentElementNext = plastList->_ref_00726070();
             }
             else
@@ -3899,21 +3921,22 @@ struct Ctx
     Node* Get();
 };
 
-struct FUN_009e3b60_cls
+struct DetailedActorPathHandler_View11 // src: XBOX_RETAIL_PDB 0x8274bab8 (old: FUN_009e3b60_cls)
 {
     int unk00;
     int unk04;
     int unk08;
     Ctx m_0c;
 
-    bool GetPairByIndex(int a1, Pair3* a2);
+    bool GetNodeLocation(int a1, Pair3* a2);
 };
 
 // Looks up the entry for index a1 in the context node and copies its Pair3 into a2, returning true if found.
 // @fnv 0x009e3b60
+// src: XBOX_RETAIL_PDB 0x8274bab8
 // pdb: DetailedActorPathHandler::GetNodeLocation | DetailedActorPathHandler.obj | debug, vtable slot, medium
 // pdb params: aiIndex, arLocation
-bool FUN_009e3b60_cls::GetPairByIndex(int aiIndex, Pair3* apPair)
+bool DetailedActorPathHandler_View11::GetNodeLocation(int aiIndex, Pair3* apPair)
 {
     unsigned int out;
     unsigned int pad;
@@ -3936,50 +3959,50 @@ struct PathSerializationData : DetailedActorPathHandler
 // pdb locals: plist, isaveGameBufferPos, isaveGameCount, pForm
 void PathSerializationData::Serialize(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    apSaveGameBuffer->FUN_00865e50(&MoveDelta, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&BlockedTargetPoint, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&TetherTargetPoint, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&LastLocation, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&LastTetherPoint, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&MoveMode, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&iCurrentNodeIndex, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fRotateGoal, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fPathLength, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fCurrentSplineT, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fActorAvoidanceTimer, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fAvoidanceDetectionValue, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&iUnblockDirection, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fAlternateFacingAngle, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fBlockedStartAngle, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fBlockTime, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fTimeInAnim, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fRunWalkTime, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fMinRotateTime, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fWaitTime, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fLastFrameMinMoveDelta, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fGoalRadiusSqr, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fFallTime, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fDistanceTraveled, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fIgnoreLookAtPointTimer, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(fTetherMinMove, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(fTetherMinMove + 4, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&eState, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&eBlendRunning, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&eAvoidState, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&eDoorState, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&bRotateMode, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bRotateCCW, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bMovementBlocked, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bEndUpdatePath, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bWaitingForUpdate, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bDeltaComputedThisFrame, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bIgnoreLookAtPoint, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bIgnoreInitialRotation, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bIgnoreInitialRotationKeepActorHeading, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&fIgnoreInitialRotationTetherParam, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&LastFrameMinMoveDelta, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&fLastRotationApplied, 4, 0);
-    apSaveGameBuffer->FUN_00865df0(pCurrentDoor, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&MoveDelta, 12, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&BlockedTargetPoint, 12, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&TetherTargetPoint, 12, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&LastLocation, 12, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&LastTetherPoint, 12, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&MoveMode, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&iCurrentNodeIndex, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fRotateGoal, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fPathLength, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fCurrentSplineT, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fActorAvoidanceTimer, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fAvoidanceDetectionValue, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&iUnblockDirection, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fAlternateFacingAngle, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fBlockedStartAngle, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fBlockTime, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fTimeInAnim, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fRunWalkTime, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fMinRotateTime, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fWaitTime, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fLastFrameMinMoveDelta, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fGoalRadiusSqr, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fFallTime, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fDistanceTraveled, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fIgnoreLookAtPointTimer, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(fTetherMinMove, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(fTetherMinMove + 4, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&eState, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&eBlendRunning, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&eAvoidState, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&eDoorState, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bRotateMode, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bRotateCCW, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bMovementBlocked, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bEndUpdatePath, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bWaitingForUpdate, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bDeltaComputedThisFrame, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bIgnoreLookAtPoint, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bIgnoreInitialRotation, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bIgnoreInitialRotationKeepActorHeading, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fIgnoreInitialRotationTetherParam, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&LastFrameMinMoveDelta, 12, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&fLastRotationApplied, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_2(pCurrentDoor, 0);
     unsigned int count = 0;
     unsigned int token = apSaveGameBuffer->StartVariableSizedValue();
     BSSimpleList<TESTopicInfo*>* node = &ActorAvoidList;
@@ -3988,12 +4011,12 @@ void PathSerializationData::Serialize(BGSSaveFormBuffer* apSaveGameBuffer)
         void* item = node->GetItem();
         if (item != 0)
         {
-            apSaveGameBuffer->FUN_00865df0(item, 0);
+            apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_2(item, 0);
             count = count + 1;
         }
         node = node->GetNext();
     }
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(count, token);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(count, token);
 }
 
 
@@ -4363,8 +4386,8 @@ struct UpdateBoolSetting
 {
     bool* Bool();
 };
-extern UpdateFloatSetting g_011f2b2c;
-extern UpdateBoolSetting g_011f2bb8;
+extern UpdateFloatSetting fINIAvoidanceMinWaitTime; // src: XBOX_RETAIL_PDB 0x8302e4a0 (old: g_011f2b2c)
+extern UpdateBoolSetting bINIUseActorAvoidance; // src: XBOX_RETAIL_PDB 0x8302e47c (old: g_011f2bb8)
 struct UpdateMatrix
 {
     float m0;
@@ -4546,7 +4569,7 @@ int UpdateHandler::UpdateMovementState(float afDeltaT)
                 return 1;
             }
             else
-                avoidanceTimer = *g_011f2b2c.Float();
+                avoidanceTimer = *fINIAvoidanceMinWaitTime.Float();
         }
         else
         {
@@ -4581,7 +4604,7 @@ int UpdateHandler::UpdateMovementState(float afDeltaT)
     }
     ScaleMovement(afDeltaT);
 
-    if (*g_011f2bb8.Bool())
+    if (*bINIUseActorAvoidance.Bool())
     {
         if (!movementBlocked)
         {
@@ -4737,12 +4760,13 @@ int OpenState(TESObjectREFR*);
 struct DoorHandler : DetailedActorPathHandler
 {
     bool CanOpen(unsigned int);
-    int UpdateDoorState();
+    int DetailedActorPathHandler_HandleDoorOpening();
 };
 // @fnv 0x009e20c0
+// src: XBOX_DEBUG_PDB 0x82dc0870
 // pdb: DetailedActorPathHandler::HandleDoorOpening | DetailedActorPathHandler.obj | debug, call graph, high
 // pdb locals: pform, estate, pdetectionDoor
-int DoorHandler::UpdateDoorState()
+int DoorHandler::DetailedActorPathHandler_HandleDoorOpening()
 {
     switch (eDoorState)
     {
@@ -4757,7 +4781,7 @@ int DoorHandler::UpdateDoorState()
                 switch (status)
                 {
                 case 3:
-                    if (!((RequestView*)((NiPointer<RequestView>&)spRequest))->Ready() && CanOpen(door->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+                    if (!((RequestView*)((NiPointer<RequestView>&)spRequest))->Ready() && CanOpen(door->TESForm_GetFormID()))
                     {
                         if (!door->Activate(pActor, false, (TESBoundObject*)0, 1))
                             eDoorState = 2;
@@ -4811,25 +4835,25 @@ int DoorHandler::UpdateDoorState()
 }  // namespace fnv_009e20c0
 
 
-struct FUN_006dcd70
+struct PathingLocation_View // src: XBOX_DEBUG_PDB 0x82656368 (old: FUN_006dcd70)
 {
     int aiData[10];
-    FUN_006dcd70(TESObjectREFR* apRef);
-    FUN_006dcd70(const NiPoint3& aLocation, TESObjectREFR* apRef);
-    ~FUN_006dcd70();
-    void FUN_006dd6f0(int apFilter);
-    bool FUN_006dd640(NiPointer<NavMesh>& aRetNavMesh, unsigned short& aRetTriangle);
+    PathingLocation_View(TESObjectREFR* apRef);
+    PathingLocation_View(const NiPoint3& aLocation, TESObjectREFR* apRef);
+    ~PathingLocation_View();
+    void PathingLocation_ResolveNavMeshInfo(int apFilter);
+    bool PathingLocation_GetNavMeshAndTriangle(NiPointer<NavMesh>& aRetNavMesh, unsigned short& aRetTriangle);
 };
 
-void __cdecl FUN_006d7490(FUN_006dcd70* aStartLocation, void* aGoalLocation, int apReturnIntersectionLocation, FUN_009e2690* apFilter);
+void __cdecl Pathing_CheckLineOfSight_2(PathingLocation_View* aStartLocation, void* aGoalLocation, int apReturnIntersectionLocation, DoorInPathFilter* apFilter);
 unsigned int __fastcall GetObjectFlags(char* apPath);
 
-struct FUN_006e7a10_Class
+struct PathingSolution_View5 // src: XBOX_RETAIL_PDB 0x824ce380 (old: FUN_006e7a10_Class)
 {
     void GetLocationAtSplineParameter(float afT, NiPoint3& arPoint);
 };
 
-struct FUN_009e22d0_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View4 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x8274a970 (old: FUN_009e22d0_shell)
 {
     bool DetailedActorPathHandler_IsDoorInPath(unsigned int aDoorID);
 };
@@ -4839,16 +4863,16 @@ struct FUN_009e22d0_shell : public DetailedActorPathHandler
 // pdb: DetailedActorPathHandler::IsDoorInPath | DetailedActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: aDoorID
 // pdb locals: actorLoc, ustri, spmesh, filter, ptri, fparam, thisPoint, start, nextPoint, fnextParam
-bool FUN_009e22d0_shell::DetailedActorPathHandler_IsDoorInPath(unsigned int aDoorID)
+bool DetailedActorPathHandler_View4::DetailedActorPathHandler_IsDoorInPath(unsigned int aDoorID)
 {
     if (!(PathingSolution*)pCurrentPathingSolution)
     {
-        FUN_009e2690 kFilterTmp(aDoorID);
-        FUN_006dcd70 _kLocation((TESObjectREFR*)pActor);
-        _kLocation.FUN_006dd6f0(0);
+        DoorInPathFilter kFilterTmp(aDoorID);
+        PathingLocation_View _kLocation((TESObjectREFR*)pActor);
+        _kLocation.PathingLocation_ResolveNavMeshInfo(0);
         NiPointer<NavMesh> spNavMeshCur;
         unsigned short uTmpsTriangle;
-        if (_kLocation.FUN_006dd640(spNavMeshCur, uTmpsTriangle))
+        if (_kLocation.PathingLocation_GetNavMeshAndTriangle(spNavMeshCur, uTmpsTriangle))
         {
             NavMeshTriangle* pTriangle = ((NavMesh*)spNavMeshCur)->GetTriangle(uTmpsTriangle);
             if (!pTriangle)
@@ -4859,7 +4883,7 @@ bool FUN_009e22d0_shell::DetailedActorPathHandler_IsDoorInPath(unsigned int aDoo
                 kFilterTmp.f10 = pTriangle->GetFlag(0x1000);
             }
         }
-        FUN_006d7490(&_kLocation, &TetherTargetPoint, 0, &kFilterTmp);
+        Pathing_CheckLineOfSight_2(&_kLocation, &TetherTargetPoint, 0, &kFilterTmp);
         if (kFilterTmp.f8 || kFilterTmp.f9 || kFilterTmp.f10)
             return true;
         else
@@ -4867,7 +4891,7 @@ bool FUN_009e22d0_shell::DetailedActorPathHandler_IsDoorInPath(unsigned int aDoo
     }
     else
     {
-        if (!((FUN_009e2660_Class*)(PathingSolution*)pCurrentPathingSolution)->Contains(aDoorID))
+        if (!((NiSkinPartition_BoneSet*)(PathingSolution*)pCurrentPathingSolution)->Contains(aDoorID))
         {
             for (float aFT = 0.0f; GetObjectFlags((char*)(PathingSolution*)pCurrentPathingSolution) - 1.0 > aFT;
                  aFT += 0.5)
@@ -4875,16 +4899,16 @@ bool FUN_009e22d0_shell::DetailedActorPathHandler_IsDoorInPath(unsigned int aDoo
                 float fNextTCur = aFT + 0.5;
                 NiPoint3 kStart4;
                 NiPoint3 kEnd2;
-                ((FUN_006e7a10_Class*)(PathingSolution*)pCurrentPathingSolution)
+                ((PathingSolution_View5*)(PathingSolution*)pCurrentPathingSolution)
                     ->GetLocationAtSplineParameter(aFT, kStart4);
-                ((FUN_006e7a10_Class*)(PathingSolution*)pCurrentPathingSolution)
+                ((PathingSolution_View5*)(PathingSolution*)pCurrentPathingSolution)
                     ->GetLocationAtSplineParameter(fNextTCur, kEnd2);
-                FUN_009e2690 kSegFilterCur(aDoorID);
-                FUN_006dcd70 kSegLocation3(kStart4, (TESObjectREFR*)pActor);
-                kSegLocation3.FUN_006dd6f0(0);
+                DoorInPathFilter kSegFilterCur(aDoorID);
+                PathingLocation_View kSegLocation3(kStart4, (TESObjectREFR*)pActor);
+                kSegLocation3.PathingLocation_ResolveNavMeshInfo(0);
                 NiPointer<NavMesh> spSegNavMeshCur;
                 unsigned short usSegTriangle3;
-                if (kSegLocation3.FUN_006dd640(spSegNavMeshCur, usSegTriangle3))
+                if (kSegLocation3.PathingLocation_GetNavMeshAndTriangle(spSegNavMeshCur, usSegTriangle3))
                 {
                     NavMeshTriangle* pSegTriangle = ((NavMesh*)spSegNavMeshCur)->GetTriangle(usSegTriangle3);
                     if (!pSegTriangle)
@@ -4895,7 +4919,7 @@ bool FUN_009e22d0_shell::DetailedActorPathHandler_IsDoorInPath(unsigned int aDoo
                         kSegFilterCur.f10 = pSegTriangle->GetFlag(0x1000);
                     }
                 }
-                FUN_006d7490(&kSegLocation3, &kEnd2, 0, &kSegFilterCur);
+                Pathing_CheckLineOfSight_2(&kSegLocation3, &kEnd2, 0, &kSegFilterCur);
                 if (kSegFilterCur.f8 || kSegFilterCur.f9 || kSegFilterCur.f10)
                     return true;
             }
@@ -4908,22 +4932,23 @@ bool FUN_009e22d0_shell::DetailedActorPathHandler_IsDoorInPath(unsigned int aDoo
 
 struct PathAngleActor : Actor
 {
-    float FUN_008be1b0();
-    bool IsSwimming_005a2030() const;
+    float Actor_GetRadius();
+    bool Actor_IsSwimming() const;
 };
 NiPoint3 __cdecl CombatUtilities_GetAttackerFiringLocation(Actor*);
 NiPoint3 __cdecl CombatUtilities_GetAngleToProjectedPoint(Actor*, NiPoint3);
-float __cdecl GetDirectionAngle(const NiPoint3&);
+float __cdecl GetZAngleFromVector(const NiPoint3&);
 struct PathAngles : DetailedActorPathHandler
 {
-    void GetPathAngles(float&, float&);
+    void DetailedActorPathHandler_ComputeHeadingAndLooking(float&, float&);
 };
 // Computes a heading angle and a looking angle from the actor's pathing solution or mover and writes them to headingOut and lookingOut.
 // @fnv 0x009e4450
+// src: XBOX_RETAIL_PDB 0x8274c170
 // pdb: DetailedActorPathHandler::ComputeHeadingAndLooking | DetailedActorPathHandler.obj | retail, call graph, high
 // pdb params: arfHeading, arfLooking
 // pdb locals: flookingAngle, fangle, delta, targetPoint, lookatPoint, firingLocation, rot, deltaToTargetPoint
-void PathAngles::GetPathAngles(float& arfHeading, float& arfLooking)
+void PathAngles::DetailedActorPathHandler_ComputeHeadingAndLooking(float& arfHeading, float& arfLooking)
 {
     float angle = 0.0f;
     float looking = 0.0f;
@@ -4944,7 +4969,7 @@ void PathAngles::GetPathAngles(float& arfHeading, float& arfLooking)
                 ->GetLocationAtSplineParameter(fIgnoreInitialRotationTetherParam, (NiPoint3&)target);
             NiPoint3 delta = target.SubtractIntoVector(*(const NiPoint3*)((const Actor*)pActor)->GetPos());
             delta.z = 0.0f;
-            angle = GetDirectionAngle((const NiPoint3&)delta);
+            angle = GetZAngleFromVector((const NiPoint3&)delta);
         }
         else
         {
@@ -4957,20 +4982,20 @@ void PathAngles::GetPathAngles(float& arfHeading, float& arfLooking)
         ((ActorMover*)pActorMover)->GetLookAtTargetPosition((NiPoint3&)target);
         NiPoint3 position = CombatUtilities_GetAttackerFiringLocation(pActor);
         if (position.SubtractIntoVector(target).GetSquaredXYLength() <
-            ((PathAngleActor*)pActor)->FUN_008be1b0() * ((PathAngleActor*)pActor)->FUN_008be1b0() * 0.25)
+            ((PathAngleActor*)pActor)->Actor_GetRadius() * ((PathAngleActor*)pActor)->Actor_GetRadius() * 0.25)
         {
             angle = pActor->GetCurrentTargetDistance(false);
         }
         else
         {
             NiPoint3 angles = CombatUtilities_GetAngleToProjectedPoint(pActor, target);
-            if (!((PathAngleActor*)pActor)->IsSwimming_005a2030())
+            if (!((PathAngleActor*)pActor)->Actor_IsSwimming())
                 looking = angles.x;
-            if (((PathAngleActor*)pActor)->FUN_008be1b0() >= 100.0)
+            if (((PathAngleActor*)pActor)->Actor_GetRadius() >= 100.0)
             {
                 NiPoint3 delta = target.SubtractIntoVector(*(const NiPoint3*)((const Actor*)pActor)->GetPos());
                 delta.z = 0.0f;
-                angle = GetDirectionAngle((const NiPoint3&)delta);
+                angle = GetZAngleFromVector((const NiPoint3&)delta);
             }
             else
             {
@@ -4991,16 +5016,16 @@ void PathAngles::GetPathAngles(float& arfHeading, float& arfLooking)
             (NiPoint3&)destination = TetherTargetPoint;
         }
         NiPoint3 direction = destination.SubtractIntoVector(*(const NiPoint3*)((const Actor*)pActor)->GetPos());
-        if (((PathAngleActor*)pActor)->IsSwimming_005a2030() &&
+        if (((PathAngleActor*)pActor)->Actor_IsSwimming() &&
             direction.FUN_00457990() * 0.949999988079071 <= std::abs(direction.z))
         {
             angle = pActor->GetCurrentTargetDistance(false);
         }
         else
         {
-            angle = GetDirectionAngle((const NiPoint3&)direction);
+            angle = GetZAngleFromVector((const NiPoint3&)direction);
         }
-        if (((PathAngleActor*)pActor)->IsSwimming_005a2030())
+        if (((PathAngleActor*)pActor)->Actor_IsSwimming())
             looking = 0.0f;
     }
     arfHeading = angle;
@@ -5223,8 +5248,8 @@ struct MotionActor
     virtual void v1ec();
     virtual void v1f0();
     virtual const MotionVec& GetPosition();
-    bool IsSwimming_005a2030();
-    ControllerView* FUN_009306d0();
+    bool Actor_IsSwimming();
+    ControllerView* MobileObject_GetCharController_2();
     TESWorldSpace* TESObjectREFR_GetWorldSpace();
     TESObjectCELL* FUN_008d6f30();
 };
@@ -5260,8 +5285,8 @@ struct LocationView : PathingLocation
 {
     LocationView(const MotionVec&, TESObjectCELL*, TESWorldSpace*);
     ~LocationView();
-    bool FUN_006dd6f0(int);
-    bool FUN_006dd640(MeshPtrView&, unsigned short&);
+    bool PathingLocation_ResolveNavMeshInfo(int);
+    bool PathingLocation_GetNavMeshAndTriangle(MeshPtrView&, unsigned short&);
 };
 struct MotionTarget
 {
@@ -5336,7 +5361,7 @@ bool MotionTarget::UpdateMotion(float afDeltaT)
     MotionVec f = eb - lastPosition;
     bool a = false;
     bool s = false;
-    if (!actor->IsSwimming_005a2030())
+    if (!actor->Actor_IsSwimming())
     {
         float cf = 20.0f;
         float q = i.Horizontal();
@@ -5346,7 +5371,7 @@ bool MotionTarget::UpdateMotion(float afDeltaT)
         float ba = h.Horizontal();
         if (f.Dot(f) < radius * radius * 0.125)
         {
-            ControllerView* k = actor->FUN_009306d0();
+            ControllerView* k = actor->MobileObject_GetCharController_2();
             if (k)
             {
                 CollisionObjectView* j = 0;
@@ -5370,7 +5395,7 @@ bool MotionTarget::UpdateMotion(float afDeltaT)
         float ba = h.Squared();
         if (f.Dot(f) < lastDelta.Dot(lastDelta) * 0.125)
         {
-            ControllerView* k = actor->FUN_009306d0();
+            ControllerView* k = actor->MobileObject_GetCharController_2();
             if (k)
             {
                 CollisionObjectView* j = 0;
@@ -5410,11 +5435,11 @@ bool MotionTarget::UpdateMotion(float afDeltaT)
         if (mode == 0 || mode == 1 || mode == 5)
         {
             LocationView location(target, actor->FUN_008d6f30(), actor->TESObjectREFR_GetWorldSpace());
-            if (location.FUN_006dd6f0(0))
+            if (location.PathingLocation_ResolveNavMeshInfo(0))
             {
                 MeshPtrView h;
                 unsigned short p;
-                if (location.FUN_006dd640(h, p))
+                if (location.PathingLocation_GetNavMeshAndTriangle(h, p))
                 {
                     BSSimpleArray<NavMeshStaticAvoidNode*, 1024> f;
                     h->FUN_00691660(p, f);
@@ -5453,9 +5478,9 @@ struct AvoidPoint
     AvoidPoint(float, float, float);
     AvoidPoint operator-(const AvoidPoint&) const;
     AvoidPoint operator+(const AvoidPoint&) const;
-    AvoidPoint ProcessAndReturnValue_0053d280(float) const;
+    AvoidPoint NiPoint3_OperatorDivide(float) const;
     float Length() const;
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength() const;
     float GetSquaredXYLength() const;
 };
 struct AvoidLocation : PathingLocation
@@ -5469,7 +5494,7 @@ struct AvoidLocation : PathingLocation
 };
 struct AvoidanceVectorData
 {
-    AvoidLocation* FUN_00717e50();
+    AvoidLocation* FOHUDEffectManager_GetPacker();
 };
 struct AvoidPath
 {
@@ -5482,12 +5507,12 @@ struct AvoidRequest
     void SetUseSoft(bool);
     float GetFloatAtOffset68();
     void AssignPathingLocation(const AvoidLocation*);
-    void FUN_006d61e0(AvoidArray*);
+    void PathingRequest_SetAvoidNodeArray(AvoidArray*);
 };
 struct AvoidFlags
 {
     unsigned int value;
-    unsigned int FUN_00621270(unsigned int);
+    unsigned int bhkCharacterListener_GetFlag(unsigned int);
 };
 struct AvoidController
 {
@@ -5935,13 +5960,13 @@ struct AvoidActor
     virtual float v175(int);
     bool NiAVObject_QFadedIn();
     bool NiNode_QNotVisible() const;
-    AvoidController* FUN_009306d0();
-    float FUN_008be1b0();
+    AvoidController* MobileObject_GetCharController_2();
+    float Actor_GetRadius();
     bool IsMoving_004938e0();
     bool DispatchToReceiver();
-    bool Actor_GetCurrentPathfindingGoal_008b3860(AvoidLocation*);
-    unsigned int GetVtbl20Result();
-    bool FUN_008bc7d0(AvoidActor*);
+    bool Actor_GetCurrentPathfindingGoal_2(AvoidLocation*);
+    unsigned int Actor_GetMoveMode();
+    bool Actor_HasFollower(AvoidActor*);
     const AvoidPoint* GetCachedMoveDelta();
 };
 struct AvoidRefPath
@@ -5983,9 +6008,9 @@ struct AvoidArray
 };
 struct AvoidSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern AvoidSetting g_011f2bd0, g_011f2b1c, g_011f2b74, g_011f2b2c, g_011f2b3c, g_011f2bc4, g_011f2b5c;
+extern AvoidSetting fLODActorAvoidanceDistance, fINIAvoidanceDetectionTime, fINIAvoidanceDefaultWaitTime, fINIAvoidanceMinWaitTime, fINIAvoidanceIgnoreTime, fINIAvoidanceIgnoreMinTime, fINIAvoidanceAvoidNodeCost; // src: XBOX_RETAIL_PDB 0x8302e554 (old: g_011f2bd0)
 struct AvoidPlayer : AvoidActor
 {
 };
@@ -5998,15 +6023,15 @@ extern AvoidTime g_timeGlobal;
 struct __declspec(align(16)) AvoidQuaternion
 {
     unsigned char components[16];
-    void FUN_004a3c90(void*);
+    void hkVector4_Constructor(void*);
 };
-void __cdecl FUN_00458620(AvoidPoint*, const AvoidQuaternion*);
+void __cdecl HK2NI_2(AvoidPoint*, const AvoidQuaternion*);
 struct AvoidRotation
 {
     float matrix[3][3];
     AvoidRotation();
-    void SetRotationMatrix(float);
-    AvoidPoint FUN_004b4500(const AvoidPoint*);
+    void NiMatrix3_MakeZRotationQ(float);
+    AvoidPoint NiMatrix3_OperatorMultiply_2(const AvoidPoint*);
 };
 struct AvoidHandler
 {
@@ -6028,20 +6053,21 @@ struct AvoidHandler
     bool ignoreInitialRotation, keepHeading;
     float tetherParam;
     int state, blendRunning, avoidState;
-    int UpdateAvoidance(float afDeltaT);
+    int DetailedActorPathHandler_UpdateActorAvoidance(float afDeltaT);
 };
-void __cdecl EvaluateAvoidance(AvoidActor*, AvoidRequest*, unsigned int, const AvoidPoint*, AvoidHandler*,
+void __cdecl DetailedActorPathHandler_BuildAvoidanceList(AvoidActor*, AvoidRequest*, unsigned int, const AvoidPoint*, AvoidHandler*,
                                BSSimpleArray<ActorAvoidanceData, 1024>*);
 // Evaluates nearby actors and obstacles to update detectionValue and avoidTimer, builds avoid nodes, and returns an avoidance state code (0-3).
 // @fnv 0x009e5ae0
+// src: XBOX_DEBUG_PDB 0x82dc52a8
 // pdb: DetailedActorPathHandler::UpdateActorAvoidance | DetailedActorPathHandler.obj | debug, call graph, high
 // pdb params: afDeltaT
 // pdb locals: PotentialActors, delta, bwait, bplayer, pfollowLeader, currentActors, p3d, i, fdetection, pact, goalLoc, bconsiderActorMoving, actCurrentGoal, plist, iactorSize, pavoidActor, fnodeRadius, pnodes, ffudge, fourRadius, pavoidCon, fdist, targetWorldSpaceMoveDir, OneSecondDelta ...
-int AvoidHandler::UpdateAvoidance(float afDeltaT)
+int AvoidHandler::DetailedActorPathHandler_UpdateActorAvoidance(float afDeltaT)
 {
     AvoidActor* target = actor->v116();
     if (!target || !target->NiAVObject_QFadedIn() ||
-        (target->NiNode_QNotVisible() && actor->FUN_009306d0()->bhkCharacterController_QLODDistance() > *g_011f2bd0.Setting_Float_00403e20()))
+        (target->NiNode_QNotVisible() && actor->MobileObject_GetCharController_2()->bhkCharacterController_QLODDistance() > *fLODActorAvoidanceDistance.Setting_Float_2()))
         return 0;
     if (avoidState != 2 && moveDelta.GetSquaredXYLength() < 0.25)
         return 0;
@@ -6052,7 +6078,7 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
     AvoidPoint direction = moveDelta;
     if (avoidState == 2)
         direction = AvoidPoint(0.0f, 1.0f, 0.0f);
-    EvaluateAvoidance(actor, request, moveMode, &direction, this, &contacts);
+    DetailedActorPathHandler_BuildAvoidanceList(actor, request, moveMode, &direction, this, &contacts);
     BSSimpleArray<Actor*, 1024> nearbyActors;
     bool blocked = false;
     bool includesPlayer = false;
@@ -6066,8 +6092,8 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
             {
                 if ((AvoidPath*)path)
                 {
-                    AvoidLocation end(*((AvoidPath*)path)->PathingSolution_GetLastNode()->FUN_00717e50());
-                    if (end.IsWithinDistanceOfSameLocation(&AvoidLocation(g_thePlayer, g_thePlayer->FUN_008be1b0())))
+                    AvoidLocation end(*((AvoidPath*)path)->PathingSolution_GetLastNode()->FOHUDEffectManager_GetPacker());
+                    if (end.IsWithinDistanceOfSameLocation(&AvoidLocation(g_thePlayer, g_thePlayer->Actor_GetRadius())))
                     {
                         if (((AvoidRequest*)request)->bhkPickData_GetPickFailed())
                             return 3;
@@ -6086,7 +6112,7 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
             if (obstacle->IsMoving_004938e0() && !obstacle->DispatchToReceiver())
                 moving = true;
             AvoidLocation location;
-            if (obstacle->Actor_GetCurrentPathfindingGoal_008b3860(&location))
+            if (obstacle->Actor_GetCurrentPathfindingGoal_2(&location))
             {
                 if (location.IsWithinDistanceOfSameLocation(
                         &AvoidLocation(actor, ((AvoidRequest*)request)->GetFloatAtOffset68())))
@@ -6099,15 +6125,15 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
                 detectionValue += weight * afDeltaT;
                 if (moveMode & 0x200)
                 {
-                    if (obstacle->GetVtbl20Result() & 0x200)
+                    if (obstacle->Actor_GetMoveMode() & 0x200)
                         blocked = true;
                     else
                         nearbyActors.Add((Actor* const&)obstacle);
                 }
-                else if (!actor->FUN_008bc7d0(obstacle))
+                else if (!actor->Actor_HasFollower(obstacle))
                 {
                     blocked = true;
-                    if (detectionValue >= *g_011f2b1c.Setting_Float_00403e20())
+                    if (detectionValue >= *fINIAvoidanceDetectionTime.Setting_Float_2())
                         break;
                 }
             }
@@ -6120,8 +6146,8 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
                     blocked = true;
                 if ((AvoidPath*)path)
                 {
-                    AvoidLocation end(*((AvoidPath*)path)->PathingSolution_GetLastNode()->FUN_00717e50());
-                    if (end.IsWithinDistanceOfSameLocation(&AvoidLocation(obstacle, obstacle->FUN_008be1b0())))
+                    AvoidLocation end(*((AvoidPath*)path)->PathingSolution_GetLastNode()->FOHUDEffectManager_GetPacker());
+                    if (end.IsWithinDistanceOfSameLocation(&AvoidLocation(obstacle, obstacle->Actor_GetRadius())))
                     {
                         if (((AvoidRequest*)request)->bhkPickData_GetPickFailed())
                             return 3;
@@ -6137,21 +6163,21 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
         return 0;
     if (detectionValue == 0.0)
         return 0;
-    if (detectionValue >= *g_011f2b1c.Setting_Float_00403e20())
+    if (detectionValue >= *fINIAvoidanceDetectionTime.Setting_Float_2())
     {
         if (blocked)
         {
-            waitTime = *g_011f2b74.Setting_Float_00403e20();
-            avoidTimer = *g_011f2b2c.Setting_Float_00403e20();
+            waitTime = *fINIAvoidanceDefaultWaitTime.Setting_Float_2();
+            avoidTimer = *fINIAvoidanceMinWaitTime.Setting_Float_2();
             mover->FUN_00483710();
             return 1;
         }
         if (!nearbyActors.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
         {
             if (avoidState != 4 && !includesPlayer && !(moveMode & 0x200))
-                avoidTimer = *g_011f2b3c.Setting_Float_00403e20();
+                avoidTimer = *fINIAvoidanceIgnoreTime.Setting_Float_2();
             else
-                avoidTimer = BSMAX_00404010(avoidTimer, *g_011f2bc4.Setting_Float_00403e20());
+                avoidTimer = BSMAX_2(avoidTimer, *fINIAvoidanceIgnoreMinTime.Setting_Float_2());
             AvoidArray* avoidNodes = new AvoidArray;
             unsigned int count = nearbyActors.GetSize();
             for (unsigned int j = 0; j < count; ++j)
@@ -6166,41 +6192,41 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
                 list = list->FUN_00726070();
                 float distanceFactor = 1.0f;
                 float distance = (current->v125() - actor->v125()).Length();
-                if (distance < current->FUN_008be1b0() + radius)
+                if (distance < current->Actor_GetRadius() + radius)
                     distanceFactor = 1.5f;
                 float avoidRadius;
                 int mode;
                 if (current->v133() == 4 || current->v133() == 9)
                 {
-                    avoidRadius = current->FUN_008be1b0() * 0.5 * factor;
+                    avoidRadius = current->Actor_GetRadius() * 0.5 * factor;
                     mode = 0;
                 }
                 else
                 {
-                    avoidRadius = current->FUN_008be1b0() * factor * distanceFactor;
+                    avoidRadius = current->Actor_GetRadius() * factor * distanceFactor;
                     mode = 2;
                 }
                 AvoidRotation rotation;
-                rotation.SetRotationMatrix(current->v175(0));
-                AvoidPoint velocity = rotation.FUN_004b4500(current->GetCachedMoveDelta());
-                AvoidPoint delta = velocity.ProcessAndReturnValue_0053d280(g_timeGlobal.FUN_0084d030());
-                if (delta.FUN_004a7290() > current->FUN_008be1b0())
+                rotation.NiMatrix3_MakeZRotationQ(current->v175(0));
+                AvoidPoint velocity = rotation.NiMatrix3_OperatorMultiply_2(current->GetCachedMoveDelta());
+                AvoidPoint delta = velocity.NiPoint3_OperatorDivide(g_timeGlobal.FUN_0084d030());
+                if (delta.NiPoint3_SqrLength() > current->Actor_GetRadius())
                     avoidNodes->AppendNode(&AvoidElement(current->v125() + delta, avoidRadius, 2.0f, mode));
                 AvoidPoint position = current->v125();
-                AvoidController* controller = current->FUN_009306d0();
-                if (controller && !controller->flags.FUN_00621270(0x8000000))
+                AvoidController* controller = current->MobileObject_GetCharController_2();
+                if (controller && !controller->flags.bhkCharacterListener_GetFlag(0x8000000))
                 {
                     AvoidQuaternion rotationValue;
-                    rotationValue.FUN_004a3c90(controller->bhkCharacterProxy_GethkPosition());
+                    rotationValue.hkVector4_Constructor(controller->bhkCharacterProxy_GethkPosition());
                     AvoidPoint offset;
-                    FUN_00458620(&offset, &rotationValue);
+                    HK2NI_2(&offset, &rotationValue);
                     position.x = offset.x;
                     position.y = offset.y;
                 }
-                avoidNodes->AppendNode(&AvoidElement(position, avoidRadius, *g_011f2b5c.Setting_Float_00403e20(), mode));
+                avoidNodes->AppendNode(&AvoidElement(position, avoidRadius, *fINIAvoidanceAvoidNodeCost.Setting_Float_2(), mode));
             }
             ((AvoidRequest*)request)->AssignPathingLocation(&AvoidLocation(actor));
-            ((AvoidRequest*)request)->FUN_006d61e0(avoidNodes);
+            ((AvoidRequest*)request)->PathingRequest_SetAvoidNodeArray(avoidNodes);
             mover->FUN_00483710();
             return 2;
         }
@@ -6217,22 +6243,22 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
 
 extern const double DAT_01023128;
 
-class GlobalObject_0044f440
+class SettingT_View2 // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
   public:
     float* Float();
 };
-extern GlobalObject_0044f440 g_011f2ac4;
-extern GlobalObject_0044f440 g_011f2ad8;
-extern GlobalObject_0044f440 g_011f2b10;
-extern GlobalObject_0044f440 g_011f2c10;
+extern SettingT_View2 fINICombatTurnSpeedScale; // src: XBOX_RETAIL_PDB 0x8302e530 (old: g_011f2ac4)
+extern SettingT_View2 fINITurnSpeedScale; // src: XBOX_RETAIL_PDB 0x8302e524 (old: g_011f2ad8)
+extern SettingT_View2 fINICreatureCombatTurnSpeedScale; // src: XBOX_RETAIL_PDB 0x8302e548 (old: g_011f2b10)
+extern SettingT_View2 fINICreatureTurnSpeedScale; // src: XBOX_RETAIL_PDB 0x8302e53c (old: g_011f2c10)
 
-struct FUN_008843a0_shell
+struct Actor_View126 // src: XBOX_RETAIL_PDB 0x82626fb8 (old: FUN_008843a0_shell)
 {
     bool Actor_CanMove();
 };
 
-struct FUN_00493bb0_shell
+struct Actor_View88 // src: XBOX_DEBUG_PDB 0x825ad250 (old: FUN_00493bb0_shell)
 {
     bool Actor_IsInCombat();
 };
@@ -6280,7 +6306,7 @@ struct VCallHelper_354 : public VCallHelper_2bc
     virtual float v213();
 };
 
-struct FUN_009e7d70_shell : public DetailedActorPathHandler
+struct DetailedActorPathHandler_View20 : public DetailedActorPathHandler // src: XBOX_RETAIL_PDB 0x82749d10 (old: FUN_009e7d70_shell)
 {
     float DetailedActorPathHandler_UpdateRotation(float afDeltaT);
 };
@@ -6290,10 +6316,10 @@ struct FUN_009e7d70_shell : public DetailedActorPathHandler
 // pdb: DetailedActorPathHandler::UpdateRotation | DetailedActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: afDeltaT
 // pdb locals: bdir, factangle, fangleDelta, frotate
-float FUN_009e7d70_shell::DetailedActorPathHandler_UpdateRotation(float afDeltaT)
+float DetailedActorPathHandler_View20::DetailedActorPathHandler_UpdateRotation(float afDeltaT)
 {
     float var_8 = ((VCallHelper_2bc*)this->pActor)->v175(0);
-    if (!((FUN_008843a0_shell*)this->pActor)->Actor_CanMove())
+    if (!((Actor_View126*)this->pActor)->Actor_CanMove())
     {
         this->MoveMode = this->pActorMover->GetPreferredMoveModeType();
         return var_8;
@@ -6307,11 +6333,11 @@ float FUN_009e7d70_shell::DetailedActorPathHandler_UpdateRotation(float afDeltaT
         float var_10 = ((VCallHelper_354*)this->pActor)->v213() * DAT_01023128 * afDeltaT;
         if (!this->pActor->IsCreature())
         {
-            var_10 *= ((FUN_00493bb0_shell*)this->pActor)->Actor_IsInCombat() ? *g_011f2ac4.Float() : *g_011f2ad8.Float();
+            var_10 *= ((Actor_View88*)this->pActor)->Actor_IsInCombat() ? *fINICombatTurnSpeedScale.Float() : *fINITurnSpeedScale.Float();
         }
         else
         {
-            var_10 *= ((FUN_00493bb0_shell*)this->pActor)->Actor_IsInCombat() ? *g_011f2b10.Float() : *g_011f2c10.Float();
+            var_10 *= ((Actor_View88*)this->pActor)->Actor_IsInCombat() ? *fINICreatureCombatTurnSpeedScale.Float() : *fINICreatureTurnSpeedScale.Float();
         }
         if (var_10 > std::abs(var4))
         {
@@ -6364,11 +6390,11 @@ struct PathClearanceQuery : Actor
 
 struct LocX
 {
-    PosX FUN_005c3420();
+    PosX PathingLocation_GetLocation();
 };
 struct CellX
 {
-    LocX* FUN_00717e50();
+    LocX* FOHUDEffectManager_GetPacker();
 };
 struct ProcX
 {
@@ -6392,11 +6418,11 @@ struct TgtPtr
 };
 struct DoorX
 {
-    bool FUN_00691140(int i);
+    bool NavMeshTriangle_GetFlag(int i);
 };
 struct NodeX
 {
-    DoorX* FUN_005582f0(unsigned short us);
+    DoorX* NavMesh_GetTriangle(unsigned short us);
 };
 struct NodePtr
 {
@@ -6417,10 +6443,10 @@ struct WalkX
     int pad[10];
     WalkX(Actor* p);
     ~WalkX();
-    void FUN_006dd6f0(int apFilter);
-    bool FUN_006dd640(NodePtr* aRetNavMesh, unsigned short* aRetTriangle);
+    void PathingLocation_ResolveNavMeshInfo(int apFilter);
+    bool PathingLocation_GetNavMeshAndTriangle(NodePtr* aRetNavMesh, unsigned short* aRetTriangle);
 };
-void __cdecl FUN_006d7490(WalkX* aStartLocation, PosX* aGoalLocation, int apReturnIntersectionLocation, ResultX* apFilter);
+void __cdecl Pathing_CheckLineOfSight_2(WalkX* aStartLocation, PosX* aGoalLocation, int apReturnIntersectionLocation, ResultX* apFilter);
 struct PlanX
 {
     void MoveActorToLocation(PosX* p);
@@ -6434,14 +6460,15 @@ struct PkgX
     TgtPtr m10;
     int pad14[8];
     PosX m34;
-    void AdvanceAlongPath(float f);
-    bool IsPathClear();
+    void DetailedActorPathHandler_UpdateTetherPosition(float f);
+    bool DetailedActorPathHandler_WarpToNextNode();
 };
 // Checks if the actor can advance to the target by verifying distance, cell proximity, and path walkability, updating the plan if clear.
 // @fnv 0x009e8800
+// src: XBOX_RETAIL_PDB 0x8274d838
 // pdb: DetailedActorPathHandler::WarpToNextNode | DetailedActorPathHandler.obj | retail, vtable slot, high
 // pdb locals: fMaxWarpDistance, fdistanceFromGoalThresold, fMinPathLength, fMaxWarpDistanceSqr, fdistToTether, fMinPathLengthSqr, fdistFromGoal, actorLoc, ustri, spmesh, filter, ptri
-bool PkgX::IsPathClear()
+bool PkgX::DetailedActorPathHandler_WarpToNextNode()
 {
     if (m10.Modelloader_GetReferencedThis() && m10.Modelloader_GetReferencedThis()->GetFloatAtOffset68() > 100.0)
         return false;
@@ -6456,10 +6483,10 @@ bool PkgX::IsPathClear()
     if (mc.Modelloader_GetReferencedThis()->GetObjectFlags() > 0)
     {
         if (fDistTmp < fFar_nezo)
-            AdvanceAlongPath(fFar_nezo - fDistTmp);
+            DetailedActorPathHandler_UpdateTetherPosition(fFar_nezo - fDistTmp);
         fDistTmp = m34.SubtractIntoVector(*(PosX*)((const Actor*)m4)->GetPos()).NiPoint3_XYLength();
         float fCell_kdfu =
-            mc.Modelloader_GetReferencedThis()->PathingSolution_GetLastNode()->FUN_00717e50()->FUN_005c3420().SubtractIntoVector(m34).NiPoint3_XYLength();
+            mc.Modelloader_GetReferencedThis()->PathingSolution_GetLastNode()->FOHUDEffectManager_GetPacker()->PathingLocation_GetLocation().SubtractIntoVector(m34).NiPoint3_XYLength();
         if (fDistTmp < fNear_u || fCell_kdfu < fMin_knckj)
         {
             return false;
@@ -6468,21 +6495,21 @@ bool PkgX::IsPathClear()
         {
             ResultX kResult4(0);
             WalkX kWalk(m4);
-            kWalk.FUN_006dd6f0(0);
+            kWalk.PathingLocation_ResolveNavMeshInfo(0);
             NodePtr aSpNode;
             unsigned short usIdx;
-            if (kWalk.FUN_006dd640(&aSpNode, &usIdx))
+            if (kWalk.PathingLocation_GetNavMeshAndTriangle(&aSpNode, &usIdx))
             {
-                DoorX* pkDoor3 = aSpNode.Modelloader_GetReferencedThis()->FUN_005582f0(usIdx);
+                DoorX* pkDoor3 = aSpNode.Modelloader_GetReferencedThis()->NavMesh_GetTriangle(usIdx);
                 if (!pkDoor3)
                 {
                 }
                 else
                 {
-                    kResult4.ba = pkDoor3->FUN_00691140(0x1000);
+                    kResult4.ba = pkDoor3->NavMeshTriangle_GetFlag(0x1000);
                 }
             }
-            FUN_006d7490(&kWalk, &m34, 0, &kResult4);
+            Pathing_CheckLineOfSight_2(&kWalk, &m34, 0, &kResult4);
             if (kResult4.b8 || kResult4.b9 || kResult4.ba)
             {
                 return false;
@@ -6640,7 +6667,7 @@ struct Ctx
     virtual void w4();
     virtual void v5(int a, int b, const char* s, ...);
 };
-void __cdecl FUN_00406d30(char* d, int n, const char* s);
+void __cdecl BSstrcpy(char* d, int n, const char* s);
 void __cdecl FUN_00406d50(char* d, int n, const char* s);
 void __cdecl BSsprintf(char* d, int n, const char* s, ...);
 struct PFThis
@@ -6678,7 +6705,7 @@ void PFThis::DetailedActorPathHandler_PrintCurrentStatus(Ctx* apDebugText, int a
         apDebugText->v5(aLoc, aJust, "DetailedPathHandler: Actor's Position %1.f %1.f %1.f", (double)vPos.x, (double)vPos.y,
                     (double)vPos.z);
     }
-    FUN_00406d30(acStateText, 0x104, "Pathing State: ");
+    BSstrcpy(acStateText, 0x104, "Pathing State: ");
     switch (fC8)
     {
     case 1:
@@ -6716,7 +6743,7 @@ void PFThis::DetailedActorPathHandler_PrintCurrentStatus(Ctx* apDebugText, int a
         break;
     }
     apDebugText->v5(aLoc, aJust, acStateText);
-    FUN_00406d30(acStateText, 0x104, "Actor Avoid State: ");
+    BSstrcpy(acStateText, 0x104, "Actor Avoid State: ");
     switch (fD0)
     {
     case 1:
@@ -6800,14 +6827,14 @@ namespace std {
 float __cdecl abs(float);
 }
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 void __cdecl BSClamp_float(float&, float, float);
 
 struct SettingVal
 {
     float* Float();
 };
-extern SettingVal g_011f2b8c;
+extern SettingVal fINIAvoidanceAvoidAllRadius; // src: XBOX_RETAIL_PDB 0x8302e518 (old: g_011f2b8c)
 
 struct Pkg
 {
@@ -7262,7 +7289,7 @@ struct Ref
     virtual void v266();
     virtual Ref* GetCombatTarget();
     float Actor_GetForwardLength();
-    float FUN_008be1b0();
+    float Actor_GetRadius();
     bool Actor_IsInCombat();
     Proc* GetCurrentProcess();
 };
@@ -7345,7 +7372,7 @@ bool __cdecl DetailedActorPathHandler_CheckDetection(Ref* apActor, Group* apHand
 
     kDelta = *apOtherActor->GetPos() - aLocation;
     float fRadius3 = apActor->Actor_GetForwardLength();
-    float fRange5 = apOtherActor->FUN_008be1b0() + afDistanceCheck + fRadius3;
+    float fRange5 = apOtherActor->Actor_GetRadius() + afDistanceCheck + fRadius3;
     float fRangeSqr6 = fRange5 * fRange5;
     if (((const NiPoint3&)kDelta).GetSquaredXYLength() < fRangeSqr6)
     {
@@ -7368,10 +7395,10 @@ bool __cdecl DetailedActorPathHandler_CheckDetection(Ref* apActor, Group* apHand
                 kDelta.z = 0.0f;
                 float fDist = kDelta.Length2();
                 bool bClose4 = false;
-                if (fDist < *g_011f2b8c.Float())
+                if (fDist < *fINIAvoidanceAvoidAllRadius.Float())
                     bClose4 = true;
                 fDist = fDist - fRadius3;
-                fDist = BSMAX_00404010(fDist, 0.0f);
+                fDist = BSMAX_2(fDist, 0.0f);
                 float fDot_ = kDelta.Dot(aVelocityDir);
                 if (fDot_ >= afAvoidAngleCone || bClose4)
                 {
@@ -7407,16 +7434,16 @@ __if_not_exists(_g_thePlayer)
 }
 extern const double _DAT_01012640;
 
-// 0x00867950 is Calendar::GetGameTimeScale; include/Calendar.h is not available.
+// 0x00867950 is Calendar::Calendar_GetTimeScale; include/Calendar.h is not available.
 // pdb: class Calendar, size 0x1c (here 0x1), 7 members
 class Calendar
 {
   public:
-    float GetGameTimeScale();
+    float Calendar_GetTimeScale();
 };
 extern Calendar g_calendar;
 
-float GetDirectionAngle(const NiPoint3& kVector);
+float GetZAngleFromVector(const NiPoint3& kVector);
 float WrapAngle(float afAngle);
 
 
@@ -7433,9 +7460,9 @@ namespace fnv_009e1d50 {
 // Missing handler methods live on this extension; all fields and virtual slots are shared.
 struct DetailedPathGoalUpdate : DetailedActorPathHandler
 {
-    void ResetPathState();
-    void FUN_009e68c0();
-    void ResetMoveState();
+    void DetailedActorPathHandler_ResetStaticAvoidance();
+    void DetailedActorPathHandler_ResetActorAvoidance();
+    void DetailedActorPathHandler_ResetMoveModeAndDelta();
     int DetailedActorPathHandler_UpdateWhilePlayerWaits(int);
 };
 
@@ -7473,9 +7500,9 @@ int DetailedPathGoalUpdate::DetailedActorPathHandler_UpdateWhilePlayerWaits(int 
     float fElapsed9;
 
 
-    ResetPathState();
+    DetailedActorPathHandler_ResetStaticAvoidance();
 
-    FUN_009e68c0();
+    DetailedActorPathHandler_ResetActorAvoidance();
 
     bRotateMode = false;
 
@@ -7485,7 +7512,7 @@ int DetailedPathGoalUpdate::DetailedActorPathHandler_UpdateWhilePlayerWaits(int 
 
     fFallTime = 0.0f;
 
-    if (((NiPointer<PathingRequestQueries>&)spRequest) && ((PathingRequestQueries*)((NiPointer<PathingRequestQueries>&)spRequest))->GetByteAtOffset9F())
+    if (((NiPointer<PathingRequestQueries>&)spRequest) && ((PathingRequestQueries*)((NiPointer<PathingRequestQueries>&)spRequest))->PathingRequest_GetWaitIfPlayerWaits())
 
     {
 
@@ -7499,17 +7526,17 @@ int DetailedPathGoalUpdate::DetailedActorPathHandler_UpdateWhilePlayerWaits(int 
 
     pvRef4 = (PathingGraphNode*)((PathingSolution*)pCurrentPathingSolution)->PathingSolution_GetLastNode();
 
-    pkLocation8 = &pvRef4->FUN_00717e50();
+    pkLocation8 = &pvRef4->FOHUDEffectManager_GetPacker();
 
-    NiPoint3 kPos2 = pkLocation8->FUN_005c3420<NiPoint3>();
+    NiPoint3 kPos2 = pkLocation8->PathingLocation_GetLocation<NiPoint3>();
 
-    fHeading9 = (GetDirectionAngle)(pvRef4->FUN_005d8a70());
+    fHeading9 = (GetZAngleFromVector)(pvRef4->FUN_005d8a70());
 
-    uiCell6 = (unsigned int)pkLocation8->FUN_006dd4f0();
+    uiCell6 = (unsigned int)pkLocation8->PathingLocation_GetCell();
 
     uiWorld3 = (unsigned int)pkLocation8->FUN_00441110();
 
-    fRateVal = _DAT_01012640 / g_calendar.GetGameTimeScale();
+    fRateVal = _DAT_01012640 / g_calendar.Calendar_GetTimeScale();
 
     fSpeedB = pActor->GetCurrentMovementSpeed() * fRateVal;
 
@@ -7561,21 +7588,21 @@ int DetailedPathGoalUpdate::DetailedActorPathHandler_UpdateWhilePlayerWaits(int 
 
                                         ->GetNode_006e7970(ItemUpdateArray - 2))
 
-                                        ->FUN_00717e50()
+                                        ->FOHUDEffectManager_GetPacker()
 
-                                        .FUN_005c3420<NiPoint3>();
+                                        .PathingLocation_GetLocation<NiPoint3>();
 
                 NiPoint3 kLastX = ((PathingGraphNode*)((PathingSolution*)pCurrentPathingSolution)
 
                                       ->GetNode_006e7970(ItemUpdateArray - 1))
 
-                                      ->FUN_00717e50()
+                                      ->FOHUDEffectManager_GetPacker()
 
-                                      .FUN_005c3420<NiPoint3>();
+                                      .PathingLocation_GetLocation<NiPoint3>();
 
                 NiPoint3 kDiff = ((NiPoint3&)kLastX).SubtractIntoVector(kPrevTmp);
 
-                fHeading9 = (GetDirectionAngle)(kDiff);
+                fHeading9 = (GetZAngleFromVector)(kDiff);
 
             }
 
@@ -7595,7 +7622,7 @@ int DetailedPathGoalUpdate::DetailedActorPathHandler_UpdateWhilePlayerWaits(int 
 
     iResultY2 = 5;
 
-    ResetMoveState();
+    DetailedActorPathHandler_ResetMoveModeAndDelta();
 
     eState = 5;
 

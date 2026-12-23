@@ -294,7 +294,7 @@ static void __cdecl RegisterViewer(void);
 static inline const char*__cdecl getName(void){return "WeldingViewer";}
 virtual int GetOperationType(void){return m_ucOperationType;}
 // The recipe retains the original recovered symbol for the callback entry.
-virtual void ProcessEntries_00d62780(hkpWorld*world);
+virtual void hkpWeldingViewer_postSimulationCallback(hkpWorld*world);
 protected:
 hkpWeldingViewer(const hkArray<hkProcessContext*>&contexts);
 virtual ~hkpWeldingViewer() throw();
@@ -384,11 +384,11 @@ extern const double DAT_010d1640;
 // +0x28. Recover the shared hkProcess subobject at +0x08; unk10 is the
 // display-handler pointer used by this callback.
 // @fnv 0x00d62780
-// src: GUESS 0x00d62780 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a51de0
 // pdb: hkpWeldingViewer::postSimulationCallback | hkpWeldingViewer.obj | retail, vtable slot, high
 // pdb params: world
 // pdb locals: system, i, key, buffer, triangleCenter, triangleNormal, vertices, p1, edgeCenter, p0, ep0, ep1
-void hkpWeldingViewer::ProcessEntries_00d62780(hkpWorld*world)
+void hkpWeldingViewer::hkpWeldingViewer_postSimulationCallback(hkpWorld*world)
 {
 {hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor="T" "t" "hkpActiveContactPointViewer::postSimulationCallback";h->setTime();mStream.setEnd((char*)(h+1));}};ScopedTimer timeblock18;
 world->lock();

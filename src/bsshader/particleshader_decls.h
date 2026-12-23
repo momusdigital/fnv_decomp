@@ -64,7 +64,7 @@ class NiD3DVertexDeclaration
     virtual void vfn_b0();
     virtual void vfn_b4();
 };
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 // pdb: class ParticleShader, size 0x12c, bases: BSShader, 13 members
 class ParticleShader : public BSShader
 {
@@ -78,10 +78,10 @@ class ParticleShader : public BSShader
     char ePass[0xc0]; // src: XBOX_RETAIL_PDB +0x6c (old: data)
 };
 
-class FUN_00ba53f0 : public ParticleShader
+class ParticleShader_View7 : public ParticleShader // src: XBOX_RETAIL_PDB 0x828cd0e0 (old: FUN_00ba53f0)
 {
   public:
-    FUN_00ba53f0(NiD3DVertexDeclaration*);
+    ParticleShader_View7(NiD3DVertexDeclaration*);
 };
 
 #endif

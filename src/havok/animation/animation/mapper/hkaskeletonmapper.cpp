@@ -7,7 +7,7 @@
 #include "../../../../../include/hkaBone.h"
 // Retain the unit's intrinsic declarations when the shared math headers include xmmintrin.h.
 #define _INCLUDED_MM2
-// Exe 0x00ce2ae0 ValidateRagdollMapping: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00ce2ae0 hkaSkeletonMapper_checkMapping: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -38,15 +38,15 @@ struct FUN_00ce4ab0Router
 FUN_00ce4ab0Router* _D1A0E0GetMemoryRouter();
 void UpdateFields_00ce29e0();
 
-struct FUN_00ce4ab0Class
+struct hkaSkeletonMapper_View3 // src: XBOX_RETAIL_PDB 0x829c00c8 (old: FUN_00ce4ab0Class)
 {
-    FUN_00ce4ab0Class* Destroy(unsigned int flags);
+    hkaSkeletonMapper_View3* Destroy(unsigned int flags);
 };
 
 // Calls FUN_00ce29e0, then if flags has bit 0 set frees this through the memory router allocator using the size at offset 4, and returns this.
 // @fnv 0x00ce4ab0
 // pdb: hkaSkeletonMapper::`scalar deleting destructor' | hkaSkeletonMapper.obj | retail, vtable slot, high
-FUN_00ce4ab0Class* FUN_00ce4ab0Class::Destroy(unsigned int flags)
+hkaSkeletonMapper_View3* hkaSkeletonMapper_View3::Destroy(unsigned int flags)
 {
     UpdateFields_00ce29e0();
 
@@ -88,7 +88,8 @@ static inline float getTranslationError(const hkVector4& t)
 
 // For ragdoll mappings, warns if locked-translation bones are misaligned or if no bone in skeleton B has translation locked.
 // @fnv 0x00ce2ae0
-void ValidateRagdollMapping(hkaSkeletonMapperData* apMapperData)
+// src: XBOX_RETAIL_PDB 0x829bdac0
+void hkaSkeletonMapper_checkMapping(hkaSkeletonMapperData* apMapperData)
 {
     if (apMapperData->m_eMappingType == hkaSkeletonMapperData::HK_RAGDOLL_MAPPING)
     {

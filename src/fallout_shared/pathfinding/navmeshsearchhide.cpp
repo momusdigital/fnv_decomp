@@ -49,7 +49,7 @@ void NavMeshSearchHide::SetNodeData(SearchNode* apNode, NavMesh* apNavMesh, unsi
 {
     reinterpret_cast<A9F60Entry*>(apNode)->m_pMesh = apNavMesh;
     reinterpret_cast<A9F60Entry*>(apNode)->m_usNode = aiTriangle;
-    NiPoint3 kPos4 = apNavMesh->FUN_00558220(aiTriangle);
+    NiPoint3 kPos4 = apNavMesh->NavMesh_GetCenter(aiTriangle);
     reinterpret_cast<A9F60Entry*>(apNode)->m_fVectorY = kPos4.x;
     reinterpret_cast<A9F60Entry*>(apNode)->m_fVectorZ = kPos4.y;
     reinterpret_cast<A9F60Entry*>(apNode)->m_fScalarPart = kPos4.z;
@@ -89,9 +89,9 @@ struct NavSearchNodeList
 
 struct FloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern FloatSetting g_setting_011d6ef0;
+extern FloatSetting fPathingLargeActorRadius; // src: XBOX_RETAIL_PDB 0x830200fc (old: g_setting_011d6ef0)
 
 extern "C" TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int auiFormId);
 
@@ -100,10 +100,10 @@ struct DoorCheck
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     DoorCheck(TESForm* pkForm);
     ~DoorCheck();
-    bool FUN_00502450(void* apActorLockData, TESForm* apDoorRef, bool* abOutMustPick);
+    bool DoorLock_CanActorUnlockDoorLock(void* apActorLockData, TESForm* apDoorRef, bool* abOutMustPick);
 };
 
-float __cdecl BSMAX_00404010(float fA, float fB);
+float __cdecl BSMAX_2(float fA, float fB);
 
 // @fnv 0x006aa000
 // pdb: NavMeshSearchHide::GetNodeConnections | NavMeshSearchHide.obj | retail, vtable slot, high
@@ -111,7 +111,7 @@ float __cdecl BSMAX_00404010(float fA, float fB);
 // pdb locals: aCurrentLocation, i, potherMesh, iotherEdge, usotherTri, fpositionalPenalty, fdoorMultiplier, fdistToThreat, pextra, toThreat, fcost, pnode, ftoThreatLength, nodeCenter, fnodescore, fdirectionalPenalty, nodeToNode, fnodeToNodeLength, doorID, pdoor, doorLock, bmustPick, lockData
 bool NavMeshSearchHide::ExpandNeighbors(NavSearchNodeInfo* apNode, NavSearchNodeList* apRetNodes)
 {
-    NiPoint3 kPosX = apNode->FUN_0045cd60() ? apNode->m_kRef.FastNavMeshTriLocation_GetLocation() : reinterpret_cast<PathingRequest*>(m_pActor)->GetOffsetC().FUN_005c3420();
+    NiPoint3 kPosX = apNode->FUN_0045cd60() ? apNode->m_kRef.FastNavMeshTriLocation_GetLocation() : reinterpret_cast<PathingRequest*>(m_pActor)->GetOffsetC().PathingLocation_GetLocation();
     for (int i9 = 0; i9 < 3; i9++)
     {
         NavMesh* pMesh5;
@@ -123,30 +123,30 @@ bool NavMeshSearchHide::ExpandNeighbors(NavSearchNodeInfo* apNode, NavSearchNode
             if (pEdgeWork && *pEdgeWork == 1)
                 continue;
             float fMultY = 1.0f;
-            if (pMesh5->FUN_005582f0(usTriZ)->FUN_00691140(0x1000))
+            if (pMesh5->NavMesh_GetTriangle(usTriZ)->NavMeshTriangle_GetFlag(0x1000))
             {
                 if (reinterpret_cast<PathingRequest*>(m_pActor)->FUN_0073cb80())
                     continue;
                 else
                 {
-                    unsigned int uiFormIDOut = *pMesh5->FUN_00699af0(usTriZ);
+                    unsigned int uiFormIDOut = *pMesh5->NavMesh_RemoveObstacle(usTriZ);
                     TESForm* pForm2 = TESForm_GetFormByNumericID(uiFormIDOut);
                     if (pForm2)
                     {
                         DoorCheck kCheck_2(pForm2);
                         void* pSource_2 = reinterpret_cast<PathingRequest*>(unk2058)->GetActorLockData();
                         bool bResultZ;
-                        if (!kCheck_2.FUN_00502450(pSource_2, pForm2, &bResultZ))
+                        if (!kCheck_2.DoorLock_CanActorUnlockDoorLock(pSource_2, pForm2, &bResultZ))
                             continue;
                         if (static_cast<TESObjectDOOR*>(static_cast<TESObjectREFR*>(pForm2)->GetObjectReference())->IsTeleportDoor())
                             fMultY = 100.0f;
                     }
                 }
             }
-            if (reinterpret_cast<PathingRequest*>(m_pActor)->GetFloatAtOffset68() > *g_setting_011d6ef0.Setting_Float_00403e20() &&
-                pMesh5->FUN_005582f0(usTriZ)->FUN_00691140(0x10))
+            if (reinterpret_cast<PathingRequest*>(m_pActor)->GetFloatAtOffset68() > *fPathingLargeActorRadius.Setting_Float_2() &&
+                pMesh5->NavMesh_GetTriangle(usTriZ)->NavMeshTriangle_GetFlag(0x10))
                 continue;
-            NiPoint3 kCenterTmp = pMesh5->FUN_00558220(usTriZ);
+            NiPoint3 kCenterTmp = pMesh5->NavMesh_GetCenter(usTriZ);
             NiPoint3 kDeltaW = kCenterTmp.SubtractIntoVector(kPosX);
             float fCost_ = kDeltaW.NiPoint3_XYLength() * fMultY + apNode->m_fCost;
             float fExtraZ = 0.0f;
@@ -154,7 +154,7 @@ bool NavMeshSearchHide::ExpandNeighbors(NavSearchNodeInfo* apNode, NavSearchNode
                 fExtraZ = reinterpret_cast<const PathingRequest*>(m_pActor)->GetString()->GetAvoidanceAtPoint(kCenterTmp);
             float fDist6 = kCenterTmp.SubtractIntoVector(ThreatLocation).NiPoint3_XYLength();
             float fNearOut = 1.0f - fDist6 / 512.0;
-            fExtraZ += BSMAX_00404010(fNearOut, 0.0f);
+            fExtraZ += BSMAX_2(fNearOut, 0.0f);
             NiPoint3 kToTargetWork = ThreatLocation.SubtractIntoVector(kPosX);
             float fDot_2 = kToTargetWork.DotProduct(kDeltaW);
             float fLenA_2 = kToTargetWork.FUN_00457990();
@@ -163,10 +163,10 @@ bool NavMeshSearchHide::ExpandNeighbors(NavSearchNodeInfo* apNode, NavSearchNode
                 fDot_2 = 0.0f;
             else
                 fDot_2 = fDot_2 / (fLenA_2 * fLenBY);
-            fExtraZ += BSMAX_00404010(fDot_2, 0.0f);
+            fExtraZ += BSMAX_2(fDot_2, 0.0f);
             fCost_ = (1.0f + fExtraZ) * fCost_;
             NavSearchNode* pNode;
-            switch (FUN_006a7e00(GetKeyForNode_006a94f0(reinterpret_cast<NavMeshStandIn*>(pMesh5), usTriZ, fCost_, &pNode)))
+            switch (AStarSearch_GetOrCreateAStarNode(NavMeshSearchFlee_GetKeyForNode(reinterpret_cast<NavMeshStandIn*>(pMesh5), usTriZ, fCost_, &pNode)))
             {
             case 0:
                 SetNodeData(reinterpret_cast<SearchNode*>(pNode), pMesh5, usTriZ);
@@ -186,7 +186,7 @@ bool NavMeshSearchHide::ExpandNeighbors(NavSearchNodeInfo* apNode, NavSearchNode
 struct HideRequestTargetAccess
 {
     PathingLocation* hkpAabbPhantom_getAabb();
-    float FUN_00885bd0();
+    float CombatController_GetRunSpeedMult();
 };
 
 struct InfoF
@@ -219,7 +219,7 @@ int NavMeshSearchHide::BuildNodePath(ActorX* apRequest, TriRef20* aStartNode, Pa
     m_pActor = apRequest;
     StartNode = *aStartNode;
 
-    NiPoint3 kActorPos5 = reinterpret_cast<PathingRequest*>(apRequest)->GetOffsetC().FUN_005c3420();
+    NiPoint3 kActorPos5 = reinterpret_cast<PathingRequest*>(apRequest)->GetOffsetC().PathingLocation_GetLocation();
     AvoidNodeCenter = DAT_011f426c;
     fDistanceUpperBound = 0.0f;
     if (reinterpret_cast<const PathingRequest*>(m_pActor)->GetString())
@@ -230,7 +230,7 @@ int NavMeshSearchHide::BuildNodePath(ActorX* apRequest, TriRef20* aStartNode, Pa
     InfoF kInfo3;
     kInfo3.m_pMesh = reinterpret_cast<NavMesh*>(aStartNode->m_pMesh);
     kInfo3.m_usTri = aStartNode->m_usTri;
-    NiPoint3 kTmp_2 = kInfo3.m_pMesh->FUN_00558220(kInfo3.m_usTri);
+    NiPoint3 kTmp_2 = kInfo3.m_pMesh->NavMesh_GetCenter(kInfo3.m_usTri);
     kInfo3.m_fVectorY = kTmp_2.x;
     kInfo3.m_fVectorZ = kTmp_2.y;
     kInfo3.m_fScalarPart = kTmp_2.z;
@@ -241,11 +241,11 @@ int NavMeshSearchHide::BuildNodePath(ActorX* apRequest, TriRef20* aStartNode, Pa
     float fVal6 = fDistanceUpperBound - kDiff.FUN_00457990();
     BSClamp_float(&fVal6, 0.0f, fDistanceUpperBound);
 
-    FUN_006a7c90(GetKeyForNode_006a94f0(reinterpret_cast<MeshX*>(kInfo3.m_pMesh), kInfo3.m_usTri), &kInfo3, fVal6);
+    AStarSearch_AddStartNode(NavMeshSearchFlee_GetKeyForNode(reinterpret_cast<MeshX*>(kInfo3.m_pMesh), kInfo3.m_usTri), &kInfo3, fVal6);
 
-    ThreatLocation = reinterpret_cast<HideRequestTargetAccess*>(m_pActor)->hkpAabbPhantom_getAabb()->FUN_005c3420();
+    ThreatLocation = reinterpret_cast<HideRequestTargetAccess*>(m_pActor)->hkpAabbPhantom_getAabb()->PathingLocation_GetLocation();
 
-    FUN_006a7d60(apReturnNodeArray, apReturnLinkArray, 1);
+    AStarSearch_Search(apReturnNodeArray, apReturnLinkArray, 1);
     return !apReturnNodeArray->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
 }
 
@@ -289,7 +289,7 @@ bool NavMeshSearchHide::IsGoalNode(NavData6aa4* apNode)
 
     NiPoint3 kPos = apNode->m_kRef.FastNavMeshTriLocation_GetLocation();
     float aFLength = ThreatLocation.SubtractIntoVector(kPos).NiPoint3_XYLength();
-    if (aFLength < reinterpret_cast<HideRequestTargetAccess*>(m_pkActor)->FUN_00885bd0())
+    if (aFLength < reinterpret_cast<HideRequestTargetAccess*>(m_pkActor)->CombatController_GetRunSpeedMult())
         return false;
 
     NavMesh* pkMesh6 = pkList->m_pkMesh;
@@ -314,13 +314,13 @@ bool NavMeshSearchHide::IsGoalNode(NavData6aa4* apNode)
     return fDist_2 <= DAT_01012060;
 }
 
-extern int DAT_0106b7dc;
+extern int NavMeshSearchHide_vftable; // src: EXE 0x0106b7dc (old: DAT_0106b7dc)
 
 // @fnv 0x006a9d60
 // src: XBOX_DEBUG_PDB 0x006a9d60
 // pdb: NavMeshSearchHide::~NavMeshSearchHide | NavMeshSearchHide.obj | debug, call graph, high
 void NavMeshSearchHide::NavMeshSearchHide_dtor()
 {
-    *reinterpret_cast<void**>(this) = &DAT_0106b7dc;
-    NavMeshSearch::FUN_006a6b00();
+    *reinterpret_cast<void**>(this) = &NavMeshSearchHide_vftable;
+    NavMeshSearch::NavMeshSearch_Destructor();
 }

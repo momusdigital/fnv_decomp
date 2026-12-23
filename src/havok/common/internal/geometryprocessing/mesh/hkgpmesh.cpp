@@ -112,9 +112,9 @@ public:
     MeshPacketCallLocal_00e16e50* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(MeshPacketCallLocal_00e16e50* vector);
     void __thiscall SetQuaternionComponentsFromVector(const MeshPacketCallLocal_00e16e50* vector);
-    MeshPacketCallLocal_00e16e50& ComputeValue_00e531a0(int parameter);
-    MeshPacketCallLocal_00e16e50 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    MeshPacketCallLocal_00e16e50& hkaNURBS_Point_OperatorAddAssign(int parameter);
+    MeshPacketCallLocal_00e16e50 hkaNURBS_Point_OperatorAdd(int parameter);
+    void hkQuaternion_normalize_2();
 
     void operator=(const MeshPacketCallLocal_00e16e50& vector);
     float& operator()(int index);
@@ -217,35 +217,36 @@ void FUN_00e12140_cls::hkgpMesh_setPartIdsAsPlaneIndices()
 }
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010eadfc;
+extern int hkGskShape_vftable; // src: EXE 0x010eadfc (old: DAT_010eadfc)
 
-struct FUN_00e22450 {
+struct hkGskShape_View { // src: XBOX_RETAIL_PDB 0x82b2f318 (old: FUN_00e22450)
     void* m_p;
-    FUN_00e22450(char f);
+    hkGskShape_View(char f);
 };
 
-// Constructor that sets m_p to DAT_010eadfc and, if bit 0 of f is set, calls Deallocate on this.
+// Constructor that sets m_p to hkGskShape_vftable and, if bit 0 of f is set, calls Deallocate on this.
 // @fnv 0x00e22450
+// src: XBOX_RETAIL_PDB 0x82b2f318
 // pdb: hkGskShape::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00e22450::FUN_00e22450(char acFlags)
+hkGskShape_View::hkGskShape_View(char acFlags)
 {
-    m_p = &DAT_010eadfc;
+    m_p = &hkGskShape_vftable;
     if (acFlags & 1)
         Deallocate(this);
 }
 
-struct FUN_00e234e0_ { void FreeAllItems(); };
-struct FUN_00e238e0_ {
-    void ProcessState_00e238e0();
+struct hkgpAbstractMeshDefinitions_List_View3 { void FreeAllItems(); };
+struct hkgpAbstractMesh_View3 { // src: XBOX_RETAIL_PDB 0x82b30d30 (old: FUN_00e238e0_)
+    void reset();
 };
 // @fnv 0x00e238e0
-// src: GUESS 0x00e238e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b30d30
 // pdb: hkgpAbstractMesh<hkgpMeshBase::Edge,hkgpMeshBase::Vertex,hkgpMeshBase::Triangle,hkContainerHeapAllocator>::reset | hkgpMesh.obj | retail, vtable slot, high
-void FUN_00e238e0_::ProcessState_00e238e0()
+void hkgpAbstractMesh_View3::reset()
 {
-    ((FUN_00e234e0_*)((char*)this + 8))->FreeAllItems();
-    ((FUN_00e234e0_*)((char*)this + 0x20))->FreeAllItems();
+    ((hkgpAbstractMeshDefinitions_List_View3*)((char*)this + 8))->FreeAllItems();
+    ((hkgpAbstractMeshDefinitions_List_View3*)((char*)this + 0x20))->FreeAllItems();
 }
 
 void __cdecl ProcessEntries();
@@ -301,18 +302,18 @@ struct S_00e120e0_Shape
     virtual void v2();
     virtual S_00e120e0_Vec GetData();
 };
-struct S_00e120e0_Collector
+struct hkgpMesh_CollideShapeTriangle_View2 // src: EXE 0x010eada8 (old: S_00e120e0_Collector)
 {
     float m_fValue;
     int m_iFilter;
     S_00e120e0_Shape* m_pShape;
     bool m_bHit;
     bool m_bFlag;
-    S_00e120e0_Collector(float fValue, int iFilter, S_00e120e0_Shape* pShape, bool bFlag)
+    hkgpMesh_CollideShapeTriangle_View2(float fValue, int iFilter, S_00e120e0_Shape* pShape, bool bFlag)
         { m_fValue = fValue; m_iFilter = iFilter; m_bHit = false; m_pShape = pShape; m_bFlag = bFlag; }
     virtual void Add();
 };
-void __cdecl AabbTree_ProcessIfPresent_00d1d570(void* pWorld, const S_00e120e0_Vec& kData, S_00e120e0_Collector* pCollector);
+void __cdecl hkAabbTreeQueryUtils_queryAabb(void* pWorld, const S_00e120e0_Vec& kData, hkgpMesh_CollideShapeTriangle_View2* pCollector);
 struct S_00e120e0
 {
     int unk00;
@@ -340,8 +341,8 @@ struct S_00e120e0
 // pdb locals: cst
 bool S_00e120e0::TestShapeHit(S_00e120e0_Shape* pShape, float fValue, bool bFlag)
 {
-    S_00e120e0_Collector kCollector(fValue, unk38, pShape, bFlag);
-    AabbTree_ProcessIfPresent_00d1d570(&unk40, pShape->GetData(), &kCollector);
+    hkgpMesh_CollideShapeTriangle_View2 kCollector(fValue, unk38, pShape, bFlag);
+    hkAabbTreeQueryUtils_queryAabb(&unk40, pShape->GetData(), &kCollector);
     return kCollector.m_bHit;
 }
 
@@ -404,9 +405,9 @@ struct VectorArray {MeshPacketCallLocal_00e16e50* data; int size; int capacity;
  
 };
 struct Options {unsigned int unk00,unk04; unsigned char flag08,flag09,flag0a,flag0b; unsigned int unk0c; __declspec(nothrow) void hkgpConvexHull_BuildConfig_BuildConfig();};
-struct FUN_00d76ca0 {__declspec(nothrow) virtual ~FUN_00d76ca0(); unsigned short memorySize,referenceCount; int unk08,unk0c,unk10;
- __declspec(nothrow) FUN_00d76ca0();
- static void* allocate(Allocator& heap,unsigned int bytes) { void* memory=heap.allocate(bytes); ((FUN_00d76ca0*)memory)->memorySize=(unsigned short)bytes; return memory;}
+struct hkgpConvexHull_View2 {__declspec(nothrow) virtual ~hkgpConvexHull_View2(); unsigned short memorySize,referenceCount; int unk08,unk0c,unk10;
+ __declspec(nothrow) hkgpConvexHull_View2();
+ static void* allocate(Allocator& heap,unsigned int bytes) { void* memory=heap.allocate(bytes); ((hkgpConvexHull_View2*)memory)->memorySize=(unsigned short)bytes; return memory;}
  static void* operator new(unsigned int bytes) {return allocate(meshHeap(hkMemoryRouter_getInstance()),bytes);}
  __declspec(nothrow) void hkgpConvexHull_build(MeshPacketCallLocal_00e16e50*,int,const Options&);
  __declspec(nothrow) int GetInnerField1A8();
@@ -469,12 +470,12 @@ unsigned int unkd4;
 unsigned int unkd8;
 unsigned int unkdc;
 unsigned int unke0;
-FUN_00d76ca0* builder;
+hkgpConvexHull_View2* builder;
  __declspec(nothrow) void ReleaseSubobject();
  __declspec(nothrow) void hkgpMesh_fetchPositions(VectorArray&);
  bool BuildHull();
 };
-// Calls ReleaseSubobject, then if count>3 builds a FUN_00d76ca0 from the vertices with options flag09=0/flag0a=1, returning false if FUN_00d74e10()!=3.
+// Calls ReleaseSubobject, then if count>3 builds a hkgpConvexHull_View2 from the vertices with options flag09=0/flag0a=1, returning false if FUN_00d74e10()!=3.
 // @fnv 0x00e13750
 // pdb: hkgpMesh::rebuildConvexHull | hkgpMesh.obj | retail, object-file run extension, low
 // pdb locals: points, config
@@ -482,7 +483,7 @@ bool Hull::BuildHull() {
  ReleaseSubobject();
  if(count>3) {
   Options options; options.hkgpConvexHull_BuildConfig_BuildConfig(); options.flag09=0; options.flag0a=1;
-  builder=new FUN_00d76ca0;
+  builder=new hkgpConvexHull_View2;
   VectorArray vertices;
   hkgpMesh_fetchPositions(vertices);
   builder->hkgpConvexHull_build(vertices.data,vertices.size,options);
@@ -507,7 +508,7 @@ struct CharBuffer
     char* begin;
     char* end;
     unsigned int capacity;
-    void FUN_00cb1600(char*, unsigned int);
+    void hkErrStream_Constructor(char*, unsigned int);
     CharBuffer* ProcessAndReturnValue_00cc01c0(const char*);
     CharBuffer* WriteInt(int);
     void FUN_00cc00e0();
@@ -519,9 +520,9 @@ struct ErrorReporter
     virtual void unused2();
     virtual int Report(int, unsigned int, const char*, const char*, int);
 };
-extern ErrorReporter* DAT_01268360;
+extern ErrorReporter* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
-// Calls FUN_00e230f0(1); if report is set and an error is returned, builds a message and reports it via DAT_01268360, returning whether the error is zero.
+// Calls FUN_00e230f0(1); if report is set and an error is returned, builds a message and reports it via hkSingleton_s_instance_2, returning whether the error is zero.
 // @fnv 0x00e14b30
 // src: XBOX_RETAIL_PDB 0x00e14b30
 // pdb: hkgpMesh::hasValidTopology | hkgpMesh.obj | retail, string-set bridge, high
@@ -535,9 +536,9 @@ bool __stdcall hkgpMesh_hasValidTopology(bool raiseError)
         CharBuffer message;
         unsigned int storage[128];
         char* text = reinterpret_cast<char*>(storage);
-        message.FUN_00cb1600(text, 512);
+        message.hkErrStream_Constructor(text, 512);
         message.ProcessAndReturnValue_00cc01c0(DAT_010eaf08)->WriteInt(error)->ProcessAndReturnValue_00cc01c0(DAT_0103d078);
-        if (DAT_01268360->Report(3, 0x4c5c2afa, text, DAT_010eaeb4, 0xb29))
+        if (hkSingleton_s_instance_2->Report(3, 0x4c5c2afa, text, DAT_010eaeb4, 0xb29))
             __debugbreak();
         message.FUN_00cc00e0();
     }
@@ -561,7 +562,7 @@ struct FUN_00e14fe0_node {
     void* m_pKey34;
 };
 
-struct FUN_00e14fe0_cls {
+struct hkgpMesh_View10 { // src: XBOX_RETAIL_PDB 0x82b1fe78 (old: FUN_00e14fe0_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -636,7 +637,7 @@ struct FUN_00e14fe0_cls {
 // src: HAVOK_LIB 0x00e14fe0
 // pdb: hkgpMesh::removePlaneTriangles | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: id
-void FUN_00e14fe0_cls::hkgpMesh_removePlaneTriangles(void* id)
+void hkgpMesh_View10::hkgpMesh_removePlaneTriangles(void* id)
 {
     FUN_00e14fe0_node* p = m_pHead2c;
     while (p) {
@@ -648,7 +649,7 @@ void FUN_00e14fe0_cls::hkgpMesh_removePlaneTriangles(void* id)
     m_b101 = 0;
 }
 
-extern int DAT_01268370;
+extern int hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 struct ArrayHeader {
     void* m_pData;
@@ -672,7 +673,7 @@ struct Builder {
     void hkgpConvexHull_generateGeometry(int inputs, ArrayPair* geometry) throw();
 };
 
-struct FUN_00e1d900_cls {
+struct hkgpMesh_View15 { // src: XBOX_RETAIL_PDB 0x82b29a58 (old: FUN_00e1d900_cls)
     void hkgpMesh_appendFromGeometry(ArrayPair* apPair, int* xform, int partId) throw();
     void hkgpMesh_appendFromConvexHull(Builder* hull);
 };
@@ -682,11 +683,11 @@ struct FUN_00e1d900_cls {
 // pdb: hkgpMesh::appendFromConvexHull | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: hull
 // pdb locals: geom
-void FUN_00e1d900_cls::hkgpMesh_appendFromConvexHull(Builder* hull)
+void hkgpMesh_View15::hkgpMesh_appendFromConvexHull(Builder* hull)
 {
     ArrayPair kPair;
     hull->hkgpConvexHull_generateGeometry(0, &kPair);
-    hkgpMesh_appendFromGeometry(&kPair, &DAT_01268370, -1);
+    hkgpMesh_appendFromGeometry(&kPair, &hkTransformIdentity, -1);
 }
 
 struct QueryObject { virtual void First(); virtual float Evaluate(int first, int second, int mode); int IsBelowThreshold(int shapeA, int shapeB, float minDist); };
@@ -713,7 +714,7 @@ struct hkErrorE {
     virtual void v2();
     virtual int message(int type, int id, const char* desc, const char* file, int line);
 };
-extern hkErrorE* DAT_01268360;
+extern hkErrorE* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 extern const char s_10eae6c[];
 extern const char s_10eae18[];
 
@@ -728,7 +729,7 @@ void __stdcall hkGskShape_convertVertexIdsToVertices(int ids, int numVerts, int 
     int buf[0x80];
     os.Init(buf, 0x200);
     os.Put(s_10eae6c);
-    if (DAT_01268360->message(3, 0x50cc4da8, (const char*)buf, s_10eae18, 0x2c))
+    if (hkSingleton_s_instance_2->message(3, 0x50cc4da8, (const char*)buf, s_10eae18, 0x2c))
         __debugbreak();
     os.Finish();
 }
@@ -758,7 +759,7 @@ struct S_00e22580_Tester {
     virtual void v1();
     virtual bool Test(S_00e22580_Wrap* a, S_00e22580_Wrap* b, float f);
 };
-struct S_00e22580_Self {
+struct hkgpMesh_PrismPolicy_View { // src: XBOX_RETAIL_PDB 0x82b2f4e0 (old: S_00e22580_Self)
     int unk0;
     int m_iWordAt04;
     int m_8;
@@ -770,7 +771,7 @@ struct S_00e22580_Self {
 // pdb: hkgpMesh::PrismPolicy::addHit | hkgpMesh.obj | retail, vtable slot, high
 // pdb params: a, b
 // pdb locals: shapeA, shapeB
-bool S_00e22580_Self::TrianglesShareItem(S_00e22580_Obj* a, S_00e22580_Obj* b)
+bool hkgpMesh_PrismPolicy_View::TrianglesShareItem(S_00e22580_Obj* a, S_00e22580_Obj* b)
 {
     S_00e22580_Tri* p = a->m_20;
     S_00e22580_Tri* q = b->m_20;
@@ -1145,7 +1146,7 @@ namespace fnv_00e23d70 {
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
-struct S_00e23d70_Array { // distinct from hkArrayBase: own cleanup 0x00e23d70 frees pointed-to 0x488-byte blocks before the storage.
+struct hkGeometryProcessing_PoolAllocator_View10 { // distinct from hkArrayBase: own cleanup 0x00e23d70 frees pointed-to 0x488-byte blocks before the storage.
     void** m_data;
     int m_iElementCount;
     int m_iCapacityState;
@@ -1160,13 +1161,13 @@ struct S_00e23d70_Array { // distinct from hkArrayBase: own cleanup 0x00e23d70 f
         m_iCapacityState = 0x80000000;
     }
 
-    void ProcessEntries_00e23d70();
+    void hkGeometryProcessing_PoolAllocator_Destructor();
 };
 
 // @fnv 0x00e23d70
-// src: GUESS 0x00e23d70 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b31338 (confidence: medium)
 // pdb: hkGeometryProcessing::PoolAllocator<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,32,hkContainerHeapAllocator>::~PoolAllocator<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,32,hkContainerHeapAllocator> | hkgpMesh.obj | retail, object-file run extension, low
-void S_00e23d70_Array::ProcessEntries_00e23d70()
+void hkGeometryProcessing_PoolAllocator_View10::hkGeometryProcessing_PoolAllocator_Destructor()
 {
     for (int i = 0; i < m_iElementCount; i++) {
         void* block = m_data[i];
@@ -1463,11 +1464,12 @@ struct CpuObject {
     unsigned int unk00;
     unsigned short size;
     void hkgpMesh_dtor();
-    CpuObject* FUN_00e24f70(unsigned int flags);
+    CpuObject* hkgpMesh_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00e24f70
+// src: XBOX_RETAIL_PDB 0x82b32cc0
 // pdb: hkgpMesh::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00e24f70(unsigned int flags)
+CpuObject* CpuObject::hkgpMesh_ScalarDeletingDestructor(unsigned int flags)
 {
     hkgpMesh_dtor();
     if (flags & 1) {
@@ -1515,20 +1517,20 @@ struct S_00e25f00_Elem {
     int unk8;
 };
 
-struct S_00e25f00 {
+struct hkGeometryProcessing_HashTable_View2 { // src: XBOX_RETAIL_PDB 0x82b345f8 (old: S_00e25f00)
     S_00e25f00_ArrayLocalForm<S_00e25f00_ArrayLocalForm<S_00e25f00_Elem> > m_arrays;
     int unkC;
-    S_00e25f00* hkGeometryProcessing_HashTable_hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_EdgeDataBox_hkContainerHeapAllocator_ScalarDtor(unsigned int flags);
+    hkGeometryProcessing_HashTable_View2* hkGeometryProcessing_HashTable_hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_EdgeDataBox_hkContainerHeapAllocator_ScalarDtor(unsigned int flags);
 };
 
 // @fnv 0x00e25f00
 // src: XBOX_RETAIL_PDB 0x00e25f00
 // pdb: hkGeometryProcessing::HashTable<hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::EdgeDataBox,hkContainerHeapAllocator>::`scalar deleting destructor' | hkgpMesh.obj | retail, object-file gap fill, high
-S_00e25f00* S_00e25f00::hkGeometryProcessing_HashTable_hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_EdgeDataBox_hkContainerHeapAllocator_ScalarDtor(unsigned int flags)
+hkGeometryProcessing_HashTable_View2* hkGeometryProcessing_HashTable_View2::hkGeometryProcessing_HashTable_hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_EdgeDataBox_hkContainerHeapAllocator_ScalarDtor(unsigned int flags)
 {
     m_arrays._clearAndDeallocate(hkMemoryRouter::getInstance().heap());
     if (flags & 1)
-        hkMemoryRouter::getInstance().heap().blockFree(this, sizeof(S_00e25f00));
+        hkMemoryRouter::getInstance().heap().blockFree(this, sizeof(hkGeometryProcessing_HashTable_View2));
     return this;
 }
 
@@ -1568,7 +1570,7 @@ struct E25FB0Item {
     int unk1C;
 };
 
-struct E25FB0Mesh {
+struct hkgpTriangulatorType_View { // src: XBOX_RETAIL_PDB 0x82b342a0 (old: E25FB0Mesh)
     void hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setEdgeData(E25FB0Edge* edge, const int* data);
     void hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_restoreBothEdgeData(E25FB0Edge edge, const E25FB0Item* values);
 };
@@ -1577,7 +1579,7 @@ struct E25FB0Mesh {
 // src: XBOX_RETAIL_PDB 0x00e25fb0
 // pdb: hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::restoreBothEdgeData | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: edge, values
-void E25FB0Mesh::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_restoreBothEdgeData(E25FB0Edge edge, const E25FB0Item* values)
+void hkgpTriangulatorType_View::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_restoreBothEdgeData(E25FB0Edge edge, const E25FB0Item* values)
 {
     for (int i = 0; i < 2; i++) {
         if (values[i].m_enabled)
@@ -1722,7 +1724,7 @@ struct S_00e12920_Node {
     int unk04, unk08, unk0C, unk10;
     unsigned int flags[3];
 };
-struct S_00e12920 {
+struct hkgpMesh_View28 { // src: XBOX_RETAIL_PDB 0x82b1e1c0 (confidence: medium) (old: S_00e12920)
     int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28;
     S_00e12920_Node* head;
     bool hkgpMesh_isClosedManifold();
@@ -1730,7 +1732,7 @@ struct S_00e12920 {
 // Returns false if any node in the linked list has a flags entry whose upper bits are all zero; otherwise returns true.
 // @fnv 0x00e12920
 // src: HAVOK_LIB 0x00e12920
-bool S_00e12920::hkgpMesh_isClosedManifold()
+bool hkgpMesh_View28::hkgpMesh_isClosedManifold()
 {
     for (S_00e12920_Node* n = head; n; n = n->next) {
         for (int i = 0; i < 3; i++) {
@@ -1840,7 +1842,7 @@ struct HkgpmeshListNodeView {
     int m_iKey;
 };
 
-struct FUN_00e14fa0_cls {
+struct hkgpMesh_View9 { // src: XBOX_RETAIL_PDB 0x82b1fe78 (old: FUN_00e14fa0_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -1916,7 +1918,7 @@ struct FUN_00e14fa0_cls {
 // src: HAVOK_LIB 0x00e14fa0
 // pdb: hkgpMesh::removePartTriangles | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: id
-void FUN_00e14fa0_cls::hkgpMesh_removePartTriangles(int id)
+void hkgpMesh_View9::hkgpMesh_removePartTriangles(int id)
 {
     HkgpmeshListNodeView* pNode = m_pHead;
     if (pNode != 0) {
@@ -1990,10 +1992,10 @@ struct __declspec(align(16)) HullTriangle {
 };
 
 struct HullTrianglePool {
-    HullTriangle* UpdateFields_00e241a0(HullTriangle* storage);
+    HullTriangle* hkgpAbstractMeshDefinitions_List_allocate(HullTriangle* storage);
 };
 
-struct FUN_00e19cf0_cls {
+struct hkgpMesh_View13 { // src: XBOX_RETAIL_PDB 0x82b26a98 (old: FUN_00e19cf0_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -2012,10 +2014,10 @@ struct FUN_00e19cf0_cls {
 // src: XBOX_RETAIL_PDB 0x00e19cf0
 // pdb: hkgpMesh::createTriangle | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: a, b, c
-HullTriangle* FUN_00e19cf0_cls::hkgpMesh_createTriangle(HullVertex* pVertexA, HullVertex* b, HullVertex* pVertexC)
+HullTriangle* hkgpMesh_View13::hkgpMesh_createTriangle(HullVertex* pVertexA, HullVertex* b, HullVertex* pVertexC)
 {
     HullTriangle local;
-    HullTriangle* t = m_kNodePool.UpdateFields_00e241a0(&local);
+    HullTriangle* t = m_kNodePool.hkgpAbstractMeshDefinitions_List_allocate(&local);
     t->m_30 = -1;
     { volatile int* q = &t->m_14; *q = 0; }
     { volatile int* q = &t->m_18; *q = 0; }
@@ -2032,10 +2034,10 @@ extern float DAT_010d51c4;
 extern double DAT_01021928;
 extern double DAT_010290b0;
 extern double DAT_0109cc78;
-extern int DAT_010eb000;
-extern int DAT_011bdee0;
-struct FUN_00d9c110_object {
-    void FUN_00d9c110();
+extern int hkgpMesh_vftable; // src: EXE 0x010eb000 (old: DAT_010eb000)
+extern int gIConvexOverlapImpl; // src: XBOX_RETAIL_PDB 0x83043010 (old: DAT_011bdee0)
+struct hkAabbTree_View10 { // src: XBOX_RETAIL_PDB 0x82a8e7e8 (old: FUN_00d9c110_object)
+    void hkAabbTree_Constructor();
     int unk40;
     int unk44;
     int unk48;
@@ -2069,14 +2071,14 @@ struct FUN_00d9c110_object {
     int unkb8;
     int unkbc;
 };
-struct FUN_00e1b750 {
+struct hkgpMesh_View14 { // src: XBOX_RETAIL_PDB 0x82b21d80 (old: FUN_00e1b750)
     int* vtable;
     short unk04; short active06;
     volatile int f08, f0c, f10, f14, f18; int unk1c;
     volatile int f20, f24, f28, f2c, f30; int unk34;
     int* ptr38;
     int unk3c;
-    FUN_00d9c110_object sub40;
+    hkAabbTree_View10 sub40;
     volatile int fc0, fc4, fc8, fcc, fd0, fd4, fd8, fdc, fe0; int unk_e4;
     int unke8;
     int unkec;
@@ -2086,12 +2088,13 @@ struct FUN_00e1b750 {
     int unkfc;
     int unk100;
     volatile float f104; float f108, f10c;
-    FUN_00e1b750();
+    hkgpMesh_View14();
     void ResetState();
 };
 // @fnv 0x00e1b750
+// src: XBOX_RETAIL_PDB 0x82b284e0
 // pdb: hkgpMesh::hkgpMesh | hkgpMesh.obj | retail, call graph (shared callers), high
-FUN_00e1b750::FUN_00e1b750() {
+hkgpMesh_View14::hkgpMesh_View14() {
     active06 = 1;
     f08 = 0;
     f0c = 0;
@@ -2103,8 +2106,8 @@ FUN_00e1b750::FUN_00e1b750() {
     f28 = 0x80000000;
     f2c = 0;
     f30 = 0;
-    vtable = &DAT_010eb000;
-    sub40.FUN_00d9c110();
+    vtable = &hkgpMesh_vftable;
+    sub40.hkAabbTree_Constructor();
     double initial = DAT_010d51c4;
     fc0 = 0;
     fc4 = 0;
@@ -2117,17 +2120,17 @@ FUN_00e1b750::FUN_00e1b750() {
     fe0 = 0x80000000;
     f104 = initial;
     double angle = DAT_01021928;
-    ptr38 = &DAT_011bdee0;
+    ptr38 = &gIConvexOverlapImpl;
     unk_e4 = 0;
     f108 = (float)sqrt(angle) * DAT_010290b0 * DAT_0109cc78 * 2.0f;
     f10c = 0.0f;
     ResetState();
 }
 
-class E21CE0Ostream {
+class hkErrStream_View22 { // src: XBOX_RETAIL_PDB 0x82984d30 (old: E21CE0Ostream)
 public:
-    E21CE0Ostream(void* buf, int bufSize);
-    E21CE0Ostream& operator<<(const char* str);
+    hkErrStream_View22(void* buf, int bufSize);
+    hkErrStream_View22& operator<<(const char* str);
     // hkOstream destructor body (Havok was built without EH): called explicitly
     void destroy();
 
@@ -2153,7 +2156,7 @@ extern E21CE0Error* g_E21CE0Error;
 int __cdecl ReportNotImplemented()
 {
     int buf[0x80];
-    E21CE0Ostream os(buf, sizeof(buf));
+    hkErrStream_View22 os(buf, sizeof(buf));
     os << "Not implemented";
     if (g_E21CE0Error->message(3, 0xcfa7dfcc, (const char*)buf,
             "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Common/Internal/GeometryProcessing/Mesh/hkgpMesh.h", 0x118))
@@ -2170,13 +2173,13 @@ struct VectorGroup { int unk00,unk04; VecData* first; VecData* second; VecData* 
 struct InputPacket { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; VectorGroup* group; };
 struct Triple { Components first,second,third; };
 int __cdecl hkGeometryProcessing_checkTrianglesIntersection(void*,const Triple*);
-struct FUN_00e22270_Class { int unk00; unsigned int flags; int unk08,unk0c,output; float hkgpMeshInternals_TriangleOverlap_addLeaf(InputPacket*); };
+struct hkgpMeshInternals_TriangleOverlap_View { int unk00; unsigned int flags; int unk08,unk0c,output; float hkgpMeshInternals_TriangleOverlap_addLeaf(InputPacket*); };
 // @fnv 0x00e22270
 // src: HAVOK_LIB 0x00e22270
 // pdb: hkgpMeshInternals::TriangleOverlap::addLeaf | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: leaf
 // pdb locals: v
-float FUN_00e22270_Class::hkgpMeshInternals_TriangleOverlap_addLeaf(InputPacket* leaf) {
+float hkgpMeshInternals_TriangleOverlap_View::hkgpMeshInternals_TriangleOverlap_addLeaf(InputPacket* leaf) {
  __declspec(align(16)) Triple values;
  VectorGroup* group=leaf->group;
  values.first.copy(group->first);
@@ -2195,7 +2198,7 @@ struct Target
     virtual void Forward(int a);
 };
 
-struct FUN_00e22470_cls
+struct IConvexOverlapImpl_ShapeBridge // src: XBOX_RETAIL_PDB 0x82b2f360 (old: FUN_00e22470_cls)
 {
     int unk00;
     Target* m_04;
@@ -2204,7 +2207,7 @@ struct FUN_00e22470_cls
 
 // @fnv 0x00e22470
 // src: HAVOK_LIB 0x00e22470
-void FUN_00e22470_cls::IConvexOverlapImpl_ShapeBridge_getSupportingVertex(int a)
+void IConvexOverlapImpl_ShapeBridge::IConvexOverlapImpl_ShapeBridge_getSupportingVertex(int a)
 {
     m_04->Forward(a);
 }
@@ -2213,7 +2216,7 @@ struct FUN_00e22970_Item {
     int m_data[12];
 };
 
-struct FUN_00e22970_Cls {
+struct hkArrayBase_View12 { // src: XBOX_RETAIL_PDB 0x82b2f9c0 (old: FUN_00e22970_Cls)
     FUN_00e22970_Item* m_pItems;
     int m_uiItemCount;
     int m_pRayCursor;
@@ -2221,12 +2224,12 @@ struct FUN_00e22970_Cls {
     void AppendItems(void* apArg1, const FUN_00e22970_Item* apSrc, int aCount);
 };
 
-void __cdecl hkArrayUtil__reserve(void* mem, FUN_00e22970_Cls* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserve(void* mem, hkArrayBase_View12* array, int numElem, int sizeElem);
 extern "C" void* __cdecl memcpy(void* apDst, const void* apSrc, unsigned int aCount);
 
 // Grows the item array if needed, copies aCount 0x30-byte items from apSrc to the end, and updates the count.
 // @fnv 0x00e22970
-void FUN_00e22970_Cls::AppendItems(void* apArg1, const FUN_00e22970_Item* apSrc, int aCount)
+void hkArrayBase_View12::AppendItems(void* apArg1, const FUN_00e22970_Item* apSrc, int aCount)
 {
     int newCount = m_uiItemCount + aCount;
     if ((m_pRayCursor & 0x3fffffff) < newCount) {
@@ -2295,7 +2298,7 @@ FUN_00e22c80_cls* FUN_00e22c80_cls::ComputeValue_00e22c80(unsigned int value, FU
     return this;
 }
 
-extern unsigned int DAT_01267e30;
+extern unsigned int hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern unsigned int DAT_01267e34;
 extern unsigned int DAT_01267e38;
 extern unsigned int DAT_01267e3c;
@@ -2304,7 +2307,7 @@ extern unsigned int DAT_0126ebf0;
 extern unsigned int DAT_0126ebe8;
 extern unsigned int DAT_0126ebec;
 
-struct FUN_00e22ca0_cls {
+struct hkgpMesh_Location { // src: XBOX_RETAIL_PDB 0x82b2fa78 (old: FUN_00e22ca0_cls)
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
@@ -2326,22 +2329,23 @@ struct FUN_00e22ca0_cls {
     unsigned int m_48;
     unsigned int m_4c;
     unsigned int m_50;
-    FUN_00e22ca0_cls();
+    hkgpMesh_Location();
 };
 
 // Initializes the object's fields from global defaults, sets m_40 to FLT_MAX, zeroes m_44/m_48, and copies the lazily-initialized globals into m_4c/m_50.
 // @fnv 0x00e22ca0
-FUN_00e22ca0_cls::FUN_00e22ca0_cls()
+// src: XBOX_RETAIL_PDB 0x82b2fa78
+hkgpMesh_Location::hkgpMesh_Location()
 {
-    this->m_00 = DAT_01267e30;
+    this->m_00 = hkVector4Zero;
     this->m_04 = DAT_01267e34;
     this->m_08 = DAT_01267e38;
     this->m_0c = DAT_01267e3c;
-    this->m_10 = DAT_01267e30;
+    this->m_10 = hkVector4Zero;
     this->m_14 = DAT_01267e34;
     this->m_18 = DAT_01267e38;
     this->m_1c = DAT_01267e3c;
-    this->m_20 = DAT_01267e30;
+    this->m_20 = hkVector4Zero;
     this->m_24 = DAT_01267e34;
     this->m_28 = DAT_01267e38;
     this->m_2c = DAT_01267e3c;
@@ -3187,7 +3191,7 @@ struct Holder
 
 FreeCtx* __cdecl AllocateChainedSlotBlock(void);
 
-class FUN_00e241a0_cls
+class hkgpAbstractMeshDefinitions_List_View4 // src: XBOX_RETAIL_PDB 0x82b319b0 (old: FUN_00e241a0_cls)
 {
 public:
     Holder* m_00;
@@ -3196,14 +3200,14 @@ public:
     PoolNode* m_0c;
     int m_10;
 
-    void UpdateFields_00e241a0(void* value);
+    void hkgpAbstractMeshDefinitions_List_allocate(void* value);
 };
 
 // @fnv 0x00e241a0
-// src: GUESS 0x00e241a0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b319b0
 // pdb: hkgpAbstractMeshDefinitions::List<hkgpMeshBase::Triangle,hkgpAbstractMeshDefinitions::List<hkgpMeshBase::Vertex,hkgpMeshBase::BaseVertex,hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator> >::Item,hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Triangle,32,hkContainerHeapAllocator> >::allocate | hkgpMesh.obj | retail, call graph, medium
 // pdb params: value
-void FUN_00e241a0_cls::UpdateFields_00e241a0(void* value)
+void hkgpAbstractMeshDefinitions_List_View4::hkgpAbstractMeshDefinitions_List_allocate(void* value)
 {
     FreeCtx* ctx = 0;
     if (m_04 == 0)
@@ -3234,7 +3238,7 @@ void FUN_00e241a0_cls::UpdateFields_00e241a0(void* value)
     m_0c = n;
 }
 
-struct FUN_00e247a0_cls {
+struct hkgpTriangulatorType_EdgeDataValue { // src: XBOX_RETAIL_PDB 0x82b32110 (confidence: medium) (old: FUN_00e247a0_cls)
     unsigned char m_00;
     unsigned char unk01;
     unsigned char unk02;
@@ -3242,14 +3246,14 @@ struct FUN_00e247a0_cls {
     char* m_04;
     unsigned int m_08;
     unsigned int m_0c;
-    FUN_00e247a0_cls* hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_EdgeDataValue_EdgeDataValue();
+    hkgpTriangulatorType_EdgeDataValue* hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_EdgeDataValue_EdgeDataValue();
 };
 extern "C" void _ReadWriteBarrier(void);
 
 // @fnv 0x00e247a0
 // src: HAVOK_LIB 0x00e247a0
-FUN_00e247a0_cls* FUN_00e247a0_cls::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_EdgeDataValue_EdgeDataValue() {
-    FUN_00e247a0_cls* self = this;
+hkgpTriangulatorType_EdgeDataValue* hkgpTriangulatorType_EdgeDataValue::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_EdgeDataValue_EdgeDataValue() {
+    hkgpTriangulatorType_EdgeDataValue* self = this;
     self->m_00 = 0;
     _ReadWriteBarrier();
     self->m_04 = (char*)self + 0x10;
@@ -3344,13 +3348,13 @@ static __declspec(noinline) void CC0280WriteString(CC0280Stream* sb, const char*
         sb->Write(s, iLen);
 }
 
-class CC0280Writer {
+class hkOstream_View5 { // src: XBOX_RETAIL_PDB 0x82997dc0 (old: CC0280Writer)
 public:
     int unk00;
     int unk04;
     CC0280Stream* m_pDataStream;
 
-    CC0280Writer& WriteInt(int i);
+    hkOstream_View5& WriteInt(int i);
 };
 
 // Formats iValue as a decimal string into a stack buffer and writes it to the stream via CC0280WriteString, returning *this.
@@ -3358,7 +3362,7 @@ public:
 // pdb: hkOstream::operator<< | hkOStream.obj | retail, call graph, high
 // pdb params: p
 // pdb locals: buf
-CC0280Writer& CC0280Writer::WriteInt(int i)
+hkOstream_View5& hkOstream_View5::WriteInt(int i)
 {
     // Word-typed scratch buffer (this Havok code was built without /GS, so no cookie on the stack buffer).
     unsigned int auiBuffer[0x2728 / 4];
@@ -3376,15 +3380,15 @@ CC0280Writer& CC0280Writer::WriteInt(int i)
 namespace fnvc_adapt { hkMemoryRouter* __cdecl hkMemoryRouter_getInstance(); }
 
 struct FUN_00d9be30_cls { int m_vptr; void UpdateState_00d9be30(); };
-struct FUN_00d9c010_cls { void ClearBuffers(); };
-struct FUN_00e23860_cls { void FreeAllBlocks(); };
+struct hkAabbTree_NodeManager_View2 { void ClearBuffers(); };
+struct hkgpAbstractMesh_View2 { void FreeAllBlocks(); };
 
-extern int DAT_010eb000;
-extern int DAT_010eaf50;
-extern int DAT_0102e388;
-extern int DAT_010d40a4;
+extern int hkgpMesh_vftable; // src: EXE 0x010eb000 (old: DAT_010eb000)
+extern int hkgpAbstractMesh_vftable; // src: EXE 0x010eaf50 (old: DAT_010eaf50)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkAabbTree_vftable; // src: EXE 0x010d40a4 (old: DAT_010d40a4)
 
-struct FUN_00e18a50_cls {
+struct hkgpMesh_View11 { // src: XBOX_RETAIL_PDB 0x82b21d80 (old: FUN_00e18a50_cls)
     int m_vptr00;
     int unk04;
     int unk08;
@@ -3451,9 +3455,9 @@ struct FUN_00e18a50_cls {
 // @fnv 0x00e18a50
 // src: XBOX_RETAIL_PDB 0x00e18a50
 // pdb: hkgpMesh::~hkgpMesh | hkgpMesh.obj | retail, object-file gap fill, high
-void FUN_00e18a50_cls::hkgpMesh_dtor()
+void hkgpMesh_View11::hkgpMesh_dtor()
 {
-    m_vptr00 = (int)&DAT_010eb000;
+    m_vptr00 = (int)&hkgpMesh_vftable;
     ResetState();
 
     hkMemoryRouter* pHolder = (hkMemoryRouter*)fnvc_adapt::hkMemoryRouter_getInstance();
@@ -3487,24 +3491,24 @@ void FUN_00e18a50_cls::hkgpMesh_dtor()
     FUN_00d9be30_cls* pSub40 = (FUN_00d9be30_cls*)&m_vptr40;
     m_cap3 = 0x80000000u;
 
-    pSub40->m_vptr = (int)&DAT_010d40a4;
+    pSub40->m_vptr = (int)&hkAabbTree_vftable;
     pSub40->UpdateState_00d9be30();
-    ((FUN_00d9c010_cls*)((char*)pSub40 + 0x1c))->ClearBuffers();
+    ((hkAabbTree_NodeManager_View2*)((char*)pSub40 + 0x1c))->ClearBuffers();
 
-    m_vptr00 = (int)&DAT_010eaf50;
-    FUN_00e234e0_* pSub20 = (FUN_00e234e0_*)&unk20;
+    m_vptr00 = (int)&hkgpAbstractMesh_vftable;
+    hkgpAbstractMeshDefinitions_List_View3* pSub20 = (hkgpAbstractMeshDefinitions_List_View3*)&unk20;
     pSub20->FreeAllItems();
-    ((FUN_00e23860_cls*)pSub20)->FreeAllBlocks();
+    ((hkgpAbstractMesh_View2*)pSub20)->FreeAllBlocks();
 
-    FUN_00e234e0_* pSub08 = (FUN_00e234e0_*)&unk08;
+    hkgpAbstractMeshDefinitions_List_View3* pSub08 = (hkgpAbstractMeshDefinitions_List_View3*)&unk08;
     pSub08->FreeAllItems();
-    ((FUN_00e23860_cls*)pSub08)->FreeAllBlocks();
+    ((hkgpAbstractMesh_View2*)pSub08)->FreeAllBlocks();
 
-    m_vptr00 = (int)&DAT_0102e388;
+    m_vptr00 = (int)&hkBaseObject_vftable;
 }
 
 namespace fnv_00e21e00 {
-extern int DAT_010eacf4;
+extern int hkgpMesh_IConvexOverlap_IConvexShape_vftable; // src: EXE 0x010eacf4 (old: DAT_010eacf4)
 
 
 
@@ -3512,18 +3516,19 @@ extern int DAT_010eacf4;
 
 namespace fnvc_adapt { hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw(); }
 
-struct FUN_00e21e00_cls {
+struct hkgpMesh_LineShape { // src: XBOX_RETAIL_PDB 0x82b2ecf8 (old: FUN_00e21e00_cls)
     int m_vptr;
 
-    FUN_00e21e00_cls* FUN_00e21e00(unsigned char acFlags);
+    hkgpMesh_LineShape* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // Sets the vtable pointer and, if bit 0 of acFlags is set, frees this object through the audio allocator.
 // @fnv 0x00e21e00
+// src: XBOX_RETAIL_PDB 0x82b2ecf8
 // pdb: hkgpMesh::LineShape::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
-FUN_00e21e00_cls* FUN_00e21e00_cls::FUN_00e21e00(unsigned char acFlags)
+hkgpMesh_LineShape* hkgpMesh_LineShape::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    m_vptr = (int)&DAT_010eacf4;
+    m_vptr = (int)&hkgpMesh_IConvexOverlap_IConvexShape_vftable;
     if (acFlags & 1) {
         hkMemoryRouter* pHolder = fnvc_adapt::hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -3542,16 +3547,17 @@ extern int DAT_010cd664;
 
 namespace fnvc_adapt { hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw(); }
 
-struct FUN_00e22d80_cls {
+struct hkgpMesh_CollideShapeTriangle { // src: XBOX_RETAIL_PDB 0x82b2fb70 (old: FUN_00e22d80_cls)
     int m_vptr;
 
-    FUN_00e22d80_cls* FUN_00e22d80(unsigned char acFlags);
+    hkgpMesh_CollideShapeTriangle* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // Sets the vtable pointer, then if bit 0 of acFlags is set, frees this object through the allocator obtained from FUN_00c85750.
 // @fnv 0x00e22d80
+// src: XBOX_RETAIL_PDB 0x82b2fb70
 // pdb: hkgpMesh::CollideShapeTriangle::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
-FUN_00e22d80_cls* FUN_00e22d80_cls::FUN_00e22d80(unsigned char acFlags)
+hkgpMesh_CollideShapeTriangle* hkgpMesh_CollideShapeTriangle::ScalarDeletingDestructor(unsigned char acFlags)
 {
     m_vptr = (int)&DAT_010cd664;
     if (acFlags & 1) {
@@ -3624,19 +3630,19 @@ namespace fnv_00e23af0 {
 
 namespace fnvc_adapt { hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw(); }
 
-struct FUN_00e23af0_cls {
+struct hkgpMeshInternals_Ring { // src: XBOX_RETAIL_PDB 0x82b31058 (old: FUN_00e23af0_cls)
     void* m_pData;
     unsigned int m_uCount;
     unsigned int m_uiObjectFlags;
 
-    FUN_00e23af0_cls* hkgpMeshInternals_Ring_ScalarDtor(unsigned char acFlags);
+    hkgpMeshInternals_Ring* hkgpMeshInternals_Ring_ScalarDtor(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
 // @fnv 0x00e23af0
 // src: XBOX_RETAIL_PDB 0x00e23af0
 // pdb: hkgpMeshInternals::Ring::`scalar deleting destructor' | hkgpMesh.obj | retail, object-file gap fill, high
-FUN_00e23af0_cls* FUN_00e23af0_cls::hkgpMeshInternals_Ring_ScalarDtor(unsigned char acFlags)
+hkgpMeshInternals_Ring* hkgpMeshInternals_Ring::hkgpMeshInternals_Ring_ScalarDtor(unsigned char acFlags)
 {
     hkMemoryRouter* pHolder = fnvc_adapt::hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -3659,14 +3665,14 @@ FUN_00e23af0_cls* FUN_00e23af0_cls::hkgpMeshInternals_Ring_ScalarDtor(unsigned c
 
 namespace fnv_00e23b50 {
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" void* DAT_010eaf50 __asm__("_DAT_010eaf50");
+extern "C++" void* hkgpAbstractMesh_vftable __asm__("_DAT_010eaf50");
 #else
-extern "C" void* DAT_010eaf50;
+extern "C" void* hkgpAbstractMesh_vftable; // src: EXE 0x010eaf50 (old: DAT_010eaf50)
 #endif
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" void* DAT_0102e388 __asm__("_DAT_0102e388");
+extern "C++" void* hkBaseObject_vftable __asm__("_DAT_0102e388");
 #else
-extern "C" void* DAT_0102e388;
+extern "C" void* hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 #endif
 
 
@@ -3715,12 +3721,12 @@ struct SpawnedObject {
 // pdb: hkgpAbstractMesh<hkgpMeshBase::Edge,hkgpMeshBase::Vertex,hkgpMeshBase::Triangle,hkContainerHeapAllocator>::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
 SpawnedObject* SpawnedObject::DestroySpawnedObject(unsigned char acFlags)
 {
-    m_vptr = (int)&DAT_010eaf50;
+    m_vptr = (int)&hkgpAbstractMesh_vftable;
     m_sub20.FreeAllItems();
     m_sub20.FreeAllBlocks();
     m_sub08.FreeAllItems();
     m_sub08.FreeAllBlocks();
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vftable;
     if (acFlags & 1) {
         hkMemoryRouter* pHolder = fnvc_adapt::hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -3822,11 +3828,11 @@ namespace fnv_00e27df0 {
 
 
 namespace fnvc_adapt { hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw(); }
-extern int DAT_010eb0e0;
-extern int DAT_010eb088;
-extern int DAT_0102e388;
+extern int hkgpTriangulatorType_vftable; // src: EXE 0x010eb0e0 (old: DAT_010eb0e0)
+extern int g_hkgpAbstractMesh_vftable; // src: EXE 0x010eb088 (old: DAT_010eb088)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
-struct FUN_00e27df0_sub10 {
+struct hkgpAbstractMeshDefinitions_List { // src: XBOX_RETAIL_PDB 0x82b30e98 (old: FUN_00e27df0_sub10)
     int unk00;
     int unk04;
     int unk08;
@@ -3844,7 +3850,7 @@ struct FUN_00e27df0_sub28 {
     int unk14;
 
     void hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_reset();
-    void ProcessEntries_00e23d70();
+    void hkGeometryProcessing_PoolAllocator_Destructor();
 };
 
 struct FUN_00e27df0_sub250 {
@@ -3853,13 +3859,13 @@ struct FUN_00e27df0_sub250 {
     void FUN_00e23c70();
 };
 
-struct FUN_00e27df0_cls {
+struct hkgpTriangulatorType_View3 { // src: XBOX_RETAIL_PDB 0x82b36668 (old: FUN_00e27df0_cls)
     int m_vptr00;
     unsigned short m_uSize;
     unsigned short m_u06;
     int m_vptr08;
     int unk0c;
-    FUN_00e27df0_sub10 m_sub10;
+    hkgpAbstractMeshDefinitions_List m_sub10;
     int unk1c;
     int unk20;
     int unk24;
@@ -3999,14 +4005,15 @@ struct FUN_00e27df0_cls {
     FUN_00e27df0_sub250 m_sub250;
 
     void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_reset(int createDomainTriangulation);
-    FUN_00e27df0_cls* FUN_00e27df0(unsigned char acFlags);
+    hkgpTriangulatorType_View3* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00e27df0
+// src: XBOX_RETAIL_PDB 0x82b370c8
 // pdb: hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
-FUN_00e27df0_cls* FUN_00e27df0_cls::FUN_00e27df0(unsigned char acFlags)
+hkgpTriangulatorType_View3* hkgpTriangulatorType_View3::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    m_vptr00 = (int)&DAT_010eb0e0;
+    m_vptr00 = (int)&hkgpTriangulatorType_vftable;
     hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_reset(1);
     m_sub250.FUN_00e23c70();
     hkMemoryRouter* pHolder = fnvc_adapt::hkMemoryRouter_getInstance();
@@ -4019,13 +4026,13 @@ FUN_00e27df0_cls* FUN_00e27df0_cls::FUN_00e27df0(unsigned char acFlags)
     m_pEntryData = 0;
     *(volatile unsigned int*)&m_uCapBits = 0x80000000u;
     FUN_00e27df0_sub28* pSub28 = &m_sub28;
-    *(volatile int*)&m_vptr08 = (int)&DAT_010eb088;
+    *(volatile int*)&m_vptr08 = (int)&g_hkgpAbstractMesh_vftable;
     pSub28->hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_reset();
-    pSub28->ProcessEntries_00e23d70();
+    pSub28->hkGeometryProcessing_PoolAllocator_Destructor();
     m_sub10.ProcessEntries();
     m_sub10.ClearAndFreeItems();
-    m_vptr08 = (int)&DAT_0102e388;
-    m_vptr00 = (int)&DAT_0102e388;
+    m_vptr08 = (int)&hkBaseObject_vftable;
+    m_vptr00 = (int)&hkBaseObject_vftable;
     if (acFlags & 1) {
         hkMemoryRouter* pHolder2 = fnvc_adapt::hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator2 = reinterpret_cast<hkMemoryAllocator*>(pHolder2->m_heap);
@@ -4183,20 +4190,20 @@ struct SceneSet {
     SceneBone* m_10;
 };
 
-void __cdecl hkAabbUtil_calcAabb_00cbeb70(void* v, int count, void* p);
+void __cdecl hkAabbUtil_calcAabb_2(void* v, int count, void* p);
 
 typedef unsigned int BufferAddress138;
-struct FUN_00e227f0_cls {
+struct hkgpMesh_PrismShape_View { // src: XBOX_RETAIL_PDB 0x82b2f850 (old: FUN_00e227f0_cls)
     unsigned int unk00;
     SceneSet* m_04;
-    void* ComputeValues_00e227f0(BufferAddress138 bufferAddress);
+    void* getBoundingBox(BufferAddress138 bufferAddress);
 };
 
 // @fnv 0x00e227f0
-// src: GUESS 0x00e227f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b2f850
 // pdb: hkgpMesh::PrismShape<1>::getBoundingBox | hkgpMesh.obj | retail, vtable slot, high
 // pdb locals: x
-void* FUN_00e227f0_cls::ComputeValues_00e227f0(BufferAddress138 bufferAddress) {
+void* hkgpMesh_PrismShape_View::getBoundingBox(BufferAddress138 bufferAddress) {
     __declspec(align(16)) SceneVec L[6];
     SceneSet* s = m_04;
     SceneBone* b = s->m_08;
@@ -4237,7 +4244,7 @@ void* FUN_00e227f0_cls::ComputeValues_00e227f0(BufferAddress138 bufferAddress) {
     _mm_store_ps(&L[5].x, _mm_add_ps(t, _mm_load_ps(&L[5].x)));
     *(unsigned int*)&L[5].w = 0x3f000005u;
 
-    hkAabbUtil_calcAabb_00cbeb70(L, 6, result);
+    hkAabbUtil_calcAabb_2(L, 6, result);
     return result;
 }
 
@@ -4257,7 +4264,7 @@ struct S_00e11910_Src {
     S_Vec m_vHitNormal;
 };
 
-struct S_00e11910_Cls {
+struct hkgpMesh_View16 { // src: XBOX_RETAIL_PDB 0x82b1d028 (confidence: medium) (old: S_00e11910_Cls)
     char ValidateTriangleAndComputePlane(float* a, float* b, float* c, S_Vec* out, int normalize);
     char UpdateTriangleNormal(S_00e11910_Src* self);
 };
@@ -4268,7 +4275,7 @@ struct S_00e11910_Cls {
 // pdb: hkgpMesh::updatePlane | hkgpMesh.obj | retail, call graph, medium
 // pdb params: triangle
 // pdb locals: newplane
-char S_00e11910_Cls::UpdateTriangleNormal(S_00e11910_Src* self)
+char hkgpMesh_View16::UpdateTriangleNormal(S_00e11910_Src* self)
 {
     S_Vec tmp;
     if (ValidateTriangleAndComputePlane(self->m_pVtxA + 4, self->m_pVtxB + 4, self->m_pVtxC + 4, &tmp, 1))
@@ -4282,7 +4289,7 @@ char S_00e11910_Cls::UpdateTriangleNormal(S_00e11910_Src* self)
 namespace fnv_00e11a60 {
 struct HkgpmeshListNodeView;
 
-extern __m128 g_01267e30;
+extern __m128 hkVector4Zero_View; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: g_01267e30)
 
 void __stdcall UpdateTriangleNormal(HkgpmeshListNodeView* apNode);
 
@@ -4315,14 +4322,14 @@ struct FUN_00e11a60_cls {
     void ResetNodeVectors();
 };
 
-// Iterates the linked list from m_pHead, sets each node's m_kVector to g_01267e30, calls FUN_00e11910 on it, and advances via m_pNext.
+// Iterates the linked list from m_pHead, sets each node's m_kVector to hkVector4Zero_View, calls FUN_00e11910 on it, and advances via m_pNext.
 // @fnv 0x00e11a60
 // pdb: hkgpMesh::updatePlaneEquations | hkgpMesh.obj | retail, call graph, low
 void FUN_00e11a60_cls::ResetNodeVectors()
 {
     HkgpmeshListNodeView* pNode = m_pHead;
     while (pNode) {
-        pNode->m_kVector = g_01267e30;
+        pNode->m_kVector = hkVector4Zero_View;
         UpdateTriangleNormal(pNode);
         pNode = pNode->m_pNext;
     }
@@ -4388,10 +4395,10 @@ struct S_00e12260_CollectorBase
     S_00e12260_CollectorBase() {}
     virtual void AddHit(int hit);
 };
-struct S_00e12260_Collector : S_00e12260_CollectorBase
+struct hkgpMeshInternals_TriangleOverlap_View2 : S_00e12260_CollectorBase // src: EXE 0x010eadd4 (old: S_00e12260_Collector)
 {
     S_00e12260_Vector4 m_verts[3];
-    S_00e12260_Collector(const S_00e12260_Vector4& a, const S_00e12260_Vector4& b, const S_00e12260_Vector4& c)
+    hkgpMeshInternals_TriangleOverlap_View2(const S_00e12260_Vector4& a, const S_00e12260_Vector4& b, const S_00e12260_Vector4& c)
     {
         m_uiItemCount = 0;
         m_verts[0] = a;
@@ -4401,8 +4408,8 @@ struct S_00e12260_Collector : S_00e12260_CollectorBase
     virtual void AddHit(int hit);
 };
 
-void hkAabbUtil_calcAabb_00cbeb70(const S_00e12260_Vector4* verts, int numVerts, S_00e12260_Aabb& aabbOut);
-void AabbTree_ProcessIfPresent_00d1d570(void* tree, const S_00e12260_Aabb& aabb, S_00e12260_Collector* collector);
+void hkAabbUtil_calcAabb_2(const S_00e12260_Vector4* verts, int numVerts, S_00e12260_Aabb& aabbOut);
+void hkAabbTreeQueryUtils_queryAabb(void* tree, const S_00e12260_Aabb& aabb, hkgpMeshInternals_TriangleOverlap_View2* collector);
 
 struct S_00e12260
 {
@@ -4434,10 +4441,10 @@ struct S_00e12260
 // pdb locals: raycaster
 int S_00e12260::CountTriangleTreeHits(const S_00e12260_Vector4& a, const S_00e12260_Vector4& b, const S_00e12260_Vector4& c)
 {
-    S_00e12260_Collector collector(a, b, c);
+    hkgpMeshInternals_TriangleOverlap_View2 collector(a, b, c);
     S_00e12260_Aabb aabb;
-    hkAabbUtil_calcAabb_00cbeb70(collector.m_verts, 3, aabb);
-    AabbTree_ProcessIfPresent_00d1d570(&unk40, aabb, &collector);
+    hkAabbUtil_calcAabb_2(collector.m_verts, 3, aabb);
+    hkAabbTreeQueryUtils_queryAabb(&unk40, aabb, &collector);
     return collector.m_uiItemCount;
 }
 
@@ -4483,7 +4490,7 @@ struct E12640Vertex {
     hkVector4 m_vContactPosition;
 };
 
-struct E12640Mesh {
+struct hkgpMesh_View20 { // src: XBOX_RETAIL_PDB 0x82b1def0 (old: E12640Mesh)
     int unk00;
     int unk04;
     int unk08;
@@ -4499,7 +4506,7 @@ struct E12640Mesh {
 // src: XBOX_PDB 0x00e12640
 // pdb: hkgpMesh::fetchPositions | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: positions
-int E12640Mesh::hkgpMesh_fetchPositions(E12640VectorArrayLocalForm& positions)
+int hkgpMesh_View20::hkgpMesh_fetchPositions(E12640VectorArrayLocalForm& positions)
 {
     int numVertices = m_iStridedVertexCount;
     hkVector4* dst = positions._expandBy(hkMemoryRouter_getInstance().heap(), numVertices);
@@ -4510,7 +4517,7 @@ int E12640Mesh::hkgpMesh_fetchPositions(E12640VectorArrayLocalForm& positions)
 }
 }  // namespace fnv_00e12640
 
-struct S_00e13660_Res {
+struct hkgpMesh_Location_View { // src: XBOX_RETAIL_PDB 0x82b2fa78 (old: S_00e13660_Res)
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -4532,22 +4539,22 @@ struct S_00e13660_Res {
     unsigned int unk48;
     unsigned int unk4c;
     unsigned int unk50;
-    S_00e13660_Res();
+    hkgpMesh_Location_View();
 };
 
-struct FUN_00e13660_cls {
-    void locate(unsigned int x, S_00e13660_Res* location);
-    float ProcessAndReturnValue_00e13660(unsigned int a1, __m128* out, bool* flag);
+struct hkgpMesh_View7 { // src: XBOX_RETAIL_PDB 0x82b1ed88 (old: FUN_00e13660_cls)
+    void locate(unsigned int x, hkgpMesh_Location_View* location);
+    float hkgpMesh_squaredDistanceToPoint(unsigned int a1, __m128* out, bool* flag);
 };
 
 // @fnv 0x00e13660
-// src: GUESS 0x00e13660 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b1f290
 // pdb: hkgpMesh::squaredDistanceToPoint | hkgpMesh.obj | retail, object-file run extension, low
 // pdb params: x, normal, inside
 // pdb locals: location
-float FUN_00e13660_cls::ProcessAndReturnValue_00e13660(unsigned int a1, __m128* out, bool* pbFlag)
+float hkgpMesh_View7::hkgpMesh_squaredDistanceToPoint(unsigned int a1, __m128* out, bool* pbFlag)
 {
-    __declspec(align(16)) S_00e13660_Res local;
+    __declspec(align(16)) hkgpMesh_Location_View local;
     locate(a1, &local);
     float r = local.m_40;
     if (pbFlag != 0) {
@@ -4562,7 +4569,7 @@ namespace fnv_00e136c0 {
 //
 // The function sums a per-node 3x4 float matrix product over a linked list:
 //
-//   float FUN_00e136c0_cls::FUN_00e136c0()
+//   float hkgpMesh_View8::FUN_00e136c0()
 //   {
 //       float sum = 0.0f;
 //       if (this->FUN_00e12920())          // list sanity check
@@ -4574,7 +4581,7 @@ namespace fnv_00e136c0 {
 //               t.r0 = n->m_08->m_10;      // three 16-byte vector loads
 //               t.r1 = n->m_0c->m_10;
 //               t.r2 = n->m_10->m_10;
-//               __m128* r = t.FUN_00cd51c0((__m128*)&out);   // matrix * vector
+//               __m128* r = t.hkMatrix3_getDeterminant((__m128*)&out);   // matrix * vector
 //               float v;
 //               _mm_store_ss(&v, *r);
 //               sum = sum + v;
@@ -4609,7 +4616,7 @@ struct VecHolder
     __m128 m_10;
 };
 
-// The 3x4 float matrix that is filled in and then handed to FUN_00cd51c0 as
+// The 3x4 float matrix that is filled in and then handed to hkMatrix3_getDeterminant as
 // `this` (0x30 bytes: three 16-byte rows).
 __declspec(align(16)) struct Triple
 {
@@ -4626,10 +4633,10 @@ __declspec(align(16)) struct Triple
     unsigned int unk28;
     unsigned int unk2C;
 
-    __m128* FUN_00cd51c0(__m128* out);
+    __m128* hkMatrix3_getDeterminant(__m128* out);
 };
 
-// The 16-byte out-parameter passed on the stack to FUN_00cd51c0.
+// The 16-byte out-parameter passed on the stack to hkMatrix3_getDeterminant.
 __declspec(align(16)) struct OutVec
 {
     unsigned int unk00;
@@ -4649,7 +4656,7 @@ struct HkgpmeshListNodeView
     VecHolder* m_10;
 };
 
-class FUN_00e136c0_cls
+class hkgpMesh_View8 // src: XBOX_RETAIL_PDB 0x82b1e1c0 (confidence: medium) (old: FUN_00e136c0_cls)
 {
 public:
     unsigned int unk00;
@@ -4669,12 +4676,12 @@ public:
     float SumNodeTripleProducts() throw();
 };
 
-// If FUN_00e12920 succeeds, sums the first component of FUN_00cd51c0 over the m_2c node list and divides by DAT_01034208; otherwise returns 0.
+// If FUN_00e12920 succeeds, sums the first component of hkMatrix3_getDeterminant over the m_2c node list and divides by DAT_01034208; otherwise returns 0.
 // @fnv 0x00e136c0
 // src: GUESS 0x00e136c0 (confidence: medium)
 // pdb: hkgpMesh::getVolume | hkgpMesh.obj | retail, object-file run extension, low
 // pdb locals: m
-float FUN_00e136c0_cls::SumNodeTripleProducts() throw()
+float hkgpMesh_View8::SumNodeTripleProducts() throw()
 {
     float sum = 0.0f;
     if (hkgpMesh_isClosedManifold())
@@ -4691,7 +4698,7 @@ float FUN_00e136c0_cls::SumNodeTripleProducts() throw()
                 _mm_store_ps((float*)&tripleVecs.unk10, node->m_0c->m_10);
                 _mm_store_ps((float*)&tripleVecs.unk20, node->m_10->m_10);
                 OutVec* pOut = &out;
-                __m128* result = tripleVecs.FUN_00cd51c0((__m128*)pOut);
+                __m128* result = tripleVecs.hkMatrix3_getDeterminant((__m128*)pOut);
                 float t;
                 _mm_store_ss(&t, *result);
                 sum = sum + t;
@@ -4767,15 +4774,15 @@ void HullImplAN::RemoveTriangle(HullTriAN* apTriangle)
 }
 
 namespace fnv_00e157f0 {
-extern float DAT_01267e30;
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 struct TargetClass {
     void ReleaseSubobject();
 
     char pad00[8];
-    FUN_00e234e0_ m_sub8;
+    hkgpAbstractMeshDefinitions_List_View3 m_sub8;
     char pad09[0x17];
-    FUN_00e234e0_ m_sub20;
+    hkgpAbstractMeshDefinitions_List_View3 m_sub20;
     char pad21[0xcf];
     __m128 m_vecF0;
     bool m_b100;
@@ -4788,7 +4795,7 @@ struct TargetClass {
 // pdb: hkgpMesh::reset | hkgpMesh.obj | retail, vtable slot, high
 void TargetClass::ResetState() {
     ReleaseSubobject();
-    m_vecF0 = *(__m128*)&DAT_01267e30;
+    m_vecF0 = *(__m128*)&hkVector4Zero;
     m_sub8.FreeAllItems();
     m_sub20.FreeAllItems();
     m_b100 = false;
@@ -4797,7 +4804,7 @@ void TargetClass::ResetState() {
 }  // namespace fnv_00e157f0
 
 namespace fnv_00e191a0 {
-extern __m128 DAT_01267e30;
+extern __m128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 struct SpawnedObject {
     unsigned int unk00;
@@ -4843,7 +4850,7 @@ struct Sub08B_cls {
     SpawnedObject* hkgpAbstractMeshDefinitions_List_hkgpMeshBase_Vertex_hkgpAbstractMeshDefinitions_List_hkgpMeshBase_Vertex_hkgpMeshBase_BaseVertex_hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_hkContainerHeapAllocator_Item_hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_hkContainerHeapAllocator_allocate(PendingBlockB* value);
 };
 
-struct FUN_00e191a0_cls {
+struct hkgpMesh_View12 { // src: XBOX_RETAIL_PDB 0x82b25cd8 (old: FUN_00e191a0_cls)
     unsigned int unk00;
     unsigned int unk04;
     Sub08B_cls m_08;
@@ -4855,12 +4862,12 @@ struct FUN_00e191a0_cls {
 // src: XBOX_RETAIL_PDB 0x00e191a0
 // pdb: hkgpMesh::splitEdge | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: edge, vertex, updatePlanes
-void* FUN_00e191a0_cls::hkgpMesh_splitEdge(void* pResult, unsigned int a2, unsigned int a3, const __m128* a4, int a5) {
+void* hkgpMesh_View12::hkgpMesh_splitEdge(void* pResult, unsigned int a2, unsigned int a3, const __m128* a4, int a5) {
     PendingBlockB tmp;
     tmp.m_40 = -1;
     tmp.m_44 = -1;
     SpawnedObject* p = m_08.hkgpAbstractMeshDefinitions_List_hkgpMeshBase_Vertex_hkgpAbstractMeshDefinitions_List_hkgpMeshBase_Vertex_hkgpMeshBase_BaseVertex_hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_hkContainerHeapAllocator_Item_hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_hkContainerHeapAllocator_allocate(&tmp);
-    p->m_v30 = DAT_01267e30;
+    p->m_v30 = hkVector4Zero;
     p->m_v10 = *a4;
     hkgpMesh_splitEdge(pResult, *(volatile unsigned int*)&a2, *(volatile unsigned int*)&a3, p, a5);
     return pResult;
@@ -4883,7 +4890,7 @@ struct VertexTriple {
     WeightedVertex* third;
 };
 
-struct FUN_00e21ed0_Class {
+struct hkgpMesh_TriangleShape { // src: XBOX_RETAIL_PDB 0x82b2edc0 (old: FUN_00e21ed0_Class)
     unsigned int unk00;
     VertexTriple* vertices;
     void SelectDominantVertex(const __m128* direction, __m128* output);
@@ -4902,7 +4909,7 @@ static __forceinline float Scalar(__m128 value)
 }
 
 // @fnv 0x00e21ed0
-void FUN_00e21ed0_Class::SelectDominantVertex(const __m128* direction, __m128* output)
+void hkgpMesh_TriangleShape::SelectDominantVertex(const __m128* direction, __m128* output)
 {
     VertexTriple* set = vertices;
     WeightedVertex* a = set->first;
@@ -4964,7 +4971,7 @@ struct FUN_00e221e0_Input {
 
 float __cdecl hkGeometryProcessing_squaredDistanceFromPointToTriangle(const Vec4* p, const Vec4* p0, const Vec4* p1, const Vec4* p2, Float4* normalOut, Float4* baryOut);
 
-struct FUN_00e221e0_Collector {
+struct hkgpMesh_NearestFeaturePolicy { // src: XBOX_RETAIL_PDB 0x82b2f098 (old: FUN_00e221e0_Collector)
     int unk00;
     int unk04;
     int unk08;
@@ -4985,7 +4992,7 @@ struct FUN_00e221e0_Collector {
 // pdb: hkgpMesh::NearestFeaturePolicy::addLeaf | hkgpMesh.obj | retail, vtable slot, high
 // pdb params: leaf
 // pdb locals: c, n
-float FUN_00e221e0_Collector::UpdateClosestPoint(FUN_00e221e0_Input* leaf)
+float hkgpMesh_NearestFeaturePolicy::UpdateClosestPoint(FUN_00e221e0_Input* leaf)
 {
     FUN_00e221e0_Triangle* tri = leaf->unk20;
     Float4 closest;
@@ -5029,13 +5036,13 @@ template <class T> struct ArrAB {
             MemCpyOneAB<sizeof(T)>(m_data + index, m_data + m_iElementCount);
     }
 };
-struct FUN_00e22f90_cls {
+struct hkGeometryProcessing_PoolAllocator_View3 { // src: XBOX_RETAIL_PDB 0x82b2fd68 (old: FUN_00e22f90_cls)
     ArrAB<PoolBlockAB*> m_kBlocks;
     void hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Triangle_32_hkContainerHeapAllocator_release(PoolItemAB* item);
 };
 // @fnv 0x00e22f90
 // src: XBOX_PDB 0x00e22f90
-void FUN_00e22f90_cls::hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Triangle_32_hkContainerHeapAllocator_release(PoolItemAB* item)
+void hkGeometryProcessing_PoolAllocator_View3::hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Triangle_32_hkContainerHeapAllocator_release(PoolItemAB* item)
 {
     if (item)
     {
@@ -5055,9 +5062,9 @@ void FUN_00e22f90_cls::hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Triangle_
         {
             unsigned int buf[128];
             CharBuffer ostr;
-            ostr.FUN_00cb1600((char*)buf, sizeof(buf));
+            ostr.hkErrStream_Constructor((char*)buf, sizeof(buf));
             ostr.ProcessAndReturnValue_00cc01c0("Item does not belong to the pool allocator");
-            if (DAT_01268360->Report(3, 0x90355365, (char*)buf, "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Common/Internal/GeometryProcessing/hkGeometryProcessing.inl", 0xaf))
+            if (hkSingleton_s_instance_2->Report(3, 0x90355365, (char*)buf, "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Common/Internal/GeometryProcessing/hkGeometryProcessing.inl", 0xaf))
                 __debugbreak();
             ostr.FUN_00cc00e0();
         }
@@ -5067,7 +5074,7 @@ void FUN_00e22f90_cls::hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Triangle_
 #ifndef _INCLUDED_MM2
 extern "C" __m128 _mm_sub_ps(__m128 a, __m128 b);
 #endif
-extern int DAT_010eade0;
+extern int hkgpMeshInternals_RayCaster_vftable; // src: EXE 0x010eade0 (old: DAT_010eade0)
 struct FUN_00e121c0_probe {
     int m_vptr;
     int unk04;
@@ -5085,18 +5092,18 @@ struct FUN_00e121c0_probe {
     float m_f34;
 };
 void __cdecl hkVector4_VisitRayIntersectedTreeLeaves(void* owner, const void* a, const void* b, FUN_00e121c0_probe* out, float f);
-struct FUN_00e121c0_cls {
-    float ProcessAndReturnValue_00e121c0(const __m128* a, const __m128* b, int* outI);
+struct hkgpMesh_View23 { // src: XBOX_RETAIL_PDB 0x82b1d938 (old: FUN_00e121c0_cls)
+    float rayCast(const __m128* a, const __m128* b, int* outI);
 };
 // Builds a probe from a and b minus a, calls FUN_00d1d0b0 on this+0x40, writes the probe's m_i30 to *outI if given, and returns its m_f34.
 // @fnv 0x00e121c0
-// src: GUESS 0x00e121c0 (confidence: low)
-float FUN_00e121c0_cls::ProcessAndReturnValue_00e121c0(const __m128* a, const __m128* b, int* outI)
+// src: XBOX_RETAIL_PDB 0x82b1d938
+float hkgpMesh_View23::rayCast(const __m128* a, const __m128* b, int* outI)
 {
     __declspec(align(16)) FUN_00e121c0_probe t;
     __m128 va = *a;
     __m128 vd = _mm_sub_ps(*b, va);
-    t.m_vptr = (int)&DAT_010eade0;
+    t.m_vptr = (int)&hkgpMeshInternals_RayCaster_vftable;
     t.m_i30 = 0;
     _mm_store_ps(&t.m_v10x, va);
     _mm_store_ps(&t.m_v20x, vd);
@@ -5518,13 +5525,13 @@ unsigned __int64 T27Cls::hkgpTriangulatorType_struct_hkgpTriangulatorBase_Vertex
 
 
 
-struct FUN_00c7f640_Obj {
+struct hkVector4_View18 { // src: XBOX_RETAIL_PDB 0x82936850 (old: FUN_00c7f640_Obj)
     int x;
     int y;
     int z;
     int w;
 
-    void __thiscall setTransformedPos_00c7f640(int value, hkVector4* data);
+    void __thiscall hkVector4_setTransformedPos(int value, hkVector4* data);
 };
 
 struct S_00e11a90_Node {
@@ -5532,10 +5539,10 @@ struct S_00e11a90_Node {
     int unk04;
     int unk08;
     int unk0C;
-    FUN_00c7f640_Obj vec;
+    hkVector4_View18 vec;
 };
 
-struct S_00e11a90_Class {
+struct hkgpMesh_View17 { // src: XBOX_RETAIL_PDB 0x82b1d238 (old: S_00e11a90_Class)
     int unk00;
     int unk04;
     int unk08;
@@ -5544,20 +5551,20 @@ struct S_00e11a90_Class {
     S_00e11a90_Node* head;
 
     void ResetNodeVectors();
-    void __thiscall ProcessEntries_00e11a90(int value);
+    void __thiscall hkgpMesh_applyTransform(int value);
 };
 
 __declspec(nothrow) void ReleaseSubobject();
 
 // Applies value to each node's vector via FUN_00c7f640, then resets node vectors and releases the subobject.
 // @fnv 0x00e11a90
-// src: GUESS 0x00e11a90 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b1d238
 // pdb: hkgpMesh::applyTransform | hkgpMesh.obj | retail, object-file run extension, low
 // pdb params: trs
 // pdb locals: x
-void S_00e11a90_Class::ProcessEntries_00e11a90(int value) {
+void hkgpMesh_View17::hkgpMesh_applyTransform(int value) {
     for (S_00e11a90_Node* node = head; node != 0; node = node->next) {
-        FUN_00c7f640_Obj* source = &node->vec;
+        hkVector4_View18* source = &node->vec;
         const int* values = &source->x;
         hkVector4 data;
 
@@ -5566,7 +5573,7 @@ void S_00e11a90_Class::ProcessEntries_00e11a90(int value) {
         reinterpret_cast<int*>(&data)[2] = values[2];
         reinterpret_cast<int*>(&data)[3] = values[3];
 
-        source->setTransformedPos_00c7f640(value, &data);
+        source->hkVector4_setTransformedPos(value, &data);
     }
 
     ResetNodeVectors();
@@ -5898,7 +5905,7 @@ struct S_00e14160_Tri {
     S_00e14160_Node* m_iThirdValue;
 };
 
-struct S_00e14160 {
+struct hkgpMesh_View18 { // src: XBOX_RETAIL_PDB 0x82b1f290 (old: S_00e14160)
     int unk00;
     int unk04;
     int unk08;
@@ -5912,7 +5919,7 @@ struct S_00e14160 {
     int unk28;
     S_00e14160_Tri* m_tris;
 
-    float ProcessAndReturnValue_00e13660(const hkVector4& p, hkVector4* out, int flag);
+    float hkgpMesh_squaredDistanceToPoint(const hkVector4& p, hkVector4* out, int flag);
     float hkgpMesh_evaluatePlanarSymmetry(const hkVector4& plane, float maxSymmetry);
 };
 
@@ -5929,7 +5936,7 @@ static __forceinline __m128 S_dot3(__m128 a, __m128 b)
 // pdb: hkgpMesh::evaluatePlanarSymmetry | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: plane, maxSymmetry
 // pdb locals: sv
-float S_00e14160::hkgpMesh_evaluatePlanarSymmetry(const hkVector4& plane, float maxSymmetry)
+float hkgpMesh_View18::hkgpMesh_evaluatePlanarSymmetry(const hkVector4& plane, float maxSymmetry)
 {
     float total = 0.0f;
     for (S_00e14160_Node* n = m_kNodeCollection; n; n = n->m_next) {
@@ -5938,7 +5945,7 @@ float S_00e14160::hkgpMesh_evaluatePlanarSymmetry(const hkVector4& plane, float 
         hkVector4 p;
         hkVector4 out;
         p.q() = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(d, d, 0), plane.q()), v);
-        total += (float)sqrt((double)ProcessAndReturnValue_00e13660(p, &out, 0));
+        total += (float)sqrt((double)hkgpMesh_squaredDistanceToPoint(p, &out, 0));
         if (total >= maxSymmetry) break;
     }
     for (S_00e14160_Tri* t = m_tris; t; t = t->m_next) {
@@ -5949,7 +5956,7 @@ float S_00e14160::hkgpMesh_evaluatePlanarSymmetry(const hkVector4& plane, float 
         hkVector4 p;
         hkVector4 out;
         p.q() = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(d, d, 0), plane.q()), v);
-        total += (float)sqrt((double)ProcessAndReturnValue_00e13660(p, &out, 0));
+        total += (float)sqrt((double)hkgpMesh_squaredDistanceToPoint(p, &out, 0));
         if (total >= maxSymmetry) break;
     }
     return total;
@@ -6049,7 +6056,7 @@ struct E14a90Node {
     float m_mark;
 };
 
-struct E14a90List {
+struct hkGeometryProcessing_PoolAllocator_View { // src: XBOX_RETAIL_PDB 0x82b2fd68 (old: E14a90List)
     int unk;
     int unkCur;
     int unkValue;
@@ -6072,10 +6079,10 @@ struct E14a90List {
     }
 };
 
-struct E14a90Owner {
+struct hkgpMesh_View6 { // src: XBOX_RETAIL_PDB 0x82b20c00 (old: E14a90Owner)
     int unk;
     int unkCur;
-    E14a90List m_verts;
+    hkGeometryProcessing_PoolAllocator_View m_verts;
     int unk1C;
     int unk20;
     int unk24;
@@ -6090,7 +6097,7 @@ struct E14a90Owner {
 // @fnv 0x00e14a90
 // src: HAVOK_LIB 0x00e14a90
 // pdb: hkgpMesh::removeOrphanVertices | hkgpMesh.obj | retail, upstream name already matches, high
-int E14a90Owner::hkgpMesh_removeOrphanVertices()
+int hkgpMesh_View6::hkgpMesh_removeOrphanVertices()
 {
     int numRemoved = 0;
     E14a90Node* v;
@@ -6325,7 +6332,7 @@ float __cdecl getLoopSurfaceArea(const E153F0Edges* edges)
         }
 
         E153F0Aabb aabb;
-        hkAabbUtil_calcAabb_00cbeb70(points.m_data, points.m_iElementCount, &aabb);
+        hkAabbUtil_calcAabb_2(points.m_data, points.m_iElementCount, &aabb);
         __m128 extent = _mm_sub_ps(aabb.m_kMaximumCorner.m_vComponents, aabb.m_kMinimumCorner.m_vComponents);
         float result;
         _mm_store_ss(&result, _mm_add_ss(_mm_shuffle_ps(extent, extent, 0xaa), _mm_add_ss(_mm_shuffle_ps(extent, extent, 0x55), extent)));
@@ -6345,7 +6352,7 @@ struct __declspec(align(16)) AabbE21F {
     VecE21F m_kMaximumCorner;
 };
 
-void __cdecl hkAabbUtil_calcAabb_00cbeb70(const VecE21F* pElementBuffer, int iNumPoints, AabbE21F& kAabbOut);
+void __cdecl hkAabbUtil_calcAabb_2(const VecE21F* pElementBuffer, int iNumPoints, AabbE21F& kAabbOut);
 
 struct VertE21F {
     int unk;
@@ -6361,7 +6368,7 @@ struct TriE21F {
     VertE21F* m_verts[3];
 };
 
-class FUN_00e21fc0_cls {
+class hkgpMesh_TriangleShape_View { // src: XBOX_RETAIL_PDB 0x82b2ee78 (old: FUN_00e21fc0_cls)
 public:
     int unk;
     TriE21F* m_tri;
@@ -6374,18 +6381,18 @@ public:
 // src: HAVOK_LIB 0x00e21fc0
 // pdb: hkgpMesh::TriangleShape::getBoundingBox | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb locals: x
-AabbE21F FUN_00e21fc0_cls::hkgpMesh_TriangleShape_getBoundingBox() const
+AabbE21F hkgpMesh_TriangleShape_View::hkgpMesh_TriangleShape_getBoundingBox() const
 {
     VecE21F verts[3];
     verts[0] = m_tri->m_verts[0]->m_pos;
     verts[1] = m_tri->m_verts[1]->m_pos;
     verts[2] = m_tri->m_verts[2]->m_pos;
     AabbE21F kAabb;
-    hkAabbUtil_calcAabb_00cbeb70(verts, 3, kAabb);
+    hkAabbUtil_calcAabb_2(verts, 3, kAabb);
     return kAabb;
 }
 
-struct FUN_00e226b0_cls {
+struct hkgpMesh_PrismShape { // src: XBOX_RETAIL_PDB 0x82b2f750 (old: FUN_00e226b0_cls)
     unsigned int unk00;
     SceneSet* m_04;
     void FindSupportingBoneCandidate(SceneVec* direction, SceneVec* out);
@@ -6412,7 +6419,7 @@ static __forceinline void SceneCopyBone(volatile SceneVec* dst, const SceneBone*
 // src: GUESS 0x00e226b0 (confidence: medium)
 // pdb: hkgpMesh::PrismShape<1>::getSupportingVertex | hkgpMesh.obj | retail, vtable slot, high
 // pdb params: direction, out
-void FUN_00e226b0_cls::FindSupportingBoneCandidate(SceneVec* direction, SceneVec* out) {
+void hkgpMesh_PrismShape::FindSupportingBoneCandidate(SceneVec* direction, SceneVec* out) {
     __declspec(align(16)) SceneVec L;
     SceneBone* ptr = m_04->m_08;
 
@@ -6542,7 +6549,7 @@ struct FUN_00e25ba0_Table {
 
 extern "C" void __cdecl hkArrayUtil__reserve(MemAllocator* mem, FUN_00e25ba0_Table* array, int numElem, int sizeElem);
 
-struct FUN_00e25ba0_cls {
+struct hkgpTriangulatorType_View7 { // src: XBOX_RETAIL_PDB 0x82b34128 (old: FUN_00e25ba0_cls)
     int unk0000;
     int unk0004;
     int unk0008;
@@ -6699,7 +6706,7 @@ struct FUN_00e25ba0_cls {
 // @fnv 0x00e25ba0
 // src: HAVOK_LIB 0x00e25ba0
 // pdb: hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::createEdgeDataHashTable | hkgpMesh.obj | retail, object-file gap fill, high
-void FUN_00e25ba0_cls::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_createEdgeDataHashTable() {
+void hkgpTriangulatorType_View7::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_createEdgeDataHashTable() {
     hkMemoryRouter* audio1 = (hkMemoryRouter*)&hkMemoryRouter_getInstance();
     FUN_00e25ba0_Table* t = (FUN_00e25ba0_Table*)audio1->m_heap->blockAlloc(0x10);
     if (t != 0) {
@@ -7135,14 +7142,14 @@ struct __declspec(align(16)) Mat3Diffs {
     Vec4F m_d1;
     Vec4F m_d2;
     __forceinline Mat3Diffs(__m128 a, __m128 b, __m128 c) { _mm_store_ps(&m_d0.m_uiX, a); _mm_store_ps(&m_d1.m_uiX, b); _mm_store_ps(&m_d2.m_uiX, c); }
-    __m128* FUN_00cd51c0(Vec4F* out);
+    __m128* hkMatrix3_getDeterminant(Vec4F* out);
 };
 
 // @fnv 0x00e13870
-// src: GUESS 0x00e13870 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b1f630
 // pdb: hkgpMesh::tetrahedronVolume6 | hkgpMesh.obj | retail, object-file run extension, low
 // pdb params: edge
-float __cdecl Hkgpmesh_ComputeValues_00e13870(char* self, unsigned int idx)
+float __cdecl hkgpMesh_tetrahedronVolume6(char* self, unsigned int idx)
 {
     unsigned int tagged = *(unsigned int*)(self + 0x14 + idx * 4);
     unsigned int tag = tagged & 3;
@@ -7161,7 +7168,7 @@ float __cdecl Hkgpmesh_ComputeValues_00e13870(char* self, unsigned int idx)
     char* c = *(char**)(self + 8 + (si & 3) * 4);
     char* d = *(char**)(ptr + 8 + (ti & 3) * 4);
     Vec4F res;
-    __m128* r = Mat3Diffs(_mm_sub_ps(bv, o.m_vComponents), _mm_sub_ps(*(__m128*)(c + 0x10), av), _mm_sub_ps(*(__m128*)(d + 0x10), av)).FUN_00cd51c0(&res);
+    __m128* r = Mat3Diffs(_mm_sub_ps(bv, o.m_vComponents), _mm_sub_ps(*(__m128*)(c + 0x10), av), _mm_sub_ps(*(__m128*)(d + 0x10), av)).hkMatrix3_getDeterminant(&res);
     float f;
     _mm_store_ss(&f, *r);
     return f;
@@ -7176,7 +7183,7 @@ extern "C" __m128 _mm_load_ss(const float*);
 
 struct CollideShape
 {
-    double ProcessAndReturnValue_00e13660(__m128* out, const __m128* v, unsigned char* flag);
+    double hkgpMesh_squaredDistanceToPoint(__m128* out, const __m128* v, unsigned char* flag);
     float hkgpMesh_projectPointOnSurface(float offset, __m128* projection, __m128* point, int iterations);
 };
 
@@ -7200,7 +7207,7 @@ float CollideShape::hkgpMesh_projectPointOnSurface(float offset, __m128* project
     float halfT = (float)(offset * 0.5);
     unsigned char flag = 0;
     Float4Bits cv;
-    cv.x = DAT_01267e30;
+    cv.x = hkVector4Zero;
     cv.y = DAT_01267e34;
     cv.z = DAT_01267e38;
     cv.w = DAT_01267e3c;
@@ -7210,7 +7217,7 @@ float CollideShape::hkgpMesh_projectPointOnSurface(float offset, __m128* project
         float negHalfT = -halfT;
         do
         {
-            float s = (float)((float)sqrt(this->ProcessAndReturnValue_00e13660(point, (const __m128*)&cv, &flag)));
+            float s = (float)((float)sqrt(this->hkgpMesh_squaredDistanceToPoint(point, (const __m128*)&cv, &flag)));
             r = (s < negHalfT) ? negHalfT : ((s > halfT) ? halfT : s);
             if (flag != 0)
             {
@@ -7263,13 +7270,13 @@ struct BuildOptions {
     BuildOptions* hkgpConvexHull_BuildConfig_BuildConfig() throw();
 };
 namespace CellBuild {
-struct FUN_00d76ca0 {
+struct hkgpConvexHull_View2 { // src: XBOX_RETAIL_PDB 0x82a68e70 (old: FUN_00d76ca0)
     int vptr;
     unsigned short memorySize, referenceCount;
     int unk08, unk0c, unk10;
-    FUN_00d76ca0() throw();
-    ~FUN_00d76ca0() throw() { ReleaseStorage_00d76940(); }
-    void ReleaseStorage_00d76940() throw();
+    hkgpConvexHull_View2() throw();
+    ~hkgpConvexHull_View2() throw() { hkgpConvexHull_Destructor(); }
+    void hkgpConvexHull_Destructor() throw();
     int hkgpConvexHull_build_00d77200(const BuildInput&, const BuildOptions*) throw();
     bool hkgpConvexHull_isPointInside(const CellVec&, int, float) throw();
 };
@@ -7310,8 +7317,8 @@ template<class T> struct CellArray {
 };
 struct CellMesh {
     void hkgpMesh_fetchPositions(CellArray<MeshPacketCallLocal_00e16e50>&) throw();
-    CellBounds ProcessEntries_00e11530() throw();
-    float ProcessAndReturnValue_00e13660(const CellVec&, CellVec*, bool*) throw();
+    CellBounds hkgpMesh_getBoundingBox() throw();
+    float hkgpMesh_squaredDistanceToPoint(const CellVec&, CellVec*, bool*) throw();
     void hkgpMesh_generateEmptySpaceSamples(int maxOctreeDepth, float scaling, CellArray<CellVec>& samplesOut, bool negate);
 };
 // Subdivides the bounds into octants with a work stack and pushes cell centers, with a scaled distance in w, into output for cells that pass the inside test.
@@ -7322,7 +7329,7 @@ struct CellMesh {
 // pdb locals: ch, stack, vertices, box, center, g
 void CellMesh::hkgpMesh_generateEmptySpaceSamples(int maxOctreeDepth, float scaling, CellArray<CellVec>& samplesOut, bool negate)
 {
-    CellBuild::FUN_00d76ca0 builder;
+    CellBuild::hkgpConvexHull_View2 builder;
     {
     CellArray<MeshPacketCallLocal_00e16e50> vertices;
     hkgpMesh_fetchPositions(vertices);
@@ -7338,7 +7345,7 @@ void CellMesh::hkgpMesh_generateEmptySpaceSamples(int maxOctreeDepth, float scal
     vertices.release();
     }
     CellArray<CellBounds> pending;
-    pending.push(ProcessEntries_00e11530());
+    pending.push(hkgpMesh_getBoundingBox());
     Hkgeometryprocessing_GetCubeBoundsFromLargestExtent(pending.data);
     reinterpret_cast<int&>(pending.data[0].min.w) = 0x3f000000;
     do {
@@ -7355,7 +7362,7 @@ void CellMesh::hkgpMesh_generateEmptySpaceSamples(int maxOctreeDepth, float scal
         bool inside = false;
         _mm_store_ss(&radiusSquared, Dot3(square));
         CellVec closest;
-        float distance = ProcessAndReturnValue_00e13660(center, &closest, &inside);
+        float distance = hkgpMesh_squaredDistanceToPoint(center, &closest, &inside);
         bool accepted = negate ? !inside : inside;
         if (distance > radiusSquared) {
             if (!accepted && builder.hkgpConvexHull_isPointInside(center, 0, 0.0f)) {
@@ -7419,7 +7426,7 @@ struct FUN_00e21e60_pair {
     unsigned int m_u20;
 };
 
-struct FUN_00e21e60_cls {
+struct hkgpMesh_WeldingPolicy_View { // src: XBOX_DEBUG_PDB 0x83774690 (old: FUN_00e21e60_cls)
     float unk00;
     float unk04;
     float unk08;
@@ -7436,7 +7443,7 @@ struct FUN_00e21e60_cls {
 // src: XBOX_PDB 0x00e21e60
 // pdb: hkgpMesh::WeldingPolicy::addLeaf | hkgpMesh.obj | debug, upstream name already matches, high
 // pdb params: leaf
-float FUN_00e21e60_cls::hkgpMesh_WeldingPolicy_addLeaf(FUN_00e21e60_pair* leaf)
+float hkgpMesh_WeldingPolicy_View::hkgpMesh_WeldingPolicy_addLeaf(FUN_00e21e60_pair* leaf)
 {
     __m128 sum = _mm_add_ps(leaf->m_v10, leaf->m_v00);
     __m128 half = _mm_load_ss(&DAT_01016248);
@@ -7466,7 +7473,7 @@ __declspec(align(16)) struct Vec4Packet {
     unsigned int m_w;
 };
 
-struct FUN_00e22480_cls {
+struct IConvexOverlapImpl_ShapeBridge_View { // src: XBOX_RETAIL_PDB 0x82b2f378 (old: FUN_00e22480_cls)
     virtual void Slot00();
     virtual void Slot01(Vec4Packet* out, unsigned int arg);
     void IConvexOverlapImpl_ShapeBridge_convertVertexIdsToVertices(unsigned int ids, unsigned int numVerts, unsigned int verticesOut);
@@ -7478,7 +7485,7 @@ struct FUN_00e22480_cls {
 // pdb: IConvexOverlapImpl::ShapeBridge::convertVertexIdsToVertices | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: ids, numVerts, verticesOut
 // pdb locals: d, assertBuf, ostr
-void FUN_00e22480_cls::IConvexOverlapImpl_ShapeBridge_convertVertexIdsToVertices(unsigned int ids, unsigned int numVerts, unsigned int verticesOut)
+void IConvexOverlapImpl_ShapeBridge_View::IConvexOverlapImpl_ShapeBridge_convertVertexIdsToVertices(unsigned int ids, unsigned int numVerts, unsigned int verticesOut)
 {
     Vec4Packet v;
     _mm_store_ps((float*)&v, _mm_setr_ps(DAT_01012068, DAT_01011d78, DAT_01011d78, DAT_01011d78));
@@ -7756,9 +7763,9 @@ LocResult LocTriangulator::LocatePoint(int x, int y)
         // HK_ERROR: hkErrStream on a local buffer; its destructor runs on both paths
         CharBuffer msg;
         unsigned int buf[0x80];
-        msg.FUN_00cb1600((char*)buf, 0x200);
+        msg.hkErrStream_Constructor((char*)buf, 0x200);
         msg.ProcessAndReturnValue_00cc01c0("Cycle detected during point location");
-        if (DAT_01268360->Report(3, 0xb8c66b5f, (const char*)buf, "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Common/Internal/GeometryProcessing/Triangulator/hkgpTriangulator.inl", 0x34f))
+        if (hkSingleton_s_instance_2->Report(3, 0xb8c66b5f, (const char*)buf, "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Common/Internal/GeometryProcessing/Triangulator/hkgpTriangulator.inl", 0x34f))
         {
             __debugbreak();
             msg.FUN_00cc00e0();
@@ -7806,7 +7813,7 @@ struct EAppend {
  ~EAppend() {++owner->size;}
  operator EVec&() {return *dest;}
 };
-struct EMatrix {EVec rows[3]; __declspec(noalias) EVec* FUN_00cd51c0(EVec* out);};
+struct EMatrix {EVec rows[3]; __declspec(noalias) EVec* hkMatrix3_getDeterminant(EVec* out);};
 void __cdecl ResizeAudioStream(void*,void*,int);
 struct EMesh {
     int unk00,unk04,unk08,unk0c,unk10;
@@ -7884,7 +7891,7 @@ void EMesh::hkgpMesh_generateSurfaceSamples(EParams* config,EArray* samplesOut) 
                         store(offset.rows[1],_mm_sub_ps(c.simd,a.simd));
                         store(offset.rows[2],_mm_sub_ps(d.simd,a.simd));
                         EVec dotVector;
-                        EVec* r=offset.FUN_00cd51c0(&dotVector);
+                        EVec* r=offset.hkMatrix3_getDeterminant(&dotVector);
                         float det; _mm_store_ss(&det,load(*r));
                         if(det < DAT_0104da4c) goto nextEdge;
                     }
@@ -7930,36 +7937,38 @@ nextEdge:;
 
 
 
-struct FUN_00e21e30 {
+struct hkgpMesh_IConvexOverlap_IConvexShape_View { // src: EXE 0x010eacf4 (old: FUN_00e21e30)
     int unk4;
-    FUN_00e21e30();
-// Empty virtual destructor of the FUN_00e21e30 class.
+    hkgpMesh_IConvexOverlap_IConvexShape_View();
+// Empty virtual destructor of the hkgpMesh_IConvexOverlap_IConvexShape_View class.
 // @fnv 0x00e21e30
+// src: XBOX_RETAIL_PDB 0x82b2f640
 // pdb: hkgpMesh::TriangleShape::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
 // pdb params: this
-    virtual ~FUN_00e21e30() {}
+    virtual ~hkgpMesh_IConvexOverlap_IConvexShape_View() {}
     void operator delete(void* p, unsigned int nbytes) {
         (*reinterpret_cast<hkMemoryRouter*>(&::hkMemoryRouter_getInstance())).heap().blockFree(p, static_cast<int>(nbytes));
     }
 };
 
-FUN_00e21e30::FUN_00e21e30() {}
+hkgpMesh_IConvexOverlap_IConvexShape_View::hkgpMesh_IConvexOverlap_IConvexShape_View() {}
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_00e22500_cls {
+struct hkgpMesh_IConvexOverlap_View { // src: EXE 0x010ead08 (old: FUN_00e22500_cls)
     int unk04;
-    virtual ~FUN_00e22500_cls() {}
+    virtual ~hkgpMesh_IConvexOverlap_View() {}
 
-    FUN_00e22500_cls* FUN_00e22500(unsigned char acFlags);
+    hkgpMesh_IConvexOverlap_View* FUN_00e22500(unsigned char acFlags);
 };
 
 // @fnv 0x00e22500
+// src: XBOX_RETAIL_PDB 0x82b2f410
 // pdb: hkgpMesh::IConvexOverlap::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00e22500_cls* FUN_00e22500_cls::FUN_00e22500(unsigned char acFlags)
+hkgpMesh_IConvexOverlap_View* hkgpMesh_IConvexOverlap_View::FUN_00e22500(unsigned char acFlags)
 {
-    this->FUN_00e22500_cls::~FUN_00e22500_cls();
+    this->hkgpMesh_IConvexOverlap_View::~hkgpMesh_IConvexOverlap_View();
     if (acFlags & 1) {
         Deallocate(this);
     }
@@ -7975,7 +7984,7 @@ struct S_00e22db0_Iface {
 
 namespace fnvc_adapt { hkMemoryRouter* __cdecl hkMemoryRouter_getInstance(); }
 
-struct FUN_00e22db0 {
+struct hkgpMesh_NearestFeaturePolicy_View { // src: XBOX_RETAIL_PDB 0x82b2fbd8 (old: FUN_00e22db0)
     int unk04;
     int unk08;
     int unk0c;
@@ -7999,11 +8008,12 @@ struct FUN_00e22db0 {
     int unk54;
     int unk58;
     int unk5c;
-    FUN_00e22db0();
-// Empty virtual destructor for the FUN_00e22db0 class.
+    hkgpMesh_NearestFeaturePolicy_View();
+// Empty virtual destructor for the hkgpMesh_NearestFeaturePolicy_View class.
 // @fnv 0x00e22db0
+// src: XBOX_RETAIL_PDB 0x82b2fbd8
 // pdb: hkgpMesh::NearestFeaturePolicy::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
-    virtual ~FUN_00e22db0() {}
+    virtual ~hkgpMesh_NearestFeaturePolicy_View() {}
     static void operator delete(void* p, unsigned int size)
     {
         hkMemoryRouter* sv = fnvc_adapt::hkMemoryRouter_getInstance();
@@ -8011,7 +8021,7 @@ struct FUN_00e22db0 {
     }
 };
 
-FUN_00e22db0::FUN_00e22db0() {}
+hkgpMesh_NearestFeaturePolicy_View::hkgpMesh_NearestFeaturePolicy_View() {}
 }  // namespace fnv_00e22db0
 
 #ifndef _INCLUDED_MM2
@@ -8371,7 +8381,7 @@ struct BoundsMesh {
     bool UpdateTriangleNormal(MeshPlaneTriangle*);
 
 
-    void UpdateFields_00e11ca0(__m128*);
+    void hkgpMesh_applyTranslation(__m128*);
     void ResetNodeVectors();
     void ScaleMeshVerticesAndUpdateStatistics(__m128* p);
     void BuildHull();
@@ -8420,7 +8430,7 @@ bool BoundsMesh::UpdateTriangleNormal(MeshPlaneTriangle* face) {
 }
 void BoundsMesh::ResetNodeVectors() {
     for(MeshPlaneTriangle* f=faces;f;f=f->next) {
-        f->plane=*(__m128*)&DAT_01267e30;
+        f->plane=*(__m128*)&hkVector4Zero;
         UpdateTriangleNormal(f);
     }
 }
@@ -8462,7 +8472,7 @@ float BoundsMesh::hkgpMesh_normalize(__m128* trs, __m128* scl, float baseScale)
         __m128 r = _mm_rcp_ps(t);
         __m128 p = _mm_mul_ps(_mm_mul_ps(r, t), r);
         *scl = _mm_sub_ps(_mm_add_ps(r, r), p);
-        UpdateFields_00e11ca0(trs);
+        hkgpMesh_applyTranslation(trs);
         ScaleMeshVerticesAndUpdateStatistics(scl);
         ResetNodeVectors();
         *scl = *(__m128*)&saved;
@@ -8495,7 +8505,7 @@ struct NakedArray
         {
             int n = (int)(cap & 0x3fffffff)*2;
             if (n <= capacity) n = capacity;
-            hkArrayUtil__reserve(&heap, (FUN_00e22970_Cls*)this, n, 8);
+            hkArrayUtil__reserve(&heap, (hkArrayBase_View12*)this, n, 8);
         }
     }
     void clear() { size=0; }
@@ -8655,9 +8665,9 @@ void MeshEdgeRepair::hkgpMesh_fixBindings()
     {
         int buf[0x80];
         CharBuffer msg;
-        msg.FUN_00cb1600((char*)buf, 0x200);
+        msg.hkErrStream_Constructor((char*)buf, 0x200);
         msg.ProcessAndReturnValue_00cc01c0(DAT_010eaf30)->WriteInt(iOriginalCount)->ProcessAndReturnValue_00cc01c0(DAT_010eaf44)->WriteInt(fixed * 2);
-        DAT_01268360->Report(0, 0xffffffff, (const char*)buf, DAT_010eaeb4, 0xcc2);
+        hkSingleton_s_instance_2->Report(0, 0xffffffff, (const char*)buf, DAT_010eaeb4, 0xcc2);
         msg.FUN_00cc00e0();
     }
 
@@ -8772,7 +8782,7 @@ struct ZPlane {
     bool* FUN_00c7f520(bool*,float);
 }
 ;
-void __cdecl Runtime_ProcessEntries_00cbebf0(const Vec4f**,int,ZBox*);
+void __cdecl hkAabbUtil_calcAabb_3(const Vec4f**,int,ZBox*);
 template<class T> struct ZArray {
     T* data;
     int size;
@@ -8816,7 +8826,7 @@ struct ZTree {
     void BuildTree(ZBox*,ZNode**,int,ZArray<int>*);
 }
 ;
-struct Z_E15E50 {
+struct hkgpMesh_View31 { // src: XBOX_RETAIL_PDB 0x82b226f8 (old: Z_E15E50)
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;
     ZNode* unk2c;
     int unk30,unk34,unk38,unk3c;
@@ -8829,7 +8839,7 @@ struct Z_E15E50 {
 // src: XBOX_RETAIL_PDB 0x00e15e50
 // pdb: hkgpMesh::rebuildTrianglesTree | hkgpMesh.obj | retail, call graph, high
 // pdb locals: volumes, leafIdx, userDatas, v, volume, radius
-void Z_E15E50::hkgpMesh_rebuildTrianglesTree() {
+void hkgpMesh_View31::hkgpMesh_rebuildTrianglesTree() {
     unk40.UpdateState_00d9be30();
     ZArray<ZBox> boxes;
     ZArray<ZNode*> nodes;
@@ -8841,7 +8851,7 @@ void Z_E15E50::hkgpMesh_rebuildTrianglesTree() {
             bool ok;
             if(*node->unk20.FUN_00c7f520(&ok,DAT_010141cc)) {
                 ZBox box;
-                Runtime_ProcessEntries_00cbebf0(vertices,3,&box);
+                hkAabbUtil_calcAabb_3(vertices,3,&box);
                 __m128* pBox=(__m128*)&box;
                 (void)box.low;
                 __m128 v=_mm_sub_ps(pBox[0],pBox[1]);
@@ -8927,12 +8937,12 @@ bool __cdecl hkgpMesh_clipTriangles(void* ma, E12160Triangle* ta, void* mb, E121
 struct DelTarget {
     virtual ~DelTarget();
 };
-struct E1D960Mesh {
+struct hkgpMesh_View21 { // src: XBOX_RETAIL_PDB 0x82b1fe78 (old: E1D960Mesh)
     __declspec(nothrow) void RemoveTriangle(E12160Triangle* apNode);
 };
 __declspec(nothrow) bool __cdecl TriangleHasVertexAtPoint(const E12160Triangle* triangle, const float* point);
 struct MeshMerge960 {
-    FUN_00e1b750* hkgpMesh_trim(Builder* hull);
+    hkgpMesh_View14* hkgpMesh_trim(Builder* hull);
 };
 // Builds an object from apBuilder, tests triangle pairs against this, removes coincident pairs and returns it if any test succeeded, else deletes it.
 // @fnv 0x00e1d960
@@ -8940,17 +8950,17 @@ struct MeshMerge960 {
 // pdb: hkgpMesh::trim | hkgpMesh.obj | retail, string-set bridge, high
 // pdb params: hull
 // pdb locals: hullmesh, reportBuf, ostr, pairs, collector, toSkip, triangles
-FUN_00e1b750* MeshMerge960::hkgpMesh_trim(Builder* hull)
+hkgpMesh_View14* MeshMerge960::hkgpMesh_trim(Builder* hull)
 {
     bool phaseFlag = false;
-    FUN_00e1b750* obj = new (FUN_00d76ca0::allocate(meshHeap(hkMemoryRouter_getInstance()), 0x110)) FUN_00e1b750();
-    ((FUN_00e1d900_cls*)obj)->hkgpMesh_appendFromConvexHull(hull);
+    hkgpMesh_View14* obj = new (hkgpConvexHull_View2::allocate(meshHeap(hkMemoryRouter_getInstance()), 0x110)) hkgpMesh_View14();
+    ((hkgpMesh_View15*)obj)->hkgpMesh_appendFromConvexHull(hull);
     {
         unsigned int buf[0x80];
         CharBuffer msg;
-        msg.FUN_00cb1600((char*)buf, 0x200);
+        msg.hkErrStream_Constructor((char*)buf, 0x200);
         msg.ProcessAndReturnValue_00cc01c0(DAT_010eb0d0);
-        DAT_01268360->Report(0, (unsigned int)-1, (char*)buf, DAT_010eaeb4, 0x8fd);
+        hkSingleton_s_instance_2->Report(0, (unsigned int)-1, (char*)buf, DAT_010eaeb4, 0x8fd);
         msg.FUN_00cc00e0();
     }
     void* sub = &obj->sub40;
@@ -8978,9 +8988,9 @@ FUN_00e1b750* MeshMerge960::hkgpMesh_trim(Builder* hull)
             {
                 unsigned int buf[0x80];
                 CharBuffer msg;
-                msg.FUN_00cb1600((char*)buf, 0x200);
+                msg.hkErrStream_Constructor((char*)buf, 0x200);
                 msg.ProcessAndReturnValue_00cc01c0(DAT_010eb0c4);
-                DAT_01268360->Report(0, (unsigned int)-1, (char*)buf, DAT_010eaeb4, 0x918);
+                hkSingleton_s_instance_2->Report(0, (unsigned int)-1, (char*)buf, DAT_010eaeb4, 0x918);
                 msg.FUN_00cc00e0();
             }
             E1D960ArrayLocalForm<E1D960Pair> pairs;
@@ -8989,7 +8999,7 @@ FUN_00e1b750* MeshMerge960::hkgpMesh_trim(Builder* hull)
             ((E15Target*)this)->hkgpMesh_rebuildTrianglesTree();
             {
                 hkAabbTreeQueryUtils_TreeTreeNodePairCollector ctx(&pairs);
-                hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_queryTreeCollision(&((FUN_00e1b750*)this)->sub40, sub, &ctx);
+                hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_queryTreeCollision(&((hkgpMesh_View14*)this)->sub40, sub, &ctx);
             }
             for (int i = 0; i < pairs.m_iElementCount; i++) {
                 const E1D960Pair& pair = pairs.m_data[i];
@@ -9005,16 +9015,16 @@ FUN_00e1b750* MeshMerge960::hkgpMesh_trim(Builder* hull)
                 if (!TriangleHasVertexAtPoint(tb, ta->m_kVertices[2]->m_vContactPosition)) continue;
                 merged.AddBack(ta);
                 merged.AddBack(tb);
-                ((E1D960Mesh*)this)->RemoveTriangle(ta);
-                ((E1D960Mesh*)obj)->RemoveTriangle(tb);
+                ((hkgpMesh_View21*)this)->RemoveTriangle(ta);
+                ((hkgpMesh_View21*)obj)->RemoveTriangle(tb);
             }
         }
         {
             unsigned int buf[0x80];
             CharBuffer msg;
-            msg.FUN_00cb1600((char*)buf, 0x200);
+            msg.hkErrStream_Constructor((char*)buf, 0x200);
             msg.ProcessAndReturnValue_00cc01c0(DAT_010eb0b8);
-            DAT_01268360->Report(0, (unsigned int)-1, (char*)buf, DAT_010eaeb4, 0x939);
+            hkSingleton_s_instance_2->Report(0, (unsigned int)-1, (char*)buf, DAT_010eaeb4, 0x939);
             msg.FUN_00cc00e0();
         }
         ((E15Target*)this)->hkgpMesh_rebuildTrianglesTree();
@@ -9100,9 +9110,9 @@ int* Factory360::hkgpMesh_cutAndCap(int* result, int input, Pieces* output, floa
     return out;
 }
 
-extern int DAT_010eae0c;
-extern int DAT_0126ec00;
-extern int DAT_01268370;
+extern int IConvexOverlapImpl_ShapeBridge_vftable; // src: EXE 0x010eae0c (old: DAT_010eae0c)
+extern int callid; // src: XBOX_RETAIL_PDB 0x83104820 (confidence: medium) (old: DAT_0126ec00)
+extern int hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 extern int DAT_01268380;
 extern int DAT_01268390;
 extern int DAT_012683a0;
@@ -9112,7 +9122,7 @@ extern float DAT_0104e148;
 extern "C" __m128 _mm_load_ss(const float* p);
 #endif
 
-struct S00e4c730_Obj
+struct hkGsk // src: XBOX_RETAIL_PDB 0x82b642e8 (old: S00e4c730_Obj)
 {
     int hkGsk_getClosestPoint(void* p1, int p2, void* p3);
 };
@@ -9138,7 +9148,7 @@ struct S00e22de0_frame
     int unk84;
     int unk88;
     int unk8C;
-    S00e4c730_Obj m_obj;     // 0x90
+    hkGsk m_obj;     // 0x90
     int unk94;
     int unk98;
     int unk9C;
@@ -9228,7 +9238,7 @@ struct S00e22de0_frame
     int unk1EC;
 };
 
-// Fills a local frame from a, b, c and DAT_01268370..DAT_012683a0, calls FUN_00e4c730, and returns the w of its output, or DAT_0104e148 if it returns nonzero.
+// Fills a local frame from a, b, c and hkTransformIdentity..DAT_012683a0, calls FUN_00e4c730, and returns the w of its output, or DAT_0104e148 if it returns nonzero.
 // @fnv 0x00e22de0
 // src: XBOX_PDB 0x00e22de0
 // pdb: IConvexOverlapImpl::distance | hkgpMesh.obj | retail, upstream name already matches, high
@@ -9238,13 +9248,13 @@ float __stdcall IConvexOverlapImpl_distance(int shapeA, int shapeB, bool allowPe
 {
     S00e22de0_frame f;
     S00e22de0_frame* __restrict q = &f;
-    DAT_0126ec00++;
-    *(void**)&q->m_f = &DAT_010eae0c;
+    callid++;
+    *(void**)&q->m_f = &IConvexOverlapImpl_ShapeBridge_vftable;
     q->m_kPointA = shapeA;
-    q->m_p8 = &DAT_010eae0c;
+    q->m_p8 = &IConvexOverlapImpl_ShapeBridge_vftable;
     q->m_kPointB = shapeB;
     q->m_pa0 = (void*)&q->m_f;
-    *(__m128*)&q->m_v10 = *(const __m128*)&DAT_01268370;
+    *(__m128*)&q->m_v10 = *(const __m128*)&hkTransformIdentity;
     *(__m128*)&q->m_v20 = *(const __m128*)&DAT_01268380;
     int flag = (allowPenetration == 0);
     q->m_pa1 = &q->m_p8;
@@ -9475,20 +9485,20 @@ struct Where {
     EdgeT m_usTrailingValue;
 };
 
-struct S00e24aa0_Obj {
+struct hkgpTriangulatorType { // src: XBOX_RETAIL_PDB 0x82b31ac0 (old: S00e24aa0_Obj)
     int unk00;
     Where LocatePoint(int x, int y);
     EdgeT hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_locateExistingEdge(EdgeT root, void* v0, void* v1);
-    EdgeT hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_locateExistingEdge_00e24aa0(int x0, int y0, int x1, int y1);
+    EdgeT hkgpTriangulatorType_locateExistingEdge(int x0, int y0, int x1, int y1);
 };
 
 // Returns the edge between two points if both are vertices, otherwise returns EdgeT::none().
 // @fnv 0x00e24aa0
-// src: HAVOK_LIB 0x00e24aa0
+// src: XBOX_RETAIL_PDB 0x82b326e8 (was HAVOK_LIB)
 // pdb: hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::locateExistingEdge | hkgpMesh.obj | retail, object-file run extension, low
 // pdb params: root, v0, v1
 // pdb locals: assertBuf, ostr
-EdgeT S00e24aa0_Obj::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_locateExistingEdge_00e24aa0(int x0, int y0, int x1, int y1)
+EdgeT hkgpTriangulatorType::hkgpTriangulatorType_locateExistingEdge(int x0, int y0, int x1, int y1)
 {
     Where w0 = LocatePoint(x0, y0);
     Where w1 = LocatePoint(x1, y1);
@@ -9630,7 +9640,7 @@ void HostE10::AccumulateAndNormalizeVertexNormals()
     float len2;
     float dot;
     for (VertE10* v = list14; v != 0; v = v->next)
-        _mm_store_ps(&v->acc20.x, _mm_load_ps((const float*)&DAT_01267e30));
+        _mm_store_ps(&v->acc20.x, _mm_load_ps((const float*)&hkVector4Zero));
     for (FaceE10* f = faces2c; f != 0; f = f->next) {
         GateE10 normalized;
         if (!f ? false:*meshVectorIsNormalized3(f->nrm20, normalized, DAT_010141cc)) {
@@ -9668,7 +9678,7 @@ void HostE10::AccumulateAndNormalizeVertexNormals()
     do {
         GateE10 normalized;
         if (!*meshVectorIsNormalized3(meshVectorFastUnit(v->acc20,constants[1],constants[0],constants[2]), normalized, DAT_010141cc))
-            _mm_store_ps(&v->acc20.x, _mm_load_ps((const float*)&DAT_01267e30));
+            _mm_store_ps(&v->acc20.x, _mm_load_ps((const float*)&hkVector4Zero));
         v->acc20.w = 0.0f;
         v = v->next;
     } while (v != 0);
@@ -9758,7 +9768,7 @@ struct MeshResult {
     }
 };
 struct MeshPoint { unsigned int x, y, z, w; };
-extern const void* DAT_010eadc8;
+extern const void* hkgpMesh_NearestFeaturePolicy_vftable; // src: EXE 0x010eadc8 (old: DAT_010eadc8)
 struct __declspec(align(16)) ClosestQuery {
     const void* m_vtbl;
     int unk04;
@@ -9774,12 +9784,12 @@ struct __declspec(align(16)) ClosestQuery {
     MeshTriangle* m_tri;
     ClosestQuery(const MeshPoint& p) : m_kPoint(p), m_fHitFraction(3.40282e+38f)
     {
-        m_vtbl = &DAT_010eadc8;
+        m_vtbl = &hkgpMesh_NearestFeaturePolicy_vftable;
         m_tri = 0;
-        m_closest = *(hkVec4*)&DAT_01267e30;
+        m_closest = *(hkVec4*)&hkVector4Zero;
     }
 };
-void __cdecl hkVector4_ProcessEntries_00d1dbb0(void* tree, const MeshPoint* p, ClosestQuery* q);
+void __cdecl hkAabbTreeQueryUtils_queryClosestPoint(void* tree, const MeshPoint* p, ClosestQuery* q);
 
 extern "C" __m128 _mm_load_ss(const float* p);
 static __forceinline __m128 Splat(__m128 v) { return _mm_shuffle_ps(v, v, 0); }
@@ -9870,15 +9880,15 @@ void hkgpMesh::locate(const MeshPoint* x, MeshResult* location)
     if (!m_hasVertexNormals) {
         unsigned int buf[128];
         CharBuffer msg;
-        msg.FUN_00cb1600((char*)buf, 0x200);
+        msg.hkErrStream_Constructor((char*)buf, 0x200);
         msg.ProcessAndReturnValue_00cc01c0("assignVertexNormals not called");
-        if (DAT_01268360->Report(3, 0x672b48d7, (const char*)buf, ".\\GeometryProcessing\\Mesh\\hkgpMesh.cpp", 0x525)) {
+        if (hkSingleton_s_instance_2->Report(3, 0x672b48d7, (const char*)buf, ".\\GeometryProcessing\\Mesh\\hkgpMesh.cpp", 0x525)) {
             __debugbreak();
         }
         msg.FUN_00cc00e0();
     }
     ClosestQuery q(*x);
-    hkVector4_ProcessEntries_00d1dbb0(&m_iValueAt40, x, &q);
+    hkAabbTreeQueryUtils_queryClosestPoint(&m_iValueAt40, x, &q);
     if (q.m_tri != 0) {
         *location = MeshResult();
         location->m_fHitFraction = q.m_fHitFraction;
@@ -9940,8 +9950,8 @@ void hkgpMesh::locate(const MeshPoint* x, MeshResult* location)
         location->m_kHitFlags = (ToReal(Dot3(location->m_dir.m_vComponents, location->m_vHitNormal.m_vComponents)) < 0.0f) ? true : false;
     } else {
         *location = MeshResult();
-        location->m_dir = *(hkVec4*)&DAT_01267e30;
-        location->m_bary = *(hkVec4*)&DAT_01267e30;
+        location->m_dir = *(hkVec4*)&hkVector4Zero;
+        location->m_bary = *(hkVec4*)&hkVector4Zero;
         location->m_fHitFraction = 3.40282e+38f;
         location->m_kHitFlags = false;
         location->m_bHasHit = MeshHit();
@@ -9951,7 +9961,7 @@ void hkgpMesh::locate(const MeshPoint* x, MeshResult* location)
 extern "C" __m128 _mm_set_ss(float);
 
 extern float DAT_0106c2e0;
-void __stdcall setTransformedPos_00c7f640(int arg, void* p);
+void __stdcall hkVector4_setTransformedPos(int arg, void* p);
 
 struct Ex_Holder {
     int unk00;
@@ -10001,7 +10011,7 @@ struct Ex_Scratch {
     int m_50;
     int m_54;
     int m_58;
-    void FUN_00e22ca0();
+    void hkgpMesh_Location_Constructor();
 };
 
 struct __declspec(align(16)) LocalVec {
@@ -10068,9 +10078,9 @@ void LocalOwner::hkgpMesh_removePartFromClassification(int id, int transform, un
 __m128 K = _mm_shuffle_ps(t,t,0);
                 a.add(node->m_10->m_10);
                 a.mul(K);
-                setTransformedPos_00c7f640(transform, &a);
+                hkVector4_setTransformedPos(transform, &a);
                 Ex_Scratch obj;
-                obj.FUN_00e22ca0();
+                obj.hkgpMesh_Location_Constructor();
                 ((Ex_Target*)(*(unsigned int*)&classifier))->locate(&a, &obj);
                 if ((int)obj.m_44 == (int)removeInside) {
                     RemoveTriangle(node);
@@ -10335,7 +10345,7 @@ struct SplitEdge : SplitCore<SplitEdge, SplitFace> {
     __forceinline SplitEdge(const SplitEdge& other) : Base(other.m_pkTriangle, other.m_uiEdgeIndex) {}
 };
 
-struct ConvexHullBuilder : public FUN_00e19cf0_cls {
+struct ConvexHullBuilder : public hkgpMesh_View13 {
     bool UpdateTriangleNormal(SplitFace* t);
     SplitEdge hkgpMesh_splitEdge(SplitEdge edge, void* vertex, bool updatePlanes);
 };
@@ -10358,7 +10368,7 @@ bool ConvexHullBuilder::UpdateTriangleNormal(SplitFace* t) {
 // pdb params: edge, vertex, updatePlanes
 SplitEdge ConvexHullBuilder::hkgpMesh_splitEdge(SplitEdge edge, void* vertex, bool updatePlanes) {
     if (!edge.link().isValid()) {
-        SplitFace* t1 = (SplitFace*)m_kNodePool.UpdateFields_00e241a0((HullTriangle*)edge.m_pkTriangle);
+        SplitFace* t1 = (SplitFace*)m_kNodePool.hkgpAbstractMeshDefinitions_List_allocate((HullTriangle*)edge.m_pkTriangle);
         t1->corners(vertex, edge.apex(), edge.start());
         edge.start() = vertex;
         SplitEdge(t1, 1).bind(edge.prev().link());
@@ -10370,8 +10380,8 @@ SplitEdge ConvexHullBuilder::hkgpMesh_splitEdge(SplitEdge edge, void* vertex, bo
         }
     } else {
         SplitEdge link = edge.link();
-        SplitFace* t1 = (SplitFace*)m_kNodePool.UpdateFields_00e241a0((HullTriangle*)edge.m_pkTriangle);
-        SplitFace* t2 = (SplitFace*)m_kNodePool.UpdateFields_00e241a0((HullTriangle*)link.m_pkTriangle);
+        SplitFace* t1 = (SplitFace*)m_kNodePool.hkgpAbstractMeshDefinitions_List_allocate((HullTriangle*)edge.m_pkTriangle);
+        SplitFace* t2 = (SplitFace*)m_kNodePool.hkgpAbstractMeshDefinitions_List_allocate((HullTriangle*)link.m_pkTriangle);
         t1->corners(vertex, edge.apex(), link.end());
         t2->corners(vertex, link.apex(), edge.end());
         edge.start() = vertex;
@@ -10396,9 +10406,9 @@ namespace fnv_00e1b820 {
 struct VertexCopy;
 // A moving corner view pairs the current vertex with its corresponding edge.
 struct CornerStore {VertexCopy* vertex;unsigned word04,word08,link;};
-struct FUN_00cb18f0_t { int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(int); };
+struct hkMapBase_View { int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(int); };
 extern const float s_faderClearedAlpha;
-extern const float g_011c5aa8_arg1;
+extern const float fMsTriangleCountBudgetCap_arg1;
 
 struct Bits4 { unsigned a,b,c,d; };
 struct __declspec(align(16)) PositionBits:Bits4 {};
@@ -10511,7 +10521,7 @@ int PartMesh::hkgpMesh_explodeParts(PartArray<PartMesh*>& sets,bool doSimplify,b
             if(!destinations[group]){
                 PartMesh* mesh=(PartMesh*)meshHeap(hkMemoryRouter_getInstance()).allocate(0x110);
                 mesh->memorySize=0x110;
-                mesh=(PartMesh*)new (mesh) FUN_00e1b750;
+                mesh=(PartMesh*)new (mesh) hkgpMesh_View14;
                 destinations[group]=mesh;
                 mesh->material=material;
             }
@@ -10538,7 +10548,7 @@ int PartMesh::hkgpMesh_explodeParts(PartArray<PartMesh*>& sets,bool doSimplify,b
                     if(mapped.isValid()){
                         target.m_pkTriangle->m_ppLinks[target.m_uiEdgeIndex]=(unsigned long)mapped.m_pkTriangle+mapped.m_uiEdgeIndex;
                         mapped.m_pkTriangle->m_ppLinks[mapped.m_uiEdgeIndex]=(unsigned long)target.m_pkTriangle+target.m_uiEdgeIndex;
-                        ((FUN_00cb18f0_t*)&edgeMap)->hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(key);
+                        ((hkMapBase_View*)&edgeMap)->hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(key);
                     } else {
                         edgeMap.insert((unsigned long)edge.m_pkTriangle+edge.m_uiEdgeIndex,(unsigned long)target.m_pkTriangle+target.m_uiEdgeIndex);
                         target.m_pkTriangle->m_ppLinks[target.m_uiEdgeIndex]=key;
@@ -10558,7 +10568,7 @@ int PartMesh::hkgpMesh_explodeParts(PartArray<PartMesh*>& sets,bool doSimplify,b
         if(doSimplify){
             float tolerance[2];
             PartMesh* mesh=destinations[i];
-            tolerance[0]=s_faderClearedAlpha;tolerance[1]=g_011c5aa8_arg1;
+            tolerance[0]=s_faderClearedAlpha;tolerance[1]=fMsTriangleCountBudgetCap_arg1;
             mesh->hkgpMesh_simplify(tolerance);
         }
         if(doConvexHulls)destinations[i]->BuildHull();
@@ -10741,14 +10751,14 @@ struct CutMesh {
     CutVec plane;
     int unk100;
     float tolerance;
-    int ProcessEntries_00e11990(const CutVec&, int);
+    int hkgpMesh_setDistanceToPlane(const CutVec&, int);
     void hkgpMesh_removeOrphanVertices();
     void ReleaseSubobject();
     void hkgpMesh_segregateVerticesBasedOnPartId();
     int* hkgpMesh_cut(int* result, const CutVec& p, bool splitSides);
 };
 // src: GUESS 0x00e11990 (confidence: low)
-int CutMesh::ProcessEntries_00e11990(const CutVec& p,int channel) {
+int CutMesh::hkgpMesh_setDistanceToPlane(const CutVec& p,int channel) {
     bool positive=false, negative=false;
     for(CutVertex* v=vertices.head;v;v=v->next) {
         __m128 product=_mm_mul_ps(v->position.quad(),p.quad());
@@ -10791,7 +10801,7 @@ static __forceinline void cutSeparate(CutTriangle* face,int index) {
 // pdb params: cutplane, detach
 // pdb locals: toDelete, root, t
 int* CutMesh::hkgpMesh_cut(int* result,const CutVec& p,bool splitSides) {
-    if(ProcessEntries_00e11990(p,0)==3) {
+    if(hkgpMesh_setDistanceToPlane(p,0)==3) {
     plane.quad()=p.quad();
     bool changed;
     do {
@@ -10811,7 +10821,7 @@ int* CutMesh::hkgpMesh_cut(int* result,const CutVec& p,bool splitSides) {
                     __m128 origin=_mm_load_ps(&start->position.component(0));
                     __m128 t=_mm_load_ss(&fraction);
                     vertex->position.quad()=_mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps(endPosition),origin),_mm_shuffle_ps(t,t,0)),origin);
-                    vertex->distance.quad()=reinterpret_cast<const __m128&>(DAT_01267e30);
+                    vertex->distance.quad()=reinterpret_cast<const __m128&>(hkVector4Zero);
                     if(!edge.link().isValid()) {
                         CutTriangle* added=faces.allocate(*face);
                         CutEdge aedge(added,0);
@@ -10925,7 +10935,7 @@ extern __m128 DAT_010c44d0;
 extern __m128 DAT_010c7160;
 extern double DAT_01017cf8;
 extern float DAT_010959f4;
-extern int DAT_010eadb4;
+extern int hkgpMesh_TriangleShape_vftable; // src: EXE 0x010eadb4 (old: DAT_010eadb4)
 
 struct S_00e22050_V4 {
     N::__m128 m_vComponents;
@@ -10957,7 +10967,7 @@ struct S_00e22050_Cast {
     virtual float v1(S_00e22050_Support* s, S_00e22050_Obj* o, unsigned char flag);
 };
 
-struct S_00e22050 {
+struct hkgpMesh_CollideShapeTriangle_View { // src: XBOX_RETAIL_PDB 0x82b2eef0 (old: S_00e22050)
     int unk00;
     float m_tol;
     S_00e22050_Cast* m_cast;
@@ -10991,7 +11001,7 @@ static N::__m128 Dot4B(N::__m128 a, N::__m128 b) {
 // pdb: hkgpMesh::CollideShapeTriangle::addLeaf | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: leaf
 // pdb locals: normalPos, sv, tshape, normalNeg
-float S_00e22050::hkgpMesh_CollideShapeTriangle_addLeaf(S_00e22050_Arg* leaf)
+float hkgpMesh_CollideShapeTriangle_View::hkgpMesh_CollideShapeTriangle_addLeaf(S_00e22050_Arg* leaf)
 {
     S_00e22050_Plane* pPlane = leaf->m_kTriangleNormal;
     S_00e22050_V4 n;
@@ -11007,7 +11017,7 @@ float S_00e22050::hkgpMesh_CollideShapeTriangle_addLeaf(S_00e22050_Arg* leaf)
     if (!(getReal(Dot4(pPlane->m_kTriangleNormal.m_vComponents, out.m_vComponents)) < getReal(threshold))) {
         m_pSupport->v2(neg, out);
         if (!(getReal(Dot4B(pPlane->m_kTriangleNormal.m_vComponents, out.m_vComponents)) > getReal(N::_mm_sub_ss(*(N::__m128*)&DAT_010c7160, threshold)))) {
-            o.vtbl = &DAT_010eadb4;
+            o.vtbl = &hkgpMesh_TriangleShape_vftable;
             o.m_kTriangleNormal = pPlane;
             float r = m_cast->v1(m_pSupport, &o, m_flag);
             if (r < m_tol) { m_bHasHit = 1; return 0.0f; }
@@ -11047,13 +11057,13 @@ struct S00e22640_hkArrayLocalForm { // local form of hkArrayBase: 0x00e22640 nee
         m_iElementCount = newsize;
     }
 };
-struct S00e22640_Arr : S00e22640_hkArrayLocalForm<S00e22640_Pair> {
+struct hkArrayBase_View13 : S00e22640_hkArrayLocalForm<S00e22640_Pair> { // src: XBOX_RETAIL_PDB 0x82b2f6a8 (old: S00e22640_Arr)
     void hkArrayBase_struct_hkgpMeshBase_Edge_append(void* allocator, const S00e22640_Pair* src, int n);
 };
 // Appends n elements from src to the array using the allocator.
 // @fnv 0x00e22640
 // src: HAVOK_LIB 0x00e22640
-void S00e22640_Arr::hkArrayBase_struct_hkgpMeshBase_Edge_append(void* allocator, const S00e22640_Pair* src, int aiCount)
+void hkArrayBase_View13::hkArrayBase_struct_hkgpMeshBase_Edge_append(void* allocator, const S00e22640_Pair* src, int aiCount)
 {
     append(allocator, src, aiCount);
 }
@@ -11552,7 +11562,7 @@ struct S00e25cd0_Pool
     S00e25cd0_EdgeData* m_380;
     int m_384;
 };
-struct S00e25cd0_PoolAlloc {
+struct hkGeometryProcessing_PoolAllocator_View7 { // src: XBOX_RETAIL_PDB 0x82b307d8 (old: S00e25cd0_PoolAlloc)
     S00e25cd0_Pool** data; int count; int cap;
     S00e25cd0_Pool* hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_32_struct_hkContainerHeapAllocator_allocateNewPool();
     __forceinline S00e25cd0_EdgeData* allocate() {
@@ -11564,7 +11574,7 @@ struct S00e25cd0_PoolAlloc {
         return new(node) S00e25cd0_EdgeData;
     }
 };
-struct S00e25cd0_Tri
+struct hkgpTriangulatorType_View5 // src: XBOX_RETAIL_PDB 0x82b34128 (old: S00e25cd0_Tri)
 {
     int unk0000;
     int unk0004;
@@ -11714,7 +11724,7 @@ struct S00e25cd0_Tri
     int unk0244;
     int unk0248;
     S00e25cd0_Table* m_24c;
-    S00e25cd0_PoolAlloc m_250;
+    hkGeometryProcessing_PoolAllocator_View7 m_250;
     void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_createEdgeDataHashTable();
     void hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setEdgeData(const S00e25cd0_Edge& edge, const S00e25cd0_ArrayLocalForm<S00e25cd0_Ulong>& data);
 };
@@ -11724,7 +11734,7 @@ struct S00e25cd0_Tri
 // pdb: hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::setEdgeData | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: edge, data
 // pdb locals: assertBuf, ostr
-void S00e25cd0_Tri::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setEdgeData(const S00e25cd0_Edge& edge, const S00e25cd0_ArrayLocalForm<S00e25cd0_Ulong>& data) {
+void hkgpTriangulatorType_View5::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setEdgeData(const S00e25cd0_Edge& edge, const S00e25cd0_ArrayLocalForm<S00e25cd0_Ulong>& data) {
     if(!m_24c) hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_createEdgeDataHashTable();
     S00e25cd0_Box box(edge);
     S00e25cd0_Box* edgeData = m_24c->find(box);
@@ -11736,7 +11746,7 @@ void S00e25cd0_Tri::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTri
 }
 
 namespace fnv_00e275d0 {
-struct FUN_00e25f00_cls { void hkGeometryProcessing_HashTable_hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_EdgeDataBox_hkContainerHeapAllocator_ScalarDtor(int a); };
+struct hkGeometryProcessing_HashTable_View { void hkGeometryProcessing_HashTable_hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_EdgeDataBox_hkContainerHeapAllocator_ScalarDtor(int a); };
 struct AllocOps { virtual void v0(); virtual void v1(); virtual void Free(void* p, int sz); };
 struct Iface { virtual void s0(); virtual void s1(); virtual void s2(); virtual void Do(); };
 struct Vert { int unk0,unk4,x,y; unsigned constrained:1,data:31; Vert() {} };
@@ -11787,7 +11797,7 @@ struct Mesh {
     VPool m_10;
     TPool m_28;
     EdgeWorkStack m_aiEntries;
-    FUN_00e25f00_cls* m_24c;
+    hkGeometryProcessing_HashTable_View* m_24c;
     int** m_250;
     int m_254;
     int unk258;
@@ -11856,11 +11866,11 @@ extern double DAT_010cbf48;
 extern double DAT_01011588;
 extern double DAT_01029790;
 struct BigConst { Float4 v[4]; };
-extern BigConst DAT_0126a3e0;
+extern BigConst hkMatrix4Identity; // src: XBOX_RETAIL_PDB 0x831009c0 (old: DAT_0126a3e0)
 struct PointsArg { float* m_data; int m_uiItemCount; int m_iElementIndex; };
 struct TailA { Float4 columns[4]; void hkMatrix4_setMul(const BigConst* a, const Float4* b); };
 struct TailB { Float4 columns[4]; void hkMatrix4_CopyColumnsAndApplyValue(const TailA* p, float z); };
-struct E27850This {
+struct hkgpTriangulatorType_View2 { // src: XBOX_RETAIL_PDB 0x82b36668 (old: E27850This)
     void hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setDomainFromPoints(PointsArg* points, Float4* worldToXYPlane, unsigned char margin, unsigned char keepRatio);
     void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_reset(int createDomainTriangulation);
     int unk000;
@@ -12280,7 +12290,7 @@ struct E27850This {
 // pdb: hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::setDomainFromPoints | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: points, worldToXYPlane, margin, keepRatio
 // pdb locals: extents, trs, dmax, dmin
-void E27850This::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setDomainFromPoints(PointsArg* points, Float4* worldToXYPlane, unsigned char margin, unsigned char keepRatio) {
+void hkgpTriangulatorType_View2::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setDomainFromPoints(PointsArg* points, Float4* worldToXYPlane, unsigned char margin, unsigned char keepRatio) {
     BoundVec mn;
     BoundVec fa;
     __declspec(align(16)) Float4 c2;
@@ -12325,7 +12335,7 @@ void E27850This::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriang
     int v = margin != 0;
     m_65c = v;
     float f = (float)v;
-    __declspec(align(16)) BigConst ws = DAT_0126a3e0;
+    __declspec(align(16)) BigConst ws = hkMatrix4Identity;
     float range;
     range = (float)(DAT_01029790 - (f * 2.0f));
     ws.v[0].x = range / s.x;
@@ -12372,7 +12382,7 @@ struct FUN_00e12890_List {
     unsigned int m_08;
 };
 
-struct FUN_00e12890_cls {
+struct hkgpMesh_View24 { // src: XBOX_RETAIL_PDB 0x82b1f568 (old: FUN_00e12890_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -12398,7 +12408,7 @@ void __cdecl Hkgpmesh_SortTrianglePointerRange(void* data, int d, int end, int f
 // src: HAVOK_LIB 0x00e12890
 // pdb: hkgpMesh::fetchAreaSortedTriangles | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: triangles, resetPlaneId
-void FUN_00e12890_cls::hkgpMesh_fetchAreaSortedTriangles(FUN_00e12890_List* triangles, int resetPlaneId) {
+void hkgpMesh_View24::hkgpMesh_fetchAreaSortedTriangles(FUN_00e12890_List* triangles, int resetPlaneId) {
     triangles->m_04 = 0;
     int need = m_30;
     FUN_00e12890_Holder* holder = (FUN_00e12890_Holder*)hkMemoryRouter_getInstance();
@@ -12500,7 +12510,7 @@ struct S_00e15830_Edge {
     }
 };
 
-struct S_00e15830_Mesh {
+struct hkgpMesh_View29 { // src: XBOX_RETAIL_PDB 0x82b21e08 (old: S_00e15830_Mesh)
     int unk0;
     int unk4;
     int unk8;
@@ -12521,7 +12531,7 @@ struct S_00e15830_Mesh {
 // @fnv 0x00e15830
 // src: HAVOK_LIB 0x00e15830
 // pdb: hkgpMesh::floodFillDetachedOrMaterialBoundariesParts | hkgpMesh.obj | retail, upstream name already matches, high
-int S_00e15830_Mesh::hkgpMesh_floodFillDetachedOrMaterialBoundariesParts()
+int hkgpMesh_View29::hkgpMesh_floodFillDetachedOrMaterialBoundariesParts()
 {
     int numRegions = 0;
     for (S_00e15830_Node* n = m_kNodeCollection; n; n = n->m_next)
@@ -12847,7 +12857,7 @@ class QhkMatrix3
 public:
 __forceinline void*__cdecl operator new(Qhk_size_t nbytes){;void*obj=Qmemrouter::GetMonitorStream().heap().AllocateMemoryBlock(static_cast<int>(nbytes));;return obj;}
 __forceinline QhkVector4&getColumn(int i);
-QhkSimdReal FUN_00cd51c0() throw();
+QhkSimdReal hkMatrix3_getDeterminant() throw();
 protected:
 QhkVector4 m_kColumn0;
 QhkVector4 m_kColumn1;
@@ -12952,7 +12962,7 @@ QhkMatrix3 m;
 m.getColumn(0).setSub4(b,a);
 m.getColumn(1).setSub4(c,a);
 m.getColumn(2).setSub4(d,a);
-return(m.FUN_00cd51c0());
+return(m.hkMatrix3_getDeterminant());
 }
 class QhkgpTopology
 {
@@ -13336,7 +13346,7 @@ struct S_00e1a7a0_Block {
     int m_iAllocatedCount;
 };
 
-struct S_00e1a7a0_VertexList {
+struct hkGeometryProcessing_PoolAllocator_View9 { // src: XBOX_RETAIL_PDB 0x82b306f0 (confidence: medium) (old: S_00e1a7a0_VertexList)
     S_00e1a7a0_ArrayLocalForm<S_00e1a7a0_Block*> m_kBlocks;
     S_00e1a7a0_Vertex* m_uiBufferCapacity;
     int m_iAllocatedCount;
@@ -13375,13 +13385,13 @@ struct S_00e1a7a0_TriangleList {
     int m_iAllocatedCount;
 };
 
-struct S_00e1a7a0_Ostream {
+struct hkErrStream_View11 { // src: XBOX_RETAIL_PDB 0x82984d30 (old: S_00e1a7a0_Ostream)
     void* vtbl;
     int unk04;
     void* m_pStreamWriter;
-    void FUN_00cb1600(void* buf, int bufSize) throw();
-    S_00e1a7a0_Ostream& ProcessAndReturnValue_00cc01c0(const char* s) throw();
-    S_00e1a7a0_Ostream& WriteInt(int i) throw();
+    void hkErrStream_Constructor(void* buf, int bufSize) throw();
+    hkErrStream_View11& ProcessAndReturnValue_00cc01c0(const char* s) throw();
+    hkErrStream_View11& WriteInt(int i) throw();
     void FUN_00cc00e0() throw();
 };
 
@@ -13391,12 +13401,12 @@ struct S_00e1a7a0_Error {
     virtual void v08();
     virtual int message(int type, int id, const char* desc, const char* file, int line);
 };
-extern S_00e1a7a0_Error* DAT_01268360;
+extern S_00e1a7a0_Error* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
-struct S_00e1a7a0_Mesh {
+struct hkgpMesh_View30 { // src: XBOX_RETAIL_PDB 0x82b273a0 (old: S_00e1a7a0_Mesh)
     int unk0;
     int unk4;
-    S_00e1a7a0_VertexList m_kVertices;
+    hkGeometryProcessing_PoolAllocator_View9 m_kVertices;
     int unk1C;
     S_00e1a7a0_TriangleList m_uiTriangleCount;
     int hkgpMesh_removeButterflies(int tag);
@@ -13410,7 +13420,7 @@ struct S_00e1a7a0_Mesh {
 // pdb: hkgpMesh::removeButterflies | hkgpMesh.obj | retail, string-set bridge, high
 // pdb params: tag
 // pdb locals: numButterflies, t, fan, assertBuf, ostr, reportBuf
-int S_00e1a7a0_Mesh::hkgpMesh_removeButterflies(int tag)
+int hkgpMesh_View30::hkgpMesh_removeButterflies(int tag)
 {
     int numSplits = 0;
     for (S_00e1a7a0_Vertex* v = m_kVertices.m_uiBufferCapacity; v; v = v->m_next)
@@ -13448,10 +13458,10 @@ int S_00e1a7a0_Mesh::hkgpMesh_removeButterflies(int tag)
     }
     if (numSplits) {
         unsigned int buf[128]; // 512-byte text buffer (not char: the original has no GS cookie)
-        S_00e1a7a0_Ostream ostr;
-        ostr.FUN_00cb1600(buf, sizeof(buf));
+        hkErrStream_View11 ostr;
+        ostr.hkErrStream_Constructor(buf, sizeof(buf));
         ostr.ProcessAndReturnValue_00cc01c0("Butterflies found: ").WriteInt(numSplits);
-        DAT_01268360->message(0, -1, (const char*)buf, ".\\GeometryProcessing\\Mesh\\hkgpMesh.cpp", 0xb0d);
+        hkSingleton_s_instance_2->message(0, -1, (const char*)buf, ".\\GeometryProcessing\\Mesh\\hkgpMesh.cpp", 0xb0d);
         ostr.FUN_00cc00e0();
     }
     return numSplits;
@@ -13472,7 +13482,7 @@ struct __declspec(align(16)) S_e1ce10_Vec4 {
     __forceinline void setSub4(const S_e1ce10_Vec4& a, const S_e1ce10_Vec4& b) { q() = _mm_sub_ps(a.q(), b.q()); }
     __forceinline void setAdd4(const S_e1ce10_Vec4& a, const S_e1ce10_Vec4& b) { q() = _mm_add_ps(a.q(), b.q()); }
     __forceinline float& operator()(int i) { return (&x)[i]; }
-    void setTransformedPos_00c7f640(const struct S_e1ce10_Transform& transform, const S_e1ce10_Vec4& p) throw();
+    void hkVector4_setTransformedPos(const struct S_e1ce10_Transform& transform, const S_e1ce10_Vec4& p) throw();
 };
 struct S_e1ce10_Bool {
     char m_cBooleanValue;
@@ -13636,7 +13646,7 @@ struct S_e1ce10_Triangle : S_e1ce10_TriangleBase {
     S_e1ce10_Triangle() {}
 };
 // fixed-size pool blocks (0x50-byte slots)
-struct S_e1ce10_PoolBase {
+struct hkGeometryProcessing_PoolAllocator { // src: XBOX_RETAIL_PDB 0x82b2fd68 (old: S_e1ce10_PoolBase)
     void* AllocateChainedSlotBlock() throw(); // allocate a new block
     void hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Triangle_32_hkContainerHeapAllocator_release(void* item) throw();   // release an item
 };
@@ -13646,7 +13656,7 @@ template <class T> struct S_e1ce10_Block {
     S_e1ce10_PoolItem<T>* m_free;
     int m_uiBufferCapacity;
 };
-template <class T> struct S_e1ce10_PoolAllocator : S_e1ce10_PoolBase {
+template <class T> struct S_e1ce10_PoolAllocator : hkGeometryProcessing_PoolAllocator {
     S_e1ce10_Block<T>** m_kBlocks;
     int m_iBlockCount;
     int m_blocksCapacity;
@@ -13792,18 +13802,18 @@ struct S_e1ce10_EdgeHash {
     }
 };
 // broadphase tree used to weld vertices
-struct S_e1ce10_TreeNodes {
+struct hkAabbTree_NodeManager_View4 { // src: XBOX_RETAIL_PDB 0x82a8e698 (old: S_e1ce10_TreeNodes)
     int unk00;
-    ~S_e1ce10_TreeNodes() throw(); // FUN_00d9c010
+    ~hkAabbTree_NodeManager_View4() throw(); // FUN_00d9c010
 };
-struct S_e1ce10_Tree {
+struct hkAabbTree_View2 { // src: XBOX_RETAIL_PDB 0x82a8e7e8 (old: S_e1ce10_Tree)
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
     int unk14;
     int unk18;
-    S_e1ce10_TreeNodes m_1c;
+    hkAabbTree_NodeManager_View4 m_1c;
     int unk20;
     int unk24;
     int unk28;
@@ -13828,11 +13838,11 @@ struct S_e1ce10_Tree {
     int unk74;
     int unk78;
     int unk7c;
-    S_e1ce10_Tree() throw(); // FUN_00d9c110
+    hkAabbTree_View2() throw(); // hkAabbTree_Constructor
     virtual void v00() throw();
-    ~S_e1ce10_Tree() throw() { UpdateState_00d9be30(); }
+    ~hkAabbTree_View2() throw() { UpdateState_00d9be30(); }
     void UpdateState_00d9be30() throw();
-    void UpdateState_00d9d110(const S_e1ce10_Aabb& aabb, S_e1ce10_Vertex* item) throw(); // insert
+    void hkAabbTree_add(const S_e1ce10_Aabb& aabb, S_e1ce10_Vertex* item) throw(); // insert
 };
 struct hkgpMesh_WeldingPolicy { // src: EXE 0x010ead18 (vtable; old: S_e1ce10_Collector)
     virtual void v00() throw();
@@ -13842,16 +13852,16 @@ struct hkgpMesh_WeldingPolicy { // src: EXE 0x010ead18 (vtable; old: S_e1ce10_Co
     hkgpMesh_WeldingPolicy(const S_e1ce10_Vec4& p, float radius) throw()
         : m_vContactPosition(p), m_radiusSquared(radius * radius), m_closest(0) {}
 };
-void __cdecl AabbTree_ProcessIfPresent_00d1d570(S_e1ce10_Tree* tree, const S_e1ce10_Aabb* aabb, hkgpMesh_WeldingPolicy* collector) throw();
+void __cdecl hkAabbTreeQueryUtils_queryAabb(hkAabbTree_View2* tree, const S_e1ce10_Aabb* aabb, hkgpMesh_WeldingPolicy* collector) throw();
 // report stream / error
-struct S_e1ce10_Ostream {
+struct hkErrStream_View26 { // src: XBOX_RETAIL_PDB 0x82984d30 (old: S_e1ce10_Ostream)
     int unk00;
     int unk04;
     int unk08;
-    S_e1ce10_Ostream(void* buf, int bufSize) throw();   // FUN_00cb1600
-    ~S_e1ce10_Ostream() throw();                      // FUN_00cc00e0
-    S_e1ce10_Ostream& operator<<(const char* s) throw(); // FUN_00cc01c0
-    S_e1ce10_Ostream& operator<<(int i) throw();         // FUN_00cc0280
+    hkErrStream_View26(void* buf, int bufSize) throw();   // hkErrStream_Constructor
+    ~hkErrStream_View26() throw();                      // FUN_00cc00e0
+    hkErrStream_View26& operator<<(const char* s) throw(); // FUN_00cc01c0
+    hkErrStream_View26& operator<<(int i) throw();         // FUN_00cc0280
 };
 struct S_e1ce10_Error {
     virtual void v00() throw();
@@ -13864,7 +13874,7 @@ template <class T> struct S_e1ce10_PadSpu {
     T val() const { return m_kStorage; }
     T operator->() const { return m_kStorage; }
 };
-struct S_e1ce10_Mesh {
+struct hkgpMesh_View { // src: XBOX_RETAIL_PDB 0x82b20c00 (old: S_e1ce10_Mesh)
     int unk00;
     int unk04;
     S_e1ce10_List<S_e1ce10_Vertex> m_kVertices;
@@ -13891,29 +13901,29 @@ struct S_e1ce10_Mesh {
 // pdb: hkgpMesh::appendFromGeometry | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: geom, xform, partId
 // pdb locals: v_map, trash, v_dtree, edgemap, volume, position, welding, i, positions, se, t, plane, reportBuf, ostr
-void S_e1ce10_Mesh::hkgpMesh_appendFromGeometry(const hkGeometry& geom, const S_e1ce10_Transform& xform, int partId) throw()
+void hkgpMesh_View::hkgpMesh_appendFromGeometry(const hkGeometry& geom, const S_e1ce10_Transform& xform, int partId) throw()
 {
     S_e1ce10_ArrayLocalForm<S_e1ce10_Vertex*> vertexMap;
-    S_e1ce10_Tree tree;
+    hkAabbTree_View2 tree;
     S_e1ce10_EdgeHash edges;
     vertexMap.SetSizeAndGrow(reinterpret_cast<const S_e1ce10_ArrayLocalForm<S_e1ce10_Vec4>&>(geom.m_vertices).GetLogicalSize(), 0);
     edges.setBucketsCount(0x2000);
     int numVertices = reinterpret_cast<const S_e1ce10_ArrayLocalForm<S_e1ce10_Vec4>&>(geom.m_vertices).GetLogicalSize();
     for (int i = 0; i < numVertices; i++) {
         S_e1ce10_Vec4 v;
-        reinterpret_cast<hkVector4&>(v).setTransformedPos_00c7f640(reinterpret_cast<const hkTransform&>(xform), reinterpret_cast<const hkVector4*>(reinterpret_cast<const S_e1ce10_ArrayLocalForm<S_e1ce10_Vec4>&>(geom.m_vertices).m_data)[i]);
+        reinterpret_cast<hkVector4&>(v).hkVector4_setTransformedPos(reinterpret_cast<const hkTransform&>(xform), reinterpret_cast<const hkVector4*>(reinterpret_cast<const S_e1ce10_ArrayLocalForm<S_e1ce10_Vec4>&>(geom.m_vertices).m_data)[i]);
         hkgpMesh_WeldingPolicy collector(v, m_weldTolerance);
         S_e1ce10_Aabb aabb;
         S_e1ce10_calcAabb(v, m_weldTolerance, aabb);
-        AabbTree_ProcessIfPresent_00d1d570(&tree, &aabb, &collector);
+        hkAabbTreeQueryUtils_queryAabb(&tree, &aabb, &collector);
         if (collector.m_closest) {
             vertexMap[i] = collector.m_closest;
         } else {
             S_e1ce10_Vertex* nv = m_kVertices.allocate();
             nv->m_vContactPosition.q() = v.q();
-            nv->m_30.q() = reinterpret_cast<const S_e1ce10_Vec4*>(&DAT_01267e30)->q();
+            nv->m_30.q() = reinterpret_cast<const S_e1ce10_Vec4*>(&hkVector4Zero)->q();
             vertexMap[i] = nv;
-            tree.UpdateState_00d9d110(aabb, nv);
+            tree.hkAabbTree_add(aabb, nv);
         }
     }
     for (int t = 0; t < reinterpret_cast<const S_e1ce10_ArrayLocalForm<hkGeometry::Triangle>&>(geom.m_triangles).GetLogicalSize(); t++) {
@@ -13970,9 +13980,9 @@ void S_e1ce10_Mesh::hkgpMesh_appendFromGeometry(const hkGeometry& geom, const S_
     }
     if (invalid.GetLogicalSize()) {
         unsigned int reportBuf[128];
-        S_e1ce10_Ostream ostr(reportBuf, sizeof(reportBuf));
+        hkErrStream_View26 ostr(reportBuf, sizeof(reportBuf));
         ostr << "Removing " << invalid.GetLogicalSize() << " invalid triangles";
-        DAT_01268360->Report(0, (unsigned int)-1, (const char*)reportBuf, ".\\GeometryProcessing\\Mesh\\hkgpMesh.cpp", 0x695);
+        hkSingleton_s_instance_2->Report(0, (unsigned int)-1, (const char*)reportBuf, ".\\GeometryProcessing\\Mesh\\hkgpMesh.cpp", 0x695);
     }
     for (int i = 0; i < invalid.GetLogicalSize(); i++) {
         S_e1ce10_Link(invalid[i], 0).unbind();
@@ -14091,7 +14101,7 @@ struct SubObj28 {
     int unk_10_010;
     int unk_10_014;
     void hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_reset();
-    void ProcessEntries_00e23d70();
+    void hkGeometryProcessing_PoolAllocator_Destructor();
     Int3 hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_insertVertex(int a, int b, int flag, void *tmp, int z);
 };
 struct Obj470 {
@@ -14254,9 +14264,9 @@ struct Int3 {
     int m_04;
     int m_08;
 };
-extern int DAT_010eb0e0;
-extern int DAT_010eb088;
-extern int DAT_0102e388;
+extern int hkgpTriangulatorType_vftable; // src: EXE 0x010eb0e0 (old: DAT_010eb0e0)
+extern int g_hkgpAbstractMesh_vftable; // src: EXE 0x010eb088 (old: DAT_010eb088)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 struct CapMatrix { LocalVec4 rows[4]; int hkMatrix4_CopyColumnsAndApplyValue(const CapMatrix&,float); };
 struct BigObj {
     void *m_vtbl;
@@ -14341,9 +14351,9 @@ struct BigObj {
 return vb;
 }
     Int3 LocatePoint(int a, int b);
-    Int2 hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_locateExistingEdge_00e24aa0(int a, int b, int c, int d);
+    Int2 hkgpTriangulatorType_locateExistingEdge(int a, int b, int c, int d);
     void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_partition();
-    void UpdateState_00e27b50(const LocalVec4& dmin,const LocalVec4& dmax,float angle,bool margin);
+    void hkgpTriangulatorType_setDomain(const LocalVec4& dmin,const LocalVec4& dmax,float angle,bool margin);
     void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_reset(int createDomainTriangulation);
     Out26010 hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_insertEdge(int a, int b, int c, int d, int e, int f);
     Int3 hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_insertVertex(int a, int b, int flag, void *tmp, int z);
@@ -14353,8 +14363,8 @@ __forceinline void InitBigObj(BigObj *obj)
 {
     obj->m_ref06 = 1;
     obj->m_ref0e = 1;
-    obj->m_vtbl = &DAT_010eb0e0;
-    obj->m_vtbl2 = &DAT_010eb088;
+    obj->m_vtbl = &hkgpTriangulatorType_vftable;
+    obj->m_vtbl2 = &g_hkgpAbstractMesh_vftable;
     obj->m_10.unk_00_000 = 0;
     obj->m_10.unk_00_004 = 0;
     obj->m_10.unk_00_008 = (int)0x80000000;
@@ -14375,7 +14385,7 @@ __forceinline void InitBigObj(BigObj *obj)
 
 __forceinline void TeardownBigObj(BigObj *obj)
 {
-    obj->m_vtbl = &DAT_010eb0e0;
+    obj->m_vtbl = &hkgpTriangulatorType_vftable;
     obj->hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_reset(1);
     obj->m_250.FUN_00e23c70();
     AllocSvc *alloc = capMemory();
@@ -14386,13 +14396,13 @@ __forceinline void TeardownBigObj(BigObj *obj)
         ctx->FreeBuf(obj->m_40arr.m_pData, (cap & 0x3fffffff) * 8);
     obj->m_40arr.m_pData = 0;
     obj->m_40arr.m_iCap = (int)0x80000000;
-    obj->m_vtbl2 = &DAT_010eb088;
+    obj->m_vtbl2 = &g_hkgpAbstractMesh_vftable;
     obj->m_28.hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_reset();
-    obj->m_28.ProcessEntries_00e23d70();
+    obj->m_28.hkGeometryProcessing_PoolAllocator_Destructor();
     obj->m_10.ProcessEntries();
     obj->m_10.ClearAndFreeItems();
-    obj->m_vtbl2 = &DAT_0102e388;
-    obj->m_vtbl = &DAT_0102e388;
+    obj->m_vtbl2 = &hkBaseObject_vftable;
+    obj->m_vtbl = &hkBaseObject_vftable;
     capMemory();
 }
 
@@ -14453,7 +14463,7 @@ struct ThisCls {
 
 
 // src: GUESS 0x00e27b50 (confidence: low)
-void BigObj::UpdateState_00e27b50(const LocalVec4& dmin,const LocalVec4& dmax,float angle,bool margin) {
+void BigObj::hkgpTriangulatorType_setDomain(const LocalVec4& dmin,const LocalVec4& dmax,float angle,bool margin) {
     m_iValueBeforeForwardMatrix=margin?1:0;
     float span=float(32767-2*m_iValueBeforeForwardMatrix);
     float sn=(float)sin(angle);
@@ -14647,8 +14657,8 @@ union SharedB51 {TriNode* face; SubArr* array;}; SharedB51 scratchB;
             }
             if (y.m_iArrayLength ? true : false)
             {
-                LocalVec4 tmp138 = *(LocalVec4*)&DAT_01267e30;
-                LocalVec4 idx = *(LocalVec4*)&DAT_01267e30;
+                LocalVec4 tmp138 = *(LocalVec4*)&hkVector4Zero;
+                LocalVec4 idx = *(LocalVec4*)&hkVector4Zero;
 
                 float extent = fabs(cutplane[0]);
                 float absoluteY = fabs(cutplane[1]);
@@ -14719,8 +14729,8 @@ union SharedB51 {TriNode* face; SubArr* array;}; SharedB51 scratchB;
                     LocalVec4 ptr;
                     _mm_store_ps((float *)&ptr, _mm_setr_ps(DAT_01012068, DAT_01012068, 0.0f, 0.0f));
                     capFinish(slotPtr);
-                    slotPtr.UpdateState_00e27b50(kIter, ptr, 0.0f, true);
-                    slotPtr.UpdateState_00e27b50(tmp138, idx, 0.0f, true);
+                    slotPtr.hkgpTriangulatorType_setDomain(kIter, ptr, 0.0f, true);
+                    slotPtr.hkgpTriangulatorType_setDomain(tmp138, idx, 0.0f, true);
                     for (int iRingIndex = 0; iRingIndex < y.m_iArrayLength; iRingIndex++)
                     {
                         scratchB.array = ((SubArr **)y.m_pData)[iRingIndex];
@@ -14842,7 +14852,7 @@ if(va==q)continue;hkgpMesh_replaceVertex(*(SlotToken*)&va,*(SlotToken*)&q);
                         Rec *obj = &((Rec*)n)[pVertexPos];
                         BoundaryEdge originalEdge((TriNode*)obj->m_00,obj->m_04);
                         RecPoint *zz = &((Rec*)n)[(1 + pVertexPos) % iPointCount].point;
-                        Int2 ptr = slotPtr.hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_locateExistingEdge_00e24aa0( obj->point.x, obj->point.y, zz->x, zz->y);
+                        Int2 ptr = slotPtr.hkgpTriangulatorType_locateExistingEdge( obj->point.x, obj->point.y, zz->x, zz->y);
                         AllocSvc *val = capMemory();
                         edgeRecords.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert((Allocator*)val->m_10, ptr.m_00 + ptr.m_04, originalEdge.packed());
                     }
@@ -15294,7 +15304,7 @@ struct PoolHolder {
 PoolHolder* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(DynamicMemoryAllocator* mem, void* array, unsigned int sizeElem);
 
-struct FUN_00e23530_cls {
+struct hkGeometryProcessing_PoolAllocator_View4 { // src: XBOX_RETAIL_PDB 0x82b306f0 (confidence: medium) (old: FUN_00e23530_cls)
     void** m_ppData;
     int m_iArrayLength;
     unsigned int m_uCapFlags;
@@ -15305,7 +15315,7 @@ struct FUN_00e23530_cls {
 // Allocates a 0xa08-byte block of 32 chained slots, appends it to m_ppData, swaps it with entry 0 when there are several blocks, and returns it.
 // @fnv 0x00e23530
 // src: GUESS 0x00e23530 (confidence: medium)
-void* FUN_00e23530_cls::AllocateChainedSlotBlock()
+void* hkGeometryProcessing_PoolAllocator_View4::AllocateChainedSlotBlock()
 {
     PoolHolder* pHolder = hkMemoryRouter_getInstance();
     DynamicMemoryAllocator* pAllocator = pHolder->m_pAllocator;
@@ -15365,7 +15375,7 @@ struct PoolHolder {
 PoolHolder* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(DynamicMemoryAllocator* mem, void* array, unsigned int sizeElem);
 
-struct FUN_00e235d0_cls {
+struct hkGeometryProcessing_PoolAllocator_View5 { // src: XBOX_RETAIL_PDB 0x82b307d8 (old: FUN_00e235d0_cls)
     void** m_ppData;
     int m_iArrayLength;
     unsigned int m_uCapFlags;
@@ -15376,7 +15386,7 @@ struct FUN_00e235d0_cls {
 // Allocates a 0x388-byte block of 32 chained slots, appends it to m_ppData, swaps it with entry 0 when there are several blocks, and returns it.
 // @fnv 0x00e235d0
 // src: HAVOK_LIB 0x00e235d0
-void* FUN_00e235d0_cls::hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_32_struct_hkContainerHeapAllocator_allocateNewPool()
+void* hkGeometryProcessing_PoolAllocator_View5::hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_32_struct_hkContainerHeapAllocator_allocateNewPool()
 {
     PoolHolder* pHolder = hkMemoryRouter_getInstance();
     DynamicMemoryAllocator* pAllocator = pHolder->m_pAllocator;
@@ -15428,7 +15438,7 @@ struct FUN_00e237b0_List {
 };
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 extern "C" void __cdecl ResizeAudioStream(void*, FUN_00e237b0_List*, unsigned int);
-struct FUN_00e237b0_Owner {
+struct hkgpMeshInternals_SimpleCollector { // src: XBOX_RETAIL_PDB 0x82b30b08 (old: FUN_00e237b0_Owner)
     void* unk00;
     FUN_00e237b0_List list;
     double hkgpMeshInternals_SimpleCollector_addLeaf(FUN_00e237b0_Input* leaf);
@@ -15438,7 +15448,7 @@ struct FUN_00e237b0_Owner {
 // src: XBOX_PDB 0x00e237b0
 // pdb: hkgpMeshInternals::SimpleCollector::addLeaf | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: leaf
-double FUN_00e237b0_Owner::hkgpMeshInternals_SimpleCollector_addLeaf(FUN_00e237b0_Input* leaf) {
+double hkgpMeshInternals_SimpleCollector::hkgpMeshInternals_SimpleCollector_addLeaf(FUN_00e237b0_Input* leaf) {
     void* entry = leaf->entry;
     FUN_00e237b0_List* values = &list;
     hkMemoryRouter* alloc = hkMemoryRouter_getInstance();
@@ -15482,18 +15492,19 @@ struct TlsHolder {
     Holder* unk10;
 };
 
-struct FUN_00e23800_Class {
+struct hkgpMeshInternals_SimpleCollector_View { // src: XBOX_RETAIL_PDB 0x82b30b88 (old: FUN_00e23800_Class)
     void* vptr;
     void* unk04;
     int unk08;
     int unk0c;
-    void* FUN_00e23800(int flags);
+    void* ScalarDeletingDestructor(int flags);
 };
 
 // Frees the unk04 buffer through the holder's v4 unless unk0c's top bit is set, resets the fields and vtable, and calls Deallocate(this) if flags & 1.
 // @fnv 0x00e23800
+// src: XBOX_RETAIL_PDB 0x82b30b88
 // pdb: hkgpMeshInternals::SimpleCollector::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
-void* FUN_00e23800_Class::FUN_00e23800(int flags)
+void* hkgpMeshInternals_SimpleCollector_View::ScalarDeletingDestructor(int flags)
 {
     TlsHolder* holder = (TlsHolder*)hkMemoryRouter_getInstance();
     Holder* h = holder->unk10;
@@ -15540,7 +15551,7 @@ struct E23A10Block {
     int m_iAllocatedCount;
 };
 
-struct E23A10List {
+struct hkgpAbstractMeshDefinitions_List_View { // src: XBOX_RETAIL_PDB 0x82b30f10 (old: E23A10List)
     E23A10Block** m_kBlocks;
     int m_iBlockCount;
     int m_blocksCapacity;
@@ -15554,7 +15565,7 @@ struct E23A10List {
 // @fnv 0x00e23a10
 // src: HAVOK_LIB 0x00e23a10
 // pdb: hkgpAbstractMeshDefinitions::List<hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::Triangle,hkgpAbstractMeshDefinitions::List<hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::Vertex,hkgpTriangulatorBase::VertexBase,hkGeometryProcessing::PoolAllocator<hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::Vertex,32,hkContainerHeapAllocator> >::Item,hkGeometryProcessing::PoolAllocator<hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::Triangle,32,hkContainerHeapAllocator> >::reset | hkgpMesh.obj | retail, object-file gap fill, high
-void E23A10List::hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_reset()
+void hkgpAbstractMeshDefinitions_List_View::hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_reset()
 {
     for (int i = 0; i < m_iBlockCount; i++) {
         E23A10Block* block = m_kBlocks[i];
@@ -15963,7 +15974,7 @@ void MeshSol::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct
 }
 
 namespace fnv_00e27400 {
-struct FUN_00e25f00_ {
+struct hkGeometryProcessing_HashTable { // src: XBOX_RETAIL_PDB 0x82b345f8 (old: FUN_00e25f00_)
     void hkGeometryProcessing_HashTable_hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_EdgeDataBox_hkContainerHeapAllocator_ScalarDtor(int value);
 };
 
@@ -16132,8 +16143,8 @@ struct FUN_00e27400_layout {
     int unk248;
 };
 
-struct FUN_00e27400_ : FUN_00e27400_layout {
-    FUN_00e25f00_* unk24c;
+struct hkgpTriangulatorType_View8 : FUN_00e27400_layout { // src: XBOX_RETAIL_PDB 0x82b36368 (old: FUN_00e27400_)
+    hkGeometryProcessing_HashTable* unk24c;
     void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_destroyEdgeDataHashTable();
 };
 
@@ -16141,7 +16152,7 @@ struct FUN_00e27400_ : FUN_00e27400_layout {
 // @fnv 0x00e27400
 // src: HAVOK_LIB 0x00e27400
 // pdb: hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::destroyEdgeDataHashTable | hkgpMesh.obj | retail, object-file gap fill, high
-void FUN_00e27400_::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_destroyEdgeDataHashTable()
+void hkgpTriangulatorType_View8::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_destroyEdgeDataHashTable()
 {
     if (this->unk24c != 0) {
         FUN_00e27400_interface* object = hkMemoryRouter_getInstance()->unk010;
@@ -16232,9 +16243,9 @@ bool Mesh14::hkgpMesh_bindEdge(Edge14 edge, bool onlyToNaked, bool mustMatch)
         {
             unsigned int buf[0x80];
             CharBuffer stream;
-            stream.FUN_00cb1600((char*)buf, 0x200);
+            stream.hkErrStream_Constructor((char*)buf, 0x200);
             stream.ProcessAndReturnValue_00cc01c0(DAT_010eaf20);
-            if (DAT_01268360->Report(3, 0x1fb636c8, (char*)buf, DAT_010eaeb4, 0xb41))
+            if (hkSingleton_s_instance_2->Report(3, 0x1fb636c8, (char*)buf, DAT_010eaeb4, 0xb41))
                 __debugbreak();
             stream.FUN_00cc00e0();
         }
@@ -16251,7 +16262,7 @@ extern "C" __m128 _mm_sqrt_ss(__m128);
 extern __m128 DAT_010ec7f0;
 extern float DAT_010718c0;
 extern const float DAT_01011d78;
-extern void* DAT_010eaf00[];
+extern void* hkgpMeshInternals_SimpleCollector_vftable[]; // src: EXE 0x010eaf00 (old: DAT_010eaf00)
 extern void* DAT_010cd664[];
 
 struct __declspec(align(16)) ClipScalar160 {
@@ -16266,7 +16277,7 @@ struct __declspec(align(16)) ClipVertex160 {
     __forceinline ClipVertex160() {}
     __forceinline __m128 get() const {return value;}
     __forceinline void set(__m128 v) {value=v;}
-    void setTransformedPos_00c7f640(const void*,const ClipVertex160*);
+    void hkVector4_setTransformedPos(const void*,const ClipVertex160*);
 };
 struct ClipTriangle160 {
     ClipVertex160 vertices[3];
@@ -16289,8 +16300,8 @@ template<class T> struct Buffer:ClipBufferBase<T> {};
 struct OutputMesh {Buffer<ClipVertex160> vertices;Buffer<TriangleIndex> triangles;};
 struct SourceMesh {Buffer<ClipVertex160> vertices;Buffer<TriangleIndex> triangles;};
 extern void __cdecl ResizeAudioStream(Allocator*,void*,int);
-extern void __cdecl hkAabbUtil_calcAabb_00cbeb70(const ClipTriangle160*,int,ClipVertex160*);
-extern void __cdecl AabbTree_ProcessIfPresent_00d1d570(void*,const ClipVertex160*,void*);
+extern void __cdecl hkAabbUtil_calcAabb_2(const ClipTriangle160*,int,ClipVertex160*);
+extern void __cdecl hkAabbTreeQueryUtils_queryAabb(void*,const ClipVertex160*,void*);
 extern int __cdecl hkGeometryProcessing_checkTrianglesIntersection(const ClipTriangle160*,const ClipVertex160*);
 struct CollisionVertex {int unk00,unk04,unk08,unk0c;ClipVertex160 point;};
 struct CollisionTriangle {
@@ -16299,7 +16310,7 @@ struct CollisionTriangle {
 };
 struct ContactList {
     void** vtable; CollisionTriangle** data; int count; unsigned int capacity;
-    __forceinline ContactList():vtable(DAT_010eaf00),data(0),count(0),capacity(0x80000000u) {}
+    __forceinline ContactList():vtable(hkgpMeshInternals_SimpleCollector_vftable),data(0),count(0),capacity(0x80000000u) {}
 };
 struct CollisionWorld {
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
@@ -16365,18 +16376,18 @@ void CollisionWorld::hkgpMesh_splitGeometry(const void* transformIn,SourceMesh* 
         original.count=0;contacts.count=0;
         ClipTriangle160 triangle;
         int iTriOffset=faceIndex*16;
-        triangle.vertices[0].setTransformedPos_00c7f640(transformIn,&geomIn->vertices[((TriangleIndex*)((char*)geomIn->triangles.data+iTriOffset))->a]);
-        triangle.vertices[1].setTransformedPos_00c7f640(transformIn,&geomIn->vertices[((TriangleIndex*)((char*)geomIn->triangles.data+iTriOffset))->b]);
-        triangle.vertices[2].setTransformedPos_00c7f640(transformIn,&geomIn->vertices[((TriangleIndex*)((char*)geomIn->triangles.data+iTriOffset))->c]);
+        triangle.vertices[0].hkVector4_setTransformedPos(transformIn,&geomIn->vertices[((TriangleIndex*)((char*)geomIn->triangles.data+iTriOffset))->a]);
+        triangle.vertices[1].hkVector4_setTransformedPos(transformIn,&geomIn->vertices[((TriangleIndex*)((char*)geomIn->triangles.data+iTriOffset))->b]);
+        triangle.vertices[2].hkVector4_setTransformedPos(transformIn,&geomIn->vertices[((TriangleIndex*)((char*)geomIn->triangles.data+iTriOffset))->c]);
         AppendTriangle160(original,triangle);
         ClipVertex160 bounds[2];
-        hkAabbUtil_calcAabb_00cbeb70(&triangle,3,bounds);
+        hkAabbUtil_calcAabb_2(&triangle,3,bounds);
         __m128 vBoundMax=bounds[1].value;
         __m128 expansion=_mm_load_ss(&DAT_01011d78);
         expansion=_mm_shuffle_ps(expansion,expansion,0);
         bounds[1].set(_mm_add_ps(expansion,vBoundMax));
         bounds[0].set(_mm_sub_ps(bounds[0].get(),expansion));
-        AabbTree_ProcessIfPresent_00d1d570(&world,bounds,&contacts);
+        hkAabbTreeQueryUtils_queryAabb(&world,bounds,&contacts);
         for(int hitIndex=0;hitIndex<contacts.count;++hitIndex) {
             CollisionTriangle* hit=contacts.data[hitIndex];
             ClipVertex160 other[3]={hit->a->point,hit->b->point,hit->c->point};
@@ -16477,9 +16488,9 @@ void CollisionWorld::hkgpMesh_splitGeometry(const void* transformIn,SourceMesh* 
             }
             ClipVertex160* destination=((ClipVertex160*)geomOut->vertices.data)+oldCount;
             geomOut->vertices.count+=3;
-            destination[0].setTransformedPos_00c7f640(transformOut,&((ClipVertex160*)((char*)original.data+iVertexOffset))[0]);
-            destination[1].setTransformedPos_00c7f640(transformOut,&((ClipVertex160*)((char*)original.data+iVertexOffset))[1]);
-            destination[2].setTransformedPos_00c7f640(transformOut,&((ClipVertex160*)((char*)original.data+iVertexOffset))[2]);
+            destination[0].hkVector4_setTransformedPos(transformOut,&((ClipVertex160*)((char*)original.data+iVertexOffset))[0]);
+            destination[1].hkVector4_setTransformedPos(transformOut,&((ClipVertex160*)((char*)original.data+iVertexOffset))[1]);
+            destination[2].hkVector4_setTransformedPos(transformOut,&((ClipVertex160*)((char*)original.data+iVertexOffset))[2]);
             hkMemoryRouter& router=hkMemoryRouter_getInstance();
             Buffer<TriangleIndex>& outputTriangles=geomOut->triangles;
             if(outputTriangles.count==(int)(outputTriangles.capacity&0x3fffffff))
@@ -16530,8 +16541,8 @@ static __forceinline float realSqrt(float x) { return (float)sqrt((double)x); }
 static __forceinline float copyReal(const float& x) { return x; }
 
 
-struct S_00e16e50 {
-    double ProcessAndReturnValue_00e13660(MeshPacketCallLocal_00e16e50* in, MeshPacketCallLocal_00e16e50* out, bool* flag);
+struct hkgpMesh_View19 { // src: XBOX_RETAIL_PDB 0x82b1f290 (old: S_00e16e50)
+    double hkgpMesh_squaredDistanceToPoint(MeshPacketCallLocal_00e16e50* in, MeshPacketCallLocal_00e16e50* out, bool* flag);
     float hkgpMesh_projectPointOnSurface(float offset, MeshPacketCallLocal_00e16e50* point, int iterations);
 };
 
@@ -16541,7 +16552,7 @@ struct S_00e16e50 {
 // pdb: hkgpMesh::projectPointOnSurface | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: offset, projection, point, iterations
 // pdb locals: assertBuf, ostr
-float S_00e16e50::hkgpMesh_projectPointOnSurface(float offset, MeshPacketCallLocal_00e16e50* point, int iterations)
+float hkgpMesh_View19::hkgpMesh_projectPointOnSurface(float offset, MeshPacketCallLocal_00e16e50* point, int iterations)
 {
     bool flag = false;
     MeshPacketCallLocal_00e16e50 tmp0;
@@ -16549,7 +16560,7 @@ float S_00e16e50::hkgpMesh_projectPointOnSurface(float offset, MeshPacketCallLoc
     S_00e16e50_Local loc;
     loc.reserve(meshHeap(hkMemoryRouter_getInstance()), iterations);
     for (int i = 0; i < iterations; i++) {
-        float r0 = (float)sqrt(ProcessAndReturnValue_00e13660(point, &tmp, &flag));
+        float r0 = (float)sqrt(hkgpMesh_squaredDistanceToPoint(point, &tmp, &flag));
         float s; (volatile float&)s = r0;
         if (flag) s = -s;
         float f = (float)((offset - s) * DAT_01011588);
@@ -16560,14 +16571,14 @@ float S_00e16e50::hkgpMesh_projectPointOnSurface(float offset, MeshPacketCallLoc
         for (int k = 0; k < 1; k++) ((__m128*)p)[k] = r;
         loc.m_iElementCount++;
     }
-    *(__m128*)point = *(__m128*)&DAT_01267e30;
+    *(__m128*)point = *(__m128*)&hkVector4Zero;
     for (int i=0; i<loc.m_iElementCount; ++i) { __m128 a=_mm_load_ps(&point->x); __m128 b=_mm_load_ps(&loc.m_data[i].x); _mm_store_ps(&point->x,_mm_add_ps(b,a)); }
     float inv = 1.0f / loc.m_iElementCount;
     __m128 vv = *(__m128*)point;
     __m128 x = _mm_load_ss(&inv);
     __m128 y = x;
     *(__m128*)point = _mm_mul_ps(_mm_shuffle_ps(y, x, 0), vv);
-    float r0 = (float)sqrt(ProcessAndReturnValue_00e13660(point, &tmp, &flag));
+    float r0 = (float)sqrt(hkgpMesh_squaredDistanceToPoint(point, &tmp, &flag));
         float s; (volatile float&)s = r0;
         if (flag) s = -s;
     loc.ClearAndRelease(meshHeap(hkMemoryRouter_getInstance()));
@@ -16615,7 +16626,7 @@ struct SplitHull {
     PartSplitEdge hkgpMesh_splitEdge(PartSplitEdge, const __m128&, int);
     void hkgpMesh_splitParts(int operatorId, int operandId);
 };
-void __cdecl Object_CollectOverlappingLeafPairs(void*,void*,SplitPairs*);
+void __cdecl hkAabbTreeQueryUtils_queryTreeCollision(void*,void*,SplitPairs*);
 extern double DAT_01032980;
 extern char str_010eb080[];
 __forceinline float splitReal(__m128 v) { float f; _mm_store_ss(&f,v); return f; }
@@ -16673,7 +16684,7 @@ void SplitHull::hkgpMesh_splitParts(int operatorId, int operandId) {
     for (int pass=0; pass<1; ++pass) {
         hkgpMesh_rebuildTrianglesTree();
         pairs.size=0;
-        Object_CollectOverlappingLeafPairs(&tree40,&tree40,&pairs);
+        hkAabbTreeQueryUtils_queryTreeCollision(&tree40,&tree40,&pairs);
         for(int pair=0;pair<pairs.size;++pair) {
             PartSplitFace* a=map5c.ComputeValue_00d9a4c0(pairs.data[pair].first)->triangle;
             PartSplitFace* b=map5c.ComputeValue_00d9a4c0(pairs.data[pair].second)->triangle;
@@ -16735,9 +16746,9 @@ void SplitHull::hkgpMesh_splitParts(int operatorId, int operandId) {
             default: {
                 __m128 text[32];
                 CharBuffer buffer;
-                buffer.FUN_00cb1600(reinterpret_cast<char*>(text),sizeof(text));
+                buffer.hkErrStream_Constructor(reinterpret_cast<char*>(text),sizeof(text));
                 buffer.ProcessAndReturnValue_00cc01c0(str_010eb080)->WriteInt(mask);
-                DAT_01268360->Report(0,-1,reinterpret_cast<char*>(text),DAT_010eaeb4,3334);
+                hkSingleton_s_instance_2->Report(0,-1,reinterpret_cast<char*>(text),DAT_010eaeb4,3334);
                 buffer.FUN_00cc00e0();
                 continue;
             }
@@ -17555,61 +17566,61 @@ struct __declspec(align(16)) S_00e27c90_V {
     float x, y, z, w;
 };
 
-struct S_00e27c90_T {
+struct hkRotation_View8 { // src: XBOX_RETAIL_PDB 0x82987010 (old: S_00e27c90_T)
     S_00e27c90_V c0, c1, c2, c3;
     void hkRotation_set(const void* q);
 };
 
-struct __declspec(align(16)) S_00e27c90_Q {
+struct __declspec(align(16)) hkQuaternion_View21 { // src: XBOX_RETAIL_PDB 0x829b3d28 (old: S_00e27c90_Q)
     float x, y, z, w;
-    void ComputeValues_00cd9d10(int angle, const S_00e27c90_V* axis);
+    void hkQuaternion_setShortestRotation(int angle, const S_00e27c90_V* axis);
 };
 
-struct S_00e27c90_U {
+struct hkMatrix4_View3 { // src: XBOX_RETAIL_PDB 0x82aee738 (old: S_00e27c90_U)
     S_00e27c90_V c0, c1, c2, c3;
-    void hkMatrix4_CopyMatrixWithAffineFourthComponents(const S_00e27c90_T* t);
+    void hkMatrix4_set(const hkRotation_View8* t);
 };
 
 
-struct S_00e27c90_Obj {
-    void hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setDomainFromPoints(int points, S_00e27c90_U* worldToXYPlane, int margin, int keepRatio);
-    void UpdateBoundsForZRotation(int points, int planeNormal, int margin, int keepRatio);
+struct hkgpTriangulatorType_View6 { // src: XBOX_RETAIL_PDB 0x82b36940 (old: S_00e27c90_Obj)
+    void hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setDomainFromPoints(int points, hkMatrix4_View3* worldToXYPlane, int margin, int keepRatio);
+    void hkgpTriangulatorType_setDomainFromPlanarPoints(int points, int planeNormal, int margin, int keepRatio);
 };
 
-// Builds a Z-axis rotation from angle, applies it to a copy of DAT_01268370 via FUN_00cb2d90, converts via FUN_00de90f0, and calls FUN_00e27850.
+// Builds a Z-axis rotation from angle, applies it to a copy of hkTransformIdentity via FUN_00cb2d90, converts via FUN_00de90f0, and calls FUN_00e27850.
 // @fnv 0x00e27c90
-// src: GUESS 0x00e27c90 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82b37008
 // pdb: hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::setDomainFromPlanarPoints | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: points, planeNormal, margin, keepRatio
 // pdb locals: trs, rot, mat, xyPlane
-void S_00e27c90_Obj::UpdateBoundsForZRotation(int points, int planeNormal, int margin, int keepRatio)
+void hkgpTriangulatorType_View6::hkgpTriangulatorType_setDomainFromPlanarPoints(int points, int planeNormal, int margin, int keepRatio)
 {
-    S_00e27c90_Q q;
+    hkQuaternion_View21 q;
     {
         S_00e27c90_V axis;
         reinterpret_cast<__m128&>(axis) = _mm_setr_ps(0.0f, 0.0f, 1.0f, 0.0f);
-        q.ComputeValues_00cd9d10(planeNormal, &axis);
+        q.hkQuaternion_setShortestRotation(planeNormal, &axis);
     }
-    S_00e27c90_T t;
-    S_00e27c90_V v0 = (*(S_00e27c90_T*)&DAT_01268370).c0;
-    S_00e27c90_V v1 = (*(S_00e27c90_T*)&DAT_01268370).c1;
-    S_00e27c90_V v2 = (*(S_00e27c90_T*)&DAT_01268370).c2;
-    S_00e27c90_V v3 = (*(S_00e27c90_T*)&DAT_01268370).c3;
+    hkRotation_View8 t;
+    S_00e27c90_V v0 = (*(hkRotation_View8*)&hkTransformIdentity).c0;
+    S_00e27c90_V v1 = (*(hkRotation_View8*)&hkTransformIdentity).c1;
+    S_00e27c90_V v2 = (*(hkRotation_View8*)&hkTransformIdentity).c2;
+    S_00e27c90_V v3 = (*(hkRotation_View8*)&hkTransformIdentity).c3;
     *reinterpret_cast<__m128*>(&t.c0) = *reinterpret_cast<__m128*>(&v0);
     *reinterpret_cast<__m128*>(&t.c1) = *reinterpret_cast<__m128*>(&v1);
     *reinterpret_cast<__m128*>(&t.c2) = *reinterpret_cast<__m128*>(&v2);
     *reinterpret_cast<__m128*>(&t.c3) = *reinterpret_cast<__m128*>(&v3);
     t.hkRotation_set(&q);
-    S_00e27c90_U u;
-    u.hkMatrix4_CopyMatrixWithAffineFourthComponents(&t);
+    hkMatrix4_View3 u;
+    u.hkMatrix4_set(&t);
     hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setDomainFromPoints(points, &u, margin, keepRatio);
 }
 
 extern "C" void _ReadBarrier();
 extern "C" void _WriteBarrier();
 extern "C" void _ReadWriteBarrier();
-extern int DAT_010eb088;
-extern int DAT_010eb0e0;
+extern int g_hkgpAbstractMesh_vftable; // src: EXE 0x010eb088 (old: DAT_010eb088)
+extern int hkgpTriangulatorType_vftable; // src: EXE 0x010eb0e0 (old: DAT_010eb0e0)
 extern "C" __m128 _mm_setr_ps(float,float,float,float);
 extern "C" __m128 _mm_set_ps1(float);
 extern "C" __m128 _mm_setzero_ps();
@@ -17644,7 +17655,7 @@ extern char DAT_010eb0f8;
 
 
 float __cdecl ClampedAcos(float x);
-struct LogSub { int state; void FUN_00cb1600(char *buf, int size); };
+struct LogSub { int state; void hkErrStream_Constructor(char *buf, int size); };
 struct LogMid {
     int state;
     LogMid *ProcessAndReturnValue_00cc01c0(const char *s);
@@ -17716,16 +17727,16 @@ struct SolverPool {
     __declspec(nothrow) void ProcessEntries() throw();
     __declspec(nothrow) void ClearAndFreeItems() throw();
     __declspec(nothrow) void hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_reset() throw();
-    __declspec(nothrow) void ProcessEntries_00e23d70() throw();
+    __declspec(nothrow) void hkGeometryProcessing_PoolAllocator_Destructor() throw();
 };
 struct SolverMesh {
     void *vtable;
     short memorySize; short references;
     SolverPool vertices; SolverPool triangles;
-    __declspec(nothrow) SolverMesh() throw() : vtable(&DAT_010eb088), references(1) {}
+    __declspec(nothrow) SolverMesh() throw() : vtable(&g_hkgpAbstractMesh_vftable), references(1) {}
     __declspec(nothrow) __forceinline ~SolverMesh() throw() {
-        vtable=&DAT_010eb088;
-        triangles.hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_reset(); triangles.ProcessEntries_00e23d70();
+        vtable=&g_hkgpAbstractMesh_vftable;
+        triangles.hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_reset(); triangles.hkGeometryProcessing_PoolAllocator_Destructor();
         vertices.ProcessEntries(); vertices.ClearAndFreeItems();
     }
 };
@@ -17735,7 +17746,7 @@ struct SolverTail {
     __declspec(nothrow) void FUN_00e23c70() throw();
 };
 struct SolverRef {
-    SolverRef() throw() : vtable(&DAT_010eb0e0), references(1) {}
+    SolverRef() throw() : vtable(&hkgpTriangulatorType_vftable), references(1) {}
     void *vtable;
     short memorySize; short references;
 };
@@ -17817,8 +17828,8 @@ struct __declspec(align(16)) BigSolver : SolverRef {
     OptVec4 col0; OptVec4 col1; OptVec4 col2; OptVec4 col3;
     __declspec(nothrow) HoleQuery hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_insertVertex(int cx, int cy, int one, HoleQuery *input, int zero) throw();
     __declspec(nothrow) HoleQuery hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_insertEdge(int cxB, int cyB, int cxA, int cyA, int one, void *intArr) throw();
-    __declspec(nothrow) void UpdateState_00e27b50(void *dmin, void *dmax, float angle, int margin) throw();
-    __declspec(nothrow) void UpdateBoundsForZRotation(void *points, void *planeNormal, int margin, int keepRatio) throw();
+    __declspec(nothrow) void hkgpTriangulatorType_setDomain(void *dmin, void *dmax, float angle, int margin) throw();
+    __declspec(nothrow) void hkgpTriangulatorType_setDomainFromPlanarPoints(void *points, void *planeNormal, int margin, int keepRatio) throw();
     __declspec(nothrow) HoleQuery LocatePoint(int cx, int cy) throw();
     __declspec(nothrow) int hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_partition() throw();
     __declspec(nothrow) void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_conformEdges() throw();
@@ -17831,7 +17842,7 @@ struct __declspec(align(16)) BigSolver : SolverRef {
 __forceinline void initializeMap() throw() {edgeMap=0;}
     __declspec(nothrow) __forceinline BigSolver() throw();
     __declspec(nothrow) __forceinline ~BigSolver() throw() {
-        vtable=&DAT_010eb0e0;
+        vtable=&hkgpTriangulatorType_vftable;
         hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_reset(1);
         tail.FUN_00e23c70();
         Allocator& ctx=meshHeap(hkMemoryRouter_getInstance());
@@ -17852,7 +17863,7 @@ static __forceinline void SetV(OptVec4 &v, float a, float b, float c, float d)
                 SetV(lo, DAT_01012054, DAT_01012054, 0.0f, 0.0f);
                 SetV(adjx, 1.0f, 1.0f, 0.0f, 0.0f);
 initializeMap();
-                UpdateState_00e27b50(&lo, &adjx, 0.0f, 1);
+                hkgpTriangulatorType_setDomain(&lo, &adjx, 0.0f, 1);
     }template <class T> struct HArr {
     T *m_pData; int m_iArrayLength; int m_iCap;
     __forceinline HArr() throw() : m_pData(0), m_iArrayLength(0), m_iCap((int)0x80000000) {}
@@ -17896,11 +17907,11 @@ struct ArrView {
 struct ObjA {
     void *vtable;
     unsigned short memorySize; unsigned short referenceCount; int field_008; int field_00c; int field_010;
-    __declspec(nothrow) void FUN_00d76ca0() throw();
-    __forceinline ObjA() throw() { FUN_00d76ca0(); }
-    __forceinline ~ObjA() throw() { ReleaseStorage_00d76940(); }
-    __declspec(nothrow) void UpdateState_00d76d90(void *out) throw();
-    __declspec(nothrow) void ReleaseStorage_00d76940();
+    __declspec(nothrow) void hkgpConvexHull_Constructor() throw();
+    __forceinline ObjA() throw() { hkgpConvexHull_Constructor(); }
+    __forceinline ~ObjA() throw() { hkgpConvexHull_Destructor(); }
+    __declspec(nothrow) void hkgpConvexHull_getBestProjectionPlane(void *out) throw();
+    __declspec(nothrow) void hkgpConvexHull_Destructor();
     __declspec(nothrow) int GetInnerField1A8();
     __declspec(nothrow) void hkgpConvexHull_build_00d77200(View *view, ObjB *obj);
     __declspec(nothrow) void hkgpMesh_bindEdgeList(void *arr) throw();
@@ -17954,7 +17965,7 @@ struct BNode {
 
 struct ObjASub20 {
     void *data; int size; int capacity; void *head; int count; int unknown;
-    __declspec(nothrow) BNode *UpdateFields_00e241a0(void *buf) throw();
+    __declspec(nothrow) BNode *hkgpAbstractMeshDefinitions_List_allocate(void *buf) throw();
 };
 struct ObjASub8 {
     void *data; int size; int capacity; void *head; int count; int unknown;
@@ -18311,7 +18322,7 @@ state=DAT_0126ebf0;selection.first=nextBlank(state);selection.second=nextBlank(s
                 int bs = selection.second.b;
                 int vA = (int)bn->m_08[(9 >> (bi << 1)) & 3];
                 int closingVertices[2]={(int)bn->m_08[bi],(int)other->m_08[(9 >> (bs << 1)) & 3]};
-                BNode *nb = owner.m_uiTriangleCount.UpdateFields_00e241a0(&nodeStorage);
+                BNode *nb = owner.m_uiTriangleCount.hkgpAbstractMeshDefinitions_List_allocate(&nodeStorage);
                 nb->m_30 = ((BNode*)bn)->m_30;
                 nb->m_14[0] = 0;
                 nb->m_14[1] = 0;
@@ -18440,7 +18451,7 @@ void FillHolesMesh::hkgpMesh_fillHoles(ParameterHandle config)
             int e2 = objA.GetInnerField1A8();
             if (e2 >= 2) {
                 OptVec4 plane;
-                ((ObjA*)&objA)->UpdateState_00d76d90(&plane);
+                ((ObjA*)&objA)->hkgpConvexHull_getBestProjectionPlane(&plane);
 // <</REGION boundary>>
 // <<REGION solver>>
                 for (int attempt=0; !counterC4 && attempt < arr.m_iArrayLength + 1; ++attempt) {
@@ -18448,7 +18459,7 @@ void FillHolesMesh::hkgpMesh_fillHoles(ParameterHandle config)
 
                 flag = true;
                 ArrView arrView = {aPositions.m_pData, aPositions.m_iArrayLength, 0x10};
-                solver.UpdateBoundsForZRotation(&arrView, &plane, 1, 1);
+                solver.hkgpTriangulatorType_setDomainFromPlanarPoints(&arrView, &plane, 1, 1);
                 {
                     for (int iIndex = 0; iIndex < arr2.m_iArrayLength; iIndex++) {
                         const TEnt point=solver.transformWorld(((VertexRecord*)arr2.m_pData[iIndex])->position);
@@ -18558,7 +18569,7 @@ vtx[0]=(VertexRecord*)arr2.m_pData[pNode->m_08[0]->userIndex];
 vtx[1]=(VertexRecord*)arr2.m_pData[pNode->m_08[1]->userIndex];
 vtx[2]=(VertexRecord*)arr2.m_pData[pNode->m_08[2]->userIndex];
 if(orientation) exchangeValues(vtx[1],vtx[2]);
-                        BNode *pNewNode = m_uiTriangleCount.UpdateFields_00e241a0(&nodeStorage);
+                        BNode *pNewNode = m_uiTriangleCount.hkgpAbstractMeshDefinitions_List_allocate(&nodeStorage);
                         BNode *pSourceNode = (BNode *)node;
                         pNewNode->m_30 = pSourceNode->m_30;
                         pNewNode->edgeLink(0) = 0;
@@ -18652,30 +18663,30 @@ closeBoundaries(*this,config,nodeStorage,counterB8);
     ReportFrame reportFrame;
     CharBuffer& os=reportFrame.stream;
         int buf[0x80];
-        os.FUN_00cb1600((char *)buf, 0x200);
+        os.hkErrStream_Constructor((char *)buf, 0x200);
         os.ProcessAndReturnValue_00cc01c0(&DAT_010eb128);
-        DAT_01268360->Report(0, -1, (char *)buf, DAT_010eaeb4, 0xc62);
+        hkSingleton_s_instance_2->Report(0, -1, (char *)buf, DAT_010eaeb4, 0xc62);
         os.FUN_00cc00e0();
     }
     {
     ReportFrame reportFrame;
     CharBuffer& os=reportFrame.stream;
         int buf[0x80];
-        os.FUN_00cb1600((char *)buf, 0x200);
+        os.hkErrStream_Constructor((char *)buf, 0x200);
 appendCountSummary(os,m_uiTriangleCount.count-iSavedTriangleCount,m_kVertices.count-iSavedVertexCount);
-        DAT_01268360->Report(0, -1, (char *)buf, DAT_010eaeb4, 0xc63);
+        hkSingleton_s_instance_2->Report(0, -1, (char *)buf, DAT_010eaeb4, 0xc63);
         os.FUN_00cc00e0();
     }
     {
     ReportFrame reportFrame;
     CharBuffer& os=reportFrame.stream;
         int buf[0x80];
-        os.FUN_00cb1600((char *)buf, 0x200);
+        os.hkErrStream_Constructor((char *)buf, 0x200);
         os.ProcessAndReturnValue_00cc01c0(&DAT_010eb0ec)
             ->WriteInt(repaired)
             ->ProcessAndReturnValue_00cc01c0(&DAT_010eb0f8)
             ->WriteInt(counterB8);
-        DAT_01268360->Report(0, -1, (char *)buf, DAT_010eaeb4, 0xc64);
+        hkSingleton_s_instance_2->Report(0, -1, (char *)buf, DAT_010eaeb4, 0xc64);
         os.FUN_00cc00e0();
     }
     (void)iSavedTriangleCount;
@@ -18700,8 +18711,8 @@ struct PointBoundsOutput {
 // Axis-aligned bounds of count points into p[0] (min) and p[1] (max); an empty set gives the inverted default box.
 // Writes the min and max of count vectors, each ANDed with DAT_010c4c10, to the two vectors at p; for count 0 writes splats of two globals.
 // @fnv 0x00cbeb70
-// src: XBOX_PDB 0x00cbeb70
-void __cdecl hkAabbUtil_calcAabb_00cbeb70(void* apPoints, int count, PointBoundsOutput p)
+// src: XBOX_RETAIL_PDB 0x82996960 (was XBOX_PDB)
+void __cdecl hkAabbUtil_calcAabb_2(void* apPoints, int count, PointBoundsOutput p)
 {
     if (count == 0) {
         __m128* dst = (__m128*)*(void* volatile*)&p.value;
@@ -18814,9 +18825,9 @@ __forceinline WalkHit MeshWalk::find(WalkEdge edge,int x,int y) const {
     }
     int storage[128];
     CharBuffer msg;
-    msg.FUN_00cb1600((char*)storage,512);
+    msg.hkErrStream_Constructor((char*)storage,512);
     msg.ProcessAndReturnValue_00cc01c0(DAT_010eafd4);
-    if (DAT_01268360->Report(3,0xb8c66b5f,(char*)storage,DAT_010eaf60,847)) fnv_Breakpoint();
+    if (hkSingleton_s_instance_2->Report(3,0xb8c66b5f,(char*)storage,DAT_010eaf60,847)) fnv_Breakpoint();
     msg.FUN_00cc00e0();
     return WalkHit(4,noWalkEdge());
 }
@@ -18948,7 +18959,7 @@ static __forceinline float HSum3(__m128 m)
     return out;
 }
 
-struct E13B00This {
+struct hkgpMesh_View5 { // src: XBOX_RETAIL_PDB 0x82b1f568 (old: E13B00This)
     int unk00; int unk04; int unk08; int unk0C;
     int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28;
@@ -18976,7 +18987,7 @@ struct E13B00This {
 // pdb: hkgpMesh::buildPlaneIndices | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: minCosAngle, minDistance, stopAtMaterialBoundaries
 // pdb locals: stack, triangles, triangleIndex, t, plane
-int E13B00This::hkgpMesh_buildPlaneIndices(float minCosAngle, float minDistance, bool stopAtMaterialBoundaries)
+int hkgpMesh_View5::hkgpMesh_buildPlaneIndices(float minCosAngle, float minDistance, bool stopAtMaterialBoundaries)
 {
     m_CC.size = 0;
     m_D8.size = 0;
@@ -19115,12 +19126,12 @@ template<class Action> __forceinline void walkFan(const CollapseEdge& edge, Acti
         }
     }
 }
-struct E17F40Hull;
+struct hkgpMesh_View2;
 struct CollapseContext {
-    E17F40Hull* mesh;
+    hkgpMesh_View2* mesh;
     CollapsePosition target;
     float minDot,oldAreaSum,newAreaSum;
-    CollapseContext(E17F40Hull* owner,const CollapsePosition& position):mesh(owner),target(position),minDot(1.0f),oldAreaSum(0.0f),newAreaSum(0.0f) {}
+    CollapseContext(hkgpMesh_View2* owner,const CollapsePosition& position):mesh(owner),target(position),minDot(1.0f),oldAreaSum(0.0f),newAreaSum(0.0f) {}
     __forceinline void operator()(CollapseEdge cursor);
 };
 struct __declspec(align(16)) CollapseStats {float minDot,oldAreaSum,newAreaSum;};
@@ -19143,7 +19154,7 @@ struct CollapseEdgeArray {
         data=0; capacity=0x80000000;
     }
 };
-struct E17F40Hull {
+struct hkgpMesh_View2 { // src: XBOX_RETAIL_PDB 0x82b20c00 (old: E17F40Hull)
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
     int unk20,unk24,unk28;
     CollapseTriangle* faces;
@@ -19160,11 +19171,11 @@ struct E17F40Hull {
     void hkgpMesh_simplify(float* config);
 };
 // src: GUESS 0x00e11500 (confidence: medium)
-void E17F40Hull::SetFlag100_00e11500(const CollapsePosition*,const CollapsePosition*) {error=true;}
+void hkgpMesh_View2::SetFlag100_00e11500(const CollapsePosition*,const CollapsePosition*) {error=true;}
 // src: GUESS 0x00e114f0 (confidence: low)
-void E17F40Hull::SetField100(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*) {error=true;}
+void hkgpMesh_View2::SetField100(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*) {error=true;}
 // src: GUESS 0x00e11710 (confidence: medium)
-bool E17F40Hull::ValidateTriangleAndComputePlane(const CollapsePosition* a,const CollapsePosition* b,const CollapsePosition* c,CollapsePosition* out,bool check) {
+bool hkgpMesh_View2::ValidateTriangleAndComputePlane(const CollapsePosition* a,const CollapsePosition* b,const CollapsePosition* c,CollapsePosition* out,bool check) {
     float tolerance = minLengthSquared;
     bool valid=true;
     __m128 ab = _mm_sub_ps(b->quad(),a->quad());
@@ -19183,7 +19194,7 @@ bool E17F40Hull::ValidateTriangleAndComputePlane(const CollapsePosition* a,const
     return valid;
 }
 // src: HAVOK_LIB 0x00e118e0
-bool E17F40Hull::hkgpMesh_setPlane(const volatile CollapseTriangle* face,CollapsePosition* out,bool check) {
+bool hkgpMesh_View2::hkgpMesh_setPlane(const volatile CollapseTriangle* face,CollapsePosition* out,bool check) {
     return ValidateTriangleAndComputePlane(&collapseVertex(face->m_kVertices[0])->position,&collapseVertex(face->m_kVertices[1])->position,&collapseVertex(face->m_kVertices[2])->position,out,check);
 }
 __forceinline void CollapseContext::operator()(CollapseEdge cursor) {
@@ -19208,7 +19219,7 @@ __forceinline void CollapseContext::operator()(CollapseEdge cursor) {
 // pdb: hkgpMesh::simplify | hkgpMesh.obj | retail, upstream name already matches, high
 // pdb params: config
 // pdb locals: changed, t, nt, j, e, l, fanE, fanS
-void E17F40Hull::hkgpMesh_simplify(float* config)
+void hkgpMesh_View2::hkgpMesh_simplify(float* config)
 {
     bool changed;
     do {
@@ -19271,7 +19282,7 @@ extern float DAT_01011d78;
 
 
 
-extern hkVector4 DAT_0126a3e0;
+extern hkVector4 hkMatrix4Identity; // src: XBOX_RETAIL_PDB 0x831009c0 (old: DAT_0126a3e0)
 extern hkVector4 DAT_0126a3f0;
 extern hkVector4 DAT_0126a400;
 extern hkVector4 DAT_0126a410;
@@ -19281,7 +19292,7 @@ extern hkVector4 DAT_0126a410;
 inline void hkMatrix4::setIdentity()
 
 {
-    m_col0.m_vComponents = MeshTransformE27::DAT_0126a3e0.m_vComponents;
+    m_col0.m_vComponents = MeshTransformE27::hkMatrix4Identity.m_vComponents;
     m_col1.m_vComponents = MeshTransformE27::DAT_0126a3f0.m_vComponents;
     m_col2.m_vComponents = MeshTransformE27::DAT_0126a400.m_vComponents;
     m_col3.m_vComponents = MeshTransformE27::DAT_0126a410.m_vComponents;
@@ -19298,7 +19309,7 @@ struct Sub6a0 {
     void hkMatrix4_CopyColumnsAndApplyValue(const hkMatrix4* pkTransform, float fTime);
 };
 
-struct Obj27b50 {
+struct hkgpTriangulatorType_View4 { // src: XBOX_RETAIL_PDB 0x82b36668 (old: Obj27b50)
     int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c, unk020, unk024, unk028, unk02c;
     int unk030, unk034, unk038, unk03c, unk040, unk044, unk048, unk04c, unk050, unk054, unk058, unk05c;
     int unk060, unk064, unk068, unk06c, unk070, unk074, unk078, unk07c, unk080, unk084, unk088, unk08c;
@@ -19337,16 +19348,16 @@ struct Obj27b50 {
     hkMatrix4 m_kTransform;
     Sub6a0 m_kSub;
 
-    void UpdateState_00e27b50(const TwoComponentVector* dmin, const TwoComponentVector* dmax, float angle, bool margin);
+    void hkgpTriangulatorType_setDomain(const TwoComponentVector* dmin, const TwoComponentVector* dmax, float angle, bool margin);
     void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_reset(int createDomainTriangulation);
 };
 
 // @fnv 0x00e27b50
-// src: GUESS 0x00e27b50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b36e90
 // pdb: hkgpTriangulatorType<hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator,-1>::setDomain | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: dmin, dmax, angle, margin
 // pdb locals: scl, assertBuf, ostr
-void Obj27b50::UpdateState_00e27b50(const TwoComponentVector* dmin, const TwoComponentVector* dmax, float angle, bool margin)
+void hkgpTriangulatorType_View4::hkgpTriangulatorType_setDomain(const TwoComponentVector* dmin, const TwoComponentVector* dmax, float angle, bool margin)
 {
     m_iFlipped = margin != false;
     float fScale = (float)(DAT_01029790 - m_iFlipped * 2.0);

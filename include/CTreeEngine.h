@@ -24,9 +24,9 @@ public:
 
         SptFilename(const SptFilename& rhs);
         ~SptFilename();
-        void fopen_0044a730(bool built, unsigned int n);
+        void std_basic_string__Tidy(bool built, unsigned int n);
         SptFilename& AssignFromString(const SptFilename& rhs);
-        SptFilename& EvaluateValue_00b2b910(const SptFilename& rhs);
+        SptFilename& CIdvFilename_OperatorAssign(const SptFilename& rhs);
         void operator=(const SptFilename& rhs);
     };
 
@@ -109,12 +109,12 @@ public:
 
     void SetWind(float fStrength);
     void CTreeEngine_GetSize(float* a, float* b);
-    void SetSize_00b2bd20(float fSize, float fVariance);
+    void SetSize(float fSize, float fVariance);
     float GetNormalizedValue();
-    void UpdateFields_00b2bdc0(float a, float b);
+    void SetLodLimits(float a, float b);
     void InitSeed(unsigned int seed);
     void SetSeed(int nSeed);
-    bool Parse_00b2b550(CTreeFileAccessImpl* cFile);
+    bool CTreeEngine_Parse(CTreeFileAccessImpl* cFile);
     void ParseTreeInfo(ElementIterator* cFile);
     void ParseLeafCluster(ElementIterator* cFile);
     void CTreeEngine_ParseFlareSeed(ElementIterator* a);

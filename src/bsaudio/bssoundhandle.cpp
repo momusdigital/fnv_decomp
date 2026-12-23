@@ -7,11 +7,11 @@
 #include "../../include/BSSoundHandle.h"
 #include "../../include/Setting.h"
 
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* BSAudio_pAudioInstance; // src: XBOX_RETAIL_PDB 0x8308db20 (confidence: medium) (old: DAT_011f6d98)
 
 __forceinline BSAudio* BSAudio::GetRandomGenerator()
 {
-    return DAT_011f6d98;
+    return BSAudio_pAudioInstance;
 }
 
 __forceinline bool BSAudio::IsAudioEnabled() const
@@ -135,7 +135,7 @@ void __cdecl HUDMainMenu_RefreshInfoForRef()
     }
 }
 
-void __cdecl abs_0072fa80(int);
+void __cdecl crt_abs(int);
 
 // @fnv 0x0072fa60
 // src: XBOX_PDB 0x0072fa60
@@ -143,7 +143,7 @@ void __cdecl abs_0072fa80(int);
 // pdb params: alValue
 void __cdecl BSAbs(int alValue)
 {
-    abs_0072fa80(alValue);
+    crt_abs(alValue);
 }
 
 // @fnv 0x00ad8830
@@ -256,9 +256,9 @@ void BSSoundHandle::Seek(unsigned int aiMilliseconds)
     BSAudioManager::GetRandomGenerator().BSAudioManager_SetPriority(iSoundID, aiMilliseconds);
 }
 
-extern Setting originalRuntimeFloatSetting104;
+extern Setting fActorAlertSoundTimer; // src: XBOX_RETAIL_PDB 0x83015128 (old: originalRuntimeFloatSetting104)
 
-struct FUN_008bc240_h
+struct Actor_View236 // src: XBOX_DEBUG_PDB 0x82c280c0 (old: FUN_008bc240_h)
 {
     char pad[0x150];
     unsigned int f150;
@@ -266,18 +266,18 @@ struct FUN_008bc240_h
     void Actor_SetActionSoundValue(unsigned int aiValue);
 };
 
-// Stores v into f150 and copies the float from originalRuntimeFloatSetting104 into f154.
+// Stores v into f150 and copies the float from fActorAlertSoundTimer into f154.
 // @fnv 0x008bc240
 // src: COMMUNITY 0x008bc240
 // pdb: Actor::SetActionSoundValue | Actor.obj | debug, upstream name already matches, high
 // pdb params: aiValue
-void FUN_008bc240_h::Actor_SetActionSoundValue(unsigned int aiValue)
+void Actor_View236::Actor_SetActionSoundValue(unsigned int aiValue)
 {
     f150 = aiValue;
-    f154 = *originalRuntimeFloatSetting104.Float();
+    f154 = *fActorAlertSoundTimer.Float();
 }
 
-struct Owner009b11c0
+struct Explosion_View16 // src: XBOX_RETAIL_PDB 0x8271d680 (old: Owner009b11c0)
 {
     void Explosion_StopSounds();
 };
@@ -285,7 +285,7 @@ struct Owner009b11c0
 // @fnv 0x009b11c0
 // src: XBOX_PDB 0x009b11c0
 // pdb: Explosion::StopSounds | Explosion.obj | retail, upstream name already matches, high
-void Owner009b11c0::Explosion_StopSounds()
+void Explosion_View16::Explosion_StopSounds()
 {
     if (((BSSoundHandle*)((char*)this + 0xac))->IsValid())
     {
@@ -427,7 +427,7 @@ typedef void(__cdecl* LocalCb)(void*, unsigned int);
 // pdb params: apfnCallback, apContext
 void BSSoundHandle::SetPlayCallback(CompletionCallback apfnCallback, void* apContext)
 {
-    BSAudio* audio = DAT_011f6d98;
+    BSAudio* audio = BSAudio_pAudioInstance;
     bool flag = audio->bAudioEnabled;
     if (!flag && apfnCallback)
     {

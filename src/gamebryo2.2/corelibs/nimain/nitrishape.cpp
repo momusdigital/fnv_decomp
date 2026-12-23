@@ -74,12 +74,12 @@ NiObject* NiTriShape::CreateObject()
     return 0;
 }
 
-extern const char g_011f5b34_arg1[];
+extern const char BSResizableTriShape_ms_RTTI_arg1[];
 // @fnv 0x00a74520
 // src: COMMUNITY 0x00a74520
 const char* __cdecl NiTriShape_GetRTTI()
 {
-    return g_011f5b34_arg1;
+    return BSResizableTriShape_ms_RTTI_arg1;
 }
 
 // @fnv 0x00a74560
@@ -133,10 +133,10 @@ void NiTriShape::RenderImmediate(NiRenderer* apkRenderer)
 
 namespace fnv_00a74690 {
 char* NiViewerStrings_NiGetViewerString_Title(const char*);
-extern const char* const g_011f5b34_arg1;
+extern const char* const BSResizableTriShape_ms_RTTI_arg1;
 }  // namespace fnv_00a74690
 
-// Calls the base handler, resolves g_011f5b34_arg1 to a string, grows pkStrings if its index reached the size, then stores the string at that index.
+// Calls the base handler, resolves BSResizableTriShape_ms_RTTI_arg1 to a string, grows pkStrings if its index reached the size, then stores the string at that index.
 // @fnv 0x00a74690
 // pdb: NiTriShape::GetViewerStrings | NiTriShape.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
@@ -144,7 +144,7 @@ void NiTriShape::GetViewerStrings(NiViewerStringsArray* strings)
 {
     StrArr* pkStrings = reinterpret_cast<StrArr*>(strings);
     NiTriBasedGeom::GetViewerStrings(strings);
-    char* pStr = fnv_00a74690::NiViewerStrings_NiGetViewerString_Title(fnv_00a74690::g_011f5b34_arg1);
+    char* pStr = fnv_00a74690::NiViewerStrings_NiGetViewerString_Title(fnv_00a74690::BSResizableTriShape_ms_RTTI_arg1);
     unsigned int uiIndex = *(unsigned short*)((char*)pkStrings + 0xa);
     if (uiIndex >= *(unsigned short*)((char*)pkStrings + 8))
         pkStrings->SetSize(uiIndex + *(unsigned short*)((char*)pkStrings + 0xe));

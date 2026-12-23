@@ -16,9 +16,9 @@ struct S_00d3f660_Owner
     virtual void v4();
     virtual void Release(unsigned short id, void* arg);
 };
-struct S_00d3f660
+struct hkpSphereSphereAgent // src: XBOX_RETAIL_PDB 0x82a274d8 (old: S_00d3f660)
 {
-    virtual ~S_00d3f660();
+    virtual ~hkpSphereSphereAgent();
     int unk4;
     S_00d3f660_Owner* unk8;
     unsigned short unkC;
@@ -101,7 +101,7 @@ struct S_00d3f780_Owner
     virtual void Release(unsigned short id, void* arg);
 };
 
-struct S_00d3f780_Obj
+struct hkpSphereSphereAgent_View // src: XBOX_RETAIL_PDB 0x82a27640 (old: S_00d3f780_Obj)
 {
     void* vptr;
     int unk4;
@@ -116,7 +116,7 @@ struct S_00d3f780_Obj
 
 extern DWORD DAT_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern const __m128 DAT_01268370;
+extern const __m128 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 extern "C" double __cdecl sqrt(double);
 
 // ---------------------------------------------------------------------------
@@ -129,7 +129,7 @@ extern "C" double __cdecl sqrt(double);
 // pdb: hkpSphereSphereAgent::processCollision | hkpSphereSphereAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: assertBuf, ostr, invDist
-void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA, S_00d3f780_In* bodyB, S_00d3f780_C* input, S_00d3f780_D* result)
+void hkpSphereSphereAgent_View::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA, S_00d3f780_In* bodyB, S_00d3f780_C* input, S_00d3f780_D* result)
 {
     float inv = 1.0f;
     union
@@ -179,7 +179,7 @@ void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA,
         }
         else
         {  // degenerate: the centres coincide
-            out->unk10 = DAT_01268370;
+            out->unk10 = hkTransformIdentity;
             depth = -(shapeA->radius() + shapeB->radius());
         }
         // the point of contact on the second sphere
@@ -236,7 +236,7 @@ extern "C" void _ReadWriteBarrier();
 extern unsigned int DAT_0126835c;
 extern char DAT_010cf1a4[];
 extern char DAT_010c41f8[];
-extern __m128 DAT_01268370;
+extern __m128 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 struct Shape
 {
     void* vtable;
@@ -347,7 +347,7 @@ void __stdcall hkpSphereSphereAgent_getClosestPoints(const Body* bodyA, const Bo
         else
         {
             scratch.collision.distance = 0.0f;
-            normal = _mm_shuffle_ps(DAT_01268370, _mm_unpackhi_ps(DAT_01268370, point.normal), 0xc4);
+            normal = _mm_shuffle_ps(hkTransformIdentity, _mm_unpackhi_ps(hkTransformIdentity, point.normal), 0xc4);
         }
         point.normal = normal;
         scratch.collision.radiusA = shapeA->radius;

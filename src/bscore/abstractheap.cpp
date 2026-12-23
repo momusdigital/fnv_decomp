@@ -117,7 +117,7 @@ void* AbstractHeap::BaseAllocate(unsigned int aSize)
             {
                 HeapFreeBlock* pNewBlock = 0;
                 bool bDecommitted = pBlock->IsDecommitted();
-                RemoveBlockFromFreeList_00aa9e50(pSizeClassFreeList, pBlock);
+                AbstractHeap_RemoveBlockFromFreeList(pSizeClassFreeList, pBlock);
                 if (iExtra)
                 {
                     if (bDecommitted)
@@ -293,7 +293,7 @@ void AbstractHeap::BaseFree(void* apPointer)
 // @fnv 0x00aaa660
 inline void AbstractHeap::RemoveBlockFromFreeList(HeapFreeBlock* block)
 {
-    RemoveBlockFromFreeList_00aa9e50(GetFreeList(block->GetSize()), block);
+    AbstractHeap_RemoveBlockFromFreeList(GetFreeList(block->GetSize()), block);
 }
 
 // Clears the block's fields, marks it free, adds it to the free list for its size, and updates the free-block and sub-bucket counters.
@@ -313,11 +313,11 @@ void AbstractHeap::AddBlockToFreeList(HeapFreeBlock* apBlock)
     IncrementSubBucket(apBlock->GetSize());
 }
 // @fnv 0x00aa9e50
-// src: XBOX_PDB 0x00aa9e50
+// src: XBOX_RETAIL_PDB 0x822105c0 (was XBOX_PDB)
 // pdb: AbstractHeap::RemoveBlockFromFreeList | AbstractHeap.obj | debug, object-file gap fill, medium
 // pdb params: apList, apBlock
 // pdb locals: pnext, pprev
-void AbstractHeap::RemoveBlockFromFreeList_00aa9e50(HeapFreeList* apFreeList, HeapFreeBlock* block)
+void AbstractHeap::AbstractHeap_RemoveBlockFromFreeList(HeapFreeList* apFreeList, HeapFreeBlock* block)
 {
     HeapFreeBlock* pPrev = block->m_pPrevFree;
     HeapFreeBlock* pNext = block->m_pNextFree;

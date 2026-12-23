@@ -100,7 +100,7 @@ bool S_00e8c0d0::CopyAndRelease(void* apObj)
     return o->v->fn(apObj) >= 0;
 }
 
-extern unsigned int DAT_011bf558;
+extern unsigned int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 
 // @fnv 0x00e8c120
 // src: COMMUNITY 0x00e8c120
@@ -136,8 +136,8 @@ void __stdcall NiDX9VertexBufferManager_GenerateVertexParameters(NiGeometryData*
     unsigned int n = p1->m_usDataFlags & 1;
     if (n == 0) {
         n = 1;
-    } else if (n > DAT_011bf558) {
-        n = DAT_011bf558;
+    } else if (n > NiD3DPass_ms_uiMaxTextureBlendStages) {
+        n = NiD3DPass_ms_uiMaxTextureBlendStages;
     }
     if (n != 0) {
         *flags |= n << 8;
@@ -161,8 +161,8 @@ struct Holder_e8bff0 {
     virtual int __stdcall read(unsigned int type, unsigned int length, unsigned int* out, unsigned int flags) = 0;
 };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
-void __cdecl _NiFree_00aa10f0(void* p);
-void* __cdecl _NiMalloc_00aa1070(unsigned int n);
+void __cdecl _NiFree_2(void* p);
+void* __cdecl _NiMalloc_2(unsigned int n);
 void __cdecl FUN_00ec44d0(void* p, unsigned int out, unsigned int n);
 struct Owner_e8bff0 {
     void*& Data() { return *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x40); }
@@ -182,8 +182,8 @@ void* Owner_e8bff0::NiDX9VertexBufferManager_LockVB(Holder_e8bff0* source, unsig
     Offset() = out;
     Size() = length;
     if (Capacity() < length) {
-        _NiFree_00aa10f0(Data());
-        Data() = _NiMalloc_00aa1070(length);
+        _NiFree_2(Data());
+        Data() = _NiMalloc_2(length);
         Capacity() = length;
     }
     if ((flags & 0x3000) == 0)
@@ -283,7 +283,7 @@ VertexRecord* Renderer::NiDX9VertexBufferManager_PackUntransformedVB(NiGeometryD
     NiPoint3* positions = data->m_pkVertex;
     NiPoint3* normals = data->m_pkNormal;
     NiColorA* colors = data->m_pkColor;
-    unsigned int maxTextures = DAT_011bf558;
+    unsigned int maxTextures = NiD3DPass_ms_uiMaxTextureBlendStages;
     unsigned int textureCount = data->m_usDataFlags & 1;
     if (textureCount > maxTextures) textureCount = maxTextures;
     unsigned int fvf = 0, stride = 0;

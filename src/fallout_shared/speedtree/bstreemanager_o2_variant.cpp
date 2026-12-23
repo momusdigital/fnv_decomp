@@ -11,16 +11,16 @@
 void* BSTreeManager_GetInstance(bool abCreateIfNotFound);
 void SetGlobalFloatFromUInt(unsigned int value);
 void ClampAndStoreValue(float value);
-extern NP DAT_011f95e4;
+extern NP BSShaderManager_pProjectedShadowTexture; // src: XBOX_RETAIL_PDB 0x83092368 (confidence: medium) (old: DAT_011f95e4)
 void SetGlobalValue(unsigned int value);
-struct FUN_006652c0_shell
+struct BSTreeModel_View3 // src: XBOX_DEBUG_PDB 0x82886688 (old: FUN_006652c0_shell)
 {
     void SetByteAtOffset44(unsigned char value);
 };
-extern Setting originalRuntimeFloatSetting1295;
+extern Setting BSTreeManager_fTreeNearDistanceBase; // src: XBOX_RETAIL_PDB 0x8301dca4 (old: originalRuntimeFloatSetting1295)
 float GameSetting_fTreeNearDistanceBase_Get();
 extern unsigned char __cdecl GetFirstProcessListByte(void);
-extern unsigned char* __cdecl _FUN_00664840(bool);
+extern unsigned char* __cdecl BSTreeManager_GetInstance_2(bool);
 unsigned char BSTreeManager_GetTreesEnabled(bool abCreateIfNotFound);
 
 struct GraphicsRenderer : public NiRenderer

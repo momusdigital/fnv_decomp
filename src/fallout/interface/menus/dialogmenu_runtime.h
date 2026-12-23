@@ -33,7 +33,7 @@ class TimeGlobal
     float FUN_0084d030();
 };
 extern TimeGlobal g_timeGlobal;
-extern SettingT<GameSettingCollection> DAT_011d27fc, DAT_011d3fe8;
+extern SettingT<GameSettingCollection> sSpeechChallengeFailure, sSpeechChallengeSuccess; // src: XBOX_RETAIL_PDB 0x8301a61c (old: DAT_011d27fc)
 extern SettingT<GameSettingCollection> DAT_011d0a24;
 extern int DAT_011d9504;
 
@@ -72,8 +72,8 @@ class MenuTopic
 class TopicMenuController
 {
   public:
-    MenuTopic* GetSelectedTopic();
-    MenuTopic* GetFirstTopic();
+    MenuTopic* MenuTopicManager_GetCurrentTopic();
+    MenuTopic* MenuTopicManager_GetGreeting();
     bool SelectTopic(bool);
     bool AdvanceTopic();
     bool DialogMenu_SetClickedMenuItem(int);
@@ -93,7 +93,7 @@ class PlayerQuestData
 };
 
 extern PlayerCharacterView* g_thePlayer;
-extern TESTopicInfo* DAT_011d9518;
+extern TESTopicInfo* DialogMenu_pLastClickedInfo; // src: XBOX_RETAIL_PDB 0x8307219c (old: DAT_011d9518)
 
 TESTopicInfo* FindFollowupTopicInfo(TESTopicInfo*, bool*, void*, PlayerCharacterView*, bool, bool);
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -107,18 +107,18 @@ int DialogMenu_GetClassStatic();
 bool Cmd_Default_Execute();
 
 class INISettingCollection;
-extern SettingT<INISettingCollection> DAT_011d8934;
+extern SettingT<INISettingCollection> bDialogueSubtitles; // src: XBOX_RETAIL_PDB 0x83023528 (old: DAT_011d8934)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1222;
-extern float DAT_011a008c;
-extern LocalDialogMenu* DAT_011d9510;
+extern float DialogMenu_fPackagePercentZoom; // src: XBOX_RETAIL_PDB 0x830247f0 (old: DAT_011a008c)
+extern LocalDialogMenu* DialogMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072194 (old: DAT_011d9510)
 extern int DAT_011d9508;
 
 FNV_STATIC_ASSERT(offsetof(InterfaceManager, kTutorialManager) == 0x4D4);
 
 extern SettingT<GameSettingCollection> DAT_011d3ee0, originalRuntimeFloatSetting1220, originalRuntimeFloatSetting1223;
-extern float DAT_011d951c;
+extern float DialogMenu_fUseTimerNoVoice; // src: XBOX_RETAIL_PDB 0x830721a0 (old: DAT_011d951c)
 extern unsigned int DAT_011d9594;
-extern bool DAT_011f21d0, DAT_011f21d1;
+extern bool DAT_011f21d0, bVATSReturnPlayerTo1stPerson; // src: XBOX_RETAIL_PDB 0x8308ac05 (confidence: medium) (old: DAT_011f21d1)
 float BSMIN(float, float);
 class DialogMenuAudioCalls
 {
@@ -126,6 +126,6 @@ class DialogMenuAudioCalls
     void EnableAudio();
     void DeactivateAudio();
 };
-extern bool DAT_011d9514;
-extern SettingT<GameSettingCollection> DAT_011cd450;
+extern bool DialogMenu_bDialogActive; // src: XBOX_RETAIL_PDB 0x83072198 (old: DAT_011d9514)
+extern SettingT<GameSettingCollection> fAIGreetingTimer; // src: XBOX_RETAIL_PDB 0x8301571c (old: DAT_011cd450)
 #endif

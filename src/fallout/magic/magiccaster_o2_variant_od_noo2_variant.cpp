@@ -19,7 +19,7 @@ struct PhantomShape
     PhantomShape(BoundShape* bounds);
     ~PhantomShape();
     void bhkWorldObject_Add(void* apWorld);
-    struct ListEntries* FUN_00818110();
+    struct ListEntries* bhkAabbPhantom_GetOverlappingCollidables();
     void bhkPhantom_Remove();
 };
 struct ListEntries
@@ -67,7 +67,7 @@ struct TargetInterface
     int unused8c;
     int unused90;
     int origin94;
-    bool GetGhost_008ace90();
+    bool Actor_GetGhost();
     float TESObjectREFR_GetDistanceFromPoint(NiPoint3* point);
     struct TargetInterface** FUN_006815c0();
     TargetInterface* FUN_00726070();
@@ -78,14 +78,14 @@ typedef bool(__thiscall* TargetDisabled)(TargetInterface*, int);
 struct RangeManager
 {
     struct TimeObject* FUN_00825c00();
-    int FUN_00404420();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    int FUN_00404390();
-    int FUN_004044d0();
+    int EffectItem_GetArea();
+    int TESForm_GetFormID();
+    int EffectItem_GetMagnitude();
+    int EffectItem_GetDuration();
 };
 struct TimeObject
 {
-    bool IsFlagSet_00403e60(unsigned int flags);
+    bool EffectSetting_IsFlagSet(unsigned int flags);
     float FUN_00639b20();
 };
 struct ListHandle
@@ -103,13 +103,13 @@ struct Master
     int field18;
     void MagicCaster_DoExplosion(NiPoint3 aSourceLoc, ListHandle* apCell, void* apSpell, RangeManager* apDominantEffect, TargetInterface* aTargetList,
                       float afPowerScale, float afAreaScale);
-    TargetInterface* FUN_00815410();
-    bool CheckHealthDamageKill(int* origin, void* filter);
+    TargetInterface* MagicCaster_GetCasterAsActor();
+    bool MagicCaster_CheckWillKill(int* origin, void* filter);
     void MagicCaster_ExplodeRigidBody(TargetInterface* apRigidBody, NiPoint3 aSourceLoc, RangeManager* apDominantEffect, float afSpellCost);
     void MagicCaster_ExplodeActor(TargetInterface* apTargetActor, NiPoint3 aSourceLoc, RangeManager* apDominantEffect, float afSpellCost);
 };
-extern TargetInterface* DAT_011dea3c;
-extern Setting originalRuntimeFloatSetting1112;
+extern TargetInterface* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern Setting fMagicUnitsPerFoot; // src: XBOX_RETAIL_PDB 0x83019720 (old: originalRuntimeFloatSetting1112)
 extern const double DAT_01012060;
 extern const double DAT_01011588;
 extern void* __stdcall bhkCollisionFilter_GetNewSystemGroup(int which);
@@ -127,7 +127,7 @@ extern int __cdecl hkpGetRigidBody(int object);
 extern float __cdecl MagicFormulas_GetMagicEffectCost(float value, int area, int duration, int magnitude, bool special);
 extern int __cdecl FUN_00ec62c0();
 extern void __cdecl NI2HK(NiPoint3* arhkTran, NiPoint3* arNiTran);
-extern int* __cdecl Setting_Float_00403e20(unsigned int);
+extern int* __cdecl Setting_Float_2(unsigned int);
 extern void* __cdecl SetComponents(float, float, float);
 
 // @fnv 0x00817b90
@@ -138,24 +138,24 @@ extern void* __cdecl SetComponents(float, float, float);
 void Master::MagicCaster_DoExplosion(NiPoint3 aSourceLoc, ListHandle* apCell, void* apSpell, RangeManager* apDominantEffect, TargetInterface* aTargetList,
                           float afPowerScale, float afAreaScale)
 {
-    if (apDominantEffect->FUN_00825c00()->IsFlagSet_00403e60(0x20000000))
+    if (apDominantEffect->FUN_00825c00()->EffectSetting_IsFlagSet(0x20000000))
     {
-        float range = (double)apDominantEffect->FUN_00404420() * *originalRuntimeFloatSetting1112.Setting_Float_00403e20() * afAreaScale;
+        float range = (double)apDominantEffect->EffectItem_GetArea() * *fMagicUnitsPerFoot.Setting_Float_2() * afAreaScale;
         if (range > DAT_01012060)
         {
-            float attenuation = MagicFormulas_GetMagicEffectCost(apDominantEffect->FUN_00825c00()->FUN_00639b20(), apDominantEffect->FUN_00404420(),
-                                               (int)(apDominantEffect->FUN_004044d0() * afPowerScale),
-                                               (int)(apDominantEffect->FUN_00404390() * afPowerScale), apDominantEffect->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 2);
+            float attenuation = MagicFormulas_GetMagicEffectCost(apDominantEffect->FUN_00825c00()->FUN_00639b20(), apDominantEffect->EffectItem_GetArea(),
+                                               (int)(apDominantEffect->EffectItem_GetDuration() * afPowerScale),
+                                               (int)(apDominantEffect->EffectItem_GetMagnitude() * afPowerScale), apDominantEffect->TESForm_GetFormID() == 2);
             float size = (float)(range * DAT_01011588);
             BoundShape space;
-            NI2HK((NiPoint3*)&space.low, &aSourceLoc.FUN_00439e90(NiPoint3(-size, -size, -size)));
-            NI2HK((NiPoint3*)&space.high, &aSourceLoc.FUN_00439e90(NiPoint3(size, size, size)));
+            NI2HK((NiPoint3*)&space.low, &aSourceLoc.NiPoint3_OperatorAdd(NiPoint3(-size, -size, -size)));
+            NI2HK((NiPoint3*)&space.high, &aSourceLoc.NiPoint3_OperatorAdd(NiPoint3(size, size, size)));
             MediaSelector obj;
             space.field00 = obj.CFilter_CFilter(0x29, bhkCollisionFilter_GetNewSystemGroup(0))->Modelloader_GetReferencedThis();
             PhantomShape results(&space);
             void* world = apCell->TESObjectCELL_GetbhkWorld();
             results.bhkWorldObject_Add(world);
-            ListEntries* entries = results.FUN_00818110();
+            ListEntries* entries = results.bhkAabbPhantom_GetOverlappingCollidables();
             for (int i = 0; i < entries->FUN_00726070(); ++i)
             {
                 int target = hkpGetRigidBody(*entries->NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(i));
@@ -167,7 +167,7 @@ void Master::MagicCaster_DoExplosion(NiPoint3 aSourceLoc, ListHandle* apCell, vo
 
             results.bhkPhantom_Remove();
             TargetInterface* node = aTargetList;
-            TargetInterface* skip = FUN_00815410();
+            TargetInterface* skip = MagicCaster_GetCasterAsActor();
             while (node && *node->FUN_006815c0())
             {
                 TargetInterface* current = *node->FUN_006815c0();
@@ -177,9 +177,9 @@ void Master::MagicCaster_DoExplosion(NiPoint3 aSourceLoc, ListHandle* apCell, vo
                     {
                         float distance = candidate->TESObjectREFR_GetDistanceFromPoint(&aSourceLoc);
                         if (distance <= range && !((TargetDisabled)candidate->vtable[139])(candidate, 0) &&
-                            !candidate->GetGhost_008ace90())
+                            !candidate->Actor_GetGhost())
                         {
-                            if (CheckHealthDamageKill(candidate ? &candidate->origin94 : 0, apSpell))
+                            if (MagicCaster_CheckWillKill(candidate ? &candidate->origin94 : 0, apSpell))
                             {
                                 MagicCaster_ExplodeActor(candidate, aSourceLoc, apDominantEffect, attenuation);
                             }
@@ -187,15 +187,15 @@ void Master::MagicCaster_DoExplosion(NiPoint3 aSourceLoc, ListHandle* apCell, vo
                     }
                 node = node->FUN_00726070();
             }
-            if (DAT_011dea3c && DAT_011dea3c != skip && ((TargetActive)DAT_011dea3c->vtable[116])(DAT_011dea3c))
+            if (crt_pPlayer && crt_pPlayer != skip && ((TargetActive)crt_pPlayer->vtable[116])(crt_pPlayer))
             {
-                float distance = DAT_011dea3c->TESObjectREFR_GetDistanceFromPoint(&aSourceLoc);
-                if (distance <= range && !((TargetDisabled)DAT_011dea3c->vtable[139])(DAT_011dea3c, 0) &&
-                    !DAT_011dea3c->GetGhost_008ace90())
+                float distance = crt_pPlayer->TESObjectREFR_GetDistanceFromPoint(&aSourceLoc);
+                if (distance <= range && !((TargetDisabled)crt_pPlayer->vtable[139])(crt_pPlayer, 0) &&
+                    !crt_pPlayer->Actor_GetGhost())
                 {
-                    if (CheckHealthDamageKill(DAT_011dea3c ? &DAT_011dea3c->origin94 : 0, apSpell))
+                    if (MagicCaster_CheckWillKill(crt_pPlayer ? &crt_pPlayer->origin94 : 0, apSpell))
                     {
-                        MagicCaster_ExplodeActor(DAT_011dea3c, aSourceLoc, apDominantEffect, attenuation);
+                        MagicCaster_ExplodeActor(crt_pPlayer, aSourceLoc, apDominantEffect, attenuation);
                     }
                 }
             }

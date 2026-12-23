@@ -12,13 +12,13 @@
 #include "../../../../../include/hkaRagdollInstance.h"
 #include "../../../../../include/hkQsTransform.h"
 
-extern int DAT_01268700;
+extern int hkQsTransformIdentity; // src: XBOX_RETAIL_PDB 0x830fedc0 (old: DAT_01268700)
 void __stdcall hkaRagdollInstance_getPoseWorldSpace(int, int, int);
 // @fnv 0x00ce18d0
-// src: COMMUNITY 0x00ce18d0
-void __stdcall hkaRagdollInstance_getPoseWorldSpace_00ce18d0(int a)
+// src: XBOX_RETAIL_PDB 0x829bc180 (was COMMUNITY)
+void __stdcall hkaRagdollInstance_getPoseWorldSpace_2(int a)
 {
-    hkaRagdollInstance_getPoseWorldSpace(a, (int)&DAT_01268700, 0);
+    hkaRagdollInstance_getPoseWorldSpace(a, (int)&hkQsTransformIdentity, 0);
 }
 
 struct FUN_00ce2430_Transform
@@ -27,7 +27,7 @@ struct FUN_00ce2430_Transform
 };
 
 
-struct FUN_00ce2430_Class
+struct hkaRagdollInstance_View2 // src: XBOX_RETAIL_PDB 0x829bcb20 (old: FUN_00ce2430_Class)
 {
     unsigned char pad[0x2c];
     hkaSkeleton* data;
@@ -38,7 +38,7 @@ struct FUN_00ce2430_Class
 
 // Iterates over data->m_kBones.m_iElementCount entries, calling FUN_00ce2150 with each index, value and successive transform.
 // @fnv 0x00ce2430
-void FUN_00ce2430_Class::ApplyValueToTransforms(float value, FUN_00ce2430_Transform* transforms)
+void hkaRagdollInstance_View2::ApplyValueToTransforms(float value, FUN_00ce2430_Transform* transforms)
 {
     int count = this->data->m_bones.m_iElementCount;
 
@@ -52,9 +52,9 @@ void FUN_00ce2430_Class::ApplyValueToTransforms(float value, FUN_00ce2430_Transf
 
 
 
-struct FUN_00ce29b0_standin
+struct hkaRagdollInstance_View4 // src: XBOX_RETAIL_PDB 0x829bd320 (old: FUN_00ce29b0_standin)
 {
-    void FUN_00ce2600();
+    void hkaRagdollInstance_Destructor();
     void* Destroy(unsigned char deletingFlag);
 };
 
@@ -62,9 +62,9 @@ hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
 // @fnv 0x00ce29b0
 // pdb: hkaRagdollInstance::`scalar deleting destructor' | hkaRagdollInstance.obj | retail, vtable slot, high
-void* FUN_00ce29b0_standin::Destroy(unsigned char deletingFlag)
+void* hkaRagdollInstance_View4::Destroy(unsigned char deletingFlag)
 {
-    FUN_00ce2600();
+    hkaRagdollInstance_Destructor();
 
     if (deletingFlag & 1)
     {
@@ -94,8 +94,8 @@ FnvVtObj* FnvVtObj::SetVptr(unsigned int unusedArg)
 
 struct ReferenceObject : hkReferencedObject
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 struct ArrayAllocator
 {
@@ -153,26 +153,26 @@ void RagdollInstance::hkaRagdollInstance_commonInit(const ObjectArrayLocalForm<R
                                    const ObjectArrayLocalForm<ReferenceObject*>& constraints, ReferenceObject* skeleton)
 {
     if (skeleton)
-        skeleton->FUN_00c90510();
+        skeleton->hkReferencedObject_addReference();
     if (m_pSkeleton)
-        m_pSkeleton->FUN_00c905b0();
+        m_pSkeleton->hkReferencedObject_removeReference();
     m_pSkeleton = skeleton;
     m_ppRigidBodies.assign(rigidBodies);
     m_ppConstraints.assign(constraints);
     for (int i = 0; i < m_ppRigidBodies.m_iElementCount; ++i)
         if (m_ppRigidBodies[i])
-            m_ppRigidBodies[i]->FUN_00c90510();
+            m_ppRigidBodies[i]->hkReferencedObject_addReference();
     for (int i = 0; i < m_ppConstraints.m_iElementCount; ++i)
         if (m_ppConstraints[i])
-            m_ppConstraints[i]->FUN_00c90510();
+            m_ppConstraints[i]->hkReferencedObject_addReference();
 }
 
 namespace fnv_00ce2600 {
-extern int DAT_010cb830;
-extern int DAT_0102e388;
+extern int hkaRagdollInstance_vftable; // src: EXE 0x010cb830 (old: DAT_010cb830)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 struct FnvRefObject
 {
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
@@ -200,31 +200,32 @@ struct FnvParent
     short references;
     ~FnvParent() throw()
     {
-        vtbl = &DAT_0102e388;
+        vtbl = &hkBaseObject_vftable;
     }
 };
-struct FUN_00ce2600 : FnvParent
+struct hkaRagdollInstance_View9 : FnvParent // src: XBOX_RETAIL_PDB 0x829bd320 (old: FUN_00ce2600)
 {
     FnvArray bodies, constraints, mapping;
     FnvRefObject* skeleton;
-    ~FUN_00ce2600() throw();
+    ~hkaRagdollInstance_View9() throw();
 };
 // @fnv 0x00ce2600
+// src: XBOX_RETAIL_PDB 0x829bd320
 // pdb: hkaRagdollInstance::~hkaRagdollInstance | hkaRagdollInstance.obj | retail, object-file run extension, low
-FUN_00ce2600::~FUN_00ce2600() throw()
+hkaRagdollInstance_View9::~hkaRagdollInstance_View9() throw()
 {
-    vtbl = &DAT_010cb830;
+    vtbl = &hkaRagdollInstance_vftable;
     for (int i = 0; i < bodies.size; ++i)
-        ((FnvRefObject*)bodies.data[i])->FUN_00c905b0();
+        ((FnvRefObject*)bodies.data[i])->hkReferencedObject_removeReference();
     for (int j = 0; j < constraints.size; ++j)
-        ((FnvRefObject*)constraints.data[j])->FUN_00c905b0();
+        ((FnvRefObject*)constraints.data[j])->hkReferencedObject_removeReference();
     if (skeleton)
-        skeleton->FUN_00c905b0();
+        skeleton->hkReferencedObject_removeReference();
     skeleton = 0;
 }
 }  // namespace fnv_00ce2600
 
-struct FUN_00ce26f0_ObjectC
+struct hkpWorld_View83 // src: XBOX_RETAIL_PDB 0x8295f998 (confidence: medium) (old: FUN_00ce26f0_ObjectC)
 {
     float hkpWorld_getCurrentTime();
 };
@@ -233,7 +234,7 @@ struct FUN_00ce26f0_ObjectB
 {
     void* unk00;
     void* unk04;
-    FUN_00ce26f0_ObjectC* unk08;
+    hkpWorld_View83* unk08;
 };
 
 struct FUN_00ce26f0_ObjectA
@@ -241,13 +242,13 @@ struct FUN_00ce26f0_ObjectA
     FUN_00ce26f0_ObjectB* unk00;
 };
 
-struct FUN_00ce26f0_Class
+struct hkaRagdollInstance_View // src: XBOX_RETAIL_PDB 0x829bc180 (old: FUN_00ce26f0_Class)
 {
     int unk00;
     int unk04;
     FUN_00ce26f0_ObjectA* unk08;
 
-    void hkaRagdollInstance_getPoseWorldSpace_00ce18d0(FUN_00ce2430_Transform* a);
+    void hkaRagdollInstance_getPoseWorldSpace_2(FUN_00ce2430_Transform* a);
     void ApplyValueToTransforms(float a, FUN_00ce2430_Transform* b);
     void hkaRagdollInstance_getApproxCurrentPoseWorldSpace(FUN_00ce2430_Transform* poseWorldSpaceOut);
 };
@@ -257,14 +258,14 @@ struct FUN_00ce26f0_Class
 // src: HAVOK_LIB 0x00ce26f0
 // pdb: hkaRagdollInstance::getApproxCurrentPoseWorldSpace | hkaRagdollInstance.obj | retail, upstream name already matches, high
 // pdb params: poseWorldSpaceOut
-void FUN_00ce26f0_Class::hkaRagdollInstance_getApproxCurrentPoseWorldSpace(FUN_00ce2430_Transform* poseWorldSpaceOut)
+void hkaRagdollInstance_View::hkaRagdollInstance_getApproxCurrentPoseWorldSpace(FUN_00ce2430_Transform* poseWorldSpaceOut)
 {
     FUN_00ce26f0_ObjectB* object = this->unk08->unk00;
-    FUN_00ce26f0_ObjectC* target = object != 0 ? object->unk08 : 0;
+    hkpWorld_View83* target = object != 0 ? object->unk08 : 0;
 
     if (target == 0)
     {
-        this->hkaRagdollInstance_getPoseWorldSpace_00ce18d0(poseWorldSpaceOut);
+        this->hkaRagdollInstance_getPoseWorldSpace_2(poseWorldSpaceOut);
         return;
     }
 
@@ -446,7 +447,7 @@ hkaRagdollInstanceR* hkaRagdollInstanceR::hkaRagdollInstance_clone(int mode) con
 }
 
 #include <xmmintrin.h>
-struct FUN_00ce14b0_standin
+struct hkaPoseMatchingUtility_View3 // src: XBOX_RETAIL_PDB 0x829bbda0 (confidence: medium) (old: FUN_00ce14b0_standin)
 {
     int unk00;
     int unk04;
@@ -457,12 +458,12 @@ struct FUN_00ce14b0_standin
     unsigned short unk22;
     unsigned short unk24;
 
-    void UpdateState_00ce14b0(unsigned short a, unsigned short b, unsigned short c, const void* data);
+    void hkaPoseMatchingUtility_Constructor(unsigned short a, unsigned short b, unsigned short c, const void* data);
 };
 
 // @fnv 0x00ce14b0
-// src: GUESS 0x00ce14b0 (confidence: low)
-void FUN_00ce14b0_standin::UpdateState_00ce14b0(unsigned short auwFirst, unsigned short auwSecond, unsigned short auwThird,
+// src: XBOX_RETAIL_PDB 0x829bbda0 (confidence: medium)
+void hkaPoseMatchingUtility_View3::hkaPoseMatchingUtility_Constructor(unsigned short auwFirst, unsigned short auwSecond, unsigned short auwThird,
                                         const void* data)
 {
     unsigned short second = auwSecond;
@@ -479,12 +480,12 @@ void FUN_00ce14b0_standin::UpdateState_00ce14b0(unsigned short auwFirst, unsigne
     unk10 = value;
 }
 
-struct FUN_00c94bd0_Obj
+struct hkpWorld_View76 // src: XBOX_RETAIL_PDB 0x82964860 (old: FUN_00c94bd0_Obj)
 {
     void hkpWorld_addEntityBatch(void* entityBatch, int numEntities, int initialActivationState);
 };
 
-struct FUN_00c97d30_Obj
+struct hkpWorld_View80 // src: XBOX_RETAIL_PDB 0x82968358 (old: FUN_00c97d30_Obj)
 {
     void hkpWorld_addConstraint(void* constraint);
 };
@@ -511,11 +512,11 @@ int hkaRagdollInstance::addToWorld(void* world, unsigned char updateFilter)
     if (firstBody && firstBody->m_world)
         return 1;
 
-    ((FUN_00c94bd0_Obj*)world)->hkpWorld_addEntityBatch(m_rigidBodies.m_data, m_rigidBodies.m_iElementCount, 1);
+    ((hkpWorld_View76*)world)->hkpWorld_addEntityBatch(m_rigidBodies.m_data, m_rigidBodies.m_iElementCount, 1);
 
     for (int iConstraintIndex = 0; iConstraintIndex < m_constraints.m_iElementCount; ++iConstraintIndex)
     {
-        ((FUN_00c97d30_Obj*)world)->hkpWorld_addConstraint(m_constraints.m_data[iConstraintIndex]);
+        ((hkpWorld_View80*)world)->hkpWorld_addConstraint(m_constraints.m_data[iConstraintIndex]);
     }
 
     if (updateFilter)
@@ -535,7 +536,7 @@ int hkaRagdollInstance::addToWorld(void* world, unsigned char updateFilter)
     return 0;
 }
 
-extern int DAT_010cb830;
+extern int hkaRagdollInstance_vftable; // src: EXE 0x010cb830 (old: DAT_010cb830)
 // The shared hkArray declarations leave allocator-dependent bodies to each unit.
 // This unit's reserve call is 0x00c908c0 (hkArrayUtil::_reserve).
 inline hkMemoryAllocator& GetArrayHeap(hkMemoryRouter& router)
@@ -580,7 +581,7 @@ RagdollInstance_ce24* RagdollInstance_ce24::hkaRagdollInstance_hkaRagdollInstanc
                                                          const hkArray<ReferenceObject*>& constraints,
                                                          hkaSkeleton* skeleton)
 {
-    m_vtbl = &DAT_010cb830;
+    m_vtbl = &hkaRagdollInstance_vftable;
     m_sReferenceCount = 1;
     m_ppRigidBodies.setOwnedData(0, 0, 0x80000000);
     m_ppConstraints.setOwnedData(0, 0, 0x80000000);
@@ -602,7 +603,7 @@ extern "C"
     extern __m128 DAT_010c4c10;
 }
 
-void __cdecl Runtime_ProcessEntries_00ce2d10(unsigned int p0, void* p1, unsigned int p2, int p3, unsigned int p4);
+void __cdecl hkaSkeletonMapper_combineSparsePoseWithFullPose(unsigned int p0, void* p1, unsigned int p2, int p3, unsigned int p4);
 
 struct Vec4x3
 {
@@ -668,24 +669,24 @@ void __cdecl hkaSkeletonMapper_additivePoseFromCombinedPoseAndReferencePose(unsi
         }
     }
 
-    Runtime_ProcessEntries_00ce2d10(combinedPose, (void*)pMatBase, boneToTrackIndices, numBones, additivePoseOut);
+    hkaSkeletonMapper_combineSparsePoseWithFullPose(combinedPose, (void*)pMatBase, boneToTrackIndices, numBones, additivePoseOut);
     void** cursor2 = (void**)hkMemoryRouter_getInstance();
     *cursor2 = pMatBase;
 }
 
-extern float DAT_01267e30;
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern float DAT_01017d00;
 extern float DAT_01017d10;
 
 inline void hkpRigidBody::SetTranslationalVelocity(const hkVector4& vel)
 {
-    activate_00c9c1d0();
+    hkpEntity_activate();
     m_motion.SetTranslationalVelocity(vel);
 }
 
 inline void hkpRigidBody::SetRotationalVelocity(const hkVector4& vel)
 {
-    activate_00c9c1d0();
+    hkpEntity_activate();
     m_motion.SetRotationalVelocity(vel);
 }
 
@@ -706,7 +707,7 @@ struct RagdollHelper : public hkaRagdollInstance
 void RagdollHelper::ApplyPoseAndClearVelocities(PoseW pose)
 {
     int numBones = m_skeleton->m_bones.m_iElementCount;
-    const hkVector4& zero = *(const hkVector4*)&DAT_01267e30;
+    const hkVector4& zero = *(const hkVector4*)&hkVector4Zero;
     int i = 0;
     if (numBones <= 0)
         return;
@@ -760,12 +761,12 @@ template <class T> struct InitArray : ObjectArrayLocalForm<T>
     }
 };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_010cb830;
+extern "C++" int hkaRagdollInstance_vftable; // src: EXE 0x010cb830 (old: DAT_010cb830)
 #else
-extern "C" int DAT_010cb830;
+extern "C" int hkaRagdollInstance_vftable; // src: EXE 0x010cb830 (old: DAT_010cb830)
 #endif
 
-struct FUN_00ce2510
+struct hkaRagdollInstance_View3 // src: XBOX_RETAIL_PDB 0x829bcce8 (old: FUN_00ce2510)
 {
     void* m_vptr;
     short m_iWordAt04;
@@ -776,15 +777,16 @@ struct FUN_00ce2510
     int m_2c;
 
     void hkaRagdollInstance_commonInit(int rigidBodies, int b, int c);
-    FUN_00ce2510(int rigidBodies, int constraints, int skeleton, ObjectArrayLocalForm<int>* boneToRigidBodyMap);
+    hkaRagdollInstance_View3(int rigidBodies, int constraints, int skeleton, ObjectArrayLocalForm<int>* boneToRigidBodyMap);
 };
 
 // Sets the vtable and reference count, calls FUN_00ce22c0, and assigns m_kBoneMap from the provided array.
 // @fnv 0x00ce2510
+// src: XBOX_RETAIL_PDB 0x829bd1f8
 // pdb: hkaRagdollInstance::hkaRagdollInstance | hkaRagdollInstance.obj | retail, call graph (shared callers), high
 // pdb params: rigidBodies, constraints, skeleton
 // pdb locals: assertBuf, ostr
-FUN_00ce2510::FUN_00ce2510(int rigidBodies, int constraints, int skeleton, ObjectArrayLocalForm<int>* boneToRigidBodyMap) : m_vptr(&DAT_010cb830), m_6(1)
+hkaRagdollInstance_View3::hkaRagdollInstance_View3(int rigidBodies, int constraints, int skeleton, ObjectArrayLocalForm<int>* boneToRigidBodyMap) : m_vptr(&hkaRagdollInstance_vftable), m_6(1)
 {
     m_2c = 0;
 

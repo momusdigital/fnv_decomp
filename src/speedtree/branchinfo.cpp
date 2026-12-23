@@ -1,6 +1,6 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/speedtree/branchinfo.cpp
 
-struct S_00b3f310_Item
+struct CIdvBezierSpline_View7 // src: XBOX_RETAIL_PDB 0x828439c0 (old: S_00b3f310_Item)
 {
     int unk00;
     int unk04;
@@ -35,7 +35,7 @@ struct S_00b3f310_Item
     int unk78;
     int unk7c;
     int unk80;
-    S_00b3f310_Item();
+    CIdvBezierSpline_View7();
 };
 extern float DAT_01017870;
 extern float DAT_01018f5c;
@@ -44,7 +44,7 @@ extern float DAT_01016248;
 extern float DAT_0101622c;
 extern float DAT_0101e2bc;
 
-struct FUN_00b3f310
+struct SIdvBranchInfo_View // src: XBOX_RETAIL_PDB 0x82845b70 (old: FUN_00b3f310)
 {
     int unk00;
     int unk04;
@@ -69,20 +69,21 @@ struct FUN_00b3f310
     float unk48;
     float unk4c;
     int unk50;
-    S_00b3f310_Item* unk54;
-    S_00b3f310_Item* unk58;
+    CIdvBezierSpline_View7* unk54;
+    CIdvBezierSpline_View7* unk58;
     int unk5c;
-    S_00b3f310_Item* unk60;
-    S_00b3f310_Item* unk64;
-    S_00b3f310_Item* unk68;
-    S_00b3f310_Item* unk6c;
+    CIdvBezierSpline_View7* unk60;
+    CIdvBezierSpline_View7* unk64;
+    CIdvBezierSpline_View7* unk68;
+    CIdvBezierSpline_View7* unk6c;
     int unk70;
-    FUN_00b3f310();
+    SIdvBranchInfo_View();
 };
 
-// Initialises the object's fields to default values and allocates six S_00b3f310_Item instances into the pointer fields.
+// Initialises the object's fields to default values and allocates six CIdvBezierSpline_View7 instances into the pointer fields.
 // @fnv 0x00b3f310
-FUN_00b3f310::FUN_00b3f310()
+// src: XBOX_RETAIL_PDB 0x82845b70
+SIdvBranchInfo_View::SIdvBranchInfo_View()
 {
     unk00 = 6;
     unk04 = 3;
@@ -115,10 +116,10 @@ FUN_00b3f310::FUN_00b3f310()
     unk68 = 0;
     unk6c = 0;
     unk70 = 0;
-    unk58 = new S_00b3f310_Item;
-    unk54 = new S_00b3f310_Item;
-    unk64 = new S_00b3f310_Item;
-    unk6c = new S_00b3f310_Item;
-    unk68 = new S_00b3f310_Item;
-    unk60 = new S_00b3f310_Item;
+    unk58 = new CIdvBezierSpline_View7;
+    unk54 = new CIdvBezierSpline_View7;
+    unk64 = new CIdvBezierSpline_View7;
+    unk6c = new CIdvBezierSpline_View7;
+    unk68 = new CIdvBezierSpline_View7;
+    unk60 = new CIdvBezierSpline_View7;
 }

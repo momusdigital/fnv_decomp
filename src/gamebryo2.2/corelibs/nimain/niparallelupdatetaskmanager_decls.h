@@ -22,10 +22,10 @@ class NiParallelUpdateTaskManager
 };
 
 // The packet has no identities for these menu-state globals and helper.
-extern bool DAT_011dea28;
-extern bool DAT_011dea29;
-extern bool DAT_011dea2b;
-extern Interface* DAT_011d8804;
+extern bool Main_bStaticMenuBG; // src: XBOX_RETAIL_PDB 0x83077df8 (old: DAT_011dea28)
+extern bool Main_bMenuBGReady; // src: XBOX_RETAIL_PDB 0x83077df9 (old: DAT_011dea29)
+extern bool Main_bInMenuMode; // src: XBOX_RETAIL_PDB 0x83077dfb (old: DAT_011dea2b)
+extern Interface* pFaderManager; // src: XBOX_RETAIL_PDB 0x83071688 (old: DAT_011d8804)
 bool StartMenu_MainMenuIsActive();
 
 #endif

@@ -38,7 +38,7 @@ public:
     const char* TESReputation_GetThresholdIcon();
     void DisplayReputationTitleChange();
     void ApplyReputationChange(int type, int amount);
-    void SetReputation_00615580(int type, float value);
+    void SetReputationValue(int type, float value);
     void AddReputationValue(int RepType, float fValue);
     void RemoveReputationExact(int kind, float amount);
     void RemoveReputation(int kind, int amount);

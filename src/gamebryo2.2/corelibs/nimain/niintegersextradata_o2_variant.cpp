@@ -5,40 +5,40 @@
 #include "../../../../include/NiTMallocInterface.h"
 #include "../../../../include/NiTPrimitiveArray.h"
 #include "../../../../include/NiIntegersExtraData.h"
-extern int DAT_010a0c7c;
+extern int NiIntegersExtraData_vftable; // src: EXE 0x010a0c7c (old: DAT_010a0c7c)
 
 // Local until include/NiIntegersExtraData.h supplies the integer-array fields and methods:
 // RTTI identifies vtable 0x010a0c7c as NiIntegersExtraData; the shared header's LoadBinary (0x00c540a0) belongs to BSFurnitureMarker (vtable 0x010c2a94).
 
-extern char const* const g_012043a4_arg1;
+extern char const* const BSWArray_ms_RTTI_arg1;
 
 // @fnv 0x00a99940
 // src: COMMUNITY 0x00a99940
 char const* const* __cdecl NiIntegersExtraData_GetRTTI()
 {
-    return &g_012043a4_arg1;
+    return &BSWArray_ms_RTTI_arg1;
 }
 
 extern "C" void __cdecl NiFreeAlias(void* p);
 // @fnv 0x00a99950
-// src: GUESS 0x00a99950 (confidence: low)
-void NiIntegersExtraData::SetVtableAndProcessState_00a99950()
+// src: XBOX_DEBUG_PDB 0x830e6838
+void NiIntegersExtraData::NiIntegersExtraData_Destructor()
 {
     void* p = m_piValue;
-    *(int*)this = (int)&DAT_010a0c7c;
+    *(int*)this = (int)&NiIntegersExtraData_vftable;
     NiFreeAlias(p);
     m_piValue = 0;
-    NiExtraData::DestroyFields_00a7b300();
+    NiExtraData::NiExtraData_Destructor();
 }
 
 // @fnv 0x00a99980
-// src: EXE 0x00a99980
+// src: XBOX_DEBUG_PDB 0x8398eea0 (was EXE)
 // pdb: NiIntegersExtraData::NiIntegersExtraData | NiIntegersExtraData.obj | debug, call graph, low
 // pdb params: uiSize, piValue
-NiIntegersExtraData* NiIntegersExtraData::NiIntegersExtraData_00a99980(int a, int b)
+NiIntegersExtraData* NiIntegersExtraData::NiIntegersExtraData_Constructor(int a, int b)
 {
-    NiExtraData::FUN_00a7b2e0();
-    *(int*)this = (int)&DAT_010a0c7c;
+    NiExtraData::NiExtraData_Constructor();
+    *(int*)this = (int)&NiIntegersExtraData_vftable;
     m_piValue = 0;
     AssignPointerArray(a, b);
     return this;
@@ -53,8 +53,8 @@ NiExtraData* NiIntegersExtraData_CreateObject()
     NiIntegersExtraData* data = static_cast<NiIntegersExtraData*>(NiIntegersExtraData::operator new(sizeof(NiIntegersExtraData)));
     if (data)
     {
-        data->FUN_00a7b2e0();
-        ((unsigned int*)data)[0] = reinterpret_cast<unsigned int>(&DAT_010a0c7c);
+        data->NiExtraData_Constructor();
+        ((unsigned int*)data)[0] = reinterpret_cast<unsigned int>(&NiIntegersExtraData_vftable);
         data->m_piValue = 0;
         data->m_uiSize = 0;
         return data;
@@ -63,14 +63,15 @@ NiExtraData* NiIntegersExtraData_CreateObject()
 }
 
 // @fnv 0x00a99a50
+// src: XBOX_RETAIL_PDB 0x828673d0
 // pdb: NiIntegersExtraData::`scalar deleting destructor' | BSWArray.obj | retail, vtable slot, high
 // pdb params: this
-NiIntegersExtraData* NiIntegersExtraData::FUN_00a99a50(int flag)
+NiIntegersExtraData* NiIntegersExtraData::ScalarDeletingDestructor(int flag)
 {
-    *(int*)this = (int)&DAT_010a0c7c;
+    *(int*)this = (int)&NiIntegersExtraData_vftable;
     NiFreeAlias(m_piValue);
     m_piValue = 0;
-    NiExtraData::DestroyFields_00a7b300();
+    NiExtraData::NiExtraData_Destructor();
     if (flag & 1)
         operator delete(this, 0x14);
     return this;
@@ -103,11 +104,11 @@ bool NiIntegersExtraData::IsEqual_00a998e0(NiIntegersExtraData* pObject)
 
 void* __cdecl _NiMalloc(unsigned int);
 // @fnv 0x00a99870
-// src: XBOX_PDB 0x00a99870
+// src: XBOX_RETAIL_PDB 0x82c2c830 (was XBOX_PDB)
 // pdb: NiIntegersExtraData::CopyMembers | NiIntegersExtraData.obj | debug, call graph, medium
 // pdb params: pDest, kCloning
 // pdb locals: i
-void NiIntegersExtraData::CopyMembers_00a99870(NiIntegersExtraData* pDest, void* pCloning)
+void NiIntegersExtraData::NiIntegersExtraData_CopyMembers(NiIntegersExtraData* pDest, void* pCloning)
 {
     NiExtraData::CopyMembers_00a7b330(pDest, pCloning);
     if (m_piValue && m_uiSize > 0)
@@ -158,7 +159,7 @@ char* CreateDebugString(const char* pcText);
 char* CreateDebugString(const char* pcPrefix, unsigned int uiValue);
 char* CreateDebugString(const char* pcPrefix, int iValue);
 
-extern const char* g_011f5f24;
+extern const char* NiIntegersExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107420 (old: g_011f5f24)
 
 // @fnv 0x00a99b20
 // pdb: NiIntegersExtraData::GetViewerStrings | NiIntegersExtraData.obj | retail, string-set bridge, high
@@ -167,20 +168,20 @@ extern const char* g_011f5f24;
 void NiIntegersExtraData::GetViewerStrings(NiViewerStringsArray* pStrings)
 {
     BaseGetViewerStrings(pStrings);
-    pStrings->Add(CreateDebugString(g_011f5f24));
+    pStrings->Add(CreateDebugString(NiIntegersExtraData_ms_RTTI));
     pStrings->Add(CreateDebugString("m_uiSize", m_uiSize));
     for (unsigned int i = 0; i < m_uiSize; i++)
         pStrings->Add(CreateDebugString("m_piValue[i]", m_piValue[i]));
 }
 
 // @fnv 0x00a999b0
-// src: XBOX_PDB 0x00a999b0
+// src: XBOX_RETAIL_PDB 0x82c2c970 (was XBOX_PDB)
 // pdb: NiIntegersExtraData::CreateClone | NiIntegersExtraData.obj | retail, vtable slot, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiExtraData* NiIntegersExtraData::CreateClone_00a999b0(void* kCloning)
+NiExtraData* NiIntegersExtraData::CreateClone(void* kCloning)
 {
     NiIntegersExtraData* pkClone = new NiIntegersExtraData;
-    CopyMembers_00a99870(pkClone, kCloning);
+    NiIntegersExtraData_CopyMembers(pkClone, kCloning);
     return pkClone;
 }

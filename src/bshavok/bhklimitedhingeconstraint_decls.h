@@ -2,7 +2,7 @@
 #ifndef BHKLIMITEDHINGECONSTRAINT_DECLS_H
 #define BHKLIMITEDHINGECONSTRAINT_DECLS_H
 
-extern float DAT_01267e30;
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 void bhkConvexShape_CopyCinfo();
 
 // bhkLimitedHingeVector_bhklimitedhingeconstraint_decls: local type (was include/bhkLimitedHingeVector_bhklimitedhingeconstraint_decls.h, which had no evidence of one real class); its methods are 0x004b4db0 bhkVector4::operator=
@@ -42,11 +42,11 @@ class bhkLimitedHingeOutput
 
 inline const float* bhkLimitedHingeConstraint::GetFirst() const
 {
-    return this && phkObject ? (const float*)((const char*)phkObject + 0x20) : &DAT_01267e30;
+    return this && phkObject ? (const float*)((const char*)phkObject + 0x20) : &hkVector4Zero;
 }
 
 inline const float* bhkLimitedHingeConstraint::GetSecond() const
 {
-    return this && phkObject ? (const float*)((const char*)phkObject + 0x30) : &DAT_01267e30;
+    return this && phkObject ? (const float*)((const char*)phkObject + 0x30) : &hkVector4Zero;
 }
 #endif

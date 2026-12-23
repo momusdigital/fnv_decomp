@@ -51,18 +51,18 @@ struct ObjArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    __declspec(nothrow) void FUN_0096ad30(unsigned int uiMaxSize);
+    __declspec(nothrow) void NiTArray_SetSize_2(unsigned int uiMaxSize);
     __declspec(nothrow) void FUN_0096ae90(unsigned int uiIndex, NiObject* const& element);
     void Add(NiObject* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
+            NiTArray_SetSize_2(uiIndex + m_usGrowBy);
         FUN_0096ae90(uiIndex, element);
     }
 };
 
-struct FUN_00c2ba10_class
+struct NiPSysEmitterDeclinationCtlr_View2 // src: XBOX_RETAIL_PDB 0x82889a88 (old: FUN_00c2ba10_class)
 {
     __declspec(nothrow) void NiPSysModifierFloatCtlr_GetViewerStrings(ObjArray* arr);
     void NiPSysEmitterDeclinationCtlr_GetViewerStrings(ObjArray* pkStrings);
@@ -72,7 +72,7 @@ struct FUN_00c2ba10_class
 // src: XBOX_PDB 0x00c2ba10
 // pdb: NiPSysEmitterDeclinationCtlr::GetViewerStrings | NiPSysEmitterDeclinationCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
-void FUN_00c2ba10_class::NiPSysEmitterDeclinationCtlr_GetViewerStrings(ObjArray* pkStrings)
+void NiPSysEmitterDeclinationCtlr_View2::NiPSysEmitterDeclinationCtlr_GetViewerStrings(ObjArray* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
     NiObject* obj = NiViewerStrings_NiGetViewerString_Title(NiPSysEmitterDeclinationCtlr_ms_RTTI);
@@ -100,26 +100,26 @@ struct S_00c2b9c0_Base
     virtual void vf0() throw();
     static void* operator new(unsigned int n) throw();
 };
-struct S_00c2b9c0_Obj : S_00c2b9c0_Base
+struct NiPSysEmitterDeclinationCtlr_View3 : S_00c2b9c0_Base // src: EXE 0x010bfc54 (old: S_00c2b9c0_Obj)
 {
-    S_00c2b9c0_Obj() throw()
+    NiPSysEmitterDeclinationCtlr_View3() throw()
     {}
     virtual void vf0() throw();
 };
-struct FUN_00c2b9c0_class
+struct NiPSysEmitterDeclinationCtlr_View // src: XBOX_RETAIL_PDB 0x82889a28 (confidence: medium) (old: FUN_00c2b9c0_class)
 {
     void FUN_00c32de0(S_00c2b9c0_Base* obj, unsigned int a) throw();
     S_00c2b9c0_Base* CreateObject(unsigned int a) throw();
 };
-// Allocates a new S_00c2b9c0_Obj, initializes it via FUN_00c32de0 with a, and returns it as S_00c2b9c0_Base.
+// Allocates a new NiPSysEmitterDeclinationCtlr_View3, initializes it via FUN_00c32de0 with a, and returns it as S_00c2b9c0_Base.
 // @fnv 0x00c2b9c0
 // pdb: NiPSysEmitterDeclinationCtlr::CreateClone | NiPSysEmitterDeclinationCtlr.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysEmitterDeclinationCtlr::IsEqual
 // pdb params: kCloning
 // pdb locals: pkObject
-S_00c2b9c0_Base* FUN_00c2b9c0_class::CreateObject(unsigned int a) throw()
+S_00c2b9c0_Base* NiPSysEmitterDeclinationCtlr_View::CreateObject(unsigned int a) throw()
 {
-    S_00c2b9c0_Base* p = new S_00c2b9c0_Obj;
+    S_00c2b9c0_Base* p = new NiPSysEmitterDeclinationCtlr_View3;
     FUN_00c32de0(p, a);
     return p;
 }

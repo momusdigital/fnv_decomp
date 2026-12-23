@@ -81,18 +81,19 @@ struct GlobalObjX
 {
     int x;
 };
-extern GlobalObjX g_011f401c_arg1;
+extern GlobalObjX NiBSplineCompFloatInterpolator_ms_RTTI_arg1;
 // @fnv 0x00a50b70
 // src: COMMUNITY 0x00a50b70
 GlobalObjX* NiBSplineFloatInterpolator_GetRTTI()
 {
-    return &g_011f401c_arg1;
+    return &NiBSplineCompFloatInterpolator_ms_RTTI_arg1;
 }
 
 void __fastcall DestroyBSplineInterpolator(NiBSplineInterpolator* self, int);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00a50b80
-void* __fastcall FUN_00a50b80(void* self, int, unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82bbd078
+void* __fastcall NiBSplineFloatInterpolator_ScalarDeletingDestructor(void* self, int, unsigned int flags)
 {
     (((ThisCallStub*)static_cast<NiBSplineInterpolator*>(self))->*MemberCall<void (ThisCallStub::*)()>(DestroyBSplineInterpolator))();
     if (flags & 1)
@@ -103,7 +104,7 @@ void* __fastcall FUN_00a50b80(void* self, int, unsigned int flags)
 void __fastcall NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, int, int, int);
 void __fastcall NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator* pkDest, int, NiBSplineInterpolator* object,
                                        CloningProcess& cloning);
-extern int DAT_010997f4;
+extern int NiBSplineFloatInterpolator_vftable; // src: EXE 0x010997f4 (old: DAT_010997f4)
 // Allocates a new object, initialises it, copies the float value and handle from this, and returns the clone.
 // @fnv 0x00a50c20
 // pdb: NiBSplineFloatInterpolator::CreateClone | NiBSplineFloatInterpolator.obj | retail, object-file run extension, low
@@ -115,7 +116,7 @@ NiBSplineFloatInterpolator* __fastcall CloneFloatInterpolator(NiBSplineFloatInte
     if (pkObject)
     {
         (((ThisCallStub*)pkObject)->*MemberCall<void (ThisCallStub::*)(int, int)>(NiBSplineInterpolator_ctor))(0, 0);
-        *(void**)pkObject = (void*)&DAT_010997f4;
+        *(void**)pkObject = (void*)&NiBSplineFloatInterpolator_vftable;
         pkObject->m_kFloatCPHandle = 0xffff;
     }
     else
@@ -130,18 +131,19 @@ NiBSplineFloatInterpolator* __fastcall CloneFloatInterpolator(NiBSplineFloatInte
 
 void __fastcall GetBSplineInterpolatorStrings(NiBSplineInterpolator* self, int, StrArr* strings);
 
-char* __cdecl _FUN_00a7d330(char const* value);
-char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
-char* __cdecl NiGetViewerString_00a7d510(char const* name, char const* value);
+char* __cdecl NiGetViewerString_2(char const* value);
+char* __cdecl NiGetViewerString_9(char const* name, float value);
+char* __cdecl NiGetViewerString_8(char const* name, char const* value);
 
 // @fnv 0x00a50d30
+// src: XBOX_RETAIL_PDB 0x82bbd320
 // pdb: NiBSplineFloatInterpolator::GetViewerStrings | NiBSplineFloatInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall SerializeToStrings(NiBSplineFloatInterpolator* self, int, StrArr* strings)
+void __fastcall NiBSplineFloatInterpolator_GetViewerStrings(NiBSplineFloatInterpolator* self, int, StrArr* strings)
 {
     (((ThisCallStub*)self)->*MemberCall<void (ThisCallStub::*)(StrArr*)>(GetBSplineInterpolatorStrings))(strings);
 
-    char* value = _FUN_00a7d330(reinterpret_cast<char const*>(g_011f401c_arg1.x));
+    char* value = NiGetViewerString_2(reinterpret_cast<char const*>(NiBSplineCompFloatInterpolator_ms_RTTI_arg1.x));
 
     unsigned int index = strings->m_usSize;
     if (index >= strings->m_usMaxSize)
@@ -149,7 +151,7 @@ void __fastcall SerializeToStrings(NiBSplineFloatInterpolator* self, int, StrArr
 
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_00a7d550("m_fFloatValue", self->m_fFloatValue);
+    value = NiGetViewerString_9("m_fFloatValue", self->m_fFloatValue);
 
     index = strings->m_usSize;
     if (index >= strings->m_usMaxSize)
@@ -157,7 +159,7 @@ void __fastcall SerializeToStrings(NiBSplineFloatInterpolator* self, int, StrArr
 
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_00a7d510("m_kFloatCPHandle", reinterpret_cast<char const*>(self->m_kFloatCPHandle));
+    value = NiGetViewerString_8("m_kFloatCPHandle", reinterpret_cast<char const*>(self->m_kFloatCPHandle));
 
     index = strings->m_usSize;
     if (index >= strings->m_usMaxSize)
@@ -213,14 +215,14 @@ void __fastcall SaveFloatInterpolator(NiBSplineFloatInterpolator* self, int, NiS
 
 #include <windows.h>
 
-extern int DAT_0109ae8c;
+extern int NiBSplineInterpolator_vftable; // src: EXE 0x0109ae8c (old: DAT_0109ae8c)
 void __fastcall DestroyInterpolator(NiInterpolator* self, int);
 
 // @fnv 0x00a57f80
 // pdb: NiBSplineInterpolator::~NiBSplineInterpolator | NiBSplineInterpolator.obj | retail, call graph (shared callers), medium
 void __fastcall DestroyBSplineInterpolator(NiBSplineInterpolator* self, int)
 {
-    *(void* volatile*)self = (void*)&DAT_0109ae8c;
+    *(void* volatile*)self = (void*)&NiBSplineInterpolator_vftable;
     NiBSplineBasisData* second = *(NiBSplineBasisData* volatile*)&self->m_spBasisData.m_pObject;
     if (second != 0)
     {

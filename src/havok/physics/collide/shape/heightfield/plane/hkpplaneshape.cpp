@@ -37,9 +37,9 @@ __forceinline void Vec4::operator=(const Vec4& v)
     m_vComponents = v.m_vComponents;
 }
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(void*, void*, void*, float, int);
+void __cdecl hkAabbUtil_calcAabb_4(void*, void*, void*, float, int);
 
-struct FUN_00d552c0_StandIn
+struct hkpPlaneShape_View3 // src: XBOX_RETAIL_PDB 0x82a42ef8 (confidence: medium) (old: FUN_00d552c0_StandIn)
 {
     void hkpPlaneShape_getAabbImpl(void*, float, int);
 };
@@ -47,12 +47,12 @@ struct FUN_00d552c0_StandIn
 // Forwards param1, the objects at offsets 0x30 and 0x20 of this, param2 and param3 to FUN_00d26230.
 // @fnv 0x00d552c0
 // src: HAVOK_LIB 0x00d552c0
-void FUN_00d552c0_StandIn::hkpPlaneShape_getAabbImpl(void* param1, float param2, int param3)
+void hkpPlaneShape_View3::hkpPlaneShape_getAabbImpl(void* param1, float param2, int param3)
 {
-    hkAabbUtil_calcAabb_00d26230(param1, (void*)((char*)this + 0x30), (void*)((char*)this + 0x20), param2, param3);
+    hkAabbUtil_calcAabb_4(param1, (void*)((char*)this + 0x30), (void*)((char*)this + 0x20), param2, param3);
 }
 
-extern const hkClass g_01269b84;
+extern const hkClass hkpHeightFieldShapeClass; // src: XBOX_RETAIL_PDB 0x83100104 (old: g_01269b84)
 
 class hkObjectD54F : public hkReferencedObject
 {
@@ -64,7 +64,7 @@ class hkObjectD54F : public hkReferencedObject
 // src: XBOX_PDB 0x00d54f80
 void hkObjectD54F::hkpPlaneShape_calcContentStatistics(hkStatisticsCollector* pkCollector, const hkClass* pkClass) const
 {
-    hkReferencedObject::calcContentStatistics(pkCollector, &g_01269b84);
+    hkReferencedObject::calcContentStatistics(pkCollector, &hkpHeightFieldShapeClass);
 }
 
 struct __declspec(align(16)) Vector4D54F90
@@ -105,7 +105,7 @@ struct CollectorD54F90
     float m_fEarlyOutHitFraction;
 };
 void __stdcall hkVector4_setMul3(const void* pkTransform, Vector4D54F90& kNormal);
-struct ShapeD54F90
+struct hkpPlaneShape_View4 // src: XBOX_RETAIL_PDB 0x82a42ba8 (old: ShapeD54F90)
 {
     virtual void v00();
     virtual void v04();
@@ -125,7 +125,7 @@ struct ShapeD54F90
 // pdb: hkpPlaneShape::castRayWithCollectorImpl | hkpPlaneShape.obj | retail, upstream name already matches, high
 // pdb params: inputLocal, cdBody, collector
 // pdb locals: results, assertBuf, ostr
-void ShapeD54F90::hkpPlaneShape_castRayWithCollectorImpl(const RayCastInputD54F90& inputLocal, const CdBodyD54F90& cdBody,
+void hkpPlaneShape_View4::hkpPlaneShape_castRayWithCollectorImpl(const RayCastInputD54F90& inputLocal, const CdBodyD54F90& cdBody,
                                CollectorD54F90& collector) const
 {
     RayCastOutputD54F90 kOutput;
@@ -138,7 +138,7 @@ void ShapeD54F90::hkpPlaneShape_castRayWithCollectorImpl(const RayCastInputD54F9
     }
 }
 
-extern char DAT_010d0e18;
+extern char hkpPlaneShape_vftable; // src: EXE 0x010d0e18 (old: DAT_010d0e18)
 extern LocalM128 DAT_010c71d0;
 
 struct PlaneShape_00d551d0 : hkpPlaneShape
@@ -153,7 +153,7 @@ PlaneShape_00d551d0* PlaneShape_00d551d0::hkpPlaneShape_hkpPlaneShape(const hkVe
 {
     m_userData = 0;
     *(unsigned int*)&m_type = 0x1c;
-    *(void**)this = &DAT_010d0e18;
+    *(void**)this = &hkpPlaneShape_vftable;
     m_referenceCount = 1;
     *(LocalM128*)&m_plane = *(const LocalM128*)&p;
     *(LocalM128*)&m_aabbCenter = _mm_mul_ps(_mm_add_ps(*(const LocalM128*)&box[1], *(const LocalM128*)&box[0]), DAT_010c71d0);
@@ -190,15 +190,16 @@ struct PlaneShapeBase : PlaneReference
     PlaneShapeBase(unsigned int shapeType) : userData(0), type(shapeType)
     {}
 };
-struct FUN_00d55240 : PlaneShapeBase
+struct hkpPlaneShape_View : PlaneShapeBase // src: EXE 0x010d0e18 (old: FUN_00d55240)
 {
     PlaneVector plane, centerVector, extentVector;
-    FUN_00d55240(const PlaneVector& normal, const PlaneVector& center, const PlaneVector& extents);
-    virtual ~FUN_00d55240();
+    hkpPlaneShape_View(const PlaneVector& normal, const PlaneVector& center, const PlaneVector& extents);
+    virtual ~hkpPlaneShape_View();
 };
 // Initialises a plane shape with the given normal, center and extents, computing the plane offset as the negative dot of normal and center.
 // @fnv 0x00d55240
-FUN_00d55240::FUN_00d55240(const PlaneVector& normal, const PlaneVector& center, const PlaneVector& extents)
+// src: XBOX_RETAIL_PDB 0x82a42e88
+hkpPlaneShape_View::hkpPlaneShape_View(const PlaneVector& normal, const PlaneVector& center, const PlaneVector& extents)
     : PlaneShapeBase(28)
 {
     plane.value = normal.value;

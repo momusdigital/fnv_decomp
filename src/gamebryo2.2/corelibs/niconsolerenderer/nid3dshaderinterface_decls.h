@@ -99,8 +99,8 @@ class Program : public NiMemObject
 {
   public:
     unsigned char data[28];
-    Program* FUN_00e93ad0();
+    Program* NiD3DShaderProgramFactory_Constructor();
 };
-extern Direct3DDeviceInterface* DAT_0126f99c;
+extern Direct3DDeviceInterface* NiD3DTextureStageGroup_ms_pkD3DRenderState; // src: XBOX_RETAIL_PDB 0x8308d484 (old: DAT_0126f99c)
 extern Program* NiD3DShaderProgramFactory_ms_pkFactory; // src: XBOX_RETAIL_PDB 0x0126fa10 (old: DAT_0126fa10)
 #endif

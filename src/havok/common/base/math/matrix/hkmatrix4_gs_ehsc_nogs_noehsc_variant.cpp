@@ -123,7 +123,7 @@ __forceinline void hkMatrix4::setMulAffine(const hkMatrix4& a, const hkMatrix4& 
 }
 
 // src: GUESS 0x00de88a0 (confidence: low)
-void hkMatrix4::ProcessAndReturnValue_00de88a0(const hkSimdReal& s, const hkMatrix4& m)
+void hkMatrix4::hkMatrix4_setMul_2(const hkSimdReal& s, const hkMatrix4& m)
 {
     m_col0.setMul4(s, m.m_col0);
     m_col1.setMul4(s, m.m_col1);
@@ -132,7 +132,7 @@ void hkMatrix4::ProcessAndReturnValue_00de88a0(const hkSimdReal& s, const hkMatr
 }
 
 // src: GUESS 0x00de8910 (confidence: low)
-int hkMatrix4::UpdateState_00de8910(float epsilon)
+int hkMatrix4::hkMatrix4_invert(float epsilon)
 {
     hkMatrix4& m = *this;
 
@@ -175,15 +175,15 @@ int hkMatrix4::UpdateState_00de8910(float epsilon)
     inv(3, 3) = m(2, 0) * a3 - m(2, 1) * a1 + m(2, 2) * a0;
 
     hkSimdReal invDet(1.0f / det);
-    ProcessAndReturnValue_00de88a0(invDet, inv);
+    hkMatrix4_setMul_2(invDet, inv);
     return 0;
 }
 
 // @fnv 0x00de9140
-// src: GUESS 0x00de9140 (confidence: low)
-void hkMatrix4::UpdateFields_00de9140(const hkMatrix4& a, const hkMatrix4& b)
+// src: XBOX_RETAIL_PDB 0x82aee798
+void hkMatrix4::setMulInverseAffine(const hkMatrix4& a, const hkMatrix4& b)
 {
     hkMatrix4 bInv = b;
-    bInv.UpdateState_00de8910(1.192092896e-07f);
+    bInv.hkMatrix4_invert(1.192092896e-07f);
     setMulAffine(a, bInv);
 }

@@ -64,14 +64,14 @@ int __stdcall Object_Return0x30(int a1, int a2)
     return 0x30;
 }
 
-extern "C" int DAT_01268940;
+extern "C" int hkpConvexShapeClass; // src: XBOX_RETAIL_PDB 0x830fefc0 (old: DAT_01268940)
 
 void __cdecl hkReferencedObject_calcContentStatistics(int collector, int* cls);
 
 // @fnv 0x00c9db60
 // src: HAVOK_SRC 0x00c9db60
 void __cdecl hkpBoxShape_calcContentStatistics(int a, int* b) {
-    return hkReferencedObject_calcContentStatistics(a, &DAT_01268940);
+    return hkReferencedObject_calcContentStatistics(a, &hkpConvexShapeClass);
 }
 
 void __cdecl ComputeAabbFromTransform(const hkTransform& transform, const hkVector4& halfExtents, hkReal tolerance, hkAabb& out);
@@ -83,7 +83,7 @@ void __thiscall hkpBoxShape::GetAabb(const hkTransform& transform, hkReal tolera
     ComputeAabbFromTransform(transform, m_halfExtents, m_radius + tolerance, out);
 }
 
-extern void* DAT_010c70b4;
+extern void* hkpBoxShape_vftable; // src: EXE 0x010c70b4 (old: DAT_010c70b4)
 
 // @fnv 0x00c9ddb0
 // pdb: hkpBoxShape::hkpBoxShape | hkpBoxShape.obj | debug, call graph, medium
@@ -95,7 +95,7 @@ hkpBoxShape* hkpBoxShape::SetExtentsAndRadius(const hkVector4& extents, float ra
     m_referenceCount = 1;
     m_userData = 0;
     *reinterpret_cast<int*>(&m_type) = 4;
-    *reinterpret_cast<void**>(this) = &DAT_010c70b4;
+    *reinterpret_cast<void**>(this) = &hkpBoxShape_vftable;
     memcpy(&m_halfExtents, &extents, sizeof(m_halfExtents));
 
     float smaller = m_halfExtents.x < m_halfExtents.y ? m_halfExtents.x : m_halfExtents.y;

@@ -27,7 +27,7 @@ struct CB1BC0Pair
     CB1BC0Key key;
     CB1BC0Key val;
 };
-struct CB1BC0Map
+struct hkMapBase_View2 // src: XBOX_RETAIL_PDB 0x82985540 (old: CB1BC0Map)
 {
     CB1BC0Pair* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -230,11 +230,11 @@ struct __declspec(align(16)) FNVRec_0f10
 void __cdecl SortRecordsByKey(FNVRec_0f10* arr, int n);
 
 // @fnv 0x00da0f10
-// src: GUESS 0x00da0f10 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a96980
 // pdb: `anonymous namespace'::hkWeldVertices | hkGeometryUtils.obj | retail, object-file run extension, low
 // pdb params: vertsIn, uniqueVerts, remap, tolerance
 // pdb locals: terminator, halfTol, aabb, currentPos
-void __cdecl hkMemoryRouter_getInstance_ProcessEntries_00da0f10(FNVCloud_0f10* cloud, AudioStream* out, AudioStream* idx, float radius)
+void __cdecl hkWeldVertices(FNVCloud_0f10* cloud, AudioStream* out, AudioStream* idx, float radius)
 {
     int n = cloud->m_uiItemCount;
     FNVRouter_0f10* r = (FNVRouter_0f10*)hkMemoryRouter_getInstance();

@@ -112,12 +112,12 @@ struct ConstraintVisualizer
     void hkpConstraintDrawer_updateCommonParameters(hkpConstraintInstance* constraint, hkTransform& refLocalToWorld, hkTransform& attLocalToWorld);
     void hkpConstraintDrawer_drawPivots(int id, int tag);
     void hkpConstraintDrawer_drawBodyFrames(int id, int tag);
-    void ProcessEntries_00de6550(hkpConstraintInstance* constraint, hkDebugDisplayHandler* displayHandler, int id, int tag);
+    void hkpPulleyDrawer_drawConstraint(hkpConstraintInstance* constraint, hkDebugDisplayHandler* displayHandler, int id, int tag);
 };
 
 // @fnv 0x00de6550
-// src: GUESS 0x00de6550 (confidence: low)
-void ConstraintVisualizer::ProcessEntries_00de6550(hkpConstraintInstance* constraint, hkDebugDisplayHandler* displayHandler, int id,
+// src: XBOX_RETAIL_PDB 0x82aebc68
+void ConstraintVisualizer::hkpPulleyDrawer_drawConstraint(hkpConstraintInstance* constraint, hkDebugDisplayHandler* displayHandler, int id,
                                    int tag)
 {
     hkpPulleyConstraintData* pulley = static_cast<hkpPulleyConstraintData*>(constraint->m_data);
@@ -126,8 +126,8 @@ void ConstraintVisualizer::ProcessEntries_00de6550(hkpConstraintInstance* constr
         hkTransform refLocalToWorld;
         hkTransform attLocalToWorld;
         hkpConstraintDrawer_updateCommonParameters(constraint, refLocalToWorld, attLocalToWorld);
-        m_vVectorAtOffset50.setTransformedPos_00c7f640(refLocalToWorld, pulley->m_kTranslationB);
-        m_vVectorAtOffset40.setTransformedPos_00c7f640(attLocalToWorld, pulley->m_kTranslationA);
+        m_vVectorAtOffset50.hkVector4_setTransformedPos(refLocalToWorld, pulley->m_kTranslationB);
+        m_vVectorAtOffset40.hkVector4_setTransformedPos(attLocalToWorld, pulley->m_kTranslationA);
     }
     hkpConstraintDrawer_drawPivots(id, tag);
     hkpConstraintDrawer_drawBodyFrames(id, tag);

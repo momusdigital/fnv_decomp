@@ -45,14 +45,14 @@ struct RefObj
     virtual void vf4();
     long refCount;
 };
-void __fastcall FUN_00a6d290(void*);
+void __fastcall NiTimeController_Destructor(void*);
 struct Unknown
 {
-    void ReleaseReference_00a360d0();
+    void NiSingleInterpController_Destructor();
 };
 // @fnv 0x00a360d0
-// src: GUESS 0x00a360d0 (confidence: medium)
-void Unknown::ReleaseReference_00a360d0()
+// src: XBOX_RETAIL_PDB 0x828821e0 (confidence: medium)
+void Unknown::NiSingleInterpController_Destructor()
 {
     RefObj* p = *(RefObj**)((char*)this + 0x34);
     if (p)
@@ -60,7 +60,7 @@ void Unknown::ReleaseReference_00a360d0()
         if (InterlockedDecrement(&p->refCount) == 0)
             p->vf4();
     }
-    FUN_00a6d290(this);
+    NiTimeController_Destructor(this);
 }
 
 struct FakeTransformController : NiSingleInterpController
@@ -89,12 +89,13 @@ int* __cdecl NiBlendAccumTransformInterpolator_GetRTTI()
 
 void __fastcall NiBlendAccumTransformInterpolator_dtor(void*);
 void __cdecl _delete(void*, unsigned int);
-struct S_00a36490
+struct NiBlendAccumTransformInterpolator_View // src: XBOX_RETAIL_PDB 0x82b99ec8 (old: S_00a36490)
 {
-    void* __thiscall FUN_00a36490(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00a36490
-void* __thiscall S_00a36490::FUN_00a36490(unsigned int flag)
+// src: XBOX_RETAIL_PDB 0x82b99ec8
+void* __thiscall NiBlendAccumTransformInterpolator_View::ScalarDeletingDestructor(unsigned int flag)
 {
     NiBlendAccumTransformInterpolator_dtor(this);
     if (flag & 1)
@@ -102,27 +103,27 @@ void* __thiscall S_00a36490::FUN_00a36490(unsigned int flag)
     return this;
 }
 
-extern "C" void* g_011f36ec;
+extern "C" void* NiTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c7c (old: g_011f36ec)
 
 // @fnv 0x00a36580
 // src: COMMUNITY 0x00a36580
 void* __cdecl NiTransformController_GetRTTI()
 {
-    return &g_011f36ec;
+    return &NiTransformController_ms_RTTI;
 }
 
 namespace fnv_00a36840 {
-void __stdcall FUN_00a390a0(StrArr*);
+void __stdcall NiSingleInterpController_GetViewerStrings(StrArr*);
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-extern const char* g_011f36ec;
+extern const char* NiTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c7c (old: g_011f36ec)
 // @fnv 0x00a36840
 // src: XBOX_PDB 0x00a36840
 // pdb: NiTransformController::GetViewerStrings | NiTransformController.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiTransformController_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a390a0(pkStrings);
-    char* pszString = NiViewerStrings_NiGetViewerString_Title(g_011f36ec);
+    NiSingleInterpController_GetViewerStrings(pkStrings);
+    char* pszString = NiViewerStrings_NiGetViewerString_Title(NiTransformController_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
@@ -143,7 +144,7 @@ __forceinline NiQuaternion::NiQuaternion()
 {}
 __forceinline NiQuatTransform::NiQuatTransform()
 {}
-struct S00a36100
+struct NiTransformController_View3 // src: XBOX_RETAIL_PDB 0x82b99af0 (old: S00a36100)
 {
     char _pad[0x2c];
     NiAVObject* m_spReferencedObject;
@@ -156,7 +157,7 @@ struct S00a36100
 // pdb: NiTransformController::CreatePoseInterpolator | NiTransformController.obj | retail, upstream name already matches, high
 // pdb params: usIndex
 // pdb locals: kTransform, pkTarget, kRotate
-NiTransformInterpolator* S00a36100::NiTransformController_CreatePoseInterpolator(unsigned short usIndex)
+NiTransformInterpolator* NiTransformController_View3::NiTransformController_CreatePoseInterpolator(unsigned short usIndex)
 {
     NiAVObject* pkTarget = m_spReferencedObject;
     NiQuaternion kRotate;
@@ -169,24 +170,24 @@ NiTransformInterpolator* S00a36100::NiTransformController_CreatePoseInterpolator
     return new NiTransformInterpolator(kTransform);
 }
 
-struct FUN_00a2f8a0_Holder
+struct BSMultiTargetTreadTransfController_View5 // src: XBOX_DEBUG_PDB 0x83869e80 (old: FUN_00a2f8a0_Holder)
 {
     void BSMultiTargetTreadTransfController_CopyMembers(NiInterpController* pkDest, CloningProcess& kCloning);
 };
 
-struct FUN_00a38ef0_Class : NiInterpController
+struct NiSingleInterpController_View3 : NiInterpController // src: XBOX_RETAIL_PDB 0x82b9a628 (old: FUN_00a38ef0_Class)
 {
     NiInterpolator* m_spControllerInterpolator;
-    void NiSingleInterpController_CopyMembers(FUN_00a38ef0_Class* pkDest, CloningProcess& kCloning);
+    void NiSingleInterpController_CopyMembers(NiSingleInterpController_View3* pkDest, CloningProcess& kCloning);
 };
 
 // @fnv 0x00a38ef0
 // src: GAMEBRYO_LIB 0x00a38ef0
 // pdb: NiSingleInterpController::CopyMembers | NiSingleInterpController.obj | retail, upstream name already matches, high
 // pdb params: pkDest, kCloning
-void FUN_00a38ef0_Class::NiSingleInterpController_CopyMembers(FUN_00a38ef0_Class* pkDest, CloningProcess& kCloning)
+void NiSingleInterpController_View3::NiSingleInterpController_CopyMembers(NiSingleInterpController_View3* pkDest, CloningProcess& kCloning)
 {
-    ((FUN_00a2f8a0_Holder*)this)->BSMultiTargetTreadTransfController_CopyMembers(pkDest, kCloning);
+    ((BSMultiTargetTreadTransfController_View5*)this)->BSMultiTargetTreadTransfController_CopyMembers(pkDest, kCloning);
 
     if (m_spControllerInterpolator != 0)
     {
@@ -205,26 +206,26 @@ void FUN_00a38ef0_Class::NiSingleInterpController_CopyMembers(FUN_00a38ef0_Class
     }
 }
 
-extern int DAT_0109687c;
+extern int NiTransformController_vftable; // src: EXE 0x0109687c (old: DAT_0109687c)
 struct NiTimeController_Call
 {
     void SetControllerActive();
 };
-struct S_00a36560
+struct NiTransformController_View4 // src: XBOX_RETAIL_PDB 0x82b9a098 (old: S_00a36560)
 {
     void* NiTransformController_NiTransformController();
 };
 // @fnv 0x00a36560
 // src: EXE 0x00a36560
 // pdb: NiTransformController::NiTransformController | NiTransformController.obj | retail, upstream name already matches, high
-void* S_00a36560::NiTransformController_NiTransformController()
+void* NiTransformController_View4::NiTransformController_NiTransformController()
 {
     ((NiTimeController_Call*)this)->SetControllerActive();
-    *(void**)this = &DAT_0109687c;
+    *(void**)this = &NiTransformController_vftable;
     return this;
 }
 
-extern int DAT_01096694;
+extern int BSMultiTargetTreadTransfController_vftable; // src: EXE 0x01096694 (old: DAT_01096694)
 struct NiSingleInterpControllerBase
 {
     int unk00;
@@ -242,29 +243,30 @@ struct NiSingleInterpControllerBase
     int unk30;
     NiSingleInterpControllerBase();
 };
-struct FUN_00a35a80_Obj
+struct BSMultiTargetTreadTransfController_View8 // src: XBOX_RETAIL_PDB 0x82b9eb70 (old: FUN_00a35a80_Obj)
 {
     void BSMultiTargetTreadTransfController_AllocateStorage(int usCount, int ausLinkCount);
 };
-struct FUN_00a36070 : NiSingleInterpControllerBase
+struct BSMultiTargetTreadTransfController_View11 : NiSingleInterpControllerBase // src: XBOX_RETAIL_PDB 0x82b9f260 (old: FUN_00a36070)
 {
     void* m_spControllerInterpolator;
     unsigned short unk38;
     int unk3c;
     unsigned short unk40;
-    FUN_00a36070(int a1, int a2);
+    BSMultiTargetTreadTransfController_View11(int a1, int a2);
 };
 // @fnv 0x00a36070
+// src: XBOX_RETAIL_PDB 0x82b9f260
 // pdb: NiTransformController::SaveBinary | NiTransformController.obj | debug, object-file run extension, low
 // pdb params: kStream
-FUN_00a36070::FUN_00a36070(int a1, int a2)
+BSMultiTargetTreadTransfController_View11::BSMultiTargetTreadTransfController_View11(int a1, int a2)
 {
     m_spControllerInterpolator = 0;
     unk38 = 0;
     unk3c = 0;
-    *(int**)this = &DAT_01096694;
+    *(int**)this = &BSMultiTargetTreadTransfController_vftable;
     unk40 = 0;
-    ((FUN_00a35a80_Obj*)this)->BSMultiTargetTreadTransfController_AllocateStorage(a1, a2);
+    ((BSMultiTargetTreadTransfController_View8*)this)->BSMultiTargetTreadTransfController_AllocateStorage(a1, a2);
 }
 
 extern double DAT_010241b0;
@@ -284,7 +286,7 @@ struct V3
     float f2;
 };
 
-struct FUN_00a364b0_cls
+struct NiTransformInterpolator_View3 // src: XBOX_RETAIL_PDB 0x82b99f88 (old: FUN_00a364b0_cls)
 {
     virtual void vf00();
     unsigned int unk04;
@@ -301,7 +303,7 @@ struct FUN_00a364b0_cls
 // src: XBOX_PDB 0x00a364b0
 // pdb: NiTransformInterpolator::SetPoseValue | NiTransformController.obj | retail, upstream name already matches, high
 // pdb params: kPoseValue
-void FUN_00a364b0_cls::NiTransformInterpolator_SetPoseValue(V3 aT0, V4 aR0, float fScale)
+void NiTransformInterpolator_View3::NiTransformInterpolator_SetPoseValue(V3 aT0, V4 aR0, float fScale)
 {
     if (aR0.f1 != DAT_010241b0)
     {
@@ -351,7 +353,7 @@ struct A36590Matrix3
 };
 
 // local form of NiQuaternion: 0x00a36590 needs the local ctor/assignment split; the shared form changes bytes.
-struct A36590Quaternion
+struct NiQuaternion_View2 // src: XBOX_RETAIL_PDB 0x821f7640 (old: A36590Quaternion)
 {
     float m_fVectorX;
     float m_fVectorY;
@@ -363,7 +365,7 @@ struct A36590Quaternion
 struct A36590QuatTransform
 {
     A36590Point3 m_kTranslate;
-    A36590Quaternion m_kRotate;
+    NiQuaternion_View2 m_kRotate;
     float m_fScale;
 };
 
@@ -373,13 +375,13 @@ class A36590Object
     A36590Object* DynamicCast(const A36590RTTI* pkRTTI);
 };
 
-class A36590Node : public A36590Object
+class NiTransformInterpolator_View : public A36590Object // src: XBOX_RETAIL_PDB 0x82b99f88 (old: A36590Node)
 {
   public:
     void SetTargetTransform(A36590QuatTransform kTransform);
 };
 
-class A36590Controller
+class NiTransformController_View // src: XBOX_RETAIL_PDB 0x82b9a0e8 (old: A36590Controller)
 {
   public:
     int unk00;
@@ -403,12 +405,12 @@ class A36590Controller
 // pdb: NiTransformController::SynchronizePoseInterpolator | NiTransformController.obj | retail, upstream name already matches, high
 // pdb params: pkInterp, usIndex
 // pdb locals: kTransform, pkTransformInterp, pkTarget, kRotate
-void A36590Controller::NiTransformController_SynchronizePoseInterpolator(A36590Object* pkInterp, int usIndex)
+void NiTransformController_View::NiTransformController_SynchronizePoseInterpolator(A36590Object* pkInterp, int usIndex)
 {
-    A36590Node* pkNode = !pkInterp ? 0 : (A36590Node*)pkInterp->DynamicCast(&g_kA36590NodeRTTI);
+    NiTransformInterpolator_View* pkNode = !pkInterp ? 0 : (NiTransformInterpolator_View*)pkInterp->DynamicCast(&g_kA36590NodeRTTI);
     NiAVObject* pkSource = m_pkSource;
 
-    A36590Quaternion kRotate;
+    NiQuaternion_View2 kRotate;
     kRotate.FromRotationMatrix(reinterpret_cast<const A36590Matrix3&>(pkSource->m_kLocal.m_Rotate));
 
     A36590QuatTransform kTransform;

@@ -98,7 +98,7 @@ unsigned int HudMainMenu_GetMenuID();
 bool Renderer_GetWidescreen();
 
 extern char* DAT_011f91c8;
-extern unsigned char DAT_011f91d8;
+extern unsigned char BSShaderManager_iEnabledPasses; // src: XBOX_RETAIL_PDB 0x83091f98 (old: DAT_011f91d8)
 void __fastcall ShadowSceneNode_ProcessQueuedLights(char*);
 // @fnv 0x00b60040
 // src: COMMUNITY 0x00b60040
@@ -112,7 +112,7 @@ void ShadowSceneNode_ProcessAllQueuedLights()
         if (*p)
             ShadowSceneNode_ProcessQueuedLights(*p);
         p += 1;
-    } while ((int)p < (int)&DAT_011f91d8);
+    } while ((int)p < (int)&BSShaderManager_iEnabledPasses);
 }
 
 void __cdecl StandardizeModelPath(int, char*, int);

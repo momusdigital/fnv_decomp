@@ -9,18 +9,18 @@ class Handler
     virtual void __stdcall v02();
 };
 
-class FUN_00c4ed40_cls
+class BSOcclusionQuery_View5 // src: XBOX_DEBUG_PDB 0x830d00c8 (old: FUN_00c4ed40_cls)
 {
   public:
     Handler* m_00;
 
-    void ProcessState_00c4ed40();
+    void BSOcclusionQuery_Destructor();
 };
 
 // @fnv 0x00c4ed40
-// src: GUESS 0x00c4ed40 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830d00c8
 // pdb: BSOcclusionQuery::~BSOcclusionQuery | BSOcclusionQuery.obj | debug, object-file run extension, low
-void FUN_00c4ed40_cls::ProcessState_00c4ed40()
+void BSOcclusionQuery_View5::BSOcclusionQuery_Destructor()
 {
     if (m_00 != 0)
     {

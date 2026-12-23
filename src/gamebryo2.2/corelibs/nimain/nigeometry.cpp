@@ -136,7 +136,7 @@ inline bool NiIsExactKindOf(const NiRTTI* type, NiD3DShaderInterface* object)
 {
     return object ? object->IsExactKindOf(type) : false;
 }
-extern NiRTTI DAT_011f5d08;
+extern NiRTTI NiShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107310 (old: DAT_011f5d08)
 class MagicItem;
 class NiController
 {
@@ -281,11 +281,11 @@ void NiGeometry::UpdatePropertiesDownwardPass(NiPropertyState* pkParentState)
 }
 
 // @fnv 0x00a5ac90
-// src: XBOX_PDB 0x00a5ac90
+// src: XBOX_RETAIL_PDB 0x82246738 (was XBOX_PDB)
 // pdb: NiAVObject::CopyMembers | NiAVObject.obj | retail, call graph (shared callers), low
 // pdb params: pkDest, kCloning
 // pdb locals: pColObj
-void NiAVObject::CopyMembers_00a5ac90(NiAVObject* dest, CloningProcess& process)
+void NiAVObject::NiAVObject_CopyMembers(NiAVObject* dest, CloningProcess& process)
 {
     ((NiObjectNET*)this)->CopyMemberData((NiObjectNET*)dest, process);
     dest->m_uFlags = m_uFlags | 0x80000;
@@ -368,7 +368,7 @@ void NiGeometry::ProcessClone(CloningProcess& kCloning)
     NiD3DShaderInterface* shader = 0;
     if ((unsigned int)m_spShader != (unsigned int)shader)
     {
-        unsigned char exactType = NiIsExactKindOf(&DAT_011f5d08, (NiD3DShaderInterface*)m_spShader);
+        unsigned char exactType = NiIsExactKindOf(&NiShader_ms_RTTI, (NiD3DShaderInterface*)m_spShader);
         if (exactType != (unsigned char)(unsigned int)shader)
         {
             // The original allocation is the size of NiShader (0x14).
@@ -667,7 +667,7 @@ void NiGeometry::CalculateConsistency(bool bTool)
 // pdb params: kStream
 bool NiGeometry::RegisterStreamables(NiStream& kStream)
 {
-    if (!FUN_00a59f00(kStream))
+    if (!NiAVObject_RegisterStreamables(kStream))
         return false;
     m_spModelData.m_pObject->RegisterStreamables(kStream);
     NiObject* pSecondRegObj = (NiObject*)m_spSkinInstance.m_pObject;
@@ -742,23 +742,23 @@ bool NiGeometry::IsEqual(NiObject* pkObject) const
     return bResult;
 }
 
-extern const char* DAT_011f4acc;
+extern const char* NiGeometry_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106140 (old: DAT_011f4acc)
 char* NiViewerStrings_NiGetViewerString_Title(const char*);
-char* NiGetViewerString_00a7d5a0(const char*, const void*);
-char* NiGetViewerString_00a7d5e0(const char*, const char*);
-char* NiGetViewerString_00a7d510(const char*, unsigned int);
+char* NiGetViewerString_10(const char*, const void*);
+char* NiGetViewerString_11(const char*, const char*);
+char* NiGetViewerString_8(const char*, unsigned int);
 struct ViewerStrings
 {
     void* vtable;
     char** entries;
     unsigned short capacity, count, effectiveSize, growBy;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, char*&);
     void Add(char* text)
     {
         unsigned int index = count;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
+            NiTArray_SetSize_2(index + growBy);
         FUN_0096ae90(index, text);
     }
 };
@@ -783,15 +783,15 @@ struct SkinInstanceInfo : NiObject
 void NiGeometry::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     ViewerStrings* strings = (ViewerStrings*)pkStrings;
-    FUN_00a5ad00(strings);
-    strings->Add(NiViewerStrings_NiGetViewerString_Title(DAT_011f4acc));
-    strings->Add(NiGetViewerString_00a7d5a0("GeomData", static_cast<NiGeometryData*>(m_spModelData)));
+    NiAVObject_GetViewerStrings(strings);
+    strings->Add(NiViewerStrings_NiGetViewerString_Title(NiGeometry_ms_RTTI));
+    strings->Add(NiGetViewerString_10("GeomData", static_cast<NiGeometryData*>(m_spModelData)));
     NiD3DShaderInterface* shader = (NiD3DShaderInterface*)m_spShader;
     if (shader)
-        strings->Add(NiGetViewerString_00a7d5e0("shader", shader->GetRTTI()->GetName()));
+        strings->Add(NiGetViewerString_11("shader", shader->GetRTTI()->GetName()));
     SkinInstanceInfo* skin = reinterpret_cast<SkinInstanceInfo*>(m_spSkinInstance.m_pObject);
     if (skin && skin->partition)
-        strings->Add(NiGetViewerString_00a7d510("skin partitions", skin->partition->GetCount()));
+        strings->Add(NiGetViewerString_8("skin partitions", skin->partition->GetCount()));
 }
 
 extern char* g_pcEmptyFixedString;
@@ -1139,9 +1139,9 @@ struct S00a7ff70_P3
 struct GeometryMatrix
 {
     float m_afEntries[3][3];
-    GeometryMatrix FUN_0043f8d0(const GeometryMatrix& o) const;
-    GeometryMatrix FUN_00a588a0(const GeometryMatrix& o) const;
-    bool FUN_004b46a0(GeometryMatrix& inv) const;
+    GeometryMatrix NiMatrix3_OperatorMultiply(const GeometryMatrix& o) const;
+    GeometryMatrix NiMatrix3_TransposeTimes(const GeometryMatrix& o) const;
+    bool NiMatrix3_Inverse_2(GeometryMatrix& inv) const;
     S00a7ff70_P3 operator*(const S00a7ff70_P3& p) const
     {
         return S00a7ff70_P3(m_afEntries[0][0] * p.x + m_afEntries[0][1] * p.y + m_afEntries[0][2] * p.z,
@@ -1174,7 +1174,7 @@ void NiGeometry::ApplyTransform(const NiMatrix3& kMat, const NiPoint3& kTrn, boo
     unsigned short i;
     if (bOnLeft)
     {
-        const GeometryMatrix& kRot = ((const GeometryMatrix&)m_kLocal.m_Rotate).FUN_00a588a0((*(const GeometryMatrix*)&kMat).FUN_0043f8d0((const GeometryMatrix&)m_kLocal.m_Rotate));
+        const GeometryMatrix& kRot = ((const GeometryMatrix&)m_kLocal.m_Rotate).NiMatrix3_TransposeTimes((*(const GeometryMatrix*)&kMat).NiMatrix3_OperatorMultiply((const GeometryMatrix&)m_kLocal.m_Rotate));
         S00a7ff70_P3 kTrans =
             (((*(const S00a7ff70_P3*)&kTrn) + (*(const GeometryMatrix*)&kMat) * (*(const S00a7ff70_P3*)&m_kLocal.m_Translate) - (*(const S00a7ff70_P3*)&m_kLocal.m_Translate)) * (const GeometryMatrix&)m_kLocal.m_Rotate) /
             m_kLocal.m_fScale;
@@ -1186,7 +1186,7 @@ void NiGeometry::ApplyTransform(const NiMatrix3& kMat, const NiPoint3& kTrn, boo
         if (pkNormal)
         {
             GeometryMatrix kInv;
-            kRot.FUN_004b46a0(kInv);
+            kRot.NiMatrix3_Inverse_2(kInv);
             for (i = 0; i < usVertices; i++)
                 pkNormal[i] = pkNormal[i] * kInv;
         }
@@ -1201,7 +1201,7 @@ void NiGeometry::ApplyTransform(const NiMatrix3& kMat, const NiPoint3& kTrn, boo
         if (pkNormal)
         {
             GeometryMatrix kInv;
-            (*(const GeometryMatrix*)&kMat).FUN_004b46a0(kInv);
+            (*(const GeometryMatrix*)&kMat).NiMatrix3_Inverse_2(kInv);
             for (i = 0; i < usVertices; i++)
                 pkNormal[i] = pkNormal[i] * kInv;
         }

@@ -2,7 +2,7 @@
 
 #include "havok/hkpShapeContainer.h"
 
-struct FUN_00d1f1e0_class
+struct hkpShapeContainer_View2 // src: XBOX_RETAIL_PDB 0x82a045d0 (old: FUN_00d1f1e0_class)
 {
 // @fnv 0x00d1f1e0
 // pdb: hkpShapeContainer::getNumChildShapes | hkpShapeContainer.obj | retail, upstream name already matches, high
@@ -23,7 +23,7 @@ struct FUN_00d1f1e0_class
 };
 
 // src: HAVOK_LIB 0x00d1f1e0
-int FUN_00d1f1e0_class::hkpShapeContainer_getNumChildShapes()
+int hkpShapeContainer_View2::hkpShapeContainer_getNumChildShapes()
 {
     int count = 0;
     int child = FUN_00d1f1e0_2();
@@ -37,7 +37,7 @@ int FUN_00d1f1e0_class::hkpShapeContainer_getNumChildShapes()
     return count;
 }
 
-struct FUN_00d1f210_cls
+struct hkpSingleShapeContainer_View // src: XBOX_DEBUG_PDB 0x834a3f08 (confidence: medium) (old: FUN_00d1f210_cls)
 {
     int unk00;
     int m_04;
@@ -49,7 +49,7 @@ struct FUN_00d1f210_cls
 // pdb: hkpSingleShapeContainer::getChildShape | hkpShapeContainer.obj | debug, vtable slot, medium
 // pdb params: key, buffer
 // pdb locals: assertBuf, ostr
-int FUN_00d1f210_cls::hkpShapeContainer_getChildShape(int a1, int a2)
+int hkpSingleShapeContainer_View::hkpShapeContainer_getChildShape(int a1, int a2)
 {
     return m_04;
 }

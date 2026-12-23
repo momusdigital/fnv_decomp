@@ -190,19 +190,19 @@ class Tile
     void Float(int trait, float value, bool propagate);
     void Refresh(bool abClearUpdateFlags);
 
-    const char* GetName_00700300();
-    void FUN_00700320(int trait, int value);
-    void FUN_00700320(int trait, bool value);
+    const char* Tile_GetName();
+    void Tile_Set_2(int trait, int value);
+    void Tile_Set_2(int trait, bool value);
     void FUN_007037c0(int value);
     void SetSpeechChallengeFailure_0071aa60(bool value);
     bool Tile3D_IsPlaying();
     NodeObj* TileImage_GetShaderProp();
     void FUN_0097cd10(unsigned char value);
-    bool FindCombatLocation_0099ac20();
+    bool CombatState_FindCombatLocation();
     void* TESChallenge_GetFormOne();
     Tile* FUN_0045cd60();
     NiNode* GetModel_0056c7f0();
-    char* FUN_00671d10();
+    char* TESPackage_GetPackageTarget();
     void* Tile_GetValue(int trait);
     float FUN_00a011b0();
     float FUN_00a011b0(int trait);
@@ -212,8 +212,8 @@ class Tile
     void Tile_Set(int trait, float value);
     void Tile_Set(int trait, float value, bool propagate);
     void Tile_Set(int trait, float value, int propagate);
-    void Tile_Set_00a01350(int trait, const char* apString, bool propagate);
-    void Tile_Set_00a01350(int trait, int apString, bool propagate);
+    void Tile_Set_4(int trait, const char* apString, bool propagate);
+    void Tile_Set_4(int trait, int apString, bool propagate);
     Tile* Tile_ReadFile();
     Tile* Tile_ReadFile(const char* apName);
     Menu* Tile_GetMenu();

@@ -21,7 +21,7 @@ hkpTyremark* __thiscall hkpTyremarksWheel::ComputeIndex(int index)
 {
     return &m_data[(m_iMaxNumTyremarks + index) % m_numTyremarks];
 }
-struct S00e39e90_Info
+struct hkpTyremarksInfo_View2 // src: XBOX_DEBUG_PDB 0x837cf2a0 (old: S00e39e90_Info)
 {
     int unk00;
     int unk04;

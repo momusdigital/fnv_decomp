@@ -134,8 +134,8 @@ public:
         unsigned int unk0C;
     };
 
-    void InitializeData_00583070();
-    void ClearData_00583180();
+    void TESWorldSpace_InitializeData();
+    void TESWorldSpace_ClearData();
     void ClearCellMap();
     void FreeOffsetData();
     void ClearPersistentRefData();

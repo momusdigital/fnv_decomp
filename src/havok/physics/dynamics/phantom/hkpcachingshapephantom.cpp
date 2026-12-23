@@ -34,7 +34,7 @@ inline hkpShapeType hkpShape::getType() const
     return *reinterpret_cast<const hkpShapeType*>(&m_type);
 }
 
-void __cdecl SortEntriesByCollisionKey(void*, int, int, int);
+void __cdecl hkAlgorithm_quickSortRecursive_6(void*, int, int, int);
 
 // @fnv 0x00d4c910
 // src: COMMUNITY 0x00d4c910
@@ -77,17 +77,17 @@ public:
     static void operator delete(void* p) throw();
     hkpCachingShapePhantom(const hkpShape* shape, const hkTransform& transform, hkUint32 collisionFilterInfo) throw();
     void ensureDeterministicOrder();
-    void DispatchCollisionAgents(WorldOperationEntry& collector, GskAgentInput* input);
+    void hkpCachingShapePhantom_getClosestPoints(WorldOperationEntry& collector, GskAgentInput* input);
     void GetPenetrations(hkpCdBodyPairCollector& collector, const hkpCollisionInput* input);
-    hkBool ContainsCollidable(const hkpCollidable* collidable) const;
-    void AddToCollector(hkStatisticsCollector* collector, const hkClass* cls) const throw();
-    hkpWorldObject* clone_00d4d0d0() const throw();
+    hkBool hkpCachingShapePhantom_isOverlappingCollidableAdded(const hkpCollidable* collidable) const;
+    void hkpCachingShapePhantom_calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const throw();
+    hkpWorldObject* clone() const throw();
     void removeOverlappingCollidable(hkpCollidable* collidable);
     // The shared hkBoolResult preserves NotifyAll's nontrivial byte-copy ABI.
     void hkpPhantom_fireCollidableRemoved(hkpCollidable* collidable, hkBoolResult collidableWasAdded);
     int hkpPhantom_fireCollidableAdded(hkpCollidable* collidable) throw();
     void addOverlappingCollidable(hkpCollidable* collidable) throw();
-    void QueryCollisionDetails();
+    void hkpCachingShapePhantom_updateShapeCollectionFilter();
     void hkpShapePhantom_deallocateInternalArrays();
     void deallocateInternalArrays();
     void hkpPhantom_updateBroadPhase(const hkAabb& aabb);
@@ -99,11 +99,11 @@ public:
     hkpCachingShapePhantom* DeleteStorage(unsigned int flags);
 };
 
-void WritePhantomLists();
-__forceinline void WritePhantomLists(const hkpCachingShapePhantom* object, hkStatisticsCollector* collector, const hkClass* cls)
+void hkpPhantom_calcContentStatistics();
+__forceinline void hkpPhantom_calcContentStatistics(const hkpCachingShapePhantom* object, hkStatisticsCollector* collector, const hkClass* cls)
 {
     typedef void (__thiscall* Collect)(const hkpCachingShapePhantom*, hkStatisticsCollector*, const hkClass*);
-    reinterpret_cast<Collect>(static_cast<void (*)()>(&WritePhantomLists))(object, collector, cls);
+    reinterpret_cast<Collect>(static_cast<void (*)()>(&hkpPhantom_calcContentStatistics))(object, collector, cls);
 }
 
 // @fnv 0x00d4d090
@@ -124,17 +124,18 @@ void hkpCachingShapePhantom::ensureDeterministicOrder()
         seed.byteValue = 0;
 
         if (size > 1)
-            SortEntriesByCollisionKey(m_collisionDetails.m_data, 0, size - 1, seed.value);
+            hkAlgorithm_quickSortRecursive_6(m_collisionDetails.m_data, 0, size - 1, seed.value);
 
         m_orderDirty = 0;
     }
 }
 
 // @fnv 0x00d4c920
+// src: XBOX_RETAIL_PDB 0x82a37ab0
 // pdb: hkpCachingShapePhantom::getClosestPoints | hkpCachingShapePhantom.obj | retail, vtable slot, high
 // pdb params: collector, input
 // pdb locals: assertBuf, ostr
-void hkpCachingShapePhantom::DispatchCollisionAgents(WorldOperationEntry& collector, GskAgentInput* input)
+void hkpCachingShapePhantom::hkpCachingShapePhantom_getClosestPoints(WorldOperationEntry& collector, GskAgentInput* input)
 {
     if (!input)
     {
@@ -188,9 +189,10 @@ void hkpCachingShapePhantom::GetPenetrations(hkpCdBodyPairCollector& collector,
 
 // Searches the collision detail array for an entry whose collidable pointer equals pkCollidable and returns true if found, otherwise false.
 // @fnv 0x00d4c9e0
+// src: XBOX_RETAIL_PDB 0x82a37bb8
 // pdb: hkpCachingShapePhantom::isOverlappingCollidableAdded | hkpCachingShapePhantom.obj | debug, vtable slot, medium
 // pdb params: collidable
-hkBool hkpCachingShapePhantom::ContainsCollidable(const hkpCollidable* pkCollidable) const
+hkBool hkpCachingShapePhantom::hkpCachingShapePhantom_isOverlappingCollidableAdded(const hkpCollidable* pkCollidable) const
 {
     for (int i = 0; i < m_collisionDetails.GetLogicalSize(); i++)
     {
@@ -200,7 +202,7 @@ hkBool hkpCachingShapePhantom::ContainsCollidable(const hkpCollidable* pkCollida
     return false;
 }
 
-extern const hkClass DAT_0126902c;
+extern const hkClass hkpPhantomClass; // src: XBOX_RETAIL_PDB 0x830ff69c (old: DAT_0126902c)
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -233,12 +235,13 @@ template <class T> __forceinline void CollectAgentArray(hkStatisticsCollector* c
 
 // Adds this phantom's base data and its AgentPtr array to the collector, then reports each collision agent as a child object under "agents".
 // @fnv 0x00d4cd60
+// src: XBOX_RETAIL_PDB 0x82a38008
 // pdb: hkpCachingShapePhantom::calcContentStatistics | hkpCachingShapePhantom.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void hkpCachingShapePhantom::AddToCollector(hkStatisticsCollector* collector,
+void hkpCachingShapePhantom::hkpCachingShapePhantom_calcContentStatistics(hkStatisticsCollector* collector,
                                                 const hkClass* cls) const throw()
 {
-    WritePhantomLists(this, collector, &DAT_0126902c);
+    hkpPhantom_calcContentStatistics(this, collector, &hkpPhantomClass);
     CollectAgentArray(collector, "AgentPtr", m_collisionDetails);
     BeginAgentCollection(collector, "agents");
     for (int i = 0; i < m_collisionDetails.GetLogicalSize(); i++)
@@ -307,9 +310,9 @@ typedef char fnv_check_d4d0d0[(sizeof(hkpCachingShapePhantom) == 0x170) ? 1 : -1
 #line 305
 
 // @fnv 0x00d4d0d0
-// src: HAVOK_SRC 0x00d4d0d0
+// src: XBOX_RETAIL_PDB 0x82a38488 (was HAVOK_SRC)
 // pdb: hkpCachingShapePhantom::clone | hkpCachingShapePhantom.obj | retail, vtable slot, high
-hkpWorldObject* hkpCachingShapePhantom::clone_00d4d0d0() const throw()
+hkpWorldObject* hkpCachingShapePhantom::clone() const throw()
 {
     const hkpCollidable* pkCollidable = &m_kCollidable;
     hkpCachingShapePhantom* pkPhantom =
@@ -336,10 +339,11 @@ struct CollisionKeyEntry
 };
 // Recursively quicksorts entries by their target's collisionKey, partitioning around a pivot and swapping out-of-order elements.
 // @fnv 0x00d4d250
+// src: XBOX_RETAIL_PDB 0x82a38678
 // pdb: hkAlgorithm::quickSortRecursive<hkpCachingShapePhantom::hkpCollisionDetail,hkpCachingShapePhantom::OrderByUid> | hkpCachingShapePhantom.obj | retail, object-file gap fill, high
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str
-void __cdecl SortEntriesByCollisionKey(CollisionKeyEntry* pArr, int d, int right, int cmpLess)
+void __cdecl hkAlgorithm_quickSortRecursive_6(CollisionKeyEntry* pArr, int d, int right, int cmpLess)
 {
     int i = d;
     int iRight = right;
@@ -362,9 +366,9 @@ void __cdecl SortEntriesByCollisionKey(CollisionKeyEntry* pArr, int d, int right
         ++i;
     } while (i <= iRight);
     if (d < iRight)
-        SortEntriesByCollisionKey(pArr, d, iRight, cmpLess);
+        hkAlgorithm_quickSortRecursive_6(pArr, d, iRight, cmpLess);
     if (i < right)
-        SortEntriesByCollisionKey(pArr, i, right, cmpLess);
+        hkAlgorithm_quickSortRecursive_6(pArr, i, right, cmpLess);
 }
 
 // @fnv 0x00d4d310
@@ -391,7 +395,7 @@ void hkpCachingShapePhantom::CopyFrom(const hkTransform& transform, const Linear
     setPositionAndLinearCast(*reinterpret_cast<const hkVector4*>(&transform.m_vTranslation), input, collector, startCollector);
 }
 
-extern int DAT_010ccebc;
+extern int hkpConstraintOwner_vftable; // src: EXE 0x010ccebc (old: DAT_010ccebc)
 
 // Stack constraint owner: cleanup slot 7 receives the object with vtable 0x010ccebc.
 struct PhantomConstraintOwner
@@ -431,7 +435,7 @@ void hkpCachingShapePhantom::removeOverlappingCollidable(hkpCollidable* collidab
 {
     PhantomConstraintOwner visitor;
     visitor.m_sReferenceCount = 1;
-    visitor.m_vtbl = &DAT_010ccebc;
+    visitor.m_vtbl = &hkpConstraintOwner_vftable;
     if (!collidable->m_pCollisionShape)
         return;
     for (int i = m_collisionDetails.GetLogicalSize() - 1; i >= 0; i--)
@@ -555,9 +559,10 @@ __declspec(align(8)) struct QueryDC4A30
 
 // Copies 0x50 bytes from the pointer at (this->8)+0x78 into a local buffer, then calls v20 on each collision detail entry with it and a type-1 query.
 // @fnv 0x00d4ca30
+// src: XBOX_RETAIL_PDB 0x82a37c10
 // pdb: hkpCachingShapePhantom::updateShapeCollectionFilter | hkpCachingShapePhantom.obj | retail, vtable slot, high
 // pdb locals: input, constraintOwner, assertBuf, ostr
-void hkpCachingShapePhantom::QueryCollisionDetails()
+void hkpCachingShapePhantom::hkpCachingShapePhantom_updateShapeCollectionFilter()
 {
     QueryDC4A30 query;
     __declspec(align(16)) int buffer[20];
@@ -566,7 +571,7 @@ void hkpCachingShapePhantom::QueryCollisionDetails()
     memcpy(buffer, src, 0x50);
 
     query.m_type = 1;
-    query.m_pOwningWorld = (int)&DAT_010ccebc;
+    query.m_pOwningWorld = (int)&hkpConstraintOwner_vftable;
 
     for (int i = 0; i < m_collisionDetails.m_iElementCount; ++i)
     {

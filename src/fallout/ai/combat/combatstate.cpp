@@ -84,7 +84,7 @@ public:
     EffectLink* Head() const { return lights; }
     LightObject* Next(EffectLink*& iter) const;
     void DispelAllEffects();
-    float FUN_00405c00(int, int, int);
+    float EffectItemList_GetEffectScore(int, int, int);
     int count();
 };
 #include "../../../../include/Actor.h"
@@ -162,31 +162,31 @@ class CombatLOS
 
 
 
-class GlobalObject_0044f440
+class SettingT_View2 // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
   public:
     float FUN_00450410();
 };
 float RandomFloat(float, float);
 bool RandomBoolean(float);
-extern GlobalObject_0044f440 DAT_011d57d0;
-extern GlobalObject_0044f440 DAT_011d5944;
-extern GlobalObject_0044f440 DAT_011d5750;
-extern GlobalObject_0044f440 DAT_011d5968;
-extern GlobalObject_0044f440 DAT_011d5874;
-extern GlobalObject_0044f440 DAT_011d58e8;
-extern GlobalObject_0044f440 DAT_011d5988;
-extern GlobalObject_0044f440 DAT_011d5794;
-extern GlobalObject_0044f440 DAT_011d57b8;
-extern GlobalObject_0044f440 DAT_011d581c;
-extern GlobalObject_0044f440 DAT_011d5894;
-extern GlobalObject_0044f440 DAT_011d5930;
-extern GlobalObject_0044f440 DAT_011d58d8;
-extern GlobalObject_0044f440 DAT_011d5868;
-extern GlobalObject_0044f440 DAT_011d5834;
-extern GlobalObject_0044f440 DAT_011d58c4;
-extern GlobalObject_0044f440 DAT_011d5908;
-extern GlobalObject_0044f440 DAT_011d585c;
+extern SettingT_View2 BSFaceGenAnimationData_fEyePitchMaxOffsetEmotionAngry; // src: XBOX_RETAIL_PDB 0x8301d474 (old: DAT_011d57d0)
+extern SettingT_View2 BSFaceGenAnimationData_fEyePitchMinOffsetEmotionAngry; // src: XBOX_RETAIL_PDB 0x8301d480 (old: DAT_011d5944)
+extern SettingT_View2 BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionAngry; // src: XBOX_RETAIL_PDB 0x8301d48c (old: DAT_011d5750)
+extern SettingT_View2 BSFaceGenAnimationData_fEyeHeadingMinOffsetEmotionAngry; // src: XBOX_RETAIL_PDB 0x8301d498 (old: DAT_011d5968)
+extern SettingT_View2 BSFaceGenAnimationData_fEyePitchMaxOffsetEmotionHappy; // src: XBOX_RETAIL_PDB 0x8301d414 (old: DAT_011d5874)
+extern SettingT_View2 BSFaceGenAnimationData_fEyePitchMinOffsetEmotionHappy; // src: XBOX_RETAIL_PDB 0x8301d420 (old: DAT_011d58e8)
+extern SettingT_View2 BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionHappy; // src: XBOX_RETAIL_PDB 0x8301d42c (old: DAT_011d5988)
+extern SettingT_View2 DAT_011d5794;
+extern SettingT_View2 BSFaceGenAnimationData_fEyePitchMaxOffsetEmotionSad; // src: XBOX_RETAIL_PDB 0x8301d444 (old: DAT_011d57b8)
+extern SettingT_View2 BSFaceGenAnimationData_fEyePitchMinOffsetEmotionSad; // src: XBOX_RETAIL_PDB 0x8301d450 (old: DAT_011d581c)
+extern SettingT_View2 BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionSad; // src: XBOX_RETAIL_PDB 0x8301d45c (old: DAT_011d5894)
+extern SettingT_View2 BSFaceGenAnimationData_fEyeHeadingMinOffsetEmotionSad; // src: XBOX_RETAIL_PDB 0x8301d468 (old: DAT_011d5930)
+extern SettingT_View2 BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionFear; // src: XBOX_RETAIL_PDB 0x8301d4bc (old: DAT_011d58d8)
+extern SettingT_View2 BSFaceGenAnimationData_fEyeHeadingMinOffsetEmotionFear; // src: XBOX_RETAIL_PDB 0x8301d4c8 (old: DAT_011d5868)
+extern SettingT_View2 DAT_011d5834;
+extern SettingT_View2 BSFaceGenAnimationData_fEyePitchMinOffsetEmotionNeutral; // src: XBOX_RETAIL_PDB 0x8301d4e0 (old: DAT_011d58c4)
+extern SettingT_View2 BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionNeutral; // src: XBOX_RETAIL_PDB 0x8301d4ec (old: DAT_011d5908)
+extern SettingT_View2 DAT_011d585c;
 extern const float DAT_01017870;
 extern const float DAT_01017718;
 extern const float DAT_010162c0;
@@ -247,8 +247,8 @@ void CombatState::UpdateCombatStateData(int state, float* pfX, float* pfY, float
             else
             {
                 (*(float*)((char*)this + 0x17c)) = RandomFloat(DAT_01016248, DAT_01016088);
-                (*(float*)((char*)this + 0x184)) = RandomFloat(DAT_011d5944.FUN_00450410(), DAT_011d57d0.FUN_00450410());
-                (*(float*)((char*)this + 0x180)) = RandomFloat(DAT_011d5968.FUN_00450410(), DAT_011d5750.FUN_00450410());
+                (*(float*)((char*)this + 0x184)) = RandomFloat(BSFaceGenAnimationData_fEyePitchMinOffsetEmotionAngry.FUN_00450410(), BSFaceGenAnimationData_fEyePitchMaxOffsetEmotionAngry.FUN_00450410());
+                (*(float*)((char*)this + 0x180)) = RandomFloat(BSFaceGenAnimationData_fEyeHeadingMinOffsetEmotionAngry.FUN_00450410(), BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionAngry.FUN_00450410());
             }
             break;
         case 2:
@@ -262,8 +262,8 @@ void CombatState::UpdateCombatStateData(int state, float* pfX, float* pfY, float
             else
             {
                 (*(float*)((char*)this + 0x17c)) = RandomFloat(DAT_01016248, DAT_01016088);
-                (*(float*)((char*)this + 0x184)) = RandomFloat(DAT_011d58e8.FUN_00450410(), DAT_011d5874.FUN_00450410());
-                (*(float*)((char*)this + 0x180)) = RandomFloat(DAT_011d5794.FUN_00450410(), DAT_011d5988.FUN_00450410());
+                (*(float*)((char*)this + 0x184)) = RandomFloat(BSFaceGenAnimationData_fEyePitchMinOffsetEmotionHappy.FUN_00450410(), BSFaceGenAnimationData_fEyePitchMaxOffsetEmotionHappy.FUN_00450410());
+                (*(float*)((char*)this + 0x180)) = RandomFloat(DAT_011d5794.FUN_00450410(), BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionHappy.FUN_00450410());
             }
             break;
         case 3:
@@ -277,8 +277,8 @@ void CombatState::UpdateCombatStateData(int state, float* pfX, float* pfY, float
             }
             else
             {
-                (*(float*)((char*)this + 0x184)) = RandomFloat(DAT_011d581c.FUN_00450410(), DAT_011d57b8.FUN_00450410());
-                (*(float*)((char*)this + 0x180)) = RandomFloat(DAT_011d5930.FUN_00450410(), DAT_011d5894.FUN_00450410());
+                (*(float*)((char*)this + 0x184)) = RandomFloat(BSFaceGenAnimationData_fEyePitchMinOffsetEmotionSad.FUN_00450410(), BSFaceGenAnimationData_fEyePitchMaxOffsetEmotionSad.FUN_00450410());
+                (*(float*)((char*)this + 0x180)) = RandomFloat(BSFaceGenAnimationData_fEyeHeadingMinOffsetEmotionSad.FUN_00450410(), BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionSad.FUN_00450410());
             }
             break;
         case 1:
@@ -288,7 +288,7 @@ void CombatState::UpdateCombatStateData(int state, float* pfX, float* pfY, float
             if (RandomBoolean(DAT_01016248))
                 (*(float*)((char*)this + 0x180)) = 0.0f;
             else
-                (*(float*)((char*)this + 0x180)) = RandomFloat(DAT_011d5868.FUN_00450410(), DAT_011d58d8.FUN_00450410());
+                (*(float*)((char*)this + 0x180)) = RandomFloat(BSFaceGenAnimationData_fEyeHeadingMinOffsetEmotionFear.FUN_00450410(), BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionFear.FUN_00450410());
             break;
         case 5:
             if (RandomBoolean(DAT_01017870))
@@ -300,8 +300,8 @@ void CombatState::UpdateCombatStateData(int state, float* pfX, float* pfY, float
             else
             {
                 (*(float*)((char*)this + 0x17c)) = RandomFloat(DAT_01016248, DAT_01016088);
-                (*(float*)((char*)this + 0x184)) = RandomFloat(DAT_011d58c4.FUN_00450410(), DAT_011d5834.FUN_00450410());
-                (*(float*)((char*)this + 0x180)) = RandomFloat(DAT_011d585c.FUN_00450410(), DAT_011d5908.FUN_00450410());
+                (*(float*)((char*)this + 0x184)) = RandomFloat(BSFaceGenAnimationData_fEyePitchMinOffsetEmotionNeutral.FUN_00450410(), DAT_011d5834.FUN_00450410());
+                (*(float*)((char*)this + 0x180)) = RandomFloat(DAT_011d585c.FUN_00450410(), BSFaceGenAnimationData_fEyeHeadingMaxOffsetEmotionNeutral.FUN_00450410());
             }
             break;
         }
@@ -401,10 +401,10 @@ unsigned char FUN_00998a10_shell::GetFieldC5()
 
 struct CombatTargetMapLock
 {
-    void AcquireLock();
+    void BSReadWriteLock_LockForWrite();
 };
 
-struct FUN_0099c210_shell
+struct CombatCoverMap_View10 // src: XBOX_DEBUG_PDB 0x82d603b0 (old: FUN_0099c210_shell)
 {
     int m_kPointA;
     int m_kPointB;
@@ -412,25 +412,27 @@ struct FUN_0099c210_shell
     int m_iFourthElementInteger;
     int m_usTrailingValue;
     CombatTargetMapLock m_lock;
-    void LockCombatTargetMap();
+    void CombatCoverMap_LockForWrite();
 };
 
 // @fnv 0x0099c210
+// src: XBOX_DEBUG_PDB 0x82d603b0
 // pdb: CombatCoverMap::LockForWrite | CombatState.obj | debug, object-file run extension, low
-void __thiscall FUN_0099c210_shell::LockCombatTargetMap()
+void __thiscall CombatCoverMap_View10::CombatCoverMap_LockForWrite()
 {
-    m_lock.AcquireLock();
+    m_lock.BSReadWriteLock_LockForWrite();
 }
 
-struct FUN_009a0680_shell
+struct CombatState_View51 // src: XBOX_RETAIL_PDB 0x8270e450 (old: FUN_009a0680_shell)
 {
-    void __thiscall ClearAndDeletePointer();
+    void __thiscall CombatState_ClearCombatLocation();
 };
 
 // Deletes the pointer stored at offset 0x18c and sets that field to null.
 // @fnv 0x009a0680
+// src: XBOX_RETAIL_PDB 0x8270e450
 // pdb: CombatState::ClearCombatLocation | CombatState.obj | debug, call graph, medium
-void __thiscall FUN_009a0680_shell::ClearAndDeletePointer()
+void __thiscall CombatState_View51::CombatState_ClearCombatLocation()
 {
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x18c);
     operator delete(ptr);
@@ -461,23 +463,23 @@ struct CoordinateTriple
     void BGSWorldLocation_SaveGame(void*);
 };
 
-struct FUN_009a2d80_shell
+struct UnreachableLocation_View2 // src: XBOX_DEBUG_PDB 0x82d67d00 (old: FUN_009a2d80_shell)
 {
-    void SaveFieldsAndTimeStamp(void* buffer);
+    void UnreachableLocation_SaveGame(void* buffer);
 };
 
 // Calls FUN_00527b70 on this and SaveTimeStamp on the object at offset 0x10, passing buffer to both.
 // @fnv 0x009a2d80
-// src: GUESS 0x009a2d80 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82d67d00
 // pdb: UnreachableLocation::SaveGame | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void FUN_009a2d80_shell::SaveFieldsAndTimeStamp(void* buffer)
+void UnreachableLocation_View2::UnreachableLocation_SaveGame(void* buffer)
 {
     reinterpret_cast<CoordinateTriple*>(this)->BGSWorldLocation_SaveGame(buffer);
     reinterpret_cast<CombatTargetTimestamp*>(reinterpret_cast<char*>(this) + 0x10)->SaveTimeStamp(buffer);
 }
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     int* m_ptr;
     void Clear(bool);
@@ -486,16 +488,16 @@ struct GlobalObject_00869f00
 extern int DAT_0108e068;
 
 // @fnv 0x009a3410
-// src: GUESS 0x009a3410 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82d68900
 // pdb: BSSimpleArray<TESObjectWEAP *,1024>::~BSSimpleArray<TESObjectWEAP *,1024> | CombatState.obj | debug, call graph, medium
-void __fastcall CombatState_UpdateState_009a3410(GlobalObject_00869f00* this_)
+void __fastcall BSSimpleArray_Destructor_45(BSSimpleArray_View* this_)
 {
     this_->m_ptr = &DAT_0108e068;
     this_->Clear(true);
 }
 
 namespace fnv_009a35f0 {
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     int m_Data;
     void __thiscall Clear(bool);
@@ -503,29 +505,29 @@ struct GlobalObject_00869f00
 
 extern int DAT_0108e090;
 
-struct FUN_009a35f0_shell : GlobalObject_00869f00
+struct BSSimpleArray_View445 : BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x82d69268 (old: FUN_009a35f0_shell)
 {
-    void UpdateState_009a35f0();
+    void BSSimpleArray_Destructor_47();
 };
 
 // @fnv 0x009a35f0
-// src: GUESS 0x009a35f0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82d69268
 // pdb: BSSimpleArray<UnreachableLocation,1024>::~BSSimpleArray<UnreachableLocation,1024> | CombatState.obj | debug, call graph, medium
-void FUN_009a35f0_shell::UpdateState_009a35f0()
+void BSSimpleArray_View445::BSSimpleArray_Destructor_47()
 {
     m_Data = reinterpret_cast<int>(&DAT_0108e090);
     this->Clear(true);
 }
 }  // namespace fnv_009a35f0
 
-struct FUN_006d3280_s
+struct CoverReservationInfo_View // src: XBOX_DEBUG_PDB 0x8294f9c8 (old: FUN_006d3280_s)
 {
     bool a, b, c, d, e, f;
-    FUN_006d3280_s* ClearFlags();
+    CoverReservationInfo_View* ClearFlags();
 };
 // Sets all six boolean flags of this object to false and returns this.
 // @fnv 0x006d3280
-FUN_006d3280_s* FUN_006d3280_s::ClearFlags()
+CoverReservationInfo_View* CoverReservationInfo_View::ClearFlags()
 {
     a = false;
     b = false;
@@ -537,15 +539,16 @@ FUN_006d3280_s* FUN_006d3280_s::ClearFlags()
 }
 
 void _Deallocate(void*);
-struct FUN_006d3370_s
+struct CombatCoverLocation // src: XBOX_DEBUG_PDB 0x8294fae8 (old: FUN_006d3370_s)
 {
     void ForwardCall_006d33a0();
-    FUN_006d3370_s* FUN_006d3370(unsigned int flags);
+    CombatCoverLocation* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_006d33a0, then frees this with _Deallocate if flags has bit 1 set, and returns this.
 // @fnv 0x006d3370
+// src: XBOX_DEBUG_PDB 0x8294fae8
 // pdb: CombatCoverLocation::`scalar deleting destructor' | Pathfind.obj | debug, call graph, medium
-FUN_006d3370_s* FUN_006d3370_s::FUN_006d3370(unsigned int flags)
+CombatCoverLocation* CombatCoverLocation::ScalarDeletingDestructor(unsigned int flags)
 {
     ForwardCall_006d33a0();
     if (flags & 1)
@@ -617,17 +620,17 @@ struct IMH
 void CombatController_FindCombatLocation(IMH* pIMH, int iUnused, int iValue)
 {
     CombatState* t = pIMH->CombatController_GetCombatState();
-    t->FindCombatLocation_0099ac20(iValue);
+    t->CombatState_FindCombatLocation(iValue);
 }
 
-struct FUN_0097ee60_shell
+struct CombatLocation_View4 // src: XBOX_DEBUG_PDB 0x82d2bea0 (old: FUN_0097ee60_shell)
 {
     V4 v;
     void AssignV4(V4* o);
 };
 // Copies the 16 bytes pointed to by o without invoking V4::operator=.
 // @fnv 0x0097ee60
-void FUN_0097ee60_shell::AssignV4(V4* apValue)
+void CombatLocation_View4::AssignV4(V4* apValue)
 {
     memcpy(&v, apValue, sizeof(v));
 }
@@ -701,21 +704,21 @@ struct WL16_997440
     int v8;
     int vC;
 };
-struct Ref_997440
+struct TESObjectREFR_View241 // src: XBOX_RETAIL_PDB 0x82242f98 (old: Ref_997440)
 {
     WL16_997440 TESObjectREFR_GetWorldLocation();
 };
-struct Outer_997440
+struct CombatLocation_View8 // src: XBOX_RETAIL_PDB 0x8270d728 (old: Outer_997440)
 {
     WL16_997440 loc;
-    Ref_997440* pRef;
+    TESObjectREFR_View241* pRef;
     void CombatLocation_UpdateRefLocation();
 };
 // If pRef is set, copies the value returned by pRef->FUN_00575650() into loc.
 // @fnv 0x00997440
 // src: XBOX_RETAIL_PDB 0x00997440
 // pdb: CombatLocation::UpdateRefLocation | CombatState.obj | retail, object-file run extension, high
-void Outer_997440::CombatLocation_UpdateRefLocation()
+void CombatLocation_View8::CombatLocation_UpdateRefLocation()
 {
     if (pRef)
         loc = pRef->TESObjectREFR_GetWorldLocation();
@@ -727,7 +730,7 @@ struct CH
     int v;
     void __thiscall CombatTargetTimestamp(float);
 };
-struct Unk975C0
+struct CombatCoverSearchInfo_View7 // src: XBOX_DEBUG_PDB 0x82d59998 (old: Unk975C0)
 {
     char _0[24];
     float f18;
@@ -738,7 +741,7 @@ struct Unk975C0
 // @fnv 0x009975c0
 // src: XBOX_DEBUG_PDB 0x009975c0 (was COMMUNITY)
 // pdb: CombatCoverSearchInfo::Clear | CombatState.obj | debug, call graph (shared callers), high
-void Unk975C0::CombatCoverSearchInfo_Clear()
+void CombatCoverSearchInfo_View7::CombatCoverSearchInfo_Clear()
 {
     CH data;
     f18 = 0.0f;
@@ -752,23 +755,23 @@ struct FUN_00997c10_shell
 {
     void CombatState_ClearSecondaryCoverSearch();
 };
-struct FUN_009a0680_shell
+struct CombatState_View51 // src: XBOX_RETAIL_PDB 0x8270e450 (old: FUN_009a0680_shell)
 {
-    void ClearAndDeletePointer();
+    void CombatState_ClearCombatLocation();
 };
-struct FUN_00997ba0_shell
+struct CombatState_View2 // src: XBOX_RETAIL_PDB 0x82713580 (old: FUN_00997ba0_shell)
 {
     void CombatState_ClearCoverLocation(int);
     void CombatState_ClearStandardCoverSearch();
     void CombatState_ClearSecondaryCoverLocation(int);
     void CombatState_ChangeProcessLevel(int, int);
 };
-// When a is zero and b is non-zero, calls FUN_009a03d0(0), FUN_00997bf0, ReleaseStageHolder(0), FUN_00997c10 and ClearAndDeletePointer.
+// When a is zero and b is non-zero, calls FUN_009a03d0(0), FUN_00997bf0, ReleaseStageHolder(0), FUN_00997c10 and CombatState_ClearCombatLocation.
 // @fnv 0x00997ba0
 // src: COMMUNITY 0x00997ba0
 // pdb: CombatState::ChangeProcessLevel | CombatState.obj | retail, upstream name already matches, high
 // pdb params: aeOldLevel, aeNewLevel
-void FUN_00997ba0_shell::CombatState_ChangeProcessLevel(int aeOldLevel, int aeNewLevel)
+void CombatState_View2::CombatState_ChangeProcessLevel(int aeOldLevel, int aeNewLevel)
 {
     if (aeOldLevel == 0 && aeNewLevel != 0)
     {
@@ -776,7 +779,7 @@ void FUN_00997ba0_shell::CombatState_ChangeProcessLevel(int aeOldLevel, int aeNe
         CombatState_ClearStandardCoverSearch();
         CombatState_ClearSecondaryCoverLocation(0);
         ((FUN_00997c10_shell*)this)->CombatState_ClearSecondaryCoverSearch();
-        ((FUN_009a0680_shell*)this)->ClearAndDeletePointer();
+        ((CombatState_View51*)this)->CombatState_ClearCombatLocation();
     }
 }
 }  // namespace fnv_00997ba0
@@ -804,7 +807,7 @@ struct TESAmmoInitCalls
     MobileObject* GetFieldBC();
 };
 
-struct FUN_00997cb0_Class
+struct CombatState_View3 // src: XBOX_RETAIL_PDB 0x82243128 (old: FUN_00997cb0_Class)
 {
     void CombatState_Update();
     void CombatState_UpdateImmediateData();
@@ -815,7 +818,7 @@ struct FUN_00997cb0_Class
 // @fnv 0x00997cb0
 // src: COMMUNITY 0x00997cb0
 // pdb: CombatState::Update | CombatState.obj | retail, upstream name already matches, high
-void FUN_00997cb0_Class::CombatState_Update()
+void CombatState_View3::CombatState_Update()
 {
     if ((*reinterpret_cast<TESAmmoInitCalls**>(reinterpret_cast<char*>(this) + 0x1c4))
             ->GetFieldBC()
@@ -840,18 +843,19 @@ struct CombatTimeStampHelper
 
 // Returns whether the elapsed time from _ts is less than the float value of originalRuntimeFloatSetting411.
 // @fnv 0x00998980
+// src: XBOX_DEBUG_PDB 0x82d5ae88
 // pdb: CombatState::GetHasBuffered360LineOfSight | CombatState.obj | debug, call graph (shared callers), high
 }  // namespace fnv_00998980
 
 // src: XBOX_PDB 0x00998980
-bool CombatState::GetHasBuffered360LineOfSight_00998980()
+bool CombatState::CombatState_GetHasBuffered360LineOfSight()
 {
     using namespace fnv_00998980;
     return (double)((fnv_00998980::CombatTimeStampHelper*)((char*)this + 0x98))->GetElapsedTime() < *originalRuntimeFloatSetting411.Float();
 }
 
 
-struct FUN_009989d0_shell
+struct TESCombatStyle_View2 // src: XBOX_DEBUG_PDB 0x82d5aef8 (old: FUN_009989d0_shell)
 {
     bool HasCombatFlag(int);
     bool TESCombatStyle_GetIgnoreThreats();
@@ -859,7 +863,7 @@ struct FUN_009989d0_shell
 // @fnv 0x009989d0
 // src: XBOX_PDB 0x009989d0
 // pdb: TESCombatStyle::GetIgnoreThreats | CombatState.obj | debug, upstream name already matches, high
-bool FUN_009989d0_shell::TESCombatStyle_GetIgnoreThreats()
+bool TESCombatStyle_View2::TESCombatStyle_GetIgnoreThreats()
 {
     return HasCombatFlag(0x10);
 }
@@ -876,15 +880,16 @@ bool FUN_00998a30_shell::CombatController_GetAttackerCanSneak()
 }
 
 extern double _gModifierZero;
-struct FUN_009990c0_s
+struct CombatTimer_View10 // src: XBOX_DEBUG_PDB 0x82d5b738 (old: FUN_009990c0_s)
 {
     int a;
     float value;
-    bool IsNegative();
+    bool IsForced();
 };
 // Returns true when value is less than _gModifierZero.
 // @fnv 0x009990c0
-bool FUN_009990c0_s::IsNegative()
+// src: XBOX_DEBUG_PDB 0x82d5b738
+bool CombatTimer_View10::IsForced()
 {
     return value < _gModifierZero;
 }
@@ -947,16 +952,17 @@ struct CombatTimeStamp4
 
 extern float DAT_0108df70;
 
-struct FUN_0099a5e0_shell
+struct CombatState_View34 // src: XBOX_RETAIL_PDB 0x8270d9e8 (old: FUN_0099a5e0_shell)
 {
-    void __thiscall UpdateCombatTimestamps(int);
+    void __thiscall FiredProjectile(int);
 };
 
 // Stores a new combat timestamp at this+0x9c and, if the timestamp at this+0xa4 equals -DAT_0108df70, replaces it with a new one.
 // @fnv 0x0099a5e0
+// src: XBOX_RETAIL_PDB 0x8270d9e8
 // pdb: CombatState::FiredProjectile | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apProjectile
-void FUN_0099a5e0_shell::UpdateCombatTimestamps(int)
+void CombatState_View34::FiredProjectile(int)
 {
     CombatTimeStamp4 a;
     CombatTimeStamp4 b;
@@ -969,11 +975,11 @@ void FUN_0099a5e0_shell::UpdateCombatTimestamps(int)
     }
 }
 
-struct FUN_0097f220_t
+struct CombatTimer_View7 // src: XBOX_DEBUG_PDB 0x82d2c3e0 (old: FUN_0097f220_t)
 {
     void CombatTimer_ForceTrigger();
 };
-struct FUN_0099a650_shell : CombatState
+struct CombatState_View35 : CombatState // src: XBOX_RETAIL_PDB 0x8270da20 (old: FUN_0099a650_shell)
 {
     void CombatState_ResetEmbeddedWeaponSwitchTimer(int a, bool b);
 };
@@ -982,25 +988,25 @@ struct FUN_0099a650_shell : CombatState
 // src: COMMUNITY 0x0099a650
 // pdb: CombatState::ReloadingWeapon | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apWeapon, abForced
-void FUN_0099a650_shell::CombatState_ResetEmbeddedWeaponSwitchTimer(int aiUnused, bool b)
+void CombatState_View35::CombatState_ResetEmbeddedWeaponSwitchTimer(int aiUnused, bool b)
 {
     if (!b)
-        ((FUN_0097f220_t*)((char*)this + 0x214))->CombatTimer_ForceTrigger();
+        ((CombatTimer_View7*)((char*)this + 0x214))->CombatTimer_ForceTrigger();
 }
 
 namespace fnv_0099a6b0 {
 
-struct S9a0c50
+struct CombatState_View70 // src: XBOX_RETAIL_PDB 0x82243fc8 (old: S9a0c50)
 {
     void CombatState_UpdateCombatArea(int);
 };
 
-struct S9a1280
+struct CombatState_View71 // src: XBOX_RETAIL_PDB 0x82712e88 (old: S9a1280)
 {
     void CombatState_BoostConfidence(int);
 };
 
-struct FUN_0099a6b0_Class
+struct CombatState_View37 // src: XBOX_RETAIL_PDB 0x827135f0 (old: FUN_0099a6b0_Class)
 {
     void CombatState_DamagedByAttacker(int, int);
 };
@@ -1009,28 +1015,28 @@ struct FUN_0099a6b0_Class
 // src: XBOX_PDB 0x0099a6b0
 // pdb: CombatState::DamagedByAttacker | CombatState.obj | retail, upstream name already matches, high
 // pdb params: apAttacker, afDamage
-void FUN_0099a6b0_Class::CombatState_DamagedByAttacker(int apAttacker, int afDamage)
+void CombatState_View37::CombatState_DamagedByAttacker(int apAttacker, int afDamage)
 {
     if (((CombatTargetTimestamp*)((char*)this + 0xa0))->GetElapsedTime() > 1.0)
     {
-        ((S9a0c50*)this)->CombatState_UpdateCombatArea(1);
+        ((CombatState_View70*)this)->CombatState_UpdateCombatArea(1);
     }
     CombatTargetTimestamp ts(Actor::GetActorScale());
     *(CombatTargetTimestamp*)((char*)this + 0xa0) = ts;
     if (*(unsigned char*)((char*)this + 0xd8) == 2)
     {
-        ((S9a1280*)this)->CombatState_BoostConfidence(1);
+        ((CombatState_View71*)this)->CombatState_BoostConfidence(1);
     }
 }
 }  // namespace fnv_0099a6b0
 
 namespace fnv_0099a720 {
 
-extern Setting g_011ce058;
+extern Setting fCombatDisarmedFindBetterWeaponInitialTime; // src: XBOX_RETAIL_PDB 0x83016340 (old: g_011ce058)
 
-struct FUN_0099a720_cls
+struct CombatState_View15 // src: XBOX_RETAIL_PDB 0x82710c58 (old: FUN_0099a720_cls)
 {
-    void EvaluateWeaponScores();
+    void CombatState_UpdateInventoryData();
     void CombatState_Disarmed();
 };
 
@@ -1038,16 +1044,16 @@ struct FUN_0099a720_cls
 // src: XBOX_PDB 0x0099a720
 // pdb: CombatState::PlanUpdated | CombatState.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CombatState::Disarmed
-void FUN_0099a720_cls::CombatState_Disarmed()
+void CombatState_View15::CombatState_Disarmed()
 {
     if (*reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x64) <
         *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x58))
     {
         *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x64) =
             *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x58);
-        reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x1d4)->Start(*g_011ce058.Float());
+        reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x1d4)->Start(*fCombatDisarmedFindBetterWeaponInitialTime.Float());
     }
-    EvaluateWeaponScores();
+    CombatState_UpdateInventoryData();
 }
 }  // namespace fnv_0099a720
 
@@ -1055,16 +1061,17 @@ struct StageHolder
 {
     bool GetDone();
 };
-struct FUN_0099a9a0_shell
+struct CombatState_View7 // src: XBOX_RETAIL_PDB 0x82713668 (old: FUN_0099a9a0_shell)
 {
-    void UpdateStageHolders();
+    void CombatState_PlanUpdated();
     void CombatState_ClearCoverLocation(int);
     void CombatState_ClearSecondaryCoverLocation(int);
 };
 // Checks the StageHolder pointers at offsets 0xE4 and 0xE8 and calls FUN_009a03d0(0) or ReleaseStageHolder(0) for each one that is not done.
 // @fnv 0x0099a9a0
+// src: XBOX_RETAIL_PDB 0x82713668
 // pdb: CombatState::PlanUpdated | CombatState.obj | debug, object-file gap fill, medium
-void FUN_0099a9a0_shell::UpdateStageHolders()
+void CombatState_View7::CombatState_PlanUpdated()
 {
     if (*(StageHolder**)((char*)this + 0xE4) && !(*(StageHolder**)((char*)this + 0xE4))->GetDone())
         this->CombatState_ClearCoverLocation(0);
@@ -1082,7 +1089,7 @@ struct D3
 };
 extern double DAT_010718b8;
 
-struct FUN_0099ab50_Class
+struct CombatState_View39 // src: XBOX_DEBUG_PDB 0x82d5e9e0 (old: FUN_0099ab50_Class)
 {
     bool CombatState_GetLastSeenTargetLocation(D3* arLastSeenLocation);
 };
@@ -1093,7 +1100,7 @@ struct FUN_0099ab50_Class
 // pdb: CombatState::GetLastSeenTargetLocation | CombatState.obj | debug, upstream name already matches, high
 // pdb params: arLastSeenLocation
 // pdb locals: ptarget
-bool FUN_0099ab50_Class::CombatState_GetLastSeenTargetLocation(D3* arLastSeenLocation)
+bool CombatState_View39::CombatState_GetLastSeenTargetLocation(D3* arLastSeenLocation)
 {
     void* p = (*(AlchemyItem**)((char*)this + 0x1c4))->CombatController_GetTarget();
     if (p == 0 || ((CTSHelper*)((char*)this + 0x98))->GetElapsedTime() > DAT_010718b8)
@@ -1105,17 +1112,18 @@ bool FUN_0099ab50_Class::CombatState_GetLastSeenTargetLocation(D3* arLastSeenLoc
 namespace fnv_0099abc0 {
 
 float __cdecl CombatUtilities_GetTargetFiringZOffset(Actor*, int, int);
-struct FUN_0099abc0_This
+struct CombatState_View16 // src: XBOX_DEBUG_PDB 0x82d5e9e0 (old: FUN_0099abc0_This)
 {
     bool CombatState_GetLastSeenTargetLocation(NiPoint3&);
-    bool UpdateLastSeenFiringLocation(NiPoint3&);
+    bool GetLastSeenTargetFiringLocation(NiPoint3&);
 };
 // Checks the point via FUN_0099ab50, then adds FUN_009a8460's result for the target actor to the point's z and returns true.
 // @fnv 0x0099abc0
+// src: XBOX_RETAIL_PDB 0x82248d40
 // pdb: CombatState::GetLastSeenTargetFiringLocation | CombatState.obj | retail, call graph (shared callers), high
 // pdb params: arLastSeenFiringLocation
 // pdb locals: ptarget
-bool FUN_0099abc0_This::UpdateLastSeenFiringLocation(NiPoint3& arLastSeenFiringLocation)
+bool CombatState_View16::GetLastSeenTargetFiringLocation(NiPoint3& arLastSeenFiringLocation)
 {
     Actor* ptarget;
     if (!CombatState_GetLastSeenTargetLocation(arLastSeenFiringLocation))
@@ -1128,7 +1136,7 @@ bool FUN_0099abc0_This::UpdateLastSeenFiringLocation(NiPoint3& arLastSeenFiringL
 
 struct MagicItem;
 
-struct FUN_0099b520_shell : MagicCaster
+struct CombatLocation_View5 : MagicCaster // src: XBOX_DEBUG_PDB 0x82d5f4c0 (old: FUN_0099b520_shell)
 {
     void CombatLocation_SetSpace(MagicItem* apSpace);
 };
@@ -1136,7 +1144,7 @@ struct FUN_0099b520_shell : MagicCaster
 // src: COMMUNITY 0x0099b520
 // pdb: CombatLocation::SetSpace | CombatState.obj | debug, upstream name already matches, high
 // pdb params: apSpace
-void FUN_0099b520_shell::CombatLocation_SetSpace(MagicItem* apSpace)
+void CombatLocation_View5::CombatLocation_SetSpace(MagicItem* apSpace)
 {
     SetSelectedMagicItem((int)apSpace);
 }
@@ -1144,20 +1152,21 @@ void FUN_0099b520_shell::CombatLocation_SetSpace(MagicItem* apSpace)
 struct FUN_0099b580_shell
 {
     void _ref_0084e3a0();
-    void CallReferencedFunction();
+    void CombatLocation_GetSpace();
 };
 // @fnv 0x0099b580
+// src: XBOX_DEBUG_PDB 0x82d5f5e8
 // pdb: CombatLocation::GetSpace | CombatState.obj | debug, object-file gap fill, medium
-void FUN_0099b580_shell::CallReferencedFunction()
+void FUN_0099b580_shell::CombatLocation_GetSpace()
 {
     _ref_0084e3a0();
 }
 
-struct FUN_00989010_t
+struct BGSWorldLocation_View11 // src: XBOX_DEBUG_PDB 0x82d40670 (old: FUN_00989010_t)
 {
     void SetTripleAndValue(int, int);
 };
-struct FUN_0099b8b0_shell : FUN_00989010_t
+struct FUN_0099b8b0_shell : BGSWorldLocation_View11
 {
     void CombatLocation_SetPoint(int a, int b);
 };
@@ -1190,11 +1199,11 @@ struct ParentSpaceNode
 };
 bool __cdecl CombatState_CheckCoverLOS(void*, ParentSpaceNode*, int);
 // @fnv 0x0099cb00
-// src: XBOX_PDB 0x0099cb00
+// src: XBOX_RETAIL_PDB 0x8270f390 (was XBOX_PDB)
 // pdb: CombatState::CheckTargetsCoverLOS | CombatState.obj | debug, object-file run extension, low
 // pdb params: arCoverPathingLocation, apLocationsArray
 // pdb locals: i, targetLocation
-bool __cdecl CombatState_CheckTargetsCoverLOS_0099cb00(void* p1, BSSimpleArray<ParentSpaceNode, 1024>* pNodes)
+bool __cdecl CombatState_CheckTargetsCoverLOS_2(void* p1, BSSimpleArray<ParentSpaceNode, 1024>* pNodes)
 {
     unsigned int i;
     ParentSpaceNode node;
@@ -1213,36 +1222,36 @@ struct CoordinateTriple
     int v[4];
     CoordinateTriple* FUN_0043a3c0(int, int, bool, bool);
 };
-struct FUN_009a0260_s
+struct CombatState_View18 // src: XBOX_RETAIL_PDB 0x82712bf0 (old: FUN_009a0260_s)
 {
-    void CombatState_CheckMovement_009a02a0(CoordinateTriple*);
+    void CombatState_CheckMovement_2(CoordinateTriple*);
     void CombatState_CheckMovement(int a, int b, bool c, bool d);
 };
 // @fnv 0x009a0260
 // src: XBOX_PDB 0x009a0260
 // pdb: CombatState::CheckMovement | CombatState.obj | debug, object-file run extension, low
 // pdb params: arPoint, apSpace, abCheckLocationReachable, abIgnoreCombatAreaCheck
-void FUN_009a0260_s::CombatState_CheckMovement(int a, int b, bool c, bool d)
+void CombatState_View18::CombatState_CheckMovement(int a, int b, bool c, bool d)
 {
     CoordinateTriple loc;
-    CombatState_CheckMovement_009a02a0(loc.FUN_0043a3c0(a, b, c, d));
+    CombatState_CheckMovement_2(loc.FUN_0043a3c0(a, b, c, d));
 }
 }  // namespace fnv_009a0260
 
 namespace fnv_009a0650 {
-struct FUN_009a0680_shell
+struct CombatState_View51 // src: XBOX_RETAIL_PDB 0x8270e450 (old: FUN_009a0680_shell)
 {
-    void ClearAndDeletePointer();
+    void CombatState_ClearCombatLocation();
 };
-struct FUN_009a0650_shell : FUN_009a0680_shell
+struct FUN_009a0650_shell : CombatState_View51
 {
     void SetField18C(int v);
 };
-// Calls ClearAndDeletePointer, then stores v at offset 0x18c of this object.
+// Calls CombatState_ClearCombatLocation, then stores v at offset 0x18c of this object.
 // @fnv 0x009a0650
 void FUN_009a0650_shell::SetField18C(int aiValue)
 {
-    ClearAndDeletePointer();
+    CombatState_ClearCombatLocation();
     *(int*)((char*)this + 0x18c) = aiValue;
 }
 }  // namespace fnv_009a0650
@@ -1253,7 +1262,7 @@ struct Inner097
     void BGSWorldLocation_BGSWorldLocation();
     NiPoint3* FUN_006815c0();
 };
-struct FUN_009a08d0_Cls
+struct CombatLocationTarget // src: XBOX_DEBUG_PDB 0x82d65130 (old: FUN_009a08d0_Cls)
 {
     unsigned char b0;
     unsigned char b1;
@@ -1261,12 +1270,12 @@ struct FUN_009a08d0_Cls
     Inner097 u8;
     float f18;
     float f1c;
-    FUN_009a08d0_Cls* CombatLocationTarget_CombatLocationTarget();
+    CombatLocationTarget* CombatLocationTarget_CombatLocationTarget();
 };
 // @fnv 0x009a08d0
 // src: XBOX_PDB 0x009a08d0
 // pdb: CombatLocationTarget::CombatLocationTarget | CombatState.obj | debug, upstream name already matches, high
-FUN_009a08d0_Cls* FUN_009a08d0_Cls::CombatLocationTarget_CombatLocationTarget()
+CombatLocationTarget* CombatLocationTarget::CombatLocationTarget_CombatLocationTarget()
 {
     b0 = 0;
     b1 = 0;
@@ -1304,16 +1313,17 @@ struct Obj_1c4
 using ::SettingT;
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting424;
 
-struct FUN_009a0be0_Class
+struct CombatState_View55 // src: XBOX_RETAIL_PDB 0x8270e630 (old: FUN_009a0be0_Class)
 {
-    float __thiscall GetIdleAdjustedValue();
+    float __thiscall CombatState_GetLocationTargetCheckMovementDistance();
 };
 
 // Returns the float at this+0xc4 offset 0x1c, adding the runtime float setting when the idle's section is not 0xf, 6 or 0.
 // @fnv 0x009a0be0
+// src: XBOX_RETAIL_PDB 0x8270e630
 // pdb: CombatState::GetLocationTargetCheckMovementDistance | CombatState.obj | debug, object-file gap fill, medium
 // pdb locals: pcurrentGoal, egoal
-float FUN_009a0be0_Class::GetIdleAdjustedValue()
+float CombatState_View55::CombatState_GetLocationTargetCheckMovementDistance()
 {
     AnimIdle* idle = ((Obj_1c4*)*(void**)((char*)this + 0x1c4))->FUN_004f9bf0();
     if (idle)
@@ -1348,7 +1358,7 @@ struct Entry
     CombatTargetTimestamp ts;
 };
 
-struct FUN_009a0d00_shell
+struct CombatState_View56 // src: XBOX_RETAIL_PDB 0x827103c0 (old: FUN_009a0d00_shell)
 {
     void __thiscall CombatState_AddUnreachableCoverLocation(const void* aiCoverKey);
 };
@@ -1358,7 +1368,7 @@ struct FUN_009a0d00_shell
 // pdb: CombatState::AddUnreachableCoverLocation | CombatState.obj | retail, call graph (shared callers), high
 // pdb params: aiCoverKey
 // pdb locals: iindex
-void __thiscall FUN_009a0d00_shell::CombatState_AddUnreachableCoverLocation(const void* aiCoverKey)
+void __thiscall CombatState_View56::CombatState_AddUnreachableCoverLocation(const void* aiCoverKey)
 {
     if (!aiCoverKey)
         return;
@@ -1398,16 +1408,17 @@ struct FUN_009a0ec0_Node
     FUN_009a0ec0_Ts ts;
 };
 
-struct FUN_009a0ec0_shell
+struct CombatState_View59 // src: XBOX_RETAIL_PDB 0x82710430 (old: FUN_009a0ec0_shell)
 {
-    void __thiscall SetNodeBlockAndTimestamp(const FUN_009a0ec0_Block* a1);
+    void __thiscall CombatState_AddUnreachableLocation(const FUN_009a0ec0_Block* a1);
 };
 
 // @fnv 0x009a0ec0
+// src: XBOX_RETAIL_PDB 0x82710430
 // pdb: CombatState::AddUnreachableLocation | CombatState.obj | retail, call graph (shared callers), medium
 // pdb params: arWorldLocation
 // pdb locals: iindex
-void __thiscall FUN_009a0ec0_shell::SetNodeBlockAndTimestamp(const FUN_009a0ec0_Block* apBlock)
+void __thiscall CombatState_View59::CombatState_AddUnreachableLocation(const FUN_009a0ec0_Block* apBlock)
 {
     FUN_009a0ec0_Ts timeStamp;
     unsigned int index = reinterpret_cast<FUN_007881d0_shell*>(reinterpret_cast<char*>(this) + 0x174)->BSSimpleArray_CombatMember_1024_AddUninitialized();
@@ -1428,7 +1439,7 @@ struct TESAmmoInitCalls
     unsigned int __thiscall GetFieldBC();
 };
 
-struct FUN_009a1010_Class
+struct CombatState_View61 // src: XBOX_DEBUG_PDB 0x82d65b40 (old: FUN_009a1010_Class)
 {
     void CombatState_UpdateCombatStrength();
 };
@@ -1438,7 +1449,7 @@ struct FUN_009a1010_Class
 // pdb: CombatState::SetSecondaryCoverLocation | CombatState.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CombatState::UpdateCombatStrength
 // pdb params: apCombatCoverLocation
-void FUN_009a1010_Class::CombatState_UpdateCombatStrength()
+void CombatState_View61::CombatState_UpdateCombatStrength()
 {
     Actor* ptarget = (Actor*)(*(TESAmmoInitCalls**)((char*)this + 0x1c4))->GetFieldBC();
     *(float*)((char*)this + 0xd4) = ptarget->Actor_GetWeaponDamagePerSecond();
@@ -1457,7 +1468,7 @@ struct CoordinateTriple
     void* field0C;
 };
 
-struct FUN_009a2bf0_shell : CoordinateTriple
+struct CombatLocation_View6 : CoordinateTriple // src: XBOX_DEBUG_PDB 0x82d67ad0 (old: FUN_009a2bf0_shell)
 {
     void* field10;
     void* field14;
@@ -1470,7 +1481,7 @@ struct FUN_009a2bf0_shell : CoordinateTriple
 // src: COMMUNITY 0x009a2bf0
 // pdb: CombatLocation::SaveGame | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void FUN_009a2bf0_shell::CombatLocation_SaveGameBGS(BGSSaveFormBuffer* a_buffer)
+void CombatLocation_View6::CombatLocation_SaveGameBGS(BGSSaveFormBuffer* a_buffer)
 {
     BGSWorldLocation_SaveGame(a_buffer);
     a_buffer->SaveData((void*)&field14, 4, 0);
@@ -1480,12 +1491,12 @@ void FUN_009a2bf0_shell::CombatLocation_SaveGameBGS(BGSSaveFormBuffer* a_buffer)
 }
 }  // namespace fnv_009a2bf0
 
-struct FUN_00527ba0_Class
+struct BGSWorldLocation_View7 // src: XBOX_RETAIL_PDB 0x8234b640 (old: FUN_00527ba0_Class)
 {
     void __thiscall BGSWorldLocation_LoadGame(void*);
 };
 
-struct FUN_009a2c60_Class
+struct CombatLocation_View7 // src: XBOX_DEBUG_PDB 0x82d67b60 (old: FUN_009a2c60_Class)
 {
     void __thiscall CombatLocation_LoadGame(void*);
 };
@@ -1494,9 +1505,9 @@ struct FUN_009a2c60_Class
 // src: XBOX_DEBUG_PDB 0x009a2c60
 // pdb: CombatLocation::LoadGame | CombatState.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
-void FUN_009a2c60_Class::CombatLocation_LoadGame(void* apLoadGameBuffer)
+void CombatLocation_View7::CombatLocation_LoadGame(void* apLoadGameBuffer)
 {
-    ((FUN_00527ba0_Class*)this)->BGSWorldLocation_LoadGame(apLoadGameBuffer);
+    ((BGSWorldLocation_View7*)this)->BGSWorldLocation_LoadGame(apLoadGameBuffer);
     ((BGSLoadFormBuffer*)apLoadGameBuffer)->ReadTypedData((void*)((char*)this + 0x14), 4);
     ((BGSLoadFormBuffer*)apLoadGameBuffer)->ReadTypedData((void*)((char*)this + 0x18), 4);
     ((BGSLoadFormBuffer*)apLoadGameBuffer)->ReadTypedData((void*)((char*)this + 0x1c), 4);
@@ -1505,17 +1516,17 @@ void FUN_009a2c60_Class::CombatLocation_LoadGame(void* apLoadGameBuffer)
 
 namespace fnv_009a2d20 {
 
-struct FUN_009a2d20_s
+struct UnreachableCoverLocation // src: XBOX_DEBUG_PDB 0x82d67c70 (old: FUN_009a2d20_s)
 {
     int a;
     CombatTargetTimestamp ts;
-    void SaveFields_009a2d20(BGSSaveFormBuffer* buf);
+    void UnreachableCoverLocation_SaveGame(BGSSaveFormBuffer* buf);
 };
 // @fnv 0x009a2d20
-// src: GUESS 0x009a2d20 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82d67c70
 // pdb: UnreachableCoverLocation::SaveGame | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void FUN_009a2d20_s::SaveFields_009a2d20(BGSSaveFormBuffer* apBuffer)
+void UnreachableCoverLocation::UnreachableCoverLocation_SaveGame(BGSSaveFormBuffer* apBuffer)
 {
     apBuffer->SaveData(this, 4, 0);
     ts.SaveTimeStamp(apBuffer);
@@ -1525,7 +1536,7 @@ void FUN_009a2d20_s::SaveFields_009a2d20(BGSSaveFormBuffer* apBuffer)
 class BGSLoadGameBuffer;
 namespace fnv_009a2d50 {
 
-struct FUN_009a2d50_s
+struct UnreachableCoverLocation_View // src: XBOX_DEBUG_PDB 0x82d67cb8 (old: FUN_009a2d50_s)
 {
     int a;
     CombatTargetTimestamp ts;
@@ -1536,7 +1547,7 @@ struct FUN_009a2d50_s
 // src: XBOX_DEBUG_PDB 0x009a2d50
 // pdb: UnreachableCoverLocation::LoadGame | CombatState.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
-void FUN_009a2d50_s::UnreachableCoverLocation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void UnreachableCoverLocation_View::UnreachableCoverLocation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->ReadTypedData(this, 4);
     ts.LoadGame((::BGSLoadGameBuffer*)apLoadGameBuffer);
@@ -1546,11 +1557,11 @@ void FUN_009a2d50_s::UnreachableCoverLocation_LoadGame(BGSLoadFormBuffer* apLoad
 class BGSLoadGameBuffer;
 namespace fnv_009a2db0 {
 
-struct FUN_00527ba0_t
+struct BGSWorldLocation_View9 // src: XBOX_RETAIL_PDB 0x8234b640 (old: FUN_00527ba0_t)
 {
     void BGSWorldLocation_LoadGame(BGSLoadGameBuffer*);
 };
-struct FUN_009a2db0_shell : FUN_00527ba0_t
+struct UnreachableLocation_View3 : BGSWorldLocation_View9 // src: XBOX_DEBUG_PDB 0x82d67d40 (old: FUN_009a2db0_shell)
 {
     void UnreachableLocation_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
@@ -1558,7 +1569,7 @@ struct FUN_009a2db0_shell : FUN_00527ba0_t
 // src: XBOX_DEBUG_PDB 0x009a2db0
 // pdb: UnreachableLocation::LoadGame | CombatState.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
-void FUN_009a2db0_shell::UnreachableLocation_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+void UnreachableLocation_View3::UnreachableLocation_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSWorldLocation_LoadGame(apLoadGameBuffer);
     ((CombatTargetTimestamp*)((char*)this + 0x10))->LoadGame((::BGSLoadGameBuffer*)apLoadGameBuffer);
@@ -1579,13 +1590,13 @@ struct CombatSaveData
     unsigned char unk08[16];
     int unk18;
     int unk1C;
-    void SaveState_009a3130(BGSSaveFormBuffer*);
+    void CombatLocationTarget_SaveGame(BGSSaveFormBuffer*);
 };
 // @fnv 0x009a3130
-// src: GUESS 0x009a3130 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x8270e910
 // pdb: CombatLocationTarget::SaveGame | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void CombatSaveData::SaveState_009a3130(BGSSaveFormBuffer* apSaveGameBuffer)
+void CombatSaveData::CombatLocationTarget_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData((void*)&unk0, 1, 0);
     apSaveGameBuffer->SaveData((void*)&unk1, 1, 0);
@@ -1637,11 +1648,11 @@ struct Elem54
 };
 struct RetObj
 {
-    void FUN_006e4430();
+    void PathingCoverLocation_OperatorAssign();
 };
 struct Helper
 {
-    void FUN_009a32a0(unsigned int, int);
+    void BSSimpleArray_SetSize_11(unsigned int, int);
     RetObj* FUN_009052c0(unsigned int, void*);
 };
 struct Host
@@ -1651,27 +1662,27 @@ struct Host
     unsigned int cnt;
     void ProcessElements(Helper*);
 };
-// Calls FUN_009a32a0 with cnt and 1, then for each of cnt elements calls FUN_009052c0(i, &arr[i]) and FUN_006e4430 on the result.
+// Calls BSSimpleArray_SetSize_11 with cnt and 1, then for each of cnt elements calls FUN_009052c0(i, &arr[i]) and PathingCoverLocation_OperatorAssign on the result.
 // @fnv 0x009a3780
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::CopyTo<1024> | CombatState.obj | debug, call graph, medium
 // pdb params: aDestArray
 // pdb locals: i
 void Host::ProcessElements(Helper* apHelper)
 {
-    apHelper->FUN_009a32a0(cnt, 1);
+    apHelper->BSSimpleArray_SetSize_11(cnt, 1);
     for (unsigned int i = 0; i < cnt; ++i)
     {
-        apHelper->FUN_009052c0(i, &arr[i])->FUN_006e4430();
+        apHelper->FUN_009052c0(i, &arr[i])->PathingCoverLocation_OperatorAssign();
     }
 }
 
-struct FUN_009cc490_shell
+struct CombatState_View64 // src: XBOX_DEBUG_PDB 0x82da2918 (old: FUN_009cc490_shell)
 {
     void CombatState_SetLocationUnreachable(unsigned int flags);
 };
 // @fnv 0x009cc490
 // src: XBOX_PDB 0x009cc490
-void FUN_009cc490_shell::CombatState_SetLocationUnreachable(unsigned int flags)
+void CombatState_View64::CombatState_SetLocationUnreachable(unsigned int flags)
 {
     *(unsigned int*)((char*)this + 4) |= flags;
 }
@@ -1680,19 +1691,19 @@ struct CCL
 {
     int v;
 };
-struct FUN_009d6730_shell : CombatState
+struct CombatState_View67 : CombatState // src: XBOX_DEBUG_PDB 0x82dae6d8 (old: FUN_009d6730_shell)
 {
     CCL* CombatState_GetMaybeFleeTimer0A0(CCL* out);
 };
 // @fnv 0x009d6730
 // src: COMMUNITY 0x009d6730
-CCL* FUN_009d6730_shell::CombatState_GetMaybeFleeTimer0A0(CCL* out)
+CCL* CombatState_View67::CombatState_GetMaybeFleeTimer0A0(CCL* out)
 {
     *out = *(CCL*)((char*)this + 0xa0);
     return out;
 }
 
-struct FUN_009d6c80_shell
+struct CombatState_View12 // src: XBOX_DEBUG_PDB 0x82d64d80 (old: FUN_009d6c80_shell)
 {
     void CombatState_UnreserveCoverLocation(CombatCoverPointData_combatstate*);
     void CombatState_UnreserveSecondaryCoverLocation();
@@ -1700,12 +1711,12 @@ struct FUN_009d6c80_shell
 // @fnv 0x009d6c80
 // src: COMMUNITY 0x009d6c80
 // pdb: CombatState::UnreserveSecondaryCoverLocation | CombatProcedureMove.obj | debug, upstream name already matches, high
-void FUN_009d6c80_shell::CombatState_UnreserveSecondaryCoverLocation()
+void CombatState_View12::CombatState_UnreserveSecondaryCoverLocation()
 {
     CombatState_UnreserveCoverLocation(*(CombatCoverPointData_combatstate**)((char*)this + 0xe8));
 }
 
-struct FUN_009d7c20_shell : CombatState
+struct CombatState_View21 : CombatState // src: XBOX_DEBUG_PDB 0x82d64c88 (old: FUN_009d7c20_shell)
 {
     void CombatState_ReserveCoverLocation(CombatCoverPointData_combatstate*);
     void CombatState_ReserveSecondaryCoverLocation();
@@ -1713,7 +1724,7 @@ struct FUN_009d7c20_shell : CombatState
 // @fnv 0x009d7c20
 // src: XBOX_PDB 0x009d7c20
 // pdb: CombatState::ReserveSecondaryCoverLocation | CombatProcedureMove.obj | debug, upstream name already matches, high
-void FUN_009d7c20_shell::CombatState_ReserveSecondaryCoverLocation()
+void CombatState_View21::CombatState_ReserveSecondaryCoverLocation()
 {
     CombatState_ReserveCoverLocation(*(CombatCoverPointData_combatstate**)((char*)this + 0xe8));
 }
@@ -1722,15 +1733,15 @@ struct RefX
 {
     bool TESForm_GetDisabledOrDeleted();
 };
-struct FUN_00981340_shell
+struct CombatState_View27 // src: XBOX_DEBUG_PDB 0x82d30710 (old: FUN_00981340_shell)
 {
     void FreeSlot(int);
 };
-struct FUN_0097cfc0_shell
+struct CombatState_View24 // src: XBOX_DEBUG_PDB 0x82d29f38 (old: FUN_0097cfc0_shell)
 {
     void* GetActionAtIndex(int);
 };
-struct FUN_0099a530_shell
+struct CombatState_View33 // src: XBOX_RETAIL_PDB 0x8270d938 (old: FUN_0099a530_shell)
 {
     void CombatState_CheckReferences();
 };
@@ -1738,20 +1749,20 @@ struct FUN_0099a530_shell
 // src: XBOX_PDB 0x0099a530
 // pdb: CombatState::CheckReferences | CombatState.obj | retail, upstream name already matches, high
 // pdb locals: pweapon, pammo, i, pcombatItem
-void FUN_0099a530_shell::CombatState_CheckReferences()
+void CombatState_View33::CombatState_CheckReferences()
 {
     void* a = *(void**)((char*)this + 0x19c);
     void* b = *(void**)((char*)this + 0x1a0);
     for (unsigned int i = 0; i < 5; ++i)
     {
-        void* pSlotObj = ((FUN_0097cfc0_shell*)this)->GetActionAtIndex(i);
+        void* pSlotObj = ((CombatState_View24*)this)->GetActionAtIndex(i);
         if (pSlotObj && *(void**)pSlotObj && ((RefX*)*(void**)pSlotObj)->TESForm_GetDisabledOrDeleted())
-            ((FUN_00981340_shell*)this)->FreeSlot(i);
+            ((CombatState_View27*)this)->FreeSlot(i);
     }
-    if (a != ((FUN_0097cfc0_shell*)this)->GetActionAtIndex(3) || b != ((FUN_0097cfc0_shell*)this)->GetActionAtIndex(4))
+    if (a != ((CombatState_View24*)this)->GetActionAtIndex(3) || b != ((CombatState_View24*)this)->GetActionAtIndex(4))
     {
-        ((FUN_00981340_shell*)this)->FreeSlot(3);
-        ((FUN_00981340_shell*)this)->FreeSlot(4);
+        ((CombatState_View27*)this)->FreeSlot(3);
+        ((CombatState_View27*)this)->FreeSlot(4);
     }
 }
 
@@ -1767,7 +1778,7 @@ struct FUN_009a3280_shell
 {
     void* FUN_009a3280(int);
 };
-struct FUN_009a2f50_shell
+struct CombatCoverSearchInfo_View6 // src: XBOX_RETAIL_PDB 0x8270f0f8 (old: FUN_009a2f50_shell)
 {
     void CombatCoverSearch_SaveGameBGS(BGSSaveFormBuffer* buffer);
 };
@@ -1776,7 +1787,7 @@ struct FUN_009a2f50_shell
 // pdb: CombatCoverSearchInfo::SaveGame | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
 // pdb locals: isaveGameCount, i, coverLocation
-void FUN_009a2f50_shell::CombatCoverSearch_SaveGameBGS(BGSSaveFormBuffer* buffer)
+void CombatCoverSearchInfo_View6::CombatCoverSearch_SaveGameBGS(BGSSaveFormBuffer* buffer)
 {
     buffer->SaveData(this, 12, 0);
     buffer->SaveData((char*)this + 12, 12, 0);
@@ -1799,7 +1810,7 @@ namespace fnv_009a3050 {
 
 struct Helper
 {
-    void FUN_009a32a0(unsigned int, int);
+    void BSSimpleArray_SetSize_11(unsigned int, int);
 };
 struct FUN_009a3280_shell
 {
@@ -1825,7 +1836,7 @@ void CombatSaveGameData::CombatCoverSearchInfo_LoadGame(BGSLoadFormBuffer* apLoa
     apLoadGameBuffer->ReadTypedData((char*)this + 0x34, 4);
     ((CombatTargetTimestamp*)((char*)this + 0x1c))->LoadGame(apLoadGameBuffer);
     unsigned int count = apLoadGameBuffer->ReadElementCount();
-    ((Helper*)((char*)this + 0x20))->FUN_009a32a0(count, 1);
+    ((Helper*)((char*)this + 0x20))->BSSimpleArray_SetSize_11(count, 1);
     unsigned int i = 0;
     for (; i < count; ++i)
     {
@@ -1835,7 +1846,7 @@ void CombatSaveGameData::CombatCoverSearchInfo_LoadGame(BGSLoadFormBuffer* apLoa
 }
 }  // namespace fnv_009a3050
 
-struct FUN_0097ee20_shell
+struct CombatLocation // src: XBOX_DEBUG_PDB 0x82d2be40 (old: FUN_0097ee20_shell)
 {
     char _pad[0x10];
     int f10;
@@ -1843,14 +1854,14 @@ struct FUN_0097ee20_shell
     float f18;
     int f1c;
     void BGSWorldLocation_BGSWorldLocation();
-    FUN_0097ee20_shell* CombatLocation_CombatLocation();
+    CombatLocation* CombatLocation_CombatLocation();
 };
 
 // Calls FUN_0097ede0, then sets f10 to 0, f14 to -1, f18 to 0.0f and f1c to 0, returning this.
 // @fnv 0x0097ee20
 // src: XBOX_PDB 0x0097ee20
 // pdb: CombatLocation::CombatLocation | CombatController.obj | debug, upstream name already matches, high
-FUN_0097ee20_shell* FUN_0097ee20_shell::CombatLocation_CombatLocation()
+CombatLocation* CombatLocation::CombatLocation_CombatLocation()
 {
     BGSWorldLocation_BGSWorldLocation();
     f10 = 0;
@@ -1893,16 +1904,17 @@ bool Container::CombatState_CheckShouldUpdateDetection(int, TESWorldSpace* apTar
 
 namespace fnv_0099a680 {
 
-struct FUN_0099a680_s
+struct CombatState_View36 // src: XBOX_RETAIL_PDB 0x8270da40 (old: FUN_0099a680_s)
 {
     char pad[0x9c];
     CombatTargetTimestamp stamp;
-    void SetStampFromActor(int);
+    void PerformedMeleeAttack(int);
 };
 // @fnv 0x0099a680
+// src: XBOX_RETAIL_PDB 0x8270da40
 // pdb: CombatState::PerformedMeleeAttack | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apTarget
-void FUN_0099a680_s::SetStampFromActor(int)
+void CombatState_View36::PerformedMeleeAttack(int)
 {
     CombatTargetTimestamp t(Actor::GetActorScale());
     stamp = t;
@@ -1936,7 +1948,7 @@ void C99::CombatState_PreActivateReference(int apRef)
 }
 
 namespace fnv_0099a7d0 {
-bool __fastcall IsFleeing_00981990(void*);
+bool __fastcall CombatController_IsFleeing(void*);
 void* __fastcall _FNV_GetObjectReference(void*);
 int __fastcall _FNV_GetFormType(void*);
 int __fastcall _ref_0084e3a0(void*);
@@ -1954,7 +1966,7 @@ struct CTSHelper
 void CombatState::ActivatedReference(TESObjectREFR* apRef, TESBoundObject* apObject, int aiCount, bool abActivatedScriptOnly)
 {
     using namespace fnv_0099a7d0;
-    if (IsFleeing_00981990((*(void**)((char*)this + 0x1c4))))
+    if (CombatController_IsFleeing((*(void**)((char*)this + 0x1c4))))
     {
         if (_FNV_GetFormType(_FNV_GetObjectReference(apRef)) == 0x1c)
         {
@@ -1985,7 +1997,7 @@ void FUN_0099b540_s::SetFlags(unsigned int mask, bool set)
         flags &= ~mask;
 }
 
-struct FUN_009a0600_shell
+struct CombatState_View50 // src: XBOX_RETAIL_PDB 0x8270e418 (old: FUN_009a0600_shell)
 {
     unsigned char _pad[0xE4];
     CombatCoverPointData_combatstate* m_pCurrentCoverPoint;
@@ -1994,7 +2006,7 @@ struct FUN_009a0600_shell
 };
 // @fnv 0x009a0600
 // src: XBOX_PDB 0x009a0600
-bool FUN_009a0600_shell::CombatState_IsCoverLocationValid(CombatCoverPointData_combatstate* apCoverLocation)
+bool CombatState_View50::CombatState_IsCoverLocationValid(CombatCoverPointData_combatstate* apCoverLocation)
 {
     if (!apCoverLocation)
         return false;
@@ -2008,7 +2020,7 @@ struct Host
     unsigned char* field_C4;
     unsigned char pad1[0x1C4 - 0xC4 - 4];
     AlchemyItem* field_1C4;
-    bool GetHasBufferedDetection_0097ee90();
+    bool CombatState_GetHasBufferedDetection();
     bool CombatState_CheckUseLocationTargetMaxDistance();
 };
 // @fnv 0x009a0a80
@@ -2020,7 +2032,7 @@ bool Host::CombatState_CheckUseLocationTargetMaxDistance()
     void* tmp = ((AlchemyItem*)field_1C4)->CombatController_GetTarget();
     if (tmp != 0)
     {
-        if (GetHasBufferedDetection_0097ee90() || field_1C4->CombatController_IsSearching())
+        if (CombatState_GetHasBufferedDetection() || field_1C4->CombatController_IsSearching())
             return true;
     }
     if (tmp == 0 && field_C4 != 0 && *field_C4 == 2)
@@ -2033,7 +2045,7 @@ struct Target
 {
     float f[8];
 };
-struct FUN_009a0b00_s
+struct CombatState_View11 // src: XBOX_RETAIL_PDB 0x82246800 (old: FUN_009a0b00_s)
 {
     char pad[0xc4];
     Target* t;
@@ -2045,7 +2057,7 @@ struct FUN_009a0b00_s
 // @fnv 0x009a0b00
 // src: COMMUNITY 0x009a0b00
 // pdb: CombatState::GetLocationTargetDistance | CombatState.obj | retail, upstream name already matches, high
-float FUN_009a0b00_s::CombatState_GetLocationTargetDistance()
+float CombatState_View11::CombatState_GetLocationTargetDistance()
 {
     if (CombatState_CheckUseLocationTargetMaxDistance())
         return t->f[7];
@@ -2066,7 +2078,7 @@ struct InnerData
     float val1c;
 };
 
-struct FUN_009a0b70_shell
+struct CombatState_View54 // src: XBOX_DEBUG_PDB 0x82d65420 (old: FUN_009a0b70_shell)
 {
     char pad_c4[0xc4];
     InnerData* ptr;
@@ -2077,7 +2089,7 @@ struct FUN_009a0b70_shell
 // @fnv 0x009a0b70
 // src: XBOX_DEBUG_PDB 0x009a0b70
 // pdb: CombatState::GetLocationTargetNearTargetDistance | CombatState.obj | debug, call graph, high
-float FUN_009a0b70_shell::CombatState_GetLocationTargetNearTargetDistance()
+float CombatState_View54::CombatState_GetLocationTargetNearTargetDistance()
 {
     if (ptr->flag)
         return ptr->val1c + *originalRuntimeFloatSetting424.Float();
@@ -2090,15 +2102,15 @@ struct AX
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
-struct FUN_009a33e0_shell : AX
+struct BSSimpleArray_View442 : AX // src: XBOX_DEBUG_PDB 0x82d688b8 (confidence: medium) (old: FUN_009a33e0_shell)
 {
-    FUN_009a33e0_shell* BSSimpleArray_TESObjectWEAP_1024_BSSimpleArray_TESObjectWEAP_1024();
+    BSSimpleArray_View442* BSSimpleArray_TESObjectWEAP_1024_BSSimpleArray_TESObjectWEAP_1024();
 };
 // Sets the object's vtable pointer to DAT_0108e068, calls FUN_006b3eb0(0, 0), and returns this.
 // @fnv 0x009a33e0
 // src: XBOX_PDB 0x009a33e0
 // pdb: BSSimpleArray<TESObjectWEAP *,1024>::BSSimpleArray<TESObjectWEAP *,1024> | CombatState.obj | debug, object-file gap fill, medium
-FUN_009a33e0_shell* FUN_009a33e0_shell::BSSimpleArray_TESObjectWEAP_1024_BSSimpleArray_TESObjectWEAP_1024()
+BSSimpleArray_View442* BSSimpleArray_View442::BSSimpleArray_TESObjectWEAP_1024_BSSimpleArray_TESObjectWEAP_1024()
 {
     *(int**)this = &DAT_0108e068;
     BSSimpleArray_float_1024_InitialSetup(0, 0);
@@ -2106,11 +2118,11 @@ FUN_009a33e0_shell* FUN_009a33e0_shell::BSSimpleArray_TESObjectWEAP_1024_BSSimpl
 }
 
 extern int DAT_0108e07c;
-struct FUN_009a39f0_t
+struct BSSimpleArray_View448 // src: XBOX_DEBUG_PDB 0x82d6a7d8 (old: FUN_009a39f0_t)
 {
-    void UpdateState_009a39f0(unsigned int, unsigned int);
+    void BSSimpleArray__InitialSetup_11(unsigned int, unsigned int);
 };
-struct FUN_009a3430_shell : FUN_009a39f0_t
+struct FUN_009a3430_shell : BSSimpleArray_View448
 {
     FUN_009a3430_shell* BSSimpleArray_UnreachableCoverLocation_1024_BSSimpleArray_UnreachableCoverLocation_1024();
 };
@@ -2121,24 +2133,24 @@ struct FUN_009a3430_shell : FUN_009a39f0_t
 FUN_009a3430_shell* FUN_009a3430_shell::BSSimpleArray_UnreachableCoverLocation_1024_BSSimpleArray_UnreachableCoverLocation_1024()
 {
     *(int**)this = &DAT_0108e07c;
-    UpdateState_009a39f0(0, 0);
+    BSSimpleArray__InitialSetup_11(0, 0);
     return this;
 }
 
 namespace fnv_009a3460 {
 extern int DAT_0108e07c;
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
-struct FUN_009a3460_shell : GlobalObject_00869f00
+struct BSSimpleArray_View170 : BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x82d68d20 (old: FUN_009a3460_shell)
 {
-    void ResetVirtualTableAndClear_009a3460();
+    void BSSimpleArray_Destructor_46();
 };
 // @fnv 0x009a3460
-// src: GUESS 0x009a3460 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82d68d20
 // pdb: BSSimpleArray<UnreachableCoverLocation,1024>::~BSSimpleArray<UnreachableCoverLocation,1024> | CombatState.obj | debug, call graph, medium
-void FUN_009a3460_shell::ResetVirtualTableAndClear_009a3460()
+void BSSimpleArray_View170::BSSimpleArray_Destructor_46()
 {
     *(int**)this = &DAT_0108e07c;
     Clear(true);
@@ -2150,15 +2162,15 @@ struct FUN_009a3bc0_t
 {
     void Initialize(unsigned int, unsigned int);
 };
-struct FUN_009a35c0_shell : FUN_009a3bc0_t
+struct BSSimpleArray_View443 : FUN_009a3bc0_t // src: XBOX_DEBUG_PDB 0x82d69220 (confidence: medium) (old: FUN_009a35c0_shell)
 {
-    FUN_009a35c0_shell* BSSimpleArray_UnreachableLocation_1024_BSSimpleArray_UnreachableLocation_1024();
+    BSSimpleArray_View443* BSSimpleArray_UnreachableLocation_1024_BSSimpleArray_UnreachableLocation_1024();
 };
 // Sets the object's vtable pointer to DAT_0108e090, calls Initialize with 0, 0, and returns this.
 // @fnv 0x009a35c0
 // src: COMMUNITY 0x009a35c0
 // pdb: BSSimpleArray<UnreachableLocation,1024>::BSSimpleArray<UnreachableLocation,1024> | CombatState.obj | debug, object-file run extension, low
-FUN_009a35c0_shell* FUN_009a35c0_shell::BSSimpleArray_UnreachableLocation_1024_BSSimpleArray_UnreachableLocation_1024()
+BSSimpleArray_View443* BSSimpleArray_View443::BSSimpleArray_UnreachableLocation_1024_BSSimpleArray_UnreachableLocation_1024()
 {
     *(int**)this = &DAT_0108e090;
     Initialize(0, 0);
@@ -2177,26 +2189,26 @@ struct S6
 
 struct RetObj
 {
-    void FUN_006e4430(const RetObj*);
+    void PathingCoverLocation_OperatorAssign(const RetObj*);
 };
 
-struct FUN_00997480_shell
+struct CombatCoverLocation_View4 // src: XBOX_RETAIL_PDB 0x8270d788 (old: FUN_00997480_shell)
 {
-    void CombatCoverLocation_Copy(const FUN_00997480_shell* apCopy);
+    void CombatCoverLocation_Copy(const CombatCoverLocation_View4* apCopy);
 };
 
 // @fnv 0x00997480
 // src: COMMUNITY 0x00997480
 // pdb: CombatCoverLocation::Copy | CombatState.obj | retail, upstream name already matches, high
 // pdb params: apCopy
-void FUN_00997480_shell::CombatCoverLocation_Copy(const FUN_00997480_shell* apCopy)
+void CombatCoverLocation_View4::CombatCoverLocation_Copy(const CombatCoverLocation_View4* apCopy)
 {
     *(bool*)((char*)this + 0) = *(bool*)((char*)apCopy + 0);
     *(bool*)((char*)this + 1) = *(bool*)((char*)apCopy + 1);
     *(unsigned char*)((char*)this + 2) = *(unsigned char*)((char*)apCopy + 2);
     *(int*)((char*)this + 4) = *(int*)((char*)apCopy + 4);
     *(S12*)((char*)this + 8) = *(S12*)((char*)apCopy + 8);
-    ((RetObj*)((char*)this + 0x14))->FUN_006e4430((RetObj*)((char*)apCopy + 0x14));
+    ((RetObj*)((char*)this + 0x14))->PathingCoverLocation_OperatorAssign((RetObj*)((char*)apCopy + 0x14));
     *(unsigned int*)((char*)this + 0x68) = *(unsigned int*)((char*)apCopy + 0x68);
     *(unsigned int*)((char*)this + 0x6c) = *(unsigned int*)((char*)apCopy + 0x6c);
     *(S6*)((char*)this + 0x70) = *(S6*)((char*)apCopy + 0x70);
@@ -2217,11 +2229,11 @@ struct Host
 {
     void ProcessElements(Helper*);
 };
-struct Unk975C0
+struct CombatCoverSearchInfo_View7 // src: XBOX_DEBUG_PDB 0x82d59998 (old: Unk975C0)
 {
     void CombatCoverSearchInfo_Clear();
 };
-struct FUN_00997520_shell : Unk975C0
+struct CombatCoverSearchInfo_View5 : CombatCoverSearchInfo_View7 // src: XBOX_RETAIL_PDB 0x82710b88 (old: FUN_00997520_shell)
 {
     void CoverSearch_Set(const void* apParam);
 };
@@ -2230,7 +2242,7 @@ struct FUN_00997520_shell : Unk975C0
 // src: COMMUNITY 0x00997520
 // pdb: CombatCoverSearchInfo::Copy | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apCopy
-void FUN_00997520_shell::CoverSearch_Set(const void* apParam)
+void CombatCoverSearchInfo_View5::CoverSearch_Set(const void* apParam)
 {
     if (!apParam)
     {
@@ -2249,23 +2261,23 @@ void FUN_00997520_shell::CoverSearch_Set(const void* apParam)
 }  // namespace fnv_00997520
 
 namespace fnv_00997aa0 {
-struct FUN_00981340_shell
+struct CombatState_View27 // src: XBOX_DEBUG_PDB 0x82d30710 (old: FUN_00981340_shell)
 {
     void FreeSlot(int);
 };
 
-struct FUN_009a0680_shell : FUN_00981340_shell
+struct CombatState_View51 : CombatState_View27 // src: XBOX_RETAIL_PDB 0x8270e450 (old: FUN_009a0680_shell)
 {
-    void ClearAndDeletePointer();
+    void CombatState_ClearCombatLocation();
 };
 
-struct FUN_0099a9a0_shell : FUN_009a0680_shell
+struct CombatState_View7 : CombatState_View51 // src: XBOX_RETAIL_PDB 0x82713668 (old: FUN_0099a9a0_shell)
 {
     void CombatState_ClearCoverLocation(int);
     void CombatState_ClearSecondaryCoverLocation(int);
 };
 
-struct FUN_009a0a40_shell : FUN_0099a9a0_shell
+struct FUN_009a0a40_shell : CombatState_View7
 {
 };
 
@@ -2277,79 +2289,80 @@ struct PrimaryBase : FUN_009a0a40_shell
     void CombatState_DeleteInventoryData();
 };
 
-struct GlobalObject_00869f00;
-void __fastcall CombatState_UpdateState_009a3410(GlobalObject_00869f00*);
+struct BSSimpleArray_View;
+void __fastcall BSSimpleArray_Destructor_45(BSSimpleArray_View*);
 
-struct Base_009a3410
+struct BSSimpleArray_View215 // src: XBOX_DEBUG_PDB 0x82d68900 (old: Base_009a3410)
 {
     int pad;
-    ~Base_009a3410()
+    ~BSSimpleArray_View215()
     {
-        CombatState_UpdateState_009a3410((GlobalObject_00869f00*)this);
+        BSSimpleArray_Destructor_45((BSSimpleArray_View*)this);
     }
 };
 
-struct FUN_006e4d00_shell
+struct CombatCoverSearchInfo_View3 // src: XBOX_DEBUG_PDB 0x82975e18 (old: FUN_006e4d00_shell)
 {
     int pad;
     void CallMemberFunction();
-    ~FUN_006e4d00_shell()
+    ~CombatCoverSearchInfo_View3()
     {
         CallMemberFunction();
     }
 };
 
-struct FUN_009a3460_shell
+struct BSSimpleArray_View170 // src: XBOX_DEBUG_PDB 0x82d68d20 (old: FUN_009a3460_shell)
 {
     int pad;
-    void ResetVirtualTableAndClear_009a3460();
-    ~FUN_009a3460_shell()
+    void BSSimpleArray_Destructor_46();
+    ~BSSimpleArray_View170()
     {
-        ResetVirtualTableAndClear_009a3460();
+        BSSimpleArray_Destructor_46();
     }
 };
 
-struct FUN_009a35f0_class
+struct BSSimpleArray_View444 // src: XBOX_DEBUG_PDB 0x82d69268 (old: FUN_009a35f0_class)
 {
     int pad;
-    void UpdateState_009a35f0();
-    ~FUN_009a35f0_class()
+    void BSSimpleArray_Destructor_47();
+    ~BSSimpleArray_View444()
     {
-        UpdateState_009a35f0();
+        BSSimpleArray_Destructor_47();
     }
 };
 
-struct Ptr2_006e9e20
+struct NiPointer_View75 // src: XBOX_DEBUG_PDB 0x82981cc0 (old: Ptr2_006e9e20)
 {
     int pad;
-    ~Ptr2_006e9e20();
+    ~NiPointer_View75();
 };
 
-struct FUN_00997aa0 : PrimaryBase, Base_009a3410
+struct CombatState_View29 : PrimaryBase, BSSimpleArray_View215 // src: XBOX_RETAIL_PDB 0x82713428 (old: FUN_00997aa0)
 {
     char pad_28[0xec - 0x28];
-    FUN_006e4d00_shell m_ec;
+    CombatCoverSearchInfo_View3 m_ec;
     char pad_f0[0x128 - 0xf0];
-    FUN_006e4d00_shell m_128;
+    CombatCoverSearchInfo_View3 m_128;
     char pad_12c[0x164 - 0x12c];
-    FUN_009a3460_shell m_164;
+    BSSimpleArray_View170 m_164;
     char pad_168[0x174 - 0x168];
-    FUN_009a35f0_class m_174;
+    BSSimpleArray_View444 m_174;
     char pad_178[0x224 - 0x178];
-    Ptr2_006e9e20 m_224;
+    NiPointer_View75 m_224;
 
-    ~FUN_00997aa0();
+    ~CombatState_View29();
 };
 
 // @fnv 0x00997aa0
+// src: XBOX_RETAIL_PDB 0x82713428
 // pdb: CombatState::~CombatState | CombatState.obj | retail, object-file run extension, high
 // pdb locals: i
-FUN_00997aa0::~FUN_00997aa0()
+CombatState_View29::~CombatState_View29()
 {
     CombatState_DeleteInventoryData();
     CombatState_ClearCoverLocation(0);
     CombatState_ClearSecondaryCoverLocation(0);
-    ClearAndDeletePointer();
+    CombatState_ClearCombatLocation();
     CombatState_ClearLocationTarget(this);
     for (unsigned int i = 0; i < 5; ++i)
     {
@@ -2366,7 +2379,7 @@ struct TESAmmoInitCalls
 
 bool __cdecl CombatController_CheckHasEquip(void*, int);
 
-struct FUN_00997cb0_Class
+struct CombatState_View3 // src: XBOX_RETAIL_PDB 0x82243128 (old: FUN_00997cb0_Class)
 {
     void CombatState_Update();
 };
@@ -2378,20 +2391,21 @@ struct SubObj
     virtual bool vf2(bool);
 };
 
-struct FUN_00997c30_shell : FUN_00997cb0_Class
+struct CombatState_View14 : CombatState_View3 // src: XBOX_RETAIL_PDB 0x82716a68 (old: FUN_00997c30_shell)
 {
-    void EvaluateWeaponScores();
-    void InitAmmoState();
+    void CombatState_UpdateInventoryData();
+    void CombatState_DoInitialUpdate();
 };
 
 // @fnv 0x00997c30
+// src: XBOX_RETAIL_PDB 0x82716a68
 // pdb: CombatState::DoInitialUpdate | CombatState.obj | debug, call graph, medium
 // pdb locals: pattacker
-void FUN_00997c30_shell::InitAmmoState()
+void CombatState_View14::CombatState_DoInitialUpdate()
 {
     void* local4 = (void*)((TESAmmoInitCalls*)*(void**)((char*)this + 0x1c4))->GetFieldBC();
     *(char*)((char*)this + 0x75) = CombatController_CheckHasEquip(local4, 0);
-    EvaluateWeaponScores();
+    CombatState_UpdateInventoryData();
     CombatState_Update();
     *(char*)((char*)this + 0xc8) = ((SubObj*)((char*)local4 + 0xa4))->vf2(true);
     *(char*)((char*)this + 0xc9) = *(char*)((char*)this + 0xc8);
@@ -2411,17 +2425,17 @@ struct MyClass
     void CombatGroup_GetTargetDetectionLevel(int, int, int*, CombatTargetTimestamp*, bool*, bool*);
 };
 
-extern Setting g_011cf198;
-extern Setting originalRuntimeFloatSetting492;
+extern Setting fCombatStrengthUpdateTime; // src: XBOX_RETAIL_PDB 0x83016a3c (old: g_011cf198)
+extern Setting fCombatThreatRatioUpdateTime; // src: XBOX_RETAIL_PDB 0x83016a48 (old: originalRuntimeFloatSetting492)
 
-struct FUN_00999160_struct
+struct CombatState_View4 // src: XBOX_RETAIL_PDB 0x827150e8 (old: FUN_00999160_struct)
 {
     char pad_00[0x1c4];
     EffectSetting* field_1C4;
 
-    void EvaluateWeaponScores();
+    void CombatState_UpdateInventoryData();
     void CombatState_UpdateCombatStrength();
-    void UpdateRangeValue();
+    void CombatState_UpdateThreatRatio();
 
     void CombatState_UpdateLow();
 };
@@ -2431,7 +2445,7 @@ struct FUN_00999160_struct
 // src: XBOX_PDB 0x00999160
 // pdb: CombatState::UpdateLow | CombatState.obj | retail, upstream name already matches, high
 // pdb locals: ptarget, pattacker
-void FUN_00999160_struct::CombatState_UpdateLow()
+void CombatState_View4::CombatState_UpdateLow()
 {
     unsigned int count = ((TESAmmoInitCalls*)field_1C4)->GetFieldBC();
     int target = (int)((AlchemyItem*)field_1C4)->CombatController_GetTarget();
@@ -2443,17 +2457,17 @@ void FUN_00999160_struct::CombatState_UpdateLow()
     }
     if (*(bool*)((char*)this + 0x77))
     {
-        EvaluateWeaponScores();
+        CombatState_UpdateInventoryData();
     }
     if (((TimeoutTimer*)((char*)this + 0x204))->CheckTimer())
     {
         CombatState_UpdateCombatStrength();
-        ((TimeoutTimer*)((char*)this + 0x204))->Start(*g_011cf198.Float());
+        ((TimeoutTimer*)((char*)this + 0x204))->Start(*fCombatStrengthUpdateTime.Float());
     }
     if (((TimeoutTimer*)((char*)this + 0x20c))->CheckTimer())
     {
-        UpdateRangeValue();
-        ((TimeoutTimer*)((char*)this + 0x20c))->Start(*originalRuntimeFloatSetting492.Float());
+        CombatState_UpdateThreatRatio();
+        ((TimeoutTimer*)((char*)this + 0x20c))->Start(*fCombatThreatRatioUpdateTime.Float());
     }
 }
 }  // namespace fnv_00999160
@@ -2463,16 +2477,16 @@ struct WEAPStub;
 
 
 
-struct FUN_0099a2d0_shell
+struct CombatState_View32 // src: XBOX_RETAIL_PDB 0x8270d830 (old: FUN_0099a2d0_shell)
 {
     WEAPStub* GetBestWeapon();
 };
 
-// Scores weapon types 0-6 via FUN_0097ac90 and returns the weapon from FUN_0097c150 with the highest score, or null for type 6.
+// Scores weapon types 0-6 via CombatState_GetCombatWeaponDPS and returns the weapon from CombatState_GetCombatWeapon with the highest score, or null for type 6.
 // @fnv 0x0099a2d0
 // pdb: CombatState::GetBestCombatWeapon | CombatState.obj | debug, object-file gap fill, medium
 // pdb locals: pweapon, fweaponDPS, i, fdps, etype
-WEAPStub* FUN_0099a2d0_shell::GetBestWeapon()
+WEAPStub* CombatState_View32::GetBestWeapon()
 {
     float bestScoreA = 0.0f;
     WEAPStub* kBestWeapon = 0;
@@ -2480,11 +2494,11 @@ WEAPStub* FUN_0099a2d0_shell::GetBestWeapon()
     {
         float fScore2;
         int weaponType = i;
-        fScore2 = ((CombatState*)this)->FUN_0097ac90(weaponType);
+        fScore2 = ((CombatState*)this)->CombatState_GetCombatWeaponDPS(weaponType);
         if (fScore2 > bestScoreA)
         {
             bestScoreA = fScore2;
-            kBestWeapon = (weaponType != 6) ? (kBestWeapon = ((CombatState*)this)->FUN_0097c150(weaponType)) : 0;
+            kBestWeapon = (weaponType != 6) ? (kBestWeapon = ((CombatState*)this)->CombatState_GetCombatWeapon(weaponType)) : 0;
         }
     }
     return kBestWeapon;
@@ -2492,10 +2506,10 @@ WEAPStub* FUN_0099a2d0_shell::GetBestWeapon()
 
 namespace fnv_0099a840 {
 
-extern Setting originalRuntimeFloatSetting425;
+extern Setting fCombatItemRestoreTimer; // src: XBOX_RETAIL_PDB 0x8301667c (old: originalRuntimeFloatSetting425)
 extern Setting originalRuntimeFloatSetting426;
 
-struct FUN_0099a840_shell
+struct CombatState_View38 // src: XBOX_DEBUG_PDB 0x82d5d0d0 (old: FUN_0099a840_shell)
 {
     void CombatState_UsedCombatItem(void* apCombatItem);
 };
@@ -2505,7 +2519,7 @@ struct FUN_0099a840_shell
 // pdb: CombatState::UsedCombatItem | CombatState.obj | debug, upstream name already matches, high
 // pdb params: apCombatItem
 // pdb locals: i, ftime
-void FUN_0099a840_shell::CombatState_UsedCombatItem(void* apCombatItem)
+void CombatState_View38::CombatState_UsedCombatItem(void* apCombatItem)
 {
     for (unsigned int i = 0; i < 2; ++i)
     {
@@ -2515,7 +2529,7 @@ void FUN_0099a840_shell::CombatState_UsedCombatItem(void* apCombatItem)
             switch (i + 17)
             {
             case 17:
-                val = *originalRuntimeFloatSetting425.Float();
+                val = *fCombatItemRestoreTimer.Float();
             case 18:
                 val = *originalRuntimeFloatSetting426.Float();
                 break;
@@ -2547,20 +2561,20 @@ struct Field18C
     int state;
 };
 
-struct FUN_0099a8d0_struct;
-bool __fastcall CombatState_GetHasTarget360LineOfSight(FUN_0099a8d0_struct*);
+struct CombatState_View6;
+bool __fastcall CombatState_GetHasTarget360LineOfSight(CombatState_View6*);
 
-struct FUN_009a0680_shell
+struct CombatState_View51 // src: XBOX_RETAIL_PDB 0x8270e450 (old: FUN_009a0680_shell)
 {
-    void ClearAndDeletePointer();
+    void CombatState_ClearCombatLocation();
 };
 
-struct FUN_00999100_shell : FUN_009a0680_shell
+struct FUN_00999100_shell : CombatState_View51
 {
     bool CombatState_ClearTargetUnreachable();
 };
 
-struct FUN_0099a8d0_struct : FUN_00999100_shell
+struct CombatState_View6 : FUN_00999100_shell // src: XBOX_RETAIL_PDB 0x82710c58 (old: FUN_0099a8d0_struct)
 {
     char pad0[0xe4];
     FUN_005407b0_Class* field_E4;
@@ -2570,7 +2584,7 @@ struct FUN_0099a8d0_struct : FUN_00999100_shell
     AlchemyItem* field_1C4;
 
     bool CombatState_CheckCoverSafe(void*, void*, NiPoint3*, void*, int);
-    void EvaluateWeaponScores();
+    void CombatState_UpdateInventoryData();
 
     void CombatState_TargetChanged();
 };
@@ -2579,7 +2593,7 @@ struct FUN_0099a8d0_struct : FUN_00999100_shell
 // src: XBOX_PDB 0x0099a8d0
 // pdb: CombatState::TargetChanged | CombatState.obj | retail, upstream name already matches, high
 // pdb locals: ptarget, bcoverSafe
-void FUN_0099a8d0_struct::CombatState_TargetChanged()
+void CombatState_View6::CombatState_TargetChanged()
 {
     void* ptr4 = ((AlchemyItem*)field_1C4)->CombatController_GetTarget();
     if (field_E4 && ptr4)
@@ -2595,22 +2609,22 @@ void FUN_0099a8d0_struct::CombatState_TargetChanged()
     {
         if (field_18C->state == 0 || field_18C->state == 1)
         {
-            ClearAndDeletePointer();
+            CombatState_ClearCombatLocation();
         }
     }
     CombatState_ClearTargetUnreachable();
-    EvaluateWeaponScores();
+    CombatState_UpdateInventoryData();
 }
 }  // namespace fnv_0099a8d0
 
-extern int DAT_0106cbc0;
+extern int PathingCoverLocation_vftable; // src: EXE 0x0106cbc0 (old: DAT_0106cbc0)
 
 struct StandInShell
 {
-    StandInShell* FUN_006dcc40(void*);
+    StandInShell* PathingLocation_Constructor_2(void*);
 };
 
-struct FUN_0099aa80_struct : StandInShell
+struct PathingCoverLocation_View10 : StandInShell // src: XBOX_RETAIL_PDB 0x8270dad0 (old: FUN_0099aa80_struct)
 {
     void* vtable;
     char pad4[0x28 - 4];
@@ -2625,17 +2639,17 @@ struct FUN_0099aa80_struct : StandInShell
     char b51;
     char b52;
 
-    FUN_0099aa80_struct* PathingCoverLocation_PathingCoverLocation(FUN_0099aa80_struct* other);
+    PathingCoverLocation_View10* PathingCoverLocation_PathingCoverLocation(PathingCoverLocation_View10* other);
 };
 
 // @fnv 0x0099aa80
 // src: EXE 0x0099aa80
 // pdb: PathingCoverLocation::PathingCoverLocation | CombatState.obj | retail, upstream name already matches, high
 // pdb params: __that
-FUN_0099aa80_struct* FUN_0099aa80_struct::PathingCoverLocation_PathingCoverLocation(FUN_0099aa80_struct* other)
+PathingCoverLocation_View10* PathingCoverLocation_View10::PathingCoverLocation_PathingCoverLocation(PathingCoverLocation_View10* other)
 {
-    FUN_006dcc40(other);
-    vtable = &DAT_0106cbc0;
+    PathingLocation_Constructor_2(other);
+    vtable = &PathingCoverLocation_vftable;
     memcpy(&pt28, &other->pt28, sizeof(pt28));
     memcpy(&pt34, &other->pt34, sizeof(pt34));
     memcpy(&pt40, &other->pt40, sizeof(pt40));
@@ -2784,7 +2798,7 @@ extern const float DAT_01017718;
 
 bool __cdecl CombatState_CheckCoverLOS(void*, NiPoint3*, int);
 
-struct FUN_0099ca00_struct
+struct CombatState_View41 // src: XBOX_RETAIL_PDB 0x8270f260 (old: FUN_0099ca00_struct)
 {
     char pad0[0x1c4];
     EffectSetting* field_1C4;
@@ -2797,7 +2811,7 @@ struct FUN_0099ca00_struct
 // pdb: CombatState::CheckTargetsCoverLOS | CombatState.obj | debug, object-file run extension, low
 // pdb params: arCoverPathingLocation, apIgnoreTarget
 // pdb locals: pgroup, itargetCount, i, ptarget, targetLocation, targetWorldLoc
-bool FUN_0099ca00_struct::CombatState_CheckTargetsCoverLOS(void* arg1, Member* pIgnoreMember)
+bool CombatState_View41::CombatState_CheckTargetsCoverLOS(void* arg1, Member* pIgnoreMember)
 {
     ActorCombatGroup* group = (ActorCombatGroup*)field_1C4->GetCastSound();
     unsigned int count = group->GetVirtualNodeCount();
@@ -2831,25 +2845,26 @@ bool FUN_0099ca00_struct::CombatState_CheckTargetsCoverLOS(void* arg1, Member* p
 namespace fnv_0099cb70 {
 extern const float DAT_01017718;
 
-struct Arr_006cee30
+struct BSSimpleArray_View49 // src: XBOX_DEBUG_PDB 0x825be838 (old: Arr_006cee30)
 {
     void BSSimpleArray_ParentSpaceNode_1024_SetReservedSize(int);
     void AddItem(NiPoint3*);
 };
 
-struct FUN_0099cb70_struct
+struct CombatState_View42 // src: XBOX_RETAIL_PDB 0x827117e8 (old: FUN_0099cb70_struct)
 {
     char pad0[0x1c4];
     EffectSetting* field_1C4;
 
-    void CollectCastSoundPositions(Arr_006cee30* array);
+    void CombatState_BuildTargetLOSLocationsArray(BSSimpleArray_View49* array);
 };
 
 // @fnv 0x0099cb70
+// src: XBOX_RETAIL_PDB 0x827117e8
 // pdb: CombatState::BuildTargetLOSLocationsArray | CombatState.obj | debug, object-file run extension, low
 // pdb params: apLocationsArray
 // pdb locals: pgroup, itargetCount, i, ptarget, targetLocation, targetWorldLoc
-void FUN_0099cb70_struct::CollectCastSoundPositions(Arr_006cee30* array)
+void CombatState_View42::CombatState_BuildTargetLOSLocationsArray(BSSimpleArray_View49* array)
 {
     ActorCombatGroup* group = (ActorCombatGroup*)field_1C4->GetCastSound();
     unsigned int count = group->GetVirtualNodeCount();
@@ -2886,28 +2901,28 @@ struct LocationTarget
     CoordinateTriple location;
 };
 
-struct ABD_005f92d0
+struct TESActorBaseData_View // src: XBOX_DEBUG_PDB 0x82545c00 (old: ABD_005f92d0)
 {
     bool GetFlag(unsigned int) const;
 };
 
-struct FUN_009a02a0_struct : ABD_005f92d0
+struct CombatState_View9 : TESActorBaseData_View // src: XBOX_RETAIL_PDB 0x827102e8 (old: FUN_009a02a0_struct)
 {
     char pad0[0xc4];
     LocationTarget* pAssociatedObject;
 
-    float GetIdleAdjustedValue();
+    float CombatState_GetLocationTargetCheckMovementDistance();
     bool CombatState_IsLocationUnreachable(const CoordinateTriple& loc, float f);
 
-    bool CombatState_CheckMovement_009a02a0(const CoordinateTriple& arWorldLocation, bool abCheckLocationReachable,
+    bool CombatState_CheckMovement_2(const CoordinateTriple& arWorldLocation, bool abCheckLocationReachable,
                       bool abIgnoreCombatAreaCheck);
 };
 
 // @fnv 0x009a02a0
-// src: XBOX_PDB 0x009a02a0
+// src: XBOX_RETAIL_PDB 0x827102e8 (was XBOX_PDB)
 // pdb: CombatState::CheckMovement | CombatState.obj | retail, call graph, high
 // pdb params: arPoint, apSpace, abCheckLocationReachable, abIgnoreCombatAreaCheck
-bool FUN_009a02a0_struct::CombatState_CheckMovement_009a02a0(const CoordinateTriple& arWorldLocation, bool abCheckLocationReachable,
+bool CombatState_View9::CombatState_CheckMovement_2(const CoordinateTriple& arWorldLocation, bool abCheckLocationReachable,
                                        bool abIgnoreCombatAreaCheck)
 {
     if (pAssociatedObject)
@@ -2915,7 +2930,7 @@ bool FUN_009a02a0_struct::CombatState_CheckMovement_009a02a0(const CoordinateTri
         if ((pAssociatedObject->type == 1 && !GetFlag(0x100)) || pAssociatedObject->type == 2 ||
             (pAssociatedObject->type == 3 && !abIgnoreCombatAreaCheck))
         {
-            float fmaxDistance = GetIdleAdjustedValue();
+            float fmaxDistance = CombatState_GetLocationTargetCheckMovementDistance();
             if (((CoordinateTriple&)arWorldLocation).BGSWorldLocation_GetDistanceSquared(&pAssociatedObject->location) >
                 fmaxDistance * fmaxDistance)
             {
@@ -2937,17 +2952,17 @@ struct StageHolder
     bool GetDone();
 };
 
-struct FUN_009d6c80_shell
+struct CombatState_View12 // src: XBOX_DEBUG_PDB 0x82d64d80 (old: FUN_009d6c80_shell)
 {
     void CombatState_UnreserveCoverLocation(CombatCoverPointData_combatstate*);
 };
 
-struct FUN_006d3370_s
+struct CombatCoverLocation // src: XBOX_DEBUG_PDB 0x8294fae8 (old: FUN_006d3370_s)
 {
-    ~FUN_006d3370_s();
+    ~CombatCoverLocation();
 };
 
-struct FUN_009a0470_shell : FUN_009d6c80_shell
+struct CombatState_View19 : CombatState_View12 // src: XBOX_RETAIL_PDB 0x82712cf0 (old: FUN_009a0470_shell)
 {
     void CombatState_AddUnreachableCoverLocation(int);
     void CombatState_ClearSecondaryCoverLocation(bool);
@@ -2957,7 +2972,7 @@ struct FUN_009a0470_shell : FUN_009d6c80_shell
 // src: XBOX_RETAIL_PDB 0x009a0470
 // pdb: CombatState::ClearSecondaryCoverLocation | CombatState.obj | retail, call graph (shared callers), high
 // pdb params: abInvalidateCover
-void FUN_009a0470_shell::CombatState_ClearSecondaryCoverLocation(bool abInvalidateCover)
+void CombatState_View19::CombatState_ClearSecondaryCoverLocation(bool abInvalidateCover)
 {
     if (*(void**)((char*)this + 0xe8))
     {
@@ -2969,7 +2984,7 @@ void FUN_009a0470_shell::CombatState_ClearSecondaryCoverLocation(bool abInvalida
         {
             CombatState_UnreserveCoverLocation((CombatCoverPointData_combatstate*)*(void**)((char*)this + 0xe8));
         }
-        delete (FUN_006d3370_s*)*(void**)((char*)this + 0xe8);
+        delete (CombatCoverLocation*)*(void**)((char*)this + 0xe8);
         *(void**)((char*)this + 0xe8) = 0;
     }
 }
@@ -2983,12 +2998,12 @@ struct TESObjectREFRHelper
     void SetTargetingState(bool);
 };
 
-struct FUN_00981340_shell
+struct CombatState_View27 // src: XBOX_DEBUG_PDB 0x82d30710 (old: FUN_00981340_shell)
 {
     void FreeSlot(int);
 };
 
-struct FUN_009a06c0_struct : FUN_00981340_shell
+struct CombatState_View52 : CombatState_View27 // src: XBOX_RETAIL_PDB 0x8270e490 (old: FUN_009a06c0_struct)
 {
     char pad0[0x190];
     SL* array_190[1];
@@ -2999,7 +3014,7 @@ struct FUN_009a06c0_struct : FUN_00981340_shell
 // @fnv 0x009a06c0
 // pdb: CombatState::SetCombatItem | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: aiCombatItem, apRef, apBoundObject
-void FUN_009a06c0_struct::SetArrayEntry(int aiIndex, TESObjectREFRHelper* apRefr, int aiValue)
+void CombatState_View52::SetArrayEntry(int aiIndex, TESObjectREFRHelper* apRefr, int aiValue)
 {
     FreeSlot(aiIndex);
     if (apRefr)
@@ -3030,7 +3045,7 @@ struct FieldC4
     unsigned char byte0;
 };
 
-struct Ref_997440
+struct TESObjectREFR_View241 // src: XBOX_RETAIL_PDB 0x82242f98 (old: Ref_997440)
 {
     int TESObjectREFR_GetWorldLocation(void*, int, float, float);
 };
@@ -3040,7 +3055,7 @@ struct Local18
     int data[4];
 };
 
-struct FUN_009a0c50_class
+struct CombatState_View20 // src: XBOX_RETAIL_PDB 0x8270efd8 (old: FUN_009a0c50_class)
 {
     char pad0[0xc4];
     FieldC4* field_C4;
@@ -3057,7 +3072,7 @@ struct FUN_009a0c50_class
 // pdb: CombatState::UpdateCombatArea | CombatState.obj | retail, call graph (shared callers), high
 // pdb params: abForceUpdate
 // pdb locals: fcombatRadius, pattacker
-void FUN_009a0c50_class::CombatState_UpdateCombatArea(bool abForceUpdate)
+void CombatState_View20::CombatState_UpdateCombatArea(bool abForceUpdate)
 {
     if (field_C4)
     {
@@ -3069,7 +3084,7 @@ void FUN_009a0c50_class::CombatState_UpdateCombatArea(bool abForceUpdate)
     float f = ((CameraShotHelper*)field_1C4->GetCurrentCombatStyle())->GetField4C();
     if (f > _gModifierZero)
     {
-        Ref_997440* pRef = (Ref_997440*)field_1C4->GetFieldBC();
+        TESObjectREFR_View241* pRef = (TESObjectREFR_View241*)field_1C4->GetFieldBC();
         {
             Local18 localData;
             CombatState_SetLocationTargetLocation(pRef->TESObjectREFR_GetWorldLocation(&localData, 3, f * *originalRuntimeFloatSetting429.Float(), f));
@@ -3100,7 +3115,7 @@ struct ActorAvoidanceDataArray
     void FUN_00983720(unsigned int, unsigned int);
 };
 
-struct FUN_009a0d70_shell
+struct CombatState_View57 // src: XBOX_RETAIL_PDB 0x8270f420 (old: FUN_009a0d70_shell)
 {
     bool ContainsItem(void* apItem);
 };
@@ -3110,7 +3125,7 @@ struct FUN_009a0d70_shell
 // pdb: CombatState::IsCoverLocationUnreachable | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: aiCoverKey
 // pdb locals: i, unreachableCoverLocation
-bool FUN_009a0d70_shell::ContainsItem(void* apItem)
+bool CombatState_View57::ContainsItem(void* apItem)
 {
     for (unsigned int i = 0; i < ((CombatstateOffset08View*)((char*)this + 0x164))->GetFlags(); ++i)
     {
@@ -3158,20 +3173,21 @@ struct ActorAvoidanceDataArray : FUN_00844160_shell
     void FUN_00983720(unsigned int, unsigned int);
 };
 
-struct FUN_009a0e10_shell
+struct CombatState_View58 // src: XBOX_RETAIL_PDB 0x82712da0 (old: FUN_009a0e10_shell)
 {
     char pad[0x164];
     ActorAvoidanceDataArray avoidanceData;
 
-    void CollectAvoidanceItems(BSSimpleArray<void*, 1024>* apArray);
+    void CombatState_BuildUnreachableCoverLocationsArray(BSSimpleArray<void*, 1024>* apArray);
 };
 
 // Removes avoidance entries whose timer exceeds 10 seconds and adds the remaining entries' items to the array.
 // @fnv 0x009a0e10
+// src: XBOX_RETAIL_PDB 0x82712da0
 // pdb: CombatState::BuildUnreachableCoverLocationsArray | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apUnreachableCoverLocationsArray
 // pdb locals: i, unreachableCoverLocation
-void FUN_009a0e10_shell::CollectAvoidanceItems(BSSimpleArray<void*, 1024>* apArray)
+void CombatState_View58::CombatState_BuildUnreachableCoverLocationsArray(BSSimpleArray<void*, 1024>* apArray)
 {
     apArray->GrowCapacity(avoidanceData.GetFlags());
     for (unsigned int i = 0; i < avoidanceData.GetFlags(); ++i)
@@ -3219,7 +3235,7 @@ struct MyArr : CombatstateOffset08View
     void RemoveEntries(unsigned int, int);
 };
 
-struct FUN_009a0f40_struct
+struct CombatState_View60 // src: XBOX_RETAIL_PDB 0x8270f508 (old: FUN_009a0f40_struct)
 {
     char pad0[0x174];
     MyArr array_174;
@@ -3232,7 +3248,7 @@ struct FUN_009a0f40_struct
 // pdb: CombatState::IsLocationUnreachable | CombatState.obj | retail, call graph (shared callers), high
 // pdb params: arWorldLocation, afRadius
 // pdb locals: fradiusSquared, i, unreachableLocation
-bool FUN_009a0f40_struct::CombatState_IsLocationUnreachable(const CoordinateTriple* arWorldLocation, float afRadius)
+bool CombatState_View60::CombatState_IsLocationUnreachable(const CoordinateTriple* arWorldLocation, float afRadius)
 {
     float maxDistSq = 0.0f;
     if (afRadius == -1.0)
@@ -3267,12 +3283,12 @@ struct Member14
     virtual void SaveGame(BGSSaveFormBuffer*);
 };
 
-struct FUN_00982c20
+struct CoverReservationInfo_View5 // src: XBOX_RETAIL_PDB 0x826fcbd0 (old: FUN_00982c20)
 {
     void Save(BGSSaveFormBuffer*);
 };
 
-struct FUN_009a2de0_struct
+struct CombatCoverLocation_View5 // src: XBOX_DEBUG_PDB 0x82d67d80 (confidence: medium) (old: FUN_009a2de0_struct)
 {
     char byte0;
     char byte1;
@@ -3284,7 +3300,7 @@ struct FUN_009a2de0_struct
     char pad18[0x68 - 0x14 - sizeof(Member14)];
     int dword68;
     int dword6c;
-    FUN_00982c20 member70;
+    CoverReservationInfo_View5 member70;
 
     void CombatCoverLocation_SaveGameBGS(BGSSaveFormBuffer* buffer);
 };
@@ -3294,7 +3310,7 @@ struct FUN_009a2de0_struct
 // src: COMMUNITY 0x009a2de0
 // pdb: CombatCoverLocation::SaveGame | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void FUN_009a2de0_struct::CombatCoverLocation_SaveGameBGS(BGSSaveFormBuffer* buffer)
+void CombatCoverLocation_View5::CombatCoverLocation_SaveGameBGS(BGSSaveFormBuffer* buffer)
 {
     buffer->SaveData((void*)&byte1, 1, 0);
     buffer->SaveData((void*)&byte0, 1, 0);
@@ -3320,7 +3336,7 @@ struct Member70
     void CoverReservationInfo_LoadGameBGS(BGSLoadFormBuffer*);
 };
 
-struct FUN_009a2ea0_struct
+struct CombatCoverLocation_View6 // src: XBOX_RETAIL_PDB 0x8270e838 (old: FUN_009a2ea0_struct)
 {
     char byte0;
     char byte1;
@@ -3342,7 +3358,7 @@ struct FUN_009a2ea0_struct
 // src: COMMUNITY 0x009a2ea0
 // pdb: CombatCoverLocation::LoadGame | CombatState.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
-void FUN_009a2ea0_struct::CombatCoverLocation_LoadGameBGS(BGSLoadFormBuffer* buffer)
+void CombatCoverLocation_View6::CombatCoverLocation_LoadGameBGS(BGSLoadFormBuffer* buffer)
 {
     buffer->ReadTypedData((void*)&byte1, 1);
     buffer->ReadTypedData((void*)&byte0, 1);
@@ -3357,7 +3373,7 @@ void FUN_009a2ea0_struct::CombatCoverLocation_LoadGameBGS(BGSLoadFormBuffer* buf
 }  // namespace fnv_009a2ea0
 
 namespace fnv_009a3610 {
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
@@ -3381,7 +3397,7 @@ template <> void BSSimpleArray<fnv_009a3610::UCL_009a3610, 1024>::SetSize(unsign
     using namespace fnv_009a3610;
     if (aiNewSize == 0)
     {
-        ((fnv_009a3610::GlobalObject_00869f00*)this)->Clear(abFreeMemory);
+        ((fnv_009a3610::BSSimpleArray_View*)this)->Clear(abFreeMemory);
     }
     else if (aiNewSize > SimpleArrayStorage)
     {
@@ -3466,7 +3482,7 @@ bool CombatUtilities_IsActorUsingMelee(void* apActor)
 
 namespace fnv_009a0910 {
 struct FUN_009a0a40_shell;
-struct FUN_009a08d0_Cls;
+struct CombatLocationTarget;
 
 struct FUN_009a0910_Vector
 {
@@ -3481,9 +3497,9 @@ float __cdecl _FUN_00404010(float, float);
 
 unsigned int _data_011c16bc;
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting423;
+extern SettingT<GameSettingCollection> fCombatLocationTargetRadiusMin; // src: XBOX_RETAIL_PDB 0x83016664 (old: originalRuntimeFloatSetting423)
 
-struct FUN_009a08d0_Cls
+struct CombatLocationTarget // src: XBOX_DEBUG_PDB 0x82d65130 (old: FUN_009a08d0_Cls)
 {
     unsigned char flag;
     int field4;
@@ -3491,34 +3507,34 @@ struct FUN_009a08d0_Cls
     float value18;
     float value1c;
 
-    FUN_009a08d0_Cls();
+    CombatLocationTarget();
 };
 
-struct FUN_009a0910_shell
+struct CombatState_View53 // src: XBOX_RETAIL_PDB 0x8270efd8 (old: FUN_009a0910_shell)
 {
     unsigned char padding[0xc4];
-    FUN_009a08d0_Cls* fieldC4;
+    CombatLocationTarget* fieldC4;
 
     void CombatState_SetLocationTargetLocation(FUN_009a0910_Vector* arLocation, unsigned char aeType, float afMin, float afMax);
 };
 
-// Calls FreeAndClearFieldC4, allocates a FUN_009a08d0_Cls into fieldC4 and stores the flag, vector, and two clamped float values.
+// Calls FreeAndClearFieldC4, allocates a CombatLocationTarget into fieldC4 and stores the flag, vector, and two clamped float values.
 // @fnv 0x009a0910
 // src: XBOX_PDB 0x009a0910
 // pdb: CombatState::SetLocationTargetLocation | CombatState.obj | retail, upstream name already matches, high
 // pdb params: arLocation, aeType, afMin, afMax
-void FUN_009a0910_shell::CombatState_SetLocationTargetLocation(FUN_009a0910_Vector* arLocation, unsigned char aeType, float afMin, float afMax)
+void CombatState_View53::CombatState_SetLocationTargetLocation(FUN_009a0910_Vector* arLocation, unsigned char aeType, float afMin, float afMax)
 {
     CombatState_ClearLocationTarget(reinterpret_cast<FUN_009a0a40_shell*>(this));
 
-    fieldC4 = new FUN_009a08d0_Cls;
+    fieldC4 = new CombatLocationTarget;
 
     fieldC4->flag = aeType;
     fieldC4->field4 = 0;
     fieldC4->value = *arLocation;
 
-    fieldC4->value18 = _FUN_00404010(afMin, *originalRuntimeFloatSetting423.Float());
-    fieldC4->value1c = _FUN_00404010(afMax, *originalRuntimeFloatSetting423.Float());
+    fieldC4->value18 = _FUN_00404010(afMin, *fCombatLocationTargetRadiusMin.Float());
+    fieldC4->value1c = _FUN_00404010(afMax, *fCombatLocationTargetRadiusMin.Float());
 }
 }  // namespace fnv_009a0910
 
@@ -3576,13 +3592,13 @@ void BSSimpleArray<fnv_009a3480::CombatTargetEntry, 1024>::SetSize(unsigned int 
 }
 
 
-extern Setting originalRuntimeFloatSetting357;
+extern Setting fCombatAvoidThreatsChance; // src: XBOX_RETAIL_PDB 0x83016304 (old: originalRuntimeFloatSetting357)
 bool RandomBoolean(float);
 extern const float fCombatTimerReset999260a;
 extern const float fCombatTimerReset999260b;
 extern double _gModifierZero;
 
-struct FUN_00999260_shell
+struct CombatState_View30 // src: XBOX_RETAIL_PDB 0x82243e98 (old: FUN_00999260_shell)
 {
     int unk00;
     int unk04;
@@ -3707,27 +3723,28 @@ struct FUN_00999260_shell
     int unk1e0;
     CombatController::CombatTimer timer1e4;
     CombatController::CombatTimer timer1ec;
-    void UpdateCombatFlags();
+    void UpdateCombatPermissions();
 };
 
 // Refreshes the two combat timers when expired and sets iFlags bits from the runtime float setting and the controller's value source.
 // @fnv 0x00999260
+// src: XBOX_RETAIL_PDB 0x82243e98
 // pdb: CombatCoverSearchInfo::Copy | CombatState.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CombatState::UpdateCombatPermissions
 // pdb params: apCopy
-void FUN_00999260_shell::UpdateCombatFlags()
+void CombatState_View30::UpdateCombatPermissions()
 {
     int iActor = (int)pController->GetFieldBC();
-    if (timer1e4.FUN_008d7f80())
+    if (timer1e4.CombatTimer_Check())
     {
         iFlags &= 0xffff00ff;
-        if (RandomBoolean(*originalRuntimeFloatSetting357.Float()))
+        if (RandomBoolean(*fCombatAvoidThreatsChance.Float()))
         {
             iFlags |= 0x100;
         }
-        timer1e4.FUN_008d7f40(fCombatTimerReset999260a);
+        timer1e4.CombatTimer_Reset(fCombatTimerReset999260a);
     }
-    if (timer1ec.FUN_008d7f80())
+    if (timer1ec.CombatTimer_Check())
     {
         iFlags &= 0xffffff00;
         float fValue = ((ActiveEffect*)pController->GetCurrentCombatStyle())->GetFloatAtOffset1C();
@@ -3739,7 +3756,7 @@ void FUN_00999260_shell::UpdateCombatFlags()
         {
             iFlags |= 2;
         }
-        timer1ec.FUN_008d7f40(fCombatTimerReset999260b);
+        timer1ec.CombatTimer_Reset(fCombatTimerReset999260b);
     }
 }
 
@@ -4135,7 +4152,7 @@ struct MyMover
 struct MyActor
 {
     virtual void v0();
-    float FUN_008be1b0();
+    float Actor_GetRadius();
     void TESObjectREFR_GetWorldLocation(PosHolder* out);
 };
 
@@ -4280,7 +4297,7 @@ struct PosHolder
     float unk00, unk04, unk08;
     int unk0C;
     NiPoint3* Self();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0(int a, int b);
+    int TESForm_GetFormID(int a, int b);
 };
 
 struct Result
@@ -4293,14 +4310,14 @@ struct Mgr
     Result* FUN_00825c00(NiPoint3 v, MyActor* a, float f1, float f2, MyTimer t, float f3);
 };
 
-extern Mgr* DAT_011f1958;
-extern NiPoint3 DAT_011a9484;
+extern Mgr* pCombatManager; // src: XBOX_RETAIL_PDB 0x8308a408 (old: DAT_011f1958)
+extern NiPoint3 NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 float CombatTimer_GetTimer();
-bool FUN_006d7490(Picker* aStartLocation, NiPoint3* aGoalLocation, Picker* apReturnIntersectionLocation, int apFilter);
+bool Pathing_CheckLineOfSight_2(Picker* aStartLocation, NiPoint3* aGoalLocation, Picker* apReturnIntersectionLocation, int apFilter);
 bool CombatUtilities_CalculateLOS(MyActor* apAttacker, MyRef* apTarget, NiPoint3* arAttackerLocation, NiPoint3* arTargetLocation, int abIgnoreCrouch, int aiCollisionLayer);
 int RandomUnsignedInt(int n);
 
-struct FUN_0099e190_cls
+struct CombatState_View17 // src: XBOX_RETAIL_PDB 0x82713fd0 (old: FUN_0099e190_cls)
 {
     char unk000[0x184];
     MyTimer timer;
@@ -4317,12 +4334,12 @@ struct FUN_0099e190_cls
 // pdb: CombatState::FindBestDodgeLocation | CombatState.obj | retail, call graph, high
 // pdb params: apRetLocation, aiDodgeDirections, aiDodgeDirectionLOSCheck, afDodgeDistance, afMinDodgeDistance
 // pdb locals: cdodgeLocationIndex, fattackerRadius, ptarget, attackerWorldLoc, deltaToTarget, attackerPos, leftVector, ilocationCount, attackerPathingLocation, cindexedDodgeLocation, targetPos, dodgeLocations, idodgeLocation, pattacker, i, idodgeDirection, dodgeLocation, dodgePathingLocation, intersection, directionVector, fdistance, intersectionVector
-bool FUN_0099e190_cls::CombatState_FindBestDodgeLocation(MyMover* apRetLocation, unsigned int aiDodgeDirections, unsigned int aiDodgeDirectionLOSCheck, float afDodgeDistance,
+bool CombatState_View17::CombatState_FindBestDodgeLocation(MyMover* apRetLocation, unsigned int aiDodgeDirections, unsigned int aiDodgeDirectionLOSCheck, float afDodgeDistance,
                                             float afMinDodgeDistance)
 {
     MyActor* A9 = proc->GetFieldBC();
     MyRef* ref = proc->CombatController_GetTarget();
-    float radius = A9->FUN_008be1b0() + 8.0;
+    float radius = A9->Actor_GetRadius() + 8.0;
     PosHolder h7;
     A9->TESObjectREFR_GetWorldLocation(&h7);
     NiPoint3 pp = *h7.Self();
@@ -4330,7 +4347,7 @@ bool FUN_0099e190_cls::CombatState_FindBestDodgeLocation(MyMover* apRetLocation,
     Picker p4(A9);
     NiPoint3 D_ = pp - T;
     D_.Normalize();
-    NiPoint3 s = D_.Cross(DAT_011a9484);
+    NiPoint3 s = D_.Cross(NiPoint3_UNIT_Z);
     NiPoint3 A5[4];
     signed char slot[4];
     signed char dirOf[4];
@@ -4359,10 +4376,10 @@ bool FUN_0099e190_cls::CombatState_FindBestDodgeLocation(MyMover* apRetLocation,
             }
             NiPoint3 target = pp + off * afDodgeDistance;
             NiPoint3 end = target + off * radius;
-            if (DAT_011f1958->FUN_00825c00(target, A9, 0.0f, 0.0f, MyTimer(0.0f), 0.0f)->EvaluateThreats() > 0.0)
+            if (pCombatManager->FUN_00825c00(target, A9, 0.0f, 0.0f, MyTimer(0.0f), 0.0f)->EvaluateThreats() > 0.0)
                 continue;
             Picker hit;
-            if (!FUN_006d7490(&p4, &end, &hit, 0))
+            if (!Pathing_CheckLineOfSight_2(&p4, &end, &hit, 0))
             {
                 if (afMinDodgeDistance < afDodgeDistance)
                 {
@@ -4382,7 +4399,7 @@ bool FUN_0099e190_cls::CombatState_FindBestDodgeLocation(MyMover* apRetLocation,
                 if (!CombatUtilities_CalculateLOS(A9, ref, &target, &T, 0, -1))
                     continue;
             }
-            if (!CombatState_CheckMovement(&target, h7.GetHavokWorldObjectCountInSceneGraph_0084e3a0(1, 0)))
+            if (!CombatState_CheckMovement(&target, h7.TESForm_GetFormID(1, 0)))
                 continue;
             memcpy(&A5[n], &target, sizeof(target));
             slot[i] = n;
@@ -4425,10 +4442,10 @@ struct TargetParameters
 };
 struct TargetSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern TargetSetting DAT_011cf0d8;
-float BSMAX_00404010(float, float);
+extern TargetSetting fCombatLocationTargetRadiusMin_View; // src: XBOX_RETAIL_PDB 0x83016664 (old: DAT_011cf0d8)
+float BSMAX_2(float, float);
 struct TargetWork
 {
     unsigned unk0;
@@ -4497,13 +4514,13 @@ void TargetWork::CombatState_SetLocationTargetRef(TargetRef* apRef, unsigned cha
     parameters->flag = aeType;
     parameters->reference = apRef;
     parameters->position = apRef->TESObjectREFR_GetWorldLocation();
-    parameters->nearRange = BSMAX_00404010(afMin, *DAT_011cf0d8.Setting_Float_00403e20());
-    parameters->farRange = BSMAX_00404010(afMax, *DAT_011cf0d8.Setting_Float_00403e20());
+    parameters->nearRange = BSMAX_2(afMin, *fCombatLocationTargetRadiusMin_View.Setting_Float_2());
+    parameters->farRange = BSMAX_2(afMax, *fCombatLocationTargetRadiusMin_View.Setting_Float_2());
 }
 
 TESForm* __cdecl TESForm_GetFormByNumericID(TESObjectREFR* p);
 
-class FUN_009a3220_cls
+class CombatLocationTarget_View // src: XBOX_DEBUG_PDB 0x82d68318 (old: FUN_009a3220_cls)
 {
   public:
     char unk00[4];
@@ -4516,7 +4533,7 @@ class FUN_009a3220_cls
 // src: XBOX_DEBUG_PDB 0x009a3220 (was COMMUNITY)
 // pdb: CombatLocationTarget::InitLoadGame | CombatState.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
-void FUN_009a3220_cls::CombatLocationTarget_InitLoadGame(int apLoadGameBuffer)
+void CombatLocationTarget_View::CombatLocationTarget_InitLoadGame(int apLoadGameBuffer)
 {
     m_04 = m_04 != 0 ? dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(m_04)) : 0;
 }
@@ -4640,7 +4657,7 @@ struct GlobalIntS
 {
     unsigned int* Int();
 };
-extern GlobalIntS g_011cfc98;
+extern GlobalIntS iCombatSearchMaxSearchDoorFailure; // src: XBOX_RETAIL_PDB 0x83016808 (old: g_011cfc98)
 bool __cdecl CombatUtilities_CanActorExistInSpace(Actor*, Loc2S*);
 struct CombatNodeFinder
 {
@@ -4717,15 +4734,16 @@ struct CombatNodeFinder
     int unk118;
     int unk11c;
     NodeArrS nodes;
-    RefS* FindNearestCombatNode(Actor* actor, float maxDist, bool checkCell);
+    RefS* CombatGroup_FindSearchDoor(Actor* actor, float maxDist, bool checkCell);
 };
 
 // Scans nodes for a valid, in-range reference (optionally cell-checked and tile-tested) and returns the closest one to the actor, or null.
 // @fnv 0x0098c3d0
+// src: XBOX_RETAIL_PDB 0x826ff160
 // pdb: CombatGroup::FindSearchDoor | CombatGroup.obj | debug, object-file gap fill, medium
 // pdb params: apMember, afMaxDistance, abCheckExist
 // pdb locals: pcombatController, memberWorldLoc, fclosestDoorDistanceSquared, pclosestDoor, i, fdistanceSquared, searchDoor, doorWorldLoc, pteleportData, teleportWorldLoc
-RefS* CombatNodeFinder::FindNearestCombatNode(Actor* actor, float maxDist, bool checkCell)
+RefS* CombatNodeFinder::CombatGroup_FindSearchDoor(Actor* actor, float maxDist, bool checkCell)
 {
     if (actor->IsCreature() && ((ActorBaseS*)actor->GetActorBase())->data30.IsFlagV())
         return 0;
@@ -4738,7 +4756,7 @@ RefS* CombatNodeFinder::FindNearestCombatNode(Actor* actor, float maxDist, bool 
         NodeS& node5 = nodes.GetAt(i);
         if (!node5.ref || !node5.other)
             continue;
-        if (node5.level > *g_011cfc98.Int() || node5.flagA || node5.flag9)
+        if (node5.level > *iCombatSearchMaxSearchDoorFailure.Int() || node5.flagA || node5.flag9)
             continue;
         CellS* cell2 = node5.ref->GetContainingCell();
         if (!cell2)
@@ -4765,7 +4783,7 @@ RefS* CombatNodeFinder::FindNearestCombatNode(Actor* actor, float maxDist, bool 
 struct CombatWorld
 {
     int a, b, c, d;
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
     float BGSWorldLocation_GetModifiedDistanceSquared(const CombatWorld&, const NiPoint3&);
     float BGSWorldLocation_GetDistanceSquared(const CombatWorld&);
 };
@@ -4775,18 +4793,18 @@ namespace fnv_00997cf0 {
 struct CombatStamp
 {
     int value;
-    void FUN_00435de0(float);
+    void CombatTimeStamp_Constructor(float);
     float AStarSearch_EvaluateValue_006a7f50();
-    double FUN_00435e00();
+    double CombatTimeStamp_ElapsedTime();
 };
 
 struct CombatTimers
 {
     int a, b;
     bool CombatTimer_IsSet();
-    bool FUN_008d7f80();
+    bool CombatTimer_Check();
     void TESWeightForm_InitializeDataComponent();
-    void FUN_008d7f40(float);
+    void CombatTimer_Reset(float);
     void CombatTimer_ForceTrigger();
 };
 struct CombatMode
@@ -4806,7 +4824,7 @@ struct CombatMap
 {
     void CombatGroup_GetTargetDetectionLevel(CombatActor*, CombatActor*, int*, CombatStamp*, bool*, bool*);
     CombatActor* CombatGroup_FindClusterPartner(CombatActor*, CombatActor*, float);
-    CombatActor* GetFieldAtOffset16(CombatActor*);
+    CombatActor* CombatGroup_GetClusterForMember(CombatActor*);
 };
 struct CombatOptions
 {
@@ -4857,15 +4875,15 @@ struct CombatHazardHolder
 };
 struct CombatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern CombatSetting DAT_011cf45c, DAT_011cfbcc, DAT_011ceed8;
-extern CombatHazardHolder* DAT_011f1958;
-extern CombatActor* DAT_011dea3c;
-extern bool DAT_011f1ae4, DAT_011a4d34;
+extern CombatSetting fCombatFollowSneakFollowRadius, fCombatThreatSignificantScore, DAT_011ceed8; // src: XBOX_RETAIL_PDB 0x830165f8 (old: DAT_011cf45c)
+extern CombatHazardHolder* pCombatManager; // src: XBOX_RETAIL_PDB 0x8308a408 (old: DAT_011f1958)
+extern CombatActor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern bool DAT_011f1ae4, bUseSimpleCombatGroupClustering; // src: XBOX_RETAIL_PDB 0x8302cb68 (old: DAT_011a4d34)
 extern float DAT_011a5310, DAT_011a530c, DAT_011a5308, DAT_0108df70;
 float CombatTimer_GetTimer();
-float FUN_00476b70(float, float);
+float RandomFloat_2(float, float);
 bool CombatUtilities_IsActorUsingMelee(CombatActor*);
 struct CombatUpdate
 {
@@ -5006,7 +5024,7 @@ struct CombatUpdate
     CombatTimers chaseTimer;
 
     void CombatState_UpdateImmediateData();
-    bool GetHasBuffered360LineOfSight_00998980();
+    bool CombatState_GetHasBuffered360LineOfSight();
     void CombatState_CheckReferences();
     void CombatState_ClearCoverLocation(bool);
     void CombatState_SetLocationTargetRef(CombatActor*, int, float, float);
@@ -5015,7 +5033,7 @@ struct CombatUpdate
     void CombatState_UpdateCombatArea(bool);
     bool CombatState_CheckUseLocationTargetMaxDistance();
     float CombatState_GetLocationTargetNearTargetDistance();
-    void EvaluateWeaponScores();
+    void CombatState_UpdateInventoryData();
 };
 // Updates the combat target, detection state, path and stance timers, mode activation, danger level and chase timer for the controller's owner.
 // @fnv 0x00997cf0
@@ -5078,7 +5096,7 @@ void CombatUpdate::CombatState_UpdateImmediateData()
             }
             if (detected)
             {
-                timeA.FUN_00435de0(CombatTimer_GetTimer());
+                timeA.CombatTimeStamp_Constructor(CombatTimer_GetTimer());
                 seenTime = timeA;
                 targetPosition = *(NiPoint3*)((const TESObjectREFR*)target4)->GetPos();
                 package2 = (CombatPackage*)controller->FUN_004f9bf0();
@@ -5090,30 +5108,30 @@ void CombatUpdate::CombatState_UpdateImmediateData()
             }
             if (detected && !known && controller->CombatController_CombatPlanContainsAction(24))
                 controller->ForcePlanUpdate();
-            if (!GetHasBuffered360LineOfSight_00998980() && status == -1)
+            if (!CombatState_GetHasBuffered360LineOfSight() && status == -1)
                 status = 0;
         }
         else
         {
             targetState = -1;
             detected = false;
-            timeB_1.FUN_00435de0(-DAT_0108df70);
+            timeB_1.CombatTimeStamp_Constructor(-DAT_0108df70);
             targetTime = timeB_1;
-            timeC3.FUN_00435de0(-DAT_0108df70);
+            timeC3.CombatTimeStamp_Constructor(-DAT_0108df70);
             seenTime = timeC3;
             status = -1;
         }
         CombatState_CheckReferences();
         if (pathTimer.CombatTimer_IsSet())
         {
-            if (pathTimer.FUN_008d7f80())
+            if (pathTimer.CombatTimer_Check())
             {
                 CombatState_ClearCoverLocation(false);
                 pathTimer.TESWeightForm_InitializeDataComponent();
             }
         }
         else if (path && path->index != -1 && !path->path.PathingCoverLocation_CheckDynamicCoverValid(path->index))
-            pathTimer.FUN_008d7f40(2.0f);
+            pathTimer.CombatTimer_Reset(2.0f);
         if (DAT_011f1ae4)
         {
             if (!mode || mode->type == 2)
@@ -5128,7 +5146,7 @@ void CombatUpdate::CombatState_UpdateImmediateData()
                 }
                 if (farRange_5 + 256.0 > searchRange5)
                     searchRange5 = farRange_5 + 256.0;
-                if (DAT_011a4d34)
+                if (bUseSimpleCombatGroupClustering)
                 {
                     current = 0;
                     if (mode && mode->actor && ((TESForm*)mode->actor)->IsActor())
@@ -5141,7 +5159,7 @@ void CombatUpdate::CombatState_UpdateImmediateData()
                 }
                 else
                 {
-                    aFoundOther = ((CombatMap*)controller->FUN_004fb070())->GetFieldAtOffset16(owner_21);
+                    aFoundOther = ((CombatMap*)controller->FUN_004fb070())->CombatGroup_GetClusterForMember(owner_21);
                     if (aFoundOther)
                         CombatState_SetLocationTargetLocation(aFoundOther, 2, nearRange, farRange_5);
                     else
@@ -5153,7 +5171,7 @@ void CombatUpdate::CombatState_UpdateImmediateData()
             CombatState_ClearLocationTarget();
         if (mode)
         {
-            if (mode->type == 3 && mode->world.GetHavokWorldObjectCountInSceneGraph_0084e3a0() != space_41)
+            if (mode->type == 3 && mode->world.TESForm_GetFormID() != space_41)
                 CombatState_UpdateCombatArea(true);
             if (mode->actor)
                 mode->world = *mode->actor->TESObjectREFR_GetWorldLocation(&worldAB);
@@ -5200,20 +5218,20 @@ void CombatUpdate::CombatState_UpdateImmediateData()
             case 1:
                 if (controller->CombatController_GetAttackerCanSneak() && mode->actor && ((TESForm*)mode->actor)->IsActor())
                 {
-                    if (distance_1 < *DAT_011cf45c.Setting_Float_00403e20() * *DAT_011cf45c.Setting_Float_00403e20())
+                    if (distance_1 < *fCombatFollowSneakFollowRadius.Setting_Float_2() * *fCombatFollowSneakFollowRadius.Setting_Float_2())
                     {
                         follow = mode->actor;
-                        stance = follow->FUN_004997b0();
-                        if (stance != owner_21->FUN_004997b0())
+                        stance = follow->Actor_IsSneaking();
+                        if (stance != owner_21->Actor_IsSneaking())
                         {
                             if (!stanceTimer.CombatTimer_IsSet())
                             {
-                                if (follow == DAT_011dea3c)
-                                    stanceTimer.FUN_008d7f40(FUN_00476b70(0.5f, 1.0f));
+                                if (follow == crt_pPlayer)
+                                    stanceTimer.CombatTimer_Reset(RandomFloat_2(0.5f, 1.0f));
                                 else
-                                    stanceTimer.FUN_008d7f40(FUN_00476b70(0.1f, 0.5f));
+                                    stanceTimer.CombatTimer_Reset(RandomFloat_2(0.1f, 0.5f));
                             }
-                            else if (stanceTimer.FUN_008d7f80())
+                            else if (stanceTimer.CombatTimer_Check())
                             {
                                 controller->SetFieldC7(stance);
                                 stanceTimer.TESWeightForm_InitializeDataComponent();
@@ -5231,11 +5249,11 @@ void CombatUpdate::CombatState_UpdateImmediateData()
         oldDangerX = danger;
         if (!((CombatOptions*)controller->GetCurrentCombatStyle())->TESCombatStyle_GetIgnoreThreats())
         {
-            if (danger > *DAT_011cfbcc.Setting_Float_00403e20() || (flags & 0x100))
+            if (danger > *fCombatThreatSignificantScore.Setting_Float_2() || (flags & 0x100))
             {
-                danger = DAT_011f1958->FUN_00825c00()->EvaluateThreats(*(NiPoint3*)((const TESObjectREFR*)owner_21)->GetPos(), owner_21, 0, 0,
+                danger = pCombatManager->FUN_00825c00()->EvaluateThreats(*(NiPoint3*)((const TESObjectREFR*)owner_21)->GetPos(), owner_21, 0, 0,
                                                                        hazardData, 0);
-                if (danger >= *DAT_011cfbcc.Setting_Float_00403e20() && oldDangerX < *DAT_011cfbcc.Setting_Float_00403e20())
+                if (danger >= *fCombatThreatSignificantScore.Setting_Float_2() && oldDangerX < *fCombatThreatSignificantScore.Setting_Float_2())
                     controller->ForcePlanUpdate();
             }
             else
@@ -5243,7 +5261,7 @@ void CombatUpdate::CombatState_UpdateImmediateData()
         }
         if (idleTime.AStarSearch_EvaluateValue_006a7f50() != -DAT_0108df70 && !owner_21->Actor_IsAttacking())
         {
-            timeD3.FUN_00435de0(-DAT_0108df70);
+            timeD3.CombatTimeStamp_Constructor(-DAT_0108df70);
             idleTime = timeD3;
         }
         if (target4 && chaseDistance > 0.0)
@@ -5253,10 +5271,10 @@ void CombatUpdate::CombatState_UpdateImmediateData()
             if (ownLocation3.BGSWorldLocation_GetDistanceSquared(targetLocation) < chaseDistance * chaseDistance)
                 chaseTimer.CombatTimer_ForceTrigger();
         }
-        if (updateNow || (chaseTimer.CombatTimer_IsSet() && chaseTimer.FUN_008d7f80()))
-            EvaluateWeaponScores();
+        if (updateNow || (chaseTimer.CombatTimer_IsSet() && chaseTimer.CombatTimer_Check()))
+            CombatState_UpdateInventoryData();
         CombatState_UpdateCombatArea(false);
-        if (temporary && temporaryTime.FUN_00435e00() > *DAT_011ceed8.Setting_Float_00403e20())
+        if (temporary && temporaryTime.CombatTimeStamp_ElapsedTime() > *DAT_011ceed8.Setting_Float_2())
             temporary = 0;
         previousTarget = target4;
     }
@@ -5429,8 +5447,8 @@ struct UpdateSetting
 {
     float* Float();
 };
-extern UpdateSetting originalRuntimeFloatSetting381, originalRuntimeFloatSetting380, originalRuntimeFloatSetting359,
-    originalRuntimeFloatSetting360, originalRuntimeFloatSetting361, g_011cf198, originalRuntimeFloatSetting492;
+extern UpdateSetting originalRuntimeFloatSetting381, fEmbeddedWeaponSwitchChance, fExplosiveProjectileBlockedResetTime,
+    fCombatFindBetterWeaponTime, fCombatDisarmedFindBetterWeaponTime, fCombatStrengthUpdateTime, fCombatThreatRatioUpdateTime;
 extern const float DAT_010162c0, updateInterval;
 unsigned GetRandomNumberInRange(int, int);
 bool RandomBoolean(float);
@@ -5443,7 +5461,7 @@ struct UpdateManager
 {
     void Notify(UpdateController*, int, int, int);
 };
-extern UpdateManager* DAT_011f1708;
+extern UpdateManager* pCombatDialogueManager; // src: XBOX_RETAIL_PDB 0x8308a210 (old: DAT_011f1708)
 struct UpdateResult
 {
     int status;
@@ -5635,7 +5653,7 @@ void UpdateState::CombatState_UpdatePeriodicData()
             if ((timer214.Started() && timer214.Expired()) || force)
             {
                 bool randomize = timer214.Randomize();
-                if (RandomBoolean(*originalRuntimeFloatSetting380.Float()) || force || randomize)
+                if (RandomBoolean(*fEmbeddedWeaponSwitchChance.Float()) || force || randomize)
                 {
                     int selected = 0;
                     if (randomize && target)
@@ -5673,13 +5691,13 @@ void UpdateState::CombatState_UpdatePeriodicData()
     if (pending)
     {
         if (!timer1dc.Started())
-            timer1dc.Reset(*originalRuntimeFloatSetting359.Float());
+            timer1dc.Reset(*fExplosiveProjectileBlockedResetTime.Float());
         if (timer1dc.Expired())
         {
             if (!ref || BGSSaveLoadGlobalDataWorldspacePtr->Test(count, pending, ref->Query(DAT_010162c0)))
                 pending = 0;
             else
-                timer1dc.Reset(*originalRuntimeFloatSetting359.Float());
+                timer1dc.Reset(*fExplosiveProjectileBlockedResetTime.Float());
         }
     }
     else
@@ -5689,21 +5707,21 @@ void UpdateState::CombatState_UpdatePeriodicData()
         Tick();
         if (elapsed < threshold)
         {
-            timer1d4.Reset(*originalRuntimeFloatSetting360.Float());
+            timer1d4.Reset(*fCombatFindBetterWeaponTime.Float());
             elapsed = 0.0f;
         }
         else
-            timer1d4.Reset(*originalRuntimeFloatSetting361.Float());
+            timer1d4.Reset(*fCombatDisarmedFindBetterWeaponTime.Float());
     }
     if (timer204.Expired())
     {
         RefreshA();
-        timer204.Reset(*g_011cf198.Float());
+        timer204.Reset(*fCombatStrengthUpdateTime.Float());
     }
     if (timer20c.Expired())
     {
         RefreshB();
-        timer20c.Reset(*originalRuntimeFloatSetting492.Float());
+        timer20c.Reset(*fCombatThreatRatioUpdateTime.Float());
     }
     if (request.Get())
     {
@@ -5753,7 +5771,7 @@ void UpdateState::CombatState_UpdatePeriodicData()
         {
             notified = true;
             count->Notify(0);
-            DAT_011f1708->Notify(controller, 2, 3, 1);
+            pCombatDialogueManager->Notify(controller, 2, 3, 1);
         }
     }
     else
@@ -5805,7 +5823,7 @@ struct Item
     unsigned int unk34;
     unsigned int unk38;
     Effects_combatstate effects;
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct Extra
 {
@@ -5952,9 +5970,9 @@ struct Inventory
 {
     bool AdvanceInventoryIterator(InventoryIterator*, Entry**, int);
     Ammo* FindInventoryItem(Weapon*, bool*);
-    int FUN_004c8f30(Ammo*);
+    int InventoryChanges_GetObjectCount(Ammo*);
 };
-Inventory* FUN_004bf220(Actor*);
+Inventory* InventoryChanges_GetInventoryChanges(Actor*);
 struct CombatData
 {
     bool HasCombatFlag(unsigned int);
@@ -5998,22 +6016,22 @@ struct WeaponList
 };
 struct Timer
 {
-    void FUN_008d7f40(float);
+    void CombatTimer_Reset(float);
 };
 
-extern Setting DAT_011ce4ac, DAT_011cf660;
+extern Setting fCombatCurrentWeaponAbsoluteMaxRangeMult, fCombatInventoryUpdateTimer; // src: XBOX_RETAIL_PDB 0x83016508 (old: DAT_011ce4ac)
 extern const char DAT_0108dfb0[];
 extern double DAT_01017a40, DAT_01012060, DAT_0106b798, DAT_0102f078;
 extern float DAT_0108dfac, DAT_010162c0;
 void* ourMemset(void*, int, unsigned int);
 float CombatFormulas_CalcCombatWeaponDPS(Actor*, Weapon*, float, CombatData*, int, int);
 void CombatUtilities_ComputeOptimalWeaponRanges(Controller*, Weapon*, float&, float&, float&);
-float BSMAX_00404010(float, float);
+float BSMAX_2(float, float);
 struct System
 {
-    bool IsThreatWithinLimits(Actor*, int, const NiPoint3&, float);
+    bool CombatManager_CheckExplosionAttack(Actor*, int, const NiPoint3&, float);
 };
-extern System* DAT_011f1958;
+extern System* pCombatManager; // src: XBOX_RETAIL_PDB 0x8308a408 (old: DAT_011f1958)
 struct Manager
 {
     unsigned int unk0, unk4, unk8;
@@ -6127,13 +6145,14 @@ struct Manager
     Timer timer;
     void CombatState_DeleteInventoryData();
     void FUN_00442a80(int);
-    void EvaluateWeaponScores();
+    void CombatState_UpdateInventoryData();
 };
 // Scans the actor's inventory for aids, weapons and ammo, scores each weapon by damage and range, fills bestWeapons/categoryScore, and updates the timer.
 // @fnv 0x009993c0
+// src: XBOX_RETAIL_PDB 0x82710c58
 // pdb: CombatState::UpdateInventoryData | CombatState.obj | retail, call graph (shared callers), high
 // pdb locals: pcombatStyle, pinventory, weaponsArray, punequippableWeapon, ammoArray, pitemChange, ptarget, tempMemContext, ftargetDistanceSquared, fuseableCombatItemScores, pcurrentWeapon, pattacker, it, attackerWorldLoc, targetWorldLoc, pboundObject, palchemyItem, i, fscore, icombatItemIndex, pweapon, iindex, pbestRangedWeaponOutOfRange, fmaxRangedWeaponOutOfRangeDPS ...
-void Manager::EvaluateWeaponScores()
+void Manager::CombatState_UpdateInventoryData()
 {
     Profile profile(43, 1, DAT_0108dfb0, 838);
     Actor* actor = controller->GetFieldBC();
@@ -6162,11 +6181,11 @@ void Manager::EvaluateWeaponScores()
     Ammos ammosSlot1(32, 0);
     Entry* entry = 0;
     InventoryIterator iteratorSlot1;
-    Inventory* inventorySlot40 = FUN_004bf220(actor);
+    Inventory* inventorySlot40 = InventoryChanges_GetInventoryChanges(actor);
     while (inventorySlot40->AdvanceInventoryIterator(&iteratorSlot1, &entry, 0))
     {
         Item* item = entry->FUN_0044ddc0();
-        switch (item->FUN_00401170())
+        switch (item->TESForm_GetFormType())
         {
         case 47: {
             Item* aid = item;
@@ -6177,12 +6196,12 @@ void Manager::EvaluateWeaponScores()
                 switch (effect)
                 {
                 case 17:
-                    scoreSlot25 = aid->effects.FUN_00405c00(0, 0, 16);
-                    scoreSlot25 += aid->effects.FUN_00405c00(34, 0, 16);
+                    scoreSlot25 = aid->effects.EffectItemList_GetEffectScore(0, 0, 16);
+                    scoreSlot25 += aid->effects.EffectItemList_GetEffectScore(34, 0, 16);
                     break;
                 case 18:
                     if (!dataSlot17->HasCombatFlag(256))
-                        scoreSlot25 = aid->effects.FUN_00405c00(12, 0, 77);
+                        scoreSlot25 = aid->effects.EffectItemList_GetEffectScore(12, 0, 77);
                     break;
                 }
                 if (scoreSlot25 > aidScoresSlot19[n])
@@ -6212,7 +6231,7 @@ void Manager::EvaluateWeaponScores()
         }
     }
     Weapon* forcedSlot30 = 0;
-    Entry* equippedSlot10 = ((Process*)actor->FUN_008d8520())->Equipped();
+    Entry* equippedSlot10 = ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->Equipped();
     if (equippedSlot10 && equippedSlot10->Modelloader_GetReferencedThis() && *equippedSlot10->Modelloader_GetReferencedThis()->FUN_006815c0() &&
         (*equippedSlot10->Modelloader_GetReferencedThis()->FUN_006815c0())->ExtraDataList_GetCanNotWear())
         forcedSlot30 = equippedSlot10->FUN_0044ddc0();
@@ -6239,8 +6258,8 @@ void Manager::EvaluateWeaponScores()
                         bool busySlot0 = actor->Actor_IsReloading() || (animation && animation->Animation_ReloadAnimQueued());
                         if (!busySlot0)
                         {
-                            Process* process = (Process*)actor->FUN_008d8520();
-                            int countSlot11 = inventorySlot40->FUN_004c8f30(alternativeSlot0);
+                            Process* process = (Process*)actor->BSShaderNoLightingProperty_GetBaseTexture();
+                            int countSlot11 = inventorySlot40->InventoryChanges_GetObjectCount(alternativeSlot0);
                             Equip* replacement = new Equip(alternativeSlot0, countSlot11);
                             process->EquipAmmo(replacement);
                             process->Ammunition()->FUN_006ecd40(0);
@@ -6257,7 +6276,7 @@ void Manager::EvaluateWeaponScores()
             }
             else if (equippedSlot10 && weaponSlot32Slot15 == equippedSlot10->FUN_0044ddc0())
             {
-                AmmoState* state = ((Process*)actor->FUN_008d8520())->Ammunition();
+                AmmoState* state = ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->Ammunition();
                 if (state)
                 {
                     Animation* animation2Slot1 = (Animation*)actor->GetAnimData();
@@ -6290,7 +6309,7 @@ void Manager::EvaluateWeaponScores()
                 CombatUtilities_ComputeOptimalWeaponRanges(controller, weaponSlot32Slot15, nearRange, middleRangeSlot34, farRangeSlot1);
                 scoreSlot25->range = farRangeSlot1;
                 if (controller->GetCurrentWeapon() == weaponSlot32Slot15)
-                    farRangeSlot1 *= *DAT_011ce4ac.Setting_Float_00403e20();
+                    farRangeSlot1 *= *fCombatCurrentWeaponAbsoluteMaxRangeMult.Setting_Float_2();
                 if (distance > farRangeSlot1 * farRangeSlot1)
                 {
                     scoreSlot25->inRange = 0;
@@ -6324,10 +6343,10 @@ void Manager::EvaluateWeaponScores()
             }
             if (weapon2Slot11->TESObjectWEAP_IsEmbeddedWeapon() && candidateSlot0->inRange)
                 ranged.FUN_007cb2e0(weapon2Slot11);
-            maxDamage = BSMAX_00404010(maxDamage, candidateSlot0->damage);
+            maxDamage = BSMAX_2(maxDamage, candidateSlot0->damage);
             if (category2Slot19 == 1 || category2Slot19 == 0)
-                maxRanged = BSMAX_00404010(maxRanged, candidateSlot0->damage);
-            maxScore = BSMAX_00404010(maxScore, value);
+                maxRanged = BSMAX_2(maxRanged, candidateSlot0->damage);
+            maxScore = BSMAX_2(maxScore, value);
             types |= 1 << category2Slot19;
             if (value > categoryScore[category2Slot19])
             {
@@ -6336,8 +6355,8 @@ void Manager::EvaluateWeaponScores()
             }
         }
         categoryScore[6] = CombatFormulas_CalcCombatWeaponDPS(actor, 0, 1.0f, dataSlot17, 0, 0);
-        maxDamage = BSMAX_00404010(maxDamage, categoryScore[6]);
-        maxScore = BSMAX_00404010(maxScore, categoryScore[6]);
+        maxDamage = BSMAX_2(maxDamage, categoryScore[6]);
+        maxScore = BSMAX_2(maxScore, categoryScore[6]);
         types |= 64;
     }
     else
@@ -6354,10 +6373,10 @@ void Manager::EvaluateWeaponScores()
     if (target && bestWeapons[0])
     {
         int projectile = bestWeapons[0]->GetOrFallback(actor)->BGSProjectile_GetExplosion();
-        if (!DAT_011f1958->IsThreatWithinLimits(actor, projectile, *(const NiPoint3*)((const Actor*)target)->GetPos(), DAT_010162c0))
+        if (!pCombatManager->CombatManager_CheckExplosionAttack(actor, projectile, *(const NiPoint3*)((const Actor*)target)->GetPos(), DAT_010162c0))
             FUN_00442a80(projectile);
     }
-    timer.FUN_008d7f40(*DAT_011cf660.Setting_Float_00403e20());
+    timer.CombatTimer_Reset(*fCombatInventoryUpdateTimer.Setting_Float_2());
 }
 }
 
@@ -6375,7 +6394,7 @@ struct Track99a420
     int target;
 };
 
-struct Combat99a420
+struct CombatState_View // src: XBOX_DEBUG_PDB 0x82d29f38 (old: Combat99a420)
 {
     int unk000;
     int unk004;
@@ -6497,14 +6516,14 @@ struct Combat99a420
     void CombatState_ClearReferencePointer(int apRef, bool abSelf);
 };
 
-void __fastcall CombatState_ClearLocationTarget(Combat99a420* thisp);
+void __fastcall CombatState_ClearLocationTarget(CombatState_View* thisp);
 
 // @fnv 0x0099a420
 // src: XBOX_PDB 0x0099a420
 // pdb: CombatState::ClearReferencePointer | CombatState.obj | retail, upstream name already matches, high
 // pdb params: apRef, abSelf
 // pdb locals: pweapon, pammo, i, pcombatItem
-void Combat99a420::CombatState_ClearReferencePointer(int apRef, bool abSelf)
+void CombatState_View::CombatState_ClearReferencePointer(int apRef, bool abSelf)
 {
     Slot99a420* pSavedSlot3 = slot3;
     Slot99a420* pSavedSlot4 = slot4;
@@ -6863,14 +6882,15 @@ struct SearchC
     bool Adjust(SegmentC*, PointC*, PointC*, ActorC*);
     bool CheckSpace(PointC*, void*, int, int);
     bool Blocked(LocationC*, ActorC*);
-    bool FindPathCandidate(SegmentC*, DestinationC*, OptionsC*, PointC*, void*, void*, int, ActorC*, ActorC*, float,
+    bool CombatState_CheckCoverLocation(SegmentC*, DestinationC*, OptionsC*, PointC*, void*, void*, int, ActorC*, ActorC*, float,
                            float, int*, float*, bool);
 };
 // @fnv 0x0099c230
+// src: XBOX_RETAIL_PDB 0x827136d8
 // pdb: CombatState::CheckCoverLocation | CombatState.obj | debug, object-file run extension, low
 // pdb params: arCoverLocation, apRetLocation, apReservationInfo, arCoverSearchTargetLocation, aiCoverKey, aiCurrentCoverLocationKey, aiLocation, apAttacker, apTarget, afMinRange, afMaxRange, areCoverState, arfSquaredDistance, abHideCover
 // pdb locals: fattackerRadius, bhasFireLocation, elastState, estate, fClosestEnemyAllowedToCoverPoint, ftimeToReachCover, buseBothEdges, pattacker, ileftSide, iloops, j, bleftSide, coverPathingLocation, bcheckFireLOS, coverLocation, coverWorldLoc, fireLocation, bhasCoverLOS, firePathingLocation, coverVector, bHasFireLOS
-bool SearchC::FindPathCandidate(SegmentC* segment, DestinationC* destination, OptionsC* options, PointC* target,
+bool SearchC::CombatState_CheckCoverLocation(SegmentC* segment, DestinationC* destination, OptionsC* options, PointC* target,
                                 void* first, void* second, int mode, ActorC* actor, ActorC* reference, float nearRange,
                                 float farRange, int* piReason, float* pfDistance, bool force)
 {
@@ -7024,11 +7044,11 @@ bool SearchC::FindPathCandidate(SegmentC* segment, DestinationC* destination, Op
     return false;
 }
 
-struct FUN_005c3420_cls
+struct PathingLocation_View6 // src: XBOX_DEBUG_PDB 0x82779f50 (old: FUN_005c3420_cls)
 {
-    int __thiscall FUN_005c3420(ParentSpaceNode* out);
+    int __thiscall PathingLocation_GetLocation(ParentSpaceNode* out);
 };
-bool __cdecl FUN_006d7490(void* aStartLocation, ParentSpaceNode* aGoalLocation, int apReturnIntersectionLocation, int apFilter);
+bool __cdecl Pathing_CheckLineOfSight_2(void* aStartLocation, ParentSpaceNode* aGoalLocation, int apReturnIntersectionLocation, int apFilter);
 extern double DAT_0108d658;
 
 // @fnv 0x0099cc60
@@ -7042,13 +7062,13 @@ bool __cdecl CombatState_CheckCoverLOS(void* arCoverPathingLocation, ParentSpace
     ParentSpaceNode s2;
     if ((unsigned char)abSkipDistanceCheck == 0)
     {
-        ((NiPoint3*)arTargetLocation)->SubtractIntoVector((NiPoint3*)&s2, (const NiPoint3*)((FUN_005c3420_cls*)arCoverPathingLocation)->FUN_005c3420(&s1));
-        if ((double)((NiPoint3*)&s2)->FUN_004a7290() > DAT_0108d658)
+        ((NiPoint3*)arTargetLocation)->SubtractIntoVector((NiPoint3*)&s2, (const NiPoint3*)((PathingLocation_View6*)arCoverPathingLocation)->PathingLocation_GetLocation(&s1));
+        if ((double)((NiPoint3*)&s2)->NiPoint3_SqrLength() > DAT_0108d658)
         {
             return false;
         }
     }
-    if (FUN_006d7490(arCoverPathingLocation, arTargetLocation, 0, 0) == false)
+    if (Pathing_CheckLineOfSight_2(arCoverPathingLocation, arTargetLocation, 0, 0) == false)
     {
         return false;
     }
@@ -7057,21 +7077,21 @@ bool __cdecl CombatState_CheckCoverLOS(void* arCoverPathingLocation, ParentSpace
 
 namespace fnv_0099ccd0 {
 
-float GetDirectionAngle(const NiPoint3& kPt);
+float GetZAngleFromVector(const NiPoint3& kPt);
 float GetAngleDelta(float fA, float fB, float* pfOut);
 namespace std {
 float abs(float);
 }
 
-struct FUN_006e4820_class
+struct PathingCoverLocation_View9 // src: XBOX_RETAIL_PDB 0x824ca9c0 (old: FUN_006e4820_class)
 {
-    bool IsLedgeCover_006e4820();
+    bool PathingCoverLocation_IsLedgeCover();
 };
 float CombatUtilities_GetWeaponReach(Actor* apAttacker, TESObjectWEAP* apWeapon);
 extern const double DAT_0106cd60;
 extern const double DAT_01016ff0;
 
-struct FUN_0099ccd0_shell : Combat99
+struct CombatState_View43 : Combat99 // src: XBOX_RETAIL_PDB 0x8270ec88 (old: FUN_0099ccd0_shell)
 {
     bool CombatState_CheckCoverSafe(Seg99* arCoverLocation, NiPoint3* arCoverPoint, Actor* apTarget, bool abUseViewCone);
 };
@@ -7081,16 +7101,16 @@ struct FUN_0099ccd0_shell : Combat99
 // pdb: CombatState::CheckCoverSafe | CombatState.obj | retail, upstream name already matches, high
 // pdb params: arCoverLocation, arCoverPoint, apTarget, abUseViewCone
 // pdb locals: targetLoc, fsquaredDistance, targetVector, ftargetangle, fignore, ftargetangledelta, freach, pathingLocationCover
-bool FUN_0099ccd0_shell::CombatState_CheckCoverSafe(Seg99* arCoverLocation, NiPoint3* arCoverPoint, Actor* apTarget, bool abUseViewCone)
+bool CombatState_View43::CombatState_CheckCoverSafe(Seg99* arCoverLocation, NiPoint3* arCoverPoint, Actor* apTarget, bool abUseViewCone)
 {
     NiPoint3 kTargetPos = *((const Actor*)apTarget)->GetPos();
     NiPoint3 kDiff = *arCoverPoint - kTargetPos;
-    float fDistSqr9 = kDiff.FUN_004a7290();
+    float fDistSqr9 = kDiff.NiPoint3_SqrLength();
     if (fDistSqr9 < DAT_0106cd60)
         return false;
     if (abUseViewCone)
     {
-        float fDesiredHeadingAngle = GetDirectionAngle(kDiff);
+        float fDesiredHeadingAngle = GetZAngleFromVector(kDiff);
         float fUnused;
         float fAngleDifference = GetAngleDelta(apTarget->GetCurrentTargetDistance(0), fDesiredHeadingAngle, &fUnused);
         if (std::abs(fAngleDifference) > 0.78539818525314331)
@@ -7105,9 +7125,9 @@ bool FUN_0099ccd0_shell::CombatState_CheckCoverSafe(Seg99* arCoverLocation, NiPo
     else
     {
         PathingLocation kLoc((const ::NiPoint3&)*arCoverPoint, (TESObjectREFR*)apTarget);
-        if (fnv_0099e190::FUN_006d7490((fnv_0099e190::Picker*)&kLoc, (NiPoint3*)&kTargetPos, 0, 0))
+        if (fnv_0099e190::Pathing_CheckLineOfSight_2((fnv_0099e190::Picker*)&kLoc, (NiPoint3*)&kTargetPos, 0, 0))
             return false;
-        if (((FUN_006e4820_class*)arCoverLocation)->IsLedgeCover_006e4820())
+        if (((PathingCoverLocation_View9*)arCoverLocation)->PathingCoverLocation_IsLedgeCover())
         {
             if (!CombatState_CheckLedgeCoverAngle(arCoverLocation, (NiPoint3*)arCoverPoint, (NiPoint3*)((const Actor*)apTarget)->GetPos(), (TESObjectREFR*)apTarget))
                 return false;
@@ -7130,7 +7150,7 @@ class CoveredMoveRequestStorage
 public:
     __forceinline CoveredMoveRequestStorage()
     {
-        ((PathingRequestCoveredMove*)storage)->FUN_006e4a50();
+        ((PathingRequestCoveredMove*)storage)->PathingRequestCoveredMove_Constructor();
     }
     __forceinline ~CoveredMoveRequestStorage()
     {
@@ -7149,7 +7169,7 @@ void CombatState::BuildCoveredMoveRequest(PathingRequest* apCoveredMoveRequest)
 {
     Actor* actor = (Actor*)((TESAmmoInitCalls*)(*(S81**)((char*)this + 0x1c4)))->GetFieldBC();
     void* item = ((AlchemyItem*)(*(S81**)((char*)this + 0x1c4)))->CombatController_GetTarget();
-    apCoveredMoveRequest->PathingRequestClosePoint_SetMinDistance(actor->FUN_008be1b0());
+    apCoveredMoveRequest->PathingRequestClosePoint_SetMinDistance(actor->Actor_GetRadius());
     apCoveredMoveRequest->SetMaxDistance_006e5ee0(Actor_GetCurrentSpeed(actor));
     apCoveredMoveRequest->PathingRequestCoveredMove_SetAttackerHeight(((FUN_0099d310_field_calls*)(*(S81**)((char*)this + 0x1c4)))->GetFieldCC());
     if (((CombatController*)(*(S81**)((char*)this + 0x1c4)))->CombatController_GetAttackerCanSneak())
@@ -7160,13 +7180,13 @@ void CombatState::BuildCoveredMoveRequest(PathingRequest* apCoveredMoveRequest)
         (char*)actor + 0xa4, 0x10));
     if (item != 0)
     {
-        if (GetHasBufferedDetection_0097ee90() && (unsigned char)((char*)this)[0x74] == 0)
+        if (CombatState_GetHasBufferedDetection() && (unsigned char)((char*)this)[0x74] == 0)
         {
             ((PathingRequestCoveredMove*)apCoveredMoveRequest)->PathingRequestCoveredMove_SetTargetLocation(((int(__thiscall*)(void*))(*(unsigned int**)item)[0x1f4 / 4])(item));
         }
-        ((fnv_0099cb70::FUN_0099cb70_struct*)this)->CollectCastSoundPositions((fnv_0099cb70::Arr_006cee30*)((PathingRequestCoveredMove*)apCoveredMoveRequest)->GetOffsetF4());
+        ((fnv_0099cb70::CombatState_View42*)this)->CombatState_BuildTargetLOSLocationsArray((fnv_0099cb70::BSSimpleArray_View49*)((PathingRequestCoveredMove*)apCoveredMoveRequest)->GetOffsetF4());
     }
-    ((fnv_009a0e10::FUN_009a0e10_shell*)this)->CollectAvoidanceItems((BSSimpleArray<void*, 1024>*)((PathingRequestCoveredMove*)apCoveredMoveRequest)->PathingRequestCoveredMove_GetUnreachableCoverLocations());
+    ((fnv_009a0e10::CombatState_View58*)this)->CombatState_BuildUnreachableCoverLocationsArray((BSSimpleArray<void*, 1024>*)((PathingRequestCoveredMove*)apCoveredMoveRequest)->PathingRequestCoveredMove_GetUnreachableCoverLocations());
     if (*((void**)((char*)this + 0xe4)) != 0 && *((unsigned char*)*((void**)((char*)this + 0xe4)) + 1) != 0)
     {
         ((PathingRequestCoveredMove*)apCoveredMoveRequest)->PathingRequestCoveredMove_GetUnreachableCoverLocations((char*)*((void**)((char*)this + 0xe4)) + 0x68)->FUN_007cb2e0();
@@ -7175,7 +7195,7 @@ void CombatState::BuildCoveredMoveRequest(PathingRequest* apCoveredMoveRequest)
 
 struct Sub14
 {
-    int GetKey_006e4570();
+    int PathingCoverLocation_GetKey();
     int PathingCoverLocation_GetDynamicCoverObstacleTimeStamp();
     int unk00;
     int unk04;
@@ -7200,9 +7220,9 @@ struct Sub14
     int unk50;
 };
 
-struct FUN_006d3150
+struct CombatCoverLocation_View3 // src: XBOX_DEBUG_PDB 0x8294f8b8 (old: FUN_006d3150)
 {
-    FUN_006d3150();
+    CombatCoverLocation_View3();
     int unk00;
     int unk04;
     int unk08;
@@ -7217,7 +7237,7 @@ struct FUN_006d3150
 
 struct RetObjParam
 {
-    void FUN_006e4430(void*);
+    void PathingCoverLocation_OperatorAssign(void*);
 };
 
 struct LocalData2C
@@ -7233,7 +7253,7 @@ struct LocalData2C
     LocalData2C* CombatLocation_CombatLocation();
 };
 
-struct CombatDecompClass : FUN_0099a9a0_shell
+struct CombatDecompClass : CombatState_View7
 {
     int unk00;
     int unk04;
@@ -7293,7 +7313,7 @@ struct CombatDecompClass : FUN_0099a9a0_shell
     int unkdc;
     int unke0;
     int unke4;
-    FUN_006d3150* unkE8;
+    CombatCoverLocation_View3* unkE8;
     int unkec;
     int unkf0;
     int unkf4;
@@ -7311,19 +7331,20 @@ struct CombatDecompClass : FUN_0099a9a0_shell
     int unk124;
     int unk128;
 
-    bool FindBestAdvanceLocation(void* p1, FUN_006d3150* p2, LocalData2C* p3, int p4, int p5, float p6, int p7);
-    bool InitSubObject(RetObjParam* a1, int a2, int a3, float a4, int a5);
+    bool FindBestAdvanceLocation(void* p1, CombatCoverLocation_View3* p2, LocalData2C* p3, int p4, int p5, float p6, int p7);
+    bool CombatState_FindCoveredMoveLocation(RetObjParam* a1, int a2, int a3, float a4, int a5);
 };
 
-// Resets the object, allocates a FUN_006d3150, initialises local data and calls FUN_0099d030; on success stores two sub14 values and passes sub14 to a1.
+// Resets the object, allocates a CombatCoverLocation_View3, initialises local data and calls FUN_0099d030; on success stores two sub14 values and passes sub14 to a1.
 // @fnv 0x0099e060
+// src: XBOX_RETAIL_PDB 0x82715a70
 // pdb: CombatState::FindCoveredMoveLocation | CombatState.obj | debug, object-file run extension, low
 // pdb params: apCoverLocation, arDestination, aiLocation, afMinDistance, apPathingAvoidNodeArray
 // pdb locals: coverLocation
-bool CombatDecompClass::InitSubObject(RetObjParam* pRetObj, int a2, int a3, float a4, int a5)
+bool CombatDecompClass::CombatState_FindCoveredMoveLocation(RetObjParam* pRetObj, int a2, int a3, float a4, int a5)
 {
     this->CombatState_ClearSecondaryCoverLocation(0);
-    this->unkE8 = new FUN_006d3150();
+    this->unkE8 = new CombatCoverLocation_View3();
     LocalData2C local2c;
     local2c.CombatLocation_CombatLocation();
     if (!this->FindBestAdvanceLocation(&this->unk128, this->unkE8, &local2c, a3, a2, a4, a5))
@@ -7331,9 +7352,9 @@ bool CombatDecompClass::InitSubObject(RetObjParam* pRetObj, int a2, int a3, floa
         this->CombatState_ClearSecondaryCoverLocation(0);
         return false;
     }
-    this->unkE8->unk68 = this->unkE8->sub14.GetKey_006e4570();
+    this->unkE8->unk68 = this->unkE8->sub14.PathingCoverLocation_GetKey();
     this->unkE8->unk6c = this->unkE8->sub14.PathingCoverLocation_GetDynamicCoverObstacleTimeStamp();
-    pRetObj->FUN_006e4430(&this->unkE8->sub14);
+    pRetObj->PathingCoverLocation_OperatorAssign(&this->unkE8->sub14);
     return true;
 }
 
@@ -7460,11 +7481,11 @@ struct PickExtra
 };
 struct PickLock
 {
-    bool FUN_005021a0();
+    bool REFR_LOCK_IsLocked();
 };
 struct PickForm
 {
-    unsigned FUN_00401170();
+    unsigned TESForm_GetFormType();
 };
 struct PickWeapon
 {
@@ -7607,7 +7628,7 @@ struct PickRef
     PickLock* TESObjectREFR_GetLock();
     void* TESObjectREFR_GetOwner();
     bool TESObjectREFR_IsAnOwner(PickActor*, bool);
-    unsigned FUN_00575610(void*);
+    unsigned TESObjectREFR_GetInventoryObjectCount(void*);
 };
 struct PickActor : PickRef
 {
@@ -7622,7 +7643,7 @@ struct PickActor : PickRef
     virtual void a134();
     virtual bool IsCreature();
     PickBase* FUN_004181e0();
-    PickProc* FUN_008d8520();
+    PickProc* BSShaderNoLightingProperty_GetBaseTexture();
     bool Actor_CanUseWeapon(PickWeapon*, int);
 };
 struct PickController
@@ -7662,34 +7683,34 @@ struct PickCollection
 {
     bool BGSLoadedReferenceCollection_GetNextObject(PickIter*, PickRef**, PickEntry**, int);
 };
-extern PickCollection* DAT_011c95c8;
+extern PickCollection* pLoadedReferenceCollection; // src: XBOX_RETAIL_PDB 0x83069654 (old: DAT_011c95c8)
 struct PickGlobal
 {
     void FUN_00483710();
 };
-extern PickGlobal g_011f1a60;
+extern PickGlobal CombatAICombatItemSearch; // src: XBOX_RETAIL_PDB 0x8308a5c8 (old: g_011f1a60)
 struct PickSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern PickSetting DAT_011cfb6c;
+extern PickSetting fPickupWeaponMinDPSImprovementPercent; // src: XBOX_RETAIL_PDB 0x8301634c (old: DAT_011cfb6c)
 extern PickSetting DAT_011cee9c;
-extern PickSetting DAT_011cec4c;
+extern PickSetting fPickupWeaponUnarmedDistanceMax; // src: XBOX_RETAIL_PDB 0x83016364 (old: DAT_011cec4c)
 extern PickSetting DAT_011cf320;
-extern PickSetting DAT_011ce460;
-extern PickSetting DAT_011cfb44;
-extern PickSetting DAT_011cef08;
-extern PickSetting DAT_011cfa10;
-extern PickSetting DAT_011cf908;
-extern PickSetting DAT_011ce260;
-extern PickSetting DAT_011ce7fc;
-extern PickSetting DAT_011cf0c8;
+extern PickSetting fPickupWeaponMeleeDistanceMax; // src: XBOX_RETAIL_PDB 0x8301637c (old: DAT_011ce460)
+extern PickSetting fPickupWeaponRangedDistanceMin; // src: XBOX_RETAIL_PDB 0x83016388 (old: DAT_011cfb44)
+extern PickSetting fPickupWeaponRangedDistanceMax; // src: XBOX_RETAIL_PDB 0x83016394 (old: DAT_011cef08)
+extern PickSetting fPickupWeaponDisarmedDistanceMult; // src: XBOX_RETAIL_PDB 0x830163a0 (old: DAT_011cfa10)
+extern PickSetting fPickupWeaponTargetUnreachableDistanceMult; // src: XBOX_RETAIL_PDB 0x830163ac (old: DAT_011cf908)
+extern PickSetting fPickupWeaponRangedMeleeDPSRatioThreshold; // src: XBOX_RETAIL_PDB 0x830163b8 (old: DAT_011ce260)
+extern PickSetting fPickupWeaponDistanceMinMaxDPSMult; // src: XBOX_RETAIL_PDB 0x830163c4 (old: DAT_011ce7fc)
+extern PickSetting fPickupWeaponMeleeWeaponDPSMult; // src: XBOX_RETAIL_PDB 0x830163d0 (old: DAT_011cf0c8)
 extern float DAT_0108df70;
-unsigned FUN_004873d0(PickWeapon*);
+unsigned TESHealthForm_GetFormHealth(PickWeapon*);
 float CombatFormulas_CalcCombatWeaponDPS(PickActor*, PickWeapon*, float, unsigned, int, int);
 float BSMIN(float, float);
 float NiSqrt_004579e0(float);
-float BSMAX_00404010(float, float);
+float BSMAX_2(float, float);
 struct WeaponSearch
 {
     int unk000;
@@ -7807,15 +7828,16 @@ struct WeaponSearch
     int unk1c0;
     PickController* controller;
     bool FUN_0097fd40();
-    bool CombatState_CheckMovement_009a02a0(PickLoc*, int, int);
+    bool CombatState_CheckMovement_2(PickLoc*, int, int);
     void SetArrayEntry(int, PickRef*, void*);
-    bool SelectBestWeaponTarget();
+    bool CombatState_FindBetterWeapon();
 };
 // Scans nearby refs for a weapon target, scores candidates by distance and damage, and records the best pick via SetArrayEntry.
 // @fnv 0x0099f6d0
+// src: XBOX_RETAIL_PDB 0x82712438
 // pdb: CombatState::FindBetterWeapon | CombatState.obj | debug, object-file run extension, low
 // pdb locals: ffoundWeaponDPS, pweaponRef, pcurrentWeaponItem, ffoundWeaponTotalDistanceSquared, ptarget, attackerWorldLoc, fpickupWeaponDistanceMin, pweaponItemChange, pnewWeaponObject, pnewAmmoObject, fpickupWeaponDistanceMax, pnewAmmo, btargetUnreachable, fbaseWeaponDPS, weaponIterator, pnewWeapon, pcurrentWeapon, pattacker, fweaponDPS, fdistanceMult, pcreature, pweaponList, bcloseToTarget, targetWorldLoc ...
-bool WeaponSearch::SelectBestWeaponTarget()
+bool WeaponSearch::CombatState_FindBetterWeapon()
 {
     PickActor* aC1 = controller->GetFieldBC();
     PickRef* aFB = controller->CombatController_GetTarget();
@@ -7830,11 +7852,11 @@ bool WeaponSearch::SelectBestWeaponTarget()
         if (!aXi)
             return false;
     }
-    PickPtr* aId = aC1->FUN_008d8520()->GetActive();
+    PickPtr* aId = aC1->BSShaderNoLightingProperty_GetBaseTexture()->GetActive();
     if (aId && aId->Modelloader_GetReferencedThis() && aId->Modelloader_GetReferencedThis()->FUN_006815c0()->node &&
         aId->Modelloader_GetReferencedThis()->FUN_006815c0()->node->ExtraDataList_GetCanNotWear())
         return false;
-    g_011f1a60.FUN_00483710();
+    CombatAICombatItemSearch.FUN_00483710();
     PickLoc aI4 = aC1->TESObjectREFR_GetWorldLocation();
     PickRef* aCr = 0;
     PickWeapon* aB8 = 0;
@@ -7843,33 +7865,33 @@ bool WeaponSearch::SelectBestWeaponTarget()
     PickWeapon* aFg = controller->FUN_0044ddc0();
     bool aC2 = FUN_0097fd40();
     float aRt = aC2 ? unk05c : unk058;
-    float aKB = aRt * (1.0f + *DAT_011cfb6c.Setting_Float_00403e20());
+    float aKB = aRt * (1.0f + *fPickupWeaponMinDPSImprovementPercent.Setting_Float_2());
     float aPE = 1.0f;
     if (unk064 > unk058)
     {
-        aPE = *DAT_011cfa10.Setting_Float_00403e20();
+        aPE = *fPickupWeaponDisarmedDistanceMult.Setting_Float_2();
         aKB = BSMIN(aKB, unk064);
     }
     if (aC2)
-        aPE = *DAT_011cf908.Setting_Float_00403e20();
+        aPE = *fPickupWeaponTargetUnreachableDistanceMult.Setting_Float_2();
     float aPa = 0.0f;
     float aIt = 0.0f;
     if (aC2 || (aFg && aFg->TESObjectWEAP_IsRangedWeapon()))
     {
-        aPa = *DAT_011cfb44.Setting_Float_00403e20();
-        aIt = *DAT_011cef08.Setting_Float_00403e20();
+        aPa = *fPickupWeaponRangedDistanceMin.Setting_Float_2();
+        aIt = *fPickupWeaponRangedDistanceMax.Setting_Float_2();
     }
     else
     {
         if (!aFg)
         {
-            aPa = *DAT_011cee9c.Setting_Float_00403e20();
-            aIt = *DAT_011cec4c.Setting_Float_00403e20();
+            aPa = *DAT_011cee9c.Setting_Float_2();
+            aIt = *fPickupWeaponUnarmedDistanceMax.Setting_Float_2();
         }
         else
         {
-            aPa = *DAT_011cf320.Setting_Float_00403e20();
-            aIt = *DAT_011ce460.Setting_Float_00403e20();
+            aPa = *DAT_011cf320.Setting_Float_2();
+            aIt = *fPickupWeaponMeleeDistanceMax.Setting_Float_2();
         }
         bool apX = false;
         if (aFB)
@@ -7881,8 +7903,8 @@ bool WeaponSearch::SelectBestWeaponTarget()
         if (!apX && unk05c > 0.0 && unk058 > 0.0)
         {
             float cb2 = unk05c / unk058;
-            if (cb2 > *DAT_011ce260.Setting_Float_00403e20() && *DAT_011cef08.Setting_Float_00403e20() > aIt)
-                aIt = aIt + cb2 * (*DAT_011cef08.Setting_Float_00403e20() - aIt);
+            if (cb2 > *fPickupWeaponRangedMeleeDPSRatioThreshold.Setting_Float_2() && *fPickupWeaponRangedDistanceMax.Setting_Float_2() > aIt)
+                aIt = aIt + cb2 * (*fPickupWeaponRangedDistanceMax.Setting_Float_2() - aIt);
         }
     }
     aPa *= aPE;
@@ -7892,7 +7914,7 @@ bool WeaponSearch::SelectBestWeaponTarget()
     PickIter ap8(40, aC1);
     PickRef* aFC = 0;
     PickEntry* aPb = 0;
-    while (DAT_011c95c8->BGSLoadedReferenceCollection_GetNextObject(&ap8, &aFC, &aPb, 3))
+    while (pLoadedReferenceCollection->BGSLoadedReferenceCollection_GetNextObject(&ap8, &aFC, &aPb, 3))
     {
         float cbX = aPb ? aPb->ItemChange_GetItemHealth(0) : aFC->BSFile_GetDevice()->ExtraDataList_GetHealth();
         if (aFC->FUN_00477ba0() || cbX == 0.0)
@@ -7900,10 +7922,10 @@ bool WeaponSearch::SelectBestWeaponTarget()
         PickWeapon* aRy = aPb ? aPb->FUN_0044ddc0() : aFC->BGSSaveFormBuffer_GetForm();
         float ap9 = 1.0f;
         if (cbX != -1.0)
-            ap9 = cbX / FUN_004873d0(aRy);
+            ap9 = cbX / TESHealthForm_GetFormHealth(aRy);
         float ch3 = CombatFormulas_CalcCombatWeaponDPS(aC1, aRy, ap9, controller->GetCurrentCombatStyle(), 0, 0);
         if (aRy->TESObjectWEAP_IsMeleeWeapon())
-            ch3 *= *DAT_011cf0c8.Setting_Float_00403e20();
+            ch3 *= *fPickupWeaponMeleeWeaponDPSMult.Setting_Float_2();
         if (ch3 <= aKB)
             continue;
         if (aC2 && !aRy->TESObjectWEAP_IsRangedWeapon())
@@ -7916,8 +7938,8 @@ bool WeaponSearch::SelectBestWeaponTarget()
         else
         {
             float c_2 = ch3 / aKB;
-            c_2 = BSMIN(c_2, *DAT_011ce7fc.Setting_Float_00403e20());
-            float d_2 = (c_2 - 1.0) / (*DAT_011ce7fc.Setting_Float_00403e20() - 1.0);
+            c_2 = BSMIN(c_2, *fPickupWeaponDistanceMinMaxDPSMult.Setting_Float_2());
+            float d_2 = (c_2 - 1.0) / (*fPickupWeaponDistanceMinMaxDPSMult.Setting_Float_2() - 1.0);
             float b10 = aPa + d_2 * (aIt - aPa);
             cbA = b10 * b10;
         }
@@ -7925,14 +7947,14 @@ bool WeaponSearch::SelectBestWeaponTarget()
         float aM4 = aPH.BGSWorldLocation_GetDistanceSquared(&aI4);
         if (aM4 >= cbA)
             continue;
-        if (!CombatState_CheckMovement_009a02a0(&aPH, 1, 0))
+        if (!CombatState_CheckMovement_2(&aPH, 1, 0))
             continue;
-        if (aFC->BGSSaveFormBuffer_GetForm() && ((PickForm*)aFC->BGSSaveFormBuffer_GetForm())->FUN_00401170() == 27)
+        if (aFC->BGSSaveFormBuffer_GetForm() && ((PickForm*)aFC->BGSSaveFormBuffer_GetForm())->TESForm_GetFormType() == 27)
         {
             PickWeapon* base = aFC->BGSSaveFormBuffer_GetForm();
             if (base)
             {
-                if (aFC->TESObjectREFR_GetLock() && aFC->TESObjectREFR_GetLock()->FUN_005021a0())
+                if (aFC->TESObjectREFR_GetLock() && aFC->TESObjectREFR_GetLock()->REFR_LOCK_IsLocked())
                     continue;
                 if (aFC->TESObjectREFR_GetOwner() && !aFC->TESObjectREFR_IsAnOwner(aC1, true))
                     continue;
@@ -7946,9 +7968,9 @@ bool WeaponSearch::SelectBestWeaponTarget()
             ap3 = false;
             if (!aPb && aFC->BSFile_GetDevice()->ExtraDataList_GetAmmoExtra())
                 ap3 = true;
-            if (!ap3 && aC1->FUN_00575610(ap7))
+            if (!ap3 && aC1->TESObjectREFR_GetInventoryObjectCount(ap7))
                 ap3 = true;
-            if (!ap3 && aPb && aFC->FUN_00575610(ap7))
+            if (!ap3 && aPb && aFC->TESObjectREFR_GetInventoryObjectCount(ap7))
             {
                 ap3 = true;
                 ch8 = aFC;
@@ -7960,13 +7982,13 @@ bool WeaponSearch::SelectBestWeaponTarget()
                 PickIter dy9(ap7, aC1);
                 PickRef* cbB = 0;
                 PickEntry* e2x = 0;
-                while (DAT_011c95c8->BGSLoadedReferenceCollection_GetNextObject(&dy9, &cbB, &e2x, 3))
+                while (pLoadedReferenceCollection->BGSLoadedReferenceCollection_GetNextObject(&dy9, &cbB, &e2x, 3))
                 {
                     PickLoc fA8 = cbB->TESObjectREFR_GetWorldLocation();
                     float fEA = fA8.BGSWorldLocation_GetDistanceSquared(&aI4) + fA8.BGSWorldLocation_GetDistanceSquared(&aPH);
                     if (fEA > cbA || fEA > cb3)
                         continue;
-                    if (!CombatState_CheckMovement_009a02a0(&fA8, 1, 0))
+                    if (!CombatState_CheckMovement_2(&fA8, 1, 0))
                         continue;
                     ch8 = cbB;
                     cb3 = fEA;
@@ -7977,7 +7999,7 @@ bool WeaponSearch::SelectBestWeaponTarget()
         }
         if (ap3)
         {
-            float ch2 = BSMAX_00404010(NiSqrt_004579e0(aM4), 64.0f);
+            float ch2 = BSMAX_2(NiSqrt_004579e0(aM4), 64.0f);
             float fT7 = ch3 * 10000.0 / ch2;
             bool crA = false;
             if (fT7 > aB1)
@@ -7997,7 +8019,7 @@ bool WeaponSearch::SelectBestWeaponTarget()
             }
         }
     }
-    g_011f1a60.FUN_00483710();
+    CombatAICombatItemSearch.FUN_00483710();
     if (aCr)
     {
         SetArrayEntry(3, aB4, aCb);
@@ -8104,7 +8126,7 @@ struct CS_Setting
 {
     float* Float();
 };
-extern CS_Setting originalRuntimeFloatSetting439;
+extern CS_Setting fCombatFleeBoostConfidenceTargetRadius; // src: XBOX_RETAIL_PDB 0x83016724 (old: originalRuntimeFloatSetting439)
 
 struct CS_State
 {
@@ -8229,13 +8251,14 @@ struct CS_State
     int unk1C0;
     CS_Owner* pOwner;
     void MarkDone(int);
-    void UpdateRangeValue();
+    void CombatState_UpdateThreatRatio();
 };
 
 // @fnv 0x009a1060
+// src: XBOX_RETAIL_PDB 0x82714610
 // pdb: CombatState::UpdateThreatRatio | CombatState.obj | retail, call graph (shared callers), high
 // pdb locals: pattacker, pgroup, ftargetCombatStrength, fmemberCombatStrength, faverageMemberDPS, faverageTargetCombatStrength, fpersonalCombatStrength, ftempThreatRatio
-void CS_State::UpdateRangeValue()
+void CS_State::CombatState_UpdateThreatRatio()
 {
     CS_Actor* pActor2 = pOwner->GetActor();
     if (ucD8 != 1)
@@ -8268,7 +8291,7 @@ void CS_State::UpdateRangeValue()
                 }
                 if (ucD8 == 2 && ucC9 < 4)
                 {
-                    if (pItem5->TestLocation(pActor2->GetLocation(*originalRuntimeFloatSetting439.Float()), 1))
+                    if (pItem5->TestLocation(pActor2->GetLocation(*fCombatFleeBoostConfidenceTargetRadius.Float()), 1))
                     {
                         MarkDone(1);
                     }
@@ -8280,9 +8303,9 @@ void CS_State::UpdateRangeValue()
 
 struct Save435
 {
-    void FUN_00865e50(void*, unsigned, int);
-    void FUN_00865df0(void*, int);
-    void FUN_00865db0(void*, int);
+    void BGSSaveGameBuffer_SaveData(void*, unsigned, int);
+    void BGSSaveGameBuffer_SaveFormID_2(void*, int);
+    void BGSSaveGameBuffer_SaveFormID(void*, int);
     void SaveVariableSizedValue(unsigned);
 };
 struct Stamp435
@@ -8293,11 +8316,11 @@ struct Stamp435
 
 struct Item435
 {
-    void SaveFields_009a2d20(Save435*);
+    void UnreachableCoverLocation_SaveGame(Save435*);
 };
 struct ItemB435
 {
-    void SaveFieldsAndTimeStamp(Save435*);
+    void UnreachableLocation_SaveGame(Save435*);
 };
 struct List435
 {
@@ -8317,7 +8340,7 @@ struct OptionalB435
 };
 struct OptionalC435
 {
-    void SaveState_009a3130(Save435*);
+    void CombatLocationTarget_SaveGame(Save435*);
 };
 struct Float435
 {
@@ -8440,49 +8463,49 @@ struct Owner435
 // pdb locals: ccombatItems, csavedData, i, isaveGameCount, pembeddedWeapon, unreachableCoverLocation, unreachableLocation
 void Owner435::SaveToStream(Save435* pSaveBuffer)
 {
-    pSaveBuffer->FUN_00865e50(&flag, 1, 0);
-    pSaveBuffer->FUN_00865e50(&f04, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&flag, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f04, 4, 0);
     for (unsigned i = 0; i < 6; i++)
-        pSaveBuffer->FUN_00865df0(references[i], 0);
+        pSaveBuffer->BGSSaveGameBuffer_SaveFormID_2(references[i], 0);
     {
         unsigned count = &list24 ? list24.FUN_0044ddc0() : 0;
         pSaveBuffer->SaveVariableSizedValue(count);
         for (unsigned j = 0; j < count; j++)
         {
             void** item = list24.BSSimpleArray_NiAVObject_1024_GetAt(j);
-            pSaveBuffer->FUN_00865df0(*item, 0);
+            pSaveBuffer->BGSSaveGameBuffer_SaveFormID_2(*item, 0);
         }
     }
-    pSaveBuffer->FUN_00865df0(reference34, 0);
-    pSaveBuffer->FUN_00865e50(&f38, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveFormID_2(reference34, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f38, 4, 0);
     for (unsigned uiValueIndex = 0; uiValueIndex < 7; uiValueIndex++)
-        pSaveBuffer->FUN_00865e50(&values[uiValueIndex], 4, 0);
-    pSaveBuffer->FUN_00865e50(&f58, 4, 0);
-    pSaveBuffer->FUN_00865e50(&f5c, 4, 0);
-    pSaveBuffer->FUN_00865e50(&f64, 4, 0);
-    pSaveBuffer->FUN_00865e50(&f68, 4, 0);
-    pSaveBuffer->FUN_00865e50(&f6c, 4, 0);
-    pSaveBuffer->FUN_00865e50(&f70, 1, 0);
-    pSaveBuffer->FUN_00865e50(&f71, 1, 0);
-    pSaveBuffer->FUN_00865e50(&f72, 1, 0);
-    pSaveBuffer->FUN_00865e50(&f73, 1, 0);
-    pSaveBuffer->FUN_00865e50(&f74, 1, 0);
-    pSaveBuffer->FUN_00865e50(&f75, 1, 0);
-    pSaveBuffer->FUN_00865e50(&f76, 1, 0);
-    pSaveBuffer->FUN_00865e50(&f77, 1, 0);
-    pSaveBuffer->FUN_00865df0(reference78, 0);
-    pSaveBuffer->FUN_00865e50(&f7c, 4, 0);
-    pSaveBuffer->FUN_00865e50(&f80, 4, 0);
-    pSaveBuffer->FUN_00865e50(&position, 12, 0);
-    pSaveBuffer->FUN_00865e50(&f90, 4, 0);
-    pSaveBuffer->FUN_00865e50(&fc8, 1, 0);
-    pSaveBuffer->FUN_00865e50(&fc9, 1, 0);
-    pSaveBuffer->FUN_00865e50(&fcc, 4, 0);
-    pSaveBuffer->FUN_00865e50(&fd0, 4, 0);
-    pSaveBuffer->FUN_00865e50(&fd4, 4, 0);
-    pSaveBuffer->FUN_00865e50(&f08, 4, 0);
-    pSaveBuffer->FUN_00865e50(&fd8, 1, 0);
-    pSaveBuffer->FUN_00865db0(referencedc, 0);
+        pSaveBuffer->BGSSaveGameBuffer_SaveData(&values[uiValueIndex], 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f58, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f5c, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f64, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f68, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f6c, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f70, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f71, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f72, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f73, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f74, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f75, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f76, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f77, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveFormID_2(reference78, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f7c, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f80, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&position, 12, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f90, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&fc8, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&fc9, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&fcc, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&fd0, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&fd4, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f08, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&fd8, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveFormID(referencedc, 0);
     s94.SaveTimeStamp(pSaveBuffer);
     s98.SaveTimeStamp(pSaveBuffer);
     s9c.SaveTimeStamp(pSaveBuffer);
@@ -8506,7 +8529,7 @@ void Owner435::SaveToStream(Save435* pSaveBuffer)
         flags |= 16;
     if (optionalC)
         flags |= 32;
-    pSaveBuffer->FUN_00865e50(&flags, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&flags, 1, 0);
     if (optionalE4)
         optionalE4->CombatCoverLocation_SaveGameBGS(pSaveBuffer);
     if (optionalE8)
@@ -8514,7 +8537,7 @@ void Owner435::SaveToStream(Save435* pSaveBuffer)
     if (optional18c)
         optional18c->CombatLocation_SaveGameBGS(pSaveBuffer);
     if (optionalC)
-        optionalC->SaveState_009a3130(pSaveBuffer);
+        optionalC->CombatLocationTarget_SaveGame(pSaveBuffer);
     if (location1.range.AStarSearch_EvaluateValue_006a7f50() != -DAT_0108df70)
         location1.CombatCoverSearch_SaveGameBGS(pSaveBuffer);
     if (location2.range.AStarSearch_EvaluateValue_006a7f50() != -DAT_0108df70)
@@ -8525,7 +8548,7 @@ void Owner435::SaveToStream(Save435* pSaveBuffer)
         for (unsigned uiList164Index = 0; uiList164Index < uiList164Count; uiList164Index++)
         {
             Item435* item2 = list164.BSSimpleArray_GroupMemberData_1024_GetAt(uiList164Index);
-            item2->SaveFields_009a2d20(pSaveBuffer);
+            item2->UnreachableCoverLocation_SaveGame(pSaveBuffer);
         }
     }
     {
@@ -8534,35 +8557,35 @@ void Owner435::SaveToStream(Save435* pSaveBuffer)
         for (unsigned m = 0; m < uiList174Count; m++)
         {
             ItemB435* item3 = list174.BSSimpleArray_CombatMember_1024_GetAt(m);
-            item3->SaveFieldsAndTimeStamp(pSaveBuffer);
+            item3->UnreachableLocation_SaveGame(pSaveBuffer);
         }
     }
     s184.SaveTimeStamp(pSaveBuffer);
-    pSaveBuffer->FUN_00865e50(&f188, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f188, 1, 0);
     unsigned char ucPairFlags = 0;
     for (unsigned n = 0; n < 5; n++)
     {
         if (pairs[n])
             ucPairFlags |= 1 << n;
     }
-    pSaveBuffer->FUN_00865e50(&ucPairFlags, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&ucPairFlags, 1, 0);
     for (unsigned o = 0; o < 5; o++)
     {
         if (pairs[o])
         {
-            pSaveBuffer->FUN_00865df0(pairs[o]->first, 0);
-            pSaveBuffer->FUN_00865df0(pairs[o]->second, 0);
+            pSaveBuffer->BGSSaveGameBuffer_SaveFormID_2(pairs[o]->first, 0);
+            pSaveBuffer->BGSSaveGameBuffer_SaveFormID_2(pairs[o]->second, 0);
         }
     }
     for (unsigned uiRefTimerIndex = 0; uiRefTimerIndex < 2; uiRefTimerIndex++)
     {
-        pSaveBuffer->FUN_00865df0(refs[uiRefTimerIndex], 0);
+        pSaveBuffer->BGSSaveGameBuffer_SaveFormID_2(refs[uiRefTimerIndex], 0);
         timers[uiRefTimerIndex].SaveGame((BGSSaveFormBuffer*)pSaveBuffer);
     }
-    pSaveBuffer->FUN_00865e50(&f1bc, 4, 0);
-    pSaveBuffer->FUN_00865df0(ref1c0, 0);
-    pSaveBuffer->FUN_00865e50(&f1c8, 1, 0);
-    pSaveBuffer->FUN_00865e50(&f228, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f1bc, 4, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveFormID_2(ref1c0, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f1c8, 1, 0);
+    pSaveBuffer->BGSSaveGameBuffer_SaveData(&f228, 4, 0);
     p1cc.SaveGame((BGSSaveFormBuffer*)pSaveBuffer);
     p1d4.SaveGame((BGSSaveFormBuffer*)pSaveBuffer);
     p1dc.SaveGame((BGSSaveFormBuffer*)pSaveBuffer);
@@ -8604,7 +8627,7 @@ namespace fnv_0099b5a0 {
 
 struct Sound99
 {
-    bool GetDetectedTargetLocation();
+    bool CombatGroup_GetTargetLastDetectedLocation();
 };
 struct Snd99
 {
@@ -8612,7 +8635,7 @@ struct Snd99
     float pos[sizeof(NiPoint3) / sizeof(float)];
     int extra;
     void BGSWorldLocation_BGSWorldLocation();
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
     NiPoint3* FUN_006815c0();
 };
 struct Mob99
@@ -8635,11 +8658,11 @@ struct Spell99
 };
 struct Clock99
 {
-    float FUN_00435e00();
+    float CombatTimeStamp_ElapsedTime();
 };
 struct SndMgr99
 {
-    bool IsThreatWithinLimits(void*, Sound99*, NiPoint3*, float);
+    bool CombatManager_CheckExplosionAttack(void*, Sound99*, NiPoint3*, float);
 };
 struct A1_99
 {
@@ -8647,15 +8670,15 @@ struct A1_99
 };
 
 extern "C" NiPoint3 DAT_011f426c;
-extern "C" SndMgr99* DAT_011f1958;
+extern "C" SndMgr99* pCombatManager; // src: XBOX_RETAIL_PDB 0x8308a408 (old: DAT_011f1958)
 
 void __cdecl CombatUtilities_GetAttackerFiringLocation(NiPoint3*, void*);
 float __cdecl CombatUtilities_GetProjectileMaximumRange(Ammo99*, float);
 float __cdecl CombatUtilities_GetTargetFiringZOffset(void*, int, int);
-bool __cdecl CombatUtilities_CheckProjectileArc_009a7670(void*, void*, Ammo99*, NiPoint3, NiPoint3, NiPoint3, char*, NiPoint3*, float);
+bool __cdecl CombatUtilities_CheckProjectileArc_2(void*, void*, Ammo99*, NiPoint3, NiPoint3, NiPoint3, char*, NiPoint3*, float);
 float __cdecl ComputeProjectileFlightTime(Ammo99*, NiPoint3, NiPoint3, char, float);
 
-struct FUN_0099b5a0_holder
+struct CombatState_View40 // src: XBOX_RETAIL_PDB 0x8270db98 (old: FUN_0099b5a0_holder)
 {
     char pad00[0x84];
     NiPoint3 pt84;
@@ -8672,7 +8695,7 @@ struct FUN_0099b5a0_holder
 // pdb: CombatState::FindGrenadeThrowLocation | CombatState.obj | retail, upstream name already matches, high
 // pdb params: apRetLocation, arbHighArc, apGrenade
 // pdb locals: pprojectile, attackerLocation, ptarget, frange, pattacker, i, pexplosion, targetLocation, targetedPoint, fsquaredDistance, targetVector, targetWorldLoc, ftime
-bool FUN_0099b5a0_holder::CombatState_FindGrenadeThrowLocation(A1_99* apRetLocation, char* arbHighArc, Weap99* apGrenade)
+bool CombatState_View40::CombatState_FindGrenadeThrowLocation(A1_99* apRetLocation, char* arbHighArc, Weap99* apGrenade)
 {
     if (!apGrenade || !apGrenade->GetOrFallback(p1c4->GetFieldBC()))
         return false;
@@ -8693,15 +8716,15 @@ bool FUN_0099b5a0_holder::CombatState_FindGrenadeThrowLocation(A1_99* apRetLocat
         {
             Snd99 s2;
             s2.BGSWorldLocation_BGSWorldLocation();
-            if (!p1c4->FUN_004fb070(spellB, &s2)->GetDetectedTargetLocation())
+            if (!p1c4->FUN_004fb070(spellB, &s2)->CombatGroup_GetTargetLastDetectedLocation())
                 continue;
-            if (s2.GetHavokWorldObjectCountInSceneGraph_0084e3a0() != mobj3->TESObjectREFR_GetSpace())
+            if (s2.TESForm_GetFormID() != mobj3->TESObjectREFR_GetSpace())
                 continue;
             v9 = *s2.FUN_006815c0();
         }
         else
         {
-            if (clk.FUN_00435e00() > 10.0)
+            if (clk.CombatTimeStamp_ElapsedTime() > 10.0)
                 continue;
             v9 = pt84;
         }
@@ -8716,16 +8739,16 @@ bool FUN_0099b5a0_holder::CombatState_FindGrenadeThrowLocation(A1_99* apRetLocat
         Sound99* snd2 = ammoA->BGSProjectile_GetExplosion();
         if (snd2)
         {
-            if (!DAT_011f1958->IsThreatWithinLimits(mobj3, snd2, (NiPoint3*)&v9, 0.0f))
+            if (!pCombatManager->CombatManager_CheckExplosionAttack(mobj3, snd2, (NiPoint3*)&v9, 0.0f))
                 continue;
         }
         NiPoint3 tB;
-        if (CombatUtilities_CheckProjectileArc_009a7670(mobj3, spellB, ammoA, *(NiPoint3*)posVal, v9, DAT_011f426c, arbHighArc, &tB, -1.0f))
+        if (CombatUtilities_CheckProjectileArc_2(mobj3, spellB, ammoA, *(NiPoint3*)posVal, v9, DAT_011f426c, arbHighArc, &tB, -1.0f))
         {
             if (snd2)
             {
                 float r = ComputeProjectileFlightTime(ammoA, *(NiPoint3*)posVal, v9, *arbHighArc, 0.0f);
-                if (!DAT_011f1958->IsThreatWithinLimits(mobj3, snd2, (NiPoint3*)&v9, r))
+                if (!pCombatManager->CombatManager_CheckExplosionAttack(mobj3, snd2, (NiPoint3*)&v9, r))
                     continue;
             }
             apRetLocation->CombatLocation_SetPoint((NiPoint3*)&v9, 0);
@@ -9028,13 +9051,13 @@ void CombatUtilities_ComputeOptimalWeaponRanges(QCombatCtrl* apCombatController,
 float BSMIN(float a, float b);
 int Pathing_GetCoverPoints(QBuilder* apRequest, BSSimpleArray<QLocElem, 1024>* apReturnArray);
 
-extern QLock DAT_011f1a61;
-extern QSetting DAT_011ce3f0;
-extern QSetting DAT_011ced34;
-extern QSetting DAT_011cf8d4;
+extern QLock CombatAICoverSearch; // src: XBOX_RETAIL_PDB 0x8308a5c9 (old: DAT_011f1a61)
+extern QSetting fCombatCoverMaxRangeMult; // src: XBOX_RETAIL_PDB 0x83016520 (old: DAT_011ce3f0)
+extern QSetting fCombatFleeMinCoverDistance; // src: XBOX_RETAIL_PDB 0x83016700 (old: DAT_011ced34)
+extern QSetting fCombatFleeMaxCoverDistance; // src: XBOX_RETAIL_PDB 0x8301670c (old: DAT_011cf8d4)
 extern QSetting DAT_011cf6cc;
-extern QClock DAT_011f6394;
-extern QMgr* DAT_011f1958;
+extern QClock appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
+extern QMgr* pCombatManager; // src: XBOX_RETAIL_PDB 0x8308a408 (old: DAT_011f1958)
 extern const float DAT_010231a0;
 extern const float DAT_01018bfc;
 extern const float DAT_01022958;
@@ -9043,7 +9066,7 @@ extern const double DAT_01011590;
 extern const double DAT_01017b70;
 extern const double DAT_01021928;
 
-struct FUN_0099b8e0_cls
+struct CombatState_View8 // src: XBOX_RETAIL_PDB 0x82715200 (old: FUN_0099b8e0_cls)
 {
     char pad0[0x84];
     QPoint coverPos;
@@ -9056,7 +9079,7 @@ struct FUN_0099b8e0_cls
     char pad1c8[0x34];
     QCoverMgr coverMgr;
 
-    bool FindPathCandidate(void* slot, int a4, QSearchFlags* flags, QPoint* pos, int key, int key2, int type,
+    bool CombatState_CheckCoverLocation(void* slot, int a4, QSearchFlags* flags, QPoint* pos, int key, int key2, int type,
                            QRef* actor, QRef* target, float minDist, float maxDist, int* result, float* score,
                            bool flank);
     float GetTargetDist();
@@ -9068,9 +9091,9 @@ struct FUN_0099b8e0_cls
 // pdb: CombatState::FindBestCoverLocation | CombatState.obj | retail, upstream name already matches, high
 // pdb params: apWeapon, apCoverSearchInfo, apCombatCoverLocation, apRetLocation, aiLocation
 // pdb locals: ecurrentCoverState, coverRequest, bfindBehindTarget, fAbsoluteMaxRange, centerPathingLocation, ptarget, iMaxCoverLocations, fMaxDistToShootFrom, fcurrentCoverDistanceSquared, bsortFarthestFirst, fignore, bsortFromTarget, bhideCover, fMaxDist, fMinDistToShootFrom, fMaxHeightChange, pattacker, center, fmodifiedMinDistToShootFrom, targetCenter, distanceProjectionVector, fsquaredRadius, memberCenter, fsquaredRadius2 ...
-bool FUN_0099b8e0_cls::CombatState_FindBestCoverLocation(int apWeapon, QOut* apCoverSearchInfo, QState* apCombatCoverLocation, int apRetLocation, int aiLocation)
+bool CombatState_View8::CombatState_FindBestCoverLocation(int apWeapon, QOut* apCoverSearchInfo, QState* apCombatCoverLocation, int apRetLocation, int aiLocation)
 {
-    DAT_011f1a61.Signal();
+    CombatAICoverSearch.Signal();
     float kMinHeight = DAT_010231a0;
     float dist7 = DAT_01018bfc;
     const int fMax2 = 200;
@@ -9085,7 +9108,7 @@ bool FUN_0099b8e0_cls::CombatState_FindBestCoverLocation(int apWeapon, QOut* apC
     float range5 = DAT_01018bfc;
     float cap3 = DAT_01018bfc;
     CombatUtilities_ComputeOptimalWeaponRanges(ctrl, apWeapon, &f, &range5, &cap3);
-    range5 *= *DAT_011ce3f0.Get();
+    range5 *= *fCombatCoverMaxRangeMult.Get();
     range5 = BSMIN(range5, cap3);
     bool flag = false;
     bool flagB = false;
@@ -9094,8 +9117,8 @@ bool FUN_0099b8e0_cls::CombatState_FindBestCoverLocation(int apWeapon, QOut* apC
     switch (aiLocation)
     {
     case 12:
-        fMin3 = *DAT_011ced34.Get();
-        dist7 = *DAT_011cf8d4.Get();
+        fMin3 = *fCombatFleeMinCoverDistance.Get();
+        dist7 = *fCombatFleeMaxCoverDistance.Get();
         range5 = DAT_01022958;
         flagB = true;
         flagC = true;
@@ -9129,11 +9152,11 @@ bool FUN_0099b8e0_cls::CombatState_FindBestCoverLocation(int apWeapon, QOut* apC
         if (aiLocation == apCombatCoverLocation->type)
         {
             float half = fMin3 / DAT_01011590;
-            if (FindPathCandidate(&apCombatCoverLocation->slot, apRetLocation, &apCombatCoverLocation->flags, &apCombatCoverLocation->pos, apCombatCoverLocation->key, apCombatCoverLocation->key, aiLocation, self2, target,
+            if (CombatState_CheckCoverLocation(&apCombatCoverLocation->slot, apRetLocation, &apCombatCoverLocation->flags, &apCombatCoverLocation->pos, apCombatCoverLocation->key, apCombatCoverLocation->key, aiLocation, self2, target,
                                   half, range5, &aUres, &score5, flank))
             {
                 apCombatCoverLocation->SetDirty(0);
-                DAT_011f1a61.Signal();
+                CombatAICoverSearch.Signal();
                 return true;
             }
             apCoverSearchInfo->result = aUres;
@@ -9201,7 +9224,7 @@ bool FUN_0099b8e0_cls::CombatState_FindBestCoverLocation(int apWeapon, QOut* apC
     apCoverSearchInfo->locs.Clear(false);
     if (Pathing_GetCoverPoints(&builder2, &apCoverSearchInfo->locs))
     {
-        DAT_011f1958->GetLockable()->Lock();
+        pCombatManager->GetLockable()->Lock();
         for (unsigned int i = 0; i < apCoverSearchInfo->locs.GetSize(); i++)
         {
             QLocElem* elem = &apCoverSearchInfo->locs.GetAt(i);
@@ -9213,14 +9236,14 @@ bool FUN_0099b8e0_cls::CombatState_FindBestCoverLocation(int apWeapon, QOut* apC
                 unsigned int ts = elem->GetTimeStamp();
                 if (ts)
                 {
-                    if ((DAT_011f6394.GetTime() - ts) / DAT_01017b70 < DAT_01021928)
+                    if ((appTimer.GetTime() - ts) / DAT_01017b70 < DAT_01021928)
                     {
                         elem->state = 1;
                         continue;
                     }
                 }
                 QSearchFlags flags;
-                if (FindPathCandidate(elem, apRetLocation, &flags, &apCombatCoverLocation->pos, id, 0, aiLocation, self2, target, fMin3, range5,
+                if (CombatState_CheckCoverLocation(elem, apRetLocation, &flags, &apCombatCoverLocation->pos, id, 0, aiLocation, self2, target, fMin3, range5,
                                       &_resC, &score8, flank))
                 {
                     elem->state = 19;
@@ -9231,7 +9254,7 @@ bool FUN_0099b8e0_cls::CombatState_FindBestCoverLocation(int apWeapon, QOut* apC
                     apCombatCoverLocation->valid = apCombatCoverLocation->slot.IsValid();
                     apCombatCoverLocation->SetDirty(0);
                     coverMgr.Update();
-                    DAT_011f1a61.Signal();
+                    CombatAICoverSearch.Signal();
                     return true;
                 }
                 elem->state = _resC;
@@ -9241,9 +9264,9 @@ bool FUN_0099b8e0_cls::CombatState_FindBestCoverLocation(int apWeapon, QOut* apC
                 elem->state = aUres;
             }
         }
-        DAT_011f1958->GetLockable()->Unlock();
+        pCombatManager->GetLockable()->Unlock();
     }
-    DAT_011f1a61.Signal();
+    CombatAICoverSearch.Signal();
     return false;
 }
 }  // namespace fnv_0099b8e0
@@ -9259,7 +9282,7 @@ struct Pos9f48
 // 0x0088c600 is an Actor visibility query absent from include/Actor.h.
 struct AllyVisibilityQuery : Actor
 {
-    bool IsTargetIn360View(void* target);
+    bool Actor_Has360LineOfSight(void* target);
 };
 
 struct Process9f48
@@ -9282,13 +9305,13 @@ struct Request9f48
     void CombatLocation_SetRadius(float fImpulseRadiusSquared);
 };
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting430;
+extern SettingT<GameSettingCollection> fCombatMoveToActorBufferDistance; // src: XBOX_RETAIL_PDB 0x830166b8 (old: originalRuntimeFloatSetting430)
 
 struct Planner9f48
 {
     char m_acPad[0x1c4];
     CombatController* m_pkController;
-    bool CombatState_CheckMovement_009a02a0(Pos9f48* pkPosition, int iA, int iB);
+    bool CombatState_CheckMovement_2(Pos9f48* pkPosition, int iA, int iB);
     bool TryAssignAllyTarget(Request9f48* pkRequest, int iUnused);
 };
 
@@ -9305,9 +9328,9 @@ bool Planner9f48::TryAssignAllyTarget(Request9f48* pkRequest, int iUnused)
         if (pkGroupList->CombatGroup_IsMember(pkTarget))
         {
             Process9f48* pkProcess = (Process9f48*)pkTarget->GetCombatController();
-            if (pkProcess && pkProcess->CombatController_GetCombatState()->GetHasBuffered360LineOfSight_00998980())
+            if (pkProcess && pkProcess->CombatController_GetCombatState()->CombatState_GetHasBuffered360LineOfSight())
                 return true;
-            else if (((AllyVisibilityQuery*)pkTarget)->IsTargetIn360View(m_pkController->CombatController_GetTarget()))
+            else if (((AllyVisibilityQuery*)pkTarget)->Actor_Has360LineOfSight(m_pkController->CombatController_GetTarget()))
                 return true;
         }
     }
@@ -9324,9 +9347,9 @@ bool Planner9f48::TryAssignAllyTarget(Request9f48* pkRequest, int iUnused)
             continue;
         bool bUsable = false;
         Process9f48* pkOtherProcess = (Process9f48*)pkMember->GetCombatController();
-        if (pkOtherProcess && pkOtherProcess->CombatController_GetCombatState()->GetHasBuffered360LineOfSight_00998980())
+        if (pkOtherProcess && pkOtherProcess->CombatController_GetCombatState()->CombatState_GetHasBuffered360LineOfSight())
             bUsable = true;
-        else if (((AllyVisibilityQuery*)pkMember)->IsTargetIn360View(m_pkController->CombatController_GetTarget()))
+        else if (((AllyVisibilityQuery*)pkMember)->Actor_Has360LineOfSight(m_pkController->CombatController_GetTarget()))
             bUsable = true;
         if (!bUsable)
             continue;
@@ -9335,7 +9358,7 @@ bool Planner9f48::TryAssignAllyTarget(Request9f48* pkRequest, int iUnused)
         float fDistance = kPos.BGSWorldLocation_GetDistanceSquared(kOwnerPos);
         if (fDistance >= fClosest)
             continue;
-        if (!CombatState_CheckMovement_009a02a0(&kPos, 1, 0))
+        if (!CombatState_CheckMovement_2(&kPos, 1, 0))
             continue;
         pkAlly = pkMember;
         fClosest = fDistance;
@@ -9343,8 +9366,8 @@ bool Planner9f48::TryAssignAllyTarget(Request9f48* pkRequest, int iUnused)
     if (pkAlly)
     {
         pkRequest->CombatLocation_SetRef(pkAlly);
-        pkRequest->CombatLocation_SetRadius(pkAlly->FUN_008be1b0() + pkOwner->FUN_008be1b0() +
-                                *originalRuntimeFloatSetting430.Setting_Float_00403e20());
+        pkRequest->CombatLocation_SetRadius(pkAlly->Actor_GetRadius() + pkOwner->Actor_GetRadius() +
+                                *fCombatMoveToActorBufferDistance.Setting_Float_2());
         return true;
     }
     return false;
@@ -9361,7 +9384,7 @@ struct CombatSpot;
 
 struct CombatCell
 {
-    bool FUN_00439090(void* apKey);
+    bool NiPoint3_OperatorNotEquals(void* apKey);
     bool HasEqualComponents(void* apKey);
 };
 
@@ -9500,9 +9523,9 @@ struct CombatRef
     virtual void r07b();
     virtual void r07c();
     virtual CombatPoint3* GetPos();
-    float FUN_008be1b0();
+    float Actor_GetRadius();
     float Actor_GetForwardLength();
-    float FUN_00571600();
+    float TESObjectREFR_GetModelBoundSize();
     void* TESObjectREFR_GetSpace();
     CombatPos TESObjectREFR_GetWorldLocation();
 };
@@ -9519,7 +9542,7 @@ struct CombatSpot
     void SetFlags(int aiMode, int aiFlag);
     CombatPos* FUN_006815c0();
     CombatCell* CombatLocation_GetPoint();
-    int CallReferencedFunction();
+    int CombatLocation_GetSpace();
     void CombatLocation_SetSpace(void* apSpace);
     int iData[8];
 };
@@ -9561,7 +9584,7 @@ struct CombatSlot
 
 struct CombatPathing
 {
-    bool GetDetectedTargetLocation(CombatRef* apTarget, CombatPos* apOut);
+    bool CombatGroup_GetTargetLastDetectedLocation(CombatRef* apTarget, CombatPos* apOut);
     CombatPos* CombatGroup_FindSearchLocation(CombatRef* apMember, int acMinScore, CombatPos* apCurrentSearchLocation);
 };
 
@@ -9581,17 +9604,17 @@ struct CombatTypeInfo
     char pad02[2];
     float fRadius;
 };
-extern CombatTypeInfo DAT_011a5650[];
+extern CombatTypeInfo CombatLocationData[]; // src: XBOX_RETAIL_PDB 0x8302d750 (confidence: medium) (old: DAT_011a5650)
 
 struct CombatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern CombatSetting DAT_011cf914;
+extern CombatSetting fPickupItemDistanceFudge; // src: XBOX_RETAIL_PDB 0x830163dc (old: DAT_011cf914)
 extern char DAT_011f426c;
 extern const float DAT_0108df70;
 
-int __cdecl Warning_005b5e40(const char* apFormat, ...);
+int __cdecl crt_Warning(const char* apFormat, ...);
 float __cdecl CombatAction_GetMovementCost(CombatController* apController, CombatPos* apFrom, CombatPos* apTo);
 
 }  // namespace CombatFind
@@ -9599,11 +9622,11 @@ float __cdecl CombatAction_GetMovementCost(CombatController* apController, Comba
 
 // Finds a location for aiType using a CombatFind::CombatSpot and CombatFind::CombatSearch, then stores the result through pLocationsRes.
 // @fnv 0x0099ac20
-// src: EXE 0x0099ac20
+// src: XBOX_DEBUG_PDB 0x82d5eaf8 (was EXE)
 // pdb: CombatState::FindCombatLocation | CombatState.obj | debug, unique string literal, high
 // pdb params: aiLocation
 // pdb locals: pgroup, bfound, ptarget, pfoundCoverLocation, bignoreCombatRadius, pplannerData, pfoundCombatLocation, pattacker, lastDetectedLocation, advanceLocation, pactor, psearchLocation, pcombatItem, worldLoc, fcost, attackerLoc
-bool CombatState::FindCombatLocation_0099ac20(int aiLocation)
+bool CombatState::CombatState_FindCombatLocation(int aiLocation)
 {
     CombatFind::CombatRef* pActorOld = (CombatFind::CombatRef*)(*(CombatController**)((char*)this + 0x1c4))->GetFieldBC();
     CombatFind::CombatRef* pTarget = (CombatFind::CombatRef*)(*(CombatController**)((char*)this + 0x1c4))->CombatController_GetTarget();
@@ -9622,13 +9645,13 @@ bool CombatState::FindCombatLocation_0099ac20(int aiLocation)
     CombatFind::CombatSpot* pFinalSpot = new CombatFind::CombatSpot();
     CombatFind::CombatSearch* pSearch = new CombatFind::CombatSearch();
     pFinalSpot->FUN_00600ab0(aiLocation);
-    pFinalSpot->CombatLocation_SetRadius(CombatFind::DAT_011a5650[aiLocation].fRadius);
+    pFinalSpot->CombatLocation_SetRadius(CombatFind::CombatLocationData[aiLocation].fRadius);
     if ((*(CombatFind::CombatTimed**)((char*)this + 0x18c)) && (*(CombatFind::CombatTimed**)((char*)this + 0x18c))->FUN_00825c00() == aiLocation)
     {
         pFinalSpot->CombatLocation_Copy((*(CombatFind::CombatTimed**)((char*)this + 0x18c)));
         if ((*(CombatFind::CombatTyped**)((char*)this + 0xe4)) && (*(CombatFind::CombatTyped**)((char*)this + 0xe4))->iType == aiLocation)
             pSearch->CombatCoverLocation_Copy((*(CombatFind::CombatTyped**)((char*)this + 0xe4)));
-        if (!CombatFind::DAT_011a5650[aiLocation].bSkipSearch)
+        if (!CombatFind::CombatLocationData[aiLocation].bSkipSearch)
         {
             pFinalSpot->CombatLocation_UpdateRefLocation();
             bFound = true;
@@ -9650,7 +9673,7 @@ bool CombatState::FindCombatLocation_0099ac20(int aiLocation)
         case 1:
             if (pTarget)
             {
-                if (GetHasBufferedDetection_0097ee90())
+                if (CombatState_GetHasBufferedDetection())
                 {
                     if (!FUN_0097fd40())
                     {
@@ -9661,7 +9684,7 @@ bool CombatState::FindCombatLocation_0099ac20(int aiLocation)
                 else
                 {
                     CombatFind::CombatPos kPoint;
-                    if (pPathingTmp->GetDetectedTargetLocation(pTarget, &kPoint))
+                    if (pPathingTmp->CombatGroup_GetTargetLastDetectedLocation(pTarget, &kPoint))
                     {
                         pFinalSpot->AssignV4(&kPoint);
                         bFound = true;
@@ -9693,7 +9716,7 @@ bool CombatState::FindCombatLocation_0099ac20(int aiLocation)
         case 8:
         case 9:
         case 16:
-            if ((*(CombatFind::CombatTargetInfo**)((char*)this + 0xc4)) && (aiLocation != 8 || !FUN_00461580(1 << aiLocation)))
+            if ((*(CombatFind::CombatTargetInfo**)((char*)this + 0xc4)) && (aiLocation != 8 || !TESActorBaseData_GetFlagBit(1 << aiLocation)))
             {
                 if ((*(CombatFind::CombatTargetInfo**)((char*)this + 0xc4))->pRef)
                 {
@@ -9701,7 +9724,7 @@ bool CombatState::FindCombatLocation_0099ac20(int aiLocation)
                     if ((*(CombatFind::CombatTargetInfo**)((char*)this + 0xc4))->pRef->IsActor())
                     {
                         CombatFind::CombatRef* pActor = (*(CombatFind::CombatTargetInfo**)((char*)this + 0xc4))->pRef;
-                        pFinalSpot->CombatLocation_SetRadius(pActor->FUN_008be1b0() + pActorOld->FUN_008be1b0());
+                        pFinalSpot->CombatLocation_SetRadius(pActor->Actor_GetRadius() + pActorOld->Actor_GetRadius());
                     }
                 }
                 else
@@ -9733,7 +9756,7 @@ bool CombatState::FindCombatLocation_0099ac20(int aiLocation)
                 pFinalSpot->AssignV4(pCover);
                 bFound = true;
             }
-            else if (pFinalSpot->CombatLocation_GetPoint()->FUN_00439090(&CombatFind::DAT_011f426c))
+            else if (pFinalSpot->CombatLocation_GetPoint()->NiPoint3_OperatorNotEquals(&CombatFind::DAT_011f426c))
             {
                 bFound = true;
             }
@@ -9750,26 +9773,26 @@ bool CombatState::FindCombatLocation_0099ac20(int aiLocation)
             if (pSlot && pSlot->pRef)
             {
                 pFinalSpot->CombatLocation_SetRef(pSlot->pRef);
-                pFinalSpot->CombatLocation_SetRadius(pSlot->pRef->FUN_00571600() + pActorOld->Actor_GetForwardLength() +
-                                         *CombatFind::DAT_011cf914.Setting_Float_00403e20());
+                pFinalSpot->CombatLocation_SetRadius(pSlot->pRef->TESObjectREFR_GetModelBoundSize() + pActorOld->Actor_GetForwardLength() +
+                                         *CombatFind::fPickupItemDistanceFudge.Setting_Float_2());
                 pFinalSpot->SetFlags(2, 1);
                 bFound = true;
             }
             break;
         }
         default:
-            CombatFind::Warning_005b5e40("COMBAT: Invalid combat location type %i passed to CombatState::FindCombatLocation()", aiLocation);
+            CombatFind::crt_Warning("COMBAT: Invalid combat location type %i passed to CombatState::FindCombatLocation()", aiLocation);
         }
     }
     if (bFound)
     {
-        if (!pFinalSpot->CallReferencedFunction())
+        if (!pFinalSpot->CombatLocation_GetSpace())
             pFinalSpot->CombatLocation_SetSpace(pActorOld->TESObjectREFR_GetSpace());
         CombatFind::CombatPos kSpotPosTmp = *pFinalSpot->FUN_006815c0();
-        if (kSpotPosTmp.FUN_006815c0()->HasEqualComponents(&CombatFind::DAT_011f426c) || CombatState_CheckMovement_009a02a0((::CombatPos*)&kSpotPosTmp, 1, bFlag))
+        if (kSpotPosTmp.FUN_006815c0()->HasEqualComponents(&CombatFind::DAT_011f426c) || CombatState_CheckMovement_2((::CombatPos*)&kSpotPosTmp, 1, bFlag))
         {
             float fDistance = 0.0f;
-            if (CombatFind::DAT_011a5650[aiLocation].bMeasure)
+            if (CombatFind::CombatLocationData[aiLocation].bMeasure)
             {
                 CombatFind::CombatPos kActorPos = pActorOld->TESObjectREFR_GetWorldLocation();
                 fDistance = CombatFind::CombatAction_GetMovementCost((*(CombatController**)((char*)this + 0x1c4)), &kActorPos, &kSpotPosTmp);
@@ -9804,11 +9827,12 @@ class CTSHelper
 
 // Returns true when ((fnv_0097ee90::CTSHelper*)((char*)this + 0x94))->GetElapsedTime() is less than the value of originalRuntimeFloatSetting412.
 // @fnv 0x0097ee90
+// src: XBOX_DEBUG_PDB 0x82d2bf10
 // pdb: CombatState::GetHasBufferedDetection | CombatController.obj | debug, call graph, high
 }  // namespace fnv_0097ee90
 
 // src: XBOX_PDB 0x0097ee90
-bool CombatState::GetHasBufferedDetection_0097ee90()
+bool CombatState::CombatState_GetHasBufferedDetection()
 {
     using namespace fnv_0097ee90;
     return (double)((fnv_0097ee90::CTSHelper*)((char*)this + 0x94))->GetElapsedTime() < *originalRuntimeFloatSetting412.Float();
@@ -9817,23 +9841,23 @@ bool CombatState::GetHasBufferedDetection_0097ee90()
 
 namespace fnv_0099d030 {
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting401;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting402;
+extern SettingT<GameSettingCollection> fCoveredAdvanceMinAdvanceDistanceMin; // src: XBOX_RETAIL_PDB 0x83016550 (old: originalRuntimeFloatSetting401)
+extern SettingT<GameSettingCollection> fCoveredAdvanceMinAdvanceDistanceMax; // src: XBOX_RETAIL_PDB 0x8301655c (old: originalRuntimeFloatSetting402)
 
 class CalendarDays
 {
   public:
-    bool TryUseCoverItem(void* unk68, void* unk14, ::CombatController* m, float f, void* unk70, int one, bool unk75);
+    bool CombatCoverMap_CanReserveCoverLocation(void* unk68, void* unk14, ::CombatController* m, float f, void* unk70, int one, bool unk75);
 };
 
 extern TESWorldSpace* BGSSaveLoadGlobalDataWorldspacePtr;
 
-class GlobalObject_0045d260
+class TutorialMenu_View4 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: GlobalObject_0045d260)
 {
   public:
     bool IsInCombat();
 };
-extern GlobalObject_0045d260 g_011f1a63;
+extern TutorialMenu_View4 CombatAIAdvanceSearch; // src: XBOX_RETAIL_PDB 0x8308a5cb (old: g_011f1a63)
 
 }  // namespace fnv_0099d030
 
@@ -9890,21 +9914,21 @@ bool CombatState::FindBestAdvanceLocation(Arg0Class* a0, Arg1Class* a1, Arg2Clas
     float val4 = (a5 != 0.0) ? a5 : 256.0f;
     if (a3 == 6)
     {
-        val4 = originalRuntimeFloatSetting401.Float()[0] +
+        val4 = fCoveredAdvanceMinAdvanceDistanceMin.Float()[0] +
                ((1.0f - ((ActiveEffect*)(*(CombatController**)((char*)this + 0x1c4))->GetCurrentCombatStyle())->GetFloatAtOffset1C() / 100.0f) *
-                (originalRuntimeFloatSetting402.Float()[0] - originalRuntimeFloatSetting401.Float()[0]));
+                (fCoveredAdvanceMinAdvanceDistanceMax.Float()[0] - fCoveredAdvanceMinAdvanceDistanceMin.Float()[0]));
     }
     a0->unk30 = 0;
     if (a1->unk68 != 0 && a3 == a1->unk04)
     {
         if (((CalendarDays*)fnv_0099d030::BGSSaveLoadGlobalDataWorldspacePtr->NiAVObject_GetParent())
-                ->TryUseCoverItem(a1->unk68, &a1->unk14, (*(CombatController**)((char*)this + 0x1c4)), actor->FUN_008be1b0(), &a1->unk70, 1,
+                ->CombatCoverMap_CanReserveCoverLocation(a1->unk68, &a1->unk14, (*(CombatController**)((char*)this + 0x1c4)), actor->Actor_GetRadius(), &a1->unk70, 1,
                                   a1->unk75))
         {
             return true;
         }
     }
-    g_011f1a63.IsInCombat();
+    CombatAIAdvanceSearch.IsInCombat();
     CoveredMoveRequestStorage req2;
     this->BuildCoveredMoveRequest((::PathingRequest*)&req2);
     PathingLocation loc1(actor);
@@ -9913,15 +9937,15 @@ bool CombatState::FindBestAdvanceLocation(Arg0Class* a0, Arg1Class* a1, Arg2Clas
     ((::PathingRequest*)&req2)->SetDestination(&loc2);
     ((::PathingRequest*)&req2)->PathingRequestCoveredMove_SetCombatCoverSearchInfo((int)a0);
     ((::PathingRequest*)&req2)->PathingRequestCoveredMove_SetCombatCoverLocation((::Arg1Class*)a1);
-    ((::PathingRequest*)&req2)->FUN_006d61e0(a6);
-    ((::PathingRequest*)&req2)->FUN_00705b10(a3);
+    ((::PathingRequest*)&req2)->PathingRequest_SetAvoidNodeArray(a6);
+    ((::PathingRequest*)&req2)->InterfaceManager_SetDragDroppingState(a3);
     bool retVal7 = CombatState_FindBestAdvanceLocation((::PathingRequest*)&req2, val4, 0);
     if (retVal7)
     {
         a2->CombatLocation_SetPoint((int)((::PathingRequest*)&req2)->PathingRequestCoveredMove_GetCoverLocation(), 0);
     }
     ((::PathingRequest*)&req2)->PathingRequestCoveredMove_ClearCombatCoverData();
-    g_011f1a63.IsInCombat();
+    CombatAIAdvanceSearch.IsInCombat();
     return retVal7;
 }
 
@@ -9930,19 +9954,19 @@ namespace fnv_006d3150 {
 
 extern NiPoint3 _NiPoint3_ZERO;
 
-struct FUN_006d3200
+struct PathingCoverLocation_View5 // src: EXE 0x0106cbc0 (old: FUN_006d3200)
 {
     char pad[0x54];
-    FUN_006d3200();
-    ~FUN_006d3200();
+    PathingCoverLocation_View5();
+    ~PathingCoverLocation_View5();
 };
 
-struct FUN_006d3280_s
+struct CoverReservationInfo_View // src: XBOX_DEBUG_PDB 0x8294f9c8 (old: FUN_006d3280_s)
 {
-    FUN_006d3280_s* ClearFlags();
+    CoverReservationInfo_View* ClearFlags();
 };
 
-struct FUN_006d3150
+struct CombatCoverLocation_View3 // src: XBOX_DEBUG_PDB 0x8294f8b8 (old: FUN_006d3150)
 {
     char byte0;
     char byte1;
@@ -9950,18 +9974,19 @@ struct FUN_006d3150
     char pad3;
     int dword4;
     NiPoint3 point8;
-    FUN_006d3200 member14;
+    PathingCoverLocation_View5 member14;
     int dword68;
     int dword6c;
-    FUN_006d3280_s member70;
+    CoverReservationInfo_View member70;
 
-    FUN_006d3150();
+    CombatCoverLocation_View3();
 };
 
 // Initializes the listed fields, constructs member14, and calls ClearFlags on member70.
 // @fnv 0x006d3150
+// src: XBOX_DEBUG_PDB 0x8294f8b8
 // pdb: CombatCoverLocation::CombatCoverLocation | Pathfind.obj | debug, call graph, high
-FUN_006d3150::FUN_006d3150()
+CombatCoverLocation_View3::CombatCoverLocation_View3()
     : byte0(0), byte1(0), byte2(0), dword4(0), point8(_NiPoint3_ZERO), member14(), dword68(0), dword6c(-1)
 {
     member70.ClearFlags();
@@ -10028,7 +10053,7 @@ struct E4
     ~E4();
 };
 
-struct FUN_00997600
+struct CombatState_View28 // src: XBOX_RETAIL_PDB 0x82713078 (old: FUN_00997600)
 {
     char b00;
     int unk04;
@@ -10076,14 +10101,15 @@ struct FUN_00997600
     E4 e224;
     int unk228;
 
-    FUN_00997600(int apCombatController, int afTimerDelay);
+    CombatState_View28(int apCombatController, int afTimerDelay);
 };
 
 // Initializes selected fields, stores a in unk1C4, sets p20C from g_set804, and computes fCC from g_setdcc and g_set7ec.
 // @fnv 0x00997600
+// src: XBOX_RETAIL_PDB 0x82713078
 // pdb: CombatState::CombatState | CombatState.obj | retail, object-file run extension, high
 // pdb params: apCombatController, afTimerDelay
-FUN_00997600::FUN_00997600(int apCombatController, int afTimerDelay)
+CombatState_View28::CombatState_View28(int apCombatController, int afTimerDelay)
     : b00(0), unk04(0), f08(100.0f), unk34(0), unk38(0), f58(0.0f), f5C(0.0f), f60(0.0f), f64(0.0f), f68(0.0f),
       unk6C(-1), b70(0), b71(0), b72(0), b73(-1), b74(0), b75(0), b76(0), b77(0), unk78(0), unk7C(3), f80(0.0f),
       p84(g_zeroPt3), unk90(0), w94(-kFltMax), w98(-kFltMax), w9C(-kFltMax), wA0(-kFltMax), wA4(-kFltMax), unkC4(0),
@@ -10101,24 +10127,24 @@ FUN_00997600::FUN_00997600(int apCombatController, int afTimerDelay)
 
 #include <string.h>
 
-struct FUN_0099a2a0_s
+struct CombatState_View31 // src: XBOX_DEBUG_PDB 0x82d5c960 (old: FUN_0099a2a0_s)
 {
     int a[3];
     char data[0x18];
-    GlobalObject_00869f00 g;
+    BSSimpleArray_View g;
     void CombatState_DeleteInventoryData();
 };
 // Zeroes the data buffer and clears the global object g.
 // @fnv 0x0099a2a0
 // src: XBOX_PDB 0x0099a2a0
 // pdb: CombatState::DeleteInventoryData | CombatState.obj | debug, upstream name already matches, high
-void FUN_0099a2a0_s::CombatState_DeleteInventoryData()
+void CombatState_View31::CombatState_DeleteInventoryData()
 {
     memset(data, 0, 0x18);
     g.Clear(false);
 }
 
-struct RefCalls_9a2a30
+struct TESObjectREFR_View237 // src: XBOX_DEBUG_PDB 0x826efd48 (old: RefCalls_9a2a30)
 {
     void TESObjectREFR_SetTargeted(bool);
 };
@@ -10136,7 +10162,7 @@ struct Member18C
 {
     void ResolveRef(BGSLoadFormBuffer*);
 };
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 struct HostA
 {
     int unk000;
@@ -10287,7 +10313,7 @@ void HostA::CombatState_InitLoadGameBGS(BGSLoadFormBuffer* buffer)
         {
             slots[i]->ref = slots[i]->ref ? dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID((unsigned int)slots[i]->ref)) : 0;
             if (slots[i]->ref)
-                ((RefCalls_9a2a30*)slots[i]->ref)->TESObjectREFR_SetTargeted(true);
+                ((TESObjectREFR_View237*)slots[i]->ref)->TESObjectREFR_SetTargeted(true);
         }
     }
     if (member18C)
@@ -10296,6 +10322,6 @@ void HostA::CombatState_InitLoadGameBGS(BGSLoadFormBuffer* buffer)
     if (index != -1)
         SetMode(index);
     for (unsigned int j = 0; j < 7; j++)
-        maximum = BSMAX_00404010(maximum, values[j]);
+        maximum = BSMAX_2(maximum, values[j]);
 }
 

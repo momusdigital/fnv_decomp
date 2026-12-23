@@ -17,19 +17,20 @@ struct FUN_00dd9580_Service
     FUN_00dd9580_Interface* unk10;
 };
 FUN_00dd9580_Service* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00dd9580_Class
+struct hkProcessFactory_View // src: XBOX_RETAIL_PDB 0x82adbcb8 (old: FUN_00dd9580_Class)
 {
     void* vtable;
     unsigned short unk04;
-    void FUN_00dd94c0();
-    FUN_00dd9580_Class* FUN_00dd9580(char flags);
+    void hkProcessFactory_Destructor();
+    hkProcessFactory_View* ScalarDeletingDestructor(char flags);
 };
-// Calls FUN_00dd94c0, then if bit 0 of flags is set notifies the service interface with this and unk04, and returns this.
+// Calls hkProcessFactory_Destructor, then if bit 0 of flags is set notifies the service interface with this and unk04, and returns this.
 // @fnv 0x00dd9580
+// src: XBOX_RETAIL_PDB 0x82adbdd8
 // pdb: hkProcessFactory::`scalar deleting destructor' | hkProcessFactory.obj | retail, vtable slot, high
-FUN_00dd9580_Class* FUN_00dd9580_Class::FUN_00dd9580(char flags)
+hkProcessFactory_View* hkProcessFactory_View::ScalarDeletingDestructor(char flags)
 {
-    FUN_00dd94c0();
+    hkProcessFactory_Destructor();
     if (flags & 1)
     {
         FUN_00dd9580_Service* service = hkMemoryRouter_getInstance();
@@ -38,7 +39,7 @@ FUN_00dd9580_Class* FUN_00dd9580_Class::FUN_00dd9580(char flags)
     return this;
 }
 
-extern char DAT_010d7c90[];
+extern char hkProcessFactory_vftable[]; // src: EXE 0x010d7c90 (old: DAT_010d7c90)
 
 struct FUN_00dd9460_Factory
 {
@@ -46,12 +47,12 @@ struct FUN_00dd9460_Factory
     virtual void* CreateBuffer(int size);
 };
 
-struct FUN_00dd9460_Child
+struct hkCriticalSection_View5 // src: XBOX_RETAIL_PDB 0x829d1998 (old: FUN_00dd9460_Child)
 {
     void* hkCriticalSection_ctor(int size);
 };
 
-class FUN_00dd9460_cls
+class hkProcessFactory_View9 // src: XBOX_RETAIL_PDB 0x82adbc18 (old: FUN_00dd9460_cls)
 {
   public:
     void* vtable;
@@ -62,15 +63,15 @@ class FUN_00dd9460_cls
     int unk10;
     unsigned int unk14;
     void* unk18;
-    FUN_00dd9460_cls* Initialize();
+    hkProcessFactory_View9* Initialize();
 };
 
 // @fnv 0x00dd9460
 // pdb: hkProcessFactory::hkProcessFactory | hkProcessFactory.obj | retail, object-file gap fill, high
-FUN_00dd9460_cls* FUN_00dd9460_cls::Initialize()
+hkProcessFactory_View9* hkProcessFactory_View9::Initialize()
 {
     unk06 = 1;
-    vtable = DAT_010d7c90;
+    vtable = hkProcessFactory_vftable;
     unk08 = 0;
     unk0c = 0;
     unk10 = 0;
@@ -80,7 +81,7 @@ FUN_00dd9460_cls* FUN_00dd9460_cls::Initialize()
     void* pBuffer = f->CreateBuffer(0x18);
     if (pBuffer != 0)
     {
-        unk18 = reinterpret_cast<FUN_00dd9460_Child*>(pBuffer)->hkCriticalSection_ctor(0x7d0);
+        unk18 = reinterpret_cast<hkCriticalSection_View5*>(pBuffer)->hkCriticalSection_ctor(0x7d0);
     }
     else
     {
@@ -160,25 +161,26 @@ S_00dd94c0_Heap& h = reinterpret_cast<S_00dd94c0_Heap&>(sharedAlloc);
 }
 
 
-struct S_00dd94c0_Base
+struct hkBaseObject_View9 // src: EXE 0x0102e388 (old: S_00dd94c0_Base)
 {
     unsigned short m_iElementCount;
-    virtual ~S_00dd94c0_Base() throw()
+    virtual ~hkBaseObject_View9() throw()
     {}
 };
 
-struct FUN_00dd94c0 : S_00dd94c0_Base
+struct hkProcessFactory_View10 : hkBaseObject_View9 // src: EXE 0x010d7c90 (old: FUN_00dd94c0)
 {
     int unk08;
     S_00dd94c0_Array m_entries;
     CRITICAL_SECTION* m_lock;
-    virtual ~FUN_00dd94c0() throw();
+    virtual ~hkProcessFactory_View10() throw();
 };
 
 // Deletes the critical section, calls notify with the lock and 0x18, then clears m_entries.
 // @fnv 0x00dd94c0
+// src: XBOX_RETAIL_PDB 0x82adbcb8
 // pdb: hkProcessFactory::~hkProcessFactory | hkProcessFactory.obj | retail, object-file gap fill, high
-FUN_00dd94c0::~FUN_00dd94c0() throw()
+hkProcessFactory_View10::~hkProcessFactory_View10() throw()
 {
     CRITICAL_SECTION* lock = m_lock;
     if (lock)
@@ -207,11 +209,11 @@ struct S_00dd9380_Router
     }
 };
 
-struct S_00dd9380_StringPtr
+struct hkStringPtr_View8 // src: XBOX_RETAIL_PDB 0x829849a8 (old: S_00dd9380_StringPtr)
 {
     unsigned int m_pcText;
-    void FUN_00cb0a60();
-    void UpdateState_00cb0c10(const char* s);
+    void hkStringPtr_Constructor();
+    void hkStringPtr_OperatorAssign(const char* s);
     const char* cString() const
     {
         return (const char*)(m_pcText & ~1u);
@@ -231,7 +233,7 @@ inline int S_00dd9380_strCmp(const char* a, const char* b)
 
 struct S_00dd9380_Entry
 {
-    S_00dd9380_StringPtr m_name;
+    hkStringPtr_View8 m_name;
     int m_uiFilterValue;
     int m_iOwnerObjectOffset;
 };
@@ -262,7 +264,7 @@ struct S_00dd9380_ArrayLocalForm
         GrowArrayCapacity(alloc, oldsize + 1);
         S_00dd9380_Entry* e = m_data + m_iElementCount;
         if (e)
-            e->m_name.FUN_00cb0a60();
+            e->m_name.hkStringPtr_Constructor();
         m_iElementCount++;
         return m_data[oldsize];
     }
@@ -272,7 +274,7 @@ struct S_00dd9380_ArrayLocalForm
     }
 };
 
-struct S_00dd9380
+struct hkProcessFactory_View14 // src: XBOX_RETAIL_PDB 0x82adbac0 (old: S_00dd9380)
 {
     int unk0;
     int unk4;
@@ -288,7 +290,7 @@ struct S_00dd9380
 // pdb: hkProcessFactory::registerProcess | hkProcessFactory.obj | retail, upstream name already matches, high
 // pdb params: viewerName, creationFunction
 // pdb locals: assertBuf, ostr
-int S_00dd9380::hkProcessFactory_registerProcess(const char* viewerName, int creationFunction)
+int hkProcessFactory_View14::hkProcessFactory_registerProcess(const char* viewerName, int creationFunction)
 {
     EnterCriticalSection(m_lock);
     S_00dd9380_Entry* e = 0;
@@ -303,7 +305,7 @@ int S_00dd9380::hkProcessFactory_registerProcess(const char* viewerName, int cre
     if (e == 0)
     {
         e = &m_entries.AllocatePair();
-        e->m_name.UpdateState_00cb0c10(viewerName);
+        e->m_name.hkStringPtr_OperatorAssign(viewerName);
         e->m_uiFilterValue = creationFunction;
         e->m_iOwnerObjectOffset = m_nextId++;
     }

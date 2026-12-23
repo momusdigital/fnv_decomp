@@ -41,14 +41,14 @@ class FormGroupOwner
     virtual void v38();
     virtual bool IsParentForm(TESForm* pkForm);
     bool IsFormTypeBelowThreshold(GROUP_HEADER* apGroupFORM);
-    bool TESWorldSpace_SavesBefore_00584d40(GROUP_HEADER* apGroupFORM);
+    bool TESWorldSpace_SavesBefore_2(GROUP_HEADER* apGroupFORM);
 };
 // @fnv 0x00584d40
-// src: XBOX_PDB 0x00584d40
+// src: XBOX_RETAIL_PDB 0x8239d020 (was XBOX_PDB)
 // pdb: TESWorldSpace::SavesBefore | TESWorldSpace.obj | retail, vtable slot, high
 // pdb params: apForm
 // pdb locals: bretval, pcell, pcellworld, pcellchild
-bool FormGroupOwner::TESWorldSpace_SavesBefore_00584d40(GROUP_HEADER* apGroupFORM)
+bool FormGroupOwner::TESWorldSpace_SavesBefore_2(GROUP_HEADER* apGroupFORM)
 {
     bool bResult = false;
     if (apGroupFORM && apGroupFORM->uiType == kGroupFormType)
@@ -89,11 +89,11 @@ TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 // 0x0098e990 fixes up a combat group's saved actors; the shared group header has no declaration yet.
 extern "C" void ActorCombatGroup_UpdateElements();
 // @fnv 0x00993600
-// src: COMMUNITY 0x00993600
+// src: XBOX_RETAIL_PDB 0x8270b0d8 (was COMMUNITY)
 // pdb: CombatManager::InitLoadGame | CombatManager.obj | retail, call graph, high
 // pdb params: apLoadGameBuffer
 // pdb locals: ptempMap, it, itargetingBitfield, pactor, i, pgroup
-void CombatManager::InitLoadGame_00993600(void* apLoadGameBuffer)
+void CombatManager::CombatManager_InitLoadGame(void* apLoadGameBuffer)
 {
     NiTMap<Actor*, unsigned __int64>* oldMapX = pLocalActorTargetingMap;
     pLocalActorTargetingMap = new NiTMap<Actor*, unsigned __int64>(0x25);
@@ -133,10 +133,10 @@ class CellMap5845
 };
 
 class WorldSpaceOwner5845;
-class WorldSpaceLOD5845
+class BGSTerrainManager_View8 // src: XBOX_RETAIL_PDB 0x824dfb48 (old: WorldSpaceLOD5845)
 {
   public:
-    WorldSpaceLOD5845(WorldSpaceOwner5845* apWorld);
+    BGSTerrainManager_View8(WorldSpaceOwner5845* apWorld);
     static void* operator new(unsigned int uiSize);
     static void operator delete(void* pvMem);
     unsigned int unk00;
@@ -272,7 +272,7 @@ class WorldSpaceOwner5845
     CellMap5845* m_pkCellMap;
     unsigned int unk34;
     unsigned int unk38;
-    WorldSpaceLOD5845* m_pkLOD;
+    BGSTerrainManager_View8* m_pkLOD;
     unsigned int m_uiClimate;
     unsigned int m_uiImageSpace;
     WorldSpaceRegion5845* m_pkRegion;
@@ -450,15 +450,15 @@ void WorldSpaceOwner5845::TESWorldSpace_InitItem()
     pkPersistent4 = GetPersistentCell();
     if (pkPersistent4)
         pkPersistent4->InitItem();
-    m_pkLOD = new WorldSpaceLOD5845(this);
+    m_pkLOD = new BGSTerrainManager_View8(this);
 }
 
 extern "C" void* __cdecl FUN_00ec43fb(void* p, long off, void* src, void* dst, int isRef);
 extern char DAT_01183028, DAT_01183fb4, DAT_0118ac2c;
 struct FormX
 {
-    int FUN_00401170();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int TESForm_GetFormType();
+    unsigned int TESForm_GetFormID();
     bool IsLessThan(FormX* pkForm);
 };
 struct WorldX;
@@ -469,11 +469,11 @@ struct ChildX
 struct WorldX;
 struct CellX
 {
-    WorldX* FUN_0054ddd0();
+    WorldX* TESObjectCELL_GetWorldSpace();
 };
 struct WorldX
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
     bool IsLessThan(FormX* pkForm);
     virtual void v00(), v04(), v08(), v0c(), v10(), v14(), v18(), v1c(), v20(), v24(), v28(), v2c(), v30(), v34(),
         v38();
@@ -488,11 +488,11 @@ struct WorldX
 bool WorldX::TESWorldSpace_SavesBefore(FormX* apForm)
 {
     bool bResult = false;
-    switch (apForm->FUN_00401170())
+    switch (apForm->TESForm_GetFormType())
     {
     case 0x39: {
         CellX* pkCell = (CellX*)FUN_00ec43fb(apForm, 0, &DAT_01183028, &DAT_01183fb4, 0);
-        WorldX* pkWorld = pkCell ? pkCell->FUN_0054ddd0() : 0;
+        WorldX* pkWorld = pkCell ? pkCell->TESObjectCELL_GetWorldSpace() : 0;
         if (pkWorld == this)
             bResult = true;
         else if (pkWorld)
@@ -500,7 +500,7 @@ bool WorldX::TESWorldSpace_SavesBefore(FormX* apForm)
         break;
     }
     case 0x41:
-        if (GetHavokWorldObjectCountInSceneGraph_0084e3a0() < apForm->GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+        if (TESForm_GetFormID() < apForm->TESForm_GetFormID())
             bResult = true;
         break;
     case 0x3a:

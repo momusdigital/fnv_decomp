@@ -22,8 +22,8 @@ ActorPathHandler::PATH_HANDLER_RESULT CallNoPathUpdate(ActorPathHandler* pHandle
 }
 
 // @fnv 0x00405d80
-// src: XBOX_PDB 0x00405d80
-bool EffectItemList::IsHostile_00405d80()
+// src: XBOX_RETAIL_PDB 0x822669d0 (was XBOX_PDB)
+bool EffectItemList::EffectItemList_IsHostile()
 {
     return m_iEffectCount > 0;
 }
@@ -39,8 +39,9 @@ bool __cdecl IsFlagSet(_Type::Type, unsigned int);
 }
 
 // @fnv 0x004064b0
+// src: XBOX_DEBUG_PDB 0x824aac30
 // pdb: EffectSetting::IsAssociatedFormUsed | EffectItemList.obj | debug, call graph, high
-bool __fastcall IsArchetypeFlagSet(EffectSetting* pThis)
+bool __fastcall EffectSetting_IsAssociatedFormUsed(EffectSetting* pThis)
 {
     return MagicEffectSystem::IsFlagSet((MagicEffectSystem::_Type::Type)pThis->GetArchetype(), 0x7c);
 }
@@ -98,13 +99,13 @@ int __cdecl BSsprintf(char* apString1, int aiSize, const char* apFormat, ...)
     return _vsprintf_s(apString1, aiSize, apFormat, vList);
 }
 
-extern unsigned int* g_011d61c8[];
+extern unsigned int* ActorValue_Instance[]; // src: XBOX_RETAIL_PDB 0x8306de68 (confidence: medium) (old: g_011d61c8)
 
 // @fnv 0x00406d70
 // src: XBOX_PDB 0x00406d70
 bool __cdecl ActorValue_IsFlagSet(int aiIndex, int aiFlag)
 {
-    return (g_011d61c8[aiIndex][0x11] & aiFlag) != 0;
+    return (ActorValue_Instance[aiIndex][0x11] & aiFlag) != 0;
 }
 
 void _FNV_Warning(const char*);
@@ -140,38 +141,39 @@ int __cdecl BSvsprintf(char* apString1, const char* apFormat, char* aList)
     return FUN_00ec6cc4(apString1, apFormat, aList);
 }
 
-extern int DAT_01070020;
+extern int StatsMenu_NamedEffectsList_vftable; // src: EXE 0x01070020 (old: DAT_01070020)
 
 // @fnv 0x0071f540
 // pdb: StatsMenu::NamedEffectsList::NamedEffectsList | MenuManager.obj | debug, call graph (shared callers), medium
 void* __fastcall ConstructWithVTable(void* apObject)
 {
     reinterpret_cast<RecursiveSpinLock*>(reinterpret_cast<char*>(apObject) + 4)->RecursiveSpinLock::RecursiveSpinLock();
-    *reinterpret_cast<int**>(apObject) = &DAT_01070020;
+    *reinterpret_cast<int**>(apObject) = &StatsMenu_NamedEffectsList_vftable;
     return apObject;
 }
 
-extern int DAT_01011cf4;
-extern int DAT_01011d0c;
-struct FUN_004056a0
+extern int MagicItem_vftable_c; // src: EXE 0x01011cf4 (old: DAT_01011cf4)
+extern int MagicItem_vftable; // src: EXE 0x01011d0c (old: DAT_01011d0c)
+struct EffectItemList_View2 // src: XBOX_DEBUG_PDB 0x824a90a8 (old: FUN_004056a0)
 {
-    FUN_004056a0();
-    ~FUN_004056a0();
+    EffectItemList_View2();
+    ~EffectItemList_View2();
     void* vt1;
 };
-struct FUN_00402c90
+struct MagicItem_View // src: XBOX_DEBUG_PDB 0x824a41c0 (old: FUN_00402c90)
 {
     TESFullName fullName;
-    FUN_004056a0 component;
-    FUN_00402c90();
+    EffectItemList_View2 component;
+    MagicItem_View();
 };
-// Sets the two vtable pointers of the object to DAT_01011d0c and DAT_01011cf4.
+// Sets the two vtable pointers of the object to MagicItem_vftable and MagicItem_vftable_c.
 // @fnv 0x00402c90
+// src: XBOX_DEBUG_PDB 0x824a41c0
 // pdb: MagicItem::MagicItem | AlchemyItem.obj | debug, call graph, medium
-FUN_00402c90::FUN_00402c90()
+MagicItem_View::MagicItem_View()
 {
-    *reinterpret_cast<void**>(&fullName) = &DAT_01011d0c;
-    component.vt1 = &DAT_01011cf4;
+    *reinterpret_cast<void**>(&fullName) = &MagicItem_vftable;
+    component.vt1 = &MagicItem_vftable_c;
 }
 
 // @fnv 0x00405f30
@@ -253,22 +255,23 @@ struct FUN_00403ba0
     int m_eAssociatedActorValue;
 };
 // local form of EffectItem: 0x00403ca0 needs automatic data construction at 0x00403ba0; the shared union/POD form changes bytes.
-struct FUN_00403ca0
+struct EffectItem_View // src: XBOX_DEBUG_PDB 0x824a5740 (old: FUN_00403ca0)
 {
     FUN_00403ba0 data;
     EffectSetting* m_pEffectSetting;
     float m_fCost;
     PerkEntryConditionSet Conditions;
-    FUN_00403ca0(EffectItem* other);
-    void Initialize_00403be0(EffectSetting* setting);
+    EffectItem_View(EffectItem* other);
+    void EffectItem_Initialize(EffectSetting* setting);
     void CopyFrom(EffectItem* other);
 };
 
 // @fnv 0x00403ca0
+// src: XBOX_RETAIL_PDB 0x822663e0
 // pdb: EffectItem::EffectItem | EffectItem.obj | debug, object-file run extension, low
-FUN_00403ca0::FUN_00403ca0(EffectItem* pEffectItem)
+EffectItem_View::EffectItem_View(EffectItem* pEffectItem)
 {
-    Initialize_00403be0(pEffectItem->GetEffectSetting());
+    EffectItem_Initialize(pEffectItem->GetEffectSetting());
     m_pEffectSetting = 0;
     CopyFrom(pEffectItem);
 }
@@ -332,17 +335,18 @@ EffectItem* EffectItemList::GetCostliestEffect(int aeRange, bool abAreaOnly)
 }
 
 void _Deallocate(void*);
-struct Fake406e40
+struct StatsMenu_StatusDataList_View2 // src: XBOX_DEBUG_PDB 0x824ab800 (old: Fake406e40)
 {
-    void FUN_00406de0();
-    void* FUN_00406e40(unsigned int);
+    void StatsMenu_StatusDataList_Destructor();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00406de0, then frees this via _Deallocate when flags has bit 1 set, and returns this.
+// Calls StatsMenu_StatusDataList_Destructor, then frees this via _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00406e40
+// src: XBOX_RETAIL_PDB 0x822674a0
 // pdb: StatsMenu::StatusDataList::`scalar deleting destructor' | EffectItemList.obj | retail, vtable slot, high
-void* Fake406e40::FUN_00406e40(unsigned int flags)
+void* StatsMenu_StatusDataList_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00406de0();
+    StatsMenu_StatusDataList_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -436,7 +440,7 @@ struct EffectItemListOperations : EffectItemList
 {
     bool EffectItemList_Compare(EffectItemList* apCompare);
     void EffectItemList_Copy(EffectItemList* apCopy);
-    unsigned char FindEffectItemIndex(int apEffect);
+    unsigned char EffectItemList_GetEffectItemIndex(int apEffect);
 };
 
 // Returns true if the two effect lists differ.
@@ -469,10 +473,10 @@ bool EffectItemListOperations::EffectItemList_Compare(EffectItemList* apCompare)
 
 void* __cdecl FormHeap_Allocate(unsigned int uiSize);
 
-class B5B10ItemCopy
+class EffectItem_View2 // src: XBOX_RETAIL_PDB 0x822663e0 (old: B5B10ItemCopy)
 {
   public:
-    B5B10ItemCopy(EffectItem* pkSource);
+    EffectItem_View2(EffectItem* pkSource);
 
     static void* operator new(unsigned int uiSize)
     {
@@ -491,7 +495,7 @@ class B5B10ItemCopy
     int unk20;
 };
 
-// Clears the owner, then walks the linked EffectItemList and adds a B5B10ItemCopy for each non-null EffectItem.
+// Clears the owner, then walks the linked EffectItemList and adds a EffectItem_View2 for each non-null EffectItem.
 // @fnv 0x00405b10
 // src: XBOX_RETAIL_PDB 0x00405b10
 // pdb: EffectItemList::Copy | EffectItemList.obj | retail, call graph, high
@@ -506,7 +510,7 @@ void EffectItemListOperations::EffectItemList_Copy(EffectItemList* apCopy)
         EffectItem* pkItem = pkNode->GetItem();
         if (pkItem)
         {
-            B5B10ItemCopy* pkCopy = new B5B10ItemCopy(pkItem);
+            EffectItem_View2* pkCopy = new EffectItem_View2(pkItem);
             AddItem(reinterpret_cast<EffectItem*>(pkCopy));
         }
         pkNode = static_cast<EffectItemList*>(pkNode->GetNext());
@@ -581,10 +585,11 @@ float EffectItemList::GetTotalCost(Actor* apActor)
 }
 
 // @fnv 0x00406e70
+// src: XBOX_DEBUG_PDB 0x824ab890
 // pdb: EffectItemList::GetEffectItemIndex | EffectItemList.obj | debug, unique string literal, high
 // pdb params: apEffect
 // pdb locals: plist, iindex
-unsigned char EffectItemListOperations::FindEffectItemIndex(int apEffect)
+unsigned char EffectItemListOperations::EffectItemList_GetEffectItemIndex(int apEffect)
 {
     unsigned char idx3 = 0;
     BSSimpleList<EffectItem*>* cur = this ? reinterpret_cast<BSSimpleList<EffectItem*>*>(&m_item) : 0;
@@ -740,9 +745,9 @@ struct TempList : ListBase
 };
 struct Player
 {
-    double _ref_008bebb0();
-    double _ref_008bec80();
-    float _ref_008c4330();
+    double Actor_GetMedicineEffectivenessMultiplier();
+    double Actor_GetSurvivalEffectivenessMultiplier();
+    float Actor_GetRadiationResistanceMult();
 };
 extern Player* _g_thePlayer;
 void ApplyPerkModifiers(int, Player*, ...);
@@ -783,7 +788,7 @@ void Description::EffectItemList_BuildMenuString(char* astrResult, unsigned int 
             if (!(*nodeB->_ref_006815c0())->_ref_00409140() ||
                 (*nodeB->_ref_006815c0())->_ref_00409140()->IsTrue(_g_thePlayer, 0, &s, 0))
             {
-                if ((*nodeB->_ref_006815c0())->_ref_00825c00()->IsFlagSet_00403e60(0x2000))
+                if ((*nodeB->_ref_006815c0())->_ref_00825c00()->EffectSetting_IsFlagSet(0x2000))
                 {
                     CopyText(bufferA, 128, (*nodeB->_ref_006815c0())->EffectName());
                     if (aA)
@@ -824,20 +829,20 @@ void Description::EffectItemList_BuildMenuString(char* astrResult, unsigned int 
                     kAMagnitude = -kAMagnitude;
                 if (i)
                 {
-                    float scaled5 = kAMagnitude * _g_thePlayer->_ref_008bebb0();
+                    float scaled5 = kAMagnitude * _g_thePlayer->Actor_GetMedicineEffectivenessMultiplier();
                     if (iValueVal == 16)
                         ApplyPerkModifiers(12, _g_thePlayer, &scaled5);
                     kAMagnitude = (int)scaled5;
                 }
                 if (hA && iValueVal != 54)
                 {
-                    float scaledOther4 = kAMagnitude * _g_thePlayer->_ref_008bec80();
+                    float scaledOther4 = kAMagnitude * _g_thePlayer->Actor_GetSurvivalEffectivenessMultiplier();
                     if (iValueVal == 16)
                         ApplyPerkModifiers(12, _g_thePlayer, &scaledOther4);
                     kAMagnitude = (int)scaledOther4;
                 }
                 if (iValueVal == 54 && kAMagnitude > 0)
-                    kAMagnitude = (int)floor(kAMagnitude * _g_thePlayer->_ref_008c4330());
+                    kAMagnitude = (int)floor(kAMagnitude * _g_thePlayer->Actor_GetRadiationResistanceMult());
                 if (hA && iValueVal == 54)
                 {
                     float multiplier6 = 1.0f;

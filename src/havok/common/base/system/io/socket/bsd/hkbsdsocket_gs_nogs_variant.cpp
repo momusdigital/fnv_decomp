@@ -41,7 +41,7 @@ struct OstreamD32
     int unk04;
     int unk08;
 
-    void FUN_00cb1600(char* buf, int bufSize);
+    void hkErrStream_Constructor(char* buf, int bufSize);
     OstreamD32& InvokeFromRequest(const StrBufD32& str);
     void FUN_00cc00e0();
 };
@@ -53,7 +53,7 @@ struct ErrorD32
     virtual void v02();
     virtual int message(int eType, int aiSoundId, const char* pcDesc, const char* pcFile, int iLine);
 };
-extern ErrorD32* DAT_01268360;
+extern ErrorD32* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 }  // namespace fnv_00da3230
 
@@ -126,9 +126,9 @@ void* hkBsdSocket::pollForNewClient()
             {
                 char acBuf[512];
                 OstreamD32 kOstr;
-                kOstr.FUN_00cb1600(acBuf, sizeof(acBuf));
+                kOstr.hkErrStream_Constructor(acBuf, sizeof(acBuf));
                 kOstr.InvokeFromRequest(kMsg);
-                DAT_01268360->message(0, -1, acBuf, ".\\System\\Io\\Socket\\Bsd\\hkBsdSocket.cpp", 0x193);
+                hkSingleton_s_instance_2->message(0, -1, acBuf, ".\\System\\Io\\Socket\\Bsd\\hkBsdSocket.cpp", 0x193);
                 kOstr.FUN_00cc00e0();
             }
             if (s == -1)

@@ -10,11 +10,11 @@ struct FUN_00e3f8e0
     FUN_00e3f8e0();
 };
 
-void __cdecl FUN_00cb0a60();
+void __cdecl hkStringPtr_Constructor();
 
 // @fnv 0x00e3f8e0
 FUN_00e3f8e0::FUN_00e3f8e0()
 {
-    FUN_00cb0a60();
+    hkStringPtr_Constructor();
     m_field = 0;
 }

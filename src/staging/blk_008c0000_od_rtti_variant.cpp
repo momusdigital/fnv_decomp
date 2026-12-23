@@ -30,7 +30,7 @@
 #include "../../include/GO.h"
 #include "../../include/HighProcess.h"
 #include "../../include/PathingRequest.h"
-struct FUN_008c1be0_Class
+struct bhkTTNode_View6 // src: XBOX_DEBUG_PDB 0x82c2e9d0 (confidence: medium) (old: FUN_008c1be0_Class)
 {
     unsigned int __thiscall bhkTTNode_TESObjectREFR_GetFlags(unsigned int mask);
 };
@@ -38,9 +38,9 @@ struct BooleanFloatQuery
 {
     void DecRefCount();
 };
-struct S_008c1c60
+struct NiPointer_View27 // src: XBOX_DEBUG_PDB 0x82c2f788 (old: S_008c1c60)
 {
-    void __thiscall ReleaseReferencedObject_008c1c60();
+    void __thiscall NiPointer_Destructor_2();
 };
 struct FlaggedData
 {
@@ -51,7 +51,7 @@ int FlaggedData::ContainsAnyFlag(unsigned int)
 {
     return 0;
 }
-struct FUN_008c5000_shell
+struct Actor_View55 // src: XBOX_DEBUG_PDB 0x82c34e68 (old: FUN_008c5000_shell)
 {
     int Actor_GetCastPowerItem(int);
     int Actor_IsInCastPowerList(int apPower);
@@ -62,23 +62,23 @@ struct FUN_008c6c80_Class
 {
     void __thiscall FUN_008c6c80(int a);
 };
-extern int DAT_01085864;
-struct FUN_008ca740_class
+extern int BSTCommonMessageQueue_vftable_3; // src: EXE 0x01085864 (old: DAT_01085864)
+struct BSTCommonMessageQueue_View5 // src: XBOX_DEBUG_PDB 0x82c3dd08 (old: FUN_008ca740_class)
 {
     void __thiscall InitializeVtbl();
-    FUN_008ca740_class* __thiscall InitializeFields_008ca740();
+    BSTCommonMessageQueue_View5* __thiscall BSTCommonMessageQueue_Constructor_2();
 };
-extern int DAT_01085884;
+extern int BSTMessageQueue_vftable_3; // src: EXE 0x01085884 (old: DAT_01085884)
 struct FUN_008ca7a0_cls
 {
     void* vtbl;
     void* __thiscall InitializeVtbl();
 };
-struct GlobalObject_0044fae0
+struct BSCriticalSection // src: XBOX_DEBUG_PDB 0x82511920 (old: GlobalObject_0044fae0)
 {
     void* Object_InitializeCriticalSection_Thunk();
 };
-struct FUN_008caab0 : GlobalObject_0044fae0
+struct FUN_008caab0 : BSCriticalSection
 {
     int m_40;
     int m_44;
@@ -97,7 +97,7 @@ struct FUN_008cd6a0_Class
     void hkRotation_set(void*);
     void hkTransform_set(void* q, void* t);
 };
-extern int DAT_011dfc9c;
+extern int ArrowProjectile_iarrowGroup; // src: XBOX_RETAIL_PDB 0x83078c18 (confidence: medium) (old: DAT_011dfc9c)
 unsigned int __cdecl bhkCollisionFilter_GetNewSystemGroup();
 unsigned int __cdecl GetCachedValue();
 struct FUN_008ce370_cls
@@ -108,7 +108,7 @@ struct CalleeObj
 {
     void UpdateState_00622570(bool);
 };
-struct FUN_008cfff0_Class
+struct hkpWorldObject_View9 // src: XBOX_DEBUG_PDB 0x82c45ac0 (old: FUN_008cfff0_Class)
 {
     int m_iWordAt00;
     int m_cByteAtOffset1;
@@ -127,48 +127,48 @@ struct FUN_008d0220_class
 {
     void SetByteAtOffsetC3(char arg);
 };
-struct FUN_008d0240_Class
+struct ArrowProjectile_View11 // src: XBOX_RETAIL_PDB 0x82663750 (confidence: medium) (old: FUN_008d0240_Class)
 {
     void ArrowProjectile_ClearAttachedRef();
 };
-struct FUN_008d1160_Class
+struct bhkCharacterController_View9 // src: XBOX_RETAIL_PDB 0x829404c8 (old: FUN_008d1160_Class)
 {
     void __thiscall ForwardCall_008d1160();
-    void __thiscall FUN_00c705c0();
+    void __thiscall bhkCharacterController_Destructor();
 };
 struct GlobalObject2_0096a2d0
 {
-    void __thiscall _ref_00905330(const void**);
+    void __thiscall BSSimpleList_Remove(const void**);
 };
-extern GlobalObject2_0096a2d0 g_011dfe14;
+extern GlobalObject2_0096a2d0 BSDoorHavokController_DoorsToReenable; // src: XBOX_RETAIL_PDB 0x83078d80 (old: g_011dfe14)
 void __cdecl BSDoorHavokController_ReleaseDoor(const void* apDoor);
 extern float DAT_011dfed4;
 extern float DAT_011dfed8;
 void __cdecl SetCameraShakeData(float a, float b);
-struct FUN_008d5020_class
+struct CharacterProgression_View4 // src: XBOX_RETAIL_PDB 0x82668840 (old: FUN_008d5020_class)
 {
     void __thiscall CharacterProgression_AllocateData();
 };
 // src: COMMUNITY 0x008d5020
-void __thiscall FUN_008d5020_class::CharacterProgression_AllocateData()
+void __thiscall CharacterProgression_View4::CharacterProgression_AllocateData()
 {}
-struct FUN_008d4360_class
+struct CharacterProgression_View3 // src: XBOX_RETAIL_PDB 0x826675c0 (old: FUN_008d4360_class)
 {
-    FUN_008d4360_class* __thiscall CharacterProgression_CharacterProgression();
+    CharacterProgression_View3* __thiscall CharacterProgression_CharacterProgression();
 };
 extern "C" void __cdecl FreeAndClear();
-struct FUN_008d4380_class
+struct CharacterProgression_View // src: XBOX_RETAIL_PDB 0x826675f0 (old: FUN_008d4380_class)
 {
     void __thiscall FreeAndClear();
     void __thiscall FreeAndClear_Thunk();
 };
-struct FUN_008d5590_shell
+struct CharacterProgressionData // src: XBOX_DEBUG_PDB 0x82c4f388 (old: FUN_008d5590_shell)
 {
     void CharacterProgressionData_InitializeData();
 };
-struct FUN_008d50e0_shell
+struct CharacterProgression_View6 // src: XBOX_RETAIL_PDB 0x826684b8 (old: FUN_008d50e0_shell)
 {
-    FUN_008d5590_shell* m_p;
+    CharacterProgressionData* m_p;
     void CharacterProgression_InitializeData();
 };
 struct FUN_008d5660_class
@@ -176,7 +176,7 @@ struct FUN_008d5660_class
     void __thiscall SaveToBuffer(int a);
     void __thiscall ForwardToInner(int a);
 };
-struct FUN_008d5720
+struct CharacterProgressionData_View4 // src: XBOX_DEBUG_PDB 0x82c4f600 (old: FUN_008d5720)
 {
     char bFlag;
     int nValue;
@@ -192,11 +192,11 @@ struct FUN_008da180_Class
 {
     float GetField2B4();
 };
-struct FUN_006d2c00_shell
+struct PathingLocation_View13 // src: XBOX_DEBUG_PDB 0x8294f470 (confidence: medium) (old: FUN_006d2c00_shell)
 {
-    void FUN_006d2c00();
+    void PathingLocation_SetUnused();
 };
-extern int DAT_0108583c;
+extern int BSTFreeList_vftable_2; // src: EXE 0x0108583c (old: DAT_0108583c)
 struct FUN_008ca800_Class
 {
     int a;
@@ -205,7 +205,7 @@ struct FUN_008ca800_Class
     FUN_008ca800_Class* __thiscall BSTFreeList_MobileObjectMessage_BSTFreeList_MobileObjectMessage();
 };
 extern "C" void __cdecl _Deallocate(void*);
-struct FUN_008c4f90_Class
+struct Actor_View269 // src: XBOX_RETAIL_PDB 0x8265ef08 (old: FUN_008c4f90_Class)
 {
     void __thiscall Actor_RemoveCastPower(int apPower);
 };
@@ -219,7 +219,7 @@ struct FUN_008c5df0_Class
 {
     void bhkMouseSpringAction_SetMousePosition_hk(void* arg);
 };
-struct FUN_008c5e20_Class
+struct ActorPackage_View // src: XBOX_RETAIL_PDB 0x8265f278 (old: FUN_008c5e20_Class)
 {
     int a;
     int b;
@@ -227,32 +227,32 @@ struct FUN_008c5e20_Class
     int d;
     float e;
     int f;
-    void* __thiscall InitializeFields_008c5e20();
+    void* __thiscall ActorPackage_Constructor();
 };
-struct FUN_008c7790_Class
+struct BSLinearTaskThread_View // src: XBOX_DEBUG_PDB 0x82c38ff8 (old: FUN_008c7790_Class)
 {
-    void __thiscall FUN_008c77c0();
+    void __thiscall BSLinearTaskThread_Destructor();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
 struct GlobalObject_0078d3b0
 {
     ~GlobalObject_0078d3b0();
 };
-struct FUN_00aa63c0_base
+struct BSThread_View6 // src: XBOX_DEBUG_PDB 0x830f1ea0 (old: FUN_00aa63c0_base)
 {
-    ~FUN_00aa63c0_base();
+    ~BSThread_View6();
 };
-struct FUN_008c77c0_Class : FUN_00aa63c0_base
+struct BSLinearTaskThread_View2 : BSThread_View6 // src: XBOX_DEBUG_PDB 0x82c38ff8 (old: FUN_008c77c0_Class)
 {
-    ~FUN_008c77c0_Class();
+    ~BSLinearTaskThread_View2();
     unsigned char m_00[0x30];
     GlobalObject_0078d3b0 m_008c77f0;
     unsigned char m_18[0x0b];
     GlobalObject_0078d3b0 m_008c77e4;
 };
-extern unsigned char DAT_011dfa19;
+extern unsigned char AILinearTaskThreadManager_bRunningThreads; // src: XBOX_RETAIL_PDB 0x83078a55 (old: DAT_011dfa19)
 void __fastcall AITaskThread_WaitForCompletion(void*);
-struct FUN_008c7990_Class
+struct AILinearTaskThreadManager_View5 // src: XBOX_RETAIL_PDB 0x82660358 (old: FUN_008c7990_Class)
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -269,7 +269,7 @@ struct FUN_008_Struct
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    void* __thiscall InitializeFields_008caa70(FUN_008_Struct* source);
+    void* __thiscall MobileObjectMessage_OperatorAssign(FUN_008_Struct* source);
 };
 struct BMobile_S
 {
@@ -281,16 +281,16 @@ struct B006815c0
 {
     B006815c0();
 };
-extern int DAT_01085948;
-extern int DAT_01085954;
-extern int DAT_011dfc98;
-struct FUN_008cab20 : BMobile_S
+extern int ArrowProjectile_vftable_18; // src: EXE 0x01085948 (old: DAT_01085948)
+extern int ArrowProjectile_vftable; // src: EXE 0x01085954 (old: DAT_01085954)
+extern int ArrowProjectile_iArrowCount; // src: XBOX_RETAIL_PDB 0x83078c14 (confidence: medium) (old: DAT_011dfc98)
+struct ArrowProjectile_View7 : BMobile_S // src: XBOX_DEBUG_PDB 0x82c3e358 (old: FUN_008cab20)
 {
-    FUN_008cab20();
+    ArrowProjectile_View7();
 };
-extern int DAT_01085e2c;
-void __cdecl InitializeFields_008c5e20();
-struct FUN_008d0270_Class
+extern int BaseProcess_vftable; // src: EXE 0x01085e2c (old: DAT_01085e2c)
+void __cdecl ActorPackage_Constructor();
+struct BaseProcess_View32 // src: XBOX_RETAIL_PDB 0x826640e0 (old: FUN_008d0270_Class)
 {
     void* vtbl;
     int m_iWordAt04;
@@ -304,16 +304,16 @@ struct FUN_008d0270_Class
     int m_24;
     int m_28;
     int m_2c;
-    FUN_008d0270_Class* __thiscall BaseProcess_BaseProcess();
+    BaseProcess_View32* __thiscall BaseProcess_BaseProcess();
 };
 void __cdecl CallWithParam(int);
-struct FUN_008d1130_Class : FUN_008d1160_Class
+struct ProjectileListener_View : bhkCharacterController_View9 // src: XBOX_RETAIL_PDB 0x825bea90 (old: FUN_008d1130_Class)
 {
-    FUN_008d1130_Class* __thiscall FUN_008d1130(unsigned int flags);
+    ProjectileListener_View* __thiscall ProjectileListener_ScalarDeletingDestructor(unsigned int flags);
 };
-extern "C" void __fastcall FUN_00a6d220(void*);
-extern int DAT_010867fc;
-struct FUN_008d15d0_Class
+extern "C" void __fastcall NiTimeController_Constructor(void*);
+extern int BSPlayerDistanceCheckController_vftable; // src: EXE 0x010867fc (old: DAT_010867fc)
+struct BSPlayerDistanceCheckController_View // src: XBOX_RETAIL_PDB 0x82664e00 (old: FUN_008d15d0_Class)
 {
     void* __thiscall BSPlayerDistanceCheckController_BSPlayerDistanceCheckController();
 };
@@ -327,15 +327,15 @@ struct SFTX
 {
     void SetFormType(int);
 };
-extern int DAT_0108695c;
-extern int DAT_010869a4;
-extern int DAT_010869d4;
-extern int DAT_01086a0c;
-extern int DAT_01086a60;
-extern int DAT_01086a6c;
-struct FUN_008d1d30 : FUN_0087d4a0
+extern int Character_vftable_a8; // src: EXE 0x0108695c (old: DAT_0108695c)
+extern int Character_vftable_a4; // src: EXE 0x010869a4 (old: DAT_010869a4)
+extern int Character_vftable_94; // src: EXE 0x010869d4 (old: DAT_010869d4)
+extern int Character_vftable_88; // src: EXE 0x01086a0c (old: DAT_01086a0c)
+extern int Character_vftable_18; // src: EXE 0x01086a60 (old: DAT_01086a60)
+extern int Character_vftable; // src: EXE 0x01086a6c (old: DAT_01086a6c)
+struct Character_View7 : FUN_0087d4a0 // src: XBOX_RETAIL_PDB 0x826665e8 (old: FUN_008d1d30)
 {
-    FUN_008d1d30();
+    Character_View7();
 };
 struct FUN_008d56c0_class
 {
@@ -347,7 +347,7 @@ struct FUN_008d56f0_Class
 };
 unsigned int __cdecl gm_GetTickCount();
 unsigned int __cdecl FollowerBarks_GetBarkNoRepeatDuration(unsigned int a);
-struct FUN_008d6000_Class
+struct FollowerBarks_FollowerBarkEntry // src: XBOX_DEBUG_PDB 0x82c501d0 (old: FUN_008d6000_Class)
 {
     unsigned int m_iWordAt00;
     unsigned int m_iWordAt04;
@@ -355,25 +355,25 @@ struct FUN_008d6000_Class
     unsigned int m_iThirdValue;
     void __thiscall InitTiming(unsigned int a, unsigned int b);
 };
-struct S694a0
+struct NiCullingProcess_View8 // src: XBOX_RETAIL_PDB 0x82208290 (old: S694a0)
 {
     void NiCullingProcess_SetFrustum(void*);
 };
-struct FUN_008d6bb0_shell
+struct HighActorCuller_View4 // src: XBOX_RETAIL_PDB 0x82669b98 (confidence: medium) (old: FUN_008d6bb0_shell)
 {
     void CreateMultiBoundNode(int);
 };
 
-extern ProcessLists DAT_011e0e80;
-struct FUN_008d6f50_Class
+extern ProcessLists ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
+struct HighActorCuller_View5 // src: XBOX_RETAIL_PDB 0x82669c60 (old: FUN_008d6f50_Class)
 {
     void HighActorCuller_Run(int apCamera);
 };
 extern "C" void __cdecl _delete(void* p, unsigned int size);
-struct FUN_008df980_Class
+struct ActorPathingMessageQueue_View // src: XBOX_RETAIL_PDB 0x8268a3c0 (old: FUN_008df980_Class)
 {
-    void __thiscall FUN_008df9b0();
-    void* __thiscall FUN_008df980(unsigned int flags);
+    void __thiscall ActorPathingMessageQueue_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 struct NiFixedStr
 {
@@ -393,21 +393,21 @@ struct Loader_S
     ModelLoader* m_p;
 };
 extern Loader_S g_modelLoader;
-extern int DAT_011e00e0[12];
-extern int DAT_011e0110[12];
+extern int pWobbleBoneName[12]; // src: XBOX_RETAIL_PDB 0x830790dc (old: DAT_011e00e0)
+extern int pWobbleNode[12]; // src: XBOX_RETAIL_PDB 0x8307910c (old: DAT_011e0110)
 void __cdecl FreeGunWobble();
 // pdb: class Model, size 0x10 (here 0x1), 4 members
 struct Model
 {
     NiTimeController* GetObject3D();
 };
-struct GlobalObject_00a7b610
+struct NiRTTI_View // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObject_00a7b610)
 {
     bool __cdecl NiObject_IsExactKindOf(NiTimeController*);
 };
-extern GlobalObject_00a7b610 g_012031b8;
+extern NiRTTI_View NiBSBoneLODController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdc8 (old: g_012031b8)
 int __cdecl get_g_bip01();
-struct FUN_008da1a0_Class
+struct HighProcess_View9 // src: XBOX_RETAIL_PDB 0x826738d8 (old: FUN_008da1a0_Class)
 {
     void HighProcess_InitBoneLOD(Actor* actor);
 };
@@ -415,20 +415,20 @@ struct FUN_0052d240_obj
 {
     ~FUN_0052d240_obj();
 };
-struct FUN_008c7860_Class : FUN_008c77c0_Class
+struct AILinearTaskThread_View2 : BSLinearTaskThread_View2 // src: XBOX_DEBUG_PDB 0x82c39080 (old: FUN_008c7860_Class)
 {
     unsigned char m_00[0x13];
     FUN_0052d240_obj m_008c78b0;
-    ~FUN_008c7860_Class();
+    ~AILinearTaskThread_View2();
 };
-struct Call741e0
+struct bhkCharacterController_View20 // src: XBOX_RETAIL_PDB 0x82943fa0 (old: Call741e0)
 {
-    void FUN_00c741e0(int);
+    void bhkCharacterController_Constructor(int);
 };
-extern int DAT_01086658;
-extern int DAT_01086674;
-extern int DAT_01086684;
-struct FUN_008d10e0_Class : Call741e0
+extern int bhkCharacterListenerArrow_vftable_410; // src: EXE 0x01086658 (old: DAT_01086658)
+extern int bhkCharacterListenerArrow_vftable_3e0; // src: EXE 0x01086674 (old: DAT_01086674)
+extern int bhkCharacterListenerArrow_vftable; // src: EXE 0x01086684 (old: DAT_01086684)
+struct bhkCharacterListenerArrow_View : bhkCharacterController_View20 // src: XBOX_DEBUG_PDB 0x82c49110 (old: FUN_008d10e0_Class)
 {
     void* bhkCharacterListenerArrow_bhkCharacterListenerArrow(int arInfo, int apProjectile);
 };
@@ -438,20 +438,20 @@ struct FUN_00929240_Class
 };
 struct CloneableObj
 {
-    void FUN_00a6cfe0(CloneableObj*, void*);
+    void NiTimeController_CopyMembers(CloneableObj*, void*);
 };
-struct FUN_008d17d0_Class
+struct BSPlayerDistanceCheckController_View2 // src: XBOX_DEBUG_PDB 0x82c4a048 (old: FUN_008d17d0_Class)
 {
     void BSPlayerDistanceCheckController_CopyMembers(BGSAcousticSpace* pkDest, void* kCloning);
 };
-struct FUN_0087adf0_shell
+struct HitData_View4 // src: XBOX_DEBUG_PDB 0x82bd2d48 (old: FUN_0087adf0_shell)
 {
     int InitScriptRunLockForSelf();
 };
-struct FUN_008c1c30_Class
+struct NiPointer_View48 // src: XBOX_DEBUG_PDB 0x82c2f788 (old: FUN_008c1c30_Class)
 {
-    FUN_0087adf0_shell* m_iWordAt00;
-    FUN_008c1c30_Class* UpdateState_008c1c30(FUN_0087adf0_shell* a);
+    HitData_View4* m_iWordAt00;
+    NiPointer_View48* NiPointer_Constructor_4(HitData_View4* a);
 };
 struct FUN_008c45a0_Result
 {
@@ -716,9 +716,9 @@ struct FUN_008c7270_Class
 {
     void FUN_008c7270();
 };
-struct FUN_008c8110_Class
+struct AILinearTaskThreadManager_View8 // src: XBOX_DEBUG_PDB 0x82c39fe0 (old: FUN_008c8110_Class)
 {
-    void __thiscall ForwardCall_008c8110();
+    void __thiscall AILinearTaskThreadManager_Destructor();
     unsigned char m_00[0x18];
     FUN_008c7270_Class m_18;
 };
@@ -729,10 +729,10 @@ struct Date
 {
     ~Date();
 };
-struct FUN_008ca770_Class
+struct BSTFreeList_View3 // src: XBOX_DEBUG_PDB 0x82c3dd50 (old: FUN_008ca770_Class)
 {
-    void ProcessEntries_008ca8d0(Date**);
-    void ProcessState_008ca770(Date**);
+    void DoDeallocate(Date**);
+    void BSTFreeList_Deallocate(Date**);
 };
 int __cdecl BSAtomicCompareExchange(long volatile*, long, long);
 // Exe 0x008d12e0: unit-local Interface view; declarations and layout are preserved.
@@ -740,12 +740,12 @@ struct BlkInterfaceView
 {
     static void __cdecl PrintDebugMessage();
 };
-struct FUN_008ca8d0_Class
+struct BSTFreeList_View7 // src: XBOX_RETAIL_PDB 0x82662a00 (old: FUN_008ca8d0_Class)
 {
     int m_iWordAt00;
     long volatile m_iWordAt04;
     int m_8;
-    void __thiscall ProcessEntries_008ca8d0(int* arg);
+    void __thiscall DoDeallocate(int* arg);
 };
 struct FUN_008caae0_Class
 {
@@ -755,36 +755,36 @@ struct FUN_008caae0_Class
     int m_iThirdValue;
     void* __thiscall BSTFreeListElem_MobileObjectMessage_BSTFreeListElem_MobileObjectMessage();
 };
-struct FUN_008cc6f0_Class
+struct ArrowProjectile_CollisionInfo_View // src: XBOX_DEBUG_PDB 0x82c409f8 (old: FUN_008cc6f0_Class)
 {
-    void* EvaluateValue_008cc6f0();
+    void* ArrowProjectile_CollisionInfo_Constructor();
 };
-struct FUN_008d3f40_Class
+struct NiMorphData_View // src: XBOX_DEBUG_PDB 0x82c4d358 (old: FUN_008d3f40_Class)
 {
     void __thiscall GetEntryAt(int arg);
 };
-struct FUN_008d3f10_Class
+struct NiGeomMorpherController_View // src: XBOX_DEBUG_PDB 0x82c4d310 (old: FUN_008d3f10_Class)
 {
     unsigned char pad[0x38];
     GO m_38;
 
     void __thiscall NiGeomMorpherController_GetTarget(int uiIndex);
 };
-struct FUN_008d50a0_Class
+struct CharacterProgression_View5 // src: XBOX_DEBUG_PDB 0x82c4ec48 (old: FUN_008d50a0_Class)
 {
     void* m_p;
     void __thiscall FreeAndClear();
 };
-struct FUN_008d5680_Class
+struct CharacterProgression_View8 // src: XBOX_RETAIL_PDB 0x826687a8 (old: FUN_008d5680_Class)
 {
     FUN_008d56f0_Class* m_p;
     void CharacterProgression_LoadGameBGS(BGSLoadFormBuffer* arg);
 };
-struct FUN_008d56a0_Class
+struct CharacterProgression_View9 // src: XBOX_DEBUG_PDB 0x82c4f530 (old: FUN_008d56a0_Class)
 {
     void __thiscall CharacterProgression_Revert(int apLoadGameBuffer);
 };
-extern int DAT_011c3580;
+extern int MagicSystem_pAbsorbShaderEffect; // src: XBOX_RETAIL_PDB 0x83063b64 (confidence: medium) (old: DAT_011c3580)
 int __cdecl MagicSystem_GetAbsorbShaderEffect();
 struct S_8c4f10_Item
 {
@@ -804,19 +804,19 @@ struct S_8c4f10_Item
     virtual void v13();
     virtual void v14(int a);
 };
-struct S_8c4f10_Node
+struct NiPoint3_View62 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: S_8c4f10_Node)
 {
     S_8c4f10_Item** FUN_006815c0();
-    S_8c4f10_Node* FUN_00726070();
+    NiPoint3_View62* FUN_00726070();
     int FUN_005ae380();
 };
 struct S_8c4f10_List
 {
     virtual void v00();
     virtual void v01();
-    virtual S_8c4f10_Node* v02();
+    virtual NiPoint3_View62* v02();
 };
-struct S_8c4f10_Cls
+struct Actor_View308 // src: XBOX_RETAIL_PDB 0x8265dea0 (old: S_8c4f10_Cls)
 {
     int unk00;
     int unk04;
@@ -870,7 +870,7 @@ void SpawnedElemB_Ctor(void* p)
 {}
 void SpawnedElemB_Dtor(void* p)
 {}
-struct FUN_008c71d0_cls
+struct AILinearTaskThreadManager_View2 // src: XBOX_RETAIL_PDB 0x82660170 (old: FUN_008c71d0_cls)
 {
     unsigned int m_00[3];
     unsigned int m_0c[3];
@@ -879,18 +879,18 @@ struct FUN_008c71d0_cls
     unsigned int m_6c[8];
     unsigned int* m_8c;
     unsigned int* m_90;
-    FUN_008c71d0_cls* AILinearTaskThreadManager_AILinearTaskThreadManager();
+    AILinearTaskThreadManager_View2* AILinearTaskThreadManager_AILinearTaskThreadManager();
 };
 // Stand-in for the game's class (the pack's own unit file does not declare it):
 //   +0x00  two element pointers          +0x0c  two ints
 //   +0x3c  twelve ints                   +0x6c  eight ints
-struct FNV_008c9fb0_Element
+struct AITaskThread_View3 // src: XBOX_DEBUG_PDB 0x82c3cfd8 (old: FNV_008c9fb0_Element)
 {
     void SignalAtOffset30();
 };
-struct FUN_008c78c0_Class
+struct AILinearTaskThreadManager_View4 // src: XBOX_RETAIL_PDB 0x826602c0 (old: FUN_008c78c0_Class)
 {
-    FNV_008c9fb0_Element* unk00[2];
+    AITaskThread_View3* unk00[2];
     int unk08;
     int unk0c[2];
     int unk14[10];
@@ -946,19 +946,19 @@ extern int DAT_01085c90;
 struct Renderer
 {
     void NiAVObject_SetTranslate(void*);
-    void SetRotate_0043fa80(void*);
+    void NiAVObject_SetRotate(void*);
     double GetFloatAt64();
     void NiAVObject_SetScale(float);
 };
 void __cdecl bhkWorld_RemoveObjects(Renderer*, int, int);
 void __cdecl TESHavokUtilities_RemoveHavokFromSceneGraph(Renderer*);
-void __cdecl Warning_005b5e40(const void*);
+void __cdecl crt_Warning(const void*);
 struct GameContext
 {
-    void RemoveObject_00b5b1c0(Renderer*);
-    void FUN_00b5eeb0(Renderer*);
+    void ShadowSceneNode_RemoveObject(Renderer*);
+    void ShadowSceneNode_AddObject(Renderer*);
 };
-GameContext* __cdecl FUN_00450b80(int);
+GameContext* __cdecl BSShaderManager_GetShadowSceneNode(int);
 struct Player;
 struct Callback
 {
@@ -1456,7 +1456,7 @@ struct ActiveItem
     virtual void v62() = 0;
     virtual void v63() = 0;
     virtual unsigned char isReady() = 0;
-    Callback* FUN_008d8520();
+    Callback* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct Action
 {
@@ -1905,14 +1905,14 @@ struct FUN_00a29680_Obj
 {
     void Object_DoNothing();
 };
-struct Holder_cffa0
+struct bhkWorldObject_View31 // src: XBOX_RETAIL_PDB 0x826636f0 (old: Holder_cffa0)
 {
     bool bhkWorldObject_IsAddedToWorld();
 };
 struct Target_cls
 {
     int FUN_008ce390();
-    unsigned char FUN_00440d80();
+    unsigned char TESForm_GetDeleted();
 };
 struct Arg_cls
 {
@@ -1939,7 +1939,7 @@ struct Arg_cls
     int FUN_006815c0();
 };
 void bhkCharacterListenerArrow_ProcessCollision(Target_cls* apProjectile, int apCollidee, int aContactPoint, int aContactNormal);
-struct FUN_008d14e0_cls
+struct bhkCharacterListenerArrow_View2 // src: XBOX_DEBUG_PDB 0x82c49630 (old: FUN_008d14e0_cls)
 {
     int unk0000;
     int unk0004;
@@ -2356,15 +2356,15 @@ struct AnimTimeSource
 {
     float GetSourceTimeStub();
 };
-extern NiMatrix3 DAT_011a9448;
+extern NiMatrix3 NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 int GetGunWobble(int aeWeaponType, float afTime, NiMatrix3* apReturnWobble);
-struct Small_b7397
+struct NiPointer_View28 // src: XBOX_DEBUG_PDB 0x824b9cc0 (confidence: medium) (old: Small_b7397)
 {
     int unk00;
     void Reset(int v);
-    ~Small_b7397();
+    ~NiPointer_View28();
 };
-struct Sub08_b7397
+struct BSFadeNodeCuller_View4 // src: XBOX_DEBUG_PDB 0x82bc5a58 (old: Sub08_b7397)
 {
     int unk00;
     int unk04;
@@ -2402,17 +2402,17 @@ struct Sub08_b7397
     int unk84;
     int unk88;
     int unk8C;
-    ~Sub08_b7397();
+    ~BSFadeNodeCuller_View4();
 };
-class FUN_008d6af0_cls
+class HighActorCuller_View2 // src: EXE 0x01082cc0 (old: FUN_008d6af0_cls)
 {
   public:
     int unk04;
-    Sub08_b7397 m_08;
-    Small_b7397 m_98;
-    Small_b7397 m_9c;
-    Small_b7397 m_a0;
-    virtual ~FUN_008d6af0_cls();
+    BSFadeNodeCuller_View4 m_08;
+    NiPointer_View28 m_98;
+    NiPointer_View28 m_9c;
+    NiPointer_View28 m_a0;
+    virtual ~HighActorCuller_View2();
 };
 extern const float DAT_010181e8;
 struct B8DF9B0Queue
@@ -2421,7 +2421,7 @@ struct B8DF9B0Queue
 
     ~B8DF9B0Queue();
 };
-class B8DF9B0Base
+class BSTCommonLLMessageQueue_View6 // src: XBOX_DEBUG_PDB 0x82c89b90 (old: B8DF9B0Base)
 {
   public:
     int unk00;
@@ -2430,17 +2430,17 @@ class B8DF9B0Base
     int unk0C;
     int unk10;
 
-    ~B8DF9B0Base();
+    ~BSTCommonLLMessageQueue_View6();
 };
-class FUN_008df9b0 : public B8DF9B0Base
+class ActorPathingMessageQueue_View2 : public BSTCommonLLMessageQueue_View6 // src: XBOX_DEBUG_PDB 0x82c5b5e0 (old: FUN_008df9b0)
 {
   public:
     B8DF9B0Queue m_kQueue;
 
-    ~FUN_008df9b0();
+    ~ActorPathingMessageQueue_View2();
 };
 // Forward a reference's base form and its owner value (if it has extra data) to this handler.
-class C1CD0Owner
+class NiPoint3_View175 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: C1CD0Owner)
 {
   public:
     int* GetValuePtr();
@@ -2448,7 +2448,7 @@ class C1CD0Owner
 class C1CD0Ref
 {
   public:
-    C1CD0Owner* GetOwner();
+    NiPoint3_View175* GetOwner();
     void* GetBaseForm();
 };
 class C1CD0Handler
@@ -2472,8 +2472,8 @@ struct RotationMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     void FUN_006815c0();
-    void FUN_004b46a0(RotationMatrix&);
-    NiPoint3 FUN_004b4500(const NiPoint3&);
+    void NiMatrix3_Inverse_2(RotationMatrix&);
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3&);
 };
 struct SceneNode
 {
@@ -2483,14 +2483,14 @@ struct SceneNode
 };
 struct LoadingState
 {
-    bool FUN_0047c850();
+    bool TESActorBaseData_GetCanBeAllRaces();
 };
-extern LoadingState* DAT_011de45c;
+extern LoadingState* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 struct FloatSetting
 {
     float* Float();
 };
-extern FloatSetting DAT_011ce1dc, DAT_011cedac;
+extern FloatSetting fArrowBounceLinearSpeed, fArrowBounceRotateSpeed; // src: XBOX_RETAIL_PDB 0x83017510 (old: DAT_011ce1dc)
 struct AnimationOutput
 {
     void bhkWorldObject_SetCollisionFilter(unsigned int);
@@ -2508,7 +2508,7 @@ struct ResourceUpdate
 };
 ResourceUpdate* FindFirstCollisionObject(SceneNode*);
 void bhkWorld_SetMotion(SceneNode*, int, bool, bool, bool);
-NiPoint3 FUN_004a3760(float, const NiPoint3&);
+NiPoint3 OperatorMultiply(float, const NiPoint3&);
 void NiPoint3_UnitizeVector(NiPoint3&);
 double NiAbs_00408820(float);
 float SignOfFloat(float);
@@ -2781,7 +2781,7 @@ struct SceneHolder
     void SetArg(SceneArg* arg);
     void SetData(void* kFrustum);
 };
-struct FUN_008d6bb0_owner
+struct HighActorCuller_View3 // src: XBOX_RETAIL_PDB 0x82669b98 (confidence: medium) (old: FUN_008d6bb0_owner)
 {
     int unk00;
     int unk04;
@@ -3054,8 +3054,8 @@ struct LiveCallback
     virtual void v257() = 0;
     virtual void v258() = 0;
     virtual int v259() = 0;
-    LiveCallback* __thiscall FUN_008d8520();
-    unsigned char __thiscall GetGhost_008ace90();
+    LiveCallback* __thiscall BSShaderNoLightingProperty_GetBaseTexture();
+    unsigned char __thiscall Actor_GetGhost();
 };
 struct SourceData
 {
@@ -3078,23 +3078,23 @@ struct TargetOwner
 {
     void __thiscall ArrowProjectile_CollideTerrain(ArgumentData*, ArgumentData*);
     void __thiscall ArrowProjectile_CollideActor(ArgumentData*, ArgumentData*, LiveCallback*);
-    void __thiscall FUN_008cc730(ArgumentData*, ArgumentData*, void*, int);
+    void __thiscall ArrowProjectile_CollideReference(ArgumentData*, ArgumentData*, void*, int);
 };
 struct CurrentState
 {
     void* __thiscall PlayerCharacter_GetGrabObject();
 };
-extern CurrentState* DAT_011dea3c;
+extern CurrentState* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern int DAT_011841cc;
 extern int DAT_011846d4;
-extern LiveCallback* __fastcall FUN_008d8520(LiveCallback*);
+extern LiveCallback* __fastcall BSShaderNoLightingProperty_GetBaseTexture(LiveCallback*);
 extern void* __cdecl GetReferenceFromObject(SourceData*);
 extern LiveCallback* __cdecl FUN_00ec43fb(void*, int, const void*, const void*, int);
 extern int __cdecl hkpGetPhantom(SourceData*);
 extern int __cdecl hkpGetRigidBody(SourceData*);
 extern int __cdecl bhkEntity_Getbhk(int);
 extern unsigned int __cdecl GetCachedValue();
-extern void __cdecl FUN_00458620(ArgumentData*, int);
+extern void __cdecl HK2NI_2(ArgumentData*, int);
 extern void __cdecl HK2NINS(ArgumentData*, int);
 
 // @fnv 0x008d12e0
@@ -3121,7 +3121,7 @@ void __cdecl bhkCharacterListenerArrow_ProcessCollision(TargetOwner* apProjectil
             }
             else
             {
-                if (FUN_008d8520(active) && FUN_008d8520(active)->v259() && FUN_008d8520(active)->v259() != 6)
+                if (BSShaderNoLightingProperty_GetBaseTexture(active) && BSShaderNoLightingProperty_GetBaseTexture(active)->v259() && BSShaderNoLightingProperty_GetBaseTexture(active)->v259() != 6)
                 {
                     return;
                 }
@@ -3137,11 +3137,11 @@ void __cdecl bhkCharacterListenerArrow_ProcessCollision(TargetOwner* apProjectil
     state.FUN_008c71b0(apCollidee->hkpCollidable_getCollisionFilterInfo());
     if (state.CFilter_GetGroup() == GetCachedValue())
         return;
-    if (owner && owner == DAT_011dea3c->PlayerCharacter_GetGrabObject())
+    if (owner && owner == crt_pPlayer->PlayerCharacter_GetGrabObject())
         return;
     ArgumentData first;
     first.FUN_006815c0();
-    FUN_00458620(&first, aContactPoint);
+    HK2NI_2(&first, aContactPoint);
     ArgumentData argumentBundle;
     argumentBundle.FUN_006815c0();
     HK2NINS(&argumentBundle, aContactNormal);
@@ -3152,7 +3152,7 @@ void __cdecl bhkCharacterListenerArrow_ProcessCollision(TargetOwner* apProjectil
     }
     if (owner)
     {
-        if (active && !active->GetGhost_008ace90())
+        if (active && !active->Actor_GetGhost())
         {
             apProjectile->ArrowProjectile_CollideActor(&first, &argumentBundle, active);
             return;
@@ -3160,7 +3160,7 @@ void __cdecl bhkCharacterListenerArrow_ProcessCollision(TargetOwner* apProjectil
         if (!active)
         {
             int identifier = bhkEntity_Getbhk(hkpGetRigidBody(apCollidee));
-            apProjectile->FUN_008cc730(&first, &argumentBundle, owner, identifier);
+            apProjectile->ArrowProjectile_CollideReference(&first, &argumentBundle, owner, identifier);
         }
     }
 }
@@ -3179,7 +3179,7 @@ struct SceneOutput : AnimationOutput
 {
     SceneNode* GetReferenceFlags();
 };
-ResourceUpdate* __cdecl FUN_004b5a20(SceneNode* apBody);
+ResourceUpdate* __cdecl bhkCollisionObject_Getbhk(SceneNode* apBody);
 struct SceneProjectile
 {
     virtual void v000();
@@ -3400,16 +3400,16 @@ bool SceneProjectile::ArrowProjectile_ProcessSimulate(SceneOutput* apArrowRB)
     v2a0();
     bhkWorld_SetMotion(v1d0(), 1, true, false, true);
     Actor* actor = dynamic_cast<Actor*>(unk88->object);
-    if (actor && actor->FUN_009306d0())
+    if (actor && actor->MobileObject_GetCharController_2())
     {
-        apArrowRB->bhkWorldObject_SetCollisionFilter(UpdateToken(4, actor->FUN_009306d0()->bhkCharacterController_GetCollisionGroup(), 0).value);
+        apArrowRB->bhkWorldObject_SetCollisionFilter(UpdateToken(4, actor->MobileObject_GetCharController_2()->bhkCharacterController_GetCollisionGroup(), 0).value);
     }
     else
     {
         apArrowRB->bhkWorldObject_SetCollisionFilter(UpdateToken(4, GetCachedValue(), 0).value);
     }
     apArrowRB->bhkRigidBody_SetLinearVelocity(unk88->position);
-    ResourceUpdate* resource = FUN_004b5a20(apArrowRB->GetReferenceFlags());
+    ResourceUpdate* resource = bhkCollisionObject_Getbhk(apArrowRB->GetReferenceFlags());
     if (resource)
         resource->bhkNiCollisionObject_SetNotify(true);
     return true;

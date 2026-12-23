@@ -11,14 +11,14 @@ typedef ::__m128 LocalM128;
 using ::_mm_load_ps1;
 extern float DAT_01012068;
 extern double DAT_01012070;
-struct Cls_00d24670 {
+struct hkpSampledHeightFieldShape_View2 { // src: XBOX_RETAIL_PDB 0x82a097c8 (old: Cls_00d24670)
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30();
     virtual float getH(int x, int y);
     virtual void getFlip(bool& flip);
-    void UpdateState_00d24670(int x, int y, float fx, float fy, LocalM128* nrm, float* height, int* flag);
+    void getHeightAndNormalAt(int x, int y, float fx, float fy, LocalM128* nrm, float* height, int* flag);
 };
 struct hkInfoD260 {
     int unk00;
@@ -36,10 +36,10 @@ public:
     bool m_bHasHit;
     hkInfoD260* m_info;
 };
-struct FUN_00d24b50_Obj {
+struct hkpSampledHeightFieldShape_View4 { // src: XBOX_RETAIL_PDB 0x82a09d78 (old: FUN_00d24b50_Obj)
     void __thiscall hkpSampledHeightFieldShape_castRayInternal(void* object, int flags, hkBool flag2, float f, hkCollectorD260* collector);
 };
-class hkShapeD260 : public FUN_00d24b50_Obj {
+class hkpSampledHeightFieldShape_View7 : public hkpSampledHeightFieldShape_View4 { // src: XBOX_RETAIL_PDB 0x82a0ae28 (old: hkShapeD260)
 public:
     hkBool __thiscall hkpSampledHeightFieldShape_castRayImpl(void* object, hkInfoD260* info);
 };
@@ -52,7 +52,7 @@ struct S00d261b0_Elem {
     int m_slots[8];
     int m_idx40;
 };
-struct S00d261b0_cls {
+struct NearestHitCollector_View { // src: XBOX_RETAIL_PDB 0x82a0af90 (old: S00d261b0_cls)
     int unk00;
     float f04;
     unsigned char b08;
@@ -76,18 +76,18 @@ struct Context_d26310 {
 struct Child_d26310 {
     virtual void query(Context_d26310* pkContext, const Input_d26310* pkInput);
 };
-struct FUN_00d26310_cls {
+struct RotateNormalHitCollector { // src: XBOX_RETAIL_PDB 0x82a0b0e8 (old: FUN_00d26310_cls)
     int unk00;
     int unk04;
     Child_d26310* m_pChildObject;
-    void ComputeValues_00d26310(Context_d26310* cdBody, const Input_d26310* hitIn);
+    void addRayHit(Context_d26310* cdBody, const Input_d26310* hitIn);
 };
 // @fnv 0x00d26310
-// src: GUESS 0x00d26310 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a0b0e8
 // pdb: `anonymous namespace'::RotateNormalHitCollector::addRayHit | hkpSampledHeightFieldShape.obj | retail, vtable slot, high
 // pdb params: cdBody, hitIn
 // pdb locals: hitOut
-void FUN_00d26310_cls::ComputeValues_00d26310(Context_d26310* cdBody, const Input_d26310* hitIn)
+void RotateNormalHitCollector::addRayHit(Context_d26310* cdBody, const Input_d26310* hitIn)
 {
     Input_d26310 kLocal(*hitIn);
     const LocalM128& kWorldPosition = hitIn->m_kLightVector;

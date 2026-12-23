@@ -191,18 +191,18 @@ void hkpMultiSphereAgent::GetPenetrations(const hkpCdBody& bodyA, const hkpCdBod
     }
 }
 
-struct S_00d44e20_Collector
+struct hkpSymmetricAgentFlipCollector_View5 // src: EXE 0x010ce7fc (old: S_00d44e20_Collector)
 {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     float m_fHitDistance;
     int m_iFilter;
-    S_00d44e20_Collector(int filter) : m_fHitDistance(3.40282e+38f), m_iFilter(filter)
+    hkpSymmetricAgentFlipCollector_View5(int filter) : m_fHitDistance(3.40282e+38f), m_iFilter(filter)
     {}
 };
 
-void hkpMultiSphereAgent_staticGetClosestPoints(void* b, void* a, void* c, S_00d44e20_Collector* collector);
+void hkpMultiSphereAgent_staticGetClosestPoints(void* b, void* a, void* c, hkpSymmetricAgentFlipCollector_View5* collector);
 
 // Constructs a collector with the given filter and runs FUN_00d445e0 over b, a and c with it.
 // @fnv 0x00d44e20
@@ -212,35 +212,36 @@ void hkpMultiSphereAgent_staticGetClosestPoints(void* b, void* a, void* c, S_00d
 // pdb locals: flip
 void hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_staticGetClosestPoints(void* bodyA, void* bodyB, void* input, int filter)
 {
-    S_00d44e20_Collector collector(filter);
+    hkpSymmetricAgentFlipCollector_View5 collector(filter);
     hkpMultiSphereAgent_staticGetClosestPoints(bodyB, bodyA, input, &collector);
 }
 
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 
 struct S_00d44f50
 {
     void ProcessSpheres(void* bodyA, void* bodyB, void* c, hkpSymmetricAgentFlipBodyCollector* collector);
-    void RunWithCollector(void* bodyA, void* bodyB, void* input, int value);
+    void hkpSymmetricAgentLinearCast_getPenetrations_6(void* bodyA, void* bodyB, void* input, int value);
 };
 
 // Constructs a collector holding value and forwards it with the reordered arguments to ProcessSpheres.
 // @fnv 0x00d44f50
+// src: XBOX_RETAIL_PDB 0x82a2d858
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::getPenetrations | hkpMultiSphereAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
-void S_00d44f50::RunWithCollector(void* bodyA, void* bodyB, void* input, int value)
+void S_00d44f50::hkpSymmetricAgentLinearCast_getPenetrations_6(void* bodyA, void* bodyB, void* input, int value)
 {
     void* collectorStorage[sizeof(hkpSymmetricAgentFlipBodyCollector) / sizeof(void*)];
     hkpSymmetricAgentFlipBodyCollector& collector = *(hkpSymmetricAgentFlipBodyCollector*)collectorStorage;
     collector.m_collector = (void*)value;
     collector.unk04[0] = 0;
-    *(void**)&collector = &DAT_010ce81c;
+    *(void**)&collector = &hkpSymmetricAgentFlipBodyCollector_vftable;
     ProcessSpheres(bodyB, bodyA, input, &collector);
 }
 
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 
 struct FUN_00d44f90_Data
 {
@@ -252,21 +253,21 @@ struct FUN_00d44f90_Data
 struct FUN_00d44f90_Class
 {
     void GetPenetrations(void* first, void* second, void* third, FUN_00d44f90_Data* data);
-    void UpdateState_00d44f90(void* bodyA, void* bodyB, void* input, unsigned int collector);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_5(void* bodyA, void* bodyB, void* input, unsigned int collector);
 };
 
-// Builds a data record from value, DAT_0104da48 and DAT_010ce7fc, then calls GetPenetrations with second, first and third.
+// Builds a data record from value, DAT_0104da48 and hkpSymmetricAgentFlipCollector_vftable, then calls GetPenetrations with second, first and third.
 // @fnv 0x00d44f90
-// src: GUESS 0x00d44f90 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a2d8a0
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::getClosestPoints | hkpMultiSphereAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
-void FUN_00d44f90_Class::UpdateState_00d44f90(void* bodyA, void* bodyB, void* input, unsigned int collector)
+void FUN_00d44f90_Class::hkpSymmetricAgentLinearCast_getClosestPoints_5(void* bodyA, void* bodyB, void* input, unsigned int collector)
 {
     FUN_00d44f90_Data data;
     data.value = collector;
     data.bound = DAT_0104da48;
-    data.descriptor = (unsigned int)&DAT_010ce7fc;
+    data.descriptor = (unsigned int)&hkpSymmetricAgentFlipCollector_vftable;
     GetPenetrations(bodyB, bodyA, input, &data);
 }
 
@@ -277,7 +278,7 @@ struct Allocator
 };
 
 
-extern char DAT_010cf390[];
+extern char hkpSymmetricAgent_vftable_5[]; // src: EXE 0x010cf390 (old: DAT_010cf390)
 
 struct SpawnedObject
 {
@@ -312,7 +313,7 @@ void* hkpMultiSphereAgent_createListBAgent(int bodyA, int bodyB, int input, int 
     SpawnedObject* obj = (SpawnedObject*)pAllocator->Alloc(0x38);
     obj->m_iElementCount = 0x38;
     obj->Init(bodyB, bodyA, input, mgr);
-    *(void* volatile*)obj = (void*)DAT_010cf390;
+    *(void* volatile*)obj = (void*)hkpSymmetricAgent_vftable_5;
     return obj;
 }
 
@@ -366,7 +367,7 @@ void hkpMultiSphereAgent_registerAgent(RegistryOwner* dispatcher)
     dispatcher->RegisterTable(&table, 0x15, -1);
 }
 
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 
 
 void __cdecl hkpMultiSphereAgent_staticGetPenetrations(void* a, void* b, void* c, void* d);
@@ -383,15 +384,15 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_staticGetPenetratio
     hkpSymmetricAgentFlipBodyCollector& t = *(hkpSymmetricAgentFlipBodyCollector*)collectorStorage;
     t.m_collector = (void*)collector;
     t.unk04[0] = 0;
-    *(void**)&t = &DAT_010ce81c;
+    *(void**)&t = &hkpSymmetricAgentFlipBodyCollector_vftable;
     hkpMultiSphereAgent_staticGetPenetrations(bodyB, bodyA, input, &t);
 }
 
 namespace fnv_00d450f0 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
-struct FUN_00d450f0_cls
+struct hkpMultiSphereAgent_View2 // src: XBOX_RETAIL_PDB 0x82a16b50 (old: FUN_00d450f0_cls)
 {
     int m_vptr00;
     unsigned short m_uSize;
@@ -401,14 +402,14 @@ struct FUN_00d450f0_cls
     int m_iArrayLength;
     unsigned int m_uCapBits;
 
-    FUN_00d450f0_cls* Destroy(unsigned char acFlags);
+    hkpMultiSphereAgent_View2* Destroy(unsigned char acFlags);
 };
 
 // Frees the object's data array through the audio allocator, resets its fields, and optionally frees the object itself when acFlags bit 0 is set.
 // @fnv 0x00d450f0
 // pdb: hkpMultiSphereAgent::`scalar deleting destructor' | hkpMultiSphereAgent.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00d450f0_cls* FUN_00d450f0_cls::Destroy(unsigned char acFlags)
+hkpMultiSphereAgent_View2* hkpMultiSphereAgent_View2::Destroy(unsigned char acFlags)
 {
     hkMemoryRouter* pAudioHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pAudioHolder->m_heap);
@@ -420,7 +421,7 @@ FUN_00d450f0_cls* FUN_00d450f0_cls::Destroy(unsigned char acFlags)
     }
     m_pData = 0;
     m_uCapBits = 0x80000000u;
-    m_vptr00 = (int)&DAT_0102e388;
+    m_vptr00 = (int)&hkBaseObject_vftable;
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder2 = hkMemoryRouter_getInstance();
@@ -545,7 +546,7 @@ void hkpMultiSphereAgent_createListAAgent(int bodyA, int bodyB, int input, int m
 extern "C" LocalM128 _mm_xor_ps(LocalM128 _A, LocalM128 _B);
 extern "C" void* __cdecl memcpy(void* _Dst, const void* _Src, unsigned int _Size);
 
-extern char DAT_010ce80c;
+extern char hkpSymmetricAgentFlipCastCollector_vftable; // src: EXE 0x010ce80c (old: DAT_010ce80c)
 extern LocalM128 DAT_010c44d0;
 extern float DAT_0104da48;
 
@@ -605,15 +606,16 @@ class S_00d45160_Owner
   public:
     void Spawn(unsigned int a2, unsigned int a1, S_00d45160_Input* input, S_00d45160_Collector* out,
                S_00d45160_Collector* opt);
-    void SpawnWithCollectors(unsigned int bodyA, unsigned int bodyB, const S_00d45160_Input* input, unsigned int collector,
+    void hkpSymmetricAgent_linearCast_7(unsigned int bodyA, unsigned int bodyB, const S_00d45160_Input* input, unsigned int collector,
                              unsigned int startCollector);
 };
 
 // @fnv 0x00d45160
+// src: XBOX_RETAIL_PDB 0x82a2d9b0
 // pdb: hkpSymmetricAgent<hkpMultiSphereAgent>::linearCast | hkpMultiSphereAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: flip, flippedInput, startFlip
-void S_00d45160_Owner::SpawnWithCollectors(unsigned int bodyA, unsigned int bodyB, const S_00d45160_Input* input,
+void S_00d45160_Owner::hkpSymmetricAgent_linearCast_7(unsigned int bodyA, unsigned int bodyB, const S_00d45160_Input* input,
                                            unsigned int collector, unsigned int startCollector)
 {
     S_00d45160_Collector collector1;
@@ -623,10 +625,10 @@ void S_00d45160_Owner::SpawnWithCollectors(unsigned int bodyA, unsigned int body
     memcpy(&collector1.m_vec, &input->m_vec, 16);
     inputCopy.m_vec.m_vComponents = _mm_xor_ps(input->m_vec.m_vComponents, DAT_010c44d0);
     collector1.m_key = collector;
-    collector1.m_vtbl = (void*)&DAT_010ce80c;
+    collector1.m_vtbl = (void*)&hkpSymmetricAgentFlipCastCollector_vftable;
     if (startCollector != 0)
     {
-        collector2.m_vtbl = (void*)&DAT_010ce80c;
+        collector2.m_vtbl = (void*)&hkpSymmetricAgentFlipCastCollector_vftable;
         collector2.m_fHitDistance = DAT_0104da48;
         memcpy(&collector2.m_vec, &input->m_vec, 16);
         collector2.m_key = startCollector;
@@ -639,14 +641,14 @@ void S_00d45160_Owner::SpawnWithCollectors(unsigned int bodyA, unsigned int body
 }
 
 extern "C" LocalM128 _mm_load_ps(const float*);
-struct S00d44fd0_Base
+struct hkpMultiSphereAgent_View4 // src: XBOX_RETAIL_PDB 0x82a2cb70 (old: S00d44fd0_Base)
 {
     void hkpMultiSphereAgent_processCollision(int bodyA, int bodyB, int input, unsigned char* result);
 };
 
-struct S00d44fd0_Agent : S00d44fd0_Base
+struct hkpSymmetricAgentLinearCast_View : hkpMultiSphereAgent_View4 // src: XBOX_RETAIL_PDB 0x82a2d8f0 (old: S00d44fd0_Agent)
 {
-    void ProcessEntries_00d44fd0(int bodyA, int bodyB, int input, unsigned char* result);
+    void hkpSymmetricAgentLinearCast_processCollision_8(int bodyA, int bodyB, int input, unsigned char* result);
 };
 extern LocalM128 DAT_010c4c00;
 
@@ -699,14 +701,14 @@ struct S00d44fd0_Vert
 
 // Calls FUN_00d443e0, then for each new vertex adds nrm*nrm.w to pos and negates nrm; if obj+0x3030 changed, negates obj+0x3020 and swaps fields of obj+0x3040.
 // @fnv 0x00d44fd0
-// src: GUESS 0x00d44fd0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a2d8f0
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::processCollision | hkpMultiSphereAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
-void S00d44fd0_Agent::ProcessEntries_00d44fd0(int bodyA, int bodyB, int input, unsigned char* result)
+void hkpSymmetricAgentLinearCast_View::hkpSymmetricAgentLinearCast_processCollision_8(int bodyA, int bodyB, int input, unsigned char* result)
 {
     float saved = *(float*)(result + 0x3030);
     S00d44fd0_Vert* pVert = *(S00d44fd0_Vert**)result;
-    S00d44fd0_Base::hkpMultiSphereAgent_processCollision(bodyB, bodyA, input, result);
+    hkpMultiSphereAgent_View4::hkpMultiSphereAgent_processCollision(bodyB, bodyA, input, result);
     for (; pVert < *(S00d44fd0_Vert**)result; pVert++)
     {
         pVert->pos.addMul4(BroadcastW(pVert->nrm), pVert->nrm);
@@ -839,7 +841,7 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_staticLinearCast(in
     localInput.m_vComponents = _mm_xor_ps(input->m_vComponents, DAT_010c44d0);
 
     Record_d2e9 rec;
-    rec.m_vtbl = &DAT_010ce80c;
+    rec.m_vtbl = &hkpSymmetricAgentFlipCastCollector_vftable;
     rec.m_fScalar = DAT_0104da48;
     rec.m_key = input->m_key;
     rec.m_uiFilterValue = collector;
@@ -847,7 +849,7 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_staticLinearCast(in
     if (startCollector != 0)
     {
         Record_d2e9 rec2;
-        rec2.m_vtbl = &DAT_010ce80c;
+        rec2.m_vtbl = &hkpSymmetricAgentFlipCastCollector_vftable;
         rec2.m_fScalar = DAT_0104da48;
         rec2.m_key = input->m_key;
         rec2.m_uiFilterValue = startCollector;
@@ -926,19 +928,20 @@ struct S_00d44b00_Inplace : S_00d44b00_Arr
         m_cap = 0x80000004;
     }
 };
-extern char DAT_010cf354;
-struct FUN_00d44b00 : hkpCollisionAgent
+extern char hkpMultiSphereAgent_vftable; // src: EXE 0x010cf354 (old: DAT_010cf354)
+struct hkpMultiSphereAgent_View : hkpCollisionAgent // src: EXE 0x010cf354 (old: FUN_00d44b00)
 {
-    virtual ~FUN_00d44b00() throw();
+    virtual ~hkpMultiSphereAgent_View() throw();
     S_00d44b00_Inplace arr;
-    FUN_00d44b00(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const S_00d44b00_A& input, void* mgr);
+    hkpMultiSphereAgent_View(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const S_00d44b00_A& input, void* mgr);
 };
 // Reserves n entries, then for each of mesh's n vectors builds a transformed body context and stores the agent from a.disp->getNewAgent with key i.
 // @fnv 0x00d44b00
+// src: XBOX_RETAIL_PDB 0x82a2d348
 // pdb: hkpMultiSphereAgent::hkpMultiSphereAgent | hkpMultiSphereAgent.obj | retail, object-file gap fill, high
 // pdb params: bodyA, bodyB, input, mgr
 // pdb locals: sphereShape, ms, numChildren, newOperandA
-FUN_00d44b00::FUN_00d44b00(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const S_00d44b00_A& input, void* mgr)
+hkpMultiSphereAgent_View::hkpMultiSphereAgent_View(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const S_00d44b00_A& input, void* mgr)
     : hkpCollisionAgent((hkpContactMgr*)mgr)
 {
     const hkpMultiSphereShape* mesh = (const hkpMultiSphereShape*)bodyA.getShape();
@@ -982,7 +985,7 @@ struct S00d443e0_S_Entry
 };
 
 
-struct S00d443e0_S_Owner
+struct hkpMultiSphereAgent_View3 // src: XBOX_RETAIL_PDB 0x82a2cb70 (old: S00d443e0_S_Owner)
 {
     int unk0;
     int unk4;
@@ -998,7 +1001,7 @@ struct S00d443e0_S_Owner
 // pdb: hkpMultiSphereAgent::processCollision | hkpMultiSphereAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: sphereShape, ms, newOperandA, assertBuf, ostr
-void S00d443e0_S_Owner::hkpMultiSphereAgent_processCollision(hkpCdBody* bodyA, int bodyB, int input, int result)
+void hkpMultiSphereAgent_View3::hkpMultiSphereAgent_processCollision(hkpCdBody* bodyA, int bodyB, int input, int result)
 {
     const hkpMultiSphereShape* base = static_cast<const hkpMultiSphereShape*>(bodyA->getShape());
     LocalM128 copyStorage[sizeof(hkMotionState) / sizeof(LocalM128)];

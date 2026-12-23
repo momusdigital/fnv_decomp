@@ -20,15 +20,15 @@ public:
 
     int Return8();
     void FUN_009ca740();
-    void Update_009ca760();
+    void CombatProcedureActivateObject_Update();
     void CombatProcedure_SetFailed(const char* msg);
     void CombatProcedure_SetFailed(int arg1);
     void SetState();
-    void ClearReferencePointers_009cab00(TESObjectREFR* apRef);
+    void CombatProcedureActivateObject_ClearReferencePointers(TESObjectREFR* apRef);
     void vf04(TESObjectREFR* apRef);
-    void SaveGame_009cacb0(BGSSaveFormBuffer* apSaveGameBuffer);
-    void LoadGame_009cad00(BGSLoadFormBuffer* apLoadGameBuffer);
-    void InitLoadGame_009cad70(unsigned int apLoadGameBuffer);
+    void CombatProcedureActivateObject_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+    void CombatProcedureActivateObject_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void CombatProcedureActivateObject_InitLoadGame(unsigned int apLoadGameBuffer);
 
     TESObjectREFR* pTargetRef; // src: XBOX_RETAIL_PDB +0x10 (old: m_pReference)
     TESBoundObject* pBoundObject; // src: XBOX_RETAIL_PDB +0x14 (old: m_pBaseObject)

@@ -56,17 +56,17 @@ public:
     virtual void vfn_834(Actor*); // slot 525 (ProcessAcquire 0x008ebc60 passes the actor)
     virtual void vfn_838(Actor*); // slot 526 (ProcessAcquire 0x008ebc60 passes the actor)
     virtual void vfn_83c(Actor*); // slot 527 (parameters: HighProcess::Update 0x008eeec0 calls)
-    virtual bool vfn_840(Actor*); // slot 528 (HighProcess 0x008e8600)
+    virtual bool ProcessDialogueActivate(Actor*); // slot 528 (HighProcess 0x008e8600)
     virtual void vfn_844(); // slot 529
     virtual void vfn_848(Actor*, int, int); // slot 530
-    virtual void vfn_84c(Actor*, const NiPoint3*, float); // slot 531 (HighProcess 0x008ed420)
-    virtual bool vfn_850(Actor*, Actor*); // slot 532 (HighProcess 0x00901a20)
+    virtual void ProcessWander(Actor*, const NiPoint3*, float); // slot 531 (HighProcess 0x008ed420)
+    virtual bool ProcessSandBoxDialogue(Actor*, Actor*); // slot 532 (HighProcess 0x00901a20)
     virtual void vfn_854(); // slot 533
     virtual void vfn_858(); // slot 534
     virtual void vfn_85c(); // slot 535
     virtual void vfn_860(); // slot 536
     virtual void vfn_864(); // slot 537
-    virtual void vfn_868(Actor*, Actor*); // slot 538
+    virtual void ProcessUseIdleMarker(Actor*, Actor*); // slot 538
     virtual void vfn_86c(); // slot 539
     virtual void ProcessAvoidRadiation(Actor*); // slot 506 override, 0x00908f40 (HighProcess::Update calls it directly)
     virtual bool ShouldAttackTarget(Actor*, Actor*, bool, bool, ActorCombatGroup*, bool, bool, bool, bool, bool, bool,
@@ -182,7 +182,7 @@ public:
     virtual void ResetCurrentPackage(); // RTTI slot 145
     void SetAnimation(Animation*);
     void RefreshActorPackage(Actor*);
-    void ProcessCombat_0091db40(Actor*);
+    void MiddleHighProcess_ProcessCombat(Actor*);
     void BGSTerrainManager_SetNeedsImmediateUpdate(unsigned char);
     bool BSCriticalSection_TryLock();
     void Revert(BGSLoadFormBuffer*);

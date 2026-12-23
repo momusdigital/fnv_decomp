@@ -26,7 +26,7 @@ public:
     virtual void InitItem(void);
     virtual void QueueResourceLoad(IO_TASK_PRIORITY aePriority, QueuedFile* apParent);
 
-    void FUN_005e4bc0();
+    void BGSBodyPartData_Destructor();
     void ResetFormData();
     void ClearBodyParts();
     bool Load(TESFile* apFile);

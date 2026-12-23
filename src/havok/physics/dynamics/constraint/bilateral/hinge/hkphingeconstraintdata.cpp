@@ -150,7 +150,7 @@ extern "C"
 #endif
 
 // local hkVector4q form for 0x00cbe240: built on this namespace's own __m128 union with inline const operator(); the shared hkVector4q uses the real __m128 and declares const operator() out of line
-union hkVector4qView_00cbe240
+union hkVector4_View8 // src: XBOX_DEBUG_PDB 0x825e9e88 (old: hkVector4qView_00cbe240)
 {
     LocalM128 m_vComponents;
 
@@ -163,7 +163,7 @@ union hkVector4qView_00cbe240
         return reinterpret_cast<const hkReal*>(&m_vComponents)[i];
     }
 
-    void hkVector4_setRotatedInverseDir(const hkRotation& r, const hkVector4qView_00cbe240& v);
+    void hkVector4_setRotatedInverseDir(const hkRotation& r, const hkVector4_View8& v);
     void hkVector4_setTransformedInversePos(const hkTransform& t, const hkVector4& v);
 };
 
@@ -174,10 +174,10 @@ struct hkpSetLocalTransformsAtom
     hkUint32 unk04;
     hkUint32 unk08;
     hkUint32 unk0C;
-    hkVector4qView_00cbe240 m_kRotationA[3];
-    hkVector4qView_00cbe240 m_kTranslationA;
-    hkVector4qView_00cbe240 m_kRotationB[3];
-    hkVector4qView_00cbe240 m_kTranslationB;
+    hkVector4_View8 m_kRotationA[3];
+    hkVector4_View8 m_kTranslationA;
+    hkVector4_View8 m_kRotationB[3];
+    hkVector4_View8 m_kTranslationB;
 };
 
 static __forceinline hkReal hkFabs(hkReal r)
@@ -185,7 +185,7 @@ static __forceinline hkReal hkFabs(hkReal r)
     return (hkReal)fabs(r);
 }
 
-static __forceinline void hkNormalize3(hkVector4qView_00cbe240& v)
+static __forceinline void hkNormalize3(hkVector4_View8& v)
 {
     LocalM128 p = _mm_mul_ps(v.m_vComponents, v.m_vComponents);
     LocalM128 len2 = _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p);
@@ -197,7 +197,7 @@ static __forceinline void hkNormalize3(hkVector4qView_00cbe240& v)
     v.m_vComponents = _mm_mul_ps(_mm_shuffle_ps(r, r, 0), v.m_vComponents);
 }
 
-static __forceinline void hkCalculatePerpendicularVector(const hkVector4qView_00cbe240& in, hkVector4qView_00cbe240& out)
+static __forceinline void hkCalculatePerpendicularVector(const hkVector4_View8& in, hkVector4_View8& out)
 {
     int min = 0;
     int ok1 = 1;
@@ -225,7 +225,7 @@ static __forceinline void hkCalculatePerpendicularVector(const hkVector4qView_00
     out(ok2) = -in(ok1);
 }
 
-static __forceinline void hkSetCross(hkVector4qView_00cbe240& out, const hkVector4qView_00cbe240& v0, const hkVector4qView_00cbe240& v1)
+static __forceinline void hkSetCross(hkVector4_View8& out, const hkVector4_View8& v0, const hkVector4_View8& v1)
 {
     LocalM128 cross0 = _mm_mul_ps(_mm_shuffle_ps(v0.m_vComponents, v0.m_vComponents, 0xc9),
                                _mm_shuffle_ps(v1.m_vComponents, v1.m_vComponents, 0xd2));
@@ -246,10 +246,10 @@ void hkpHingeConstraintData::SetLocalTransforms(const hkTransform& bodyATransfor
 {
     using namespace fnv_00cbe240;
     hkpSetLocalTransformsAtom& t = *reinterpret_cast<hkpSetLocalTransformsAtom*>(&m_atoms);
-    const hkVector4qView_00cbe240& axle = reinterpret_cast<const hkVector4qView_00cbe240&>(axis);
+    const hkVector4_View8& axle = reinterpret_cast<const hkVector4_View8&>(axis);
 
-    hkVector4qView_00cbe240 perpToAxle1;
-    hkVector4qView_00cbe240 perpToAxle2;
+    hkVector4_View8 perpToAxle1;
+    hkVector4_View8 perpToAxle2;
     hkCalculatePerpendicularVector(axle, perpToAxle1);
     hkNormalize3(perpToAxle1);
     hkSetCross(perpToAxle2, axle, perpToAxle1);

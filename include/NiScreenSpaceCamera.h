@@ -41,9 +41,9 @@ class NiScreenSpaceCamera : public NiCamera
     NiScreenSpaceCamera();
     virtual ~NiScreenSpaceCamera();
 
-    void __thiscall FUN_00a915d0();
-    void* __thiscall FUN_00a91e60(unsigned int flags);
-    NiScreenSpaceCamera* __thiscall NiScreenSpaceCamera_00a91d80();
+    void __thiscall NiScreenSpaceCamera_Destructor();
+    void* __thiscall NiScreenSpaceCamera_ScalarDeletingDestructor(unsigned int flags);
+    NiScreenSpaceCamera* __thiscall NiScreenSpaceCamera_Constructor();
 
     PrimitiveArray<void*> m_kObjectPointers;
     PrimitiveArray<float> m_kFloatValues;

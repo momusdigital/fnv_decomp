@@ -46,7 +46,7 @@ public:
 
     void hkMatrix4_setMul(const hkMatrix4& a, const hkMatrix4& b);
     void MultiplyInPlace(const hkMatrix4& b);
-    void UpdateFields_00de9140(const hkMatrix4& a, const hkMatrix4& b);
-    void ProcessAndReturnValue_00de88a0(const hkSimdReal& s, const hkMatrix4& m);
-    int UpdateState_00de8910(float epsilon);
+    void setMulInverseAffine(const hkMatrix4& a, const hkMatrix4& b);
+    void hkMatrix4_setMul_2(const hkSimdReal& s, const hkMatrix4& m);
+    int hkMatrix4_invert(float epsilon);
 };

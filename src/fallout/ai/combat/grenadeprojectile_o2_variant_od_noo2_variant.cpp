@@ -3,9 +3,9 @@
 
 // src/fallout/ai/combat/grenadeprojectile_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../../../include/Creature.h"
-struct S_004f15a0
+struct TESForm_View115 // src: XBOX_DEBUG_PDB 0x824a02b8 (old: S_004f15a0)
 {
-    void FUN_004f15a0(int);
+    void TESForm_SetFormType(int);
 };
 struct GP_Base0
 {
@@ -53,11 +53,11 @@ struct S4700
 extern double _gModifierZero;
 struct C009c58e0
 {
-    void __thiscall RevertBGS_009c58e0(BGSLoadFormBuffer*);
+    void __thiscall Projectile_Revert(BGSLoadFormBuffer*);
 };
 struct S009b4d10 : public FUN_009b3fa0
 {
-    void __thiscall RevertBGS_009b4d10(BGSLoadFormBuffer* apLoadGameBuffer);
+    void __thiscall GrenadeProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 #include <xmmintrin.h>
@@ -66,7 +66,7 @@ struct S_00561240
     __m128* __thiscall hkSimdReal_broadcast(__m128* out);
 };
 
-struct S_00627920
+struct hkVector4_View28 // src: XBOX_DEBUG_PDB 0x82814848 (old: S_00627920)
 {
     __m128 unk00;
     void __thiscall hkVector4_mul4(S_00561240* s);
@@ -76,7 +76,7 @@ struct S_00627920
 // src: XBOX_PDB 0x00627920
 // pdb: hkVector4::mul4 | LoadedAreaBound.obj | debug, upstream name already matches, high
 // pdb params: s
-void __thiscall S_00627920::hkVector4_mul4(S_00561240* s)
+void __thiscall hkVector4_View28::hkVector4_mul4(S_00561240* s)
 {
     __m128 tmp;
     unk00 = _mm_mul_ps(*s->hkSimdReal_broadcast(&tmp), unk00);

@@ -60,9 +60,10 @@ extern int DAT_010eb3b8[];
 extern int DAT_010eb3d0[];
 extern SplineDecodeFn DAT_011be4b8[];
 // @fnv 0x00e33030
+// src: XBOX_RETAIL_PDB 0x82b44de0
 // pdb: hkaSplineCompressedAnimation::readPackedQuaternions | hkaSplineCompressedAnimation.obj | retail, object-file gap fill, high
 // pdb params: dataInOut, type, n, p, span, P
-void __cdecl DecodeSplineFrames(int* dataInOut, int type, int n, int p, int span, void* P)
+void __cdecl hkaSplineCompressedAnimation_readPackedQuaternions(int* dataInOut, int type, int n, int p, int span, void* P)
 {
     int alignment = DAT_010eb3b8[type];
     *dataInOut = (*dataInOut + alignment - 1) & ~(alignment - 1);
@@ -179,17 +180,17 @@ void hkaSplineCompressedAnimation::GetBlockAndTime(unsigned int frame, float del
         static_cast<unsigned char>((blockTimeOut * m_blockInverseDuration) * (m_maxFramesPerBlock - 1));
 }
 
-void __cdecl DecodeSplineFrame(const unsigned char*& dataInOut, int quantization, float frameDuration, float time,
+void __cdecl hkaSplineCompressedAnimation_readNURBSQuaternion(const unsigned char*& dataInOut, int quantization, float frameDuration, float time,
                                int numItems, void* out, int stride);
 
-// Passes the inputs to DecodeSplineFrame, then aligns dataInOut to a 4-byte boundary.
+// Passes the inputs to hkaSplineCompressedAnimation_readNURBSQuaternion, then aligns dataInOut to a 4-byte boundary.
 // @fnv 0x00e33dc0
 // pdb: hkaSplineCompressedAnimation::sampleRotation | hkaSplineCompressedAnimation.obj | retail, object-file gap fill, high
 // pdb params: time, quantizedTime, mask, rotationQuantizationType, dataInOut, out
 void hkaSplineCompressedAnimation::ExtractFrame(float time, int quantizedTime, int mask, void* rotationQuantizationType,
                                     const unsigned char*& dataInOut, int stride)
 {
-    DecodeSplineFrame(dataInOut, quantizedTime, m_frameDuration, time, mask, rotationQuantizationType, stride);
+    hkaSplineCompressedAnimation_readNURBSQuaternion(dataInOut, quantizedTime, m_frameDuration, time, mask, rotationQuantizationType, stride);
     dataInOut = (const unsigned char*)(((unsigned long)dataInOut + 3) & ~3);
 }
 
@@ -274,7 +275,7 @@ struct ResultArg
         return ptr;
     }
 };
-extern const hkVector4 DAT_01268700;
+extern const hkVector4 hkQsTransformIdentity; // src: XBOX_RETAIL_PDB 0x830fedc0 (old: DAT_01268700)
 void __cdecl hkaSplineCompressedAnimation_readNURBSCurve(unsigned int*, int, float, float, int, int, const hkVector4*, hkVector4*);
 // Writes a constant vector when enabled is zero; otherwise calls FUN_00e33a30, then aligns cursor to a 4-byte boundary.
 // @fnv 0x00e33e10
@@ -285,7 +286,7 @@ void __cdecl hkaSplineCompressedAnimation_readNURBSCurve(unsigned int*, int, flo
 void __fastcall EvaluateSpline(const hkaSplineCompressedAnimation* animation, void*, float time, int track,
                                int enabled, int block, unsigned int* cursor, ResultArg result)
 {
-    __m128 constant = _mm_load_ps(&DAT_01268700.x);
+    __m128 constant = _mm_load_ps(&hkQsTransformIdentity.x);
     if ((unsigned char)enabled == 0)
     {
         _mm_store_ps(&result.get()->x, constant);
@@ -503,11 +504,11 @@ void hkaSplineCompressedAnimation::sampleIndividualFloatTracks(hkReal time, cons
 }
 
 extern void* __cdecl hkMemoryRouter_getInstance(void);
-extern void __cdecl UpdateFields_00dfb5a0(int value);
-extern void __cdecl FUN_00c905b0(void);
+extern void __cdecl hkaAnnotationTrack_Destructor(int value);
+extern void __cdecl hkReferencedObject_removeReference(void);
 
-extern int DAT_010de0ec;
-extern int DAT_0102e388;
+extern int hkaSplineCompressedAnimation_vftable; // src: EXE 0x010de0ec (old: DAT_010de0ec)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 // hkMemoryRouter::heap is the allocator pointer at offset 0x10.
 struct SplineMemoryRouter
@@ -529,7 +530,7 @@ void __fastcall DestroySplineCompressedAnimation(hkaSplineCompressedAnimation* a
     int zero = 0;
     int flag = 0x80000000;
 
-    *reinterpret_cast<int**>(animation) = &DAT_010de0ec;
+    *reinterpret_cast<int**>(animation) = &hkaSplineCompressedAnimation_vftable;
 
     {
         SplineMemoryRouter* manager = static_cast<SplineMemoryRouter*>(hkMemoryRouter_getInstance());
@@ -618,7 +619,7 @@ extern const SplineEvalFunc DAT_011be4d0[];
 extern const __m128 DAT_010c71b0;
 
 int __cdecl hkaSplineCompressedAnimation_readKnots(const unsigned char** dataInOut, int* _n, int* _p, int quantizedTime, float frameDuration, void* U);
-void __cdecl DecodeSplineFrames(const unsigned char** data, int type, int b, int a, int result,
+void __cdecl hkaSplineCompressedAnimation_readPackedQuaternions(const unsigned char** data, int type, int b, int a, int result,
                                 hkVector4* controlPoints);
 
 struct SplineKnots
@@ -628,10 +629,11 @@ struct SplineKnots
 
 // Uses mask bits to spline-evaluate, type-specifically unpack, or load a constant vector.
 // @fnv 0x00e33960
+// src: XBOX_RETAIL_PDB 0x82b45978
 // pdb: hkaSplineCompressedAnimation::readNURBSQuaternion | hkaSplineCompressedAnimation.obj | retail, object-file run extension, low
 // pdb params: dataInOut, quantizedTime, frameDuration, u, mask, type, out
 // pdb locals: U, n, P, p
-void __cdecl DecodeSplineFrame(const unsigned char** data, int a2, float a3, float a4, unsigned char mask, int type,
+void __cdecl hkaSplineCompressedAnimation_readNURBSQuaternion(const unsigned char** data, int a2, float a3, float a4, unsigned char mask, int type,
                                hkVector4* out)
 {
     if (mask & 0xF0)
@@ -643,7 +645,7 @@ void __cdecl DecodeSplineFrame(const unsigned char** data, int a2, float a3, flo
 
         int result = hkaSplineCompressedAnimation_readKnots(data, &b, &a, a2, a3, &knots);
         int a_val = a;
-        DecodeSplineFrames(data, type, b, a_val, result, controlPoints);
+        hkaSplineCompressedAnimation_readPackedQuaternions(data, type, b, a_val, result, controlPoints);
         DAT_011be4d0[a_val](a4, a_val, &knots, controlPoints, out);
         return;
     }

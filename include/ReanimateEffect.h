@@ -49,13 +49,13 @@ public:
     void UpdateReanimation(Actor* apActor);
     void StartReanimation();
 
-    unsigned short __thiscall FUN_00804f80(Actor* apActor);
-    unsigned short __thiscall GetSaveSize_00827440(Actor* apActor);
+    unsigned short __thiscall ActiveEffect_GetSaveSize(Actor* apActor);
+    unsigned short __thiscall ReanimateEffect_GetSaveSize(Actor* apActor);
     void FUN_00827510(Actor* apActor);
-    void __thiscall Revert_008276e0(Actor* apActor);
-    void SaveGame_008274a0(Actor* apActor);
-    ActiveEffect* Copy_008266a0();
-    void __thiscall Finish_00827230();
-    void FUN_00805760(Actor* actor);
-    bool __thiscall CheckTarget_00827340(TESObjectREFR* apTarget);
+    void __thiscall ReanimateEffect_Revert(Actor* apActor);
+    void ReanimateEffect_SaveGame(Actor* apActor);
+    ActiveEffect* ReanimateEffect_Copy();
+    void __thiscall ReanimateEffect_Finish();
+    void ActiveEffect_FinishInitLoadGame(Actor* actor);
+    bool __thiscall CheckTarget(TESObjectREFR* apTarget);
 };

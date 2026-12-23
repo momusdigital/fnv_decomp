@@ -26,7 +26,7 @@ struct ProxyHolder
 {
     const char* hkpCharacterProxy_getLinearVelocity();
 };
-struct Holder00807080
+struct bhkCharacterListenerArrow // src: XBOX_DEBUG_PDB 0x82c491f8 (old: Holder00807080)
 {
     const char* bhkCharacterProxy_GethkLinearVelocity();
 };
@@ -35,7 +35,7 @@ struct Holder00807080
 // src: XBOX_PDB 0x00807080
 // pdb: bhkCharacterProxy::GethkLinearVelocity | bhkCharacterListenerSpell.obj | retail, upstream name already matches, high
 // pdb locals: vretVal, pp
-const char* Holder00807080::bhkCharacterProxy_GethkLinearVelocity()
+const char* bhkCharacterListenerArrow::bhkCharacterProxy_GethkLinearVelocity()
 {
     ProxyHolder* pProxy = (ProxyHolder*)GetReferenceFlags(this);
     const char* pResult = hkVector4_getZero();

@@ -11,7 +11,7 @@ public:
     virtual void LoadBinary(NiStream& kStream);
     virtual void LinkObject(NiStream& kStream);
     virtual void ProcessClone(CloningProcess& kCloning);
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
 
     void CopyMemberData(NiPSysModifierCtlr* destination, CloningProcess& process);
     void CopyMemberData(NiPSysModifierCtlr* source, void* process);

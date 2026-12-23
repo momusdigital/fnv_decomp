@@ -162,8 +162,8 @@ class hkpWorld : public hkReferencedObject
     float hkpWorld_getCurrentPsiTime();
     void nullsub_5(hkpSimulationIsland* island);
     void __thiscall nullsub_6();
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
     void hkpWorld_queueOperation(void* operation);
     void* hkpWorld_addEntity(hkpRigidBody* entity, int initialActivationState);
     void hkpWorld_attachActionToEntity(hkpUnaryAction* action, hkpEntity* entity);

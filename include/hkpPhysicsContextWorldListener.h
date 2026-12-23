@@ -11,5 +11,5 @@ public:
     virtual void WorldAddedCallback(hkpWorld* world);
     virtual void WorldRemovedCallback(hkpWorld* world);
 
-    void UpdateFields_00de2980(void*) throw();
+    void hkpContactPointViewer_worldRemovedCallback(void*) throw();
 };

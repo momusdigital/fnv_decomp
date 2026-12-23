@@ -65,13 +65,14 @@ class hkAlignSceneToNodeOptions : public hkReferencedObject
     int m_keyframe; // src: XBOX_RETAIL_PDB +0x10 (old: m_iOptionValue)
     FUN_00cb0c00_class m_nodeName; // src: XBOX_RETAIL_PDB +0x14 (old: m_kNodeName)
 
-    hkAlignSceneToNodeOptions* FUN_00e4afa0(unsigned int uiFlags) throw();
+    hkAlignSceneToNodeOptions* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 // Destroys the object and, when uiFlags has bit 0 set, frees its memory via operator delete; returns this.
 // @fnv 0x00e4afa0
+// src: XBOX_RETAIL_PDB 0x82b62b80
 // pdb: hkAlignSceneToNodeOptions::`scalar deleting destructor' | hkAlignSceneToNodeOptions.obj | retail, vtable slot, high
-hkAlignSceneToNodeOptions* hkAlignSceneToNodeOptions::FUN_00e4afa0(unsigned int uiFlags) throw()
+hkAlignSceneToNodeOptions* hkAlignSceneToNodeOptions::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     this->hkAlignSceneToNodeOptions::~hkAlignSceneToNodeOptions();
     if (uiFlags & 1)
@@ -168,12 +169,12 @@ template <class T, int N> struct InplaceArrE4
 struct NodeOpsE4
 {
     int InvokeVirtualMethod_00e4a540(void* pSrc, InplaceArrE4<PoseE4*, 32>& arr) throw();
-    int ProcessEntries_00e4a5a0(void* volatile pSrc, Matrix4E4* pOut, int iIndex);
+    int hkxScene_getWorldFromNodeTransform(void* volatile pSrc, Matrix4E4* pOut, int iIndex);
 };
 // Initializes pOut, then passes one indexed matrix from each gathered pose to FUN_00de8e50; returns 1 when gathering returns nonzero.
 // @fnv 0x00e4a5a0
-// src: GUESS 0x00e4a5a0 (confidence: low)
-int NodeOpsE4::ProcessEntries_00e4a5a0(void* volatile pSrc, Matrix4E4* pOut, int iIndex)
+// src: XBOX_RETAIL_PDB 0x82b61dd8
+int NodeOpsE4::hkxScene_getWorldFromNodeTransform(void* volatile pSrc, Matrix4E4* pOut, int iIndex)
 {
     InplaceArrE4<PoseE4*, 32> arr;
     void* source = pSrc;

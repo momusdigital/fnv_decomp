@@ -33,7 +33,7 @@ static inline LocalM128 Dot3_e4b570(LocalM128 p)
 {
     return _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p));
 }
-int __cdecl Runtime_ProcessEntries_00e4b570(const LocalM128* point, const LocalM128* verts, float* out);
+int __cdecl findClosestTriangleBackup(const LocalM128* point, const LocalM128* verts, float* out);
 // stand-in for the local object whose method is called
 struct LocalObj {
     int m_unk00;
@@ -60,9 +60,9 @@ struct LocalObj {
 };
 int __cdecl _hkMoppEarlyExitObbVirtualMachine_queryObb(void* a1, int a2, int a3, int a4);
 struct __declspec(align(16)) Vec4E5 { float x, y, z, w; };
-struct TmpE5CF40 { Vec4E5 a, b; void hkpMoppSphereVirtualMachine_querySphere(int a, int b, int primitiveResults); };
+struct hkpMoppSphereVirtualMachine_View { Vec4E5 a, b; void hkpMoppSphereVirtualMachine_querySphere(int a, int b, int primitiveResults); };
 void __cdecl _hkMoppSphereVirtualMachine_querySphere(int a, int b, int c);
-struct __declspec(align(16)) FUN_00e5d010_Block {
+struct __declspec(align(16)) hkpMoppObbVirtualMachine_View2 { // src: XBOX_RETAIL_PDB 0x82ad2e98 (old: FUN_00e5d010_Block)
     unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
     unsigned int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
     void __thiscall hkpMoppObbVirtualMachine_queryAabb(int code,int aabb,int primitives_out);
@@ -74,7 +74,7 @@ struct __declspec(align(16)) FUN_00e5d010_Block {
 // pdb locals: machine
 extern "C" void __cdecl _hkMoppObbVirtualMachine_queryAabb(int code,int aabb,int primitives_out)
 {
-    FUN_00e5d010_Block instance;
+    hkpMoppObbVirtualMachine_View2 instance;
     instance.hkpMoppObbVirtualMachine_queryAabb(code,aabb,primitives_out);
 }
 #include <math.h>
@@ -102,7 +102,7 @@ extern "C" float _mm_cvtss_f32(LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 struct hkQuatStore_e52d90 { LocalM128 m_vec; };
 struct Shorts_e52d90 { short a; short b; short c; };
-void __cdecl hkQuatStore_e52d90_ComputeValues_00e52d90(const unsigned short* in, hkQuatStore_e52d90* out);
+void __cdecl unpackSignedQuaternion48(const unsigned short* in, hkQuatStore_e52d90* out);
 static __forceinline int readPacked(const unsigned char* q) {int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
 static __forceinline int readUpper(const unsigned char* q) {return ((q[0]<<8)+q[1]<<8)+q[2];}
 struct P1 { union { struct { int f0; int f4; int xyz[3]; int f14; }; int fields[6]; }; };
@@ -134,7 +134,7 @@ extern void ResizeAudioStream(void* mem, void* array, int sizeElem);
 static const __declspec(align(16)) unsigned int AbsMask[4] = { 0x7fffffff, 0x7fffffff, 0x7fffffff, 0x7fffffff };
 struct Diagnostic {
   int unk00, unk04, unk08;
-  void FUN_00cb1600(char*, int);
+  void hkErrStream_Constructor(char*, int);
   void ProcessAndReturnValue_00cc01c0(const char*);
   void FUN_00cc00e0();
 };
@@ -142,7 +142,7 @@ struct ErrorReporter {
   virtual void ReportDiagnostic(); virtual void unused1(); virtual void unused2();
   virtual int report(int, unsigned int, const char*, const char*, int);
 };
-extern int DAT_01268360;
+extern int hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 struct Query {
   void queryOnTree(P1*, unsigned char*);
   __forceinline int classify(P1* state, unsigned char* stream, int offset, F8* bounds) {
@@ -249,7 +249,7 @@ struct AllocatorContext { int unk00; int unk04; int unk08; int unk0C; void* allo
 void ResizeAudioStream(void*, void*, int);
 struct DiagnosticStream {
     void* vtable; int flags; void* writer;
-    void FUN_00cb1600(void*, int);
+    void hkErrStream_Constructor(void*, int);
     void ProcessAndReturnValue_00cc01c0(const char*);
     void FUN_00cc00e0();
 };
@@ -320,7 +320,7 @@ struct TreeDecoder {
     OutputArray* output;
     int unk04; int unk08; int unk0C; float scale; int unk14; int unk18; int unk1C;
     CullMachine cull;
-    void ProcessEntries_00e5e430(DecodeState*, const unsigned char*, BoundsPair*);
+    void hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree_2(DecodeState*, const unsigned char*, BoundsPair*);
     __forceinline void emit(int value) {
         OutputArray* a = output;
         AllocatorContext* context = (AllocatorContext*)hkMemoryRouter_getInstance();
@@ -361,7 +361,7 @@ struct TreeDecoder {
 extern "C" LocalM128 _mm_and_ps(LocalM128, LocalM128);
 extern const LocalM128 DAT_01017d10;
 struct hkQuatStore_e52190 { LocalM128 m_vec; };
-void __cdecl hkQuatStore_e52190_ComputeValues_00e52190(const hkQuatStore_e52190* q, unsigned char* out);
+void __cdecl packSignedQuaternion24(const hkQuatStore_e52190* q, unsigned char* out);
 
 extern "C" {
 LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
@@ -486,11 +486,11 @@ static __forceinline int edgeFallback(const FaceVector& query, const FaceVector*
 }
 
 // @fnv 0x00e4b810
-// src: GUESS 0x00e4b810 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b63530 (confidence: medium)
 // pdb: findClosestTriangle | hkGsk.obj | retail, object-file run extension, low
 // pdb params: a0, tetra, sign
 // pdb locals: normals, distanceSquared, dotsSquared, newdots
-int __cdecl Runtime_ProcessEntries_00e4b810(const FaceVector& query, const FaceVector* vertices, float orientation)
+int __cdecl findClosestTriangle_2(const FaceVector& query, const FaceVector* vertices, float orientation)
 {
     FaceVector firstEdge; firstEdge.difference(vertices[2], vertices[1]);
     FaceVector secondEdge; secondEdge.difference(vertices[0], vertices[2]);

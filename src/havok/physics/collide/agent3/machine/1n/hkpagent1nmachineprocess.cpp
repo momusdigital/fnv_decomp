@@ -21,10 +21,10 @@ struct Updater
 
 // Copies src into dest, calling self->update and other->update for each changed component and storing results in out1 and out2.
 // @fnv 0x00da4a50
-// src: HAVOK_LIB 0x00da4a50
+// src: XBOX_RETAIL_PDB 0x82a9d390 (was HAVOK_LIB)
 // pdb: extractChildShapes | hkpAgent1nMachineProcess.obj | retail, object-file gap fill, high
 // pdb params: shapeKey, shapeContainerB, shapeBufferB, modifiedBodyB
-static void extractChildShapes_00da4a50(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB,
+static void extractChildShapes_2(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB,
                                               Out* modifiedBodyA, Out* modifiedBodyB)
 {
     Out** ppOut1 = &modifiedBodyB;
@@ -47,7 +47,7 @@ static void extractChildShapes_00da4a50(Updater* shapeKeyPair, int extractedShap
 
 void S00da4a50_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y, Out* out2, Out* out1)
 {
-    extractChildShapes_00da4a50(self, flag, dest, src, other, y, out2, out1);
+    extractChildShapes_2(self, flag, dest, src, other, y, out2, out1);
 }
 
 // @fnv 0x00da4960
@@ -350,10 +350,10 @@ extern "C" CParam00da4970 d4970_c(void);
 
 // For each Entry00da4970 between self+0x408 and m_kRayEnd, if m_04 minus a is in range, set m_04 to that value plus b and add b minus a to m_08.
 // @fnv 0x00da4970
-// src: HAVOK_LIB 0x00da4970
+// src: XBOX_RETAIL_PDB 0x82a9d278 (was HAVOK_LIB)
 // pdb: extractChildShapes | hkpAgent1nMachineProcess.obj | retail, object-file run extension, low
 // pdb params: shapeKey, shapeContainerB, shapeBufferB, modifiedBodyB
-static void fixupPotentialContactPointers_00da4970(Owner00da4970* self, int a, int b, CParam00da4970 c)
+static void fixupPotentialContactPointers_2(Owner00da4970* self, int a, int b, CParam00da4970 c)
 {
     int iLimit = *(volatile int*)&c.m_uiFilterValue;
     if (self == 0)
@@ -375,7 +375,7 @@ static void fixupPotentialContactPointers_00da4970(Owner00da4970* self, int a, i
 
 void d4970_caller(void)
 {
-    fixupPotentialContactPointers_00da4970(d4970_self(), d4970_a(), d4970_b(), d4970_c());
+    fixupPotentialContactPointers_2(d4970_self(), d4970_a(), d4970_b(), d4970_c());
 }
 
 struct DaSub

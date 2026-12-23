@@ -97,7 +97,7 @@ struct ShaderPropertyConversionData
 typedef char _sizecheck_BSShaderData[sizeof(ShaderPropertyConversionData) == 184 ? 1 : -1];
 #endif
 #line 97
-struct FUN_00bb0180_shell : public ShaderPropertyConversionData
+struct BSShaderData_View9 : public ShaderPropertyConversionData // src: XBOX_RETAIL_PDB 0x828d72a0 (old: FUN_00bb0180_shell)
 {
     void BSShaderData_Convert(NiAVObject*, unsigned int);
 };
@@ -107,7 +107,7 @@ struct FUN_00bb0180_shell : public ShaderPropertyConversionData
 // src: XBOX_RETAIL_PDB 0x00bb0180
 // pdb: BSShaderData::Convert | BSShaderData.obj | retail, call graph (shared callers), high
 // pdb params: apTarget, auiProperties
-void FUN_00bb0180_shell::BSShaderData_Convert(NiAVObject* apTarget, unsigned int auiProperties)
+void BSShaderData_View9::BSShaderData_Convert(NiAVObject* apTarget, unsigned int auiProperties)
 {
     if (auiProperties & 1)
         BSShaderData_AddShaderProperty(apTarget);

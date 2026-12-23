@@ -103,12 +103,12 @@ struct FUN_00aa3760_entry
     unsigned int unkfc;
 };
 
-struct FUN_00aa3760_cls
+struct NiSmallObjectAllocator // src: XBOX_RETAIL_PDB 0x82872058 (old: FUN_00aa3760_cls)
 {
     FUN_00aa3760_entry m_entries[256];
     unsigned int m_10000;
 
-    FUN_00aa3760_cls* InitEntries(unsigned int a1);
+    NiSmallObjectAllocator* InitEntries(unsigned int a1);
 };
 
 // @fnv 0x00aa3760
@@ -116,9 +116,9 @@ struct FUN_00aa3760_cls
 // pdb note: debug build links it to NiSmallObjectAllocator::NiSmallObjectAllocator
 // pdb params: p
 // pdb locals: pkLastChunk
-FUN_00aa3760_cls* FUN_00aa3760_cls::InitEntries(unsigned int auiValue)
+NiSmallObjectAllocator* NiSmallObjectAllocator::InitEntries(unsigned int auiValue)
 {
-    FUN_00aa3760_cls* self = this;
+    NiSmallObjectAllocator* self = this;
     void(__stdcall * pfnInit)(void*) = g_pfnEntryInit;
     int iRemaining = 0xff;
     FUN_00aa3760_entry* pEntry = m_entries;
@@ -160,11 +160,11 @@ FUN_00aa3760_cls* FUN_00aa3760_cls::InitEntries(unsigned int auiValue)
 // A single allocator block owns a sub-allocator header and a critical section.
 struct AllocBlock
 {
-    int FUN_00aa35a0();
+    int NiFixedAllocator_Allocate();
 };
 
 // The allocator keeps its blocks in a 0x100 sized array.
-class FUN_00aa3810_cls
+class NiSmallObjectAllocator_View // src: XBOX_DEBUG_PDB 0x8310a4f8 (old: FUN_00aa3810_cls)
 {
   public:
     int NiSmallObjectAllocator_Allocate(unsigned int stNumBytes);
@@ -174,8 +174,8 @@ class FUN_00aa3810_cls
 // src: COMMUNITY 0x00aa3810
 // pdb: NiSmallObjectAllocator::Allocate | NiSmallObjectAllocator.obj | debug, upstream name already matches, high
 // pdb params: stNumBytes
-int FUN_00aa3810_cls::NiSmallObjectAllocator_Allocate(unsigned int stNumBytes)
+int NiSmallObjectAllocator_View::NiSmallObjectAllocator_Allocate(unsigned int stNumBytes)
 {
     AllocBlock* block = (AllocBlock*)((char*)this + (stNumBytes << 8) - 0x100);
-    return block->FUN_00aa35a0();
+    return block->NiFixedAllocator_Allocate();
 }

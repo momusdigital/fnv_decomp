@@ -4,13 +4,13 @@
 #include "../../../../include/StrArr.h"
 #include "../../../../include/NiPSysEmitter.h"
 
-extern "C" void* g_01202730;
+extern "C" void* NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091e28 (old: g_01202730)
 
 // @fnv 0x00c2b460
 // src: COMMUNITY 0x00c2b460
 void* __cdecl NiPSysEmitterPlanarAngleVarCtlr_GetRTTI()
 {
-    return &g_01202730;
+    return &NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI;
 }
 
 // pdb: class NiPSysEmitterPlanarAngleVarCtlr, size 0x40, bases: NiPSysModifierFloatCtlr, 0 members
@@ -20,7 +20,7 @@ struct NiPSysEmitterPlanarAngleVarCtlr : NiPSysModifierFloatCtlr
     void __thiscall SetPlanarAngleVariation(float fValue);
     void GetPlanarAngleVariation(float& rfValue);
     void FUN_00c32de0(NiPSysEmitterPlanarAngleVarCtlr*, void*);
-    NiPSysEmitterPlanarAngleVarCtlr* CreateClone_00c2b480(void* volatile argument);
+    NiPSysEmitterPlanarAngleVarCtlr* CreateClone(void* volatile argument);
 };
 
 // @fnv 0x00c2b470
@@ -38,8 +38,8 @@ void NiPSysEmitterPlanarAngleVarCtlr::GetPlanarAngleVariation(float& rfValue)
 }
 
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
-// Appends the string returned by _FUN_00a7d330(g_01202730) to the end of pkStrings, growing the array if it is full.
+char* __cdecl NiGetViewerString_2(void*);
+// Appends the string returned by NiGetViewerString_2(NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI) to the end of pkStrings, growing the array if it is full.
 // @fnv 0x00c2b4d0
 // src: XBOX_PDB 0x00c2b4d0
 // pdb: NiPSysEmitterPlanarAngleVarCtlr::GetViewerStrings | NiPSysEmitterPlanarAngleVarCtlr.obj | retail, upstream name already matches, high
@@ -47,7 +47,7 @@ char* __cdecl _FUN_00a7d330(void*);
 void __stdcall NiPSysEmitterPlanarAngleVarCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* pcString = _FUN_00a7d330(g_01202730);
+    char* pcString = NiGetViewerString_2(NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -61,10 +61,10 @@ inline void* __cdecl operator new(unsigned int, void* memory)
 }
 // Allocates and constructs a controller, copies its data, and returns the clone or null.
 // @fnv 0x00c2b480
-// src: XBOX_PDB 0x00c2b480
+// src: XBOX_RETAIL_PDB 0x82889220 (was XBOX_PDB)
 // pdb: NiPSysEmitterPlanarAngleVarCtlr::IsEqual | NiPSysEmitterPlanarAngleVarCtlr.obj | debug, object-file run extension, low
 // pdb params: pkObject
-NiPSysEmitterPlanarAngleVarCtlr* NiPSysEmitterPlanarAngleVarCtlr::CreateClone_00c2b480(void* volatile argument)
+NiPSysEmitterPlanarAngleVarCtlr* NiPSysEmitterPlanarAngleVarCtlr::CreateClone(void* volatile argument)
 {
     NiPSysEmitterPlanarAngleVarCtlr* clone = (NiPSysEmitterPlanarAngleVarCtlr*)NiMemObject::operator new(0x40);
     if (clone)

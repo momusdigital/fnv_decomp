@@ -36,8 +36,8 @@ void* __fastcall DeleteRenderer(NiRenderer* renderer, void*, unsigned int flags)
 }
 
 void __stdcall AppendCameraPathEntries(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
-// Appends the string returned by _FUN_00a7d330 to the StrArr, growing its size when it is full.
+char* __cdecl NiGetViewerString_2(const char*);
+// Appends the string returned by NiGetViewerString_2 to the StrArr, growing its size when it is full.
 // @fnv 0x00a63260
 // src: XBOX_PDB 0x00a63260
 // pdb: NiRenderer::GetViewerStrings | NiRenderer.obj | retail, upstream name already matches, high
@@ -45,7 +45,7 @@ char* __cdecl _FUN_00a7d330(const char*);
 void __stdcall NiRenderer_GetViewerStrings(StrArr* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
-    char* psz = _FUN_00a7d330(g_0126f0f0_arg1);
+    char* psz = NiGetViewerString_2(g_0126f0f0_arg1);
     unsigned int uSize = pkStrings->m_usSize;
     unsigned int uMax = pkStrings->m_usMaxSize;
     if (uSize >= uMax)
@@ -75,7 +75,7 @@ void __fastcall DestroyRenderer(NiRenderer* renderer)
     DeleteCriticalSection(renderer->m_kRendererLock);
     ReleaseRendererObject(*reinterpret_cast<NiObject**>(renderer->m_spErrorShader));
     ReleaseRendererObject(*reinterpret_cast<NiObject**>(renderer->m_spAccum));
-    renderer->FUN_00a5d3d0();
+    renderer->NiRefObject_Destructor();
 }
 
 #include <math.h>
@@ -145,15 +145,15 @@ inline NiPoint3 NiPoint3::Add(const NiPoint3& pt) const
 // The rotation matrix local of FUN_00a62be0 is trivially constructed (a POD 3x3 float matrix): the shared
 // NiMatrix3's empty user-declared constructor alone reschedules 20 x87 bytes of the inlined row products,
 // so this unit keeps its own POD view under a non-colliding name (its two methods bound to 0x004168a0 and 0x004b4500).
-struct FUN_00a62be0_Matrix3
+struct NiMatrix3_View2 // src: XBOX_RETAIL_PDB 0x8226f180 (old: FUN_00a62be0_Matrix3)
 {
     float m[3][3];
-    void __thiscall FUN_004168a0(float fAngle, float x, float y, float z);
+    void __thiscall NiMatrix3_MakeRotation(float fAngle, float x, float y, float z);
     void MakeAxisAngleRotation(float angle, const NiPoint3& axis)
     {
-        FUN_004168a0(angle, axis.x, axis.y, axis.z);
+        NiMatrix3_MakeRotation(angle, axis.x, axis.y, axis.z);
     }
-    NiPoint3 FUN_004b4500(const NiPoint3& p) const
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3& p) const
     {
         return NiPoint3(m[0][0] * p.x + m[0][1] * p.y + m[0][2] * p.z, m[1][0] * p.x + m[1][1] * p.y + m[1][2] * p.z,
                         m[2][0] * p.x + m[2][1] * p.y + m[2][2] * p.z);
@@ -181,7 +181,7 @@ inline float AcosClamped(float v)
 bool __cdecl NiRenderer_PackParticleStripUtil_GetVerts(const NiPoint3** aPreviousDir, const NiPoint3* aPoint, const NiPoint3* aNextPoint, float afSize,
                           NiPoint3* aOutPoint, NiPoint3* aOutNormal, NiPoint3& aOutDir)
 {
-    FUN_00a62be0_Matrix3 rotMatrix;
+    NiMatrix3_View2 rotMatrix;
     NiPoint3 right, up;
     const NiPoint3* normal = aPreviousDir[0];
     if (!normal && !aNextPoint)
@@ -193,38 +193,38 @@ bool __cdecl NiRenderer_PackParticleStripUtil_GetVerts(const NiPoint3** aPreviou
         const NiPoint3* current = aPreviousDir[0];
         const NiPoint3& currentNormal = *current;
         NiPoint3 axis = aOutDir.Cross(*aPreviousDir[0]);
-        axis.Unitize_004a0c10();
-        rotMatrix.FUN_004168a0(AcosClamped(currentNormal * aOutDir), axis.x, axis.y, axis.z);
+        axis.NiPoint3_Unitize_2();
+        rotMatrix.NiMatrix3_MakeRotation(AcosClamped(currentNormal * aOutDir), axis.x, axis.y, axis.z);
         const NiPoint3& basisRight = *aPreviousDir[1];
-        right = rotMatrix.FUN_004b4500(basisRight);
+        right = rotMatrix.NiMatrix3_OperatorMultiply_2(basisRight);
         normal = aPreviousDir[2];
-        up = rotMatrix.FUN_004b4500(*normal);
+        up = rotMatrix.NiMatrix3_OperatorMultiply_2(*normal);
     }
     else if (!aPreviousDir[0])
     {
         aOutDir = aNextPoint->Sub(*center);
         right = NiPoint3(0.0f, 0.1f, 1.0f);
-        right.Unitize_004a0c10();
+        right.NiPoint3_Unitize_2();
         up = right.Cross(aOutDir);
-        up.Unitize_004a0c10();
+        up.NiPoint3_Unitize_2();
         right = up.Cross(aOutDir);
-        right.Unitize_004a0c10();
+        right.NiPoint3_Unitize_2();
     }
     else
     {
         NiPoint3 delta = *aNextPoint - *center;
-        delta.Unitize_004a0c10();
+        delta.NiPoint3_Unitize_2();
         aOutDir = *normal + delta;
-        aOutDir.Unitize_004a0c10();
+        aOutDir.NiPoint3_Unitize_2();
         const NiPoint3& currentNormal = *aPreviousDir[0];
         NiPoint3 axis = aOutDir.Cross(*aPreviousDir[0]);
-        axis.Unitize_004a0c10();
+        axis.NiPoint3_Unitize_2();
         float angle = AcosClamped(aOutDir * currentNormal);
         rotMatrix.MakeAxisAngleRotation(angle, axis);
-        right = rotMatrix.FUN_004b4500(*aPreviousDir[1]);
-        up = rotMatrix.FUN_004b4500(*aPreviousDir[2]);
+        right = rotMatrix.NiMatrix3_OperatorMultiply_2(*aPreviousDir[1]);
+        up = rotMatrix.NiMatrix3_OperatorMultiply_2(*aPreviousDir[2]);
     }
-    aOutDir.Unitize_004a0c10();
+    aOutDir.NiPoint3_Unitize_2();
     aOutPoint[0] = center->Add(up * (float)(afSize * 0.5));
     aOutPoint[1] = center->Sub(up * (float)(afSize * 0.5));
     aOutPoint[2] = center->Add(right * (float)(afSize * 0.5));

@@ -106,7 +106,7 @@ struct Ragdoll
     void* vtable;
     unsigned short allocationSize;
     unsigned short references;
-    Ragdoll* __thiscall FUN_00ce2510(hkArray<RigidBody*>*, hkArray<Constraint*>*, Skeleton*, hkArray<int>*) throw();
+    Ragdoll* __thiscall hkaRagdollInstance_Constructor(hkArray<RigidBody*>*, hkArray<Constraint*>*, Skeleton*, hkArray<int>*) throw();
 };
 // @fnv 0x00cea810
 // src: HAVOK_LIB 0x00cea810
@@ -207,7 +207,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
     {
         Ragdoll* result = (Ragdoll*)reinterpret_cast<hkMemoryAllocator*>(::router()->m_heap)->blockAlloc(0x30);
         result->allocationSize = 0x30;
-        result = result->FUN_00ce2510(&matchedBodies, &matchedConstraints, skeleton, &boneToBody);
+        result = result->hkaRagdollInstance_Constructor(&matchedBodies, &matchedConstraints, skeleton, &boneToBody);
         return result;
     }
 

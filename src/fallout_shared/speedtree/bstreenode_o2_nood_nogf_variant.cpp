@@ -19,10 +19,10 @@
 // src/fallout_shared/speedtree/bstreenode_o2_nood_nogf_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
-extern GlobalObjectO2_00a7b610 g_012681b4;
+extern NiRTTI_View3 bhkTransformShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830feb9c (old: g_012681b4)
 
 #include <xmmintrin.h>
 extern __declspec(thread) unsigned int t_uiMemContextC8C;
@@ -61,12 +61,12 @@ inline void hkTransform::operator=(const hkTransform& transform)
 
 extern hkTransform g_kIdentityTransformC8C;
 
-extern "C" void __cdecl HK2NI_00624b10(NiMatrix3* pOut, const hkRotation* pIn);
-extern "C" void __cdecl FUN_00458620(NiPoint3* pOut, const hkVector4* pIn);
+extern "C" void __cdecl HK2NI_4(NiMatrix3* pOut, const hkRotation* pIn);
+extern "C" void __cdecl HK2NI_2(NiPoint3* pOut, const hkVector4* pIn);
 
 
 __declspec(restrict) void* __cdecl Object_DispatchCommandFour(unsigned int uiSize);
-void __cdecl FUN_00aa1460(void* p);
+void __cdecl NiMemObject_OperatorDelete(void* p);
 
 
 
@@ -108,8 +108,8 @@ void SceneObjectC8C::bhkTransformShape_BuildDisplayGeometry(NiNode* apNode, ArgC
     kXform = (this && m_pkBody) ? m_pkBody->m_kTransform : g_kIdentityTransformC8C;
 
     NiTransform kLocal;
-    HK2NI_00624b10(&kLocal.m_Rotate, &kXform.m_rotation);
-    FUN_00458620(&kLocal.m_Translate, &kXform.position);
+    HK2NI_4(&kLocal.m_Rotate, &kXform.m_rotation);
+    HK2NI_2(&kLocal.m_Translate, &kXform.position);
 
     NiNode* __restrict pkNode = new NiNode(0);
     pkNode->SetName(NiFixedString("bhkTransformShape"));

@@ -19,7 +19,7 @@ public:
 
         void Init();
         void* FUN_006815c0();
-        void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        void* TESForm_GetFormID();
         double BGSWorldLocation_GetDistanceSquared(const Location*);
         void BGSWorldLocation_SaveGame(BGSSaveFormBuffer*);
         void BGSWorldLocation_LoadGame(BGSLoadFormBuffer*);
@@ -45,9 +45,9 @@ public:
                           int aiCount, bool abActivatedScriptOnly);
     void RevertAndResolveRef(BGSLoadFormBuffer* apLoadGameBuffer);
     Actor* CombatProcedure_GetAttacker();
-    void* GetTarget_00996e00();
+    void* CombatProcedure_GetTarget();
     void CombatProcedure_SetFailed(const char*);
-    void SetMoveMode_00996e20(int);
+    void CombatProcedure_SetMoveMode(int);
     void ClearMoveMode();
 
     unsigned int eState; // src: XBOX_RETAIL_PDB +0x10 (old: state)

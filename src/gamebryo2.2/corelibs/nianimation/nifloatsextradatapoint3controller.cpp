@@ -10,7 +10,7 @@
 #include "../../../../include/StrArr.h"
 
 int* __fastcall InitTimeController(int*);
-extern "C" int DAT_0109917c;
+extern "C" int NiFloatsExtraDataPoint3Controller_vftable; // src: EXE 0x0109917c (old: DAT_0109917c)
 extern int EmptyFS;
 
 // @fnv 0x00a4ecd0
@@ -23,7 +23,7 @@ int* __cdecl NiFloatsExtraDataPoint3Controller_CreateObject()
     if (p)
     {
         InitTimeController(p);
-        p[0] = (int)&DAT_0109917c;
+        p[0] = (int)&NiFloatsExtraDataPoint3Controller_vftable;
         p[0x40 / 4] = -1;
         p[0x44 / 4] = EmptyFS;
         return p;
@@ -42,7 +42,7 @@ NiFloatsExtraDataPoint3Controller* __fastcall ClonePoint3Controller(
     NiFloatsExtraDataPoint3Controller* p = (NiFloatsExtraDataPoint3Controller*)BSFadeNode::operator new(0x48);
     if (p) {
         p->InitTimeController();
-        *(int**)p = &DAT_0109917c;
+        *(int**)p = &NiFloatsExtraDataPoint3Controller_vftable;
         p->m_iFloatsExtraDataIndex = -1;
         *(int*)&p->m_kCtlrID.m_kHandle = EmptyFS;
     } else {
@@ -64,8 +64,8 @@ void __fastcall LoadPoint3Controller(NiFloatsExtraDataPoint3Controller* self, in
         (*(NiBinaryStream::ReadFunction*)((char*)input + 8))(input, &self->m_iFloatsExtraDataIndex, 4, &size, 1);
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f3f70;
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiPoint3Interpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105588 (old: g_011f3f70)
 struct Vec12 {
     float x, y, z;
 };
@@ -83,7 +83,7 @@ void __fastcall SetInterpolatorPoint3(NiFloatsExtraDataPoint3Controller* self, i
     if (!pkInterp) {
         pkFloatInterp = 0;
     } else {
-        pkFloatInterp = pkInterp->DynamicCast((const NiRTTI*)&g_011f3f70);
+        pkFloatInterp = pkInterp->DynamicCast((const NiRTTI*)&NiPoint3Interpolator_ms_RTTI);
     }
     pkFloatsED = (NiFloatsExtraData*)self->m_spExtraData.m_pObject;
     kPt.x = pkFloatsED->GetValueAt(self->m_iFloatsExtraDataIndex);
@@ -93,9 +93,9 @@ void __fastcall SetInterpolatorPoint3(NiFloatsExtraDataPoint3Controller* self, i
 }
 
 void __stdcall AddExtraDataViewerStrings(StrArr* strings);
-extern void* g_011f3fc4;
-char* __cdecl _FUN_00a7d330(void* value);
-char* __cdecl NiGetViewerString_00a7d4d0(char const* pcPrefix, int iValue);
+extern void* NiFloatsExtraDataPoint3Controller_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831055dc (old: g_011f3fc4)
+char* __cdecl NiGetViewerString_2(void* value);
+char* __cdecl NiGetViewerString_7(char const* pcPrefix, int iValue);
 
 // @fnv 0x00a4eed0
 void __fastcall GetPoint3ControllerViewerStrings(NiFloatsExtraDataPoint3Controller* self, int, StrArr* strings)
@@ -103,7 +103,7 @@ void __fastcall GetPoint3ControllerViewerStrings(NiFloatsExtraDataPoint3Controll
     AddExtraDataViewerStrings(strings);
 
     {
-        char* value = _FUN_00a7d330(g_011f3fc4);
+        char* value = NiGetViewerString_2(NiFloatsExtraDataPoint3Controller_ms_RTTI);
         unsigned int index = strings->m_usSize;
         unsigned int capacity = strings->m_usMaxSize;
         if (index >= capacity)
@@ -112,7 +112,7 @@ void __fastcall GetPoint3ControllerViewerStrings(NiFloatsExtraDataPoint3Controll
     }
 
     {
-        char* value = NiGetViewerString_00a7d4d0("m_iFloatsExtraDataIndex",
+        char* value = NiGetViewerString_7("m_iFloatsExtraDataIndex",
                                     self->m_iFloatsExtraDataIndex);
         unsigned int index = strings->m_usSize;
         unsigned int capacity = strings->m_usMaxSize;
@@ -124,7 +124,7 @@ void __fastcall GetPoint3ControllerViewerStrings(NiFloatsExtraDataPoint3Controll
 
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 struct Vec12Sink {
-    int FUN_00a49650(Vec12 v);
+    int NiPoint3Interpolator_Constructor_2(Vec12 v);
 };
 
 // @fnv 0x00a4eb50
@@ -140,14 +140,14 @@ int __fastcall BuildAndDispatchVec12(NiFloatsExtraDataPoint3Controller* self, in
     v.z = stub->GetValueAt(self->m_iFloatsExtraDataIndex + 2);
     Vec12Sink* p = (Vec12Sink*)Object_DispatchCommandFour(0x20);
     if (p != 0) {
-        return p->FUN_00a49650(v);
+        return p->NiPoint3Interpolator_Constructor_2(v);
     }
     return 0;
 }
 
 extern "C" char* DAT_0109b220;
 extern "C" void (__stdcall* DAT_00fdf1c4)(void*);
-void __cdecl FUN_00aa1460(void* ptr, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* ptr, unsigned int size);
 void __fastcall DestroyExtraDataController(NiExtraDataController* self);
 
 // @fnv 0x00a4ed10
@@ -156,7 +156,7 @@ void __fastcall DestroyExtraDataController(NiExtraDataController* self);
 NiFloatsExtraDataPoint3Controller* __fastcall DestroyPoint3Controller(
     NiFloatsExtraDataPoint3Controller* self, int, unsigned char acFlags)
 {
-    *(void* volatile*)self = (void*)&DAT_0109917c;
+    *(void* volatile*)self = (void*)&NiFloatsExtraDataPoint3Controller_vftable;
     char* volatile* pm44 = (char* volatile*)&self->m_kCtlrID.m_kHandle;
     char* p = *pm44;
     if (p != DAT_0109b220) {
@@ -164,7 +164,7 @@ NiFloatsExtraDataPoint3Controller* __fastcall DestroyPoint3Controller(
     }
     DestroyExtraDataController(self);
     if (acFlags & 1) {
-        FUN_00aa1460(self, 0x48);
+        NiMemObject_OperatorDelete(self, 0x48);
     }
     return self;
 }
@@ -235,7 +235,7 @@ struct IDirect3DVertexBuffer9 {
     virtual int __stdcall GetDesc(D3DVERTEXBUFFER_DESC*);
 };
 
-extern unsigned int DAT_011bf558;
+extern unsigned int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 extern const float DAT_010718c0;
 extern const double DAT_0101e568;
 extern const char DAT_010efe14[];
@@ -295,7 +295,7 @@ struct VertexBufferLockInfo {
     IDirect3DVertexBuffer9* GetSize() const { return (IDirect3DVertexBuffer9*)lockArg1; }
 };
 
-extern int __cdecl FUN_00a305b0(char*, unsigned, const char*, ...);
+extern int __cdecl NiSprintf_2(char*, unsigned, const char*, ...);
 extern void __cdecl FUN_00ec44d0(void*, unsigned, unsigned);
 
 struct VertexRenderer {
@@ -333,8 +333,8 @@ VertexBufferLockInfo* VertexRenderer::NiDX9VertexBufferManager_PackSkinnedVB(Ver
     NiPoint3* normals = source->GetNormals();
     unsigned textureSetCount = source->flags & 1;
     Color4* colors = source->GetColors();
-    if (textureSetCount > DAT_011bf558)
-        textureSetCount = DAT_011bf558;
+    if (textureSetCount > NiD3DPass_ms_uiMaxTextureBlendStages)
+        textureSetCount = NiD3DPass_ms_uiMaxTextureBlendStages;
 
     unsigned componentCount = data->componentCount;
     unsigned numVertices = data->vertexCount;
@@ -397,7 +397,7 @@ VertexBufferLockInfo* VertexRenderer::NiDX9VertexBufferManager_PackSkinnedVB(Ver
             float magnitude = (float)fabs(sum);
             if (magnitude > 1e-5f) {
                 char message[256];
-                FUN_00a305b0(message, 256, "ILLEGAL WEIGHTS! Vertex %4d - Weight Sum %8.5f  (%8.5f)\n", i, 1.0 - (double)sum, (double)sum);
+                NiSprintf_2(message, 256, "ILLEGAL WEIGHTS! Vertex %4d - Weight Sum %8.5f  (%8.5f)\n", i, 1.0 - (double)sum, (double)sum);
             }
 
             unsigned short c = 0;

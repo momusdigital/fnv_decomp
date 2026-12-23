@@ -283,11 +283,11 @@ bool hkpGravityGun::isGrabbed(const GGRigidBody* body) const
 
 // Finds the best rigid body to grab by scoring candidates in active and inactive islands, then ray-casting to verify line of sight.
 // @fnv 0x00e45a60
-// src: GUESS 0x00e45a60 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82b5bde8
 // pdb: hkpGravityGun::pickBody | hkpGravityGun.obj | retail, object-file run extension, low
 // pdb params: viewTransform, characterBody, world
 // pdb locals: nearestBody, islands, ii, inplayerSpace, collector, ray
-GGRigidBody* hkpGravityGun::FindVisibleRigidBodyToGrab(const GGTransform& viewTransform, const GGRigidBody* characterBody,
+GGRigidBody* hkpGravityGun::pickBody(const GGTransform& viewTransform, const GGRigidBody* characterBody,
                                       const GGWorld* world)
 {
     hkpRigidBody* pickedBody = 0;

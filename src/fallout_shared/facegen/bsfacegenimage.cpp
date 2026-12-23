@@ -11,8 +11,9 @@ struct BSFaceGenImageDeleteFlags
 };
 
 // @fnv 0x0064cdf0
+// src: XBOX_RETAIL_PDB 0x824523f0
 // pdb: BSFaceGenImage::`scalar deleting destructor' | BSFaceGenImage.obj | retail, vtable slot, high
-void* __fastcall FUN_0064cdf0(BSFaceGenImage* self, BSFaceGenImageDeleteFlags flags)
+void* __fastcall BSFaceGenImage_ScalarDeletingDestructor(BSFaceGenImage* self, BSFaceGenImageDeleteFlags flags)
 {
     self->BSFaceGenImage::~BSFaceGenImage();
     if (flags.value & 1)

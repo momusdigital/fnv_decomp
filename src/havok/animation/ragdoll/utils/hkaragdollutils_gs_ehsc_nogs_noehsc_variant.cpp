@@ -110,11 +110,11 @@ struct StringRef
     const char* text;
     StringRef() throw()
     {
-        FUN_00cb0a60();
+        hkStringPtr_Constructor();
     }
-    void FUN_00cb0a60() throw();
-    void UpdateState_00cb0c10(const char*) throw();
-    void UpdateState_00cb0c30(const void*) throw();
+    void hkStringPtr_Constructor() throw();
+    void hkStringPtr_OperatorAssign(const char*) throw();
+    void hkStringPtr_OperatorAssign_2(const void*) throw();
 };
 struct Bone
 {
@@ -132,12 +132,12 @@ struct Quaternion
     void setMul(const Quaternion*, const Quaternion*) throw();
 };
 
-extern unsigned int DAT_011c16bc;
+extern unsigned int MemoryManager_s_Instance; // src: XBOX_RETAIL_PDB 0x83090f50 (old: DAT_011c16bc)
 extern "C" void __fastcall FUN_00ec408c(unsigned int);
 // src: COMMUNITY 0x00c66320
 void Quaternion::setMul(const Quaternion* first, const Quaternion* second) throw()
 {
-    unsigned int cookie = DAT_011c16bc;
+    unsigned int cookie = MemoryManager_s_Instance;
     __m128 a = first->value;
     __m128 b = second->value;
     __m128 cross = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(a, a, 0xc9), _mm_shuffle_ps(b, b, 0xd2)),
@@ -249,7 +249,7 @@ static __forceinline void constructBones(Bone* bone, int count) throw()
     {
         if (bone)
         {
-            bone->name.FUN_00cb0a60();
+            bone->name.hkStringPtr_Constructor();
             bone->lockTranslation = false;
         }
     }
@@ -261,7 +261,7 @@ template <> __forceinline void ArrayLocalForm<Bone>::SetSizeAndGrow(int count) t
     constructBones(data + size, count - size);
     size = count;
 }
-extern unsigned int DAT_010c4dec;
+extern unsigned int hkaSkeleton_vftable; // src: EXE 0x010c4dec (old: DAT_010c4dec)
 struct SkeletonHeader
 {
     const void* vtable;
@@ -269,7 +269,7 @@ struct SkeletonHeader
     unsigned short references;
     __forceinline SkeletonHeader() throw() : references(1), memorySize(0x48)
     {
-        vtable = &DAT_010c4dec;
+        vtable = &hkaSkeleton_vftable;
     }
 };
 struct Skeleton : SkeletonHeader
@@ -447,7 +447,7 @@ Skeleton* __cdecl hkaRagdollUtils_constructSkeletonForRagdoll(BodyList* rigidBod
         }
         const char* name = reinterpret_cast<const char*>(reinterpret_cast<unsigned int>(body->name) & ~1u);
         if (name)
-            currentBone.name.UpdateState_00cb0c10(name);
+            currentBone.name.hkStringPtr_OperatorAssign(name);
         else
         {
             int buffer[128];
@@ -459,6 +459,6 @@ Skeleton* __cdecl hkaRagdollUtils_constructSkeletonForRagdoll(BodyList* rigidBod
         currentBone.lockTranslation = i != 0;
     }
     if (result->bones.size > 0)
-        result->name.UpdateState_00cb0c30(result->bones.data);
+        result->name.hkStringPtr_OperatorAssign_2(result->bones.data);
     return result;
 }

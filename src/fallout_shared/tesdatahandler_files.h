@@ -14,10 +14,10 @@ class CompileWarningSetting
   public:
     const char* GetText();
 };
-extern CompileWarningSetting DAT_011c4024, DAT_011c4048;
-extern bool DAT_011c54b9;
-extern unsigned int DAT_011c3f24, DAT_011c3f28;
-extern TESObjectCELL* DAT_011c3f30;
+extern CompileWarningSetting sMasterMismatch_View, sGMMismatch_View; // src: XBOX_RETAIL_PDB 0x82ffaa4c (old: DAT_011c4024)
+extern bool TESForm_bFormIDsBashed; // src: XBOX_RETAIL_PDB 0x830654d5 (old: DAT_011c54b9)
+extern unsigned int iFormsLoaded, DAT_011c3f28; // src: XBOX_RETAIL_PDB 0x8306409c (old: DAT_011c3f24)
+extern TESObjectCELL* pLastLoadedCell; // src: XBOX_RETAIL_PDB 0x830640a4 (old: DAT_011c3f30)
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 class TaskQueueInterface
 {
@@ -25,7 +25,7 @@ class TaskQueueInterface
     static void CopyStringToBuffer(char*, unsigned int, const char*);
 };
 extern "C" int sprintf_s(char*, size_t, const char*, ...);
-char* strrchr_0040ab30(char*, int);
+char* crt_strrchr(char*, int);
 class Archive;
 // pdb: class ArchiveManager, size 0x1, 0 members
 class ArchiveManager
@@ -45,9 +45,9 @@ class IdleAnimationManager
   public:
     void InitializeIdleAnimations();
 };
-extern IdleAnimationManager* DAT_011cb6a0;
+extern IdleAnimationManager* pIdleManager; // src: XBOX_RETAIL_PDB 0x8306be50 (old: DAT_011cb6a0)
 void EffectSettingCollection_InitItems();
-void ValidateFactionReactions();
+void TESFaction_CheckFactionReactions();
 
 // pdb: class Calendar, size 0x1c (here 0x1), 7 members
 class Calendar
@@ -61,12 +61,12 @@ extern TESDataHandler* g_dataHandler;
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern ActorDeletionQueue_tesdatahandler DAT_011e0e80;
+extern ActorDeletionQueue_tesdatahandler ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 template <int N> struct EndianSizeTag
 {
 };
 void BSEndian(unsigned int*, EndianSizeTag<3>);
-bool FUN_00484b40(unsigned int);
+bool TESForm_IsDefaultForm(unsigned int);
 struct FormTypeDescription
 {
     const char* name;
@@ -79,7 +79,7 @@ extern TESTopicInfo* DAT_011c3f38;
 extern "C" void* _alloca(size_t);
 #pragma intrinsic(_alloca)
 
-NiPointer<NavMesh> MakeNavMeshPointer(NavMesh*);
+NiPointer<NavMesh> NavMeshPtr_MakeNavMeshPtr(NavMesh*);
 
 int strcat_s(char*, unsigned int, const char*);
 char* strchr(char*, int);

@@ -100,7 +100,7 @@ public:
     void RemoveBlockFromFreeList(HeapFreeBlock* block);
     void PushBlock(MemoryBlockHeader* block);
     void AddBlockToFreeList(HeapFreeBlock* apBlock);
-    void RemoveBlockFromFreeList_00aa9e50(HeapFreeList* list, HeapFreeBlock* block);
+    void AbstractHeap_RemoveBlockFromFreeList(HeapFreeList* list, HeapFreeBlock* block);
     void IncrementSubBucket(int aiBucketSize);
     void DecrementSubBucket(int aiBucketSize);
     void RebuildFreeLists();

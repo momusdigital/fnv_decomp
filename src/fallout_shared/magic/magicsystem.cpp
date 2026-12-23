@@ -192,29 +192,29 @@ void MagicSystem::GenerateDefaultObjects()
         g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c357c);
     }
 
-    DAT_011c3580 = dynamic_cast<TESEffectShader*>(GetFormByID(0x144));
-    if (!DAT_011c3580)
+    MagicSystem_pAbsorbShaderEffect = dynamic_cast<TESEffectShader*>(GetFormByID(0x144));
+    if (!MagicSystem_pAbsorbShaderEffect)
     {
-        DAT_011c3580 = new TESEffectShader;
-        if (DAT_011c3580)
+        MagicSystem_pAbsorbShaderEffect = new TESEffectShader;
+        if (MagicSystem_pAbsorbShaderEffect)
         {
-            DAT_011c3580->SetRefID(0x144, true);
-            DAT_011c3580->SetEditorID_AtRuntime("effectAbsorb");
-            DAT_011c3580->SetAltered(false);
-            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(DAT_011c3580);
+            MagicSystem_pAbsorbShaderEffect->SetRefID(0x144, true);
+            MagicSystem_pAbsorbShaderEffect->SetEditorID_AtRuntime("effectAbsorb");
+            MagicSystem_pAbsorbShaderEffect->SetAltered(false);
+            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(MagicSystem_pAbsorbShaderEffect);
         }
     }
 
-    DAT_011c3584 = dynamic_cast<TESEffectShader*>(GetFormByID(0x145));
-    if (!DAT_011c3584)
+    MagicSystem_pReflectShaderEffect = dynamic_cast<TESEffectShader*>(GetFormByID(0x145));
+    if (!MagicSystem_pReflectShaderEffect)
     {
-        DAT_011c3584 = new TESEffectShader;
-        if (DAT_011c3584)
+        MagicSystem_pReflectShaderEffect = new TESEffectShader;
+        if (MagicSystem_pReflectShaderEffect)
         {
-            DAT_011c3584->SetRefID(0x145, true);
-            DAT_011c3584->SetEditorID_AtRuntime("effectReflect");
-            DAT_011c3584->SetAltered(false);
-            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(DAT_011c3584);
+            MagicSystem_pReflectShaderEffect->SetRefID(0x145, true);
+            MagicSystem_pReflectShaderEffect->SetEditorID_AtRuntime("effectReflect");
+            MagicSystem_pReflectShaderEffect->SetAltered(false);
+            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(MagicSystem_pReflectShaderEffect);
         }
     }
 
@@ -250,8 +250,9 @@ void MagicSystem::GenerateDefaultObjects()
 extern Setting originalRuntimeFloatSetting9;
 
 // @fnv 0x0040df70
+// src: XBOX_RETAIL_PDB 0x8226ca88
 // pdb: MagicSystem::GetChameleonMinRefraction | MagicSystem.obj | debug, call graph, medium
-float GetOriginalRuntimeFloatSetting9()
+float MagicSystem_GetChameleonMinRefraction()
 {
     return *originalRuntimeFloatSetting9.Float();
 }

@@ -62,7 +62,7 @@ inline void NiRefObject::DecRefCount()
         DeleteThis();
 }
 
-extern int DAT_0109d6c4;
+extern int NiMaterialProperty_vftable; // src: EXE 0x0109d6c4 (old: DAT_0109d6c4)
 void __fastcall DestroyFogProperty(void*);
 
 struct NiMemObject_Del
@@ -73,7 +73,7 @@ struct NiMemObject_Del
 // @fnv 0x00a756f0
 void* __fastcall NiMaterialProperty_Destructor(NiMaterialProperty* pThis, int, unsigned int flags)
 {
-    *(int**)pThis = &DAT_0109d6c4;
+    *(int**)pThis = &NiMaterialProperty_vftable;
     if (NiRenderer::ms_pRenderer)
         (*(void(__thiscall**)(NiRenderer*, NiMaterialProperty*))(*(int*)NiRenderer::ms_pRenderer + 0xf4))(
             NiRenderer::ms_pRenderer, pThis);
@@ -112,7 +112,7 @@ void NiMaterialProperty::LoadBinary(NiStream& stream)
 }
 
 void* __fastcall NiMaterialProperty_ctor(void* pThis);
-extern void* DAT_011f4a64;
+extern void* NiMaterialProperty_ms_spDefault; // src: XBOX_RETAIL_PDB 0x831060d0 (old: DAT_011f4a64)
 
 // @fnv 0x00a759e0
 // src: XBOX_PDB 0x00a759e0
@@ -121,11 +121,11 @@ void __cdecl NiMaterialProperty__SDMInit()
 {
     void* pMemory = BSFadeNode::operator new(0x4c);
     NiRefObject* pFadeNode = (NiRefObject*)(pMemory ? NiMaterialProperty_ctor(pMemory) : 0);
-    if ((NiRefObject*)DAT_011f4a64 != pFadeNode)
+    if ((NiRefObject*)NiMaterialProperty_ms_spDefault != pFadeNode)
     {
-        if (DAT_011f4a64)
-            ((NiRefObject*)DAT_011f4a64)->DecRefCount();
-        DAT_011f4a64 = pFadeNode;
+        if (NiMaterialProperty_ms_spDefault)
+            ((NiRefObject*)NiMaterialProperty_ms_spDefault)->DecRefCount();
+        NiMaterialProperty_ms_spDefault = pFadeNode;
         if (pFadeNode)
             pFadeNode->IncRefCount();
     }
@@ -165,25 +165,25 @@ bool __fastcall NiMaterialProperty_IsEqual(const NiMaterialProperty* pThis, void
     return false;
 }
 
-extern void* DAT_011f4a64;
+extern void* NiMaterialProperty_ms_spDefault; // src: XBOX_RETAIL_PDB 0x831060d0 (old: DAT_011f4a64)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct Holder
 {
     virtual void f0();
     virtual void f1();
 };
-// If DAT_011f4a64 is set, decrements its reference count at offset 4 and calls f1() when it reaches zero, then clears DAT_011f4a64.
+// If NiMaterialProperty_ms_spDefault is set, decrements its reference count at offset 4 and calls f1() when it reaches zero, then clears NiMaterialProperty_ms_spDefault.
 // @fnv 0x00a75a40
 // src: XBOX_RETAIL_PDB 0x00a75a40
 // pdb: NiMaterialProperty::_SDMShutdown | NiMaterialProperty.obj | retail, call graph, high
 void NiMaterialProperty__SDMShutdown()
 {
-    if (DAT_011f4a64)
+    if (NiMaterialProperty_ms_spDefault)
     {
-        Holder* pHolder = (Holder*)DAT_011f4a64;
-        if (InterlockedDecrement((volatile long*)((char*)DAT_011f4a64 + 4)) == 0)
+        Holder* pHolder = (Holder*)NiMaterialProperty_ms_spDefault;
+        if (InterlockedDecrement((volatile long*)((char*)NiMaterialProperty_ms_spDefault + 4)) == 0)
             pHolder->f1();
-        DAT_011f4a64 = 0;
+        NiMaterialProperty_ms_spDefault = 0;
     }
 }
 
@@ -251,7 +251,7 @@ struct MaterialViewerStringsArray
 
 extern NiRTTI NiMaterialProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a5c (old: DAT_011f4a5c/g_011f4a5c)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
-char* __cdecl NiGetViewerString_00a7d550(const char* pcPrefix, float fValue);
+char* __cdecl NiGetViewerString_9(const char* pcPrefix, float fValue);
 
 // Appends the RTTI name, spec, emit (external or local), shine, alpha and emit multiplier strings to the viewer strings array.
 // @fnv 0x00a75a70
@@ -268,7 +268,7 @@ void __fastcall NiMaterialProperty_GetViewerStrings(NiMaterialProperty* pThis, v
         pkStrings->Add(externalEmit->GetViewerString("m_external_emit"));
     else
         pkStrings->Add(reinterpret_cast<NiColor*>(&pThis->m_emit)->GetViewerString("m_emit"));
-    pkStrings->Add(NiGetViewerString_00a7d550("m_fShine", *reinterpret_cast<float*>(&pThis->m_fShine)));
-    pkStrings->Add(NiGetViewerString_00a7d550("m_fAlpha", *reinterpret_cast<float*>(&pThis->m_fAlpha)));
-    pkStrings->Add(NiGetViewerString_00a7d550("m_fEmitMult", *reinterpret_cast<float*>(&pThis->m_fEmitMult)));
+    pkStrings->Add(NiGetViewerString_9("m_fShine", *reinterpret_cast<float*>(&pThis->m_fShine)));
+    pkStrings->Add(NiGetViewerString_9("m_fAlpha", *reinterpret_cast<float*>(&pThis->m_fAlpha)));
+    pkStrings->Add(NiGetViewerString_9("m_fEmitMult", *reinterpret_cast<float*>(&pThis->m_fEmitMult)));
 }

@@ -11,7 +11,7 @@ struct S_00c90db0_V
 {
     float x, y, z, w;
 };
-struct S_00c90db0_Foo
+struct hkpWorldCinfo_View5 // src: XBOX_RETAIL_PDB 0x8296baf0 (old: S_00c90db0_Foo)
 {
     int unk00[12];
     __m128 unk30;
@@ -24,7 +24,7 @@ static inline __m128 SplatC90(float x)
 }
 // @fnv 0x00c90db0
 // src: XBOX_PDB 0x00c90db0
-void __thiscall S_00c90db0_Foo::hkpWorldCinfo_setBroadPhaseWorldSize(float f)
+void __thiscall hkpWorldCinfo_View5::hkpWorldCinfo_setBroadPhaseWorldSize(float f)
 {
     unk30 = SplatC90(f * -0.5);
     unk40 = SplatC90(f * 0.5);

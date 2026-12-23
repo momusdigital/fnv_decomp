@@ -67,9 +67,9 @@ bool TESRegionDataSound::LoadRegionSoundData(TESFile* apFile)
                         if (apFile->IsEndianConversionRequired())
                             reinterpret_cast<ContainerItemExtraFileData*>(entry)->Endian();
                         TESForm::RemapFormIDForFile(entry->sound, apFile);
-                        if (entry && entry->sound && g_dataHandler->FUN_004615d0(entry->sound))
+                        if (entry && entry->sound && g_dataHandler->TESDataHandler_GetSound(entry->sound))
                         {
-                            sound = g_dataHandler->FUN_004615d0(entry->sound);
+                            sound = g_dataHandler->TESDataHandler_GetSound(entry->sound);
                             entry->sound = sound;
                             reinterpret_cast<BSSimpleList<ScriptVariableInfo*>*>(&sounds.soundList)->AddTail(
                                 reinterpret_cast<ScriptVariableInfo* const&>(entry));
@@ -112,7 +112,7 @@ struct MersenneTwister
     unsigned int mti;
 };
 typedef char _sizecheck_BSRandom[sizeof(MersenneTwister) == 2508 ? 1 : -1];
-struct FUN_00944480_shell : public MersenneTwister
+struct BSRandom_View5 : public MersenneTwister // src: XBOX_DEBUG_PDB 0x8263fde0 (confidence: medium) (old: FUN_00944480_shell)
 {
     int IntInRange(int, int);
 };
@@ -120,7 +120,7 @@ struct FUN_00944480_shell : public MersenneTwister
 // @fnv 0x00944480
 // pdb: BSRandom::Int | TESRegionDataSound.obj | debug, call graph, medium
 // pdb params: aiMin, aiMax
-int FUN_00944480_shell::IntInRange(int aiMin, int aiMax)
+int BSRandom_View5::IntInRange(int aiMin, int aiMax)
 {
     return GetRandomUInt(aiMax - aiMin) + aiMin;
 }
@@ -135,10 +135,11 @@ struct Arg_004727f0
 };
 // Reads a 4-byte chunk value into a.out and byte-swaps it when endian conversion is required; returns whether the read succeeded.
 // @fnv 0x004727f0
+// src: XBOX_RETAIL_PDB 0x822bc3e8
 // pdb: TESFile::GetChunkData | TESFile.obj | debug, call graph, medium
 // pdb params: apData
 // pdb locals: bres
-bool __fastcall ReadChunkInt(TESFile* self, Arg_004727f0 aChunkArg)
+bool __fastcall TESFile_GetChunkData(TESFile* self, Arg_004727f0 aChunkArg)
 {
     bool ok = self->GetChunkData(aChunkArg.out, 4);
     if (self->IsEndianConversionRequired())
@@ -180,7 +181,7 @@ FUN_004f4830_shell* FUN_004f4830_shell::Reset()
     return this;
 }
 
-struct FUN_004f4f70_shell
+struct TESRegionDataSound_View5 // src: XBOX_RETAIL_PDB 0x8231f710 (old: FUN_004f4f70_shell)
 {
     int m_auiShapeKeys[2];
     int m_sounds;
@@ -188,7 +189,7 @@ struct FUN_004f4f70_shell
 };
 
 // @fnv 0x004f4f70
-bool FUN_004f4f70_shell::Validate()
+bool TESRegionDataSound_View5::Validate()
 {
     if (m_sounds)
         return false;
@@ -196,34 +197,35 @@ bool FUN_004f4f70_shell::Validate()
 }
 
 struct MediaSet;
-struct C0084e3a0
+struct TESForm_View28 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: C0084e3a0)
 {
     unsigned int _ref_0084e3a0();
 };
-struct S004f4350
+struct TESRegionDataSound_View8 // src: XBOX_DEBUG_PDB 0x8263e8e8 (confidence: medium) (old: S004f4350)
 {
     void __thiscall SetMediaSet(MediaSet* ms);
 };
 // @fnv 0x004f4350
 // pdb: TESRegionDataSound::SetMediaSetIncidentals | TESRegionDataSound.obj | debug, vtable slot, medium
 // pdb params: ms
-void __thiscall S004f4350::SetMediaSet(MediaSet* pMediaSet)
+void __thiscall TESRegionDataSound_View8::SetMediaSet(MediaSet* pMediaSet)
 {
-    *(unsigned int*)((char*)this + 0x14) = pMediaSet ? ((C0084e3a0*)pMediaSet)->_ref_0084e3a0() : 0;
+    *(unsigned int*)((char*)this + 0x14) = pMediaSet ? ((TESForm_View28*)pMediaSet)->_ref_0084e3a0() : 0;
 }
 
-struct F4390_standin
+struct TESRegionDataSound_View // src: XBOX_RETAIL_PDB 0x82320098 (old: F4390_standin)
 {
-    void FUN_004f4520();
-    void* FUN_004f4390(unsigned int);
+    void TESRegionDataSound_Destructor();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_004f4520, then frees this via _Deallocate when flags has bit 1 set, and returns this.
+// Calls TESRegionDataSound_Destructor, then frees this via _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x004f4390
+// src: XBOX_RETAIL_PDB 0x82320098
 // pdb: TESRegionDataSound::`scalar deleting destructor' | TESRegionDataSound.obj | retail, vtable slot, high
-void* F4390_standin::FUN_004f4390(unsigned int flags)
+void* TESRegionDataSound_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004f4520();
+    TESRegionDataSound_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -238,16 +240,17 @@ struct FUN_004f43c0_List
     FUN_004f43c0_List();
     ~FUN_004f43c0_List();
 };
-struct FUN_004f43c0
+struct TESRegionSounds_View // src: XBOX_DEBUG_PDB 0x8263e988 (old: FUN_004f43c0)
 {
     int _00;
     FUN_004f43c0_List _04;
     FUN_004f43c0_List _10;
-    FUN_004f43c0();
+    TESRegionSounds_View();
 };
 // @fnv 0x004f43c0
+// src: XBOX_DEBUG_PDB 0x8263e988
 // pdb: TESRegionSounds::TESRegionSounds | TESRegionDataSound.obj | debug, object-file run extension, low
-FUN_004f43c0::FUN_004f43c0()
+TESRegionSounds_View::TESRegionSounds_View()
 {}
 
 struct ListX
@@ -255,18 +258,19 @@ struct ListX
     int _00, _04, _08;
     ~ListX();
 };
-struct FUN_004f4420
+struct TESRegionSounds_View2 // src: XBOX_DEBUG_PDB 0x8263ebb8 (old: FUN_004f4420)
 {
     int _00;
     ListX _04;
     ListX _10;
-    ~FUN_004f4420();
+    ~TESRegionSounds_View2();
 };
 // Destructor for the object; destroys its two ListX members and returns.
 // @fnv 0x004f4420
+// src: XBOX_DEBUG_PDB 0x8263ebb8
 // pdb: TESRegionDataSound::TESRegionDataSound | TESRegionDataSound.obj | debug, object-file run extension, low
 // pdb params: aData
-FUN_004f4420::~FUN_004f4420()
+TESRegionSounds_View2::~TESRegionSounds_View2()
 {}
 
 struct FUN_004f4c40_shell
@@ -292,19 +296,19 @@ bool FUN_004f4c40_shell::TESRegionDataSound_SetMusicType(void* apType)
 
 class F4480Owner;
 
-class F4480Base
+class TESRegionData_View // src: XBOX_RETAIL_PDB 0x8231c920 (old: F4480Base)
 {
   public:
-    F4480Base(const F4480Base& kOther);
-    virtual ~F4480Base();
+    TESRegionData_View(const TESRegionData_View& kOther);
+    virtual ~TESRegionData_View();
     int unk04;
 };
 
-class F4480Children
+class TESRegionSounds // src: XBOX_DEBUG_PDB 0x8263e988 (old: F4480Children)
 {
   public:
-    F4480Children();
-    ~F4480Children();
+    TESRegionSounds();
+    ~TESRegionSounds();
     void* m_pkHead;
     void* m_pkTail;
     unsigned int m_uiCount;
@@ -318,11 +322,11 @@ class F4480List
     void* m_pkTail;
 };
 
-class FUN_004f4480 : public F4480Base
+class TESRegionDataSound_View2 : public TESRegionData_View // src: EXE 0x01023da4 (old: FUN_004f4480)
 {
   public:
-    FUN_004f4480(const FUN_004f4480& kOther);
-    virtual ~FUN_004f4480();
+    TESRegionDataSound_View2(const TESRegionDataSound_View2& kOther);
+    virtual ~TESRegionDataSound_View2();
     virtual void Unk_01();
     virtual void Unk_02();
     virtual void Unk_03();
@@ -336,17 +340,18 @@ class FUN_004f4480 : public F4480Base
 
     bool SetOwner(F4480Owner* pkOwner);
 
-    F4480Children m_kChildList;
+    TESRegionSounds m_kChildList;
     int m_iID;
     F4480List m_kPending;
 };
 
 // Copy-constructs from kOther: copies the base, sets the owner, copies m_iID and clears m_kPending.
 // @fnv 0x004f4480
+// src: XBOX_RETAIL_PDB 0x8231fa08 (confidence: medium)
 // pdb: TESRegionDataSound::TESRegionDataSound | TESRegionDataSound.obj | debug, object-file run extension, low
 // pdb params: aData
 // pdb locals: ptest, tList
-FUN_004f4480::FUN_004f4480(const FUN_004f4480& kOther) : F4480Base(kOther)
+TESRegionDataSound_View2::TESRegionDataSound_View2(const TESRegionDataSound_View2& kOther) : TESRegionData_View(kOther)
 {
     SetOwner(kOther.GetOwner());
     m_iID = kOther.m_iID;
@@ -365,7 +370,7 @@ struct F4BD0Item
     int unk00;
 };
 
-class F4BD0List
+class NiPoint3_View25 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: F4BD0List)
 {
   public:
     F4BD0Item** GetItem();
@@ -373,7 +378,7 @@ class F4BD0List
     void Clear();
 
     F4BD0Item* m_pkItem;
-    F4BD0List* m_pkNext;
+    NiPoint3_View25* m_pkNext;
 };
 
 class F4BD0Owner
@@ -384,14 +389,14 @@ class F4BD0Owner
     int unk00;
     int unk04;
     int unk08;
-    F4BD0List m_kUnsortedGeometryList;
+    NiPoint3_View25 m_kUnsortedGeometryList;
 };
 
 // Repeatedly takes the head item from the list, deletes it, and finally clears the list.
 // @fnv 0x004f4bd0
 void F4BD0Owner::ClearItems()
 {
-    F4BD0List* pkList = &m_kUnsortedGeometryList;
+    NiPoint3_View25* pkList = &m_kUnsortedGeometryList;
     F4BD0Item* pkItem = 0;
     while (pkList && *pkList->GetItem())
     {
@@ -409,22 +414,23 @@ struct SndBase
     unsigned int m_04;
 };
 
-struct FUN_004f4520_cls : SndBase
+struct TESRegionDataSound_View3 : SndBase // src: EXE 0x01023da4 (old: FUN_004f4520_cls)
 {
-    FUN_004f4420 m_08;
+    TESRegionSounds_View2 m_08;
     void Cleanup();
-    virtual ~FUN_004f4520_cls();
+    virtual ~TESRegionDataSound_View3();
 };
 
 // @fnv 0x004f4520
+// src: XBOX_DEBUG_PDB 0x8263eb68
 // pdb: TESRegionDataSound::~TESRegionDataSound | TESRegionDataSound.obj | debug, object-file run extension, low
-FUN_004f4520_cls::~FUN_004f4520_cls()
+TESRegionDataSound_View3::~TESRegionDataSound_View3()
 {
     Cleanup();
 }
 
 void __fastcall WriteSaveData(void*);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_4(unsigned int, unsigned int);
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
 bool __cdecl TESForm_QEndianSwapOnSave();
 template <class T> struct RegionListAccess
@@ -435,22 +441,23 @@ template <class T> struct RegionListAccess
 };
 struct RegionSoundWriter : TESRegionDataSound
 {
-    void WriteRegionSoundData();
+    void TESRegionDataSound_Save();
 };
 // Serializes the region's music type, sounds.uiIncidentalMediaSet sound, battle music IDs and sound records through FUN_00485910/AppendChunk.
 // @fnv 0x004f4590
+// src: XBOX_RETAIL_PDB 0x8231f720
 // pdb: TESRegionDataSound::Save | TESRegionDataSound.obj | retail, vtable slot, high
 // pdb locals: tmpSound, tmpBattle, uicount, tempint, tmpList, i, tmpArray
-void RegionSoundWriter::WriteRegionSoundData()
+void RegionSoundWriter::TESRegionDataSound_Save()
 {
     WriteSaveData(this);
     if (GetMusicType())
     {
-        unsigned int musicID = ((C0084e3a0*)GetMusicType())->_ref_0084e3a0();
-        TESForm_AddChunk_00485910(0x4f4d4452, musicID);
+        unsigned int musicID = ((TESForm_View28*)GetMusicType())->_ref_0084e3a0();
+        TESForm_AddChunk_4(0x4f4d4452, musicID);
     }
     if (sounds.uiIncidentalMediaSet)
-        TESForm_AddChunk_00485910(0x49534452, sounds.uiIncidentalMediaSet);
+        TESForm_AddChunk_4(0x49534452, sounds.uiIncidentalMediaSet);
     unsigned int battleID = 0;
     unsigned int count = ((RegionListAccess<unsigned int>*)&sounds.battleMediaSetList)->FUN_005ae380();
     if (count)
@@ -458,7 +465,7 @@ void RegionSoundWriter::WriteRegionSoundData()
         RegionListAccess<unsigned int>* node = (RegionListAccess<unsigned int>*)&sounds.battleMediaSetList;
         for (unsigned int i = 0; node && node->FUN_006815c0() && i < count; i++)
         {
-            TESForm_AddChunk_00485910(0x42534452, node->FUN_006815c0());
+            TESForm_AddChunk_4(0x42534452, node->FUN_006815c0());
             node = node->FUN_00726070();
         }
     }
@@ -573,21 +580,22 @@ struct Obj4480
     int unk14;
     int unk18;
     int unk1C;
-    Obj4480* FUN_004f4480(S004* owner);
+    Obj4480* TESRegionDataSound_Constructor(S004* owner);
     Obj4480(S004* owner)
     {
-        FUN_004f4480(owner);
+        TESRegionDataSound_Constructor(owner);
     }
 };
 struct S004
 {
-    Obj4480* CreateObj4480();
+    Obj4480* TESRegionDataSound_Copy();
 };
 // Allocates a new Obj4480 instance with this S004 as owner and returns the pointer.
 // @fnv 0x004f4c70
+// src: XBOX_RETAIL_PDB 0x8231fef8
 // pdb: TESRegionDataSound::Copy | TESRegionDataSound.obj | retail, vtable slot, high
 // pdb locals: pdata
-Obj4480* S004::CreateObj4480()
+Obj4480* S004::TESRegionDataSound_Copy()
 {
     Obj4480* result = new Obj4480(this);
     return result;

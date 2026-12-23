@@ -69,16 +69,16 @@ bool TraitMenu::HasAllNineTiles()
     return true;
 }
 
-extern HUDMainMenu DAT_011f2250;
+extern HUDMainMenu pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 
 // @fnv 0x007e73c0
-// src: XBOX_PDB 0x007e73c0
+// src: XBOX_RETAIL_PDB 0x825a31c0 (was XBOX_PDB)
 // pdb: TraitMenu::DoIdle | TraitMenu.obj | debug, vtable slot, medium
-void TraitMenu::DoIdle_007e73c0()
+void TraitMenu::TraitMenu_DoIdle()
 {
     if ((int)xFadeState == 4)
     {
-        if (!DAT_011f2250.RefreshTargetDisplay())
+        if (!pVATS.RefreshTargetDisplay())
         {
             SetMenuVisibility(false);
         }
@@ -86,19 +86,19 @@ void TraitMenu::DoIdle_007e73c0()
 }
 
 
-extern int DAT_011daf5c;
-extern int DAT_011daf74;
+extern int TraitMenu_iUT_Selected; // src: XBOX_RETAIL_PDB 0x8307383c (old: DAT_011daf5c)
+extern int TraitMenu_pMe; // src: XBOX_RETAIL_PDB 0x83073854 (old: DAT_011daf74)
 
 // @fnv 0x007e7630
-// src: GUESS 0x007e7630 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x825a42d8
 // pdb: TraitMenu::ResetPerksFunc | TraitMenu.obj | debug, object-file run extension, low
 // pdb params: apTile, apPerk
-void Tile_ClearTraitAndUpdateEffectChanges(Tile* apTile)
+void TraitMenu_ResetPerksFunc(Tile* apTile)
 {
-    if (apTile->ContainsTrait(DAT_011daf5c))
+    if (apTile->ContainsTrait(TraitMenu_iUT_Selected))
     {
-        apTile->Set(DAT_011daf5c, 0);
-        ((Tile*)DAT_011daf74)->UpdateEffectChanges(apTile);
+        apTile->Set(TraitMenu_iUT_Selected, 0);
+        ((Tile*)TraitMenu_pMe)->UpdateEffectChanges(apTile);
     }
 }
 
@@ -142,13 +142,13 @@ bool TraitMenu::HandleButton(int aiButton, float afValue)
 }
 namespace fnv_007e76e0 {
 
-extern int DAT_011daf5c;
+extern int TraitMenu_iUT_Selected; // src: XBOX_RETAIL_PDB 0x8307383c (old: DAT_011daf5c)
 extern PlayerCharacter* g_thePlayer;
 // @fnv 0x007e76e0
 // src: COMMUNITY 0x007e76e0
 void TraitMenu_IncreaseSelectedTraitRank(Tile* apTile, BGSPerk* apPerk)
 {
-    if (apTile->ContainsTrait(DAT_011daf5c))
+    if (apTile->ContainsTrait(TraitMenu_iUT_Selected))
         g_thePlayer->SetPerkRank(apPerk, g_thePlayer->GetPerkRank(apPerk, false) + 1, false);
 }
 }  // namespace fnv_007e76e0
@@ -161,8 +161,8 @@ struct PerkCursor
 
 extern PlayerCharacter* g_thePlayer;
 
-extern StartMenu g_011d35b8;
-extern int DAT_011daf78;
+extern StartMenu sMissingName; // src: XBOX_RETAIL_PDB 0x8301a124 (old: g_011d35b8)
+extern int TraitMenu_iUT_Rank; // src: XBOX_RETAIL_PDB 0x83073858 (old: DAT_011daf78)
 // The game wrapper has a different address from the CRT strcpy_s declaration.
 int GameStrcpyS(char*, unsigned int, const char*);
 int _sprintf_s(char*, unsigned int, const char*, ...);
@@ -186,12 +186,12 @@ void TraitMenu::PopulatePerkList()
         pnew = 0;
         GameStrcpyS(strtemp, 64, (*pcurrentPerk->GetItem())->TESFullName::GetFullName());
         if (!BSStringLength(strtemp))
-            GameStrcpyS(strtemp, 64, static_cast<const StartMenu&>(g_011d35b8).GetMenuTitle());
+            GameStrcpyS(strtemp, 64, static_cast<const StartMenu&>(sMissingName).GetMenuTitle());
         if ((*pcurrentPerk->GetItem())->BGSPerk_GetNumRanks() > 1 && icurrRank > 0)
             _sprintf_s(strtemp, 64, "%s (%d)", strtemp, icurrRank + 1);
         pnew = box.AddItemTile(*pcurrentPerk->GetItem(), strtemp, 0, 0);
         pnew->Set(0xfaa, 10);
-        pnew->Set(DAT_011daf78, icurrRank + 1);
+        pnew->Set(TraitMenu_iUT_Rank, icurrRank + 1);
     }
 }
 
@@ -210,16 +210,16 @@ void __cdecl TraitMenu_IncreaseSelectedTraitRank(Tile*, void*);
 void __cdecl TraitMenu_Close()
 {
     HUDMainMenu_ClearXPMeterFinishedMoving();
-    if (DAT_011daf74)
+    if (TraitMenu_pMe)
     {
-        ((ListBox_TESObjectREFR*)((char*)DAT_011daf74 + 0x54))->Traverse(TraitMenu_IncreaseSelectedTraitRank, 0, 0x7fffffff);
+        ((ListBox_TESObjectREFR*)((char*)TraitMenu_pMe + 0x54))->Traverse(TraitMenu_IncreaseSelectedTraitRank, 0, 0x7fffffff);
         if (((NiNodeBooleanState_traitmenu*)((PlayerCharacter*)_g_thePlayer)->GetCharacterProgressionInfo())->QReadyToLevelUp())
             _g_thePlayer->ConfigureActorState(true, false);
         StatsMenu_UpdatePlayerName();
         StatsMenu::UpdatePlayerTitle();
-        ((Menu*)DAT_011daf74)->FUN_00726070()->Set(0x1772, 1);
-        ((Menu*)DAT_011daf74)->LoadMenuData();
-        DAT_011daf74 = 0;
+        ((Menu*)TraitMenu_pMe)->FUN_00726070()->Set(0x1772, 1);
+        ((Menu*)TraitMenu_pMe)->LoadMenuData();
+        TraitMenu_pMe = 0;
     }
 }
 
@@ -229,7 +229,7 @@ template <class T> struct TraitMenu::ListBoxItem
     BGSPerk* pValue;
 };
 
-extern int DAT_011daf70;
+extern int TraitMenu_iUT_TextAlpha; // src: XBOX_RETAIL_PDB 0x83073850 (old: DAT_011daf70)
 
 int __cdecl BSstrcmp(char const*, char const*);
 
@@ -243,11 +243,11 @@ int Trait_CompareForSorting(TraitMenu::ListBoxItem<BGSPerk*>* apItem1, TraitMenu
     int iresult;
 
     iresult = 0;
-    if (apItem1->pTile->GetFloat(DAT_011daf70) < apItem2->pTile->GetFloat(DAT_011daf70))
+    if (apItem1->pTile->GetFloat(TraitMenu_iUT_TextAlpha) < apItem2->pTile->GetFloat(TraitMenu_iUT_TextAlpha))
     {
         iresult = 1;
     }
-    else if (apItem1->pTile->GetFloat(DAT_011daf70) > apItem2->pTile->GetFloat(DAT_011daf70))
+    else if (apItem1->pTile->GetFloat(TraitMenu_iUT_TextAlpha) > apItem2->pTile->GetFloat(TraitMenu_iUT_TextAlpha))
     {
         iresult = -1;
     }
@@ -286,8 +286,8 @@ struct CharGenConstructorMember_traitmenu
 };
 extern const char str_01071ba0[], str_01071b94[], str_01071b88[];
 extern const char str_01071b7c[], str_01071b70[], str_01071b64[];
-extern int DAT_011d9210, DAT_011d9214, DAT_011d9224;
-extern int DAT_011d9218, DAT_011d921c, DAT_011d9220;
+extern int CharGenMenu_iUT_BaseValue, DAT_011d9214, CharGenMenu_iUT_AddedValue; // src: XBOX_RETAIL_PDB 0x83071ef4 (old: DAT_011d9210)
+extern int CharGenMenu_iUT_CurrPoints, DAT_011d921c, CharGenMenu_iUT_Selected; // src: XBOX_RETAIL_PDB 0x83071efc (old: DAT_011d9218)
 extern float DAT_01012054;
 int __cdecl Tile_AddUserTrait(const char*, int);
 // Exe 0x00753230 writes +0x48/+0x50/+0x54/+0x55; this separately attributed constructor is not TraitMenu.
@@ -304,31 +304,31 @@ struct CharGenConstructor_traitmenu : CharGenConstructorBase_traitmenu
 // pdb: CharGenMenu::CharGenMenu | CharGenMenu.obj | retail, string-set bridge, high
 CharGenConstructor_traitmenu::CharGenConstructor_traitmenu()
 {
-    DAT_011d9210 = Tile_AddUserTrait(str_01071ba0, -1);
+    CharGenMenu_iUT_BaseValue = Tile_AddUserTrait(str_01071ba0, -1);
     DAT_011d9214 = Tile_AddUserTrait(str_01071b94, -1);
-    DAT_011d9224 = Tile_AddUserTrait(str_01071b88, -1);
-    DAT_011d9218 = Tile_AddUserTrait(str_01071b7c, -1);
+    CharGenMenu_iUT_AddedValue = Tile_AddUserTrait(str_01071b88, -1);
+    CharGenMenu_iUT_CurrPoints = Tile_AddUserTrait(str_01071b7c, -1);
     DAT_011d921c = Tile_AddUserTrait(str_01071b70, -1);
-    DAT_011d9220 = Tile_AddUserTrait(str_01071b64, -1);
+    CharGenMenu_iUT_Selected = Tile_AddUserTrait(str_01071b64, -1);
     field_48 = 0;
     field_50 = DAT_01012054;
     field_55 = false;
     field_54 = false;
 }
 
-extern int DAT_011daf74;
+extern int TraitMenu_pMe; // src: XBOX_RETAIL_PDB 0x83073854 (old: DAT_011daf74)
 // @fnv 0x007e6910
 // pdb: TraitMenu::~TraitMenu | TraitMenu.obj | retail, upstream name already matches, high
 TraitMenu::~TraitMenu()
 {
-    DAT_011daf74 = 0;
+    TraitMenu_pMe = 0;
 }
 
 struct MessageTemplate
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern MessageTemplate DAT_011d4558, DAT_011d2c10;
+extern MessageTemplate sTraitMenuCounterSingular, sTraitMenuCounter; // src: XBOX_RETAIL_PDB 0x8301ab74 (old: DAT_011d4558)
 int _sprintf_s(char*, unsigned, const char*, ...);
 // Computes lastValue - firstValue, formats it into a message via one of two templates, and passes it to tile38 with a fixed id.
 // @fnv 0x007e71b0
@@ -341,15 +341,15 @@ void TraitMenu::UpdateValueDifferenceMessage()
         int difference = lastValue - firstValue;
         if (difference == 1)
         {
-            _sprintf_s(message, 64, DAT_011d4558.FUN_00403df0(), difference);
-            tile38->Tile_Set_00a01350(0xfc4, message, 1);
-            tile38->FUN_00700320(0xfa3, 1);
+            _sprintf_s(message, 64, sTraitMenuCounterSingular.Setting_String_2(), difference);
+            tile38->Tile_Set_4(0xfc4, message, 1);
+            tile38->Tile_Set_2(0xfa3, 1);
         }
         else
         {
-            _sprintf_s(message, 64, DAT_011d2c10.FUN_00403df0(), difference);
-            tile38->Tile_Set_00a01350(0xfc4, message, 1);
-            tile38->FUN_00700320(0xfa3, 1);
+            _sprintf_s(message, 64, sTraitMenuCounter.Setting_String_2(), difference);
+            tile38->Tile_Set_4(0xfc4, message, 1);
+            tile38->Tile_Set_2(0xfa3, 1);
         }
     }
 }
@@ -358,8 +358,8 @@ struct InputManager
 {
     int GetAxisState();
 };
-extern OSGlobals* DAT_011dea0c;
-extern unsigned int DAT_011db004;
+extern OSGlobals* appMain; // src: XBOX_RETAIL_PDB 0x83077ddc (old: DAT_011dea0c)
+extern unsigned int inext; // src: XBOX_RETAIL_PDB 0x830738c4 (confidence: medium) (old: DAT_011db004)
 bool Interface_Has360Controller();
 float NiAbs_00408820(float);
 unsigned int gm_GetTickCount();
@@ -387,12 +387,12 @@ bool TraitMenu::HandleKey(int aiButton, int afValue)
     {
         int delta = 0;
         int step = 0;
-        delta = DAT_011dea0c->Main_GetControls(0, 10)->GetAxisState();
+        delta = appMain->Main_GetControls(0, 10)->GetAxisState();
         if (NiAbs_00408820((float)delta) <= 8689.0)
             delta = 0;
         if (delta != 0)
             step = delta < 0 ? 1 : -1;
-        if (step != 0 && gm_GetTickCount() > DAT_011db004)
+        if (step != 0 && gm_GetTickCount() > inext)
         {
             Tile* trait = scroll;
             int iValueId = Tile_TextToTrait("_current_value");
@@ -402,28 +402,28 @@ bool TraitMenu::HandleKey(int aiButton, int afValue)
             {
                 trait->SetTraitFloat(Tile_TextToTrait("_SetInCode"), 1.0f);
             }
-            DAT_011db004 = gm_GetTickCount() + (DAT_011db004 ? 50 : 500);
+            inext = gm_GetTickCount() + (inext ? 50 : 500);
         }
         else if (step == 0)
-            DAT_011db004 = 0;
+            inext = 0;
     }
     return handled;
 }
 
-extern PlayerCharacter* DAT_011dea3c;
-extern int DAT_011daf70;
+extern PlayerCharacter* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern int TraitMenu_iUT_TextAlpha; // src: XBOX_RETAIL_PDB 0x83073850 (old: DAT_011daf70)
 extern float DAT_01023cd8;
 extern float DAT_0101e704;
 // @fnv 0x007e7670
-// src: GUESS 0x007e7670 (confidence: low)
-void Tile_UpdateState_007e7670(Tile* pDest, BGSPerk* pPlayer)
+// src: XBOX_RETAIL_PDB 0x825a3490
+void TraitMenu_UpdatePerksFunc(Tile* pDest, BGSPerk* pPlayer)
 {
     float fValue;
-    if (pPlayer->BGSPerk_IsPerkAvailable(DAT_011dea3c) && pPlayer->GetByteAt39() <= DAT_011dea3c->GetLevel())
+    if (pPlayer->BGSPerk_IsPerkAvailable(crt_pPlayer) && pPlayer->GetByteAt39() <= crt_pPlayer->GetLevel())
         fValue = DAT_01023cd8;
     else
         fValue = DAT_0101e704;
-    pDest->Tile_Set(DAT_011daf70, fValue, 1);
+    pDest->Tile_Set(TraitMenu_iUT_TextAlpha, fValue, 1);
 }
 
 struct EffectList
@@ -468,9 +468,9 @@ struct EffectChangeList
     void Clear(bool);
     void Add(EffectChange*);
 };
-extern EffectChangeList g_011daff0;
-extern int DAT_011daf78;
-extern int DAT_011daf5c;
+extern EffectChangeList TraitMenu_PerkEffectList; // src: XBOX_RETAIL_PDB 0x830259a0 (confidence: medium) (old: g_011daff0)
+extern int TraitMenu_iUT_Rank; // src: XBOX_RETAIL_PDB 0x83073858 (old: DAT_011daf78)
+extern int TraitMenu_iUT_Selected; // src: XBOX_RETAIL_PDB 0x8307383c (old: DAT_011daf5c)
 
 // @fnv 0x007e7850
 // pdb: TraitMenu::ApplyPerkEffects | TraitMenu.obj | debug, call graph, high
@@ -479,33 +479,33 @@ extern int DAT_011daf5c;
 void TraitMenu::UpdateEffectChanges(Tile* apTile)
 {
     PerkRankList* item7 = list54.FindItemData(apTile);
-    unsigned char rank4 = (unsigned char)apTile->GetFloat(DAT_011daf78);
+    unsigned char rank4 = (unsigned char)apTile->GetFloat(TraitMenu_iUT_Rank);
     PerkEntry* cur = item7->GetRank(rank4);
     PerkEntry* prev6 = rank4 > 1 ? item7->GetRank(rank4 - 1) : 0;
     if (cur && cur->GetType() == 1)
     {
         EffectList* curEffects = cur->GetEffects();
         EffectList* prevEffects = prev6 ? prev6->GetEffects() : 0;
-        g_011daff0.Clear(true);
+        TraitMenu_PerkEffectList.Clear(true);
         for (EffectNode_traitmenu* node3 = curEffects ? &curEffects->list : 0; node3 && *node3->GetItem();
              node3 = node3->GetNext())
         {
             EffectChange changeVal;
-            int id9 = (*node3->GetItem())->FUN_00403ea0();
+            int id9 = (*node3->GetItem())->EffectItem_GetActorValueIndex();
             changeVal.magnitude = (*node3->GetItem())->GetMagnitude();
             if (id9 == -1)
                 continue;
             for (EffectNode_traitmenu* prevNodeTmp = prevEffects ? &prevEffects->list : 0; prevNodeTmp && *prevNodeTmp->GetItem();
                  prevNodeTmp = prevNodeTmp->GetNext())
             {
-                if ((*prevNodeTmp->GetItem())->FUN_00403ea0() == id9)
+                if ((*prevNodeTmp->GetItem())->EffectItem_GetActorValueIndex() == id9)
                     changeVal.magnitude -= (*prevNodeTmp->GetItem())->GetMagnitude();
             }
-            if (!apTile->IsTraitNonZero(DAT_011daf5c))
+            if (!apTile->IsTraitNonZero(TraitMenu_iUT_Selected))
                 changeVal.magnitude *= -1;
             if ((*node3->GetItem())->GetEffectSetting()->ShouldNegateMagnitude(id9))
                 changeVal.magnitude *= -1;
-            g_011daff0.Add(&changeVal);
+            TraitMenu_PerkEffectList.Add(&changeVal);
         }
     }
 }
@@ -517,9 +517,9 @@ struct ResourceProvider
 ResourceProvider* __cdecl InterfaceManager_GetSingleton();
 TraitMenu* __cdecl Tile_GetMenuByClass(int);
 void __cdecl FNV_Warning(const char*);
-float __stdcall FUN_00a01530(int);
+float __stdcall Tile_GetMaximumDepth(int);
 int __cdecl Tile_TextToTrait(const char*);
-extern Setting DAT_011d2f94, DAT_011d351c, DAT_011d2310, DAT_011d33d8, DAT_011d35c4, DAT_011da034;
+extern Setting iTraitMenuMaxNumTraits, sTraitMenuTitleTextSingular, sTraitMenuTitleText, sReset, sDone, bHideUnavailablePerks; // src: XBOX_RETAIL_PDB 0x8301ab80 (old: DAT_011d2f94)
 struct PerkNode
 {
     BGSPerk** FUN_006815c0();
@@ -529,9 +529,9 @@ struct DataHandlerView
 {
     PerkNode* InterfaceManager_GetHUDEffects();
 };
-extern DataHandlerView* DAT_011c3f2c;
-extern int DAT_011daf64, DAT_011daf68;
-void __cdecl Tile_UpdateState_007e7670(Tile*, void*);
+extern DataHandlerView* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+extern int TraitMenu_iUT_CurrPoints, DAT_011daf68; // src: XBOX_RETAIL_PDB 0x83073844 (old: DAT_011daf64)
+void __cdecl TraitMenu_UpdatePerksFunc(Tile*, void*);
 // Loads trait_menu.xml, builds the trait menu, fills its perk list with eligible perks, sets its labels and counts, and returns the menu tile or 0 on failure.
 // @fnv 0x007e6990
 // src: XBOX_PDB 0x007e6990
@@ -544,57 +544,57 @@ Tile* __cdecl TraitMenu_Create()
     if (oldMenu)
         delete oldMenu;
     Tile* manager = root->CombatController_GetCombatState("Data\\Menus\\trait_menu.xml")->Tile_ReadFile();
-    DAT_011daf74 = (int)manager->GetMenu();
-    if (DAT_011daf74 && ((TraitMenu*)DAT_011daf74)->GetClass() == TraitMenu_GetMenuID_0())
+    TraitMenu_pMe = (int)manager->GetMenu();
+    if (TraitMenu_pMe && ((TraitMenu*)TraitMenu_pMe)->GetClass() == TraitMenu_GetMenuID_0())
     {
-        ((TraitMenu*)DAT_011daf74)->FUN_00a1dc70((TileMenu*)manager, false);
-        if (!((TraitMenu*)DAT_011daf74)->HasAllNineTiles())
+        ((TraitMenu*)TraitMenu_pMe)->Menu_SetMenuTile((TileMenu*)manager, false);
+        if (!((TraitMenu*)TraitMenu_pMe)->HasAllNineTiles())
         {
             FNV_Warning("MENUS: Trait Menu Creation Failed... Are your menu and art resources up to date?");
             return 0;
         }
         if (manager->FUN_00a011b0(4007) == 6006.0 || manager->FUN_00a011b0(4007) == 102.0)
-            manager->Tile_Set(4013, FUN_00a01530(1));
-        int count = *DAT_011d2f94.Int();
-        ((TraitMenu*)DAT_011daf74)->selected = 0;
-        ((TraitMenu*)DAT_011daf74)->count = count;
+            manager->Tile_Set(4013, Tile_GetMaximumDepth(1));
+        int count = *iTraitMenuMaxNumTraits.Int();
+        ((TraitMenu*)TraitMenu_pMe)->selected = 0;
+        ((TraitMenu*)TraitMenu_pMe)->count = count;
         char text[64];
         if (count == 1)
-            _sprintf_s(text, 64, DAT_011d351c.String(), count);
+            _sprintf_s(text, 64, sTraitMenuTitleTextSingular.String(), count);
         else
-            _sprintf_s(text, 64, DAT_011d2310.String(), count);
-        ((TraitMenu*)DAT_011daf74)->tile28->Set(4036, text, true);
-        ((TraitMenu*)DAT_011daf74)->tile3c->Set(4036, DAT_011d33d8.String(), true);
-        ((TraitMenu*)DAT_011daf74)->tile40->Set(Tile_TextToTrait("_Title"), DAT_011d35c4.String(), true);
-        for (PerkNode* node = DAT_011c3f2c->InterfaceManager_GetHUDEffects(); node && *node->FUN_006815c0(); node = node->FUN_00726070())
+            _sprintf_s(text, 64, sTraitMenuTitleText.String(), count);
+        ((TraitMenu*)TraitMenu_pMe)->tile28->Set(4036, text, true);
+        ((TraitMenu*)TraitMenu_pMe)->tile3c->Set(4036, sReset.String(), true);
+        ((TraitMenu*)TraitMenu_pMe)->tile40->Set(Tile_TextToTrait("_Title"), sDone.String(), true);
+        for (PerkNode* node = pDataHandler->InterfaceManager_GetHUDEffects(); node && *node->FUN_006815c0(); node = node->FUN_00726070())
         {
             BGSPerk* perk = *node->FUN_006815c0();
             if (perk->Level() > 0 && g_thePlayer->GetPerkRank(perk, false) < perk->BGSPerk_GetNumRanks() &&
                 perk->GetByteAtOffset56() && perk->IsPerkAttainable(g_thePlayer) && perk->CheckPlayerConditions())
             {
                 bool valid = true;
-                if (*DAT_011da034.Bool())
+                if (*bHideUnavailablePerks.Bool())
                 {
                     if (!perk->BGSPerk_IsPerkAvailable(g_thePlayer) || perk->Level() > g_thePlayer->GetLevel())
                         valid = false;
                 }
                 if (valid)
-                    ((TraitMenu*)DAT_011daf74)->perks.AddTail(perk);
+                    ((TraitMenu*)TraitMenu_pMe)->perks.AddTail(perk);
             }
         }
-        ((TraitMenu*)DAT_011daf74)->PopulatePerkList();
-        ((TraitMenu*)DAT_011daf74)->FUN_00726070()->Set(DAT_011daf64, ((TraitMenu*)DAT_011daf74)->selected);
-        ((TraitMenu*)DAT_011daf74)->FUN_00726070()->Set(DAT_011daf68, ((TraitMenu*)DAT_011daf74)->count);
-        ((TraitMenu*)DAT_011daf74)->UpdateValueDifferenceMessage();
-        ((TraitMenu*)DAT_011daf74)->box.Traverse(Tile_UpdateState_007e7670, 0, 0x7fffffff);
-        ((TraitMenu*)DAT_011daf74)->box.Sort(Trait_CompareForSorting);
-        ((TraitMenu*)DAT_011daf74)->box.UpdateScrollTile(true);
+        ((TraitMenu*)TraitMenu_pMe)->PopulatePerkList();
+        ((TraitMenu*)TraitMenu_pMe)->FUN_00726070()->Set(TraitMenu_iUT_CurrPoints, ((TraitMenu*)TraitMenu_pMe)->selected);
+        ((TraitMenu*)TraitMenu_pMe)->FUN_00726070()->Set(DAT_011daf68, ((TraitMenu*)TraitMenu_pMe)->count);
+        ((TraitMenu*)TraitMenu_pMe)->UpdateValueDifferenceMessage();
+        ((TraitMenu*)TraitMenu_pMe)->box.Traverse(TraitMenu_UpdatePerksFunc, 0, 0x7fffffff);
+        ((TraitMenu*)TraitMenu_pMe)->box.Sort(Trait_CompareForSorting);
+        ((TraitMenu*)TraitMenu_pMe)->box.UpdateScrollTile(true);
         return manager;
     }
     else
     {
-        if (DAT_011daf74 && ((TraitMenu*)DAT_011daf74)->FUN_00726070())
-            delete (TraitMenu*)DAT_011daf74;
+        if (TraitMenu_pMe && ((TraitMenu*)TraitMenu_pMe)->FUN_00726070())
+            delete (TraitMenu*)TraitMenu_pMe;
     }
     return 0;
 }
@@ -634,11 +634,11 @@ void TraitMenu::UpdatePerkTile(int aiID, Tile* apTarget)
     }
 }
 
-extern int DAT_011daf70;
-extern int DAT_011daf64;
+extern int TraitMenu_iUT_TextAlpha; // src: XBOX_RETAIL_PDB 0x83073850 (old: DAT_011daf70)
+extern int TraitMenu_iUT_CurrPoints; // src: XBOX_RETAIL_PDB 0x83073844 (old: DAT_011daf64)
 void __cdecl Interface_PlayMenuSound(int);
 void __cdecl TraitMenu_Close();
-void __cdecl Tile_ClearTraitAndUpdateEffectChanges(Tile* apTile);
+void __cdecl TraitMenu_ResetPerksFunc(Tile* apTile);
 
 // Handles tile actions by ID: toggles perk selection and refreshes the tile, or resets the selection and traverses the list.
 // @fnv 0x007e7280
@@ -654,13 +654,13 @@ void TraitMenu::HandleTileAction(int aiID, Tile* apTarget)
             kList.Deselect(apTarget);
             RefreshTile(apTarget);
         }
-        else if (apTarget->GetFloat(DAT_011daf70) == 255.0 && iNumSelected < iMaxSelected)
+        else if (apTarget->GetFloat(TraitMenu_iUT_TextAlpha) == 255.0 && iNumSelected < iMaxSelected)
         {
             kList.Select(apTarget);
             RefreshTile(apTarget);
         }
         iNumSelected = kList.GetSelectedCount();
-        GetTile()->Set(DAT_011daf64, iNumSelected);
+        GetTile()->Set(TraitMenu_iUT_CurrPoints, iNumSelected);
         UpdatePerkList();
         break;
     case 6:
@@ -669,8 +669,8 @@ void TraitMenu::HandleTileAction(int aiID, Tile* apTarget)
     case 5:
         Interface_PlayMenuSound(1);
         iNumSelected = 0;
-        GetTile()->Set(DAT_011daf64, iNumSelected);
-        kList.Traverse(Tile_ClearTraitAndUpdateEffectChanges, 0, 0x7fffffff);
+        GetTile()->Set(TraitMenu_iUT_CurrPoints, iNumSelected);
+        kList.Traverse(TraitMenu_ResetPerksFunc, 0, 0x7fffffff);
         UpdatePerkList();
         break;
     }

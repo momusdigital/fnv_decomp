@@ -46,13 +46,13 @@ struct FUN_00824080_Class
 {
     bool IsFlag200Set();
 };
-struct FUN_00827200_class
+struct hkQuaternion_View2 // src: XBOX_RETAIL_PDB 0x829b6020 (old: FUN_00827200_class)
 {
     void __thiscall _ref_006815c0();
     void __thiscall FUN_00cb26e0(int);
-    FUN_00827200_class* __thiscall hkQuaternion_hkQuaternion(int a);
+    hkQuaternion_View2* __thiscall hkQuaternion_hkQuaternion(int a);
 };
-extern int DAT_0107ca44;
+extern int NiTPointerMap_vftable_10; // src: EXE 0x0107ca44 (old: DAT_0107ca44)
 void __cdecl InitArray(int);
 struct FUN_0082ee80_class
 {
@@ -60,7 +60,7 @@ struct FUN_0082ee80_class
     void InitArray(int);
     FUN_0082ee80_class* InitializeWithGlobal(int a);
 };
-extern "C" void* DAT_0107cb6c;
+extern "C" void* CAsyncStream_vftable; // src: EXE 0x0107cb6c (old: DAT_0107cb6c)
 struct FUN_0082f140_class
 {
     void SetVirtualTable_0082f140();
@@ -74,7 +74,7 @@ void __fastcall NiCriticalSection_Lock(void*);
 struct FUN_0082f520Class
 {
     void* p;
-    void* __thiscall ProcessAndReturnValue_0082f520(void* v);
+    void* __thiscall CAutoLock_Constructor(void* v);
 };
 struct FUN_00831e00_class
 {
@@ -85,20 +85,20 @@ struct FUN_00831f40_Class
 {
     void ReceiveConnection_Thunk(int a, int b);
 };
-struct FUN_008321c0_Class
+struct FalloutRadio_FORadioStation // src: XBOX_DEBUG_PDB 0x82b572d8 (old: FUN_008321c0_Class)
 {
     int m_kPointA;
     int m_kPointB;
     int m_iThirdValue;
     int m_iFourthElementInteger;
-    void FUN_00836030();
-    void ForwardCall_008321c0();
+    void FalloutRadio_StationState_Destructor();
+    void FalloutRadio_FORadioStation_Destructor();
 };
-struct FUN_00836240
+struct FalloutRadio_StationState_View5 // src: XBOX_RETAIL_PDB 0x825e59e0 (old: FUN_00836240)
 {
     void LoadGame(BGSLoadFormBuffer*);
 };
-struct FUN_00836630
+struct FalloutRadio_FORadioStation_View6 // src: XBOX_DEBUG_PDB 0x82b5c540 (old: FUN_00836630)
 {
     void FalloutRadio_FORadioStation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
@@ -106,9 +106,9 @@ extern int DAT_011a1888[];
 extern int DAT_011dd87c[];
 int __cdecl ImpactMixer_GetMaterialSoundName(int index);
 extern "C" void __cdecl ImpactMixer_InitFootsteps();
-extern unsigned char DAT_011dd85c;
+extern unsigned char ImpactMixer_bFootStepInitialized; // src: XBOX_RETAIL_PDB 0x83076a94 (old: DAT_011dd85c)
 void ResetFootstepSounds();
-extern "C" void* DAT_0107d9c4;
+extern "C" void* NiTPointerMap_vftable_11; // src: EXE 0x0107d9c4 (old: DAT_0107d9c4)
 struct FUN_0083b5e0_class
 {
     void* m_ptr;
@@ -119,30 +119,30 @@ struct S7010
 {
     unsigned int Length();
 };
-struct FUN_0083dea0_class
+struct TESTopic_View23 // src: XBOX_DEBUG_PDB 0x82b66a08 (old: FUN_0083dea0_class)
 {
     unsigned int TESTopic_HasDummyPrompt();
 };
 extern "C" void* __cdecl _NiFreeAlias(void*);
 extern void* DAT_0107ca64;
-struct FUN_0082efb0
+struct NiTMapBase_View186 // src: XBOX_DEBUG_PDB 0x82b53330 (old: FUN_0082efb0)
 {
-    void SetVtableAndProcessState_0082efb0();
+    void NiTMapBase_Destructor_25();
 };
-struct FUN_00438690
+struct BSSimpleArray_View13 // src: XBOX_DEBUG_PDB 0x824f3b68 (old: FUN_00438690)
 {
-    ~FUN_00438690();
+    ~BSSimpleArray_View13();
 };
-struct FUN_00822630
+struct BSSimpleArray_View406 // src: XBOX_DEBUG_PDB 0x82b40568 (old: FUN_00822630)
 {
-    ~FUN_00822630();
+    ~BSSimpleArray_View406();
 };
-struct FUN_008224b0_Class
+struct BSWeightedRandom_View // src: XBOX_RETAIL_PDB 0x825d5a28 (old: FUN_008224b0_Class)
 {
-    FUN_00822630 a;
+    BSSimpleArray_View406 a;
     int pad[3];
-    FUN_00438690 b;
-    ~FUN_008224b0_Class();
+    BSSimpleArray_View13 b;
+    ~BSWeightedRandom_View();
 };
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
@@ -156,9 +156,9 @@ struct FUN_00831f80_class
     void __thiscall SetVtableAndProcessState_00831fb0();
     void* __thiscall FUN_00831f80(unsigned int flags);
 };
-extern int DAT_0107cd54;
-extern int DAT_0107cd6c;
-extern int DAT_0107cdac;
+extern int CBSAReader_vftable_10; // src: EXE 0x0107cd54 (old: DAT_0107cd54)
+extern int CBSAReader_vftable_c; // src: EXE 0x0107cd6c (old: DAT_0107cd6c)
+extern int CBSAReader_vftable; // src: EXE 0x0107cdac (old: DAT_0107cdac)
 extern "C" void __fastcall FUN_009fdc10(void*);
 struct FUN_00831fb0_class
 {
@@ -179,38 +179,38 @@ struct FUN_00837280_Class
     char RadioConvTask_GetFileIndex();
 };
 void __cdecl Deallocate(void*);
-struct FUN_0083b740_Class
+struct NiTMapBase_View50 // src: XBOX_DEBUG_PDB 0x82b63348 (old: FUN_0083b740_Class)
 {
-    void* __thiscall FUN_0083b740(unsigned int flags);
-    void __thiscall SetVtableAndProcessState_0083b710();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall NiTMapBase_Destructor_26();
 };
-struct FUN_0083b770
+struct ImpactMixer_IMPACT_HANDLE // src: XBOX_DEBUG_PDB 0x82b63448 (old: FUN_0083b770)
 {
     BSSoundHandle a;
     BSSoundHandle b;
-    FUN_0083b770();
+    ImpactMixer_IMPACT_HANDLE();
 };
 // pdb: class Date, size 0x4 (here 0x1), 2 members
 struct Date
 {
     ~Date();
 };
-struct FUN_0083b7d0
+struct ImpactMixer_IMPACT_HANDLE_View // src: XBOX_DEBUG_PDB 0x82b63480 (old: FUN_0083b7d0)
 {
     Date a;
     int b;
     int c;
     Date d;
-    ~FUN_0083b7d0();
+    ~ImpactMixer_IMPACT_HANDLE_View();
 };
 void __cdecl Deallocate(void*);
-struct FUN_0083c750_class
+struct DialogueResponse_View // src: XBOX_DEBUG_PDB 0x82b648d8 (old: FUN_0083c750_class)
 {
-    void __thiscall FUN_0083c750();
-    void* __thiscall FUN_0083c720(unsigned int flags);
+    void __thiscall DialogueResponse_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 TESForm* __cdecl ref_004839c0(TESForm* p);
-struct FUN_0083d0d0_Class
+struct DialogueItem_View6 // src: XBOX_RETAIL_PDB 0x825ece20 (old: FUN_0083d0d0_Class)
 {
     void RefreshObjectRef(int a);
 };
@@ -226,7 +226,7 @@ struct G2
 {
     void AddHead(WeatherEntry**);
 };
-struct FUN_00824290_class
+struct MagicTarget_View14 // src: XBOX_RETAIL_PDB 0x825d8550 (old: FUN_00824290_class)
 {
     void __thiscall AddWeatherEntry(int a, int b, int c);
 };
@@ -241,7 +241,7 @@ struct SndItem
 int __fastcall FNV_GetFormType(TESForm*);
 struct ContNode
 {
-    SndItem** ref_006815c0();
+    SndItem** NiPoint3_Constructor();
 };
 bool __fastcall FUN_008256d0(ContNode*);
 ContNode* __fastcall FUN_00726070(ContNode*);
@@ -262,7 +262,7 @@ struct S_00836470
 };
 void* __cdecl operator new(unsigned int);
 TESForm* __cdecl GetFormByID(unsigned int formID);
-struct FUN_0083d1e0
+struct DialogueResponse_View2 // src: XBOX_DEBUG_PDB 0x82b65b58 (old: FUN_0083d1e0)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -275,14 +275,14 @@ struct FUN_0083d1e0
     unsigned int unk20;
     unsigned int unk24;
     unsigned int unk28;
-    FUN_0083d1e0();
+    DialogueResponse_View2();
     void DialogueResponse_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 struct DialogueResponseList
 {
-    FUN_0083d1e0* item;
+    DialogueResponse_View2* item;
     DialogueResponseList* next;
-    void AddTail(FUN_0083d1e0* const& data);
+    void AddTail(DialogueResponse_View2* const& data);
 };
 struct DialogueItem_shell
 {
@@ -292,37 +292,37 @@ struct DialogueItem_shell
     TESTopic* topic;
     TESQuest* quest;
     unsigned int speaker;
-    FUN_0083d1e0* GetResponseByIndex(short id);
-    void FUN_0083c8a0(FUN_0083d1e0* response);
+    DialogueResponse_View2* GetResponseByIndex(short id);
+    void DialogueItem_SetCurrentResponse(DialogueResponse_View2* response);
     void DialogueItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 struct ListX
 {
     ~ListX();
 };
-struct FUN_00836030_class
+struct FalloutRadio_StationState_View4 // src: XBOX_DEBUG_PDB 0x82b5bdf0 (old: FUN_00836030_class)
 {
     Q* a;
     Q* b;
     int pad[4];
     ListX c;
-    ~FUN_00836030_class();
+    ~FalloutRadio_StationState_View4();
 };
-struct FUN_00822a40_Class
+struct MagicTarget_View9 // src: XBOX_DEBUG_PDB 0x82b42168 (old: FUN_00822a40_Class)
 {
     int* vtbl;
     unsigned char flag4;
     unsigned char flag5;
     SL sl;
 
-    FUN_00822a40_Class();
+    MagicTarget_View9();
 };
-extern int DAT_0107bc28;
-struct FUN_0080d930
+extern int MagicTarget_vftable; // src: EXE 0x0107bc28 (old: DAT_0107bc28)
+struct AssociatedItemEffect_View // src: XBOX_DEBUG_PDB 0x82b1d6d0 (old: FUN_0080d930)
 {
-    ~FUN_0080d930();
+    ~AssociatedItemEffect_View();
 };
-struct FUN_00825740 : FUN_0080d930
+struct FUN_00825740 : AssociatedItemEffect_View
 {
     ~FUN_00825740();
 };
@@ -344,46 +344,46 @@ struct BCaster_S
     BCaster_S();
     ~BCaster_S();
 };
-extern int DAT_0107be2c;
-extern int DAT_0107be80;
+extern int NonActorMagicCaster_vftable_c; // src: EXE 0x0107be2c (old: DAT_0107be2c)
+extern int NonActorMagicCaster_vftable; // src: EXE 0x0107be80 (old: DAT_0107be80)
 extern int _data_011c16bc;
-struct FUN_00825a10 : BE
+struct NonActorMagicCaster_View4 : BE // src: XBOX_RETAIL_PDB 0x825d9ff8 (old: FUN_00825a10)
 {
     BCaster_S m_caster;
     int m_18;
     int m_1c;
     int m_20;
 
-    FUN_00825a10();
+    NonActorMagicCaster_View4();
 };
-extern int DAT_0107bf1c;
+extern int OpenEffect_vftable; // src: EXE 0x0107bf1c (old: DAT_0107bf1c)
 struct MagicCaster;
 struct MagicItem;
 struct EffectItem;
-struct FUN_008260b0 : ActiveEffect
+struct OpenEffect : ActiveEffect // src: EXE 0x0107bf1c (old: FUN_008260b0)
 {
-    FUN_008260b0(MagicCaster* caster, MagicItem* item, EffectItem* effect);
+    OpenEffect(MagicCaster* caster, MagicItem* item, EffectItem* effect);
 };
-struct FUN_0082b370
+struct TurnUndeadEffect_View2 // src: EXE 0x0107c53c (old: FUN_0082b370)
 {
     unsigned char _pad[0x4c];
-    FUN_0082b370(int a, int b, int c);
+    TurnUndeadEffect_View2(int a, int b, int c);
 };
-FUN_0082b370* CreateFUN0082b370(int a, int b, int c);
-struct FUN_0082cf80
+TurnUndeadEffect_View2* CreateFUN0082b370(int a, int b, int c);
+struct VampirismEffect_View // src: XBOX_DEBUG_PDB 0x82b504c0 (old: FUN_0082cf80)
 {
     unsigned char m_data[0x48];
-    __fastcall FUN_0082cf80(int, int, int);
+    __fastcall VampirismEffect_View(int, int, int);
 };
 void* __cdecl VampirismEffect_Instantiate(int apCaster, int apSpell, int apEffect);
-struct GlobalObject_0082ee80
+struct NiTPointerMap_View3 // src: XBOX_RETAIL_PDB 0x825e1c80 (old: GlobalObject_0082ee80)
 {
-    ~GlobalObject_0082ee80();
-    GlobalObject_0082ee80* __thiscall FUN_0082eeb0(unsigned int flags);
+    ~NiTPointerMap_View3();
+    NiTPointerMap_View3* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_0082efb0_Ext : FUN_0082efb0
+struct NiTMapBase_View187 : NiTMapBase_View186 // src: XBOX_RETAIL_PDB 0x825e1c10 (old: FUN_0082efb0_Ext)
 {
-    FUN_0082efb0* FUN_0082efe0(unsigned int flags);
+    NiTMapBase_View186* NiTMapBase_ScalarDeletingDestructor_46(unsigned int flags);
 };
 struct FUN_0082f160_class : public FUN_0082f140_class
 {
@@ -392,8 +392,8 @@ struct FUN_0082f160_class : public FUN_0082f140_class
 void __cdecl Deallocate(void*);
 struct FUN_0082f260_class
 {
-    void __thiscall FUN_0082f260();
-    void* __thiscall FUN_0082f210(unsigned int flags);
+    void __thiscall CBSAStream_Destructor();
+    void* __thiscall CBSAStream_ScalarDeletingDestructor(unsigned int flags);
 };
 struct FUN_00831de0_Class
 {
@@ -402,21 +402,21 @@ struct FUN_00831de0_Class
     int ForwardToMember();
 };
 typedef void(__stdcall* FUN_00831eb0_callback)(void*, int, int);
-void __stdcall BSSimpleList_UpdateState_00831eb0(void* object, int a, int b);
+void __stdcall CBaseFilter_QueryInterface(void* object, int a, int b);
 struct FUN_00831ee0_class
 {
     virtual void FUN_00831ee0_virtual0();
     virtual void __stdcall FUN_00831ee0_virtual1();
 };
-void __stdcall Object_UpdateFields_00831ee0(void* p);
-struct GlobalObject_0083b5e0
+void __stdcall CBaseFilter_AddRef(void* p);
+struct NiTPointerMap_View // src: XBOX_RETAIL_PDB 0x825ec1c0 (old: GlobalObject_0083b5e0)
 {
-    ~GlobalObject_0083b5e0();
-    void* __thiscall FUN_0083b610(unsigned int flags);
+    ~NiTPointerMap_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-TESForm* __cdecl _ref_004839c0(unsigned int formID);
-struct FUN_0083d740_Class
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int formID);
+struct DialogueResponse_View8 // src: XBOX_DEBUG_PDB 0x82b66178 (old: FUN_0083d740_Class)
 {
     void __thiscall DialogueResponse_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
@@ -424,9 +424,9 @@ struct Str6a70
 {
     Str6a70& __thiscall operator=(char const*);
 };
-TESForm* __cdecl _ref_004839c0(unsigned int formID);
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int formID);
 extern void* _DAT_01183028;
-struct FUN_0083fbe0_Class
+struct MenuTopic_View7 // src: XBOX_DEBUG_PDB 0x82b69020 (old: FUN_0083fbe0_Class)
 {
     void __thiscall ExtraInfoGeneralTopic_Data_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
@@ -482,21 +482,21 @@ struct FnvSimpleArrayInt
     FnvSimpleArrayInt();
     ~FnvSimpleArrayInt();
 };
-struct FUN_00822440_Class
+struct BSWeightedRandom // src: XBOX_DEBUG_PDB 0x82b3ff20 (old: FUN_00822440_Class)
 {
     FnvSimpleArrayPtr m_arrPtr;  // +0x00
     FnvSimpleArrayInt m_arrInt;  // +0x10
     int m_unk20;                 // +0x20
-    FUN_00822440_Class();
-    ~FUN_00822440_Class();
+    BSWeightedRandom();
+    ~BSWeightedRandom();
 };
-struct PrimaryBase_b5774
+struct BSExtraData_View19 // src: XBOX_DEBUG_PDB 0x824b8720 (old: PrimaryBase_b5774)
 {
-    virtual ~PrimaryBase_b5774();
+    virtual ~BSExtraData_View19();
     unsigned int unk04;
     unsigned int unk08;
 };
-struct SecondaryBase_b5774
+struct MagicCaster_View17 // src: XBOX_RETAIL_PDB 0x825cb788 (old: SecondaryBase_b5774)
 {
     virtual void Vslot00()
     {}
@@ -504,39 +504,39 @@ struct SecondaryBase_b5774
     unsigned int unk08;
     unsigned int unk0C;
     unsigned int unk10;
-    ~SecondaryBase_b5774();
+    ~MagicCaster_View17();
 };
-struct GlobalMgr_b5774
+struct TESDataHandler_View21 // src: XBOX_DEBUG_PDB 0x824d12e0 (old: GlobalMgr_b5774)
 {
     bool TESDataHandler_GetClearingData();
 };
-extern GlobalMgr_b5774* DAT_011c3f2c;
-struct Holder_b5774
+extern TESDataHandler_View21* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+struct TESObjectREFR_View227 // src: XBOX_RETAIL_PDB 0x8238cd48 (old: Holder_b5774)
 {
     void Release();
 };
-class FUN_00825b60 : public PrimaryBase_b5774, public SecondaryBase_b5774
+class NonActorMagicCaster_View2 : public BSExtraData_View19, public MagicCaster_View17 // src: XBOX_DEBUG_PDB 0x82b46c28 (old: FUN_00825b60)
 {
   public:
-    Holder_b5774* m_20;
-    virtual ~FUN_00825b60();
+    TESObjectREFR_View227* m_20;
+    virtual ~NonActorMagicCaster_View2();
     void Cleanup();
 };
-struct S_00825ea0_A
+struct BSExtraData_View20 // src: XBOX_DEBUG_PDB 0x824b86a0 (old: S_00825ea0_A)
 {
     unsigned char unk04;
     int unk08;
-    S_00825ea0_A(unsigned char c);
-    virtual ~S_00825ea0_A();
+    BSExtraData_View20(unsigned char c);
+    virtual ~BSExtraData_View20();
 };
-struct S_00825ea0_B
+struct MagicTarget_View20 // src: XBOX_DEBUG_PDB 0x82b42168 (old: S_00825ea0_B)
 {
     unsigned char unk04;
     unsigned char unk05;
     int unk08;
     int unk0c;
-    S_00825ea0_B();
-    virtual ~S_00825ea0_B();
+    MagicTarget_View20();
+    virtual ~MagicTarget_View20();
 };
 struct S_00825ea0_P
 {
@@ -544,12 +544,12 @@ struct S_00825ea0_P
     int unk04;
     S_00825ea0_P();
 };
-struct FUN_00825ea0 : S_00825ea0_A, S_00825ea0_B
+struct NonActorMagicTarget_View : BSExtraData_View20, MagicTarget_View20 // src: XBOX_RETAIL_PDB 0x825da4f0 (old: FUN_00825ea0)
 {
     int unk1c;
     S_00825ea0_P unk20;
-    FUN_00825ea0();
-    virtual ~FUN_00825ea0();
+    NonActorMagicTarget_View();
+    virtual ~NonActorMagicTarget_View();
 };
 struct DataHandler
 {
@@ -559,17 +559,17 @@ extern DataHandler* g_dataHandler;
 int strcpy_s(char* dest, unsigned int size, const char* src);
 unsigned int __cdecl SoundFlagsToAudioFlags(unsigned int flags);
 bool GetSoundPathAndFlags(unsigned int formID, char* path, unsigned int* flags, TESSound** outSound);
-struct Base_82efb0
+struct NiTMapBase_View88 // src: XBOX_DEBUG_PDB 0x82b53330 (old: Base_82efb0)
 {
-    virtual ~Base_82efb0();
+    virtual ~NiTMapBase_View88();
 };
-struct FUN_0082ef50 : public Base_82efb0
+struct NiTPointerMap_View24 : public NiTMapBase_View88 // src: XBOX_DEBUG_PDB 0x82b532f0 (old: FUN_0082ef50)
 {
     void RemoveAll();
-    virtual ~FUN_0082ef50();
+    virtual ~NiTPointerMap_View24();
 };
-extern "C" void __cdecl FUN_00406d30(char*, unsigned int, const char*);
-extern "C" void* __cdecl FUN_00afdf20(const char*, int, int, int);
+extern "C" void __cdecl BSstrcpy(char*, unsigned int, const char*);
+extern "C" void* __cdecl FileFinder_GetFile(const char*, int, int, int);
 struct FNVHandle
 {
     virtual ~FNVHandle();
@@ -594,14 +594,14 @@ struct FUN_0044fae0
     unsigned int state1c;
     unsigned int state20;
 };
-struct FUN_0082f010 : FUN_0082f240
+struct CBSAStream_View : FUN_0082f240 // src: EXE 0x0107cb4c (old: FUN_0082f010)
 {
     char path[0x104];
     FNVHandle* handle;
     FUN_0044fae0 lock;
     unsigned __int64 counter;
-    FUN_0082f010(const char* pathName);
-    virtual ~FUN_0082f010();
+    CBSAStream_View(const char* pathName);
+    virtual ~CBSAStream_View();
 };
 extern int DAT_010a2480;
 struct ProbeTarget
@@ -787,15 +787,15 @@ struct ArchiveStream
     __int64 pos;
     int CBSAStream_Read(void* buffer, unsigned int count, int unused, unsigned int* bytesRead);
 };
-// FUN_0082f6c0 @ 0x0082f6c0 (size 150)
+// FAMThread_View @ 0x0082f6c0 (size 150)
 // Base-object destructor of a thread-like class: clears the "running" flag bit,
 // signals the object at +0x34, waits for the worker thread to leave, closes its
 // handle, then runs the base class destructor.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 void __cdecl BSSleep(int auiMSec);
-struct FUN_00aa63c0
+struct BSThread_View2 // src: EXE 0x010a27d4 (old: FUN_00aa63c0)
 {
-    virtual ~FUN_00aa63c0();
+    virtual ~BSThread_View2();
     int unk04;
     int unk08;
     int unk0C;
@@ -808,7 +808,7 @@ struct FUN_00aa63c0
     int unk28;
     int unk2C;
 };
-struct FUN_0082f6c0 : FUN_00aa63c0
+struct FAMThread_View : BSThread_View2 // src: XBOX_RETAIL_PDB 0x825e2338 (confidence: medium) (old: FUN_0082f6c0)
 {
     void* unk30;
     int unk34;
@@ -816,10 +816,10 @@ struct FUN_0082f6c0 : FUN_00aa63c0
     unsigned int unk3C;
 
     void CopyAndSleep(void* arg);
-    virtual ~FUN_0082f6c0();
+    virtual ~FAMThread_View();
 };
-extern unsigned int DAT_011dd1f4;
-void __cdecl FormHeapFreeAndLog_00401030(unsigned int p);
+extern unsigned int s_thread; // src: XBOX_RETAIL_PDB 0x8307622c (confidence: medium) (old: DAT_011dd1f4)
+void __cdecl OperatorDelete(unsigned int p);
 struct FUN_0082f9c0_obj
 {
     virtual int unk00(int a);
@@ -834,7 +834,7 @@ struct Entry
     void* f18;
     unsigned int f1c;
     float f20;
-    bool __thiscall FUN_00ad8ce0();
+    bool __thiscall BSSoundHandle_IsValid();
 };
 struct BSAudioShell
 {
@@ -1059,13 +1059,13 @@ struct ProcResult
 };
 struct Cell
 {
-    bool __thiscall FUN_00425fd0();
-    bool __thiscall FUN_00454b10();
+    bool __thiscall TESObjectCELL_GetInterior();
+    bool __thiscall TESObjectCELL_GetFakeExterior();
 };
 struct Player
 {
     Cell* __thiscall FUN_008d6f30();
-    VObj148* __thiscall FUN_008d8520();
+    VObj148* __thiscall BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct ListObj
 {
@@ -1073,26 +1073,26 @@ struct ListObj
 };
 struct SettingObj
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Setting_Float_2();
 };
 bool __cdecl ImpactMixer_GetGunshotsInitialized();
 bool __fastcall PlayerCharacter_IsActually3rdPerson(void* p);
 void* __cdecl BSAudio_QInstance();
 unsigned int __cdecl Cmd_GetSessionTime_Execute();
 bool __cdecl FUN_0082eca0(void* snd, NiPoint3 pos, float v);
-extern Player* DAT_011dea3c;
+extern Player* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern NiPoint3 DAT_011f426c;
 extern const float DAT_01016970;
-extern SettingObj DAT_011dd008;
-extern SettingObj DAT_011dd034;
-extern SettingObj DAT_011dd0ac;
-extern SettingObj DAT_011dcff4;
+extern SettingObj FalloutAudio_fWeaponInteriorNearVolumeMod; // src: XBOX_RETAIL_PDB 0x83027a1c (old: DAT_011dd008)
+extern SettingObj FalloutAudio_fWeaponInteriorFarVolumeMod; // src: XBOX_RETAIL_PDB 0x83027a34 (old: DAT_011dd034)
+extern SettingObj FalloutAudio_fWeaponInteriorNearAttenuationMod; // src: XBOX_RETAIL_PDB 0x83027a28 (old: DAT_011dd0ac)
+extern SettingObj FalloutAudio_fWeaponInteriorFarAttenuationMod; // src: XBOX_RETAIL_PDB 0x83027a40 (old: DAT_011dcff4)
 extern Entry DAT_011dd9e8[20];
 void __cdecl ImpactMixer_PlayGunshot(Weap* a0, VObj1d0* a1, ListObj* aOriginNode, bool abPlayer);
-class B3B6B0MapBase
+class NiTMapBase_View5 // src: XBOX_DEBUG_PDB 0x82b63348 (old: B3B6B0MapBase)
 {
   public:
-    virtual ~B3B6B0MapBase();
+    virtual ~NiTMapBase_View5();
 
     void RemoveAll();
 
@@ -1100,10 +1100,10 @@ class B3B6B0MapBase
     void** m_ppkHashTable;
     unsigned int m_uiCount;
 };
-class FUN_0083b6b0 : public B3B6B0MapBase
+class NiTPointerMap_View55 : public NiTMapBase_View5 // src: XBOX_DEBUG_PDB 0x82b63308 (old: FUN_0083b6b0)
 {
   public:
-    virtual ~FUN_0083b6b0();
+    virtual ~NiTPointerMap_View55();
 };
 struct FUN_0083da30_cls
 {
@@ -1134,8 +1134,8 @@ struct EffectCollection
     unsigned int FUN_0044ddc0();
     EffectHandle* BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
 };
-float BSMAX_00404010(float, float);
-struct FUN_008216c0_shell
+float BSMAX_2(float, float);
+struct MagicShaderHitEffect_View6 // src: XBOX_RETAIL_PDB 0x825d5610 (old: FUN_008216c0_shell)
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
     bool reset;
@@ -1150,9 +1150,9 @@ struct FUN_008216c0_shell
 #include "../../include/MobileObjectProcessArray.h"
 struct ProcessRegistry
 {
-    MobileObjectProcessArray* FUN_00717e50();
+    MobileObjectProcessArray* FOHUDEffectManager_GetPacker();
 };
-extern ProcessRegistry DAT_011e0e80;
+extern ProcessRegistry ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 extern Actor* g_thePlayer;
 struct CasterUpdate : BE, BCaster_S
 {
@@ -1160,7 +1160,7 @@ struct CasterUpdate : BE, BCaster_S
 };
 unsigned int __cdecl GetFlagMask(unsigned int auiFlags);
 unsigned int __cdecl ApplySoundFormToGameSound(BSSoundHandle* apSound, void* apForm, unsigned int* apFlags);
-class Thread82F
+class TESAnimGroup_View9 // src: XBOX_DEBUG_PDB 0x82bef558 (old: Thread82F)
 {
   public:
     virtual void vfn00();
@@ -1245,7 +1245,7 @@ class Stream82F
     int unk0FC;
     int unk100;
     int unk104;
-    Thread82F* m_pBackgroundLoadThread;
+    TESAnimGroup_View9* m_pBackgroundLoadThread;
     int unk10C;
     int unk110;
     int unk114;
@@ -1582,11 +1582,11 @@ void __cdecl AudPrint(const char* fmt, ...);
 int __cdecl AudStrStr(char* s, const char* sub);
 float __cdecl AudTargetVolume(int type, float value);
 float __cdecl AudToDecibel(float value);
-extern AudSetting DAT_011dcfd4;
+extern AudSetting FalloutAudio_iMusicSynchOverride; // src: XBOX_RETAIL_PDB 0x83027a58 (old: DAT_011dcfd4)
 extern int DAT_011dd370;
 extern double DAT_01032980;
-extern void* DAT_011dd3b0;
-extern unsigned char DAT_011dd312;
+extern void* FalloutAudioMedia_hUpdate; // src: XBOX_RETAIL_PDB 0x830765f4 (confidence: medium) (old: DAT_011dd3b0)
+extern unsigned char FalloutAudioMedia_bMediaMenuPaused; // src: XBOX_RETAIL_PDB 0x8307655a (old: DAT_011dd312)
 extern AudGuid DAT_0107cae8;
 extern AudGuid DAT_0107caf8;
 extern AudGuid DAT_0107cb18;
@@ -1600,8 +1600,8 @@ extern float DAT_011dd300;
 extern float DAT_011dd304;
 extern float DAT_011dd308;
 extern float DAT_011dd30c;
-extern char DAT_011dd310;
-extern int DAT_011dd314;
+extern char FalloutAudioMedia_cMediaAFlags; // src: XBOX_RETAIL_PDB 0x83076558 (old: DAT_011dd310)
+extern int FalloutAudioMedia_eMediaAType; // src: XBOX_RETAIL_PDB 0x8307655c (old: DAT_011dd314)
 extern unsigned int DAT_011dd318;
 extern unsigned int DAT_011dd31c;
 extern unsigned int DAT_011dd320;
@@ -1609,14 +1609,14 @@ extern unsigned int DAT_011dd324;
 extern unsigned int DAT_011dd328;
 extern unsigned int DAT_011dd32c;
 extern unsigned int DAT_011dd330;
-extern int DAT_011dd334;
+extern int FalloutAudioMedia_uiMediaAID; // src: XBOX_RETAIL_PDB 0x8307657c (old: DAT_011dd334)
 extern char DAT_011dd0f0[];
 extern float DAT_011dd338;
 extern float DAT_011dd33c;
 extern float DAT_011dd340;
 extern float DAT_011dd344;
-extern char DAT_011dd311;
-extern int DAT_011dd348;
+extern char FalloutAudioMedia_cMediaBFlags; // src: XBOX_RETAIL_PDB 0x83076559 (old: DAT_011dd311)
+extern int FalloutAudioMedia_eMediaBType; // src: XBOX_RETAIL_PDB 0x83076590 (old: DAT_011dd348)
 extern unsigned int DAT_011dd34c;
 extern unsigned int DAT_011dd350;
 extern unsigned int DAT_011dd354;
@@ -1624,7 +1624,7 @@ extern unsigned int DAT_011dd358;
 extern unsigned int DAT_011dd35c;
 extern unsigned int DAT_011dd360;
 extern unsigned int DAT_011dd364;
-extern int DAT_011dd368;
+extern int FalloutAudioMedia_uiMediaBID; // src: XBOX_RETAIL_PDB 0x830765b0 (old: DAT_011dd368)
 extern char DAT_011dd1f8[];
 int __cdecl FalloutAudioMedia_ThreadProc(int* input);
 struct FUN_00831f10_Target

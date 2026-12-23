@@ -54,10 +54,10 @@ bool BGSMoviePlayer::IsDeviceReady()
 // pdb: BGSMoviePlayer::UnmuteAudio | BGSMoviePlayer.obj | retail, vtable slot, high
 void BGSMoviePlayer::EndMoviePlayback()
 {
-    if (DAT_011de714 && BSAudio_QInstance()->TESRegionData_GetPriority())
+    if (BGSMoviePlayer_bAudioThreading && BSAudio_QInstance()->TESRegionData_GetPriority())
     {
         BSAudio_QInstance()->SetUseMultipleThreads(false);
-        DAT_011de714 = 0;
+        BGSMoviePlayer_bAudioThreading = 0;
     }
     BSAudio_QInstance()->UnPauseWorldSounds();
 }
@@ -89,12 +89,12 @@ void BGSMoviePlayer::BeginMoviePlayback()
     if (!BSAudio_QInstance()->TESRegionData_GetPriority())
     {
         BSAudio_QInstance()->SetUseMultipleThreads(true);
-        DAT_011de714 = 1;
+        BGSMoviePlayer_bAudioThreading = 1;
     }
     BSAudio_QInstance()->BSAudio_PauseWorldSounds();
     if (!BSAudio_QInstance()->TESRegionData_GetPriority())
     {
-        DAT_011de714 = 0;
+        BGSMoviePlayer_bAudioThreading = 0;
         BSAudio_QInstance()->Update(true);
         BSAudio_QInstance()->Update(true);
     }
@@ -108,7 +108,7 @@ bool BGSMoviePlayer::UpdateMoviePlayback(bool abAllowInterruption)
 {
     int deviceStatus;
 
-    if (!FUN_00ec1840(abAllowInterruption))
+    if (!MoviePlayer_CheckContinuePlaying(abAllowInterruption))
         return false;
 
     deviceStatus = NiXenonRenderer_GetRenderer()->NiXenonRenderer_GetD3DDevice()->TestCooperativeLevel();
@@ -122,7 +122,7 @@ bool BGSMoviePlayer::UpdateMoviePlayback(bool abAllowInterruption)
         if (wheel->Controls_GetUserAction(5, true) || wheel->Controls_GetUserAction(0x1c, true))
         {
             if (MoviePlayer_GetPlayingSequence())
-                FUN_00ec29b0();
+                MoviePlayer_StopSequence();
             wheel->Controls_UpdateValues();
             return false;
         }
@@ -160,35 +160,36 @@ void __thiscall BGSMoviePlayer::PauseMusic()
 void _Deallocate(void*);
 // Calls FUN_00867180, then deallocates this if the low bit of flags is set, and returns this.
 // @fnv 0x00867150
+// src: XBOX_RETAIL_PDB 0x8260e2e0
 // pdb: BGSMoviePlayer::`scalar deleting destructor' | BGSMoviePlayer.obj | retail, vtable slot, high
-void* __thiscall BGSMoviePlayer::FUN_00867150(unsigned int flags)
+void* __thiscall BGSMoviePlayer::BGSMoviePlayer_ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_00867180();
+    BGSMoviePlayer_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-void __cdecl ResetThreadFlags(void);
+void __cdecl FalloutAudioMedia_MediaUnPause(void);
 // @fnv 0x00867280
 // src: XBOX_PDB 0x00867280
 // pdb: BGSMoviePlayer::UnPauseMusic | BGSMoviePlayer.obj | debug, upstream name already matches, high
 void __thiscall BGSMoviePlayer::UnPauseMusic()
 {
-    ResetThreadFlags();
+    FalloutAudioMedia_MediaUnPause();
 }
 
-extern int DAT_01082564;
-struct FUN_00ec15e0_shell
+extern int BGSMoviePlayer_vftable; // src: EXE 0x01082564 (old: DAT_01082564)
+struct MoviePlayer_View8 // src: XBOX_RETAIL_PDB 0x82849318 (old: FUN_00ec15e0_shell)
 {
-    void __thiscall FUN_00ec15e0();
+    void __thiscall MoviePlayer_Destructor();
 };
 
 // @fnv 0x00867180
-// src: GUESS 0x00867180 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82bb3860
 // pdb: BGSMoviePlayer::~BGSMoviePlayer | BGSMoviePlayer.obj | debug, object-file gap fill, medium
-void __thiscall BGSMoviePlayer::UpdateFields_00867180()
+void __thiscall BGSMoviePlayer::BGSMoviePlayer_Destructor()
 {
-    *(void**)this = &DAT_01082564;
-    ((FUN_00ec15e0_shell*)this)->FUN_00ec15e0();
+    *(void**)this = &BGSMoviePlayer_vftable;
+    ((MoviePlayer_View8*)this)->MoviePlayer_Destructor();
 }

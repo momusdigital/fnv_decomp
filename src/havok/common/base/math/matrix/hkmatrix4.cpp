@@ -124,8 +124,8 @@ void hkMatrix4::MultiplyInPlace(const hkMatrix4& b)
 
 // Copies four __m128 rows from source into rows, then forces the fourth component of each row to 0,0,0,1.
 // @fnv 0x00de90f0
-// src: GUESS 0x00de90f0 (confidence: medium)
-void __fastcall hkMatrix4_CopyMatrixWithAffineFourthComponents(hkMatrix4* matrix, void*, const __m128* source)
+// src: XBOX_RETAIL_PDB 0x82aee738
+void __fastcall hkMatrix4_set(hkMatrix4* matrix, void*, const __m128* source)
 {
     __m128* rows = reinterpret_cast<__m128*>(matrix);
     rows[0] = source[0];
@@ -139,13 +139,13 @@ void __fastcall hkMatrix4_CopyMatrixWithAffineFourthComponents(hkMatrix4* matrix
     pfValues[15] = 1.0f;
 }
 
-struct CB20B0_Class
+struct hkTransform_View2 // src: XBOX_DEBUG_PDB 0x83355810 (old: CB20B0_Class)
 {
     void hkTransform_set4x4ColumnMajor(void* p);
 };
 // @fnv 0x00de9130
 // src: GUESS 0x00de9130 (confidence: medium)
-void __fastcall hkTransform_Set4x4ColumnMajor_Thunk(hkMatrix4* matrix, void*, CB20B0_Class* dst)
+void __fastcall hkTransform_Set4x4ColumnMajor_Thunk(hkMatrix4* matrix, void*, hkTransform_View2* dst)
 {
     dst->hkTransform_set4x4ColumnMajor(matrix);
 }
@@ -159,7 +159,7 @@ void __fastcall hkMatrix4_CopyColumnsAndApplyValue(hkMatrix4* matrix, void*, con
     matrix->m_col1.m_vComponents = apRows[1];
     matrix->m_col2.m_vComponents = apRows[2];
     matrix->m_col3.m_vComponents = apRows[3];
-    matrix->UpdateState_00de8910(value);
+    matrix->hkMatrix4_invert(value);
 }
 
 struct SourceBlockCDF
@@ -189,7 +189,7 @@ struct TargetBlockCDF
 {
     void hkMatrix3_setMul(SourceBlockCDF* aTb, int bTc);
 };
-struct FUN_00cdf230_cls
+struct hkpRagdollConstraintData_View8 // src: XBOX_RETAIL_PDB 0x829b9740 (old: FUN_00cdf230_cls)
 {
     int unk00;
     int unk04;
@@ -221,7 +221,7 @@ struct FUN_00cdf230_cls
 };
 // @fnv 0x00cdf230
 // src: HAVOK_LIB 0x00cdf230
-void FUN_00cdf230_cls::hkpRagdollConstraintData_setTarget(int iArg)
+void hkpRagdollConstraintData_View8::hkpRagdollConstraintData_setTarget(int iArg)
 {
     m_kRoomNode.hkMatrix3_setMul(&m_kSource, iArg);
 }
@@ -246,7 +246,7 @@ const hkMatrix4* __fastcall Add(hkMatrix4* matrix, void*, const hkMatrix4* other
 extern float DAT_0104da4c;
 
 // src: GUESS 0x00de8910 (confidence: low)
-__declspec(noinline) void __fastcall UpdateState_00de8910(hkMatrix4* matrix, float s)
+__declspec(noinline) void __fastcall hkMatrix4_invert(hkMatrix4* matrix, float s)
 {
     matrix->m_col0.x = s;
     unsigned u = (unsigned)(int)s;
@@ -264,7 +264,7 @@ void __fastcall hkMatrix4_MultiplyByAdjustedMatrix(hkMatrix4* matrix, void*, hkM
     *(__m128*)&matTmp.m_col2 = *(const __m128*)&src->m_col2;
     *(__m128*)&matTmp.m_col3 = *(const __m128*)&src->m_col3;
 
-    UpdateState_00de8910(&matTmp, DAT_0104da4c);
+    hkMatrix4_invert(&matTmp, DAT_0104da4c);
 
     matrix->hkMatrix4_setMul(*dst, matTmp);
 }

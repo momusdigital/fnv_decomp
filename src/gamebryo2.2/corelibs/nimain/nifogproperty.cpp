@@ -27,7 +27,7 @@ void NiFogProperty__SDMShutdown()
 
 extern NiColor DAT_011f4998;
 extern int DAT_011f499c;
-extern int DAT_011f49a0;
+extern int NiColor_BLACK; // src: XBOX_RETAIL_PDB 0x831060bc (confidence: medium) (old: DAT_011f49a0)
 inline NiColor::NiColor(float red, float green, float blue) : r(red), g(green), b(blue)
 {}
 
@@ -96,7 +96,7 @@ struct FogPropertyRoutines
     }
     void* Clone(int arg);
     bool IsEqual(NiFogProperty* other);
-    void LoadPropertyData(NiStream* kStream);
+    void NiFogProperty_LoadBinary(NiStream* kStream);
     void GetViewerStrings(struct ViewerStrings* pkStrings);
     void SaveBinary(NiStream& stream);
 };
@@ -197,7 +197,7 @@ bool __thiscall FogPropertyRoutines::IsEqual(NiFogProperty* other)
                     NiPlane* color = reinterpret_cast<NiPlane*>(&self->m_kColor);
                     const NiPlane* otherColor = reinterpret_cast<const NiPlane*>(&other->m_kColor);
 
-                    if (!color->FUN_00439090(otherColor))
+                    if (!color->NiPoint3_OperatorNotEquals(otherColor))
                         return true;
                 }
             }
@@ -218,17 +218,18 @@ struct PropertyFlagWord
         value = retained;
     }
 };
-void __stdcall FUN_00a5d7f0(NiStream*);
+void __stdcall NiProperty_LoadBinary(NiStream*);
 // Loads property flags and extra data from the stream based on version, then loads the sub-object at offset 0x20.
 // @fnv 0x00a9a150
+// src: XBOX_RETAIL_PDB 0x82c30398
 // pdb: NiFogProperty::LoadBinary | NiFogProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: bFog, eFunc
-void FogPropertyRoutines::LoadPropertyData(NiStream* kStream)
+void FogPropertyRoutines::NiFogProperty_LoadBinary(NiStream* kStream)
 {
     NiFogProperty* self = reinterpret_cast<NiFogProperty*>(this);
     NiStream* original = kStream;
-    FUN_00a5d7f0(original);
+    NiProperty_LoadBinary(original);
     if (original->m_uiNifFileVersion < 0x0a000102)
     {
         unsigned raw = original->m_usNiPropertyFlags;

@@ -25,6 +25,6 @@ public:
     unsigned int ItemsInList();
 };
 
-void __fastcall FUN_004056d0(void*);
+void __fastcall EffectItemList_Save(void*);
 extern "C" void* memset(void*, int, size_t);
 int Warning(const char*, ...);

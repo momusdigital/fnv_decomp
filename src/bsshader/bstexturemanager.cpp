@@ -28,7 +28,7 @@ void SetWaterTintRecord(int index, WaterTintRecord_bstexturemanager tint)
 }
 
 // FUN_004a0dd0: thiscall, one stack arg; calls a flag lookup, then virtual slot 100 with the arg.
-class FUN_004a0dd0_cls
+class NiRenderer_View2 // src: XBOX_DEBUG_PDB 0x825c2108 (old: FUN_004a0dd0_cls)
 {
   public:
     virtual void vfn_0();
@@ -141,7 +141,7 @@ class FUN_004a0dd0_cls
 // src: COMMUNITY 0x004a0dd0
 // pdb: NiXenonRenderer::SetScreenSpaceCameraData | BGSDecalManager.obj | debug, unique string literal, high
 // pdb params: pkPort
-void FUN_004a0dd0_cls::NiRenderer_SetScreenSpaceCameraData(int pkPort)
+void NiRenderer_View2::NiRenderer_SetScreenSpaceCameraData(int pkPort)
 {
     if (LookupFlag("SetScreenSpaceCameraData", 1) == 0)
     {
@@ -325,10 +325,10 @@ template <class T, class TAlloc> inline void NiTArray<T, TAlloc>::RemoveAll()
         m_usESize = 0;
     }
 
-class StubBaseC5DB90
+class NiNode_View52 // src: XBOX_RETAIL_PDB 0x82bf4728 (old: StubBaseC5DB90)
 {
   public:
-    virtual ~StubBaseC5DB90();
+    virtual ~NiNode_View52();
     int unk04;
     int unk08;
     int unk0c;
@@ -373,7 +373,7 @@ class StubBaseC5DB90
     int unka8;
 };
 
-class FUN_00c5db90 : public StubBaseC5DB90
+class BSMasterParticleSystem_View6 : public NiNode_View52 // src: EXE 0x010c2fb4 (old: FUN_00c5db90)
 {
   public:
     StubPtrList<StubRefObj> m_kList;
@@ -383,13 +383,14 @@ class FUN_00c5db90 : public StubBaseC5DB90
     int unkc4;
     int unkc8;
     NiTArray<NiParticles*, NiTMallocInterface<NiParticles*> > m_kArray;
-    virtual ~FUN_00c5db90();
+    virtual ~BSMasterParticleSystem_View6();
 };
 
 // Resets unkc0 to 0, then removes all items from m_kList and clears m_kArray.
 // @fnv 0x00c5db90
+// src: XBOX_RETAIL_PDB 0x82866e00
 // pdb: BSMasterParticleSystem::~BSMasterParticleSystem | BSMasterParticleSystem.obj | debug, call graph, medium
-FUN_00c5db90::~FUN_00c5db90()
+BSMasterParticleSystem_View6::~BSMasterParticleSystem_View6()
 {
     unkc0 = 0;
     m_kList.RemoveAll();

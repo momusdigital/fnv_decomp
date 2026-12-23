@@ -160,7 +160,7 @@ void (_Fake_FUN_004a7090::*const _force_FUN_004a7090)() = &_Fake_FUN_004a7090::f
 // @fnv 0x004a7090
 void _Fake_FUN_004a7090::f()
 {
-    reinterpret_cast<NiObject*>(this)->FUN_00a5d3d0();
+    reinterpret_cast<NiObject*>(this)->NiRefObject_Destructor();
 }
 
 
@@ -170,15 +170,16 @@ struct FUN_004a7090
     int b;
     ~FUN_004a7090();
 };
-struct FUN_0051d1c0 : public FUN_004a7090
+struct BSShaderTextureSet_View3 : public FUN_004a7090 // src: XBOX_RETAIL_PDB 0x82342b60 (old: FUN_0051d1c0)
 {
     ::BSStringT<char> textures[6];
-    ~FUN_0051d1c0();
+    ~BSShaderTextureSet_View3();
 };
 // Destructor for the texture set: destroys the six ::BSStringT<char> texture entries and the base object.
 // @fnv 0x0051d1c0
+// src: XBOX_RETAIL_PDB 0x82342b60
 // pdb: BSShaderTextureSet::~BSShaderTextureSet | TESObjectTREE.obj | debug, call graph, medium
-FUN_0051d1c0::~FUN_0051d1c0()
+BSShaderTextureSet_View3::~BSShaderTextureSet_View3()
 {}
 
 struct FUN_0051b830_shell
@@ -209,14 +210,14 @@ void FUN_0051b950_shell::DestroySubobject_0051b950()
 struct NiPoint2_shell : NiPoint2
 {
     bool HasEqualFloatPair(const NiPoint2&) const;
-    bool ForwardCall_0051c330(const NiPoint2& other) const;
+    bool NiPoint2_OperatorNotEquals(const NiPoint2& other) const;
 };
 
 // @fnv 0x0051c330
-// src: GUESS 0x0051c330 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82680500
 // pdb: NiPoint2::operator!= | TESObjectTREE.obj | debug, call graph, medium
 // pdb params: pt
-bool NiPoint2_shell::ForwardCall_0051c330(const NiPoint2& other) const
+bool NiPoint2_shell::NiPoint2_OperatorNotEquals(const NiPoint2& other) const
 {
     return !HasEqualFloatPair(other);
 }
@@ -247,16 +248,16 @@ const char* const* FUN_0051d1b0_shell::GetArg1Ptr()
 
 void __cdecl Deallocate(void*);
 
-struct FUN_0051d400_shell
+struct TREE_BILLBOARD_DATA // src: XBOX_DEBUG_PDB 0x824fe570 (old: FUN_0051d400_shell)
 {
-    void __thiscall ReleaseStorage_0051d400();
+    void __thiscall TREE_BILLBOARD_DATA_Destructor();
 };
 
 // Frees the two pointers stored at offsets 0x14 and 0x18 of this object via Deallocate.
 // @fnv 0x0051d400
-// src: GUESS 0x0051d400 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82681860
 // pdb: TREE_BILLBOARD_DATA::~TREE_BILLBOARD_DATA | TESObjectTREE.obj | debug, object-file run extension, low
-void __thiscall FUN_0051d400_shell::ReleaseStorage_0051d400()
+void __thiscall TREE_BILLBOARD_DATA::TREE_BILLBOARD_DATA_Destructor()
 {
     void* p2 = *(void**)((char*)this + 0x14);
     Deallocate(p2);
@@ -266,17 +267,17 @@ void __thiscall FUN_0051d400_shell::ReleaseStorage_0051d400()
 
 
 
-struct GlobalObject_0045cf30 : Setting
+struct SettingT_View : Setting // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
 };
 
-extern GlobalObject_0045cf30 g_011d5ce8;
+extern SettingT_View BSTreeManager_bEnableTrees; // src: XBOX_RETAIL_PDB 0x8301dd1c (old: g_011d5ce8)
 
 // @fnv 0x0051d740
 // pdb: BSTreeManager::CanTreesLoad | TESObjectTREE.obj | debug, call graph, medium
 unsigned char GetFirstProcessListByte()
 {
-    return g_011d5ce8.FUN_00408d60()[0];
+    return BSTreeManager_bEnableTrees.Setting_Bool()[0];
 }
 
 struct FUN_006447b0_shell
@@ -337,21 +338,22 @@ void FUN_0051b8c0_shell::SkyShaderProperty_SetBlendValue(float value)
     *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x84) = value;
 }
 
-extern int DAT_0102be94;
+extern int TESIconTree_vftable; // src: EXE 0x0102be94 (old: DAT_0102be94)
 
-struct FUN_0051b970_shell : TESTexture1024
+struct TESIconTree_View : TESTexture1024 // src: EXE 0x0102be94 (old: FUN_0051b970_shell)
 {
-    FUN_0051b970_shell();
+    TESIconTree_View();
 };
 
 // @fnv 0x0051b970
+// src: XBOX_DEBUG_PDB 0x8267f768
 // pdb: TESIconTree::TESIconTree | TESObjectTREE.obj | debug, call graph, medium
-FUN_0051b970_shell::FUN_0051b970_shell()
+TESIconTree_View::TESIconTree_View()
 {}
 
 extern unsigned int __cdecl DialogueRandom(void);
 
-struct FUN_0051c360_shell
+struct TESObjectTREE_View5 // src: XBOX_RETAIL_PDB 0x82341e30 (old: FUN_0051c360_shell)
 {
     unsigned int TESObjectTREE_GetRandomSeed();
 };
@@ -361,7 +363,7 @@ struct FUN_0051c360_shell
 // src: COMMUNITY 0x0051c360
 // pdb: TESObjectTREE::GetRandomSeed | TESObjectTREE.obj | retail, upstream name already matches, high
 // pdb locals: ival, isize
-unsigned int FUN_0051c360_shell::TESObjectTREE_GetRandomSeed()
+unsigned int TESObjectTREE_View5::TESObjectTREE_GetRandomSeed()
 {
     unsigned int index = reinterpret_cast<NiTPrimitiveArray<unsigned int>*>(reinterpret_cast<char*>(this) + 0x5c)->GetSize();
     if (!index)
@@ -378,7 +380,7 @@ struct FUN_004a7090
 
 extern "C" void _delete(void* p, unsigned int size);
 
-struct FUN_0051d220_shell : FUN_004a7090
+struct BSTextureSet_View3 : FUN_004a7090 // src: XBOX_RETAIL_PDB 0x823417e0 (old: FUN_0051d220_shell)
 {
     void* DestroyAndFree(unsigned int flags);
 };
@@ -386,7 +388,7 @@ struct FUN_0051d220_shell : FUN_004a7090
 // Calls the base destructor, then frees this with _delete when bit 0 of flags is set, and returns this.
 // @fnv 0x0051d220
 // pdb: BSTextureSet::`scalar deleting destructor' | TESObjectTREE.obj | retail, vtable slot, high
-void* FUN_0051d220_shell::DestroyAndFree(unsigned int flags)
+void* BSTextureSet_View3::DestroyAndFree(unsigned int flags)
 {
     this->FUN_004a7090::~FUN_004a7090();
     if (flags & 1)
@@ -429,18 +431,19 @@ void FUN_0051b8a0_shell::TESObjectTREE_SetShadowRadius(float afValue)
     *(int*)((char*)this + 0x80) = (int)afValue;
 }
 
-struct S_0051b900
+struct TESObjectTREE_View2 // src: XBOX_RETAIL_PDB 0x82342590 (old: S_0051b900)
 {
-    void FUN_0051b9d0();
-    void* FUN_0051b900(unsigned int);
+    void TESObjectTREE_Destructor();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_0051b9d0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls TESObjectTREE_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0051b900
+// src: XBOX_RETAIL_PDB 0x82342590
 // pdb: TESObjectTREE::`scalar deleting destructor' | TESObjectTREE.obj | retail, vtable slot, high
-void* S_0051b900::FUN_0051b900(unsigned int flags)
+void* TESObjectTREE_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_0051b9d0();
+    this->TESObjectTREE_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -466,7 +469,7 @@ void __cdecl _delete(void*, unsigned int);
 // pdb: NiBillboardNode::`scalar deleting destructor' | TESObjectTREE.obj | retail, vtable slot, high
 void* NiBillboardNode::Destroy(unsigned int flags)
 {
-    this->ForwardCall_0051cfe0();
+    this->NiBillboardNode_Destructor();
     if (flags & 1)
         _delete(this, 0xB4);
     return this;
@@ -500,36 +503,36 @@ unsigned char Holder::FindIndex(unsigned int aiIndex)
 }  // namespace fnv_0051ba90
 
 namespace fnv_0051b6e0 {
-struct FUN_0050f7a0
+struct TESBoundTreeObject_View2 // src: XBOX_DEBUG_PDB 0x8266e428 (old: FUN_0050f7a0)
 {
-    FUN_0050f7a0();
-    virtual ~FUN_0050f7a0();
+    TESBoundTreeObject_View2();
+    virtual ~TESBoundTreeObject_View2();
     char pad[0x2c];
 };
-struct FUN_0051b930
+struct TESModelTree_View // src: EXE 0x0102be70 (old: FUN_0051b930)
 {
-    FUN_0051b930();
-    virtual ~FUN_0051b930();
+    TESModelTree_View();
+    virtual ~TESModelTree_View();
     char pad[0x14];
 };
-struct FUN_0051b970_shell
+struct TESIconTree_View // src: EXE 0x0102be94 (old: FUN_0051b970_shell)
 {
-    FUN_0051b970_shell();
-    virtual ~FUN_0051b970_shell();
+    TESIconTree_View();
+    virtual ~TESIconTree_View();
     char pad[0x8];
 };
 struct B006815c0 : public NiPoint2
 {
     B006815c0();
 };
-extern const float g_011c3ec0_arg1;
+extern const float fLODFadeOutMultActors_arg1;
 extern const float runtimeFloatSettingDefault696;
-extern const float g_011c3d00_arg1;
-extern NiPoint2 DAT_011f4980;
+extern const float fFadeInThreshold_arg1;
+extern NiPoint2 NiPoint2_ZERO; // src: XBOX_RETAIL_PDB 0x83106010 (old: DAT_011f4980)
 
-struct FUN_0051b6e0 : public FUN_0050f7a0,
-                      public FUN_0051b930,
-                      public FUN_0051b970_shell,
+struct TESObjectTREE_View3 : public TESBoundTreeObject_View2, // src: XBOX_RETAIL_PDB 0x82342488 (old: FUN_0051b6e0)
+                      public TESModelTree_View,
+                      public TESIconTree_View,
                       public BGSDestructibleObjectForm
 {
     NiTPrimitiveArray<unsigned int> m5c;
@@ -542,24 +545,25 @@ struct FUN_0051b6e0 : public FUN_0050f7a0,
     float f84;
     float f88;
     B006815c0 p8c;
-    FUN_0051b6e0();
-    virtual ~FUN_0051b6e0();
+    TESObjectTREE_View3();
+    virtual ~TESObjectTREE_View3();
 };
 
 // @fnv 0x0051b6e0
+// src: XBOX_RETAIL_PDB 0x82342488
 // pdb: TESObjectTREE::TESObjectTREE | TESObjectTREE.obj | retail, call graph, medium
-FUN_0051b6e0::FUN_0051b6e0() : m5c(0, 1)
+TESObjectTREE_View3::TESObjectTREE_View3() : m5c(0, 1)
 {
     reinterpret_cast<TESForm*>(this)->SetFormType(static_cast<ENUM_FORM_ID>(0x25));
-    f6c = g_011c3ec0_arg1;
+    f6c = fLODFadeOutMultActors_arg1;
     f70 = 5.0f;
     f74 = runtimeFloatSettingDefault696;
     f78 = 0.5f;
-    f7c = g_011c3d00_arg1;
+    f7c = fFadeInThreshold_arg1;
     f84 = 1.0f;
     f88 = 1.0f;
     u80 = 0x80;
-    static_cast<NiPoint2&>(p8c) = DAT_011f4980;
+    static_cast<NiPoint2&>(p8c) = NiPoint2_ZERO;
 }
 }  // namespace fnv_0051b6e0
 
@@ -941,25 +945,25 @@ unsigned int FUN_0051baf0_shell::GetEntryByIndex(unsigned char index)
 }
 }  // namespace fnv_0051baf0
 
-struct Struct_004b0680
+struct BSAnimNoteReceiver_BSAnimNoteReceiverType // src: XBOX_DEBUG_PDB 0x825dcf80 (confidence: medium) (old: Struct_004b0680)
 {
     void* m0;
     void* m4;
-    Struct_004b0680(float* a, float* b);
+    BSAnimNoteReceiver_BSAnimNoteReceiverType(float* a, float* b);
 };
 struct SoundListView
 {
     void AddTail(char* const& item);
     void CombatWorldStateList_AddWorldState(float* aeState, float* aiValue);
 };
-// Allocates a Struct_004b0680 from the two float pointers and appends it to the list via AddTail.
+// Allocates a BSAnimNoteReceiver_BSAnimNoteReceiverType from the two float pointers and appends it to the list via AddTail.
 // @fnv 0x009aa2b0
 // src: XBOX_DEBUG_PDB 0x009aa2b0
 // pdb: CombatWorldStateList::AddWorldState | CombatWorldState.obj | debug, call graph (shared callers), high
 // pdb params: aeState, aiValue
 void SoundListView::CombatWorldStateList_AddWorldState(float* aeState, float* aiValue)
 {
-    char* item = (char*)new Struct_004b0680(aeState, aiValue);
+    char* item = (char*)new BSAnimNoteReceiver_BSAnimNoteReceiverType(aeState, aiValue);
     AddTail(item);
 }
 
@@ -971,7 +975,7 @@ struct FUN_005e79a0_t
 
 struct NiPoint2_shell
 {
-    bool ForwardCall_0051c330(NiPoint2 const&) const;
+    bool NiPoint2_OperatorNotEquals(NiPoint2 const&) const;
 };
 
 struct FUN_0051c220_vtable
@@ -1078,7 +1082,7 @@ struct FUN_0051c220_vtable
     virtual const void* get_value() = 0;
 };
 
-struct FUN_0051c220_shell : TESObjectTREE
+struct TESObjectTREE_View4 : TESObjectTREE // src: XBOX_RETAIL_PDB 0x82341cf0 (old: FUN_0051c220_shell)
 {
     bool IsNotEqual(TESForm*);
 };
@@ -1087,7 +1091,7 @@ struct FUN_0051c220_shell : TESObjectTREE
 // pdb: TESObjectTREE::Compare | TESObjectTREE.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, isize, i
-bool FUN_0051c220_shell::IsNotEqual(TESForm* apCompare)
+bool TESObjectTREE_View4::IsNotEqual(TESForm* apCompare)
 {
     TESObjectTREE* i = dynamic_cast<TESObjectTREE*>(apCompare);
     if (!i)
@@ -1098,7 +1102,7 @@ bool FUN_0051c220_shell::IsNotEqual(TESForm* apCompare)
         return true;
 
     if (reinterpret_cast<NiPoint2_shell*>(reinterpret_cast<char*>(this) + 0x8c)
-            ->ForwardCall_0051c330(*reinterpret_cast<NiPoint2 const*>(reinterpret_cast<const char*>(i) + 0x8c)))
+            ->NiPoint2_OperatorNotEquals(*reinterpret_cast<NiPoint2 const*>(reinterpret_cast<const char*>(i) + 0x8c)))
         return true;
 
     unsigned int isize = reinterpret_cast<NiTPrimitiveArray<unsigned int>*>(reinterpret_cast<char*>(this) + 0x5c)->GetSize();
@@ -1170,21 +1174,22 @@ struct SpawnedBase
     SpawnedBase();
 };
 
-struct FUN_0051b930 : SpawnedBase
+struct TESModelTree_View : SpawnedBase // src: EXE 0x0102be70 (old: FUN_0051b930)
 {
     virtual void v00();
 
-    FUN_0051b930();
+    TESModelTree_View();
 };
 
 // @fnv 0x0051b930
+// src: XBOX_DEBUG_PDB 0x8267f728
 // pdb: TESModelTree::TESModelTree | TESObjectTREE.obj | debug, call graph, high
-FUN_0051b930::FUN_0051b930() : SpawnedBase()
+TESModelTree_View::TESModelTree_View() : SpawnedBase()
 {}
 
 // FUN_0051b9b0 - TESTexture1024::TESTexture1024()
 // Runs the base TESTexture constructor, then installs the class vtable pointer.
-extern int DAT_0102beb4;  // vtable of TESTexture1024
+extern int TESTexture1024_vftable;  // vtable of TESTexture1024
 
 class TESTextureBase
 {
@@ -1193,23 +1198,24 @@ class TESTextureBase
     TESTextureBase();  // out-of-line base constructor
 };
 
-class FUN_0051b9b0_cls : public TESTextureBase
+class TESTexture1024_View : public TESTextureBase // src: XBOX_DEBUG_PDB 0x8267f818 (confidence: medium) (old: FUN_0051b9b0_cls)
 {
   public:
-    FUN_0051b9b0_cls();
+    TESTexture1024_View();
 };
 
 // @fnv 0x0051b9b0
-FUN_0051b9b0_cls::FUN_0051b9b0_cls() : TESTextureBase()
+// src: XBOX_DEBUG_PDB 0x8267f818 (confidence: medium)
+TESTexture1024_View::TESTexture1024_View() : TESTextureBase()
 {
-    m_pVTable = &DAT_0102beb4;
+    m_pVTable = &TESTexture1024_vftable;
 }
 
 extern double DAT_01012060;
 extern double DAT_010179e0;
 extern double DAT_0102c188;
 
-struct FUN_0051d250_Class
+struct TESObjectTREE_View7 // src: XBOX_RETAIL_PDB 0x82341838 (old: FUN_0051d250_Class)
 {
     int unk00;
     int unk04;
@@ -1257,7 +1263,7 @@ struct FUN_0051d250_Class
 // src: XBOX_PDB 0x0051d250
 // pdb: TREE_BILLBOARD_DATA::TREE_BILLBOARD_DATA | TESObjectTREE.obj | retail, object-file run extension, low
 // pdb params: apTree, aiCellChunk, aiCellKey, apInstancedNode, aiArraySize, apLocArray, apColorArray
-bool __thiscall FUN_0051d250_Class::TESObjectTREE_IsLargeEnoughForDistantLOD()
+bool __thiscall TESObjectTREE_View7::TESObjectTREE_IsLargeEnoughForDistantLOD()
 {
     if ((this->unk8C > DAT_01012060 && this->unk8C <= DAT_010179e0) ||
         (this->unk90 > DAT_01012060 && this->unk90 <= DAT_0102c188))
@@ -1268,7 +1274,7 @@ bool __thiscall FUN_0051d250_Class::TESObjectTREE_IsLargeEnoughForDistantLOD()
     return true;
 }
 
-class BS9AA340Item
+class BSStringT_View34 // src: XBOX_DEBUG_PDB 0x824a1420 (old: BS9AA340Item)
 {
   public:
     int GetOwner();
@@ -1278,9 +1284,9 @@ class BS9AA340Item
 class BS9AA340List
 {
   public:
-    BS9AA340Item** GetItem();
+    BSStringT_View34** GetItem();
     BS9AA340List* GetNext();
-    void RemoveItem(BS9AA340Item** ppkItem);
+    void RemoveItem(BSStringT_View34** ppkItem);
     void CombatWorldStateList_RemoveWorldState(int aeState);
 };
 
@@ -1295,7 +1301,7 @@ void BS9AA340List::CombatWorldStateList_RemoveWorldState(int aeState)
     BS9AA340List* pkNode = this;
     while (pkNode)
     {
-        BS9AA340Item* pkItem = *pkNode->GetItem();
+        BSStringT_View34* pkItem = *pkNode->GetItem();
         if (pkItem && pkItem->GetOwner() == aeState)
         {
             pkNode->RemoveItem(&pkItem);
@@ -1306,20 +1312,20 @@ void BS9AA340List::CombatWorldStateList_RemoveWorldState(int aeState)
     }
 }
 
-struct FUN_004891d0_shell
+struct BSSendSceneGraphCommand_View3 // src: XBOX_DEBUG_PDB 0x8329ff50 (old: FUN_004891d0_shell)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     void WriteToBuffer(unsigned int, unsigned int);
 };
-struct FUN_0048e370_obj
+struct TESTexture_View6 // src: XBOX_DEBUG_PDB 0x825a5ce0 (old: FUN_0048e370_obj)
 {
     int unk00, unk04, unk08;
     void TESTexture_Save(unsigned int);
 };
-struct S_00477f20
+struct BGSDestructibleObjectForm_View10 // src: XBOX_RETAIL_PDB 0x822bebf8 (old: S_00477f20)
 {
     int unk00, unk04;
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
 struct TreeData
 {
@@ -1329,15 +1335,15 @@ struct TreeData
     void FUN_00414290();
 };
 bool __cdecl TESForm_QEndianSwapOnSave();
-void __cdecl TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
+void __cdecl TESForm_AddChunkArray_2(unsigned int, unsigned int*, unsigned int);
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
 void __cdecl ourMemset(void*, int, unsigned int);
 struct SaveTree
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
-    FUN_004891d0_shell model;
-    FUN_0048e370_obj icon;
-    S_00477f20 destruct;
+    BSSendSceneGraphCommand_View3 model;
+    TESTexture_View6 icon;
+    BGSDestructibleObjectForm_View10 destruct;
     NiTPrimitiveArray<unsigned int> seeds;
     TreeData data;
     float billboardX, billboardY;
@@ -1354,7 +1360,7 @@ void SaveTree::TESObjectTREE_Save()
     BeginFormRecord();
     model.WriteToBuffer(0x4c444f4d, 0x54444f4d);
     icon.TESTexture_Save(0x4e4f4349);
-    destruct.FUN_00477f20();
+    destruct.BGSDestructibleObjectForm_Save();
     if (seeds.GetSize() > 0)
     {
         unsigned int* count = 0;
@@ -1369,7 +1375,7 @@ void SaveTree::TESObjectTREE_Save()
             if (uiSeedValue > 0)
                 count[value] = uiSeedValue;
         }
-        TESForm_AddChunkArray_00485710(0x4d414e53, count, values);
+        TESForm_AddChunkArray_2(0x4d414e53, count, values);
     }
     if (data.unk14 < 0)
         data.unk14 = 128;
@@ -1378,7 +1384,7 @@ void SaveTree::TESObjectTREE_Save()
     AppendChunk(0x4d414e43, &data, 32);
     if (TESForm_QEndianSwapOnSave())
         data.FUN_00414290();
-    TESForm_AddChunkArray_00485710(0x4d414e42, (unsigned int*)&billboardX, 2);
+    TESForm_AddChunkArray_2(0x4d414e42, (unsigned int*)&billboardX, 2);
     FinishFormRecord();
 }
 
@@ -1393,18 +1399,19 @@ class TreeNameView
     virtual char* GetName();
 };
 
-class FUN_0051c3b0_cls : public TESObjectTREE
+class TESObjectTREE_View6 : public TESObjectTREE // src: XBOX_RETAIL_PDB 0x823416f8 (old: FUN_0051c3b0_cls)
 {
   public:
-    void BuildBillboardTexturePath(char* apOutString);
+    void TESObjectTREE_GetBillboardTextureFilename(char* apOutString);
 };
 
 // Writes the billboard texture folder path, appends the tree name up to its extension, then adds ".dds" and a null terminator.
 // @fnv 0x0051c3b0
+// src: XBOX_RETAIL_PDB 0x823416f8
 // pdb: TESObjectTREE::GetBillboardTextureFilename | TESObjectTREE.obj | retail, string-set bridge, high
 // pdb params: apOutString
 // pdb locals: pmodel, ppath, pout
-void FUN_0051c3b0_cls::BuildBillboardTexturePath(char* apOutString)
+void TESObjectTREE_View6::TESObjectTREE_GetBillboardTextureFilename(char* apOutString)
 {
     const char* src2 = "Textures\\Trees\\Billboards";
     char* out4 = apOutString;
@@ -1690,7 +1697,7 @@ class TreeSceneObject : public SizedNiMemObject
     virtual void v56();
     virtual void UpdateShader(int flags);
 };
-class FUN_00a74480 : public TreeSceneObject
+class NiTriShape_View3 : public TreeSceneObject // src: XBOX_RETAIL_PDB 0x82c06ed0 (old: FUN_00a74480)
 {
   public:
     unsigned int unk04;
@@ -1741,10 +1748,10 @@ class FUN_00a74480 : public TreeSceneObject
     unsigned int unkB8;
     unsigned int unkBC;
     unsigned int unkC0;
-    FUN_00a74480(unsigned int texture);
+    NiTriShape_View3(unsigned int texture);
     void AttachProperty(NiObject* pkProperty);
 };
-class FUN_00ba8630 : public TreeSceneObject
+class SpeedTreeBillboardShaderProperty : public TreeSceneObject // src: XBOX_RETAIL_PDB 0x828d1158 (old: FUN_00ba8630)
 {
   public:
     unsigned int unk04;
@@ -1811,17 +1818,17 @@ class FUN_00ba8630 : public TreeSceneObject
     unsigned int unkF8;
     unsigned int unkFC;
     unsigned int unk100;
-    FUN_00ba8630();
+    SpeedTreeBillboardShaderProperty();
     void BSShaderPPLightingProperty_LoadTextureSet(const char* apcfilename, TreeSceneObject* apTextureSet);
 };
-class FUN_0051d0d0 : public TreeSceneObject
+class BSShaderTextureSet_View2 : public TreeSceneObject // src: EXE 0x0102c04c (old: FUN_0051d0d0)
 {
   public:
     unsigned int referenceCount;
     BSStringT<char> textures[6];
-    FUN_0051d0d0();
+    BSShaderTextureSet_View2();
 };
-class FUN_0051cf00 : public TreeSceneObject
+class NiBillboardNode_View : public TreeSceneObject // src: XBOX_DEBUG_PDB 0x82681268 (old: FUN_0051cf00)
 {
   public:
     unsigned int unk04;
@@ -1868,8 +1875,8 @@ class FUN_0051cf00 : public TreeSceneObject
     unsigned int unkA8;
     unsigned int unkAC;
     unsigned int unkB0;
-    FUN_0051cf00();
-    void SetMode_0051d000(int mode);
+    NiBillboardNode_View();
+    void NiBillboardNode_SetMode(int mode);
 };
 extern const char treeSourceFile[];
 // NiPointer<NiSourceTexture>::operator==(NiSourceTexture*) (0x00822510); the shared NiPointer declares no operator==
@@ -1879,33 +1886,34 @@ struct BillboardTexturePointerCompare
     bool operator==(BillboardTexture* object) const;
 };
 TreeSceneObject* GetFloatAsUInt();
-class TreeBillboardBuilder : public FUN_0051d250_Class
+class TreeBillboardBuilder : public TESObjectTREE_View7
 {
   public:
     void TESObjectTREE_CreateBillboardGeomData(bool abZUp, NiPointer<BillboardTexture>* aspTriShapeData);
-    void BuildBillboardTexturePath(char* apOutString);
-    TreeSceneObject* CreateBillboardSceneObject(bool abZUp);
+    void TESObjectTREE_GetBillboardTextureFilename(char* apOutString);
+    TreeSceneObject* TESObjectTREE_BuildDistant3D(bool abZUp);
 };
 // @fnv 0x0051cba0
+// src: XBOX_RETAIL_PDB 0x82342bc0
 // pdb: TESObjectTREE::BuildDistant3D | TESObjectTREE.obj | retail, call graph (shared callers), high
 // pdb params: abZUp
 // pdb locals: texfile, ptextureSet, tempMemContext, paprop, pnode, pbillboardProp, spgeomData, p3D, spTempTexture
-TreeSceneObject* TreeBillboardBuilder::CreateBillboardSceneObject(bool abZUp)
+TreeSceneObject* TreeBillboardBuilder::TESObjectTREE_BuildDistant3D(bool abZUp)
 {
     if (!TESObjectTREE_IsLargeEnoughForDistantLOD())
         return 0;
     AutoMemContext eb(0x23, true, treeSourceFile, 470);
     NiPointer<BillboardTexture> a(0);
     TESObjectTREE_CreateBillboardGeomData(abZUp, &a);
-    FUN_00a74480* h = new FUN_00a74480((unsigned int)(BillboardTexture*)a);
+    NiTriShape_View3* h = new NiTriShape_View3((unsigned int)(BillboardTexture*)a);
     TreeSceneObject* f = GetFloatAsUInt();
     if (f)
         h->AttachProperty((NiObject*)f);
-    FUN_00ba8630* i = new FUN_00ba8630;
+    SpeedTreeBillboardShaderProperty* i = new SpeedTreeBillboardShaderProperty;
     h->AttachProperty((NiObject*)i);
     char q[260];
-    BuildBillboardTexturePath(q);
-    FUN_0051d0d0* cf = new FUN_0051d0d0;
+    TESObjectTREE_GetBillboardTextureFilename(q);
+    BSShaderTextureSet_View2* cf = new BSShaderTextureSet_View2;
     cf->SetTexture(0, q);
     i->BSShaderPPLightingProperty_LoadTextureSet("STBB", cf);
     i->UpdateShader(0);
@@ -1913,8 +1921,8 @@ TreeSceneObject* TreeBillboardBuilder::CreateBillboardSceneObject(bool abZUp)
     cf->GetTexture(0, &p);
     if (reinterpret_cast<BillboardTexturePointerCompare&>(p) == 0)
         return 0;
-    FUN_0051cf00* s = new FUN_0051cf00;
-    s->SetMode_0051d000(5);
+    NiBillboardNode_View* s = new NiBillboardNode_View;
+    s->NiBillboardNode_SetMode(5);
     s->AttachChildInAvailableSlot(h, true);
     return s;
 }
@@ -1963,14 +1971,15 @@ struct TreeTexture
     unsigned int Deallocate();
     void GetPath(char*);
     TreeWork* Load(int);
-    void ProcessTreeTexture(int, int, int, int, int, int, int, int);
+    void TESObjectTREE_CreateDistant3D(int, int, int, int, int, int, int, int);
 };
 // Validates inputs and texture readiness, loads or queues the tree texture, then processes it and deletes the work object.
 // @fnv 0x0051d440
+// src: XBOX_RETAIL_PDB 0x82342f18
 // pdb: TESObjectTREE::CreateDistant3D | TESObjectTREE.obj | retail, vtable slot, high
 // pdb params: apLocArray, apRotArray, apColorArray, aiArraySize, aiCellChunk, aiCellKey, apInstancedNode, apFullNode
 // pdb locals: param, tempMemContext, pnode, pstandardizedTexFile, sptexture, ptexfile, pbillboardData
-void TreeTexture::ProcessTreeTexture(int apLocArray, int apRotArray, int apColorArray, int aiArraySize, int aiCellChunk, int aiCellKey, int apInstancedNode, int apFullNode)
+void TreeTexture::TESObjectTREE_CreateDistant3D(int apLocArray, int apRotArray, int apColorArray, int aiArraySize, int aiCellChunk, int aiCellKey, int apInstancedNode, int apFullNode)
 {
     AutoMemContext context4(0x23, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESObjectTREE.cpp",
                             0x228);
@@ -2046,42 +2055,43 @@ struct TreeDestructible
     virtual ~TreeDestructible();
     unsigned int unk04;
 };
-struct FUN_0051b9d0 : TreeBase, TreeModel, TreeIcon, TreeDestructible
+struct TESObjectTREE_View : TreeBase, TreeModel, TreeIcon, TreeDestructible // src: XBOX_RETAIL_PDB 0x82342350 (old: FUN_0051b9d0)
 {
     NiTPrimitiveArray<unsigned int> seeds;
-    virtual ~FUN_0051b9d0();
+    virtual ~TESObjectTREE_View();
     void ClearData();
 };
 // Destructor: calls ClearData, then the NiTPrimitiveArray<unsigned int> member and base sub-objects are destroyed.
 // @fnv 0x0051b9d0
-FUN_0051b9d0::~FUN_0051b9d0()
+// src: XBOX_RETAIL_PDB 0x82342350
+TESObjectTREE_View::~TESObjectTREE_View()
 {
     ClearData();
 }
 
-struct FUN_0066deb0_vec
+struct NiPoint3_View204 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_0066deb0_vec)
 {
     int field0;
     int field4;
     int field8;
 
-    FUN_0066deb0_vec();
+    NiPoint3_View204();
 };
 
-FUN_0066deb0_vec::FUN_0066deb0_vec()
+NiPoint3_View204::NiPoint3_View204()
 {}
 
-struct FUN_0051d2c0_shell
+struct TREE_BILLBOARD_DATA_View // src: XBOX_RETAIL_PDB 0x82341888 (old: FUN_0051d2c0_shell)
 {
     void* field0;
     void* field4;
     void* field8;
     void* fieldC;
     unsigned int count;
-    FUN_0066deb0_vec* items;
+    NiPoint3_View204* items;
     int* itemIDs;
 
-    FUN_0051d2c0_shell* __thiscall Init(void* arg0, void* arg4, void* arg8, void* argC, unsigned int itemCount,
+    TREE_BILLBOARD_DATA_View* __thiscall Init(void* arg0, void* arg4, void* arg8, void* argC, unsigned int itemCount,
                                         const void* itemSource, const void* idSource);
 };
 
@@ -2093,7 +2103,7 @@ extern unsigned int _data_011c16bc;
 // @fnv 0x0051d2c0
 // pdb: TREE_BILLBOARD_DATA::TREE_BILLBOARD_DATA | TESObjectTREE.obj | debug, object-file run extension, low
 // pdb params: apTree, aiCellChunk, aiCellKey, apInstancedNode, aiArraySize, apLocArray, apColorArray
-FUN_0051d2c0_shell* FUN_0051d2c0_shell::Init(void* apField0, void* apField4, void* apField8, void* apFieldC,
+TREE_BILLBOARD_DATA_View* TREE_BILLBOARD_DATA_View::Init(void* apField0, void* apField4, void* apField8, void* apFieldC,
                                              unsigned int itemCount, const void* itemSource, const void* idSource)
 {
     field0 = apField0;
@@ -2102,8 +2112,8 @@ FUN_0051d2c0_shell* FUN_0051d2c0_shell::Init(void* apField0, void* apField4, voi
     fieldC = apFieldC;
     count = itemCount;
 
-    items = new FUN_0066deb0_vec[count];
-    __memcpy(items, itemSource, count * sizeof(FUN_0066deb0_vec));
+    items = new NiPoint3_View204[count];
+    __memcpy(items, itemSource, count * sizeof(NiPoint3_View204));
 
     itemIDs = new int[count];
     __memcpy(itemIDs, idSource, count * sizeof(int));

@@ -16,8 +16,8 @@
 
 
 // @fnv 0x00e3b720
-// src: HAVOK_LIB 0x00e3b720
-void hkpPoweredChainData::getConstraintInfo_00e3b720(int* info) const
+// src: XBOX_RETAIL_PDB 0x82b4fad8 (was HAVOK_LIB)
+void hkpPoweredChainData::getConstraintInfo(int* info) const
 {
     info[4] = (int)&m_atoms;
     int zero = 0;
@@ -83,14 +83,14 @@ class hkBaseE3B8 : public hkReferencedObject
     {}
 };
 
-struct FUN_00d21ce0_cls
+struct hkpBridgeConstraintAtom_View3 // src: XBOX_RETAIL_PDB 0x82a06bc0 (confidence: medium) (old: FUN_00d21ce0_cls)
 {
     unsigned short m_type;
     unsigned short unk02;
     int unk04;
     int unk08;
 
-    FUN_00d21ce0_cls() throw()
+    hkpBridgeConstraintAtom_View3() throw()
     {
         m_type = 1;
     }
@@ -102,10 +102,10 @@ struct FUN_00d21ce0_cls
 // calls the private hkpConstraintAtom default constructor (C2248). The chain base
 // also lacks a FinishingFlag constructor.
 // Keep only the constructor views until the shared construction support is usable.
-class FUN_00e3b8f0 : public hkBaseE3B8
+class hkpPoweredChainData_View : public hkBaseE3B8 // src: EXE 0x010eb9d4 (old: FUN_00e3b8f0)
 {
   public:
-    FUN_00d21ce0_cls m_link;
+    hkpBridgeConstraintAtom_View3 m_link;
     hkArray<void*> m_items;
     float m_24;
     float m_28;
@@ -115,14 +115,15 @@ class FUN_00e3b8f0 : public hkBaseE3B8
     float m_38;
     float m_3c;
 
-    FUN_00e3b8f0() throw();
-    virtual ~FUN_00e3b8f0() throw();
+    hkpPoweredChainData_View() throw();
+    virtual ~hkpPoweredChainData_View() throw();
 };
 
 // Initializes the float members to default values and calls m_link.FUN_00d21ce0 with this as owner.
 // @fnv 0x00e3b8f0
+// src: XBOX_RETAIL_PDB 0x82b4fd20
 // pdb: hkpPoweredChainData::hkpPoweredChainData | hkpPoweredChainData.obj | retail, object-file gap fill, high
-FUN_00e3b8f0::FUN_00e3b8f0() throw()
+hkpPoweredChainData_View::hkpPoweredChainData_View() throw()
 {
     m_24 = 0.6f;
     m_28 = 1.0f;
@@ -135,7 +136,7 @@ FUN_00e3b8f0::FUN_00e3b8f0() throw()
 }
 
 namespace fnv_00e3b960 {
-struct FUN_00d21ce0_cls
+struct hkpBridgeConstraintAtom_View3 // src: XBOX_RETAIL_PDB 0x82a06bc0 (confidence: medium) (old: FUN_00d21ce0_cls)
 {
     int unk00;
     int unk04;
@@ -143,7 +144,7 @@ struct FUN_00d21ce0_cls
     void hkpBridgeConstraintAtom_init(void* p) throw();
 };
 
-struct hkMemberE3B9 : public FUN_00d21ce0_cls
+struct hkMemberE3B9 : public hkpBridgeConstraintAtom_View3
 {
     hkMemberE3B9(FinishingFlag flag)
     {
@@ -152,19 +153,20 @@ struct hkMemberE3B9 : public FUN_00d21ce0_cls
     }
 };
 
-class FUN_00e3b960 : public hkReferencedObject
+class hkpPoweredChainData_View2 : public hkReferencedObject // src: XBOX_RETAIL_PDB 0x82b4fdc8 (old: FUN_00e3b960)
 {
   public:
     int unk08;
     hkMemberE3B9 m_kMemberDescriptor;
 
-    FUN_00e3b960(FinishingFlag f);
-    virtual ~FUN_00e3b960();
+    hkpPoweredChainData_View2(FinishingFlag f);
+    virtual ~hkpPoweredChainData_View2();
 };
 
 // @fnv 0x00e3b960
+// src: XBOX_RETAIL_PDB 0x82b4fdc8
 // pdb: hkpPoweredChainData::hkpPoweredChainData | hkpPoweredChainData.obj | retail, object-file gap fill, high
-FUN_00e3b960::FUN_00e3b960(FinishingFlag f) : hkReferencedObject(f), m_kMemberDescriptor(f)
+hkpPoweredChainData_View2::hkpPoweredChainData_View2(FinishingFlag f) : hkReferencedObject(f), m_kMemberDescriptor(f)
 {
     if (f.m_bFinishing)
         m_kMemberDescriptor.hkpBridgeConstraintAtom_init(this);
@@ -183,8 +185,8 @@ inline hkpConstraintData::~hkpConstraintData() throw()
 {}
 
 // @fnv 0x00e3b770
-// src: HAVOK_LIB 0x00e3b770
-void hkpPoweredChainData::getRuntimeInfo_00e3b770(int unused, RuntimeInfo* result)
+// src: XBOX_RETAIL_PDB 0x82b4fb30 (was HAVOK_LIB)
+void hkpPoweredChainData::getRuntimeInfo(int unused, RuntimeInfo* result)
 {
     int size = m_infos.m_iElementCount;
     int stride = size * 6;
@@ -198,7 +200,7 @@ void hkpPoweredChainData::getRuntimeInfo_00e3b770(int unused, RuntimeInfo* resul
 
 struct Motor
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 class hkpPoweredChainDataConstraintInfo
 {
@@ -220,7 +222,7 @@ public:
     bool enabled;
 };
 extern void __cdecl ResizeAudioStream(void* mem, hkArray<hkpPoweredChainDataConstraintInfo>* array, int sizeElem);
-extern const __m128 DAT_012683b0;
+extern const __m128 hkQuaternionIdentity; // src: XBOX_RETAIL_PDB 0x830feb20 (old: DAT_012683b0)
 // Appends a constraint entry, storing frames and motor pointers, and retaining each motor.
 // @fnv 0x00e3b850
 // src: XBOX_PDB 0x00e3b850
@@ -238,13 +240,13 @@ void hkpPoweredChainData::addConstraintInfoInBodySpace(const __m128* pivotInA, c
     info.frameB = *pivotInB;
     info.frameC = *aTc;
     info.motorA = xMotor;
-    xMotor->FUN_00c90510();
+    xMotor->hkReferencedObject_addReference();
     info.motorB = yMotor;
-    yMotor->FUN_00c90510();
+    yMotor->hkReferencedObject_addReference();
     info.motorC = zMotor;
-    zMotor->FUN_00c90510();
+    zMotor->hkReferencedObject_addReference();
     info.enabled = false;
-    info.frameD = DAT_012683b0;
+    info.frameD = hkQuaternionIdentity;
 }
 
 struct S00e3b810_Out

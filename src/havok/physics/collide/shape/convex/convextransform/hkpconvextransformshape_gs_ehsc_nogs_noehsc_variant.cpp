@@ -8,8 +8,8 @@
 #include "../../../../../../../include/hkVector4.h"
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkVector4q.h"
-extern const char* const g_01268970_arg1;
-struct FUN_00d5d730_class
+extern const char* const hkpConvexTransformShapeBaseClass_arg1;
+struct hkpConvexTransformShape_View2 // src: XBOX_RETAIL_PDB 0x82a4b588 (old: FUN_00d5d730_class)
 {
     virtual void v0();
     virtual void v1();
@@ -21,13 +21,13 @@ struct FUN_00d5d730_class
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    void hkpConvexTransformShape_calcContentStatistics(FUN_00d5d730_class* collector, const char* cls);
+    void hkpConvexTransformShape_calcContentStatistics(hkpConvexTransformShape_View2* collector, const char* cls);
 };
-struct FUN_00c90360_helper
+struct hkReferencedObject_View29 // src: XBOX_RETAIL_PDB 0x8295ed80 (old: FUN_00c90360_helper)
 {
-    void hkReferencedObject_calcContentStatistics(FUN_00d5d730_class* collector, const char* const* cls);
+    void hkReferencedObject_calcContentStatistics(hkpConvexTransformShape_View2* collector, const char* const* cls);
 };
-struct FUN_00d5e020_standin
+struct hkpConvexTransformShape_View4 // src: XBOX_RETAIL_PDB 0x82a4be60 (old: FUN_00d5e020_standin)
 {
     int hkpConvexTransformShape_calcSizeForSpu(int input, int spuBufferSizeLeft);
 };
@@ -73,11 +73,11 @@ struct Shape_00d5d800
     virtual void v6() = 0;
     virtual void getAabb(const hkTransform& t, float tol, Aabb_00d5d800& out) = 0;
 };
-struct Xf_00d5d800 : hkTransform
+struct hkTransform_View13 : hkTransform // src: XBOX_RETAIL_PDB 0x829875c8 (old: Xf_00d5d800)
 {
     void hkTransform_setMul(const hkTransform& aTb, const hkTransform& bTc);
 };
-struct Cls_00d5d800
+struct hkpConvexTransformShape_View // src: XBOX_RETAIL_PDB 0x82a4b6c0 (old: Cls_00d5d800)
 {
     int unk00;
     int unk04;
@@ -185,17 +185,17 @@ struct FUN_00d5de40_Child
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3c();
     virtual void vf40();
     virtual void vf44(hkVector4* value)
     {}
 };
-struct FUN_00d5de40_Obj
+struct hkpConvexTransformShape_View3 // src: XBOX_RETAIL_PDB 0x82a4bc80 (old: FUN_00d5de40_Obj)
 {
     virtual void vf00();
     virtual void vf04();
@@ -207,11 +207,11 @@ struct FUN_00d5de40_Obj
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3c();
     virtual void vf40();
     virtual void vf44(hkVector4* value)

@@ -22,14 +22,14 @@ struct RefObj
     void* vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    __declspec(nothrow) void FUN_00c90510();
-    __declspec(nothrow) void FUN_00c905b0();
+    __declspec(nothrow) void hkReferencedObject_addReference();
+    __declspec(nothrow) void hkReferencedObject_removeReference();
 };
 
 struct Obj : RefObj
 {
     int pad[(0x98 - 8) / 4];
-    __declspec(nothrow) Obj* FUN_00e40800(int a0, float a1, float a2, float a3, int a4, int a5, int a6, int a7, int a8);
+    __declspec(nothrow) Obj* hkaFootstepAnalysisInfo_Constructor(int a0, float a1, float a2, float a3, int a4, int a5, int a6, int a7, int a8);
 };
 
 struct ObjRef
@@ -38,19 +38,19 @@ struct ObjRef
     ObjRef(Obj* p)
     {
         if (p)
-            p->FUN_00c90510();
+            p->hkReferencedObject_addReference();
         m_pRetainedObject = p;
     }
     ObjRef(const ObjRef& o)
     {
         if (o.m_pRetainedObject)
-            o.m_pRetainedObject->FUN_00c90510();
+            o.m_pRetainedObject->hkReferencedObject_addReference();
         m_pRetainedObject = o.m_pRetainedObject;
     }
     ~ObjRef()
     {
         if (m_pRetainedObject)
-            m_pRetainedObject->FUN_00c905b0();
+            m_pRetainedObject->hkReferencedObject_removeReference();
     }
     Obj* operator->() const
     {
@@ -111,9 +111,9 @@ inline void* hkAlloc(int n)
 // @fnv 0x00e40ec0
 Obj* Owner::CreateAndAddObject(int a0, float a1, float a2, float a3, int a4, int a5, int a6, int a7, int a8)
 {
-    ObjRef p = ((Obj*)hkAlloc(sizeof(Obj)))->FUN_00e40800(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    ObjRef p = ((Obj*)hkAlloc(sizeof(Obj)))->hkaFootstepAnalysisInfo_Constructor(a0, a1, a2, a3, a4, a5, a6, a7, a8);
     m_aiIndexedValues.AddBack(p);
-    p->FUN_00c905b0();
+    p->hkReferencedObject_removeReference();
     return m_aiIndexedValues[m_aiIndexedValues.GetLogicalSize() - 1];
 }
 
@@ -138,22 +138,23 @@ struct E40FA0Array
     {}
 };
 
-struct FUN_00e40fa0 : E40FA0ReferencedObject
+struct hkaFootstepAnalysisInfoContainer_View : E40FA0ReferencedObject // src: EXE 0x010e56d4 (old: FUN_00e40fa0)
 {
     E40FA0Array m_previewInfo; // src: XBOX_RETAIL_PDB +0x8 (old: m_ppData)
 
-    FUN_00e40fa0();
-    virtual ~FUN_00e40fa0();
+    hkaFootstepAnalysisInfoContainer_View();
+    virtual ~hkaFootstepAnalysisInfoContainer_View();
 };
 
 // Default constructor for the referenced object; the array member is default-initialized by its own constructor.
 // @fnv 0x00e40fa0
-FUN_00e40fa0::FUN_00e40fa0()
+// src: XBOX_RETAIL_PDB 0x82b565e8
+hkaFootstepAnalysisInfoContainer_View::hkaFootstepAnalysisInfoContainer_View()
 {}
 
 namespace fnv_00e40fd0 {
-extern int DAT_010e56d4;
-extern int DAT_0102e388;
+extern int hkaFootstepAnalysisInfoContainer_vftable; // src: EXE 0x010e56d4 (old: DAT_010e56d4)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 void* __cdecl hkMemoryRouter_getInstance();
 struct Allocator;
 typedef void(__thiscall* FreeFunction)(Allocator*, void*, unsigned int);
@@ -182,7 +183,7 @@ struct Owner
 // pdb: hkaFootstepAnalysisInfoContainer::~hkaFootstepAnalysisInfoContainer | hkaFootstepAnalysisInfo.obj | retail, object-file run extension, low
 void Owner::ClearItems()
 {
-    vtable = &DAT_010e56d4;
+    vtable = &hkaFootstepAnalysisInfoContainer_vftable;
     Allocator* allocator = (Allocator*)((hkMemoryRouter*)hkMemoryRouter_getInstance())->m_heap;
     hkReferencedObject** pItems = items;
     int n = count;
@@ -204,7 +205,7 @@ void Owner::ClearItems()
     }
     items = 0;
     size = 0x80000000;
-    vtable = &DAT_0102e388;
+    vtable = &hkBaseObject_vftable;
 }
 }  // namespace fnv_00e40fd0
 
@@ -230,9 +231,9 @@ struct CbBase
     {}
 };
 
-struct FUN_00e40cb0 : CbBase
+struct hkaFootstepAnalysisInfo_View3 : CbBase // src: EXE 0x010ebd64 (old: FUN_00e40cb0)
 {
-    __declspec(nothrow) virtual ~FUN_00e40cb0();
+    __declspec(nothrow) virtual ~hkaFootstepAnalysisInfo_View3();
     int unk04;
     CbArray m_kPointA[11];
 };
@@ -249,7 +250,8 @@ template <int ELEM> inline void CbRelease(CbArray& a)
 
 // Releases the eleven CbArray members of the object through the audio heap, using element sizes 4 for the last six and 1 for the first five.
 // @fnv 0x00e40cb0
-__declspec(nothrow) FUN_00e40cb0::~FUN_00e40cb0()
+// src: XBOX_RETAIL_PDB 0x82b561b0
+__declspec(nothrow) hkaFootstepAnalysisInfo_View3::~hkaFootstepAnalysisInfo_View3()
 {
     CbRelease<4>(m_kPointA[10]);
     CbRelease<4>(m_kPointA[9]);
@@ -368,7 +370,7 @@ struct S_00e40800_RefObject
     virtual ~S_00e40800_RefObject() throw();
 };
 
-struct FUN_00e40800 : S_00e40800_RefObject
+struct hkaFootstepAnalysisInfo_View2 : S_00e40800_RefObject // src: XBOX_RETAIL_PDB 0x82b55b98 (old: FUN_00e40800)
 {
     S_00e40800_String m_name8;
     S_00e40800_String m_name14;
@@ -385,14 +387,15 @@ struct FUN_00e40800 : S_00e40800_RefObject
     float m_f90;
     float m_f94;
 
-    FUN_00e40800(int n, float a2, float a3, float a4, const char* s5, const char* s6, const char* s7, const char* s8,
+    hkaFootstepAnalysisInfo_View2(int n, float a2, float a3, float a4, const char* s5, const char* s6, const char* s7, const char* s8,
                  const char* s9) throw();
-    virtual ~FUN_00e40800() throw();
+    virtual ~hkaFootstepAnalysisInfo_View2() throw();
 };
 
 // Initializes string fields from s5-s9, stores a2-a4 into m_f94, m_f8c, m_f90, and sets up six float arrays with given size and fill values.
 // @fnv 0x00e40800
-FUN_00e40800::FUN_00e40800(int aiSize, float afValue1, float afValue2, float afValue3, const char* apName1,
+// src: XBOX_RETAIL_PDB 0x82b55b98
+hkaFootstepAnalysisInfo_View2::hkaFootstepAnalysisInfo_View2(int aiSize, float afValue1, float afValue2, float afValue3, const char* apName1,
                            const char* apName2, const char* apName3, const char* apName4, const char* apName5) throw()
     : m_arr44(aiSize, 3.40282e38f), m_arr50(aiSize, -3.40282e38f), m_arr5c(aiSize, 3.40282e38f),
       m_arr68(aiSize, -3.40282e38f), m_arr74(aiSize, 0.0f), m_arr80(aiSize, 1.0f)
@@ -409,18 +412,18 @@ FUN_00e40800::FUN_00e40800(int aiSize, float afValue1, float afValue2, float afV
 }  // namespace fnv_00e40800
 
 namespace fnv_00e40ca0 {
-extern "C" char DAT_010ebd64;
+extern "C" char hkaFootstepAnalysisInfo_vftable; // src: EXE 0x010ebd64 (old: DAT_010ebd64)
 struct Obj
 {
     const void* vptr;
-    Obj* InitializeFields_00e40ca0(int unused);
+    Obj* hkaFootstepAnalysisInfo_Constructor_2(int unused);
 };
 
 // @fnv 0x00e40ca0
-// src: GUESS 0x00e40ca0 (confidence: low)
-Obj* Obj::InitializeFields_00e40ca0(int unused)
+// src: XBOX_RETAIL_PDB 0x82b561a0
+Obj* Obj::hkaFootstepAnalysisInfo_Constructor_2(int unused)
 {
-    vptr = &DAT_010ebd64;
+    vptr = &hkaFootstepAnalysisInfo_vftable;
     return this;
 }
 }  // namespace fnv_00e40ca0
@@ -437,15 +440,16 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e40cb0();
-    CpuObject* FUN_00e41050(unsigned int flags);
+    void hkaFootstepAnalysisInfo_Destructor();
+    CpuObject* hkaFootstepAnalysisInfo_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00e40cb0, then if flags & 1 invokes the global CpuAllocator on this object with its size, and returns this.
+// Calls hkaFootstepAnalysisInfo_View3, then if flags & 1 invokes the global CpuAllocator on this object with its size, and returns this.
 // @fnv 0x00e41050
+// src: XBOX_RETAIL_PDB 0x82b566c8
 // pdb: hkaFootstepAnalysisInfo::`scalar deleting destructor' | hkaFootstepAnalysisInfo.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00e41050(unsigned int flags)
+CpuObject* CpuObject::hkaFootstepAnalysisInfo_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e40cb0();
+    hkaFootstepAnalysisInfo_Destructor();
     if (flags & 1)
     {
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
@@ -465,8 +469,8 @@ inline void FreeAudioArray(hkMemoryAllocator* allocator, void* memory, unsigned 
 
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-extern int DAT_010e58c8;
-extern int DAT_0102e388;
+extern int hkaAnimationPreviewColorContainer_vftable; // src: EXE 0x010e58c8 (old: DAT_010e58c8)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 struct FUN_00e41e20_cls
 {
@@ -485,7 +489,7 @@ struct FUN_00e41e20_cls
 // pdb: hkpVehicleRayCastWheelCollide::~hkpVehicleRayCastWheelCollide | hkpVehicleRayCastWheelCollide.obj | retail, object-file run extension, low
 void FUN_00e41e20_cls::ReleaseOwnedArray()
 {
-    m_vptr00 = (int)&DAT_010e58c8;
+    m_vptr00 = (int)&hkaAnimationPreviewColorContainer_vftable;
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
     unsigned int uCapBits = m_uCapBits;
@@ -496,6 +500,6 @@ void FUN_00e41e20_cls::ReleaseOwnedArray()
     }
     m_pData = 0;
     m_uCapBits = 0x80000000u;
-    m_vptr00 = (int)&DAT_0102e388;
+    m_vptr00 = (int)&hkBaseObject_vftable;
 }
 }  // namespace fnv_00e41e20

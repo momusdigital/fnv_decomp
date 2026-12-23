@@ -48,12 +48,12 @@ public:
     float TESEffectShader_GetAddOnScaleStart();
     float TESObjectWEAP_GetFiringRumbleRightMotorStrength();
     void UpdateShaderState(Texture*, float, float, float, bool);
-    void FUN_00680110(void*);
+    void PackageTarget_SetTargReference(void*);
     void FUN_00403550(int);
     int FUN_00519b00();
-    V* FUN_00680020();
-    V* FUN_00680050();
-    V* FUN_00680080();
+    V* PackageTarget_GetTargReference();
+    V* PackageTarget_GetTargObject();
+    V* PackageTarget_GetTargObjectType();
     int GetLength();
     void GetData(char*);
     void** FUN_006815c0();

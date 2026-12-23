@@ -72,21 +72,21 @@ struct Simulation
     void hkpConstraintDrawer_updateCommonParameters(Input*, Matrix*, Matrix*);
     void hkpConstraintDrawer_drawPivots(int, int);
     void hkpConstraintDrawer_drawBodyFrames(int, int);
-    void ComputeValues_00de7730(Input*, Draw*, int, int);
+    void hkpPrismaticDrawer_drawConstraint(Input*, Draw*, int, int);
 };
 extern "C" unsigned int __cdecl PackColorBigEndian(float, float, float, float);
 
 // @fnv 0x00de7730
-// src: GUESS 0x00de7730 (confidence: low)
-void Simulation::ComputeValues_00de7730(Input* input, Draw* draw, int a, int b)
+// src: XBOX_RETAIL_PDB 0x82aeceb0
+void Simulation::hkpPrismaticDrawer_drawConstraint(Input* input, Draw* draw, int a, int b)
 {
     Shape* shape = input->unk00c;
     unk0c0.hkpPrimitiveDrawer_setDisplayHandler(draw);
     Matrix transform0, transform1;
     hkpConstraintDrawer_updateCommonParameters(input, &transform0, &transform1);
     // Matrix has the hkTransform layout (rotation columns + translation); 0x00c7f640 = hkVector4::_setTransformedPos.
-    unk050.setTransformedPos_00c7f640(reinterpret_cast<const hkTransform&>(transform0), shape->unk090);
-    unk040.setTransformedPos_00c7f640(reinterpret_cast<const hkTransform&>(transform1), shape->unk050);
+    unk050.hkVector4_setTransformedPos(reinterpret_cast<const hkTransform&>(transform0), shape->unk090);
+    unk040.hkVector4_setTransformedPos(reinterpret_cast<const hkTransform&>(transform1), shape->unk050);
     hkpConstraintDrawer_drawPivots(a, b);
     hkpConstraintDrawer_drawBodyFrames(a, b);
     hkVector4 dir0, dir1;

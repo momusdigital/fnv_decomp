@@ -36,11 +36,11 @@ inline const hkpShape* hkpCdBody::getShape() const { return m_shape; }
 
 // Calls FUN_00c859e0, reads a count from the stream, then reads that many NiObjects and passes each non-null one to FUN_00c8ef80.
 // @fnv 0x00c8f3c0
-// src: XBOX_PDB 0x00c8f3c0
+// src: XBOX_RETAIL_PDB 0x8295e1a8 (was XBOX_PDB)
 // pdb: bhkRigidBody::LinkObject | bhkRigidBody.obj | retail, vtable slot, high
 // pdb params: arStream
 // pdb locals: ilinks, I, pac
-void bhkRigidBody::LinkObject_00c8f3c0(NiStream* arStream)
+void bhkRigidBody::bhkRigidBody_LinkObject(NiStream* arStream)
 {
     bhkWorldObject_LinkObject(arStream);
     unsigned int count = arStream->GetLinkID();
@@ -52,7 +52,7 @@ void bhkRigidBody::LinkObject_00c8f3c0(NiStream* arStream)
     }
 }
 
-char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
+char* __cdecl NiGetViewerString_11(const char*, const char*);
 
 // Appends the MOTION type name string matching type (DYNAMIC, SPHERE, BOX, KEYFRAMED, FIXED, THIN BOX, else INVALID) to arr.
 // @fnv 0x00c8ee20
@@ -65,31 +65,31 @@ void __cdecl bhkRigidBody_AddMotionType(StrArr* apStrings, int aeType)
     switch (aeType)
     {
     case 1:
-        s = NiGetViewerString_00a7d5e0("MOTION", "DYNAMIC");
+        s = NiGetViewerString_11("MOTION", "DYNAMIC");
         ((NiTPrimitiveArray<unsigned int>*)apStrings)->AddFirstEmpty((unsigned int&)s);
         break;
     case 2:
-        s = NiGetViewerString_00a7d5e0("MOTION", "SPHERE");
+        s = NiGetViewerString_11("MOTION", "SPHERE");
         ((NiTPrimitiveArray<unsigned int>*)apStrings)->AddFirstEmpty((unsigned int&)s);
         break;
     case 3:
-        s = NiGetViewerString_00a7d5e0("MOTION", "BOX");
+        s = NiGetViewerString_11("MOTION", "BOX");
         ((NiTPrimitiveArray<unsigned int>*)apStrings)->AddFirstEmpty((unsigned int&)s);
         break;
     case 4:
-        s = NiGetViewerString_00a7d5e0("MOTION", "KEYFRAMED");
+        s = NiGetViewerString_11("MOTION", "KEYFRAMED");
         ((NiTPrimitiveArray<unsigned int>*)apStrings)->AddFirstEmpty((unsigned int&)s);
         break;
     case 5:
-        s = NiGetViewerString_00a7d5e0("MOTION", "FIXED");
+        s = NiGetViewerString_11("MOTION", "FIXED");
         ((NiTPrimitiveArray<unsigned int>*)apStrings)->AddFirstEmpty((unsigned int&)s);
         break;
     case 6:
-        s = NiGetViewerString_00a7d5e0("MOTION", "THIN BOX");
+        s = NiGetViewerString_11("MOTION", "THIN BOX");
         ((NiTPrimitiveArray<unsigned int>*)apStrings)->AddFirstEmpty((unsigned int&)s);
         break;
     default:
-        s = NiGetViewerString_00a7d5e0("MOTION", "INVALID");
+        s = NiGetViewerString_11("MOTION", "INVALID");
         {
             unsigned int i = apStrings->m_usSize;
             if (i >= apStrings->m_usMaxSize)
@@ -101,10 +101,10 @@ void __cdecl bhkRigidBody_AddMotionType(StrArr* apStrings, int aeType)
 }
 
 // @fnv 0x00c8eb00
-// src: XBOX_PDB 0x00c8eb00
+// src: XBOX_RETAIL_PDB 0x8295d748 (was XBOX_PDB)
 // pdb: bhkRigidBody::Remove | bhkRigidBody.obj | retail, vtable slot, high
 // pdb locals: bres
-void __thiscall bhkRigidBody::Remove_00c8eb00()
+void __thiscall bhkRigidBody::bhkRigidBody_Remove()
 {
     iFlags &= 0xffffff77;
     RemoveActionConstraintsFromWorld();
@@ -217,7 +217,7 @@ struct S_00c8d440_Target
     virtual void v4(unsigned int id, S_00c8d440_Arg arg);
 };
 
-extern S_00c8d440_Target* DAT_01268360;
+extern S_00c8d440_Target* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 // @fnv 0x00c8d440
 // src: XBOX_PDB 0x00c8d440
@@ -226,7 +226,7 @@ extern S_00c8d440_Target* DAT_01268360;
 // pdb locals: phavokError
 void __stdcall bhkRigidBody_SetHavokAssertState(bool abEnabled)
 {
-    S_00c8d440_Target* t = DAT_01268360;
+    S_00c8d440_Target* t = hkSingleton_s_instance_2;
     t->v4(0xf043d534, S_00c8d440_Arg(abEnabled));
     t->v4(0xf02e32e1, S_00c8d440_Arg(abEnabled));
     t->v4(0xf02e32e2, S_00c8d440_Arg(abEnabled));
@@ -318,14 +318,14 @@ struct NativeThing
     unsigned int unk0e4;
     unsigned char motionType;
 };
-extern NiRTTI DAT_01267b70;
+extern NiRTTI bhkNiCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe610 (old: DAT_01267b70)
 struct NativeLink
 {
     NativeThing* object;
     unsigned int category;
 };
 NativeLink* bhkWorldObject_GetProperty(NativeLink*, NativeThing*, const NiRTTI*);
-extern unsigned char DAT_011afe59;
+extern unsigned char bhkWorld_bAddBipedWhenKeyframed; // src: XBOX_RETAIL_PDB 0x83035a29 (confidence: medium) (old: DAT_011afe59)
 struct BodyUpdate
 {
     virtual void v00();
@@ -409,10 +409,10 @@ struct BodyUpdate
 bool BodyUpdate::UpdateBody(void* apWorld)
 {
     NativeLink link;
-    NativeThing* object = bhkWorldObject_GetProperty(&link, this ? native : 0, &DAT_01267b70)->object;
+    NativeThing* object = bhkWorldObject_GetProperty(&link, this ? native : 0, &bhkNiCollisionObject_ms_RTTI)->object;
     NativeData* data = object ? object->GetData() : 0;
     bool bUnitScale = data && data->factor18 == 1.0f && data->factor1c == 1.0f;
-    if ((!bUnitScale || data->count > 0 || DAT_011afe59) && !IsDisabled())
+    if ((!bUnitScale || data->count > 0 || bhkWorld_bAddBipedWhenKeyframed) && !IsDisabled())
     {
         bool result = bhkWorldObject_Add(apWorld);
         if (result || (InWorld() && IsMoving()))
@@ -461,9 +461,9 @@ struct S_c8dcb0_Obj
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     int unk24;
 };
-extern int DAT_01267b70;
+extern int bhkNiCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe610 (old: DAT_01267b70)
 S_c8dcb0_Res* __cdecl bhkWorldObject_GetProperty(S_c8dcb0_Res*, int, int*);
-struct S_c8dcb0_Base
+struct bhkRigidBody_View4 // src: XBOX_RETAIL_PDB 0x8295c2f0 (old: S_c8dcb0_Base)
 {
     int unk00;
     int unk04;
@@ -478,14 +478,14 @@ struct S_c8dcb0_Base
 // pdb: bhkRigidBody::ForceAdd | bhkRigidBody.obj | retail, upstream name already matches, high
 // pdb params: apWorld
 // pdb locals: bres, pblendCol, pcol
-bool S_c8dcb0_Base::bhkRigidBody_ForceAdd(int apWorld)
+bool bhkRigidBody_View4::bhkRigidBody_ForceAdd(int apWorld)
 {
     bool r = bhkWorldObject_Add(apWorld);
     if (r)
         UpdateMatchingNodes(apWorld);
     int key = this ? unk08 : 0;
     S_c8dcb0_Res res;
-    S_c8dcb0_Obj* o = bhkWorldObject_GetProperty(&res, key, &DAT_01267b70)->p;
+    S_c8dcb0_Obj* o = bhkWorldObject_GetProperty(&res, key, &bhkNiCollisionObject_ms_RTTI)->p;
     if (o)
     {
         S_c8dcb0_Obj* t = o->v15();
@@ -711,10 +711,10 @@ struct BhkrigidbodyListNodeView
     BhkrigidbodyListNodeView* m_04;
 };
 
-extern char DAT_0126818c;
-extern char DAT_01268158;
+extern char bhkConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830febf4 (old: DAT_0126818c)
+extern char bhkAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe93c (old: DAT_01268158)
 
-// Walks the m_14 list; for each node with an ObjBase, checks its v08 list for DAT_0126818c/DAT_01268158 and calls Helper1/Helper2, invoking vA0 if nonzero.
+// Walks the m_14 list; for each node with an ObjBase, checks its v08 list for bhkConstraint_ms_RTTI/bhkAction_ms_RTTI and calls Helper1/Helper2, invoking vA0 if nonzero.
 // @fnv 0x00c8e770
 // src: XBOX_RETAIL_PDB 0x00c8e770
 // pdb: bhkRigidBody::RemoveActionConstraintsFromWorld | bhkRigidBody.obj | retail, call graph, high
@@ -735,7 +735,7 @@ void bhkRigidBody::RemoveActionConstraintsFromWorld()
             {
                 for (; p; p = p->m_04)
                 {
-                    if (p == (BhkrigidbodyListNodeView*)&DAT_0126818c)
+                    if (p == (BhkrigidbodyListNodeView*)&bhkConstraint_ms_RTTI)
                     {
                         r = o->Helper1();
                         goto L_070;
@@ -747,7 +747,7 @@ void bhkRigidBody::RemoveActionConstraintsFromWorld()
             {
                 for (; p; p = p->m_04)
                 {
-                    if (p == (BhkrigidbodyListNodeView*)&DAT_01268158)
+                    if (p == (BhkrigidbodyListNodeView*)&bhkAction_ms_RTTI)
                     {
                         r = o->Helper2();
                         goto L_070;
@@ -820,7 +820,7 @@ class C8EC60Object
     }
 };
 
-class C8EC60Constraint : public C8EC60Object
+class bhkConstraint_View13 : public C8EC60Object // src: XBOX_RETAIL_PDB 0x82994838 (old: C8EC60Constraint)
 {
   public:
     static const NiRTTI ms_kRTTI;
@@ -828,7 +828,7 @@ class C8EC60Constraint : public C8EC60Object
     void* GetConstraint();
 };
 
-class C8EC60RefObject : public C8EC60Object
+class bhkWorldObject_View15 : public C8EC60Object // src: XBOX_DEBUG_PDB 0x832e6358 (old: C8EC60RefObject)
 {
   public:
     static const NiRTTI ms_kRTTI;
@@ -836,7 +836,7 @@ class C8EC60RefObject : public C8EC60Object
     void* GetReferencedData();
 };
 
-class C8EC60Iterator
+class BSSimpleList_View13 // src: XBOX_RETAIL_PDB 0x8295a300 (old: C8EC60Iterator)
 {
   public:
     C8EC60Object* m_pkCurrent;
@@ -844,7 +844,7 @@ class C8EC60Iterator
     void Next();
 };
 
-class C8EC60World
+class bhkRigidBody_View23 // src: XBOX_RETAIL_PDB 0x8295d8a8 (old: C8EC60World)
 {
   public:
     int unk00;
@@ -852,9 +852,9 @@ class C8EC60World
     int unk08;
     int unk0C;
     int unk10;
-    C8EC60Iterator m_kIterator;
+    BSSimpleList_View13 m_kIterator;
 
-    C8EC60Iterator* GetIterator()
+    BSSimpleList_View13* GetIterator()
     {
         return &m_kIterator;
     }
@@ -866,20 +866,20 @@ class C8EC60World
 // src: COMMUNITY 0x00c8ec60
 // pdb: bhkRigidBody::RemoveActionConstraints | bhkRigidBody.obj | retail, upstream name already matches, high
 // pdb locals: pitem, pcon, pact
-void C8EC60World::bhkRigidBody_RemoveActionConstraints()
+void bhkRigidBody_View23::bhkRigidBody_RemoveActionConstraints()
 {
-    C8EC60Iterator* pkIter = GetIterator();
+    BSSimpleList_View13* pkIter = GetIterator();
     while (pkIter && pkIter->m_pkCurrent)
     {
         C8EC60Object* pkObject = pkIter->m_pkCurrent;
-        if (pkObject->IsKindOfType(C8EC60Constraint::ms_kRTTI))
+        if (pkObject->IsKindOfType(bhkConstraint_View13::ms_kRTTI))
         {
-            if (static_cast<C8EC60Constraint*>(pkObject)->GetConstraint())
+            if (static_cast<bhkConstraint_View13*>(pkObject)->GetConstraint())
                 pkObject->ResetWorldObject();
         }
-        else if (pkObject->IsKindOfType(C8EC60RefObject::ms_kRTTI))
+        else if (pkObject->IsKindOfType(bhkWorldObject_View15::ms_kRTTI))
         {
-            if (static_cast<C8EC60RefObject*>(pkObject)->GetReferencedData())
+            if (static_cast<bhkWorldObject_View15*>(pkObject)->GetReferencedData())
                 pkObject->ResetWorldObject();
         }
         pkIter->Next();
@@ -990,10 +990,10 @@ struct HavokObject
     void* source;
     HavokProperty* property;
 
-    void FUN_00a68bf0();
+    void NiAVObject_UpdateWorldLoc();
 };
 
-extern char DAT_012043f8;
+extern char bhkCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8309acb0 (old: DAT_012043f8)
 // @fnv 0x00c8f210
 // pdb: bhkRigidBody::SetFixed | bhkRigidBody.obj | retail, object-file gap fill, high
 // pdb params: apObject, abFix, abAddRemainingConstraints
@@ -1002,11 +1002,11 @@ void __cdecl ApplyHavokOperation(HavokObject* apObject, int abFix, void* abAddRe
 {
     if (apObject != 0)
     {
-        apObject->FUN_00a68bf0();
+        apObject->NiAVObject_UpdateWorldLoc();
         HavokProperty* property = apObject->property;
         if (property != 0)
         {
-            HavokLookup* lookup = property->FUN_00653290(&DAT_012043f8);
+            HavokLookup* lookup = property->FUN_00653290(&bhkCollisionObject_ms_RTTI);
             if (lookup != 0 && lookup->shape != 0)
             {
                 if ((char)abFix)
@@ -1517,24 +1517,24 @@ struct ScopedMemoryContext
     }
 };
 
-struct GlobalObject_004ee810
+struct BSSimpleList_View2 // src: XBOX_DEBUG_PDB 0x826333a8 (old: GlobalObject_004ee810)
 {
     void BSSimpleList_NiPointer_bhkAction_RemoveAll();
 };
 
-struct FUN_00c9d4c0_holder
+struct bhkEntity_View3 // src: XBOX_RETAIL_PDB 0x8296bcd0 (old: FUN_00c9d4c0_holder)
 {
     void bhkEntity_Kill();
 };
 
-struct Shell_c8da40 : public FUN_00c9d4c0_holder
+struct bhkRigidBody_View39 : public bhkEntity_View3 // src: XBOX_RETAIL_PDB 0x8295c2b0 (old: Shell_c8da40)
 {
     int unk;
     int unkCur;
     int unkValue;
     int unk0c;
     int uNewnk;
-    GlobalObject_004ee810 uTmpnk;
+    BSSimpleList_View2 uTmpnk;
 
     void bhkRigidBody_Kill();
 };
@@ -1544,15 +1544,15 @@ struct Shell_c8da40 : public FUN_00c9d4c0_holder
 // src: XBOX_PDB 0x00c8da40
 // pdb: bhkRigidBody::Kill | bhkRigidBody.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext
-void Shell_c8da40::bhkRigidBody_Kill()
+void bhkRigidBody_View39::bhkRigidBody_Kill()
 {
     ScopedMemoryContext kContext(0x10);
     uTmpnk.BSSimpleList_NiPointer_bhkAction_RemoveAll();
     bhkEntity_Kill();
 }
 
-extern char DAT_0126818c;
-extern char DAT_01268628;
+extern char bhkConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830febf4 (old: DAT_0126818c)
+extern char bhkFixedConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fece4 (old: DAT_01268628)
 class C8DAC0Object
 {
   public:
@@ -1613,10 +1613,10 @@ struct C8DAC0Node
     C8DAC0Object* m_pPointer;
     C8DAC0Node* m_pkNext;
 };
-class C8DAC0Owner
+class bhkRigidBody_View22 // src: XBOX_RETAIL_PDB 0x8295c2f0 (old: C8DAC0Owner)
 {
   public:
-    virtual ~C8DAC0Owner();
+    virtual ~bhkRigidBody_View22();
 
     unsigned int unk04;
     unsigned int unk08;
@@ -1635,7 +1635,7 @@ class C8DAC0Owner
 // pdb: bhkRigidBody::AddActConToWorld | bhkRigidBody.obj | retail, call graph, high
 // pdb params: apWorld
 // pdb locals: plist, bfixed, bconstraint, bfixedConstraint
-void C8DAC0Owner::UpdateMatchingNodes(void* apWorld)
+void bhkRigidBody_View22::UpdateMatchingNodes(void* apWorld)
 {
     bool bFilterByKind = (bool)(GetField(4, 2) & 1);
     for (C8DAC0Node* pkNode = &m_kHead; pkNode; pkNode = pkNode->m_pkNext)
@@ -1643,8 +1643,8 @@ void C8DAC0Owner::UpdateMatchingNodes(void* apWorld)
         if (!pkNode->m_pPointer)
             break;
         bool bMatch = bFilterByKind &&
-                      C8DAC0IsKindOf(reinterpret_cast<const NiRTTI&>(DAT_0126818c), pkNode->m_pPointer) &&
-                      C8DAC0IsKindOf(reinterpret_cast<const NiRTTI&>(DAT_01268628), pkNode->m_pPointer);
+                      C8DAC0IsKindOf(reinterpret_cast<const NiRTTI&>(bhkConstraint_ms_RTTI), pkNode->m_pPointer) &&
+                      C8DAC0IsKindOf(reinterpret_cast<const NiRTTI&>(bhkFixedConstraint_ms_RTTI), pkNode->m_pPointer);
         if (!bFilterByKind || bMatch)
             pkNode->m_pPointer->Update(apWorld);
     }
@@ -1660,16 +1660,17 @@ struct LiquidLink
 {
     ~LiquidLink();
 };
-struct FUN_00c8e9c0 : LiquidBase
+struct bhkRigidBody_View12 : LiquidBase // src: EXE 0x010301b4 (old: FUN_00c8e9c0)
 {
     LiquidLink link;
     void bhkRigidBody_Kill();
-    virtual ~FUN_00c8e9c0();
+    virtual ~bhkRigidBody_View12();
 };
 // Destructor that calls FUN_00c8da40 and decrements g_iLiquidActionCount.
 // @fnv 0x00c8e9c0
+// src: XBOX_RETAIL_PDB 0x8295d5d8
 // pdb: bhkRigidBody::~bhkRigidBody | bhkRigidBody.obj | retail, object-file gap fill, high
-FUN_00c8e9c0::~FUN_00c8e9c0()
+bhkRigidBody_View12::~bhkRigidBody_View12()
 {
     bhkRigidBody_Kill();
     --g_iLiquidActionCount;
@@ -1783,7 +1784,7 @@ struct LinkNodePool
 };
 extern LinkNodePool g_linkNodePool;
 
-class FUN_00c88990_cls
+class BSSimpleList_View33 // src: XBOX_RETAIL_PDB 0x8295a300 (old: FUN_00c88990_cls)
 {
   public:
     NiRefObject* m_pEntryObject;
@@ -1794,7 +1795,7 @@ class FUN_00c88990_cls
 // @fnv 0x00c88990
 // pdb: BSSimpleList<NiPointer<NiAVObject> >::RemoveHead | BSClonePool.obj | retail, call graph, high
 // pdb locals: pkNext
-void FUN_00c88990_cls::PopAndRelease()
+void BSSimpleList_View33::PopAndRelease()
 {
     LinkNode* node = m_pNext;
     if (node != 0)
@@ -1842,9 +1843,9 @@ void __cdecl bhkRigidBody_RemoveAllActionConstraints(HavokObject* apObject)
 
     if (apObject->property)
     {
-        HavokLookup* link = apObject->property->FUN_00653290(&DAT_012043f8);
+        HavokLookup* link = apObject->property->FUN_00653290(&bhkCollisionObject_ms_RTTI);
         if (link && link->shape)
-            reinterpret_cast<C8EC60World*>(link->shape)->bhkRigidBody_RemoveActionConstraints();
+            reinterpret_cast<bhkRigidBody_View23*>(link->shape)->bhkRigidBody_RemoveActionConstraints();
     }
 
     NiNode* node = apObject->GetCellChildAt();
@@ -1857,7 +1858,7 @@ void __cdecl bhkRigidBody_RemoveAllActionConstraints(HavokObject* apObject)
 
 #include <xmmintrin.h>
 
-extern hkVector4 DAT_01267e30;
+extern hkVector4 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 namespace c8d {
 struct Body
 {
@@ -1871,7 +1872,7 @@ struct Ent
     Body* m_pPhysicsBody;
     hkVector4 GetCenterOfMassLocal_00c8d200();
 };
-// Returns the physics body's m_kPos, or the global DAT_01267e30 vector when this or the body pointer is null.
+// Returns the physics body's m_kPos, or the global hkVector4Zero vector when this or the body pointer is null.
 // @fnv 0x00c8d200
 // src: XBOX_PDB 0x00c8d200
 // pdb: bhkRigidBody::GetCenterOfMassLocal | bhkRigidBody.obj | debug, vtable slot, medium
@@ -1883,7 +1884,7 @@ hkVector4 Ent::GetCenterOfMassLocal_00c8d200()
     if (this && m_pPhysicsBody)
         p = &m_pPhysicsBody->m_kPos;
     else
-        p = &DAT_01267e30;
+        p = &hkVector4Zero;
     return *p;
 }
 }
@@ -1917,7 +1918,7 @@ hkVector4 Outer::GetVec() const
     return *p;
 }
 
-extern hkTransform DAT_01268370;
+extern hkTransform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 struct EntityBase_c8d3
 {
@@ -1939,7 +1940,7 @@ class WorldObject_c8d3
     void bhkRigidBody_GetAabbLocal(hkAabb& arOut);
 };
 
-// Fills kOut from the entity shape's getAabb (global transform DAT_01268370, tolerance 0.001), or a +-0.001 box around zero when there is no shape.
+// Fills kOut from the entity shape's getAabb (global transform hkTransformIdentity, tolerance 0.001), or a +-0.001 box around zero when there is no shape.
 // @fnv 0x00c8d390
 // src: XBOX_RETAIL_PDB 0x00c8d390
 // pdb: bhkRigidBody::GetAabbLocal | bhkRigidBody.obj | retail, object-file gap fill, high
@@ -1961,7 +1962,7 @@ void WorldObject_c8d3::bhkRigidBody_GetAabbLocal(hkAabb& arOut)
     const hkpShape* pkShape = pkBody ? pkBody->getShape() : 0;
     if (pkShape)
     {
-        pkShape->CalculateAabb(DAT_01268370, 0.001f, arOut);
+        pkShape->CalculateAabb(hkTransformIdentity, 0.001f, arOut);
     }
     else
     {
@@ -2048,15 +2049,16 @@ struct BhkRigidBody
     char m_bEnableDeactivation;
     char m_iAutoRemoveLevel;
 
-    BhkRigidBody& FromOldCinfo(const OldCinfo& src);
+    BhkRigidBody& bhkRigidBodyCinfo_OperatorAssign(const OldCinfo& src);
 };
 
 // Copies collision and motion fields from src, remapping motion, deactivation, and quality values into BhkRigidBody fields.
 // @fnv 0x00c8d510
+// src: XBOX_RETAIL_PDB 0x8295bd38
 // pdb: bhkRigidBodyCinfo::operator= | bhkRigidBody.obj | retail, object-file run extension, low
 // pdb params: arInfo
 // pdb locals: quality_type
-BhkRigidBody& BhkRigidBody::FromOldCinfo(const OldCinfo& src)
+BhkRigidBody& BhkRigidBody::bhkRigidBodyCinfo_OperatorAssign(const OldCinfo& src)
 {
     m_fGravityFactor = 1.0f;
     unk28 = 0;
@@ -2154,11 +2156,11 @@ struct BuildSettings
     signed char motionType, response, quality, solver;
     unsigned char unkD8, unkD9, callback, unkDB;
 };
-struct FUN_00ca8c90;
+struct hkpRigidBody_View5;
 struct BodyAllocator
 {
     virtual void unused();
-    virtual FUN_00ca8c90* Allocate(unsigned int size);
+    virtual hkpRigidBody_View5* Allocate(unsigned int size);
 };
 struct BodyMemory
 {
@@ -2170,7 +2172,7 @@ struct BodyMemory
     }
 };
 BodyMemory* hkMemoryRouter_getInstance();
-struct FUN_00ca8c90
+struct hkpRigidBody_View5 // src: XBOX_RETAIL_PDB 0x8296e168 (old: FUN_00ca8c90)
 {
     unsigned int unk00;
     unsigned short allocationSize, references;
@@ -2308,12 +2310,12 @@ struct FUN_00ca8c90
     unsigned int unk214;
     unsigned int unk218;
     unsigned int unk21C;
-    FUN_00ca8c90(void* settings);
+    hkpRigidBody_View5(void* settings);
     void hkpRigidBody_setMotionType(int newState, int preferredActivationState, int collisionFilterUpdateMode);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
     static void* operator new(unsigned int size)
     {
-        FUN_00ca8c90* p = (FUN_00ca8c90*)hkMemoryRouter_getInstance()->AllocateBody(size);
+        hkpRigidBody_View5* p = (hkpRigidBody_View5*)hkMemoryRouter_getInstance()->AllocateBody(size);
         p->allocationSize = (unsigned short)size;
         return p;
     }
@@ -2370,7 +2372,7 @@ struct BodyBuild
     virtual void slot80();
     virtual void slot84();
     virtual void slot88();
-    virtual void SetBody(FUN_00ca8c90* body);
+    virtual void SetBody(hkpRigidBody_View5* body);
     virtual void slot90();
     virtual void slot94();
     virtual void slot98();
@@ -2439,14 +2441,14 @@ void BodyBuild::ConfigureBody(BuildSettings* arInfo)
     arInfo->callback = 3;
     arInfo->unk20 = arInfo->unk00;
     arInfo->unk24 = arInfo->unk04;
-    FUN_00ca8c90* body = new FUN_00ca8c90(&arInfo->unk20);
+    hkpRigidBody_View5* body = new hkpRigidBody_View5(&arInfo->unk20);
     if (savedMotion != 8)
     {
         arInfo->motionType = (signed char)savedMotion;
         body->hkpRigidBody_setMotionType(savedMotion, 1, 0);
     }
     SetBody(body);
-    body->FUN_00c905b0();
+    body->hkReferencedObject_removeReference();
     int motion = arInfo->motionType;
     if (motion > 0 && (motion <= 3 || motion == 6) && arInfo->motionType > 0)
     {
@@ -2496,7 +2498,7 @@ struct Matrix
 };
 struct Receiver
 {
-    void setTransformedPos_00c7f640(Matrix*, const __m128*);
+    void hkVector4_setTransformedPos(Matrix*, const __m128*);
 };
 struct BodySlot
 {
@@ -2554,8 +2556,8 @@ void CollisionOwner::DispatchCollision(Receiver* arOut)
     {
         first = _mm_setr_ps(DAT_0104ffb8, DAT_0104ffb8, DAT_0104ffb8, DAT_01011d78);
         second = _mm_setr_ps(DAT_01017d00, DAT_01017d00, DAT_01017d00, DAT_01011d78);
-        arOut->setTransformedPos_00c7f640(&source, &first);
-        ((Receiver*)((char*)arOut + 16))->setTransformedPos_00c7f640(&source, &second);
+        arOut->hkVector4_setTransformedPos(&source, &first);
+        ((Receiver*)((char*)arOut + 16))->hkVector4_setTransformedPos(&source, &second);
     }
 }
 
@@ -2569,7 +2571,7 @@ inline void hkVector4::Interpolate(const hkVector4& oldValue, const hkVector4& n
 
 namespace fnv_00c8e800 {
 
-extern NiRTTI DAT_012043f8;
+extern NiRTTI bhkCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8309acb0 (old: DAT_012043f8)
 struct Node;
 struct Collision;
 struct Object
@@ -2646,7 +2648,7 @@ struct Body
     virtual void Slot58();
     virtual void Slot59();
     virtual void GetNavMeshData(hkVector4* out);
-    float FUN_0062ab20();
+    float bhkRigidBody_GetDynamicMass();
 };
 struct Collision : Object
 {
@@ -2706,7 +2708,7 @@ inline bool IsKindOfType(Collision* object)
     const NiRTTI* type = object->GetRTTI();
     while (type)
     {
-        if (type == &DAT_012043f8)
+        if (type == &bhkCollisionObject_ms_RTTI)
             return true;
         type = type->m_pkBaseRTTI;
     }
@@ -2739,7 +2741,7 @@ void __cdecl bhkRigidBody_CalculateCOMAndMassRecursive(Object* apObject, hkVecto
     Body* body = data->body;
     if (!body)
         return;
-    float mass = body->FUN_0062ab20();
+    float mass = body->bhkRigidBody_GetDynamicMass();
     hkVector4 next;
     body->GetNavMeshData(&next);
     *afMass += mass;
@@ -2788,7 +2790,7 @@ class WorldObject_c8ea
   public:
     virtual void v00();
     void bhkEntity_LoadBinary(char* arStream);
-    float FUN_0062ab20();
+    float bhkRigidBody_GetDynamicMass();
 };
 
 struct LoadStream_c8ea
@@ -2869,7 +2871,7 @@ void Entity_c8ea::bhkRigidBody_LoadBinary(char* arStream)
         ((RigidBody_c8ea*)pkBody)->bhkRigidBodyCinfo_Endian();
     if (*(float*)(pkBody + 0xc8) > 1000.0)
         *(float*)(pkBody + 0xc8) = 1000.0f;
-    if (*(float*)(pkBody + 0xb0) == 0.0f && FUN_0062ab20() == 0.0f)
+    if (*(float*)(pkBody + 0xb0) == 0.0f && bhkRigidBody_GetDynamicMass() == 0.0f)
     {
         unsigned int uiType = ((RigidBody_c8ea*)pkBody)->m_uiValue1 & 0x7f;
         if (uiType != 2 && uiType != 0x1c)
@@ -2896,11 +2898,11 @@ class Constraint_eb20
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3c();
     virtual void vf40();
     virtual void vf44();
@@ -2909,7 +2911,7 @@ class Constraint_eb20
     virtual void vf50();
     virtual void vf54();
     virtual void vf58();
-    virtual void vf5c();
+    virtual void hkpCharacterMotion_applyForce();
     virtual void vf60();
     virtual void vf64();
     virtual void vf68();
@@ -3202,7 +3204,7 @@ struct MemContextGuard_eb20
     }
 };
 
-extern char DAT_0126818c;
+extern char bhkConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830febf4 (old: DAT_0126818c)
 
 // If in a world, registers linked constraints and pops them, sets the world on the others when bSetWorld is true, then clears the in-world bit.
 // @fnv 0x00c8eb20
@@ -3228,7 +3230,7 @@ void RefObject_eb20::bhkRigidBody_UnFix(bool abAddRemainingConstraints)
                     if (!pkItem)
                         break;
                     Constraint_eb20* pkConstraint =
-                        pkItem->IsKindOfType(reinterpret_cast<const NiRTTI&>(DAT_0126818c)) ? pkItem : 0;
+                        pkItem->IsKindOfType(reinterpret_cast<const NiRTTI&>(bhkConstraint_ms_RTTI)) ? pkItem : 0;
                     if (pkConstraint)
                     {
                         if (pkConstraint->GetLinkedRecordValue())
@@ -3448,7 +3450,7 @@ struct MemScope
     }
 };
 
-extern const unsigned char* const g_01268310_arg1;
+extern const unsigned char* const bhkMalleableConstraint_ms_RTTI_arg1;
 struct Obj
 {
     virtual void v0();
@@ -3788,7 +3790,7 @@ void Target::bhkRigidBody_Fix()
         Obj* object = node->object;
         if (!object)
             break;
-        bool valid = object->isType((const NiRTTI*)&g_01268310_arg1);
+        bool valid = object->isType((const NiRTTI*)&bhkMalleableConstraint_ms_RTTI_arg1);
         node = node->next;
         Obj* body = valid ? object : 0;
         if (body)

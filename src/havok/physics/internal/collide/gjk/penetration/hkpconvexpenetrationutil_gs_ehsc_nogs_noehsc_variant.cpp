@@ -23,7 +23,7 @@ struct Obj
     int m_iThirdValue;
     int m_auiShapeKeys[4];
     Entry m_usTrailingValue[4];
-    void ProcessEntries_00e2d440();
+    void hkpWingedEdge_addTetrahedron();
     void SetEntries(const hkVector4* a, const hkVector4* b, const hkVector4* c);
 };
 struct FUN_00df9c40_Obj
@@ -127,7 +127,7 @@ struct hkpCdVertexPairDF9B
 class hkpMinkowskiDF9B
 {
   public:
-    void UpdateState_00df9b50(const hkVector4& kDirection, hkpCdVertexPairDF9B& kOut) const;
+    void hkpConvexPenetrationUtil_getPointForSimplex(const hkVector4& kDirection, hkpCdVertexPairDF9B& kOut) const;
 
     hkTransform m_kTransform;
     unsigned int unk40, unk44, unk48, unk4C, unk50;
@@ -136,8 +136,8 @@ class hkpMinkowskiDF9B
 };
 
 // @fnv 0x00df9b50
-// src: GUESS 0x00df9b50 (confidence: low)
-void hkpMinkowskiDF9B::UpdateState_00df9b50(const hkVector4& kDirection, hkpCdVertexPairDF9B& kOut) const
+// src: XBOX_RETAIL_PDB 0x82afeec8
+void hkpMinkowskiDF9B::hkpConvexPenetrationUtil_getPointForSimplex(const hkVector4& kDirection, hkpCdVertexPairDF9B& kOut) const
 {
     m_pShapeA->GetSupportVertex(kDirection, reinterpret_cast<Vector4WithInt24W&>(kOut.m_kVertexA));
     hkVector4 kNegDir;
@@ -182,11 +182,11 @@ struct S00df9ef0_Hit
     int d;
 };
 
-struct S00df9ef0_Obj
+struct hkpConvexPenetrationUtil_View // src: XBOX_RETAIL_PDB 0x82afeec8 (old: S00df9ef0_Obj)
 {
-    void UpdateState_00df9b50(const hkVector4* in, hkVector4* out);
+    void hkpConvexPenetrationUtil_getPointForSimplex(const hkVector4* in, hkVector4* out);
 
-    void ComputeValues_00df9ef0(hkVector4* p, S00df9ef0_Pad<hkVector4> r, S00df9ef0_Hit* q, S00df9ef0_Pad<float> outF);
+    void hkpConvexPenetrationUtil_findBestProjection(hkVector4* p, S00df9ef0_Pad<hkVector4> r, S00df9ef0_Hit* q, S00df9ef0_Pad<float> outF);
 };
 
 static float S00df9ef0_Dot3(__m128 v)
@@ -199,19 +199,19 @@ static float S00df9ef0_Dot3(__m128 v)
 }
 
 // @fnv 0x00df9ef0
-// src: GUESS 0x00df9ef0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aff2c8
 // pdb: hkpConvexPenetrationUtil::findBestProjection | hkpConvexPenetrationUtil.obj | retail, object-file run extension, low
 // pdb params: direction, from, result, bestDistanceOut
 // pdb locals: directionNeg, pA
-void S00df9ef0_Obj::ComputeValues_00df9ef0(hkVector4* p, S00df9ef0_Pad<hkVector4> r, S00df9ef0_Hit* q,
+void hkpConvexPenetrationUtil_View::hkpConvexPenetrationUtil_findBestProjection(hkVector4* p, S00df9ef0_Pad<hkVector4> r, S00df9ef0_Hit* q,
                                  S00df9ef0_Pad<float> outF)
 {
     S00df9ef0_Hit h;
     hkVector4 neg;
     _mm_store_ps(&neg.x, _mm_xor_ps(_mm_load_ps(&p->x), DAT_010c44d0));
-    this->UpdateState_00df9b50(p, &h.a);
+    this->hkpConvexPenetrationUtil_getPointForSimplex(p, &h.a);
     S00df9ef0_Hit* qq = q;
-    this->UpdateState_00df9b50(&neg, &qq->a);
+    this->hkpConvexPenetrationUtil_getPointForSimplex(&neg, &qq->a);
 
     float f1 = S00df9ef0_Dot3(_mm_mul_ps(_mm_sub_ps(_mm_load_ps(&h.a.x), _mm_load_ps(&r->x)), _mm_load_ps(&p->x)));
     float f2 = S00df9ef0_Dot3(_mm_mul_ps(_mm_sub_ps(_mm_load_ps(&qq->a.x), _mm_load_ps(&r->x)), _mm_load_ps(&neg.x)));
@@ -294,15 +294,15 @@ struct Tester
     int unk38;
     int unk3C;
     hkVector4 m_40;
-    int ComputeValues_00df9c90(Shape* shape, const Tri* tri, const hkVector4* pos, int* result);
+    int hkpConvexPenetrationUtil_tryToExpandPolytope(Shape* shape, const Tri* tri, const hkVector4* pos, int* result);
 };
 
 // @fnv 0x00df9c90
-// src: GUESS 0x00df9c90 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aff000
 // pdb: hkpConvexPenetrationUtil::tryToExpandPolytope | hkpConvexPenetrationUtil.obj | retail, object-file run extension, low
 // pdb params: we, nearestTriangle, newVertex, failureReason
 // pdb locals: edgeChain, chainLength
-int Tester::ComputeValues_00df9c90(Shape* shape, const Tri* tri, const hkVector4* pos, int* result)
+int Tester::hkpConvexPenetrationUtil_tryToExpandPolytope(Shape* shape, const Tri* tri, const hkVector4* pos, int* result)
 {
     Edges edges;
     __m128 p = *(const __m128*)pos;

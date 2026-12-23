@@ -17,7 +17,7 @@ public:
 
     void DestroyCompressedArchiveFile();
     bool CompressedArchiveFile_Open(bool a1, bool a2);
-    void FUN_00aa15a0();
+    void NiFile_Flush();
     unsigned int ReadAtOffset(void* buffer, unsigned int size, int mode);
     unsigned int CompressedArchiveFile_ReadF(char* buffer, unsigned int size);
     void* FUN_00afc6c0(unsigned int flags);

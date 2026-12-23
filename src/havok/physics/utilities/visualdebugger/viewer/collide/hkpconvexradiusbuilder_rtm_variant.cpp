@@ -19,7 +19,7 @@ extern "C++" __m128 _mm_setr_ps(float, float, float, float);
 #else
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
 #endif
-extern const Transform DAT_01268370;
+extern const Transform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 struct Shape
 {
     virtual void slot00();
@@ -54,7 +54,7 @@ static void _addBoundingPlanes(Shape* s, PlaneArray* planes, float radius)
     // getBounds fills uninitialized output storage; do not invoke hkAabb::hkAabb().
     __m128 boundsStorage[sizeof(hkAabb) / sizeof(__m128)];
     hkAabb& bounds = *reinterpret_cast<hkAabb*>(boundsStorage);
-    s->getBounds(&DAT_01268370, radius, &bounds);
+    s->getBounds(&hkTransformIdentity, radius, &bounds);
     Holder* holder = hkMemoryRouter_getInstance();
     Allocator* allocationHeap = holder->allocator;
     int wanted = planes->size + 6;

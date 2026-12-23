@@ -53,21 +53,21 @@ void NiPSysMeshUpdateModifier::LoadBinary(NiStream& kStream)
     kStream.ReadUnsignedInteger();
 }
 
-struct FUN_00c206a0_shell : public NiPSysRotationModifier
+struct NiPSysRotationModifier_View2 : public NiPSysRotationModifier // src: XBOX_RETAIL_PDB 0x8287b0f8 (confidence: medium) (old: FUN_00c206a0_shell)
 {
     void* NiPSysRotationModifier_GetRTTI();
 };
 
-extern "C" void* g_01202528;
+extern "C" void* NiPSysRotationModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b50 (old: g_01202528)
 
 // @fnv 0x00c206a0
 // src: COMMUNITY 0x00c206a0
-void* FUN_00c206a0_shell::NiPSysRotationModifier_GetRTTI()
+void* NiPSysRotationModifier_View2::NiPSysRotationModifier_GetRTTI()
 {
-    return &g_01202528;
+    return &NiPSysRotationModifier_ms_RTTI;
 }
 
-struct FUN_00c20a00_shell : public NiPSysRotationModifier
+struct NiPSysRotationModifier_View4 : public NiPSysRotationModifier // src: XBOX_RETAIL_PDB 0x8287b468 (old: FUN_00c20a00_shell)
 {
     void NiPSysRotationModifier_PostLinkObject(NiStream*);
 };
@@ -78,7 +78,7 @@ struct FUN_00c20a00_shell : public NiPSysRotationModifier
 // pdb: NiPSysRotationModifier::PostLinkObject | NiPSysRotationModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: pfRotationSpeeds, us
-void FUN_00c20a00_shell::NiPSysRotationModifier_PostLinkObject(NiStream* kStream)
+void NiPSysRotationModifier_View4::NiPSysRotationModifier_PostLinkObject(NiStream* kStream)
 {
     NiObject::LinkObject(*kStream);
     if (*(unsigned int*)((char*)kStream + 0xD8) < 0x14000002)
@@ -96,14 +96,14 @@ void FUN_00c20a00_shell::NiPSysRotationModifier_PostLinkObject(NiStream* kStream
     }
 }
 
-struct FUN_00c20a60_shell : public NiPSysRotationModifier
+struct NiPSysRotationModifier_View5 : public NiPSysRotationModifier // src: XBOX_RETAIL_PDB 0x8287b508 (old: FUN_00c20a60_shell)
 {
     bool NiPSysRotationModifier_IsEqual(NiObject*);
 };
 
-struct Call_439090_tgt
+struct NiPoint3_View180 // src: XBOX_DEBUG_PDB 0x824f79f0 (old: Call_439090_tgt)
 {
-    bool Call_439090(const NiPoint3&);
+    bool OperatorNotEquals(const NiPoint3&);
 };
 
 // @fnv 0x00c20a60
@@ -111,7 +111,7 @@ struct Call_439090_tgt
 // pdb: NiPSysRotationModifier::IsEqual | NiPSysRotationModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool FUN_00c20a60_shell::NiPSysRotationModifier_IsEqual(NiObject* pkObject)
+bool NiPSysRotationModifier_View5::NiPSysRotationModifier_IsEqual(NiObject* pkObject)
 {
     NiPSysRotationModifier* pkDest = static_cast<NiPSysRotationModifier*>(pkObject);
     if (NiPSysModifier::IsEqual(pkDest) && pkDest->m_fInitialRotSpeed == m_fInitialRotSpeed &&
@@ -120,12 +120,12 @@ bool FUN_00c20a60_shell::NiPSysRotationModifier_IsEqual(NiObject* pkObject)
         pkDest->m_fInitialRotAngle == m_fInitialRotAngle &&
         pkDest->m_fInitialRotAngleVar == m_fInitialRotAngleVar &&
         pkDest->m_bRandomInitialAxis == m_bRandomInitialAxis &&
-        !reinterpret_cast<Call_439090_tgt*>(&pkDest->m_kInitialAxis)->Call_439090(m_kInitialAxis))
+        !reinterpret_cast<NiPoint3_View180*>(&pkDest->m_kInitialAxis)->OperatorNotEquals(m_kInitialAxis))
         return true;
     return false;
 }
 
-extern int DAT_010bdaec;
+extern int NiPSysRotationModifier_vftable; // src: EXE 0x010bdaec (old: DAT_010bdaec)
 extern int DAT_011a946c;
 extern int DAT_011a9470;
 extern int DAT_011a9474;
@@ -144,7 +144,7 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject()
     if (pModifier)
     {
         ::new (static_cast<NiPSysPositionModifier*>(pModifier)) NiPSysPositionModifier();
-        *(void**)pModifier = (void*)&DAT_010bdaec;
+        *(void**)pModifier = (void*)&NiPSysRotationModifier_vftable;
         pModifier->m_fInitialRotAngleVar = pModifier->m_fInitialRotAngle =
             pModifier->m_fInitialRotSpeedVar = pModifier->m_fInitialRotSpeed = 0.0f;
         *reinterpret_cast<int*>(&pModifier->m_kInitialAxis.x) = DAT_011a946c;
@@ -157,38 +157,39 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject()
     return 0;
 }
 
-struct FUN_00c20d00_shell : public NiPSysRotationModifier
+struct NiPSysRotationModifier_View6 : public NiPSysRotationModifier // src: XBOX_RETAIL_PDB 0x8287b918 (old: FUN_00c20d00_shell)
 {
-    void AddRotationStrings(void*);
+    void NiPSysRotationModifier_GetViewerStrings(void*);
 };
 
 
-struct Base00c319e0
+struct NiPSysModifier_View2 // src: XBOX_RETAIL_PDB 0x82881ca0 (old: Base00c319e0)
 {
-    void FUN_00c319e0(StrArr*);
+    void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 
-char* _FUN_00a7d330(char const*);
-char* _FUN_00a7d370(char const*, bool);
-char* NiGetViewerString_00a7d550(char const*, float);
+char* NiGetViewerString_2(char const*);
+char* NiGetViewerString(char const*, bool);
+char* NiGetViewerString_9(char const*, float);
 
 struct NiPoint3Proxy
 {
-    char* GetViewerString_00a59af0(char const*);
+    char* NiPoint3_GetViewerString(char const*);
 };
 
 // Appends the rotation modifier's property names and values to a string array, growing it as needed via SetSize and SetAt.
 // @fnv 0x00c20d00
+// src: XBOX_RETAIL_PDB 0x8287b918
 // pdb: NiPSysRotationModifier::GetViewerStrings | NiPSysRotationModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00c20d00_shell::AddRotationStrings(void* pkStrings)
+void NiPSysRotationModifier_View6::NiPSysRotationModifier_GetViewerStrings(void* pkStrings)
 {
     StrArr* strings = static_cast<StrArr*>(pkStrings);
     char* value;
 
-    reinterpret_cast<Base00c319e0*>(this)->FUN_00c319e0(strings);
+    reinterpret_cast<NiPSysModifier_View2*>(this)->NiPSysModifier_GetViewerStrings(strings);
 
-    value = _FUN_00a7d330(static_cast<char const*>(g_01202528));
+    value = NiGetViewerString_2(static_cast<char const*>(NiPSysRotationModifier_ms_RTTI));
     unsigned int count = strings->m_usSize;
     if (count >= strings->m_usMaxSize)
     {
@@ -196,7 +197,7 @@ void FUN_00c20d00_shell::AddRotationStrings(void* pkStrings)
     }
     strings->SetAt(count, value);
 
-    value = NiGetViewerString_00a7d550("Initial Rotation Speed", m_fInitialRotSpeed);
+    value = NiGetViewerString_9("Initial Rotation Speed", m_fInitialRotSpeed);
     count = strings->m_usSize;
     if (count >= strings->m_usMaxSize)
     {
@@ -204,7 +205,7 @@ void FUN_00c20d00_shell::AddRotationStrings(void* pkStrings)
     }
     strings->SetAt(count, value);
 
-    value = NiGetViewerString_00a7d550("Initial Rotation Speed Variation", m_fInitialRotSpeedVar);
+    value = NiGetViewerString_9("Initial Rotation Speed Variation", m_fInitialRotSpeedVar);
     count = strings->m_usSize;
     if (count >= strings->m_usMaxSize)
     {
@@ -212,7 +213,7 @@ void FUN_00c20d00_shell::AddRotationStrings(void* pkStrings)
     }
     strings->SetAt(count, value);
 
-    value = _FUN_00a7d370("Random Rot Speed Sign", m_bRandomRotSpeedSign);
+    value = NiGetViewerString("Random Rot Speed Sign", m_bRandomRotSpeedSign);
     count = strings->m_usSize;
     if (count >= strings->m_usMaxSize)
     {
@@ -220,7 +221,7 @@ void FUN_00c20d00_shell::AddRotationStrings(void* pkStrings)
     }
     strings->SetAt(count, value);
 
-    value = NiGetViewerString_00a7d550("Initial Rotation Angle", m_fInitialRotAngle);
+    value = NiGetViewerString_9("Initial Rotation Angle", m_fInitialRotAngle);
     count = strings->m_usSize;
     if (count >= strings->m_usMaxSize)
     {
@@ -228,7 +229,7 @@ void FUN_00c20d00_shell::AddRotationStrings(void* pkStrings)
     }
     strings->SetAt(count, value);
 
-    value = NiGetViewerString_00a7d550("Initial Rotation Angle Variation", m_fInitialRotAngleVar);
+    value = NiGetViewerString_9("Initial Rotation Angle Variation", m_fInitialRotAngleVar);
     count = strings->m_usSize;
     if (count >= strings->m_usMaxSize)
     {
@@ -236,7 +237,7 @@ void FUN_00c20d00_shell::AddRotationStrings(void* pkStrings)
     }
     strings->SetAt(count, value);
 
-    value = _FUN_00a7d370("Random Initial Axis", m_bRandomInitialAxis);
+    value = NiGetViewerString("Random Initial Axis", m_bRandomInitialAxis);
     count = strings->m_usSize;
     if (count >= strings->m_usMaxSize)
     {
@@ -245,7 +246,7 @@ void FUN_00c20d00_shell::AddRotationStrings(void* pkStrings)
     strings->SetAt(count, value);
 
     NiPoint3Proxy* initialAxis = reinterpret_cast<NiPoint3Proxy*>(reinterpret_cast<char*>(this) + 0x28);
-    value = initialAxis->GetViewerString_00a59af0("Initial Axis");
+    value = initialAxis->NiPoint3_GetViewerString("Initial Axis");
     count = strings->m_usSize;
     if (count >= strings->m_usMaxSize)
     {
@@ -283,7 +284,7 @@ struct FnvModBase
     unsigned int m_uiUpdateOrder;
     void* m_pkTarget;
     bool m_bModifierActive;
-    void FUN_00c31950(void* kStream);
+    void NiPSysModifier_SaveBinary(void* kStream);
 };
 
 struct FnvPoint3 : public NiPoint3
@@ -310,7 +311,7 @@ struct FnvRotMod : public FnvModBase
 // pdb params: kStream
 void FnvRotMod::NiPSysRotationModifier_SaveBinary(NiStream* kStream)
 {
-    FnvModBase::FUN_00c31950(kStream);
+    FnvModBase::NiPSysModifier_SaveBinary(kStream);
 
     {
         FnvOutStream* out = *(FnvOutStream**)((char*)kStream + 0x250);
@@ -540,7 +541,7 @@ template <class T> inline void CC20AE0LoadBinary(CC20AE0Stream& kStream, T& valu
     CC20AE0BinaryStreamLoad(*kStream.m_pUnderlyingStream, &value);
 }
 
-class CC20AE0Point3
+class NiColor_View5 // src: XBOX_RETAIL_PDB 0x82c07598 (old: CC20AE0Point3)
 {
   public:
     void LoadBinary(CC20AE0Stream& kStream);
@@ -550,7 +551,7 @@ class CC20AE0Point3
     float z;
 };
 
-class CC20AE0Modifier
+class NiPSysModifier_View3 // src: XBOX_RETAIL_PDB 0x82881b08 (old: CC20AE0Modifier)
 {
   public:
     virtual void LoadBinary(CC20AE0Stream& kStream);
@@ -562,7 +563,7 @@ class CC20AE0Modifier
     int unk14;
 };
 
-class CC20AE0FieldModifier : public CC20AE0Modifier
+class NiPSysRotationModifier_View : public NiPSysModifier_View3 // src: XBOX_RETAIL_PDB 0x8287b5f8 (old: CC20AE0FieldModifier)
 {
   public:
     void NiPSysRotationModifier_LoadBinary(CC20AE0Stream& kStream);
@@ -571,7 +572,7 @@ class CC20AE0FieldModifier : public CC20AE0Modifier
     float m_fFieldAttenuation;
     float m_fDistanceLimit;
     float m_fMaxDistanceSquared;
-    CC20AE0Point3 m_kLightVector;
+    NiColor_View5 m_kLightVector;
     bool m_bEnableMaxDistance;
     bool m_bFieldFlag;
 };
@@ -582,9 +583,9 @@ class CC20AE0FieldModifier : public CC20AE0Modifier
 // pdb: NiPSysRotationModifier::LoadBinary | NiPSysRotationModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bRandomInitialAxis, bRandomRotSpeedSign
-void CC20AE0FieldModifier::NiPSysRotationModifier_LoadBinary(CC20AE0Stream& kStream)
+void NiPSysRotationModifier_View::NiPSysRotationModifier_LoadBinary(CC20AE0Stream& kStream)
 {
-    CC20AE0Modifier::LoadBinary(kStream);
+    NiPSysModifier_View3::LoadBinary(kStream);
 
     CC20AE0LoadBinary(kStream, m_fInfluence);
     if (kStream.m_uiFileVersion >= 0x14000002)
@@ -712,17 +713,18 @@ static inline void FastSinCos(float fAngleDifference, float& fCos, float& fSin)
     fSin = DAT_011f52e0[i];
 }
 
-struct FUN_00c207a0_shell : public NiPSysRotationModifier
+struct NiPSysRotationModifier_View3 : public NiPSysRotationModifier // src: XBOX_RETAIL_PDB 0x8287b1e8 (old: FUN_00c207a0_shell)
 {
-    void UpdateParticleRotation(NiPSysData* pkData, unsigned short usNewParticle);
+    void NiPSysRotationModifier_Initialize(NiPSysData* pkData, unsigned short usNewParticle);
 };
 
 // Sets the rotation axis and initial rotation angle/speed for a new particle, using random values or the modifier's configured defaults.
 // @fnv 0x00c207a0
+// src: XBOX_RETAIL_PDB 0x8287b1e8
 // pdb: NiPSysRotationModifier::Initialize | NiPSysRotationModifier.obj | retail, object-file run extension, low
 // pdb params: pkData, usNewParticle
 // pdb locals: kRotationAxis, fTheta, fcos, fHypot, fZ, fsin, fPhi, fInitialRotSpeed
-void FUN_00c207a0_shell::UpdateParticleRotation(NiPSysData* pkSysData, unsigned short usNewParticle)
+void NiPSysRotationModifier_View3::NiPSysRotationModifier_Initialize(NiPSysData* pkSysData, unsigned short usNewParticle)
 {
     NiPSysData* pkData = pkSysData;
     NiPoint3* pkAxes = pkData->m_pkRotationAxes;

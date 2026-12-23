@@ -98,7 +98,7 @@ class ConvexChildShapeOwner : public hkpConvexShape
 {
   public:
     hkpSingleShapeContainer m_child;
-    ConvexChildShapeOwner* FUN_00d5e070(unsigned int uiFlags) throw();
+    ConvexChildShapeOwner* hkpTriSampledHeightFieldBvTreeShape_ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 inline hkpShapeContainer::~hkpShapeContainer() {}
@@ -110,9 +110,10 @@ inline hkpSingleShapeContainer::~hkpSingleShapeContainer()
 
 // Destroys the object and, when bit 0 of uiFlags is set, frees its memory via operator delete; returns this.
 // @fnv 0x00d5e070
+// src: XBOX_RETAIL_PDB 0x82a4bef0
 // pdb: hkpTriSampledHeightFieldBvTreeShape::`scalar deleting destructor' | hkpTriSampledHeightFieldBvTreeShape.obj | retail, vtable slot, high
 // pdb params: this
-ConvexChildShapeOwner* ConvexChildShapeOwner::FUN_00d5e070(unsigned int uiFlags) throw()
+ConvexChildShapeOwner* ConvexChildShapeOwner::hkpTriSampledHeightFieldBvTreeShape_ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     this->ConvexChildShapeOwner::~ConvexChildShapeOwner();
     if (uiFlags & 1)

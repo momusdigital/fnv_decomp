@@ -75,7 +75,7 @@ struct S_00d65180_Base2
     virtual void v0();
 };
 
-struct S_00d65180_Obj : S_00d65180_RefObj, S_00d65180_Base2
+struct hkpSimulationIslandViewer_View4 : S_00d65180_RefObj, S_00d65180_Base2 // src: XBOX_RETAIL_PDB 0x82a54b88 (old: S_00d65180_Obj)
 {
     int unkC;
     int unk10;
@@ -92,24 +92,24 @@ struct S_00d65180_Obj : S_00d65180_RefObj, S_00d65180_Base2
     int unk3C;
     int unk40;
     int unk44;
-    S_00d65180_Obj(void* arg) throw();
+    hkpSimulationIslandViewer_View4(void* arg) throw();
 };
 
-// Allocates and constructs an S_00d65180_Obj from arg, returning it as an S_00d65180_Base2 pointer.
+// Allocates and constructs an hkpSimulationIslandViewer_View4 from arg, returning it as an S_00d65180_Base2 pointer.
 // @fnv 0x00d65180
 // src: XBOX_PDB 0x00d65180
 // pdb: hkpSimulationIslandViewer::create | hkpSimulationIslandViewer.obj | retail, upstream name already matches, high
 // pdb params: contexts
 S_00d65180_Base2* hkpSimulationIslandViewer_create(void* contexts)
 {
-    return new S_00d65180_Obj(contexts);
+    return new hkpSimulationIslandViewer_View4(contexts);
 }
 
 extern int g_D651E0Value;
 
 // @fnv 0x00d651e0
-// src: GUESS 0x00d651e0 (confidence: low)
-int __cdecl Object_GetG_D651E0Value_00d651e0()
+// src: XBOX_RETAIL_PDB 0x82a55578
+int __cdecl hkpSimulationIslandViewer_getProcessTag()
 {
     return g_D651E0Value;
 }
@@ -130,19 +130,20 @@ struct FUN_00d65220_Service
     FUN_00d65220_Interface* unk10;
 };
 FUN_00d65220_Service* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00d65220_Class
+struct hkpSimulationIslandViewer // src: XBOX_RETAIL_PDB 0x82a54c60 (old: FUN_00d65220_Class)
 {
     void* vtable;
     unsigned short unk04;
-    void FUN_00d64ae0();
-    FUN_00d65220_Class* FUN_00d65220(char flags);
+    void hkpSimulationIslandViewer_Destructor();
+    hkpSimulationIslandViewer* ScalarDeletingDestructor(char flags);
 };
-// Calls FUN_00d64ae0, then if bit 0 of flags is set, notifies the service interface with this and unk04, and returns this.
+// Calls hkpSimulationIslandViewer_Destructor, then if bit 0 of flags is set, notifies the service interface with this and unk04, and returns this.
 // @fnv 0x00d65220
+// src: XBOX_RETAIL_PDB 0x82a555a0
 // pdb: hkpSimulationIslandViewer::`scalar deleting destructor' | hkpSimulationIslandViewer.obj | retail, vtable slot, high
-FUN_00d65220_Class* FUN_00d65220_Class::FUN_00d65220(char flags)
+hkpSimulationIslandViewer* hkpSimulationIslandViewer::ScalarDeletingDestructor(char flags)
 {
-    FUN_00d64ae0();
+    hkpSimulationIslandViewer_Destructor();
     if (flags & 1)
     {
         FUN_00d65220_Service* service = hkMemoryRouter_getInstance();
@@ -222,10 +223,10 @@ struct S_B20
 {
     virtual void b20v0();
 };
-struct FUN_00ddcc60 : S_B0, S_B8, S_B20
+struct hkpWorldViewerBase_View5 : S_B0, S_B8, S_B20 // src: XBOX_RETAIL_PDB 0x82ae0840 (old: FUN_00ddcc60)
 {
     S_P* m24;
-    virtual ~FUN_00ddcc60() throw();
+    virtual ~hkpWorldViewerBase_View5() throw();
 };
 struct S_D
 {
@@ -287,16 +288,17 @@ struct S_Arr
         m_cap = 0x80000000;
     }
 };
-struct FUN_00d64ae0 : FUN_00ddcc60, S_D
+struct hkpSimulationIslandViewer_View3 : hkpWorldViewerBase_View5, S_D // src: XBOX_RETAIL_PDB 0x82a54c60 (old: FUN_00d64ae0)
 {
     S_Arr m30;
     S_Arr m3c;
-    virtual ~FUN_00d64ae0() throw();
+    virtual ~hkpSimulationIslandViewer_View3() throw();
 };
 // Notifies each element in m24 via ClearValue, then clears the m3c and m30 arrays.
 // @fnv 0x00d64ae0
+// src: XBOX_RETAIL_PDB 0x82a54c60
 // pdb: hkpSimulationIslandViewer::~hkpSimulationIslandViewer | hkpSimulationIslandViewer.obj | retail, object-file run extension, low
-FUN_00d64ae0::~FUN_00d64ae0() throw()
+hkpSimulationIslandViewer_View3::~hkpSimulationIslandViewer_View3() throw()
 {
     if (m24)
     {
@@ -313,8 +315,8 @@ class RegistryOwner
     void* Register(const char* viewerName, void (*creationFunction)());
 };
 
-extern RegistryOwner* DAT_01269cd0;
-extern void* DAT_01268fdc;
+extern RegistryOwner* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
+extern void* hkpSimulationIslandViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff64c (old: DAT_01268fdc)
 extern const char str_010d19d0[];
 
 extern void RegisterCallback();
@@ -324,7 +326,7 @@ extern void RegisterCallback();
 // pdb: hkpSimulationIslandViewer::registerViewer | hkpSimulationIslandViewer.obj | retail, string-set bridge, high
 void hkpSimulationIslandViewer_registerViewer()
 {
-    DAT_01268fdc = DAT_01269cd0->Register(str_010d19d0, RegisterCallback);
+    hkpSimulationIslandViewer_m_tag = hkSingleton_s_instance_12->Register(str_010d19d0, RegisterCallback);
 }
 
 class hkListenerD64A
@@ -363,11 +365,11 @@ class hkBaseCD64A
   public:
     virtual ~hkBaseCD64A() throw();
 };
-class FUN_00ddccb0 : public hkBaseAD64A, public hkBaseBD64A, public hkBaseCD64A
+class hkpWorldViewerBase_View6 : public hkBaseAD64A, public hkBaseBD64A, public hkBaseCD64A // src: XBOX_RETAIL_PDB 0x82ae08e0 (old: FUN_00ddccb0)
 {
   public:
-    FUN_00ddccb0(void* contexts) throw();
-    virtual ~FUN_00ddccb0() throw();
+    hkpWorldViewerBase_View6(void* contexts) throw();
+    virtual ~hkpWorldViewerBase_View6() throw();
     hkWorldD64A* m_pOwningWorld;
 };
 struct FlagD64A
@@ -376,21 +378,22 @@ struct FlagD64A
     FlagD64A() : value(true)
     {}
 };
-class FUN_00d64a50 : public FUN_00ddccb0, public hkListenerD64A
+class hkpSimulationIslandViewer_View2 : public hkpWorldViewerBase_View6, public hkListenerD64A // src: XBOX_RETAIL_PDB 0x82a54b88 (old: FUN_00d64a50)
 {
   public:
     FlagD64A m_flagA;
     FlagD64A m_flagB;
     hkArray<void*> m_arrayA;
     hkArray<void*> m_arrayB;
-    FUN_00d64a50(void* pkInfo) throw();
-    virtual ~FUN_00d64a50() throw();
+    hkpSimulationIslandViewer_View2(void* pkInfo) throw();
+    virtual ~hkpSimulationIslandViewer_View2() throw();
 };
 // After the base constructor, calls FUN_00c93920 with this on each actor entry of the owning world, if the world is set.
 // @fnv 0x00d64a50
+// src: XBOX_RETAIL_PDB 0x82a54b88
 // pdb: hkpSimulationIslandViewer::hkpSimulationIslandViewer | hkpSimulationIslandViewer.obj | retail, object-file run extension, low
 // pdb params: contexts
-FUN_00d64a50::FUN_00d64a50(void* pkInfo) throw() : FUN_00ddccb0(pkInfo)
+hkpSimulationIslandViewer_View2::hkpSimulationIslandViewer_View2(void* pkInfo) throw() : hkpWorldViewerBase_View6(pkInfo)
 {
     if (m_pOwningWorld)
     {
@@ -460,20 +463,20 @@ struct A2_00d65210
     A2_00d65210();
     virtual void FUN_00d65210();
 };
-struct Own_00d65210 : A1_00d65210, A2_00d65210
+struct hkpSimulationIslandViewer_View : A1_00d65210, A2_00d65210 // src: XBOX_RETAIL_PDB 0x82a555a0 (old: Own_00d65210)
 {
-    Own_00d65210();
+    hkpSimulationIslandViewer_View();
     virtual void key_fn();
 // @fnv 0x00d65210
     void FUN_00d65210();
 };
-Own_00d65210::Own_00d65210()
+hkpSimulationIslandViewer_View::hkpSimulationIslandViewer_View()
 {}
-void Own_00d65210::key_fn()
+void hkpSimulationIslandViewer_View::key_fn()
 {}
-Own_00d65210* make_00d65210()
+hkpSimulationIslandViewer_View* make_00d65210()
 {
-    static Own_00d65210 o;
+    static hkpSimulationIslandViewer_View o;
     return &o;
 }
 

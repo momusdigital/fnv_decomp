@@ -151,7 +151,7 @@ static __m128 dot3(__m128 a, __m128 b)
     return _mm_add_ss(_mm_shuffle_ps(v, v, 0xaa), _mm_add_ss(_mm_shuffle_ps(v, v, 0x55), v));
 }
 // src: GUESS 0x00ce0ff0 (confidence: low)
-static void hkQuaternion_ComputeValues_00ce0ff0(SubObj* direction, Pose32* rotationInOut)
+static void hkRemoveTwist(SubObj* direction, Pose32* rotationInOut)
 {
     __m128 axis = _mm_load_ps(reinterpret_cast<float*>(direction));
     __declspec(align(16)) float absAxis[4];
@@ -199,7 +199,7 @@ int Owner::hkaPoseMatchingUtility_addCandidatePose(void* poseModelSpace, int bin
     poseData.unk14 = time;
     poseData.unk10 = binding;
     hkaPoseMatchingUtility_computeOrientation(poseModelSpace, &poseData);
-    hkQuaternion_ComputeValues_00ce0ff0(&sub, &poseData);
+    hkRemoveTwist(&sub, &poseData);
     ArrayRouter* router = hkMemoryRouter_getInstance();
     if (count == (capacity & 0x3FFFFFFF))
         ResizeAudioStream(router->m_pStreamAllocator, this, 0x20);
@@ -336,7 +336,7 @@ __forceinline void ComposeReferenceTransform(hkQsTransform& result, const hkQsTr
 }
 
 // Accumulated scale of a bone and all its parents in the reference pose.
-void __cdecl MultiplyBoneScales(const hkaSkeleton* pkSkeleton, const hkQsTransform* pkPose,
+void __cdecl hkaSkeletonUtils_getModelSpaceScale(const hkaSkeleton* pkSkeleton, const hkQsTransform* pkPose,
                                                      int iBone, hkVector4& kScaleOut)
 {
     hkVector4 kScale;
@@ -349,7 +349,7 @@ void __cdecl MultiplyBoneScales(const hkaSkeleton* pkSkeleton, const hkQsTransfo
     kScaleOut = kScale;
 }
 
-class FUN_00ce2000Owner
+class hkaRagdollInstance_View7 // src: XBOX_RETAIL_PDB 0x829bc960 (confidence: medium) (old: FUN_00ce2000Owner)
 {
   public:
     int unk00;
@@ -365,15 +365,15 @@ class FUN_00ce2000Owner
     int unk28;
     hkaSkeleton* m_pkSkeleton;
 
-    void ProcessAndReturnValue_00ce2000(int iBone, hkQsTransform& kOut);
+    void getWorldFromBoneTransform(int iBone, hkQsTransform& kOut);
 };
 
 // @fnv 0x00ce2000
-// src: GUESS 0x00ce2000 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829bc960 (confidence: medium)
 // pdb: hkaRagdollInstance::getWorldFromBoneTransform | hkaRagdollInstance.obj | retail, object-file run extension, low
 // pdb params: i, worldFromBoneOut
 // pdb locals: worldFromParent
-void FUN_00ce2000Owner::ProcessAndReturnValue_00ce2000(int iBone, hkQsTransform& kOut)
+void hkaRagdollInstance_View7::getWorldFromBoneTransform(int iBone, hkQsTransform& kOut)
 {
     int iBody = m_piBoneToBody[iBone];
     if (iBody >= 0)
@@ -382,7 +382,7 @@ void FUN_00ce2000Owner::ProcessAndReturnValue_00ce2000(int iBone, hkQsTransform&
         if (pkBody)
         {
             kOut.SetFromTransform(pkBody->m_motion.m_kMotionState.m_transform);
-            MultiplyBoneScales(m_pkSkeleton, m_pkSkeleton->m_referencePose.m_data, iBone, kOut.m_vScale);
+            hkaSkeletonUtils_getModelSpaceScale(m_pkSkeleton, m_pkSkeleton->m_referencePose.m_data, iBone, kOut.m_vScale);
             return;
         }
     }
@@ -390,7 +390,7 @@ void FUN_00ce2000Owner::ProcessAndReturnValue_00ce2000(int iBone, hkQsTransform&
     hkQsTransform kParent;
     int iParent = m_pkSkeleton->m_parentIndices.m_data[iBone];
     if (iParent >= 0)
-        ProcessAndReturnValue_00ce2000(iParent, kParent);
+        getWorldFromBoneTransform(iParent, kParent);
     else
         kParent.setIdentity();
     ComposeReferenceTransform(kOut, kParent, m_pkSkeleton->m_referencePose.m_data[iBone]);
@@ -409,7 +409,7 @@ struct MotionStateC21
     void EvaluateTransformAtTime(float fTime, hkTransform& kTransformOut) const;
 };
 
-class FUN_00ce2150Owner
+class hkaRagdollInstance_View8 // src: XBOX_RETAIL_PDB 0x829bcb20 (old: FUN_00ce2150Owner)
 {
   public:
     int unk00;
@@ -433,7 +433,7 @@ class FUN_00ce2150Owner
 // pdb: hkaRagdollInstance::getApproxWorldFromBoneTransformAt | hkaRagdollInstance.obj | retail, upstream name already matches, high
 // pdb params: i, time, worldFromBoneOut
 // pdb locals: tOut, worldFromParent
-void FUN_00ce2150Owner::hkaRagdollInstance_getApproxWorldFromBoneTransformAt(int i, float time, hkQsTransform& worldFromBoneOut)
+void hkaRagdollInstance_View8::hkaRagdollInstance_getApproxWorldFromBoneTransformAt(int i, float time, hkQsTransform& worldFromBoneOut)
 {
     int iBody = m_piBoneToBody[i];
     if (iBody >= 0)
@@ -444,7 +444,7 @@ void FUN_00ce2150Owner::hkaRagdollInstance_getApproxWorldFromBoneTransformAt(int
             hkTransform kTransform;
             reinterpret_cast<const MotionStateC21*>(&pkBody->m_motion)->EvaluateTransformAtTime(time, kTransform);
             worldFromBoneOut.SetFromTransform(kTransform);
-            MultiplyBoneScales(m_pkSkeleton, m_pkSkeleton->m_referencePose.m_data, i, worldFromBoneOut.m_vScale);
+            hkaSkeletonUtils_getModelSpaceScale(m_pkSkeleton, m_pkSkeleton->m_referencePose.m_data, i, worldFromBoneOut.m_vScale);
             return;
         }
     }
@@ -462,7 +462,7 @@ void FUN_00ce2150Owner::hkaRagdollInstance_getApproxWorldFromBoneTransformAt(int
 
 extern int DAT_01012068;
 
-struct Ce0d30Obj
+struct hkaPoseMatchingUtility_View // src: XBOX_RETAIL_PDB 0x829bb678 (old: Ce0d30Obj)
 {
     void hkaPoseMatchingUtility_computeOrientation(void* arr, void* out);
 };
@@ -475,7 +475,7 @@ struct Ce12a0Self
     short idx0, idx1, idx2;
 };
 
-class Ce12a0Host
+class hkaPoseMatchingUtility_View2 // src: XBOX_RETAIL_PDB 0x829bbb38 (old: Ce12a0Host)
 {
   public:
     void hkaPoseMatchingUtility_computeReferenceFrame(void* animPoseModelSpace, void* ragdollPoseWorldSpace, hkQsTransform* animWorldFromModel, hkQsTransform* ragdollWorldFromModel);
@@ -502,13 +502,13 @@ __forceinline void hkVector4::SetRotatedDirection(const hkVector4& q, const hkVe
 // pdb: hkaPoseMatchingUtility::computeReferenceFrame | hkaPoseMatchingUtility.obj | retail, object-file gap fill, high
 // pdb params: animPoseModelSpace, ragdollPoseWorldSpace, animWorldFromModel, ragdollWorldFromModel
 // pdb locals: ragdollFrame, refFrame, angOut, qOut
-void Ce12a0Host::hkaPoseMatchingUtility_computeReferenceFrame(void* animPoseModelSpace, void* ragdollPoseWorldSpace, hkQsTransform* animWorldFromModel, hkQsTransform* ragdollWorldFromModel)
+void hkaPoseMatchingUtility_View2::hkaPoseMatchingUtility_computeReferenceFrame(void* animPoseModelSpace, void* ragdollPoseWorldSpace, hkQsTransform* animWorldFromModel, hkQsTransform* ragdollWorldFromModel)
 {
     Ce12a0Self* self = (Ce12a0Self*)this;
     hkQuaternion q0, q1;
 
-    ((Ce0d30Obj*)self)->hkaPoseMatchingUtility_computeOrientation(animPoseModelSpace, &q0);
-    ((Ce0d30Obj*)self)->hkaPoseMatchingUtility_computeOrientation(ragdollPoseWorldSpace, &q1);
+    ((hkaPoseMatchingUtility_View*)self)->hkaPoseMatchingUtility_computeOrientation(animPoseModelSpace, &q0);
+    ((hkaPoseMatchingUtility_View*)self)->hkaPoseMatchingUtility_computeOrientation(ragdollPoseWorldSpace, &q1);
 
     ragdollWorldFromModel->setIdentity();
     int index = self->idx0;
@@ -545,12 +545,12 @@ struct VectorTest
 {
     __m128 m_data;
 
-    ByteResult ProcessAndReturnValue_00ce1500() const;
+    ByteResult hkQuaternion_hasValidAxis() const;
 };
 
 // @fnv 0x00ce1500
-// src: GUESS 0x00ce1500 (confidence: low)
-ByteResult VectorTest::ProcessAndReturnValue_00ce1500() const
+// src: XBOX_DEBUG_PDB 0x832d4650 (confidence: medium)
+ByteResult VectorTest::hkQuaternion_hasValidAxis() const
 {
     __m128 v = m_data;
     float scale = DAT_0104da4c;
@@ -652,11 +652,11 @@ extern __m128 DAT_010c71e0;
 extern __m128 DAT_010c4c00;
 
 // @fnv 0x00ce0ff0
-// src: GUESS 0x00ce0ff0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829bb848
 // pdb: hkRemoveTwist | hkaPoseMatchingUtility.obj | retail, call graph, high
 // pdb params: direction, rotationInOut
 // pdb locals: r, proj, oAxis
-static void hkQuaternion_ComputeValues_00ce0ff0(const hkVector4& direction, hkQuaternion& rotationInOut)
+static void hkRemoveTwist(const hkVector4& direction, hkQuaternion& rotationInOut)
 {
     hkVector4 perp;
     perp.m_vComponents = _mm_setzero_ps();
@@ -715,7 +715,7 @@ static void hkQuaternion_ComputeValues_00ce0ff0(const hkVector4& direction, hkQu
 void AlignDirections(const hkVector4& dir, hkQuaternion* quaternions, int count)
 {
     for (int i = 0; i < count; ++i)
-        hkQuaternion_ComputeValues_00ce0ff0(dir, quaternions[i]);
+        hkRemoveTwist(dir, quaternions[i]);
 }
 
 #include <math.h>
@@ -878,7 +878,7 @@ void Ragdoll4::hkaRagdollInstance_getPoseWorldSpace(hkQsTransform* poseOut, cons
             if (pkBody)
             {
                 poseOut[i].setFromTransformNoScale(pkBody->m_motion.m_kMotionState.m_transform);
-                MultiplyBoneScales(m_pkSkeleton, m_pkSkeleton->m_referencePose.m_data, i, poseOut[i].m_vScale);
+                hkaSkeletonUtils_getModelSpaceScale(m_pkSkeleton, m_pkSkeleton->m_referencePose.m_data, i, poseOut[i].m_vScale);
                 continue;
             }
         }
@@ -919,7 +919,7 @@ __forceinline void hkQsTransform::SetProduct(const hkQsTransform& t1, const hkQs
 namespace fnv_00ce1ad0 {
 #include <xmmintrin.h>
 
-extern __declspec(align(16)) float DAT_01267e30;
+extern __declspec(align(16)) float hkVector4Zero;
 extern __declspec(align(16)) const float DAT_010c71e0;
 extern __declspec(align(16)) const float DAT_01017d10;
 
@@ -984,17 +984,17 @@ struct UnkCall
     int unkdc;
     hkpMotion m_pMotionState;
 
-    void activate_00c9c1d0();
+    void hkpEntity_activate();
     void hkpRigidBody_setPositionAndRotation(const hkVector4* position, const hkQuaternion* rotation);
 
     void SetTranslationalVelocity(const float* v)
     {
-        activate_00c9c1d0();
+        hkpEntity_activate();
         m_pMotionState.SetTranslationalVelocity(*reinterpret_cast<const hkVector4*>(v));
     }
     void SetRotationalVelocity(const float* v)
     {
-        activate_00c9c1d0();
+        hkpEntity_activate();
         m_pMotionState.SetRotationalVelocity(*reinterpret_cast<const hkVector4*>(v));
     }
 };
@@ -1048,10 +1048,10 @@ void RagInstance::hkaRagdollInstance_setPoseWorldSpace(const hkQsTransform* pose
         {
             hkQsTransform rbWorld;
             rbWorld.SetProduct(worldFromModel, *pose);
-            rbWorld.m_rotation.normalize_005611c0();
+            rbWorld.m_rotation.hkQuaternion_normalize_2();
             rb->hkpRigidBody_setPositionAndRotation(&rbWorld.m_vTranslation, &rbWorld.m_rotation);
 
-            const float* zero = &DAT_01267e30;
+            const float* zero = &hkVector4Zero;
             if (!equals4(rb->m_pMotionState.m_kTranslationalVelocity.m_vComponents, zero))
                 rb->SetTranslationalVelocity(zero);
             if (!equals4(rb->m_pMotionState.m_kAngularVelocity.m_vComponents, zero))

@@ -87,11 +87,11 @@ class TextureFileEntrySetter
 extern "C" FileFinder* g_fileFinder;
 extern "C" bool fnv_NiStreamGetTexture(const char*, NiPointer<NiTexture>&);
 NiTexture* CreateSpawnedCubeShell(const NiFixedString&, NiRenderer*, NiTexture::TextureFormatPreferences&);
-extern NiRenderer* DAT_011f9508;
-extern NiTexture::TextureFormatPreferences DAT_011a9598;
-extern NiRTTI DAT_011f444c;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
+extern NiTexture::TextureFormatPreferences NiSourceTexture_ms_kDefaultPrefs; // src: XBOX_RETAIL_PDB 0x83043b68 (old: DAT_011a9598)
+extern NiRTTI NiSourceTexture_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e8c (old: DAT_011f444c)
 extern const double DAT_01023128, DAT_010ad6d8;
-extern float DAT_011adcc8;
+extern float ParticleShader_fFOVAdjust; // src: XBOX_RETAIL_PDB 0x830350d0 (old: DAT_011adcc8)
 extern unsigned int DAT_011f91b8;
 extern void (*DAT_011f9f38)(), (*DAT_011f9f3c)();
 extern void (*DAT_011f9f40[16])(), (*DAT_011f9f80[16])();
@@ -100,9 +100,9 @@ extern ShadowSceneNode* DAT_011f91c8[4];
 // The shipped setter was built without optimization.
 void __cdecl BSShaderManager_SetShadowSceneNode(int idx, ShadowSceneNode* apSSN);
 
-extern ImageSpaceManager* DAT_011f91ac;
+extern ImageSpaceManager* BSShaderManager_pImageSpaceManager; // src: XBOX_RETAIL_PDB 0x83091f6c (old: DAT_011f91ac)
 NiTexture* GetImageSpaceTexture();
-extern "C" NiTexture* DAT_011f95ec;
+extern "C" NiTexture* BSShaderManager_spShaderAccumulator; // src: XBOX_RETAIL_PDB 0x83092370 (old: DAT_011f95ec)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __cdecl BSShaderManager_SetAccumulator(NiTexture* apAccum);
 struct PropHelper
@@ -133,7 +133,7 @@ struct tagRECT
     long right;
     long bottom;
 };
-extern float DAT_011f95f4;
+extern float BSShaderManager_LoadedRange; // src: XBOX_RETAIL_PDB 0x83092378 (old: DAT_011f95f4)
 extern float DAT_011f95f8;
 extern float DAT_011f95fc;
 extern float DAT_011f9600;

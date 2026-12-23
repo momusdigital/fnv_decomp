@@ -11,7 +11,7 @@ class SineCosine
     SineCosine(float);
     SineCosine& operator=(const SineCosine&);
     SineCosine operator-(const SineCosine&) const;
-    NiPoint3 MakePointOnCircle(float) const;
+    NiPoint3 AngleSinCos_ComputePoint3(float) const;
     float AngleSinCos_GetAngle() const;
 };
 

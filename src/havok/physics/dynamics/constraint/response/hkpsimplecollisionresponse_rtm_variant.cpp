@@ -287,8 +287,8 @@ struct Manager
     virtual void end(const SimpleContactPoint&, float, Input&, Velocity&, Input&, Velocity&);
 };
 extern "C" void __cdecl hkpCollision_BuildResponseMatrices(const Input&, const Input&, const Matrix&, Constraint&);
-extern "C" float __cdecl Object_ProcessAndReturnValue_00df5f80(const Constraint&, Params&, Velocity&, Velocity&);
-extern "C" void __cdecl hkVector4_UpdateFields_00df5e80(const Constraint&, Velocity&, Velocity&, hkVector4&);
+extern "C" float __cdecl hkSimpleConstraintUtil_Collide(const Constraint&, Params&, Velocity&, Velocity&);
+extern "C" void __cdecl hkSimpleConstraintUtil_getPointVelocity(const Constraint&, Velocity&, Velocity&, hkVector4&);
 
 static __forceinline void centerAt(const MotionState& ms, float time, hkVector4& center)
 {
@@ -373,12 +373,12 @@ extern "C" void __cdecl hkpSimpleCollisionResponse_solveSingleContact(const Simp
     makeBasis(cp.dir(), basis);
     contactMgr->begin(cp, ia, va, ib, vb);
     hkpCollision_BuildResponseMatrices(ia, ib, basis, info);
-    output.impulse = Object_ProcessAndReturnValue_00df5f80(info, params, va, vb);
+    output.impulse = hkSimpleConstraintUtil_Collide(info, params, va, vb);
     contactMgr->end(cp, output.impulse, ia, va, ib, vb);
     {
         hkVector4 pa, pb;
-        hkVector4_UpdateFields_00df5e80(info, oa, vb, pa);
-        hkVector4_UpdateFields_00df5e80(info, va, ob, pb);
+        hkSimpleConstraintUtil_getPointVelocity(info, oa, vb, pa);
+        hkSimpleConstraintUtil_getPointVelocity(info, va, ob, pb);
         output.velocityA = pa(0);
         output.velocityB = pb(0);
     }

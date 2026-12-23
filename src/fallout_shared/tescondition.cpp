@@ -223,7 +223,7 @@ bool PerkEntryConditionSet::IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* ap
     return state.all;
 }
 
-extern int DAT_01046b48;
+extern int BGSPerkEntry_vftable; // src: EXE 0x01046b48 (old: DAT_01046b48)
 
 struct FUN_005e9530_Obj
 {
@@ -233,12 +233,12 @@ struct FUN_005e9530_Obj
     __thiscall FUN_005e9530_Obj();
 };
 
-// Sets the object's vftable to DAT_01046b48 and clears bytes b4 and b5, then returns the object.
+// Sets the object's vftable to BGSPerkEntry_vftable and clears bytes b4 and b5, then returns the object.
 // @fnv 0x005e9530
 // src: EXE 0x005e9530
 void* __fastcall BGSPerkEntry_BGSPerkEntry(FUN_005e9530_Obj* pThis)
 {
-    pThis->vftable = &DAT_01046b48;
+    pThis->vftable = &BGSPerkEntry_vftable;
     pThis->b4 = 0;
     pThis->b5 = 0;
     return pThis;
@@ -287,16 +287,16 @@ bool __cdecl CompareFloatsByCondition(int aiCondition, float afVal1, float afVal
     return true;
 }
 
-struct TESItem_680910
+struct TESConditionItem_View2 // src: XBOX_RETAIL_PDB 0x824812a8 (old: TESItem_680910)
 {
     void TESConditionItem_Save();
 };
-struct ListNode_680910
+struct NiPoint3_View50 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: ListNode_680910)
 {
-    TESItem_680910* item;
-    ListNode_680910* _ref_006815c0();
+    TESConditionItem_View2* item;
+    NiPoint3_View50* _ref_006815c0();
     bool _ref_008256d0();
-    ListNode_680910* _ref_00726070();
+    NiPoint3_View50* _ref_00726070();
 };
 // @fnv 0x00680910
 // src: XBOX_RETAIL_PDB 0x00680910
@@ -304,7 +304,7 @@ struct ListNode_680910
 // pdb locals: pList
 void PerkEntryConditionSet::Save()
 {
-    ListNode_680910* pNode = ((ListNode_680910*)this)->_ref_006815c0();
+    NiPoint3_View50* pNode = ((NiPoint3_View50*)this)->_ref_006815c0();
     while (pNode != 0 && !pNode->_ref_008256d0())
     {
         pNode->_ref_006815c0()->item->TESConditionItem_Save();
@@ -335,7 +335,7 @@ void FUN_00404760_shell::EffectItem_SetConditions(PerkEntryConditionSet* source)
 
 extern "C" void __stdcall FUN_00ec5fce(void* object, int elementSize, int count, void (PerkEntryConditionSet::*callback)());
 
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void* apMemory);
+extern "C" void __cdecl OperatorDelete(void* apMemory);
 
 // @fnv 0x005ea2c0
 // pdb: TESCondition::`vector deleting destructor' | BGSPerk.obj | debug, object-file gap fill, medium
@@ -347,7 +347,7 @@ void* PerkEntryConditionSet::DeleteConditions(unsigned int flags)
 
         if (flags & 1)
         {
-            FormHeapFreeAndLog_00401030(reinterpret_cast<char*>(this) - 4);
+            OperatorDelete(reinterpret_cast<char*>(this) - 4);
         }
 
         return reinterpret_cast<char*>(this) - 4;
@@ -357,7 +357,7 @@ void* PerkEntryConditionSet::DeleteConditions(unsigned int flags)
 
     if (flags & 1)
     {
-        FormHeapFreeAndLog_00401030(this);
+        OperatorDelete(this);
     }
 
     return this;
@@ -365,7 +365,7 @@ void* PerkEntryConditionSet::DeleteConditions(unsigned int flags)
 
 struct ListOps_680a70
 {
-    void FUN_00680fe0();
+    void TESCondition_ClearAllConditionItems();
     ListOps_680a70* FUN_006815c0();
     TESForm** FUN_006815c0(PerkEntryConditionSet* other);
     bool FUN_008256d0();
@@ -382,7 +382,7 @@ struct ListOps_680a70
 // pdb locals: pList, pCopyList, pCondItem
 void PerkEntryConditionSet::Copy(PerkEntryConditionSet* apCopy, PerkEntryConditionSet* apOwner)
 {
-    ((ListOps_680a70*)this)->FUN_00680fe0();
+    ((ListOps_680a70*)this)->TESCondition_ClearAllConditionItems();
     ListOps_680a70* dst = ((ListOps_680a70*)this)->FUN_006815c0();
     ListOps_680a70* src3 = ((ListOps_680a70*)apCopy)->FUN_006815c0();
     while (src3 != 0 && !src3->FUN_008256d0())
@@ -406,7 +406,7 @@ void PerkEntryConditionSet::Copy(PerkEntryConditionSet* apCopy, PerkEntryConditi
 TESConditionItem* PerkEntryConditionSet::GetItemByIndex(int index)
 {
     int iCurrent = 0;
-    ListNode_680910* pNode = ((ListNode_680910*)this)->_ref_006815c0();
+    NiPoint3_View50* pNode = ((NiPoint3_View50*)this)->_ref_006815c0();
     while (pNode != 0 && !pNode->_ref_008256d0())
     {
         if (iCurrent == index)

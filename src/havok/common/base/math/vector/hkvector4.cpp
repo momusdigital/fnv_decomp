@@ -49,10 +49,10 @@ void Cls_c7f4e0::CheckFloatsFinite(void* pResult)
 }
 
 #include <xmmintrin.h>
-extern __m128 DAT_01267e30;
+extern __m128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 struct SubVecHolder;
-struct FUN_00c7f700_cls
+struct hkVector4_View20 // src: XBOX_DEBUG_PDB 0x82823440 (old: FUN_00c7f700_cls)
 {
     __m128 m_result;
     void hkVector4_setRotatedDir(void* quat, void* direction);
@@ -82,10 +82,10 @@ void bhkCharacterController::SubtractVectors(Vec4* arPos)
     HolderNode* holder = *(HolderNode**)((char*)this + 0x594);
     char* base = holder ? holder->m_p08 : 0;
 
-    FUN_00c7f700_cls res;
+    hkVector4_View20 res;
     res.hkVector4_setRotatedDir(base + 0xb0, (char*)this + 0x570);
 
-    __m128* vec = &DAT_01267e30;
+    __m128* vec = &hkVector4Zero;
     VecSource* src = reinterpret_cast<VecSource*>(phkObject);
     if (src != 0)
     {
@@ -200,7 +200,7 @@ struct Node
     State* state;
 };
 
-extern float __fastcall GetSettingFloat(bhkCharacterController* controller);
+extern float __fastcall bhkCharacterController_GetRadius(bhkCharacterController* controller);
 
 extern float DAT_01011d78;
 extern float DAT_01267bcc;
@@ -217,7 +217,7 @@ bool bhkCharacterController::CheckInsideOfObject()
     Node* node = *(Node**)((char*)this + 0x594);
     State* state = node ? node->state : 0;
     float advance = *(float*)((char*)this + 0x564) * DAT_010290b0;
-    float range = DAT_01267bcc * DAT_0102f070 + GetSettingFloat(this);
+    float range = DAT_01267bcc * DAT_0102f070 + bhkCharacterController_GetRadius(this);
     CastVector value;
     *(__m128*)&value = _mm_setr_ps(DAT_01011d78, range, DAT_01011d78, DAT_01011d78);
     State* transformState = node ? node->state : 0;
@@ -311,17 +311,17 @@ struct __declspec(align(16)) SpawnedMatrix
     __m128 m_row3;
 };
 
-struct __declspec(align(16)) FUN_00c7f640_cls
+struct __declspec(align(16)) hkVector4_View19 // src: XBOX_RETAIL_PDB 0x82936850 (old: FUN_00c7f640_cls)
 {
     __m128 m_vResult;
 
-    void setTransformedPos_00c7f640(const SpawnedMatrix* apMatrix, const __m128* apVector);
+    void hkVector4_setTransformedPos(const SpawnedMatrix* apMatrix, const __m128* apVector);
 };
 
 // Combines the vector's first three components with matrix rows 0-2, adds row3, and stores the result in m_vResult.
 // @fnv 0x00c7f640
-// src: XBOX_PDB 0x00c7f640
-void FUN_00c7f640_cls::setTransformedPos_00c7f640(const SpawnedMatrix* apMatrix, const __m128* apVector)
+// src: XBOX_RETAIL_PDB 0x82936850 (was XBOX_PDB)
+void hkVector4_View19::hkVector4_setTransformedPos(const SpawnedMatrix* apMatrix, const __m128* apVector)
 {
     __m128 vVec = *apVector;
     __m128 vY = _mm_shuffle_ps(vVec, vVec, 0x55);
@@ -376,7 +376,7 @@ struct MatrixRows3x4
     __m128 row3;
 };
 
-struct FUN_00c7f700_cls
+struct hkVector4_View20 // src: XBOX_DEBUG_PDB 0x82823440 (old: FUN_00c7f700_cls)
 {
     __m128 m_result;
 
@@ -389,7 +389,7 @@ struct FUN_00c7f700_cls
 // pdb: hkVector4::setRotatedDir | TESWaterListener.obj | debug, upstream name already matches, high
 // pdb params: quat, direction
 // pdb locals: q2minus1, imagCrossDir, qreal, ret, minusHalf, imagDotDir
-void FUN_00c7f700_cls::hkVector4_setRotatedDir(MatrixRows3x4* quat, __m128* direction)
+void hkVector4_View20::hkVector4_setRotatedDir(MatrixRows3x4* quat, __m128* direction)
 {
     __m128 v = *direction;
     __m128 vx = _mm_shuffle_ps(v, v, 0x00);
@@ -472,7 +472,7 @@ struct QueryVector
         q = ref;
         return *this;
     }
-    void setTransformedPos_00c7f640(void* a, const QueryVector* v);
+    void hkVector4_setTransformedPos(void* a, const QueryVector* v);
     void hkVector4_setTransformedInversePos(const Mat16* t, const QueryVector* v);
 };
 struct Mat16
@@ -692,7 +692,7 @@ struct RayShape
     virtual void v7();
     virtual BoolResult cast(const RayIn&, RayOut&) const;
 };
-__declspec(noinline) void* __cdecl GetValidatedPointer(void* obj)
+__declspec(noinline) void* __cdecl GetTriCollectionFromShape(void* obj)
 {
     BoundingVolumeNode* n = (BoundingVolumeNode*)obj;
     BoundingVolumeNode* result = 0;
@@ -858,7 +858,7 @@ char __fastcall bhkCharacterController_IsStep(bhkCharacterController* controller
                     if (i == 1)
                         direction.q.m128_f32[1] = (float)(direction.q.m128_f32[1] * -1.0);
                 }
-                (reinterpret_cast<QueryVector*>((char*)controller + 0x5b0))[i].setTransformedPos_00c7f640(tm, &direction);
+                (reinterpret_cast<QueryVector*>((char*)controller + 0x5b0))[i].hkVector4_setTransformedPos(tm, &direction);
                 (reinterpret_cast<QueryVector*>((char*)controller + 0x5b0))[i].q.m128_f32[2] += (*reinterpret_cast<float*>((char*)controller + 0x470));
                 input.vectors[i] = subtractVectors(pos, (reinterpret_cast<QueryVector*>((char*)controller + 0x5b0))[i]);
             }
@@ -897,7 +897,7 @@ char __fastcall bhkCharacterController_IsStep(bhkCharacterController* controller
         int childKey = a->f4c;
         if (childKey != -1)
         {
-            ResObj* pResObj = (ResObj*)GetValidatedPointer(shape);
+            ResObj* pResObj = (ResObj*)GetTriCollectionFromShape(shape);
             if (pResObj)
             {
                 BoundingVolumeNode* triangle = ((ResFn)pResObj->iface.vtbl[5])(&pResObj->iface, childKey, &storage);

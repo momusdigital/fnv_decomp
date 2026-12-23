@@ -19,7 +19,7 @@ struct ArchiveManager
     void* FUN_00afe0d0(const char* name, unsigned int a, unsigned int b, unsigned int c);
 };
 
-extern ArchiveManager* DAT_011f81dc;
+extern ArchiveManager* FileFinder_pFinder; // src: XBOX_RETAIL_PDB 0x8308df14 (old: DAT_011f81dc)
 
 class FileStream
 {
@@ -49,7 +49,7 @@ bool FileFinder_AccessFile(const char* apName, int aeMode)
 {
     if (aeMode == 0)
     {
-        return DAT_011f81dc ? DAT_011f81dc->FUN_00afe0d0(apName, 0, 0, 0xffffffff) : 0;
+        return FileFinder_pFinder ? FileFinder_pFinder->FUN_00afe0d0(apName, 0, 0, 0xffffffff) : 0;
     }
     FileStream kFile(apName, aeMode, 0);
     return kFile;

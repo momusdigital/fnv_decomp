@@ -51,7 +51,7 @@ void __fastcall hkBvTreeAgent3_process(void* input, int, void*, int);
 void __fastcall CallWithValueSource(void* self, int, int, int);
 void __fastcall hkBvTreeAgent3_calcStatistics(void* entry, int, int, int);
 void __fastcall Object__hkAgent1nMachine_WarpTime_Thunk(void* self, int, int, int);
-void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject);
+void hkBvTreeAgent3_initAgentFunc(void* pObject);
 extern "C" void __cdecl _hkAgent1nMachine_WarpTime(void*, float, float, int);
 void __cdecl Object__hkAgent1nMachine_WarpTime_Thunk(void*, void* target, float first, float second, int flags);
 // Exe 0x00d2da70: unit-local Interface view; declarations and layout are preserved.
@@ -63,7 +63,7 @@ struct Hkpbvtreeagent3InterfaceView
     virtual void f3();
     virtual void f4();
 };
-void Hkpbvtreeagent3_ForwardCall_00d2d4b0(Hkpbvtreeagent3InterfaceView** a);
+void hkBvTreeAgent3_getShapeContainerFrom(Hkpbvtreeagent3InterfaceView** a);
 struct LessU32
 {
     int pad;
@@ -163,12 +163,12 @@ struct Agent
     virtual void f7();
 };
 extern "C" void __cdecl hkpAgentMachineUtil_calc1nStatistics(int, int, void*);
-extern "C" void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(int, int);
+extern "C" void __cdecl hkAgent1nMachine_InvalidateTim(int, int);
 void __cdecl hkBvTreeAgent3_calcStatistics(int entry, int agentData, int input, Agent* collector);
 // src: GUESS 0x00d2d460 (confidence: low)
 void __cdecl Object_ForwardCall_00d2d460(int a, int b, int c)
 {
-    hkpAgent1nSector_ProcessEntries_00da3510(b, c);
+    hkAgent1nMachine_InvalidateTim(b, c);
 }
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
@@ -338,10 +338,10 @@ struct S00d2d890_Obj
 };
 char** hkMemoryRouter_getInstance();
 int hkpCdBody_UpdateState_00d2d4f0(int a, int b, hkTransform* l, void* c, int d, int e, char* f, int g);
-int Hkpbvtreeagent3_ForwardCall_00d2d4b0(int a, S00d2d890_Hits* h);
+int hkBvTreeAgent3_getShapeContainerFrom(int a, S00d2d890_Hits* h);
 int hkAgent1nMachine_Process(int a, void* b, int c, char* d, int e);
 char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, int separatingNormal, int output);
-void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject);
+void hkBvTreeAgent3_initAgentFunc(void* pObject);
 void hkBvTreeAgent3_registerAgent3(hkpCollisionDispatcher* target);
 
 typedef float hkReal;

@@ -28,11 +28,11 @@ class GlobalObject_0048f200_d0049fe00 : public GlobalObject_0048f200
     {}
     ~GlobalObject_0048f200_d0049fe00();
 };
-// FUN_0049fcd0_Object: unit-local; what 0x0049fcd0 constructs is not Precipitation (RTTI vftable 0x0104ed98, 0x18 bytes): no vftable store, NiPointers at +0/+0x20/+0x24 and two 12-byte values at +8/+0x14
-class FUN_0049fcd0_Object
+// BGSDecalManager_View2: unit-local; what 0x0049fcd0 constructs is not Precipitation (RTTI vftable 0x0104ed98, 0x18 bytes): no vftable store, NiPointers at +0/+0x20/+0x24 and two 12-byte values at +8/+0x14
+class BGSDecalManager_View2 // src: XBOX_RETAIL_PDB 0x822e62c8 (old: FUN_0049fcd0_Object)
 {
   public:
-    FUN_0049fcd0_Object();
+    BGSDecalManager_View2();
     NiPointer<NiAVObject> node;
     int unused;
     GlobalObject_0048f200_d0049fe00 a;

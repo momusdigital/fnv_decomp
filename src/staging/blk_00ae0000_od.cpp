@@ -9,10 +9,10 @@
 #include "../../include/BSFile.h"
 #include "../../include/NiPoint3.h"
 
-extern int DAT_010a42b4;
+extern int BSSystemUtility_vftable; // src: EXE 0x010a42b4 (old: DAT_010a42b4)
 void* __cdecl _fnv_zlib_memset(void* p, int c, unsigned int n);
 
-struct FUN_00af30a0_Class
+struct BSSystemUtility_View3 // src: XBOX_RETAIL_PDB 0x82825b48 (old: FUN_00af30a0_Class)
 {
     void* vtbl;
     char m_acCharacterBuffer[128];
@@ -28,9 +28,9 @@ struct FUN_00af30a0_Class
 // @fnv 0x00af30a0
 // src: XBOX_PDB 0x00af30a0
 // pdb: BSSystemUtility::BSSystemUtility | BSSystemUtility.obj | retail, upstream name already matches, high
-void* FUN_00af30a0_Class::BSSystemUtility_BSSystemUtility()
+void* BSSystemUtility_View3::BSSystemUtility_BSSystemUtility()
 {
-    vtbl = &DAT_010a42b4;
+    vtbl = &BSSystemUtility_vftable;
     m_pObjectAt84 = 0;
     m_pObjectAt88 = 0;
     bVisible = 0;
@@ -64,7 +64,7 @@ long __cdecl Object_SeekStreamIfPresent(void* stream, long offset, int whence, i
     return _fseek(stream, offset, iWhenceArg);
 }
 
-extern int DAT_010a39d8;
+extern int BSWin32Audio_vftable; // src: EXE 0x010a39d8 (old: DAT_010a39d8)
 // The shared BSAudio header does not declare its non-virtual destructor.
 void DestroyBSAudio();
 struct FUN_00aea210_Class
@@ -76,7 +76,7 @@ struct FUN_00aea210_Class
 // src: GUESS 0x00aea210 (confidence: low)
 void FUN_00aea210_Class::SetVtableAndProcessState_00aea210()
 {
-    *reinterpret_cast<int**>(this) = &DAT_010a39d8;
+    *reinterpret_cast<int**>(this) = &BSWin32Audio_vftable;
     reinterpret_cast<void (__thiscall*)(BSAudio*)>(&DestroyBSAudio)(reinterpret_cast<BSAudio*>(this));
 }
 
@@ -95,7 +95,7 @@ int* FUN_00aea890_Class::BSWin32AudioListener_GetPosition()
     return &m_kPointA;
 }
 
-extern int DAT_010a3bb4;
+extern int BSAudioListener_vftable; // src: EXE 0x010a3bb4 (old: DAT_010a3bb4)
 struct FUN_00aeaab0_Class
 {
     void* vtbl;
@@ -110,7 +110,7 @@ struct FUN_00aeaab0_Class
 // src: GUESS 0x00aeaab0 (confidence: low)
 void FUN_00aeaab0_Class::SetVtableAndProcessState_00aeaab0()
 {
-    vtbl = &DAT_010a3bb4;
+    vtbl = &BSAudioListener_vftable;
     *(int*)((char*)this + 0x44) = 0;
 }
 
@@ -119,14 +119,14 @@ extern "C" long __cdecl _fseek(void* stream, long offset, int whence);
 // Returns -1 if stream is null, otherwise calls _fseek with stream, offset and pad as the whence argument.
 // @fnv 0x00af1cf0
 // src: GUESS 0x00af1cf0 (confidence: high)
-long __cdecl Runtime_SeekStreamOrFail_00af1cf0(void* stream, long offset, int whence, int iWhenceArg)
+long __cdecl _fseek64_wrap(void* stream, long offset, int whence, int iWhenceArg)
 {
     if (!stream)
         return -1;
     return _fseek(stream, offset, iWhenceArg);
 }
 
-extern int DAT_010a4288;
+extern int BSSaveDataSystemUtility_vftable; // src: EXE 0x010a4288 (old: DAT_010a4288)
 
 struct FUN_00af2f20_Class
 {
@@ -138,7 +138,7 @@ struct FUN_00af2f20_Class
 // pdb: BSSaveDataSystemUtility::~BSSaveDataSystemUtility | BSSaveDataSystemUtility.obj | debug, object-file gap fill, medium
 void __thiscall FUN_00af2f20_Class::SetVirtualTable_00af2f20()
 {
-    *(int*)this = (int)&DAT_010a4288;
+    *(int*)this = (int)&BSSaveDataSystemUtility_vftable;
 }
 
 struct FUN_00af3120_Class
@@ -151,27 +151,27 @@ struct FUN_00af3120_Class
 // pdb: BSSystemUtility::~BSSystemUtility | BSSystemUtility.obj | debug, object-file gap fill, medium
 void __thiscall FUN_00af3120_Class::SetVirtualTable_00af3120()
 {
-    *reinterpret_cast<void**>(this) = &DAT_010a42b4;
+    *reinterpret_cast<void**>(this) = &BSSystemUtility_vftable;
 }
 
-extern int DAT_010a42cc;
-struct FUN_00af33f0_Class
+extern int BSMsgDialogSystemUtility_vftable; // src: EXE 0x010a42cc (old: DAT_010a42cc)
+struct BSMsgDialogSystemUtility_View2 // src: XBOX_RETAIL_PDB 0x82825fa0 (old: FUN_00af33f0_Class)
 {
     void* vtbl;
     int x;
-    void* SetVtableAndProcessState_00af33f0();
+    void* BSMsgDialogSystemUtility_Constructor();
 };
-// Sets the object's vtbl to DAT_010a42cc, clears x to 0, and returns this.
+// Sets the object's vtbl to BSMsgDialogSystemUtility_vftable, clears x to 0, and returns this.
 // @fnv 0x00af33f0
-// src: GUESS 0x00af33f0 (confidence: low)
-void* FUN_00af33f0_Class::SetVtableAndProcessState_00af33f0()
+// src: XBOX_RETAIL_PDB 0x82825fa0
+void* BSMsgDialogSystemUtility_View2::BSMsgDialogSystemUtility_Constructor()
 {
-    vtbl = &DAT_010a42cc;
+    vtbl = &BSMsgDialogSystemUtility_vftable;
     x = 0;
     return this;
 }
 
-extern int DAT_010a42cc;
+extern int BSMsgDialogSystemUtility_vftable; // src: EXE 0x010a42cc (old: DAT_010a42cc)
 struct FUN_00af3420_Class
 {
     void* vtbl;
@@ -181,10 +181,10 @@ struct FUN_00af3420_Class
 // src: GUESS 0x00af3420 (confidence: low)
 void __thiscall FUN_00af3420_Class::SetVirtualTable_00af3420()
 {
-    vtbl = &DAT_010a42cc;
+    vtbl = &BSMsgDialogSystemUtility_vftable;
 }
 
-extern int DAT_010a42dc;
+extern int BSSystemUtilitiesStrings_vftable; // src: EXE 0x010a42dc (old: DAT_010a42dc)
 struct FUN_00af35c0_Class
 {
     void* vtbl;
@@ -195,12 +195,12 @@ struct FUN_00af35c0_Class
 // pdb: BSSystemUtilitiesStrings::~BSSystemUtilitiesStrings | BSSystemUtilitiesStrings.obj | debug, object-file gap fill, medium
 void FUN_00af35c0_Class::SetVirtualTable_00af35c0()
 {
-    vtbl = &DAT_010a42dc;
+    vtbl = &BSSystemUtilitiesStrings_vftable;
 }
 
-extern int DAT_010a42ec;
+extern int BSCacheDriveSystemUtility_vftable; // src: EXE 0x010a42ec (old: DAT_010a42ec)
 
-struct FUN_00af38d0_Class
+struct BSCacheDriveSystemUtility_View // src: XBOX_DEBUG_PDB 0x83040870 (old: FUN_00af38d0_Class)
 {
     void* vtbl;
     char bVisible;
@@ -211,15 +211,15 @@ struct FUN_00af38d0_Class
 // @fnv 0x00af38d0
 // src: COMMUNITY 0x00af38d0
 // pdb: BSCacheDriveSystemUtility::BSCacheDriveSystemUtility | BSCacheDriveSystemUtility.obj | debug, upstream name already matches, high
-void* FUN_00af38d0_Class::BSCacheDriveSystemUtility_BSCacheDriveSystemUtility()
+void* BSCacheDriveSystemUtility_View::BSCacheDriveSystemUtility_BSCacheDriveSystemUtility()
 {
-    vtbl = &DAT_010a42ec;
+    vtbl = &BSCacheDriveSystemUtility_vftable;
     bVisible = 0;
     m_pObjectAt84 = 0;
     return this;
 }
 
-extern int DAT_010a42fc;
+extern int BSGameDataSystemUtility_vftable; // src: EXE 0x010a42fc (old: DAT_010a42fc)
 
 struct FUN_00af39c0_Class
 {
@@ -231,10 +231,10 @@ struct FUN_00af39c0_Class
 // src: GUESS 0x00af39c0 (confidence: low)
 void FUN_00af39c0_Class::SetVirtualTable_00af39c0()
 {
-    vtbl = &DAT_010a42fc;
+    vtbl = &BSGameDataSystemUtility_vftable;
 }
 
-extern int DAT_010a4318;
+extern int BSDiscBootSystemUtility_vftable; // src: EXE 0x010a4318 (old: DAT_010a4318)
 
 struct FUN_00af3a80_Class
 {
@@ -247,39 +247,39 @@ struct FUN_00af3a80_Class
 // pdb params: aiRequestSize
 void FUN_00af3a80_Class::InitPointer()
 {
-    p = &DAT_010a4318;
+    p = &BSDiscBootSystemUtility_vftable;
 }
 
-extern int DAT_010a4328;
-struct FUN_00af3b20_Class
+extern int BSSysInfoSystemUtility_vftable; // src: EXE 0x010a4328 (old: DAT_010a4328)
+struct BSSysInfoSystemUtility_View2 // src: XBOX_DEBUG_PDB 0x83040740 (old: FUN_00af3b20_Class)
 {
     void* vtbl;
     int i;
     void* __thiscall BSSysInfoSystemUtility_BSSysInfoSystemUtility();
 };
-// Sets the object's vtbl to DAT_010a4328 and its i field to 0x10, then returns this.
+// Sets the object's vtbl to BSSysInfoSystemUtility_vftable and its i field to 0x10, then returns this.
 // @fnv 0x00af3b20
 // src: COMMUNITY 0x00af3b20
 // pdb: BSSysInfoSystemUtility::BSSysInfoSystemUtility | BSSysInfoSystemUtility.obj | debug, upstream name already matches, high
-void* __thiscall FUN_00af3b20_Class::BSSysInfoSystemUtility_BSSysInfoSystemUtility()
+void* __thiscall BSSysInfoSystemUtility_View2::BSSysInfoSystemUtility_BSSysInfoSystemUtility()
 {
-    vtbl = &DAT_010a4328;
+    vtbl = &BSSysInfoSystemUtility_vftable;
     i = 0x10;
     return this;
 }
 
-extern int DAT_010a4328;
+extern int BSSysInfoSystemUtility_vftable; // src: EXE 0x010a4328 (old: DAT_010a4328)
 
-struct FUN_00af3b50_Class
+struct BSSysInfoSystemUtility_View3 // src: XBOX_RETAIL_PDB 0x828262f8 (old: FUN_00af3b50_Class)
 {
     void __thiscall SetVTable();
 };
 
 // @fnv 0x00af3b50
 // pdb: BSSysInfoSystemUtility::~BSSysInfoSystemUtility | BSSysInfoSystemUtility.obj | debug, object-file gap fill, medium
-void __thiscall FUN_00af3b50_Class::SetVTable()
+void __thiscall BSSysInfoSystemUtility_View3::SetVTable()
 {
-    *reinterpret_cast<void**>(this) = &DAT_010a4328;
+    *reinterpret_cast<void**>(this) = &BSSysInfoSystemUtility_vftable;
 }
 
 void __cdecl SwapByteQuadWords(void* p, int a2);
@@ -315,27 +315,28 @@ void __cdecl FileFinder_GetFile_(const char* apPath, int b, unsigned int c)
     FileFinder::GetFile(apPath, b, c, 0xffff);
 }
 
-extern int DAT_010a39d8;
-struct FUN_00aea1b0_Class
+extern int BSWin32Audio_vftable; // src: EXE 0x010a39d8 (old: DAT_010a39d8)
+struct BSAudio_View2 // src: XBOX_RETAIL_PDB 0x827f9088 (old: FUN_00aea1b0_Class)
 {
     void* vtbl;
     int x;
-    void* FUN_00ad6f40();
-    FUN_00aea1b0_Class();
+    void* BSAudio_Constructor();
+    BSAudio_View2();
 };
-// Calls FUN_00ad6f40, sets vtbl to &DAT_010a39d8, zeroes offsets 0x38, 0x3c and 0xa0, and memsets 0x60 bytes at offset 0x40.
+// Calls BSAudio_Constructor, sets vtbl to &BSWin32Audio_vftable, zeroes offsets 0x38, 0x3c and 0xa0, and memsets 0x60 bytes at offset 0x40.
 // @fnv 0x00aea1b0
-FUN_00aea1b0_Class::FUN_00aea1b0_Class()
+// src: GUESS 0x00aea1b0 (confidence: high)
+BSAudio_View2::BSAudio_View2()
 {
-    FUN_00ad6f40();
-    vtbl = (void*)&DAT_010a39d8;
+    BSAudio_Constructor();
+    vtbl = (void*)&BSWin32Audio_vftable;
     *(int*)((char*)this + 0x38) = 0;
     *(int*)((char*)this + 0x3c) = 0;
     *(int*)((char*)this + 0xa0) = 0;
     _fnv_zlib_memset((char*)this + 0x40, 0, 0x60);
 }
 
-extern int DAT_010a3b7c;
+extern int BSWin32AudioListener_vftable; // src: EXE 0x010a3b7c (old: DAT_010a3b7c)
 struct FUN_00aea730_Class
 {
     void* vtbl;
@@ -348,8 +349,8 @@ struct FUN_00aea730_Class
 // src: COMMUNITY 0x00aea730
 FUN_00aea730_Class* FUN_00aea730_Class::BSWin32AudioListener_BSWin32AudioListener(int aiValue)
 {
-    vtbl = (void*)&DAT_010a3bb4;
-    vtbl = (void*)&DAT_010a3b7c;
+    vtbl = (void*)&BSAudioListener_vftable;
+    vtbl = (void*)&BSWin32AudioListener_vftable;
     *(int*)((char*)this + 0x48) = 0;
     *(float*)((char*)this + 0x3c) = 0.0f;
     *(int*)((char*)this + 0x48) = aiValue;
@@ -360,11 +361,12 @@ extern MemoryManager g_memoryManager;
 struct FUN_00aeaa80_Class
 {
     void __thiscall FUN_00aea770();
-    void* __thiscall FUN_00aeaa80(unsigned int flags);
+    void* __thiscall BSWin32Audio_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00aea770, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
 // @fnv 0x00aeaa80
-void* __thiscall FUN_00aeaa80_Class::FUN_00aeaa80(unsigned int flags)
+// src: GUESS 0x00aeaa80 (confidence: medium)
+void* __thiscall FUN_00aeaa80_Class::BSWin32Audio_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00aea770();
     if (flags & 1)
@@ -389,14 +391,15 @@ namespace fnv_00af1cc0 {
 extern MemoryManager _g_memoryManager;
 struct FUN_00af1cc0_Class
 {
-    void __thiscall FUN_00aeafb0();
-    void* __thiscall FUN_00af1cc0(unsigned int flags);
+    void __thiscall BSWin32GameSound_Destructor();
+    void* __thiscall BSWin32GameSound_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00aeafb0, deallocates this via _g_memoryManager when flags has bit 1 set, and returns this.
+// Calls BSWin32GameSound_Destructor, deallocates this via _g_memoryManager when flags has bit 1 set, and returns this.
 // @fnv 0x00af1cc0
-void* __thiscall FUN_00af1cc0_Class::FUN_00af1cc0(unsigned int flags)
+// src: GUESS 0x00af1cc0 (confidence: high)
+void* __thiscall FUN_00af1cc0_Class::BSWin32GameSound_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00aeafb0();
+    BSWin32GameSound_Destructor();
     if (flags & 1)
         _g_memoryManager.Deallocate(this);
     return this;
@@ -439,9 +442,9 @@ struct DownloadableContentManager
     static void __cdecl BSDLCSystemUtility_QInstance();
 };
 // @fnv 0x00af2750
-// src: GUESS 0x00af2750 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x828250d0
 // pdb: BSDLCSystemUtility::Initialize | BSDLCSystemUtility_Xenon.obj | retail, call graph, medium
-char __cdecl Runtime_EvaluateValue_00af2750()
+char __cdecl BSDLCSystemUtility_Initialize()
 {
     DownloadableContentManager::BSDLCSystemUtility_QInstance();
     return 1;
@@ -459,21 +462,21 @@ bool FUN_00af2c50_Class::return_0_5(int a, int b)
     return false;
 }
 
-extern int DAT_010a42dc;
-struct FUN_00af3570_Class
+extern int BSSystemUtilitiesStrings_vftable; // src: EXE 0x010a42dc (old: DAT_010a42dc)
+struct BSSystemUtilitiesStrings_View // src: XBOX_DEBUG_PDB 0x83040368 (old: FUN_00af3570_Class)
 {
     void* vtbl;
     int a[8];
     void* __thiscall BSSystemUtilitiesStrings_BSSystemUtilitiesStrings();
 };
-// Sets vtbl to &DAT_010a42dc and zeroes the eight-element array a, then returns this.
+// Sets vtbl to &BSSystemUtilitiesStrings_vftable and zeroes the eight-element array a, then returns this.
 // @fnv 0x00af3570
 // src: COMMUNITY 0x00af3570
 // pdb: BSSystemUtilitiesStrings::BSSystemUtilitiesStrings | BSSystemUtilitiesStrings.obj | debug, upstream name already matches, high
 // pdb locals: i
-void* __thiscall FUN_00af3570_Class::BSSystemUtilitiesStrings_BSSystemUtilitiesStrings()
+void* __thiscall BSSystemUtilitiesStrings_View::BSSystemUtilitiesStrings_BSSystemUtilitiesStrings()
 {
-    vtbl = &DAT_010a42dc;
+    vtbl = &BSSystemUtilitiesStrings_vftable;
     for (unsigned int i = 0; i < 8; ++i)
         a[i] = 0;
     return this;
@@ -481,7 +484,7 @@ void* __thiscall FUN_00af3570_Class::BSSystemUtilitiesStrings_BSSystemUtilitiesS
 
 void __cdecl _sprintf_s(char* dst, unsigned int size, const char* fmt, ...);
 
-struct FUN_00afd860_Class
+struct BSHash_View5 // src: XBOX_DEBUG_PDB 0x83001448 (old: FUN_00afd860_Class)
 {
     unsigned char m_acCharacterBuffer[4];
     int iValue;
@@ -492,14 +495,14 @@ struct FUN_00afd860_Class
 // src: COMMUNITY 0x00afd860
 // pdb: BSHash::MakeHashString | BSArchive.obj | debug, upstream name already matches, high
 // pdb params: apString
-void __thiscall FUN_00afd860_Class::BSHash_MakeHashString(char* apString)
+void __thiscall BSHash_View5::BSHash_MakeHashString(char* apString)
 {
     if (apString)
         _sprintf_s(apString, 0x20, "%c%02X%c%c%08X", m_acCharacterBuffer[3], m_acCharacterBuffer[2], m_acCharacterBuffer[1],
                    m_acCharacterBuffer[0], iValue);
 }
 
-struct FUN_00afdbc0_Class
+struct BSDirectoryEntry // src: XBOX_DEBUG_PDB 0x83001870 (old: FUN_00afdbc0_Class)
 {
     void* vtbl;
     void* p;
@@ -511,7 +514,7 @@ struct FUN_00afdbc0_Class
 // pdb: BSDirectoryEntry::IsFileEntryInDirectory | BSArchive.obj | debug, object-file gap fill, medium
 // pdb params: apFileEntry
 // pdb locals: ifileEntryArrayAddress, ifileEntryAddress
-bool FUN_00afdbc0_Class::IsIndexInRange(int idx)
+bool BSDirectoryEntry::IsIndexInRange(int idx)
 {
     unsigned int a = idx;
     unsigned int b = m_kPointB;
@@ -615,7 +618,7 @@ void StandardizeDataPath(const char* apFileName, char* apStandardizedFileName, s
     _strcpy_s(apStandardizedFileName, aiOutSize, apFileName);
 }
 
-struct FUN_00afd8b0_Class
+struct BSArchiveHeader_View // src: XBOX_DEBUG_PDB 0x830014c0 (old: FUN_00afd8b0_Class)
 {
     unsigned int uiMagic;
     unsigned int uiSize;
@@ -632,7 +635,7 @@ struct FUN_00afd8b0_Class
 // @fnv 0x00afd8b0
 // src: COMMUNITY 0x00afd8b0
 // pdb: BSArchiveHeader::BSArchiveHeader | BSArchive.obj | debug, upstream name already matches, high
-void* __thiscall FUN_00afd8b0_Class::BSArchiveHeader_BSArchiveHeader()
+void* __thiscall BSArchiveHeader_View::BSArchiveHeader_BSArchiveHeader()
 {
     void* pSub = (char*)this + 0xc;
     *(int*)pSub = 0;
@@ -647,7 +650,7 @@ void* __thiscall FUN_00afd8b0_Class::BSArchiveHeader_BSArchiveHeader()
     return this;
 }
 
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* BSAudio_pAudioInstance; // src: XBOX_RETAIL_PDB 0x8308db20 (confidence: medium) (old: DAT_011f6d98)
 
 struct FUN_00af1ba0_Class
 {
@@ -660,12 +663,12 @@ bool FUN_00af1ba0_Class::EnsureAudio()
 {
     if (pAudio)
         return true;
-    BSAudio* audioA = DAT_011f6d98;
+    BSAudio* audioA = BSAudio_pAudioInstance;
     // The backend pointer is not yet exposed by the shared header.
     void* p4 = *reinterpret_cast<void**>(reinterpret_cast<char*>(audioA) + 0x38);
     if (p4)
     {
-        BSAudio* audio2 = DAT_011f6d98;
+        BSAudio* audio2 = BSAudio_pAudioInstance;
         void* p2 = *reinterpret_cast<void**>(reinterpret_cast<char*>(audio2) + 0x38);
         pAudio = p2;
         return true;
@@ -673,23 +676,23 @@ bool FUN_00af1ba0_Class::EnsureAudio()
     return false;
 }
 
-struct S00a0d390
+struct NiTMapBase_View // src: XBOX_DEBUG_PDB 0x82fb4d18 (old: S00a0d390)
 {
     void* vtbl;
     int pad;
     void* p;
 
     void __thiscall ClearAll();
-    void __thiscall SetVtableAndProcessState_00ae8c30();
+    void __thiscall NiTMapBase_Destructor_38();
 };
 
 void __cdecl _NiFree(void* p);
 
 // @fnv 0x00ae8c30
-// src: GUESS 0x00ae8c30 (confidence: low)
+// src: GUESS 0x00ae8c30 (confidence: high)
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,FontManager::TextPage *>::Get | Font.obj | debug, object-file run extension, low
 // pdb params: kPos
-void S00a0d390::SetVtableAndProcessState_00ae8c30()
+void NiTMapBase_View::NiTMapBase_Destructor_38()
 {
     int p;
     int P;
@@ -729,7 +732,7 @@ int __cdecl tell_func_00af2290(int apObject)
     return pLocal[0x38 / 4] != -1 ? pLocal[0x38 / 4] : pLocal[0x150 / 4];
 }
 
-struct FUN_00af2ed0_Class
+struct BSSaveDataSystemUtility_View // src: XBOX_DEBUG_PDB 0x8303f640 (old: FUN_00af2ed0_Class)
 {
     void* vtbl;
     char b1;
@@ -739,17 +742,17 @@ struct FUN_00af2ed0_Class
     int i2;
     char pad2[0x14];
     int i3;
-    FUN_00af2ed0_Class* BSSaveDataSystemUtility_BSSaveDataSystemUtility();
+    BSSaveDataSystemUtility_View* BSSaveDataSystemUtility_BSSaveDataSystemUtility();
 };
 
 // Sets the vtable pointer and zeroes the object's fields, then returns this.
 // @fnv 0x00af2ed0
 // src: COMMUNITY 0x00af2ed0
 // pdb: BSSaveDataSystemUtility::BSSaveDataSystemUtility | BSSaveDataSystemUtility.obj | debug, upstream name already matches, high
-FUN_00af2ed0_Class* FUN_00af2ed0_Class::BSSaveDataSystemUtility_BSSaveDataSystemUtility()
+BSSaveDataSystemUtility_View* BSSaveDataSystemUtility_View::BSSaveDataSystemUtility_BSSaveDataSystemUtility()
 {
     char* p;
-    vtbl = &DAT_010a4288;
+    vtbl = &BSSaveDataSystemUtility_vftable;
     b1 = 0;
     i1 = 0;
     p = &b2;
@@ -759,7 +762,7 @@ FUN_00af2ed0_Class* FUN_00af2ed0_Class::BSSaveDataSystemUtility_BSSaveDataSystem
     return this;
 }
 
-extern int DAT_010a42ec;
+extern int BSCacheDriveSystemUtility_vftable; // src: EXE 0x010a42ec (old: DAT_010a42ec)
 struct FUN_00af3900_Class
 {
     void __thiscall SetVirtualTable_00af3900();
@@ -769,10 +772,10 @@ struct FUN_00af3900_Class
 // pdb: BSCacheDriveSystemUtility::~BSCacheDriveSystemUtility | BSCacheDriveSystemUtility.obj | debug, object-file gap fill, medium
 void FUN_00af3900_Class::SetVirtualTable_00af3900()
 {
-    *(void**)this = &DAT_010a42ec;
+    *(void**)this = &BSCacheDriveSystemUtility_vftable;
 }
 
-struct FUN_00af3980_Class
+struct BSGameDataSystemUtility_View3 // src: XBOX_RETAIL_PDB 0x828263f8 (old: FUN_00af3980_Class)
 {
     void* vtbl;
     char bVisible;
@@ -780,12 +783,13 @@ struct FUN_00af3980_Class
     int iCount;
     char pad[0x84c - 0xc];
     int iField084c;
-    FUN_00af3980_Class();
+    BSGameDataSystemUtility_View3();
 };
 // @fnv 0x00af3980
-FUN_00af3980_Class::FUN_00af3980_Class()
+// src: XBOX_RETAIL_PDB 0x828263f8
+BSGameDataSystemUtility_View3::BSGameDataSystemUtility_View3()
 {
-    vtbl = (void*)&DAT_010a42fc;
+    vtbl = (void*)&BSGameDataSystemUtility_vftable;
     bVisible = 0;
     m_cValueAt95 = 0;
     iCount = 0;
@@ -812,7 +816,7 @@ struct FUN_00af3a40_Class
 // pdb params: aiRequestSize
 void* __thiscall FUN_00af3a40_Class::ResetState()
 {
-    vtbl = &DAT_010a4318;
+    vtbl = &BSDiscBootSystemUtility_vftable;
     *(int*)((char*)this + 0x44) = 0;
     *((char*)this + 0x48) = 0;
     *(int*)((char*)this + 0x4c) = 0;
@@ -823,13 +827,14 @@ void* __thiscall FUN_00af3a40_Class::ResetState()
 struct BSFileDelete : public BSFile
 {
     virtual ~BSFileDelete();
-    void* FUN_00afff20(unsigned int flags);
+    void* BSFile_ScalarDeletingDestructor(unsigned int flags);
 };
 BSFileDelete::~BSFileDelete()
 {}
 // Runs the BSFile destructor and, when flags has bit 0 set, frees this through g_memoryManager, then returns this.
 // @fnv 0x00afff20
-void* BSFileDelete::FUN_00afff20(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82815c28
+void* BSFileDelete::BSFile_ScalarDeletingDestructor(unsigned int flags)
 {
     this->BSFile::~BSFile();
     if (flags & 1)
@@ -839,9 +844,9 @@ void* BSFileDelete::FUN_00afff20(unsigned int flags)
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
-extern int DAT_010a33d0;
+extern int BSAudioManagerThread_vftable; // src: EXE 0x010a33d0 (old: DAT_010a33d0)
 
-struct FUN_00ae78a0_cls
+struct BSThread_View4 // src: XBOX_DEBUG_PDB 0x830f1ea0 (old: FUN_00ae78a0_cls)
 {
     void* m_vtbl;
     int unk04;
@@ -860,19 +865,19 @@ struct FUN_00ae78a0_cls
     int unk38;
     int unk3C;
     void* m_h40;
-    void FUN_00aa63c0();
+    void BSThread_Destructor();
     void CloseAudioManagerHandles();
 };
 
-// Resets the vtable pointer, closes the handles m_h40 and m_h34, then calls FUN_00aa63c0.
+// Resets the vtable pointer, closes the handles m_h40 and m_h34, then calls BSThread_Destructor.
 // @fnv 0x00ae78a0
 // src: GUESS 0x00ae78a0 (confidence: medium)
-void FUN_00ae78a0_cls::CloseAudioManagerHandles()
+void BSThread_View4::CloseAudioManagerHandles()
 {
-    m_vtbl = (void*)&DAT_010a33d0;
+    m_vtbl = (void*)&BSAudioManagerThread_vftable;
     CloseHandle(m_h40);
     CloseHandle(m_h34);
-    FUN_00aa63c0();
+    BSThread_Destructor();
 }
 
 struct FUN_00ae8010_node
@@ -882,7 +887,7 @@ struct FUN_00ae8010_node
     void* m_08;
 };
 
-struct FUN_00ae8010_alloc
+struct NiTPointerAllocator_View6 // src: XBOX_DEBUG_PDB 0x8253df78 (old: FUN_00ae8010_alloc)
 {
     unsigned int m_uiCount;
     void FreeNode(FUN_00ae8010_node* node);
@@ -892,7 +897,7 @@ struct FUN_00ae8010_cls
 {
     FUN_00ae8010_node* m_00;
     FUN_00ae8010_node* m_04;
-    FUN_00ae8010_alloc m_08;
+    NiTPointerAllocator_View6 m_08;
     void* PopFront();
 };
 
@@ -1189,6 +1194,7 @@ extern int(__stdcall* FUN_00fdf1c4)(char*);
 struct S_00ae9290_Object
 {
 // @fnv 0x00ae9290
+// src: GUESS 0x00ae9290 (confidence: high)
     virtual void FUN_00ae9290_f0()
     {}
     virtual void FUN_00ae9290_f1()
@@ -1199,11 +1205,11 @@ struct S_00ae9290_Class
 {
     void* p;
 
-    void __thiscall UpdateState_00ae9290();
+    void __thiscall NiPointer_Destructor_3();
 };
 
 // src: GUESS 0x00ae9290 (confidence: low)
-void __thiscall S_00ae9290_Class::UpdateState_00ae9290()
+void __thiscall S_00ae9290_Class::NiPointer_Destructor_3()
 {
     if (this->p != 0)
     {
@@ -1379,7 +1385,7 @@ struct FUN_00aea9d0_Listener
     {}
     virtual void vf24()
     {}
-    virtual void vf28()
+    virtual void NiGPUProgramCache_Clear()
     {}
     virtual void vf2C()
     {}
@@ -1387,7 +1393,7 @@ struct FUN_00aea9d0_Listener
     {}
     virtual void vf34()
     {}
-    virtual void vf38()
+    virtual void PrintInfo()
     {}
     virtual void __stdcall vf3C(float value, int flag)
     {}
@@ -1442,7 +1448,7 @@ struct S_00aeaa10_Obj
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -1501,7 +1507,7 @@ struct Stub1A4
     int unk20;
 };
 
-struct FUN_00ae9360_Base
+struct BSGameSound_View4 // src: XBOX_DEBUG_PDB 0x82fdd828 (old: FUN_00ae9360_Base)
 {
     int unk004;
     int unk008;
@@ -1604,11 +1610,11 @@ struct FUN_00ae9360_Base
     int unk18C;
     int unk190;
     int unk194;
-    FUN_00ae9360_Base();
-    virtual ~FUN_00ae9360_Base();
+    BSGameSound_View4();
+    virtual ~BSGameSound_View4();
 };
 
-struct FUN_00aeae10 : public FUN_00ae9360_Base
+struct BSWin32GameSound_View2 : public BSGameSound_View4 // src: EXE 0x010a3bf4 (old: FUN_00aeae10)
 {
     int unk198;
     int unk19C;
@@ -1642,13 +1648,14 @@ struct FUN_00aeae10 : public FUN_00ae9360_Base
     char unk224;
     int unk228;
     int unk22C;
-    FUN_00aeae10();
-    virtual ~FUN_00aeae10();
+    BSWin32GameSound_View2();
+    virtual ~BSWin32GameSound_View2();
 };
 
 // Initialises the object's fields to zero, sets unk218 to NiPoint3::ZERO, allocates 0x12 bytes into unk1A4.pBuf and sets the unk20C..unk214 values.
 // @fnv 0x00aeae10
-FUN_00aeae10::FUN_00aeae10()
+// src: GUESS 0x00aeae10 (confidence: high)
+BSWin32GameSound_View2::BSWin32GameSound_View2()
 {
     unk1DC = 0;
     unk19C = 0;
@@ -1816,7 +1823,7 @@ void* __cdecl SndMemCopy(void* dst, const void* src, unsigned int n);
 void* __cdecl SndMemSet(void* dst, int c, unsigned int n);
 void __cdecl SndLog(const char* fmt, ...);
 
-class FUN_00aec530_cls
+class BSGameSound_View // src: XBOX_RETAIL_PDB 0x82802c28 (old: FUN_00aec530_cls)
 {
   public:
     virtual void v00();
@@ -1911,7 +1918,7 @@ class FUN_00aec530_cls
 // Creates the DirectSound buffer for the sound, sets up streaming chunks and 3D/reverb parameters, then updates flags.
 // @fnv 0x00aec530
 // src: XBOX_PDB 0x00aec530
-void FUN_00aec530_cls::BSWin32GameSound_Prepare()
+void BSGameSound_View::BSWin32GameSound_Prepare()
 {
     long hr5;
     SndEffectDesc gate;
@@ -2624,7 +2631,7 @@ int S_00af01e0_Cls::BSWin32GameSound_SetFrequency(float afScale)
 
 extern "C" void* fnv_zlib_memset(void* dst, int c, int n);
 
-void Warning_005b5e40(const char* pcFormat, ...);
+void crt_Warning(const char* pcFormat, ...);
 
 struct AF0320WaveFormat
 {
@@ -2776,7 +2783,7 @@ void AF0320Sound::SeekToPosition(unsigned int uiPositionMs)
 {
     if (!m_pCacheEntry || uiPositionMs >= (unsigned int)m_iDurationMs)
     {
-        Warning_005b5e40("Attempted to seek to %.2fs in a sound of only %.2fs duration.", uiPositionMs / 1000.0,
+        crt_Warning("Attempted to seek to %.2fs in a sound of only %.2fs duration.", uiPositionMs / 1000.0,
                      m_iDurationMs / 1000.0);
         return;
     }
@@ -3686,7 +3693,7 @@ void FUN_00afd920_Class::UpdateValue()
     self->value = FUN_00ec3bad(self->value);
 }
 
-struct AFD980Value
+struct BSHash // src: XBOX_DEBUG_PDB 0x830015e0 (confidence: medium) (old: AFD980Value)
 {
     unsigned __int64 m_uiCurrentValue;
 
@@ -3697,7 +3704,7 @@ struct AFD980Value
 // @fnv 0x00afd980
 // pdb: BSHash::Reverse | BSArchive.obj | debug, object-file gap fill, medium
 // pdb locals: itemp, i
-void AFD980Value::ReverseBytes()
+void BSHash::ReverseBytes()
 {
     unsigned __int64 uiCopy = m_uiCurrentValue;
     for (unsigned int i = 0; i < 8; i++)
@@ -3709,20 +3716,20 @@ struct Flag
     bool m_kPointB;
 };
 
-struct FUN_00afdb80_cls
+struct BSFileEntry_View2 // src: XBOX_RETAIL_PDB 0x828142d0 (confidence: medium) (old: FUN_00afdb80_cls)
 {
     char pad00[8];
     unsigned int* m_08;
 
-    void UpdateFields_00afdb80();
+    void Endian();
 };
 
 unsigned int* __cdecl FUN_00ec3bad(unsigned int* value);
 
 // @fnv 0x00afdb80
-// src: GUESS 0x00afdb80 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x828142d0 (confidence: medium)
 // pdb: BSDirectoryEntry::Endian | BSArchive.obj | debug, object-file gap fill, medium
-void FUN_00afdb80_cls::UpdateFields_00afdb80()
+void BSFileEntry_View2::Endian()
 {
     Flag flag_ = {};
     bool copy = flag_.m_kPointB;
@@ -3730,7 +3737,7 @@ void FUN_00afdb80_cls::UpdateFields_00afdb80()
     *pValue = FUN_00ec3bad(*pValue);
 }
 
-struct FUN_00afdc00_Item
+struct BSDirectoryEntry_View // src: XBOX_DEBUG_PDB 0x83001870 (old: FUN_00afdc00_Item)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -3739,7 +3746,7 @@ struct FUN_00afdc00_Item
     bool Test(int idx);
 };
 
-class FUN_00afdc00_cls
+class BSArchive_View // src: XBOX_DEBUG_PDB 0x830018f0 (old: FUN_00afdc00_cls)
 {
   public:
     unsigned int unk00;
@@ -3751,7 +3758,7 @@ class FUN_00afdc00_cls
     unsigned int unk18;
     unsigned int unk1C;
     unsigned int unk20;
-    FUN_00afdc00_Item* m_pItems;
+    BSDirectoryEntry_View* m_pItems;
     bool BSArchive_IsFileEntryInArchive(int apFileEntry);
 };
 
@@ -3760,7 +3767,7 @@ class FUN_00afdc00_cls
 // pdb: BSArchive::IsFileEntryInArchive | BSArchive.obj | debug, upstream name already matches, high
 // pdb params: apFileEntry
 // pdb locals: i
-bool FUN_00afdc00_cls::BSArchive_IsFileEntryInArchive(int apFileEntry)
+bool BSArchive_View::BSArchive_IsFileEntryInArchive(int apFileEntry)
 {
     unsigned int n;
     unsigned int i;
@@ -3774,7 +3781,7 @@ bool FUN_00afdc00_cls::BSArchive_IsFileEntryInArchive(int apFileEntry)
     return false;
 }
 
-struct S_00aff060_Class
+struct BSSystemFile_View6 // src: XBOX_DEBUG_PDB 0x83003398 (old: S_00aff060_Class)
 {
     void* unk00;
     void* unk04;
@@ -3791,7 +3798,7 @@ extern int(__stdcall* DAT_00fdf138)(void*);
 // @fnv 0x00aff060
 // src: COMMUNITY 0x00aff060
 // pdb: BSSystemFile::DoFlush | BSSystemFile_Xenon.obj | debug, upstream name already matches, high
-int S_00aff060_Class::BSSystemFile_DoFlush()
+int BSSystemFile_View6::BSSystemFile_DoFlush()
 {
     return DAT_00fdf138(this->unk10) ? 0 : 4;
 }
@@ -3813,7 +3820,7 @@ class FUN_00aff180_base
     FUN_00aff180_base();
 };
 
-class FUN_00aff180 : public FUN_00aff180_base
+class BSFile_View13 : public FUN_00aff180_base // src: EXE 0x010a4764 (old: FUN_00aff180)
 {
   public:
     unsigned int m_unk04;
@@ -3909,13 +3916,14 @@ class FUN_00aff180 : public FUN_00aff180_base
     unsigned int m_unk148;
     unsigned int m_unk14c;
     unsigned int m_unk150;
-    FUN_00aff180();
-    virtual ~FUN_00aff180();
+    BSFile_View13();
+    virtual ~BSFile_View13();
 };
 
 // @fnv 0x00aff180
+// src: XBOX_DEBUG_PDB 0x83003db0
 // pdb: BSFile::BSFile | BSFile.obj | debug, object-file run extension, low
-FUN_00aff180::FUN_00aff180()
+BSFile_View13::BSFile_View13()
 {
     m_unk28 = 0;
     m_unk10 = 0;
@@ -3996,7 +4004,7 @@ FUN_00ae8d90::~FUN_00ae8d90()
     unsigned int i;
     void* node;
     m_vtbl = &DAT_010a33b0;
-    ((S00a0d390*)this)->ClearAll();
+    ((NiTMapBase_View*)this)->ClearAll();
     _NiFree(m_data);
 }
 
@@ -4392,7 +4400,7 @@ class CAF0290SoundBuffer
     virtual long __stdcall GetFrequency(unsigned long* pulFrequency);
 };
 
-class CAF0290Sound
+class XAUDIO2_CX2SourceVoice // src: XBOX_RETAIL_PDB 0x82d1dd50 (old: CAF0290Sound)
 {
   public:
     int unk000;
@@ -4509,7 +4517,7 @@ class CAF0290Sound
 // pdb: XAUDIO2::CX2SourceVoice::GetFrequencyRatio | x2voicesource.obj | retail, upstream name already matches, high
 // pdb params: pfRatio
 // pdb locals: _ScopeTrace
-float CAF0290Sound::GetFrequencyRatio()
+float XAUDIO2_CX2SourceVoice::GetFrequencyRatio()
 {
     long hr = 0x80004005;
     unsigned long ulFrequency = 0;
@@ -4744,7 +4752,7 @@ extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* lpFileN
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 
-struct S_008785e0
+struct BSSystemFile_View // src: XBOX_DEBUG_PDB 0x82bcfb78 (old: S_008785e0)
 {
     int m_unk00;
     int m_unk04;
@@ -4761,7 +4769,7 @@ struct S_008785e0
 
 // Opens lpFileName with CreateFileA using access and disposition derived from m_unk04/m_unk08, retries on failure, and maps GetLastError to a result code.
 // @fnv 0x00afeac0
-int S_008785e0::OpenFile(const char* lpFileName)
+int BSSystemFile_View::OpenFile(const char* lpFileName)
 {
     unsigned long dwDesiredAccess = 0;
     unsigned long dwShareMode = 1;
@@ -5193,13 +5201,13 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
         else if (v04() && (bool)(uiFlags08 & (unsigned int)&DAT_01000000 ? 1 : 0))
         {
             if (!(bool)(uiFlags10 & 0x100000 ? 1 : 0) &&
-                (bool)((pAudioMgr = DAT_011f6d98)->SynchTimer.iFlags & 1 ? 1 : 0))
+                (bool)((pAudioMgr = BSAudio_pAudioInstance)->SynchTimer.iFlags & 1 ? 1 : 0))
             {
                 uiFlags10 = 1 ? (uiFlags10 | 0x100000) : (uiFlags10 & ~0x100000);
                 v34();
             }
             else if ((bool)(uiFlags10 & 0x100000 ? 1 : 0) &&
-                     !(bool)((pAudio2Cur = DAT_011f6d98)->SynchTimer.iFlags & 1 ? 1 : 0))
+                     !(bool)((pAudio2Cur = BSAudio_pAudioInstance)->SynchTimer.iFlags & 1 ? 1 : 0))
             {
                 uiFlags10 = 0 ? (uiFlags10 | 0x100000) : (uiFlags10 & ~0x100000);
                 v30(0);
@@ -5214,7 +5222,7 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
                 pBuffer->GetFormat(&kFormat, sizeof(kFormat), 0);
                 iRate = *(unsigned int*)&kFormat.nAvgBytesPerSecLo / 1000.0;
                 uiPlayedMs = dwPos / (*(unsigned int*)&kFormat.nAvgBytesPerSecLo / 1000.0);
-                pAudioTime = DAT_011f6d98;
+                pAudioTime = BSAudio_pAudioInstance;
                 ulFadeStartTimeTick = pAudioTime->SynchTimer.m_uiValueAt00;
                 uiBegin = m_uiState;
                 uiElapsedValue = ulFadeStartTimeTick - uiBegin;
@@ -5250,7 +5258,7 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
-struct FUN_00aea150_Class
+struct BSAudioSynchTimer // src: XBOX_DEBUG_PDB 0x82fe46f8 (old: FUN_00aea150_Class)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -5262,7 +5270,7 @@ struct FUN_00aea150_Class
 // @fnv 0x00aea150
 // src: COMMUNITY 0x00aea150
 // pdb: BSAudioSynchTimer::Restart | BSAudioSynchTimer.obj | debug, upstream name already matches, high
-void FUN_00aea150_Class::BSAudioSynchTimer_Restart()
+void BSAudioSynchTimer::BSAudioSynchTimer_Restart()
 {
     unk08 = 0;
     unk00 = 0x927c0;
@@ -5640,19 +5648,19 @@ struct Marker
 {
     char b;
 };
-struct FUN_00afdb20_Class
+struct BSFileEntry_View // src: XBOX_DEBUG_PDB 0x830017b0 (confidence: medium) (old: FUN_00afdb20_Class)
 {
     int unk00;
     int unk04;
     int m_08;
     int m_0c;
-    void UpdateFields_00afdb20();
+    void Endian();
 };
 // Replaces m_08 and m_0c with FUN_00ec3bad applied to each of their current values.
 // @fnv 0x00afdb20
-// src: GUESS 0x00afdb20 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830017b0 (confidence: medium)
 // pdb: BSFileEntry::Endian | BSArchive.obj | debug, object-file gap fill, medium
-void FUN_00afdb20_Class::UpdateFields_00afdb20()
+void BSFileEntry_View::Endian()
 {
     Marker c0 = {};
     Marker f0 = c0;
@@ -5664,28 +5672,28 @@ void FUN_00afdb20_Class::UpdateFields_00afdb20()
     *ptr1 = FUN_00ec3bad(*ptr1);
 }
 
-extern "C" int DAT_010472d0;
+extern "C" int BSSimpleArray_vftable_9; // src: EXE 0x010472d0 (old: DAT_010472d0)
 
 struct FUN_009b7940_shell
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int a, unsigned int b);
 };
 
-struct FUN_00afe9f0_Class : public FUN_009b7940_shell
+struct BSSimpleArray_View468 : public FUN_009b7940_shell // src: XBOX_DEBUG_PDB 0x83002ad8 (old: FUN_00afe9f0_Class)
 {
-    void* SetVtableAndProcessState_00afe9f0(unsigned int a);
+    void* BSSimpleArray_Constructor_28(unsigned int a);
 };
 
-// Sets the vtable pointer to DAT_010472d0 and calls FUN_006b3eb0 with a twice, returning this.
+// Sets the vtable pointer to BSSimpleArray_vftable_9 and calls FUN_006b3eb0 with a twice, returning this.
 // @fnv 0x00afe9f0
-// src: GUESS 0x00afe9f0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83002ad8
 // pdb: BSSimpleArray<char const *,1024>::BSSimpleArray<char const *,1024> | FileFinder.obj | debug, object-file run extension, low
 // pdb params: aiInitialSize
-void* FUN_00afe9f0_Class::SetVtableAndProcessState_00afe9f0(unsigned int a)
+void* BSSimpleArray_View468::BSSimpleArray_Constructor_28(unsigned int a)
 {
     int x;
     int y;
-    *(int*)this = (int)&DAT_010472d0;
+    *(int*)this = (int)&BSSimpleArray_vftable_9;
     BSSimpleArray_float_1024_InitialSetup(a, a);
     return this;
 }
@@ -5697,7 +5705,7 @@ struct FUN_00ae8090_Node
     unsigned int value;
 };
 
-struct FUN_00ae8090_Allocator
+struct NiTPointerAllocator_View7 // src: XBOX_DEBUG_PDB 0x8253df78 (old: FUN_00ae8090_Allocator)
 {
     unsigned int count;
     void NiTPointerAllocator_unsigned_int_Deallocate(FUN_00ae8090_Node* node);
@@ -5720,12 +5728,12 @@ struct FUN_00ae8090_Locals
     int field30;
 };
 
-class FUN_00ae8090_Class
+class NiTPointerListBase_View2 // src: XBOX_DEBUG_PDB 0x82fda590 (confidence: medium) (old: FUN_00ae8090_Class)
 {
   public:
     FUN_00ae8090_Node* head;
     FUN_00ae8090_Node* tail;
-    FUN_00ae8090_Allocator allocator;
+    NiTPointerAllocator_View7 allocator;
 
     unsigned int FUN_00ae7f90();
     unsigned int PopFront();
@@ -5735,7 +5743,7 @@ class FUN_00ae8090_Class
 // Removes the node at the given position from the linked list, updates the position pointer, and returns the node's value.
 // @fnv 0x00ae8090
 // src: COMMUNITY 0x00ae8090
-unsigned int FUN_00ae8090_Class::NiTPointerListBase_RemovePos_0(FUN_00ae8090_Node** position)
+unsigned int NiTPointerListBase_View2::NiTPointerListBase_RemovePos_0(FUN_00ae8090_Node** position)
 {
     int m[13];
 
@@ -6467,7 +6475,7 @@ class AudioBuffer
 
     CopyState* m_copyState;
 
-    void __thiscall FUN_00ae97a0(AudioBuffer*, bool);
+    void __thiscall BSGameSound_Copy(AudioBuffer*, bool);
 
     bool __thiscall SetFlagState(bool);
 
@@ -6537,7 +6545,7 @@ void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool n
                 source0 = apSource;
                 if (source0->m_oldBuffer != 0)
                     source0->OnCopied();
-                FUN_00ae97a0(apSource, true);
+                BSGameSound_Copy(apSource, true);
                 m_ctrl1a0 = 0;
                 m_ctrl1d0 = 0;
                 m_ctrl1d8 = 0;
@@ -6602,7 +6610,7 @@ void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool n
                     m_algo = DAT_01093f04;
                 else
                 {
-                    audioNodeVal = DAT_011f6d98;
+                    audioNodeVal = BSAudio_pAudioInstance;
                     options = *reinterpret_cast<const AudioConfig*>(reinterpret_cast<const char*>(audioNodeVal) + 0x40);
                     if (options.m_20 != 0)
                         m_algo = DAT_01100fe4;
@@ -6657,7 +6665,7 @@ void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool n
                         FUN_00ec65a6(message11, 255, DAT_010a3ed0);
                         break;
                     }
-                    Warning_005b5e40(message11);
+                    crt_Warning(message11);
                     return;
                 }
                 if (m_duplicate->Lock(0, 0, &dst44_2, &temp3, &dst32, &dst2Bytes3, 2) < 0)
@@ -6779,40 +6787,40 @@ struct FUN_00aea020_cls
     ~FUN_00aea020_cls();
 };
 
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* BSAudio_pAudioInstance; // src: XBOX_RETAIL_PDB 0x8308db20 (confidence: medium) (old: DAT_011f6d98)
 
-// Constructs a function-local static object once and stores its address in DAT_011f6d98.
+// Constructs a function-local static object once and stores its address in BSAudio_pAudioInstance.
 // @fnv 0x00aea020
 // src: COMMUNITY 0x00aea020
 // pdb: BSAudio::QCreate | BSAudio_Xenon.obj | debug, call graph, low
 void __cdecl BSWin32Audio_Create()
 {
     static FUN_00aea020_cls obj;
-    DAT_011f6d98 = (BSAudio*)&obj;
+    BSAudio_pAudioInstance = (BSAudio*)&obj;
 }
 
-struct FUN_00af33f0
+struct BSMsgDialogSystemUtility_View // src: XBOX_RETAIL_PDB 0x82825fa0 (old: FUN_00af33f0)
 {
     void* vtbl;
     int x;
-    FUN_00af33f0();
-    ~FUN_00af33f0();
+    BSMsgDialogSystemUtility_View();
+    ~BSMsgDialogSystemUtility_View();
 };
 
-// Returns a pointer to a static instance of FUN_00af33f0, creating it on first call.
+// Returns a pointer to a static instance of BSMsgDialogSystemUtility_View, creating it on first call.
 // @fnv 0x00af3020
 // src: COMMUNITY 0x00af3020
 // pdb: BSMsgDialogSystemUtility::QInstance | BSMsgDialogSystemUtility_Xenon.obj | retail, upstream name already matches, high
 void* __cdecl BSMsgDialogSystemUtility_QInstance()
 {
-    static FUN_00af33f0 instance;
+    static BSMsgDialogSystemUtility_View instance;
     return &instance;
 }
 
 namespace Worker114 {
-struct FUN_00ae9360_Base
+struct BSGameSound_View4 // src: XBOX_DEBUG_PDB 0x82fdd828 (old: FUN_00ae9360_Base)
 {
-    virtual ~FUN_00ae9360_Base();
+    virtual ~BSGameSound_View4();
     unsigned int unk004;
     unsigned int unk008;
     unsigned int unk00c;
@@ -6851,14 +6859,14 @@ struct FUN_00ae9360_Base
     unsigned int unk18c;
     unsigned int unk190;
     unsigned int unk194;
-    FUN_00ae9360_Base();
+    BSGameSound_View4();
 };
 }
 struct Allocate114
 {
     void* Game_DoHeapAlloc(unsigned int);
 };
-struct FUN_00aeac20 : Worker114::FUN_00ae9360_Base
+struct BSWin32GameSound_View : Worker114::BSGameSound_View4 // src: EXE 0x010a3bf4 (old: FUN_00aeac20)
 {
     unsigned int unk198;
     unsigned int unk19c;
@@ -6899,12 +6907,13 @@ struct FUN_00aeac20 : Worker114::FUN_00ae9360_Base
     float position218[sizeof(NiPoint3) / sizeof(float)];
     unsigned char flag224;
     unsigned int unk228, unk22c;
-    FUN_00aeac20(const char* name);
-    virtual ~FUN_00aeac20();
+    BSWin32GameSound_View(const char* name);
+    virtual ~BSWin32GameSound_View();
 };
 // Initializes the object by copying name into fileName, zeroing fields, allocating 0x12 bytes, and setting default values for unk20e through unk214.
 // @fnv 0x00aeac20
-FUN_00aeac20::FUN_00aeac20(const char* name)
+// src: GUESS 0x00aeac20 (confidence: high)
+BSWin32GameSound_View::BSWin32GameSound_View(const char* name)
 {
     if (name)
     {

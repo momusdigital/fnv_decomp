@@ -15,7 +15,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 // src/havok/common/internal/convexhull/hkgeometryutility_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_View3 // src: XBOX_RETAIL_PDB 0x82a68828 (old: FUN_00d5a5e0_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -28,7 +28,7 @@ struct FUN_00d5a5e0_ctxA
     void SetB(int inputs, int geometry);
     void FinishA();
 };
-struct FUN_00d5a5e0_ctxB
+struct hkgpConvexHull_BuildConfig // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a5e0_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -40,7 +40,7 @@ struct FUN_00d5a5e0_ctxB
     void InitB();
 };
 void __cdecl InitAndSetB(void* a1, int a2);
-struct FUN_00d5a630_ctxA
+struct hkgpConvexHull_View // src: XBOX_RETAIL_PDB 0x82a68620 (old: FUN_00d5a630_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -55,7 +55,7 @@ struct FUN_00d5a630_ctxA
     void SetC(int a3);
     void FinishA();
 };
-struct FUN_00d5a630_ctxB
+struct hkgpConvexHull_BuildConfig_View // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a630_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -155,7 +155,7 @@ struct S00d5c060_Src
 };
 char* __cdecl AllocateWithHeader(D5C110Allocator* alloc, int size);
 char* __cdecl hkMemoryRouter_easyFree(D5C110Allocator* owner, char* data);
-void __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(Vec4* self, char* data, int count, int flags, float scale);
+void __cdecl miniSphereRecurseCall(Vec4* self, char* data, int count, int flags, float scale);
 Vec4 hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* src, float scale);
 extern "C" LocalM128 _mm_add_ss(LocalM128, LocalM128);
 extern "C" float _mm_cvtss_f32(LocalM128);
@@ -167,7 +167,7 @@ extern "C" LocalM128 _mm_sqrt_ss(LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern const float DAT_01012054;
 // src: GUESS 0x00d5bb10 (confidence: low)
-static Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* res, Vec4* p0, Vec4* p1, float t)
+static Vec4* makeSphere(Vec4* res, Vec4* p0, Vec4* p1, float t)
 {
     res->x = 0.0f;
     Vec4 a = *p0;
@@ -193,7 +193,7 @@ static Vec4* Object_ComputeValue_00d5bce0(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p
     res->w = a.y;
     return res;
 }
-LocalM128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(LocalM128* out, Vec4* pts, int count, int depth, float t);
+LocalM128* __cdecl miniSphereRecurseCall(LocalM128* out, Vec4* pts, int count, int depth, float t);
 
 namespace MeanCovIntrinsics {
 extern "C"

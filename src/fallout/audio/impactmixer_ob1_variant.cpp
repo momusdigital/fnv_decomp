@@ -35,9 +35,9 @@ void ImpactMixer_PlayHitSound();
 extern int DAT_01000000;
 struct DummyFlags
 {
-    int FUN_00621270(int);
+    int bhkCharacterListener_GetFlag(int);
 };
-struct FUN_00838750_shell
+struct bhkCharacterController_View32 // src: XBOX_DEBUG_PDB 0x82b5f6a8 (old: FUN_00838750_shell)
 {
     bool bhkCharacterController_QOnStairs();
 };
@@ -50,13 +50,13 @@ struct FUN_00541570_shell
 void __cdecl ImpactMixer_SetGunshotsInitialized(bool b);
 extern float DAT_01016970;
 void __cdecl InitializeSlots();
-struct FUN_0063a3c0_cls
+struct SkySound_View // src: XBOX_DEBUG_PDB 0x828307b0 (old: FUN_0063a3c0_cls)
 {
     int unk00;
     int unk04;
 
     void BaseRelease();
-    FUN_0063a3c0_cls* SkySound_ScalarDtor(unsigned int auiFlags);
+    SkySound_View* SkySound_ScalarDtor(unsigned int auiFlags);
     static void operator delete(void* apMemory) throw();
 };
 struct BGSSoundDescriptor;
@@ -67,7 +67,7 @@ struct BGSImpactDataEntry
 };
 extern BGSImpactDataEntry g_akImpactData_011dd670[];
 struct TESWorldSpace;
-extern Actor* g_player_011dea3c;
+extern Actor* crt_pPlayer_View; // src: XBOX_RETAIL_PDB 0x83077e10 (old: g_player_011dea3c)
 struct MaterialRecord
 {
     int GetField1C();
@@ -87,12 +87,12 @@ struct NavQueryResult
 struct CellNavInfo
 {
     void TESObjectLAND_GetCoordData(NavQueryResult* cdata, NiPoint3* coord, int forcetovertex);
-    MaterialRecord* TESObjectLAND_GetMainTexture_0053a630(unsigned char acBlock, unsigned short asVertIndex);
+    MaterialRecord* TESObjectLAND_GetMainTexture_2(unsigned char acBlock, unsigned short asVertIndex);
 };
 struct FootstepCell
 {
-    bool FUN_00425fd0();
-    bool FUN_004518e0();
+    bool TESObjectCELL_GetInterior();
+    bool TESObjectCELL_HasWater();
     CellNavInfo* TESObjectCELL_GetLand();
     bool TESObjectCELL_GetLandHeight(NiPoint3* arPos, float* arHeight);
 };
@@ -101,15 +101,15 @@ struct TESStandIn
     FootstepCell* FUN_005f36f0();
     TESWorldSpace* FUN_004fd3e0(int iUnk);
 };
-extern TESStandIn* g_TES_011dea10;
+extern TESStandIn* tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: g_TES_011dea10)
 struct DataHandlerStandIn
 {
-    FootstepCell* FUN_00461bc0(float fX, float fY, TESWorldSpace* pkWorld);
+    FootstepCell* TESDataHandler_GetCellFromWorldCoord(float fX, float fY, TESWorldSpace* pkWorld);
     BGSImpactData* GetSound(const char* soundID);
 };
-extern DataHandlerStandIn* g_dataHandler_011c3f2c;
+extern DataHandlerStandIn* pDataHandler_View; // src: XBOX_RETAIL_PDB 0x830640a0 (old: g_dataHandler_011c3f2c)
 int __cdecl GetTypeValue(int iMaterial);
-float __cdecl FUN_00476b70(float afMin, float afMax);
+float __cdecl RandomFloat_2(float afMin, float afMax);
 bool __cdecl SoundDistanceTest(BGSImpactData* apSound, NiPoint3 aLoc, float aMod);
 extern float g_fFootstepRand_0101e2bc;
 static const char s_szBabyLand[] = "FSTBabyLand";
@@ -117,24 +117,24 @@ __declspec(selectany) extern const char g_szFootstepEnd[] = "";
 void __cdecl PlayFootstepImpact(Actor* pActor, int iMaterial);
 struct SetObj
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 struct StrObj
 {
     int GetSound(const char* soundID);
 };
-extern SetObj DAT_011dd9c8;
-extern SetObj DAT_011dd9b0;
-extern SetObj DAT_011dd918;
-extern SetObj DAT_011dd9bc;
-extern SetObj DAT_011dd8e8;
-extern SetObj DAT_011dd8f4;
-extern SetObj DAT_011dd8cc;
-extern SetObj DAT_011dd930;
-extern SetObj DAT_011dd9d8;
-extern SetObj DAT_011dd9a0;
-extern SetObj DAT_011dd924;
-extern StrObj* DAT_011c3f2c;
+extern SetObj ImpactMixer_fStoneMediumMass; // src: XBOX_RETAIL_PDB 0x83027e24 (old: DAT_011dd9c8)
+extern SetObj ImpactMixer_fStoneLargeMass; // src: XBOX_RETAIL_PDB 0x83027e30 (old: DAT_011dd9b0)
+extern SetObj ImpactMixer_fEarthMediumMass; // src: XBOX_RETAIL_PDB 0x83027e3c (old: DAT_011dd918)
+extern SetObj ImpactMixer_fEarthLargeMass; // src: XBOX_RETAIL_PDB 0x83027e48 (old: DAT_011dd9bc)
+extern SetObj ImpactMixer_fCollisionSoundHeavyThreshold; // src: XBOX_RETAIL_PDB 0x83027ee4 (old: DAT_011dd8e8)
+extern SetObj ImpactMixer_fMetalMediumMass; // src: XBOX_RETAIL_PDB 0x83027e84 (old: DAT_011dd8f4)
+extern SetObj ImpactMixer_fMetalLargeMass; // src: XBOX_RETAIL_PDB 0x83027e90 (old: DAT_011dd8cc)
+extern SetObj ImpactMixer_fWoodMediumMass; // src: XBOX_RETAIL_PDB 0x83027e0c (old: DAT_011dd930)
+extern SetObj ImpactMixer_fWoodLargeMass; // src: XBOX_RETAIL_PDB 0x83027e18 (old: DAT_011dd9d8)
+extern SetObj ImpactMixer_fSkinMediumMass; // src: XBOX_RETAIL_PDB 0x83027e54 (old: DAT_011dd9a0)
+extern SetObj ImpactMixer_fSkinLargeMass; // src: XBOX_RETAIL_PDB 0x83027e60 (old: DAT_011dd924)
+extern StrObj* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 extern double DAT_01032980;
 extern double DAT_01034208;
 extern double DAT_01015a38;
@@ -215,7 +215,7 @@ static const char kStr_PHYTumbleweed[] = "PHYTumbleweed";
 int __cdecl ImpactMixer_GetSoundForType(int aiType, float afMass, float afVelocity);
 struct Point3;
 class TESSound;
-struct S_0083a930_EntryData
+struct ItemChange_View73 // src: XBOX_DEBUG_PDB 0x824b0950 (old: S_0083a930_EntryData)
 {
     TESBoundObject* FUN_0044ddc0();
 };
@@ -303,14 +303,14 @@ struct S_0083a930_Process
     virtual void v13c();
     virtual void v140();
     virtual void v144();
-    virtual S_0083a930_EntryData* GetWeaponInfo();  // +0x148
+    virtual ItemChange_View73* GetWeaponInfo();  // +0x148
 };
-struct S_0083a930_Setting
+struct Setting_View54 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: S_0083a930_Setting)
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern S_0083a930_Setting DAT_011dd900;
-extern Actor* DAT_011dea3c;
+extern Setting_View54 ImpactMixer_fMaxFootstepDistance; // src: XBOX_RETAIL_PDB 0x83027efc (old: DAT_011dd900)
+extern Actor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern const float DAT_010231a8;
 bool FUN_0082eca0(TESSound* sound, Point3 pos, float volume);
 void ImpactMixer_PlayEquipSound(TESObjectREFR* apRef, int aiType);
@@ -366,7 +366,7 @@ struct ListenerOps
 struct SoundOps
 {
     unsigned char GetField45();
-    BGSSoundDescriptor* GetHavokWorldObjectCountInSceneGraph_0084e3a0(int);
+    BGSSoundDescriptor* TESForm_GetFormID(int);
     const char* TESSound_GetFilename();
 };
 struct MaterialOps
@@ -638,7 +638,7 @@ struct SkinOps
     MaterialOps material;
     bool bhkCharacterController_QOnStairs();
 };
-extern S_0083a930_Setting DAT_011dd988;
+extern Setting_View54 ImpactMixer_fPlayerFootVolume; // src: XBOX_RETAIL_PDB 0x83027ef0 (old: DAT_011dd988)
 extern SoundOps* DAT_011dd860;
 extern SoundOps* DAT_011dd864;
 extern SoundOps* DAT_011dd868;
@@ -647,10 +647,10 @@ struct FootstepEntry
 {
     SoundOps* sounds[10];
 };
-extern FootstepEntry DAT_011dd650[];
+extern FootstepEntry ImpactMixer_pFootSteps[]; // src: XBOX_RETAIL_PDB 0x83076888 (confidence: medium) (old: DAT_011dd650)
 void PlayFootstepSound(Actor* ref, int foot);
 float BSMIN(float a, float b);
-float BSMAX_00404010(float a, float b);
+float BSMAX_2(float a, float b);
 void ImpactMixer_PlayWeaponBlock(int aUnused, TESObjectWEAP* a1, float x0, float y0, float z0, float x1, float y1, float z1);
 
 inline void* operator new(unsigned int, void* location)
@@ -874,7 +874,7 @@ CollisionShape* __cdecl BSTestObjects_CreateBox(NiPoint3* arLeftCorner, NiPoint3
     verticesX[4] = offset + (reverseVector2 + *arLeftCorner);
     verticesX[5] = offset + (forwardVectorB + *arLeftCorner);
     verticesX[6] = below2 + (reverseVector2 + *arLeftCorner);
-    verticesX[7] = (forwardVectorB + *arLeftCorner).FUN_00439e90(below2);
+    verticesX[7] = (forwardVectorB + *arLeftCorner).NiPoint3_OperatorAdd(below2);
     FilterData* _filters = 0;
     if (apLeftColor || apRightColor)
     {

@@ -11,7 +11,7 @@ class SNAEntry
   public:
     static void* operator new[](unsigned int size);
 };
-extern void* DAT_011f6080;
+extern void* NiMemManager_ms_pkMemManager; // src: XBOX_RETAIL_PDB 0x83091934 (old: DAT_011f6080)
 
 // Declarations for the constructor/getter span.
 // NiObject seen as its two raw words: 0x00a5c200 (an NiObjectNET-style ctor) calls the NiObject ctor 0x00a5d3a0 and then
@@ -29,5 +29,5 @@ class FixedStringHandle
     const char* value;
 };
 extern FixedStringHandle EmptyFS;
-extern unsigned char DAT_0109b244[];
-extern unsigned char DAT_011f4304[];
+extern unsigned char NiObjectNET_vftable[]; // src: EXE 0x0109b244 (old: DAT_0109b244)
+extern unsigned char NiObjectNET_ms_RTTI[]; // src: XBOX_RETAIL_PDB 0x83105904 (old: DAT_011f4304)

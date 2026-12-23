@@ -81,7 +81,7 @@ struct ObjD85 : BaseD85
     int unk124;
     int unk128;
     int unk12c;
-    ObjD85& ProcessAndReturnValue_00d85ba0(const ObjD85& o);
+    ObjD85& hkpRagdollConstraintData_Atoms_OperatorAssign(const ObjD85& o);
 };
 struct __declspec(align(16)) StandinClass
 {
@@ -94,7 +94,7 @@ struct __declspec(align(16)) StandinClass
     LocalM128 value60;
     LocalM128 value70;
     LocalM128 value80;
-    StandinClass& ComputeValue_00d85300(const StandinClass* source);
+    StandinClass& hkpSetLocalTransformsConstraintAtom_OperatorAssign(const StandinClass* source);
 };
 
 struct __declspec(align(16)) S00d9db60_ProjectedEntry
@@ -254,14 +254,14 @@ struct S00d9db60_TreeStream
     S00d9db60_Node* m_pTreeNode;
 };
 
-extern const LocalM128 DAT_012684d0;
+extern const LocalM128 hkVector4Comparison_s_maskFromBits; // src: XBOX_RETAIL_PDB 0x8309acc0 (confidence: medium) (old: DAT_012684d0)
 
 struct S00d9db60_Comparison
 {
     LocalM128 m_uiMask;
     __forceinline void setXYZ()
     {
-        m_uiMask = DAT_012684d0;
+        m_uiMask = hkVector4Comparison_s_maskFromBits;
     }
 };
 
@@ -295,15 +295,15 @@ struct S00d9db60_BuildRecursiveInput
 
 void __cdecl FillAabbArray(S00d9db60_Mediator*, int, int, S00d9db60_ProjectedEntry*);
 void __cdecl hkKdTreeBuildingUtils_buildTree(S00d9db60_WorkingSet&, S00d9db60_Node*, S00d9db60_ProjectedEntry*, int, int, int, int&);
-void __cdecl ProcessEntries_00df37b0(const S00d9db60_WorkingSet&, S00d9db60_Node*, int, int, S00d9db60_BuildRecursiveInput*, int*,
+void __cdecl hkKdTreeBuilder_splitTreeBuilding(const S00d9db60_WorkingSet&, S00d9db60_Node*, int, int, S00d9db60_BuildRecursiveInput*, int*,
                           S00d9db60_ProjectedEntry&);
 int __cdecl hkKdTreeBuilder_hkKdTreeProjectedEntry_const_hkKdTreeProjectedEntry_restrict_0_buildTreeRecursive(const S00d9db60_BuildRecursiveInput&, S00d9db60_TreeStream*, S00d9db60_ProjectedEntry*, int*,
                          int*);
 void __cdecl hkKdTreeBuildingUtils_completeDistributedBuild(S00d9db60_KdTree*, int, int*, int*);
 
 // @fnv 0x00d9db60
-// src: GUESS 0x00d9db60 (confidence: low)
-void __cdecl Object_ProcessEntries_00d9db60(S00d9db60_Mediator& mediator, S00d9db60_KdTree* tree)
+// src: XBOX_RETAIL_PDB 0x82a90d38
+void __cdecl hkKdTreeBuildingUtils_buildTreeDistributed(S00d9db60_Mediator& mediator, S00d9db60_KdTree* tree)
 {
     S00d9db60_Node* root = tree->getRoot();
 
@@ -338,7 +338,7 @@ void __cdecl Object_ProcessEntries_00d9db60(S00d9db60_Mediator& mediator, S00d9d
     subTreeInputs[3].m_pWorkingSet = &subTreeBuffers[3];
 
     int numPrimitivesPerSubTree[4];
-    ProcessEntries_00df37b0(buffers, root, tree->m_kNodeCollection.GetLogicalSize(), mediator.GetNumEntries(), subTreeInputs,
+    hkKdTreeBuilder_splitTreeBuilding(buffers, root, tree->m_kNodeCollection.GetLogicalSize(), mediator.GetNumEntries(), subTreeInputs,
                  numPrimitivesPerSubTree, rootBounds);
 
     int numReservedEmptyNodes = tree->getNumReservedEmptyNodes();

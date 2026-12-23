@@ -9,6 +9,6 @@ class SpeedTreeLeafShaderConstantMapSetup
   public:
     static void SpeedTreeShader_SetShaderConstants(NiD3DShaderConstantMap*, int);
 };
-extern float DAT_01200678[4];
-extern float DAT_01200688[64];
+extern float SpeedTreeShader_pShaderData[4]; // src: XBOX_RETAIL_PDB 0x83098f40 (confidence: medium) (old: DAT_01200678)
+extern float SpeedTreeShader_pWindMatrices[64]; // src: XBOX_RETAIL_PDB 0x83098f50 (old: DAT_01200688)
 #endif

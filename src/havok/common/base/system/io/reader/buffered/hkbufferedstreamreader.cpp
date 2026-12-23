@@ -54,8 +54,8 @@ int FUN_00d2bb40_cls::hkBufferedStreamReader_rewindToMark()
     return 1;
 }
 
-extern int DAT_0102e388;
-extern int DAT_010ce688;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkBufferedStreamReader_vftable; // src: EXE 0x010ce688 (old: DAT_010ce688)
 // pdb: class hkBufferedStreamReader, size 0x24 (here 0x14), bases: hkStreamReader, 2 members
 struct hkBufferedStreamReader
 {
@@ -72,13 +72,13 @@ struct hkBufferedStreamReader
 // pdb: hkBufferedStreamReader::~hkBufferedStreamReader | hkBufferedStreamReader.obj | retail, object-file gap fill, high
 void hkBufferedStreamReader::hkBufferedStreamReader_dtor()
 {
-    m_pVTable = &DAT_010ce688;
+    m_pVTable = &hkBufferedStreamReader_vftable;
     m_pObject->removeReference();
     ((hkBufferedStreamReader*)((char*)this + 0xc))->hkBufferedStreamReader_Buffer_dtor();
-    m_pVTable = &DAT_0102e388;
+    m_pVTable = &hkBaseObject_vftable;
 }
 
-struct FUN_00d2ba80_cls
+struct hkBufferedStreamReader_View2 // src: XBOX_RETAIL_PDB 0x82a11f70 (old: FUN_00d2ba80_cls)
 {
     int SkipBytes(int);
     virtual void v0();
@@ -99,7 +99,7 @@ struct FUN_00d2ba80_cls
 // @fnv 0x00d2ba80
 // pdb: hkBufferedStreamReader::skip | hkBufferedStreamReader.obj | retail, vtable slot, high
 // pdb params: nbytes
-int FUN_00d2ba80_cls::SkipBytes(int nbytes)
+int hkBufferedStreamReader_View2::SkipBytes(int nbytes)
 {
     int iRemaining = nbytes;
     int iAvailable = ((int*)this)[5] - ((int*)this)[4];
@@ -134,9 +134,9 @@ bool* FUN_00d2bb10_this::hkBufferedStreamReader_markSupported(bool* out)
     return out;
 }
 
-void _FUN_00cb1260(void*, const void*, int);
+void hkString_memCpy(void*, const void*, int);
 
-struct FUN_00d2ba00_cls : FUN_00d2ba80_cls
+struct hkBufferedStreamReader_View : hkBufferedStreamReader_View2 // src: XBOX_RETAIL_PDB 0x82a11eb0 (old: FUN_00d2ba00_cls)
 {
     int m_uiStandInValue;
     int m_iValueAfterStandIn;
@@ -152,7 +152,7 @@ struct FUN_00d2ba00_cls : FUN_00d2ba80_cls
 // src: HAVOK_LIB 0x00d2ba00
 // pdb: hkBufferedStreamReader::read | hkBufferedStreamReader.obj | retail, upstream name already matches, high
 // pdb params: buf, nbytes
-int FUN_00d2ba00_cls::hkBufferedStreamReader_read(char* buf, int nbytes)
+int hkBufferedStreamReader_View::hkBufferedStreamReader_read(char* buf, int nbytes)
 {
     char* pDest = buf;
     int nRemaining = nbytes;
@@ -160,7 +160,7 @@ int FUN_00d2ba00_cls::hkBufferedStreamReader_read(char* buf, int nbytes)
 
     while (nRemaining > nAvailable)
     {
-        _FUN_00cb1260(pDest, m_pBuffer + m_vContactPosition, nAvailable);
+        hkString_memCpy(pDest, m_pBuffer + m_vContactPosition, nAvailable);
         m_vContactPosition += nAvailable;
         pDest += nAvailable;
         nRemaining -= nAvailable;
@@ -171,7 +171,7 @@ int FUN_00d2ba00_cls::hkBufferedStreamReader_read(char* buf, int nbytes)
         nAvailable = m_kRayEnd - m_vContactPosition;
     }
 
-    _FUN_00cb1260(pDest, m_pBuffer + m_vContactPosition, nRemaining);
+    hkString_memCpy(pDest, m_pBuffer + m_vContactPosition, nRemaining);
     m_vContactPosition += nRemaining;
     return nbytes;
 }
@@ -220,7 +220,7 @@ int __fastcall hkBufferedStreamReader_seekTellSupported(FUN_00d2bb60_cls* self, 
 
 MemoryManager* hkMemoryRouter_getInstance();
 void* hkMemoryRouter_alignedAlloc(void*, void*, unsigned int);
-struct FUN_00d2bbd0_cls
+struct hkBufferedStreamReader_Buffer // src: XBOX_RETAIL_PDB 0x82a121a0 (old: FUN_00d2bbd0_cls)
 {
     void* m_00;
     int m_04;
@@ -228,14 +228,14 @@ struct FUN_00d2bbd0_cls
     int m_0c;
     int m_10;
     int m_14;
-    FUN_00d2bbd0_cls* hkBufferedStreamReader_Buffer_ctor(int cap);
+    hkBufferedStreamReader_Buffer* hkBufferedStreamReader_Buffer_ctor(int cap);
 };
 // @fnv 0x00d2bbd0
 // src: XBOX_RETAIL_PDB 0x00d2bbd0
 // pdb: hkBufferedStreamReader::Buffer::Buffer | hkBufferedStreamReader.obj | retail, object-file gap fill, high
 // pdb params: cap
 // pdb locals: assertBuf, ostr
-FUN_00d2bbd0_cls* FUN_00d2bbd0_cls::hkBufferedStreamReader_Buffer_ctor(int cap)
+hkBufferedStreamReader_Buffer* hkBufferedStreamReader_Buffer::hkBufferedStreamReader_Buffer_ctor(int cap)
 {
     void* a = hkMemoryRouter_getInstance()->allocator;
     m_00 = hkMemoryRouter_alignedAlloc(a, (void*)cap, 0x40);
@@ -336,7 +336,7 @@ struct Stream
     virtual int v10();
     virtual int Tell();
 };
-struct FUN_00d2bba0_cls
+struct hkBufferedStreamReader_View3 // src: XBOX_RETAIL_PDB 0x82a12130 (old: FUN_00d2bba0_cls)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -349,7 +349,7 @@ struct FUN_00d2bba0_cls
 // Returns the stream's Tell() offset adjusted by (m_10 - m_14), or -1 if Tell() is negative.
 // @fnv 0x00d2bba0
 // pdb: hkBufferedStreamReader::tell | hkBufferedStreamReader.obj | retail, vtable slot, high
-int FUN_00d2bba0_cls::GetCurrentPosition()
+int hkBufferedStreamReader_View3::GetCurrentPosition()
 {
     int r = m_stream->Tell();
     if (r >= 0)
@@ -431,35 +431,35 @@ void BufferedReaderBuffer::CompactBuffer() throw()
     }
 }
 
-struct CC9F10Shape
+struct hkReferencedObject_View17 // src: XBOX_RETAIL_PDB 0x8295efd0 (old: CC9F10Shape)
 {
     void Refresh();
 };
-struct V_00d2bbd0 : FUN_00d2bbd0_cls
+struct hkBufferedStreamReader_Buffer_View : hkBufferedStreamReader_Buffer // src: XBOX_RETAIL_PDB 0x82a121a0 (old: V_00d2bbd0)
 {
-    FUN_00d2bbd0_cls* hkBufferedStreamReader_Buffer_ctor(int);
+    hkBufferedStreamReader_Buffer* hkBufferedStreamReader_Buffer_ctor(int);
 };
-struct FUN_00d2bc30_cls
+struct hkBufferedStreamReader_View4 // src: XBOX_RETAIL_PDB 0x82a12248 (old: FUN_00d2bc30_cls)
 {
     int* m_pVTable;
     unsigned short m_04;
     unsigned short m_06;
     int m_08;
-    FUN_00d2bbd0_cls* Init(int);
-    FUN_00d2bc30_cls* hkBufferedStreamReader_hkBufferedStreamReader(int, int);
+    hkBufferedStreamReader_Buffer* Init(int);
+    hkBufferedStreamReader_View4* hkBufferedStreamReader_hkBufferedStreamReader(int, int);
 };
 // Sets m_06 to 1, stores a in m_08, sets vtable, calls FUN_00d2bbd0 with b, and calls Refresh on m_08.
 // @fnv 0x00d2bc30
 // src: HAVOK_LIB 0x00d2bc30
 // pdb: hkBufferedStreamReader::hkBufferedStreamReader | hkBufferedStreamReader.obj | retail, upstream name already matches, high
 // pdb params: s, bufSize
-FUN_00d2bc30_cls* FUN_00d2bc30_cls::hkBufferedStreamReader_hkBufferedStreamReader(int s, int bufSize)
+hkBufferedStreamReader_View4* hkBufferedStreamReader_View4::hkBufferedStreamReader_hkBufferedStreamReader(int s, int bufSize)
 {
     m_06 = 1;
     m_08 = s;
-    m_pVTable = &DAT_010ce688;
-    ((V_00d2bbd0*)((char*)this + 0xc))->hkBufferedStreamReader_Buffer_ctor(bufSize);
-    ((CC9F10Shape*)m_08)->Refresh();
+    m_pVTable = &hkBufferedStreamReader_vftable;
+    ((hkBufferedStreamReader_Buffer_View*)((char*)this + 0xc))->hkBufferedStreamReader_Buffer_ctor(bufSize);
+    ((hkReferencedObject_View17*)m_08)->Refresh();
     return this;
 }
 
@@ -473,13 +473,14 @@ struct BufferedReaderHeap
 struct BufferedReaderDeletionView : hkBufferedStreamReader
 {
     void hkBufferedStreamReader_dtor();
-    hkBufferedStreamReader* FUN_00d2bca0(unsigned int);
+    hkBufferedStreamReader* hkBufferedStreamReader_ScalarDeletingDestructor(unsigned int);
 };
 
 // Calls FUN_00d2bc70, and if flags has bit 0 set, releases this block via the memory router's heap ReleaseBlock, then returns this.
 // @fnv 0x00d2bca0
+// src: XBOX_RETAIL_PDB 0x82a12340
 // pdb: hkBufferedStreamReader::`scalar deleting destructor' | hkBufferedStreamReader.obj | retail, vtable slot, high
-hkBufferedStreamReader* BufferedReaderDeletionView::FUN_00d2bca0(unsigned int flags)
+hkBufferedStreamReader* BufferedReaderDeletionView::hkBufferedStreamReader_ScalarDeletingDestructor(unsigned int flags)
 {
     hkBufferedStreamReader_dtor();
     if (flags & 1)

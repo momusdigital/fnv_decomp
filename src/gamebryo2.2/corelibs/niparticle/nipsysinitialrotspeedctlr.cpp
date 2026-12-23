@@ -35,14 +35,14 @@ void __thiscall NiPSysInitialRotSpeedCtlr::AppendString(StrArr* pkStrings)
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
-extern char DAT_010bedbc[];
+extern char NiPSysInitialRotSpeedCtlr_vftable[]; // src: EXE 0x010bedbc (old: DAT_010bedbc)
 
 struct CtorBase_cls
 {
     void ctorBase();
 };
 
-struct FUN_00c29fb0_cls
+struct NiPSysInitialRotSpeedCtlr_View // src: XBOX_RETAIL_PDB 0x828873c0 (old: FUN_00c29fb0_cls)
 {
     void* m_vtbl;
     unsigned int unk04;
@@ -57,13 +57,13 @@ struct FUN_00c29fb0_cls
 // pdb: NiPSysInitialRotSpeedCtlr::CreateClone | NiPSysInitialRotSpeedCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-void* FUN_00c29fb0_cls::NiPSysInitialRotSpeedCtlr_CreateClone(unsigned int kCloning)
+void* NiPSysInitialRotSpeedCtlr_View::NiPSysInitialRotSpeedCtlr_CreateClone(unsigned int kCloning)
 {
-    FUN_00c29fb0_cls* p = (FUN_00c29fb0_cls*)Object_DispatchCommandFour(0x40);
+    NiPSysInitialRotSpeedCtlr_View* p = (NiPSysInitialRotSpeedCtlr_View*)Object_DispatchCommandFour(0x40);
     if (p != 0)
     {
         ((CtorBase_cls*)p)->ctorBase();
-        p->m_vtbl = (void*)&DAT_010bedbc;
+        p->m_vtbl = (void*)&NiPSysInitialRotSpeedCtlr_vftable;
     }
     else
     {

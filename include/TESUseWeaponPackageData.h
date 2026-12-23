@@ -80,9 +80,9 @@ public:
     void* DestroyIfFlagged(unsigned int flags);
     void Copy(TESPackageData* apCopy);
     void Copy_0067cd90(TESPackageData* apSource);
-    bool Compare_0067cfc0(TESPackageData* apCompare);
-    void Save_0067d350();
-    void SaveGame_0067d550(BGSSaveFormBuffer* apSaveGameBuffer);
+    bool TESUseWeaponPackageData_Compare(TESPackageData* apCompare);
+    void TESUseWeaponPackageData_Save();
+    void TESUseWeaponPackageData_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
     void LoadUseWeaponData(BGSLoadFormBuffer* apLoadGameBuffer);
     void LoadForm(BGSLoadFormBuffer* apLoadGameBuffer);
 

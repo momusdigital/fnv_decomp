@@ -19,7 +19,7 @@ public:
     BSCustomSplatterExtraData(SplatterWordsView* aSplatterData);
     virtual const NiRTTI* GetRTTI() const override;
 
-    void ForwardCall_004deb10();
+    void BSSplatterExtraData_Destructor();
     void* DestroyIfFlagged(unsigned int flags);
     OpacityFadeState* GetOffsetC();
     void* GetList();

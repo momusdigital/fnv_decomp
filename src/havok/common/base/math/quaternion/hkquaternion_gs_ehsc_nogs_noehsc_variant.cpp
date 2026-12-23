@@ -8,7 +8,7 @@ typedef ::__m128 LocalM128;
    Only submit the TARGET definition and any genuinely missing declarations that are required
    for compilation. Do not write or repeat packet-declarations, nor any headers that might
    be present in the checker's context. */
-class FUN_005611c0_t
+class hkQuaternion_View5 // src: XBOX_DEBUG_PDB 0x826eb200 (old: FUN_005611c0_t)
 {
   public:
     void hkQuaternion_normalize();
@@ -17,7 +17,7 @@ class FUN_005611c0_t
 static float g_sink2550;
 extern "C" double cb2550_clobber(double x);
 // src: COMMUNITY 0x00cb2550
-static void quaternionFromRotatation(FUN_005611c0_t* quatOut, float* r)
+static void quaternionFromRotatation(hkQuaternion_View5* quatOut, float* r)
 {
     float s = r[0] * r[1];
     s = (float)cb2550_clobber(s);
@@ -28,7 +28,7 @@ static void quaternionFromRotatation(FUN_005611c0_t* quatOut, float* r)
 }
 #include <xmmintrin.h>
 #include <math.h>
-struct FUN_00cb24c0_cls
+struct hkQuaternion_View6 // src: XBOX_RETAIL_PDB 0x82986710 (old: FUN_00cb24c0_cls)
 {
     LocalM128 m_00;
     void hkVector4_isOk4(unsigned char* flag);

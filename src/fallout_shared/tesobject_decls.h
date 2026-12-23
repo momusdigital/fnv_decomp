@@ -208,27 +208,27 @@ class TESFormList
     TESObject* TESObjectList_lnk_GetNext(TESObject*);
     TESObject* GetTerrainMinLevel(TESObject*);
     TESObject* AddToObjectList(TESObject* object);
-    TESObject* InsertObjectAfter(TESObject* object, TESObject* after);
+    TESObject* TESObjectList_lnk_Place(TESObject* object, TESObject* after);
 };
 
 extern BSSimpleList<BGSPerkEntry*>* g_dataHandler;
 
 int BSstricmp(const char*, const char*);
-extern TESObjectDOOR* DAT_011ca258;
-extern TESObjectSTAT* DAT_011ca220;
-extern TESObjectSTAT* DAT_011ca250;
-extern TESObjectSTAT* DAT_011ca25c;
-extern TESObjectSTAT* DAT_011ca260;
-extern TESObjectSTAT* DAT_011ca254;
-extern TESObjectSTAT* DAT_011ca224;
-extern TESObjectSTAT* DAT_011ca26c;
-extern TESBoundObject* DAT_011ca244;
-extern TESBoundObject* DAT_011ca248;
-extern TESObjectSTAT* DAT_011ca24c;
-extern TESObjectSTAT* DAT_011ca230;
-extern TESObjectSTAT* DAT_011ca264;
-extern TESObjectSTAT* DAT_011ca228;
-extern TESObjectSTAT* DAT_011ca22c;
+extern TESObjectDOOR* pJailMarker; // src: XBOX_RETAIL_PDB 0x8306a33c (old: DAT_011ca258)
+extern TESObjectSTAT* pDoorMarker; // src: XBOX_RETAIL_PDB 0x8306a304 (old: DAT_011ca220)
+extern TESObjectSTAT* pTravelMarker; // src: XBOX_RETAIL_PDB 0x8306a334 (old: DAT_011ca250)
+extern TESObjectSTAT* pTempleMarker; // src: XBOX_RETAIL_PDB 0x8306a340 (old: DAT_011ca25c)
+extern TESObjectSTAT* pHolyMarker; // src: XBOX_RETAIL_PDB 0x8306a344 (old: DAT_011ca260)
+extern TESObjectSTAT* pNorthMarker; // src: XBOX_RETAIL_PDB 0x8306a338 (old: DAT_011ca254)
+extern TESObjectSTAT* pMapMarker; // src: XBOX_RETAIL_PDB 0x8306a308 (old: DAT_011ca224)
+extern TESObjectSTAT* pHorseMarker; // src: XBOX_RETAIL_PDB 0x8306a350 (old: DAT_011ca26c)
+extern TESBoundObject* pXMarker; // src: XBOX_RETAIL_PDB 0x8306a328 (old: DAT_011ca244)
+extern TESBoundObject* pXMarkerHeading; // src: XBOX_RETAIL_PDB 0x8306a32c (old: DAT_011ca248)
+extern TESObjectSTAT* pCOCMarkerHeading; // src: XBOX_RETAIL_PDB 0x8306a330 (old: DAT_011ca24c)
+extern TESObjectSTAT* pBoundMarker; // src: XBOX_RETAIL_PDB 0x8306a314 (old: DAT_011ca230)
+extern TESObjectSTAT* pRadiationMarker; // src: XBOX_RETAIL_PDB 0x8306a348 (old: DAT_011ca264)
+extern TESObjectSTAT* g_pAudioMarker; // src: XBOX_RETAIL_PDB 0x8306a30c (old: DAT_011ca228)
+extern TESObjectSTAT* pAudioBuoyMarker; // src: XBOX_RETAIL_PDB 0x8306a310 (old: DAT_011ca22c)
 
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
@@ -237,12 +237,12 @@ class SceneObjectLookup
   public:
     static NiAVObject* GetObjectByName(NiAVObject*, const char*);
 };
-class GlobalObject_00a7b610
+class NiRTTI_View // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObject_00a7b610)
 {
 };
-extern GlobalObject_00a7b610 g_011dfeac;
+extern NiRTTI_View BSPlayerDistanceCheckController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83078e34 (old: g_011dfeac)
 const NiFixedString& BSXFlags_Tag();
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting35;
+extern SettingT<GameSettingCollection> fAutoDoorActivateDistance; // src: XBOX_RETAIL_PDB 0x8300243c (old: originalRuntimeFloatSetting35)
 // 0x3c bytes (TESObjectDOOR::Create3DModel pushes 0x3c before the constructor 0x008d15d0).
 class TESObjectDoorController : public NiTimeController
 {

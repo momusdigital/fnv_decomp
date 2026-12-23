@@ -66,7 +66,7 @@ TESWorldSpace* MapMenu::CalculatePlayerMarkerSpace(NiPoint3 aWorldPos)
         }
         ws4->AdjustMapMarkerCoord(ptCopy3, true);
         loc4 = PathingLocation(&ptCopy3, ws4);
-        if (loc4.FUN_006de250() && this->pRootMapSpace && ws4)
+        if (loc4.PathingLocation_ResolveNavMeshInfoOnly() && this->pRootMapSpace && ws4)
         {
             if (BSStringLength(this->pRootMapSpace->GetWorldMapTextureName()) < 31 ||
                 BSStringLength(ws4->GetWorldMapTextureName()) < 31)

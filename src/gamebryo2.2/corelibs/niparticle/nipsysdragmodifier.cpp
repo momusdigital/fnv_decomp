@@ -50,8 +50,8 @@ class NiPSysDragModifier : public NiPSysModifier
     virtual void LoadBinary(NiStream& kStream);
     virtual void SaveBinary(NiStream& kStream);
     virtual bool IsEqual(NiObject* pkObject) const;
-    NiObject* CloneDragModifier(CloningProcess* process);
-    void GetDragViewerStrings(StreamArray& pkStrings);
+    NiObject* NiPSysDragModifier_CreateClone(CloningProcess* process);
+    void NiPSysDragModifier_GetViewerStrings(StreamArray& pkStrings);
 
     NiAVObject* m_pkDragObj; // src: XBOX_RETAIL_PDB +0x18 (old: m_pParent)
     NiPoint3 m_kDragDirection;
@@ -94,17 +94,18 @@ void* __cdecl NiPSysDragModifier_CreateObject()
     return new NiPSysDragModifier;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_01202768;
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiPSysDragModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091e60 (old: g_01202768)
 // @fnv 0x00c2c0a0
 // src: COMMUNITY 0x00c2c0a0
 void* __cdecl NiPSysDragModifier_GetRTTI()
 {
-    return &g_01202768;
+    return &NiPSysDragModifier_ms_RTTI;
 }
 
 // @fnv 0x00c2c0b0
-NiObject* NiPSysDragModifier::CloneDragModifier(CloningProcess* kCloning)
+// src: XBOX_RETAIL_PDB 0x8288a478
+NiObject* NiPSysDragModifier::NiPSysDragModifier_CreateClone(CloningProcess* kCloning)
 {
     NiPSysDragModifier* pkObject = new NiPSysDragModifier;
     NiPSysModifier::CopyMembers(pkObject, *kCloning);
@@ -144,7 +145,7 @@ struct ParticleViewerStringsCall
 // pdb params: kStream
 void NiPSysDragModifier::SaveBinary(NiStream& kStream)
 {
-    NiPSysModifier::FUN_00c31950(kStream);
+    NiPSysModifier::NiPSysModifier_SaveBinary(kStream);
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_pkDragObj));
     m_kDragDirection.SaveBinary(&kStream);
     // NiStream keeps this output-stream field opaque in the shared declaration.
@@ -185,13 +186,13 @@ struct StreamArray
     unsigned short size;
     unsigned short activeSize;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int newCapacity);
+    void NiTArray_SetSize_2(unsigned int newCapacity);
     void FUN_0096ae90(unsigned int index, void* const* value);
     __forceinline void Append(void* value)
     {
         unsigned int index = size;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
+            NiTArray_SetSize_2(index + growBy);
         FUN_0096ae90(index, &value);
     }
 };
@@ -202,22 +203,23 @@ extern char DAT_010bff00;
 extern char DAT_01062600;
 extern char DAT_010bfef0;
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* object);
-void* __cdecl NiGetViewerString_00a7d5e0(const void* pcPrefix, const void* pcValue);
-void* __cdecl NiGetViewerString_00a7d550(const void* typeName, float value);
+void* __cdecl NiGetViewerString_11(const void* pcPrefix, const void* pcValue);
+void* __cdecl NiGetViewerString_9(const void* typeName, float value);
 // Appends the base modifier strings, drag object name, drag axis, percentage, range and falloff to the viewer array.
 // @fnv 0x00c2c620
+// src: XBOX_RETAIL_PDB 0x8288ab10
 // pdb: NiPSysDragModifier::GetViewerStrings | NiPSysDragModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: pcDragObj
-void NiPSysDragModifier::GetDragViewerStrings(StreamArray& pkStrings)
+void NiPSysDragModifier::NiPSysDragModifier_GetViewerStrings(StreamArray& pkStrings)
 {
     // NiPSysModifier does not yet declare its viewer-string override in the shared header.
     reinterpret_cast<ParticleViewerStringsCall*>(this)->GetViewerStrings(pkStrings);
-    pkStrings.Append(NiViewerStrings_NiGetViewerString_Title(*reinterpret_cast<void**>(&g_01202768)));
+    pkStrings.Append(NiViewerStrings_NiGetViewerString_Title(*reinterpret_cast<void**>(&NiPSysDragModifier_ms_RTTI)));
     const char* name = m_pkDragObj ? m_pkDragObj->m_kName.m_kHandle : &DAT_0102909c;
-    pkStrings.Append(NiGetViewerString_00a7d5e0(&DAT_010bff18, name));
-    pkStrings.Append(m_kDragDirection.GetViewerString_00a59af0(&DAT_010bff0c));
-    pkStrings.Append(NiGetViewerString_00a7d550(&DAT_010bff00, m_fDragStrength));
-    pkStrings.Append(NiGetViewerString_00a7d550(&DAT_01062600, m_fFirstLightParameter));
-    pkStrings.Append(NiGetViewerString_00a7d550(&DAT_010bfef0, m_fSecondLightParameter));
+    pkStrings.Append(NiGetViewerString_11(&DAT_010bff18, name));
+    pkStrings.Append(m_kDragDirection.NiPoint3_GetViewerString(&DAT_010bff0c));
+    pkStrings.Append(NiGetViewerString_9(&DAT_010bff00, m_fDragStrength));
+    pkStrings.Append(NiGetViewerString_9(&DAT_01062600, m_fFirstLightParameter));
+    pkStrings.Append(NiGetViewerString_9(&DAT_010bfef0, m_fSecondLightParameter));
 }

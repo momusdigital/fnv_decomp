@@ -16,9 +16,10 @@ extern MemoryManager g_memoryManager;
 
 // Calls FUN_00aa24f0, then deallocates this via g_memoryManager._DeallocateAlias when flags has bit 1 set, and returns this.
 // @fnv 0x00b01480
+// src: XBOX_RETAIL_PDB 0x828189f8
 // pdb: BSSearchPath::`scalar deleting destructor' | BSSearchPath.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSSearchPath::BSSearchPath
-void* BSSearchPath::FUN_00b01480(unsigned int flags)
+void* BSSearchPath::ScalarDeletingDestructor(unsigned int flags)
 {
     this->SetVptr00();
     if (flags & 1)

@@ -6,7 +6,7 @@
 class BSBound : public NiExtraData
 {
 public:
-    bool FUN_00a7b290(int);
-    int RegisterStreamables_00c54e90(int arStream);
-    void LinkObject_00c54e70(NiStream& stream);
+    bool NiExtraData_RegisterStreamables(int);
+    int BSBound_RegisterStreamables(int arStream);
+    void BSBound_LinkObject(NiStream& stream);
 };

@@ -38,7 +38,7 @@ class IOManager
     virtual void vfn_44();
     virtual void Unk_12(SkyTask* task);
 };
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 
 class BSShaderManager
 {

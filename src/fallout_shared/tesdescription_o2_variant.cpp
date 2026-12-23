@@ -19,7 +19,7 @@ typedef char _sizecheck_TESIcon[sizeof(TESIcon) == 12 ? 1 : -1];
 extern "C" unsigned char DAT_011c54ba;
 unsigned char TESForm_QEndianSwapOnSave();
 
-extern int DAT_011c5490;
+extern int TESDescription_pCurrentDescription; // src: XBOX_RETAIL_PDB 0x830653f4 (old: DAT_011c5490)
 void __cdecl TESDescription_SaveDescriptionData(void*, int);
 
 // Adjustor thunk: the secondary-base (+0x3c) vtable entry for an override defined on the derived class.
@@ -50,16 +50,16 @@ class D1CC0Secondary
     virtual void AdjustThisAndForward_00501cc0(unsigned int uiValue);
 };
 
-class D1CC0Derived : public D1CC0Primary, public D1CC0Secondary
+class BGSTerminal_View2 : public D1CC0Primary, public D1CC0Secondary // src: XBOX_RETAIL_PDB 0x8232b1b0 (old: D1CC0Derived)
 {
   public:
-    D1CC0Derived();
+    BGSTerminal_View2();
 // @fnv 0x00501cc0
 // src: GUESS 0x00501cc0 (confidence: low)
     virtual void AdjustThisAndForward_00501cc0(unsigned int uiValue);
 };
 
-D1CC0Derived::D1CC0Derived()
+BGSTerminal_View2::BGSTerminal_View2()
 {}
 
 // Synthetic thunk emitter: 0x88 bytes and two primary virtual slots, unlike TESObjectBOOK's 0xc4-byte layout and BookData at 0xc0.

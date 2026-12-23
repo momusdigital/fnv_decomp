@@ -12,11 +12,11 @@ struct SettingFloat
 };
 extern SettingFloat originalRuntimeFloatSetting236;
 // @fnv 0x0091db40
-// src: XBOX_PDB 0x0091db40
+// src: XBOX_RETAIL_PDB 0x8269fb68 (was XBOX_PDB)
 // pdb: MiddleHighProcess::ProcessCombat | MiddleHighProcess.obj | retail, object-file run extension, high
 // pdb params: apActor
 // pdb locals: inumber, bflag, ptarget
-void MiddleHighProcess::ProcessCombat_0091db40(Actor* apActor)
+void MiddleHighProcess::MiddleHighProcess_ProcessCombat(Actor* apActor)
 {
     int remaining = (int)*originalRuntimeFloatSetting236.Float();
     Actor* found = 0;

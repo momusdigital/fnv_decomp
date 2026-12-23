@@ -72,7 +72,7 @@ struct ElemPool {
     void Grow(int size, int rootNode, int rootIdx);
     int AllocElem(int a, int b, const Elem& e);
 };
-struct FUN_00d9ce00_Class
+struct hkAabbTree_NodeManager // src: XBOX_RETAIL_PDB 0x82a8ecd0 (old: FUN_00d9ce00_Class)
 {
     int base;
     int value;
@@ -214,7 +214,7 @@ struct S_00d9d650_Node
         m_28 |= 0x80000000;
     }
 };
-struct S_00d9d650_Pool
+struct hkAabbTree_NodeManager_View // src: XBOX_RETAIL_PDB 0x82a8ecd0 (old: S_00d9d650_Pool)
 {
     void hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_NodeManager_reserve(int size, S_00d9d650_Node** rootNode, int* rootIdx);
     S_00d9d650_Node* PopItem(S_00d9d650_Node** root, int* a, int* b);
@@ -228,9 +228,9 @@ struct S_00d9d650_Tree
     S_00d9d650_Node* m_pTreeNode;
     int m_14;
     int m_iNodeCount;
-    S_00d9d650_Pool m_kNodePool;
+    hkAabbTree_NodeManager_View m_kNodePool;
 
-    void ProcessEntries_00d9d1c0(S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Node* root, S_00d9d650_Array<int>& out, int depth);
+    void hkAabbTree_buildTreeInternal(S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Node* root, S_00d9d650_Array<int>& out, int depth);
     void MergeNode(S_00d9d650_Node* root, int a, int b);
     void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_checkConsistency(S_00d9d650_Node* root, int skipNode);
     void BuildTree(const S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Array<int>& out) throw();
@@ -256,7 +256,7 @@ struct TrackedArray_d9c520
     unsigned int count;
     int capacity;
 };
-struct Pool_d9c520
+struct hkAabbTree_View12 // src: XBOX_RETAIL_PDB 0x82a8ee10 (old: Pool_d9c520)
 {
     int unk00;
     int unk04;
@@ -280,7 +280,7 @@ class FreeListD9C7 {
 public:
     void Hkaabbtree_AppendElement_Thunk(NodeD9C7* pkNode);
 };
-class FUN_00d9c7d0_C {
+class hkAabbTree_View4 { // src: XBOX_RETAIL_PDB 0x82a8f100 (old: FUN_00d9c7d0_C)
 public:
     char unk00[0x10];
     NodeD9C7* m_pkTreeNode;
@@ -328,7 +328,7 @@ struct AabbTree
     int unk18;
     TreeNodeArray m_kNodeCollection;
 
-    void ProcessEntries_00d9afe0(int root, int leaf, int branch);
+    void hkAabbTree_addLeafInternal(int root, int leaf, int branch);
 };
 struct S00d9b240_Mask { __m128 mask; unsigned char allXYZ() const {unsigned int m=_mm_movemask_ps(_mm_and_ps(mask,mask))&7;return m==7;} };
 struct S00d9b240_Bounds {
@@ -341,12 +341,12 @@ struct S00d9b240_Node : S00d9b240_Bounds {
  int escape;
 };
 struct S00d9b240_Pool { S00d9b240_Node* ComputeValue_00d9a4c0(int); };
-struct S00d9b240_Tree {
+struct hkAabbTree_View14 { // src: XBOX_RETAIL_PDB 0x82a8d5c8 (old: S00d9b240_Tree)
  int unk00,unk04,unk08,unk0c;
  S00d9b240_Node* root;
  int rootIndex,numLeaves;
  S00d9b240_Pool pool;
- S00d9b240_Node* ProcessEntries_00d9b240(int leafIndex,int* removedParentIndex);
+ S00d9b240_Node* hkAabbTree_removeLeafInternal(int leafIndex,int* removedParentIndex);
  S00d9b240_Node* getSibling(const S00d9b240_Node* p,const S00d9b240_Node* c) { S00d9b240_Node* a=pool.ComputeValue_00d9a4c0(p->children[0]); S00d9b240_Node* b=pool.ComputeValue_00d9a4c0(p->children[1]); return (S00d9b240_Node*)((unsigned int)a^(unsigned int)b^(unsigned int)c); }
  int getSiblingIndex(const S00d9b240_Node* p,int c) { return p->children[0]^p->children[1]^c; }
 };
@@ -381,7 +381,7 @@ struct Outer {
     int m_18;
     Sub m_1c;
     void fn(int a1, int a2, int a3);
-    int UpdateState_00d9d110(const Aabb* box, int arg2);
+    int hkAabbTree_add(const Aabb* box, int arg2);
 };
 struct S00d9bb50_Aabb {
     S00d9bb50_Aabb() {}
@@ -761,12 +761,12 @@ struct Sd9_Tree
             const_cast<Node*>(m_kNodeManager.GetEntryOffset(node->m_usNodeValue & Node::s_leafMask)) : 0;
     }
 
-    void ProcessEntries_00d9b580(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx);
+    void hkAabbTree_addLeafInternal_2(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx);
 };
 
 // @fnv 0x00d9b580
-// src: GUESS 0x00d9b580 (confidence: low)
-void Sd9_Tree::ProcessEntries_00d9b580(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx)
+// src: XBOX_RETAIL_PDB 0x82a8d9d0
+void Sd9_Tree::hkAabbTree_addLeafInternal_2(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx)
 {
     Node* insertPoint = m_kNodeManager.GetEntryOffset(insertPointIdx);
     Node* newLeaf = m_kNodeManager.GetEntryOffset(newLeafIdx);
@@ -954,7 +954,7 @@ struct BuildNodePool
     __declspec(noalias) BuildTreeNode* PopItem(BuildTreeNode** root, int* rootIndex, int* indexOut);
 };
 
-void __cdecl hkAabb_ProcessEntries_00d9a520(const BuildAabb* item, const BuildAabb* aabbs, BuildArrayLocalForm<int>* indices, int start, int count,
+void __cdecl splitInto2(const BuildAabb* item, const BuildAabb* aabbs, BuildArrayLocalForm<int>* indices, int start, int count,
                           BuildAabb* leftAabb, BuildAabb* rightAabb, int* numLeft, int* numRight);
 
 struct BuildTree
@@ -968,7 +968,7 @@ struct BuildTree
     int unk18;
     BuildNodePool m_kNodeCollection;
 
-    void ProcessEntries_00d9d1c0(const BuildAabb* aabbs, const int* keys, int numAabbs, BuildTreeNode* root, BuildArrayLocalForm<int>& nodeIndices, bool reuseNodes);
+    void hkAabbTree_buildTreeInternal(const BuildAabb* aabbs, const int* keys, int numAabbs, BuildTreeNode* root, BuildArrayLocalForm<int>& nodeIndices, bool reuseNodes);
 };
 
 static __forceinline __m128 centerOf(const BuildAabb& b)
@@ -982,7 +982,7 @@ static __forceinline void includeCenter(BuildAabb& b,__m128 p)
     b.m_kMaximumCorner.getQuad() = _mm_max_ps(b.m_kMaximumCorner.getQuad(),p);
 }
 // src: GUESS 0x00d9a520 (confidence: low)
-__declspec(noinline) void __cdecl hkAabb_ProcessEntries_00d9a520(const BuildAabb* item, const BuildAabb* aabbs, BuildArrayLocalForm<int>* indices, int start, int count,
+__declspec(noinline) void __cdecl splitInto2(const BuildAabb* item, const BuildAabb* aabbs, BuildArrayLocalForm<int>* indices, int start, int count,
                           BuildAabb* leftAabb, BuildAabb* rightAabb, int* numLeft, int* numRight)
 {
     leftAabb->m_kMinimumCorner.getQuad() = rightAabb->m_kMinimumCorner.getQuad() = _mm_set_ps1(3.40282e+38f);
@@ -1028,8 +1028,8 @@ __declspec(noinline) void __cdecl hkAabb_ProcessEntries_00d9a520(const BuildAabb
 }
 
 // @fnv 0x00d9d1c0
-// src: GUESS 0x00d9d1c0 (confidence: low)
-void BuildTree::ProcessEntries_00d9d1c0(const BuildAabb* aabbs, const int* keys, int numAabbs, BuildTreeNode* root, BuildArrayLocalForm<int>& nodeIndices, bool reuseNodes)
+// src: XBOX_RETAIL_PDB 0x82a900b0
+void BuildTree::hkAabbTree_buildTreeInternal(const BuildAabb* aabbs, const int* keys, int numAabbs, BuildTreeNode* root, BuildArrayLocalForm<int>& nodeIndices, bool reuseNodes)
 {
     BuildArrayLocalForm<int> indices;
     indices.SetSizeAndGrow(numAabbs);
@@ -1094,7 +1094,7 @@ void BuildTree::ProcessEntries_00d9d1c0(const BuildAabb* aabbs, const int* keys,
             BuildAabb childAabbs[2];
             int counts[2];
             int start = item.m_kRayStart;
-            hkAabb_ProcessEntries_00d9a520(&item.m_kBounds, aabbs, &indices, start, item.m_uiItemCount, &childAabbs[0], &childAabbs[1], &counts[0], &counts[1]);
+            splitInto2(&item.m_kBounds, aabbs, &indices, start, item.m_uiItemCount, &childAabbs[0], &childAabbs[1], &counts[0], &counts[1]);
 
             BuildWorkItem children[2];
             

@@ -77,7 +77,7 @@ public:
     unsigned int iPriority;
     unsigned char QueuedMessages[12];
 
-    bool __thiscall FUN_00ae9d50(int);
+    bool __thiscall BSGameSound_CalculateHashes(int);
     bool __thiscall CanPlayNow(int, float);
     void __thiscall SetFlagAndApplyValue(bool);
     unsigned int GetID() const;

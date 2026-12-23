@@ -57,7 +57,7 @@ public:
     static CombatAction* __cdecl CreateCombatAction(int aeCombatAction);
 
     char* GetCombatActionName();
-    void FUN_00979c80();
+    void CombatAction_Destructor();
     float GetCost_00979e40(CombatController* apCombatController, int aiActionValue);
     void GetDebugText(char* apDebugText, unsigned int aiMaxLength, int aiActionValue);
     bool CanExecute(CombatController* apCombatController, CombatWorldStateArray* apWorldStateArray, int aiActionValue);

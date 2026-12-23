@@ -71,7 +71,7 @@ enum SIT_SLEEP_STATE;
 #include "../../../../include/TargetEntry.h"
 // Returns the difference between the result of the called function and the tile's float value at numFiltered.
 // @fnv 0x00726660
-unsigned int ListBox_00726660::Create()
+unsigned int ListBox_View102::Create()
 {
     static int numFiltered = GetTileValueID("_num_filtered", -1);
     return GetSelectedTargetIndex() - (unsigned int)tile->GetFloat(numFiltered);
@@ -98,7 +98,7 @@ struct GlobalObject2_0096a2d0
 {
     int x;
 };
-extern GlobalObject2_0096a2d0 g_011db150;
+extern GlobalObject2_0096a2d0 VATSMenu_xTargetList_View; // src: XBOX_RETAIL_PDB 0x83073a1c (old: g_011db150)
 
 // Deletes every item in each target's item list, then deletes each target, until the global target list is empty.
 // @fnv 0x007f6920
@@ -109,9 +109,9 @@ void VATSMenu_ClearTargetList()
 {
     ItemListElement* pitem;
     ItemListContainer* ptarg;
-    while (*((TargetList*)&g_011db150)->FUN_006815c0())
+    while (*((TargetList*)&VATSMenu_xTargetList_View)->FUN_006815c0())
     {
-        ptarg = *((TargetList*)&g_011db150)->FUN_006815c0();
+        ptarg = *((TargetList*)&VATSMenu_xTargetList_View)->FUN_006815c0();
         while (*((ItemList*)((char*)ptarg + 8))->FUN_006815c0())
         {
             pitem = *((ItemList*)((char*)ptarg + 8))->FUN_006815c0();
@@ -119,7 +119,7 @@ void VATSMenu_ClearTargetList()
             ((ItemList*)((char*)ptarg + 8))->FUN_0063f7b0();
         }
         delete ptarg;
-        ((TargetList*)&g_011db150)->FUN_0063f7b0();
+        ((TargetList*)&VATSMenu_xTargetList_View)->FUN_0063f7b0();
     }
 }
 
@@ -130,30 +130,30 @@ float __fastcall GetVATSRequiredSkill(const TESObjectWEAP* weapon)
     return weapon->specialVATSData.m_fSkill;
 }
 
-extern int DAT_011db0d4;
+extern int VATSMenu_pVatsMenu; // src: XBOX_RETAIL_PDB 0x830739cc (old: DAT_011db0d4)
 
 // @fnv 0x007f3bd0
 // src: XBOX_PDB 0x007f3bd0
 void __cdecl VATSMenu_SetHeadingReached(int aiValue)
 {
-    if (DAT_011db0d4)
+    if (VATSMenu_pVatsMenu)
     {
-        *(char*)(*(int*)(&DAT_011db0d4) + 0xf8) = (char)aiValue;
+        *(char*)(*(int*)(&VATSMenu_pVatsMenu) + 0xf8) = (char)aiValue;
     }
 }
 
 namespace fnv_007f5280 {
-extern int* DAT_011db0d4;
+extern int* VATSMenu_pVatsMenu; // src: XBOX_RETAIL_PDB 0x830739cc (old: DAT_011db0d4)
 
-// Returns a pointer to the object at offset 0x11C of DAT_011db0d4 if it is non-null and its byte at 0x118 is set, otherwise null.
+// Returns a pointer to the object at offset 0x11C of VATSMenu_pVatsMenu if it is non-null and its byte at 0x118 is set, otherwise null.
 // @fnv 0x007f5280
 // src: COMMUNITY 0x007f5280
 void* __cdecl VATSMenu_GetCurrentQueuedAction()
 {
     void* v0;
-    if (DAT_011db0d4 != 0 && *(reinterpret_cast<unsigned char*>(DAT_011db0d4) + 0x118) != 0)
+    if (VATSMenu_pVatsMenu != 0 && *(reinterpret_cast<unsigned char*>(VATSMenu_pVatsMenu) + 0x118) != 0)
     {
-        v0 = reinterpret_cast<int*>(reinterpret_cast<char*>(DAT_011db0d4) + 0x11C);
+        v0 = reinterpret_cast<int*>(reinterpret_cast<char*>(VATSMenu_pVatsMenu) + 0x11C);
     }
     else
     {
@@ -168,7 +168,7 @@ struct VatsmenuOffset08View
 {
     unsigned int GetFlags();
 };
-extern int DAT_011f2250;
+extern int pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 
 // @fnv 0x007ef710
 // pdb: VATSMenu::DoKey | VATSMenu.obj | retail, vtable slot, high
@@ -177,14 +177,14 @@ bool __thiscall VATSMenu::HandleKey(int aiKey)
 {
     if (aiKey == 0x42 || aiKey == 0x62)
     {
-        if (((VatsmenuOffset08View*)&DAT_011f2250)->GetFlags() == 2 && bHeadingReached)
+        if (((VatsmenuOffset08View*)&pVATS)->GetFlags() == 2 && bHeadingReached)
             UpdateQueuedActionList(0, 0, 0);
         return true;
     }
     return false;
 }
 
-struct FUN_0070ec70_This
+struct InterfaceManager_View26 // src: XBOX_DEBUG_PDB 0x829bae50 (confidence: medium) (old: FUN_0070ec70_This)
 {
     int __thiscall InterfaceManager_GetMouseWheel();
 };
@@ -192,12 +192,12 @@ void* __cdecl InterfaceManager_GetSingleton();
 
 // Calls FUN_0070ec70 on the object from FUN_004b7210 and invokes HandleSelection with 2 if that value divided by -120 equals 1, otherwise 3.
 // @fnv 0x007ef760
-// src: XBOX_PDB 0x007ef760
+// src: XBOX_RETAIL_PDB 0x825a5a18 (was XBOX_PDB)
 // pdb: VATSMenu::DoWheelMove | VATSMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
-void __thiscall VATSMenu::DoWheelMove_007ef760(int aiID, Tile* apTarget)
+void __thiscall VATSMenu::VATSMenu_DoWheelMove(int aiID, Tile* apTarget)
 {
-    if (((FUN_0070ec70_This*)InterfaceManager_GetSingleton())->InterfaceManager_GetMouseWheel() / -120 == 1)
+    if (((InterfaceManager_View26*)InterfaceManager_GetSingleton())->InterfaceManager_GetMouseWheel() / -120 == 1)
         HandleSelection(2, 0);
     else
         HandleSelection(3, 0);
@@ -229,7 +229,7 @@ struct StandIn
 {
     TargetEntryList* FindListEntryForTarget(TESObjectREFR* apTarget);
 };
-// Scans the g_011db150 list for the entry whose stored TESObjectREFR matches apTarget and returns it, or null if none matches.
+// Scans the VATSMenu_xTargetList_View list for the entry whose stored TESObjectREFR matches apTarget and returns it, or null if none matches.
 // @fnv 0x007f3c90
 // pdb: VATSMenu::GetVatsTarget | VATSMenu.obj | debug, call graph, high
 // pdb params: apTarget
@@ -239,7 +239,7 @@ TargetEntryList* StandIn::FindListEntryForTarget(TESObjectREFR* apTarget)
     TargetEntryList* piter;
     if (!apTarget)
         return 0;
-    piter = (TargetEntryList*)&g_011db150;
+    piter = (TargetEntryList*)&VATSMenu_xTargetList_View;
     while (piter && !piter->FUN_008256d0())
     {
         if (*(TESObjectREFR**)(*piter->FUN_006815c0()) == apTarget)
@@ -250,7 +250,7 @@ TargetEntryList* StandIn::FindListEntryForTarget(TESObjectREFR* apTarget)
 }
 
 void __cdecl _FNV_Warning(char const*);
-void __cdecl _FUN_007037e0();
+void __cdecl Interface_EmergencyCloseAllMenusAndBreakStuff();
 void __cdecl ShutdownVats();
 // @fnv 0x007f4830
 // src: COMMUNITY 0x007f4830
@@ -260,16 +260,16 @@ void __cdecl ShutdownVats();
 Tile* VATSMenu_VatsMenuRenderTemplate(Tile* apParent, char const* axName)
 {
     Tile* ptile;
-    if (DAT_011db0d4 == 0)
+    if (VATSMenu_pVatsMenu == 0)
         return 0;
-    ptile = ((Menu*)DAT_011db0d4)->CreateTileFromTemplate(apParent, axName, 0);
+    ptile = ((Menu*)VATSMenu_pVatsMenu)->CreateTileFromTemplate(apParent, axName, 0);
     if (ptile)
         return ptile;
     else
     {
         _FNV_Warning(
             "MENUS: VATS Menu Creation Failed... This likely means that the archives were not built and the xml doesn't match the code.");
-        _FUN_007037e0();
+        Interface_EmergencyCloseAllMenusAndBreakStuff();
         ShutdownVats();
     }
     return 0;
@@ -277,7 +277,7 @@ Tile* VATSMenu_VatsMenuRenderTemplate(Tile* apParent, char const* axName)
 
 Tile* __cdecl FindNamedTile(Tile*, char const*);
 void __cdecl _FNV_Warning(char const*);
-void __cdecl _FUN_007037e0();
+void __cdecl Interface_EmergencyCloseAllMenusAndBreakStuff();
 void __cdecl ShutdownVats();
 // @fnv 0x007f4890
 // src: COMMUNITY 0x007f4890
@@ -293,7 +293,7 @@ Tile* __cdecl VATSMenu_VatsMenuGetTileByName(Tile* apTarget, char const* apName)
     {
         _FNV_Warning(
             "MENUS: VATS Menu Creation Failed... This likely means that the archives were not built and the xml doesn't match the code.");
-        _FUN_007037e0();
+        Interface_EmergencyCloseAllMenusAndBreakStuff();
         ShutdownVats();
     }
     return 0;
@@ -307,17 +307,17 @@ struct DAT_Pointee_7f4bb0
     char pad2[4];
     int t;
 };
-// Returns true when DAT_011db0d4 is set, its flag is set, and GetSection() minus its t field exceeds 500.
+// Returns true when VATSMenu_pVatsMenu is set, its flag is set, and GetSection() minus its t field exceeds 500.
 // @fnv 0x007f4bb0
 // src: XBOX_PDB 0x007f4bb0
 // pdb: VATSMenu::SelectLeftHeld | VATSMenu.obj | debug, upstream name already matches, high
 bool VATSMenu_SelectLeftHeld()
 {
-    if (DAT_011db0d4 == 0)
+    if (VATSMenu_pVatsMenu == 0)
         return false;
-    if (((DAT_Pointee_7f4bb0*)DAT_011db0d4)->flag)
+    if (((DAT_Pointee_7f4bb0*)VATSMenu_pVatsMenu)->flag)
     {
-        if ((unsigned int)(((AnimIdle*)&g_timeGlobal)->GetSection() - ((DAT_Pointee_7f4bb0*)DAT_011db0d4)->t) > 0x1F4)
+        if ((unsigned int)(((AnimIdle*)&g_timeGlobal)->GetSection() - ((DAT_Pointee_7f4bb0*)VATSMenu_pVatsMenu)->t) > 0x1F4)
             return true;
     }
     return false;
@@ -332,15 +332,15 @@ struct DAT_Obj
     char pad2[3];
     int v;
 };
-// Returns true when DAT_011db0d4 is set, its byte flag is nonzero, and the section from g_timeGlobal minus its v field exceeds 0x1f4.
+// Returns true when VATSMenu_pVatsMenu is set, its byte flag is nonzero, and the section from g_timeGlobal minus its v field exceeds 0x1f4.
 // @fnv 0x007f4c00
 // src: XBOX_PDB 0x007f4c00
 // pdb: VATSMenu::SelectRightHeld | VATSMenu.obj | debug, upstream name already matches, high
 bool VATSMenu_SelectRightHeld()
 {
-    if (DAT_011db0d4 == 0)
+    if (VATSMenu_pVatsMenu == 0)
         return false;
-    if (((DAT_Obj*)DAT_011db0d4)->b && (unsigned int)(g_timeGlobal.GetSection() - ((DAT_Obj*)DAT_011db0d4)->v) > 0x1f4)
+    if (((DAT_Obj*)VATSMenu_pVatsMenu)->b && (unsigned int)(g_timeGlobal.GetSection() - ((DAT_Obj*)VATSMenu_pVatsMenu)->v) > 0x1f4)
         return true;
     return false;
 }
@@ -373,12 +373,12 @@ float __fastcall GetVATSActionPointCost(const TESObjectWEAP* weapon)
 
 // For IDs 2 and 3, if the corresponding flag is unset, stores the current AnimIdle section into t and sets that flag.
 // @fnv 0x007ef8b0
-// src: XBOX_PDB 0x007ef8b0
+// src: XBOX_RETAIL_PDB 0x825a5a78 (was XBOX_PDB)
 // pdb: ListBox<unsigned int>::RemoveAt | VATSMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to VATSMenu::DoStillDown
 // pdb params: aiIndex, abLiteral
 // pdb locals: pkSecond, pkFirst, i
-void __thiscall VATSMenu::DoStillDown_007ef8b0(int aiID, Tile* apTarget)
+void __thiscall VATSMenu::VATSMenu_DoStillDown(int aiID, Tile* apTarget)
 {
     switch (aiID)
     {
@@ -399,7 +399,7 @@ void __thiscall VATSMenu::DoStillDown_007ef8b0(int aiID, Tile* apTarget)
     }
 }
 
-struct FUN_007f4810_shell
+struct FOVATSEffectManager_View6 // src: XBOX_DEBUG_PDB 0x82aebfa0 (old: FUN_007f4810_shell)
 {
     char pad[0x2b4];
     char byte_0x2b4;
@@ -407,7 +407,7 @@ struct FUN_007f4810_shell
 };
 
 // @fnv 0x007f4810
-char __thiscall FUN_007f4810_shell::GetByteAtOffset()
+char __thiscall FOVATSEffectManager_View6::GetByteAtOffset()
 {
     return byte_0x2b4;
 }
@@ -418,19 +418,20 @@ bool __fastcall IsWeaponFlag800Set(const TESObjectWEAP* weapon)
     return (weapon->data.WeaponAttackData & 0x800) ? true : false;
 }
 
-struct FUN_007f6900_shell
+struct VATSMenu_VatsTarget_View3 // src: XBOX_DEBUG_PDB 0x82aeecc0 (old: FUN_007f6900_shell)
 {
     char pad[8];
     SL sl;
-    FUN_007f6900_shell();
+    VATSMenu_VatsTarget_View3();
 };
 
 // @fnv 0x007f6900
+// src: XBOX_DEBUG_PDB 0x82aeecc0
 // pdb: VATSMenu::VatsTarget::VatsTarget | VATSMenu.obj | debug, object-file gap fill, medium
-FUN_007f6900_shell::FUN_007f6900_shell()
+VATSMenu_VatsTarget_View3::VATSMenu_VatsTarget_View3()
 {}
 
-struct FUN_00800ed0_This
+struct FOVATSEffectManager_View17 // src: XBOX_RETAIL_PDB 0x825b9018 (old: FUN_00800ed0_This)
 {
     char _pad[12];
     int cnt;
@@ -447,7 +448,7 @@ struct FUN_00800ed0_This
 // src: COMMUNITY 0x00800ed0
 // pdb: FOVATSEffectManager::ClearMultiTargets | FOVATSEffectManager.obj | retail, upstream name already matches, high
 // pdb locals: i
-void FUN_00800ed0_This::FOVATSEffectManager_ClearMultiTargets()
+void FOVATSEffectManager_View17::FOVATSEffectManager_ClearMultiTargets()
 {
     for (int i = 0; i < cnt; ++i)
     {
@@ -458,7 +459,7 @@ void FUN_00800ed0_This::FOVATSEffectManager_ClearMultiTargets()
     sel = -1;
 }
 
-void* __cdecl _FUN_004b7210();
+void* __cdecl InterfaceManager_Instance();
 bool __cdecl _FUN_004b71d0();
 int __cdecl InterfaceManager_CheckMenuButton(int, int);
 
@@ -477,7 +478,7 @@ extern OSGlobals* g_osGlobals;
 // pdb locals: button
 bool __cdecl IsDesiredAttackControlPressed(int aiKey, bool abHeld, int aiEnabled)
 {
-    _FUN_004b7210();
+    InterfaceManager_Instance();
     if (!_FUN_004b71d0())
     {
         void* pInput = g_osGlobals->Main_GetControls();
@@ -511,8 +512,8 @@ bool __cdecl IsDesiredAttackControlPressed(int aiKey, bool abHeld, int aiEnabled
         return InterfaceManager_CheckMenuButton(iButton, 1) == 2;
 }
 
-extern Actor* DAT_011f21cc;
-struct FUN_007f3cf0_This : StandIn
+extern Actor* pVATSTarget; // src: XBOX_RETAIL_PDB 0x8308ac00 (old: DAT_011f21cc)
+struct VATSMenu_View10 : StandIn // src: XBOX_RETAIL_PDB 0x825a71a8 (old: FUN_007f3cf0_This)
 {
     char pad[0xff];
     TESObjectREFR* m_pTargetChance;
@@ -521,9 +522,9 @@ struct FUN_007f3cf0_This : StandIn
 // @fnv 0x007f3cf0
 // pdb: VATSMenu::GetTargetPart | VATSMenu.obj | debug, object-file run extension, low
 // pdb locals: ptarget, piter
-TargetEntryList* FUN_007f3cf0_This::FindEntryForRef()
+TargetEntryList* VATSMenu_View10::FindEntryForRef()
 {
-    TargetEntryList* ptarget = FindListEntryForTarget((TESObjectREFR*)DAT_011f21cc);
+    TargetEntryList* ptarget = FindListEntryForTarget((TESObjectREFR*)pVATSTarget);
     TargetEntryList* piter = (TargetEntryList*)(void*)*(char**)(char*)ptarget->FUN_006815c0() + 8;
     while (piter && !piter->FUN_008256d0())
     {
@@ -552,7 +553,7 @@ struct FUN_005df510_shell
     void __thiscall FUN_005df510(unsigned int, float*);
 };
 
-struct FUN_007f51b0_shell
+struct VATSMenu_View11 // src: XBOX_DEBUG_PDB 0x82aecde8 (old: FUN_007f51b0_shell)
 {
     void __thiscall VATSMenu_GetScreenPlaneProjectionMatrix(FUN_005df510_shell*);
 };
@@ -562,7 +563,7 @@ struct FUN_007f51b0_shell
 // pdb: VATSMenu::GetScreenPlaneProjectionMatrix | VATSMenu.obj | debug, upstream name already matches, high
 // pdb params: apmatrix
 // pdb locals: row, cameraDirection
-void __thiscall FUN_007f51b0_shell::VATSMenu_GetScreenPlaneProjectionMatrix(FUN_005df510_shell* apmatrix)
+void __thiscall VATSMenu_View11::VATSMenu_GetScreenPlaneProjectionMatrix(FUN_005df510_shell* apmatrix)
 {
     NiPoint3 direction = reinterpret_cast<NiAVObject*>(Main_GetWorldSceneGraph()->BSFaceGenNiNode::GetAnimationData())->GetWorldTranslation();
 
@@ -596,14 +597,14 @@ bool __fastcall A69C0IsMeleeWeapon(TESObjectWEAP*);
 
 using ::SettingT;
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting546;
+extern SettingT<GameSettingCollection> fVATSMeleeMaxDistance; // src: XBOX_RETAIL_PDB 0x83016d90 (old: originalRuntimeFloatSetting546)
 
 struct G2
 {
     void AddHead(int*);
 };
 
-extern GlobalObject2_0096a2d0 g_011db124;
+extern GlobalObject2_0096a2d0 VATSMenu_Destructibles; // src: XBOX_RETAIL_PDB 0x83073a00 (old: g_011db124)
 
 struct ActH2
 {
@@ -760,7 +761,7 @@ struct ActH2
     void* GetActiveWeapon();
 };
 
-struct FUN_00452370_shell : public ActH2
+struct TESForm_View41 : public ActH2 // src: XBOX_DEBUG_PDB 0x8252b4e8 (confidence: medium) (old: FUN_00452370_shell)
 {
     bool TESForm_GetDestructible() const;
 };
@@ -770,13 +771,13 @@ extern Actor* _g_thePlayer;
 int __fastcall Projectile_GetShooter(char*);
 
 // src: COMMUNITY 0x007f4f30
-bool __cdecl VATSMenu_FilterDestructibleObjects(FUN_00452370_shell* apTarget)
+bool __cdecl VATSMenu_FilterDestructibleObjects(TESForm_View41* apTarget)
 {
     float fDistance = (*reinterpret_cast<NiPoint3*>(static_cast<const TESObjectREFR*>(_g_thePlayer)->GetPos()) - *apTarget->FUN_007f4f30_position()).Length();
 
     if (_g_thePlayer->GetActiveWeapon() &&
         A69C0IsMeleeWeapon(reinterpret_cast<TESObjectWEAP*>(_g_thePlayer->GetActiveWeapon())) &&
-        fDistance > *originalRuntimeFloatSetting546.Float())
+        fDistance > *fVATSMeleeMaxDistance.Float())
     {
         return false;
     }
@@ -784,7 +785,7 @@ bool __cdecl VATSMenu_FilterDestructibleObjects(FUN_00452370_shell* apTarget)
     if (apTarget->TESForm_GetDestructible() && apTarget->FUN_007f4f30_check())
     {
         {
-            FUN_00452370_shell* target = apTarget;
+            TESForm_View41* target = apTarget;
 
             if (reinterpret_cast<TESObjectWEAP*>(reinterpret_cast<Sky*>(target)->Sky_GetMode()) &&
                 (reinterpret_cast<TESObjectWEAP*>(reinterpret_cast<Sky*>(target)->Sky_GetMode())->GetWeaponType() == 11 || reinterpret_cast<TESObjectWEAP*>(reinterpret_cast<Sky*>(target)->Sky_GetMode())->GetWeaponType() == 12))
@@ -794,7 +795,7 @@ bool __cdecl VATSMenu_FilterDestructibleObjects(FUN_00452370_shell* apTarget)
 
             if (Projectile_GetShooter(reinterpret_cast<char*>(target)) != reinterpret_cast<int>(_g_thePlayer))
             {
-                reinterpret_cast<G2*>(&g_011db124)->AddHead(reinterpret_cast<int*>(&apTarget));
+                reinterpret_cast<G2*>(&VATSMenu_Destructibles)->AddHead(reinterpret_cast<int*>(&apTarget));
             }
         }
     }
@@ -903,15 +904,16 @@ struct ActionPoints
 
 using ::SettingT;
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting539;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting538;
+extern SettingT<GameSettingCollection> fVATSShotLongBurstTime; // src: XBOX_RETAIL_PDB 0x83016cf4 (old: originalRuntimeFloatSetting539)
+extern SettingT<GameSettingCollection> fVATSShotBurstTime; // src: XBOX_RETAIL_PDB 0x83016ce8 (old: originalRuntimeFloatSetting538)
 
 // Computes the number of shots per burst from the equipped weapon's ammo per shot, automatic flag and burst time settings, returning at least 1.
 // @fnv 0x007f5050
+// src: XBOX_RETAIL_PDB 0x825a5e38
 // pdb: VATSMenu::GetShotBurstCount | VATSMenu.obj | retail, call graph, medium
 // pdb params: aeAction, abAllowLongBurst
 // pdb locals: iNumAmmoPerShot, pweapon, fburstTime, pweaponItem, cshots
-unsigned char __cdecl GetBurstShotCount(ActionPoints::Action aeAction, bool abAllowLongBurst)
+unsigned char __cdecl VATSMenu_GetShotBurstCount(ActionPoints::Action aeAction, bool abAllowLongBurst)
 {
     int iNumAmmoPerShot;
     TESObjectWEAP* pweapon;
@@ -931,8 +933,8 @@ unsigned char __cdecl GetBurstShotCount(ActionPoints::Action aeAction, bool abAl
         return cshots;
 
     fburstTime = abAllowLongBurst && pweapon && IsWeaponFlag800Set(pweapon)
-                     ? *originalRuntimeFloatSetting539.Float()
-                     : *originalRuntimeFloatSetting538.Float();
+                     ? *fVATSShotLongBurstTime.Float()
+                     : *fVATSShotBurstTime.Float();
 
     cshots = static_cast<unsigned char>(
         reinterpret_cast<TESCreature*>(pweapon)->TESObjectWEAP_GetShotsPerSecond() * fburstTime *
@@ -957,7 +959,7 @@ struct ElemX
 };
 struct RaceX
 {
-    void* FUN_005e5130(int aeIndex);
+    void* BGSBodyPartData_GetBodyPart_2(int aeIndex);
     ElemX** NiAVObject_GetRotate_006a9540();
 };
 struct FormX
@@ -1312,7 +1314,7 @@ struct ActorX
     ActorValueOwner kAVOwner;
     const char* GetFullName();
     ActorBaseX* GetActorBase();
-    ProcessX* FUN_008d8520();
+    ProcessX* BSShaderNoLightingProperty_GetBaseTexture();
     DetectX* PlayerCharacter_IsActorPerceived(ActorX* apTarget);
     void PlayerCharacter_UpdateHeadingAndLooking(float afDelta, int abHorse, int apMoveMode, int abScanFinished);
     void UpdateFaceAnimation(float afDelta);
@@ -1369,7 +1371,7 @@ struct VATS
 {
     int GetFlags();
     QueueX* _ref_006815c0();
-    void FUN_009c6c30(int aiMode, bool abArg);
+    void NiPoint3Interpolator_CreateObject_2(int aiMode, bool abArg);
     bool IsMeleeCommand(VATSMenu::TargetCommand* apCommand);
     void QueueAction(VATSMenu::TargetCommand* apCmd);
     VATSMenu::TargetCommand* VATS_GetLastAction();
@@ -1406,7 +1408,7 @@ struct AudioX
 // BSAudioManager call interface: singleton 0x00AD9060 and resolver 0x00AE5680, unlike include/AudioMgr.
 struct SoundHandleResolver
 {
-    BSSoundHandle ResolveAudioHandle(const char* apEditorID, unsigned int auiFlags);
+    BSSoundHandle BSAudioManager_GetSoundHandleByName(const char* apEditorID, unsigned int auiFlags);
 };
 SoundHandleResolver* xFUN_00ad9060();
 
@@ -1415,63 +1417,63 @@ struct UIMessageX
     void HUDMainMenu_ShowMessage(const char* apString, int aeEmotion, int apIconFilename, int apSoundName, float afShowSeconds, int abMoveToHead);
 };
 
-extern ActorX* xDAT_011f21cc;
-extern ActorX* xDAT_011dea3c;
-extern VATSMenu* xDAT_011db0d4;
-extern VATS xDAT_011f2250;
-extern OSGlobals* xDAT_011dea0c;
-extern TimerX xDAT_011f6394;
-extern UIMessageX* xDAT_011d96c0;
+extern ActorX* pVATSTarget_View; // src: XBOX_RETAIL_PDB 0x8308ac00 (old: xDAT_011f21cc)
+extern ActorX* g_crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: xDAT_011dea3c)
+extern VATSMenu* VATSMenu_pVatsMenu_View; // src: XBOX_RETAIL_PDB 0x830739cc (old: xDAT_011db0d4)
+extern VATS pVATS_View; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: xDAT_011f2250)
+extern OSGlobals* appMain_View; // src: XBOX_RETAIL_PDB 0x83077ddc (old: xDAT_011dea0c)
+extern TimerX appTimer_View; // src: XBOX_RETAIL_PDB 0x830910a8 (old: xDAT_011f6394)
+extern UIMessageX* HUDMainMenu_pme; // src: XBOX_RETAIL_PDB 0x830722e8 (old: xDAT_011d96c0)
 extern bool xDAT_011a0b68;
 extern int xDAT_011dea34;
-extern int xDAT_011a59f0;
+extern int eVATSTargetLimb_View; // src: XBOX_RETAIL_PDB 0x8302dd10 (old: xDAT_011a59f0)
 extern int xDAT_011db180;
 extern bool xDAT_011db0b2;
 extern bool xDAT_011db0b3;
 extern float xDAT_011db0b8;
 extern float xDAT_011db0c0;
 extern bool xDAT_011db0b0;
-extern Setting xDAT_011d396c;
-extern Setting xDAT_011d50b0;
-extern Setting xDAT_011d3894;
-extern Setting xDAT_011d28c8;
-extern Setting xDAT_011ce8dc;
-extern Setting xDAT_011d4210;
-extern Setting xDAT_011db114;
+extern Setting sInventoryDamageThreshold; // src: XBOX_RETAIL_PDB 0x8301a9a0 (old: xDAT_011d396c)
+extern Setting sStatsHP; // src: XBOX_RETAIL_PDB 0x8301c050 (old: xDAT_011d50b0)
+extern Setting sVATSMessageZeroChance; // src: XBOX_RETAIL_PDB 0x8301c308 (old: xDAT_011d3894)
+extern Setting sVATSMessageNoAmmo; // src: XBOX_RETAIL_PDB 0x8301c314 (old: xDAT_011d28c8)
+extern Setting fVATSParalyzePalmChance; // src: XBOX_RETAIL_PDB 0x83016de4 (old: xDAT_011ce8dc)
+extern Setting iVATSConcentratedFireBonus; // src: XBOX_RETAIL_PDB 0x8301c2c0 (old: xDAT_011d4210)
+extern Setting bVatsAlwaysHit; // src: XBOX_RETAIL_PDB 0x83025a9c (old: xDAT_011db114)
 
-int xFUN_00a09030(int aiID);
-void xFUN_007ebd50();
+int Tile_GetMenuByClass_2(int aiID);
+void VATSMenu_Close();
 bool xFUN_00702450(int aiID);
 void xFUN_007ec3a0(int abForceShow);
-bool xFUN_00703d50();
-bool xFUN_007f4c00();
-bool xFUN_007f4bb0();
+bool Interface_IsConsoleVisible();
+bool VATSMenu_SelectRightHeld_2();
+bool VATSMenu_SelectLeftHeld_2();
 extern "C" int FUN_00ec7d40(int aiValue);
-void xFUN_00774b00(Tile* apMeterTile, Tile* apGhostMeterTile, float afMeterPercent, float afGhostMeterPercent, int aeJustify, int aiMinTicks);
-float xFUN_007700f0(ActorX* apAttacker, ActorX* apTarget);
+void HUDMainMenu_UpdateMeter_2(Tile* apMeterTile, Tile* apGhostMeterTile, float afMeterPercent, float afGhostMeterPercent, int aeJustify, int aiMinTicks);
+float GetAdjustedDamageThreshold(ActorX* apAttacker, ActorX* apTarget);
 void xFUN_005e58f0(int aeEntryPoint, ActorX* apActor, float* apValue);
 int xFUN_00647b70(int a1, int a2);
-void xFUN_007748b0(Tile* apTile, float afValue, int a3, int a4, int a5);
-void xFUN_00779070(Tile* apCompass, Tile* apGeneralIcons, Tile* apMarkerIcons, Tile* apNPCIcons);
-bool xFUN_00709d40();
-int xFUN_00717a40(int eAction, int abUseThumbstickInput);
-void xFUN_00705780();
-bool xFUN_007eeb50(int aiKey, bool abHeld, int aiArg);
-void __fastcall xFUN_00964260(void* apPlayer);
-float xFUN_00715d40();
-float xFUN_00715da0();
-float xFUN_007177c0();
-float xFUN_00717820();
-int xFUN_00a00940(const char* apName, int aiArg);
+void HUDMainMenu_UpdateMeter(Tile* apTile, float afValue, int a3, int a4, int a5);
+void HUDMainMenu_UpdateCompass(Tile* apCompass, Tile* apGeneralIcons, Tile* apMarkerIcons, Tile* apNPCIcons);
+bool Interface_Has360Controller();
+int InterfaceManager_CheckMenuButton_2(int eAction, int abUseThumbstickInput);
+void Interface_CloseVATSMenu();
+bool IsDesiredAttackControlPressed_2(int aiKey, bool abHeld, int aiArg);
+void __fastcall PlayerCharacter_UpdateAutoAimActor(void* apPlayer);
+float InterfaceManager_GetScreenWidth();
+float InterfaceManager_GetScreenHeight_2();
+float InterfaceManager_GetScreenSafeX_2();
+float InterfaceManager_GetScreenSafeY_2();
+int Tile_AddUserTrait_2(const char* apName, int aiArg);
 float ActionPoints_GetWeaponAttackActionPoints(WeaponX* apWeapon, int a2, int a3);
-bool xFUN_009526b0();
+bool PlayerCharacter_IsGodMode_2();
 int xFUN_0066dba0(int aiType);
 unsigned char xFUN_007f5050(int aiAction, int a2);
 float xFUN_0066dca0(int a1, bool a2, float a3, int a4);
-bool __fastcall xFUN_006450c0(WeaponX* apWeapon);
+bool __fastcall TESObjectWEAP_IsMeleeWeapon_2(WeaponX* apWeapon);
 float xRandomFloat(float afMin, float afMax);
 float xFUN_00404010(float a1, float a2);
-bool xFUN_004dff00(float afPercentTrue);
+bool RandomBool(float afPercentTrue);
 int sprintf(char* apBuffer, const char* apFormat, ...);
 
 // @fnv 0x007ec810
@@ -1483,16 +1485,16 @@ void VATSMenu::Update()
     {
         return;
     }
-    if (xFUN_00a09030(0x423))
+    if (Tile_GetMenuByClass_2(0x423))
     {
         return;
     }
-    if (!xDAT_011f21cc || !xDAT_011f21cc->IsAlive() || xDAT_011f21cc->IsDead(0) || xDAT_011dea3c->IsDead(0))
+    if (!pVATSTarget_View || !pVATSTarget_View->IsAlive() || pVATSTarget_View->IsDead(0) || g_crt_pPlayer->IsDead(0))
     {
-        xFUN_007ebd50();
+        VATSMenu_Close();
         return;
     }
-    if (!xDAT_011db0d4 || !xDAT_011f2250.GetFlags() || xDAT_011f2250.GetFlags() == 4 || !xFUN_00702450(0x420))
+    if (!VATSMenu_pVatsMenu_View || !pVATS_View.GetFlags() || pVATS_View.GetFlags() == 4 || !xFUN_00702450(0x420))
     {
         if (!xFUN_00702450(0x420) && xDAT_011a0b68)
         {
@@ -1504,24 +1506,24 @@ void VATSMenu::Update()
         m_pTiles[10]->Stop((int)0x80000000);
         return;
     }
-    if (FindListEntryForTarget(xDAT_011f21cc)->GetItem()->kLimbs.GetItem()->iHitCount == 0)
+    if (FindListEntryForTarget(pVATSTarget_View)->GetItem()->kLimbs.GetItem()->iHitCount == 0)
     {
-        BuildMetersForTarget(FindListEntryForTarget(xDAT_011f21cc));
+        BuildMetersForTarget(FindListEntryForTarget(pVATSTarget_View));
     }
     if (!xDAT_011a0b68)
     {
         xFUN_007ec3a0(1);
     }
     xDAT_011a0b68 = 1;
-    if (xFUN_00703d50())
+    if (Interface_IsConsoleVisible())
     {
         return;
     }
     UpdateLimbHighlight();
-    InputX* pInputA = reinterpret_cast<InputX*>(xDAT_011dea0c->Main_GetControls());
+    InputX* pInputA = reinterpret_cast<InputX*>(appMain_View->Main_GetControls());
     if (xFUN_004b7210()->InterfaceManager_Has360Controller())
     {
-        int iDeadZoneCur = xDAT_011f2250.GetFlags() == 1 ? 0x1ea9 : 0x21f1;
+        int iDeadZoneCur = pVATS_View.GetFlags() == 1 ? 0x1ea9 : 0x21f1;
         int iLeftXTwo54 = pInputA->GetAxisState(0, 7);
         int iLeftYZ = pInputA->GetAxisState(0, 8);
         int iRightXNum = pInputA->GetAxisState(0, 9);
@@ -1532,7 +1534,7 @@ void VATSMenu::Update()
         {
             if (!bSelectRightHeld)
             {
-                uiSelectTimer = xDAT_011f6394.FUN_00825c00();
+                uiSelectTimer = appTimer_View.FUN_00825c00();
                 bSelectRightHeld = 1;
             }
         }
@@ -1540,24 +1542,24 @@ void VATSMenu::Update()
         {
             if (!bSelectLeftHeld)
             {
-                uiSelectTimer = xDAT_011f6394.FUN_00825c00();
+                uiSelectTimer = appTimer_View.FUN_00825c00();
                 bSelectLeftHeld = 1;
             }
         }
         else if (FUN_00ec7d40(iRightXNum) < 0x21f1 && FUN_00ec7d40(iRightYTmp) < 0x21f1)
         {
-            if (xFUN_007f4c00())
+            if (VATSMenu_SelectRightHeld_2())
             {
-                xDAT_011db0d4->bSelectRightHeld = 0;
+                VATSMenu_pVatsMenu_View->bSelectRightHeld = 0;
                 HandleSelection(3, 0);
             }
             else if (bSelectRightHeld)
             {
                 HandleSelection(3, 0);
             }
-            else if (xFUN_007f4bb0())
+            else if (VATSMenu_SelectLeftHeld_2())
             {
-                xDAT_011db0d4->bSelectLeftHeld = 0;
+                VATSMenu_pVatsMenu_View->bSelectLeftHeld = 0;
                 HandleSelection(2, 0);
             }
             else if (bSelectLeftHeld)
@@ -1567,44 +1569,44 @@ void VATSMenu::Update()
             bTargetStickReset = 1;
         }
     }
-    if (xDAT_011f21cc && xDAT_011f21cc->IsActor())
+    if (pVATSTarget_View && pVATSTarget_View->IsActor())
     {
-        float fBaseHealthA68 = xDAT_011f21cc->kAVOwner.GetPermanentActorValue((ActorValue::Index)0x10);
-        float fHealthOut44 = xDAT_011f21cc->kAVOwner.GetActorValue((ActorValue::Index)0x10);
+        float fBaseHealthA68 = pVATSTarget_View->kAVOwner.GetPermanentActorValue((ActorValue::Index)0x10);
+        float fHealthOut44 = pVATSTarget_View->kAVOwner.GetActorValue((ActorValue::Index)0x10);
         float fRatioB = 0.0f;
         char acBufferOut70[256];
         if (fBaseHealthA68 > 0)
         {
             fRatioB = fHealthOut44 / fBaseHealthA68;
         }
-        if (!xDAT_011f21cc->IsDead(0))
+        if (!pVATSTarget_View->IsDead(0))
         {
-            xFUN_00774b00(m_pTiles[26], m_pTiles[28], fRatioB - fProbableEnemyDamage, fRatioB, 2, 2);
+            HUDMainMenu_UpdateMeter_2(m_pTiles[26], m_pTiles[28], fRatioB - fProbableEnemyDamage, fRatioB, 2, 2);
         }
         else
         {
-            xFUN_00774b00(m_pTiles[26], m_pTiles[28], fRatioB - fProbableEnemyDamage, fRatioB, 2, 0);
+            HUDMainMenu_UpdateMeter_2(m_pTiles[26], m_pTiles[28], fRatioB - fProbableEnemyDamage, fRatioB, 2, 0);
         }
-        m_pTiles[29]->Set(0xfc4, xDAT_011f21cc->GetFullName(), 1);
+        m_pTiles[29]->Set(0xfc4, pVATSTarget_View->GetFullName(), 1);
         m_pTiles[25]->SetInt(0xfa3, 1);
         m_pTiles[26]->SetInt(0xfa3, 1);
         m_pTiles[28]->SetInt(0xfa3, 1);
         m_pTiles[27]->SetInt(0xfa3, 1);
         m_pTiles[29]->SetInt(0xfa3, 1);
-        float fChanceX73 = xFUN_007700f0(xDAT_011dea3c, xDAT_011f21cc);
+        float fChanceX73 = GetAdjustedDamageThreshold(g_crt_pPlayer, pVATSTarget_View);
         float fPerkB = 0.0f;
-        xFUN_005e58f0(0x2f, xDAT_011dea3c, &fPerkB);
+        xFUN_005e58f0(0x2f, g_crt_pPlayer, &fPerkB);
         if (fPerkB > 0)
         {
-            sprintf(acBufferOut70, "%s\n %s:%d %s:%.2f", xDAT_011f21cc->GetFullName(), xDAT_011d50b0.String(),
-                    (int)fHealthOut44, xDAT_011d396c.String(), fChanceX73);
+            sprintf(acBufferOut70, "%s\n %s:%d %s:%.2f", pVATSTarget_View->GetFullName(), sStatsHP.String(),
+                    (int)fHealthOut44, sInventoryDamageThreshold.String(), fChanceX73);
             m_pTiles[29]->Set(0xfc4, acBufferOut70, 1);
         }
         else
         {
-            m_pTiles[29]->Set(0xfc4, xDAT_011f21cc->GetFullName(), 1);
+            m_pTiles[29]->Set(0xfc4, pVATSTarget_View->GetFullName(), 1);
         }
-        if (xDAT_011dea3c->PlayerCharacter_IsActorPerceived(xDAT_011f21cc) && xDAT_011dea3c->PlayerCharacter_IsActorPerceived(xDAT_011f21cc)->bDetected)
+        if (g_crt_pPlayer->PlayerCharacter_IsActorPerceived(pVATSTarget_View) && g_crt_pPlayer->PlayerCharacter_IsActorPerceived(pVATSTarget_View)->bDetected)
         {
             m_pTiles[29]->SetInt(0xff4, 2);
             m_pTiles[25]->SetInt(0xff4, 2);
@@ -1629,44 +1631,44 @@ void VATSMenu::Update()
         m_pTiles[27]->SetInt(0xfa3, 0);
         m_pTiles[29]->SetInt(0xfa3, 0);
     }
-    float fAPRatioPtr = xFUN_00647b70(0, xDAT_011dea3c->kAVOwner.GetPermanentActorValue((ActorValue::Index)0x10));
+    float fAPRatioPtr = xFUN_00647b70(0, g_crt_pPlayer->kAVOwner.GetPermanentActorValue((ActorValue::Index)0x10));
     if (fAPRatioPtr != 0)
     {
-        fAPRatioPtr = xFUN_00647b70(0, xDAT_011dea3c->kAVOwner.GetActorValue((ActorValue::Index)0x10)) / fAPRatioPtr;
+        fAPRatioPtr = xFUN_00647b70(0, g_crt_pPlayer->kAVOwner.GetActorValue((ActorValue::Index)0x10)) / fAPRatioPtr;
     }
-    xFUN_007748b0(m_pTiles[18], fAPRatioPtr, 0, 0, 0);
-    xFUN_00779070(m_pTiles[23], m_pTiles[20], m_pTiles[21], m_pTiles[22]);
+    HUDMainMenu_UpdateMeter(m_pTiles[18], fAPRatioPtr, 0, 0, 0);
+    HUDMainMenu_UpdateCompass(m_pTiles[23], m_pTiles[20], m_pTiles[21], m_pTiles[22]);
     int iRawB = pInputA->Controls_GetKeybind(0x10);
     int iKeyTwo = iRawB >> 16;
     int iMidRes = (iRawB & 0xff00) >> 8;
     int iLowTwo = iRawB & 0xff;
-    if (xDAT_011f2250.GetFlags() != 4)
+    if (pVATS_View.GetFlags() != 4)
     {
-        if (pInputA->Controls_GetUserAction(0x10, 1) && xDAT_011f2250.GetFlags() != 1)
+        if (pInputA->Controls_GetUserAction(0x10, 1) && pVATS_View.GetFlags() != 1)
         {
             if (!InterfaceManager::InterfaceManager_Has360Controller() || (iLowTwo != 10 && iLowTwo != 11 && iLowTwo != 0x11))
             {
-                xDAT_011f2250.FUN_009c6c30(1, 0);
+                pVATS_View.NiPoint3Interpolator_CreateObject_2(1, 0);
                 bTargetsLit = 0;
             }
         }
-        else if (!pInputA->Controls_GetUserAction(0x10, 0) && xDAT_011f2250.GetFlags() == 1)
+        else if (!pInputA->Controls_GetUserAction(0x10, 0) && pVATS_View.GetFlags() == 1)
         {
-            xDAT_011f2250.FUN_009c6c30(2, 0);
+            pVATS_View.NiPoint3Interpolator_CreateObject_2(2, 0);
             bTargetsLit = 1;
         }
     }
-    xDAT_011dea3c->PlayerCharacter_UpdateHeadingAndLooking(xDAT_011f6394.FUN_0084d030(), 0, 0, 0);
-    if ((xFUN_00709d40() && (xFUN_00717a40(10, 1) == 1 || xFUN_00717a40(6, 1) == 1)) ||
+    g_crt_pPlayer->PlayerCharacter_UpdateHeadingAndLooking(appTimer_View.FUN_0084d030(), 0, 0, 0);
+    if ((Interface_Has360Controller() && (InterfaceManager_CheckMenuButton_2(10, 1) == 1 || InterfaceManager_CheckMenuButton_2(6, 1) == 1)) ||
         (pInputA->Controls_GetMouseButton(1, 1) && iMidRes != 1))
     {
         if ((!xFUN_004b7210()->InterfaceManager_Has360Controller() && !bMouseOverButton) ||
-            (xFUN_004b7210()->InterfaceManager_Has360Controller() && xFUN_00717a40(10, 1) == 1))
+            (xFUN_004b7210()->InterfaceManager_Has360Controller() && InterfaceManager_CheckMenuButton_2(10, 1) == 1))
         {
-            if (xDAT_011f2250.GetFlags() == 2 && bHeadingReached)
+            if (pVATS_View.GetFlags() == 2 && bHeadingReached)
             {
                 UpdateQueuedActionList(0, 0, 0);
-                xDAT_011db0d4->fProbableEnemyDamage = xDAT_011db0d4->CalculateProbableEnemyHealth();
+                VATSMenu_pVatsMenu_View->fProbableEnemyDamage = VATSMenu_pVatsMenu_View->CalculateProbableEnemyHealth();
             }
             SetMeterChance();
         }
@@ -1675,52 +1677,52 @@ void VATSMenu::Update()
     {
         return;
     }
-    FormX* pEquippedNew = xDAT_011dea3c->FUN_008d8520()->GetEquippedWeapon();
+    FormX* pEquippedNew = g_crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->GetEquippedWeapon();
     WeaponX* pWeaponOld = pEquippedNew ? pEquippedNew->FUN_0044ddc0() : 0;
     bool bHasModsM = pWeaponOld ? pWeaponOld->kMods.BGSAmmoForm_IsRockItLauncher() : 0;
     VATSMenu_SetTargetLimb();
-    if (xDAT_011f2250.GetFlags() != 4)
+    if (pVATS_View.GetFlags() != 4)
     {
         xDAT_011dea34 = 0;
-        xFUN_00964260(xDAT_011dea3c);
-        xDAT_011dea3c->UpdateFaceAnimation(xDAT_011f6394.FUN_0084d030());
-        xDAT_011dea3c->UpdateAnimationMovement(xDAT_011dea3c->GetAnimation(), 0.0f);
-        xDAT_011dea3c->UpdateCamera(0, 0);
-        xDAT_011dea3c->UpdateCameraMode();
+        PlayerCharacter_UpdateAutoAimActor(g_crt_pPlayer);
+        g_crt_pPlayer->UpdateFaceAnimation(appTimer_View.FUN_0084d030());
+        g_crt_pPlayer->UpdateAnimationMovement(g_crt_pPlayer->GetAnimation(), 0.0f);
+        g_crt_pPlayer->UpdateCamera(0, 0);
+        g_crt_pPlayer->UpdateCameraMode();
         xFUN_007ec3a0(0);
         {
             InterfaceManager* pInterfaceTwo31 = xFUN_004b7210();
             int iMenuDepthZ = pInterfaceTwo31->GetCursorX();
             int iMenuModeIn = pInterfaceTwo31->InterfaceManager_GetCursorY();
         }
-        static int s_iScreenWidth = xFUN_00715d40();
-        static int s_iScreenHeight = xFUN_00715da0();
-        static int s_iSafeWidth = xFUN_007177c0();
-        static int s_iSafeHeight = xFUN_00717820();
+        static int s_iScreenWidth = InterfaceManager_GetScreenWidth();
+        static int s_iScreenHeight = InterfaceManager_GetScreenHeight_2();
+        static int s_iSafeWidth = InterfaceManager_GetScreenSafeX_2();
+        static int s_iSafeHeight = InterfaceManager_GetScreenSafeY_2();
         if ((pInputA->Controls_GetKeyboardButton(0x12, 0) && iKeyTwo != 0x12) ||
-            (xFUN_004b7210()->InterfaceManager_Has360Controller() && xFUN_00717a40(9, 1) == 2 &&
-             xDAT_011f2250._ref_006815c0()->GetSize() > 0 && xDAT_011f2250.GetFlags() == 2))
+            (xFUN_004b7210()->InterfaceManager_Has360Controller() && InterfaceManager_CheckMenuButton_2(9, 1) == 2 &&
+             pVATS_View._ref_006815c0()->GetSize() > 0 && pVATS_View.GetFlags() == 2))
         {
-            xFUN_00705780();
+            Interface_CloseVATSMenu();
             return;
         }
         {
             int iModeNum76 = 0;
-            if (xDAT_011f21cc)
+            if (pVATSTarget_View)
             {
-                if (xFUN_007eeb50(1, 0, iMidRes))
+                if (IsDesiredAttackControlPressed_2(1, 0, iMidRes))
                 {
                     xDAT_011db180 = iModeNum76 = 1;
                 }
-                else if (xFUN_007eeb50(2, 0, iMidRes))
+                else if (IsDesiredAttackControlPressed_2(2, 0, iMidRes))
                 {
                     xDAT_011db180 = iModeNum76 = 2;
                 }
-                else if (xFUN_007eeb50(3, 0, iMidRes))
+                else if (IsDesiredAttackControlPressed_2(3, 0, iMidRes))
                 {
                     xDAT_011db180 = iModeNum76 = 3;
                 }
-                else if (xDAT_011db180 && !xFUN_007eeb50(xDAT_011db180, 1, iMidRes))
+                else if (xDAT_011db180 && !IsDesiredAttackControlPressed_2(xDAT_011db180, 1, iMidRes))
                 {
                     xDAT_011db180 = 0;
                 }
@@ -1781,73 +1783,73 @@ void VATSMenu::Update()
                 fShownCostOut = xDAT_011db0c0;
                 break;
             }
-            if (xFUN_009526b0())
+            if (PlayerCharacter_IsGodMode_2())
             {
                 fCostX = 0.0f;
                 fShownCostOut = 0.0f;
             }
             UpdateAmmo();
-            static int s_iBrightness = xFUN_00a00940("_Brightness", -1);
-            if (xDAT_011f21cc && fShownCostOut > fActionPoints && xDAT_011db180)
+            static int s_iBrightness = Tile_AddUserTrait_2("_Brightness", -1);
+            if (pVATSTarget_View && fShownCostOut > fActionPoints && xDAT_011db180)
             {
-                xFUN_00774b00(m_pTiles[9], m_pTiles[10], fShownCostOut / fActionPointsBase, 0.0f, 1, 0);
+                HUDMainMenu_UpdateMeter_2(m_pTiles[9], m_pTiles[10], fShownCostOut / fActionPointsBase, 0.0f, 1, 0);
             }
             else
             {
-                xFUN_00774b00(m_pTiles[9], m_pTiles[10], (fActionPoints - fShownCostOut) / fActionPointsBase,
+                HUDMainMenu_UpdateMeter_2(m_pTiles[9], m_pTiles[10], (fActionPoints - fShownCostOut) / fActionPointsBase,
                               fActionPoints / fActionPointsBase, 1, 0);
                 m_pTiles[12]->SetInt(0xfa3, 0);
             }
-            if (xDAT_011f21cc && iModeNum76)
+            if (pVATSTarget_View && iModeNum76)
             {
                 bool bBusy = !InterfaceManager::InterfaceManager_Has360Controller() && VATSMenu_PickNewTarget();
                 if (!bBusy && static_cast<ChanceX*>(pCurrentLimb)->fHitChance > 0)
                 {
-                    if ((xFUN_004b7210()->InterfaceManager_Has360Controller() && xDAT_011f2250.GetFlags() == 2) ||
-                        (!xFUN_004b7210()->InterfaceManager_Has360Controller() && xDAT_011f2250.GetFlags() == 2 &&
+                    if ((xFUN_004b7210()->InterfaceManager_Has360Controller() && pVATS_View.GetFlags() == 2) ||
+                        (!xFUN_004b7210()->InterfaceManager_Has360Controller() && pVATS_View.GetFlags() == 2 &&
                          (!bMouseOverButton || iModeNum76 != 1)))
                     {
                         int iActionZ = xFUN_0066dba0(pWeaponOld ? pWeaponOld->GetWeaponType() : 0);
                         unsigned char ucShotsA39 = xFUN_007f5050(iActionZ, 0);
-                        if (ucShotsA39 >= fQueuedClipAmmo && pWeaponOld && pWeaponOld->GetCurrentAmmo(xDAT_011dea3c) &&
+                        if (ucShotsA39 >= fQueuedClipAmmo && pWeaponOld && pWeaponOld->GetCurrentAmmo(g_crt_pPlayer) &&
                             pWeaponOld->GetFlaggedValue(0) > 1)
                         {
                             fCostX += xFUN_0066dca0(9, 1, 0.0f, 0);
                         }
-                        AmmoListX* pAmmoListOne = xDAT_011dea3c->FUN_008d8520()->GetAmmoList();
+                        AmmoListX* pAmmoListOne = g_crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->GetAmmoList();
                         bool bCanFireZ95 =
                             !pWeaponOld ? false
                                         : ((pWeaponOld->GetWeaponType() != 10 && pWeaponOld->GetWeaponType() != 13) ||
                                            (pAmmoListOne && (unsigned int)pAmmoListOne->FUN_00726070() >
-                                                                xDAT_011f2250._ref_006815c0()->GetSize()));
+                                                                pVATS_View._ref_006815c0()->GetSize()));
                         if ((!pWeaponOld || (pWeaponOld->GetWeaponType() != 10 && pWeaponOld->GetWeaponType() != 13) ||
                              bCanFireZ95) &&
                             (!bHasModsM || fQueuedTotalAmmo + fQueuedClipAmmo > 0) && iActionZ != 0x16 &&
                             fActionPoints >= fCostX &&
-                            (!pWeaponOld || !pWeaponOld->GetCurrentAmmo(xDAT_011dea3c) || fQueuedTotalAmmo + fQueuedClipAmmo > 0) &&
-                            (!pWeaponOld || !pWeaponOld->GetCurrentAmmo(xDAT_011dea3c) ||
+                            (!pWeaponOld || !pWeaponOld->GetCurrentAmmo(g_crt_pPlayer) || fQueuedTotalAmmo + fQueuedClipAmmo > 0) &&
+                            (!pWeaponOld || !pWeaponOld->GetCurrentAmmo(g_crt_pPlayer) ||
                              (pAmmoListOne && pAmmoListOne->FUN_00726070() > 0)) &&
                             (!FindEntryForRef() || (int)(FindEntryForRef()->GetItem()->fHitChance * 100.0) > 0))
                         {
                             VATSMenu::TargetCommand* pCommandA55 = new VATSMenu::TargetCommand;
                             void* pRaceItemNum =
-                                xDAT_011f21cc->IsActor()
-                                    ? xDAT_011f21cc->GetActorBase()->GetRace()->FUN_005e5130(xDAT_011a59f0)
+                                pVATSTarget_View->IsActor()
+                                    ? pVATSTarget_View->GetActorBase()->GetRace()->BGSBodyPartData_GetBodyPart_2(eVATSTargetLimb_View)
                                     : 0;
                             FormX* pTargetEquippedQ96 =
-                                xDAT_011f21cc->IsActor() ? xDAT_011f21cc->FUN_008d8520()->GetEquippedWeapon() : 0;
+                                pVATSTarget_View->IsActor() ? pVATSTarget_View->BSShaderNoLightingProperty_GetBaseTexture()->GetEquippedWeapon() : 0;
                             WeaponX* pTargetWeaponX4 = pTargetEquippedQ96 ? pTargetEquippedQ96->FUN_0044ddc0() : 0;
                             if (FindEntryForRef())
                             {
                                 pLastLimb = FindEntryForRef()->GetItem();
                             }
                             bool bLimbSetNum = false;
-                            if (!pWeaponOld || xFUN_006450c0(pWeaponOld))
+                            if (!pWeaponOld || TESObjectWEAP_IsMeleeWeapon_2(pWeaponOld))
                             {
                                 float fRandIn = xRandomFloat(0.0f, 100.0f);
                                 int iCountB = 0;
                                 int iLimbOld = -1;
-                                BSSimpleList<ChanceX*>* pNodeIn = &FindListEntryForTarget(xDAT_011f21cc)->GetItem()->kLimbs;
+                                BSSimpleList<ChanceX*>* pNodeIn = &FindListEntryForTarget(pVATSTarget_View)->GetItem()->kLimbs;
                                 while (pNodeIn && !pNodeIn->IsEmpty())
                                 {
                                     switch (pNodeIn->GetItem()->m_iActionValue)
@@ -1877,7 +1879,7 @@ void VATSMenu::Update()
                                     float fStepX = 100.0 / iCountB;
                                     int iPickM99 = xFUN_00404010(fRandIn, 1.0f) / fStepX;
                                     iCountB = 0;
-                                    pNodeIn = &FindListEntryForTarget(xDAT_011f21cc)->GetItem()->kLimbs;
+                                    pNodeIn = &FindListEntryForTarget(pVATSTarget_View)->GetItem()->kLimbs;
                                     while (pNodeIn && !pNodeIn->IsEmpty())
                                     {
                                         switch (pNodeIn->GetItem()->m_iActionValue)
@@ -1914,7 +1916,7 @@ void VATSMenu::Update()
                                 {
                                     pCommandA55->eAction = 0x10;
                                 }
-                                else if (xDAT_011f21cc->IsCreature())
+                                else if (pVATSTarget_View->IsCreature())
                                 {
                                     pCommandA55->eAction = 0x15;
                                 }
@@ -1931,25 +1933,25 @@ void VATSMenu::Update()
                             {
                                 pCommandA55->eAction = iActionZ;
                             }
-                            pCommandA55->pTarget = reinterpret_cast<Actor*>(xDAT_011f21cc);
+                            pCommandA55->pTarget = reinterpret_cast<Actor*>(pVATSTarget_View);
                             pCommandA55->m_fOverrideActionPoints = fCostX;
-                            float fThresholdA52 = *xDAT_011ce8dc.Float() * 100.0;
+                            float fThresholdA52 = *fVATSParalyzePalmChance.Float() * 100.0;
                             float fRollQ96 = xRandomFloat(0.0f, 100.0f);
                             if (xDAT_011db0b0 && iActionZ == 0 && fRollQ96 <= fThresholdA52)
                             {
                                 pCommandA55->m_bSecondActionFlag = 1;
                             }
-                            if (xDAT_011f2250.IsMeleeCommand(pCommandA55) && xDAT_011f21cc->IsActor() && !bLimbSetNum)
+                            if (pVATS_View.IsMeleeCommand(pCommandA55) && pVATSTarget_View->IsActor() && !bLimbSetNum)
                             {
-                                RaceX* pRaceB70 = xDAT_011f21cc->GetActorBase()->GetRace();
-                                void* pElement = pRaceB70->FUN_005e5130(0x19);
+                                RaceX* pRaceB70 = pVATSTarget_View->GetActorBase()->GetRace();
+                                void* pElement = pRaceB70->BGSBodyPartData_GetBodyPart_2(0x19);
                                 if (pElement)
                                 {
                                     pCommandA55->m_iActionValue = 0x19;
                                 }
                                 else
                                 {
-                                    pElement = pRaceB70->FUN_005e5130(0x1a);
+                                    pElement = pRaceB70->BGSBodyPartData_GetBodyPart_2(0x1a);
                                     if (pElement)
                                     {
                                         pCommandA55->m_iActionValue = 0x1a;
@@ -1969,16 +1971,16 @@ void VATSMenu::Update()
                                     }
                                 }
                             }
-                            xDAT_011f2250.QueueAction(pCommandA55);
+                            pVATS_View.QueueAction(pCommandA55);
                             BSSimpleList<ChanceX*>* pLimbNodeRes38 = FindEntryForRef();
                             float fLimbChanceZ = pLimbNodeRes38 ? FindEntryForRef()->GetItem()->fHitChance : 0.0f;
                             if (bConcentratedFirePerk)
                             {
                                 int iShotsAtLimb = GetConsecutiveMatchCount();
-                                fLimbChanceZ += (*xDAT_011d4210.Int() * iShotsAtLimb) / 100.0;
+                                fLimbChanceZ += (*iVATSConcentratedFireBonus.Int() * iShotsAtLimb) / 100.0;
                             }
                             pCommandA55->bSuccess =
-                                (*xDAT_011db114.Bool() && FindEntryForRef()) ? true : xFUN_004dff00(fLimbChanceZ);
+                                (*bVatsAlwaysHit.Bool() && FindEntryForRef()) ? true : RandomBool(fLimbChanceZ);
                             UpdateLimbTiles();
                             if (UpdateAmmo() && pWeaponOld && pWeaponOld->GetWeaponType() != 10 &&
                                 pWeaponOld->GetWeaponType() != 13 &&
@@ -1998,45 +2000,45 @@ void VATSMenu::Update()
                             SetMeterChance();
                         }
                         else if (FindEntryForRef() && (int)(FindEntryForRef()->GetItem()->fHitChance * 100.0) <= 0 &&
-                                 xDAT_011f2250.GetFlags() == 2 && bHeadingReached)
+                                 pVATS_View.GetFlags() == 2 && bHeadingReached)
                         {
                             BSSoundHandle kSoundIn;
                             kSoundIn = AudioX::GetSingleton()->GetSoundHandleByEditorID("UIVATSEnterFail", 0x121);
                             kSoundIn.Play(0);
-                            xDAT_011d96c0->HUDMainMenu_ShowMessage(xDAT_011d3894.String(), 2, 0, 0, 2.0f, 0);
+                            HUDMainMenu_pme->HUDMainMenu_ShowMessage(sVATSMessageZeroChance.String(), 2, 0, 0, 2.0f, 0);
                         }
                         else if (fActionPoints < fCostX)
                         {
                             SoundHandleResolver* pAudioMgrK = xFUN_00ad9060();
                             BSSoundHandle kSoundIn;
-                            kSoundIn = pAudioMgrK->ResolveAudioHandle("UIVATSInsufficientAP", 0x121);
+                            kSoundIn = pAudioMgrK->BSAudioManager_GetSoundHandleByName("UIVATSInsufficientAP", 0x121);
                             kSoundIn.Play(0);
                             m_pTiles[12]->SetInt(0xfa3, 1);
                         }
                         else if (fQueuedTotalAmmo + fQueuedClipAmmo == 0)
                         {
-                            xDAT_011d96c0->HUDMainMenu_ShowMessage(xDAT_011d28c8.String(), 2, 0, 0, 2.0f, 0);
+                            HUDMainMenu_pme->HUDMainMenu_ShowMessage(sVATSMessageNoAmmo.String(), 2, 0, 0, 2.0f, 0);
                             BSSoundHandle kSoundIn;
                             kSoundIn = AudioX::GetSingleton()->GetSoundHandleByEditorID("UIVATSEnterFail", 0x121);
                             kSoundIn.Play(0);
                         }
-                        xDAT_011db0d4->fProbableEnemyDamage = xDAT_011db0d4->CalculateProbableEnemyHealth();
+                        VATSMenu_pVatsMenu_View->fProbableEnemyDamage = VATSMenu_pVatsMenu_View->CalculateProbableEnemyHealth();
                     }
-                    else if (!xFUN_004b7210()->InterfaceManager_Has360Controller() && xDAT_011f2250.GetFlags() == 1 &&
+                    else if (!xFUN_004b7210()->InterfaceManager_Has360Controller() && pVATS_View.GetFlags() == 1 &&
                              !bMouseOverButton)
                     {
                         VATSMenu_PickNewTarget();
                     }
                 }
-                else if (!bBusy && static_cast<ChanceX*>(pCurrentLimb)->bCrippled && xDAT_011f2250.GetFlags() == 2 && bHeadingReached)
+                else if (!bBusy && static_cast<ChanceX*>(pCurrentLimb)->bCrippled && pVATS_View.GetFlags() == 2 && bHeadingReached)
                 {
                     SoundHandleResolver* pAudioMgrK = xFUN_00ad9060();
                     BSSoundHandle kSoundIn;
-                    kSoundIn = pAudioMgrK->ResolveAudioHandle("UIVATSInsufficientAP", 0x121);
+                    kSoundIn = pAudioMgrK->BSAudioManager_GetSoundHandleByName("UIVATSInsufficientAP", 0x121);
                     kSoundIn.Play(0);
                     if (static_cast<ChanceX*>(pCurrentLimb)->fHitChance == 0)
                     {
-                        xDAT_011d96c0->HUDMainMenu_ShowMessage(xDAT_011d3894.String(), 2, 0, 0, 2.0f, 0);
+                        HUDMainMenu_pme->HUDMainMenu_ShowMessage(sVATSMessageZeroChance.String(), 2, 0, 0, 2.0f, 0);
                     }
                 }
             }
@@ -2055,12 +2057,12 @@ void VATSMenu::Update()
 }
 
 // @fnv 0x007ef830
-// src: XBOX_PDB 0x007ef830
+// src: XBOX_DEBUG_PDB 0x82ae69c8 (was XBOX_PDB)
 // pdb: VATSMenu::DoLeave | VATSMenu.obj | debug, vtable slot, medium
 // pdb params: aiID, apTarget
-void VATSMenu::DoLeave_007ef830(int aiID, int aiOther)
+void VATSMenu::VATSMenu_DoLeave(int aiID, int aiOther)
 {
-    _FUN_004b7210();
+    InterfaceManager_Instance();
     if (_FUN_004b71d0())
     {
         return;
@@ -2212,7 +2214,7 @@ class C7F0500Ref
 
 extern "C" C7F0500Ref* g_thePlayer;
 
-float GetAngleBetweenPoints(const NiPoint3& kA, const NiPoint3& kB);
+float HUDMainMenu_HeadingBetweenLocations(const NiPoint3& kA, const NiPoint3& kB);
 
 // Compares the player's distance to the objects referenced by pvA and pvB, returning -1, 1 or 0.
 // @fnv 0x007f0500
@@ -2223,8 +2225,8 @@ float GetAngleBetweenPoints(const NiPoint3& kA, const NiPoint3& kB);
 int __cdecl VATSMenu_SortDirection(const void* apObject1, const void* apObject2)
 {
     NiPoint3 kPlayerPos = *reinterpret_cast<NiPoint3*>(g_thePlayer->GetPos());
-    float fLeftDist = GetAngleBetweenPoints(reinterpret_cast<const NiPoint3&>(kPlayerPos), *(*(C7F0500Ref**)apObject1)->GetPos());
-    float fSecondDist = GetAngleBetweenPoints(reinterpret_cast<const NiPoint3&>(kPlayerPos), *(*(C7F0500Ref**)apObject2)->GetPos());
+    float fLeftDist = HUDMainMenu_HeadingBetweenLocations(reinterpret_cast<const NiPoint3&>(kPlayerPos), *(*(C7F0500Ref**)apObject1)->GetPos());
+    float fSecondDist = HUDMainMenu_HeadingBetweenLocations(reinterpret_cast<const NiPoint3&>(kPlayerPos), *(*(C7F0500Ref**)apObject2)->GetPos());
     if (fLeftDist < fSecondDist)
         return -1;
     else if (fSecondDist < fLeftDist)
@@ -2248,9 +2250,9 @@ struct FUN_007f06d0_Src
     unsigned char flag;
 };
 
-struct FUN_007f06d0_Node
+struct BSFaceGenNiNode_View5 // src: XBOX_DEBUG_PDB 0x82882ef0 (old: FUN_007f06d0_Node)
 {
-    FUN_007f06d0_Node* FUN_006629f0();
+    BSFaceGenNiNode_View5* BSFaceGenNiNode_GetAnimationData();
     void ProjectToScreen();
 };
 
@@ -2259,7 +2261,7 @@ extern double DAT_01012060;
 extern double DAT_01012070;
 void* __stdcall Main_GetWorldSceneGraph(FUN_007f06d0_Tri* t, float* f0, float* f6, float r);
 
-struct FUN_007f06d0_cls
+struct VATSMenu_View8 // src: XBOX_RETAIL_PDB 0x825a69a0 (old: FUN_007f06d0_cls)
 {
     bool __thiscall VATSMenu_LimbOnScreen(FUN_007f06d0_Src* apLimb);
 };
@@ -2269,12 +2271,12 @@ struct FUN_007f06d0_cls
 // pdb: VATSMenu::LimbOnScreen | VATSMenu.obj | retail, upstream name already matches, high
 // pdb params: apLimb
 // pdb locals: bonScreen, targetPoint, x, y
-bool FUN_007f06d0_cls::VATSMenu_LimbOnScreen(FUN_007f06d0_Src* apLimb)
+bool VATSMenu_View8::VATSMenu_LimbOnScreen(FUN_007f06d0_Src* apLimb)
 {
     FUN_007f06d0_Tri t = apLimb->tri;
     float f0 = 0.0f;
     float f6 = 0.0f;
-    ((FUN_007f06d0_Node*)Main_GetWorldSceneGraph(&t, &f0, &f6, DAT_010718c0))->FUN_006629f0()->ProjectToScreen();
+    ((BSFaceGenNiNode_View5*)Main_GetWorldSceneGraph(&t, &f0, &f6, DAT_010718c0))->BSFaceGenNiNode_GetAnimationData()->ProjectToScreen();
     bool ok8 = (!(f0 <= DAT_01012060) && !(f6 <= DAT_01012060) && !(f0 >= DAT_01012070) && !(f6 >= DAT_01012070))
                    ? true
                    : false;
@@ -2288,19 +2290,19 @@ bool FUN_007f06d0_cls::VATSMenu_LimbOnScreen(FUN_007f06d0_Src* apLimb)
 }
 
 // @fnv 0x007f3b40
-// src: GUESS 0x007f3b40 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82aeb348
 // pdb: VATSMenu::SetLimb | VATSMenu.obj | debug, object-file run extension, low
 // pdb params: aeLimb
 // pdb locals: plist
-void __cdecl Object_ProcessEntries_007f3b40(int a1)
+void __cdecl VATSMenu_SetLimb(int a1)
 {
-    if (DAT_011db0d4 == 0)
+    if (VATSMenu_pVatsMenu == 0)
     {
         return;
     }
     {
-        TargetEntryList* cur = (TargetEntryList*)((char*)*((StandIn*)DAT_011db0d4)
-                                                ->FindListEntryForTarget((TESObjectREFR*)DAT_011f21cc)
+        TargetEntryList* cur = (TargetEntryList*)((char*)*((StandIn*)VATSMenu_pVatsMenu)
+                                                ->FindListEntryForTarget((TESObjectREFR*)pVATSTarget)
                                                 ->FUN_006815c0() +
                                             8);
         while (cur != 0 && !cur->FUN_008256d0())
@@ -2309,7 +2311,7 @@ void __cdecl Object_ProcessEntries_007f3b40(int a1)
             {
                 if (*(int*)((char*)*((TargetList*)cur)->FUN_006815c0() + 0x20) == a1)
                 {
-                    *(ItemListContainer**)((char*)DAT_011db0d4 + 0x100) = *((TargetList*)cur)->FUN_006815c0();
+                    *(ItemListContainer**)((char*)VATSMenu_pVatsMenu + 0x100) = *((TargetList*)cur)->FUN_006815c0();
                     break;
                 }
             }
@@ -2379,13 +2381,13 @@ struct PtrHolder
     operator void*() const;
     PtrHolder& operator=(void*);
 };
-class GlobalObject_0044f440
+class SettingT_View2 // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
   public:
     float* Float();
 };
-extern GlobalObject_0044f440 g_011db750, g_011db6d8;
-struct FUN_004a4410_Class
+extern SettingT_View2 fVATSBurstIntensity, fVATSBurstDuration; // src: XBOX_RETAIL_PDB 0x83025fb4 (old: g_011db750)
+struct BSOcclusionQuery_View3 // src: XBOX_DEBUG_PDB 0x825c6288 (old: FUN_004a4410_Class)
 {
     void* BSOcclusionQuery_ScalarDtor(unsigned int);
 };
@@ -2585,8 +2587,8 @@ struct Target
     bool pending[16];
     bool enabled;
     unsigned short unk12a;
-    FUN_004a4410_Class* firstObjects[16];
-    FUN_004a4410_Class* secondObjects[16];
+    BSOcclusionQuery_View3* firstObjects[16];
+    BSOcclusionQuery_View3* secondObjects[16];
     bool secondPending[16];
     unsigned int unk1bc;
     unsigned int unk1c0;
@@ -2673,7 +2675,7 @@ void Target::FOVATSEffectManager_SetTarget(TargetActor* actor, int aeLimb, bool 
         flag2b5 = false;
     }
     if (enabled && !flag2b4 && actor && actor->getNode() == (void*)node)
-        FOVATSEffectManager_TriggerBurst(*g_011db6d8.Float(), *g_011db750.Float(), true);
+        FOVATSEffectManager_TriggerBurst(*fVATSBurstDuration.Float(), *fVATSBurstIntensity.Float(), true);
     active = abDoOcclusion;
     if (active)
         pending[aeLimb] = true;
@@ -2686,15 +2688,15 @@ void Target::FOVATSEffectManager_SetTarget(TargetActor* actor, int aeLimb, bool 
     {
         if (secondObjects[aeLimb])
         {
-            FUN_004a4410_Class* tmpA = secondObjects[aeLimb];
-            FUN_004a4410_Class* oldA = tmpA;
+            BSOcclusionQuery_View3* tmpA = secondObjects[aeLimb];
+            BSOcclusionQuery_View3* oldA = tmpA;
             oldA ? oldA->BSOcclusionQuery_ScalarDtor(1) : 0;
             secondObjects[aeLimb] = 0;
         }
         if (firstObjects[aeLimb])
         {
-            FUN_004a4410_Class* oldB = firstObjects[aeLimb];
-            FUN_004a4410_Class* tmpB = oldB;
+            BSOcclusionQuery_View3* oldB = firstObjects[aeLimb];
+            BSOcclusionQuery_View3* tmpB = oldB;
             tmpB ? tmpB->BSOcclusionQuery_ScalarDtor(1) : 0;
             firstObjects[aeLimb] = 0;
         }
@@ -2960,14 +2962,14 @@ struct PromptSetting
     float* Float();
     const char* String();
 };
-extern PlayerPrompt* DAT_011dea3c;
+extern PlayerPrompt* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
-extern WeaponPrompt* DAT_011ca278;
+extern WeaponPrompt* pFists; // src: XBOX_RETAIL_PDB 0x8306a35c (old: DAT_011ca278)
 extern bool DAT_011db0cf, DAT_011db0d8;
 extern float DAT_011db0bc, DAT_011db0b8, DAT_011db0c4, DAT_011db0c0;
-extern PromptSetting originalRuntimeFloatSetting1077, originalRuntimeFloatSetting1078, originalRuntimeFloatSetting1081,
-    originalRuntimeFloatSetting1084;
-extern PromptSetting g_011d2754, g_011d46c0, g_011d46d8;
+extern PromptSetting fUpperCutThreshold, fUpperCutAPCost, fCrossThreshold,
+    fCrossAPCost;
+extern PromptSetting sVatsUnarmedAttackGround, sVatsUnarmedAttack1, sVatsUnarmedAttack2; // src: XBOX_RETAIL_PDB 0x8301c338 (old: g_011d2754)
 void ApplyPerkModifiers(int, PlayerPrompt*, ...);
 // @fnv 0x007eb920
 // src: XBOX_PDB 0x007eb920
@@ -2977,58 +2979,58 @@ void ApplyPerkModifiers(int, PlayerPrompt*, ...);
 void __cdecl VATSMenu_SetupSpecialAttackButtons(WeaponPrompt* pweapon)
 {
     if (pweapon && pweapon->FUN_007ebd10() > 0.0 &&
-        pweapon->FUN_007ebd30() <= DAT_011dea3c->values.Get(pweapon->GetUnk15C()))
+        pweapon->FUN_007ebd30() <= crt_pPlayer->values.Get(pweapon->GetUnk15C()))
     {
-        ((PromptMenu*)DAT_011db0d4)->primary->Set(0xfc4, pweapon->TESObjectWEAP_GetVATSAttackName(), true);
-        ((PromptMenu*)DAT_011db0d4)->primary->SetInt(0xfa3, 1);
+        ((PromptMenu*)VATSMenu_pVatsMenu)->primary->Set(0xfc4, pweapon->TESObjectWEAP_GetVATSAttackName(), true);
+        ((PromptMenu*)VATSMenu_pVatsMenu)->primary->SetInt(0xfa3, 1);
         DAT_011db0cf = true;
-        ((PromptMenu*)DAT_011db0d4)->secondary->SetInt(0xfa3, 0);
+        ((PromptMenu*)VATSMenu_pVatsMenu)->secondary->SetInt(0xfa3, 0);
         DAT_011db0d8 = false;
         DAT_011db0bc = pweapon->GetField378();
         DAT_011db0b8 = pweapon->FUN_007ebd10();
-        ApplyPerkModifiers(0x28, DAT_011dea3c, pweapon ? pweapon : DAT_011ca278, &DAT_011db0b8);
+        ApplyPerkModifiers(0x28, crt_pPlayer, pweapon ? pweapon : pFists, &DAT_011db0b8);
     }
     else if ((!pweapon || (pweapon && pweapon->GetUnk15C() == 0x2d)) &&
-             DAT_011dea3c->values.Get(0x2d) >= *originalRuntimeFloatSetting1077.Float())
+             crt_pPlayer->values.Get(0x2d) >= *fUpperCutThreshold.Float())
     {
         bool creature = false;
-        if (DAT_011f21cc &&
-            (((TargetPrompt*)DAT_011f21cc)->IsCreature() ||
-             (((TargetPrompt*)DAT_011f21cc)->IsActor() && ((TargetPrompt*)DAT_011f21cc)->Actor_IsUnConscious())))
+        if (pVATSTarget &&
+            (((TargetPrompt*)pVATSTarget)->IsCreature() ||
+             (((TargetPrompt*)pVATSTarget)->IsActor() && ((TargetPrompt*)pVATSTarget)->Actor_IsUnConscious())))
         {
             creature = true;
-            ((PromptMenu*)DAT_011db0d4)->primary->Set(0xfc4, g_011d2754.String(), true);
-            ((PromptMenu*)DAT_011db0d4)->primary->SetInt(0xfa3, 1);
+            ((PromptMenu*)VATSMenu_pVatsMenu)->primary->Set(0xfc4, sVatsUnarmedAttackGround.String(), true);
+            ((PromptMenu*)VATSMenu_pVatsMenu)->primary->SetInt(0xfa3, 1);
         }
         else
         {
-            ((PromptMenu*)DAT_011db0d4)->primary->Set(0xfc4, g_011d46c0.String(), true);
-            ((PromptMenu*)DAT_011db0d4)->primary->SetInt(0xfa3, 1);
+            ((PromptMenu*)VATSMenu_pVatsMenu)->primary->Set(0xfc4, sVatsUnarmedAttack1.String(), true);
+            ((PromptMenu*)VATSMenu_pVatsMenu)->primary->SetInt(0xfa3, 1);
         }
         DAT_011db0cf = true;
         DAT_011db0bc = 1.0f;
-        DAT_011db0b8 = *originalRuntimeFloatSetting1078.Float();
-        ApplyPerkModifiers(0x28, DAT_011dea3c, pweapon ? pweapon : DAT_011ca278, &DAT_011db0b8);
-        if (!creature && DAT_011dea3c->values.Get(0x2d) >= *originalRuntimeFloatSetting1081.Float())
+        DAT_011db0b8 = *fUpperCutAPCost.Float();
+        ApplyPerkModifiers(0x28, crt_pPlayer, pweapon ? pweapon : pFists, &DAT_011db0b8);
+        if (!creature && crt_pPlayer->values.Get(0x2d) >= *fCrossThreshold.Float())
         {
-            ((PromptMenu*)DAT_011db0d4)->secondary->Set(0xfc4, g_011d46d8.String(), true);
-            ((PromptMenu*)DAT_011db0d4)->secondary->SetInt(0xfa3, 1);
+            ((PromptMenu*)VATSMenu_pVatsMenu)->secondary->Set(0xfc4, sVatsUnarmedAttack2.String(), true);
+            ((PromptMenu*)VATSMenu_pVatsMenu)->secondary->SetInt(0xfa3, 1);
             DAT_011db0d8 = true;
             DAT_011db0c4 = 1.0f;
-            DAT_011db0c0 = *originalRuntimeFloatSetting1084.Float();
-            ApplyPerkModifiers(0x28, DAT_011dea3c, pweapon ? pweapon : DAT_011ca278, &DAT_011db0c0);
+            DAT_011db0c0 = *fCrossAPCost.Float();
+            ApplyPerkModifiers(0x28, crt_pPlayer, pweapon ? pweapon : pFists, &DAT_011db0c0);
         }
         else
         {
-            ((PromptMenu*)DAT_011db0d4)->secondary->SetInt(0xfa3, 0);
+            ((PromptMenu*)VATSMenu_pVatsMenu)->secondary->SetInt(0xfa3, 0);
             DAT_011db0d8 = false;
         }
     }
     else
     {
-        ((PromptMenu*)DAT_011db0d4)->primary->SetInt(0xfa3, 0);
+        ((PromptMenu*)VATSMenu_pVatsMenu)->primary->SetInt(0xfa3, 0);
         DAT_011db0cf = false;
-        ((PromptMenu*)DAT_011db0d4)->secondary->SetInt(0xfa3, 0);
+        ((PromptMenu*)VATSMenu_pVatsMenu)->secondary->SetInt(0xfa3, 0);
         DAT_011db0cf = false;
     }
 }
@@ -3053,7 +3055,7 @@ struct List
 // Exe 0x007ebd50: unit-local Interface view; declarations and layout are preserved.
 struct VatsmenuInterfaceView
 {
-    void UpdateActivatePick();
+    void InterfaceManager_RefreshActivateREFR();
 };
 VatsmenuInterfaceView* InterfaceManager_GetSingleton();
 struct State
@@ -3062,9 +3064,9 @@ struct State
 };
 struct Audio
 {
-    BSSoundHandle ResolveAudioHandle(const char*, int);
+    BSSoundHandle BSAudioManager_GetSoundHandleByName(const char*, int);
 };
-Audio* BSAudioManager_QInstance_00ad9060();
+Audio* BSAudioManager_QInstance_2();
 
 struct Request
 {
@@ -3078,7 +3080,7 @@ struct Request
 };
 struct Queue
 {
-    void FUN_009c6c30(int, int);
+    void NiPoint3Interpolator_CreateObject_2(int, int);
     int FUN_005ae380();
     void VATS_QueueAction(Request*);
 };
@@ -3088,20 +3090,20 @@ struct Wheel
     void FOVATSEffectManager_ClearMultiTargets();
 };
 Wheel* Interface_GetVATSEffect();
-void FUN_005e58f0(int, void*, float*);
-float FUN_00476b70(float, float);
-void* FUN_0058db10(int);
-extern Menu* DAT_011db0d4;
-extern Queue DAT_011f2250;
-extern unsigned char DAT_011a3b31, DAT_011db0cd;
-extern List DAT_011db124, DAT_011db150;
-extern State* DAT_011ddf38;
+void BGSEntryPoint_HandleEntryPoint(int, void*, float*);
+float RandomFloat_2(float, float);
+void* BGSDefaultObjectManager_GetDefaultObject(int);
+extern Menu* VATSMenu_pVatsMenu; // src: XBOX_RETAIL_PDB 0x830739cc (old: DAT_011db0d4)
+extern Queue pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
+extern unsigned char bFOVTargetReached, bcancelVATS; // src: XBOX_RETAIL_PDB 0x8302b3d5 (confidence: medium) (old: DAT_011a3b31)
+extern List VATSMenu_Destructibles_View, VATSMenu_xTargetList; // src: XBOX_RETAIL_PDB 0x83073a00 (old: DAT_011db124)
+extern State* pSaveLoadGame; // src: XBOX_RETAIL_PDB 0x83077260 (old: DAT_011ddf38)
 extern const char DAT_01077d84[], DAT_01077d78[], DAT_01077d6c[];
-extern Setting DAT_011ce32c, DAT_011ce738;
-extern void* DAT_011dea3c;
-extern Actor* DAT_011f21e8;
-extern Actor* DAT_011f21ec;
-extern Actor* DAT_011f21cc;
+extern Setting fVATSFortuneOdds, DAT_011ce738; // src: XBOX_RETAIL_PDB 0x83016dc0 (old: DAT_011ce32c)
+extern void* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern Actor* pStranger; // src: XBOX_RETAIL_PDB 0x8308ac1c (old: DAT_011f21e8)
+extern Actor* pMissFortune; // src: XBOX_RETAIL_PDB 0x8308ac20 (old: DAT_011f21ec)
+extern Actor* pVATSTarget; // src: XBOX_RETAIL_PDB 0x8308ac00 (old: DAT_011f21cc)
 }
 // Closes the VATS menu, plays sounds, queues action requests for the actors and resets the VATS queue and wheel state.
 // @fnv 0x007ebd50
@@ -3110,97 +3112,97 @@ extern Actor* DAT_011f21cc;
 void ShutdownVats()
 {
     namespace V = VatsShutdown;
-    if (!V::DAT_011db0d4 || V::DAT_011db0d4->GetVisibilityState() != 1)
+    if (!V::VATSMenu_pVatsMenu || V::VATSMenu_pVatsMenu->GetVisibilityState() != 1)
         return;
-    if (!reinterpret_cast<VATSMenu*>(V::DAT_011db0d4)->bClosing)
+    if (!reinterpret_cast<VATSMenu*>(V::VATSMenu_pVatsMenu)->bClosing)
         V::BSAudio_QInstance()->UnPauseWorldSounds();
-    reinterpret_cast<VATSMenu*>(V::DAT_011db0d4)->bClosing = 1;
+    reinterpret_cast<VATSMenu*>(V::VATSMenu_pVatsMenu)->bClosing = 1;
     Tile* tile = V::Tile_GetMenuByClass(V::VATSMenu_GetClassStatic());
     if (!tile)
     {
-        V::DAT_011f2250.FUN_009c6c30(0, 0);
-        V::DAT_011a3b31 = 0;
+        V::pVATS.NiPoint3Interpolator_CreateObject_2(0, 0);
+        V::bFOVTargetReached = 0;
         return;
     }
-    if (V::DAT_011db0d4)
+    if (V::VATSMenu_pVatsMenu)
     {
-        if (!V::DAT_011db124.FUN_008256d0())
-            V::DAT_011db124.FUN_00470470();
-        V::InterfaceManager_GetSingleton()->UpdateActivatePick();
+        if (!V::VATSMenu_Destructibles_View.FUN_008256d0())
+            V::VATSMenu_Destructibles_View.FUN_00470470();
+        V::InterfaceManager_GetSingleton()->InterfaceManager_RefreshActivateREFR();
         V::BSAudio_QInstance()->FUN_00ad8780(256);
-        if (!V::DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
+        if (!V::pSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
         {
-            V::Audio* audioSlot0 = V::BSAudioManager_QInstance_00ad9060();
+            V::Audio* audioSlot0 = V::BSAudioManager_QInstance_2();
             BSSoundHandle soundSlot0;
-            if (V::DAT_011db150.FUN_008256d0())
-                soundSlot0 = audioSlot0->ResolveAudioHandle(V::DAT_01077d84, 289);
+            if (V::VATSMenu_xTargetList.FUN_008256d0())
+                soundSlot0 = audioSlot0->BSAudioManager_GetSoundHandleByName(V::DAT_01077d84, 289);
             else
-                soundSlot0 = audioSlot0->ResolveAudioHandle(V::DAT_01077d78, 289);
+                soundSlot0 = audioSlot0->BSAudioManager_GetSoundHandleByName(V::DAT_01077d78, 289);
             soundSlot0.Play(0);
         }
-        tile->FUN_00700320(6002, 1);
-        V::DAT_011db0d4->LoadMenuData();
+        tile->Tile_Set_2(6002, 1);
+        V::VATSMenu_pVatsMenu->LoadMenuData();
     }
-    if (V::DAT_011f2250.FUN_005ae380())
+    if (V::pVATS.FUN_005ae380())
     {
-        V::Audio* audioSlot0 = V::BSAudioManager_QInstance_00ad9060();
+        V::Audio* audioSlot0 = V::BSAudioManager_QInstance_2();
         BSSoundHandle soundSlot0;
-        soundSlot0 = audioSlot0->ResolveAudioHandle(V::DAT_01077d6c, 289);
+        soundSlot0 = audioSlot0->BSAudioManager_GetSoundHandleByName(V::DAT_01077d6c, 289);
         soundSlot0.Play(0);
-        float chanceASlot14 = *V::DAT_011ce32c.Setting_Float_00403e20();
-        float chanceBSlot0 = *V::DAT_011ce738.Setting_Float_00403e20();
-        V::FUN_005e58f0(67, V::DAT_011dea3c, &chanceASlot14);
-        V::FUN_005e58f0(67, V::DAT_011dea3c, &chanceBSlot0);
-        if (V::DAT_011f21e8 && V::DAT_011f21cc && V::DAT_011f21cc->IsActor() && !V::DAT_011f21cc->GetEssential() &&
-            chanceBSlot0 >= V::FUN_00476b70(0.0f, 1.0f))
+        float chanceASlot14 = *V::fVATSFortuneOdds.Setting_Float_2();
+        float chanceBSlot0 = *V::DAT_011ce738.Setting_Float_2();
+        V::BGSEntryPoint_HandleEntryPoint(67, V::crt_pPlayer, &chanceASlot14);
+        V::BGSEntryPoint_HandleEntryPoint(67, V::crt_pPlayer, &chanceBSlot0);
+        if (V::pStranger && V::pVATSTarget && V::pVATSTarget->IsActor() && !V::pVATSTarget->GetEssential() &&
+            chanceBSlot0 >= V::RandomFloat_2(0.0f, 1.0f))
         {
-            void* perk = V::FUN_0058db10(8);
-            if (perk && !V::DAT_011f21cc->Actor_IsInFaction(perk))
+            void* perk = V::BGSDefaultObjectManager_GetDefaultObject(8);
+            if (perk && !V::pVATSTarget->Actor_IsInFaction(perk))
             {
                 V::Request* action = new V::Request();
                 action->action = 25;
                 action->mode = 5;
                 action->type = 3;
                 action->flag6 = 1;
-                action->actor = V::DAT_011f21cc;
+                action->actor = V::pVATSTarget;
                 action->flag4 = 1;
-                V::DAT_011f2250.VATS_QueueAction(action);
-                V::DAT_011f21e8->Alert(reinterpret_cast<PlayerCharacter*>(V::DAT_011f21cc), 0, 1, 1, 0, 0, 1, 0);
+                V::pVATS.VATS_QueueAction(action);
+                V::pStranger->Alert(reinterpret_cast<PlayerCharacter*>(V::pVATSTarget), 0, 1, 1, 0, 0, 1, 0);
             }
         }
-        if (V::DAT_011f21ec && V::DAT_011f21cc && V::DAT_011f21cc->IsActor() && !V::DAT_011f21cc->GetEssential() &&
-            chanceASlot14 >= V::FUN_00476b70(0.0f, 1.0f))
+        if (V::pMissFortune && V::pVATSTarget && V::pVATSTarget->IsActor() && !V::pVATSTarget->GetEssential() &&
+            chanceASlot14 >= V::RandomFloat_2(0.0f, 1.0f))
         {
             V::Request* action = new V::Request();
             action->action = 25;
             action->mode = 5;
             action->type = 3;
             action->flag24 = 1;
-            action->actor = V::DAT_011f21cc;
+            action->actor = V::pVATSTarget;
             action->flag4 = 1;
-            V::DAT_011f2250.VATS_QueueAction(action);
-            V::DAT_011f21ec->Alert(reinterpret_cast<PlayerCharacter*>(V::DAT_011f21cc), 0, 1, 1, 0, 0, 1, 0);
+            V::pVATS.VATS_QueueAction(action);
+            V::pMissFortune->Alert(reinterpret_cast<PlayerCharacter*>(V::pVATSTarget), 0, 1, 1, 0, 0, 1, 0);
         }
-        V::DAT_011f2250.FUN_009c6c30(4, 0);
+        V::pVATS.NiPoint3Interpolator_CreateObject_2(4, 0);
     }
     else
     {
-        V::DAT_011f2250.FUN_009c6c30(0, 0);
-        V::DAT_011a3b31 = 0;
-        if (V::DAT_011f21e8)
+        V::pVATS.NiPoint3Interpolator_CreateObject_2(0, 0);
+        V::bFOVTargetReached = 0;
+        if (V::pStranger)
         {
-            delete V::DAT_011f21e8;
-            V::DAT_011f21e8 = 0;
+            delete V::pStranger;
+            V::pStranger = 0;
         }
-        if (V::DAT_011f21ec)
+        if (V::pMissFortune)
         {
-            delete V::DAT_011f21ec;
-            V::DAT_011f21ec = 0;
+            delete V::pMissFortune;
+            V::pMissFortune = 0;
         }
     }
     V::Interface_GetVATSEffect()->FOVATSEffectManager_SetTarget(0, -1, 0);
     V::Interface_GetVATSEffect()->FOVATSEffectManager_ClearMultiTargets();
-    V::DAT_011db0cd = 0;
+    V::bcancelVATS = 0;
 }
 
 namespace fnv_007ec3a0 {
@@ -3281,7 +3283,7 @@ struct Actor85
     virtual void v62();
     virtual void v63();
     virtual bool IsActor();
-    Process85* FUN_008d8520();
+    Process85* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct Process85
 {
@@ -3503,9 +3505,9 @@ struct Menu85
     int VATSMenu_GetActorValueFromBodyPart(int);
     float CalculateProbableEnemyHealth();
 };
-extern Actor85* DAT_011db0d0;
-extern Actor85* DAT_011dea3c;
-extern int DAT_011a0b70;
+extern Actor85* pLastVATSTarget; // src: XBOX_RETAIL_PDB 0x830739c4 (confidence: medium) (old: DAT_011db0d0)
+extern Actor85* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern int eLastVATSTargetLimb; // src: XBOX_RETAIL_PDB 0x83025a78 (confidence: medium) (old: DAT_011a0b70)
 struct Audio85
 {
     BSSoundHandle BSAudio_GetSoundHandleByEditorName(const char*, int);
@@ -3519,72 +3521,73 @@ struct Highlight85
 Highlight85* Interface_GetVATSEffect();
 // Refreshes the VATS target highlight and damage for the current target part, playing a select sound and updating the highlighted actor and part globals.
 // @fnv 0x007ec3a0
+// src: XBOX_RETAIL_PDB 0x825ab040
 // pdb: VATSMenu::ShowTargetLimb | VATSMenu.obj | retail, string-set bridge, high
 // pdb params: abForceShow
 // pdb locals: ptargetList, pweapon, pweaponItem, pactor, psoundHand, piter
-void UpdateVatsTargetHighlight(bool abForceShow)
+void VATSMenu_ShowTargetLimb(bool abForceShow)
 {
-    if (((Menu85*)DAT_011db0d4))
+    if (((Menu85*)VATSMenu_pVatsMenu))
     {
-        TargetList85* target13 = ((Menu85*)DAT_011db0d4)->FindListEntryForTarget(((Actor85*)DAT_011f21cc));
-        if (abForceShow || (((Mode85*)&DAT_011f2250)->FUN_0044ddc0() == 2 &&
-                      (((Menu85*)DAT_011db0d4)->VATSMenu_GetActorValueFromBodyPart(DAT_011a0b70) !=
-                           ((Menu85*)DAT_011db0d4)->VATSMenu_GetActorValueFromBodyPart(((Menu85*)DAT_011db0d4)->current->part) ||
-                       DAT_011db0d0 != ((Actor85*)DAT_011f21cc))))
+        TargetList85* target13 = ((Menu85*)VATSMenu_pVatsMenu)->FindListEntryForTarget(((Actor85*)pVATSTarget));
+        if (abForceShow || (((Mode85*)&pVATS)->FUN_0044ddc0() == 2 &&
+                      (((Menu85*)VATSMenu_pVatsMenu)->VATSMenu_GetActorValueFromBodyPart(eLastVATSTargetLimb) !=
+                           ((Menu85*)VATSMenu_pVatsMenu)->VATSMenu_GetActorValueFromBodyPart(((Menu85*)VATSMenu_pVatsMenu)->current->part) ||
+                       pLastVATSTarget != ((Actor85*)pVATSTarget))))
         {
-            if (!abForceShow && DAT_011db0d0 == ((Actor85*)DAT_011f21cc) && !DAT_011dea3c->FUN_008d8520()->Busy())
+            if (!abForceShow && pLastVATSTarget == ((Actor85*)pVATSTarget) && !crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->Busy())
             {
                 BSSoundHandle sound;
                 sound = BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("UIVATSSelectTargetPart", 289);
                 sound.Play(0);
             }
-            ((Menu85*)DAT_011db0d4)->damage = ((Menu85*)DAT_011db0d4)->CalculateProbableEnemyHealth();
+            ((Menu85*)VATSMenu_pVatsMenu)->damage = ((Menu85*)VATSMenu_pVatsMenu)->CalculateProbableEnemyHealth();
             Actor85* actor4 = 0;
             if (target13 && *target13->FUN_006815c0() && (*target13->FUN_006815c0())->actor->IsActor())
                 actor4 = (*target13->FUN_006815c0())->actor;
-            Item85* item6 = DAT_011dea3c->FUN_008d8520()->Weapon();
+            Item85* item6 = crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->Weapon();
             Weapon85* weapon6 = item6 ? item6->FUN_0044ddc0() : 0;
-            if (target13 && ((*target13->FUN_006815c0())->type == 2 || DAT_011dea3c->FUN_008d8520()->Busy() ||
+            if (target13 && ((*target13->FUN_006815c0())->type == 2 || crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->Busy() ||
                              !weapon6 || weapon6->TESObjectWEAP_IsMeleeWeapon()))
             {
                 if (abForceShow ||
-                    (((Mode85*)&DAT_011f2250)->FUN_0044ddc0() == 2 && DAT_011db0d0 != ((Actor85*)DAT_011f21cc)))
+                    (((Mode85*)&pVATS)->FUN_0044ddc0() == 2 && pLastVATSTarget != ((Actor85*)pVATSTarget)))
                 {
-                    if (((Mode85*)&DAT_011f2250)->FUN_0044ddc0() == 3)
+                    if (((Mode85*)&pVATS)->FUN_0044ddc0() == 3)
                         Interface_GetVATSEffect()->FOVATSEffectManager_SetTarget((*target13->FUN_006815c0())->actor,
-                                                     ((Menu85*)DAT_011db0d4)->current->part, 1);
+                                                     ((Menu85*)VATSMenu_pVatsMenu)->current->part, 1);
                     else
                         Interface_GetVATSEffect()->FOVATSEffectManager_SetTarget((*target13->FUN_006815c0())->actor, 15, 0);
-                    DAT_011db0d0 = (*target13->FUN_006815c0())->actor;
+                    pLastVATSTarget = (*target13->FUN_006815c0())->actor;
                 }
-                DAT_011a0b70 = ((Menu85*)DAT_011db0d4)->current->part;
+                eLastVATSTargetLimb = ((Menu85*)VATSMenu_pVatsMenu)->current->part;
             }
-            else if (actor4 && actor4->FUN_008d8520())
+            else if (actor4 && actor4->BSShaderNoLightingProperty_GetBaseTexture())
             {
-                if (!((Menu85*)DAT_011db0d4)->current->flag && ((Mode85*)&DAT_011f2250)->FUN_0044ddc0() == 3)
-                    Interface_GetVATSEffect()->FOVATSEffectManager_SetTarget(((Actor85*)DAT_011f21cc), ((Menu85*)DAT_011db0d4)->current->part, 1);
+                if (!((Menu85*)VATSMenu_pVatsMenu)->current->flag && ((Mode85*)&pVATS)->FUN_0044ddc0() == 3)
+                    Interface_GetVATSEffect()->FOVATSEffectManager_SetTarget(((Actor85*)pVATSTarget), ((Menu85*)VATSMenu_pVatsMenu)->current->part, 1);
                 else
-                    Interface_GetVATSEffect()->FOVATSEffectManager_SetTarget(((Actor85*)DAT_011f21cc), ((Menu85*)DAT_011db0d4)->current->part, 0);
+                    Interface_GetVATSEffect()->FOVATSEffectManager_SetTarget(((Actor85*)pVATSTarget), ((Menu85*)VATSMenu_pVatsMenu)->current->part, 0);
                 LimbList85* limb =
-                    &(*((Menu85*)DAT_011db0d4)->FindListEntryForTarget(((Actor85*)DAT_011f21cc))->FUN_006815c0())
+                    &(*((Menu85*)VATSMenu_pVatsMenu)->FindListEntryForTarget(((Actor85*)pVATSTarget))->FUN_006815c0())
                          ->limbs;
                 while (limb && !limb->FUN_008256d0())
                 {
-                    if (((Menu85*)DAT_011db0d4)->VATSMenu_GetActorValueFromBodyPart((*limb->FUN_006815c0())->part) ==
-                            ((Menu85*)DAT_011db0d4)->VATSMenu_GetActorValueFromBodyPart(((Menu85*)DAT_011db0d4)->current->part) &&
-                        *limb->FUN_006815c0() != ((Menu85*)DAT_011db0d4)->current)
+                    if (((Menu85*)VATSMenu_pVatsMenu)->VATSMenu_GetActorValueFromBodyPart((*limb->FUN_006815c0())->part) ==
+                            ((Menu85*)VATSMenu_pVatsMenu)->VATSMenu_GetActorValueFromBodyPart(((Menu85*)VATSMenu_pVatsMenu)->current->part) &&
+                        *limb->FUN_006815c0() != ((Menu85*)VATSMenu_pVatsMenu)->current)
                         Interface_GetVATSEffect()->AppendValue((*limb->FUN_006815c0())->part);
                     limb = limb->FUN_00726070();
                 }
-                DAT_011a0b70 = ((Menu85*)DAT_011db0d4)->current->part;
-                DAT_011db0d0 = ((Actor85*)DAT_011f21cc);
+                eLastVATSTargetLimb = ((Menu85*)VATSMenu_pVatsMenu)->current->part;
+                pLastVATSTarget = ((Actor85*)pVATSTarget);
             }
         }
     }
 }
 }  // namespace fnv_007ec3a0
 
-extern int DAT_011a59f0;
+extern int eVATSTargetLimb; // src: XBOX_RETAIL_PDB 0x8302dd10 (old: DAT_011a59f0)
 struct InputProcessX;
 struct RefX
 {
@@ -3986,11 +3989,11 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
     if (_FUN_004b71d0() && !targetStick)
         return;
     ItemsX* weapon;
-    TargetsX* target4 = reinterpret_cast<TargetsX*>(&g_011db150);
+    TargetsX* target4 = reinterpret_cast<TargetsX*>(&VATSMenu_xTargetList_View);
     switch (aiID)
     {
     case 2:
-        if (reinterpret_cast<TargetsX*>(&g_011db150)->GetSize() <= 1)
+        if (reinterpret_cast<TargetsX*>(&VATSMenu_xTargetList_View)->GetSize() <= 1)
         {
             sound7 = InputAudioX::GetSingleton()->GetSoundHandleByEditorID("UIVATSEnterFail", 0x121);
             sound7.Play(false);
@@ -3998,7 +4001,7 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
         }
         sound7 = InputAudioX::GetSingleton()->GetSoundHandleByEditorID("UIVATSSelectTarget", 0x121);
         sound7.Play(false);
-        target4 = reinterpret_cast<TargetsX*>(&g_011db150);
+        target4 = reinterpret_cast<TargetsX*>(&VATSMenu_xTargetList_View);
         while (target4 && !target4->FUN_008256d0())
         {
             weapon = &(*target4->FUN_006815c0())->items;
@@ -4010,7 +4013,7 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
             }
             target4 = target4->FUN_00726070();
         }
-        target4 = reinterpret_cast<TargetsX*>(&g_011db150);
+        target4 = reinterpret_cast<TargetsX*>(&VATSMenu_xTargetList_View);
         while (target4)
         {
             if ((*target4->FUN_006815c0())->ref && (*target4->FUN_006815c0())->ref->v116() && target4->FUN_00726070() &&
@@ -4020,9 +4023,9 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
                 ItemsX* items = &(*target4->FUN_006815c0())->items;
                 ItemsX* found = FindListEntryByValue(0x1a);
                 if ((*target4->FUN_006815c0())->type == 1 && found)
-                    reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->current = *found->FUN_006815c0();
+                    reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->current = *found->FUN_006815c0();
                 else
-                    reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->current = *items->FUN_006815c0();
+                    reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->current = *items->FUN_006815c0();
                 break;
             }
             else if (!target4->FUN_00726070())
@@ -4030,9 +4033,9 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
                 selectedTarget = (*target4->FUN_006815c0())->ref;
                 ItemsX* found = FindListEntryByValue(0x1a);
                 if ((*target4->FUN_006815c0())->type == 1 && found)
-                    reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->current = *found->FUN_006815c0();
+                    reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->current = *found->FUN_006815c0();
                 else
-                    reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->current = *(*target4->FUN_006815c0())->items.FUN_006815c0();
+                    reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->current = *(*target4->FUN_006815c0())->items.FUN_006815c0();
             }
             target4 = target4->FUN_00726070();
         }
@@ -4051,7 +4054,7 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
             VATSMenu_BuildMetersForTarget(FindListEntryForTarget(selectedTarget));
         break;
     case 3:
-        if (reinterpret_cast<TargetsX*>(&g_011db150)->GetSize() <= 1)
+        if (reinterpret_cast<TargetsX*>(&VATSMenu_xTargetList_View)->GetSize() <= 1)
         {
             sound7 = InputAudioX::GetSingleton()->GetSoundHandleByEditorID("UIVATSEnterFail", 0x121);
             sound7.Play(false);
@@ -4059,7 +4062,7 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
         }
         sound7 = InputAudioX::GetSingleton()->GetSoundHandleByEditorID("UIVATSSelectTarget", 0x121);
         sound7.Play(false);
-        target4 = reinterpret_cast<TargetsX*>(&g_011db150);
+        target4 = reinterpret_cast<TargetsX*>(&VATSMenu_xTargetList_View);
         while (target4 && !target4->FUN_008256d0())
         {
             weapon = &(*target4->FUN_006815c0())->items;
@@ -4071,7 +4074,7 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
             }
             target4 = target4->FUN_00726070();
         }
-        target4 = reinterpret_cast<TargetsX*>(&g_011db150);
+        target4 = reinterpret_cast<TargetsX*>(&VATSMenu_xTargetList_View);
         while (target4)
         {
             if (selectedTarget == (*target4->FUN_006815c0())->ref)
@@ -4083,20 +4086,20 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
                     ItemsX* items = &(*target4->FUN_00726070()->FUN_006815c0())->items;
                     ItemsX* found = FindListEntryByValue(0x1a);
                     if ((*target4->FUN_006815c0())->type == 1 && found)
-                        reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->current = *found->FUN_006815c0();
+                        reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->current = *found->FUN_006815c0();
                     else
-                        reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->current = *items->FUN_006815c0();
+                        reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->current = *items->FUN_006815c0();
                     break;
                 }
                 else
                 {
-                    selectedTarget = (*reinterpret_cast<TargetsX*>(&g_011db150)->FUN_006815c0())->ref;
+                    selectedTarget = (*reinterpret_cast<TargetsX*>(&VATSMenu_xTargetList_View)->FUN_006815c0())->ref;
                     ItemsX* found = FindListEntryByValue(0x1a);
                     if ((*target4->FUN_006815c0())->type == 1 && found)
-                        reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->current = *found->FUN_006815c0();
+                        reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->current = *found->FUN_006815c0();
                     else
-                        reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->current =
-                            *(*reinterpret_cast<TargetsX*>(&g_011db150)->FUN_006815c0())->items.FUN_006815c0();
+                        reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->current =
+                            *(*reinterpret_cast<TargetsX*>(&VATSMenu_xTargetList_View)->FUN_006815c0())->items.FUN_006815c0();
                 }
             }
             target4 = target4->FUN_00726070();
@@ -4128,25 +4131,25 @@ void VatsKeyboardState::HandleInput(int aiID, int apTarget)
             DAT_011db0b3 = true;
         break;
     case 5:
-        if (!closing && reinterpret_cast<VatsX*>(&DAT_011f2250)->FUN_0044ddc0() == 2 && heading)
+        if (!closing && reinterpret_cast<VatsX*>(&pVATS)->FUN_0044ddc0() == 2 && heading)
         {
             VATSMenu_UpdateQueuedActionList(0, 0, 0);
-            reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->damage = reinterpret_cast<VatsKeyboardState*>(DAT_011db0d4)->CalculateProbableEnemyHealth();
+            reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->damage = reinterpret_cast<VatsKeyboardState*>(VATSMenu_pVatsMenu)->CalculateProbableEnemyHealth();
         }
         break;
     }
     if (selectedTarget && selectedTarget->v64())
-        DAT_011a59f0 = 25;
+        eVATSTargetLimb = 25;
     VATSMenu_SetupSpecialAttackButtons(flags);
     VATSMenu_SetTargetLimb();
-    if (reinterpret_cast<VatsX*>(&DAT_011f2250)->VATS_GetVATSLight() && selectedTarget)
-        reinterpret_cast<VatsX*>(&DAT_011f2250)->UpdateVATSLight(selectedTarget);
+    if (reinterpret_cast<VatsX*>(&pVATS)->VATS_GetVATSLight() && selectedTarget)
+        reinterpret_cast<VatsX*>(&pVATS)->UpdateVATSLight(selectedTarget);
 }
 
 namespace std {
 float abs(float);
 }
-float GetAngleBetweenPoints(const NiPoint3&, const NiPoint3&);
+float HUDMainMenu_HeadingBetweenLocations(const NiPoint3&, const NiPoint3&);
 
 struct SortRef
 {
@@ -4339,8 +4342,8 @@ int __cdecl VATSMenu_SortAngle(const void* apObject1, const void* apObject2)
 {
     NiPoint3 kPlayerPosition = *reinterpret_cast<NiPoint3*>(((SortRef*)_g_thePlayer)->GetPos());
     float fPlayerRot = ((SortRef*)_g_thePlayer)->GetCurrentTargetDistance(0) * 57.2957763671875;
-    float fHeadingToA = GetAngleBetweenPoints(reinterpret_cast<const NiPoint3&>(kPlayerPosition), *(*(SortRef**)apObject1)->GetPos());
-    float fHeadingToB = GetAngleBetweenPoints(reinterpret_cast<const NiPoint3&>(kPlayerPosition), *(*(SortRef**)apObject2)->GetPos());
+    float fHeadingToA = HUDMainMenu_HeadingBetweenLocations(reinterpret_cast<const NiPoint3&>(kPlayerPosition), *(*(SortRef**)apObject1)->GetPos());
+    float fHeadingToB = HUDMainMenu_HeadingBetweenLocations(reinterpret_cast<const NiPoint3&>(kPlayerPosition), *(*(SortRef**)apObject2)->GetPos());
     float fDifference = std::abs(fPlayerRot - fHeadingToA);
     fHeadingToA = std::abs((float)(fDifference > 180.0 ? 360.0 - fDifference : fDifference));
     fDifference = std::abs(fPlayerRot - fHeadingToB);
@@ -4365,7 +4368,7 @@ struct VisCamera
 };
 struct VisCameraNode
 {
-    VisCamera* FUN_006629f0();
+    VisCamera* BSFaceGenNiNode_GetAnimationData();
 };
 VisCameraNode* __cdecl VisGetCameraNode();
 
@@ -4400,17 +4403,18 @@ struct VisList
 };
 extern int g_iVisListID;
 
-struct FUN_007f05b0_Menu
+struct VATSMenu_View2 // src: XBOX_RETAIL_PDB 0x825a79c0 (old: FUN_007f05b0_Menu)
 {
     VisList* FindListEntryForTarget(int aiID);
-    bool HasVisibleMarkerOnScreen();
+    bool VATSMenu_LimbAppeared();
 };
 
 // Walks the marker list, projecting each non-hidden marker's position to screen space and returning true if any lands inside the viewport.
 // @fnv 0x007f05b0
+// src: XBOX_RETAIL_PDB 0x825a79c0
 // pdb: VATSMenu::LimbAppeared | VATSMenu.obj | debug, object-file gap fill, medium
 // pdb locals: ptargetList, ppartsList, bonScreen, targetPoint, x, y
-bool FUN_007f05b0_Menu::HasVisibleMarkerOnScreen()
+bool VATSMenu_View2::VATSMenu_LimbAppeared()
 {
     VisList* pList;
     VisNode* pNode5;
@@ -4424,7 +4428,7 @@ bool FUN_007f05b0_Menu::HasVisibleMarkerOnScreen()
             VisPoint3 kPos2 = pNode5->FUN_006815c0()->kPos;
             float fX2 = 0.0f;
             float fY3 = 0.0f;
-            VisGetCameraNode()->FUN_006629f0()->ProjectToScreen(kPos2, fX2, fY3, 1e-05f);
+            VisGetCameraNode()->BSFaceGenNiNode_GetAnimationData()->ProjectToScreen(kPos2, fX2, fY3, 1e-05f);
             bool bProjectedOnScreen = (!(fX2 <= 0.0) && !(fY3 <= 0.0) && !(fX2 >= 1.0) && !(fY3 >= 1.0)) ? true : false;
             if (bProjectedOnScreen)
                 return true;
@@ -4582,7 +4586,7 @@ struct ProcX
 
 struct InterpX
 {
-    void FUN_009c6c30(int, bool);
+    void NiPoint3Interpolator_CreateObject_2(int, bool);
 };
 struct TimeG
 {
@@ -4596,15 +4600,15 @@ struct Owner7
     char padFA[0x100 - 0xfa];
     LimbX* m_pTargetChance;
     TargetEntryList* FindListEntryForTarget(void*);
-    bool HasVisibleMarkerOnScreen();
+    bool VATSMenu_LimbAppeared();
     void* VATSMenu_GetActorValueFromBodyPart(int);
     void UpdateLimbTiles();
     void UpdateLimbHighlight();
 };
-extern Actor* DAT_011dea3c;
-extern int DAT_011f2250;
-extern TimeG DAT_011f6394;
-extern unsigned char DAT_011db0ce;
+extern Actor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern int pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
+extern TimeG appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
+extern unsigned char VATSMenu_bIsARescan; // src: XBOX_RETAIL_PDB 0x830739c9 (old: DAT_011db0ce)
 extern int DAT_011db0dc;
 extern const char str_01077df4[];
 extern const char str_01077de8[];
@@ -4622,10 +4626,10 @@ void Owner7::UpdateLimbHighlight()
     static int sBrightness = Tile_AddUserTrait(str_010734b8, -1);
     TargetEntryList* node7;
     TargetEntryList* list6;
-    list6 = FindListEntryForTarget(DAT_011f21cc);
+    list6 = FindListEntryForTarget(pVATSTarget);
     node7 = (TargetEntryList*)((char*)(*list6->FUN_006815c0()) + 8);
-    if (((FormX*)&DAT_011f2250)->FUN_0044ddc0() == 1 || ((FormX*)&DAT_011f2250)->FUN_0044ddc0() == 3 ||
-        (((FormX*)&DAT_011f2250)->FUN_0044ddc0() == 2 && !bF8))
+    if (((FormX*)&pVATS)->FUN_0044ddc0() == 1 || ((FormX*)&pVATS)->FUN_0044ddc0() == 3 ||
+        (((FormX*)&pVATS)->FUN_0044ddc0() == 2 && !bF8))
     {
         while (node7 != 0 && !node7->FUN_008256d0())
         {
@@ -4643,12 +4647,12 @@ void Owner7::UpdateLimbHighlight()
     {
         TargetEntryList* savedNodeA;
         FormX* formTmp;
-        formTmp = reinterpret_cast<ProcX*>(DAT_011dea3c->FUN_008d8520())->vt148();
+        formTmp = reinterpret_cast<ProcX*>(crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture())->vt148();
         unsigned int typeC5;
         typeC5 = formTmp ? formTmp->FUN_0044ddc0() : 0;
         bool flag4;
         flag4 = false;
-        if (((VTarget*)*list6->FUN_006815c0())->f04 == 2 || reinterpret_cast<ProcX*>(DAT_011dea3c->FUN_008d8520())->vt1a8() || typeC5 == 0 ||
+        if (((VTarget*)*list6->FUN_006815c0())->f04 == 2 || reinterpret_cast<ProcX*>(crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture())->vt1a8() || typeC5 == 0 ||
             ((FormX*)typeC5)->TESObjectWEAP_IsMeleeWeapon())
         {
             flag4 = true;
@@ -4656,16 +4660,16 @@ void Owner7::UpdateLimbHighlight()
         savedNodeA = 0;
         while (!flag4 && node7 != 0 && !node7->FUN_008256d0())
         {
-            if (HasVisibleMarkerOnScreen() ||
+            if (VATSMenu_LimbAppeared() ||
                 (((ChanceX*)*node7->FUN_006815c0())->b2d == 0 && ((ChanceX*)*node7->FUN_006815c0())->b2c != 0 &&
                  ((ChanceX*)*node7->FUN_006815c0())->b2f != 0))
             {
-                DAT_011db0ce = 1;
+                VATSMenu_bIsARescan = 1;
                 ((VTarget*)*list6->FUN_006815c0())->b10 = 0;
-                if (((FormX*)&DAT_011f2250)->FUN_0044ddc0() != 3)
+                if (((FormX*)&pVATS)->FUN_0044ddc0() != 3)
                 {
-                    ((InterpX*)&DAT_011f2250)->FUN_009c6c30(3, false);
-                    DAT_011db0dc = DAT_011f6394.FUN_00825c00();
+                    ((InterpX*)&pVATS)->NiPoint3Interpolator_CreateObject_2(3, false);
+                    DAT_011db0dc = appTimer.FUN_00825c00();
                 }
                 return;
             }
@@ -4682,10 +4686,10 @@ void Owner7::UpdateLimbHighlight()
             {
                 ((ChanceX*)*node7->FUN_006815c0())->b2f = 0;
                 FormX* formC3;
-                formC3 = reinterpret_cast<ProcX*>(DAT_011dea3c->FUN_008d8520())->vt148();
+                formC3 = reinterpret_cast<ProcX*>(crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture())->vt148();
                 unsigned int typeC4;
                 typeC4 = formC3 ? formC3->FUN_0044ddc0() : 0;
-                if (reinterpret_cast<ProcX*>(DAT_011dea3c->FUN_008d8520())->vt1a8() || typeC4 == 0 || ((FormX*)typeC4)->TESObjectWEAP_IsMeleeWeapon())
+                if (reinterpret_cast<ProcX*>(crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture())->vt1a8() || typeC4 == 0 || ((FormX*)typeC4)->TESObjectWEAP_IsMeleeWeapon())
                 {
                     if ((savedNodeA != 0 && node7 == savedNodeA) || (savedNodeA == 0 && node7->FUN_00726070() == 0))
                     {
@@ -4728,10 +4732,10 @@ void Owner7::UpdateLimbHighlight()
             }
         advance:
             ((ChanceX*)*node7->FUN_006815c0())
-                ->tile->FUN_00700320(
+                ->tile->Tile_Set_2(
                     sLimbNameVisible,
-                    (int)((Owner7*)DAT_011db0d4)->VATSMenu_GetActorValueFromBodyPart(((Owner7*)DAT_011db0d4)->m_pTargetChance->f20) ==
-                            (int)((Owner7*)DAT_011db0d4)->VATSMenu_GetActorValueFromBodyPart(((ChanceX*)*node7->FUN_006815c0())->f20)
+                    (int)((Owner7*)VATSMenu_pVatsMenu)->VATSMenu_GetActorValueFromBodyPart(((Owner7*)VATSMenu_pVatsMenu)->m_pTargetChance->f20) ==
+                            (int)((Owner7*)VATSMenu_pVatsMenu)->VATSMenu_GetActorValueFromBodyPart(((ChanceX*)*node7->FUN_006815c0())->f20)
                         ? 1
                         : 0);
             node7 = node7->FUN_00726070();
@@ -4793,7 +4797,7 @@ void VATSMenu::SetMeterChance()
     int count7;
     ChanceX* pOtherItem;
 
-    targets_2 = this->FindListEntryForTarget(xDAT_011f21cc);
+    targets_2 = this->FindListEntryForTarget(pVATSTarget_View);
     target4 = targets_2->GetItem();
     node_ = &target4->kLimbs;
     while (node_ && !node_->IsEmpty())
@@ -4821,7 +4825,7 @@ void VATSMenu::SetMeterChance()
                 {
                     if (((Tile*)pOtherItem->iHitCount) == 0)
                     {
-                        this->BuildMetersForTarget(this->FindListEntryForTarget(xDAT_011f21cc));
+                        this->BuildMetersForTarget(this->FindListEntryForTarget(pVATSTarget_View));
                     }
                     if (pOtherItem != pItem)
                     {
@@ -4838,12 +4842,12 @@ void VATSMenu::SetMeterChance()
                             ((Tile*)pOtherItem->iHitCount)->SetInt(0xfa3, 0);
                         }
                     }
-                    if (((Tile*)pOtherItem->iHitCount)->GetFloat(xFUN_00a00940("_MeterPercent", -1)) <
-                        ((Tile*)pItem->iHitCount)->GetFloat(xFUN_00a00940("_MeterPercent", -1)))
+                    if (((Tile*)pOtherItem->iHitCount)->GetFloat(Tile_AddUserTrait_2("_MeterPercent", -1)) <
+                        ((Tile*)pItem->iHitCount)->GetFloat(Tile_AddUserTrait_2("_MeterPercent", -1)))
                     {
                         ((Tile*)pItem->iHitCount)
-                            ->SetFloat(xFUN_00a00940("_MeterPercent", -1),
-                                       ((Tile*)pOtherItem->iHitCount)->GetFloat(xFUN_00a00940("_MeterPercent", -1)),
+                            ->SetFloat(Tile_AddUserTrait_2("_MeterPercent", -1),
+                                       ((Tile*)pOtherItem->iHitCount)->GetFloat(Tile_AddUserTrait_2("_MeterPercent", -1)),
                                        true);
                     }
                     if (pOtherItem->fHitChance > pItem->fHitChance)
@@ -4857,14 +4861,14 @@ void VATSMenu::SetMeterChance()
         }
 
         count7 =
-            (!((QueueX2*)xDAT_011f2250._ref_006815c0())->IsEmpty() &&
-             ((VATS*)&xDAT_011f2250)->VATS_GetLastAction()->m_iActionValue == this->VATSMenu_GetActorValueFromBodyPart(pItem->m_iActionValue))
+            (!((QueueX2*)pVATS_View._ref_006815c0())->IsEmpty() &&
+             ((VATS*)&pVATS_View)->VATS_GetLastAction()->m_iActionValue == this->VATSMenu_GetActorValueFromBodyPart(pItem->m_iActionValue))
                 ? this->GetConsecutiveMatchCount() + 1
                 : 0;
 
-        if ((reinterpret_cast<WeaponX*>(reinterpret_cast<Actor*>(xDAT_011dea3c)->Actor_GetCurrentWeapon()) == 0 ||
-             xFUN_006450c0(reinterpret_cast<WeaponX*>(reinterpret_cast<Actor*>(xDAT_011dea3c)->Actor_GetCurrentWeapon()))) &&
-            xDAT_011f21cc->IsActor() && ((ActorBaseStandIn*)xDAT_011f21cc->GetActorBase())->sub30.v14())
+        if ((reinterpret_cast<WeaponX*>(reinterpret_cast<Actor*>(g_crt_pPlayer)->Actor_GetCurrentWeapon()) == 0 ||
+             TESObjectWEAP_IsMeleeWeapon_2(reinterpret_cast<WeaponX*>(reinterpret_cast<Actor*>(g_crt_pPlayer)->Actor_GetCurrentWeapon()))) &&
+            pVATSTarget_View->IsActor() && ((ActorBaseStandIn*)pVATSTarget_View->GetActorBase())->sub30.v14())
         {
             sprintf_s(buffer3, 8, "%i%%", 0);
             pItem->fHitChance = 0.0f;
@@ -4875,7 +4879,7 @@ void VATSMenu::SetMeterChance()
             {
                 sprintf_s(
                     buffer3, 8, "%i%%",
-                    xFUN_00647b70(0, MinInt((int)(pItem->fHitChance * 100.0 + *xDAT_011d4210.Int() * count7), 95)));
+                    xFUN_00647b70(0, MinInt((int)(pItem->fHitChance * 100.0 + *iVATSConcentratedFireBonus.Int() * count7), 95)));
             }
             else
             {
@@ -4885,7 +4889,7 @@ void VATSMenu::SetMeterChance()
 
         if (((Tile*)pItem->iHitCount) == 0)
         {
-            this->BuildMetersForTarget(this->FindListEntryForTarget(xDAT_011f21cc));
+            this->BuildMetersForTarget(this->FindListEntryForTarget(pVATSTarget_View));
         }
         ((Tile*)pItem->iHitCount)->Set(0xfc4, buffer3, true);
         node_ = node_->GetNext();
@@ -4899,7 +4903,7 @@ extern double DAT_01012070;
 extern double DAT_01012060;
 extern double DAT_01017a40;
 extern double DAT_01011590;
-extern WeaponX* DAT_011ca278;
+extern WeaponX* pFists; // src: XBOX_RETAIL_PDB 0x8306a35c (old: DAT_011ca278)
 
 struct ListReader1290
 {
@@ -4919,16 +4923,16 @@ struct Weapon1290
     float TESBoundObject_GetBoundSize();
     bool TESObjectWEAP_IsMeleeWeapon();
 };
-struct FUN_006dcd70
+struct PathingLocation_View // src: XBOX_DEBUG_PDB 0x82656368 (old: FUN_006dcd70)
 {
     float m00, m04, m08, m0c, m10, m14, m18, m1c, m20, m24;
-    FUN_006dcd70(ActorX*);
-    ~FUN_006dcd70();
+    PathingLocation_View(ActorX*);
+    ~PathingLocation_View();
 };
 
-struct TempSound1290
+struct EffectSetting_View4 // src: XBOX_DEBUG_PDB 0x824ad488 (old: TempSound1290)
 {
-    void FUN_00407e00(int, bool);
+    void EffectSetting_SetFlag(int, bool);
 };
 
 struct ChanceTarget1290
@@ -4950,10 +4954,10 @@ float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(ActorX*, ActorX*, i
 float __cdecl CombatUtilities_GetWeaponReach(ActorX*, WeaponX*);
 float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner*, ActorX*, WeaponX*, float, float, float, int, int, float, float, float,
                            int);
-bool __cdecl Pathing_ComputeApproximatePathingDistance(FUN_006dcd70*, FUN_006dcd70*, int, float*, int);
-void __cdecl SetContextInfo(TempSound1290*, VATSMenu::TargetCommand*);
-void __cdecl FUN_005e58f0(int, ActorX*, WeaponX*, ActorX*, float*);
-void __cdecl FUN_005e58f0(int, ActorX*, float*);
+bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation_View*, PathingLocation_View*, int, float*, int);
+void __cdecl HitData_InitializeHitData_2(EffectSetting_View4*, VATSMenu::TargetCommand*);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int, ActorX*, WeaponX*, ActorX*, float*);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int, ActorX*, float*);
 
 // Computes the VATS hit chance for the current target, updates the active command and stores the chance on the target.
 // @fnv 0x007f1290
@@ -4965,47 +4969,47 @@ float VATSMenu::CalculateVATSChance(LimbListM* targetNode)
     if (targetNode == 0)
         return kResult;
     ChanceX* target = *reinterpret_cast<fnv_007f1290::ListReader1290*>(targetNode)->FUN_006815c0();
-    BSSimpleList<TargetX*>* kList = FindListEntryForTarget(xDAT_011f21cc);
+    BSSimpleList<TargetX*>* kList = FindListEntryForTarget(pVATSTarget_View);
     TargetX* targetX = *reinterpret_cast<TargetX**>(reinterpret_cast<fnv_007f1290::ListReader1290*>(kList)->FUN_006815c0());
-    FormX* entryB = xDAT_011dea3c->FUN_008d8520()->GetEquippedWeapon();
+    FormX* entryB = g_crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->GetEquippedWeapon();
     WeaponX* otherA = entryB ? entryB->FUN_0044ddc0() : 0;
-    FormX* targetA = xDAT_011f21cc->IsActor() ? xDAT_011f21cc->FUN_008d8520()->GetEquippedWeapon() : 0;
+    FormX* targetA = pVATSTarget_View->IsActor() ? pVATSTarget_View->BSShaderNoLightingProperty_GetBaseTexture()->GetEquippedWeapon() : 0;
     float kScale = targetA ? ((fnv_007f1290::Form1290*)targetA)->ItemChange_GetItemHealth(1) / fnv_007f1290::DAT_01017a40 : 1.0;
     WeaponX* weaponA = targetA ? targetA->FUN_0044ddc0() : 0;
     fnv_007f1290::Effect1290* specialReference = 0;
     ElemX* entry = 0;
-    if (xDAT_011f21cc->IsActor())
+    if (pVATSTarget_View->IsActor())
     {
-        specialReference = (fnv_007f1290::Effect1290*)reinterpret_cast<ActorBaseX*>(reinterpret_cast<Actor*>(xDAT_011f21cc)->GetActorBase())->GetRace();
+        specialReference = (fnv_007f1290::Effect1290*)reinterpret_cast<ActorBaseX*>(reinterpret_cast<Actor*>(pVATSTarget_View)->GetActorBase())->GetRace();
         entry = specialReference->GetValueByIndex(target->m_iActionValue);
     }
     float boundX = 0.0f;  // Effective range.
-    if (otherA && !xDAT_011f21cc)
+    if (otherA && !pVATSTarget_View)
     {
         boundX = ((fnv_007f1290::Weapon1290*)otherA)->TESBoundObject_GetBoundSize() * 2.0f;
     }
     else
     {
-        boundX = reinterpret_cast<Actor*>(xDAT_011f21cc)->GetBoundingRadius() * 2.0f;
+        boundX = reinterpret_cast<Actor*>(pVATSTarget_View)->GetBoundingRadius() * 2.0f;
     }
     if (boundX < fnv_007f1290::DAT_01012070)
         boundX = fnv_007f1290::DAT_0101e704;
     kResult = fnv_007f1290::CombatFormulas_GetVATSChanceToHit(
-        xDAT_011dea3c ? &xDAT_011dea3c->kAVOwner : 0, xDAT_011f21cc, otherA, kScale,
-        fnv_007f1290::CombatUtilities_GetWeaponReach(xDAT_011dea3c, otherA), otherA ? ((fnv_007f1290::Actor1290*)xDAT_011dea3c)->Actor_GetGunSkill(3) : 1.0f,
+        g_crt_pPlayer ? &g_crt_pPlayer->kAVOwner : 0, pVATSTarget_View, otherA, kScale,
+        fnv_007f1290::CombatUtilities_GetWeaponReach(g_crt_pPlayer, otherA), otherA ? ((fnv_007f1290::Actor1290*)g_crt_pPlayer)->Actor_GetGunSkill(3) : 1.0f,
         ((fnv_007f1290::TargetMode1290*)targetX)->mode != 2 ? (int)entry : 0,
         ((fnv_007f1290::TargetMode1290*)targetX)->mode != 2 ? (int)weaponA : 0, ((fnv_007f1290::ChanceTarget1290*)target)->weight,
-        fnv_007f1290::CombatUtilities_GetDistanceBetweenFacingActors(xDAT_011dea3c, xDAT_011f21cc, 0), boundX, 0);
+        fnv_007f1290::CombatUtilities_GetDistanceBetweenFacingActors(g_crt_pPlayer, pVATSTarget_View, 0), boundX, 0);
     bool invalidX = false;
     if (!otherA || ((fnv_007f1290::Weapon1290*)otherA)->TESObjectWEAP_IsMeleeWeapon())
     {
-        fnv_007f1290::FUN_006dcd70 pointB(xDAT_011dea3c);
-        fnv_007f1290::FUN_006dcd70 origin(xDAT_011f21cc);
+        fnv_007f1290::PathingLocation_View pointB(g_crt_pPlayer);
+        fnv_007f1290::PathingLocation_View origin(pVATSTarget_View);
         float minimum = fnv_007f1290::DAT_01016970;
         if (!fnv_007f1290::Pathing_ComputeApproximatePathingDistance(&pointB, &origin, 0, &minimum, 0))
             minimum = fnv_007f1290::DAT_01016970;
-        float valueX = ((NiPoint3*)((C7F0500Ref*)xDAT_011dea3c)->GetPos())
-                           ->SubtractIntoVector(*(NiPoint3*)((C7F0500Ref*)xDAT_011f21cc)->GetPos())
+        float valueX = ((NiPoint3*)((C7F0500Ref*)g_crt_pPlayer)->GetPos())
+                           ->SubtractIntoVector(*(NiPoint3*)((C7F0500Ref*)pVATSTarget_View)->GetPos())
                            .FUN_00457990();
         if (valueX * fnv_007f1290::DAT_01011590 < minimum)
             invalidX = true;
@@ -5015,12 +5019,12 @@ float VATSMenu::CalculateVATSChance(LimbListM* targetNode)
     bDataInTemporaryVATSCommand = true;
     pTemporaryVATSCommand.VATS_COMMAND_Initialize();
     pTemporaryVATSCommand.m_iActionValue = entry ? entry->GetByte63() : -1;
-    pTemporaryVATSCommand.pTarget = reinterpret_cast<TESObjectREFR*>(xDAT_011f21cc);
+    pTemporaryVATSCommand.pTarget = reinterpret_cast<TESObjectREFR*>(pVATSTarget_View);
     pTemporaryVATSCommand.bSuccess = true;
-    reinterpret_cast<fnv_007f1290::TempSound1290*>(pTemporaryVATSCommand.m_pActionObject)->FUN_00407e00(0x800, true);
-    fnv_007f1290::SetContextInfo(reinterpret_cast<fnv_007f1290::TempSound1290*>(pTemporaryVATSCommand.m_pActionObject), &pTemporaryVATSCommand);
-    fnv_007f1290::FUN_005e58f0(8, xDAT_011dea3c, otherA ? otherA : fnv_007f1290::DAT_011ca278, xDAT_011f21cc, &maximumA);
-    fnv_007f1290::FUN_005e58f0(0x21, xDAT_011dea3c, &effectsB);
+    reinterpret_cast<fnv_007f1290::EffectSetting_View4*>(pTemporaryVATSCommand.m_pActionObject)->EffectSetting_SetFlag(0x800, true);
+    fnv_007f1290::HitData_InitializeHitData_2(reinterpret_cast<fnv_007f1290::EffectSetting_View4*>(pTemporaryVATSCommand.m_pActionObject), &pTemporaryVATSCommand);
+    fnv_007f1290::BGSEntryPoint_HandleEntryPoint(8, g_crt_pPlayer, otherA ? otherA : fnv_007f1290::pFists, pVATSTarget_View, &maximumA);
+    fnv_007f1290::BGSEntryPoint_HandleEntryPoint(0x21, g_crt_pPlayer, &effectsB);
     bConcentratedFirePerk = (effectsB != fnv_007f1290::DAT_01012060) ? true : false;
     if (maximumA > kResult)
         kResult = maximumA;
@@ -5031,7 +5035,7 @@ float VATSMenu::CalculateVATSChance(LimbListM* targetNode)
 
 namespace fnv_007f3d60 {
 
-struct FUN_007f3d60_cls : StandIn
+struct VATSMenu_View3 : StandIn // src: XBOX_RETAIL_PDB 0x825a5d00 (old: FUN_007f3d60_cls)
 {
     unsigned int VATSMenu_GetActorValueFromBodyPart(int aeBodyPart);
     TargetEntryList* FindListEntryByValue(int a1);
@@ -5040,13 +5044,13 @@ struct FUN_007f3d60_cls : StandIn
 // pdb: VATSMenu::FindTargetPart | VATSMenu.obj | debug, object-file run extension, low
 // pdb params: aeLimb
 // pdb locals: currentTarget, piter
-TargetEntryList* FUN_007f3d60_cls::FindListEntryByValue(int aiValue)
+TargetEntryList* VATSMenu_View3::FindListEntryByValue(int aiValue)
 {
-    if (!DAT_011f21cc->IsActor())
+    if (!pVATSTarget->IsActor())
     {
         return 0;
     }
-    int head = (int)*this->FindListEntryForTarget(reinterpret_cast<TESObjectREFR*>(DAT_011f21cc))->FUN_006815c0();
+    int head = (int)*this->FindListEntryForTarget(reinterpret_cast<TESObjectREFR*>(pVATSTarget))->FUN_006815c0();
     if (head != 0)
     {
         TargetEntryList* cur = (TargetEntryList*)(head + 8);
@@ -5312,7 +5316,7 @@ struct ActorM
     virtual void v114();
     virtual void v115();
     virtual PosM* position();
-    ProcessM* FUN_008d8520();
+    ProcessM* BSShaderNoLightingProperty_GetBaseTexture();
     void UpdateCamera(bool, bool);
     void UpdateCameraMode();
 };
@@ -5348,7 +5352,7 @@ struct TargetListM
 struct StateM
 {
     int FUN_0044ddc0();
-    void FUN_009c6c30(int, bool);
+    void NiPoint3Interpolator_CreateObject_2(int, bool);
 };
 struct TimerM
 {
@@ -5365,10 +5369,10 @@ struct EffectM
     void FOVATSEffectManager_TriggerScan();
     void FOVATSEffectManager_DisableScan();
     void FUN_00800a90();
-    bool GetRatioByIndex(int, float*);
+    bool FOVATSEffectManager_GetVATSGeometryOcclusionPercent(int, float*);
 };
 EffectM* Interface_GetVATSEffect();
-void UpdateVatsTargetHighlight(int);
+void VATSMenu_ShowTargetLimb(int);
 extern ActorM* mTarget;
 extern ActorM* mPlayer;
 extern StateM mState;
@@ -5513,13 +5517,13 @@ bool MenuM::UpdateVatsTargeting()
         Interface_GetVATSEffect()->FOVATSEffectManager_ClearMultiTargets();
         disabledVal = 0;
         Interface_GetVATSEffect()->FOVATSEffectManager_SetEffectMode(&disabledVal);
-        UpdateVatsTargetHighlight(1);
+        VATSMenu_ShowTargetLimb(1);
         return false;
     }
     target22 = FindListEntryForTarget(mTarget)->FUN_006815c0();
     if (target22)
     {
-        itemExtra8 = mPlayer->FUN_008d8520()->current();
+        itemExtra8 = mPlayer->BSShaderNoLightingProperty_GetBaseTexture()->current();
         weaponItemA = itemExtra8 ? itemExtra8->FUN_0044ddc0() : 0;
         if (!target22->done)
         {
@@ -5536,7 +5540,7 @@ bool MenuM::UpdateVatsTargeting()
             {
                 if (mState.FUN_0044ddc0() != 3)
                 {
-                    mState.FUN_009c6c30(3, false);
+                    mState.NiPoint3Interpolator_CreateObject_2(3, false);
                     mTime = mTimer.FUN_00825c00();
                 }
                 else if (mTimer.FUN_00825c00() - mTime > 2000)
@@ -5623,14 +5627,14 @@ bool MenuM::UpdateVatsTargeting()
                         mLast = target22;
                         target22->done = true;
                         mForce = false;
-                        mState.FUN_009c6c30(2, false);
+                        mState.NiPoint3Interpolator_CreateObject_2(2, false);
                         Interface_GetVATSEffect()->FOVATSEffectManager_DisableScan();
                         refresh = false;
-                        if (target22->type == 2 || mPlayer->FUN_008d8520()->special() || !weaponItemA ||
+                        if (target22->type == 2 || mPlayer->BSShaderNoLightingProperty_GetBaseTexture()->special() || !weaponItemA ||
                             weaponItemA->TESObjectWEAP_IsMeleeWeapon())
                             refresh = true;
                         if (refresh)
-                            UpdateVatsTargetHighlight(1);
+                            VATSMenu_ShowTargetLimb(1);
                         UpdateLimbHighlight();
                         return true;
                     }
@@ -5640,7 +5644,7 @@ bool MenuM::UpdateVatsTargeting()
                     current = next4->FUN_006815c0();
                     if (!next4->FUN_006815c0()->started)
                     {
-                        UpdateVatsTargetHighlight(1);
+                        VATSMenu_ShowTargetLimb(1);
                         next4->FUN_006815c0()->started = true;
                     }
                 }
@@ -5650,7 +5654,7 @@ bool MenuM::UpdateVatsTargeting()
                 {
                     limb7 = iter14->FUN_006815c0();
                     valueB2 = 0;
-                    if (limb7->started && Interface_GetVATSEffect()->GetRatioByIndex(limb7->limb, &valueB2))
+                    if (limb7->started && Interface_GetVATSEffect()->FOVATSEffectManager_GetVATSGeometryOcclusionPercent(limb7->limb, &valueB2))
                     {
                         limb7->value24 = valueB2;
                         if (limb7->pos == mZero)
@@ -5688,15 +5692,15 @@ bool MenuM::UpdateVatsTargeting()
                             else
                                 mLimb = VATSMenu_GetActorValueFromBodyPart(current->limb);
                             mLast = target22;
-                            mState.FUN_009c6c30(2, false);
+                            mState.NiPoint3Interpolator_CreateObject_2(2, false);
                             Interface_GetVATSEffect()->FOVATSEffectManager_DisableScan();
                             UpdateLimbHighlight();
                             aBClose = false;
-                            if (target22->type == 2 || mPlayer->FUN_008d8520()->special() || !weaponItemA ||
+                            if (target22->type == 2 || mPlayer->BSShaderNoLightingProperty_GetBaseTexture()->special() || !weaponItemA ||
                                 weaponItemA->TESObjectWEAP_IsMeleeWeapon())
                                 aBClose = true;
                             if (aBClose)
-                                UpdateVatsTargetHighlight(1);
+                                VATSMenu_ShowTargetLimb(1);
                             target22->done = true;
                             mForce = false;
                             return true;
@@ -5710,7 +5714,7 @@ bool MenuM::UpdateVatsTargeting()
             }
         }
         else if (mState.FUN_0044ddc0() == 3)
-            mState.FUN_009c6c30(2, false);
+            mState.NiPoint3Interpolator_CreateObject_2(2, false);
     }
     else
         return false;
@@ -5749,7 +5753,7 @@ struct HealthValueOwner
 };
 struct WeaponTypeCall
 {
-    int FUN_00446390();
+    int TESObjectWEAP_GetWeaponType();
 };
 float HitData_PredictVATSCommandHealthDamage(VATSMenu::TargetCommand* apVATSCommand);
 
@@ -5759,40 +5763,40 @@ float HitData_PredictVATSCommandHealthDamage(VATSMenu::TargetCommand* apVATSComm
 // pdb locals: eaction, eweaponType, pweapon, fdamage, vc, pweaponItem, iter, fenemyDamage
 float VATSMenu::CalculateProbableEnemyHealth()
 {
-    if (!xDAT_011f21cc || !xDAT_011f21cc->IsActor())
+    if (!pVATSTarget_View || !pVATSTarget_View->IsActor())
         return 0.0f;
     float current = 0.0f;
-    AttackQueueNode* nodeA = (AttackQueueNode*)xDAT_011f2250._ref_006815c0();
+    AttackQueueNode* nodeA = (AttackQueueNode*)pVATS_View._ref_006815c0();
     while (nodeA && !nodeA->FUN_008256d0())
     {
-        if ((*nodeA->FUN_006815c0())->pTarget == reinterpret_cast<Actor*>(xDAT_011f21cc))
+        if ((*nodeA->FUN_006815c0())->pTarget == reinterpret_cast<Actor*>(pVATSTarget_View))
         {
             float queuedDamage = HitData_PredictVATSCommandHealthDamage(*nodeA->FUN_006815c0());
-            current -= ((DamageActor*)xDAT_011f21cc)->Actor_DifficultyLevelAdjustHealthModifier(-queuedDamage, xDAT_011dea3c);
+            current -= ((DamageActor*)pVATSTarget_View)->Actor_DifficultyLevelAdjustHealthModifier(-queuedDamage, g_crt_pPlayer);
         }
         nodeA = nodeA->FUN_00726070();
     }
-    FormX* objectTmp = xDAT_011dea3c->FUN_008d8520()->GetEquippedWeapon();
+    FormX* objectTmp = g_crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->GetEquippedWeapon();
     WeaponX* weapon4 = objectTmp ? objectTmp->FUN_0044ddc0() : 0;
-    int key = weapon4 ? ((WeaponTypeCall*)weapon4)->FUN_00446390() : 0;
+    int key = weapon4 ? ((WeaponTypeCall*)weapon4)->TESObjectWEAP_GetWeaponType() : 0;
     int entryVal = xFUN_0066dba0(key);
     VATS_COMMAND_LIST kItem;
     kItem.eAction = entryVal;
     kItem.bFlag4 = true;
-    kItem.pTarget = xDAT_011f21cc;
+    kItem.pTarget = pVATSTarget_View;
     kItem.m_iActionValue = VATSMenu_GetActorValueFromBodyPart(static_cast<ChanceX*>(pCurrentLimb)->m_iActionValue);
     kItem.ucShots = xFUN_007f5050(entryVal, 0);
     float valueTmp = HitData_PredictVATSCommandHealthDamage((VATSMenu::TargetCommand*)&kItem);
-    current -= ((DamageActor*)xDAT_011f21cc)->Actor_DifficultyLevelAdjustHealthModifier(-valueTmp, xDAT_011dea3c);
-    if (!((HealthValueOwner*)&xDAT_011f21cc->kAVOwner)->GetCurrentValue(16))
+    current -= ((DamageActor*)pVATSTarget_View)->Actor_DifficultyLevelAdjustHealthModifier(-valueTmp, g_crt_pPlayer);
+    if (!((HealthValueOwner*)&pVATSTarget_View->kAVOwner)->GetCurrentValue(16))
         return 0.0f;
-    if (current > ((HealthValueOwner*)&xDAT_011f21cc->kAVOwner)->GetCurrentValue(16))
+    if (current > ((HealthValueOwner*)&pVATSTarget_View->kAVOwner)->GetCurrentValue(16))
     {
-        return (float)((HealthValueOwner*)&xDAT_011f21cc->kAVOwner)->GetCurrentValue(16);
+        return (float)((HealthValueOwner*)&pVATSTarget_View->kAVOwner)->GetCurrentValue(16);
     }
     else
     {
-        return current / ((HealthValueOwner*)&xDAT_011f21cc->kAVOwner)->GetValue(16);
+        return current / ((HealthValueOwner*)&pVATSTarget_View->kAVOwner)->GetValue(16);
     }
 }
 
@@ -5804,7 +5808,7 @@ struct ScreenPoint
     ScreenPoint() {}
 };
 
-class FUN_007f6820_cls
+class VATSMenu_ChanceToHit // src: XBOX_DEBUG_PDB 0x82aeebb0 (old: FUN_007f6820_cls)
 {
   public:
     ScreenPoint kPoint;
@@ -5821,12 +5825,13 @@ class FUN_007f6820_cls
     float fUnkValue;
     bool bUnk;
 
-    FUN_007f6820_cls();
+    VATSMenu_ChanceToHit();
 };
 
 // @fnv 0x007f6820
+// src: XBOX_DEBUG_PDB 0x82aeebb0
 // pdb: VATSMenu::ChanceToHit::ChanceToHit | VATSMenu.obj | debug, object-file gap fill, medium
-FUN_007f6820_cls::FUN_007f6820_cls()
+VATSMenu_ChanceToHit::VATSMenu_ChanceToHit()
 {
     iUnk = -1;
     fUnk = 0.0f;
@@ -5850,7 +5855,7 @@ struct ListItemValue
 };
 struct ListItemMenu
 {
-    ListItemTile* FUN_00a1ddb0(ListItemTile* parent, const char* name, int flags);
+    ListItemTile* Menu_RenderTemplate(ListItemTile* parent, const char* name, int flags);
 };
 struct ListItemTile
 {
@@ -5859,7 +5864,7 @@ struct ListItemTile
     void SetInt(int trait, int value);
     void SetString(int trait, const char* apString, bool propagate);
     float FUN_00a011b0(int trait);
-    ListItemValue* FindTraitValue(int trait);
+    ListItemValue* Tile_GetValueQ(int trait);
 };
 struct ListItemData
 {
@@ -5901,7 +5906,7 @@ ListItemTile* ListBoxInsert::AddItemTile(void* object, const char* text, ListIte
 {
     if (parent && (templateName || name))
     {
-        ListItemTile* tile = parent->GetMenu()->FUN_00a1ddb0(parent, name ? name : templateName, 0);
+        ListItemTile* tile = parent->GetMenu()->Menu_RenderTemplate(parent, name ? name : templateName, 0);
         ListItemValue* value7;
         if (!tile->Tile_GetValue(4010))
             tile->SetInt(4010, -1);
@@ -5923,12 +5928,12 @@ ListItemTile* ListBoxInsert::AddItemTile(void* object, const char* text, ListIte
             }
             tile->SetInt(4012, itemCount++);
         }
-        if (GetRaceCount() == 1 && parent->FUN_00a011b0(xFUN_00a00940(_kListBoxNumFiltered, -1)) > 0.0)
+        if (GetRaceCount() == 1 && parent->FUN_00a011b0(Tile_AddUserTrait_2(_kListBoxNumFiltered, -1)) > 0.0)
         {
-            value7 = parent->FindTraitValue(4016);
+            value7 = parent->Tile_GetValueQ(4016);
             value7->RemoveFromReactions();
             value7->Tile_Value_AddRefValueAction(2000, tile, 4016);
-            value7->AppendFloatAction(2003, parent->FUN_00a011b0(xFUN_00a00940(_kListBoxNumFiltered, -1)));
+            value7->AppendFloatAction(2003, parent->FUN_00a011b0(Tile_AddUserTrait_2(_kListBoxNumFiltered, -1)));
             value7->Tile_Value_SetFloat(0);
         }
         return tile;
@@ -5939,9 +5944,9 @@ ListItemTile* ListBoxInsert::AddItemTile(void* object, const char* text, ListIte
     }
 }
 
-struct B9C88A0Item
+struct VATS_COMMAND_View // src: XBOX_DEBUG_PDB 0x82d9d318 (old: B9C88A0Item)
 {
-    ~B9C88A0Item();
+    ~VATS_COMMAND_View();
 
     int m_iValue;
     char unk04;
@@ -5953,24 +5958,25 @@ class B9C88A0List
   public:
     bool IsEmpty();
     B9C88A0List* GetNext();
-    B9C88A0Item** GetItem();
-    void Remove(B9C88A0Item** ppkItem);
+    VATS_COMMAND_View** GetItem();
+    void Remove(VATS_COMMAND_View** ppkItem);
 
-    void PopLastItem(int* piValue, bool* pbFlag);
+    void VATS_RemoveLastAction(int* piValue, bool* pbFlag);
 };
 
 // Walks the list to the last node and, if it holds an item, copies its value and flag out, deletes the item and removes it.
 // @fnv 0x009c88a0
+// src: XBOX_RETAIL_PDB 0x827372a0
 // pdb: VATS::ClearData | VATS.obj | retail, object-file run extension, low
 // pdb note: debug build links it to VATS::RemoveLastAction
-void B9C88A0List::PopLastItem(int* piOutValue, bool* pbOutFlag)
+void B9C88A0List::VATS_RemoveLastAction(int* piOutValue, bool* pbOutFlag)
 {
     B9C88A0List* pkNode = this;
     while (pkNode && !pkNode->IsEmpty())
     {
         if (!pkNode->GetNext())
         {
-            B9C88A0Item* pkItem = *pkNode->GetItem();
+            VATS_COMMAND_View* pkItem = *pkNode->GetItem();
             *piOutValue = pkItem->m_iValue;
             *pbOutFlag = pkItem->m_bFlag;
             delete pkItem;
@@ -6010,7 +6016,7 @@ struct Part392
     const char* NiAVObject_GetCollisionObject();
     const char* NiObjectNET_GetControllers();
 };
-struct Race392
+struct BGSBodyPartData_View4 // src: XBOX_RETAIL_PDB 0x823faf48 (old: Race392)
 {
     Part392* GetValueByIndex(int);
 };
@@ -6257,23 +6263,23 @@ struct Base392
     virtual void v174();
     virtual void v178();
     virtual void v17c();
-    virtual Race392* GetRace();
+    virtual BGSBodyPartData_View4* GetRace();
 };
-struct Ref392
+struct Actor_View293 // src: XBOX_DEBUG_PDB 0x824c3c88 (old: Ref392)
 {
     Base392* FUN_004181e0();
 };
 struct ProjectionResult392
 {
-    ProjectionResult392* FUN_006629f0();
+    ProjectionResult392* BSFaceGenNiNode_GetAnimationData();
     void ProjectToScreen();
 };
 ProjectionResult392* __stdcall Main_GetWorldSceneGraph(NiPoint3*, float*, float*, float);
 Scene392* BSUtilities_GetObjectByName(Scene392*, const char*);
-unsigned int FUN_004873d0(Weapon392*);
-float FUN_00408840(float);
+unsigned int TESHealthForm_GetFormHealth(Weapon392*);
+float crt_fabs(float);
 float BSMIN(float, float);
-float BSMAX_00404010(float, float);
+float BSMAX_2(float, float);
 int MinInt(int, int);
 int BSMAX_00647b70(int, int);
 // Projects each target limb to screen space, updates its tile labels and meters, hides off-screen limbs, and separates overlapping limb tiles.
@@ -6282,7 +6288,7 @@ int BSMAX_00647b70(int, int);
 // pdb locals: icount, ptargetList, ppartsList, compareLimb, ptargetListItem, pweapon, boverlapping, ptarget, fchance, targetPoint, ilocY, pweaponItem, ilocX, bmeleeTooFar, arbitraryDimensions, limb, center, targetLoc, fpathingDistance, playerLoc, fdistance, pbodyPart, projectionMatrix, ppartsListItem ...
 void VATSMenu::UpdateLimbTiles()
 {
-    BSSimpleList<TargetX*>* node_2 = FindListEntryForTarget(xDAT_011f21cc);
+    BSSimpleList<TargetX*>* node_2 = FindListEntryForTarget(pVATSTarget_View);
     Target392* target = reinterpret_cast<Target392*>(node_2->GetItem());
     BSSimpleList<Limb392*>* entry = &target->limbs;
     float scaleB = 0.0f;
@@ -6290,20 +6296,20 @@ void VATSMenu::UpdateLimbTiles()
     NiPoint3 positionVal;
     int x_2 = 0;
     int y6 = 0;
-    static int centerX = (int)(xFUN_00715d40() / 2.0);
-    static int centerY = (int)(xFUN_00715da0() / 2.0);
-    static int minX = (int)(xFUN_007177c0() * 2.0 + 100.0);
-    static int minY = (int)(xFUN_00717820() * 2.0 + 100.0);
-    static int maxX = (int)(xFUN_00715d40() - minX - 50.0);
-    static int maxY = (int)(xFUN_00715da0() - 2.0 * xFUN_00717820() -
-                            reinterpret_cast<Tile*>(xDAT_011db0d4->m_pTiles[17])->FUN_00a011b0(0xfb0) + 50.0);
+    static int centerX = (int)(InterfaceManager_GetScreenWidth() / 2.0);
+    static int centerY = (int)(InterfaceManager_GetScreenHeight_2() / 2.0);
+    static int minX = (int)(InterfaceManager_GetScreenSafeX_2() * 2.0 + 100.0);
+    static int minY = (int)(InterfaceManager_GetScreenSafeY_2() * 2.0 + 100.0);
+    static int maxX = (int)(InterfaceManager_GetScreenWidth() - minX - 50.0);
+    static int maxY = (int)(InterfaceManager_GetScreenHeight_2() - 2.0 * InterfaceManager_GetScreenSafeY_2() -
+                            reinterpret_cast<Tile*>(VATSMenu_pVatsMenu_View->m_pTiles[17])->FUN_00a011b0(0xfb0) + 50.0);
     Form392* formTmp =
-        reinterpret_cast<Form392*>(reinterpret_cast<Process392*>(reinterpret_cast<Actor*>(xDAT_011dea3c)->FUN_008d8520())->GetEquippedWeapon());
+        reinterpret_cast<Form392*>(reinterpret_cast<Process392*>(reinterpret_cast<Actor*>(g_crt_pPlayer)->BSShaderNoLightingProperty_GetBaseTexture())->GetEquippedWeapon());
     Weapon392* weapon7 = formTmp ? formTmp->FUN_0044ddc0() : 0;
     entry = &target->limbs;
     while (entry && !entry->IsEmpty())
     {
-        Race392* form2 = 0;
+        BGSBodyPartData_View4* form2 = 0;
         Part392* parts3 = 0;
         Limb392* item2 = entry->GetItem();
         if (target->kind == 2)
@@ -6311,65 +6317,65 @@ void VATSMenu::UpdateLimbTiles()
         else if (item2->limb == 14)
         {
             Scene392* head = 0;
-            if (reinterpret_cast<Actor*>(xDAT_011f21cc)->IsActor())
-                head = reinterpret_cast<Process392*>(reinterpret_cast<Actor*>(xDAT_011f21cc)->FUN_008d8520())
-                           ->GetLimb(reinterpret_cast<Actor*>(xDAT_011f21cc)->GetValidBip01Names());
+            if (reinterpret_cast<Actor*>(pVATSTarget_View)->IsActor())
+                head = reinterpret_cast<Process392*>(reinterpret_cast<Actor*>(pVATSTarget_View)->BSShaderNoLightingProperty_GetBaseTexture())
+                           ->GetLimb(reinterpret_cast<Actor*>(pVATSTarget_View)->GetValidBip01Names());
             object4 = head;
         }
         else
         {
-            form2 = reinterpret_cast<Ref392*>(xDAT_011f21cc)->FUN_004181e0()->GetRace();
+            form2 = reinterpret_cast<Actor_View293*>(pVATSTarget_View)->FUN_004181e0()->GetRace();
             parts3 = form2->GetValueByIndex(item2->limb);
             if (parts3)
-                object4 = BSUtilities_GetObjectByName(reinterpret_cast<Scene392*>(reinterpret_cast<Actor*>(xDAT_011f21cc)->GetNiNode()), parts3->NiObjectNET_GetControllers());
+                object4 = BSUtilities_GetObjectByName(reinterpret_cast<Scene392*>(reinterpret_cast<Actor*>(pVATSTarget_View)->GetNiNode()), parts3->NiObjectNET_GetControllers());
         }
         if (object4)
         {
             positionVal = *object4->NiAVObject_GetWorldTranslate();
             item2->world = positionVal;
-            Main_GetWorldSceneGraph(&positionVal, &item2->x, &item2->y, 0.00001f)->FUN_006629f0()->ProjectToScreen();
+            Main_GetWorldSceneGraph(&positionVal, &item2->x, &item2->y, 0.00001f)->BSFaceGenNiNode_GetAnimationData()->ProjectToScreen();
         }
-        item2->x *= xFUN_00715d40();
-        item2->y = (1.0 - item2->y) * xFUN_00715da0();
+        item2->x *= InterfaceManager_GetScreenWidth();
+        item2->y = (1.0 - item2->y) * InterfaceManager_GetScreenHeight_2();
         Matrix392 matrix;
-        reinterpret_cast<FUN_007f51b0_shell*>(this)->VATSMenu_GetScreenPlaneProjectionMatrix(reinterpret_cast<FUN_005df510_shell*>(&matrix));
+        reinterpret_cast<VATSMenu_View11*>(this)->VATSMenu_GetScreenPlaneProjectionMatrix(reinterpret_cast<FUN_005df510_shell*>(&matrix));
         item2->projected = matrix * item2->world;
-        Form392* ba = reinterpret_cast<Actor*>(xDAT_011f21cc)->IsActor()
+        Form392* ba = reinterpret_cast<Actor*>(pVATSTarget_View)->IsActor()
                           ? reinterpret_cast<Form392*>(
-                                reinterpret_cast<Process392*>(reinterpret_cast<Actor*>(xDAT_011f21cc)->FUN_008d8520())->GetEquippedWeapon())
+                                reinterpret_cast<Process392*>(reinterpret_cast<Actor*>(pVATSTarget_View)->BSShaderNoLightingProperty_GetBaseTexture())->GetEquippedWeapon())
                           : 0;
         float l = ba ? ba->ItemChange_GetItemHealth(1) / 100.0 : 1.0;
         Weapon392* weaponVal = ba ? ba->FUN_0044ddc0() : 0;
         reinterpret_cast<VATSMenu*>(this)->bDataInTemporaryVATSCommand = false;
-        if (target->kind == 2 || reinterpret_cast<Process392*>(reinterpret_cast<Actor*>(xDAT_011dea3c)->FUN_008d8520())->HasMeleeWeapon() ||
+        if (target->kind == 2 || reinterpret_cast<Process392*>(reinterpret_cast<Actor*>(g_crt_pPlayer)->BSShaderNoLightingProperty_GetBaseTexture())->HasMeleeWeapon() ||
             !weapon7 || weapon7->TESObjectWEAP_IsMeleeWeapon())
         {
-            item2->tile->Tile_Set_00a01350(xFUN_00a00940("_LimbName", -1), target->actor->GetFullName(), true);
+            item2->tile->Tile_Set_4(Tile_AddUserTrait_2("_LimbName", -1), target->actor->GetFullName(), true);
             item2->tile->Tile_Set(
-                xFUN_00a00940("_MeterPercent", -1),
-                BSMIN(1.0f, BSMAX_00404010(0.0f, (float)(target->actor->GetHealth() / 100.0))), true);
+                Tile_AddUserTrait_2("_MeterPercent", -1),
+                BSMIN(1.0f, BSMAX_2(0.0f, (float)(target->actor->GetHealth() / 100.0))), true);
         }
         else if (parts3)
         {
-            item2->tile->Tile_Set_00a01350(xFUN_00a00940("_LimbName", -1), parts3->NiAVObject_GetCollisionObject(), true);
+            item2->tile->Tile_Set_4(Tile_AddUserTrait_2("_LimbName", -1), parts3->NiAVObject_GetCollisionObject(), true);
             item2->tile->Tile_Set(
-                xFUN_00a00940("_MeterPercent", -1),
+                Tile_AddUserTrait_2("_MeterPercent", -1),
                 BSMIN(
-                    1.0f, BSMAX_00404010(
-                              0.0f, (float)(xDAT_011f21cc->kAVOwner.GetActorValue((ActorValue::Index)VATSMenu_GetActorValueFromBodyPart(item2->limb)) / 100.0))),
+                    1.0f, BSMAX_2(
+                              0.0f, (float)(pVATSTarget_View->kAVOwner.GetActorValue((ActorValue::Index)VATSMenu_GetActorValueFromBodyPart(item2->limb)) / 100.0))),
                 true);
         }
         else if (weaponVal)
         {
-            item2->tile->Tile_Set_00a01350(xFUN_00a00940("_LimbName", -1), weaponVal->name.TESModel_GetModel(), true);
+            item2->tile->Tile_Set_4(Tile_AddUserTrait_2("_LimbName", -1), weaponVal->name.TESModel_GetModel(), true);
             item2->tile->Tile_Set(
-                xFUN_00a00940("_MeterPercent", -1),
-                BSMIN(1.0f, BSMAX_00404010(0.0f, ba->ItemChange_GetItemHealth(0) / (FUN_004873d0(ba->FUN_0044ddc0())
-                                                                                 ? FUN_004873d0(ba->FUN_0044ddc0())
+                Tile_AddUserTrait_2("_MeterPercent", -1),
+                BSMIN(1.0f, BSMAX_2(0.0f, ba->ItemChange_GetItemHealth(0) / (TESHealthForm_GetFormHealth(ba->FUN_0044ddc0())
+                                                                                 ? TESHealthForm_GetFormHealth(ba->FUN_0044ddc0())
                                                                                  : 1))),
                 true);
         }
-        if (item2->x < 0.0 || item2->x > xFUN_00715d40() || item2->y < 0.0 || item2->y > xFUN_00715da0())
+        if (item2->x < 0.0 || item2->x > InterfaceManager_GetScreenWidth() || item2->y < 0.0 || item2->y > InterfaceManager_GetScreenHeight_2())
         {
             item2->visible = false;
             item2->crippled = false;
@@ -6415,8 +6421,8 @@ void VATSMenu::UpdateLimbTiles()
             }
             x_2 = BSMAX_00647b70(minX, MinInt(maxX, x_2));
             y6 = BSMAX_00647b70(minY, MinInt(maxY, y6));
-            item2->tile->FUN_00700320(0xfa1, x_2);
-            item2->tile->FUN_00700320(0xfa2, y6);
+            item2->tile->Tile_Set_2(0xfa1, x_2);
+            item2->tile->Tile_Set_2(0xfa2, y6);
             switch (item2->limb)
             {
             case 3:
@@ -6431,9 +6437,9 @@ void VATSMenu::UpdateLimbTiles()
             case 12:
             case 14:
                 if (x_2 < centerX)
-                    item2->tile->FUN_00700320(0xfb7, 4);
+                    item2->tile->Tile_Set_2(0xfb7, 4);
                 else
-                    item2->tile->FUN_00700320(0xfb7, 1);
+                    item2->tile->Tile_Set_2(0xfb7, 1);
                 break;
             }
         }
@@ -6463,20 +6469,20 @@ void VATSMenu::UpdateLimbTiles()
                 v.y = a->tile->FUN_00a011b0(0xfa2);
                 secondVal.x = b->tile->FUN_00a011b0(0xfa1);
                 secondVal.y = b->tile->FUN_00a011b0(0xfa2);
-                if (FUN_00408840(v.x - secondVal.x) < size_2.x && FUN_00408840(v.y - secondVal.y) < size_2.y)
+                if (crt_fabs(v.x - secondVal.x) < size_2.x && crt_fabs(v.y - secondVal.y) < size_2.y)
                 {
                     if (v.HasEqualFloatPair(secondVal))
                         secondVal.x += 1.0;
-                    point.x = FUN_00408840(v.x - secondVal.x) / 2.0 + (v.x > secondVal.x ? secondVal.x : v.x);
-                    point.y = FUN_00408840(v.y - secondVal.y) / 2.0 + (v.y > secondVal.y ? secondVal.y : v.y);
+                    point.x = crt_fabs(v.x - secondVal.x) / 2.0 + (v.x > secondVal.x ? secondVal.x : v.x);
+                    point.y = crt_fabs(v.y - secondVal.y) / 2.0 + (v.y > secondVal.y ? secondVal.y : v.y);
                     v = (v - point).DivideBy((v - point).NormalizeXY());
                     v = point + v * (float)(size_2.NiPoint3_XYLength() / 2.0);
                     secondVal = (secondVal - point).DivideBy((secondVal - point).NormalizeXY());
                     secondVal = point + secondVal * (float)(size_2.NiPoint3_XYLength() / 2.0);
-                    v.x = BSMAX_00404010(minX, BSMIN(maxX, v.x));
-                    v.y = BSMAX_00404010(minY, BSMIN(maxY, v.y));
-                    secondVal.x = BSMAX_00404010(minX, BSMIN(maxX, secondVal.x));
-                    secondVal.y = BSMAX_00404010(minY, BSMIN(maxY, secondVal.y));
+                    v.x = BSMAX_2(minX, BSMIN(maxX, v.x));
+                    v.y = BSMAX_2(minY, BSMIN(maxY, v.y));
+                    secondVal.x = BSMAX_2(minX, BSMIN(maxX, secondVal.x));
+                    secondVal.y = BSMAX_2(minY, BSMIN(maxY, secondVal.y));
                     a->tile->Tile_Set(0xfa1, v.x, true);
                     a->tile->Tile_Set(0xfa2, v.y, true);
                     b->tile->Tile_Set(0xfa1, secondVal.x, true);
@@ -6493,7 +6499,7 @@ void VATSMenu::UpdateLimbTiles()
 }
 
 void __cdecl VATSMenu_SetupSpecialAttackButtons(unsigned int);
-float __cdecl GetAngleBetweenPoints(const NiPoint3&, const NiPoint3&);
+float __cdecl HUDMainMenu_HeadingBetweenLocations(const NiPoint3&, const NiPoint3&);
 
 struct TargetSelectHelper
 {
@@ -6512,7 +6518,7 @@ void TargetSelectHelper::VATSMenu_SelectNearestTarget(bool abLeft)
     soundHandle2 = AudioX::GetSingleton()->GetSoundHandleByEditorID("UIVATSSelectTarget", 0x121);
     soundHandle2.Play(false);
 
-    TargetEntryList* iter = reinterpret_cast<TargetEntryList*>(&g_011db150);
+    TargetEntryList* iter = reinterpret_cast<TargetEntryList*>(&VATSMenu_xTargetList_View);
     float playerAngleDeg3 = reinterpret_cast<MobileObject*>(_g_thePlayer)->GetCurrentTargetDistance(false) * 57.2957763671875;
     NiPoint3 playerPos7 = *reinterpret_cast<NiPoint3*>(static_cast<const TESObjectREFR*>(_g_thePlayer)->GetPos());
     float bestAngle2 = (float)(abLeft ? -360 : 360);
@@ -6522,7 +6528,7 @@ void TargetSelectHelper::VATSMenu_SelectNearestTarget(bool abLeft)
 
     while (iter && !iter->FUN_008256d0())
     {
-        float targetAngle2 = GetAngleBetweenPoints(
+        float targetAngle2 = HUDMainMenu_HeadingBetweenLocations(
             playerPos7, *reinterpret_cast<NiPoint3*>(static_cast<const TESObjectREFR*>(*reinterpret_cast<Actor**>(*iter->FUN_006815c0()))->GetPos()));
         float diff2 = playerAngleDeg3 - targetAngle2;
         diff2 = (diff2 > 180.0 ? diff2 - 360.0 : diff2);
@@ -6530,18 +6536,18 @@ void TargetSelectHelper::VATSMenu_SelectNearestTarget(bool abLeft)
         if ((diff2 < bestAngle2 && diff2 > 0.0 && !abLeft) || (diff2 > bestAngle2 && diff2 < 0.0 && abLeft))
         {
             bestAngle2 = diff2;
-            DAT_011f21cc = *reinterpret_cast<Actor**>(*iter->FUN_006815c0());
+            pVATSTarget = *reinterpret_cast<Actor**>(*iter->FUN_006815c0());
             VATSMenu_SetupSpecialAttackButtons(flags);
 
             TargetEntryList* itemIter2 = reinterpret_cast<TargetEntryList*>(&(*iter->FUN_006815c0())->items);
-            reinterpret_cast<VATSMenu*>(DAT_011db0d4)->pCurrentLimb = *itemIter2->FUN_006815c0();
+            reinterpret_cast<VATSMenu*>(VATSMenu_pVatsMenu)->pCurrentLimb = *itemIter2->FUN_006815c0();
 
             while (itemIter2 && !itemIter2->FUN_008256d0())
             {
                 if (reinterpret_cast<int*>(*iter->FUN_006815c0())[1] == 1 &&
                     reinterpret_cast<int*>(*itemIter2->FUN_006815c0())[8] == 1)
                 {
-                    reinterpret_cast<VATSMenu*>(DAT_011db0d4)->pCurrentLimb = *itemIter2->FUN_006815c0();
+                    reinterpret_cast<VATSMenu*>(VATSMenu_pVatsMenu)->pCurrentLimb = *itemIter2->FUN_006815c0();
                 }
                 itemIter2 = itemIter2->FUN_00726070();
             }
@@ -6557,7 +6563,7 @@ void* __cdecl Tile_GetMenuByClass(unsigned int a1);
 void* __cdecl Tile_GetTileByName(void* apTarget, void* apName);
 struct GlobalManager
 {
-    void* __thiscall FUN_00a1ddb0(void* a1, void* a2, int a3);
+    void* __thiscall Menu_RenderTemplate(void* a1, void* a2, int a3);
 };
 
 struct ActionData
@@ -6576,24 +6582,24 @@ struct ActionData
     int unk2c;
     Tile* tile;
 };
-struct FUN_007f6e50_This
+struct VATSMenu_View12 // src: XBOX_RETAIL_PDB 0x825a7850 (old: FUN_007f6e50_This)
 {
     void __thiscall VATSMenu_BuildMetersForTarget(TargetList* apTarget);
 };
-// For each entry in apTargets, creates a tile via FUN_00a1ddb0 and sets it to a value chosen by the action's type.
+// For each entry in apTargets, creates a tile via Menu_RenderTemplate and sets it to a value chosen by the action's type.
 // @fnv 0x007f6e50
 // src: XBOX_RETAIL_PDB 0x007f6e50
 // pdb: VATSMenu::BuildMetersForTarget | VATSMenu.obj | retail, string-set bridge, high
 // pdb params: apTarget
 // pdb locals: pglow, pparts
-void __thiscall FUN_007f6e50_This::VATSMenu_BuildMetersForTarget(TargetList* apTarget)
+void __thiscall VATSMenu_View12::VATSMenu_BuildMetersForTarget(TargetList* apTarget)
 {
     void* pTileBuffer = Tile_GetTileByName(Tile_GetMenuByClass(0x420), &UNK_01077eac);
     TargetEntryList* pEntry = (TargetEntryList*)((char*)*apTarget->FUN_006815c0() + 8);
     while (pEntry != 0 && !pEntry->FUN_008256d0())
     {
         ((ActionData*)*pEntry->FUN_006815c0())->tile =
-            (Tile*)((GlobalManager*)DAT_011db0d4)->FUN_00a1ddb0(pTileBuffer, &UNK_01077e98, 0);
+            (Tile*)((GlobalManager*)VATSMenu_pVatsMenu)->Menu_RenderTemplate(pTileBuffer, &UNK_01077e98, 0);
         if (((ActionData*)*pEntry->FUN_006815c0())->tile != 0)
         {
             switch (((ActionData*)*pEntry->FUN_006815c0())->type)
@@ -6632,10 +6638,10 @@ void* __cdecl InterfaceManager_GetSingleton();
 bool __cdecl _FUN_004b71d0();
 
 // @fnv 0x007ef7b0
-// src: XBOX_PDB 0x007ef7b0
+// src: XBOX_DEBUG_PDB 0x82ae6958 (was XBOX_PDB)
 // pdb: VATSMenu::DoEnter | VATSMenu.obj | debug, vtable slot, medium
 // pdb params: aiID, apTarget
-void __thiscall VATSMenu::DoEnter_007ef7b0(int aiID, int aiArg)
+void __thiscall VATSMenu::VATSMenu_DoEnter(int aiID, int aiArg)
 {
     InterfaceManager_GetSingleton();
     if (_FUN_004b71d0())
@@ -6679,7 +6685,7 @@ struct OwnQ
 int OwnQ::GetConsecutiveMatchCount()
 {
     int iCount = 0;
-    NodeQ* pNode = ((ListQ*)&DAT_011f2250)->FUN_006815c0();
+    NodeQ* pNode = ((ListQ*)&pVATS)->FUN_006815c0();
     while (pNode && !pNode->FUN_008256d0())
     {
         bool bNext_pz = pNode->FUN_00726070() != 0;
@@ -6704,10 +6710,10 @@ namespace VatsQueueText {
 struct SoundSource
 {
     BSSoundHandle BSAudio_GetSoundHandleByEditorName(const char* apSoundName, int aiTypeFlags);
-    BSSoundHandle ResolveAudioHandle(const char* apEditorID, int aiFlags);
+    BSSoundHandle BSAudioManager_GetSoundHandleByName(const char* apEditorID, int aiFlags);
 };
 SoundSource* BSAudio_QInstance();
-SoundSource* BSAudioManager_QInstance_00ad9060();
+SoundSource* BSAudioManager_QInstance_2();
 
 struct VATSTarget
 {
@@ -6726,15 +6732,15 @@ struct VATSAction
 struct VATSQueue
 {
     VATSAction* VATS_GetLastAction();
-    void PopLastItem(int* apType, bool* apFlag);
+    void VATS_RemoveLastAction(int* apType, bool* apFlag);
     int FUN_0044ddc0();
 };
-extern VATSQueue DAT_011f2250;
+extern VATSQueue pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 
 struct Weapon
 {
     bool TESObjectWEAP_IsMeleeWeapon();
-    int FUN_00446390();
+    int TESObjectWEAP_GetWeaponType();
     int GetUnk15C();
     const char* TESObjectWEAP_GetVATSAttackName();
 };
@@ -6751,7 +6757,7 @@ struct ObjectName
 
 struct LimbInfo
 {
-    void* FUN_005e5130(int aeIndex);
+    void* BGSBodyPartData_GetBodyPart_2(int aeIndex);
 };
 
 struct LimbName
@@ -7090,16 +7096,16 @@ struct VATSActor
     virtual void b37();
     virtual void b38();
     virtual int FUN_vt1e8();
-    Process* FUN_008d8520();
+    Process* BSShaderNoLightingProperty_GetBaseTexture();
     PartSource* FUN_004181e0();
 };
-extern VATSActor* DAT_011f21cc;
+extern VATSActor* pVATSTarget; // src: XBOX_RETAIL_PDB 0x8308ac00 (old: DAT_011f21cc)
 
 struct PlayerLink
 {
-    Process* FUN_008d8520();
+    Process* BSShaderNoLightingProperty_GetBaseTexture();
 };
-extern PlayerLink* DAT_011dea3c;
+extern PlayerLink* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
 struct QueueTarget
 {
@@ -7116,18 +7122,18 @@ struct VATSTargets
 {
     TargetList* FindListEntryForTarget(VATSActor* apActor);
 };
-extern VATSTargets* DAT_011db0d4;
+extern VATSTargets* VATSMenu_pVatsMenu; // src: XBOX_RETAIL_PDB 0x830739cc (old: DAT_011db0d4)
 
 struct GameText
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern GameText DAT_011d46c0;
-extern GameText DAT_011d2754;
-extern GameText DAT_011d46d8;
+extern GameText sVatsUnarmedAttack1_View; // src: XBOX_RETAIL_PDB 0x8301c320 (old: DAT_011d46c0)
+extern GameText sVatsUnarmedAttackGround_View; // src: XBOX_RETAIL_PDB 0x8301c338 (old: DAT_011d2754)
+extern GameText sVatsUnarmedAttack2_View; // src: XBOX_RETAIL_PDB 0x8301c32c (old: DAT_011d46d8)
 
-extern int DAT_011db198;
-extern int DAT_011a59f0;
+extern int crt_i; // src: XBOX_RETAIL_PDB 0x83073a78 (confidence: medium) (old: DAT_011db198)
+extern int eVATSTargetLimb; // src: XBOX_RETAIL_PDB 0x8302dd10 (old: DAT_011a59f0)
 
 struct QueueList
 {
@@ -7149,7 +7155,7 @@ bool PlayerCharacter_IsGodMode();
 const char* __cdecl ActionPoints_GetActionPointsString(int aeAction);
 bool __cdecl ActionPoints_IsAttackAction(int aiType);
 int __cdecl BSstrcmp(const char* apA, const char* apB);
-int __cdecl FUN_00406d30(char* apDest, unsigned int auiSize, const char* apSrc);
+int __cdecl BSstrcpy(char* apDest, unsigned int auiSize, const char* apSrc);
 int __cdecl FUN_00406d50(char* apDest, unsigned int auiSize, const char* apSrc);
 const char* __cdecl MagicSystem_GetMagicItemCastName(int aiIndex);
 
@@ -7184,22 +7190,22 @@ void VATSMenuQueue::VATSMenu_UpdateQueuedActionList(VATSAction* apCommand, bool 
     if (apCommand == 0)
     {
         iSelected = 0;
-        float m_fPathingCostCur = DAT_011f2250.VATS_GetLastAction() ? DAT_011f2250.VATS_GetLastAction()->fAPCost : 0.0f;
+        float m_fPathingCostCur = pVATS.VATS_GetLastAction() ? pVATS.VATS_GetLastAction()->fAPCost : 0.0f;
         int iType = 0x16;
         bool bFlag = false;
-        DAT_011f2250.PopLastItem(&iType, &bFlag);
+        pVATS.VATS_RemoveLastAction(&iType, &bFlag);
         UpdateLimbTiles();
-        if (iType == 0x16 && DAT_011f2250.FUN_0044ddc0() == 2)
+        if (iType == 0x16 && pVATS.FUN_0044ddc0() == 2)
             VATSCameraData_Accept();
         if (!PlayerCharacter_IsGodMode())
         {
-            WeaponHolder* pHolder = DAT_011dea3c->FUN_008d8520()->FUN_vt148();
+            WeaponHolder* pHolder = crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt148();
             Weapon* pWeapon = pHolder ? pHolder->FUN_0044ddc0() : 0;
             fCurrentAP = fCurrentAP + m_fPathingCostCur;
         }
         if (fCurrentAP > fMaxAP)
             fCurrentAP = fMaxAP;
-        pQueueTile->FUN_00700320(0xfaf, 1);
+        pQueueTile->Tile_Set_2(0xfaf, 1);
         if (iType != 9)
         {
             Tile* pLast = kQueue.ListBox_unsigned_int_GetLastItem();
@@ -7213,27 +7219,27 @@ void VATSMenuQueue::VATSMenu_UpdateQueuedActionList(VATSAction* apCommand, bool 
     }
     else
     {
-        SoundSource* pAudio = BSAudioManager_QInstance_00ad9060();
+        SoundSource* pAudio = BSAudioManager_QInstance_2();
         BSSoundHandle kMoveSound;
-        kMoveSound = pAudio->ResolveAudioHandle("UIVATSMove", 0x121);
+        kMoveSound = pAudio->BSAudioManager_GetSoundHandleByName("UIVATSMove", 0x121);
         kMoveSound.Play(0);
-        TargetList* pTargetsCur = DAT_011db0d4->FindListEntryForTarget(DAT_011f21cc);
-        WeaponHolder* pOwnerOut = DAT_011dea3c->FUN_008d8520()->FUN_vt148();
+        TargetList* pTargetsCur = VATSMenu_pVatsMenu->FindListEntryForTarget(pVATSTarget);
+        WeaponHolder* pOwnerOut = crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt148();
         Weapon* pQueueWeaponTmp = pOwnerOut ? pOwnerOut->FUN_0044ddc0() : 0;
         Tile* pEntry;
         fCurrentAP = fCurrentAP - apCommand->fAPCost;
         char acTextBase[260];
         if (ActionPoints_IsAttackAction(apCommand->iType))
         {
-            DAT_011db198++;
-            if (DAT_011a59f0 != -1 && DAT_011f21cc->IsActor() && pQueueWeaponTmp && !pQueueWeaponTmp->TESObjectWEAP_IsMeleeWeapon() &&
-                pQueueWeaponTmp->FUN_00446390() != 10)
+            crt_i++;
+            if (eVATSTargetLimb != -1 && pVATSTarget->IsActor() && pQueueWeaponTmp && !pQueueWeaponTmp->TESObjectWEAP_IsMeleeWeapon() &&
+                pQueueWeaponTmp->TESObjectWEAP_GetWeaponType() != 10)
             {
-                LimbInfo* pLimbInfoTmp = DAT_011f21cc->FUN_004181e0()->FUN_vt180();
-                LimbName* pLimb = (LimbName*)pLimbInfoTmp->FUN_005e5130(VATSMenu_GetActorValueFromBodyPart(pLimbs->m_iLimbIndex));
+                LimbInfo* pLimbInfoTmp = pVATSTarget->FUN_004181e0()->FUN_vt180();
+                LimbName* pLimb = (LimbName*)pLimbInfoTmp->BGSBodyPartData_GetBodyPart_2(VATSMenu_GetActorValueFromBodyPart(pLimbs->m_iLimbIndex));
                 if (pLimb)
                 {
-                    FUN_00406d30(acTextBase, 260, apCommand->pTarget->TESObjectREFR_GetFullName());
+                    BSstrcpy(acTextBase, 260, apCommand->pTarget->TESObjectREFR_GetFullName());
                     FUN_00406d50(acTextBase, 260, ": ");
                     if (pLimb->NiAVObject_GetCollisionObject())
                         FUN_00406d50(acTextBase, 260, pLimb->NiAVObject_GetCollisionObject());
@@ -7247,11 +7253,11 @@ void VATSMenuQueue::VATSMenu_UpdateQueuedActionList(VATSAction* apCommand, bool 
             }
             else if ((*pTargetsCur->FUN_006815c0())->iKind != 2)
             {
-                CombatTarget* pTarget = DAT_011f21cc->FUN_008d8520()->FUN_vt190(DAT_011f21cc->FUN_vt1e8());
+                CombatTarget* pTarget = pVATSTarget->BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt190(pVATSTarget->FUN_vt1e8());
                 if (pTarget && pQueueWeaponTmp && !pQueueWeaponTmp->TESObjectWEAP_IsMeleeWeapon() &&
-                    pQueueWeaponTmp->FUN_00446390() != 10)
+                    pQueueWeaponTmp->TESObjectWEAP_GetWeaponType() != 10)
                 {
-                    FUN_00406d30(acTextBase, 260, apCommand->pTarget->TESObjectREFR_GetFullName());
+                    BSstrcpy(acTextBase, 260, apCommand->pTarget->TESObjectREFR_GetFullName());
                     FUN_00406d50(acTextBase, 260, ": ");
                     if (reinterpret_cast<ObjectName*>(pTarget->FUN_00413f40())->FUN_0043b1b0())
                         FUN_00406d50(acTextBase, 260, MagicSystem_GetMagicItemCastName(2));
@@ -7260,12 +7266,12 @@ void VATSMenuQueue::VATSMenu_UpdateQueuedActionList(VATSAction* apCommand, bool 
                 }
                 else
                 {
-                    FUN_00406d30(acTextBase, 260, apCommand->pTarget->TESObjectREFR_GetFullName());
+                    BSstrcpy(acTextBase, 260, apCommand->pTarget->TESObjectREFR_GetFullName());
                 }
             }
             else
             {
-                FUN_00406d30(acTextBase, 260, apCommand->pTarget->TESObjectREFR_GetFullName());
+                BSstrcpy(acTextBase, 260, apCommand->pTarget->TESObjectREFR_GetFullName());
             }
             if (bSpecialAttack)
             {
@@ -7277,43 +7283,43 @@ void VATSMenuQueue::VATSMenu_UpdateQueuedActionList(VATSAction* apCommand, bool 
                 else if (apCommand->iType == 0x11)
                 {
                     FUN_00406d50(acTextBase, 260, ": ");
-                    FUN_00406d50(acTextBase, 260, DAT_011d46c0.FUN_00403df0());
+                    FUN_00406d50(acTextBase, 260, sVatsUnarmedAttack1_View.Setting_String_2());
                 }
                 else if (apCommand->iType == 0x15)
                 {
                     FUN_00406d50(acTextBase, 260, ": ");
-                    FUN_00406d50(acTextBase, 260, DAT_011d2754.FUN_00403df0());
+                    FUN_00406d50(acTextBase, 260, sVatsUnarmedAttackGround_View.Setting_String_2());
                 }
                 else if (apCommand->iType == 0x14)
                 {
                     FUN_00406d50(acTextBase, 260, ": ");
-                    FUN_00406d50(acTextBase, 260, DAT_011d46d8.FUN_00403df0());
+                    FUN_00406d50(acTextBase, 260, sVatsUnarmedAttack2_View.Setting_String_2());
                 }
             }
             if (abForcedReload)
             {
                 char acEntry[260];
-                FUN_00406d30(acEntry, 260, acTextBase);
-                pEntry = kQueue.AddItemTile(DAT_011db198, 0, 0, 0);
-                pEntry->Tile_Set_00a01350(0xfc4, acEntry, true);
-                DAT_011db198++;
-                FUN_00406d30(acTextBase, 260, ActionPoints_GetActionPointsString(9));
+                BSstrcpy(acEntry, 260, acTextBase);
+                pEntry = kQueue.AddItemTile(crt_i, 0, 0, 0);
+                pEntry->Tile_Set_4(0xfc4, acEntry, true);
+                crt_i++;
+                BSstrcpy(acTextBase, 260, ActionPoints_GetActionPointsString(9));
             }
         }
         else
         {
-            DAT_011db198++;
-            FUN_00406d30(acTextBase, 260, ActionPoints_GetActionPointsString(apCommand->iType));
+            crt_i++;
+            BSstrcpy(acTextBase, 260, ActionPoints_GetActionPointsString(apCommand->iType));
         }
         char acLineTmp[260];
-        FUN_00406d30(acLineTmp, 260, acTextBase);
-        pEntry = kQueue.AddItemTile(DAT_011db198, 0, 0, 0);
-        pEntry->Tile_Set_00a01350(0xfc4, acLineTmp, true);
+        BSstrcpy(acLineTmp, 260, acTextBase);
+        pEntry = kQueue.AddItemTile(crt_i, 0, 0, 0);
+        pEntry->Tile_Set_4(0xfc4, acLineTmp, true);
     }
     if (kQueue.GetRaceCount() == 0)
-        pAPTile->FUN_00700320(0xfaf, 0);
+        pAPTile->Tile_Set_2(0xfaf, 0);
     else
-        pAPTile->FUN_00700320(0xfaf, 1);
+        pAPTile->Tile_Set_2(0xfaf, 1);
 }
 
 }
@@ -7334,7 +7340,7 @@ struct AmmoWeapon
 };
 struct AmmoInventory
 {
-    int FUN_004c8f30(void*);
+    int InventoryChanges_GetObjectCount(void*);
 };
 struct AmmoCommand
 {
@@ -7352,12 +7358,12 @@ struct AmmoQueue
 {
     AmmoCommandNode* FUN_006815c0();
 };
-AmmoInventory* FUN_004bf220(ActorX*);
+AmmoInventory* InventoryChanges_GetInventoryChanges(ActorX*);
 void UpdateMeterTile(Tile*, float, int, int, int);
 float BSMIN(float, float);
-float BSMAX_00404010(float, float);
+float BSMAX_2(float, float);
 
-unsigned int FUN_004873d0(WeaponX*);
+unsigned int TESHealthForm_GetFormHealth(WeaponX*);
 
 // Updates VATS ammo meter tiles and returns whether a reload is needed based on the equipped weapon and queued commands.
 // @fnv 0x007f28d0
@@ -7366,8 +7372,8 @@ unsigned int FUN_004873d0(WeaponX*);
 // pdb locals: bforcedReload, ammo, pweap, pammo, fweaponAmmo, ftotalAmmo, brockitLauncher, fRockitAmmoCount, pweapon, bGetAmmoTotal, iter, icount, pinventory
 bool VATSMenu::UpdateAmmo()
 {
-    FormX* equipped5 = xDAT_011dea3c->FUN_008d8520()->GetEquippedWeapon();
-    AmmoListX* ammoList2 = xDAT_011dea3c->FUN_008d8520()->GetAmmoList();
+    FormX* equipped5 = g_crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->GetEquippedWeapon();
+    AmmoListX* ammoList2 = g_crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->GetAmmoList();
     float clip3 = 0.0f;
     float reserve2 = 0.0f;
     fTotalAmmo = 0.0f;
@@ -7377,7 +7383,7 @@ bool VATSMenu::UpdateAmmo()
     {
         WeaponX* weapon3 = equipped5->FUN_0044ddc0();
         bool infinite5 = weapon3->kMods.BGSAmmoForm_IsRockItLauncher();
-        float maxAmmo4 = (float)reinterpret_cast<AmmoPlayer*>(xDAT_011dea3c)->PlayerCharacter_GetNumRockItAmmo();
+        float maxAmmo4 = (float)reinterpret_cast<AmmoPlayer*>(g_crt_pPlayer)->PlayerCharacter_GetNumRockItAmmo();
         bool subtractClip4 = true;
         switch (weapon3->GetWeaponType())
         {
@@ -7385,8 +7391,8 @@ bool VATSMenu::UpdateAmmo()
         case 11:
         case 13: {
             clip3 = (float)weapon3->GetAmmoPerShot();
-            AmmoInventory* invThrown3 = FUN_004bf220(xDAT_011dea3c);
-            int countThrown = invThrown3->FUN_004c8f30(weapon3);
+            AmmoInventory* invThrown3 = InventoryChanges_GetInventoryChanges(g_crt_pPlayer);
+            int countThrown = invThrown3->InventoryChanges_GetObjectCount(weapon3);
             reserve2 = countThrown - clip3;
             break;
         }
@@ -7398,8 +7404,8 @@ bool VATSMenu::UpdateAmmo()
             }
             else
             {
-                AmmoInventory* inventory = FUN_004bf220(xDAT_011dea3c);
-                int count9 = inventory->FUN_004c8f30(weapon3->GetCurrentAmmo(xDAT_011dea3c));
+                AmmoInventory* inventory = InventoryChanges_GetInventoryChanges(g_crt_pPlayer);
+                int count9 = inventory->InventoryChanges_GetObjectCount(weapon3->GetCurrentAmmo(g_crt_pPlayer));
                 if (reinterpret_cast<AmmoWeapon*>(weapon3)->GetAmmoRegenRate(
                         reinterpret_cast<AmmoEntry*>(equipped5)->HasEffect(6)) > 0.0)
                 {
@@ -7422,7 +7428,7 @@ bool VATSMenu::UpdateAmmo()
         fQueuedClipAmmo = clip3;
         fTotalAmmo = reserve2;
         fQueuedTotalAmmo = reserve2;
-        AmmoCommandNode* node2 = reinterpret_cast<AmmoQueue*>(&xDAT_011f2250)->FUN_006815c0();
+        AmmoCommandNode* node2 = reinterpret_cast<AmmoQueue*>(&pVATS_View)->FUN_006815c0();
         while (node2 && !node2->FUN_008256d0())
         {
             switch ((*node2->FUN_006815c0())->action)
@@ -7441,7 +7447,7 @@ bool VATSMenu::UpdateAmmo()
             case 4:
             case 5:
             case 6:
-                fQueuedClipAmmo = BSMAX_00404010(0.0f, (float)(fQueuedClipAmmo - (*node2->FUN_006815c0())->shots));
+                fQueuedClipAmmo = BSMAX_2(0.0f, (float)(fQueuedClipAmmo - (*node2->FUN_006815c0())->shots));
                 if (fQueuedClipAmmo == 0.0)
                 {
                     fQueuedClipAmmo =
@@ -7452,7 +7458,7 @@ bool VATSMenu::UpdateAmmo()
                         BSMIN(fTotalAmmo, infinite5 ? maxAmmo4
                                                           : (float)weapon3->GetFlaggedValue(
                                                                 reinterpret_cast<AmmoEntry*>(equipped5)->HasEffect(2)));
-                    fQueuedTotalAmmo = BSMAX_00404010(0.0f, fQueuedTotalAmmo);
+                    fQueuedTotalAmmo = BSMAX_2(0.0f, fQueuedTotalAmmo);
                     _reload = true;
                 }
                 else
@@ -7460,12 +7466,12 @@ bool VATSMenu::UpdateAmmo()
                 break;
             case 7:
             case 8:
-                fQueuedClipAmmo = BSMAX_00404010(0.0f, (float)(fQueuedClipAmmo - 1.0));
+                fQueuedClipAmmo = BSMAX_2(0.0f, (float)(fQueuedClipAmmo - 1.0));
                 break;
             }
             node2 = node2->FUN_00726070();
         }
-        if (weapon3->GetCurrentAmmo(xDAT_011dea3c))
+        if (weapon3->GetCurrentAmmo(g_crt_pPlayer))
         {
             m_pTiles[14]->SetInt(0xfa3, 1);
             m_pTiles[15]->SetInt(0xfc4, 1);
@@ -7473,9 +7479,9 @@ bool VATSMenu::UpdateAmmo()
             m_pTiles[16]->SetInt(0xfa3, 1);
             UpdateMeterTile(
                 m_pTiles[15],
-                BSMIN(1.0f, BSMAX_00404010(0.0f, (float)(reinterpret_cast<AmmoEntry*>(equipped5)->ItemChange_GetItemHealth(0) /
-                                                              (FUN_004873d0(equipped5->FUN_0044ddc0())
-                                                                   ? FUN_004873d0(equipped5->FUN_0044ddc0())
+                BSMIN(1.0f, BSMAX_2(0.0f, (float)(reinterpret_cast<AmmoEntry*>(equipped5)->ItemChange_GetItemHealth(0) /
+                                                              (TESHealthForm_GetFormHealth(equipped5->FUN_0044ddc0())
+                                                                   ? TESHealthForm_GetFormHealth(equipped5->FUN_0044ddc0())
                                                                    : 1)))),
                 0, 0, 0);
             m_pTiles[13]->SetInt(0xfa3, 1);
@@ -7515,13 +7521,13 @@ struct AimVector
     AimVector(float, float, float);
     AimVector SubtractIntoVector(const AimVector&) const;
     float FUN_00457990();
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     float DotProduct(const AimVector&);
 };
 struct AimMatrix
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
-    AimVector FUN_004b4500(const AimVector&);
+    AimVector NiMatrix3_OperatorMultiply_2(const AimVector&);
 };
 struct AimTransform
 {
@@ -7529,11 +7535,11 @@ struct AimTransform
 };
 struct AimCamera
 {
-    AimTransform* FUN_006629f0();
+    AimTransform* BSFaceGenNiNode_GetAnimationData();
 };
 struct AimTile
 {
-    void RemoveFadeItemsForTile(int);
+    void Tile_RemoveFadeControl(int);
     float FUN_00a011b0(int);
     void StartFade(int, float, float, float, int);
     bool IsTraitNonZero(int);
@@ -7782,7 +7788,7 @@ struct AimActor
     virtual void v94();
     virtual void v95();
     virtual AimBody* GetBody();
-    AimProcess* FUN_008d8520();
+    AimProcess* BSShaderNoLightingProperty_GetBaseTexture();
     AimActor* FUN_004181e0();
 };
 struct AimTarget
@@ -7885,11 +7891,11 @@ struct AimMenu
     int VATSMenu_GetActorValueFromBodyPart(int);
     void VATSMenu_SetTargetLimb();
 };
-extern AimInputOwner* DAT_011dea0c;
-extern AimActor* DAT_011dea3c;
-extern Actor* DAT_011f21cc;
-extern int DAT_011f2250;
-extern int DAT_011a59f0;
+extern AimInputOwner* appMain; // src: XBOX_RETAIL_PDB 0x83077ddc (old: DAT_011dea0c)
+extern AimActor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern Actor* pVATSTarget; // src: XBOX_RETAIL_PDB 0x8308ac00 (old: DAT_011f21cc)
+extern int pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
+extern int eVATSTargetLimb; // src: XBOX_RETAIL_PDB 0x8302dd10 (old: DAT_011a59f0)
 extern const float DAT_0106b158, DAT_01016970, DAT_0101df44, DAT_01023cd8;
 extern const double DAT_0102f248, DAT_010357e8, DAT_01012060;
 void* InterfaceManager_GetSingleton();
@@ -7897,7 +7903,7 @@ bool InterfaceManager_Has360Controller();
 BSFaceGenNiNode* Main_GetWorldSceneGraph();
 int FUN_00ec7d40(int);
 float FUN_004f6e40(float);
-void UpdateVatsTargetHighlight(int);
+void VATSMenu_ShowTargetLimb(int);
 // Updates the current aim limb selection based on aim mode, input stick state, and target body data, cycling through limbs on key input.
 // @fnv 0x007f3070
 // src: COMMUNITY 0x007f3070
@@ -7905,24 +7911,24 @@ void UpdateVatsTargetHighlight(int);
 // pdb locals: ptargetList, pweap, pweapon, pcontrols, pbodyPartArray, pbodyPartData, ileftStickX, cameraRotationMatrix, stick, imaxAnalogValue, ileftStickY, bleftOfCenter, fstoredDist, fstoredAngle, ppartsList, oldLimb, estoredTarget, bpartFound, plist, flength, pfirstOfType, tempTarget, fangle
 void AimMenu::VATSMenu_SetTargetLimb()
 {
-    AimInput* input5 = DAT_011dea0c->Main_GetControls();
-    AimEntry* entry1 = DAT_011dea3c->FUN_008d8520()->GetLoadedForm();
+    AimInput* input5 = appMain->Main_GetControls();
+    AimEntry* entry1 = crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->GetLoadedForm();
     AimWeapon* weapon1 = entry1 ? entry1->FUN_0044ddc0() : 0;
-    AimTargets* target20 = FindListEntryForTarget(DAT_011f21cc);
-    if (((AimMode*)&DAT_011f2250)->FUN_0044ddc0() != 3 &&
-        (DAT_011dea3c->FUN_008d8520()->IsMelee() || (*target20->FUN_006815c0())->type == 2 || !weapon1 ||
+    AimTargets* target20 = FindListEntryForTarget(pVATSTarget);
+    if (((AimMode*)&pVATS)->FUN_0044ddc0() != 3 &&
+        (crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->IsMelee() || (*target20->FUN_006815c0())->type == 2 || !weapon1 ||
          weapon1->TESObjectWEAP_IsMeleeWeapon()))
     {
         if ((*target20->FUN_006815c0())->type == 2)
-            DAT_011a59f0 = -1;
+            eVATSTargetLimb = -1;
         else
         {
             AimBody* body8 = (*target20->FUN_006815c0())->actor->FUN_004181e0()->GetBody();
             AimBodyData* data15 = body8->NiAVObject_GetRotate_006a9540();
             if (data15->flags)
-                DAT_011a59f0 = 25;
+                eVATSTargetLimb = 25;
             else
-                DAT_011a59f0 = -1;
+                eVATSTargetLimb = -1;
         }
     }
     else if ((InterfaceManager_GetSingleton(), InterfaceManager_Has360Controller()))
@@ -7936,17 +7942,17 @@ void AimMenu::VATSMenu_SetTargetLimb()
         bool left9 = true;
         if (horizontal8 > 0)
             left9 = false;
-        AimMatrix rotation18 = ((AimCamera*)Main_GetWorldSceneGraph())->FUN_006629f0()->NiAVObject_GetWorldRotate();
+        AimMatrix rotation18 = ((AimCamera*)Main_GetWorldSceneGraph())->BSFaceGenNiNode_GetAnimationData()->NiAVObject_GetWorldRotate();
         AimVector direction19(0.0f, (float)-vertical3, (float)-horizontal8);
-        direction19 = rotation18.FUN_004b4500(direction19);
-        direction19.Unitize_004a0c10();
+        direction19 = rotation18.NiMatrix3_OperatorMultiply_2(direction19);
+        direction19.NiPoint3_Unitize_2();
         if (stickReset &&
             (FUN_00ec7d40(vertical3) > maximum26 * 3 / 4 || FUN_00ec7d40(horizontal8) > maximum26 * 3 / 4))
         {
             float bestAngle50 = DAT_0106b158;
             float bestDistance11 = DAT_01016970;
-            int selection8 = DAT_011a59f0;
-            AimLimbs* limb9 = &(*FindListEntryForTarget(DAT_011f21cc)->FUN_006815c0())->limbs;
+            int selection8 = eVATSTargetLimb;
+            AimLimbs* limb9 = &(*FindListEntryForTarget(pVATSTarget)->FUN_006815c0())->limbs;
             AimLimb* original31 = current;
             bool found2 = false;
             while (limb9 && !limb9->FUN_008256d0())
@@ -7954,11 +7960,11 @@ void AimMenu::VATSMenu_SetTargetLimb()
                 AimVector delta14;
                 delta14 = original31->position.SubtractIntoVector((*limb9->FUN_006815c0())->position);
                 float distance9 = delta14.FUN_00457990();
-                delta14.Unitize_004a0c10();
+                delta14.NiPoint3_Unitize_2();
                 float angle3 = FUN_004f6e40(direction19.DotProduct(delta14));
                 angle3 *= DAT_0102f248;
                 AimLimbs* duplicate12 = 0;
-                AimLimbs* scan5 = &(*FindListEntryForTarget(DAT_011f21cc)->FUN_006815c0())->limbs;
+                AimLimbs* scan5 = &(*FindListEntryForTarget(pVATSTarget)->FUN_006815c0())->limbs;
                 while (scan5 && !scan5->FUN_008256d0())
                 {
                     if (VATSMenu_GetActorValueFromBodyPart((*scan5->FUN_006815c0())->id) == VATSMenu_GetActorValueFromBodyPart((*limb9->FUN_006815c0())->id))
@@ -7974,7 +7980,7 @@ void AimMenu::VATSMenu_SetTargetLimb()
                     bestAngle50 = angle3;
                     selection8 = VATSMenu_GetActorValueFromBodyPart((*limb9->FUN_006815c0())->id);
                     stickReset = false;
-                    current->tile->RemoveFadeItemsForTile(4009);
+                    current->tile->Tile_RemoveFadeControl(4009);
                     current->tile->StartFade(4009, current->tile->FUN_00a011b0(4009), DAT_01023cd8, DAT_0101df44, 0);
                     current = *limb9->FUN_006815c0();
                 }
@@ -7983,11 +7989,11 @@ void AimMenu::VATSMenu_SetTargetLimb()
             if (!found2)
             {
                 bestAngle50 = DAT_0106b158;
-                limb9 = &(*FindListEntryForTarget(DAT_011f21cc)->FUN_006815c0())->limbs;
+                limb9 = &(*FindListEntryForTarget(pVATSTarget)->FUN_006815c0())->limbs;
                 while (limb9 && !limb9->FUN_008256d0())
                 {
                     AimLimbs* duplicateB53 = 0;
-                    AimLimbs* scanB15 = &(*FindListEntryForTarget(DAT_011f21cc)->FUN_006815c0())->limbs;
+                    AimLimbs* scanB15 = &(*FindListEntryForTarget(pVATSTarget)->FUN_006815c0())->limbs;
                     while (scanB15 && !scanB15->FUN_008256d0())
                     {
                         if (VATSMenu_GetActorValueFromBodyPart((*scanB15->FUN_006815c0())->id) == VATSMenu_GetActorValueFromBodyPart((*limb9->FUN_006815c0())->id))
@@ -8000,7 +8006,7 @@ void AimMenu::VATSMenu_SetTargetLimb()
                         bestAngle50 = (*limb9->FUN_006815c0())->angle;
                         selection8 = VATSMenu_GetActorValueFromBodyPart((*limb9->FUN_006815c0())->id);
                         stickReset = false;
-                        current->tile->RemoveFadeItemsForTile(4009);
+                        current->tile->Tile_RemoveFadeControl(4009);
                         current->tile->StartFade(4009, current->tile->FUN_00a011b0(4009), DAT_01023cd8, DAT_0101df44,
                                                     0);
                         current = *limb9->FUN_006815c0();
@@ -8008,14 +8014,14 @@ void AimMenu::VATSMenu_SetTargetLimb()
                     limb9 = limb9->FUN_00726070();
                 }
             }
-            DAT_011a59f0 = selection8;
+            eVATSTargetLimb = selection8;
         }
     }
     else if (input5->Controls_GetKeyboardButton(17, 1) || ((AimManager*)InterfaceManager_GetSingleton())->InterfaceManager_GetMouseWheel() > DAT_01012060)
     {
         while (true)
         {
-            AimLimbs* cursor = &(*FindListEntryForTarget(DAT_011f21cc)->FUN_006815c0())->limbs;
+            AimLimbs* cursor = &(*FindListEntryForTarget(pVATSTarget)->FUN_006815c0())->limbs;
             while (cursor && !cursor->FUN_008256d0())
             {
                 if (cursor->FUN_00726070() && *cursor->FUN_006815c0() == current)
@@ -8024,20 +8030,20 @@ void AimMenu::VATSMenu_SetTargetLimb()
                     break;
                 }
                 else if (!cursor->FUN_00726070())
-                    current = *(*FindListEntryForTarget(DAT_011f21cc)->FUN_006815c0())->limbs.FUN_006815c0();
+                    current = *(*FindListEntryForTarget(pVATSTarget)->FUN_006815c0())->limbs.FUN_006815c0();
                 cursor = cursor->FUN_00726070();
             }
-            DAT_011a59f0 = VATSMenu_GetActorValueFromBodyPart(current->id);
+            eVATSTargetLimb = VATSMenu_GetActorValueFromBodyPart(current->id);
             if (current->tile->IsTraitNonZero(4003))
                 break;
         }
-        UpdateVatsTargetHighlight(0);
+        VATSMenu_ShowTargetLimb(0);
     }
     else if (input5->Controls_GetKeyboardButton(31, 1) || ((AimManager*)InterfaceManager_GetSingleton())->InterfaceManager_GetMouseWheel() < DAT_01012060)
     {
         while (true)
         {
-            AimLimbs* cursorB = &(*FindListEntryForTarget(DAT_011f21cc)->FUN_006815c0())->limbs;
+            AimLimbs* cursorB = &(*FindListEntryForTarget(pVATSTarget)->FUN_006815c0())->limbs;
             while (cursorB && !cursorB->FUN_008256d0())
             {
                 if (cursorB->FUN_00726070() && *cursorB->FUN_00726070()->FUN_006815c0() == current)
@@ -8049,11 +8055,11 @@ void AimMenu::VATSMenu_SetTargetLimb()
                     current = *cursorB->FUN_006815c0();
                 cursorB = cursorB->FUN_00726070();
             }
-            DAT_011a59f0 = VATSMenu_GetActorValueFromBodyPart(current->id);
+            eVATSTargetLimb = VATSMenu_GetActorValueFromBodyPart(current->id);
             if (current->tile->IsTraitNonZero(4003))
                 break;
         }
-        UpdateVatsTargetHighlight(0);
+        VATSMenu_ShowTargetLimb(0);
     }
 }
 }  // namespace fnv_007f3070
@@ -8070,12 +8076,12 @@ struct NodeB
     void UpdateWorldToCamera();
     void ProjectToScreen(NiPoint3* a1, float* a2, float* a3, float a4);
     NiPoint3* NiAVObject_GetWorldTranslate();
-    NiPoint3 FUN_0045bba0();
+    NiPoint3 NiCamera_GetWorldDirection();
 };
 
 struct GlobD
 {
-    bool FUN_00425fd0();
+    bool TESObjectCELL_GetInterior();
     void TESObjectCELL_EnumReferencesCloseToPoint(int aPoint1, float afRadius1, int aPoint2, float afRadius2);
     Obj548* TESObjectCELL_GetbhkWorld();
 };
@@ -8085,7 +8091,7 @@ struct GlobC
     GlobD* FUN_008d6f30();
     bool Actor_LineOfSight(int abRunFormula, void* pTarget, int abUseEyeLevel, int aeInView, int abfull360);
     void* TESObjectREFR_GetWorldSpace();
-    MidObj* FUN_00931ed0(void* a);
+    MidObj* MobileObject_DeleteCurrentProcess(void* a);
 };
 
 struct TargetListResetCalls
@@ -8191,7 +8197,7 @@ struct Refr
     virtual void vf13c();
     virtual void vf140();
     virtual void vf144();
-    virtual struct Node148* V148();
+    virtual struct ItemChange_View66* V148();
     virtual void vf14c();
     virtual void vf150();
     virtual void vf154();
@@ -8251,13 +8257,13 @@ struct Refr
     virtual bool V22c(int a);
     int BGSSaveFormBuffer_GetForm();
     Refr* FUN_004181e0();
-    Refr* FUN_008d8520();
+    Refr* BSShaderNoLightingProperty_GetBaseTexture();
     bool TESObjectREFR_IsVATSTargettable();
     bool FUN_00477ba0();
     bool FUN_00440da0();
-    bool FUN_00440d80();
+    bool TESForm_GetDeleted();
     void* Projectile_GetShooter();
-    int FUN_00931850();
+    int MobileObject_GetProcessLevel();
     float TESObjectREFR_GetDistanceFromReference(void* a1, int abDisabled, int bSameSpace);
 };
 struct FUN_004759a0_First
@@ -8274,14 +8280,14 @@ struct NodeB8
 {
     bool TESObjectWEAP_IsEmbeddedWeapon();
 };
-struct Node148
+struct ItemChange_View66 // src: XBOX_DEBUG_PDB 0x824b0950 (old: Node148)
 {
     NodeB8* FUN_0044ddc0();
 };
 struct Mgr
 {
-    float* Setting_Float_00403e20();
-    float* Setting_Float_00403e20(void* a1, void* a2);
+    float* Setting_Float_2();
+    float* Setting_Float_2(void* a1, void* a2);
 };
 struct WS
 {
@@ -8289,8 +8295,8 @@ struct WS
 };
 
 extern Mgr DAT_011d45b8;
-extern Mgr DAT_011cdcbc;
-extern Mgr DAT_011cd7d8;
+extern Mgr fSneakExteriorDistanceMult; // src: XBOX_RETAIL_PDB 0x830150f8 (old: DAT_011cdcbc)
+extern Mgr fSneakMaxDistance; // src: XBOX_RETAIL_PDB 0x8301502c (old: DAT_011cd7d8)
 extern double DAT_0102e430;
 extern double DAT_01011590;
 extern double DAT_01012060;
@@ -8313,7 +8319,7 @@ struct TargetChildren
     void FUN_005ae3d0(void* a1);
     bool FUN_008256d0();
 };
-struct FUN_007f6900_Record
+struct VATSMenu_VatsTarget_View2 // src: XBOX_DEBUG_PDB 0x82aeecc0 (old: FUN_007f6900_Record)
 {
     int f0;
     int f4;
@@ -8326,7 +8332,7 @@ struct FUN_007f6900_Record
     char b21;
     char b22;
     char b23;
-    FUN_007f6900_Record();
+    VATSMenu_VatsTarget_View2();
 };
 struct Obj60
 {
@@ -8420,7 +8426,7 @@ struct BigList
     int fA4;
     int fA8;
     char fAC;
-    void FUN_004a3c20();
+    void bhkPickData_Constructor();
     void bhkPickData_SetFilter(int a);
     void bhkPickData_SetAllCollector(void* a);
     void bhkPickData_SetFrom(void* a);
@@ -8447,7 +8453,7 @@ struct Obj5b0
     int keyIndex;
     int unk3c, unk40, unk44, unk48, unk4c;
     int f50;
-    void hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(void* a);
+    void hkpWorldRayCastOutput_Constructor(void* a);
 };
 int __cdecl GetAVObjectForCollidable(int aphkCol);
 struct Refr;
@@ -8517,14 +8523,14 @@ struct Obj548
 // pdb locals: plist, fmaxNPCDist, pact, pdestructibleIter, bvalidTargetsFound, binterior, bonScreen, fdist, bdestructibleObjectFormPreventsVATSTargetability, targetPoint, x, y, pbodyPartArray, pbodyPartData, eindex, pos, plimb, vt, pweaponBone, ptargetWeaponItem, ptargetWeapon, limbChance, destructible, pproj ...
 bool VATSMenu_BuildTargetList()
 {
-    if (!((TargetEntryList*)&g_011db150)->FUN_008256d0())
+    if (!((TargetEntryList*)&VATSMenu_xTargetList_View)->FUN_008256d0())
         return true;
     bool result = false;
     ((NodeB*)Main_GetWorldSceneGraph()->BSFaceGenNiNode::GetAnimationData())->UpdateWorldToCamera();
-    TargetEntryList* cur = ((GlobC*)DAT_011dea3c)->PlayerCharacter_GetCompassTargets();
+    TargetEntryList* cur = ((GlobC*)crt_pPlayer)->PlayerCharacter_GetCompassTargets();
     float fBestProb = 0.0f;
-    bool flag21 = ((GlobC*)DAT_011dea3c)->FUN_008d6f30()->FUN_00425fd0();
-    reinterpret_cast<TargetListResetCalls*>(&g_011db124)->FUN_00470470();
+    bool flag21 = ((GlobC*)crt_pPlayer)->FUN_008d6f30()->TESObjectCELL_GetInterior();
+    reinterpret_cast<TargetListResetCalls*>(&VATSMenu_Destructibles)->FUN_00470470();
     while (cur && !cur->FUN_008256d0())
     {
         TargetEntry* target = (TargetEntry*)*cur->FUN_006815c0();
@@ -8535,14 +8541,14 @@ bool VATSMenu_BuildTargetList()
                          ? 1
                          : 0;
         if (!target || (target && (*reinterpret_cast<Refr**>(target))->V22c(0)) || !(*reinterpret_cast<Refr**>(target))->V1d0() ||
-            (*reinterpret_cast<Refr**>(target))->FUN_00931850() || (*reinterpret_cast<Refr**>(target))->V1a0(0) || flag29)
+            (*reinterpret_cast<Refr**>(target))->MobileObject_GetProcessLevel() || (*reinterpret_cast<Refr**>(target))->V1a0(0) || flag29)
         {
             cur = cur->FUN_00726070();
             continue;
         }
-        float prob = (*reinterpret_cast<Refr**>(target))->TESObjectREFR_GetDistanceFromReference(DAT_011dea3c, 0, 0);
-        if (prob < DAT_01011590 || prob > *DAT_011d45b8.Setting_Float_00403e20() ||
-            !((GlobC*)DAT_011dea3c)->Actor_LineOfSight(1, (*reinterpret_cast<Refr**>(target)), 1, 0, 1))
+        float prob = (*reinterpret_cast<Refr**>(target))->TESObjectREFR_GetDistanceFromReference(crt_pPlayer, 0, 0);
+        if (prob < DAT_01011590 || prob > *DAT_011d45b8.Setting_Float_2() ||
+            !((GlobC*)crt_pPlayer)->Actor_LineOfSight(1, (*reinterpret_cast<Refr**>(target)), 1, 0, 1))
         {
             cur = cur->FUN_00726070();
             continue;
@@ -8588,8 +8594,8 @@ bool VATSMenu_BuildTargetList()
         {
             result = true;
         }
-        if (((flag21 && prob > *DAT_011cd7d8.Setting_Float_00403e20()) ||
-             (!flag21 && prob > *DAT_011cdcbc.Setting_Float_00403e20() * *DAT_011cd7d8.Setting_Float_00403e20())) &&
+        if (((flag21 && prob > *fSneakMaxDistance.Setting_Float_2()) ||
+             (!flag21 && prob > *fSneakExteriorDistanceMult.Setting_Float_2() * *fSneakMaxDistance.Setting_Float_2())) &&
             !bVisible)
         {
             cur = cur->FUN_00726070();
@@ -8597,7 +8603,7 @@ bool VATSMenu_BuildTargetList()
         }
         if ((*reinterpret_cast<Refr**>(target))->V1d0())
         {
-            FUN_007f6900_Record* obj = new FUN_007f6900_Record;
+            VATSMenu_VatsTarget_View2* obj = new VATSMenu_VatsTarget_View2;
             obj->f4 = 1;
             obj->f0 = (int)(*reinterpret_cast<Refr**>(target));
             obj->f10 = false;
@@ -8609,7 +8615,7 @@ bool VATSMenu_BuildTargetList()
             {
                 if (ppArrb[j])
                 {
-                    Obj60* child = (Obj60*)new FUN_007f6820_cls;
+                    Obj60* child = (Obj60*)new VATSMenu_ChanceToHit;
                     child->b2c = false;
                     child->b2d = false;
                     child->b2e = false;
@@ -8623,13 +8629,13 @@ bool VATSMenu_BuildTargetList()
             int res190 = 0;
             if (((Refr*)obj->f0)->V100())
             {
-                res190 = ((Refr*)obj->f0)->FUN_008d8520()->V190(((Refr*)obj->f0)->V1e8());
+                res190 = ((Refr*)obj->f0)->BSShaderNoLightingProperty_GetBaseTexture()->V190(((Refr*)obj->f0)->V1e8());
             }
-            Node148* pNode148 = ((Refr*)obj->f0)->V100() ? ((Refr*)obj->f0)->FUN_008d8520()->V148() : 0;
+            ItemChange_View66* pNode148 = ((Refr*)obj->f0)->V100() ? ((Refr*)obj->f0)->BSShaderNoLightingProperty_GetBaseTexture()->V148() : 0;
             NodeB8* pNodeB8 = pNode148 ? pNode148->FUN_0044ddc0() : 0;
             if (res190 && pNodeB8 && !pNodeB8->TESObjectWEAP_IsEmbeddedWeapon())
             {
-                Obj60* child2 = (Obj60*)new FUN_007f6820_cls;
+                Obj60* child2 = (Obj60*)new VATSMenu_ChanceToHit;
                 child2->b2c = false;
                 child2->b2d = false;
                 child2->b2e = false;
@@ -8641,7 +8647,7 @@ bool VATSMenu_BuildTargetList()
             if (obj->sub.FUN_008256d0())
             {
                 obj->f4 = 2;
-                Obj60* child3 = (Obj60*)new FUN_007f6820_cls;
+                Obj60* child3 = (Obj60*)new VATSMenu_ChanceToHit;
                 child3->idx = -1;
                 child3->b2c = false;
                 child3->b2d = false;
@@ -8650,45 +8656,45 @@ bool VATSMenu_BuildTargetList()
                 memcpy(&child3->pos, &DAT_011f426c, sizeof(NiPoint3));
                 obj->sub.FUN_005ae3d0(&child3);
             }
-            ((ListHead*)&g_011db150)->FUN_005ae3d0(&obj);
+            ((ListHead*)&VATSMenu_xTargetList_View)->FUN_005ae3d0(&obj);
         }
         cur = cur->FUN_00726070();
     }
     if (fBestProb != DAT_01012060)
         fBestProb = fBestProb + DAT_0102e430;
-    if (((GlobC*)DAT_011dea3c)->TESObjectREFR_GetWorldSpace())
+    if (((GlobC*)crt_pPlayer)->TESObjectREFR_GetWorldSpace())
     {
-        ((WS*)((GlobC*)DAT_011dea3c)->TESObjectREFR_GetWorldSpace())
+        ((WS*)((GlobC*)crt_pPlayer)->TESObjectREFR_GetWorldSpace())
             ->TESWorldSpace_EnumReferencesCloseToPoint(
-                ((Refr*)DAT_011dea3c)->V1f4(), *DAT_011cdcbc.Setting_Float_00403e20() * *DAT_011cd7d8.Setting_Float_00403e20(),
-                ((Refr*)DAT_011dea3c)->V1f4(),
-                *DAT_011cdcbc.Setting_Float_00403e20((void*)(bool(__cdecl*)(FUN_00452370_shell*)) & VATSMenu_FilterDestructibleObjects, DAT_011dea3c) *
-                    *DAT_011cd7d8.Setting_Float_00403e20());
+                ((Refr*)crt_pPlayer)->V1f4(), *fSneakExteriorDistanceMult.Setting_Float_2() * *fSneakMaxDistance.Setting_Float_2(),
+                ((Refr*)crt_pPlayer)->V1f4(),
+                *fSneakExteriorDistanceMult.Setting_Float_2((void*)(bool(__cdecl*)(TESForm_View41*)) & VATSMenu_FilterDestructibleObjects, crt_pPlayer) *
+                    *fSneakMaxDistance.Setting_Float_2());
     }
     else
     {
-        ((GlobC*)DAT_011dea3c)
+        ((GlobC*)crt_pPlayer)
             ->FUN_008d6f30()
             ->TESObjectCELL_EnumReferencesCloseToPoint(
-                ((Refr*)DAT_011dea3c)->V1f4(), *DAT_011cdcbc.Setting_Float_00403e20() * *DAT_011cd7d8.Setting_Float_00403e20(),
-                ((Refr*)DAT_011dea3c)->V1f4(),
-                *DAT_011cdcbc.Setting_Float_00403e20((void*)(bool(__cdecl*)(FUN_00452370_shell*)) & VATSMenu_FilterDestructibleObjects, DAT_011dea3c) *
-                    *DAT_011cd7d8.Setting_Float_00403e20());
+                ((Refr*)crt_pPlayer)->V1f4(), *fSneakExteriorDistanceMult.Setting_Float_2() * *fSneakMaxDistance.Setting_Float_2(),
+                ((Refr*)crt_pPlayer)->V1f4(),
+                *fSneakExteriorDistanceMult.Setting_Float_2((void*)(bool(__cdecl*)(TESForm_View41*)) & VATSMenu_FilterDestructibleObjects, crt_pPlayer) *
+                    *fSneakMaxDistance.Setting_Float_2());
     }
-    TargetEntryList* pCurNode2 = (TargetEntryList*)&g_011db124;
+    TargetEntryList* pCurNode2 = (TargetEntryList*)&VATSMenu_Destructibles;
     while (pCurNode2 && !pCurNode2->FUN_008256d0())
     {
-        float prob2 = ((Refr*)*pCurNode2->FUN_006815c0())->TESObjectREFR_GetDistanceFromReference(DAT_011dea3c, 0, 0);
+        float prob2 = ((Refr*)*pCurNode2->FUN_006815c0())->TESObjectREFR_GetDistanceFromReference(crt_pPlayer, 0, 0);
         Refr* refr2 = (Refr*)*pCurNode2->FUN_006815c0();
         {
             if (refr2->V100() || ((Refr*)*pCurNode2->FUN_006815c0())->V220() ||
                 (fBestProb > DAT_01012060 &&
-                 fBestProb < ((Refr*)*pCurNode2->FUN_006815c0())->TESObjectREFR_GetDistanceFromReference(DAT_011dea3c, 0, 0)) ||
+                 fBestProb < ((Refr*)*pCurNode2->FUN_006815c0())->TESObjectREFR_GetDistanceFromReference(crt_pPlayer, 0, 0)) ||
                 ((Refr*)*pCurNode2->FUN_006815c0())->FUN_00477ba0() ||
                 ((Refr*)*pCurNode2->FUN_006815c0())->FUN_00440da0() ||
-                ((Refr*)*pCurNode2->FUN_006815c0())->FUN_00440d80() ||
-                (flag21 && prob2 > *DAT_011cd7d8.Setting_Float_00403e20()) ||
-                (!flag21 && prob2 > *DAT_011cdcbc.Setting_Float_00403e20() * *DAT_011cd7d8.Setting_Float_00403e20()) ||
+                ((Refr*)*pCurNode2->FUN_006815c0())->TESForm_GetDeleted() ||
+                (flag21 && prob2 > *fSneakMaxDistance.Setting_Float_2()) ||
+                (!flag21 && prob2 > *fSneakExteriorDistanceMult.Setting_Float_2() * *fSneakMaxDistance.Setting_Float_2()) ||
                 !((Refr*)*pCurNode2->FUN_006815c0())->TESObjectREFR_IsVATSTargettable())
             {
                 pCurNode2 = pCurNode2->FUN_00726070();
@@ -8700,7 +8706,7 @@ bool VATSMenu_BuildTargetList()
             if (refr4->V224())
             {
                 Refr* refr5 = (Refr*)*pCurNode2->FUN_006815c0();
-                if (refr5->Projectile_GetShooter() == (void*)DAT_011dea3c)
+                if (refr5->Projectile_GetShooter() == (void*)crt_pPlayer)
                 {
                     pCurNode2 = pCurNode2->FUN_00726070();
                     continue;
@@ -8709,12 +8715,12 @@ bool VATSMenu_BuildTargetList()
         }
         if (!((Refr*)*pCurNode2->FUN_006815c0())->FUN_00477ba0())
         {
-            FUN_007f6900_Record* obj2 = new FUN_007f6900_Record;
+            VATSMenu_VatsTarget_View2* obj2 = new VATSMenu_VatsTarget_View2;
             obj2->f4 = 2;
             obj2->f0 = (int)*pCurNode2->FUN_006815c0();
             obj2->f10 = false;
             obj2->f20 = 0;
-            Obj60* child4 = (Obj60*)new FUN_007f6820_cls;
+            Obj60* child4 = (Obj60*)new VATSMenu_ChanceToHit;
             child4->idx = -1;
             child4->b2c = false;
             child4->b2d = false;
@@ -8737,7 +8743,7 @@ bool VATSMenu_BuildTargetList()
                 if (visible)
                 {
                     BigList oBigList;
-                    oBigList.FUN_004a3c20();
+                    oBigList.bhkPickData_Constructor();
                     NiPoint3 vOrigin;
                     NiPoint3 vUnused;
                     memcpy(&vOrigin, ((NodeB*)Main_GetWorldSceneGraph()->BSFaceGenNiNode::GetAnimationData())->NiAVObject_GetWorldTranslate(), sizeof(NiPoint3));
@@ -8745,7 +8751,7 @@ bool VATSMenu_BuildTargetList()
                     oFilter.FUN_008c71b0(0);
                     oFilter.CFilter_SetLayer(0x25);
                     int material;
-                    oFilter.CFilter_SetGroup(((GlobC*)DAT_011dea3c)->FUN_00931ed0(&material)->CFilter_GetGroup());
+                    oFilter.CFilter_SetGroup(((GlobC*)crt_pPlayer)->MobileObject_DeleteCurrentProcess(&material)->CFilter_GetGroup());
                     oBigList.bhkPickData_SetFilter(oFilter.f0);
                     hkpAllRayHitCollector oCollector;
                     oBigList.bhkPickData_SetAllCollector(&oCollector);
@@ -8755,7 +8761,7 @@ bool VATSMenu_BuildTargetList()
                     Refr* rayTarget2 = (Refr*)*pCurNode2->FUN_006815c0();
                     oBigList.bhkPickData_SetLength(
                         reinterpret_cast<NiPoint3*>(rayTarget2->V1d0()->NiAVObject_GetWorldBound()->FUN_006815c0())->SubtractIntoVector(&vOrigin));
-                    Obj548* physics = ((GlobC*)DAT_011dea3c)->FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+                    Obj548* physics = ((GlobC*)crt_pPlayer)->FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
                     bool hit = physics->V0c8(&oBigList);
                     if (hit && oBigList.DialoguePackage_GetCurrentDialogItem())
                     {
@@ -8763,7 +8769,7 @@ bool VATSMenu_BuildTargetList()
                              ++count)
                         {
                             Obj5b0 oContact;
-                            oContact.hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(oBigList.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(count));
+                            oContact.hkpWorldRayCastOutput_Constructor(oBigList.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(count));
                             int id = GetAVObjectForCollidable(oContact.f50);
                             if (id)
                             {
@@ -8775,14 +8781,14 @@ bool VATSMenu_BuildTargetList()
                     }
                 }
             }
-            ((ListHead*)&g_011db150)->FUN_005ae3d0(&obj2);
+            ((ListHead*)&VATSMenu_xTargetList_View)->FUN_005ae3d0(&obj2);
         }
         pCurNode2 = pCurNode2->FUN_00726070();
     }
     if (!result)
     {
         BigList oBigList2;
-        oBigList2.FUN_004a3c20();
+        oBigList2.bhkPickData_Constructor();
         NiPoint3 vStart;
         NiPoint3 vUnused2;
         memcpy(&vStart, ((NodeB*)Main_GetWorldSceneGraph()->BSFaceGenNiNode::GetAnimationData())->NiAVObject_GetWorldTranslate(), sizeof(NiPoint3));
@@ -8790,25 +8796,25 @@ bool VATSMenu_BuildTargetList()
         oFilter2.FUN_008c71b0(0);
         oFilter2.CFilter_SetLayer(0x25);
         int material2;
-        oFilter2.CFilter_SetGroup(((GlobC*)DAT_011dea3c)->FUN_00931ed0(&material2)->CFilter_GetGroup());
+        oFilter2.CFilter_SetGroup(((GlobC*)crt_pPlayer)->MobileObject_DeleteCurrentProcess(&material2)->CFilter_GetGroup());
         oBigList2.bhkPickData_SetFilter(oFilter2.f0);
         hkpAllRayHitCollector oCollector2;
         oBigList2.bhkPickData_SetAllCollector(&oCollector2);
         oBigList2.bhkPickData_SetFrom(&vStart);
-        oBigList2.bhkPickData_SetTo(((NodeB*)Main_GetWorldSceneGraph()->BSFaceGenNiNode::GetAnimationData())->FUN_0045bba0());
+        oBigList2.bhkPickData_SetTo(((NodeB*)Main_GetWorldSceneGraph()->BSFaceGenNiNode::GetAnimationData())->NiCamera_GetWorldDirection());
         oBigList2.bhkPickData_SetLength(
             ((NodeB*)Main_GetWorldSceneGraph()->BSFaceGenNiNode::GetAnimationData())
-                ->FUN_0045bba0()
-                .ApplyScaled((flag21 ? *DAT_011cd7d8.Setting_Float_00403e20()
-                                      : *DAT_011cdcbc.Setting_Float_00403e20() * *DAT_011cd7d8.Setting_Float_00403e20())));
-        Obj548* physics2 = ((GlobC*)DAT_011dea3c)->FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+                ->NiCamera_GetWorldDirection()
+                .ApplyScaled((flag21 ? *fSneakMaxDistance.Setting_Float_2()
+                                      : *fSneakExteriorDistanceMult.Setting_Float_2() * *fSneakMaxDistance.Setting_Float_2())));
+        Obj548* physics2 = ((GlobC*)crt_pPlayer)->FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
         bool hit2 = physics2->V0c8(&oBigList2);
         if (hit2 && oBigList2.DialoguePackage_GetCurrentDialogItem())
         {
             for (int count2 = 0; !result && count2 < oBigList2.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->FUN_00726070(); ++count2)
             {
                 Obj5b0 oContact2;
-                oContact2.hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(oBigList2.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(count2));
+                oContact2.hkpWorldRayCastOutput_Constructor(oBigList2.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(count2));
                 int id2 = GetAVObjectForCollidable(oContact2.f50);
                 if (id2)
                 {
@@ -8842,7 +8848,7 @@ struct Comp
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -8858,7 +8864,7 @@ struct Comp
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -8868,7 +8874,7 @@ struct Comp
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -8889,9 +8895,9 @@ struct Comp
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
     virtual void vf60();
-    virtual void vf61();
+    virtual void NiBSplineInterpolator_GetAllocatedSize();
     virtual void vf62();
     virtual void vf63();
     virtual void vf64();
@@ -8943,7 +8949,7 @@ struct ActorView7
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -8959,7 +8965,7 @@ struct ActorView7
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -8969,7 +8975,7 @@ struct ActorView7
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -8990,15 +8996,15 @@ struct ActorView7
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
     virtual void vf60();
-    virtual void vf61();
+    virtual void NiBSplineInterpolator_GetAllocatedSize();
     virtual void vf62();
     virtual void vf63();
     virtual bool IsReady();
     Comp* FUN_004181e0();
 };
-struct FUN_007f3bf0_cls
+struct VATSMenu_View9 // src: XBOX_RETAIL_PDB 0x825a5d00 (old: FUN_007f3bf0_cls)
 {
     int __thiscall VATSMenu_GetActorValueFromBodyPart(int aeBodyPart);
 };
@@ -9008,13 +9014,13 @@ struct FUN_007f3bf0_cls
 // pdb: VATSMenu::GetActorValueFromBodyPart | VATSMenu.obj | retail, upstream name already matches, high
 // pdb params: aeBodyPart
 // pdb locals: ppartData, pbodyPart
-int FUN_007f3bf0_cls::VATSMenu_GetActorValueFromBodyPart(int aeBodyPart)
+int VATSMenu_View9::VATSMenu_GetActorValueFromBodyPart(int aeBodyPart)
 {
-    if (DAT_011f21cc == 0 || !((ActorView7*)DAT_011f21cc)->IsReady())
+    if (pVATSTarget == 0 || !((ActorView7*)pVATSTarget)->IsReady())
     {
         return 0x1a;
     }
-    Comp* pComp = ((ActorView7*)DAT_011f21cc)->FUN_004181e0()->GetComp();
+    Comp* pComp = ((ActorView7*)pVATSTarget)->FUN_004181e0()->GetComp();
     if (pComp != 0)
     {
         Comp2* r = pComp->GetValueByIndex(aeBodyPart);

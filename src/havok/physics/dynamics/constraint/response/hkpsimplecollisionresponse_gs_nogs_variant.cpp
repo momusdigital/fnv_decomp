@@ -489,7 +489,7 @@ struct Basis
     }
 };
 extern void __cdecl hkpCollision_BuildResponseMatrices(const D9Row&, const D9Row&, const Basis&, D9Equation&);
-extern float __cdecl Object_ProcessAndReturnValue_00df5f80(const D9Equation&, void*, D9Pair&, D9Pair&);
+extern float __cdecl hkSimpleConstraintUtil_Collide(const D9Equation&, void*, D9Pair&, D9Pair&);
 // @fnv 0x00d9ee50
 // src: XBOX_RETAIL_PDB 0x00d9ee50
 // pdb: hkpSimpleCollisionResponse::solveSingleContact2 | hkpSimpleCollisionResponse.obj | retail, call graph, high
@@ -536,7 +536,7 @@ void __cdecl hkpSimpleCollisionResponse_solveSingleContact2(D9Solver* constraint
     basis.setNormalBasis(cp.normal());
     constraintData->f40(cp, inputs[0], velocities[0], inputs[1], velocities[1]);
     hkpCollision_BuildResponseMatrices(inputs[0], inputs[1], basis, equation);
-    output = Object_ProcessAndReturnValue_00df5f80(equation, params, velocities[0], velocities[1]);
+    output = hkSimpleConstraintUtil_Collide(equation, params, velocities[0], velocities[1]);
     constraintData->f44(cp, output, inputs[0], velocities[0], inputs[1], velocities[1]);
     bodyA->unk10 = velocities[0].unk00;
     if (rigidBodyA->unke8 != 5)

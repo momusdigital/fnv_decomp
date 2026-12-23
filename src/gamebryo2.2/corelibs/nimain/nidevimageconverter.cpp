@@ -123,7 +123,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
         (dstBits.m_uiGreenMask != 0xff00 || (dstBits.m_uiRedMask != 0xff && dstBits.m_uiRedMask != 0xff0000)))
         return false;
     PixelConvertFunc convert;
-    if (sf == DAT_011aa180)
+    if (sf == NiPixelFormat_PAL4)
     {
         if (!kSrc.GetPalette())
             return false;
@@ -138,7 +138,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
         }
         else
         {
-            if (!(df == DAT_011aa1c8))
+            if (!(df == NiPixelFormat_PALA4))
                 return false;
             for (unsigned face = 0; face < faces; ++face)
                 for (unsigned level = uiFirstLevel; level <= uiLastLevel; ++level)
@@ -157,7 +157,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
             return true;
         }
     }
-    else if (sf == DAT_011aa1c8)
+    else if (sf == NiPixelFormat_PALA4)
     {
         if (!kSrc.GetPalette())
             return false;
@@ -172,7 +172,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
         }
         else
         {
-            if (!(df == DAT_011aa180))
+            if (!(df == NiPixelFormat_PAL4))
                 return false;
             for (unsigned face = 0; face < faces; ++face)
                 for (unsigned level = uiFirstLevel; level <= uiLastLevel; ++level)
@@ -184,7 +184,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
             return true;
         }
     }
-    else if (sf == DAT_011aa210)
+    else if (sf == NiPixelFormat_PAL8)
     {
         if (!kSrc.GetPalette())
             return false;
@@ -193,7 +193,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
             if (dstBpp == 16)
                 convert = ConvertPaletteTo16Bit;
             else if (dstBpp == 24)
-                convert = Object_ProcessEntries_00a79e20;
+                convert = NiDevImageConverter_ConvertPALA8To24;
             else if (dstBpp == 32)
                 convert = NiDevImageConverter_ConvertPAL8To32;
             else
@@ -201,7 +201,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
         }
         else
         {
-            if (!(df == DAT_011aa258))
+            if (!(df == NiPixelFormat_PALA8))
                 return false;
             for (unsigned face = 0; face < faces; ++face)
                 for (unsigned level = uiFirstLevel; level <= uiLastLevel; ++level)
@@ -220,7 +220,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
             return true;
         }
     }
-    else if (sf == DAT_011aa258)
+    else if (sf == NiPixelFormat_PALA8)
     {
         if (!kSrc.GetPalette())
             return false;
@@ -229,7 +229,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
             if (dstBpp == 16)
                 convert = NiDevImageConverter_ConvertPALA8To16;
             else if (dstBpp == 24)
-                convert = Object_ProcessEntries_00a79e20;
+                convert = NiDevImageConverter_ConvertPALA8To24;
             else if (dstBpp == 32)
                 convert = ConvertPalettizedToFormat;
             else
@@ -237,7 +237,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
         }
         else
         {
-            if (!(df == DAT_011aa210))
+            if (!(df == NiPixelFormat_PAL8))
                 return false;
             for (unsigned face = 0; face < faces; ++face)
                 for (unsigned level = uiFirstLevel; level <= uiLastLevel; ++level)
@@ -249,7 +249,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
             return true;
         }
     }
-    else if (sf == DAT_011aa2e8)
+    else if (sf == NiPixelFormat_RGB24)
     {
         if (!(dstFormat == 0 || dstFormat == 1))
             return false;
@@ -275,7 +275,7 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
         else
             return false;
     }
-    else if (sf == DAT_011aa408)
+    else if (sf == NiPixelFormat_BUMP16)
     {
         if (!(dstFormat == 8 || dstFormat == 9))
             return false;
@@ -297,9 +297,9 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
         else
             return false;
     }
-    else if (sf == kBGRA5551 && df == DAT_011aa3c0)
+    else if (sf == kBGRA5551 && df == NiPixelFormat_BGRA16)
         convert = NiDevImageConverter_ConvertRGBA16ToBGRA16;
-    else if (sf == DAT_011aa3c0 && df == kBGRA5551)
+    else if (sf == NiPixelFormat_BGRA16 && df == kBGRA5551)
         convert = NiPalette_NiDevImageConverter_ConvertRGBA16ToBGRA16_Thunk;
     else
     {
@@ -326,12 +326,12 @@ bool NiDevImageConverter::ConvertMipLevel(NiPixelData& kDest, const NiPixelData&
             else
                 return false;
         }
-        else if (df == DAT_011aa2e8)
+        else if (df == NiPixelFormat_RGB24)
         {
             if (srcBpp == 16)
                 convert = UnpackPixels;
             else if (srcBpp == 24)
-                convert = NiDevImageConverter_ProcessEntries_00a7a1f0;
+                convert = NiDevImageConverter_Convert24ToRGB24;
             else if (srcBpp == 32)
                 convert = ConvertPixelsToRgb;
             else
@@ -363,27 +363,27 @@ bool NiDevImageConverter::CanConvertPixelFormat(const NiPixelFormat& kSrcFmt, co
         return false;
     if (dstBpp == 24 && (bits.m_uiGreenMask != 0xff00 || (bits.m_uiRedMask != 0xff && bits.m_uiRedMask != 0xff0000)))
         return false;
-    if (kSrcFmt == DAT_011aa180 || kSrcFmt == DAT_011aa1c8)
+    if (kSrcFmt == NiPixelFormat_PAL4 || kSrcFmt == NiPixelFormat_PALA4)
     {
         if (dstFormat == 0 || dstFormat == 1)
         {
             if (dstBpp != 24 && dstBpp != 32)
                 return false;
         }
-        else if (kDestFmt != DAT_011aa180 && kDestFmt != DAT_011aa1c8)
+        else if (kDestFmt != NiPixelFormat_PAL4 && kDestFmt != NiPixelFormat_PALA4)
             return false;
     }
-    else if (kSrcFmt == DAT_011aa210 || kSrcFmt == DAT_011aa258)
+    else if (kSrcFmt == NiPixelFormat_PAL8 || kSrcFmt == NiPixelFormat_PALA8)
     {
         if (dstFormat == 0 || dstFormat == 1)
         {
             if (dstBpp != 16 && dstBpp != 24 && dstBpp != 32)
                 return false;
         }
-        else if (kDestFmt != DAT_011aa210 && kDestFmt != DAT_011aa258)
+        else if (kDestFmt != NiPixelFormat_PAL8 && kDestFmt != NiPixelFormat_PALA8)
             return false;
     }
-    else if (kSrcFmt == DAT_011aa2e8 || kSrcFmt == SOURCE_FORMAT_RGB || kSrcFmt.IsField4InRange())
+    else if (kSrcFmt == NiPixelFormat_RGB24 || kSrcFmt == SOURCE_FORMAT_RGB || kSrcFmt.IsField4InRange())
     {
         if (dstFormat == 0 || dstFormat == 1 || dstFormat == 8 || dstFormat == 9)
         {
@@ -393,7 +393,7 @@ bool NiDevImageConverter::CanConvertPixelFormat(const NiPixelFormat& kSrcFmt, co
         else
             return false;
     }
-    else if (kSrcFmt == DAT_011aa408 || kSrcFmt == kBUMPLUMA32)
+    else if (kSrcFmt == NiPixelFormat_BUMP16 || kSrcFmt == kBUMPLUMA32)
     {
         if (dstFormat == 8 || dstFormat == 9)
         {
@@ -403,7 +403,7 @@ bool NiDevImageConverter::CanConvertPixelFormat(const NiPixelFormat& kSrcFmt, co
         else
             return false;
     }
-    else if (kSrcFmt == kBGRA5551 || kSrcFmt == DAT_011aa3c0)
+    else if (kSrcFmt == kBGRA5551 || kSrcFmt == NiPixelFormat_BGRA16)
     {
         if (dstBpp != 16)
             return false;
@@ -418,7 +418,7 @@ bool NiDevImageConverter::CanConvertPixelFormat(const NiPixelFormat& kSrcFmt, co
 // pdb params: kSrcFmt
 bool NiDevImageConverter::IsSupportedSourceFormat(const NiPixelFormat& kSrcFmt)
 {
-    if (kSrcFmt == DAT_011aa180 || kSrcFmt == DAT_011aa210 || kSrcFmt == DAT_011aa2e8)
+    if (kSrcFmt == NiPixelFormat_PAL4 || kSrcFmt == NiPixelFormat_PAL8 || kSrcFmt == NiPixelFormat_RGB24)
         return true;
     return false;
 }
@@ -428,7 +428,7 @@ bool NiDevImageConverter::IsSupportedSourceFormat(const NiPixelFormat& kSrcFmt)
 // pdb params: kSrcFmt
 bool NiDevImageConverter::IsSupportedDestinationFormat(const NiPixelFormat& kSrcFmt)
 {
-    if (kSrcFmt == DAT_011aa1c8 || kSrcFmt == DAT_011aa258 || kSrcFmt == SOURCE_FORMAT_RGB)
+    if (kSrcFmt == NiPixelFormat_PALA4 || kSrcFmt == NiPixelFormat_PALA8 || kSrcFmt == SOURCE_FORMAT_RGB)
         return true;
     return false;
 }
@@ -474,17 +474,17 @@ template <class T> struct PoolAllocatorBase
     static LinkedListEntry* ms_pFreeList;
 };
 
-extern int DAT_0109d9c4;
-extern RecursiveSpinLock g_011c5f80;
+extern int NiDevImageConverter_vftable; // src: EXE 0x0109d9c4 (old: DAT_0109d9c4)
+extern RecursiveSpinLock NiTAbstractPoolAllocator_ms_kSpinLock; // src: XBOX_RETAIL_PDB 0x8306350c (old: g_011c5f80)
 extern unsigned int DAT_011c5f84;
-void __fastcall FUN_00a76680(void* pThis);
+void __fastcall NiImageConverter_Destructor(void* pThis);
 
 // @fnv 0x00a7aff0
-// src: GUESS 0x00a7aff0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c0e440
 // pdb: NiDevImageConverter::~NiDevImageConverter | NiDevImageConverter.obj | retail, object-file run extension, low
-void NiDevImageConverter::ProcessEntries_00a7aff0()
+void NiDevImageConverter::NiDevImageConverter_Destructor()
 {
-    *(void**)this = &DAT_0109d9c4;
+    *(void**)this = &NiDevImageConverter_vftable;
     while (m_kImageReaderList.m_kItemCount.m_uiCount)
     {
         NiTListItem<NiImageReader*>* node = m_kImageReaderList.m_pkHead;
@@ -499,13 +499,13 @@ void NiDevImageConverter::ProcessEntries_00a7aff0()
         }
         NiImageReader* entry = (NiImageReader*)node->m_element;
         node->m_element = 0;
-        g_011c5f80.Lock(0);
+        NiTAbstractPoolAllocator_ms_kSpinLock.Lock(0);
         node->m_pkPrev = 0;
         node->m_pkNext = reinterpret_cast<NiTListItem<NiImageReader*>*>(PoolAllocatorBase<unsigned int>::ms_pFreeList);
         PoolAllocatorBase<unsigned int>::ms_pFreeList = reinterpret_cast<PoolAllocatorBase<unsigned int>::LinkedListEntry*>(node);
         if (--DAT_011c5f84 == 0)
         {
-            g_011c5f80.m_uiOwningThreadID = 0;
+            NiTAbstractPoolAllocator_ms_kSpinLock.m_uiOwningThreadID = 0;
         }
         --m_kImageReaderList.m_kItemCount.m_uiCount;
         if (entry)
@@ -515,8 +515,8 @@ void NiDevImageConverter::ProcessEntries_00a7aff0()
     }
     ((BSShaderLightingProperty*)&m_kImageReaderList.m_pkHead)->ClearLights();
     typedef void(__fastcall * InitCapsFn)(void*);
-    ((InitCapsFn)&NiD3DDefaultShader::SetShaderName)(&m_kPixelDataExpander);
-    FUN_00a76680(this);
+    ((InitCapsFn)&NiD3DDefaultShader_View::SetShaderName)(&m_kPixelDataExpander);
+    NiImageConverter_Destructor(this);
 }
 
 // @fnv 0x00a77940
@@ -535,8 +535,8 @@ void* NiDevImageConverter::GetImageReaderList()
 }
 
 // @fnv 0x00a79e20
-// src: GUESS 0x00a79e20 (confidence: low)
-void __cdecl Object_ProcessEntries_00a79e20(unsigned int width, unsigned int height, unsigned int, unsigned char* dst, void* tableSrc,
+// src: XBOX_RETAIL_PDB 0x82c0ce58
+void __cdecl NiDevImageConverter_ConvertPALA8To24(unsigned int width, unsigned int height, unsigned int, unsigned char* dst, void* tableSrc,
                           void* codeSrc, const unsigned char* src)
 {
     unsigned char* table = *(unsigned char**)((unsigned char*)tableSrc + 0x14);
@@ -648,7 +648,7 @@ void __cdecl _delete(void*, unsigned int);
 // @fnv 0x00a7b260
 void* NiDevImageConverter::DestroyIfFlagged(unsigned int auiFlags)
 {
-    ProcessEntries_00a7aff0();
+    NiDevImageConverter_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xA00);
     return this;
@@ -931,11 +931,11 @@ inline NiImageReader* const& NiDevImageConverter::GetNext(NiTListItem<NiImageRea
 }
 
 // @fnv 0x00a77d10
-// src: XBOX_PDB 0x00a77d10
+// src: XBOX_RETAIL_PDB 0x82c0a3d0 (was XBOX_PDB)
 // pdb: NiDevImageConverter::ReadImageFile | NiDevImageConverter.obj | retail, object-file gap fill, high
 // pdb params: pcFilename, pkOptDest, apFile
 // pdb locals: kFileName, pcExt, pkIter, acStandardFilename, pkReader, pkIstr, pkDest
-NiPixelData* NiDevImageConverter::ReadImageFile_00a77d10(const char* pcFilename, NiPixelData* pkOptDest, NiFile* apFile)
+NiPixelData* NiDevImageConverter::NiDevImageConverter_ReadImageFile(const char* pcFilename, NiPixelData* pkOptDest, NiFile* apFile)
 {
     NiTListItem<NiImageReader*>* pkPos = m_kImageReaderList.m_pkHead;
     char acStandardFilename[260];
@@ -968,20 +968,20 @@ NiPixelData* NiDevImageConverter::ReadImageFile_00a77d10(const char* pcFilename,
     return 0;
 }
 
-extern const NiPixelFormat DAT_011aad98;
-extern const NiPixelFormat DAT_011aa768;
-extern const NiPixelFormat DAT_011aa6d8;
-extern const NiPixelFormat DAT_011aa600;
-extern const NiPixelFormat DAT_011aa648;
-extern const NiPixelFormat DAT_011aa690;
-extern const NiPixelFormat DAT_011aa570;
-extern const NiPixelFormat DAT_011aa5b8;
-extern const NiPixelFormat DAT_011aab58;
-extern const NiPixelFormat DAT_011aaac8;
-extern const NiPixelFormat DAT_011aa960;
-extern const NiPixelFormat DAT_011aa9f0;
-extern const NiPixelFormat DAT_011aa8d0;
-extern const NiPixelFormat DAT_011aa498;
+extern const NiPixelFormat NiPixelFormat_L8; // src: XBOX_RETAIL_PDB 0x830448a8 (old: DAT_011aad98)
+extern const NiPixelFormat NiPixelFormat_A8; // src: XBOX_RETAIL_PDB 0x83044278 (old: DAT_011aa768)
+extern const NiPixelFormat NiPixelFormat_R16; // src: XBOX_RETAIL_PDB 0x830441e8 (old: DAT_011aa6d8)
+extern const NiPixelFormat NiPixelFormat_R32; // src: XBOX_RETAIL_PDB 0x83044110 (old: DAT_011aa600)
+extern const NiPixelFormat NiPixelFormat_RG32; // src: XBOX_RETAIL_PDB 0x83044158 (old: DAT_011aa648)
+extern const NiPixelFormat NiPixelFormat_RG64; // src: XBOX_RETAIL_PDB 0x830441a0 (old: DAT_011aa690)
+extern const NiPixelFormat NiPixelFormat_RGBA128; // src: XBOX_RETAIL_PDB 0x83044080 (old: DAT_011aa570)
+extern const NiPixelFormat NiPixelFormat_RGBA64; // src: XBOX_RETAIL_PDB 0x830440c8 (old: DAT_011aa5b8)
+extern const NiPixelFormat NiPixelFormat_BGRX8888; // src: XBOX_RETAIL_PDB 0x83044668 (old: DAT_011aab58)
+extern const NiPixelFormat NiPixelFormat_BGRA8888; // src: XBOX_RETAIL_PDB 0x830445d8 (old: DAT_011aaac8)
+extern const NiPixelFormat NiPixelFormat_BGRA5551; // src: XBOX_RETAIL_PDB 0x83044470 (old: DAT_011aa960)
+extern const NiPixelFormat NiPixelFormat_BGRA4444; // src: XBOX_RETAIL_PDB 0x83044500 (old: DAT_011aa9f0)
+extern const NiPixelFormat NiPixelFormat_BGR565; // src: XBOX_RETAIL_PDB 0x830443e0 (old: DAT_011aa8d0)
+extern const NiPixelFormat NiPixelFormat_DXT1; // src: XBOX_RETAIL_PDB 0x83043fa8 (old: DAT_011aa498)
 extern const NiPixelFormat DAT_011aa4e0;
 extern const NiPixelFormat DAT_011aa528;
 
@@ -996,54 +996,54 @@ const NiPixelFormat* NiDevImageConverter::FindClosestPixelFormatDX9(const NiText
     if (kFmtPrefs.m_ePreferredPixelLayout == 7)
     {
         if (kFmtPrefs.m_eAlphaFormat == 0)
-            return &DAT_011aad98;
-        return &DAT_011aa768;
+            return &NiPixelFormat_L8;
+        return &NiPixelFormat_A8;
     }
     if (kFmtPrefs.m_ePreferredPixelLayout == 8)
-        return &DAT_011aa6d8;
+        return &NiPixelFormat_R16;
     if (kFmtPrefs.m_ePreferredPixelLayout == 9)
-        return &DAT_011aa600;
+        return &NiPixelFormat_R32;
     if (kFmtPrefs.m_ePreferredPixelLayout == 10)
-        return &DAT_011aa648;
+        return &NiPixelFormat_RG32;
     if (kFmtPrefs.m_ePreferredPixelLayout == 11)
-        return &DAT_011aa690;
+        return &NiPixelFormat_RG64;
     if (kFmtPrefs.m_ePreferredPixelLayout == 14)
-        return &DAT_011aa570;
+        return &NiPixelFormat_RGBA128;
     if (kFmtPrefs.m_ePreferredPixelLayout == 13)
-        return &DAT_011aa5b8;
+        return &NiPixelFormat_RGBA64;
     if (kFmtPrefs.m_ePreferredPixelLayout == 12)
-        return &DAT_011aa5b8;
+        return &NiPixelFormat_RGBA64;
     if (kFmtPrefs.m_ePreferredPixelLayout == 2)
     {
         if (kFmtPrefs.m_eAlphaFormat == 0)
-            return &DAT_011aab58;
-        return &DAT_011aaac8;
+            return &NiPixelFormat_BGRX8888;
+        return &NiPixelFormat_BGRA8888;
     }
     if (kFmtPrefs.m_ePreferredPixelLayout == 1)
     {
         if (kFmtPrefs.m_eAlphaFormat == 1)
-            return &DAT_011aa960;
+            return &NiPixelFormat_BGRA5551;
         if (kFmtPrefs.m_eAlphaFormat == 2)
-            return &DAT_011aa9f0;
-        return &DAT_011aa8d0;
+            return &NiPixelFormat_BGRA4444;
+        return &NiPixelFormat_BGR565;
     }
     if (kFmtPrefs.m_ePreferredPixelLayout == 0 || kFmtPrefs.m_ePreferredPixelLayout == 5)
     {
         if (kFmtPrefs.m_eAlphaFormat == 2)
             return &DAT_011aa528;
-        return &DAT_011aa498;
+        return &NiPixelFormat_DXT1;
     }
     if (kFmtPrefs.m_ePreferredPixelLayout == 3)
     {
         if (kDesiredFmt.m_eFormat == NiPixelFormat::FORMAT_DXT1)
-            return &DAT_011aa498;
+            return &NiPixelFormat_DXT1;
         if (kDesiredFmt.m_eFormat == NiPixelFormat::FORMAT_DXT3)
             return &DAT_011aa4e0;
         if (kDesiredFmt.m_eFormat == NiPixelFormat::FORMAT_DXT5)
             return &DAT_011aa528;
         if (kFmtPrefs.m_eAlphaFormat == 2)
             return &DAT_011aa528;
-        return &DAT_011aa498;
+        return &NiPixelFormat_DXT1;
     }
     if (kFmtPrefs.m_ePreferredPixelLayout == 4)
         return &kBUMPLUMA32;
@@ -1052,14 +1052,14 @@ const NiPixelFormat* NiDevImageConverter::FindClosestPixelFormatDX9(const NiText
         if (kDesiredFmt.IsField4InRange() || const_cast<NiPixelFormat&>(kDesiredFmt).GetPalettized())
         {
             if (kDesiredFmt.m_eFormat == NiPixelFormat::FORMAT_DXT1)
-                return &DAT_011aa498;
+                return &NiPixelFormat_DXT1;
             if (kDesiredFmt.m_eFormat == NiPixelFormat::FORMAT_DXT3)
                 return &DAT_011aa4e0;
             if (kDesiredFmt.m_eFormat == NiPixelFormat::FORMAT_DXT5)
                 return &DAT_011aa528;
             if (kFmtPrefs.m_eAlphaFormat == 2)
                 return &DAT_011aa528;
-            return &DAT_011aa498;
+            return &NiPixelFormat_DXT1;
         }
         if (kDesiredFmt.m_ucBitsPerPixel == 16)
         {
@@ -1071,38 +1071,38 @@ const NiPixelFormat* NiDevImageConverter::FindClosestPixelFormatDX9(const NiText
             if (kDesiredFmt.IsField4InRange())
                 alpha = true;
             if (kFmtPrefs.m_eAlphaFormat == 1)
-                return &DAT_011aa960;
+                return &NiPixelFormat_BGRA5551;
             if (kFmtPrefs.m_eAlphaFormat == 2)
-                return &DAT_011aa9f0;
+                return &NiPixelFormat_BGRA4444;
             if (kFmtPrefs.m_eAlphaFormat == 0)
-                return &DAT_011aa8d0;
+                return &NiPixelFormat_BGR565;
             if (alpha)
-                return &DAT_011aa9f0;
-            return &DAT_011aa8d0;
+                return &NiPixelFormat_BGRA4444;
+            return &NiPixelFormat_BGR565;
         }
         if (kDesiredFmt.m_ucBitsPerPixel == 32)
         {
             if (kFmtPrefs.m_eAlphaFormat == 0)
-                return &DAT_011aab58;
+                return &NiPixelFormat_BGRX8888;
             if (kFmtPrefs.m_eAlphaFormat == 1 || kFmtPrefs.m_eAlphaFormat == 2)
-                return &DAT_011aaac8;
+                return &NiPixelFormat_BGRA8888;
             if (kDesiredFmt.m_eFormat == NiPixelFormat::FORMAT_RGB)
-                return &DAT_011aab58;
+                return &NiPixelFormat_BGRX8888;
             if (kDesiredFmt.m_eFormat == NiPixelFormat::FORMAT_RGBA)
-                return &DAT_011aaac8;
+                return &NiPixelFormat_BGRA8888;
         }
     }
     return &kDesiredFmt;
 }
 
-extern const NiPixelFormat DAT_011aa498;
+extern const NiPixelFormat NiPixelFormat_DXT1; // src: XBOX_RETAIL_PDB 0x83043fa8 (old: DAT_011aa498)
 extern const NiPixelFormat DAT_011aa4e0;
 extern const NiPixelFormat DAT_011aa528;
-extern const NiPixelFormat DAT_011aa570;
-extern const NiPixelFormat DAT_011aa5b8;
-extern const NiPixelFormat DAT_011aa8d0;
-extern const NiPixelFormat DAT_011aa9f0;
-extern const NiPixelFormat DAT_011aaac8;
+extern const NiPixelFormat NiPixelFormat_RGBA128; // src: XBOX_RETAIL_PDB 0x83044080 (old: DAT_011aa570)
+extern const NiPixelFormat NiPixelFormat_RGBA64; // src: XBOX_RETAIL_PDB 0x830440c8 (old: DAT_011aa5b8)
+extern const NiPixelFormat NiPixelFormat_BGR565; // src: XBOX_RETAIL_PDB 0x830443e0 (old: DAT_011aa8d0)
+extern const NiPixelFormat NiPixelFormat_BGRA4444; // src: XBOX_RETAIL_PDB 0x83044500 (old: DAT_011aa9f0)
+extern const NiPixelFormat NiPixelFormat_BGRA8888; // src: XBOX_RETAIL_PDB 0x830445d8 (old: DAT_011aaac8)
 
 static inline unsigned char GetAlphaBits_a78910(const NiPixelFormat& kFmt)
 {
@@ -1118,12 +1118,12 @@ static __forceinline const NiPixelFormat* PickCompressed_a78910(const NiPixelFor
 {
     NiPixelFormat::Format eFormat = kFmt.m_eFormat;
     if (eFormat == NiPixelFormat::FORMAT_DXT1)
-        return &DAT_011aa498;
+        return &NiPixelFormat_DXT1;
     if (eFormat == NiPixelFormat::FORMAT_DXT3)
         return &DAT_011aa4e0;
     if (eFormat == NiPixelFormat::FORMAT_DXT5)
         return &DAT_011aa528;
-    return bAlpha ? &DAT_011aa528 : &DAT_011aa498;
+    return bAlpha ? &DAT_011aa528 : &NiPixelFormat_DXT1;
 }
 
 static inline bool IsPalettized_a78910(const NiPixelFormat& kFmt)
@@ -1149,15 +1149,15 @@ const NiPixelFormat* NiDevImageConverter::SelectFormat(const NiTexture::TextureF
 
     int eLayout = kPrefs.m_ePreferredPixelLayout;
     if (eLayout == 14)
-        return &DAT_011aa570;
+        return &NiPixelFormat_RGBA128;
     if (eLayout == 13)
-        return &DAT_011aa5b8;
+        return &NiPixelFormat_RGBA64;
     if (eLayout == 2)
-        return &DAT_011aaac8;
+        return &NiPixelFormat_BGRA8888;
     if (eLayout == 1)
-        return bAlpha ? &DAT_011aa9f0 : &DAT_011aa8d0;
+        return bAlpha ? &NiPixelFormat_BGRA4444 : &NiPixelFormat_BGR565;
     if (eLayout == 0 || eLayout == 5)
-        return bAlpha ? &DAT_011aa528 : &DAT_011aa498;
+        return bAlpha ? &DAT_011aa528 : &NiPixelFormat_DXT1;
     if (eLayout == 3)
         return PickCompressed_a78910(kDestFmt, bAlpha);
     if (eLayout == 4)
@@ -1168,17 +1168,17 @@ const NiPixelFormat* NiDevImageConverter::SelectFormat(const NiTexture::TextureF
             return PickCompressed_a78910(kDestFmt, bAlpha);
         unsigned char ucBpp = kDestFmt.m_ucBitsPerPixel;
         if (ucBpp == 16)
-            return bAlpha ? &DAT_011aa9f0 : &DAT_011aa8d0;
+            return bAlpha ? &NiPixelFormat_BGRA4444 : &NiPixelFormat_BGR565;
         if (ucBpp == 64)
-            return &DAT_011aa5b8;
+            return &NiPixelFormat_RGBA64;
         if (ucBpp == 128)
-            return &DAT_011aa570;
+            return &NiPixelFormat_RGBA128;
     }
-    return &DAT_011aaac8;
+    return &NiPixelFormat_BGRA8888;
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned);
-void __cdecl _NiFree_00aa10f0(void*);
+void* __cdecl _NiMalloc_2(unsigned);
+void __cdecl _NiFree_2(void*);
 // Expands 4-bit paletted source pixels into a 32-bit color buffer using the palette and bit-shift masks, then frees the temporary buffer.
 // @fnv 0x00a790a0
 // pdb: NiDevImageConverter::ConvertPAL4To32 | NiDevImageConverter.obj | retail, object-file run extension, low
@@ -1190,7 +1190,7 @@ void __cdecl ExpandPalettedImage(unsigned width, unsigned height, unsigned unuse
                                  const unsigned char* src, const NiDevImageConverter::PixelFormatBitLayout& srcBits)
 {
     const NiPalette::PaletteColorEntry* entries = reinterpret_cast<NiPalette::PaletteColorEntry*>(palette->m_pkPalette);
-    unsigned char* expanded = (unsigned char*)_NiMalloc_00aa1070(width * height);
+    unsigned char* expanded = (unsigned char*)_NiMalloc_2(width * height);
     unsigned count = (width >> 1) * height;
     unsigned char* saved = expanded;
     for (unsigned i = 0; i < count; ++i)
@@ -1214,10 +1214,10 @@ void __cdecl ExpandPalettedImage(unsigned width, unsigned height, unsigned unuse
     for (unsigned y = 0; y < height; ++y)
         for (unsigned x = 0; x < width; ++x)
             *output++ = colors[*read++];
-    _NiFree_00aa10f0(saved);
+    _NiFree_2(saved);
 }
 
-void* _NiMalloc_00aa1070(unsigned int uiSize);
+void* _NiMalloc_2(unsigned int uiSize);
 void NiFree(void* pvMem);
 
 struct Format_a79310
@@ -1238,7 +1238,7 @@ void __cdecl NiPalette_ExpandFourBitPaletteIndices(unsigned int uiWidth, unsigne
                           NiPalette* pkPalette, Format_a79310* pkFormat, const unsigned char* pSrc)
 {
     NiPalette::PaletteColorEntry* pkEntries = reinterpret_cast<NiPalette::PaletteColorEntry*>(pkPalette->m_pkPalette);
-    unsigned char* pucOut = (unsigned char*)_NiMalloc_00aa1070(uiWidth * uiHeight);
+    unsigned char* pucOut = (unsigned char*)_NiMalloc_2(uiWidth * uiHeight);
     unsigned int uiBytes = (uiWidth >> 1) * uiHeight;
     unsigned char* pucIndices = pucOut;
     for (unsigned int i = 0; i < uiBytes; i++)
@@ -1419,13 +1419,13 @@ struct ReaderStorage
     int unk178;
     int unk17C;
 };
-struct FUN_00a8d750 : ReaderStorage
+struct NiTGAReader : ReaderStorage // src: EXE 0x0109f4b0 (old: FUN_00a8d750)
 {
-    __declspec(nothrow) FUN_00a8d750() throw();
+    __declspec(nothrow) NiTGAReader() throw();
 };
-struct FUN_00a8c190 : ReaderStorage
+struct NiDDSReader_View : ReaderStorage // src: EXE 0x0109f48c (old: FUN_00a8c190)
 {
-    __declspec(nothrow) FUN_00a8c190() throw();
+    __declspec(nothrow) NiDDSReader_View() throw();
 };
 template <class TAlloc, class T> __forceinline void NiTPointerListBase<TAlloc, T>::AddHead(const T& reader)
 {
@@ -1453,14 +1453,14 @@ void __fastcall InitializeConverterCodec(void*) throw();
 NiDevImageConverter* __fastcall NiDevImageConverter_ctor(NiDevImageConverter* self)
 {
     InitializeConverterBase(self);
-    *(void**)self = &DAT_0109d9c4;
+    *(void**)self = &NiDevImageConverter_vftable;
     InitializeConverterCodec(&self->m_kPixelDataExpander);
     self->m_kImageReaderList.m_kItemCount.m_uiCount = 0;
     self->m_kImageReaderList.m_pkHead = 0;
     self->m_kImageReaderList.m_pkTail = 0;
     self->m_kImageReaderList.AddHead(new (DAT_011f6238.Allocate(sizeof(ReaderStorage))) NiBMPReader);
-    self->m_kImageReaderList.AddHead(reinterpret_cast<NiImageReader*>(new FUN_00a8d750));
-    self->m_kImageReaderList.AddHead(reinterpret_cast<NiImageReader*>(new FUN_00a8c190));
+    self->m_kImageReaderList.AddHead(reinterpret_cast<NiImageReader*>(new NiTGAReader));
+    self->m_kImageReaderList.AddHead(reinterpret_cast<NiImageReader*>(new NiDDSReader_View));
     return self;
 }
 
@@ -1630,7 +1630,7 @@ NiPixelData* __stdcall NiDevImageConverter_GenerateBumpMap(const NiPixelData& kS
         dstStride = 4;
         srcStride = 4;
     }
-    else if (kSrc.m_kPixelFormat == DAT_011aa2e8 && kDestFmt == kBUMPLUMA32)
+    else if (kSrc.m_kPixelFormat == NiPixelFormat_RGB24 && kDestFmt == kBUMPLUMA32)
     {
         dst = ::new (NiPixelData::operator new(sizeof(NiPixelData))) NiPixelData(width, height, kBUMPLUMA32, levels, 1);
         for (level = 0; level < levels; ++level)
@@ -1651,9 +1651,9 @@ NiPixelData* __stdcall NiDevImageConverter_GenerateBumpMap(const NiPixelData& kS
         dstStride = 4;
         srcStride = 3;
     }
-    else if (kSrc.m_kPixelFormat == DAT_011aa2e8)
+    else if (kSrc.m_kPixelFormat == NiPixelFormat_RGB24)
     {
-        dst = ::new (NiPixelData::operator new(sizeof(NiPixelData))) NiPixelData(width, height, DAT_011aa408, levels, 1);
+        dst = ::new (NiPixelData::operator new(sizeof(NiPixelData))) NiPixelData(width, height, NiPixelFormat_BUMP16, levels, 1);
         dstStride = 2;
         srcStride = 3;
     }
@@ -1795,22 +1795,23 @@ NiPixelData* NiDevImageConverter::GenerateMipmapPyramidFromFiles(const char** pp
     return pkDest;
 }
 
-extern const NiPixelFormat DAT_011aa2a0;
+extern const NiPixelFormat NiPixelFormat_RGBA32; // src: XBOX_RETAIL_PDB 0x83043db0 (old: DAT_011aa2a0)
 
 // Generates RGB or RGBA mip levels by averaging pixels from the preceding level.
 // @fnv 0x00a78090
+// src: XBOX_RETAIL_PDB 0x82c0a910
 // pdb: NiDevImageConverter::GenerateMipmapLevels | NiDevImageConverter.obj | retail, object-file gap fill, high
 // pdb params: pkSrc, pkOptDest
 // pdb locals: uiFineRowStride, kDestFmt, pkDest, kSrcFmt, uiMipmapLevels, uiFace, j, k, i, uiCoarseHeight, uiCoarseWidth, pucFine, pucCoarse
-NiPixelData* NiDevImageConverter::GenerateMipmaps(NiPixelData* pkSrc, NiPixelData* pkOptDest)
+NiPixelData* NiDevImageConverter::NiDevImageConverter_GenerateMipmapLevels(NiPixelData* pkSrc, NiPixelData* pkOptDest)
 {
     const NiPixelFormat& sourceFormat = pkSrc->m_kPixelFormat;
     NiPixelFormat format;
 
     if (IsSupportedSourceFormat(sourceFormat))
-        format = DAT_011aa2e8;
+        format = NiPixelFormat_RGB24;
     else if (IsSupportedDestinationFormat(sourceFormat))
-        format = DAT_011aa2a0;
+        format = NiPixelFormat_RGBA32;
     else
         return 0;
 
@@ -1833,7 +1834,7 @@ NiPixelData* NiDevImageConverter::GenerateMipmaps(NiPixelData* pkSrc, NiPixelDat
     for (unsigned int face = 0; face < pkSrc->m_uiFaces; ++face)
     {
 
-        if (format.operator==(DAT_011aa2e8))
+        if (format.operator==(NiPixelFormat_RGB24))
         {
 
             for (unsigned int level = 1; level < levels; ++level)
@@ -1899,7 +1900,7 @@ NiPixelData* NiDevImageConverter::GenerateMipmaps(NiPixelData* pkSrc, NiPixelDat
             }
         }
 
-        else if (format.operator==(DAT_011aa2a0))
+        else if (format.operator==(NiPixelFormat_RGBA32))
         {
 
             for (unsigned int level = 1; level < levels; ++level)
@@ -2064,8 +2065,8 @@ struct Format_a7a1f0
 void __cdecl FUN_00ec44d0(void* destination, const void* source, unsigned int size);
 
 // @fnv 0x00a7a1f0
-// src: GUESS 0x00a7a1f0 (confidence: low)
-void __cdecl NiDevImageConverter_ProcessEntries_00a7a1f0(unsigned int width, unsigned int height, unsigned int unused, unsigned char* destination,
+// src: XBOX_RETAIL_PDB 0x82c0d2b0
+void __cdecl NiDevImageConverter_Convert24ToRGB24(unsigned int width, unsigned int height, unsigned int unused, unsigned char* destination,
                           unsigned int unused2, unsigned int FlushUsageData, unsigned char* source,
                           Format_a7a1f0* format)
 {
@@ -2179,7 +2180,7 @@ NiPixelData* NiDevImageConverter::ConvertPixelData(const NiPixelData& kSrc, cons
         (kDstFmt.GetFormat() == NiPixelFormat::FORMAT_RGB || kDstFmt.GetFormat() == NiPixelFormat::FORMAT_RGBA ||
          kDstFmt.GetFormat() == NiPixelFormat::FORMAT_BUMP || kDstFmt.GetFormat() == NiPixelFormat::FORMAT_BUMPLUMA))
     {
-        spMipmap = GenerateMipmaps(pkSrc, pkOptDest);
+        spMipmap = NiDevImageConverter_GenerateMipmapLevels(pkSrc, pkOptDest);
         if (spMipmap)
             mipSource = spMipmap;
         else

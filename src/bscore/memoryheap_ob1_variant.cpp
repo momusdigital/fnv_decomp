@@ -4,7 +4,7 @@
 #include "memoryheap_decls.h"
 #include "../../include/MemoryManager.h"
 __declspec(dllimport) int __stdcall VirtualFree(void*, unsigned long, unsigned long);
-struct FUN_00aa7ab0_s
+struct MemoryHeap_View4 // src: XBOX_RETAIL_PDB 0x8286d7d8 (old: FUN_00aa7ab0_s)
 {
     unsigned int MemoryHeap_CleanExtraPages(char* apMem, unsigned int aiCurrentSize, unsigned int aiFreeBytes);
 };
@@ -12,7 +12,7 @@ struct FUN_00aa7a30_shell
 {
     unsigned int FreeVirtualMemory(const void* p);
 };
-struct FUN_00aa7c00_shell
+struct MemoryHeap_View5 // src: XBOX_DEBUG_PDB 0x830f9278 (old: FUN_00aa7c00_shell)
 {
     unsigned int __thiscall MemoryHeap_TotalSize(const void* apPointer);
 };
@@ -24,7 +24,7 @@ struct FUN_00aa7c50_s
 {
     int return_0_0();
 };
-struct FUN_00aa7c60_cls
+struct MemoryHeap_View2 // src: XBOX_RETAIL_PDB 0x8286d578 (old: FUN_00aa7c60_cls)
 {
     char pad[0x20f0];
     bool m_bFlag;
@@ -36,7 +36,7 @@ struct FUN_00aa7d60_blk
     unsigned int a;
     unsigned int flags;
 };
-struct FUN_00aa7d60_cls
+struct MemoryHeap_View6 // src: XBOX_RETAIL_PDB 0x8286d850 (old: FUN_00aa7d60_cls)
 {
     char pad0[0x10];
     unsigned int m_uiPage;
@@ -46,10 +46,10 @@ extern MemoryManager g_memoryManager;
 struct FakeHeap
 {
     void FUN_00aa7930();
-    void* FUN_00aa7e20(unsigned int);
+    void* MemoryHeap_ScalarDeletingDestructor(unsigned int);
 };
 void __fastcall MemoryHeap_DoNothing(void* this_ptr);
-struct FUN_00b02710_Cls
+struct AbstractHeap_View3 // src: XBOX_DEBUG_PDB 0x830f9938 (old: FUN_00b02710_Cls)
 {
     void AbstractHeap_CommitPages(void*, int);
 };
@@ -68,7 +68,7 @@ struct FUN_00aa7ca0_obj
     virtual void v01();
     virtual unsigned int v02(void* pOut, unsigned int uiSize);
 };
-struct FUN_00aa7ca0_cls
+struct MemoryHeap_View3 // src: XBOX_RETAIL_PDB 0x8286d590 (old: FUN_00aa7ca0_cls)
 {
     char pad0[0x20f0];
     bool m_bFlag;
@@ -81,7 +81,7 @@ struct AA7D00Stream
     virtual void vfunc01();
     virtual int Write(const void* pvBuffer, unsigned int uiBytes);
 };
-struct AA7D00Saver
+struct MemoryHeap_View // src: XBOX_RETAIL_PDB 0x8286d5f8 (old: AA7D00Saver)
 {
     int unk0000;
     int unk0004;

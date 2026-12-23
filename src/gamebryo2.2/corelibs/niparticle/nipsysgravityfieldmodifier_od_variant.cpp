@@ -8,25 +8,25 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravityfieldmodifier.cpp
 extern "C"
 {
-    extern const void* g_01202708;
+    extern const void* NiPSysGravityFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091e00 (old: g_01202708)
 }
 
 // @fnv 0x00c2a9b0
 // src: COMMUNITY 0x00c2a9b0
 const void* __cdecl NiPSysGravityFieldModifier_GetRTTI()
 {
-    return &g_01202708;
+    return &NiPSysGravityFieldModifier_ms_RTTI;
 }
 
 extern double DAT_01017cf8;
-struct FUN_004a0c10_s
+struct NiPoint3_View194 // src: XBOX_DEBUG_PDB 0x825c1d88 (old: FUN_004a0c10_s)
 {
     float x, y, z;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
 };
 // @fnv 0x004a0c10
-// src: XBOX_PDB 0x004a0c10
-void FUN_004a0c10_s::Unitize_004a0c10()
+// src: XBOX_DEBUG_PDB 0x825c1d88 (was XBOX_PDB)
+void NiPoint3_View194::NiPoint3_Unitize_2()
 {
     float len = ((NiPoint3*)this)->Length();
     if (len > DAT_01017cf8)

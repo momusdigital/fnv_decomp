@@ -94,7 +94,7 @@ class FUN_00cdf620_Target
     virtual void V15(FUN_00cdf620_Arg* pkArg);
 };
 
-struct FUN_00cdf620_cls
+struct hkpMalleableConstraintData_View4 // src: XBOX_RETAIL_PDB 0x829b9e70 (old: FUN_00cdf620_cls)
 {
     int m_00;
     int m_04;
@@ -102,13 +102,14 @@ struct FUN_00cdf620_cls
     FUN_00cdf620_Target* m_target;
     char m_10;
 
-    void DispatchArg(FUN_00cdf620_Arg* info);
+    void getConstraintInfo(FUN_00cdf620_Arg* info);
 };
 
 // @fnv 0x00cdf620
+// src: XBOX_RETAIL_PDB 0x829b9e70
 // pdb: hkpMalleableConstraintData::getConstraintInfo | hkpMalleableConstraintData.obj | retail, vtable slot, high
 // pdb params: info
-void FUN_00cdf620_cls::DispatchArg(FUN_00cdf620_Arg* info)
+void hkpMalleableConstraintData_View4::getConstraintInfo(FUN_00cdf620_Arg* info)
 {
     m_target->V15(info);
     info->m_data = &m_10;
@@ -167,7 +168,7 @@ hkpConstraintData* MalleableGetterStandIn::hkpMalleableConstraintData_getWrapped
     return m_constraintData;
 }
 
-struct FUN_00cdf6d0_t
+struct hkpMalleableConstraintData_View5 // src: XBOX_RETAIL_PDB 0x829b9f40 (old: FUN_00cdf6d0_t)
 {
     int m_auiShapeKeys[3];
     int m_field_c;
@@ -176,7 +177,7 @@ struct FUN_00cdf6d0_t
 
 // @fnv 0x00cdf6d0
 // src: GUESS 0x00cdf6d0 (confidence: low)
-int FUN_00cdf6d0_t::GetFieldC()
+int hkpMalleableConstraintData_View5::GetFieldC()
 {
     return m_field_c;
 }
@@ -255,7 +256,7 @@ struct Cdf7c0Flag
 void hkSimpleContactConstraintDataBuildJacobian(hkpConstraintAtom* atom, Cdf7c0Buf* buf, Cdf7c0Flag writeHeaderSchemas, int param2);
 void hkSolverBuildJacobianFromAtomsNotContact(hkpConstraintAtom* atom, int unk14, Cdf7c0Buf* tmpIn, int param2);
 
-struct Cdf7c0Self
+struct hkpMalleableConstraintData_View2 // src: XBOX_RETAIL_PDB 0x829ba0d8 (old: Cdf7c0Self)
 {
     int unk00;
     int unk04;
@@ -274,7 +275,7 @@ struct Cdf7c0Self
 // pdb: hkpMalleableConstraintData::buildJacobian | hkpMalleableConstraintData.obj | retail, upstream name already matches, high
 // pdb params: in, out
 // pdb locals: info, min
-void Cdf7c0Self::hkpMalleableConstraintData_buildJacobian(const Cdf7c0Buf& in, int out)
+void hkpMalleableConstraintData_View2::hkpMalleableConstraintData_buildJacobian(const Cdf7c0Buf& in, int out)
 {
     Cdf7c0Buf buf = in;
     buf.unk24 *= m_fSpringStrength;

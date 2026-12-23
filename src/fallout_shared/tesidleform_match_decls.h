@@ -37,7 +37,7 @@ class TESFileFormInt_tesidleform
 public:
     int GetTESForm();
 };
-class FUN_005a71d0
+class TwoValues_View // src: XBOX_DEBUG_PDB 0x827b1380 (old: FUN_005a71d0)
 {
   public:
     unsigned int parent;
@@ -56,5 +56,5 @@ class IdleAnimationManager
     NiFormArray* TESIdleManager_AddRootIdleArray(TESIdleForm*);
 };
 extern TESDataHandler* g_dataHandler;
-extern IdleAnimationManager* DAT_011cb6a0;
+extern IdleAnimationManager* pIdleManager; // src: XBOX_RETAIL_PDB 0x8306be50 (old: DAT_011cb6a0)
 #endif

@@ -58,8 +58,8 @@ struct Node_cls
     int unk80;
     int unk84;
     Node_cls();
-    void FUN_00b8ab10(int aiVSize, int aiPSize);
-    void FUN_00b8a790(int a1, float f0, float f1, float f2, float f3);
+    void ImageSpaceShaderParam_InitConstantMap(int aiVSize, int aiPSize);
+    void ImageSpaceShaderParam_SetPixelConstant(int a1, float f0, float f1, float f2, float f3);
     static void* operator new(unsigned int size) throw()
     {
         return DAT_011f6238.Game_DoHeapAlloc(size);
@@ -142,7 +142,7 @@ struct Sub18_cls
     void FUN_00ba3aa0(int a1, Node_cls** out);
 };
 
-struct FUN_00c04aa0_cls
+struct ImageSpaceEffect_View // src: XBOX_RETAIL_PDB 0x828c9c90 (old: FUN_00c04aa0_cls)
 {
     int unk00;
     int unk04;
@@ -167,29 +167,29 @@ struct FUN_00c04aa0_cls
     unsigned char unk56;
     unsigned char unk57;
     float m_58;
-    void SetTextureArraySize(int aiCount);
+    void ImageSpaceEffect_SetEffectCount(int aiCount);
     void SetArrayEntry(int a1, int a2, int a3, int a4, int a5);
-    void FUN_00ba3c70(int a1, int a2, Node_cls* a3, int a4);
+    void ImageSpaceEffect_SetEffect(int a1, int a2, Node_cls* a3, int a4);
     void InitNode(Ctx_cls* a1, int a2);
 };
 
-// Creates a Node_cls, configures it, passes it to m_18, then calls SetArrayEntry and FUN_00ba3c70 using a1->m_08->m_d4.
+// Creates a Node_cls, configures it, passes it to m_18, then calls SetArrayEntry and ImageSpaceEffect_SetEffect using a1->m_08->m_d4.
 // @fnv 0x00c04aa0
-void FUN_00c04aa0_cls::InitNode(Ctx_cls* apCtx, int aiArg)
+void ImageSpaceEffect_View::InitNode(Ctx_cls* apCtx, int aiArg)
 {
-    SetTextureArraySize(1);
+    ImageSpaceEffect_SetEffectCount(1);
     Node_cls* node = new Node_cls();
-    node->FUN_00b8ab10(0, 2);
+    node->ImageSpaceShaderParam_InitConstantMap(0, 2);
     node->m_55 = 0;
     node->m_56 = 0;
-    node->FUN_00b8a790(0, m_58, 0.0f, 0.0f, 0.0f);
+    node->ImageSpaceShaderParam_SetPixelConstant(0, m_58, 0.0f, 0.0f, 0.0f);
     {
         Node_cls* pNodeRef = node;
         m_18.FUN_00ba3aa0(0, &pNodeRef);
     }
     SetArrayEntry(0, 1, 2, 0, 1);
     int iValue = apCtx->m_08->m_d4;
-    FUN_00ba3c70(0, iValue, node, 0);
+    ImageSpaceEffect_SetEffect(0, iValue, node, 0);
 }
 
 struct ConstantMap
@@ -199,8 +199,8 @@ struct ConstantMap
 
 extern unsigned char DAT_01202498;
 extern float DAT_011f9418;
-extern NiDX9Renderer* DAT_011f9508;
-extern NiCamera* DAT_011f917c;
+extern NiDX9Renderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
+extern NiCamera* BSShaderManager_spCamera; // src: XBOX_RETAIL_PDB 0x83091f4c (old: DAT_011f917c)
 extern NiPoint3 DAT_012004f0;
 
 struct FUN_00c04b90_class
@@ -240,14 +240,14 @@ bool FUN_00c04b90_class::UpdateCameraConstants(void* apUnused)
         fVar1 = m_f58;
     }
 
-    NiRenderTargetGroup* pkRT = DAT_011f9508->GetDefaultRT();
+    NiRenderTargetGroup* pkRT = BSShaderManager_pRenderer->GetDefaultRT();
     double d5c = m_f5c;
     unsigned int width = reinterpret_cast<unsigned int>(pkRT->vf36(0));
     float fDiv = (float)(d5c / (float)width);
 
     pkMap->SetReferenceVector(0, fVar1, fDiv, m_f60, 1.0f);
 
-    NiCamera* pCamera = DAT_011f917c;
+    NiCamera* pCamera = BSShaderManager_spCamera;
     NiPoint3 kCol0(pCamera->m_kWorld.m_Rotate.m_pEntry[0][1], pCamera->m_kWorld.m_Rotate.m_pEntry[1][1], pCamera->m_kWorld.m_Rotate.m_pEntry[2][1]);
     NiPoint3 kCol1(pCamera->m_kWorld.m_Rotate.m_pEntry[0][2], pCamera->m_kWorld.m_Rotate.m_pEntry[1][2], pCamera->m_kWorld.m_Rotate.m_pEntry[2][2]);
     NiPoint3 kVec = DAT_012004f0;

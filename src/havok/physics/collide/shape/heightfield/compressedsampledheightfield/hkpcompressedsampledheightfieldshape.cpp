@@ -107,7 +107,7 @@ static inline const HfVec_e49530& HfQ_e49530(const hkVector4& v)
     return reinterpret_cast<const HfVec_e49530&>(v);
 }
 
-class HfShape_e49530 : public hkpSampledHeightFieldShape
+class hkpCompressedSampledHeightFieldShape_View3 : public hkpSampledHeightFieldShape // src: XBOX_RETAIL_PDB 0x82b60888 (old: HfShape_e49530)
 {
   public:
     virtual void v01();
@@ -128,7 +128,7 @@ class HfShape_e49530 : public hkpSampledHeightFieldShape
     void Collide(const HfInput_e49530& input, HfVec_e49530* outputArray) const;
 };
 
-static __forceinline void HfCollide_e49530(const HfShape_e49530& hf, const HfInput_e49530& input,
+static __forceinline void HfCollide_e49530(const hkpCompressedSampledHeightFieldShape_View3& hf, const HfInput_e49530& input,
                                            HfVec_e49530* outputArray)
 {
     HfVec_e49530* sphere = input.m_kSpheres;
@@ -253,14 +253,14 @@ static __forceinline void HfCollide_e49530(const HfShape_e49530& hf, const HfInp
 // @fnv 0x00e49530
 // pdb: hkpCompressedSampledHeightFieldShape::collideSpheres | hkpCompressedSampledHeightFieldShape.obj | retail, vtable slot, high
 // pdb params: input, outputArray
-void HfShape_e49530::Collide(const HfInput_e49530& input, HfVec_e49530* outputArray) const
+void hkpCompressedSampledHeightFieldShape_View3::Collide(const HfInput_e49530& input, HfVec_e49530* outputArray) const
 {
     HfCollide_e49530(*this, input, outputArray);
 }
 
 extern "C" void* __cdecl hkMemoryRouter_getInstance();
 extern "C" void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
-extern int DAT_010e901c;
+extern int hkpCompressedSampledHeightFieldShape_vftable; // src: EXE 0x010e901c (old: DAT_010e901c)
 
 struct hkBoolR_e499
 {
@@ -337,20 +337,20 @@ static __forceinline void Arr16_e499_SetSizeAndGrow(hkArrayBase<hkUint16>& self,
 class Compressed_e499 : public hkpCompressedSampledHeightFieldShape
 {
   public:
-    Compressed_e499* InitializeFields_00e499d0(const HfSrc_e499* hf);
+    Compressed_e499* hkpCompressedSampledHeightFieldShape_Constructor(const HfSrc_e499* hf);
 };
 
 // Initializes a compressed heightfield from a source heightfield by copying parameters, computing height range, and storing scaled 16-bit heights.
 // @fnv 0x00e499d0
-// src: GUESS 0x00e499d0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b60d50
 // pdb: hkpCompressedSampledHeightFieldShape::hkpCompressedSampledHeightFieldShape | hkpCompressedSampledHeightFieldShape.obj | retail, object-file run extension, low
 // pdb params: info, samples, quantizationOffset, quantizationScale
-Compressed_e499* Compressed_e499::InitializeFields_00e499d0(const HfSrc_e499* apSourceHeightField)
+Compressed_e499* Compressed_e499::hkpCompressedSampledHeightFieldShape_Constructor(const HfSrc_e499* apSourceHeightField)
 {
     m_referenceCount = 1;
     m_userData = 0;
     m_type = (hkpShapeType)0xd;
-    *(int**)this = &DAT_010e901c;
+    *(int**)this = &hkpCompressedSampledHeightFieldShape_vftable;
     hkArrayBase<hkUint16>& st = (hkArrayBase<hkUint16>&)m_storage;
     st.m_data = 0;
     st.m_iElementCount = 0;

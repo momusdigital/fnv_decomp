@@ -15,7 +15,7 @@ public:
     PathingRequestCoveredMove();
     virtual ~PathingRequestCoveredMove();
 
-    PathingRequestCoveredMove* FUN_006e4a50();
+    PathingRequestCoveredMove* PathingRequestCoveredMove_Constructor();
 
     void PathingRequestCoveredMove_SetAttackerHealth(float);
     void PathingRequestCoveredMove_SetTargetLocation(unsigned int);

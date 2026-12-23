@@ -52,14 +52,14 @@ void NiQuatTransform::LoadBinary(NiStream& kStream)
     }
 }
 
-struct Inner_00a6db50
+struct NiQuaternion_View // src: XBOX_RETAIL_PDB 0x82bfead8 (old: Inner_00a6db50)
 {
     void __thiscall Set(float, float, float, float);
 };
 struct Outer_00a2bdb0
 {
     int _0;
-    Inner_00a6db50 _4;
+    NiQuaternion_View _4;
     Outer_00a2bdb0* __thiscall ClearInnerVector();
 };
 // Calls the inner object's method with four zero floats and returns this.
@@ -76,7 +76,7 @@ extern NiPoint3 DAT_011a8400;
 extern NiQuaternion DAT_011f3704;
 struct QQuatOps
 {
-    NiQuaternion MultiplyQuaternion(const NiQuaternion& q) const;
+    NiQuaternion NiQuaternion_OperatorMultiply(const NiQuaternion& q) const;
     void FUN_00a38560();
 };
 struct QXform
@@ -110,14 +110,14 @@ struct QXform
     {
         m_kTranslate.x = kInvalidTransformValue;
     }
-    QXform ProcessAndReturnValue_00a38a00(const QXform& kTransform) const;
+    QXform NiQuatTransform_OperatorMultiply(const QXform& kTransform) const;
 };
 // @fnv 0x00a38a00
-// src: GUESS 0x00a38a00 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b994e0
 // pdb: NiQuatTransform::operator* | NiQuatTransform.obj | retail, object-file gap fill, high
 // pdb params: kTransform
 // pdb locals: kDest, fScale, kTempRot
-QXform QXform::ProcessAndReturnValue_00a38a00(const QXform& kTransform) const
+QXform QXform::NiQuatTransform_OperatorMultiply(const QXform& kTransform) const
 {
     QXform kResult;
     if (IsScaleValid() && kTransform.IsScaleValid())
@@ -126,7 +126,7 @@ QXform QXform::ProcessAndReturnValue_00a38a00(const QXform& kTransform) const
         kResult.MakeScaleInvalid();
     if (IsRotateValid() && kTransform.IsRotateValid())
     {
-        NiQuaternion kRotate = ((const QQuatOps*)&m_kRotate)->MultiplyQuaternion(kTransform.m_kRotate);
+        NiQuaternion kRotate = ((const QQuatOps*)&m_kRotate)->NiQuaternion_OperatorMultiply(kTransform.m_kRotate);
         ((QQuatOps*)&kRotate)->FUN_00a38560();
         *(NiQuaternionValue*)&kResult.m_kRotate = *(NiQuaternionValue*)&kRotate;
     }
@@ -286,7 +286,7 @@ QXform2 QXform2::NiQuatTransform_HierApply(const QXform2& kTransform) const
     QMat3 kRot = kQMat3Identity;
     if (IsRotateValid() && kTransform.IsRotateValid())
     {
-        NiQuaternion kQ = ((const QQuatOps*)&m_kRotate)->MultiplyQuaternion(kTransform.m_kRotate);
+        NiQuaternion kQ = ((const QQuatOps*)&m_kRotate)->NiQuaternion_OperatorMultiply(kTransform.m_kRotate);
         ((QQuatOps*)&kQ)->FUN_00a38560();
         *(NiQuaternionValue*)&kRes.m_kRotate = *(NiQuaternionValue*)&kQ;
         ((const QQuatRot*)&m_kRotate)->ToRotationMatrix(kRot);
@@ -348,14 +348,14 @@ struct QQ
 {
     float m_fVectorX, m_fVectorY, m_fVectorZ, m_fScalarPart;
     void Set(float w, float x, float y, float z);
-    QQ MultiplyQuaternion(const QQ& q) const;
+    QQ NiQuaternion_OperatorMultiply(const QQ& q) const;
 };
 // Multiplies this quaternion by q using the Hamilton product and returns the resulting quaternion.
 // @fnv 0x00a2bcf0
-// src: GUESS 0x00a2bcf0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82b8c330
 // pdb: NiQuaternion::operator* | NiTCBRotKey.obj | retail, call graph, high
 // pdb params: c
-QQ QQ::MultiplyQuaternion(const QQ& aQuat) const
+QQ QQ::NiQuaternion_OperatorMultiply(const QQ& aQuat) const
 {
     QQ r;
     r.Set(m_fVectorX * aQuat.m_fVectorX - m_fVectorY * aQuat.m_fVectorY - m_fVectorZ * aQuat.m_fVectorZ -
@@ -417,7 +417,7 @@ struct QuatRotate
 {
     void NiQuaternion_ToRotation(NiMatrix3& kRot) const;
 };
-extern char DAT_011a9448;
+extern char NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 static const double DAT_010241b0 = -3.4028234663852886e+38;
 static const float DAT_01096b8c = -3.402823466e+38f;
 struct FUN_00a386a0_shell : NiQuatTransform
@@ -442,7 +442,7 @@ void FUN_00a386a0_shell::Inverse(NiQuatTransform& kDest)
         kDest.m_fScale = 1.0f / m_fScale;
         fInvScale = kDest.m_fScale;
     }
-    NiMatrix3 kRot = *(NiMatrix3*)&DAT_011a9448;
+    NiMatrix3 kRot = *(NiMatrix3*)&NiMatrix3_IDENTITY;
     if (qy == DAT_010241b0)
     {
         kDest.qy = DAT_01096b8c;

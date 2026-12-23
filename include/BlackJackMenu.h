@@ -191,5 +191,5 @@ public:
     void BlackJackMenu_DoIdle();
     int GetID();
     int FUN_0059bb30();
-    void FUN_00a1d910();
+    void Menu_StartFadeOut();
 };

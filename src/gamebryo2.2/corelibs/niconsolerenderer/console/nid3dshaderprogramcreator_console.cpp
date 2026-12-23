@@ -95,9 +95,9 @@ struct FakeDevice
     virtual void f90();
     virtual long __stdcall CreateVertexShader(const unsigned long* pFunction, void** ppShader);
 };
-extern FakeDevice* DAT_0126fa28;
+extern FakeDevice* NiD3DShaderProgramCreator_ms_pkD3DDevice; // src: XBOX_RETAIL_PDB 0x8308d810 (old: DAT_0126fa28)
 int __cdecl NiShaderFactory_ReportError(int, int, const char*, long);
-// Creates a vertex shader via DAT_0126fa28; on failure logs an error with the HRESULT and returns 0, otherwise returns the shader pointer.
+// Creates a vertex shader via NiD3DShaderProgramCreator_ms_pkD3DDevice; on failure logs an error with the HRESULT and returns 0, otherwise returns the shader pointer.
 // @fnv 0x00e98890
 // pdb: NiD3DShaderProgramCreator::CreateVertexShader | NiD3DShaderProgramCreator_Xenon.obj | retail, string-set bridge, high
 // pdb params: pvCode, __formal, __formal, __formal, __formal, __formal
@@ -105,7 +105,7 @@ int __cdecl NiShaderFactory_ReportError(int, int, const char*, long);
 void* __stdcall CreateVertexShaderChecked(void* pvCode, void* pUnused, unsigned int uiUnused, void* pUnused2,
                                           unsigned int uiUnused2, unsigned int uiUnused3)
 {
-    long hr = DAT_0126fa28->CreateVertexShader((const unsigned long*)pvCode, (void**)&pvCode);
+    long hr = NiD3DShaderProgramCreator_ms_pkD3DDevice->CreateVertexShader((const unsigned long*)pvCode, (void**)&pvCode);
     if (hr < 0)
     {
         NiShaderFactory_ReportError(1, 0, "Failed to create vertex shader\nError 0x%08x\n", hr);
@@ -135,7 +135,7 @@ struct PixelShaderDevice : FakeDevice
     virtual long __stdcall CreatePixelShader(const unsigned long*, GeometryRelatedType**);
 };
 
-// Creates a pixel shader from pvCode via DAT_0126fa28, logging an error and returning 0 on failure.
+// Creates a pixel shader from pvCode via NiD3DShaderProgramCreator_ms_pkD3DDevice, logging an error and returning 0 on failure.
 // @fnv 0x00e988d0
 // src: GAMEBRYO_LIB 0x00e988d0
 // pdb: NiD3DShaderProgramCreator::CreatePixelShader | NiD3DShaderProgramCreator_Xenon.obj | retail, string-set bridge, high
@@ -145,7 +145,7 @@ GeometryRelatedType* __stdcall NiD3DShaderProgramCreator_CreatePixelShader(void*
 {
     GeometryRelatedType* hShader;
     long m_kResult =
-        ((PixelShaderDevice*)DAT_0126fa28)->CreatePixelShader((const unsigned long*)pvCode, &hShader);
+        ((PixelShaderDevice*)NiD3DShaderProgramCreator_ms_pkD3DDevice)->CreatePixelShader((const unsigned long*)pvCode, &hShader);
     if (m_kResult < 0)
     {
         NiShaderFactory_ReportError(1, 0, "Failed to create pixel shader\nError 0x%08x\n", m_kResult);

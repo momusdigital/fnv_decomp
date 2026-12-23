@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define SetMustComplete SetMustComplete_fnv_00826b90
+#define SetMustComplete TESPackage_SetMustComplete
 
 // fallout_shared/packagelocation.cpp: LocationDescriptor, TESPackage, BGSMessageInitAccess, OwnQ (31 functions)
 
@@ -127,10 +127,11 @@ void LocationDescriptor::InitItem(TESForm* apOwner)
 
 // Returns a TESObjectREFR based on the location type: the object itself, its linked ref, a stored reference, or a process reference.
 // @fnv 0x0067f2a0
+// src: XBOX_RETAIL_PDB 0x8247fba0
 // pdb: PackageLocation::GetRunningPackageLocReference | PackageLocation.obj | retail, call graph (shared callers), high
 // pdb params: apActor
 // pdb locals: pRef, pref
-TESObjectREFR* LocationDescriptor::ResolveLocationReference(MobileObject* apActor)
+TESObjectREFR* LocationDescriptor::PackageLocation_GetRunningPackageLocReference(MobileObject* apActor)
 {
     TESObjectREFR* reference = 0;
     TESObjectREFR* processReference;
@@ -156,7 +157,7 @@ TESObjectREFR* LocationDescriptor::ResolveLocationReference(MobileObject* apActo
         case PLT_OBJECT:
         case PLT_TYPE: {
             processReference = reinterpret_cast<TESObjectREFR*>(
-                apActor->FUN_008d8520()->GetActiveCombatTarget());
+                apActor->BSShaderNoLightingProperty_GetBaseTexture()->GetActiveCombatTarget());
             if (processReference)
                 reference = processReference;
             else
@@ -177,6 +178,7 @@ void TESPackage::SetMustReachLocation(bool enabled)
 }
 
 // @fnv 0x00826b90
+// src: XBOX_DEBUG_PDB 0x82b48360
 void TESPackage::SetMustComplete(bool enabled)
 {
     enabled ? PackData |= 4 : PackData &= ~4;
@@ -197,8 +199,8 @@ unsigned int BGSMessageInitAccess::GetIconFormID()
 
 // Sets the first byte of the object to 3 and zeroes the two 32-bit fields at offsets 4 and 8, then returns the object.
 // @fnv 0x0067f030
-// src: GUESS 0x0067f030 (confidence: low)
-LocationDescriptor* __fastcall Packagelocation_UpdateState_0067f030(LocationDescriptor* pObject)
+// src: XBOX_RETAIL_PDB 0x8247efa8
+LocationDescriptor* __fastcall PackageLocation_Constructor(LocationDescriptor* pObject)
 {
     *(char*)pObject = 3;
     *(unsigned int*)((char*)pObject + 4) = 0;
@@ -206,28 +208,28 @@ LocationDescriptor* __fastcall Packagelocation_UpdateState_0067f030(LocationDesc
     return pObject;
 }
 
-struct FUN_0067f110_shell : public LocationDescriptor
+struct PackageLocation_View8 : public LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247f028 (old: FUN_0067f110_shell)
 {
-    void InitializeFields_0067f110();
+    void PackageLocation_Destructor();
 };
 
 // @fnv 0x0067f110
-// src: GUESS 0x0067f110 (confidence: low)
-void FUN_0067f110_shell::InitializeFields_0067f110()
+// src: XBOX_RETAIL_PDB 0x8247f028
+void PackageLocation_View8::PackageLocation_Destructor()
 {
     eLocType = -1;
     iRad = 0;
     pObject = 0;
 }
 
-struct FUN_0067f140_shell : public LocationDescriptor
+struct PackageLocation_View9 : public LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247f050 (old: FUN_0067f140_shell)
 {
     void PackageLocation_SetLocType(int);
 };
 
 // @fnv 0x0067f140
 // src: XBOX_PDB 0x0067f140
-void FUN_0067f140_shell::PackageLocation_SetLocType(int aeLoctype)
+void PackageLocation_View9::PackageLocation_SetLocType(int aeLoctype)
 {
     if (aeLoctype != eLocType)
     {
@@ -250,14 +252,14 @@ void FUN_0067f140_shell::PackageLocation_SetLocType(int aeLoctype)
     }
 }
 
-struct FUN_0067f1c0_shell : public LocationDescriptor
+struct PackageLocation_View10 : public LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247f0b0 (old: FUN_0067f1c0_shell)
 {
     unsigned int PackageLocation_GetRadius();
 };
 
 // @fnv 0x0067f1c0
 // src: XBOX_PDB 0x0067f1c0
-unsigned int FUN_0067f1c0_shell::PackageLocation_GetRadius()
+unsigned int PackageLocation_View10::PackageLocation_GetRadius()
 {
     switch (eLocType)
     {
@@ -269,7 +271,7 @@ unsigned int FUN_0067f1c0_shell::PackageLocation_GetRadius()
     }
 }
 
-struct FUN_0067f1f0_shell : public LocationDescriptor
+struct PackageLocation_View11 : public LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247f0d8 (confidence: medium) (old: FUN_0067f1f0_shell)
 {
     void PackageLocation_SetRadius(unsigned int);
 };
@@ -277,7 +279,7 @@ struct FUN_0067f1f0_shell : public LocationDescriptor
 // Stores aiRad at offset 4 unless the byte at offset 0 is -1 or 1.
 // @fnv 0x0067f1f0
 // src: XBOX_PDB 0x0067f1f0
-void FUN_0067f1f0_shell::PackageLocation_SetRadius(unsigned int aiRad)
+void PackageLocation_View11::PackageLocation_SetRadius(unsigned int aiRad)
 {
     switch (*reinterpret_cast<char*>(this))
     {
@@ -303,7 +305,7 @@ void FUN_0067f410_shell::PackageLocation_SetLocCell(TESObjectCELL* apCell)
     pCell = apCell;
 }
 
-struct FUN_0067f970_shell : public LocationDescriptor
+struct PackageLocation_View13 : public LocationDescriptor // src: XBOX_DEBUG_PDB 0x828aba98 (old: FUN_0067f970_shell)
 {
     bool PackageLocation_IsLocationGeneric();
 };
@@ -311,7 +313,7 @@ struct FUN_0067f970_shell : public LocationDescriptor
 // @fnv 0x0067f970
 // src: COMMUNITY 0x0067f970
 // pdb: PackageLocation::IsLocationGeneric | PackageLocation.obj | debug, upstream name already matches, high
-bool FUN_0067f970_shell::PackageLocation_IsLocationGeneric()
+bool PackageLocation_View13::PackageLocation_IsLocationGeneric()
 {
     if (GetLocType() > PLT_EDITORLOC)
         return true;
@@ -334,14 +336,14 @@ class Animation
 float __cdecl BSMIN(float, float);
 float __cdecl NI2HK_004a3e90(float);
 float __cdecl NiATan2(float, float);
-void __cdecl NI2HK_00561500(void*, const NiQuaternion*);
+void __cdecl NI2HK_3(void*, const NiQuaternion*);
 void __cdecl bhkBlendController_DoGetUp(NiAVObject*, float);
 extern const double DAT_01020998;
 extern float runtimeInitializationFloat3452;
-extern TESEyes* DAT_011cb600;
+extern TESEyes* pReanimateEyes; // src: XBOX_RETAIL_PDB 0x8306bcac (confidence: medium) (old: DAT_011cb600)
 
 hkVector4& __cdecl NI2HK(hkVector4&, const NiPoint3&);
-hkRotation& __cdecl VisitAndFetchThree(hkRotation&, const NiMatrix3&);
+hkRotation& __cdecl NI2HK_4(hkRotation&, const NiMatrix3&);
 // The shared quaternion has no rotation constructor; retain its external
 // construction entry point through a layout-identical derived quaternion.
 struct __declspec(align(16)) RotationQuaternion : public hkQuaternion
@@ -368,7 +370,7 @@ class P01ObjA
 #include "../../include/TESResponse.h"
 void __cdecl CommandEffect_InitCommandedActor(Actor*, Actor*);
 void __cdecl CommandEffect_UpdateCommandedActor(Actor*, Actor*);
-struct FUN_00826be0_shell : public ActiveEffect
+struct ReanimateEffect_View : public ActiveEffect // src: XBOX_RETAIL_PDB 0x825db208 (old: FUN_00826be0_shell)
 {
     void ReanimateEffect_Update(float);
 };
@@ -380,7 +382,7 @@ struct FUN_00826be0_shell : public ActiveEffect
 // pdb: ReanimateEffect::Update | ReanimateEffect.obj | retail, upstream name already matches, high
 // pdb params: afSecondsElapsed
 // pdb locals: pcaster, ptarget, t, matrix, endPos, fy, startRot, fz, hkmatrix, startPos, dirToCaster, hkpos, pprocess, currentPos, fx, hkquat, endRot, pav, panim, pnpc, panimData
-void FUN_00826be0_shell::ReanimateEffect_Update(float afSecondsElapsed)
+void ReanimateEffect_View::ReanimateEffect_Update(float afSecondsElapsed)
 {
     Actor* ptarget =
         ((BSThread*)this)->GetThreadID() ? ((MagicTarget*)((BSThread*)this)->GetThreadID())->GetOwnerActor() : 0;
@@ -404,7 +406,7 @@ void FUN_00826be0_shell::ReanimateEffect_Update(float afSecondsElapsed)
         }
         if (*(int*)((char*)this + 0x4c) == 10)
         {
-            BaseProcess* pprocess = static_cast<MobileObject*>(ptarget)->FUN_008d8520();
+            BaseProcess* pprocess = static_cast<MobileObject*>(ptarget)->BSShaderNoLightingProperty_GetBaseTexture();
             if (!pprocess->FUN_0045cd60())
                 pprocess->SetIdleStateFlag(true);
             if (*(float*)((char*)this + 4) - *(float*)((char*)this + 0x50) > DAT_01020998)
@@ -427,9 +429,9 @@ void FUN_00826be0_shell::ReanimateEffect_Update(float afSecondsElapsed)
             NiMatrix3 matrix;
             matrix.FromEulerAnglesZYX(fx, fy, afDepth);
             hkRotation kHkRotation;
-            VisitAndFetchThree(kHkRotation, matrix);
+            NI2HK_4(kHkRotation, matrix);
             __declspec(align(16)) hkQuaternion startRot;
-            NI2HK_00561500(&startRot, (const NiQuaternion*)((char*)this + 0x60));
+            NI2HK_3(&startRot, (const NiQuaternion*)((char*)this + 0x60));
             RotationQuaternion endRot(kHkRotation);
             __declspec(align(16)) hkQuaternion hkquat;
             hkquat.D3D_ComputeClearColor(startRot, endRot, fLerp);
@@ -449,7 +451,7 @@ void FUN_00826be0_shell::ReanimateEffect_Update(float afSecondsElapsed)
                 ptarget->SetReloadState(true);
                 panim->PlayGroup(0, (ACTION_FLAGS)0, -1, (ANIM_GROUP_SECTION)-1);
                 bhkBlendController_DoGetUp(pNode, 0.0f);
-                BaseProcess* pprocess = static_cast<MobileObject*>(ptarget)->FUN_008d8520();
+                BaseProcess* pprocess = static_cast<MobileObject*>(ptarget)->BSShaderNoLightingProperty_GetBaseTexture();
                 if (!pprocess->FUN_0045cd60())
                     pprocess->SetIdleStateFlag(false);
                 ((ExtraDataList_helper*)((TESObjectREFR*)ptarget)->GetExtraData())->ExtraDataList_SetRagDollData(0);
@@ -467,7 +469,7 @@ void FUN_00826be0_shell::ReanimateEffect_Update(float afSecondsElapsed)
                     Creature::SetNodeFlagsRecursive(pNode, 4, true, false, true);
                 TESNPC* pnpc = dynamic_cast<TESNPC*>((TESBoundObject*)((P01ObjA*)ptarget)->GetNext());
                 if (pnpc)
-                    pnpc->SwapEyes(DAT_011cb600);
+                    pnpc->SwapEyes(pReanimateEyes);
                 BSFaceGenAnimationData* pFaceGenAnimData = ptarget->GetActorFaceGenData();
                 if (pFaceGenAnimData)
                     pFaceGenAnimData->SetStateFlags(false, false);
@@ -485,7 +487,7 @@ void FUN_00826be0_shell::ReanimateEffect_Update(float afSecondsElapsed)
         }
         else if (*(int*)((char*)this + 0x4c) == 50)
         {
-            static_cast<MobileObject*>(ptarget)->FUN_008d8520()->ClearCachedTargetReferences(false);
+            static_cast<MobileObject*>(ptarget)->BSShaderNoLightingProperty_GetBaseTexture()->ClearCachedTargetReferences(false);
             CommandEffect_UpdateCommandedActor(ptarget, pcaster);
         }
     }
@@ -532,7 +534,7 @@ struct FUN_0067f430_shell : public LocationDescriptor
     TESForm* GetLocationObject();
 };
 
-struct FUN_0067f600_shell : public LocationDescriptor
+struct PackageLocation_View2 : public LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247f0b0 (old: FUN_0067f600_shell)
 {
     bool PackageLocation_Compare(LocationDescriptor* apCompare);
     unsigned int PackageLocation_GetRadius();
@@ -543,13 +545,13 @@ struct FUN_0067f600_shell : public LocationDescriptor
 // src: XBOX_DEBUG_PDB 0x0067f600
 // pdb: PackageLocation::Compare | PackageLocation.obj | debug, call graph, high
 // pdb params: apCompare
-bool FUN_0067f600_shell::PackageLocation_Compare(LocationDescriptor* apCompare)
+bool PackageLocation_View2::PackageLocation_Compare(LocationDescriptor* apCompare)
 {
     if (!apCompare)
         return true;
     if (GetLocType() != apCompare->GetLocType())
         return true;
-    if (PackageLocation_GetRadius() != reinterpret_cast<FUN_0067f600_shell*>(apCompare)->PackageLocation_GetRadius())
+    if (PackageLocation_GetRadius() != reinterpret_cast<PackageLocation_View2*>(apCompare)->PackageLocation_GetRadius())
         return true;
     if (GetLocationReference() != apCompare->GetLocationReference())
         return true;
@@ -558,7 +560,7 @@ bool FUN_0067f600_shell::PackageLocation_Compare(LocationDescriptor* apCompare)
     if (reinterpret_cast<FUN_0067f430_shell*>(this)->GetLocationObject() !=
         reinterpret_cast<FUN_0067f430_shell*>(apCompare)->GetLocationObject())
         return true;
-    if (GetObjectType() != reinterpret_cast<FUN_0067f600_shell*>(apCompare)->GetObjectType())
+    if (GetObjectType() != reinterpret_cast<PackageLocation_View2*>(apCompare)->GetObjectType())
         return true;
     return false;
 }
@@ -585,7 +587,7 @@ PACKAGE_OBJECT_TYPE FUN_0067f480_shell::GetObjectType()
 }
 
 namespace fnv_0067f6c0 {
-struct FUN_0067eff0_Class
+struct PACK_LOC_FILE // src: XBOX_DEBUG_PDB 0x828aae48 (old: FUN_0067eff0_Class)
 {
     char m_ucLocationType;
     unsigned int m_pLocationData;
@@ -594,23 +596,23 @@ struct FUN_0067eff0_Class
     void PACK_LOC_FILE_Endian();
 };
 
-typedef FUN_0067eff0_Class ChunkPayloadHandler;
+typedef PACK_LOC_FILE ChunkPayloadHandler;
 
 struct FUN_0067f480_shell
 {
     int GetObjectType();
 };
 
-struct FUN_0067f1c0_shell
+struct PackageLocation_View10 // src: XBOX_RETAIL_PDB 0x8247f0b0 (old: FUN_0067f1c0_shell)
 {
     unsigned int PackageLocation_GetRadius();
 };
 
 void* __cdecl memset(void* buffer, int value, unsigned int count);
-unsigned char __cdecl _FUN_00401500();
-void __cdecl _FUN_00485990(unsigned int chunkId, ChunkPayloadHandler* location, unsigned int size);
+unsigned char __cdecl TESForm_QEndianSwapOnSave_2();
+void __cdecl TESForm___AddChunkData(unsigned int chunkId, ChunkPayloadHandler* location, unsigned int size);
 
-struct FUN_0067f6c0_shell : public LocationDescriptor
+struct PackageLocation_View12 : public LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247f540 (old: FUN_0067f6c0_shell)
 {
     void PackageLocation_Save(unsigned int aeChunk);
 };
@@ -620,7 +622,7 @@ struct FUN_0067f6c0_shell : public LocationDescriptor
 // pdb: PackageLocation::Save | PackageLocation.obj | retail, upstream name already matches, high
 // pdb params: aeChunk
 // pdb locals: locStruct
-void FUN_0067f6c0_shell::PackageLocation_Save(unsigned int aeChunk)
+void PackageLocation_View12::PackageLocation_Save(unsigned int aeChunk)
 {
     ChunkPayloadHandler locStruct;
     memset(&locStruct, 0, sizeof(locStruct));
@@ -632,14 +634,14 @@ void FUN_0067f6c0_shell::PackageLocation_Save(unsigned int aeChunk)
     else if (pObject != 0)
         locStruct.m_pLocationData = pObject->GetFormID();
 
-    locStruct.m_iSearchRadius = reinterpret_cast<FUN_0067f1c0_shell*>(this)->PackageLocation_GetRadius();
+    locStruct.m_iSearchRadius = reinterpret_cast<PackageLocation_View10*>(this)->PackageLocation_GetRadius();
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         locStruct.PACK_LOC_FILE_Endian();
 
-    _FUN_00485990(aeChunk, &locStruct, 0xc);
+    TESForm___AddChunkData(aeChunk, &locStruct, 0xc);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         locStruct.PACK_LOC_FILE_Endian();
 }
 }  // namespace fnv_0067f6c0
@@ -651,18 +653,18 @@ struct FUN_0067f060_Source
     int unk08;
 };
 
-struct FUN_0067f060_Class
+struct PackageLocation_View7 // src: XBOX_RETAIL_PDB 0x8247efc0 (old: FUN_0067f060_Class)
 {
     char unk00;
     int unk04;
     int unk08;
 
-    FUN_0067f060_Class* __thiscall CopyFromSource(FUN_0067f060_Source* source);
+    PackageLocation_View7* __thiscall CopyFromSource(FUN_0067f060_Source* source);
 };
 
 // Copies the source's type byte and value into this object, then sets the remaining fields based on the type byte.
 // @fnv 0x0067f060
-FUN_0067f060_Class* __thiscall FUN_0067f060_Class::CopyFromSource(FUN_0067f060_Source* source)
+PackageLocation_View7* __thiscall PackageLocation_View7::CopyFromSource(FUN_0067f060_Source* source)
 {
     this->unk00 = source->unk00;
     this->unk04 = source->unk08;
@@ -695,12 +697,12 @@ class PkgLocNode;
 class PkgLocChild;
 class PkgLocSink;
 
-class FUN_0067f220_cls
+class PackageLocation_View3 // src: XBOX_RETAIL_PDB 0x8247fc80 (old: FUN_0067f220_cls)
 {
   public:
     unsigned int m_00;
     PkgLocNode* Lookup(int apActor);
-    bool LookupAndStore(int apPackOwner, int apRef, unsigned char* abRefInsideTriggerOut);
+    bool PackageLocation_IsRefAtLocationTrigger(int apPackOwner, int apRef, unsigned char* abRefInsideTriggerOut);
 };
 
 class PkgLocNode
@@ -724,10 +726,11 @@ class PkgLocSink
 PkgLocSink* PkgLocFind(PkgLocNode* p);
 
 // @fnv 0x0067f220
+// src: XBOX_RETAIL_PDB 0x8247fc80
 // pdb: PackageLocation::IsRefAtLocationTrigger | PackageLocation.obj | retail, call graph (shared callers), high
 // pdb params: apPackOwner, apRef, abRefInsideTriggerOut
 // pdb locals: plistener, ptrigger
-bool FUN_0067f220_cls::LookupAndStore(int apPackOwner, int apRef, unsigned char* abRefInsideTriggerOut)
+bool PackageLocation_View3::PackageLocation_IsRefAtLocationTrigger(int apPackOwner, int apRef, unsigned char* abRefInsideTriggerOut)
 {
     *abRefInsideTriggerOut = 0;
     PkgLocNode* p = Lookup(apPackOwner);
@@ -749,20 +752,20 @@ bool FUN_0067f220_cls::LookupAndStore(int apPackOwner, int apRef, unsigned char*
 }
 
 #include "../../include/TESSaveLoadGame.h"
-extern TESSaveLoadGame* DAT_011de45c;
-struct FUN_0067fa00_shell : public LocationDescriptor
+extern TESSaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+struct PackageLocation_View16 : public LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247f878 (old: FUN_0067fa00_shell)
 {
-    void SaveTargetReference();
+    void PackageLocation_SaveGame_2();
 };
 // Serializes a form ID and object reference through the save/load game, writing the object's form ID for cases 0-4 and the pointer for case 5.
 // @fnv 0x0067fa00
-// src: GUESS 0x0067fa00 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x8247f878
 // pdb: PackageLocation::SaveGame | PackageLocation.obj | retail, object-file run extension, low
 // pdb locals: iformID
-void FUN_0067fa00_shell::SaveTargetReference()
+void PackageLocation_View16::PackageLocation_SaveGame_2()
 {
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(this, 1);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&iRad, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(this, 1);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&iRad, 4);
     switch (eLocType)
     {
         break;
@@ -774,32 +777,33 @@ void FUN_0067fa00_shell::SaveTargetReference()
         unsigned int id = 0;
         if (pObject)
             id = pObject->GetFormID();
-        DAT_011de45c->TESSaveLoadGame_SaveNumericID((int)&id, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveNumericID((int)&id, 4);
         break;
     }
     case 5:
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&pObject, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&pObject, 4);
         break;
     }
 }
 
 int __cdecl TESForm_GetFormByNumericID(int value);
 
-struct FUN_0067fb20_holder
+struct PackageLocation_View17 // src: XBOX_RETAIL_PDB 0x8247f9d0 (old: FUN_0067fb20_holder)
 {
     signed char status;
     unsigned char flags1;
     unsigned short flags2;
     unsigned int metadata;
     int storedValue;
-    void UpdateStoredValue();
+    void InitLoadGame();
 };
 
 // For status 0-4, replaces storedValue with the result of FUN_004839c0(storedValue); other statuses do nothing.
 // @fnv 0x0067fb20
+// src: XBOX_RETAIL_PDB 0x8247f9d0
 // pdb: PackageLocation::InitLoadGame | PackageLocation.obj | retail, object-file run extension, low
 // pdb locals: iformID
-void FUN_0067fb20_holder::UpdateStoredValue()
+void PackageLocation_View17::InitLoadGame()
 {
     switch (status)
     {
@@ -821,10 +825,10 @@ class LocationDescriptor;
 class TESForm;
 struct LocationInputStream
 {
-    void FUN_00865e50(void* destination, unsigned int byteCount, int flags);
-    void FUN_00865df0(TESForm* form, int flags);
+    void BGSSaveGameBuffer_SaveData(void* destination, unsigned int byteCount, int flags);
+    void BGSSaveGameBuffer_SaveFormID_2(TESForm* form, int flags);
 };
-struct FUN_0067fb60_shell : LocationDescriptor
+struct PackageLocation_View20 : LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247fa10 (old: FUN_0067fb60_shell)
 {
     void PackageLocation_SaveGame(LocationInputStream* apSaveGameBuffer);
 };
@@ -833,10 +837,10 @@ struct FUN_0067fb60_shell : LocationDescriptor
 // src: XBOX_PDB 0x0067fb60
 // pdb: PackageLocation::SaveGame | PackageLocation.obj | retail, call graph (shared callers), high
 // pdb locals: iformID
-void FUN_0067fb60_shell::PackageLocation_SaveGame(LocationInputStream* apSaveGameBuffer)
+void PackageLocation_View20::PackageLocation_SaveGame(LocationInputStream* apSaveGameBuffer)
 {
-    apSaveGameBuffer->FUN_00865e50(&eLocType, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&iRad, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&eLocType, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&iRad, 4, 0);
     switch (eLocType)
     {
     case -1:
@@ -846,10 +850,10 @@ void FUN_0067fb60_shell::PackageLocation_SaveGame(LocationInputStream* apSaveGam
     case 2:
     case 3:
     case 4:
-        apSaveGameBuffer->FUN_00865df0(pObject, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_2(pObject, 0);
         break;
     case 5:
-        apSaveGameBuffer->FUN_00865e50(&pObject, 4, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&pObject, 4, 0);
         break;
     }
 }
@@ -861,18 +865,18 @@ class PackageLoadStream
     void ReadPtr(void* apData);
 };
 
-class FUN_0067fbe0_cls : public LocationDescriptor
+class PackageLocation_View21 : public LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247fab8 (old: FUN_0067fbe0_cls)
 {
   public:
-    void PackageLocation_LoadGame_0067fbe0(PackageLoadStream* apLoadGameBuffer);
+    void PackageLocation_LoadGame_2(PackageLoadStream* apLoadGameBuffer);
 };
 
 // Reads a type byte and a 4-byte value from the stream, then reads pObject as a pointer for types 0-4 or as 4 raw bytes for type 5.
 // @fnv 0x0067fbe0
-// src: XBOX_PDB 0x0067fbe0
+// src: XBOX_RETAIL_PDB 0x8247fab8 (was XBOX_PDB)
 // pdb: PackageLocation::LoadGame | PackageLocation.obj | retail, call graph (shared callers), high
 // pdb locals: iformID
-void FUN_0067fbe0_cls::PackageLocation_LoadGame_0067fbe0(PackageLoadStream* apLoadGameBuffer)
+void PackageLocation_View21::PackageLocation_LoadGame_2(PackageLoadStream* apLoadGameBuffer)
 {
     apLoadGameBuffer->ReadBytes(&eLocType, 1);
     apLoadGameBuffer->ReadBytes(&iRad, 4);
@@ -892,7 +896,7 @@ void FUN_0067fbe0_cls::PackageLocation_LoadGame_0067fbe0(PackageLoadStream* apLo
     }
 }
 
-class FUN_0067f990_C
+class PackageLocation_View14 // src: XBOX_RETAIL_PDB 0x8247f858 (confidence: medium) (old: FUN_0067f990_C)
 {
   public:
     char m_eRequestType;
@@ -903,7 +907,7 @@ class FUN_0067f990_C
 // Returns 5 plus 4 when m_eRequestType is between 0 and 5 inclusive.
 // @fnv 0x0067f990
 // src: COMMUNITY 0x0067f990
-unsigned short FUN_0067f990_C::PackageLocation_GetSaveSize()
+unsigned short PackageLocation_View14::PackageLocation_GetSaveSize()
 {
     unsigned short usSize = 0;
     usSize += 1;
@@ -929,9 +933,9 @@ namespace fnv_0067faa0 {
 struct FileQ
 {
     void TESSaveLoadGame_LoadGameDataOLD(void* apData, int aiSize);
-    void FUN_00857aa0(void* p, int n);
+    void TESSaveLoadGame_LoadNumericID(void* p, int n);
 };
-extern FileQ* DAT_011de45c;
+extern FileQ* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 struct OwnQ
 {
     char cType;
@@ -947,8 +951,8 @@ struct OwnQ
 void OwnQ::PackageLocation_LoadGame()
 {
     int iTmp;
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(this, 1);
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&iVal, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(this, 1);
+    pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&iVal, 4);
     switch (cType)
     {
         break;
@@ -957,11 +961,11 @@ void OwnQ::PackageLocation_LoadGame()
     case 2:
     case 3:
     case 4:
-        DAT_011de45c->FUN_00857aa0(&iTmp, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_LoadNumericID(&iTmp, 4);
         iData = iTmp;
         break;
     case 5:
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&iData, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&iData, 4);
         break;
     }
 }
@@ -969,7 +973,7 @@ void OwnQ::PackageLocation_LoadGame()
 
 TESForm* TESForm_GetFormByNumericID(unsigned int formID);
 
-struct FUN_0067fc50_shell : LocationDescriptor
+struct PackageLocation_View23 : LocationDescriptor // src: XBOX_RETAIL_PDB 0x8247fb50 (old: FUN_0067fc50_shell)
 {
     void PackageLocation_InitLoadGame(int apLoadGameBuffer);
 };
@@ -979,7 +983,7 @@ struct FUN_0067fc50_shell : LocationDescriptor
 // src: XBOX_RETAIL_PDB 0x0067fc50
 // pdb: PackageLocation::InitLoadGame | PackageLocation.obj | retail, object-file run extension, high
 // pdb locals: iformID
-void FUN_0067fc50_shell::PackageLocation_InitLoadGame(int apLoadGameBuffer)
+void PackageLocation_View23::PackageLocation_InitLoadGame(int apLoadGameBuffer)
 {
     switch (eLocType)
     {

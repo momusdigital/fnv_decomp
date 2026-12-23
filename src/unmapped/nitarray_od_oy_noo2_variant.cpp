@@ -10,11 +10,11 @@
 
 // src/unmapped/nitarray_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-struct FUN_009ba5f0_shell
+struct hkHingeConstraintCinfo_View // src: XBOX_DEBUG_PDB 0x82d8bf48 (old: FUN_009ba5f0_shell)
 {
     void SetChildObject(int);
 };
-struct FUN_00c89c80_obj
+struct bhkConstraint_View22 // src: XBOX_RETAIL_PDB 0x829949e8 (old: FUN_00c89c80_obj)
 {
     void CopyFromSource(unsigned int arInfo);
 };
@@ -47,32 +47,32 @@ struct FUN_00a41520_cls
 
     bool BSAnimNoteListener_Register(void* apFirst, void* apSecond);
 };
-void* __cdecl _NiMalloc_00aa1070(unsigned int auiSize);
-void __cdecl _NiFree_00aa10f0(void* apMemory);
+void* __cdecl _NiMalloc_2(unsigned int auiSize);
+void __cdecl _NiFree_2(void* apMemory);
 struct S_Interface
 {
     static KeyPair** Allocate(unsigned int auiCount)
     {
-        return (KeyPair**)_NiMalloc_00aa1070(sizeof(KeyPair*) * auiCount);
+        return (KeyPair**)_NiMalloc_2(sizeof(KeyPair*) * auiCount);
     }
 };
-struct C89CD0Target
+struct ahkpConstraintInstance // src: XBOX_DEBUG_PDB 0x8337a538 (old: C89CD0Target)
 {
     void process(void* arg);
 };
-struct C89CD0Holder
+struct bhkConstraint_View12 // src: XBOX_RETAIL_PDB 0x82994a80 (old: C89CD0Holder)
 {
     int unk00;
     int unk04;
-    C89CD0Target* m_pkTarget;
+    ahkpConstraintInstance* m_pkTarget;
 
     void ProcessTarget(void* apEntity);
 };
 struct Target
 {
-    void UpdateState_00c89bf0(void* apArg);
+    void ahkpConstraintInstance_setEntityB(void* apArg);
 };
-struct FUN_00c89cf0_cls
+struct bhkConstraint_View23 // src: XBOX_RETAIL_PDB 0x82994ae8 (old: FUN_00c89cf0_cls)
 {
     int unk00;
     int unk04;
@@ -152,7 +152,7 @@ struct SpawnedObject
     void Fill(void* item);
     void Attach(ItemList* list);
 };
-struct FUN_009a5a70_cls
+struct CombatThreatMap_View2 // src: XBOX_RETAIL_PDB 0x82717a80 (old: FUN_009a5a70_cls)
 {
     void Dispatch(void* item, SpawnedObject* object);
     void CombatThreatMap_LoadGame(ItemList* apLoadGameBuffer);
@@ -162,7 +162,7 @@ struct FUN_009a5a70_cls
 // pdb: CombatThreatMap::LoadGame | CombatThreatMap.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, iloop, pthreat, irefID, bremove
-void FUN_009a5a70_cls::CombatThreatMap_LoadGame(ItemList* apLoadGameBuffer)
+void CombatThreatMap_View2::CombatThreatMap_LoadGame(ItemList* apLoadGameBuffer)
 {
     unsigned int count = apLoadGameBuffer->GetCount();
     for (unsigned int index = 0; index < count; ++index)

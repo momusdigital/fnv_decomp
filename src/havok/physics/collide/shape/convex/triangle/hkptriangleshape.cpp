@@ -60,7 +60,7 @@ extern "C" LocalM128 _mm_setzero_ps(void);
 #include "../../../../../../../include/hkSimdReal.h"
 #include "../../../../../../../include/hkVector4_S.h"
 
-extern char const* const g_01268970_arg1;
+extern char const* const hkpConvexTransformShapeBaseClass_arg1;
 
 void __cdecl hkReferencedObject_calcContentStatistics(char const*, char const* const*);
 
@@ -68,7 +68,7 @@ void __cdecl hkReferencedObject_calcContentStatistics(char const*, char const* c
 // src: XBOX_PDB 0x00d1fee0
 void __cdecl hkpTriangleShape_calcContentStatistics(char const* arg1, char const* const* arg2)
 {
-    hkReferencedObject_calcContentStatistics(arg1, &g_01268970_arg1);
+    hkReferencedObject_calcContentStatistics(arg1, &hkpConvexTransformShapeBaseClass_arg1);
 }
 
 // The triangle has three collision spheres, plus three for its extrusion.
@@ -159,7 +159,7 @@ void invokeTriangleNormal() { Object_ComputeNormalizedCrossProduct(inputA, input
 
 struct SimdVector {
     union { LocalM128 value; float component[4]; };
-    void setTransformedPos_00c7f640(const void* transform, const SimdVector& vertex);
+    void hkVector4_setTransformedPos(const void* transform, const SimdVector& vertex);
     __forceinline void lower(const SimdVector& a, const SimdVector& b) { value = _mm_min_ps(a.value, b.value); }
     __forceinline void upper(const SimdVector& a, const SimdVector& b) { value = _mm_max_ps(a.value, b.value); }
     __forceinline void sum(const SimdVector& a, const SimdVector& b) { value = _mm_add_ps(a.value, b.value); }
@@ -180,9 +180,9 @@ void TriangleBounds::hkpTriangleShape_getAabbImpl(const void* localToWorld, floa
     SimdVector extent;
     extent.broadcast(m_radius + tolerance);
     SimdVector a, b, c;
-    a.setTransformedPos_00c7f640(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexA));
-    b.setTransformedPos_00c7f640(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexB));
-    c.setTransformedPos_00c7f640(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexC));
+    a.hkVector4_setTransformedPos(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexA));
+    b.hkVector4_setTransformedPos(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexB));
+    c.hkVector4_setTransformedPos(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexC));
     SimdVector* bounds = reinterpret_cast<SimdVector*>(&out.m_kMinimumCorner.x);
     bounds[0].lower(a,b);
     bounds[1].upper(a,b);
@@ -288,7 +288,7 @@ extern int DAT_011b3b50[];
 extern float DAT_011b3b38[];
 // hkpWeldingUtility sin/cos table: cosAccept0, sinAccept0, cosSnap0, cosSnap1, cosAccept1, sinAccept1
 struct FloatArray6 { float value[6]; };
-extern FloatArray6 DAT_01269210[];
+extern FloatArray6 hkpWeldingUtility_m_sinCosTable[]; // src: XBOX_RETAIL_PDB 0x830ff810 (old: DAT_01269210)
 
 static __forceinline float scalar(LocalM128 v) { float out; _mm_store_ss(&out, v); return out; }
 static __forceinline LocalM128 splat(LocalM128 v) { return _mm_shuffle_ps(v, v, 0); }
@@ -324,10 +324,10 @@ static __forceinline bool shouldSnapOneSided(unsigned int type, const LocalM128&
 static __forceinline int getSector(unsigned int code, const LocalM128& face, const LocalM128& normal) {
     float alignment = scalar(dot3(face, normal));
     int cone;
-    if (alignment >= DAT_01269210[code].value[0]) cone = 1;
-    else if (alignment >= DAT_01269210[code].value[2]) cone = 0;
-    else if (alignment >= DAT_01269210[code].value[3]) cone = 2;
-    else if (alignment >= DAT_01269210[code].value[4]) cone = 4;
+    if (alignment >= hkpWeldingUtility_m_sinCosTable[code].value[0]) cone = 1;
+    else if (alignment >= hkpWeldingUtility_m_sinCosTable[code].value[2]) cone = 0;
+    else if (alignment >= hkpWeldingUtility_m_sinCosTable[code].value[3]) cone = 2;
+    else if (alignment >= hkpWeldingUtility_m_sinCosTable[code].value[4]) cone = 4;
     else cone = 3;
     return cone;
 }
@@ -335,7 +335,7 @@ struct VectorOperations {
     LocalM128 value;
     void hkVector4_setRotatedDir(const hkRotation*, const LocalM128*);
     void hkVector4_setTransformedInversePos(const hkTransform*, const hkVector4*);
-    void setTransformedPos_00c7f640(const hkTransform*, const VectorOperations&);
+    void hkVector4_setTransformedPos(const hkTransform*, const VectorOperations&);
 };
 // Welding calls the original support callback at vtable +0x44, absent from the common convex declaration.
 struct SupportShape {
@@ -416,8 +416,8 @@ int TriangleWelding::WeldContactPoint(unsigned short* featurePoints, unsigned ch
     unsigned int code = (m_weldingInfo >> ((signed char)edge * (signed char)5)) & 31;
 
     if (weldingType != 5) {
-        if (!shouldSnapOneSided(weldingType, face, localNormal, DAT_01269210[code].value)) return 2;
-        const float* limits = DAT_01269210[code].value;
+        if (!shouldSnapOneSided(weldingType, face, localNormal, hkpWeldingUtility_m_sinCosTable[code].value)) return 2;
+        const float* limits = hkpWeldingUtility_m_sinCosTable[code].value;
         LocalM128 angleCos = _mm_load_ss(limits + weldingType);
         LocalM128 angleSin = _mm_load_ss(limits + weldingType + 1);
         corrected.value = normalized3(_mm_add_ps(
@@ -432,7 +432,7 @@ int TriangleWelding::WeldContactPoint(unsigned short* featurePoints, unsigned ch
         } else {
             VectorOperations support;
             collidingShape->getSupport(&support);
-            support.setTransformedPos_00c7f640(collidingTransform, support);
+            support.hkVector4_setTransformedPos(collidingTransform, support);
             LocalM128 projection = dot3(_mm_sub_ps(*(const LocalM128*)contactPointWs, support.value), corrected.value);
             if ((_mm_movemask_ps(projection) & 1) == 0) return 0;
         }
@@ -445,7 +445,7 @@ int TriangleWelding::WeldContactPoint(unsigned short* featurePoints, unsigned ch
         default: return 2;
         }
         if (*numFeaturePoints == 1) return 0;
-        const FloatArray6& entry = DAT_01269210[code];
+        const FloatArray6& entry = hkpWeldingUtility_m_sinCosTable[code];
         LocalM128 angleCos = _mm_load_ss(&entry.value[cone]);
         LocalM128 angleSin = _mm_load_ss(&entry.value[cone + 1]);
         LocalM128 correction = normalized3(_mm_add_ps(

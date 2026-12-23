@@ -45,8 +45,8 @@ class TopicMenuController
     BSSimpleList<MenuTopic*>* MenuTopicManager_GetCurrentTopicList();
     bool SelectTopic(bool abSkipGreeting);
     bool AdvanceTopic();
-    MenuTopic* GetSelectedTopic();
-    MenuTopic* GetFirstTopic();
+    MenuTopic* MenuTopicManager_GetCurrentTopic();
+    MenuTopic* MenuTopicManager_GetGreeting();
     static void IncrementMiscStat(int id);
     void MenuTopicManager_ClearData();
     bool Initialize(MobileObject*, TESTopic*);
@@ -56,7 +56,7 @@ class TopicMenuController
     void ProcessCurrentTopic();
 };
 #pragma pack(pop)
-extern TopicMenuController* g_011ddde4;
+extern TopicMenuController* MenuTopicManager_pInstance; // src: XBOX_RETAIL_PDB 0x83076f84 (old: g_011ddde4)
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 60
 FNV_STATIC_ASSERT(sizeof(TopicMenuController) == 24);

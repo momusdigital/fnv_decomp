@@ -11,7 +11,7 @@ void __cdecl PipboyFree(void* pvMem);
 extern NiTexture* g_pkDistortMap_01200840;
 extern NiTexture* g_pkScanlines_0120083c;
 
-void __cdecl FUN_00b55840(const char* apFilename, int abCheckHardDrive, NiTexture** aspTexture, int abCheckForMipMaps, int abCubeMap);
+void __cdecl BSShaderManager_GetTexture(const char* apFilename, int abCheckHardDrive, NiTexture** aspTexture, int abCheckForMipMaps, int abCubeMap);
 
 struct PipboySourceTexture
 {
@@ -82,7 +82,7 @@ struct PipboyPass
     {
         PipboyFree(pvMem);
     }
-    void ImageSpaceTexture_SetTexture_00ba37f0(NiTexture* pkTexture);
+    void ImageSpaceTexture_SetTexture_2(NiTexture* pkTexture);
     void NiShader_SetImplementation(int iValue);
     PipboySourceTexture* ImageSpaceTexture_GetTexture();
 };
@@ -140,8 +140,8 @@ struct PipboyConstants : PipboyConstantsBase
     {
         PipboyFree(pvMem);
     }
-    void FUN_00b8ab10(int aiVSize, int aiPSize);
-    void FUN_00b8a790(int iIndex, float f0, float f1, float f2, float f3);
+    void ImageSpaceShaderParam_InitConstantMap(int aiVSize, int aiPSize);
+    void ImageSpaceShaderParam_SetPixelConstant(int iIndex, float f0, float f1, float f2, float f3);
 };
 
 template <class T> struct PipboyArray
@@ -275,9 +275,9 @@ struct PipboyShader2
     unsigned int unk024;
     PipboyArray<PipboyPass*> m_kPasses;
 
-    void SetTextureArraySize(int aiCount);
-    void FUN_00ba3ba0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void FUN_00ba3c70(int iIndex, void* pkData, PipboyConstants* pkConstants, int a4);
+    void ImageSpaceEffect_SetEffectCount(int aiCount);
+    void ImageSpaceEffect_SetEffectInputs(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void ImageSpaceEffect_SetEffect(int iIndex, void* pkData, PipboyConstants* pkConstants, int a4);
     void SetupPipboyPasses(PipboyGeometry* pkGeometry, int iUnused);
 };
 
@@ -285,23 +285,23 @@ struct PipboyShader2
 // @fnv 0x00bb9200
 void PipboyShader2::SetupPipboyPasses(PipboyGeometry* pkGeometry, int iUnused)
 {
-    SetTextureArraySize(1);
+    ImageSpaceEffect_SetEffectCount(1);
     m_kPasses.FUN_00a90180(4);
 
-    FUN_00b55840(s_szDistortMap, 1, &g_pkDistortMap_01200840, 0, 0);
-    FUN_00b55840(s_szScanlines, 1, &g_pkScanlines_0120083c, 0, 0);
+    BSShaderManager_GetTexture(s_szDistortMap, 1, &g_pkDistortMap_01200840, 0, 0);
+    BSShaderManager_GetTexture(s_szScanlines, 1, &g_pkScanlines_0120083c, 0, 0);
     NiTexture* pkScanlines = g_pkScanlines_0120083c;
     NiTexture* pkDistort = g_pkDistortMap_01200840;
 
     m_kPasses.FUN_00ba3aa0(1, new PipboyPass);
     m_kPasses.GetAt(1)->NiShader_SetImplementation(0);
-    m_kPasses.GetAt(1)->ImageSpaceTexture_SetTexture_00ba37f0(0);
+    m_kPasses.GetAt(1)->ImageSpaceTexture_SetTexture_2(0);
     m_kPasses.FUN_00ba3aa0(2, new PipboyPass);
     m_kPasses.GetAt(2)->NiShader_SetImplementation(0);
-    m_kPasses.GetAt(2)->ImageSpaceTexture_SetTexture_00ba37f0(pkDistort);
+    m_kPasses.GetAt(2)->ImageSpaceTexture_SetTexture_2(pkDistort);
     m_kPasses.FUN_00ba3aa0(3, new PipboyPass);
     m_kPasses.GetAt(3)->NiShader_SetImplementation(3);
-    m_kPasses.GetAt(3)->ImageSpaceTexture_SetTexture_00ba37f0(pkScanlines);
+    m_kPasses.GetAt(3)->ImageSpaceTexture_SetTexture_2(pkScanlines);
 
     float fTexelX = 0;
     float fTexelY = 0;
@@ -313,16 +313,16 @@ void PipboyShader2::SetupPipboyPasses(PipboyGeometry* pkGeometry, int iUnused)
     }
 
     PipboyConstants* pkConst = new PipboyConstants;
-    pkConst->FUN_00b8ab10(0, 5);
+    pkConst->ImageSpaceShaderParam_InitConstantMap(0, 5);
     pkConst->unk55 = 0;
     pkConst->unk56 = 0;
-    pkConst->FUN_00b8a790(0, fTexelX, fTexelY, 0.0f, 0.0f);
-    pkConst->FUN_00b8a790(1, g_f011ae600, 0.0f, 0.0f, 0.0f);
-    pkConst->FUN_00b8a790(2, g_f0120081c, g_f01200820, g_f011ae604, 0.0f);
-    pkConst->FUN_00b8a790(3, g_f01200824, g_f01200828, g_f011ae608, 0.0f);
-    pkConst->FUN_00b8a790(4, g_f0120082c, g_f01200830, g_f01200834, 1.0f);
+    pkConst->ImageSpaceShaderParam_SetPixelConstant(0, fTexelX, fTexelY, 0.0f, 0.0f);
+    pkConst->ImageSpaceShaderParam_SetPixelConstant(1, g_f011ae600, 0.0f, 0.0f, 0.0f);
+    pkConst->ImageSpaceShaderParam_SetPixelConstant(2, g_f0120081c, g_f01200820, g_f011ae604, 0.0f);
+    pkConst->ImageSpaceShaderParam_SetPixelConstant(3, g_f01200824, g_f01200828, g_f011ae608, 0.0f);
+    pkConst->ImageSpaceShaderParam_SetPixelConstant(4, g_f0120082c, g_f01200830, g_f01200834, 1.0f);
 
     m_kConstants.FUN_00ba3aa0(0, pkConst);
-    FUN_00ba3ba0(0, 1, 2, 3, 0, 0, 0);
-    FUN_00ba3c70(0, pkGeometry->unk08->unk134, pkConst, 0);
+    ImageSpaceEffect_SetEffectInputs(0, 1, 2, 3, 0, 0, 0);
+    ImageSpaceEffect_SetEffect(0, pkGeometry->unk08->unk134, pkConst, 0);
 }

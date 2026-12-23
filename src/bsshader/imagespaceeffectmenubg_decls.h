@@ -21,7 +21,7 @@
 #include "../../include/NiTObjectArray.h"
 
 extern MemoryManager g_memoryManager;
-extern bool DAT_011f941e;
+extern bool BSShaderManager_bHDR; // src: XBOX_RETAIL_PDB 0x83034b89 (old: DAT_011f941e)
 template <class T> inline NiPointer<T>::NiPointer() : m_pObject(0)
 {}
 

@@ -21,15 +21,15 @@ class Calendar
     unsigned int m_uiDaysPassed;         // +0x18, 4 bytes
     bool bUnknown1C;
     char GetGameHour();
-    float GetGameTimeScale();
-    CALENDAR_MONTH GetCurrentMonth();
-    float GetGameTime();
-    DAYS_OF_THE_WEEK GetGameDayOfWeek();
+    float Calendar_GetTimeScale();
+    CALENDAR_MONTH GetMonth();
+    float Calendar_GetHour();
+    DAYS_OF_THE_WEEK GetDayOfTheWeek();
     int GetDayOfMonth();
     void ResetCachedValues();
     void Update(float afSeconds);
     unsigned int GetDaysPassed();
-    unsigned int GetGameHoursPassed();
+    unsigned int GetHoursPassed();
     // void __cdecl Calendar::*()
     // void __cdecl Calendar::*()
     // void __cdecl Calendar::*()

@@ -23,13 +23,13 @@ struct ArrowColor
 {
     float r, g, b, a;
 };
-extern ArrowColor DAT_012032f8;
+extern ArrowColor BSTestObjects_RED; // src: XBOX_RETAIL_PDB 0x830343f8 (confidence: medium) (old: DAT_012032f8)
 extern ArrowPoint NiPoint3_ZERO;
 struct ArrowMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
 };
-extern ArrowMatrix DAT_011a9448;
+extern ArrowMatrix NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 extern char* DAT_0109b220;
 char* __cdecl ArrowAddString(const char*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
@@ -227,7 +227,7 @@ ArrowGeometry* __cdecl BSTestObjects_CreateDirArrow(const ArrowPoint& arDir, con
         connections[3] = n3;
         connections[4] = left5;
         if (!apColor)
-            apColor = &DAT_012032f8;
+            apColor = &BSTestObjects_RED;
         constructionResult = (ArrowColor*)_g_memoryManager.Allocate(96);
         aColorResult = constructionResult ? (ConstructColors(constructionResult), constructionResult) : 0;
         normalizedC = aColorResult;
@@ -257,7 +257,7 @@ ArrowGeometry* __cdecl BSTestObjects_CreateDirArrow(const ArrowPoint& arDir, con
         vertexResult[4] = 0;
         vertices5 = new ArrowGeometry(5, connections, normalizedC, 0, 0, 0, vertexResult);
         vertices5->translation = NiPoint3_ZERO;
-        vertices5->rotation = DAT_011a9448;
+        vertices5->rotation = NiMatrix3_IDENTITY;
         vertices5->SetName(ArrowString("BSTestObjects DirArrow"));
         return vertices5;
     }

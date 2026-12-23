@@ -264,20 +264,20 @@ struct A2_005144f0
     A2_005144f0();
     virtual void FUN_005144f0();
 };
-struct Own_005144f0 : A1_005144f0, A2_005144f0
+struct TESObjectCLOT_View : A1_005144f0, A2_005144f0 // src: XBOX_RETAIL_PDB 0x8233be58 (old: Own_005144f0)
 {
-    Own_005144f0();
+    TESObjectCLOT_View();
     virtual void key_fn();
 // @fnv 0x005144f0
     void FUN_005144f0();
 };
-Own_005144f0::Own_005144f0()
+TESObjectCLOT_View::TESObjectCLOT_View()
 {}
-void Own_005144f0::key_fn()
+void TESObjectCLOT_View::key_fn()
 {}
-Own_005144f0* make_005144f0()
+TESObjectCLOT_View* make_005144f0()
 {
-    static Own_005144f0 o;
+    static TESObjectCLOT_View o;
     return &o;
 }
 
@@ -494,16 +494,16 @@ class X160E0Secondary
     virtual void AdjustThisAndForward_005160e0(unsigned int uiValue);
 };
 
-class X160E0Derived : public X160E0Primary, public X160E0Secondary
+class TESObjectCLOT_View2 : public X160E0Primary, public X160E0Secondary // src: XBOX_RETAIL_PDB 0x8233be98 (old: X160E0Derived)
 {
   public:
-    X160E0Derived();
+    TESObjectCLOT_View2();
 // @fnv 0x005160e0
 // src: GUESS 0x005160e0 (confidence: low)
     virtual void AdjustThisAndForward_005160e0(unsigned int uiValue);
 };
 
-X160E0Derived::X160E0Derived()
+TESObjectCLOT_View2::TESObjectCLOT_View2()
 {}
 
 // FUN_0051a660 : MSVC this-adjusting thunk  (sub ecx, 0x7c ; jmp <impl>)
@@ -518,21 +518,21 @@ struct A2_0051a660
     A2_0051a660();
     virtual void AdjustThisAndForward_0051a660();
 };
-struct Own_0051a660 : A1_0051a660, A2_0051a660
+struct TESObjectIMOD_View : A1_0051a660, A2_0051a660 // src: XBOX_RETAIL_PDB 0x823402b8 (old: Own_0051a660)
 {
-    Own_0051a660();
+    TESObjectIMOD_View();
     virtual void key_fn();
 // @fnv 0x0051a660
 // src: GUESS 0x0051a660 (confidence: low)
     void AdjustThisAndForward_0051a660();
 };
-Own_0051a660::Own_0051a660()
+TESObjectIMOD_View::TESObjectIMOD_View()
 {}
-void Own_0051a660::key_fn()
+void TESObjectIMOD_View::key_fn()
 {}
-Own_0051a660* make_0051a660()
+TESObjectIMOD_View* make_0051a660()
 {
-    static Own_0051a660 o;
+    static TESObjectIMOD_View o;
     return &o;
 }
 
@@ -791,15 +791,15 @@ class C5C30Secondary
     virtual void FUN_00525c30(unsigned int uiA, unsigned int uiB);
 };
 
-class C5C30Derived : public C5C30Primary, public C5C30Secondary
+class TESObjectWEAP_View6 : public C5C30Primary, public C5C30Secondary // src: XBOX_RETAIL_PDB 0x82343a80 (old: C5C30Derived)
 {
   public:
-    C5C30Derived();
+    TESObjectWEAP_View6();
 // @fnv 0x00525c30
     virtual void FUN_00525c30(unsigned int uiA, unsigned int uiB);
 };
 
-C5C30Derived::C5C30Derived()
+TESObjectWEAP_View6::TESObjectWEAP_View6()
 {}
 
 struct BF50Primary
@@ -983,12 +983,12 @@ struct S_0059bf90_Base2
     virtual void FUN_0059bf90();
 };
 
-struct S_0059bf90_Derived : S_0059bf90_Base1, S_0059bf90_Base2
+struct TESCaravanMoney_View2 : S_0059bf90_Base1, S_0059bf90_Base2 // src: XBOX_RETAIL_PDB 0x8232cba0 (old: S_0059bf90_Derived)
 {
-    S_0059bf90_Derived();
+    TESCaravanMoney_View2();
 // @fnv 0x0059bf90
     virtual void FUN_0059bf90();
 };
 
-S_0059bf90_Derived::S_0059bf90_Derived()
+TESCaravanMoney_View2::TESCaravanMoney_View2()
 {}

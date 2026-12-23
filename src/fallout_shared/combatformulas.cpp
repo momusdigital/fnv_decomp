@@ -54,7 +54,7 @@ public:
     bool IsDamageDisabled();
     float GetField124Float();
     bool IsFlag20Set() const;
-    unsigned char GetBaseVATSChance(unsigned char modded);
+    unsigned char TESObjectWEAP_GetVATSToHitChance(unsigned char modded);
     unsigned int GetAttackAnimation();
     int GetField1BC();
     float TESObjectWEAP_GetMinSpreadDegrees(bool bModValue);
@@ -79,7 +79,7 @@ float InventoryStackRecord::GetArmorDamageThreshold(Actor* actor)
         pArmorForm = reinterpret_cast<TESObjectARMO*>(pContainerObj);
         condition.baseHealth = TESHealthForm::GetBaseHealth(pArmorForm);
         condition.fraction = condition.baseHealth == 0.0 ? 0.0 : GetConditionPercent(false) / condition.baseHealth;
-        fArmorProtectionValue = CombatFormulas::CalculateArmorDamageThreshold(
+        fArmorProtectionValue = CombatFormulas::CalcArmorRating(
             (unsigned short)pArmorForm->GetDamageThreshold(), condition.fraction);
     }
     return InventoryStackRecord::GetConditionPercent(fArmorProtectionValue);
@@ -92,10 +92,11 @@ float NiCamera::GetMaxFarNearRatio() const
 }
 
 // @fnv 0x00645380
+// src: XBOX_RETAIL_PDB 0x8244b810
 // pdb: CombatFormulas::CalcWeaponDamagePerSecond | CombatFormulas.obj | retail, call graph (shared callers), medium
 // pdb params: apActor, apWeapon, afCondition, abRunEntryPoint, apItem, bForceReloadCalc, bForceJamTime, weapSkillOverride, fCritChanceOverride, fCritDamageModifier, bForceSneakAttackCrit, bForceNinjaCrit, apAmmo
 // pdb locals: fuseCondition, fCriticalDamage, fcritChance, fdamagePerClip, fdamagePerHit, fsecondsPerClip, fBonus, bHasSpeedIncrease, fresult, iclipSize, iroundedCondition, bHasClipIncrease, fconditionMod, fAnimShotsPerSecond, pactor, bcreature, fBaseCritChance, baddAIDelay, pAmmo, pAmmoEffectList, fWeaponSkillOverride, bburstFire, fshotTime, favgDelayTime ...
-float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEAP* weapon, float health,
+float CombatFormulas::CombatFormulas_CalcWeaponDamagePerSecond(ActorValueOwner* owner, TESObjectWEAP* weapon, float health,
                                                     bool abApplyPerks, InventoryStackRecord* item, bool includeReload,
                                                     bool noJams, int skill, float critChance, float critMult,
                                                     bool sneakAttack, bool specialAttack, TESAmmo* ammoOverride)
@@ -172,7 +173,7 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                         }
                                                                         if (weapon)
                                                                         {
-                                                                            afDamageAmount = *DAT_011ce2c0.Float() *
+                                                                            afDamageAmount = *fDamageWeaponMult.Float() *
                                                                                              weapon->GetAttackDamage();
                                                                             afDamageAmount += fModBonusDamage;
                                                                             if (bHasSplitBeam)
@@ -217,7 +218,7 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                                             weapon->GetDamageForActor(
                                                                                                 bHasSplitBeam, false,
                                                                                                 pActor);
-                                                                                    switch (weapon->FUN_00446390())
+                                                                                    switch (weapon->TESObjectWEAP_GetWeaponType())
                                                                                     {
                                                                                     case 1:
                                                                                     case 2:
@@ -234,7 +235,7 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                                                         0))
                                                                                                 ->GetBoltSound())
                                                                                             afDamageAmount =
-                                                                                                *DAT_011ce2c0.Float() *
+                                                                                                *fDamageWeaponMult.Float() *
                                                                                                 reinterpret_cast<
                                                                                                     PathingRequest*>(
                                                                                                     reinterpret_cast<
@@ -259,7 +260,7 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                                     if (skill == -1)
                                                                                         afDamageAmount *=
                                                                                             *DAT_011cece8.Float() +
-                                                                                            *DAT_011cf350.Float() *
+                                                                                            *fDamageSkillMult.Float() *
                                                                                                 (owner
                                                                                                      ? owner->GetActorValueFloatByIndex(
                                                                                                            reinterpret_cast<
@@ -273,7 +274,7 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                                         float fSkill = skill / 100.0;
                                                                                         afDamageAmount *=
                                                                                             *DAT_011cece8.Float() +
-                                                                                            *DAT_011cf350.Float() *
+                                                                                            *fDamageSkillMult.Float() *
                                                                                                 fSkill;
                                                                                     }
                                                                                     if (abApplyPerks)
@@ -286,9 +287,9 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                                             pActor, &afDamageAmount);
                                                                                     m_fNextProcedureCheckHour =
                                                                                         fWeaponDamageMultiplier;
-                                                                                    if (weapon->FUN_00446390() != 10 &&
-                                                                                        weapon->FUN_00446390() != 11 &&
-                                                                                        weapon->FUN_00446390() != 13)
+                                                                                    if (weapon->TESObjectWEAP_GetWeaponType() != 10 &&
+                                                                                        weapon->TESObjectWEAP_GetWeaponType() != 11 &&
+                                                                                        weapon->TESObjectWEAP_GetWeaponType() != 13)
                                                                                     {
                                                                                         if (noJams)
                                                                                             m_fNextProcedureCheckHour +=
@@ -307,14 +308,14 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                                         iClipRounds /
                                                                                         m_fNextProcedureCheckHour;
                                                                                     if ((iClipRounds <=
-                                                                                             *DAT_011cf888.Int() ||
+                                                                                             *iMinClipSizeToAddReloadDelay.Int() ||
                                                                                          includeReload) &&
-                                                                                        weapon->FUN_00446390() != 1 &&
-                                                                                        weapon->FUN_00446390() != 2 &&
-                                                                                        weapon->FUN_00446390() != 0 &&
-                                                                                        weapon->FUN_00446390() != 10 &&
-                                                                                        weapon->FUN_00446390() != 13 &&
-                                                                                        weapon->FUN_00446390() != 11)
+                                                                                        weapon->TESObjectWEAP_GetWeaponType() != 1 &&
+                                                                                        weapon->TESObjectWEAP_GetWeaponType() != 2 &&
+                                                                                        weapon->TESObjectWEAP_GetWeaponType() != 0 &&
+                                                                                        weapon->TESObjectWEAP_GetWeaponType() != 10 &&
+                                                                                        weapon->TESObjectWEAP_GetWeaponType() != 13 &&
+                                                                                        weapon->TESObjectWEAP_GetWeaponType() != 11)
                                                                                         m_fNextProcedureCheckHour +=
                                                                                             weapon->GetField150Float();
                                                                                     bIsNPC = false;
@@ -356,9 +357,9 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                                             weapon->GetBurstShot();
                                                                                         if (bIsBurst)
                                                                                             m_fNextProcedureCheckHour *=
-                                                                                                (*DAT_011ceef0.Float() +
-                                                                                                 *DAT_011cf21c.Float()) /
-                                                                                                *DAT_011cf21c.Float();
+                                                                                                (*fAutomaticWeaponBurstFireTime.Float() +
+                                                                                                 *fAutomaticWeaponBurstCooldownTime.Float()) /
+                                                                                                *fAutomaticWeaponBurstCooldownTime.Float();
                                                                                     }
                                                                                     fCritChanceOverride = 0.0f;
                                                                                     if (critChance != 0.0)
@@ -394,7 +395,7 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                             else
                                                                             {
                                                                                 afDamageAmount =
-                                                                                    *DAT_011cf810.Float() *
+                                                                                    *fUnarmedDamageMult.Float() *
                                                                                     (owner
                                                                                          ? owner->GetCurrentActorValue(
                                                                                                (ActorValue::Index)56)
@@ -405,14 +406,14 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                                                (ActorValue::Index)45) /
                                                                                                100.0
                                                                                          : 0.0) *
-                                                                                    *DAT_011cf350.Float();
+                                                                                    *fDamageSkillMult.Float();
                                                                             }
                                                                             m_fNextProcedureCheckHour =
-                                                                                bIsCreature ? *DAT_011cf6c0.Float()
-                                                                                            : *DAT_011cfbf0.Float();
+                                                                                bIsCreature ? *fUnarmedCreatureDPSMult.Float()
+                                                                                            : *fUnarmedNPCDPSMult.Float();
                                                                         }
                                                                         fConditionDamageMult =
-                                                                            GetWeaponHealthConditionMultiplier(health);
+                                                                            CombatFormulas_ApplyWeaponConditionScaling(health);
                                                                         afDamageAmount *= fConditionDamageMult;
                                                                         fCritDamage =
                                                                             weapon
@@ -450,10 +451,11 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
 }
 
 // @fnv 0x00646800
+// src: XBOX_RETAIL_PDB 0x8244a568
 // pdb: CombatFormulas::GetBodyPartCondition | CombatFormulas.obj | debug, call graph, medium
 // pdb params: apActor, aiWhich, abRaw
 // pdb locals: fresult
-float CombatFormulas::GetActorValueMultiplier(ActorValueOwner* owner, ActorValue::Index part, bool percentage)
+float CombatFormulas::CombatFormulas_GetBodyPartCondition(ActorValueOwner* owner, ActorValue::Index part, bool percentage)
 {
     float fWeaponDamage = 1.0f;
     switch (part)
@@ -474,10 +476,11 @@ float CombatFormulas::GetActorValueMultiplier(ActorValueOwner* owner, ActorValue
 
 // Computes the min and max of two floats and returns a random float in that range, or the shared value if they are equal.
 // @fnv 0x006465f0
+// src: XBOX_DEBUG_PDB 0x828420d0
 // pdb: CombatFormulas::GetRandomBetween | CombatFormulas.obj | debug, call graph (shared callers), high
 // pdb params: afMin, afMax
 // pdb locals: fuseMax, fuseMin
-float CombatFormulas::GetDamageMultiplier(float afMin, float afMax)
+float CombatFormulas::CombatFormulas_GetRandomBetween(float afMin, float afMax)
 {
     // Local min/max pair (maximum stored first, at +0x00); not the shared AABB Bounds.
     struct DamageRange
@@ -486,7 +489,7 @@ float CombatFormulas::GetDamageMultiplier(float afMin, float afMax)
         float minimum;
     } bounds;
     bounds.minimum = BSMIN(afMin, afMax);
-    bounds.maximum = BSMAX_00404010(afMin, afMax);
+    bounds.maximum = BSMAX_2(afMin, afMax);
     if (bounds.minimum != bounds.maximum)
     {
         return RandomFloat(bounds.minimum, bounds.maximum);
@@ -497,15 +500,16 @@ float CombatFormulas::GetDamageMultiplier(float afMin, float afMax)
     }
 }
 
-// Multiplies rating by the condition multiplier from GetArmorConditionFactor and returns the result.
+// Multiplies rating by the condition multiplier from CombatFormulas_ApplyArmorConditionScaling and returns the result.
 // @fnv 0x00646360
+// src: XBOX_DEBUG_PDB 0x82841af0
 // pdb: CombatFormulas::CalcArmorRating | CombatFormulas.obj | debug, call graph (shared callers), high
 // pdb params: asArmorRating, afcondition
 // pdb locals: fConditionModifier, farmorRating
-float CombatFormulas::CalculateArmorDamageThreshold(unsigned short asArmorRating, float afcondition)
+float CombatFormulas::CalcArmorRating(unsigned short asArmorRating, float afcondition)
 {
     float fRating = 0.0f;
-    float fConditionMult = GetArmorConditionFactor(afcondition);
+    float fConditionMult = CombatFormulas_ApplyArmorConditionScaling(afcondition);
     fRating = asArmorRating * fConditionMult;
     return fRating;
 }
@@ -519,7 +523,8 @@ char __fastcall BGSBodyPart_GetToHitChance(const char* pThis)
 
 // Maps a weapon health percentage to a damage multiplier: returns 1.0 above 0.75, otherwise scales down by 0.67 per unit below 0.75.
 // @fnv 0x00646d00
-float __cdecl GetWeaponHealthConditionMultiplier(float fWeapHealthPercent)
+// src: XBOX_DEBUG_PDB 0x82842e38
+float __cdecl CombatFormulas_ApplyWeaponConditionScaling(float fWeapHealthPercent)
 {
     if (fWeapHealthPercent > 0.75)
     {
@@ -535,7 +540,8 @@ extern double DAT_01011588;
 
 // Returns 1.0 when fArmorHealthPercent exceeds DAT_01011588, otherwise returns 1.0 minus the shortfall from DAT_01011588.
 // @fnv 0x00646d40
-float GetArmorConditionFactor(float fArmorHealthPercent)
+// src: XBOX_DEBUG_PDB 0x82842e90
+float CombatFormulas_ApplyArmorConditionScaling(float fArmorHealthPercent)
 {
     if (fArmorHealthPercent > DAT_01011588)
         return 1.0f;
@@ -672,7 +678,7 @@ bool CombatFormulaWeapon::IsFlag20Set() const
     return (data.WeaponAttackData & 0x20) ? true : false;
 }
 
-extern Setting* DAT_0119b26c[10];
+extern Setting* fWeaponConditionJam[10]; // src: XBOX_RETAIL_PDB 0x83016110 (confidence: medium) (old: DAT_0119b26c)
 
 // Returns the float value of the game setting at index aiCondition if it is in [0,10), otherwise 0.0f.
 // @fnv 0x006477b0
@@ -685,14 +691,14 @@ float CombatFormulas_GetWeaponConditionJamMult(int aiCondition)
     float fresult = 0.0f;
     if (aiCondition >= 0 && aiCondition < 10)
     {
-        fresult = *DAT_0119b26c[aiCondition]->Float();
+        fresult = *fWeaponConditionJam[aiCondition]->Float();
     }
     return fresult;
 }
 
 extern "C"
 {
-    extern Setting* DAT_0119b2bc[10];
+    extern Setting* fWeaponConditionReloadJam[10]; // src: XBOX_RETAIL_PDB 0x83016160 (old: DAT_0119b2bc)
 }
 
 // Returns the float value of the game setting at index a if a is in [0,10), otherwise 0.0f.
@@ -705,7 +711,7 @@ float __cdecl CombatFormulas_GetWeaponConditionReloadJamMult(int aiCondition)
 {
     float v = 0.0f;
     if (aiCondition >= 0 && aiCondition < 10)
-        v = *DAT_0119b2bc[aiCondition]->Float();
+        v = *fWeaponConditionReloadJam[aiCondition]->Float();
     return v;
 }
 
@@ -762,15 +768,15 @@ float TESObjectWEAP::GetAttackSpeed(bool bModValue)
         return data.m_fAnimationAttackMultiplier;
 }
 
-extern Setting originalRuntimeFloatSetting508;
-// Multiplies a by b, then multiplies the result by the float value of originalRuntimeFloatSetting508.
+extern Setting fDamageToArmorPercentage; // src: XBOX_RETAIL_PDB 0x83016b50 (old: originalRuntimeFloatSetting508)
+// Multiplies a by b, then multiplies the result by the float value of fDamageToArmorPercentage.
 // @fnv 0x006462e0
 // src: XBOX_PDB 0x006462e0
 // pdb: CombatFormulas::CalcDamageToArmor | CombatFormulas.obj | debug, upstream name already matches, high
 // pdb params: afHealthDamage, afArmorRatingPercent
 float CombatFormulas_CalcDamageToArmor(float afHealthDamage, float afArmorRatingPercent)
 {
-    return (double)(afHealthDamage * afArmorRatingPercent) * *originalRuntimeFloatSetting508.Float();
+    return (double)(afHealthDamage * afArmorRatingPercent) * *fDamageToArmorPercentage.Float();
 }
 
 extern double DAT_01011588;
@@ -788,7 +794,7 @@ void CombatFormulas_CalcHandToHandDamage(void* apActor, bool abOpponentKnockedOu
 }
 
 void __cdecl ClampInt(int*, int, int);
-extern Setting originalRuntimeFloatSetting583;
+extern Setting fWeapStrengthReqPenalty; // src: XBOX_RETAIL_PDB 0x83017024 (old: originalRuntimeFloatSetting583)
 // @fnv 0x00647810
 // src: XBOX_PDB 0x00647810
 // pdb: CombatFormulas::GetWeaponStrengthRequirementModifier | CombatFormulas.obj | debug, upstream name already matches, high
@@ -806,13 +812,14 @@ float __cdecl CombatFormulas_GetWeaponStrengthRequirementModifier(unsigned int a
         v = 0;
     }
     ClampInt(&v, 0, 10);
-    return (double)v * *originalRuntimeFloatSetting583.Float();
+    return (double)v * *fWeapStrengthReqPenalty.Float();
 }
 
 // @fnv 0x00647730
+// src: XBOX_RETAIL_PDB 0x824497a0
 // pdb: TESObjectWEAP::GetVATSToHitChance | CombatFormulas.obj | debug, object-file run extension, low
 // pdb params: bModValue
-unsigned char CombatFormulaWeapon::GetBaseVATSChance(unsigned char type)
+unsigned char CombatFormulaWeapon::TESObjectWEAP_GetVATSToHitChance(unsigned char type)
 {
     if (type)
     {
@@ -850,7 +857,7 @@ float __cdecl ActorValueOwner_GetWeaponAnimMult(ActorValueOwner* pActorValueOwne
 namespace fnv_00645dc0 {
 struct Animation
 {
-    unsigned short ResolveAnimGroup(unsigned short, bool);
+    unsigned short Animation_PickBestAnimation(unsigned short, bool);
 };
 struct HackAnim
 {
@@ -862,7 +869,7 @@ struct AnimGroupTiming : TESAnimGroup
     float GetActionTime(int);
 };
 extern PlayerCharacter* g_thePlayer;
-extern int DAT_0118a838[];
+extern int weaponToAnimGroupWeapon[]; // src: XBOX_RETAIL_PDB 0x830026b0 (old: DAT_0118a838)
 extern double gModifierZero;
 int __cdecl GetType(unsigned short);
 bool __fastcall TESObjectWEAP_IsThrownWeapon(TESObjectWEAP*);
@@ -891,8 +898,8 @@ float Actor_GetAttackSpeedMult(TESObjectREFR* apActorRef, TESObjectWEAP* apWeapo
         if (iReloadAnim == 0xff)
             iReloadAnim = 0xb1;
         unsigned short sanimGroup =
-            TESAnimGroup::AnimGroup(0, DAT_0118a838[apWeapon->FUN_00446390()], iReloadAnim, false);
-        sanimGroup = panim->ResolveAnimGroup(sanimGroup, false);
+            TESAnimGroup::AnimGroup(0, weaponToAnimGroupWeapon[apWeapon->TESObjectWEAP_GetWeaponType()], iReloadAnim, false);
+        sanimGroup = panim->Animation_PickBestAnimation(sanimGroup, false);
         if (GetType(sanimGroup) == iReloadAnim)
         {
             TESAnimGroup* panimGroup = ((HackAnim*)panim)->Animation_GetTESAnimGroup(sanimGroup);
@@ -911,8 +918,8 @@ float Actor_GetAttackSpeedMult(TESObjectREFR* apActorRef, TESObjectWEAP* apWeapo
         if (eattackAnim == 0xff)
             eattackAnim = 0x20;
         unsigned short sanimGroup =
-            TESAnimGroup::AnimGroup(0, DAT_0118a838[apWeapon->FUN_00446390()], eattackAnim, false);
-        sanimGroup = panim->ResolveAnimGroup(sanimGroup, false);
+            TESAnimGroup::AnimGroup(0, weaponToAnimGroupWeapon[apWeapon->TESObjectWEAP_GetWeaponType()], eattackAnim, false);
+        sanimGroup = panim->Animation_PickBestAnimation(sanimGroup, false);
         if (GetType(sanimGroup) == eattackAnim)
         {
             TESAnimGroup* panimGroup = ((HackAnim*)panim)->Animation_GetTESAnimGroup(sanimGroup);
@@ -949,21 +956,21 @@ float CombatFormulas_GetArmCondition(ActorValueOwner* apActor, int aeWeaponType)
     case 7:
     case 8:
     case 9:
-        result = (CombatFormulas::GetActorValueMultiplier(apActor, ActorValue::Index(27), false) +
-                  CombatFormulas::GetActorValueMultiplier(apActor, ActorValue::Index(28), false)) /
+        result = (CombatFormulas::CombatFormulas_GetBodyPartCondition(apActor, ActorValue::Index(27), false) +
+                  CombatFormulas::CombatFormulas_GetBodyPartCondition(apActor, ActorValue::Index(28), false)) /
                  2.0;
         break;
     default:
-        result = CombatFormulas::GetActorValueMultiplier(apActor, ActorValue::Index(28), false);
+        result = CombatFormulas::CombatFormulas_GetBodyPartCondition(apActor, ActorValue::Index(28), false);
         break;
     }
     return result;
 }
 
-extern Setting g_011ce660;
-extern Setting originalRuntimeFloatSetting611;
+extern Setting fKnockbackAgilBase; // src: XBOX_RETAIL_PDB 0x83017240 (old: g_011ce660)
+extern Setting fKnockbackAgilMult; // src: XBOX_RETAIL_PDB 0x8301724c (old: originalRuntimeFloatSetting611)
 extern Setting originalRuntimeFloatSetting612;
-extern Setting originalRuntimeFloatSetting613;
+extern Setting fKnockbackDamageMult; // src: XBOX_RETAIL_PDB 0x83017264 (old: originalRuntimeFloatSetting613)
 
 // Computes a damage multiplier from the owner's agility (actor value 10) and the damage value using four game settings, and returns their product.
 // @fnv 0x00646580
@@ -977,15 +984,15 @@ float CombatFormulas_GetKnockbackSpeed(ActorValueOwner* apActor, int aiDamage)
     float fDamageFactor;
     {
         float fagility = apActor->GetActorValueFloatByIndex((ActorValue::Index)10) * 10.0;
-        fDamageFactor = *g_011ce660.Float() + *originalRuntimeFloatSetting611.Float() * fagility;
+        fDamageFactor = *fKnockbackAgilBase.Float() + *fKnockbackAgilMult.Float() * fagility;
     }
     {
-        fmodAgility = *originalRuntimeFloatSetting612.Float() + *originalRuntimeFloatSetting613.Float() * aiDamage;
+        fmodAgility = *originalRuntimeFloatSetting612.Float() + *fKnockbackDamageMult.Float() * aiDamage;
     }
     return fDamageFactor * fmodAgility;
 }
 
-extern Setting originalRuntimeFloatSetting760;
+extern Setting fDamageToWeaponValue; // src: XBOX_RETAIL_PDB 0x83017d5c (old: originalRuntimeFloatSetting760)
 
 struct FUN_00646260Process
 {
@@ -1084,7 +1091,7 @@ float CombatFormulas_CalcDamageToWeapon(Actor* apActor)
     TESObjectWEAP* pWeap;
     float m_fCriticalHitMultiplier;
 
-    m_fCriticalHitMultiplier = *reinterpret_cast<float*>(originalRuntimeFloatSetting760.Float());
+    m_fCriticalHitMultiplier = *reinterpret_cast<float*>(fDamageToWeaponValue.Float());
     pWeap = reinterpret_cast<FUN_00646260Process*>(apActor->GetCurrentAIProcess())->GetTarget()->GetFlags();
 
     if (pWeap && pWeap->GetCurrentAmmo(apActor))
@@ -1356,7 +1363,7 @@ float __cdecl CombatFormulas_CalcCombatWeaponDPS(CombatActorForm* apActorForm, T
     if (apActorForm->GetFormType() == 43 || apActorForm->GetFormType() == 42)
     {
         NPCCombatForm* npc = static_cast<NPCCombatForm*>(apActorForm);
-        damage3 = CombatFormulas::CalculateWeaponDamage(
+        damage3 = CombatFormulas::CombatFormulas_CalcWeaponDamagePerSecond(
             (npc ? &npc->actorValues : 0), apWeapon, afCondition, false,
             reinterpret_cast<InventoryStackRecord*>(apItem), false, false, -1, 0.0f, 0.0f, false, false,
             reinterpret_cast<TESAmmo*>(apAmmo));
@@ -1366,7 +1373,7 @@ float __cdecl CombatFormulas_CalcCombatWeaponDPS(CombatActorForm* apActorForm, T
     else
     {
         CreatureCombatForm* pCreature = static_cast<CreatureCombatForm*>(apActorForm);
-        damage3 = CombatFormulas::CalculateWeaponDamage(
+        damage3 = CombatFormulas::CombatFormulas_CalcWeaponDamagePerSecond(
             (pCreature ? &pCreature->actorValues : 0), apWeapon, afCondition, false,
             reinterpret_cast<InventoryStackRecord*>(apItem), false, false, -1, 0.0f, 0.0f, false, false,
             reinterpret_cast<TESAmmo*>(apAmmo));
@@ -1389,48 +1396,50 @@ float __cdecl CombatFormulas_CalcCombatWeaponDPS(CombatActorForm* apActorForm, T
     return damage3;
 }
 
-extern Setting DAT_011cfd58;
-extern Setting DAT_011cf618;
+extern Setting fDeathForceRangedDamageMin; // src: XBOX_RETAIL_PDB 0x83017870 (old: DAT_011cfd58)
+extern Setting fDeathForceDamageMin; // src: XBOX_RETAIL_PDB 0x83017840 (old: DAT_011cf618)
 extern Setting DAT_011cf624;
 extern Setting DAT_011cfe74;
-extern Setting DAT_011cfd04;
-extern Setting DAT_011cf724;
-extern Setting DAT_011cf950;
-extern Setting DAT_011cfb9c;
-float __cdecl FUN_00408840(float);
+extern Setting fDeathForceRangedForceMin; // src: XBOX_RETAIL_PDB 0x83017858 (old: DAT_011cfd04)
+extern Setting fDeathForceForceMin; // src: XBOX_RETAIL_PDB 0x83017828 (old: DAT_011cf724)
+extern Setting fDeathForceRangedForceMax; // src: XBOX_RETAIL_PDB 0x83017864 (old: DAT_011cf950)
+extern Setting fDeathForceForceMax; // src: XBOX_RETAIL_PDB 0x83017834 (old: DAT_011cfb9c)
+float __cdecl crt_fabs(float);
 
 // @fnv 0x006466e0
-float __cdecl RemapValueBySettings(float aValue, bool bAlternative)
+// src: XBOX_RETAIL_PDB 0x8244a4a8
+float __cdecl CombatFormulas_GetDeathForce(float aValue, bool bAlternative)
 {
-    float fMinimumInputValue = bAlternative ? *DAT_011cfd58.Float() : *DAT_011cf618.Float();
+    float fMinimumInputValue = bAlternative ? *fDeathForceRangedDamageMin.Float() : *fDeathForceDamageMin.Float();
     float lowOutput = bAlternative ? *DAT_011cf624.Float() : *DAT_011cfe74.Float();
-    float value = bAlternative ? *DAT_011cfd04.Float() : *DAT_011cf724.Float();
-    float fTargetUpperBound = bAlternative ? *DAT_011cf950.Float() : *DAT_011cfb9c.Float();
-    float highOutput = FUN_00408840(aValue);
+    float value = bAlternative ? *fDeathForceRangedForceMin.Float() : *fDeathForceForceMin.Float();
+    float fTargetUpperBound = bAlternative ? *fDeathForceRangedForceMax.Float() : *fDeathForceForceMax.Float();
+    float highOutput = crt_fabs(aValue);
     highOutput = (highOutput - fMinimumInputValue) / (lowOutput - fMinimumInputValue);
-    highOutput = BSMIN(1.0f, BSMAX_00404010(highOutput, 0.0f));
+    highOutput = BSMIN(1.0f, BSMAX_2(highOutput, 0.0f));
     return (fTargetUpperBound - value) * highOutput + value;
 }
 
-extern Setting DAT_011ce2fc;
-extern Setting DAT_011cf2ec;
+extern Setting iCombatExplodePartChance; // src: XBOX_RETAIL_PDB 0x83017eb8 (old: DAT_011ce2fc)
+extern Setting iCombatDismemberPartChance; // src: XBOX_RETAIL_PDB 0x83017eac (old: DAT_011cf2ec)
 extern const double DAT_01016408;
-unsigned int __cdecl FUN_00487f50();
+unsigned int __cdecl crt_Random();
 struct ChanceModifier
 {
     int __thiscall Actor_GetCurrentCombatTarget();
 };
 // Rolls a random 0-99 value and sets success/critical flags against computed chances, then applies a modifier that can override the outcome.
 // @fnv 0x00646e50
+// src: XBOX_RETAIL_PDB 0x8244a800
 // pdb: CombatFormulas::CheckDismemberOrExplode | CombatFormulas.obj | debug, call graph (shared callers), low
 // pdb params: apAttacker, apWeapon, aiExplodeChance, aiDismemberBonus, aiExplodeBonus, abExplodeChanceAbsolute, abDismember, abExplode
 // pdb locals: idismemberChance, iexplodeChance, idieRoll
-void __cdecl RollChanceOutcome(void* unused, ChanceModifier* modifier, int baseChance, int effectChance,
+void __cdecl CombatFormulas_CheckDismemberOrExplode(void* unused, ChanceModifier* modifier, int baseChance, int effectChance,
                                int extraChance, bool fixedChance, unsigned char* success, unsigned char* critical)
 {
     *success = 0;
     *critical = 0;
-    unsigned int normalChance = FUN_00487f50() % 100;
+    unsigned int normalChance = crt_Random() % 100;
     int intermediateChance;
     if (fixedChance)
     {
@@ -1438,11 +1447,11 @@ void __cdecl RollChanceOutcome(void* unused, ChanceModifier* modifier, int baseC
     }
     else
     {
-        int criticalBase = extraChance + *DAT_011ce2fc.Int();
+        int criticalBase = extraChance + *iCombatExplodePartChance.Int();
         intermediateChance = (int)((double)criticalBase * ((double)baseChance * DAT_01016408));
     }
     int criticalChance = intermediateChance;
-    int roll = effectChance + *DAT_011cf2ec.Int();
+    int roll = effectChance + *iCombatDismemberPartChance.Int();
     if ((int)normalChance < criticalChance)
     {
         *critical = 1;
@@ -1487,7 +1496,8 @@ class C644810Actor
 
 // Computes a success chance from the actor's base chance plus optional luck and skill bonuses and a difficulty modifier, then compares it against a random roll.
 // @fnv 0x00644810
-bool __cdecl CheckChanceSuccess(C644810Actor* pkActor, float fDifficulty, bool bUseLuck, bool bUseSkill, bool bAutoFail)
+// src: XBOX_RETAIL_PDB 0x824499f8
+bool __cdecl CombatFormulas_ChoosePowerAttack(C644810Actor* pkActor, float fDifficulty, bool bUseLuck, bool bUseSkill, bool bAutoFail)
 {
     if (bAutoFail)
         return false;
@@ -1512,7 +1522,7 @@ struct OCActor
     float GetFieldCC();
     float FUN_00453700();
     float GetFirstLightParameter();
-    float FUN_00885bd0();
+    float CombatController_GetRunSpeedMult();
     char GetByteAt59();
 };
 
@@ -1536,7 +1546,7 @@ unsigned short __cdecl CombatFormulas_SelectDodgeDirection(OCActor* apCombatStyl
     float fFirst = *g_kOCSettingSkillMult.Float() * (abTargetAttacking ? apCombatStyle->GetFieldCC() : apCombatStyle->FUN_00453700()) *
                    (OCDialogueRandom() % 5 + 1);
     float fSecond = *g_kOCSettingSkillMult.Float() *
-                    (abDodgerAttacking ? apCombatStyle->GetFirstLightParameter() : apCombatStyle->FUN_00885bd0()) *
+                    (abDodgerAttacking ? apCombatStyle->GetFirstLightParameter() : apCombatStyle->CombatController_GetRunSpeedMult()) *
                     (OCDialogueRandom() % 5 + 1);
     if ((asMovementRestrictions & 2) || abTargetUsingRanged)
         fFirst = 0.0f;
@@ -1577,13 +1587,14 @@ unsigned short __cdecl CombatFormulas_SelectDodgeDirection(OCActor* apCombatStyl
 float CombatFormulas_CalcWeaponDamage(void*, int, float, float, int, int, int, bool);
 // Computes weapon damage from condition and ammo, applies ammo effects and perk modifiers, and returns the result.
 // @fnv 0x006450f0
+// src: XBOX_RETAIL_PDB 0x8244c400
 // pdb: CombatFormulas::CalcWeaponDamageForDisplay | CombatFormulas.obj | retail, call graph (shared callers), medium
 // pdb params: apWeapon, afCondition, apItem, apLoadedAmmo
 // pdb locals: fresult
-float GetWeaponDamage(TESObjectWEAP* weapon, float condition, InventoryStackRecord* extra, TESAmmo* specifiedAmmo)
+float CombatFormulas_CalcWeaponDamageForDisplay(TESObjectWEAP* weapon, float condition, InventoryStackRecord* extra, TESAmmo* specifiedAmmo)
 {
     float damage = 0.0f;
-    damage = CombatFormulas::CalculateWeaponDamage(
+    damage = CombatFormulas::CombatFormulas_CalcWeaponDamagePerSecond(
         static_cast<ActorValueOwner*>(g_thePlayer), weapon, condition, true, extra, false, false, -1,
         0.0f, 0.0f, false, false, specifiedAmmo);
     if (weapon && weapon->GetIsAutomaticWeapon() && TESObjectWEAP_IsMeleeWeapon(weapon))
@@ -1637,21 +1648,21 @@ float __cdecl GetWeaponDPS(ActorValueOwner* pkOwner, TESObjectWEAP* pkWeapon)
     return fDPS;
 }
 
-extern Setting DAT_011cf648;
-extern Setting DAT_011cf654;
-extern Setting DAT_011ce830;
-extern Setting DAT_011cedd0;
-extern Setting DAT_011cef38;
+extern Setting fStandingSpreadPenalty; // src: XBOX_RETAIL_PDB 0x83017e34 (old: DAT_011cf648)
+extern Setting fWalkingSpreadPenalty; // src: XBOX_RETAIL_PDB 0x83017e40 (old: DAT_011cf654)
+extern Setting fRunningSpreadPenalty; // src: XBOX_RETAIL_PDB 0x83017e4c (old: DAT_011ce830)
+extern Setting fUnaimedSpreadPenalty; // src: XBOX_RETAIL_PDB 0x83017e58 (old: DAT_011cedd0)
+extern Setting fCrippledArms2HSpreadPenalty; // src: XBOX_RETAIL_PDB 0x83017e88 (old: DAT_011cef38)
 extern Setting DAT_011ce60c;
 extern Setting DAT_011cf008;
-extern Setting DAT_011cf068;
-extern Setting DAT_011cf7f8;
-extern Setting DAT_011ceb8c;
+extern Setting fCrippledArm1HSpreadPenalty; // src: XBOX_RETAIL_PDB 0x83017e64 (old: DAT_011cf068)
+extern Setting fWobbleToSkillConversion; // src: XBOX_RETAIL_PDB 0x83017ea0 (old: DAT_011cf7f8)
+extern Setting fMinGunSpreadValue; // src: XBOX_RETAIL_PDB 0x83017e94 (old: DAT_011ceb8c)
 extern const double DAT_01012070;
 
 float __cdecl FUN_00646800(ActorValueOwner* owner, int attribute, int unused);
 float __cdecl CombatFormulas_GetWeaponStrengthRequirementModifier(unsigned int aiSTRReq, unsigned int aiSTR, unsigned int aiSTRMod);
-float __cdecl ComputeScaledCount(int weaponCategory, int ownerValue, int mode);
+float __cdecl CombatFormulas_GetWeaponSkillRequirementModifier(int weaponCategory, int ownerValue, int mode);
 
 // Computes a weapon damage modifier from actor perks, game settings, weapon type and category values, clamps it to a minimum and returns it.
 // @fnv 0x00646910
@@ -1673,13 +1684,13 @@ float __cdecl CombatFormulas_GetGunSpread(Actor* apActor, TESObjectWEAP* apWeapo
         }
     }
     if (!abCrouching)
-        modifier4 += *DAT_011cf648.Float();
+        modifier4 += *fStandingSpreadPenalty.Float();
     if (abWalking)
-        modifier4 += *DAT_011cf654.Float() / damageFactor_2;
+        modifier4 += *fWalkingSpreadPenalty.Float() / damageFactor_2;
     else if (abRunning)
-        modifier4 += *DAT_011ce830.Float() / damageFactor_2;
+        modifier4 += *fRunningSpreadPenalty.Float() / damageFactor_2;
     if (!abIronSights)
-        modifier4 += *DAT_011cedd0.Float();
+        modifier4 += *fUnaimedSpreadPenalty.Float();
 
     float firstB = FUN_00646800(static_cast<ActorValueOwner*>(apActor), 0x1b, 0);
     float second7 = FUN_00646800(static_cast<ActorValueOwner*>(apActor), 0x1c, 0);
@@ -1689,7 +1700,7 @@ float __cdecl CombatFormulas_GetGunSpread(Actor* apActor, TESObjectWEAP* apWeapo
         if (firstB == 0.0 && second7 == 0.0)
         {
             if (apWeapon->IsTwoHandedWeapon())
-                modifier4 += *DAT_011cef38.Float();
+                modifier4 += *fCrippledArms2HSpreadPenalty.Float();
             else
                 modifier4 += *DAT_011ce60c.Float();
         }
@@ -1698,7 +1709,7 @@ float __cdecl CombatFormulas_GetGunSpread(Actor* apActor, TESObjectWEAP* apWeapo
             if (apWeapon->IsTwoHandedWeapon())
                 modifier4 += *DAT_011cf008.Float();
             else if (second7 == 0.0)
-                modifier4 += *DAT_011cf068.Float();
+                modifier4 += *fCrippledArm1HSpreadPenalty.Float();
         }
     }
 
@@ -1715,25 +1726,26 @@ float __cdecl CombatFormulas_GetGunSpread(Actor* apActor, TESObjectWEAP* apWeapo
     float categoryValueB = reinterpret_cast<ActorValueOwner*>((char*)apActor + 0xa4)->GetActorValueAsInteger(weaponCategoryX);
     int categoryLevel = (unsigned int)categoryValueB;
     int weaponClass2 = reinterpret_cast<CombatFormulaWeapon*>(apWeapon)->GetField1BC();
-    float categoryModifier4 = ComputeScaledCount(weaponClass2, categoryLevel, 0);
+    float categoryModifier4 = CombatFormulas_GetWeaponSkillRequirementModifier(weaponClass2, categoryLevel, 0);
     modifier4 += categoryModifier4;
 
-    float multiplier7 = static_cast<float>(1.0 - categoryValueB * *DAT_011cf7f8.Float() * (double)0.01f);
+    float multiplier7 = static_cast<float>(1.0 - categoryValueB * *fWobbleToSkillConversion.Float() * (double)0.01f);
     modifier4 *= multiplier7;
-    if (modifier4 < *DAT_011ceb8c.Float())
-        modifier4 = *DAT_011ceb8c.Float();
+    if (modifier4 < *fMinGunSpreadValue.Float())
+        modifier4 = *fMinGunSpreadValue.Float();
     return modifier4;
 }
 
 namespace fnv_00647870 {
 float FUN_00476b20(float value);
 void ClampUInt(unsigned* value, unsigned low, unsigned high);
-extern Setting originalRuntimeFloatSetting583;
+extern Setting fWeapStrengthReqPenalty; // src: XBOX_RETAIL_PDB 0x83017024 (old: originalRuntimeFloatSetting583)
 // @fnv 0x00647870
+// src: XBOX_RETAIL_PDB 0x8244c368
 // pdb: CombatFormulas::GetWeaponSkillRequirementModifier | CombatFormulas.obj | debug, object-file run extension, low
 // pdb params: aiSkillReq, aiSkill, aiSTRMod
 // pdb locals: idiffSKILL, fdiffSkill
-float ComputeScaledCount(unsigned first, unsigned second, unsigned third)
+float CombatFormulas_GetWeaponSkillRequirementModifier(unsigned first, unsigned second, unsigned third)
 {
     unsigned count = 0;
     float amount_2 = 0.0f;
@@ -1744,7 +1756,7 @@ float ComputeScaledCount(unsigned first, unsigned second, unsigned third)
         count = static_cast<unsigned>(amount_2);
         ClampUInt(&count, 0, 10);
     }
-    return static_cast<float>(static_cast<double>(count) * *originalRuntimeFloatSetting583.Setting_Float_00403e20());
+    return static_cast<float>(static_cast<double>(count) * *fWeapStrengthReqPenalty.Setting_Float_2());
 }
 }  // namespace fnv_00647870
 
@@ -1781,9 +1793,9 @@ float __cdecl CombatFormulas_ChooseDodge(void* apCombatStyle, int aiWalkSpeed, f
 }
 }  // namespace fnv_00644990
 
-extern Setting DAT_011cf044;
-extern Setting DAT_011cec88;
-extern Setting DAT_011cfdf0;
+extern Setting fArrowGravityBase; // src: XBOX_RETAIL_PDB 0x83017528 (old: DAT_011cf044)
+extern Setting fArrowGravityMult; // src: XBOX_RETAIL_PDB 0x83017534 (old: DAT_011cec88)
+extern Setting fArrowWeakGravity; // src: XBOX_RETAIL_PDB 0x83017570 (old: DAT_011cfdf0)
 extern const double DAT_01012060;
 
 // Combines setting values using a1 and a2, then sets the result to zero if it is below a global threshold.
@@ -1798,8 +1810,8 @@ float CombatFormulas_GetArrowGravity(float afLerp, float afScale)
     float fAdjusted;
     float fResult;
 
-    fAdjusted = *DAT_011cf044.Float() - fScale * *DAT_011cec88.Float();
-    fResult = afLerp * fAdjusted + (1.0f - afLerp) * *DAT_011cfdf0.Float();
+    fAdjusted = *fArrowGravityBase.Float() - fScale * *fArrowGravityMult.Float();
+    fResult = afLerp * fAdjusted + (1.0f - afLerp) * *fArrowWeakGravity.Float();
     if (fResult < DAT_01012060)
     {
         fResult = 0.0f;
@@ -1824,7 +1836,7 @@ bool TESObjectWEAP::IsTwoHandedWeapon()
     return false;
 }
 
-struct FUN_00452370_shell
+struct TESForm_View41 // src: XBOX_DEBUG_PDB 0x8252b4e8 (confidence: medium) (old: FUN_00452370_shell)
 {
     bool TESForm_GetDestructible() const;
 };
@@ -1833,7 +1845,7 @@ char __fastcall BGSBodyPart_GetToHitChance(const char*);
 bool __fastcall TESObjectWEAP_IsMeleeWeapon(TESObjectWEAP*);
 bool __fastcall TESObjectWEAP_IsThrownWeapon(TESObjectWEAP*);
 bool __fastcall TESObjectWEAP_IsGunWeapon(TESObjectWEAP*);
-float __cdecl tan_0057dd70(float);
+float __cdecl crt_tan(float);
 float __cdecl CombatFormulas_GetArmCondition(ActorValueOwner*, int);
 
 struct CombatDebugLog
@@ -1847,22 +1859,22 @@ struct CombatDebugLog
 };
 typedef bool(__thiscall* RefBoolFn)(TESObjectREFR*);
 
-extern Setting DAT_011cfab0;
-extern Setting DAT_011cef80;
-extern Setting DAT_011ced00;
-extern Setting DAT_011cfba8;
-extern Setting DAT_011cf068;
-extern Setting DAT_011cf528;
-extern Setting DAT_011ce99c;
-extern Setting DAT_011cf8bc;
-extern Setting DAT_011cfe08;
-extern Setting DAT_011ceb20;
+extern Setting fVATSScreenPercentFactor; // src: XBOX_RETAIL_PDB 0x83017f00 (old: DAT_011cfab0)
+extern Setting fVATSThrownWeaponRangeMult; // src: XBOX_RETAIL_PDB 0x83017ec4 (old: DAT_011cef80)
+extern Setting fVATSGrenadeRangeMult; // src: XBOX_RETAIL_PDB 0x83017f78 (old: DAT_011ced00)
+extern Setting fVATSGrenadeRangeMin; // src: XBOX_RETAIL_PDB 0x83017f84 (old: DAT_011cfba8)
+extern Setting fCrippledArm1HSpreadPenalty; // src: XBOX_RETAIL_PDB 0x83017e64 (old: DAT_011cf068)
+extern Setting fVATSGrenadeSkillFactor; // src: XBOX_RETAIL_PDB 0x83017f90 (old: DAT_011cf528)
+extern Setting fVATSSkillFactor; // src: XBOX_RETAIL_PDB 0x83017f18 (old: DAT_011ce99c)
+extern Setting fVATSGrenadeChanceMult; // src: XBOX_RETAIL_PDB 0x83017f6c (old: DAT_011cf8bc)
+extern Setting fVATSSpreadMult; // src: XBOX_RETAIL_PDB 0x83017ef4 (old: DAT_011cfe08)
+extern Setting fVATSGrenadeTargetArea; // src: XBOX_RETAIL_PDB 0x83017f54 (old: DAT_011ceb20)
 extern Setting DAT_011ce6fc;
-extern Setting DAT_011cfe50;
-extern Setting DAT_011cf504;
-extern Setting DAT_011cf678;
+extern Setting fVATSRangeSpreadMax; // src: XBOX_RETAIL_PDB 0x83017edc (old: DAT_011cfe50)
+extern Setting fVATSHitChanceMult; // src: XBOX_RETAIL_PDB 0x83017ee8 (old: DAT_011cf504)
+extern Setting fVATSMeleeMaxDistance; // src: XBOX_RETAIL_PDB 0x83016d90 (old: DAT_011cf678)
 extern Setting DAT_011cee54;
-extern Setting DAT_011ce10c;
+extern Setting fVATSMaxChance; // src: XBOX_RETAIL_PDB 0x83017ed0 (old: DAT_011ce10c)
 extern double DAT_01017a40;
 extern const double DAT_01023128;
 extern const float DAT_01016410;
@@ -1880,7 +1892,7 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
 {
     float fFinalVal = 0.0f;
     float fOutOdds = 0.0f;
-    bool bDestTarget = apTarget ? (((FUN_00452370_shell*)apTarget)->TESForm_GetDestructible() && !apTarget->IsActor()) : false;
+    bool bDestTarget = apTarget ? (((TESForm_View41*)apTarget)->TESForm_GetDestructible() && !apTarget->IsActor()) : false;
     bool bThrown = ((RefBoolFn)(*(void***)apTarget)[0x89])(apTarget);
     ActorValueOwner* pTargetAV = (apTarget && apTarget->IsActor()) ? (ActorValueOwner*)(Actor*)apTarget : 0;
     float fOutAmmoChance = 0.0f;
@@ -1890,7 +1902,7 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
     }
     else if (apTargetedWeapon)
     {
-        fOutAmmoChance = (float)apTargetedWeapon->GetBaseVATSChance(0);
+        fOutAmmoChance = (float)apTargetedWeapon->TESObjectWEAP_GetVATSToHitChance(0);
     }
     else
     {
@@ -1902,7 +1914,7 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
     {
         apDebugText->Log(1, 3, "%s%s", bDestTarget ? "Destructible Target " : "", bThrown ? "Grenade Target" : "");
     }
-    float fCurWeight = BSMIN(*DAT_011cfab0.Float(), 1.0f);
+    float fCurWeight = BSMIN(*fVATSScreenPercentFactor.Float(), 1.0f);
     float fConditionMultVal = fCurWeight * afScreenPercentage + (1.0f - fCurWeight);
     if (apWeapon && !TESObjectWEAP_IsMeleeWeapon(apWeapon))
     {
@@ -1916,19 +1928,19 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
         if (TESObjectWEAP_IsThrownWeapon(apWeapon))
         {
             float fCurMaxRange = ((CombatFormulaWeapon*)apWeapon)->GetField124Float();
-            if (fCurMaxRange * *DAT_011cef80.Float() < afTargetRange)
+            if (fCurMaxRange * *fVATSThrownWeaponRangeMult.Float() < afTargetRange)
             {
                 if (apDebugText)
                     apDebugText->Log(1, 3, "Target out of thrown weapon range");
                 return 0.0f;
             }
-            float fModRangeVal = fCurMaxRange * *DAT_011ced00.Float();
-            float fGap = fModRangeVal - *DAT_011cfba8.Float();
-            float fFalloff = 1.0f - BSMAX_00404010(afTargetRange - *DAT_011cfba8.Float(), 0.0f) / fGap;
-            float fOutArmMult = CombatFormulas_GetArmCondition(apActor, apWeapon ? apWeapon->FUN_00446390() : 0);
+            float fModRangeVal = fCurMaxRange * *fVATSGrenadeRangeMult.Float();
+            float fGap = fModRangeVal - *fVATSGrenadeRangeMin.Float();
+            float fFalloff = 1.0f - BSMAX_2(afTargetRange - *fVATSGrenadeRangeMin.Float(), 0.0f) / fGap;
+            float fOutArmMult = CombatFormulas_GetArmCondition(apActor, apWeapon ? apWeapon->TESObjectWEAP_GetWeaponType() : 0);
             if (fOutArmMult <= DAT_01012060)
             {
-                fOutArmMult = 1.0f - *DAT_011cf068.Float();
+                fOutArmMult = 1.0f - *fCrippledArm1HSpreadPenalty.Float();
             }
             else
             {
@@ -1936,10 +1948,10 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
             }
             float fOutSkill =
                 (apActor->GetActorValueFloatByIndex(apWeapon->GetUnk15C()) *
-                     *DAT_011cf528.Float() / DAT_01017a40 +
-                 (1.0f - *DAT_011ce99c.Float())) *
+                     *fVATSGrenadeSkillFactor.Float() / DAT_01017a40 +
+                 (1.0f - *fVATSSkillFactor.Float())) *
                 fOutArmMult;
-            fOutOdds = *DAT_011cf8bc.Float() * (fFalloff + fOutSkill) * DAT_01017a40;
+            fOutOdds = *fVATSGrenadeChanceMult.Float() * (fFalloff + fOutSkill) * DAT_01017a40;
             if (apDebugText)
             {
                 apDebugText->Log(1, 3, "mod max range: %.2f, range gap: %.2f, range odds: %.2f", (double)fModRangeVal,
@@ -1960,12 +1972,12 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
             {
                 fOutSpreadMult = ((CombatFormulaWeapon*)apWeapon)->TESObjectWEAP_GetMinSpreadDegrees(false) + afGunSkill;
             }
-            float fOutConeRadius = tan_0057dd70(fOutSpreadMult * *DAT_011cfe08.Float() * DAT_01023128) * afTargetRange;
+            float fOutConeRadius = crt_tan(fOutSpreadMult * *fVATSSpreadMult.Float() * DAT_01023128) * afTargetRange;
             float fAreaVal = fOutConeRadius * fOutConeRadius * 3.1415927410125732;
             float fCurTargetArea = afTargetSize / 3.0 * afTargetSize;
             if (bThrown)
             {
-                fCurTargetArea = *DAT_011ceb20.Float();
+                fCurTargetArea = *fVATSGrenadeTargetArea.Float();
             }
             else
             {
@@ -1981,9 +1993,9 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
             float fAreaRatio = 0.0f;
             if (fAreaVal > DAT_01012060)
             {
-                fAreaRatio = BSMIN(fCurTargetArea / fAreaVal, *DAT_011cfe50.Float());
+                fAreaRatio = BSMIN(fCurTargetArea / fAreaVal, *fVATSRangeSpreadMax.Float());
             }
-            fOutOdds = *DAT_011cf504.Float() * fConditionMultVal * fAreaRatio * fOutAmmoChance;
+            fOutOdds = *fVATSHitChanceMult.Float() * fConditionMultVal * fAreaRatio * fOutAmmoChance;
             if (apDebugText)
             {
                 apDebugText->Log(1, 3, "bound size: %.2f, base chance: %.2f", (double)afTargetSize, (double)fOutAmmoChance);
@@ -2006,7 +2018,7 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
     }
     else
     {
-        if (afTargetRange <= *DAT_011cf678.Float())
+        if (afTargetRange <= *fVATSMeleeMaxDistance.Float())
         {
             if (apDebugText)
                 apDebugText->Log(1, 3, "Melee weapon or unarmed assume 100%");
@@ -2031,7 +2043,7 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
             fOutOdds = fOutOdds * *DAT_011cee54.Float();
         }
     }
-    fFinalVal = BSMIN(fOutOdds, *DAT_011ce10c.Float());
+    fFinalVal = BSMIN(fOutOdds, *fVATSMaxChance.Float());
     return fFinalVal / DAT_01017a40;
 }
 
@@ -2079,7 +2091,7 @@ float __cdecl CombatFormulas_CalcWeaponDamage(ActorValueOwner* apActor, TESObjec
 
     if (apWeapon)
     {
-        switch (apWeapon->FUN_00446390())
+        switch (apWeapon->TESObjectWEAP_GetWeaponType())
         {
         case 1:
         case 2:
@@ -2101,12 +2113,12 @@ float __cdecl CombatFormulas_CalcWeaponDamage(ActorValueOwner* apActor, TESObjec
 
     float fSkillMultA = 1.0f;
     if (apActor && (!apWeapon || TESObjectWEAP_IsMeleeWeapon(apWeapon)))
-        fSkillMultA = CombatFormulas_GetArmCondition(apActor, apWeapon ? apWeapon->FUN_00446390() : 0) * *g_kDmgSkillMultA.Float() +
+        fSkillMultA = CombatFormulas_GetArmCondition(apActor, apWeapon ? apWeapon->TESObjectWEAP_GetWeaponType() : 0) * *g_kDmgSkillMultA.Float() +
                       *g_kDmgSkillMultB.Float();
 
     float _fSkill = apActor ? apActor->GetActorValueFloatByIndex((ActorValue::Index)iSkillB) : g_fDmgDefaultSkill;
     float fSkillDamage5 = fSkillMultA;
-    if (apWeapon && apWeapon->FUN_00446390())
+    if (apWeapon && apWeapon->TESObjectWEAP_GetWeaponType())
         fSkillDamage5 = *g_kDmgConditionBase.Float() + *g_kDmgConditionMult.Float() * (0.01f * _fSkill) * fSkillMultA;
     float kFDamage = fSkillDamage5 * afDamageMultiplier;
 
@@ -2124,7 +2136,7 @@ float __cdecl CombatFormulas_CalcWeaponDamage(ActorValueOwner* apActor, TESObjec
 
     float fTimeMult3 = 1.0f;
     float fHealthMult3 = 1.0f;
-    fHealthMult3 = GetWeaponHealthConditionMultiplier(afCondition);
+    fHealthMult3 = CombatFormulas_ApplyWeaponConditionScaling(afCondition);
     float fTeammateMult = 1.0f;
     Actor* pActor4 = dynamic_cast<Actor*>(apActor);
     if (pActor4 && pActor4->IsPlayerTeammate())

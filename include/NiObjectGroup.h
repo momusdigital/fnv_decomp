@@ -9,7 +9,7 @@ public:
     void* m_pvFree; // src: XBOX_RETAIL_PDB +0x8 (old: m_pBeforeRefCount)
     unsigned int m_uiRefCount;
 
-    void ForwardCall_00a8a670();
+    void NiObjectGroup_Destructor();
     void* Allocate(unsigned int);
     void DecRefCount();
     void SetSize(unsigned int);

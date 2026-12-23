@@ -43,7 +43,8 @@ void MersenneTwister::BSRandom_Seed(unsigned int aiSeed)
 #include "bsrandom_precipitation.h"
 // Constructs the local aggregate, allocating its shader accumulator and camera.
 // @fnv 0x0049fcd0
-FUN_0049fcd0_Object::FUN_0049fcd0_Object() : node(0), accumulator(0), object(0)
+// src: XBOX_RETAIL_PDB 0x822e62c8
+BGSDecalManager_View2::BGSDecalManager_View2() : node(0), accumulator(0), object(0)
 {
     accumulator = reinterpret_cast<NiAVObject*>(new BSShaderAccumulatorAlloc(BSShaderManager::BRCM_NORMAL, 1, 759));
     object = reinterpret_cast<NiAVObject*>(new NiCamera);
@@ -93,13 +94,13 @@ unsigned int MersenneTwister::GetRandomUInt(unsigned int bound)
     }
 }
 
-extern ProcessLists g_011c77b4;
+extern ProcessLists Renderer_bFullScreen; // src: XBOX_RETAIL_PDB 0x82fff34c (old: g_011c77b4)
 
 // @fnv 0x00446e10
 // src: COMMUNITY 0x00446e10
 unsigned char TESRenderer_GetFullScreen()
 {
-    return *g_011c77b4.GetLifeStateControlFlag();
+    return *Renderer_bFullScreen.GetLifeStateControlFlag();
 }
 
 // @fnv 0x00aa5220

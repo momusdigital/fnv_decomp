@@ -51,9 +51,9 @@ void __thiscall FUN_00a3a710_shell::CallVirtualMethodAtOffsetA8(void* pObject, v
     f(pObject);
 }
 
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_2(const char*);
 void __stdcall AppendModifierInfo(StrArr*);
-// Appends the string returned by _FUN_00a7d330(g_012026d8_arg1) to pkStrings, growing the array if its count reaches capacity.
+// Appends the string returned by NiGetViewerString_2(g_012026d8_arg1) to pkStrings, growing the array if its count reaches capacity.
 // @fnv 0x00c32f60
 // src: XBOX_PDB 0x00c32f60
 // pdb: NiPSysModifierFloatCtlr::GetViewerStrings | NiPSysModifierFloatCtlr.obj | retail, upstream name already matches, high
@@ -61,7 +61,7 @@ void __stdcall AppendModifierInfo(StrArr*);
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     AppendModifierInfo(pkStrings);
-    char* pString = _FUN_00a7d330(g_012026d8_arg1);
+    char* pString = NiGetViewerString_2(g_012026d8_arg1);
     unsigned int n = pkStrings->m_usSize;
     if (n >= pkStrings->m_usMaxSize)
     {
@@ -70,20 +70,20 @@ void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr* pkStrings)
     pkStrings->SetAt(n, pString);
 }
 
-extern int g_011f3738;
+extern int NiFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104cf4 (old: g_011f3738)
 // @fnv 0x00c32e90
-// src: XBOX_PDB 0x00c32e90
+// src: XBOX_RETAIL_PDB 0x82891f58 (was XBOX_PDB)
 // pdb: NiPSysModifierFloatCtlr::SynchronizePoseInterpolator | NiPSysModifierFloatCtlr.obj | retail, object-file gap fill, high
 // pdb params: pkInterp, usIndex
 // pdb locals: pkFloatInterp, fValue
-void __thiscall NiPSysModifierFloatCtlr::SynchronizePoseInterpolator_00c32e90(NiObject* pkInterp, unsigned short usIndex)
+void __thiscall NiPSysModifierFloatCtlr::SynchronizePoseInterpolator(NiObject* pkInterp, unsigned short usIndex)
 {
     NiObject* pkFloatInterp;
     float fValue;
     if (pkInterp == 0)
         pkFloatInterp = 0;
     else
-        pkFloatInterp = pkInterp->DynamicCast(&g_011f3738);
+        pkFloatInterp = pkInterp->DynamicCast(&NiFloatInterpolator_ms_RTTI);
     GetValue(&fValue);
     ((LocalNiFloatInterpolator*)pkFloatInterp)->SetFloatValue(fValue);
 }

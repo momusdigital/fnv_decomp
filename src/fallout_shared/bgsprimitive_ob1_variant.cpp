@@ -61,19 +61,19 @@ public:
     float Length() const;
 
     PodPoint3& ScaleComponents(float scalar);
-    PodPoint3 FUN_00439e90(const PodPoint3& shift) const;
-    PodPoint3* FUN_00439e90(PodPoint3* output, const PodPoint3* other) const;
+    PodPoint3 NiPoint3_OperatorAdd(const PodPoint3& shift) const;
+    PodPoint3* NiPoint3_OperatorAdd(PodPoint3* output, const PodPoint3* other) const;
     PodPoint3 SubtractIntoVector(const PodPoint3& other) const;
     void SubtractIntoVector();
-    PodPoint3 FUN_004b3800(const PodPoint3& pt) const;
-    void Unitize_004a0c10();
+    PodPoint3 NiPoint3_Cross(const PodPoint3& pt) const;
+    void NiPoint3_Unitize_2();
     float FUN_00457910();
     float FUN_00457990() const;
-    double FUN_004a7290();
+    double NiPoint3_SqrLength();
     PodPoint3* FUN_006815c0();
     PodPoint3* SetComponents(float x, float y, float z);
-    void FUN_0043d410(float x, int y, int z);
-    char* GetViewerString_00a59af0(const char* text);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    char* NiPoint3_GetViewerString(const char* text);
 
     static void* operator new[](size_t size);
     static void operator delete[](void* memory);
@@ -109,10 +109,10 @@ public:
     float GetSquaredXYLength();
     float GetSquaredXYLength() const;
 
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     LocalPt3* SubtractIntoVector(LocalPt3* out, LocalPt3* other);
     LocalPt3 SubtractIntoVector(const LocalPt3& rhs);
-    bool FUN_00439090(LocalPt3* other);
+    bool NiPoint3_OperatorNotEquals(LocalPt3* other);
     float FUN_00457990() const;
 
     static const LocalPt3 ms_kFirstPoint;
@@ -204,13 +204,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -218,16 +218,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -237,13 +237,13 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 
 // pdb: structure ColorPair, size 0x8 (here 0xc), 2 members
@@ -379,12 +379,12 @@ struct Obj_0096a610
     }
 };
 
-struct Obj_00a598f0
+struct NiMatrix3_View19 // src: XBOX_RETAIL_PDB 0x82be81a8 (old: Obj_00a598f0)
 {
     unsigned int __thiscall ToString(const char* pPrefix);
 };
 
-struct C_00c36580
+struct BSMultiBoundOBB_View2 // src: XBOX_RETAIL_PDB 0x8284d538 (old: C_00c36580)
 {
     int unk00;
     int unk04;
@@ -395,9 +395,9 @@ struct C_00c36580
     int unk18;
     int unk1C;
     int unk20;
-    Obj_00a598f0 unk24;
+    NiMatrix3_View19 unk24;
 
-    void __thiscall AddPropertyNames(int apStrings);
+    void __thiscall BSMultiBoundAABB_GetViewerStrings(int apStrings);
     void __thiscall BSMultiBoundOBB_GetViewerStrings(Obj_0096a610* apStrings);
 };
 
@@ -407,9 +407,9 @@ int __cdecl NiViewerStrings_NiGetViewerString_Title(int value);
 // src: XBOX_PDB 0x00c36580
 // pdb: BSMultiBoundOBB::GetViewerStrings | BSMultiBoundOBB.obj | retail, string-set bridge, high
 // pdb params: apStrings
-void __thiscall C_00c36580::BSMultiBoundOBB_GetViewerStrings(Obj_0096a610* apStrings)
+void __thiscall BSMultiBoundOBB_View2::BSMultiBoundOBB_GetViewerStrings(Obj_0096a610* apStrings)
 {
-    AddPropertyNames((int)apStrings);
+    BSMultiBoundAABB_GetViewerStrings((int)apStrings);
 
     int src = BSMultiBoundOBB_ms_RTTI;
     unsigned int first = (unsigned int)NiViewerStrings_NiGetViewerString_Title(src);
@@ -445,8 +445,8 @@ struct Color
     float r, g, b, a;
 };
 
-extern Color DAT_011a9be0;
-extern PodPoint3 DAT_011a946c, DAT_011a9478, DAT_011a9484;
+extern Color NiColorA_WHITE; // src: XBOX_RETAIL_PDB 0x83043c1c (old: DAT_011a9be0)
+extern PodPoint3 DAT_011a946c, NiPoint3_UNIT_Y, NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
 
 struct GeometryData
 {
@@ -597,8 +597,8 @@ struct AABBDebugView
     void BSMultiBoundAABB_GetVertices(PodPoint3* apPoints)
     {
         PodPoint3 axisX = DAT_011a946c * extentX;
-        PodPoint3 axisY = DAT_011a9478 * extentY;
-        PodPoint3 axisZ = DAT_011a9484 * extentZ;
+        PodPoint3 axisY = NiPoint3_UNIT_Y * extentY;
+        PodPoint3 axisZ = NiPoint3_UNIT_Z * extentZ;
         apPoints[0] = center + axisX + axisY + axisZ;
         apPoints[1] = center + axisX + axisY - axisZ;
         apPoints[2] = center + axisX - axisY + axisZ;
@@ -633,7 +633,7 @@ void AABBDebugView::BSMultiBoundAABB_MakeDebugGeom(Geometry* apLines, Geometry* 
 
     Color faceColor9 = akBaseColor;
 
-    Color edgeColor = DAT_011a9be0;
+    Color edgeColor = NiColorA_WHITE;
 
     PodPoint3* vertices9 = apLines->GetData()->GetVertices();
 
@@ -701,7 +701,7 @@ inline NiPoint2::NiPoint2(float fX, float fY)
 namespace bs {
 
 
-struct FUN_00c335d0 : NiObject
+struct BSOcclusionPlane_View6 : NiObject // src: XBOX_RETAIL_PDB 0x8284adf0 (old: FUN_00c335d0)
 {
     NiPoint3 kTargetCenter;
     NiPoint2 m_kPoint2;
@@ -714,15 +714,16 @@ struct FUN_00c335d0 : NiObject
     bool m_bIsVisible;
     bool m_bCornerVisible[4];
     bool m_bDecalTextureCreated;
-    FUN_00c335d0* m_apDecalObjects[4];
-    FUN_00c335d0();
-    virtual ~FUN_00c335d0();
+    BSOcclusionPlane_View6* m_apDecalObjects[4];
+    BSOcclusionPlane_View6();
+    virtual ~BSOcclusionPlane_View6();
 };
 
 // @fnv 0x00c335d0
+// src: XBOX_RETAIL_PDB 0x8284adf0
 // pdb: BSOcclusionPlane::BSOcclusionPlane | BSOcclusionPlane.obj | retail, call graph (shared callers), high
 // pdb params: arCenter, arHalfExtents, arRotation
-FUN_00c335d0::FUN_00c335d0()
+BSOcclusionPlane_View6::BSOcclusionPlane_View6()
 {
     kTargetCenter = NiPoint3::ZERO;
     m_kPoint2 = NiPoint2(50.0f, 50.0f);
@@ -846,7 +847,7 @@ int BSMultiBoundShape::BSMultiBoundOBB_CheckBound_00c369b0(BSMultiBound* p)
     return 0;
 }
 
-struct C37050_Plane
+struct NiPlane_View4 // src: XBOX_DEBUG_PDB 0x825bc5b0 (old: C37050_Plane)
 {
     float a, b, c, d;
     int ClassifyPoint(const PodPoint3& point) const;
@@ -858,7 +859,7 @@ inline bool NiFrustumPlanes::IsPlaneActive(unsigned int i)
     return ((1 << i) & m_uiActivePlanes) ? true : false;
 }
 // BSMultiBoundOBB has no FUN_00c37050 frustum overload in the shared header.
-struct C37050_Bound
+struct BSMultiBoundOBB_View // src: XBOX_RETAIL_PDB 0x8284c8e8 (old: C37050_Bound)
 {
     void BSMultiBoundOBB_GetVertices(PodPoint3* apPoints);
     bool BSMultiBoundOBB_CompletelyWithinFrustum(const NiFrustumPlanes& aPlanes);
@@ -868,7 +869,7 @@ struct C37050_Bound
 // pdb: BSMultiBoundOBB::CompletelyWithinFrustum | BSMultiBoundOBB.obj | retail, upstream name already matches, high
 // pdb params: aPlanes
 // pdb locals: kboxpoints, i, j
-bool C37050_Bound::BSMultiBoundOBB_CompletelyWithinFrustum(const NiFrustumPlanes& aPlanes)
+bool BSMultiBoundOBB_View::BSMultiBoundOBB_CompletelyWithinFrustum(const NiFrustumPlanes& aPlanes)
 {
     PodPoint3 corners[8];
     InitializePoint3Array(corners, 8);
@@ -879,7 +880,7 @@ bool C37050_Bound::BSMultiBoundOBB_CompletelyWithinFrustum(const NiFrustumPlanes
         {
             for (int j = 0; j < 8; j++)
             {
-                if (reinterpret_cast<const C37050_Plane&>(aPlanes.m_akCullingPlanes[i]).ClassifyPoint(corners[j]) == 2)
+                if (reinterpret_cast<const NiPlane_View4&>(aPlanes.m_akCullingPlanes[i]).ClassifyPoint(corners[j]) == 2)
                     return false;
             }
         }
@@ -924,9 +925,9 @@ struct PlaneQ
     float m_fPlaneConstant;
     PlaneQ()
     {
-        FUN_00a69940();
+        NiPlane_Constructor();
     }
-    void FUN_00a69940();
+    void NiPlane_Constructor();
     float Distance(const Pt3Q& p)
     {
         return m_kPlaneNormal.DotProduct(p) - m_fPlaneConstant;
@@ -1265,7 +1266,7 @@ struct FUN_00c4f8e0
     }
     FUN_00c4f8e0();
 };
-struct C4F390_Owner
+struct BSPortal_View // src: XBOX_RETAIL_PDB 0x8285c268 (old: C4F390_Owner)
 {
     void CopyFields(FUN_00c4f8e0* clone, CloningProcess& cloning);
     FUN_00c4f8e0* BSPortal_CreateClone(CloningProcess& arCloneData);
@@ -1275,7 +1276,7 @@ struct C4F390_Owner
 // pdb: BSPortal::CreateClone | BSPortal.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pobj
-FUN_00c4f8e0* C4F390_Owner::BSPortal_CreateClone(CloningProcess& arCloneData)
+FUN_00c4f8e0* BSPortal_View::BSPortal_CreateClone(CloningProcess& arCloneData)
 {
     FUN_00c4f8e0* clone = new FUN_00c4f8e0;
     CopyFields(clone, arCloneData);
@@ -1428,7 +1429,7 @@ int BSMultiBoundSphere::CheckBound(BSMultiBound* other)
 
 
 // BSMultiBoundSphere has no FUN_00c50380 point-containment declaration.
-struct C50380_Sphere
+struct BSMultiBoundSphere_View2 // src: XBOX_DEBUG_PDB 0x830d1800 (old: C50380_Sphere)
 {
     int unk00;
     int unk04;
@@ -1445,7 +1446,7 @@ struct C50380_Sphere
 // pdb: BSMultiBoundSphere::QPointWithin | BSMultiBoundSphere.obj | debug, upstream name already matches, high
 // pdb params: aPoint
 // pdb locals: fdist
-bool __thiscall C50380_Sphere::BSMultiBoundSphere_QPointWithin(PodPoint3* aPoint)
+bool __thiscall BSMultiBoundSphere_View2::BSMultiBoundSphere_QPointWithin(PodPoint3* aPoint)
 {
     // Preserve the frame space reserved for the original inline point helpers.
     DeadQ4();
@@ -1536,9 +1537,9 @@ void NiOBBOB::BSMultiBoundOBB_GetVertices(NiPoint3OB* apPoints)
 
 // 0x011f6238 is the MemoryManager; its allocator is bound at 0x00aa3e40.
 extern MemoryManager DAT_011f6238;
-struct FUN_00a5ecb0
+struct NiNode_View13 // src: XBOX_RETAIL_PDB 0x821f1fa8 (old: FUN_00a5ecb0)
 {
-    virtual ~FUN_00a5ecb0();
+    virtual ~NiNode_View13();
     int unk004;
     int unk008;
     int unk00C;
@@ -1581,7 +1582,7 @@ struct FUN_00a5ecb0
     int unk0A0;
     int unk0A4;
     int unk0A8;
-    FUN_00a5ecb0(int arg);
+    NiNode_View13(int arg);
     void SetBit(bool value, unsigned int mask)
     {
         if (value)
@@ -1590,16 +1591,16 @@ struct FUN_00a5ecb0
             m_flags &= ~mask;
     }
 };
-struct FUN_00c3a220
+struct BSSimpleArray_View470 // src: XBOX_DEBUG_PDB 0x830b5850 (old: FUN_00c3a220)
 {
     int m_00;
     int m_04;
     int m_08;
     int m_0C;
-    FUN_00c3a220();
-    ~FUN_00c3a220();
+    BSSimpleArray_View470();
+    ~BSSimpleArray_View470();
 };
-struct FUN_00c47660
+struct BSCompoundFrustum_View3 // src: XBOX_RETAIL_PDB 0x82247c10 (old: FUN_00c47660)
 {
     int unk000;
     int unk004;
@@ -1642,7 +1643,7 @@ struct FUN_00c47660
     int unk098;
     int unk09C;
     int unk0A0;
-    FUN_00c47660();
+    BSCompoundFrustum_View3();
     static void* operator new(unsigned int size)
     {
         int unused[3];
@@ -1652,10 +1653,10 @@ struct FUN_00c47660
     static void operator delete(void* p);
 };
 // pdb: class BSPortalSharedNode, size 0xf0 (here 0xc4), bases: NiNode, 3 members
-struct BSPortalSharedNode : FUN_00a5ecb0 // src: EXE 0x010c21fc (vtable; old: C4F460_Node)
+struct BSPortalSharedNode : NiNode_View13 // src: EXE 0x010c21fc (vtable; old: C4F460_Node)
 {
-    FUN_00c47660* m_pChildAtom;
-    FUN_00c3a220 m_kMemberDescriptor;
+    BSCompoundFrustum_View3* m_pChildAtom;
+    BSSimpleArray_View470 m_kMemberDescriptor;
     int m_C0;
     BSPortalSharedNode(int apPortal);
     virtual ~BSPortalSharedNode();
@@ -1663,9 +1664,9 @@ struct BSPortalSharedNode : FUN_00a5ecb0 // src: EXE 0x010c21fc (vtable; old: C4
 // @fnv 0x00c4f460
 // pdb: BSPortalSharedNode::BSPortalSharedNode | BSPortal.obj | retail, call graph, high
 // pdb params: apPortal
-BSPortalSharedNode::BSPortalSharedNode(int apPortal) : FUN_00a5ecb0(0)
+BSPortalSharedNode::BSPortalSharedNode(int apPortal) : NiNode_View13(0)
 {
-    m_pChildAtom = new FUN_00c47660;
+    m_pChildAtom = new BSCompoundFrustum_View3;
     SetBit(true, 0x800);
     m_C0 = apPortal;
 }
@@ -1674,10 +1675,10 @@ namespace fnv_00c4f550 {
 // Other units bind 0x00aa4060 to MemoryManager::Deallocate on 0x011f6238.
 extern MemoryManager DAT_011f6238;
 
-struct FUN_00c47770
+struct BSCompoundFrustum_View4 // src: XBOX_RETAIL_PDB 0x82856c88 (old: FUN_00c47770)
 {  // owned object; destructor at 0x00c47770
     int unk00;
-    ~FUN_00c47770();
+    ~BSCompoundFrustum_View4();
     static void operator delete(void* pvMem)
     {
         int unused; /* frame space only */
@@ -1685,19 +1686,19 @@ struct FUN_00c47770
     }
 };
 
-struct FUN_00c3a620
+struct BSSimpleArray_View189 // src: XBOX_DEBUG_PDB 0x830b63d0 (old: FUN_00c3a620)
 {  // member at +0xb0; destructor at 0x00c3a620
     unsigned int unk00, unk04, unk08, unk0C;
-    void UpdateFields_00b5af80(int iMode);
-    ~FUN_00c3a620();
+    void BSSimpleArray_Clear_4(int iMode);
+    ~BSSimpleArray_View189();
 };
 
-struct FUN_00a5e930
+struct NiNode_View39 // src: EXE 0x0109b5ac (old: FUN_00a5e930)
 {  // base class; destructor at 0x00a5e930
-    virtual ~FUN_00a5e930();
+    virtual ~NiNode_View39();
 };
 
-class Owner_c4f550 : public FUN_00a5e930
+class BSPortalSharedNode_View6 : public NiNode_View39 // src: XBOX_RETAIL_PDB 0x8285c3d8 (old: Owner_c4f550)
 {
   public:
     unsigned int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
@@ -1706,30 +1707,31 @@ class Owner_c4f550 : public FUN_00a5e930
     unsigned int unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80;
     unsigned int unk84, unk88, unk8C, unk90, unk94, unk98, unk9C, unkA0;
     unsigned int unkA4, unkA8;
-    FUN_00c47770* m_pkOwned;  // +0xac
-    FUN_00c3a620 m_kList;     // +0xb0
+    BSCompoundFrustum_View4* m_pkOwned;  // +0xac
+    BSSimpleArray_View189 m_kList;     // +0xb0
     unsigned int m_uiCount;   // +0xc0
-    virtual ~Owner_c4f550();
+    virtual ~BSPortalSharedNode_View6();
 };
 
 // @fnv 0x00c4f550
+// src: XBOX_RETAIL_PDB 0x8285c3d8
 // pdb: BSPortalSharedNode::~BSPortalSharedNode | BSPortal.obj | debug, call graph, medium
-Owner_c4f550::~Owner_c4f550()
+BSPortalSharedNode_View6::~BSPortalSharedNode_View6()
 {
     delete m_pkOwned;
-    m_kList.UpdateFields_00b5af80(1);
+    m_kList.BSSimpleArray_Clear_4(1);
     m_uiCount = 0;
 }
 }  // namespace fnv_00c4f550
 
 namespace fnv_00c4f8e0 {
 extern int(__stdcall* DAT_00fdf1c0)(long*);
-class FUN_00c335d0
+class BSOcclusionPlane_View6 // src: XBOX_RETAIL_PDB 0x8284adf0 (old: FUN_00c335d0)
 {
   public:
     virtual void vf0();
-    FUN_00c335d0();
-    ~FUN_00c335d0();
+    BSOcclusionPlane_View6();
+    ~BSOcclusionPlane_View6();
     unsigned int unk004;
     unsigned int unk008;
     unsigned int unk00c;
@@ -1829,14 +1831,14 @@ struct NodePointer
     }
     NodePointer& FUN_0066b0d0(RefObject*);
 };
-class FUN_00c4f8e0 : public FUN_00c335d0
+class FUN_00c4f8e0 : public BSOcclusionPlane_View6
 {
   public:
     NodePointer node;
     FUN_00c4f8e0();
     virtual void vf0();
 };
-extern void* DAT_0101e82c;
+extern void* BSPortal_vftable; // src: EXE 0x0101e82c (old: DAT_0101e82c)
 // @fnv 0x00c4f8e0
 FUN_00c4f8e0::FUN_00c4f8e0()
 {

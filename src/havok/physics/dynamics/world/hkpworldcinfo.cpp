@@ -8,27 +8,27 @@ extern "C" void _ReadWriteBarrier();
 typedef ::__m128 __m128;
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
 extern "C" void _mm_store_ps(float*, __m128);
-extern char DAT_0102f0ec[];
+extern char hkpWorldCinfo_vftable[]; // src: EXE 0x0102f0ec (old: DAT_0102f0ec)
 extern float DAT_01018180, DAT_01013d84;
 __declspec(selectany) extern const float DAT_0104da48 = 3.402820018375656e38f;
 __declspec(selectany) extern const float DAT_010141cc = 0.0001f;
 extern const float DAT_01017718, DAT_0101e570, DAT_01017868, DAT_0102d934, DAT_010209a0, DAT_01013ea4, DAT_010c636c,
     DAT_010c6368, DAT_0102226c;
 
-struct Obj_c90b80
+struct hkReferencedObject_View43 // src: XBOX_RETAIL_PDB 0x8295f080 (old: Obj_c90b80)
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct RefPtr_c90b80
 {
-    Obj_c90b80* m_pRetainedObject;
+    hkReferencedObject_View43* m_pRetainedObject;
     RefPtr_c90b80() : m_pRetainedObject(0)
     {}
-    void operator=(Obj_c90b80* e)
+    void operator=(hkReferencedObject_View43* e)
     {
         if (m_pRetainedObject)
-            m_pRetainedObject->FUN_00c905b0();
+            m_pRetainedObject->hkReferencedObject_removeReference();
         m_pRetainedObject = e;
     }
 };
@@ -122,7 +122,7 @@ struct WorldFieldsC90
     hkBool m_bFireCollisionCallbacks;
     char unkE1, unkE2, unkE3;
     unsigned int unkE4, unkE8, unkEC;
-    WorldFieldsC90() : m_vft(DAT_0102f0ec), m_sReferenceCount(1)
+    WorldFieldsC90() : m_vft(hkpWorldCinfo_vftable), m_sReferenceCount(1)
     {}
     void setVecs(float zero, float a);
     void setToi(float v);
@@ -144,15 +144,16 @@ __forceinline void WorldFieldsC90::setToi(float v)
     m_fToiPenetrationThreshold = v;
 }
 
-struct FUN_00c90b80 : WorldFieldsC90
+struct hkpWorldCinfo_View3 : WorldFieldsC90 // src: XBOX_RETAIL_PDB 0x8296b8e0 (old: FUN_00c90b80)
 {
-    FUN_00c90b80();
+    hkpWorldCinfo_View3();
 };
 
 // Initializes the physics world configuration with Havok default values for gravity, solver, collision, and deactivation parameters.
 // @fnv 0x00c90b80
+// src: XBOX_RETAIL_PDB 0x8296b8e0
 // pdb: hkpWorldCinfo::hkpWorldCinfo | hkpWorldCinfo.obj | retail, call graph, medium
-FUN_00c90b80::FUN_00c90b80()
+hkpWorldCinfo_View3::hkpWorldCinfo_View3()
 {
     setVecs(0.0f, -9.8f);
     m_pCollisionFilter = 0;

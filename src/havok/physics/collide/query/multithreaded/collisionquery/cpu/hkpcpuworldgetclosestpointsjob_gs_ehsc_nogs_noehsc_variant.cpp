@@ -60,7 +60,7 @@ struct DF6B10Primary {
 struct DF6B10Listener {
     virtual int HandleEvent(DF6B10Event* event);
 };
-struct DF6B10Object : DF6B10Primary, DF6B10Listener {
+struct hkCpuWorldGetClosestPointsCollector_View : DF6B10Primary, DF6B10Listener { // src: XBOX_RETAIL_PDB 0x82afb988 (old: DF6B10Object)
     int handleBody(void* body);
 
     virtual int HandleEvent(DF6B10Event* event);
@@ -218,7 +218,7 @@ struct DF6A60LinearCastInput {
 };
 
 
-struct DF6A60CastCollector {
+struct hkCpuWorldGetClosestPointsCollector_View4 { // src: XBOX_RETAIL_PDB 0x82afb988 (old: DF6A60CastCollector)
     int unk00;
     int unk04;
     int unk08;
@@ -234,18 +234,18 @@ struct DF6A60CastCollector {
 // GetHelperResultForOffset: thiscall member that forwards a byte-adjusted pointer to a
 // sibling thiscall helper (the helper receives `this` in ecx and pops its
 // single stack argument).
-struct FUN_00df6af0_cls {
+struct hkCpuWorldGetClosestPointsCollector_View3 { // src: XBOX_RETAIL_PDB 0x82afb988 (old: FUN_00df6af0_cls)
     float Helper(int value);
     float GetHelperResultForOffset(int a1, int a2);
 };
-struct SiblingCls_df6a60 {
+struct hkCpuWorldGetClosestPointsCollector_View7 { // src: XBOX_RETAIL_PDB 0x82afb988 (old: SiblingCls_df6a60)
     float Call(int a);
 };
-struct FUN_00df6b30_cls {
+struct hkCpuWorldGetClosestPointsCollector_View5 { // src: XBOX_RETAIL_PDB 0x82afba68 (old: FUN_00df6b30_cls)
     unsigned char* hkCpuWorldGetClosestPointsCollector_addMidPhaseHit(unsigned char* out, int a);
 };
 extern float DAT_0104da48;
-extern int DAT_0108f288;
+extern int hkpFixedBufferCdPointCollector_vftable; // src: EXE 0x0108f288 (old: DAT_0108f288)
 extern "C" __declspec(dllimport) long __stdcall DAT_00fdf1ec(long volatile*, long);
 struct CopyQuad { int x; int y; int z; int w; };
 struct __declspec(align(16)) QueryPoint { CopyQuad parts[7]; };
@@ -266,7 +266,7 @@ struct QueryCollector {
     QueryPoint* next;
     int capacity;
     int count;
-    QueryCollector(QueryPoint* b, int c) : earlyOut(DAT_0104da48), base(b), next(b), capacity(c), count(0), table(&DAT_0108f288) {}
+    QueryCollector(QueryPoint* b, int c) : earlyOut(DAT_0104da48), base(b), next(b), capacity(c), count(0), table(&hkpFixedBufferCdPointCollector_vftable) {}
 };
 struct QueryJob {
     int unk00; int unk04; int unk08; int unk0C;
@@ -330,24 +330,24 @@ struct DF6DC0Primary {
 struct DF6DC0Secondary {
     virtual void AdjustThisAndForward_00df6dc0();
 };
-struct DF6DC0Object : DF6DC0Primary, DF6DC0Secondary {
-    DF6DC0Object();
+struct hkCpuWorldGetClosestPointsCollector_View2 : DF6DC0Primary, DF6DC0Secondary { // src: XBOX_RETAIL_PDB 0x82afbd58 (old: DF6DC0Object)
+    hkCpuWorldGetClosestPointsCollector_View2();
 
 // @fnv 0x00df6dc0
 // src: GUESS 0x00df6dc0 (confidence: low)
     virtual void AdjustThisAndForward_00df6dc0();
 };
-DF6DC0Object::DF6DC0Object()
+hkCpuWorldGetClosestPointsCollector_View2::hkCpuWorldGetClosestPointsCollector_View2()
 {
 }
-struct S_00df6dd0_A { virtual ~S_00df6dd0_A() {} };
+struct hkpBroadPhaseCastCollector_View2 { virtual ~hkpBroadPhaseCastCollector_View2() {} };
 struct S_00df6dd0_B { virtual void Func(); ~S_00df6dd0_B() {} };
-struct S_00df6dd0_C { virtual void Func2(); ~S_00df6dd0_C() {} };
-struct FUN_00df6dd0 : S_00df6dd0_A, S_00df6dd0_B, S_00df6dd0_C {
-    FUN_00df6dd0();
-    virtual ~FUN_00df6dd0();
+struct hkKdTreeCastCollector_View { virtual void Func2(); ~hkKdTreeCastCollector_View() {} };
+struct hkCpuWorldGetClosestPointsCollector_View6 : hkpBroadPhaseCastCollector_View2, S_00df6dd0_B, hkKdTreeCastCollector_View { // src: XBOX_RETAIL_PDB 0x82afbd58 (old: FUN_00df6dd0)
+    hkCpuWorldGetClosestPointsCollector_View6();
+    virtual ~hkCpuWorldGetClosestPointsCollector_View6();
 };
-FUN_00df6dd0::~FUN_00df6dd0() {}
+hkCpuWorldGetClosestPointsCollector_View6::~hkCpuWorldGetClosestPointsCollector_View6() {}
 
 typedef float hkReal;
 typedef signed char hkInt8;

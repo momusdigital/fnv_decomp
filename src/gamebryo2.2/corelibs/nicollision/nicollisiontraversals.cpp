@@ -85,13 +85,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -99,16 +99,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -118,13 +118,13 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 #include "../../../../include/Normal.h"
 #include "../../../../include/NiPoint2.h"
@@ -300,7 +300,7 @@ done:
 }
 
 namespace fnv_00e9c6f0 {
-extern int DAT_011f5eb4;
+extern int NiSwitchNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107440 (old: DAT_011f5eb4)
 
 // Exe 0x00e9c6f0: unit-local ListNode view; declarations and layout are preserved.
 struct NicollisiontraversalsListNodeView
@@ -401,7 +401,7 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsNode(int kOrigin, int kDir, 
         {
             do
             {
-                if (node == (NicollisiontraversalsListNodeView*)&DAT_011f5eb4)
+                if (node == (NicollisiontraversalsListNodeView*)&NiSwitchNode_ms_RTTI)
                 {
                     return NiCollisionTraversals_FindIntersectionsSwitchNode(kOrigin, kDir, kPick, pkNode);
                 }
@@ -437,7 +437,7 @@ struct S_00e9c490_Entry
     NiPoint3 unk08;
     float unk14;
 };
-struct S_00e9c490_Pool
+struct NiPick_Results_View // src: XBOX_RETAIL_PDB 0x82bc5358 (old: S_00e9c490_Pool)
 {
     int unk00;
     S_00e9c490_Entry* GetTexture(void* pObject);
@@ -452,7 +452,7 @@ struct S_00e9c490_Ctx
     char unk11;
     short unk12;
     int unk14;
-    S_00e9c490_Pool unk18;
+    NiPick_Results_View unk18;
 };
 struct S_00e9c490_Ref
 {
@@ -519,7 +519,7 @@ struct S_00e9c490_Node
 extern char DAT_0126fa64;
 extern char DAT_0126fa65;
 extern int NiLines_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a48 (old: DAT_011f4a48/g_011f4a48)
-extern int DAT_011f5f64;
+extern int NiParticles_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107428 (old: DAT_011f5f64)
 static const float DAT_01011d78 = 0.0f;
 bool __cdecl RayIntersectsBound(S_00e9c490_Node* node, NiPoint3* p1, NiPoint3* p2);
 bool __cdecl NiCollisionTraversals_FindIntersectionsNode(NiPoint3* kOrigin, NiPoint3* kDir, S_00e9c490_Ctx* kPick, S_00e9c490_Node* pkNode);
@@ -556,7 +556,7 @@ bool __cdecl NiCollisionTraversals_FindIntersections(NiPoint3* kOrigin, NiPoint3
             kPick->unk18.GetTexture(pkRoot)->unk14 = len;
             return false;
         }
-        if (DAT_0126fa64 && NiObject_IsKindOf(&DAT_011f5f64, pkRoot))
+        if (DAT_0126fa64 && NiObject_IsKindOf(&NiParticles_ms_RTTI, pkRoot))
         {
             NiPoint3 d = pkRoot->unk8c.SubtractIntoVector(*kOrigin);
             if (kDir->DotProduct(d) < DAT_01011d78)
@@ -568,7 +568,7 @@ bool __cdecl NiCollisionTraversals_FindIntersections(NiPoint3* kOrigin, NiPoint3
             {
                 // Use the scalar multiply ABI with an explicit result buffer to reuse d.
                 typedef NiPoint3* (NiPoint3::*ScaleInto)(NiPoint3*, float) const;
-                pEntry->unk08 = kOrigin->FUN_00439e90(
+                pEntry->unk08 = kOrigin->NiPoint3_OperatorAdd(
                     *(kDir->*reinterpret_cast<ScaleInto>(&NiPoint3::ApplyScaled))(&d, len));
             }
             return false;
@@ -618,8 +618,8 @@ public:
     RaycastPoint operator-(const RaycastPoint& rhs) const;
     RaycastPoint Cross(const RaycastPoint& rhs) const;
     float Length() const;
-    float FUN_004a7290() const;
-    __declspec(noalias) void Unitize_004a0c10();
+    float NiPoint3_SqrLength() const;
+    __declspec(noalias) void NiPoint3_Unitize_2();
 };
 inline RaycastPoint::RaycastPoint() throw() {}
 inline RaycastPoint RaycastPoint::operator*(float f) const
@@ -689,8 +689,8 @@ struct P4
     P4 AddDelta(const P4&);
 };
 P4 __cdecl Object_ProcessAndReturnValue_00532f40(float, const P4&);
-extern NiPoint2 DAT_011f4980;
-extern P4 DAT_011a9be0;
+extern NiPoint2 NiPoint2_ZERO; // src: XBOX_RETAIL_PDB 0x83106010 (old: DAT_011f4980)
+extern P4 NiColorA_WHITE; // src: XBOX_RETAIL_PDB 0x83043c1c (old: DAT_011a9be0)
 struct Matrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
@@ -718,7 +718,7 @@ struct Matrix
         r.z = (m02 * p.x + m12 * p.y + m22 * p.z);
         return r;
     }
-    __declspec(noalias) RaycastPoint FUN_004b4500(const RaycastPoint*);
+    __declspec(noalias) RaycastPoint NiMatrix3_OperatorMultiply_2(const RaycastPoint*);
 };
 
 struct Buffer
@@ -797,7 +797,7 @@ struct GeometryData
     P4* colors;
     NiPoint2* texcoords;
     struct Provider* provider;
-    bool FUN_00a67360(bool);
+    bool NiGeometryData_LockPackedVertexData(bool);
     void NiGeometryData_UnlockPackedVertexData();
     void NiGeometryData_GetVerticesIterator(Buffer*);
     void NiGeometryData_GetNormalsIterator(Buffer*);
@@ -929,7 +929,7 @@ struct Pick
         return wantColor;
     }
 };
-bool __cdecl FUN_00eadb90(const RaycastPoint*, const RaycastPoint*, const RaycastPoint*, const RaycastPoint*, const RaycastPoint*, bool, RaycastPoint*, float*, float*, float*);
+bool __cdecl NiCollisionUtils_IntersectTriangle(const RaycastPoint*, const RaycastPoint*, const RaycastPoint*, const RaycastPoint*, const RaycastPoint*, bool, RaycastPoint*, float*, float*, float*);
 // Tests a ray against geometry triangles when available and fills hit data, including optional interpolated attributes.
 // @fnv 0x00e9a280
 // src: XBOX_RETAIL_PDB 0x00e9a280
@@ -960,7 +960,7 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const Rayca
         Provider* provider = data->provider;
         if (provider && provider->Available())
         {
-            locked = data->FUN_00a67360(true);
+            locked = data->NiGeometryData_LockPackedVertexData(true);
             data->NiGeometryData_GetVerticesIterator(&positionBuffer);
         }
     }
@@ -999,7 +999,7 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const Rayca
         }
         RaycastPoint intersection;
         float distance, b1, b2;
-        if (!FUN_00eadb90(&localOrigin, &localDirection, &p0, &p1, &p2, kPick->GetFrontOnly(), &intersection, &distance,
+        if (!NiCollisionUtils_IntersectTriangle(&localOrigin, &localDirection, &p0, &p1, &p2, kPick->GetFrontOnly(), &intersection, &distance,
                           &b1, &b2))
             continue;
         found = true;
@@ -1032,11 +1032,11 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const Rayca
                 if (coords)
                     hit->uv = coords[i0] * b0 + coords[i1] * b1 + coords[i2] * b2;
                 else
-                    hit->uv = DAT_011f4980;
+                    hit->uv = NiPoint2_ZERO;
             }
         }
         else
-            hit->uv = DAT_011f4980;
+            hit->uv = NiPoint2_ZERO;
         if (kPick->GetPlaneNormal())
         {
             Buffer normalBuffer;
@@ -1060,9 +1060,9 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const Rayca
                 edge2 = p2 - p0;
                 normal = edge1.Cross(edge2);
             }
-            normal.Unitize_004a0c10();
+            normal.NiPoint3_Unitize_2();
             if (kPick->coordinates == 1)
-                normal = reinterpret_cast<Matrix&>(worldTransform.rotation).FUN_004b4500(&normal);
+                normal = reinterpret_cast<Matrix&>(worldTransform.rotation).NiMatrix3_OperatorMultiply_2(&normal);
             hit->normal = normal;
         }
         else
@@ -1090,11 +1090,11 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const Rayca
                     hit->color = blended;
                 }
                 else
-                    hit->color = DAT_011a9be0;
+                    hit->color = NiColorA_WHITE;
             }
         }
         else
-            hit->color = DAT_011a9be0;
+            hit->color = NiColorA_WHITE;
         if (1 == kPick->mode && kPick->sort == 1)
         {
             if (locked)
@@ -1282,7 +1282,7 @@ struct Mat3LocalView : public Mat3
 {
     LocalVec3 RotateCaptured(const LocalVec3& v, const float& cachedm01, const float& cachedm02, const float& cachedm10) const;
     LocalVec3 InverseRotate(const float& vx, const float& vy, const float& vz) const;
-    __declspec(noalias) LocalVec3 FUN_004b4500(const LocalVec3& point) const;
+    __declspec(noalias) LocalVec3 NiMatrix3_OperatorMultiply_2(const LocalVec3& point) const;
 };
 inline LocalVec3 Mat3LocalView::RotateCaptured(const LocalVec3& v, const float& cachedm01, const float& cachedm02, const float& cachedm10) const
 {
@@ -1354,8 +1354,8 @@ struct Vec2
     }
     Vec2 operator+(const Vec2&) const;
 };
-extern Vec2 __cdecl FUN_00532fd0(float, const Vec2&);
-extern LocalVec3 __cdecl FUN_004a3760(float, const LocalVec3&);
+extern Vec2 __cdecl OperatorMultiply_3(float, const Vec2&);
+extern LocalVec3 __cdecl OperatorMultiply(float, const LocalVec3&);
 extern Vec4 __cdecl Object_ProcessAndReturnValue_00532f40(float, const Vec4&);
 
 struct QueryResult
@@ -1521,7 +1521,7 @@ struct Mesh
 
     Stream* stream;
 
-    bool FUN_00a67360(int);
+    bool NiGeometryData_LockPackedVertexData(int);
 
     void NiGeometryData_GetVerticesIterator(BufferView*);
 
@@ -1560,12 +1560,12 @@ struct Shape
     Mesh* mesh;
 };
 
-extern bool __cdecl FUN_00eadb90(const LocalVec3*, const LocalVec3*, const LocalVec3*, const LocalVec3*, const LocalVec3*, bool, LocalVec3*, float*,
+extern bool __cdecl NiCollisionUtils_IntersectTriangle(const LocalVec3*, const LocalVec3*, const LocalVec3*, const LocalVec3*, const LocalVec3*, bool, LocalVec3*, float*,
                                  float*, float*);
 
-extern Vec4 DAT_011a9be0;
+extern Vec4 NiColorA_WHITE; // src: XBOX_RETAIL_PDB 0x83043c1c (old: DAT_011a9be0)
 extern LocalVec3 DAT_011f426c;
-extern Vec2 DAT_011f4980;
+extern Vec2 NiPoint2_ZERO; // src: XBOX_RETAIL_PDB 0x83106010 (old: DAT_011f4980)
 // @fnv 0x00e993d0
 // src: XBOX_RETAIL_PDB 0x00e993d0
 // pdb: NiCollisionTraversals::FindIntersectionsOneStripFastPath | NiCollisionTraversals.obj | retail, object-file gap fill, high
@@ -1597,7 +1597,7 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsOneStripFastPath(const Local
         Stream* stream = mesh->stream;
         if (stream && stream->Available())
         {
-            ownsPositions = mesh->FUN_00a67360(1);
+            ownsPositions = mesh->NiGeometryData_LockPackedVertexData(1);
             mesh->NiGeometryData_GetVerticesIterator(&positions);
         }
     }
@@ -1639,14 +1639,14 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsOneStripFastPath(const Local
             LocalVec3 point;
             float distance, u, v;
             bool frontOnly = kPick->unk10;
-            if (!FUN_00eadb90(&localStart, &localDirection, &va, &vb, &vc, frontOnly, &point, &distance, &u, &v))
+            if (!NiCollisionUtils_IntersectTriangle(&localStart, &localDirection, &va, &vb, &vc, frontOnly, &point, &distance, &u, &v))
                 continue;
             anyHit = true;
             QueryResult* result = kPick->output.GetTexture(pkTBG);
             if (kPick->coordinateMode == 1)
             {
                 const LocalVec3& rotated = *reinterpret_cast<const LocalVec3*>(
-                    &reinterpret_cast<const Mat3LocalView&>(xform.rotation).FUN_004b4500(
+                    &reinterpret_cast<const Mat3LocalView&>(xform.rotation).NiMatrix3_OperatorMultiply_2(
                         *reinterpret_cast<const ::LocalVec3*>(&point)));
                 float scale = xform.scale;
                 LocalVec3 scaled(rotated.x * scale, rotated.y * scale, rotated.z * scale);
@@ -1685,17 +1685,17 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsOneStripFastPath(const Local
                     Vec2* texcoords = pkTBG->mesh->texcoords;
                     if (texcoords)
                     {
-                        Vec2 sum = FUN_00532fd0(weight, texcoords[a]) + FUN_00532fd0(u, texcoords[b]) +
-                                   FUN_00532fd0(v, texcoords[c]);
+                        Vec2 sum = OperatorMultiply_3(weight, texcoords[a]) + OperatorMultiply_3(u, texcoords[b]) +
+                                   OperatorMultiply_3(v, texcoords[c]);
                         result->uv = sum;
                     }
                     else
-                        result->uv = DAT_011f4980;
+                        result->uv = NiPoint2_ZERO;
                 }
             }
             else
             {
-                result->uv = DAT_011f4980;
+                result->uv = NiPoint2_ZERO;
             }
             if (kPick->needsNormal)
             {
@@ -1714,20 +1714,20 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsOneStripFastPath(const Local
                 {
                     LocalVec3* directNormals;
                     if (kPick->needsTangent && (directNormals = pkTBG->mesh->normals) != 0)
-                        CopyVector(normal, FUN_004a3760(weight, directNormals[a]) + FUN_004a3760(u, directNormals[b]) +
-                                 FUN_004a3760(v, directNormals[c]));
+                        CopyVector(normal, OperatorMultiply(weight, directNormals[a]) + OperatorMultiply(u, directNormals[b]) +
+                                 OperatorMultiply(v, directNormals[c]));
                     else
                     {
                         LocalVec3 edge1, edge2;
                         CopyVector(edge1, vb - va);
                         CopyVector(edge2, vc - va);
-                        CopyVector(normal, edge1.FUN_004b3800(edge2));
+                        CopyVector(normal, edge1.NiPoint3_Cross(edge2));
                     }
                 }
-                reinterpret_cast<RaycastPoint&>(normal).Unitize_004a0c10();
+                reinterpret_cast<RaycastPoint&>(normal).NiPoint3_Unitize_2();
                 if (kPick->coordinateMode == 1)
                     CopyVector(normal, *reinterpret_cast<const LocalVec3*>(
-                        &reinterpret_cast<const Mat3LocalView&>(xform.rotation).FUN_004b4500(
+                        &reinterpret_cast<const Mat3LocalView&>(xform.rotation).NiMatrix3_OperatorMultiply_2(
                             *reinterpret_cast<const ::LocalVec3*>(&normal))));
                 result->normal.AssignOutput(normal);
             }
@@ -1756,11 +1756,11 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsOneStripFastPath(const Local
                         result->tangent = sum;
                     }
                     else
-                        result->tangent = DAT_011a9be0;
+                        result->tangent = NiColorA_WHITE;
                 }
             }
             else
-                result->tangent = DAT_011a9be0;
+                result->tangent = NiColorA_WHITE;
             if (kPick->mode == 1 && kPick->stopAtFirst == 1)
             {
                 if (ownsPositions)
@@ -1822,10 +1822,10 @@ struct Vec2
     }
     Vec2 operator+(const Vec2&) const;
 };
-extern Vec2 __cdecl FUN_00532fd0(float, const Vec2&);
-extern NiPoint3 __cdecl FUN_004a3760(float, const NiPoint3&);
+extern Vec2 __cdecl OperatorMultiply_3(float, const Vec2&);
+extern NiPoint3 __cdecl OperatorMultiply(float, const NiPoint3&);
 extern Vec4 __cdecl Object_ProcessAndReturnValue_00532f40(float, const Vec4&);
-extern __declspec(noalias) NiPoint3 __cdecl NiPoint3_TransformByMatrix3(const NiPoint3&, const float*);
+extern __declspec(noalias) NiPoint3 __cdecl OperatorMultiply_2(const NiPoint3&, const float*);
 
 
 
@@ -1968,7 +1968,7 @@ struct Mesh
     Stream* stream;
     int unk34, unk38, unk3C, unk40;
     unsigned short unk44;
-    bool FUN_00a67360(int);
+    bool NiGeometryData_LockPackedVertexData(int);
     void NiGeometryData_GetVerticesIterator(BufferView*);
     void NiGeometryData_UnlockPackedVertexData();
     void NiGeometryData_GetTextureSetIterator(int, BufferView*);
@@ -2004,19 +2004,19 @@ struct Shape
     int unkBC;
 };
 
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f4a20;
-extern GlobalObjectO2_00a7b610 g_011f4a40;
+class NiRTTI_View3;
+extern NiRTTI_View3 NiTriStrips_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310608c (old: g_011f4a20)
+extern NiRTTI_View3 NiTriShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831060ac (old: g_011f4a40)
 bool NiObject_IsKindOf(const void*, Shape*);
 bool __cdecl NiCollisionTraversals_FindIntersectionsTriShapeFastPath(const NiPoint3*, const NiPoint3*, Options*, Shape*);
 bool __cdecl NiCollisionTraversals_FindIntersectionsOneStripFastPath(const NiPoint3*, const NiPoint3*, Options*, Shape*);
 
-extern bool __cdecl FUN_00eadb90(const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*,
+extern bool __cdecl NiCollisionUtils_IntersectTriangle(const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*,
                                  bool, NiPoint3*, float*, float*, float*);
 
-extern Vec4 DAT_011a9be0;
+extern Vec4 NiColorA_WHITE; // src: XBOX_RETAIL_PDB 0x83043c1c (old: DAT_011a9be0)
 extern NiPoint3 DAT_011f426c;
-extern Vec2 DAT_011f4980;
+extern Vec2 NiPoint2_ZERO; // src: XBOX_RETAIL_PDB 0x83106010 (old: DAT_011f4980)
 extern Bound DAT_011f4288;
 
 inline bool IsKindOfType(const void* rtti, Shape* shape)
@@ -2039,18 +2039,18 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriBasedGeom(const NiPoint3*
     NiPoint3 normal;
     if (kPick->unk08 && !pkTBG->unkBC)
     {
-        if (IsKindOfType(&g_011f4a20, pkTBG))
+        if (IsKindOfType(&NiTriStrips_ms_RTTI, pkTBG))
         {
             if (pkTBG->mesh->unk44 == 1)
                 return NiCollisionTraversals_FindIntersectionsOneStripFastPath(kOrigin, kDir, kPick, pkTBG);
         }
-        else if (NiObject_IsKindOf(&g_011f4a40, pkTBG))
+        else if (NiObject_IsKindOf(&NiTriShape_ms_RTTI, pkTBG))
             return NiCollisionTraversals_FindIntersectionsTriShapeFastPath(kOrigin, kDir, kPick, pkTBG);
         const Transform& xform = pkTBG->World();
         NiPoint3 difference = *kOrigin - *reinterpret_cast<const NiPoint3*>(&xform.position);
         float invScale = (float)(1.0f / xform.scale);
-        NiPoint3 localStart = NiPoint3_TransformByMatrix3(difference, &reinterpret_cast<const Mat3&>(xform.rotation).m00) * invScale;
-        NiPoint3 localDirection = NiPoint3_TransformByMatrix3(*kDir, &reinterpret_cast<const Mat3&>(xform.rotation).m00) * invScale;
+        NiPoint3 localStart = OperatorMultiply_2(difference, &reinterpret_cast<const Mat3&>(xform.rotation).m00) * invScale;
+        NiPoint3 localDirection = OperatorMultiply_2(*kDir, &reinterpret_cast<const Mat3&>(xform.rotation).m00) * invScale;
         bool anyHit = false;
         const unsigned short triangleCount = pkTBG->mesh->GetTriangleTotal();
         bool ownsPositions = false;
@@ -2062,7 +2062,7 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriBasedGeom(const NiPoint3*
             Stream* stream = mesh->stream;
             if (stream && stream->Available())
             {
-                ownsPositions = mesh->FUN_00a67360(1);
+                ownsPositions = mesh->NiGeometryData_LockPackedVertexData(1);
                 mesh->NiGeometryData_GetVerticesIterator(&positions);
             }
             if (!positions.data)
@@ -2092,14 +2092,14 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriBasedGeom(const NiPoint3*
             NiPoint3 point;
             float distance, u, v;
             bool frontOnly = kPick->unk10;
-            if (FUN_00eadb90(&localStart, &localDirection, &va, &vb, &vc, frontOnly, &point, &distance, &u, &v))
+            if (NiCollisionUtils_IntersectTriangle(&localStart, &localDirection, &va, &vb, &vc, frontOnly, &point, &distance, &u, &v))
             {
                 anyHit = true;
                 QueryResult* result = kPick->output.GetTexture(pkTBG);
                 if (kPick->coordinateMode == 1)
                 {
                     point = ScalePoint(xform.scale, *reinterpret_cast<const NiPoint3*>(
-                        &reinterpret_cast<const Mat3&>(xform.rotation).FUN_004b4500(
+                        &reinterpret_cast<const Mat3&>(xform.rotation).NiMatrix3_OperatorMultiply_2(
                             reinterpret_cast<const ::NiPoint3*>(&point))))
                         .Added(*reinterpret_cast<const NiPoint3*>(&xform.position));
                 }
@@ -2134,17 +2134,17 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriBasedGeom(const NiPoint3*
                         Vec2* texcoords = pkTBG->mesh->texcoords;
                         if (texcoords)
                         {
-                            Vec2 sum = FUN_00532fd0(weight, texcoords[a]) + FUN_00532fd0(u, texcoords[b]) +
-                                       FUN_00532fd0(v, texcoords[c]);
+                            Vec2 sum = OperatorMultiply_3(weight, texcoords[a]) + OperatorMultiply_3(u, texcoords[b]) +
+                                       OperatorMultiply_3(v, texcoords[c]);
                             result->uv = sum;
                         }
                         else
-                            result->uv = DAT_011f4980;
+                            result->uv = NiPoint2_ZERO;
                     }
                 }
                 else
                 {
-                    result->uv = DAT_011f4980;
+                    result->uv = NiPoint2_ZERO;
                 }
                 if (kPick->needsNormal)
                 {
@@ -2161,22 +2161,22 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriBasedGeom(const NiPoint3*
                     {
                         NiPoint3* directNormals;
                         if (kPick->needsTangent && (directNormals = pkTBG->mesh->normals) != 0)
-                            normal = FUN_004a3760(weight, directNormals[a])
-                                         .FUN_00439e90(FUN_004a3760(u, directNormals[b]))
-                                         .FUN_00439e90(FUN_004a3760(v, directNormals[c]));
+                            normal = OperatorMultiply(weight, directNormals[a])
+                                         .NiPoint3_OperatorAdd(OperatorMultiply(u, directNormals[b]))
+                                         .NiPoint3_OperatorAdd(OperatorMultiply(v, directNormals[c]));
                         else
                         {
                             NiPoint3 edge1, edge2;
                             edge1 = vb - va;
                             edge2 = vc - va;
-                            normal = edge1.FUN_004b3800(edge2);
+                            normal = edge1.NiPoint3_Cross(edge2);
                         }
                     }
                     // RaycastPoint declares the same normalize routine with its noalias contract.
-                    reinterpret_cast<RaycastPoint&>(normal).Unitize_004a0c10();
+                    reinterpret_cast<RaycastPoint&>(normal).NiPoint3_Unitize_2();
                     if (kPick->coordinateMode == 1)
                         normal = *reinterpret_cast<const NiPoint3*>(
-                            &reinterpret_cast<const Mat3&>(xform.rotation).FUN_004b4500(
+                            &reinterpret_cast<const Mat3&>(xform.rotation).NiMatrix3_OperatorMultiply_2(
                                 reinterpret_cast<const ::NiPoint3*>(&normal)));
                     result->normal.AssignOutput(normal);
                 }
@@ -2210,7 +2210,7 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriBasedGeom(const NiPoint3*
                     }
                 }
                 else
-                    result->tangent = DAT_011a9be0;
+                    result->tangent = NiColorA_WHITE;
                 if (kPick->mode == 1 && kPick->stopAtFirst == 1)
                 {
                     if (ownsPositions)
@@ -2246,8 +2246,8 @@ bool __cdecl NiCollisionTraversals_FindIntersectionsTriBasedGeom(const NiPoint3*
 }  // namespace fnv_00e9b4f0
 
 extern int DAT_011a946c;
-extern int DAT_011a9478;
-extern int DAT_011a9484;
+extern int NiPoint3_UNIT_Y; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
+extern int NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 extern int DAT_011a9490;
 extern int DAT_011f426c;
 struct TempBounds
@@ -2272,7 +2272,7 @@ struct TempBounds
 
 struct Helper
 {
-    NiBoundingVolume* FUN_00ea0820(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
+    NiBoundingVolume* NiBoxBV_Constructor(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
 };
 // Builds temporary bounds from code and point, allocates a NiBoundingVolume, then copies the bounds into it.
 // @fnv 0x00e9c850
@@ -2289,8 +2289,8 @@ NiBoundingVolume* __cdecl NiCollisionConvert_ConvertToBoxBV(unsigned int usQuant
     NiBoundingVolume* result = (NiBoundingVolume*)g_memoryManager.Allocate(0x40);
     if (result != 0)
         result = ((Helper*)result)
-                     ->FUN_00ea0820(*(NiPoint3*)&DAT_011a9490, *(NiPoint3*)&DAT_011f426c, *(NiPoint3*)&DAT_011a946c,
-                                    *(NiPoint3*)&DAT_011a9478, *(NiPoint3*)&DAT_011a9484);
+                     ->NiBoxBV_Constructor(*(NiPoint3*)&DAT_011a9490, *(NiPoint3*)&DAT_011f426c, *(NiPoint3*)&DAT_011a946c,
+                                    *(NiPoint3*)&NiPoint3_UNIT_Y, *(NiPoint3*)&NiPoint3_UNIT_Z);
     else
         result = 0;
     memcpy((char*)result + 4, &stBounds, 60);

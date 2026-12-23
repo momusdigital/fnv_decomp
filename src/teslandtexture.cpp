@@ -194,14 +194,14 @@ void TESLandTexture::CopyFrom(const TESForm* apCopy)
     }
 }
 
-void __fastcall Cb_004855a0(void* self);
-void __fastcall Cb_00483710(void* self);
+void __fastcall TESForm_StartForm(void* self);
+void __fastcall TutorialMenu_DoIdle(void* self);
 unsigned int __fastcall Cb_0084e3a0(void* self);
-void __cdecl Cb_00485910(unsigned int tag, unsigned int value);
-bool __cdecl Cb_00401500();
-void __cdecl Cb_00485990(unsigned int tag, void* data, unsigned int size);
-void __cdecl Cb_004858f0(unsigned int aeChunkID, unsigned int aiData);
-void __fastcall Cb_00485680(void* self);
+void __cdecl TESForm_AddChunk_4(unsigned int tag, unsigned int value);
+bool __cdecl TESForm_QEndianSwapOnSave_2();
+void __cdecl TESForm___AddChunkData(unsigned int tag, void* data, unsigned int size);
+void __cdecl TESForm_AddChunk_2(unsigned int aeChunkID, unsigned int aiData);
+void __fastcall TESForm_CloseForm(void* self);
 
 // @fnv 0x00541440
 // pdb: TESLandTexture::Save | TESLandTexture.obj | retail, vtable slot, high
@@ -214,33 +214,33 @@ void TESLandTexture::SaveForm()
         TESGrass* grass;
         unsigned int grassId;
 
-        Cb_004855a0(this);
-        Cb_00483710(this);
+        TESForm_StartForm(this);
+        TutorialMenu_DoIdle(this);
         if (pTextureSet != 0)
         {
             formId = Cb_0084e3a0(pTextureSet);
-            Cb_00485910(0x4d414e54, formId);
+            TESForm_AddChunk_4(0x4d414e54, formId);
         }
-        if (Cb_00401500())
+        if (TESForm_QEndianSwapOnSave_2())
         {
-            Cb_00483710(&HavokData);
+            TutorialMenu_DoIdle(&HavokData);
         }
-        Cb_00485990(0x4d414e48, &HavokData, 3);
-        if (Cb_00401500())
+        TESForm___AddChunkData(0x4d414e48, &HavokData, 3);
+        if (TESForm_QEndianSwapOnSave_2())
         {
-            Cb_00483710(&HavokData);
+            TutorialMenu_DoIdle(&HavokData);
         }
-        Cb_004858f0(0x4d414e53, cSpecularExponent);
+        TESForm_AddChunk_2(0x4d414e53, cSpecularExponent);
         node3 = GetGrassList();
         while (node3 != 0 && !node3->IsEmpty())
         {
             grass = node3->GetItem();
             grassId = Cb_0084e3a0(grass);
-            Cb_00485910(0x4d414e47, grassId);
+            TESForm_AddChunk_4(0x4d414e47, grassId);
             node3 = node3->GetNext();
         }
     }
-    Cb_00485680(this);
+    TESForm_CloseForm(this);
 }
 
 #include <string.h>

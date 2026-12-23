@@ -98,12 +98,12 @@ struct Struct_00ebfd20
     Interface_00ebfd20** unk40;
 };
 
-struct Standin_011f6238
+struct MemoryManager_View89 // src: XBOX_RETAIL_PDB 0x82219368 (old: Standin_011f6238)
 {
     void MemoryManager_Deallocate(void* apMem);
 };
 
-extern Standin_011f6238 DAT_011f6238;
+extern MemoryManager_View89 DAT_011f6238;
 
 // Releases each interface pointer in the array at unk40, clears the array pointer, and calls FUN_00aa4060 on the struct.
 // @fnv 0x00ebfd20
@@ -222,7 +222,7 @@ FnvD3DTexture* __cdecl CreateZeroedTexture(FnvD3DDevice* device, int format, int
     return texture;
 }
 
-struct GridAllocator : Standin_011f6238
+struct GridAllocator : MemoryManager_View89
 {
     void* Game_DoHeapAlloc(unsigned int bytes);
 };
@@ -332,11 +332,11 @@ struct IUnknownEBF
     virtual void __stdcall vf1C();
     virtual void __stdcall vf20();
     virtual void __stdcall vf24();
-    virtual void __stdcall vf28();
+    virtual void __stdcall NiGPUProgramCache_Clear();
     virtual void __stdcall vf2C();
     virtual void __stdcall vf30();
     virtual void __stdcall vf34();
-    virtual void __stdcall vf38();
+    virtual void __stdcall PrintInfo();
     virtual void __stdcall vf3C();
     virtual void __stdcall vf40();
     virtual void __stdcall vf44();

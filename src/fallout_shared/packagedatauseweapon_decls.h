@@ -20,8 +20,8 @@ class LocationDescriptor
     TESObjectREFR* GetLocationReference();
 };
 
-extern TESBoundObject* DAT_011ca244;
-extern TESBoundObject* DAT_011ca248;
+extern TESBoundObject* pXMarker; // src: XBOX_RETAIL_PDB 0x8306a328 (old: DAT_011ca244)
+extern TESBoundObject* pXMarkerHeading; // src: XBOX_RETAIL_PDB 0x8306a32c (old: DAT_011ca248)
 
 void* __cdecl operator new(unsigned int size);
 void __cdecl operator delete(void* pointer);

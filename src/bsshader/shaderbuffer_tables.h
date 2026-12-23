@@ -1,15 +1,15 @@
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
-extern int DAT_011ff9d8[];
+extern int g_pRenderState[]; // src: XBOX_RETAIL_PDB 0x83098974 (old: DAT_011ff9d8)
 extern int DAT_011ffa30[];
 extern unsigned int g_uiB7DE0Level;
 extern unsigned int DAT_011ffa68;
-extern unsigned int DAT_011ffa8c;
+extern unsigned int NiToD3DCmpFunc; // src: XBOX_RETAIL_PDB 0x83034f08 (confidence: medium) (old: DAT_011ffa8c)
 extern unsigned int DAT_011ffd3c;
 extern unsigned int DAT_011ffa6c;
 extern unsigned int DAT_011ffa90;
 extern unsigned int DAT_011ffa94;
 extern unsigned int DAT_011ffa9c;
-extern unsigned int DAT_011ffa80;
+extern unsigned int NiToD3DAlphaFunc; // src: XBOX_RETAIL_PDB 0x83034f68 (confidence: medium) (old: DAT_011ffa80)
 extern unsigned int DAT_011ffa7c;
 extern unsigned int DAT_011ffcdc;
 extern unsigned int DAT_011ffb00;
@@ -17,7 +17,7 @@ extern unsigned int DAT_011ffb0c;
 extern unsigned int DAT_011ffb08;
 extern unsigned int DAT_011ffb04;
 extern unsigned int DAT_011ffb18;
-extern unsigned int DAT_011ffb14;
+extern unsigned int NiToD3DStencilTestCmpFunc; // src: XBOX_RETAIL_PDB 0x83034f28 (old: DAT_011ffb14)
 extern unsigned int DAT_011ffb10;
 extern unsigned int DAT_011ffb1c;
 extern unsigned int DAT_011ffce8;

@@ -49,21 +49,21 @@ class hkpDefaultToiResourceMgr
     int m_scratchPadCapacity; // src: XBOX_RETAIL_PDB +0x8 (old: m_iNumToiResources)
     int m_defaultScratchpadSize; // src: XBOX_RETAIL_PDB +0xc (old: m_iMaxNumToiResources)
 
-    void* AllocateMemory(int, int, hkpToiResources*);
-    void* FUN_00d9fc70(unsigned char flag);
+    void* hkpDefaultToiResourceMgr_endToiAndFreeResources(int, int, hkpToiResources*);
+    void* ScalarDeletingDestructor(unsigned char flag);
 
     hkBool Object_UpdateFields_00d9fb40(const hkpToiEvent& event) throw();
-    hkResult AllocateToiResources(const hkpToiEvent& event, const hkArray<hkpToiEvent>& otherEvents,
+    hkResult hkpDefaultToiResourceMgr_beginToiAndSetupResources(const hkpToiEvent& event, const hkArray<hkpToiEvent>& otherEvents,
                                     hkpToiResources& resourcesOut);
 };
 
-extern int DAT_010d4310;
+extern int hkpDefaultToiResourceMgr_vftable; // src: EXE 0x010d4310 (old: DAT_010d4310)
 
 // @fnv 0x00d9fb90
 hkpDefaultToiResourceMgr::hkpDefaultToiResourceMgr()
 {
     m_sReferenceCount = 1;
-    *(void**)this = (void*)&DAT_010d4310;
+    *(void**)this = (void*)&hkpDefaultToiResourceMgr_vftable;
     m_defaultScratchpadSize = 0x20000;
 }
 
@@ -71,9 +71,10 @@ hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 
 // Returns the resource buffer through the solver allocator, using the allocated byte count.
 // @fnv 0x00d9fc30
+// src: XBOX_RETAIL_PDB 0x82a931a8
 // pdb: hkpDefaultToiResourceMgr::endToiAndFreeResources | hkpDefaultToiResourceMgr.obj | retail, vtable slot, high
 // pdb params: event, otherEvents, resources
-void* hkpDefaultToiResourceMgr::AllocateMemory(int, int, hkpToiResources* resources)
+void* hkpDefaultToiResourceMgr::hkpDefaultToiResourceMgr_endToiAndFreeResources(int, int, hkpToiResources* resources)
 {
     int size = m_scratchPadCapacity;
     char* buffer = resources->m_scratchpad;
@@ -88,8 +89,9 @@ typedef void(__thiscall* FUN_00d9fc70_Callback)(MemoryManager*, void*, unsigned 
 
 // Destroys the manager, optionally releases its storage, and returns this.
 // @fnv 0x00d9fc70
+// src: XBOX_DEBUG_PDB 0x835f9080
 // pdb: hkpDefaultToiResourceMgr::`scalar deleting destructor' | hkpDefaultToiResourceMgr.obj | debug, vtable slot, medium
-void* hkpDefaultToiResourceMgr::FUN_00d9fc70(unsigned char flag)
+void* hkpDefaultToiResourceMgr::ScalarDeletingDestructor(unsigned char flag)
 {
     this->hkpDefaultToiResourceMgr::~hkpDefaultToiResourceMgr();
 
@@ -151,10 +153,11 @@ template <class T> inline T* hkMemoryAllocator::_bufAlloc(int& n)
 }
 
 // @fnv 0x00d9fbb0
+// src: XBOX_RETAIL_PDB 0x82a93108
 // pdb: hkpDefaultToiResourceMgr::beginToiAndSetupResources | hkpDefaultToiResourceMgr.obj | retail, vtable slot, high
 // pdb params: event, otherEvents, resourcesOut
 // pdb locals: assertBuf, ostr
-hkResult hkpDefaultToiResourceMgr::AllocateToiResources(const hkpToiEvent& event,
+hkResult hkpDefaultToiResourceMgr::hkpDefaultToiResourceMgr_beginToiAndSetupResources(const hkpToiEvent& event,
                                                        const hkArray<hkpToiEvent>& otherEvents,
                                                        hkpToiResources& resourcesOut)
 {

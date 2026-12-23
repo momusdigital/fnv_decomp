@@ -81,8 +81,8 @@ __forceinline void setTransformedPos(hkVector4q& result, const hkTransform& t, c
 
 // Transforms a local-space AABB (center, halfExtents, extraRadius) into world space via localToWorld and writes the result to aabbOut.
 // @fnv 0x00d26230
-// src: XBOX_PDB 0x00d26230
-void __cdecl hkAabbUtil_calcAabb_00d26230(const hkTransform& localToWorld, const hkVector4q& halfExtents,
+// src: XBOX_RETAIL_PDB 0x82a0b038 (was XBOX_PDB)
+void __cdecl hkAabbUtil_calcAabb_4(const hkTransform& localToWorld, const hkVector4q& halfExtents,
                           const hkVector4q& center, float extraRadius, hkAabb& aabbOut)
 {
     hkVector4q vHeX;
@@ -297,8 +297,8 @@ struct SweptTransformSamples
 
 // Stores motionState and sample info in out, then evaluates swept transforms at times based on delta angle, filling m_kTransforms and m_numQsTransforms.
 // @fnv 0x00cbec90
-// src: GUESS 0x00cbec90 (confidence: medium)
-void hkMotionStateq_SampleSweptMotionTransforms(const hkMotionStateq* motionState, SweptTransformSamples* out)
+// src: XBOX_RETAIL_PDB 0x82996aa0
+void hkAabbUtil_initOffsetAabbInput(const hkMotionStateq* motionState, SweptTransformSamples* out)
 {
     out->m_kMotionState = motionState;
     out->m_info.hkTransform_setInverse(motionState);

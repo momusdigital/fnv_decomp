@@ -23,6 +23,6 @@ public:
     void Kill();
     int LookupFirstFormID();
     bool QCreated();
-    bool PlaceGridObjects(bhkWorld* p1, const NiPoint3* pPos, int p3);
-    void PlaceGridObjects(bhkWorld*, const Local::NiPoint3&, const NiQuaternion&);
+    bool CellMopp_Make(bhkWorld* p1, const NiPoint3* pPos, int p3);
+    void CellMopp_Make(bhkWorld*, const Local::NiPoint3&, const NiQuaternion&);
 };

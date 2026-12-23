@@ -63,7 +63,7 @@ int bhkCharacterStateFlying_Update()
 }
 
 #pragma optimize("gty", on)
-class S00e9e860_Obj
+class NiUnionBV_View2 // src: XBOX_RETAIL_PDB 0x82bcb4c8 (old: S00e9e860_Obj)
 {
   public:
     int unk00;
@@ -80,7 +80,7 @@ class S00e9e860_Obj
 // src: GAMEBRYO_LIB 0x00e9e860
 // pdb: NiUnionBV::RemoveAllBoundingVolumes | NiUnionBV.obj | retail, upstream name already matches, high
 // pdb locals: i
-void S00e9e860_Obj::NiUnionBV_RemoveAllBoundingVolumes()
+void NiUnionBV_View2::NiUnionBV_RemoveAllBoundingVolumes()
 {
     {
         unsigned int iIndex = 0;

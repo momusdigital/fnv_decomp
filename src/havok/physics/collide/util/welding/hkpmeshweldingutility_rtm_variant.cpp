@@ -45,7 +45,7 @@ struct ComparisonResult
     }
 };
 // src: GUESS 0x00ddcda0 (confidence: low)
-ComparisonResult Object_CompareField08_00ddcda0(const Record& left, const Record& right)
+ComparisonResult OperatorLess(const Record& left, const Record& right)
 {
     return ComparisonResult(left.key > right.key);
 }
@@ -87,7 +87,7 @@ struct S_00ddecf0_Array
     int m_iElementCount;
     void ForwardCall_00ddecd0(S_00ddecf0_Heap& heap, int index, const S_00ddecf0_Key& key);
 };
-struct S_00ddecf0
+struct hkHistogram // src: XBOX_RETAIL_PDB 0x82ae2a78 (confidence: medium) (old: S_00ddecf0)
 {
     int unk0;
     S_00ddecf0_Array m_keys;
@@ -123,7 +123,7 @@ struct Mgr
     virtual void Write(unsigned int hash, FlagTag value);
     virtual void Read(bool* out, unsigned int hash);
 };
-extern Mgr* DAT_01268360;
+extern Mgr* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 __declspec(align(16)) struct QueryBuffer
 {
     unsigned int unk00;
@@ -320,7 +320,7 @@ extern const float DAT_01017d00;
 extern const LocalM128 DAT_01017d10;
 struct hkUtilDDCE
 {
-    static hkBool ForwardCall_00ddced0(const Transform& kA, const Transform& kB);
+    static hkBool hkAreTrianglesEqual(const Transform& kA, const Transform& kB);
 };
 struct FUN_00ddea00_src
 {
@@ -512,7 +512,7 @@ static inline float clamp(float x, float lo, float hi)
         return hi;
     return x;
 }
-struct Track : public S_00ddecf0
+struct Track : public hkHistogram
 {
     float hkHistogram_evaluate();
 };
@@ -583,7 +583,7 @@ struct S00dde760_ScratchVector
     unsigned int encodedCapacity;
     char* originalCursor;
 };
-extern "C" Matrix44 DAT_01268370;
+extern "C" Matrix44 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 extern "C" void __cdecl hkpMeshWeldingUtility_computeWeldingInfoMultiShape(const Matrix44*, int, int, S00dde760_ScratchVector*, int);
 void __cdecl hkpMeshWeldingUtility_computeWeldingInfo(int collection, int bvTree, int weldingType, int weldOpenEdges);
 
@@ -697,15 +697,15 @@ struct S00dde4c0_Buf
     int b[128];
 };
 
-struct S00dde4c0_Str
+struct hkErrStream_View9 // src: XBOX_RETAIL_PDB 0x82984d30 (old: S00dde4c0_Str)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_00cb1600(void* buf, int bufSize);
-    S00dde4c0_Str& ProcessAndReturnValue_00cc01c0(const char* s);
-    S00dde4c0_Str& EvaluateValue_00cc02d0(int u);
+    void hkErrStream_Constructor(void* buf, int bufSize);
+    hkErrStream_View9& ProcessAndReturnValue_00cc01c0(const char* s);
+    hkErrStream_View9& hkOstream_OperatorShiftLeft_3(int u);
     void FUN_00cc00e0();
 };
 struct S00dde4c0_Err
@@ -764,14 +764,14 @@ int __cdecl hkpMeshWeldingUtility_calcBitcodeForTriangleEdge(S00dde4c0_Mesh* bvT
         {
             if (first)
             {
-                S00dde4c0_Str sb;
-                sb.FUN_00cb1600(&buffer, 0x200);
+                hkErrStream_View9 sb;
+                sb.hkErrStream_Constructor(&buffer, 0x200);
                 sb.ProcessAndReturnValue_00cc01c0(str_010d7fc8)
-                    .EvaluateValue_00cc02d0(triangleShapeKey)
+                    .hkOstream_OperatorShiftLeft_3(triangleShapeKey)
                     .ProcessAndReturnValue_00cc01c0(str_010d8004)
-                    .EvaluateValue_00cc02d0(other)
+                    .hkOstream_OperatorShiftLeft_3(other)
                     .ProcessAndReturnValue_00cc01c0(str_010d8014);
-                ((S00dde4c0_Err*)::DAT_01268360)->report(1, 0xabba751e, (const char*)&buffer, str_010d7f50, 0x2c9);
+                ((S00dde4c0_Err*)::hkSingleton_s_instance_2)->report(1, 0xabba751e, (const char*)&buffer, str_010d7f50, 0x2c9);
                 sb.FUN_00cc00e0();
             }
             first = false;

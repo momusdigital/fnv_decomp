@@ -17,8 +17,8 @@ struct FUN_00d4c000
     int m_10;
     int Method(int a);
 };
-extern int DAT_010cf9a4;
-struct FUN_00d4c220_s
+extern int hkpPhysicsData_vftable; // src: EXE 0x010cf9a4 (old: DAT_010cf9a4)
+struct hkpPhysicsData_View3 // src: XBOX_RETAIL_PDB 0x82a370a8 (old: FUN_00d4c220_s)
 {
     int* m_00;
     unsigned short m_04;
@@ -27,7 +27,7 @@ struct FUN_00d4c220_s
     int m_0c;
     int m_10;
     int m_14;
-    FUN_00d4c220_s();
+    hkpPhysicsData_View3();
 };
 int __cdecl CompareStringsCaseInsensitive(int, int);
 struct FUN_00d4c050_obj
@@ -39,11 +39,11 @@ struct FUN_00d4c050_obj
     int m_10;
     int FindMatchingEntry(int a);
 };
-extern int DAT_0102f0ec;
+extern int hkpWorldCinfo_vftable; // src: EXE 0x0102f0ec (old: DAT_0102f0ec)
 void* hkMemoryRouter_getInstance() throw();
 void __cdecl InitializeWorld(void*) throw();
 void __cdecl RunWithLocalContext(void*, void*, void*) throw();
-struct FUN_00d1df70
+struct hkpKeyframedRigidMotion_View // src: XBOX_RETAIL_PDB 0x82a029f0 (old: FUN_00d1df70)
 {
     void removeReference() throw();
 };
@@ -56,7 +56,7 @@ template <typename T> struct ReferenceCountedPointer
     {
         if (m_pRetainedObject)
         {
-            ((FUN_00d1df70*)m_pRetainedObject)->removeReference();
+            ((hkpKeyframedRigidMotion_View*)m_pRetainedObject)->removeReference();
         }
         m_pRetainedObject = 0;
     }
@@ -67,7 +67,7 @@ struct BoolResult
     __forceinline BoolResult() throw()
     {}
 };
-class __declspec(align(16)) FUN_00553540
+class __declspec(align(16)) hkpWorldCinfo_View // src: EXE 0x0102f0ec (old: FUN_00553540)
 {
   public:
     void* vtable;
@@ -131,14 +131,14 @@ class __declspec(align(16)) FUN_00553540
     int unke8;
     int unkec;
 
-    void FUN_00c90b80() throw();
-    __forceinline FUN_00553540() throw()
+    void hkpWorldCinfo_Constructor() throw();
+    __forceinline hkpWorldCinfo_View() throw()
     {
-        FUN_00c90b80();
+        hkpWorldCinfo_Constructor();
     }
-    __forceinline ~FUN_00553540() throw()
+    __forceinline ~hkpWorldCinfo_View() throw()
     {
-        vtable = &DAT_0102f0ec;
+        vtable = &hkpWorldCinfo_vftable;
     }
 };
 struct ContactOptions
@@ -158,7 +158,7 @@ struct PhysicsDataExt : public hkpPhysicsData
     hkpWorld* CreateWorld(char bRegisterWithMemoryManager) throw();
 };
 extern void* __cdecl hkMemoryRouter_getInstance(void);
-extern int DAT_010d07f4;
+extern int hkpPhysicsSystemWithContacts_vftable; // src: EXE 0x010d07f4 (old: DAT_010d07f4)
 extern void __cdecl ProcessCollisionRecords(void*, void*, void*);
 extern void __cdecl ResizeAudioStream(void*, void*, int);
 struct D4C2Place
@@ -176,7 +176,7 @@ struct BigType
     int m_00;
     unsigned short m_04;
     unsigned short m_06;
-    void* FUN_00c90b80(void);
+    void* hkpWorldCinfo_Constructor(void);
 };
 struct ArrayField
 {
@@ -210,7 +210,7 @@ struct SmallType
     unsigned char m_42;
     unsigned char m_43;
     ArrayField m_ppData;
-    void FUN_00d065e0(void);
+    void hkpPhysicsSystem_Constructor(void);
 };
 struct AllocType
 {
@@ -445,10 +445,10 @@ template <class T> struct SplitArray : SplitArrayBase<T>
 struct SplitName
 {
     char* text;
-    SplitName& UpdateState_00cb0c10(const char*);
+    SplitName& hkStringPtr_OperatorAssign(const char*);
     __forceinline SplitName& operator=(const char* str)
     {
-        return UpdateState_00cb0c10(str);
+        return hkStringPtr_OperatorAssign(str);
     }
 };
 struct SplitBody;
@@ -549,9 +549,9 @@ struct SplitOutput
     SplitArray<SplitSystem*> m_kSplitSystemArray;
 };
 
-struct FUN_00d065e0 : SplitSystem
+struct hkpPhysicsSystem_View : SplitSystem // src: EXE 0x010cce28 (old: FUN_00d065e0)
 {
-    FUN_00d065e0();
+    hkpPhysicsSystem_View();
 };
 
 enum SplitMotionKind
@@ -683,7 +683,7 @@ struct SplitBody : SplitEntity
 
 static __forceinline SplitSystem* makeSystem()
 {
-    return new FUN_00d065e0;
+    return new hkpPhysicsSystem_View;
 }
 typedef int SplitSystem::*MoveMember;
 // src: HAVOK_LIB 0x00d4bf70

@@ -20,29 +20,30 @@ int __stdcall hkpCompressedSampledHeightFieldShape_calcSizeForSpu(int unused, in
 }
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010cfb34;
+extern int hkpStorageSampledHeightFieldShape_vftable; // src: EXE 0x010cfb34 (old: DAT_010cfb34)
 
-struct FUN_00d496d0
+struct hkpStorageSampledHeightFieldShape_View // src: XBOX_RETAIL_PDB 0x82a338b8 (confidence: medium) (old: FUN_00d496d0)
 {
     int vtbl;
-    void SetVirtualTable_00d24660();
-    ~FUN_00d496d0();
+    void hkpSampledHeightFieldShape_Destructor();
+    ~hkpStorageSampledHeightFieldShape_View();
 };
 
 // @fnv 0x00d496d0
-FUN_00d496d0::~FUN_00d496d0()
+// src: XBOX_RETAIL_PDB 0x82a338b8 (confidence: medium)
+hkpStorageSampledHeightFieldShape_View::~hkpStorageSampledHeightFieldShape_View()
 {
-    *(void**)this = &DAT_010cfb34;
+    *(void**)this = &hkpStorageSampledHeightFieldShape_vftable;
     if (*(char*)((char*)this + 0x70))
         Deallocate(*(void**)((char*)this + 0x60));
-    SetVirtualTable_00d24660();
+    hkpSampledHeightFieldShape_Destructor();
 }
 
 #pragma pack(push, 4)
-struct FUN_00d248a0
+struct hkpSampledHeightFieldShape_View3 // src: XBOX_RETAIL_PDB 0x82a099d0 (old: FUN_00d248a0)
 {
-    FUN_00d248a0(int resolution, int mode);
-    virtual ~FUN_00d248a0();
+    hkpSampledHeightFieldShape_View3(int resolution, int mode);
+    virtual ~hkpSampledHeightFieldShape_View3();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     unsigned long m_ulUserData;
@@ -68,7 +69,7 @@ struct FUN_00d248a0
     __declspec(property(get=get_SetCenterPosition)) hkVector4 SetCenterPosition;
 };
 #pragma pack(pop)
-struct FUN_00d49700 : public FUN_00d248a0
+struct hkpStorageSampledHeightFieldShape_View2 : public hkpSampledHeightFieldShape_View3 // src: EXE 0x010cfb34 (old: FUN_00d49700)
 {
     int* values;
     bool cleared;
@@ -78,12 +79,13 @@ struct FUN_00d49700 : public FUN_00d248a0
     int capacity;
     float scale;
     bool initialized;
-    FUN_00d49700(int resolution, int* source, float value);
-    virtual ~FUN_00d49700();
+    hkpStorageSampledHeightFieldShape_View2(int resolution, int* source, float value);
+    virtual ~hkpStorageSampledHeightFieldShape_View2();
 };
 // Initializes the base with resolution and mode 0, then stores the source pointer, capacity (zResolution - 1) and scale, clearing the flags.
 // @fnv 0x00d49700
-FUN_00d49700::FUN_00d49700(int resolution, int* source, float value) : FUN_00d248a0(resolution, 0)
+// src: XBOX_RETAIL_PDB 0x82a33800
+hkpStorageSampledHeightFieldShape_View2::hkpStorageSampledHeightFieldShape_View2(int resolution, int* source, float value) : hkpSampledHeightFieldShape_View3(resolution, 0)
 {
     const int& zResolution = m_zResolution;
     cleared = false;
@@ -183,7 +185,7 @@ static inline const HfVec_d49850& HfQ_d49850(const hkVector4& v)
     return reinterpret_cast<const HfVec_d49850&>(v);
 }
 
-class HfShape_d49850 : public hkpSampledHeightFieldShape
+class hkpStorageSampledHeightFieldShape_View4 : public hkpSampledHeightFieldShape // src: XBOX_RETAIL_PDB 0x82a33af8 (old: HfShape_d49850)
 {
   public:
     virtual void v01();
@@ -204,7 +206,7 @@ class HfShape_d49850 : public hkpSampledHeightFieldShape
     void Collide(const HfInput_d49850& input, HfVec_d49850* outputArray) const;
 };
 
-static __forceinline void HfCollide_d49850(const HfShape_d49850& hf, const HfInput_d49850& input,
+static __forceinline void HfCollide_d49850(const hkpStorageSampledHeightFieldShape_View4& hf, const HfInput_d49850& input,
                                            HfVec_d49850* outputArray)
 {
     HfVec_d49850* sphere = input.m_kSpheres;
@@ -329,12 +331,12 @@ static __forceinline void HfCollide_d49850(const HfShape_d49850& hf, const HfInp
 // @fnv 0x00d49850
 // pdb: hkpStorageSampledHeightFieldShape::collideSpheres | hkpStorageSampledHeightFieldShape.obj | retail, vtable slot, high
 // pdb params: input, outputArray
-void HfShape_d49850::Collide(const HfInput_d49850& input, HfVec_d49850* outputArray) const
+void hkpStorageSampledHeightFieldShape_View4::Collide(const HfInput_d49850& input, HfVec_d49850* outputArray) const
 {
     HfCollide_d49850(*this, input, outputArray);
 }
 
-extern int DAT_010cfb34;
+extern int hkpStorageSampledHeightFieldShape_vftable; // src: EXE 0x010cfb34 (old: DAT_010cfb34)
 
 struct HeightFieldSource;
 struct HeightFieldVtable
@@ -373,7 +375,7 @@ struct HeightFieldSource
     LocalM128 m_kOffset;
     LocalM128 SetCenterPosition;
 };
-struct FUN_00d49750
+struct hkpStorageSampledHeightFieldShape_View3 // src: XBOX_RETAIL_PDB 0x82a339a8 (old: FUN_00d49750)
 {
     int* volatile vtable;
     unsigned short m_usMemSizeAndFlags;
@@ -396,17 +398,18 @@ struct FUN_00d49750
     unsigned int m_bufferOptions;
     unsigned char m_sState;
 
-    FUN_00d49750(HeightFieldSource* source);
+    hkpStorageSampledHeightFieldShape_View3(HeightFieldSource* source);
 };
 // Copies resolution, scale, offset and flip settings from a HeightFieldSource, allocates a height buffer, and fills it with sampled heights.
 // @fnv 0x00d49750
+// src: XBOX_RETAIL_PDB 0x82a339a8
 // pdb: hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape | hkpStorageSampledHeightFieldShape.obj | retail, object-file run extension, low
 // pdb params: info, samples, offset
-FUN_00d49750::FUN_00d49750(HeightFieldSource* source) : m_sReferenceCount(1)
+hkpStorageSampledHeightFieldShape_View3::hkpStorageSampledHeightFieldShape_View3(HeightFieldSource* source) : m_sReferenceCount(1)
 {
     m_ulUserData = 0;
     m_type = 13;
-    vtable = &DAT_010cfb34;
+    vtable = &hkpStorageSampledHeightFieldShape_vftable;
     m_ucHeightFieldType = 0;
     m_iXResolution = source->m_iXResolution;
     m_iZResolution = source->m_iZResolution;

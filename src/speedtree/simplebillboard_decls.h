@@ -59,5 +59,5 @@ __forceinline void ReserveBillboardWorkspace()
 }
 #include <math.h>
 extern const double DAT_010a4d90;
-extern CVec3 DAT_011f8d08, DAT_011f8d14, DAT_011f8d20, DAT_011f8d2c;
+extern CVec3 CSimpleBillboard_m_acUnitBillboard, DAT_011f8d14, DAT_011f8d20, DAT_011f8d2c; // src: XBOX_RETAIL_PDB 0x83033860 (confidence: medium) (old: DAT_011f8d08)
 #endif

@@ -42,7 +42,7 @@ void ImageSpaceEffectMultiTexture::Setup(ImageSpaceManager* manager, VatsScanEff
     pShaderParam->AllocateShaderConstants(0, 3);
     pShaderParam->m_eClearFlags = (NiRenderer::ClearFlags)1;
     pShaderParam->SetShaderConstantVector4(1, DAT_011ae614, DAT_01201f2c, DAT_011ae618, 0.0f);
-    pShaderParam->SetShaderConstantVector4(2, DAT_01201f30, DAT_01201f34, DAT_01201f38, DAT_01201f3c);
+    pShaderParam->SetShaderConstantVector4(2, ImageSpaceEffectVATSScan_Tint, DAT_01201f34, DAT_01201f38, DAT_01201f3c);
     pEffectParamList.SetAt(0, pShaderParam);
     SetEntryRanges(0, 1, 2, 3, 4, 0, 0, 0, 0);
     SetEffectAt(0, (ImageSpaceEffect*)(pAdjustedEffect ? pAdjustedEffect + 0x6c : 0), pShaderParam, 0);
@@ -50,26 +50,27 @@ void ImageSpaceEffectMultiTexture::Setup(ImageSpaceManager* manager, VatsScanEff
 
 struct Unknown
 {
-    void FUN_00bc0360();
+    void ImageSpaceEffectVATSScan_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
 // @fnv 0x00bc06a0
 void* Unknown::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00bc0360();
+    ImageSpaceEffectVATSScan_Destructor();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
 
-class FUN_00bc0600 : public ImageSpaceEffect
+class ImageSpaceEffectVATSScan_View2 : public ImageSpaceEffect // src: XBOX_RETAIL_PDB 0x828df000 (old: FUN_00bc0600)
 {
   public:
-    FUN_00bc0600();
+    ImageSpaceEffectVATSScan_View2();
 };
 
 // @fnv 0x00bc0600
-FUN_00bc0600::FUN_00bc0600()
+// src: XBOX_RETAIL_PDB 0x828df000
+ImageSpaceEffectVATSScan_View2::ImageSpaceEffectVATSScan_View2()
 {
     NiColorA kWhiteColor;
     m_ppVirtualMethodTable = (void**)&DAT_010ba350;
@@ -79,5 +80,5 @@ FUN_00bc0600::FUN_00bc0600()
     kWhiteColor.g = kWhiteColor.r;
     kWhiteColor.b = kWhiteColor.g;
     kWhiteColor.a = kWhiteColor.b;
-    *(NiColorA*)&DAT_01201f30 = kWhiteColor;
+    *(NiColorA*)&ImageSpaceEffectVATSScan_Tint = kWhiteColor;
 }

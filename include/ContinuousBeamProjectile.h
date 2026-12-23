@@ -30,7 +30,7 @@ public:
     int Initialize();
     void InitContinuousBeam();
     void UpdateAlignment();
-    bool AddImpact_009ab9c0(void* apCollidee, NiPoint3* aContactPoint, void* aContactNormal,
+    bool AddImpact(void* apCollidee, NiPoint3* aContactPoint, void* aContactNormal,
                       void* apTargetCollidable, void* aiKey, void* aeForceMaterial);
     bool ProcessHit(void* apCollidee, NiPoint3* aContactPoint, void* aContactNormal,
                     void* apTargetCollidable, void* aiKey, void* aeForceMaterial);
@@ -49,9 +49,9 @@ public:
     EffectItem* CombatController_GetCombatState();
     void TESObjectREFR_SetLocationOnReference(const NiPoint3*);
     void MagicProjectile_ApplyCollisionForce(NiPoint3, NiPoint3, unsigned int);
-    ProjectileNodeStandin* FUN_009306d0();
+    ProjectileNodeStandin* MobileObject_GetCharController_2();
     void* FUN_008d6f30();
-    ProjectileEvent* FUN_009185e0();
+    ProjectileEvent* TrespassPackage_GetWarningMaxLevel();
     EffectSetting* GetAVEffect();
     void ApplyAreaEffect(NiPoint3 point, unsigned int variant,
                          TESObjectREFR* apCollidee, bool abFizzle);

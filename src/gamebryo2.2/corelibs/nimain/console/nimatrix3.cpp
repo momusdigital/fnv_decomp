@@ -407,8 +407,8 @@ void NiMatrix3::FromEulerAnglesZXY(float fZAngle, float fXAngle, float fYAngle)
     kMat[2].m21 = 0.0f;
     kMat[2].m22 = 1.0f;
 
-    Mat3* pFirst = kMat[0].FUN_0043f8d0(&kMat[3], &kMat[1]);
-    Mat3* pSecond = kMat[2].FUN_0043f8d0(&kMat[0], pFirst);
+    Mat3* pFirst = kMat[0].NiMatrix3_OperatorMultiply(&kMat[3], &kMat[1]);
+    Mat3* pSecond = kMat[2].NiMatrix3_OperatorMultiply(&kMat[0], pFirst);
     *this = *reinterpret_cast<NiMatrix3*>(pSecond);
 }
 
@@ -431,17 +431,18 @@ inline float NiSqrt(float fValue)
 }
 
 // The shared header does not yet declare this axis-angle overload.
-struct FUN_00a58550_cls {
+struct NiMatrix3_View16 { // src: XBOX_RETAIL_PDB 0x82be7480 (old: FUN_00a58550_cls)
     float unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
-    void GetAxisAngle(float* angle, float* ax, float* ay, float* az) const;
+    void NiMatrix3_ExtractAngleAndAxis(float* angle, float* ax, float* ay, float* az) const;
 };
 
 // Extracts the rotation axis and angle from a 3x3 matrix, normalizing the axis and handling degenerate cases.
 // @fnv 0x00a58550
+// src: XBOX_RETAIL_PDB 0x82be7480
 // pdb: NiMatrix3::ExtractAngleAndAxis | NiMatrix3.obj | debug, call graph, medium
 // pdb params: fAngle, fX, fY, fZ
 // pdb locals: fEpsilon, fTrace, fLength, fInvLength, tx, tz, ty
-void FUN_00a58550_cls::GetAxisAngle(float* angle, float* apAxisX, float* apAxisY, float* apAxisZ) const
+void NiMatrix3_View16::NiMatrix3_ExtractAngleAndAxis(float* angle, float* apAxisX, float* apAxisY, float* apAxisZ) const
 {
     float trace = unk00 + unk10 + unk20;
     float c = (trace - 1.0) * 0.5;
@@ -546,7 +547,7 @@ bool NiMatrix3::Tridiagonal(float* afDiag, float* afSubd)
 
 float NiFastATan2(float fY, float fX);
 
-static float DAT_011a9444 = 1.5707964f;
+static float NI_HALF_PI = 1.5707964f;
 
 static inline float S_00a592c0_ASin(float fValue)
 {
@@ -555,11 +556,11 @@ static inline float S_00a592c0_ASin(float fValue)
         if (fValue < 1.0f)
             return float(asin(fValue));
         else
-            return DAT_011a9444;
+            return NI_HALF_PI;
     }
     else
     {
-        return -DAT_011a9444;
+        return -NI_HALF_PI;
     }
 }
 
@@ -571,9 +572,9 @@ static inline float S_00a592c0_ASin(float fValue)
 bool NiMatrix3::ToEulerAnglesXYZ(float& rfXAngle, float& rfYAngle, float& rfZAngle) const
 {
     rfYAngle = -S_00a592c0_ASin(m_pEntry[0][2]);
-    if (rfYAngle < DAT_011a9444)
+    if (rfYAngle < NI_HALF_PI)
     {
-        if (rfYAngle > -DAT_011a9444)
+        if (rfYAngle > -NI_HALF_PI)
         {
             rfXAngle = -NiFastATan2(-m_pEntry[1][2], m_pEntry[2][2]);
             rfZAngle = -NiFastATan2(-m_pEntry[0][1], m_pEntry[0][0]);
@@ -645,8 +646,8 @@ void NiMatrix3::FromEulerAnglesXYZ(float fXAngle, float fYAngle, float fZAngle)
     z.m_pEntry[2][2] = 1.0f;
 
     Mat3* work = reinterpret_cast<Mat3*>(rotations);
-    Mat3* yz = work[0].FUN_0043f8d0(&work[3], &work[1]);
-    *this = *reinterpret_cast<NiMatrix3*>(work[2].FUN_0043f8d0(&work[0], yz));
+    Mat3* yz = work[0].NiMatrix3_OperatorMultiply(&work[3], &work[1]);
+    *this = *reinterpret_cast<NiMatrix3*>(work[2].NiMatrix3_OperatorMultiply(&work[0], yz));
 }
 
 // @fnv 0x00a59780
@@ -690,8 +691,8 @@ void NiMatrix3::FromEulerAnglesZYX(float fZAngle, float fYAngle, float fXAngle)
     matrices[2].m_pEntry[2][1] = 0.0f;
     matrices[2].m_pEntry[2][2] = 1.0f;
     Mat3* work = reinterpret_cast<Mat3*>(matrices);
-    Mat3* first = work[0].FUN_0043f8d0(&work[3], &work[1]);
-    Mat3* second = work[2].FUN_0043f8d0(&work[0], first);
+    Mat3* first = work[0].NiMatrix3_OperatorMultiply(&work[3], &work[1]);
+    Mat3* second = work[2].NiMatrix3_OperatorMultiply(&work[0], first);
     *this = *reinterpret_cast<NiMatrix3*>(second);
 }
 

@@ -53,45 +53,45 @@ bool FUN_00666f00_shell::CombatProcedure_GetFinished()
     return *(int*)(this + 1) == 2;
 }
 
-extern Setting g_011d5d14;
+extern Setting BSTreeManager_fTreeForceCS; // src: XBOX_RETAIL_PDB 0x8301dd4c (old: g_011d5d14)
 
 // @fnv 0x00666f20
 // src: COMMUNITY 0x00666f20
 float SpeedTree_fTreeForceCS_Get()
 {
-    return *g_011d5d14.Float();
+    return *BSTreeManager_fTreeForceCS.Float();
 }
 
 namespace fnv_00666f40 {
-extern Setting g_011d5db8;
+extern Setting BSTreeManager_fTreeForceBranchDimming; // src: XBOX_RETAIL_PDB 0x8301dd58 (old: g_011d5db8)
 
 // @fnv 0x00666f40
 // src: COMMUNITY 0x00666f40
 float SpeedTree_fTreeForceBranchDimming_Get()
 {
-    return *g_011d5db8.Float();
+    return *BSTreeManager_fTreeForceBranchDimming.Float();
 }
 }  // namespace fnv_00666f40
 
 namespace fnv_00666f60 {
-extern Setting g_011d5d24;
+extern Setting BSTreeManager_fTreeForceLeafDimming; // src: XBOX_RETAIL_PDB 0x8301dd64 (old: g_011d5d24)
 
 // @fnv 0x00666f60
 // src: COMMUNITY 0x00666f60
 float SpeedTree_fTreeForceLeafDimming_Get()
 {
-    return *g_011d5d24.Float();
+    return *BSTreeManager_fTreeForceLeafDimming.Float();
 }
 }  // namespace fnv_00666f60
 
 namespace fnv_00666f80 {
-extern Setting g_011d5c9c;
+extern Setting BSTreeManager_fTreeForceMinBudAngle; // src: XBOX_RETAIL_PDB 0x8301dd70 (old: g_011d5c9c)
 
 // @fnv 0x00666f80
 // src: COMMUNITY 0x00666f80
 float SpeedTree_fTreeForceMinBudAngle_Get()
 {
-    return g_011d5c9c.Float()[0];
+    return BSTreeManager_fTreeForceMinBudAngle.Float()[0];
 }
 }  // namespace fnv_00666f80
 
@@ -142,7 +142,7 @@ unsigned short BSTreeModel::GetNumBranchLODLevels()
     return m_pTreeRuntime ? m_pTreeRuntime->GetNumBranchLodLevels() : 0;
 }
 
-struct FUN_006699d0_shell
+struct BSTreeModel_View5 // src: XBOX_RETAIL_PDB 0x8246aec8 (old: FUN_006699d0_shell)
 {
     void* m_NiRefObject;
     void* m_auiShapeKeys;
@@ -153,7 +153,7 @@ struct FUN_006699d0_shell
 
 // @fnv 0x006699d0
 // pdb: BSTreeModel::GetNumLeafLODLevels | BSTreeModel.obj | retail, object-file run extension, high
-unsigned short FUN_006699d0_shell::GetUnsignedShort()
+unsigned short BSTreeModel_View5::GetUnsignedShort()
 {
     return m_pTreeRuntime ? m_pTreeRuntime->GetUnsignedShortValue() : 0;
 }
@@ -175,7 +175,7 @@ struct Flt
     operator unsigned int() const;
 };
 
-struct FUN_0066a630_shell
+struct BSTreeModel_View6 // src: XBOX_DEBUG_PDB 0x8288e628 (old: FUN_0066a630_shell)
 {
     char m_auiShapeKeys[0x38];
     Flt m_flt;
@@ -184,23 +184,23 @@ struct FUN_0066a630_shell
 
 // @fnv 0x0066a630
 // pdb: BSTreeModel::GetRigidBody | BSTreeModel.obj | debug, object-file gap fill, medium
-void FUN_0066a630_shell::ConvertFloatToUInt()
+void BSTreeModel_View6::ConvertFloatToUInt()
 {
     m_flt.operator unsigned int();
 }
 
-extern Setting g_011d5c80;
+extern Setting BSTreeManager_fTreeForceMaxBudAngle; // src: XBOX_RETAIL_PDB 0x8301dd7c (old: g_011d5c80)
 
 // @fnv 0x00666fa0
 // src: COMMUNITY 0x00666fa0
 float SpeedTree_fTreeForceMaxBudAngle_Get()
 {
-    return *g_011d5c80.Float();
+    return *BSTreeManager_fTreeForceMaxBudAngle.Float();
 }
 
-struct S_00666910
+struct CSpeedTreeRT_View4 // src: XBOX_DEBUG_PDB 0x8288a450 (old: S_00666910)
 {
-    void ReleaseStorage_00b03b30();
+    void CSpeedTreeRT_Destructor();
     void* CSpeedTreeRT_ScalarDtor(unsigned int);
 };
 void _Deallocate(void*);
@@ -208,9 +208,9 @@ void _Deallocate(void*);
 // @fnv 0x00666910
 // src: XBOX_DEBUG_PDB 0x00666910
 // pdb: CSpeedTreeRT::`scalar deleting destructor' | BSTreeModel.obj | debug, call graph, high
-void* S_00666910::CSpeedTreeRT_ScalarDtor(unsigned int flags)
+void* CSpeedTreeRT_View4::CSpeedTreeRT_ScalarDtor(unsigned int flags)
 {
-    ReleaseStorage_00b03b30();
+    CSpeedTreeRT_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -241,7 +241,7 @@ struct TreeData
 {
     ~TreeData();
 };
-struct FUN_00666800 : RefBase
+struct BSTreeModel_View2 : RefBase // src: EXE 0x01066768 (old: FUN_00666800)
 {
     int unk08;
     TreeData* pData;
@@ -256,13 +256,14 @@ struct FUN_00666800 : RefBase
     ::NiPointer< ::NiObject> spNode30;
     ::NiPointer< ::NiObject> spNode34;
     ::NiPointer< ::NiObject> spNode38;
-    virtual ~FUN_00666800();
+    virtual ~BSTreeModel_View2();
     void ReleaseData();
 };
 // Releases the object's data and deletes pData, clearing the pointer.
 // @fnv 0x00666800
+// src: XBOX_RETAIL_PDB 0x8246c470
 // pdb: BSTreeModel::~BSTreeModel | BSTreeModel.obj | debug, call graph, medium
-FUN_00666800::~FUN_00666800()
+BSTreeModel_View2::~BSTreeModel_View2()
 {
     ReleaseData();
     if (pData)
@@ -295,7 +296,7 @@ struct StripsDataX : public MemObjX
     char _pad[0x50];
     StripsDataX(unsigned int a1, NiPoint3* a2, NiPoint3* a3, unsigned int a4, NiPoint2* a5, unsigned int a6,
                 unsigned int a7, unsigned int a8, unsigned int a9, unsigned short* a10, unsigned short* a11);
-    void FUN_00a67050(unsigned int auiFlags);
+    void NiGeometryData_SetConsistency(unsigned int auiFlags);
     void SetByteAtOffset38(unsigned char aucFlags);
     void SetCompressFlags(unsigned char aucFlags);
 };
@@ -339,8 +340,8 @@ struct GeometryX
 struct SpeedTreeX
 {
     void CSpeedTreeRT_GetGeometry(GeometryX& sGeometry, int ulBitVector, int sOverrideBranchLodValue, int sOverrideFrondLodValue, int sOverrideLeafLodValue);
-    void UpdateState_00b08750();
-    void ProcessState_00b08780();
+    void CSpeedTreeRT_FreeBranchColors();
+    void CSpeedTreeRT_FreeBranchWindData();
 };
 
 struct UIntArrayX
@@ -358,7 +359,7 @@ struct UIntArrayX
     unsigned int* GetAt(unsigned int auiIndex);
 };
 
-extern const NiPoint3 xDAT_011a9484;
+extern const NiPoint3 NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: xDAT_011a9484)
 extern "C" int xIsNaN(double adValue);
 extern "C" void* xNiMalloc(unsigned int auiSize);
 extern "C" void* xmemcpy(void* apDst, const void* apSrc, unsigned int auiSize);
@@ -436,7 +437,7 @@ void TreeModelX::BSTreeModel_CreateBranchGeometry()
             NiPoint3 qpia = qxQHW[qJDuOZ];
             if (xIsNaN(qpia.x) || xIsNaN(qpia.y) || xIsNaN(qpia.z))
             {
-                qxQHW[qJDuOZ] = xDAT_011a9484;
+                qxQHW[qJDuOZ] = NiPoint3_UNIT_Z;
             }
         }
     }
@@ -524,30 +525,30 @@ void TreeModelX::BSTreeModel_CreateBranchGeometry()
         ((LeafDataX*)qCFhl)->SetFields08And0C(qXMUYT, qEMUOs.GetSize());
         pLeafGeometry[qsSDDgz] = new StripsDataX(qEMUOs.GetSize(), qArJcY, qIpA, 0, qYTC, 1, qdKdHaf ? 0x1000 : 0,
                                                  *qpqRa.pStripCount - 2, 1, qCihG, qDpUK);
-        ((StripsDataX*)pLeafGeometry[qsSDDgz])->FUN_00a67050(0x4000);
+        ((StripsDataX*)pLeafGeometry[qsSDDgz])->NiGeometryData_SetConsistency(0x4000);
         ((StripsDataX*)pLeafGeometry[qsSDDgz])->SetByteAtOffset38(0x11);
         ((StripsDataX*)pLeafGeometry[qsSDDgz])->SetCompressFlags(1);
         pLeafShapes[qsSDDgz] = new LeafShapeX(qCFhl);
     }
-    m_pTreeRuntime->UpdateState_00b08750();
+    m_pTreeRuntime->CSpeedTreeRT_FreeBranchColors();
     qpqRa.pColors = 0;
-    m_pTreeRuntime->ProcessState_00b08780();
+    m_pTreeRuntime->CSpeedTreeRT_FreeBranchWindData();
     qpqRa.pLodFade = 0;
     qpqRa.pWindIndices = 0;
 }
 
-struct ModelHolder_b5531
+struct NiPointer_View21 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: ModelHolder_b5531)
 {
-    void FUN_00633c90(unsigned int flags);
+    void NiPointer_Constructor_3(unsigned int flags);
     void NiPointer_Empty();
 };
 
 // @fnv 0x006694e0
 // src: COMMUNITY 0x006694e0
 // pdb: NiPointer<SpeedTreeLeafShaderProperty>::`default constructor closure' | BSTreeModel.obj | debug, object-file gap fill, medium
-void ModelHolder_b5531::NiPointer_Empty()
+void NiPointer_View21::NiPointer_Empty()
 {
-    FUN_00633c90(0);
+    NiPointer_Constructor_3(0);
 }
 
 namespace fnv_00669500 {
@@ -1019,12 +1020,12 @@ void TreeModelX::BSTreeModel_CreateBillboardGeometry(LoaderX* apTreeObj)
 }
 }  // namespace fnv_00669500
 
-struct GlobalObject_0044fae0
+struct BSCriticalSection // src: XBOX_DEBUG_PDB 0x82511920 (old: GlobalObject_0044fae0)
 {
     void BSCriticalSection_Enter(int);
     void WaitForTasksDuringRendering();
 };
-extern GlobalObject_0044fae0 g_011d5df8;
+extern BSCriticalSection BSTreeModel_InstanceCriticalSection; // src: XBOX_RETAIL_PDB 0x8306dbd0 (confidence: medium) (old: g_011d5df8)
 extern unsigned char treeCloneActive;
 struct TreeCloneProcess
 {
@@ -1067,7 +1068,7 @@ struct TreeCloneView
     float unk48, unk4c;
     bool CombatProcedure_GetFinished();
     unsigned short GetNumBranchLODLevels();
-    unsigned short FUN_006699d0();
+    unsigned short BSTreeModel_GetNumLeafLODLevels();
     bool CloneFromModel(TreeCloneView*);
 };
 // @fnv 0x0066a650
@@ -1076,18 +1077,18 @@ struct TreeCloneView
 // pdb locals: slevels, tempMemContext, slevel, cloneData
 bool TreeCloneView::CloneFromModel(TreeCloneView* model)
 {
-    g_011d5df8.BSCriticalSection_Enter(0);
+    BSTreeModel_InstanceCriticalSection.BSCriticalSection_Enter(0);
     AutoMemContext context_2(
         31, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\SpeedTree\\BSTreeModel.cpp", 1041);
     if (!model || !model->runtime || model->CombatProcedure_GetFinished() || initialized)
     {
-        g_011d5df8.WaitForTasksDuringRendering();
+        BSTreeModel_InstanceCriticalSection.WaitForTasksDuringRendering();
         return false;
     }
     runtime = model->runtime->CSpeedTreeRT_MakeInstance();
     if (!runtime)
     {
-        g_011d5df8.WaitForTasksDuringRendering();
+        BSTreeModel_InstanceCriticalSection.WaitForTasksDuringRendering();
         return false;
     }
     source = model;
@@ -1122,7 +1123,7 @@ bool TreeCloneView::CloneFromModel(TreeCloneView* model)
                 branchNodes[index] = 0;
         }
     }
-    count4 = FUN_006699d0();
+    count4 = BSTreeModel_GetNumLeafLODLevels();
     if (count4 > 0 && model->leafGeometry && model->leafNodes)
     {
         leafGeometry = new TreeModelPointer<NiNode>[count4];
@@ -1142,7 +1143,7 @@ bool TreeCloneView::CloneFromModel(TreeCloneView* model)
         billboard = static_cast<NiNode*>(model->billboard)->Clone();
         treeCloneActive = 0;
     }
-    g_011d5df8.WaitForTasksDuringRendering();
+    BSTreeModel_InstanceCriticalSection.WaitForTasksDuringRendering();
     return true;
 }
 
@@ -1150,17 +1151,17 @@ namespace fnv_0066ac40 {
 extern const char treePrefix[];
 int CopyTreeString(char*, unsigned int, const char*);
 int AppendTreeString(char*, unsigned int, const char*);
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 float BSTreeManager_GetSizeConversion();
 float BSTreeManager_GetFarDistance();
 float BSTreeManager_GetNearDistance();
-struct FUN_00b02e20
+struct CSpeedTreeRT_STextures // src: XBOX_DEBUG_PDB 0x830411b8 (old: FUN_00b02e20)
 {
     unsigned int unk00;
     unsigned int leafMaps;
     unsigned int unk08, unk0c, unk10, unk14, unk18;
-    FUN_00b02e20();
-    ~FUN_00b02e20();
+    CSpeedTreeRT_STextures();
+    ~CSpeedTreeRT_STextures();
 };
 struct CSpeedTreeRT_Load
 {
@@ -1208,7 +1209,7 @@ struct CSpeedTreeRT_Load
     static void* operator new(unsigned int);
     ~CSpeedTreeRT_Load();
     bool CSpeedTreeRT_LoadTree(const char*);
-    void GetTextures_00b0d040(FUN_00b02e20*);
+    void CSpeedTreeRT_GetTextures(CSpeedTreeRT_STextures*);
     void CSpeedTreeRT_SetNumLeafRockingGroups(int);
     void CSpeedTreeRT_SetLeafRockingState(bool);
     void CSpeedTreeRT_GetTreeSize(float*, float*);
@@ -1224,7 +1225,7 @@ struct CSpeedTreeRT_Load
     void CSpeedTreeRT_SetLeafLightingMethod(int);
     void CSpeedTreeRT_SetLodLimits(float, float);
     bool CSpeedTreeRT_Compute(int, int, bool);
-    void ReleaseStorage_00b087d0();
+    void CSpeedTreeRT_FreeProjectedShadowData();
     unsigned int CSpeedTreeRT_GetSeed();
     float CSpeedTreeRT_GetTrunkLength();
     float CSpeedTreeRT_GetTrunkWidth();
@@ -1292,15 +1293,15 @@ bool TreeModelLoader::BSTreeModel_InitFromBase(TreeModelInput* apTreeObj, int ai
         CSpeedTreeRT_Load* pTree = new CSpeedTreeRT_Load;
         if (pTree->CSpeedTreeRT_LoadTree(szPath))
         {
-            FUN_00b02e20 treeInfo;
-            pTree->GetTextures_00b0d040(&treeInfo);
+            CSpeedTreeRT_STextures treeInfo;
+            pTree->CSpeedTreeRT_GetTextures(&treeInfo);
             if (treeInfo.leafMaps <= 3)
                 pTree->CSpeedTreeRT_SetNumLeafRockingGroups(2);
             else
             {
                 pTree->CSpeedTreeRT_SetNumLeafRockingGroups(1);
                 if (treeInfo.leafMaps > 6)
-                    Warning_005b5e40(
+                    crt_Warning(
                         "MODELS: Tree %s has too many leaf maps (greater than six).  Leaves may not display properly.",
                         apTreeObj->name.Name());
             }
@@ -1329,7 +1330,7 @@ bool TreeModelLoader::BSTreeModel_InitFromBase(TreeModelInput* apTreeObj, int ai
         Setup(apTreeObj);
         if (!pTree->CSpeedTreeRT_Compute(0, aiSeed, true))
             return false;
-        pTree->ReleaseStorage_00b087d0();
+        pTree->CSpeedTreeRT_FreeProjectedShadowData();
         unk40 = pTree->CSpeedTreeRT_GetSeed();
         unk48 = pTree->CSpeedTreeRT_GetTrunkLength();
         unk4c = pTree->CSpeedTreeRT_GetTrunkWidth();
@@ -1348,32 +1349,33 @@ struct PathingSolutionBase
     unsigned int refs;
     PathingSolutionBase();
 };
-struct GlobalObject_00633c90
+struct NiPointer_View // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: GlobalObject_00633c90)
 {
     void* p;
-    GlobalObject_00633c90(int);
-    ~GlobalObject_00633c90();
-    GlobalObject_00633c90& operator=(void*);
+    NiPointer_View(int);
+    ~NiPointer_View();
+    NiPointer_View& operator=(void*);
 };
-struct FUN_00666650 : PathingSolutionBase
+struct BSTreeModel_View4 : PathingSolutionBase // src: EXE 0x01066768 (old: FUN_00666650)
 {
     unsigned int unk08, unk0c;
-    GlobalObject_00633c90 a;
+    NiPointer_View a;
     unsigned int unk14, unk18;
-    GlobalObject_00633c90 b, c;
+    NiPointer_View b, c;
     unsigned int unk24, unk28;
-    GlobalObject_00633c90 d, e, f, g;
+    NiPointer_View d, e, f, g;
     float unk3c;
     unsigned int unk40;
     bool unk44;
     float unk48, unk4c;
-    FUN_00666650();
-    virtual ~FUN_00666650();
+    BSTreeModel_View4();
+    virtual ~BSTreeModel_View4();
 };
 // Initializes the pathing solution object: zeroes counters, handles and floats, sets unk40 to 1 and unk44 to false.
 // @fnv 0x00666650
+// src: XBOX_DEBUG_PDB 0x8288a180
 // pdb: BSTreeModel::BSTreeModel | BSTreeModel.obj | debug, object-file run extension, low
-FUN_00666650::FUN_00666650() : a(0), b(0), c(0), d(0), e(0), f(0), g(0)
+BSTreeModel_View4::BSTreeModel_View4() : a(0), b(0), c(0), d(0), e(0), f(0), g(0)
 {
     unk0c = 0;
     unk08 = 0;
@@ -1409,21 +1411,21 @@ class FileFinder
 };
 
 struct NiRTTI;
-extern const NiRTTI DAT_011f4280;
+extern const NiRTTI NiAVObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105878 (old: DAT_011f4280)
 
 NiAVObject* NiDynamicCast(const NiRTTI* apRTTI, NiAVObject* apObject);
 
 struct bhkWorldObject;
 bhkCollisionObject* bhkNiCollisionObject_GetbhkNiCollisionObject(NiNode* apNode);
 
-NiNode* __cdecl NiNode_ProcessAndReturnValue_00c81380(float afArg, float afArgCur);
+NiNode* __cdecl bhkUtilFunctions_CreateTree(float afArg, float afArgCur);
 
 struct ModelName
 {
     char acName[0x104];
 };
 
-struct FUN_00667190_shell : public TreeCloneView
+struct BSTreeModel_View : public TreeCloneView // src: XBOX_RETAIL_PDB 0x8246e0d0 (old: FUN_00667190_shell)
 {
     void BSTreeModel_CreateBranchGeometry();
     void BSTreeModel_CreateLeafGeometry(TESObjectTREE* apTreeObj);
@@ -1436,7 +1438,7 @@ struct FUN_00667190_shell : public TreeCloneView
 // pdb: BSTreeModel::CreateGeometry | BSTreeModel.obj | retail, vtable slot, high
 // pdb params: apTreeObj
 // pdb locals: snifName, stream, ilen, strTemp, pworldObj, pniAVObj, pniObj, pcol, prb
-void FUN_00667190_shell::LoadTreeCollision(TESObjectTREE* apTreeObj)
+void BSTreeModel_View::LoadTreeCollision(TESObjectTREE* apTreeObj)
 {
     if (!runtime || CombatProcedure_GetFinished())
         return;
@@ -1462,7 +1464,7 @@ void FUN_00667190_shell::LoadTreeCollision(TESObjectTREE* apTreeObj)
     if (FileFinder::Exist(acPath, 0, 6, 1) && kStream.BSStream_Load(acPath, false) && kStream.NiStream::GetObjectCount() == 1)
     {
         NiAVObject* pObject = kStream.NiStream::GetObjectAt(0);
-        NiNode* kNode = (NiNode*)NiDynamicCast(&DAT_011f4280, pObject);
+        NiNode* kNode = (NiNode*)NiDynamicCast(&NiAVObject_ms_RTTI, pObject);
         bhkCollisionObject* pCollisionObjectCur = bhkNiCollisionObject_GetbhkNiCollisionObject(kNode);
         bhkWorldObject* pWorldObject = pCollisionObjectCur ? pCollisionObjectCur->bhkNiCollisionObject_GetWorldObject() : 0;
         NiNode* pCollisionNode = (NiNode*)pWorldObject;
@@ -1471,7 +1473,7 @@ void FUN_00667190_shell::LoadTreeCollision(TESObjectTREE* apTreeObj)
     }
 
     if (!(NiNode*)collision && unk48 > 64.0)
-        collision = NiNode_ProcessAndReturnValue_00c81380(unk48, unk4c / 2.0);
+        collision = bhkUtilFunctions_CreateTree(unk48, unk4c / 2.0);
 }
 
 namespace TreeBuild {
@@ -1564,7 +1566,7 @@ struct Property
     virtual void v51();
     virtual void v52();
     virtual Shader* CreateShader(Geometry*);
-    void FUN_004393c0(int);
+    void NiAlphaProperty_SetAlphaTesting(int);
     void BSShaderProperty_FreeRenderPasses();
     void BSShaderPPLightingProperty_LoadTextureSet(const char*, Object*);
 };
@@ -1697,7 +1699,7 @@ struct Renderer
     virtual void Prepare(Geometry*, int, int, int);
 };
 Renderer* NiXenonRenderer_GetRenderer();
-void FUN_00b57e30(Geometry*, int, int);
+void BSShaderManager_PrepareObject(Geometry*, int, int);
 struct Tree
 {
     virtual void v0();
@@ -1839,10 +1841,10 @@ struct Tree
     static void operator delete(void*, unsigned int);
     Tree(Model*, Object*);
     void UpdateProperties();
-    void FUN_00a59c90(UpdateData*);
+    void NiAVObject_Update_2(UpdateData*);
     void BSTreeNode_MakeHavokLeaves(void*, float);
 };
-Object* NiNode_ProcessAndReturnValue_00c81380(float, float);
+Object* bhkUtilFunctions_CreateTree(float, float);
 struct Model
 {
     int unk00, unk04, unk08;
@@ -1859,7 +1861,7 @@ struct Model
     float radius, height;
     Object* ConvertFloatToUInt();
     unsigned short GetNumBranchLODLevels();
-    unsigned short FUN_006699d0();
+    unsigned short BSTreeModel_GetNumLeafLODLevels();
     bool CombatProcedure_GetFinished();
     Tree* CreateTree(float);
 };
@@ -1881,7 +1883,7 @@ Tree* Model::CreateTree(float afScale)
         if (afScale == DAT_01012070)
             shape.FUN_0066b0d0(ConvertFloatToUInt());
         else
-            shape.FUN_0066b0d0(NiNode_ProcessAndReturnValue_00c81380(afScale * radius, afScale * height / DAT_01011590));
+            shape.FUN_0066b0d0(bhkUtilFunctions_CreateTree(afScale * radius, afScale * height / DAT_01011590));
     }
     else
         shape.FUN_0066b0d0(0);
@@ -1904,7 +1906,7 @@ Tree* Model::CreateTree(float afScale)
             alpha = BSTreeModel_CreateAlphaProperty();
             if (alpha)
             {
-                alpha->FUN_004393c0(0);
+                alpha->NiAlphaProperty_SetAlphaTesting(0);
                 geometryX->NiAVObject_AttachProperty(alpha);
             }
             if (branchProperties[i].Modelloader_GetReferencedThis())
@@ -1929,7 +1931,7 @@ Tree* Model::CreateTree(float afScale)
                 if (!geometryX)
                     continue;
                 branchProperties[i].Modelloader_GetReferencedThis()->BSShaderPPLightingProperty_LoadTextureSet(DAT_01066830, extra.Modelloader_GetReferencedThis());
-                FUN_00b57e30(geometryX, 0, 0);
+                BSShaderManager_PrepareObject(geometryX, 0, 0);
                 geometryX->NiGeometry_SetAdditionalGeometryData(branchProperties[i].Modelloader_GetReferencedThis()->CreateShader(geometryX));
                 if (!geometryX->NiGeometry_GetModelData()->FUN_005f36f0())
                     NiXenonRenderer_GetRenderer()->Prepare(geometryX, 0, 0, 0);
@@ -1938,7 +1940,7 @@ Tree* Model::CreateTree(float afScale)
     }
     if (leaves && leafProperties)
     {
-        count3 = FUN_006699d0();
+        count3 = BSTreeModel_GetNumLeafLODLevels();
         shader = BSShaderManager_GetShader(6);
         for (i = 0; i < count3; i++)
         {
@@ -1963,13 +1965,13 @@ Tree* Model::CreateTree(float afScale)
         tree5->SetBillboardObject(billboard.Modelloader_GetReferencedThis());
     tree5->UpdateProperties();
     UpdateData update(0.0f, 0, 0);
-    tree5->FUN_00a59c90(&update);
+    tree5->NiAVObject_Update_2(&update);
     tree5->BSTreeNode_MakeHavokLeaves(model, afScale);
     return tree5;
 }
 }
 
-struct FUN_00b02e20
+struct CSpeedTreeRT_STextures // src: XBOX_DEBUG_PDB 0x830411b8 (old: FUN_00b02e20)
 {
     const char* branchMaps[2];
     const char** leafMaps;
@@ -1977,8 +1979,8 @@ struct FUN_00b02e20
     const char** billboardMaps;
     const char* compositeMap;
     const char* shadowMap;
-    FUN_00b02e20();
-    ~FUN_00b02e20();
+    CSpeedTreeRT_STextures();
+    ~CSpeedTreeRT_STextures();
 };
 struct TexturePtr
 {
@@ -2126,7 +2128,7 @@ struct TreeInput
     int unk40;
     int unk44;
     FullNameComponent leafName;
-    void BuildBillboardTexturePath(char*);
+    void TESObjectTREE_GetBillboardTextureFilename(char*);
 };
 struct TreeRuntime
 {
@@ -2134,7 +2136,7 @@ struct TreeRuntime
     void SetField98(float);
     void FUN_00b07490(float);
     void SetFieldD0(float);
-    void GetTextures_00b0d040(FUN_00b02e20*);
+    void CSpeedTreeRT_GetTextures(CSpeedTreeRT_STextures*);
 };
 struct TreeTarget
 {
@@ -2157,7 +2159,7 @@ float SpeedTree_fTreeForceMinBudAngle_Get();
 int CopyTreeString(char*, unsigned int, const char*);
 int AppendTreeString(char*, unsigned int, const char*);
 unsigned int BSstrlen(const char*);
-void FUN_00b4f5e0(char*, const char*, const char*, bool);
+void BSShaderManager_GetModifiedTextureFilename(char*, const char*, const char*, bool);
 // @fnv 0x00666940
 // pdb: BSTreeModel::ApplyBaseObject | BSTreeModel.obj | retail, unique string literal, high
 // pdb params: apTreeObj
@@ -2198,18 +2200,18 @@ void TreeTarget::ApplyInput(TreeInput* apTreeObj)
                            "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\SpeedTree\\BSTreeModel.cpp", 145);
     if (!branches.Modelloader_GetReferencedThis())
     {
-        FUN_00b02e20 mapBank5;
+        CSpeedTreeRT_STextures mapBank5;
         char branchPath[260];
         char normalPathA[260];
         unsigned int length2 = 0;
-        runtime->GetTextures_00b0d040(&mapBank5);
+        runtime->CSpeedTreeRT_GetTextures(&mapBank5);
         CopyTreeString(branchPath, 260, "Textures\\Trees\\Branches\\");
         AppendTreeString(branchPath, 260, mapBank5.branchMaps[0]);
         length2 = BSstrlen(branchPath);
         branchPath[length2 - 3] = 'd';
         branchPath[length2 - 2] = 'd';
         branchPath[length2 - 1] = 's';
-        FUN_00b4f5e0(normalPathA, branchPath, "_n", true);
+        BSShaderManager_GetModifiedTextureFilename(normalPathA, branchPath, "_n", true);
         branches.FUN_0066b0d0(new BSShaderTextureSet);
         branches.Modelloader_GetReferencedThis()->SetTexture(BSShaderProperty::TEXTYPE_DIFFUSE, branchPath);
         branches.Modelloader_GetReferencedThis()->SetTexture(BSShaderProperty::TEXTYPE_NORMAL, normalPathA);
@@ -2219,12 +2221,12 @@ void TreeTarget::ApplyInput(TreeInput* apTreeObj)
         char leafPath[260];
         CopyTreeString(leafPath, 260, "Textures\\Trees\\Leaves\\");
         AppendTreeString(leafPath, 260, apTreeObj->leafName.TESModel_GetModel());
-        g_TES->FUN_004568c0(leafPath, &leaves, true, false);
+        g_TES->TES_CreateTextureImage(leafPath, &leaves, true, false);
     }
     if (!billboards.Modelloader_GetReferencedThis())
     {
         char billboardPath[260];
-        apTreeObj->BuildBillboardTexturePath(billboardPath);
+        apTreeObj->TESObjectTREE_GetBillboardTextureFilename(billboardPath);
         billboards.FUN_0066b0d0(new BSShaderTextureSet);
         billboards.Modelloader_GetReferencedThis()->SetTexture(BSShaderProperty::TEXTYPE_DIFFUSE, billboardPath);
     }
@@ -2236,7 +2238,7 @@ struct Element226
     ~Element226();
     static void operator delete[](void*);
 };
-struct Ref226
+struct NiPointer_View77 // src: XBOX_DEBUG_PDB 0x824b9cc0 (confidence: medium) (old: Ref226)
 {
     void* object;
     void FUN_0066b0d0(void*);
@@ -2246,10 +2248,10 @@ struct Owner226
     int unk00, unk04, unk08, unk0c, unk10;
     Element226* array14;
     Element226* array18;
-    Ref226 ref1c, ref20;
+    NiPointer_View77 ref1c, ref20;
     Element226* array24;
     Element226* array28;
-    Ref226 ref2c, ref30, ref34, ref38;
+    NiPointer_View77 ref2c, ref30, ref34, ref38;
     bool CombatProcedure_GetFinished();
     void ClearArrays();
 };
@@ -2340,11 +2342,11 @@ class NiGPUProgramOwner
   public:
     void SetProgram(NiGPUProgram* pProgram);
 };
-struct FUN_00414430
+struct NiColorA_View2 // src: XBOX_DEBUG_PDB 0x824bfc88 (old: FUN_00414430)
 {
     float a, b, c, d;
-    FUN_00414430();
-    FUN_00414430(float fA, float fB, float fC, float fD);
+    NiColorA_View2();
+    NiColorA_View2(float fA, float fB, float fC, float fD);
 };
 void* NiMalloc(unsigned int uiSize);
 int BSstrcmp(const char* pA, const char* pB);
@@ -2364,7 +2366,7 @@ struct FUN_00621b20_Class
     void NiTimeController_SetPhase(float fValue);
 };
 
-struct FUN_00b029f0
+struct CSpeedTreeRT_SGeometry // src: XBOX_DEBUG_PDB 0x83040d40 (old: FUN_00b029f0)
 {
     int m_aiPad00[0x84 / 4];
     unsigned short m_usNumLeaves;
@@ -2380,45 +2382,45 @@ struct FUN_00b029f0
     float* m_pfWidths;
     unsigned char* m_pucSizes;
     int m_aiPadB4[(0x130 - 0xb4) / 4];
-    FUN_00b029f0();
-    ~FUN_00b029f0();
+    CSpeedTreeRT_SGeometry();
+    ~CSpeedTreeRT_SGeometry();
 };
-struct FUN_00b02e20
+struct CSpeedTreeRT_STextures // src: XBOX_DEBUG_PDB 0x830411b8 (old: FUN_00b02e20)
 {
     int m_iPad00;
     unsigned short m_usValue;
     unsigned short m_usPad06;
     const char** m_ppTextures;
     int m_aiPad0C[4];
-    FUN_00b02e20();
-    ~FUN_00b02e20();
+    CSpeedTreeRT_STextures();
+    ~CSpeedTreeRT_STextures();
 };
 struct SpeedTreeRT
 {
     float* CSpeedTreeRT_GetLeafLodSizeAdjustments();
-    void GetTextures_00b0d040(FUN_00b02e20* pTextures);
-    void CSpeedTreeRT_GetGeometry(FUN_00b029f0* sGeometry, unsigned int ulBitVector, short sOverrideBranchLodValue, short sOverrideFrondLodValue, short sOverrideLeafLodValue);
+    void CSpeedTreeRT_GetTextures(CSpeedTreeRT_STextures* pTextures);
+    void CSpeedTreeRT_GetGeometry(CSpeedTreeRT_SGeometry* sGeometry, unsigned int ulBitVector, short sOverrideBranchLodValue, short sOverrideFrondLodValue, short sOverrideLeafLodValue);
     void FreeLeafLODDataArrays();
 };
-struct FUN_00bb3950 : public NiMemObject
+struct STLSPData : public NiMemObject // src: XBOX_RETAIL_PDB 0x828d9da0 (old: FUN_00bb3950)
 {
     int m_kNextStreamField[8];
-    FUN_00bb3950();
+    STLSPData();
 };
-struct FUN_00bb33c0 : public NiMemObject
+struct STSPData : public NiMemObject // src: XBOX_RETAIL_PDB 0x828da478 (old: FUN_00bb33c0)
 {
     int m_kNextStreamField[4];
-    FUN_00bb33c0();
+    STSPData();
 };
-struct FUN_00bb3ba0 : public NiMemObject
+struct SpeedTreeLeafShaderProperty_View : public NiMemObject // src: XBOX_DEBUG_PDB 0x831f55f8 (old: FUN_00bb3ba0)
 {
     int m_kNextStreamField[36];
-    FUN_00bb3ba0(unsigned short usLod, NiAVObject* pData, NiAVObject* pMaterial);
+    SpeedTreeLeafShaderProperty_View(unsigned short usLod, NiAVObject* pData, NiAVObject* pMaterial);
 };
-struct FUN_00a7b630 : public NiMemObject
+struct NiTriShapeData_View2 : public NiMemObject // src: XBOX_RETAIL_PDB 0x82c0eba8 (old: FUN_00a7b630)
 {
     int m_kNextStreamField[22];
-    FUN_00a7b630(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* pkNormal, void* pkColor, NiPoint2* pkTexture,
+    NiTriShapeData_View2(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* pkNormal, void* pkColor, NiPoint2* pkTexture,
                  unsigned short usNumTextureSets, int eNBTMethod, unsigned short usTriangles,
                  unsigned short* pusTriList);
 };
@@ -2557,7 +2559,7 @@ class TreeLeafModel
     TreeModelPointer<NiAVObject> m_spLeafTexture;
     int m_aiPad34[2];
     float m_fLeafScale;
-    unsigned short FUN_006699d0();
+    unsigned short BSTreeModel_GetNumLeafLODLevels();
     void BSTreeModel_CreateLeafGeometry(TreeLeafRef* apTreeObj);
 };
 
@@ -2570,21 +2572,21 @@ class TreeLeafModel
 void TreeLeafModel::BSTreeModel_CreateLeafGeometry(TreeLeafRef* apTreeObj)
 {
     unsigned short usJ;
-    FUN_00b029f0 kLeafGeom;
+    CSpeedTreeRT_SGeometry kLeafGeom;
     unsigned short* pusTris;
     unsigned short usVertCount;
     unsigned short usLeafCount;
     unsigned short usLevels;
     unsigned short* pusIndex;
     unsigned short usTex;
-    FUN_00b02e20 kTexData;
+    CSpeedTreeRT_STextures kTexData;
     NiPoint3* pkSrcPos = 0;
     NiPoint3* pkCardNormals = 0;
     float* pfCoords = 0;
     NiPoint3* pkVertex = 0;
     NiPoint3* pkNorm = 0;
     NiPoint2* pkUVCoords = 0;
-    FUN_00414430* pkAttributes;
+    NiColorA_View2* pkAttributes;
     unsigned short usNumNames;
     unsigned short usBaseVert;
     unsigned short usCornerIndex;
@@ -2610,11 +2612,11 @@ void TreeLeafModel::BSTreeModel_CreateLeafGeometry(TreeLeafRef* apTreeObj)
         m_pspLeafShaders = 0;
     }
 
-    usLevels = FUN_006699d0();
+    usLevels = BSTreeModel_GetNumLeafLODLevels();
     if (usLevels <= 0)
         return;
 
-    m_pLeafTreeRuntime->GetTextures_00b0d040(&kTexData);
+    m_pLeafTreeRuntime->CSpeedTreeRT_GetTextures(&kTexData);
     usNumNames = kTexData.m_usValue;
     if (usNumNames <= 0)
         return;
@@ -2636,7 +2638,7 @@ void TreeLeafModel::BSTreeModel_CreateLeafGeometry(TreeLeafRef* apTreeObj)
         m_pspLeafShaders[usI] = 0;
     }
 
-    m_spLeafMaterial = (NiAVObject*)new FUN_00bb3950;
+    m_spLeafMaterial = (NiAVObject*)new STLSPData;
     ((FUN_0063f790_shell*)(NiAVObject*)m_spLeafMaterial)->FUN_0063f790(m_fLeafScale);
     if (m_pLeafTreeRuntime && TESMain_GetThread(m_pLeafTreeRuntime))
     {
@@ -2664,7 +2666,7 @@ void TreeLeafModel::BSTreeModel_CreateLeafGeometry(TreeLeafRef* apTreeObj)
         pkVertex = new NiPoint3[usVertCount];
         pkNorm = new NiPoint3[usVertCount];
         pkUVCoords = new NiPoint2[usVertCount];
-        pkAttributes = new FUN_00414430[usVertCount];
+        pkAttributes = new NiColorA_View2[usVertCount];
         pusTris = (unsigned short*)NiMalloc(usLeafCount * 6 * sizeof(unsigned short));
         pusIndex = pusTris;
 
@@ -2698,7 +2700,7 @@ void TreeLeafModel::BSTreeModel_CreateLeafGeometry(TreeLeafRef* apTreeObj)
                 fCorner = kLeafGeom.m_pucAngleIndices[usCard] * 4 + (usCornerIndex + 2) % 4;
                 fCorner += fLightness;
                 pkAttributes[usBaseVert + usCornerIndex] =
-                    FUN_00414430(kLeafGeom.m_pfWidths[usCard], kLeafGeom.m_pucSizes[usCard] * 4, fCorner,
+                    NiColorA_View2(kLeafGeom.m_pfWidths[usCard], kLeafGeom.m_pucSizes[usCard] * 4, fCorner,
                                  m_pLeafTreeRuntime->CSpeedTreeRT_GetLeafLodSizeAdjustments()[usI]);
             }
 
@@ -2711,15 +2713,15 @@ void TreeLeafModel::BSTreeModel_CreateLeafGeometry(TreeLeafRef* apTreeObj)
         }
 
         m_pspLeafGeometry[usI] =
-            (NiAVObject*)new FUN_00a7b630(usVertCount, pkVertex, pkNorm, 0, pkUVCoords, 1, 0, usLeafCount * 2, pusTris);
-        spWindData = (NiAVObject*)new FUN_00bb33c0;
+            (NiAVObject*)new NiTriShapeData_View2(usVertCount, pkVertex, pkNorm, 0, pkUVCoords, 1, 0, usLeafCount * 2, pusTris);
+        spWindData = (NiAVObject*)new STSPData;
         ((FUN_006684d0_shell*)(NiAVObject*)spWindData)->SetFields08And0C((int)pkAttributes, usVertCount);
-        m_pspLeafShaders[usI] = (NiAVObject*)new FUN_00bb3ba0(usI, spWindData, m_spLeafMaterial);
+        m_pspLeafShaders[usI] = (NiAVObject*)new SpeedTreeLeafShaderProperty_View(usI, spWindData, m_spLeafMaterial);
         ((LeafShaderProperty*)m_pspLeafShaders[usI].operator->())->SetMaterial(m_spLeafTexture);
         ((NiGPUProgramOwner*)(NiAVObject*)m_pspLeafGeometry[usI])->SetProgram(((LeafShaderProperty*)m_pspLeafShaders[usI].operator->())->GetProgram(0));
-        ((NiAVObject*)m_pspLeafGeometry[usI])->FUN_00a67050(0x4000);
+        ((NiAVObject*)m_pspLeafGeometry[usI])->NiGeometryData_SetConsistency(0x4000);
         ((NiAVObject*)m_pspLeafGeometry[usI])->SetByteAtOffset38(0x11);
-        ((NiAVObject*)m_pspLeafGeometry[usI])->FUN_004410f0(1);
+        ((NiAVObject*)m_pspLeafGeometry[usI])->NiGeometryData_SetCompressFlags(1);
     }
 
     m_pLeafTreeRuntime->FreeLeafLODDataArrays();
@@ -2730,14 +2732,14 @@ struct TreeEval
 {
     TreeEval()
     {
-        FUN_00b029f0();
+        CSpeedTreeRT_SGeometry_Constructor();
     }
     ~TreeEval()
     {
-        FUN_00b02ac0();
+        CSpeedTreeRT_SGeometry_Destructor();
     }
-    void FUN_00b029f0();
-    void FUN_00b02ac0();
+    void CSpeedTreeRT_SGeometry_Constructor();
+    void CSpeedTreeRT_SGeometry_Destructor();
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -2927,7 +2929,7 @@ struct TreeActor
     int unk10, unk14, unk18, unk1c;
     NodeHandle handle;
     short GetNumBranchLODLevels();
-    short FUN_006699d0();
+    short BSTreeModel_GetNumLeafLODLevels();
     void UpdateTreeLod(TreeCallback*);
 };
 // Evaluates tree fade/LOD state and pushes top alpha, leaf and branch LOD levels to the receiver callback.
@@ -3003,7 +3005,7 @@ void TreeActor::UpdateTreeLod(TreeCallback* apNode)
             return;
         }
         visible = 0;
-        levelCount = FUN_006699d0();
+        levelCount = BSTreeModel_GetNumLeafLODLevels();
         if (levelCount > 0)
         {
             if (info.leftEnabled || info.rightEnabled)

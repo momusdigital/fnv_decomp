@@ -33,7 +33,7 @@ template <> struct IsPodType<hkUint16> : hkTypeIsPod {};
 
 
 
-void FUN_00d4ac70();
+void hkpStorageExtendedMeshShape_ShapeSubpartStorage_Destructor();
 
 struct ShapeSubpartStorage
 {
@@ -41,14 +41,15 @@ struct ShapeSubpartStorage
     {}
     unsigned short m_iElementCount;
 
-    ShapeSubpartStorage* FUN_00d4ad20(int deletingFlag);
+    ShapeSubpartStorage* ScalarDeletingDestructor(int deletingFlag);
 };
 
 // @fnv 0x00d4ad20
+// src: XBOX_RETAIL_PDB 0x82a354b0
 // pdb: hkpStorageExtendedMeshShape::ShapeSubpartStorage::`scalar deleting destructor' | hkpStorageExtendedMeshShape.obj | retail, vtable slot, high
-ShapeSubpartStorage* ShapeSubpartStorage::FUN_00d4ad20(int deletingFlag)
+ShapeSubpartStorage* ShapeSubpartStorage::ScalarDeletingDestructor(int deletingFlag)
 {
-    FUN_00d4ac70();
+    hkpStorageExtendedMeshShape_ShapeSubpartStorage_Destructor();
 
     if (deletingFlag & 1)
     {
@@ -67,7 +68,7 @@ struct hkpStorageExtendedMeshShape_MeshSubpartStorage
     void* m_unknown;
     unsigned short m_iElementCount;
 
-    void FUN_00d4af60();
+    void hkpStorageExtendedMeshShape_MeshSubpartStorage_Destructor();
     hkpStorageExtendedMeshShape_MeshSubpartStorage* DestroyStorage(unsigned int);
 };
 
@@ -76,7 +77,7 @@ struct hkpStorageExtendedMeshShape_MeshSubpartStorage
 hkpStorageExtendedMeshShape_MeshSubpartStorage* hkpStorageExtendedMeshShape_MeshSubpartStorage::DestroyStorage(
     unsigned int deletingDestructor)
 {
-    FUN_00d4af60();
+    hkpStorageExtendedMeshShape_MeshSubpartStorage_Destructor();
 
     if (deletingDestructor & 1)
     {
@@ -113,32 +114,33 @@ class hkpStorageExtendedMeshShapeShapeSubpartStorage : public hkReferencedObject
 {
 };
 
-struct FUN_00d56800
+struct hkpExtendedMeshShape_ShapesSubpart_View2 // src: XBOX_RETAIL_PDB 0x82a447e8 (old: FUN_00d56800)
 {
     int m_kNextStreamField[16];
-    ~FUN_00d56800() throw();
+    ~hkpExtendedMeshShape_ShapesSubpart_View2() throw();
 };
 
-struct FUN_00d56e00 : public hkpShape, public hkpShapeContainer
+struct hkpExtendedMeshShape_View16 : public hkpShape, public hkpShapeContainer // src: XBOX_RETAIL_PDB 0x82a44fa0 (old: FUN_00d56e00)
 {
     int m_aiUnk14[43];
-    hkArray<FUN_00d56800> m_kTrianglesSubparts;
+    hkArray<hkpExtendedMeshShape_ShapesSubpart_View2> m_kTrianglesSubparts;
     int m_aiUnkCC[9];
-    ~FUN_00d56e00() throw();
+    ~hkpExtendedMeshShape_View16() throw();
 };
 
-class FUN_00d49cb0 : public FUN_00d56e00
+class hkpStorageExtendedMeshShape_View3 : public hkpExtendedMeshShape_View16 // src: XBOX_RETAIL_PDB 0x82a33f48 (old: FUN_00d49cb0)
 {
   public:
     hkArray<hkpStorageExtendedMeshShapeMeshSubpartStorage*> m_kMeshSubparts;
     hkArray<hkpStorageExtendedMeshShapeShapeSubpartStorage*> m_kShapeSubparts;
     int m_aiUnk108[2];
-    ~FUN_00d49cb0() throw();
+    ~hkpStorageExtendedMeshShape_View3() throw();
 };
 
 // @fnv 0x00d49cb0
+// src: XBOX_RETAIL_PDB 0x82a33f48
 // pdb: hkpStorageExtendedMeshShape::~hkpStorageExtendedMeshShape | hkpStorageExtendedMeshShape.obj | retail, object-file run extension, low
-FUN_00d49cb0::~FUN_00d49cb0() throw()
+hkpStorageExtendedMeshShape_View3::~hkpStorageExtendedMeshShape_View3() throw()
 {
     for (int i = 0; i < m_kMeshSubparts.m_iElementCount; i++)
         m_kMeshSubparts.m_data[i]->removeReference();
@@ -224,7 +226,7 @@ struct hkpShapesSubpartD4A1
     char m_pad10[0x30];
 };
 
-class FUN_00d56f10 : public hkpShape, public hkpShapeContainer
+class hkpExtendedMeshShape_View17 : public hkpShape, public hkpShapeContainer // src: XBOX_RETAIL_PDB 0x82a45108 (confidence: medium) (old: FUN_00d56f10)
 {
   public:
     char m_pad14[0xa0];
@@ -232,24 +234,25 @@ class FUN_00d56f10 : public hkpShape, public hkpShapeContainer
     hkArray<hkpShapesSubpartD4A1> m_kShapesSubparts;
     char m_padCC[0x24];
 
-    FUN_00d56f10(FinishingFlag flag) throw();
+    hkpExtendedMeshShape_View17(FinishingFlag flag) throw();
 };
 
-class FUN_00d4a180 : public FUN_00d56f10
+class hkpStorageExtendedMeshShape_View4 : public hkpExtendedMeshShape_View17 // src: XBOX_RETAIL_PDB 0x82a34558 (old: FUN_00d4a180)
 {
   public:
     hkArray<FUN_00d4a170*> m_kMeshSubparts;
     hkArray<FUN_00d49c40*> m_kShapeSubparts;
     char m_pad108[0x8];
 
-    FUN_00d4a180(FinishingFlag flag) throw();
+    hkpStorageExtendedMeshShape_View4(FinishingFlag flag) throw();
 };
 
 // @fnv 0x00d4a180
+// src: XBOX_RETAIL_PDB 0x82a34558
 // pdb: hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape | hkpStorageExtendedMeshShape.obj | retail, object-file run extension, low
 // pdb params: radius, numbits
-FUN_00d4a180::FUN_00d4a180(FinishingFlag flag) throw()
-    : FUN_00d56f10(flag), m_kMeshSubparts(FinishingFlag(flag.m_bFinishing)), m_kShapeSubparts(FinishingFlag(flag.m_bFinishing))
+hkpStorageExtendedMeshShape_View4::hkpStorageExtendedMeshShape_View4(FinishingFlag flag) throw()
+    : hkpExtendedMeshShape_View17(flag), m_kMeshSubparts(FinishingFlag(flag.m_bFinishing)), m_kShapeSubparts(FinishingFlag(flag.m_bFinishing))
 {
     if (flag.m_bFinishing)
     {
@@ -284,17 +287,18 @@ FUN_00d4a180::FUN_00d4a180(FinishingFlag flag) throw()
     }
 }
 
-struct FUN_00d4aec0_Class
+struct hkpStorageExtendedMeshShape_View2 // src: XBOX_RETAIL_PDB 0x82a33f48 (old: FUN_00d4aec0_Class)
 {
     unsigned short m_usMemSizeAndFlags;
-    void FUN_00d49cb0();
-    virtual FUN_00d4aec0_Class* FUN_00d4aec0(unsigned char flags);
+    void hkpStorageExtendedMeshShape_Destructor();
+    virtual hkpStorageExtendedMeshShape_View2* ScalarDeletingDestructor(unsigned char flags);
 };
 // @fnv 0x00d4aec0
+// src: XBOX_RETAIL_PDB 0x82a356a8
 // pdb: hkpStorageExtendedMeshShape::`scalar deleting destructor' | hkpStorageExtendedMeshShape.obj | retail, vtable slot, high
-FUN_00d4aec0_Class* FUN_00d4aec0_Class::FUN_00d4aec0(unsigned char flags)
+hkpStorageExtendedMeshShape_View2* hkpStorageExtendedMeshShape_View2::ScalarDeletingDestructor(unsigned char flags)
 {
-    FUN_00d49cb0();
+    hkpStorageExtendedMeshShape_Destructor();
     if (flags & 1)
     {
         hkMemoryRouter* mgr = (&hkMemoryRouter::getInstance());
@@ -318,7 +322,7 @@ struct hkpStorageExtendedMeshShapeMaterialD4AE : public hkpMeshMaterial
     hkUlong m_ulUserData;
 };
 
-class FUN_00d4aef0 : public hkReferencedObject
+class hkpStorageExtendedMeshShape_MeshSubpartStorage_View : public hkReferencedObject // src: XBOX_RETAIL_PDB 0x82a34548 (old: FUN_00d4aef0)
 {
   public:
     hkArray<hkVector4> m_kVertices;
@@ -330,12 +334,13 @@ class FUN_00d4aef0 : public hkReferencedObject
     hkArray<hkpNamedMeshMaterial> m_kNamedMaterials;
     hkArray<hkUint16> m_kMaterialIndices16;
 
-    FUN_00d4aef0() throw();
-    virtual ~FUN_00d4aef0() throw();
+    hkpStorageExtendedMeshShape_MeshSubpartStorage_View() throw();
+    virtual ~hkpStorageExtendedMeshShape_MeshSubpartStorage_View() throw();
 };
 
 // @fnv 0x00d4aef0
-FUN_00d4aef0::FUN_00d4aef0() throw()
+// src: XBOX_RETAIL_PDB 0x82a34548
+hkpStorageExtendedMeshShape_MeshSubpartStorage_View::hkpStorageExtendedMeshShape_MeshSubpartStorage_View() throw()
 {}
 }  // namespace fnv_00d4aef0
 
@@ -347,7 +352,7 @@ struct hkpStorageExtendedMeshShapeMaterialD4AF : public hkpMeshMaterial
     hkUlong m_ulUserData;
 };
 
-class FUN_00d4af60 : public hkReferencedObject
+class hkpStorageExtendedMeshShape_MeshSubpartStorage_View2 : public hkReferencedObject // src: XBOX_RETAIL_PDB 0x82a35710 (old: FUN_00d4af60)
 {
   public:
     hkArray<hkVector4> m_kVertices;
@@ -359,12 +364,13 @@ class FUN_00d4af60 : public hkReferencedObject
     hkArray<hkpNamedMeshMaterial> m_kNamedMaterials;
     hkArray<hkUint16> m_kMaterialIndices16;
 
-    virtual ~FUN_00d4af60() throw();
+    virtual ~hkpStorageExtendedMeshShape_MeshSubpartStorage_View2() throw();
 };
 
 // @fnv 0x00d4af60
+// src: XBOX_RETAIL_PDB 0x82a35710
 // pdb: hkpStorageExtendedMeshShape::MeshSubpartStorage::~MeshSubpartStorage | hkpStorageExtendedMeshShape.obj | retail, object-file run extension, low
-FUN_00d4af60::~FUN_00d4af60() throw()
+hkpStorageExtendedMeshShape_MeshSubpartStorage_View2::~hkpStorageExtendedMeshShape_MeshSubpartStorage_View2() throw()
 {}
 }  // namespace fnv_00d4af60
 
@@ -480,7 +486,7 @@ struct hkpShapesSubpartD4AA
     char m_pad00[0x40];
 };
 
-class FUN_00d569c0 : public hkpShape, public hkpShapeContainer
+class hkpExtendedMeshShape_View : public hkpShape, public hkpShapeContainer // src: XBOX_RETAIL_PDB 0x82a43108 (old: FUN_00d569c0)
 {
   public:
     char m_bDisableWelding;
@@ -497,34 +503,35 @@ class FUN_00d569c0 : public hkpShape, public hkpShapeContainer
     hkReal m_fSphereRadius;
     char m_padE8[0x8];
 
-    FUN_00d569c0(hkReal fRadius, int iNumBitsForSubpartIndex) throw();
+    hkpExtendedMeshShape_View(hkReal fRadius, int iNumBitsForSubpartIndex) throw();
     void hkpExtendedMeshShape_recalcAabbExtents() throw();
 };
 
-class FUN_00d4aa70 : public FUN_00d569c0
+class hkpStorageExtendedMeshShape_View : public hkpExtendedMeshShape_View // src: XBOX_RETAIL_PDB 0x82a340a0 (old: FUN_00d4aa70)
 {
   public:
     hkArray<void*> m_kMeshSubparts;
     hkArray<void*> m_kShapeSubparts;
     char m_pad108[0x8];
 
-    FUN_00d4aa70(const FUN_00d569c0* pkMesh) throw();
+    hkpStorageExtendedMeshShape_View(const hkpExtendedMeshShape_View* pkMesh) throw();
     void addTrianglesSubpart(const hkpTrianglesSubpartD4AA& partIn) throw();
     void addShapesSubpart(const hkpShapesSubpartD4AA& kPart) throw();
 };
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 517
-typedef char fnv_check_d4aa70_a[(sizeof(FUN_00d4aa70) == 0x110) ? 1 : -1];
+typedef char fnv_check_d4aa70_a[(sizeof(hkpStorageExtendedMeshShape_View) == 0x110) ? 1 : -1];
 #endif
 #line 518
 
 // Constructs from pkMesh, copies its half extents, user data and welding data, calls FUN_00d4a2b0 and FUN_00d49dc0 per subpart, then FUN_00d55950.
 // @fnv 0x00d4aa70
+// src: XBOX_RETAIL_PDB 0x82a351d0
 // pdb: hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape | hkpStorageExtendedMeshShape.obj | retail, object-file run extension, low
 // pdb params: radius, numbits
-FUN_00d4aa70::FUN_00d4aa70(const FUN_00d569c0* pkMesh) throw()
-    : FUN_00d569c0(pkMesh->m_fSphereRadius, pkMesh->m_iNumBitsForSubpartIndex)
+hkpStorageExtendedMeshShape_View::hkpStorageExtendedMeshShape_View(const hkpExtendedMeshShape_View* pkMesh) throw()
+    : hkpExtendedMeshShape_View(pkMesh->m_fSphereRadius, pkMesh->m_iNumBitsForSubpartIndex)
 {
     m_kAabbHalfExtents = pkMesh->m_kAabbHalfExtents;
     m_userData = pkMesh->m_userData;
@@ -567,14 +574,14 @@ struct hkpExtendedMeshShapeTrianglesSubpartD4AB : public hkpExtendedMeshShapeSub
     int m_iTriangleOffset;
     int m_userData50;
 
-    hkpExtendedMeshShapeTrianglesSubpartD4AB& UpdateState_00d4abf0(
+    hkpExtendedMeshShapeTrianglesSubpartD4AB& hkpExtendedMeshShape_TrianglesSubpart_OperatorAssign(
         const hkpExtendedMeshShapeTrianglesSubpartD4AB& kOther) throw();
 };
 
 // Copies all triangle subpart fields from kOther into this, after delegating to the base class assignment operator.
 // @fnv 0x00d4abf0
-// src: GUESS 0x00d4abf0 (confidence: low)
-hkpExtendedMeshShapeTrianglesSubpartD4AB& hkpExtendedMeshShapeTrianglesSubpartD4AB::UpdateState_00d4abf0(
+// src: XBOX_DEBUG_PDB 0x834e0d48
+hkpExtendedMeshShapeTrianglesSubpartD4AB& hkpExtendedMeshShapeTrianglesSubpartD4AB::hkpExtendedMeshShape_TrianglesSubpart_OperatorAssign(
     const hkpExtendedMeshShapeTrianglesSubpartD4AB& kOther) throw()
 {
     hkpExtendedMeshShapeSubpartD4AB::operator=(kOther);
@@ -643,15 +650,15 @@ struct hkpExtendedMeshShapeShapesSubpartD4AD : public hkpExtendedMeshShapeSubpar
     hkQuaternion m_rotation;
     hkVector4q m_vTranslation;
 
-    hkpExtendedMeshShapeShapesSubpartD4AD& CopySubpartFields(const hkpExtendedMeshShapeShapesSubpartD4AD& kOther) throw();
+    hkpExtendedMeshShapeShapesSubpartD4AD& hkpExtendedMeshShape_ShapesSubpart_OperatorAssign(const hkpExtendedMeshShapeShapesSubpartD4AD& kOther) throw();
 };
 
 // Copies the base subpart fields, child shapes array, rotation, and translation from kOther into this subpart, then returns a reference to this.
 // @fnv 0x00d4ad60
-// src: GUESS 0x00d4ad60 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82a35520
 // pdb: hkpExtendedMeshShape::ShapesSubpart::operator= | hkpStorageExtendedMeshShape.obj | retail, object-file run extension, low
 // pdb params: __that
-hkpExtendedMeshShapeShapesSubpartD4AD& hkpExtendedMeshShapeShapesSubpartD4AD::CopySubpartFields(
+hkpExtendedMeshShapeShapesSubpartD4AD& hkpExtendedMeshShapeShapesSubpartD4AD::hkpExtendedMeshShape_ShapesSubpart_OperatorAssign(
     const hkpExtendedMeshShapeShapesSubpartD4AD& kOther) throw()
 {
     hkpExtendedMeshShapeSubpartD4AD::operator=(kOther);
@@ -805,7 +812,7 @@ struct TrianglesSubpart
     int m_unk34;
     int m_unk38;
     int m_unk3c;
-    void CopySubpartFields(const TrianglesSubpart& other);
+    void hkpExtendedMeshShape_ShapesSubpart_OperatorAssign(const TrianglesSubpart& other);
 };
 
 // Copies partIn into a new TrianglesSubpart, copies its vertex and material index data into MeshSubpartStorage, and returns the new subpart index.
@@ -820,7 +827,7 @@ int hkpStorageExtendedMeshShape::addShapesSubpart(const TrianglesSubpart& partIn
     reinterpret_cast<hkArray<::MeshSubpartStorage*>&>(m_shapestorage).pushBack(new ::MeshSubpartStorage());
     ::MeshSubpartStorage* storage = reinterpret_cast<hkArray<::MeshSubpartStorage*>&>(m_shapestorage).back();
 
-    part.CopySubpartFields(partIn);
+    part.hkpExtendedMeshShape_ShapesSubpart_OperatorAssign(partIn);
 
     part.m_iMaterialIndexType = partIn.m_iMaterialIndexType;
     if (partIn.m_pVertexBase)

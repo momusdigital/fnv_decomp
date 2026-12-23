@@ -64,16 +64,16 @@ void GameTimerRecord::SetGlobalTimeMultiplier(float afMult, bool abNow)
 
 extern float DAT_011ac3a0;
 extern float DAT_011ac3a4;
-extern float DAT_011ac3ac;
+extern float fTimerGlobalMultChangeSpeed; // src: XBOX_RETAIL_PDB 0x83034990 (old: DAT_011ac3ac)
 
-// Moves DAT_011ac3a0 toward DAT_011ac3a4 by a fraction of DAT_011ac3ac, clamping so it does not overshoot the target.
+// Moves DAT_011ac3a0 toward DAT_011ac3a4 by a fraction of fTimerGlobalMultChangeSpeed, clamping so it does not overshoot the target.
 // @fnv 0x00aa4e40
 // pdb: BSTimer::UpdateGlobalTimeMultiplier | BSTimer.obj | debug, object-file gap fill, medium
 void GameTimerRecord::UpdateGlobalTimeMultiplier()
 {
     if (DAT_011ac3a0 < DAT_011ac3a4)
     {
-        DAT_011ac3a0 = (1.0f + DAT_011ac3ac) * DAT_011ac3a0;
+        DAT_011ac3a0 = (1.0f + fTimerGlobalMultChangeSpeed) * DAT_011ac3a0;
         if (DAT_011ac3a0 > DAT_011ac3a4)
         {
             DAT_011ac3a0 = DAT_011ac3a4;
@@ -81,7 +81,7 @@ void GameTimerRecord::UpdateGlobalTimeMultiplier()
     }
     else if (DAT_011ac3a0 > DAT_011ac3a4)
     {
-        DAT_011ac3a0 = (1.0f - DAT_011ac3ac) * DAT_011ac3a0;
+        DAT_011ac3a0 = (1.0f - fTimerGlobalMultChangeSpeed) * DAT_011ac3a0;
         if (DAT_011ac3a0 < DAT_011ac3a4)
         {
             DAT_011ac3a0 = DAT_011ac3a4;

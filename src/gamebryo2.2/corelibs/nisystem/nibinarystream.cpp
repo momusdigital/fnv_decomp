@@ -3,25 +3,25 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nisystem/nibinarystream.cpp
 
-extern unsigned char DAT_011f607c;
+extern unsigned char NiBinaryStream_ms_bEndianMatchHint; // src: XBOX_RETAIL_PDB 0x83091930 (old: DAT_011f607c)
 
 // @fnv 0x00aa1d40
 // src: COMMUNITY 0x00aa1d40
 unsigned char __cdecl NiBinaryStream_GetEndianMatchHint()
 {
-    return DAT_011f607c;
+    return NiBinaryStream_ms_bEndianMatchHint;
 }
 
 
 extern void* __cdecl _DeallocateAlias(void*);
 extern MemoryManager g_memoryManager;
-extern int DAT_010a24b8;
+extern int NiBinaryStream_vftable; // src: EXE 0x010a24b8 (old: DAT_010a24b8)
 
-// Sets the vtable pointer to DAT_010a24b8 and, if fFree has bit 0 set, deallocates this via g_memoryManager, returning this.
+// Sets the vtable pointer to NiBinaryStream_vftable and, if fFree has bit 0 set, deallocates this via g_memoryManager, returning this.
 // @fnv 0x00aa1db0
 void* __thiscall NiBinaryStream::Destroy(unsigned int fFree)
 {
-    *reinterpret_cast<void**>(this) = &DAT_010a24b8;
+    *reinterpret_cast<void**>(this) = &NiBinaryStream_vftable;
     if (fFree & 1)
     {
         g_memoryManager.Deallocate(this);

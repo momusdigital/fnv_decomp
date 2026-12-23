@@ -12,7 +12,7 @@ char const* __thiscall MorphName::GetMorphName()
     return reinterpret_cast<MorphName*>(reinterpret_cast<char*>(this) + 0xc)->std_string_debug_c_str();
 }
 
-struct FUN_00aca1e0
+struct ExtraDataList_View401 // src: XBOX_DEBUG_PDB 0x824c8788 (old: FUN_00aca1e0)
 {
     void* __thiscall GetPointer();
 };
@@ -20,7 +20,7 @@ struct FUN_00aca1e0
 // pdb: ExtraDataList::GetPointer | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb params: aeType
 // pdb locals: pextra
-void* __thiscall FUN_00aca1e0::GetPointer()
+void* __thiscall ExtraDataList_View401::GetPointer()
 {
     struct X
     {

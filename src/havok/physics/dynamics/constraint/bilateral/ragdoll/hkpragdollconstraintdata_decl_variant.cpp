@@ -19,18 +19,18 @@ struct FUN_00cde9b0_cls
 {
     char* FUN_00cde9b0(int a);
 };
-extern int DAT_010cb71c;
-extern int _DAT_0102e388;
-struct DDCC60World
+extern int hkpRagdollConstraintData_vftable; // src: EXE 0x010cb71c (old: DAT_010cb71c)
+extern int hkBaseObject_vftable_View; // src: EXE 0x0102e388 (old: _DAT_0102e388)
+struct hkpPhysicsContext_View5 // src: XBOX_RETAIL_PDB 0x829ac558 (old: DDCC60World)
 {
     void __thiscall removeReference(void);
 };
-struct FUN_00cdf1f0
+struct hkpRagdollConstraintData_Destructor
 {
     void* m_ppVirtualMethodTable;          // +0x00
     char pad[0xdc];          // +0x04 .. +0xdf
-    DDCC60World* m_refs[3];  // +0xe0
-    ~FUN_00cdf1f0();
+    hkpPhysicsContext_View5* m_refs[3];  // +0xe0
+    ~hkpRagdollConstraintData_Destructor();
 };
 struct FUN_00cde970_cls
 {
@@ -174,18 +174,18 @@ struct FnvCpu_FUN_00cdf530_CpuAllocatorHolder
     FnvCpu_FUN_00cdf530_CpuAllocator* allocator;
 };
 FnvCpu_FUN_00cdf530_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00cdf530_CpuObject
+struct hkpRagdollConstraintData_View10 // src: XBOX_RETAIL_PDB 0x829b96e8 (old: FnvCpu_FUN_00cdf530_CpuObject)
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00cdf1f0();
-    FnvCpu_FUN_00cdf530_CpuObject* FUN_00cdf530(unsigned int flags);
+    void hkpRagdollConstraintData_Destructor();
+    hkpRagdollConstraintData_View10* FUN_00cdf530(unsigned int flags);
 };
 
 // @fnv 0x00cdf090
-// src: HAVOK_LIB 0x00cdf090
+// src: XBOX_RETAIL_PDB 0x829b9520 (was HAVOK_LIB)
 // pdb: hkpRagdollConstraintData::isValid | hkpRagdollConstraintData.obj | retail, vtable slot, high
-hkBool hkpRagdollConstraintData::isValid_00cdf090() const
+hkBool hkpRagdollConstraintData::isValid() const
 {
     hkBool valid = true;
     valid = valid && m_kBridgeAtoms.m_kTransforms.m_transformA.m_rotation.IsOrthonormal(0.001f);

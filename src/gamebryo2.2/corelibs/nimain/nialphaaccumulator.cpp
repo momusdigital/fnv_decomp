@@ -70,7 +70,7 @@ DummyObj* __fastcall InitFromGlobals(DummyObj* pThis)
     return pThis;
 }
 
-struct FUN_00a43350_shell
+struct BSTreadTransfInterpolator_View // src: XBOX_DEBUG_PDB 0x838963a0 (old: FUN_00a43350_shell)
 {
     unsigned int BSTreadTransfInterpolator_GetKeyContent(unsigned short usChannel);
 };
@@ -78,20 +78,20 @@ struct FUN_00a43350_shell
 // src: XBOX_PDB 0x00a43350
 // pdb: BSTreadTransfInterpolator::GetKeyContent | BSTreadTransfInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
-unsigned int FUN_00a43350_shell::BSTreadTransfInterpolator_GetKeyContent(unsigned short usChannel)
+unsigned int BSTreadTransfInterpolator_View::BSTreadTransfInterpolator_GetKeyContent(unsigned short usChannel)
 {
     return usChannel ? 6 : 0;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     char c;
 };
-extern GlobalObjectO2_00a7b610 BSTreadTransfInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3ed8 (old: g_011f3ed8)
+extern NiRTTI_View3 BSTreadTransfInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3ed8 (old: g_011f3ed8)
 // Returns the address of the global object g_011f3ed8.
 // @fnv 0x00a43360
 // src: COMMUNITY 0x00a43360
-GlobalObjectO2_00a7b610* __cdecl BSTreadTransfInterpolator_GetRTTI()
+NiRTTI_View3* __cdecl BSTreadTransfInterpolator_GetRTTI()
 {
     return &BSTreadTransfInterpolator_ms_RTTI;
 }
@@ -142,11 +142,11 @@ struct FUN_00a43450_link
     char pad[0x40];
     FUN_00a43450_fs kName;
 };
-struct FUN_00aa0ad0_base
+struct BSPackedAdditionalGeometryData_View5 // src: XBOX_DEBUG_PDB 0x8395a690 (old: FUN_00aa0ad0_base)
 {
     bool BSPackedAdditionalGeometryData_RegisterStreamables(FUN_00a43450_stream* arStream);
 };
-struct FUN_00a43450_shell : FUN_00aa0ad0_base
+struct BSTreadTransfInterpolator_View2 : BSPackedAdditionalGeometryData_View5 // src: XBOX_RETAIL_PDB 0x82bac470 (old: FUN_00a43450_shell)
 {
     char pad[0xc - 1];
     FUN_00a43450_link* Links;
@@ -161,7 +161,7 @@ struct FUN_00a43450_shell : FUN_00aa0ad0_base
 // pdb: BSTreadTransfInterpolator::RegisterStreamables | BSTreadTransfInterpolator.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: bret, ui
-bool FUN_00a43450_shell::BSTreadTransfInterpolator_RegisterStreamables(FUN_00a43450_stream* arStream)
+bool BSTreadTransfInterpolator_View2::BSTreadTransfInterpolator_RegisterStreamables(FUN_00a43450_stream* arStream)
 {
     bool bret = BSPackedAdditionalGeometryData_RegisterStreamables(arStream);
     if (bret)
@@ -195,15 +195,15 @@ const NiRTTI* NiAlphaAccumulator::GetRTTI() const
 
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 
-struct Base0_a43370
+struct NiKeyBasedInterpolator_View2 // src: XBOX_RETAIL_PDB 0x82ba2350 (old: Base0_a43370)
 {
     virtual void v0();
     int unk04;
     int unk08;
-    Base0_a43370() throw();
+    NiKeyBasedInterpolator_View2() throw();
 };
 
-struct Base1_a43370 : Base0_a43370
+struct Base1_a43370 : NiKeyBasedInterpolator_View2
 {
     int unk0c;
     int unk10;
@@ -221,10 +221,10 @@ struct Ptr_a43370
     {}
 };
 
-struct Derived_a43370 : Base1_a43370
+struct BSTreadTransfInterpolator_View3 : Base1_a43370 // src: EXE 0x010979f4 (old: Derived_a43370)
 {
     Ptr_a43370 unk20;
-    Derived_a43370() throw()
+    BSTreadTransfInterpolator_View3() throw()
     {}
     static void* __cdecl operator new(unsigned int s) throw()
     {
@@ -232,14 +232,14 @@ struct Derived_a43370 : Base1_a43370
     }
 };
 
-// Allocates and default-constructs a Derived_a43370 object via its operator new and returns the pointer.
+// Allocates and default-constructs a BSTreadTransfInterpolator_View3 object via its operator new and returns the pointer.
 // @fnv 0x00a43370
-Derived_a43370* __cdecl CreateDerivedA43370()
+BSTreadTransfInterpolator_View3* __cdecl CreateDerivedA43370()
 {
-    return new Derived_a43370();
+    return new BSTreadTransfInterpolator_View3();
 }
 
-extern int DAT_011f4748;
+extern int NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 
 struct FUN_00b58570_Class
 {
@@ -368,7 +368,7 @@ bool NiAlphaAccumulator::RegisterObject(NiGeometry* apGeometry)
 {
     FUN_00a9b850_Obj*& pObject = reinterpret_cast<FUN_00a9b850_Obj*&>(apGeometry);
     FUN_00a9b850_Prop* p = pObject->m9c;
-    int g = DAT_011f4748;
+    int g = NiRenderer_ms_pkRenderer;
     if ((p->unk18 & 1) && (!m_bObserveNoSortHint || !((unsigned char)(p->unk18w >> 13) & 1)) &&
         ((unsigned char)~(pObject->unk30 >> 6) & 1))
     {
@@ -387,18 +387,18 @@ void j_j_j_nullsub_3()
     NiKeyBasedInterpolator_LinkObject();
 }
 
-struct C8CCC0Base
+struct bhkCharacterProxy_View6 // src: XBOX_DEBUG_PDB 0x83343c00 (old: C8CCC0Base)
 {
-    bool IsEqual(const C8CCC0Base&) const;
+    bool IsEqual(const bhkCharacterProxy_View6&) const;
 };
-struct FUN_00a43340 : C8CCC0Base
+struct FUN_00a43340 : bhkCharacterProxy_View6
 {
     bool IsEqual(const FUN_00a43340&);
 };
 // @fnv 0x00a43340
 bool FUN_00a43340::IsEqual(const FUN_00a43340& apObject)
 {
-    return C8CCC0Base::IsEqual(apObject);
+    return bhkCharacterProxy_View6::IsEqual(apObject);
 }
 
 void __cdecl NiKeyBasedInterpolator_LoadBinary();
@@ -431,8 +431,8 @@ struct S00a9b570_Bound
     float m_fBoundRadius;
 };
 extern S00a9b570_Bound DAT_011f4288;
-void __cdecl _NiFree_00aa10f0(void* p);
-void* __cdecl _NiMalloc_00aa1070(unsigned int n);
+void __cdecl _NiFree_2(void* p);
+void* __cdecl _NiMalloc_2(unsigned int n);
 
 inline float S00a9b570_Dot(const S00a9b570_Pt& a, const S00a9b570_Pt& b)
 {
@@ -535,11 +535,11 @@ void NiAlphaAccumulator::Sort()
         return;
     if (m_iNumItems > m_iMaxItems)
     {
-        _NiFree_00aa10f0(m_ppkItems);
+        _NiFree_2(m_ppkItems);
         m_iMaxItems = m_iNumItems;
-        m_ppkItems = (NiGeometry**)_NiMalloc_00aa1070(m_iMaxItems * sizeof(NiGeometry*));
-        _NiFree_00aa10f0(m_pfDepths);
-        m_pfDepths = (float*)_NiMalloc_00aa1070(m_iMaxItems * sizeof(float));
+        m_ppkItems = (NiGeometry**)_NiMalloc_2(m_iMaxItems * sizeof(NiGeometry*));
+        _NiFree_2(m_pfDepths);
+        m_pfDepths = (float*)_NiMalloc_2(m_iMaxItems * sizeof(float));
     }
     ItemListNode* kPos = m_kItemsToSortAndRender->m_pkHead;
     S00a9b570_Pt kViewDir = reinterpret_cast<const S00a9b570_Cam*>(m_pkCamera)->GetWorldTranslation();
@@ -579,9 +579,9 @@ NiAlphaAccumulator::~NiAlphaAccumulator()
 
 class NiRenderer;
 namespace fnv_00a9b790 {
-extern NiRenderer* DAT_011f4748;
+extern NiRenderer* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 
-struct S00a9b790_NodeAllocator
+struct NiTPointerAllocator_View12 // src: XBOX_RETAIL_PDB 0x8221c658 (old: S00a9b790_NodeAllocator)
 {
     ItemListNode* NiGeometry_AddProperty();
 };
@@ -621,7 +621,7 @@ class S00a9b790_NiGeometry
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -637,7 +637,7 @@ class S00a9b790_NiGeometry
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -647,7 +647,7 @@ class S00a9b790_NiGeometry
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -733,7 +733,7 @@ class S00a9b790_NiVisibleArray
 
 static inline void AddTail(NiAlphaAccumulator* self, S00a9b790_NiGeometry* pkObject)
 {
-    ItemListNode* pkNode = ((S00a9b790_NodeAllocator*)&self->m_kItems.m_kItemCount)->NiGeometry_AddProperty();
+    ItemListNode* pkNode = ((NiTPointerAllocator_View12*)&self->m_kItems.m_kItemCount)->NiGeometry_AddProperty();
     pkNode->m_element = reinterpret_cast<NiGeometry*>(pkObject);
     pkNode->m_pkNext = 0;
     pkNode->m_pkPrev = self->m_kItems.m_pkTail;
@@ -756,7 +756,7 @@ void NiAlphaAccumulator::RegisterObjectArray(NiVisibleArray* array)
 {
     using namespace fnv_00a9b790;
     S00a9b790_NiVisibleArray& kArray = reinterpret_cast<S00a9b790_NiVisibleArray&>(*array);
-    ::NiRenderer* pkRenderer = fnv_00a9b790::DAT_011f4748;
+    ::NiRenderer* pkRenderer = fnv_00a9b790::NiRenderer_ms_pkRenderer;
     const unsigned int uiQuantity = kArray.GetCount();
     for (unsigned int i = 0; i < uiQuantity; i++)
     {

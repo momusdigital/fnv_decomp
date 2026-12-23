@@ -21,5 +21,5 @@ class TESFileFormVersion
 class TESFileExtra
 {
   public:
-    bool FUN_00401680();
+    bool TESFile_QEndian();
 };

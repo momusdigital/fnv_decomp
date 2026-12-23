@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define ProcessAgent ProcessAgent_fnv_00dacd50
+#define ProcessAgent processCollision
 
 // src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
@@ -123,6 +123,7 @@ static __forceinline void calcTimInfo(const hkMotionState& ms0, const hkMotionSt
 }
 
 // @fnv 0x00dacd50
+// src: XBOX_RETAIL_PDB 0x82aa5e08
 // pdb: hkpGskfAgent::processCollision | hkpGskfAgent.obj | retail, unique string literal, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: assertBuf, ostr, timInfo

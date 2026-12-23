@@ -41,10 +41,10 @@ class MoonTextureCoordinate
     MoonTextureCoordinate();
     MoonTextureCoordinate(float, float);
 };
-class FUN_00baf3c0
+class BSShaderData // src: XBOX_RETAIL_PDB 0x828d6068 (old: FUN_00baf3c0)
 {
   public:
-    FUN_00baf3c0();
+    BSShaderData();
     unsigned int shaderType;
     unsigned int unk04;
     unsigned int unk08;
@@ -96,10 +96,10 @@ class B006815c0
   public:
     float m[3][3];
     B006815c0();
-    void FUN_00524ac0(float);
+    void NiMatrix3_MakeXRotation(float);
 };
 extern void* __cdecl NiMalloc(unsigned int);
-extern "C" void __cdecl FUN_00b57e30(NiNode*, int, int);
+extern "C" void __cdecl BSShaderManager_PrepareObject(NiNode*, int, int);
 // @fnv 0x00634e20
 // pdb: Moon::Initialize | Moon.obj | retail, upstream name already matches, high
 // pdb params: apSkyRoot, apName
@@ -181,7 +181,7 @@ void Moon::Initialize(NiNode* apSkyRoot, const char* apName)
         ((NiTriShape*)spMoonMesh)->AttachProperty(alpha);
         alpha = 0;
     }
-    FUN_00baf3c0 kB;
+    BSShaderData kB;
     kB.shaderType = 6;
     kB.shadowType = 6;
     kB.BSShaderData_Convert(spMoonMesh, 1);
@@ -208,11 +208,11 @@ void Moon::Initialize(NiNode* apSkyRoot, const char* apName)
     ((NiNode*)spRoot)->AttachChildInAvailableSlot((NiAVObject*)(NiNode*)spMoonNode, true);
     {
         B006815c0 rotation;
-        rotation.FUN_00524ac0(-1.5707963705062866f);
-        ((NiTriShape*)spMoonMesh)->NiAVObject_SetTranslate_004bc1f0(0, 512, 0);
-        ((NiTriShape*)spMoonMesh)->SetRotate_0043fa80(&rotation);
-        ((NiTriShape*)spShadowMesh)->NiAVObject_SetTranslate_004bc1f0(0, 512, 0);
-        ((NiTriShape*)spShadowMesh)->SetRotate_0043fa80(&rotation);
-        FUN_00b57e30(spRoot, 0, 0);
+        rotation.NiMatrix3_MakeXRotation(-1.5707963705062866f);
+        ((NiTriShape*)spMoonMesh)->NiAVObject_SetTranslate_3(0, 512, 0);
+        ((NiTriShape*)spMoonMesh)->NiAVObject_SetRotate(&rotation);
+        ((NiTriShape*)spShadowMesh)->NiAVObject_SetTranslate_3(0, 512, 0);
+        ((NiTriShape*)spShadowMesh)->NiAVObject_SetRotate(&rotation);
+        BSShaderManager_PrepareObject(spRoot, 0, 0);
     }
 }

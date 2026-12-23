@@ -10,21 +10,21 @@
 #include "../../include/layout_support.h"
 #include "../../include/BSSimpleArray.h"
 #include "../../include/NavMeshEdgePoint.h"
-// PathPoint_blk_006a0000_od: local type (was include/PathPoint.h, which had no evidence of one real class); its methods are 0x004941c0 NiPoint3::operator/=, 0x00595c80 NiPoint3::SqrXYLength
+// NiPoint3_View141: local type (was include/PathPoint.h, which had no evidence of one real class); its methods are 0x004941c0 NiPoint3::operator/=, 0x00595c80 NiPoint3::SqrXYLength
 #include "../../include/NiPoint3.h"
 
-class PathPoint_blk_006a0000_od
+class NiPoint3_View141 // src: XBOX_DEBUG_PDB 0x825ad948 (old: PathPoint_blk_006a0000_od)
 {
 public:
     float x;
     float y;
     float z;
 
-    PathPoint_blk_006a0000_od();
-    PathPoint_blk_006a0000_od(float, float, float);
+    NiPoint3_View141();
+    NiPoint3_View141(float, float, float);
 
-    PathPoint_blk_006a0000_od operator+(const PathPoint_blk_006a0000_od& pt) const;
-    PathPoint_blk_006a0000_od operator*(float fScalar) const;
+    NiPoint3_View141 operator+(const NiPoint3_View141& pt) const;
+    NiPoint3_View141 operator*(float fScalar) const;
     void ScaleByInverse(float);
     float GetSquaredXYLength();
     NiPoint3 FastNavMeshTriLocation_GetLocation();
@@ -54,7 +54,7 @@ struct Point3Storage
 
 struct Ret559
 {
-    bool FUN_00697730();
+    bool NavMesh_IsPointInsideTriangle();
 };
 
 struct S006949d0
@@ -84,8 +84,8 @@ int FUN_006a1490_class::EvaluateValue_006a1490(int index)
     return index * 0x24 + m_iWordAt04;
 }
 
-extern int DAT_0106b3b0;
-struct GlobalObject_00869f00
+extern int BSSimpleArray_vftable_28; // src: EXE 0x0106b3b0 (old: DAT_0106b3b0)
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     int* vft;
     void __thiscall Clear(bool);
@@ -94,32 +94,32 @@ struct GlobalObject_00869f00
 // @fnv 0x006a14e0
 // src: XBOX_DEBUG_PDB 0x006a14e0
 // pdb: BSSimpleArray<NavMeshPOV *,1024>::~BSSimpleArray<NavMeshPOV *,1024> | NavMeshPOVSearch.obj | debug, call graph (shared callers), high
-void __thiscall GlobalObject_00869f00::BSSimpleArray_NavMeshPOV_1024_dtor()
+void __thiscall BSSimpleArray_View::BSSimpleArray_NavMeshPOV_1024_dtor()
 {
-    vft = &DAT_0106b3b0;
+    vft = &BSSimpleArray_vftable_28;
     Clear(true);
 }
 
-extern int DAT_0106b3d4;
-struct FUN_006a16d0_class
+extern int BSSimpleArray_vftable_29; // src: EXE 0x0106b3d4 (old: DAT_0106b3d4)
+struct BSSimpleArray_View89 // src: XBOX_DEBUG_PDB 0x828edb10 (old: FUN_006a16d0_class)
 {
     void* vtbl;
-    void FUN_006a20a0(int, int);
-    FUN_006a16d0_class* BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024_BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024();
+    void BSSimpleArray__InitialSetup_4(int, int);
+    BSSimpleArray_View89* BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024_BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024();
 };
-// Sets the vtbl to DAT_0106b3d4, calls FUN_006a20a0(0, 0), and returns this.
+// Sets the vtbl to BSSimpleArray_vftable_29, calls BSSimpleArray__InitialSetup_4(0, 0), and returns this.
 // @fnv 0x006a16d0
 // src: COMMUNITY 0x006a16d0
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024> | NavMeshPOVSearch.obj | debug, call graph, medium
-FUN_006a16d0_class* FUN_006a16d0_class::BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024_BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024()
+BSSimpleArray_View89* BSSimpleArray_View89::BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024_BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024()
 {
-    vtbl = &DAT_0106b3d4;
-    FUN_006a20a0(0, 0);
+    vtbl = &BSSimpleArray_vftable_29;
+    BSSimpleArray__InitialSetup_4(0, 0);
     return this;
 }
 
-extern int DAT_0106b3d4;
-struct FUN_006a1700_class
+extern int BSSimpleArray_vftable_29; // src: EXE 0x0106b3d4 (old: DAT_0106b3d4)
+struct BSSimpleArray_View90 // src: XBOX_RETAIL_PDB 0x82498060 (old: FUN_006a1700_class)
 {
     int* p;
     void FUN_0049faf0(int a);
@@ -128,15 +128,15 @@ struct FUN_006a1700_class
 // @fnv 0x006a1700
 // src: XBOX_RETAIL_PDB 0x006a1700
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::~BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024> | NavMeshPOVSearch.obj | retail, call graph (shared callers), high
-void FUN_006a1700_class::BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024_dtor()
+void BSSimpleArray_View90::BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024_dtor()
 {
-    p = &DAT_0106b3d4;
+    p = &BSSimpleArray_vftable_29;
     FUN_0049faf0(1);
 }
 
-extern int DAT_0106b3e8;
+extern int BSSimpleArray_vftable_30; // src: EXE 0x0106b3e8 (old: DAT_0106b3e8)
 
-struct Dummy_0061bf20
+struct BSSimpleArray_View3 // src: XBOX_DEBUG_PDB 0x828ede38 (old: Dummy_0061bf20)
 {
     void BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(int, int);
     void* BSSimpleArray_NavMeshPOVSearchNode_1024_BSSimpleArray_NavMeshPOVSearchNode_1024();
@@ -145,37 +145,37 @@ struct Dummy_0061bf20
 // @fnv 0x006a1860
 // src: COMMUNITY 0x006a1860
 // pdb: BSSimpleArray<NavMeshPOVSearchNode,1024>::BSSimpleArray<NavMeshPOVSearchNode,1024> | NavMeshPOVSearch.obj | debug, call graph, medium
-void* Dummy_0061bf20::BSSimpleArray_NavMeshPOVSearchNode_1024_BSSimpleArray_NavMeshPOVSearchNode_1024()
+void* BSSimpleArray_View3::BSSimpleArray_NavMeshPOVSearchNode_1024_BSSimpleArray_NavMeshPOVSearchNode_1024()
 {
-    *(int*)this = (int)&DAT_0106b3e8;
+    *(int*)this = (int)&BSSimpleArray_vftable_30;
     BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(0, 0);
     return this;
 }
 
-extern int DAT_0106b3fc;
+extern int BSSimpleArray_vftable_31; // src: EXE 0x0106b3fc (old: DAT_0106b3fc)
 struct S_006b3610
 {
     void BSSimpleArray_NavMeshPOVSearchLink_1024_InitialSetup(int, int);
 };
-struct FUN_006a18b0_class
+struct BSSimpleArray_View277 // src: XBOX_DEBUG_PDB 0x828edf70 (old: FUN_006a18b0_class)
 {
     int* vtable;
     S_006b3610* BSSimpleArray_NavMeshPOVSearchLink_1024_BSSimpleArray_NavMeshPOVSearchLink_1024();
 };
-// Sets the vtable pointer to DAT_0106b3fc, calls FUN_006a2130 with 0, 0, and returns this as an S_006b3610 pointer.
+// Sets the vtable pointer to BSSimpleArray_vftable_31, calls FUN_006a2130 with 0, 0, and returns this as an S_006b3610 pointer.
 // @fnv 0x006a18b0
 // src: COMMUNITY 0x006a18b0
 // pdb: BSSimpleArray<NavMeshPOVSearchLink,1024>::BSSimpleArray<NavMeshPOVSearchLink,1024> | NavMeshPOVSearch.obj | debug, call graph, medium
-S_006b3610* FUN_006a18b0_class::BSSimpleArray_NavMeshPOVSearchLink_1024_BSSimpleArray_NavMeshPOVSearchLink_1024()
+S_006b3610* BSSimpleArray_View277::BSSimpleArray_NavMeshPOVSearchLink_1024_BSSimpleArray_NavMeshPOVSearchLink_1024()
 {
-    vtable = &DAT_0106b3fc;
+    vtable = &BSSimpleArray_vftable_31;
     reinterpret_cast<S_006b3610*>(this)->BSSimpleArray_NavMeshPOVSearchLink_1024_InitialSetup(0, 0);
     return reinterpret_cast<S_006b3610*>(this);
 }
 
 namespace fnv_006a18e0 {
-extern int DAT_0106b3fc;
-struct GlobalObject_00869f00
+extern int BSSimpleArray_vftable_31; // src: EXE 0x0106b3fc (old: DAT_0106b3fc)
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     int* data;
     void Clear(bool);
@@ -184,9 +184,9 @@ struct GlobalObject_00869f00
 // @fnv 0x006a18e0
 // src: XBOX_DEBUG_PDB 0x006a18e0
 // pdb: BSSimpleArray<NavMeshPOVSearchLink,1024>::~BSSimpleArray<NavMeshPOVSearchLink,1024> | NavMeshPOVSearch.obj | debug, call graph (shared callers), high
-void GlobalObject_00869f00::BSSimpleArray_NavMeshPOVSearchLink_1024_dtor()
+void BSSimpleArray_View::BSSimpleArray_NavMeshPOVSearchLink_1024_dtor()
 {
-    this->data = &DAT_0106b3fc;
+    this->data = &BSSimpleArray_vftable_31;
     this->Clear(true);
 }
 }  // namespace fnv_006a18e0
@@ -205,14 +205,14 @@ void* __thiscall FUN_006a1900_Class::_Reallocate_Thunk(void* base, unsigned int 
     return _Reallocate(base, count << 6);
 }
 
-extern int DAT_0106b410;
+extern int BSSimpleArray_vftable_32; // src: EXE 0x0106b410 (old: DAT_0106b410)
 
 struct FUN_0049faf0
 {
     void Call(int);
 };
 
-struct FUN_006a19e0
+struct BSSimpleArray_View279 // src: XBOX_RETAIL_PDB 0x82498258 (confidence: medium) (old: FUN_006a19e0)
 {
     int m;
     void Init();
@@ -220,45 +220,45 @@ struct FUN_006a19e0
 
 // @fnv 0x006a19e0
 // pdb: BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024>::~BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024> | NavMeshPOVSearch.obj | debug, object-file run extension, low
-void FUN_006a19e0::Init()
+void BSSimpleArray_View279::Init()
 {
-    m = (int)&DAT_0106b410;
+    m = (int)&BSSimpleArray_vftable_32;
     ((FUN_0049faf0*)this)->Call(1);
 }
 
-extern "C" void* DAT_0106b424;
+extern "C" void* BSSimpleArray_vftable_33; // src: EXE 0x0106b424 (old: DAT_0106b424)
 
-struct FUN_006a1a00_class
+struct BSSimpleArray_View92 // src: XBOX_DEBUG_PDB 0x828f0e30 (old: FUN_006a1a00_class)
 {
     void* vtable;
-    void UpdateState_006a2470(int, int);
-    FUN_006a1a00_class* BSSimpleArray_RemoveIndex_1024_BSSimpleArray_RemoveIndex_1024();
+    void BSSimpleArray__InitialSetup_6(int, int);
+    BSSimpleArray_View92* BSSimpleArray_RemoveIndex_1024_BSSimpleArray_RemoveIndex_1024();
 };
 
-// Sets the vtable to DAT_0106b424, calls FUN_006a2470 with 0, 0, and returns this.
+// Sets the vtable to BSSimpleArray_vftable_33, calls FUN_006a2470 with 0, 0, and returns this.
 // @fnv 0x006a1a00
 // src: COMMUNITY 0x006a1a00
 // pdb: BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024>::_Allocate | NavMeshPOVSearch.obj | debug, object-file run extension, low
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
-FUN_006a1a00_class* FUN_006a1a00_class::BSSimpleArray_RemoveIndex_1024_BSSimpleArray_RemoveIndex_1024()
+BSSimpleArray_View92* BSSimpleArray_View92::BSSimpleArray_RemoveIndex_1024_BSSimpleArray_RemoveIndex_1024()
 {
-    vtable = &DAT_0106b424;
-    UpdateState_006a2470(0, 0);
+    vtable = &BSSimpleArray_vftable_33;
+    BSSimpleArray__InitialSetup_6(0, 0);
     return this;
 }
 
 namespace fnv_006a1a30 {
-extern int DAT_0106b424;
+extern int BSSimpleArray_vftable_33; // src: EXE 0x0106b424 (old: DAT_0106b424)
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
 
 struct FUN_006a1a30_class
 {
-    GlobalObject_00869f00* m_p;
+    BSSimpleArray_View* m_p;
     void UpdateState_006a1a30();
 };
 
@@ -268,8 +268,8 @@ struct FUN_006a1a30_class
 // pdb params: apBuffer
 void FUN_006a1a30_class::UpdateState_006a1a30()
 {
-    m_p = (GlobalObject_00869f00*)&DAT_0106b424;
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    m_p = (BSSimpleArray_View*)&BSSimpleArray_vftable_33;
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 }  // namespace fnv_006a1a30
 
@@ -311,9 +311,9 @@ void* Runtime_ForwardCall_006a1f90(unsigned int auiSize, ScrapHeapBuffer* heap)
 }
 
 namespace fnv_006a2580 {
-extern int DAT_0106b44c;
+extern int BSSimpleArray_vftable_34; // src: EXE 0x0106b44c (old: DAT_0106b44c)
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void* p;
     void Clear(bool);
@@ -324,14 +324,14 @@ struct GlobalObject_00869f00
 // src: GUESS 0x006a2580 (confidence: medium)
 // pdb: BSSimpleArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024>::_Reallocate | NavMeshPOVSearch.obj | debug, object-file run extension, low
 // pdb params: apBuffer, aiNewSizeInItem
-void GlobalObject_00869f00::ResetVirtualTableAndClear_006a2580()
+void BSSimpleArray_View::ResetVirtualTableAndClear_006a2580()
 {
-    p = &DAT_0106b44c;
+    p = &BSSimpleArray_vftable_34;
     Clear(true);
 }
 }  // namespace fnv_006a2580
 
-extern int DAT_0106b44c;
+extern int BSSimpleArray_vftable_34; // src: EXE 0x0106b44c (old: DAT_0106b44c)
 
 struct AX
 {
@@ -346,12 +346,12 @@ struct AX
 // pdb locals: pnewBuffer
 AX* AX::BSSimpleArray_AStarNode_NavMeshPOVSearchNode_NavMeshPOVSearchLink_1024_BSSimpleArray_AStarNode_NavMeshPOVSearchNode_NavMeshPOVSearchLink_1024()
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_0106b44c);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&BSSimpleArray_vftable_34);
     this->BSSimpleArray_float_1024_InitialSetup(0, 0);
     return this;
 }
 
-extern int DAT_0106b460;
+extern int BSSimpleArray_vftable_35; // src: EXE 0x0106b460 (old: DAT_0106b460)
 struct FUN_006dc440_class
 {
     void BSSimpleArray_NavMeshTriHandle_1024_InitialSetup(int, int);
@@ -363,7 +363,7 @@ struct FUN_006dc440_class
 // pdb params: apBuffer
 FUN_006dc440_class* FUN_006dc440_class::BSSimpleArray_FastNavMeshVertHandle_1024_BSSimpleArray_FastNavMeshVertHandle_1024()
 {
-    *(int*)this = (int)&DAT_0106b460;
+    *(int*)this = (int)&BSSimpleArray_vftable_35;
     this->BSSimpleArray_NavMeshTriHandle_1024_InitialSetup(0, 0);
     return this;
 }
@@ -382,14 +382,14 @@ void* __thiscall FUN_006a28b0_Class::BSSimpleArray_Resize8BytesMembers(int m, in
     return Reallocate((void*)m, n * 8);
 }
 
-extern int DAT_0106b52c;
+extern int NiTMap_vftable_26; // src: EXE 0x0106b52c (old: DAT_0106b52c)
 struct FUN_006a6290_class
 {
     void NiTMapBase_DFALL_NiTMapItem_NavMesh_NiPointer_NiNode_NavMesh_NiPointer_NiNode_NiTMapBase_DFALL_NiTMapItem_NavMesh_NiPointer_NiNode_NavMesh_NiPointer_NiNode(int a);
     void* vfn;
     FUN_006a6290_class* NiTMap_NavMesh_NiPointer_NiNode_NiTMap(int a);
 };
-// Calls FUN_006a6370 with the argument, sets vfn to DAT_0106b52c, and returns this.
+// Calls FUN_006a6370 with the argument, sets vfn to NiTMap_vftable_26, and returns this.
 // @fnv 0x006a6290
 // src: EXE 0x006a6290
 // pdb: NiTMap<NavMesh *,NiPointer<NiNode> >::NiTMap<NavMesh *,NiPointer<NiNode> > | NavMeshRender.obj | debug, object-file run extension, low
@@ -397,7 +397,7 @@ struct FUN_006a6290_class
 FUN_006a6290_class* FUN_006a6290_class::NiTMap_NavMesh_NiPointer_NiNode_NiTMap(int a)
 {
     NiTMapBase_DFALL_NiTMapItem_NavMesh_NiPointer_NiNode_NavMesh_NiPointer_NiNode_NiTMapBase_DFALL_NiTMapItem_NavMesh_NiPointer_NiNode_NavMesh_NiPointer_NiNode(a);
-    vfn = &DAT_0106b52c;
+    vfn = &NiTMap_vftable_26;
     return this;
 }
 
@@ -420,7 +420,7 @@ FUN_006a62c0_class* FUN_006a62c0_class::NiTMap_TESObjectCELL_NiPointer_NiNode_Ni
     return this;
 }
 
-struct Dummy0042f800
+struct BSSimpleArray_View6 // src: XBOX_DEBUG_PDB 0x824e4c48 (old: Dummy0042f800)
 {
     void FUN_0042fcb0(int, int);
     void* __thiscall BSSimpleArray_NiPoint3_1024_BSSimpleArray_NiPoint3_1024(int aiInitialSize);
@@ -432,7 +432,7 @@ extern int DAT_010159d4;
 // src: XBOX_PDB 0x006a65e0
 // pdb: BSSimpleArray<NiPoint3,1024>::BSSimpleArray<NiPoint3,1024> | NavMeshRender.obj | retail, call graph (shared callers), high
 // pdb params: aiInitialSize
-void* __thiscall Dummy0042f800::BSSimpleArray_NiPoint3_1024_BSSimpleArray_NiPoint3_1024(int aiInitialSize)
+void* __thiscall BSSimpleArray_View6::BSSimpleArray_NiPoint3_1024_BSSimpleArray_NiPoint3_1024(int aiInitialSize)
 {
     *(int**)this = &DAT_010159d4;
     FUN_0042fcb0(aiInitialSize, aiInitialSize);
@@ -440,7 +440,7 @@ void* __thiscall Dummy0042f800::BSSimpleArray_NiPoint3_1024_BSSimpleArray_NiPoin
 }
 
 namespace fnv_006a6640 {
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     const char* m_p;
     void Clear(bool);
@@ -450,44 +450,44 @@ struct GlobalObject_00869f00
 // @fnv 0x006a6640
 // src: XBOX_DEBUG_PDB 0x006a6640
 // pdb: BSSimpleArray<NiColorA,1024>::~BSSimpleArray<NiColorA,1024> | NavMeshRender.obj | debug, call graph (shared callers), high
-void GlobalObject_00869f00::BSSimpleArray_NiColorA_1024_dtor()
+void BSSimpleArray_View::BSSimpleArray_NiColorA_1024_dtor()
 {
     m_p = "Phj";
     Clear(true);
 }
 }  // namespace fnv_006a6640
 
-extern int DAT_0106b5c0;
+extern int BSSimpleArray_vftable_36; // src: EXE 0x0106b5c0 (old: DAT_0106b5c0)
 struct S006d0420
 {
     void BSSimpleArray_char_1024_InitialSetup(int, int);
     S006d0420* BSSimpleArray_unsigned_char_1024_BSSimpleArray_unsigned_char_1024(int a);
 };
-// Stores the address of DAT_0106b5c0 into this object, calls FUN_0069b940 with a twice, and returns this.
+// Stores the address of BSSimpleArray_vftable_36 into this object, calls FUN_0069b940 with a twice, and returns this.
 // @fnv 0x006a67a0
 // src: COMMUNITY 0x006a67a0
 S006d0420* S006d0420::BSSimpleArray_unsigned_char_1024_BSSimpleArray_unsigned_char_1024(int a)
 {
-    *(int*)this = (int)&DAT_0106b5c0;
+    *(int*)this = (int)&BSSimpleArray_vftable_36;
     BSSimpleArray_char_1024_InitialSetup(a, a);
     return this;
 }
 
 namespace fnv_006a67d0 {
-extern int DAT_0106b5c0;
+extern int BSSimpleArray_vftable_36; // src: EXE 0x0106b5c0 (old: DAT_0106b5c0)
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
-    void SetVtableAndProcessState_006a67d0();
+    void BSSimpleArray_Destructor_14();
 };
 
 // @fnv 0x006a67d0
-// src: GUESS 0x006a67d0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x828fb7e8
 // pdb: BSSimpleArray<unsigned char,1024>::~BSSimpleArray<unsigned char,1024> | NavMeshRender.obj | debug, call graph (shared callers), medium
-void GlobalObject_00869f00::SetVtableAndProcessState_006a67d0()
+void BSSimpleArray_View::BSSimpleArray_Destructor_14()
 {
-    *reinterpret_cast<void**>(this) = &DAT_0106b5c0;
+    *reinterpret_cast<void**>(this) = &BSSimpleArray_vftable_36;
     Clear(true);
 }
 }  // namespace fnv_006a67d0
@@ -506,25 +506,25 @@ void FUN_006a68b0_Class::ForwardCall_006a68b0()
 }
 
 namespace fnv_006a85b0 {
-extern int DAT_0106b688;
+extern int BSSimpleArray_vftable_38; // src: EXE 0x0106b688 (old: DAT_0106b688)
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
 
-struct FUN_006a85b0_Class
+struct BSSimpleArray_View288 // src: XBOX_DEBUG_PDB 0x82900740 (old: FUN_006a85b0_Class)
 {
-    void SetVtableAndProcessState_006a85b0();
+    void BSSimpleArray_Destructor_15();
 };
 
 // @fnv 0x006a85b0
-// src: GUESS 0x006a85b0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82900740
 // pdb: BSSimpleArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::~BSSimpleArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024> | NavMeshSearch.obj | debug, call graph (shared callers), medium
-void FUN_006a85b0_Class::SetVtableAndProcessState_006a85b0()
+void BSSimpleArray_View288::BSSimpleArray_Destructor_15()
 {
-    *(int*)this = (int)&DAT_0106b688;
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    *(int*)this = (int)&BSSimpleArray_vftable_38;
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 }  // namespace fnv_006a85b0
 
@@ -533,7 +533,7 @@ struct AX
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
-extern int DAT_0106b688;
+extern int BSSimpleArray_vftable_38; // src: EXE 0x0106b688 (old: DAT_0106b688)
 struct FUN_006a8a00 : AX
 {
     AX* Init();
@@ -542,46 +542,46 @@ struct FUN_006a8a00 : AX
 // pdb: BSSimpleArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::BSSimpleArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024> | NavMeshSearch.obj | debug, object-file run extension, low
 AX* FUN_006a8a00::Init()
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_0106b688);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&BSSimpleArray_vftable_38);
     BSSimpleArray_float_1024_InitialSetup(0, 0);
     return this;
 }
 }  // namespace fnv_006a8a00
 
-struct FUN_006a9520_Class
+struct PathingLocation_View7 // src: XBOX_DEBUG_PDB 0x829033c8 (old: FUN_006a9520_Class)
 {
     bool PathingLocation_QUnused();
 };
 
 // @fnv 0x006a9520
 // src: XBOX_PDB 0x006a9520
-bool FUN_006a9520_Class::PathingLocation_QUnused()
+bool PathingLocation_View7::PathingLocation_QUnused()
 {
     return (reinterpret_cast<const unsigned char*>(this)[0x26] & 2) > 0;
 }
 
-struct FUN_006a9560_Class
+struct PathingRequest_View6 // src: XBOX_DEBUG_PDB 0x82903410 (confidence: medium) (old: FUN_006a9560_Class)
 {
     unsigned char GetByteAtOffset9B() const;
 };
 
 // @fnv 0x006a9560
-unsigned char FUN_006a9560_Class::GetByteAtOffset9B() const
+unsigned char PathingRequest_View6::GetByteAtOffset9B() const
 {
     return ((const unsigned char*)this)[0x9b];
 }
 
 namespace fnv_006b42a0 {
 extern int DAT_0106ba94;
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
-    void ResetVirtualTableAndClear_006b42a0();
+    void BSSimpleArray_Destructor_18();
 };
 // @fnv 0x006b42a0
-// src: GUESS 0x006b42a0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82915718
 // pdb: BSSimpleArray<AStarNode<PathSmootherPOVNode,PathSmootherPOVLink> *,1024>::~BSSimpleArray<AStarNode<PathSmootherPOVNode,PathSmootherPOVLink> *,1024> | PathSmootherPOV.obj | debug, call graph (shared callers), medium
-void GlobalObject_00869f00::ResetVirtualTableAndClear_006b42a0()
+void BSSimpleArray_View::BSSimpleArray_Destructor_18()
 {
     *reinterpret_cast<int*>(this) = (int)&DAT_0106ba94;
     Clear(true);
@@ -596,11 +596,11 @@ struct AX
 extern int DAT_0106ba94;
 struct FUN_006b4670_class
 {
-    AX* SetVtableAndProcessState_006b4670();
+    AX* BSSimpleArray_Constructor_7();
 };
 // @fnv 0x006b4670
-// src: GUESS 0x006b4670 (confidence: low)
-AX* FUN_006b4670_class::SetVtableAndProcessState_006b4670()
+// src: GUESS 0x006b4670 (confidence: high)
+AX* FUN_006b4670_class::BSSimpleArray_Constructor_7()
 {
     *(int*)this = (int)&DAT_0106ba94;
     ((AX*)this)->BSSimpleArray_float_1024_InitialSetup(0, 0);
@@ -662,7 +662,7 @@ void FUN_006bb510_shell::AddToPoints(Point3Storage* apPoint)
     b += *apPoint;
 }
 
-struct FUN_006bec20_Class
+struct NavMeshObstacleCutter_View2 // src: XBOX_DEBUG_PDB 0x8292b220 (old: FUN_006bec20_Class)
 {
     void* m_p;
     void* __thiscall RebuildTriangleList();
@@ -672,9 +672,9 @@ struct FUN_006bec20_Class
 // @fnv 0x006bec20
 // src: COMMUNITY 0x006bec20
 // pdb: NavMeshObstacleCutter::UpdateCoverArray | NavMeshObstacleCutter.obj | debug, upstream name already matches, high
-void* FUN_006bec20_Class::NavMeshObstacleCutter_UpdateCoverArray()
+void* NavMeshObstacleCutter_View2::NavMeshObstacleCutter_UpdateCoverArray()
 {
-    return reinterpret_cast<FUN_006bec20_Class*>(m_p)->RebuildTriangleList();
+    return reinterpret_cast<NavMeshObstacleCutter_View2*>(m_p)->RebuildTriangleList();
 }
 
 struct FUN_006bf670_Class
@@ -694,18 +694,18 @@ int* FUN_006bf670_Class::GetElementAddress_006bf670(int aiIndex)
 namespace fnv_006bf690 {
 extern int DAT_0106c2e8;
 
-struct Dummy_0061bf20
+struct BSSimpleArray_View3 // src: XBOX_DEBUG_PDB 0x828ede38 (old: Dummy_0061bf20)
 {
     void* vtbl;
     void BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(int, int);
-    Dummy_0061bf20* InitWithVtbl(int a, int b);
+    BSSimpleArray_View3* InitWithVtbl(int a, int b);
 };
 
 // Sets the object's vtbl to DAT_0106c2e8, calls FUN_006b3f40 with a and b, and returns this.
 // @fnv 0x006bf690
 // pdb: BSSimpleArray<BoundsTriangleInfo,1024>::BSSimpleArray<BoundsTriangleInfo,1024> | NavMeshObstacleCutter.obj | debug, call graph, medium
 // pdb params: aiReserveSize, aiInitialSize
-Dummy_0061bf20* __thiscall Dummy_0061bf20::InitWithVtbl(int aiArg1, int aiArg2)
+BSSimpleArray_View3* __thiscall BSSimpleArray_View3::InitWithVtbl(int aiArg1, int aiArg2)
 {
     vtbl = &DAT_0106c2e8;
     BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(aiArg1, aiArg2);
@@ -715,17 +715,17 @@ Dummy_0061bf20* __thiscall Dummy_0061bf20::InitWithVtbl(int aiArg1, int aiArg2)
 
 namespace fnv_006bf6c0 {
 extern int DAT_0106c2e8;
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
     void BSSimpleArray_BoundsTriangleInfo_1024_dtor();
 };
-void GlobalObject_00869f00::Clear(bool b)
+void BSSimpleArray_View::Clear(bool b)
 {}
 // @fnv 0x006bf6c0
 // src: XBOX_DEBUG_PDB 0x006bf6c0
 // pdb: BSSimpleArray<BoundsTriangleInfo,1024>::~BSSimpleArray<BoundsTriangleInfo,1024> | NavMeshObstacleCutter.obj | debug, call graph (shared callers), high
-void GlobalObject_00869f00::BSSimpleArray_BoundsTriangleInfo_1024_dtor()
+void BSSimpleArray_View::BSSimpleArray_BoundsTriangleInfo_1024_dtor()
 {
     *(int*)this = (int)&DAT_0106c2e8;
     Clear(true);
@@ -735,7 +735,7 @@ void GlobalObject_00869f00::BSSimpleArray_BoundsTriangleInfo_1024_dtor()
 namespace fnv_006bf710 {
 extern int DAT_0106c2fc;
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
     void BSSimpleArray_PortalEdgeSwap_1024_dtor();
@@ -744,7 +744,7 @@ struct GlobalObject_00869f00
 // @fnv 0x006bf710
 // src: XBOX_DEBUG_PDB 0x006bf710
 // pdb: BSSimpleArray<PortalEdgeSwap,1024>::~BSSimpleArray<PortalEdgeSwap,1024> | NavMeshObstacleCutter.obj | debug, call graph (shared callers), high
-void GlobalObject_00869f00::BSSimpleArray_PortalEdgeSwap_1024_dtor()
+void BSSimpleArray_View::BSSimpleArray_PortalEdgeSwap_1024_dtor()
 {
     *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_0106c2fc);
     Clear(true);
@@ -782,30 +782,30 @@ void* __thiscall FUN_006bf7b0_Class::Reallocate_Thunk(int n, int m)
 namespace fnv_006bfab0 {
 extern int DAT_0106c34c;
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
-    void SetVtableAndProcessState_006bfab0();
+    void BSSimpleArray_Destructor_20();
 };
 
 // @fnv 0x006bfab0
-// src: GUESS 0x006bfab0 (confidence: low)
-void GlobalObject_00869f00::SetVtableAndProcessState_006bfab0()
+// src: XBOX_DEBUG_PDB 0x8292d4e8 (confidence: medium)
+void BSSimpleArray_View::BSSimpleArray_Destructor_20()
 {
     *(int**)((char*)this + 0) = (int*)&DAT_0106c34c;
     Clear(true);
 }
 }  // namespace fnv_006bfab0
 
-struct FUN_006bfb90_class
+struct NavMeshEdgeHandle_View // src: XBOX_DEBUG_PDB 0x8292d7b8 (confidence: medium) (old: FUN_006bfb90_class)
 {
-    void __thiscall AreValuesEqual_006bfb90(int);
+    void __thiscall OperatorEquals(int);
 };
 
 // @fnv 0x006bfb70
-void CallWithInt(FUN_006bfb90_class* pObject, int iValue)
+void CallWithInt(NavMeshEdgeHandle_View* pObject, int iValue)
 {
-    pObject->AreValuesEqual_006bfb90(iValue);
+    pObject->OperatorEquals(iValue);
 }
 
 namespace fnv_006bff00 {
@@ -838,7 +838,7 @@ template <> NavMeshSceneNodeMapBase::~NiTMapBase()
 
 extern void NiFreeAlias(void*);
 extern int DAT_0106c194;
-struct FUN_006b8030_class
+struct NiTMapBase_View45 // src: XBOX_DEBUG_PDB 0x8291cfc0 (old: FUN_006b8030_class)
 {
     void __thiscall RemoveAll();
     void __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_NavMeshInfo_dtor();
@@ -846,7 +846,7 @@ struct FUN_006b8030_class
 // @fnv 0x006b8030
 // src: XBOX_DEBUG_PDB 0x006b8030
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,NavMeshInfo *>::~NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,NavMeshInfo *> | NavMeshInfoMap.obj | debug, call graph (shared callers), high
-void __thiscall FUN_006b8030_class::NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_NavMeshInfo_dtor()
+void __thiscall NiTMapBase_View45::NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_NavMeshInfo_dtor()
 {
     *reinterpret_cast<int**>(this) = &DAT_0106c194;
     RemoveAll();
@@ -856,7 +856,7 @@ void __thiscall FUN_006b8030_class::NiTMapBase_NiTPointerAllocator_unsigned_int_
 void NiFreeAlias(void*);
 extern int DAT_0106c1b4;
 
-struct FUN_006b8130 : NiTPointerMap<int, int>
+struct NiTMapBase_View168 : NiTPointerMap<int, int> // src: XBOX_DEBUG_PDB 0x8291d970 (old: FUN_006b8130)
 {
     void NiTMapBase_DFALL_NiTMapItem_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_dtor();
 };
@@ -864,7 +864,7 @@ struct FUN_006b8130 : NiTPointerMap<int, int>
 // @fnv 0x006b8130
 // src: XBOX_DEBUG_PDB 0x006b8130
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *> >,unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *>::~NiTMapBase<DFALL<NiTMapItem<unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *> >,unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *> | NavMeshInfoMap.obj | debug, call graph (shared callers), high
-void FUN_006b8130::NiTMapBase_DFALL_NiTMapItem_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_dtor()
+void NiTMapBase_View168::NiTMapBase_DFALL_NiTMapItem_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_dtor()
 {
     *reinterpret_cast<int**>(this) = &DAT_0106c1b4;
     RemoveAll();
@@ -875,7 +875,7 @@ namespace fnv_006b8250 {
 extern void* DAT_0106c1d4;
 extern "C" void NiFreeAlias(void*);
 
-struct FUN_006b8250
+struct NiTMapBase_View46 // src: XBOX_DEBUG_PDB 0x8291e2f8 (old: FUN_006b8250)
 {
     void* m_vt;
     int m_kPointA;
@@ -885,7 +885,7 @@ struct FUN_006b8250
 };
 
 // @fnv 0x006b8250
-void FUN_006b8250::Init()
+void NiTMapBase_View46::Init()
 {
     m_vt = &DAT_0106c1d4;
     RemoveAll();
@@ -911,31 +911,32 @@ Point3Storage& FUN_006a0520_class::MultiplyXYComponents(const Point3Storage& o)
 }
 
 void __cdecl Object_Equals_Thunk();
-struct S006a1460
+struct BSSimpleArray_View201 // src: XBOX_DEBUG_PDB 0x828ed0e8 (old: S006a1460)
 {
     int __thiscall FindMatchingEntry(int a, int b, void(__cdecl* c)());
-    bool __thiscall ProcessAndTransformResult_006a1460(int a);
+    bool __thiscall BSSimpleArray_IsInArray(int a);
 };
 // @fnv 0x006a1460
-// src: GUESS 0x006a1460 (confidence: low)
-bool __thiscall S006a1460::ProcessAndTransformResult_006a1460(int a)
+// src: XBOX_DEBUG_PDB 0x828ed0e8
+bool __thiscall BSSimpleArray_View201::BSSimpleArray_IsInArray(int a)
 {
     return FindMatchingEntry(a, 0, Object_Equals_Thunk) != -1;
 }
 
-struct FUN_006a19b0
+struct BSSimpleArray_View91 // src: XBOX_DEBUG_PDB 0x828ee328 (old: FUN_006a19b0)
 {
     int* m_iWordAt00;
-    void __thiscall UpdateState_006a2310(int, int);
-    FUN_006a19b0(int);
+    void __thiscall BSSimpleArray__InitialSetup_5(int, int);
+    BSSimpleArray_View91(int);
 };
 // @fnv 0x006a19b0
+// src: XBOX_DEBUG_PDB 0x828ee328
 // pdb: BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024>::BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024> | NavMeshPOVSearch.obj | debug, object-file run extension, low
 // pdb params: aiInitialSize
-FUN_006a19b0::FUN_006a19b0(int aiValue)
+BSSimpleArray_View91::BSSimpleArray_View91(int aiValue)
 {
-    m_iWordAt00 = &DAT_0106b410;
-    UpdateState_006a2310(aiValue, aiValue);
+    m_iWordAt00 = &BSSimpleArray_vftable_32;
+    BSSimpleArray__InitialSetup_5(aiValue, aiValue);
 }
 
 struct FUN_006a1aa0_class
@@ -978,65 +979,69 @@ bool __thiscall T006a1b20::MatchesPair(int* aiPair)
 }
 
 void __cdecl _Deallocate(void* p);
-struct C_006a1ba0
+struct BSSimpleArray_View223 // src: XBOX_RETAIL_PDB 0x824982c8 (old: C_006a1ba0)
 {
-    void* __thiscall FUN_006a1ba0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_006a14e0 on this, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x006a1ba0
+// src: XBOX_RETAIL_PDB 0x824982c8
 // pdb: BSSimpleArray<NavMeshPOV *,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* __thiscall C_006a1ba0::FUN_006a1ba0(unsigned int flags)
+void* __thiscall BSSimpleArray_View223::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((GlobalObject_00869f00*)this)->BSSimpleArray_NavMeshPOV_1024_dtor();
+    ((BSSimpleArray_View*)this)->BSSimpleArray_NavMeshPOV_1024_dtor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_006a1bd0_class
+struct AStarSearch_View4 // src: XBOX_DEBUG_PDB 0x828ed630 (old: FUN_006a1bd0_class)
 {
-    void __thiscall FUN_006a15b0();
-    void* FUN_006a1bd0(unsigned int flags);
+    void __thiscall AStarSearch_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x006a1bd0
+// src: XBOX_RETAIL_PDB 0x82497908
 // pdb: AStarSearch<NavMeshPOVSearchNode,NavMeshPOVSearchLink>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* FUN_006a1bd0_class::FUN_006a1bd0(unsigned int flags)
+void* AStarSearch_View4::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006a15b0();
+    AStarSearch_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_006a1c00_class
+struct BSSimpleArray_View281 // src: XBOX_RETAIL_PDB 0x82498330 (old: FUN_006a1c00_class)
 {
-    void* __thiscall FUN_006a1c00(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 // Calls FUN_006a1700 on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006a1c00
+// src: XBOX_RETAIL_PDB 0x82498330
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* __thiscall FUN_006a1c00_class::FUN_006a1c00(unsigned int flags)
+void* __thiscall BSSimpleArray_View281::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_006a1700_class*)this)->BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024_dtor();
+    ((BSSimpleArray_View90*)this)->BSSimpleArray_BSSimpleArray_NavMeshPOV_1024_1024_dtor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_006a1890_class
+struct BSSimpleArray_View276 // src: XBOX_DEBUG_PDB 0x828ede80 (old: FUN_006a1890_class)
 {
     void __thiscall BSSimpleArray_NavMeshPOVSearchNode_1024_dtor();
 };
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_006a1c30_class : FUN_006a1890_class
+struct BSSimpleArray_View282 : BSSimpleArray_View276 // src: XBOX_RETAIL_PDB 0x82498388 (old: FUN_006a1c30_class)
 {
-    void* __thiscall FUN_006a1c30(unsigned int flags);
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_30(unsigned int flags);
 };
 // @fnv 0x006a1c30
+// src: XBOX_RETAIL_PDB 0x82498388
 // pdb: BSSimpleArray<NavMeshPOVSearchNode,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* __thiscall FUN_006a1c30_class::FUN_006a1c30(unsigned int flags)
+void* __thiscall BSSimpleArray_View282::BSSimpleArray_ScalarDeletingDestructor_30(unsigned int flags)
 {
     BSSimpleArray_NavMeshPOVSearchNode_1024_dtor();
     if (flags & 1)
@@ -1051,15 +1056,16 @@ struct FUN_006a18e0_Class
     void __thiscall ResetVirtualTableAndClear_006a18e0();
 };
 
-struct FUN_006a1c60_Class
+struct BSSimpleArray_View93 // src: XBOX_DEBUG_PDB 0x828edfb8 (old: FUN_006a1c60_Class)
 {
     void __thiscall BSSimpleArray_NavMeshPOVSearchLink_1024_dtor();
-    void* __thiscall FUN_006a1c60(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x006a1c60
+// src: XBOX_RETAIL_PDB 0x824983f0
 // pdb: BSSimpleArray<NavMeshPOVSearchLink,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* __thiscall FUN_006a1c60_Class::FUN_006a1c60(unsigned int flags)
+void* __thiscall BSSimpleArray_View93::ScalarDeletingDestructor(unsigned int flags)
 {
     BSSimpleArray_NavMeshPOVSearchLink_1024_dtor();
     if (flags & 1)
@@ -1067,13 +1073,14 @@ void* __thiscall FUN_006a1c60_Class::FUN_006a1c60(unsigned int flags)
     return this;
 }
 
-struct FUN_006a19e0_Class : public FUN_006a19e0
+struct BSSimpleArray_View280 : public BSSimpleArray_View279 // src: XBOX_RETAIL_PDB 0x82498458 (old: FUN_006a19e0_Class)
 {
-    void* __thiscall FUN_006a1c90(unsigned int flags);
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_32(unsigned int flags);
 };
 // @fnv 0x006a1c90
+// src: XBOX_RETAIL_PDB 0x82498458
 // pdb: BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* __thiscall FUN_006a19e0_Class::FUN_006a1c90(unsigned int flags)
+void* __thiscall BSSimpleArray_View280::BSSimpleArray_ScalarDeletingDestructor_32(unsigned int flags)
 {
     Init();
     if (flags & 1)
@@ -1082,15 +1089,16 @@ void* __thiscall FUN_006a19e0_Class::FUN_006a1c90(unsigned int flags)
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_006a1cc0_class
+struct BSSimpleArray_View94 // src: XBOX_RETAIL_PDB 0x82498518 (old: FUN_006a1cc0_class)
 {
     void __thiscall UpdateState_006a1a30();
-    void* __thiscall FUN_006a1cc0(unsigned int a);
+    void* __thiscall ScalarDeletingDestructor(unsigned int a);
 };
 // Calls FUN_006a1a30, then deallocates this if bit 0 of a is set, and returns this.
 // @fnv 0x006a1cc0
+// src: XBOX_RETAIL_PDB 0x82498518
 // pdb: BSSimpleArray<RemoveIndex,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* __thiscall FUN_006a1cc0_class::FUN_006a1cc0(unsigned int uiFlags)
+void* __thiscall BSSimpleArray_View94::ScalarDeletingDestructor(unsigned int uiFlags)
 {
     UpdateState_006a1a30();
     if (uiFlags & 1)
@@ -1125,7 +1133,7 @@ class PathSearchNode
 };
 
 struct FUN_006a2500;
-struct FUN_006a25d0;
+struct BSScrapArray_View15;
 template <class A, class B> class AStarConnectionArrayT
 {
   public:
@@ -1136,7 +1144,7 @@ template <class A, class B> class AStarConnectionArrayT
     AStarConnectionArrayT();
     virtual ~AStarConnectionArrayT();
 };
-typedef AStarConnectionArrayT<FUN_006a2500, FUN_006a25d0> ConnectionArray;
+typedef AStarConnectionArrayT<FUN_006a2500, BSScrapArray_View15> ConnectionArray;
 
 class OpenList
 {
@@ -1181,7 +1189,7 @@ PathSearchNode* FUN_006a1cf0_shell::AStarSearch_NavMeshPOVSearchNode_NavMeshPOVS
                 pBestNode = pCurrentNode;
                 return pCurrentNode;
             }
-            ((GlobalObject_00869f00*)&kConnections)->Clear(false);
+            ((BSSimpleArray_View*)&kConnections)->Clear(false);
             GetConnections(pCurrentNode, &kConnections);
             for (unsigned int i = 0; i < ((BlkOffset08View*)&kConnections)->GetFlags(); i++)
             {
@@ -1243,49 +1251,52 @@ S_FUN_006a2440* S_FUN_006a2440::InitializeFieldsToMinusOne()
     return this;
 }
 
-struct FUN_006a2580
+struct BSSimpleArray_View97 // src: XBOX_RETAIL_PDB 0x82498580 (old: FUN_006a2580)
 {
-    virtual ~FUN_006a2580();
-    void* __thiscall FUN_006a25a0(unsigned int);
+    virtual ~BSSimpleArray_View97();
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_34(unsigned int);
 };
 void __cdecl _Deallocate(void*);
 // Runs the destructor and, when bit 0 of flags is set, deallocates this object; returns this.
 // @fnv 0x006a25a0
+// src: XBOX_RETAIL_PDB 0x82498580
 // pdb: BSSimpleArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* __thiscall FUN_006a2580::FUN_006a25a0(unsigned int flags)
+void* __thiscall BSSimpleArray_View97::BSSimpleArray_ScalarDeletingDestructor_34(unsigned int flags)
 {
-    this->FUN_006a2580::~FUN_006a2580();
+    this->BSSimpleArray_View97::~BSSimpleArray_View97();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_006a25d0
+struct BSScrapArray_View15 // src: XBOX_DEBUG_PDB 0x828f1540 (old: FUN_006a25d0)
 {
-    virtual ~FUN_006a25d0();
-    void* FUN_006a2820(unsigned int);
+    virtual ~BSScrapArray_View15();
+    void* BSScrapArray_ScalarDeletingDestructor_2(unsigned int);
 };
 // Destructs the object and, when bit 0 of flags is set, frees its memory with operator delete; returns this.
 // @fnv 0x006a2820
+// src: XBOX_RETAIL_PDB 0x82498658
 // pdb: BSScrapArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* FUN_006a25d0::FUN_006a2820(unsigned int flags)
+void* BSScrapArray_View15::BSScrapArray_ScalarDeletingDestructor_2(unsigned int flags)
 {
-    this->FUN_006a25d0::~FUN_006a25d0();
+    this->BSScrapArray_View15::~BSScrapArray_View15();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_006a28d0_class
+struct BSSimpleArray_View98 // src: XBOX_RETAIL_PDB 0x824984b0 (old: FUN_006a28d0_class)
 {
     void __thiscall SetVirtualTableAndProcessState_006a2900();
-    void* __thiscall FUN_006a28d0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_006a2900, then frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x006a28d0
+// src: XBOX_RETAIL_PDB 0x824984b0
 // pdb: BSSimpleArray<FastNavMeshVertHandle,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* __thiscall FUN_006a28d0_class::FUN_006a28d0(unsigned int flags)
+void* __thiscall BSSimpleArray_View98::ScalarDeletingDestructor(unsigned int flags)
 {
     SetVirtualTableAndProcessState_006a2900();
     if (flags & 1)
@@ -1293,9 +1304,9 @@ void* __thiscall FUN_006a28d0_class::FUN_006a28d0(unsigned int flags)
     return this;
 }
 
-struct FUN_006a29f0
+struct NavMeshRender_View // src: XBOX_DEBUG_PDB 0x828f4060 (old: FUN_006a29f0)
 {
-    ~FUN_006a29f0();
+    ~NavMeshRender_View();
 };
 extern int DAT_011d6e2c;
 // Deletes the object held in DAT_011d6e2c if it is non-null, then sets DAT_011d6e2c to 0.
@@ -1307,58 +1318,61 @@ extern int DAT_011d6e2c;
 void NavMeshRender_Destroy()
 {
     if (DAT_011d6e2c)
-        delete (FUN_006a29f0*)DAT_011d6e2c;
+        delete (NavMeshRender_View*)DAT_011d6e2c;
     DAT_011d6e2c = 0;
 }
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_006a3580_class
+struct NavMeshRender // src: XBOX_DEBUG_PDB 0x828f4060 (old: FUN_006a3580_class)
 {
-    void __thiscall FUN_006a3580();
-    void* __thiscall FUN_006a29f0(unsigned int flags);
+    void __thiscall NavMeshRender_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006a3580, then frees this with Deallocate if flags has bit 0 set, and returns this.
+// Calls NavMeshRender_Destructor, then frees this with Deallocate if flags has bit 0 set, and returns this.
 // @fnv 0x006a29f0
-void* FUN_006a3580_class::FUN_006a29f0(unsigned int flags)
+// src: XBOX_DEBUG_PDB 0x828f4060
+void* NavMeshRender::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006a3580();
+    NavMeshRender_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_006a6310_class
+struct NiTMap_View61 // src: XBOX_RETAIL_PDB 0x8249b488 (old: FUN_006a6310_class)
 {
-    void __thiscall FUN_006a6450();
-    void* __thiscall FUN_006a6310(unsigned int flags);
+    void __thiscall NiTMap_Destructor_21();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x006a6310
+// src: XBOX_RETAIL_PDB 0x8249b488
 // pdb: NiTMap<NavMesh *,NiPointer<NiNode> >::`scalar deleting destructor' | NavMeshRender.obj | retail, vtable slot, high
-void* __thiscall FUN_006a6310_class::FUN_006a6310(unsigned int flags)
+void* __thiscall NiTMap_View61::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006a6450();
+    NiTMap_Destructor_21();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_006a6550_class
+struct NiTMap_View140 // src: XBOX_DEBUG_PDB 0x828fb2b0 (old: FUN_006a6550_class)
 {
-    void __thiscall FUN_006a6550();
+    void __thiscall NiTMap_Destructor_22();
 };
-struct FUN_006a6340_class : FUN_006a6550_class
+struct NiTMap_View138 : NiTMap_View140 // src: XBOX_RETAIL_PDB 0x8249b508 (old: FUN_006a6340_class)
 {
-    void* __thiscall FUN_006a6340(int flags);
+    void* __thiscall NiTMap_ScalarDeletingDestructor_21(int flags);
 };
 // @fnv 0x006a6340
+// src: XBOX_RETAIL_PDB 0x8249b508
 // pdb: NiTMap<TESObjectCELL *,NiPointer<NiNode> >::`scalar deleting destructor' | NavMeshRender.obj | retail, vtable slot, high
-void* __thiscall FUN_006a6340_class::FUN_006a6340(int flags)
+void* __thiscall NiTMap_View138::NiTMap_ScalarDeletingDestructor_21(int flags)
 {
-    FUN_006a6550();
+    NiTMap_Destructor_22();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1399,17 +1413,18 @@ template <> CellSceneNodeMapBase::~NiTMapBase()
 }
 
 extern char SG6202[];
-struct FUN_006a6610
+struct BSSimpleArray_View99 // src: XBOX_DEBUG_PDB 0x828fb478 (old: FUN_006a6610)
 {
     const char* m_iWordAt00;
     void __thiscall BSSimpleArray_NiColorA_1024_InitialSetup(int a, int b);
-    FUN_006a6610(int a);
+    BSSimpleArray_View99(int a);
 };
 // Sets the stored string pointer to SG6202, then calls FUN_006a69b0 with the same argument twice.
 // @fnv 0x006a6610
+// src: XBOX_DEBUG_PDB 0x828fb478
 // pdb: BSSimpleArray<NiColorA,1024>::BSSimpleArray<NiColorA,1024> | NavMeshRender.obj | debug, object-file gap fill, medium
 // pdb params: aiInitialSize
-FUN_006a6610::FUN_006a6610(int a)
+BSSimpleArray_View99::BSSimpleArray_View99(int a)
 {
     m_iWordAt00 = SG6202;
     BSSimpleArray_NiColorA_1024_InitialSetup(a, a);
@@ -1417,15 +1432,16 @@ FUN_006a6610::FUN_006a6610(int a)
 
 void Deallocate(void*);
 
-struct FUN_006a6850_class
+struct BSSimpleArray_View100 // src: XBOX_DEBUG_PDB 0x828fb4c0 (old: FUN_006a6850_class)
 {
     void __thiscall BSSimpleArray_NiColorA_1024_dtor();
-    void* __thiscall FUN_006a6850(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls SetPhjAndClear, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x006a6850
+// src: XBOX_RETAIL_PDB 0x8249b718
 // pdb: BSSimpleArray<NiColorA,1024>::`scalar deleting destructor' | NavMeshRender.obj | retail, vtable slot, high
-void* __thiscall FUN_006a6850_class::FUN_006a6850(unsigned int flags)
+void* __thiscall BSSimpleArray_View100::ScalarDeletingDestructor(unsigned int flags)
 {
     BSSimpleArray_NiColorA_1024_dtor();
     if (flags & 1)
@@ -1434,72 +1450,76 @@ void* __thiscall FUN_006a6850_class::FUN_006a6850(unsigned int flags)
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_006a67d0_class
+struct BSSimpleArray_View284 // src: XBOX_DEBUG_PDB 0x828fb7e8 (old: FUN_006a67d0_class)
 {
-    void __thiscall SetVtableAndProcessState_006a67d0();
+    void __thiscall BSSimpleArray_Destructor_14();
 };
-struct FUN_006a6880_class
+struct BSSimpleArray_View285 // src: XBOX_RETAIL_PDB 0x8249b780 (old: FUN_006a6880_class)
 {
-    void* __thiscall FUN_006a6880(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_006a67d0 on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006a6880
+// src: XBOX_RETAIL_PDB 0x8249b780
 // pdb: BSSimpleArray<unsigned char,1024>::`scalar deleting destructor' | NavMeshRender.obj | retail, vtable slot, high
-void* __thiscall FUN_006a6880_class::FUN_006a6880(unsigned int flags)
+void* __thiscall BSSimpleArray_View285::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<FUN_006a67d0_class*>(this)->SetVtableAndProcessState_006a67d0();
+    reinterpret_cast<BSSimpleArray_View284*>(this)->BSSimpleArray_Destructor_14();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006a7bc0_Class
+struct AStarSearch_View // src: XBOX_DEBUG_PDB 0x828fe420 (old: FUN_006a7bc0_Class)
 {
-    virtual ~FUN_006a7bc0_Class();
-    FUN_006a7bc0_Class* FUN_006a7fb0(unsigned int flags);
+    virtual ~AStarSearch_View();
+    AStarSearch_View* AStarSearch_ScalarDeletingDestructor_2(unsigned int flags);
 };
 
 // Runs the destructor and, when bit 0 of flags is set, deallocates this, then returns this.
 // @fnv 0x006a7fb0
+// src: XBOX_DEBUG_PDB 0x828ff000
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::`scalar deleting destructor' | NavMeshSearch.obj | debug, vtable slot, medium
-FUN_006a7bc0_Class* FUN_006a7bc0_Class::FUN_006a7fb0(unsigned int flags)
+AStarSearch_View* AStarSearch_View::AStarSearch_ScalarDeletingDestructor_2(unsigned int flags)
 {
-    FUN_006a7bc0_Class::~FUN_006a7bc0_Class();
+    AStarSearch_View::~AStarSearch_View();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_006a85b0_class
+struct BSSimpleArray_View102 // src: XBOX_DEBUG_PDB 0x82900740 (old: FUN_006a85b0_class)
 {
-    void __thiscall SetVtableAndProcessState_006a85b0();
-    void* FUN_006a85d0(unsigned int flags);
+    void __thiscall BSSimpleArray_Destructor_15();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x006a85d0
+// src: XBOX_RETAIL_PDB 0x8249e4e0
 // pdb: BSSimpleArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::`scalar deleting destructor' | NavMeshSearch.obj | retail, vtable slot, high
-void* FUN_006a85b0_class::FUN_006a85d0(unsigned int flags)
+void* BSSimpleArray_View102::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_006a85b0();
+    BSSimpleArray_Destructor_15();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006a85b0
+struct BSSimpleArray_View287 // src: XBOX_DEBUG_PDB 0x82900740 (old: FUN_006a85b0)
 {
-    virtual ~FUN_006a85b0();
+    virtual ~BSSimpleArray_View287();
 };
-struct FUN_006a8600 : FUN_006a85b0
+struct BSScrapArray_View59 : BSSimpleArray_View287 // src: XBOX_DEBUG_PDB 0x829006f8 (old: FUN_006a8600)
 {
-    ~FUN_006a8600();
+    ~BSScrapArray_View59();
 };
 // Destructor that calls Clear(true) on the global object at this address.
 // @fnv 0x006a8600
+// src: XBOX_DEBUG_PDB 0x829006f8
 // pdb: BSScrapArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::~BSScrapArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024> | NavMeshSearch.obj | debug, call graph (shared callers), medium
-FUN_006a8600::~FUN_006a8600()
+BSScrapArray_View59::~BSScrapArray_View59()
 {
-    reinterpret_cast<GlobalObject_00869f00*>(this)->Clear(true);
+    reinterpret_cast<BSSimpleArray_View*>(this)->Clear(true);
 }
 
 struct FUN_006a8700_Class
@@ -1544,20 +1564,21 @@ void __thiscall FUN_006a8a30_class::BSSimpleArray_WeaponData_1024_ConstructItems
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_006abc30_Class
+struct BSSimpleArray_View289 // src: XBOX_DEBUG_PDB 0x82906f40 (confidence: medium) (old: FUN_006abc30_Class)
 {
-    void __thiscall SetVtableAndProcessState_006abc30();
+    void __thiscall BSSimpleArray_Destructor_16();
 };
-struct FUN_006abea0_Class
+struct BSSimpleArray_View291 // src: XBOX_RETAIL_PDB 0x824a0df0 (old: FUN_006abea0_Class)
 {
-    void* FUN_006abea0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_006abc30 on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006abea0
+// src: XBOX_RETAIL_PDB 0x824a0df0
 // pdb: BSSimpleArray<NavMeshSearchNode,1024>::`scalar deleting destructor' | NavMeshSearchMaxCost.obj | retail, vtable slot, high
-void* FUN_006abea0_Class::FUN_006abea0(unsigned int flags)
+void* BSSimpleArray_View291::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_006abc30_Class*)this)->SetVtableAndProcessState_006abc30();
+    ((BSSimpleArray_View289*)this)->BSSimpleArray_Destructor_16();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1568,13 +1589,14 @@ struct FUN_006abdc0_shell
 {
     void ResetVirtualTableAndClear_006abdc0();
 };
-struct FUN_006abed0_class
+struct BSSimpleArray_View292 // src: XBOX_RETAIL_PDB 0x824a0e58 (old: FUN_006abed0_class)
 {
-    void* FUN_006abed0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x006abed0
+// src: XBOX_RETAIL_PDB 0x824a0e58
 // pdb: BSSimpleArray<NavMeshSearchLink,1024>::`scalar deleting destructor' | NavMeshSearchMaxCost.obj | retail, vtable slot, high
-void* FUN_006abed0_class::FUN_006abed0(unsigned int flags)
+void* BSSimpleArray_View292::ScalarDeletingDestructor(unsigned int flags)
 {
     ((FUN_006abdc0_shell*)this)->ResetVirtualTableAndClear_006abdc0();
     if (flags & 1)
@@ -1584,18 +1606,19 @@ void* FUN_006abed0_class::FUN_006abed0(unsigned int flags)
 
 void __cdecl Deallocate(void*);
 
-struct FUN_006abf00_Class
+struct BSScrapArray_View18 // src: XBOX_RETAIL_PDB 0x824a0cb8 (old: FUN_006abf00_Class)
 {
-    void __thiscall FUN_006abc50();
-    void* __thiscall FUN_006abf00(unsigned int flags);
+    void __thiscall BSScrapArray_Destructor_2();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006abc50, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BSScrapArray_Destructor_2, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006abf00
+// src: XBOX_RETAIL_PDB 0x824a0ec0
 // pdb: BSScrapArray<NavMeshSearchNode,1024>::`scalar deleting destructor' | NavMeshSearchMaxCost.obj | retail, vtable slot, high
-void* __thiscall FUN_006abf00_Class::FUN_006abf00(unsigned int flags)
+void* __thiscall BSScrapArray_View18::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006abc50();
+    BSScrapArray_Destructor_2();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1603,40 +1626,41 @@ void* __thiscall FUN_006abf00_Class::FUN_006abf00(unsigned int flags)
 
 void __cdecl Deallocate(void*);
 
-struct FUN_006abf30_Class
+struct BSScrapArray_View19 // src: XBOX_RETAIL_PDB 0x824a0d98 (old: FUN_006abf30_Class)
 {
-    void __thiscall FUN_006abde0();
-    void* __thiscall FUN_006abf30(unsigned int flags);
+    void __thiscall BSScrapArray_Destructor_3();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x006abf30
+// src: XBOX_RETAIL_PDB 0x824a0f40
 // pdb: BSScrapArray<NavMeshSearchLink,1024>::`scalar deleting destructor' | NavMeshSearchMaxCost.obj | retail, vtable slot, high
-void* __thiscall FUN_006abf30_Class::FUN_006abf30(unsigned int flags)
+void* __thiscall BSScrapArray_View19::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006abde0();
+    BSScrapArray_Destructor_3();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006cf9d0
+struct BSSimpleArray_View30 // src: XBOX_DEBUG_PDB 0x82949dc8 (old: FUN_006cf9d0)
 {
     void __thiscall BSSimpleArray_WeaponData_1024_InitialSetup(unsigned int, unsigned int);
 };
-extern int DAT_0106b8a0;
-struct FUN_006abf60_class
+extern int BSSimpleArray_vftable_39; // src: EXE 0x0106b8a0 (old: DAT_0106b8a0)
+struct BSSimpleArray_View294 // src: XBOX_DEBUG_PDB 0x82907508 (old: FUN_006abf60_class)
 {
     int* vtable;
-    FUN_006abf60_class* BSSimpleArray_NavMeshSearchNode_1024_ctor();
+    BSSimpleArray_View294* BSSimpleArray_NavMeshSearchNode_1024_ctor();
 };
-// Sets the vtable pointer to DAT_0106b8a0, calls FUN_009a3d00 with 0, 0, and returns this.
+// Sets the vtable pointer to BSSimpleArray_vftable_39, calls FUN_009a3d00 with 0, 0, and returns this.
 // @fnv 0x006abf60
 // src: XBOX_DEBUG_PDB 0x006abf60
 // pdb: BSSimpleArray<NavMeshSearchNode,1024>::BSSimpleArray<NavMeshSearchNode,1024> | NavMeshSearchMaxCost.obj | debug, call graph (shared callers), high
-FUN_006abf60_class* FUN_006abf60_class::BSSimpleArray_NavMeshSearchNode_1024_ctor()
+BSSimpleArray_View294* BSSimpleArray_View294::BSSimpleArray_NavMeshSearchNode_1024_ctor()
 {
-    vtable = &DAT_0106b8a0;
-    reinterpret_cast<FUN_006cf9d0*>(this)->BSSimpleArray_WeaponData_1024_InitialSetup(0, 0);
+    vtable = &BSSimpleArray_vftable_39;
+    reinterpret_cast<BSSimpleArray_View30*>(this)->BSSimpleArray_WeaponData_1024_InitialSetup(0, 0);
     return this;
 }
 
@@ -1652,7 +1676,7 @@ struct FUN_006abf90_Obj
 FUN_006abf90_Obj* FUN_006abf90_Obj::InitVtable()
 {
     vtable = &DAT_0106b8c8;
-    ((Dummy_0061bf20*)this)->BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(0, 0);
+    ((BSSimpleArray_View3*)this)->BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(0, 0);
     return this;
 }
 
@@ -1663,27 +1687,27 @@ template <> BSSimpleArray<PathingLocation, 1024>::~BSSimpleArray()
     Clear(true);
 }
 
-struct Elem_006ac070
+struct PathingLocation_View5 // src: XBOX_DEBUG_PDB 0x82907f20 (old: Elem_006ac070)
 {
     unsigned char data[0x28];
-    void FUN_006ac0b0(int);
+    void PathingLocation_ScalarDeletingDestructor(int);
 };
 struct S_006ac070
 {
-    void BSSimpleArray_PathingLocation_1024_DestructItems(Elem_006ac070* p, unsigned int n);
+    void BSSimpleArray_PathingLocation_1024_DestructItems(PathingLocation_View5* p, unsigned int n);
 };
-// Calls FUN_006ac0b0(0) on each of the n elements starting at p.
+// Calls PathingLocation_ScalarDeletingDestructor(0) on each of the n elements starting at p.
 // @fnv 0x006ac070
 // src: XBOX_PDB 0x006ac070
 // pdb: BSSimpleArray<PathingLocation,1024>::_DestructItems | NavMeshSearchMultipleGoals.obj | debug, object-file run extension, low
 // pdb params: apFirstAddr, aiCount
 // pdb locals: i
-void S_006ac070::BSSimpleArray_PathingLocation_1024_DestructItems(Elem_006ac070* pElements, unsigned int n)
+void S_006ac070::BSSimpleArray_PathingLocation_1024_DestructItems(PathingLocation_View5* pElements, unsigned int n)
 {
     unsigned int i;
     for (i = 0; i < n; i++)
     {
-        pElements[i].FUN_006ac0b0(0);
+        pElements[i].PathingLocation_ScalarDeletingDestructor(0);
     }
 }
 
@@ -1691,12 +1715,13 @@ extern "C" void __cdecl Deallocate(void*);
 struct _Mem_2064
 {
     ~_Mem_2064();
-    void* FUN_006ac0b0(unsigned int flags);
+    void* PathingLocation_ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor, then frees this object with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x006ac0b0
+// src: XBOX_DEBUG_PDB 0x82907f20
 // pdb: NavMeshSearchSLPoint::NavMeshSearchSLPoint | NavMeshSearchSLPoint.obj | retail, object-file run extension, low
-void* _Mem_2064::FUN_006ac0b0(unsigned int flags)
+void* _Mem_2064::PathingLocation_ScalarDeletingDestructor(unsigned int flags)
 {
     _Mem_2064::~_Mem_2064();
     if (flags & 1)
@@ -1718,7 +1743,7 @@ struct ArrHelper
     bool __thiscall NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty() const;
     void* __thiscall BSSimpleArray_PathingNode_1024_GetLast();
 };
-struct S_FUN_006b05a0
+struct PathingSolution_View7 // src: XBOX_DEBUG_PDB 0x8290d108 (old: S_FUN_006b05a0)
 {
     char _pad[0x20];
     ArrHelper _arr;
@@ -1727,7 +1752,7 @@ struct S_FUN_006b05a0
 // @fnv 0x006b05a0
 // src: XBOX_PDB 0x006b05a0
 // pdb: PathingSolution::GetLastNode | PathSmootherPOV.obj | debug, call graph (shared callers), medium
-void* __thiscall S_FUN_006b05a0::PathingSolution_GetLastNode()
+void* __thiscall PathingSolution_View7::PathingSolution_GetLastNode()
 {
     if (_arr.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {
@@ -1759,15 +1784,16 @@ struct NavMeshEdgeSegment;
 void __cdecl _Deallocate(void*);
 // Destructs the AStarSearch object and, when bit 0 of flags is set, deallocates its memory; returns this.
 // @fnv 0x006b3850
+// src: XBOX_RETAIL_PDB 0x824a3230
 // pdb: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::`scalar deleting destructor' | PathSmootherPOV.obj | retail, vtable slot, high
-template <class N, class L> void* __thiscall AStarSearch<N, L>::FUN_006b3850(unsigned int flags)
+template <class N, class L> void* __thiscall AStarSearch<N, L>::AStarSearch_ScalarDeletingDestructor_3(unsigned int flags)
 {
     this->AStarSearch<N, L>::~AStarSearch();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-template void* __thiscall AStarSearch<PathSmootherPOVAvoidanceNode, NavMeshEdgeSegment>::FUN_006b3850(unsigned int);
+template void* __thiscall AStarSearch<PathSmootherPOVAvoidanceNode, NavMeshEdgeSegment>::AStarSearch_ScalarDeletingDestructor_3(unsigned int);
 
 struct PathSmootherPOVPoint;
 // @fnv 0x006b3880
@@ -1783,20 +1809,20 @@ struct ASC
     float f4;
     ASC& operator=(const ASC&);
 };
-struct FUN_006b3910_S
+struct PathSmootherPOVLink_View3 // src: XBOX_DEBUG_PDB 0x82912fc8 (old: FUN_006b3910_S)
 {
     ASC a;
     ASC b;
     NavMeshEdgePoint c;
     NavMeshEdgePoint d;
-    FUN_006b3910_S* PathSmootherPOVLink_Copy(const FUN_006b3910_S* p);
+    PathSmootherPOVLink_View3* PathSmootherPOVLink_Copy(const PathSmootherPOVLink_View3* p);
 };
 // Copies the four members a, b, c and d from p into this object and returns this.
 // @fnv 0x006b3910
 // src: COMMUNITY 0x006b3910
 // pdb: PathSmootherPOVLink::operator= | PathSmootherPOV.obj | debug, object-file gap fill, medium
 // pdb params: __that
-FUN_006b3910_S* FUN_006b3910_S::PathSmootherPOVLink_Copy(const FUN_006b3910_S* apSource)
+PathSmootherPOVLink_View3* PathSmootherPOVLink_View3::PathSmootherPOVLink_Copy(const PathSmootherPOVLink_View3* apSource)
 {
     a = apSource->a;
     b = apSource->b;
@@ -1806,19 +1832,20 @@ FUN_006b3910_S* FUN_006b3910_S::PathSmootherPOVLink_Copy(const FUN_006b3910_S* a
 }
 
 void __cdecl _Deallocate(void*);
-struct GlobalObject_00869f00_helper
+struct BSSimpleArray_View483 // src: XBOX_DEBUG_PDB 0x82912b58 (confidence: medium) (old: GlobalObject_00869f00_helper)
 {
     void __thiscall Dtor();
 };
-struct Target_006b3a00
+struct BSSimpleArray_View516 // src: XBOX_RETAIL_PDB 0x824a3948 (old: Target_006b3a00)
 {
-    void* __thiscall FUN_006b3a00(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x006b3a00
+// src: XBOX_RETAIL_PDB 0x824a3948
 // pdb: BSSimpleArray<NavMesh *,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | retail, vtable slot, high
-void* __thiscall Target_006b3a00::FUN_006b3a00(unsigned int flags)
+void* __thiscall BSSimpleArray_View516::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((GlobalObject_00869f00_helper*)this)->Dtor();
+    ((BSSimpleArray_View483*)this)->Dtor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -1828,14 +1855,14 @@ struct FUN_006b43f0_obj
 {
     void* __thiscall Constructor();
 };
-struct S_006b3d90
+struct AStarNodeHeap_View4 // src: XBOX_RETAIL_PDB 0x824985e8 (confidence: medium) (old: S_006b3d90)
 {
     void* __thiscall AllocateAndConstructObject68();
 };
 // Allocates a 0x68-byte object via FUN_006a1f90 and returns the result of Constructor on it, or 0 if allocation fails.
 // @fnv 0x006b3d90
 // src: GUESS 0x006b3d90 (confidence: medium)
-void* __thiscall S_006b3d90::AllocateAndConstructObject68()
+void* __thiscall AStarNodeHeap_View4::AllocateAndConstructObject68()
 {
     void* q;
     {
@@ -1847,16 +1874,16 @@ void* __thiscall S_006b3d90::AllocateAndConstructObject68()
 
 void* memset(void* dest, int value, unsigned int count);
 
-struct FUN_006b3de0_Class
+struct AStarQueue_View4 // src: XBOX_DEBUG_PDB 0x82913a68 (confidence: medium) (old: FUN_006b3de0_Class)
 {
-    void* ProcessAndReturnValue_006b3de0();
+    void* AStarQueue_Constructor();
 };
 
 // Zeroes the 0x1fdc-byte block starting at this, sets the int at offset 0x1fdc to 0, and returns this.
 // @fnv 0x006b3de0
-// src: GUESS 0x006b3de0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82913a68 (confidence: medium)
 // pdb: AStarMap<AStarNode<CombatPlanNode *,CombatPlanLink *> >::AStarMap<AStarNode<CombatPlanNode *,CombatPlanLink *> > | CombatController.obj | debug, call graph, medium
-void* FUN_006b3de0_Class::ProcessAndReturnValue_006b3de0()
+void* AStarQueue_View4::AStarQueue_Constructor()
 {
     ((int*)this)[0x1fdc / 4] = 0;
     memset(this, 0, 0x1fdc);
@@ -1867,18 +1894,18 @@ struct H40F0
 {
     void ConstructElements(void*, int);
 };
-struct FUN_006b4190_class
+struct BSSimpleArray_View295 // src: XBOX_DEBUG_PDB 0x82914b30 (old: FUN_006b4190_class)
 {
     virtual void* v0();
     virtual int Write(unsigned int);
     int m_iWordAt04;
     int m_8;
     int m_iThirdValue;
-    void __thiscall UpdateState_006b4190(unsigned int requested, unsigned int savedSize);
+    void __thiscall BSSimpleArray__InitialSetup_7(unsigned int requested, unsigned int savedSize);
 };
 // @fnv 0x006b4190
-// src: GUESS 0x006b4190 (confidence: low)
-void FUN_006b4190_class::UpdateState_006b4190(unsigned int uiRequestedSize, unsigned int savedSize)
+// src: XBOX_DEBUG_PDB 0x82914b30
+void BSSimpleArray_View295::BSSimpleArray__InitialSetup_7(unsigned int uiRequestedSize, unsigned int savedSize)
 {
     m_iWordAt04 = 0;
     m_8 = 0;
@@ -1900,17 +1927,18 @@ void FUN_006b4190_class::UpdateState_006b4190(unsigned int uiRequestedSize, unsi
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_006b42a0_class
+struct BSSimpleArray_View103 // src: XBOX_DEBUG_PDB 0x82915718 (old: FUN_006b42a0_class)
 {
-    void __thiscall ResetVirtualTableAndClear_006b42a0();
-    void* FUN_006b42c0(unsigned int flags);
+    void __thiscall BSSimpleArray_Destructor_18();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_006b42a0, then frees this with Deallocate when bit 0 of flags is set, and returns this.
 // @fnv 0x006b42c0
+// src: XBOX_RETAIL_PDB 0x824a39b0
 // pdb: BSSimpleArray<AStarNode<PathSmootherPOVNode,PathSmootherPOVLink> *,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | retail, vtable slot, high
-void* FUN_006b42a0_class::FUN_006b42c0(unsigned int flags)
+void* BSSimpleArray_View103::ScalarDeletingDestructor(unsigned int flags)
 {
-    ResetVirtualTableAndClear_006b42a0();
+    BSSimpleArray_Destructor_18();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1918,27 +1946,28 @@ void* FUN_006b42a0_class::FUN_006b42c0(unsigned int flags)
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_006b4640_Class
+struct BSScrapArray_View21 // src: XBOX_DEBUG_PDB 0x829156d0 (old: FUN_006b4640_Class)
 {
-    void* FUN_006b4640(unsigned int flags);
-    void __thiscall FUN_006b42f0();
+    void* ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall BSScrapArray_Destructor_4();
 };
 
 // @fnv 0x006b4640
+// src: XBOX_RETAIL_PDB 0x824a3bb0
 // pdb: BSScrapArray<AStarNode<PathSmootherPOVNode,PathSmootherPOVLink> *,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | retail, vtable slot, high
-void* __thiscall FUN_006b4640_Class::FUN_006b4640(unsigned int flags)
+void* __thiscall BSScrapArray_View21::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006b42f0();
+    BSScrapArray_Destructor_4();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_0069c460_shell
+struct NavMeshBounds_View4 // src: XBOX_DEBUG_PDB 0x828e3d50 (old: FUN_0069c460_shell)
 {
     int NavMeshBounds_GetBoundsChunkSize();
 };
-struct FUN_006b4880_Class
+struct NavMeshInfo_View3 // src: XBOX_RETAIL_PDB 0x824a6078 (old: FUN_006b4880_Class)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1962,13 +1991,14 @@ struct FUN_006b4880_Class
     int m_4c;
     int m_50;
     int m_54;
-    FUN_0069c460_shell* m_58;
-    int GetSerializedSize();
+    NavMeshBounds_View4* m_58;
+    int GetInfoChunkSize();
 };
 // @fnv 0x006b4880
+// src: XBOX_RETAIL_PDB 0x824a6078
 // pdb: NavMeshInfo::GetInfoChunkSize | NavMeshInfo.obj | debug, object-file gap fill, medium
 // pdb locals: isize
-int FUN_006b4880_Class::GetSerializedSize()
+int NavMeshInfo_View3::GetInfoChunkSize()
 {
     int i = 0;
     i += 4;
@@ -1984,18 +2014,19 @@ int FUN_006b4880_Class::GetSerializedSize()
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_006b7fd0_class
+struct NiTPointerMap_View23 // src: XBOX_RETAIL_PDB 0x824a7fb8 (old: FUN_006b7fd0_class)
 {
-    void FUN_006b7fd0();
-    void* FUN_006b7e20(unsigned int flags);
+    void NiTPointerMap_Destructor_11();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006b7fd0, then frees this via Deallocate when flags has bit 1 set, and returns this.
+// Calls NiTPointerMap_Destructor_11, then frees this via Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x006b7e20
+// src: XBOX_RETAIL_PDB 0x824a7fb8
 // pdb: NiTPointerMap<unsigned int,NavMeshInfo *>::`scalar deleting destructor' | NavMeshInfoMap.obj | retail, vtable slot, high
-void* FUN_006b7fd0_class::FUN_006b7e20(unsigned int flags)
+void* NiTPointerMap_View23::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006b7fd0();
+    NiTPointerMap_Destructor_11();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -2003,35 +2034,37 @@ void* FUN_006b7fd0_class::FUN_006b7e20(unsigned int flags)
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_006b80d0_Class
+struct NiTMap_View63 // src: XBOX_RETAIL_PDB 0x824a8038 (old: FUN_006b80d0_Class)
 {
-    void FUN_006b80d0();
-    void* FUN_006b7e50(unsigned int flags);
+    void NiTMap_Destructor_23();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006b80d0, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls NiTMap_Destructor_23, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x006b7e50
+// src: XBOX_RETAIL_PDB 0x824a8038
 // pdb: NiTMap<unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *>::`scalar deleting destructor' | NavMeshInfoMap.obj | retail, vtable slot, high
-void* FUN_006b80d0_Class::FUN_006b7e50(unsigned int flags)
+void* NiTMap_View63::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006b80d0();
+    NiTMap_Destructor_23();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_006b81f0_class
+struct NiTMap_View64 // src: XBOX_RETAIL_PDB 0x824a80b8 (old: FUN_006b81f0_class)
 {
-    void* __thiscall FUN_006b81f0();
-    void* __thiscall FUN_006b7e80(unsigned int flags);
+    void* __thiscall NiTMap_Destructor_24();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_006b81f0, frees this when flags has bit 0 set, and returns this.
+// Calls NiTMap_Destructor_24, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x006b7e80
+// src: XBOX_RETAIL_PDB 0x824a80b8
 // pdb: NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *>::`scalar deleting destructor' | NavMeshInfoMap.obj | retail, vtable slot, high
-void* __thiscall FUN_006b81f0_class::FUN_006b7e80(unsigned int flags)
+void* __thiscall NiTMap_View64::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006b81f0();
+    NiTMap_Destructor_24();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -2105,14 +2138,15 @@ FUN_006b8160_class* FUN_006b8160_class::NiTMapBase_DFALL_NiTMapItem_unsigned_int
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_006b8280_class : FUN_006b8030_class
+struct NiTMapBase_View169 : NiTMapBase_View45 // src: XBOX_RETAIL_PDB 0x824a7bc8 (old: FUN_006b8280_class)
 {
-    void* __thiscall FUN_006b8280(unsigned int flags);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_39(unsigned int flags);
 };
 
 // @fnv 0x006b8280
+// src: XBOX_RETAIL_PDB 0x824a7bc8
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,NavMeshInfo *>::`scalar deleting destructor' | NavMeshInfoMap.obj | retail, vtable slot, high
-void* __thiscall FUN_006b8280_class::FUN_006b8280(unsigned int flags)
+void* __thiscall NiTMapBase_View169::NiTMapBase_ScalarDeletingDestructor_39(unsigned int flags)
 {
     NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_NavMeshInfo_dtor();
     if (flags & 1)
@@ -2121,49 +2155,52 @@ void* __thiscall FUN_006b8280_class::FUN_006b8280(unsigned int flags)
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_006b82b0_class
+struct NiTMapBase_View170 // src: XBOX_RETAIL_PDB 0x824a7c38 (old: FUN_006b82b0_class)
 {
-    void* __thiscall FUN_006b82b0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls Method on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006b82b0
+// src: XBOX_RETAIL_PDB 0x824a7c38
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *> >,unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *>::`scalar deleting destructor' | NavMeshInfoMap.obj | retail, vtable slot, high
-void* __thiscall FUN_006b82b0_class::FUN_006b82b0(unsigned int flags)
+void* __thiscall NiTMapBase_View170::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_006b8130*)this)->NiTMapBase_DFALL_NiTMapItem_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_dtor();
+    ((NiTMapBase_View168*)this)->NiTMapBase_DFALL_NiTMapItem_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_dtor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006b82e0_Class
+struct NiTMapBase_View47 // src: XBOX_DEBUG_PDB 0x8291e2f8 (old: FUN_006b82e0_Class)
 {
-    void __thiscall FUN_006b8250();
-    void* __thiscall FUN_006b82e0(unsigned int flags);
+    void __thiscall NiTMapBase_Destructor_24();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006b8250, then deallocates this when flags has bit 0 set, and returns this.
+// Calls NiTMapBase_View46, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006b82e0
+// src: XBOX_RETAIL_PDB 0x824a7ca8
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> >,unsigned int,BSSimpleArray<NavMeshInfo *,1024> *>::`scalar deleting destructor' | NavMeshInfoMap.obj | retail, vtable slot, high
-void* __thiscall FUN_006b82e0_Class::FUN_006b82e0(unsigned int flags)
+void* __thiscall NiTMapBase_View47::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006b8250();
+    NiTMapBase_Destructor_24();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006b8e40
+struct AStarSearch_View5 // src: XBOX_DEBUG_PDB 0x8291f4b0 (old: FUN_006b8e40)
 {
-    virtual ~FUN_006b8e40();
-    void* FUN_006b9150(unsigned int);
+    virtual ~AStarSearch_View5();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // Runs the destructor and, when bit 0 of flags is set, frees the object with operator delete; returns this.
 // @fnv 0x006b9150
+// src: XBOX_RETAIL_PDB 0x824a9ca8
 // pdb: AStarSearch<NavMeshInfo const *,TESObjectREFR *>::`scalar deleting destructor' | NavMeshInfoSearch.obj | retail, vtable slot, high
-void* FUN_006b8e40::FUN_006b9150(unsigned int flags)
+void* AStarSearch_View5::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_006b8e40::~FUN_006b8e40();
+    this->AStarSearch_View5::~AStarSearch_View5();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -2187,15 +2224,16 @@ void* __thiscall FUN_006b9420_Class::AStarNodeHeap_CombatPlanNode_CombatPlanLink
     return r;
 }
 
-struct FUN_006b9630_class
+struct BSSimpleArray_View104 // src: XBOX_RETAIL_PDB 0x824a9dd0 (old: FUN_006b9630_class)
 {
     void __thiscall SetVtableAndProcessState_006b9610();
-    void* __thiscall FUN_006b9630(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x006b9630
+// src: XBOX_RETAIL_PDB 0x824a9dd0
 // pdb: BSSimpleArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024>::`scalar deleting destructor' | NavMeshInfoSearch.obj | retail, vtable slot, high
-void* __thiscall FUN_006b9630_class::FUN_006b9630(unsigned int flags)
+void* __thiscall BSSimpleArray_View104::ScalarDeletingDestructor(unsigned int flags)
 {
     SetVtableAndProcessState_006b9610();
     if (flags & 1)
@@ -2203,22 +2241,23 @@ void* __thiscall FUN_006b9630_class::FUN_006b9630(unsigned int flags)
     return this;
 }
 
-extern int DAT_0106c250;
+extern int BSScrapArray_vftable; // src: EXE 0x0106c250 (old: DAT_0106c250)
 struct FUN_006b9610_base
 {
     virtual ~FUN_006b9610_base();
 };
-struct FUN_006b9660 : FUN_006b9610_base
+struct BSScrapArray_View67 : FUN_006b9610_base // src: XBOX_DEBUG_PDB 0x82920650 (old: FUN_006b9660)
 {
-    ~FUN_006b9660();
+    ~BSScrapArray_View67();
 };
 // @fnv 0x006b9660
+// src: XBOX_DEBUG_PDB 0x82920650
 // pdb: BSScrapArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024>::_Allocate | NavMeshInfoSearch.obj | debug, object-file run extension, low
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
-FUN_006b9660::~FUN_006b9660()
+BSScrapArray_View67::~BSScrapArray_View67()
 {
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 
 struct FUN_006b96c0_class
@@ -2251,17 +2290,18 @@ FUN_006b96c0_class* __thiscall FUN_006b96c0_class::AStarNode_CombatPlanNode_Comb
 
 void __cdecl Deallocate(void*);
 
-struct FUN_006b9660_class
+struct BSScrapArray_View23 // src: XBOX_DEBUG_PDB 0x82920650 (old: FUN_006b9660_class)
 {
-    void FUN_006b9660();
-    void* FUN_006b9730(unsigned int flags);
+    void BSScrapArray_Destructor_5();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x006b9730
+// src: XBOX_RETAIL_PDB 0x824a9e38
 // pdb: BSScrapArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024>::`scalar deleting destructor' | NavMeshInfoSearch.obj | retail, vtable slot, high
-void* FUN_006b9660_class::FUN_006b9730(unsigned int flags)
+void* BSScrapArray_View23::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006b9660();
+    BSScrapArray_Destructor_5();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -2275,31 +2315,33 @@ float NiPoint2::Dot(const NiPoint2& afVec)
     return x * afVec.x + y * afVec.y;
 }
 
-struct S006bb540
+struct Segment_View // src: XBOX_DEBUG_PDB 0x829267f0 (old: S006bb540)
 {
     Point3Storage m_iWordAt00;
     Point3Storage m_C;
-    NiPoint3 SubtractFromC();
+    NiPoint3 Segment_Delta();
 };
 // @fnv 0x006bb540
-NiPoint3 S006bb540::SubtractFromC()
+// src: XBOX_DEBUG_PDB 0x829267f0
+NiPoint3 Segment_View::Segment_Delta()
 {
     return ((NiPoint3*)&m_C)->operator-(reinterpret_cast<const NiPoint3&>(m_iWordAt00));
 }
 
 
-struct FUN_006bc8b0
+struct PortalEdgeSwap_View // src: XBOX_DEBUG_PDB 0x829283f0 (confidence: medium) (old: FUN_006bc8b0)
 {
     NavMeshEdgeData m0;
     NavMeshEdgeData mC;
-    FUN_006bc8b0();
+    PortalEdgeSwap_View();
 };
 // Default-constructs the two navmesh edge records of the object.
 // @fnv 0x006bc8b0
-FUN_006bc8b0::FUN_006bc8b0()
+// src: XBOX_DEBUG_PDB 0x829283f0 (confidence: medium)
+PortalEdgeSwap_View::PortalEdgeSwap_View()
 {}
 
-struct FUN_006bcfe0_Class
+struct NavMeshObstacleEdge // src: XBOX_DEBUG_PDB 0x82928ee0 (old: FUN_006bcfe0_Class)
 {
     unsigned short m_iWordAt00;
     unsigned short m_cByteAtOffset2;
@@ -2315,7 +2357,7 @@ struct FUN_006bcfe0_Class
 // src: COMMUNITY 0x006bcfe0
 // pdb: NavMeshObstacleEdge::AddTriangle | NavMeshObstacleCutter.obj | debug, upstream name already matches, high
 // pdb params: ausTri, ausEdge
-void FUN_006bcfe0_Class::NavMeshObstacleEdge_AddTriangle(unsigned short ausTri, unsigned short ausEdge)
+void NavMeshObstacleEdge::NavMeshObstacleEdge_AddTriangle(unsigned short ausTri, unsigned short ausEdge)
 {
     if (m_8 == 0xffff)
     {
@@ -2329,7 +2371,7 @@ void FUN_006bcfe0_Class::NavMeshObstacleEdge_AddTriangle(unsigned short ausTri, 
     }
 }
 
-struct FUN_006be0c0_Class
+struct NavMeshObstacleEdge_View // src: XBOX_RETAIL_PDB 0x824ab908 (old: FUN_006be0c0_Class)
 {
     unsigned short w0;
     unsigned short w2;
@@ -2346,7 +2388,7 @@ struct FUN_006be0c0_Class
 // src: COMMUNITY 0x006be0c0
 // pdb: BSSimpleArray<NavMeshObstacleEdge *,1024>::operator[] | NavMeshObstacleCutter.obj | debug, call graph (shared callers), medium
 // pdb params: aiIndex
-bool FUN_006be0c0_Class::NavMeshObstacleEdge_CanBeUsed()
+bool NavMeshObstacleEdge_View::NavMeshObstacleEdge_CanBeUsed()
 {
     if (w8 == 0xFFFF)
         return true;
@@ -2357,7 +2399,7 @@ bool FUN_006be0c0_Class::NavMeshObstacleEdge_CanBeUsed()
     return true;
 }
 
-struct Struct006be630
+struct NavMeshTriangle_View7 // src: XBOX_DEBUG_PDB 0x8292aa20 (old: Struct006be630)
 {
     short m_iWordAt00;
     short m_cByteAtOffset2;
@@ -2366,14 +2408,14 @@ struct Struct006be630
 };
 // Stores the three short arguments into the object's three short fields.
 // @fnv 0x006be630
-void __thiscall Struct006be630::SetValues(short asFirst, short asSecond, short asThird)
+void __thiscall NavMeshTriangle_View7::SetValues(short asFirst, short asSecond, short asThird)
 {
     m_iWordAt00 = asFirst;
     m_cByteAtOffset2 = asSecond;
     m_iWordAt04 = asThird;
 }
 
-struct R006beb80
+struct NavMesh_View15 // src: XBOX_RETAIL_PDB 0x824932a8 (old: R006beb80)
 {
     void __thiscall AddTrianglesToGrid(unsigned short, int);
 };
@@ -2387,9 +2429,9 @@ struct P006beb80
     } u;
     int len;
 };
-struct S006beb80
+struct NavMeshObstacleCutter_View19 // src: XBOX_DEBUG_PDB 0x8292b130 (old: S006beb80)
 {
-    R006beb80* r;
+    NavMesh_View15* r;
     int _4;
     P006beb80* p;
     void __thiscall NavMeshObstacleCutter_AddNewTrianglesToNavMeshGrid();
@@ -2398,7 +2440,7 @@ struct S006beb80
 // @fnv 0x006beb80
 // src: COMMUNITY 0x006beb80
 // pdb: NavMeshObstacleCutter::AddNewTrianglesToNavMeshGrid | NavMeshObstacleCutter.obj | debug, upstream name already matches, high
-void __thiscall S006beb80::NavMeshObstacleCutter_AddNewTrianglesToNavMeshGrid()
+void __thiscall NavMeshObstacleCutter_View19::NavMeshObstacleCutter_AddNewTrianglesToNavMeshGrid()
 {
     if (p->len != 0)
         r->AddTrianglesToGrid(p->u.w, p->u.i + p->len - 1);
@@ -2415,7 +2457,7 @@ struct P_006bf1d0
     unsigned char m3;
     unsigned char m4;
 };
-struct S_006bf1d0
+struct NavMeshObstacleCutter_View7 // src: XBOX_DEBUG_PDB 0x8292baa0 (old: S_006bf1d0)
 {
     NH* m0;
     bool __thiscall NavMeshObstacleCutter_IsPointInOverlappedArea(Point3Storage const&);
@@ -2425,7 +2467,7 @@ struct S_006bf1d0
 // src: COMMUNITY 0x006bf1d0
 // pdb: NavMeshObstacleCutter::IsVertInOverlappedArea | NavMeshObstacleCutter.obj | debug, upstream name already matches, high
 // pdb params: apVert
-bool __thiscall S_006bf1d0::NavMeshObstacleCutter_IsVertInOverlappedArea(P_006bf1d0* apVert)
+bool __thiscall NavMeshObstacleCutter_View7::NavMeshObstacleCutter_IsVertInOverlappedArea(P_006bf1d0* apVert)
 {
     if (apVert->m3 || apVert->m4)
         return true;
@@ -2437,7 +2479,7 @@ struct NH
 {
     Point3Storage const& __thiscall GetVertex_0068f0a0(unsigned short);
 };
-struct S006bf2a0
+struct NavMeshObstacleCutter_View5 // src: XBOX_DEBUG_PDB 0x8292bbf0 (old: S006bf2a0)
 {
     NH* m_iWordAt00;
     void __thiscall NavMeshObstacleCutter_IsPointInObstacleArea(Point3Storage const&);
@@ -2448,72 +2490,75 @@ struct S006bf2a0
 // src: COMMUNITY 0x006bf2a0
 // pdb: NavMeshObstacleCutter::IsVertInObstacleArea | NavMeshObstacleCutter.obj | debug, upstream name already matches, high
 // pdb params: apVert
-void __thiscall S006bf2a0::NavMeshObstacleCutter_IsVertInObstacleArea(unsigned short* apVert)
+void __thiscall NavMeshObstacleCutter_View5::NavMeshObstacleCutter_IsVertInObstacleArea(unsigned short* apVert)
 {
     NavMeshObstacleCutter_IsPointInObstacleArea(m_iWordAt00->GetVertex_0068f0a0(*apVert));
 }
 }  // namespace fnv_006bf2a0
 
 extern int DAT_0106c2fc;
-struct S006bf6e0
+struct BSSimpleArray_View202 // src: XBOX_DEBUG_PDB 0x8292ca88 (old: S006bf6e0)
 {
     void* vtable;
     void __thiscall BSSimpleArray_PortalEdgeSwap_1024_InitialSetup(int a, int b);
-    S006bf6e0* Construct();
+    BSSimpleArray_View202* Construct();
 };
 // Sets the vtable to DAT_0106c2fc, calls FUN_006bfe70 with 0 and 0, and returns this.
 // @fnv 0x006bf6e0
 // pdb: BSSimpleArray<PortalEdgeSwap,1024>::BSSimpleArray<PortalEdgeSwap,1024> | NavMeshObstacleCutter.obj | debug, call graph, medium
-S006bf6e0* S006bf6e0::Construct()
+BSSimpleArray_View202* BSSimpleArray_View202::Construct()
 {
     vtable = &DAT_0106c2fc;
     BSSimpleArray_PortalEdgeSwap_1024_InitialSetup(0, 0);
     return this;
 }
 
-struct FUN_006bf870
+struct BSSimpleArray_View297 // src: XBOX_DEBUG_PDB 0x8292cdf8 (confidence: medium) (old: FUN_006bf870)
 {
-    virtual ~FUN_006bf870();
+    virtual ~BSSimpleArray_View297();
 };
-struct FUN_006bf890 : FUN_006bf870
+struct BSScrapArray_View68 : BSSimpleArray_View297 // src: XBOX_DEBUG_PDB 0x8292cdb0 (old: FUN_006bf890)
 {
-    ~FUN_006bf890();
+    ~BSScrapArray_View68();
 };
 // Destructor that calls Clear(true) on the object at this address.
 // @fnv 0x006bf890
-FUN_006bf890::~FUN_006bf890()
+// src: XBOX_DEBUG_PDB 0x8292cdb0
+BSScrapArray_View68::~BSScrapArray_View68()
 {
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_006bf6c0_class
+struct BSSimpleArray_View296 // src: XBOX_DEBUG_PDB 0x8292c5c0 (old: FUN_006bf6c0_class)
 {
     void __thiscall BSSimpleArray_BoundsTriangleInfo_1024_dtor();
 };
-struct FUN_006bfbe0_class
+struct BSSimpleArray_View300 // src: XBOX_RETAIL_PDB 0x824ac8e0 (old: FUN_006bfbe0_class)
 {
-    void* __thiscall FUN_006bfbe0(int flags);
+    void* __thiscall ScalarDeletingDestructor(int flags);
 };
 // @fnv 0x006bfbe0
+// src: XBOX_RETAIL_PDB 0x824ac8e0
 // pdb: BSSimpleArray<BoundsTriangleInfo,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | retail, vtable slot, high
-void* __thiscall FUN_006bfbe0_class::FUN_006bfbe0(int flags)
+void* __thiscall BSSimpleArray_View300::ScalarDeletingDestructor(int flags)
 {
-    ((FUN_006bf6c0_class*)this)->BSSimpleArray_BoundsTriangleInfo_1024_dtor();
+    ((BSSimpleArray_View296*)this)->BSSimpleArray_BoundsTriangleInfo_1024_dtor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006bf710_Class
+struct BSSimpleArray_View105 // src: XBOX_DEBUG_PDB 0x8292cad0 (old: FUN_006bf710_Class)
 {
     void BSSimpleArray_PortalEdgeSwap_1024_dtor();
-    void* FUN_006bfc10(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x006bfc10
+// src: XBOX_RETAIL_PDB 0x824ac948
 // pdb: BSSimpleArray<PortalEdgeSwap,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | retail, vtable slot, high
-void* FUN_006bf710_Class::FUN_006bfc10(unsigned int flags)
+void* BSSimpleArray_View105::ScalarDeletingDestructor(unsigned int flags)
 {
     BSSimpleArray_PortalEdgeSwap_1024_dtor();
     if (flags & 1)
@@ -2528,19 +2573,19 @@ struct EH
     int m8;
     EH& __thiscall operator=(EH const&);
 };
-struct S006bfc40
+struct PortalEdgeSwap_View2 // src: XBOX_DEBUG_PDB 0x8292d8b8 (old: S006bfc40)
 {
     EH m0;
     EH m12;
     unsigned char m24;
-    S006bfc40& __thiscall CopyFields_006bfc40(S006bfc40 const&);
+    PortalEdgeSwap_View2& __thiscall OperatorAssign(PortalEdgeSwap_View2 const&);
 };
 // Copies the three members of other into this object and returns a reference to this object.
 // @fnv 0x006bfc40
-// src: GUESS 0x006bfc40 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x8292d8b8
 // pdb: PortalEdgeSwap::operator= | NavMeshObstacleCutter.obj | debug, object-file gap fill, medium
 // pdb params: __that
-S006bfc40& __thiscall S006bfc40::CopyFields_006bfc40(S006bfc40 const& other)
+PortalEdgeSwap_View2& __thiscall PortalEdgeSwap_View2::OperatorAssign(PortalEdgeSwap_View2 const& other)
 {
     m0 = other.m0;
     m12 = other.m12;
@@ -2549,52 +2594,55 @@ S006bfc40& __thiscall S006bfc40::CopyFields_006bfc40(S006bfc40 const& other)
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_006bf870_class
+struct BSSimpleArray_View106 // src: XBOX_RETAIL_PDB 0x824ac9b0 (old: FUN_006bf870_class)
 {
-    void __thiscall SetVtableAndProcessState_006bf870();
-    void* __thiscall FUN_006bfc80(unsigned int flags);
+    void __thiscall BSSimpleArray_Destructor_19();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_006bf870, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BSSimpleArray_View297, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006bfc80
+// src: XBOX_RETAIL_PDB 0x824ac9b0
 // pdb: BSSimpleArray<NavMeshObstacleVertex *,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | retail, vtable slot, high
-void* __thiscall FUN_006bf870_class::FUN_006bfc80(unsigned int flags)
+void* __thiscall BSSimpleArray_View106::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_006bf870();
+    BSSimpleArray_Destructor_19();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006bf890_class
+struct BSScrapArray_View69 // src: XBOX_DEBUG_PDB 0x8292cdb0 (old: FUN_006bf890_class)
 {
-    void __thiscall FUN_006bf890();
+    void __thiscall BSScrapArray_Destructor_6();
 };
-struct FUN_006bfcb0_class
+struct BSScrapArray_View70 // src: XBOX_RETAIL_PDB 0x824aca18 (old: FUN_006bfcb0_class)
 {
-    void* __thiscall FUN_006bfcb0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x006bfcb0
+// src: XBOX_RETAIL_PDB 0x824aca18
 // pdb: BSScrapArray<NavMeshObstacleVertex *,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | retail, vtable slot, high
-void* __thiscall FUN_006bfcb0_class::FUN_006bfcb0(unsigned int flags)
+void* __thiscall BSScrapArray_View70::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_006bf890_class*)this)->FUN_006bf890();
+    ((BSScrapArray_View69*)this)->BSScrapArray_Destructor_6();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_006bfce0_Class
+struct BSSimpleArray_View107 // src: XBOX_RETAIL_PDB 0x824aca98 (old: FUN_006bfce0_Class)
 {
-    void __thiscall SetVtableAndProcessState_006bfab0();
-    void* __thiscall FUN_006bfce0(unsigned int flags);
+    void __thiscall BSSimpleArray_Destructor_20();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_006bfab0, then frees this with Deallocate when flags has bit 0 set, and returns this.
+// Calls BSSimpleArray_View299, then frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x006bfce0
+// src: XBOX_RETAIL_PDB 0x824aca98
 // pdb: BSSimpleArray<NavMeshObstacleEdge *,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | retail, vtable slot, high
-void* __thiscall FUN_006bfce0_Class::FUN_006bfce0(unsigned int flags)
+void* __thiscall BSSimpleArray_View107::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_006bfab0();
+    BSSimpleArray_Destructor_20();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -2602,18 +2650,19 @@ void* __thiscall FUN_006bfce0_Class::FUN_006bfce0(unsigned int flags)
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_006bfd10_class
+struct BSScrapArray_View26 // src: XBOX_DEBUG_PDB 0x8292d4a0 (old: FUN_006bfd10_class)
 {
-    void __thiscall FUN_006bfad0();
-    void* __thiscall FUN_006bfd10(unsigned int flags);
+    void __thiscall BSScrapArray_Destructor_7();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006bfad0, then frees this object with Deallocate when flags has bit 0 set, and returns this.
+// Calls BSScrapArray_Destructor_7, then frees this object with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x006bfd10
+// src: XBOX_RETAIL_PDB 0x824acb00
 // pdb: BSScrapArray<NavMeshObstacleEdge *,1024>::`scalar deleting destructor' | NavMeshObstacleCutter.obj | retail, vtable slot, high
-void* FUN_006bfd10_class::FUN_006bfd10(unsigned int flags)
+void* BSScrapArray_View26::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006bfad0();
+    BSScrapArray_Destructor_7();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -2635,7 +2684,7 @@ FUN_006bff30_Class* FUN_006bff30_Class::BSSimpleArray_NavMeshObstacleEdge_1024_B
     return this;
 }
 
-struct FUN_006a20a0
+struct BSSimpleArray_View95 // src: XBOX_DEBUG_PDB 0x828efe30 (confidence: medium) (old: FUN_006a20a0)
 {
     void* m_iWordAt00;
     int m_iWordAt04;
@@ -2643,13 +2692,13 @@ struct FUN_006a20a0
     int m_iThirdValue;
     int __thiscall ConstructArray(int a, int b);
     int __thiscall FUN_006a2001(int a);
-    void __thiscall UpdateFields_006a20a0(unsigned int requested, unsigned int savedSize);
+    void __thiscall BSSimpleArray__InitialSetup_4(unsigned int requested, unsigned int savedSize);
 };
 // @fnv 0x006a20a0
-// src: GUESS 0x006a20a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x828efe30 (confidence: medium)
 // pdb: BSSimpleArray<PathSmootherPOVDebugRayTest,1024>::AddUninitialized | NavMeshPOVSearch.obj | debug, object-file run extension, low
 // pdb locals: inewSize
-void FUN_006a20a0::UpdateFields_006a20a0(unsigned int requested, unsigned int savedSize)
+void BSSimpleArray_View95::BSSimpleArray__InitialSetup_4(unsigned int requested, unsigned int savedSize)
 {
     m_iWordAt04 = 0;
     m_8 = 0;
@@ -2672,7 +2721,7 @@ void FUN_006a20a0::UpdateFields_006a20a0(unsigned int requested, unsigned int sa
 
 void* __cdecl FUN_00ec7230(char* dst, const char* src, unsigned int size);
 
-struct FUN_006a2270_class
+struct BSSimpleArray_View283 // src: XBOX_DEBUG_PDB 0x828f06b0 (old: FUN_006a2270_class)
 {
     void __thiscall BSSimpleArray_PathingNode_1024_CopyItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount);
 };
@@ -2683,7 +2732,7 @@ struct FUN_006a2270_class
 // pdb: BSSimpleArray<PathingNode,1024>::_MoveItems | NavMeshPOVSearch.obj | debug, call graph, high
 // pdb params: apDestAddr, apSrcAddr, aiCount
 // pdb locals: i
-void __thiscall FUN_006a2270_class::BSSimpleArray_PathingNode_1024_CopyItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount)
+void __thiscall BSSimpleArray_View283::BSSimpleArray_PathingNode_1024_CopyItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount)
 {
     if (aiCount <= 0)
         return;
@@ -2704,9 +2753,9 @@ struct FUN_006a26d0_class
     void __thiscall ConstructItems(int a, int b);
 };
 // @fnv 0x006a2310
-// src: GUESS 0x006a2310 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82498ae8 (confidence: medium)
 // pdb: BSSimpleArray<PathingNode,1024>::_DeallocateBuffer | NavMeshPOVSearch.obj | debug, object-file run extension, low
-void __thiscall FUN_006a19b0::UpdateState_006a2310(int a, int b)
+void __thiscall BSSimpleArray_View91::BSSimpleArray__InitialSetup_5(int a, int b)
 {
     ((int*)this)[1] = 0;
     ((int*)this)[2] = 0;
@@ -2715,7 +2764,7 @@ void __thiscall FUN_006a19b0::UpdateState_006a2310(int a, int b)
         a = b;
     if ((unsigned int)a > 0)
     {
-        ((int*)this)[1] = ((int(__thiscall*)(FUN_006a19b0*, int))((int*)m_iWordAt00)[1])(this, a);
+        ((int*)this)[1] = ((int(__thiscall*)(BSSimpleArray_View91*, int))((int*)m_iWordAt00)[1])(this, a);
         ((int*)this)[3] = a;
     }
     if ((unsigned int)b > 0)
@@ -2725,7 +2774,7 @@ void __thiscall FUN_006a19b0::UpdateState_006a2310(int a, int b)
     }
 }
 
-struct FUN_006a2470_class
+struct BSSimpleArray_View96 // src: XBOX_DEBUG_PDB 0x828f0e30 (old: FUN_006a2470_class)
 {
     virtual int Dummy();
     virtual int Write(unsigned int size);
@@ -2733,12 +2782,12 @@ struct FUN_006a2470_class
     int iSize;
     int iPosition;
     int iDataLength;
-    void UpdateState_006a2470(unsigned int requested, unsigned int savedSize);
+    void BSSimpleArray__InitialSetup_6(unsigned int requested, unsigned int savedSize);
 };
 
 // @fnv 0x006a2470
-// src: GUESS 0x006a2470 (confidence: low)
-void FUN_006a2470_class::UpdateState_006a2470(unsigned int requested, unsigned int savedSize)
+// src: XBOX_DEBUG_PDB 0x828f0e30
+void BSSimpleArray_View96::BSSimpleArray__InitialSetup_6(unsigned int requested, unsigned int savedSize)
 {
     iSize = 0;
     iPosition = 0;
@@ -2787,17 +2836,18 @@ struct FUN_006a7b10 : BaseS
 {
     FUN_006a7b10();
 };
-extern int DAT_0106b78c;
-struct FUN_006a9200 : FUN_006a7b10
+extern int NavMeshSearchFlee_vftable; // src: EXE 0x0106b78c (old: DAT_0106b78c)
+struct NavMeshSearchFlee_View : FUN_006a7b10 // src: XBOX_RETAIL_PDB 0x8249f160 (confidence: medium) (old: FUN_006a9200)
 {
-    FUN_006a9200();
+    NavMeshSearchFlee_View();
 };
 // Sets the vtable pointer, constructs two BaseS subobjects at offsets 0x2070 and 0x2084, and zeroes the int at 0x2058 and byte at 0x2080.
 // @fnv 0x006a9200
+// src: XBOX_RETAIL_PDB 0x8249f160 (confidence: medium)
 // pdb: NavMeshSearchFlee::NavMeshSearchFlee | NavMeshSearchFlee.obj | debug, object-file run extension, low
-FUN_006a9200::FUN_006a9200()
+NavMeshSearchFlee_View::NavMeshSearchFlee_View()
 {
-    *(int*)this = (int)&DAT_0106b78c;
+    *(int*)this = (int)&NavMeshSearchFlee_vftable;
     ((BaseS*)((char*)this + 0x2070))->BaseS::BaseS();
     ((BaseS*)((char*)this + 0x2084))->BaseS::BaseS();
     *(int*)((char*)this + 0x2058) = 0;
@@ -2893,7 +2943,7 @@ struct EdgeArr
     unsigned short& Object_GetIndexedValue_006a1440(unsigned int index);
 };
 unsigned int __cdecl MaxUnsigned(unsigned int, unsigned short);
-struct FUN_006bc940_class
+struct NavMeshObstacleCutter_View9 // src: XBOX_DEBUG_PDB 0x829284b8 (old: FUN_006bc940_class)
 {
     NavMesh* mesh;
     void* p1;
@@ -2904,7 +2954,7 @@ struct FUN_006bc940_class
 // src: COMMUNITY 0x006bc940
 // pdb: NavMeshObstacleCutter::GetTrianglesMaxObstacleCount | NavMeshObstacleCutter.obj | debug, upstream name already matches, high
 // pdb locals: imaxCount, i
-unsigned int FUN_006bc940_class::NavMeshObstacleCutter_GetTrianglesMaxObstacleCount()
+unsigned int NavMeshObstacleCutter_View9::NavMeshObstacleCutter_GetTrianglesMaxObstacleCount()
 {
     unsigned int result = 0;
     for (unsigned int i = 0; i < ((BlkOffset08View*)((char*)flags + 0x20))->GetFlags(); ++i)
@@ -2985,7 +3035,7 @@ void Holder3660::BSSimpleArray_NavMeshPOVSearchLink_1024_InitialSetup(unsigned i
     }
 }
 
-struct FUN_006a2a20
+struct NavMeshRender_View2 // src: XBOX_RETAIL_PDB 0x8249b7e8 (old: FUN_006a2a20)
 {
     int f0;
     int f4;
@@ -3120,19 +3170,19 @@ struct FUN_006a2a20
     int f208;
     int f20c;
     int f210;
-    FUN_006a2a20();
-    ~FUN_006a2a20();
+    NavMeshRender_View2();
+    ~NavMeshRender_View2();
 };
 extern int DAT_011d6e2c;
 
-// Allocates a new FUN_006a2a20 object and stores its pointer in DAT_011d6e2c.
+// Allocates a new NavMeshRender_View2 object and stores its pointer in DAT_011d6e2c.
 // @fnv 0x006a2920
 // src: COMMUNITY 0x006a2920
 // pdb: BSSimpleArray<FastNavMeshVertHandle,1024>::Clear | NavMeshPOVSearch.obj | debug, object-file run extension, low
 // pdb params: abFreeMemory
 void NavMeshRender_InitSingleton()
 {
-    DAT_011d6e2c = (int)new FUN_006a2a20;
+    DAT_011d6e2c = (int)new NavMeshRender_View2;
 }
 
 struct FUN_006a69b0_Class
@@ -3192,11 +3242,11 @@ void* FUN_006abe40_Class::ReallocateArray(void* apBuffer, int aiNewSizeInItem)
     return dst;
 }
 
-struct FUN_006967f0
+struct NavMesh_View10 // src: XBOX_DEBUG_PDB 0x828d72f0 (old: FUN_006967f0)
 {
     void Call(unsigned short a, unsigned int b);
 };
-struct FUN_006bebd0_class
+struct NavMeshObstacleCutter_View13 // src: XBOX_DEBUG_PDB 0x8292b1a8 (old: FUN_006bebd0_class)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -3206,24 +3256,24 @@ struct FUN_006bebd0_class
 // @fnv 0x006bebd0
 // src: COMMUNITY 0x006bebd0
 // pdb: NavMeshObstacleCutter::RemoveTrianglesFromNavMeshGrid | NavMeshObstacleCutter.obj | debug, upstream name already matches, high
-void FUN_006bebd0_class::NavMeshObstacleCutter_RemoveTrianglesFromNavMeshGrid()
+void NavMeshObstacleCutter_View13::NavMeshObstacleCutter_RemoveTrianglesFromNavMeshGrid()
 {
     if (*(int*)((char*)*(int*)((char*)this + 8) + 0x1c))
     {
-        ((FUN_006967f0*)*(int*)((char*)this + 0))
+        ((NavMesh_View10*)*(int*)((char*)this + 0))
             ->Call(*(unsigned short*)((char*)*(int*)((char*)this + 8) + 0x18),
                    *(int*)((char*)*(int*)((char*)this + 8) + 0x18) + *(int*)((char*)*(int*)((char*)this + 8) + 0x1c) -
                        1);
     }
 }
 
-struct S006bf170
+struct NavMeshObstacleCutter_View21 // src: XBOX_DEBUG_PDB 0x8292b900 (confidence: medium) (old: S006bf170)
 {
     unsigned int FindIndexByValue(unsigned short v);
 };
 // Scans the array at offset 0x1c for the first element equal to v and returns its index, or -1 if not found.
 // @fnv 0x006bf170
-unsigned int S006bf170::FindIndexByValue(unsigned short ausValue)
+unsigned int NavMeshObstacleCutter_View21::FindIndexByValue(unsigned short ausValue)
 {
     for (unsigned int i = 0; i < ((BlkOffset08View*)((char*)this + 0x1c))->GetFlags(); i++)
         if (*(unsigned short*)*(unsigned int*)((Arr*)((char*)this + 0x1c))->GetAt(i) == ausValue)
@@ -3231,17 +3281,17 @@ unsigned int S006bf170::FindIndexByValue(unsigned short ausValue)
     return (unsigned int)-1;
 }
 
-struct FUN_006bf340_Class
+struct NavMeshObstacleCutter_View16 // src: XBOX_DEBUG_PDB 0x8292bcd0 (old: FUN_006bf340_Class)
 {
-    bool ComputeValue_006bf340(unsigned char** a);
+    bool IsEdgeInObstacle(unsigned char** a);
 };
 
 // @fnv 0x006bf340
-// src: GUESS 0x006bf340 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8292bcd0
 // pdb: NavMeshObstacleCutter::CreateEdge | NavMeshObstacleCutter.obj | retail, object-file run extension, low
 // pdb params: apVert1, apVert2, aeEdgeType
 // pdb locals: pnewedge
-bool FUN_006bf340_Class::ComputeValue_006bf340(unsigned char** apBuffers)
+bool NavMeshObstacleCutter_View16::IsEdgeInObstacle(unsigned char** apBuffers)
 {
     if (!apBuffers[0][2] && apBuffers[0][6])
         return true;
@@ -3278,7 +3328,7 @@ FUN_006bf480_Class::FUN_006bf480_Class(unsigned short a, unsigned char b, unsign
     m_6 = 0;
 }
 
-struct S006bfd40
+struct BSSimpleArray_View493 // src: XBOX_DEBUG_PDB 0x82d48d18 (confidence: medium) (old: S006bfd40)
 {
     unsigned int BSSimpleArray_CombatSearchLocation_1024_AddUninitialized();
 };
@@ -3290,18 +3340,18 @@ struct S006bf730
 {
     int m_iWordAt00;
     int m_iWordAt04;
-    unsigned int UpdateState_006bf730(const S006bfc40& o);
+    unsigned int UpdateState_006bf730(const PortalEdgeSwap_View2& o);
 };
 // @fnv 0x006bf730
 // src: GUESS 0x006bf730 (confidence: low)
 // pdb: BSSimpleArray<PortalEdgeSwap,1024>::Add | NavMeshObstacleCutter.obj | debug, object-file run extension, low
 // pdb params: aValue
 // pdb locals: iindex
-unsigned int S006bf730::UpdateState_006bf730(const S006bfc40& o)
+unsigned int S006bf730::UpdateState_006bf730(const PortalEdgeSwap_View2& o)
 {
-    unsigned int r = ((S006bfd40*)this)->BSSimpleArray_CombatSearchLocation_1024_AddUninitialized();
+    unsigned int r = ((BSSimpleArray_View493*)this)->BSSimpleArray_CombatSearchLocation_1024_AddUninitialized();
     ((S006bfdd0*)this)->ConstructEntries((char*)this->m_iWordAt04 + r * 0x1c, 1);
-    ((S006bfc40*)((char*)this->m_iWordAt04 + r * 0x1c))->CopyFields_006bfc40(o);
+    ((PortalEdgeSwap_View2*)((char*)this->m_iWordAt04 + r * 0x1c))->OperatorAssign(o);
     return r;
 }
 
@@ -3342,11 +3392,11 @@ void FUN_006bfdd0_class::BSSimpleArray_PortalEdgeSwap_1024_InitialSetup(unsigned
 // pdb: class NavMeshObstacleCutter, size 0x48 (here 0x1), 7 members
 struct NavMeshObstacleCutter // src: XBOX_RETAIL_PDB 0x006bde50 (first retail link of 2 high-tier links to its methods; old: FUN_006bde50)
 {
-    bool CanAddEdge(void*, void*);
+    bool CheckPotentialEdgeAgainstRunningEdgeList(void*, void*);
     void* CreateObject(void*, void*, int);
     void CreateNewEdges();
 };
-// For each flagged actor, scans the array for eligible other actors, tests them with CanAddEdge and appends CreateObject results to the array at offset 0x30.
+// For each flagged actor, scans the array for eligible other actors, tests them with CheckPotentialEdgeAgainstRunningEdgeList and appends CreateObject results to the array at offset 0x30.
 // @fnv 0x006bde50
 // src: XBOX_RETAIL_PDB 0x006bde50
 // pdb: NavMeshObstacleCutter::CreateNewEdges | NavMeshObstacleCutter.obj | retail, call graph, high
@@ -3365,7 +3415,7 @@ void NavMeshObstacleCutter::CreateNewEdges()
                 continue;
             if (!((unsigned char*)other)[3] && !((unsigned char*)other)[4])
                 continue;
-            if (CanAddEdge(actor, other))
+            if (CheckPotentialEdgeAgainstRunningEdgeList(actor, other))
             {
                 void* result = CreateObject(actor, other, 0);
                 ((BSSimpleArray<void*>*)((char*)this + 0x30))->Add(result);
@@ -3380,9 +3430,9 @@ template <> void BSSimpleArray<Actor*>::Clear(bool)
 // @fnv 0x006a1890
 // src: XBOX_DEBUG_PDB 0x006a1890
 // pdb: BSSimpleArray<NavMeshPOVSearchNode,1024>::~BSSimpleArray<NavMeshPOVSearchNode,1024> | NavMeshPOVSearch.obj | debug, call graph (shared callers), high
-void FUN_006a1890_class::BSSimpleArray_NavMeshPOVSearchNode_1024_dtor()
+void BSSimpleArray_View276::BSSimpleArray_NavMeshPOVSearchNode_1024_dtor()
 {
-    *reinterpret_cast<int**>(this) = &DAT_0106b3e8;
+    *reinterpret_cast<int**>(this) = &BSSimpleArray_vftable_30;
     reinterpret_cast<BSSimpleArray<Actor*>*>(this)->Clear(true);
 }
 
@@ -3483,18 +3533,19 @@ void FUN_006a68d0_Class::ForwardCall_006a68d0()
     m_8.GO::~GO();
 }
 
-extern int DAT_0106b6fc;
+extern int NavMeshSearchClosePoint_vftable; // src: EXE 0x0106b6fc (old: DAT_0106b6fc)
 
-struct FUN_006a8a80 : public FUN_006a7b10
+struct NavMeshSearchClosePoint_View : public FUN_006a7b10 // src: XBOX_DEBUG_PDB 0x829020e0 (old: FUN_006a8a80)
 {
-    FUN_006a8a80();
+    NavMeshSearchClosePoint_View();
 };
 
 // @fnv 0x006a8a80
+// src: XBOX_DEBUG_PDB 0x829020e0
 // pdb: NavMeshSearchClosePoint::NavMeshSearchClosePoint | NavMeshSearchClosePoint.obj | debug, call graph, high
-FUN_006a8a80::FUN_006a8a80() : FUN_006a7b10()
+NavMeshSearchClosePoint_View::NavMeshSearchClosePoint_View() : FUN_006a7b10()
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_0106b6fc);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&NavMeshSearchClosePoint_vftable);
 
     reinterpret_cast<BSSimpleList<BGSPerk*>*>(reinterpret_cast<char*>(this) + 0x2074)->GetItem();
     reinterpret_cast<BSSimpleList<BGSPerk*>*>(reinterpret_cast<char*>(this) + 0x2080)->GetItem();
@@ -3544,7 +3595,7 @@ FUN_006bbc30_class* __thiscall FUN_006bbc30_class::EvaluateValue_006bbc30()
 
 
 
-struct FUN_006be660_class
+struct NavMeshObstacleCutter_View10 // src: XBOX_RETAIL_PDB 0x824af170 (old: FUN_006be660_class)
 {
     void NavMeshObstacleCutter_AddNewPOVs();
 };
@@ -3553,7 +3604,7 @@ struct FUN_006be660_class
 // src: COMMUNITY 0x006be660
 // pdb: NavMeshObstacleCutter::AddNewPOVs | NavMeshObstacleCutter.obj | retail, upstream name already matches, high
 // pdb locals: i
-void FUN_006be660_class::NavMeshObstacleCutter_AddNewPOVs()
+void NavMeshObstacleCutter_View10::NavMeshObstacleCutter_AddNewPOVs()
 {
     for (unsigned int i = 0; i < reinterpret_cast<BlkOffset08View*>(reinterpret_cast<char*>(this) + 0x1c)->GetFlags(); ++i)
     {
@@ -3573,7 +3624,7 @@ void FUN_006be660_class::NavMeshObstacleCutter_AddNewPOVs()
     }
 }
 
-struct FUN_00693bd0_class
+struct NavMeshTriangle_View4 // src: XBOX_DEBUG_PDB 0x828cedd8 (old: FUN_00693bd0_class)
 {
     void NavMeshTriangle_SetObjectCount(unsigned short aiCount);
 };
@@ -3587,7 +3638,7 @@ struct FUN_006be770_Info
     EdgeArr m_30;
 };
 
-struct FUN_006be770_class
+struct NavMeshObstacleCutter_View12 // src: XBOX_DEBUG_PDB 0x8292abd8 (old: FUN_006be770_class)
 {
     NavMesh* m_00;
     unsigned char m_04[4];
@@ -3602,25 +3653,25 @@ struct FUN_006be770_class
 // src: COMMUNITY 0x006be770
 // pdb: NavMeshObstacleCutter::SetObstacleCount | NavMeshObstacleCutter.obj | debug, upstream name already matches, high
 // pdb locals: i, ptri
-void FUN_006be770_class::NavMeshObstacleCutter_SetObstacleCount()
+void NavMeshObstacleCutter_View12::NavMeshObstacleCutter_SetObstacleCount()
 {
     for (unsigned int i = m_08->m_18; i < (unsigned int)(m_08->m_18 + m_08->m_1c); ++i)
     {
-        reinterpret_cast<FUN_00693bd0_class*>(m_00->GetTriangle((unsigned short)i))->NavMeshTriangle_SetObjectCount(m_44 + 1);
+        reinterpret_cast<NavMeshTriangle_View4*>(m_00->GetTriangle((unsigned short)i))->NavMeshTriangle_SetObjectCount(m_44 + 1);
     }
 
     for (unsigned int j = 0; j < reinterpret_cast<BlkOffset08View*>(&m_08->m_30)->GetFlags(); ++j)
     {
         NavMeshTriangle* triangle = m_00->GetTriangle(m_08->m_30.Object_GetIndexedValue_006a1440(j));
 
-        reinterpret_cast<FUN_00693bd0_class*>(triangle)->NavMeshTriangle_SetObjectCount(triangle->GetBits13To15() + 1);
+        reinterpret_cast<NavMeshTriangle_View4*>(triangle)->NavMeshTriangle_SetObjectCount(triangle->GetBits13To15() + 1);
     }
 }
 
 extern float g_011c7278_arg1;
 bool __cdecl NavMeshObstacleManager_IsPointInBox(Point3Storage const&, void* const&, float, float);
 
-struct FUN_006bf2d0_class
+struct NavMeshObstacleCutter_View15 // src: XBOX_RETAIL_PDB 0x824abf28 (old: FUN_006bf2d0_class)
 {
     int m_iWordAt00;
     void* m_iWordAt04;
@@ -3633,7 +3684,7 @@ struct FUN_006bf2d0_class
 // pdb: NavMeshObstacleCutter::IsPointInObstacleArea | NavMeshObstacleCutter.obj | retail, upstream name already matches, high
 // pdb params: aPoint
 // pdb locals: i
-bool FUN_006bf2d0_class::NavMeshObstacleCutter_IsPointInObstacleArea(Point3Storage* aPoint)
+bool NavMeshObstacleCutter_View15::NavMeshObstacleCutter_IsPointInObstacleArea(Point3Storage* aPoint)
 {
     for (unsigned int i = 0; i < ((BlkOffset08View*)((char*)m_8 + 0x20))->GetFlags(); i++)
     {
@@ -3660,21 +3711,21 @@ int __cdecl Runtime_CompareUnsignedValues(unsigned int* puiLeft, unsigned int* p
 
 int __fastcall GetSignFlags(float* pfValue);
 
-struct A06F0Key
+struct AngleSinCos // src: XBOX_RETAIL_PDB 0x82233ea8 (old: A06F0Key)
 {
     float m_fKey;
     float m_fTime;
 
-    bool CompareKeysBySignAndTime(A06F0Key* pkOther);
+    bool AngleSinCos_OperatorLessEqual(AngleSinCos* pkOther);
 };
 
 // Compares this key with another by the result of GetSignFlags on m_fKey, then by m_fTime (ascending for 0/3, descending otherwise).
 // @fnv 0x006a06f0
-// src: GUESS 0x006a06f0 (confidence: high)
+// src: XBOX_RETAIL_PDB 0x82233ea8
 // pdb: AngleSinCos::operator<= | NavMeshPOVSearch.obj | debug, call graph, medium
 // pdb params: aAngle
 // pdb locals: iotherQuadrant, ithisQuadrant
-bool A06F0Key::CompareKeysBySignAndTime(A06F0Key* pkOther)
+bool AngleSinCos::AngleSinCos_OperatorLessEqual(AngleSinCos* pkOther)
 {
     int iThis = GetSignFlags(&m_fKey);
     int iOtherSignFlags = GetSignFlags(&pkOther->m_fKey);
@@ -3699,7 +3750,7 @@ struct MemberA_6a1500
     ~MemberA_6a1500();
 };
 
-struct MemberB_6a1500
+struct AStarQueue_View6 // src: XBOX_DEBUG_PDB 0x82913a68 (confidence: medium) (old: MemberB_6a1500)
 {
     int unk0000, unk0004, unk0008, unk000C, unk0010, unk0014, unk0018, unk001C;
     int unk0020, unk0024, unk0028, unk002C, unk0030, unk0034, unk0038, unk003C;
@@ -3957,8 +4008,8 @@ struct MemberB_6a1500
     int unk1FA0, unk1FA4, unk1FA8, unk1FAC, unk1FB0, unk1FB4, unk1FB8, unk1FBC;
     int unk1FC0, unk1FC4, unk1FC8, unk1FCC, unk1FD0, unk1FD4, unk1FD8, unk1FDC;
 
-    MemberB_6a1500();
-    ~MemberB_6a1500();
+    AStarQueue_View6();
+    ~AStarQueue_View6();
 };
 
 struct MemberC_6a1500
@@ -3988,24 +4039,25 @@ struct MemberC_6a1500
     MemberC_6a1500();
 };
 
-struct FUN_006a1500_cls
+struct AStarSearch_View10 // src: XBOX_RETAIL_PDB 0x82497870 (old: FUN_006a1500_cls)
 {
     virtual void unk00();
     MemberA_6a1500 m_04;
-    MemberB_6a1500 m_14;
+    AStarQueue_View6 m_14;
     MemberC_6a1500 m_1ff4;
     int m_2048;
     int m_204c;
     int m_2050;
     char m_2054;
 
-    FUN_006a1500_cls();
+    AStarSearch_View10();
 };
 
 // Initializes m_2048, m_204c, m_2050 and m_2054 to zero; the member objects are constructed by their own constructors.
 // @fnv 0x006a1500
+// src: XBOX_RETAIL_PDB 0x82497870
 // pdb: AStarSearch<NavMeshPOVSearchNode,NavMeshPOVSearchLink>::AStarSearch<NavMeshPOVSearchNode,NavMeshPOVSearchLink> | NavMeshPOVSearch.obj | debug, call graph, medium
-FUN_006a1500_cls::FUN_006a1500_cls()
+AStarSearch_View10::AStarSearch_View10()
 {
     m_2048 = 0;
     m_204c = 0;
@@ -4013,14 +4065,14 @@ FUN_006a1500_cls::FUN_006a1500_cls()
     m_2054 = 0;
 }
 
-struct FUN_006a1920_cls;
+struct BSSimpleArray_View278;
 
-struct S6a21c0_helper
+struct BSSimpleArray_View499 // src: XBOX_DEBUG_PDB 0x828f0588 (old: S6a21c0_helper)
 {
     void Call(void* aiNewSize, int aiCopyCount);
 };
 
-struct FUN_006a1920_cls
+struct BSSimpleArray_View278 // src: XBOX_DEBUG_PDB 0x828ee258 (old: FUN_006a1920_cls)
 {
     virtual void v0();
     virtual int v1(int a);
@@ -4034,7 +4086,7 @@ struct FUN_006a1920_cls
 // src: XBOX_DEBUG_PDB 0x006a1920
 // pdb: BSSimpleArray<PathingNode,1024>::AddUninitialized | NavMeshPOVSearch.obj | debug, call graph, high
 // pdb locals: inewSize
-int FUN_006a1920_cls::BSSimpleArray_PathingNode_1024_AddUninitialized()
+int BSSimpleArray_View278::BSSimpleArray_PathingNode_1024_AddUninitialized()
 {
     if (reinterpret_cast<S5460*>(this)->BSSimpleArray_NavMeshInfo_1024_ShouldGrow() != 0)
     {
@@ -4047,7 +4099,7 @@ int FUN_006a1920_cls::BSSimpleArray_PathingNode_1024_AddUninitialized()
         else
         {
             void* p = (void*)reinterpret_cast<S5460*>(this)->BSSimpleArray_NavMeshInfo_1024_GetNewSizeForGrow();
-            reinterpret_cast<S6a21c0_helper*>(this)->Call(p, m_8);
+            reinterpret_cast<BSSimpleArray_View499*>(this)->Call(p, m_8);
             m_iThirdValue = p;
         }
     }
@@ -4061,20 +4113,20 @@ struct FUN_006a1a50_pair
     unsigned int hi;
 };
 
-struct FUN_006a1a50_cls
+struct BSSimpleArray_View27 // src: XBOX_DEBUG_PDB 0x828ee558 (old: FUN_006a1a50_cls)
 {
     int m_00;
     FUN_006a1a50_pair* m_04;
     int BSSimpleArray_NiPoint2_1024_AddUninitialized();
     void ConstructPendingItems(int a, int b);
-    int UpdateState_006a1a50(const FUN_006a1a50_pair* src);
+    int BSSimpleArray_Add_2(const FUN_006a1a50_pair* src);
 };
 
 // @fnv 0x006a1a50
-// src: GUESS 0x006a1a50 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x828ee558
 // pdb: BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024>::_Reallocate | NavMeshPOVSearch.obj | debug, object-file run extension, low
 // pdb params: apBuffer, aiNewSizeInItem
-int FUN_006a1a50_cls::UpdateState_006a1a50(const FUN_006a1a50_pair* src)
+int BSSimpleArray_View27::BSSimpleArray_Add_2(const FUN_006a1a50_pair* src)
 {
     unsigned int idx = BSSimpleArray_NiPoint2_1024_AddUninitialized();
     ConstructPendingItems((int)(m_04 + idx), 1);
@@ -4082,7 +4134,7 @@ int FUN_006a1a50_cls::UpdateState_006a1a50(const FUN_006a1a50_pair* src)
     return idx;
 }
 
-struct FUN_006a21c0_class
+struct BSSimpleArray_View28 // src: XBOX_DEBUG_PDB 0x828f0588 (old: FUN_006a21c0_class)
 {
     virtual void v0();
     virtual int v4(int value);
@@ -4103,7 +4155,7 @@ struct FUN_006a21c0_class
 // pdb: BSSimpleArray<PathingNode,1024>::_ReallocateBuffer | NavMeshPOVSearch.obj | debug, call graph (shared callers), high
 // pdb params: aiNewSize, aiCopyCount
 // pdb locals: pnewBuffer
-void __thiscall FUN_006a21c0_class::BSSimpleArray_PathingNode_1024_ReallocateBuffer(int aiNewSize, int aiCopyCount)
+void __thiscall BSSimpleArray_View28::BSSimpleArray_PathingNode_1024_ReallocateBuffer(int aiNewSize, int aiCopyCount)
 {
     if (m_iWordAt04 != 0)
     {
@@ -4150,7 +4202,7 @@ void PendingItem::operator delete(void* p, void* where)
 // @fnv 0x006a23a0
 // pdb: BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024>::Clear | NavMeshPOVSearch.obj | debug, object-file run extension, low
 // pdb params: abFreeMemory
-void FUN_006a2470_class::ConstructPendingItems(int apItems, int aiCount)
+void BSSimpleArray_View96::ConstructPendingItems(int apItems, int aiCount)
 {
     for (unsigned int i = 0; i < (unsigned int)aiCount; i++)
     {
@@ -4168,24 +4220,25 @@ struct FUN_006a2500_base
     ~FUN_006a2500_base();
 };
 
-struct Singleton_006a2500
+struct MemoryManager_View87 // src: XBOX_RETAIL_PDB 0x8220af80 (old: Singleton_006a2500)
 {
     void* GetHandle();
 };
 
-Singleton_006a2500* MemoryManager_Instance();
+MemoryManager_View87* MemoryManager_Instance();
 
-struct FUN_006a2500_cls : FUN_006a2500_base
+struct BSScrapArray_View6 : FUN_006a2500_base // src: XBOX_DEBUG_PDB 0x828f14e0 (old: FUN_006a2500_cls)
 {
     void* m_10;
-    FUN_006a2500_cls();
+    BSScrapArray_View6();
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
-    virtual ~FUN_006a2500_cls();
+    virtual ~BSScrapArray_View6();
 };
 
 // Initializes the object by storing the handle from FUN_00401020 and calling FUN_006b3eb0 with zero arguments.
 // @fnv 0x006a2500
-FUN_006a2500_cls::FUN_006a2500_cls()
+// src: XBOX_DEBUG_PDB 0x828f14e0
+BSScrapArray_View6::BSScrapArray_View6()
 {
     m_10 = MemoryManager_Instance()->GetHandle();
     BSSimpleArray_float_1024_InitialSetup(0, 0);
@@ -4215,7 +4268,7 @@ void __thiscall FUN_006a26d0_class::ConstructItems(int base, int count)
     }
 }
 
-extern int DAT_0106b460;
+extern int BSSimpleArray_vftable_35; // src: EXE 0x0106b460 (old: DAT_0106b460)
 
 struct FUN_006a2900_shell
 {
@@ -4229,7 +4282,7 @@ struct FUN_006a2900_shell
 // pdb: BSSimpleArray<FastNavMeshVertHandle,1024>::~BSSimpleArray<FastNavMeshVertHandle,1024> | NavMeshPOVSearch.obj | debug, object-file run extension, low
 void FUN_006a2900_shell::SetVirtualTableAndProcessState_006a2900()
 {
-    vtable = &DAT_0106b460;
+    vtable = &BSSimpleArray_vftable_35;
     FUN_008454f0(1);
 }
 
@@ -4311,7 +4364,7 @@ struct SlotNode
     virtual void v58(SlotSource* arg);
 };
 
-struct FUN_006a61b0_cls
+struct NavMeshRender_View4 // src: XBOX_RETAIL_PDB 0x8249ac58 (old: FUN_006a61b0_cls)
 {
     int unk00;
     SlotHolder m_04;
@@ -4324,7 +4377,7 @@ struct FUN_006a61b0_cls
 // src: COMMUNITY 0x006a61b0
 // pdb: NavMeshRender::Update | NavMeshRender.obj | retail, upstream name already matches, high
 // pdb locals: bupdate, pactor, UpdateData
-void FUN_006a61b0_cls::NavMeshRender_Update()
+void NavMeshRender_View4::NavMeshRender_Update()
 {
     if (m_04.Get() && m_04.Get()->Resolve())
     {
@@ -4362,36 +4415,38 @@ struct FNVDestination
 
 struct FNVHost
 {
-    void __thiscall SetDestinationValue(FNVDestination* pkItem, int key, FNVValue val);
+    void __thiscall NiTMapBase_SetValue_4(FNVDestination* pkItem, int key, FNVValue val);
 };
 
 // Stores value into destination->unk04 and passes extra to destination->embedded.FUN_006e5cc0.
 // @fnv 0x006a63e0
+// src: XBOX_RETAIL_PDB 0x82892ee8
 // pdb: NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,NiPointer<ObstacleData> > >,bhkRigidBody *,NiPointer<ObstacleData> >::SetValue | NavMeshObstacleManager.obj | retail, vtable slot, high
 // pdb params: pkItem, key, val
-void FNVHost::SetDestinationValue(FNVDestination* pkItem, int key, FNVValue val)
+void FNVHost::NiTMapBase_SetValue_4(FNVDestination* pkItem, int key, FNVValue val)
 {
     pkItem->unk04 = key;
     pkItem->embedded.FUN_006e5cc0(&val);
 }
 
-class Base_b9345
+class NiTMapBase_View91 // src: XBOX_DEBUG_PDB 0x828fab38 (confidence: medium) (old: Base_b9345)
 {
   public:
-    virtual ~Base_b9345();
+    virtual ~NiTMapBase_View91();
     unsigned int unk04;
     unsigned int unk08;
 };
 
-class FUN_006a6450 : public Base_b9345
+class NiTMap_View62 : public NiTMapBase_View91 // src: XBOX_DEBUG_PDB 0x828faaf8 (old: FUN_006a6450)
 {
   public:
-    virtual ~FUN_006a6450();
+    virtual ~NiTMap_View62();
     void DoCleanup();
 };
 
 // @fnv 0x006a6450
-FUN_006a6450::~FUN_006a6450()
+// src: XBOX_DEBUG_PDB 0x828faaf8
+NiTMap_View62::~NiTMap_View62()
 {
     DoCleanup();
 }
@@ -4420,26 +4475,27 @@ struct FUN_006a8530_base
     ~FUN_006a8530_base();
 };
 
-struct Singleton_006a8530
+struct MemoryManager_View88 // src: XBOX_RETAIL_PDB 0x8220af80 (old: Singleton_006a8530)
 {
     void* GetHandle();
 };
 
-Singleton_006a8530* MemoryManager_Instance();
+MemoryManager_View88* MemoryManager_Instance();
 
-struct FUN_006a8530_cls : FUN_006a8530_base
+struct BSScrapArray_View7 : FUN_006a8530_base // src: XBOX_DEBUG_PDB 0x82900698 (old: FUN_006a8530_cls)
 {
     void* m_10;
-    FUN_006a8530_cls();
+    BSScrapArray_View7();
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
-    virtual ~FUN_006a8530_cls();
+    virtual ~BSScrapArray_View7();
 };
 
 // Stores the handle from FUN_00401020() in m_10, then calls FUN_006b3eb0(0, 0).
 // @fnv 0x006a8530
+// src: XBOX_DEBUG_PDB 0x82900698
 // pdb: BSSimpleArray<CombatSearchDoor,1024>::_InitialSetup | CombatGroup.obj | debug, object-file run extension, low
 // pdb params: aiReserveSize, aiInitialSize
-FUN_006a8530_cls::FUN_006a8530_cls()
+BSScrapArray_View7::BSScrapArray_View7()
 {
     m_10 = MemoryManager_Instance()->GetHandle();
     BSSimpleArray_float_1024_InitialSetup(0, 0);
@@ -4498,26 +4554,27 @@ SlotNodeItem* SlotOwnerCls::PopSlotNode()
     return result;
 }
 
-extern int DAT_0106b830;
+extern int NavMeshSearchLOS_vftable; // src: EXE 0x0106b830 (old: DAT_0106b830)
 extern int DAT_0106b7f0;
 
-struct FUN_006aa620_CallTarget
+struct NiPointer_View42 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: FUN_006aa620_CallTarget)
 {
-    void __thiscall FUN_00633c90(int value);
+    void __thiscall NiPointer_Constructor_3(int value);
 };
 
-struct FUN_006aa620 : public FUN_006a7b10
+struct NavMeshSearchLOS_View : public FUN_006a7b10 // src: XBOX_RETAIL_PDB 0x824a0378 (confidence: medium) (old: FUN_006aa620)
 {
-    FUN_006aa620();
+    NavMeshSearchLOS_View();
 };
 
 // @fnv 0x006aa620
+// src: XBOX_RETAIL_PDB 0x824a0378 (confidence: medium)
 // pdb: NavMeshSearchLOS::NavMeshSearchLOS | NavMeshSearchLOS.obj | debug, object-file run extension, low
-FUN_006aa620::FUN_006aa620()
+NavMeshSearchLOS_View::NavMeshSearchLOS_View()
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_0106b830);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&NavMeshSearchLOS_vftable);
 
-    reinterpret_cast<FUN_006aa620_CallTarget*>(reinterpret_cast<unsigned char*>(this) + 0x2070)->FUN_00633c90(0);
+    reinterpret_cast<NiPointer_View42*>(reinterpret_cast<unsigned char*>(this) + 0x2070)->NiPointer_Constructor_3(0);
 
     *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(this) + 0x2058) = 0;
 
@@ -4615,16 +4672,17 @@ unsigned int NavMeshTriangle_GetCoverLevel(float afHeight, bool abRoundDown, boo
 
 struct PathSmootherCleanup
 {
-    void FUN_006b3710();
-    PathSmootherCleanup* FUN_006b3970(unsigned int flags);
+    void BSSimpleArray_Destructor_17();
+    PathSmootherCleanup* BSSimpleArray_ScalarDeletingDestructor_41(unsigned int flags);
 };
 
-// Calls FUN_006b3710, then deallocates this if flags has bit 0 set, and returns this.
+// Calls BSSimpleArray_Destructor_17, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x006b3970
+// src: XBOX_RETAIL_PDB 0x824a38e0
 // pdb: BSSimpleArray<PathSmootherPOVSearch::PathEdgeVert,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | retail, vtable slot, high
-PathSmootherCleanup* PathSmootherCleanup::FUN_006b3970(unsigned int flags)
+PathSmootherCleanup* PathSmootherCleanup::BSSimpleArray_ScalarDeletingDestructor_41(unsigned int flags)
 {
-    FUN_006b3710();
+    BSSimpleArray_Destructor_17();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -4637,7 +4695,7 @@ struct FUN_006b3cb0_item
     unsigned int m_08;
 };
 
-struct FUN_006b3cb0_pt
+struct PathSmootherPOVLink_View4 // src: XBOX_DEBUG_PDB 0x82912fc8 (old: FUN_006b3cb0_pt)
 {
     void PathSmootherPOVLink_Copy();
 };
@@ -4645,12 +4703,12 @@ struct FUN_006b3cb0_pt
 struct FUN_006b3cb0_arg2
 {
     FUN_006b3cb0_item* Object_GetIndexedValue_006a1440(int index);
-    void UpdateState_006a8890(int a, int b);
+    void BSSimpleArray_SetSize_6(int a, int b);
 };
 
 struct FUN_006b3cb0_arg3
 {
-    FUN_006b3cb0_pt* GetBufferElementAddress(int index, void* p);
+    PathSmootherPOVLink_View4* GetBufferElementAddress(int index, void* p);
     void AllocateStorage_006b4450(int a, int b);
 };
 
@@ -4678,7 +4736,7 @@ struct FUN_006b3cb0_node
     FUN_006b3cb0_node* m_54;
 };
 
-class FUN_006b3cb0_cls
+class AStarSearch_View16 // src: XBOX_DEBUG_PDB 0x829137b0 (confidence: medium) (old: FUN_006b3cb0_cls)
 {
   public:
     bool CopyNodeListToArrays(FUN_006b3cb0_node* head, FUN_006b3cb0_arg2* a2, FUN_006b3cb0_arg3* a3);
@@ -4688,7 +4746,7 @@ class FUN_006b3cb0_cls
 // pdb: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::GetPathToNode | PathSmootherPOV.obj | debug, call graph, medium
 // pdb params: apFinalNode, apReturnArray, apReturnLinkArray
 // pdb locals: icount, iindex, pcurrent
-bool FUN_006b3cb0_cls::CopyNodeListToArrays(FUN_006b3cb0_node* head, FUN_006b3cb0_arg2* pItemArray,
+bool AStarSearch_View16::CopyNodeListToArrays(FUN_006b3cb0_node* head, FUN_006b3cb0_arg2* pItemArray,
                                             FUN_006b3cb0_arg3* pPointArray)
 {
     if (head == 0)
@@ -4703,7 +4761,7 @@ bool FUN_006b3cb0_cls::CopyNodeListToArrays(FUN_006b3cb0_node* head, FUN_006b3cb
         count = count + 1;
         node7 = node7->m_54;
     }
-    pItemArray->UpdateState_006a8890(count, 1);
+    pItemArray->BSSimpleArray_SetSize_6(count, 1);
     pPointArray->AllocateStorage_006b4450(count - 1, 1);
     node7 = head;
     int i6 = count - 1;
@@ -4781,7 +4839,7 @@ void FUN_006b3e10_cls::InsertSorted(SortNodeB5152* node)
     *slot = node;
 }
 
-struct FUN_006b3fd0_cls
+struct BSSimpleArray_View16 // src: XBOX_RETAIL_PDB 0x824a3298 (confidence: medium) (old: FUN_006b3fd0_cls)
 {
     virtual void v0();
     virtual int v1(int arg);
@@ -4790,13 +4848,13 @@ struct FUN_006b3fd0_cls
     int m_0c;
     bool BSSimpleArray_NavMeshInfo_1024_ShouldGrow();
     int BSSimpleArray_NavMeshInfo_1024_GetNewSizeForGrow();
-    void AllocateStorage_006b4590(int a, int b);
-    unsigned int UpdateState_006b3fd0();
+    void BSSimpleArray__ReallocateBuffer_3(int a, int b);
+    unsigned int AddUninitialized();
 };
 
 // @fnv 0x006b3fd0
-// src: GUESS 0x006b3fd0 (confidence: low)
-unsigned int FUN_006b3fd0_cls::UpdateState_006b3fd0()
+// src: GUESS 0x006b3fd0 (confidence: high)
+unsigned int BSSimpleArray_View16::AddUninitialized()
 {
     if (BSSimpleArray_NavMeshInfo_1024_ShouldGrow())
     {
@@ -4809,7 +4867,7 @@ unsigned int FUN_006b3fd0_cls::UpdateState_006b3fd0()
         else
         {
             int p = BSSimpleArray_NavMeshInfo_1024_GetNewSizeForGrow();
-            AllocateStorage_006b4590(p, m_08);
+            BSSimpleArray__ReallocateBuffer_3(p, m_08);
             m_0c = p;
         }
     }
@@ -4931,7 +4989,7 @@ FnvOpenNode* FnvOpenList::PopOpenNode()
     return pRes;
 }
 
-struct FUN_006b1d80_sub
+struct PathSmootherPOVLink_View2 // src: XBOX_DEBUG_PDB 0x8290ef18 (old: FUN_006b1d80_sub)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -4949,7 +5007,7 @@ struct FUN_006b1d80_sub
     unsigned int unk34;
     unsigned int unk38;
     unsigned int unk3C;
-    void FUN_006b1d80();
+    void PathSmootherPOVLink_Constructor();
 };
 
 struct FUN_006b43f0_cls
@@ -4959,7 +5017,7 @@ struct FUN_006b43f0_cls
     unsigned int unk08;
     unsigned int unk0C;
     unsigned int unk10;
-    FUN_006b1d80_sub m_14;
+    PathSmootherPOVLink_View2 m_14;
     unsigned int m_54;
     unsigned int m_58;
     unsigned int m_5c;
@@ -4968,7 +5026,7 @@ struct FUN_006b43f0_cls
     FUN_006b43f0_cls* Constructor();
 };
 
-// Initializes the object: zeroes m_00 and m_04, calls m_14.FUN_006b1d80(), clears m_54 through m_64, and returns this.
+// Initializes the object: zeroes m_00 and m_04, calls m_14.PathSmootherPOVLink_Constructor(), clears m_54 through m_64, and returns this.
 // @fnv 0x006b43f0
 // pdb: BSSimpleArray<NavMesh *,1024>::_DestructItems | PathSmootherPOV.obj | debug, object-file run extension, low
 // pdb params: apFirstAddr, aiCount
@@ -4977,7 +5035,7 @@ FUN_006b43f0_cls* FUN_006b43f0_cls::Constructor()
 {
     m_00 = 0.0f;
     m_04 = 0.0f;
-    m_14.FUN_006b1d80();
+    m_14.PathSmootherPOVLink_Constructor();
     m_54 = 0;
     m_58 = 0;
     m_5c = 0;
@@ -4986,7 +5044,7 @@ FUN_006b43f0_cls* FUN_006b43f0_cls::Constructor()
     return this;
 }
 
-struct B4590Buffer
+struct BSSimpleArray_View22 // src: XBOX_RETAIL_PDB 0x824a3298 (confidence: medium) (old: B4590Buffer)
 {
     virtual void vfunc00();
     virtual void* Allocate(unsigned int uiSize);
@@ -4999,13 +5057,13 @@ struct B4590Buffer
 
     void Copy(void* pDest, void* pSrc, unsigned int ItemUpdateArray);
     void Free();
-    void AllocateStorage_006b4590(unsigned int uiNewSize, unsigned int uiOldSize);
+    void BSSimpleArray__ReallocateBuffer_3(unsigned int uiNewSize, unsigned int uiOldSize);
 };
 
 // @fnv 0x006b4590
-// src: GUESS 0x006b4590 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824a3298 (confidence: medium)
 // pdb: BSSimpleArray<NavMesh *,1024>::_DeallocateBuffer | PathSmootherPOV.obj | debug, object-file run extension, low
-void B4590Buffer::AllocateStorage_006b4590(unsigned int uiNewSize, unsigned int uiOldSize)
+void BSSimpleArray_View22::BSSimpleArray__ReallocateBuffer_3(unsigned int uiNewSize, unsigned int uiOldSize)
 {
     if (m_pBase)
     {
@@ -5028,24 +5086,24 @@ void B4590Buffer::AllocateStorage_006b4590(unsigned int uiNewSize, unsigned int 
     }
 }
 
-class Sub_b9491
+class BSSimpleArray_View512 // src: XBOX_DEBUG_PDB 0x828df310 (old: Sub_b9491)
 {
   public:
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
     unsigned int m_0c;
-    ~Sub_b9491();
+    ~BSSimpleArray_View512();
 };
 
-class Sub2_b9491
+class BSSimpleArray_View506 // src: XBOX_DEBUG_PDB 0x827a3ce0 (old: Sub2_b9491)
 {
   public:
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
     unsigned int m_0c;
-    ~Sub2_b9491();
+    ~BSSimpleArray_View506();
 };
 
 class Ref54_b9491
@@ -5054,13 +5112,13 @@ class Ref54_b9491
     void PathingRequestCoveredMove_SetCombatCoverLocation(int a1);
 };
 
-class Ref58_b9491
+class NavMeshBounds_View8 // src: XBOX_DEBUG_PDB 0x82917430 (old: Ref58_b9491)
 {
   public:
     int NavMeshBounds_Destroy(int a1);
 };
 
-class FUN_006b4790_cls
+class NavMeshInfo_View2 // src: XBOX_RETAIL_PDB 0x824a6988 (old: FUN_006b4790_cls)
 {
   public:
     unsigned int m_00;
@@ -5072,18 +5130,19 @@ class FUN_006b4790_cls
     unsigned int m_18;
     unsigned int m_1c;
     unsigned int m_20;
-    Sub_b9491 m_24;
-    Sub_b9491 m_34;
-    Sub2_b9491 m_44;
+    BSSimpleArray_View512 m_24;
+    BSSimpleArray_View512 m_34;
+    BSSimpleArray_View506 m_44;
     Ref54_b9491* m_54;
-    Ref58_b9491* m_58;
-    ~FUN_006b4790_cls();
+    NavMeshBounds_View8* m_58;
+    ~NavMeshInfo_View2();
 };
 
 // Destructor: if m_54 is set, calls FUN_006d3100(0) on it; if m_58 is set, calls FUN_006b4850(1) on it.
 // @fnv 0x006b4790
+// src: XBOX_RETAIL_PDB 0x824a6988
 // pdb: NavMeshInfo::~NavMeshInfo | NavMeshInfo.obj | debug, object-file gap fill, medium
-FUN_006b4790_cls::~FUN_006b4790_cls()
+NavMeshInfo_View2::~NavMeshInfo_View2()
 {
     if (m_54 != 0)
     {
@@ -5091,8 +5150,8 @@ FUN_006b4790_cls::~FUN_006b4790_cls()
     }
     if (m_58 != 0)
     {
-        Ref58_b9491* a = m_58;
-        Ref58_b9491* b5 = a;
+        NavMeshBounds_View8* a = m_58;
+        NavMeshBounds_View8* b5 = a;
         b5 ? b5->NavMeshBounds_Destroy(1) : 0;
     }
 }
@@ -7182,9 +7241,9 @@ struct SubC
     SubC();
 };
 
-struct FUN_006b8d90
+struct AStarSearch_View17 // src: XBOX_RETAIL_PDB 0x824a9c10 (old: FUN_006b8d90)
 {
-    virtual ~FUN_006b8d90();
+    virtual ~AStarSearch_View17();
     SubA m_04;
     SubB m_14;
     SubC m_1ff4;
@@ -7193,13 +7252,14 @@ struct FUN_006b8d90
     int m_2050;
     unsigned char m_2054;
 
-    FUN_006b8d90();
+    AStarSearch_View17();
 };
 
 // Initializes m_2048, m_204c, m_2050 and m_2054 to zero.
 // @fnv 0x006b8d90
+// src: XBOX_RETAIL_PDB 0x824a9c10
 // pdb: AStarSearch<NavMeshInfo const *,TESObjectREFR *>::AStarSearch<NavMeshInfo const *,TESObjectREFR *> | NavMeshInfoSearch.obj | debug, object-file run extension, low
-FUN_006b8d90::FUN_006b8d90()
+AStarSearch_View17::AStarSearch_View17()
 {
     m_2048 = 0;
     m_204c = 0;
@@ -7287,11 +7347,11 @@ void __thiscall S_006b94a0_Table::InsertNode(S_006b94a0_Node* node)
 }
 
 namespace fnv_006b9590 {
-struct MM_6b9590
+struct MemoryManager_View66 // src: XBOX_RETAIL_PDB 0x8220af80 (old: MM_6b9590)
 {
-    void* FUN_00aa42e0();
+    void* MemoryManager_GetThreadScrapHeap();
 };
-MM_6b9590* __cdecl MemoryManager_Instance();
+MemoryManager_View66* __cdecl MemoryManager_Instance();
 
 struct Base_6b9760
 {
@@ -7302,19 +7362,20 @@ struct Base_6b9760
     Base_6b9760();
 };
 
-struct FUN_006b9590 : public Base_6b9760
+struct BSScrapArray_View22 : public Base_6b9760 // src: XBOX_DEBUG_PDB 0x829205f0 (old: FUN_006b9590)
 {
     void* unk10;
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
-    FUN_006b9590();
-    virtual ~FUN_006b9590();
+    BSScrapArray_View22();
+    virtual ~BSScrapArray_View22();
 };
 
-// Initializes unk10 from FUN_00401020()->FUN_00aa42e0() and calls FUN_006b3eb0 with 0, 0.
+// Initializes unk10 from FUN_00401020()->MemoryManager_GetThreadScrapHeap() and calls FUN_006b3eb0 with 0, 0.
 // @fnv 0x006b9590
-FUN_006b9590::FUN_006b9590()
+// src: XBOX_DEBUG_PDB 0x829205f0
+BSScrapArray_View22::BSScrapArray_View22()
 {
-    unk10 = MemoryManager_Instance()->FUN_00aa42e0();
+    unk10 = MemoryManager_Instance()->MemoryManager_GetThreadScrapHeap();
     BSSimpleArray_float_1024_InitialSetup(0, 0);
 }
 }  // namespace fnv_006b9590
@@ -7377,17 +7438,17 @@ bool __cdecl ComputeBarycentricCoordinates(const float* apVertexA, const float* 
     return true;
 }
 
-struct FUN_006b9940_cls
+struct NiPoint3_View34 // src: XBOX_DEBUG_PDB 0x824f8de0 (old: FUN_006b9940_cls)
 {
     float x;
     float y;
     float z;
-    float DotProduct(FUN_006b9940_cls* other);
-    void SubtractIntoVector(FUN_006b9940_cls* out, FUN_006b9940_cls* in);
-    void FUN_00439e90(FUN_006b9940_cls* out, FUN_006b9940_cls* in);
+    float DotProduct(NiPoint3_View34* other);
+    void SubtractIntoVector(NiPoint3_View34* out, NiPoint3_View34* in);
+    void NiPoint3_OperatorAdd(NiPoint3_View34* out, NiPoint3_View34* in);
 };
 
-FUN_006b9940_cls* __cdecl FUN_004a3760(FUN_006b9940_cls* out, float scale, FUN_006b9940_cls* v);
+NiPoint3_View34* __cdecl OperatorMultiply(NiPoint3_View34* out, float scale, NiPoint3_View34* v);
 void __cdecl sqrt_004019b0(float value);
 
 // @fnv 0x006b9940
@@ -7395,23 +7456,23 @@ void __cdecl sqrt_004019b0(float value);
 // pdb: NavMeshMath::DistanceFromLine | NavMeshMath.obj | debug, upstream name already matches, high
 // pdb params: aPoint, aLineStart, aLineEnd
 // pdb locals: d, b, c2, c1, v, w, p
-void __cdecl NavMeshMath_DistanceFromLine(FUN_006b9940_cls* aPoint, FUN_006b9940_cls* aLineStart, FUN_006b9940_cls* aLineEnd)
+void __cdecl NavMeshMath_DistanceFromLine(NiPoint3_View34* aPoint, NiPoint3_View34* aLineStart, NiPoint3_View34* aLineEnd)
 {
-    FUN_006b9940_cls v0c2;
-    FUN_006b9940_cls v18;
-    FUN_006b9940_cls v2;
+    NiPoint3_View34 v0c2;
+    NiPoint3_View34 v18;
+    NiPoint3_View34 v2;
     float dot4;
     float dotVal;
     float scaleTmp;
-    FUN_006b9940_cls v3c4;
-    FUN_006b9940_cls v48;
+    NiPoint3_View34 v3c4;
+    NiPoint3_View34 v48;
 
     aLineEnd->SubtractIntoVector(&v2, aLineStart);
     aPoint->SubtractIntoVector(&v18, aLineStart);
     dot4 = v18.DotProduct(&v2);
     dotVal = v2.DotProduct(&v2);
     scaleTmp = dot4 / dotVal;
-    aLineStart->FUN_00439e90(&v0c2, FUN_004a3760(&v48, scaleTmp, &v2));
+    aLineStart->NiPoint3_OperatorAdd(&v0c2, OperatorMultiply(&v48, scaleTmp, &v2));
     aPoint->SubtractIntoVector(&v3c4, &v0c2);
     sqrt_004019b0(v3c4.DotProduct(&v3c4));
 }
@@ -7424,11 +7485,11 @@ NiPoint2 operator*(float s, const NiPoint2& p);
 
 // Tests whether segments a-b and c-d cross and, if so, writes the intersection point to out and returns true.
 // @fnv 0x006b9e90
-// src: XBOX_PDB 0x006b9e90
+// src: XBOX_RETAIL_PDB 0x82249718 (was XBOX_PDB)
 // pdb: NavMeshMath::Find2DIntersection | NavMeshMath.obj | debug, call graph (shared callers), medium
 // pdb params: aSegment1Start, aSegment1End, aSegment2Start, aSegment2End, apReturnIntersection
 // pdb locals: fa2, fa1, fa3, fa4, t
-bool NavMeshMath_Find2DIntersection_006b9e90(const NiPoint2& aStart1, const NiPoint2& aEnd1, const NiPoint2& aStart2, const NiPoint2& aEnd2,
+bool NavMeshMath_Find2DIntersection_3(const NiPoint2& aStart1, const NiPoint2& aEnd1, const NiPoint2& aStart2, const NiPoint2& aEnd2,
                   NiPoint2& aOutPoint)
 {
     float sideD = (aStart1.x - aEnd2.x) * (aEnd1.y - aEnd2.y) - (aStart1.y - aEnd2.y) * (aEnd1.x - aEnd2.x);
@@ -7494,7 +7555,7 @@ bool __cdecl NavMeshMath_Find2DIntersectionStable(const ThreeDimensionalVector* 
 
 // Two-segment test: point lookups from two containers, cross products, and a
 // parameter interpolation of the second segment onto the output point.
-struct FUN_006ba7e0_cls
+struct NiPoint3_View94 // src: XBOX_DEBUG_PDB 0x824f8de0 (old: FUN_006ba7e0_cls)
 {
     void GetPoint(Point3Storage* out, unsigned int idx);
     Point3Storage* Xform(Point3Storage* out, Point3Storage* p);
@@ -7503,11 +7564,11 @@ struct FUN_006ba7e0_cls
 Point3Storage* __cdecl FUN_006ba7e0_lerp(Point3Storage* out, float t, Point3Storage* p);
 
 // @fnv 0x006ba7e0
-// src: GUESS 0x006ba7e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x824aac00
 // pdb: NavMeshMath::LineSegmentToLine2DIntersection | NavMeshMath.obj | debug, object-file gap fill, medium
 // pdb params: arSegment1, arSegment2, arLine1, arLine2, apReturnIntersection
 // pdb locals: fcross2, segmentLineVec, lineVec, segmentVec, fcross, fmult
-bool __cdecl Object_ProcessAndReturnValue_006ba7e0(unsigned int uiIndexA, FUN_006ba7e0_cls* a2, unsigned int uiIndexB, FUN_006ba7e0_cls* a4,
+bool __cdecl NavMeshMath_LineSegmentToLine2DIntersection(unsigned int uiIndexA, NiPoint3_View94* a2, unsigned int uiIndexB, NiPoint3_View94* a4,
                           Point3Storage* out)
 {
     float t_;
@@ -7526,7 +7587,7 @@ bool __cdecl Object_ProcessAndReturnValue_006ba7e0(unsigned int uiIndexA, FUN_00
     {
         return false;
     }
-    reinterpret_cast<FUN_006ba7e0_cls*>(uiIndexA)->GetPoint(&p3, uiIndexB);
+    reinterpret_cast<NiPoint3_View94*>(uiIndexA)->GetPoint(&p3, uiIndexB);
     t5 = p3.x * pA.y - p3.y * pA.x;
     t_ = t5 / _t1;
     if (t_ < 0.0 || t_ > 1.0)
@@ -7535,7 +7596,7 @@ bool __cdecl Object_ProcessAndReturnValue_006ba7e0(unsigned int uiIndexA, FUN_00
     }
     if (out != 0)
     {
-        *out = *reinterpret_cast<FUN_006ba7e0_cls*>(uiIndexA)->Xform(&tmp4, FUN_006ba7e0_lerp(&tmp5, t_, &pX));
+        *out = *reinterpret_cast<NiPoint3_View94*>(uiIndexA)->Xform(&tmp4, FUN_006ba7e0_lerp(&tmp5, t_, &pX));
     }
     return true;
 }
@@ -7572,7 +7633,7 @@ bool NavMeshMath_DoCircleAndSegmentIntersect(const NiPoint3& aCircleCenter, floa
     return (aCircleCenter - closest).SqrLength() < afCircleRadius * afCircleRadius;
 }
 
-float __cdecl FUN_005c5420();
+float __cdecl RandomFloat0To1();
 
 struct Pt_6bbad0
 {
@@ -7593,12 +7654,12 @@ Pt_6bbad0 __cdecl NavMeshMath_RandomPointOnTriangle(const Pt_6bbad0& aVert0, con
     float j;
     Pt_6bbad0 e = aVert1 - aVert0;
     Pt_6bbad0 h = aVert2 - aVert0;
-    float p = FUN_005c5420();
-    j = FUN_005c5420();
+    float p = RandomFloat0To1();
+    j = RandomFloat0To1();
     while (p + j > 1.0)
     {
-        p = FUN_005c5420();
-        j = FUN_005c5420();
+        p = RandomFloat0To1();
+        j = RandomFloat0To1();
     }
     return aVert0 + e * p + h * j;
 }
@@ -7669,10 +7730,10 @@ class ListB6BC
     int unk0C;
 };
 
-class FUN_006bc330 : public BaseList6BC
+class ObstacleUndoData_View2 : public BaseList6BC // src: XBOX_DEBUG_PDB 0x82927db8 (old: FUN_006bc330)
 {
   public:
-    ~FUN_006bc330();
+    ~ObstacleUndoData_View2();
 
     ListE6BC m_kListC;
     ListA6BC m_kList20;
@@ -7683,8 +7744,9 @@ class FUN_006bc330 : public BaseList6BC
 };
 
 // @fnv 0x006bc330
+// src: XBOX_DEBUG_PDB 0x82927db8
 // pdb: ObstacleUndoData::~ObstacleUndoData | NavMeshObstacleCutter.obj | debug, call graph, medium
-FUN_006bc330::~FUN_006bc330()
+ObstacleUndoData_View2::~ObstacleUndoData_View2()
 {}
 
 struct EdgeA
@@ -7701,7 +7763,7 @@ struct EdgeArrayA
     unsigned int Add(EdgeA*& item);
 };
 
-struct Graph006bdf50
+struct NavMeshObstacleCutter_View // src: XBOX_RETAIL_PDB 0x824ad3e0 (old: Graph006bdf50)
 {
     int unk00;
     int unk04;
@@ -7726,7 +7788,7 @@ struct Graph006bdf50
 // src: XBOX_RETAIL_PDB 0x006bdf50
 // pdb: NavMeshObstacleCutter::CreateRemainingEdges | NavMeshObstacleCutter.obj | retail, call graph, high
 // pdb locals: i, pedge1, j, pnewEdgeVert1, pedge2, pnewEdgeVert2, pnewedge
-void Graph006bdf50::NavMeshObstacleCutter_CreateRemainingEdges()
+void NavMeshObstacleCutter_View::NavMeshObstacleCutter_CreateRemainingEdges()
 {
     unsigned int i;
     EdgeA* first4;
@@ -7779,12 +7841,12 @@ void Graph006bdf50::NavMeshObstacleCutter_CreateRemainingEdges()
     }
 }
 
-struct Vec120
+struct NiPoint3_View156 // src: XBOX_DEBUG_PDB 0x825cc5b0 (old: Vec120)
 {
     float x, y, z;
-    Vec120 operator-(const Vec120&) const;
-    Vec120 FUN_004b3800(const Vec120&) const;
-    float FUN_004a7290();
+    NiPoint3_View156 operator-(const NiPoint3_View156&) const;
+    NiPoint3_View156 NiPoint3_Cross(const NiPoint3_View156&) const;
+    float NiPoint3_SqrLength();
 };
 struct Tri120
 {
@@ -7817,7 +7879,7 @@ struct Edge120
 };
 struct Mesh120
 {
-    const Vec120& GetVertex_0068f0a0(unsigned short);
+    const NiPoint3_View156& GetVertex_0068f0a0(unsigned short);
     unsigned short NavMesh_AddTriangle(Tri120*);
 };
 struct Array120
@@ -7832,13 +7894,14 @@ struct Host120
     Array120 edges;
     bool NavMeshObstacleCutter_CheckTriangleAgainstObstacle(Vertex120*, Vertex120*, Vertex120*);
     bool NavMeshObstacleCutter_CheckTriangleAgainstOverlapped(Vertex120*, Vertex120*, Vertex120*);
-    bool BuildTrianglesFromEdgePairs();
+    bool NavMeshObstacleCutter_CreateNewTriangles();
 };
 // Scans pairs of edges sharing a vertex, builds a triangle from a third edge joining their outer vertices, adds it to the mesh and updates the edges.
 // @fnv 0x006be120
+// src: XBOX_RETAIL_PDB 0x824ad5e0
 // pdb: NavMeshObstacleCutter::CreateNewTriangles | NavMeshObstacleCutter.obj | retail, call graph, medium
 // pdb locals: bTriangleCreated, i, ptriangleVerts, pedge1, j, bSkipEdge1, pedge2, k, pedge3, tri, edge1, edge2, normal, itriIndex
-bool Host120::BuildTrianglesFromEdgePairs()
+bool Host120::NavMeshObstacleCutter_CreateNewTriangles()
 {
     bool changed = false;
     for (unsigned i = 0; i < edges.FUN_0044ddc0(); i++)
@@ -7895,10 +7958,10 @@ bool Host120::BuildTrianglesFromEdgePairs()
                     if (!NavMeshObstacleCutter_CheckTriangleAgainstOverlapped(shared, outer1, outer2))
                         continue;
                     unsigned short p;
-                    Vec120 e = mesh->GetVertex_0068f0a0(outer1->index) - mesh->GetVertex_0068f0a0(shared->index);
-                    Vec120 c = mesh->GetVertex_0068f0a0(outer2->index) - mesh->GetVertex_0068f0a0(shared->index);
-                    Vec120 l = e.FUN_004b3800(c);
-                    if (l.FUN_004a7290() < 0.1f)
+                    NiPoint3_View156 e = mesh->GetVertex_0068f0a0(outer1->index) - mesh->GetVertex_0068f0a0(shared->index);
+                    NiPoint3_View156 c = mesh->GetVertex_0068f0a0(outer2->index) - mesh->GetVertex_0068f0a0(shared->index);
+                    NiPoint3_View156 l = e.NiPoint3_Cross(c);
+                    if (l.NiPoint3_SqrLength() < 0.1f)
                         break;
                     {
                         Tri120 triangle;
@@ -7962,7 +8025,7 @@ struct LocalPathNode
 
 struct PathNodeList
 {
-    const PathPoint_blk_006a0000_od& GetNodePos(unsigned short usIndex);
+    const NiPoint3_View141& GetNodePos(unsigned short usIndex);
 };
 
 
@@ -7971,9 +8034,9 @@ struct ObstacleDataPtr
     void* m_pObject;
 };
 
-bool __cdecl NavMeshMath_IsPointInsideTriangle(const PathPoint_blk_006a0000_od& kA, const PathPoint_blk_006a0000_od& kB, const PathPoint_blk_006a0000_od& kC, const PathPoint_blk_006a0000_od& kPoint, float& fDist,
+bool __cdecl NavMeshMath_IsPointInsideTriangle(const NiPoint3_View141& kA, const NiPoint3_View141& kB, const NiPoint3_View141& kC, const NiPoint3_View141& kPoint, float& fDist,
                           float fRadius, float fAngleDifference);
-bool __cdecl NavMeshObstacleManager_IsPointInBox(const PathPoint_blk_006a0000_od& aPoint, const ObstacleDataPtr& aBox, float afMaxHeightAbove, float afMaxHeightBelow);
+bool __cdecl NavMeshObstacleManager_IsPointInBox(const NiPoint3_View141& aPoint, const ObstacleDataPtr& aBox, float afMaxHeightAbove, float afMaxHeightBelow);
 
 struct PathTriangleCheck
 {
@@ -7996,16 +8059,16 @@ struct PathTriangleCheck
 // pdb locals: vert2Loc, dontCare, vert3Loc, vert1Loc, center, i, pvert, vertLoc
 bool PathTriangleCheck::NavMeshObstacleCutter_CheckTriangleAgainstObstacle(LocalPathNode* apVert1, LocalPathNode* apVert2, LocalPathNode* apVert3)
 {
-    PathPoint_blk_006a0000_od kA = pNodes->GetNodePos(apVert1->usIndex);
-    PathPoint_blk_006a0000_od kB9 = pNodes->GetNodePos(apVert2->usIndex);
-    PathPoint_blk_006a0000_od kC2 = pNodes->GetNodePos(apVert3->usIndex);
-    PathPoint_blk_006a0000_od kCenter4 = (kA + kB9 + kC2) * 0.33333f;
+    NiPoint3_View141 kA = pNodes->GetNodePos(apVert1->usIndex);
+    NiPoint3_View141 kB9 = pNodes->GetNodePos(apVert2->usIndex);
+    NiPoint3_View141 kC2 = pNodes->GetNodePos(apVert3->usIndex);
+    NiPoint3_View141 kCenter4 = (kA + kB9 + kC2) * 0.33333f;
     float fDist;
 
     for (unsigned int i4 = 0; i4 < kNodeArray.GetSize(); i4++)
     {
         LocalPathNode* pNode4 = reinterpret_cast<LocalPathNode*>(kNodeArray.GetAt(i4));
-        PathPoint_blk_006a0000_od kPoint7 = pNodes->GetNodePos(pNode4->usIndex);
+        NiPoint3_View141 kPoint7 = pNodes->GetNodePos(pNode4->usIndex);
         if (pNode4 == apVert1 || pNode4 == apVert2 || pNode4 == apVert3)
             continue;
         if (NavMeshMath_IsPointInsideTriangle(kA, kB9, kC2, kPoint7, fDist, 128.0f, 180.0f))
@@ -8025,7 +8088,7 @@ inline void* operator new(unsigned int, void* p)
 inline void operator delete(void*, void*)
 {}
 
-class FUN_006bf3c0_cls
+class NavMeshObstacleCutter_View3 // src: XBOX_DEBUG_PDB 0x8292baa0 (old: FUN_006bf3c0_cls)
 {
   public:
     unsigned int m_00;
@@ -8042,7 +8105,7 @@ class FUN_006bf3c0_cls
 // pdb: NavMeshObstacleCutter::CreateVertex | NavMeshObstacleCutter.obj | retail, upstream name already matches, high
 // pdb params: aiIndex, abOnObstacle, abOnBounds, abOnOpenEdge
 // pdb locals: pvert
-void* FUN_006bf3c0_cls::NavMeshObstacleCutter_CreateVertex(unsigned short aiIndex, unsigned char abOnObstacle, unsigned char abOnBounds, unsigned char abOnOpenEdge)
+void* NavMeshObstacleCutter_View3::NavMeshObstacleCutter_CreateVertex(unsigned short aiIndex, unsigned char abOnObstacle, unsigned char abOnBounds, unsigned char abOnOpenEdge)
 {
     void* raw = m_0c.Allocate(8, DAT_010a2720);
     new (raw) FUN_006bf480_Class(aiIndex, abOnObstacle, abOnBounds, abOnOpenEdge);
@@ -8051,12 +8114,12 @@ void* FUN_006bf3c0_cls::NavMeshObstacleCutter_CreateVertex(unsigned short aiInde
 }
 }  // namespace fnv_006bf3c0
 
-struct FUN_006bf4d0_heap
+struct ScrapHeap_View4 // src: XBOX_RETAIL_PDB 0x822342a0 (old: FUN_006bf4d0_heap)
 {
     void* ScrapHeap_Allocate(unsigned int size, unsigned int tag);
 };
 
-struct FUN_006bf4d0_obj
+struct NavMeshObstacleEdge_View2 // src: XBOX_DEBUG_PDB 0x8292bf20 (old: FUN_006bf4d0_obj)
 {
     int unk00;
     int unk04;
@@ -8070,7 +8133,7 @@ struct FUN_006bf4d0_obj
     int unk24;
     int unk28;
     int unk2C;
-    FUN_006bf4d0_obj(void* a1, void* a2, int a3);
+    NavMeshObstacleEdge_View2(void* a1, void* a2, int a3);
 };
 
 struct FUN_006bf4d0_cls
@@ -8078,13 +8141,13 @@ struct FUN_006bf4d0_cls
     int unk00;
     int unk04;
     int unk08;
-    FUN_006bf4d0_heap m_0c;
+    ScrapHeap_View4 m_0c;
     void* CreateObject(void* a1, void* a2, int a3);
 };
 
 void operator delete(void*, void*);
 
-// Allocates 0x30 bytes from m_0c and placement-constructs a FUN_006bf4d0_obj with a1, a2, a3, returning the new object.
+// Allocates 0x30 bytes from m_0c and placement-constructs a NavMeshObstacleEdge_View2 with a1, a2, a3, returning the new object.
 // @fnv 0x006bf4d0
 // pdb: BSScrapArray<NavMeshObstacleVertex *,1024>::BSScrapArray<NavMeshObstacleVertex *,1024> | NavMeshObstacleCutter.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NavMeshObstacleCutter::CreateEdge
@@ -8092,7 +8155,7 @@ void operator delete(void*, void*);
 void* FUN_006bf4d0_cls::CreateObject(void* apArg1, void* apArg2, int aiArg3)
 {
     void* pNew = m_0c.ScrapHeap_Allocate(0x30, DAT_010a2720);
-    new (pNew) FUN_006bf4d0_obj(apArg1, apArg2, aiArg3);
+    new (pNew) NavMeshObstacleEdge_View2(apArg1, apArg2, aiArg3);
     return pNew;
 }
 
@@ -8111,24 +8174,25 @@ struct FnvWorkerBase
 
 struct FnvSingletonHolder
 {
-    void* FUN_00aa42e0();
+    void* MemoryManager_GetThreadScrapHeap();
 };
 
 void* MemoryManager_Instance();
 
-struct FUN_006bf7d0 : FnvWorkerBase
+struct BSScrapArray_View24 : FnvWorkerBase // src: XBOX_RETAIL_PDB 0x824ac790 (confidence: medium) (old: FUN_006bf7d0)
 {
     void* m_pSharedOwner;
-    virtual ~FUN_006bf7d0();
-    FUN_006bf7d0(unsigned int a1, unsigned int a2, void* a3);
+    virtual ~BSScrapArray_View24();
+    BSScrapArray_View24(unsigned int a1, unsigned int a2, void* a3);
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
 
-// Stores a3, or a value obtained from FUN_00401020()->FUN_00aa42e0() when a3 is null, then calls FUN_006b3eb0 with a1 and a2.
+// Stores a3, or a value obtained from FUN_00401020()->MemoryManager_GetThreadScrapHeap() when a3 is null, then calls FUN_006b3eb0 with a1 and a2.
 // @fnv 0x006bf7d0
-FUN_006bf7d0::FUN_006bf7d0(unsigned int a1, unsigned int a2, void* a3) : FnvWorkerBase()
+// src: XBOX_RETAIL_PDB 0x824ac790 (confidence: medium)
+BSScrapArray_View24::BSScrapArray_View24(unsigned int a1, unsigned int a2, void* a3) : FnvWorkerBase()
 {
-    m_pSharedOwner = a3 != 0 ? a3 : ((FnvSingletonHolder*)MemoryManager_Instance())->FUN_00aa42e0();
+    m_pSharedOwner = a3 != 0 ? a3 : ((FnvSingletonHolder*)MemoryManager_Instance())->MemoryManager_GetThreadScrapHeap();
     BSSimpleArray_float_1024_InitialSetup(a1, a2);
 }
 }  // namespace fnv_006bf7d0
@@ -8151,24 +8215,25 @@ class FUN_006bfa10_base
     ~FUN_006bfa10_base();
 };
 
-class FUN_006bfa10 : public FUN_006bfa10_base
+class BSScrapArray_View25 : public FUN_006bfa10_base // src: XBOX_RETAIL_PDB 0x824ac838 (confidence: medium) (old: FUN_006bfa10)
 {
   public:
     virtual void unk00();
     void* m_pAux;
-    FUN_006bfa10(unsigned int a1, unsigned int a2, void* a3);
+    BSScrapArray_View25(unsigned int a1, unsigned int a2, void* a3);
     void Init(unsigned int a, unsigned int b);
 };
 
 // Stores a3 or the handle from GetAuxHandler() into m_pAux, then calls Init with a1 and a2.
 // @fnv 0x006bfa10
-FUN_006bfa10::FUN_006bfa10(unsigned int a1, unsigned int a2, void* apAux)
+// src: XBOX_RETAIL_PDB 0x824ac838 (confidence: medium)
+BSScrapArray_View25::BSScrapArray_View25(unsigned int a1, unsigned int a2, void* apAux)
 {
     m_pAux = apAux != 0 ? apAux : GetAuxHandler()->GetHandle();
     Init(a1, a2);
 }
 
-struct FUN_006bfd40_cls
+struct BSSimpleArray_View17 // src: XBOX_DEBUG_PDB 0x82d4b068 (old: FUN_006bfd40_cls)
 {
     virtual void v0();
     virtual unsigned int v1(unsigned int n);
@@ -8185,7 +8250,7 @@ struct FUN_006bfd40_cls
 // src: COMMUNITY 0x006bfd40
 // pdb: BSSimpleArray<CombatSearchLocation,1024>::AddUninitialized | CombatGroup.obj | debug, call graph, medium
 // pdb locals: inewSize
-unsigned int FUN_006bfd40_cls::BSSimpleArray_CombatSearchLocation_1024_AddUninitialized()
+unsigned int BSSimpleArray_View17::BSSimpleArray_CombatSearchLocation_1024_AddUninitialized()
 {
     if (Probe())
     {
@@ -8206,7 +8271,7 @@ unsigned int FUN_006bfd40_cls::BSSimpleArray_CombatSearchLocation_1024_AddUninit
     return m_08 - 1;
 }
 
-struct FUN_006bff60_Class
+struct BSSimpleArray_View29 // src: XBOX_DEBUG_PDB 0x82d4b068 (old: FUN_006bff60_Class)
 {
     virtual void vf00()
     {}
@@ -8225,17 +8290,17 @@ struct FUN_006bff60_Class
     int unk08;
     int unk0c;
 
-    void __thiscall ProcessEntries_006c0010(void* newItem, void* oldItem, int count);
+    void __thiscall _MoveItems(void* newItem, void* oldItem, int count);
     void __thiscall FUN_006a8500();
-    void __thiscall UpdateFields_006bff60(int value, int count);
+    void __thiscall _ReallocateBuffer(int value, int count);
 };
 
 // @fnv 0x006bff60
-// src: GUESS 0x006bff60 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82d4b068
 // pdb: BSSimpleArray<CombatSearchLocation,1024>::_ReallocateBuffer | CombatGroup.obj | debug, call graph (shared callers), low
 // pdb params: aiNewSize, aiCopyCount
 // pdb locals: pnewBuffer
-void __thiscall FUN_006bff60_Class::UpdateFields_006bff60(int value, int count)
+void __thiscall BSSimpleArray_View29::_ReallocateBuffer(int value, int count)
 {
     if (this->unk04 != 0)
     {
@@ -8246,7 +8311,7 @@ void __thiscall FUN_006bff60_Class::UpdateFields_006bff60(int value, int count)
         else
         {
             void* newItem = this->vf04(value);
-            this->ProcessEntries_006c0010(newItem, this->unk04, count);
+            this->_MoveItems(newItem, this->unk04, count);
             this->FUN_006a8500();
             this->unk04 = newItem;
         }
@@ -8266,7 +8331,7 @@ struct FUN_006a1720_Element
     int m_iThirdValue;
 };
 
-struct FUN_006a1720_class
+struct BSSimpleArray_View8 // src: XBOX_RETAIL_PDB 0x824980d0 (old: FUN_006a1720_class)
 {
     virtual void FUN_006a1720_vf0();
     virtual FUN_006a1720_Element* Allocate(unsigned int count);
@@ -8279,14 +8344,14 @@ struct FUN_006a1720_class
     void BSSimpleArray_TeleportLink_1024_ReallocateBuffer(unsigned int requested, unsigned int old_size);
     void CallVirtualOnEach(FUN_006a1720_Element* first, unsigned int count);
     void ConstructArray(FUN_006a1720_Element* first, unsigned int count);
-    void ResizeElementStorage(unsigned int requested, bool shrink);
+    void BSSimpleArray_SetSize_4(unsigned int requested, bool shrink);
 };
 
 // @fnv 0x006a1720
-// src: GUESS 0x006a1720 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x824980d0
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::SetSize | NavMeshPOVSearch.obj | retail, object-file run extension, low
 // pdb params: aiNewSize, abFreeMemory
-void FUN_006a1720_class::ResizeElementStorage(unsigned int requested, bool shrink)
+void BSSimpleArray_View8::BSSimpleArray_SetSize_4(unsigned int requested, bool shrink)
 {
     if (requested == 0)
     {
@@ -8325,19 +8390,19 @@ void FUN_006a1720_class::ResizeElementStorage(unsigned int requested, bool shrin
 }
 
 void* __cdecl operator new(unsigned int size, void* placement);
-struct FUN_006a14b0
+struct BSSimpleArray_View275 // src: XBOX_DEBUG_PDB 0x828ed220 (old: FUN_006a14b0)
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FUN_006a14b0();
+    BSSimpleArray_View275();
 };
 struct Proc006a20
 {
     void ConstructArray(int base, int count);
 };
-// Placement-constructs count FUN_006a14b0 objects at 16-byte intervals starting from base.
+// Placement-constructs count BSSimpleArray_View275 objects at 16-byte intervals starting from base.
 // @fnv 0x006a2000
 // pdb: BSSimpleArray<PathSmootherPOVDebugPOV,1024>::_ConstructItems | NavMeshPOVSearch.obj | debug, object-file run extension, low
 // pdb params: apFirstAddr, aiCount
@@ -8346,7 +8411,7 @@ void Proc006a20::ConstructArray(int base, int count)
 {
     for (unsigned int index = 0; index < (unsigned int)count; ++index)
     {
-        new (reinterpret_cast<char*>(base) + index * 16) FUN_006a14b0;
+        new (reinterpret_cast<char*>(base) + index * 16) BSSimpleArray_View275;
     }
 }
 
@@ -8363,7 +8428,7 @@ struct Global260
 {
     void* Modelloader_GetReferencedThis();
 };
-extern Global260 DAT_011d6e5c;
+extern Global260 NavMeshRender_spRootDrawNode; // src: XBOX_RETAIL_PDB 0x8306f0b8 (old: DAT_011d6e5c)
 void __cdecl BSShaderProperty_SetFlagRecurse(void*, int, bool);
 extern float DAT_0106b4ec;
 extern float DAT_0106b4f0;
@@ -8457,7 +8522,7 @@ void Host260::NavMeshRender_SetTransparentOverLayMode(bool abTransparent)
         m_74.Modelloader_GetReferencedThis()->NiMaterialProperty_SetAlpha(DAT_0106b4fc);
         m_78.Modelloader_GetReferencedThis()->NiMaterialProperty_SetAlpha(DAT_0106b508);
     }
-    BSShaderProperty_SetFlagRecurse(DAT_011d6e5c.Modelloader_GetReferencedThis(), 31, !abTransparent);
+    BSShaderProperty_SetFlagRecurse(NavMeshRender_spRootDrawNode.Modelloader_GetReferencedThis(), 31, !abTransparent);
 }
 
 struct WorkerElement
@@ -8479,11 +8544,11 @@ struct WorkerArray
     void UpdateThreat(unsigned int, unsigned int);
     void BSSimpleArray_WeaponData_1024_ConstructItems(WorkerElement*, unsigned int);
     void FUN_0072ba80(WorkerElement*, unsigned int);
-    void AllocateStorage_006a8750(unsigned int, bool);
+    void BSSimpleArray_SetSize_5(unsigned int, bool);
 };
 // @fnv 0x006a8750
-// src: GUESS 0x006a8750 (confidence: low)
-void WorkerArray::AllocateStorage_006a8750(unsigned int requested, bool shrink)
+// src: GUESS 0x006a8750 (confidence: high)
+void WorkerArray::BSSimpleArray_SetSize_5(unsigned int requested, bool shrink)
 {
     if (requested == 0)
     {
@@ -8528,16 +8593,16 @@ struct H2
     void* m_data;
     unsigned int m_iElementCount;
     unsigned int m_pRayCursor;
-    void UpdateState_006a8890(unsigned int newSize, unsigned char doShrink);
+    void BSSimpleArray_SetSize_6(unsigned int newSize, unsigned char doShrink);
     void FUN_008454f0(unsigned char doShrink);
-    void FUN_006dc590(unsigned int newCapacity, unsigned int currentSize);
+    void BSSimpleArray__ReallocateBuffer_7(unsigned int newCapacity, unsigned int currentSize);
     void ConstructParentSpaceNodes(void* first, unsigned int count);
     void FUN_0072ba80(void* first, unsigned int count);
 };
 
 // @fnv 0x006a8890
-// src: GUESS 0x006a8890 (confidence: low)
-void H2::UpdateState_006a8890(unsigned int newSize, unsigned char doShrink)
+// src: GUESS 0x006a8890 (confidence: high)
+void H2::BSSimpleArray_SetSize_6(unsigned int newSize, unsigned char doShrink)
 {
     if (newSize == 0)
     {
@@ -8552,7 +8617,7 @@ void H2::UpdateState_006a8890(unsigned int newSize, unsigned char doShrink)
         }
         else
         {
-            FUN_006dc590(newSize, m_iElementCount);
+            BSSimpleArray__ReallocateBuffer_7(newSize, m_iElementCount);
             m_pRayCursor = newSize;
         }
         ConstructParentSpaceNodes((char*)m_data + m_iElementCount * 12, newSize - m_iElementCount);
@@ -8564,7 +8629,7 @@ void H2::UpdateState_006a8890(unsigned int newSize, unsigned char doShrink)
         m_iElementCount = newSize;
         if (doShrink && newSize <= (m_pRayCursor >> 2))
         {
-            FUN_006dc590(newSize, newSize);
+            BSSimpleArray__ReallocateBuffer_7(newSize, newSize);
             m_pRayCursor = newSize;
         }
     }
@@ -8653,7 +8718,7 @@ struct Array64
     unsigned int size;
     unsigned int capacity;
     void FUN_008454f0(bool);
-    void AllocateStorage_006b4590(unsigned int, unsigned int);
+    void BSSimpleArray__ReallocateBuffer_3(unsigned int, unsigned int);
     void ConstructElementsInPlace(ResizeElement64*, unsigned int);
     void FUN_0072ba80(ResizeElement64*, unsigned int);
     void AllocateStorage_006b4450(unsigned int, bool);
@@ -8678,7 +8743,7 @@ void Array64::AllocateStorage_006b4450(unsigned int count, bool shrink)
         }
         else
         {
-            AllocateStorage_006b4590(count, size);
+            BSSimpleArray__ReallocateBuffer_3(count, size);
             capacity = count;
         }
         ConstructElementsInPlace(data + size, count - size);
@@ -8690,7 +8755,7 @@ void Array64::AllocateStorage_006b4450(unsigned int count, bool shrink)
         size = count;
         if (shrink && count <= capacity / 4)
         {
-            AllocateStorage_006b4590(count, count);
+            BSSimpleArray__ReallocateBuffer_3(count, count);
             capacity = count;
         }
     }
@@ -8728,7 +8793,7 @@ struct OpenNodes9180
     void UnlinkFromNeighbors(SearchNode9180*);
     void InsertNode(SearchNode9180*);
 };
-struct Search9180 : FUN_006b8d90
+struct Search9180 : AStarSearch_View17
 {
     virtual void GetConnections(SearchNode9180*, ConnectionArray9180*);
     virtual bool IsGoal(SearchNode9180*);
@@ -8791,7 +8856,7 @@ struct Vec3Ops
     Vec3Ops* __thiscall Sub(Vec3Ops* result, const Vec3Ops& rhs) const;
     Vec3Ops* __thiscall Add(Vec3Ops* result, const Vec3Ops& rhs) const;
 };
-Vec3Ops* __cdecl FUN_004a3760(Vec3Ops* result, float amount, const Vec3Ops& value);
+Vec3Ops* __cdecl OperatorMultiply(Vec3Ops* result, float amount, const Vec3Ops& value);
 extern double DAT_01012060;
 
 // @fnv 0x006ba100
@@ -8819,7 +8884,7 @@ bool __cdecl NavMeshMath_Find2DIntersection_2(const Point3Storage* aSegment1Star
             Vec3Ops temp38;
             *apReturnIntersection = *reinterpret_cast<const Point3Storage*>(
                 reinterpret_cast<const Vec3Ops&>(*aSegment1Start)
-                    .Add(&temp38, *reinterpret_cast<const Vec3Ops*>(FUN_004a3760(
+                    .Add(&temp38, *reinterpret_cast<const Vec3Ops*>(OperatorMultiply(
                                       &temp2c4, fStack5,
                                       *reinterpret_cast<const Vec3Ops*>(
                                           reinterpret_cast<const Vec3Ops&>(*aSegment1End)
@@ -8904,16 +8969,16 @@ namespace CircleIntersection {
 // Use the assignment member address to retain the original out-of-line calls.
 struct Line
 {
-    PathPoint_blk_006a0000_od start, end;
+    NiPoint3_View141 start, end;
     Line(const Line&);
-    void AddToPoints(const PathPoint_blk_006a0000_od&);
-    void SubtractFromC(PathPoint_blk_006a0000_od&);
+    void AddToPoints(const NiPoint3_View141&);
+    void Segment_Delta(NiPoint3_View141&);
 };
 struct Circle
 {
-    PathPoint_blk_006a0000_od center;
+    NiPoint3_View141 center;
     float radius;
-    PathPoint_blk_006a0000_od GetNegatedVector();
+    NiPoint3_View141 GetNegatedVector();
 };
 struct Hit
 {
@@ -8928,14 +8993,15 @@ struct Result
 };
 extern float DAT_01017d00;
 extern double DAT_01012060, DAT_01012070;
-float FUN_00408840(float);
+float crt_fabs(float);
 float sqrt_004019b0(float);
 // Computes where a line intersects a circle, filling result with hit points, parameters and a type code, and returns whether a valid intersection was found.
 // @fnv 0x006bac20
+// src: XBOX_RETAIL_PDB 0x824ab020
 // pdb: NavMeshMath::CircleSegmentIntersection | NavMeshMath.obj | debug, object-file run extension, low
 // pdb params: aCircle, aSegment, aResults
 // pdb locals: bdox, relativeSegment, delta, result0, result1, fr2, fradius, fEpsilon, fdeltaCos, finvDeltaX, fm, fp, fb, fp2, fm2, fnom, resultParam, finvDenom, result1Param, result0Param, fsqrtDelta, finvDeltaY, fdeltaSin, bgood ...
-bool IntersectLineCircle(Circle* circle, const Line* pLine, Result* result)
+bool NavMeshMath_CircleSegmentIntersection(Circle* circle, const Line* pLine, Result* result)
 {
     float epsilonSlot18 = DAT_01017d00;
     if (circle->radius <= DAT_01012060)
@@ -8947,23 +9013,23 @@ bool IntersectLineCircle(Circle* circle, const Line* pLine, Result* result)
     float radiusSlot20 = 1.0f;
     lineSlot1.start.ScaleByInverse(circle->radius);
     lineSlot1.end.ScaleByInverse(circle->radius);
-    // SubtractFromC fills this output; the original code does not construct it first.
-    float directionStorage[sizeof(PathPoint_blk_006a0000_od) / sizeof(float)];
-    lineSlot1.SubtractFromC(reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage));
+    // Segment_Delta fills this output; the original code does not construct it first.
+    float directionStorage[sizeof(NiPoint3_View141) / sizeof(float)];
+    lineSlot1.Segment_Delta(reinterpret_cast<NiPoint3_View141&>(directionStorage));
     float radiusSquaredSlot0 = radiusSlot20 * radiusSlot20;
     bool useXSlot0;
-    if (reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).y == DAT_01012060 && reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).x != DAT_01012060)
+    if (reinterpret_cast<NiPoint3_View141&>(directionStorage).y == DAT_01012060 && reinterpret_cast<NiPoint3_View141&>(directionStorage).x != DAT_01012060)
         useXSlot0 = true;
-    else if (reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).y != DAT_01012060 && reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).x == DAT_01012060)
+    else if (reinterpret_cast<NiPoint3_View141&>(directionStorage).y != DAT_01012060 && reinterpret_cast<NiPoint3_View141&>(directionStorage).x == DAT_01012060)
         useXSlot0 = false;
-    else if (FUN_00408840(reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).x) > FUN_00408840(reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).y))
+    else if (crt_fabs(reinterpret_cast<NiPoint3_View141&>(directionStorage).x) > crt_fabs(reinterpret_cast<NiPoint3_View141&>(directionStorage).y))
         useXSlot0 = true;
     else
         useXSlot0 = false;
     if (useXSlot0)
     {
-        float inverseXSlot0 = 1.0f / reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).x;
-        float slopeXSlot12 = reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).y * inverseXSlot0;
+        float inverseXSlot0 = 1.0f / reinterpret_cast<NiPoint3_View141&>(directionStorage).x;
+        float slopeXSlot12 = reinterpret_cast<NiPoint3_View141&>(directionStorage).y * inverseXSlot0;
         float interceptXSlot13 = lineSlot1.start.y - slopeXSlot12 * lineSlot1.start.x;
         float slopeSquaredXSlot1 = slopeXSlot12 * slopeXSlot12;
         float coefficientXSlot14 = slopeSquaredXSlot1 + DAT_01012070;
@@ -8998,7 +9064,7 @@ bool IntersectLineCircle(Circle* circle, const Line* pLine, Result* result)
             NiPoint2 negativeXSlot0;
             negativeXSlot0.x = (-pairOffsetXSlot10 * slopeXSlot12 - rootX) * pairInverseXSlot10;
             negativeXSlot0.y = (pairOffsetXSlot10 - slopeXSlot12 * rootX) * pairInverseXSlot10;
-            if (reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).x < DAT_01012060)
+            if (reinterpret_cast<NiPoint3_View141&>(directionStorage).x < DAT_01012060)
             {
                 (firstSlot0->point.*&NiPoint2::operator=)(positiveXSlot10);
                 (secondSlot21->point.*&NiPoint2::operator=)(negativeXSlot0);
@@ -9014,8 +9080,8 @@ bool IntersectLineCircle(Circle* circle, const Line* pLine, Result* result)
     }
     else
     {
-        float inverseYSlot0 = 1.0f / reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).y;
-        float slopeYSlot0 = reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).x * inverseYSlot0;
+        float inverseYSlot0 = 1.0f / reinterpret_cast<NiPoint3_View141&>(directionStorage).y;
+        float slopeYSlot0 = reinterpret_cast<NiPoint3_View141&>(directionStorage).x * inverseYSlot0;
         float interceptYSlot0 = lineSlot1.start.x - slopeYSlot0 * lineSlot1.start.y;
         float slopeSquaredYSlot11 = slopeYSlot0 * slopeYSlot0;
         float coefficientYSlot11 = slopeSquaredYSlot11 + DAT_01012070;
@@ -9050,7 +9116,7 @@ bool IntersectLineCircle(Circle* circle, const Line* pLine, Result* result)
             NiPoint2 negativeYSlot0;
             negativeYSlot0.x = (pairOffsetYSlot0 - slopeYSlot0 * rootYSlot16) * pairInverseYSlot11;
             negativeYSlot0.y = (-pairOffsetYSlot0 * slopeYSlot0 - rootYSlot16) * pairInverseYSlot11;
-            if (reinterpret_cast<PathPoint_blk_006a0000_od&>(directionStorage).y < DAT_01012060)
+            if (reinterpret_cast<NiPoint3_View141&>(directionStorage).y < DAT_01012060)
             {
                 (firstSlot0->point.*&NiPoint2::operator=)(positiveYSlot0);
                 (secondSlot21->point.*&NiPoint2::operator=)(negativeYSlot0);
@@ -9137,7 +9203,7 @@ bool IntersectLineCircle(Circle* circle, const Line* pLine, Result* result)
 }
 
 
-struct Obstacle_6bb8b0
+struct AngleSinCosArc_View2 // src: XBOX_RETAIL_PDB 0x82233f58 (old: Obstacle_6bb8b0)
 {
     bool AngleSinCosArc_WithinRange(const NiPoint2& aAngle);
 };
@@ -9149,14 +9215,14 @@ float __cdecl my_sqrt(float f);
 // pdb: NavMeshMath::CheckArcAgainstCircle | NavMeshMath.obj | retail, upstream name already matches, high
 // pdb params: aCircle1, aArc, aCircle2
 // pdb locals: fa2, delta, fd2, fr12, fh, fD, fdiff, fr22, finvD, finvR1, angle1, fa, angle2, fsum, fsqrLength
-bool __cdecl NavMeshMath_CheckArcAgainstCircle(const NiBound* aCircle1, Obstacle_6bb8b0* aArc, const NiBound* aCircle2)
+bool __cdecl NavMeshMath_CheckArcAgainstCircle(const NiBound* aCircle1, AngleSinCosArc_View2* aArc, const NiBound* aCircle2)
 {
     if (aCircle1->m_fRadius == 0.0)
         return true;
     if (aCircle2->m_fRadius == 0.0)
         return true;
     NiPoint3 c = aCircle2->m_kCenter.SubtractIntoVector(aCircle1->m_kCenter);
-    float p = c.FUN_004a7290();
+    float p = c.NiPoint3_SqrLength();
     float l = c.GetSquaredXYLength();
     if (l == 0.0)
         return false;
@@ -9208,7 +9274,7 @@ struct BuildCollection
     unsigned int capacity;
     unsigned int grow;
     unsigned int FUN_0044ddc0() const;
-    FUN_006bc8b0* GetElementAddress_006bf670(unsigned int index);
+    PortalEdgeSwap_View* GetElementAddress_006bf670(unsigned int index);
     unsigned short* GetBufferEntry(unsigned int index);
     BuildItem* Object_GetIndexedValue_006a1440(unsigned int index);
     int FUN_004b9ba0();
@@ -9308,7 +9374,7 @@ struct BuildOutput
     unsigned int unkd8;
     unsigned int unkdc;
     BuildManager* manager;
-    BuildValue* FUN_005582f0(unsigned short id);
+    BuildValue* NavMesh_GetTriangle(unsigned short id);
 };
 
 struct BuildBounds
@@ -9351,7 +9417,7 @@ struct BuildIds
     unsigned int capacity;
     unsigned int grow;
     void SetVirtualTableAndProcessState_00438660();
-    void UpdateState_00438690();
+    void BSSimpleArray_Destructor();
     int FUN_00719b20(const int* pIndex, int mode, void (*compare)());
     void FUN_007cb2e0(const int* pIndex);
     unsigned int FUN_0044ddc0();
@@ -9368,7 +9434,7 @@ struct BuildIdsScope : BuildIds
     }
     ~BuildIdsScope()
     {
-        UpdateState_00438690();
+        BSSimpleArray_Destructor();
     }
 };
 
@@ -9378,7 +9444,7 @@ struct BuildProcess
     unsigned int flags;
     BuildInput* input;
     void NavMeshObstacleCutter_UpdateCoverArray();
-    void MarkNavMeshTriangles();
+    void NavMeshObstacleCutter_RemovePOVs();
     bool Build(BuildOutput* outputParam, BuildInput* inputParam, BuildCatalog* catalog);
 };
 
@@ -9436,12 +9502,12 @@ bool BuildProcess::Build(BuildOutput* pOutput, BuildInput* pInput, BuildCatalog*
         }
         for (unsigned int i = 0; i < input->idCollection.FUN_0044ddc0(); ++i)
         {
-            BuildValue* value = output->FUN_005582f0(*input->idCollection.GetBufferEntry(i));
+            BuildValue* value = output->NavMesh_GetTriangle(*input->idCollection.GetBufferEntry(i));
             value->ClearFlags(0x20);
         }
         for (unsigned int i = 0; i < input->componentCollection.FUN_0044ddc0(); ++i)
         {
-            BuildValue* value = output->FUN_005582f0(input->componentCollection.Object_GetIndexedValue_006a1440(i)->objectId);
+            BuildValue* value = output->NavMesh_GetTriangle(input->componentCollection.Object_GetIndexedValue_006a1440(i)->objectId);
             value->ClearFlags(0x100);
             for (int component = 0; component < 3; ++component)
             {
@@ -9457,11 +9523,11 @@ bool BuildProcess::Build(BuildOutput* pOutput, BuildInput* pInput, BuildCatalog*
         }
         for (unsigned int id = input->firstIndex; id < input->firstIndex + input->indexCount; ++id)
         {
-            output->FUN_005582f0((unsigned short)id)->SetFlag_00691570(0x20);
+            output->NavMesh_GetTriangle((unsigned short)id)->SetFlag_00691570(0x20);
         }
         for (unsigned int i = 0; i < input->componentCollection.FUN_0044ddc0(); ++i)
         {
-            BuildValue* value = output->FUN_005582f0(input->componentCollection.Object_GetIndexedValue_006a1440(i)->objectId);
+            BuildValue* value = output->NavMesh_GetTriangle(input->componentCollection.Object_GetIndexedValue_006a1440(i)->objectId);
             value->NavMeshTriangle_SetObjectCount((unsigned int)value->GetBits13To15() - 1);
         }
         for (unsigned int id = input->firstIndex; id < input->firstIndex + input->indexCount; ++id)
@@ -9478,7 +9544,7 @@ bool BuildProcess::Build(BuildOutput* pOutput, BuildInput* pInput, BuildCatalog*
             }
         }
         NavMeshObstacleCutter_UpdateCoverArray();
-        MarkNavMeshTriangles();
+        NavMeshObstacleCutter_RemovePOVs();
         input->phase = 3;
         return true;
     }
@@ -9543,15 +9609,16 @@ struct AdjBuilder
     int unk04;
     AdjSource* pSource;
 
-    void CollectLinkedTriangles(AdjEntryArray* apOut);
+    void NavMeshObstacleCutter_GetModifiedTriangleList(AdjEntryArray* apOut);
 };
 
 // Marks each source triangle's flag, then appends linked triangles not in the source index list to apOut with their edge data.
 // @fnv 0x006bca20
+// src: XBOX_RETAIL_PDB 0x824ad030
 // pdb: NavMeshObstacleCutter::GetModifiedTriangleList | NavMeshObstacleCutter.obj | debug, object-file gap fill, medium
 // pdb params: aBoundsTriangle
 // pdb locals: i, pthisTri, e, ptri, boundsTriangle, bInList, j, iboundsTriangleIndex, f
-void AdjBuilder::CollectLinkedTriangles(AdjEntryArray* apOut)
+void AdjBuilder::NavMeshObstacleCutter_GetModifiedTriangleList(AdjEntryArray* apOut)
 {
     for (unsigned int i = 0; i < pSource->kIndices.GetSize(); i++)
     {
@@ -9694,12 +9761,13 @@ struct HostB60
     unsigned int FindIndexByValue(unsigned short);
     VertS* NavMeshObstacleCutter_CreateVertex(unsigned short, int, bool, bool);
     EdgeS* CreateObject(VertS*, VertS*, int);
-    void BuildNavMeshEdges();
+    void NavMeshObstacleCutter_GenerateOutsideVertsAndEdges();
 };
 // @fnv 0x006bcc60
+// src: XBOX_RETAIL_PDB 0x824ae230
 // pdb: NavMeshObstacleCutter::GenerateOutsideVertsAndEdges | NavMeshObstacleCutter.obj | debug, object-file gap fill, medium
 // pdb locals: i, ptri, e, eedgeType, bOnBoundsEdge, bOnOpenEdge, edgeObsVertices, poutsideEdge, edgeVerts, v, ivertIndex, pvert, potherMesh, iotherEdge, usotherTri
-void HostB60::BuildNavMeshEdges()
+void HostB60::NavMeshObstacleCutter_GenerateOutsideVertsAndEdges()
 {
     int i;
     for (i = 0; i < p8->m_kNavMeshTriangleList.GetSize(); ++i)
@@ -10001,12 +10069,13 @@ struct Processor74
     EdgeList74 edges;
     Vertex74* NavMeshObstacleCutter_CreateVertex(unsigned short, int, int, int);
     Edge74* CreateObject(Vertex74*, Vertex74*, int);
-    void SplitCrossingEdges();
+    void NavMeshObstacleCutter_SplitEdges();
 };
 // @fnv 0x006bd540
+// src: XBOX_RETAIL_PDB 0x824aea48
 // pdb: NavMeshObstacleCutter::SplitEdges | NavMeshObstacleCutter.obj | debug, object-file gap fill, medium
 // pdb locals: i, obsVert2Loc, pObsVert1, pObsVert2, obsVert1Loc, pObstacleEdge, j, openVert1Loc, pOpenEdge, pOpenVert2, openVert2Loc, intersection, pOpenVert1, popenEdge1, pobsEdge1, pobsEdge2, popenEdge2, pintersectionVert, bcutOpenEdge, fminIntersectionLengthSqr, bcutObstacleEdge, ivertIndex, vert
-void Processor74::SplitCrossingEdges()
+void Processor74::NavMeshObstacleCutter_SplitEdges()
 {
     for (unsigned int i = 0; i < edges.FUN_0044ddc0(); ++i)
     {
@@ -10164,15 +10233,15 @@ void Processor74::SplitCrossingEdges()
     }
 }
 
-struct S6bdcb0Target
+struct NiRefObject_View15 // src: XBOX_DEBUG_PDB 0x824a15b0 (old: S6bdcb0Target)
 {
     void Release();
 };
 
 struct S6bdcb0Ref
 {
-    S6bdcb0Target* m_pObject;
-    operator S6bdcb0Target*() const;
+    NiRefObject_View15* m_pObject;
+    operator NiRefObject_View15*() const;
 };
 
 struct S6bdcb0Node
@@ -10194,14 +10263,14 @@ struct S6bdcb0Item
     S6bdcb0Ref spRetainedObject;
 };
 
-struct S6bdcb0Array
+struct ItemChange_View13 // src: XBOX_DEBUG_PDB 0x824b0950 (old: S6bdcb0Array)
 {
     unsigned int GetSize();
     S6bdcb0Item*& GetAt(unsigned int idx);
     void RemoveAt(unsigned int idx, bool bFlag);
 };
 
-struct S6bdcb0Owner
+struct NavMeshObstacleCutter_View6 // src: XBOX_RETAIL_PDB 0x824ac068 (old: S6bdcb0Owner)
 {
     int unk00;
     int unk04;
@@ -10215,7 +10284,7 @@ struct S6bdcb0Owner
     int unk24;
     int unk28;
     int unk2C;
-    S6bdcb0Array kItems;
+    ItemChange_View13 kItems;
 
     bool ShouldRemove(S6bdcb0Item* pItem);
     void NavMeshObstacleCutter_RemoveInvalidEdges();
@@ -10225,14 +10294,14 @@ struct S6bdcb0Owner
 // src: COMMUNITY 0x006bdcb0
 // pdb: NavMeshObstacleCutter::RemoveInvalidEdges | NavMeshObstacleCutter.obj | retail, upstream name already matches, high
 // pdb locals: i
-void S6bdcb0Owner::NavMeshObstacleCutter_RemoveInvalidEdges()
+void NavMeshObstacleCutter_View6::NavMeshObstacleCutter_RemoveInvalidEdges()
 {
     for (unsigned int i = 0; i < kItems.GetSize(); i++)
     {
         if (ShouldRemove(kItems.GetAt(i)))
         {
             if (kItems.GetAt(i)->spRetainedObject)
-                ((S6bdcb0Target*)kItems.GetAt(i)->spRetainedObject)->Release();
+                ((NiRefObject_View15*)kItems.GetAt(i)->spRetainedObject)->Release();
             kItems.RemoveAt(i, true);
             i--;
         }
@@ -10242,7 +10311,7 @@ void S6bdcb0Owner::NavMeshObstacleCutter_RemoveInvalidEdges()
                 !(kItems.GetAt(i)->pTo->bFlag05 || kItems.GetAt(i)->pTo->bFlag04))
             {
                 if (kItems.GetAt(i)->spRetainedObject)
-                    ((S6bdcb0Target*)kItems.GetAt(i)->spRetainedObject)->Release();
+                    ((NiRefObject_View15*)kItems.GetAt(i)->spRetainedObject)->Release();
                 kItems.RemoveAt(i, true);
                 i--;
             }
@@ -10266,17 +10335,17 @@ struct EdgeSplit_6be830
     unsigned short m_usTrailingValue;
 };
 
-struct EdgeSplitArray_6be830
+struct ItemChange_View21 // src: XBOX_DEBUG_PDB 0x824b0950 (old: EdgeSplitArray_6be830)
 {
     unsigned int GetSize();
     EdgeSplit_6be830*& GetAt(unsigned int idx);
 };
 
-struct NavMeshGen_6be830
+struct NavMeshObstacleCutter_View18 // src: XBOX_DEBUG_PDB 0x8292acf8 (old: NavMeshGen_6be830)
 {
     NavMesh* navMesh00;
     int unk04[11];
-    EdgeSplitArray_6be830 arr30;
+    ItemChange_View21 arr30;
 
     void NavMeshObstacleCutter_ConnectTriangles();
 };
@@ -10286,7 +10355,7 @@ struct NavMeshGen_6be830
 // src: XBOX_DEBUG_PDB 0x006be830
 // pdb: NavMeshObstacleCutter::ConnectTriangles | NavMeshObstacleCutter.obj | debug, call graph, high
 // pdb locals: i
-void NavMeshGen_6be830::NavMeshObstacleCutter_ConnectTriangles()
+void NavMeshObstacleCutter_View18::NavMeshObstacleCutter_ConnectTriangles()
 {
     for (unsigned int i = 0; i < this->arr30.GetSize(); ++i)
     {
@@ -10333,7 +10402,7 @@ struct RecordArray120
     unsigned int count, capacity;
     void* data;
     unsigned int grow;
-    int FindIndexIf(EdgeRecord120*, int, void(__cdecl*)(FUN_006bfb90_class*, int));
+    int FindIndexIf(EdgeRecord120*, int, void(__cdecl*)(NavMeshEdgeHandle_View*, int));
     void AppendElement(EdgeRecord120*);
     void FUN_0061bf70(unsigned int, int);
 };
@@ -10436,13 +10505,14 @@ struct EdgeHost
     unsigned int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     EdgePairs edges;
 };
-bool __cdecl NavMeshMath_Find2DIntersection_006ba010(const NiPoint2&, const NiPoint2&, const NiPoint2&, const NiPoint2&);
+bool __cdecl NavMeshMath_Find2DIntersection_4(const NiPoint2&, const NiPoint2&, const NiPoint2&, const NiPoint2&);
 
 // @fnv 0x006beea0
+// src: XBOX_RETAIL_PDB 0x824ac440
 // pdb: NavMeshObstacleCutter::CheckPotentialEdgeAgainstRunningEdgeList | NavMeshObstacleCutter.obj | retail, object-file run extension, high
 // pdb params: apVert1, apVert2
 // pdb locals: vert2Loc, vert2Loc2d, vert1Loc, vert1Loc2d, midPoint, i, edgeVert2Loc, edgeVert1Loc2d, edgeVert2Loc2d, edgeVert1Loc
-bool NavMeshObstacleCutter::CanAddEdge(void* apVert1, void* apVert2)
+bool NavMeshObstacleCutter::CheckPotentialEdgeAgainstRunningEdgeList(void* apVert1, void* apVert2)
 {
     if (((EdgeVertex*)apVert1)->enabled && ((EdgeVertex*)apVert2)->enabled)
         return false;
@@ -10450,14 +10520,14 @@ bool NavMeshObstacleCutter::CanAddEdge(void* apVert1, void* apVert2)
         return false;
     if (!((EdgeVertex*)apVert2)->enabled && ((EdgeVertex*)apVert2)->blocked)
         return false;
-    const PathPoint_blk_006a0000_od& a = (const PathPoint_blk_006a0000_od&)((EdgeHost*)this)->mesh->GetVertex_0068f0a0(((EdgeVertex*)apVert1)->index);
-    const PathPoint_blk_006a0000_od& b = (const PathPoint_blk_006a0000_od&)((EdgeHost*)this)->mesh->GetVertex_0068f0a0(((EdgeVertex*)apVert2)->index);
+    const NiPoint3_View141& a = (const NiPoint3_View141&)((EdgeHost*)this)->mesh->GetVertex_0068f0a0(((EdgeVertex*)apVert1)->index);
+    const NiPoint3_View141& b = (const NiPoint3_View141&)((EdgeHost*)this)->mesh->GetVertex_0068f0a0(((EdgeVertex*)apVert2)->index);
     NiPoint2 p(a.x, a.y);
     NiPoint2 q(b.x, b.y);
     if (((EdgeVertex*)apVert1)->enabled != ((EdgeVertex*)apVert2)->enabled)
     {
-        PathPoint_blk_006a0000_od midpoint = (a + b) * 0.5f;
-        if (!((S_006bf1d0*)this)->NavMeshObstacleCutter_IsPointInOverlappedArea((const Point3Storage&)midpoint))
+        NiPoint3_View141 midpoint = (a + b) * 0.5f;
+        if (!((NavMeshObstacleCutter_View7*)this)->NavMeshObstacleCutter_IsPointInOverlappedArea((const Point3Storage&)midpoint))
             return false;
     }
     for (unsigned int i = ((EdgeHost*)this)->edges.FUN_0044ddc0() - 1; i != -1; --i)
@@ -10481,13 +10551,13 @@ bool NavMeshObstacleCutter::CanAddEdge(void* apVert1, void* apVert2)
             ((EdgeHost*)this)->mesh->GetVertex_0068f0a0((*((EdgeHost*)this)->edges.FUN_00877a30(i))->b->index);
         NiPoint2 edgePointA(posEdgeA.x, posEdgeA.y);
         NiPoint2 edgePointB(posEdgeB.x, posEdgeB.y);
-        if (NavMeshMath_Find2DIntersection_006ba010(p, q, edgePointA, edgePointB))
+        if (NavMeshMath_Find2DIntersection_4(p, q, edgePointA, edgePointB))
             return false;
     }
     return true;
 }
 
-struct FUN_006bf570
+struct NavMeshObstacleEdge_View3 // src: XBOX_DEBUG_PDB 0x8292bf20 (old: FUN_006bf570)
 {
     int unk00;
     int unk04;
@@ -10502,10 +10572,11 @@ struct FUN_006bf570
     unsigned char unk19;
     NP ref;
     hkQuaternion data;
-    FUN_006bf570(int, int, int);
+    NavMeshObstacleEdge_View3(int, int, int);
 };
 // @fnv 0x006bf570
-FUN_006bf570::FUN_006bf570(int aiFirst, int aiSecond, int aiThird) : ref(0)
+// src: XBOX_DEBUG_PDB 0x8292bf20
+NavMeshObstacleEdge_View3::NavMeshObstacleEdge_View3(int aiFirst, int aiSecond, int aiThird) : ref(0)
 {
     unk00 = aiFirst;
     unk04 = aiSecond;
@@ -10532,52 +10603,53 @@ struct FUN_006b4670
     virtual void v00();
     int m_04, m_08, m_0c;
 };
-struct FUN_006b4220 : FUN_006b4670
+struct BSScrapArray_View20 : FUN_006b4670 // src: XBOX_DEBUG_PDB 0x82915670 (old: FUN_006b4220)
 {
     void* m_10;
     virtual void v00();
     void BSSimpleArray_float_1024_InitialSetup(unsigned int a, unsigned int b);
-    FUN_006b4220();
+    BSScrapArray_View20();
 };
 // Initializes m_10 from the handle returned by FUN_00401020 and calls FUN_006b3eb0 with zero arguments.
 // @fnv 0x006b4220
-FUN_006b4220::FUN_006b4220()
+// src: XBOX_DEBUG_PDB 0x82915670
+BSScrapArray_View20::BSScrapArray_View20()
 {
     m_10 = MemoryManager_Instance()->GetHandle();
     BSSimpleArray_float_1024_InitialSetup(0, 0);
 }
 
-struct V006b9b10
+struct NiPoint3_View16 // src: XBOX_DEBUG_PDB 0x824f8de0 (old: V006b9b10)
 {
     float x;
     float y;
     float z;
-    V006b9b10* SubtractIntoVector(V006b9b10* out, V006b9b10* in);
-    V006b9b10* FUN_00439e90(V006b9b10* out, V006b9b10* in);
-    double DotProduct(V006b9b10* other);
+    NiPoint3_View16* SubtractIntoVector(NiPoint3_View16* out, NiPoint3_View16* in);
+    NiPoint3_View16* NiPoint3_OperatorAdd(NiPoint3_View16* out, NiPoint3_View16* in);
+    double DotProduct(NiPoint3_View16* other);
     float FUN_00457990();
 };
-V006b9b10* __cdecl FUN_004a3760(V006b9b10* out, float scale, V006b9b10* value);
+NiPoint3_View16* __cdecl OperatorMultiply(NiPoint3_View16* out, float scale, NiPoint3_View16* value);
 
 // @fnv 0x006b9b10
 // src: XBOX_DEBUG_PDB 0x006b9b10
 // pdb: NavMeshMath::DistanceFromSegment | NavMeshMath.obj | debug, call graph (shared callers), high
 // pdb params: aPoint, aLineStart, aLineEnd, apRetInSegment
 // pdb locals: Pb, b, c2, c1, v, w
-float __cdecl NavMeshMath_DistanceFromSegment(V006b9b10* aPoint, V006b9b10* aLineStart, V006b9b10* aLineEnd, unsigned char* apRetInSegment)
+float __cdecl NavMeshMath_DistanceFromSegment(NiPoint3_View16* aPoint, NiPoint3_View16* aLineStart, NiPoint3_View16* aLineEnd, unsigned char* apRetInSegment)
 {
-    V006b9b10 segmentTmp;
-    V006b9b10 point;
+    NiPoint3_View16 segmentTmp;
+    NiPoint3_View16 point;
     double kIter;
     double firstDistance3;
     double lengthSquaredTmp;
     {
-        V006b9b10 c2;
+        NiPoint3_View16 c2;
         {
-            V006b9b10 pA;
-            V006b9b10 pForm;
-            V006b9b10 x7;
-            V006b9b10 scaled5;
+            NiPoint3_View16 pA;
+            NiPoint3_View16 pForm;
+            NiPoint3_View16 x7;
+            NiPoint3_View16 scaled5;
 
             aLineEnd->SubtractIntoVector(&segmentTmp, aLineStart);
             aPoint->SubtractIntoVector(&point, aLineStart);
@@ -10598,7 +10670,7 @@ float __cdecl NavMeshMath_DistanceFromSegment(V006b9b10* aPoint, V006b9b10* aLin
             }
 
             firstDistance3 = kIter / lengthSquaredTmp;
-            aLineStart->FUN_00439e90(&c2, FUN_004a3760(&pForm, (float)firstDistance3, &segmentTmp));
+            aLineStart->NiPoint3_OperatorAdd(&c2, OperatorMultiply(&pForm, (float)firstDistance3, &segmentTmp));
             if (apRetInSegment)
                 *apRetInSegment = 1;
             return aPoint->SubtractIntoVector(&scaled5, &c2)->FUN_00457990();
@@ -10612,9 +10684,9 @@ struct V3
     float x, y, z;
     V3();
     V3 SubtractIntoVector(const V3& o) const;
-    V3 FUN_00439e90(const V3& o) const;
+    V3 NiPoint3_OperatorAdd(const V3& o) const;
 };
-V3 __cdecl FUN_004a3760(float scale, const V3& v);
+V3 __cdecl OperatorMultiply(float scale, const V3& v);
 }
 using ns6b::V3;
 
@@ -10638,7 +10710,7 @@ bool __cdecl NavMeshMath_LineToLineSegment2DIntersection(const V3& arLine1, cons
     float nB = o1.x * gt.y - o1.y * gt.x;
     ox = nB / yx;
     if (apReturnIntersection)
-        *apReturnIntersection = arLine1.FUN_00439e90(ns6b::FUN_004a3760(ox, es));
+        *apReturnIntersection = arLine1.NiPoint3_OperatorAdd(ns6b::OperatorMultiply(ox, es));
     return true;
 }
 
@@ -10943,9 +11015,9 @@ struct FUN_00483710
 };
 }
 namespace Task391 {
-struct FUN_006a15b0
+struct AStarSearch_View11 // src: XBOX_DEBUG_PDB 0x828ed630 (old: FUN_006a15b0)
 {
-    virtual ~FUN_006a15b0();
+    virtual ~AStarSearch_View11();
     FUN_00982610_Type resource;
     B391::FUN_00483710 searchState;
     C391::FUN_00483710 searchResult;
@@ -10953,8 +11025,9 @@ struct FUN_006a15b0
     bool unk2054;
 };
 // @fnv 0x006a15b0
+// src: XBOX_DEBUG_PDB 0x828ed630
 // pdb: AStarSearch<NavMeshPOVSearchNode,NavMeshPOVSearchLink>::~AStarSearch<NavMeshPOVSearchNode,NavMeshPOVSearchLink> | NavMeshPOVSearch.obj | debug, call graph (shared callers), high
-FUN_006a15b0::~FUN_006a15b0()
+AStarSearch_View11::~AStarSearch_View11()
 {}
 }
 
@@ -10966,10 +11039,10 @@ struct FUN_00b00a00_Interface
     virtual bool TestValue(int value);
 };
 
-FUN_00b00a00_Interface* FUN_00b00a00();
+FUN_00b00a00_Interface* BSTaskletManager_QInstance();
 int FUN_0040fc90();
 
-class FUN_006a1630_class : public FUN_006a1cf0_shell
+class AStarSearch_View3 : public FUN_006a1cf0_shell // src: XBOX_RETAIL_PDB 0x82499630 (old: FUN_006a1630_class)
 {
   public:
     bool CopyNodeListToArrays(PathSearchNode* head, FUN_006b3cb0_arg2* a2, FUN_006b3cb0_arg3* a3);
@@ -10981,9 +11054,9 @@ class FUN_006a1630_class : public FUN_006a1cf0_shell
 // pdb: AStarSearch<NavMeshPOVSearchNode,NavMeshPOVSearchLink>::AddStartNode | NavMeshPOVSearch.obj | debug, object-file run extension, low
 // pdb params: aiKey, aNodeData, afHeuristic
 // pdb locals: pastarNode
-bool FUN_006a1630_class::ProcessSearchNode(FUN_006b3cb0_arg2* param_2, FUN_006b3cb0_arg3* param_3, bool useBestNode)
+bool AStarSearch_View3::ProcessSearchNode(FUN_006b3cb0_arg2* param_2, FUN_006b3cb0_arg3* param_3, bool useBestNode)
 {
-    bYield = FUN_00b00a00()->TestValue(FUN_0040fc90());
+    bYield = BSTaskletManager_QInstance()->TestValue(FUN_0040fc90());
 
     PathSearchNode* selectedNode;
     bool result2;
@@ -11013,10 +11086,10 @@ bool FUN_006a1630_class::ProcessSearchNode(FUN_006b3cb0_arg2* param_2, FUN_006b3
 // The base extent ends where the derived request pointer begins at0x20a4.
 
 namespace Point441 {
-struct FUN_006815c0
+struct NiPoint3_View // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_006815c0)
 {
     float x, y, z;
-    FUN_006815c0()
+    NiPoint3_View()
     {}
 };
 }
@@ -11024,19 +11097,20 @@ struct Location441
 {
     unsigned unk00, unk04, unk08, unk0c, unk10;
 };
-struct FUN_006a9cb0 : NavMeshSearch
+struct NavMeshSearchHide_View : NavMeshSearch // src: EXE 0x0106b7dc (old: FUN_006a9cb0)
 {
     void* request;
     Location441 location;
-    Point441::FUN_006815c0 hidePosition;
+    Point441::NiPoint3_View hidePosition;
     float hideDistance;
-    Point441::FUN_006815c0 targetPosition;
-    virtual ~FUN_006a9cb0();
-    FUN_006a9cb0();
+    Point441::NiPoint3_View targetPosition;
+    virtual ~NavMeshSearchHide_View();
+    NavMeshSearchHide_View();
 };
 // Initializes the hide request pointer to null.
 // @fnv 0x006a9cb0
-FUN_006a9cb0::FUN_006a9cb0()
+// src: XBOX_RETAIL_PDB 0x8249f8b0 (confidence: medium)
+NavMeshSearchHide_View::NavMeshSearchHide_View()
 {
     request = 0;
 }
@@ -11055,10 +11129,10 @@ class NavSearchPoint
 
 
 
-class FUN_006ac0e0 : public NavMeshSearch
+class NavMeshSearchSLPoint : public NavMeshSearch // src: EXE 0x0106b96c (old: FUN_006ac0e0)
 {
   public:
-    FUN_006ac0e0();
+    NavMeshSearchSLPoint();
     PathingLocation m_kPathingLocation;
     NavSearchPoint m_kRayStart;
     NavSearchPoint m_kRayEnd;
@@ -11076,7 +11150,7 @@ NavSearchPoint::NavSearchPoint()
 // pdb: NavMeshSearchSLPoint::BuildPathToSafeStraightLine | NavMeshSearchSLPoint.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NavMeshSearchSLPoint::NavMeshSearchSLPoint
 // pdb params: apRequest, aStartNode, aGoalNode, apNodes, apLinks
-FUN_006ac0e0::FUN_006ac0e0()
+NavMeshSearchSLPoint::NavMeshSearchSLPoint()
 {}
 
 namespace fnv_006b8f40 {
@@ -11088,10 +11162,10 @@ struct FUN_006b8f40_Holder
     virtual unsigned char v3(int arg);
 };
 
-FUN_006b8f40_Holder* __cdecl FUN_00b00a00();
+FUN_006b8f40_Holder* __cdecl BSTaskletManager_QInstance();
 int __cdecl FUN_0040fc90();
 
-struct FUN_006b8f40_cls
+struct AStarSearch_View2 // src: XBOX_RETAIL_PDB 0x821ff028 (old: FUN_006b8f40_cls)
 {
     int unk0000, unk0004, unk0008, unk000C, unk0010, unk0014, unk0018, unk001C, unk0020, unk0024, unk0028, unk002C,
         unk0030, unk0034, unk0038, unk003C;
@@ -11358,18 +11432,19 @@ struct FUN_006b8f40_cls
     unsigned char m_2054;
     void* FindPathStep();
     void ExtractNodeValues(void* p, int a1, int a2);
-    bool ProcessWithFallback(int a1, int a2, bool a3);
+    bool AStarSearch_Search_2(int a1, int a2, bool a3);
 };
 
 // @fnv 0x006b8f40
+// src: XBOX_RETAIL_PDB 0x821ff028
 // pdb: AStarSearch<NavMeshInfo const *,TESObjectREFR *>::Search | NavMeshInfoSearch.obj | debug, object-file run extension, low
 // pdb params: apReturnArray, apReturnLinkArray, abReturnBestPathIfFailed
 // pdb locals: pbestNode, psolutionNode, bretValue
-bool FUN_006b8f40_cls::ProcessWithFallback(int a1, int a2, bool abUseFallback)
+bool AStarSearch_View2::AStarSearch_Search_2(int a1, int a2, bool abUseFallback)
 {
     bool ok;
     void* q;
-    m_2054 = FUN_00b00a00()->v3(FUN_0040fc90());
+    m_2054 = BSTaskletManager_QInstance()->v3(FUN_0040fc90());
     q = FindPathStep();
     {
         void* p;
@@ -11397,30 +11472,31 @@ bool FUN_006b8f40_cls::ProcessWithFallback(int a1, int a2, bool abUseFallback)
 }
 }  // namespace fnv_006b8f40
 
-struct FUN_006bfab0
+struct BSSimpleArray_View299 // src: XBOX_DEBUG_PDB 0x8292d4e8 (confidence: medium) (old: FUN_006bfab0)
 {
     virtual void v0();
-    ~FUN_006bfab0();
+    ~BSSimpleArray_View299();
 };
-struct FUN_006bfad0 : FUN_006bfab0
+struct BSScrapArray_View9 : BSSimpleArray_View299 // src: XBOX_DEBUG_PDB 0x8292d4a0 (old: FUN_006bfad0)
 {
-    virtual ~FUN_006bfad0();
+    virtual ~BSScrapArray_View9();
     void __thiscall FUN_008454f0(int freeMemory);
 };
 // Destructor that calls FUN_008454f0 with 1 to free memory.
 // @fnv 0x006bfad0
-FUN_006bfad0::~FUN_006bfad0()
+// src: XBOX_DEBUG_PDB 0x8292d4a0
+BSScrapArray_View9::~BSScrapArray_View9()
 {
     FUN_008454f0(1);
 }
 
-struct FUN_006b1d80
+struct PathSmootherPOVLink_View // src: XBOX_DEBUG_PDB 0x8290ef18 (old: FUN_006b1d80)
 {
     float m[16];
-    FUN_006b1d80();
+    PathSmootherPOVLink_View();
 };
 
-// Constructs a FUN_006b1d80 object in-place at each of the first count elements of items.
+// Constructs a PathSmootherPOVLink_View object in-place at each of the first count elements of items.
 // @fnv 0x006a2630
 // src: GUESS 0x006a2630 (confidence: medium)
 // pdb: BSSimpleArray<RemoveIndex,1024>::_DestructItems | NavMeshPOVSearch.obj | debug, object-file run extension, low
@@ -11430,7 +11506,7 @@ void Array64::ConstructElementsInPlace(ResizeElement64* items, unsigned int coun
 {
     for (unsigned int i = 0; i < count; i++)
     {
-        new (&items[i]) FUN_006b1d80;
+        new (&items[i]) PathSmootherPOVLink_View;
     }
 }
 
@@ -11490,7 +11566,7 @@ struct DbgPointArray
     ~DbgPointArray();
 };
 
-extern char DAT_011a9b7c;
+extern char NiColor_WHITE; // src: XBOX_RETAIL_PDB 0x83043bb8 (old: DAT_011a9b7c)
 extern float DAT_0119cb84;
 extern const float DAT_0106b4f0;
 extern const float DAT_0106b4f4;
@@ -11500,7 +11576,7 @@ extern const float DAT_0106b508;
 extern const float DAT_0106b50c;
 DbgObject* __cdecl CreateOctahedron(float afSize, DbgColor* apColor, int aiFlags);
 
-struct FUN_006a2a20
+struct NavMeshRender_View2 // src: XBOX_RETAIL_PDB 0x8249b7e8 (old: FUN_006a2a20)
 {
     DbgPtr m_pRootNode;
     DbgPtr spLines;
@@ -11515,12 +11591,13 @@ struct FUN_006a2a20
     DbgPointArray kPoints;
     bool bEnabled;
 
-    FUN_006a2a20();
+    NavMeshRender_View2();
 };
 
 // Constructs 17 colors, alpha values and octahedron shapes with line/point alpha and no-lighting shader properties, plus a state property and spAlpha (0.5).
 // @fnv 0x006a2a20
-FUN_006a2a20::FUN_006a2a20()
+// src: XBOX_RETAIL_PDB 0x8249b7e8
+NavMeshRender_View2::NavMeshRender_View2()
     : m_pRootNode(0), spLines(0), spPoints(0), spState(0), spAlpha(0), kLines(0x25), kPoints(0x25)
 {
     bEnabled = false;
@@ -11581,10 +11658,10 @@ FUN_006a2a20::FUN_006a2a20()
     for (unsigned int i = 0; i < 17; i++)
     {
         aspLineAlpha[i].FUN_0066b0d0(new DbgAlphaProperty());
-        aspLineAlpha[i].Modelloader_GetReferencedThis()->NiMaterialProperty_SetEmittance(&DAT_011a9b7c);
+        aspLineAlpha[i].Modelloader_GetReferencedThis()->NiMaterialProperty_SetEmittance(&NiColor_WHITE);
         aspLineAlpha[i].Modelloader_GetReferencedThis()->NiMaterialProperty_SetAlpha(afLineAlphaCur[i]);
         aspPointAlpha[i].FUN_0066b0d0(new DbgAlphaProperty());
-        aspPointAlpha[i].Modelloader_GetReferencedThis()->NiMaterialProperty_SetEmittance(&DAT_011a9b7c);
+        aspPointAlpha[i].Modelloader_GetReferencedThis()->NiMaterialProperty_SetEmittance(&NiColor_WHITE);
         aspPointAlpha[i].Modelloader_GetReferencedThis()->NiMaterialProperty_SetAlpha(afPointAlpha[i]);
         aspShapes[i].FUN_0066b0d0(CreateOctahedron(DAT_0119cb84, &akColors[i], 1));
         aspShapes[i].Modelloader_GetReferencedThis()->NiAVObject_AttachProperty(aspLineAlpha[i].Modelloader_GetReferencedThis());
@@ -11594,92 +11671,94 @@ FUN_006a2a20::FUN_006a2a20()
         aspShapes[i].Modelloader_GetReferencedThis()->NiAVObject_AttachProperty(spShaderProperty.Modelloader_GetReferencedThis());
     }
     spAlpha.FUN_0066b0d0(new DbgAlphaProperty());
-    spAlpha.Modelloader_GetReferencedThis()->NiMaterialProperty_SetEmittance(&DAT_011a9b7c);
+    spAlpha.Modelloader_GetReferencedThis()->NiMaterialProperty_SetEmittance(&NiColor_WHITE);
     spAlpha.Modelloader_GetReferencedThis()->NiMaterialProperty_SetAlpha(0.5f);
 }
 
 }
 
-class FUN_006a65b0
+class NiTMapBase_View44 // src: XBOX_DEBUG_PDB 0x828fb2f0 (confidence: medium) (old: FUN_006a65b0)
 {
   public:
-    virtual ~FUN_006a65b0();
+    virtual ~NiTMapBase_View44();
 
     void FUN_00438af0();
 };
 
-class FUN_006a6550 : public FUN_006a65b0
+class NiTMap_View139 : public NiTMapBase_View44 // src: XBOX_DEBUG_PDB 0x828fb2b0 (old: FUN_006a6550)
 {
   public:
-    virtual ~FUN_006a6550();
+    virtual ~NiTMap_View139();
 };
 
 // @fnv 0x006a6550
-FUN_006a6550::~FUN_006a6550()
+// src: XBOX_DEBUG_PDB 0x828fb2b0
+NiTMap_View139::~NiTMap_View139()
 {
     FUN_00438af0();
 }
 
-class ArrayBase6B42F0
+class BSSimpleArray_View50 // src: XBOX_DEBUG_PDB 0x82915718 (old: ArrayBase6B42F0)
 {
   public:
-    virtual ~ArrayBase6B42F0();
+    virtual ~BSSimpleArray_View50();
     void* m_pBuffer;
     unsigned int m_uiSize;
     unsigned int m_uiCapacity;
     void Clear(bool bFreeMemory);
 };
-class FUN_006b42f0 : public ArrayBase6B42F0
+class BSScrapArray_View66 : public BSSimpleArray_View50 // src: XBOX_DEBUG_PDB 0x829156d0 (old: FUN_006b42f0)
 {
   public:
-    virtual ~FUN_006b42f0();
+    virtual ~BSScrapArray_View66();
 };
 
 // Destructor that calls Clear(true), passing bFreeMemory as true.
 // @fnv 0x006b42f0
+// src: XBOX_DEBUG_PDB 0x829156d0
 // pdb: BSSimpleArray<PathSmootherPOVLink,1024>::AddUninitialized | PathSmootherPOV.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSScrapArray<AStarNode<PathSmootherPOVNode,PathSmootherPOVLink> *,1024>::~BSScrapArray<AStarNode<PathSmootherPOVNode,PathSmootherPOVLink> *,1024>
 // pdb locals: inewSize
-FUN_006b42f0::~FUN_006b42f0()
+BSScrapArray_View66::~BSScrapArray_View66()
 {
     Clear(true);
 }
 
 extern float DAT_0106c2e0;
-struct S006bede0_Vec
+struct NiPoint3_View146 // src: XBOX_DEBUG_PDB 0x824f8de0 (old: S006bede0_Vec)
 {
     float x;
     float y;
     float z;
-    S006bede0_Vec& FUN_00439e90(S006bede0_Vec* o0, S006bede0_Vec* p1, S006bede0_Vec* o2, S006bede0_Vec* p3,
-                                S006bede0_Vec* o4, float k);
-    S006bede0_Vec& FUN_00439e90();
+    NiPoint3_View146& NiPoint3_OperatorAdd(NiPoint3_View146* o0, NiPoint3_View146* p1, NiPoint3_View146* o2, NiPoint3_View146* p3,
+                                NiPoint3_View146* o4, float k);
+    NiPoint3_View146& NiPoint3_OperatorAdd();
     void ApplyScaled();
 };
 
-struct S006bede0_Obj
+struct NavMeshObstacleCutter_View4 // src: XBOX_RETAIL_PDB 0x824ac320 (old: S006bede0_Obj)
 {
     NavMesh* m0;
-    bool NavMeshObstacleCutter_IsPointInOverlappedArea(S006bede0_Vec const&);
+    bool NavMeshObstacleCutter_IsPointInOverlappedArea(NiPoint3_View146 const&);
     bool NavMeshObstacleCutter_CheckTriangleAgainstOverlapped(unsigned short const* apVert1, unsigned short const* apVert2, unsigned short const* apVert3);
 };
 
-// Fetches three vertices from m0 by index, computes t7 from them via FUN_00439e90 and ApplyScaled using DAT_0106c2e0, and returns FUN_006bf220(t7).
+// Fetches three vertices from m0 by index, computes t7 from them via NiPoint3_OperatorAdd and ApplyScaled using DAT_0106c2e0, and returns FUN_006bf220(t7).
 // @fnv 0x006bede0
 // src: COMMUNITY 0x006bede0
 // pdb: NavMeshObstacleCutter::CheckTriangleAgainstOverlapped | NavMeshObstacleCutter.obj | retail, upstream name already matches, high
 // pdb params: apVert1, apVert2, apVert3
 // pdb locals: triCenter, vert2Loc, vert3Loc, vert1Loc
-bool S006bede0_Obj::NavMeshObstacleCutter_CheckTriangleAgainstOverlapped(unsigned short const* apVert1, unsigned short const* apVert2,
+bool NavMeshObstacleCutter_View4::NavMeshObstacleCutter_CheckTriangleAgainstOverlapped(unsigned short const* apVert1, unsigned short const* apVert2,
                                  unsigned short const* apVert3)
 {
-    S006bede0_Vec pa4 = reinterpret_cast<const S006bede0_Vec&>(m0->GetVertex_0068f0a0(apVert1[0]));
-    S006bede0_Vec pb4 = reinterpret_cast<const S006bede0_Vec&>(m0->GetVertex_0068f0a0(apVert2[0]));
-    S006bede0_Vec pc2 = reinterpret_cast<const S006bede0_Vec&>(m0->GetVertex_0068f0a0(apVert3[0]));
-    S006bede0_Vec t1;
-    S006bede0_Vec t2;
-    S006bede0_Vec t7;
-    pa4.FUN_00439e90(&t2, &pb4, &t1, &pc2, &t7, DAT_0106c2e0).FUN_00439e90().ApplyScaled();
+    NiPoint3_View146 pa4 = reinterpret_cast<const NiPoint3_View146&>(m0->GetVertex_0068f0a0(apVert1[0]));
+    NiPoint3_View146 pb4 = reinterpret_cast<const NiPoint3_View146&>(m0->GetVertex_0068f0a0(apVert2[0]));
+    NiPoint3_View146 pc2 = reinterpret_cast<const NiPoint3_View146&>(m0->GetVertex_0068f0a0(apVert3[0]));
+    NiPoint3_View146 t1;
+    NiPoint3_View146 t2;
+    NiPoint3_View146 t7;
+    pa4.NiPoint3_OperatorAdd(&t2, &pb4, &t1, &pc2, &t7, DAT_0106c2e0).NiPoint3_OperatorAdd().ApplyScaled();
     return NavMeshObstacleCutter_IsPointInOverlappedArea(t7);
 }
 
@@ -11726,7 +11805,7 @@ struct SecondList
     SecondList();
     ~SecondList();
 };
-struct FUN_006bc230 : LocalOwnerBase
+struct ObstacleUndoData_View : LocalOwnerBase // src: EXE 0x0106c2d4 (old: FUN_006bc230)
 {
     StateBlock state;
     FirstArray first;
@@ -11734,31 +11813,33 @@ struct FUN_006bc230 : LocalOwnerBase
     LookupTable table;
     FirstList list1;
     SecondList list2;
-    FUN_006bc230();
-    virtual ~FUN_006bc230();
+    ObstacleUndoData_View();
+    virtual ~ObstacleUndoData_View();
 };
 // Constructs state(0), first(32,0), second(32,0) and table(37) with those arguments, default-constructs list1 and list2, and sets flags to 0.
 // @fnv 0x006bc230
+// src: XBOX_RETAIL_PDB 0x824acb80
 // pdb: BSSimpleArray<PortalEdgeSwap,1024>::Add | NavMeshObstacleCutter.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ObstacleUndoData::ObstacleUndoData
 // pdb params: aValue
 // pdb locals: iindex
-FUN_006bc230::FUN_006bc230() : state(0), first(32, 0), second(32, 0), table(37)
+ObstacleUndoData_View::ObstacleUndoData_View() : state(0), first(32, 0), second(32, 0), table(37)
 {
     flags = 0;
 }
 
 
 class NavMeshStaticAvoidNode;
-struct FUN_006a7fe0
+struct BSSimpleArray_View101 // src: XBOX_DEBUG_PDB 0x828fee00 (old: FUN_006a7fe0)
 {
     BSSimpleArray<NavMeshStaticAvoidNode*, 1024> m_aiIndexedValues;
-    virtual ~FUN_006a7fe0();
+    virtual ~BSSimpleArray_View101();
 };
 // Destructor for a container holding an indexed array of NavMeshStaticAvoidNode pointers.
 // @fnv 0x006a7fe0
+// src: XBOX_RETAIL_PDB 0x8249e478
 // pdb: BSSimpleArray<NavMeshStaticAvoidNode *,1024>::`scalar deleting destructor' | NavMeshSearch.obj | retail, vtable slot, high
-FUN_006a7fe0::~FUN_006a7fe0()
+BSSimpleArray_View101::~BSSimpleArray_View101()
 {}
 
 class NavMeshTriangleReference;
@@ -11767,18 +11848,20 @@ template <class A, class B> struct AStarConnectionArray
 {
     ~AStarConnectionArray();
 };
-struct FUN_006a89d0 : AStarConnectionArray<NavMeshTriangleReference, NavMeshTriangleEdgeReference>
+struct BSScrapArray_View16 : AStarConnectionArray<NavMeshTriangleReference, NavMeshTriangleEdgeReference> // src: XBOX_DEBUG_PDB 0x829006f8 (old: FUN_006a89d0)
 {
-    virtual ~FUN_006a89d0();
+    virtual ~BSScrapArray_View16();
 };
 // Empty destructor body; the AStarConnectionArray base destructor runs afterward.
 // @fnv 0x006a89d0
+// src: XBOX_RETAIL_PDB 0x8249e728
 // pdb: BSScrapArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::`scalar deleting destructor' | NavMeshSearch.obj | retail, vtable slot, high
-FUN_006a89d0::~FUN_006a89d0()
+BSScrapArray_View16::~BSScrapArray_View16()
 {}
 
 #include "../../include/PathSmootherPOVAvoidanceNode.h"
 // @fnv 0x006b38b0
+// src: XBOX_RETAIL_PDB 0x824a3810
 // pdb: BSSimpleArray<PathSmootherPOVNode,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | retail, vtable slot, high
 template <> BSSimpleArray<PathSmootherPOVAvoidanceNode>::~BSSimpleArray()
 {
@@ -11787,27 +11870,29 @@ template <> BSSimpleArray<PathSmootherPOVAvoidanceNode>::~BSSimpleArray()
 
 struct NavMeshEdgeSegment;
 // @fnv 0x006b38e0
+// src: XBOX_RETAIL_PDB 0x824a3878
 // pdb: BSSimpleArray<PathSmootherPOVLink,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | retail, vtable slot, high
 template <> BSSimpleArray<NavMeshEdgeSegment>::~BSSimpleArray()
 {
     Clear(true);
 }
 
-struct Base_b10083
+struct NiTMapBase_View8 // src: XBOX_DEBUG_PDB 0x8291cfc0 (old: Base_b10083)
 {
-    virtual ~Base_b10083();
+    virtual ~NiTMapBase_View8();
     void Cleanup();
 };
 
-struct FUN_006b7fd0 : Base_b10083
+struct NiTPointerMap_View54 : NiTMapBase_View8 // src: XBOX_DEBUG_PDB 0x8291cf80 (old: FUN_006b7fd0)
 {
-    virtual ~FUN_006b7fd0();
+    virtual ~NiTPointerMap_View54();
 };
 
 // Calls Cleanup on the base class before returning.
 // @fnv 0x006b7fd0
+// src: XBOX_DEBUG_PDB 0x8291cf80
 // pdb: NiTPointerMap<unsigned int,NavMeshInfo *>::~NiTPointerMap<unsigned int,NavMeshInfo *> | NavMeshInfoMap.obj | debug, call graph, medium
-FUN_006b7fd0::~FUN_006b7fd0()
+NiTPointerMap_View54::~NiTPointerMap_View54()
 {
     Cleanup();
 }
@@ -11819,24 +11904,25 @@ class MapDtorWrap : public NiTPointerMap<int, int>
     ~MapDtorWrap();
 };
 
-class FUN_006b80d0_cls : public MapDtorWrap
+class NiTMap_View141 : public MapDtorWrap // src: XBOX_DEBUG_PDB 0x8291d930 (old: FUN_006b80d0_cls)
 {
   public:
-    virtual ~FUN_006b80d0_cls();
+    virtual ~NiTMap_View141();
 };
 
-// Destructor body that calls RemoveAll through a FUN_006b8030_class cast.
+// Destructor body that calls RemoveAll through a NiTMapBase_View45 cast.
 // @fnv 0x006b80d0
+// src: XBOX_DEBUG_PDB 0x8291d930
 // pdb: NiTMap<unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *>::~NiTMap<unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *> | NavMeshInfoMap.obj | debug, call graph, medium
-FUN_006b80d0_cls::~FUN_006b80d0_cls()
+NiTMap_View141::~NiTMap_View141()
 {
-    reinterpret_cast<FUN_006b8030_class*>(this)->RemoveAll();
+    reinterpret_cast<NiTMapBase_View45*>(this)->RemoveAll();
 }
 
-class B6B81F0MapBase
+class NiTMapBase_View7 // src: XBOX_DEBUG_PDB 0x8291e2f8 (old: B6B81F0MapBase)
 {
   public:
-    virtual ~B6B81F0MapBase();
+    virtual ~NiTMapBase_View7();
 
     void RemoveAll();
 
@@ -11845,16 +11931,17 @@ class B6B81F0MapBase
     unsigned int m_uiCount;
 };
 
-class FUN_006b81f0_cls : public B6B81F0MapBase
+class NiTMap_View142 : public NiTMapBase_View7 // src: XBOX_DEBUG_PDB 0x8291e2b8 (old: FUN_006b81f0_cls)
 {
   public:
-    FUN_006b81f0_cls();
-    virtual ~FUN_006b81f0_cls();
+    NiTMap_View142();
+    virtual ~NiTMap_View142();
 };
 
 // Destructor body that calls RemoveAll.
 // @fnv 0x006b81f0
-FUN_006b81f0_cls::~FUN_006b81f0_cls()
+// src: XBOX_DEBUG_PDB 0x8291e2b8
+NiTMap_View142::~NiTMap_View142()
 {
     RemoveAll();
 }
@@ -11868,10 +11955,10 @@ class FUN_00483710
 };
 
 namespace CombatGroupB8E {
-class FUN_006b8e40
+class AStarSearch_View5 // src: XBOX_DEBUG_PDB 0x8291f4b0 (old: FUN_006b8e40)
 {
   public:
-    virtual ~FUN_006b8e40();
+    virtual ~AStarSearch_View5();
 
     FUN_00982610_Type m_kTargets;
     FUN_00483710 m_kListA;
@@ -12050,16 +12137,17 @@ class FUN_006b8e40
 
 // Empty destructor body; member m_kListB is destroyed implicitly.
 // @fnv 0x006b8e40
+// src: XBOX_DEBUG_PDB 0x8291f4b0
 // pdb: AStarSearch<NavMeshInfo const *,TESObjectREFR *>::~AStarSearch<NavMeshInfo const *,TESObjectREFR *> | NavMeshInfoSearch.obj | debug, call graph (shared callers), high
-FUN_006b8e40::~FUN_006b8e40()
+AStarSearch_View5::~AStarSearch_View5()
 {}
 }
 
 extern int DAT_0106c324;
 struct SandBoxChoiceListItem;
 // @fnv 0x006bf870
-// src: GUESS 0x006bf870 (confidence: low)
-void __thiscall FUN_006bf870_class::SetVtableAndProcessState_006bf870()
+// src: XBOX_DEBUG_PDB 0x8292cdf8 (confidence: medium)
+void __thiscall BSSimpleArray_View106::BSSimpleArray_Destructor_19()
 {
     *(int**)this = &DAT_0106c324;
     reinterpret_cast<BSSimpleArray<SandBoxChoiceListItem>*>(this)->Clear(true);
@@ -12068,7 +12156,7 @@ void __thiscall FUN_006bf870_class::SetVtableAndProcessState_006bf870()
 void* __cdecl operator new(unsigned int uiSize, void* pvMem);
 void __cdecl operator delete(void* pvObject, void* pvMem);
 
-struct B6BFDD0Entry
+struct PortalEdgeSwap // src: XBOX_DEBUG_PDB 0x829283f0 (confidence: medium) (old: B6BFDD0Entry)
 {
     int unk00;
     int unk04;
@@ -12078,27 +12166,27 @@ struct B6BFDD0Entry
     int unk14;
     int unk18;
 
-    B6BFDD0Entry();
+    PortalEdgeSwap();
 };
 
 class B6BFDD0Allocator
 {
   public:
-    void ConstructEntries(B6BFDD0Entry* pkArray, unsigned int ItemUpdateArray);
+    void ConstructEntries(PortalEdgeSwap* pkArray, unsigned int ItemUpdateArray);
 };
 
 // @fnv 0x006bfdd0
-void B6BFDD0Allocator::ConstructEntries(B6BFDD0Entry* pkArray, unsigned int ItemUpdateArray)
+void B6BFDD0Allocator::ConstructEntries(PortalEdgeSwap* pkArray, unsigned int ItemUpdateArray)
 {
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
-        new (&pkArray[i]) B6BFDD0Entry;
+        new (&pkArray[i]) PortalEdgeSwap;
 }
 
 namespace fnv_006ac8b0 {
 extern double DAT_01032980;
 extern double DAT_01020758;
 extern float DAT_0106b158;
-extern int DAT_011a9484;
+extern int NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 
 
 
@@ -12108,7 +12196,7 @@ struct PtAll
     float x, y, z;
     Point3Storage& Subtract(const Point3Storage& o);
     float FUN_00457990();
-    Point3Storage FUN_0053d1a0(void* pt);
+    Point3Storage NiPoint3_UnitCross(void* pt);
 };
 struct PtOp
 {
@@ -12188,7 +12276,7 @@ bool Host::NavMeshSearchSLPoint_CheckPointOnGoalCircle(Point3Storage* aCheck, Po
     s = *aTarget;
     ((FUN_0063c8a0_shell&)hpt).ComputeValue_0063c8a0(aTarget);
     ((FUN_0063c8a0_shell&)this->m_20e4).ComputeValue_0063c8a0(aTarget);
-    this->m_20d8 = ((PtAll&)y).FUN_0053d1a0((void*)&DAT_011a9484);
+    this->m_20d8 = ((PtAll&)y).NiPoint3_UnitCross((void*)&NiPoint3_UNIT_Z);
     Point3Storage ptr = ((PtMul&)this->m_20d8) * this->m_20fc;
     PathingLocation plA(reinterpret_cast<const NiPoint3&>(this->m_20e4), apMesh->GetNavMeshInfo_0068efb0());
     PathingLocation o138(reinterpret_cast<const NiPoint3&>(s), this->m_20a4);
@@ -12208,11 +12296,11 @@ bool Host::NavMeshSearchSLPoint_CheckPointOnGoalCircle(Point3Storage* aCheck, Po
         float sq2Info;
         unsigned short cellRes;
         bool bTmp;
-        bTmp = ob4Cur.FUN_006dd640(&b171Tmp, &cellRes);
+        bTmp = ob4Cur.PathingLocation_GetNavMeshAndTriangle(&b171Tmp, &cellRes);
         if (!bTmp)
             return false;
         bool j;
-        j = b171Tmp.Modelloader_GetReferencedThis(cellRes, reinterpret_cast<NiPoint3*>(&hpt), &sq2Info, DAT_0106b158, DAT_0106b158)->FUN_00697730();
+        j = b171Tmp.Modelloader_GetReferencedThis(cellRes, reinterpret_cast<NiPoint3*>(&hpt), &sq2Info, DAT_0106b158, DAT_0106b158)->NavMesh_IsPointInsideTriangle();
         if (DAT_01012060 > sq2Info && (s.z - this->m_20e4.z) > DAT_01012060)
         {
             Point3Storage kTheIter;
@@ -12259,20 +12347,20 @@ struct FUN_0045cec0
     ~FUN_0045cec0();
     FUN_0045cec0& FUN_0066b0d0(void*);
 };
-struct FUN_006a6450
+struct NiTMap_View62 // src: XBOX_DEBUG_PDB 0x828faaf8 (old: FUN_006a6450)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~FUN_006a6450();
+    ~NiTMap_View62();
 };
-struct FUN_006a6550
+struct NiTMap_View139 // src: XBOX_DEBUG_PDB 0x828fb2b0 (old: FUN_006a6550)
 {
     int unk00;
-    ~FUN_006a6550();
+    ~NiTMap_View139();
 };
-struct FUN_006a3580
+struct NavMeshRender_View3 // src: XBOX_RETAIL_PDB 0x8249afb0 (old: FUN_006a3580)
 {
     FUN_0045cec0 unk00;
     FUN_0045cec0 unk04;
@@ -12350,15 +12438,16 @@ struct FUN_006a3580
     int unk1e4;
     FUN_0045cec0 unk1e8;
     FUN_0045cec0 unk1ec;
-    FUN_006a6450 unk1f0;
-    FUN_006a6550 unk200;
-    ~FUN_006a3580();
+    NiTMap_View62 unk1f0;
+    NiTMap_View139 unk200;
+    ~NavMeshRender_View3();
 };
 // Calls FUN_0066b0d0(0) on each of the 17 entries of slots50, slots94 and slots0c.
 // @fnv 0x006a3580
+// src: XBOX_RETAIL_PDB 0x8249afb0
 // pdb: NavMeshRender::CreateRenderBaseNode | NavMeshRender.obj | debug, object-file run extension, low
 // pdb locals: UpdateData
-FUN_006a3580::~FUN_006a3580()
+NavMeshRender_View3::~NavMeshRender_View3()
 {
     for (unsigned int i = 0; i < 17; i++)
     {
@@ -12370,19 +12459,19 @@ FUN_006a3580::~FUN_006a3580()
 }  // namespace fnv_006a3580
 
 namespace fnv_006bfb90 {
-struct FUN_006bfb90_shell
+struct NavMeshEdgeHandle_View2 // src: XBOX_DEBUG_PDB 0x8292d7b8 (confidence: medium) (old: FUN_006bfb90_shell)
 {
     int m_iWordAt00;
     unsigned short m_iWordAt04;
     int m_8;
-    bool __thiscall AreValuesEqual_006bfb90(FUN_006bfb90_shell* other);
+    bool __thiscall OperatorEquals(NavMeshEdgeHandle_View2* other);
 };
 
 // @fnv 0x006bfb90
-// src: GUESS 0x006bfb90 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x8292d7b8 (confidence: medium)
 // pdb: BSSimpleArray<NavMeshEdgeHandle,1024>::DefaultEqualFunction<NavMeshEdgeHandle> | NavMeshObstacleCutter.obj | debug, object-file run extension, low
 // pdb params: aOne, aTwo
-bool __thiscall FUN_006bfb90_shell::AreValuesEqual_006bfb90(FUN_006bfb90_shell* other)
+bool __thiscall NavMeshEdgeHandle_View2::OperatorEquals(NavMeshEdgeHandle_View2* other)
 {
     return m_iWordAt00 == other->m_iWordAt00 && m_iWordAt04 == other->m_iWordAt04 && m_8 == other->m_8;
 }

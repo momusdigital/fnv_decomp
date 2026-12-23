@@ -279,11 +279,11 @@ extern PlayerCharacter* g_thePlayer;
 extern ModelLoader* g_modelLoader;
 extern TES* g_TES;
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern bool DAT_011c5cb4;
-extern SettingT<INISettingCollection> DAT_011c5ef0;
+extern bool bBipedAnimUpdateSkins; // src: XBOX_RETAIL_PDB 0x830661e8 (old: DAT_011c5cb4)
+extern SettingT<INISettingCollection> bLoadHelmetsInBackground; // src: XBOX_RETAIL_PDB 0x82ffe80c (old: DAT_011c5ef0)
 extern int DAT_01188be8[20];
 extern const char* DAT_01188b98[20];
-extern NiMatrix3 DAT_011a9448;
+extern NiMatrix3 NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 bool BSFaceGenManager_GetUseFaceGenHeads();
 void BSFaceGenManager_ClearBodyTexturesFromPalette(TESBoundObject*);
 bool IsObjectProcessable(NiObject*);
@@ -299,7 +299,7 @@ class DialogMenuInterfaceCalls
 extern "C" void* __cdecl memset(void*, int, size_t);
 
 const NiFixedString& FixedStrings_QDVPG();
-NiAVObject* BSUtilities_GetObjectByName_004ade00(NiNode*, const NiFixedString&);
+NiAVObject* BSUtilities_GetObjectByName_3(NiNode*, const NiFixedString&);
 void BSstrncpy(char*, const char*, unsigned int);
 int BSstricmp(const char*, const char*);
 extern "C" int __cdecl _strnicmp(const char*, const char*, size_t);
@@ -310,9 +310,9 @@ class SceneObjectLookup
   public:
     static NiAVObject* GetObjectByName(NiAVObject*, const char*);
 };
-ShadowSceneNode* FUN_00450b80(int);
+ShadowSceneNode* BSShaderManager_GetShadowSceneNode(int);
 // ShadowSceneNode::RemoveObject (0x00b5b1c0) as AttachFaceGenNode (0x00571b50) calls it: the argument is pushed before
-// FUN_00450b80 runs, the order VC9 /Od gives a non-polymorphic receiver (the shared, polymorphic ShadowSceneNode
+// BSShaderManager_GetShadowSceneNode runs, the order VC9 /Od gives a non-polymorphic receiver (the shared, polymorphic ShadowSceneNode
 // evaluates the receiver first).
 struct SceneObjectRemover
 {
@@ -326,12 +326,12 @@ class VATS
   public:
     void QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback);
 };
-extern VATS DAT_011f2250;
+extern VATS pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 extern TESDataHandler* g_dataHandler;
 class BGSListForm;
 
 class SkyShaderProperty;
-extern NiRTTI DAT_011f4a38, DAT_011f9140, DAT_011f444c;
+extern NiRTTI NiStringExtraData_ms_RTTI, BSFadeNode_ms_RTTI, NiSourceTexture_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831060a4 (old: DAT_011f4a38)
 SkyShaderProperty* NiObject_DynamicCast(const NiRTTI*, NiProperty*);
 const NiFixedString& FixedStrings_QPrn();
 class TimeGlobal
@@ -345,14 +345,14 @@ void bhkNiCollisionObject_EnableCollision(NiNode*, bool);
 void bhkWorld_KillHavok(NiNode*, bool, bool);
 void bhkWorld_SetMotion(NiNode*, int, bool, bool, bool);
 const char* ConvertFromUni(const char*, bool);
-extern const char* DAT_01199e8c[2];
-void FUN_00b4f5e0(char*, const char*, const char*, bool);
-void FUN_00b55840(const char*, bool, NiPointer<NiTexture>&, bool, bool);
+extern const char* sexName[2]; // src: XBOX_RETAIL_PDB 0x83012c60 (old: DAT_01199e8c)
+void BSShaderManager_GetModifiedTextureFilename(char*, const char*, const char*, bool);
+void BSShaderManager_GetTexture(const char*, bool, NiPointer<NiTexture>&, bool, bool);
 NiTexture* BSFaceGenUtils_GetDefaultDetailModulationTexture();
 extern int DAT_01188b88[3];
 extern const char* DAT_01188c38[5];
-extern TESModel DAT_011c5d10[20];
-extern SettingT<INISettingCollection> DAT_011d5a10, DAT_011d5a44;
+extern TESModel Player1stPersonModel[20]; // src: XBOX_RETAIL_PDB 0x83066234 (confidence: medium) (old: DAT_011c5d10)
+extern SettingT<INISettingCollection> BSFaceGenManager_bUseMultiThreadedFaceGen_View, BSFaceGenManager_bUseFaceGenHeads_View; // src: XBOX_RETAIL_PDB 0x8301d758 (old: DAT_011d5a10)
 bool Animation_FindSkinnedNode(NiNode*);
 unsigned int NiMaterialProperty_GetType();
 int NiTexturingProperty_GetType();
@@ -362,7 +362,7 @@ class TaskQueueInterface
   public:
     static void CopyStringToBuffer(char*, unsigned int, const char*);
 };
-char* strrchr_0040ab30(char*, int);
+char* crt_strrchr(char*, int);
 int strcat_s(char*, unsigned int, const char*);
 extern "C" int __cdecl sprintf_s(char*, size_t, const char*, ...);
 // pdb: class FileFinder, size 0x10 (here 0x1), 1 members
@@ -375,7 +375,7 @@ class FileFinder
     };
     static FILE_LOCATION Exist(const char*, char*, unsigned int, unsigned int);
 };
-extern ActorTaskManager DAT_011c5cf0;
+extern ActorTaskManager sPartsCriticalSection_View; // src: XBOX_RETAIL_PDB 0x83066214 (old: DAT_011c5cf0)
 const NiFixedString& BSXFlags_Tag();
 void TESObjectREFR_AddAddonNodes(NiNode*);
 struct BipedSkinNameMatch
@@ -483,23 +483,23 @@ struct BipedSkinTextureTarget
     BIPED_OBJECT slot;
 };
 
-class GlobalObject_0045cf30
+class SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
 };
-extern GlobalObject_0045cf30 g_011d5a10, g_011d5a44;
-class GlobalObject_0044fae0
+extern SettingT_View BSFaceGenManager_bUseMultiThreadedFaceGen, BSFaceGenManager_bUseFaceGenHeads; // src: XBOX_RETAIL_PDB 0x8301d758 (old: g_011d5a10)
+class BSCriticalSection // src: XBOX_DEBUG_PDB 0x82511920 (old: GlobalObject_0044fae0)
 {
 };
-extern GlobalObject_0044fae0 g_011c5cf0;
+extern BSCriticalSection sPartsCriticalSection; // src: XBOX_RETAIL_PDB 0x83066214 (old: g_011c5cf0)
 // The canonical initializer name denotes the same 16-byte child array.
-class GlobalObject_004aff00
+class NiTObjectArray_View2 // src: XBOX_DEBUG_PDB 0x825d8ed0 (old: GlobalObject_004aff00)
 {
   public:
     void* vtable;
     NiPointer<NiAVObject>* data;
     unsigned short capacity, size, count, grow;
-    GlobalObject_004aff00(int, int);
-    ~GlobalObject_004aff00();
+    NiTObjectArray_View2(int, int);
+    ~NiTObjectArray_View2();
 };
 
 typedef NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > > BipedChildArray;

@@ -41,7 +41,7 @@ public:
     const char* TESSound_GetFilename();
     unsigned char GetEndTime_0082d700();
     bool Projectile_IsEditorCreated();
-    Obj* FUN_00586170();
+    Obj* TESWorldSpace_GetTerrainManager();
     void TESForm_CopyAllComponents(TESForm* form);
     void CopyFromSound(TESForm* apCopy);
 

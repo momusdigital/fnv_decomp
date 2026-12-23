@@ -57,7 +57,7 @@ struct Updater
     virtual void v04();
     virtual int update(int x, int y);
 };
-static void extractChildShapes_00da4a50(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB, Out* modifiedBodyA, Out* modifiedBodyB);
+static void extractChildShapes_2(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB, Out* modifiedBodyA, Out* modifiedBodyB);
 void S00da4a50_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y, Out* out2, Out* out1);
 
 
@@ -109,7 +109,7 @@ __forceinline __m128 hkSimdReal::broadcast() const
 __forceinline QuantizedFloat8::QuantizedFloat8() {}
 __forceinline hkTransform::hkTransform() {}
 __forceinline hkQuaternion::hkQuaternion() {}
-struct S00da4920_Sub
+struct hkTransform_View11 // src: XBOX_RETAIL_PDB 0x829874e0 (old: S00da4920_Sub)
 {
     void hkTransform_setInverse(void* t);
 };
@@ -1086,11 +1086,11 @@ static __forceinline void extractChildShapes(const WrappedShapeKeys& shapeKeyPai
     }
 }
 // @fnv 0x00da5b80
-// src: GUESS 0x00da5b80 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a9e788 (confidence: medium)
 // pdb: hkAgentNmMachine_Process | hkpAgent1nMachineProcess.obj | retail, object-file run extension, low
 // pdb params: agentTrack, inputIn, shapeContainerA, shapeContainerB, newKeys, output
 // pdb locals: prevInputInitialized, extensionBuffer, prevInput, currentSectorIndex, extractedShapeKeys, transformForTransformedShapeB, cdBodyForTransformedShapeA, childBodyA, dispatcher, currentDataEnd, prevFlippedInputInitialized, readEnd, prevFlippedInput, currentData, prevTemp, input, shapeBufferA, transformForTransformedShapeA, currentSector, readData, inExtensionBuffer, nextReadSectorIndex, readSector, prevFlippedTemp ...
-void __cdecl ProcessAgentSectorsAndChildren_00da5b80(AgentSectorPointerArray& agentTrack, const AgentSubtypeMarker& inputIn,
+void __cdecl hkAgentNmMachine_Process(AgentSectorPointerArray& agentTrack, const AgentSubtypeMarker& inputIn,
                           const hkpShapeContainer* shapeContainerA, const hkpShapeContainer* shapeContainerB,
                           const ShapeKeyCombination* newKeys, WorldOperationEntry& output)
 {

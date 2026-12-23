@@ -13,7 +13,7 @@
 class ActiveEffect;
 template <class T> class BSSimpleList;
 
-extern NiCamera* DAT_011e07d0;
+extern NiCamera* p1stPersonCamera; // src: XBOX_RETAIL_PDB 0x83079724 (old: DAT_011e07d0)
 
 class Actor;
 class Animation;
@@ -739,7 +739,7 @@ class Animation
   public:
     bool IsGroupQueued(unsigned short);
     float FUN_00453700();
-    void SetAnimationAmount(float);
+    void SetLipTime(float);
     void Animation_ForceSection(int, int, int, float, int);
     NiControllerSequence* GetControllerSequence(int);
     void Update(Actor*, float, float);
@@ -763,12 +763,12 @@ class TimeGlobal
   public:
     float FUN_0084d030();
 };
-class GlobalObject_0045d260
+class TutorialMenu_View4 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: GlobalObject_0045d260)
 {
   public:
     bool IsInCombat();
 };
-class GlobalObject_0044f440
+class SettingT_View2 // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
   public:
     char data;
@@ -784,9 +784,9 @@ class SettingT_GameSettingCollection_
   public:
     SETTING_VALUE* Float();
 };
-extern GlobalObject_0045d260 g_011df69c;
-extern GlobalObject_0044f440 g_011f2ac4, g_011f2ad8, g_011f2b10, g_011f2c10;
-extern VATS DAT_011f2250;
+extern TutorialMenu_View4 ActorAnimationUpdate; // src: XBOX_RETAIL_PDB 0x8307871c (old: g_011df69c)
+extern SettingT_View2 fINICombatTurnSpeedScale, fINITurnSpeedScale, fINICreatureCombatTurnSpeedScale, fINICreatureTurnSpeedScale; // src: XBOX_RETAIL_PDB 0x8302e530 (old: g_011f2ac4)
+extern VATS pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 extern TimeGlobal g_timeGlobal;
-extern Actor* DAT_011f21cc;
+extern Actor* pVATSTarget; // src: XBOX_RETAIL_PDB 0x8308ac00 (old: DAT_011f21cc)
 #endif

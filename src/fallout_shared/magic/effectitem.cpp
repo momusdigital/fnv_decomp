@@ -258,10 +258,10 @@ void EffectItem::InitItem(TESForm* apForm)
 }
 
 // @fnv 0x00403e60
-// src: XBOX_PDB 0x00403e60
+// src: XBOX_DEBUG_PDB 0x824a6178 (was XBOX_PDB)
 // pdb: EffectSetting::IsFlagSet | EffectItem.obj | debug, call graph, medium
 // pdb params: aiFlag
-bool EffectSetting::IsFlagSet_00403e60(unsigned int auiFlag)
+bool EffectSetting::EffectSetting_IsFlagSet(unsigned int auiFlag)
 {
     return GetFlag(auiFlag);
 }
@@ -322,7 +322,7 @@ typedef char _sizecheck_CachedValuesOwner[sizeof(CachedValuesOwner) == 4 ? 1 : -
 #line 319
 float __cdecl MagicFormulas_AdjustMagicSpellCost(float, int, int);
 float __cdecl FloatFloor(float);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 
 // @fnv 0x00403f80
 // pdb: EffectItem::GetCost | EffectItem.obj | retail, upstream name already matches, high
@@ -338,13 +338,13 @@ float EffectItem::GetCost(Actor* apActor)
                                     ((ActorValueOwner*)((char*)apActor + 0xa4))->GetActorValueAsInteger(0xb));
     }
     fcost = FloatFloor(fcost);
-    return BSMAX_00404010(fcost, 1.0f);
+    return BSMAX_2(fcost, 1.0f);
 }
 
 // Returns the larger of the two float arguments.
 // @fnv 0x00404010
-// src: XBOX_PDB 0x00404010
-float __cdecl BSMAX_00404010(float fA, float fB)
+// src: XBOX_DEBUG_PDB 0x82d86aa8 (was XBOX_PDB)
+float __cdecl BSMAX_2(float fA, float fB)
 {
     return (fA > fB) ? fA : fB;
 }
@@ -542,11 +542,11 @@ void EffectItem::Save()
 }
 
 // @fnv 0x00404470
-// src: COMMUNITY 0x00404470
+// src: XBOX_DEBUG_PDB 0x824a6ac8 (was COMMUNITY)
 // pdb: EffectItem::SetArea | EffectItem.obj | debug, object-file gap fill, medium
 // pdb params: aiArea
 // pdb locals: bresult
-bool EffectItem::SetArea_00404470(int range)
+bool EffectItem::EffectItem_SetArea(int range)
 {
     bool result = false;
     if (!m_pEffectSetting->IsFlagSet(0x200))
@@ -582,11 +582,11 @@ EffectItem::~EffectItem()
 }
 
 // @fnv 0x004043d0
-// src: COMMUNITY 0x004043d0
+// src: XBOX_DEBUG_PDB 0x824a69e0 (was COMMUNITY)
 // pdb: EffectItem::SetMagnitude | EffectItem.obj | debug, object-file gap fill, medium
 // pdb params: aiMagnitude
 // pdb locals: bresult
-bool EffectItem::SetMagnitude_004043d0(int a)
+bool EffectItem::EffectItem_SetMagnitude(int a)
 {
     bool result = false;
     if (!m_pEffectSetting->IsFlagSet(0x100))
@@ -603,11 +603,11 @@ bool EffectItem::SetMagnitude_004043d0(int a)
 
 // Sets a non-negative duration and invalidates the cached cost when the effect permits a duration.
 // @fnv 0x00404510
-// src: COMMUNITY 0x00404510
+// src: XBOX_DEBUG_PDB 0x824a6bb0 (was COMMUNITY)
 // pdb: EffectItem::SetDuration | EffectItem.obj | debug, object-file gap fill, medium
 // pdb params: aiDuration
 // pdb locals: bresult
-bool EffectItem::SetDuration_00404510(int aiValue)
+bool EffectItem::EffectItem_SetDuration(int aiValue)
 {
     bool b = false;
     if (!m_pEffectSetting->IsFlagSet(0x80) && aiValue >= 0)
@@ -620,10 +620,11 @@ bool EffectItem::SetDuration_00404510(int aiValue)
 }
 
 // @fnv 0x004049a0
+// src: XBOX_RETAIL_PDB 0x82265520
 // pdb: Setting::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-void* Setting::FUN_004049a0(unsigned int flags)
+void* Setting::Setting_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00404950();
+    Setting_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -631,15 +632,16 @@ void* Setting::FUN_004049a0(unsigned int flags)
 
 struct Dummy
 {
-    void FUN_00404c00();
-    void* FUN_00404ca0(unsigned int);
+    void SettingCollectionMap_Destructor();
+    void* SettingCollectionMap_ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00404c00, then deallocates this if flags has bit 0 set, and returns this.
+// Calls SettingCollectionMap_Destructor, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x00404ca0
+// src: XBOX_DEBUG_PDB 0x824a79b0
 // pdb: SettingCollectionMap<Setting>::`scalar deleting destructor' | EffectItem.obj | debug, vtable slot, medium
-void* Dummy::FUN_00404ca0(unsigned int flags)
+void* Dummy::SettingCollectionMap_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00404c00();
+    SettingCollectionMap_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -656,7 +658,7 @@ struct MapH
     bool RemoveAt(unsigned int);
 };
 
-struct FUN_00404f90_shell
+struct SettingCollectionMap_View6 // src: XBOX_DEBUG_PDB 0x824a8120 (confidence: medium) (old: FUN_00404f90_shell)
 {
     unsigned char _pad[0x10c];
     MapH _map;
@@ -667,7 +669,7 @@ struct FUN_00404f90_shell
 // @fnv 0x00404f90
 // pdb: SettingCollectionMap<Setting>::Remove | EffectItem.obj | debug, vtable slot, medium
 // pdb params: apSetting
-void FUN_00404f90_shell::RemoveSettingFromMap(EffectitemOffset08View* apSetting)
+void SettingCollectionMap_View6::RemoveSettingFromMap(EffectitemOffset08View* apSetting)
 {
     if (apSetting && apSetting->GetFlags())
     {
@@ -683,7 +685,7 @@ struct MapX
 };
 
 // Unit-local view of NiTMap for 0x00404fd0 (namespace fnv_00404fd0): built on the shared NiTMap, that code does not compile or does not match.
-struct NiTMap_00404fd0
+struct ImpactSwap_View13 // src: XBOX_DEBUG_PDB 0x8272fed8 (confidence: medium) (old: NiTMap_00404fd0)
 {
     void GetNext(void*&, unsigned int&, void*&);
 };
@@ -693,11 +695,11 @@ int _data_011c16bc;
 
 // Iterates the map at offset 0x10c, calls FUN_00c33280 on each non-null Setting with apStringsA, and returns the count processed.
 // @fnv 0x00404fd0
-// src: XBOX_PDB 0x00404fd0
+// src: XBOX_RETAIL_PDB 0x82266500 (was XBOX_PDB)
 // pdb: SettingCollectionMap<Setting>::GetViewerStrings | EffectItem.obj | retail, vtable slot, high
 // pdb params: apStringsA
 // pdb locals: I, cpkey, IT, tempMemContext, pval
-template <> unsigned int SettingCollectionMap<Setting>::GetViewerStrings_00404fd0(NiTPrimitiveArray<char*>* apStringsA)
+template <> unsigned int SettingCollectionMap<Setting>::SettingCollectionMap_GetViewerStrings(NiTPrimitiveArray<char*>* apStringsA)
 {
     unsigned int I;
     unsigned int cpkey;
@@ -709,7 +711,7 @@ template <> unsigned int SettingCollectionMap<Setting>::GetViewerStrings_00404fd
     IT = reinterpret_cast<fnv_00404fd0::MapX*>(reinterpret_cast<char*>(this) + 0x10c)->GetFirstPos();
     while (IT != 0)
     {
-        reinterpret_cast<fnv_00404fd0::NiTMap_00404fd0*>(reinterpret_cast<char*>(this) + 0x10c)
+        reinterpret_cast<fnv_00404fd0::ImpactSwap_View13*>(reinterpret_cast<char*>(this) + 0x10c)
             ->GetNext(IT, cpkey, reinterpret_cast<void*&>(pval));
 
         if (pval != 0)
@@ -734,10 +736,10 @@ extern float DAT_01012054;
 
 // Stores the effect setting, resets the fields, and selects its associated actor value or -1.
 // @fnv 0x00403be0
-// src: COMMUNITY 0x00403be0
+// src: XBOX_DEBUG_PDB 0x824a5740 (was COMMUNITY)
 // pdb: EffectItem::Initialize | EffectItem.obj | debug, object-file run extension, low
 // pdb params: apEffectSetting
-void EffectItem::Initialize_00403be0(EffectSetting* manager)
+void EffectItem::EffectItem_Initialize(EffectSetting* manager)
 {
     m_pEffectSetting = manager;
     data.m_iArea = 0;
@@ -756,7 +758,7 @@ float TruncateToInt(float fValue)
 struct MapAccess
 {
     void* FUN_004b9ba0();
-    void FUN_006b7f20(void** position, int* key, void** value);
+    void ImpactSwap_AddSwappedImpactData(void** position, int* key, void** value);
 };
 struct EffectProcess
 {
@@ -766,13 +768,14 @@ struct EffectProcess
     virtual void unknown0c() = 0;
     virtual bool ProcessEffect(void* effect) = 0;
     bool FUN_00404d30();
-    bool ProcessAllEffects();
+    bool SettingCollectionMap_WriteSettings();
 };
 // If FUN_00404d30 succeeds, iterates the map at this+0x10c and ANDs ProcessEffect over each non-null effect; returns the result.
 // @fnv 0x004050a0
+// src: XBOX_RETAIL_PDB 0x822665c8
 // pdb: SettingCollectionMap<Setting>::WriteSettings | EffectItem.obj | retail, vtable slot, high
 // pdb locals: bres, pcur, IT, pkey
-bool EffectProcess::ProcessAllEffects()
+bool EffectProcess::SettingCollectionMap_WriteSettings()
 {
     bool result = FUN_00404d30();
     if (result)
@@ -783,7 +786,7 @@ bool EffectProcess::ProcessAllEffects()
             while (position != 0)
             {
                 void* effect;
-                ((MapAccess*)((char*)this + 0x10c))->FUN_006b7f20(&position, &key, &effect);
+                ((MapAccess*)((char*)this + 0x10c))->ImpactSwap_AddSwappedImpactData(&position, &key, &effect);
                 if (effect != 0)
                     result &= ProcessEffect(effect);
             }
@@ -797,16 +800,16 @@ extern const float DAT_01012054;
 }  // namespace fnv_00404560
 
 // @fnv 0x00404560
-// src: COMMUNITY 0x00404560
+// src: XBOX_DEBUG_PDB 0x824a6c30 (was COMMUNITY)
 // pdb: EffectItem::SetRange | EffectItem.obj | debug, object-file gap fill, medium
 // pdb params: aiRange
 // pdb locals: bresult
-bool __thiscall EffectItem::SetRange_00404560(unsigned int value)
+bool __thiscall EffectItem::EffectItem_SetRange(unsigned int value)
 {
     bool result = false;
 
-    if ((value == 1 && m_pEffectSetting->IsFlagSet_00403e60(0x20)) || (value == 2 && m_pEffectSetting->IsFlagSet_00403e60(0x40)) ||
-        (value == 0 && m_pEffectSetting->IsFlagSet_00403e60(0x10)))
+    if ((value == 1 && m_pEffectSetting->EffectSetting_IsFlagSet(0x20)) || (value == 2 && m_pEffectSetting->EffectSetting_IsFlagSet(0x40)) ||
+        (value == 0 && m_pEffectSetting->EffectSetting_IsFlagSet(0x10)))
     {
         data.m_eRange = value;
         m_fCost = fnv_00404560::DAT_01012054;
@@ -820,7 +823,7 @@ extern char str_01012220[];
 struct SettingMap
 {
     int FUN_004b9ba0();
-    void FUN_006b7f20(int*, int*, int*);
+    void ImpactSwap_AddSwappedImpactData(int*, int*, int*);
 };
 struct SettingRegistry
 {
@@ -848,7 +851,7 @@ bool SettingRegistry::SettingCollectionMap_Setting_ReadSettings()
         while (iterator != 0)
         {
             int value;
-            reinterpret_cast<SettingMap*>(reinterpret_cast<char*>(this) + 0x10c)->FUN_006b7f20(&iterator, &key, &value);
+            reinterpret_cast<SettingMap*>(reinterpret_cast<char*>(this) + 0x10c)->ImpactSwap_AddSwappedImpactData(&iterator, &key, &value);
             if (value != 0)
                 isValid = isValid & HandleSetting(value);
         }

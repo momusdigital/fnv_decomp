@@ -9,17 +9,17 @@
 // NiLinesData.h currently omits m_pkFlags and these overrides. Keep the real
 // derived class here until the shared declaration supports the +0x40 flags array.
 
-extern "C" void* g_011f5b88;
+extern "C" void* NiLinesData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107490 (old: g_011f5b88)
 
 // @fnv 0x00a8a7b0
 // src: COMMUNITY 0x00a8a7b0
 void* __cdecl NiLinesData_GetRTTI()
 {
-    return &g_011f5b88;
+    return &NiLinesData_ms_RTTI;
 }
 
 void* __cdecl NiFreeAlias(void*);
-extern int DAT_0109f23c;
+extern int NiLinesData_vftable; // src: EXE 0x0109f23c (old: DAT_0109f23c)
 void __cdecl operator delete(void* p, unsigned int size);
 
 // @fnv 0x00a8a7c0
@@ -27,7 +27,7 @@ void __cdecl operator delete(void* p, unsigned int size);
 void* NiLinesData::Destroy(unsigned int flags)
 {
     void* pkFlags = m_pkFlags;
-    *(void**)this = (void*)&DAT_0109f23c;
+    *(void**)this = (void*)&NiLinesData_vftable;
     NiFreeAlias(pkFlags);
     NiGeometryData::~NiGeometryData();
     if (flags & 1)
@@ -94,9 +94,9 @@ inline unsigned int NiTArray<T, TAlloc>::Add(const T& s)
     return i;
 }
 
-extern int DAT_011f5b88;
+extern int NiLinesData_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83107490 (old: DAT_011f5b88)
 const char* NiViewerStrings_NiGetViewerString_Title(int g);
-const char* NiGetViewerString_00a7d5a0(const char* pcPrefix, int pvValue);
+const char* NiGetViewerString_10(const char* pcPrefix, int pvValue);
 
 // @fnv 0x00a8a890
 // pdb: NiLinesData::GetViewerStrings | NiLinesData.obj | retail, string-set bridge, high
@@ -104,8 +104,8 @@ const char* NiGetViewerString_00a7d5a0(const char* pcPrefix, int pvValue);
 void NiLinesData::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     RegisterGeometryFields(pkStrings);
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(DAT_011f5b88));
-    pkStrings->Add(NiGetViewerString_00a7d5a0("m_pkFlags", reinterpret_cast<int>(m_pkFlags)));
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(NiLinesData_ms_RTTI_View));
+    pkStrings->Add(NiGetViewerString_10("m_pkFlags", reinterpret_cast<int>(m_pkFlags)));
 }
 
 inline unsigned int NiBinaryStream::BinaryRead(void* pvBuffer, unsigned int uiTotalBytes,

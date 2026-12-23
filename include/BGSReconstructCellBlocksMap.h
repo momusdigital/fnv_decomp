@@ -15,6 +15,6 @@ public:
     ~BGSReconstructCellBlocksMap();
     void* ScalarDeletingDestructor(unsigned int flags);
 
-    void FUN_00841a60();
-    void* FUN_00841a30(unsigned int flags);
+    void BGSReconstructCellBlocksMap_Destructor();
+    void* BGSReconstructCellBlocksMap_ScalarDeletingDestructor(unsigned int flags);
 };

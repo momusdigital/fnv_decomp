@@ -141,8 +141,8 @@ template <class T> struct PointerParam
     }
 };
 // @fnv 0x00ce2d10
-// src: GUESS 0x00ce2d10 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00ce2d10(const PoseQsTransform* parents, PointerParam<const PoseQsTransform> local, const short* indices,
+// src: XBOX_RETAIL_PDB 0x829bdd48
+void __cdecl hkaSkeletonMapper_combineSparsePoseWithFullPose(const PoseQsTransform* parents, PointerParam<const PoseQsTransform> local, const short* indices,
                           int count, PoseQsTransform* output)
 {
     if (!indices)
@@ -213,14 +213,14 @@ struct Cls
 {
     unsigned short m0, m2, m4, m6;
     LocalM128 v10, v20, v30, v40, v50, v60;
-    Cls* InitializeFields_00ce4a50(Cls* src);
+    Cls* hkaSkeletonMapperData_ChainMapping_Constructor(Cls* src);
 };
 
 // @fnv 0x00ce4a50
-// src: GUESS 0x00ce4a50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829c0db8 (confidence: medium)
 // pdb: hkaSkeletonMapper::operator delete | hkaSkeletonMapper.obj | debug, object-file run extension, low
 // pdb params: p
-Cls* Cls::InitializeFields_00ce4a50(Cls* src)
+Cls* Cls::hkaSkeletonMapperData_ChainMapping_Constructor(Cls* src)
 {
     m0 = src->m0;
     m2 = src->m2;
@@ -376,7 +376,7 @@ static inline void S00cfac20_release(hkMemoryRouter* stack, char* p)
 {
     stack->m_stack.m_next.m_storage = (void*)(reinterpret_cast<int>(p));
 }
-struct S00cfac20_Grp
+struct hkpSimpleWorldRayCaster // src: XBOX_RETAIL_PDB 0x829d6340 (old: S00cfac20_Grp)
 {
     void hkpSimpleWorldRayCaster_castRay(S00cfac20_Builder* broadphase, S00cfac20_Ray* input, void* filter, void* cache, char* output);
     void hkpSimpleWorldRayCaster_castRayGroup(S00cfac20_Builder* broadphase, S00cfac20_Ray* inputArray, int numRays, void* filter, char* outputs);
@@ -420,7 +420,7 @@ static __forceinline void S00cfac20_calcAabb(const S00cfac20_Ray* rays, int coun
 // pdb: hkpSimpleWorldRayCaster::castRayGroup | hkpSimpleWorldRayCaster.obj | retail, string-set bridge, high
 // pdb params: broadphase, inputArray, numRays, filter, outputs
 // pdb locals: aabb
-void S00cfac20_Grp::hkpSimpleWorldRayCaster_castRayGroup(S00cfac20_Builder* broadphase, S00cfac20_Ray* inputArray, int numRays, void* filter, char* outputs)
+void hkpSimpleWorldRayCaster::hkpSimpleWorldRayCaster_castRayGroup(S00cfac20_Builder* broadphase, S00cfac20_Ray* inputArray, int numRays, void* filter, char* outputs)
 {
     char* dst;
     int j;
@@ -635,14 +635,14 @@ struct ShapeData
     bool m_flag;
     int m_uiItemCount;
 
-    ShapeData& AssignFields_00ce4ae0(const ShapeData& other);
+    ShapeData& hkaSkeletonMapperData_OperatorAssign(const ShapeData& other);
 };
 
 // @fnv 0x00ce4ae0
-// src: GUESS 0x00ce4ae0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829c0150
 // pdb: hkaSkeletonMapperData::operator= | hkaSkeletonMapper.obj | retail, object-file run extension, low
 // pdb params: __that
-ShapeData& ShapeData::AssignFields_00ce4ae0(const ShapeData& other)
+ShapeData& ShapeData::hkaSkeletonMapperData_OperatorAssign(const ShapeData& other)
 {
     m_kFirstReferencedObject = other.m_kFirstReferencedObject;
     m_kSecondReferencedObject = other.m_kSecondReferencedObject;

@@ -187,10 +187,10 @@ extern int DAT_011f6c88;
 extern char DAT_011f6c8c[];
 
 // @fnv 0x00ac6540
-// src: GUESS 0x00ac6540 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82ca5010
 // pdb: D3DXShader::CUAssembler::CalculateExportCount | cuassembler.obj | retail, unique string literal, high
 // pdb locals: isFetch
-bool __cdecl Object_ProcessAndReturnValue_00ac6540(std::string& kString)
+bool __cdecl D3DXShader_CUAssembler_CalculateExportCount(std::string& kString)
 {
     switch (DAT_011f6c88)
     {

@@ -26,14 +26,14 @@ public:
 
     void LoadProjectile(BGSLoadFormBuffer* apLoadGameBuffer);
     void SaveProjectile(BGSSaveFormBuffer* apSaveGameBuffer);
-    void LoadGame_009b4cf0(BGSLoadFormBuffer* apLoadGameBuffer);
+    void GrenadeProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     void RevertBGS_009abf10(BGSLoadFormBuffer* apLoadGameBuffer);
-    void InitLoadGame_009bab00(BGSLoadFormBuffer* apLoadGameBuffer);
+    void MissileProjectile_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     void SaveGame_00979bb0(BGSSaveFormBuffer* apSaveGameBuffer);
     void FinishLoadGame_009abef0(BGSLoadFormBuffer* apLoadGameBuffer);
 
     void Process3D();
-    void __thiscall Initialize_00979280();
+    void __thiscall BeamProjectile_Initialize();
     unsigned char AddImpact(void* apCollidee, void* aContactPoint, void* aContactNormal,
                               void* apTargetCollidable, void* aiKey, void* aeForceMaterial);
     void Projectile_SetRange(float value);

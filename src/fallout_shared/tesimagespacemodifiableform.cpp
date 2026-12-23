@@ -46,7 +46,7 @@ TESImageSpaceModifiableForm::TESImageSpaceModifiableForm()
     ClearComponent();
 }
 
-extern "C" void TESForm_AddChunk_00485910(unsigned int, unsigned int);
+extern "C" void TESForm_AddChunk_4(unsigned int, unsigned int);
 
 // @fnv 0x00487450
 // pdb: TESImageSpaceModifiableForm::Save | TESImageSpaceModifiableForm.obj | debug, upstream name already matches, high
@@ -56,7 +56,7 @@ void TESImageSpaceModifiableForm::Save()
     if (pFormImageSpaceModifying)
     {
         unsigned int id = pFormImageSpaceModifying->GetFormID();
-        TESForm_AddChunk_00485910(0x4D414E4D, id);
+        TESForm_AddChunk_4(0x4D414E4D, id);
     }
 }
 

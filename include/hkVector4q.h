@@ -134,7 +134,7 @@ public:
     void SetRotatedDirection(const hkMatrix3& quat, const hkVector4q& direction) throw(); // exe: 0x00c7f700
     void SetRotatedDirection(const hkRotationq& r, const hkVector4q& b);
     void SetTransformedPoint(const hkTransformq& a, const hkVector4q& bIn);
-    void setTransformedPos_00c7f640(const hkTransform& t, const hkVector4q& v);
+    void hkVector4_setTransformedPos(const hkTransform& t, const hkVector4q& v);
     void hkVector4_setRotatedInverseDir(const hkRotation& r, const hkVector4q& v);
     void hkVector4_setTransformedInversePos(const hkTransform& t, const hkVector4& v);
 };

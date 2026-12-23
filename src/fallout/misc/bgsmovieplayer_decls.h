@@ -20,7 +20,7 @@ NiRenderer* NiXenonRenderer_GetRenderer();
 
 
 BSAudio* BSAudio_QInstance();
-extern unsigned char DAT_011de714;
+extern unsigned char BGSMoviePlayer_bAudioThreading; // src: XBOX_RETAIL_PDB 0x83077b6c (old: DAT_011de714)
 
 bool is_bEyeFinity();
 bool IsEyefinity();

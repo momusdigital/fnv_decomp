@@ -43,7 +43,7 @@ void* CombatProcedureSwitchWeapon::DestroyIfFlagged(unsigned int flags)
     return this;
 }
 
-TESForm* __cdecl _ref_004839c0(unsigned int);
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int);
 // Loads the base combat procedure state, resolves the weapon form from the buffer, and reads one byte into the field at offset 0x14.
 // @fnv 0x009da9b0
 // pdb: CombatProcedureSwitchWeapon::LoadGame | CombatProcedureSwitchWeapon.obj | retail, upstream name already matches, high
@@ -51,7 +51,7 @@ TESForm* __cdecl _ref_004839c0(unsigned int);
 void CombatProcedureSwitchWeapon::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatProcedure::LoadGame(apLoadGameBuffer);
-    pWeapon = dynamic_cast<TESObjectWEAP*>(_ref_004839c0(((BGSLoadGameBuffer*)apLoadGameBuffer)->ReadFormIdentifier()));
+    pWeapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID_2(((BGSLoadGameBuffer*)apLoadGameBuffer)->ReadFormIdentifier()));
     apLoadGameBuffer->ReadTypedData((char*)this + 0x14, 1u);
 }
 
@@ -78,19 +78,19 @@ bool __fastcall TESObjectWEAP_IsMeleeWeapon(TESForm*);
 // pdb locals: pcurrentWeaponItem, pcurrentWeapon, pattacker, icount
 void CombatProcedureSwitchWeapon::UpdateWeaponDraw()
 {
-    if (pCombatController->IsFleeing_00981990())
+    if (pCombatController->CombatController_IsFleeing())
     {
         SetCombatProcedureState(this);
         return;
     }
     Actor* actor = GetCombatProcedureActor(this);
-    if (actor->GetAnimAction_008a7570() != -1)
+    if (actor->Actor_GetAnimAction() != -1)
         return;
-    InvEntry* entry = reinterpret_cast<InvEntry*>(reinterpret_cast<BaseProcess*>(actor->FUN_008d8520())->GetActiveWeapon());
+    InvEntry* entry = reinterpret_cast<InvEntry*>(reinterpret_cast<BaseProcess*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->GetActiveWeapon());
     TESForm* weap = entry ? entry->FUN_0044ddc0() : 0;
     if (!bEquipQueued && weap != pWeapon)
     {
-        if (reinterpret_cast<BaseProcess*>(actor->FUN_008d8520())->IsAdditionalActorFlagSet())
+        if (reinterpret_cast<BaseProcess*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->IsAdditionalActorFlagSet())
         {
             actor->Actor_SetWantWeaponDrawn(false);
             return;
@@ -99,7 +99,7 @@ void CombatProcedureSwitchWeapon::UpdateWeaponDraw()
         {
             int count = 1;
             if (TESObjectWEAP_IsThrownWeapon(pWeapon))
-                count = actor->FUN_00575610(pWeapon);
+                count = actor->TESObjectREFR_GetInventoryObjectCount(pWeapon);
             actor->Actor_QueueEquipObject(pWeapon, count, 0, true, false, true);
         }
         else
@@ -110,7 +110,7 @@ void CombatProcedureSwitchWeapon::UpdateWeaponDraw()
     }
     else if (weap == pWeapon)
     {
-        if (!reinterpret_cast<BaseProcess*>(actor->FUN_008d8520())->IsAdditionalActorFlagSet())
+        if (!reinterpret_cast<BaseProcess*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->IsAdditionalActorFlagSet())
             actor->Actor_SetWantWeaponDrawn(true);
         if (!weap || TESObjectWEAP_IsMeleeWeapon(weap))
             pCombatController->DeterminePowerAttackDeltas();

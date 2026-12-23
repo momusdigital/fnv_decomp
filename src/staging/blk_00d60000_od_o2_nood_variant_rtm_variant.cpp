@@ -7,7 +7,7 @@
 #include "../../include/hkQuaternion.h"
 namespace sd6ae50 {
 
-extern "C" const char DAT_010cc040[];
+extern "C" const char hkpConstraintInstance_vftable[]; // src: EXE 0x010cc040 (old: DAT_010cc040)
 
 struct FinishLoadedObjectFlag
 {
@@ -42,7 +42,7 @@ struct __declspec(align(16)) LoadedObject
     LoadedMember m_kMember;
 
     LoadedObject(FinishLoadedObjectFlag kFlag)
-        : m_pVtbl(DAT_010cc040), m_uiLogicalSize(0), m_usCapacity(0), m_usFlags(0x8000), m_kMember(kFlag)
+        : m_pVtbl(hkpConstraintInstance_vftable), m_uiLogicalSize(0), m_usCapacity(0), m_usFlags(0x8000), m_kMember(kFlag)
     {}
 };
 
@@ -141,14 +141,14 @@ union Basis
         __m128 z;
     };
 };
-struct FUN_004b4ab0_Class
+struct hkVector4_View4 // src: XBOX_DEBUG_PDB 0x825e9e88 (old: FUN_004b4ab0_Class)
 {
     union
     {
         __m128 value;
     };
     void hkVector4_setRotatedInverseDir(int basis, int vector);
-    void hkVector4_setRotatedDir(const Basis* basis, const FUN_004b4ab0_Class* vector);
+    void hkVector4_setRotatedDir(const Basis* basis, const hkVector4_View4* vector);
 };
 struct MotionInput
 {
@@ -259,14 +259,14 @@ struct D6Idx
 };
 extern "C" void __cdecl hk1dLinearBilateralConstraintBuildJacobian(D6Vec3* info, void* d, void* e);
 extern "C" V16* __cdecl D6GetArray(void);
-void Runtime_UpdateState_00d6c030(D6Owner* a, V16* b, D6Idx* c, void* d, void* e);
+void buildJacobianFromLinAtom(D6Owner* a, V16* b, D6Idx* c, void* d, void* e);
 extern volatile D6Owner* g_d6Owner;
 extern volatile D6Idx* g_d6Idx;
 extern volatile void* g_d6D;
 extern volatile void* g_d6E;
 extern "C" void d6c030_dummy_caller(void)
 {
-    Runtime_UpdateState_00d6c030((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
+    buildJacobianFromLinAtom((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
 }
 
 namespace SimdC {
@@ -318,7 +318,7 @@ extern "C"
 extern "C" void _ReadWriteBarrier();
 extern SimdC::LocalM128 DAT_010c71e0;
 extern SimdC::LocalM128 DAT_010ec7f0;
-extern float DAT_01267e30;
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 // hkVector4 of the hkQsTransform/pose records (translation, scale) with the unit's own inline forms over SimdC::__m128.
 struct PoseVector4
@@ -521,7 +521,7 @@ static void calcComPoseUsingHierarchy(Binding* desiredPoseLocalSpace, Weight* bo
         offset.SetRotatedDirection(local.rotation, *reinterpret_cast<const PoseVector4*>(&desiredPoseLocalSpace->nodes[i]->m_170));
         outWorld.position.setAdd4(offset, local.position);
         reinterpret_cast<PoseVector4&>(outWorld.rotation).m_vComponents = reinterpret_cast<const PoseVector4&>(local.rotation).m_vComponents;
-        outWorld.scale.quad() = SimdC::_mm_load_ps(&DAT_01267e30);
+        outWorld.scale.quad() = SimdC::_mm_load_ps(&hkVector4Zero);
     }
 }
 

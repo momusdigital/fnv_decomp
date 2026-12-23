@@ -27,6 +27,6 @@ class TileShader : public BSShader
 };
 
 void AddToCounterIfIdle(unsigned int, unsigned int);
-void UpdateRendererStateCount(unsigned int, unsigned int);
+void BSRenderState_SetStencilEnable(unsigned int, unsigned int);
 
 #endif

@@ -1,6 +1,6 @@
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/hkpbroadphase.cpp
 
-extern char DAT_010d3f7c[];
+extern char hkpBroadPhase_vftable[]; // src: EXE 0x010d3f7c (old: DAT_010d3f7c)
 
 struct SpawnedObject
 {
@@ -25,7 +25,7 @@ struct InitObject
 InitObject* InitObject::hkpBroadPhase_hkpBroadPhase()
 {
     m_w06 = 1;
-    m_pGlobal = DAT_010d3f7c;
+    m_pGlobal = hkpBroadPhase_vftable;
     SpawnedObject* pSubObject = &m_sub;
     pSubObject->m_i00 = 0xfffffff1u;
     pSubObject->m_w04 = 0x8000;
@@ -135,12 +135,13 @@ struct CpuObject
     unsigned int unk00;
     unsigned short size;
     void hkpBroadPhase_dtor();
-    CpuObject* FUN_00d97100(unsigned int flags);
+    CpuObject* hkpBroadPhase_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00d970c0, then if bit 0 of flags is set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
 // @fnv 0x00d97100
+// src: XBOX_RETAIL_PDB 0x82a88f88
 // pdb: hkpBroadPhase::`scalar deleting destructor' | hkpBroadPhase.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00d97100(unsigned int flags)
+CpuObject* CpuObject::hkpBroadPhase_ScalarDeletingDestructor(unsigned int flags)
 {
     hkpBroadPhase_dtor();
     if (flags & 1)
@@ -173,9 +174,9 @@ void FUN_00d97050_cls::hkpBroadPhase_lockImplementation()
 }
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* apSection);
-extern char DAT_0102e388[];
+extern char hkBaseObject_vftable[]; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
-struct FUN_00d970c0_cls
+struct hkpBroadPhase_View // src: XBOX_RETAIL_PDB 0x82a88f08 (old: FUN_00d970c0_cls)
 {
     int m_vptr;
     int unk04;
@@ -193,13 +194,13 @@ struct FreeAllocator
     virtual void Free(void* apMemory, unsigned int auiSize) throw();
 };
 
-// Deletes the critical section m_pCs, frees it via the holder's allocator, clears m_pCs, and sets the vtable pointer to DAT_0102e388.
+// Deletes the critical section m_pCs, frees it via the holder's allocator, clears m_pCs, and sets the vtable pointer to hkBaseObject_vftable.
 // @fnv 0x00d970c0
 // src: XBOX_RETAIL_PDB 0x00d970c0
 // pdb: hkpBroadPhase::~hkpBroadPhase | hkpBroadPhase.obj | retail, call graph (shared callers), high
-void FUN_00d970c0_cls::hkpBroadPhase_dtor()
+void hkpBroadPhase_View::hkpBroadPhase_dtor()
 {
-    m_vptr = (int)&DAT_010d3f7c;
+    m_vptr = (int)&hkpBroadPhase_vftable;
     void* pCs = m_pCs;
     if (pCs != 0)
     {
@@ -209,5 +210,5 @@ void FUN_00d970c0_cls::hkpBroadPhase_dtor()
         pAllocator->Free(pCs, 0x18);
         m_pCs = 0;
     }
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vftable;
 }

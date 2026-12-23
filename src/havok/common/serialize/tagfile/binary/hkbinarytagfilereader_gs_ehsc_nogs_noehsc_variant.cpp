@@ -14,10 +14,10 @@ struct DataObjectImplReference
 };
 
 // @fnv 0x00dc6e50
-// src: GUESS 0x00dc6e50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82ac41f0
 // pdb: Reader::readObjectTree | hkBinaryTagfileReader.obj | retail, string-set bridge, high
 // pdb locals: assertBuf, ostr
-DataObjectImplReference hkBinaryTagfileReader::ProcessEntries_00dc6e50()
+DataObjectImplReference hkBinaryTagfileReader::Reader_readObjectTree()
 {
     char buf[512];
     int magic0;

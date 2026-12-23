@@ -35,9 +35,9 @@ public:
     void AStarSearch_NavMeshSearchNode_NavMeshSearchLink_ClearSearchData();
     void FUN_006a7b10();
     void FUN_006a7bc0();
-    void FUN_006a6b00();
+    void NavMeshSearch_Destructor();
     void AStarSearch_NavMeshSearchNode_NavMeshSearchLink_SetMaxFitness(float);
-    unsigned int GetKeyForNode_006a94f0(NavMesh*, unsigned short);
+    unsigned int NavMeshSearchFlee_GetKeyForNode(NavMesh*, unsigned short);
 
     void vf();
     unsigned int AddNode(NavMesh*, unsigned short, NavMeshNodeInfo*, float);

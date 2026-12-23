@@ -15,8 +15,8 @@ class ExtraShell_screensplatter : public ExtraDataList
 public:
     ExtraShell_screensplatter();
 
-    int FUN_00418520();
-    bool FUN_00418750();
+    int ExtraDataList_GetContainerChanges();
+    bool ExtraDataList_HasLeveledItem();
     short ExtraDataList_GetCount();
     bool ExtraDataList_CompareList(ExtraShell_screensplatter*);
     void ExtraDataList_SetCount(int);
@@ -24,7 +24,7 @@ public:
     signed char GetExtraByteValue();
     void ExtraDataList_RemoveHotkey();
     OpacityFadeState* GetOffsetC();
-    void FUN_0041aeb0();
+    void ExtraDataList_RemoveContainerChanges();
     void ExtraDataList_RemoveScript();
     void* ExtraDataList_GetModelSwap();
     RefNode* ExtraDataList_GetDroppedItemList();
@@ -43,7 +43,7 @@ public:
 #include "../../include/NiUpdateData.h"
 #include "../../include/SettingT_GameSettingCollection_.h"
 
-class FUN_00622c80;
+class DecalCaster_View2;
 
 // pdb: class ScreenSplatter, size 0x1, 0 members
 class ScreenSplatter
@@ -51,16 +51,16 @@ class ScreenSplatter
   public:
     static void Init();
     static void Clear();
-    static FUN_00622c80* Activate(float time, bool enabled);
+    static DecalCaster_View2* Activate(float time, bool enabled);
 };
 
-class FUN_00622c80
+class DecalCaster_View2 // src: XBOX_RETAIL_PDB 0x8242f2f8 (old: FUN_00622c80)
 {
   public:
     unsigned char data[0x3b0];
     static void* operator new(unsigned int size);
     static void operator delete(void*);
-    FUN_00622c80(float value, unsigned int id);
+    DecalCaster_View2(float value, unsigned int id);
 };
 
 unsigned int bhkCollisionFilter_GetNewSystemGroup();
@@ -70,8 +70,8 @@ float DecalCaster_GetMaxDecalWidthLarge();
 extern unsigned char DAT_011c7834;
 extern unsigned int DAT_011c7828;
 extern NiPointer<NiAVObject> DAT_011c786c;
-extern FUN_00622c80* DAT_011cc200;
-extern FUN_00622c80* DAT_011cc1fc;
+extern DecalCaster_View2* DAT_011cc200;
+extern DecalCaster_View2* DAT_011cc1fc;
 
 #include "../../include/MEM_CONTEXT.h"
 union SETTING_VALUE;
@@ -127,13 +127,13 @@ struct ScreenSplatterInitLocals
 
 
 
-extern Setting DAT_011c784c;
-extern NiPointer<NiAVObject> DAT_011c7840;
-extern NiPointer<NiTexture> DAT_011c7860;
+extern Setting bBloodSplatterEnabled; // src: XBOX_RETAIL_PDB 0x82fffa98 (old: DAT_011c784c)
+extern NiPointer<NiAVObject> ScreenSplatter_spCamera; // src: XBOX_RETAIL_PDB 0x83067984 (confidence: medium) (old: DAT_011c7840)
+extern NiPointer<NiTexture> ScreenSplatter_spTextures; // src: XBOX_RETAIL_PDB 0x83067994 (confidence: medium) (old: DAT_011c7860)
 extern NiPointer<NiTexture> DAT_011c7864;
 extern NiPointer<NiTexture> DAT_011c7868;
-extern unsigned char DAT_011f941e;
-extern NiPoint3 DAT_011a9478;
+extern unsigned char BSShaderManager_bHDR; // src: XBOX_RETAIL_PDB 0x83034b89 (old: DAT_011f941e)
+extern NiPoint3 NiPoint3_UNIT_Y; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
 extern char DAT_01022ab8;
 extern float DAT_01022960;
 extern float DAT_0102295c;
@@ -143,9 +143,9 @@ extern double DAT_01011598;
 extern const double runtimeInitializationDouble1;
 extern float xScaleX;
 extern float xScaleY;
-extern unsigned char DAT_011ce918;
-extern unsigned char DAT_011ce284;
-extern unsigned char DAT_011cede8;
+extern unsigned char sBloodSplatterAlpha01OPTFilename; // src: XBOX_RETAIL_PDB 0x83017c18 (old: DAT_011ce918)
+extern unsigned char sBloodSplatterColor01OPTFilename; // src: XBOX_RETAIL_PDB 0x83017c24 (old: DAT_011ce284)
+extern unsigned char sBloodSplatterFlare01Filename; // src: XBOX_RETAIL_PDB 0x83017c30 (old: DAT_011cede8)
 
 // @fnv 0x004e0540
 // pdb: ScreenSplatter::Init | ScreenSplatter.obj | retail, upstream name already matches, high
@@ -153,7 +153,7 @@ extern unsigned char DAT_011cede8;
 void ScreenSplatter::Init()
 {
     AutoMemContext m_uiMemoryContext(static_cast<MEM_CONTEXT>(7), true, &DAT_01022ab8, 181);
-    DAT_011c7834 = *reinterpret_cast<unsigned char*>(DAT_011c784c.FUN_00408d60());
+    DAT_011c7834 = *reinterpret_cast<unsigned char*>(bBloodSplatterEnabled.Setting_Bool());
     if (DAT_011c7834)
     {
         ScreenSplatterInitLocals initLocals;
@@ -161,15 +161,15 @@ void ScreenSplatter::Init()
         initLocals.aspect = static_cast<float>(static_cast<double>(initLocals.renderer->GetRenderTargetWidth()) /
                                                initLocals.renderer->GetRenderTargetHeight());
 
-        DAT_011c7840 = reinterpret_cast<NiAVObject*>(new NiCamera());
+        ScreenSplatter_spCamera = reinterpret_cast<NiAVObject*>(new NiCamera());
 
-        reinterpret_cast<NiAVObject*>(DAT_011c7840.operator->())->NiAVObject_SetTranslate(NiPoint3(0.0f, 0.0f, DAT_01022960));
+        reinterpret_cast<NiAVObject*>(ScreenSplatter_spCamera.operator->())->NiAVObject_SetTranslate(NiPoint3(0.0f, 0.0f, DAT_01022960));
 
         reinterpret_cast<NiUpdateData*>(&initLocals.firstData)->NiUpdateData::NiUpdateData(0.0f, 0, 0);
-        reinterpret_cast<NiNode*>(DAT_011c7840.operator->())
+        reinterpret_cast<NiNode*>(ScreenSplatter_spCamera.operator->())
             ->Update(*reinterpret_cast<const NiUpdateData*>(&initLocals.firstData));
 
-        reinterpret_cast<NiCamera*>(DAT_011c7840.operator->())->AimAt(NiPoint3::ZERO, DAT_011a9478);
+        reinterpret_cast<NiCamera*>(ScreenSplatter_spCamera.operator->())->AimAt(NiPoint3::ZERO, NiPoint3_UNIT_Y);
 
         reinterpret_cast<ScreenSplatterFrustum*>(&initLocals.frustum)->ScreenSplatterFrustum::ScreenSplatterFrustum(false);
         initLocals.frustum.ortho = false;
@@ -179,11 +179,11 @@ void ScreenSplatter::Init()
         initLocals.frustum.right = static_cast<float>(initLocals.aspect * runtimeInitializationDouble1);
         initLocals.frustum.farPlane = DAT_01022958;
         initLocals.frustum.nearPlane = 1.0f;
-        reinterpret_cast<NiCamera*>(DAT_011c7840.operator->())
+        reinterpret_cast<NiCamera*>(ScreenSplatter_spCamera.operator->())
             ->UpdateViewFrustum(*reinterpret_cast<NiFrustum*>(&initLocals.frustum));
 
         reinterpret_cast<NiUpdateData*>(&initLocals.secondData)->NiUpdateData::NiUpdateData(0.0f, 0, 0);
-        reinterpret_cast<NiNode*>(DAT_011c7840.operator->())
+        reinterpret_cast<NiNode*>(ScreenSplatter_spCamera.operator->())
             ->Update(*reinterpret_cast<const NiUpdateData*>(&initLocals.secondData));
         xScaleX = initLocals.frustum.right;
         xScaleY = initLocals.frustum.top;
@@ -192,13 +192,13 @@ void ScreenSplatter::Init()
         DAT_011c7828 = 0;
 
         SkyTextureManager::LoadTextureInBackground(
-            &DAT_011c7864, reinterpret_cast<SettingT_GameSettingCollection_*>(&DAT_011ce918)->String());
+            &DAT_011c7864, reinterpret_cast<SettingT_GameSettingCollection_*>(&sBloodSplatterAlpha01OPTFilename)->String());
         SkyTextureManager::LoadTextureInBackground(
-            &DAT_011c7860, reinterpret_cast<SettingT_GameSettingCollection_*>(&DAT_011ce284)->String());
-        if (DAT_011f941e)
+            &ScreenSplatter_spTextures, reinterpret_cast<SettingT_GameSettingCollection_*>(&sBloodSplatterColor01OPTFilename)->String());
+        if (BSShaderManager_bHDR)
         {
             SkyTextureManager::LoadTextureInBackground(
-                &DAT_011c7868, reinterpret_cast<SettingT_GameSettingCollection_*>(&DAT_011cede8)->String());
+                &DAT_011c7868, reinterpret_cast<SettingT_GameSettingCollection_*>(&sBloodSplatterFlare01Filename)->String());
         }
     }
 }
@@ -218,54 +218,54 @@ void ScreenSplatter::Clear()
 // @fnv 0x00622a70
 // pdb: DecalCaster::GetInstance | DecalCaster.obj | debug, call graph, medium
 // pdb params: afDecalRadius, abCreate
-FUN_00622c80* ScreenSplatter::Activate(float time, bool enabled)
+DecalCaster_View2* ScreenSplatter::Activate(float time, bool enabled)
 {
     if (time > DecalCaster_GetMaxDecalWidthSmall())
     {
         if (!DAT_011cc200 && enabled)
-            DAT_011cc200 = new FUN_00622c80(DecalCaster_GetMaxDecalWidthLarge(), bhkCollisionFilter_GetNewSystemGroup());
+            DAT_011cc200 = new DecalCaster_View2(DecalCaster_GetMaxDecalWidthLarge(), bhkCollisionFilter_GetNewSystemGroup());
         return DAT_011cc200;
     }
     else
     {
         if (!DAT_011cc1fc && enabled)
-            DAT_011cc1fc = new FUN_00622c80(DecalCaster_GetMaxDecalWidthSmall(), bhkCollisionFilter_GetNewSystemGroup());
+            DAT_011cc1fc = new DecalCaster_View2(DecalCaster_GetMaxDecalWidthSmall(), bhkCollisionFilter_GetNewSystemGroup());
         return DAT_011cc1fc;
     }
 }
 
 
-extern NiFixedString* DAT_011c7830;
+extern NiFixedString* BSSplatterExtraData_pTag; // src: XBOX_RETAIL_PDB 0x83067950 (old: DAT_011c7830)
 
 // The former BSFadeNode stand-in is a four-byte fixed string, not a scene node.
-// Allocates the fixed string "SPD" and stores it in DAT_011c7830.
+// Allocates the fixed string "SPD" and stores it in BSSplatterExtraData_pTag.
 // @fnv 0x004e0050
 // src: XBOX_RETAIL_PDB 0x004e0050
 // pdb: BSSplatterExtraData::InitSDM | ScreenSplatter.obj | retail, call graph, high
 void BSSplatterExtraData_InitSDM()
 {
-    DAT_011c7830 = ::new NiFixedString("SPD");
+    BSSplatterExtraData_pTag = ::new NiFixedString("SPD");
 }
 
 // @fnv 0x004e0320
 // src: XBOX_PDB 0x004e0320
 NiFixedString* BSSplatterExtraData_Tag()
 {
-    return DAT_011c7830;
+    return BSSplatterExtraData_pTag;
 }
 
-struct GlobalObject_00a7b610;
-extern GlobalObject_00a7b610 g_011c7844;
+struct NiRTTI_View;
+extern NiRTTI_View BSSplatterExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83067988 (old: g_011c7844)
 
 struct FUN_004e0530_shell
 {
-    GlobalObject_00a7b610* GetGlobalObject();
+    NiRTTI_View* GetGlobalObject();
 };
 
 // @fnv 0x004e0530
-GlobalObject_00a7b610* __thiscall FUN_004e0530_shell::GetGlobalObject()
+NiRTTI_View* __thiscall FUN_004e0530_shell::GetGlobalObject()
 {
-    return &g_011c7844;
+    return &BSSplatterExtraData_ms_RTTI;
 }
 
 // @fnv 0x00622ba0
@@ -284,7 +284,7 @@ float DecalCaster_GetMaxDecalWidthLarge()
     return runtimeFloatSettingDefault38;
 }
 
-// Calls FUN_004b9900(1) on DAT_011c7830 if non-null, then sets DAT_011c7830 to null.
+// Calls FUN_004b9900(1) on BSSplatterExtraData_pTag if non-null, then sets BSSplatterExtraData_pTag to null.
 // @fnv 0x004e00d0
 // src: XBOX_RETAIL_PDB 0x004e00d0
 // pdb: BSSplatterExtraData::KillSDM | ScreenSplatter.obj | retail, object-file run extension, high
@@ -292,11 +292,11 @@ void BSSplatterExtraData_KillSDM()
 {
     NiFixedString* b;
     {
-        NiFixedString* a = DAT_011c7830;
+        NiFixedString* a = BSSplatterExtraData_pTag;
         b = a;
     }
     (b ? b->NiFixedString_ScalarDtor(1) : 0);
-    DAT_011c7830 = 0;
+    BSSplatterExtraData_pTag = 0;
 }
 
 // @fnv 0x004e0800
@@ -309,27 +309,28 @@ void ScreenSplatter_Shutdown()
     {
         ((NiNode*)((GO*)&DAT_011c786c)->operator unsigned int())->NiNode_RemoveAllChildren();
         ((GO*)&DAT_011c786c)->operator=(0);
-        ((GO*)&DAT_011c7840)->operator=(0);
+        ((GO*)&ScreenSplatter_spCamera)->operator=(0);
     }
     DAT_011c7834 = 0;
     for (int i = 0; i < 3; ++i)
-        ((GO*)((char*)&DAT_011c7860 + i * 4))->operator=(0);
+        ((GO*)((char*)&ScreenSplatter_spTextures + i * 4))->operator=(0);
 }
 
 void __cdecl CallWithParam(int);
-struct Dummy00622c50
+struct DecalCaster_View // src: XBOX_DEBUG_PDB 0x8280d6d0 (old: Dummy00622c50)
 {
-    void FUN_00622d00();
-    void* FUN_00622c50(unsigned int flags);
+    void DecalCaster_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00622d00, then if bit 0 of flags is set calls CallWithParam with this, and returns this.
+// Calls DecalCaster_Destructor, then if bit 0 of flags is set calls CallWithParam with this, and returns this.
 // @fnv 0x00622c50
+// src: XBOX_DEBUG_PDB 0x8280d6d0
 // pdb: DecalCaster::DecalCaster | DecalCaster.obj | retail, object-file run extension, low
 // pdb note: debug build links it to DecalCaster::`scalar deleting destructor'
 // pdb params: afRadius, aiGroup
-void* Dummy00622c50::FUN_00622c50(unsigned int flags)
+void* DecalCaster_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00622d00();
+    DecalCaster_Destructor();
     if (flags & 1)
         CallWithParam((int)this);
     return this;
@@ -341,9 +342,9 @@ struct IntSetting
 };
 struct FloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern IntSetting DAT_011cf2b8;
+extern IntSetting iBloodSplatterMaxCount; // src: XBOX_RETAIL_PDB 0x83017c0c (old: DAT_011cf2b8)
 extern FloatSetting DAT_011cfd4c;
 unsigned int FUN_0042f5a0(unsigned int, unsigned int);
 struct Params
@@ -351,18 +352,18 @@ struct Params
     float a, b, c;
     unsigned int d;
 };
-struct FUN_004e04e0 : NiMemObject
+struct BSSplatterExtraData : NiMemObject // src: XBOX_RETAIL_PDB 0x823116d8 (old: FUN_004e04e0)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
-    FUN_004e04e0(const Params&);
+    BSSplatterExtraData(const Params&);
     unsigned int FUN_007d6bb0();
 };
 struct ObjectProxy
 {
-    void SetExtraDataName(FUN_004e04e0*);
+    void SetExtraDataName(BSSplatterExtraData*);
     void AssignFixedString(const NiFixedString&);
 };
-ObjectProxy* CreateScatterShapes(unsigned int);
+ObjectProxy* ScreenSplatter_CreateGeometry(unsigned int);
 void BSShaderBloodSplatterProperty_SetFadeSourceRecurse(ObjectProxy*, unsigned int);
 struct RootProxy
 {
@@ -434,10 +435,10 @@ void ScreenSplatter_Activate(unsigned int requested, float time)
 {
     if (DAT_011c7834)
     {
-        unsigned int p = FUN_0042f5a0(requested, *DAT_011cf2b8.Setting_Int() - DAT_011c7828);
+        unsigned int p = FUN_0042f5a0(requested, *iBloodSplatterMaxCount.Setting_Int() - DAT_011c7828);
         if (p > 0)
         {
-            ObjectProxy* a = CreateScatterShapes(p);
+            ObjectProxy* a = ScreenSplatter_CreateGeometry(p);
             DAT_011c7828 += p;
             Params s;
             s.c = 1.0f;
@@ -445,9 +446,9 @@ void ScreenSplatter_Activate(unsigned int requested, float time)
             if (time > 0.0)
                 s.b = time;
             else
-                s.b = *DAT_011cfd4c.Setting_Float_00403e20();
+                s.b = *DAT_011cfd4c.Setting_Float_2();
             s.d = p;
-            FUN_004e04e0* h = new FUN_004e04e0(s);
+            BSSplatterExtraData* h = new BSSplatterExtraData(s);
             a->SetExtraDataName(h);
             a->AssignFixedString(NiFixedString("ScreenSplatterRoot"));
             ((RootProxy*)DAT_011c786c.operator->())->Attach(a, true);
@@ -467,13 +468,13 @@ struct OpacityFadeState
 };
 struct ObjShell
 {
-    ExtraShell_screensplatter* FUN_00a5bdd0(NiFixedString*);
+    ExtraShell_screensplatter* NiObjectNET_GetExtraData(NiFixedString*);
     void NiAVObject_Update(const NiUpdateData&);
 };
 struct RootCalls
 {
-    unsigned int FUN_0043b480();
-    NiAVObject* FUN_0043b4a0(unsigned int);
+    unsigned int NiNode_GetArrayCount();
+    NiAVObject* NiNode_GetAt(unsigned int);
 };
 struct SplatterRoot : RootProxy
 {
@@ -490,11 +491,11 @@ struct TimeGlobal
 extern TimeGlobal g_timeGlobal;
 struct SettingF
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern SettingF DAT_011ceeb4;
-extern SettingF DAT_011cf6a8;
-extern SettingF DAT_011cfc2c;
+extern SettingF fBloodSplatterFlareOffsetScale; // src: XBOX_RETAIL_PDB 0x83017be8 (old: DAT_011ceeb4)
+extern SettingF fBloodSplatterFlareMult; // src: XBOX_RETAIL_PDB 0x83017c00 (old: DAT_011cf6a8)
+extern SettingF fBloodSplatterFadeStart; // src: XBOX_RETAIL_PDB 0x83017b88 (old: DAT_011cfc2c)
 extern unsigned int DAT_011c7828;
 float __cdecl LinearInterpolate(float, float, float, float, float);
 float __cdecl BSMIN(float, float);
@@ -515,14 +516,14 @@ void ScreenSplatter_Update()
         float elapsed_2;
         unsigned int count;
         float splash5;
-        count = ((RootCalls*)DAT_011c786c.operator->())->FUN_0043b480();
+        count = ((RootCalls*)DAT_011c786c.operator->())->NiNode_GetArrayCount();
         elapsed_2 = g_timeGlobal.FUN_0084d030();
         for (unsigned int i5 = 0; i5 < count; i5++)
         {
-            NiAVObject* child4 = ((RootCalls*)DAT_011c786c.operator->())->FUN_0043b4a0(i5);
+            NiAVObject* child4 = ((RootCalls*)DAT_011c786c.operator->())->NiNode_GetAt(i5);
             if (child4)
             {
-                ExtraShell_screensplatter* extra4 = ((ObjShell*)child4)->FUN_00a5bdd0(BSSplatterExtraData_Tag());
+                ExtraShell_screensplatter* extra4 = ((ObjShell*)child4)->NiObjectNET_GetExtraData(BSSplatterExtraData_Tag());
                 OpacityFadeState* data = extra4->GetOffsetC();
                 data->age += elapsed_2;
                 if (data->age >= data->life)
@@ -532,16 +533,16 @@ void ScreenSplatter_Update()
                 }
                 else
                 {
-                    if (data->age / data->life >= *DAT_011cfc2c.Setting_Float_00403e20())
-                        data->alpha = 1.0f - LinearInterpolate(0.0f, 1.0f, *DAT_011cfc2c.Setting_Float_00403e20() * data->life,
+                    if (data->age / data->life >= *fBloodSplatterFadeStart.Setting_Float_2())
+                        data->alpha = 1.0f - LinearInterpolate(0.0f, 1.0f, *fBloodSplatterFadeStart.Setting_Float_2() * data->life,
                                                                data->life, data->age);
                     NiUpdateData updateDataA(data->age, true, false);
                     ((ObjShell*)child4)->NiAVObject_Update(updateDataA);
                 }
             }
         }
-        BSShaderBloodSplatter_SetFlareOffsetScale(*DAT_011ceeb4.Setting_Float_00403e20());
-        BSShaderBloodSplatter_SetFlareMult(*DAT_011cf6a8.Setting_Float_00403e20());
+        BSShaderBloodSplatter_SetFlareOffsetScale(*fBloodSplatterFlareOffsetScale.Setting_Float_2());
+        BSShaderBloodSplatter_SetFlareMult(*fBloodSplatterFlareMult.Setting_Float_2());
         splash5 = BSShaderBloodSplatter_GetGlobalAlpha();
         if (splash5 < 1.0)
         {
@@ -556,42 +557,42 @@ void ScreenSplatter_Update()
 // result of a global getter, stores the class vtable pointer, copies a
 // 16-byte value from the argument into the member at +0x0c and returns this.
 
-extern char DAT_01022a24[];
+extern char BSSplatterExtraData_vftable[]; // src: EXE 0x01022a24 (old: DAT_01022a24)
 
 struct FUN_004e04e0_quad
 {
     unsigned int a, b, c, d;
 };
 
-struct FUN_004e04e0_base
+struct NiExtraData_View8 // src: XBOX_RETAIL_PDB 0x82c0e978 (old: FUN_004e04e0_base)
 {
-    void FUN_00a7b440(void* node);
+    void NiExtraData_Constructor_2(void* node);
 };
 
-struct FUN_004e04e0_cls : FUN_004e04e0_base
+struct BSSplatterExtraData_View : NiExtraData_View8 // src: XBOX_RETAIL_PDB 0x823116d8 (old: FUN_004e04e0_cls)
 {
     void* m_pVTable;
     unsigned int m_04;
     unsigned int m_08;
     FUN_004e04e0_quad m_0c;
 
-    FUN_004e04e0_cls* InitializeFields_004e04e0(const FUN_004e04e0_quad* value);
+    BSSplatterExtraData_View* BSSplatterExtraData_Constructor(const FUN_004e04e0_quad* value);
 };
 
-// Sets the vtable, copies the given quad into m_0c, and returns this after calling FUN_00a7b440 on FUN_004e0320().
+// Sets the vtable, copies the given quad into m_0c, and returns this after calling NiExtraData_Constructor_2 on FUN_004e0320().
 // @fnv 0x004e04e0
-// src: GUESS 0x004e04e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x823116d8
 // pdb: BSSplatterExtraData::BSSplatterExtraData | ScreenSplatter.obj | retail, call graph, medium
 // pdb params: aSplatterData
-FUN_004e04e0_cls* FUN_004e04e0_cls::InitializeFields_004e04e0(const FUN_004e04e0_quad* pQuad)
+BSSplatterExtraData_View* BSSplatterExtraData_View::BSSplatterExtraData_Constructor(const FUN_004e04e0_quad* pQuad)
 {
-    FUN_00a7b440(BSSplatterExtraData_Tag());
-    m_pVTable = (void*)DAT_01022a24;
+    NiExtraData_Constructor_2(BSSplatterExtraData_Tag());
+    m_pVTable = (void*)BSSplatterExtraData_vftable;
     m_0c = *pQuad;
     return this;
 }
 
-// If DAT_011cc200 and DAT_011cc1fc are set, calls FUN_00622c50(1) on each, then clears both globals.
+// If DAT_011cc200 and DAT_011cc1fc are set, calls ScalarDeletingDestructor(1) on each, then clears both globals.
 // @fnv 0x00622bc0
 // src: COMMUNITY 0x00622bc0
 // pdb: DecalCaster::ClearInstance | DecalCaster.obj | retail, upstream name already matches, high
@@ -599,16 +600,16 @@ void DecalCaster_ClearInstance()
 {
     if (DAT_011cc200)
     {
-        FUN_00622c80* a = DAT_011cc200;
-        FUN_00622c80* b5 = a;
-        b5 ? ((Dummy00622c50*)b5)->FUN_00622c50(1) : 0;
+        DecalCaster_View2* a = DAT_011cc200;
+        DecalCaster_View2* b5 = a;
+        b5 ? ((DecalCaster_View*)b5)->ScalarDeletingDestructor(1) : 0;
     }
     DAT_011cc200 = 0;
     if (DAT_011cc1fc)
     {
-        FUN_00622c80* c = DAT_011cc1fc;
-        FUN_00622c80* d = c;
-        d ? ((Dummy00622c50*)d)->FUN_00622c50(1) : 0;
+        DecalCaster_View2* c = DAT_011cc1fc;
+        DecalCaster_View2* d = c;
+        d ? ((DecalCaster_View*)d)->ScalarDeletingDestructor(1) : 0;
     }
     DAT_011cc1fc = 0;
 }
@@ -620,11 +621,11 @@ class FUN_00620ff0
     ~FUN_00620ff0();
 };
 
-class FUN_00633c90
+class NiPointer_View3 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: FUN_00633c90)
 {
   public:
-    FUN_00633c90(int iCount);
-    ~FUN_00633c90();
+    NiPointer_View3(int iCount);
+    ~NiPointer_View3();
 
     int unk00;
     int unk04;
@@ -633,14 +634,14 @@ class FUN_00633c90
 };
 
 namespace ScreenSplatterImpl {
-class FUN_00622c80 : public FUN_00620ff0
+class DecalCaster_View2 : public FUN_00620ff0 // src: XBOX_RETAIL_PDB 0x8242f2f8 (old: FUN_00622c80)
 {
   public:
     static void operator delete(void*);
 
   private:
   public:
-    FUN_00622c80(float value, unsigned int id);
+    DecalCaster_View2(float value, unsigned int id);
 
     void DecalCaster_Init(float value, unsigned int aiGroup);
 
@@ -664,12 +665,13 @@ class FUN_00622c80 : public FUN_00620ff0
     int unk330, unk334, unk338, unk33C, unk340, unk344, unk348, unk34C, unk350, unk354, unk358, unk35C;
     int unk360, unk364, unk368, unk36C, unk370, unk374, unk378, unk37C, unk380, unk384, unk388, unk38C;
     int unk390, unk394, unk398, unk39C;
-    FUN_00633c90 m_kSplatters;
+    NiPointer_View3 m_kSplatters;
 };
 
 // Initializes m_kSplatters, then calls FUN_00622d60 with value and id.
 // @fnv 0x00622c80
-FUN_00622c80::FUN_00622c80(float value, unsigned int id) : m_kSplatters(0)
+// src: XBOX_RETAIL_PDB 0x8242f2f8
+DecalCaster_View2::DecalCaster_View2(float value, unsigned int id) : m_kSplatters(0)
 {
     DecalCaster_Init(value, id);
 }

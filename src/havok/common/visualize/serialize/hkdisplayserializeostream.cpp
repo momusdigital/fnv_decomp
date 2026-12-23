@@ -32,13 +32,13 @@ struct RefObj
     void* m_vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    __declspec(nothrow) void FUN_00c905b0();
+    __declspec(nothrow) void hkReferencedObject_removeReference();
 };
 
-struct FUN_00d27460 : RefObj
+struct hkBufferedStreamWriter_View10 : RefObj // src: XBOX_RETAIL_PDB 0x82a0c8e8 (old: FUN_00d27460)
 {
     int pad[(0x1c - 8) / 4];
-    __declspec(nothrow) FUN_00d27460(int a, int b);
+    __declspec(nothrow) hkBufferedStreamWriter_View10(int a, int b);
 };
 
 inline void* hkAlloc(int n)
@@ -53,25 +53,26 @@ inline void* operator new(unsigned int, void* p)
     return p;
 }
 
-struct FUN_00d60830 : RefObj
+struct hkOArchive_View14 : RefObj // src: XBOX_RETAIL_PDB 0x82a4f340 (old: FUN_00d60830)
 {
     RefObj* m_8;
-    __declspec(nothrow) FUN_00d60830(RefObj* o, hkBool b);
+    __declspec(nothrow) hkOArchive_View14(RefObj* o, hkBool b);
 };
 
-extern "C" char DAT_010d7db8[];
+extern "C" char hkDisplaySerializeOStream_vftable[]; // src: EXE 0x010d7db8 (old: DAT_010d7db8)
 
-struct FUN_00dda6e0 : FUN_00d60830
+struct hkDisplaySerializeOStream_View7 : hkOArchive_View14 // src: XBOX_RETAIL_PDB 0x82add4b8 (old: FUN_00dda6e0)
 {
-    FUN_00dda6e0(int a);
+    hkDisplaySerializeOStream_View7(int a);
 };
 
-// Constructs a FUN_00d60830 base with a newly allocated FUN_00d27460(a, 0x2000), sets the vtable, and calls FUN_00c905b0 on m_8.
+// Constructs a hkOArchive_View14 base with a newly allocated hkBufferedStreamWriter_Constructor(a, 0x2000), sets the vtable, and calls hkReferencedObject_removeReference on m_8.
 // @fnv 0x00dda6e0
-FUN_00dda6e0::FUN_00dda6e0(int a) : FUN_00d60830(new(hkAlloc(sizeof(FUN_00d27460))) FUN_00d27460(a, 0x2000), false)
+// src: XBOX_RETAIL_PDB 0x82add4b8
+hkDisplaySerializeOStream_View7::hkDisplaySerializeOStream_View7(int a) : hkOArchive_View14(new(hkAlloc(sizeof(hkBufferedStreamWriter_View10))) hkBufferedStreamWriter_View10(a, 0x2000), false)
 {
-    m_vtbl = DAT_010d7db8;
-    m_8->FUN_00c905b0();
+    m_vtbl = hkDisplaySerializeOStream_vftable;
+    m_8->hkReferencedObject_removeReference();
 }
 
 struct DDA7C0Vector4
@@ -98,7 +99,7 @@ struct DDA7C0Geometry
     hkArrayBase<DDA7C0Triangle> m_uiTriangleCount;
 };
 
-struct DDA7C0OStream
+struct hkDisplaySerializeOStream_View3 // src: XBOX_RETAIL_PDB 0x82add5d0 (old: DDA7C0OStream)
 {
     void writeInt32(unsigned int value);
     void writeVector(const DDA7C0Vector4& v);
@@ -112,7 +113,7 @@ struct DDA7C0OStream
 // src: XBOX_RETAIL_PDB 0x00dda7c0
 // pdb: hkDisplaySerializeOStream::writeGeometry | hkDisplaySerializeOStream.obj | retail, call graph, high
 // pdb params: g
-void DDA7C0OStream::hkDisplaySerializeOStream_writeGeometry(const DDA7C0Geometry& g)
+void hkDisplaySerializeOStream_View3::hkDisplaySerializeOStream_writeGeometry(const DDA7C0Geometry& g)
 {
     int numVertices = g.m_kVertices.m_iElementCount;
     writeInt32(numVertices);
@@ -125,18 +126,19 @@ void DDA7C0OStream::hkDisplaySerializeOStream_writeGeometry(const DDA7C0Geometry
 }
 
 namespace fnv_00ddabb0 {
-struct FUN_00ddabb0_shell
+struct hkDisplaySerializeOStream_View5 // src: XBOX_RETAIL_PDB 0x82adda40 (old: FUN_00ddabb0_shell)
 {
     void* unk00;
     unsigned short size;
-    void ReleaseReference_00d60590();
-    FUN_00ddabb0_shell* FUN_00ddabb0(unsigned int flags);
+    void hkOArchive_Destructor();
+    hkDisplaySerializeOStream_View5* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00d60590, then if bit 0 of flags is set frees this through the hkMemoryRouter heap allocator, and returns this.
 // @fnv 0x00ddabb0
-FUN_00ddabb0_shell* FUN_00ddabb0_shell::FUN_00ddabb0(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82adda40
+hkDisplaySerializeOStream_View5* hkDisplaySerializeOStream_View5::ScalarDeletingDestructor(unsigned int flags)
 {
-    ReleaseReference_00d60590();
+    hkOArchive_Destructor();
     if (flags & 1)
     {
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
@@ -186,7 +188,7 @@ struct S_00dda740_Quaternion
     void FUN_00cb26e0(const hkMatrix3& r);
 };
 
-struct S_00dda740
+struct hkDisplaySerializeOStream_View6 // src: XBOX_RETAIL_PDB 0x82add540 (old: S_00dda740)
 {
     void WriteFloatArray(const float* data, int n);
     void hkDisplaySerializeOStream_writeTransform(const S_00dda740_Transform& t);
@@ -198,7 +200,7 @@ struct S_00dda740
 // pdb: hkDisplaySerializeOStream::writeTransform | hkDisplaySerializeOStream.obj | retail, call graph, high
 // pdb params: t
 // pdb locals: rotation, position, orientation
-void S_00dda740::hkDisplaySerializeOStream_writeTransform(const S_00dda740_Transform& t)
+void hkDisplaySerializeOStream_View6::hkDisplaySerializeOStream_writeTransform(const S_00dda740_Transform& t)
 {
     S_00dda740_Vector4 trans = t.m_vTranslation;
     __declspec(align(16)) hkMatrix3 rot = t.m_rotation;
@@ -212,8 +214,8 @@ int hkDisplaySerializeOStream_computeBytesRequired(int dg);
 
 // Returns a constant chosen by the int at param+0x50 (0x1d plus FUN_00dda830(param+8) for 6), or 1 for other values.
 // @fnv 0x00dda850
-// src: HAVOK_LIB 0x00dda850
-int hkDisplaySerializeOStream_computeBytesRequired_00dda850(int param)
+// src: XBOX_RETAIL_PDB 0x82add678 (was HAVOK_LIB)
+int hkDisplaySerializeOStream_computeBytesRequired_2(int param)
 {
     int result = 1;
     switch (*(int*)(param + 0x50))
@@ -284,26 +286,27 @@ struct Shape
     const void* ComputeValue_00de4e00();
     const float* GetFieldAtOffset90();
 };
-struct DDA8C0Writer
+struct hkDisplaySerializeOStream_View // src: XBOX_RETAIL_PDB 0x82add540 (old: DDA8C0Writer)
 {
-    void FUN_00d605b0(int v);
+    void hkOArchive_write8(int v);
     void hkDisplaySerializeOStream_writeTransform(const void* p);
     void hkDisplaySerializeOStream_writeQuadVector4(const void* p);
     void HashUInt(float f);
     void WriteInt(int v);
     void hkDisplaySerializeOStream_writeGeometry(const DDA7C0Geometry& g);
-    void WriteShape(Shape* p);
+    void hkDisplaySerializeOStream_writeDisplayGeometry(Shape* p);
 };
 // Writes a Shape to the stream by dispatching on its tag and serializing the tag-specific fields via the writer's hash and write helpers.
 // @fnv 0x00dda8c0
+// src: XBOX_RETAIL_PDB 0x82add740
 // pdb: hkDisplaySerializeOStream::writeDisplayGeometry | hkDisplaySerializeOStream.obj | retail, call graph, medium
 // pdb params: dg
 // pdb locals: assertBuf, ostr, s
-void DDA8C0Writer::WriteShape(Shape* p)
+void hkDisplaySerializeOStream_View::hkDisplaySerializeOStream_writeDisplayGeometry(Shape* p)
 {
     Vec4A t[6];
     int tag = p->tag;
-    FUN_00d605b0(tag);
+    hkOArchive_write8(tag);
     switch (tag)
     {
     case 6: {

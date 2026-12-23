@@ -46,31 +46,31 @@ struct FUN_00622430_shell
     unsigned int __thiscall bhkTransformShape_GetCInfoSize();
 };
 struct NiRTTI;
-extern NiRTTI g_011d5e70;
+extern NiRTTI BSTreeNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306dc80 (old: g_011d5e70)
 struct NiCullingProcess;
 extern "C" unsigned char __cdecl BSTreeManager_GetTreesEnabled();
-struct FUN_00c6c290_holder
+struct bhkNiCollisionObject_View15 // src: XBOX_RETAIL_PDB 0x82945230 (old: FUN_00c6c290_holder)
 {
-    void FUN_00c6c290();
+    void bhkNiCollisionObject_Destructor();
 };
-struct FUN_0066d410_shell : public FUN_00c6c290_holder
+struct bhkPCollisionObject_View6 : public bhkNiCollisionObject_View15 // src: XBOX_DEBUG_PDB 0x82892310 (confidence: medium) (old: FUN_0066d410_shell)
 {
-    void ForwardCall_0066d410();
+    void bhkPCollisionObject_Destructor();
 };
-extern const NiRTTI g_012683d0;
+extern const NiRTTI bhkSPCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830feb80 (old: g_012683d0)
 struct FUN_0066d430_shell
 {
     const NiRTTI* GetRTTI() const;
 };
 void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
-struct FUN_0066d440_shell
+struct bhkSPCollisionObject_View // src: XBOX_DEBUG_PDB 0x82892348 (confidence: medium) (old: FUN_0066d440_shell)
 {
     void ForwardCall_0066d470();
-    void* FUN_0066d440(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_0066d470_shell
+struct bhkPCollisionObject_View // src: XBOX_DEBUG_PDB 0x82892310 (confidence: medium) (old: FUN_0066d470_shell)
 {
-    void ForwardCall_0066d410();
+    void bhkPCollisionObject_Destructor();
     void ForwardCall_0066d470();
 };
 struct FUN_0066d510_shell
@@ -78,28 +78,28 @@ struct FUN_0066d510_shell
     const void* bhkMultiSphereShape_GetRTTI();
 };
 extern const void* bhkMultiSphereShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012683e0 (old: DAT_012683e0/g_012683e0)
-struct FUN_0066d520_shell
+struct bhkMultiSphereShape_View2 // src: XBOX_RETAIL_PDB 0x8246e418 (old: FUN_0066d520_shell)
 {
-    void FUN_00cb78b0();
-    void* FUN_0066d520(unsigned int flags);
+    void bhkMultiSphereShape_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
-extern GlobalObjectO2_00a7b610 g_012681b4;
-struct FUN_0066d610_shell
+extern NiRTTI_View3 bhkTransformShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830feb9c (old: g_012681b4)
+struct bhkTransformShape_View7 // src: XBOX_RETAIL_PDB 0x8246e500 (old: FUN_0066d610_shell)
 {
-    GlobalObjectO2_00a7b610* GetGlobalObject();
+    NiRTTI_View3* GetGlobalObject();
 };
-struct FUN_0066da50_t
+struct hkArray_View14 // src: XBOX_DEBUG_PDB 0x82892d58 (old: FUN_0066da50_t)
 {
-    void FUN_0066da50();
+    void hkArray_Destructor_5();
 };
-struct FUN_0066d7a0_shell
+struct hkMultiSphereShapeCinfo_View // src: XBOX_RETAIL_PDB 0x82470140 (old: FUN_0066d7a0_shell)
 {
     int m0;
-    FUN_0066da50_t m1;
+    hkArray_View14 m1;
     void RunInner();
 };
 struct Flt
@@ -107,42 +107,42 @@ struct Flt
     operator unsigned int() const;
 };
 struct NiTriBasedGeom;
-extern const char* const g_012683d0_arg1;
+extern const char* const bhkSPCollisionObject_ms_RTTI_arg1;
 struct FUN_0066d400_shell
 {
     const char* const* GetArg1Ptr();
 };
-struct FUN_0066d3d0_shell
+struct bhkPCollisionObject_View5 // src: XBOX_DEBUG_PDB 0x82892268 (old: FUN_0066d3d0_shell)
 {
     void __thiscall bhkPCollisionObject_bhkPCollisionObject(void*);
 };
-extern int DAT_01066acc;
-struct FUN_0066d3a0_shell
+extern int bhkSPCollisionObject_vftable; // src: EXE 0x01066acc (old: DAT_01066acc)
+struct bhkSPCollisionObject_View4 // src: XBOX_DEBUG_PDB 0x828921e8 (old: FUN_0066d3a0_shell)
 {
     void* __thiscall bhkSPCollisionObject_bhkSPCollisionObject(void*);
 };
 extern "C" void __cdecl hkActionCinfo_hkActionCinfo();
-extern "C" void __cdecl FUN_0056e270();
-struct FUN_0056e120_shell
+extern "C" void __cdecl bhkTransform_Constructor();
+struct bhkTransform // src: XBOX_DEBUG_PDB 0x826fe320 (old: FUN_0056e120_shell)
 {
     void __thiscall bhkTransform_setIdentity();
 };
-struct FUN_0066d550_shell
+struct hkTransformShapeCinfo_View // src: XBOX_DEBUG_PDB 0x82892500 (old: FUN_0066d550_shell)
 {
     void* hkTransformShapeCinfo_ctor();
 };
-struct FUN_00c8bed0_holder
+struct bhkTransformShape_View8 // src: XBOX_DEBUG_PDB 0x83369b60 (old: FUN_00c8bed0_holder)
 {
-    void __thiscall FUN_00c8bed0();
+    void __thiscall bhkTransformShape_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
-struct FUN_0066d740_owner
+struct bhkCapsuleShape_View7 // src: XBOX_RETAIL_PDB 0x8246e5f8 (old: FUN_0066d740_owner)
 {
-    void __thiscall FUN_00caacf0();
+    void __thiscall bhkCapsuleShape_Destructor();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
 void __cdecl _delete(void* p, unsigned int size);
-struct FUN_0056e900_shell
+struct hkConvexShapeCinfo // src: XBOX_DEBUG_PDB 0x826fec50 (old: FUN_0056e900_shell)
 {
     void __thiscall hkSphereRepShapeCinfo_ctor();
 };
@@ -150,7 +150,7 @@ struct FUN_006299a0_shell
 {
     void __thiscall ProcessAndReturnValue_006299a0();
 };
-struct FUN_0066d770_shell
+struct hkMultiSphereShapeCinfo // src: XBOX_DEBUG_PDB 0x828928b0 (old: FUN_0066d770_shell)
 {
     void* __thiscall hkMultiSphereShapeCinfo_hkMultiSphereShapeCinfo();
 };
@@ -240,7 +240,7 @@ struct FUN_0066d7c0_cls
     virtual void v100();
     virtual void v104();
     virtual BGSBodyPart* GetPart();
-    NiObject* FUN_0066d7c0();
+    NiObject* BSTreeNode_GetLeafObject();
 };
 struct ItemList
 {
@@ -251,17 +251,17 @@ struct SmartPtr
     void* m_pObject;
     void* Get();
 };
-struct S_0066ba30_Str
+struct BSStringT_View28 // src: XBOX_DEBUG_PDB 0x824a5118 (old: S_0066ba30_Str)
 {
     char* m_data;
     unsigned short m_len;
     unsigned short m_kMaximumCorner;
-    S_0066ba30_Str();
-    ~S_0066ba30_Str();
+    BSStringT_View28();
+    ~BSStringT_View28();
 };
 struct S_0066ba30_Model
 {
-    unsigned short FUN_006699d0();
+    unsigned short BSTreeModel_GetNumLeafLODLevels();
 };
 struct S_0066ba30_Obj;
 template <class T> struct S_0066ba30_Ptr
@@ -275,31 +275,31 @@ struct VisNodeAlpha70
 {
     void Method0094db80(unsigned char aAlpha);
 };
-extern char DAT_01066c5c;
+extern char bhkMultiSphereShape_vftable; // src: EXE 0x01066c5c (old: DAT_01066c5c)
 extern unsigned int DAT_012683dc;
-struct FUN_0066d490_base
+struct bhkSphereRepShape_View4 // src: XBOX_RETAIL_PDB 0x8237b868 (old: FUN_0066d490_base)
 {
-    FUN_0066d490_base();
-    ~FUN_0066d490_base();
+    bhkSphereRepShape_View4();
+    ~bhkSphereRepShape_View4();
 };
-struct FUN_0066d490_cls : FUN_0066d490_base
+struct bhkMultiSphereShape_View : bhkSphereRepShape_View4 // src: XBOX_RETAIL_PDB 0x8246e3a0 (old: FUN_0066d490_cls)
 {
     void* m_vptr;
     void bhkMultiSphereShape_Init(unsigned int arInfo);
-    FUN_0066d490_cls(unsigned int a1);
+    bhkMultiSphereShape_View(unsigned int a1);
 };
-extern char DAT_01066d44;
+extern char bhkTransformShape_vftable; // src: EXE 0x01066d44 (old: DAT_01066d44)
 extern unsigned int DAT_012681b0;
-struct FUN_0066d590_base
+struct bhkShape_View12 // src: XBOX_DEBUG_PDB 0x826fe9d8 (old: FUN_0066d590_base)
 {
-    FUN_0066d590_base();
-    ~FUN_0066d590_base();
+    bhkShape_View12();
+    ~bhkShape_View12();
 };
-struct FUN_0066d590_cls : FUN_0066d590_base
+struct bhkTransformShape_View4 : bhkShape_View12 // src: XBOX_DEBUG_PDB 0x82892550 (old: FUN_0066d590_cls)
 {
     void* m_vptr;
     void bhkTransformShape_Init(unsigned int arInfo);
-    FUN_0066d590_cls(unsigned int arInfo);
+    bhkTransformShape_View4(unsigned int arInfo);
 };
 extern "C" int __cdecl BSsprintf(char* text, unsigned size, const char* fmt, ...);
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* s);
@@ -307,14 +307,14 @@ struct S_0066d880_List
 {
     void FUN_0096a610(char** item);
 };
-struct S_0066d880_Obj
+struct TESObjectREFR_View252 // src: XBOX_DEBUG_PDB 0x824d57d0 (old: S_0066d880_Obj)
 {
     unsigned char CombatProcedure_GetFinished();
     int FUN_008d6f30();
 };
-struct S_0066d880_Holder
+struct BSStringT_View91 // src: XBOX_DEBUG_PDB 0x824a1420 (old: S_0066d880_Holder)
 {
-    S_0066d880_Obj* Modelloader_GetReferencedThis();
+    TESObjectREFR_View252* Modelloader_GetReferencedThis();
 };
 #include <xmmintrin.h>
 struct Inner
@@ -331,7 +331,7 @@ struct Param
     unsigned char unk08[8];
     bhkLimitedHingeVector_bstreenode_o2_nood_variant_rtm_variant vecs[4];
 };
-extern const __m128 g_01268370[4];
+extern const __m128 hkTransformIdentity[4]; // src: XBOX_RETAIL_PDB 0x830feb30 (old: g_01268370)
 struct MyObj
 {
     unsigned char unk00[8];
@@ -541,7 +541,7 @@ struct Output
     int unk34;
     int unk38;
 };
-struct FUN_00d22dc0
+struct hkDisplayCapsule_View // src: EXE 0x010ce2cc (old: FUN_00d22dc0)
 {
     virtual void v0();
     virtual void v1();
@@ -550,7 +550,7 @@ struct FUN_00d22dc0
     virtual void v4();
     int unk04;
     void* unk08;
-    FUN_00d22dc0(const __m128&, const __m128&, float, int, int);
+    hkDisplayCapsule_View(const __m128&, const __m128&, float, int, int);
     int unk0c;
     int unk10;
     int unk14;
@@ -652,9 +652,9 @@ struct Obj
 };
 extern unsigned int DAT_0126fd98;
 extern float DAT_010c72bc;
-extern float DAT_01267e30[];
+extern float hkVector4Zero[]; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 Holder* __cdecl hkMemoryRouter_getInstance();
-void* FUN_00d22dc0::operator new(unsigned int n)
+void* hkDisplayCapsule_View::operator new(unsigned int n)
 {
     Holder* h = hkMemoryRouter_getInstance();
     Alloc* allocator = h->unk10;
@@ -744,7 +744,7 @@ struct SpawnedSourceOwner
     virtual void Apply(SpawnedSource* apSource);
 
     void bhkCapsuleShape_Init(__m128* apA, __m128* apB, float afT);
-    void bhkCapsuleShape_Init_00cab820(SpawnedSource* arInfo);
+    void bhkCapsuleShape_Init_2(SpawnedSource* arInfo);
 };
 #include <xmmintrin.h>
 #include <xmmintrin.h>
@@ -802,7 +802,7 @@ struct S00c880f0_Bounds
 {
     S00c880f0_VecC880 min, max;
 };
-struct S00c880f0_Ifc
+struct hkpAabbPhantom_View4 // src: XBOX_DEBUG_PDB 0x833f67a0 (old: S00c880f0_Ifc)
 {
     virtual void v00();
     virtual void v04();
@@ -816,10 +816,10 @@ struct S00c880f0_Ifc
 struct S00c880f0_Node
 {
     int unk00, unk04;
-    S00c880f0_Ifc* m_08;
+    hkpAabbPhantom_View4* m_08;
     void Object_DoNothing();
 };
-struct S00c880f0_Cls
+struct bhkPCollisionObject_View7 // src: XBOX_RETAIL_PDB 0x829598a0 (old: S00c880f0_Cls)
 {
     int unk00, unk04;
     NiAVObject* m_08;
@@ -827,7 +827,7 @@ struct S00c880f0_Cls
     S00c880f0_Node* m_10;
     void bhkPCollisionObject_NitohkTransform();
 };
-struct S00c880f0_LockObj
+struct BSSpinLock_View14 // src: XBOX_RETAIL_PDB 0x8221c6e0 (old: S00c880f0_LockObj)
 {
     void BSSpinLock_Lock(int);
 };
@@ -835,7 +835,7 @@ struct S00c880f0_LockObj
 // src: XBOX_PDB 0x00c880f0
 // pdb: bhkPCollisionObject::NitohkTransform | bhkPCollisionObject.obj | retail, upstream name already matches, high
 // pdb locals: pobj, pp, nit, hkv, vol
-void S00c880f0_Cls::bhkPCollisionObject_NitohkTransform()
+void bhkPCollisionObject_View7::bhkPCollisionObject_NitohkTransform()
 {
     NiAVObject* a = m_08;
     S00c880f0_Node* b = m_10;
@@ -844,7 +844,7 @@ void S00c880f0_Cls::bhkPCollisionObject_NitohkTransform()
         a->UpdateWorldLoc();
         if (b)
         {
-            S00c880f0_Ifc* c = b->m_08;
+            hkpAabbPhantom_View4* c = b->m_08;
             if (c)
             {
                 // Preserve the raw transform snapshot without invoking its copy constructor.
@@ -860,8 +860,8 @@ void S00c880f0_Cls::bhkPCollisionObject_NitohkTransform()
                 makePosition(position, *reinterpret_cast<const NiPoint3*>(worldTransform + offsetof(NiTransform, m_Translate) / sizeof(float)));
                 out.min.plus(position);
                 out.max.plus(position);
-                reinterpret_cast<S00c880f0_LockObj*>(&DAT_01267b80)->BSSpinLock_Lock(0);
-                S00c880f0_Ifc* item = b->m_08;
+                reinterpret_cast<BSSpinLock_View14*>(&DAT_01267b80)->BSSpinLock_Lock(0);
+                hkpAabbPhantom_View4* item = b->m_08;
                 if (item)
                 {
                     b->Object_DoNothing();

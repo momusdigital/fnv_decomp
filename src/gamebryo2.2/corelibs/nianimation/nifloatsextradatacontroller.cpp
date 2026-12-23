@@ -12,17 +12,17 @@
 #include "../../../../include/NiTransformController.h"
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nifloatsextradatacontroller.cpp
 
-extern "C" void* g_011f3fcc;
+extern "C" void* NiFloatsExtraDataController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831055e4 (old: g_011f3fcc)
 
 // @fnv 0x00a4ef60
 // src: COMMUNITY 0x00a4ef60
 void* __cdecl NiFloatsExtraDataController_GetRTTI()
 {
-    return &g_011f3fcc;
+    return &NiFloatsExtraDataController_ms_RTTI;
 }
 
 int* __fastcall InitTimeController(int*);
-extern int DAT_0109928c;
+extern int NiFloatsExtraDataController_vftable; // src: EXE 0x0109928c (old: DAT_0109928c)
 extern int EmptyFS;
 
 // @fnv 0x00a4f000
@@ -35,7 +35,7 @@ int* __cdecl NiFloatsExtraDataController_CreateObject()
     if (p)
     {
         InitTimeController(p);
-        p[0] = reinterpret_cast<int>(&DAT_0109928c);
+        p[0] = reinterpret_cast<int>(&NiFloatsExtraDataController_vftable);
         p[0x10] = 0xffffffff;
         p[0x11] = EmptyFS;
         return p;
@@ -45,8 +45,8 @@ int* __cdecl NiFloatsExtraDataController_CreateObject()
 
 // These member entry points are not declared by the shared headers yet.
 // Cast their addresses to the original thiscall signatures at each call site.
-void __cdecl FUN_00a57130();
-void __cdecl FUN_00a572d0();
+void __cdecl NiPSysModifierCtlr_SaveBinary();
+void __cdecl NiExtraDataController_Destructor();
 
 // @fnv 0x00a4ef70
 NiFloatInterpolator* __fastcall CreateFloatsExtraDataInterpolator(
@@ -54,7 +54,7 @@ NiFloatInterpolator* __fastcall CreateFloatsExtraDataInterpolator(
 {
     NiFloatInterpolator* p = (NiFloatInterpolator*)BSFadeNode::operator new(0x18);
     if (p)
-        return p->FUN_00a3c390(static_cast<NiFloatsExtraData*>(controller->m_spExtraData.m_pObject)->GetValueAt(
+        return p->NiFloatInterpolator_Constructor(static_cast<NiFloatsExtraData*>(controller->m_spExtraData.m_pObject)->GetValueAt(
             controller->m_iFloatsExtraDataIndex));
     return 0;
 }
@@ -69,7 +69,7 @@ NiFloatsExtraDataController* __fastcall CloneFloatsExtraDataController(
     if (pkObject)
     {
         InitTimeController(reinterpret_cast<int*>(pkObject));
-        *reinterpret_cast<int**>(pkObject) = &DAT_0109928c;
+        *reinterpret_cast<int**>(pkObject) = &NiFloatsExtraDataController_vftable;
         pkObject->m_iFloatsExtraDataIndex = -1;
         pkObject->m_kCtlrID.m_kHandle = reinterpret_cast<char*>(EmptyFS);
     }
@@ -90,7 +90,7 @@ void __fastcall SaveFloatsExtraDataController(
     NiFloatsExtraDataController* controller, void*, NiStream& stream)
 {
     reinterpret_cast<void (__thiscall*)(NiFloatsExtraDataController*, NiStream&)>(
-        &FUN_00a57130)(controller, stream);
+        &NiPSysModifierCtlr_SaveBinary)(controller, stream);
     NiBinaryStream* __restrict output = *reinterpret_cast<NiBinaryStream**>(reinterpret_cast<char*>(&stream) + 0x250);
     unsigned int size = 4;
     reinterpret_cast<unsigned int*>(output)[1] +=
@@ -98,7 +98,7 @@ void __fastcall SaveFloatsExtraDataController(
             output, &controller->m_iFloatsExtraDataIndex, 4, &size, 1);
 }
 
-extern char g_011f3738;
+extern char NiFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104cf4 (old: g_011f3738)
 
 // @fnv 0x00a4f080
 void NiFloatsExtraDataController::ApplyInterpolatorValue(NiInterpolator* pkInterp, unsigned short usIndex)
@@ -107,7 +107,7 @@ void NiFloatsExtraDataController::ApplyInterpolatorValue(NiInterpolator* pkInter
     if (!pkInterp)
         pkFloatInterp = 0;
     else
-        pkFloatInterp = (NiFloatInterpolator*)pkInterp->DynamicCast((const NiRTTI*)&g_011f3738);
+        pkFloatInterp = (NiFloatInterpolator*)pkInterp->DynamicCast((const NiRTTI*)&NiFloatInterpolator_ms_RTTI);
     pkFloatInterp->SetFloatValue(static_cast<NiFloatsExtraData*>(m_spExtraData.m_pObject)->GetValueAt(
         m_iFloatsExtraDataIndex));
 }
@@ -131,24 +131,25 @@ void __fastcall LoadFloatsExtraDataController(
 }
 
 extern int DAT_01099270;
-void __stdcall FUN_00a57420(NiStream* stream);
+void __stdcall NiExtraDataController_GetViewerStrings(NiStream* stream);
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* source);
-void* __cdecl NiGetViewerString_00a7d4d0(int* pcPrefix, void* iValue);
+void* __cdecl NiGetViewerString_7(int* pcPrefix, void* iValue);
 
 // @fnv 0x00a4f1e0
-void __fastcall RegisterFloatsExtraDataController(
+// src: XBOX_RETAIL_PDB 0x82bbb9d8
+void __fastcall NiFloatsExtraDataController_GetViewerStrings(
     NiFloatsExtraDataController* controller, void*, NiStream* stream)
 {
-    FUN_00a57420(stream);
-    void* value = NiViewerStrings_NiGetViewerString_Title(g_011f3fcc);
+    NiExtraDataController_GetViewerStrings(stream);
+    void* value = NiViewerStrings_NiGetViewerString_Title(NiFloatsExtraDataController_ms_RTTI);
     unsigned int index = reinterpret_cast<unsigned short*>(stream)[5];
     if (index >= reinterpret_cast<unsigned short*>(stream)[4])
-        stream->FUN_0096ad30(index + reinterpret_cast<unsigned short*>(stream)[7]);
+        stream->NiTArray_SetSize_2(index + reinterpret_cast<unsigned short*>(stream)[7]);
     stream->FUN_0096ae90(index, reinterpret_cast<const unsigned int*>(&value));
-    value = NiGetViewerString_00a7d4d0(&DAT_01099270, reinterpret_cast<void*>(controller->m_iFloatsExtraDataIndex));
+    value = NiGetViewerString_7(&DAT_01099270, reinterpret_cast<void*>(controller->m_iFloatsExtraDataIndex));
     index = reinterpret_cast<unsigned short*>(stream)[5];
     if (index >= reinterpret_cast<unsigned short*>(stream)[4])
-        stream->FUN_0096ad30(index + reinterpret_cast<unsigned short*>(stream)[7]);
+        stream->NiTArray_SetSize_2(index + reinterpret_cast<unsigned short*>(stream)[7]);
     stream->FUN_0096ae90(index, reinterpret_cast<const unsigned int*>(&value));
 }
 
@@ -157,7 +158,7 @@ extern "C" size_t __cdecl strlen(const char*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void* __cdecl NiMalloc(unsigned int);
 void __cdecl NiFree(void*);
-char* __cdecl FUN_00a305b0(char*, unsigned int, const char*, char*, int);
+char* __cdecl NiSprintf_2(char*, unsigned int, const char*, char*, int);
 
 inline NiFixedString& NiFixedString::operator=(const char* pcStr)
 {
@@ -172,10 +173,11 @@ inline NiFixedString& NiFixedString::operator=(const char* pcStr)
 }
 
 // @fnv 0x00a4ebd0
+// src: XBOX_RETAIL_PDB 0x82bbb530
 // pdb: NiFloatsExtraDataController::GetCtlrID | NiFloatsExtraDataController.obj | retail, unique string literal, medium
 // pdb note: debug build links it to NiFloatsExtraDataPoint3Controller::GetCtlrID
 // pdb locals: pcExtraDataName, acString, iLength
-char* __fastcall GetFloatsExtraDataControllerID(NiFloatsExtraDataController* controller)
+char* __fastcall NiFloatsExtraDataController_GetCtlrID(NiFloatsExtraDataController* controller)
 {
     if (controller->m_kCtlrID.m_kHandle != DAT_0109b220)
         return controller->m_kCtlrID.m_kHandle;
@@ -185,7 +187,7 @@ char* __fastcall GetFloatsExtraDataControllerID(NiFloatsExtraDataController* con
     {
         unsigned int size = strlen(prefix) + 0xf;
         char* buf = (char*)NiMalloc(size);
-        FUN_00a305b0(buf, size, "%s[%d]", prefix, controller->m_iFloatsExtraDataIndex);
+        NiSprintf_2(buf, size, "%s[%d]", prefix, controller->m_iFloatsExtraDataIndex);
         controller->m_kCtlrID = static_cast<const char*>(buf);
         NiFree(buf);
     }
@@ -239,7 +241,7 @@ void __fastcall CopyFloatsExtraDataController(
     }
 }
 
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 
 // @fnv 0x00a4f040
 // pdb: NiFloatsExtraDataController::LoadBinary | NiFloatsExtraDataController.obj | debug, object-file run extension, low
@@ -247,10 +249,10 @@ void __cdecl FUN_00aa1460(void*, unsigned int);
 NiFloatsExtraDataController* __fastcall DestroyFloatsExtraDataController(
     NiFloatsExtraDataController* controller, void*, unsigned int destroyFlag)
 {
-    *reinterpret_cast<void* volatile*>(controller) = &DAT_0109928c;
+    *reinterpret_cast<void* volatile*>(controller) = &NiFloatsExtraDataController_vftable;
     controller->m_kCtlrID.~NiFixedString();
-    reinterpret_cast<void (__thiscall*)(NiFloatsExtraDataController*)>(&FUN_00a572d0)(controller);
+    reinterpret_cast<void (__thiscall*)(NiFloatsExtraDataController*)>(&NiExtraDataController_Destructor)(controller);
     if ((destroyFlag & 1) != 0)
-        FUN_00aa1460(controller, sizeof(*controller));
+        NiMemObject_OperatorDelete(controller, sizeof(*controller));
     return controller;
 }

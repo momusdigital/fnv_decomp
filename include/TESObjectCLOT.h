@@ -24,7 +24,7 @@ public:
     TESObjectCLOT();
     virtual ~TESObjectCLOT();
 
-    void InitializeData_005156b0();
-    void Save_00515f40();
+    void TESObjectCLOT_InitializeData();
+    void TESObjectCLOT_Save();
     void* DestroyIfFlagged(unsigned int flags);
 };

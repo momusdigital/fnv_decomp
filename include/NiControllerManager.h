@@ -45,15 +45,15 @@ public:
 
     NiControllerSequence* NiControllerManager_GetSequenceByName(const NiFixedString& name);
     NiControllerSequence* NiControllerManager_GetSequenceByName(const char* name);
-    void FUN_0047aa40(bool value);
-    bool FUN_0047aab0(NiControllerSequence* sequence, int priority, int startOver,
+    void NiTimeController_SetActive(bool value);
+    bool NiControllerManager_ActivateSequence(NiControllerSequence* sequence, int priority, int startOver,
         float weight, float easeInTime, NiControllerSequence* timeSyncSequence);
-    void FUN_0047aab0(NiControllerSequence* sequence, int priority, int startOver,
+    void NiControllerManager_ActivateSequence(NiControllerSequence* sequence, int priority, int startOver,
         float weight, float easeInTime, int timeSyncSequence);
-    void FUN_0047b220(NiControllerSequence* sequence, float easeOutTime);
-    void FUN_0048fef0(float fEaseOutTime);
-    unsigned int GetSequenceCount_00495d00();
-    NiControllerSequence* GetSequenceAt_00495d20(unsigned int index);
+    void NiControllerManager_DeactivateSequence(NiControllerSequence* sequence, float easeOutTime);
+    void NiControllerManager_DeactivateAll(float fEaseOutTime);
+    unsigned int NiControllerManager_GetSequenceCount();
+    NiControllerSequence* NiControllerManager_GetSequenceAt(unsigned int index);
     bool NiTimeController_GetActive();
 
     NiTObjectArray<NiPointer<NiControllerSequence> > m_kSequenceArray; // src: XBOX_RETAIL_PDB +0x34 (old: m_kSequences)

@@ -134,7 +134,7 @@ void TESCreature::CopyFromTemplateForm(TESActorBase* apForceTemplate)
             {
                 SetSoundCreature(templateSelection.creature->GetSoundCreature());
             }
-            eSoundLevel = templateSelection.creature->FUN_009c0070();
+            eSoundLevel = templateSelection.creature->BGSSaveLoadFile_GetFilePosition_2();
         }
         if (!m_pCreatureSounds)
         {
@@ -158,7 +158,7 @@ void TESCreature::CopyFromTemplateForm(TESActorBase* apForceTemplate)
             reinterpret_cast<TESResponse*>(reinterpret_cast<char*>(&actorData) - offsetof(TESActorBaseData, actorData))
                 ->SetSpeakerIdle((TESIdleForm*)static_cast<const TESCreature*>(templateSelection.creature)->GetVoiceType());
             SetKarmaValue(static_cast<const TESCreature*>(templateSelection.creature)->GetHealthRegeneration());
-            SetTypeAtOffset12C(templateSelection.creature->FUN_0059f3a0());
+            SetTypeAtOffset12C(templateSelection.creature->TESCreature_GetCreatureType());
             FUN_005f8bd0(templateSelection.creature->GetField158());
             SetCombatStyle(static_cast<const TESCreature*>(templateSelection.creature)->GetCombatStyle());
         }
@@ -213,12 +213,13 @@ void __cdecl _Deallocate(void*);
 struct Unk_57
 {
     void FUN_0057ee10();
-    void* FUN_0057ede0(unsigned int);
+    void* TESWaterForm_ScalarDeletingDestructor(unsigned int);
 };
 // Calls FUN_0057ee10, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0057ede0
+// src: XBOX_RETAIL_PDB 0x8239b160
 // pdb: TESWaterForm::`scalar deleting destructor' | TESWaterForm.obj | retail, vtable slot, high
-void* Unk_57::FUN_0057ede0(unsigned int flags)
+void* Unk_57::TESWaterForm_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_0057ee10();
     if (flags & 1)

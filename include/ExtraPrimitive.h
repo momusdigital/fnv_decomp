@@ -12,9 +12,9 @@ public:
     virtual ~ExtraPrimitive();
     virtual bool __thiscall Compare(BSExtraData* apCompare);
 
-    bool __thiscall Compare_00437370(BSExtraData* apCompare);
-    void* __thiscall FUN_0041fb20(unsigned int flags);
-    void* __thiscall FUN_0041fb50();
+    bool __thiscall ExtraPrimitive_Compare(BSExtraData* apCompare);
+    void* __thiscall ExtraRoomRefData_ScalarDeletingDestructor(unsigned int flags);
+    void* __thiscall ExtraRoomRefData_Destructor();
 
     BGSPrimitive* m_pPrimitive;
 };

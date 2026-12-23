@@ -66,7 +66,7 @@ struct FUN_00d4f170_Rotations
     hkRotation m_kRotationB;
 };
 
-struct S00d4f170_StandIn : public hkpConstraintData
+struct hkpRagdollLimitsData_View5 : public hkpConstraintData // src: XBOX_RETAIL_PDB 0x82a3b0d8 (old: S00d4f170_StandIn)
 {
     int unk0C;
     FUN_00d4f170_Rotations m_kLocalRotations;
@@ -80,7 +80,7 @@ struct S00d4f170_StandIn : public hkpConstraintData
 // @fnv 0x00d4f170
 // src: HAVOK_LIB 0x00d4f170
 // pdb: hkpRagdollLimitsData::isValid | hkpRagdollLimitsData.obj | retail, upstream name already matches, high
-char* __thiscall S00d4f170_StandIn::hkpRagdollLimitsData_isValid(char* result)
+char* __thiscall hkpRagdollLimitsData_View5::hkpRagdollLimitsData_isValid(char* result)
 {
     char* __restrict out = result;
     char* p;

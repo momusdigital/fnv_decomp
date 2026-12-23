@@ -35,7 +35,7 @@ public:
     BGSDebris* GetAddonModels();
     void SetAddonModels(BGSDebris* models);
 
-    bool IsFlagSet_00507040(unsigned int);
+    bool TESEffectShader_IsFlagSet(unsigned int);
     float NiAVObject_GetWorldScale();
     float Explosion_GetRadius();
     float TESEffectShader_GetAddOnScaleStart();

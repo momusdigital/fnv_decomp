@@ -8,7 +8,7 @@
 #include "../../include/NiRefObject.h"
 
 extern unsigned long DAT_011c9f6c;
-extern unsigned int DAT_011f9ef4, DAT_011f9ef8;
+extern unsigned int TallGrassShaderProperty_sDebugTextStats, DAT_011f9ef8; // src: XBOX_RETAIL_PDB 0x830923e0 (old: DAT_011f9ef4)
 class NiShader;
 class TallGrassShaderProperty;
 #include "../../include/NiTPointerAllocator.h"
@@ -56,7 +56,7 @@ class TallGrassShaderProperty
     class GeometryCacheEntry;
     __declspec(noalias) static NiTMapBase<NiTPointerAllocator<unsigned int>, const char*,
                                           NiPointer<GeometryCacheEntry> >* GetGeometryCacheMap();
-    static void ClearCaches();
+    static void ClearStaticMaps();
 };
 template <class T> inline void DestroyGrass(T* pointer)
 {

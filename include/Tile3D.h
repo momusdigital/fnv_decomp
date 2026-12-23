@@ -32,7 +32,7 @@ class Tile3D : public Tile
     void SetupShaderPropertiesRecurse(NiAVObject* apNode);
     bool UpdateAnimation(float value, bool force);
     void UpdateAnimation(float value, int force);
-    const char* __thiscall GetTypeName_00a0bdd0();
+    const char* __thiscall Tile3D_GetTypeName();
     NiNodeV* GetModel_0056c7f0();
     bool Tile3D_PlaySequence(const char* sequenceName);
 

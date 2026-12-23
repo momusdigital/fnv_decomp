@@ -23,7 +23,7 @@ struct Obj
     int m_iThirdValue;
     int m_auiShapeKeys[4];
     Entry m_usTrailingValue[4];
-    void ProcessEntries_00e2d440();
+    void hkpWingedEdge_addTetrahedron();
     void SetEntries(const hkVector4* a, const hkVector4* b, const hkVector4* c);
 };
 
@@ -40,7 +40,7 @@ void Obj::SetEntries(const hkVector4* aVecA, const hkVector4* aVecB, const hkVec
         m_usTrailingValue[iIndex].m_iThirdValue = aVecC[iIndex];
         m_usTrailingValue[iIndex].m_flag = 0;
     }
-    ProcessEntries_00e2d440();
+    hkpWingedEdge_addTetrahedron();
     m_iThirdValue = 0;
 }
 
@@ -267,7 +267,7 @@ struct S00dfa940_Simplex
 
 double rand01();
 
-struct S00dfa940_Solver
+struct hkpConvexPenetrationUtil // src: XBOX_RETAIL_PDB 0x82afeec8 (old: S00dfa940_Solver)
 {
     int unk00;
     int unk04;
@@ -296,10 +296,10 @@ struct S00dfa940_Solver
     int m_6c;
 
     int BuildSimplexWithRetries(int a1);
-    int ProcessAndReturnValue_00df9fe0(int a1, int* out);
-    void UpdateState_00df9b50(int idx, S00dfa940_Entry* e);
-    int ComputeValues_00df9c90(S00dfa940_Simplex* o, int idx, S00dfa940_Entry* e, int* out);
-    void ProcessEntries_00df9d90(S00dfa940_Simplex* o, int idx, int a1);
+    int hkpConvexPenetrationUtil_builtTetrahedron(int a1, int* out);
+    void hkpConvexPenetrationUtil_getPointForSimplex(int idx, S00dfa940_Entry* e);
+    int hkpConvexPenetrationUtil_tryToExpandPolytope(S00dfa940_Simplex* o, int idx, S00dfa940_Entry* e, int* out);
+    void hkpConvexPenetrationUtil_convertResultToFeature(S00dfa940_Simplex* o, int idx, int a1);
 };
 
 // Loops building simplex entries until FUN_00df9fe0/FUN_00df9c90 give a result; on result 3 retries up to 0x14 times, adding an offset to m_30; returns status.
@@ -308,7 +308,7 @@ struct S00dfa940_Solver
 // pdb: hkpConvexPenetrationUtil::calculatePenetrationDepth | hkpConvexPenetrationUtil.obj | retail, object-file run extension, low
 // pdb params: output
 // pdb locals: gjkStatus, we, random
-int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
+int hkpConvexPenetrationUtil::BuildSimplexWithRetries(int a1)
 {
     S00dfa940_Simplex simplex;
     hkVector4 tmp;
@@ -320,7 +320,7 @@ int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
     for (;;)
     {
         res = 0;
-        if (ProcessAndReturnValue_00df9fe0(a1, &res) == 1)
+        if (hkpConvexPenetrationUtil_builtTetrahedron(a1, &res) == 1)
         {
             ret = res;
             if (ret != 3)
@@ -332,8 +332,8 @@ int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
             vi = simplex.GetNearestEntry();
             e = &simplex.m_usTrailingValue[simplex.m_num++];
             e->m_flag = 0;
-            UpdateState_00df9b50(vi, e);
-            if (ComputeValues_00df9c90(&simplex, vi, e, &res) != 1)
+            hkpConvexPenetrationUtil_getPointForSimplex(vi, e);
+            if (hkpConvexPenetrationUtil_tryToExpandPolytope(&simplex, vi, e, &res) != 1)
             {
                 for (;;)
                 {
@@ -347,8 +347,8 @@ int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
                     simplex.m_num++;
                     e = &simplex.m_usTrailingValue[n];
                     e->m_flag = 0;
-                    UpdateState_00df9b50(vi, e);
-                    if (ComputeValues_00df9c90(&simplex, vi, e, &res) == 1)
+                    hkpConvexPenetrationUtil_getPointForSimplex(vi, e);
+                    if (hkpConvexPenetrationUtil_tryToExpandPolytope(&simplex, vi, e, &res) == 1)
                         break;
                 }
             }
@@ -372,7 +372,7 @@ int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
         m_30 = tmp;
     }
 done:
-    ProcessEntries_00df9d90(&simplex, vi, a1);
+    hkpConvexPenetrationUtil_convertResultToFeature(&simplex, vi, a1);
 out:
     return ret;
 }
@@ -421,10 +421,10 @@ struct S_00dfaac0_MonitorStream
     }
 };
 
-struct __declspec(align(16)) S_00dfaac0_Penetration
+struct __declspec(align(16)) hkpConvexPenetrationUtil_View2 // src: XBOX_RETAIL_PDB 0x82affcc0 (old: S_00dfaac0_Penetration)
 {
     int unk00;
-    S_00dfaac0_Penetration(int a, int b, const hkTransform& t, float f, int c, int d, int e, int g);
+    hkpConvexPenetrationUtil_View2(int a, int b, const hkTransform& t, float f, int c, int d, int e, int g);
     int BuildSimplexWithRetries(int out);
     int unk04;
     int unk08;
@@ -466,7 +466,7 @@ int __cdecl Geometry_RefineClosestPointsByDirectionSampling(int a, int b, const 
 int __cdecl hkCalculatePenetrationDepth(int shapeA, int shapeB, const hkTransform& btoa, float epsTol, int pointsAinA, int pointsBinB, int simplex, int simplexSize, int output)
 {
     S_00dfaac0_MonitorStream::GetMonitorStream().timer("TtPenetration");
-    S_00dfaac0_Penetration penetration(shapeA, shapeB, btoa, epsTol, pointsAinA, pointsBinB, simplex, simplexSize);
+    hkpConvexPenetrationUtil_View2 penetration(shapeA, shapeB, btoa, epsTol, pointsAinA, pointsBinB, simplex, simplexSize);
     int result = penetration.BuildSimplexWithRetries(output);
     if (result == 3)
     {
@@ -480,7 +480,7 @@ int __cdecl hkCalculatePenetrationDepth(int shapeA, int shapeB, const hkTransfor
 extern "C"
 {
     void** hkMemoryRouter_getInstance();
-    void Object_ProcessEntries_00e2d6c0(void*, void*, void*, void*, void*);
+    void hkpWingedEdge_find2ClosestMultiTriangles(void*, void*, void*, void*, void*);
 }
 
 extern "C" const __m128 DAT_010c44d0;
@@ -581,10 +581,10 @@ struct Item
         m_unk6C = u6c;
     }
 
-    int ProcessAndReturnValue_00df9fe0(LocalStruct70* s, int* arr);
-    void UpdateState_00df9b50(int field2ff0, Entry* entry);
-    int ComputeValues_00df9c90(const WorkObject& obj, int field2ff0, Entry* entry, int* arr);
-    void ProcessEntries_00df9d90(WorkObject* obj, int field2ff0, LocalStruct70* s);
+    int hkpConvexPenetrationUtil_builtTetrahedron(LocalStruct70* s, int* arr);
+    void hkpConvexPenetrationUtil_getPointForSimplex(int field2ff0, Entry* entry);
+    int hkpConvexPenetrationUtil_tryToExpandPolytope(const WorkObject& obj, int field2ff0, Entry* entry, int* arr);
+    void hkpConvexPenetrationUtil_convertResultToFeature(WorkObject* obj, int field2ff0, LocalStruct70* s);
 };
 
 struct WorkArray
@@ -601,11 +601,11 @@ struct WorkArray
 };
 
 // @fnv 0x00dfaba0
-// src: GUESS 0x00dfaba0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b00020
 // pdb: hkCalcMultiPenetrationDepth | hkpConvexPenetrationUtil.obj | retail, object-file run extension, low
 // pdb params: transformA, shapeA, shapeBs, numShapeBs, aTb, pointsOut
 // pdb locals: workData, direction, gjkStatii, gjkOut, gjkStatus, output
-int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1, Arg2** arg2, int count, const hkTransform* arg4,
+int hkCalcMultiPenetrationDepth(const hkTransform* transform, Arg1* arg1, Arg2** arg2, int count, const hkTransform* arg4,
                  OutItem** arg5)
 {
     WorkArray storage;
@@ -627,7 +627,7 @@ int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1
             item->m_arg5 = arg5[i];
             item->init(arg1, arg2[i], *arg4, 0.0001f, item->m_vec70, item->m_vecB0, item->m_vecF0, 0);
 
-            if (item->ProcessAndReturnValue_00df9fe0(&local_s, arr) == 1)
+            if (item->hkpConvexPenetrationUtil_builtTetrahedron(&local_s, arr) == 1)
             {
                 count--;
             }
@@ -655,7 +655,7 @@ int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1
         bool flag;
         do
         {
-            Object_ProcessEntries_00e2d6c0(&buffer[0].m_obj, &buffer[1].m_obj, &out_vec, &buffer[0].m_field2ff0, &buffer[1].m_field2ff0);
+            hkpWingedEdge_find2ClosestMultiTriangles(&buffer[0].m_obj, &buffer[1].m_obj, &out_vec, &buffer[0].m_field2ff0, &buffer[1].m_field2ff0);
             flag = false;
             Item* pItem = buffer;
             for (int i = 0; i < count; ++i, ++pItem)
@@ -665,8 +665,8 @@ int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1
                     continue;
                 }
                 Entry* entry = pItem->m_obj.allocEntry();
-                pItem->UpdateState_00df9b50(pItem->m_field2ff0, entry);
-                if (pItem->ComputeValues_00df9c90(pItem->m_obj, pItem->m_field2ff0, entry, &arr[i]) == 1)
+                pItem->hkpConvexPenetrationUtil_getPointForSimplex(pItem->m_field2ff0, entry);
+                if (pItem->hkpConvexPenetrationUtil_tryToExpandPolytope(pItem->m_obj, pItem->m_field2ff0, entry, &arr[i]) == 1)
                 {
                     if (arr[i] == 3)
                     {
@@ -691,7 +691,7 @@ int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1
     Item* pItem = buffer;
     for (int i = 0; i < count; ++i, ++pItem)
     {
-        pItem->ProcessEntries_00df9d90(&pItem->m_obj, pItem->m_field2ff0, &local_s);
+        pItem->hkpConvexPenetrationUtil_convertResultToFeature(&pItem->m_obj, pItem->m_field2ff0, &local_s);
 
         __m128 normal_y;
         __m128 normal_x, normal_z;

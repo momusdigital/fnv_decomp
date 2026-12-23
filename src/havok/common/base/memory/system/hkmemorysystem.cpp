@@ -11,13 +11,13 @@ int __stdcall hkMemorySystem_debugTagAddress(int a, int b)
     return 1;
 }
 
-extern int DAT_01268418;
+extern int hkMemorySystem_s_instance; // src: XBOX_RETAIL_PDB 0x830febd4 (old: DAT_01268418)
 
 // @fnv 0x00cbbfc0
 // src: XBOX_PDB 0x00cbbfc0
 int hkMemorySystem_getInstance()
 {
-    return DAT_01268418;
+    return hkMemorySystem_s_instance;
 }
 
 extern int g_CBBFD0Value;
@@ -29,19 +29,19 @@ int __cdecl hkMemorySystem_GetCBBFD0Value()
     return g_CBBFD0Value;
 }
 
-extern int DAT_010c8efc;
+extern int hkMemorySystem_vftable; // src: EXE 0x010c8efc (old: DAT_010c8efc)
 
-struct FUN_00cbbfe0_This
+struct hkMemorySystem_View // src: XBOX_RETAIL_PDB 0x82992930 (confidence: medium) (old: FUN_00cbbfe0_This)
 {
     int unk00;
-    void __thiscall SetVirtualTable_00cbbfe0();
+    void __thiscall hkMemorySystem_Destructor();
 };
 
 // @fnv 0x00cbbfe0
-// src: GUESS 0x00cbbfe0 (confidence: low)
-void FUN_00cbbfe0_This::SetVirtualTable_00cbbfe0()
+// src: XBOX_RETAIL_PDB 0x82992930 (confidence: medium)
+void hkMemorySystem_View::hkMemorySystem_Destructor()
 {
-    this->unk00 = reinterpret_cast<int>(&DAT_010c8efc);
+    this->unk00 = reinterpret_cast<int>(&hkMemorySystem_vftable);
 }
 
 // FUN_00cbc450 - 10 bytes
@@ -71,12 +71,12 @@ static const VTable g_vtbl = {
 struct MyCls
 {
     const VTable* m_vtbl;
-    __declspec(noinline) void SetVirtualTable_00cbbfe0();
+    __declspec(noinline) void hkMemorySystem_Destructor();
     MyCls* EvaluateValue_00cbc450(int arg);
 };
 
 // src: GUESS 0x00cbbfe0 (confidence: low)
-void MyCls::SetVirtualTable_00cbbfe0()
+void MyCls::hkMemorySystem_Destructor()
 {
     m_vtbl = &g_vtbl;
 }
@@ -85,7 +85,7 @@ void MyCls::SetVirtualTable_00cbbfe0()
 // src: GUESS 0x00cbc450 (confidence: low)
 MyCls* MyCls::EvaluateValue_00cbc450(int arg)
 {
-    SetVirtualTable_00cbbfe0();
+    hkMemorySystem_Destructor();
     return this;
 }
 

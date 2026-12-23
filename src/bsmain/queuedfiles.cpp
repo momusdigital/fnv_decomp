@@ -29,11 +29,11 @@ unsigned int __cdecl _strlen(const char*);
 int __cdecl _strcpy_s(char*, unsigned int, const char*);
 // Copies apName into a newly allocated buffer stored in pFileName, using strlen(apName)+1 bytes.
 // @fnv 0x00c3cee0
-// src: XBOX_PDB 0x00c3cee0
+// src: XBOX_RETAIL_PDB 0x8284f110 (was XBOX_PDB)
 // pdb: QueuedFileEntry::SetFileName | QueuedFiles.obj | retail, call graph, high
 // pdb params: apFileName
 // pdb locals: iFilenameLen
-void QueuedFileEntry::SetFileName_00c3cee0(const char* apFileName)
+void QueuedFileEntry::QueuedFileEntry_SetFileName(const char* apFileName)
 {
     unsigned int uiLen;
     if (apFileName)
@@ -108,20 +108,21 @@ QueuedFileEntry::QueuedFileEntry(int aePriority) : QueuedFile(aePriority)
     pFileEntry = 0;
 }
 
-struct FUN_00905ba0 : QueuedFileEntry
+struct LipTask_View3 : QueuedFileEntry // src: EXE 0x010885b8 (old: FUN_00905ba0)
 {
     int f30;
     int f34;
     int f38;
-    FUN_00905ba0(int a, int b, const char* name);
+    LipTask_View3(int a, int b, const char* name);
 };
 // @fnv 0x00905ba0
-FUN_00905ba0::FUN_00905ba0(int a, int b, const char* name) : QueuedFileEntry(0)
+// src: XBOX_DEBUG_PDB 0x82c8b288
+LipTask_View3::LipTask_View3(int a, int b, const char* name) : QueuedFileEntry(0)
 {
     f30 = b;
     f34 = 0;
     f38 = a;
-    SetFileName_00c3cee0(name);
+    QueuedFileEntry_SetFileName(name);
     LookupFileEntryByArchive(4);
 }
 
@@ -234,7 +235,7 @@ struct ChildrenOps
     }
 };
 
-struct FUN_00c3c4e0
+struct QueuedChildren_View // src: EXE 0x010c14e8 (old: FUN_00c3c4e0)
 {
     void* m_ppVirtualMethodTable;
     unsigned int unk04;
@@ -242,14 +243,14 @@ struct FUN_00c3c4e0
     unsigned int unk0C;
     unsigned int unk10;
 
-    FUN_00c3c4e0();
+    QueuedChildren_View();
     static void* operator new(unsigned int size)
     {
         return DAT_011f6238.Allocate(size);
     }
 };
 
-struct FUN_00c3c700_cls : public QueuedFile
+struct QueuedFile_View10 : public QueuedFile // src: XBOX_RETAIL_PDB 0x8284fe90 (old: FUN_00c3c700_cls)
 {
     void QueuedFile_AddChild(QueuedFile* apChild);
 };
@@ -258,11 +259,11 @@ struct FUN_00c3c700_cls : public QueuedFile
 // src: COMMUNITY 0x00c3c700
 // pdb: QueuedFile::AddChild | QueuedFiles.obj | retail, upstream name already matches, high
 // pdb params: apChild
-void FUN_00c3c700_cls::QueuedFile_AddChild(QueuedFile* apChild)
+void QueuedFile_View10::QueuedFile_AddChild(QueuedFile* apChild)
 {
     if (pChildren == 0)
     {
-        pChildren = reinterpret_cast<QueuedChildren*>(new FUN_00c3c4e0);
+        pChildren = reinterpret_cast<QueuedChildren*>(new QueuedChildren_View);
     }
     reinterpret_cast<ChildrenOps*>(pChildren)->QueuedChildren_Append(apChild);
 }
@@ -422,7 +423,7 @@ void ObjectC3::NotifyParents()
     }
 }
 
-extern long DAT_01202d9c;
+extern long IOTask_iStaticCounter; // src: XBOX_RETAIL_PDB 0x8308f78c (old: DAT_01202d9c)
 
 struct FUN_00c3d440_src
 {
@@ -439,7 +440,7 @@ struct IdParts
     unsigned short word;
 };
 
-struct FUN_00c3d440_cls
+struct QueuedFileEntry_View2 // src: XBOX_RETAIL_PDB 0x8284f608 (old: FUN_00c3d440_cls)
 {
     virtual void v00();
     virtual void v04();
@@ -463,19 +464,19 @@ struct FUN_00c3d440_cls
     int unk28;
     FUN_00c3d440_src* m_pSrc;
 
-    void FUN_0043db70();
+    void IOTask_GenerateKey();
     void QueuedFileEntry_GenerateKey();
 };
 
 // @fnv 0x00c3d440
 // src: XBOX_PDB 0x00c3d440
 // pdb: QueuedFileEntry::GenerateKey | QueuedFiles.obj | retail, upstream name already matches, high
-void FUN_00c3d440_cls::QueuedFileEntry_GenerateKey()
+void QueuedFileEntry_View2::QueuedFileEntry_GenerateKey()
 {
     if (m_pSrc != 0)
     {
         IdParts id;
-        id.word = (unsigned short)InterlockedIncrement(&DAT_01202d9c);
+        id.word = (unsigned short)InterlockedIncrement(&IOTask_iStaticCounter);
         id.b = (unsigned char)(m_uiFilterValue >> 0x10);
         unsigned int flags = m_pSrc->m_flags0c & 0x7fffffffu;
         signed char sb = (signed char)GetFlagByte();
@@ -485,6 +486,6 @@ void FUN_00c3d440_cls::QueuedFileEntry_GenerateKey()
     }
     else
     {
-        FUN_0043db70();
+        IOTask_GenerateKey();
     }
 }

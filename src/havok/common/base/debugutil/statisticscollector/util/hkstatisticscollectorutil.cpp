@@ -241,7 +241,8 @@ extern "C" void __cdecl hkStatisticsCollectorUtil__addObjectContents(void* field
 void* __cdecl hkStatisticsCollectorUtil__addObjectContents(void* fieldName, const void* obj, const void* cls, const void* collector);
 
 // @fnv 0x00cf6120
-void* __cdecl CallWithNullContext(const void* a, const void* b, const void* c)
+// src: XBOX_RETAIL_PDB 0x829d0540
+void* __cdecl hkStatisticsCollectorUtil_defaultCalcStatistics(const void* a, const void* b, const void* c)
 {
     return hkStatisticsCollectorUtil__addObjectContents(0, a, b, c);
 }
@@ -251,21 +252,22 @@ struct SpawnedObject
     int CalleeA(int aiArg);
 };
 
-void __cdecl CalleeB_00cf60d0(int fieldName, int obj, int cls, int collector);
+void __cdecl hkStatisticsCollectorUtil__addObjectContents_2(int fieldName, int obj, int cls, int collector);
 
-// Calls CalleeA on the object at aiSecond with aiFirst; if it returns nonzero, passes 0, aiFirst, the result and aiSecond to CalleeB_00cf60d0.
+// Calls CalleeA on the object at aiSecond with aiFirst; if it returns nonzero, passes 0, aiFirst, the result and aiSecond to hkStatisticsCollectorUtil__addObjectContents_2.
 // @fnv 0x00cf6140
-void __cdecl CallObjectMethodAndDispatch(int aiFirst, int aiSecond)
+// src: XBOX_RETAIL_PDB 0x829d0558
+void __cdecl hkStatisticsCollectorUtil_defaultCalcStatistics_2(int aiFirst, int aiSecond)
 {
     SpawnedObject* pObj = (SpawnedObject*)aiSecond;
     int result = pObj->CalleeA(aiFirst);
     if (result != 0)
     {
-        CalleeB_00cf60d0(0, aiFirst, result, aiSecond);
+        hkStatisticsCollectorUtil__addObjectContents_2(0, aiFirst, result, aiSecond);
     }
 }
 
-extern hkClass DAT_01268748;
+extern hkClass hkReferencedObjectClass; // src: XBOX_RETAIL_PDB 0x830fedf0 (old: DAT_01268748)
 
 // @fnv 0x00cf6170
 // src: HAVOK_LIB 0x00cf6170
@@ -277,7 +279,7 @@ unsigned char* hkStatisticsCollectorUtil_hasContents(unsigned char* result, cons
     {
         do
         {
-            if (object == &DAT_01268748)
+            if (object == &hkReferencedObjectClass)
                 break;
 
             if (object->GetNumDeclaredMembers() > 0)

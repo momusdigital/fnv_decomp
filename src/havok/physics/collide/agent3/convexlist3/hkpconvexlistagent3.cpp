@@ -60,18 +60,18 @@ inline hkpCollisionDispatcher::Agent3FunctionTable::Agent3FunctionTable()
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/convexlist3/hkpconvexlistagent3.cpp
 
-void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(void* a, void* b);
+void __cdecl hkAgent1nMachine_InvalidateTim(void* a, void* b);
 
 // @fnv 0x00d32b20
 void __cdecl CallIfNotFlagged(int aiUnused, int pObject, int c)
 {
     if (!(*(char*)(pObject + 0xb) & 0x20))
-        hkpAgent1nSector_ProcessEntries_00da3510((void*)(pObject + 0x10), (void*)c);
+        hkAgent1nMachine_InvalidateTim((void*)(pObject + 0x10), (void*)c);
 }
 
 void __cdecl SetFlagAndCall(int, int, int);
 void __cdecl hkConvexListAgent3_process(int, int, int);
-void __cdecl Object_ProcessAndReturnValue_00d32ca0(int, int, int);
+void __cdecl hkConvexListAgent3_sepNormal(int, int, int);
 void __cdecl Hkpconvexlistagent3_ForwardCall_00d32bd0(int, int, int);
 void __cdecl Object_UpdateFields_00d32be0(int, int, int);
 void __cdecl Object_UpdateFields_00d32c00(int, int, int);
@@ -90,7 +90,7 @@ void __cdecl hkConvexListAgent3_initAgentFunc(hkpCollisionDispatcher::Agent3Func
     hkpCollisionDispatcher::Agent3FunctionTable* p = &f;
     p->m_pCreateFunc = reinterpret_cast<hkAgent3::CreateFunc>(&SetFlagAndCall);
     p->m_pAgentFunction8 = reinterpret_cast<hkAgent3::ProcessFunc>(&hkConvexListAgent3_process);
-    p->m_pAgentFunction7 = reinterpret_cast<hkAgent3::SepNormalFunc>(&Object_ProcessAndReturnValue_00d32ca0);
+    p->m_pAgentFunction7 = reinterpret_cast<hkAgent3::SepNormalFunc>(&hkConvexListAgent3_sepNormal);
     p->m_pAgentFunction3 = reinterpret_cast<hkAgent3::CleanupFunc>(&Hkpconvexlistagent3_ForwardCall_00d32bd0);
     p->m_pAgentFunction4 = reinterpret_cast<hkAgent3::RemovePointFunc>(&Object_UpdateFields_00d32be0);
     p->m_pAgentFunction5 = reinterpret_cast<hkAgent3::CommitPotentialFunc>(&Object_UpdateFields_00d32c00);
@@ -444,16 +444,17 @@ class hkpConvexListProcessorD333
     hkpChildProcessorD333* m_processor;
     bool m_invalidCache;
 
-    int ProcessConvexListChildren(const hkpCdBody& a, const hkpCdBody& b, const void* input,
+    int hkpMapPointsToSubShapeContactMgr_addContactPointImpl(const hkpCdBody& a, const hkpCdBody& b, const void* input,
                                   const void* output, hkpGskCache* contactCache, void* cp) throw();
 };
 
 // Resolves convex-list child shapes for both bodies from the cache keys, flags an invalid cache on mismatch, and delegates to m_processor->process.
 // @fnv 0x00d33390
+// src: XBOX_RETAIL_PDB 0x82a1b988
 // pdb: hkpMapPointsToSubShapeContactMgr::addContactPointImpl | hkpConvexListAgent3.obj | retail, vtable slot, high
 // pdb params: a, b, input, output, contactCache, cp
 // pdb locals: aTemp, bTemp, buffer
-int hkpConvexListProcessorD333::ProcessConvexListChildren(const hkpCdBody& a, const hkpCdBody& b,
+int hkpConvexListProcessorD333::hkpMapPointsToSubShapeContactMgr_addContactPointImpl(const hkpCdBody& a, const hkpCdBody& b,
                                                           const void* input, const void* output,
                                                           hkpGskCache* contactCache, void* cp) throw()
 {
@@ -506,7 +507,7 @@ int hkpConvexListProcessorD333::ProcessConvexListChildren(const hkpCdBody& a, co
 
 struct ValueBlock
 {
-    void CopyMemory_00d33330(ValueBlock* destination);
+    void hkpProcessCollisionData_ToiInfo_OperatorAssign(ValueBlock* destination);
 };
 
 struct Callback
@@ -544,7 +545,7 @@ void Container::hkpProcessCollisionOutputBackup_rollbackOutput(void* bodyA, void
     {
         mgr->OnValueChange(*reinterpret_cast<unsigned int*>(source + 4), source + 0x3050);
         reinterpret_cast<ValueBlock*>(source + 0x3010)
-            ->CopyMemory_00d33330(reinterpret_cast<ValueBlock*>(destination + 0x1010));
+            ->hkpProcessCollisionData_ToiInfo_OperatorAssign(reinterpret_cast<ValueBlock*>(destination + 0x1010));
     }
 
     *reinterpret_cast<unsigned int*>(source) = tag;
@@ -584,12 +585,12 @@ void __cdecl hkConvexListAgent3_destroy(void* agent, ConvexListAgentRecord* shap
     hkAgent1nMachine_Destroy(&shape->m_data, collector, input, output);
 }
 
-void __cdecl FUN_00d41860();
+void __cdecl hkPredGskAgent3_cleanup();
 // @fnv 0x00d32bd0
 // src: GUESS 0x00d32bd0 (confidence: low)
 void __cdecl Hkpconvexlistagent3_ForwardCall_00d32bd0(int a, int b, int c)
 {
-    FUN_00d41860();
+    hkPredGskAgent3_cleanup();
 }
 
 // Initializes the function table and registers the convex/convex-list and convex-list/convex-list pairs.
@@ -608,14 +609,14 @@ void __cdecl RegisterAgent3Entries(hkpCollisionDispatcher* pkDispatcher)
 #include <xmmintrin.h>
 // Builds on an earlier contributor's 2026-10-25 reconstruction of this routine.
 extern float DAT_010CEB6C;
-extern __m128 DAT_01268370;
+extern __m128 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 void __cdecl hkPredGskAgent3_sepNormal(int, int, int, int);
-// If bit 5 of the flag byte at c+11 is set, delegates to FUN_00d41930; otherwise writes DAT_01268370 to output and sets its fourth float to DAT_010CEB6C.
+// If bit 5 of the flag byte at c+11 is set, delegates to FUN_00d41930; otherwise writes hkTransformIdentity to output and sets its fourth float to DAT_010CEB6C.
 // @fnv 0x00d32ca0
-// src: GUESS 0x00d32ca0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a1b338
 // pdb: hkConvexListAgent3::create | hkpConvexListAgent3.obj | debug, object-file gap fill, medium
 // pdb params: input, entry, agentData
-void __cdecl Object_ProcessAndReturnValue_00d32ca0(int a, int b, int c, int output)
+void __cdecl hkConvexListAgent3_sepNormal(int a, int b, int c, int output)
 {
     if ((*reinterpret_cast<const unsigned char*>(c + 11) & 0x20) != 0)
     {
@@ -624,7 +625,7 @@ void __cdecl Object_ProcessAndReturnValue_00d32ca0(int a, int b, int c, int outp
     }
     __m128* __restrict p = reinterpret_cast<__m128*>(output);
     float finalComponent = DAT_010CEB6C;
-    *p = DAT_01268370;
+    *p = hkTransformIdentity;
     reinterpret_cast<float*>(p)[3] = finalComponent;
 }
 
@@ -684,7 +685,7 @@ ProcessInput_hkpconvexlistagent3& __fastcall CopyProcessInput(ProcessInput_hkpco
 }
 
 #include <string.h>
-struct __declspec(align(16)) FUN_00d33330_t
+struct __declspec(align(16)) hkpProcessCollisionData_ToiInfo_View // src: XBOX_DEBUG_PDB 0x8350c0c8 (old: FUN_00d33330_t)
 {
     __m128 first;
     __m128 second;
@@ -693,12 +694,12 @@ struct __declspec(align(16)) FUN_00d33330_t
     int gamma, delta;
     volatile int epsilon, zeta;
     int coefficients[12];
-    FUN_00d33330_t& CopyMemory_00d33330(const FUN_00d33330_t& other);
+    hkpProcessCollisionData_ToiInfo_View& hkpProcessCollisionData_ToiInfo_OperatorAssign(const hkpProcessCollisionData_ToiInfo_View& other);
 };
 // Copies first, second, alpha, beta, gamma, delta, epsilon, zeta and 48 bytes of coefficients from other, and returns *this.
 // @fnv 0x00d33330
-// src: GUESS 0x00d33330 (confidence: low)
-FUN_00d33330_t& FUN_00d33330_t::CopyMemory_00d33330(const FUN_00d33330_t& other)
+// src: XBOX_DEBUG_PDB 0x8350c0c8
+hkpProcessCollisionData_ToiInfo_View& hkpProcessCollisionData_ToiInfo_View::hkpProcessCollisionData_ToiInfo_OperatorAssign(const hkpProcessCollisionData_ToiInfo_View& other)
 {
     first = other.first;
     second = other.second;
@@ -766,20 +767,21 @@ struct LargeOutput
     CollisionState state;
     void* data;
 };
-class FUN_00d33670
+class hkpProcessCollisionOutputBackup // src: XBOX_RETAIL_PDB 0x82a1bca8 (old: FUN_00d33670)
 {
   public:
     int header;
     unsigned char data[0x1008];
     int unk100c;
     CollisionState state;
-    FUN_00d33670(const LargeOutput& src);
+    hkpProcessCollisionOutputBackup(const LargeOutput& src);
 };
 // Copies header, state vectors, distance, scalars, and data buffer from a LargeOutput into this collision object.
 // @fnv 0x00d33670
+// src: XBOX_DEBUG_PDB 0x8350c6e8
 // pdb: hkpProcessCollisionOutputBackup::hkpProcessCollisionOutputBackup | hkpConvexListAgent3.obj | debug, object-file run extension, low
 // pdb params: output
-FUN_00d33670::FUN_00d33670(const LargeOutput& src)
+hkpProcessCollisionOutputBackup::hkpProcessCollisionOutputBackup(const LargeOutput& src)
 {
     float d = DAT_0104da48;
     header = src.header;
@@ -898,14 +900,14 @@ struct Agent
     unsigned char flags;
     StateRecord state;
 };
-struct FUN_00d33670
+struct hkpProcessCollisionOutputBackup // src: XBOX_RETAIL_PDB 0x82a1bca8 (old: FUN_00d33670)
 {
     int count;
     int owner;
     int unk08, unk0c;
     hkContactPoint contacts[128];
     CacheState cache;
-    FUN_00d33670(Output*);
+    hkpProcessCollisionOutputBackup(Output*);
     void hkpProcessCollisionOutputBackup_rollbackOutput(hkpCdBody*, hkpCdBody*, Output*, Manager*);
 };
 
@@ -945,12 +947,12 @@ struct Monitor
     MonitorEntry* end;
 };
 extern DWORD DAT_0126835c;
-extern void* DAT_010ceb44;
+extern void* hkpMapPointsToSubShapeContactMgr_vftable; // src: EXE 0x010ceb44 (old: DAT_010ceb44)
 extern float DAT_010ceb6c;
 int __cdecl hkpGsk_getClosestPoint(ProbeInput*, Agent*, void*, hkVector4*);
 void __cdecl hkAgent1nMachine_Destroy(Cache*, int, Manager*, int);
 void* __cdecl hkPredGskAgent3_process(ProcessInput_hkpconvexlistagent3*, int, Agent*, void*, Output*);
-void __cdecl FUN_00d41860(int, Agent*, Manager*, int);
+void __cdecl hkPredGskAgent3_cleanup(int, Agent*, Manager*, int);
 void __cdecl hkAgent1nMachine_Create(Cache*);
 void __cdecl hkAgent1nMachine_Process(Cache*, Context*, int*, int*, Output*);
 void* __cdecl hkMemoryRouter_getInstance();
@@ -998,7 +1000,7 @@ void* __cdecl hkConvexListAgent3_process(Context* context, int stream, Agent* ag
         }
     }
     scratch.shapeEnd.shape = static_cast<hkpConvexListShape*>(const_cast<hkpShape*>(context->bodyB->m_shape));
-    FUN_00d33670 temporary(output);
+    hkpProcessCollisionOutputBackup temporary(output);
 
     hkVector4 separating;
     ProcessInput_hkpconvexlistagent3 phase;
@@ -1048,7 +1050,7 @@ void* __cdecl hkConvexListAgent3_process(Context* context, int stream, Agent* ag
 
         arguments.collector.capacity = 1;
         arguments.collector.mode = 2;
-        arguments.collector.vtable = &DAT_010ceb44;
+        arguments.collector.vtable = &hkpMapPointsToSubShapeContactMgr_vftable;
         arguments.collector.manager = context->manager;
         arguments.collector.hit = false;
 
@@ -1087,7 +1089,7 @@ void* __cdecl hkConvexListAgent3_process(Context* context, int stream, Agent* ag
         output->count = temporary.count;
         if (output->savedContacts)
             memmove(output->savedContacts, &temporary.owner, 0x1008);
-        FUN_00d41860(stream, agentData, context->manager, output->owner);
+        hkPredGskAgent3_cleanup(stream, agentData, context->manager, output->owner);
         agentData->flags &= 0xdf;
         StateRecord* state = &agentData->state;
         if (state)

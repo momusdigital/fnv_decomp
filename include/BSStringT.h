@@ -38,7 +38,7 @@ template <class T> class BSStringT
     int VSPrintF(const char* format, va_list args);// 0x00406f90 vsprintf into char[1024], Set(buf, 0)
     int FUN_00501c90(BSStringT<T>* text, bool ignoreCase); // exe 0x00501c90
     int Equals(const char* text);                     // 0x007002a0 { return !StrCmp(text, true); }
-    BSStringT<T>* FUN_007a86b0(unsigned int flags);    // 0x007a86b0 deleting destructor wrapper
+    BSStringT<T>* BSStringT_ScalarDeletingDestructor(unsigned int flags);    // 0x007a86b0 deleting destructor wrapper
     int StrCmp(const char* text, bool ignoreCase) const; // 0x00408a80 (_stricmp 0x00404dc0 / 0x00408b20)
     void BSStringT_ToLower();                               // 0x004afad0 { if (pString) FUN_004afb00(pString, sLen + 1); }
 

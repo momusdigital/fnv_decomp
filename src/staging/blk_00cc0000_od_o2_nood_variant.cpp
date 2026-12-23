@@ -345,7 +345,7 @@ public:
     virtual CloneableMotionReference* Clone();
 };
 
-class Cc6830Motion
+class hkpRagdollConstraintData_View // src: XBOX_RETAIL_PDB 0x829b9220 (old: Cc6830Motion)
 {
   public:
     void* m_ppVirtualMethodTable;
@@ -411,7 +411,7 @@ class Cc6830Motion
 
     static void* operator new(unsigned int nbytes)
     {
-        Cc6830Motion* p = (Cc6830Motion*)hkMemoryRouter_getInstance()->heap().blockAlloc(nbytes);
+        hkpRagdollConstraintData_View* p = (hkpRagdollConstraintData_View*)hkMemoryRouter_getInstance()->heap().blockAlloc(nbytes);
         p->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return p;
     }
@@ -420,7 +420,7 @@ class Cc6830Motion
         FUN_00c8b4f0(p, nbytes);
     }
 
-    Cc6830Motion();
+    hkpRagdollConstraintData_View();
 
     void hkpRagdollConstraintData_setMaxFrictionTorque(float f);
     CloneableMotionReference* hkpRagdollConstraintData_getTwistMotor();
@@ -438,16 +438,16 @@ struct Cc6830Src
     float m_vScale;
 };
 
-void hkHingeConstraintCinfo_ApplyScale(float s, Cc6830Motion* m);
+void hkHingeConstraintCinfo_ApplyScale(float s, hkpRagdollConstraintData_View* m);
 
-class Cc6830Self
+class hkRagdollConstraintCinfo // src: XBOX_RETAIL_PDB 0x8299efb0 (old: Cc6830Self)
 {
   public:
     int unk00;
-    Cc6830Motion* m_pMotionState;
+    hkpRagdollConstraintData_View* m_pMotionState;
 
-    void hkRagdollConstraintCinfo_CloneData(Cc6830Motion* apData, const Cc6830Src* arCloneData);
-    void ReleaseObject(Cc6830Motion* apData, const Cc6830Src* src);
+    void hkRagdollConstraintCinfo_CloneData(hkpRagdollConstraintData_View* apData, const Cc6830Src* arCloneData);
+    void ReleaseObject(hkpRagdollConstraintData_View* apData, const Cc6830Src* src);
 };
 
 // @fnv 0x00cc6830
@@ -455,12 +455,12 @@ class Cc6830Self
 // pdb: hkRagdollConstraintCinfo::CloneData | bhkRagdollConstraint.obj | retail, upstream name already matches, high
 // pdb params: apData, arCloneData
 // pdb locals: pnd, fscale, pmotor, pd, pnewMotor
-void Cc6830Self::hkRagdollConstraintCinfo_CloneData(Cc6830Motion* apData, const Cc6830Src* arCloneData)
+void hkRagdollConstraintCinfo::hkRagdollConstraintCinfo_CloneData(hkpRagdollConstraintData_View* apData, const Cc6830Src* arCloneData)
 {
-    Cc6830Motion* m = m_pMotionState;
+    hkpRagdollConstraintData_View* m = m_pMotionState;
     if (!apData)
     {
-        apData = new Cc6830Motion();
+        apData = new hkpRagdollConstraintData_View();
     }
     apData->m_v20 = m->m_v20;
     apData->m_v30 = m->m_v30;
@@ -586,7 +586,7 @@ struct BaseB
     SourceHolder* m_holder;
 };
 
-struct FUN_00cc91c0_cls : public BaseA, public BaseB
+struct bhkBallSocketConstraintChain_View4 : public BaseA, public BaseB // src: XBOX_RETAIL_PDB 0x829a1a30 (old: FUN_00cc91c0_cls)
 {
     void bhkBallSocketConstraintChain_CopyCinfo(VectorOutput* arInfo);
 };
@@ -596,7 +596,7 @@ struct FUN_00cc91c0_cls : public BaseA, public BaseB
 // pdb: bhkBallSocketConstraintChain::CopyCinfo | bhkBallSocketConstraintChain.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: icurrPivot, pchain, pdata, pc, bsCInfo, i
-void FUN_00cc91c0_cls::bhkBallSocketConstraintChain_CopyCinfo(VectorOutput* arInfo)
+void bhkBallSocketConstraintChain_View4::bhkBallSocketConstraintChain_CopyCinfo(VectorOutput* arInfo)
 {
     CopyContainerKeysToInfo(arInfo);
     SourceHolder* holder = this ? m_holder : 0;
@@ -979,7 +979,7 @@ PoseTransform& PoseState::hkaPose_accessBoneLocalSpace(int boneIdx)
     return local[boneIdx];
 }
 
-struct FUN_00d4f2a0
+struct hkpRagdollLimitsData_View // src: EXE 0x010d0af4 (old: FUN_00d4f2a0)
 {
     int unk00;
     unsigned short m_iElementCount;
@@ -1013,25 +1013,25 @@ struct FUN_00d4f2a0
     int unkB8;
     int unkBC;
 
-    FUN_00d4f2a0();
+    hkpRagdollLimitsData_View();
     static void operator delete(void* p) throw()
     {}
     static __forceinline void* operator new(unsigned int size) throw()
     {
         hkMemoryRouter* h = (hkMemoryRouter*)hkMemoryRouter_getInstance();
         void* p = h->m_heap->blockAlloc(size);
-        ((FUN_00d4f2a0*)p)->m_iElementCount = (unsigned short)size;
+        ((hkpRagdollLimitsData_View*)p)->m_iElementCount = (unsigned short)size;
         return p;
     }
 };
 
-struct FUN_00cc5f30_cls
+struct hkRagdollLimitsConstraintCinfo_View // src: XBOX_RETAIL_PDB 0x8299e638 (old: FUN_00cc5f30_cls)
 {
     int unk00;
-    FUN_00d4f2a0* m_pSrc;
+    hkpRagdollLimitsData_View* m_pSrc;
 
-    void hkRagdollLimitsConstraintCinfo_CloneData(FUN_00d4f2a0* apData, int arCloneData);
-    void ReleaseObject(FUN_00d4f2a0* apData, int a2);
+    void hkRagdollLimitsConstraintCinfo_CloneData(hkpRagdollLimitsData_View* apData, int arCloneData);
+    void ReleaseObject(hkpRagdollLimitsData_View* apData, int a2);
 };
 
 // @fnv 0x00cc5f30
@@ -1039,12 +1039,12 @@ struct FUN_00cc5f30_cls
 // pdb: hkRagdollLimitsConstraintCinfo::CloneData | bhkRagdollLimitsConstraint.obj | retail, upstream name already matches, high
 // pdb params: apData, arCloneData
 // pdb locals: pnd, pd
-void FUN_00cc5f30_cls::hkRagdollLimitsConstraintCinfo_CloneData(FUN_00d4f2a0* apData, int arCloneData)
+void hkRagdollLimitsConstraintCinfo_View::hkRagdollLimitsConstraintCinfo_CloneData(hkpRagdollLimitsData_View* apData, int arCloneData)
 {
-    FUN_00d4f2a0* src = m_pSrc;
+    hkpRagdollLimitsData_View* src = m_pSrc;
     if (apData == 0)
     {
-        apData = new FUN_00d4f2a0();
+        apData = new hkpRagdollLimitsData_View();
     }
     _mm_store_ps((float*)&apData->m_20, src->m_20);
     _mm_store_ps((float*)&apData->m_30, src->m_30);
@@ -1136,7 +1136,7 @@ struct S_00ccbce0_Output
     LocalM128 unk10;
 };
 
-struct S_00ccbce0_Owner
+struct bhkExtendedMeshShape_View2 // src: XBOX_RETAIL_PDB 0x829a5aa0 (old: S_00ccbce0_Owner)
 {
     int unk00;
     int unk04;
@@ -1154,7 +1154,7 @@ struct S_00ccbce0_Owner
 // pdb: bhkExtendedMeshShape::CopyCinfo | bhkExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: ps
-void S_00ccbce0_Owner::bhkExtendedMeshShape_CopyCinfo(S_00ccbce0_Output* arInfo)
+void bhkExtendedMeshShape_View2::bhkExtendedMeshShape_CopyCinfo(S_00ccbce0_Output* arInfo)
 {
     this->bhkShape_CopyCinfo(arInfo);
 
@@ -1702,7 +1702,7 @@ struct ShapeObj
     static void operator delete(void* p, unsigned int nbytes);
 
     ShapeObj(int body, const ShapeVector& kVec, float fA, float fB);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct ShapeOwner
@@ -1719,7 +1719,7 @@ struct ShapeOwner
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -1735,7 +1735,7 @@ struct ShapeOwner
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -1745,7 +1745,7 @@ struct ShapeOwner
     virtual void addObject(struct ShapeObj* pkObj);
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -1770,11 +1770,11 @@ void ShapeOwner::bhkMotorAction_Init(IntegerBlock18* arInfo)
         new ShapeObj(arInfo->m_iType, ShapeVector(arInfo->m_f10, arInfo->m_f14, arInfo->m_f18, arInfo->m_f1C),
                      arInfo->m_f20, arInfo->m_f24);
     addObject(pkObj);
-    pkObj->FUN_00c905b0();
+    pkObj->hkReferencedObject_removeReference();
     finish(arInfo);
 }
 
-struct S00cc4610_Out
+struct hkpAngularDashpotAction_View2 // src: XBOX_RETAIL_PDB 0x82a399d0 (old: S00cc4610_Out)
 {
     int unk00;
     unsigned short m_iElementCount;
@@ -1790,12 +1790,12 @@ struct S00cc4610_Out
     float m_34;
     int unk38;
     int unk3C;
-    S00cc4610_Out(int entityA, int entityB, int userData);
+    hkpAngularDashpotAction_View2(int entityA, int entityB, int userData);
     void* operator new(unsigned int n)
     {
         hkMemoryAllocator& a = hkMemoryRouter_getInstance()->heap();
         void* p = a.blockAlloc(n);
-        ((S00cc4610_Out*)p)->m_iElementCount = (unsigned short)n;
+        ((hkpAngularDashpotAction_View2*)p)->m_iElementCount = (unsigned short)n;
         return p;
     }
 };
@@ -1819,7 +1819,7 @@ static inline void s00cc4610_copy(LocalM128& d, const LocalM128& s)
     d = s;
 }
 
-struct S00cc4610_Self
+struct bhkAngularDashpotAction_View9 // src: XBOX_RETAIL_PDB 0x8299cdb8 (old: S00cc4610_Self)
 {
     virtual void v00();
     virtual void v01();
@@ -1856,7 +1856,7 @@ struct S00cc4610_Self
     virtual void v32();
     virtual void v33();
     virtual void v34();
-    virtual void v35(S00cc4610_Out* o);
+    virtual void v35(hkpAngularDashpotAction_View2* o);
     virtual void v36();
     virtual void v37();
     virtual void v38();
@@ -1877,11 +1877,11 @@ struct S00cc4610_Self
 // pdb: bhkAngularDashpotAction::Init | bhkAngularDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: po, hkr, tempMemContext, cinfo
-void S00cc4610_Self::bhkAngularDashpotAction_Init(S00cc4610_In* arInfo)
+void bhkAngularDashpotAction_View9::bhkAngularDashpotAction_Init(S00cc4610_In* arInfo)
 {
     AutoMemContext scope(0x10);
 
-    S00cc4610_Out* r = new S00cc4610_Out(arInfo->m_04, arInfo->m_08, 0);
+    hkpAngularDashpotAction_View2* r = new hkpAngularDashpotAction_View2(arInfo->m_04, arInfo->m_08, 0);
     r->m_30 = arInfo->m_20;
     r->m_34 = arInfo->m_24;
     union
@@ -1931,7 +1931,7 @@ struct Cc7Tmp
     void hkTransform_setMulInverseMul(void* base, void* arg);
 };
 
-extern const float g_011c5c70_arg1;
+extern const float fMsWaterCountBudgetCap_arg1;
 
 struct Cc7Owner
 {
@@ -1969,7 +1969,7 @@ void Cc7Owner::hkFixedConstraintCinfo_Fix(void* arPoint)
     m18 = kit.hkpConstraintConstructionKit_setAngularBasisB(&second);
     kit.hkpConstraintConstructionKit_constrainAllLinearDof();
     kit.hkpConstraintConstructionKit_constrainAllAngularDof();
-    kit.hkpConstraintConstructionKit_setStrength(g_011c5c70_arg1);
+    kit.hkpConstraintConstructionKit_setStrength(fMsWaterCountBudgetCap_arg1);
     kit.hkpConstraintConstructionKit_restoreStrength();
     kit.hkpConstraintConstructionKit_end();
 }
@@ -1998,7 +1998,7 @@ struct ScratchGeometry
     Lane128Q dimensions;
     float tolerance, radius, margin;
     unsigned char useA, useB, specialShape, useD, useE;
-    void FUN_00d54de0();
+    void hkpMoppCompilerInput_Constructor();
 };
 struct LunaAction
 {
@@ -2032,7 +2032,7 @@ unsigned int LunaTarget::bhkMoppBvTreeShape_Init(LunaArgument* apShapeCollection
     action.result = 0;
     action.defaultValue = 1.0f;
     action.source = apShapeCollection->value;
-    action.scratch.FUN_00d54de0();
+    action.scratch.hkpMoppCompilerInput_Constructor();
     if (apShapeCollection->value->typeCode == 14)
         action.scratch.specialShape = 1;
     const void* attrs = apShapeCollection->value;
@@ -2067,13 +2067,13 @@ struct RotationSource525
 };
 struct StringArray525 : NiTObjectArray<char*>
 {
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, char* const&);
     void append(char* const& value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_0096ad30(index + m_usGrowBy);
+            NiTArray_SetSize_2(index + m_usGrowBy);
         FUN_0096ae90(index, value);
     }
 };
@@ -2081,14 +2081,14 @@ class PositionText525
 {
   public:
     float x, y, z;
-    char* GetViewerString_00a59af0(const char*);
+    char* NiPoint3_GetViewerString(const char*);
 };
 extern void* bhkPlaneShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268670 (old: DAT_01268670/g_01268670)
 extern const char DAT_0101c29c[];
 extern const char DAT_010ca6a4[];
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
-char* __cdecl NiGetViewerString_00a7d550(const char*, float);
-void __cdecl FUN_00458620(PositionText525*, const Quaternion525*);
+char* __cdecl NiGetViewerString_9(const char*, float);
+void __cdecl HK2NI_2(PositionText525*, const Quaternion525*);
 struct RotationOwner525
 {
     unsigned int unk00, unk04;
@@ -2113,10 +2113,10 @@ void RotationOwner525::bhkPlaneShape_GetViewerStrings(StringArray525* apStrings)
     if (this && source)
         rotation = source->rotation;
     PositionText525 position;
-    FUN_00458620(&position, &rotation);
-    value = position.GetViewerString_00a59af0(DAT_0101c29c);
+    HK2NI_2(&position, &rotation);
+    value = position.NiPoint3_GetViewerString(DAT_0101c29c);
     apStrings->append(value);
-    value = NiGetViewerString_00a7d550(DAT_010ca6a4, rotation.value.m128_f32[3]);
+    value = NiGetViewerString_9(DAT_010ca6a4, rotation.value.m128_f32[3]);
     apStrings->append(value);
 }
 
@@ -2752,8 +2752,8 @@ struct Body
 };
 extern Transform identity;
 extern const char nodeName[];
-void HK2NI_00624b10(Mat*, Transform*);
-void FUN_00458620(NiPoint3*, LocalM128*);
+void HK2NI_4(Mat*, Transform*);
+void HK2NI_2(NiPoint3*, LocalM128*);
 struct Subject
 {
     int unk00, unk04;
@@ -2777,8 +2777,8 @@ void Subject::bhkConvexTransformShape_BuildDisplayGeometry(ConvexShapeNode* apNo
     transform.r[2] = src->r[2];
     transform.r[3] = src->r[3];
     NodeTransform converted;
-    HK2NI_00624b10(&converted.rotation, &transform);
-    FUN_00458620(&converted.translation, &transform.r[3]);
+    HK2NI_4(&converted.rotation, &transform);
+    HK2NI_2(&converted.translation, &transform.r[3]);
     ConvexShapeNode* __restrict node = new ConvexShapeNode(0);
     node->SetParentObject(Name("bhkConvexTransformShape"));
     apNode->attach(node, 1);
@@ -2887,9 +2887,9 @@ struct S00cc2530_Source306
     int a, b, unk08, unk0c, unk10, unk14, unk18, unk1c;
     float m[16];
 };
-struct S00cc2530_FUN_00d4ce10
+struct hkpCachingShapePhantom_View // src: XBOX_RETAIL_PDB 0x82a38108 (old: S00cc2530_FUN_00d4ce10)
 {
-    virtual ~S00cc2530_FUN_00d4ce10();
+    virtual ~hkpCachingShapePhantom_View();
     unsigned short memorySize;
     short references;
     unsigned int unk08;
@@ -2983,12 +2983,12 @@ struct S00cc2530_FUN_00d4ce10
     unsigned int unk168;
     unsigned int unk16c;
 
-    S00cc2530_FUN_00d4ce10(int, const LocalM128*, int);
+    hkpCachingShapePhantom_View(int, const LocalM128*, int);
     void removeReference();
     static void* operator new(unsigned int n)
     {
         void* p = Memory306::hkMemoryRouter_getInstance()->heap().blockAlloc(n);
-        static_cast<S00cc2530_FUN_00d4ce10*>(p)->memorySize = (unsigned short)n;
+        static_cast<hkpCachingShapePhantom_View*>(p)->memorySize = (unsigned short)n;
         return p;
     }
     static void operator delete(void* p)
@@ -3005,7 +3005,7 @@ __forceinline LocalM128* BuildTransform306(S00cc2530_Source306* src, LocalM128* 
     return t;
 }
 
-struct S00cc2530_Owner306
+struct bhkCachingShapePhantom_View11 // src: XBOX_RETAIL_PDB 0x8299ab78 (old: S00cc2530_Owner306)
 {
     virtual void slot00();
     virtual void slot04();
@@ -3042,7 +3042,7 @@ struct S00cc2530_Owner306
     virtual void slot80();
     virtual void slot84();
     virtual void slot88();
-    virtual void Set(S00cc2530_FUN_00d4ce10*);
+    virtual void Set(hkpCachingShapePhantom_View*);
     virtual void slot90();
     virtual void slot94();
     virtual void slot98();
@@ -3062,7 +3062,7 @@ struct S00cc2530_Owner306
 // pdb: bhkCachingShapePhantom::Init | bhkCachingShapePhantom.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: po, tempMemContext, cinfo, hkt
-void S00cc2530_Owner306::bhkCachingShapePhantom_Init(S00cc2530_Source306* arInfo)
+void bhkCachingShapePhantom_View11::bhkCachingShapePhantom_Init(S00cc2530_Source306* arInfo)
 {
     AutoMemContext heap(0x10);
     union
@@ -3071,7 +3071,7 @@ void S00cc2530_Owner306::bhkCachingShapePhantom_Init(S00cc2530_Source306* arInfo
         char gs[64];
     } transformBuf;
     LocalM128* transform = transformBuf.m;
-    S00cc2530_FUN_00d4ce10* object = new S00cc2530_FUN_00d4ce10(arInfo->b, BuildTransform306(arInfo, transform), arInfo->a);
+    hkpCachingShapePhantom_View* object = new hkpCachingShapePhantom_View(arInfo->b, BuildTransform306(arInfo, transform), arInfo->a);
     Set(object);
     object->removeReference();
     OnSource(arInfo);
@@ -3086,7 +3086,7 @@ struct SourceGeometry
     LocalM128 dimensions;
     unsigned int material;
     volatile unsigned int flags;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct InitializePathingRequestFromPosition
@@ -3099,13 +3099,13 @@ struct InitializePathingRequestFromPosition
 
 struct RefCountedObject
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 namespace fnvc_adapt {
 extern SourceGeometry* __cdecl hkpMoppUtility_buildCode(const void* shapeContainer, ScratchGeometry* moppInput, unsigned int reindexInfo);
 }
-extern int DAT_0102e368;
+extern int hkpMoppCode_vftable; // src: EXE 0x0102e368 (old: DAT_0102e368)
 
 struct Shape : RefCountedObject
 {
@@ -3127,7 +3127,7 @@ struct Shape : RefCountedObject
     }
     Shape(const LocalM128& scaled, unsigned int materialValue, unsigned int shapeFlags)
     {
-        methods = reinterpret_cast<const void**>(&DAT_0102e368);
+        methods = reinterpret_cast<const void**>(&hkpMoppCode_vftable);
         state = 1;
         dimensions = scaled;
         flags = shapeFlags;
@@ -3137,7 +3137,7 @@ struct Shape : RefCountedObject
     }
 };
 
-struct FUN_00cc9d00 : RefCountedObject
+struct hkScaledMoppBvTreeShape_View : RefCountedObject // src: EXE 0x010ca330 (old: FUN_00cc9d00)
 {
     unsigned int unk00;
     unsigned short size;
@@ -3145,11 +3145,11 @@ struct FUN_00cc9d00 : RefCountedObject
     unsigned int unk08, unk0c;
     LocalM128 dimensions;
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
-    FUN_00cc9d00(ObjectType* type, Shape* shape, SourceGeometry* geometry);
+    hkScaledMoppBvTreeShape_View(ObjectType* type, Shape* shape, SourceGeometry* geometry);
     static void* operator new(unsigned int bytes)
     {
         hkMemoryRouter* router = hkMemoryRouter_getInstance();
-        FUN_00cc9d00* result = static_cast<FUN_00cc9d00*>(router->heap().blockAlloc(bytes));
+        hkScaledMoppBvTreeShape_View* result = static_cast<hkScaledMoppBvTreeShape_View*>(router->heap().blockAlloc(bytes));
         result->size = (unsigned short)bytes;
         return result;
     }
@@ -3158,18 +3158,18 @@ struct FUN_00cc9d00 : RefCountedObject
 
 struct OutputHandler
 {
-    void bhkMoppBvTreeShape_Init_00cca6f0(InitializePathingRequestFromPosition* request);
+    void bhkMoppBvTreeShape_Init_2(InitializePathingRequestFromPosition* request);
 };
 
 typedef void(__thiscall* OutputMethod)(OutputHandler*, void*);
 typedef void(__thiscall* RequestMethod)(OutputHandler*, InitializePathingRequestFromPosition*);
 
 // @fnv 0x00cca6f0
-// src: XBOX_PDB 0x00cca6f0
+// src: XBOX_RETAIL_PDB 0x829a3f70 (was XBOX_PDB)
 // pdb: bhkMoppBvTreeShape::Init | bhkMoppBvTreeShape.obj | retail, object-file run extension, low
 // pdb params: arInfo
 // pdb locals: pcode, pgenCode, pnewCode, newCodeInfo, po, tempMemContext, cinfo, codeMult, req
-void OutputHandler::bhkMoppBvTreeShape_Init_00cca6f0(InitializePathingRequestFromPosition* request)
+void OutputHandler::bhkMoppBvTreeShape_Init_2(InitializePathingRequestFromPosition* request)
 {
     AutoMemContext scope(0x10);
 
@@ -3177,7 +3177,7 @@ void OutputHandler::bhkMoppBvTreeShape_Init_00cca6f0(InitializePathingRequestFro
     if (!request->cachedGeometry)
     {
         ScratchGeometry scratch;
-        scratch.FUN_00d54de0();
+        scratch.hkpMoppCompilerInput_Constructor();
         if (request->type->typeCode == 14)
             scratch.specialShape = 1;
         const void* attrs = request->type ? &request->type->attributes : 0;
@@ -3191,14 +3191,14 @@ void OutputHandler::bhkMoppBvTreeShape_Init_00cca6f0(InitializePathingRequestFro
 
     Shape* shape = new Shape(scaled, geometry->material, geometry->flags);
 
-    FUN_00cc9d00* result = new FUN_00cc9d00(request->type, shape, geometry);
+    hkScaledMoppBvTreeShape_View* result = new hkScaledMoppBvTreeShape_View(request->type, shape, geometry);
 
-    shape->FUN_00c905b0();
+    shape->hkReferencedObject_removeReference();
     if (temporary)
-        temporary->FUN_00c905b0();
+        temporary->hkReferencedObject_removeReference();
 
     reinterpret_cast<OutputMethod>((*reinterpret_cast<void***>(this))[0x8c / 4])(this, result);
-    result->FUN_00c905b0();
+    result->hkReferencedObject_removeReference();
     reinterpret_cast<RequestMethod>((*reinterpret_cast<void***>(this))[0xbc / 4])(this, request);
 }
 
@@ -3410,7 +3410,7 @@ struct NameArr
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int n);
+    void NiTArray_SetSize_2(unsigned int n);
     void FUN_0096ae90(unsigned int i, const unsigned int& v);
 };
 
@@ -3429,16 +3429,16 @@ struct __declspec(align(16)) Blk
 struct TagObj
 {
     float x, y, z;
-    unsigned int GetViewerString_00a59af0(const char* pPrefix);
+    unsigned int NiPoint3_GetViewerString(const char* pPrefix);
 };
 
 unsigned int __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
 namespace fnvc_adapt {
-unsigned int __cdecl NiGetViewerString_00a7d550(const char* s, float f);
+unsigned int __cdecl NiGetViewerString_9(const char* s, float f);
 }
 void __cdecl HK2NINS(TagObj* arNiP, const LocalM128* arhkV);
 
-extern const char g_011d3e74_arg1[];
+extern const char sStatsRADAbbrev_arg1[];
 extern const char str_010ca918[];
 extern const char str_010ca914[];
 
@@ -3456,7 +3456,7 @@ static void AddName(NameArr* arr, const unsigned int& v)
     unsigned int n = arr->m_usSize;
     if (n >= arr->m_usMaxSize)
     {
-        arr->FUN_0096ad30(n + arr->m_usGrowBy);
+        arr->NiTArray_SetSize_2(n + arr->m_usGrowBy);
     }
     arr->FUN_0096ae90(n, v);
 }
@@ -3487,18 +3487,18 @@ void NamedShape::bhkCylinderShape_GetViewerStrings(NameArr* apStrings)
     b.w2 = 0.0f;
     b.w3 = 0.0f;
     bhkCylinderShape_CopyCinfo(&b);
-    item = fnvc_adapt::NiGetViewerString_00a7d550(g_011d3e74_arg1, b.z0);
+    item = fnvc_adapt::NiGetViewerString_9(sStatsRADAbbrev_arg1, b.z0);
     AddName(apStrings, item);
 
     hkVec4 v1;
     *reinterpret_cast<LocalM128*>(&v1) = _mm_setr_ps(b.v0, b.v1, b.v2, b.v3);
     HK2NINS(&t1, reinterpret_cast<const LocalM128*>(&v1));
-    item = t1.GetViewerString_00a59af0(str_010ca918);
+    item = t1.NiPoint3_GetViewerString(str_010ca918);
     AddName(apStrings, item);
 
     *reinterpret_cast<LocalM128*>(&v1) = _mm_setr_ps(b.w0, b.w1, b.w2, b.w3);
     HK2NINS(&t1, reinterpret_cast<const LocalM128*>(&v1));
-    item = t1.GetViewerString_00a59af0(str_010ca914);
+    item = t1.NiPoint3_GetViewerString(str_010ca914);
     AddName(apStrings, item);
 }
 
@@ -3560,12 +3560,12 @@ struct ContactManifold
     AlignedPairData m_kStorage[8];
     ContactManifold* m_other;
 
-    void ProcessEntries_00cd3080();
+    void bhkCharacterPointCollector_filterOutEdgeHits();
 };
 
 // @fnv 0x00cd3080
-// src: GUESS 0x00cd3080 (confidence: low)
-void ContactManifold::ProcessEntries_00cd3080()
+// src: XBOX_RETAIL_PDB 0x829ad870 (confidence: medium)
+void ContactManifold::bhkCharacterPointCollector_filterOutEdgeHits()
 {
     AutoMemContext context(0x10);
     int sharedIndex;
@@ -3624,7 +3624,7 @@ void ContactManifold::ProcessEntries_00cd3080()
 
 extern "C" LocalM128 _mm_setzero_ps();
 
-extern float DAT_011b153c;
+extern float hkConvexShapeDefaultRadius; // src: XBOX_RETAIL_PDB 0x83036cac (old: DAT_011b153c)
 
 union hkVecQ3E
 {
@@ -3688,7 +3688,7 @@ struct ShapeObj_SI : hkpConvexShape
     hkVecQ3E m_v40;
     hkVecQ3E m_v50;
 
-    __forceinline ShapeObj_SI(const hkVecQ3E& a, const hkVecQ3E& b, const hkVecQ3E& c, float fRadius = DAT_011b153c)
+    __forceinline ShapeObj_SI(const hkVecQ3E& a, const hkVecQ3E& b, const hkVecQ3E& c, float fRadius = hkConvexShapeDefaultRadius)
         : hkpConvexShape(3, fRadius)
     {
         m_v20.m_vComponents = a.m_vComponents;
@@ -3722,7 +3722,7 @@ struct ShapeOwner_SI
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -3738,7 +3738,7 @@ struct ShapeOwner_SI
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -3748,7 +3748,7 @@ struct ShapeOwner_SI
     virtual void addObject(hkReferencedObject* pkObj);
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -3954,17 +3954,17 @@ struct MeshPart
     ~MeshPart();
 };
 
-struct FUN_00a5d3a0
+struct NiObject_View15 // src: XBOX_DEBUG_PDB 0x83916698 (old: FUN_00a5d3a0)
 {
 
-    FUN_00a5d3a0();
+    NiObject_View15();
 
-    virtual ~FUN_00a5d3a0();
+    virtual ~NiObject_View15();
 
     unsigned references;
 };
 
-struct Mesh : FUN_00a5d3a0
+struct Mesh : NiObject_View15
 {
 
     unsigned count;
@@ -4395,9 +4395,9 @@ struct FUN_00ccea00Out
     FUN_00ccea00Block m_10;
 };
 
-extern FUN_00ccea00Block DAT_01268370;
+extern FUN_00ccea00Block hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
-struct FUN_00ccea00Holder
+struct bhkConvexTransformShape_View6 // src: XBOX_RETAIL_PDB 0x829a7f98 (old: FUN_00ccea00Holder)
 {
     int unk00;
     int unk04;
@@ -4411,7 +4411,7 @@ struct FUN_00ccea00Holder
 // src: XBOX_PDB 0x00ccea00
 // pdb: bhkConvexTransformShape::CopyCinfo | bhkConvexTransformShape.obj | retail, upstream name already matches, high
 // pdb params: arInfo
-void FUN_00ccea00Holder::bhkConvexTransformShape_CopyCinfo(FUN_00ccea00Out* arInfo)
+void bhkConvexTransformShape_View6::bhkConvexTransformShape_CopyCinfo(FUN_00ccea00Out* arInfo)
 {
     this->bhkConvexShape_CopyCinfo(arInfo);
 
@@ -4420,14 +4420,14 @@ void FUN_00ccea00Holder::bhkConvexTransformShape_CopyCinfo(FUN_00ccea00Out* arIn
     FUN_00ccea00Block* src;
     if (this == 0)
     {
-        src = &DAT_01268370;
+        src = &hkTransformIdentity;
     }
     else
     {
         FUN_00ccea00Inner* inner = m_08;
         src = (FUN_00ccea00Block*)((char*)inner + 0x20);
         if (inner == 0)
-            src = &DAT_01268370;
+            src = &hkTransformIdentity;
     }
 
     arInfo->m_10.m_v0 = src->m_v0;
@@ -4521,10 +4521,10 @@ struct Ccb5d0Vector
     }
 };
 
-class FUN_00d55240_cls : public ::hkReferencedObject
+class hkpPlaneShape_View2 : public ::hkReferencedObject // src: XBOX_RETAIL_PDB 0x82a42e88 (old: FUN_00d55240_cls)
 {
   public:
-    FUN_00d55240_cls(const Ccb5d0Vector& a, const Ccb5d0Vector& b, const Ccb5d0Vector& c);
+    hkpPlaneShape_View2(const Ccb5d0Vector& a, const Ccb5d0Vector& b, const Ccb5d0Vector& c);
 
     static void operator delete(void* p, unsigned int nbytes)
     {
@@ -4549,7 +4549,7 @@ struct Ccb5d0Source
     float m_f30, m_f34, m_f38, m_f3C;
 };
 
-class Ccb5d0Self
+class bhkPlaneShape_View5 // src: XBOX_RETAIL_PDB 0x829a5208 (old: Ccb5d0Self)
 {
   public:
     virtual void v00();
@@ -4587,7 +4587,7 @@ class Ccb5d0Self
     virtual void v32();
     virtual void v33();
     virtual void v34();
-    virtual void addShape(FUN_00d55240_cls* shape);
+    virtual void addShape(hkpPlaneShape_View2* shape);
     virtual void v36();
     virtual void v37();
     virtual void v38();
@@ -4609,11 +4609,11 @@ class Ccb5d0Self
 // pdb: bhkPlaneShape::Init | bhkPlaneShape.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: po, hkp, hke, tempMemContext, cinfo, hkc
-void Ccb5d0Self::bhkPlaneShape_Init(const Ccb5d0Source* arInfo)
+void bhkPlaneShape_View5::bhkPlaneShape_Init(const Ccb5d0Source* arInfo)
 {
     ::AutoMemContext guard(16);
-    FUN_00d55240_cls* shape =
-        new FUN_00d55240_cls(Ccb5d0Vector(arInfo->m_f10, arInfo->m_f14, arInfo->m_f18, arInfo->m_f1C),
+    hkpPlaneShape_View2* shape =
+        new hkpPlaneShape_View2(Ccb5d0Vector(arInfo->m_f10, arInfo->m_f14, arInfo->m_f18, arInfo->m_f1C),
                              Ccb5d0Vector(arInfo->m_f30, arInfo->m_f34, arInfo->m_f38, arInfo->m_f3C),
                              Ccb5d0Vector(arInfo->m_f20, arInfo->m_f24, arInfo->m_f28, arInfo->m_f2C));
     addShape(shape);
@@ -4695,7 +4695,7 @@ struct MeshInitElement
     }
 };
 
-struct FUN_00d569c0
+struct hkpExtendedMeshShape_View // src: XBOX_RETAIL_PDB 0x82a43108 (old: FUN_00d569c0)
 {
     virtual void v00();
     virtual void v04();
@@ -4717,15 +4717,15 @@ struct FUN_00d569c0
 
     static void* operator new(unsigned int nbytes)
     {
-        FUN_00d569c0* p = (FUN_00d569c0*)(::hkMemoryRouter_getInstance)()->heap().blockAlloc(nbytes);
+        hkpExtendedMeshShape_View* p = (hkpExtendedMeshShape_View*)(::hkMemoryRouter_getInstance)()->heap().blockAlloc(nbytes);
         p->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return p;
     }
     static void operator delete(void* p, unsigned int nbytes);
 
-    FUN_00d569c0(float fRadius, int iCount);
+    hkpExtendedMeshShape_View(float fRadius, int iCount);
     void hkpExtendedMeshShape_setScaling(const ::hkVec4* pkVector);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 
     int unk08;
     int unk0C;
@@ -4824,7 +4824,7 @@ struct MeshInitOwner
     virtual void v80();
     virtual void v84();
     virtual void v88();
-    virtual void attach(FUN_00d569c0* pkShape);
+    virtual void attach(hkpExtendedMeshShape_View* pkShape);
     virtual void v90();
     virtual void v94();
     virtual void v98();
@@ -4855,7 +4855,7 @@ struct MeshInitOwner
 void MeshInitOwner::bhkExtendedMeshShape_Init(MeshInitInput* arInfo)
 {
     ::AutoMemContext kGuard(0x10);
-    FUN_00d569c0* pkShape = new FUN_00d569c0(DAT_011b153c, 12);
+    hkpExtendedMeshShape_View* pkShape = new hkpExtendedMeshShape_View(hkConvexShapeDefaultRadius, 12);
     pkShape->m_flags = 15;
     pkShape->m_uiFilterValue = arInfo->m_uiFilterValue;
     pkShape->hkpExtendedMeshShape_setScaling(&arInfo->m_vector);
@@ -4887,7 +4887,7 @@ void MeshInitOwner::bhkExtendedMeshShape_Init(MeshInitInput* arInfo)
             InterlockedIncrement(&m_kNode->m_iObjectReferenceCount);
     }
     attach(pkShape);
-    pkShape->FUN_00c905b0();
+    pkShape->hkReferencedObject_removeReference();
     update(arInfo);
 }
 
@@ -5222,7 +5222,7 @@ struct __declspec(align(16)) ShapeCinfo
     }
 };
 
-struct FUN_00d58510
+struct hkDisplayCylinder_View // src: EXE 0x010d0f84 (old: FUN_00d58510)
 {
     virtual void vf00();
     virtual void vf01();
@@ -5269,13 +5269,13 @@ struct FUN_00d58510
 
     static void* operator new(unsigned int nbytes)
     {
-        FUN_00d58510* p = (FUN_00d58510*)::hkMemoryRouter_getInstance()->heap().blockAlloc(nbytes);
+        hkDisplayCylinder_View* p = (hkDisplayCylinder_View*)::hkMemoryRouter_getInstance()->heap().blockAlloc(nbytes);
         p->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return p;
     }
     static void operator delete(void* p, unsigned int nbytes);
 
-    FUN_00d58510(const ::ShapeVector& kA, const ::ShapeVector& kB, float fRadius, int iA, int iB);
+    hkDisplayCylinder_View(const ::ShapeVector& kA, const ::ShapeVector& kB, float fRadius, int iA, int iB);
 };
 
 struct CylinderDisplayOwner
@@ -5292,7 +5292,7 @@ struct CylinderDisplayOwner
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -5308,7 +5308,7 @@ struct CylinderDisplayOwner
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -5318,7 +5318,7 @@ struct CylinderDisplayOwner
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -5351,8 +5351,8 @@ void CylinderDisplayOwner::bhkCylinderShape_BuildDisplayGeometry(void* apNode, v
     ::AutoMemContext guard(16);
     ShapeCinfo info;
     bhkCylinderShape_CopyCinfo(&info);
-    FUN_00d58510* pkObj =
-        new FUN_00d58510(::ShapeVector(info.m_fA0, info.m_fA1, info.m_fA2, info.m_fA3),
+    hkDisplayCylinder_View* pkObj =
+        new hkDisplayCylinder_View(::ShapeVector(info.m_fA0, info.m_fA1, info.m_fA2, info.m_fA3),
                          ::ShapeVector(info.m_fB0, info.m_fB1, info.m_fB2, info.m_fB3), info.m_fBoundRadius, 9, 1);
     pkObj->vf04();
     void* pkResult = pkObj->m_pkResult;

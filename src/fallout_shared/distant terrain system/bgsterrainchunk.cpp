@@ -48,13 +48,13 @@ unsigned char FUN_006fa840_shell::GetByteAt5D()
     return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x5d);
 }
 
-struct FUN_006fb150_shell
+struct BGSTerrainNode_View11 // src: XBOX_DEBUG_PDB 0x8299ff20 (old: FUN_006fb150_shell)
 {
     unsigned char GetByteAtOffset5C();
 };
 
 // @fnv 0x006fb150
-unsigned char FUN_006fb150_shell::GetByteAtOffset5C()
+unsigned char BGSTerrainNode_View11::GetByteAtOffset5C()
 {
     return ((unsigned char*)this)[0x5c];
 }
@@ -64,7 +64,7 @@ struct Flt
     operator unsigned int() const;
 };
 
-struct FUN_006fb6e0_shell
+struct BGSTerrainChunk_View6 // src: XBOX_DEBUG_PDB 0x829a0640 (old: FUN_006fb6e0_shell)
 {
     void BGSTerrainChunk_Hide();
 };
@@ -73,7 +73,7 @@ struct FUN_006fb6e0_shell
 // @fnv 0x006fb6e0
 // src: XBOX_DEBUG_PDB 0x006fb6e0
 // pdb: BGSTerrainChunk::Hide | BGSTerrainChunk.obj | debug, call graph (shared callers), high
-void FUN_006fb6e0_shell::BGSTerrainChunk_Hide()
+void BGSTerrainChunk_View6::BGSTerrainChunk_Hide()
 {
     if (reinterpret_cast<Flt*>(reinterpret_cast<char*>(this) + 4)->operator unsigned int())
         reinterpret_cast<NiAVObject*>(
@@ -110,10 +110,10 @@ extern int _sprintf_s(char*, unsigned int, const char*, ...);
 
 // Formats the chunk's X, Y and level into apDescription using _sprintf_s and returns true.
 // @fnv 0x006fc400
-// src: XBOX_PDB 0x006fc400
+// src: XBOX_RETAIL_PDB 0x824ddaa8 (was XBOX_PDB)
 // pdb: BGSTerrainChunkLoadTask::GetDescription | BGSTerrainChunk.obj | retail, string-set bridge, high
 // pdb params: apDescription, aiBufferSize
-bool BGSTerrainChunkLoadTask::GetDescription_006fc400(char* apDescription, unsigned int aiBufferSize)
+bool BGSTerrainChunkLoadTask::BGSTerrainChunkLoadTask_GetDescription(char* apDescription, unsigned int aiBufferSize)
 {
     _sprintf_s(apDescription, aiBufferSize, "Terrain LOD Task for chunk ( %i, %i ) at level ( %i )", this->iX, this->iY,
                this->iLevel);
@@ -313,7 +313,7 @@ void __cdecl BGSTerrainChunk_BuildChunkNormalTextureFileName(char* apOutput, Fak
              apWorld->GetStr(), aiLevel, asCellX, asCellY);
 }
 
-struct FUN_006fb760_shell
+struct BGSTerrainChunk_View7 // src: XBOX_DEBUG_PDB 0x829a06d8 (old: FUN_006fb760_shell)
 {
     void BGSTerrainChunk_Show();
 };
@@ -321,7 +321,7 @@ struct FUN_006fb760_shell
 // @fnv 0x006fb760
 // src: COMMUNITY 0x006fb760
 // pdb: BGSTerrainChunk::Show | BGSTerrainChunk.obj | debug, upstream name already matches, high
-void FUN_006fb760_shell::BGSTerrainChunk_Show()
+void BGSTerrainChunk_View7::BGSTerrainChunk_Show()
 {
     if (reinterpret_cast<Flt*>(reinterpret_cast<char*>(this) + 4)->operator unsigned int())
         reinterpret_cast<NiAVObject*>(
@@ -337,7 +337,7 @@ void FUN_006fb760_shell::BGSTerrainChunk_Show()
             ->SetAppCulled(false);
 }
 
-struct FUN_006fbcd0_shell
+struct BGSTerrainChunkLoadTask_View // src: XBOX_RETAIL_PDB 0x824dda98 (old: FUN_006fbcd0_shell)
 {
     void QueuedFile_Cancel(int aePreviousState, int apTaskOwner);
     void SetFlagAndCall(int a, int b);
@@ -346,41 +346,41 @@ struct FUN_006fbcd0_shell
 // @fnv 0x006fbcd0
 // pdb: BGSTerrainChunkLoadTask::Cancel | BGSTerrainChunk.obj | debug, vtable slot, medium
 // pdb params: aePreviousState, apTaskOwner
-void FUN_006fbcd0_shell::SetFlagAndCall(int aiArg1, int aiArg2)
+void BGSTerrainChunkLoadTask_View::SetFlagAndCall(int aiArg1, int aiArg2)
 {
     *(bool*)((char*)this + 0x58) = true;
     QueuedFile_Cancel(aiArg1, aiArg2);
 }
 
-struct FUN_006fbfe0_shell
+struct BSSegmentedTriShape_View2 // src: XBOX_RETAIL_PDB 0x824dda78 (old: FUN_006fbfe0_shell)
 {
     unsigned int GetFlagOrValue();
 };
 // Returns 1 if the byte at offset 0xcd is set, otherwise returns the unsigned int at offset 0xc8.
 // @fnv 0x006fbfe0
-unsigned int FUN_006fbfe0_shell::GetFlagOrValue()
+unsigned int BSSegmentedTriShape_View2::GetFlagOrValue()
 {
     return ((unsigned char*)this)[0xcd] ? 1 : *(unsigned int*)((char*)this + 0xc8);
 }
 
 class BSSoundHandle;
-extern IOManager* DAT_01202d98;
-struct FUN_006f7140_shell : IOTask
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
+struct BGSDistantObjectBlockLoadTask_View : IOTask // src: XBOX_DEBUG_PDB 0x82997ef0 (old: FUN_006f7140_shell)
 {
     char _pad[0x30 - sizeof(IOTask)];
     bool b30;
     void ProcessTask();
 };
-// If FUN_0043caa0 succeeds and b30 is set, calls vfn_48 on DAT_01202d98 when the map is empty, otherwise calls NotifyParents.
+// If FUN_0043caa0 succeeds and b30 is set, calls vfn_48 on pIOManager when the map is empty, otherwise calls NotifyParents.
 // @fnv 0x006f7140
-void FUN_006f7140_shell::ProcessTask()
+void BGSDistantObjectBlockLoadTask_View::ProcessTask()
 {
     if (QueuedFile_GetAllChildrenFinished())
     {
         if (b30)
         {
             if (reinterpret_cast<NiTPointerMap<unsigned int, BSSoundHandle*>*>(this)->IsEmpty())
-                DAT_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
+                pIOManager->AddTask(reinterpret_cast<QIOTask*>(this));
             else
                 NotifyParents();
         }
@@ -479,7 +479,7 @@ void __cdecl BGSTerrainChunk_BuildChunkDiffuseTextureFileName(char* apOutput, Fa
              apWorld->GetStr(), aiLevel, asCellX, asCellY);
 }
 
-struct FUN_006fea10_Class
+struct BGSTerrainNode_View5 // src: XBOX_RETAIL_PDB 0x824e05b8 (old: FUN_006fea10_Class)
 {
     unsigned char BGSTerrainNode_CheckMeshSolidUnderMe(bool);
 };
@@ -491,7 +491,7 @@ struct SoundListView
     SoundListView* _ref_00726070();
 };
 
-extern SoundListView g_011d8624;
+extern SoundListView BGSTerrainChunk_ChunksLoaded; // src: XBOX_RETAIL_PDB 0x830713c4 (old: g_011d8624)
 
 // Walks the sound list view, and for each entry calls SetAllAppCulled if its checks pass, otherwise FUN_006fb760.
 // @fnv 0x006fb640
@@ -499,20 +499,20 @@ extern SoundListView g_011d8624;
 // pdb locals: pkList, item
 void UpdateSoundListItems()
 {
-    SoundListView* current = &g_011d8624;
+    SoundListView* current = &BGSTerrainChunk_ChunksLoaded;
     {
         GO* go;
         while (current != 0 && !current->_ref_008256d0())
         {
             go = current->_ref_006815c0()[0];
-            if (((FUN_006fb150_shell*)static_cast<const GO*>(go)->operator unsigned int())->GetByteAtOffset5C() &&
-                ((FUN_006fa840_shell*)static_cast<const GO*>(go)->operator unsigned int())->GetByteAt5D() && static_cast<FUN_006fea10_Class*>(go->m_pObject)->BGSTerrainNode_CheckMeshSolidUnderMe(false))
+            if (((BGSTerrainNode_View11*)static_cast<const GO*>(go)->operator unsigned int())->GetByteAtOffset5C() &&
+                ((FUN_006fa840_shell*)static_cast<const GO*>(go)->operator unsigned int())->GetByteAt5D() && static_cast<BGSTerrainNode_View5*>(go->m_pObject)->BGSTerrainNode_CheckMeshSolidUnderMe(false))
             {
-                ((FUN_006fb6e0_shell*)go)->BGSTerrainChunk_Hide();
+                ((BGSTerrainChunk_View6*)go)->BGSTerrainChunk_Hide();
             }
             else
             {
-                ((FUN_006fb760_shell*)go)->BGSTerrainChunk_Show();
+                ((BGSTerrainChunk_View7*)go)->BGSTerrainChunk_Show();
             }
             current = current->_ref_00726070();
         }
@@ -528,8 +528,8 @@ struct ModelLoader
 // Operations absent from the shared task interface; no additional object layout.
 struct TerrainChunkTaskOperations : BGSTerrainChunkLoadTask
 {
-    void LoadTerrainChunkTextures();
-    void UpdateTerrainLODNames();
+    void BGSTerrainChunkLoadTask_QueueMe();
+    void BGSTerrainChunkLoadTask_Finish();
 };
 
 extern ModelLoader* g_modelLoader;
@@ -538,9 +538,10 @@ void __cdecl BGSTerrainChunk_BuildChunkDiffuseTextureFileName(char*, FakeObj*, i
 
 // Builds diffuse and normal texture file names from the chunk's level and coordinates, queues both with g_modelLoader, sets a flag at offset 0x30 and calls f10.
 // @fnv 0x006fbbd0
+// src: XBOX_RETAIL_PDB 0x824de4c8
 // pdb: BGSTerrainChunkLoadTask::QueueMe | BGSTerrainChunk.obj | retail, vtable slot, high
 // pdb locals: pdiffuseTextureFileName, pnormalTextureFileName
-void TerrainChunkTaskOperations::LoadTerrainChunkTextures()
+void TerrainChunkTaskOperations::BGSTerrainChunkLoadTask_QueueMe()
 {
     char pdiffuseTextureFileName[260];
     char pnormalTextureFileName[260];
@@ -583,11 +584,11 @@ BGSTerrainChunkLoadTask::~BGSTerrainChunkLoadTask()
     reinterpret_cast<TerrainChunkNodeReference*>(&unk50)->Reset(0);
 }
 
-extern "C" char DAT_011d85ec;
-struct FUN_0043d410
+extern "C" char BGSTerrainChunk_iChunkCount; // src: XBOX_RETAIL_PDB 0x83071394 (old: DAT_011d85ec)
+struct NiUpdateData_View8 // src: XBOX_DEBUG_PDB 0x824fe278 (old: FUN_0043d410)
 {
     int a, b, c;
-    FUN_0043d410(float, bool, bool);
+    NiUpdateData_View8(float, bool, bool);
 };
 struct TESObjectDoorController
 {
@@ -605,14 +606,14 @@ struct Obj006fac
 {
     Obj006fac* Modelloader_GetReferencedThis();
     Obj006fac* BGSTerrainManager_GetLODLandRoot();
-    Obj006fac* FUN_006629f0();
+    Obj006fac* BSFaceGenNiNode_GetAnimationData();
     Obj006fac* NiObjectNET_GetControllers();
     NiPoint3& GetOffsetC();
     NiPoint3& FUN_00500940();
     float GetFieldCC();
-    void FUN_00439920(void*);
+    void BSFaceGenNiNode_SetAnimationData(void*);
     void UpdateProperties();
-    void NiAVObject_Update(const FUN_0043d410&);
+    void NiAVObject_Update(const NiUpdateData_View8&);
     unsigned char GetByteAtOffset5C();
     unsigned char GetByteAt5D();
     virtual void v0();
@@ -672,10 +673,10 @@ struct Obj006fac
     virtual void v54();
     virtual void attach(Obj006fac*, int);
 };
-struct FUN_00c37ec0 : TESObjectDoorController
+struct BSMultiBoundAABB_View : TESObjectDoorController // src: XBOX_RETAIL_PDB 0x8284d680 (old: FUN_00c37ec0)
 {
     int pad[8];
-    FUN_00c37ec0();
+    BSMultiBoundAABB_View();
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -725,10 +726,10 @@ struct FUN_00c37ec0 : TESObjectDoorController
     virtual void position(const NiPoint3&);
     void BSMultiBound_SetHalfExtents(const NiPoint3&);
 };
-struct FUN_00c46970 : TESObjectDoorController
+struct BSMultiBoundNode_View : TESObjectDoorController // src: XBOX_RETAIL_PDB 0x82858988 (old: FUN_00c46970)
 {
     int pad[45];
-    FUN_00c46970();
+    BSMultiBoundNode_View();
 };
 struct Target006fac
 {
@@ -751,43 +752,43 @@ void Target006fac::BGSTerrainChunk_Attach()
 {
     if (enabled && !done)
     {
-        FUN_00c37ec0* p = 0;
-        ++*(int*)&DAT_011d85ec;
+        BSMultiBoundAABB_View* p = 0;
+        ++*(int*)&BGSTerrainChunk_iChunkCount;
         if (r10.Modelloader_GetReferencedThis())
         {
             Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis()->BGSTerrainManager_GetLODLandRoot()->attach(r10.Modelloader_GetReferencedThis(), 1);
-            Obj006fac* i = r10.Modelloader_GetReferencedThis()->FUN_006629f0()->NiObjectNET_GetControllers();
+            Obj006fac* i = r10.Modelloader_GetReferencedThis()->BSFaceGenNiNode_GetAnimationData()->NiObjectNET_GetControllers();
             NiPoint3 s = i->GetOffsetC();
             NiPoint3 eb = i->FUN_00500940();
             BSMultiBound* f;
-            p = new FUN_00c37ec0;
+            p = new BSMultiBoundAABB_View;
             s.z = root->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis()->GetFieldCC();
             eb.z = 0.0f;
             p->position(s);
             p->BSMultiBound_SetHalfExtents(eb);
-            r14.FUN_0066b0d0(new FUN_00c46970);
+            r14.FUN_0066b0d0(new BSMultiBoundNode_View);
             f = new BSMultiBound;
             f->BSMultiBound_SetShape(p);
-            r14.Modelloader_GetReferencedThis()->FUN_00439920(f);
-            p = new FUN_00c37ec0;
+            r14.Modelloader_GetReferencedThis()->BSFaceGenNiNode_SetAnimationData(f);
+            p = new BSMultiBoundAABB_View;
             s.z = root->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis()->GetFieldCC();
             eb.z = 0.0f;
             p->position(s);
             p->BSMultiBound_SetHalfExtents(eb);
-            r18.FUN_0066b0d0(new FUN_00c46970);
+            r18.FUN_0066b0d0(new BSMultiBoundNode_View);
             f = new BSMultiBound;
             f->BSMultiBound_SetShape(p);
-            r18.Modelloader_GetReferencedThis()->FUN_00439920(f);
+            r18.Modelloader_GetReferencedThis()->BSFaceGenNiNode_SetAnimationData(f);
         }
         else
         {
             Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis()->BGSTerrainManager_GetLODLandRoot()->attach(r4.Modelloader_GetReferencedThis(), 1);
         }
         r4.Modelloader_GetReferencedThis()->UpdateProperties();
-        FUN_0043d410 a(0.0f, false, false);
+        NiUpdateData_View8 a(0.0f, false, false);
         r4.Modelloader_GetReferencedThis()->NiAVObject_Update(a);
         UpdateWaterReferences(0);
-        FUN_0043d410 h(0.0f, false, false);
+        NiUpdateData_View8 h(0.0f, false, false);
         Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis()->BGSTerrainManager_GetLODLandRoot()->NiAVObject_Update(h);
         BGSTerrainChunk_InitializeShaderProperty();
         AddSelfToList();
@@ -813,13 +814,13 @@ struct B5D0List
     B5D0Item** FUN_006815c0();
     B5D0List* FUN_00726070();
 };
-// Walks the list from g_011d8624, and for each item calls FUN_006fb760 if its status check passes, otherwise SetAllAppCulled.
+// Walks the list from BGSTerrainChunk_ChunksLoaded, and for each item calls FUN_006fb760 if its status check passes, otherwise SetAllAppCulled.
 // @fnv 0x006fb5d0
 // pdb: BGSTerrainChunk::ShowMinimumDetail | BGSTerrainChunk.obj | debug, object-file gap fill, medium
 // pdb locals: pkList, item
 void __cdecl UpdateListItems()
 {
-    B5D0List* node = reinterpret_cast<B5D0List*>(&g_011d8624);
+    B5D0List* node = reinterpret_cast<B5D0List*>(&BGSTerrainChunk_ChunksLoaded);
     while (node && !node->FUN_008256d0())
     {
         B5D0Item* item = *node->FUN_006815c0();
@@ -913,7 +914,7 @@ struct PropState
 };
 
 int NiShadeProperty_GetType();
-void __cdecl FUN_00b57e30(NiGeometry*, int, int);
+void __cdecl BSShaderManager_PrepareObject(NiGeometry*, int, int);
 NiRenderer* NiXenonRenderer_GetRenderer();
 
 class TerrainChunk
@@ -951,11 +952,11 @@ void TerrainChunk::BGSTerrainChunk_InitializeShaderProperty()
             NiProperty* prop = ((NiGeometry*)m_spGeom)->GetProperty(static_cast<unsigned int>(NiShadeProperty_GetType()));
             prop->BSShaderProperty_SetFlag(0x21, 1);
             reinterpret_cast<TerrainChunkProperty*>(prop)->BSShaderPPLightingProperty_SetLODTexParams(0.0f, 0.0f, 1.0f);
-            FUN_00b57e30(m_spGeom, 0, 0);
+            BSShaderManager_PrepareObject(m_spGeom, 0, 0);
             m_spProperty = (NiNode*)prop;
             ((NiGeometry*)m_spGeom)->GetModelData()->SetByteAtOffset38(0);
-            ((NiGeometry*)m_spGeom)->GetModelData()->FUN_00a67050(0x4000);
-            ((NiGeometry*)m_spGeom)->GetModelData()->FUN_004410f0(1);
+            ((NiGeometry*)m_spGeom)->GetModelData()->NiGeometryData_SetConsistency(0x4000);
+            ((NiGeometry*)m_spGeom)->GetModelData()->NiGeometryData_SetCompressFlags(1);
             NiXenonRenderer_GetRenderer()->PrecacheGeometry(m_spGeom, 0, 0, static_cast<NiD3DShaderDeclaration*>(reinterpret_cast<PropState*>(((NiGeometry*)m_spGeom)->GetGeometryShaderObject())->v70(m_spGeom, prop)));
             NiXenonRenderer_GetRenderer()->NiDX9Renderer_PerformPrecache();
             m_bFlag = true;
@@ -978,9 +979,10 @@ struct FinalObject
     void BGSTerrainChunk_OnLoadFinished();
 };
 // @fnv 0x006fc020
+// src: XBOX_RETAIL_PDB 0x824df080
 // pdb: BGSTerrainChunkLoadTask::Finish | BGSTerrainChunk.obj | retail, string-set bridge, high
 // pdb locals: pname
-void TerrainChunkTaskOperations::UpdateTerrainLODNames()
+void TerrainChunkTaskOperations::BGSTerrainChunkLoadTask_Finish()
 {
     if (reinterpret_cast<NodeRef*>(&unk48)->Get())
     {
@@ -1020,7 +1022,7 @@ struct E14
 };
 struct C43
 {
-    E14* FUN_0043b4a0();
+    E14* NiNode_GetAt();
 };
 struct Ec
 {
@@ -1041,7 +1043,7 @@ struct E1d0
 };
 struct R4e
 {
-    E1d0* CreateWaterReference();
+    E1d0* TESWaterSystem_AddLODWater();
 };
 struct TaskX
 {
@@ -1113,10 +1115,10 @@ void SelfX::UpdateWaterReferences(bool bForce)
             m20 = g_pkMgr
                       ->DetailedActorPathHandler_GetCurrentNodeIndex(mc.Modelloader_GetReferencedThis(), m0.Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis(),
                                      m0.Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis()->NiObjectNET_GetControllers(), m18.Modelloader_GetReferencedThis(), 1)
-                      ->CreateWaterReference();
+                      ->TESWaterSystem_AddLODWater();
             m18.FUN_0066b0d0(0);
             if (m20)
-                m18.FUN_0066b0d0(m20->F1d0()->Fc(0)->FUN_0043b4a0()->F14());
+                m18.FUN_0066b0d0(m20->F1d0()->Fc(0)->NiNode_GetAt()->F14());
             if (mc.Modelloader_GetReferencedThis()->F28())
                 mc.Modelloader_GetReferencedThis()->F28()->ResetRecordSelection();
         }
@@ -1125,10 +1127,10 @@ void SelfX::UpdateWaterReferences(bool bForce)
             m1c = g_pkMgr
                       ->DetailedActorPathHandler_GetCurrentNodeIndex(m8.Modelloader_GetReferencedThis(), m0.Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis(),
                                      m0.Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis()->NiObjectNET_GetControllers(), m14.Modelloader_GetReferencedThis(), 0)
-                      ->CreateWaterReference();
+                      ->TESWaterSystem_AddLODWater();
             m14.FUN_0066b0d0(0);
             if (m1c)
-                m14.FUN_0066b0d0(m1c->F1d0()->Fc(0)->FUN_0043b4a0()->F14());
+                m14.FUN_0066b0d0(m1c->F1d0()->Fc(0)->NiNode_GetAt()->F14());
             if (m8.Modelloader_GetReferencedThis()->F28())
                 m8.Modelloader_GetReferencedThis()->F28()->ResetRecordSelection();
         }
@@ -1144,7 +1146,7 @@ struct ObjB
 struct ObjC
 {
     int FUN_00441110();
-    ObjC* FUN_00a59d30(int);
+    ObjC* NiAVObject_GetProperty(int);
     int GetElement(int);
     int GetFltValue(int);
 };
@@ -1152,7 +1154,7 @@ struct Sub4
 {
     ObjC* Modelloader_GetReferencedThis();
 };
-struct Cls6fabc0
+struct BGSTerrainChunk_View2 // src: XBOX_RETAIL_PDB 0x824ddc48 (old: Cls6fabc0)
 {
     ObjB* m_iWordAt00;
     Sub4 m_iWordAt04;
@@ -1161,19 +1163,19 @@ struct Cls6fabc0
 
 extern int NiShadeProperty_GetType();
 extern "C" int DAT_0106e180;
-int __cdecl Warning_005b5e40(void*, int, int, int);
+int __cdecl crt_Warning(void*, int, int, int);
 
 // @fnv 0x006fabc0
 // src: XBOX_PDB 0x006fabc0
 // pdb: BGSTerrainChunk::GetTexture | BGSTerrainChunk.obj | retail, upstream name already matches, high
 // pdb params: aTexType
 // pdb locals: ptex, psp, pplp
-int Cls6fabc0::BGSTerrainChunk_GetTexture(int aTexType)
+int BGSTerrainChunk_View2::BGSTerrainChunk_GetTexture(int aTexType)
 {
     int result = 0;
     if (m_iWordAt04.Modelloader_GetReferencedThis())
     {
-        ObjC* q = m_iWordAt04.Modelloader_GetReferencedThis()->FUN_00a59d30(NiShadeProperty_GetType());
+        ObjC* q = m_iWordAt04.Modelloader_GetReferencedThis()->NiAVObject_GetProperty(NiShadeProperty_GetType());
         ObjC* p = (q == 0 ? 0 : (q->FUN_00441110() >= 8 && q->FUN_00441110() <= 0xc)) ? q : 0;
         if (p)
         {
@@ -1188,7 +1190,7 @@ int Cls6fabc0::BGSTerrainChunk_GetTexture(int aTexType)
         }
         else
         {
-            Warning_005b5e40(&DAT_0106e180, m_iWordAt00->FUN_00726070(), m_iWordAt00->FUN_004a8ae0(), m_iWordAt00->FUN_0047d3f0());
+            crt_Warning(&DAT_0106e180, m_iWordAt00->FUN_00726070(), m_iWordAt00->FUN_004a8ae0(), m_iWordAt00->FUN_0047d3f0());
         }
     }
     return result;
@@ -1308,8 +1310,8 @@ struct D6Detacher
 };
 }
 using namespace detach6fb;
-extern bool DAT_0119f154;
-extern D6Manager* DAT_011dea10;
+extern bool BGSTerrainChunk_bLODWaterProcessing; // src: XBOX_RETAIL_PDB 0x830230f0 (old: DAT_0119f154)
+extern D6Manager* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 
 // Detaches and deletes pObjectA and pObjectB from the owner node, reattaching their children, when the global flag or force is set.
 // @fnv 0x006fb3d0
@@ -1318,13 +1320,13 @@ extern D6Manager* DAT_011dea10;
 // pdb params: abForce
 void D6Detacher::BGSTerrainChunk_RemoveWaterFromSystem(bool abForce)
 {
-    if (DAT_0119f154 || abForce)
+    if (BGSTerrainChunk_bLODWaterProcessing || abForce)
     {
         if (kChildA.Modelloader_GetReferencedThis() && pObjectA)
         {
-            if (DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex())
+            if (g_tes->DetailedActorPathHandler_GetCurrentNodeIndex())
             {
-                DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex()->DetachRef(pObjectA, pOwner->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis(),
+                g_tes->DetailedActorPathHandler_GetCurrentNodeIndex()->DetachRef(pObjectA, pOwner->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis(),
                                                         pOwner->Modelloader_GetReferencedThis()->NiObjectNET_GetControllers());
             }
             if (kAttachA.Modelloader_GetReferencedThis())
@@ -1336,9 +1338,9 @@ void D6Detacher::BGSTerrainChunk_RemoveWaterFromSystem(bool abForce)
         }
         if (kChildB.Modelloader_GetReferencedThis() && pObjectB)
         {
-            if (DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex())
+            if (g_tes->DetailedActorPathHandler_GetCurrentNodeIndex())
             {
-                DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex()->DetachRef(pObjectB, pOwner->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis(),
+                g_tes->DetailedActorPathHandler_GetCurrentNodeIndex()->DetachRef(pObjectB, pOwner->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis(),
                                                         pOwner->Modelloader_GetReferencedThis()->NiObjectNET_GetControllers());
             }
             if (kAttachB.Modelloader_GetReferencedThis())

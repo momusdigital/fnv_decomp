@@ -4,7 +4,7 @@
 #include "fnv_asm_helpers.h"
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00dd4a50_cls
+__declspec(align(16)) struct hkpMoppRayBundleVirtualMachine_QueryBundle
 {
     __m128 m_v00;
     unsigned int m_i10;
@@ -15,7 +15,7 @@ __declspec(align(16)) struct FUN_00dd4a50_cls
     unsigned int m_i30;
     unsigned int m_i34;
 
-    FUN_00dd4a50_cls* InitializeFields_00dd4a50(const FUN_00dd4a50_cls* src);
+    hkpMoppRayBundleVirtualMachine_QueryBundle* hkpMoppRayBundleVirtualMachine_QueryBundle_OperatorAssign(const hkpMoppRayBundleVirtualMachine_QueryBundle* src);
 };
 
 extern const char str_010d7b64[];
@@ -131,7 +131,7 @@ struct QueryState {
 
     unsigned int properties[1];
 
-    QueryState& __thiscall InitializeFields_00dd4a50(const QueryState*);
+    QueryState& __thiscall hkpMoppRayBundleVirtualMachine_QueryBundle_OperatorAssign(const QueryState*);
 
 };
 
@@ -253,7 +253,7 @@ struct Shape {
 
 struct ErrorStream {
  int unk00,unk04,unk08;
- __declspec(nothrow) void FUN_00cb1600(void*,int) throw();
+ __declspec(nothrow) void hkErrStream_Constructor(void*,int) throw();
  __declspec(nothrow) void FUN_00cc00e0() throw();
  __declspec(nothrow) void ProcessAndReturnValue_00cc01c0(const char*) throw();
 };
@@ -269,7 +269,7 @@ struct ErrorHandler {
 
 };
 
-extern ErrorHandler* DAT_01268360;
+extern ErrorHandler* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 extern unsigned char DAT_01269cbe;
 
@@ -331,7 +331,7 @@ static int hkpProcessFlyingColors(const FourFloats* mask, const FourFloats* star
 }
 
 // src: GUESS 0x00dd2fd0 (confidence: low)
-static __declspec(noinline) void hkSimdReal_ComputeValues_00dd2fd0(const FourFloats* endDistance,
+static __declspec(noinline) void setRatio(const FourFloats* endDistance,
 
     const FourFloats* startDistance, FourFloats* startWeight, FourFloats* endWeight) {
 
@@ -907,7 +907,7 @@ endDistance=PlaneDiff(projectEnd.getQuad(),boundHigh.getQuad());
 
             VectorValue ty=_mm_cmplt_ps(_mm_mul_ps(endDistance.getQuad(),startDistance.getQuad()),_mm_setzero_ps());
 
-            hkSimdReal_ComputeValues_00dd2fd0(&endDistance,&startDistance,&toWeight,&fromWeight);
+            setRatio(&endDistance,&startDistance,&toWeight,&fromWeight);
 
             VectorValue fraction=_mm_and_ps(ty,decreasing);
 
@@ -938,7 +938,7 @@ lowerEndDistance=PlaneDiff(projectEnd.getQuad(),boundLow.getQuad());
 
             ty=_mm_cmplt_ps(_mm_mul_ps(lowerEndDistance.getQuad(),lowerStartDistance.getQuad()),_mm_setzero_ps());
 
-            hkSimdReal_ComputeValues_00dd2fd0(&lowerEndDistance,&lowerStartDistance,&lowerToWeight,&lowerFromWeight);
+            setRatio(&lowerEndDistance,&lowerStartDistance,&lowerToWeight,&lowerFromWeight);
 
             fraction=_mm_and_ps(ty,increasing);
 
@@ -1000,7 +1000,7 @@ propertyCopy.offset.setAdd4(query->offset,translation);propertyCopy.offset.mul4(
  query=&propertyCopy;PC+=4;continue;}
         case 9:
 
-            if (query!=&propertyCopy) {propertyCopy.InitializeFields_00dd4a50(query);query=&propertyCopy;}
+            if (query!=&propertyCopy) {propertyCopy.hkpMoppRayBundleVirtualMachine_QueryBundle_OperatorAssign(query);query=&propertyCopy;}
 
             propertyCopy.primitiveBase+=byte1;
 
@@ -1010,7 +1010,7 @@ propertyCopy.offset.setAdd4(query->offset,translation);propertyCopy.offset.mul4(
 
             int rejectUp=(byte1<<8)+splitNode;
 
-            if (query!=&propertyCopy) {propertyCopy.InitializeFields_00dd4a50(query);query=&propertyCopy;}
+            if (query!=&propertyCopy) {propertyCopy.hkpMoppRayBundleVirtualMachine_QueryBundle_OperatorAssign(query);query=&propertyCopy;}
 
             propertyCopy.primitiveBase+=rejectUp;
 
@@ -1022,7 +1022,7 @@ propertyCopy.offset.setAdd4(query->offset,translation);propertyCopy.offset.mul4(
 
             int rejectUp=((((byte1<<8)+splitNode)<<8)+byte3)*256+PC[4];
 
-            if (query!=&propertyCopy) {propertyCopy.InitializeFields_00dd4a50(query);query=&propertyCopy;}
+            if (query!=&propertyCopy) {propertyCopy.hkpMoppRayBundleVirtualMachine_QueryBundle_OperatorAssign(query);query=&propertyCopy;}
 
             propertyCopy.primitiveBase=rejectUp;
 
@@ -1055,7 +1055,7 @@ localState: { // Preserve the changed property while copying shared state.
 
             unsigned int property=propertyCopy.properties[0];
 
-            if(query!=&propertyCopy) {propertyCopy.InitializeFields_00dd4a50(query);query=&propertyCopy;}
+            if(query!=&propertyCopy) {propertyCopy.hkpMoppRayBundleVirtualMachine_QueryBundle_OperatorAssign(query);query=&propertyCopy;}
 
             propertyCopy.properties[0]=property;
 
@@ -1069,11 +1069,11 @@ localState: { // Preserve the changed property while copying shared state.
 
             {
 
-                ErrorStream stream;stream.FUN_00cb1600(messageStorage,512);
+                ErrorStream stream;stream.hkErrStream_Constructor(messageStorage,512);
 
                 stream.ProcessAndReturnValue_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
-int r=DAT_01268360->Report(3,0x1298fedd,(const char*)messageStorage,
+int r=hkSingleton_s_instance_2->Report(3,0x1298fedd,(const char*)messageStorage,
 
                     str_010d7b64,0x346);if(r){if(r&1){__debugbreak();stream.FUN_00cc00e0();}else{__debugbreak();stream.FUN_00cc00e0();}}else{stream.FUN_00cc00e0();}
 

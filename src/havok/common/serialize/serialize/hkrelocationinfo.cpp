@@ -14,18 +14,18 @@ struct S_00e028e0_Alloc
     virtual void unkc();
     virtual void ReturnMemory(void* p, int n);
 };
-struct S_00e028e0_Base
+struct hkCachedHashMap_View23 // src: XBOX_RETAIL_PDB 0x82a79b50 (old: S_00e028e0_Base)
 {
     int unk0;
     int unk4;
     int unk8;
     int unkc;
-    ~S_00e028e0_Base() throw();
+    ~hkCachedHashMap_View23() throw();
 };
-struct S_00e028e0_Obj : S_00e028e0_Base
+struct hkStorageStringMap : hkCachedHashMap_View23 // src: XBOX_RETAIL_PDB 0x82b0a028 (old: S_00e028e0_Obj)
 {
     void hkStorageStringMap_int_struct_hkContainerHeapAllocator_clear() throw();
-    ~S_00e028e0_Obj() throw()
+    ~hkStorageStringMap() throw()
     {
         hkStorageStringMap_int_struct_hkContainerHeapAllocator_clear();
     }
@@ -60,20 +60,21 @@ struct S_00e028e0_16
     int unkc;
 };
 
-struct FUN_00e028e0
+struct hkRelocationInfo_View6 // src: XBOX_RETAIL_PDB 0x82b09ed0 (old: FUN_00e028e0)
 {
     hkArray<S_00e028e0_8> m_a0;
     hkArray<S_00e028e0_16> m_ac;
     hkArray<S_00e028e0_8> m_a18;
     hkArray<S_00e028e0_8> m_a24;
-    S_00e028e0_Obj* m_obj;
-    ~FUN_00e028e0() throw();
+    hkStorageStringMap* m_obj;
+    ~hkRelocationInfo_View6() throw();
 };
 
 // Destructor that deletes the owned m_obj object; the array members are destroyed automatically afterwards.
 // @fnv 0x00e028e0
+// src: XBOX_RETAIL_PDB 0x82b09ed0
 // pdb: hkRelocationInfo::~hkRelocationInfo | hkRelocationInfo.obj | retail, call graph, high
-FUN_00e028e0::~FUN_00e028e0() throw()
+hkRelocationInfo_View6::~hkRelocationInfo_View6() throw()
 {
     delete m_obj;
 }

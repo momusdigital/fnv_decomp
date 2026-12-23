@@ -7,10 +7,10 @@
 extern float DAT_01011d78;
 
 // @fnv 0x00ce0110
-// src: GUESS 0x00ce0110 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829bac88
 // pdb: hkaLookAtIkSolver::cartesianFromSpherical | hkaLookAtIkSolver.obj | retail, object-file run extension, low
 // pdb params: sphericalInCartesianOut
-void __cdecl HkalookatiksolverGsEhscNogsNoehsc_UpdateState_00ce0110(float* v)
+void __cdecl hkaLookAtIkSolver_cartesianFromSpherical(float* v)
 {
     float x = v[0];
     float y = v[1];

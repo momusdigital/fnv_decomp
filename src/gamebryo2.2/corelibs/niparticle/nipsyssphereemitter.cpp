@@ -14,17 +14,17 @@ void NiPSysSphereEmitter::LoadBinary(NiStream& kStream)
     input->m_uiAbsoluteCurrentPos += input->m_pfnRead(input, &m_fEmitterRadius, 4, &size, 1);
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_01202510;
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiPSysSphereEmitter_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b30 (old: g_01202510)
 
 // @fnv 0x00c1fe10
 // src: COMMUNITY 0x00c1fe10
-GlobalObjectO2_00a7b610* __cdecl NiPSysSphereEmitter_GetRTTI()
+NiRTTI_View3* __cdecl NiPSysSphereEmitter_GetRTTI()
 {
-    return &g_01202510;
+    return &NiPSysSphereEmitter_ms_RTTI;
 }
 
-extern int DAT_010bd974;
+extern int NiPSysSphereEmitter_vftable; // src: EXE 0x010bd974 (old: DAT_010bd974)
 // @fnv 0x00c1fff0
 // src: EXE 0x00c1fff0
 // pdb: NiPSysSphereEmitter::CreateObject | NiPSysSphereEmitter.obj | retail, upstream name already matches, high
@@ -34,9 +34,9 @@ BSFadeNode* __cdecl NiPSysSphereEmitter_CreateObject()
     BSFadeNode* p = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x5c));
     if (p)
     {
-        p->FUN_00c31af0();
+        p->NiPSysVolumeEmitter_Constructor();
         *reinterpret_cast<float*>(reinterpret_cast<char*>(p) + 0x58) = 0.0f;
-        *reinterpret_cast<void**>(p) = &DAT_010bd974;
+        *reinterpret_cast<void**>(p) = &NiPSysSphereEmitter_vftable;
         return p;
     }
     return 0;
@@ -47,14 +47,15 @@ struct Holder31750
     void FUN_00c31750();
 };
 void __cdecl _delete(void*, unsigned int);
-struct Holder20020
+struct NiPSysSphereEmitter_View3 // src: XBOX_RETAIL_PDB 0x828798a0 (old: Holder20020)
 {
-    void* FUN_00c20020(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // Calls FUN_00c31750 on this, then deletes this with size 0x5c when bit 0 of f is set, and returns this.
 // @fnv 0x00c20020
+// src: XBOX_RETAIL_PDB 0x828798a0
 // pdb: NiPSysSphereEmitter::`scalar deleting destructor' | NiPSysSphereEmitter.obj | retail, object-file gap fill, high
-void* Holder20020::FUN_00c20020(unsigned int auiFlags)
+void* NiPSysSphereEmitter_View3::ScalarDeletingDestructor(unsigned int auiFlags)
 {
     ((Holder31750*)this)->FUN_00c31750();
     if (auiFlags & 1)
@@ -64,7 +65,7 @@ void* Holder20020::FUN_00c20020(unsigned int auiFlags)
 
 // The shared class does not yet declare this IsEqual override.
 extern "C" bool __cdecl NiPSysVolumeEmitter_IsEqual();
-struct Holder00c1fde0 : NiPSysVolumeEmitter
+struct NiPSysSphereEmitter_View2 : NiPSysVolumeEmitter // src: XBOX_RETAIL_PDB 0x82879508 (old: Holder00c1fde0)
 {
     float m_fCylinderRadius;
     bool __thiscall NiPSysSphereEmitter_IsEqual(void* pkObject);
@@ -74,9 +75,9 @@ struct Holder00c1fde0 : NiPSysVolumeEmitter
 // pdb: NiPSysSphereEmitter::IsEqual | NiPSysSphereEmitter.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool __thiscall Holder00c1fde0::NiPSysSphereEmitter_IsEqual(void* pkObject)
+bool __thiscall NiPSysSphereEmitter_View2::NiPSysSphereEmitter_IsEqual(void* pkObject)
 {
-    Holder00c1fde0* pkDest = (Holder00c1fde0*)pkObject;
+    NiPSysSphereEmitter_View2* pkDest = (NiPSysSphereEmitter_View2*)pkObject;
     if (!reinterpret_cast<bool (__thiscall*)(const NiPSysVolumeEmitter*, NiObject*)>(
             &NiPSysVolumeEmitter_IsEqual)(this, static_cast<NiObject*>(pkObject)))
         return false;
@@ -101,9 +102,9 @@ BSFadeNode* SphereEmitterCloneView::CreateFadeNode(void* pkCloningProcess)
     BSFadeNode* pkObject = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x5c));
     if (pkObject)
     {
-        pkObject->FUN_00c31af0();
+        pkObject->NiPSysVolumeEmitter_Constructor();
         *reinterpret_cast<float*>(reinterpret_cast<char*>(pkObject) + 0x58) = 0.0f;
-        *reinterpret_cast<void**>(pkObject) = &DAT_010bd974;
+        *reinterpret_cast<void**>(pkObject) = &NiPSysSphereEmitter_vftable;
     }
     else
     {
@@ -131,7 +132,7 @@ void NiPSysSphereEmitter::SaveBinary(NiStream& kStream)
     }
 }
 
-struct FUN_00c200c0_Arr
+struct NiTArray_View35 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: FUN_00c200c0_Arr)
 {
     int unk00;
     int unk04;
@@ -139,43 +140,44 @@ struct FUN_00c200c0_Arr
     unsigned short m_usSize;
     unsigned short unk0c;
     unsigned short m_usGrow;
-    void __thiscall FUN_0096ad30(unsigned int n);
+    void __thiscall NiTArray_SetSize_2(unsigned int n);
     void __thiscall FUN_0096ae90(unsigned int n, unsigned int* p);
 };
 
-extern "C" void __stdcall FUN_00c31db0(FUN_00c200c0_Arr* pkStrings);
+extern "C" void __stdcall NiPSysVolumeEmitter_GetViewerStrings(NiTArray_View35* pkStrings);
 extern "C" unsigned int __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
-extern "C" unsigned int __cdecl NiGetViewerString_00a7d550(const void* p, float f);
-extern "C" unsigned int DAT_01202510;
+extern "C" unsigned int __cdecl NiGetViewerString_9(const void* p, float f);
+extern "C" unsigned int NiPSysSphereEmitter_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83091b30 (old: DAT_01202510)
 extern "C" int UNK_01015a9c;
 
-struct Emitter00c200c0
+struct NiPSysSphereEmitter_View // src: XBOX_RETAIL_PDB 0x828799d8 (old: Emitter00c200c0)
 {
     char pad[0x58];
     float m_f58;
-    void __thiscall AppendTwoValues(FUN_00c200c0_Arr* p);
+    void __thiscall GetViewerStrings(NiTArray_View35* p);
 };
 
-// Appends a value derived from DAT_01202510 and a value computed from m_f58 into the array p, growing it when full.
+// Appends a value derived from NiPSysSphereEmitter_ms_RTTI_View and a value computed from m_f58 into the array p, growing it when full.
 // @fnv 0x00c200c0
+// src: XBOX_RETAIL_PDB 0x828799d8
 // pdb: NiPSysSphereEmitter::GetViewerStrings | NiPSysSphereEmitter.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysBoxEmitter::CopyMembers
 // pdb params: pkStrings
-void __thiscall Emitter00c200c0::AppendTwoValues(FUN_00c200c0_Arr* p)
+void __thiscall NiPSysSphereEmitter_View::GetViewerStrings(NiTArray_View35* p)
 {
-    FUN_00c31db0(p);
-    unsigned int uiValue = NiViewerStrings_NiGetViewerString_Title(DAT_01202510);
+    NiPSysVolumeEmitter_GetViewerStrings(p);
+    unsigned int uiValue = NiViewerStrings_NiGetViewerString_Title(NiPSysSphereEmitter_ms_RTTI_View);
     unsigned int n = p->m_usSize;
     if (n >= p->m_usMax)
     {
-        p->FUN_0096ad30(p->m_usGrow + n);
+        p->NiTArray_SetSize_2(p->m_usGrow + n);
     }
     p->FUN_0096ae90(n, &uiValue);
-    uiValue = NiGetViewerString_00a7d550(&UNK_01015a9c, m_f58);
+    uiValue = NiGetViewerString_9(&UNK_01015a9c, m_f58);
     n = p->m_usSize;
     if (n >= p->m_usMax)
     {
-        p->FUN_0096ad30(p->m_usGrow + n);
+        p->NiTArray_SetSize_2(p->m_usGrow + n);
     }
     p->FUN_0096ae90(n, &uiValue);
 }
@@ -206,9 +208,9 @@ struct SphereMatrix3
     SpherePoint3 Multiply(const SpherePoint3& p) const;
 };
 
-struct SphereEmitter00c1fe20 : NiPSysSphereEmitter
+struct NiPSysSphereEmitter_View4 : NiPSysSphereEmitter // src: XBOX_RETAIL_PDB 0x82879578 (old: SphereEmitter00c1fe20)
 {
-    void GenerateSpherePoint(SphereMatrix3& kRotate, SpherePoint3& kPosition, SpherePoint3& kMotionVelocity);
+    void ComputeVolumeInitialPositionAndVelocity(SphereMatrix3& kRotate, SpherePoint3& kPosition, SpherePoint3& kMotionVelocity);
 };
 
 static inline float UnitRandom()
@@ -217,10 +219,11 @@ static inline float UnitRandom()
 }
 
 // @fnv 0x00c1fe20
+// src: XBOX_RETAIL_PDB 0x82879578
 // pdb: NiPSysSphereEmitter::ComputeVolumeInitialPositionAndVelocity | NiPSysSphereEmitter.obj | retail, object-file run extension, low
 // pdb params: kEmitterToPSys, kPosition, kVelocity
 // pdb locals: fTheta, fCosTheta, fSinTheta, fCosPhi, fPhi, fSinPhi, fRadius
-void SphereEmitter00c1fe20::GenerateSpherePoint(SphereMatrix3& kRotate, SpherePoint3& kPosition,
+void NiPSysSphereEmitter_View4::ComputeVolumeInitialPositionAndVelocity(SphereMatrix3& kRotate, SpherePoint3& kPosition,
                                                 SpherePoint3& kMotionVelocity)
 {
     float fRadius = m_fEmitterRadius * UnitRandom();

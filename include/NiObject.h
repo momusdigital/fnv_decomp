@@ -93,9 +93,9 @@ class NiObject : public NiRefObject
 
     void* bhkCharacterProxy_GethkPosition();
     void BSFadeNode_SetLODMultType(int);
-    void FUN_00a5d3d0();
+    void NiRefObject_Destructor();
     void LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt_00528ce0(NiObject*);
-    void FUN_00a809b0(unsigned int);
+    void NiGeometry_PurgeRendererData(unsigned int);
     void NiMeshParticleSystem_PurgeRendererData(unsigned int);
     void BSPSysArrayEmitter_SetupArray();
     void BSPSysArrayEmitter_PostLinkObject(NiStream&);

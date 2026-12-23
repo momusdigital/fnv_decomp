@@ -53,18 +53,18 @@ class LocalPoint3Ext
     AimVector SubtractIntoVector(const AimVector& point) const;
     LocalPoint3Ext SubtractIntoVector(const NiPoint3& point) const;
     NiPoint3* SubtractIntoVector(NiPoint3* output, const NiPoint3& point) const;
-    AimVector FUN_00439e90(const AimVector& point) const;
-    bool FUN_00439090(const AimVector& point) const;
+    AimVector NiPoint3_OperatorAdd(const AimVector& point) const;
+    bool NiPoint3_OperatorNotEquals(const AimVector& point) const;
     float FUN_00457990() const;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     void FUN_006815c0();
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength() const;
     float FUN_00457910();
     LocalPoint3Ext& ComputeValue_0063c8a0(const NiPoint3& point);
     NiPoint3 GetNegatedVector() const;
 };
-extern int DAT_0109cb9c;
-void __fastcall ReleaseStorage_00a5a390(void* p);
+extern int NiCamera_vftable; // src: EXE 0x0109cb9c (old: DAT_0109cb9c)
+void __fastcall NiAVObject_Destructor(void* p);
 struct FUN_00a6fae0_Class
 {
     void __thiscall UpdateFields_00a6fae0();
@@ -142,10 +142,10 @@ class B9F30Geometry
     int unkB4;
     B9F30SkinData* m_pkSkinData;
 };
-class B9F30Property
+class BSShaderProperty_RenderPass // src: XBOX_RETAIL_PDB 0x82237cf0 (old: B9F30Property)
 {
   public:
-    B9F30Property(B9F30Geometry* pkGeometry, int m_iPassId, ...);
+    BSShaderProperty_RenderPass(B9F30Geometry* pkGeometry, int m_iPassId, ...);
 
     static void* operator new(unsigned int uiSize)
     {
@@ -161,7 +161,7 @@ class B9F30Property
     int unk08;
     int unk0C;
 };
-class B9F30Owner
+class WaterShaderProperty_View3 // src: XBOX_RETAIL_PDB 0x82248628 (old: B9F30Owner)
 {
   public:
     int unk000;
@@ -247,9 +247,9 @@ class B9F30Owner
     int unk140;
     int unk144;
     int unk148;
-    B9F30Property* m_pkProperty;
+    BSShaderProperty_RenderPass* m_pkProperty;
 
-    B9F30Property* WaterShaderProperty_GetWaterPass(B9F30Geometry* apGeometry);
+    BSShaderProperty_RenderPass* WaterShaderProperty_GetWaterPass(B9F30Geometry* apGeometry);
 };
 
 struct B006815c0
@@ -261,7 +261,7 @@ struct NiMatrix
 {
     float m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44;
     void* CopyFrom(const void*);
-    NiMatrix ProcessAndReturnValue_004ed140(const NiMatrix&);
+    NiMatrix D3DXMATRIX_OperatorMultiply(const NiMatrix&);
 };
 struct NiMatrixEx : NiMatrix
 {
@@ -307,7 +307,7 @@ void WaterPlaneHost::TESWaterSystem_SetClipPlane(float x, float y, float z, floa
         -reinterpret_cast<LocalPoint3Ext*>(BSShader_GetCameraWorldTranslate())->Dot(NiPoint3(translated.m13, translated.m23, translated.m33));
     NiMatrixEx project;
     project.CopyFrom(BSShaderManager_GetRenderer()->GetOffsetPointer());
-    NiMatrix transform = translated.ProcessAndReturnValue_004ed140(project);
+    NiMatrix transform = translated.D3DXMATRIX_OperatorMultiply(project);
     D3DXMatrixInverse(&inverse, 0, &transform);
     D3DXMatrixTranspose(&transform, &inverse);
     hkVector4 plane, result;

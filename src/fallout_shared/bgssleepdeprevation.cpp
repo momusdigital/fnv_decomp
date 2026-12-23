@@ -253,11 +253,11 @@ void BGSSleepDeprevationStage::CopyFromSleepDeprivationStage(TESForm* apCopy)
 extern "C" int __cdecl memcmp(const void* pvA, const void* pvB, size_t uiSize);
 
 // @fnv 0x00402310
-// src: XBOX_PDB 0x00402310
+// src: XBOX_RETAIL_PDB 0x82263f50 (was XBOX_PDB)
 // pdb: BGSSleepDeprevationStage::Compare | BGSSleepDeprevation.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcompare
-bool BGSSleepDeprevationStage::Compare_00402310(TESForm* apCompare)
+bool BGSSleepDeprevationStage::BGSSleepDeprevationStage_Compare(TESForm* apCompare)
 {
     BGSSleepDeprevationStage* pkOther = dynamic_cast<BGSSleepDeprevationStage*>(apCompare);
     if (!pkOther)

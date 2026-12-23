@@ -55,15 +55,15 @@ public:
     const char* GetNoiseTextureName() const;
     void SetNP(void*);
     void GetNoiseTexture(NiPointer<NiTexture>&);
-    float GetOpacity_00580100();
+    float TESWaterForm_GetAlpha();
     BGSPlaceableWater* GetPlaceableAutoWater();
     BGSPlaceableWater* GetPlaceableLODWater();
     void SaveWaterForm();
-    void Copy_0057fde0(TESForm*);
-    bool Compare_0057ff10(TESForm*);
-    void SaveGame_005806e0(BGSSaveFormBuffer*);
-    void LoadGame_00580730(BGSLoadFormBuffer*);
-    void Revert_005807a0(BGSLoadFormBuffer*);
+    void TESWaterForm_Copy(TESForm*);
+    bool TESWaterForm_Compare(TESForm*);
+    void TESWaterForm_SaveGame(BGSSaveFormBuffer*);
+    void TESWaterForm_LoadGame(BGSLoadFormBuffer*);
+    void TESWaterForm_Revert(BGSLoadFormBuffer*);
 
     bool bNeedUpdate; // src: XBOX_RETAIL_PDB +0x2c (old: m_bNeedsUpdate)
     unsigned char layoutPadding2D[3];

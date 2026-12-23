@@ -6,7 +6,7 @@
 // UpdateSlotStates - recursive tree walk over 3-child state nodes with a float test
 // and a dispatch-table callback.
 
-extern unsigned char DAT_011f3758[];
+extern unsigned char NiAnimationKey_ms_keysizes[]; // src: XBOX_RETAIL_PDB 0x83104d08 (old: DAT_011f3758)
 typedef void(__cdecl* SlotCallback)(float, void**, int*);
 extern SlotCallback DAT_011f3810[];
 
@@ -51,7 +51,7 @@ void __cdecl NiAnimationKey_GuaranteeKeyAtStartAndEnd(int eContent, int eType, v
             pSlot->m14[idx] = pResult;
             pSlot->m20[idx] = iSlotIndex;
             pSlot->m3c[idx] = 0;
-            pSlot->m2c[idx] = DAT_011f3758[iSlotIndex];
+            pSlot->m2c[idx] = NiAnimationKey_ms_keysizes[iSlotIndex];
             i++;
         } while (i < 3);
         return;
@@ -73,7 +73,7 @@ void __cdecl NiAnimationKey_GuaranteeKeyAtStartAndEnd(int eContent, int eType, v
 
 extern MemoryManager _g_memoryManager;
 
-struct Inner_00a6db50
+struct NiQuaternion_View // src: XBOX_RETAIL_PDB 0x82bfead8 (old: Inner_00a6db50)
 {
     void Set(float, float, float, float);
 };
@@ -92,8 +92,8 @@ struct RefSlotState
 typedef void* (*AllocCallback)(int count);
 typedef void (*CopyCallback)(void* dst, void* src);
 
-extern AllocCallback DAT_011f3930[];
-extern CopyCallback DAT_011f39c0[];
+extern AllocCallback NiAnimationKey_ms_arrays[]; // src: XBOX_RETAIL_PDB 0x83104ee0 (confidence: medium) (old: DAT_011f3930)
+extern CopyCallback NiAnimationKey_ms_copies[]; // src: XBOX_RETAIL_PDB 0x83104f70 (confidence: medium) (old: DAT_011f39c0)
 
 // @fnv 0x00a3d630
 // src: XBOX_PDB 0x00a3d630
@@ -124,7 +124,7 @@ void NiAnimationKey_CopySequence(int eContent, int eType, void* pkOrigKeys, int 
         {
             ref->refCount = 1;
             pNewState = &ref->state;
-            ((Inner_00a6db50*)&pNewState->unk04)->Set(0.0f, 0.0f, 0.0f, 0.0f);
+            ((NiQuaternion_View*)&pNewState->unk04)->Set(0.0f, 0.0f, 0.0f, 0.0f);
             pNewState->m14[0] = 0;
             pNewState->m14[1] = 0;
             pNewState->m14[2] = 0;
@@ -156,7 +156,7 @@ void NiAnimationKey_CopySequence(int eContent, int eType, void* pkOrigKeys, int 
 
     unsigned int idx = eContent * 6 + eType;
     *uiNewNumKeys = 0;
-    unsigned char stride = DAT_011f3758[idx];
+    unsigned char stride = NiAnimationKey_ms_keysizes[idx];
     unsigned int i;
     for (i = 0; i < (unsigned int)uiOrigNumKeys; ++i)
     {
@@ -171,9 +171,9 @@ void NiAnimationKey_CopySequence(int eContent, int eType, void* pkOrigKeys, int 
 
     if (*uiNewNumKeys != 0)
     {
-        AllocCallback alloc_func = DAT_011f3930[idx];
+        AllocCallback alloc_func = NiAnimationKey_ms_arrays[idx];
         *pkNewKeys = alloc_func(*uiNewNumKeys);
-        CopyCallback copy_func = DAT_011f39c0[idx];
+        CopyCallback copy_func = NiAnimationKey_ms_copies[idx];
         for (i = 0, *uiNewNumKeys = 0; i < (unsigned int)uiOrigNumKeys; ++i)
         {
             char* src = (char*)pkOrigKeys + i * stride;

@@ -50,10 +50,10 @@ int __thiscall NavMeshSearchMaxCost::GetField2048()
 }
 
 // @fnv 0x006abb60
-// src: XBOX_PDB 0x006abb60
+// src: XBOX_DEBUG_PDB 0x82906e38 (was XBOX_PDB)
 // pdb: NavMeshSearchMaxCost::IsGoalNode | NavMeshSearchMaxCost.obj | debug, vtable slot, medium
 // pdb params: apNode
-bool __thiscall NavMeshSearchMaxCost::IsGoalNode_006abb60(const SearchNode* apNode)
+bool __thiscall NavMeshSearchMaxCost::NavMeshSearchMaxCost_IsGoalNode(const SearchNode* apNode)
 {
     if (!hasGoal)
         return false;
@@ -67,7 +67,7 @@ struct ScrapHeapBuffer
     void* Allocate(unsigned int, unsigned int);
 };
 extern unsigned int DAT_010a2720;
-struct FUN_006abcb0_shell
+struct BSScrapArray_View61 // src: XBOX_DEBUG_PDB 0x82907030 (confidence: medium) (old: FUN_006abcb0_shell)
 {
     char _pad[16];
     ScrapHeapBuffer* heap;
@@ -79,7 +79,7 @@ struct FUN_006abcb0_shell
 // pdb: BSScrapArray<NavMeshSearchNode,1024>::_Allocate | NavMeshSearchMaxCost.obj | debug, vtable slot, medium
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
-void* __thiscall FUN_006abcb0_shell::BSScrapArray_NavMeshSearchNode_1024_Allocate(unsigned int auiCount)
+void* __thiscall BSScrapArray_View61::BSScrapArray_NavMeshSearchNode_1024_Allocate(unsigned int auiCount)
 {
     void* tmp;
     tmp = heap->Allocate(auiCount * 0x14, DAT_010a2720);
@@ -99,7 +99,7 @@ struct NavmeshsearchmaxcostOffset08View
 };
 extern unsigned int DAT_010a2720;
 void* __cdecl __memcpy(void*, const void*, unsigned int);
-struct FUN_006abce0_shell
+struct BSScrapArray_View62 // src: XBOX_RETAIL_PDB 0x824a0d30 (old: FUN_006abce0_shell)
 {
     char _pad[0x10];
     ScrapHeapBuffer* heap;
@@ -111,7 +111,7 @@ struct FUN_006abce0_shell
 // pdb: BSScrapArray<NavMeshSearchNode,1024>::_Reallocate | NavMeshSearchMaxCost.obj | retail, vtable slot, high
 // pdb params: apBuffer, aiNewSizeInItem
 // pdb locals: pnewBuffer
-void* __thiscall FUN_006abce0_shell::BSScrapArray_NavMeshSearchNode_1024_Reallocate(void* apBuffer, unsigned int aiNewSizeInItem)
+void* __thiscall BSScrapArray_View62::BSScrapArray_NavMeshSearchNode_1024_Reallocate(void* apBuffer, unsigned int aiNewSizeInItem)
 {
     void* dst = heap->Allocate(aiNewSizeInItem * 0x14, DAT_010a2720);
     __memcpy(dst, apBuffer, ((NavmeshsearchmaxcostOffset08View*)this)->GetFlags() * 0x14);
@@ -122,7 +122,7 @@ void* __thiscall FUN_006abce0_shell::BSScrapArray_NavMeshSearchNode_1024_Realloc
 
 extern int DAT_0106b8c8;
 
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void __thiscall Clear(bool);
 };
@@ -139,11 +139,11 @@ struct FUN_006abdc0_shell
 void __thiscall FUN_006abdc0_shell::ResetVirtualTableAndClear_006abdc0()
 {
     p = &DAT_0106b8c8;
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 
 namespace fnv_006abde0 {
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void __thiscall Clear(bool);
 };
@@ -151,81 +151,84 @@ struct FUN_006abdc0
 {
     virtual ~FUN_006abdc0();
 };
-struct FUN_006abde0 : FUN_006abdc0
+struct BSScrapArray_View63 : FUN_006abdc0 // src: XBOX_RETAIL_PDB 0x824a0d98 (old: FUN_006abde0)
 {
-    virtual ~FUN_006abde0();
+    virtual ~BSScrapArray_View63();
 };
 // Destructor that calls Clear(true) on the object at this address.
 // @fnv 0x006abde0
+// src: XBOX_RETAIL_PDB 0x824a0d98
 // pdb: BSScrapArray<NavMeshSearchLink,1024>::~BSScrapArray<NavMeshSearchLink,1024> | NavMeshSearchMaxCost.obj | retail, call graph, medium
-FUN_006abde0::~FUN_006abde0()
+BSScrapArray_View63::~BSScrapArray_View63()
 {
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 }  // namespace fnv_006abde0
 
 namespace fnv_006abc30 {
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void __thiscall Clear(bool);
 };
-extern void* DAT_0106b8a0;
+extern void* BSSimpleArray_vftable_39; // src: EXE 0x0106b8a0 (old: DAT_0106b8a0)
 
-struct FUN_006abc30_shell
+struct BSSimpleArray_View290 // src: XBOX_DEBUG_PDB 0x82906f40 (confidence: medium) (old: FUN_006abc30_shell)
 {
-    void __thiscall SetVtableAndProcessState_006abc30();
+    void __thiscall BSSimpleArray_Destructor_16();
 };
 
 // @fnv 0x006abc30
-// src: GUESS 0x006abc30 (confidence: low)
-void __thiscall FUN_006abc30_shell::SetVtableAndProcessState_006abc30()
+// src: XBOX_DEBUG_PDB 0x82906f40 (confidence: medium)
+void __thiscall BSSimpleArray_View290::BSSimpleArray_Destructor_16()
 {
-    *(void**)this = &DAT_0106b8a0;
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    *(void**)this = &BSSimpleArray_vftable_39;
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 }  // namespace fnv_006abc30
 
-struct FUN_006abc30_Class
+struct BSSimpleArray_View289 // src: XBOX_DEBUG_PDB 0x82906f40 (confidence: medium) (old: FUN_006abc30_Class)
 {
-    virtual ~FUN_006abc30_Class();
+    virtual ~BSSimpleArray_View289();
 };
-struct FUN_006abc50 : FUN_006abc30_Class
+struct BSScrapArray_View60 : BSSimpleArray_View289 // src: XBOX_RETAIL_PDB 0x824a0cb8 (old: FUN_006abc50)
 {
-    ~FUN_006abc50();
+    ~BSScrapArray_View60();
 };
 // @fnv 0x006abc50
+// src: XBOX_RETAIL_PDB 0x824a0cb8
 // pdb: BSScrapArray<NavMeshSearchNode,1024>::~BSScrapArray<NavMeshSearchNode,1024> | NavMeshSearchMaxCost.obj | retail, call graph, medium
-FUN_006abc50::~FUN_006abc50()
+BSScrapArray_View60::~BSScrapArray_View60()
 {
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 
-struct FUN_006abf60
+struct BSSimpleArray_View293 // src: XBOX_DEBUG_PDB 0x82907508 (old: FUN_006abf60)
 {
-    virtual ~FUN_006abf60();
-    FUN_006abf60();
+    virtual ~BSSimpleArray_View293();
+    BSSimpleArray_View293();
     int unk04;
     int unk08;
     int unk0c;
 };
-struct FUN_00aa42e0_shell
+struct MemoryManager_View42 // src: XBOX_RETAIL_PDB 0x8220af80 (old: FUN_00aa42e0_shell)
 {
-    void* __thiscall FUN_00aa42e0();
+    void* __thiscall MemoryManager_GetThreadScrapHeap();
 };
-FUN_00aa42e0_shell* __cdecl MemoryManager_Instance();
-struct FUN_006abbb0 : FUN_006abf60
+MemoryManager_View42* __cdecl MemoryManager_Instance();
+struct BSScrapArray_View : BSSimpleArray_View293 // src: XBOX_RETAIL_PDB 0x824a0fc0 (old: FUN_006abbb0)
 {
     void* unk10;
-    FUN_006abbb0();
-    virtual ~FUN_006abbb0();
+    BSScrapArray_View();
+    virtual ~BSScrapArray_View();
     void __thiscall BSSimpleArray_WeaponData_1024_InitialSetup(int, int);
 };
-// Initializes unk10 from FUN_00401020()->FUN_00aa42e0() and calls FUN_009a3d00(0, 0).
+// Initializes unk10 from FUN_00401020()->MemoryManager_GetThreadScrapHeap() and calls FUN_009a3d00(0, 0).
 // @fnv 0x006abbb0
+// src: XBOX_RETAIL_PDB 0x824a0fc0
 // pdb: BSScrapArray<NavMeshSearchNode,1024>::BSScrapArray<NavMeshSearchNode,1024> | NavMeshSearchMaxCost.obj | debug, call graph, medium
-FUN_006abbb0::FUN_006abbb0()
+BSScrapArray_View::BSScrapArray_View()
 {
-    unk10 = MemoryManager_Instance()->FUN_00aa42e0();
+    unk10 = MemoryManager_Instance()->MemoryManager_GetThreadScrapHeap();
     BSSimpleArray_WeaponData_1024_InitialSetup(0, 0);
 }
 
@@ -234,7 +237,7 @@ void* __cdecl MemoryManager_Instance();
 
 struct NavMeshSearchHeapObj
 {
-    void* FUN_00aa42e0();
+    void* MemoryManager_GetThreadScrapHeap();
 };
 
 struct NavMeshSearchGraphBase
@@ -247,19 +250,20 @@ struct NavMeshSearchGraphBase
     int m_0c;
 };
 
-struct FUN_006abd40 : NavMeshSearchGraphBase
+struct BSScrapArray_View17 : NavMeshSearchGraphBase // src: XBOX_DEBUG_PDB 0x82907138 (old: FUN_006abd40)
 {
     void* m_10;
 
-    FUN_006abd40();
+    BSScrapArray_View17();
     void BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(unsigned int a, unsigned int b);
 };
 
 // @fnv 0x006abd40
+// src: XBOX_DEBUG_PDB 0x82907138
 // pdb: BSScrapArray<NavMeshSearchLink,1024>::BSScrapArray<NavMeshSearchLink,1024> | NavMeshSearchMaxCost.obj | debug, call graph, high
-FUN_006abd40::FUN_006abd40()
+BSScrapArray_View17::BSScrapArray_View17()
 {
-    m_10 = ((NavMeshSearchHeapObj*)MemoryManager_Instance())->FUN_00aa42e0();
+    m_10 = ((NavMeshSearchHeapObj*)MemoryManager_Instance())->MemoryManager_GetThreadScrapHeap();
     BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(0, 0);
 }
 }  // namespace fnv_006abd40
@@ -284,16 +288,16 @@ bool NavMeshSearchMaxCost::StartSearch(int aiSearchType, NavMeshSearchLocation* 
     apInfos->Clear(false);
     apAltInfos->Clear(false);
     AStarSearch_NavMeshSearchNode_NavMeshSearchLink_ClearSearchData();
-    if (!apGoal->PathingLocation_QUnused() && apGoal->FUN_006dd6f0(false))
+    if (!apGoal->PathingLocation_QUnused() && apGoal->PathingLocation_ResolveNavMeshInfo(false))
     {
         NavMeshPtr spGoalNavMesh;
         unsigned short m_usTriangleID;
-        if (apGoal->FUN_006dd640(&spGoalNavMesh, &m_usTriangleID))
+        if (apGoal->PathingLocation_GetNavMeshAndTriangle(&spGoalNavMesh, &m_usTriangleID))
         {
             (*(NavMeshSearchLocation*)&GoalNode).m_pLocationNavMesh = spGoalNavMesh;
             (*(NavMeshSearchLocation*)&GoalNode).m_usTriangleID = m_usTriangleID;
             float kGoalPos[3];
-            (*(NavMeshSearchLocation*)&GoalNode).m_pLocationNavMesh->FUN_00558220((NiPoint3*)kGoalPos, (*(NavMeshSearchLocation*)&GoalNode).m_usTriangleID);
+            (*(NavMeshSearchLocation*)&GoalNode).m_pLocationNavMesh->NavMesh_GetCenter((NiPoint3*)kGoalPos, (*(NavMeshSearchLocation*)&GoalNode).m_usTriangleID);
             (*(NavMeshSearchLocation*)&GoalNode).kPosition.x = kGoalPos[0];
             (*(NavMeshSearchLocation*)&GoalNode).kPosition.y = kGoalPos[1];
             (*(NavMeshSearchLocation*)&GoalNode).kPosition.z = kGoalPos[2];
@@ -303,10 +307,10 @@ bool NavMeshSearchMaxCost::StartSearch(int aiSearchType, NavMeshSearchLocation* 
     {
         float kStartPos[3];
         float kTmpGoalPos[3];
-        FUN_006a7c90(GetKeyForNode_006a94f0(apStart->m_pLocationNavMesh, apStart->m_usTriangleID), apStart,
+        AStarSearch_AddStartNode(NavMeshSearchFlee_GetKeyForNode(apStart->m_pLocationNavMesh, apStart->m_usTriangleID), apStart,
                      (*(*(NavMeshSearchLocation*)&StartNode).FastNavMeshTriLocation_GetLocation((NiPoint3*)kStartPos) - *(*(NavMeshSearchLocation*)&GoalNode).FastNavMeshTriLocation_GetLocation((NiPoint3*)kTmpGoalPos)).Length());
     }
-    bool bFoundPath = FUN_006a7d60(apInfos, apAltInfos, false);
+    bool bFoundPath = AStarSearch_Search(apInfos, apAltInfos, false);
     return bFoundPath;
 }
 
@@ -384,7 +388,7 @@ struct EdgeExtraInfo
 // NavMeshTriangleView: unit-local view (declares only what 0x006ab8e0 calls), not the shared NavMeshTriangle; renamed so no local type keeps the shared name
 struct NavMeshTriangleView
 {
-    bool FUN_00691140(unsigned int);
+    bool NavMeshTriangle_GetFlag(unsigned int);
 };
 }  // namespace fnv_006ab8e0
 
@@ -402,7 +406,7 @@ struct NavMeshAStarNode
 namespace fnv_006ab8e0 {
 struct DoorBase
 {
-    bool FUN_00518000();
+    bool TESObjectDOOR_IsMinimalUse();
 };
 struct Door
 {
@@ -433,11 +437,11 @@ bool NavMeshSearchMaxCost::ExpandNeighborNodes(NavMeshTriangleReference* apNode,
             fnv_006ab8e0::EdgeExtraInfo* edge = (fnv_006ab8e0::EdgeExtraInfo*)reinterpret_cast<NavMeshAStarNode*>(apNode)->location.m_pLocationNavMesh->GetEdgeExtraInfo(reinterpret_cast<NavMeshAStarNode*>(apNode)->location.m_usTriangleID, i);
             if (edge && edge->type == 1)
                 continue;
-            NiPoint3 center = mesh->FUN_00558220(triangle);
+            NiPoint3 center = mesh->NavMesh_GetCenter(triangle);
             float cost = (center - reinterpret_cast<NavMeshAStarNode*>(apNode)->location.FastNavMeshTriLocation_GetLocation()).NiPoint3_XYLength() + reinterpret_cast<NavMeshAStarNode*>(apNode)->cost;
             if (cost > fMaxDist)
                 continue;
-            if (((fnv_006ab8e0::NavMeshTriangleView*)mesh->FUN_005582f0(triangle))->FUN_00691140(0x1000))
+            if (((fnv_006ab8e0::NavMeshTriangleView*)mesh->NavMesh_GetTriangle(triangle))->NavMeshTriangle_GetFlag(0x1000))
             {
                 if (((PathingRequest*)unk2058)->FUN_0073cb80())
                 {
@@ -445,7 +449,7 @@ bool NavMeshSearchMaxCost::ExpandNeighborNodes(NavMeshTriangleReference* apNode,
                 }
                 else
                 {
-                    unsigned int door = *mesh->FUN_00699af0(triangle);
+                    unsigned int door = *mesh->NavMesh_RemoveObstacle(triangle);
                     Door* doorId = TESForm_GetFormByNumericID(door);
                     if (doorId)
                     {
@@ -456,14 +460,14 @@ bool NavMeshSearchMaxCost::ExpandNeighborNodes(NavMeshTriangleReference* apNode,
                             actor = ((PathingRequest*)unk2058)->GetActorLockData();
                             if (!lock.CanUnlockDoor(actor, reinterpret_cast<TESObjectREFR*>(doorId), unlocked))
                                 continue;
-                            if (doorId->BGSSaveFormBuffer_GetForm()->FUN_00518000())
+                            if (doorId->BGSSaveFormBuffer_GetForm()->TESObjectDOOR_IsMinimalUse())
                                 continue;
                         }
                     }
                 }
             }
             NavMeshTriangleReference* nodeA;
-            switch (FUN_006a7e00(GetKeyForNode_006a94f0(mesh, triangle), cost, &nodeA))
+            switch (AStarSearch_GetOrCreateAStarNode(NavMeshSearchFlee_GetKeyForNode(mesh, triangle), cost, &nodeA))
             {
             case 0:
                 SetNodeData(nodeA, mesh, triangle);
@@ -478,7 +482,7 @@ bool NavMeshSearchMaxCost::ExpandNeighborNodes(NavMeshTriangleReference* apNode,
     }
     return true;
 }
-// This cleanup entry calls FUN_006a6b00 rather than the shared base destructor.
+// This cleanup entry calls NavMeshSearch_Destructor rather than the shared base destructor.
 
 // @fnv 0x006ab480
 // src: XBOX_DEBUG_PDB 0x006ab480
@@ -486,5 +490,5 @@ bool NavMeshSearchMaxCost::ExpandNeighborNodes(NavMeshTriangleReference* apNode,
 void NavMeshSearchMaxCost::NavMeshSearchMaxCost_dtor()
 {
     *(void* const**)this = NavMeshSearchMaxCost_vftable;
-    FUN_006a6b00();
+    NavMeshSearch_Destructor();
 }

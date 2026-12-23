@@ -3,27 +3,27 @@
 
 #include "../../../../../../include/hkMemoryRouter.h"
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
-struct FUN_00d06f70_s
+struct hkStatisticsCollector_View3 // src: XBOX_RETAIL_PDB 0x829e5120 (old: FUN_00d06f70_s)
 {
     int* p;
     int x;
     int y;
-    void InitializeFields_00d06f70();
+    void hkStatisticsCollector_Destructor();
 };
 
 // @fnv 0x00d06f70
-// src: GUESS 0x00d06f70 (confidence: low)
-void FUN_00d06f70_s::InitializeFields_00d06f70()
+// src: XBOX_RETAIL_PDB 0x829e5120
+void hkStatisticsCollector_View3::hkStatisticsCollector_Destructor()
 {
     y = 0;
-    p = &DAT_0102e388;
+    p = &hkBaseObject_vftable;
 }
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
 
-struct FUN_00d06fb0_cls
+struct hkStatisticsCollector_View4 // src: XBOX_RETAIL_PDB 0x829e51a0 (old: FUN_00d06fb0_cls)
 {
     virtual void v00();
     virtual void v04();
@@ -40,7 +40,7 @@ struct FUN_00d06fb0_cls
 // src: XBOX_RETAIL_PDB 0x00d06fb0
 // pdb: hkStatisticsCollector::addNormalChunk | hkStatisticsCollector.obj | retail, call graph, high
 // pdb params: name, p, size, allocated
-void FUN_00d06fb0_cls::hkStatisticsCollector_addNormalChunk(void* name, void* p, int size, int allocated)
+void hkStatisticsCollector_View4::hkStatisticsCollector_addNormalChunk(void* name, void* p, int size, int allocated)
 {
     int iMode = allocated;
     if (size > 0 && iMode == 0)
@@ -263,12 +263,12 @@ void S_00d06dd0_Obj::DispatchIfNotFlagged(int a, unsigned int flags)
 }  // namespace fnv_00d06dd0
 
 namespace fnv_00d06e10 {
-struct FUN_00d06e10_src
+struct hkClass_View12 // src: XBOX_RETAIL_PDB 0x82a30288 (confidence: medium) (old: FUN_00d06e10_src)
 {
     int Read();
 };
 
-class FUN_00d06e10_cls
+class hkStatisticsCollector_View // src: XBOX_RETAIL_PDB 0x829e5368 (old: FUN_00d06e10_cls)
 {
   public:
     virtual void v00();
@@ -286,11 +286,11 @@ class FUN_00d06e10_cls
 // src: HAVOK_LIB 0x00d06e10
 // pdb: hkStatisticsCollector::addObjectMemory | hkStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: cls, obj, flags
-void FUN_00d06e10_cls::hkStatisticsCollector_addObjectMemory(int cls, int obj, unsigned char flags)
+void hkStatisticsCollector_View::hkStatisticsCollector_addObjectMemory(int cls, int obj, unsigned char flags)
 {
     if ((flags & 1) == 0)
     {
-        int len = ((FUN_00d06e10_src*)cls)->Read();
+        int len = ((hkClass_View12*)cls)->Read();
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
         int hash = holder->m_heap->getAllocatedSize((const void*)obj, len);
         Emit(0, 0, (const char*)obj, len, hash);
@@ -309,10 +309,10 @@ class D06F50ReferencedObject
     short m_sReferenceCount;
 };
 
-class FUN_00d06f50 : public D06F50ReferencedObject
+class hkStatisticsCollector_View2 : public D06F50ReferencedObject // src: EXE 0x010cce98 (old: FUN_00d06f50)
 {
   public:
-    FUN_00d06f50(void* owner);
+    hkStatisticsCollector_View2(void* owner);
     virtual void unk00();
 
     int unk08;
@@ -321,7 +321,8 @@ class FUN_00d06f50 : public D06F50ReferencedObject
 };
 
 // @fnv 0x00d06f50
-FUN_00d06f50::FUN_00d06f50(void* owner) : m_pOwnerObject(owner), m_flag(false)
+// src: XBOX_RETAIL_PDB 0x829e50f8
+hkStatisticsCollector_View2::hkStatisticsCollector_View2(void* owner) : m_pOwnerObject(owner), m_flag(false)
 {}
 
 namespace fnv_00d06f80 {
@@ -344,7 +345,7 @@ extern "C" int __cdecl hkStatisticsCollector_getAllocatedSize(const char* p, int
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(int p, int size);
 
-struct FUN_00d06ff0_cls
+struct hkStatisticsCollector_View5 // src: XBOX_RETAIL_PDB 0x829e5210 (old: FUN_00d06ff0_cls)
 {
     virtual void v00();
     virtual void v04();
@@ -361,7 +362,7 @@ struct FUN_00d06ff0_cls
 // src: HAVOK_LIB 0x00d06ff0
 // pdb: hkStatisticsCollector::addObjectChunk | hkStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: name, p, size, allocated
-void FUN_00d06ff0_cls::hkStatisticsCollector_addObjectChunk(int name, int p, int size, int allocated)
+void hkStatisticsCollector_View5::hkStatisticsCollector_addObjectChunk(int name, int p, int size, int allocated)
 {
     int iResult = allocated;
     if (size > 0 && allocated == 0)

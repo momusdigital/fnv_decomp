@@ -11,12 +11,12 @@ namespace PackagePathing {
 struct List;
 struct Cell
 {
-    bool FUN_00425fd0();
+    bool TESObjectCELL_GetInterior();
 };
 struct Package
 {
     virtual void PackageTypeAnchor();
-    int FUN_0041ca90();
+    int TESPackage_GetPackType();
     void SpectatorPackage_CopyThreatInfoList(List*);
     bool SpectatorPackage_IsComplete();
     NiPoint3 SpectatorPackage_GetEventCenter();
@@ -24,7 +24,7 @@ struct Package
     void SpectatorPackage_LookAtCombatants(Actor*, int);
     void SpectatorPackage_MakeCombatComment(Actor*, int);
     unsigned int FUN_004fb070();
-    void SetWaterForm(unsigned int);
+    void CombatController_SetCombatGroup(unsigned int);
     float BGSProjectile_GetMuzzleFlashDuration();
     int SpectatorPackage_CreateAvoidNodeArray();
     void AddAvoidedRef(void*);
@@ -151,20 +151,20 @@ struct Request
     void SetPathingLocation(const Location&);
     void PathingRequestHide_SetMinHideDistance(float);
     void FUN_006d3b00(float);
-    void FUN_006d61e0(int);
+    void PathingRequest_SetAvoidNodeArray(int);
 };
 
 struct System
 {
     bool Actor_CheckAttackDisarm(Actor*, int);
 };
-extern System* DAT_011f1958;
-extern Setting DAT_011cd814, DAT_011cddb8, DAT_011cd990, DAT_011cdfe4;
+extern System* pCombatManager; // src: XBOX_RETAIL_PDB 0x8308a408 (old: DAT_011f1958)
+extern Setting DAT_011cd814, fAIInteriorSpectatorDetection, fAIExteriorSpectatorDistance, DAT_011cdfe4; // src: XBOX_RETAIL_PDB 0x83015758 (old: DAT_011cddb8)
 struct Timer
 {
     unsigned int FUN_00825c00();
 };
-extern Timer DAT_011f6394;
+extern Timer appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
 extern float DAT_01012054, DAT_0101e6ec;
 extern double DAT_0102e430, DAT_010240c0;
 
@@ -184,11 +184,11 @@ void Actor::HighProcess_ProcessObserveCombat(Actor* apActor)
     PackagePathing::Package* current =
         reinterpret_cast<CurrentPackageCall>((*reinterpret_cast<void***>(this))[0x27c / 4])(this);
     PackagePathing::Package* package = 0;
-    if (current && current->FUN_0041ca90() == 24)
+    if (current && current->TESPackage_GetPackType() == 24)
         package = current;
     if (!package)
         return;
-    if (DAT_011f1958->Actor_CheckAttackDisarm(apActor, 0) || apActor->GetActorValue(static_cast<ActorValue::Index>(1)) <= 0)
+    if (pCombatManager->Actor_CheckAttackDisarm(apActor, 0) || apActor->GetActorValue(static_cast<ActorValue::Index>(1)) <= 0)
     {
         List targetsSlot0;
         package->SpectatorPackage_CopyThreatInfoList(&targetsSlot0);
@@ -198,7 +198,7 @@ void Actor::HighProcess_ProcessObserveCombat(Actor* apActor)
             apActor->Actor_EndInterruptPackage(0);
             reinterpret_cast<StartCall>((*reinterpret_cast<void***>(apActor))[0x410 / 4])(
                 apActor, *targetsSlot0.BSSimpleArray_NiAVObject_1024_GetAt(0), 1, 1, 1, 0, 0, DAT_01012054, DAT_01012054);
-            ::FleePackage* following = dynamic_cast< ::FleePackage*>(reinterpret_cast<TESPackage*>(apActor->FUN_009344a0()));
+            ::FleePackage* following = dynamic_cast< ::FleePackage*>(reinterpret_cast<TESPackage*>(apActor->MobileObject_GetCurrentPackage()));
             if (following)
             {
                 for (int index = 0; index < count; index++)
@@ -220,29 +220,29 @@ void Actor::HighProcess_ProcessObserveCombat(Actor* apActor)
     float distanceSlot14 = apActor->GetLightLevelAtPoint(pointSlot13);
     Cell* cell = reinterpret_cast<Cell*>(apActor->FUN_008d6f30());
     bool nearSlot19 = false;
-    if (cell && cell->FUN_00425fd0())
+    if (cell && cell->TESObjectCELL_GetInterior())
     {
-        nearDistanceSlot10 = *DAT_011cd814.Setting_Float_00403e20();
-        farDistanceSlot35 = *DAT_011cddb8.Setting_Float_00403e20();
+        nearDistanceSlot10 = *DAT_011cd814.Setting_Float_2();
+        farDistanceSlot35 = *fAIInteriorSpectatorDetection.Setting_Float_2();
         if (distanceSlot14 < nearDistanceSlot10)
             nearSlot19 = true;
     }
     else
     {
-        nearDistanceSlot10 = *DAT_011cd990.Setting_Float_00403e20();
-        farDistanceSlot35 = *DAT_011cdfe4.Setting_Float_00403e20();
+        nearDistanceSlot10 = *fAIExteriorSpectatorDistance.Setting_Float_2();
+        farDistanceSlot35 = *DAT_011cdfe4.Setting_Float_2();
         if (distanceSlot14 < farDistanceSlot35)
             nearSlot19 = true;
     }
     package->SpectatorPackage_Update(apActor);
-    if (apActor->FUN_008b3bb0())
+    if (apActor->Actor_IsPathingComplete())
     {
         package->SpectatorPackage_LookAtCombatants(apActor, 1);
         package->SpectatorPackage_MakeCombatComment(apActor, 1);
-        unsigned int time = DAT_011f6394.FUN_00825c00();
+        unsigned int time = appTimer.FUN_00825c00();
         if (time > package->FUN_004fb070() + 1500)
         {
-            package->SetWaterForm(time);
+            package->CombatController_SetCombatGroup(time);
             NiPoint3 oldSlot17Slot17 = *reinterpret_cast<const NiPoint3*>(static_cast<const Actor*>(apActor)->GetPos());
             PackagePathing::Request requestSlot13;
             requestSlot13.PathingRequest_SetOrigin(apActor);
@@ -252,7 +252,7 @@ void Actor::HighProcess_ProcessObserveCombat(Actor* apActor)
             requestSlot13.PathingRequestHide_SetMinHideDistance(package->BGSProjectile_GetMuzzleFlashDuration() + DAT_0102e430);
             requestSlot13.FUN_006d3b00(DAT_0101e6ec);
             int mode = package->SpectatorPackage_CreateAvoidNodeArray();
-            requestSlot13.FUN_006d61e0(mode);
+            requestSlot13.PathingRequest_SetAvoidNodeArray(mode);
             if (!apActor->Actor_SetPathfindingFlee(reinterpret_cast<PathingRequest*>(&requestSlot13)))
                 return;
             if (apActor->GetBlocked())

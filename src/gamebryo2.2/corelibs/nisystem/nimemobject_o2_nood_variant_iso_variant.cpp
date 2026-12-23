@@ -7,5 +7,5 @@
 // src: COMMUNITY 0x00a5c230
 void* __cdecl NiObjectNET_GetRTTI()
 {
-    return static_cast<void*>(&DAT_011f4304[0]);
+    return static_cast<void*>(&NiObjectNET_ms_RTTI[0]);
 }

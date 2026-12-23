@@ -33,7 +33,7 @@ struct SpawnedBase
     {}
 };
 
-struct FUN_00e022d0_cls : SpawnedBase
+struct hkxMaterialEffect_View : SpawnedBase // src: XBOX_RETAIL_PDB 0x82b09758 (old: FUN_00e022d0_cls)
 {
     unsigned short m_uSize;
     unsigned short m_u06;
@@ -42,13 +42,14 @@ struct FUN_00e022d0_cls : SpawnedBase
     int m_i14;
     unsigned int m_uiObjectFlags;
 
-    FUN_00e022d0_cls* FUN_00e022d0(unsigned char acFlags);
+    hkxMaterialEffect_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // Frees the data array via the audio allocator, resets the members, destroys the base and optionally frees the object itself.
 // @fnv 0x00e022d0
+// src: XBOX_RETAIL_PDB 0x82b09758
 // pdb: hkxMaterialEffect::`scalar deleting destructor' | hkxMaterialEffectClass.obj | retail, vtable slot, high
-FUN_00e022d0_cls* FUN_00e022d0_cls::FUN_00e022d0(unsigned char acFlags)
+hkxMaterialEffect_View* hkxMaterialEffect_View::ScalarDeletingDestructor(unsigned char acFlags)
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);

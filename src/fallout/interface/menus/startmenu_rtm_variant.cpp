@@ -42,15 +42,15 @@ struct MainMenuWorldAccess
 int __cdecl GetMediaLocationController();
 typedef int (__thiscall* PlayerMediaAccessor)(PlayerCharacter*);
 class TES;
-void __cdecl PlayAudioMedia(int, const char*, unsigned int, bool, bool, float, unsigned int);
-void __cdecl FUN_008304c0();
+void __cdecl FalloutAudioMedia_MediaOpen(int, const char*, unsigned int, bool, bool, float, unsigned int);
+void __cdecl FalloutAudioMedia_MediaPlay();
 void __cdecl Interface_HideMenus();
 void __cdecl Interface_CloseAllSupportMenus(int);
 void __cdecl FalloutAudio_SetMainMenuMusic(bool);
 void __cdecl FalloutAudioMedia_MediaClear();
 BGSSaveLoadUI_startmenu_rtm_variant* __cdecl XGamerProfile_Instance();
-extern StartMenu* DAT_011daac0;
-extern bool DAT_011daacd;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern bool StartMenu_bRestartingGame; // src: XBOX_RETAIL_PDB 0x830734f5 (old: DAT_011daacd)
 extern OSGlobals* g_osGlobals;
 extern TES* g_TES;
 extern PlayerCharacter* g_thePlayer;
@@ -62,7 +62,7 @@ extern PlayerCharacter* g_thePlayer;
 void StartMenu_ChooseMainMenu()
 {
     char acMusicPath[64];
-    delete DAT_011daac0;
+    delete StartMenu_pMe;
     Interface_HideMenus();
     Interface_CloseAllSupportMenus(0);
     ((MainMenuAudioAccess*)BSAudio_QInstance())->BSAudio_KillAllOfType(-1, false);
@@ -76,12 +76,12 @@ void StartMenu_ChooseMainMenu()
         XGamerProfile_Instance()->XGamerProfile_SetPlayingFlag(false);
         XGamerProfile_Instance()->XGamerProfile_ForcePresenceUpdate();
     }
-    DAT_011daacd = true;
+    StartMenu_bRestartingGame = true;
     ((MainMenuResetAccess*)g_osGlobals)->kMainMenuFromIngameMenuRetnAddr();
     ((MainMenuWorldAccess*)g_TES)->TES_ShowLoadingMenu(1, 0, 0);
     memset(acMusicPath, 0, 64);
     sprintf_s(acMusicPath, 64, "Data\\Music\\Special\\MainTitle.mp3");
     FalloutAudio_SetMainMenuMusic(true);
-    PlayAudioMedia(8, acMusicPath, 5000, true, true, 0.0f, 0);
-    FUN_008304c0();
+    FalloutAudioMedia_MediaOpen(8, acMusicPath, 5000, true, true, 0.0f, 0);
+    FalloutAudioMedia_MediaPlay();
 }

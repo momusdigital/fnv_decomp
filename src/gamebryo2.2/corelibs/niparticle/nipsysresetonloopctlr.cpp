@@ -10,8 +10,8 @@ struct NiStream;
 class BaseHack_nipsysresetonloopctlr
 {
 public:
-    void __thiscall FUN_00a6d730(NiStream&);
-    bool FUN_00c31b80(NiObject*);
+    void __thiscall NiTimeController_SaveBinary(NiStream&);
+    bool NiPSysVolumeEmitter_IsEqual(NiObject*);
 };
 
 extern "C"
@@ -26,7 +26,7 @@ void* __cdecl NiPSysResetOnLoopCtlr_GetRTTI()
     return &NiPSysResetOnLoopCtlr_ms_RTTI;
 }
 
-void __cdecl FUN_00a6d290();
+void __cdecl NiTimeController_Destructor();
 void __cdecl _delete(void* p, unsigned int size);
 
 // pdb: class NiPSysResetOnLoopCtlr, size 0x38 (here 0x1), bases: NiTimeController, 1 members
@@ -35,11 +35,11 @@ struct NiPSysResetOnLoopCtlr
     NiPSysResetOnLoopCtlr* __thiscall Destroy(unsigned int flags);
 };
 
-// Calls FUN_00a6d290, frees this with _delete when flags has bit 0 set, and returns this.
+// Calls NiTimeController_Destructor, frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c28410
 NiPSysResetOnLoopCtlr* __thiscall NiPSysResetOnLoopCtlr::Destroy(unsigned int flags)
 {
-    FUN_00a6d290();
+    NiTimeController_Destructor();
     if (flags & 1)
         _delete(this, 0x38);
     return this;
@@ -77,17 +77,17 @@ bool __thiscall Cls_00c284f0::IsTargetOfType()
     return false;
 }
 
-void __stdcall FUN_00a6d830(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
-// Appends the string returned by _FUN_00a7d330(g_012026a8) to pkStrings, growing the array if the position is at or past its size.
+void __stdcall NiTimeController_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_2(void*);
+// Appends the string returned by NiGetViewerString_2(g_012026a8) to pkStrings, growing the array if the position is at or past its size.
 // @fnv 0x00c28520
 // src: XBOX_PDB 0x00c28520
 // pdb: NiPSysResetOnLoopCtlr::GetViewerStrings | NiPSysResetOnLoopCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiPSysResetOnLoopCtlr_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a6d830(pkStrings);
-    char* pcString = _FUN_00a7d330(NiPSysResetOnLoopCtlr_ms_RTTI);
+    NiTimeController_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_2(NiPSysResetOnLoopCtlr_ms_RTTI);
     unsigned int uiPos = pkStrings->m_usSize;
     unsigned int uiSize = pkStrings->m_usMaxSize;
     if (uiPos >= uiSize)
@@ -98,9 +98,9 @@ void __stdcall NiPSysResetOnLoopCtlr_GetViewerStrings(StrArr* pkStrings)
 }
 
 #include "../../../../include/NiMemObject.h"
-void __fastcall FUN_00a6d220(void* object);
+void __fastcall NiTimeController_Constructor(void* object);
 extern float DAT_01015f5c;
-extern int DAT_010be8e4;
+extern int NiPSysResetOnLoopCtlr_vftable; // src: EXE 0x010be8e4 (old: DAT_010be8e4)
 
 struct CloningProcess
 {
@@ -108,7 +108,7 @@ struct CloningProcess
 struct CloneableObj
 {
     void* vtable;
-    void FUN_00a6cfe0(CloneableObj* object, void* argument);
+    void NiTimeController_CopyMembers(CloneableObj* object, void* argument);
 };
 struct FUN_00c28430_Object : CloneableObj
 {
@@ -126,7 +126,7 @@ struct FUN_00c28430_Object : CloneableObj
     int unk30;
     float value34;
 };
-struct FUN_00c28430_class : CloneableObj
+struct NiPSysResetOnLoopCtlr_View2 : CloneableObj // src: XBOX_RETAIL_PDB 0x828852d0 (confidence: medium) (old: FUN_00c28430_class)
 {
     FUN_00c28430_Object* CreateCloneableObject(void* volatile argument);
 };
@@ -135,27 +135,27 @@ struct FUN_00c28430_class : CloneableObj
 // pdb note: debug build links it to NiPSysResetOnLoopCtlr::NiPSysResetOnLoopCtlr
 // pdb params: kCloning
 // pdb locals: pkObject
-FUN_00c28430_Object* FUN_00c28430_class::CreateCloneableObject(void* volatile argument)
+FUN_00c28430_Object* NiPSysResetOnLoopCtlr_View2::CreateCloneableObject(void* volatile argument)
 {
     FUN_00c28430_Object* object = (FUN_00c28430_Object*)NiMemObject::operator new(0x38);
     if (object)
     {
-        FUN_00a6d220(object);
+        NiTimeController_Constructor(object);
         object->value34 = DAT_01015f5c;
-        object->vtable = &DAT_010be8e4;
-        FUN_00a6cfe0(object, argument);
+        object->vtable = &NiPSysResetOnLoopCtlr_vftable;
+        NiTimeController_CopyMembers(object, argument);
     }
     else
     {
         object = 0;
         void* copy = argument;
-        FUN_00a6cfe0(object, copy);
+        NiTimeController_CopyMembers(object, copy);
     }
     return object;
 }
 
 extern double _DAT_010241b0;
-struct FUN_00c28490_shell
+struct NiPSysResetOnLoopCtlr_View // src: XBOX_RETAIL_PDB 0x82885338 (old: FUN_00c28490_shell)
 {
     int unk00;
     int unk04;
@@ -180,7 +180,7 @@ struct FUN_00c28490_shell
 // src: XBOX_PDB 0x00c28490
 // pdb: NiPSysResetOnLoopCtlr::Update | NiPSysResetOnLoopCtlr.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
-void FUN_00c28490_shell::NiPSysResetOnLoopCtlr_Update(float* UpdateData)
+void NiPSysResetOnLoopCtlr_View::NiPSysResetOnLoopCtlr_Update(float* UpdateData)
 {
     flags &= 0xfff9;
     if (unk2c != 0)
@@ -208,7 +208,7 @@ void __cdecl NiInterpController_RegisterStreamables()
 }
 
 
-struct C27120Class : BaseHack_nipsysresetonloopctlr
+struct NiInterpController_View : BaseHack_nipsysresetonloopctlr // src: XBOX_DEBUG_PDB 0x8385c748 (old: C27120Class)
 {
     void NiInterpController_SaveBinary(NiStream& kStream);
 };
@@ -217,16 +217,16 @@ struct C27120Class : BaseHack_nipsysresetonloopctlr
 // src: XBOX_PDB 0x00c27120
 // pdb: NiInterpController::SaveBinary | NiInterpController.obj | debug, upstream name already matches, high
 // pdb params: kStream
-void C27120Class::NiInterpController_SaveBinary(NiStream& kStream)
+void NiInterpController_View::NiInterpController_SaveBinary(NiStream& kStream)
 {
-    FUN_00a6d730(kStream);
+    NiTimeController_SaveBinary(kStream);
 }
 
 struct NiStream;
 
 struct SubNiPSysResetOnLoopCtlr : NiPSysResetOnLoopCtlr
 {
-    void FUN_00a6d5e0(NiStream& kStream);
+    void NiTimeController_LoadBinary(NiStream& kStream);
     void NiPSysResetOnLoopCtlr_LoadBinary(NiStream& kStream);
 };
 
@@ -236,7 +236,7 @@ struct SubNiPSysResetOnLoopCtlr : NiPSysResetOnLoopCtlr
 // pdb params: kStream
 void SubNiPSysResetOnLoopCtlr::NiPSysResetOnLoopCtlr_LoadBinary(NiStream& kStream)
 {
-    FUN_00a6d5e0(kStream);
+    NiTimeController_LoadBinary(kStream);
 }
 
 void __cdecl NiTimeController_IsEqual();

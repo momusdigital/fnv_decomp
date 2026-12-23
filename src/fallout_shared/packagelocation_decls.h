@@ -29,7 +29,7 @@ class LocationDescriptor
     // Keep this distinct, community-confirmed callee address explicit.
     void PackageLocation_SetLocReference(TESObjectREFR* reference);
     void InitItem(TESForm* apOwner);
-    TESObjectREFR* ResolveLocationReference(MobileObject* apActor);
+    TESObjectREFR* PackageLocation_GetRunningPackageLocReference(MobileObject* apActor);
 };
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds

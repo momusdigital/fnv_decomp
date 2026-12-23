@@ -42,7 +42,7 @@ class FaceGenImage : public NiMemObject
 struct TextureChannel
 {
     unsigned char data[24];
-    const signed char* GetElementChecked_0065cc70(unsigned int);
+    const signed char* std_vector_OperatorIndex(unsigned int);
 };
 struct TextureRow
 {
@@ -54,7 +54,7 @@ struct TextureBasis
 {
     unsigned char data[24];
     unsigned int GetPointerSpanCount_0065cea0();
-    TextureRow* ProcessEntries_0065cec0(unsigned int);
+    TextureRow* std_vector_OperatorIndex_2(unsigned int);
 };
 struct FaceGenTextureFile
 {
@@ -72,7 +72,7 @@ struct FaceGenCoordinateValue
 struct FaceGenCoordinateBasis
 {
     unsigned char data[32];
-    FaceGenCoordinateValue ForwardCall_0060b370(unsigned int, unsigned int);
+    FaceGenCoordinateValue FR2MatrixVTC_OperatorIndex(unsigned int, unsigned int);
 };
 class BSFaceGenTexture
 {

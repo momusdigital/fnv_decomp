@@ -47,8 +47,8 @@ public:
         float y;
 
         CombatTimer();
-        void FUN_008d7f40(float duration);
-        bool FUN_008d7f80();
+        void CombatTimer_Reset(float duration);
+        bool CombatTimer_Check();
     };
 
     struct Struct14A
@@ -200,22 +200,22 @@ public:
     void bhkCharacterController_SetFarAway(bool abTF);
     void FUN_008d0600();
     int PlayerCharacter_AttemptYield();
-    void* FUN_0097d740(unsigned int flags);
-    void FUN_0097d770();
+    void* CombatController_ScalarDeletingDestructor(unsigned int flags);
+    void CombatController_Destructor();
     void FirstUpdate();
     void CalculateAttackerInfo();
-    void Update_0097da50();
+    void CombatController_Update();
     void __thiscall ForcePlanUpdate();
     void UpdateCurrentWeapon();
-    void StopCombat_0097f4d0(int apTarget);
-    bool StopCombat_0097f4d0(void* apTarget);
-    void Disarmed_0097f6d0(int apOpponent);
+    void CombatController_StopCombat(int apTarget);
+    bool CombatController_StopCombat(void* apTarget);
+    void CombatController_Disarmed(int apOpponent);
     void FiredProjectile(int apProjectile);
     void ResetEmbeddedWeaponSwitchTimer(void* arg, bool value);
-    void AddTarget_0097f930(Actor* apTarget, int iPriority, bool abHighPriority,
+    void CombatController_AddTarget(Actor* apTarget, int iPriority, bool abHighPriority,
                       float afDamageDone, float afDamageTaken);
-    void RemoveTarget_0097f9c0(void* actor);
-    void RemoveTarget_0097f9c0(Actor* actor);
+    void CombatController_RemoveTarget(void* actor);
+    void CombatController_RemoveTarget(Actor* actor);
     CombatOptions* GetCurrentCombatStyle();
     void SetActionProcedure(CombatProcedure* apActionProcedure);
     void SetMovementProcedure(CombatProcedure* apMovementProcedure);
@@ -224,7 +224,7 @@ public:
     void ClearBackgroundProcedures();
     bool GetProcedureFailed();
     bool GetProcedureFinished();
-    void SetTarget_00980830(void* apTarget);
+    void CombatController_SetTarget(void* apTarget);
     void ClearReferencePointers(int apRef);
     bool TESPackage_GetPretendInCombat();
     void FinishedPackageTask();
@@ -237,13 +237,13 @@ public:
     void __thiscall SetLookAtTarget(int arg);
     void __thiscall SetLookAtTarget(unsigned char acIndex, const NiPoint3& arLookAtTarget,
                                 unsigned char acPriority);
-    void __thiscall ClearLookAtTarget_00981720(unsigned char index);
+    void __thiscall CombatController_ClearLookAtTarget(unsigned char index);
     bool CombatController_CombatPlanContainsAction(int arg);
-    bool IsFleeing_00981990();
-    void SaveGame_009819f0(BGSSaveFormBuffer* buffer);
-    void LoadGame_00981d00(BGSLoadFormBuffer* apLoadGameBuffer);
-    void InitLoadGame_00982080(BGSLoadFormBuffer* apLoadGameBuffer);
-    void FinishLoadGame_00982310(BGSLoadFormBuffer* buffer);
+    bool CombatController_IsFleeing();
+    void CombatController_SaveGame(BGSSaveFormBuffer* buffer);
+    void CombatController_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void CombatController_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void CombatController_FinishLoadGame(BGSLoadFormBuffer* buffer);
     void CombatProcedure_SaveGame_(CombatProcedure** procedure, BGSSaveFormBuffer* buffer);
     void FUN_00984f60(unsigned int flags);
     bool CombatController_GetAttackerCanSneak();

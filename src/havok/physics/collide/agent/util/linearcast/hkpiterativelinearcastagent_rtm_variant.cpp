@@ -134,11 +134,11 @@ __declspec(nothrow) __forceinline void copyMotionState(void* storage, const void
 }
 
 // @fnv 0x00daf540
-// src: GUESS 0x00daf540 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aa8800
 // pdb: hkpIterativeLinearCastAgent::linearCast | hkpIterativeLinearCastAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: in2, startPointCollector, event, assertBuf, ostr, checkPointCollector, ms, bodyACopy
-void hkpIterativeLinearCastAgent::ProcessEntries_00daf540(const hkpCdBody* bodyA, const hkpCdBody* bodyB,
+void hkpIterativeLinearCastAgent::hkpIterativeLinearCastAgent_linearCast(const hkpCdBody* bodyA, const hkpCdBody* bodyB,
                                                const ShapeSweepParameters* input, hkpCdPointCollector* collector,
                                                hkpCdPointCollector* startCollector)
 {

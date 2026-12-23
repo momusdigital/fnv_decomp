@@ -25,7 +25,7 @@ inline unsigned int SetViewerStringAtGrow(StrArr* array, unsigned int index, cha
     return index;
 }
 
-struct FUN_00cc6540_Class
+struct hkRagdollLimitsConstraintCinfo_View2 // src: XBOX_RETAIL_PDB 0x8299ec58 (old: FUN_00cc6540_Class)
 {
     unsigned char m_auiShapeKeys[4];
     void* m_pUserData;
@@ -34,49 +34,49 @@ struct FUN_00cc6540_Class
     void hkRagdollLimitsConstraintCinfo_GetViewerStrings(StrArr* apStrings);
 };
 
-char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
+char* __cdecl NiGetViewerString_9(char const* name, float value);
 
 // @fnv 0x00cc6540
 // src: XBOX_PDB 0x00cc6540
 // pdb: hkRagdollLimitsConstraintCinfo::GetViewerStrings | bhkRagdollLimitsConstraint.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: pd
-void FUN_00cc6540_Class::hkRagdollLimitsConstraintCinfo_GetViewerStrings(StrArr* apStrings)
+void hkRagdollLimitsConstraintCinfo_View2::hkRagdollLimitsConstraintCinfo_GetViewerStrings(StrArr* apStrings)
 {
     hkConstraintCinfo_GetViewerStrings(apStrings);
 
     unsigned char* data = static_cast<unsigned char*>(m_pUserData);
     if (data)
     {
-        char* value = NiGetViewerString_00a7d550("ConeMinAngle", *reinterpret_cast<float*>(data + 0xa0));
+        char* value = NiGetViewerString_9("ConeMinAngle", *reinterpret_cast<float*>(data + 0xa0));
         unsigned int index = apStrings->m_usSize;
         unsigned int size = apStrings->m_usMaxSize;
         if (index >= size)
             apStrings->SetSize(index + apStrings->m_usGrowBy);
         apStrings->SetAt(index, value);
 
-        value = NiGetViewerString_00a7d550("PlaneMinAngle", *reinterpret_cast<float*>(data + 0xb0));
+        value = NiGetViewerString_9("PlaneMinAngle", *reinterpret_cast<float*>(data + 0xb0));
         index = apStrings->m_usSize;
         size = apStrings->m_usMaxSize;
         if (index >= size)
             apStrings->SetSize(index + apStrings->m_usGrowBy);
         apStrings->SetAt(index, value);
 
-        value = NiGetViewerString_00a7d550("PlaneMaxAngle", *reinterpret_cast<float*>(data + 0xb4));
+        value = NiGetViewerString_9("PlaneMaxAngle", *reinterpret_cast<float*>(data + 0xb4));
         index = apStrings->m_usSize;
         size = apStrings->m_usMaxSize;
         if (index >= size)
             apStrings->SetSize(index + apStrings->m_usGrowBy);
         apStrings->SetAt(index, value);
 
-        value = NiGetViewerString_00a7d550("TwistMinAngle", *reinterpret_cast<float*>(data + 0x88));
+        value = NiGetViewerString_9("TwistMinAngle", *reinterpret_cast<float*>(data + 0x88));
         index = apStrings->m_usSize;
         size = apStrings->m_usMaxSize;
         if (index >= size)
             apStrings->SetSize(index + apStrings->m_usGrowBy);
         apStrings->SetAt(index, value);
 
-        value = NiGetViewerString_00a7d550("TwistMaxAngle", *reinterpret_cast<float*>(data + 0x8c));
+        value = NiGetViewerString_9("TwistMaxAngle", *reinterpret_cast<float*>(data + 0x8c));
         index = apStrings->m_usSize;
         size = apStrings->m_usMaxSize;
         if (index >= size)
@@ -87,16 +87,16 @@ void FUN_00cc6540_Class::hkRagdollLimitsConstraintCinfo_GetViewerStrings(StrArr*
 
 namespace fnv_00cf46e0 {
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     unsigned char _pad[0x2b4];
     unsigned int m_02b4;
 };
 
-extern __declspec(thread) GlobalObjectO2_00a7b610 g_tls_object;
-extern GlobalObjectO2_00a7b610* bhkSpringDamperConstraintMotor_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268740 (old: DAT_01268740/g_01268740)
+extern __declspec(thread) NiRTTI_View3 g_tls_object;
+extern NiRTTI_View3* bhkSpringDamperConstraintMotor_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268740 (old: DAT_01268740/g_01268740)
 
-char* __cdecl _FUN_00a7d330(GlobalObjectO2_00a7b610* object);
+char* __cdecl NiGetViewerString_2(NiRTTI_View3* object);
 
 struct TLSGuard
 {
@@ -121,7 +121,7 @@ struct TLSGuard
 void __stdcall bhkSpringDamperConstraintMotor_GetViewerStrings(StrArr* pkStrings)
 {
     TLSGuard guard;
-    char* value = _FUN_00a7d330(bhkSpringDamperConstraintMotor_ms_RTTI);
+    char* value = NiGetViewerString_2(bhkSpringDamperConstraintMotor_ms_RTTI);
     unsigned int index = pkStrings->m_usSize;
 
     if (index >= pkStrings->m_usMaxSize)
@@ -179,7 +179,7 @@ extern const char* g_pcC8AD40Name;
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
 
-class FUN_00c8ad40_cls
+class bhkBinaryAction_View8 // src: XBOX_RETAIL_PDB 0x82a38ee0 (old: FUN_00c8ad40_cls)
 {
   public:
     void C8AD40BaseGetViewerStrings(StrArr* apStrings);
@@ -191,7 +191,7 @@ class FUN_00c8ad40_cls
 // pdb: bhkBinaryAction::GetViewerStrings | bhkBinaryAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void FUN_00c8ad40_cls::bhkBinaryAction_GetViewerStrings(StrArr* apStrings)
+void bhkBinaryAction_View8::bhkBinaryAction_GetViewerStrings(StrArr* apStrings)
 {
     BC8AD40AllocTagScope kScope(0x10);
     C8AD40BaseGetViewerStrings(apStrings);
@@ -221,7 +221,7 @@ class CC31C0MemContext
 extern const char* bhkSpringAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012685b0 (old: DAT_012685b0/g_012685b0/g_pcCC31C0ClassName)
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcName);
 
-class CC31C0Object
+class bhkSpringAction_View4 // src: XBOX_RETAIL_PDB 0x8299b8f0 (old: CC31C0Object)
 {
   public:
     void GetViewerStringsBase(StrArr* apStrings);
@@ -233,7 +233,7 @@ class CC31C0Object
 // pdb: bhkSpringAction::GetViewerStrings | bhkSpringAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void CC31C0Object::bhkSpringAction_GetViewerStrings(StrArr* apStrings)
+void bhkSpringAction_View4::bhkSpringAction_GetViewerStrings(StrArr* apStrings)
 {
     CC31C0MemContext kContext(0x10);
     GetViewerStringsBase(apStrings);
@@ -255,7 +255,7 @@ struct ViewerObject
 };
 const char* __cdecl TypeName(void*);
 char* __cdecl MakeViewerString(const char*, const char*);
-char* __cdecl NiGetViewerString_00a7d4d0(const char*, int);
+char* __cdecl NiGetViewerString_7(const char*, int);
 int __cdecl FormatViewer(char*, unsigned int, const char*, ...);
 struct ViewerConstraint
 {
@@ -287,7 +287,7 @@ void ViewerConstraint::hkConstraintCinfo_GetViewerStrings(StrArr* apStrings)
     FormatViewer(buffer, 32, "0x%8X", entityB);
     text = MakeViewerString("hkpEntityB", buffer);
     AddViewerString(apStrings, text);
-    text = NiGetViewerString_00a7d4d0("ePriority", priority);
+    text = NiGetViewerString_7("ePriority", priority);
     AddViewerString(apStrings, text);
 }
 
@@ -314,13 +314,13 @@ extern const char* g_pcCC4740Name;
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
 
-class CC4740Base
+class bhkBinaryAction_View10 // src: XBOX_RETAIL_PDB 0x82a38ee0 (old: CC4740Base)
 {
   public:
     void GetViewerStrings(StrArr* apStrings);
 };
 
-class CC4740Derived : public CC4740Base
+class bhkAngularDashpotAction_View5 : public bhkBinaryAction_View10 // src: XBOX_RETAIL_PDB 0x8299cea0 (old: CC4740Derived)
 {
   public:
     void bhkAngularDashpotAction_GetViewerStrings(StrArr* apStrings);
@@ -331,10 +331,10 @@ class CC4740Derived : public CC4740Base
 // pdb: bhkAngularDashpotAction::GetViewerStrings | bhkAngularDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void CC4740Derived::bhkAngularDashpotAction_GetViewerStrings(StrArr* apStrings)
+void bhkAngularDashpotAction_View5::bhkAngularDashpotAction_GetViewerStrings(StrArr* apStrings)
 {
     BCC4740AllocTagScope kScope(0x10);
-    CC4740Base::GetViewerStrings(apStrings);
+    bhkBinaryAction_View10::GetViewerStrings(apStrings);
     char* pcName = NiViewerStrings_NiGetViewerString_Title(g_pcCC4740Name);
     AddViewerString(apStrings, pcName);
 }
@@ -385,13 +385,13 @@ struct BCCCFD0AllocTagScope
 
 extern const char* bhkExtendedMeshShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126867c (old: DAT_0126867c/g_0126867c/g_pcCCCFD0Name)
 
-class CCCFD0Base
+class bhkShapeCollection_View2 // src: XBOX_RETAIL_PDB 0x829ad7f8 (old: CCCFD0Base)
 {
   public:
     void GetViewerStrings(StrArr* apStrings);
 };
 
-class CCCFD0Derived : public CCCFD0Base
+class bhkExtendedMeshShape_View3 : public bhkShapeCollection_View2 // src: XBOX_RETAIL_PDB 0x829a6790 (old: CCCFD0Derived)
 {
   public:
     void bhkExtendedMeshShape_GetViewerStrings(StrArr* apStrings);
@@ -402,10 +402,10 @@ class CCCFD0Derived : public CCCFD0Base
 // pdb: bhkExtendedMeshShape::GetViewerStrings | bhkExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void CCCFD0Derived::bhkExtendedMeshShape_GetViewerStrings(StrArr* apStrings)
+void bhkExtendedMeshShape_View3::bhkExtendedMeshShape_GetViewerStrings(StrArr* apStrings)
 {
     BCCCFD0AllocTagScope kScope(0x10);
-    CCCFD0Base::GetViewerStrings(apStrings);
+    bhkShapeCollection_View2::GetViewerStrings(apStrings);
     AddViewerString(apStrings, NiViewerStrings_NiGetViewerString_Title(bhkExtendedMeshShape_ms_RTTI));
 }
 
@@ -423,7 +423,7 @@ struct CAA010Inner
     virtual void* GetHandle();
 };
 
-struct CAA010Shell
+struct hkConstraintCinfo_View10 // src: XBOX_RETAIL_PDB 0x82994980 (old: CAA010Shell)
 {
     virtual void Activate(int flag);
     virtual void OpB();
@@ -462,9 +462,9 @@ struct CAA010TagScope
     }
 };
 
-CAA010Shell* __cdecl CreateSaver(void* aiType);
+hkConstraintCinfo_View10* __cdecl CreateSaver(void* aiType);
 
-struct CAA010This
+struct hkMalleableConstraintCinfo // src: XBOX_RETAIL_PDB 0x8297cba0 (old: CAA010This)
 {
     int unk00;
     void* m_pUserData;
@@ -481,16 +481,16 @@ struct CAA010This
 // pdb: hkMalleableConstraintCinfo::GetViewerStrings | bhkMalleableConstraint.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: tempMemContext, pd, pi
-void CAA010This::hkMalleableConstraintCinfo_GetViewerStrings(StrArr* apStrings)
+void hkMalleableConstraintCinfo::hkMalleableConstraintCinfo_GetViewerStrings(StrArr* apStrings)
 {
     CAA010TagScope scope(16);
     hkConstraintCinfo_GetViewerStrings(apStrings);
-    SetViewerStringAtGrow(apStrings, apStrings->m_usSize, NiGetViewerString_00a7d550("Strength", m_pUserData ? ((CAA010Data*)m_pUserData)->m_f : 0.0f));
+    SetViewerStringAtGrow(apStrings, apStrings->m_usSize, NiGetViewerString_9("Strength", m_pUserData ? ((CAA010Data*)m_pUserData)->m_f : 0.0f));
     CAA010Inner* inner = GetObj();
     _ReadWriteBarrier();
     if (inner)
     {
-        CAA010Shell* shell = CreateSaver(inner->GetHandle());
+        hkConstraintCinfo_View10* shell = CreateSaver(inner->GetHandle());
         if (shell)
         {
             shell->SetChildObject(inner);

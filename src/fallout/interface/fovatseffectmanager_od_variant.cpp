@@ -11,7 +11,7 @@ void ApplyPerkModifiers(int entryPoint, Actor* actor, ...);
 #include "fovatseffectmanager_effects.h"
 #include "../../../include/FOVATSEffectManager.h"
 
-struct Struct801420
+struct FOVATSEffectManager_View // src: XBOX_DEBUG_PDB 0x82afc580 (old: Struct801420)
 {
     int f0;
     void FOVATSEffectManager_DrawTarget(unsigned char abQueryMode, int aeDrawMode);
@@ -22,7 +22,7 @@ struct Struct801420
 // src: COMMUNITY 0x00801420
 // pdb: FOVATSEffectManager::DrawTarget | FOVATSEffectManager.obj | debug, upstream name already matches, high
 // pdb params: abQueryMode, aeDrawMode
-void Struct801420::FOVATSEffectManager_DrawTarget(unsigned char abQueryMode, int aeDrawMode)
+void FOVATSEffectManager_View::FOVATSEffectManager_DrawTarget(unsigned char abQueryMode, int aeDrawMode)
 {
     if (f0 == 0)
         FOVATSEffectManager_DrawSingleTarget(abQueryMode, aeDrawMode);
@@ -69,18 +69,18 @@ public:
     void SetFormType(int);
 };
 
-extern int DAT_012007fc;
+extern int ImageSpaceEffectInterface_eMode; // src: XBOX_RETAIL_PDB 0x830990c4 (old: DAT_012007fc)
 
 // @fnv 0x008019d0
 // src: COMMUNITY 0x008019d0
 // pdb: FOVATSEffectManager::ShutdownEffect | FOVATSEffectManager.obj | retail, object-file run extension, high
 void FOVATSEffectManager::VATSEffect_ShutdownEffect()
 {
-    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->GetEffect_004ebbc0(0x0A)->SetFormType(0);
-    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->GetEffect_004ebbc0(0x0B)->SetFormType(0);
-    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->GetEffect_004ebbc0(0x0A)->Play();
-    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->GetEffect_004ebbc0(0x0B)->Play();
-    DAT_012007fc = 0;
+    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_GetEffect(0x0A)->SetFormType(0);
+    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_GetEffect(0x0B)->SetFormType(0);
+    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_GetEffect(0x0A)->Play();
+    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_GetEffect(0x0B)->Play();
+    ImageSpaceEffectInterface_eMode = 0;
 }
 
 struct NiAVObject;
@@ -131,8 +131,8 @@ extern TESLike* g_TES;
 
 void* hkpGetRigidBody(const void* p);
 void* hkpGetPhantom(const void* p);
-RefLike* FUN_004b5a20(void* apBody);
-void FUN_00458620(NiPoint3* out, int v);
+RefLike* bhkCollisionObject_Getbhk(void* apBody);
+void HK2NI_2(NiPoint3* out, int v);
 void* bhkUtilFunctions_IsbhkPCollisionObject(NiAVObject* p);
 void* bhkEntity_Getbhk(const void* apEnt);
 
@@ -150,7 +150,7 @@ unsigned int GetAVObjectForCollidable(FormLike* aphkCol)
         void* objTmp = !node_ ? hkpGetPhantom(aphkCol) : 0;
         if (node_)
         {
-            RefLike* ref = FUN_004b5a20(node_);
+            RefLike* ref = bhkCollisionObject_Getbhk(node_);
             if (ref)
             {
                 result5 = ref->GetFlags();
@@ -158,7 +158,7 @@ unsigned int GetAVObjectForCollidable(FormLike* aphkCol)
             else if (FilterHolder(aphkCol->hkpCollidable_getCollisionFilterInfo()).CFilter_GetGroup() == 1)
             {
                 NiPoint3 pos4;
-                FUN_00458620(&pos4, ((NodeLike*)node_)->hkpRigidBody_getPosition());
+                HK2NI_2(&pos4, ((NodeLike*)node_)->hkpRigidBody_getPosition());
                 CellLike* cellA = g_TES->TES_GetLandGeometry(&pos4);
                 if (cellA && cellA->NiAVObject_GetParent())
                 {
@@ -591,7 +591,7 @@ FaceNode* GetFacialAnimationNode();
 void __cdecl SetFlag(const char* apObject, int aeFlag, int abEnable);
 void __cdecl ApplyAnim(AnimData* apCamera, const char* apScene, Obj* aCuller);
 void __cdecl ApplyAnim2(AnimData* apCamera, const char* apAccumulator, int abUseSPU);
-struct S801880
+struct FOVATSEffectManager_View19 // src: XBOX_RETAIL_PDB 0x825b90b8 (old: S801880)
 {
     int unk00;
     int unk04;
@@ -621,7 +621,7 @@ struct S801880
 // src: COMMUNITY 0x00801880
 // pdb: FOVATSEffectManager::DrawMultipleTargets | FOVATSEffectManager.obj | retail, upstream name already matches, high
 // pdb locals: psg, bsetprop, pactor, pr, pcam, pselobj, pculler, i, pobj
-void S801880::FOVATSEffectManager_DrawMultipleTargets()
+void FOVATSEffectManager_View19::FOVATSEffectManager_DrawMultipleTargets()
 {
     if (this->count > 0)
     {
@@ -654,23 +654,23 @@ void S801880::FOVATSEffectManager_DrawMultipleTargets()
     }
 }
 
-struct Vec4Tmp_00801ad0
+struct NiColorA_View11 // src: XBOX_DEBUG_PDB 0x824bfc88 (old: Vec4Tmp_00801ad0)
 {
     unsigned int d0;
     unsigned int d1;
     unsigned int d2;
     unsigned int d3;
-    void FUN_00414430(float a, float b, float c, float d);
+    void NiColorA_Constructor(float a, float b, float c, float d);
 };
 
-struct Holder_00801ad0
+struct Setting_View42 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: Holder_00801ad0)
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 
-struct Obj719_00801ad0
+struct SystemColorManager_View9 // src: XBOX_RETAIL_PDB 0x8220bd88 (old: Obj719_00801ad0)
 {
-    void FUN_00719060();
+    void SystemColorManager_GetColor_2();
 };
 
 struct Obj6e5_00801ad0
@@ -678,7 +678,7 @@ struct Obj6e5_00801ad0
     void FUN_006e5cc0(void* p);
 };
 
-struct Obj0664_00801ad0
+struct NiPointer_View73 // src: XBOX_DEBUG_PDB 0x824b9cc0 (confidence: medium) (old: Obj0664_00801ad0)
 {
     void FUN_0066b0d0(void* p);
 };
@@ -689,11 +689,11 @@ struct RenderedTextureSource
     void* BSRenderedTexture_GetTexture(int a);
 };
 
-extern Holder_00801ad0 DAT_011db7b4;
-extern Holder_00801ad0 DAT_011db694;
+extern Setting_View42 fVATSScanVerticalScale; // src: XBOX_RETAIL_PDB 0x83025f90 (old: DAT_011db7b4)
+extern Setting_View42 fVATSScanScanlineFrequency; // src: XBOX_RETAIL_PDB 0x83025f9c (old: DAT_011db694)
 extern int DAT_01201f40;
 extern int DAT_01201f44;
-extern unsigned int DAT_01201f30;
+extern unsigned int ImageSpaceEffectVATSScan_Tint; // src: XBOX_RETAIL_PDB 0x83099110 (confidence: medium) (old: DAT_01201f30)
 extern unsigned int DAT_01201f34;
 extern unsigned int DAT_01201f38;
 extern unsigned int DAT_01201f3c;
@@ -701,7 +701,7 @@ extern float DAT_01201f2c;
 extern float DAT_011ae614;
 extern float DAT_011ae618;
 
-Obj719_00801ad0* __stdcall SystemColorManager_GetInstance(int, Vec4Tmp_00801ad0*);
+SystemColorManager_View9* __stdcall SystemColorManager_GetInstance(int, NiColorA_View11*);
 
 // @fnv 0x00801ad0
 // src: COMMUNITY 0x00801ad0
@@ -710,25 +710,25 @@ Obj719_00801ad0* __stdcall SystemColorManager_GetInstance(int, Vec4Tmp_00801ad0*
 // pdb locals: newcolor
 void FOVATSEffectManager::PrepareScanEffect(int apSourceColors, int apSourceMask, int apTarget, unsigned char abClearTarget)
 {
-    Vec4Tmp_00801ad0 tmp;
-    tmp.FUN_00414430(0.0f, 0.0f, 0.0f, 0.0f);
-    SystemColorManager_GetInstance(1, &tmp)->FUN_00719060();
+    NiColorA_View11 tmp;
+    tmp.NiColorA_Constructor(0.0f, 0.0f, 0.0f, 0.0f);
+    SystemColorManager_GetInstance(1, &tmp)->SystemColorManager_GetColor_2();
     DAT_01201f2c = *(float*)((char*)this + 0x2bc);
-    DAT_011ae614 = *DAT_011db7b4.Setting_Float_00403e20();
-    DAT_011ae618 = *DAT_011db694.Setting_Float_00403e20();
-    DAT_01201f30 = tmp.d0;
+    DAT_011ae614 = *fVATSScanVerticalScale.Setting_Float_2();
+    DAT_011ae618 = *fVATSScanScanlineFrequency.Setting_Float_2();
+    ImageSpaceEffectVATSScan_Tint = tmp.d0;
     DAT_01201f34 = tmp.d1;
     DAT_01201f38 = tmp.d2;
     DAT_01201f3c = tmp.d3;
     ((Obj6e5_00801ad0*)&DAT_01201f40)->FUN_006e5cc0((char*)this + 0x2c4);
-    ((Obj0664_00801ad0*)&DAT_01201f44)->FUN_0066b0d0(((RenderedTextureSource*)apSourceMask)->BSRenderedTexture_GetTexture(0));
-    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->GetEffect_004ebbc0(0xb)->SetFormType(1);
+    ((NiPointer_View73*)&DAT_01201f44)->FUN_0066b0d0(((RenderedTextureSource*)apSourceMask)->BSRenderedTexture_GetTexture(0));
+    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_GetEffect(0xb)->SetFormType(1);
 }
 
-struct FUN_00414430
+struct NiColorA_View2 // src: XBOX_DEBUG_PDB 0x824bfc88 (old: FUN_00414430)
 {
     float r, g, b, a;
-    FUN_00414430(float, float, float, float);
+    NiColorA_View2(float, float, float, float);
 };
 struct ExtraRefraction
 {
@@ -1053,25 +1053,25 @@ struct RenderDevice
     virtual void v0a0();
     virtual void v0a4();
     virtual void v0a8();
-    virtual void SetColor(FUN_00414430*);
+    virtual void SetColor(NiColorA_View2*);
     virtual void v0b0();
-    virtual void GetColor(FUN_00414430*);
+    virtual void GetColor(NiColorA_View2*);
 };
-struct FUN_004a4410
+struct BSOcclusionQuery_View // src: XBOX_DEBUG_PDB 0x825c6288 (old: FUN_004a4410)
 {
     int handle;
-    ~FUN_004a4410();
+    ~BSOcclusionQuery_View();
     void BSOcclusionQuery_Begin();
     void BSOcclusionQuery_End();
 };
-struct FUN_00c4ecf0
+struct BSOcclusionQuery_View4 // src: XBOX_DEBUG_PDB 0x830d0000 (old: FUN_00c4ecf0)
 {
     int handle;
-    FUN_00c4ecf0();
+    BSOcclusionQuery_View4();
 };
 struct RenderAccumulator
 {
-    void FUN_004a1040(int);
+    void BSShaderAccumulator_SetRenderMode(int);
 };
 struct AccumulatorPtr
 {
@@ -1080,15 +1080,15 @@ struct AccumulatorPtr
 };
 struct RenderTexture
 {
-    void* FUN_00b6b260();
+    void* BSRenderedTexture_GetGroup();
 };
-extern unsigned char DAT_01200bf6, DAT_011fd86c;
-extern Actor* DAT_011dea3c;
+extern unsigned char ShadowLightShader_bAlwaysWriteAlpha, Lighting30Shader_bAlwaysWriteAlpha; // src: XBOX_RETAIL_PDB 0x830964e8 (confidence: medium) (old: DAT_01200bf6)
+extern Actor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 bool BSRenderedTexture_QOutsideFrame();
 void BSRenderedTexture_StartOffscreen(int, void*);
 void FUN_00b6b790();
-void FUN_00b4f450(int);
-void Warning_005b5e40(const char*);
+void BSShaderManager_SetRenderMode(int);
+void crt_Warning(const char*);
 struct VATSRender : VATSEffectStub
 {
     AccumulatorPtr accumulator;
@@ -1106,13 +1106,13 @@ void VATSRender::FOVATSEffectManager_DrawTargetToTexture(RenderTexture* apTarget
     if (((RenderActor*)target)->IsHidden(0))
         return;
     RenderDevice* restore = (RenderDevice*)NiXenonRenderer_GetRenderer();
-    FUN_00414430 enabled(0.0f, 0.0f, 0.0f, 0.0f);
+    NiColorA_View2 enabled(0.0f, 0.0f, 0.0f, 0.0f);
     restore->GetColor(&enabled);
-    restore->SetColor(&FUN_00414430(0.0f, 0.0f, 0.0f, 0.0f));
+    restore->SetColor(&NiColorA_View2(0.0f, 0.0f, 0.0f, 0.0f));
     if (BSRenderedTexture_QOutsideFrame())
-        BSRenderedTexture_StartOffscreen(aeClearMode, apTarget->FUN_00b6b260());
-    DAT_01200bf6 = 1;
-    DAT_011fd86c = 1;
+        BSRenderedTexture_StartOffscreen(aeClearMode, apTarget->BSRenderedTexture_GetGroup());
+    ShadowLightShader_bAlwaysWriteAlpha = 1;
+    Lighting30Shader_bAlwaysWriteAlpha = 1;
     unsigned char refraction;
     unsigned char extra = unk118;
     refraction = 0;
@@ -1121,7 +1121,7 @@ void VATSRender::FOVATSEffectManager_DrawTargetToTexture(RenderTexture* apTarget
     unsigned char actor;
     ExtraRefraction* amount = 0;
     float renderer = 0.0f;
-    ApplyPerkModifiers(0x45, DAT_011dea3c, &renderer);
+    ApplyPerkModifiers(0x45, crt_pPlayer, &renderer);
     if (saved && saved->BSFile_GetDevice() && renderer > 0.0)
         amount = saved->BSFile_GetDevice()->ExtraDataList_GetRefractionPropertyExtra();
     actor = 0;
@@ -1137,67 +1137,67 @@ void VATSRender::FOVATSEffectManager_DrawTargetToTexture(RenderTexture* apTarget
         if (aQueryType == 2)
         {
             if (queriesB[unk23c])
-                delete (FUN_004a4410*)queriesB[unk23c];
-            queriesB[unk23c] = (VQueryObj*)new FUN_00c4ecf0;
+                delete (BSOcclusionQuery_View*)queriesB[unk23c];
+            queriesB[unk23c] = (VQueryObj*)new BSOcclusionQuery_View4;
             refraction = 1;
-            ((FUN_004a4410*)queriesB[unk23c])->BSOcclusionQuery_Begin();
+            ((BSOcclusionQuery_View*)queriesB[unk23c])->BSOcclusionQuery_Begin();
         }
         else if (aQueryType == 1)
         {
             if (queriesA[unk23c])
-                delete (FUN_004a4410*)queriesA[unk23c];
-            queriesA[unk23c] = (VQueryObj*)new FUN_00c4ecf0;
+                delete (BSOcclusionQuery_View*)queriesA[unk23c];
+            queriesA[unk23c] = (VQueryObj*)new BSOcclusionQuery_View4;
             refraction = 1;
-            ((FUN_004a4410*)queriesA[unk23c])->BSOcclusionQuery_Begin();
+            ((BSOcclusionQuery_View*)queriesA[unk23c])->BSOcclusionQuery_Begin();
         }
     }
-    accumulator.Modelloader_GetReferencedThis()->FUN_004a1040(8);
-    FUN_00b4f450(8);
+    accumulator.Modelloader_GetReferencedThis()->BSShaderAccumulator_SetRenderMode(8);
+    BSShaderManager_SetRenderMode(8);
     FOVATSEffectManager_DrawTarget(abQueryMode, aeDrawMode);
-    FUN_00b4f450(0);
-    accumulator.Modelloader_GetReferencedThis()->FUN_004a1040(0);
+    BSShaderManager_SetRenderMode(0);
+    accumulator.Modelloader_GetReferencedThis()->BSShaderAccumulator_SetRenderMode(0);
     if (refraction)
     {
         if (aQueryType == 2)
         {
             if (queriesB[unk23c])
             {
-                ((FUN_004a4410*)queriesB[unk23c])->BSOcclusionQuery_End();
+                ((BSOcclusionQuery_View*)queriesB[unk23c])->BSOcclusionQuery_End();
                 pending[unk23c] = 1;
             }
             else
-                Warning_005b5e40("pPartialLimbQuery is NULL even though we just issued one.  This should be impossible.");
+                crt_Warning("pPartialLimbQuery is NULL even though we just issued one.  This should be impossible.");
         }
         else if (aQueryType == 1)
         {
             if (queriesA[unk23c])
-                ((FUN_004a4410*)queriesA[unk23c])->BSOcclusionQuery_End();
+                ((BSOcclusionQuery_View*)queriesA[unk23c])->BSOcclusionQuery_End();
             else
-                Warning_005b5e40("pEntireLimbQuery is NULL even though we just issued one.  This should be impossible.");
+                crt_Warning("pEntireLimbQuery is NULL even though we just issued one.  This should be impossible.");
         }
     }
     if (abStopRenderTarget)
         FUN_00b6b790();
     if (actor && saved)
         saved->AssignActorValue(1, issued);
-    DAT_01200bf6 = 0;
-    DAT_011fd86c = 0;
+    ShadowLightShader_bAlwaysWriteAlpha = 0;
+    Lighting30Shader_bAlwaysWriteAlpha = 0;
     restore->SetColor(&enabled);
 }
 
-extern Holder_00801ad0 DAT_011db6e4;
-extern Holder_00801ad0 DAT_011db79c;
-extern Holder_00801ad0 DAT_011db714;
-extern Holder_00801ad0 DAT_011db720;
-extern Holder_00801ad0 DAT_011db778;
-extern Obj0664_00801ad0 DAT_01200818;
-extern Obj6e5_00801ad0 DAT_01200810;
-extern Vec4Tmp_00801ad0 DAT_01200800;
-extern float DAT_012007f0, DAT_012007f4, DAT_012007e8;
-extern unsigned char DAT_012007f8;
-extern int DAT_012007ec;
-extern float DAT_011ae5f8, DAT_011ae5ec, DAT_011ae5e8;
-extern float DAT_011ae5fc, DAT_011ae5f0, DAT_011ae5f4;
+extern Setting_View42 fVATSDistortVerticalScale; // src: XBOX_RETAIL_PDB 0x83025f54 (old: DAT_011db6e4)
+extern Setting_View42 fVATSDistortHorizontalScale; // src: XBOX_RETAIL_PDB 0x83025f60 (old: DAT_011db79c)
+extern Setting_View42 fVATSBlurIntensity; // src: XBOX_RETAIL_PDB 0x83025f48 (old: DAT_011db714)
+extern Setting_View42 fVATSBlurRadius; // src: XBOX_RETAIL_PDB 0x83025f3c (old: DAT_011db720)
+extern Setting_View42 fVATSScanlineFrequency; // src: XBOX_RETAIL_PDB 0x83025f30 (old: DAT_011db778)
+extern NiPointer_View73 ImageSpaceEffectInterface_spMaskTexture; // src: XBOX_RETAIL_PDB 0x830990e0 (old: DAT_01200818)
+extern Obj6e5_00801ad0 ImageSpaceEffectInterface_spScanlinesTexture; // src: XBOX_RETAIL_PDB 0x830990d8 (old: DAT_01200810)
+extern NiColorA_View11 DAT_01200800;
+extern float ImageSpaceEffectInterface_fDistortVerticalScale, ImageSpaceEffectInterface_fDistortVerticalPosition, ImageSpaceEffectInterface_fVerticalHold; // src: XBOX_RETAIL_PDB 0x830990b8 (old: DAT_012007f0)
+extern unsigned char ImageSpaceEffectInterface_bDistortEverywhere; // src: XBOX_RETAIL_PDB 0x830990c0 (old: DAT_012007f8)
+extern int ImageSpaceEffectInterface_eClearFlag; // src: XBOX_RETAIL_PDB 0x830990b4 (old: DAT_012007ec)
+extern float ImageSpaceEffectInterface_fDistortHorizontalScale, ImageSpaceEffectInterface_fBlurIntensity, ImageSpaceEffectInterface_fBlurRadius; // src: XBOX_RETAIL_PDB 0x83035900 (old: DAT_011ae5f8)
+extern float ImageSpaceEffectInterface_fPulse, DAT_011ae5f0, ImageSpaceEffectInterface_fTextureUsedPart; // src: XBOX_RETAIL_PDB 0x83035904 (old: DAT_011ae5fc)
 extern const float DAT_01012054;
 struct EffectModeSetup
 {
@@ -1394,47 +1394,47 @@ struct EffectModeSetup
 // pdb locals: newcolor
 void EffectModeSetup::FOVATSEffectManager_PrepareHighlightEffect(int apSourceColors, RenderedTextureSource* apSourceMask, int apTarget, unsigned char abClearTarget)
 {
-    Vec4Tmp_00801ad0 vector;
-    vector.FUN_00414430(0.0f, 0.0f, 0.0f, 0.0f);
-    SystemColorManager_GetInstance(1, &vector)->FUN_00719060();
-    DAT_012007fc = 1;
-    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->GetEffect_004ebbc0(10)->SetFormType(1);
-    DAT_01200818.FUN_0066b0d0(apSourceMask->BSRenderedTexture_GetTexture(0));
+    NiColorA_View11 vector;
+    vector.NiColorA_Constructor(0.0f, 0.0f, 0.0f, 0.0f);
+    SystemColorManager_GetInstance(1, &vector)->SystemColorManager_GetColor_2();
+    ImageSpaceEffectInterface_eMode = 1;
+    ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_GetEffect(10)->SetFormType(1);
+    ImageSpaceEffectInterface_spMaskTexture.FUN_0066b0d0(apSourceMask->BSRenderedTexture_GetTexture(0));
     if (enabled)
     {
-        DAT_012007f0 = *DAT_011db6e4.Setting_Float_00403e20();
-        DAT_011ae5f8 = *DAT_011db79c.Setting_Float_00403e20();
-        DAT_012007f4 = value28c;
-        DAT_012007f8 = 0;
+        ImageSpaceEffectInterface_fDistortVerticalScale = *fVATSDistortVerticalScale.Setting_Float_2();
+        ImageSpaceEffectInterface_fDistortHorizontalScale = *fVATSDistortHorizontalScale.Setting_Float_2();
+        ImageSpaceEffectInterface_fDistortVerticalPosition = value28c;
+        ImageSpaceEffectInterface_bDistortEverywhere = 0;
     }
     else
     {
-        DAT_012007f0 = 0.0f;
-        DAT_011ae5f8 = 0.0f;
-        DAT_012007f4 = DAT_01012054;
+        ImageSpaceEffectInterface_fDistortVerticalScale = 0.0f;
+        ImageSpaceEffectInterface_fDistortHorizontalScale = 0.0f;
+        ImageSpaceEffectInterface_fDistortVerticalPosition = DAT_01012054;
     }
-    DAT_012007e8 = 0.0f;
-    DAT_01200810.FUN_006e5cc0(&unk2c4);
+    ImageSpaceEffectInterface_fVerticalHold = 0.0f;
+    ImageSpaceEffectInterface_spScanlinesTexture.FUN_006e5cc0(&unk2c4);
     DAT_01200800 = vector;
-    DAT_011ae5ec = *DAT_011db714.Setting_Float_00403e20();
-    DAT_011ae5e8 = *DAT_011db720.Setting_Float_00403e20();
-    DAT_011ae5ec += value2ac;
-    DAT_011ae5e8 += value2b0;
+    ImageSpaceEffectInterface_fBlurIntensity = *fVATSBlurIntensity.Setting_Float_2();
+    ImageSpaceEffectInterface_fBlurRadius = *fVATSBlurRadius.Setting_Float_2();
+    ImageSpaceEffectInterface_fBlurIntensity += value2ac;
+    ImageSpaceEffectInterface_fBlurRadius += value2b0;
     if (scaled)
     {
-        DAT_011ae5ec *= 1.0f + value2a8 * 0.5;
-        DAT_011ae5e8 *= 1.0f + value2a8;
+        ImageSpaceEffectInterface_fBlurIntensity *= 1.0f + value2a8 * 0.5;
+        ImageSpaceEffectInterface_fBlurRadius *= 1.0f + value2a8;
     }
-    DAT_011ae5fc = value2c0;
-    DAT_011ae5f0 = *DAT_011db778.Setting_Float_00403e20();
-    DAT_011ae5f4 = 1.0f;
-    DAT_012007ec = abClearTarget ? 1 : 0;
+    ImageSpaceEffectInterface_fPulse = value2c0;
+    DAT_011ae5f0 = *fVATSScanlineFrequency.Setting_Float_2();
+    ImageSpaceEffectInterface_fTextureUsedPart = 1.0f;
+    ImageSpaceEffectInterface_eClearFlag = abClearTarget ? 1 : 0;
 }
 
 struct Obj9
 {
-    bool GetAppCulled_00456610();
-    void FUN_00450f90(int);
+    bool NiAVObject_GetAppCulled();
+    void NiAVObject_SetAppCulled(int);
     int SkyObject_GetNiNode();
 };
 struct Mid9
@@ -1825,7 +1825,7 @@ struct Actor9
     virtual void vtbl120();
     virtual void vtbl121();
     virtual int vt1e8();
-    Mgr9* FUN_008d8520();
+    Mgr9* BSShaderNoLightingProperty_GetBaseTexture();
     Node9* FUN_004181e0();
 };
 
@@ -1845,7 +1845,7 @@ struct Sub9
 struct P2Obj
 {
     X10* FUN_008d80e0();
-    Svc9* FUN_006629f0();
+    Svc9* BSFaceGenNiNode_GetAnimationData();
 };
 struct This9
 {
@@ -2033,14 +2033,14 @@ struct This9
 };
 P2Obj* __cdecl Main_GetWorldSceneGraph();
 void __cdecl BSShaderUtil_AccumulateScene(Svc9*, void*, X10*);
-void __cdecl FUN_00b6c0d0(Svc9*, int, int);
+void __cdecl BSShaderUtil_RenderScene(Svc9*, int, int);
 
 // @fnv 0x00801450
 // src: COMMUNITY 0x00801450
 // pdb: FOVATSEffectManager::DrawSingleTarget | FOVATSEffectManager.obj | retail, upstream name already matches, high
 // pdb params: abQueryMode, aeDrawMode
 // pdb locals: pweapon, psg, pactor, pr, pprocess, pcam, pculler, bhidWeapon, pbodyPartData, ppart, plimbNode, i
-void Struct801420::FOVATSEffectManager_DrawSingleTarget(unsigned char abQueryMode, int aeDrawMode)
+void FOVATSEffectManager_View::FOVATSEffectManager_DrawSingleTarget(unsigned char abQueryMode, int aeDrawMode)
 {
     if (((This9*)this)->actor)
     {
@@ -2052,11 +2052,11 @@ void Struct801420::FOVATSEffectManager_DrawSingleTarget(unsigned char abQueryMod
         X10* x102 = q23->FUN_008d80e0();
         x102->BSCullingProcess_SetAccumulator(((This9*)this)->sub2cc.Modelloader_GetReferencedThis());
         x102->SetImpactDataSet_004fb0b0(1);
-        Svc9* svcX = q23->FUN_006629f0();
+        Svc9* svcX = q23->BSFaceGenNiNode_GetAnimationData();
         Mgr9* mgr2X = 0;
         Obj9* o1z = 0;
         if (((This9*)this)->actor->vt100())
-            mgr2X = actor_->FUN_008d8520();
+            mgr2X = actor_->BSShaderNoLightingProperty_GetBaseTexture();
         if (mgr2X)
             o1z = mgr2X->vt190(actor_->vt1e8());
         if (((This9*)this)->f23c == 0xe || aeDrawMode == 1)
@@ -2075,8 +2075,8 @@ void Struct801420::FOVATSEffectManager_DrawSingleTarget(unsigned char abQueryMod
             bool flag_ = 0;
             if (o1z)
             {
-                flag_ = !o1z->GetAppCulled_00456610();
-                o1z->FUN_00450f90(1);
+                flag_ = !o1z->NiAVObject_GetAppCulled();
+                o1z->NiAVObject_SetAppCulled(1);
             }
             BSShaderUtil_AccumulateScene(svcX, (void*)((This9*)this)->sub08.Modelloader_GetReferencedThis(), x102);
             if (((This9*)this)->actor->vt100())
@@ -2108,9 +2108,9 @@ void Struct801420::FOVATSEffectManager_DrawSingleTarget(unsigned char abQueryMod
                 }
             }
             if (o1z && flag_)
-                o1z->FUN_00450f90(0);
+                o1z->NiAVObject_SetAppCulled(0);
         }
-        FUN_00b6c0d0(svcX, ((This9*)this)->sub2cc.Modelloader_GetReferencedThis(), 0);
+        BSShaderUtil_RenderScene(svcX, ((This9*)this)->sub2cc.Modelloader_GetReferencedThis(), 0);
         x102->BSCullingProcess_SetAccumulator(0);
         x102->SetImpactDataSet_004fb0b0(0);
         if ((((This9*)this)->b129 && !(((This9*)this)->b2b4) || abQueryMode) && aeDrawMode != 1)

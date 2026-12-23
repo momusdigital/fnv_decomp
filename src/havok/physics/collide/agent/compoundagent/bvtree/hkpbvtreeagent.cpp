@@ -25,7 +25,7 @@ struct S_d2f5a0_Entry
     S_d2f5a0_Obj* m_obj;
 };
 typedef hkArrayBase<S_d2f5a0_Entry> S_d2f5a0_Array;
-struct S_d2f5a0
+struct hkpBvTreeAgent_View7 // src: XBOX_RETAIL_PDB 0x82a17350 (old: S_d2f5a0)
 {
     int unk0;
     int unk4;
@@ -38,7 +38,7 @@ struct S_d2f5a0
 // src: HAVOK_LIB 0x00d2f5a0
 // pdb: hkpBvTreeAgent::invalidateTim | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: input
-void S_d2f5a0::hkpBvTreeAgent_invalidateTim(int input)
+void hkpBvTreeAgent_View7::hkpBvTreeAgent_invalidateTim(int input)
 {
     for (S_d2f5a0_Entry *it = m_aiIndexedValues.begin(), *pEnd = m_aiIndexedValues.end(); it != pEnd; ++it)
         if (it->m_obj)
@@ -94,10 +94,10 @@ struct Built
     int field00;
     short field04;
     int field08;
-    void __thiscall FUN_00d2f980(int);
+    void __thiscall hkpBvTreeAgent_Constructor(int);
 };
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-// Allocates a 0x40-byte Built from the global allocator, sets its field04 to 0x40, and calls FUN_00d2f980 with arg4.
+// Allocates a 0x40-byte Built from the global allocator, sets its field04 to 0x40, and calls hkpBvTreeAgent_Constructor with arg4.
 // @fnv 0x00d2f9d0
 // src: HAVOK_LIB 0x00d2f9d0
 // pdb: hkpBvTreeAgent::createShapeBvAgent | hkpBvTreeAgent.obj | retail, upstream name already matches, high
@@ -107,7 +107,7 @@ void __cdecl hkpBvTreeAgent_createShapeBvAgent(int bodyA, int bodyB, int input, 
     hkMemoryRouter* global = hkMemoryRouter_getInstance();
     Built* pBuilt = (Built*)global->m_heap->blockAlloc(0x40);
     pBuilt->field04 = 0x40;
-    pBuilt->FUN_00d2f980(mgr);
+    pBuilt->hkpBvTreeAgent_Constructor(mgr);
 }
 
 void __cdecl hkpBvTreeAgent_staticLinearCast(void* apFirst, void* apSecond, void* apThird, void* apFourth, void* apFifth);
@@ -167,10 +167,10 @@ class D2FA00ReferencedObject
     short m_sReferenceCount;
 };
 
-class D2FA00Agent : public D2FA00ReferencedObject
+class hkpBvTreeAgent_View3 : public D2FA00ReferencedObject // src: XBOX_RETAIL_PDB 0x82a17880 (old: D2FA00Agent)
 {
   public:
-    __declspec(nothrow) D2FA00Agent(void* mgr);
+    __declspec(nothrow) hkpBvTreeAgent_View3(void* mgr);
 
     int unk08;
     int unk0C;
@@ -188,10 +188,10 @@ class D2FA00Agent : public D2FA00ReferencedObject
     int unk3C;
 };
 
-class D2FA00ShapeAgent : public D2FA00Agent
+class D2FA00ShapeAgent : public hkpBvTreeAgent_View3
 {
   public:
-    D2FA00ShapeAgent(void* mgr) : D2FA00Agent(mgr)
+    D2FA00ShapeAgent(void* mgr) : hkpBvTreeAgent_View3(mgr)
     {}
     virtual ~D2FA00ShapeAgent();
 };
@@ -201,7 +201,7 @@ class D2FA00ShapeAgent : public D2FA00Agent
 // src: HAVOK_LIB 0x00d2fa00
 // pdb: hkpBvTreeAgent::createBvTreeShapeAgent | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
-D2FA00Agent* __cdecl hkpBvTreeAgent_createBvTreeShapeAgent(const void* bodyA, const void* bodyB, const void* input, void* mgr)
+hkpBvTreeAgent_View3* __cdecl hkpBvTreeAgent_createBvTreeShapeAgent(const void* bodyA, const void* bodyB, const void* input, void* mgr)
 {
     return new D2FA00ShapeAgent(mgr);
 }
@@ -252,7 +252,7 @@ struct S_00d2f8f0_Arg
     char m_bFlag10;
 };
 
-struct S_00d2f8f0
+struct hkpBvTreeAgent_View6 // src: XBOX_RETAIL_PDB 0x82a17798 (old: S_00d2f8f0)
 {
     int unk00;
     int unk04;
@@ -266,7 +266,7 @@ struct S_00d2f8f0
 // @fnv 0x00d2f8f0
 // pdb: hkpBvTreeAgent::calcContentStatistics | hkpBvTreeAgent.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void S_00d2f8f0::WriteToStream(S_00d2f8f0_Arg* collector, int cls)
+void hkpBvTreeAgent_View6::WriteToStream(S_00d2f8f0_Arg* collector, int cls)
 {
     if ((m_iFlags & 0x80000000u) == 0 || collector->m_bFlag10 != 0)
     {
@@ -752,18 +752,19 @@ struct S_00d2f980_Mid : S_00d2f980_Base
     S_00d2f980_Mid(int p) : m8(p)
     {}
 };
-struct FUN_00d2f980 : S_00d2f980_Mid
+struct hkpBvTreeAgent_View5 : S_00d2f980_Mid // src: EXE 0x010ce8f4 (old: FUN_00d2f980)
 {
     S_00d2f980_Array m_aiIndexedValues;
     int unk18;
     int unk1C;
     __declspec(align(16)) S_00d2f980_Vec m20;
     S_00d2f980_Vec m30;
-    FUN_00d2f980(int p);
+    hkpBvTreeAgent_View5(int p);
 };
 // Initializes m30 and m20 to FLT_MAX, delegating to the S_00d2f980_Mid base constructor with p.
 // @fnv 0x00d2f980
-FUN_00d2f980::FUN_00d2f980(int p) : S_00d2f980_Mid(p)
+// src: XBOX_RETAIL_PDB 0x82a17880
+hkpBvTreeAgent_View5::hkpBvTreeAgent_View5(int p) : S_00d2f980_Mid(p)
 {
     m30.SetAllComponents(3.40282e+38f);
     m20 = m30;
@@ -1227,12 +1228,12 @@ struct SpawnedObject
     virtual ~SpawnedObject()
     {}
     unsigned short m_04;
-    SpawnedObject* FUN_00d2f980(int arg);
+    SpawnedObject* hkpBvTreeAgent_Constructor(int arg);
 };
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
-// Allocates a 0x40-byte object and calls FUN_00d2f980 with a4; unless the first m_a0 is less than the second, it then calls the destructor; returns the object.
+// Allocates a 0x40-byte object and calls hkpBvTreeAgent_View5 with a4; unless the first m_a0 is less than the second, it then calls the destructor; returns the object.
 // @fnv 0x00d2fa40
 // src: HAVOK_LIB 0x00d2fa40
 // pdb: hkpBvTreeAgent::createBvBvAgent | hkpBvTreeAgent.obj | retail, upstream name already matches, high
@@ -1247,13 +1248,13 @@ SpawnedObject* hkpBvTreeAgent_createBvBvAgent(FloatOwner* bodyA, FloatOwner* bod
         SlotAllocator* alloc = (SlotAllocator*)holder->m_heap;
         SpawnedObject* obj = (SpawnedObject*)alloc->Alloc(0x40);
         obj->m_04 = 0x40;
-        return obj->FUN_00d2f980(mgr);
+        return obj->hkpBvTreeAgent_Constructor(mgr);
     }
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
     SlotAllocator* alloc = (SlotAllocator*)holder->m_heap;
     SpawnedObject* obj = (SpawnedObject*)alloc->Alloc(0x40);
     obj->m_04 = 0x40;
-    obj->FUN_00d2f980(mgr);
+    obj->hkpBvTreeAgent_Constructor(mgr);
     obj->SpawnedObject::~SpawnedObject();
     return obj;
 }
@@ -1278,9 +1279,9 @@ struct SpawnedObject
 };
 
 extern "C" void hkpBvTreeAgent_createBvTreeShapeAgent();
-extern "C" void hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970();
-extern "C" void hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0();
-extern "C" void hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0();
+extern "C" void hkpSymmetricAgentLinearCast_staticGetPenetrations();
+extern "C" void hkpSymmetricAgentLinearCast_staticGetClosestPoints();
+extern "C" void hkpSymmetricAgentLinearCast_staticLinearCast_2();
 extern "C" void hkpBvTreeAgent_createShapeBvAgent();
 extern "C" void hkpBvTreeAgent_staticGetPenetrations();
 extern "C" void hkpBvTreeAgent_staticGetClosestPoints();
@@ -1297,9 +1298,9 @@ void hkpBvTreeAgent_registerAgent(SpawnedObject* dispatcher)
 {
     DescRecord desc;
     desc.fn0 = hkpBvTreeAgent_createBvTreeShapeAgent;
-    desc.fn1 = hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970;
-    desc.fn2 = hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0;
-    desc.fn3 = hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0;
+    desc.fn1 = hkpSymmetricAgentLinearCast_staticGetPenetrations;
+    desc.fn2 = hkpSymmetricAgentLinearCast_staticGetClosestPoints;
+    desc.fn3 = hkpSymmetricAgentLinearCast_staticLinearCast_2;
     desc.flagA = 1;
     desc.flagB = 1;
     dispatcher->AppendRecordAndRegisterAgents(&desc, 8, -1);

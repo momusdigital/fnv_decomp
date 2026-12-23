@@ -110,7 +110,7 @@ struct Obj
     Inner* inner;
 };
 
-extern hkError* DAT_01268360;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 // Returns true if obj->inner->getSomething() is one of 0,1,2,6,7,8; otherwise optionally reports an unsupported-constraint error and returns false.
 // @fnv 0x00ce9ba0
@@ -138,7 +138,7 @@ static bool _isConstraintSupported(Obj* constraint, bool warnIfNot) throw()
         unsigned int buf[128];
         hkErrStream stream(buf, 512);
         stream << "Unsupported type of constraint in rag doll";
-        DAT_01268360->message(1, 0xabbabf3b, (char*)buf, ".\\Utils\\hkaRagdollUtils.cpp", 129);
+        hkSingleton_s_instance_2->message(1, 0xabbabf3b, (char*)buf, ".\\Utils\\hkaRagdollUtils.cpp", 129);
     }
     return false;
 }
@@ -236,10 +236,10 @@ struct ScratchArray
 struct LogText
 {
     int unk00, unk04, unk08;
-    void FUN_00cb1600(void* storage, int length) throw();
+    void hkErrStream_Constructor(void* storage, int length) throw();
     LogText(void* storage, int length) throw()
     {
-        FUN_00cb1600(storage, length);
+        hkErrStream_Constructor(storage, length);
     }
     ~LogText() throw()
     {
@@ -255,10 +255,10 @@ extern "C" const char DAT_010cbdec[];
 extern "C" const char DAT_010cbe00[];
 extern "C" const char DAT_010cbd34[];
 struct BSAudio;
-BSAudio* __cdecl _FUN_00c85750() throw();
+BSAudio* __cdecl hkMemoryRouter_getInstance_2() throw();
 static ScratchAllocator* scratchState() throw()
 {
-    return reinterpret_cast<ScratchAllocator*>(_FUN_00c85750());
+    return reinterpret_cast<ScratchAllocator*>(hkMemoryRouter_getInstance_2());
 }
 static int* reserveScratch(int bytes) throw()
 {
@@ -412,7 +412,7 @@ extern "C" int __cdecl hkaRagdollUtils_reorderForRagdoll(void* rigidBodies, void
             ->ProcessAndReturnValue_00cc01c0(DAT_010cbdec)
             ->WriteInt(linkCount)
             ->ProcessAndReturnValue_00cc01c0(DAT_010cbe00);
-        DAT_01268360->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), DAT_010cbd34, 0x144);
+        hkSingleton_s_instance_2->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), DAT_010cbd34, 0x144);
         return 1;
     }
     int nodeBytes;
@@ -593,7 +593,7 @@ struct Ragdoll
     ArrayBase<Constraint*> constraints;
     ArrayBase<int> boneMap;
     Skeleton* skeleton;
-    Ragdoll* FUN_00ce2510(const ArrayBase<RigidBody*>&, const ArrayBase<Constraint*>&, Skeleton*,
+    Ragdoll* hkaRagdollInstance_Constructor(const ArrayBase<RigidBody*>&, const ArrayBase<Constraint*>&, Skeleton*,
                           const ArrayBase<int>&) throw();
     __forceinline Skeleton* getSkeleton() const throw()
     {
@@ -653,7 +653,7 @@ void __cdecl hkaRagdollUtils_splitRagdollInstanceShallow(Ragdoll* original, int 
         }
         Ragdoll* result = (Ragdoll*)scratchState()->heap->AllocateMemoryBlock(0x30);
         result->memorySizeAndFlags = 0x30;
-        result = result->FUN_00ce2510(bodies, constraints, original->getSkeleton(), remap);
+        result = result->hkaRagdollInstance_Constructor(bodies, constraints, original->getSkeleton(), remap);
         *outputs[partition] = result;
         HeapAllocator* allocator = scratchState()->heap;
         remap.size = 0;
@@ -889,9 +889,9 @@ struct hkQsXform
     hkQuaternion m_rotation;
     hkVector4 m_vScale;
 
-    hkBoolR ProcessAndReturnValue_00ce5120(const hkQsXform& other, float eps) const;
+    hkBoolR hkQsTransform_isApproximatelyEqual(const hkQsXform& other, float eps) const;
     void setFromTransformNoScale(const void* transform);
-    void CopyRotationAndTranslationToTarget(void* transformOut) const;
+    void hkQsTransform_copyToTransformNoScale(void* transformOut) const;
 
     __forceinline void SetProduct(const hkQsXform& t1, const hkQsXform& t2)
     {
@@ -946,8 +946,8 @@ struct ShapeObj
 {
     int unk00;
     unsigned short m_usMemSizeAndFlags;
-    ShapeObj* FUN_00cf5990(void* shape, const hkXform& t);
-    void FUN_00c905b0();
+    ShapeObj* hkpTransformShape_Constructor(void* shape, const hkXform& t);
+    void hkReferencedObject_removeReference();
 };
 struct Body
 {
@@ -1017,9 +1017,9 @@ struct Body
     void hkpRigidBody_setTransform(const hkXform& transform);
     void hkpRigidBody_setCenterOfMassLocal(const hkVector4& centerOfMass);
 };
-void __cdecl hkpEntity_RemapSingleEntityCollisionShapes(Body* body, MassA* a, MassB* b);
+void __cdecl hkpTransformCollapseUtil_collapseTransforms(Body* body, MassA* a, MassB* b);
 
-extern hkQsXform DAT_01268700;
+extern hkQsXform hkQsTransformIdentity; // src: XBOX_RETAIL_PDB 0x830fedc0 (old: DAT_01268700)
 extern float DAT_01017d00;
 
 static __forceinline SpawnedAllocator& heap(hkMemoryRouter* router)
@@ -1029,7 +1029,7 @@ static __forceinline SpawnedAllocator& heap(hkMemoryRouter* router)
 
 static __forceinline ErrorIface* GetError()
 {
-    return (ErrorIface*)DAT_01268360;
+    return (ErrorIface*)hkSingleton_s_instance_2;
 }
 
 // @fnv 0x00ce9880
@@ -1039,7 +1039,7 @@ static __forceinline ErrorIface* GetError()
 // pdb locals: worldFromBone, boneFromLocal, originalCenterOfMassWS, worldFromLocal, wasEnabled, theTransform, options, results, newTransform, newCenterOfMassLS
 static int moveRigidBodyPivot(const hkQsXform& rigidBody, Body* localFromBone)
 {
-    if (rigidBody.ProcessAndReturnValue_00ce5120(DAT_01268700, DAT_01017d00).m_cBooleanValue == 0)
+    if (rigidBody.hkQsTransform_isApproximatelyEqual(hkQsTransformIdentity, DAT_01017d00).m_cBooleanValue == 0)
     {
         hkQsXform bodyQs;
         bodyQs.setFromTransformNoScale(&localFromBone->m_kMotionTransform);
@@ -1054,22 +1054,22 @@ static int moveRigidBodyPivot(const hkQsXform& rigidBody, Body* localFromBone)
         hkXform kXform;
         {
             void* shape = localFromBone->m_pCollisionShape;
-            inv.CopyRotationAndTranslationToTarget(&kXform);
+            inv.hkQsTransform_copyToTransformNoScale(&kXform);
             ShapeObj* pShapeObj = (ShapeObj*)heap(hkMemoryRouter_getInstance()).allocate(0x70);
             pShapeObj->m_usMemSizeAndFlags = 0x70;
-            ShapeObj* pTransformedShape = pShapeObj->FUN_00cf5990(shape, kXform);
+            ShapeObj* pTransformedShape = pShapeObj->hkpTransformShape_Constructor(shape, kXform);
             localFromBone->SetCollisionShapeAndKey(pTransformedShape);
-            pTransformedShape->FUN_00c905b0();
+            pTransformedShape->hkReferencedObject_removeReference();
         }
         {
             MassA a;
             a.FUN_00d733e0();
             MassB b;
             b.FUN_00d73410();
-            hkpEntity_RemapSingleEntityCollisionShapes(localFromBone, &a, &b);
+            hkpTransformCollapseUtil_collapseTransforms(localFromBone, &a, &b);
         }
         GetError()->SetErrorCodeEnabled(0x2ff8c16f, bErrorEnabled);
-        combined.CopyRotationAndTranslationToTarget(&kXform);
+        combined.hkQsTransform_copyToTransformNoScale(&kXform);
         localFromBone->hkpRigidBody_setTransform(kXform);
         if (localFromBone->m_bFlag != 5)
         {

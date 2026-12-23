@@ -40,7 +40,7 @@ class BSDistantTreeShader : public BSShader
     virtual BSShader* CreateShader();
     void InitializeShaderData();
     void CreateConstantMaps();
-    BSDistantTreeShader* FUN_00bb6c30(NiD3DVertexDeclaration*);
+    BSDistantTreeShader* BSDistantTreeShader_Constructor(NiD3DVertexDeclaration*);
     void BSDistantTreeShader_LoadStagesAndPasses();
     // const NiRTTI* __cdecl BSDistantTreeShader::*()
     // BSDistantTreeShader

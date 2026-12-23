@@ -71,7 +71,7 @@ class NiTexturingProperty : public NiProperty
 
     unsigned int UpdateState_00a46410();
     void SetBaseTexture(void*);
-    void FUN_004f3200(int);
+    void NiTexturingProperty_SetBaseClampMode(int);
     void NiStencilProperty_SetStencilFailAction(int);
     void SetBaseMap(Map*);
 

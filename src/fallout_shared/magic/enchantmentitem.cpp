@@ -42,17 +42,17 @@ EnchantmentItem::EnchantmentItem()
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_00409160_Class
+struct EnchantmentItem_View // src: XBOX_DEBUG_PDB 0x824afe08 (confidence: medium) (old: FUN_00409160_Class)
 {
-    void FUN_004092a0();
+    void EnchantmentItem_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_004092a0, frees this when flags has bit 1 set, and returns this.
+// Calls EnchantmentItem_Destructor, frees this when flags has bit 1 set, and returns this.
 // @fnv 0x00409160
 // pdb: EnchantmentItem::`scalar deleting destructor' | EnchantmentItem.obj | retail, object-file run extension, low
-void* FUN_00409160_Class::DestroyIfFlagged(unsigned int flags)
+void* EnchantmentItem_View::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_004092a0();
+    EnchantmentItem_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -61,13 +61,14 @@ void* FUN_00409160_Class::DestroyIfFlagged(unsigned int flags)
 struct Unnamed
 {
     void __thiscall FUN_00409210();
-    void* __thiscall FUN_00409270(unsigned int);
+    void* __thiscall MagicItemForm_ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
 // Calls FUN_00409210, then frees this via _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00409270
+// src: XBOX_RETAIL_PDB 0x82269cc0
 // pdb: EnchantmentItem::~EnchantmentItem | EnchantmentItem.obj | debug, object-file run extension, low
-void* __thiscall Unnamed::FUN_00409270(unsigned int flags)
+void* __thiscall Unnamed::MagicItemForm_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00409210();
     if (flags & 1)
@@ -79,7 +80,7 @@ struct EP_008c48d0
 {
     MagicItem* GetEntryPoint();
 };
-struct CP_008c48d0
+struct TESObjectCELL_View16 // src: XBOX_RETAIL_PDB 0x82376258 (old: CP_008c48d0)
 {
     TESSound* GetPrevPath();
 };
@@ -96,7 +97,7 @@ void FUN_00409400_shell::CopySoundAndSpeakerData(MagicItem* apItem)
         return;
     ((BGSAcousticSpace*)((char*)this - 0x18))->SetNoonSound((TESSound*)((TESTopicInfo*)info)->GetConversationData());
     ((TESTopicInfo*)((char*)this - 0x18))->SetSpeaker(((EP_008c48d0*)info)->GetEntryPoint());
-    ((TES*)((char*)this - 0x18))->SetDawnSound(((CP_008c48d0*)info)->GetPrevPath());
+    ((TES*)((char*)this - 0x18))->SetDawnSound(((TESObjectCELL_View16*)info)->GetPrevPath());
     ((char*)this)[0x28] = ((char*)info)[0x40];
 }
 
@@ -109,12 +110,12 @@ struct EP_008c48d0
 {
     void* GetEntryPoint();
 };
-struct S_004063e0
+struct EffectItemList_View5 // src: XBOX_RETAIL_PDB 0x822671c0 (old: S_004063e0)
 {
     float GetTotalCost(int);
 };
 
-struct FUN_004094a0_Class
+struct EnchantmentItem_View3 // src: XBOX_RETAIL_PDB 0x82269778 (old: FUN_004094a0_Class)
 {
     float EnchantmentItem_GetCost(int);
 };
@@ -124,7 +125,7 @@ struct FUN_004094a0_Class
 // src: COMMUNITY 0x004094a0
 // pdb: EnchantmentItem::GetCost | EnchantmentItem.obj | retail, upstream name already matches, high
 // pdb params: apActor
-float FUN_004094a0_Class::EnchantmentItem_GetCost(int apActor)
+float EnchantmentItem_View3::EnchantmentItem_GetCost(int apActor)
 {
     if (((FlaggedData*)((char*)this - 0x24))->ContainsAnyFlag(1))
     {
@@ -132,7 +133,7 @@ float FUN_004094a0_Class::EnchantmentItem_GetCost(int apActor)
     }
     else
     {
-        return ((S_004063e0*)this)->GetTotalCost(0);
+        return ((EffectItemList_View5*)this)->GetTotalCost(0);
     }
 }
 }  // namespace fnv_004094a0
@@ -142,7 +143,7 @@ struct IMH
     int CombatController_GetCombatState(void);
 };
 
-struct FUN_00409fd0_shell : EnchantmentItem
+struct IngredientItem_View7 : EnchantmentItem // src: XBOX_RETAIL_PDB 0x8226a088 (old: FUN_00409fd0_shell)
 {
     bool IngredientItem_CompareMagicItemData(MagicItem* apCompare);
 };
@@ -153,7 +154,7 @@ struct FUN_00409fd0_shell : EnchantmentItem
 // pdb: IngredientItem::CompareMagicItemData | IngredientItem.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: palchemy
-bool FUN_00409fd0_shell::IngredientItem_CompareMagicItemData(MagicItem* apCompare)
+bool IngredientItem_View7::IngredientItem_CompareMagicItemData(MagicItem* apCompare)
 {
     EnchantmentItem* penchantment = (EnchantmentItem*)dynamic_cast<IngredientItem*>(apCompare);
     if (!penchantment)
@@ -178,16 +179,17 @@ struct TertiaryBase
 {
     virtual void access();
 };
-struct FUN_004092a0 : PrimaryBase, SecondaryBase, TertiaryBase
+struct EnchantmentItem_View2 : PrimaryBase, SecondaryBase, TertiaryBase // src: XBOX_RETAIL_PDB 0x822699b8 (confidence: medium) (old: FUN_004092a0)
 {
-    void FUN_00409340();
-    ~FUN_004092a0();
+    void SpellItem_ClearData();
+    ~EnchantmentItem_View2();
 };
-// Destructor that calls FUN_00409340 before the object is destroyed.
+// Destructor that calls SpellItem_ClearData before the object is destroyed.
 // @fnv 0x004092a0
-FUN_004092a0::~FUN_004092a0()
+// src: XBOX_RETAIL_PDB 0x822699b8 (confidence: medium)
+EnchantmentItem_View2::~EnchantmentItem_View2()
 {
-    FUN_00409340();
+    SpellItem_ClearData();
 }
 
 struct EnchantmentComparison : PrimaryBase, MagicItem

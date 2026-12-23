@@ -6,27 +6,27 @@
 #include "../../include/TESEscortPackageData.h"
 
 void _Deallocate(void*);
-// Calls FUN_0067bca0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls TESEscortPackageData_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0067bc30
 // pdb: TESEscortPackageData::`scalar deleting destructor' | PackageDataEscort.obj | retail, vtable slot, high
 void* TESEscortPackageData::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_0067bca0();
+    TESEscortPackageData_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_01068960;
+extern int TESEscortPackageData_vftable; // src: EXE 0x01068960 (old: DAT_01068960)
 
-// Calls the base constructor, sets the vtable to DAT_01068960, clears m_pPackageTarget, stores *pForm into m_iValue and returns this.
+// Calls the base constructor, sets the vtable to TESEscortPackageData_vftable, clears m_pPackageTarget, stores *pForm into m_iValue and returns this.
 // @fnv 0x0067bc60
 // pdb: TESEscortPackageData::TESEscortPackageData | PackageDataEscort.obj | debug, object-file gap fill, medium
 // pdb params: aEscData
 TESEscortPackageData* __thiscall TESEscortPackageData::ConstructFromForm(TESForm** pForm)
 {
     ((TESPackageData*)this)->TESPackageData::TESPackageData();
-    *(void**)this = &DAT_01068960;
+    *(void**)this = &TESEscortPackageData_vftable;
     pSearchLocation = 0;
     iFollowPackRadius = reinterpret_cast<int>(*pForm);
     return this;
@@ -51,10 +51,10 @@ void* memset(void*, int, unsigned int);
 }  // namespace fnv_0067bec0
 
 // @fnv 0x0067bec0
-// src: XBOX_PDB 0x0067bec0
+// src: XBOX_RETAIL_PDB 0x8247c448 (was XBOX_PDB)
 // pdb: TESEscortPackageData::Save | PackageDataEscort.obj | retail, vtable slot, high
 // pdb locals: escStruct
-void TESEscortPackageData::Save_0067bec0()
+void TESEscortPackageData::TESEscortPackageData_Save()
 {
     using namespace fnv_0067bec0;
     IntegerData valueBlock;
@@ -70,24 +70,24 @@ void TESEscortPackageData::Save_0067bec0()
 }
 
 namespace fnv_0067bf40 {
-struct FUN_0067fb60_holder
+struct PackageLocation_View19 // src: XBOX_RETAIL_PDB 0x8247fa10 (old: FUN_0067fb60_holder)
 {
     void PackageLocation_SaveGame(void*);
 };
 }  // namespace fnv_0067bf40
 
 // @fnv 0x0067bf40
-// src: COMMUNITY 0x0067bf40
+// src: XBOX_RETAIL_PDB 0x8247c508 (was COMMUNITY)
 // pdb: TESFollowPackageData::SaveGame | PackageDataFollow.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 // pdb locals: bhasLocation
-void TESEscortPackageData::SaveGame_0067bf40(BGSSaveFormBuffer* apSaveGameBuffer)
+void TESEscortPackageData::TESFollowPackageData_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData(reinterpret_cast<char*>(&iFollowPackRadius), 4, 0);
     bool hasLocation = (pSearchLocation != 0) ? true : false;
     apSaveGameBuffer->SaveData(reinterpret_cast<char*>(&hasLocation), 1, 0);
     if (hasLocation)
-        reinterpret_cast<fnv_0067bf40::FUN_0067fb60_holder*>(pSearchLocation)->PackageLocation_SaveGame(apSaveGameBuffer);
+        reinterpret_cast<fnv_0067bf40::PackageLocation_View19*>(pSearchLocation)->PackageLocation_SaveGame(apSaveGameBuffer);
 }
 
 struct LocationDescriptor
@@ -109,7 +109,7 @@ struct LocationDescriptor
 {
     LocationDescriptor();
     ~LocationDescriptor();
-    void PackageLocation_LoadGame_0067fbe0(BGSLoadFormBuffer*);
+    void PackageLocation_LoadGame_2(BGSLoadFormBuffer*);
     int pad[3];
 };
 }  // namespace fnv_0067c330
@@ -127,16 +127,16 @@ void TESEscortPackageData::TESFollowPackageData_LoadGame(BGSLoadFormBuffer* apLo
     if (hasLocation)
     {
         pSearchLocation = reinterpret_cast<LocationDescriptor*>(new fnv_0067c330::LocationDescriptor);
-        reinterpret_cast<fnv_0067c330::LocationDescriptor*>(pSearchLocation)->PackageLocation_LoadGame_0067fbe0(apLoadGameBuffer);
+        reinterpret_cast<fnv_0067c330::LocationDescriptor*>(pSearchLocation)->PackageLocation_LoadGame_2(apLoadGameBuffer);
     }
 }
 
-struct FUN_0067f030 : LocationDescriptor
+struct PackageLocation : LocationDescriptor // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_0067f030)
 {
     int unk08;
-    FUN_0067f030();
-    ~FUN_0067f030();
-    void FUN_0067f4d0(LocationDescriptor* pSource, int flags);
+    PackageLocation();
+    ~PackageLocation();
+    void PackageLocation_Copy(LocationDescriptor* pSource, int flags);
 };
 
 extern const int DAT_0119bdec;
@@ -161,8 +161,8 @@ void TESEscortPackageData::LoadPackageData(BGSLoadFormBuffer* apCopy)
         }
         if (pData->pSearchLocation != 0)
         {
-            pSearchLocation = new FUN_0067f030();
-            ((FUN_0067f030*)pSearchLocation)->FUN_0067f4d0(pData->pSearchLocation, 0);
+            pSearchLocation = new PackageLocation();
+            ((PackageLocation*)pSearchLocation)->PackageLocation_Copy(pData->pSearchLocation, 0);
         }
         iFollowPackRadius = pData->iFollowPackRadius;
     }

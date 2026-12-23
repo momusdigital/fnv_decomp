@@ -32,14 +32,14 @@ extern "C"
     extern const char DAT_010B92DC[];
     extern const char DAT_010B92E8[];
     extern const char DAT_010B92F8[];
-    extern unsigned char DAT_011F941E;
-    extern const unsigned char DAT_011F918C[];
-    extern const unsigned char DAT_011FA0C0[];
+    extern unsigned char BSShaderManager_bHDR_View; // src: XBOX_RETAIL_PDB 0x83034b89 (old: DAT_011F941E)
+    extern const unsigned char BSShaderManager_fTreeDimmer[]; // src: XBOX_RETAIL_PDB 0x83091f5c (old: DAT_011F918C)
+    extern const unsigned char BSShaderLightingProperty_pShaderLightConstants[]; // src: XBOX_RETAIL_PDB 0x83092d90 (confidence: medium) (old: DAT_011FA0C0)
     extern const unsigned char DAT_011FA0D0[];
     extern const unsigned char DAT_011FA0E0[];
     extern const unsigned char DAT_011FA280[];
     extern const unsigned char DAT_011FA290[];
-    extern const unsigned char DAT_01200618[];
+    extern const unsigned char SpeedTreeLeafShader_pGroupedVertexConstants[]; // src: XBOX_RETAIL_PDB 0x83098ee0 (confidence: medium) (old: DAT_01200618)
 
     void NiD3DPass_ReleasePassReference();
 }

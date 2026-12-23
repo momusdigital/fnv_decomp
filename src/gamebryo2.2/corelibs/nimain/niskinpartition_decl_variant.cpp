@@ -15,7 +15,7 @@ struct Holder
     unsigned int m_uiCount;
     bool ContainsSortedSubset(const Holder* pkOther);
 };
-extern int DAT_0109e47c;
+extern int NiSkinPartition_vftable; // src: EXE 0x0109e47c (old: DAT_0109e47c)
 struct P03MM
 {
     void __thiscall _DeallocateAlias(void* apMem);
@@ -26,7 +26,7 @@ struct S : NiRefObject
     int f4;
     int f8;
     void* fC;
-    void __thiscall SetVtableAndProcessState_00a824d0();
+    void __thiscall NiSkinPartition_Destructor();
 };
 struct NiTAbstractPoolAllocator_unsigned_int
 {
@@ -34,13 +34,13 @@ struct NiTAbstractPoolAllocator_unsigned_int
     struct RecursiveSpinLock* ms_kPoolState;
 };
 #include "../../../../include/RecursiveSpinLock.h"
-extern RecursiveSpinLock g_011c5f80;
+extern RecursiveSpinLock NiTAbstractPoolAllocator_ms_kSpinLock; // src: XBOX_RETAIL_PDB 0x8306350c (old: g_011c5f80)
 extern unsigned int DAT_011c5f84;
 extern NiTAbstractPoolAllocator_unsigned_int NiTAbstractPoolAllocator_unsigned_int_instance;
 void __stdcall PoolFreeUIntNode(void* a);
 void* __cdecl NiMalloc(unsigned int);
 void __cdecl NiFreeAlias(void*);
-struct FUN_00a82710_shell
+struct NiTSet_View10 // src: XBOX_RETAIL_PDB 0x82c18290 (old: FUN_00a82710_shell)
 {
     void* m_p;
     unsigned int m_iElementCount;
@@ -53,9 +53,9 @@ struct FUN_00a82890_shell
     char __thiscall ContainsAllIndexedTriples(const unsigned short* a, const void* b);
 };
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00a82c70_holder
+struct NiSkinPartition_View // src: XBOX_RETAIL_PDB 0x82c18008 (old: FUN_00a82c70_holder)
 {
-    void SetVtableAndProcessState_00a824d0();
+    void NiSkinPartition_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
 struct C082d30
@@ -82,18 +82,18 @@ struct MyCls
     void NiSkinData_ComputeBoneBounds(int);
     MyCls* InitFromData(int, int, const Dummy13&, int);
 };
-extern int DAT_0109e574;
+extern int NiSkinData_vftable; // src: EXE 0x0109e574 (old: DAT_0109e574)
 int __cdecl NiSkinData_ComputeBoneBounds();
 void* __cdecl _NiMalloc(unsigned int);
 void __cdecl _NiFree(void*);
-struct FUN_00a826b0_shell
+struct NiTSet_View9 // src: XBOX_RETAIL_PDB 0x82c181f8 (old: FUN_00a826b0_shell)
 {
     void* m_p;
     unsigned int m_uiItemCount;
     unsigned int m_uiBufferCapacity;
-    void ReleaseStorage_00a826b0(unsigned int n);
+    void NiTSet_Realloc(unsigned int n);
 };
-struct FUN_00a81ff0_elem
+struct NiSkinPartition_Partition_View4 // src: XBOX_DEBUG_PDB 0x83963c90 (old: FUN_00a81ff0_elem)
 {
     int m_00;
     int m_04;
@@ -106,16 +106,16 @@ struct FUN_00a81ff0_elem
     int m_20;
     int m_24;
     int m_28;
-    bool NiSkinPartition_Partition_IsEqual(const FUN_00a81ff0_elem* kPartition);
+    bool NiSkinPartition_Partition_IsEqual(const NiSkinPartition_Partition_View4* kPartition);
 };
-struct FUN_00a81ff0_cls
+struct NiObject_View // src: XBOX_RETAIL_PDB 0x82beb3a0 (old: FUN_00a81ff0_cls)
 {
     int m_00;
     int m_04;
     unsigned int m_uiItemCount;
-    FUN_00a81ff0_elem* m_pElements;
-    bool IsSameAs(const FUN_00a81ff0_cls* pObject);
-    bool Equals(const FUN_00a81ff0_cls* other);
+    NiSkinPartition_Partition_View4* m_pElements;
+    bool IsSameAs(const NiObject_View* pObject);
+    bool Equals(const NiObject_View* other);
 };
 struct S_00a82050_Node
 {

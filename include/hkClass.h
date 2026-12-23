@@ -40,12 +40,12 @@ public:
     const char* getName() const;
     unsigned int CalculateDatabaseSignature(int iFlags) const throw();
     const hkClassMember& __thiscall getMember(int memberIndex) const;
-    const char* FUN_00d46d40() const;
-    const hkClass* FUN_00d46d50() const;
-    int FUN_00d47120() const;
-    int FUN_00d46f70() const;
-    const hkVariant* FUN_00d47260(const char* id) const;
-    const hkClassMember& FUN_00d46f80(int i) const;
+    const char* hkClass_getName() const;
+    const hkClass* CellMopp_GetParent() const;
+    int hkClass_getDescribedVersion() const;
+    int hkClass_getNumDeclaredMembers() const;
+    const hkVariant* hkClass_getAttribute(const char* id) const;
+    const hkClassMember& hkClass_getDeclaredMember(int i) const;
 
     char* m_name;
     hkClass* m_parent;

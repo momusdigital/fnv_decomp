@@ -29,7 +29,7 @@ public:
     unsigned short GetCount();
     void InitLoadGame(int apLoadGameBuffer);
     unsigned short GetRefCount_0047d3d0();
-    ActorCause* UpdateState_0066e010(Actor* actor);
+    ActorCause* ActorCause_Destructor(Actor* actor);
 
     static void ClearActorCauseList(BGSLoadGameBuffer* buffer);
     static void SaveActorCauses(BGSLoadGameBuffer* buffer);

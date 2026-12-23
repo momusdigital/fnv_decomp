@@ -78,13 +78,13 @@ class HeapFreeBlock : public MemoryBlockHeader
 };
 
 class AbstractHeapLogger;
-extern AbstractHeapLogger* DAT_011f6388;
+extern AbstractHeapLogger* BSCoreMessage_pHandler; // src: XBOX_RETAIL_PDB 0x8309109c (old: DAT_011f6388)
 class AbstractHeapLogger
 {
   public:
     static __forceinline AbstractHeapLogger* Get()
     {
-        return DAT_011f6388;
+        return BSCoreMessage_pHandler;
     }
     virtual void vfn_00();
     virtual void vfn_04();
@@ -95,7 +95,7 @@ class AbstractHeapLogger
 };
 __forceinline bool AbstractHeapHasLog()
 {
-    return DAT_011f6388 != 0;
+    return BSCoreMessage_pHandler != 0;
 }
 extern "C"
 {

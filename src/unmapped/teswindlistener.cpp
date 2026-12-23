@@ -1,14 +1,15 @@
 
 
 float RandomFloat(float afMin, float afMax);
-struct S_0062e910
+struct TESWindListener_View2 // src: XBOX_RETAIL_PDB 0x82437a78 (old: S_0062e910)
 {
-    float RandomSignedFloat(float afSize);
+    float GetRandom(float afSize);
 };
 // @fnv 0x0062e910
+// src: XBOX_RETAIL_PDB 0x82437a78
 // pdb: TESWindListener::GetRandom | TESWindListener.obj | retail, vtable slot, high
 // pdb params: afSize
-float S_0062e910::RandomSignedFloat(float afSize)
+float TESWindListener_View2::GetRandom(float afSize)
 {
     return RandomFloat(-afSize, afSize);
 }

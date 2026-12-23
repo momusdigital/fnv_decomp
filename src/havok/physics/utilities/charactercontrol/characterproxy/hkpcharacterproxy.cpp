@@ -89,7 +89,7 @@ static __forceinline int VectorEquals3(const hkVector4& a,const hkVector4& b,flo
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp
 
-struct FUN_00cad480_Class {
+struct hkpCharacterProxy_View16 { // src: XBOX_RETAIL_PDB 0x8297fee8 (old: FUN_00cad480_Class)
     void __thiscall hkpCharacterProxy_fireContactAdded(void* point);
 };
 
@@ -98,7 +98,7 @@ struct FUN_00cad480_Class {
 // src: HAVOK_LIB 0x00cad480
 // pdb: hkpCharacterProxy::fireContactAdded | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: point
-void __thiscall FUN_00cad480_Class::hkpCharacterProxy_fireContactAdded(void* point)
+void __thiscall hkpCharacterProxy_View16::hkpCharacterProxy_fireContactAdded(void* point)
 {
     int count = *(int*)((char*)this + 0x84);
     for (--count; count >= 0; --count) {
@@ -107,14 +107,14 @@ void __thiscall FUN_00cad480_Class::hkpCharacterProxy_fireContactAdded(void* poi
     }
 }
 
-struct S_00cad440;
+struct hkpCharacterProxy_View33;
 
 struct S_00cad440_Listener {
     virtual void unk0();
-    virtual void Notify(S_00cad440* src, void* a, void* b);
+    virtual void Notify(hkpCharacterProxy_View33* src, void* a, void* b);
 };
 
-struct S_00cad440 {
+struct hkpCharacterProxy_View33 { // src: XBOX_RETAIL_PDB 0x8297fe88 (old: S_00cad440)
     int unk0;
     int unk4;
     int unk8;
@@ -157,22 +157,22 @@ struct S_00cad440 {
 // src: HAVOK_LIB 0x00cad440
 // pdb: hkpCharacterProxy::fireConstraintsProcessed | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: manifold, input
-void S_00cad440::hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input)
+void hkpCharacterProxy_View33::hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input)
 {
     for (int i = unk84 - 1; i >= 0; i--)
         unk80[i]->Notify(this, manifold, input);
 }
 
-struct CAD4C0Owner;
+struct hkpCharacterProxy_View8;
 
 struct CAD4C0Listener {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08();
-    virtual void notify(CAD4C0Owner* owner, void* data);
+    virtual void notify(hkpCharacterProxy_View8* owner, void* data);
 };
 
-struct CAD4C0Owner {
+struct hkpCharacterProxy_View8 { // src: XBOX_RETAIL_PDB 0x8297ff40 (old: CAD4C0Owner)
     int unk00;
     int unk04;
     int unk08;
@@ -216,13 +216,13 @@ struct CAD4C0Owner {
 // src: HAVOK_LIB 0x00cad4c0
 // pdb: hkpCharacterProxy::fireContactRemoved | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: point
-void CAD4C0Owner::hkpCharacterProxy_fireContactRemoved(void* point)
+void hkpCharacterProxy_View8::hkpCharacterProxy_fireContactRemoved(void* point)
 {
     for (int i = m_numListeners - 1; i >= 0; i--)
         m_kListeners[i]->notify(this, point);
 }
 
-struct FUN_00cad6f0_class
+struct hkpCharacterProxy_View18 // src: XBOX_RETAIL_PDB 0x82980208 (old: FUN_00cad6f0_class)
 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
@@ -234,7 +234,7 @@ struct FUN_00cad6f0_class
 };
 // Finds item in items, decrements itemCount, and moves the last entry into the removed slot.
 // @fnv 0x00cad6f0
-void FUN_00cad6f0_class::RemoveItem(void* item)
+void hkpCharacterProxy_View18::RemoveItem(void* item)
 {
     int index = 0;
     int count = itemCount;
@@ -260,12 +260,12 @@ found:
     }
 }
 
-struct FUN_00cade20_Class
+struct hkpCharacterProxy_View23 // src: XBOX_RETAIL_PDB 0x82980b40 (old: FUN_00cade20_Class)
 {
     void __thiscall hkpCharacterProxy_integrateImplementation(int, int, int, int, int, int);
 };
 
-struct FUN_00cafbd0_Class
+struct hkpCharacterProxy_View24 // src: XBOX_RETAIL_PDB 0x829831c0 (old: FUN_00cafbd0_Class)
 {
     void __thiscall hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth);
 };
@@ -273,9 +273,9 @@ struct FUN_00cafbd0_Class
 // Forwards the four arguments to FUN_00cade20 with two trailing zero arguments.
 // @fnv 0x00cafbd0
 // src: HAVOK_LIB 0x00cafbd0
-void __thiscall FUN_00cafbd0_Class::hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth)
+void __thiscall hkpCharacterProxy_View24::hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth)
 {
-    ((FUN_00cade20_Class*)this)->hkpCharacterProxy_integrateImplementation(first, second, third, fourth, 0, 0);
+    ((hkpCharacterProxy_View23*)this)->hkpCharacterProxy_integrateImplementation(first, second, third, fourth, 0, 0);
 }
 
 struct FNVAllocator {
@@ -339,24 +339,25 @@ void FNVOwner::hkpEntity_addEntityListener(int el) {
 namespace fnv_00cac120 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00cac120_cls {
+struct ahkpCharacterProxy_View { // src: XBOX_RETAIL_PDB 0x829833e8 (old: FUN_00cac120_cls)
     int unk00;
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void FUN_00cadb00();
+    void hkpCharacterProxy_Destructor();
 
-    FUN_00cac120_cls* FUN_00cac120(unsigned char acFlags);
+    ahkpCharacterProxy_View* ScalarDeletingDestructor(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
-// Calls FUN_00cadb00, then if bit 0 of acFlags is set frees this through the allocator from FUN_00c85750 using m_uSize, and returns this.
+// Calls hkpCharacterProxy_Destructor, then if bit 0 of acFlags is set frees this through the allocator from FUN_00c85750 using m_uSize, and returns this.
 // @fnv 0x00cac120
+// src: XBOX_RETAIL_PDB 0x829833e8
 // pdb: ahkpCharacterProxy::`scalar deleting destructor' | bhkCharacterProxy.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00cac120_cls* FUN_00cac120_cls::FUN_00cac120(unsigned char acFlags)
+ahkpCharacterProxy_View* ahkpCharacterProxy_View::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    FUN_00cadb00();
+    hkpCharacterProxy_Destructor();
     if (acFlags & 1) {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -379,15 +380,15 @@ struct S_00cac150_Scope {
     }
 };
 
-struct S_00cac150_Item1 {
-    void removeEntityListener_00c9c670(void* arg);
+struct hkpEntity_View13 { // src: XBOX_RETAIL_PDB 0x8296ca68 (old: S_00cac150_Item1)
+    void hkpEntity_removeEntityListener(void* arg);
 };
 
-struct S_00cac150_Item2 {
+struct hkpPhantom_View7 { // src: XBOX_RETAIL_PDB 0x829e6540 (old: S_00cac150_Item2)
     void RemoveListener(void* arg);
 };
 
-struct S_00cac150 {
+struct ahkpCharacterProxy_View4 { // src: XBOX_RETAIL_PDB 0x8297eb60 (confidence: medium) (old: S_00cac150)
     int unk00;
     int unk04;
     int m_arg1;
@@ -423,10 +424,10 @@ struct S_00cac150 {
     int unk80;
     int unk84;
     int unk88;
-    S_00cac150_Item1** m_items1;
+    hkpEntity_View13** m_items1;
     int m_count1;
     int unk94;
-    S_00cac150_Item2** m_items2;
+    hkpPhantom_View7** m_items2;
     int m_count2;
 
     void ClearItems();
@@ -436,10 +437,10 @@ struct S_00cac150 {
 // @fnv 0x00cac150
 // pdb: ahkpCharacterProxy::RemoveEntityListeners | bhkCharacterProxy.obj | retail, object-file run extension, low
 // pdb locals: tempMemContext, i, j
-void S_00cac150::ClearItems() {
+void ahkpCharacterProxy_View4::ClearItems() {
     S_00cac150_Scope scope(16);
     for (int i = 0; i < m_count1; ++i) {
-        m_items1[i]->removeEntityListener_00c9c670(&m_arg1);
+        m_items1[i]->hkpEntity_removeEntityListener(&m_arg1);
     }
     m_count1 = 0;
 
@@ -484,7 +485,7 @@ unsigned int CpuObject::hkpCharacterProxy_getPosition()
 
 extern float DAT_0101e2bc;
 
-struct FUN_00cacf10_cls {
+struct hkpCharacterProxy_View3 { // src: XBOX_RETAIL_PDB 0x8297f7c0 (old: FUN_00cacf10_cls)
     int unk00; int unk04; int unk08; int unk0C;
     int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C;
@@ -509,7 +510,7 @@ struct ArgminState {
 // src: COMMUNITY 0x00cacf10
 // pdb: hkpCharacterProxy::findSurface | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: info
-int FUN_00cacf10_cls::hkpCharacterProxy_findSurface(void* info) {
+int hkpCharacterProxy_View3::hkpCharacterProxy_findSurface(void* info) {
     ArgminState s;
     s.best = DAT_0101e2bc;
     s.idx = -1;
@@ -565,7 +566,7 @@ struct BhkElem {
 };
 
 struct BhkTarget {
-    void removeEntityListener_00c9c670(void* v);
+    void hkpEntity_removeEntityListener(void* v);
 };
 
 struct BhkProxy {
@@ -620,7 +621,7 @@ void BhkProxy::RemoveTarget(BhkTarget* entity)
         pProxy = (void*)this;
     else
         pProxy = (void*)0;
-    entity->removeEntityListener_00c9c670(pProxy);
+    entity->hkpEntity_removeEntityListener(pProxy);
 
     for (int i = m_uiItemCount - 1; i >= 0; i--) {
         BhkShape* p = m_elements[i].p;
@@ -675,7 +676,7 @@ extern "C" char str_010c8444[];
 extern "C" char str_010c8450[];
 extern "C" char str_010c8460[];
 
-struct FUN_00cad900_cls {
+struct hkpCharacterProxy_View19 { // src: XBOX_RETAIL_PDB 0x82980508 (old: FUN_00cad900_cls)
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -725,7 +726,7 @@ struct FUN_00cad900_cls {
 // src: XBOX_PDB 0x00cad900
 // pdb: hkpCharacterProxy::calcContentStatistics | hkpCharacterProxy.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void FUN_00cad900_cls::hkpCharacterProxy_calcContentStatistics(FUN_00cad900_arg* collector, int cls) {
+void hkpCharacterProxy_View19::hkpCharacterProxy_calcContentStatistics(FUN_00cad900_arg* collector, int cls) {
     if ((m7c & 0x80000000u) == 0 || collector->flag10 != 0) {
         int p = m74;
         int r = hkStatisticsCollector_getAllocatedSize(p, (m7c & 0x3fffffff) * 0x70);
@@ -759,7 +760,7 @@ struct PtrList {
 hkMemoryRouter* hkMemoryRouter_getInstance();
 void ResizeAudioStream(void* mem, PtrList* array, unsigned int sizeElem);
 
-struct FUN_00cada30_cls {
+struct hkpCharacterProxy_View20 { // src: XBOX_RETAIL_PDB 0x82980688 (old: FUN_00cada30_cls)
     int unk00;
 
     void hkpCharacterProxy_addCharacterProxyListener(void* cpl);
@@ -771,7 +772,7 @@ struct FUN_00cada30_cls {
 // pdb: hkpCharacterProxy::addCharacterProxyListener | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: cpl
 // pdb locals: assertBuf, ostr
-void FUN_00cada30_cls::hkpCharacterProxy_addCharacterProxyListener(void* cpl)
+void hkpCharacterProxy_View20::hkpCharacterProxy_addCharacterProxyListener(void* cpl)
 {
     PtrList* list = (PtrList*)((char*)this + 0x80);
     hkMemoryRouter* pAllocHolder = hkMemoryRouter_getInstance();
@@ -787,18 +788,18 @@ void FUN_00cada30_cls::hkpCharacterProxy_addCharacterProxyListener(void* cpl)
 }
 }  // namespace fnv_00cada30
 
-extern char str_0102f13c[];
-extern char DAT_0104e3d0[];
-extern char DAT_010c84a4[];
-extern char DAT_010c8488[];
-extern char DAT_010c8470[];
+extern char hkpEntityListener_vftable[]; // src: EXE 0x0102f13c (old: str_0102f13c)
+extern char hkpPhantomListener_vftable[]; // src: EXE 0x0104e3d0 (old: DAT_0104e3d0)
+extern char hkpCharacterProxy_vftable[]; // src: EXE 0x010c84a4 (old: DAT_010c84a4)
+extern char hkpCharacterProxy_vftable_8[]; // src: EXE 0x010c8488 (old: DAT_010c8488)
+extern char hkpCharacterProxy_vftable_c[]; // src: EXE 0x010c8470 (old: DAT_010c8470)
 
-struct FUN_00cad500_Class
+struct hkpCharacterProxy_View17 // src: XBOX_RETAIL_PDB 0x8297ff98 (old: FUN_00cad500_Class)
 {
     void __thiscall hkpCharacterProxy_updateFromCinfo(void* info);
 };
 
-struct FUN_00cada70_cls
+struct hkpCharacterProxy_View21 // src: XBOX_RETAIL_PDB 0x82980700 (old: FUN_00cada70_cls)
 {
     void* m_vtbl;
     unsigned char unk04[2];
@@ -843,7 +844,7 @@ struct FUN_00cada70_cls
     unsigned int m_9c;
     unsigned int m_a0;
 
-    FUN_00cada70_cls* hkpCharacterProxy_ctor(void* info);
+    hkpCharacterProxy_View21* hkpCharacterProxy_ctor(void* info);
 };
 
 // Initialises the object's vtable, pointers and numeric fields, then calls FUN_00cad500 with a1 and returns this.
@@ -851,14 +852,14 @@ struct FUN_00cada70_cls
 // src: XBOX_RETAIL_PDB 0x00cada70
 // pdb: hkpCharacterProxy::hkpCharacterProxy | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: info
-FUN_00cada70_cls* FUN_00cada70_cls::hkpCharacterProxy_ctor(void* info)
+hkpCharacterProxy_View21* hkpCharacterProxy_View21::hkpCharacterProxy_ctor(void* info)
 {
     *(unsigned short volatile*)&m_06 = 1;
-    *(void* volatile*)&m_08 = str_0102f13c;
-    *(void* volatile*)&m_0c = DAT_0104e3d0;
-    *(void* volatile*)&m_vtbl = DAT_010c84a4;
-    *(void* volatile*)&m_08 = DAT_010c8488;
-    *(void* volatile*)&m_0c = DAT_010c8470;
+    *(void* volatile*)&m_08 = hkpEntityListener_vftable;
+    *(void* volatile*)&m_0c = hkpPhantomListener_vftable;
+    *(void* volatile*)&m_vtbl = hkpCharacterProxy_vftable;
+    *(void* volatile*)&m_08 = hkpCharacterProxy_vftable_8;
+    *(void* volatile*)&m_0c = hkpCharacterProxy_vftable_c;
     *(unsigned int volatile*)&m_30 = 0;
     *(unsigned int volatile*)&m_74 = 0;
     *(unsigned int volatile*)&m_78 = 0;
@@ -870,7 +871,7 @@ FUN_00cada70_cls* FUN_00cada70_cls::hkpCharacterProxy_ctor(void* info)
     *(unsigned int volatile*)&m_8c = 0;
     *(unsigned int volatile*)&m_90 = 0;
     *(unsigned int volatile*)&m_a0 = 0x80000000u;
-    FUN_00cad500_Class* self = (FUN_00cad500_Class*)this;
+    hkpCharacterProxy_View17* self = (hkpCharacterProxy_View17*)this;
     m_98 = 0;
     m_9c = 0;
     self->hkpCharacterProxy_updateFromCinfo(info);
@@ -962,7 +963,7 @@ struct S00cacaa0_Disp {
     unsigned char m_table[64][32];
 };
 
-struct S00cacaa0_World {
+struct hkpWorld_View90 { // src: XBOX_RETAIL_PDB 0x829611a0 (old: S00cacaa0_World)
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2c; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3c; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4c; unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5c; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6c; unsigned int unk70; unsigned int unk74;
     S00cacaa0_Src* m_src;
     unsigned int unk7c;
@@ -997,14 +998,14 @@ struct S00cacaa0_Phantom {
     virtual void v10();
     virtual int v14();
     unsigned int unk04;
-    S00cacaa0_World* m_pOwningWorld;
+    hkpWorld_View90* m_pOwningWorld;
     unsigned int unk0c;
     S00cacaa0_Coll m_coll;
     unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; unsigned int unk0e4; unsigned int unk0e8; unsigned int unk0ec; unsigned int unk0f0; unsigned int unk0f4; unsigned int unk0f8; unsigned int unk0fc; unsigned int unk100; unsigned int unk104; unsigned int unk108; unsigned int unk10c; unsigned int unk110; unsigned int unk114; unsigned int unk118; unsigned int unk11c; unsigned int unk120; unsigned int unk124; unsigned int unk128; unsigned int unk12c; unsigned int unk130; unsigned int unk134; unsigned int unk138; unsigned int unk13c; unsigned int unk140; unsigned int unk144; unsigned int unk148; unsigned int unk14c; unsigned int unk150; unsigned int unk154; unsigned int unk158; unsigned int unk15c;
     S00cacaa0_Arr m_aiIndexedValues;
 };
 
-struct S00cacaa0_cls {
+struct hkpCharacterProxy_View28 { // src: XBOX_RETAIL_PDB 0x8297f290 (old: S00cacaa0_cls)
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c;
     hkVector4 m_v20;
     S00cacaa0_Phantom* m_pPhantom;
@@ -1017,10 +1018,10 @@ struct S00cacaa0_cls {
 // pdb: hkpCharacterProxy::linearCast | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: doWorldCast, input, castCollector, startCollector
 // pdb locals: lcInput, assertBuf, ostr
-void S00cacaa0_cls::hkpCharacterProxy_linearCast(bool doWorldCast, float* input, void* castCollector, void* startCollector)
+void hkpCharacterProxy_View28::hkpCharacterProxy_linearCast(bool doWorldCast, float* input, void* castCollector, void* startCollector)
 {
     S00cacaa0_Phantom* pPhantom = m_pPhantom;
-    S00cacaa0_World* world = pPhantom->m_pOwningWorld;
+    hkpWorld_View90* world = pPhantom->m_pOwningWorld;
     S00cacaa0_Coll* coll = &pPhantom->m_coll;
     if (doWorldCast) {
         world->hkpWorld_linearCast(coll, input, castCollector, startCollector);
@@ -1229,7 +1230,7 @@ struct ShapeData {
         for (int i=0;i<attrCount;++i) if(attrs[i].kind==k) return attrs[i].value;
         PropertyValue z={0};return z;
     }
-    void activate_00c9c1d0();
+    void hkpEntity_activate();
 };
 struct ContactBlock {
     hkVector4 position,normalAndDepth;
@@ -1390,7 +1391,7 @@ void ContactSolver::hkpCharacterProxy_applySurfaceInteractions(const float* step
             destination->impulse.set(sharedQuad(contactQuad(response.impulse)));
             ++destination;
         }else {
-            body->activate_00c9c1d0();
+            body->hkpEntity_activate();
             ((void (__thiscall*)(Motion*,const hkVector4*,const hkVector4*))motion->vtable[20])(motion,&response.impulse,&response.location);
         }
     }
@@ -1399,7 +1400,7 @@ void ContactSolver::hkpCharacterProxy_applySurfaceInteractions(const float* step
 }  // namespace fnv_00cacf80
 
 struct HkEntity289 {
-    void removeEntityListener_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
 };
 struct HkPhantom289 {
     void RemoveListener(void* listener) throw();
@@ -1410,7 +1411,7 @@ struct HkWorldLock289 {
 };
 struct HkWorld289 {
     void hkpWorldObject_removeProperty(HkWorldLock289* key, unsigned int auiFlags) throw();
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 
 template <class T> struct HkArray289 {
@@ -1443,7 +1444,7 @@ struct HkPhantomListener289 {
     virtual ~HkPhantomListener289() {}
 };
 
-struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListener289 {
+struct hkpCharacterProxy_View22 : HkReferencedObject289, HkEntityListener289, HkPhantomListener289 { // src: XBOX_RETAIL_PDB 0x829807b8 (old: FUN_00cadb00)
     int unk10;
     int unk14;
     int unk18;
@@ -1474,16 +1475,17 @@ struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListe
     HkArray289<HkEntity289*> m_kActorEntries;
     HkArray289<HkPhantom289*> m_kPhantoms;
 
-    virtual ~FUN_00cadb00();
+    virtual ~hkpCharacterProxy_View22();
 };
 
-// Removes this listener from every entity and phantom, clears both arrays, then calls FUN_00cd2a50 and FUN_00c905b0 on m_pOwningWorld.
+// Removes this listener from every entity and phantom, clears both arrays, then calls FUN_00cd2a50 and hkReferencedObject_removeReference on m_pOwningWorld.
 // @fnv 0x00cadb00
+// src: XBOX_RETAIL_PDB 0x829807b8
 // pdb: hkpCharacterProxy::~hkpCharacterProxy | hkpCharacterProxy.obj | retail, object-file gap fill, high
-FUN_00cadb00::~FUN_00cadb00()
+hkpCharacterProxy_View22::~hkpCharacterProxy_View22()
 {
     for (int i = 0; i < m_kActorEntries.m_iElementCount; i++) {
-        m_kActorEntries.m_data[i]->removeEntityListener_00c9c670(static_cast<HkEntityListener289*>(this));
+        m_kActorEntries.m_data[i]->hkpEntity_removeEntityListener(static_cast<HkEntityListener289*>(this));
     }
     m_kActorEntries.clear();
 
@@ -1494,7 +1496,7 @@ FUN_00cadb00::~FUN_00cadb00()
 
     HkWorldLock289 lock;
     m_pOwningWorld->hkpWorldObject_removeProperty(&lock, 0x1300);
-    m_pOwningWorld->FUN_00c905b0();
+    m_pOwningWorld->hkReferencedObject_removeReference();
 }
 
 extern float DAT_0104da48;
@@ -1557,7 +1559,7 @@ struct S_Collector : S_CdBase {
     virtual ~S_Collector() throw() {}
 };
 
-struct S00cafbf0_Obj {
+struct hkpCharacterProxy_View6 { // src: XBOX_RETAIL_PDB 0x82980b40 (old: S00cafbf0_Obj)
     void hkpCharacterProxy_integrateImplementation(int, int, S_Collector*, S_Collector*, int, int) throw();
     void hkpCharacterProxy_integrateMultithreaded(int stepInfo, int gravity, int command, int maxInteractions) throw();
 };
@@ -1568,7 +1570,7 @@ struct S00cafbf0_Obj {
 // pdb: hkpCharacterProxy::integrateMultithreaded | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: stepInfo, gravity, command, maxInteractions
 // pdb locals: startPointCollector, castCollector
-void S00cafbf0_Obj::hkpCharacterProxy_integrateMultithreaded(int stepInfo, int gravity, int command, int maxInteractions) throw() {
+void hkpCharacterProxy_View6::hkpCharacterProxy_integrateMultithreaded(int stepInfo, int gravity, int command, int maxInteractions) throw() {
     S_Collector first;
     S_Collector second;
     hkpCharacterProxy_integrateImplementation(stepInfo, gravity, &first, &second, command, maxInteractions);
@@ -1711,32 +1713,32 @@ struct S_00caf4d0_EntityListener { virtual void elUnk00(); };
 struct S_00caf4d0_PhantomListener { virtual void plUnk00(); };
 struct S_00caf4d0_TrackerBase { virtual void tbUnk00(); int unk04; };
 
-struct S_00caf4d0_Entity {
+struct hkpEntity_View2 { // src: XBOX_RETAIL_PDB 0x8296c950 (old: S_00caf4d0_Entity)
     void hkpEntity_addEntityListener(S_00caf4d0_EntityListener* el) throw();
-    void removeEntityListener_00c9c670(S_00caf4d0_EntityListener* l) throw();
+    void hkpEntity_removeEntityListener(S_00caf4d0_EntityListener* l) throw();
 };
-struct S_00caf4d0_Phantom {
+struct hkpPhantom_View2 { // src: XBOX_RETAIL_PDB 0x829e6540 (old: S_00caf4d0_Phantom)
     void hkpPhantom_addPhantomListener(S_00caf4d0_PhantomListener* el) throw();
     void RemoveListener(S_00caf4d0_PhantomListener* l) throw();
 };
 
 extern float DAT_0104da48;
-extern const float g_011dd8bc_arg1;
+extern const float ImpactMixer_fMedWpnSpeed_arg1;
 
-static inline S_00caf4d0_Entity* getRigidBody_caf(const S_00caf4d0_Collidable* c) throw()
+static inline hkpEntity_View2* getRigidBody_caf(const S_00caf4d0_Collidable* c) throw()
 {
     if (c->m_type == 1)
-        return (S_00caf4d0_Entity*)c->getOwner();
+        return (hkpEntity_View2*)c->getOwner();
     return 0;
 }
-static inline S_00caf4d0_Phantom* getPhantom_caf(const S_00caf4d0_Collidable* c) throw()
+static inline hkpPhantom_View2* getPhantom_caf(const S_00caf4d0_Collidable* c) throw()
 {
     if (c->m_type == 2)
-        return (S_00caf4d0_Phantom*)c->getOwner();
+        return (hkpPhantom_View2*)c->getOwner();
     return 0;
 }
 
-struct S_00caf4d0_Tracker : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S_00caf4d0_PhantomListener {
+struct hkpCharacterProxy_View : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S_00caf4d0_PhantomListener { // src: XBOX_RETAIL_PDB 0x8297f7c0 (old: S_00caf4d0_Tracker)
     int unk10;
     int unk14;
     int unk18;
@@ -1764,8 +1766,8 @@ struct S_00caf4d0_Tracker : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S
     int unk70;
     S_00caf4d0_Array<S_00caf4d0_Point> m_kPoints;      // 0x74
     S_00caf4d0_Array<void*> m_kListeners;              // 0x80
-    S_00caf4d0_Array<S_00caf4d0_Entity*> m_kActorEntries;  // 0x8c
-    S_00caf4d0_Array<S_00caf4d0_Phantom*> m_kPhantoms; // 0x98
+    S_00caf4d0_Array<hkpEntity_View2*> m_kActorEntries;  // 0x8c
+    S_00caf4d0_Array<hkpPhantom_View2*> m_kPhantoms; // 0x98
 
     float hkpCharacterProxy_surfaceDistance(const S_00caf4d0_Point* p1, const S_00caf4d0_Point* p2) throw();
     void hkpCharacterProxy_fireContactRemoved(const S_00caf4d0_Point* point) throw();
@@ -1781,12 +1783,12 @@ struct S_00caf4d0_Tracker : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S
 // pdb: hkpCharacterProxy::updateManifold | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: startPointCollector, castCollector, isMultithreaded
 // pdb locals: startPointHits, body, phantom
-void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Collector* startPointCollector, const S_00caf4d0_Collector* castCollector, bool isMultithreaded) throw()
+void hkpCharacterProxy_View::hkpCharacterProxy_updateManifold(const S_00caf4d0_Collector* startPointCollector, const S_00caf4d0_Collector* castCollector, bool isMultithreaded) throw()
 {
     if (!isMultithreaded)
     {
         for (int i = 0; i < m_kActorEntries.GetLogicalSize(); i++)
-            m_kActorEntries[i]->removeEntityListener_00c9c670(this);
+            m_kActorEntries[i]->hkpEntity_removeEntityListener(this);
         for (int i = 0; i < m_kPhantoms.GetLogicalSize(); i++)
             m_kPhantoms[i]->RemoveListener(this);
     }
@@ -1891,7 +1893,7 @@ void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Colle
     {
         if (m_kPoints[i].m_pCollidableB->m_type == 1)
         {
-            S_00caf4d0_Entity* entity = getRigidBody_caf(m_kPoints[i].m_pCollidableB);
+            hkpEntity_View2* entity = getRigidBody_caf(m_kPoints[i].m_pCollidableB);
             if (entity && m_kActorEntries.indexOf(entity) == -1)
             {
                 if (!isMultithreaded)
@@ -1901,7 +1903,7 @@ void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Colle
         }
         if (m_kPoints[i].m_pCollidableB->m_type == 2)
         {
-            S_00caf4d0_Phantom* phantom = getPhantom_caf(m_kPoints[i].m_pCollidableB);
+            hkpPhantom_View2* phantom = getPhantom_caf(m_kPoints[i].m_pCollidableB);
             if (phantom && m_kPhantoms.indexOf(phantom) == -1)
             {
                 if (!isMultithreaded)
@@ -1940,10 +1942,10 @@ struct CadColl {
     unsigned char m_type;
     void* getOwner() const throw() { return (void*)((char*)this + m_iOwnerOffset); }
 };
-static inline S_00caf4d0_Phantom* getPhantom_cad(const CadColl* c) throw()
+static inline hkpPhantom_View2* getPhantom_cad(const CadColl* c) throw()
 {
     if (c->m_type == 2)
-        return (S_00caf4d0_Phantom*)c->getOwner();
+        return (hkpPhantom_View2*)c->getOwner();
     return 0;
 }
 struct CadPoint {
@@ -1987,7 +1989,7 @@ struct CadPtrArray {
             m_data[index] = m_data[m_iElementCount];
     }
 };
-struct Cad820Cls : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantomListener {
+struct hkpCharacterProxy_View9 : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantomListener { // src: XBOX_RETAIL_PDB 0x829803c0 (old: Cad820Cls)
     int unk10;
     int unk14;
     int unk18;
@@ -2015,7 +2017,7 @@ struct Cad820Cls : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantom
     int unk70;
     S_00caf4d0_Array<CadPoint> m_kPoints;
     S_00caf4d0_Array<void*> m_kListeners;
-    S_00caf4d0_Array<S_00caf4d0_Entity*> m_kActorEntries;
+    S_00caf4d0_Array<hkpEntity_View2*> m_kActorEntries;
     CadPtrArray m_kPhantoms;
 
     void hkpPhantomListener_phantomRemovedCallback(CadPhantom* phantom) throw();
@@ -2026,12 +2028,12 @@ struct Cad820Cls : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantom
 // pdb: hkpCharacterProxy::phantomRemovedCallback | hkpCharacterProxy.obj | retail, vtable slot, high
 // pdb params: phantom
 // pdb locals: assertBuf, ostr
-void Cad820Cls::hkpPhantomListener_phantomRemovedCallback(CadPhantom* phantom) throw()
+void hkpCharacterProxy_View9::hkpPhantomListener_phantomRemovedCallback(CadPhantom* phantom) throw()
 {
     phantom->RemoveListener(this);
     for (int i = m_kPoints.GetLogicalSize() - 1; i >= 0; --i)
     {
-        if (getPhantom_cad(m_kPoints[i].m_pCollidableB) == (S_00caf4d0_Phantom*)phantom)
+        if (getPhantom_cad(m_kPoints[i].m_pCollidableB) == (hkpPhantom_View2*)phantom)
             m_kPoints.removeAt(i);
     }
     m_kPhantoms.removeAt(m_kPhantoms.indexOf(phantom));
@@ -2057,7 +2059,7 @@ struct S00cafd90_Info {
 
 struct S00cafd90_Body;
 
-struct S00cafd90_Conv {
+struct hkpRigidBody_View36 { // src: XBOX_DEBUG_PDB 0x8332ff30 (old: S00cafd90_Conv)
     __declspec(noalias) void hkpRigidBody_getPointVelocity(S00cafd90_Body* p, LocalM128* vecOut);
 };
 
@@ -2083,19 +2085,19 @@ struct S00cafd90_Body {
 extern double DAT_0101ffa0;
 extern double DAT_01020758;
 
-static __forceinline S00cafd90_Conv* S00cafd90_ConvOf(S00cafd90_Body* b)
+static __forceinline hkpRigidBody_View36* S00cafd90_ConvOf(S00cafd90_Body* b)
 {
     S00cafd90_Info* info = b->unk48;
     if (info->unk18 != 1)
         return 0;
-    return (S00cafd90_Conv*)((char*)info + info->unk10);
+    return (hkpRigidBody_View36*)((char*)info + info->unk10);
 }
 
 static __forceinline hkVector4 S00cafd90_Pos(S00cafd90_Body* b)
 {
     hkVector4 r;
     r.m_vComponents = _mm_setzero_ps();
-    if (S00cafd90_Conv* c = S00cafd90_ConvOf(b))
+    if (hkpRigidBody_View36* c = S00cafd90_ConvOf(b))
         c->hkpRigidBody_getPointVelocity(b, &r.m_vComponents);
     return r;
 }
@@ -2116,7 +2118,7 @@ static __forceinline float S00cafd90_Dot3(LocalM128 a, LocalM128 b)
 // pdb: hkpCharacterProxy::surfaceDistance | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: p1, p2
 // pdb locals: p2Vel, p1Vel
-float FUN_00cacf10_cls::hkpCharacterProxy_surfaceDistance(void* p1, void* p2)
+float hkpCharacterProxy_View3::hkpCharacterProxy_surfaceDistance(void* p1, void* p2)
 {
     S00cafd90_Body* a = (S00cafd90_Body*)p1;
     S00cafd90_Body* b = (S00cafd90_Body*)p2;
@@ -2187,7 +2189,7 @@ struct S00cacd60_Collidable {
     __forceinline int getType() const { return m_type; }
     __forceinline void* getOwner() const { return const_cast<char*>(reinterpret_cast<const char*>(this) + m_iOwnerOffset); }
 };
-class S00cacd60_Body {
+class hkpRigidBody_View35 { // src: XBOX_DEBUG_PDB 0x8332ff30 (old: S00cacd60_Body)
 public:
     S00cacd60_Collidable m_coll;
     int unk1c;
@@ -2246,9 +2248,9 @@ public:
     __forceinline const hkVector4& getCenterOfMassInWorld() const { return getRigidMotion()->GetMotionState()->getSweptTransform().m_vCenterOfMass1; }
     void hkpRigidBody_getPointVelocity(const hkVector4& p, hkVector4& vecOut) const;
 };
-__forceinline S00cacd60_Body* S00cacd60_GetRigidBody(const S00cacd60_Collidable* c) {
+__forceinline hkpRigidBody_View35* S00cacd60_GetRigidBody(const S00cacd60_Collidable* c) {
     if (c->getType() == 1) {
-        return static_cast<S00cacd60_Body*>(c->getOwner());
+        return static_cast<hkpRigidBody_View35*>(c->getOwner());
     }
     return 0;
 }
@@ -2287,7 +2289,7 @@ struct S00cacd60_Surface {
     float m_fDynamicFriction;
     int m_priority;
 };
-class S00cacd60_Proxy {
+class hkpCharacterProxy_View29 { // src: XBOX_RETAIL_PDB 0x8297f5b8 (old: S00cacd60_Proxy)
 public:
     int unk00;
     int unk04;
@@ -2339,7 +2341,7 @@ public:
 // src: COMMUNITY 0x00cacd60
 // pdb: hkpCharacterProxy::extractSurfaceConstraintInfo | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: hit, surface, timeTravelled
-void S00cacd60_Proxy::hkpCharacterProxy_extractSurfaceConstraintInfo(const S00cacd60_Hit& hit, S00cacd60_Surface& surface, float timeTravelled) const {
+void hkpCharacterProxy_View29::hkpCharacterProxy_extractSurfaceConstraintInfo(const S00cacd60_Hit& hit, S00cacd60_Surface& surface, float timeTravelled) const {
     surface.m_kTriangleNormal = hit.m_kPoint.getSeparatingNormal();
     surface.m_kTriangleNormal(3) -= static_cast<S00cacd60_Real>(m_fKeepDistance);
     surface.m_fStaticFriction = m_staticFriction38;
@@ -2348,7 +2350,7 @@ void S00cacd60_Proxy::hkpCharacterProxy_extractSurfaceConstraintInfo(const S00ca
     surface.m_fExtraDownStaticFriction = m_extraDown54;
     surface.m_fVelocity.setZero4();
     surface.m_priority = 0;
-    S00cacd60_Body* body = S00cacd60_GetRigidBody(hit.m_pRootCollidableB);
+    hkpRigidBody_View35* body = S00cacd60_GetRigidBody(hit.m_pRootCollidableB);
     if (body) {
         if (body->isFixedOrKeyframed()) {
             body->hkpRigidBody_getPointVelocity(hit.m_kPoint.getPosition(), surface.m_fVelocity);
@@ -2475,7 +2477,7 @@ static __forceinline LocalM128 Dot3(LocalM128 x, LocalM128 y) {
     LocalM128 p = _mm_mul_ps(x, y);
     return _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p));
 }
-struct S_00cacc50 {
+struct hkpCharacterProxy_View32 { // src: XBOX_RETAIL_PDB 0x8297f4b8 (old: S_00cacc50)
     int unk00;
     int unk04;
     int unk08;
@@ -2508,7 +2510,7 @@ struct S_00cacc50 {
 // pdb: hkpCharacterProxy::moveToLinearCastHitPosition | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: output, castCollector, castInput, position
 // pdb locals: fraction, assertBuf, ostr
-float S_00cacc50::hkpCharacterProxy_moveToLinearCastHitPosition(const S_A& output, S_B* castCollector, S_Pad<hkVector4> castInput, S_Pad<hkVector4> position) {
+float hkpCharacterProxy_View32::hkpCharacterProxy_moveToLinearCastHitPosition(const S_A& output, S_B* castCollector, S_Pad<hkVector4> castInput, S_Pad<hkVector4> position) {
     const S_A* ap = &output;
     LocalM128 v = ap->v.m_vComponents;
     S_Inner* q = castCollector->m10;
@@ -2551,16 +2553,16 @@ struct S_00cad500_Elem16 {
     int unk0C;
 };
 
-struct S_00cad500_This;
+struct hkpCharacterProxy_View7;
 
 struct S_00cad500_Pair {
-    S_00cad500_This* a;
+    hkpCharacterProxy_View7* a;
     int b;
-    S_00cad500_Pair(S_00cad500_This* a_, int b_) { a = a_; b = b_; }
+    S_00cad500_Pair(hkpCharacterProxy_View7* a_, int b_) { a = a_; b = b_; }
     S_00cad500_Pair(const S_00cad500_Pair& o) { a = o.a; b = o.b; }
 };
 
-struct S_00cad500_Ref {
+struct hkpWorldObject_View { // src: XBOX_RETAIL_PDB 0x829ad3c8 (old: S_00cad500_Ref)
     int unk00;
     int unk04;
     int m_08;
@@ -2593,15 +2595,15 @@ struct S_00cad500_Ref {
     int unk74;
     S_00cad500_Elem16* m_78;
     int m_7c;
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
     void AddEntry(int id, S_00cad500_Pair p);
 };
 
-struct S_00cad500_E1 {
-    void removeEntityListener_00c9c670(void* p);
+struct hkpEntity_View14 { // src: XBOX_RETAIL_PDB 0x8296ca68 (old: S_00cad500_E1)
+    void hkpEntity_removeEntityListener(void* p);
 };
-struct S_00cad500_E2 {
+struct hkpPhantom_View8 { // src: XBOX_RETAIL_PDB 0x829e6540 (old: S_00cad500_E2)
     void RemoveListener(void* p);
 };
 
@@ -2619,7 +2621,7 @@ struct S_00cad500_Src {
     hkVector4 m_30;
     float m_40;
     float m_44;
-    S_00cad500_Ref* m_48;
+    hkpWorldObject_View* m_48;
     float m_4c;
     float m_50;
     int m_54;
@@ -2633,14 +2635,14 @@ struct S_00cad500_Src {
     int unk71;
 };
 
-struct S_00cad500_This {
+struct hkpCharacterProxy_View7 { // src: XBOX_RETAIL_PDB 0x8297f128 (old: S_00cad500_This)
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
     hkVector4 m_10;
     hkVector4 m_20;
-    S_00cad500_Ref* m_30;
+    hkpWorldObject_View* m_30;
     float m_34;
     float m_38;
     int unk3C;
@@ -2660,10 +2662,10 @@ struct S_00cad500_This {
     int unk80;
     int unk84;
     int unk88;
-    S_00cad500_E1** m_8c;
+    hkpEntity_View14** m_8c;
     int m_90;
     int unk94;
-    S_00cad500_E2** m_98;
+    hkpPhantom_View8** m_98;
     int m_9c;
     int unkA0;
     float m_a4;
@@ -2696,11 +2698,11 @@ __forceinline void S_00cad500_Normalize3(hkVector4& v, float zero, float three, 
 // pdb: hkpCharacterProxy::updateFromCinfo | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: info
 // pdb locals: assertBuf, ostr
-void S_00cad500_This::hkpCharacterProxy_updateFromCinfo(S_00cad500_Src* info)
+void hkpCharacterProxy_View7::hkpCharacterProxy_updateFromCinfo(S_00cad500_Src* info)
 {
-    info->m_48->FUN_00c90510();
+    info->m_48->hkReferencedObject_addReference();
     if (m_30) {
-        m_30->FUN_00c905b0();
+        m_30->hkReferencedObject_removeReference();
     }
     reinterpret_cast<LocalM128&>(m_10) = reinterpret_cast<LocalM128&>(info->m_10);
     m_34 = info->m_20;
@@ -2727,7 +2729,7 @@ void S_00cad500_This::hkpCharacterProxy_updateFromCinfo(S_00cad500_Src* info)
     }
     reinterpret_cast<LocalM128&>(m_20) = _mm_setzero_ps();
     for (int i = 0; i < m_90; i++) {
-        m_8c[i]->removeEntityListener_00c9c670(&unk08);
+        m_8c[i]->hkpEntity_removeEntityListener(&unk08);
     }
     m_90 = 0;
     for (int j = 0; j < m_9c; j++) {
@@ -2870,7 +2872,7 @@ extern "C" void _mm_store_ps(float* p, LocalM128 a);
 #endif
 }
 
-struct CharProxy_ca0c40 {
+struct hkpRigidBody_View22 { // src: XBOX_DEBUG_PDB 0x8332ff30 (old: CharProxy_ca0c40)
     sse_ca0c40::LocalM128 unk000;
     sse_ca0c40::LocalM128 unk010;
     sse_ca0c40::LocalM128 unk020;
@@ -2910,7 +2912,7 @@ struct CharProxy_ca0c40 {
 // pdb: hkpRigidBody::getPointVelocity | bhkRagdollPenetrationUtil.obj | debug, upstream name already matches, high
 // pdb params: p, vecOut
 // pdb locals: assertBuf, ostr
-sse_ca0c40::LocalM128* CharProxy_ca0c40::hkpRigidBody_getPointVelocity(const sse_ca0c40::LocalM128* p, sse_ca0c40::LocalM128* vecOut) {
+sse_ca0c40::LocalM128* hkpRigidBody_View22::hkpRigidBody_getPointVelocity(const sse_ca0c40::LocalM128* p, sse_ca0c40::LocalM128* vecOut) {
     sse_ca0c40::LocalM128 d = sse_ca0c40::_mm_sub_ps(*p, m_140);
     sse_ca0c40::LocalM128 b = m_1c0;
     sse_ca0c40::LocalM128 t1 = sse_ca0c40::_mm_mul_ps(sse_ca0c40::_mm_shuffle_ps(b, b, 0xc9), sse_ca0c40::_mm_shuffle_ps(d, d, 0xd2));
@@ -2922,7 +2924,7 @@ sse_ca0c40::LocalM128* CharProxy_ca0c40::hkpRigidBody_getPointVelocity(const sse
     return vecOut;
 }
 
-struct S00cae900_Listeners { void hkpCharacterProxy_fireConstraintsProcessed(void*, void*); };
+struct hkpCharacterProxy_View30 { void hkpCharacterProxy_fireConstraintsProcessed(void*, void*); };
 static const float DAT_010c851c = -0.08f;
 extern const LocalM128 DAT_01017d10;
 typedef unsigned long DWORD;
@@ -3248,7 +3250,7 @@ __forceinline void S00cae900_timer(const char* name) {
 }
 
 // hkpCharacterProxy
-class S00cae900_Proxy {
+class hkpCharacterProxy_View4 { // src: XBOX_RETAIL_PDB 0x829817a0 (old: S00cae900_Proxy)
 public:
     virtual void v0();
     virtual void v1();
@@ -3294,7 +3296,7 @@ public:
 // pdb: hkpCharacterProxy::checkSupportWithCollector | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: direction, ground, startPointCollector
 // pdb locals: input, output, constraints, storedVelocities, interactions, assertBuf, ostr
-void S00cae900_Proxy::ahkpCharacterProxy_checkSupportWithCollector(const hkVector4& direction, S00cae900_SurfaceInfo& ground, S00cae900_Collector& startPointCollector)
+void hkpCharacterProxy_View4::ahkpCharacterProxy_checkSupportWithCollector(const hkVector4& direction, S00cae900_SurfaceInfo& ground, S00cae900_Collector& startPointCollector)
 {
     S00cae900_timer("TtcheckSupport");
     if (m_bRefreshManifoldInCheckSupport)
@@ -3328,7 +3330,7 @@ void S00cae900_Proxy::ahkpCharacterProxy_checkSupportWithCollector(const hkVecto
     input.m_vFourthInputVector = m_vStart;
     input.m_vThirdInputVector.SetAllComponents(m_fMaxCharacterSpeedForSolver);
     output.m_pPlaneStatuses = surfaceConstraintInteractions.begin();
-    reinterpret_cast<S00cae900_Listeners*>(this)->hkpCharacterProxy_fireConstraintsProcessed(&m_kContactManifold, &input);
+    reinterpret_cast<hkpCharacterProxy_View30*>(this)->hkpCharacterProxy_fireConstraintsProcessed(&m_kContactManifold, &input);
 
     actualSurfaceVelocities.SetSizeAndGrow(input.m_iConstraintCount);
     surfaceConstraintInteractions.SetSizeAndGrow(input.m_iConstraintCount);
@@ -3676,7 +3678,7 @@ __forceinline void S00caefd0_timer(const char* name) {
 }
 
 // hkpCharacterProxy
-class S00caefd0_Proxy {
+class hkpCharacterProxy_View5 { // src: XBOX_RETAIL_PDB 0x8297fe88 (old: S00caefd0_Proxy)
 public:
     virtual void v0();
     virtual void v1();
@@ -3719,7 +3721,7 @@ public:
 // pdb: hkpCharacterProxy::checkSupportDeprecated | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: direction, ground
 // pdb locals: input, output, constraints, interactions, assertBuf, ostr
-void S00caefd0_Proxy::hkpCharacterProxy_checkSupportDeprecated(const hkVector4& direction, S00caefd0_SurfaceInfo& ground) const
+void hkpCharacterProxy_View5::hkpCharacterProxy_checkSupportDeprecated(const hkVector4& direction, S00caefd0_SurfaceInfo& ground) const
 {
     S00caefd0_timer("TtcheckSupport");
     S00caefd0_LocalArray<S00caefd0_ConstraintInfo> surfaceConstraints(m_kContactManifold.GetLogicalSize() + m_uiUserPlanes + 10);
@@ -3747,7 +3749,7 @@ void S00caefd0_Proxy::hkpCharacterProxy_checkSupportDeprecated(const hkVector4& 
     input.m_vFourthInputVector = m_vStart;
     input.m_vThirdInputVector.SetAllComponents(m_fMaxCharacterSpeedForSolver);
     output.m_pPlaneStatuses = surfaceConstraintInteractions.begin();
-    const_cast<S00caefd0_Proxy*>(this)->hkpCharacterProxy_fireConstraintsProcessed(const_cast<S00caefd0_Array<S00caefd0_RootPoint>*>(&m_kContactManifold), &input);
+    const_cast<hkpCharacterProxy_View5*>(this)->hkpCharacterProxy_fireConstraintsProcessed(const_cast<S00caefd0_Array<S00caefd0_RootPoint>*>(&m_kContactManifold), &input);
     hkSimplexSolverSolve(input, output);
 
     output.m_fVelocity.sub4(m_fVelocity);

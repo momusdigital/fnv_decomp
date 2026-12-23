@@ -290,12 +290,13 @@ bool TESRegionDataManager::ApplyEntry(TESFile* apFile, TESRegion* apRegion)
 
 struct RegionDataManager_StandIn
 {
-    RegionDataBlock* GetRegionObjectsData(TESRegionData* apData);
+    RegionDataBlock* TESRegionDataManager_IsRegionDataObjects(TESRegionData* apData);
 };
 // @fnv 0x004f38b0
+// src: XBOX_RETAIL_PDB 0x8231e9d8
 // pdb: TESRegionDataManager::IsRegionDataObjects | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apData
-RegionDataBlock* RegionDataManager_StandIn::GetRegionObjectsData(TESRegionData* apData)
+RegionDataBlock* RegionDataManager_StandIn::TESRegionDataManager_IsRegionDataObjects(TESRegionData* apData)
 {
     if (!apData || apData->GetType() != REGION_DATA_ID_REGION_DATA_OBJECTS_ID)
         return 0;
@@ -304,13 +305,14 @@ RegionDataBlock* RegionDataManager_StandIn::GetRegionObjectsData(TESRegionData* 
 
 struct MyMgr
 {
-    TESRegionDataGrass* GetGrassData(TESRegionData* apData);
+    TESRegionDataGrass* TESRegionDataManager_IsRegionDataGrass(TESRegionData* apData);
 };
 // Returns apData cast to TESRegionDataGrass if it is non-null and its type is REGION_DATA_ID_REGION_DATA_GRASS_ID, otherwise returns 0.
 // @fnv 0x004f3970
+// src: XBOX_RETAIL_PDB 0x8231eb38
 // pdb: TESRegionDataManager::IsRegionDataGrass | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apData
-TESRegionDataGrass* MyMgr::GetGrassData(TESRegionData* apData)
+TESRegionDataGrass* MyMgr::TESRegionDataManager_IsRegionDataGrass(TESRegionData* apData)
 {
     if (!apData || apData->GetType() != REGION_DATA_ID_REGION_DATA_GRASS_ID)
         return 0;

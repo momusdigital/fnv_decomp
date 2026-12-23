@@ -13,6 +13,6 @@ public:
     hkRefVariant(const hkRefVariant& kOther) throw();
     ~hkRefVariant() throw();
 
-    void FUN_00d47770(const void* object, const hkClass* pClassInfo);
+    void hkRefVariant_set(const void* object, const hkClass* pClassInfo);
     const hkClass* hkRefVariant_getClass() const;
 };

@@ -247,14 +247,14 @@ public:
     BSSimpleList<TESFile*>* GetMasterList_00464df0();
     TESForm* TESMain_GetThread();
     void FUN_004720d0();
-    bool FUN_00470c70(int, int);
-    bool NextForm_00472150(bool);
-    bool FUN_00473660();
-    unsigned char FUN_00473250();
+    bool TESFile_OpenTES(int, int);
+    bool TESFile_NextForm(bool);
+    bool TESFile_NextGroup_2();
+    unsigned char GetCompileIndex();
     int TESFile_GetTESChunk();
-    bool FUN_00472890(void*, unsigned int);
-    bool FUN_004726f0();
-    void FUN_00471130();
+    bool TESFile_GetChunkData_2(void*, unsigned int);
+    bool TESFile_NextChunk();
+    void TESFile_CloseTES();
 
     TESFile(const char* path, const char* filename, NiFile::OpenMode openMode);
     ~TESFile();

@@ -146,7 +146,7 @@ struct ItemHolder {
     void** m_ppItems;
     int m_iArrayLength;
 };
-struct FUN_00d634e0_cls {
+struct hkpVehicleViewer_View5 { // src: XBOX_RETAIL_PDB 0x82a53020 (old: FUN_00d634e0_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -196,7 +196,7 @@ struct ItemList {
     void** m_ppItems;
     int m_iArrayLength;
 
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct Registry {
     void hkpWorld_addActionListener(NotifyTarget* apTarget);
@@ -206,13 +206,13 @@ struct Registry {
 struct Factory {
     void* hkProcessFactory_registerProcess(const char*, void*);
 };
-extern void* DAT_01268fcc;
-extern Factory* DAT_01269cd0;
+extern void* hkpVehicleViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff63c (old: DAT_01268fcc)
+extern Factory* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
 extern const char DAT_010d17c4;
 extern void hkpVehicleViewer_create();
 void __cdecl hkpVehicleViewer_registerViewer();
 extern int g_D63DC0Value;
-int __cdecl Object_GetG_D63DC0Value_00d63dc0();
+int __cdecl hkpVehicleViewer_getProcessTag();
 // PassMembersToTarget - forwarding stub for a "container of" style object.
 //
 // `this` points at a sub-object that lives 0x20 bytes into a bigger object;
@@ -222,7 +222,7 @@ struct Target {
     void hkpWorld_removeActionListener(void* apArg);
     void ClearValue(void* apArg);
 };
-struct FUN_00d63480_cls {
+struct hkpVehicleViewer_View4 { // src: XBOX_RETAIL_PDB 0x82a52fc0 (old: FUN_00d63480_cls)
     int unk00;
     int unk04;
     int unk08;
@@ -234,15 +234,15 @@ struct FUN_00d63480_cls {
 
     void PassMembersToTarget(Target* w);
 };
-// FUN_00d63c50 - the constructor of the Havok vehicle viewer
+// hkpVehicleViewer_View6 - the constructor of the Havok vehicle viewer
 // (hkpVehicleViewer).
 //
 // The base class constructor (hkpWorldViewerBase) is called first with the
 // argument that was passed in; afterwards the vtable pointer of the two
 // listener bases and the vtable pointers of the viewer's own five base
 // sub-objects are stored, and the last three members are initialised.
-struct FUN_00d63c50 : public hkpWorldViewerBase {
-    FUN_00d63c50(const hkArray<hkProcessContext*>& contexts);
+struct hkpVehicleViewer_View6 : public hkpWorldViewerBase { // src: XBOX_RETAIL_PDB 0x82a53828 (old: FUN_00d63c50)
+    hkpVehicleViewer_View6(const hkArray<hkProcessContext*>& contexts);
     int* volatile m_vtbl28;   // +0x28
     int* volatile m_vtbl2c;   // +0x2c
     int m_30;        // +0x30
@@ -250,13 +250,13 @@ struct FUN_00d63c50 : public hkpWorldViewerBase {
     int m_38;        // +0x38
 };
 // the vftables of the class and of its bases
-extern int DAT_010cb1d4;
-extern int DAT_010ccf7c;
-extern int DAT_010d1854;
-extern int DAT_010d1834;
-extern int DAT_010d1824;
-extern int DAT_010d1814;
-extern int DAT_010d1804;
+extern int hkpActionListener_vftable; // src: EXE 0x010cb1d4 (old: DAT_010cb1d4)
+extern int hkpWorldPostSimulationListener_vftable; // src: EXE 0x010ccf7c (old: DAT_010ccf7c)
+extern int hkpVehicleViewer_vftable; // src: EXE 0x010d1854 (old: DAT_010d1854)
+extern int hkpVehicleViewer_vftable_8; // src: EXE 0x010d1834 (old: DAT_010d1834)
+extern int hkpVehicleViewer_vftable_20; // src: EXE 0x010d1824 (old: DAT_010d1824)
+extern int hkpVehicleViewer_vftable_28; // src: EXE 0x010d1814 (old: DAT_010d1814)
+extern int hkpVehicleViewer_vftable_2c; // src: EXE 0x010d1804 (old: DAT_010d1804)
 void* __cdecl hkMemoryRouter_getInstance() throw();
 struct S_D { virtual ~S_D() throw() {} };
 struct S_E { virtual ~S_E() throw() {} };
@@ -274,10 +274,10 @@ struct S_Arr
         m_cap = 0x80000000;
     }
 };
-struct FUN_00d63cb0 : hkpWorldViewerBase, S_D, S_E
+struct hkpVehicleViewer_View7 : hkpWorldViewerBase, S_D, S_E // src: XBOX_RETAIL_PDB 0x82a538c0 (old: FUN_00d63cb0)
 {
     S_Arr m30;
-    virtual ~FUN_00d63cb0() throw();
+    virtual ~hkpVehicleViewer_View7() throw();
 };
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem) throw();
@@ -356,16 +356,16 @@ struct A2_00d63e00 {
     A2_00d63e00();
     virtual void AdjustThisAndForward_00d63e00();
 };
-struct Own_00d63e00 : A1_00d63e00, A2_00d63e00 {
-    Own_00d63e00();
+struct hkpVehicleViewer_View2 : A1_00d63e00, A2_00d63e00 { // src: XBOX_RETAIL_PDB 0x82a53ad0 (old: Own_00d63e00)
+    hkpVehicleViewer_View2();
     virtual void key_fn();
 // @fnv 0x00d63e00
 // src: GUESS 0x00d63e00 (confidence: low)
     void AdjustThisAndForward_00d63e00();
 };
-Own_00d63e00::Own_00d63e00() { }
-void Own_00d63e00::key_fn() { }
-Own_00d63e00* make_00d63e00() { static Own_00d63e00 o; return &o; }
+hkpVehicleViewer_View2::hkpVehicleViewer_View2() { }
+void hkpVehicleViewer_View2::key_fn() { }
+hkpVehicleViewer_View2* make_00d63e00() { static hkpVehicleViewer_View2 o; return &o; }
 
 
 
@@ -638,7 +638,7 @@ public:
 __forceinline void*__cdecl operator new(hk_size_t nbytes){;hkReferencedObject*b=static_cast<hkReferencedObject*>(hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes)));b->m_memSizeAndFlags=static_cast<hkUint16>(nbytes);;return b;}__forceinline void __cdecl operator delete(void*p){hkReferencedObject*b=static_cast<hkReferencedObject*>(p);;hkMemoryRouter::getInstance().heap().blockFree(p,b->m_memSizeAndFlags);}__forceinline void*__cdecl operator new(hk_size_t,void*p){return p;}__forceinline void*__cdecl operator new[](hk_size_t,void*p){__debugbreak();return p;}__forceinline void __cdecl operator delete(void*,void*){}__forceinline void __cdecl operator delete[](void*,void*){__debugbreak();}class CommandArgument;
 static hkProcess*__cdecl create(const hkArray<hkProcessContext*>&contexts);
 static void __cdecl RegisterViewer();
-virtual int GetOperationType(){return (int)::DAT_01268fcc;}
+virtual int GetOperationType(){return (int)::hkpVehicleViewer_m_tag;}
 virtual void init();
 static inline const char*__cdecl getName(){return "Vehicles";}
 protected:
@@ -709,7 +709,7 @@ const hkpVehicleInstance::WheelInfo&wheel=reinterpret_cast<const hkpVehicleInsta
 const hkVector4&contactPoint=wheel.m_contactPoint.getPosition();
 const hkVector4&hardPoint=wheel.m_hardPointWs;
 const int collidableId=(wheel.m_contactBody)?(int)(hkUlong)(static_cast<const hkpCollidable*>(&wheel.m_contactBody->m_kCollidable)):0;
-reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(contactPoint,hardPoint,(wheel.m_contactBody)? hkColor::RED:hkColor::ROSYBROWN,collidableId,(int)::DAT_01268fcc);
+reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(contactPoint,hardPoint,(wheel.m_contactBody)? hkColor::RED:hkColor::ROSYBROWN,collidableId,(int)::hkpVehicleViewer_m_tag);
 centerPoint[w].setAddMul4(contactPoint,wheel.m_suspensionDirectionWs,scalarComponent(-wheelParam.m_radius));
 {
 hkVector4 spoke;spoke=wheel.m_suspensionDirectionWs;
@@ -719,7 +719,7 @@ spoke.normalize3();
 spoke.mul4(scalarComponent(wheelParam.m_radius));
 hkVector4 start;start.setAdd4(centerPoint[w],spoke);
 hkVector4 end;end.setSub4(centerPoint[w],spoke);
-reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(start,end,(wheel.m_contactBody)? hkColor::WHITESMOKE:hkColor::ROSYBROWN,collidableId,(int)::DAT_01268fcc);
+reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(start,end,(wheel.m_contactBody)? hkColor::WHITESMOKE:hkColor::ROSYBROWN,collidableId,(int)::hkpVehicleViewer_m_tag);
 }
 hkVector4 spokes[numWheelSegments];
 // Select the reference overload to retain the original inlining.
@@ -737,7 +737,7 @@ spokes[s-1].add4(centerPoint[w]);
 }
 if(s>=2)
 {
-reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(spokes[(s-2)% numWheelSegments],spokes[(s-1)% numWheelSegments],(wheel.m_contactBody)? hkColor::WHITESMOKE:hkColor::ROSYBROWN,collidableId,(int)::DAT_01268fcc);
+reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(spokes[(s-2)% numWheelSegments],spokes[(s-1)% numWheelSegments],(wheel.m_contactBody)? hkColor::WHITESMOKE:hkColor::ROSYBROWN,collidableId,(int)::hkpVehicleViewer_m_tag);
 }
 }
 }
@@ -764,7 +764,7 @@ firstTimeThrough=false;
 }
 else
 {
-reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(a,b,hkColor::YELLOWGREEN,collidableId,(int)::DAT_01268fcc);
+reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(a,b,hkColor::YELLOWGREEN,collidableId,(int)::hkpVehicleViewer_m_tag);
 }
 if(wheelsFoundOnThisAxle==totalWheelsOnThisAxle)break;
 }

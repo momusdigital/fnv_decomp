@@ -48,8 +48,8 @@ void MatrixRange::SetMatrixRange(unsigned int nStartingMatrix, unsigned int nMat
     m_uiMatrixSpan = nMatrixSpan;
 }
 
-extern float DAT_011f8d80;
-struct FUN_00b37470_shell
+extern float CWindEngine_m_fTime; // src: XBOX_RETAIL_PDB 0x8308f468 (confidence: medium) (old: DAT_011f8d80)
+struct TESAttributes_View5 // src: XBOX_DEBUG_PDB 0x827c2488 (old: FUN_00b37470_shell)
 {
     float SetStrength(float fOldStrength, float fNewStrength, float fOldTimeShift);
 };
@@ -57,7 +57,7 @@ struct FUN_00b37470_shell
 // @fnv 0x00b37470
 // pdb: TESAttributes::SetStrength | TESActorBase.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: acValue
-float FUN_00b37470_shell::SetStrength(float fOldStrength, float fNewStrength, float fOldTimeShift)
+float TESAttributes_View5::SetStrength(float fOldStrength, float fNewStrength, float fOldTimeShift)
 {
     float fNewLeafFrequency = DAT_010a5784 * fNewStrength * ((float*)((char*)this + 0x1c))[0];
     ((float*)((char*)this + 4))[0] = fOldStrength;
@@ -66,7 +66,7 @@ float FUN_00b37470_shell::SetStrength(float fOldStrength, float fNewStrength, fl
     ((float*)((char*)this + 0x24))[0] =
         DAT_010a5788 * ((float*)((char*)this + 4))[0] * ((float*)((char*)this + 0x18))[0];
     ((float*)((char*)this + 0))[0] =
-        DAT_011f8d80 * fNewLeafFrequency + fOldTimeShift - DAT_011f8d80 * ((float*)((char*)this + 0x20))[0];
+        CWindEngine_m_fTime * fNewLeafFrequency + fOldTimeShift - CWindEngine_m_fTime * ((float*)((char*)this + 0x20))[0];
     ((unsigned int*)((char*)this + 0x34))[0] = 0;
     ((unsigned int*)((char*)this + 0x30))[0] = 0;
     return ((float*)((char*)this + 0))[0];

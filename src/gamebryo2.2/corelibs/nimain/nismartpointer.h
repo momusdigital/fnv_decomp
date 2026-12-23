@@ -103,7 +103,7 @@ MemoryManager* MemoryManager_Instance()
 // pdb params: ptr
 NavMeshPtr& NavMeshPtr::operator=(const NavMeshPtr& other)
 {
-    return AssignRetainedObject_0042fdc0(other);
+    return NiPointer_OperatorAssign(other);
 }
 
 // @fnv 0x006d1bc0
@@ -186,7 +186,7 @@ void NiGPUProgramOwner::SetProgram(NiGPUProgram* object)
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::AddUninitialized | HighProcess.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ActorPathingMessageQueue::ActorPathingMessageQueue
 // pdb locals: inewSize
-ActorPathingMessageQueue::ActorPathingMessageQueue() : BSTCommonLLMessageQueue<QueuedMessage>(&g_011d77f0)
+ActorPathingMessageQueue::ActorPathingMessageQueue() : BSTCommonLLMessageQueue<QueuedMessage>(&ActorPathingMessageQueue_MessagePool)
 {}
 
 #endif

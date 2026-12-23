@@ -33,8 +33,9 @@ DialogueResponse* MenuTopic::GetActiveResponse()
 }
 
 // @fnv 0x0083e4c0
+// src: XBOX_RETAIL_PDB 0x825ee0d8
 // pdb: MenuTopicManager::GetCurrentTopic | MenuTopic.obj | debug, call graph, medium
-MenuTopic* TopicMenuController::GetSelectedTopic()
+MenuTopic* TopicMenuController::MenuTopicManager_GetCurrentTopic()
 {
     if (m_pCurrentTopicList)
     {
@@ -47,8 +48,9 @@ MenuTopic* TopicMenuController::GetSelectedTopic()
 }
 
 // @fnv 0x0083e4f0
+// src: XBOX_DEBUG_PDB 0x82b67280
 // pdb: MenuTopicManager::GetGreeting | MenuTopic.obj | debug, call graph, high
-MenuTopic* TopicMenuController::GetFirstTopic()
+MenuTopic* TopicMenuController::MenuTopicManager_GetGreeting()
 {
     return MenuTopicManager_GetCurrentTopicList()->GetItem();
 }
@@ -186,7 +188,7 @@ MenuTopic::MenuTopic(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo,
         }
         else
             m_bIsRefusal = apInfo->IsRefusal();
-        if (((Actor*)g_thePlayer)->GetActorValue((ActorValue::Index)9) <= *g_011d0dc8.Int() &&
+        if (((Actor*)g_thePlayer)->GetActorValue((ActorValue::Index)9) <= *iDialogueDummySpeakThisIntOrBelow.Int() &&
             apTopic->HasDummyPrompt())
             m_kPrompt.Set(apTopic->GetDummyPrompt());
         else if (apInfo->HasPrompt())
@@ -201,9 +203,9 @@ MenuTopic::MenuTopic(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo,
         locals.ownerQuest = pInfo->GetParentQuest();
         locals.ownerTopic = TESTopic::GetTopicFromInfo(pInfo);
         if (locals.selectedQuest != locals.ownerQuest || locals.selectedTopic != locals.ownerTopic)
-            MenuTopic_FillResponseList_0083df80(locals.ownerQuest, locals.ownerTopic, pInfo, apSpeaker);
+            MenuTopic_FillResponseList_2(locals.ownerQuest, locals.ownerTopic, pInfo, apSpeaker);
         else
-            MenuTopic_FillResponseList_0083df80(locals.selectedQuest, locals.selectedTopic, pInfo, apSpeaker);
+            MenuTopic_FillResponseList_2(locals.selectedQuest, locals.selectedTopic, pInfo, apSpeaker);
     }
     pTopic = locals.selectedTopic;
     pQuest = locals.selectedQuest;
@@ -222,9 +224,9 @@ TopicMenuController::TopicMenuController()
 // pdb: MenuTopicManager::Instance | MenuTopic.obj | debug, object-file gap fill, medium
 TopicMenuController* TopicMenuController::GetInstance()
 {
-    if (!g_011ddde4)
-        g_011ddde4 = new TopicMenuController();
-    return g_011ddde4;
+    if (!MenuTopicManager_pInstance)
+        MenuTopicManager_pInstance = new TopicMenuController();
+    return MenuTopicManager_pInstance;
 }
 
 // @fnv 0x0083ec10
@@ -246,7 +248,7 @@ void TopicMenuController::ProcessCurrentTopic()
         MenuTopic* topic;    // [ebp-0x8]
         TESTopicInfo* info;  // [ebp-0x4]
     } locals;
-    locals.topic = GetSelectedTopic();
+    locals.topic = MenuTopicManager_GetCurrentTopic();
     locals.info = 0;
     if (locals.topic)
     {
@@ -257,7 +259,7 @@ void TopicMenuController::ProcessCurrentTopic()
         locals.info->RunResultScript(false, (MobileObject*)m_pDialogueSpeaker);
 }
 
-struct FUN_0083de40_shell : public TESTopicInfo
+struct TESTopicInfo_View6 : public TESTopicInfo // src: XBOX_DEBUG_PDB 0x82b66958 (old: FUN_0083de40_shell)
 {
     bool TESTopicInfo_HasPrompt();
 };
@@ -267,12 +269,12 @@ unsigned int __fastcall BSStringT_char_Length(void*);
 // @fnv 0x0083de40
 // src: XBOX_PDB 0x0083de40
 // pdb: TESTopicInfo::HasPrompt | MenuTopic.obj | debug, upstream name already matches, high
-bool FUN_0083de40_shell::TESTopicInfo_HasPrompt()
+bool TESTopicInfo_View6::TESTopicInfo_HasPrompt()
 {
     return BSStringT_char_Length(reinterpret_cast<char*>(this) + 0x28) > 0;
 }
 
-struct FUN_0083de60_shell : public TESTopic
+struct TESTopic_View22 : public TESTopic // src: XBOX_DEBUG_PDB 0x82b66998 (old: FUN_0083de60_shell)
 {
     bool TESTopic_IsPersuasion();
 };
@@ -281,12 +283,12 @@ struct FUN_0083de60_shell : public TESTopic
 // @fnv 0x0083de60
 // src: COMMUNITY 0x0083de60
 // pdb: TESTopic::IsPersuasion | MenuTopic.obj | debug, upstream name already matches, high
-bool FUN_0083de60_shell::TESTopic_IsPersuasion()
+bool TESTopic_View22::TESTopic_IsPersuasion()
 {
     return GetFormID() == 0xFD || GetFormID() == 0x118;
 }
 
-struct FUN_0083e230_shell : public TopicMenuController
+struct MenuTopicManager_View4 : public TopicMenuController // src: XBOX_RETAIL_PDB 0x825ef848 (old: FUN_0083e230_shell)
 {
     void MenuTopicManager_ClearData();
 };
@@ -295,7 +297,7 @@ bool __fastcall _ref_008256d0(void* pThis);
 BSSimpleList<char const*>** __fastcall _ref_006815c0(void* pThis);
 void __fastcall _ref_0063f7b0(void* pThis);
 
-struct FUN_0083e2d0_helper
+struct MenuTopicManager_View5 // src: XBOX_RETAIL_PDB 0x825ef6f8 (old: FUN_0083e2d0_helper)
 {
     void MenuTopicManager_ClearTopicList(void* apList, bool abClearGreeting);
 };
@@ -304,7 +306,7 @@ struct FUN_0083e2d0_helper
 // src: XBOX_PDB 0x0083e230
 // pdb: MenuTopicManager::ClearData | MenuTopic.obj | retail, upstream name already matches, high
 // pdb locals: plist, bdeletegreeting
-void FUN_0083e230_shell::MenuTopicManager_ClearData()
+void MenuTopicManager_View4::MenuTopicManager_ClearData()
 {
     bool bdeletegreeting;
     BSSimpleList<char const*>* pCurrentElementNext;
@@ -315,13 +317,13 @@ void FUN_0083e230_shell::MenuTopicManager_ClearData()
         pCurrentElementNext = *_ref_006815c0((char*)this + 4);
         _ref_0063f7b0((char*)this + 4);
         bdeletegreeting = _ref_008256d0((char*)this + 4);
-        ((FUN_0083e2d0_helper*)this)->MenuTopicManager_ClearTopicList(pCurrentElementNext, bdeletegreeting);
+        ((MenuTopicManager_View5*)this)->MenuTopicManager_ClearTopicList(pCurrentElementNext, bdeletegreeting);
         ((BSSimpleList<int>*)pCurrentElementNext)->RemoveAll();
         delete pCurrentElementNext;
     }
 }
 
-struct FUN_0083e430_shell : public TopicMenuController
+struct MenuTopicManager_View6 : public TopicMenuController // src: XBOX_RETAIL_PDB 0x825ee6e8 (old: FUN_0083e430_shell)
 {
     bool DialogMenu_SetClickedMenuItem(int);
 };
@@ -331,7 +333,7 @@ struct FUN_0083e430_shell : public TopicMenuController
 // pdb: MenuTopicManager::GoToTopic | MenuTopic.obj | debug, object-file gap fill, medium
 // pdb params: aiIndex
 // pdb locals: ptopic, a
-bool FUN_0083e430_shell::DialogMenu_SetClickedMenuItem(int aiIndex)
+bool MenuTopicManager_View6::DialogMenu_SetClickedMenuItem(int aiIndex)
 {
     int a = 0;
     BSSimpleList<MenuTopic*>* pMenuTopicEntry = MenuTopicManager_GetCurrentTopicList();
@@ -352,7 +354,7 @@ bool FUN_0083e430_shell::DialogMenu_SetClickedMenuItem(int aiIndex)
 }
 
 namespace fnv_0083f260 {
-struct FUN_0083f260_shell : public TopicMenuController
+struct MenuTopicManager_View9 : public TopicMenuController // src: XBOX_DEBUG_PDB 0x82b684b0 (old: FUN_0083f260_shell)
 {
     void* MenuTopicManager_GetCurrentTopicList();
 };
@@ -362,7 +364,7 @@ void** __fastcall _ref_006815c0(void* pThis);
 // @fnv 0x0083f260
 // src: XBOX_PDB 0x0083f260
 // pdb: MenuTopicManager::GetCurrentTopicList | MenuTopic.obj | debug, upstream name already matches, high
-void* FUN_0083f260_shell::MenuTopicManager_GetCurrentTopicList()
+void* MenuTopicManager_View9::MenuTopicManager_GetCurrentTopicList()
 {
     return *_ref_006815c0((char*)this + 4);
 }
@@ -417,7 +419,7 @@ void TopicHolder::MenuTopicManager_ClearTopicList(void* apList, bool abClearGree
 }
 }  // namespace fnv_0083e2d0
 
-struct FUN_0083ec30_shell : public TopicMenuController
+struct MenuTopicManager_View7 : public TopicMenuController // src: XBOX_DEBUG_PDB 0x82b67ac8 (old: FUN_0083ec30_shell)
 {
     void MenuTopicManager_LoadNextTopicList();
 };
@@ -431,7 +433,7 @@ struct FUN_0083ec30_topic : MenuTopic
     bool IsChoice();
     TESTopic* GetAudioBackendData();
 };
-struct FUN_0083ec30_mgr : TopicMenuController
+struct MenuTopicManager : TopicMenuController // src: XBOX_RETAIL_PDB 0x825ef6f8 (old: FUN_0083ec30_mgr)
 {
     void PopTopicList();
     void MenuTopicManager_ClearTopicList(BSSimpleList<MenuTopic*>*, bool);
@@ -441,14 +443,14 @@ struct FUN_0083ec30_mgr : TopicMenuController
 // src: XBOX_DEBUG_PDB 0x0083ec30
 // pdb: MenuTopicManager::LoadNextTopicList | MenuTopic.obj | debug, call graph, high
 // pdb locals: ptopic, bIsChoice, ptopicObj, pList
-void FUN_0083ec30_shell::MenuTopicManager_LoadNextTopicList()
+void MenuTopicManager_View7::MenuTopicManager_LoadNextTopicList()
 {
-    FUN_0083ec30_topic* pMenuTopicEntry = (FUN_0083ec30_topic*)GetSelectedTopic();
+    FUN_0083ec30_topic* pMenuTopicEntry = (FUN_0083ec30_topic*)MenuTopicManager_GetCurrentTopic();
     if (pMenuTopicEntry && pMenuTopicEntry->GetTopicInfo())
         pMenuTopicEntry->GetTopicInfo()->AddTopicList();
     if (m_bControllerFlag && pMenuTopicEntry && !pMenuTopicEntry->IsChoice())
     {
-        ((FUN_0083ec30_mgr*)this)->PopTopicList();
+        ((MenuTopicManager*)this)->PopTopicList();
         m_bControllerFlag = false;
     }
     else if (pMenuTopicEntry && !pMenuTopicEntry->m_bIsRemappedRumor)
@@ -460,7 +462,7 @@ void FUN_0083ec30_shell::MenuTopicManager_LoadNextTopicList()
         TESTopic* pTopic = pMenuTopicEntry->GetAudioBackendData();
         if (pList)
         {
-            ((FUN_0083ec30_mgr*)this)->MenuTopicManager_ClearTopicList(MenuTopicManager_GetCurrentTopicList(), false);
+            ((MenuTopicManager*)this)->MenuTopicManager_ClearTopicList(MenuTopicManager_GetCurrentTopicList(), false);
             BuildTopicList(pList, false, bIsChoice, pTopic);
         }
         if (m_bControllerFlag)
@@ -487,7 +489,7 @@ int TESTopic_GetPriority_GetUnk28_CompareTopicPrioritiesDescending(FUN_0083f110_
                                                                                                                 : 0);
 }
 
-struct FUN_0083f1d0_t : TopicMenuController
+struct MenuTopicManager_View : TopicMenuController // src: XBOX_RETAIL_PDB 0x825ef6f8 (old: FUN_0083f1d0_t)
 {
     void MenuTopicManager_ClearTopicList(BSSimpleList<MenuTopic*>*, bool);
     BSSimpleList<MenuTopic*>* PopTopicList();
@@ -496,7 +498,7 @@ struct FUN_0083f1d0_t : TopicMenuController
 // @fnv 0x0083f1d0
 // pdb: MenuTopicManager::PopTopicList | MenuTopic.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb locals: pkilllist
-BSSimpleList<MenuTopic*>* FUN_0083f1d0_t::PopTopicList()
+BSSimpleList<MenuTopic*>* MenuTopicManager_View::PopTopicList()
 {
     if (m_kTopicListStack.GetNext())
     {
@@ -523,11 +525,11 @@ struct SaveFormHeader
     unsigned char version;
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-struct GlobalObject_0045cf30
+struct SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern SettingT_View bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 // Exe 0x0083f280: unit-local MenutopicInterfaceView view used by this matched implementation.
 struct MenutopicInterfaceView
 {
@@ -535,7 +537,7 @@ struct MenutopicInterfaceView
 };
 unsigned int BSStringLength(const char*);
 TESForm* GetFormByID(unsigned int);
-struct FUN_0083f280_t : MenuTopic
+struct MenuTopic_View5 : MenuTopic // src: XBOX_RETAIL_PDB 0x825ee1b0 (old: FUN_0083f280_t)
 {
     unsigned short MenuTopic_GetSaveSize();
 };
@@ -545,7 +547,7 @@ struct FUN_0083f280_t : MenuTopic
 // src: COMMUNITY 0x0083f280
 // pdb: MenuTopic::GetSaveSize | MenuTopic.obj | retail, upstream name already matches, high
 // pdb locals: isize, itempStartSize, ptext, pheader, pform
-unsigned short FUN_0083f280_t::MenuTopic_GetSaveSize()
+unsigned short MenuTopic_View5::MenuTopic_GetSaveSize()
 {
     unsigned short isize = 0;
     {
@@ -564,7 +566,7 @@ unsigned short FUN_0083f280_t::MenuTopic_GetSaveSize()
         isize += 4;
         isize += 4;
         isize += 4;
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
         {
             SaveFormHeader* pheader = (SaveFormHeader*)g_TESSaveLoadGame->FUN_004fd3e0();
             if (pheader)
@@ -590,50 +592,52 @@ struct ListX
 {
     ~ListX();
 };
-struct FUN_0083e1d0
+struct MenuTopicManager_View3 // src: XBOX_DEBUG_PDB 0x82b66de8 (old: FUN_0083e1d0)
 {
     int _00;
     ListX _04;
-    ~FUN_0083e1d0();
+    ~MenuTopicManager_View3();
 };
 // @fnv 0x0083e1d0
+// src: XBOX_DEBUG_PDB 0x82b66de8
 // pdb: MenuTopicManager::~MenuTopicManager | MenuTopic.obj | debug, object-file gap fill, medium
-FUN_0083e1d0::~FUN_0083e1d0()
+MenuTopicManager_View3::~MenuTopicManager_View3()
 {
     ((TopicMenuController*)this)->MenuTopicManager_ClearData();
 }
 
-// If the global pointer g_011ddde4 is non-null, deletes it and resets it to null.
+// If the global pointer MenuTopicManager_pInstance is non-null, deletes it and resets it to null.
 // @fnv 0x0083e510
 // src: XBOX_PDB 0x0083e510
 // pdb: MenuTopicManager::Destroy | MenuTopic.obj | retail, upstream name already matches, high
 void MenuTopicManager_Destroy()
 {
-    if (g_011ddde4)
+    if (MenuTopicManager_pInstance)
     {
-        delete g_011ddde4;
-        g_011ddde4 = 0;
+        delete MenuTopicManager_pInstance;
+        MenuTopicManager_pInstance = 0;
     }
 }
 
 void _Deallocate(void*);
-struct Struct_0083e560
+struct MenuTopicManager_View2 // src: XBOX_DEBUG_PDB 0x82b66de8 (old: Struct_0083e560)
 {
-    void FUN_0083e1d0();
-    void* FUN_0083e560(unsigned int);
+    void MenuTopicManager_Destructor();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0083e1d0, then if bit 0 of flags is set calls _Deallocate on this, and returns this.
+// Calls MenuTopicManager_View3, then if bit 0 of flags is set calls _Deallocate on this, and returns this.
 // @fnv 0x0083e560
+// src: XBOX_DEBUG_PDB 0x82b67328
 // pdb: MenuTopicManager::`scalar deleting destructor' | MenuTopic.obj | debug, object-file gap fill, medium
-void* Struct_0083e560::FUN_0083e560(unsigned int flags)
+void* MenuTopicManager_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0083e1d0();
+    MenuTopicManager_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_0083f0d0_shell
+struct TESTopic_View24 // src: XBOX_DEBUG_PDB 0x82b680a8 (old: FUN_0083f0d0_shell)
 {
     char _pad[0x25];
     char f25;
@@ -642,7 +646,7 @@ struct FUN_0083f0d0_shell
 // Returns 1 if bit 0x10 of f25 is set, otherwise 2 plus 1 when bit 0x20 is set.
 // @fnv 0x0083f0d0
 // src: COMMUNITY 0x0083f0d0
-int FUN_0083f0d0_shell::TESTopic_GetDummyNodeState()
+int TESTopic_View24::TESTopic_GetDummyNodeState()
 {
     return (f25 & 0x10) ? 1 : (((f25 & 0x20) != 0) + 2);
 }
@@ -651,7 +655,7 @@ struct G2
 {
     void AddHead(int*&);
 };
-struct Owner83F1A0
+struct MenuTopicManager_View10 // src: XBOX_DEBUG_PDB 0x82b681a0 (old: Owner83F1A0)
 {
     int _pad;
     G2 _list;
@@ -661,7 +665,7 @@ struct Owner83F1A0
 // src: XBOX_DEBUG_PDB 0x0083f1a0
 // pdb: MenuTopicManager::PushTopicList | MenuTopic.obj | debug, call graph, high
 // pdb params: apList
-void Owner83F1A0::MenuTopicManager_PushTopicList(int* apList)
+void MenuTopicManager_View10::MenuTopicManager_PushTopicList(int* apList)
 {
     if (apList)
     {
@@ -672,34 +676,34 @@ void Owner83F1A0::MenuTopicManager_PushTopicList(int* apList)
 // Shared Actor does not yet declare this nonvirtual method. Its only argument is in ECX.
 bool __fastcall Actor_HasNoRumors(Actor* actor);
 
-struct FUN_00619df0_shell
+struct TESTopic_View // src: XBOX_RETAIL_PDB 0x82427380 (old: FUN_00619df0_shell)
 {
     bool TESTopic_IsRemappedRumors();
     TESTopicInfo* GetMatchingInfo(bool* abDispositionFailure, TESObjectREFR* apSpeaker, PlayerCharacter* apTarget, int abIsConversation,
                                TESTopic* apPreviousTopic, int apConversationList);
-    TESQuest* FindQuestForTopicInfo(TESTopicInfo* apInfo);
+    TESQuest* TESTopic_GetOwnerQuest(TESTopicInfo* apInfo);
 };
 
-struct FUN_0042df90_shell
+struct ExtraDataList_View73 // src: XBOX_RETAIL_PDB 0x82274db0 (old: FUN_0042df90_shell)
 {
     MenuTopic* ExtraDataList_GetInfoGeneralTopic(TESObjectREFR* apSpeaker);
     void ExtraDataList_SetInfoGeneralTopic(MenuTopic* apItem);
 };
-FUN_0042df90_shell* __fastcall BSFile_GetDevice(TESObjectREFR* apRef);
+ExtraDataList_View73* __fastcall BSFile_GetDevice(TESObjectREFR* apRef);
 
 struct FUN_0083e0c0_shell
 {
     bool HasCur();
 };
 
-struct FUN_00619b20_shell
+struct TESTopicInfo_View2 // src: XBOX_DEBUG_PDB 0x827fdcd8 (old: FUN_00619b20_shell)
 {
     bool TESTopicInfo_IsSayOnce();
 };
 
 struct FUN_009611e0_shell
 {
-    FUN_00619b20_shell* NiAVObject_GetParent();
+    TESTopicInfo_View2* NiAVObject_GetParent();
 };
 
 struct FUN_005f65d0_list
@@ -708,9 +712,9 @@ struct FUN_005f65d0_list
     void SortItems(int (*apCompare)(FUN_0083f110_topic*, FUN_0083f110_topic*));
 };
 
-struct FUN_00425ff0
+struct MenuTopic_View2 // src: XBOX_DEBUG_PDB 0x824d5808 (old: FUN_00425ff0)
 {
-    ~FUN_00425ff0();
+    ~MenuTopic_View2();
 };
 
 struct FUN_0083ed50_ref
@@ -736,17 +740,18 @@ struct FUN_0083ed50_ref
     virtual void v12(unsigned int auiFlags);
 };
 
-struct FUN_0083ed50_shell : public TopicMenuController
+struct MenuTopicManager_View8 : public TopicMenuController // src: XBOX_DEBUG_PDB 0x82b67c40 (old: FUN_0083ed50_shell)
 {
-    void BuildMenuTopics(BSSimpleList<TESTopic*>* apList, bool abPersuasion, bool abIsChoiceList, TESTopic* apPreviousTopic);
+    void FillTopicList(BSSimpleList<TESTopic*>* apList, bool abPersuasion, bool abIsChoiceList, TESTopic* apPreviousTopic);
 };
 
 // Iterates a TESTopic list, filters by flag and type against an actor value, builds MenuTopic entries, adds new ones to the list, and optionally sorts it.
 // @fnv 0x0083ed50
+// src: XBOX_DEBUG_PDB 0x82b67c40
 // pdb: MenuTopicManager::FillTopicList | MenuTopic.obj | debug, call graph, high
 // pdb params: apList, abPersuasion, abIsChoiceList, apPreviousTopic
 // pdb locals: bgeneral, pactor, bDispositionFailure, pTopic, pInfo, DummyFlag, pMenuTopic, bSetTopic, pQuest, badd
-void FUN_0083ed50_shell::BuildMenuTopics(BSSimpleList<TESTopic*>* apList, bool abPersuasion, bool abIsChoiceList, TESTopic* apPreviousTopic)
+void MenuTopicManager_View8::FillTopicList(BSSimpleList<TESTopic*>* apList, bool abPersuasion, bool abIsChoiceList, TESTopic* apPreviousTopic)
 {
     bool bStateChanged = false;
     Actor* pActorCur = dynamic_cast<Actor*>(m_pDialogueSpeaker);
@@ -754,13 +759,13 @@ void FUN_0083ed50_shell::BuildMenuTopics(BSSimpleList<TESTopic*>* apList, bool a
     {
         TESTopic* pTopic = apList->GetItem();
         apList = apList->GetNext();
-        if (abPersuasion && !((FUN_0083de60_shell*)pTopic)->TESTopic_IsPersuasion())
+        if (abPersuasion && !((TESTopic_View22*)pTopic)->TESTopic_IsPersuasion())
             continue;
-        if (!abPersuasion && ((FUN_0083de60_shell*)pTopic)->TESTopic_IsPersuasion())
+        if (!abPersuasion && ((TESTopic_View22*)pTopic)->TESTopic_IsPersuasion())
             continue;
 
-        int iTypeValue = ((FUN_0083f0d0_shell*)pTopic)->TESTopic_GetDummyNodeState();
-        if (((Actor*)g_thePlayer)->GetActorValue((ActorValue::Index)9) <= *g_011d0dc8.Int())
+        int iTypeValue = ((TESTopic_View24*)pTopic)->TESTopic_GetDummyNodeState();
+        if (((Actor*)g_thePlayer)->GetActorValue((ActorValue::Index)9) <= *iDialogueDummySpeakThisIntOrBelow.Int())
         {
             if (iTypeValue == 3)
                 continue;
@@ -771,7 +776,7 @@ void FUN_0083ed50_shell::BuildMenuTopics(BSSimpleList<TESTopic*>* apList, bool a
                 continue;
         }
 
-        if (((FUN_00619df0_shell*)pTopic)->TESTopic_IsRemappedRumors() && !Actor_HasNoRumors(pActorCur))
+        if (((TESTopic_View*)pTopic)->TESTopic_IsRemappedRumors() && !Actor_HasNoRumors(pActorCur))
         {
             MenuTopic* pExisting = 0;
             pExisting = BSFile_GetDevice(m_pDialogueSpeaker)->ExtraDataList_GetInfoGeneralTopic(m_pDialogueSpeaker);
@@ -786,13 +791,13 @@ void FUN_0083ed50_shell::BuildMenuTopics(BSSimpleList<TESTopic*>* apList, bool a
 
         bool bChoice = false;
         TESTopicInfo* pInfo =
-            ((FUN_00619df0_shell*)pTopic)->GetMatchingInfo(&bChoice, m_pDialogueSpeaker, g_thePlayer, 0, apPreviousTopic, 0);
+            ((TESTopic_View*)pTopic)->GetMatchingInfo(&bChoice, m_pDialogueSpeaker, g_thePlayer, 0, apPreviousTopic, 0);
         if (pInfo)
         {
-            TESQuest* pQuest4 = ((FUN_00619df0_shell*)pTopic)->FindQuestForTopicInfo(pInfo);
+            TESQuest* pQuest4 = ((TESTopic_View*)pTopic)->TESTopic_GetOwnerQuest(pInfo);
             bool bSave = false;
             bool bCreate5 = true;
-            if (((FUN_00619df0_shell*)pTopic)->TESTopic_IsRemappedRumors())
+            if (((TESTopic_View*)pTopic)->TESTopic_IsRemappedRumors())
             {
                 if (!bStateChanged && !Actor_HasNoRumors(pActorCur))
                     bSave = true;
@@ -809,7 +814,7 @@ void FUN_0083ed50_shell::BuildMenuTopics(BSSimpleList<TESTopic*>* apList, bool a
             }
             else if (pMenuTopic)
             {
-                delete (FUN_00425ff0*)pMenuTopic;
+                delete (MenuTopic_View2*)pMenuTopic;
                 pMenuTopic = 0;
             }
             if (bSave && pMenuTopic && !((FUN_009611e0_shell*)pMenuTopic)->NiAVObject_GetParent()->TESTopicInfo_IsSayOnce())
@@ -1228,14 +1233,14 @@ struct InfoShell
     void MarkAsRefusal();
     bool TESTopicInfo_IsSayOnce();
     bool IsSayOnceADay();
-    int FUN_0061f2b0();
+    int TESTopicInfo_GetDifficulty();
     int GetType();
 };
 
 struct TopicShell
 {
     TESTopicInfo* GetMatchingInfo(char* abDispositionFailure, void* apSpeaker, void* apTarget, int abIsConversation, int apPreviousTopic, int apConversationList);
-    TESQuest* FindQuestForTopicInfo(TESTopicInfo* p);
+    TESQuest* TESTopic_GetOwnerQuest(TESTopicInfo* p);
 };
 
 struct ProcShell
@@ -1261,7 +1266,7 @@ extern FloatSetting g_011d0a24;
 
 int ExperiencePoints_GetExperiencePoints(int a, int b);
 unsigned int DialogueRandom();
-int Warning_005b5e40(int a, const char* b);
+int crt_Warning(int a, const char* b);
 int FUN_004d5c60(int a);
 TESTopic* GetTopicSubTypeName(int a, int b);
 float GamePlayFormulas_GetSpeechFailPenalty(int aiSuccessChance);
@@ -1276,8 +1281,8 @@ class Mgr
     bool m_bControllerFlag;
     char pad[3];
     int m_iTopicIndex;
-    MenuTopic* FUN_0083e4f0();
-    void FUN_0083e370(int abSkipGreeting);
+    MenuTopic* MenuTopicManager_GetGreeting();
+    void MenuTopicManager_FirstTopic(int abSkipGreeting);
     void MenuTopicManager_PushTopicList(void* apList);
     ListShell* MenuTopicManager_GetCurrentTopicList(MenuTopic** p);
     bool MenuTopicManager_DoSpeechChallengeCheck(MenuTopic* pSpeechTopic);
@@ -1295,7 +1300,7 @@ bool Mgr::MenuTopicManager_DoSpeechChallengeCheck(MenuTopic* pSpeechTopic)
         int iChance2 = GamePlayFormulas_GetSpeechChallengeChance(((Actor*)g_thePlayer)->GetActorValueFloatByIndex(0x2b),
                                             m_pDialogueSpeaker->v64() ? (float)m_pDialogueSpeaker->v209(g_thePlayer, 0)
                                                                       : *g_011d0a24.Float(),
-                                            ((InfoShell*)pSpeechTopic->GetTopicInfo())->FUN_0061f2b0());
+                                            ((InfoShell*)pSpeechTopic->GetTopicInfo())->TESTopicInfo_GetDifficulty());
         int iRoll5 = DialogueRandom() % 100;
         if (iRoll5 >= iChance2)
         {
@@ -1308,12 +1313,12 @@ bool Mgr::MenuTopicManager_DoSpeechChallengeCheck(MenuTopic* pSpeechTopic)
                                                      ((ProcShell*)pSpeechTopic)->GetProcessLevel(), 0);
             if (!pInfo)
             {
-                Warning_005b5e40(6, (const char*)&DAT_0107dd28);
+                crt_Warning(6, (const char*)&DAT_0107dd28);
             }
             else
             {
                 BSSimpleList<MenuTopic*>* pList = new BSSimpleList<MenuTopic*>;
-                MenuTopic* pNew = new MenuTopic(((TopicShell*)pT2)->FindQuestForTopicInfo(pInfo), pT2, pInfo,
+                MenuTopic* pNew = new MenuTopic(((TopicShell*)pT2)->TESTopic_GetOwnerQuest(pInfo), pT2, pInfo,
                                                 (MobileObject*)m_pDialogueSpeaker, false);
                 pNew->FillResponseList();
                 ((InfoShell*)pSpeechTopic->GetTopicInfo())->MarkAsRefusal();
@@ -1327,10 +1332,10 @@ bool Mgr::MenuTopicManager_DoSpeechChallengeCheck(MenuTopic* pSpeechTopic)
                     }
                     MenuTopicManager_GetCurrentTopicList(&pSpeechTopic)->RemoveMatchingItem();
                 }
-                ((BSSimpleList<MenuTopic*>*)pList)->AddTail(FUN_0083e4f0());
+                ((BSSimpleList<MenuTopic*>*)pList)->AddTail(MenuTopicManager_GetGreeting());
                 ((BSSimpleList<MenuTopic*>*)pList)->AddTail(pNew);
                 MenuTopicManager_PushTopicList(pList);
-                FUN_0083e370(1);
+                MenuTopicManager_FirstTopic(1);
             }
             if (m_pDialogueSpeaker->v64())
                 m_pDialogueSpeaker->v280(g_thePlayer, GamePlayFormulas_GetSpeechFailPenalty(iChance2));
@@ -1348,15 +1353,15 @@ template <class T> unsigned int BSStringLength(const T* pString);
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct GlobalObject_0045cf30
+struct SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
-    bool* FUN_00408d60();
+    bool* Setting_Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern SettingT_View bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
 
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int auiFormId);
 void __cdecl ProgramFlow(const char* pcFormat, ...);
-void __cdecl Warning_005b5e40(const char* pcFormat, ...);
+void __cdecl crt_Warning(const char* pcFormat, ...);
 
 }  // namespace fnv_0083f3e0
 
@@ -1370,7 +1375,7 @@ void MenuTopic::SaveTopic()
     unsigned short usLen = 0;
     char* pcSizeLoc = 0;
     char* pcStart = (char*)fnv_0083f3e0::g_TESSaveLoadGame->FUN_00825c00();
-    if (*fnv_0083f3e0::g_011de4e8.FUN_00408d60())
+    if (*fnv_0083f3e0::bDebugSaveBuffer.Setting_Bool())
         pcStart = (char*)fnv_0083f3e0::g_TESSaveLoadGame->FUN_00825c00();
     if (fnv_0083f3e0::g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
     {
@@ -1389,17 +1394,17 @@ void MenuTopic::SaveTopic()
     fnv_0083f3e0::g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&m_bInfoHasBeenRead, 1);
     unsigned int uiQuestID = 0;
     if (pQuest)
-        uiQuestID = pQuest->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        uiQuestID = pQuest->TESForm_GetFormID();
     fnv_0083f3e0::g_TESSaveLoadGame->TESSaveLoadGame_SaveNumericID((void*)&uiQuestID, 4);
     unsigned int uiID2 = 0;
     if (pTopic)
-        uiID2 = pTopic->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        uiID2 = pTopic->TESForm_GetFormID();
     fnv_0083f3e0::g_TESSaveLoadGame->TESSaveLoadGame_SaveNumericID((void*)&uiID2, 4);
     unsigned int uiResp = 0;
     if (pInfo)
-        uiResp = pInfo->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        uiResp = pInfo->TESForm_GetFormID();
     fnv_0083f3e0::g_TESSaveLoadGame->TESSaveLoadGame_SaveNumericID((void*)&uiResp, 4);
-    if (*fnv_0083f3e0::g_011de4e8.FUN_00408d60())
+    if (*fnv_0083f3e0::bDebugSaveBuffer.Setting_Bool())
     {
         char* pcEnd = (char*)fnv_0083f3e0::g_TESSaveLoadGame->FUN_00825c00();
         SaveFormHeader* pkHeader = (SaveFormHeader*)fnv_0083f3e0::g_TESSaveLoadGame->FUN_004fd3e0();
@@ -1419,7 +1424,7 @@ void MenuTopic::SaveTopic()
         char* pcNow = (char*)fnv_0083f3e0::g_TESSaveLoadGame->FUN_00825c00();
         char* pcMark = pcSizeLoc;
         if (pcNow > pcMark + 0xffff)
-            Warning_005b5e40("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
+            crt_Warning("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
                          "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Dialogue\\MenuTopic.cpp", 0x2ff);
         *(unsigned short*)pcSizeLoc = pcNow - pcMark;
     }
@@ -1433,12 +1438,12 @@ typedef char _sizecheck_ResponseListWrapper[sizeof(TESResponseList) == 4 ? 1 : -
 #line 1430
 struct FUN_0083df80_shell : public MenuTopic
 {
-    void MenuTopic_FillResponseList_0083df80(TESObjectREFR*);
+    void MenuTopic_FillResponseList_2(TESObjectREFR*);
 };
 
-struct FUN_0061e760_shell
+struct TESTopicInfo_View3 // src: XBOX_RETAIL_PDB 0x8242b088 (old: FUN_0061e760_shell)
 {
-    TESResponseList* FUN_0061e760(TESResponseList*);
+    TESResponseList* TESTopicInfo_CloneResponseList(TESResponseList*);
 };
 struct TESIdleForm;
 // pdb: class DialogueResponse, size 0x2c, 9 members
@@ -1458,23 +1463,23 @@ class DialogueResponse
 };
 struct ResponseFillOwner : MenuTopic
 {
-    void MenuTopic_FillResponseList_0083df80(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo, TESObjectREFR* apSpeaker);
+    void MenuTopic_FillResponseList_2(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo, TESObjectREFR* apSpeaker);
 };
 
 // Iterates the response list obtained from pInfo and appends eligible DialogueResponse entries to m_kResponseList.
 // @fnv 0x0083df80
-// src: XBOX_PDB 0x0083df80
+// src: XBOX_DEBUG_PDB 0x82b66b08 (was XBOX_PDB)
 // pdb: MenuTopic::FillResponseList | MenuTopic.obj | debug, call graph, high
 // pdb params: apQuest, apTopic, apInfo, apSpeaker
 // pdb locals: lResponseList, i, presponse, pMenuResponse
-void ResponseFillOwner::MenuTopic_FillResponseList_0083df80(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo,
+void ResponseFillOwner::MenuTopic_FillResponseList_2(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo,
                                      TESObjectREFR* apSpeaker)
 {
     TESResponseList lResponseList;
     int i;
     TESResponse* presponse;
 
-    ((FUN_0061e760_shell*)pInfo)->FUN_0061e760(&lResponseList);
+    ((TESTopicInfo_View3*)pInfo)->TESTopicInfo_CloneResponseList(&lResponseList);
     presponse = (TESResponse*)(unsigned int)lResponseList;
     i = 0;
     while (presponse)

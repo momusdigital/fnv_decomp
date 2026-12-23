@@ -32,37 +32,38 @@ bool __fastcall IsBSplineBasisDataEqual(NiBSplineBasisData* pkThis, void*, NiObj
            pkThis->m_kBasisDegree3.m_iNumControlPoints;
 }
 
-extern int DAT_01099f24;
-void __fastcall FUN_00a5d3d0(void* pThis);
-void __cdecl FUN_00aa1460(void* pMem, unsigned int uiSize);
+extern int NiBSplineBasisData_vftable; // src: EXE 0x01099f24 (old: DAT_01099f24)
+void __fastcall NiRefObject_Destructor(void* pThis);
+void __cdecl NiMemObject_OperatorDelete(void* pMem, unsigned int uiSize);
 
 // @fnv 0x00a52be0
-void* __fastcall FUN_00a52be0(void* pThis, int, unsigned char flags)
+// src: XBOX_RETAIL_PDB 0x82bbf318
+void* __fastcall NiBSplineBasisData_ScalarDeletingDestructor(void* pThis, int, unsigned char flags)
 {
-    *reinterpret_cast<int**>(pThis) = &DAT_01099f24;
-    FUN_00a5d3d0(pThis);
+    *reinterpret_cast<int**>(pThis) = &NiBSplineBasisData_vftable;
+    NiRefObject_Destructor(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x28);
+        NiMemObject_OperatorDelete(pThis, 0x28);
     }
     return pThis;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int x;
 };
-extern GlobalObjectO2_00a7b610 g_011f403c;
+extern NiRTTI_View3 NiBSplineBasisData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310563c (old: g_011f403c)
 // @fnv 0x00a52af0
 // src: COMMUNITY 0x00a52af0
-GlobalObjectO2_00a7b610* NiBSplineBasisData_GetRTTI()
+NiRTTI_View3* NiBSplineBasisData_GetRTTI()
 {
-    return &g_011f403c;
+    return &NiBSplineBasisData_ms_RTTI;
 }
 
 class ActorCombatGroup;
 namespace fnv_00a52c90 {
-extern int g_011f403c;
+extern int NiBSplineBasisData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310563c (old: g_011f403c)
 void __stdcall AppendCameraPathEntries(void*);
 ActorCombatGroup* __cdecl NiViewerStrings_NiGetViewerString_Title(int);
 struct ArrX
@@ -82,7 +83,7 @@ struct ArrX
 void __stdcall NiBSplineBasisData_GetViewerStrings(ArrX* pStrings)
 {
     AppendCameraPathEntries(pStrings);
-    ActorCombatGroup* pObject = NiViewerStrings_NiGetViewerString_Title(g_011f403c);
+    ActorCombatGroup* pObject = NiViewerStrings_NiGetViewerString_Title(NiBSplineBasisData_ms_RTTI);
     unsigned n = pStrings->m_usSize;
     if (n >= pStrings->m_usMaxSize)
         pStrings->SetSize(n + pStrings->m_usGrowBy);
@@ -90,14 +91,14 @@ void __stdcall NiBSplineBasisData_GetViewerStrings(ArrX* pStrings)
 }
 }  // namespace fnv_00a52c90
 
-extern int DAT_01099d3c;
+extern int NiBSplineColorInterpolator_vftable; // src: EXE 0x01099d3c (old: DAT_01099d3c)
 
-struct FUN_00a51ab0_base
+struct NiBSplineInterpolator_View3 // src: XBOX_RETAIL_PDB 0x82bc40f0 (old: FUN_00a51ab0_base)
 {
     void NiBSplineInterpolator_ctor(int a1, int a3);
 };
 
-struct FUN_00a51ab0_cls : FUN_00a51ab0_base
+struct NiBSplineColorInterpolator_View : NiBSplineInterpolator_View3 // src: XBOX_RETAIL_PDB 0x82bbe5f8 (old: FUN_00a51ab0_cls)
 {
     int m_vptr00;
     int unk04;
@@ -112,7 +113,7 @@ struct FUN_00a51ab0_cls : FUN_00a51ab0_base
     float m_28;
     int m_2c;
 
-    FUN_00a51ab0_cls* NiBSplineColorInterpolator_NiBSplineColorInterpolator(int pkData, int kColorACPHandle, int pkBasisData);
+    NiBSplineColorInterpolator_View* NiBSplineColorInterpolator_NiBSplineColorInterpolator(int pkData, int kColorACPHandle, int pkBasisData);
 };
 
 // Calls InitBase, sets the vtable pointer, zeroes four floats and stores a2 into m_2c, then returns this.
@@ -120,10 +121,10 @@ struct FUN_00a51ab0_cls : FUN_00a51ab0_base
 // src: GAMEBRYO_LIB 0x00a51ab0
 // pdb: NiBSplineColorInterpolator::NiBSplineColorInterpolator | NiBSplineColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkData, kColorACPHandle, pkBasisData
-FUN_00a51ab0_cls* FUN_00a51ab0_cls::NiBSplineColorInterpolator_NiBSplineColorInterpolator(int pkData, int kColorACPHandle, int pkBasisData)
+NiBSplineColorInterpolator_View* NiBSplineColorInterpolator_View::NiBSplineColorInterpolator_NiBSplineColorInterpolator(int pkData, int kColorACPHandle, int pkBasisData)
 {
     NiBSplineInterpolator_ctor(pkData, pkBasisData);
-    m_vptr00 = (int)&DAT_01099d3c;
+    m_vptr00 = (int)&NiBSplineColorInterpolator_vftable;
     *(volatile float*)&m_1c = 0.0f;
     m_20 = 0.0f;
     m_24 = 0.0f;
@@ -178,18 +179,19 @@ template <class T> inline void WriteScalar(NiBinaryStream* pkOstr, const T& valu
 }
 // Saves the base NiObject data and the BSplineBasis control point count to the given NiStream.
 // @fnv 0x00a52c50
+// src: XBOX_RETAIL_PDB 0x82bbf3e8
 // pdb: NiBSplineBasisData::SaveBinary | NiBSplineBasisData.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void __fastcall SaveBSplineBasisData(NiBSplineBasisData* pkThis, void*, NiStream& stream)
+void __fastcall NiBSplineBasisData_SaveBinary(NiBSplineBasisData* pkThis, void*, NiStream& stream)
 {
     pkThis->NiObject::SaveBinary(stream);
     WriteScalar(stream.m_pkOstr, pkThis->m_kBasisDegree3.m_iNumControlPoints);
 }
 
-extern int DAT_0109a2a4;
+extern int NiTArray_vftable_33; // src: EXE 0x0109a2a4 (old: DAT_0109a2a4)
 void* NiMalloc(unsigned int size);
 
-struct FUN_00a54190_cls
+struct NiTPrimitiveArray_View49 // src: XBOX_RETAIL_PDB 0x8285d328 (confidence: medium) (old: FUN_00a54190_cls)
 {
     int m_vt;
     void* m_04;
@@ -197,16 +199,16 @@ struct FUN_00a54190_cls
     unsigned short m_0a;
     unsigned short m_0c;
     unsigned short m_0e;
-    FUN_00a54190_cls* UpdateState_00a54190(int n, short a2);
+    NiTPrimitiveArray_View49* NiTPrimitiveArray_Constructor_5(int n, short a2);
 };
 
 // Sets object fields and allocates 4 times m_08 bytes when m_08 is positive.
 // @fnv 0x00a54190
-// src: GUESS 0x00a54190 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8285d328 (confidence: medium)
 // pdb: NiTPrimitiveArray<NiTPrimitiveSet<NiNode *> *>::`scalar deleting destructor' | NiBSBoneLODController.obj | debug, object-file run extension, low
-FUN_00a54190_cls* FUN_00a54190_cls::UpdateState_00a54190(int n, short a2)
+NiTPrimitiveArray_View49* NiTPrimitiveArray_View49::NiTPrimitiveArray_Constructor_5(int n, short a2)
 {
-    m_vt = (int)&DAT_0109a2a4;
+    m_vt = (int)&NiTArray_vftable_33;
     m_08 = n;
     m_0e = a2;
     m_0a = 0;

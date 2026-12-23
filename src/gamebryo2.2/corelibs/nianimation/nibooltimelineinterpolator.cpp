@@ -17,7 +17,7 @@ void* __cdecl NiBoolTimelineInterpolator_GetRTTI()
     return &NiBoolTimelineInterpolator_ms_RTTI;
 }
 
-extern int DAT_01099fb4;
+extern int NiBoolTimelineInterpolator_vftable; // src: EXE 0x01099fb4 (old: DAT_01099fb4)
 
 
 // Allocates a 0x20-byte NiBoolInterpolator, initialises its vtable, clears the field at offset 0x18 and the byte at 0x1c, and returns it (or null).
@@ -28,7 +28,7 @@ NiBoolInterpolator* __cdecl CreateBoolInterpolator()
     if (p)
     {
         p->LinkObject(0);
-        *reinterpret_cast<void**>(p) = reinterpret_cast<void*>(&DAT_01099fb4);
+        *reinterpret_cast<void**>(p) = reinterpret_cast<void*>(&NiBoolTimelineInterpolator_vftable);
         *reinterpret_cast<int*>(reinterpret_cast<char*>(p) + 0x18) = 0;
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(p) + 0x1c) = 0;
         return p;
@@ -64,22 +64,22 @@ void* NiBoolTimelineInterpolator::ReleaseRef(unsigned int auiFlags)
     return this;
 }
 
-void __cdecl FUN_00a536d0();
-char* __cdecl _FUN_00a7d330(const char*);
-// Appends the string returned by _FUN_00a7d330(g_011f4044) to pkStrings, growing it via SetSize when full, after calling FUN_00a536d0.
+void __cdecl NiBoolInterpolator_GetViewerStrings();
+char* __cdecl NiGetViewerString_2(const char*);
+// Appends the string returned by NiGetViewerString_2(g_011f4044) to pkStrings, growing it via SetSize when full, after calling NiBoolInterpolator_GetViewerStrings.
 // @fnv 0x00a53020
 void NiBoolTimelineInterpolator::AppendString(StrArr* pkStrings)
 {
     typedef void (__thiscall* AppendBaseStrings)(NiBoolInterpolator*, StrArr*);
-    reinterpret_cast<AppendBaseStrings>(&FUN_00a536d0)(this, pkStrings);
-    char* pszStr = _FUN_00a7d330((const char*)NiBoolTimelineInterpolator_ms_RTTI);
+    reinterpret_cast<AppendBaseStrings>(&NiBoolInterpolator_GetViewerStrings)(this, pkStrings);
+    char* pszStr = NiGetViewerString_2((const char*)NiBoolTimelineInterpolator_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
     pkStrings->SetAt(uiSize, pszStr);
 }
 
-extern unsigned int DAT_0109a0b4;
+extern unsigned int NiBoolInterpolator_vftable; // src: EXE 0x0109a0b4 (old: DAT_0109a0b4)
 extern unsigned char DAT_0109a914;
 // Allocates a 0x18-byte NiKeyBasedInterpolator, constructs it, sets its vtable and fields, and returns the pointer or 0.
 // @fnv 0x00a53500
@@ -92,7 +92,7 @@ void* NiBoolInterpolator_CreateObject()
     if (p)
     {
         static_cast<NiKeyBasedInterpolator*>(p)->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
-        *(unsigned int*)p = (unsigned int)&DAT_0109a0b4;
+        *(unsigned int*)p = (unsigned int)&NiBoolInterpolator_vftable;
         *(unsigned char*)((char*)p + 0xc) = DAT_0109a914;
         *(unsigned int*)((char*)p + 0x10) = 0;
         *(unsigned int*)((char*)p + 0x14) = 0;
@@ -110,7 +110,7 @@ NiBoolTimelineInterpolator::NiBoolTimelineInterpolator(NiBoolData* pkBoolData)
 {
     m_uiPreviousIdx = 0;
     m_bPreviousValue = 0;
-    *(int**)this = &DAT_01099fb4;
+    *(int**)this = &NiBoolTimelineInterpolator_vftable;
 }
 
 struct BoolKey
@@ -121,10 +121,11 @@ struct BoolKey
 unsigned char __cdecl NiBoolKey_GenInterp(float, BoolKey*, unsigned int, unsigned int, unsigned int&, unsigned char);
 // Evaluates the boolean key timeline at time, updating index, cached and m_bBoolValue, and returns whether a value is available via out.
 // @fnv 0x00a52d80
+// src: XBOX_RETAIL_PDB 0x82baa848
 // pdb: NiBoolTimelineInterpolator::Update | NiBoolTimelineInterpolator.obj | retail, object-file run extension, low
 // pdb params: fTime, pkInterpTarget, bValue
 // pdb locals: uiNumKeys, pkKeys, ucSize, eType, bInterpValue, bBoolValue, uiCurrentIdx, bValueToFind, ui
-bool NiBoolTimelineInterpolator::EvaluateBoolAtTime(float time, void*, bool& out)
+bool NiBoolTimelineInterpolator::NiBoolTimelineInterpolator_Update(float time, void*, bool& out)
 {
     unsigned char& cached = reinterpret_cast<unsigned char&>(NiBoolInterpolator::m_bBoolValue);
     if (m_fLastTime == time)
@@ -260,7 +261,7 @@ void __cdecl NiBoolTimelineInterpolator_SaveBinary()
     SaveToStream();
 }
 
-extern void FUN_00a53600();
+extern void NiBoolInterpolator_LoadBinary();
 
 // @fnv 0x00a52ce0
 // src: XBOX_PDB 0x00a52ce0
@@ -268,7 +269,7 @@ extern void FUN_00a53600();
 // pdb params: kStream
 void NiBoolTimelineInterpolator_LoadBinary()
 {
-    FUN_00a53600();
+    NiBoolInterpolator_LoadBinary();
 }
 
 extern void RegisterStreamables_00a3c5b0();
@@ -282,22 +283,22 @@ void NiBoolTimelineInterpolator_RegisterStreamables()
     RegisterStreamables_00a3c5b0();
 }
 
-bool __cdecl FUN_00a53220();
+bool __cdecl NiBoolInterpolator_IsEqual();
 // @fnv 0x00a52d10
-// src: XBOX_PDB 0x00a52d10
-bool NiBoolTimelineInterpolator::IsEqual_00a52d10()
+// src: XBOX_RETAIL_PDB 0x82baa830 (was XBOX_PDB)
+bool NiBoolTimelineInterpolator::NiBoolTimelineInterpolator_IsEqual()
 {
     typedef bool (__thiscall* IsEqualBase)(NiBoolInterpolator*);
-    return reinterpret_cast<IsEqualBase>(&FUN_00a53220)(this);
+    return reinterpret_cast<IsEqualBase>(&NiBoolInterpolator_IsEqual)(this);
 }
 
 // Allocates a timeline interpolator and copies its base state into the clone.
 // @fnv 0x00a52f80
-// src: XBOX_PDB 0x00a52f80
+// src: XBOX_RETAIL_PDB 0x82baaaf0 (was XBOX_PDB)
 // pdb: NiBoolTimelineInterpolator::CreateClone | NiBoolTimelineInterpolator.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::CreateClone_00a52f80(CloningProcess& cloning)
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::CreateClone(CloningProcess& cloning)
 {
     NiBoolTimelineInterpolator* p = new NiBoolTimelineInterpolator;
     NiBoolInterpolator::CopyMembers(p, cloning);

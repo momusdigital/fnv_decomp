@@ -51,11 +51,12 @@ void NiInterpControllerTriple::ResetTriple()
 class NiInterpControllerFlagCheck : public NiInterpController
 {
   public:
-    void ResetIfFlagClear();
+    void NiInterpController_ResetTimeExtrema();
 };
 
 // @fnv 0x00a2f8f0
-void NiInterpControllerFlagCheck::ResetIfFlagClear()
+// src: XBOX_RETAIL_PDB 0x82b8fad8
+void NiInterpControllerFlagCheck::NiInterpController_ResetTimeExtrema()
 {
     unsigned char value = (unsigned char)m_uiObjectFlags;
     for (int i = 0; i < 5; ++i)
@@ -73,21 +74,22 @@ struct NiTimeControllerViewerStrings : NiTimeController
 {
     void WriteControllerStrings(StrArr*);
 };
-extern const char* g_011f36bc_arg1;
+extern const char* NiMultiTargetTransformController_ms_RTTI_arg1;
 extern char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 extern "C" char* __cdecl NiGetViewerString(const char*, int);
 struct NiInterpControllerViewerStrings : NiTimeControllerViewerStrings
 {
-    void WriteManagerControlledFlag(StrArr*);
+    void NiInterpController_GetViewerStrings(StrArr*);
 };
 // Calls the base writer, then appends a string and an "IsManagerControlled" entry derived from bit 5 of flags to the stream.
 // @fnv 0x00a2f980
+// src: XBOX_RETAIL_PDB 0x82b8fb90
 // pdb: NiInterpController::GetViewerStrings | NiInterpController.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void NiInterpControllerViewerStrings::WriteManagerControlledFlag(StrArr* pkStrings)
+void NiInterpControllerViewerStrings::NiInterpController_GetViewerStrings(StrArr* pkStrings)
 {
     WriteControllerStrings(pkStrings);
-    char* value = NiViewerStrings_NiGetViewerString_Title(g_011f36bc_arg1);
+    char* value = NiViewerStrings_NiGetViewerString_Title(NiMultiTargetTransformController_ms_RTTI_arg1);
     unsigned int index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
     {

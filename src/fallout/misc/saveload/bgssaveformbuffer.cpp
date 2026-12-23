@@ -11,7 +11,7 @@ struct FormLoadContext
     FormLoadContext();
 };
 
-struct FUN_00865aa0_shell
+struct BGSSaveLoadFormInfo_View2 // src: XBOX_DEBUG_PDB 0x82bb1170 (old: FUN_00865aa0_shell)
 {
     unsigned char c;
     void __thiscall SetFlags(unsigned int a);
@@ -19,7 +19,7 @@ struct FUN_00865aa0_shell
 
 // Stores the low 2 bits of a into the upper 2 bits of c, preserving c's lower 6 bits.
 // @fnv 0x00865aa0
-void __thiscall FUN_00865aa0_shell::SetFlags(unsigned int a)
+void __thiscall BGSSaveLoadFormInfo_View2::SetFlags(unsigned int a)
 {
     c = (c & 0x3f) | (a << 6);
 }
@@ -32,7 +32,7 @@ unsigned int __cdecl GetSizeTypeSize(unsigned int);
 // pdb locals: isizeTypeSize
 unsigned int __thiscall BGSSaveFormBuffer::GetSize()
 {
-    unsigned int value = GetSizeTypeSize(GetSizeTypeForSize(GetHavokWorldObjectCountInSceneGraph_0084e3a0()));
+    unsigned int value = GetSizeTypeSize(GetSizeTypeForSize(TESForm_GetFormID()));
     return value + 9;
 }
 
@@ -101,17 +101,17 @@ public:
     void __thiscall BGSSaveLoadFile_Write(void* data, int size);
 };
 
-void __cdecl WriteValueByType(void*, unsigned int, unsigned int);
+void __cdecl SaveGameSizeToFile(void*, unsigned int, unsigned int);
 // @fnv 0x00865a30
 // pdb: BGSSaveFormBuffer::Save | BGSSaveFormBuffer.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: esizeType, isize
 void BGSSaveFormBuffer::Save(SaveLoadFile* apFile)
 {
-    unsigned int secondValue = GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int secondValue = TESForm_GetFormID();
     unsigned int firstValue = GetSizeTypeForSize(secondValue);
-    reinterpret_cast<FUN_00865aa0_shell*>(&Header.formInfo)->SetFlags(firstValue);
+    reinterpret_cast<BGSSaveLoadFormInfo_View2*>(&Header.formInfo)->SetFlags(firstValue);
     apFile->BGSSaveLoadFile_Write(&Header, 9);
-    WriteValueByType(apFile, secondValue, firstValue);
+    SaveGameSizeToFile(apFile, secondValue, firstValue);
     BGSSaveGameBuffer::Save(apFile, secondValue);
 }

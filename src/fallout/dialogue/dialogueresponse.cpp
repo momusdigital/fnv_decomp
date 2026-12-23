@@ -5,21 +5,21 @@
 
 struct FUN_0083d420_shell
 {
-    unsigned char Length_Thunk();
-    unsigned short ProcessAndReturnValue_0083d420();
+    unsigned char BSStringT_ByteLength();
+    unsigned short DialogueResponse_GetSaveSize();
 };
 
 // Sums the sizes returned by two FUN_0083d890 calls plus one each, then adds 8, and returns the total.
 // @fnv 0x0083d420
-// src: GUESS 0x0083d420 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82b65db0
 // pdb: DialogueResponse::GetSaveSize | DialogueResponse.obj | debug, object-file gap fill, medium
 // pdb locals: cvoiceLength, isize, ctextLength
-unsigned short FUN_0083d420_shell::ProcessAndReturnValue_0083d420()
+unsigned short FUN_0083d420_shell::DialogueResponse_GetSaveSize()
 {
     unsigned short result = 0;
-    unsigned char b2 = Length_Thunk();
+    unsigned char b2 = BSStringT_ByteLength();
     result += (unsigned short)b2 + 1;
-    unsigned char b1 = ((FUN_0083d420_shell*)((char*)this + 0x10))->Length_Thunk();
+    unsigned char b1 = ((FUN_0083d420_shell*)((char*)this + 0x10))->BSStringT_ByteLength();
     result += (unsigned short)b1 + 1;
     result += 4;
     result += 4;
@@ -31,15 +31,15 @@ struct S7010
     unsigned int Length();
 };
 
-struct FUN_0083d890_shell : S7010
+struct BSStringT_View71 : S7010 // src: XBOX_DEBUG_PDB 0x82b662d0 (old: FUN_0083d890_shell)
 {
-    unsigned int Length_Thunk();
+    unsigned int BSStringT_ByteLength();
 };
 
 // @fnv 0x0083d890
-// src: GUESS 0x0083d890 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82b662d0
 // pdb: BSStringT<char>::ByteLength | DialogueResponse.obj | debug, object-file gap fill, medium
-unsigned int FUN_0083d890_shell::Length_Thunk()
+unsigned int BSStringT_View71::BSStringT_ByteLength()
 {
     return Length();
 }
@@ -51,22 +51,23 @@ struct Flt
     operator unsigned int() const;
 };
 
-struct FUN_0083d490_shell : FUN_0083d420_shell
+struct DialogueResponse_View6 : FUN_0083d420_shell // src: XBOX_RETAIL_PDB 0x825ed978 (old: FUN_0083d490_shell)
 {
-    void SaveToGame();
+    void DialogueResponse_SaveGame_2();
 };
 
 // Writes two length-prefixed byte blocks from this and this+0x10, then the 4-byte values at offsets 8 and 0xc, to the save game stream.
 // @fnv 0x0083d490
+// src: XBOX_RETAIL_PDB 0x825ed978
 // pdb: DialogueResponse::SaveGame | DialogueResponse.obj | debug, object-file gap fill, medium
 // pdb locals: cvoiceLength, ctextLength
-void FUN_0083d490_shell::SaveToGame()
+void DialogueResponse_View6::DialogueResponse_SaveGame_2()
 {
-    unsigned char c1 = Length_Thunk();
+    unsigned char c1 = BSStringT_ByteLength();
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&c1, 1);
     if (c1)
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((void*)(unsigned int)((Flt*)this)->operator unsigned int(), c1);
-    unsigned char c2 = ((FUN_0083d420_shell*)((char*)this + 0x10))->Length_Thunk();
+    unsigned char c2 = ((FUN_0083d420_shell*)((char*)this + 0x10))->BSStringT_ByteLength();
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&c2, 1);
     if (c2)
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((void*)(unsigned int)((Flt*)((char*)this + 0x10))->operator unsigned int(), c2);
@@ -74,42 +75,43 @@ void FUN_0083d490_shell::SaveToGame()
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((char*)this + 0xc, 4);
 }
 
-struct FUN_0083d1e0_SubA
+struct BSStringT_View68 // src: XBOX_DEBUG_PDB 0x824a5118 (old: FUN_0083d1e0_SubA)
 {
     int unk00;
     int unk04;
 
-    FUN_0083d1e0_SubA();
-    ~FUN_0083d1e0_SubA();
+    BSStringT_View68();
+    ~BSStringT_View68();
 };
 
-struct FUN_0083d1e0_SubB
+struct BSStringT_View69 // src: XBOX_DEBUG_PDB 0x824a5118 (old: FUN_0083d1e0_SubB)
 {
     int unk00;
     int unk04;
 
-    FUN_0083d1e0_SubB();
+    BSStringT_View69();
 };
 
-struct FUN_0083d1e0
+struct DialogueResponse_View2 // src: XBOX_DEBUG_PDB 0x82b65b58 (old: FUN_0083d1e0)
 {
-    FUN_0083d1e0_SubA m_00;
+    BSStringT_View68 m_00;
     int unk08;
     int unk0C;
-    FUN_0083d1e0_SubB m_10;
+    BSStringT_View69 m_10;
     int unk18;
     int unk1C;
     int unk20;
     int unk24;
     int unk28;
 
-    FUN_0083d1e0();
+    DialogueResponse_View2();
 };
 
 // Initializes the object's fields unk08, unk0C, unk18, unk1C, unk20 and unk28 to zero.
 // @fnv 0x0083d1e0
+// src: XBOX_DEBUG_PDB 0x82b65b58
 // pdb: DialogueResponse::DialogueResponse | DialogueResponse.obj | debug, call graph, high
-FUN_0083d1e0::FUN_0083d1e0()
+DialogueResponse_View2::DialogueResponse_View2()
 {
     unk18 = 0;
     unk1C = 0;
@@ -119,23 +121,23 @@ FUN_0083d1e0::FUN_0083d1e0()
     unk28 = 0;
 }
 
-struct FUN_0083d280_Obj
+struct BSStringT_View70 // src: XBOX_DEBUG_PDB 0x824a7008 (old: FUN_0083d280_Obj)
 {
     int unk00;
     int unk04;
 
-    ~FUN_0083d280_Obj();
+    ~BSStringT_View70();
 };
 
-struct FUN_0083d280_Sub
+struct BSStringT_View5 // src: XBOX_DEBUG_PDB 0x824a5118 (old: FUN_0083d280_Sub)
 {
     int unk00;
     int unk04;
 
-    FUN_0083d280_Sub();
-    ~FUN_0083d280_Sub();
+    BSStringT_View5();
+    ~BSStringT_View5();
     void Assign(unsigned int apString);
-    FUN_0083d280_Obj Get();
+    BSStringT_View70 Get();
 };
 
 struct FUN_0083d280_Src
@@ -153,31 +155,32 @@ struct FUN_0083d280_Src
 
 unsigned int __cdecl FUN_0083d280_Helper(int aValue);
 
-struct FUN_0083d280_cls
+struct DialogueResponse_View3 // src: XBOX_RETAIL_PDB 0x825ede18 (old: FUN_0083d280_cls)
 {
-    FUN_0083d280_Sub m_sub00;
+    BSStringT_View5 m_sub00;
     int m_08;
     int m_0c;
-    FUN_0083d280_Sub m_sub10;
+    BSStringT_View5 m_sub10;
     int m_18;
     int m_1c;
     int m_20;
     unsigned char m_24;
     int m_28;
 
-    void Set(const FUN_0083d280_Obj& aValue);
-    FUN_0083d280_cls(int a1, int a2, int a3, int a4, FUN_0083d280_Src* apSrc);
+    void Set(const BSStringT_View70& aValue);
+    DialogueResponse_View3(int a1, int a2, int a3, int a4, FUN_0083d280_Src* apSrc);
 };
 
 // @fnv 0x0083d280
+// src: XBOX_RETAIL_PDB 0x825ede18
 // pdb: DialogueResponse::DialogueResponse | DialogueResponse.obj | debug, object-file gap fill, medium
 // pdb params: apQuest, apTopic, apInfo, apSpeaker, apResponse
 // pdb locals: sResponseText
-FUN_0083d280_cls::FUN_0083d280_cls(int aiArg1, int aiArg2, int aiArg3, int aiArg4, FUN_0083d280_Src* apSrc)
+DialogueResponse_View3::DialogueResponse_View3(int aiArg1, int aiArg2, int aiArg3, int aiArg4, FUN_0083d280_Src* apSrc)
 {
     if (apSrc != 0)
     {
-        FUN_0083d280_Sub tmp;
+        BSStringT_View5 tmp;
         tmp.Assign(apSrc->Make(0));
         Set(tmp.Get());
         m_08 = apSrc->Count();
@@ -202,11 +205,11 @@ FUN_0083d280_cls::FUN_0083d280_cls(int aiArg1, int aiArg2, int aiArg3, int aiArg
 }
 
 namespace fnv_0083d550 {
-struct FUN_008579e0_shell
+struct TESSaveLoadGame_View28 // src: XBOX_RETAIL_PDB 0x82605c98 (old: FUN_008579e0_shell)
 {
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned int);
 };
-extern FUN_008579e0_shell* g_TESSaveLoadGame;
+extern TESSaveLoadGame_View28* g_TESSaveLoadGame;
 void ourMemset(void*, int, unsigned int);
 
 struct Record

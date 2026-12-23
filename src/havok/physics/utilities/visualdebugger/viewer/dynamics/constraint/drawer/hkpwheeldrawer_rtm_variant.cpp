@@ -40,7 +40,7 @@ struct Sub
 };
 struct Ops
 {
-    void setTransformedPos_00c7f640(const Matrix* p, const LocalM128* q);
+    void hkVector4_setTransformedPos(const Matrix* p, const LocalM128* q);
     void hkVector4_setRotatedDir(const LocalM128* quat, const LocalM128* direction);
 };
 struct Ex
@@ -83,7 +83,7 @@ struct DrawObject
     LocalM128 unka0;
     LocalM128 unkb0;
     LocalM128 mc0;
-    void ComputeValues_00de71d0(Input* a, Dbg* dbg, int p3, int p4);
+    void hkpWheelDrawer_drawConstraint(Input* a, Dbg* dbg, int p3, int p4);
 };
 
 static inline LocalM128 bc(const float& s)
@@ -93,8 +93,8 @@ static inline LocalM128 bc(const float& s)
 }
 
 // @fnv 0x00de71d0
-// src: GUESS 0x00de71d0 (confidence: low)
-void DrawObject::ComputeValues_00de71d0(Input* a, Dbg* dbg, int p3, int p4)
+// src: XBOX_RETAIL_PDB 0x82aec938
+void DrawObject::hkpWheelDrawer_drawConstraint(Input* a, Dbg* dbg, int p3, int p4)
 {
     Body* b = a->body;
     Matrix t0, t1;
@@ -102,8 +102,8 @@ void DrawObject::ComputeValues_00de71d0(Input* a, Dbg* dbg, int p3, int p4)
 
     ((Sub*)&mc0)->hkpPrimitiveDrawer_setDisplayHandler(dbg);
     ((Ex*)this)->hkpConstraintDrawer_updateCommonParameters(a, &t0, &t1);
-    ((Ops*)&m50)->setTransformedPos_00c7f640(&t0, &b->v90);
-    ((Ops*)&m40)->setTransformedPos_00c7f640(&t1, &b->v50);
+    ((Ops*)&m50)->hkVector4_setTransformedPos(&t0, &b->v90);
+    ((Ops*)&m40)->hkVector4_setTransformedPos(&t1, &b->v50);
     ((Ex*)this)->hkpConstraintDrawer_drawBodyFrames(p3, p4);
     ((Ex*)this)->hkpConstraintDrawer_drawPivots(p3, p4);
     dbg->Line(&m40, &m50, 0xffff0000, p3, p4);

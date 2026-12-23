@@ -9,17 +9,17 @@
 // src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp
-extern int DAT_010d16f0;
-extern int DAT_010d1700;
-extern int DAT_010d1720;
-extern void __cdecl FUN_00ddcc60();
-struct FUN_00d62fe0_cls
+extern int hkpWorldSnapshotViewer_vftable_20; // src: EXE 0x010d16f0 (old: DAT_010d16f0)
+extern int hkpWorldSnapshotViewer_vftable_8; // src: EXE 0x010d1700 (old: DAT_010d1700)
+extern int hkpWorldSnapshotViewer_vftable; // src: EXE 0x010d1720 (old: DAT_010d1720)
+extern void __cdecl hkpWorldViewerBase_Destructor();
+struct hkpWorldSnapshotViewer_View5 // src: XBOX_RETAIL_PDB 0x82a52808 (old: FUN_00d62fe0_cls)
 {
-    void __thiscall UpdateFields_00d62fe0();
+    void __thiscall hkpWorldSnapshotViewer_Destructor();
 };
-extern int DAT_01268fc0;
-extern int DAT_01268fc4;
-struct FUN_00d63210_class
+extern int hkpWorldSnapshotViewer_m_tagPC; // src: XBOX_RETAIL_PDB 0x830ff630 (old: DAT_01268fc0)
+extern int hkpWorldSnapshotViewer_m_tagNative; // src: XBOX_RETAIL_PDB 0x830ff634 (old: DAT_01268fc4)
+struct hkpWorldSnapshotViewer_View7 // src: XBOX_RETAIL_PDB 0x82a52b58 (old: FUN_00d63210_class)
 {
     int GetValueByFlag();
 };
@@ -28,13 +28,13 @@ struct ProfileRegistry
 {
     int hkProcessFactory_registerProcess(const char* viewerName, SnapshotFn creationFunction);
 };
-extern ProfileRegistry* DAT_01269cd0;
-extern int DAT_01268fc4;
-extern int DAT_01268fc0;
+extern ProfileRegistry* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
+extern int hkpWorldSnapshotViewer_m_tagNative; // src: XBOX_RETAIL_PDB 0x830ff634 (old: DAT_01268fc4)
+extern int hkpWorldSnapshotViewer_m_tagPC; // src: XBOX_RETAIL_PDB 0x830ff630 (old: DAT_01268fc0)
 void __cdecl hkpWorldSnapshotViewer_createNative();
 void __cdecl hkpWorldSnapshotViewer_createPC();
 void __cdecl hkpWorldSnapshotViewer_registerViewer();
-struct FUN_00c7be20_cls;
+struct bhkRagdollController_View20;
 struct FUN_00c7be20_src
 {
     int unk00;
@@ -49,7 +49,7 @@ struct FUN_00c7be20_arr
     unsigned int m_capFlags;
 };
 void* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00c7be20_cls
+struct bhkRagdollController_View20 // src: XBOX_RETAIL_PDB 0x8294ce10 (old: FUN_00c7be20_cls)
 {
     int unk00;
     int unk04;
@@ -78,7 +78,7 @@ struct SubObj
     virtual void vfunc0();
     virtual void vfunc1(void* item);
 };
-struct FUN_00d62fa0_class
+struct hkpWorldSnapshotViewer_View4 // src: XBOX_RETAIL_PDB 0x82a52798 (old: FUN_00d62fa0_class)
 {
     char pad[0x18];
     SubObj m_subObj;
@@ -86,14 +86,14 @@ struct FUN_00d62fa0_class
 
     void __thiscall ProcessContainerItems();
 };
-extern int DAT_010d1794;
-extern int DAT_010d1774;
-extern int DAT_010d1764;
+extern int hkpWorldMemoryViewer_vftable; // src: EXE 0x010d1794 (old: DAT_010d1794)
+extern int hkpWorldMemoryViewer_vftable_8; // src: EXE 0x010d1774 (old: DAT_010d1774)
+extern int hkpWorldMemoryViewer_vftable_20; // src: EXE 0x010d1764 (old: DAT_010d1764)
 struct SubObject
 {
     void Init(int vtblReg, int memSize);
 };
-struct FUN_00d63280_cls
+struct hkpWorldMemoryViewer_View // src: XBOX_RETAIL_PDB 0x82a52c50 (old: FUN_00d63280_cls)
 {
     void* m_vtbl0;
     int unk04;
@@ -108,7 +108,7 @@ struct FUN_00d63280_cls
     SubObject m_sub28;
 
     void Setup(int contexts);
-    FUN_00d63280_cls* hkpWorldMemoryViewer_hkpWorldMemoryViewer(int vtlbReg, int contexts);
+    hkpWorldMemoryViewer_View* hkpWorldMemoryViewer_hkpWorldMemoryViewer(int vtlbReg, int contexts);
 };
 
 
@@ -159,11 +159,11 @@ struct StructureLayoutRules
 };
 
 extern StructureLayoutRules DAT_010d6ae8;
-extern StructureLayoutRules DAT_011b7b88;
-extern int DAT_01268fc0;
-extern int DAT_01268fc4;
+extern StructureLayoutRules hkStructureLayout_HostLayoutRules; // src: XBOX_RETAIL_PDB 0x8303c3a0 (old: DAT_011b7b88)
+extern int hkpWorldSnapshotViewer_m_tagPC; // src: XBOX_RETAIL_PDB 0x830ff630 (old: DAT_01268fc0)
+extern int hkpWorldSnapshotViewer_m_tagNative; // src: XBOX_RETAIL_PDB 0x830ff634 (old: DAT_01268fc4)
 
-hkBool __cdecl hkpHavokSnapshot_save_00cc0d60(hkpWorld* world, hkArrayStreamWriter* writer, hkBool binary,
+hkBool __cdecl hkpHavokSnapshot_save_4(hkpWorld* world, hkArrayStreamWriter* writer, hkBool binary,
                             const StructureLayoutRules* rules, int aiFlags);
 
 // pdb: class hkDisplaySerializeOStream, size 0x10 (here 0x1), bases: hkOArchive, 0 members
@@ -185,7 +185,7 @@ inline hkpWorld* hkpPhysicsContext::getWorld(int i) const
     return m_ppWorlds[i];
 }
 
-struct FUN_00d63040_cls
+struct hkpWorldSnapshotViewer_View6 // src: XBOX_RETAIL_PDB 0x82a528d0 (old: FUN_00d63040_cls)
 {
     int unk00;
     int unk04;
@@ -205,7 +205,7 @@ struct FUN_00d63040_cls
 // pdb: hkpWorldSnapshotViewer::step | hkpWorldSnapshotViewer.obj | retail, upstream name already matches, high
 // pdb params: frameTimeInMs
 // pdb locals: sw, storage
-void FUN_00d63040_cls::hkpWorldSnapshotViewer_step(float frameTimeInMs)
+void hkpWorldSnapshotViewer_View6::hkpWorldSnapshotViewer_step(float frameTimeInMs)
 {
     if (m_pDisplayStream)
     {
@@ -213,11 +213,11 @@ void FUN_00d63040_cls::hkpWorldSnapshotViewer_step(float frameTimeInMs)
         storage.reserve(100 * 1024);
         hkArrayStreamWriter sw(&storage, 1);
 
-        const StructureLayoutRules& rules = m_convertToPC.m_cBooleanValue ? DAT_010d6ae8 : DAT_011b7b88;
+        const StructureLayoutRules& rules = m_convertToPC.m_cBooleanValue ? DAT_010d6ae8 : hkStructureLayout_HostLayoutRules;
         for (int wi = 0; wi < m_iValueAtOffset0C->getNumWorlds(); ++wi)
         {
             storage.SetSizeAndGrow(0);
-            hkpHavokSnapshot_save_00cc0d60(m_iValueAtOffset0C->getWorld(wi), &sw, true, &rules, 0);
+            hkpHavokSnapshot_save_4(m_iValueAtOffset0C->getWorld(wi), &sw, true, &rules, 0);
             int length = storage.GetLogicalSize();
             if (length >= 1)
             {
@@ -235,6 +235,6 @@ void FUN_00d63040_cls::hkpWorldSnapshotViewer_step(float frameTimeInMs)
 
     if (m_pProcessHandler)
     {
-        m_pProcessHandler->deleteProcess(m_convertToPC.m_cBooleanValue ? DAT_01268fc0 : DAT_01268fc4);
+        m_pProcessHandler->deleteProcess(m_convertToPC.m_cBooleanValue ? hkpWorldSnapshotViewer_m_tagPC : hkpWorldSnapshotViewer_m_tagNative);
     }
 }

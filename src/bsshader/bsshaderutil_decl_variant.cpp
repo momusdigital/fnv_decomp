@@ -38,7 +38,7 @@ struct AccumulatorContext
     NiRefObject* object;
     void NiTexturingProperty_Map_SetTexture(NiRefObject*);
 };
-extern AccumulatorContext* DAT_011f4748;
+extern AccumulatorContext* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 inline NiNodeHolder_bsshaderutil_decl_variant::NiNodeHolder_bsshaderutil_decl_variant(NiRefObject* p) : value(p)
 {
     if (value)
@@ -52,12 +52,12 @@ void BSShaderManager_SetAccumulator(NiRefObject*);
 // pdb locals: prenderer, spaccum
 void BSShaderUtil_AccumulateScene(void* apCamera, void* apScene, BSShaderAccumulatorView* aCuller)
 {
-    if (DAT_011f4748 && apCamera && apScene)
+    if (NiRenderer_ms_pkRenderer && apCamera && apScene)
     {
         if (!DAT_012722bc)
         {
-            NiNodeHolder_bsshaderutil_decl_variant guard(DAT_011f4748->object);
-            DAT_011f4748->NiTexturingProperty_Map_SetTexture(aCuller->texture);
+            NiNodeHolder_bsshaderutil_decl_variant guard(NiRenderer_ms_pkRenderer->object);
+            NiRenderer_ms_pkRenderer->NiTexturingProperty_Map_SetTexture(aCuller->texture);
         }
         BSShaderManager_SetAccumulator(aCuller->texture);
         aCuller->vfn_48(apCamera, apScene, 0);

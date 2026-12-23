@@ -13,7 +13,7 @@
 #include "MemoryManager.h"
 #include "../../../../include/BSFile.h"
 
-extern BGSSaveLoadManager* DAT_011de134;
+extern BGSSaveLoadManager* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
 
 // These two operations are not declared by the shared manager yet.
 struct SaveLoadManagerFileOperations : public BGSSaveLoadManager
@@ -25,7 +25,7 @@ extern int DAT_010a2480;
 
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
-void __cdecl ReadSaveFileHeader(void*, void*);
+void __cdecl BGSSaveLoadHeader_LoadHeaderData(void*, void*);
 NiTexture* __cdecl BGSSaveLoadHeader_LoadHeaderScreenshot(SaveLoadHeader*, unsigned int, unsigned int, unsigned int);
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 class TaskQueueInterface
@@ -38,7 +38,7 @@ template <class T> unsigned int __cdecl BSStringLength(const T*);
 // @fnv 0x00846b10
 bool BGSSaveLoadFileEntry::IsAutoSave()
 {
-    return DAT_011de134->IsAutoSaveFileName(pFileName);
+    return pSaveLoadManager->IsAutoSaveFileName(pFileName);
 }
 
 // @fnv 0x00846b30
@@ -65,7 +65,7 @@ unsigned int SaveLoadFile::Read(void* apBuffer, unsigned int aiBytes)
 // pdb: SaveGameFormInfo::SaveGameFormInfo | BGSSaveLoadGame.obj | debug, call graph, medium
 unsigned int SaveLoadFile::GetFilePosition()
 {
-    if (DAT_011de134->InterfaceManager_GetMenuMode())
+    if (pSaveLoadManager->InterfaceManager_GetMenuMode())
         return m_uiFilePosition;
     return pFile->GetFilePosition();
 }
@@ -76,7 +76,7 @@ unsigned int SaveLoadFile::GetFilePosition()
 // pdb params: aiPosition
 void SaveLoadFile::SeekSet(int aiPosition)
 {
-    if (DAT_011de134->InterfaceManager_GetMenuMode())
+    if (pSaveLoadManager->InterfaceManager_GetMenuMode())
         m_uiFilePosition = aiPosition;
     else
         pFile->Seek(aiPosition, DAT_010a2480);
@@ -89,12 +89,12 @@ void SaveLoadFile::SeekSet(int aiPosition)
 NiTexture* BGSSaveLoadFileEntry::GetScreenshot()
 {
     NiTexture* screenshot = 0;
-    void* header = DAT_011de134->ReadHeaderFromFile(pFileName, 0, 0, m_iScreenshotOffset);
+    void* header = pSaveLoadManager->ReadHeaderFromFile(pFileName, 0, 0, m_iScreenshotOffset);
     if (!header)
         return 0;
     if (!m_bHeaderParsed)
     {
-        ReadSaveFileHeader(header, this);
+        BGSSaveLoadHeader_LoadHeaderData(header, this);
         if (!m_uiHeaderRecordValue && !m_uiFileSize)
             m_bSaveEntryValid = true;
         if (!pLocation)
@@ -104,7 +104,7 @@ NiTexture* BGSSaveLoadFileEntry::GetScreenshot()
     if (m_uiHeaderRecordValue && m_uiFileSize)
         screenshot =
             BGSSaveLoadHeader_LoadHeaderScreenshot((SaveLoadHeader*)header, SaveFileMetadata, m_uiHeaderRecordValue, m_uiFileSize);
-    DAT_011de134->CloseSaveFile((SaveLoadHeader*)header, 0);
+    pSaveLoadManager->CloseSaveFile((SaveLoadHeader*)header, 0);
     return screenshot;
 }
 
@@ -117,7 +117,7 @@ SaveLoadFile::SaveLoadFile(const char* fileName, bool flag, unsigned int size)
     m_uiBufferSize = 0;
     m_uiFilePosition = 0;
     m_cFileName[0] = 0;
-    if (!DAT_011de134->InterfaceManager_GetMenuMode())
+    if (!pSaveLoadManager->InterfaceManager_GetMenuMode())
         pFile = new BSFile(fileName, flag ? 1 : 0, size, false);
 }
 
@@ -129,18 +129,18 @@ void BGSSaveLoadFileEntry::LoadData()
 {
     if (m_bHeaderParsed || m_bSaveEntryValid)
         return;
-    void* header = DAT_011de134->ReadHeaderFromFile(pFileName, 0, 1, m_iScreenshotOffset);
+    void* header = pSaveLoadManager->ReadHeaderFromFile(pFileName, 0, 1, m_iScreenshotOffset);
     if (!header)
     {
         m_bSaveEntryValid = true;
         return;
     }
-    ReadSaveFileHeader(header, this);
+    BGSSaveLoadHeader_LoadHeaderData(header, this);
     if (!m_uiHeaderRecordValue && !m_uiFileSize)
         m_bSaveEntryValid = true;
     if (!pLocation)
         m_bSaveEntryValid = true;
-    if (DAT_011de134->IsSaveFileNameCustom(pFileName))
+    if (pSaveLoadManager->IsSaveFileNameCustom(pFileName))
     {
         char* location = pLocation;
         operator delete(location);
@@ -149,15 +149,15 @@ void BGSSaveLoadFileEntry::LoadData()
         pLocation = pAllocatedPath;
         TaskQueueInterface::CopyStringToBuffer(pLocation, length, pFileName);
     }
-    DAT_011de134->CloseSaveFile((SaveLoadHeader*)header, 0);
+    pSaveLoadManager->CloseSaveFile((SaveLoadHeader*)header, 0);
     m_bHeaderParsed = true;
 }
 
 // Deletes the BSFile object stored at offset 0x104 of pThis.
 // @fnv 0x008462c0
-// src: GUESS 0x008462c0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82b76e00
 // pdb: BGSSaveLoadFile::~BGSSaveLoadFile | BGSSaveLoadFile.obj | debug, object-file run extension, low
-void __fastcall Object_ProcessState_008462c0(char* pThis)
+void __fastcall BGSSaveLoadFile_Destructor(char* pThis)
 {
     delete *reinterpret_cast<BSFile**>(pThis + 0x104);
 }
@@ -173,14 +173,14 @@ struct UnknownOwner008463c0
 // pdb: BGSSaveLoadFile::Open | BGSSaveLoadFile.obj | debug, upstream name already matches, high
 bool __fastcall BGSSaveLoadFile_Open(UnknownOwner008463c0* _this)
 {
-    if (DAT_011de134->InterfaceManager_GetMenuMode())
+    if (pSaveLoadManager->InterfaceManager_GetMenuMode())
         return true;
     return _this->unk104->Open(false, false);
 }
 
 extern int DAT_010a2484;
 
-struct FUN_00846490_t
+struct BGSSaveLoadFile_View // src: XBOX_DEBUG_PDB 0x82b77110 (old: FUN_00846490_t)
 {
     char pad_000[0x104];
     BSFile* file;
@@ -189,14 +189,14 @@ struct FUN_00846490_t
     void BGSSaveLoadFile_SeekCurrent(int aiPosition);
 };
 
-// If DAT_011de134->FUN_00424940() is true, adds offset to pos_10c; otherwise seeks file by offset using DAT_010a2484.
+// If pSaveLoadManager->FUN_00424940() is true, adds offset to pos_10c; otherwise seeks file by offset using DAT_010a2484.
 // @fnv 0x00846490
 // src: XBOX_DEBUG_PDB 0x00846490
 // pdb: BGSSaveLoadFile::SeekCurrent | BGSSaveLoadFile.obj | debug, call graph (shared callers), high
 // pdb params: aiPosition
-void FUN_00846490_t::BGSSaveLoadFile_SeekCurrent(int aiPosition)
+void BGSSaveLoadFile_View::BGSSaveLoadFile_SeekCurrent(int aiPosition)
 {
-    if (DAT_011de134->InterfaceManager_GetMenuMode())
+    if (pSaveLoadManager->InterfaceManager_GetMenuMode())
     {
         pos_10c += aiPosition;
     }
@@ -232,9 +232,9 @@ SaveLoadFile* __cdecl BGSSaveLoadFile_Create(const char* apName, bool abFlag, un
 
 // Deletes the objects stored at indices 0, 6, 5, 3 and 4 of the array pointed to by pThis.
 // @fnv 0x00846690
-// src: GUESS 0x00846690 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82b773a0
 // pdb: BGSSaveLoadFileEntry::~BGSSaveLoadFileEntry | BGSSaveLoadFile.obj | debug, object-file gap fill, medium
-void __fastcall Bgssaveloadfile_ReleaseStorage_00846690(void** pThis)
+void __fastcall BGSSaveLoadFileEntry_Destructor(void** pThis)
 {
     delete pThis[0];
     delete pThis[6];
@@ -243,16 +243,17 @@ void __fastcall Bgssaveloadfile_ReleaseStorage_00846690(void** pThis)
     delete pThis[4];
 }
 
-struct FUN_008467b0_shell : public BGSSaveLoadFileEntry
+struct BGSSaveLoadFileEntry_View4 : public BGSSaveLoadFileEntry // src: XBOX_RETAIL_PDB 0x825f57c8 (old: FUN_008467b0_shell)
 {
-    bool LoadSaveEntry();
+    bool BGSSaveLoadFileEntry_LoadGame();
 };
 
 // @fnv 0x008467b0
+// src: XBOX_RETAIL_PDB 0x825f57c8
 // pdb: BGSSaveLoadFileEntry::LoadGame | BGSSaveLoadFile.obj | debug, object-file gap fill, medium
-bool FUN_008467b0_shell::LoadSaveEntry()
+bool BGSSaveLoadFileEntry_View4::BGSSaveLoadFileEntry_LoadGame()
 {
-    return DAT_011de134->LoadGame(*(const char**)this, *(int*)((char*)this + 0x34), false, false);
+    return pSaveLoadManager->LoadGame(*(const char**)this, *(int*)((char*)this + 0x34), false, false);
 }
 
 namespace fnv_00846a20 {
@@ -280,14 +281,15 @@ __declspec(dllimport) void* __stdcall FindFirstFileA(const char*, _WIN32_FIND_DA
 __declspec(dllimport) int __stdcall FindClose(void*);
 
 // @fnv 0x00846a20
+// src: XBOX_DEBUG_PDB 0x82b77798
 // pdb: BGSSaveLoadFileEntry::CalculateFileTime | BGSSaveLoadFile.obj | debug, object-file gap fill, medium
-void __fastcall UpdateFileWriteTime(char* pThis)
+void __fastcall BGSSaveLoadFileEntry_CalculateFileTime(char* pThis)
 {
     if (*(unsigned int*)(pThis + 0x30) == 0 && *(unsigned int*)(pThis + 0x2c) == 0)
     {
         char path[260];
         _WIN32_FIND_DATAA_ findData;
-        DAT_011de134->GetFullPath(*(char**)pThis, path, false);
+        pSaveLoadManager->GetFullPath(*(char**)pThis, path, false);
         void* hFind = FindFirstFileA(path, &findData);
         if (hFind != (void*)-1)
         {
@@ -304,16 +306,17 @@ namespace fnv_00846ad0 {
 // pdb: BGSSaveLoadFileEntry::IsQuicksave | BGSSaveLoadFile.obj | debug, upstream name already matches, high
 bool __fastcall BGSSaveLoadFileEntry_IsQuicksave(const char** pThis)
 {
-    return DAT_011de134->IsQuickSaveFileName(*pThis);
+    return pSaveLoadManager->IsQuickSaveFileName(*pThis);
 }
 }  // namespace fnv_00846ad0
 
 namespace fnv_00846af0 {
 // @fnv 0x00846af0
+// src: XBOX_DEBUG_PDB 0x82b77858
 // pdb: BGSSaveLoadFileEntry::IsAutosave | BGSSaveLoadFile.obj | debug, call graph (shared callers), high
-bool __fastcall IsLegacyAutosaveFileName(const char** apFileName)
+bool __fastcall BGSSaveLoadFileEntry_IsAutosave(const char** apFileName)
 {
-    return DAT_011de134->IsSaveFileNameAutosave(*apFileName);
+    return pSaveLoadManager->IsSaveFileNameAutosave(*apFileName);
 }
 }  // namespace fnv_00846af0
 
@@ -324,7 +327,7 @@ struct MemoryManagerStatic
 void* __cdecl memset(void*, int, unsigned int);
 int __cdecl strcpy_s(char*, unsigned int, const char*);
 unsigned int __cdecl _strlen(const char*);
-struct FUN_008465b0_stub
+struct BGSSaveLoadFileEntry_View3 // src: XBOX_RETAIL_PDB 0x825f56a8 (old: FUN_008465b0_stub)
 {
     char* name;
     char f4;
@@ -332,14 +335,15 @@ struct FUN_008465b0_stub
     int f8, fc, f10, f14, f18, f1c, f20, f24, f28;
     char blk[8];
     int f34;
-    FUN_008465b0_stub(const char* src, int p);
+    BGSSaveLoadFileEntry_View3(const char* src, int p);
 };
 // Zeroes the fields, stores p in f34, allocates a buffer for src, copies src into name, and clears blk.
 // @fnv 0x008465b0
+// src: XBOX_RETAIL_PDB 0x825f56a8
 // pdb: BGSSaveLoadHeader::LoadHeaderData | BGSSaveLoadHeader.obj | retail, call graph (shared callers), low
 // pdb params: apFile, apFileEntry
 // pdb locals: isaveGameNumber, apLoadGameBuffer, iversion, iscreenshotWidth, loadBuffer, pheaderString, iscreenshotHeight, lname, iplayerLevel
-FUN_008465b0_stub::FUN_008465b0_stub(const char* pcName, int p)
+BGSSaveLoadFileEntry_View3::BGSSaveLoadFileEntry_View3(const char* pcName, int p)
 {
     f4 = 0;
     f5 = 0;
@@ -360,7 +364,7 @@ FUN_008465b0_stub::FUN_008465b0_stub(const char* pcName, int p)
     strcpy_s(name, len + 1, pcName);
 }
 
-struct FUN_00846330_shell
+struct BGSSaveLoadFile // src: XBOX_RETAIL_PDB 0x825f5b08 (old: FUN_00846330_shell)
 {
     unsigned int BGSSaveLoadFile_Write(const void* apBuffer, unsigned int aiBytes);
 };
@@ -369,9 +373,9 @@ struct FUN_00846330_shell
 // pdb: BGSSaveLoadFile::Write | BGSSaveLoadFile.obj | retail, object-file run extension, high
 // pdb params: apBuffer, aiBytes
 // pdb locals: ifileSizePositionDiff
-unsigned int FUN_00846330_shell::BGSSaveLoadFile_Write(const void* apBuffer, unsigned int aiBytes)
+unsigned int BGSSaveLoadFile::BGSSaveLoadFile_Write(const void* apBuffer, unsigned int aiBytes)
 {
-    if (DAT_011de134->InterfaceManager_GetMenuMode())
+    if (pSaveLoadManager->InterfaceManager_GetMenuMode())
     {
         unsigned int ifileSizePositionDiff =
             *(unsigned int*)((char*)this + 0x108) - *(unsigned int*)((char*)this + 0x10c);
@@ -383,7 +387,7 @@ unsigned int FUN_00846330_shell::BGSSaveLoadFile_Write(const void* apBuffer, uns
     return (*reinterpret_cast<BSFile**>((char*)this + 0x104))->NiBinaryStream_Write((const char*)apBuffer, aiBytes);
 }
 
-struct FUN_00846710_cls : public BGSSaveLoadFileEntry
+struct BGSSaveLoadFileEntry_View : public BGSSaveLoadFileEntry // src: XBOX_RETAIL_PDB 0x825f5bb8 (old: FUN_00846710_cls)
 {
     void BGSSaveLoadFileEntry_DeleteGame();
     bool BGSSaveLoadFileEntry_DeleteSave();
@@ -392,12 +396,12 @@ struct FUN_00846710_cls : public BGSSaveLoadFileEntry
 // @fnv 0x00846710
 // src: COMMUNITY 0x00846710
 // pdb: BGSSaveLoadFileEntry::SaveGame | BGSSaveLoadFile.obj | debug, object-file gap fill, medium
-bool FUN_00846710_cls::BGSSaveLoadFileEntry_DeleteSave()
+bool BGSSaveLoadFileEntry_View::BGSSaveLoadFileEntry_DeleteSave()
 {
-    if (DAT_011de134->IsSaveFileNameGenerated(pFileName) ||
-        DAT_011de134->IsSaveFileNameAutosave(pFileName))
+    if (pSaveLoadManager->IsSaveFileNameGenerated(pFileName) ||
+        pSaveLoadManager->IsSaveFileNameAutosave(pFileName))
     {
-        if (DAT_011de134->SaveGame_008503b0(0, m_iScreenshotOffset, 0))
+        if (pSaveLoadManager->BGSSaveLoadManager_SaveGame(0, m_iScreenshotOffset, 0))
         {
             BGSSaveLoadFileEntry_DeleteGame();
             return true;
@@ -405,16 +409,16 @@ bool FUN_00846710_cls::BGSSaveLoadFileEntry_DeleteSave()
     }
     else
     {
-        if (DAT_011de134->SaveGame_008503b0(pFileName, m_iScreenshotOffset, 0))
+        if (pSaveLoadManager->BGSSaveLoadManager_SaveGame(pFileName, m_iScreenshotOffset, 0))
         {
-            static_cast<SaveLoadManagerFileOperations*>(DAT_011de134)->RemoveAndDelete(this);
+            static_cast<SaveLoadManagerFileOperations*>(pSaveLoadManager)->RemoveAndDelete(this);
             return true;
         }
     }
     return false;
 }
 
-class C8467E0Event
+class BGSSaveLoadFileEntry_View2 // src: XBOX_DEBUG_PDB 0x82b77558 (old: C8467E0Event)
 {
   public:
     unsigned int m_uiType;
@@ -438,13 +442,13 @@ class C8467E0Event
 // @fnv 0x008467e0
 // src: XBOX_DEBUG_PDB 0x008467e0
 // pdb: BGSSaveLoadFileEntry::DeleteGame | BGSSaveLoadFile.obj | debug, call graph, high
-void C8467E0Event::BGSSaveLoadFileEntry_DeleteGame()
+void BGSSaveLoadFileEntry_View2::BGSSaveLoadFileEntry_DeleteGame()
 {
-    static_cast<SaveLoadManagerFileOperations*>(DAT_011de134)->DeleteWeaponFile(m_uiType, m_iData);
-    static_cast<SaveLoadManagerFileOperations*>(DAT_011de134)->RemoveAndDelete(this);
+    static_cast<SaveLoadManagerFileOperations*>(pSaveLoadManager)->DeleteWeaponFile(m_uiType, m_iData);
+    static_cast<SaveLoadManagerFileOperations*>(pSaveLoadManager)->RemoveAndDelete(this);
 }
 
-struct FUN_00850330_class
+struct BGSSaveLoadFile_View2 // src: XBOX_DEBUG_PDB 0x82b854f0 (old: FUN_00850330_class)
 {
     char* BGSSaveLoadFile_ScalarDtor(unsigned int);
 };
@@ -452,12 +456,12 @@ struct GlobalObject_0045cfe0
 {
     int* Int();
 };
-extern GlobalObject_0045cfe0 DAT_011de2c8;
+extern GlobalObject_0045cfe0 iSaveGameBackupCount; // src: XBOX_RETAIL_PDB 0x83028bc4 (old: DAT_011de2c8)
 int __cdecl strcat_s(char*, unsigned int, const char*);
 int __cdecl FUN_00ecbf05(const char*, int);
 int __cdecl FUN_00ec862c(const char*, const char*);
 __declspec(dllimport) int __stdcall DeleteFileA(const char*);
-struct FUN_006815c0_Class
+struct NiPoint3_View205 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_006815c0_Class)
 {
     void* FUN_006815c0();
 };
@@ -470,8 +474,8 @@ struct FUN_006815c0_Class
 // pdb locals: pfileName, psaveFileName
 void BGSSaveLoadManager::CloseSaveFile(SaveLoadHeader* apFile, int abWrite)
 {
-    FUN_00850330_class* p2;
-    FUN_00850330_class* p1;
+    BGSSaveLoadFile_View2* p2;
+    BGSSaveLoadFile_View2* p1;
     int inner4;
     char bufD_[260];
     char _bufE[260];
@@ -481,9 +485,9 @@ void BGSSaveLoadManager::CloseSaveFile(SaveLoadHeader* apFile, int abWrite)
     char bufA3[260];
     char* filename9;
 
-    filename9 = (char*)((FUN_006815c0_Class*)apFile)->FUN_006815c0();
+    filename9 = (char*)((NiPoint3_View205*)apFile)->FUN_006815c0();
     strcpy_s(bufA3, 260, filename9);
-    p1 = (FUN_00850330_class*)apFile;
+    p1 = (BGSSaveLoadFile_View2*)apFile;
     p2 = p1;
     (p2 ? p2->BGSSaveLoadFile_ScalarDtor(1) : (char*)0);
     if (*(unsigned char*)&abWrite)
@@ -491,7 +495,7 @@ void BGSSaveLoadManager::CloseSaveFile(SaveLoadHeader* apFile, int abWrite)
         GetFullPath(bufA3, bufB, *(bool*)&abWrite);
         strcpy_s(bufC4, 260, bufB);
         bufC4[BSStringLength(bufC4) - 4] = 0;
-        for (count2 = *DAT_011de2c8.Int() - 1; count2 >= 0; count2--)
+        for (count2 = *iSaveGameBackupCount.Int() - 1; count2 >= 0; count2--)
         {
             strcpy_s(bufD_, 260, bufC4);
             for (inner4 = 0; inner4 < count2; inner4++)

@@ -174,24 +174,25 @@ struct S_00e9cb10_Stream
     int unk24C;
     S_00e9cb10_BinStream* m_pBackingStream;
 };
-struct S_00e9cb10_Obj
+struct NiBoundingVolume_View // src: XBOX_RETAIL_PDB 0x82bc93a0 (old: S_00e9cb10_Obj)
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual int v3();
-    void SaveValueToStream(S_00e9cb10_Stream* kStream);
+    void SaveBinary(S_00e9cb10_Stream* kStream);
 };
 // @fnv 0x00e9cb10
+// src: XBOX_RETAIL_PDB 0x82bc93a0
 // pdb: NiBoundingVolume::SaveBinary | NiBoundingVolume.obj | retail, call graph, high
 // pdb params: kStream
-void S_00e9cb10_Obj::SaveValueToStream(S_00e9cb10_Stream* kStream)
+void NiBoundingVolume_View::SaveBinary(S_00e9cb10_Stream* kStream)
 {
     int v = v3();
     S_00e9cb10_SaveBinary(*kStream->m_pBackingStream, v);
 }
 
-extern void(__cdecl* DAT_0126fa7c)(void);
+extern void(__cdecl* NiBoundingVolume_ms_apfnLoaders)(void);
 
 struct e9Sink
 {
@@ -213,7 +214,7 @@ struct e9Obj
 
 typedef unsigned int(__cdecl* e9Dispatch)(e9Obj*);
 
-// Reads a 4-byte type from the object's sink and dispatches to the handler at DAT_0126fa7c[type] when the type is in 0..5, otherwise returns 0.
+// Reads a 4-byte type from the object's sink and dispatches to the handler at NiBoundingVolume_ms_apfnLoaders[type] when the type is in 0..5, otherwise returns 0.
 // @fnv 0x00e9cab0
 // src: XBOX_PDB 0x00e9cab0
 // pdb: NiBoundingVolume::CreateFromStream | NiBoundingVolume.obj | retail, upstream name already matches, high
@@ -226,6 +227,6 @@ unsigned int __cdecl NiBoundingVolume_CreateFromStream(e9Obj* kStream)
     if (iType < 0)
         return 0;
     if (iType < 6)
-        return ((e9Dispatch*)&DAT_0126fa7c)[iType](kStream);
+        return ((e9Dispatch*)&NiBoundingVolume_ms_apfnLoaders)[iType](kStream);
     return 0;
 }

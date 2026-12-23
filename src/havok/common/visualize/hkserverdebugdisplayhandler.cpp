@@ -5,25 +5,26 @@
 #define FNV_VEC4_SIMD
 #include "../../../../include/Vec4.h"
 
-extern int DAT_010d7cfc;
+extern int hkDebugDisplayHandler_vftable; // src: EXE 0x010d7cfc (old: DAT_010d7cfc)
 void __cdecl _Deallocate(void*);
-struct FUN_00dd97c0
+struct hkDebugDisplayHandler_View // src: XBOX_RETAIL_PDB 0x82adc0a8 (old: FUN_00dd97c0)
 {
     int* m_p;
-    FUN_00dd97c0(char f);
+    hkDebugDisplayHandler_View(char f);
 };
 // @fnv 0x00dd97c0
+// src: XBOX_RETAIL_PDB 0x82adc0a8
 // pdb: hkDebugDisplayHandler::`scalar deleting destructor' | hkServerDebugDisplayHandler.obj | retail, vtable slot, high
-FUN_00dd97c0::FUN_00dd97c0(char acFlags)
+hkDebugDisplayHandler_View::hkDebugDisplayHandler_View(char acFlags)
 {
-    m_p = &DAT_010d7cfc;
+    m_p = &hkDebugDisplayHandler_vftable;
     if (acFlags & 1)
         _Deallocate(this);
 }
 
 extern "C" __declspec(dllimport) void __stdcall _fnv_EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall _fnv_LeaveCriticalSection(void* section);
-struct FUN_00d605d0_Class
+struct hkOArchive_View3 // src: XBOX_RETAIL_PDB 0x82a4f088 (old: FUN_00d605d0_Class)
 {
     void hkOArchive_write32u(unsigned int u);
     void hkOArchive_write8u(unsigned int value);
@@ -35,15 +36,16 @@ struct FUN_00d605d0_Class
 struct Record
 {
     int unk00;
-    FUN_00d605d0_Class* config;
+    hkOArchive_View3* config;
     void* criticalSection;
-    bool SetConfigValues(unsigned int start, unsigned int end, unsigned int color, int id, unsigned int tag);
+    bool hkServerDebugDisplayHandler_displayLine(unsigned int start, unsigned int end, unsigned int color, int id, unsigned int tag);
 };
 // Locks the critical section, writes five values to config, reads back a string, and returns whether the read-back string is empty.
 // @fnv 0x00dd9b40
+// src: XBOX_RETAIL_PDB 0x82adc550
 // pdb: hkServerDebugDisplayHandler::displayLine | hkServerDebugDisplayHandler.obj | retail, vtable slot, high
 // pdb params: start, end, color, id, tag
-bool Record::SetConfigValues(unsigned int start, unsigned int end, unsigned int color, int id,
+bool Record::hkServerDebugDisplayHandler_displayLine(unsigned int start, unsigned int end, unsigned int color, int id,
                              unsigned int tag)
 {
     _fnv_EnterCriticalSection(criticalSection);
@@ -75,10 +77,10 @@ bool Record::SetConfigValues(unsigned int start, unsigned int end, unsigned int 
     return !hasValue;
 }
 
-struct FUN_00dd9ab0_cls
+struct hkServerDebugDisplayHandler_View6 // src: XBOX_RETAIL_PDB 0x82adc490 (old: FUN_00dd9ab0_cls)
 {
     int unk00;
-    FUN_00d605d0_Class* m_pConfiguration;
+    hkOArchive_View3* m_pConfiguration;
     void* m_pWorldLock;
     bool hkServerDebugDisplayHandler_displayPoint(unsigned int position, unsigned int color, int id, unsigned int tag);
 };
@@ -87,7 +89,7 @@ struct FUN_00dd9ab0_cls
 // src: HAVOK_LIB 0x00dd9ab0
 // pdb: hkServerDebugDisplayHandler::displayPoint | hkServerDebugDisplayHandler.obj | retail, upstream name already matches, high
 // pdb params: position, color, id, tag
-bool FUN_00dd9ab0_cls::hkServerDebugDisplayHandler_displayPoint(unsigned int position, unsigned int color, int id, unsigned int tag)
+bool hkServerDebugDisplayHandler_View6::hkServerDebugDisplayHandler_displayPoint(unsigned int position, unsigned int color, int id, unsigned int tag)
 {
     bool ok;
     _fnv_EnterCriticalSection(m_pWorldLock);
@@ -124,10 +126,10 @@ struct ConfigExt
     void unk607b0(unsigned int a, unsigned int b);
 };
 
-struct FUN_00dd9be0_cls
+struct hkServerDebugDisplayHandler_View7 // src: XBOX_RETAIL_PDB 0x82adc738 (old: FUN_00dd9be0_cls)
 {
     int unk00;
-    FUN_00d605d0_Class* m_pConfiguration;
+    hkOArchive_View3* m_pConfiguration;
     void* m_cs;
     bool hkServerDebugDisplayHandler_sendMemStatsDump(unsigned int data, unsigned int length);
 };
@@ -136,7 +138,7 @@ struct FUN_00dd9be0_cls
 // src: HAVOK_LIB 0x00dd9be0
 // pdb: hkServerDebugDisplayHandler::sendMemStatsDump | hkServerDebugDisplayHandler.obj | retail, upstream name already matches, high
 // pdb params: data, length
-bool FUN_00dd9be0_cls::hkServerDebugDisplayHandler_sendMemStatsDump(unsigned int data, unsigned int length)
+bool hkServerDebugDisplayHandler_View7::hkServerDebugDisplayHandler_sendMemStatsDump(unsigned int data, unsigned int length)
 {
     _fnv_EnterCriticalSection(m_cs);
     if (m_pConfiguration != 0)
@@ -165,17 +167,17 @@ done:
     return !result;
 }
 
-struct S_00dd9c60
+struct hkServerDebugDisplayHandler_View19 // src: XBOX_RETAIL_PDB 0x82adc7d8 (old: S_00dd9c60)
 {
     int unk00;
-    FUN_00d605d0_Class* unk04;
+    hkOArchive_View3* unk04;
     void* unk08;
     bool hkServerDebugDisplayHandler_holdImmediate();
 };
 // @fnv 0x00dd9c60
 // src: HAVOK_LIB 0x00dd9c60
 // pdb: hkServerDebugDisplayHandler::holdImmediate | hkServerDebugDisplayHandler.obj | retail, upstream name already matches, high
-bool S_00dd9c60::hkServerDebugDisplayHandler_holdImmediate()
+bool hkServerDebugDisplayHandler_View19::hkServerDebugDisplayHandler_holdImmediate()
 {
     _fnv_EnterCriticalSection(unk08);
     if (unk04)
@@ -193,7 +195,7 @@ bool S_00dd9c60::hkServerDebugDisplayHandler_holdImmediate()
     return !r;
 }
 
-int __cdecl hkDisplaySerializeOStream_computeBytesRequired_00dda850(const char* str);
+int __cdecl hkDisplaySerializeOStream_computeBytesRequired_2(const char* str);
 
 typedef hkArray<const char*> DD9D70StringArray;
 
@@ -207,7 +209,7 @@ static int _getGeometryByteSize(const DD9D70StringArray& geometries)
     for (int i = 0; i < geometries.m_iElementCount; i++)
     {
         const char* const& s = geometries.m_data[i];
-        size += hkDisplaySerializeOStream_computeBytesRequired_00dda850(s);
+        size += hkDisplaySerializeOStream_computeBytesRequired_2(s);
     }
     return size;
 }
@@ -224,7 +226,7 @@ extern "C" __declspec(dllimport) void __stdcall _fnv_LeaveCriticalSection(void* 
 class ConfigStub
 {
   public:
-    void WriteShape(unsigned int value);
+    void hkDisplaySerializeOStream_writeDisplayGeometry(unsigned int value);
 };
 
 struct ItemList
@@ -233,13 +235,13 @@ struct ItemList
     int m_iArrayLength;
 };
 
-class FUN_00dd9da0_cls
+class hkServerDebugDisplayHandler_View10 // src: XBOX_RETAIL_PDB 0x82adc9f0 (old: FUN_00dd9da0_cls)
 {
   public:
     int unk00;
     int unk04;
     int unk08;
-    FUN_00d605d0_Class* m_pConfig;
+    hkOArchive_View3* m_pConfig;
     void* m_pUserData;
 
     void hkServerDebugDisplayHandler_sendGeometryData(ItemList* geometries);
@@ -249,7 +251,7 @@ class FUN_00dd9da0_cls
 // src: XBOX_RETAIL_PDB 0x00dd9da0
 // pdb: hkServerDebugDisplayHandler::sendGeometryData | hkServerDebugDisplayHandler.obj | retail, call graph, high
 // pdb params: geometries
-void FUN_00dd9da0_cls::hkServerDebugDisplayHandler_sendGeometryData(ItemList* geometries)
+void hkServerDebugDisplayHandler_View10::hkServerDebugDisplayHandler_sendGeometryData(ItemList* geometries)
 {
     int i;
 
@@ -257,12 +259,12 @@ void FUN_00dd9da0_cls::hkServerDebugDisplayHandler_sendGeometryData(ItemList* ge
     m_pConfig->WriteInt(geometries->m_iArrayLength);
     for (i = 0; i < geometries->m_iArrayLength; i++)
     {
-        ((ConfigStub*)m_pConfig)->WriteShape(geometries->m_pItems[i]);
+        ((ConfigStub*)m_pConfig)->hkDisplaySerializeOStream_writeDisplayGeometry(geometries->m_pItems[i]);
     }
     _fnv_LeaveCriticalSection(m_pUserData);
 }
 
-extern int DAT_010d7cfc;
+extern int hkDebugDisplayHandler_vftable; // src: EXE 0x010d7cfc (old: DAT_010d7cfc)
 void __cdecl _Deallocate(void*);
 
 extern "C" __declspec(dllimport) void __stdcall _fnv_EnterCriticalSection(void* section);
@@ -280,10 +282,10 @@ struct ConfigAux
 
 unsigned int _getGeometryByteSize();
 
-struct FUN_00dd9df0_cls
+struct hkServerDebugDisplayHandler_View13 // src: XBOX_RETAIL_PDB 0x82adca60 (old: FUN_00dd9df0_cls)
 {
     int unk00;
-    FUN_00d605d0_Class* config;
+    hkOArchive_View3* config;
     void* criticalSection;
     bool hkServerDebugDisplayHandler_addGeometry(unsigned int geometries, unsigned int transform, unsigned int id, unsigned int tag, unsigned int shapeIdHint);
 };
@@ -293,7 +295,7 @@ struct FUN_00dd9df0_cls
 // src: HAVOK_LIB 0x00dd9df0
 // pdb: hkServerDebugDisplayHandler::addGeometry | hkServerDebugDisplayHandler.obj | retail, upstream name already matches, high
 // pdb params: geometries, transform, id, tag, shapeIdHint
-bool FUN_00dd9df0_cls::hkServerDebugDisplayHandler_addGeometry(unsigned int geometries, unsigned int transform, unsigned int id, unsigned int tag, unsigned int shapeIdHint)
+bool hkServerDebugDisplayHandler_View13::hkServerDebugDisplayHandler_addGeometry(unsigned int geometries, unsigned int transform, unsigned int id, unsigned int tag, unsigned int shapeIdHint)
 {
     _fnv_EnterCriticalSection(this->criticalSection);
     if (this->config != 0)
@@ -326,23 +328,24 @@ done:
 
 unsigned int _getGeometryByteSize();
 
-struct FUN_00dd9da0_ext
+struct hkServerDebugDisplayHandler_View11 // src: XBOX_RETAIL_PDB 0x82adc9f0 (old: FUN_00dd9da0_ext)
 {
     void hkServerDebugDisplayHandler_sendGeometryData(unsigned int geometries);
 };
 
-struct FUN_00dd9f40_cls
+struct hkServerDebugDisplayHandler_View14 // src: XBOX_RETAIL_PDB 0x82adcc00 (old: FUN_00dd9f40_cls)
 {
     int unk00;
-    FUN_00d605d0_Class* m_pConfiguration;
+    hkOArchive_View3* m_pConfiguration;
     void* m_pWorldLock;
-    bool SetAndCheck(unsigned int geometries, unsigned int color, int id, unsigned int tag);
+    bool displayGeometry(unsigned int geometries, unsigned int color, int id, unsigned int tag);
 };
 
 // @fnv 0x00dd9f40
+// src: XBOX_RETAIL_PDB 0x82adcc00
 // pdb: hkServerDebugDisplayHandler::displayGeometry | hkServerDebugDisplayHandler.obj | retail, vtable slot, high
 // pdb params: geometries, transform, color, id, tag
-bool FUN_00dd9f40_cls::SetAndCheck(unsigned int geometries, unsigned int color, int id, unsigned int tag)
+bool hkServerDebugDisplayHandler_View14::displayGeometry(unsigned int geometries, unsigned int color, int id, unsigned int tag)
 {
     bool ok;
     _fnv_EnterCriticalSection(m_pWorldLock);
@@ -351,7 +354,7 @@ bool FUN_00dd9f40_cls::SetAndCheck(unsigned int geometries, unsigned int color, 
         unsigned int v = geometries;
         m_pConfiguration->WriteInt(_getGeometryByteSize() + 0x11);
         m_pConfiguration->hkOArchive_write8u(6);
-        reinterpret_cast<FUN_00dd9da0_ext*>((char*)this - 8)->hkServerDebugDisplayHandler_sendGeometryData(v);
+        reinterpret_cast<hkServerDebugDisplayHandler_View11*>((char*)this - 8)->hkServerDebugDisplayHandler_sendGeometryData(v);
         m_pConfiguration->hkOArchive_write32u(color);
         m_pConfiguration->hkOArchive_WriteBinaryData_Thunk_00d609e0((__int64)id);
         m_pConfiguration->WriteInt(tag);
@@ -375,7 +378,7 @@ done:
     return !ok;
 }
 
-struct FUN_00d605d0_ext
+struct hkOArchive_View7 // src: XBOX_RETAIL_PDB 0x82a4f280 (old: FUN_00d605d0_ext)
 {
     void hkOArchive_writeRaw(unsigned int a, unsigned int len);
     void WriteUInt16(unsigned int len);
@@ -383,10 +386,10 @@ struct FUN_00d605d0_ext
 
 int hkString_strLen(unsigned int value);
 
-struct FUN_00dda0e0_cls
+struct hkServerDebugDisplayHandler_View15 // src: XBOX_RETAIL_PDB 0x82adccc8 (old: FUN_00dda0e0_cls)
 {
     int unk00;
-    FUN_00d605d0_Class* config;
+    hkOArchive_View3* config;
     void* criticalSection;
     int hkServerDebugDisplayHandler_displayText(unsigned int text, unsigned int color, int id, unsigned int tag);
 };
@@ -395,7 +398,7 @@ struct FUN_00dda0e0_cls
 // src: HAVOK_LIB 0x00dda0e0
 // pdb: hkServerDebugDisplayHandler::displayText | hkServerDebugDisplayHandler.obj | retail, upstream name already matches, high
 // pdb params: text, color, id, tag
-int FUN_00dda0e0_cls::hkServerDebugDisplayHandler_displayText(volatile unsigned int text, unsigned int color, int id, unsigned int tag)
+int hkServerDebugDisplayHandler_View15::hkServerDebugDisplayHandler_displayText(volatile unsigned int text, unsigned int color, int id, unsigned int tag)
 {
     _fnv_EnterCriticalSection(criticalSection);
     if (config != 0)
@@ -405,8 +408,8 @@ int FUN_00dda0e0_cls::hkServerDebugDisplayHandler_displayText(volatile unsigned 
         int n = (len < 0xffff) ? len : 0xffff;
         config->hkOArchive_write32u(n + 0x13);
         config->hkOArchive_write8u(9);
-        reinterpret_cast<FUN_00d605d0_ext*>(config)->WriteUInt16(n);
-        reinterpret_cast<FUN_00d605d0_ext*>(config)->hkOArchive_writeRaw(v, n);
+        reinterpret_cast<hkOArchive_View7*>(config)->WriteUInt16(n);
+        reinterpret_cast<hkOArchive_View7*>(config)->hkOArchive_writeRaw(v, n);
         config->WriteInt(color);
         config->hkOArchive_WriteBinaryData_Thunk_00d609e0((__int64)id);
         config->WriteInt(tag);
@@ -418,26 +421,27 @@ int FUN_00dda0e0_cls::hkServerDebugDisplayHandler_displayText(volatile unsigned 
 
 int __cdecl hkString_strLen(const char* text);
 
-struct FUN_00d605d0_ext_cls
+struct hkOArchive_View5 // src: XBOX_RETAIL_PDB 0x82a4f280 (old: FUN_00d605d0_ext_cls)
 {
     void WriteUInt16(unsigned int value);
     void hkOArchive_writeRaw(const char* text, unsigned int length);
     void HashUInt(float value);
 };
 
-struct FUN_00dda1a0_cls
+struct hkServerDebugDisplayHandler_View16 // src: XBOX_RETAIL_PDB 0x82adcdb8 (old: FUN_00dda1a0_cls)
 {
     int unk00;
-    FUN_00d605d0_Class* config;
+    hkOArchive_View3* config;
     void* criticalSection;
 
-    bool WriteConfigEntry(const char* name, const float* pos, unsigned int color, int b, unsigned int tag);
+    bool display3dText(const char* name, const float* pos, unsigned int color, int b, unsigned int tag);
 };
 
 // @fnv 0x00dda1a0
+// src: XBOX_RETAIL_PDB 0x82adcdb8
 // pdb: hkServerDebugDisplayHandler::display3dText | hkServerDebugDisplayHandler.obj | retail, vtable slot, high
 // pdb params: text, pos, color, id, tag
-bool FUN_00dda1a0_cls::WriteConfigEntry(const char* name, const float* pos, unsigned int color, int iValueB,
+bool hkServerDebugDisplayHandler_View16::display3dText(const char* name, const float* pos, unsigned int color, int iValueB,
                                         unsigned int tag)
 {
     _fnv_EnterCriticalSection(criticalSection);
@@ -447,14 +451,14 @@ bool FUN_00dda1a0_cls::WriteConfigEntry(const char* name, const float* pos, unsi
         int length = (n < 0xffff) ? n : 0xffff;
         config->hkOArchive_write32u(length + 0x1f);
         config->hkOArchive_write8u(0x11);
-        reinterpret_cast<FUN_00d605d0_ext_cls*>(config)->WriteUInt16(length);
-        reinterpret_cast<FUN_00d605d0_ext_cls*>(config)->hkOArchive_writeRaw(name, length);
+        reinterpret_cast<hkOArchive_View5*>(config)->WriteUInt16(length);
+        reinterpret_cast<hkOArchive_View5*>(config)->hkOArchive_writeRaw(name, length);
         config->WriteInt(color);
         config->hkOArchive_WriteBinaryData_Thunk_00d609e0((__int64)iValueB);
         config->WriteInt(tag);
-        reinterpret_cast<FUN_00d605d0_ext_cls*>(config)->HashUInt(pos[0]);
-        reinterpret_cast<FUN_00d605d0_ext_cls*>(config)->HashUInt(pos[1]);
-        reinterpret_cast<FUN_00d605d0_ext_cls*>(config)->HashUInt(pos[2]);
+        reinterpret_cast<hkOArchive_View5*>(config)->HashUInt(pos[0]);
+        reinterpret_cast<hkOArchive_View5*>(config)->HashUInt(pos[1]);
+        reinterpret_cast<hkOArchive_View5*>(config)->HashUInt(pos[2]);
     }
     bool result;
     if (config == 0)
@@ -477,7 +481,7 @@ out:
     return !result;
 }
 
-struct FUN_00dda290_ext
+struct hkOArchive_View9 // src: XBOX_RETAIL_PDB 0x82a4f280 (old: FUN_00dda290_ext)
 {
     void hkOArchive_writeRaw(unsigned int a, unsigned int len);
     void WriteUInt16(unsigned int len);
@@ -485,18 +489,19 @@ struct FUN_00dda290_ext
 
 int hkString_strLen(unsigned int value);
 
-struct FUN_00dda290_cls
+struct hkServerDebugDisplayHandler_View17 // src: XBOX_RETAIL_PDB 0x82adced0 (old: FUN_00dda290_cls)
 {
     int unk00;
-    FUN_00d605d0_Class* config;
+    hkOArchive_View3* config;
     void* criticalSection;
-    int WriteConfigValue(unsigned int text, int id, unsigned int tag);
+    int displayAnnotation(unsigned int text, int id, unsigned int tag);
 };
 
 // @fnv 0x00dda290
+// src: XBOX_RETAIL_PDB 0x82adced0
 // pdb: hkServerDebugDisplayHandler::displayAnnotation | hkServerDebugDisplayHandler.obj | retail, vtable slot, high
 // pdb params: text, id, tag
-int FUN_00dda290_cls::WriteConfigValue(volatile unsigned int text, int id, unsigned int tag)
+int hkServerDebugDisplayHandler_View17::displayAnnotation(volatile unsigned int text, int id, unsigned int tag)
 {
     _fnv_EnterCriticalSection(criticalSection);
     if (config != 0)
@@ -506,8 +511,8 @@ int FUN_00dda290_cls::WriteConfigValue(volatile unsigned int text, int id, unsig
         int n = (len < 0xffff) ? len : 0xffff;
         config->hkOArchive_write32u(n + 0xf);
         config->hkOArchive_write8u(0x14);
-        reinterpret_cast<FUN_00dda290_ext*>(config)->WriteUInt16(n);
-        reinterpret_cast<FUN_00dda290_ext*>(config)->hkOArchive_writeRaw(v, n);
+        reinterpret_cast<hkOArchive_View9*>(config)->WriteUInt16(n);
+        reinterpret_cast<hkOArchive_View9*>(config)->hkOArchive_writeRaw(v, n);
         config->hkOArchive_WriteBinaryData_Thunk_00d609e0((__int64)id);
         config->WriteInt(tag);
     }
@@ -541,7 +546,7 @@ struct DD97E0Bool
     }
 };
 
-struct DD97E0OStream
+struct hkOArchive_View11 // src: XBOX_RETAIL_PDB 0x82a4f2b0 (old: DD97E0OStream)
 {
     void writeCommand(unsigned int value);
     void writeCount(unsigned int value);
@@ -565,10 +570,10 @@ struct DD97E0CriticalSection
     }
 };
 
-struct DD97E0DisplayHandler
+struct hkServerDebugDisplayHandler_View2 // src: XBOX_RETAIL_PDB 0x82adc0f0 (old: DD97E0DisplayHandler)
 {
     int unk00;
-    DD97E0OStream* m_pDisplayStream;
+    hkOArchive_View11* m_pDisplayStream;
     DD97E0CriticalSection* m_pSynchronizationLock;
 
     int hkServerDebugDisplayHandler_addGeometryInstance(int originalInstanceID, int transform, int id, int tag, int shapeIdHint);
@@ -579,7 +584,7 @@ struct DD97E0DisplayHandler
 // src: HAVOK_LIB 0x00dd97e0
 // pdb: hkServerDebugDisplayHandler::addGeometryInstance | hkServerDebugDisplayHandler.obj | retail, upstream name already matches, high
 // pdb params: originalInstanceID, transform, id, tag, shapeIdHint
-int DD97E0DisplayHandler::hkServerDebugDisplayHandler_addGeometryInstance(int originalInstanceID, int transform, int id, int tag, int shapeIdHint)
+int hkServerDebugDisplayHandler_View2::hkServerDebugDisplayHandler_addGeometryInstance(int originalInstanceID, int transform, int id, int tag, int shapeIdHint)
 {
     m_pSynchronizationLock->enter();
     bool ok = m_pDisplayStream && m_pDisplayStream->IsStreamValid();
@@ -587,11 +592,11 @@ int DD97E0DisplayHandler::hkServerDebugDisplayHandler_addGeometryInstance(int or
     return ok ? 0 : 1;
 }
 
-struct FUN_00d60940_Class
+struct hkOArchive_View18 // src: XBOX_RETAIL_PDB 0x82a4f518 (old: FUN_00d60940_Class)
 {
     void WriteInt(unsigned int);
 };
-struct Stream : FUN_00d605d0_Class
+struct Stream : hkOArchive_View3
 {
     void hkOArchive_write32u(unsigned int);
     void hkOArchive_WriteBinaryData_Thunk_00d609e0(unsigned int, int);
@@ -617,7 +622,7 @@ int Output::WriteRecord(unsigned int color, unsigned int id, unsigned int tag)
         stream->hkOArchive_write8u(3);
         stream->hkOArchive_write32u(color);
         stream->hkOArchive_WriteBinaryData_Thunk_00d609e0(id, 0);
-        ((FUN_00d60940_Class*)stream)->WriteInt(tag);
+        ((hkOArchive_View18*)stream)->WriteInt(tag);
     }
     bool failed = stream && *stream->ForwardValueToObject(&color);
     LeaveCriticalSection(lock);
@@ -635,7 +640,7 @@ struct S_00dd98c0_Bool
     S_00dd98c0_Bool()
     {}
 };
-struct S_00dd98c0_Target
+struct hkDisplaySerializeOStream_View2 // src: XBOX_RETAIL_PDB 0x82add540 (old: S_00dd98c0_Target)
 {
     void hkOArchive_write32u(int u);
     void hkOArchive_write8u(int a);
@@ -644,10 +649,10 @@ struct S_00dd98c0_Target
     void WriteInt(int a);
     S_00dd98c0_Bool ForwardValueToObject();
 };
-struct S_00dd98c0
+struct hkServerDebugDisplayHandler_View18 // src: XBOX_RETAIL_PDB 0x82adc218 (old: S_00dd98c0)
 {
     int unk0;
-    S_00dd98c0_Target* unk4;
+    hkDisplaySerializeOStream_View2* unk4;
     CRITICAL_SECTION* unk8;
     S_00dd98c0_Result WriteValue(int transform, int id, int tag);
 };
@@ -655,7 +660,7 @@ struct S_00dd98c0
 // @fnv 0x00dd98c0
 // pdb: hkServerDebugDisplayHandler::updateGeometry | hkServerDebugDisplayHandler.obj | retail, vtable slot, high
 // pdb params: transform, id, tag
-S_00dd98c0_Result S_00dd98c0::WriteValue(int transform, int id, int tag)
+S_00dd98c0_Result hkServerDebugDisplayHandler_View18::WriteValue(int transform, int id, int tag)
 {
     EnterCriticalSection(unk8);
     if (unk4)
@@ -705,7 +710,7 @@ struct DD9950CriticalSection
     }
 };
 
-struct DD9950OArchive
+struct hkOArchive_View4 // src: XBOX_RETAIL_PDB 0x82a4f088 (old: DD9950OArchive)
 {
     void WriteUint8(unsigned char u);
     void WriteUint32(unsigned int v);
@@ -714,10 +719,10 @@ struct DD9950OArchive
     DD9950Bool IsStreamValid() const;
 };
 
-struct DD9950DisplayServer
+struct hkServerDebugDisplayHandler_View3 // src: XBOX_RETAIL_PDB 0x82adc2c8 (old: DD9950DisplayServer)
 {
     int unk00;
-    DD9950OArchive* m_pDisplayStream;
+    hkOArchive_View4* m_pDisplayStream;
     DD9950CriticalSection* m_outStreamLock;
 
     DD9950Result hkServerDebugDisplayHandler_removeGeometry(unsigned long id, int tag, unsigned long shapeIdHint);
@@ -727,7 +732,7 @@ struct DD9950DisplayServer
 // src: HAVOK_LIB 0x00dd9950
 // pdb: hkServerDebugDisplayHandler::removeGeometry | hkServerDebugDisplayHandler.obj | retail, upstream name already matches, high
 // pdb params: id, tag, shapeIdHint
-DD9950Result DD9950DisplayServer::hkServerDebugDisplayHandler_removeGeometry(unsigned long id, int tag, unsigned long shapeIdHint)
+DD9950Result hkServerDebugDisplayHandler_View3::hkServerDebugDisplayHandler_removeGeometry(unsigned long id, int tag, unsigned long shapeIdHint)
 {
     m_outStreamLock->enter();
     if (m_pDisplayStream)
@@ -753,7 +758,7 @@ struct DD99D0Bool
     }
 };
 
-struct DD99D0OStream
+struct hkOArchive_View // src: XBOX_RETAIL_PDB 0x82a4f088 (old: DD99D0OStream)
 {
     void writeUint32(unsigned int u);
     void writeCommand(unsigned int value);
@@ -780,20 +785,21 @@ struct DD99D0CriticalSection
 
 extern "C" int __cdecl hkString_strLen(const char* str);
 
-struct DD99D0DisplayHandler
+struct hkServerDebugDisplayHandler_View4 // src: XBOX_RETAIL_PDB 0x82adc368 (old: DD99D0DisplayHandler)
 {
     int unk00;
-    DD99D0OStream* m_pDisplayStream;
+    hkOArchive_View* m_pDisplayStream;
     DD99D0CriticalSection* m_pSynchronizationLock;
 
-    int WriteDisplayCommand(const void* from, const void* to, const void* up, float nearPlane, float farPlane, float fov, const char* name);
+    int updateCamera(const void* from, const void* to, const void* up, float nearPlane, float farPlane, float fov, const char* name);
 };
 
 // Writes a display command with three vectors, three floats, and a text string to m_pDisplayStream under m_pSynchronizationLock.
 // @fnv 0x00dd99d0
+// src: XBOX_RETAIL_PDB 0x82adc368
 // pdb: hkServerDebugDisplayHandler::updateCamera | hkServerDebugDisplayHandler.obj | retail, vtable slot, high
 // pdb params: from, to, up, nearPlane, farPlane, fov, name
-int DD99D0DisplayHandler::WriteDisplayCommand(const void* from, const void* to, const void* up,
+int hkServerDebugDisplayHandler_View4::updateCamera(const void* from, const void* to, const void* up,
                                               float nearPlane, float farPlane, float fov, const char* name)
 {
     m_pSynchronizationLock->enter();
@@ -840,7 +846,7 @@ struct DD9FE0Bool
     }
 };
 
-struct DD9FE0OStream
+struct hkOArchive_View2 // src: XBOX_RETAIL_PDB 0x82a4f088 (old: DD9FE0OStream)
 {
     void writeCommand(unsigned int u);
     void writeCount(unsigned int value);
@@ -864,22 +870,23 @@ struct DD9FE0CriticalSection
     }
 };
 
-struct DD9FE0DisplayHandler
+struct hkServerDebugDisplayHandler_View5 // src: XBOX_RETAIL_PDB 0x82adc620 (old: DD9FE0DisplayHandler)
 {
     int unk00;
-    DD9FE0OStream* m_pDisplayStream;
+    hkOArchive_View2* m_pDisplayStream;
     DD9FE0CriticalSection* m_pSynchronizationLock;
 
-    int WriteTriangle(const DD9FE0Vector4& a, const DD9FE0Vector4& b, const DD9FE0Vector4& c, unsigned int color,
+    int displayTriangle(const DD9FE0Vector4& a, const DD9FE0Vector4& b, const DD9FE0Vector4& c, unsigned int color,
                       int id, int tag);
 };
 
 // Writes three line segments forming a triangle to the display stream under a critical section, returning 0 on success or 1 if the stream is missing or invalid.
 // @fnv 0x00dd9fe0
+// src: XBOX_RETAIL_PDB 0x82adc620
 // pdb: hkServerDebugDisplayHandler::displayTriangle | hkServerDebugDisplayHandler.obj | retail, vtable slot, high
 // pdb params: a, b, c, color, id, tag
 // pdb locals: p
-int DD9FE0DisplayHandler::WriteTriangle(const DD9FE0Vector4& a, const DD9FE0Vector4& b, const DD9FE0Vector4& c,
+int hkServerDebugDisplayHandler_View5::displayTriangle(const DD9FE0Vector4& a, const DD9FE0Vector4& b, const DD9FE0Vector4& c,
                                         unsigned int color, int id, int tag)
 {
     m_pSynchronizationLock->enter();
@@ -980,7 +987,7 @@ class Array_dda340LocalForm
     }
 };
 
-struct Config_dda340 : public FUN_00d605d0_Class
+struct hkDisplaySerializeOStream_View4 : public hkOArchive_View3 // src: XBOX_RETAIL_PDB 0x82add540 (old: Config_dda340)
 {
     void WriteUInt16(unsigned int value);
     void hkOArchive_writeRaw(const char* text, unsigned int length);
@@ -991,7 +998,7 @@ struct Config_dda340 : public FUN_00d605d0_Class
 struct BehaviorGraphDisplaySerializer
 {
     int unk00;
-    Config_dda340* config;
+    hkDisplaySerializeOStream_View4* config;
     void* criticalSection;
 
     bool Write(const hkArrayBase<unsigned int>& wordVarIdx, const hkArrayBase<unsigned int>& wordStack,
@@ -1107,20 +1114,20 @@ struct A2_00dda650
     A2_00dda650();
     virtual void FUN_00dda650();
 };
-struct Own_00dda650 : A1_00dda650, A2_00dda650
+struct hkServerDebugDisplayHandler_View : A1_00dda650, A2_00dda650 // src: XBOX_RETAIL_PDB 0x82add3a8 (old: Own_00dda650)
 {
-    Own_00dda650();
+    hkServerDebugDisplayHandler_View();
     virtual void key_fn();
 // @fnv 0x00dda650
     void FUN_00dda650();
 };
-Own_00dda650::Own_00dda650()
+hkServerDebugDisplayHandler_View::hkServerDebugDisplayHandler_View()
 {}
-void Own_00dda650::key_fn()
+void hkServerDebugDisplayHandler_View::key_fn()
 {}
-Own_00dda650* make_00dda650()
+hkServerDebugDisplayHandler_View* make_00dda650()
 {
-    static Own_00dda650 o;
+    static hkServerDebugDisplayHandler_View o;
     return &o;
 }
 
@@ -1148,36 +1155,37 @@ struct FUN_00dda660_MemoryRouter
 
 extern "C" FUN_00dda660_MemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00dda660
+struct hkServerDebugDisplayHandler // src: XBOX_RETAIL_PDB 0x82adc908 (old: FUN_00dda660)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00dda660();
-    virtual ~FUN_00dda660();
+    hkServerDebugDisplayHandler();
+    virtual ~hkServerDebugDisplayHandler();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00dda660* b = static_cast<FUN_00dda660*>(p);
+        hkServerDebugDisplayHandler* b = static_cast<hkServerDebugDisplayHandler*>(p);
         hkMemoryRouter_getInstance().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // The constructor has an empty body.
 // @fnv 0x00dda660
+// src: XBOX_RETAIL_PDB 0x82add3a8
 // pdb: hkServerDebugDisplayHandler::`scalar deleting destructor' | hkServerDebugDisplayHandler.obj | retail, vtable slot, high
-FUN_00dda660::FUN_00dda660()
+hkServerDebugDisplayHandler::hkServerDebugDisplayHandler()
 {}
 }  // namespace fnv_00dda660
 
 unsigned int _getGeometryByteSize();
 
-struct FUN_00dd9da0_owner
+struct hkServerDebugDisplayHandler_View12 // src: XBOX_RETAIL_PDB 0x82adc9f0 (old: FUN_00dd9da0_owner)
 {
     void hkServerDebugDisplayHandler_sendGeometryData(unsigned int geometries);
 };
 
-struct ConfigQ : FUN_00d605d0_Class
+struct ConfigQ : hkOArchive_View3
 {
     void WriteInt(unsigned int value);
     void hkDisplaySerializeOStream_writeTransform(unsigned int value);
@@ -1206,7 +1214,7 @@ bool SecondaryDisplay::hkServerDebugDisplayHandler_displayGeometry(unsigned int 
         unsigned int a2 = geometries;
         config->WriteInt(_getGeometryByteSize() + 0x2d);
         config->hkOArchive_write8u(5);
-        reinterpret_cast<FUN_00dd9da0_owner*>((char*)this - 8)->hkServerDebugDisplayHandler_sendGeometryData(a2);
+        reinterpret_cast<hkServerDebugDisplayHandler_View12*>((char*)this - 8)->hkServerDebugDisplayHandler_sendGeometryData(a2);
         config->hkDisplaySerializeOStream_writeTransform(transform);
         config->hkOArchive_write32u(color);
         config->hkOArchive_WriteBinaryData_Thunk_00d609e0((__int64)id);

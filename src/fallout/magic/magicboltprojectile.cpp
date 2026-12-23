@@ -33,45 +33,45 @@ bool FUN_00811930_shell::IsNotDeleted() const
     return !reinterpret_cast<const TESForm*>(this)->IsDeleted();
 }
 
-extern int DAT_011ae61c;
+extern int BoltShader_iSubSegments; // src: XBOX_RETAIL_PDB 0x83035920 (old: DAT_011ae61c)
 
 // @fnv 0x00811e00
 // src: XBOX_PDB 0x00811e00
 void BoltShader_SetSubSegmentCount(int value)
 {
-    DAT_011ae61c = value;
+    BoltShader_iSubSegments = value;
 }
 
-struct FUN_008133d0_shell
+struct MagicBoltProjectile_View4 // src: XBOX_DEBUG_PDB 0x82b2d698 (confidence: medium) (old: FUN_008133d0_shell)
 {
     void MagicBoltProjectile_SetState(int value);
 };
 
 // @fnv 0x008133d0
 // src: XBOX_PDB 0x008133d0
-void FUN_008133d0_shell::MagicBoltProjectile_SetState(int value)
+void MagicBoltProjectile_View4::MagicBoltProjectile_SetState(int value)
 {
     *(int*)((char*)this + 0xac) = value;
 }
 
 void __cdecl Deallocate(void* p);
-struct FUN_00811950_shell
+struct MagicBoltProjectile // src: XBOX_RETAIL_PDB 0x825cad20 (old: FUN_00811950_shell)
 {
-    void FUN_00811e10();
+    void MagicBoltProjectile_Destructor();
     void* DestroyIfFlagged(unsigned int flags);
 };
-// Calls FUN_00811e10, then frees this via Deallocate when flags has bit 0 set, and returns this.
+// Calls MagicBoltProjectile_Destructor, then frees this via Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00811950
 // pdb: MagicBoltProjectile::`scalar deleting destructor' | MagicBoltProjectile.obj | retail, vtable slot, high
-void* FUN_00811950_shell::DestroyIfFlagged(unsigned int flags)
+void* MagicBoltProjectile::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00811e10();
+    MagicBoltProjectile_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_0081e830_shell
+struct MagicProjectile_View8 // src: XBOX_RETAIL_PDB 0x825d3428 (old: FUN_0081e830_shell)
 {
     unsigned short GetSaveRecordSize(unsigned int aiFlags);
 };
@@ -80,7 +80,7 @@ struct SinglyLinkedListNode
 {
     SinglyLinkedListNode* pNext;
 };
-struct FUN_00814590_shell
+struct MagicBoltProjectile_View5 // src: XBOX_RETAIL_PDB 0x825c7cb0 (old: FUN_00814590_shell)
 {
     SinglyLinkedListNode* m_pListNode;
     unsigned short GetSaveSize(unsigned int aiFlags);
@@ -89,10 +89,10 @@ struct FUN_00814590_shell
 // pdb: MagicBoltProjectile::GetSaveSize | MagicBoltProjectile.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize, pbolts
-unsigned short FUN_00814590_shell::GetSaveSize(unsigned int aiFlags)
+unsigned short MagicBoltProjectile_View5::GetSaveSize(unsigned int aiFlags)
 {
     unsigned short size = 0;
-    size += ((FUN_0081e830_shell*)this)->GetSaveRecordSize(aiFlags);
+    size += ((MagicProjectile_View8*)this)->GetSaveRecordSize(aiFlags);
     size += 4;
     size += 4;
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x30)
@@ -114,18 +114,19 @@ unsigned short FUN_00814590_shell::GetSaveSize(unsigned int aiFlags)
     return size;
 }
 
-struct FUN_00814aa0
+struct BoltSavedData // src: XBOX_DEBUG_PDB 0x82b2ef58 (old: FUN_00814aa0)
 {
     NiPoint3 m0;
     NiQuaternion m1;
     float smoothing;
     int f20;
-    FUN_00814aa0();
+    BoltSavedData();
 };
 // Constructs the saved position and rotation, then clears the form ID array.
 // @fnv 0x00814aa0
+// src: XBOX_DEBUG_PDB 0x82b2ef58
 // pdb: BoltSavedData::BoltSavedData | MagicBoltProjectile.obj | debug, object-file gap fill, medium
-FUN_00814aa0::FUN_00814aa0()
+BoltSavedData::BoltSavedData()
 {
     f20 = 0;
 }
@@ -147,18 +148,19 @@ class Sub16_b4201
     ~Sub16_b4201();
 };
 
-class FUN_008121a0_cls
+class MagicBoltProjectile_AreaBolt_View2 // src: XBOX_RETAIL_PDB 0x825c7f50 (old: FUN_008121a0_cls)
 {
   public:
     Sub4_b4201 m_00;
     Sub16_b4201 m_04;
     Sub4_b4201 m_14;
     Sub4_b4201 m_18;
-    ~FUN_008121a0_cls();
+    ~MagicBoltProjectile_AreaBolt_View2();
 };
 
 // @fnv 0x008121a0
-FUN_008121a0_cls::~FUN_008121a0_cls()
+// src: XBOX_RETAIL_PDB 0x825c7f50
+MagicBoltProjectile_AreaBolt_View2::~MagicBoltProjectile_AreaBolt_View2()
 {}
 
 struct Node3D
@@ -368,15 +370,16 @@ struct SaveBaseObj
 struct ThisObj : SaveBaseObj
 {
     virtual Node3D* GetNode3D();
-    void SaveAreaBoltData(int aiFlags);
+    void MagicBoltProjectile_SaveGame(int aiFlags);
 };
 
 // Saves the object's base data, position/rotation and smoothing when version >= 0x30, its form refID, and each linked bolt node's refID with a count.
 // @fnv 0x00814670
+// src: XBOX_RETAIL_PDB 0x825c8c58
 // pdb: MagicBoltProjectile::SaveGame | MagicBoltProjectile.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: icount, pcount, itargetID, pbolts, startingLocation, rotation, fboltTimer, imagicTargetID, pref
-void ThisObj::SaveAreaBoltData(int aiFlags)
+void ThisObj::MagicBoltProjectile_SaveGame(int aiFlags)
 {
     SaveBase(aiFlags);
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&unkAC, 4);
@@ -579,11 +582,11 @@ struct HUDBase : HUDBaseA, HUDBaseB
     ~HUDBase();
 };
 
-struct FUN_00811e10;
+struct MagicBoltProjectile_View;
 
 struct HUDList
 {
-    void Remove(FUN_00811e10* const& arItem);
+    void Remove(MagicBoltProjectile_View* const& arItem);
 };
 
 struct HUDProcessLists
@@ -595,7 +598,7 @@ extern PlayerCharacter* g_pHUDPlayer;
 extern HUDSetting g_kHUDSetting;
 extern HUDProcessLists g_kHUDProcessLists;
 
-struct FUN_00811e10 : HUDBase
+struct MagicBoltProjectile_View : HUDBase // src: XBOX_RETAIL_PDB 0x825ca778 (old: FUN_00811e10)
 {
     HUDPointer<HUDNode> spA8;
     int unkAC;
@@ -608,11 +611,12 @@ struct FUN_00811e10 : HUDBase
     BSSoundHandle kSound;
 
     MagicCaster* GetTarget();
-    virtual ~FUN_00811e10();
+    virtual ~MagicBoltProjectile_View();
 };
 
 // @fnv 0x00811e10
-FUN_00811e10::~FUN_00811e10()
+// src: XBOX_RETAIL_PDB 0x825ca778
+MagicBoltProjectile_View::~MagicBoltProjectile_View()
 {
     if (GetTarget() != g_pHUDPlayer)
         _11DC778_Subtract(*g_kHUDSetting.Float());
@@ -667,7 +671,7 @@ struct BoltMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     BoltMatrix();
-    void FUN_00a59660(float, float, float);
+    void NiMatrix3_FromEulerAnglesZXY(float, float, float);
 };
 struct BoltColor
 {
@@ -734,9 +738,9 @@ struct BoltNode
     static void operator delete(void*);
     void NiAVObject_SetWorldTranslate(const BoltPoint&);
     void NiAVObject_SetTranslate(const BoltPoint&);
-    BoltProperty* FUN_00a5bdd0(const char*);
+    BoltProperty* NiObjectNET_GetExtraData(const char*);
     void NiObjectNET_AddExtraData(const char*, BoltProperty*);
-    void SetRotate_0043fa80(const BoltMatrix&);
+    void NiAVObject_SetRotate(const BoltMatrix&);
 };
 __forceinline void* BoltNode::operator new(unsigned int n)
 {
@@ -785,10 +789,10 @@ struct BoltFxPtr
 struct BoltSetting
 {
     int* Setting_Int();
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern BoltSetting DAT_011d186c, DAT_011d1628, DAT_011d1bec, DAT_011d1610, DAT_011d1b2c, DAT_011d18f0, DAT_011d1908,
-    DAT_011d1be0, DAT_011d1cdc, DAT_011d19d8, DAT_011d1c4c, DAT_011d174c, DAT_011d1800, DAT_011d16c8, DAT_011d17c4;
+extern BoltSetting iShockNumBolts, DAT_011d1628, DAT_011d1bec, fShockBoltSmallWidth, fShockBoltGrowWidth, fShockCoreColorB, fShockCoreColorG,
+    fShockCoreColorR, fShockGlowColorB, fShockGlowColorG, fShockGlowColorR, fShockSegmentLength, iShockSegmentsPerBolt, fShockSegmentVariance, fShockSubSegmentVariance;
 const char* BSXFlags_Tag();
 BoltFx* BoltShader_Start(BoltNode*, bool);
 struct Bolt
@@ -965,7 +969,7 @@ struct Bolt
     BoltNodePtr emitter;
     int unkb8, unkbc;
     BoltNodePtr root;
-    const BoltPoint& FUN_00430830();
+    const BoltPoint& TESObjectREFR_GetAngleOnReference();
     void InitEffect();
 };
 // Creates root and emitter nodes at Position(), sets up an emitter property, applies a rotation matrix, and configures the spawned effect from settings.
@@ -976,7 +980,7 @@ void Bolt::InitEffect()
     root.Modelloader_GetReferencedThis()->NiAVObject_SetWorldTranslate(Position());
     emitter.FUN_0066b0d0(new BoltNode(0));
     emitter.Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(Position());
-    BoltProperty* property = emitter.Modelloader_GetReferencedThis()->FUN_00a5bdd0(BSXFlags_Tag());
+    BoltProperty* property = emitter.Modelloader_GetReferencedThis()->NiObjectNET_GetExtraData(BSXFlags_Tag());
     if (!property)
     {
         property = new BoltProperty;
@@ -984,26 +988,26 @@ void Bolt::InitEffect()
     }
     property->BSXFlags_SetFlags(true, true);
     effect.FUN_0066b0d0(0);
-    BoltPoint rotation = FUN_00430830();
+    BoltPoint rotation = TESObjectREFR_GetAngleOnReference();
     BoltMatrix matrix2;
-    matrix2.FUN_00a59660(rotation.z, rotation.x, rotation.y);
-    emitter.Modelloader_GetReferencedThis()->SetRotate_0043fa80(matrix2);
+    matrix2.NiMatrix3_FromEulerAnglesZXY(rotation.z, rotation.x, rotation.y);
+    emitter.Modelloader_GetReferencedThis()->NiAVObject_SetRotate(matrix2);
     effect.FUN_0066b0d0(BoltShader_Start(emitter.Modelloader_GetReferencedThis(), true));
     if (effect.Modelloader_GetReferencedThis())
     {
-        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetNumBolts(*DAT_011d186c.Setting_Int());
-        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetBoltsRadius(*DAT_011d1628.Setting_Float_00403e20());
-        effect.Modelloader_GetReferencedThis()->FUN_00507780(*DAT_011d1bec.Setting_Float_00403e20());
-        effect.Modelloader_GetReferencedThis()->SetBoltSmallWidth(*DAT_011d1610.Setting_Float_00403e20());
-        effect.Modelloader_GetReferencedThis()->SetBoltGrowWidth(*DAT_011d1b2c.Setting_Float_00403e20());
+        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetNumBolts(*iShockNumBolts.Setting_Int());
+        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetBoltsRadius(*DAT_011d1628.Setting_Float_2());
+        effect.Modelloader_GetReferencedThis()->FUN_00507780(*DAT_011d1bec.Setting_Float_2());
+        effect.Modelloader_GetReferencedThis()->SetBoltSmallWidth(*fShockBoltSmallWidth.Setting_Float_2());
+        effect.Modelloader_GetReferencedThis()->SetBoltGrowWidth(*fShockBoltGrowWidth.Setting_Float_2());
         effect.Modelloader_GetReferencedThis()->SetArg(
-            BoltColor(*DAT_011d1be0.Setting_Float_00403e20(), *DAT_011d1908.Setting_Float_00403e20(), *DAT_011d18f0.Setting_Float_00403e20(), 1.0f));
+            BoltColor(*fShockCoreColorR.Setting_Float_2(), *fShockCoreColorG.Setting_Float_2(), *fShockCoreColorB.Setting_Float_2(), 1.0f));
         effect.Modelloader_GetReferencedThis()->SetData(
-            BoltColor(*DAT_011d1c4c.Setting_Float_00403e20(), *DAT_011d19d8.Setting_Float_00403e20(), *DAT_011d1cdc.Setting_Float_00403e20(), 1.0f));
-        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetSegmentLength(*DAT_011d174c.Setting_Float_00403e20());
-        effect.Modelloader_GetReferencedThis()->SetWhich(*DAT_011d1800.Setting_Int());
-        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetSegmentVariance(*DAT_011d16c8.Setting_Float_00403e20());
-        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetSubSegmentVariance(*DAT_011d17c4.Setting_Float_00403e20());
+            BoltColor(*fShockGlowColorR.Setting_Float_2(), *fShockGlowColorG.Setting_Float_2(), *fShockGlowColorB.Setting_Float_2(), 1.0f));
+        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetSegmentLength(*fShockSegmentLength.Setting_Float_2());
+        effect.Modelloader_GetReferencedThis()->SetWhich(*iShockSegmentsPerBolt.Setting_Int());
+        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetSegmentVariance(*fShockSegmentVariance.Setting_Float_2());
+        effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetSubSegmentVariance(*fShockSubSegmentVariance.Setting_Float_2());
         effect.Modelloader_GetReferencedThis()->BoltShaderProperty_SetStartFromPoint(true);
         effect.Modelloader_GetReferencedThis()->BoltShaderProperty_InitSegmentData();
     }
@@ -1266,23 +1270,24 @@ struct AimProjectile
     int unk0B0;
     AimNodePtr m_pController;
 
-    AimOwner* FUN_009185e0();
-    AimTarget* FUN_009306d0();
+    AimOwner* TrespassPackage_GetWarningMaxLevel();
+    AimTarget* MobileObject_GetCharController_2();
     float GetField90Float();
-    bool UpdateProjectileAimNode();
+    bool MagicBoltProjectile_PostProcess();
 };
 
 // Aligns the projectile's aim node to the source or target position and rotation, updates it, and returns false when a source, target and node exist.
 // @fnv 0x00812890
+// src: XBOX_RETAIL_PDB 0x825c8570
 // pdb: MagicBoltProjectile::PostProcess | MagicBoltProjectile.obj | retail, vtable slot, high
 // pdb locals: pcaster, pchar, pcasterRef, pmagicNode, pcasterActor, UpdateData, startLocation, endLocation, fz, toTarget, rot, fxy
-bool AimProjectile::UpdateProjectileAimNode()
+bool AimProjectile::MagicBoltProjectile_PostProcess()
 {
-    AimOwner* pOwnerB = FUN_009185e0();
+    AimOwner* pOwnerB = TrespassPackage_GetWarningMaxLevel();
     AimRef* pRef4 = pOwnerB ? pOwnerB->GetRef() : 0;
     AimFullActor* pActor2 = (pRef4 && pRef4->IsActor()) ? (AimFullActor*)pRef4 : 0;
     AimSource* pSource = pActor2 ? pActor2->GetSource() : 0;
-    AimTarget* aPTarget = FUN_009306d0();
+    AimTarget* aPTarget = MobileObject_GetCharController_2();
 
     if (pSource && aPTarget && (AimNode*)m_pController)
     {
@@ -1312,36 +1317,37 @@ bool AimProjectile::UpdateProjectileAimNode()
 }
 
 void* __cdecl operator new(unsigned int);
-struct Helper009f8770
+struct TESForm_View104 // src: XBOX_RETAIL_PDB 0x822cb810 (old: Helper009f8770)
 {
     void TESForm_LoadGameDataOLD(void*, int);
 };
-struct FUN_00484d40_Host
+struct TESForm_View64 // src: XBOX_DEBUG_PDB 0x82593da8 (old: FUN_00484d40_Host)
 {
     void TESForm_LoadNumericID(unsigned int*, int);
 };
 extern PlayerCharacter* pPlayer;
 struct LoadObject : ThisObj
 {
-    void LoadGame_0081e980(int, int);
-    void LoadObjectData(int, int);
+    void MagicProjectile_LoadGame(int, int);
+    void MagicBoltProjectile_LoadGame(int, int);
 };
 // @fnv 0x00814870
+// src: XBOX_RETAIL_PDB 0x825c7d50
 // pdb: MagicBoltProjectile::LoadGame | MagicBoltProjectile.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: icount, ptempData, itargetID
-void LoadObject::LoadObjectData(int aiFlags, int aiCurrentFlags)
+void LoadObject::MagicBoltProjectile_LoadGame(int aiFlags, int aiCurrentFlags)
 {
     v71();
-    LoadGame_0081e980(aiFlags, aiCurrentFlags);
+    MagicProjectile_LoadGame(aiFlags, aiCurrentFlags);
     g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&unkAC, 4);
-    reinterpret_cast<Helper009f8770*>(this)->TESForm_LoadGameDataOLD(&unk88, 4);
-    FUN_00814aa0* formID = new FUN_00814aa0;
+    reinterpret_cast<TESForm_View104*>(this)->TESForm_LoadGameDataOLD(&unk88, 4);
+    BoltSavedData* formID = new BoltSavedData;
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x30)
     {
-        reinterpret_cast<Helper009f8770*>(this)->TESForm_LoadGameDataOLD(&formID->m0, 12);
+        reinterpret_cast<TESForm_View104*>(this)->TESForm_LoadGameDataOLD(&formID->m0, 12);
         g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&formID->m1, 16);
-        reinterpret_cast<Helper009f8770*>(this)->TESForm_LoadGameDataOLD(reinterpret_cast<NiQuaternion*>(&formID->m1) + 1, 4);
+        reinterpret_cast<TESForm_View104*>(this)->TESForm_LoadGameDataOLD(reinterpret_cast<NiQuaternion*>(&formID->m1) + 1, 4);
     }
     if (g_TESSaveLoadGame->FUN_008df040() < 0x30)
     {
@@ -1349,20 +1355,20 @@ void LoadObject::LoadObjectData(int aiFlags, int aiCurrentFlags)
         memcpy(&formID->m1, &NiQuaternion::IDENTITY, sizeof(NiQuaternion));
     }
     unsigned int count;
-    reinterpret_cast<FUN_00484d40_Host*>(this)->TESForm_LoadNumericID(&count, 4);
+    reinterpret_cast<TESForm_View64*>(this)->TESForm_LoadNumericID(&count, 4);
     pForm = reinterpret_cast<TESForm*>(count);
     unsigned short state;
-    reinterpret_cast<Helper009f8770*>(this)->TESForm_LoadGameDataOLD(&state, 2);
+    reinterpret_cast<TESForm_View104*>(this)->TESForm_LoadGameDataOLD(&state, 2);
     if (state)
     {
         formID->f20 = reinterpret_cast<int>(new unsigned int[state + 1]);
         *reinterpret_cast<unsigned int*>(formID->f20) = state;
-        reinterpret_cast<FUN_00484d40_Host*>(this)->TESForm_LoadNumericID(reinterpret_cast<unsigned int*>(formID->f20) + 1,
+        reinterpret_cast<TESForm_View64*>(this)->TESForm_LoadNumericID(reinterpret_cast<unsigned int*>(formID->f20) + 1,
                                                                  state * 4);
     }
     m_pListNode = reinterpret_cast<AreaBoltNode*>(formID);
     if (g_TESSaveLoadGame->FUN_008df040() >= 0x71)
-        reinterpret_cast<Helper009f8770*>(this)->TESForm_LoadGameDataOLD(&unkD4, 4);
+        reinterpret_cast<TESForm_View104*>(this)->TESForm_LoadGameDataOLD(&unkD4, 4);
 }
 
 struct SceneNode
@@ -1861,7 +1867,7 @@ struct GameObject
 
     virtual void visitReference(GameObject*, int);
 
-    OutHandle FUN_00931ed0();
+    OutHandle MobileObject_DeleteCurrentProcess();
 
     OutHandle bhkWorldObject_GetCollisionFilter();
 
@@ -1879,9 +1885,9 @@ struct GameObject
 
     void NiNode_SetRotate(void*);
 
-    void SetRotate_0043fa80(void*);
+    void NiAVObject_SetRotate(void*);
 
-    void DispatchFloatPair(float, float, float, bool);
+    void BoltShaderProperty_UpdateBolt(float, float, float, bool);
 
     bool NiObject_StreamCanSkip();
 };
@@ -1937,17 +1943,17 @@ struct Matrix
 
     void FUN_006815c0();
 
-    void FUN_00a59780(float, float, float);
+    void NiMatrix3_FromEulerAnglesZYX(float, float, float);
 };
 
 struct Clock
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 
-extern Clock DAT_011d1758;
+extern Clock fMagicTrackingMultBolt; // src: XBOX_RETAIL_PDB 0x83019c30 (old: DAT_011d1758)
 
-extern GameObject* DAT_011dea3c;
+extern GameObject* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
 extern GameObject* __cdecl FindFirstCollisionObject(int);
 
@@ -1955,7 +1961,7 @@ extern int __cdecl bhkCollisionFilter_GetNewSystemGroup();
 
 extern void __cdecl MagicProjectile_AddTrackedProjectile(float);
 
-extern GameObject* __cdecl FUN_00825550(int);
+extern GameObject* __cdecl MagicTarget_GetMagicTargetByNumericID(int);
 
 extern void __cdecl Deallocate(void*);
 
@@ -2060,27 +2066,28 @@ struct Root : GameObject
 
     void UpdateFlags(int, int);
 
-    Control* FUN_009306d0();
+    Control* MobileObject_GetCharController_2();
 
-    GameObject* FUN_009185e0();
+    GameObject* TrespassPackage_GetWarningMaxLevel();
 
     void MagicBoltProjectile_SetState(int);
 
-    void UpdatePending(int, int);
+    void MagicBoltProjectile_FinishInitLoadGame(int, int);
 };
 
 // Applies the pending entry to the active holders, updates the control and rotation, then visits its references and deletes it.
 // @fnv 0x00814d40
+// src: XBOX_RETAIL_PDB 0x825c9010
 // pdb: MagicBoltProjectile::FinishInitLoadGame | MagicBoltProjectile.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiOldFlags
 // pdb locals: pcaster, ptempData, pcon, igroup, filter, pref, pactor, pcol, prb, bpostHit, fz, toTarget, rot, fxy, endLocation, fboltLength, icount, i, imagicTargetID, pmagicTarget
-void Root::UpdatePending(int aiFlags, int aiOldFlags)
+void Root::MagicBoltProjectile_FinishInitLoadGame(int aiFlags, int aiOldFlags)
 
 {
 
     UpdateFlags(aiFlags, aiOldFlags);
 
-    Control* a = FUN_009306d0();
+    Control* a = MobileObject_GetCharController_2();
     LocalStore handle;
 
     if (a)
@@ -2088,17 +2095,17 @@ void Root::UpdatePending(int aiFlags, int aiOldFlags)
 
         int selected;
 
-        if (FUN_009185e0() && FUN_009185e0()->child())
+        if (TrespassPackage_GetWarningMaxLevel() && TrespassPackage_GetWarningMaxLevel()->child())
         {
 
-            GameObject* special = FUN_009185e0()->child();
+            GameObject* special = TrespassPackage_GetWarningMaxLevel()->child();
 
             GameObject* current = special->isSpecial() ? special : 0;
 
             if (current)
             {
 
-                selected = current->FUN_00931ed0().CFilter_GetGroup();
+                selected = current->MobileObject_DeleteCurrentProcess().CFilter_GetGroup();
             }
             else
             {
@@ -2129,12 +2136,12 @@ void Root::UpdatePending(int aiFlags, int aiOldFlags)
         a->bhkCharacterController_SetCollisionFilter(handle.value);
     }
 
-    GameObject* candidate = FUN_009185e0() ? FUN_009185e0()->child() : 0;
+    GameObject* candidate = TrespassPackage_GetWarningMaxLevel() ? TrespassPackage_GetWarningMaxLevel()->child() : 0;
 
-    if (candidate != DAT_011dea3c)
+    if (candidate != crt_pPlayer)
     {
 
-        MagicProjectile_AddTrackedProjectile(*DAT_011d1758.Setting_Float_00403e20());
+        MagicProjectile_AddTrackedProjectile(*fMagicTrackingMultBolt.Setting_Float_2());
     }
 
     Pending* pending = active0b0;
@@ -2158,7 +2165,7 @@ void Root::UpdatePending(int aiFlags, int aiOldFlags)
 
                 m0bc.Modelloader_GetReferencedThis()->NiAVObject_GetWorldTranslate(reinterpret_cast<NiPoint3*>(&position3d), pending)->SubtractIntoVector();
 
-                m0a8.Modelloader_GetReferencedThis()->DispatchFloatPair(pending->value1c, reinterpret_cast<NiPoint3*>(&position3d)->FUN_00457990(), f088, force);
+                m0a8.Modelloader_GetReferencedThis()->BoltShaderProperty_UpdateBolt(pending->value1c, reinterpret_cast<NiPoint3*>(&position3d)->FUN_00457990(), f088, force);
 
                 Matrix rot;
 
@@ -2170,9 +2177,9 @@ void Root::UpdatePending(int aiFlags, int aiOldFlags)
 
                 float azimuth = reinterpret_cast<NiPoint3*>(&position3d)->FUN_00457990();
 
-                rot.FUN_00a59780(NiATan2(reinterpret_cast<NiPoint3*>(&position3d)->x, reinterpret_cast<NiPoint3*>(&position3d)->y), 0.0f, -NiATan2(angle, azimuth));
+                rot.NiMatrix3_FromEulerAnglesZYX(NiATan2(reinterpret_cast<NiPoint3*>(&position3d)->x, reinterpret_cast<NiPoint3*>(&position3d)->y), 0.0f, -NiATan2(angle, azimuth));
 
-                m0b4.Modelloader_GetReferencedThis()->SetRotate_0043fa80(&rot);
+                m0b4.Modelloader_GetReferencedThis()->NiAVObject_SetRotate(&rot);
             }
             else
             {
@@ -2181,7 +2188,7 @@ void Root::UpdatePending(int aiFlags, int aiOldFlags)
 
                 float direction = pending->SubtractIntoVector(&position3d).FUN_00457990();
 
-                m0a8.Modelloader_GetReferencedThis()->DispatchFloatPair(pending->value1c, direction, f088, force);
+                m0a8.Modelloader_GetReferencedThis()->BoltShaderProperty_UpdateBolt(pending->value1c, direction, f088, force);
 
                 if (m0a8.Modelloader_GetReferencedThis()->NiObject_StreamCanSkip() || state0ac == 2)
                 {
@@ -2190,11 +2197,11 @@ void Root::UpdatePending(int aiFlags, int aiOldFlags)
 
                     LocalStore handle;
 
-                    FUN_009306d0()->bhkCharacterController_GetCollisionFilter(&handle);
+                    MobileObject_GetCharController_2()->bhkCharacterController_GetCollisionFilter(&handle);
 
                     handle.SetFlag4000(1);
 
-                    FUN_009306d0()->bhkCharacterController_SetCollisionFilter(handle.value);
+                    MobileObject_GetCharController_2()->bhkCharacterController_SetCollisionFilter(handle.value);
                 }
             }
         }
@@ -2212,7 +2219,7 @@ void Root::UpdatePending(int aiFlags, int aiOldFlags)
                 GameObject* ref;
                 {
                     int id = pending->refs20->entries[i];
-                    ref = FUN_00825550(id);
+                    ref = MagicTarget_GetMagicTargetByNumericID(id);
                 }
 
                 if (ref)
@@ -2234,7 +2241,7 @@ struct AEPoint3
 struct AEPointResult
 {
     float a, b, c;
-    const AEPoint3& FUN_004b4500();
+    const AEPoint3& NiMatrix3_OperatorMultiply_2();
 };
 
 class AENode
@@ -2295,7 +2302,7 @@ struct AENodePtr
 class AEController
 {
   public:
-    void DispatchFloatPair(float fA, float fB, float fC, bool bD);
+    void BoltShaderProperty_UpdateBolt(float fA, float fB, float fC, bool bD);
 };
 
 struct AEControllerPtr
@@ -2509,7 +2516,7 @@ class AERefr
 class AEActor : public AERefr
 {
   public:
-    bool GetGhost_008ace90();
+    bool Actor_GetGhost();
 };
 
 
@@ -2517,7 +2524,7 @@ extern PlayerCharacter* g_thePlayer;
 
 struct AEFlags
 {
-    int FUN_00621270(int iMask);
+    int bhkCharacterListener_GetFlag(int iMask);
 };
 
 struct AEHandle
@@ -2547,7 +2554,7 @@ struct AEArea
 
 struct AESound
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
 };
 
 class AEEffect
@@ -2560,18 +2567,18 @@ class AEEffect
 
 struct AEEffectItem
 {
-    int FUN_00404420();
+    int EffectItem_GetArea();
 };
 
 struct AESetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern AESetting DAT_011d1bbc;
-extern AESetting DAT_011d1acc;
-extern AESetting DAT_011d15a4;
+extern AESetting fMagicAreaScale; // src: XBOX_RETAIL_PDB 0x830198c4 (old: DAT_011d1bbc)
+extern AESetting fMagicAreaScaleMax; // src: XBOX_RETAIL_PDB 0x830198d0 (old: DAT_011d1acc)
+extern AESetting fMagicAreaScaleMin; // src: XBOX_RETAIL_PDB 0x830198dc (old: DAT_011d15a4)
 
-extern const AEPoint3 DAT_011a9478;
+extern const AEPoint3 NiPoint3_UNIT_Y; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
 
 class AEExplosion
 {
@@ -2605,12 +2612,12 @@ class AEProjectile : public AERefr
     float m_fd4;
 
     float GetUnka4();
-    AEProcess* FUN_009306d0();
+    AEProcess* MobileObject_GetCharController_2();
     void MagicBoltProjectile_SetState(int iValue);
     void MagicProjectile_ApplyCollisionForce(AEPoint3 akStart, AEPoint3 kTo);
     void* FUN_008d6f30();  // GetParentCell
     int FUN_00810fd0();
-    AEExplosion* FUN_009185e0(int iType);
+    AEExplosion* TrespassPackage_GetWarningMaxLevel(int iType);
     AEEffectItem* CombatController_GetCombatState();
     AEEffect* GetAVEffect();
 
@@ -2625,24 +2632,24 @@ class AEProjectile : public AERefr
 void AEProjectile::Impact(AEPoint3 aContactPoint, int apTargetBody, AERefr* apCollidee, bool abFizzle)
 {
     AEActor* pkHitActor = (apCollidee && apCollidee->IsActor()) ? (AEActor*)apCollidee : 0;
-    if (pkHitActor && pkHitActor->GetGhost_008ace90())
+    if (pkHitActor && pkHitActor->Actor_GetGhost())
         return;
 
     m_fd4 = GetUnka4();
-    if (FUN_009306d0())
+    if (MobileObject_GetCharController_2())
     {
-        if (FUN_009306d0()->m_kFlags.FUN_00621270(0x8000))
+        if (MobileObject_GetCharController_2()->m_kFlags.bhkCharacterListener_GetFlag(0x8000))
             v196();
         AEHandle kHandle;
-        FUN_009306d0()->bhkCharacterController_GetCollisionFilter(&kHandle);
+        MobileObject_GetCharController_2()->bhkCharacterController_GetCollisionFilter(&kHandle);
         kHandle.SetFlag4000(true);
-        FUN_009306d0()->bhkCharacterController_SetCollisionFilter(kHandle.m_pIntegerData);
+        MobileObject_GetCharController_2()->bhkCharacterController_SetCollisionFilter(kHandle.m_pIntegerData);
     }
     MagicBoltProjectile_SetState(1);
 
     AENode* pkNode = GetNode3D();
     if (pkNode)
-        MagicProjectile_ApplyCollisionForce(aContactPoint, pkNode->NiAVObject_GetWorldRotate(DAT_011a9478, apTargetBody).FUN_004b4500());
+        MagicProjectile_ApplyCollisionForce(aContactPoint, pkNode->NiAVObject_GetWorldRotate(NiPoint3_UNIT_Y, apTargetBody).NiMatrix3_OperatorMultiply_2());
 
     if (apCollidee)
     {
@@ -2658,29 +2665,29 @@ void AEProjectile::Impact(AEPoint3 aContactPoint, int apTargetBody, AERefr* apCo
     {
         AEPoint3 kWorldPos = GetNode3D()->GetTranslate_0043c490();
         float fDist = kWorldPos.SubtractIntoVector(aContactPoint).FUN_00457990();
-        m_spController.Modelloader_GetReferencedThis()->DispatchFloatPair(0.01f, fDist, m_f88, false);
+        m_spController.Modelloader_GetReferencedThis()->BoltShaderProperty_UpdateBolt(0.01f, fDist, m_f88, false);
     }
 
     if (!abFizzle)
-        FUN_009185e0(FUN_00810fd0())->MagicCaster_FindTargets(FUN_008d6f30(), GetPosition(), this, apCollidee, 0, 1.0f, 1.0f);
+        TrespassPackage_GetWarningMaxLevel(FUN_00810fd0())->MagicCaster_FindTargets(FUN_008d6f30(), GetPosition(), this, apCollidee, 0, 1.0f, 1.0f);
 
     m_pkSource = 0;
     if (GetAVEffect()->m_kArea.GetValue())
     {
-        float fScale = CombatController_GetCombatState()->FUN_00404420() * *DAT_011d1bbc.Setting_Float_00403e20();
-        if (fScale > *DAT_011d1acc.Setting_Float_00403e20())
-            fScale = *DAT_011d1acc.Setting_Float_00403e20();
-        else if (fScale < *DAT_011d15a4.Setting_Float_00403e20())
-            fScale = *DAT_011d15a4.Setting_Float_00403e20();
+        float fScale = CombatController_GetCombatState()->EffectItem_GetArea() * *fMagicAreaScale.Setting_Float_2();
+        if (fScale > *fMagicAreaScaleMax.Setting_Float_2())
+            fScale = *fMagicAreaScaleMax.Setting_Float_2();
+        else if (fScale < *fMagicAreaScaleMin.Setting_Float_2())
+            fScale = *fMagicAreaScaleMin.Setting_Float_2();
         int iAreaType = GetAVEffect()->m_kArea.GetValue();
-        AEPoint3 akStart = GetNode3D() ? GetNode3D()->NiAVObject_GetRotate_006a9540(DAT_011a9478).FUN_004b4500() : DAT_011a9478;
+        AEPoint3 akStart = GetNode3D() ? GetNode3D()->NiAVObject_GetRotate_006a9540(NiPoint3_UNIT_Y).NiMatrix3_OperatorMultiply_2() : NiPoint3_UNIT_Y;
         AEIdle* pkAreaIdle = BSTempEffectParticle_Spawn(FUN_008d6f30(), 5.0f, iAreaType, akStart, aContactPoint, 1.0f, 7, 0);
         pkAreaIdle->PlaySequence("SpecialIdle_AreaEffect");
     }
 
     if (GetAVEffect()->FUN_008ce390() && !abFizzle)
     {
-        unsigned int auiFormId = GetAVEffect()->FUN_008ce390()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        unsigned int auiFormId = GetAVEffect()->FUN_008ce390()->TESForm_GetFormID();
         BSSoundHandle kSound = static_cast<MagicBoltAudio*>(BSAudio::GetSingleton())->GetSoundHandleByFormID(auiFormId, 0x102u);
         AEPoint3 kSoundLoc = GetPosition();
         kSound.SetPosition(kSoundLoc.x, kSoundLoc.y, kSoundLoc.z);
@@ -2879,28 +2886,28 @@ struct F139Vec
     float x, y, z;
     void FUN_006815c0();
 };
-struct F139Cell
+struct TESObjectCELL_View32 // src: XBOX_DEBUG_PDB 0x826c6e00 (old: F139Cell)
 {
-    F139Node* FUN_005497a0();
+    F139Node* TESObjectCELL_DynamicNode();
 };
 struct F139Result
 {
     void bhkCharacterController_GetPosition(F139Vec*);
 };
-struct F139Color
+struct NiColorA_View4 // src: XBOX_DEBUG_PDB 0x824bfc88 (old: F139Color)
 {
     float r, g, b, a;
-    F139Color(float, float, float, float);
+    NiColorA_View4(float, float, float, float);
 };
-struct F139Fx
+struct BoltShaderProperty // src: XBOX_DEBUG_PDB 0x82b2c900 (old: F139Fx)
 {
     void BoltShaderProperty_SetNumBolts(int);
     void BoltShaderProperty_SetBoltsRadius(float);
     void FUN_00507780(float);
     void SetBoltSmallWidth(float);
     void SetBoltGrowWidth(float);
-    void SetArg(F139Color);
-    void SetData(F139Color);
+    void SetArg(NiColorA_View4);
+    void SetData(NiColorA_View4);
     void BoltShaderProperty_SetSegmentLength(float);
     void SetWhich(int);
     void BoltShaderProperty_SetSegmentVariance(float);
@@ -2911,21 +2918,21 @@ struct F139Fx
 struct F139Setting
 {
     int* Setting_Int();
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern "C" char DAT_011d1a48, DAT_011d168c, DAT_011d17a0, DAT_011d16b0, DAT_011d1b50, DAT_011d18c0, DAT_011d1974;
+extern "C" char iShockBranchNumBolts, DAT_011d168c, fShockBranchBoltsRadiusStrength, DAT_011d16b0, iShockBranchSegmentsPerBolt, DAT_011d18c0, fShockBranchSubSegmentVariance; // src: XBOX_RETAIL_PDB 0x83019d20 (old: DAT_011d1a48)
 struct F139Ptr
 {
     void* p;
     void FUN_0066b0d0(void*);
 };
-struct F139Entry
+struct MagicBoltProjectile_AreaBolt_View // src: XBOX_DEBUG_PDB 0x82b2e268 (old: F139Entry)
 {
     F139Ptr fx, node;
     F139Vec pos;
     F139Ptr source, target;
-    F139Entry* next;
-    F139Entry();
+    MagicBoltProjectile_AreaBolt_View* next;
+    MagicBoltProjectile_AreaBolt_View();
 };
 struct F139NewNode : F139Node
 {
@@ -2942,58 +2949,59 @@ __forceinline void F139NewNode::operator delete(void* p)
 {
     FUN_00aa13f0(p);
 }
-F139Fx* __cdecl BoltShader_Start(F139NewNode*, int);
-struct F139Arg
+BoltShaderProperty* __cdecl BoltShader_Start(F139NewNode*, int);
+struct TESForm_View31 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: F139Arg)
 {
-    F139Ref* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    F139Ref* TESForm_GetFormID();
 };
 struct F139This
 {
     char pad[0xb0];
-    F139Entry* entries;
+    MagicBoltProjectile_AreaBolt_View* entries;
     char pad2[0x10];
     F139Ref* ref;
     F139Ref* CombatController_GetCombatState();
-    F139Cell* FUN_008d6f30();
-    F139Result* FUN_009306d0();
-    void MagicBoltProjectile_UpdateBranch(float, F139Entry*);
-    void AttachEffectToSpine(F139Owner*, F139Arg*);
+    TESObjectCELL_View32* FUN_008d6f30();
+    F139Result* MobileObject_GetCharController_2();
+    void MagicBoltProjectile_UpdateBranch(float, MagicBoltProjectile_AreaBolt_View*);
+    void MagicBoltProjectile_AddAreaTarget(F139Owner*, TESForm_View31*);
 };
 // @fnv 0x008139f0
+// src: XBOX_RETAIL_PDB 0x825c9aa0
 // pdb: MagicBoltProjectile::AddAreaTarget | MagicBoltProjectile.obj | retail, vtable slot, high
 // pdb params: apTarget, apActiveEffect
 // pdb locals: pnewBolt, ptarget, pav, pnode, location, pparentNode, pprop, psource
-void F139This::AttachEffectToSpine(F139Owner* apTarget, F139Arg* apActiveEffect)
+void F139This::MagicBoltProjectile_AddAreaTarget(F139Owner* apTarget, TESForm_View31* apActiveEffect)
 {
-    if (apActiveEffect && (apActiveEffect->GetHavokWorldObjectCountInSceneGraph_0084e3a0() != CombatController_GetCombatState() || ref == apTarget->v1()))
+    if (apActiveEffect && (apActiveEffect->TESForm_GetFormID() != CombatController_GetCombatState() || ref == apTarget->v1()))
         return;
     F139NewNode* s = new F139NewNode(0);
-    F139Node* a = FUN_008d6f30()->FUN_005497a0();
+    F139Node* a = FUN_008d6f30()->TESObjectCELL_DynamicNode();
     a->attach(s, true);
-    F139Fx* h = BoltShader_Start(s, 0);
+    BoltShaderProperty* h = BoltShader_Start(s, 0);
     if (h)
     {
-        h->BoltShaderProperty_SetNumBolts(*((F139Setting*)&DAT_011d1a48)->Setting_Int());
-        h->BoltShaderProperty_SetBoltsRadius(*((F139Setting*)&DAT_011d168c)->Setting_Float_00403e20());
-        h->FUN_00507780(*((F139Setting*)&DAT_011d17a0)->Setting_Float_00403e20());
-        h->SetBoltSmallWidth(*((F139Setting*)&DAT_011d1610)->Setting_Float_00403e20());
-        h->SetBoltGrowWidth(*((F139Setting*)&DAT_011d1b2c)->Setting_Float_00403e20());
-        h->SetArg(F139Color(*((F139Setting*)&DAT_011d1be0)->Setting_Float_00403e20(),
-                            *((F139Setting*)&DAT_011d1908)->Setting_Float_00403e20(),
-                            *((F139Setting*)&DAT_011d18f0)->Setting_Float_00403e20(), 1.0f));
-        h->SetData(F139Color(*((F139Setting*)&DAT_011d1c4c)->Setting_Float_00403e20(),
-                             *((F139Setting*)&DAT_011d19d8)->Setting_Float_00403e20(),
-                             *((F139Setting*)&DAT_011d1cdc)->Setting_Float_00403e20(), 1.0f));
-        h->BoltShaderProperty_SetSegmentLength(*((F139Setting*)&DAT_011d16b0)->Setting_Float_00403e20());
-        h->SetWhich(*((F139Setting*)&DAT_011d1b50)->Setting_Int());
-        h->BoltShaderProperty_SetSegmentVariance(*((F139Setting*)&DAT_011d18c0)->Setting_Float_00403e20());
-        h->BoltShaderProperty_SetSubSegmentVariance(*((F139Setting*)&DAT_011d1974)->Setting_Float_00403e20());
+        h->BoltShaderProperty_SetNumBolts(*((F139Setting*)&iShockBranchNumBolts)->Setting_Int());
+        h->BoltShaderProperty_SetBoltsRadius(*((F139Setting*)&DAT_011d168c)->Setting_Float_2());
+        h->FUN_00507780(*((F139Setting*)&fShockBranchBoltsRadiusStrength)->Setting_Float_2());
+        h->SetBoltSmallWidth(*((F139Setting*)&fShockBoltSmallWidth)->Setting_Float_2());
+        h->SetBoltGrowWidth(*((F139Setting*)&fShockBoltGrowWidth)->Setting_Float_2());
+        h->SetArg(NiColorA_View4(*((F139Setting*)&fShockCoreColorR)->Setting_Float_2(),
+                            *((F139Setting*)&fShockCoreColorG)->Setting_Float_2(),
+                            *((F139Setting*)&fShockCoreColorB)->Setting_Float_2(), 1.0f));
+        h->SetData(NiColorA_View4(*((F139Setting*)&fShockGlowColorR)->Setting_Float_2(),
+                             *((F139Setting*)&fShockGlowColorG)->Setting_Float_2(),
+                             *((F139Setting*)&fShockGlowColorB)->Setting_Float_2(), 1.0f));
+        h->BoltShaderProperty_SetSegmentLength(*((F139Setting*)&DAT_011d16b0)->Setting_Float_2());
+        h->SetWhich(*((F139Setting*)&iShockBranchSegmentsPerBolt)->Setting_Int());
+        h->BoltShaderProperty_SetSegmentVariance(*((F139Setting*)&DAT_011d18c0)->Setting_Float_2());
+        h->BoltShaderProperty_SetSubSegmentVariance(*((F139Setting*)&fShockBranchSubSegmentVariance)->Setting_Float_2());
         h->BoltShaderProperty_SetStartFromPoint(false);
         h->BoltShaderProperty_InitSegmentData();
     }
     F139Vec i;
     i.FUN_006815c0();
-    FUN_009306d0()->bhkCharacterController_GetPosition(&i);
+    MobileObject_GetCharController_2()->bhkCharacterController_GetPosition(&i);
     F139Node* p = 0;
     F139Node* f = ref ? ref->node() : 0;
     if (f)
@@ -3008,7 +3016,7 @@ void F139This::AttachEffectToSpine(F139Owner* apTarget, F139Arg* apActiveEffect)
     }
     else
         return;
-    F139Entry* cf = new F139Entry;
+    MagicBoltProjectile_AreaBolt_View* cf = new MagicBoltProjectile_AreaBolt_View;
     cf->fx.FUN_0066b0d0(h);
     cf->node.FUN_0066b0d0(s);
     cf->source.FUN_0066b0d0(p);
@@ -3019,10 +3027,11 @@ void F139This::AttachEffectToSpine(F139Owner* apTarget, F139Arg* apActiveEffect)
     entries = cf;
 }
 
-struct FUN_00812170
+struct MagicBoltProjectile_AreaBolt // src: XBOX_DEBUG_PDB 0x82b2c338 (old: FUN_00812170)
 {
-    virtual ~FUN_00812170();
+    virtual ~MagicBoltProjectile_AreaBolt();
 };
 // @fnv 0x00812170
-FUN_00812170::~FUN_00812170()
+// src: XBOX_DEBUG_PDB 0x82b2c338
+MagicBoltProjectile_AreaBolt::~MagicBoltProjectile_AreaBolt()
 {}

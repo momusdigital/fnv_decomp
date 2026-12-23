@@ -102,8 +102,8 @@ static inline LocalM128 Dot3_e4b570(LocalM128 p)
 }
 
 // @fnv 0x00e4b570
-// src: GUESS 0x00e4b570 (confidence: low)
-int __cdecl Runtime_ProcessEntries_00e4b570(const LocalM128* point, const LocalM128* verts, float* out)
+// src: XBOX_RETAIL_PDB 0x82aa1598
+int __cdecl findClosestTriangleBackup(const LocalM128* point, const LocalM128* verts, float* out)
 {
     float zero = 0.0f;
     float one = -1.0f;
@@ -174,7 +174,7 @@ int __cdecl _hkMoppEarlyExitObbVirtualMachine_queryObb(void* a1, int a2, int a3,
     return obj.SetupAndProcessShape(&buf, a1, a2, a3, a4)[0] != 0;
 }
 
-struct TmpE5CF40 { V4 a, b; void hkpMoppSphereVirtualMachine_querySphere(int a, int b, int primitiveResults); };
+struct hkpMoppSphereVirtualMachine_View { V4 a, b; void hkpMoppSphereVirtualMachine_querySphere(int a, int b, int primitiveResults); };
 // @fnv 0x00e5cf40
 // src: HAVOK_LIB 0x00e5cf40
 // pdb: hkMoppSphereVirtualMachine_querySphere | hkpMoppMachine.obj | retail, object-file run extension, low
@@ -183,11 +183,11 @@ struct TmpE5CF40 { V4 a, b; void hkpMoppSphereVirtualMachine_querySphere(int a, 
 // pdb locals: machine
 void __cdecl _hkMoppSphereVirtualMachine_querySphere(int a, int b, int c)
 {
-    TmpE5CF40 tmp;
+    hkpMoppSphereVirtualMachine_View tmp;
     tmp.hkpMoppSphereVirtualMachine_querySphere(a, b, c);
 }
 
-struct __declspec(align(16)) FUN_00e5d010_Block {
+struct __declspec(align(16)) hkpMoppObbVirtualMachine_View2 { // src: XBOX_RETAIL_PDB 0x82ad2e98 (old: FUN_00e5d010_Block)
     unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
     unsigned int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
     void __thiscall hkpMoppObbVirtualMachine_queryAabb(int code,int aabb,int primitives_out);
@@ -199,7 +199,7 @@ struct __declspec(align(16)) FUN_00e5d010_Block {
 // pdb locals: machine
 extern "C" void __cdecl _hkMoppObbVirtualMachine_queryAabb(int code,int aabb,int primitives_out)
 {
-    FUN_00e5d010_Block instance;
+    hkpMoppObbVirtualMachine_View2 instance;
     instance.hkpMoppObbVirtualMachine_queryAabb(code,aabb,primitives_out);
 }
 
@@ -216,8 +216,8 @@ struct hkQuatStore_e52d90 { LocalM128 m_vec; };
 struct Shorts_e52d90 { short a; short b; short c; };
 
 // @fnv 0x00e52d90
-// src: GUESS 0x00e52d90 (confidence: low)
-void __cdecl hkQuatStore_e52d90_ComputeValues_00e52d90(const unsigned short* in, hkQuatStore_e52d90* out)
+// src: XBOX_RETAIL_PDB 0x82b6b800
+void __cdecl unpackSignedQuaternion48(const unsigned short* in, hkQuatStore_e52d90* out)
 {
     static const float s_scale = (float)(1.0 / ((float)sqrt(2.0) * 16383.0));
     Shorts_e52d90 v;
@@ -270,7 +270,7 @@ static const __declspec(align(16)) unsigned int AbsMask[4] = { 0x7fffffff, 0x7ff
 
 struct Diagnostic {
   int unk00, unk04, unk08;
-  void FUN_00cb1600(char*, int);
+  void hkErrStream_Constructor(char*, int);
   void ProcessAndReturnValue_00cc01c0(const char*);
   void FUN_00cc00e0();
 };
@@ -278,7 +278,7 @@ struct ErrorReporter {
   virtual void ReportDiagnostic(); virtual void unused1(); virtual void unused2();
   virtual int report(int, unsigned int, const char*, const char*, int);
 };
-extern int DAT_01268360;
+extern int hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 struct Query {
   void queryOnTree(P1*, unsigned char*);
   __forceinline int classify(P1* state, unsigned char* stream, int offset, F8* bounds) {
@@ -508,9 +508,9 @@ __forceinline void Cls::interpret(P1* a1, unsigned char* p, F8* const& a3) {
     default: {
       Diagnostic high;
       int buffer[128];
-      high.FUN_00cb1600((char*)buffer, 512);
+      high.hkErrStream_Constructor((char*)buffer, 512);
       high.ProcessAndReturnValue_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
-      if (((ErrorReporter*)DAT_01268360)->report(3, 0x1298fedd, (char*)buffer, "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Physics/Internal/Collide/Mopp/Machine/hkpMoppUsingFloatAabbVirtualMachine.inl", 301)) __debugbreak();
+      if (((ErrorReporter*)hkSingleton_s_instance_2)->report(3, 0x1298fedd, (char*)buffer, "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Physics/Internal/Collide/Mopp/Machine/hkpMoppUsingFloatAabbVirtualMachine.inl", 301)) __debugbreak();
       high.FUN_00cc00e0();
       break;
     }
@@ -559,7 +559,7 @@ struct AllocatorContext { int unk00; int unk04; int unk08; int unk0C; void* allo
 void ResizeAudioStream(void*, void*, int);
 struct DiagnosticStream {
     void* vtable; int flags; void* writer;
-    void FUN_00cb1600(void*, int);
+    void hkErrStream_Constructor(void*, int);
     void ProcessAndReturnValue_00cc01c0(const char*);
     void FUN_00cc00e0();
 };
@@ -630,7 +630,7 @@ struct TreeDecoder {
     hkArray<int>* output;
     int unk04; int unk08; int unk0C; float scale; int unk14; int unk18; int unk1C;
     CullMachine cull;
-    void ProcessEntries_00e5e430(DecodeState*, const unsigned char*, BoundsPair*);
+    void hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree_2(DecodeState*, const unsigned char*, BoundsPair*);
     __forceinline void emit(int value) {
         hkArray<int>* a = output;
         AllocatorContext* context = (AllocatorContext*)hkMemoryRouter_getInstance();
@@ -669,11 +669,11 @@ struct TreeDecoder {
 
 };
 // @fnv 0x00e5e430
-// src: GUESS 0x00e5e430 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b7a620
 // pdb: hkpMoppUsingFloatAabbVirtualMachine<hkpMoppPlanesQueryInput,hkMoppPlanesQueryObjectOptimized>::queryMoppTree | hkpMoppMachine.obj | retail, object-file run extension, low
 // pdb params: query, PC, fQueryL
 // pdb locals: scaledQuery, fQueryR, assertBuf, ostr
-void TreeDecoder::ProcessEntries_00e5e430(DecodeState* state, const unsigned char* code, BoundsPair* bounds)
+void TreeDecoder::hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree_2(DecodeState* state, const unsigned char* code, BoundsPair* bounds)
 {
     DecodeState localState;
     BoundsPair localBounds;
@@ -683,16 +683,16 @@ void TreeDecoder::ProcessEntries_00e5e430(DecodeState* state, const unsigned cha
     for (;;) {
         int op = *code;
         if ((unsigned)op > 0x6b) {
-            stream.FUN_00cb1600(buffer,512);
+            stream.hkErrStream_Constructor(buffer,512);
             stream.ProcessAndReturnValue_00cc01c0(str_010d5100);
-            diagnosticResult=((ErrorReporter*)DAT_01268360)->report(3,0x1298fedd,(const char*)buffer,str_010ecd88,301);
+            diagnosticResult=((ErrorReporter*)hkSingleton_s_instance_2)->report(3,0x1298fedd,(const char*)buffer,str_010ecd88,301);
             goto DiagnosticTail;
         }
         switch (op) {
         case 0: return;
         case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18: case 0x19: case 0x1a: case 0x1b: case 0x1c: {
             int skip=code[3]; localBounds=*bounds; code+=4;
-            ProcessEntries_00e5e430(state,code,&localBounds); code+=skip; break;
+            hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree_2(state,code,&localBounds); code+=skip; break;
         }
         case 0x10: case 0x11: case 0x12: {
             localBounds=*bounds;
@@ -720,7 +720,7 @@ localBounds=*bounds; int r=code[1]+1; localBounds.minimum.m128_f32[op-0x20]=(sta
             int leftResult=cull.classify(state,leftCode,*bounds);
             if (rightResult != 2) { if (leftResult != 2) return; code=leftCode; }
             else if (leftResult != 2) { *bounds=localBounds; code=rightCode; }
-            else { ProcessEntries_00e5e430(state,rightCode,&localBounds); code=leftCode; }
+            else { hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree_2(state,rightCode,&localBounds); code=leftCode; }
             break;
         }
         case 0x29: case 0x2a: case 0x2b:
@@ -773,9 +773,9 @@ localBounds=*bounds; int r=code[1]+1; localBounds.minimum.m128_f32[op-0x20]=(sta
         }
         default: {
 
-            stream.FUN_00cb1600(buffer,512);
+            stream.hkErrStream_Constructor(buffer,512);
             stream.ProcessAndReturnValue_00cc01c0(str_010d5100);
-            diagnosticResult=((ErrorReporter*)DAT_01268360)->report(3,0x1298fedd,(const char*)buffer,str_010ecd88,301);
+            diagnosticResult=((ErrorReporter*)hkSingleton_s_instance_2)->report(3,0x1298fedd,(const char*)buffer,str_010ecd88,301);
         DiagnosticTail:
             if(diagnosticResult) __debugbreak();
             stream.FUN_00cc00e0(); break;
@@ -800,8 +800,8 @@ extern const LocalM128 DAT_01017d10;
 struct hkQuatStore_e52190 { LocalM128 m_vec; };
 
 // @fnv 0x00e52190
-// src: GUESS 0x00e52190 (confidence: low)
-void __cdecl hkQuatStore_e52190_ComputeValues_00e52190(const hkQuatStore_e52190* q, unsigned char* out)
+// src: XBOX_RETAIL_PDB 0x82b6ab90
+void __cdecl packSignedQuaternion24(const hkQuatStore_e52190* q, unsigned char* out)
 {
     static const float s_scale = (float)((float)sqrt(2.0) * 63.0);
     LocalM128 a = _mm_and_ps(q->m_vec, DAT_01017d10);

@@ -14,8 +14,8 @@ class NavMeshSearchClosePoint : public AStarSearch<NavMeshSearchNode, NavMeshSea
 {
 public:
     virtual ~NavMeshSearchClosePoint();
-    virtual bool AddAdjacentNodes(NMNode* apNode, NMNodeArray* apNodes);
-    virtual bool IsNodeWithinSearchCriteria(NavMeshTriangleReference* apNode);
+    virtual bool NavMeshSearchClosePoint_GetNodeConnections(NMNode* apNode, NMNodeArray* apNodes);
+    virtual bool IsGoalNode(NavMeshTriangleReference* apNode);
 
     void SetNodeData(NavMeshTriangleReference* apNode, NavMesh* apNavMesh,
                              unsigned short aiTriangle);

@@ -93,19 +93,19 @@ void NiTimeController::LinkObject(NiStream& kStream)
 //---------------------------------------------------------------------------
 //---------------------------------------------------------------------------
 
-extern int DAT_011a9bd0;
+extern int NiColorA_BLACK; // src: XBOX_RETAIL_PDB 0x83043c0c (old: DAT_011a9bd0)
 extern int DAT_011a9bd4;
 extern int DAT_011a9bd8;
 extern int DAT_011a9bdc;
 
-// Copies the four globals DAT_011a9bd0 through DAT_011a9bdc into p[0..3] and returns p.
+// Copies the four globals NiColorA_BLACK through DAT_011a9bdc into p[0..3] and returns p.
 // @fnv 0x00a29690
 // pdb: NiColorKey::SaveBinary | NiColorKey.obj | retail, object-file run extension, low
 // pdb params: stream, pkKey
 // pdb locals: pkColorKey
 int* __cdecl CopyGlobalsToBuffer(int, int, int, int* pDest)
 {
-    pDest[0] = DAT_011a9bd0;
+    pDest[0] = NiColorA_BLACK;
     pDest[1] = DAT_011a9bd4;
     pDest[2] = DAT_011a9bd8;
     pDest[3] = DAT_011a9bdc;
@@ -196,7 +196,7 @@ void NiTimeController::Stop()
     }
 }
 
-extern "C" char DAT_011f4280;
+extern "C" char NiAVObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105878 (old: DAT_011f4280)
 
 struct TCRtti
 {
@@ -268,10 +268,11 @@ struct TCAV : TCBase
 };
 
 // @fnv 0x00a6d390
+// src: XBOX_RETAIL_PDB 0x82bffc00
 // pdb: NiTimeController::StartAnimations | NiTimeController.obj | retail, object-file gap fill, high
 // pdb params: pkObj
 // pdb locals: pkControl, kPos, pkAVObj, pkProperty, pkNode, i, pkChild
-void __cdecl StartControllersRecursive(TCAV* pkObj, float fTime)
+void __cdecl NiTimeController_StartAnimations_2(TCAV* pkObj, float fTime)
 {
     NiTimeController* c = pkObj->m_pControllers.m_pObject;
     while (c != 0)
@@ -284,7 +285,7 @@ void __cdecl StartControllersRecursive(TCAV* pkObj, float fTime)
     {
         do
         {
-            if (r == (const TCRtti*)&DAT_011f4280)
+            if (r == (const TCRtti*)&NiAVObject_ms_RTTI)
                 goto L_0048;
             r = r->m_pkBase;
         } while (r != 0);
@@ -300,7 +301,7 @@ L_0048: {
             TCAV* item = *pp;
             node = node->m_pNext;
             if (*pp != 0 && (*pp)->m_pControllers.m_pObject != 0)
-                StartControllersRecursive(*pp, fTime);
+                NiTimeController_StartAnimations_2(*pp, fTime);
         } while (node != 0);
     }
 }
@@ -315,7 +316,7 @@ L_0076:
                 TCAV** arr = pkObj->m_ppChildren;
                 TCAV* child = arr[i];
                 if (child != 0)
-                    StartControllersRecursive(child, fTime);
+                    NiTimeController_StartAnimations_2(child, fTime);
                 i++;
             } while (i < pkObj->m_usChildCount);
         }
@@ -429,7 +430,7 @@ class TCTimeNode
     unsigned short m_usItemCount;
 };
 
-extern int DAT_011f4280;
+extern int NiAVObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105878 (old: DAT_011f4280)
 
 // @fnv 0x00a6d2d0
 // src: XBOX_PDB 0x00a6d2d0
@@ -452,7 +453,7 @@ void __cdecl NiTimeController_StartAnimations(TCTimeNode* pkObj)
     if (n == 0)
         goto after_list;
 scan:
-    if (n == reinterpret_cast<TCChainLink*>(&DAT_011f4280))
+    if (n == reinterpret_cast<TCChainLink*>(&NiAVObject_ms_RTTI))
         goto found;
     n = n->m_pNext;
     if (n != 0)
@@ -529,6 +530,7 @@ template <class T> inline void Save_a6d730(NiStream& stream, T& value)
 }
 
 // @fnv 0x00a6d730
+// src: XBOX_RETAIL_PDB 0x82c00100
 // pdb: NiTimeController::SaveBinary | NiTimeController.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: pkController
@@ -537,7 +539,7 @@ inline bool CanSaveController(NiTimeController* controller)
     typedef bool (__thiscall* Query)(NiTimeController*);
     return reinterpret_cast<Query>((*reinterpret_cast<void***>(controller))[43])(controller);
 }
-void __fastcall SaveTimeController(NiTimeController* controller, int, NiStream& stream)
+void __fastcall NiTimeController_SaveBinary(NiTimeController* controller, int, NiStream& stream)
 {
     controller->NiObject::SaveBinary(stream);
     NiTimeController* next = controller->m_spNext.m_pObject;
@@ -552,12 +554,12 @@ void __fastcall SaveTimeController(NiTimeController* controller, int, NiStream& 
     stream.SaveLinkID(controller->m_pkTarget);
 }
 
-extern const char* DAT_011f49e4;
+extern const char* NiTimeController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106064 (old: DAT_011f49e4)
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-char* __cdecl NiGetViewerString_00a7d550(const char*, float);
-char* __cdecl NiGetViewerString_00a7d5a0(const char*, void*);
-char* __cdecl BuildAppTimeOrInitString(const char*, int);
+char* __cdecl NiGetViewerString_9(const char*, float);
+char* __cdecl NiGetViewerString_10(const char*, void*);
+char* __cdecl NiTimeController_GetViewerString_2(const char*, int);
 char* __cdecl NiTimeController_GetViewerString(const char*, int);
 char* __cdecl NiGetViewerString(const char*, bool);
 
@@ -577,20 +579,21 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(co
 
 
 // @fnv 0x00a6d830
+// src: XBOX_RETAIL_PDB 0x82c00298
 // pdb: NiTimeController::GetViewerStrings | NiTimeController.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall GetTimeControllerViewerStrings(NiTimeController* controller, int, NiViewerStringsArray* pkViewerStrings)
+void __fastcall NiTimeController_GetViewerStrings(NiTimeController* controller, int, NiViewerStringsArray* pkViewerStrings)
 {
-    pkViewerStrings->Add(NiViewerStrings_NiGetViewerString_Title(DAT_011f49e4));
-    pkViewerStrings->Add(NiGetViewerString_00a7d550("m_fFrequency", controller->m_fFrequency));
-    pkViewerStrings->Add(NiGetViewerString_00a7d550("m_fPhase", controller->m_fPhase));
-    pkViewerStrings->Add(NiGetViewerString_00a7d550("m_fLoKeyTime", controller->m_fLoKeyTime));
-    pkViewerStrings->Add(NiGetViewerString_00a7d550("m_fHiKeyTime", controller->m_fHiKeyTime));
-    pkViewerStrings->Add(NiGetViewerString_00a7d550("m_fStartTime", controller->m_fStartTime));
-    pkViewerStrings->Add(NiGetViewerString_00a7d550("m_fLastTime", controller->m_fLastTime));
-    pkViewerStrings->Add(NiGetViewerString_00a7d5a0("m_pkTarget", controller->m_pkTarget));
+    pkViewerStrings->Add(NiViewerStrings_NiGetViewerString_Title(NiTimeController_ms_RTTI));
+    pkViewerStrings->Add(NiGetViewerString_9("m_fFrequency", controller->m_fFrequency));
+    pkViewerStrings->Add(NiGetViewerString_9("m_fPhase", controller->m_fPhase));
+    pkViewerStrings->Add(NiGetViewerString_9("m_fLoKeyTime", controller->m_fLoKeyTime));
+    pkViewerStrings->Add(NiGetViewerString_9("m_fHiKeyTime", controller->m_fHiKeyTime));
+    pkViewerStrings->Add(NiGetViewerString_9("m_fStartTime", controller->m_fStartTime));
+    pkViewerStrings->Add(NiGetViewerString_9("m_fLastTime", controller->m_fLastTime));
+    pkViewerStrings->Add(NiGetViewerString_10("m_pkTarget", controller->m_pkTarget));
     int iAnimType = controller->m_uiObjectFlags & 1;
-    pkViewerStrings->Add(BuildAppTimeOrInitString("anim type", iAnimType));
+    pkViewerStrings->Add(NiTimeController_GetViewerString_2("anim type", iAnimType));
     int iCycleType = (controller->m_uiObjectFlags >> 1) & 3;
     pkViewerStrings->Add(NiTimeController_GetViewerString("cycle type", iCycleType));
     bool bActive = (controller->m_uiObjectFlags >> 3) & 1;
@@ -655,7 +658,7 @@ struct Card9
     int a7;
     int a8;
 };
-extern "C" Card9 DAT_011a9448;
+extern "C" Card9 NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 
 union Fld
 {
@@ -663,7 +666,7 @@ union Fld
     float f;
 };
 
-class FUN_00a362f0_cls
+class NiBlendAccumTransformInterpolator_AccumArrayItem_View // src: XBOX_RETAIL_PDB 0x82b99c88 (old: FUN_00a362f0_cls)
 {
   public:
     float m_f00;
@@ -684,14 +687,14 @@ class FUN_00a362f0_cls
     Fld m_f3c;
     Fld m_f40;
     Card9 m_aiIndexedValues;
-    void* InitializeFields_00a362f0();
+    void* NiBlendAccumTransformInterpolator_AccumArrayItem_Constructor();
 };
 
-// Initializes all fields of FUN_00a362f0_cls with global constants and returns this.
+// Initializes all fields of NiBlendAccumTransformInterpolator_AccumArrayItem_View with global constants and returns this.
 // @fnv 0x00a362f0
-// src: GUESS 0x00a362f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b99c88
 // pdb: NiBlendAccumTransformInterpolator::AccumArrayItem::AccumArrayItem | NiTransformController.obj | retail, object-file run extension, low
-void* FUN_00a362f0_cls::InitializeFields_00a362f0()
+void* NiBlendAccumTransformInterpolator_AccumArrayItem_View::NiBlendAccumTransformInterpolator_AccumArrayItem_Constructor()
 {
     volatile float* __restrict p = (float*)this;
 
@@ -720,7 +723,7 @@ void* FUN_00a362f0_cls::InitializeFields_00a362f0()
     p[13] = DAT_01015f5c;
     m_f40.f = DAT_01015f5c;
 
-    m_aiIndexedValues = DAT_011a9448;
+    m_aiIndexedValues = NiMatrix3_IDENTITY;
     return this;
 }
 
@@ -729,10 +732,11 @@ void* __cdecl _NiMalloc(unsigned int);
 int __cdecl NiSprintf(char*, unsigned int, const char*, ...);
 // Allocates strlen(pcPrefix)+12 bytes; for eType 0 or 1, formats the prefix with APP_TIME or APP_INIT and returns the buffer.
 // @fnv 0x00a6d120
+// src: XBOX_RETAIL_PDB 0x82bff880
 // pdb: NiTimeController::GetViewerString | NiTimeController.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eType
 // pdb locals: pcString, uiLen
-char* __cdecl BuildAppTimeOrInitString(const char* pcPrefix, int eType)
+char* __cdecl NiTimeController_GetViewerString_2(const char* pcPrefix, int eType)
 {
     unsigned int uiLen = (unsigned int)strlen(pcPrefix) + 12;
     char* pcString = (char*)_NiMalloc(uiLen);
@@ -807,9 +811,10 @@ class CloningProcess
 
 
 // @fnv 0x00a6cfe0
+// src: XBOX_RETAIL_PDB 0x82bff6b8
 // pdb: NiTimeController::NiTimeController | NiTimeController.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to bhkForceController::CopyMembers
-void __fastcall CopyTimeControllerMembers(NiTimeController* controller, int, NiTimeController* pkDest, CloningProcess& kCloning)
+void __fastcall NiTimeController_CopyMembers(NiTimeController* controller, int, NiTimeController* pkDest, CloningProcess& kCloning)
 {
     controller->NiObject::CreateVertexBufferSet(pkDest, kCloning);
     pkDest->m_uiObjectFlags = controller->m_uiObjectFlags;

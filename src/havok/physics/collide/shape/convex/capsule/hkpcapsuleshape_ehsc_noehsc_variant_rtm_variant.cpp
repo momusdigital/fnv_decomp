@@ -8,7 +8,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/capsule/hkpcapsuleshape.cpp
 #include "havok/hkpCapsuleShape.h"
-extern char const* const g_01268970_arg1;
+extern char const* const hkpConvexTransformShapeBaseClass_arg1;
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const* collector, char const* const* cls);
 void __cdecl hkpCapsuleShape_calcContentStatistics(char const* const* arg1, char const* const* arg2);
 int __cdecl FUN_00d22350();
@@ -61,10 +61,10 @@ struct FUN_00d224a0_Data {
 
     void __thiscall FUN_00d224a0(LocalM128* result);
 };
-extern int DAT_010ce25c;
+extern int hkpCapsuleShape_vftable; // src: EXE 0x010ce25c (old: DAT_010ce25c)
 union __declspec(align(16)) AlignedHKVector4 { LocalM128 simd; struct {float x,y,z,w;}; };
 struct FUN_00d22590_Class : hkpCapsuleShape {
-    FUN_00d22590_Class* __thiscall FUN_00d22590(
+    FUN_00d22590_Class* __thiscall hkpCapsuleShape_Constructor(
         const AlignedHKVector4& first, const AlignedHKVector4& second, float radius);
 };
 struct __declspec(align(16)) Point4 {
@@ -81,7 +81,7 @@ struct ClosestLineResult {
 void __cdecl hkLineSegmentUtil_closestPointInfLineInfLine(const Point4& a, const Point4& b,
                             const Point4& c, const Point4& d,
                             ClosestLineResult* out);
-void __cdecl GetClosestLinePoints(const Point4& aLineAStart, const Point4& aLineAEnd, const Point4& aLineBStart, const Point4& aLineBEnd, float* pfDistance, float* pfFractionA, float* pfFractionB, Point4* pointA, Point4* pointB);
+void __cdecl hkpCapsuleShape_closestInfLineSegInfLineSeg(const Point4& aLineAStart, const Point4& aLineAEnd, const Point4& aLineBStart, const Point4& aLineBEnd, float* pfDistance, float* pfFractionA, float* pfFractionB, Point4* pointA, Point4* pointB);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
@@ -260,7 +260,7 @@ struct __declspec(align(16)) S00d22760_LineResult {
     S00d22760_Vec m_kSecondVector;
 };
 int __cdecl hkLineSegmentUtil_closestPointInfLineInfLine(const S00d22760_Vec& A, const S00d22760_Vec& dA, const S00d22760_Vec& B, const S00d22760_Vec& dB, S00d22760_LineResult& result);
-__declspec(noinline) void __cdecl GetClosestLinePoints(const S00d22760_Vec& A, const S00d22760_Vec& dA, const S00d22760_Vec& B, const S00d22760_Vec& dB, float& distSquared, float& t, float& u, S00d22760_Vec& p, S00d22760_Vec& q)
+__declspec(noinline) void __cdecl hkpCapsuleShape_closestInfLineSegInfLineSeg(const S00d22760_Vec& A, const S00d22760_Vec& dA, const S00d22760_Vec& B, const S00d22760_Vec& dB, float& distSquared, float& t, float& u, S00d22760_Vec& p, S00d22760_Vec& q)
 {
     S00d22760_LineResult result;
     hkLineSegmentUtil_closestPointInfLineInfLine(A, dA, B, dB, result);
@@ -289,9 +289,9 @@ void __cdecl hkpCapsuleShape_closestPointLineSeg(const S00d22760_Vec& A, const S
         pt.setAddMul4(B, dB, u);
     }
 }
-S00d22760_Bool __cdecl Object_ProcessAndReturnValue_00cd85c0(float radius, const S00d22760_Input& input, S00d22760_Output& results);
+S00d22760_Bool __cdecl hkpSphereUtil_castRayUtil(float radius, const S00d22760_Input& input, S00d22760_Output& results);
 
-class S00d22760_Capsule : public hkpConvexShape {
+class hkpCapsuleShape_View3 : public hkpConvexShape { // src: XBOX_RETAIL_PDB 0x82a07c60 (old: S00d22760_Capsule)
 public:
     enum { HIT_CAP0 = 0, HIT_CAP1 = 1, HIT_BODY = 2 };
     __forceinline const S00d22760_Vec* GetIndexedVertices() const { return &m_kVertexA; }
@@ -309,7 +309,7 @@ public:
 // pdb: hkpCapsuleShape::castRayImpl | hkpCapsuleShape.obj | retail, string-set bridge, high
 // pdb params: input, results
 // pdb locals: dA, ipT, res, dB, subInput
-__declspec(noinline) S00d22760_Bool S00d22760_Capsule::hkpCapsuleShape_castRayImpl(const S00d22760_Input& input, S00d22760_Output& results) const
+__declspec(noinline) S00d22760_Bool hkpCapsuleShape_View3::hkpCapsuleShape_castRayImpl(const S00d22760_Input& input, S00d22760_Output& results) const
 {
     {
         S00d22760_Stream& mStream = S00d22760_Stream::GetMonitorStream();
@@ -339,7 +339,7 @@ __declspec(noinline) S00d22760_Bool S00d22760_Capsule::hkpCapsuleShape_castRayIm
         float u;
         S00d22760_Vec p;
         S00d22760_Vec q;
-        GetClosestLinePoints(input.m_vFrom, dA, getVertex(0), dB, infInfDistSquared, t, u, p, q);
+        hkpCapsuleShape_closestInfLineSegInfLineSeg(input.m_vFrom, dA, getVertex(0), dB, infInfDistSquared, t, u, p, q);
         if (infInfDistSquared > m_radius * m_radius) {
             goto returnFalse;
         }
@@ -401,7 +401,7 @@ __declspec(noinline) S00d22760_Bool S00d22760_Capsule::hkpCapsuleShape_castRayIm
             const int extra = (ptHeight <= 0.0f) ? HIT_CAP0 : HIT_CAP1;
             subInput.m_vFrom.setSub4(input.m_vFrom, getVertex(extra));
             subInput.m_vTo.setSub4(input.m_vTo, getVertex(extra));
-            if (Object_ProcessAndReturnValue_00cd85c0(m_radius, subInput, results)) {
+            if (hkpSphereUtil_castRayUtil(m_radius, subInput, results)) {
                 results.m_iExtraInfo = extra;
                 return S00d22760_Bool(true);
             }

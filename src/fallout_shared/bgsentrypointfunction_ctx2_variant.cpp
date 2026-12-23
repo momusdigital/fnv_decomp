@@ -119,7 +119,7 @@ void __cdecl BGSEntryPointFunction_AddLeveledListToTargetFunction(void* apPerkOw
     TESContainer tempcont;
     pfunctionData->FUN_00726070()->list.CalculateCurrentFormListForRef(apPerkOwner, &tempcont);
     InventoryChanges* pinventory = InventoryChanges::CreateForReference(ptarget);
-    ListShell* pCurrentElementNext = tempcont.FUN_00717e50();
+    ListShell* pCurrentElementNext = tempcont.FOHUDEffectManager_GetPacker();
     if (pinventory)
     {
         while (pCurrentElementNext && !pCurrentElementNext->FUN_008256d0() && *pCurrentElementNext->FUN_006815c0())

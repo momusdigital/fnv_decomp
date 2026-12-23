@@ -2,7 +2,7 @@
 // src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp
-extern "C" void __cdecl FUN_00d41860(int a, int b, int c, int d);
+extern "C" void __cdecl hkPredGskAgent3_cleanup(int a, int b, int c, int d);
 void __cdecl ForwardToTarget(int a, int b, int c, int d, int unused);
 struct InputObject
 {
@@ -145,7 +145,7 @@ struct FUN_00d41830_table
     FUN_00d41830_entry entries[8];
 };
 int __cdecl FindEntryByKey(int unused, FUN_00d41830_table* table, unsigned short key);
-// FUN_00d41860 (0x00d41860, 67 bytes)
+// hkPredGskAgent3_cleanup (0x00d41860, 67 bytes)
 //
 // The original routine
 //   * hands the record block at b+0x0C to ReleaseAllEntries,
@@ -155,7 +155,7 @@ int __cdecl FindEntryByKey(int unused, FUN_00d41830_table* table, unsigned short
 //   * returns b + that size,
 //   * and finally clears the byte at a+2.
 //
-// The unit file of the pack declares FUN_00d41860 as returning void; with a
+// The unit file of the pack declares hkPredGskAgent3_cleanup as returning void; with a
 // void return the whole size computation is dead code and MSVC 2008 deletes
 // it, so the value is handed back to the caller from a symbol whose name
 // still contains the required tag "FUN_00d41860".

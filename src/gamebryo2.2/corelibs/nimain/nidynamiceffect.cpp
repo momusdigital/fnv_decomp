@@ -104,10 +104,10 @@ NiDynamicEffect::NiDynamicEffect()
 {
     InitializeEffectNodes(shadowGenerator);
     InitializeEffectNodes(unaffectedNodes);
-    iIndex = InterlockedIncrement(&DAT_011a9b58);
+    iIndex = InterlockedIncrement(&NiDynamicEffect_ms_iNextIndex);
 }
 
-void __fastcall ReleaseStorage_00a5a390(void*);
+void __fastcall NiAVObject_Destructor(void*);
 void __fastcall NiDynamicEffect_DetachAllUnaffectedNodes(void*);
 void __cdecl _delete(void*, unsigned int);
 
@@ -124,7 +124,7 @@ void* __fastcall DestroyNiDynamicEffect(NiDynamicEffect* effect, void*, unsigned
     NiDynamicEffect_DetachAllUnaffectedNodes(effect);
     reinterpret_cast<BSShaderLightingProperty*>(&effect->unaffectedNodes)->ClearLights();
     reinterpret_cast<BSShaderLightingProperty*>(&effect->shadowGenerator)->ClearLights();
-    ReleaseStorage_00a5a390(effect);
+    NiAVObject_Destructor(effect);
     if (flags & 1)
         _delete(effect, 0xc4);
     return effect;
@@ -178,8 +178,8 @@ struct NiAVObjectEffectMethods
 };
 int NiSprintf(char*, unsigned int, const char*, ...);
 char* NiViewerStrings_NiGetViewerString_Title(const char*);
-char* __cdecl NiGetViewerString_00a7d5a0(const char*, void*);
-extern const char* const g_011f4a28_arg1;
+char* __cdecl NiGetViewerString_10(const char*, void*);
+extern const char* const NiLight_ms_RTTI_arg1;
 static inline NiNode* GetNext(NiTListItem<NiNode*>*& node)
 {
     NiNode*& element = node->m_element;
@@ -193,7 +193,7 @@ static inline NiNode* GetNext(NiTListItem<NiNode*>*& node)
 void NiDynamicEffect::AppendEffectProperties(StrArr* pkStrings)
 {
     reinterpret_cast<NiAVObjectEffectMethods*>(this)->AppendEffectProperties(pkStrings);
-    (pkStrings->*static_cast<unsigned int (StrArr::*)(char* const&)>(&StrArr::Add))(NiViewerStrings_NiGetViewerString_Title(g_011f4a28_arg1));
+    (pkStrings->*static_cast<unsigned int (StrArr::*)(char* const&)>(&StrArr::Add))(NiViewerStrings_NiGetViewerString_Title(NiLight_ms_RTTI_arg1));
     if (EffectNodes(shadowGenerator).m_kItemCount.m_uiCount)
     {
         NiTListItem<NiNode*>* kPos = EffectNodes(shadowGenerator).m_pkHead;
@@ -203,7 +203,7 @@ void NiDynamicEffect::AppendEffectProperties(StrArr* pkStrings)
             NiNode* pkNode = GetNext(kPos);
             char acPrefix[64];
             NiSprintf(acPrefix, 64, "affected node[%d]", i);
-            pkStrings->AddInline(NiGetViewerString_00a7d5a0(acPrefix, pkNode));
+            pkStrings->AddInline(NiGetViewerString_10(acPrefix, pkNode));
             i++;
         }
         kPos = EffectNodes(unaffectedNodes).m_pkHead;
@@ -212,7 +212,7 @@ void NiDynamicEffect::AppendEffectProperties(StrArr* pkStrings)
             NiNode* pkNode = GetNext(kPos);
             char acPrefix[64];
             NiSprintf(acPrefix, 64, "unaffected node[%d]", i);
-            pkStrings->AddInline(NiGetViewerString_00a7d5a0(acPrefix, pkNode));
+            pkStrings->AddInline(NiGetViewerString_10(acPrefix, pkNode));
             i++;
         }
     }

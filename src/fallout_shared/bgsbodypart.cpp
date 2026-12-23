@@ -107,7 +107,7 @@ BGSBodyPart::BGSBodyPart()
 {
     memset(&Data, 0, 0x54);
     Data.Initialize();
-    InitializeData_005e3d20();
+    InitializeData();
 }
 
 // @fnv 0x005e3d80
@@ -293,9 +293,9 @@ void* __fastcall PART_DATA_PART_DATA(char* pObject)
 
 // Initializes the model and ragdoll model components.
 // @fnv 0x005e3d20
-// src: XBOX_PDB 0x005e3d20
+// src: XBOX_DEBUG_PDB 0x827ab008 (was XBOX_PDB)
 // pdb: BGSBodyPart::InitializeData | BGSBodyPart.obj | debug, object-file gap fill, medium
-void BGSBodyPart::InitializeData_005e3d20()
+void BGSBodyPart::InitializeData()
 {
     ExplosionSpecialDebris.Init();
     PSAModel.Init();
@@ -303,8 +303,9 @@ void BGSBodyPart::InitializeData_005e3d20()
 
 // Frees the model and ragdoll model components.
 // @fnv 0x005e3d50
+// src: XBOX_DEBUG_PDB 0x827ab060
 // pdb: BGSBodyPart::ClearData | BGSBodyPart.obj | debug, call graph, medium
-void __fastcall FreeBodyPartModels(BGSBodyPart* part)
+void __fastcall BGSBodyPart_ClearData(BGSBodyPart* part)
 {
     part->ExplosionSpecialDebris.Free();
     part->PSAModel.Free();
@@ -314,7 +315,7 @@ void __fastcall FreeBodyPartModels(BGSBodyPart* part)
 // pdb: BGSBodyPart::~BGSBodyPart | BGSBodyPart.obj | retail, upstream name already matches, high
 BGSBodyPart::~BGSBodyPart()
 {
-    FreeBodyPartModels(this);
+    BGSBodyPart_ClearData(this);
 }
 
 class PartList;
@@ -343,7 +344,7 @@ class PartSink
     void AddEntry(unsigned int, int);
 };
 
-extern int DAT_011f49d8;
+extern int BSDismemberSkinInstance_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310604c (old: DAT_011f49d8)
 void* __cdecl NiObject_DynamicCast(void*, void*);
 void* __fastcall NiGeometry_GetSkinInstance(void*);
 
@@ -372,7 +373,7 @@ void AddNodeEntries(unsigned int a1, PartNode* pNode)
     {
         void* target = pNode->GetTarget();
         void* base = NiGeometry_GetSkinInstance(target);
-        PartSink* sink2 = (PartSink*)NiObject_DynamicCast(&DAT_011f49d8, base);
+        PartSink* sink2 = (PartSink*)NiObject_DynamicCast(&BSDismemberSkinInstance_ms_RTTI, base);
         if (sink2)
         {
             sink2->AddEntry((unsigned short)a1, 0);
@@ -434,8 +435,8 @@ class TreeNode;
 class NodeList
 {
   public:
-    unsigned int FUN_0043b480();
-    TreeNode* FUN_0043b4a0(unsigned int i);
+    unsigned int NiNode_GetArrayCount();
+    TreeNode* NiNode_GetAt(unsigned int i);
 };
 class KeyName
 {
@@ -458,7 +459,7 @@ class FoundResult
   public:
     void SetEntryStateByKey(unsigned int value, int enabled);
 };
-extern char DAT_011f49d8[];
+extern char BSDismemberSkinInstance_ms_RTTI[]; // src: XBOX_RETAIL_PDB 0x8310604c (old: DAT_011f49d8)
 FoundResult* __cdecl NiObject_DynamicCast(const char*, const char*);
 // Recurses into a tree node's children; for each leaf with a key name, looks up a result by name and applies key and key+200 to it.
 // @fnv 0x005e4890
@@ -473,16 +474,16 @@ void __cdecl BGSBodyPart_UnhideLimb(unsigned int aeLimb, TreeNode* apObj)
     if (apObj->GetChildren())
     {
         NodeList* children = apObj->GetChildren();
-        for (unsigned int i = 0; i < children->FUN_0043b480(); ++i)
+        for (unsigned int i = 0; i < children->NiNode_GetArrayCount(); ++i)
         {
-            BGSBodyPart_UnhideLimb(aeLimb, children->FUN_0043b4a0(i));
+            BGSBodyPart_UnhideLimb(aeLimb, children->NiNode_GetAt(i));
         }
     }
     else if (apObj->GetKeyName())
     {
         KeyName* pKeyName = apObj->GetKeyName();
         const char* pcText = pKeyName->NiGeometry_GetSkinInstance();
-        FoundResult* result = NiObject_DynamicCast(DAT_011f49d8, pcText);
+        FoundResult* result = NiObject_DynamicCast(BSDismemberSkinInstance_ms_RTTI, pcText);
         if (result != 0)
         {
             result->SetEntryStateByKey(static_cast<unsigned short>(aeLimb), 1);

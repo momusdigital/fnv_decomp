@@ -11,19 +11,19 @@ class __declspec(novtable) InvisibilityEffect;
 #include "../../../include/TESForm.h"
 #include "../../../include/ValueModifierEffect.h"
 
-extern int DAT_0107a21c;
+extern int InvisibilityEffect_vftable; // src: EXE 0x0107a21c (old: DAT_0107a21c)
 void* __cdecl FormHeap_Allocate(unsigned int uiSize);
 inline void* InvisibilityEffect::operator new(unsigned int uiSize)
 {
     return FormHeap_Allocate(uiSize);
 }
-// Constructs the object by calling the ValueModifierEffect base constructor and installing the DAT_0107a21c vtable pointer.
+// Constructs the object by calling the ValueModifierEffect base constructor and installing the InvisibilityEffect_vftable vtable pointer.
 // @fnv 0x0080e030
 // pdb: InvisibilityEffect::InvisibilityEffect | InvisibilityEffect.obj | debug, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 InvisibilityEffect::InvisibilityEffect(void* apCaster, void* apSpell, void* apEffect) : ValueModifierEffect(apCaster, apSpell, apEffect)
 {
-    *(int*)this = (int)&DAT_0107a21c;
+    *(int*)this = (int)&InvisibilityEffect_vftable;
 }
 
 extern float DAT_0107a214;
@@ -73,7 +73,7 @@ InvisibilityEffect* InvisibilityEffect::CreateEffect()
 
 struct Target
 {
-    Actor* FUN_00822b40();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 struct Effect
 {
@@ -106,7 +106,7 @@ struct Effect
 // pdb locals: ptargetActor, pprocess
 void Effect::InvisibilityEffect_Start()
 {
-    Actor* actor = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
+    Actor* actor = FUN_0059bb30() ? FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
     ValueModifierEffect_Start();
     if (actor && actor->GetActorValue(static_cast<ActorValue::Index>(unk48)) > 0.0)
     {
@@ -126,9 +126,10 @@ void Effect::InvisibilityEffect_Start()
 
 // Allocates and constructs an InvisibilityEffect from the three given arguments.
 // @fnv 0x0080e4c0
+// src: XBOX_DEBUG_PDB 0x82b27778
 // pdb: InvisibilityEffect::Instantiate | InvisibilityEffect.obj | retail, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-void* __cdecl CreateExtraHealth(void* apArg1, void* apArg2, void* apArg3)
+void* __cdecl InvisibilityEffect_Instantiate(void* apArg1, void* apArg2, void* apArg3)
 {
     return new InvisibilityEffect(apArg1, apArg2, apArg3);
 }
@@ -137,7 +138,7 @@ void* __cdecl CreateExtraHealth(void* apArg1, void* apArg2, void* apArg3)
 
 struct MVHighProcess : HighProcess
 {
-    void SetContentCount(Actor* apActor, int aiUnk);
+    void HighProcess_FadeIn(Actor* apActor, int aiUnk);
 };
 
 struct MVMagicTarget
@@ -249,7 +250,7 @@ extern MVProcessLists g_kMVProcessLists;
 extern const float g_fMVEffectArg;
 bool __cdecl BSShaderManager_IsRefractionEnabled();
 float __cdecl MagicSystem_GetChameleonMaxRefraction();
-float __cdecl GetOriginalRuntimeFloatSetting9();
+float __cdecl MagicSystem_GetChameleonMinRefraction();
 float __cdecl LinearInterpolate(float a1, float a2, float a3, float a4, float a5);
 
 struct MVEffect
@@ -298,7 +299,7 @@ void MVEffect::InvisibilityEffect_Finish()
         {
             HighProcess* pProcess = dynamic_cast<HighProcess*>(pTarget->GetCurrentProcess());
             if (pProcess && static_cast<BaseProcess*>(pProcess)->GetCurrentFadeState() != 4)
-                static_cast<MVHighProcess*>(pProcess)->SetContentCount(pTarget, 0);
+                static_cast<MVHighProcess*>(pProcess)->HighProcess_FadeIn(pTarget, 0);
         }
 
         float m_fElapsedTime = 0.0f;
@@ -306,7 +307,7 @@ void MVEffect::InvisibilityEffect_Finish()
         {
             if (BSShaderManager_IsRefractionEnabled())
             {
-                float fValue = LinearInterpolate(GetOriginalRuntimeFloatSetting9(), MagicSystem_GetChameleonMaxRefraction(), 0.0f, 1.0f,
+                float fValue = LinearInterpolate(MagicSystem_GetChameleonMinRefraction(), MagicSystem_GetChameleonMaxRefraction(), 0.0f, 1.0f,
                                                  1.0f - m_fElapsedTime);
                 pTarget->Unk_E1(1, fValue);
             }

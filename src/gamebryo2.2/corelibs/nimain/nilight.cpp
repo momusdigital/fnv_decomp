@@ -53,28 +53,28 @@ void NiLight::LoadBinary(NiStream& stream)
 // pdb params: pkDest, kCloning
 void NiLight::CopyMemberData(NiLight* clone, CloningProcess& process)
 {
-    NiAVObject::CopyMembers_00a5ac90(clone, process);
+    NiAVObject::NiAVObject_CopyMembers(clone, process);
     clone->pushCount = pushCount;
     clone->revID = revID;
     clone->switchState = switchState;
 }
 
-extern const char* const g_011f4a68_arg1;
+extern const char* const NiDirectionalLight_ms_RTTI_arg1;
 
 // @fnv 0x00a72000
 const NiRTTI* NiLight::GetRTTI() const
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011f4a68_arg1);
+    return reinterpret_cast<const NiRTTI*>(&NiDirectionalLight_ms_RTTI_arg1);
 }
 
-extern int DAT_0109ce4c;
+extern int NiLight_vftable; // src: EXE 0x0109ce4c (old: DAT_0109ce4c)
 void __fastcall DestroyDynamicEffect(NiDynamicEffect*);
 
 // @fnv 0x00a72010
 void NiLight::DestroyMembers()
 {
     typedef void(__thiscall * Fn_t)(NiRenderer*, void*);
-    *(void**)this = (void*)&DAT_0109ce4c;
+    *(void**)this = (void*)&NiLight_vftable;
     NiRenderer* pkRenderer = NiRenderer::ms_pRenderer;
     if (pkRenderer)
         ((Fn_t*)*(void**)pkRenderer)[62](pkRenderer, this);
@@ -97,8 +97,8 @@ bool NiLight::IsEqual(NiObject* pObject) const
     return false;
 }
 
-char* __cdecl _FUN_00a7d330(const char*);
-char* __cdecl NiGetViewerString_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString_9(const char*, float);
 
 // Appends formatted strings for the dimmer, ambient, diffuse and specular properties to pArray, growing it when full.
 // @fnv 0x00a721e0
@@ -110,7 +110,7 @@ void NiLight::AppendEffectProperties(StrArr* pStrings)
 
     NiDynamicEffect::AppendEffectProperties(pStrings);
 
-    pString = _FUN_00a7d330(g_011f4a68_arg1);
+    pString = NiGetViewerString_2(NiDirectionalLight_ms_RTTI_arg1);
     {
         unsigned int nIndex = pStrings->m_usSize;
         unsigned int nCapacity = pStrings->m_usMaxSize;
@@ -122,7 +122,7 @@ void NiLight::AppendEffectProperties(StrArr* pStrings)
         pStrings->SetAt(nIndex, pString);
     }
 
-    pString = NiGetViewerString_00a7d550("m_fDimmer", m_fDimmer);
+    pString = NiGetViewerString_9("m_fDimmer", m_fDimmer);
     {
         unsigned int nIndex = pStrings->m_usSize;
         unsigned int nCapacity = pStrings->m_usMaxSize;
@@ -171,7 +171,7 @@ void NiLight::AppendEffectProperties(StrArr* pStrings)
     }
 }
 
-extern int DAT_0109ce4c;
+extern int NiLight_vftable; // src: EXE 0x0109ce4c (old: DAT_0109ce4c)
 
 // Initializes the base and colors, clears the material pointer, and sets the dimmer and colors to 1.0f.
 // @fnv 0x00a71f60
@@ -231,14 +231,14 @@ void __cdecl NiLight_RegisterStreamables()
 
 void __fastcall DestroyDynamicEffect(NiDynamicEffect*);
 void __cdecl _delete(void*, unsigned int);
-extern int DAT_0109ce4c;
+extern int NiLight_vftable; // src: EXE 0x0109ce4c (old: DAT_0109ce4c)
 
 // Sets the vtable, calls UnkF8 on the renderer when present, destroys the dynamic effect, and optionally frees memory when flag bit 0 is set.
 // @fnv 0x00a72040
 // pdb: NiLight::`scalar deleting destructor' | NiLight.obj | retail, object-file run extension, low
 void* NiLight::Destroy(unsigned int auiFlags)
 {
-    *(void**)this = &DAT_0109ce4c;
+    *(void**)this = &NiLight_vftable;
     typedef void(__thiscall * Fn_t)(NiRenderer*, void*);
     if (NiRenderer::ms_pRenderer)
         ((Fn_t*)*(void**)NiRenderer::ms_pRenderer)[62](NiRenderer::ms_pRenderer, this);

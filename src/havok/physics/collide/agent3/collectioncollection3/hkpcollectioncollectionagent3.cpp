@@ -5,8 +5,8 @@ extern "C" void __cdecl InitAndReturnTail(void*, void*, void*);
 extern "C" void __cdecl hkpCollectionCollectionAgent3_updateFilter(void*, void*, void*);
 extern "C" void __cdecl hkpCollectionCollectionAgent3_calcStatistics(void*, void*, void*);
 extern "C" void __cdecl ForwardCall(void*, void*, void*);
-extern "C" void __cdecl Object__hkAgent1nMachine_WarpTime_Thunk_00d34d80(void*, void*, void*);
-extern "C" void __cdecl process_00d35770(void*, void*, void*);
+extern "C" void __cdecl hkpCollectionCollectionAgent3_warpTime(void*, void*, void*);
+extern "C" void __cdecl hkpCollectionCollectionAgent3_process(void*, void*, void*);
 extern "C" void __cdecl Object_HkAgent1nMachine_Destroy_Thunk(void*, void*, void*);
 
 struct FUN_00d36270_s {
@@ -27,11 +27,11 @@ struct FUN_00d36270_s {
 
 // Initializes the object's vtable and function pointers, clears several pointer fields to zero, and sets m_flag to 1.
 // @fnv 0x00d36270
-// src: GUESS 0x00d36270 (confidence: low)
-void hkpCollectionCollectionAgent3_updateFilter_UpdateState_00d36270(FUN_00d36270_s* self)
+// src: XBOX_RETAIL_PDB 0x82a1ef20
+void hkpCollectionCollectionAgent3_initAgentFunc(FUN_00d36270_s* self)
 {
     self->m_vt = &InitAndReturnTail;
-    self->m_k = &process_00d35770;
+    self->m_k = &hkpCollectionCollectionAgent3_process;
     self->m_iUnknownValue = 0;
     self->m_kPointB = 0;
     self->m_iThirdValue = 0;
@@ -40,7 +40,7 @@ void hkpCollectionCollectionAgent3_updateFilter_UpdateState_00d36270(FUN_00d3627
     self->m_f = &hkpCollectionCollectionAgent3_updateFilter;
     self->m_g = &hkpCollectionCollectionAgent3_calcStatistics;
     self->m_h = &ForwardCall;
-    self->m_i = &Object__hkAgent1nMachine_WarpTime_Thunk_00d34d80;
+    self->m_i = &hkpCollectionCollectionAgent3_warpTime;
     self->m_kPointA = &Object_HkAgent1nMachine_Destroy_Thunk;
     self->m_flag = 1;
 }
@@ -49,8 +49,8 @@ void __cdecl _hkAgent1nMachine_WarpTime(void*, float, float, void*);
 
 // Calls FUN_00da35f0 with b, c, d and e, ignoring a.
 // @fnv 0x00d34d80
-// src: GUESS 0x00d34d80 (confidence: medium)
-void __cdecl Object__hkAgent1nMachine_WarpTime_Thunk_00d34d80(void* apUnused, void* b, float afValue1, float afValue2, void* e)
+// src: XBOX_RETAIL_PDB 0x82a1d910
+void __cdecl hkpCollectionCollectionAgent3_warpTime(void* apUnused, void* b, float afValue1, float afValue2, void* e)
 {
     _hkAgent1nMachine_WarpTime(b, afValue1, afValue2, e);
 }
@@ -90,11 +90,11 @@ struct __declspec(align(16)) D36270Data {
     unsigned char flag1;
     unsigned char flag2;
 };
-void hkpCollectionCollectionAgent3_updateFilter_UpdateState_00d36270(D36270Data*);
+void hkpCollectionCollectionAgent3_initAgentFunc(D36270Data*);
 struct D362Script {
     void hkpCollisionDispatcher_registerAgent3(D36270Data*, int typeA, int typeB);
 };
-extern unsigned char DAT_01268ad5;
+extern unsigned char hkpCollectionCollectionAgent3_g_agentRegistered; // src: XBOX_RETAIL_PDB 0x830ff16d (old: DAT_01268ad5)
 // @fnv 0x00d362c0
 // src: HAVOK_LIB 0x00d362c0
 // pdb: hkpCollectionCollectionAgent3::registerAgent3 | hkpCollectionCollectionAgent3.obj | retail, upstream name already matches, high
@@ -104,14 +104,14 @@ void hkpCollectionCollectionAgent3_registerAgent3(D362Script* dispatcher) {
     D36270Data data;
     data.flag0 = 0; data.flag1 = 0; data.flag2 = 0;
     data.f = 0; data.g = 0; data.h = 0; data.i = 0; data.j = 0;
-    hkpCollectionCollectionAgent3_updateFilter_UpdateState_00d36270(&data);
+    hkpCollectionCollectionAgent3_initAgentFunc(&data);
     dispatcher->hkpCollisionDispatcher_registerAgent3(&data, 8, 8);
     data.flag1 = 1; data.flag2 = 1;
     dispatcher->hkpCollisionDispatcher_registerAgent3(&data, 7, 8);
     dispatcher->hkpCollisionDispatcher_registerAgent3(&data, 8, 7);
     dispatcher->hkpCollisionDispatcher_registerAgent3(&data, 7, 7);
     *(unsigned char*)((char*)dispatcher + 0x1e22) = 1;
-    DAT_01268ad5 = 1;
+    hkpCollectionCollectionAgent3_g_agentRegistered = 1;
 }
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
@@ -208,8 +208,8 @@ LocalM128 _mm_set_ps1(float a);
 }
 
 extern LocalM128 DAT_010ec7f0;
-extern const LocalM128 DAT_011b6d70;  // AABB quantization clip max
-extern LocalM128 DAT_01267e30;
+extern const LocalM128 hkVector4Util_hkAabbUint32MaxVal;  // AABB quantization clip max
+extern LocalM128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 typedef unsigned int hkpShapeKey;
 
@@ -309,7 +309,7 @@ struct SweptTransformSamples
     hkTransformq m_shapeToMotion;
 };
 
-void __cdecl hkMotionStateq_SampleSweptMotionTransforms(const hkMotionStateq* motionState, SweptTransformSamples* out);
+void __cdecl hkAabbUtil_initOffsetAabbInput(const hkMotionStateq* motionState, SweptTransformSamples* out);
 
 struct hkAabbq
 {
@@ -544,7 +544,7 @@ int __cdecl hkCollectionBvTreeAgent3_extractCachedAabbsOrRecalculate(const hkpCd
     {
         const hkpCdBodyq* root = body->getRootCollidable();
         const hkMotionStateq* motion = (const hkMotionStateq*)root->m_pMotionState;
-        hkMotionStateq_SampleSweptMotionTransforms(motion, &samples);
+        hkAabbUtil_initOffsetAabbInput(motion, &samples);
     }
 
     {
@@ -617,20 +617,20 @@ int __cdecl hkCollectionBvTreeAgent3_extractCachedAabbsOrRecalculate(const hkpCd
             }
 
             hkAabbUint32Key* cur = out++;
-            LocalM128 maxVal = DAT_011b6d70;
+            LocalM128 maxVal = hkVector4Util_hkAabbUint32MaxVal;
             numAabbs++;
             const hkVector4q& scale = input->m_kAabbScale;
             const hkVector4q& offsetMin = input->m_kAabbMin;
             const hkVector4q& offsetMax = input->m_kAabbMaximum;
             hkVec4F convertedMin;
-            convertedMin.m_vComponents = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(offsetMin.m_vComponents, boundMinimum.m_vComponents), scale.m_vComponents), maxVal), DAT_01267e30);
+            convertedMin.m_vComponents = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(offsetMin.m_vComponents, boundMinimum.m_vComponents), scale.m_vComponents), maxVal), hkVector4Zero);
             cur->m_kMinimumCorner[0] = fnv_FloatToInt(convertedMin(0));
             cur->m_kMinimumCorner[1] = fnv_FloatToInt(convertedMin(1));
             cur->m_kMinimumCorner[2] = fnv_FloatToInt(convertedMin(2));
             cur->m_uiCollisionShapeKey = fnv_FloatToInt(convertedMin(3));
 
             hkVec4F convertedMax;
-            convertedMax.m_vComponents = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(boundMaximum.m_vComponents, offsetMax.m_vComponents), scale.m_vComponents), maxVal), DAT_01267e30);
+            convertedMax.m_vComponents = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(boundMaximum.m_vComponents, offsetMax.m_vComponents), scale.m_vComponents), maxVal), hkVector4Zero);
             cur->m_kMaximumCorner[0] = fnv_FloatToInt(convertedMax(0));
             cur->m_kMaximumCorner[1] = fnv_FloatToInt(convertedMax(1));
             cur->m_kMaximumCorner[2] = fnv_FloatToInt(convertedMax(2));
@@ -769,17 +769,17 @@ static __forceinline void convertUpperCurrent(const hkVector4q& in, const hkVect
 }
 
 static __forceinline void quantizeAabb(const hkAabbq& aabb, const hkpProcessCollisionInputq* in, hkAabbUint32Key* out) {
- LocalM128 maxVal=DAT_011b6d70;
- convertLowerCurrent(aabb.m_kMinimumCorner,in->m_kAabbMin,in->m_kAabbScale,maxVal,DAT_01267e30,out);
- convertUpperCurrent(aabb.m_kMaximumCorner,in->m_kAabbMaximum,in->m_kAabbScale,maxVal,DAT_01267e30,out->m_kMaximumCorner);
+ LocalM128 maxVal=hkVector4Util_hkAabbUint32MaxVal;
+ convertLowerCurrent(aabb.m_kMinimumCorner,in->m_kAabbMin,in->m_kAabbScale,maxVal,hkVector4Zero,out);
+ convertUpperCurrent(aabb.m_kMaximumCorner,in->m_kAabbMaximum,in->m_kAabbScale,maxVal,hkVector4Zero,out->m_kMaximumCorner);
 }
 
 // @fnv 0x00d34e10
-// src: GUESS 0x00d34e10 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a1d920 (confidence: medium)
 // pdb: hkCollectionBvTreeAgent3_calcAabbs | hkpCollectionCollectionAgent3.obj | retail, object-file run extension, low
 // pdb params: input, container, cdBody, hitList, numHits, aabbsOut
 // pdb locals: useContinuousPhysics, sweepInput, aabb, shapeBuffer
-void __cdecl hkpAgent3ProcessInputq_ProcessEntries_00d34e10(const hkpAgent3ProcessInputq& input, const hkpShapeContainerq* container, const hkpCdBodyq* body,
+void __cdecl hkCollectionBvTreeAgent3_calcAabbs_2(const hkpAgent3ProcessInputq& input, const hkpShapeContainerq* container, const hkpCdBodyq* body,
                           const hkpShapeKey* keys, int numKeys, hkAabbUint32Key* __restrict aabbsOut)
 {
     SweptTransformSamples samples;
@@ -788,7 +788,7 @@ void __cdecl hkpAgent3ProcessInputq_ProcessEntries_00d34e10(const hkpAgent3Proce
     int useContinuous = input.m_pRayCastInput->m_pCollisionQualityInfo->m_iQualityInfoValue10;
     if (useContinuous)
     {
-        hkMotionStateq_SampleSweptMotionTransforms((const hkMotionStateq*)body->getRootCollidable()->m_pMotionState, &samples);
+        hkAabbUtil_initOffsetAabbInput((const hkMotionStateq*)body->getRootCollidable()->m_pMotionState, &samples);
     }
 
     for (int i = 0; i < numKeys; i++)

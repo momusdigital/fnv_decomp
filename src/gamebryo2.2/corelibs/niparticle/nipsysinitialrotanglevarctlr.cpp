@@ -2,17 +2,17 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysinitialrotanglevarctlr.cpp
 
-extern "C" void* g_012026e8;
+extern "C" void* NiPSysInitialRotAngleVarCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091de0 (old: g_012026e8)
 
 // @fnv 0x00c2a080
 // src: COMMUNITY 0x00c2a080
 void* __cdecl NiPSysInitialRotAngleVarCtlr_GetRTTI()
 {
-    return &g_012026e8;
+    return &NiPSysInitialRotAngleVarCtlr_ms_RTTI;
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int uiSize);
-extern "C" char DAT_010beebc;
+extern "C" char NiPSysInitialRotAngleVarCtlr_vftable; // src: EXE 0x010beebc (old: DAT_010beebc)
 
 struct Item
 {
@@ -34,7 +34,7 @@ Item* Creator::CreateItem(int iArg)
     if (pkItem)
     {
         pkItem->FUN_00c32d80();
-        pkItem->m_pkVtbl = &DAT_010beebc;
+        pkItem->m_pkVtbl = &NiPSysInitialRotAngleVarCtlr_vftable;
     }
     else
     {
@@ -71,12 +71,12 @@ typedef NiTArray<char*, NiTMallocInterface<char*> > C2A110StringArray;
 
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
 
-struct C2A110Base
+struct NiPSysModifierFloatCtlr_View // src: XBOX_RETAIL_PDB 0x828920b0 (old: C2A110Base)
 {
     void NiPSysModifierFloatCtlr_GetViewerStrings(C2A110StringArray* pkStrings);
 };
 
-struct C2A110Object : C2A110Base
+struct C2A110Object : NiPSysModifierFloatCtlr_View
 {
     static C2A110RTTI ms_kRTTI;
 
@@ -100,7 +100,7 @@ struct C2A110Object : C2A110Base
 // @fnv 0x00c2a110
 void C2A110Object::AppendRTTIName(C2A110StringArray* pkStrings)
 {
-    C2A110Base::NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
+    NiPSysModifierFloatCtlr_View::NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
     char* pcString = NiViewerStrings_NiGetViewerString_Title(ms_kRTTI.GetName());
     pkStrings->Add(pcString);
 }

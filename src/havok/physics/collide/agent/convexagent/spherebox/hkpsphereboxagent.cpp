@@ -29,11 +29,11 @@ struct Registry
 void hkpSphereBoxAgent_createBoxSphereAgent();
 void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetPenetrations();
 void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetClosestPoints();
-void Object_UpdateFields_00d3ac80();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void CreateD3C380Obj();
 void hkpSphereBoxAgent_staticGetPenetrations();
 void hkpSphereBoxAgent_staticGetClosestPoints();
-void Object_ProcessEntries_00daf8e0();
+void hkpIterativeLinearCastAgent_staticLinearCast();
 // Fills a Conversion with function pointers and flags and registers it twice with the registry, once for 4->1 and once for 1->4.
 // @fnv 0x00d3cef0
 // src: HAVOK_LIB 0x00d3cef0
@@ -46,21 +46,21 @@ void __cdecl hkpSphereBoxAgent_registerAgent(Registry* dispatcher)
     conversion.convert = hkpSphereBoxAgent_createBoxSphereAgent;
     conversion.create = hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetPenetrations;
     conversion.copy = hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetClosestPoints;
-    conversion.destroy = Object_UpdateFields_00d3ac80;
+    conversion.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_6;
     conversion.enabled = true;
     conversion.supported = false;
     dispatcher->AppendRecordAndRegisterAgents(&conversion, 4, 1);
     conversion.convert = CreateD3C380Obj;
     conversion.create = hkpSphereBoxAgent_staticGetPenetrations;
     conversion.copy = hkpSphereBoxAgent_staticGetClosestPoints;
-    conversion.destroy = Object_ProcessEntries_00daf8e0;
+    conversion.destroy = hkpIterativeLinearCastAgent_staticLinearCast;
     conversion.enabled = false;
     conversion.supported = false;
     dispatcher->AppendRecordAndRegisterAgents(&conversion, 1, 4);
 }
 
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 extern void __cdecl hkpSphereBoxAgent_staticGetClosestPoints(void*, void*, int, void*);
 // Builds a hkpSymmetricAgentFlipCollector from DAT_0104da48 and arg4, then calls FUN_00d3cc00 with arg2, arg1, arg3 and the collector.
 // @fnv 0x00d3d040
@@ -73,7 +73,7 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetClosestPoint
     // The original initializes stack storage directly, without collector lifetime calls.
     void* storage[sizeof(hkpSymmetricAgentFlipCollector) / sizeof(void*)];
     hkpSymmetricAgentFlipCollector& local = *(hkpSymmetricAgentFlipCollector*)storage;
-    *(void**)&local = &DAT_010ce7fc;
+    *(void**)&local = &hkpSymmetricAgentFlipCollector_vftable;
     local.m_earlyOutDistance = DAT_0104da48;
     local.m_collector = (void*)collector;
     hkpSphereBoxAgent_staticGetClosestPoints(bodyB, bodyA, input, &local);
@@ -88,7 +88,7 @@ struct S_00d3c3c0_Holder
     virtual void v10();
     virtual void v14(unsigned int idx, int arg);
 };
-struct S_00d3c3c0_Obj
+struct hkpSphereBoxAgent_View2 // src: XBOX_RETAIL_PDB 0x82a244c0 (old: S_00d3c3c0_Obj)
 {
     virtual void v00(int flag);
     int unk04;
@@ -101,7 +101,7 @@ struct S_00d3c3c0_Obj
 // src: HAVOK_SRC 0x00d3c3c0
 // pdb: hkpSphereBoxAgent::cleanup | hkpSphereBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: constraintOwner
-void S_00d3c3c0_Obj::hkpSphereBoxAgent_cleanup(int constraintOwner)
+void hkpSphereBoxAgent_View2::hkpSphereBoxAgent_cleanup(int constraintOwner)
 {
     int idx = unk0c;
     if ((unsigned short)idx != 0xffff)
@@ -154,10 +154,10 @@ class D3CF80CollectorBase
     bool m_bHit;
 };
 
-class D3CF80Collector : public D3CF80CollectorBase
+class hkpSymmetricAgentFlipBodyCollector_View : public D3CF80CollectorBase // src: EXE 0x010ce81c (old: D3CF80Collector)
 {
   public:
-    D3CF80Collector(int iFilter) : m_iFilter(iFilter)
+    hkpSymmetricAgentFlipBodyCollector_View(int iFilter) : m_iFilter(iFilter)
     {}
     virtual void AddCdPoint(const void* pkEvent);
 
@@ -167,7 +167,7 @@ class D3CF80Collector : public D3CF80CollectorBase
 class D3CF80Agent
 {
   public:
-    void ForwardToD3C440(void* pkA, void* pkB, void* pkInput, D3CF80Collector* pkCollector);
+    void ForwardToD3C440(void* pkA, void* pkB, void* pkInput, hkpSymmetricAgentFlipBodyCollector_View* pkCollector);
     void CollectFilteredEvents(void* bodyA, void* bodyB, void* input, int collector);
 };
 
@@ -177,12 +177,12 @@ class D3CF80Agent
 // pdb locals: flip
 void D3CF80Agent::CollectFilteredEvents(void* bodyA, void* bodyB, void* input, int collector)
 {
-    D3CF80Collector kCollector(collector);
+    hkpSymmetricAgentFlipBodyCollector_View kCollector(collector);
     ForwardToD3C440(bodyB, bodyA, input, &kCollector);
 }
 
 extern void __cdecl hkpSphereBoxAgent_staticGetPenetrations(int a, int b, int input, int d);
-extern char DAT_010ce81c[];
+extern char hkpSymmetricAgentFlipBodyCollector_vftable[]; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 
 struct FlipCollectorLocal
 {
@@ -191,7 +191,7 @@ struct FlipCollectorLocal
     int unk08;
 };
 
-// Builds a FlipCollectorLocal from DAT_010ce81c and a4, then calls FUN_00d3c440 with a2, a1, a3 and the local's address.
+// Builds a FlipCollectorLocal from hkpSymmetricAgentFlipBodyCollector_vftable and a4, then calls FUN_00d3c440 with a2, a1, a3 and the local's address.
 // @fnv 0x00d3cfc0
 // src: XBOX_RETAIL_PDB 0x00d3cfc0
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereBoxAgent>::staticGetPenetrations | hkpSphereBoxAgent.obj | retail, object-file gap fill, high
@@ -202,18 +202,18 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetPenetrations
     FlipCollectorLocal local;
     local.unk08 = collector;
     local.unk04 = 0;
-    local.unk00 = DAT_010ce81c;
+    local.unk00 = hkpSymmetricAgentFlipBodyCollector_vftable;
     hkpSphereBoxAgent_staticGetPenetrations(bodyB, bodyA, input, (int)&local);
 }
 
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct CpuObject
 {
     void hkpSphereBoxAgent_getClosestPoints(void*, void*, unsigned int, hkpSymmetricAgentFlipCollector*);
     void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_getClosestPoints(void*, void*, unsigned int, unsigned int);
 };
-// Builds a hkpSymmetricAgentFlipCollector from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first, third and the collector to FUN_00d3c910.
+// Builds a hkpSymmetricAgentFlipCollector from fourth, DAT_0104da48 and hkpSymmetricAgentFlipCollector_vftable, then forwards second, first, third and the collector to FUN_00d3c910.
 // @fnv 0x00d3d000
 // src: XBOX_PDB 0x00d3d000
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereBoxAgent>::getClosestPoints | hkpSphereBoxAgent.obj | retail, vtable slot, high
@@ -225,7 +225,7 @@ void CpuObject::hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_getClosestPoints(v
     hkpSymmetricAgentFlipCollector& callData = *(hkpSymmetricAgentFlipCollector*)storage;
     callData.m_collector = (void*)collector;
     callData.m_earlyOutDistance = DAT_0104da48;
-    *(void**)&callData = &DAT_010ce7fc;
+    *(void**)&callData = &hkpSymmetricAgentFlipCollector_vftable;
     hkpSphereBoxAgent_getClosestPoints(bodyB, bodyA, input, &callData);
 }
 

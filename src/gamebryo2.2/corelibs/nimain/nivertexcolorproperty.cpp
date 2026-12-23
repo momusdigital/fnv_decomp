@@ -8,7 +8,7 @@
 
 
 
-extern int DAT_0109b72c;
+extern int NiVertexColorProperty_vftable; // src: EXE 0x0109b72c (old: DAT_0109b72c)
 
 // Allocates a 0x1c-byte NiProperty, constructs it, sets a short field at offset 0x18 to 8 and installs the vtable, returning the object or null.
 // @fnv 0x00a5f280
@@ -22,7 +22,7 @@ NiProperty* NiVertexColorProperty_CreateObject()
     {
         p->NiProperty::NiProperty();
         p->m_uiObjectFlags = 8;
-        *reinterpret_cast<int*>(p) = reinterpret_cast<int>(&DAT_0109b72c);
+        *reinterpret_cast<int*>(p) = reinterpret_cast<int>(&NiVertexColorProperty_vftable);
         return p;
     }
     return 0;
@@ -54,35 +54,36 @@ bool NiVertexColorProperty::IsVertexColorPropertyEqual(NiObject* pkObject)
     return false;
 }
 
-extern double* _g_011f4430;
-char* __cdecl _FUN_00a7d330(double* value);
-char* __cdecl BuildSourceString(const char* name, unsigned int value);
-char* __cdecl BuildLightingEnumString(const char* pcPrefix, unsigned int eMode);
+extern double* NiVertexColorProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105d00 (old: _g_011f4430)
+char* __cdecl NiGetViewerString_2(double* value);
+char* __cdecl NiVertexColorProperty_GetViewerString(const char* name, unsigned int value);
+char* __cdecl NiVertexColorProperty_GetViewerString_2(const char* pcPrefix, unsigned int eMode);
 
 // For routines absent from the shared declaration, an unused EDX parameter
 // preserves the original member-function ABI while using the shared object layout.
 // @fnv 0x00a5f3a0
+// src: XBOX_RETAIL_PDB 0x82beef48
 // pdb: NiVertexColorProperty::GetViewerStrings | NiVertexColorProperty.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall AppendVertexColorProperties(NiVertexColorProperty* self, void*, StrArr* strings)
+void __fastcall NiVertexColorProperty_GetViewerStrings(NiVertexColorProperty* self, void*, StrArr* strings)
 {
     reinterpret_cast<PropertyRoutines*>(self)->AppendString(strings);
 
-    char* value = _FUN_00a7d330(_g_011f4430);
+    char* value = NiGetViewerString_2(NiVertexColorProperty_ms_RTTI);
     unsigned int index = strings->m_usSize;
     if (index >= strings->m_usMaxSize)
         strings->SetSize(index + strings->m_usGrowBy);
     strings->SetAt(index, value);
 
     unsigned int sourceMode = (self->m_uiObjectFlags >> 4) & 3;
-    value = BuildSourceString("Source Mode", sourceMode);
+    value = NiVertexColorProperty_GetViewerString("Source Mode", sourceMode);
     index = strings->m_usSize;
     if (index >= strings->m_usMaxSize)
         strings->SetSize(index + strings->m_usGrowBy);
     strings->SetAt(index, value);
 
     unsigned int lightingMode = (self->m_uiObjectFlags >> 3) & 1;
-    value = BuildLightingEnumString("Lighting Mode", lightingMode);
+    value = NiVertexColorProperty_GetViewerString_2("Lighting Mode", lightingMode);
     index = strings->m_usSize;
     if (index >= strings->m_usMaxSize)
         strings->SetSize(index + strings->m_usGrowBy);
@@ -93,11 +94,12 @@ void* __cdecl Object_DispatchCommandFour(unsigned int size);
 void __stdcall CreateVertexBufferSet(void* self, unsigned int arg);
 
 // @fnv 0x00a5f210
+// src: XBOX_RETAIL_PDB 0x82beed58
 // pdb: NiVertexColorProperty::CreateClone | NiVertexColorProperty.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiVertexColorProperty::CopyMembers
 // pdb params: kCloning
 // pdb locals: pkObject
-void* __fastcall CloneVertexColorProperty(NiVertexColorProperty* self, void*, unsigned int a1)
+void* __fastcall NiVertexColorProperty_CreateClone(NiVertexColorProperty* self, void*, unsigned int a1)
 {
     if (self->m_spControllers != 0)
     {
@@ -105,7 +107,7 @@ void* __fastcall CloneVertexColorProperty(NiVertexColorProperty* self, void*, un
         if (p)
         {
             p->NiProperty::NiProperty();
-            *reinterpret_cast<int*>(p) = reinterpret_cast<int>(&DAT_0109b72c);
+            *reinterpret_cast<int*>(p) = reinterpret_cast<int>(&NiVertexColorProperty_vftable);
             p->m_uiObjectFlags = 8;
         }
         else
@@ -126,27 +128,28 @@ void* __fastcall CloneVertexColorProperty(NiVertexColorProperty* self, void*, un
 extern "C" unsigned int __cdecl strlen(const char* s);
 
 void* __cdecl NiMalloc(unsigned int size);
-int __cdecl FUN_00a305b0(char* buffer, unsigned int size, const char* format, ...);
+int __cdecl NiSprintf_2(char* buffer, unsigned int size, const char* format, ...);
 
 // Allocates a buffer and formats name with a lighting enum value (LIGHTING_E, LIGHTING_E_A_D, or UNKNOWN) into it, returning the buffer.
 // @fnv 0x00a5f160
+// src: XBOX_RETAIL_PDB 0x82beecb8
 // pdb: NiVertexColorProperty::GetViewerString | NiVertexColorProperty.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eMode
 // pdb locals: pcString, uiLen
-char* __cdecl BuildLightingEnumString(const char* pcPrefix, unsigned int eMode)
+char* __cdecl NiVertexColorProperty_GetViewerString_2(const char* pcPrefix, unsigned int eMode)
 {
     unsigned int size = strlen(pcPrefix) + 0x1a;
     char* buffer = (char*)NiMalloc(size);
     switch (eMode)
     {
     case 0:
-        FUN_00a305b0(buffer, size, "%s = LIGHTING_E", pcPrefix);
+        NiSprintf_2(buffer, size, "%s = LIGHTING_E", pcPrefix);
         break;
     case 1:
-        FUN_00a305b0(buffer, size, "%s = LIGHTING_E_A_D", pcPrefix);
+        NiSprintf_2(buffer, size, "%s = LIGHTING_E_A_D", pcPrefix);
         break;
     default:
-        FUN_00a305b0(buffer, size, "%s = UNKNOWN!!!", pcPrefix);
+        NiSprintf_2(buffer, size, "%s = UNKNOWN!!!", pcPrefix);
         break;
     }
     return buffer;
@@ -157,10 +160,11 @@ int _NiSprintf(char*, unsigned int, const char*, ...);
 
 // Allocates a string of uiLen + 0x1a bytes and formats pcPrefix with a source name selected by eMode into it, returning the string.
 // @fnv 0x00a5f0d0
+// src: XBOX_RETAIL_PDB 0x82beebf8
 // pdb: NiVertexColorProperty::GetViewerString | NiVertexColorProperty.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eMode
 // pdb locals: pcString, uiLen
-char* BuildSourceString(const char* pcPrefix, int eMode)
+char* NiVertexColorProperty_GetViewerString(const char* pcPrefix, int eMode)
 {
     char* pcString;
     unsigned int uiLen = strlen(pcPrefix);

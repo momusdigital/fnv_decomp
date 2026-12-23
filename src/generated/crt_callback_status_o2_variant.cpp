@@ -6963,10 +6963,10 @@ int __cdecl NiBezPosKey_RegisterLoader()
 
 void __cdecl AllocateTempArray();
 void __cdecl NiStepPosKey_DeleteArray();
-void __cdecl Runtime_UpdateState_00a2a7b0();
+void __cdecl NiLinFloatKey_Copy();
 void __cdecl CreateVertexRecords();
 void __cdecl Runtime_ApplyAnimationsToTarget();
-void __cdecl NiLinPosKey_Interpolate_RegisterKeyTableHandlers(int, int);
+void __cdecl NiLinPosKey_RegisterSupportedFunctions(int, int);
 extern unsigned char DAT_011f3693;
 extern unsigned char DAT_011f375f;
 extern int DAT_011f38bc;
@@ -6985,11 +6985,11 @@ int __cdecl NiLinPosKey_RegisterLoader()
     DAT_011f3693 = 1;
     DAT_011f3dcc = (int)CreateVertexRecords;
     DAT_011f3a6c = (int)Runtime_ApplyAnimationsToTarget;
-    DAT_011f39dc = (int)Runtime_UpdateState_00a2a7b0;
+    DAT_011f39dc = (int)NiLinFloatKey_Copy;
     DAT_011f394c = (int)AllocateTempArray;
     DAT_011f38bc = (int)NiStepPosKey_DeleteArray;
     DAT_011f375f = 0x10;
-    NiLinPosKey_Interpolate_RegisterKeyTableHandlers(1, 1);
+    NiLinPosKey_RegisterSupportedFunctions(1, 1);
     return 1;
 }
 
@@ -7054,9 +7054,9 @@ void __cdecl FUN_00a28cb0_Fn6();
 void __cdecl FUN_00a28cb0_Fn0();
 
 // @fnv 0x00a28cb0
-// src: GUESS 0x00a28cb0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b88428
 // pdb: NiRotKey::RegisterLoader | NiRotKey.obj | retail, object-file run extension, low
-int __cdecl CrtCallbackStatus_UpdateState_00a28cb0()
+int __cdecl NiRotKey_RegisterLoader()
 {
     if (FUN_00a28cb0_bRegistered)
         return 0;
@@ -7152,8 +7152,8 @@ void Object_DoNothing();
 void Object_InsertBezierFloatKey();
 
 // @fnv 0x00a273a0
-// src: GUESS 0x00a273a0 (confidence: low)
-int __cdecl Object_ComputeValue_00a273a0()
+// src: XBOX_RETAIL_PDB 0x82b86cc8
+int __cdecl NiBezFloatKey_RegisterLoader()
 {
     if (DAT_011f3655 != 0)
     {
@@ -7190,7 +7190,7 @@ void Callback3();
 void Callback4();
 void Callback5();
 
-void __cdecl Object_SetKeyFunctionTable(int, int);
+void __cdecl NiPosKey_RegisterSupportedFunctions(int, int);
 
 // @fnv 0x00a27b00
 // src: GAMEBRYO_LIB 0x00a27b00
@@ -7206,7 +7206,7 @@ int NiPosKey_RegisterLoader()
     DAT_011f3948 = (void*)Callback4;
     DAT_011f38b8 = (void*)Callback5;
     DAT_011f375e = 0x10;
-    Object_SetKeyFunctionTable(1, 0);
+    NiPosKey_RegisterSupportedFunctions(1, 0);
     return 1;
 }
 
@@ -7248,15 +7248,15 @@ int NiBoolKey_RegisterLoader()
     return 1;
 }
 
-void __cdecl Object_ProcessEntries_00a2abc0();
-void __cdecl Runtime_ProcessEntries_00a2d690();
+void __cdecl NiLinRotKey_CreateFromStream();
+void __cdecl NiStepRotKey_SaveToStream();
 void __cdecl Runtime_CopyFloatAndTail();
-void __cdecl Object_GetIndexedValue_00a2ab40();
+void __cdecl NiLinRotKey_CreateArray();
 void __cdecl NiStepPosKey_DeleteArray();
-void __cdecl Runtime_ForwardCall_00a2ab90();
+void __cdecl NiLinRotKey_Interpolate();
 void __cdecl Object_ForwardCall_00a2d680();
 void __cdecl NiRotKey_FillDerivedVals_Thunk();
-void __cdecl NiRotKey_FillDerivedVals_AllocateStorage_00a2ac30();
+void __cdecl NiLinRotKey_Insert();
 
 typedef void(__cdecl* A2AD80Callback)();
 
@@ -7276,8 +7276,8 @@ extern A2AD80Callback g_A2AD80Callback11;
 extern unsigned char g_A2AD80Flags;
 
 // @fnv 0x00a2ad80
-// src: GUESS 0x00a2ad80 (confidence: low)
-int __cdecl Object_ComputeValue_00a2ad80()
+// src: XBOX_RETAIL_PDB 0x82b8b260
+int __cdecl NiLinRotKey_RegisterLoader()
 {
     if (g_A2AD80Initialized)
         return 0;
@@ -7285,16 +7285,16 @@ int __cdecl Object_ComputeValue_00a2ad80()
     g_A2AD80Callback0 = 0;
     g_A2AD80Callback1 = 0;
     g_A2AD80Callback2 = 0;
-    g_A2AD80Callback3 = Object_ProcessEntries_00a2abc0;
-    g_A2AD80Callback4 = Runtime_ProcessEntries_00a2d690;
+    g_A2AD80Callback3 = NiLinRotKey_CreateFromStream;
+    g_A2AD80Callback4 = NiStepRotKey_SaveToStream;
     g_A2AD80Callback5 = Runtime_CopyFloatAndTail;
-    g_A2AD80Callback6 = Object_GetIndexedValue_00a2ab40;
+    g_A2AD80Callback6 = NiLinRotKey_CreateArray;
     g_A2AD80Callback7 = NiStepPosKey_DeleteArray;
     g_A2AD80Flags = 0x14;
-    g_A2AD80Callback8 = Runtime_ForwardCall_00a2ab90;
+    g_A2AD80Callback8 = NiLinRotKey_Interpolate;
     g_A2AD80Callback9 = Object_ForwardCall_00a2d680;
     g_A2AD80Callback10 = NiRotKey_FillDerivedVals_Thunk;
-    g_A2AD80Callback11 = NiRotKey_FillDerivedVals_AllocateStorage_00a2ac30;
+    g_A2AD80Callback11 = NiLinRotKey_Insert;
     return 1;
 }
 
@@ -7326,10 +7326,10 @@ void __cdecl NiTCBRotKey_FillDerivedVals();
 void __cdecl NiTCBRotKey_Insert();
 
 // @fnv 0x00a2c4c0
-// src: GUESS 0x00a2c4c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b8cfe8
 // pdb: NiTCBRotKey::RegisterLoader | NiTCBRotKey.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiTCBRotKey::SaveBinary
-int __cdecl Object_ComputeValue_00a2c4c0()
+int __cdecl NiTCBRotKey_RegisterLoader()
 {
     if (DAT_011f3696 != 0)
         return 0;
@@ -7368,18 +7368,18 @@ extern void* DAT_011f381c;
 void __cdecl AllocateKeyframeElements();
 void __cdecl NiTCBFloatKey_SaveToStream();
 void __cdecl CopyFloat7();
-void __cdecl AllocateElem28Array();
+void __cdecl NiTCBFloatKey_CreateArray();
 void __cdecl NiStepPosKey_DeleteArray();
 void __cdecl NiTCBFloatKey_Interpolate();
 void __cdecl Runtime_AreRecordsAndFloatFieldsEqual();
 void __cdecl NiTCBFloatKey_FillDerivedVals();
-void __cdecl NiTCBFloatKey_FillDerivedVals_AllocateStorage_00a2c890();
+void __cdecl NiTCBFloatKey_Insert();
 
 // @fnv 0x00a2cb80
-// src: GUESS 0x00a2cb80 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b8db28
 // pdb: NiTCBFloatKey::RegisterLoader | NiTCBFloatKey.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiTCBFloatKey::SaveBinary
-int __cdecl Object_ComputeValue_00a2cb80()
+int __cdecl NiTCBFloatKey_RegisterLoader()
 {
     if (DAT_011f3697 != 0)
     {
@@ -7392,13 +7392,13 @@ int __cdecl Object_ComputeValue_00a2cb80()
     DAT_011f3dbc = (void*)AllocateKeyframeElements;
     DAT_011f3a5c = (void*)NiTCBFloatKey_SaveToStream;
     DAT_011f39cc = (void*)CopyFloat7;
-    DAT_011f393c = (void*)AllocateElem28Array;
+    DAT_011f393c = (void*)NiTCBFloatKey_CreateArray;
     DAT_011f38ac = (void*)NiStepPosKey_DeleteArray;
     DAT_011f375b = 0x1c;
     DAT_011f3c9c = (void*)NiTCBFloatKey_Interpolate;
     DAT_011f3aec = (void*)Runtime_AreRecordsAndFloatFieldsEqual;
     DAT_011f378c = (void*)NiTCBFloatKey_FillDerivedVals;
-    DAT_011f381c = (void*)NiTCBFloatKey_FillDerivedVals_AllocateStorage_00a2c890;
+    DAT_011f381c = (void*)NiTCBFloatKey_Insert;
     return 1;
 }
 
@@ -7416,7 +7416,7 @@ extern void* DAT_011f3d1c;
 extern void* DAT_011f3b6c;
 extern void* DAT_011f380c;
 extern void* DAT_011f389c;
-void __cdecl NiStream_ProcessEntries_00a2cdc0();
+void __cdecl NiStepBoolKey_CreateFromStream();
 void __cdecl Object_WriteEnabledFlags();
 void __cdecl NiStepBoolKey_Copy();
 void __cdecl AllocateArr8Array();
@@ -7424,11 +7424,11 @@ void __cdecl NiStepPosKey_DeleteArray();
 void __cdecl SelectByteByThreshold();
 void __cdecl NiBoolKey_Equal_ForwardCall_00a2cc30();
 void __cdecl Object_DoNothing();
-void __cdecl Runtime_AllocateStorage_00a2ccd0();
+void __cdecl NiStepBoolKey_Insert();
 
 // @fnv 0x00a2ce20
-// src: GUESS 0x00a2ce20 (confidence: low)
-int __cdecl Object_ComputeValue_00a2ce20()
+// src: XBOX_RETAIL_PDB 0x82b8def0
+int __cdecl NiStepBoolKey_RegisterLoader()
 {
     if (DAT_011f3698 != 0)
     {
@@ -7438,7 +7438,7 @@ int __cdecl Object_ComputeValue_00a2ce20()
     DAT_011f3dac = 0;
     DAT_011f3c8c = 0;
     DAT_011f3bfc = 0;
-    DAT_011f3e3c = (void*)NiStream_ProcessEntries_00a2cdc0;
+    DAT_011f3e3c = (void*)NiStepBoolKey_CreateFromStream;
     DAT_011f3adc = (void*)Object_WriteEnabledFlags;
     DAT_011f3a4c = (void*)NiStepBoolKey_Copy;
     DAT_011f39bc = (void*)AllocateArr8Array;
@@ -7447,7 +7447,7 @@ int __cdecl Object_ComputeValue_00a2ce20()
     DAT_011f3d1c = (void*)SelectByteByThreshold;
     DAT_011f3b6c = (void*)NiBoolKey_Equal_ForwardCall_00a2cc30;
     DAT_011f380c = (void*)Object_DoNothing;
-    DAT_011f389c = (void*)Runtime_AllocateStorage_00a2ccd0;
+    DAT_011f389c = (void*)NiStepBoolKey_Insert;
     return 1;
 }
 
@@ -7469,17 +7469,17 @@ extern RuntimeCallbackFn DAT_011f3b3c;
 extern RuntimeCallbackFn DAT_011f386c;
 
 void __cdecl Object_ProcessEntries_00a2cf60();
-void __cdecl Runtime_ProcessEntries_00a2cfd0();
+void __cdecl NiStepColorKey_SaveToStream();
 void __cdecl Runtime_CopyFloatAndTail();
 void __cdecl Runtime_AllocateStorage_00a2ced0();
 void __cdecl NiStepPosKey_DeleteArray();
 void __cdecl SelectPayloadByThreshold();
 void __cdecl Object_CompareHelpers_Thunk();
-void __cdecl Object_ProcessAndReturnValue_00a2d000();
+void __cdecl NiStepColorKey_Insert();
 
 // @fnv 0x00a2d140
-// src: GUESS 0x00a2d140 (confidence: low)
-int Object_ComputeValue_00a2d140()
+// src: XBOX_RETAIL_PDB 0x82b8e258
+int NiStepColorKey_RegisterLoader()
 {
     if (DAT_011f3699 != 0)
         return 0;
@@ -7489,14 +7489,14 @@ int Object_ComputeValue_00a2d140()
     DAT_011f3bcc = 0;
     DAT_011f37dc = 0;
     *(RuntimeCallbackFn volatile*)&DAT_011f3e0c = Object_ProcessEntries_00a2cf60;
-    DAT_011f3aac = Runtime_ProcessEntries_00a2cfd0;
+    DAT_011f3aac = NiStepColorKey_SaveToStream;
     DAT_011f3a1c = Runtime_CopyFloatAndTail;
     DAT_011f398c = Runtime_AllocateStorage_00a2ced0;
     DAT_011f38fc = NiStepPosKey_DeleteArray;
     DAT_011f376f = 0x14;
     DAT_011f3cec = SelectPayloadByThreshold;
     DAT_011f3b3c = Object_CompareHelpers_Thunk;
-    DAT_011f386c = Object_ProcessAndReturnValue_00a2d000;
+    DAT_011f386c = NiStepColorKey_Insert;
     return 1;
 }
 
@@ -7515,19 +7515,19 @@ extern void* DAT_011f3b24;
 extern void* DAT_011f37c4;
 extern void* DAT_011f3854;
 
-void __cdecl Object_ProcessEntries_00a2abc0();
-void __cdecl Runtime_ProcessEntries_00a2d690();
+void __cdecl NiLinRotKey_CreateFromStream();
+void __cdecl NiStepRotKey_SaveToStream();
 void __cdecl Runtime_CopyFloatAndTail();
-void __cdecl Object_GetIndexedValue_00a2ab40();
+void __cdecl NiLinRotKey_CreateArray();
 void __cdecl SelectPayloadByThreshold();
 void __cdecl Object_ForwardCall_00a2d680();
 void __cdecl NiRotKey_FillDerivedVals_Thunk();
-void __cdecl Object_ProcessAndReturnValue_00a2d6c0();
+void __cdecl NiStepRotKey_Insert();
 
 // @fnv 0x00a2d810
-// src: GUESS 0x00a2d810 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b8ee48
 // pdb: NiAnimationSDM::NiAnimationSDM | NiAnimationSDM.obj | debug, object-file run extension, low
-int __cdecl NiStepPosKey_DeleteArray_UpdateState_00a2d810()
+int __cdecl NiStepRotKey_RegisterLoader()
 {
     if (DAT_011f369c != 0)
     {
@@ -7537,16 +7537,16 @@ int __cdecl NiStepPosKey_DeleteArray_UpdateState_00a2d810()
     DAT_011f3d64 = 0;
     DAT_011f3c44 = 0;
     DAT_011f3bb4 = 0;
-    DAT_011f3df4 = (void*)Object_ProcessEntries_00a2abc0;
-    DAT_011f3a94 = (void*)Runtime_ProcessEntries_00a2d690;
+    DAT_011f3df4 = (void*)NiLinRotKey_CreateFromStream;
+    DAT_011f3a94 = (void*)NiStepRotKey_SaveToStream;
     DAT_011f3a04 = (void*)Runtime_CopyFloatAndTail;
-    DAT_011f3974 = (void*)Object_GetIndexedValue_00a2ab40;
+    DAT_011f3974 = (void*)NiLinRotKey_CreateArray;
     DAT_011f38e4 = (void*)NiStepPosKey_DeleteArray;
     DAT_011f3769 = 0x14;
     DAT_011f3cd4 = (void*)SelectPayloadByThreshold;
     DAT_011f3b24 = (void*)Object_ForwardCall_00a2d680;
     DAT_011f37c4 = (void*)NiRotKey_FillDerivedVals_Thunk;
-    DAT_011f3854 = (void*)Object_ProcessAndReturnValue_00a2d6c0;
+    DAT_011f3854 = (void*)NiStepRotKey_Insert;
     return 1;
 }
 
@@ -7578,8 +7578,8 @@ void __cdecl Object_DoNothing();
 void __cdecl InsertKeyPair();
 
 // @fnv 0x00a2d360
-// src: GUESS 0x00a2d360 (confidence: low)
-int __cdecl Object_ComputeValue_00a2d360()
+// src: XBOX_RETAIL_PDB 0x82b8e600
+int __cdecl NiStepFloatKey_RegisterLoader()
 {
     if (DAT_011f369a)
         return 0;
@@ -7632,8 +7632,8 @@ extern int* CopyGlobalsToBuffer(int, int, int, int*);
 extern bool CompareHelpers(const Helper*, const Helper*);
 
 // @fnv 0x00a299f0
-// src: GUESS 0x00a299f0 (confidence: low)
-int CrtCallbackStatus_FillMemory_00a299f0()
+// src: XBOX_RETAIL_PDB 0x82b895d0
+int NiColorKey_RegisterLoader()
 {
     if (DAT_011f367f != 0)
         return 0;
@@ -7662,7 +7662,7 @@ extern void NiEulerRotKey_SaveToStream();
 extern void NiEulerRotKey_Copy();
 extern void NiEulerRotKey_CreateArray();
 extern void NiStepPosKey_DeleteArray();
-extern void Runtime_ProcessEntries_00a29b10();
+extern void NiEulerRotKey_Interpolate();
 extern void NiEulerRotKey_Equal();
 extern void NiEulerRotKey_FillDerivedVals();
 extern void NiEulerRotKey_Insert();
@@ -7676,10 +7676,10 @@ extern void (*DAT_011f3b20)();
 extern void (*DAT_011f37c0)();
 extern void (*DAT_011f3850)();
 // @fnv 0x00a2a110
-// src: GUESS 0x00a2a110 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b8a0f0
 // pdb: NiEulerRotKey::RegisterLoader | NiEulerRotKey.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiEulerRotKey::SaveBinary
-int __cdecl NiEulerRotKey_SaveToStream_FillMemory_00a2a110()
+int __cdecl NiEulerRotKey_RegisterLoader()
 {
     if (DAT_011f3690)
         return 0;
@@ -7693,7 +7693,7 @@ int __cdecl NiEulerRotKey_SaveToStream_FillMemory_00a2a110()
     DAT_011f3970 = &NiEulerRotKey_CreateArray;
     DAT_011f38e0 = &NiStepPosKey_DeleteArray;
     DAT_011f3768 = 0x48;
-    DAT_011f3cd0 = &Runtime_ProcessEntries_00a29b10;
+    DAT_011f3cd0 = &NiEulerRotKey_Interpolate;
     DAT_011f3b20 = &NiEulerRotKey_Equal;
     DAT_011f37c0 = &NiEulerRotKey_FillDerivedVals;
     DAT_011f3850 = &NiEulerRotKey_Insert;
@@ -7711,17 +7711,17 @@ extern void (*volatile DAT_011f38ec)();
 extern void (*volatile DAT_011f3cdc)();
 extern void (*volatile DAT_011f3b2c)();
 extern void (*volatile DAT_011f385c)();
-void Object_ProcessEntries_00a2a320();
-void Runtime_ProcessEntries_00a2cfd0();
+void NiLinColorKey_CreateFromStream();
+void NiStepColorKey_SaveToStream();
 void Runtime_CopyFloatAndTail();
-void NiColorKey_K_AllocateStorage_00a2a1b0();
+void NiLinColorKey_CreateArray();
 void NiStepPosKey_DeleteArray();
 void InterpolateQuaternion();
 void Object_CompareHelpers_Thunk();
-void Runtime_AllocateStorage_00a2a390();
+void NiLinColorKey_Insert();
 // @fnv 0x00a2a4d0
-// src: GUESS 0x00a2a4d0 (confidence: low)
-int __cdecl NiStepPosKey_DeleteArray_FillMemory_00a2a4d0()
+// src: XBOX_RETAIL_PDB 0x82b8a5f0
+int __cdecl NiLinColorKey_RegisterLoader()
 {
     if (DAT_011f3691 != 0)
         return 0;
@@ -7730,15 +7730,15 @@ int __cdecl NiStepPosKey_DeleteArray_FillMemory_00a2a4d0()
     DAT_011f3bbc = 0;
     DAT_011f37cc = 0;
     memset(&DAT_011f3691, 1, 1);
-    DAT_011f3dfc = &Object_ProcessEntries_00a2a320;
-    DAT_011f3a9c = &Runtime_ProcessEntries_00a2cfd0;
+    DAT_011f3dfc = &NiLinColorKey_CreateFromStream;
+    DAT_011f3a9c = &NiStepColorKey_SaveToStream;
     DAT_011f3a0c = &Runtime_CopyFloatAndTail;
-    DAT_011f397c = &NiColorKey_K_AllocateStorage_00a2a1b0;
+    DAT_011f397c = &NiLinColorKey_CreateArray;
     DAT_011f38ec = &NiStepPosKey_DeleteArray;
     DAT_011f376b = 0x14;
     DAT_011f3cdc = &InterpolateQuaternion;
     DAT_011f3b2c = &Object_CompareHelpers_Thunk;
-    DAT_011f385c = &Runtime_AllocateStorage_00a2a390;
+    DAT_011f385c = &NiLinColorKey_Insert;
     return 1;
 }
 
@@ -7752,7 +7752,7 @@ void AllocateArr8Array();
 void NiLinFloatKey_Interpolate();
 void Runtime_AreRecordsEqual_Thunk();
 void Object_DoNothing();
-void Object_ConstructObject_00a2a620();
+void NiLinFloatKey_Insert();
 extern void (*DAT_011f3db4)();
 extern void (*DAT_011f3a54)();
 extern void (*DAT_011f39c4)();
@@ -7763,8 +7763,8 @@ extern void (*DAT_011f3ae4)();
 extern void (*DAT_011f3784)();
 extern void (*DAT_011f3814)();
 // @fnv 0x00a2a720
-// src: GUESS 0x00a2a720 (confidence: low)
-int Object_ProcessAndReturnValue_00a2a720()
+// src: XBOX_RETAIL_PDB 0x82b8a9f8
+int NiLinFloatKey_RegisterLoader()
 {
     if (DAT_011f3692)
         return 0;
@@ -7781,7 +7781,7 @@ int Object_ProcessAndReturnValue_00a2a720()
     DAT_011f3c94 = NiLinFloatKey_Interpolate;
     DAT_011f3ae4 = Runtime_AreRecordsEqual_Thunk;
     DAT_011f3784 = Object_DoNothing;
-    DAT_011f3814 = Object_ConstructObject_00a2a620;
+    DAT_011f3814 = NiLinFloatKey_Insert;
     return 1;
 }
 

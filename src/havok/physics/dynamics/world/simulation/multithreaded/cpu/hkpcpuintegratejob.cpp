@@ -292,15 +292,15 @@ struct IndexPair { unsigned long key,value; };
 class EntityIndexMap {
     IndexPair* data;
     int count,mask;
-    void FUN_00cb1830(void*,int) throw();
+    void hkMapBase_Constructor_2(void*,int) throw();
     int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(TaskAllocator*,unsigned long,unsigned long) throw();
     unsigned long FUN_00cb1930(unsigned long,unsigned long) const throw();
-    void FUN_00cb1a90(TaskAllocator*) throw();
+    void hkMapBase_clearAndDeallocate(TaskAllocator*) throw();
     void Object_DoNothing() throw();
     void growMap(TaskAllocator*,int) throw();
 public:
-    EntityIndexMap(void* ptr,int bytes) { FUN_00cb1830(ptr,bytes); }
-    void closeMap() { FUN_00cb1a90(TaskMemory::GetMonitorStream().heap); Object_DoNothing(); }
+    EntityIndexMap(void* ptr,int bytes) { hkMapBase_Constructor_2(ptr,bytes); }
+    void closeMap() { hkMapBase_clearAndDeallocate(TaskMemory::GetMonitorStream().heap); Object_DoNothing(); }
     void insert(unsigned long key,unsigned long val) { hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(TaskMemory::GetMonitorStream().heap,key,val); }
     unsigned long FindValueForKey(unsigned long key,unsigned long value) const { return FUN_00cb1930(key,value); }
 };
@@ -964,7 +964,7 @@ struct __declspec(align(16)) QueueStorage : JobQueueEntry {
 };
 
 struct Queue {
-    int __thiscall FUN_00d05190(JobQueueEntry& cmd, int waitMode);
+    int __thiscall hkJobQueue_getNextJob(JobQueueEntry& cmd, int waitMode);
     void __thiscall hkJobQueue_addJob(JobQueueEntry& job, int priority);
     void __thiscall hkJobQueue_finishJob(const JobQueueEntry* oldJob, int flag);
     void* __thiscall hkJobQueue_lockQueue(void* dynamicDataStorage);
@@ -1192,11 +1192,11 @@ struct AccumulatorsPacket : DynamicsPacket {
     unsigned short numEntities;
 };
 
-extern int __cdecl hkMemoryRouter_UpdateState_00d889f0(SceneIsland& island);
+extern int __cdecl hkpConstraintSolverSetup_calcBufferSize(SceneIsland& island);
 extern int __cdecl hkRigidMotionUtilApplyForcesAndStep(const SolverParams& solverInfo, const StepTiming& timing, const AccelVec& deltaVel, void* const* entities, int numMotions, int motionOffset);
 extern void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(const void* collisionInput, void* const* entityBatch, int numEntities);
 extern int __cdecl hkpConstraintSolverSetup_solve(const StepTiming& timing, const SolverParams& solver, ConstraintQueryIn& queryIn, SceneIsland& island, void* buffer, int bufferSize, void* const* entities, int numEntities);
-extern void __cdecl FUN_00d942f0(SceneIsland* island, TaskArray<void*>& splitIslands);
+extern void __cdecl hkCpuSplitSimulationIslandJobImpl(SceneIsland* island, TaskArray<void*>& splitIslands);
 extern int __cdecl hkpConstraintSolverSetup_calcBufferOffsetsForSolve(const SceneIsland& island, char* buffer, int bufferSize, JobHeader& header);
 
 // src: HAVOK_LIB 0x00d95130
@@ -1225,7 +1225,7 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
     char* buffer;
     if (island->schemaSize)
     {
-        bufferSize = hkMemoryRouter_UpdateState_00d889f0(*island);
+        bufferSize = hkpConstraintSolverSetup_calcBufferSize(*island);
         bufferCapacity = bufferSize;
         buffer = solverBufAlloc<char>(bufferCapacity);
         while (!buffer)
@@ -1233,7 +1233,7 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
             JobQueueEntry retryJob;
             int prevThread = DAT_012687c8.get();
             DAT_012687c8.set(1);
-            int status = jobQueue.FUN_00d05190(retryJob, 1);
+            int status = jobQueue.hkJobQueue_getNextJob(retryJob, 1);
             DAT_012687c8.set(prevThread);
             if (status == 0)
             {
@@ -1468,7 +1468,7 @@ FINISH_BROAD_PHASE:
         SyncCheck::verify(0xF000009E, splitRequested);
         if (splitRequested)
         {
-            FUN_00d942f0(island, header->splitIslands);
+            hkCpuSplitSimulationIslandJobImpl(island, header->splitIslands);
         }
         {
             hkMonitorStream& stream = hkMonitorStream::getInstance();

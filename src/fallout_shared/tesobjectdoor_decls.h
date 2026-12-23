@@ -80,8 +80,8 @@ class Animation
 extern PlayerCharacter* g_thePlayer;
 extern TES* g_TES;
 extern TESBoundObject* g_pLockpickItem;
-extern TESObjectREFR* DAT_011c9350;
-extern Setting DAT_011c9384, DAT_011d276c, DAT_011d5110;
+extern TESObjectREFR* pstaticdoor; // src: XBOX_RETAIL_PDB 0x830692f4 (confidence: medium) (old: DAT_011c9350)
+extern Setting sRandomDoorTeleportFailureMessage, sImpossibleLock, sOpenWithKey; // src: XBOX_RETAIL_PDB 0x83002448 (old: DAT_011c9384)
 extern const float DAT_010162c0;
 void TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR*, TESObjectREFR*);
 void TESIdleManager_SetUsedItem(TESBoundObject*);

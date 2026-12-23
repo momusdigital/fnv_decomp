@@ -1,6 +1,6 @@
 
 
-struct FUN_00cb18f0_t
+struct hkMapBase_View // src: XBOX_RETAIL_PDB 0x82985248 (old: FUN_00cb18f0_t)
 {
     int m_uiStandInValue;
     int m_iValueAfterStandIn;
@@ -14,7 +14,7 @@ struct FUN_00cb18f0_t
 // src: XBOX_PDB 0x00cb1fb0
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::remove | hkMap.obj | retail, call graph (shared callers), high
 // pdb params: it
-int __thiscall FUN_00cb18f0_t::hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(int key)
+int __thiscall hkMapBase_View::hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(int key)
 {
     int found = FindSlot(key);
     if (found <= m_iPairCount)
@@ -104,7 +104,7 @@ int __fastcall LookupBucketValue(DepthLimit* self, int edx, int key, int* paiOut
     return 1;
 }
 
-struct FUN_00cb1a60_t
+struct hkMapBase_View26 // src: XBOX_RETAIL_PDB 0x82985370 (old: FUN_00cb1a60_t)
 {
     int* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -113,7 +113,7 @@ struct FUN_00cb1a60_t
 };
 
 // @fnv 0x00cb1a60
-void FUN_00cb1a60_t::ResetEntries()
+void hkMapBase_View26::ResetEntries()
 {
     int i;
     int n = m_iPairCount + 1;
@@ -216,14 +216,14 @@ struct CB1BC0Allocator
 {
 };
 
-struct CB1BC0Map
+struct hkMapBase_View2 // src: XBOX_RETAIL_PDB 0x82985540 (old: CB1BC0Map)
 {
     void ResizeStorage(CB1BC0Allocator&, int);
     void ResizeToFit(CB1BC0Allocator&, int);
 };
 
 // @fnv 0x00cb2030
-void CB1BC0Map::ResizeToFit(CB1BC0Allocator& allocator, int size)
+void hkMapBase_View2::ResizeToFit(CB1BC0Allocator& allocator, int size)
 {
     int doubledSize = size + size;
     int newSize = 8;
@@ -249,7 +249,7 @@ unsigned long __fastcall LookupWithDefault(HashEntryTable* self, int edx, unsign
     return ((HashEntryTable*)((char*)self + 0xc))->FindValueForKey(key, -1);
 }
 
-struct FUN_00cb17e0_cls
+struct hkMapBase_View24 // src: XBOX_RETAIL_PDB 0x82984fb0 (old: FUN_00cb17e0_cls)
 {
     int m_uiStandInValue;
     int m_iValueAfterStandIn;
@@ -259,7 +259,7 @@ struct FUN_00cb17e0_cls
 
 // @fnv 0x00cb17e0
 // src: XBOX_PDB 0x00cb17e0
-int FUN_00cb17e0_cls::hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_getMemSize()
+int hkMapBase_View24::hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_getMemSize()
 {
     return m_iPairCount * 8 + 8;
 }
@@ -280,7 +280,7 @@ struct hkMapOperatorsCB19
     }
 };
 
-class hkMapBaseCB19
+class hkMapBase_View33 // src: XBOX_RETAIL_PDB 0x82985248 (old: hkMapBaseCB19)
 {
   public:
     // hkMapBase<KEY,VAL>::Pair (Havok hkMap.h: key, val); renamed so it does not take include/Pair.h's name
@@ -301,7 +301,7 @@ class hkMapBaseCB19
 // @fnv 0x00cb19b0
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::remove | hkMap.obj | retail, call graph (shared callers), high
 // pdb params: it
-void hkMapBaseCB19::RemoveEntry(void* it) throw()
+void hkMapBase_View33::RemoveEntry(void* it) throw()
 {
     typedef hkMapOperatorsCB19 OPS;
     unsigned i = unsigned(unsigned long(it));
@@ -347,7 +347,7 @@ struct CB1A90Argument
     virtual void Dummy1();
     virtual void Process(int data, int size);
 };
-struct CB1A90Owner
+struct hkMapBase_View5 // src: XBOX_RETAIL_PDB 0x82985370 (old: CB1A90Owner)
 {
     int data;
     int flags;
@@ -357,7 +357,7 @@ struct CB1A90Owner
 };
 // Calls ResetEntries, then if the high flag bit is clear, passes data and (count + 1) << 3 to argument->Process.
 // @fnv 0x00cb1a90
-void CB1A90Owner::ProcessArgument(CB1A90Argument* argument)
+void hkMapBase_View5::ProcessArgument(CB1A90Argument* argument)
 {
     ResetEntries();
     if (!(flags & 0x80000000))
@@ -401,7 +401,7 @@ struct FUN_00cb1ac0_Obj
     void ResizeAndRehash(int a1, int a2);
 };
 
-struct FUN_00cb1fe0_t
+struct D3DXShader_DynamicBitSet_View4 // src: XBOX_RETAIL_PDB 0x82d982b8 (old: FUN_00cb1fe0_t)
 {
     void EnsureCapacity(int a1, int n);
 };
@@ -409,7 +409,7 @@ struct FUN_00cb1fe0_t
 // @fnv 0x00cb1fe0
 // pdb: D3DXShader::DynamicBitSet<unsigned int,&D3DXShader::CompilerHeap::AllocInContext,&D3DXShader::CompilerHeap::FreeInContext>::EnsureCapacity | regopt.obj | retail, upstream name already matches, high
 // pdb params: nBits
-void FUN_00cb1fe0_t::EnsureCapacity(int a1, int n)
+void D3DXShader_DynamicBitSet_View4::EnsureCapacity(int a1, int n)
 {
     int iWantedSize = n * 2;
     int size = 8;
@@ -420,7 +420,7 @@ void FUN_00cb1fe0_t::EnsureCapacity(int a1, int n)
     ((FUN_00cb1ac0_Obj*)this)->ResizeAndRehash(a1, size);
 }
 
-class FUN_00cb2000_cls
+class hkMapBase_View4 // src: XBOX_RETAIL_PDB 0x82985698 (old: FUN_00cb2000_cls)
 {
   public:
     int m_00;
@@ -429,14 +429,14 @@ class FUN_00cb2000_cls
 
     int hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_findKey(int iArg0, int iArg1);
     void hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_remove(int iCount);
-    int ProcessAndReturnValue_00cb2000(int iArg0, int iArg1);
+    int remove(int iArg0, int iArg1);
 };
 
 // @fnv 0x00cb2000
-// src: GUESS 0x00cb2000 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82985ac8
 // pdb: hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::remove | hkMap.obj | retail, call graph, medium
 // pdb params: it
-int FUN_00cb2000_cls::ProcessAndReturnValue_00cb2000(int iArg0, int iArg1)
+int hkMapBase_View4::remove(int iArg0, int iArg1)
 {
     int iCount = hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_findKey(iArg0, iArg1);
     if (iCount <= m_pFreeList)
@@ -453,21 +453,22 @@ struct hkMapPairCB18
     unsigned int val;
 };
 
-class FUN_00cb1830
+class hkMapBase_View25 // src: XBOX_RETAIL_PDB 0x82985010 (old: FUN_00cb1830)
 {
   public:
     hkMapPairCB18* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    FUN_00cb1830(void* ptr, unsigned int sizeInBytes);
+    hkMapBase_View25(void* ptr, unsigned int sizeInBytes);
 };
 
 // @fnv 0x00cb1830
+// src: XBOX_RETAIL_PDB 0x82985010
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::insert | hkMap.obj | retail, call graph (shared callers), low
 // pdb params: alloc, key, val
 // pdb locals: assertBuf, ostr
-FUN_00cb1830::FUN_00cb1830(void* apElements, unsigned int sizeInBytes)
+hkMapBase_View25::hkMapBase_View25(void* apElements, unsigned int sizeInBytes)
 {
     int maxKeys = sizeInBytes / sizeof(hkMapPairCB18);
     m_kPrimitiveElement = static_cast<hkMapPairCB18*>(apElements);
@@ -845,11 +846,11 @@ struct hkMapPairCB1F
     unsigned int val;
 };
 
-class hkMapBaseCB1F
+class hkMapBase_View14 // src: XBOX_RETAIL_PDB 0x82985990 (old: hkMapBaseCB1F)
 {
   public:
     void ResizeAndRehash(hkMemoryAllocatorCB1F& alloc, int newcap);
-    int InsertKeyIfAbsent(hkMemoryAllocatorCB1F& alloc, unsigned int key, unsigned int val);
+    int hkMapBase_findOrInsertKey(hkMemoryAllocatorCB1F& alloc, unsigned int key, unsigned int val);
 
     hkMapPairCB1F* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -858,11 +859,11 @@ class hkMapBaseCB1F
 
 // Grows the table if over half full, adds key/val if key is absent, and returns the key's slot index.
 // @fnv 0x00cb1f40
-// src: GUESS 0x00cb1f40 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82985990
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::findOrInsertKey | hkMap.obj | retail, object-file run extension, low
 // pdb params: alloc, key, val
 // pdb locals: assertBuf, ostr
-int hkMapBaseCB1F::InsertKeyIfAbsent(hkMemoryAllocatorCB1F& alloc, unsigned int key, unsigned int uiValue)
+int hkMapBase_View14::hkMapBase_findOrInsertKey(hkMemoryAllocatorCB1F& alloc, unsigned int key, unsigned int uiValue)
 {
     {
         int numElems = m_iCapacityFlags & static_cast<int>(0x7fffffff);
@@ -891,7 +892,7 @@ int hkMapBaseCB1F::InsertKeyIfAbsent(hkMemoryAllocatorCB1F& alloc, unsigned int 
 // @fnv 0x00cb18f0
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::isValid | hkMap.obj | debug, call graph, medium
 // pdb params: it
-int FUN_00cb18f0_t::FindSlot(int key)
+int hkMapBase_View::FindSlot(int key)
 {
     int mod = m_iPairCount;
     if (mod > 0)

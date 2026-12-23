@@ -26,11 +26,11 @@ struct S_00504ff0_Base2
 {
     virtual void FUN_00504ff0();
 };
-struct S_00504ff0_Derived : S_00504ff0_Base1, S_00504ff0_Base2
+struct TESCasinoChips_View2 : S_00504ff0_Base1, S_00504ff0_Base2 // src: XBOX_RETAIL_PDB 0x8232de10 (old: S_00504ff0_Derived)
 {
-    S_00504ff0_Derived();
+    TESCasinoChips_View2();
 // @fnv 0x00504ff0
     virtual void FUN_00504ff0();
 };
-S_00504ff0_Derived::S_00504ff0_Derived()
+TESCasinoChips_View2::TESCasinoChips_View2()
 {}

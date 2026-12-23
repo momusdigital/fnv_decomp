@@ -8,15 +8,15 @@
 
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp
-struct FUN_00cad480_Class {
+struct hkpCharacterProxy_View16 { // src: XBOX_RETAIL_PDB 0x8297fee8 (old: FUN_00cad480_Class)
     void __thiscall hkpCharacterProxy_fireContactAdded(void* point);
 };
-struct S_00cad440;
+struct hkpCharacterProxy_View33;
 struct S_00cad440_Listener {
     virtual void unk0();
-    virtual void Notify(S_00cad440* src, void* a, void* b);
+    virtual void Notify(hkpCharacterProxy_View33* src, void* a, void* b);
 };
-struct S_00cad440 {
+struct hkpCharacterProxy_View33 { // src: XBOX_RETAIL_PDB 0x8297fe88 (old: S_00cad440)
     int unk0;
     int unk4;
     int unk8;
@@ -53,14 +53,14 @@ struct S_00cad440 {
     int unk84;
     void hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input);
 };
-struct CAD4C0Owner;
+struct hkpCharacterProxy_View8;
 struct CAD4C0Listener {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08();
-    virtual void notify(CAD4C0Owner* owner, void* data);
+    virtual void notify(hkpCharacterProxy_View8* owner, void* data);
 };
-struct CAD4C0Owner {
+struct hkpCharacterProxy_View8 { // src: XBOX_RETAIL_PDB 0x8297ff40 (old: CAD4C0Owner)
     int unk00;
     int unk04;
     int unk08;
@@ -98,7 +98,7 @@ struct CAD4C0Owner {
 
     void hkpCharacterProxy_fireContactRemoved(void* point);
 };
-struct FUN_00cad6f0_class
+struct hkpCharacterProxy_View18 // src: XBOX_RETAIL_PDB 0x82980208 (old: FUN_00cad6f0_class)
 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
@@ -108,11 +108,11 @@ struct FUN_00cad6f0_class
     int itemCount;
     void __thiscall RemoveItem(void* item);
 };
-struct FUN_00cade20_Class
+struct hkpCharacterProxy_View23 // src: XBOX_RETAIL_PDB 0x82980b40 (old: FUN_00cade20_Class)
 {
     void __thiscall hkpCharacterProxy_integrateImplementation(int, int, int, int, int, int);
 };
-struct FUN_00cafbd0_Class
+struct hkpCharacterProxy_View24 // src: XBOX_RETAIL_PDB 0x829831c0 (old: FUN_00cafbd0_Class)
 {
     void __thiscall hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth);
 };
@@ -157,13 +157,13 @@ struct S_00cac150_Scope {
         g_tlsMemContext = m_oldContext;
     }
 };
-struct S_00cac150_Item1 {
-    void removeEntityListener_00c9c670(void* arg);
+struct hkpEntity_View13 { // src: XBOX_RETAIL_PDB 0x8296ca68 (old: S_00cac150_Item1)
+    void hkpEntity_removeEntityListener(void* arg);
 };
-struct S_00cac150_Item2 {
+struct hkpPhantom_View7 { // src: XBOX_RETAIL_PDB 0x829e6540 (old: S_00cac150_Item2)
     void RemoveListener(void* arg);
 };
-struct S_00cac150 {
+struct ahkpCharacterProxy_View4 { // src: XBOX_RETAIL_PDB 0x8297eb60 (confidence: medium) (old: S_00cac150)
     int unk00;
     int unk04;
     int m_arg1;
@@ -199,10 +199,10 @@ struct S_00cac150 {
     int unk80;
     int unk84;
     int unk88;
-    S_00cac150_Item1** m_items1;
+    hkpEntity_View13** m_items1;
     int m_count1;
     int unk94;
-    S_00cac150_Item2** m_items2;
+    hkpPhantom_View7** m_items2;
     int m_count2;
 
     void ClearItems();
@@ -233,7 +233,7 @@ struct CpuObject {
     unsigned int hkpCharacterProxy_getPosition();
 };
 extern float DAT_0101e2bc;
-struct FUN_00cacf10_cls {
+struct hkpCharacterProxy_View3 { // src: XBOX_RETAIL_PDB 0x8297f7c0 (old: FUN_00cacf10_cls)
     int unk00; int unk04; int unk08; int unk0C;
     int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C;
@@ -287,7 +287,7 @@ struct BhkElem {
     __int64 q68;
 };
 struct BhkTarget {
-    void removeEntityListener_00c9c670(void* v);
+    void hkpEntity_removeEntityListener(void* v);
 };
 struct BhkProxy {
     int unk00;
@@ -344,7 +344,7 @@ extern "C" int __cdecl hkStatisticsCollector_getAllocatedSize(int p, int size);
 extern "C" char str_010c8444[];
 extern "C" char str_010c8450[];
 extern "C" char str_010c8460[];
-struct FUN_00cad900_cls {
+struct hkpCharacterProxy_View19 { // src: XBOX_RETAIL_PDB 0x82980508 (old: FUN_00cad900_cls)
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -389,16 +389,16 @@ struct FUN_00cad900_cls {
 
     void hkpCharacterProxy_calcContentStatistics(FUN_00cad900_arg* collector, int cls);
 };
-extern char str_0102f13c[];
-extern char DAT_0104e3d0[];
-extern char DAT_010c84a4[];
-extern char DAT_010c8488[];
-extern char DAT_010c8470[];
-struct FUN_00cad500_Class
+extern char hkpEntityListener_vftable[]; // src: EXE 0x0102f13c (old: str_0102f13c)
+extern char hkpPhantomListener_vftable[]; // src: EXE 0x0104e3d0 (old: DAT_0104e3d0)
+extern char hkpCharacterProxy_vftable[]; // src: EXE 0x010c84a4 (old: DAT_010c84a4)
+extern char hkpCharacterProxy_vftable_8[]; // src: EXE 0x010c8488 (old: DAT_010c8488)
+extern char hkpCharacterProxy_vftable_c[]; // src: EXE 0x010c8470 (old: DAT_010c8470)
+struct hkpCharacterProxy_View17 // src: XBOX_RETAIL_PDB 0x8297ff98 (old: FUN_00cad500_Class)
 {
     void __thiscall hkpCharacterProxy_updateFromCinfo(void* info);
 };
-struct FUN_00cada70_cls
+struct hkpCharacterProxy_View21 // src: XBOX_RETAIL_PDB 0x82980700 (old: FUN_00cada70_cls)
 {
     void* m_vtbl;
     unsigned char unk04[2];
@@ -443,7 +443,7 @@ struct FUN_00cada70_cls
     unsigned int m_9c;
     unsigned int m_a0;
 
-    FUN_00cada70_cls* hkpCharacterProxy_ctor(void* info);
+    hkpCharacterProxy_View21* hkpCharacterProxy_ctor(void* info);
 };
 extern float DAT_0104da48;
 struct Query289 {
@@ -495,7 +495,7 @@ struct S00cacaa0_Disp {
     unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; unsigned int unk0e4; unsigned int unk0e8; unsigned int unk0ec; unsigned int unk0f0; unsigned int unk0f4; unsigned int unk0f8; unsigned int unk0fc; unsigned int unk100; unsigned int unk104; unsigned int unk108; unsigned int unk10c; unsigned int unk110; unsigned int unk114; unsigned int unk118; unsigned int unk11c; unsigned int unk120; unsigned int unk124; unsigned int unk128; unsigned int unk12c; unsigned int unk130; unsigned int unk134; unsigned int unk138; unsigned int unk13c; unsigned int unk140; unsigned int unk144; unsigned int unk148; unsigned int unk14c; unsigned int unk150; unsigned int unk154; unsigned int unk158; unsigned int unk15c; unsigned int unk160; unsigned int unk164; unsigned int unk168; unsigned int unk16c; unsigned int unk170; unsigned int unk174; unsigned int unk178; unsigned int unk17c; unsigned int unk180; unsigned int unk184; unsigned int unk188; unsigned int unk18c; unsigned int unk190; unsigned int unk194; unsigned int unk198; unsigned int unk19c;
     unsigned char m_table[64][32];
 };
-struct S00cacaa0_World {
+struct hkpWorld_View90 { // src: XBOX_RETAIL_PDB 0x829611a0 (old: S00cacaa0_World)
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2c; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3c; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4c; unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5c; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6c; unsigned int unk70; unsigned int unk74;
     S00cacaa0_Src* m_src;
     unsigned int unk7c;
@@ -526,20 +526,20 @@ struct S00cacaa0_Phantom {
     virtual void v10();
     virtual int v14();
     unsigned int unk04;
-    S00cacaa0_World* m_pOwningWorld;
+    hkpWorld_View90* m_pOwningWorld;
     unsigned int unk0c;
     S00cacaa0_Coll m_coll;
     unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; unsigned int unk0e4; unsigned int unk0e8; unsigned int unk0ec; unsigned int unk0f0; unsigned int unk0f4; unsigned int unk0f8; unsigned int unk0fc; unsigned int unk100; unsigned int unk104; unsigned int unk108; unsigned int unk10c; unsigned int unk110; unsigned int unk114; unsigned int unk118; unsigned int unk11c; unsigned int unk120; unsigned int unk124; unsigned int unk128; unsigned int unk12c; unsigned int unk130; unsigned int unk134; unsigned int unk138; unsigned int unk13c; unsigned int unk140; unsigned int unk144; unsigned int unk148; unsigned int unk14c; unsigned int unk150; unsigned int unk154; unsigned int unk158; unsigned int unk15c;
     S00cacaa0_Arr m_aiIndexedValues;
 };
-struct S00cacaa0_cls {
+struct hkpCharacterProxy_View28 { // src: XBOX_RETAIL_PDB 0x8297f290 (old: S00cacaa0_cls)
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c;
     S00cacaa0_Vec m_v20;
     S00cacaa0_Phantom* m_pPhantom;
     void hkpCharacterProxy_linearCast(bool doWorldCast, float* input, void* castCollector, void* startCollector);
 };
 struct HkEntity289 {
-    void removeEntityListener_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
 };
 struct HkPhantom289 {
     void RemoveListener(void* listener) throw();
@@ -550,7 +550,7 @@ struct HkWorldLock289 {
 };
 struct HkWorld289 {
     void hkpWorldObject_removeProperty(HkWorldLock289* key, unsigned int auiFlags) throw();
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 template <class T> struct HkArray289 {
     T* m_data;
@@ -580,7 +580,7 @@ struct HkEntityListener289 {
 struct HkPhantomListener289 {
     virtual ~HkPhantomListener289() {}
 };
-struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListener289 {
+struct hkpCharacterProxy_View22 : HkReferencedObject289, HkEntityListener289, HkPhantomListener289 { // src: XBOX_RETAIL_PDB 0x829807b8 (old: FUN_00cadb00)
     int unk10;
     int unk14;
     int unk18;
@@ -611,10 +611,10 @@ struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListe
     HkArray289<HkEntity289*> m_kActorEntries;
     HkArray289<HkPhantom289*> m_kPhantoms;
 
-    virtual ~FUN_00cadb00();
+    virtual ~hkpCharacterProxy_View22();
 };
 extern float DAT_0104da48;
-struct S00cafbf0_Obj {
+struct hkpCharacterProxy_View6 { // src: XBOX_RETAIL_PDB 0x82980b40 (old: S00cafbf0_Obj)
     void hkpCharacterProxy_integrateImplementation(int, int, hkpAllCdPointCollector*, hkpAllCdPointCollector*, int, int) throw();
     void hkpCharacterProxy_integrateMultithreaded(int stepInfo, int gravity, int command, int maxInteractions) throw();
 };
@@ -751,29 +751,29 @@ template <class T> struct S_00caf4d0_LocalArray : S_00caf4d0_Array<T> {
 struct S_00caf4d0_EntityListener { virtual void elUnk00(); };
 struct S_00caf4d0_PhantomListener { virtual void plUnk00(); };
 struct S_00caf4d0_TrackerBase { virtual void tbUnk00(); int unk04; };
-struct S_00caf4d0_Entity {
+struct hkpEntity_View2 { // src: XBOX_RETAIL_PDB 0x8296c950 (old: S_00caf4d0_Entity)
     void hkpEntity_addEntityListener(S_00caf4d0_EntityListener* el) throw();
-    void removeEntityListener_00c9c670(S_00caf4d0_EntityListener* l) throw();
+    void hkpEntity_removeEntityListener(S_00caf4d0_EntityListener* l) throw();
 };
-struct S_00caf4d0_Phantom {
+struct hkpPhantom_View2 { // src: XBOX_RETAIL_PDB 0x829e6540 (old: S_00caf4d0_Phantom)
     void hkpPhantom_addPhantomListener(S_00caf4d0_PhantomListener* el) throw();
     void RemoveListener(S_00caf4d0_PhantomListener* l) throw();
 };
 extern float DAT_0104da48;
-extern const float g_011dd8bc_arg1;
-static inline S_00caf4d0_Entity* getRigidBody_caf(const S_00caf4d0_Collidable* c) throw()
+extern const float ImpactMixer_fMedWpnSpeed_arg1;
+static inline hkpEntity_View2* getRigidBody_caf(const S_00caf4d0_Collidable* c) throw()
 {
     if (c->m_type == 1)
-        return (S_00caf4d0_Entity*)c->getOwner();
+        return (hkpEntity_View2*)c->getOwner();
     return 0;
 }
-static inline S_00caf4d0_Phantom* getPhantom_caf(const S_00caf4d0_Collidable* c) throw()
+static inline hkpPhantom_View2* getPhantom_caf(const S_00caf4d0_Collidable* c) throw()
 {
     if (c->m_type == 2)
-        return (S_00caf4d0_Phantom*)c->getOwner();
+        return (hkpPhantom_View2*)c->getOwner();
     return 0;
 }
-struct S_00caf4d0_Tracker : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S_00caf4d0_PhantomListener {
+struct hkpCharacterProxy_View : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S_00caf4d0_PhantomListener { // src: XBOX_RETAIL_PDB 0x8297f7c0 (old: S_00caf4d0_Tracker)
     int unk10;
     int unk14;
     int unk18;
@@ -801,8 +801,8 @@ struct S_00caf4d0_Tracker : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S
     int unk70;
     S_00caf4d0_Array<S_00caf4d0_Point> m_kPoints;      // 0x74
     S_00caf4d0_Array<void*> m_kListeners;              // 0x80
-    S_00caf4d0_Array<S_00caf4d0_Entity*> m_kActorEntries;  // 0x8c
-    S_00caf4d0_Array<S_00caf4d0_Phantom*> m_kPhantoms; // 0x98
+    S_00caf4d0_Array<hkpEntity_View2*> m_kActorEntries;  // 0x8c
+    S_00caf4d0_Array<hkpPhantom_View2*> m_kPhantoms; // 0x98
 
     float hkpCharacterProxy_surfaceDistance(const S_00caf4d0_Point* p1, const S_00caf4d0_Point* p2) throw();
     void hkpCharacterProxy_fireContactRemoved(const S_00caf4d0_Point* point) throw();
@@ -828,10 +828,10 @@ struct CadColl {
     unsigned char m_type;
     void* getOwner() const throw() { return (void*)((char*)this + m_iOwnerOffset); }
 };
-static inline S_00caf4d0_Phantom* getPhantom_cad(const CadColl* c) throw()
+static inline hkpPhantom_View2* getPhantom_cad(const CadColl* c) throw()
 {
     if (c->m_type == 2)
-        return (S_00caf4d0_Phantom*)c->getOwner();
+        return (hkpPhantom_View2*)c->getOwner();
     return 0;
 }
 struct CadPoint {
@@ -852,7 +852,7 @@ struct CadPhantom {
     void RemoveListener(CadPhantomListener* l) throw();
 };
 
-struct Cad820Cls : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantomListener {
+struct hkpCharacterProxy_View9 : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantomListener { // src: XBOX_RETAIL_PDB 0x829803c0 (old: Cad820Cls)
     int unk10;
     int unk14;
     int unk18;
@@ -880,7 +880,7 @@ struct Cad820Cls : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantom
     int unk70;
     S_00caf4d0_Array<CadPoint> m_kPoints;
     S_00caf4d0_Array<void*> m_kListeners;
-    S_00caf4d0_Array<S_00caf4d0_Entity*> m_kActorEntries;
+    S_00caf4d0_Array<hkpEntity_View2*> m_kActorEntries;
     hkArrayBase<CadPhantom*> m_kPhantoms;
 
     void hkpPhantomListener_phantomRemovedCallback(CadPhantom* phantom) throw();
@@ -903,7 +903,7 @@ struct S00cafd90_Info {
     char unk18;
 };
 struct S00cafd90_Body;
-struct S00cafd90_Conv {
+struct hkpRigidBody_View36 { // src: XBOX_DEBUG_PDB 0x8332ff30 (old: S00cafd90_Conv)
     __declspec(noalias) void hkpRigidBody_getPointVelocity(S00cafd90_Body* p, LocalM128* vecOut);
 };
 struct S00cafd90_Body {
@@ -926,18 +926,18 @@ struct S00cafd90_Body {
 };
 extern double DAT_0101ffa0;
 extern double DAT_01020758;
-static __forceinline S00cafd90_Conv* S00cafd90_ConvOf(S00cafd90_Body* b)
+static __forceinline hkpRigidBody_View36* S00cafd90_ConvOf(S00cafd90_Body* b)
 {
     S00cafd90_Info* info = b->unk48;
     if (info->unk18 != 1)
         return 0;
-    return (S00cafd90_Conv*)((char*)info + info->unk10);
+    return (hkpRigidBody_View36*)((char*)info + info->unk10);
 }
 static __forceinline S00cafd90_Vec S00cafd90_Pos(S00cafd90_Body* b)
 {
     S00cafd90_Vec r;
     r.m_vComponents = _mm_setzero_ps();
-    if (S00cafd90_Conv* c = S00cafd90_ConvOf(b))
+    if (hkpRigidBody_View36* c = S00cafd90_ConvOf(b))
         c->hkpRigidBody_getPointVelocity(b, &r.m_vComponents);
     return r;
 }

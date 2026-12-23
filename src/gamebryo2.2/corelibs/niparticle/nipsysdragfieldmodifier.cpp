@@ -14,12 +14,12 @@ extern "C"
 {
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiPSysDragFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202770 (old: g_01202770)
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiPSysDragFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202770 (old: g_01202770)
 
 // @fnv 0x00c2c800
 // src: COMMUNITY 0x00c2c800
-GlobalObjectO2_00a7b610* __cdecl NiPSysDragFieldModifier_GetRTTI()
+NiRTTI_View3* __cdecl NiPSysDragFieldModifier_GetRTTI()
 {
     return &NiPSysDragFieldModifier_ms_RTTI;
 }
@@ -27,14 +27,15 @@ GlobalObjectO2_00a7b610* __cdecl NiPSysDragFieldModifier_GetRTTI()
 void __cdecl FUN_00c31750(void);
 void __cdecl __Dummy_00b6fef0(void*, int);
 
-struct FUN_00c2c810_shell
+struct NiPSysDragFieldModifier_View2 // src: XBOX_RETAIL_PDB 0x8287d3d0 (old: FUN_00c2c810_shell)
 {
-    void* __thiscall FUN_00c2c810(int arg);
+    void* __thiscall ScalarDeletingDestructor(int arg);
 };
 
 // Calls FUN_00c31750, then if bit 0 of arg is set calls __Dummy_00b6fef0 on this with 0x40, and returns this.
 // @fnv 0x00c2c810
-void* __thiscall FUN_00c2c810_shell::FUN_00c2c810(int arg)
+// src: XBOX_RETAIL_PDB 0x8287d3d0
+void* __thiscall NiPSysDragFieldModifier_View2::ScalarDeletingDestructor(int arg)
 {
     void* p = this;
     FUN_00c31750();
@@ -44,7 +45,7 @@ void* __thiscall FUN_00c2c810_shell::FUN_00c2c810(int arg)
 }
 
 extern NiPoint3 _NiPoint3_ZERO;
-extern int DAT_010bff2c;
+extern int NiPSysDragFieldModifier_vftable; // src: EXE 0x010bff2c (old: DAT_010bff2c)
 struct CloningProcess
 {
     NiObject* operator()(NiObject*);
@@ -71,7 +72,7 @@ NiPSysFieldModifier* __thiscall NiPSysDragFieldModifier::CreateClone_00c2c8d0(Cl
     if (clone)
     {
         ::new (clone) NiPSysFieldModifier;
-        *(void**)clone = &DAT_010bff2c;
+        *(void**)clone = &NiPSysDragFieldModifier_vftable;
         *(unsigned char*)((char*)clone + 0x30) = 0;
         *(NiPoint3*)((char*)clone + 0x34) = _NiPoint3_ZERO;
     }
@@ -139,7 +140,8 @@ struct DragFieldFields
 };
 // Scales each active particle's velocity by a damping factor derived from deltaTime, age and damping, zeroing it once the factor reaches zero.
 // @fnv 0x00c2c830
-void __fastcall ApplyDragDamping(DragFieldFields* self, void*, float deltaTime, BoundDataBlock* data)
+// src: XBOX_RETAIL_PDB 0x8288ada0
+void __fastcall NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist(DragFieldFields* self, void*, float deltaTime, BoundDataBlock* data)
 {
     for (unsigned short i = 0; i < data->activeCount; ++i)
     {
@@ -163,15 +165,15 @@ void __fastcall ApplyDragDamping(DragFieldFields* self, void*, float deltaTime, 
 // Compares this modifier against another one: a shared "compatible" helper, the
 // type tag byte at +0x30, and the drag-field data block at +0x34.
 
-struct FUN_00c2cae0_cls;
+struct NiPSysDragFieldModifier_View;
 
 struct DragFieldData
 {
     int unk00;
-    bool FUN_00439090(DragFieldData* other);
+    bool NiPoint3_OperatorNotEquals(DragFieldData* other);
 };
 
-struct FUN_00c2cae0_cls
+struct NiPSysDragFieldModifier_View // src: XBOX_RETAIL_PDB 0x8288b080 (old: FUN_00c2cae0_cls)
 {
     int unk00;
     int unk04;
@@ -187,8 +189,8 @@ struct FUN_00c2cae0_cls
     int unk2C;
     unsigned char m_30;
     DragFieldData m_34;
-    bool FUN_00c32060(FUN_00c2cae0_cls* other);
-    bool NiPSysDragFieldModifier_IsEqual(FUN_00c2cae0_cls* pkObject);
+    bool NiPSysFieldModifier_IsEqual(NiPSysDragFieldModifier_View* other);
+    bool NiPSysDragFieldModifier_IsEqual(NiPSysDragFieldModifier_View* pkObject);
 };
 
 // @fnv 0x00c2cae0
@@ -196,13 +198,13 @@ struct FUN_00c2cae0_cls
 // pdb: NiPSysDragFieldModifier::IsEqual | NiPSysDragFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool FUN_00c2cae0_cls::NiPSysDragFieldModifier_IsEqual(FUN_00c2cae0_cls* pkObject)
+bool NiPSysDragFieldModifier_View::NiPSysDragFieldModifier_IsEqual(NiPSysDragFieldModifier_View* pkObject)
 {
-    if (FUN_00c32060(pkObject))
+    if (NiPSysFieldModifier_IsEqual(pkObject))
     {
         if (pkObject->m_30 == this->m_30)
         {
-            if (!pkObject->m_34.FUN_00439090(&this->m_34))
+            if (!pkObject->m_34.NiPoint3_OperatorNotEquals(&this->m_34))
             {
                 return true;
             }
@@ -226,17 +228,18 @@ struct Callback
 void __stdcall LoadFromStream(void*);
 struct Subobject
 {
-    void __thiscall FUN_00a59be0(void*);
+    void __thiscall NiColor_LoadBinary(void*);
 };
-struct FUN_00c2ce10_owner
+struct NiPSysDragFieldModifier_View3 // src: XBOX_RETAIL_PDB 0x8288b580 (old: FUN_00c2ce10_owner)
 {
-    void __thiscall InvokeCallbackAndUpdate(void* kStream);
+    void __thiscall NiPSysDragFieldModifier_LoadBinary(void* kStream);
 };
 // @fnv 0x00c2ce10
+// src: XBOX_RETAIL_PDB 0x8288b580
 // pdb: NiPSysDragFieldModifier::LoadBinary | NiPSysDragFieldModifier.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: bBool
-void FUN_00c2ce10_owner::InvokeCallbackAndUpdate(void* kStream)
+void NiPSysDragFieldModifier_View3::NiPSysDragFieldModifier_LoadBinary(void* kStream)
 {
     void* original = kStream;
     LoadFromStream(original);
@@ -245,7 +248,7 @@ void FUN_00c2ce10_owner::InvokeCallbackAndUpdate(void* kStream)
     pCallback->count += pCallback->invoke(pCallback, &kStream, 1, State(1), 1);
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x30) =
         *reinterpret_cast<unsigned char*>(&kStream) != 0;
-    reinterpret_cast<Subobject*>(reinterpret_cast<char*>(this) + 0x34)->FUN_00a59be0(original);
+    reinterpret_cast<Subobject*>(reinterpret_cast<char*>(this) + 0x34)->NiColor_LoadBinary(original);
 }
 
 struct FNVCallbackOwner
@@ -264,7 +267,7 @@ struct FNVParameter
 };
 struct FNVChild
 {
-    void __thiscall FUN_00a69780(FNVParameter*);
+    void __thiscall NiColor_SaveBinary(FNVParameter*);
 };
 struct FNVMain
 {
@@ -274,10 +277,10 @@ struct FNVMain
     unsigned char enabled30;
     unsigned char state31, state32, state33;
     FNVChild child34;
-    void __thiscall FUN_00c321f0(FNVParameter*);
+    void __thiscall NiPSysFieldModifier_SaveBinary(FNVParameter*);
     void __thiscall NiPSysDragFieldModifier_SaveBinary(FNVParameter*);
 };
-// Calls FUN_00c321f0, invokes the owner's callback0c with the enabled byte and adds its result to total04, then calls child34.FUN_00a69780.
+// Calls NiPSysFieldModifier_SaveBinary, invokes the owner's callback0c with the enabled byte and adds its result to total04, then calls child34.NiColor_SaveBinary.
 // @fnv 0x00c2ce70
 // src: XBOX_PDB 0x00c2ce70
 // pdb: NiPSysDragFieldModifier::SaveBinary | NiPSysDragFieldModifier.obj | retail, upstream name already matches, high
@@ -285,13 +288,13 @@ struct FNVMain
 // pdb locals: bBool
 void __thiscall FNVMain::NiPSysDragFieldModifier_SaveBinary(FNVParameter* kStream)
 {
-    FUN_00c321f0(kStream);
+    NiPSysFieldModifier_SaveBinary(kStream);
     unsigned char enabled = enabled30;
     FNVCallbackOwner* owner = kStream->owner();
     int(__cdecl * pCallback)(FNVCallbackOwner*, unsigned char*, int, int*, int) = owner->callback0c;
     int value = 1;
     owner->total04 += pCallback(owner, &enabled, 1, &value, 1);
-    child34.FUN_00a69780(kStream);
+    child34.NiColor_SaveBinary(kStream);
 }
 
 struct FNVArray195
@@ -302,19 +305,19 @@ struct FNVArray195
     unsigned short count;
     unsigned short elementSize;
     unsigned short growBy;
-    void __thiscall FUN_0096ad30(unsigned int requiredSize);
+    void __thiscall NiTArray_SetSize_2(unsigned int requiredSize);
     void __thiscall FUN_0096ae90(unsigned int index, void** value);
 };
 struct FNVSubObject195
 {
     int unk00;
-    void* __thiscall GetViewerString_00a59af0(const void* pPrefix);
+    void* __thiscall NiPoint3_GetViewerString(const void* pPrefix);
 };
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     void* object;
 };
-extern GlobalObjectO2_00a7b610 NiPSysDragFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202770 (old: g_01202770)
+extern NiRTTI_View3 NiPSysDragFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202770 (old: g_01202770)
 extern char UNK_010bffd0;
 extern char UNK_01044b44;
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* object);
@@ -326,7 +329,7 @@ struct FNVObject195
     int unk20, unk24, unk28, unk2c;
     unsigned char attribute30;
     FNVSubObject195 subobject34;
-    void __thiscall FUN_00c322b0(FNVArray195* storage);
+    void __thiscall NiPSysFieldModifier_GetViewerStrings(FNVArray195* storage);
     void __thiscall NiPSysDragFieldModifier_GetViewerStrings(FNVArray195* pkStrings);
 };
 // @fnv 0x00c2cec0
@@ -336,26 +339,26 @@ struct FNVObject195
 void __thiscall FNVObject195::NiPSysDragFieldModifier_GetViewerStrings(FNVArray195* pkStrings)
 {
     FNVArray195* const array = pkStrings;
-    FUN_00c322b0(array);
+    NiPSysFieldModifier_GetViewerStrings(array);
     void* value = NiViewerStrings_NiGetViewerString_Title(NiPSysDragFieldModifier_ms_RTTI.object);
     unsigned int uiIndex = array->count;
     if (uiIndex >= array->capacity)
     {
-        array->FUN_0096ad30(uiIndex + array->growBy);
+        array->NiTArray_SetSize_2(uiIndex + array->growBy);
     }
     array->FUN_0096ae90(uiIndex, &value);
     value = NiGetViewerString(&UNK_010bffd0, attribute30);
     uiIndex = array->count;
     if (uiIndex >= array->capacity)
     {
-        array->FUN_0096ad30(uiIndex + array->growBy);
+        array->NiTArray_SetSize_2(uiIndex + array->growBy);
     }
     array->FUN_0096ae90(uiIndex, &value);
-    value = subobject34.GetViewerString_00a59af0(&UNK_01044b44);
+    value = subobject34.NiPoint3_GetViewerString(&UNK_01044b44);
     uiIndex = array->count;
     if (uiIndex >= array->capacity)
     {
-        array->FUN_0096ad30(uiIndex + array->growBy);
+        array->NiTArray_SetSize_2(uiIndex + array->growBy);
     }
     array->FUN_0096ae90(uiIndex, &value);
 }
@@ -445,14 +448,15 @@ struct FieldModStandIn
     float unk24;
     float unk28;
     float m_fDistanceLimit;
-    void ApplyFieldModToParticles(float fTime, PSysDataStandIn* pkData);
+    void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(float fTime, PSysDataStandIn* pkData);
 };
 
 // @fnv 0x00c2c950
+// src: XBOX_RETAIL_PDB 0x8288aeb8
 // pdb: NiPSysDragFieldModifier::UpdateNoAttenuationNoDir | NiPSysDragFieldModifier.obj | retail, object-file run extension, low
 // pdb params: fTime, pkData
 // pdb locals: pkCurrentParticle, kParticlePosition, kDrag, kInvPSys, kPosition, kPSys, kDragToPSys, fReduction, us
-void FieldModStandIn::ApplyFieldModToParticles(float fTime, PSysDataStandIn* pkData)
+void FieldModStandIn::NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(float fTime, PSysDataStandIn* pkData)
 {
     NiTransform kField;
     kField = m_pkFieldObject->m_kWorldSpaceTransform;
@@ -501,8 +505,8 @@ extern "C" double __cdecl sqrt(double);
 
 struct NiPoint3Helper : NiPoint3
 {
-    bool __thiscall FUN_00439090(const NiPoint3& kPt) const;
-    void __thiscall Unitize_004a0c10();
+    bool __thiscall NiPoint3_OperatorNotEquals(const NiPoint3& kPt) const;
+    void __thiscall NiPoint3_Unitize_2();
 };
 
 
@@ -544,8 +548,8 @@ struct DragModifier
     char pad31, pad32, pad33;
     NiPoint3 m_kLightVector;
 
-    void __thiscall ApplyDragDamping(float fTime, BoundDataBlock* pkData);
-    void __thiscall ApplyFieldModToParticles(float fTime, BoundDataBlock* pkData);
+    void __thiscall NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist(float fTime, BoundDataBlock* pkData);
+    void __thiscall NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(float fTime, BoundDataBlock* pkData);
     void __thiscall NiPSysDragFieldModifier_Update(float fTime, BoundDataBlock* pkData);
 };
 
@@ -566,9 +570,9 @@ void __thiscall DragModifier::NiPSysDragFieldModifier_Update(float fTime, BoundD
     if (!m_bFlagAtOffset30 && m_fFieldAttenuation == 0.0f)
     {
         if (m_bEnableMaxDistance)
-            ApplyFieldModToParticles(fTime, pkData);
+            NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(fTime, pkData);
         else
-            ApplyDragDamping(fTime, pkData);
+            NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist(fTime, pkData);
         return;
     }
 
@@ -586,11 +590,11 @@ void __thiscall DragModifier::NiPSysDragFieldModifier_Update(float fTime, BoundD
     NiPoint3 b;
     if (m_bFlagAtOffset30)
     {
-        if (((NiPoint3Helper*)&m_kLightVector)->FUN_00439090(_NiPoint3_ZERO))
+        if (((NiPoint3Helper*)&m_kLightVector)->NiPoint3_OperatorNotEquals(_NiPoint3_ZERO))
         {
-            kSub = kFieldWorld.FUN_004b4500(&m_kLightVector);
+            kSub = kFieldWorld.NiMatrix3_OperatorMultiply_2(&m_kLightVector);
             CopyPoint(b, kSub);
-            ((NiPoint3Helper*)&b)->Unitize_004a0c10();
+            ((NiPoint3Helper*)&b)->NiPoint3_Unitize_2();
         }
     }
 
@@ -625,7 +629,7 @@ void __thiscall DragModifier::NiPSysDragFieldModifier_Update(float fTime, BoundD
             const PointWords& srcV = (const PointWords&)y->velocity;
             PointWords words = {srcV.x, srcV.y, srcV.z};
             (PointWords&)kMotionVelocity = words;
-            ((NiPoint3Helper*)&kMotionVelocity)->Unitize_004a0c10();
+            ((NiPoint3Helper*)&kMotionVelocity)->NiPoint3_Unitize_2();
             fDot = (kMotionVelocity.x * b.x) + (b.y * kMotionVelocity.y) + (b.z * kMotionVelocity.z);
         }
 

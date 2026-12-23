@@ -25,6 +25,6 @@ class FileFinder
 };
 
 
-BGSTerrainManager* ReadAnimationFromStream(BSFile*);
+BGSTerrainManager* LipSynchAnim_LoadFromFile_2(BSFile*);
 
 #endif

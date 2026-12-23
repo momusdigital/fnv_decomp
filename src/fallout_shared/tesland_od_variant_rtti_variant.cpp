@@ -46,30 +46,30 @@ inline bool NiPoint3::operator==(const NiPoint3& other) const
 #include "../../include/TESObjectREFR.h"
 int TruncateFloatToInt(float value);
 void __cdecl Deallocate(void*);
-struct FUN_00533260_holder
+struct TESObjectLAND_View24 // src: XBOX_RETAIL_PDB 0x8235c550 (old: FUN_00533260_holder)
 {
-    void __thiscall FUN_00533260();
+    void __thiscall TESObjectLAND_Destructor();
 };
-struct FUN_00533210_class
+struct TESObjectLAND_View23 // src: XBOX_RETAIL_PDB 0x8235f120 (old: FUN_00533210_class)
 {
-    void* __thiscall FUN_00533210(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 struct CellH
 {
     int GetCellGridX();
 };
-struct FUN_00533fd0_Class
+struct TESObjectLAND_View25 // src: XBOX_DEBUG_PDB 0x826a27a0 (old: FUN_00533fd0_Class)
 {
     int TESObjectLAND_GetCellX();
 };
-struct FUN_00534050_Class
+struct TESObjectLAND_View11 // src: XBOX_DEBUG_PDB 0x826a27a0 (old: FUN_00534050_Class)
 {
     int TESObjectLAND_GetCellX();
     float TESObjectLAND_GetWorldCellX();
 };
-struct FUN_00534080_Class
+struct TESObjectLAND_View12 // src: XBOX_DEBUG_PDB 0x826a2808 (old: FUN_00534080_Class)
 {
-    int FUN_00534010();
+    int TESObjectLAND_GetCellY();
     double TESObjectLAND_GetWorldCellY();
 };
 struct TESWorldSpace;
@@ -77,17 +77,17 @@ struct DoorH
 {
     TESWorldSpace* GetParentWorldSpace();
 };
-struct FUN_005340b0_Class
+struct TESObjectLAND_View27 // src: XBOX_DEBUG_PDB 0x826a2900 (old: FUN_005340b0_Class)
 {
     int m_auiShapeKeys[8];
     DoorH* m_pDoor;
     TESWorldSpace* TESObjectLAND_GetWorldSpace();
 };
-struct FUN_00534140_Class
+struct TESObjectLAND_View28 // src: XBOX_DEBUG_PDB 0x826a29d8 (confidence: medium) (old: FUN_00534140_Class)
 {
     bool TESObjectLAND_GetLandRemapped();
 };
-struct FUN_00534160_Class
+struct TESObjectLAND_View29 // src: XBOX_DEBUG_PDB 0x826a2a00 (confidence: medium) (old: FUN_00534160_Class)
 {
     void TESObjectLAND_SetLandRemapped(bool set);
 };
@@ -95,11 +95,11 @@ struct FUN_005341a0_Class
 {
     void TESObjectLAND_SetGoodMopp(bool set);
 };
-struct FUN_005341e0_Class
+struct TESObjectLAND_View30 // src: XBOX_DEBUG_PDB 0x826a2ab8 (old: FUN_005341e0_Class)
 {
     bool TESObjectLAND_HasGoodNormals();
 };
-struct FUN_00534200_Class
+struct TESObjectLAND_View31 // src: XBOX_DEBUG_PDB 0x826a2ae0 (old: FUN_00534200_Class)
 {
     int m_00;
     int m_04;
@@ -122,31 +122,31 @@ template <int> struct EndianSizeTag
 };
 void BSEndian(int*, EndianSizeTag<2>);
 void BSEndian(unsigned short*, EndianSizeTag<2>);
-struct FUN_00535a60_Class
+struct FILE_TEX_DATA // src: XBOX_DEBUG_PDB 0x826a4bf0 (old: FUN_00535a60_Class)
 {
-    void ProcessState_00535a60();
+    void FILE_TEX_DATA_Endian();
 };
-extern int DAT_011c9f04;
+extern int TESObjectLAND_pDefText; // src: XBOX_RETAIL_PDB 0x8306a0c4 (confidence: medium) (old: DAT_011c9f04)
 int TESLandTexture_GetDefaultTexture();
 extern "C" void __cdecl _Deallocate(void*);
-struct FUN_00537100_Class
+struct TESObjectLAND_LoadedLandData // src: XBOX_DEBUG_PDB 0x826a6af0 (old: FUN_00537100_Class)
 {
-    void __thiscall FUN_00537130();
-    void* __thiscall FUN_00537100(unsigned int flags);
+    void __thiscall TESObjectLAND_LoadedLandData_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 extern const char* const g_011f4aac_arg1;
 struct FUN_00537ca0_class
 {
     const char* const* NiAdditionalGeometryData_GetRTTI();
 };
-struct FUN_00a73080_holder
+struct NiAdditionalGeometryData_View15 // src: XBOX_RETAIL_PDB 0x82c05500 (old: FUN_00a73080_holder)
 {
     void NiAdditionalGeometryData_dtor();
 };
 void __cdecl operator delete(void* p, unsigned int size);
-struct FUN_00540800_Class
+struct NiTArray_View21 // src: XBOX_DEBUG_PDB 0x826b9638 (confidence: medium) (old: FUN_00540800_Class)
 {
-    void UpdateFields_00540800();
+    void NiTArray_Destructor_7();
     void ForwardCall_00537ce0();
 };
 extern "C" void* BSPackedAdditionalGeometryData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4aac (old: DAT_011f4aac/g_011f4aac)
@@ -154,10 +154,10 @@ struct FUN_00537d00_Class
 {
     void* __thiscall BSPackedAdditionalGeometryData_GetRTTI();
 };
-struct FUN_00537d10_Class
+struct BSPackedAdditionalGeometryData_View2 // src: XBOX_RETAIL_PDB 0x8235afa0 (old: FUN_00537d10_Class)
 {
-    void FUN_00537d40();
-    void* FUN_00537d10(unsigned int flags);
+    void BSPackedAdditionalGeometryData_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
     static void operator delete(void* p, unsigned int size);
 };
 struct QuantityData
@@ -166,23 +166,23 @@ struct QuantityData
 };
 #include "../../include/TESConditionItem.h"
 struct TESQuest;
-struct FUN_00537e30_cls
+struct NiVBChip_View // src: XBOX_DEBUG_PDB 0x826a8200 (old: FUN_00537e30_cls)
 {
     char _pad[24];
     int _m18;
     int _m1c;
-    FUN_00537e30_cls* NiVBChip_NiVBChip();
+    NiVBChip_View* NiVBChip_NiVBChip();
 };
 struct FUN_00537e90
 {
     unsigned int quantity;
     void SetQuantity(unsigned int value);
 };
-struct FUN_00538e30_class
+struct hkBaseObject_View // src: XBOX_RETAIL_PDB 0x82354590 (old: FUN_00538e30_class)
 {
     void __fastcall SetVtable();
 };
-extern int DAT_0102e378;
+extern int hkReferencedObject_vftable; // src: EXE 0x0102e378 (old: DAT_0102e378)
 struct FUN_00538e10_class
 {
     int* m_vtbl;
@@ -191,38 +191,38 @@ struct FUN_00538e10_class
 struct B1
 {
     virtual ~B1();
-    void* FUN_00538e80(unsigned int);
+    void* hkReferencedObject_ScalarDeletingDestructor(unsigned int);
 };
-void __cdecl Tesland_UpdateState_00538eb0(void*);
+void __cdecl hkReferencedObject_OperatorDelete(void*);
 extern "C" void __cdecl FUN_00538f20();
-extern int DAT_0102e378;
-struct FUN_00538ef0_class
+extern int hkReferencedObject_vftable; // src: EXE 0x0102e378 (old: DAT_0102e378)
+struct hkReferencedObject_View // src: XBOX_DEBUG_PDB 0x826a9718 (old: FUN_00538ef0_class)
 {
     void* m_ppVirtualMethodTable;
     int m_kPointA;
     int m_kPointB;
     void FUN_00538f20();
-    void* UpdateState_00538ef0();
+    void* hkReferencedObject_Constructor();
 };
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 struct FUN_00538f20
 {
     int* p;
     FUN_00538f20();
 };
-void __cdecl Tesland_UpdateState_00538eb0(void*);
-struct FUN_00538f80
+void __cdecl hkReferencedObject_OperatorDelete(void*);
+struct hkpMoppCode_View // src: XBOX_RETAIL_PDB 0x8235ba60 (old: FUN_00538f80)
 {
-    void __thiscall FUN_00538fb0();
+    void __thiscall hkpMoppCode_Destructor();
     void* __thiscall DeleteThis(unsigned int flags);
 };
-struct FUN_00539460_Class
+struct TESObjectLAND_View34 // src: XBOX_DEBUG_PDB 0x826aa1c8 (old: FUN_00539460_Class)
 {
     char m_00[0x1c];
     int m_1c;
     bool TESObjectLAND_IsLandAltered();
 };
-struct FUN_005394c0_Class
+struct TESObjectLAND_View35 // src: XBOX_DEBUG_PDB 0x826aa258 (old: FUN_005394c0_Class)
 {
     int m_00;
     int m_04;
@@ -234,22 +234,22 @@ struct FUN_005394c0_Class
     int m_1c;
     void TESObjectLAND_MarkLoaded(bool value);
 };
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f4ab8;
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiBinaryExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310611c (old: g_011f4ab8)
 struct FUN_00539fc0_Class
 {
-    GlobalObjectO2_00a7b610* NiBinaryExtraData_GetRTTI();
+    NiRTTI_View3* NiBinaryExtraData_GetRTTI();
 };
 void __cdecl operator delete(void* p, unsigned int size);
-struct FUN_0053a000
+struct NiBinaryExtraData_View3 // src: XBOX_DEBUG_PDB 0x826ab068 (old: FUN_0053a000)
 {
     void __thiscall Destruct();
 };
-struct FUN_00539fd0 : public FUN_0053a000
+struct NiBinaryExtraData_View2 : public NiBinaryExtraData_View3 // src: XBOX_RETAIL_PDB 0x823560e8 (old: FUN_00539fd0)
 {
     void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_0053a070_Class
+struct NiBinaryExtraData_View5 // src: XBOX_DEBUG_PDB 0x826ab0b8 (confidence: medium) (old: FUN_0053a070_Class)
 {
     void __thiscall NiBinaryExtraData_SetValue(int a, int b);
 };
@@ -257,7 +257,7 @@ struct B006815c0
 {
     B006815c0();
 };
-struct FUN_0053a510
+struct COORD_DATA // src: XBOX_DEBUG_PDB 0x826ab7c0 (old: FUN_0053a510)
 {
     B006815c0 m0;
     char _p1[7];
@@ -266,7 +266,7 @@ struct FUN_0053a510
     B006815c0 m2;
     char _p3[19];
     B006815c0 m3;
-    FUN_0053a510();
+    COORD_DATA();
 };
 struct FUN_0053a760_Class
 {
@@ -285,22 +285,22 @@ struct FUN_0053a760_Class
     int m_30[6];
     void TESObjectLAND_SetTexture(unsigned char a, unsigned short b, int c);
 };
-struct FUN_0053ae30_class
+struct TESObjectLAND_View6 // src: XBOX_DEBUG_PDB 0x826ad708 (old: FUN_0053ae30_class)
 {
     int __thiscall TESObjectLAND_GetTexture(unsigned char, unsigned short);
     float __thiscall TESObjectLAND_GetTexturePercent(unsigned char, unsigned short, unsigned short);
     float __thiscall TESObjectLAND_GetTextureUsePercent(unsigned char acBlock, unsigned short asTexIndex);
 };
-struct GlobalObject_0044f440
+struct SettingT_View2 // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
     float* Float();
 };
-extern GlobalObject_0044f440 g_011c8dcc;
+extern SettingT_View2 TESGrass_fWaveOffsetRange; // src: XBOX_RETAIL_PDB 0x83001ba0 (old: g_011c8dcc)
 float TESGrass_GetWaveOffsetRange();
-struct FUN_0053ca60
+struct TESGrassAreaParam // src: XBOX_DEBUG_PDB 0x826b05b8 (old: FUN_0053ca60)
 {
-    void FUN_00b600e0();
-    FUN_0053ca60* Init();
+    void TallGrassShaderProperty_GrassParam_Constructor();
+    TESGrassAreaParam* Init();
 };
 struct Buf50
 {
@@ -324,7 +324,7 @@ struct Buf50
     int m44;
     int m48;
     int m4C;
-    void FUN_0053a510();
+    void COORD_DATA_Constructor();
 };
 struct Owner
 {
@@ -332,11 +332,11 @@ struct Owner
     bool TESObjectLAND_GetLandNormal(Buf50*, int, int);
     bool TESObjectLAND_GetLandNormal(int, int, int);
 };
-struct FUN_0053df00_Class
+struct TESObjectLAND_View42 // src: XBOX_DEBUG_PDB 0x826b2088 (old: FUN_0053df00_Class)
 {
     int __thiscall TESObjectLAND_GetNormalArray();
 };
-struct Tmp53e210
+struct COORD_DATA_View4 // src: XBOX_DEBUG_PDB 0x826ab7c0 (old: Tmp53e210)
 {
     int m00;
     int m04;
@@ -358,15 +358,15 @@ struct Tmp53e210
     int m44;
     int m48;
     int m4C;
-    void FUN_0053a510();
+    void COORD_DATA_Constructor();
 };
-struct Host53e210
+struct TESObjectLAND_View8 // src: XBOX_RETAIL_PDB 0x821f31f8 (old: Host53e210)
 {
-    bool TESObjectLAND_GetCoordData(Tmp53e210* cdata, int coord, int forcetovertex);
+    bool TESObjectLAND_GetCoordData(COORD_DATA_View4* cdata, int coord, int forcetovertex);
     bool TESObjectLAND_IsNormalSet(int a, int b);
     bool TESObjectLAND_IsNormalSet_0(int a);
 };
-struct FUN_0053e260_Class
+struct TESObjectLAND_View43 // src: XBOX_RETAIL_PDB 0x82358cd8 (old: FUN_0053e260_Class)
 {
     void* m_p;    // +0x00
     void* m_q;    // +0x04
@@ -390,10 +390,10 @@ struct FUN_0053f120_Holder
 {
     unsigned char _pad[0x28];
     NiNode*** fld28;
-    NiAVObject* GetGeometry_0053f120(FUN_0053f120_Param*);
+    NiAVObject* TESObjectLAND_GetGeometry_2(FUN_0053f120_Param*);
 };
 #include "../../include/LandscapeColorData.h"
-struct S_00592cf0
+struct BGSTextureSet_View // src: XBOX_RETAIL_PDB 0x823ab9f8 (confidence: medium) (old: S_00592cf0)
 {
     void* BGSTextureSet_GetAsShaderTextureSet();
 };
@@ -441,11 +441,11 @@ struct Param5380d0
     virtual void v39();
     virtual bool v40();
 };
-struct This5380d0
+struct bhkWorld_View53 // src: XBOX_RETAIL_PDB 0x823545e8 (old: This5380d0)
 {
     bool bhkWorld_RemoveBody(Param5380d0* p);
 };
-BSAudio* _FUN_00c85750();
+BSAudio* hkMemoryRouter_getInstance_2();
 struct Topic
 {
     virtual void f0()
@@ -460,13 +460,13 @@ struct Prm
     char pad[4];
     unsigned short val;
 };
-void Tesland_UpdateState_00538eb0(Prm* p);
+void hkReferencedObject_OperatorDelete(Prm* p);
 struct FUN_0053a5a0_Inner
 {
     char pad[32];
     void* arr[4];
 };
-struct FUN_0053a5a0_Outer
+struct TESObjectLAND_View36 // src: XBOX_DEBUG_PDB 0x826ab8a8 (old: FUN_0053a5a0_Outer)
 {
     char pad[40];
     FUN_0053a5a0_Inner* ptr;
@@ -484,9 +484,9 @@ struct FUN_0053a700_Holder
     int TESObjectLAND_GetTexture(unsigned char, unsigned short);
 };
 extern float DAT_01015f5c;
-struct FUN_0053a630_Class : public FUN_0053ae30_class
+struct TESObjectLAND_View37 : public TESObjectLAND_View6 // src: XBOX_DEBUG_PDB 0x826ab970 (old: FUN_0053a630_Class)
 {
-    int TESObjectLAND_GetMainTexture_0053a630(unsigned char acBlock, unsigned short asVertIndex);
+    int TESObjectLAND_GetMainTexture_2(unsigned char acBlock, unsigned short asVertIndex);
 };
 struct A51BF0Base
 {
@@ -497,7 +497,7 @@ struct FUN_00537d60 : A51BF0Base
     char _pad[0x18];
     int _m18;
     int _m1c;
-    FUN_00537e30_cls* NiVBChip_NiVBChip();
+    NiVBChip_View* NiVBChip_NiVBChip();
     void SetQuantity(unsigned int);
     void Initialize(unsigned int);
     void SetFlags(unsigned int);
@@ -506,22 +506,22 @@ struct FUN_00537d60 : A51BF0Base
     void SetOwner(TESQuest*);
     FUN_00537d60();
 };
-void* Object_ProcessAndReturnValue_00537d60(unsigned int a, unsigned int b, unsigned int c, int d, int e);
-struct FUN_005330d8_class
+void* NiVBChip_Create(unsigned int a, unsigned int b, unsigned int c, int d, int e);
+struct TESObjectREFR_View73 // src: XBOX_DEBUG_PDB 0x824c2438 (old: FUN_005330d8_class)
 {
     void _FNV_GetObjectReference();
 };
-struct FUN_005331f0_class
+struct TESObjectLAND_View22 // src: XBOX_DEBUG_PDB 0x826a1858 (old: FUN_005331f0_class)
 {
     void TESObjectLAND_GetSaveParentCell();
 };
-extern int DAT_0102dcd4;
-extern int DAT_0102dccc;
+extern int TESObjectLAND_vftable; // src: EXE 0x0102dcd4 (old: DAT_0102dcd4)
+extern int TESObjectLAND_vftable_18; // src: EXE 0x0102dccc (old: DAT_0102dccc)
 extern unsigned char DAT_011c9efc;
 extern int DAT_011c9f00;
 void __cdecl TESObjectLAND_InitializeStatics();
 void __cdecl ourMemset(void* p, int value, unsigned int size);
-struct FUN_00483370
+struct TESForm_View // src: XBOX_RETAIL_PDB 0x822cdf20 (old: FUN_00483370)
 {
     void* m_vt;
     int m_04;
@@ -529,13 +529,13 @@ struct FUN_00483370
     int m_0c;
     int m_10;
     int m_14;
-    FUN_00483370();
-    ~FUN_00483370();
+    TESForm_View();
+    ~TESForm_View();
 };
-struct FUN_00533240_cls
+struct TESChildCell_View // src: XBOX_DEBUG_PDB 0x826a18e0 (old: FUN_00533240_cls)
 {
     void* m_vt;
-    FUN_00533240_cls();
+    TESChildCell_View();
 };
 struct FUN_00528cb0_cls
 {
@@ -543,16 +543,16 @@ struct FUN_00528cb0_cls
     FUN_00528cb0_cls(int value);
     ~FUN_00528cb0_cls();
 };
-struct FUN_00533120_cls : FUN_00483370
+struct TESObjectLAND_View9 : TESForm_View // src: XBOX_RETAIL_PDB 0x8235a8a8 (old: FUN_00533120_cls)
 {
-    FUN_00533240_cls m_18;
+    TESChildCell_View m_18;
     int m_1c;
     int m_20;
     FUN_00528cb0_cls m_24;
     int m_28;
 
-    FUN_00533120_cls();
-    void FUN_004f15a0(int value);
+    TESObjectLAND_View9();
+    void TESForm_SetFormType(int value);
 };
 bool IsLandLoadBlocked();
 struct TESFile;
@@ -596,15 +596,15 @@ struct FUN_0045cec0
     int unk3C;
     ~FUN_0045cec0();
 };
-struct FUN_005409b0
+struct NiTPointerMap_View50 // src: XBOX_DEBUG_PDB 0x826b92e0 (old: FUN_005409b0)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    ~FUN_005409b0();
+    ~NiTPointerMap_View50();
 };
-struct FUN_00537130
+struct TESObjectLAND_LoadedLandData_View // src: XBOX_DEBUG_PDB 0x826a6b38 (old: FUN_00537130)
 {
     int unk00;
     int unk04;
@@ -612,10 +612,10 @@ struct FUN_00537130
     int unk0C;
     int unk10;
     FUN_0045cec0 m_14;
-    FUN_005409b0 m_54[4];
+    NiTPointerMap_View50 m_54[4];
     FUN_0045cec0 m_94;
 
-    ~FUN_00537130();
+    ~TESObjectLAND_LoadedLandData_View();
 };
 class D40NiObject
 {
@@ -624,10 +624,10 @@ class D40NiObject
 
     int m_uiRefCount;
 };
-class FUN_00537d40 : public D40NiObject
+class BSPackedAdditionalGeometryData_View3 : public D40NiObject // src: EXE 0x0102e1dc (old: FUN_00537d40)
 {
   public:
-    virtual ~FUN_00537d40();
+    virtual ~BSPackedAdditionalGeometryData_View3();
 };
 int TruncateFloatToInt(float value);
 bool TESForm_QEndianSwapOnSave();
@@ -638,19 +638,19 @@ void __cdecl FNV_Warning(const char* fmt, ...);
 void __cdecl TESForm_CompressSaveBuffer();
 int TESLandTexture_GetDefaultTexture();
 void __fastcall QuestPerkEntryData_Endian(void* p);
-struct FUN_0084e3a0_Class
+struct TESForm_View89 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: FUN_0084e3a0_Class)
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int TESForm_GetFormID();
 };
-struct FUN_00535aa0_Class
+struct OBJ_WEAP_CRITICAL // src: XBOX_DEBUG_PDB 0x82686348 (old: FUN_00535aa0_Class)
 {
     void OBJ_WEAP_CRITICAL_Endian();
 };
-struct FUN_004855a0_shell
+struct TESForm_View7 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0_shell)
 {
     void BeginFormRecord();
 };
-struct FUN_00485680_shell
+struct TESForm_View72 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680_shell)
 {
     void FinishFormRecord();
 };
@@ -662,7 +662,7 @@ struct FUN_004a0c10_Class
     float x;
     float y;
     float z;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
 };
 // Terrain geometry buffers: vertex/normal/color arrays at 0x04/0x08/0x0C and quadrant arrays through 0x4C exceed Data's 0x10 layout.
 struct LandscapeGeometryBuffers
@@ -697,15 +697,15 @@ struct Entry538110
     unsigned short m_02;
     float m_04;
 };
-struct FUN_0053db20_Class
+struct TESObjectLAND_View41 // src: XBOX_RETAIL_PDB 0x82361f80 (old: FUN_0053db20_Class)
 {
     void TESObjectLAND_ForceGoodNormals();
 };
-struct FUN_0053a940_Class
+struct TESObjectLAND_View40 // src: XBOX_RETAIL_PDB 0x82357350 (old: FUN_0053a940_Class)
 {
     void TESObjectLAND_AdjustTextureArrays();
 };
-struct This538110
+struct TESObjectLAND_View46 // src: XBOX_RETAIL_PDB 0x823624a8 (old: This538110)
 {
     int m_00;
     int m_04;
@@ -720,14 +720,14 @@ struct This538110
     LandscapeGeometryBuffers* m_28;
     void TESObjectLAND_Save();
 };
-struct Base8ef0
+struct hkReferencedObject_View10 // src: XBOX_DEBUG_PDB 0x826a9718 (old: Base8ef0)
 {
     virtual void v0();
     int a;
     int b;
     int c;
-    Base8ef0();
-    ~Base8ef0();
+    hkReferencedObject_View10();
+    ~hkReferencedObject_View10();
 };
 struct MA
 {
@@ -747,12 +747,12 @@ struct MC
     MC();
     void Fin(int);
 };
-struct FUN_00538d70_cls : Base8ef0
+struct hkpMoppCode_View2 : hkReferencedObject_View10 // src: EXE 0x0102e368 (old: FUN_00538d70_cls)
 {
     MA a;
     MB b;
     MC c;
-    FUN_00538d70_cls();
+    hkpMoppCode_View2();
     virtual void v0();
 };
 extern void* DAT_01187020;
@@ -763,7 +763,7 @@ struct S_00539280_Arg
     int unk08;
     unsigned int unk0c;
 };
-struct S_00539280_Obj
+struct TESForm_View118 // src: XBOX_DEBUG_PDB 0x82595bd0 (old: S_00539280_Obj)
 {
     virtual void vfn00();
     virtual void vfn01();
@@ -838,7 +838,7 @@ struct S_00539280_Obj
 };
 struct S_00539280_Owner
 {
-    S_00539280_Obj* BGSSaveFormBuffer_GetForm();
+    TESForm_View118* BGSSaveFormBuffer_GetForm();
     bool TESObjectLAND_BelongsInGroup(S_00539280_Arg* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
 };
 struct Mem960
@@ -993,17 +993,17 @@ struct Geometry960
     void NiGeometry_SetAdditionalGeometryData(void*);
     void NiAVObject_AttachProperty(Property960*);
 };
-struct Node960
+struct NiNode_View16 // src: XBOX_DEBUG_PDB 0x82539e10 (old: Node960)
 {
     void NiObjectNET_AddExtraData(const char*, Binary960*);
     Geometry960* NiNode_GetAtChecked(unsigned);
 };
 void* __cdecl BSShaderManager_CreateTangentSpaceSimple(Geometry960*);
-void __cdecl FUN_00b57e30(Node960*, int, int);
+void __cdecl BSShaderManager_PrepareObject(NiNode_View16*, int, int);
 // Terrain texture buffers: node/color arrays and four base/layer/binary tables at 0x20/0x30/0x40 differ from Data's scalar fields.
 struct LandscapeTextureBuffers
 {
-    Node960** nodes;
+    NiNode_View16** nodes;
     unsigned unk04, unk08;
     NiColorA** colors;
     unsigned unk10, unk14, unk18, unk1c;
@@ -1019,22 +1019,22 @@ struct Host960
     bool TESObjectLAND_InitLandscape();
 };
 void __cdecl NiFree(void* pvMem);
-class B53A000ExtraData
+class NiExtraData_View3 // src: XBOX_RETAIL_PDB 0x82c0e778 (old: B53A000ExtraData)
 {
   public:
-    virtual ~B53A000ExtraData();
+    virtual ~NiExtraData_View3();
 
     int m_iRefCount;
     const char* m_kName;
 };
-class FUN_0053a000_cls : public B53A000ExtraData
+class NiBinaryExtraData_View4 : public NiExtraData_View3 // src: EXE 0x0102e394 (old: FUN_0053a000_cls)
 {
   public:
-    virtual ~FUN_0053a000_cls();
+    virtual ~NiBinaryExtraData_View4();
 
     void* m_pResource;
 };
-struct LocalObj53a5e0
+struct COORD_DATA_View2 // src: XBOX_DEBUG_PDB 0x826ab7c0 (old: LocalObj53a5e0)
 {
     int m00;
     int m04;
@@ -1062,12 +1062,12 @@ struct LocalObj53a5e0
     int m4c;
     int m50;
     int m54;
-    void FUN_0053a510();
+    void COORD_DATA_Constructor();
 };
-struct FUN_0053a5e0_cls
+struct TESObjectLAND_View5 // src: XBOX_RETAIL_PDB 0x8235ac20 (old: FUN_0053a5e0_cls)
 {
-    bool TESObjectLAND_GetCoordData(LocalObj53a5e0* cdata, int coord, int forcetovertex);
-    int TESObjectLAND_GetMainTexture_0053a630(unsigned char acBlock, unsigned short asVertIndex);
+    bool TESObjectLAND_GetCoordData(COORD_DATA_View2* cdata, int coord, int forcetovertex);
+    int TESObjectLAND_GetMainTexture_2(unsigned char acBlock, unsigned short asVertIndex);
     int TESObjectLAND_GetMainTexture(int aCoord);
 };
 struct FUN_0053a7a0_Tbl
@@ -1075,7 +1075,7 @@ struct FUN_0053a7a0_Tbl
     char pad[0x40];
     float** arr[4];
 };
-struct FUN_0053a7a0_cls
+struct TESObjectLAND_View38 // src: XBOX_DEBUG_PDB 0x826abd00 (old: FUN_0053a7a0_cls)
 {
     char pad[0x28];
     FUN_0053a7a0_Tbl* m_28;
@@ -1105,7 +1105,7 @@ struct FUN_0053a830_Mid
     int m3c;
     float** tables[4];
 };
-struct FUN_0053a830_cls
+struct TESObjectLAND_View39 // src: XBOX_DEBUG_PDB 0x826abdd8 (confidence: medium) (old: FUN_0053a830_cls)
 {
     int m00;
     int m04;
@@ -1141,7 +1141,7 @@ struct C53A8A0Data
     int unk3C;
     float** m_appfTables[4];
 };
-class C53A8A0Owner
+class TESObjectLAND_View18 // src: XBOX_RETAIL_PDB 0x82354c38 (confidence: medium) (old: C53A8A0Owner)
 {
   public:
     int unk00;
@@ -1172,7 +1172,7 @@ struct WeightTables53ace0
     int* choices[4];
     float** weights[4];
 };
-struct Owner53ace0 : public FUN_0053ae30_class
+struct TESObjectLAND_View45 : public TESObjectLAND_View6 // src: XBOX_RETAIL_PDB 0x82354e50 (old: Owner53ace0)
 {
     int unk00;
     int unk04;
@@ -1188,18 +1188,18 @@ struct Owner53ace0 : public FUN_0053ae30_class
     void TESObjectLAND_SetNewDefaultTexture(unsigned char acBlock, unsigned short asNewDefaultIndex);
 };
 extern float DAT_01017a3c;
-struct FNv53b450_Point
+struct NiPoint3_View185 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FNv53b450_Point)
 {
     float x;
     float y;
     float z;
     void FUN_006815c0();
 };
-struct FNv53b450_Source
+struct TESObjectLAND_View4 // src: XBOX_DEBUG_PDB 0x826a27a0 (old: FNv53b450_Source)
 {
     int TESObjectLAND_GetCellX();
-    int FUN_00534010();
-    FNv53b450_Point* TESObjectLAND_GetVertexLocation(FNv53b450_Point* output, unsigned char flags, unsigned short cellIndex, const int* x,
+    int TESObjectLAND_GetCellY();
+    NiPoint3_View185* TESObjectLAND_GetVertexLocation(NiPoint3_View185* output, unsigned char flags, unsigned short cellIndex, const int* x,
                                   const int* y);
 };
 class B3CA80Map
@@ -1237,7 +1237,7 @@ struct B3CA80Data
     int unk50;
     B3CA80Map m_akMaps[4];
 };
-class B3CA80Owner
+class TESObjectLAND_View17 // src: XBOX_RETAIL_PDB 0x823585a8 (old: B3CA80Owner)
 {
   public:
     unsigned int TESObjectLAND_GetGrassParameters(int aiBlock, int aiVert);
@@ -1265,11 +1265,11 @@ struct Cell53
 {
     Obj53* TESObjectCELL_GetLand();
 };
-struct FUN_00461c20_Holder
+struct TESDataHandler_View16 // src: XBOX_RETAIL_PDB 0x822ac888 (old: FUN_00461c20_Holder)
 {
     Cell53* GetOrCreateCell(int aiX, int aiY, TESWorldSpace* apWorldSpace, bool abCreateCell);
 };
-extern FUN_00461c20_Holder* DAT_011c3f2c;
+extern TESDataHandler_View16* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 struct This53
 {
     void TESObjectLAND_FillLands8(Obj53** pL8, bool abForceLoad, unsigned char* apLoaded);
@@ -1293,7 +1293,7 @@ struct B3DA60Rect
     int m_iRight;
     int m_iTop;
 };
-class B3DA60Object
+class TESObjectLAND_View3 // src: XBOX_RETAIL_PDB 0x821f3138 (old: B3DA60Object)
 {
   public:
     double GetPosY();
@@ -1302,16 +1302,16 @@ class B3DA60Object
 };
 extern float DAT_01015f5c;
 extern float DAT_01016970;
-struct FUN_0053f390_v3
+struct NiPoint3_View200 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_0053f390_v3)
 {
     float x;
     float y;
     float z;
     void FUN_006815c0();
 };
-struct FUN_0053f390_cls
+struct TESObjectLAND_View14 // src: XBOX_RETAIL_PDB 0x821f3780 (old: FUN_0053f390_cls)
 {
-    void TESObjectLAND_GetVertex(int n, int i, FUN_0053f390_v3* out);
+    void TESObjectLAND_GetVertex(int n, int i, NiPoint3_View200* out);
     NiPoint2* TESObjectLAND_GetMinMaxBlockHeight(NiPoint2* out, int n);
 };
 struct UVBounds
@@ -1319,8 +1319,8 @@ struct UVBounds
     float x, y, z, w;
 };
 extern NiPoint3 DAT_011f426c;
-extern NiPoint2 DAT_011f4980;
-extern UVBounds DAT_011a9bd0;
+extern NiPoint2 NiPoint2_ZERO; // src: XBOX_RETAIL_PDB 0x83106010 (old: DAT_011f4980)
+extern UVBounds NiColorA_BLACK; // src: XBOX_RETAIL_PDB 0x83043c0c (old: DAT_011a9bd0)
 struct TextureSample
 {
     short FUN_004a8ae0();
@@ -1333,19 +1333,19 @@ struct TexturePointer
 };
 struct TextureManager
 {
-    void* FUN_006fce30(const NiPoint3&);
-    void* FUN_006fce70(const NiPoint3&);
-    TexturePointer* FUN_006fceb0(const NiPoint3&);
+    void* BGSTerrainManager_GetDiffuseTextureForPoint(const NiPoint3&);
+    void* BGSTerrainManager_GetNormalTextureForPoint(const NiPoint3&);
+    TexturePointer* BGSTerrainManager_GetChunkForPoint(const NiPoint3&);
 };
 struct WorldManager
 {
-    TextureManager* FUN_00586170();
+    TextureManager* TESWorldSpace_GetTerrainManager();
 };
 struct TESView
 {
     WorldManager* FUN_004fd3e0();
 };
-extern TESView* DAT_011dea10;
+extern TESView* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 struct ShaderProperty
 {
     virtual void v00();
@@ -1457,7 +1457,7 @@ struct ShaderProperty
 struct QuadNode
 {
     QuadNode* NiNode_GetAtChecked(int);
-    ShaderProperty* FUN_00a59d30(int);
+    ShaderProperty* NiAVObject_GetProperty(int);
 };
 struct TESFileRecordLoader
 {
@@ -1516,18 +1516,18 @@ struct Surface
     TESFileRecordLoader* data;
     void TESObjectLAND_InitDistantTextureBlending();
 };
-struct FUN_00538ef0
+struct hkReferencedObject_View28 // src: XBOX_DEBUG_PDB 0x826a9718 (old: FUN_00538ef0)
 {
     virtual void VirtualMethod();
-    ~FUN_00538ef0();
+    ~hkReferencedObject_View28();
     int m_kPointA;
     int m_kPointB;
-    FUN_00538ef0();
+    hkReferencedObject_View28();
 };
-struct FUN_0056d640 : FUN_00538ef0
+struct hkpShape_View : hkReferencedObject_View28 // src: EXE 0x010305a8 (old: FUN_0056d640)
 {
     B006815c0 m_quantity;
-    FUN_0056d640(unsigned int quantity);
+    hkpShape_View(unsigned int quantity);
 };
 struct LandFormBase
 {
@@ -1576,13 +1576,13 @@ extern bool g_landBuffersReady;
 extern LandNiPointer_tesland_od_variant_rtti_variant g_landNiPointer;
 extern LandVirtualResource* g_landShared0;
 extern LandVirtualResource* g_landShared1;
-struct FUN_00533260 : LandFormBase, TESChildCell
+struct TESObjectLAND_View10 : LandFormBase, TESChildCell // src: XBOX_RETAIL_PDB 0x8235c550 (old: FUN_00533260)
 {
     int unk1C;
     int unk20;
     LandMember24 unk24;
     virtual TESObjectCELL* GetSaveParentCell();
-    virtual ~FUN_00533260();
+    virtual ~TESObjectLAND_View10();
     void ClearData();
 };
 struct LandPoint3
@@ -1763,7 +1763,7 @@ struct VertOwner
     bool IsLoaded();
     void TESObjectLAND_GetNormal(unsigned int index, unsigned int vert, VertPt& out);
 };
-extern NiColorA DAT_011a9be0;
+extern NiColorA NiColorA_WHITE; // src: XBOX_RETAIL_PDB 0x83043c1c (old: DAT_011a9be0)
 struct Buffer_5345c0
 {
     void* data;
@@ -1811,24 +1811,24 @@ struct Format_5345c0
     virtual void v34();
     virtual bool HasColor();
 };
-struct Geometry_5345c0
+struct NiGeometry_View3 // src: XBOX_DEBUG_PDB 0x825cdcd0 (old: Geometry_5345c0)
 {
     unsigned int NiGeometry_GetNormals();
     NiColorA* GetNextProc();
     NiGeometryData* NiGeometry_GetModelData();
 };
-struct Node_5345c0
+struct NiNode_View45 // src: XBOX_DEBUG_PDB 0x824fb868 (old: Node_5345c0)
 {
-    Geometry_5345c0* FUN_0043b4a0(unsigned int);
+    NiGeometry_View3* NiNode_GetAt(unsigned int);
 };
 struct Store_5345c0
 {
-    Node_5345c0** nodes;
+    NiNode_View45** nodes;
     int unk04;
     int unk08;
     NiColorA** colors;
 };
-struct FUN_005345c0_shell
+struct TESObjectLAND_View13 // src: XBOX_DEBUG_PDB 0x8253c7a8 (old: FUN_005345c0_shell)
 {
     int unk00;
     int unk04;
@@ -1844,7 +1844,7 @@ struct FUN_005345c0_shell
     bool TESObjectLAND_HasVertices();
     void TESObjectLAND_GetColorA(unsigned int iblock, unsigned int index, NiColorA& color);
 };
-struct FUN_00534780_Class
+struct NiGeometryDataIteratorNiColorA // src: XBOX_DEBUG_PDB 0x826a3568 (old: FUN_00534780_Class)
 {
     int m_00;
     int m_04;
@@ -1947,14 +1947,14 @@ struct UpdateData
 struct Shape;
 struct GeomData
 {
-    void FUN_00a67090(int);
-    void FUN_00a67050(int);
-    void FUN_004410f0(bool);
+    void NiGeometryData_MarkAsChanged(int);
+    void NiGeometryData_SetConsistency(int);
+    void NiGeometryData_SetCompressFlags(bool);
     void SetByteAtOffset38(int);
 };
 struct Property
 {
-    int FUN_008d8520();
+    int BSShaderNoLightingProperty_GetBaseTexture();
     void* GetStringAtOffset();
 };
 // pdb: class Model, size 0x10 (here 0x1), 4 members
@@ -2027,10 +2027,10 @@ struct Scene
     virtual void vf0();
     virtual void vf4();
     virtual void Attach(int, Shape*);
-    bool GetAppCulled_00456610();
-    void FUN_00450f90(bool);
+    bool NiAVObject_GetAppCulled();
+    void NiAVObject_SetAppCulled(bool);
     void AttachProperty(void*);
-    Model* FUN_006629f0();
+    Model* BSFaceGenNiNode_GetAnimationData();
     void BSMultiBound_SetHalfExtents(const NiPoint3&);
     void Update(UpdateData&);
     void UpdateProperties();
@@ -2038,7 +2038,7 @@ struct Scene
 struct Shape
 {
     unsigned short NiGeometry_GetVertexCount();
-    void* FUN_0049ec60();
+    void* NiGeometry_GetVertices();
     Bound* NiGeometry_GetModelBound();
     GeomData* NiGeometry_GetModelData();
     Property* CombatController_GetTarget();
@@ -2116,7 +2116,7 @@ struct Renderer
 Renderer* NiXenonRenderer_GetRenderer();
 struct Cell
 {
-    Scene* Get3D_00545cb0();
+    Scene* TESObjectCELL_Get3D();
 };
 struct Mopp
 {
@@ -2300,8 +2300,8 @@ struct SceneCleanup
     BoneTransformData* data;
     void TESObjectLAND_Detach3D();
 };
-ShadowSceneNode* __cdecl FUN_00450b80(int index);
-void* __cdecl Object_AllocateStorage_0056d280(unsigned int size);
+ShadowSceneNode* __cdecl BSShaderManager_GetShadowSceneNode(int index);
+void* __cdecl hkpShape_OperatorNew(unsigned int size);
 void* __cdecl FUN_00401460(void* destination, const void* source, unsigned int size);
 struct Buffer538c00
 
@@ -2311,15 +2311,15 @@ struct Buffer538c00
 
     unsigned int m04;
 
-    void __thiscall UpdateState_00540750(unsigned int size);
+    void __thiscall hkArray_setSize(unsigned int size);
 
     void* __thiscall Modelloader_GetReferencedThis();
 };
-struct Output538c00
+struct hkpMoppCode_View4 // src: XBOX_DEBUG_PDB 0x826a9698 (old: Output538c00)
 
 {
 
-    virtual ~Output538c00();
+    virtual ~hkpMoppCode_View4();
 
     unsigned int m04;
 
@@ -2341,36 +2341,36 @@ struct Output538c00
 
     unsigned int m2c;
 
-    Output538c00();
+    hkpMoppCode_View4();
     static void* operator new(unsigned int nbytes)
     {
-        return Object_AllocateStorage_0056d280(nbytes);
+        return hkpShape_OperatorNew(nbytes);
     }
 };
-struct FUN_00538c00_Class
+struct TESObjectLAND_View32 // src: XBOX_RETAIL_PDB 0x8235c280 (old: FUN_00538c00_Class)
 
 {
 
-    char __thiscall TESObjectLAND_ReadMoppCodeFromBuffer(const void* apBuffer, unsigned int aiBufferSize, Output538c00** apOutCode);
+    char __thiscall TESObjectLAND_ReadMoppCodeFromBuffer(const void* apBuffer, unsigned int aiBufferSize, hkpMoppCode_View4** apOutCode);
 };
 struct Mesh53;
 struct Buffer53
 {
     void ComputeBoundingSphere();
 };
-struct Texture53Data
+struct BGSTextureSet_View2 // src: XBOX_RETAIL_PDB 0x823ab9f8 (confidence: medium) (old: Texture53Data)
 {
     void* BGSTextureSet_GetAsShaderTextureSet();
 };
 struct Texture53
 {
-    Texture53Data* NiAVObject_GetParent();
+    BGSTextureSet_View2* NiAVObject_GetParent();
     unsigned char TESLandTexture_GetSpecularExponent();
 };
 struct GeoData53
 {
     void* FUN_0059bb30();
-    void FUN_00a67090(int);
+    void NiGeometryData_MarkAsChanged(int);
     void NiGeometryData_StoreNormalBinormalTangent(int);
 };
 struct Mesh53
@@ -2383,10 +2383,10 @@ struct Mesh53
     virtual void slot5();
     virtual Mesh53* AsMesh();
     unsigned short NiGeometry_GetVertexCount();
-    void* FUN_0049ec60();
+    void* NiGeometry_GetVertices();
     Buffer53* NiGeometry_GetModelBound(unsigned short, void*);
     GeoData53* NiGeometry_GetModelData();
-    NiTimeController* FUN_00a59d30(int);
+    NiTimeController* NiAVObject_GetProperty(int);
 };
 struct Update53
 {
@@ -2394,7 +2394,7 @@ struct Update53
     bool update;
     bool flags;
     int unk08;
-    void FUN_0043d410(float, bool, bool);
+    void NiUpdateData_Constructor(float, bool, bool);
 };
 struct Node53
 {
@@ -2441,8 +2441,8 @@ struct Worker53
     void TESObjectLAND_UpdateMesh(bool updatescene, int pL8);
 };
 void* __cdecl FormHeap_Allocate(unsigned int size);
-void __cdecl FormHeapFreeAndLog_00401030(void* memory);
-struct LayerOwner53a940 : Owner53ace0
+void __cdecl OperatorDelete(void* memory);
+struct TESObjectLAND_View16 : TESObjectLAND_View45 // src: XBOX_RETAIL_PDB 0x82357350 (old: LayerOwner53a940)
 {
     void TESObjectLAND_RemoveTextureFromArrays(unsigned char quadrant, unsigned short layer);
     void TESObjectLAND_AdjustTextureArrays();
@@ -2675,12 +2675,12 @@ struct SampleSetting
 {
     float* Float();
 };
-extern SampleSetting g_011c9f38;
+extern SampleSetting fTexturePctThreshold; // src: XBOX_RETAIL_PDB 0x83002cdc (old: g_011c9f38)
 struct IntSetting
 {
     int* Int();
 };
-extern IntSetting g_011c9f74, g_011c9fb8;
+extern IntSetting iMaxGrassTypesPerTexture, iGrassDensityEvalSize; // src: XBOX_RETAIL_PDB 0x83002cc4 (old: g_011c9f74)
 extern unsigned long DAT_011c9f6c;
 struct TerrainOwner
 {
@@ -2689,12 +2689,12 @@ struct TerrainOwner
     float TESObjectLAND_GetDefaultTexturePercent(unsigned char, unsigned short);
     bool TESObjectLAND_CalculateGrasParams();
 };
-struct Pt53d8f0
+struct NiPoint3_View234 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Pt53d8f0)
 {
     float x;
     float y;
     float z;
-    Pt53d8f0();
+    NiPoint3_View234();
 };
 struct Edges53d8f0
 {
@@ -2710,10 +2710,10 @@ struct Edges53d8f0
 struct LandData53d8f0
 {
     int unk00;
-    Pt53d8f0** normals;
-    Pt53d8f0** vertices;
+    NiPoint3_View234** normals;
+    NiPoint3_View234** vertices;
 };
-struct Land53d8f0
+struct TESObjectLAND_View // src: XBOX_DEBUG_PDB 0x826a2ae0 (old: Land53d8f0)
 {
     int unk00;
     int unk04;
@@ -2729,8 +2729,8 @@ struct Land53d8f0
 
     bool IsLoaded();
     void FindEdges(Edges53d8f0* pL8, int abForceLoad, int apLoaded);
-    bool TestPoint(void* other, Pt53d8f0* pt);
-    void FixPoint(int quad, int index, Pt53d8f0* pt, Edges53d8f0* edges);
+    bool TestPoint(void* other, NiPoint3_View234* pt);
+    void FixPoint(int quad, int index, NiPoint3_View234* pt, Edges53d8f0* edges);
     void SetFlag(bool value);
     void TESObjectLAND_SetLandNormals(Edges53d8f0* pL8, void* apCalcRect);
 };
@@ -2742,7 +2742,7 @@ struct NormalPoint
     NormalPoint& operator+=(const NormalPoint&);
 };
 extern NormalPoint NiPoint3_ZERO;
-extern unsigned short* DAT_011c9ee8;
+extern unsigned short* TESObjectLAND_pDefTriListBLOCK; // src: XBOX_RETAIL_PDB 0x8306a0a8 (old: DAT_011c9ee8)
 void __cdecl NiPoint3_UnitizeVector(NormalPoint*);
 void __cdecl NormalizePoints(NormalPoint*, int, int);
 struct NormalData
@@ -2806,7 +2806,7 @@ struct LandData53f
     char pad00[0x18];
     NiPoint2 kHeight;
 };
-struct FUN_0053f440_shell
+struct TESObjectLAND_View7 // src: XBOX_RETAIL_PDB 0x82354bd8 (old: FUN_0053f440_shell)
 {
     char pad00[0x1c];
     unsigned int uiFlags;
@@ -2818,31 +2818,31 @@ struct FUN_0053f440_shell
     NiPoint2 TESObjectLAND_GetMinMaxLandHeight();
 };
 
-struct LandFile535d
+struct TESFile_View // src: XBOX_DEBUG_PDB 0x824a0bd0 (old: LandFile535d)
 {
-    LandFile535d* FUN_004739b0();
+    TESFile_View* TESFile_GetThreadSafeFile();
     bool FindForm(void* form);
-    unsigned char FUN_00472660();
+    unsigned char TESFile_GetTESForm_2();
     unsigned int GetOffset();
     bool SetOffset(unsigned int _uBlockOffset);
     int GetChunkID();
     unsigned int GetChunkSize();
     bool GetChunkData(void* pdata, unsigned int maxSize);
-    bool FUN_00401680();
+    bool TESFile_QEndian();
     bool GetNextChunk();
     const char* GetFilename();
 };
-struct LandWorld535d
+struct TESWorldSpace_View12 // src: XBOX_RETAIL_PDB 0x823a0818 (old: LandWorld535d)
 {
-    bool TESWorldSpace_FindLandDataInFile(int aiX, int aiY, LandFile535d** apOutFile, unsigned int* aiOutOffset);
+    bool TESWorldSpace_FindLandDataInFile(int aiX, int aiY, TESFile_View** apOutFile, unsigned int* aiOutOffset);
 };
-struct LandTextureRecord535d
+struct FILE_TEX_DATA_View // src: XBOX_DEBUG_PDB 0x826a4bf0 (old: LandTextureRecord535d)
 {
     unsigned int formID;
     unsigned char quad7;
     unsigned char unused05;
     unsigned short bPlayerPlayerDead;
-    void ProcessState_00535a60();
+    void FILE_TEX_DATA_Endian();
 };
 struct LandNormal535d
 {
@@ -2868,12 +2868,12 @@ struct LandWeight535d
 struct LandVector535d
 {
     float x, y, z;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
 };
-struct LandReference535d
+struct hkReferencedObject_View5 // src: XBOX_RETAIL_PDB 0x8295efd0 (old: LandReference535d)
 {
     void removeReference();
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 struct LandData535d
 {
@@ -2887,18 +2887,18 @@ struct LandData535d
     TESLandTexture* baseTextures[4];
     TESLandTexture** textures[4];
     void* oldWeightsB[4];
-    LandReference535d* reference;
+    hkReferencedObject_View5* reference;
     int unk54, unk58, unk5c, unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
     int unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c;
     float centerHeight;
 };
 struct LandCell535d
 {
-    int FUN_00544c60();
-    int FUN_00544c30();
+    int TESObjectCELL_GetDataY();
+    int TESObjectCELL_GetDataX();
 };
 TESForm* TESForm_GetFormByNumericID(unsigned int);
-void ResolveFormID(unsigned int*, LandFile535d*);
+void TESForm_AddCompileIndex(unsigned int*, TESFile_View*);
 void MessageHandler_IncDisableWarningCount(bool);
 extern const char DAT_01015890[];
 extern const char DAT_0102e170[], DAT_0102e120[], DAT_0102e0dc[], DAT_0102e088[], DAT_0102e038[], DAT_0102dfe8[];
@@ -2909,13 +2909,13 @@ struct LandOwner535d : public TESLandFlagsView
     NiPointer<QueuedFile> queued;
     LandData535d* data;
     bool TESObjectLAND_GetLandRemapped();
-    LandFile535d* GetFile(int aiIndex);
-    LandWorld535d* TESObjectLAND_GetWorldSpace();
+    TESFile_View* GetFile(int aiIndex);
+    TESWorldSpace_View12* TESObjectLAND_GetWorldSpace();
     int TESObjectLAND_GetCellX();
-    int FUN_00534010();
+    int TESObjectLAND_GetCellY();
     LandCell535d* BGSSaveFormBuffer_GetForm();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void TESObjectLAND_ReadMoppCodeFromBuffer(void*, unsigned int, LandReference535d**);
+    unsigned int TESForm_GetFormID();
+    void TESObjectLAND_ReadMoppCodeFromBuffer(void*, unsigned int, hkReferencedObject_View5**);
     void TESObjectLAND_SetGoodMopp(bool);
     void TESObjectLAND_SetTexturePercent(unsigned char, unsigned short, unsigned short, float);
     void TESObjectLAND_AdjustTextureArrays();
@@ -2932,18 +2932,18 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
     int quad7 = -1;
     int bPlayerPlayerDead = -1;
     bool failedActor_2 = false;
-    LandFile535d* _fileIndex = 0;
+    TESFile_View* _fileIndex = 0;
     unsigned int _uBlockOffset = 0;
     if (!TESObjectLAND_GetLandRemapped())
     {
         if (!(flags & 1) && !(flags & 2) && !(flags & 4))
             return true;
-        _fileIndex = GetFile(-1)->FUN_004739b0();
+        _fileIndex = GetFile(-1)->TESFile_GetThreadSafeFile();
         if (!_fileIndex->FindForm(this))
             failedActor_2 = true;
         if (!failedActor_2)
         {
-            unsigned char formType = _fileIndex->FUN_00472660();
+            unsigned char formType = _fileIndex->TESFile_GetTESForm_2();
             if (formType != 0x42)
                 failedActor_2 = true;
         }
@@ -2952,19 +2952,19 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
     }
     else
     {
-        LandWorld535d* world = TESObjectLAND_GetWorldSpace();
-        if (!world || !world->TESWorldSpace_FindLandDataInFile(TESObjectLAND_GetCellX(), FUN_00534010(), &_fileIndex, &_uBlockOffset))
+        TESWorldSpace_View12* world = TESObjectLAND_GetWorldSpace();
+        if (!world || !world->TESWorldSpace_FindLandDataInFile(TESObjectLAND_GetCellX(), TESObjectLAND_GetCellY(), &_fileIndex, &_uBlockOffset))
             return true;
     }
     if (failedActor_2)
     {
         MessageHandler_IncDisableWarningCount(false);
-        FNV_Warning(DAT_0102e170, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), BGSSaveFormBuffer_GetForm()->FUN_00544c30(), BGSSaveFormBuffer_GetForm()->FUN_00544c60(),
+        FNV_Warning(DAT_0102e170, TESForm_GetFormID(), BGSSaveFormBuffer_GetForm()->TESObjectCELL_GetDataX(), BGSSaveFormBuffer_GetForm()->TESObjectCELL_GetDataY(),
                     _fileIndex ? _fileIndex->GetFilename() : DAT_01015890);
         MessageHandler_IncDisableWarningCount(true);
         return false;
     }
-    LandFile535d* _streamSize = _fileIndex;
+    TESFile_View* _streamSize = _fileIndex;
     if (!_streamSize->SetOffset(_uBlockOffset))
         return false;
     bool _tilesHeight = false;
@@ -2980,7 +2980,7 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
             {
                 unsigned int loadedFlags;
                 _streamSize->GetChunkData(&loadedFlags, 4);
-                if (_streamSize->FUN_00401680())
+                if (_streamSize->TESFile_QEndian())
                     QuestPerkEntryData_Endian(&loadedFlags);
                 loadedFlags &= 7;
                 flags &= ~7;
@@ -2999,7 +2999,7 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
             TESObjectLAND_ReadMoppCodeFromBuffer(buffer, size, &data->reference);
             if (data->reference)
             {
-                data->reference->FUN_00c90510();
+                data->reference->hkReferencedObject_addReference();
                 TESObjectLAND_SetGoodMopp(true);
             }
             delete[] buffer;
@@ -3010,7 +3010,7 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
             {
                 LandHeight535d record;
                 _streamSize->GetChunkData(&record, sizeof(record));
-                if (_streamSize->FUN_00401680())
+                if (_streamSize->TESFile_QEndian())
                     record.QuestPerkEntryData_Endian();
                 data->heightRange = NiPoint2(DAT_01016970, DAT_01015f5c);
                 float _pMPrev = record.base;
@@ -3063,7 +3063,7 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
                         data->_cNormal[Diff6][ProjectedLoc8].x = record[index].x / 127.0f;
                         data->_cNormal[Diff6][ProjectedLoc8].y = record[index].y / 127.0f;
                         data->_cNormal[Diff6][ProjectedLoc8].z = record[index].z / 127.0f;
-                        data->_cNormal[Diff6][ProjectedLoc8].Unitize_004a0c10();
+                        data->_cNormal[Diff6][ProjectedLoc8].NiPoint3_Unitize_2();
                     }
                 }
                 _cNormal = true;
@@ -3089,16 +3089,16 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
         case 0x54585442:
             if (flags & 4)
             {
-                LandTextureRecord535d record;
+                FILE_TEX_DATA_View record;
                 ourMemset(&record, 0, sizeof(record));
                 _streamSize->GetChunkData(&record, sizeof(record));
-                if (_streamSize->FUN_00401680())
-                    record.ProcessState_00535a60();
-                ResolveFormID(&record.formID, _streamSize);
+                if (_streamSize->TESFile_QEndian())
+                    record.FILE_TEX_DATA_Endian();
+                TESForm_AddCompileIndex(&record.formID, _streamSize);
                 data->baseTextures[record.quad7] = dynamic_cast<TESLandTexture*>(TESForm_GetFormByNumericID(record.formID));
                 if (!data->baseTextures[record.quad7])
                 {
-                    FNV_Warning(DAT_0102e120, TESObjectLAND_GetCellX(), FUN_00534010(), record.formID, record.quad7);
+                    FNV_Warning(DAT_0102e120, TESObjectLAND_GetCellX(), TESObjectLAND_GetCellY(), record.formID, record.quad7);
                     loc1ac = true;
                 }
                 else
@@ -3113,25 +3113,25 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
         case 0x54585441:
             if (flags & 4)
             {
-                LandTextureRecord535d record;
+                FILE_TEX_DATA_View record;
                 ourMemset(&record, 0, sizeof(record));
                 _streamSize->GetChunkData(&record, sizeof(record));
-                if (_streamSize->FUN_00401680())
-                    record.ProcessState_00535a60();
+                if (_streamSize->TESFile_QEndian())
+                    record.FILE_TEX_DATA_Endian();
                 if (record.bPlayerPlayerDead > 5)
                 {
-                    FNV_Warning(DAT_0102e0dc, TESObjectLAND_GetCellX(), FUN_00534010(), record.bPlayerPlayerDead, record.quad7);
+                    FNV_Warning(DAT_0102e0dc, TESObjectLAND_GetCellX(), TESObjectLAND_GetCellY(), record.bPlayerPlayerDead, record.quad7);
                     record.bPlayerPlayerDead = 5;
                     loc1ac = true;
                 }
                 TESLandTexture* _strEyeTexture = 0;
                 if (record.formID)
                 {
-                    ResolveFormID(&record.formID, _streamSize);
+                    TESForm_AddCompileIndex(&record.formID, _streamSize);
                     _strEyeTexture = dynamic_cast<TESLandTexture*>(TESForm_GetFormByNumericID(record.formID));
                     if (!_strEyeTexture)
                     {
-                        FNV_Warning(DAT_0102e088, TESObjectLAND_GetCellX(), FUN_00534010(), record.formID, record.quad7);
+                        FNV_Warning(DAT_0102e088, TESObjectLAND_GetCellX(), TESObjectLAND_GetCellY(), record.formID, record.quad7);
                         loc1ac = true;
                     }
                 }
@@ -3161,7 +3161,7 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
                         unsigned int count = size >> 3;
                         for (unsigned int k = 0; k < count; k++)
                         {
-                            if (_streamSize->FUN_00401680())
+                            if (_streamSize->TESFile_QEndian())
                                 oldWeightsB[k].OBJ_WEAP_CRITICAL_Endian();
                             TESObjectLAND_SetTexturePercent((unsigned char)quad7, oldWeightsB[k].vertex, (unsigned short)bPlayerPlayerDead,
                                          oldWeightsB[k].weight);
@@ -3171,7 +3171,7 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
                     }
                     else
                     {
-                        FNV_Warning(DAT_0102e038, TESObjectLAND_GetCellX(), FUN_00534010(), _streamSize->GetFilename());
+                        FNV_Warning(DAT_0102e038, TESObjectLAND_GetCellX(), TESObjectLAND_GetCellY(), _streamSize->GetFilename());
                         loc1ac = true;
                     }
                 }
@@ -3184,6 +3184,6 @@ bool LandOwner535d::TESObjectLAND_LoadVerticesIntoArrays()
     if (loc1ac)
         TESObjectLAND_AdjustTextureArrays();
     if (_tilesHeight && !_cNormal)
-        FNV_Warning(DAT_0102dfe8, TESObjectLAND_GetCellX(), FUN_00534010(), _streamSize->GetFilename());
+        FNV_Warning(DAT_0102dfe8, TESObjectLAND_GetCellX(), TESObjectLAND_GetCellY(), _streamSize->GetFilename());
     return true;
 }

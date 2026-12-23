@@ -159,18 +159,18 @@ bool FUN_00509c20_shell::IsFlag4Set()
     return (((char*)this)[0x64] & 4) ? true : false;
 }
 
-struct FUN_00509c90_shell
+struct TESGrass_View2 // src: XBOX_RETAIL_PDB 0x823322d8 (old: FUN_00509c90_shell)
 {
-    void FUN_00509cc0();
+    void TESGrass_Destructor();
     void* DestroyIfFlagged(unsigned int flags);
 };
 
-// Calls FUN_00509cc0, then deletes this if flags has bit 1 set, and returns this.
+// Calls TESGrass_Destructor, then deletes this if flags has bit 1 set, and returns this.
 // @fnv 0x00509c90
 // pdb: TESGrass::`scalar deleting destructor' | TESGrass.obj | retail, vtable slot, high
-void* FUN_00509c90_shell::DestroyIfFlagged(unsigned int flags)
+void* TESGrass_View2::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00509cc0();
+    TESGrass_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -255,13 +255,13 @@ char FUN_006fe520_shell::GetByteAtOffset48()
     return *(char*)(((char*)this) + 0x48);
 }
 
-struct FUN_009cdac0_shell
+struct CombatMovementRestrictions_View // src: XBOX_DEBUG_PDB 0x82da4568 (old: FUN_009cdac0_shell)
 {
     float GetField60Float();
 };
 
 // @fnv 0x009cdac0
-float FUN_009cdac0_shell::GetField60Float()
+float CombatMovementRestrictions_View::GetField60Float()
 {
     return *(float*)((char*)this + 0x60);
 }
@@ -277,11 +277,11 @@ float FUN_009d1b50_shell::GetField54Float()
     return *(float*)((char*)this + 0x54);
 }
 
-struct FUN_00508140_shell
+struct TESEffectShader_View4 // src: XBOX_DEBUG_PDB 0x826626f0 (old: FUN_00508140_shell)
 {
     void __thiscall TESEffectShader_AnimateEdgeEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, unsigned char abFade);
 };
-struct FUN_005082b0_shell
+struct TESEffectShader_View5 // src: XBOX_DEBUG_PDB 0x82662948 (old: FUN_005082b0_shell)
 {
     void __thiscall TESEffectShader_AnimateValue(float afCurrentValue, float afTimeDelta, float afTime, unsigned char abFade, float afFadeIn, float afFadeOut, float afFullTime, float afFullValue,
                                    float afPersistentValue);
@@ -290,14 +290,14 @@ struct FUN_005082b0_shell
 // src: COMMUNITY 0x00508140
 // pdb: TESEffectShader::AnimateEdgeEffectAlpha | TESEffectShader.obj | debug, upstream name already matches, high
 // pdb params: afCurrentAlpha, afTimeDelta, afTime, abFade
-void __thiscall FUN_00508140_shell::TESEffectShader_AnimateEdgeEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, unsigned char abFade)
+void __thiscall TESEffectShader_View4::TESEffectShader_AnimateEdgeEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, unsigned char abFade)
 {
-    reinterpret_cast<FUN_005082b0_shell*>(this)->TESEffectShader_AnimateValue(
+    reinterpret_cast<TESEffectShader_View5*>(this)->TESEffectShader_AnimateValue(
         afCurrentAlpha, afTimeDelta, afTime, abFade, reinterpret_cast<FUN_009d1b50_shell*>(this)->GetField54Float(),
         reinterpret_cast<TESGrass*>(this)->TESGrass::GetLowestAllowedSlope(),
         reinterpret_cast<FUN_005081b0_shell*>(this)->GetFloatAtOffset58(),
         reinterpret_cast<PathingRequest*>(this)->GetSmoothingRandomness(),
-        reinterpret_cast<FUN_009cdac0_shell*>(this)->GetField60Float());
+        reinterpret_cast<CombatMovementRestrictions_View*>(this)->GetField60Float());
 }
 
 extern const double DAT_01023128;
@@ -315,52 +315,52 @@ float Grass00509ac0::TESGrass_GetMinSlope()
     return m49 * DAT_01023128;
 }
 
-struct FUN_004855a0
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M();
 };
-struct FUN_00485680
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
     void M();
 };
-struct FUN_00485e00_shell
+struct TESForm_View13 // src: XBOX_DEBUG_PDB 0x825965e0 (old: FUN_00485e00_shell)
 {
     void TESForm___SaveData(int, int);
 };
 extern "C" unsigned char __cdecl TESForm_QEndianSwapOnSave();
-struct FUN_004891d0_shell
+struct BSSendSceneGraphCommand_View3 // src: XBOX_DEBUG_PDB 0x8329ff50 (old: FUN_004891d0_shell)
 {
     void __thiscall WriteToBuffer(unsigned int a, unsigned int b);
 };
-struct FUN_0050a1d0_shell
+struct TESGrass_View6 // src: XBOX_RETAIL_PDB 0x82331d98 (old: FUN_0050a1d0_shell)
 {
     void TESGrass_Save();
 };
 // @fnv 0x0050a1d0
 // src: XBOX_PDB 0x0050a1d0
 // pdb: TESGrass::Save | TESGrass.obj | retail, upstream name already matches, high
-void FUN_0050a1d0_shell::TESGrass_Save()
+void TESGrass_View6::TESGrass_Save()
 {
-    ((FUN_004855a0*)this)->M();
-    ((FUN_004891d0_shell*)((char*)this + 0x30))->WriteToBuffer(0x4c444f4d, 0x54444f4d);
+    ((TESForm_View70*)this)->M();
+    ((BSSendSceneGraphCommand_View3*)((char*)this + 0x30))->WriteToBuffer(0x4c444f4d, 0x54444f4d);
     if (TESForm_QEndianSwapOnSave())
         ((TESGrass__GRASS_DATA*)((char*)this + 0x48))->TESGrass_GRASS_DATA_Endian();
-    ((FUN_00485e00_shell*)this)->TESForm___SaveData((int)((char*)this + 0x48), 0x20);
+    ((TESForm_View13*)this)->TESForm___SaveData((int)((char*)this + 0x48), 0x20);
     if (TESForm_QEndianSwapOnSave())
         ((TESGrass__GRASS_DATA*)((char*)this + 0x48))->TESGrass_GRASS_DATA_Endian();
-    ((FUN_00485680*)this)->M();
+    ((TESForm_View71*)this)->M();
 }
 
 struct FUN_005e78f0_t
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-struct R00624700
+struct hkpSimulationIsland_View13 // src: XBOX_DEBUG_PDB 0x8280fa60 (old: R00624700)
 {
-    void* _ref_00624700();
+    void* getEntities();
 };
 void* __cdecl __memcpy(void*, const void*, unsigned int);
-struct FUN_0050a240_shell
+struct TESGrass_View7 // src: XBOX_RETAIL_PDB 0x82331ea0 (old: FUN_0050a240_shell)
 {
     void CopyGrassData(TESForm* apCopy);
 };
@@ -368,14 +368,14 @@ struct FUN_0050a240_shell
 // pdb: TESGrass::Copy | TESGrass.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_0050a240_shell::CopyGrassData(TESForm* apCopy)
+void TESGrass_View7::CopyGrassData(TESForm* apCopy)
 {
     TESGrass* pcopy;
     pcopy = dynamic_cast<TESGrass*>(apCopy);
     if (!pcopy)
         return;
     ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(pcopy);
-    __memcpy(((R00624700*)this)->_ref_00624700(), ((R00624700*)pcopy)->_ref_00624700(), 0x20);
+    __memcpy(((hkpSimulationIsland_View13*)this)->getEntities(), ((hkpSimulationIsland_View13*)pcopy)->getEntities(), 0x20);
 }
 
 struct Flt
@@ -450,7 +450,7 @@ void FUN_00509c40_shell::TESGrass_SetFitToSlope(bool abSet)
 }
 
 extern double _gModifierZero;
-struct FUN_00509de0_class
+struct TESGrass_View4 // src: XBOX_RETAIL_PDB 0x82331a68 (confidence: medium) (old: FUN_00509de0_class)
 {
     char _pad[0x54];
     float m_54;
@@ -459,7 +459,7 @@ struct FUN_00509de0_class
 // Stores v in m_54 and returns true when v is between _gModifierZero and 512.0, otherwise returns false.
 // @fnv 0x00509de0
 // src: COMMUNITY 0x00509de0
-bool FUN_00509de0_class::TESGrass_SetPositionRange(float afValue)
+bool TESGrass_View4::TESGrass_SetPositionRange(float afValue)
 {
     if (afValue >= _gModifierZero && afValue <= 512.0)
     {
@@ -513,7 +513,7 @@ bool FUN_00509e60_Holder::TESGrass_SetColorRange(float afValue)
 
 extern double _gModifierZero;
 extern double g_d100;
-struct FUN_00509ea0_Class
+struct TESGrass_View5 // src: XBOX_RETAIL_PDB 0x82331b10 (confidence: medium) (old: FUN_00509ea0_Class)
 {
     char _pad[0x60];
     float m_60;
@@ -522,7 +522,7 @@ struct FUN_00509ea0_Class
 // Stores value in m_60 and returns true when value is greater than _gModifierZero and at most g_d100; otherwise returns false.
 // @fnv 0x00509ea0
 // src: COMMUNITY 0x00509ea0
-bool FUN_00509ea0_Class::TESGrass_SetWavePeriod(float value)
+bool TESGrass_View5::TESGrass_SetWavePeriod(float value)
 {
     if (value > _gModifierZero && value <= g_d100)
     {
@@ -553,14 +553,15 @@ struct CcBase
     unsigned int unk2c;
 };
 
-struct FUN_00509cc0 : CcBase, CcSub
+struct TESGrass_View3 : CcBase, CcSub // src: XBOX_DEBUG_PDB 0x82664e60 (old: FUN_00509cc0)
 {
-    virtual ~FUN_00509cc0();
+    virtual ~TESGrass_View3();
 };
 
 // Empty destructor for a class deriving from CcBase and CcSub.
 // @fnv 0x00509cc0
-FUN_00509cc0::~FUN_00509cc0()
+// src: XBOX_DEBUG_PDB 0x82664e60
+TESGrass_View3::~TESGrass_View3()
 {}
 
 struct ResetState
@@ -568,7 +569,7 @@ struct ResetState
     unsigned char value;
 };
 void __cdecl BSEndian_00407a90(void* destination, unsigned char reset);
-void __cdecl BSEndian_00401080(void* destination, unsigned char reset);
+void __cdecl BSEndian_2(void* destination, unsigned char reset);
 // Resets the grass data members by calling FUN_00407a90 on one field and FUN_00401080 on five others with zero-initialized ResetState values.
 // @fnv 0x0050a120
 // src: XBOX_DEBUG_PDB 0x0050a120
@@ -578,21 +579,21 @@ void TESGrass__GRASS_DATA::TESGrass_GRASS_DATA_Endian()
     ResetState b0 = {};
     BSEndian_00407a90(&m_usUnitsFromSurface, b0.value);
     ResetState c0 = {};
-    BSEndian_00401080(&m_eWaterState, c0.value);
+    BSEndian_2(&m_eWaterState, c0.value);
     ResetState b2 = {};
-    BSEndian_00401080(&m_fPositionRange, b2.value);
+    BSEndian_2(&m_fPositionRange, b2.value);
     ResetState b4 = {};
-    BSEndian_00401080(&m_fHeightRange, b4.value);
+    BSEndian_2(&m_fHeightRange, b4.value);
     ResetState b3 = {};
-    BSEndian_00401080(&m_fWavePeriod, b3.value);
+    BSEndian_2(&m_fWavePeriod, b3.value);
     ResetState b1 = {};
-    BSEndian_00401080(&m_fWavePhase, b1.value);
+    BSEndian_2(&m_fWavePhase, b1.value);
 }
 
-class B50F600UpdateData
+class NiUpdateData_View3 // src: XBOX_DEBUG_PDB 0x824fe278 (old: B50F600UpdateData)
 {
   public:
-    B50F600UpdateData(float fTime, bool m_bUpdateEnabled, bool bIsMultiThreaded);
+    NiUpdateData_View3(float fTime, bool m_bUpdateEnabled, bool bIsMultiThreaded);
 
     float m_fTime;
     bool m_bUpdate;
@@ -601,25 +602,25 @@ class B50F600UpdateData
     int unk08;
 };
 
-class B50F600Node
+class NiAVObject_View8 // src: XBOX_RETAIL_PDB 0x82be8f20 (old: B50F600Node)
 {
   public:
     void UpdateProperties();
-    void Update(const B50F600UpdateData& kData);
+    void Update(const NiUpdateData_View3& kData);
 };
 
-class B50F600ModelLoader
+class ModelLoader_View12 // src: XBOX_DEBUG_PDB 0x825382b8 (old: B50F600ModelLoader)
 {
   public:
     void ModelLoader_ReleaseFile(const char* pcPath);
 };
 
-extern B50F600ModelLoader* g_pkB50F600ModelLoader;
+extern ModelLoader_View12* g_pkB50F600ModelLoader;
 
-class B50F600Ref;
-const char* __cdecl TESModel_GetModel_004895b0(B50F600Ref* pkRef);
+class TESBoundObject_View2;
+const char* __cdecl TESModel_GetModel_004895b0(TESBoundObject_View2* pkRef);
 
-class B50F600Ref
+class TESBoundObject_View2 // src: XBOX_RETAIL_PDB 0x82336538 (old: B50F600Ref)
 {
   public:
     virtual void VFunc000();
@@ -715,20 +716,20 @@ class B50F600Ref
     virtual void VFunc168();
     virtual void VFunc16C();
     virtual void VFunc170();
-    virtual B50F600Node* Get3D(int iIndex);
+    virtual NiAVObject_View8* Get3D(int iIndex);
 
-    bool TESBoundObject_ReplaceModel_0050f600(int pfilename);
+    bool TESBoundObject_ReplaceModel_2(int pfilename);
 };
 
 // @fnv 0x0050f600
-// src: XBOX_PDB 0x0050f600
+// src: XBOX_RETAIL_PDB 0x82336538 (was XBOX_PDB)
 // pdb: TESBoundObject::ReplaceModel | TESObject.obj | retail, vtable slot, high
-bool B50F600Ref::TESBoundObject_ReplaceModel_0050f600(int pfilename)
+bool TESBoundObject_View2::TESBoundObject_ReplaceModel_2(int pfilename)
 {
     g_pkB50F600ModelLoader->ModelLoader_ReleaseFile(TESModel_GetModel_004895b0(this));
-    B50F600Node* pkNode2 = Get3D(0);
+    NiAVObject_View8* pkNode2 = Get3D(0);
     pkNode2->UpdateProperties();
-    B50F600UpdateData kUpdateData(0.0f, false, false);
+    NiUpdateData_View3 kUpdateData(0.0f, false, false);
     pkNode2->Update(kUpdateData);
     return true;
 }

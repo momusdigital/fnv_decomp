@@ -9,5 +9,5 @@
 class BGSPerkEntry;
 
 float HK2NI(float);
-hkRotation& VisitAndFetchThree(hkRotation&, const NiMatrix3&);
+hkRotation& NI2HK_4(hkRotation&, const NiMatrix3&);
 hkVector4& NI2HK(hkVector4&, const NiPoint3&);

@@ -20,7 +20,7 @@ extern "C" void* fnv_zlib_memset(void* dst, int value, unsigned long size);
 // The default geometry constructor is not declared by the shared header.
 // Its no-argument thiscall ABI also accepts the object in ECX here.
 void __fastcall ConstructGeometryData(NiGeometryData* data);
-extern char* DAT_010a05e4;
+extern char* NiParticlesData_vftable; // src: EXE 0x010a05e4 (old: DAT_010a05e4)
 
 // @fnv 0x00a963f0
 // pdb: NiParticlesData::NiParticlesData | NiParticlesData.obj | retail, call graph, medium
@@ -30,7 +30,7 @@ extern char* DAT_010a05e4;
 NiParticlesData* __fastcall ConstructParticlesData(NiParticlesData* data)
 {
     ConstructGeometryData(data);
-    *(void**)data = (void*)&DAT_010a05e4;
+    *(void**)data = (void*)&NiParticlesData_vftable;
     data->m_pfRadii = 0;
     data->m_usActive = 0;
     data->m_pfSizes = 0;
@@ -72,16 +72,16 @@ void NiPSysData::vf41(unsigned short usParticle)
     }
 }
 
-extern const char* const g_01202680_arg1;
+extern const char* const BSStripPSysData_ms_RTTI_arg1;
 
 // @fnv 0x00c24e90
 // src: COMMUNITY 0x00c24e90
 const char* const* __cdecl NiPSysData_GetRTTI()
 {
-    return &g_01202680_arg1;
+    return &BSStripPSysData_ms_RTTI_arg1;
 }
 
-extern int DAT_010be254;
+extern int NiPSysData_vftable; // src: EXE 0x010be254 (old: DAT_010be254)
 void _NiFreeAlias(void*);
 void _delete(void*, unsigned int);
 // Destruction adapters avoid adding exception cleanup absent from the original
@@ -92,7 +92,7 @@ void __fastcall DestroyParticlesData(NiParticlesData* data);
 // pdb: NiPSysData::`scalar deleting destructor' | NiPSysData.obj | retail, object-file run extension, low
 void* __fastcall DeleteParticleData(NiPSysData* data, void*, unsigned int flags)
 {
-    *(void**)data = (void*)&DAT_010be254;
+    *(void**)data = (void*)&NiPSysData_vftable;
     g_memoryManager.Deallocate(data->m_pkParticleInfo);
     _NiFreeAlias(data->m_pfRotationSpeeds);
     DestroyParticlesData(data);
@@ -105,7 +105,7 @@ void* __fastcall DeleteParticleData(NiPSysData* data, void*, unsigned int flags)
 // pdb: NiPSysData::~NiPSysData | NiPSysData.obj | retail, object-file run extension, low
 void __fastcall DestroyParticleData(NiPSysData* data)
 {
-    *(void**)data = (void*)&DAT_010be254;
+    *(void**)data = (void*)&NiPSysData_vftable;
     g_memoryManager.Deallocate(data->m_pkParticleInfo);
     _NiFreeAlias(data->m_pfRotationSpeeds);
     DestroyParticlesData(data);
@@ -261,15 +261,15 @@ void NiPSysData::SaveBinary(NiStream& kStream)
 //
 // The original code calls the immediate-base routine with `this` in ecx, then
 // clears the two integer members at +8 and +0xc, installs the class vtable
-// pointer (the extern data object DAT_010be45c) at +0 and stores 0.0f in the
+// pointer (the extern data object NiPSysUpdateTask_vftable) at +0 and stores 0.0f in the
 // float member at +0x10, finally returning the object itself.
 //
 // The volatile qualifiers only pin the order of the four member stores
 // (int +8, vtable, int +0xc, float +0x10); they do not change the semantics.
 
-extern int DAT_010be45c;
+extern int NiPSysUpdateTask_vftable; // src: EXE 0x010be45c (old: DAT_010be45c)
 
-struct FUN_00c25850_cls
+struct NiPSysUpdateTask_View // src: XBOX_DEBUG_PDB 0x83139030 (old: FUN_00c25850_cls)
 {
     void* m_pVTable;
     int m_iValue04;
@@ -278,17 +278,17 @@ struct FUN_00c25850_cls
     volatile float m_fValue10;
 
     void BaseCtor();
-    FUN_00c25850_cls* NiPSysUpdateTask_NiPSysUpdateTask();
+    NiPSysUpdateTask_View* NiPSysUpdateTask_NiPSysUpdateTask();
 };
 
 // @fnv 0x00c25850
 // src: EXE 0x00c25850
 // pdb: NiPSysUpdateTask::NiPSysUpdateTask | NiPSysUpdateTask.obj | debug, upstream name already matches, high
-FUN_00c25850_cls* FUN_00c25850_cls::NiPSysUpdateTask_NiPSysUpdateTask()
+NiPSysUpdateTask_View* NiPSysUpdateTask_View::NiPSysUpdateTask_NiPSysUpdateTask()
 {
     BaseCtor();
     m_iValue08 = 0;
-    m_pVTable = (void*)&DAT_010be45c;
+    m_pVTable = (void*)&NiPSysUpdateTask_vftable;
     m_iValue0c = 0;
     m_fValue10 = 0.0f;
     return this;
@@ -302,9 +302,9 @@ inline void StrArr::AppendInline(char* value)
     SetAt(index, value);
 }
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-char* __cdecl NiGetViewerString_00a7d5a0(const char*, void*);
-char* __cdecl NiGetViewerString_00a7d490(const char*, unsigned short);
-extern const char* const g_01202680_arg1;
+char* __cdecl NiGetViewerString_10(const char*, void*);
+char* __cdecl NiGetViewerString_6(const char*, unsigned short);
+extern const char* const BSStripPSysData_ms_RTTI_arg1;
 extern const char DAT_010be340[];
 extern const char DAT_010be32c[];
 extern const char DAT_010be318[];
@@ -316,11 +316,11 @@ void NiPSysData::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     StrArr* strings = reinterpret_cast<StrArr*>(pkStrings);
     NiParticlesData::GetViewerStrings(pkStrings);
-    strings->AppendInline(NiViewerStrings_NiGetViewerString_Title(g_01202680_arg1));
-    strings->AppendInline(NiGetViewerString_00a7d5a0(DAT_010be340, m_pkParticleInfo));
-    strings->AppendInline(NiGetViewerString_00a7d5a0(DAT_010be32c, m_pfRotationSpeeds));
-    strings->AppendInline(NiGetViewerString_00a7d490(DAT_010be318, m_usNumAddedParticles));
-    strings->AppendInline(NiGetViewerString_00a7d490(DAT_010be304, m_usAddedParticlesBase));
+    strings->AppendInline(NiViewerStrings_NiGetViewerString_Title(BSStripPSysData_ms_RTTI_arg1));
+    strings->AppendInline(NiGetViewerString_10(DAT_010be340, m_pkParticleInfo));
+    strings->AppendInline(NiGetViewerString_10(DAT_010be32c, m_pfRotationSpeeds));
+    strings->AppendInline(NiGetViewerString_6(DAT_010be318, m_usNumAddedParticles));
+    strings->AppendInline(NiGetViewerString_6(DAT_010be304, m_usAddedParticlesBase));
 }
 
 __declspec(noinline) Point3ParameterData::Point3ParameterData() throw()
@@ -568,7 +568,7 @@ void NiPSysData::LoadBinary(NiStream& kStream)
     }
 }
 
-extern int DAT_010be254;
+extern int NiPSysData_vftable; // src: EXE 0x010be254 (old: DAT_010be254)
 
 // @fnv 0x00c252d0
 // pdb: NiPSysData::CreateClone | NiPSysData.obj | retail, object-file run extension, low

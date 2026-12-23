@@ -3,9 +3,9 @@
 
 #include "../../../../../include/hkCustomAttributes.h"
 
-extern "C" int __cdecl FUN_00d86980();
+extern "C" int __cdecl hkClassMember_getSizeInBytes();
 
-// Reads a signed char, short or int from p depending on the size returned by FUN_00d86980, defaulting to 0.
+// Reads a signed char, short or int from p depending on the size returned by hkClassMember_getSizeInBytes, defaulting to 0.
 // @fnv 0x00d86b80
 // src: XBOX_RETAIL_PDB 0x00d86b80
 // pdb: hkClassMember::getEnumValue | hkClassMember.obj | retail, call graph, high
@@ -13,7 +13,7 @@ extern "C" int __cdecl FUN_00d86980();
 int __stdcall hkClassMember_getEnumValue(const void* memberAddress)
 {
     int r = 0;
-    switch (FUN_00d86980())
+    switch (hkClassMember_getSizeInBytes())
     {
     case 1:
         r = *(const signed char*)memberAddress;
@@ -28,13 +28,13 @@ int __stdcall hkClassMember_getEnumValue(const void* memberAddress)
     return r;
 }
 
-struct FUN_00db76a0_Class
+struct hkClassEnum_View3 // src: XBOX_RETAIL_PDB 0x82ab0850 (old: FUN_00db76a0_Class)
 {
     void* __thiscall GetAttribute(void* arg);
 };
 
 // @fnv 0x00db76a0
-void* FUN_00db76a0_Class::GetAttribute(void* arg)
+void* hkClassEnum_View3::GetAttribute(void* arg)
 {
     hkCustomAttributes* a = *(hkCustomAttributes**)((char*)this + 0xc);
     if (a)
@@ -124,7 +124,7 @@ struct hkEntryXdb76f0
     void* m_uiFilterValue;
 };
 
-class hkOwnerXdb76f0
+class hkClassEnum_View4 // src: XBOX_RETAIL_PDB 0x82ab08b0 (old: hkOwnerXdb76f0)
 {
   public:
     int unk00;
@@ -138,7 +138,7 @@ class hkOwnerXdb76f0
 // pdb: hkClassEnum::decomposeFlags | hkClassEnum.obj | retail, call graph, high
 // pdb params: flagValue, bitsOut, bitsOver
 // pdb locals: assertBuf, ostr
-bool hkOwnerXdb76f0::CollectMatchingEntries(unsigned int flagValue, hkArrayXdb76f0LocalForm<void*>& bitsOut, unsigned int* bitsOver)
+bool hkClassEnum_View4::CollectMatchingEntries(unsigned int flagValue, hkArrayXdb76f0LocalForm<void*>& bitsOut, unsigned int* bitsOver)
 {
     bitsOut.m_iElementCount = 0;
     for (int i = m_entries.m_iElementCount - 1; i >= 0 && flagValue; i--)

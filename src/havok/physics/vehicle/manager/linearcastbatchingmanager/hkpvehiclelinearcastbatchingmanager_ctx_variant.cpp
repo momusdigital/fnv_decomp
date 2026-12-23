@@ -5,15 +5,15 @@
 #include "havok/hkpVehicleLinearCastBatchingManager.h"
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
-struct FUN_00e42fe0
+struct hkpVehicleLinearCastBatchingManager_View3 // src: XBOX_RETAIL_PDB 0x82b58ac8 (confidence: medium) (old: FUN_00e42fe0)
 {
     int __thiscall GetCount();
 };
-struct FUN_00e43060
+struct hkpVehicleLinearCastBatchingManager_View6 // src: XBOX_RETAIL_PDB 0x82b58bb0 (old: FUN_00e43060)
 {
     void __thiscall DoWork(int a, int b, int* out);
 };
-struct FUN_00e43010
+struct hkpVehicleLinearCastBatchingManager_View5 // src: XBOX_RETAIL_PDB 0x82b58b30 (old: FUN_00e43010)
 {
     int __thiscall ConvertReferences(int numJobs);
 };
@@ -38,7 +38,7 @@ struct FUN_00e42fe0_vehicle
     unsigned char pad[0x3c];
     FUN_00e42fe0_counted* counted;
 };
-struct FUN_00e42fe0_impl
+struct hkpVehicleLinearCastBatchingManager_View4 // src: XBOX_RETAIL_PDB 0x82b58ac8 (confidence: medium) (old: FUN_00e42fe0_impl)
 {
     virtual void f00() = 0;
     void* field04;
@@ -174,13 +174,13 @@ struct Out433
 	int m_08;
 	int m_0c;
 };
-struct S00e43320_Mgr
+struct hkpVehicleLinearCastBatchingManager_View // src: XBOX_RETAIL_PDB 0x82b58bb0 (old: S00e43320_Mgr)
 {
 	void *vtbl;
 	int unk04;
 	Vehicle433 **m_ppVehicles;
 	int m_uiItemCount;
-	void FUN_00e43060(void *a, void *b, Out433 *out);
+	void getLinearCastBatchFromBuffer(void *a, void *b, Out433 *out);
 	void hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, void* buffer);
 };
 
@@ -407,19 +407,19 @@ struct FUN_00d05db0_class
 	void nullsub_8();
 };
 
-struct FUN_00d04b90_class
+struct hkJobQueue_View10 // src: XBOX_RETAIL_PDB 0x829e2530 (old: FUN_00d04b90_class)
 {
 	void AddObjectCopy(void* job, int priority);
 };
 
-struct E430B0Mgr
+struct hkpVehicleLinearCastBatchingManager_View2 // src: XBOX_RETAIL_PDB 0x82b58c20 (old: E430B0Mgr)
 {
 	int unk00;
 	int unk04;
 	E430B0Vehicle** vehicles;
 	int count;
 
-	int __thiscall hkpVehicleLinearCastBatchingManager_buildAndAddCastJobs(E430B0World* world, int filterSize, int numJobs, FUN_00d04b90_class* jobQueue, void* semaphore, void* buffer);
+	int __thiscall hkpVehicleLinearCastBatchingManager_buildAndAddCastJobs(E430B0World* world, int filterSize, int numJobs, hkJobQueue_View10* jobQueue, void* semaphore, void* buffer);
 };
 
 static inline void E430B0Timer(hkMonitorStream* mon, const char* name)
@@ -443,7 +443,7 @@ static inline void E430B0Timer(hkMonitorStream* mon, const char* name)
 // pdb: hkpVehicleLinearCastBatchingManager::buildAndAddCastJobs | hkpVehicleLinearCastBatchingManager.obj | retail, string-set bridge, high
 // pdb params: world, filterSize, numJobs, jobQueue, semaphore, buffer
 // pdb locals: batch, commandsPerJob, assertBuf, ostr, unevenOffset, commandPtr, headerPtr, i, pairLinearCastJob
-int __thiscall E430B0Mgr::hkpVehicleLinearCastBatchingManager_buildAndAddCastJobs(E430B0World* world, int filterSize, int numJobs, FUN_00d04b90_class* jobQueue, void* semaphore, void* buffer)
+int __thiscall hkpVehicleLinearCastBatchingManager_View2::hkpVehicleLinearCastBatchingManager_buildAndAddCastJobs(E430B0World* world, int filterSize, int numJobs, hkJobQueue_View10* jobQueue, void* semaphore, void* buffer)
 {
 
 	E430B0Timer((hkMonitorStream*)TlsGetValue(DAT_0126835c), "TtBuildAndAddLinearCastJobs");
@@ -452,7 +452,7 @@ int __thiscall E430B0Mgr::hkpVehicleLinearCastBatchingManager_buildAndAddCastJob
 	int vehicleCount = count;
 	const int& countRef = vehicleCount;
 	E430B0Batch batch;
-	((FUN_00e43060*)this)->DoWork((int)buffer, numJobs, (int*)&batch);
+	((hkpVehicleLinearCastBatchingManager_View6*)this)->DoWork((int)buffer, numJobs, (int*)&batch);
 
 	int total = 0;
 	E430B0Timer((hkMonitorStream*)TlsGetValue(DAT_0126835c), "TtBuildCommands");

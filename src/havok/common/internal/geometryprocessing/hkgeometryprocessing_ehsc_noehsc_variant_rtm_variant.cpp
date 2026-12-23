@@ -39,13 +39,13 @@ extern "C"
 }
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
-struct FUN_00dee620
+extern int IFunction_vftable; // src: EXE 0x010d9fc4 (old: DAT_010d9fc4)
+struct hkGeometryProcessing_IFunction // src: XBOX_RETAIL_PDB 0x82af38b0 (old: FUN_00dee620)
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction(int testFlag);
 };
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
+extern "C" void __cdecl hkGeometryProcessing_generateUniformDistribution(void*, void*, void*, void*, int, int);
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth);
 struct FUN_00dee6b0_Class
 {
@@ -56,11 +56,11 @@ struct FUN_00dee6b0_Class
 extern int DAT_010cd664;
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00dee6c0_cls
+struct hkGeometryProcessingInternals_NearestFeaturePolicy_View // src: XBOX_RETAIL_PDB 0x82af38f8 (old: FUN_00dee6c0_cls)
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkGeometryProcessingInternals_NearestFeaturePolicy_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 inline hkSimdReal::hkSimdReal()
 {}
@@ -112,7 +112,7 @@ struct FUN_00dee640_cls
     void* m_pTag30;
     float UpdateNearestDistance(void* pair);
 };
-extern LocalM128 DAT_01267e30;
+extern LocalM128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 struct Vertex
 {
     unsigned int unk00;
@@ -201,9 +201,9 @@ struct Sub08_cls
 };
 struct Sub20_cls
 {
-    Triangle* UpdateFields_00e241a0(Triangle* node);
+    Triangle* hkgpAbstractMeshDefinitions_List_allocate(Triangle* node);
 };
-struct FUN_00e19200_cls
+struct hkgpMesh_View25 // src: XBOX_RETAIL_PDB 0x82b26118 (old: FUN_00e19200_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -281,10 +281,10 @@ struct Sdedf10_Allocator
     virtual void v0c();
     virtual void ReturnMemory(void* p, int numBytes);
 };
-class Sdedf10_MemoryRouter
+class hkMemoryRouter_View14 // src: XBOX_RETAIL_PDB 0x82953860 (old: Sdedf10_MemoryRouter)
 {
   public:
-    static Sdedf10_MemoryRouter& __cdecl GetMonitorStream();
+    static hkMemoryRouter_View14& __cdecl GetMonitorStream();
     __forceinline Sdedf10_Allocator& heap()
     {
         return *m_pStreamAllocator;
@@ -299,7 +299,7 @@ class Sdedf10_MemoryRouter
 };
 __forceinline Sdedf10_Allocator& Sdedf10_heap()
 {
-    return Sdedf10_MemoryRouter::GetMonitorStream().heap();
+    return hkMemoryRouter_View14::GetMonitorStream().heap();
 }
 
 void __cdecl Sdedf10_reserve(Sdedf10_Allocator& mem, void* array, int numElem, int sizeElem);
@@ -520,9 +520,9 @@ struct Sdedf10_PseudoRandom
 
 struct Sdedf10_Geometry;
 struct Sdedf10_Transform;
-extern const Sdedf10_Transform DAT_01268370;
+extern const Sdedf10_Transform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
-struct __declspec(align(16)) Sdedf10_Mesh
+struct __declspec(align(16)) hkgpMesh_View3 // src: XBOX_RETAIL_PDB 0x82b226f8 (old: Sdedf10_Mesh)
 {
     int unk00;
     int unk04;
@@ -593,14 +593,14 @@ struct __declspec(align(16)) Sdedf10_Mesh
     int unk108;
     int unk10C;
 
-    Sdedf10_Mesh();
-    ~Sdedf10_Mesh();
+    hkgpMesh_View3();
+    ~hkgpMesh_View3();
     void AppendGeometry(const Sdedf10_Geometry& geometry, const Sdedf10_Transform& xform, int partId);
     void assignVertexNormals();
     void hkgpMesh_rebuildTrianglesTree();
 };
 
-struct Sdedf10_NodeManager
+struct hkAabbTree_NodeManager_View5 // src: XBOX_RETAIL_PDB 0x82a8e698 (old: Sdedf10_NodeManager)
 {
     int unk00;
     int unk04;
@@ -608,7 +608,7 @@ struct Sdedf10_NodeManager
     int unk0C;
     int unk10;
     int unk14;
-    ~Sdedf10_NodeManager();
+    ~hkAabbTree_NodeManager_View5();
 };
 
 struct Sdedf10_TreeNode
@@ -621,11 +621,11 @@ struct Sdedf10_TreeNode
     }
 };
 
-class Sdedf10_Tree
+class hkAabbTree_View // src: XBOX_RETAIL_PDB 0x82a8e7e8 (old: Sdedf10_Tree)
 {
   public:
-    Sdedf10_Tree();
-    virtual ~Sdedf10_Tree()
+    hkAabbTree_View();
+    virtual ~hkAabbTree_View()
     {
         clear();
     }
@@ -636,7 +636,7 @@ class Sdedf10_Tree
     Sdedf10_TreeNode* m_pAabbRootNode;
     unsigned int m_usManagerValue;
     int m_iNodeCount;
-    Sdedf10_NodeManager m_kNodeManager;
+    hkAabbTree_NodeManager_View5 m_kNodeManager;
     hkVector4 m_kAabbMin;
     hkVector4 m_kAabbMaximum;
     hkVector4 m_kAabbScale;
@@ -677,9 +677,9 @@ struct hkGeometryProcessingInternals_NearestFeaturePolicy : hkAabbTreeQueryUtils
     const Sdedf10_TreeNode* m_nearest;
 };
 
-void __cdecl Sdedf10_queryClosestPoint(const Sdedf10_Tree* tree, const hkVector4& point,
+void __cdecl Sdedf10_queryClosestPoint(const hkAabbTree_View* tree, const hkVector4& point,
                                        Sdedf10_Collector* collector);
-bool __cdecl Sdedf10_generateRandomDistribution(const Sdedf10_Mesh& mesh, int numPoints,
+bool __cdecl Sdedf10_generateRandomDistribution(const hkgpMesh_View3& mesh, int numPoints,
                                                 Sdedf10_Array<hkVector4>& points, Sdedf10_PseudoRandom& rndGenerator);
 
 __forceinline const Sdedf10_IFunction* Sdedf10_getUnityFunction()
@@ -689,11 +689,11 @@ __forceinline const Sdedf10_IFunction* Sdedf10_getUnityFunction()
 }
 
 // @fnv 0x00dedf10
-// src: GUESS 0x00dedf10 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82af30a0
 // pdb: hkGeometryProcessing::generateUniformDistribution | hkGeometryProcessing.obj | retail, object-file run extension, low
 // pdb params: geometry, numPoints, points, maxIterations, seed, densityFunction
 // pdb locals: mesh, rndGen, leaves, tree, userData, samples, probes, volumes, aabb, d, policy
-bool __cdecl hkVector4_ProcessEntries_00dedf10(const Sdedf10_Geometry& geometry, int numPoints, Sdedf10_Array<hkVector4>& points,
+bool __cdecl hkGeometryProcessing_generateUniformDistribution(const Sdedf10_Geometry& geometry, int numPoints, Sdedf10_Array<hkVector4>& points,
                           int maxIterations, int seed, const Sdedf10_IFunction* densityFunction)
 {
     const Sdedf10_IFunction* unityFunction = Sdedf10_getUnityFunction();
@@ -703,8 +703,8 @@ bool __cdecl hkVector4_ProcessEntries_00dedf10(const Sdedf10_Geometry& geometry,
         densityFunction = unityFunction;
     }
 
-    Sdedf10_Mesh mesh;
-    mesh.AppendGeometry(geometry, DAT_01268370, -1);
+    hkgpMesh_View3 mesh;
+    mesh.AppendGeometry(geometry, hkTransformIdentity, -1);
     mesh.assignVertexNormals();
     mesh.hkgpMesh_rebuildTrianglesTree();
 
@@ -718,7 +718,7 @@ bool __cdecl hkVector4_ProcessEntries_00dedf10(const Sdedf10_Geometry& geometry,
     {
         hkVector4* pts = &points[base];
         Sdedf10_Array<unsigned int> leaves;
-        Sdedf10_Tree tree;
+        hkAabbTree_View tree;
         leaves.SetSizeAndGrow(numPoints);
         Sdedf10_Array<Sdedf10_Aabb, Sdedf10_TypeIsClass> aabbs;
         Sdedf10_Array<void*> datas;

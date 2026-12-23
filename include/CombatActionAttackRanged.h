@@ -10,5 +10,5 @@ class CombatActionAttackRanged : public CombatAction
 public:
     CombatActionAttackRanged(COMBAT_ACTION aeType);
 
-    float GetCost_0097ae00(CombatController* apCombatController, int aiActionValue);
+    float GetCost(CombatController* apCombatController, int aiActionValue);
 };

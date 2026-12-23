@@ -11,10 +11,10 @@ struct FUN_004f4f90_node : BSSimpleList<unsigned int>
     void FUN_005ae3d0(unsigned int* out);
 };
 
-int __cdecl FUN_00944460(int, int);
+int __cdecl RandomInt(int, int);
 int __cdecl TESForm_GetFormByNumericID(unsigned int);
 
-struct FUN_004f4f90_shell : TESRegionDataSound
+struct TESRegionDataSound_View6 : TESRegionDataSound // src: XBOX_RETAIL_PDB 0x8231ffc0 (old: FUN_004f4f90_shell)
 {
     int TESRegionDataSound_GetMediaSetBattle();
 };
@@ -23,7 +23,7 @@ struct FUN_004f4f90_shell : TESRegionDataSound
 // src: XBOX_PDB 0x004f4f90
 // pdb: TESRegionDataSound::GetMediaSetBattle | TESRegionDataSound.obj | retail, upstream name already matches, high
 // pdb locals: pItem, pList
-int FUN_004f4f90_shell::TESRegionDataSound_GetMediaSetBattle()
+int TESRegionDataSound_View6::TESRegionDataSound_GetMediaSetBattle()
 {
     unsigned int found;
     FUN_004f4f90_node* node7 = (FUN_004f4f90_node*)&sounds.battleMediaSetList;
@@ -32,7 +32,7 @@ int FUN_004f4f90_shell::TESRegionDataSound_GetMediaSetBattle()
     {
         while (node7 != 0 && *node7->FUN_006815c0() != 0)
         {
-            if (FUN_00944460(0, 3) == 0 || found == 0)
+            if (RandomInt(0, 3) == 0 || found == 0)
             {
                 found = *node7->FUN_006815c0();
             }

@@ -40,10 +40,10 @@ class GlobalObject_0040e0b0
   public:
     char opaque[16];
 };
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting26, originalRuntimeFloatSetting27,
-    originalRuntimeFloatSetting28;
-extern GlobalObject_0040e0b0 g_011c52e4, g_011c52fc;
-extern float DAT_011c52a8, DAT_011c52ac, DAT_011c52b0, DAT_011c52b4, DAT_011c52b8;
+extern SettingT<GameSettingCollection> fConfidenceBrave, fConfidenceCautious,
+    fConfidenceCowardly;
+extern GlobalObject_0040e0b0 fConfidenceFoolhardy, fConfidenceAverage; // src: XBOX_RETAIL_PDB 0x82ffc05c (old: g_011c52e4)
+extern float pConfidenceLevelsA, DAT_011c52ac, DAT_011c52b0, DAT_011c52b4, DAT_011c52b8; // src: XBOX_RETAIL_PDB 0x83065170 (old: DAT_011c52a8)
 extern bool DAT_011c52c0;
 class TimeGlobal
 {
@@ -130,11 +130,11 @@ void TESAIForm::InitializeComponent()
     distance = 0;
     if (!DAT_011c52c0)
     {
-        DAT_011c52a8 = reinterpret_cast<SettingT_GameSettingCollection_*>(&originalRuntimeFloatSetting28)->Float()->f;
-        DAT_011c52ac = reinterpret_cast<SettingT_GameSettingCollection_*>(&originalRuntimeFloatSetting27)->Float()->f;
-        DAT_011c52b0 = reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011c52fc)->Float()->f;
-        DAT_011c52b4 = reinterpret_cast<SettingT_GameSettingCollection_*>(&originalRuntimeFloatSetting26)->Float()->f;
-        DAT_011c52b8 = reinterpret_cast<SettingT_GameSettingCollection_*>(&g_011c52e4)->Float()->f;
+        pConfidenceLevelsA = reinterpret_cast<SettingT_GameSettingCollection_*>(&fConfidenceCowardly)->Float()->f;
+        DAT_011c52ac = reinterpret_cast<SettingT_GameSettingCollection_*>(&fConfidenceCautious)->Float()->f;
+        DAT_011c52b0 = reinterpret_cast<SettingT_GameSettingCollection_*>(&fConfidenceAverage)->Float()->f;
+        DAT_011c52b4 = reinterpret_cast<SettingT_GameSettingCollection_*>(&fConfidenceBrave)->Float()->f;
+        DAT_011c52b8 = reinterpret_cast<SettingT_GameSettingCollection_*>(&fConfidenceFoolhardy)->Float()->f;
         DAT_011c52c0 = true;
     }
 }
@@ -152,7 +152,7 @@ void TESAIForm::CopyAIData(TESAIForm* apAIForm)
     SetEnergy(reinterpret_cast<BSAudio*>(apAIForm)->TESRegionData_GetPriority(), true);
     SetResponsibility(apAIForm->GetResponsibility(), true);
     SetAIMood(apAIForm->MenuTopic_GetTopicIsChoice());
-    SetHasAggroRadius(reinterpret_cast<ActiveEffect*>(apAIForm)->FUN_00705cf0());
+    SetHasAggroRadius(reinterpret_cast<ActiveEffect*>(apAIForm)->InterfaceManager_GetInventoryPageNumber());
     SetAggroRadius(reinterpret_cast<TimeGlobal*>(apAIForm)->GetTimeStamp());
     SetServiceFlags(reinterpret_cast<TESForm*>(apAIForm)->GetFormID(), true);
     SetTrainingSkill(apAIForm->GetTrainingSkill());
@@ -262,6 +262,7 @@ void TESAIForm::SetAIMood(unsigned char acMood)
 }
 
 // @fnv 0x0047efb0
+// src: XBOX_DEBUG_PDB 0x8258a8f8
 // pdb: TESAIForm::SetServiceFlags | TESAIForm.obj | debug, call graph (shared callers), high
 // pdb params: aiServeFlags, abAddChange
 void TESAIForm::SetServiceFlags(unsigned int aiServeFlags, bool abAddChange)
@@ -328,7 +329,7 @@ void TESAIForm::CopyAIDataFromAIDATA(PackedRecordData* source)
     }
 }
 
-struct FUN_0047ee00_class
+struct TESAIForm_View3 // src: XBOX_DEBUG_PDB 0x8258a5d8 (old: FUN_0047ee00_class)
 {
     void DispatchToOuter(int);
     void TESAIForm_SetAggression(unsigned char acAggression, bool abAddChange);
@@ -339,14 +340,14 @@ struct FUN_0047ee00_class
 // src: COMMUNITY 0x0047ee00
 // pdb: TESAIForm::SetAggression | TESAIForm.obj | debug, upstream name already matches, high
 // pdb params: acAggression, abAddChange
-void FUN_0047ee00_class::TESAIForm_SetAggression(unsigned char acAggression, bool abAddChange)
+void TESAIForm_View3::TESAIForm_SetAggression(unsigned char acAggression, bool abAddChange)
 {
     *(unsigned char*)((char*)this + 4) = acAggression;
     if (abAddChange)
         DispatchToOuter(8);
 }
 
-struct FUN_0047eed0_shell : public TESAIForm
+struct TESAIForm_View5 : public TESAIForm // src: XBOX_DEBUG_PDB 0x8258a780 (old: FUN_0047eed0_shell)
 {
     void TESAIForm_SetConfidence(unsigned char, bool);
 };
@@ -356,14 +357,14 @@ struct FUN_0047eed0_shell : public TESAIForm
 // src: COMMUNITY 0x0047eed0
 // pdb: TESAIForm::SetConfidence | TESAIForm.obj | debug, upstream name already matches, high
 // pdb params: acConfidence, abAddChange
-void FUN_0047eed0_shell::TESAIForm_SetConfidence(unsigned char acConfidence, bool abAddChange)
+void TESAIForm_View5::TESAIForm_SetConfidence(unsigned char acConfidence, bool abAddChange)
 {
     confidence = acConfidence;
     if (abAddChange)
         DispatchToOuter(8);
 }
 
-struct FUN_0047ef00_shell : public TESAIForm
+struct TESAIForm_View6 : public TESAIForm // src: XBOX_DEBUG_PDB 0x8258a7e0 (old: FUN_0047ef00_shell)
 {
     void TESAIForm_SetEnergy(unsigned char, bool);
 };
@@ -373,14 +374,14 @@ struct FUN_0047ef00_shell : public TESAIForm
 // src: COMMUNITY 0x0047ef00
 // pdb: TESAIForm::SetEnergy | TESAIForm.obj | debug, upstream name already matches, high
 // pdb params: acEnergy, abAddChange
-void FUN_0047ef00_shell::TESAIForm_SetEnergy(unsigned char acEnergy, bool abAddChange)
+void TESAIForm_View6::TESAIForm_SetEnergy(unsigned char acEnergy, bool abAddChange)
 {
     energy = acEnergy;
     if (abAddChange)
         DispatchToOuter(8);
 }
 
-struct FUN_0047ef50_shell : public TESAIForm
+struct TESAIForm_View7 : public TESAIForm // src: XBOX_DEBUG_PDB 0x8258a840 (old: FUN_0047ef50_shell)
 {
     void TESAIForm_SetResponsibility(unsigned char, bool);
 };
@@ -390,14 +391,14 @@ struct FUN_0047ef50_shell : public TESAIForm
 // src: COMMUNITY 0x0047ef50
 // pdb: TESAIForm::SetResponsibility | TESAIForm.obj | debug, upstream name already matches, high
 // pdb params: acResponsibility, abAddChange
-void FUN_0047ef50_shell::TESAIForm_SetResponsibility(unsigned char acResponsibility, bool abAddChange)
+void TESAIForm_View7::TESAIForm_SetResponsibility(unsigned char acResponsibility, bool abAddChange)
 {
     responsibility = acResponsibility;
     if (abAddChange)
         DispatchToOuter(8);
 }
 
-struct FUN_0047ef80_shell : public TESAIForm
+struct TESAIForm_View8 : public TESAIForm // src: XBOX_DEBUG_PDB 0x8258a8a0 (old: FUN_0047ef80_shell)
 {
     void TESAIForm_SetMood(unsigned char);
 };
@@ -407,7 +408,7 @@ struct FUN_0047ef80_shell : public TESAIForm
 // src: XBOX_PDB 0x0047ef80
 // pdb: TESAIForm::SetMood | TESAIForm.obj | debug, upstream name already matches, high
 // pdb params: acMood
-void FUN_0047ef80_shell::TESAIForm_SetMood(unsigned char acMood)
+void TESAIForm_View8::TESAIForm_SetMood(unsigned char acMood)
 {
     if (acMood < 8)
     {
@@ -416,30 +417,31 @@ void FUN_0047ef80_shell::TESAIForm_SetMood(unsigned char acMood)
     }
 }
 
-struct FUN_0047efb0_shell : public TESAIForm
+struct TESAIForm_View9 : public TESAIForm // src: XBOX_DEBUG_PDB 0x8258a8f8 (old: FUN_0047efb0_shell)
 {
-    void SetServices(unsigned int, bool);
+    void TESAIForm_SetServiceFlags(unsigned int, bool);
 };
 
 // Stores aiServeFlags into services and, when abAddChange is set, calls DispatchToOuter(8).
 // @fnv 0x0047efb0
+// src: XBOX_DEBUG_PDB 0x8258a8f8
 // pdb: TESAIForm::SetServiceFlags | TESAIForm.obj | debug, call graph (shared callers), high
 // pdb params: aiServeFlags, abAddChange
-void FUN_0047efb0_shell::SetServices(unsigned int aiServeFlags, bool abAddChange)
+void TESAIForm_View9::TESAIForm_SetServiceFlags(unsigned int aiServeFlags, bool abAddChange)
 {
     services = aiServeFlags;
     if (abAddChange)
         DispatchToOuter(8);
 }
 
-struct FUN_0047f020_shell : public TESAIForm
+struct TESAIForm_View11 : public TESAIForm // src: XBOX_DEBUG_PDB 0x8258aac0 (old: FUN_0047f020_shell)
 {
     void SetSkill(int);
 };
 
 // If aeSkill is a skill actor value, stores it minus 0x20 in skill, then calls DispatchToOuter(8).
 // @fnv 0x0047f020
-void FUN_0047f020_shell::SetSkill(int aeSkill)
+void TESAIForm_View11::SetSkill(int aeSkill)
 {
     if (ActorValue::IsSkill((ActorValue::Index)aeSkill))
     {
@@ -456,29 +458,29 @@ bool __cdecl ActorValue_IsSkill(int index)
     return index >= 0x20 && index < 0x2e;
 }
 
-struct FUN_0047f4c0_shell : public TESAIForm
+struct TESAIForm_View13 : public TESAIForm // src: XBOX_DEBUG_PDB 0x8258b1e0 (old: FUN_0047f4c0_shell)
 {
     void TESAIForm_InitItem(TESForm*);
 };
 
 
-extern Setting g_011c5348;
+extern Setting bFixAIPackagesOnLoad; // src: XBOX_RETAIL_PDB 0x82ffc050 (old: g_011c5348)
 
 // If the Setting byte is zero, calls InitItem on the conditions object obtained from this, passing apOwner.
 // @fnv 0x0047f4c0
 // src: XBOX_PDB 0x0047f4c0
 // pdb: TESAIForm::InitItem | TESAIForm.obj | debug, upstream name already matches, high
 // pdb params: apOwner
-void FUN_0047f4c0_shell::TESAIForm_InitItem(TESForm* apOwner)
+void TESAIForm_View13::TESAIForm_InitItem(TESForm* apOwner)
 {
-    if (!*g_011c5348.FUN_00408d60())
+    if (!*bFixAIPackagesOnLoad.Setting_Bool())
     {
         ((PackageList*)((BGSCameraPath*)this)->GetConditions())->InitItem(apOwner);
     }
 }
 
 namespace fnv_0047f500 {
-struct FUN_0047f500_shell : public TESAIForm
+struct TESAIForm_View14 : public TESAIForm // src: XBOX_DEBUG_PDB 0x8258b278 (old: FUN_0047f500_shell)
 {
     void TESAIForm_AddPackage(TESPackage*);
 };
@@ -488,7 +490,7 @@ struct FUN_0047f500_shell : public TESAIForm
 // src: XBOX_PDB 0x0047f500
 // pdb: TESAIForm::AddPackage | TESAIForm.obj | debug, upstream name already matches, high
 // pdb params: apPack
-void FUN_0047f500_shell::TESAIForm_AddPackage(TESPackage* apPack)
+void TESAIForm_View14::TESAIForm_AddPackage(TESPackage* apPack)
 {
     ((PackageList*)((BGSCameraPath*)this)->GetConditions())->AddPackage(apPack);
 }
@@ -518,17 +520,18 @@ struct CondS
     CondS();
     ~CondS();
 };
-struct FUN_0047ec40 : public BFC_s
+struct TESAIForm_View : public BFC_s // src: EXE 0x0101be98 (old: FUN_0047ec40)
 {
     char pad[0x14];
     CondS m_kCondition;
     void InitializeComponent();
-    FUN_0047ec40();
+    TESAIForm_View();
     virtual void v();
 };
 // @fnv 0x0047ec40
+// src: XBOX_DEBUG_PDB 0x8258a3b8
 // pdb: TESAIForm::TESAIForm | TESAIForm.obj | debug, call graph, high
-FUN_0047ec40::FUN_0047ec40()
+TESAIForm_View::TESAIForm_View()
 {
     InitializeComponent();
 }
@@ -545,23 +548,24 @@ struct CondS
     CondS();
     ~CondS();
 };
-struct FUN_0047ecb0 : public BFC_s
+struct TESAIForm_View2 : public BFC_s // src: XBOX_RETAIL_PDB 0x822c7108 (old: FUN_0047ecb0)
 {
     char pad[0x14];
     CondS m_kCondition;
     void FreeDataComponent();
-    virtual ~FUN_0047ecb0();
+    virtual ~TESAIForm_View2();
 };
 // Destructor that calls FreeDataComponent to release the object's data component.
 // @fnv 0x0047ecb0
+// src: XBOX_RETAIL_PDB 0x822c7108
 // pdb: TESAIForm::~TESAIForm | TESAIForm.obj | debug, call graph, medium
-FUN_0047ecb0::~FUN_0047ecb0()
+TESAIForm_View2::~TESAIForm_View2()
 {
     FreeDataComponent();
 }
 }  // namespace fnv_0047ecb0
 
-extern float DAT_011c52a8;
+extern float pConfidenceLevelsA; // src: XBOX_RETAIL_PDB 0x83065170 (old: DAT_011c52a8)
 
 // @fnv 0x0047eeb0
 // src: XBOX_PDB 0x0047eeb0
@@ -569,17 +573,17 @@ float __cdecl TESAIForm_GetConfidenceLevel(unsigned char a)
 {
     if (a >= 5)
         return 0.0f;
-    return *(float*)(&DAT_011c52a8 + a);
+    return *(float*)(&pConfidenceLevelsA + a);
 }
 
-struct FUN_0047f7e0_shell
+struct TESAIForm_View15 // src: XBOX_RETAIL_PDB 0x822c6ea0 (old: FUN_0047f7e0_shell)
 {
     unsigned short __thiscall TESAIForm_GetSaveSize(unsigned int aiFlags);
 };
 
 // @fnv 0x0047f7e0
 // src: XBOX_PDB 0x0047f7e0
-unsigned short __thiscall FUN_0047f7e0_shell::TESAIForm_GetSaveSize(unsigned int aiFlags)
+unsigned short __thiscall TESAIForm_View15::TESAIForm_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
     if (aiFlags & 8)
@@ -593,7 +597,7 @@ unsigned short __thiscall FUN_0047f7e0_shell::TESAIForm_GetSaveSize(unsigned int
     return isize;
 }
 
-struct FUN_0047efe0_shell
+struct TESAIForm_View10 // src: XBOX_RETAIL_PDB 0x822c6b58 (old: FUN_0047efe0_shell)
 {
     int m_uiStandInValue;
     int m_iValueAfterStandIn;
@@ -605,7 +609,7 @@ struct FUN_0047efe0_shell
 // @fnv 0x0047efe0
 // pdb: TESAIForm::SetOffersService | TESAIForm.obj | debug, object-file gap fill, medium
 // pdb params: aiServeFlags, abOffersService
-bool FUN_0047efe0_shell::HasFlags(int aiFlags)
+bool TESAIForm_View10::HasFlags(int aiFlags)
 {
     if (m_flags & aiFlags)
     {
@@ -620,7 +624,7 @@ bool FUN_0047efe0_shell::HasFlags(int aiFlags)
 
 
 
-struct FUN_0047f8c0_shell
+struct TESAIForm_View17 // src: XBOX_RETAIL_PDB 0x822c6f48 (old: FUN_0047f8c0_shell)
 {
     void __thiscall TESAIForm_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags);
 };
@@ -629,7 +633,7 @@ struct FUN_0047f8c0_shell
 // src: XBOX_PDB 0x0047f8c0
 // pdb: TESAIForm::LoadGame | TESAIForm.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
-void __thiscall FUN_0047f8c0_shell::TESAIForm_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void __thiscall TESAIForm_View17::TESAIForm_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     if (aiFlags & 8)
     {
@@ -683,7 +687,7 @@ void MyInner::DispatchToOuter(int arg)
 namespace fnv_0047f840 {
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct FUN_0047f840_shell
+struct TESAIForm_View16 // src: XBOX_RETAIL_PDB 0x822c6eb8 (old: FUN_0047f840_shell)
 {
     void TESAIForm_SaveGame(unsigned int aiFlags);
 };
@@ -693,7 +697,7 @@ struct FUN_0047f840_shell
 // src: XBOX_PDB 0x0047f840
 // pdb: TESAIForm::SaveGame | TESAIForm.obj | retail, vtable slot, high
 // pdb params: aiFlags
-void FUN_0047f840_shell::TESAIForm_SaveGame(unsigned int aiFlags)
+void TESAIForm_View16::TESAIForm_SaveGame(unsigned int aiFlags)
 {
     if (aiFlags & 8)
     {
@@ -706,7 +710,7 @@ void FUN_0047f840_shell::TESAIForm_SaveGame(unsigned int aiFlags)
 }
 }  // namespace fnv_0047f840
 
-struct FUN_0047f300_shell
+struct TESAIForm_View12 // src: XBOX_RETAIL_PDB 0x822c6b80 (old: FUN_0047f300_shell)
 {
     bool TESAIForm_CompareComponent(BaseFormComponent* apCompareFC);
 };
@@ -717,7 +721,7 @@ struct FUN_0047f300_shell
 // pdb: TESAIForm::CompareComponent | TESAIForm.obj | retail, upstream name already matches, high
 // pdb params: apCompareFC
 // pdb locals: pCompare
-bool FUN_0047f300_shell::TESAIForm_CompareComponent(BaseFormComponent* apCompareFC)
+bool TESAIForm_View12::TESAIForm_CompareComponent(BaseFormComponent* apCompareFC)
 {
     TESAIForm* pCompare = dynamic_cast<TESAIForm*>(apCompareFC);
     if (!pCompare)
@@ -745,8 +749,8 @@ bool FUN_0047f300_shell::TESAIForm_CompareComponent(BaseFormComponent* apCompare
     if (reinterpret_cast<TimeGlobal*>(this)->GetTimeStamp() != reinterpret_cast<TimeGlobal*>(pCompare)->GetTimeStamp())
         return true;
 
-    if (reinterpret_cast<ActiveEffect*>(this)->FUN_00705cf0() !=
-        reinterpret_cast<ActiveEffect*>(pCompare)->FUN_00705cf0())
+    if (reinterpret_cast<ActiveEffect*>(this)->InterfaceManager_GetInventoryPageNumber() !=
+        reinterpret_cast<ActiveEffect*>(pCompare)->InterfaceManager_GetInventoryPageNumber())
         return true;
 
     if (reinterpret_cast<TESForm*>(this)->GetFormID() != reinterpret_cast<TESForm*>(pCompare)->GetFormID())

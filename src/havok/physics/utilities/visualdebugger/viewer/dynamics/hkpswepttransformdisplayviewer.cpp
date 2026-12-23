@@ -21,8 +21,8 @@ void hkpSweptTransformDisplayViewer::RemoveWorldDataIfFound(int a)
 
 extern "C" void hkpSweptTransformDisplayViewer_addWorld();
 // @fnv 0x00d647f0
-// src: GUESS 0x00d647f0 (confidence: low)
-void __fastcall hkpSweptTransformDisplayViewer_addWorld_Helper_00d647f0(void* self)
+// src: XBOX_RETAIL_PDB 0x82a548b8 (confidence: medium)
+void __fastcall hkpSweptTransformDisplayViewer_worldAddedCallback(void* self)
 {
     ((void(__thiscall*)(void*))hkpSweptTransformDisplayViewer_addWorld)((char*)self - 0x20);
 }
@@ -301,7 +301,7 @@ void hkpSweptTransformDisplayViewer::RemoveWorldData(int index)
 class BSAudio;
 namespace fnv_00d648c0 {
 BSAudio* __cdecl hkMemoryRouter_getInstance();
-extern int DAT_010d1918, DAT_010d18f8, DAT_010d18e8, DAT_010d18cc, DAT_010d18bc, DAT_010ccf7c;
+extern int hkpSweptTransformDisplayViewer_vftable, hkpSweptTransformDisplayViewer_vftable_8, hkpSweptTransformDisplayViewer_vftable_20, hkpSweptTransformDisplayViewer_vftable_28, hkpSweptTransformDisplayViewer_vftable_2c, hkpWorldPostSimulationListener_vftable; // src: EXE 0x010d1918 (old: DAT_010d1918)
 __forceinline void ResetWorldData(hkpSweptTransformDisplayViewer::WorldDataList& data)
 {
     data.m_data = 0;
@@ -313,11 +313,11 @@ __forceinline void ResetWorldData(hkpSweptTransformDisplayViewer::WorldDataList&
 void __fastcall Destroy(hkpSweptTransformDisplayViewer* self)
 {
     int i = self->m_kWorldDataList.m_iElementCount - 1;
-    *(int*)(self) = (int)&DAT_010d1918;
-    *(int*)((char*)self + 0x08) = (int)&DAT_010d18f8;
-    *(int*)((char*)self + 0x20) = (int)&DAT_010d18e8;
-    *(int*)((char*)self + 0x28) = (int)&DAT_010d18cc;
-    *(int*)((char*)self + 0x2c) = (int)&DAT_010d18bc;
+    *(int*)(self) = (int)&hkpSweptTransformDisplayViewer_vftable;
+    *(int*)((char*)self + 0x08) = (int)&hkpSweptTransformDisplayViewer_vftable_8;
+    *(int*)((char*)self + 0x20) = (int)&hkpSweptTransformDisplayViewer_vftable_20;
+    *(int*)((char*)self + 0x28) = (int)&hkpSweptTransformDisplayViewer_vftable_28;
+    *(int*)((char*)self + 0x2c) = (int)&hkpSweptTransformDisplayViewer_vftable_2c;
     if (i >= 0)
     {
         do
@@ -335,9 +335,9 @@ void __fastcall Destroy(hkpSweptTransformDisplayViewer* self)
         ((void(__thiscall*)(hkMemoryAllocator*, void*, unsigned int))(*(void***)a)[4])(
             a, self->m_kWorldDataList.m_data, (uiCapBits & 0x3fffffffu) * 4);
     ResetWorldData(self->m_kWorldDataList);
-    *(int*)((char*)self + 0x2c) = (int)&DAT_010ccf7c;
+    *(int*)((char*)self + 0x2c) = (int)&hkpWorldPostSimulationListener_vftable;
     *(int*)((char*)self + 0x28) = (int)"pFU";
-    return self->FUN_00ddcc60();
+    return self->hkpWorldViewerBase_Destructor();
 }
 }  // namespace fnv_00d648c0
 
@@ -348,7 +348,7 @@ struct __declspec(align(16)) D64020Vector4
 };
 
 // local form of hkRotation: 0x00d64020 needs implicit rotation construction; shared form gives 261 bytes vs exe 252.
-struct __declspec(align(16)) D64020Rotation
+struct __declspec(align(16)) hkRotation_View4 // src: XBOX_RETAIL_PDB 0x82987010 (old: D64020Rotation)
 {
     D64020Vector4 m_kColumn0;
     D64020Vector4 m_kColumn1;
@@ -359,11 +359,11 @@ struct __declspec(align(16)) D64020Rotation
 
 struct __declspec(align(16)) D64020Transform
 {
-    D64020Rotation m_rotation;
+    hkRotation_View4 m_rotation;
     D64020Vector4 m_vTranslation;
 };
 
-inline __m128 D64020RotateDir(const D64020Rotation& m, const D64020Vector4& v)
+inline __m128 D64020RotateDir(const hkRotation_View4& m, const D64020Vector4& v)
 {
     const __m128 b = *(const __m128*)v.m_f;
     const __m128 b0 = _mm_shuffle_ps(b, b, _MM_SHUFFLE(0, 0, 0, 0));
@@ -473,11 +473,12 @@ struct D64020Constraint
 
 // Builds two D64020Transforms from the constraint's rotation and pivot pairs and submits them to the display handler for rendering.
 // @fnv 0x00d64020
+// src: XBOX_RETAIL_PDB 0x82a53d60
 // pdb: hkpSweptTransformDisplayViewer::inactiveEntityMovedCallback | hkpSweptTransformDisplayViewer.obj | retail, vtable slot, high
 // pdb params: entity
 // pdb locals: t0, t1
 // This callback receives the post-simulation-listener subobject.
-void __fastcall DisplayConstraintPivots(hkpWorldPostSimulationListener* self, void*, D64020Constraint* constraint)
+void __fastcall hkpSweptTransformDisplayViewer_inactiveEntityMovedCallback(hkpWorldPostSimulationListener* self, void*, D64020Constraint* constraint)
 {
     hkpSweptTransformDisplayViewer* viewer = (hkpSweptTransformDisplayViewer*)((char*)self - 0x2c);
     D64020Transform frame;

@@ -46,12 +46,12 @@ public:
     virtual void SetAltered(bool);                  // TESForm override, 0x00694090
     virtual TESObjectCELL* GetSaveParentCell();     // TESChildCell override, 0x0068ef50
 
-    EdgeT* GetEdge_0068efd0(EdgeT* out, unsigned short tri, int idx);
+    EdgeT* NavMesh_GetEdge(EdgeT* out, unsigned short tri, int idx);
     // 0x006911f0: delegates to the NavMeshGrid at +0xa8 and returns the triangle list of grid cell iIndex
     void* NavMesh_GetTrianglesForGridCell(int iIndex);
     TESForm* GetDoorForm();
     void* DestroyNavMesh(unsigned int flags);
-    void __thiscall FUN_0068ed70();
+    void __thiscall NavMesh_Destructor();
     // The explicit base cleanup entry takes the NiRefObject subobject as this.
     void __thiscall Animation_ResetVtableAndFinishScriptRunLock();
 
@@ -117,11 +117,11 @@ public:
     bool UndoToPosition(unsigned int, void*);
 
     bool GetBounds_006969e0(NiPoint3*, NiPoint3*);
-    unsigned short FindTriangleForLocation_00696a50(const NiPoint3*, int);
+    unsigned short NavMesh_FindTriangleForLocation(const NiPoint3*, int);
     bool FindClosestTriangleForLocation(const NiPoint3&, unsigned short*, bool*);
     bool FindClosestOpenEdgeForLocation(const NiPoint3&, float, unsigned short*, int*, bool);
     void GetCircumCenter2D(unsigned short, NiPoint3*);
-    bool FUN_00697730(unsigned short, const NiPoint3&, float&, float, float);
+    bool NavMesh_IsPointInsideTriangle(unsigned short, const NiPoint3&, float&, float, float);
     bool FindRandomPointWithinRadius(const NiPoint3&, float, NiPoint3*);
     void GetOverlappedTriangleList(const NiPointer<ObstacleData>&, const NiPoint3&, NavMeshTriList*);
     bool RemoveObstacle(int, int);
@@ -132,7 +132,7 @@ public:
     void LookupPOVValueWithInitialization(unsigned short, unsigned int);
     bool AddTrianglesToXYGridCells(unsigned short, unsigned short);
     void CreateGrid();
-    bool FUN_006dcee0(void*, FindTriangleForLocationFilter*);
+    bool PathingLocation_Constructor_3(void*, FindTriangleForLocationFilter*);
 
     const NavMeshInfo* GetNavMeshInfo_0068efb0();
     unsigned int NavMesh_GetTriangleCount();
@@ -142,19 +142,19 @@ public:
     void GetOverlappedTriangleList(const NiPointer<ObstacleData>&, const NiPoint3&, BSSimpleArray<unsigned short, 1024>*);
     unsigned int GetAvoidNodeCount();
     AvoidSphere& NavMesh_GetAvoidNode(unsigned int);
-    NiPoint3 FUN_006971e0(unsigned short);
-    void GetEdgeVertices_0068f0c0(unsigned short, int, NiPoint3&, NiPoint3&);
-    bool GetEdgeVertices_0068f0c0(unsigned short, int, NiPoint3*, NiPoint3*);
-    void GetEdgeVertices_0068f0c0(unsigned short, int, P3&, P3&);
-    NavMeshTriangle* FUN_005582f0(unsigned short);
-    void NiPointer_NavMesh_NiPointer_NavMesh_0042fd70(int);
+    NiPoint3 NavMesh_GetNormal(unsigned short);
+    void NavMesh_GetEdgeVertices(unsigned short, int, NiPoint3&, NiPoint3&);
+    bool NavMesh_GetEdgeVertices(unsigned short, int, NiPoint3*, NiPoint3*);
+    void NavMesh_GetEdgeVertices(unsigned short, int, P3&, P3&);
+    NavMeshTriangle* NavMesh_GetTriangle(unsigned short);
+    void NiPointer_Constructor(int);
     EdgeExtraInfo* GetEdgeExtraInfo(unsigned short, int);
-    NiPoint3 FUN_00558220(unsigned short);
-    void FUN_00558220(NiPoint3*, unsigned short);
-    unsigned int* FUN_00699af0(unsigned short);
+    NiPoint3 NavMesh_GetCenter(unsigned short);
+    void NavMesh_GetCenter(NiPoint3*, unsigned short);
+    unsigned int* NavMesh_RemoveObstacle(unsigned short);
     void FindAdjacentEdge(unsigned short, int, NavMesh*&, unsigned short&, int&);
-    bool FUN_00460340();
-    bool FUN_00440d80();
+    bool TESForm_GetAltered();
+    bool TESForm_GetDeleted();
     void UpdateNavMeshInfo();
     void PathingRequestCoveredMove_SetCombatCoverLocation(NavMeshInfo*);
     void PathingRequestCoveredMove_SetCombatCoverLocation(b9_big*);
@@ -162,8 +162,8 @@ public:
     int FindEntryIndex(int);
     int FindEntryIndex(void*);
     int GetUndoDataIndexForObstacle(int, unsigned int*);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    NavMesh* NavMeshPtr_NavMeshPtr_00464ff0(int);
+    unsigned int TESForm_GetFormID();
+    NavMesh* NavMeshPtr_Constructor_2(int);
     bool GetObstacleForTriangle(unsigned short);
 
     TESObjectCELL* pParentCell; // 0x24 // src: XBOX_RETAIL_PDB +0x24 (old: m_pOwningCell)

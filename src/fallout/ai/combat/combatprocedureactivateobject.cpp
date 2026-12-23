@@ -87,7 +87,7 @@ class S_Idle
 {
   public:
     bool Animation_SpecialIdleDonePlaying();
-    bool HasIdleForm(void* form);
+    bool Animation_SpecialIdleWorking_2(void* form);
     bool Animation_SpecialIdleWorking();
     S_FileEntry* Animation_GetSpecialIdleForm();
     S_HY* Animation_GetSpecialIdleSequence();
@@ -105,7 +105,7 @@ class S_Tile
   public:
     void* GetActionAtIndex(int i);
     void CombatState_PreActivateReference(int apRef);
-    void EvaluateWeaponScores();
+    void CombatState_UpdateInventoryData();
 };
 
 class S_TileProv
@@ -118,7 +118,7 @@ class S_REFR
 {
   public:
     unsigned int GetRefID();
-    int FUN_00575610(int obj);
+    int TESObjectREFR_GetInventoryObjectCount(int obj);
     bool Activate(Actor* apActionRef, bool abIdFlag, void* apObjecttoGet, int count);
 };
 
@@ -129,10 +129,10 @@ struct CombatProcedureActorAccess
 
 // Checks the target and actor idle state, updates status, activates the target reference, and may evaluate weapon scores.
 // @fnv 0x009ca760
-// src: XBOX_PDB 0x009ca760
+// src: XBOX_RETAIL_PDB 0x82739a68 (was XBOX_PDB)
 // pdb: CombatProcedureActivateObject::Update | CombatProcedureActivateObject.obj | retail, unique string literal, high
 // pdb locals: panim, pattacker, phighProcess, bspecialIdleFound, pidleForm, pfileName, fsequenceTime, punderscore, pseq, pcombatState, icount, pboundObjects, i, pcombatItem
-void CombatProcedureActivateObject::Update_009ca760()
+void CombatProcedureActivateObject::CombatProcedureActivateObject_Update()
 {
     if (((S_REFR*)this->pTargetRef) == 0)
     {
@@ -145,7 +145,7 @@ void CombatProcedureActivateObject::Update_009ca760()
     {
         if (this->status == 0)
         {
-            if (idle && (!idle->Animation_SpecialIdleDonePlaying() || idle->HasIdleForm(0)))
+            if (idle && (!idle->Animation_SpecialIdleDonePlaying() || idle->Animation_SpecialIdleWorking_2(0)))
                 return;
             S_BaseProcess* proc = (S_BaseProcess*)actor->GetProcess();
             bool ok = proc->FindSpecialIdletoPlay(actor, ((S_REFR*)this->pTargetRef)->GetRefID(), ((S_REFR*)this->pTargetRef));
@@ -208,7 +208,7 @@ void CombatProcedureActivateObject::Update_009ca760()
             tile->CombatState_PreActivateReference((int)((S_REFR*)this->pTargetRef));
             for (unsigned int j = 0; j < cnt; j++)
             {
-                int c = ((S_REFR*)this->pTargetRef)->FUN_00575610(arr[j]);
+                int c = ((S_REFR*)this->pTargetRef)->TESObjectREFR_GetInventoryObjectCount(arr[j]);
                 if (c)
                 {
                     if (c < 0)
@@ -224,7 +224,7 @@ void CombatProcedureActivateObject::Update_009ca760()
         }
         if (!actor->Actor_IsInCombat())
             return;
-        tile->EvaluateWeaponScores();
+        tile->CombatState_UpdateInventoryData();
     }
     if (this->status == 2)
     {
@@ -250,10 +250,10 @@ void CombatProcedureActivateObject::SetState()
 
 // If m_pReference matches apRef, clears it and passes a message string to FUN_009caac0.
 // @fnv 0x009cab00
-// src: XBOX_PDB 0x009cab00
+// src: XBOX_RETAIL_PDB 0x82739780 (was XBOX_PDB)
 // pdb: CombatProcedureActivateObject::ClearReferencePointers | CombatProcedureActivateObject.obj | debug, vtable slot, medium
 // pdb params: apRef
-void CombatProcedureActivateObject::ClearReferencePointers_009cab00(TESObjectREFR* apRef)
+void CombatProcedureActivateObject::CombatProcedureActivateObject_ClearReferencePointers(TESObjectREFR* apRef)
 {
     if (pTargetRef == apRef)
     {
@@ -274,14 +274,15 @@ struct FUN_009cab30_TextOutput
 // The shared class has no debug-print declaration; this extension uses its layout.
 struct ActivateObjectDebugView : CombatProcedureActivateObject
 {
-    void PrintDebug(FUN_009cab30_TextOutput* apDebugText, int aeLocation, int aeJustify);
+    void CombatProcedureActivateObject_DisplayDebugText(FUN_009cab30_TextOutput* apDebugText, int aeLocation, int aeJustify);
 };
 // Prints the current animation state and, if m_pReference is set, its name, form ID, and position to apOutput at aiX, aiY.
 // @fnv 0x009cab30
+// src: XBOX_RETAIL_PDB 0x827397b0
 // pdb: CombatProcedureActivateObject::DisplayDebugText | CombatProcedureActivateObject.obj | retail, string-set bridge, high
 // pdb params: apDebugText, aeLocation, aeJustify
 // pdb locals: loc
-void ActivateObjectDebugView::PrintDebug(FUN_009cab30_TextOutput* apDebugText, int aeLocation, int aeJustify)
+void ActivateObjectDebugView::CombatProcedureActivateObject_DisplayDebugText(FUN_009cab30_TextOutput* apDebugText, int aeLocation, int aeJustify)
 {
     switch (cAnimState)
     {
@@ -309,10 +310,10 @@ void ActivateObjectDebugView::PrintDebug(FUN_009cab30_TextOutput* apDebugText, i
 
 // Saves the combat procedure state by calling SaveGame, serializing m_pReference and m_pBaseObject, and saving bFlag.
 // @fnv 0x009cacb0
-// src: XBOX_PDB 0x009cacb0
+// src: XBOX_RETAIL_PDB 0x82739900 (was XBOX_PDB)
 // pdb: CombatProcedureActivateObject::SaveGame | CombatProcedureActivateObject.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
-void CombatProcedureActivateObject::SaveGame_009cacb0(BGSSaveFormBuffer* apSaveGameBuffer)
+void CombatProcedureActivateObject::CombatProcedureActivateObject_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatProcedure::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SerializeFormData(pTargetRef, 0);
@@ -324,7 +325,7 @@ struct CPStandIn004534f0
 {
     void FUN_004534f0(unsigned int);
 };
-struct CPStandIn00564db0
+struct TESObjectREFR_View60 // src: XBOX_DEBUG_PDB 0x826efd48 (old: CPStandIn00564db0)
 {
     void TESObjectREFR_SetTargeted(int);
 };
@@ -332,15 +333,15 @@ extern "C" TESForm* __cdecl TESForm_GetFormByNumericID(TESObjectREFR*);
 
 // Calls FUN_004534f0 with arg, assigns the cast result of FUN_004839c0 to m_pReference, then calls FUN_00564db0(1) if non-null.
 // @fnv 0x009cad70
-// src: XBOX_PDB 0x009cad70
+// src: XBOX_RETAIL_PDB 0x827399f0 (was XBOX_PDB)
 // pdb: CombatProcedureActivateObject::InitLoadGame | CombatProcedureActivateObject.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void CombatProcedureActivateObject::InitLoadGame_009cad70(unsigned int apLoadGameBuffer)
+void CombatProcedureActivateObject::CombatProcedureActivateObject_InitLoadGame(unsigned int apLoadGameBuffer)
 {
     ((CPStandIn004534f0*)this)->FUN_004534f0(apLoadGameBuffer);
     pTargetRef = pTargetRef ? dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(pTargetRef)) : 0;
     if (pTargetRef)
-        ((CPStandIn00564db0*)pTargetRef)->TESObjectREFR_SetTargeted(1);
+        ((TESObjectREFR_View60*)pTargetRef)->TESObjectREFR_SetTargeted(1);
 }
 
 
@@ -361,10 +362,10 @@ void ScriptableFormForward::CombatProcedureAttackMelee_Initialize(unsigned int a
 ::TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 // Reads the activate object load view from a form buffer, loading the reference, base object, and flag.
 // @fnv 0x009cad00
-// src: XBOX_PDB 0x009cad00
+// src: XBOX_RETAIL_PDB 0x82739970 (was XBOX_PDB)
 // pdb: CombatProcedureActivateObject::LoadGame | CombatProcedureActivateObject.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void CombatProcedureActivateObject::LoadGame_009cad00(BGSLoadFormBuffer* apLoadGameBuffer)
+void CombatProcedureActivateObject::CombatProcedureActivateObject_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatProcedure::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->ReadFormIdentifier(&pTargetRef);

@@ -33,10 +33,10 @@ public:
     void NiBSBoneLODController_CollectMarkedBones(Node_cls* pkBone, ArrA* kBoneToLOD, ArrB* kUsedLODs);
     void NiBSBoneLODController_SetBoneLOD(void* iLOD);
     void NiBSBoneLODController_SetBoneLOD(int iLOD);
-    bool InitializeData_00c52d80(Node_cls* pkBoneRoot);
-    void PostLinkObject_00c53ab0(NiStream& kStream);
+    bool NiBSBoneLODController_InitializeData(Node_cls* pkBoneRoot);
+    void NiBSBoneLODController_PostLinkObject(NiStream& kStream);
     void __thiscall NiBSBoneLODController_GetViewerStrings(NiTPrimitiveArray_unsigned_int* array);
-    bool ProcessEntries_00c53cf0();
+    bool GetHasBones();
 
     void* m_iLOD; // src: XBOX_RETAIL_PDB +0x34 (old: m_34)
     unsigned int m_uiNumLODs; // src: XBOX_RETAIL_PDB +0x38 (old: f38)

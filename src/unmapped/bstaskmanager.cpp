@@ -23,7 +23,7 @@ struct Controller
     virtual void slot08();
     virtual int index(unsigned long long values);
 };
-struct FUN_00c3fca0_Class
+struct BSTaskManager_View4 // src: XBOX_DEBUG_PDB 0x8251d2d0 (confidence: medium) (old: FUN_00c3fca0_Class)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -50,19 +50,19 @@ struct FUN_00c3fca0_Class
     long unk58;
     bool __thiscall BSTaskManager_int64_RemoveTask(InputValues* input);
 };
-extern long __cdecl FUN_004019a0(volatile long*);
+extern long __cdecl crt_WaitForSingleObjectEx(volatile long*);
 // @fnv 0x0044e050
 // src: COMMUNITY 0x0044e050
 // pdb: BSTaskManager<__int64>::RemoveTask | ModelLoader.obj | debug, call graph, medium
 // pdb params: apTask
 // pdb locals: ibucket
-bool __thiscall FUN_00c3fca0_Class::BSTaskManager_int64_RemoveTask(InputValues* input)
+bool __thiscall BSTaskManager_View4::BSTaskManager_int64_RemoveTask(InputValues* input)
 {
     int item = ((Controller*)this)->index(input->GetValue64());
     if (((Controller*)this)->valid(input->GetValue64()))
     {
-        FUN_004019a0(unk54 + item);
-        FUN_004019a0(&unk58);
+        crt_WaitForSingleObjectEx(unk54 + item);
+        crt_WaitForSingleObjectEx(&unk58);
         return true;
     }
     return false;

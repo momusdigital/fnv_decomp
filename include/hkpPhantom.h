@@ -21,7 +21,7 @@ public:
     virtual void remove(OverlapCollidable* collidable);
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void FreeListenerArrays() throw();
 
     void vfunc04();
@@ -30,8 +30,8 @@ public:
     void* vfunc10();
     void vf0C();
     void firePhantomAdded();
-    void addPhantomOverlapListener_00d07de0(hkpPhantomOverlapListener* el);
-    void removePhantomOverlapListener_00d07c80(hkpPhantomOverlapListener* listener) throw();
+    void hkpPhantom_addPhantomOverlapListener(hkpPhantomOverlapListener* el);
+    void hkpPhantom_removePhantomOverlapListener(hkpPhantomOverlapListener* listener) throw();
 
     void addPhantomOverlapListener(hkpPhantomOverlapListener* el);
     void removePhantomOverlapListener(hkpPhantomOverlapListener* listener) throw();

@@ -36,19 +36,20 @@ inline hkpSingleShapeContainer::hkpSingleShapeContainer(hkpShape* child, int ref
         child->addReference();
 }
 
-class FUN_00c9e340 : public hkpConvexShape
+class hkpConvexTransformShapeBase_View : public hkpConvexShape // src: EXE 0x010c710c (old: FUN_00c9e340)
 {
   public:
     hkpSingleShapeContainer m_pContainedShape;
 
-    FUN_00c9e340(int iType, hkReal fRadius, hkpShape* pkChild, int iRef) throw();
-    virtual ~FUN_00c9e340() throw();
+    hkpConvexTransformShapeBase_View(int iType, hkReal fRadius, hkpShape* pkChild, int iRef) throw();
+    virtual ~hkpConvexTransformShapeBase_View() throw();
 };
 
 // @fnv 0x00c9e340
+// src: XBOX_RETAIL_PDB 0x829794f8
 // pdb: hkpConvexTransformShapeBase::hkpConvexTransformShapeBase | hkpConvexShape.obj | retail, object-file run extension, low
 // pdb params: type, radius, childShape, ref
-FUN_00c9e340::FUN_00c9e340(int iShapeType, hkReal fRadius, hkpShape* pkChild, int iRef) throw()
+hkpConvexTransformShapeBase_View::hkpConvexTransformShapeBase_View(int iShapeType, hkReal fRadius, hkpShape* pkChild, int iRef) throw()
     : hkpConvexShape(iShapeType, fRadius), m_pContainedShape(pkChild, iRef)
 {}
 
@@ -56,10 +57,11 @@ FUN_00c9e340::FUN_00c9e340(int iShapeType, hkReal fRadius, hkpShape* pkChild, in
 // The shared convex shape lacks this projection override; keep its body as a helper.
 // The unused register parameter preserves the original member-call ABI without a stand-in class.
 // @fnv 0x00c9e1f0
+// src: XBOX_RETAIL_PDB 0x82979330
 // pdb: hkpConvexShape::getMaximumProjection | hkpConvexShape.obj | retail, vtable slot, high
 // pdb params: direction
 // pdb locals: supportingVertex
-float __fastcall ConvexMaximumProjection(const hkpConvexShape* shape, void*, int arg)
+float __fastcall hkpConvexShape_getMaximumProjection(const hkpConvexShape* shape, void*, int arg)
 {
     __declspec(align(16)) float buf[4];
     shape->GetSupportVertex(*reinterpret_cast<const hkVector4*>(arg),

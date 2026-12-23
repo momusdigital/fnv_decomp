@@ -8,35 +8,35 @@ extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 extern "C" const NiPoint3 NiPoint3_ZERO;
 extern const float runtimeFloatSettingDefault100;
 
-class FUN_00c49fe0
+class BSSimpleArray_View191 // src: XBOX_RETAIL_PDB 0x821fd5d0 (old: FUN_00c49fe0)
 {
   public:
-    FUN_00c49fe0();
-    ~FUN_00c49fe0();
-    void FUN_00c4a070(int aiNewSize, int abFreeMemory);
+    BSSimpleArray_View191();
+    ~BSSimpleArray_View191();
+    void BSSimpleArray_SetSize_14(int aiNewSize, int abFreeMemory);
     void* m_p0;
     int m_iWordAt04;
     int m_8;
     int m_iThirdValue;
 };
-class FUN_00c4a1b0
+class BSSimpleArray_View193 // src: XBOX_DEBUG_PDB 0x830c9f40 (old: FUN_00c4a1b0)
 {
   public:
-    FUN_00c4a1b0();
-    ~FUN_00c4a1b0();
-    void FUN_00c4a1e0(int aiNewSize, int abFreeMemory);
+    BSSimpleArray_View193();
+    ~BSSimpleArray_View193();
+    void BSSimpleArray_SetSize_15(int aiNewSize, int abFreeMemory);
     void* m_p0;
     int m_iWordAt04;
     int m_8;
     int m_iThirdValue;
 };
-class FUN_00c47660
+class BSCompoundFrustum_View3 // src: XBOX_RETAIL_PDB 0x82247c10 (old: FUN_00c47660)
 {
   public:
-    FUN_00c47660();
+    BSCompoundFrustum_View3();
     bool m_b0;
-    FUN_00c49fe0 m_kList4;
-    FUN_00c4a1b0 m_kList14;
+    BSSimpleArray_View191 m_kList4;
+    BSSimpleArray_View193 m_kList14;
     int m_24;
     int m_28;
     int m_2c;
@@ -45,8 +45,9 @@ class FUN_00c47660
     bool m_bA0;
 };
 // @fnv 0x00c47660
+// src: XBOX_RETAIL_PDB 0x82247c10
 // pdb: BSCompoundFrustum::BSCompoundFrustum | BSCompoundFrustum.obj | retail, call graph, high
-FUN_00c47660::FUN_00c47660()
+BSCompoundFrustum_View3::BSCompoundFrustum_View3()
 {
     NiPoint3 kA;
     NiPoint3 kB;
@@ -54,8 +55,8 @@ FUN_00c47660::FUN_00c47660()
     m_24 = 0;
     m_28 = 0;
     m_kPoint = NiPoint3::ZERO;
-    m_kList4.FUN_00c4a070(4, 1);
-    m_kList14.FUN_00c4a1e0(10, 1);
+    m_kList4.BSSimpleArray_SetSize_14(4, 1);
+    m_kList14.BSSimpleArray_SetSize_15(10, 1);
     m_b0 = false;
     m_2c = 0;
     m_bA0 = false;

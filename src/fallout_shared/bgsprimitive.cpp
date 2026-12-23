@@ -290,9 +290,9 @@ void* __fastcall BGSPrimitive_EvaluateValue_006240d0(void* pThis)
 
 
 // @fnv 0x00c37ec0
-// src: GUESS 0x00c37ec0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8284d680
 // pdb: BSMultiBoundAABB::BSMultiBoundAABB | BSMultiBoundAABB.obj | debug, call graph, medium
-void* __fastcall Object_ProcessAndReturnValue_00c37ec0(void* this_ptr)
+void* __fastcall BSMultiBoundAABB_Constructor(void* this_ptr)
 {
     static_cast<BSMultiBoundShape*>(this_ptr)->BSMultiBoundShape::BSMultiBoundShape();
     *(void***)this_ptr = gMultiBoundAABBVtable;
@@ -346,7 +346,7 @@ int FUN_00c382a0_shell::BSMultiBoundAABB_GetType()
     return 1;
 }
 
-void* g_012030b8;
+void* BSPortalSharedNode_ms_RTTI;
 
 struct FUN_00c4f8d0_shell
 {
@@ -356,7 +356,7 @@ struct FUN_00c4f8d0_shell
 // @fnv 0x00c4f8d0
 void* __thiscall FUN_00c4f8d0_shell::GetGlobalPtr()
 {
-    return &g_012030b8;
+    return &BSPortalSharedNode_ms_RTTI;
 }
 
 struct FUN_00c4fec0_shell
@@ -387,7 +387,7 @@ bool PrimitiveBoxContainment::IsPointInsideBox(NiPoint3& aPoint)
     return true;
 }
 
-struct FUN_00c335d0 : NiRefObject
+struct BSOcclusionPlane_View6 : NiRefObject // src: XBOX_RETAIL_PDB 0x8284adf0 (old: FUN_00c335d0)
 {
     static void* operator new(unsigned int uiSize);
     static void operator delete(void*, unsigned int);
@@ -402,13 +402,13 @@ struct FUN_00c335d0 : NiRefObject
     bool m_bIsVisible;
     bool m_bCornerVisible[4];
     bool m_bDecalTextureCreated;
-    FUN_00c335d0* m_apDecalObjects[4];
-    FUN_00c335d0();
+    BSOcclusionPlane_View6* m_apDecalObjects[4];
+    BSOcclusionPlane_View6();
 };
-struct FUN_00c33730_shell
+struct BSOcclusionPlane_View // src: XBOX_RETAIL_PDB 0x8284aee0 (old: FUN_00c33730_shell)
 {
-    void CopyStateTo(FUN_00c335d0* pkDest, CloningProcess& kCloning);
-    FUN_00c335d0* BSOcclusionPlane_CreateClone(CloningProcess& arCloneData);
+    void CopyStateTo(BSOcclusionPlane_View6* pkDest, CloningProcess& kCloning);
+    BSOcclusionPlane_View6* BSOcclusionPlane_CreateClone(CloningProcess& arCloneData);
 };
 
 // @fnv 0x00c33730
@@ -416,9 +416,9 @@ struct FUN_00c33730_shell
 // pdb: BSOcclusionPlane::CreateClone | BSOcclusionPlane.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pobj
-FUN_00c335d0* FUN_00c33730_shell::BSOcclusionPlane_CreateClone(CloningProcess& arCloneData)
+BSOcclusionPlane_View6* BSOcclusionPlane_View::BSOcclusionPlane_CreateClone(CloningProcess& arCloneData)
 {
-    FUN_00c335d0* pkObject = new FUN_00c335d0;
+    BSOcclusionPlane_View6* pkObject = new BSOcclusionPlane_View6;
     CopyStateTo(pkObject, arCloneData);
     return pkObject;
 }
@@ -448,7 +448,7 @@ namespace fnv_00c37ee0 {
 
 struct MultiBoundAABBCloneHelper
 {
-    void FUN_00c37f70(BSMultiBoundAABB* pkDest, CloningProcess& kCloning);
+    void BSMultiBoundAABB_CopyMembers(BSMultiBoundAABB* pkDest, CloningProcess& kCloning);
     BSMultiBoundAABB* BSMultiBoundAABB_CreateClone(CloningProcess& arCloneData);
 };
 
@@ -460,24 +460,24 @@ struct MultiBoundAABBCloneHelper
 BSMultiBoundAABB* MultiBoundAABBCloneHelper::BSMultiBoundAABB_CreateClone(CloningProcess& arCloneData)
 {
     BSMultiBoundAABB* pkObject = new BSMultiBoundAABB;
-    FUN_00c37f70(pkObject, arCloneData);
+    BSMultiBoundAABB_CopyMembers(pkObject, arCloneData);
     return pkObject;
 }
 }  // namespace fnv_00c37ee0
 
 // @fnv 0x00c4fb30
-// src: XBOX_PDB 0x00c4fb30
+// src: XBOX_DEBUG_PDB 0x830d0f50 (was XBOX_PDB)
 // pdb: BSMultiBoundSphere::CreateClone | BSMultiBoundSphere.obj | debug, vtable slot, medium
 // pdb params: arCloneData
 // pdb locals: pobj
-BSMultiBoundSphere* BSMultiBoundSphere::CreateClone_00c4fb30(CloningProcess& kCloning)
+BSMultiBoundSphere* BSMultiBoundSphere::BSMultiBoundSphere_CreateClone(CloningProcess& kCloning)
 {
     BSMultiBoundSphere* pkObject = new BSMultiBoundSphere;
-    CopyMembers_00c4fbc0(pkObject, kCloning);
+    BSMultiBoundSphere_CopyMembers(pkObject, kCloning);
     return pkObject;
 }
 
-extern char const* const g_012030b0_arg1;
+extern char const* const BSPortal_ms_RTTI_arg1;
 
 struct FUN_004a60e0_shell
 {
@@ -488,21 +488,21 @@ struct FUN_004a60e0_shell
 // src: COMMUNITY 0x004a60e0
 char const* const* __thiscall FUN_004a60e0_shell::BSOcclusionPlane_GetRTTI()
 {
-    return &g_012030b0_arg1;
+    return &BSPortal_ms_RTTI_arg1;
 }
 
-struct FUN_004a62c0_shell
+struct BSPortal_View4 // src: XBOX_DEBUG_PDB 0x825caf58 (confidence: medium) (old: FUN_004a62c0_shell)
 {
     int* BSPortal_GetRTTI();
 };
 
-extern int g_012030b0;
+extern int BSPortal_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fdb0 (old: g_012030b0)
 
 // @fnv 0x004a62c0
 // src: COMMUNITY 0x004a62c0
-int* FUN_004a62c0_shell::BSPortal_GetRTTI()
+int* BSPortal_View4::BSPortal_GetRTTI()
 {
-    return &g_012030b0;
+    return &BSPortal_ms_RTTI;
 }
 
 // @fnv 0x004a7030
@@ -535,8 +535,9 @@ void PrimitiveSphereDestruction::Destroy()
 
 // Calls DestroyBase, frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x004a7bf0
+// src: XBOX_DEBUG_PDB 0x825cd090
 // pdb: BSMultiBoundSphere::`scalar deleting destructor' | BGSPrimitive.obj | debug, vtable slot, medium
-void* BSMultiBoundSphere::FUN_004a7bf0(unsigned int flags)
+void* BSMultiBoundSphere::ScalarDeletingDestructor(unsigned int flags)
 {
     DestroyBase();
     if (flags & 1)
@@ -562,38 +563,39 @@ unsigned char __thiscall FUN_00c38020_shell::BSMultiBoundAABB_RegisterStreamable
     return 1;
 }
 
-struct FUN_00c4f6c0_shell
+struct BSPortalSharedNode_View // src: XBOX_RETAIL_PDB 0x8285c560 (old: FUN_00c4f6c0_shell)
 {
     void BSPortalSharedNode_CopyMembers(int, int);
 };
 
 // @fnv 0x00c4f6c0
 // src: XBOX_PDB 0x00c4f6c0
-void FUN_00c4f6c0_shell::BSPortalSharedNode_CopyMembers(int, int)
+void BSPortalSharedNode_View::BSPortalSharedNode_CopyMembers(int, int)
 {}
 
-struct FUN_00c4f550_shell
+struct BSPortalSharedNode_View3 // src: XBOX_RETAIL_PDB 0x8285c3d8 (old: FUN_00c4f550_shell)
 {
-    void FUN_00c4f550();
+    void BSPortalSharedNode_Destructor();
 };
 void __cdecl _delete(void* p, unsigned int size);
 
-struct FUN_00c4f820_shell
+struct BSPortalSharedNode_View5 // src: XBOX_RETAIL_PDB 0x8285c508 (old: FUN_00c4f820_shell)
 {
-    void* FUN_00c4f820(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00c4f820
+// src: XBOX_RETAIL_PDB 0x8285c508
 // pdb: BSPortalSharedNode::`scalar deleting destructor' | BSPortal.obj | retail, vtable slot, high
-void* FUN_00c4f820_shell::FUN_00c4f820(unsigned int flags)
+void* BSPortalSharedNode_View5::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<FUN_00c4f550_shell*>(this)->FUN_00c4f550();
+    reinterpret_cast<BSPortalSharedNode_View3*>(this)->BSPortalSharedNode_Destructor();
     if (flags & 1)
         _delete(this, 0xc4);
     return this;
 }
 
-struct FUN_00c4f9f0_shell : NiObject
+struct BSMultiBoundShape_View2 : NiObject // src: XBOX_DEBUG_PDB 0x830d0d48 (old: FUN_00c4f9f0_shell)
 {
     void BSMultiBoundShape_LoadBinary(NiStream& arStream);
 };
@@ -602,14 +604,14 @@ struct FUN_00c4f9f0_shell : NiObject
 // src: XBOX_PDB 0x00c4f9f0
 // pdb: BSMultiBoundShape::LoadBinary | BSMultiBoundShape.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c4f9f0_shell::BSMultiBoundShape_LoadBinary(NiStream& arStream)
+void BSMultiBoundShape_View2::BSMultiBoundShape_LoadBinary(NiStream& arStream)
 {
     NiObject::LoadBinary(arStream);
 }
 
 namespace fnv_00c4fa10 {
 
-struct FUN_00c4fa10_shell : NiObject
+struct BSMultiBoundSphere_View : NiObject // src: XBOX_DEBUG_PDB 0x830d1080 (old: FUN_00c4fa10_shell)
 {
     void BSMultiBoundShape_LinkObject(NiStream& arStream);
 };
@@ -618,7 +620,7 @@ struct FUN_00c4fa10_shell : NiObject
 // src: XBOX_PDB 0x00c4fa10
 // pdb: BSMultiBoundShape::LinkObject | BSMultiBoundShape.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c4fa10_shell::BSMultiBoundShape_LinkObject(NiStream& arStream)
+void BSMultiBoundSphere_View::BSMultiBoundShape_LinkObject(NiStream& arStream)
 {
     NiObject::LinkObject(arStream);
 }
@@ -626,7 +628,7 @@ void FUN_00c4fa10_shell::BSMultiBoundShape_LinkObject(NiStream& arStream)
 
 namespace fnv_00c4fa30 {
 
-struct FUN_00c4fa30_shell : NiObject
+struct BSMultiBoundShape_View3 : NiObject // src: XBOX_RETAIL_PDB 0x82c29878 (old: FUN_00c4fa30_shell)
 {
     bool BSMultiBoundShape_RegisterStreamables(NiStream& arStream);
 };
@@ -636,7 +638,7 @@ struct FUN_00c4fa30_shell : NiObject
 // src: XBOX_PDB 0x00c4fa30
 // pdb: BSMultiBoundShape::RegisterStreamables | BSMultiBoundShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
-bool FUN_00c4fa30_shell::BSMultiBoundShape_RegisterStreamables(NiStream& arStream)
+bool BSMultiBoundShape_View3::BSMultiBoundShape_RegisterStreamables(NiStream& arStream)
 {
     if (!NiObject::RegisterStreamables(arStream))
         return false;
@@ -646,7 +648,7 @@ bool FUN_00c4fa30_shell::BSMultiBoundShape_RegisterStreamables(NiStream& arStrea
 
 namespace fnv_00c4fa60 {
 
-struct FUN_00c4fa60_shell : NiObject
+struct BSMultiBoundShape_View4 : NiObject // src: XBOX_DEBUG_PDB 0x830d0df0 (old: FUN_00c4fa60_shell)
 {
     void BSMultiBoundShape_SaveBinary(NiStream& arStream);
 };
@@ -655,13 +657,13 @@ struct FUN_00c4fa60_shell : NiObject
 // src: XBOX_PDB 0x00c4fa60
 // pdb: BSMultiBoundShape::SaveBinary | BSMultiBoundShape.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c4fa60_shell::BSMultiBoundShape_SaveBinary(NiStream& arStream)
+void BSMultiBoundShape_View4::BSMultiBoundShape_SaveBinary(NiStream& arStream)
 {
     NiObject::LinkObject(arStream);
 }
 }  // namespace fnv_00c4fa60
 
-extern char const* const g_01202820_arg1;
+extern char const* const BSMultiBoundAABB_ms_RTTI_arg1;
 
 struct FUN_00c4fb00_shell
 {
@@ -672,7 +674,7 @@ struct FUN_00c4fb00_shell
 // src: COMMUNITY 0x00c4fb00
 char const* const* FUN_00c4fb00_shell::BSMultiBoundShape_GetRTTI()
 {
-    return &g_01202820_arg1;
+    return &BSMultiBoundAABB_ms_RTTI_arg1;
 }
 
 // Returns the logical negation of color equality.
@@ -687,8 +689,9 @@ bool NiColorA::operator!=(const NiColorA& c) const
 void __cdecl _delete(void*, unsigned int);
 
 // @fnv 0x004a6110
+// src: XBOX_RETAIL_PDB 0x822e7280
 // pdb: BSOcclusionPlane::`scalar deleting destructor' | BGSPrimitive.obj | retail, vtable slot, high
-void* BSOcclusionPlane::FUN_004a6110(unsigned int flags)
+void* BSOcclusionPlane::BSOcclusionPlane_ScalarDeletingDestructor(unsigned int flags)
 {
     this->BSOcclusionPlane::~BSOcclusionPlane();
     if (flags & 1)
@@ -715,22 +718,24 @@ struct BSOcclusionPlaneTeardown_004a7090
     ~BSOcclusionPlaneTeardown_004a7090();
     char _pad[0x104];
 };
-struct BSPortalTeardown_004a6310 : BSOcclusionPlaneTeardown_004a7090
+struct BSPortal_View2 : BSOcclusionPlaneTeardown_004a7090 // src: XBOX_RETAIL_PDB 0x822e7398 (old: BSPortalTeardown_004a6310)
 {
     GO field_104;
-    ~BSPortalTeardown_004a6310();
+    ~BSPortal_View2();
 };
 // @fnv 0x004a6310
+// src: XBOX_RETAIL_PDB 0x822e7398
 // pdb: BSPortal::~BSPortal | BGSPrimitive.obj | debug, call graph, medium
-BSPortalTeardown_004a6310::~BSPortalTeardown_004a6310()
+BSPortal_View2::~BSPortal_View2()
 {}
 
 void __cdecl _delete(void*, unsigned int);
 
 // Calls DestroyBase on this, optionally frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x004a7060
+// src: XBOX_DEBUG_PDB 0x825cc2a0
 // pdb: BSMultiBoundAABB::`scalar deleting destructor' | BGSPrimitive.obj | debug, vtable slot, medium
-void* BSMultiBoundAABB::FUN_004a7060(unsigned int flags)
+void* BSMultiBoundAABB::BSMultiBoundAABB_ScalarDeletingDestructor(unsigned int flags)
 {
     reinterpret_cast<BSMultiBoundSphere*>(this)->DestroyBase();
     if (flags & 1)
@@ -740,8 +745,9 @@ void* BSMultiBoundAABB::FUN_004a7060(unsigned int flags)
 
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x004a7100
+// src: XBOX_RETAIL_PDB 0x822e75a8
 // pdb: BSMultiBoundOBB::`scalar deleting destructor' | BGSPrimitive.obj | retail, vtable slot, high
-void* BSMultiBoundOBB::FUN_004a7100(unsigned int flags)
+void* BSMultiBoundOBB::BSMultiBoundOBB_ScalarDeletingDestructor(unsigned int flags)
 {
     this->DestroyBase_Thunk();
     if (flags & 1)
@@ -769,7 +775,7 @@ bool BGSPrimitiveSphere::IsInside(TESCombatStyle& aPoint)
     return (double)*(float*)((char*)this + 0x18) * *(float*)((char*)this + 0x18) > aPoint.UpdateCombatStyle();
 }
 
-extern int DAT_0101ea8c;
+extern int BSMultiBoundSphere_vftable; // src: EXE 0x0101ea8c (old: DAT_0101ea8c)
 // Keep the original constructor entry's explicit base initialization: expressing
 // this as a C++ constructor adds exception unwinding absent from this entry.
 struct MultiBoundSphereInitialization : public BSMultiBoundSphere
@@ -784,7 +790,7 @@ struct MultiBoundSphereInitialization : public BSMultiBoundSphere
 BSMultiBoundSphere* MultiBoundSphereInitialization::Initialize(const NiPoint3& aPt, float aRadius)
 {
     this->BSMultiBoundShape::BSMultiBoundShape();
-    *(void**)this = (void*)&DAT_0101ea8c;
+    *(void**)this = (void*)&BSMultiBoundSphere_vftable;
     Center = aPt;
     Radius = aRadius;
     return this;
@@ -813,7 +819,7 @@ struct FUN_00c38020_shell
 {
     unsigned char BSMultiBoundAABB_RegisterStreamables(int);
 };
-struct FUN_00c36450_shell : FUN_00c38020_shell
+struct BSMultiBoundOBB_View4 : FUN_00c38020_shell // src: XBOX_RETAIL_PDB 0x8284bbd8 (old: FUN_00c36450_shell)
 {
     bool BSMultiBoundOBB_RegisterStreamables(int);
 };
@@ -821,7 +827,7 @@ struct FUN_00c36450_shell : FUN_00c38020_shell
 // src: XBOX_PDB 0x00c36450
 // pdb: BSMultiBoundOBB::RegisterStreamables | BSMultiBoundOBB.obj | retail, upstream name already matches, high
 // pdb params: arStream
-bool FUN_00c36450_shell::BSMultiBoundOBB_RegisterStreamables(int arStream)
+bool BSMultiBoundOBB_View4::BSMultiBoundOBB_RegisterStreamables(int arStream)
 {
     if (!BSMultiBoundAABB_RegisterStreamables(arStream))
         return false;
@@ -859,18 +865,19 @@ struct Out12
     Vec12 v;
     float l;
 };
-struct S37110
+struct BSMultiBoundOBB_View6 // src: XBOX_DEBUG_PDB 0x830b23d0 (old: S37110)
 {
     char _pad[12];
     Vec12 v;
     Pt p;
-    void GetVectorAndLength(Out12* a);
+    void GetNiBound(Out12* a);
 };
 // Copies v into a->v and stores the length of p into a->l.
 // @fnv 0x00c37110
+// src: XBOX_DEBUG_PDB 0x830b23d0
 // pdb: BSMultiBoundOBB::GetNiBound | BSMultiBoundOBB.obj | debug, vtable slot, medium
 // pdb params: aBound
-void S37110::GetVectorAndLength(Out12* apOut)
+void BSMultiBoundOBB_View6::GetNiBound(Out12* apOut)
 {
     int dummy;
     {
@@ -883,12 +890,12 @@ void S37110::GetVectorAndLength(Out12* apOut)
 
 namespace fnv_00c37fc0 {
 
-struct FUN_00c4f9f0_shell
+struct BSMultiBoundShape_View2 // src: XBOX_DEBUG_PDB 0x830d0d48 (old: FUN_00c4f9f0_shell)
 {
     char _pad[12];
     void BSMultiBoundShape_LoadBinary(class NiStream&);
 };
-struct FUN_00c37fc0_shell : FUN_00c4f9f0_shell
+struct BSMultiBoundAABB_View5 : BSMultiBoundShape_View2 // src: XBOX_RETAIL_PDB 0x8284d5e0 (old: FUN_00c37fc0_shell)
 {
     NiColor unk0C;
     NiColor unk18;
@@ -899,15 +906,15 @@ struct FUN_00c37fc0_shell : FUN_00c4f9f0_shell
 // src: XBOX_PDB 0x00c37fc0
 // pdb: BSMultiBoundAABB::LoadBinary | BSMultiBoundAABB.obj | retail, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c37fc0_shell::BSMultiBoundAABB_LoadBinary(class NiStream& arStream)
+void BSMultiBoundAABB_View5::BSMultiBoundAABB_LoadBinary(class NiStream& arStream)
 {
-    FUN_00c4f9f0_shell::BSMultiBoundShape_LoadBinary(arStream);
+    BSMultiBoundShape_View2::BSMultiBoundShape_LoadBinary(arStream);
     unk0C.LoadBinary(arStream);
     unk18.LoadBinary(arStream);
 }
 }  // namespace fnv_00c37fc0
 
-struct FUN_00c38050_Holder
+struct BSMultiBoundAABB_View3 // src: XBOX_RETAIL_PDB 0x8284d630 (old: FUN_00c38050_Holder)
 {
     char _pad[12];
     NiColor c1;
@@ -919,7 +926,7 @@ struct FUN_00c38050_Holder
 // src: XBOX_PDB 0x00c38050
 // pdb: BSMultiBoundAABB::SaveBinary | BSMultiBoundAABB.obj | retail, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c38050_Holder::BSMultiBoundAABB_SaveBinary(NiStream& arStream)
+void BSMultiBoundAABB_View3::BSMultiBoundAABB_SaveBinary(NiStream& arStream)
 {
     BSMultiBoundShape_SaveBinary(arStream);
     c1.SaveBinary(arStream);
@@ -976,14 +983,15 @@ bool TCEq::BSMultiBoundShape_IsEqual(class NiObject* apObject)
 namespace fnv_00c4fad0 {
 
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00c4fad0_host : NiRefObject
+struct BSMultiBoundShape_View5 : NiRefObject // src: XBOX_RETAIL_PDB 0x8285b998 (old: FUN_00c4fad0_host)
 {
-    void* FUN_00c4fad0(unsigned int);
+    void* BSMultiBoundShape_ScalarDeletingDestructor(unsigned int);
 };
 // Destructs the NiRefObject base and, when flags has bit 0 set, frees this with _delete, returning this.
 // @fnv 0x00c4fad0
+// src: XBOX_RETAIL_PDB 0x8285b998
 // pdb: BSMultiBoundShape::`scalar deleting destructor' | BSMultiBoundShape.obj | retail, vtable slot, high
-void* FUN_00c4fad0_host::FUN_00c4fad0(unsigned int flags)
+void* BSMultiBoundShape_View5::BSMultiBoundShape_ScalarDeletingDestructor(unsigned int flags)
 {
     this->NiRefObject::~NiRefObject();
     if (flags & 1)
@@ -994,7 +1002,7 @@ void* FUN_00c4fad0_host::FUN_00c4fad0(unsigned int flags)
 
 namespace fnv_00c4fc10 {
 
-struct FUN_00c4f9f0_shell
+struct BSMultiBoundShape_View2 // src: XBOX_DEBUG_PDB 0x830d0d48 (old: FUN_00c4f9f0_shell)
 {
     void BSMultiBoundShape_LoadBinary(NiStream&);
 };
@@ -1009,7 +1017,7 @@ struct MultiBoundSphereLoad : public BSMultiBoundSphere
 // pdb params: arStream
 void MultiBoundSphereLoad::BSMultiBoundSphere_LoadBinary(NiStream& arStream)
 {
-    ((FUN_00c4f9f0_shell*)this)->BSMultiBoundShape_LoadBinary(arStream);
+    ((BSMultiBoundShape_View2*)this)->BSMultiBoundShape_LoadBinary(arStream);
     reinterpret_cast<NiColor&>(Center).LoadBinary(arStream);
     ReadBinaryValue<unsigned int>(arStream, reinterpret_cast<unsigned int&>(Radius));
 }
@@ -1080,12 +1088,12 @@ void BSMultiBoundSphere::DestroyBase_Thunk()
 }
 
 // @fnv 0x004a7830
-// src: XBOX_PDB 0x004a7830
+// src: XBOX_RETAIL_PDB 0x822e87f8 (was XBOX_PDB)
 // pdb: BGSPrimitiveBox::MakeMultiBoundShape | BGSPrimitive.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSPrimitiveSphere::SetColor
 // pdb params: akAngle
 // pdb locals: abOriented, mat, pshape
-void BGSPrimitiveSphere::SetColor_004a7830(NiColorA& apTextColor)
+void BGSPrimitiveSphere::BGSPrimitiveSphere_SetColor(NiColorA& apTextColor)
 {
     Color = apTextColor;
     if (m_kGeometry)
@@ -1099,7 +1107,7 @@ void BGSPrimitiveSphere::SetColor_004a7830(NiColorA& apTextColor)
     }
 }
 
-extern "C" void* g_01203108;
+extern "C" void* BSMultiBoundSphere_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308fda8 (old: g_01203108)
 
 struct FUN_004a7b90_shell
 {
@@ -1109,7 +1117,7 @@ struct FUN_004a7b90_shell
 // @fnv 0x004a7b90
 void* __thiscall FUN_004a7b90_shell::GetGlobalPointer()
 {
-    return &g_01203108;
+    return &BSMultiBoundSphere_ms_RTTI;
 }
 
 namespace fnv_004a7c20 {
@@ -1130,7 +1138,7 @@ void FUN_004a7c20_shell::DestroyBase()
 }
 }  // namespace fnv_004a7c20
 
-struct FUN_00c36430_shell
+struct BSMultiBoundOBB_View3 // src: XBOX_DEBUG_PDB 0x830b17f0 (old: FUN_00c36430_shell)
 {
     void BSMultiBoundAABB_LinkObject(int);
     void BSMultiBoundOBB_LinkObject(int arStream);
@@ -1140,12 +1148,12 @@ struct FUN_00c36430_shell
 // src: XBOX_PDB 0x00c36430
 // pdb: BSMultiBoundOBB::LinkObject | BSMultiBoundOBB.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c36430_shell::BSMultiBoundOBB_LinkObject(int arStream)
+void BSMultiBoundOBB_View3::BSMultiBoundOBB_LinkObject(int arStream)
 {
     BSMultiBoundAABB_LinkObject(arStream);
 }
 
-struct FUN_00c38000_shell
+struct BSMultiBoundAABB_View2 // src: XBOX_DEBUG_PDB 0x830b33c8 (old: FUN_00c38000_shell)
 {
     void BSMultiBoundShape_LinkObject(int);
     void BSMultiBoundAABB_LinkObject(int arStream);
@@ -1155,7 +1163,7 @@ struct FUN_00c38000_shell
 // src: XBOX_PDB 0x00c38000
 // pdb: BSMultiBoundAABB::LinkObject | BSMultiBoundAABB.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c38000_shell::BSMultiBoundAABB_LinkObject(int arStream)
+void BSMultiBoundAABB_View2::BSMultiBoundAABB_LinkObject(int arStream)
 {
     BSMultiBoundShape_LinkObject(arStream);
 }
@@ -1171,7 +1179,7 @@ void* FUN_00c4f9a0_shell::GetSelf(void* apUnused)
     return this;
 }
 
-struct FUN_00c4fab0_shell
+struct BSMultiBoundShape_View // src: XBOX_DEBUG_PDB 0x830d0e58 (old: FUN_00c4fab0_shell)
 {
     void __thiscall AppendCameraPathEntries(int);
     void __thiscall BSMultiBoundShape_GetViewerStrings(int apStrings);
@@ -1181,12 +1189,12 @@ struct FUN_00c4fab0_shell
 // src: XBOX_PDB 0x00c4fab0
 // pdb: BSMultiBoundShape::GetViewerStrings | BSMultiBoundShape.obj | debug, upstream name already matches, high
 // pdb params: apStrings
-void __thiscall FUN_00c4fab0_shell::BSMultiBoundShape_GetViewerStrings(int apStrings)
+void __thiscall BSMultiBoundShape_View::BSMultiBoundShape_GetViewerStrings(int apStrings)
 {
     AppendCameraPathEntries(apStrings);
 }
 
-struct FUN_00c4fa10_shell
+struct BSMultiBoundSphere_View // src: XBOX_DEBUG_PDB 0x830d1080 (old: FUN_00c4fa10_shell)
 {
     void __thiscall BSMultiBoundShape_LinkObject(int);
     void __thiscall BSMultiBoundSphere_LinkObject(int arStream);
@@ -1195,19 +1203,19 @@ struct FUN_00c4fa10_shell
 // src: XBOX_PDB 0x00c4fc50
 // pdb: BSMultiBoundSphere::LinkObject | BSMultiBoundSphere.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void __thiscall FUN_00c4fa10_shell::BSMultiBoundSphere_LinkObject(int arStream)
+void __thiscall BSMultiBoundSphere_View::BSMultiBoundSphere_LinkObject(int arStream)
 {
     BSMultiBoundShape_LinkObject(arStream);
 }
 
-struct FUN_00c50370_shell
+struct BSMultiBoundSphere_View4 // src: XBOX_RETAIL_PDB 0x8285bd58 (old: FUN_00c50370_shell)
 {
     void BSMultiBoundSphere_CreateDebugGeometry(int a, int b, int c, int d, int e, int f);
 };
 
 // @fnv 0x00c50370
 // src: COMMUNITY 0x00c50370
-void FUN_00c50370_shell::BSMultiBoundSphere_CreateDebugGeometry(int a, int b, int c, int d, int e, int f)
+void BSMultiBoundSphere_View4::BSMultiBoundSphere_CreateDebugGeometry(int a, int b, int c, int d, int e, int f)
 {}
 
 extern float _DAT_010162c0;
@@ -1252,7 +1260,7 @@ PrimitiveAABB* PrimitiveAABB::Initialize(const NiPoint3& aPoint1, const NiPoint3
     return this;
 }
 
-extern int DAT_0101e9a4;
+extern int BSMultiBoundOBB_vftable; // src: EXE 0x0101e9a4 (old: DAT_0101e9a4)
 struct Data9
 {
     int v[9];
@@ -1262,13 +1270,13 @@ struct MultiBoundOBBInitialization : public BSMultiBoundOBB
     void InitializeBase(int a, int b);
     MultiBoundOBBInitialization* Initialize(int a, int b, const Data9& c);
 };
-// Calls FUN_004a6fc0 with a and b, sets the vtable pointer to DAT_0101e9a4, copies c into d, and returns this.
+// Calls FUN_004a6fc0 with a and b, sets the vtable pointer to BSMultiBoundOBB_vftable, copies c into d, and returns this.
 // @fnv 0x004a70b0
 // pdb: BSMultiBoundShape::~BSMultiBoundShape | BGSPrimitive.obj | debug, object-file run extension, low
 MultiBoundOBBInitialization* MultiBoundOBBInitialization::Initialize(int aiArg1, int aiArg2, const Data9& arData)
 {
     InitializeBase(aiArg1, aiArg2);
-    *(int*)this = (int)&DAT_0101e9a4;
+    *(int*)this = (int)&BSMultiBoundOBB_vftable;
     reinterpret_cast<Data9&>(unk24) = arData;
     return this;
 }
@@ -1278,7 +1286,7 @@ struct MultiBoundOBBCopy : public BSMultiBoundOBB
     void CopyBase(MultiBoundOBBCopy*, int);
     void CopyTo(MultiBoundOBBCopy*, int);
 };
-// Calls FUN_00c37f70 on the passed Holder and then copies this object's fld into it.
+// Calls BSMultiBoundAABB_CopyMembers on the passed Holder and then copies this object's fld into it.
 // @fnv 0x00c363c0
 // pdb: BSMultiBoundAABB::CopyMembers | BSMultiBoundAABB.obj | retail, call graph, low
 // pdb note: debug build links it to BSMultiBoundOBB::CopyMembers
@@ -1337,12 +1345,12 @@ void BSPortal::CopyFields(BSPortal* apTarget, int aiUnused)
 
 // Calls CopyMembersStreamWithField with a2, invokes Real on _m0C, then reads and rewrites _m18 with its own value.
 // @fnv 0x00c4fbc0
-// src: XBOX_PDB 0x00c4fbc0
+// src: XBOX_DEBUG_PDB 0x830d0fc0 (was XBOX_PDB)
 // pdb: BSMultiBoundSphere::CreateClone | BSMultiBoundSphere.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSMultiBoundSphere::CopyMembers
 // pdb params: arCloneData
 // pdb locals: pobj
-void BSMultiBoundSphere::CopyMembers_00c4fbc0(BSMultiBoundSphere* a1, CloningProcess& a2)
+void BSMultiBoundSphere::BSMultiBoundSphere_CopyMembers(BSMultiBoundSphere* a1, CloningProcess& a2)
 {
     reinterpret_cast<fnv_00c4f9b0::FUN_00c4f9b0_class*>(this)->CopyMembersStreamWithField(a1, &a2);
     a1->SetGridPosition(reinterpret_cast<const NiPoint3&>(Center));
@@ -1401,62 +1409,64 @@ void BGSPrimitivePlane::Build()
 
 namespace fnv_004a6150 {
 
-struct FUN_004a6150_shell
+struct BGSPrimitivePlane_View2 // src: XBOX_RETAIL_PDB 0x822e8088 (old: FUN_004a6150_shell)
 {
-    BSPortal* CreateBSPortal();
+    BSPortal* MakePortal();
 };
 
-extern char DAT_011a9448;
+extern char NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 extern int _data_011c16bc;
 
-// Allocates a BSPortal using the zero point, a NiPoint2 built from the floats at this+0x18 and this+0x20, and DAT_011a9448, then returns it.
+// Allocates a BSPortal using the zero point, a NiPoint2 built from the floats at this+0x18 and this+0x20, and NiMatrix3_IDENTITY, then returns it.
 // @fnv 0x004a6150
+// src: XBOX_RETAIL_PDB 0x822e8088
 // pdb: BGSPrimitivePlane::MakePortal | BGSPrimitive.obj | retail, vtable slot, high
-BSPortal* FUN_004a6150_shell::CreateBSPortal()
+BSPortal* BGSPrimitivePlane_View2::MakePortal()
 {
     return new BSPortal(NiPoint3::ZERO,
                         &NiPoint2(*reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x18),
                                   *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x20)),
-                        &DAT_011a9448);
+                        &NiMatrix3_IDENTITY);
 }
 }  // namespace fnv_004a6150
 
 namespace fnv_00c38220 {
-struct FUN_00c4fab0_shell
+struct BSMultiBoundShape_View // src: XBOX_DEBUG_PDB 0x830d0e58 (old: FUN_00c4fab0_shell)
 {
     void BSMultiBoundShape_GetViewerStrings(int);
 };
 
-void* _FUN_00a7d330(char const*);
+void* NiGetViewerString_2(char const*);
 
 extern char const* const g_01202818_arg1;
 
-struct FUN_00c38220_shell : public FUN_00c4fab0_shell
+struct BSMultiBoundAABB_View6 : public BSMultiBoundShape_View // src: XBOX_RETAIL_PDB 0x8284e870 (old: FUN_00c38220_shell)
 {
-    void AddPropertyNames(NiTPrimitiveArray<unsigned int>*);
+    void BSMultiBoundAABB_GetViewerStrings(NiTPrimitiveArray<unsigned int>*);
 };
 
 // Calls the base method, then appends the property id and the "Center" and "Half Extents" names to the array.
 // @fnv 0x00c38220
+// src: XBOX_RETAIL_PDB 0x8284e870
 // pdb: BSMultiBoundAABB::GetViewerStrings | BSMultiBoundAABB.obj | retail, string-set bridge, high
 // pdb params: apStrings
-void FUN_00c38220_shell::AddPropertyNames(NiTPrimitiveArray<unsigned int>* apStrings)
+void BSMultiBoundAABB_View6::BSMultiBoundAABB_GetViewerStrings(NiTPrimitiveArray<unsigned int>* apStrings)
 {
     char unused[0x20];
     char* denter;
 
-    FUN_00c4fab0_shell::BSMultiBoundShape_GetViewerStrings(reinterpret_cast<int>(apStrings));
+    BSMultiBoundShape_View::BSMultiBoundShape_GetViewerStrings(reinterpret_cast<int>(apStrings));
 
     char const* volatile property = g_01202818_arg1;
-    void* propertyId = _FUN_00a7d330(property);
+    void* propertyId = NiGetViewerString_2(property);
     apStrings->AddFirstEmpty(reinterpret_cast<unsigned int const&>(propertyId));
 
     denter =
-        reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0x0c)->GetViewerString_00a59af0("Center");
+        reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0x0c)->NiPoint3_GetViewerString("Center");
     apStrings->AddFirstEmpty(reinterpret_cast<unsigned int const&>(denter));
 
     char* halfExtents = reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0x18)
-                            ->GetViewerString_00a59af0("Half Extents");
+                            ->NiPoint3_GetViewerString("Half Extents");
     apStrings->AddFirstEmpty(reinterpret_cast<unsigned int const&>(halfExtents));
 }
 }  // namespace fnv_00c38220
@@ -1469,28 +1479,28 @@ struct A51BF0Base
     virtual ~A51BF0Base();
 };
 
-struct FUN_00c4f460 : public A51BF0Base
+struct BSPortalSharedNode_View2 : public A51BF0Base // src: XBOX_RETAIL_PDB 0x8285c480 (old: FUN_00c4f460)
 {
     unsigned char pad[0xc0];
 
-    FUN_00c4f460(int);
+    BSPortalSharedNode_View2(int);
 };
 
-struct FUN_00c4f6c0_shell
+struct BSPortalSharedNode_View // src: XBOX_RETAIL_PDB 0x8285c560 (old: FUN_00c4f6c0_shell)
 {
     void BSPortalSharedNode_CopyMembers(int, int);
-    FUN_00c4f460* BSPortalSharedNode_CreateClone(int);
+    BSPortalSharedNode_View2* BSPortalSharedNode_CreateClone(int);
 };
 
-// Allocates a FUN_00c4f460 using the int at this+0xc0, passes it and arg to FUN_00c4f6c0, and returns the new object.
+// Allocates a BSPortalSharedNode_View2 using the int at this+0xc0, passes it and arg to FUN_00c4f6c0, and returns the new object.
 // @fnv 0x00c4f620
 // src: XBOX_PDB 0x00c4f620
 // pdb: BSPortalSharedNode::CreateClone | BSPortal.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pobj
-FUN_00c4f460* FUN_00c4f6c0_shell::BSPortalSharedNode_CreateClone(int arg)
+BSPortalSharedNode_View2* BSPortalSharedNode_View::BSPortalSharedNode_CreateClone(int arg)
 {
-    FUN_00c4f460* object = new FUN_00c4f460(*(int*)((char*)this + 0xc0));
+    BSPortalSharedNode_View2* object = new BSPortalSharedNode_View2(*(int*)((char*)this + 0xc0));
 
     this->BSPortalSharedNode_CopyMembers((int)object, arg);
 
@@ -1605,7 +1615,7 @@ struct BGSPrimElem
     unsigned int m_08;
 };
 
-class FUN_004a5ff0_cls : public BGSPrimBase
+class BSOcclusionPlane_View4 : public BGSPrimBase // src: EXE 0x0101e794 (old: FUN_004a5ff0_cls)
 {
   public:
     NiPoint3 m_kCenter;
@@ -1620,15 +1630,16 @@ class FUN_004a5ff0_cls : public BGSPrimBase
     unsigned char unkE6[4];
     unsigned char m_ea;
 
-    FUN_004a5ff0_cls(NiPoint3& a1, BGSPrimPair& a2, BGSPrimMatrix& a3);
-    virtual ~FUN_004a5ff0_cls();
+    BSOcclusionPlane_View4(NiPoint3& a1, BGSPrimPair& a2, BGSPrimMatrix& a3);
+    virtual ~BSOcclusionPlane_View4();
 };
 
 // Constructs the primitive from a center point, pair and matrix, and initializes m_e4, m_e5, m_ea to 1 and m_40 to 0.
 // @fnv 0x004a5ff0
+// src: XBOX_RETAIL_PDB 0x822e6f58
 // pdb: BSOcclusionPlane::BSOcclusionPlane | BGSPrimitive.obj | debug, object-file run extension, low
 // pdb params: arCenter, arHalfExtents, arRotation
-FUN_004a5ff0_cls::FUN_004a5ff0_cls(NiPoint3& akCenter, BGSPrimPair& akPair, BGSPrimMatrix& akMatrix)
+BSOcclusionPlane_View4::BSOcclusionPlane_View4(NiPoint3& akCenter, BGSPrimPair& akPair, BGSPrimMatrix& akMatrix)
     : m_kCenter(reinterpret_cast<const NiPoint3&>(akCenter)), m_pair(akPair), m_mat(akMatrix)
 {
     m_e4 = 1;
@@ -1717,19 +1728,19 @@ BoundBase* BoundOwner::CreateBound(NiPoint3* pAngles)
     }
 }
 
-struct FUN_004a7aa0_color
+struct NiPoint3_View196 // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_004a7aa0_color)
 {
     float x, y, z;
-    FUN_004a7aa0_color(float, float, float, float);
+    NiPoint3_View196(float, float, float, float);
 };
 
 // The shared sphere lacks the bound-value constructor used by this allocation.
 struct PrimitiveSphereBound : public BSMultiBoundSphere
 {
-    PrimitiveSphereBound(const FUN_004a7aa0_color& c);
+    PrimitiveSphereBound(const NiPoint3_View196& c);
 };
 
-struct FUN_004a7aa0_cls
+struct BGSPrimitiveSphere_View // src: XBOX_RETAIL_PDB 0x822e71b8 (old: FUN_004a7aa0_cls)
 {
     char _00[0x18];
     float m_f18;
@@ -1741,17 +1752,18 @@ struct FUN_004a7aa0_cls
 // src: XBOX_PDB 0x004a7aa0
 // pdb: BGSPrimitiveSphere::MakeMultiBoundShape | BGSPrimitive.obj | retail, upstream name already matches, high
 // pdb params: akAngle
-void* FUN_004a7aa0_cls::BGSPrimitiveSphere_MakeMultiBoundShape(int akAngle)
+void* BGSPrimitiveSphere_View::BGSPrimitiveSphere_MakeMultiBoundShape(int akAngle)
 {
-    return new PrimitiveSphereBound(FUN_004a7aa0_color(0.0f, 0.0f, 0.0f, m_f18));
+    return new PrimitiveSphereBound(NiPoint3_View196(0.0f, 0.0f, 0.0f, m_f18));
 }
 
 // Allocates and constructs a new OBB.
 // @fnv 0x00c36500
+// src: XBOX_RETAIL_PDB 0x8284bd80
 // pdb: BSMultiBoundOBB::BSMultiBoundOBB | BSMultiBoundOBB.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSMultiBoundOBB::CreateObject
 // pdb params: arCenter, arHalfExtents, arAxis
-BSMultiBoundOBB* __cdecl CreateMultiBoundOBB()
+BSMultiBoundOBB* __cdecl BSMultiBoundOBB_CreateObject()
 {
     return new BSMultiBoundOBB;
 }
@@ -1816,12 +1828,12 @@ struct ProbeSet
     unsigned int mask;
 };
 
-struct FUN_0049da80_shell
+struct NiPlane_View5 // src: XBOX_DEBUG_PDB 0x825bc5b0 (old: FUN_0049da80_shell)
 {
     int __thiscall ClassifyPoint(Vec12* p);
 };
 
-struct FUN_00c38920_cls
+struct BSMultiBoundAABB_View4 // src: XBOX_RETAIL_PDB 0x8284d9d8 (old: FUN_00c38920_cls)
 {
     void __thiscall BSMultiBoundAABB_GetVertices(Vec12* apPoints);
     bool __thiscall BSMultiBoundAABB_CompletelyWithinFrustum(ProbeSet* aPlanes);
@@ -1833,7 +1845,7 @@ struct FUN_00c38920_cls
 // pdb: BSMultiBoundAABB::CompletelyWithinFrustum | BSMultiBoundAABB.obj | retail, upstream name already matches, high
 // pdb params: aPlanes
 // pdb locals: kboxpoints, i, j
-bool __thiscall FUN_00c38920_cls::BSMultiBoundAABB_CompletelyWithinFrustum(ProbeSet* aPlanes)
+bool __thiscall BSMultiBoundAABB_View4::BSMultiBoundAABB_CompletelyWithinFrustum(ProbeSet* aPlanes)
 {
     Vec12 boxPts[8];
     int i;
@@ -1855,7 +1867,7 @@ bool __thiscall FUN_00c38920_cls::BSMultiBoundAABB_CompletelyWithinFrustum(Probe
         {
             for (j = 0; j < 8; j++)
             {
-                if (((FUN_0049da80_shell*)&aPlanes->elems[i])->ClassifyPoint(&boxPts[j]) == 2)
+                if (((NiPlane_View5*)&aPlanes->elems[i])->ClassifyPoint(&boxPts[j]) == 2)
                 {
                     return false;
                 }
@@ -1865,20 +1877,20 @@ bool __thiscall FUN_00c38920_cls::BSMultiBoundAABB_CompletelyWithinFrustum(Probe
     return true;
 }
 
-struct FUN_00c49850_cls
+struct BSCompoundFrustum_View13 // src: XBOX_RETAIL_PDB 0x821f9508 (old: FUN_00c49850_cls)
 {
     void BSCompoundFrustum_PrethreadOpList();
 };
 
-struct FUN_00a59e00_cls
+struct NiAVObject_View58 // src: XBOX_RETAIL_PDB 0x822272d8 (old: FUN_00a59e00_cls)
 {
-    void FUN_00a59e00(void* pObj);
+    void NiAVObject_Cull(void* pObj);
 };
 
 struct FUN_00c4f6d0_sub
 {
     int unk00;
-    FUN_00a59e00_cls** unk04;
+    NiAVObject_View58** unk04;
     unsigned short unk08;
     unsigned short unk0A;
 };
@@ -1933,10 +1945,10 @@ struct FUN_00c4f6d0_arg
     int unkB4;
     int unkB8;
     int unkBC;
-    FUN_00c49850_cls* m_pThing;
+    BSCompoundFrustum_View13* m_pThing;
 };
 
-struct FUN_00c4f6d0_cls
+struct BSPortalSharedNode_View4 // src: XBOX_RETAIL_PDB 0x8285c2c0 (old: FUN_00c4f6d0_cls)
 {
     int unk00;
     int unk04;
@@ -1980,7 +1992,7 @@ struct FUN_00c4f6d0_cls
     FUN_00c4f6d0_sub m_sub;
     unsigned short m_uFlag;
     unsigned short unkAA;
-    FUN_00c49850_cls* m_pEntryObject;
+    BSCompoundFrustum_View13* m_pEntryObject;
 
     void BSPortalSharedNode_OnVisible(FUN_00c4f6d0_arg* kCuller);
 };
@@ -1990,16 +2002,16 @@ struct FUN_00c4f6d0_cls
 // pdb: BSPortalSharedNode::OnVisible | BSPortal.obj | retail, upstream name already matches, high
 // pdb params: kCuller
 // pdb locals: pprevcfrustum, isize, pkbsCuller, pchildren, i, pkChild
-void FUN_00c4f6d0_cls::BSPortalSharedNode_OnVisible(FUN_00c4f6d0_arg* kCuller)
+void BSPortalSharedNode_View4::BSPortalSharedNode_OnVisible(FUN_00c4f6d0_arg* kCuller)
 {
     FUN_00c4f6d0_sub* tgtC;
     FUN_00c4f6d0_arg* subB = 0;
-    FUN_00c49850_cls* savA;
-    FUN_00c49850_cls* pSwapE;
+    BSCompoundFrustum_View13* savA;
+    BSCompoundFrustum_View13* pSwapE;
     unsigned int cntB;
     unsigned int idxD;
-    FUN_00a59e00_cls** pSlotE;
-    FUN_00a59e00_cls* pElemA;
+    NiAVObject_View58** pSlotE;
+    NiAVObject_View58* pElemA;
     if (m_uFlag == 0)
     {
     }
@@ -2021,7 +2033,7 @@ void FUN_00c4f6d0_cls::BSPortalSharedNode_OnVisible(FUN_00c4f6d0_arg* kCuller)
             pElemA = *pSlotE;
             if (pElemA != 0)
             {
-                pElemA->FUN_00a59e00(kCuller);
+                pElemA->NiAVObject_Cull(kCuller);
             }
         }
         subB->m_pThing = savA;
@@ -2093,9 +2105,9 @@ struct NodeArgB9733
 };
 
 void* NiViewerStrings_NiGetViewerString_Title(void* g);
-void* NiGetViewerString_00a7d550(const char* name, float value);
+void* NiGetViewerString_9(const char* name, float value);
 
-extern void* DAT_01203108;
+extern void* BSMultiBoundSphere_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x8308fda8 (old: DAT_01203108)
 
 struct MultiBoundSphereProperties : public BSMultiBoundSphere
 {
@@ -2111,13 +2123,13 @@ void MultiBoundSphereProperties::InitNode(NodeArgB9733* apStrings)
     Init(apStrings);
     unsigned int data[5];
     unsigned int unk[4];
-    void* g = DAT_01203108;
+    void* g = BSMultiBoundSphere_ms_RTTI_View;
     void* root = NiViewerStrings_NiGetViewerString_Title(g);
     apStrings->FUN_0096a610(&root);
-    void* center7 = reinterpret_cast<NiPoint3*>(&Center)->GetViewerString_00a59af0("Center");
+    void* center7 = reinterpret_cast<NiPoint3*>(&Center)->NiPoint3_GetViewerString("Center");
     apStrings->FUN_0096a610(&center7);
     float r = Radius;
-    void* radius = NiGetViewerString_00a7d550("Radius", r);
+    void* radius = NiGetViewerString_9("Radius", r);
     apStrings->FUN_0096a610(&radius);
 }
 
@@ -2126,23 +2138,24 @@ struct Point2_construct_shell
     float x, y;
     Point2_construct_shell(float width, float height, const void* axis);
 };
-struct FUN_004a5ff0_shell : FUN_00c335d0
+struct BSOcclusionPlane_View5 : BSOcclusionPlane_View6 // src: XBOX_RETAIL_PDB 0x822e6f58 (old: FUN_004a5ff0_shell)
 {
-    FUN_004a5ff0_shell(const void* type, const Point2_construct_shell& extent);
+    BSOcclusionPlane_View5(const void* type, const Point2_construct_shell& extent);
 };
 struct PrimitivePlaneClone : BGSPrimitive
 {
-    FUN_004a5ff0_shell* CreatePrimitive();
+    BSOcclusionPlane_View5* BGSPrimitivePlane_MakeOcclusionPlane();
 };
-extern int g_011a9448;
-extern int g_011f426c;
+extern int NiMatrix3_IDENTITY_View; // src: XBOX_RETAIL_PDB 0x83043a80 (old: g_011a9448)
+extern int NiPoint3_ZERO; // src: XBOX_RETAIL_PDB 0x8310586c (old: g_011f426c)
 
-// Allocates a new primitive of type g_011f426c using this primitive's x and z extents and returns it.
+// Allocates a new primitive of type NiPoint3_ZERO using this primitive's x and z extents and returns it.
 // @fnv 0x004a5f50
+// src: XBOX_RETAIL_PDB 0x822e7108
 // pdb: BGSPrimitivePlane::MakeOcclusionPlane | BGSPrimitive.obj | retail, vtable slot, high
-FUN_004a5ff0_shell* PrimitivePlaneClone::CreatePrimitive()
+BSOcclusionPlane_View5* PrimitivePlaneClone::BGSPrimitivePlane_MakeOcclusionPlane()
 {
-    return new FUN_004a5ff0_shell(&g_011f426c, Point2_construct_shell(m_kRadii.x, m_kRadii.z, &g_011a9448));
+    return new BSOcclusionPlane_View5(&NiPoint3_ZERO, Point2_construct_shell(m_kRadii.x, m_kRadii.z, &NiMatrix3_IDENTITY_View));
 }
 
 struct SphereVertex
@@ -2202,13 +2215,14 @@ class PrimitiveSphereStrips : public NiGeometry
 };
 
 extern const double gSphereCoordinates[112][3];
-void __cdecl FUN_00b57e30(PrimitiveSphereStrips*, int, int);
+void __cdecl BSShaderManager_PrepareObject(PrimitiveSphereStrips*, int, int);
 
 // Builds the sphere's line geometry, shader and alpha properties and fade node on first call, otherwise updates radius and color, then updates the fade node.
 // @fnv 0x004a72d0
+// src: XBOX_RETAIL_PDB 0x822e9210
 // pdb: BGSPrimitiveSphere::Build | BGSPrimitive.obj | retail, unique string literal, high
 // pdb locals: UpdateData, l, ptri, pshprop, pverts, pcolors, pstrip, alpha, i
-void BGSPrimitiveSphere::CreateSphereGeometry()
+void BGSPrimitiveSphere::BGSPrimitiveSphere_Build()
 {
     if (!m_kGeometry)
     {
@@ -2233,7 +2247,7 @@ void BGSPrimitiveSphere::CreateSphereGeometry()
         BSShaderNoLightingProperty* prop2 = new BSShaderNoLightingProperty;
         prop2->SetShader(33);
         lines2->NiAVObject::AttachProperty(reinterpret_cast<NiObject*>(prop2));
-        FUN_00b57e30(lines2, 0, 0);
+        BSShaderManager_PrepareObject(lines2, 0, 0);
         m_kGeometry = lines2;
 
         NiPointer<NiAlphaProperty> spAlphaProperty2 = new NiAlphaProperty;
@@ -2329,7 +2343,7 @@ struct ColorB
 {
     float r, g, b, a;
 };
-extern ColorB DAT_011a9be0;
+extern ColorB NiColorA_WHITE; // src: XBOX_RETAIL_PDB 0x83043c1c (old: DAT_011a9be0)
 struct DataB
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -2356,7 +2370,7 @@ struct BoxB
     int unk00, unk04, unk08;
     PointB position;
     void FillCorners(PointB*);
-    void BuildBoxGeometry(MeshB*, MeshB*, ColorB);
+    void BSMultiBoundOBB_MakeDebugGeom(MeshB*, MeshB*, ColorB);
 };
 // Temporary working records used by the mesh builder. Their lifetime does not
 // overlap external mesh ownership.
@@ -2388,10 +2402,11 @@ struct TrianglePointsB
 };
 // Fills the line and face meshes with the box's 8 corners: 12 edges and 12 triangles, setting vertices, colors, flags and indices.
 // @fnv 0x00c37150
+// src: XBOX_RETAIL_PDB 0x8284c9b8
 // pdb: BSMultiBoundOBB::MakeDebugGeom | BSMultiBoundOBB.obj | retail, vtable slot, high
 // pdb params: apLines, apShape, akBaseColor
 // pdb locals: kpoints, klinecolor, kpvert, kpconn, ktriconn, kconn, kcolor, kpcol, kpflag, i
-void BoxB::BuildBoxGeometry(MeshB* apLines, MeshB* apShape, ColorB akBaseColor)
+void BoxB::BSMultiBoundOBB_MakeDebugGeom(MeshB* apLines, MeshB* apShape, ColorB akBaseColor)
 {
     // Locals are declared separately from their first assignment so that the
     // index tables and operation results have independent lifetimes.
@@ -2492,7 +2507,7 @@ void BoxB::BuildBoxGeometry(MeshB* apLines, MeshB* apShape, ColorB akBaseColor)
     triangles6[11][1] = 5;
     triangles6[11][2] = 1;
     color9 = akBaseColor;
-    _white = DAT_011a9be0;
+    _white = NiColorA_WHITE;
     lineVertexData7 = apLines->data;
     lineVertexResultR = lineVertexData7->vertices;
     _vertices = lineVertexResultR;
@@ -2678,8 +2693,8 @@ BGSPrimitiveSphere::BGSPrimitiveSphere()
     eType = 2;
 }
 
-void* __fastcall Object_ProcessAndReturnValue_00c37ec0(void*);
-extern int DAT_0101e9a4;
+void* __fastcall BSMultiBoundAABB_Constructor(void*);
+extern int BSMultiBoundOBB_vftable; // src: EXE 0x0101e9a4 (old: DAT_0101e9a4)
 struct MultiBoundOBBConstructor
 {
     int __thiscall SetVtableAndProcessState_00c36310();
@@ -2691,18 +2706,18 @@ struct MultiBoundOBBConstructor
 // pdb params: arCenter, arHalfExtents
 int __thiscall MultiBoundOBBConstructor::SetVtableAndProcessState_00c36310()
 {
-    Object_ProcessAndReturnValue_00c37ec0(this);
-    *(int**)this = &DAT_0101e9a4;
+    BSMultiBoundAABB_Constructor(this);
+    *(int**)this = &BSMultiBoundOBB_vftable;
     return (int)this;
 }
 
-extern int DAT_0101ea8c;
+extern int BSMultiBoundSphere_vftable; // src: EXE 0x0101ea8c (old: DAT_0101ea8c)
 // @fnv 0x00c4fb10
 // src: EXE 0x00c4fb10
 // pdb: BSMultiBoundSphere::BSMultiBoundSphere | BSMultiBoundSphere.obj | debug, call graph, medium
 void* __fastcall BSMultiBoundSphere_BSMultiBoundSphere(void* apObj)
 {
     static_cast<BSMultiBoundShape*>(apObj)->BSMultiBoundShape::BSMultiBoundShape();
-    *(int*)apObj = (int)&DAT_0101ea8c;
+    *(int*)apObj = (int)&BSMultiBoundSphere_vftable;
     return apObj;
 }

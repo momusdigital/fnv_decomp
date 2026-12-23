@@ -37,7 +37,7 @@ class NiColorInterpolator : public NiKeyBasedInterpolator
     virtual void vf58();
     virtual NiAnimationKey* GetChannelKeys(unsigned short) const;
     virtual unsigned char GetColorKeySize(unsigned short) const;
-    virtual void vf61(unsigned short);
+    virtual void NiBSplineInterpolator_GetAllocatedSize(unsigned short);
 
     bool Update(float, NiObjectNET*, NiColorA&);
     NiColorData* GetColorData() const;

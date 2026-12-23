@@ -22,21 +22,21 @@ extern "C" LocalM128 _mm_load_ps1(const float*);
 extern float DAT_01012068;
 extern double DAT_01012070;
 
-struct Cls_00d24670 {
+struct hkpSampledHeightFieldShape_View2 { // src: XBOX_RETAIL_PDB 0x82a097c8 (old: Cls_00d24670)
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30();
     virtual float getH(int x, int y);
     virtual void getFlip(bool& flip);
-    void UpdateState_00d24670(int x, int y, float fx, float fy, LocalM128* nrm, float* height, int* flag);
+    void getHeightAndNormalAt(int x, int y, float fx, float fy, LocalM128* nrm, float* height, int* flag);
 };
 
 // @fnv 0x00d24670
-// src: GUESS 0x00d24670 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a097c8
 // pdb: hkpSampledHeightFieldShape::getHeightAndNormalAt | hkpSampledHeightFieldShape.obj | retail, object-file run extension, low
 // pdb params: xPos, zPos, subX, subZ, normalOut, heightOut, triangleIndexOut
-void Cls_00d24670::UpdateState_00d24670(int x, int y, float fx, float fy, LocalM128* nrm, float* height, int* flag)
+void hkpSampledHeightFieldShape_View2::getHeightAndNormalAt(int x, int y, float fx, float fy, LocalM128* nrm, float* height, int* flag)
 {
     *nrm = _mm_load_ps1(&DAT_01012068);
     bool flip;
@@ -103,11 +103,11 @@ public:
 };
 
 // These call/return flags use the nontrivial byte-copy ABI of shared hkBoolResult.
-struct FUN_00d24b50_Obj {
+struct hkpSampledHeightFieldShape_View4 { // src: XBOX_RETAIL_PDB 0x82a09d78 (old: FUN_00d24b50_Obj)
     void __thiscall hkpSampledHeightFieldShape_castRayInternal(void* object, int flags, hkBoolResult flag2, float f, hkCollectorD260* collector);
 };
 
-class hkShapeD260 : public FUN_00d24b50_Obj {
+class hkpSampledHeightFieldShape_View7 : public hkpSampledHeightFieldShape_View4 { // src: XBOX_RETAIL_PDB 0x82a0ae28 (old: hkShapeD260)
 public:
     hkBoolResult __thiscall hkpSampledHeightFieldShape_castRayImpl(void* input, hkInfoD260* results);
 };
@@ -118,7 +118,7 @@ public:
 // pdb: hkpSampledHeightFieldShape::castRayImpl | hkpSampledHeightFieldShape.obj | retail, upstream name already matches, high
 // pdb params: input, results
 // pdb locals: myCollector
-hkBoolResult __thiscall hkShapeD260::hkpSampledHeightFieldShape_castRayImpl(void* input, hkInfoD260* results) {
+hkBoolResult __thiscall hkpSampledHeightFieldShape_View7::hkpSampledHeightFieldShape_castRayImpl(void* input, hkInfoD260* results) {
     hkCollectorD260 collector(results);
     this->hkpSampledHeightFieldShape_castRayInternal(input, 0, hkBoolResult(false), 0.0f, &collector);
     hkBoolResult result;
@@ -136,7 +136,7 @@ struct S00d261b0_Elem {
     int m_idx40;
 };
 
-struct S00d261b0_cls {
+struct NearestHitCollector_View { // src: XBOX_RETAIL_PDB 0x82a0af90 (old: S00d261b0_cls)
     int unk00;
     float f04;
     unsigned char b08;
@@ -146,7 +146,7 @@ struct S00d261b0_cls {
 
 // If a1's f10 is below f04, stores it in f04, copies v00, f10 and i14 into *p0c, sets p0c's slot at m_idx40 to -1, and sets b08 to 1.
 // @fnv 0x00d261b0
-void S00d261b0_cls::UpdateMinValue(int a0, int a1)
+void NearestHitCollector_View::UpdateMinValue(int a0, int a1)
 {
     S00d261b0_Elem* a = (S00d261b0_Elem*)a1;
     if (a->f10 < f04) {
@@ -247,7 +247,7 @@ struct SampledHeightField : hkpSampledHeightFieldShape {
     void hkpSampledHeightFieldShape_getAabbImpl(hkUlong localToWorld, float tolerance, hkUlong out);
 };
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(hkUlong, const hkVector4&, const hkVector4&, float, hkUlong);
+void __cdecl hkAabbUtil_calcAabb_4(hkUlong, const hkVector4&, const hkVector4&, float, hkUlong);
 
 // If the cached height range is not yet set, scans all heights to compute it; then calls FUN_00d26230 with the box center and half extents, tolerance and aabb.
 // @fnv 0x00d249f0
@@ -279,5 +279,5 @@ void SampledHeightField::hkpSampledHeightFieldShape_getAabbImpl(hkUlong localToW
     *reinterpret_cast<LocalM128*>(&center) = _mm_mul_ps(*reinterpret_cast<const LocalM128*>(&m_extents), *reinterpret_cast<const LocalM128*>(&halfScale));
     __declspec(align(16)) hkVector4 halfExtents = center;
     center.y = m_heightCenter;
-    hkAabbUtil_calcAabb_00d26230(localToWorld, halfExtents, center, tolerance, out);
+    hkAabbUtil_calcAabb_4(localToWorld, halfExtents, center, tolerance, out);
 }

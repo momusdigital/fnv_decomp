@@ -49,7 +49,7 @@ public:
     char GetByte63();
     unsigned int FUN_005e3fc0();
     void FUN_00994ef0(BGSImpactDataSet* impactDataSet);
-    void InitializeData_005e3d20();
+    void InitializeData();
     NiPoint3* NiAVObject_GetWorldTranslate();
     void NiAVObject_SetWorldTranslate(const NiPoint3& position);
 

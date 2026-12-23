@@ -48,7 +48,7 @@ struct FUN_00cebe80_Struct
 };
 void __cdecl hkpInertiaTensorComputer_shiftInertiaToCom(FUN_00cebe80_Struct* pThis, float fParam2, float* pOut);
 void __cdecl AddInertiaTensor(float* param_1, float param_2, float* param_3);
-struct FUN_00cec6b0_cls
+struct InternalInertiaTensorComputer // src: XBOX_RETAIL_PDB 0x829c8bc8 (confidence: medium) (old: FUN_00cec6b0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -167,7 +167,7 @@ void __cdecl hkpInertiaTensorComputer_optimizeInertiasOfConstraintTree(unsigned 
 namespace fnv_anon_00cec3d0 {}
 using namespace fnv_anon_00cec3d0;
 namespace fnv_anon_00cec3d0 {
-struct S00cec3d0_Base
+struct InternalInertiaTensorComputer_View // src: XBOX_RETAIL_PDB 0x829c86a8 (old: S00cec3d0_Base)
 {
     int A;
     int B;
@@ -186,7 +186,7 @@ struct S00cec3d0_Base
     void InternalInertiaTensorComputer_compProjectionIntegrals(const float* v);
 };
 }
-struct S00cec3d0_Face : S00cec3d0_Base
+struct InternalInertiaTensorComputer_View2 : InternalInertiaTensorComputer_View // src: XBOX_RETAIL_PDB 0x829c8988 (old: S00cec3d0_Face)
 {
     float Fa;
     float Fb;
@@ -211,7 +211,7 @@ static inline float S00cec3d0_Cube(float x)
     return x * x * x;
 }
 // src: HAVOK_LIB 0x00cec000
-void S00cec3d0_Base::InternalInertiaTensorComputer_compProjectionIntegrals(const float* v)
+void InternalInertiaTensorComputer_View::InternalInertiaTensorComputer_compProjectionIntegrals(const float* v)
 {
     P1 = v[A] * v[B];
     Pa = v[A];
@@ -221,7 +221,7 @@ struct Matrix
     hkVector4 c0, c1, c2;
 };
 extern const hkVector4 DAT_01017d10;
-void HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(char*, Matrix*, hkVector4*, hkVector4*, hkVector4*);
+void hkGeometryUtility_getAxesFromCovariance(char*, Matrix*, hkVector4*, hkVector4*, hkVector4*);
 struct Shape
 {
     virtual void v0();
@@ -280,7 +280,7 @@ static void hkMatrix3_mul(CE50Body* body, float scale)
     body->inertia.row2.y *= scale;
     body->inertia.row2.z *= scale;
 }
-int __cdecl hkVector4_UpdateState_00cece50(float* src, float mass, float thickness, CE50Body* out, ...);
+int __cdecl hkpInertiaTensorComputer_computeBoxSurfaceMassProperties(float* src, float mass, float thickness, CE50Body* out, ...);
 extern const float DAT_0104da48;
 extern const float DAT_01016248;
 extern const __m128 DAT_010c44d0;
@@ -361,7 +361,7 @@ __declspec(align(16)) struct Solver
     float unk60;
     float unk64;
     float unk68, unk6c, unk70, unk74, unk78, unk7c, unk80, unk84, unk88;
-    void __thiscall ProcessEntries_00ced390(State* self, float* a);
+    void __thiscall InternalInertiaTensorComputer_compVolumeIntegrals(State* self, float* a);
     void __thiscall InternalInertiaTensorComputer_computeInertialTensorInternal(float value, float ratio, float* vec, float* mat);
 };
 __declspec(align(16)) struct Work
@@ -433,7 +433,7 @@ struct MeshInput
     int triangleCount;
 };
 // src: GUESS 0x00ced390 (confidence: low)
-void Solver::ProcessEntries_00ced390(State* self, float* shift)
+void Solver::InternalInertiaTensorComputer_compVolumeIntegrals(State* self, float* shift)
 {
     MeshInput* mesh = (MeshInput*)self;
     unk64 = unk68 = unk6c = unk70 = unk74 = unk78 = unk7c = unk80 = unk84 = unk88 = 0.0f;
@@ -479,7 +479,7 @@ inline float MaxVal(float a, float b)
 {
     return a > b ? a : b;
 }
-int __cdecl Object_ProcessEntries_00ced8e0(State* self, float value, OutBlock* out);
+int __cdecl hkpInertiaTensorComputer_computeGeometryVolumeMassPropertiesChecked(State* self, float value, OutBlock* out);
 struct S00cf0690_Mass
 {
     float volume;
@@ -530,7 +530,7 @@ struct Integrals159
     float products[3];
     void InternalInertiaTensorComputer_compProjectionIntegrals(const hkVector4* triangle);
     void InternalInertiaTensorComputer_compFaceIntegrals(const hkVector4* v, const hkVector4* n);
-    void ProcessEntries_00ced390(Mesh159* mesh, const hkVector4* offset);
+    void InternalInertiaTensorComputer_compVolumeIntegrals(Mesh159* mesh, const hkVector4* offset);
 };
 // src: HAVOK_LIB 0x00cec000
 void Integrals159::InternalInertiaTensorComputer_compProjectionIntegrals(const hkVector4* triangle)
@@ -603,8 +603,8 @@ void Integrals159::InternalInertiaTensorComputer_compFaceIntegrals(const hkVecto
                      w * (2 * (na * m_fComponent0 + nb * m_fComponent1) + w * Pa));
 }
 // @fnv 0x00ced390
-// src: GUESS 0x00ced390 (confidence: low)
-void Integrals159::ProcessEntries_00ced390(Mesh159* mesh, const hkVector4* offset)
+// src: XBOX_RETAIL_PDB 0x829c9850
+void Integrals159::InternalInertiaTensorComputer_compVolumeIntegrals(Mesh159* mesh, const hkVector4* offset)
 {
     int triangleCount = mesh->count;
     volume = first[0] = first[1] = first[2] = second[0] = second[1] = second[2] = products[0] = products[1] =

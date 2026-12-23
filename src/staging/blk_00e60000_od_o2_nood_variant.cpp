@@ -40,7 +40,7 @@ extern "C" LocalM128 _mm_load_ps1(const float*);
 
 
 extern "C" double __cdecl sqrt(double);
-extern const LocalM128 DAT_01267e30;  // zero
+extern const LocalM128 hkVector4Zero;  // zero
 extern const LocalM128 DAT_010c44d0;  // sign mask xyzw
 extern const signed char DAT_010ececc[];
 extern const signed char DAT_010eced4[];
@@ -167,8 +167,8 @@ struct Comparison
     }
 };
 // @fnv 0x00e62100
-// src: GUESS 0x00e62100 (confidence: low)
-int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, const hkVector4* tri, const float* plane, DistOut* out, Feature* feat)
+// src: XBOX_RETAIL_PDB 0x82b7ee00 (confidence: medium)
+int __cdecl hkCollideTriangleUtil_closestPointTriangle(const hkVector4* point, const hkVector4* tri, const float* plane, DistOut* out, Feature* feat)
 {
     if (feat)
         feat->m_type = 0;
@@ -188,7 +188,7 @@ int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, con
     bary.m_vComponents.m128_f32[1] = 1.0f + eps - u - v;
     bary.m_vComponents.m128_f32[2] = v + eps;
     bary.m_vComponents.m128_f32[3] = eps;
-    Comparison mask = {_mm_cmplt_ps(DAT_01267e30, bary.m_vComponents)};
+    Comparison mask = {_mm_cmplt_ps(hkVector4Zero, bary.m_vComponents)};
     if (mask == 7)
     {
         LocalM128 negative = _mm_mul_ps(_mm_shuffle_ps(edge.m_vComponents, edge.m_vComponents, 0xc9),
@@ -324,8 +324,8 @@ template <typename T> inline void swapE6F(T& x, T& y)
 }
 
 // @fnv 0x00e61fb0
-// src: GUESS 0x00e61fb0 (confidence: low)
-void __cdecl hkVector4_ComputeValues_00e61fb0(const hkVector4* pkTriangle, const float* afInputValues, hkMatrix4& kMatrixOut,
+// src: GUESS 0x00e61fb0 (confidence: medium)
+void __cdecl CalcTriangleEdgePlanes(const hkVector4* pkTriangle, const float* afInputValues, hkMatrix4& kMatrixOut,
                           hkVector4& kNormalOut)
 {
     hkVector4 e12;
@@ -403,12 +403,12 @@ struct S00e62c10_List
     LocalM128* unk68;
     int unk6c;
 
-    void UpdateState_00e62c10(const LocalM128* param);
+    void AddSimplexPoint(const LocalM128* param);
 };
 
 // @fnv 0x00e62c10
-// src: GUESS 0x00e62c10 (confidence: low)
-void S00e62c10_List::UpdateState_00e62c10(const LocalM128* param)
+// src: GUESS 0x00e62c10 (confidence: medium)
+void S00e62c10_List::AddSimplexPoint(const LocalM128* param)
 {
     int index = unk6c;
     unk68[index] = param[0];
@@ -444,13 +444,13 @@ struct TetraHull
     int unk1C;
     TetraVertex m_kVertices[4];
 
-    void ProcessEntries_00e679d0();
-    void ProcessEntries_00e63ba0(const hkVector4* a, const hkVector4* b, const hkVector4* c);
+    void hkWingedEdge_addTetrahedron();
+    void hkWingedEdge_init(const hkVector4* a, const hkVector4* b, const hkVector4* c);
 };
 
 // @fnv 0x00e63ba0
-// src: GUESS 0x00e63ba0 (confidence: low)
-void TetraHull::ProcessEntries_00e63ba0(const hkVector4* a, const hkVector4* b, const hkVector4* c)
+// src: XBOX_RETAIL_PDB 0x82b80960
+void TetraHull::hkWingedEdge_init(const hkVector4* a, const hkVector4* b, const hkVector4* c)
 {
     m_iStridedVertexCount = 4;
     TetraVertex* v = m_kVertices;
@@ -461,7 +461,7 @@ void TetraHull::ProcessEntries_00e63ba0(const hkVector4* a, const hkVector4* b, 
         v->m_vContactPosition = c[i];
         v->m_flags = 0;
     }
-    ProcessEntries_00e679d0();
+    hkWingedEdge_addTetrahedron();
     m_iResultCode = 0;
 }
 }  // namespace fnv_00e63ba0
@@ -490,13 +490,13 @@ struct MoppErrorSink
     virtual void unknown2();
     virtual int Report(int severity, unsigned int id, const char* message, const char* file, int line);
 };
-extern MoppErrorSink* DAT_01268360;
+extern MoppErrorSink* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 struct MoppFormatter
 {
     void* vtable;
     unsigned short memorySize, referenceCount;
     void* writer;
-    void FUN_00cb1600(char* buf, int bufSize);
+    void hkErrStream_Constructor(char* buf, int bufSize);
     void ProcessAndReturnValue_00cc01c0(const char* text);
     void FUN_00cc00e0();
 };
@@ -660,10 +660,10 @@ void MoppFindAllVM::hkpMoppFindAllVirtualMachine_queryOnTreeRight(const MoppQuer
             MoppFormatter formatter;
             unsigned __int64 buffer[64];
             char* text = reinterpret_cast<char*>(buffer);
-            formatter.FUN_00cb1600(text, 512);
+            formatter.hkErrStream_Constructor(text, 512);
             formatter.ProcessAndReturnValue_00cc01c0(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
-            if (DAT_01268360->Report(3, 0x1298fedd, text, ".\\Collide\\Mopp\\Machine\\hkpMoppFindAllVirtualMachine.cpp",
+            if (hkSingleton_s_instance_2->Report(3, 0x1298fedd, text, ".\\Collide\\Mopp\\Machine\\hkpMoppFindAllVirtualMachine.cpp",
                                      211))
                 __debugbreak();
             formatter.FUN_00cc00e0();
@@ -799,7 +799,7 @@ struct Hull
         for (int i = 0; i < num; ++i)
             result[i] = getEdge(edgeCount++);
     }
-    int ProcessAndTransformResult_00e67740(int count, HullLink* links, const HullVertex* endpoint);
+    int hkWingedEdge_patchInBoundaryToPointOfViewExpansion(int count, HullLink* links, const HullVertex* endpoint);
     __forceinline HullResult buildFan(int count, HullLink* links, const HullVertex* endpoint);
 };
 __forceinline HullResult Hull::buildFan(int count, HullLink* links, const HullVertex* endpoint)
@@ -879,11 +879,11 @@ __forceinline HullResult Hull::buildFan(int count, HullLink* links, const HullVe
 }
 
 // @fnv 0x00e67740
-// src: GUESS 0x00e67740 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b85a40
 // pdb: hkWingedEdge::patchInBoundaryToPointOfViewExpansion | hkWingedEdge.obj | retail, object-file run extension, low
 // pdb params: chainLength, edgeChain, pointOfView
 // pdb locals: newTriangles
-int Hull::ProcessAndTransformResult_00e67740(int count, HullLink* links, const HullVertex* endpoint)
+int Hull::hkWingedEdge_patchInBoundaryToPointOfViewExpansion(int count, HullLink* links, const HullVertex* endpoint)
 {
     return buildFan(count, links, endpoint).value;
 }
@@ -960,7 +960,7 @@ struct TetraHull
     int unkF6C;
     TetraFace m_faces[4];
 
-    void ProcessEntries_00e679d0();
+    void hkWingedEdge_addTetrahedron();
 };
 
 // src: GUESS 0x00e67570 (confidence: high)
@@ -980,8 +980,8 @@ void TetraFace::ComputePlaneNormalAndDistance()
 }
 
 // @fnv 0x00e679d0
-// src: GUESS 0x00e679d0 (confidence: low)
-void TetraHull::ProcessEntries_00e679d0()
+// src: XBOX_RETAIL_PDB 0x82b85cc0
+void TetraHull::hkWingedEdge_addTetrahedron()
 {
     m_numFaces = 4;
     const TetraEdgeInit* init = DAT_010ed0f0;
@@ -1036,8 +1036,8 @@ extern LocalM128 DAT_010c71c0;
 extern LocalM128 DAT_010c71d0;
 
 // @fnv 0x00e61e70
-// src: GUESS 0x00e61e70 (confidence: low)
-void __cdecl hkVector4_ComputeValues_00e61e70(const float* p, float* out)
+// src: XBOX_RETAIL_PDB 0x82b7ebf0 (confidence: medium)
+void __cdecl hkCollideTriangleUtil_setupPointTriangleDistanceCache(const float* p, float* out)
 {
     hkVector4 b;
     b.m_vComponents = _mm_sub_ps(_mm_load_ps(p + 8), _mm_load_ps(p + 4));

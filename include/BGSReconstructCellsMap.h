@@ -13,6 +13,6 @@ public:
     BGSReconstructCellsMap(unsigned int capacity);
     ~BGSReconstructCellsMap();
     bool HasFileMapWithFlag(unsigned int);
-    void* FUN_00841370(unsigned int flags);
+    void* BGSReconstructCellsMap_ScalarDeletingDestructor(unsigned int flags);
     void FUN_008413a0();
 };

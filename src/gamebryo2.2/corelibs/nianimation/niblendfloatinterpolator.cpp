@@ -161,22 +161,23 @@ bool __fastcall IsFloatValueEqual(NiBlendFloatInterpolator* self, int, NiObject*
     return true;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int pad;
 };
-extern GlobalObjectO2_00a7b610 g_011f3e58;
+extern NiRTTI_View3 NiBlendFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105410 (old: g_011f3e58)
 // @fnv 0x00a405e0
 // src: COMMUNITY 0x00a405e0
 void* __cdecl NiBlendFloatInterpolator_GetRTTI()
 {
-    return &g_011f3e58;
+    return &NiBlendFloatInterpolator_ms_RTTI;
 }
 
 // @fnv 0x00a408b0
+// src: XBOX_RETAIL_PDB 0x82ba6fd8
 // pdb: NiBlendFloatInterpolator::SaveBinary | NiBlendFloatInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void __fastcall SaveFloatBinary(NiBlendFloatInterpolator* self, int, NiStream* stream)
+void __fastcall NiBlendFloatInterpolator_SaveBinary(NiBlendFloatInterpolator* self, int, NiStream* stream)
 {
     self->NiBlendInterpolator::SaveBinary(*stream);
     NiBinaryStream* __restrict out = stream->m_pkOstr;
@@ -207,18 +208,19 @@ struct M76Glob
 {
     int pad;
 };
-extern M76Glob* g_011f3e58;
+extern M76Glob* NiBlendFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105410 (old: g_011f3e58)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(M76Glob*);
-char* __cdecl NiGetViewerString_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_9(const char*, float);
 // Appends the base interpolator strings, type name, and formatted float value.
 // @fnv 0x00a408f0
+// src: XBOX_RETAIL_PDB 0x82ba7048
 // pdb: NiBlendFloatInterpolator::GetViewerStrings | NiBlendFloatInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall AppendFloatValueStrings(NiBlendFloatInterpolator* self, int, M76Arr* pkStrings)
+void __fastcall NiBlendFloatInterpolator_GetViewerStrings(NiBlendFloatInterpolator* self, int, M76Arr* pkStrings)
 {
     self->NiBlendInterpolator::AppendInterpolatorStrings(reinterpret_cast<StrArr*>(pkStrings));
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_011f3e58));
-    pkStrings->Add(NiGetViewerString_00a7d550("m_fFloatValue", self->m_fFloatValue));
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(NiBlendFloatInterpolator_ms_RTTI));
+    pkStrings->Add(NiGetViewerString_9("m_fFloatValue", self->m_fFloatValue));
 }
 }  // namespace fnv_00a408f0
 

@@ -23,48 +23,48 @@ void MapMenu::UpdateCurrentPage()
     lbNotesList.ListBox_BGSNote_SetVisible(false);
     lbChallengeList.ListBox_TESChallenge_SetEnabled(false);
     lbChallengeList.ListBox_BGSNote_SetVisible(false);
-    DAT_011da368->m_pTiles[11]->Set(0xfaf, 1);
-    DAT_011da368->m_pTiles[12]->Set(0xfa3, 1);
-    DAT_011da368->m_pTiles[18]->Set(0xfa3, 0);
-    DAT_011da368->m_pTiles[21]->Set(0xfa3, 0);
-    switch (DAT_011da368->iCurrentPage)
+    MapMenu_pMe->m_pTiles[11]->Set(0xfaf, 1);
+    MapMenu_pMe->m_pTiles[12]->Set(0xfa3, 1);
+    MapMenu_pMe->m_pTiles[18]->Set(0xfa3, 0);
+    MapMenu_pMe->m_pTiles[21]->Set(0xfa3, 0);
+    switch (MapMenu_pMe->iCurrentPage)
     {
     case 32:
-        DAT_011da368->pMapTile = DAT_011da368->m_pTiles[2];
+        MapMenu_pMe->pMapTile = MapMenu_pMe->m_pTiles[2];
         if (!MapMenu_ShouldRenderLocalMap())
-            DAT_011da368->UpdateLocalMap();
+            MapMenu_pMe->UpdateLocalMap();
         break;
     case 33:
-        DAT_011da368->pMapTile = DAT_011da368->m_pTiles[4];
-        DAT_011da368->UpdateWorldMap();
+        MapMenu_pMe->pMapTile = MapMenu_pMe->m_pTiles[4];
+        MapMenu_pMe->UpdateWorldMap();
         break;
     case 34:
-        DAT_011da368->UpdateQuestObjectiveList();
+        MapMenu_pMe->UpdateQuestObjectiveList();
         break;
     case 35:
-        DAT_011da368->m_pTiles[18]->Set(0xfa3, 1);
-        if (!DAT_011da36d)
+        MapMenu_pMe->m_pTiles[18]->Set(0xfa3, 1);
+        if (!MapMenu_bNotesChallengeMode)
         {
-            DAT_011da368->lbNotesList.FUN_007312e0();
-            DAT_011da368->UpdateNotes();
-            if (m_pSelectedNote && !DAT_011da36d)
+            MapMenu_pMe->lbNotesList.FUN_007312e0();
+            MapMenu_pMe->UpdateNotes();
+            if (m_pSelectedNote && !MapMenu_bNotesChallengeMode)
             {
                 Tile* noteTile = lbNotesList.FindItemData(m_pSelectedNote);
                 SetNote(m_pSelectedNote);
                 if (noteTile)
-                    noteTile->Set(DAT_011da348, 1);
+                    noteTile->Set(MapMenu_iUT_Selected, 1);
             }
-            DAT_011da368->lbNotesList.UpdateScrollSelection(true);
+            MapMenu_pMe->lbNotesList.UpdateScrollSelection(true);
         }
-        DAT_011da368->UpdateChallenges();
+        MapMenu_pMe->UpdateChallenges();
         ToggleNotesChallengeMode(false);
         break;
     case 36:
-        DAT_011da368->m_pTiles[12]->Set(0xfa3, 0);
+        MapMenu_pMe->m_pTiles[12]->Set(0xfa3, 0);
         selected =
             (int)(lbRadioStationsList.GetHighlightedItem() ? lbRadioStationsList.GetHighlightedItem()->FUN_00a011b0(0xfac)
                                                         : -1.0f);
-        DAT_011da368->RefreshRadioList();
+        MapMenu_pMe->RefreshRadioList();
         index = lbRadioStationsList.GetTileAt(static_cast<unsigned int>(selected), false);
         if (index)
             InterfaceManager_GetSingleton()->InterfaceManager_SetCurrentFocusTarget(index, 0xfc3, 1);

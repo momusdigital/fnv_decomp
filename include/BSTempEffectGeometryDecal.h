@@ -62,12 +62,12 @@ public:
     unsigned short GetRuntimeFlags();
 
     const NiRTTI* GetRTTI_006838a0() const;
-    void* FUN_006838d0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
     bool FUN_006828a0(float f);
-    void FUN_00688770();
+    void BSTempEffectGeometryDecal_Destructor();
     bool Update_006888a0(float f);
-    void SaveGameTES_00688b00();
-    bool LoadGameTES_00688c90();
+    void BSTempEffectGeometryDecal_SaveGame();
+    bool BSTempEffectGeometryDecal_LoadGame();
 
     unsigned int pDecalData; // src: XBOX_RETAIL_PDB +0x18 (old: unk18)
     NiPointer<NiAVObject> spDecalGeometry; // src: XBOX_RETAIL_PDB +0x1c (old: m_spGeometry)

@@ -15,11 +15,11 @@ struct FUN_0082af40_shell
     float fTelekinesisStrength;  // +0x644
     float GetTelekinesisStrength();
 };
-struct FUN_008df040_shell
+struct TESSaveLoadGame_View2 // src: XBOX_RETAIL_PDB 0x82605c98 (old: FUN_008df040_shell)
 {
     unsigned char __thiscall FUN_008df040();
 };
-extern FUN_008df040_shell* g_TESSaveLoadGame;
+extern TESSaveLoadGame_View2* g_TESSaveLoadGame;
 void* __cdecl Interface_GetTelekinesisREFR();
 struct Flt
 {
@@ -30,7 +30,7 @@ struct FUN_0082aa90_shell
     unsigned int GetFloatAsUInt();
 };
 void* __cdecl bhkEntity_Getbhk(void const*);
-struct FUN_0082aeb0_shell
+struct bhkUnaryAction_View // src: XBOX_DEBUG_PDB 0x82b4d6b0 (old: FUN_0082aeb0_shell)
 {
     void* __thiscall bhkUnaryAction_GethkRigidBody();
     void* __thiscall bhkUnaryAction_GetRigidBody();
@@ -89,7 +89,7 @@ class TelekinesisTarget
 class PlayerCameraT
 {
   public:
-    FUN_0082aeb0_shell* GetGrab();
+    bhkUnaryAction_View* GetGrab();
     void ReleaseGrab();
     const NiPoint3T& GetRotation();
 };

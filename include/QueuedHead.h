@@ -10,5 +10,5 @@ public:
     virtual void DispatchToManager();
     virtual void OnChildCompletion();
 
-    bool GetQueuedHeadDescription(char* apDescription, unsigned int aiBufferSize);
+    bool QueuedHead_GetDescription(char* apDescription, unsigned int aiBufferSize);
 };

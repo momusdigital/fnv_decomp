@@ -15,18 +15,18 @@
 #include "../../../../../../include/hkSimdReal.h"
 #include "../../../../../../include/hkVector4.h"
 
-extern int DAT_0102e388;
-extern int DAT_010c8198;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkpCharacterContext_vftable; // src: EXE 0x010c8198 (old: DAT_010c8198)
 // These helpers have no member declarations in the shared context header.
 // Keep the original this pointer in ECX and stack arguments in their original slots.
 // @fnv 0x00ca95e0
-// src: GUESS 0x00ca95e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8297bfd0 (confidence: medium)
 // pdb: hkpCharacterContext::~hkpCharacterContext | hkpCharacterContext.obj | retail, call graph, low
-__declspec(noinline) void __fastcall hkpCharacterContext_UpdateFields_00ca95e0(hkpCharacterContext* context)
+__declspec(noinline) void __fastcall hkpCharacterContext_Destructor(hkpCharacterContext* context)
 {
-    *reinterpret_cast<int**>(context) = &DAT_010c8198;
+    *reinterpret_cast<int**>(context) = &hkpCharacterContext_vftable;
     static_cast<hkReferencedObject*>(context->unk0C)->removeReference();
-    *reinterpret_cast<int**>(context) = &DAT_0102e388;
+    *reinterpret_cast<int**>(context) = &hkBaseObject_vftable;
 }
 
 // @fnv 0x00ca9670
@@ -59,7 +59,7 @@ hkpCharacterContext* hkpCharacterContext::Initialize(void* arg0, int arg1)
 {
     m_referenceCount = 1;
     unk0C = arg0;
-    *reinterpret_cast<int**>(this) = &DAT_010c8198;
+    *reinterpret_cast<int**>(this) = &hkpCharacterContext_vftable;
     unk10 = arg1;
     unk14 = arg1;
     unk08 = 0;
@@ -102,7 +102,7 @@ class CharacterTransitionDispatch
 class CharacterStateLookup
 {
   public:
-    CharacterTransitionDispatch* GetIndexedValue_00cbc510(int iState) const throw();
+    CharacterTransitionDispatch* hkpCharacterStateManager_getState(int iState) const throw();
 };
 
 // Leaves the current state, stores the new state id, then enters the new state via the state manager.
@@ -112,10 +112,10 @@ void __fastcall SetState(hkpCharacterContext* context, void*, int iState,
 {
     int iPrevState = context->unk10;
     static_cast<const CharacterStateLookup*>(context->unk0C)
-        ->GetIndexedValue_00cbc510(context->unk10)->leaveState(*context, iState, kInput, kOutput);
+        ->hkpCharacterStateManager_getState(context->unk10)->leaveState(*context, iState, kInput, kOutput);
     context->unk10 = iState;
     static_cast<const CharacterStateLookup*>(context->unk0C)
-        ->GetIndexedValue_00cbc510(iState)->enterState(*context, iPrevState, kInput, kOutput);
+        ->hkpCharacterStateManager_getState(iState)->enterState(*context, iPrevState, kInput, kOutput);
 }
 
 struct FnvCpu_FUN_00ca9810_CpuAllocator
@@ -138,7 +138,7 @@ FnvCpu_FUN_00ca9810_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
 // pdb: hkpCharacterContext::`scalar deleting destructor' | hkpCharacterContext.obj | retail, vtable slot, high
 hkpCharacterContext* __fastcall Destroy(hkpCharacterContext* context, void*, unsigned int flags)
 {
-    hkpCharacterContext_UpdateFields_00ca95e0(context);
+    hkpCharacterContext_Destructor(context);
     if (flags & 1)
     {
         FnvCpu_FUN_00ca9810_CpuAllocatorHolder* pAllocatorHolder = hkMemoryRouter_getInstance();
@@ -274,11 +274,11 @@ struct StateManager
 };
 
 // @fnv 0x00ca96a0
-// src: GUESS 0x00ca96a0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8297c0c8 (confidence: medium)
 // pdb: hkpCharacterContext::update | hkpCharacterContext.obj | retail, object-file run extension, low
 // pdb params: input, output
 // pdb locals: invDt, cv
-void __fastcall hkpCharacterContext_UpdateFields_00ca96a0(hkpCharacterContext* context, void*, const PhysicsDataBlock& input, Vector4Data& output)
+void __fastcall hkpCharacterContext_update(hkpCharacterContext* context, void*, const PhysicsDataBlock& input, Vector4Data& output)
 {
     output.m_fVelocity = input.m_fVelocity;
 

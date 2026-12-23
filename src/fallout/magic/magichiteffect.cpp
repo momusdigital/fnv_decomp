@@ -13,7 +13,8 @@
 #include "../../../include/TESSaveLoadGame.h"
 
 // @fnv 0x0081bc50
-void __fastcall ResetMagicHitEffectTarget(MagicHitEffect* apEffect)
+// src: XBOX_DEBUG_PDB 0x82b37fb8
+void __fastcall MagicHitEffect_ClearTarget(MagicHitEffect* apEffect)
 {
     apEffect->pTarget = 0;
 }
@@ -58,7 +59,7 @@ int __fastcall retn4(int)
     return 4;
 }
 
-extern const char* const g_011dc724_arg1;
+extern const char* const MagicModelHitEffect_ms_RTTI_arg1;
 
 struct FUN_0081b6b0_s
 {
@@ -68,38 +69,40 @@ struct FUN_0081b6b0_s
 // @fnv 0x0081b6b0
 const char* const* FUN_0081b6b0_s::GetArg1Ptr() const
 {
-    return &g_011dc724_arg1;
+    return &MagicModelHitEffect_ms_RTTI_arg1;
 }
 
-struct FUN_0081b6d0_s
+struct MagicHitEffect_View // src: XBOX_DEBUG_PDB 0x82b37920 (old: FUN_0081b6d0_s)
 {
-    void FUN_0081b7b0();
+    void MagicHitEffect_Destructor();
     static void __Dummy_00b6fef0(void* p, unsigned int size);
-    void* FUN_0081b6d0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x0081b6d0
+// src: XBOX_DEBUG_PDB 0x82b37920
 // pdb: MagicHitEffect::`scalar deleting destructor' | MagicHitEffect.obj | debug, object-file run extension, low
-void* FUN_0081b6d0_s::FUN_0081b6d0(unsigned int flags)
+void* MagicHitEffect_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0081b7b0();
+    MagicHitEffect_Destructor();
     if (flags & 1)
         __Dummy_00b6fef0(this, 0x28);
     return this;
 }
 
 namespace fnv_0081b7b0 {
-struct FUN_0081b7b0 : BSTempEffect
+struct MagicHitEffect_View2 : BSTempEffect // src: XBOX_DEBUG_PDB 0x82b37a28 (old: FUN_0081b7b0)
 {
     ActiveEffect* pEffect;
     TESObjectREFR* pTarget;
-    virtual ~FUN_0081b7b0();
+    virtual ~MagicHitEffect_View2();
 };
 
 // Clears pTarget, notifies pEffect via ForwardArgToSubobject if set, then clears pEffect.
 // @fnv 0x0081b7b0
+// src: XBOX_DEBUG_PDB 0x82b37a28
 // pdb: MagicHitEffect::~MagicHitEffect | MagicHitEffect.obj | debug, call graph, high
-FUN_0081b7b0::~FUN_0081b7b0()
+MagicHitEffect_View2::~MagicHitEffect_View2()
 {
     pTarget = 0;
     if (pEffect)
@@ -262,7 +265,7 @@ struct FUN_0081b860_vt
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -278,7 +281,7 @@ struct FUN_0081b860_vt
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -288,7 +291,7 @@ struct FUN_0081b860_vt
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -309,9 +312,9 @@ struct FUN_0081b860_vt
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
     virtual void vf60();
-    virtual void vf61();
+    virtual void NiBSplineInterpolator_GetAllocatedSize();
     virtual void vf62();
     virtual void vf63();
     virtual void vf64();
@@ -369,12 +372,12 @@ struct FUN_0081b860_vt
     virtual int vf116();
 };
 
-struct FUN_00440d80_shell
+struct TESForm_View38 // src: XBOX_DEBUG_PDB 0x82502d40 (old: FUN_00440d80_shell)
 {
-    unsigned char FUN_00440d80();
+    unsigned char TESForm_GetDeleted();
 };
 
-struct FUN_0081b860_cls : MagicHitEffect
+struct MagicHitEffect_View3 : MagicHitEffect // src: XBOX_RETAIL_PDB 0x825d0bb0 (old: FUN_0081b860_cls)
 {
     bool UpdateMagicHitEffect(float afTimeDelta);
 };
@@ -382,11 +385,11 @@ struct FUN_0081b860_cls : MagicHitEffect
 // @fnv 0x0081b860
 // pdb: MagicHitEffect::Update | MagicHitEffect.obj | retail, call graph (shared callers), high
 // pdb params: afTimeDelta
-bool FUN_0081b860_cls::UpdateMagicHitEffect(float afTimeDelta)
+bool MagicHitEffect_View3::UpdateMagicHitEffect(float afTimeDelta)
 {
     m_fFirstFloatValue += afTimeDelta;
     if (pTarget == 0 || reinterpret_cast<FUN_0081b860_vt*>(pTarget)->vf116() == 0 ||
-        reinterpret_cast<FUN_00440d80_shell*>(pTarget)->FUN_00440d80() != 0)
+        reinterpret_cast<TESForm_View38*>(pTarget)->TESForm_GetDeleted() != 0)
     {
         return false;
     }
@@ -463,15 +466,15 @@ struct Node
 {
     void* FUN_008d6f30();
     Node* NiAVObject_GetParent();
-    Node* Get3D_00545cb0();
-    VObj* FUN_005497a0();
+    Node* TESObjectCELL_Get3D();
+    VObj* TESObjectCELL_DynamicNode();
 };
 
 struct FUN_0081bc70_s
 {
     Node* FUN_00441110();
-    Node* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void FUN_0041fd00(void* apNode);
+    Node* TESForm_GetFormID();
+    void ExtraPatrolRefData_SetPatrolRefData(void* apNode);
     void MagicHitEffect_UpdateParentCell(Node* apRoot);
 };
 
@@ -484,14 +487,14 @@ void FUN_0081bc70_s::MagicHitEffect_UpdateParentCell(Node* apRoot)
 {
     if (FUN_00441110())
     {
-        FUN_0041fd00(FUN_00441110()->FUN_008d6f30());
+        ExtraPatrolRefData_SetPatrolRefData(FUN_00441110()->FUN_008d6f30());
         if (apRoot)
         {
-            if (GetHavokWorldObjectCountInSceneGraph_0084e3a0() && GetHavokWorldObjectCountInSceneGraph_0084e3a0()->Get3D_00545cb0())
+            if (TESForm_GetFormID() && TESForm_GetFormID()->TESObjectCELL_Get3D())
             {
-                if (!apRoot->NiAVObject_GetParent() || GetHavokWorldObjectCountInSceneGraph_0084e3a0()->Get3D_00545cb0() != apRoot->NiAVObject_GetParent()->NiAVObject_GetParent())
+                if (!apRoot->NiAVObject_GetParent() || TESForm_GetFormID()->TESObjectCELL_Get3D() != apRoot->NiAVObject_GetParent()->NiAVObject_GetParent())
                 {
-                    VObj* m = GetHavokWorldObjectCountInSceneGraph_0084e3a0()->FUN_005497a0();
+                    VObj* m = TESForm_GetFormID()->TESObjectCELL_DynamicNode();
                     m->v55(apRoot, 1);
                 }
             }
@@ -542,7 +545,7 @@ class CasterX
   public:
     virtual void v00();
     virtual TESObjectREFR* V04(ActiveEffect* pEffect);
-    Actor* FUN_00822b40();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 unsigned char Main_GetSceneIsComplex();
 class EffBase
@@ -559,16 +562,16 @@ struct FUN_00aa13e0
 {
     void* operator new(unsigned int);
 };
-class FUN_0081c630 : public EffBase, public FUN_00aa13e0
+class MagicModelHitEffect_View2 : public EffBase, public FUN_00aa13e0 // src: XBOX_RETAIL_PDB 0x825d1e80 (old: FUN_0081c630)
 {
   public:
-    FUN_0081c630(TESObjectREFR* pRef);
+    MagicModelHitEffect_View2(TESObjectREFR* pRef);
     unsigned int unk[14];
 };
-class FUN_0081f350 : public EffBase, public FUN_00aa13e0
+class MagicShaderHitEffect_View2 : public EffBase, public FUN_00aa13e0 // src: XBOX_RETAIL_PDB 0x825d5db8 (old: FUN_0081f350)
 {
   public:
-    FUN_0081f350(TESObjectREFR* pRef);
+    MagicShaderHitEffect_View2(TESObjectREFR* pRef);
     unsigned int unk[26];
 };
 class FUN_00470440
@@ -579,13 +582,13 @@ class FUN_00470440
     EffBase* m_pInventoryEntryData;
     FUN_00470440* m_pNext;
 };
-extern Setting DAT_011df7f8;
+extern Setting bDisableAllGore_View; // src: XBOX_RETAIL_PDB 0x8302a4b8 (old: DAT_011df7f8)
 class MgrX
 {
   public:
     void ProcessLists_AddTempEffect(EffBase* apTempEffect);
 };
-extern MgrX DAT_011e0e80;
+extern MgrX ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 
 // Creates effect instances for an ActiveEffect, links successful instances, and may return early based on a setting.
 // @fnv 0x0081b8e0
@@ -595,10 +598,10 @@ extern MgrX DAT_011e0e80;
 // pdb locals: plist, bgoreCheck, peffect, pcharacter, pcreature
 FUN_00470440* __cdecl MagicHitEffect_InstantiateHitEffects(ActiveEffect* apEffect)
 {
-    if (apEffect->FUN_0059bb30()->FUN_00822b40())
+    if (apEffect->FUN_0059bb30()->MagicTarget_GetTargetAsActor())
     {
-        TESCreature* pCreature = dynamic_cast<TESCreature*>(apEffect->FUN_0059bb30()->FUN_00822b40()->GetActorBase());
-        Character* pCharacter = dynamic_cast<Character*>(apEffect->FUN_0059bb30()->FUN_00822b40());
+        TESCreature* pCreature = dynamic_cast<TESCreature*>(apEffect->FUN_0059bb30()->MagicTarget_GetTargetAsActor()->GetActorBase());
+        Character* pCharacter = dynamic_cast<Character*>(apEffect->FUN_0059bb30()->MagicTarget_GetTargetAsActor());
         if ((!pCreature || !pCreature->IsHumanoidCreature()) && pCharacter)
             pCharacter->IsCharacter();
     }
@@ -607,15 +610,15 @@ FUN_00470440* __cdecl MagicHitEffect_InstantiateHitEffects(ActiveEffect* apEffec
     if (0)
     {
     }
-    bool bSkip = apEffect->GetEffectSetting()->IsFlagSet(0x1000) && *DAT_011df7f8.Bool();
+    bool bSkip = apEffect->GetEffectSetting()->IsFlagSet(0x1000) && *bDisableAllGore_View.Bool();
     if (bSkip)
         return c;
     if (!apEffect->HasFlag(4) && !Main_GetSceneIsComplex())
     {
-        a = new FUN_0081c630(reinterpret_cast<CasterX*>(apEffect->FUN_0059bb30())->V04(apEffect));
+        a = new MagicModelHitEffect_View2(reinterpret_cast<CasterX*>(apEffect->FUN_0059bb30())->V04(apEffect));
         if (a->VC4())
         {
-            DAT_011e0e80.ProcessLists_AddTempEffect(a);
+            ReferenceProcessLists.ProcessLists_AddTempEffect(a);
             c = new FUN_00470440(a);
         }
         else
@@ -625,10 +628,10 @@ FUN_00470440* __cdecl MagicHitEffect_InstantiateHitEffects(ActiveEffect* apEffec
     }
     if (!apEffect->HasFlag(2))
     {
-        a = new FUN_0081f350(reinterpret_cast<CasterX*>(apEffect->FUN_0059bb30())->V04(apEffect));
+        a = new MagicShaderHitEffect_View2(reinterpret_cast<CasterX*>(apEffect->FUN_0059bb30())->V04(apEffect));
         if (a->VC4())
         {
-            DAT_011e0e80.ProcessLists_AddTempEffect(a);
+            ReferenceProcessLists.ProcessLists_AddTempEffect(a);
             if (c)
                 c->FUN_005ae3d0(a);
             else

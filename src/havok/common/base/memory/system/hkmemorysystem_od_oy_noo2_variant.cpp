@@ -2,15 +2,15 @@
 // src/havok/common/base/memory/system/hkmemorysystem_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 int __stdcall hkMemorySystem_debugTagAddress(int a, int b);
-extern int DAT_01268418;
+extern int hkMemorySystem_s_instance; // src: XBOX_RETAIL_PDB 0x830febd4 (old: DAT_01268418)
 int hkMemorySystem_getInstance();
 extern int g_CBBFD0Value;
 int __cdecl hkMemorySystem_GetCBBFD0Value();
-extern int DAT_010c8efc;
-struct FUN_00cbbfe0_This
+extern int hkMemorySystem_vftable; // src: EXE 0x010c8efc (old: DAT_010c8efc)
+struct hkMemorySystem_View // src: XBOX_RETAIL_PDB 0x82992930 (confidence: medium) (old: FUN_00cbbfe0_This)
 {
     int unk00;
-    void __thiscall SetVirtualTable_00cbbfe0();
+    void __thiscall hkMemorySystem_Destructor();
 };
 // FUN_00cbc450 - 10 bytes
 //   call 0xcbbfe0
@@ -35,11 +35,11 @@ static const VTable g_vtbl = {
 struct MyCls
 {
     const VTable* m_vtbl;
-    void SetVirtualTable_00cbbfe0();
+    void hkMemorySystem_Destructor();
     MyCls* EvaluateValue_00cbc450(int arg);
 };
 // src: GUESS 0x00cbbfe0 (confidence: low)
-void MyCls::SetVirtualTable_00cbbfe0()
+void MyCls::hkMemorySystem_Destructor()
 {
     m_vtbl = &g_vtbl;
 }

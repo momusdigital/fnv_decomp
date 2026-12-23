@@ -98,13 +98,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -112,16 +112,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -131,13 +131,13 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 
 // Keep the math operations used by this unit inline, as in the original code.
@@ -181,14 +181,14 @@ void NiPSysGravityFieldModifier::SaveBinary(NiStream& kStream)
 
 extern "C"
 {
-    extern const void* g_01202708;
+    extern const void* NiPSysGravityFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091e00 (old: g_01202708)
 }
 
 // @fnv 0x00c2a9b0
 // src: COMMUNITY 0x00c2a9b0
 const void* __cdecl NiPSysGravityFieldModifier_GetRTTI()
 {
-    return &g_01202708;
+    return &NiPSysGravityFieldModifier_ms_RTTI;
 }
 
 void __cdecl FUN_00c31750(void);
@@ -235,13 +235,13 @@ char NiPSysGravityFieldModifier::IsEqual_00c26db0(NiPSysGravityFieldModifier* ot
 {
     if (!NiPSysFieldModifier::IsEqual(other))
         return false;
-    return !other->m_kLightVector.FUN_00439090(&m_kLightVector);
+    return !other->m_kLightVector.NiPoint3_OperatorNotEquals(&m_kLightVector);
 }
 
-extern "C" float DAT_011a9478;
+extern "C" float NiPoint3_UNIT_Y; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
 extern "C" float DAT_011a947c;
 extern "C" float DAT_011a9480;
-extern "C" int DAT_010bf2ac;
+extern "C" int NiPSysGravityFieldModifier_vftable; // src: EXE 0x010bf2ac (old: DAT_010bf2ac)
 
 // Thiscall with no stack arguments uses the same registers as this fastcall initializer.
 void __fastcall ConstructFieldModifierBase(NiPSysFieldModifier*);
@@ -250,9 +250,9 @@ void __fastcall ConstructFieldModifierBase(NiPSysFieldModifier*);
 NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::Ctor()
 {
     ConstructFieldModifierBase(reinterpret_cast<NiPSysFieldModifier*>(this));
-    *reinterpret_cast<void**>(this) = &DAT_010bf2ac;
+    *reinterpret_cast<void**>(this) = &NiPSysGravityFieldModifier_vftable;
     NiPoint3 direction;
-    direction.x = -DAT_011a9478;
+    direction.x = -NiPoint3_UNIT_Y;
     direction.y = -DAT_011a947c;
     direction.z = -DAT_011a9480;
     originalDirection = direction;
@@ -276,10 +276,10 @@ void NiPSysGravityFieldModifier::LoadBinary(NiStream& kStream)
     src[2] = src[2];
     NiPoint3* b = &normalizedDirection;
     *b = *(NiPoint3*)a;
-    b->Unitize_004a0c10();
+    b->NiPoint3_Unitize_2();
 }
 
-struct FUN_00c2af80_Array
+struct NiTArray_View37 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: FUN_00c2af80_Array)
 {
     void* unk00;
     void* unk04;
@@ -288,14 +288,14 @@ struct FUN_00c2af80_Array
     unsigned short unk0C;
     unsigned short unk0E;
 
-    void __thiscall FUN_0096ad30(unsigned int size);
+    void __thiscall NiTArray_SetSize_2(unsigned int size);
     void __thiscall FUN_0096ae90(unsigned int index, void** item);
 };
 
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* value);
 
 // NiPSysFieldModifier's shared declaration does not expose its viewer-string override.
-void __fastcall GetFieldModifierViewerStrings(NiPSysFieldModifier*, void*, NiViewerStringsArray*);
+void __fastcall NiPSysFieldModifier_GetViewerStrings(NiPSysFieldModifier*, void*, NiViewerStringsArray*);
 
 // @fnv 0x00c2af80
 // pdb: NiPSysGravityFieldModifier::GetViewerStrings | NiPSysGravityFieldModifier.obj | retail, upstream name already matches, high
@@ -303,22 +303,22 @@ void __fastcall GetFieldModifierViewerStrings(NiPSysFieldModifier*, void*, NiVie
 void NiPSysGravityFieldModifier::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     typedef void (__thiscall *GetFieldStrings)(NiPSysFieldModifier*, NiViewerStringsArray*);
-    reinterpret_cast<GetFieldStrings>(&GetFieldModifierViewerStrings)(this, pkStrings);
+    reinterpret_cast<GetFieldStrings>(&NiPSysFieldModifier_GetViewerStrings)(this, pkStrings);
 
-    FUN_00c2af80_Array* array = reinterpret_cast<FUN_00c2af80_Array*>(pkStrings);
+    NiTArray_View37* array = reinterpret_cast<NiTArray_View37*>(pkStrings);
 
-    void* item = NiViewerStrings_NiGetViewerString_Title(const_cast<void*>(g_01202708));
+    void* item = NiViewerStrings_NiGetViewerString_Title(const_cast<void*>(NiPSysGravityFieldModifier_ms_RTTI));
 
     unsigned int count = array->unk0A;
     if (count >= array->unk08)
-        array->FUN_0096ad30(array->unk0E + count);
+        array->NiTArray_SetSize_2(array->unk0E + count);
     array->FUN_0096ae90(count, &item);
 
-    item = originalDirection.GetViewerString_00a59af0("Direction");
+    item = originalDirection.NiPoint3_GetViewerString("Direction");
 
     count = array->unk0A;
     if (count >= array->unk08)
-        array->FUN_0096ad30(array->unk0E + count);
+        array->NiTArray_SetSize_2(array->unk0E + count);
     array->FUN_0096ae90(count, &item);
 }
 
@@ -383,7 +383,7 @@ inline NiPoint3 RotateFieldDirection(const NiMatrix3& matrix, const NiPoint3& di
     return matrix * direction;
 }
 
-float BSMAX_00404010(float, float);
+float BSMAX_2(float, float);
 // Applies a directional force to particles within the field, scaling by m_fInfluence, time delta, and optional distance m_fFieldAttenuation or m_bEnableMaxDistance radius.
 // @fnv 0x00c2acb0
 // pdb: NiPSysGravityFieldModifier::Update | NiPSysGravityFieldModifier.obj | retail, object-file run extension, low
@@ -430,7 +430,7 @@ void NiPSysGravityFieldModifier::ApplyForceToParticles(float time, NiPSysData* p
             }
             else
             {
-                float scale = m_fMagnitude * delta / BSMAX_00404010(1.0f, (float)pow(distanceSquared, halfAttenuation));
+                float scale = m_fMagnitude * delta / BSMAX_2(1.0f, (float)pow(distanceSquared, halfAttenuation));
                 const NiPoint3& dir = forceDirection;
                 const double& wide = scale;
                 change = NiPoint3(wide * dir.x, scale * dir.y, scale * dir.z);

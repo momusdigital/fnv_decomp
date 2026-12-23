@@ -26,7 +26,7 @@ void NiBSplineData::LoadBinary(NiStream& kStream)
     pStream->m_uiAbsoluteCurrentPos += pStream->m_pfnRead(pStream, puiControlPointCount, 4, ComponentSize(4), 1);
     if (*puiControlPointCount)
     {
-        float* pfControlPoints = (float*)_NiMalloc_00aa1070(*puiControlPointCount * 4);
+        float* pfControlPoints = (float*)_NiMalloc_2(*puiControlPointCount * 4);
         unsigned int controlPointBytes = *puiControlPointCount * 4;
         m_pafControlPoints = pfControlPoints;
         pStream = kStream.m_pkIstr;
@@ -39,7 +39,7 @@ void NiBSplineData::LoadBinary(NiStream& kStream)
     pStream->m_uiAbsoluteCurrentPos += pStream->m_pfnRead(pStream, puiControlPointCount, 4, ComponentSize(4), 1);
     if (*puiControlPointCount)
     {
-        short* psCompactControlPoints = (short*)_NiMalloc_00aa1070(*puiControlPointCount * 2);
+        short* psCompactControlPoints = (short*)_NiMalloc_2(*puiControlPointCount * 2);
         unsigned int compactControlPointBytes = *puiControlPointCount * 2;
         m_pasCompactControlPoints = psCompactControlPoints;
         pStream = kStream.m_pkIstr;
@@ -82,21 +82,22 @@ void NiBSplineData::CalculateSplineValue(float time, float* value, unsigned int 
     }
 }
 
-extern int DAT_01099e54;
+extern int NiBSplineData_vftable; // src: EXE 0x01099e54 (old: DAT_01099e54)
 void __cdecl _NiFreeAlias(void*);
-void __fastcall FUN_00a5d3d0(void*);
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __fastcall NiRefObject_Destructor(void*);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 
 // @fnv 0x00a52510
-void* __fastcall FUN_00a52510(void** pThis, int, unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82bbec20 (confidence: medium)
+void* __fastcall NiBSplineData_ScalarDeletingDestructor(void** pThis, int, unsigned int flags)
 {
-    *pThis = &DAT_01099e54;
+    *pThis = &NiBSplineData_vftable;
     _NiFreeAlias(pThis[2]);
     _NiFreeAlias(pThis[3]);
-    FUN_00a5d3d0(pThis);
+    NiRefObject_Destructor(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x18);
+        NiMemObject_OperatorDelete(pThis, 0x18);
     }
     return pThis;
 }
@@ -128,9 +129,10 @@ inline void NiBinaryStream::BinaryWrite(const void* buffer, unsigned int totalBy
 
 // Saves the base spline data, then writes the control point count and array, followed by the compact control points.
 // @fnv 0x00a52950
+// src: XBOX_RETAIL_PDB 0x82bbef90
 // pdb: NiBSplineData::SaveBinary | NiBSplineData.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void __fastcall SaveSplineControlPoints(NiBSplineData* self, int, NiStream& stream)
+void __fastcall NiBSplineData_SaveBinary(NiBSplineData* self, int, NiStream& stream)
 {
     self->NiObject::SaveBinary(stream);
     WriteSplineValue(stream.m_pkOstr, &self->m_uiControlPointCount);
@@ -152,7 +154,7 @@ extern const char str_01099f08[];
 extern const char str_01099ee8[];
 
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* pv);
-void* __cdecl NiGetViewerString_00a7d510(const char* pcName, unsigned int uiValue);
+void* __cdecl NiGetViewerString_8(const char* pcName, unsigned int uiValue);
 
 struct ArrayArg
 {
@@ -162,14 +164,15 @@ struct ArrayArg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int uiNewEnd);
+    void NiTArray_SetSize_2(unsigned int uiNewEnd);
     void FUN_0096ae90(unsigned int uiPos, void* pvData);
 };
 
 // @fnv 0x00a52a20
+// src: XBOX_RETAIL_PDB 0x82bbf0a0
 // pdb: NiBSplineData::GetViewerStrings | NiBSplineData.obj | retail, string-set bridge, high
 // pdb params: pStrings
-void __fastcall GetSplineViewerStrings(NiBSplineData* self, int, ArrayArg& kStream)
+void __fastcall NiBSplineData_GetViewerStrings(NiBSplineData* self, int, ArrayArg& kStream)
 {
     self->NiObject::AddViewerStrings(reinterpret_cast<NiViewerStringsArray*>(&kStream));
     {
@@ -177,25 +180,25 @@ void __fastcall GetSplineViewerStrings(NiBSplineData* self, int, ArrayArg& kStre
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.FUN_0096ad30(uiPos + kStream.m_0e);
+            kStream.NiTArray_SetSize_2(uiPos + kStream.m_0e);
         }
         kStream.FUN_0096ae90(uiPos, &p);
     }
     {
-        void* q = NiGetViewerString_00a7d510(str_01099f08, self->m_uiControlPointCount);
+        void* q = NiGetViewerString_8(str_01099f08, self->m_uiControlPointCount);
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.FUN_0096ad30(uiPos + kStream.m_0e);
+            kStream.NiTArray_SetSize_2(uiPos + kStream.m_0e);
         }
         kStream.FUN_0096ae90(uiPos, &q);
     }
     {
-        void* r = NiGetViewerString_00a7d510(str_01099ee8, self->m_uiCompactControlPointCount);
+        void* r = NiGetViewerString_8(str_01099ee8, self->m_uiCompactControlPointCount);
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.FUN_0096ad30(uiPos + kStream.m_0e);
+            kStream.NiTArray_SetSize_2(uiPos + kStream.m_0e);
         }
         kStream.FUN_0096ae90(uiPos, &r);
     }

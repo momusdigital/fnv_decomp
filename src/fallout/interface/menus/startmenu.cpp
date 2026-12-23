@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define Destroy Destroy_fnv_007cb510
+#define Destroy StartMenu_ScalarDeletingDestructor
 
 #include "../../../../include/SettingT.h"
 // fallout/interface/menus/startmenu.cpp: StartMenu, BGSSaveLoadUI_startmenu, StartMenu_Wrap, ListBox_Option and more (184 functions)
@@ -93,14 +93,14 @@ struct TutorialIndexQuery : InterfaceManager::TutorialManager
 
 // Save-entry operations not yet declared by the shared headers. Their sole
 // register argument uses the same ECX receiver as the original member calls.
-bool __fastcall IsLegacyAutosaveFileName(BGSSaveLoadFileEntry*);
+bool __fastcall BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry*);
 bool __fastcall BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry*);
 bool __fastcall FUN_00846b10(BGSSaveLoadFileEntry*);
-bool __fastcall LoadSaveEntry(BGSSaveLoadFileEntry*);
+bool __fastcall BGSSaveLoadFileEntry_LoadGame(BGSSaveLoadFileEntry*);
 bool __fastcall BGSSaveLoadFileEntry_DeleteSave(BGSSaveLoadFileEntry*);
 void __fastcall BGSSaveLoadFileEntry_DeleteGame(BGSSaveLoadFileEntry*);
 char* __fastcall ComputeValue_005a8080(BGSSaveLoadFileEntry*);
-void* __fastcall FUN_008d8520(BGSSaveLoadUI_startmenu*);
+void* __fastcall BSShaderNoLightingProperty_GetBaseTexture(BGSSaveLoadUI_startmenu*);
 
 template <class T> class StartMenuList : public BSSimpleList<T>
 {
@@ -132,7 +132,7 @@ class GlobalObject_004de370
   public:
     void FUN_00450410();
 };
-class GlobalObject_00709f00
+class INIPrefSetting // src: XBOX_DEBUG_PDB 0x829b5cf8 (old: GlobalObject_00709f00)
 {
   public:
     void GetBoolValue();
@@ -166,10 +166,10 @@ FNV_STATIC_ASSERT(offsetof(BGSSaveLoadFileEntry, m_pSaveFileName) == 0x10);
 FNV_STATIC_ASSERT(offsetof(BGSSaveLoadFileEntry, spScreenshot) == 0x40);
 
 // ---- identities used by this packet (mapped in manifest.json) ----
-extern bool DAT_011a0294;                 // ?DAT_011a0294@@3_NA
-extern GlobalObject_004de370 g_011c71ac;  // ?g_011c71ac@@3VGlobalObject_004de370@@A
+extern bool LoadingMenu_bInitialLoad;                 // ?LoadingMenu_bInitialLoad@@3_NA
+extern GlobalObject_004de370 Renderer_fGamma;  // ?Renderer_fGamma@@3VGlobalObject_004de370@@A
 extern float DAT_011ad7b8[];              // ?DAT_011ad7b8@@3PAMA
-extern GlobalObject_00709f00 g_011d8c4c;  // ?g_011d8c4c@@3VGlobalObject_00709f00@@A
+extern INIPrefSetting g_011d8c4c;  // ?g_011d8c4c@@3VGlobalObject_00709f00@@A
 
 // @fnv 0x004a4080
 bool StartMenu::IsFlagSet(Flag aFlag)
@@ -181,14 +181,14 @@ namespace fnv_anon_startmenu {}
 // @fnv 0x007d6e60
 bool StartMenu::IsInGame()
 {
-    return DAT_011a0294;
+    return LoadingMenu_bInitialLoad;
 }
 
 // @fnv 0x007d1b30
 // src: COMMUNITY 0x007d1b30
 void Get_fGamma()
 {
-    g_011c71ac.FUN_00450410();
+    Renderer_fGamma.FUN_00450410();
 }
 
 // @fnv 0x007d1d00
@@ -250,7 +250,7 @@ NiTexture* BGSSaveLoadFileEntry::TileImage_GetShaderProp()
     return spScreenshot.operator->();
 }
 
-struct FUN_0075f6f0_shell : public StartMenu
+struct StartMenu_View4 : public StartMenu // src: XBOX_DEBUG_PDB 0x82ab5348 (confidence: medium) (old: FUN_0075f6f0_shell)
 {
     void StartMenu_SetFlag(int, bool);
 };
@@ -258,7 +258,7 @@ struct FUN_0075f6f0_shell : public StartMenu
 // Sets or clears the bit aeFlag in uiFlags according to abOn.
 // @fnv 0x0075f6f0
 // src: XBOX_PDB 0x0075f6f0
-void FUN_0075f6f0_shell::StartMenu_SetFlag(int aeFlag, bool abOn)
+void StartMenu_View4::StartMenu_SetFlag(int aeFlag, bool abOn)
 {
     abOn ? uiFlags |= aeFlag : uiFlags &= ~aeFlag;
 }
@@ -272,14 +272,14 @@ char* __fastcall BGSSaveLoadFileEntry_GetPlayerName(BGSSaveLoadFileEntry* entry)
     return entry->m_pStringBeforeSaveFileName;
 }
 
-void __fastcall FUN_007d6f80(void* pThis);
+void __fastcall ListBox_Destructor_17(void* pThis);
 
 // @fnv 0x007cb560
-// src: GUESS 0x007cb560 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82ab42a0
 // pdb: StartMenu::OptionListBox::~OptionListBox | StartMenu.obj | debug, call graph, medium
-void __fastcall Object_ForwardCall_007cb560(void* pThis)
+void __fastcall StartMenu_OptionListBox_Destructor(void* pThis)
 {
-    FUN_007d6f80(pThis);
+    ListBox_Destructor_17(pThis);
 }
 
 void __cdecl Deallocate(void*);
@@ -299,21 +299,21 @@ void StartMenu_IdleTimer_Delete()
     DAT_011daac4 = 0;
 }
 
-extern int DAT_01076ee0;
-struct S007ce620
+extern int StartMenu_Option_vftable; // src: EXE 0x01076ee0 (old: DAT_01076ee0)
+struct StartMenu_Option_View3 // src: XBOX_DEBUG_PDB 0x82ab6c38 (old: S007ce620)
 {
     void* vt;
     int a;
     int b;
     int c;
-    S007ce620* InitializeFields_007ce620(int a, int b, int c);
+    StartMenu_Option_View3* StartMenu_Option_Constructor(int a, int b, int c);
 };
 // Sets the vtable pointer and stores the three integer arguments into the object's fields, then returns this.
 // @fnv 0x007ce620
-// src: GUESS 0x007ce620 (confidence: low)
-S007ce620* S007ce620::InitializeFields_007ce620(int pa, int pb, int pc)
+// src: XBOX_DEBUG_PDB 0x82ab6c38
+StartMenu_Option_View3* StartMenu_Option_View3::StartMenu_Option_Constructor(int pa, int pb, int pc)
 {
-    vt = &DAT_01076ee0;
+    vt = &StartMenu_Option_vftable;
     a = pa;
     b = pb;
     c = pc;
@@ -352,7 +352,7 @@ void StartMenu::UpdateMouseover(int aiID, void* apTarget)
 }
 
 namespace fnv_007cfd20 {
-struct FUN_007cfd20_shell : public StartMenu
+struct StartMenu_View5 : public StartMenu // src: XBOX_RETAIL_PDB 0x82589890 (old: FUN_007cfd20_shell)
 {
     void StartMenu_UpdateCanLoadStatus();
 };
@@ -361,14 +361,14 @@ struct FUN_007cfd20_shell : public StartMenu
 // @fnv 0x007cfd20
 // src: XBOX_RETAIL_PDB 0x007cfd20
 // pdb: StartMenu::UpdateCanLoadStatus | StartMenu.obj | retail, object-file run extension, high
-void FUN_007cfd20_shell::StartMenu_UpdateCanLoadStatus()
+void StartMenu_View5::StartMenu_UpdateCanLoadStatus()
 {
     (*(Tile**)((char*)this + 0x1c4))->Set(*(int*)((char*)this + 0x1d0), 1);
     (*(Tile**)((char*)this + 0x1c0))->Set(*(int*)((char*)this + 0x1d0), 1);
 }
 }  // namespace fnv_007cfd20
 
-struct FUN_007cfd60_shell : public StartMenu
+struct StartMenu_View6 : public StartMenu // src: XBOX_RETAIL_PDB 0x825898f0 (old: FUN_007cfd60_shell)
 {
     bool StartMenu_DoKey(int);
 };
@@ -380,7 +380,7 @@ bool __fastcall UpdateLoadingScreen(int);
 // src: XBOX_PDB 0x007cfd60
 // pdb: StartMenu::DoKey | StartMenu.obj | retail, upstream name already matches, high
 // pdb params: aiKey
-bool FUN_007cfd60_shell::StartMenu_DoKey(int aiKey)
+bool StartMenu_View6::StartMenu_DoKey(int aiKey)
 {
     return IsFlagSet(FLAG_IIS_PREFADE) && BSSystemUtility::s_iUpdateEnabled != 0 &&
            UpdateLoadingScreen(BSSystemUtility::s_iUpdateEnabled);
@@ -392,19 +392,19 @@ struct GlobalObject_0040c150
 {
     const char* GetMenuTitle(int);
 };
-extern GlobalObject_0040c150 g_011d3b50;
-extern StartMenu* DAT_011daac0;
-// If the start menu exists, sets tile 0xfc4 to the string from g_011d3b50 and calls FUN_007d48a0(0x80, 0).
+extern GlobalObject_0040c150 sConfirmNew; // src: XBOX_RETAIL_PDB 0x8301beb8 (old: g_011d3b50)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+// If the start menu exists, sets tile 0xfc4 to the string from sConfirmNew and calls FUN_007d48a0(0x80, 0).
 // @fnv 0x007d0490
 // src: COMMUNITY 0x007d0490
 // pdb: StartMenu::ChooseNew | StartMenu.obj | retail, upstream name already matches, high
 // pdb locals: deviceData
 void StartMenu_ChooseNew()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        DAT_011daac0->m_pTiles[8]->Set(0xfc4, g_011d3b50.GetMenuTitle(1));
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_PopulateConfirmationListBox(0x80, 0);
+        StartMenu_pMe->m_pTiles[8]->Set(0xfc4, sConfirmNew.GetMenuTitle(1));
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_PopulateConfirmationListBox(0x80, 0);
     }
 }
 }  // namespace fnv_007d0490
@@ -412,18 +412,18 @@ void StartMenu_ChooseNew()
 namespace fnv_007d0680 {
 
 
-extern StartMenu* DAT_011daac0;
-// If DAT_011daac0 is set, resets its tile via Set(0x1004, 0), calls FUN_0075f6f0(8, 0), then FUN_007d3b60.
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+// If StartMenu_pMe is set, resets its tile via Set(0x1004, 0), calls FUN_0075f6f0(8, 0), then FUN_007d3b60.
 // @fnv 0x007d0680
 // src: COMMUNITY 0x007d0680
 // pdb: StartMenu::ChooseLoad | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_ChooseLoad()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        DAT_011daac0->m_pTiles[15]->Set(0x1004, 0);
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_SetFlag(8, 0);
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_PrepSaveLoad();
+        StartMenu_pMe->m_pTiles[15]->Set(0x1004, 0);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_SetFlag(8, 0);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_PrepSaveLoad();
     }
 }
 }  // namespace fnv_007d0680
@@ -439,7 +439,7 @@ struct PC7d
     void PlayerCharacter_SetGameDifficulty(int);
 };
 extern PC7d* g_thePlayer;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 struct Arg7d
 {
     char p[0x14];
@@ -452,7 +452,7 @@ struct Arg7d
 // pdb params: text
 void SettingsMenu_Difficulty(Arg7d* a)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet((StartMenu::Flag)0x20))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet((StartMenu::Flag)0x20))
     {
         int* p = g_011e0940.Int();
         *p = a->f14;
@@ -477,7 +477,7 @@ struct PC7d
     void PlayerCharacter_SetGameDifficulty(int);
 };
 extern PC7d* g_thePlayer;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 struct Arg7d
 {
     char p[0x14];
@@ -488,7 +488,7 @@ struct Arg7d
 // src: COMMUNITY 0x007d1260
 void SettingsMenu_ToggleKillCamMode(Arg7d* a)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet((StartMenu::Flag)0x20))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet((StartMenu::Flag)0x20))
     {
         int* p = g_011e0940.Int();
         *p = a->f14;
@@ -503,7 +503,7 @@ void SettingsMenu_ToggleKillCamMode(Arg7d* a)
 }  // namespace fnv_007d1260
 
 namespace fnv_007d13a0 {
-struct PC13a0
+struct PlayerCharacter_View49 // src: XBOX_DEBUG_PDB 0x8260f698 (old: PC13a0)
 {
     bool PlayerCharacter_IsHardcore();
     void PlayerCharacter_SetHardcore_(int);
@@ -514,14 +514,14 @@ struct P13a0
     int a;
     int b;
 };
-extern PC13a0* g_thePlayer;
-extern StartMenu* DAT_011daac0;
+extern PlayerCharacter_View49* g_thePlayer;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 // If the start menu has the save-options flag set, forwards p->a to the player; otherwise stores the player's boolean result in p->a and clears p->b.
 // @fnv 0x007d13a0
 // src: COMMUNITY 0x007d13a0
 void SettingsMenu_ToggleHardcore(P13a0* pState)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         g_thePlayer->PlayerCharacter_SetHardcore_(pState->a);
     }
@@ -542,39 +542,39 @@ struct CellStand
 {
     int GetCellStandValue();
 };
-extern StartMenu* DAT_011daac0;
-extern GlobalObject_00709f00 g_011d8a38;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern INIPrefSetting bCrossHair; // src: XBOX_RETAIL_PDB 0x83023548 (old: g_011d8a38)
 void __cdecl HUDMainMenu_SetVisibilityFlag(int, int);
 // @fnv 0x007d1440
 void __cdecl UpdateSaveOptionsMenu(Menu* menu)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        ((G7d1*)&g_011d8a38)->Setting_SetValueB(menu->iIsModal == 1);
-        HUDMainMenu_SetVisibilityFlag(0x40, ((CellStand*)&g_011d8a38)->GetCellStandValue());
+        ((G7d1*)&bCrossHair)->Setting_SetValueB(menu->iIsModal == 1);
+        HUDMainMenu_SetVisibilityFlag(0x40, ((CellStand*)&bCrossHair)->GetCellStandValue());
     }
     else
     {
-        menu->iIsModal = ((G7d1*)&g_011d8a38)->GetBoolValue() != 0;
+        menu->iIsModal = ((G7d1*)&bCrossHair)->GetBoolValue() != 0;
         menu->iMenuThickness = 1;
     }
 }
 
-struct GlobalObject_00709f00_ext
+struct SettingT_View18 // src: XBOX_DEBUG_PDB 0x8261b3e0 (old: GlobalObject_00709f00_ext)
 {
     void Setting_SetValueB(bool);
     unsigned char GetBoolValue();
 };
 
-extern StartMenu* DAT_011daac0;
-extern GlobalObject_00709f00_ext g_011d89f0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern SettingT_View18 g_011d89f0;
 
 // If the start menu has FLAG_SAVE_OPTIONS set, updates the global from param_1[5]==1; otherwise sets param_1[5] from the global and marks param_1[6]=1.
 // @fnv 0x007d1510
 // src: COMMUNITY 0x007d1510
 void __cdecl SettingsMenu_SaveOnRest(int* param_1)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         g_011d89f0.Setting_SetValueB(param_1[5] == 1);
     }
@@ -586,14 +586,14 @@ void __cdecl SettingsMenu_SaveOnRest(int* param_1)
 }
 
 namespace fnv_007d1570 {
-struct GlobalObject_00709f00_ext : GlobalObject_00709f00
+struct SettingT_View18 : INIPrefSetting // src: XBOX_DEBUG_PDB 0x8261b3e0 (old: GlobalObject_00709f00_ext)
 {
     void Setting_SetValueB(bool);
     bool GetBoolValue();
 };
 
-extern StartMenu* DAT_011daac0;
-extern GlobalObject_00709f00 g_011d8974;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern INIPrefSetting bSaveOnWait; // src: XBOX_RETAIL_PDB 0x83023568 (old: g_011d8974)
 
 struct UnknownParam_007d1570
 {
@@ -602,38 +602,38 @@ struct UnknownParam_007d1570
     int field_18;
 };
 
-// If the start menu has the save-options flag, sets g_011d8974 from param->field_14 == 1; otherwise reads g_011d8974 into field_14 and sets field_18 to 1.
+// If the start menu has the save-options flag, sets bSaveOnWait from param->field_14 == 1; otherwise reads bSaveOnWait into field_14 and sets field_18 to 1.
 // @fnv 0x007d1570
 // src: COMMUNITY 0x007d1570
 void __cdecl SettingsMenu_SaveOnWait(UnknownParam_007d1570* param)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        reinterpret_cast<GlobalObject_00709f00_ext*>(&g_011d8974)->Setting_SetValueB(param->field_14 == 1);
+        reinterpret_cast<SettingT_View18*>(&bSaveOnWait)->Setting_SetValueB(param->field_14 == 1);
     }
     else
     {
-        param->field_14 = reinterpret_cast<GlobalObject_00709f00_ext*>(&g_011d8974)->GetBoolValue() ? 1 : 0;
+        param->field_14 = reinterpret_cast<SettingT_View18*>(&bSaveOnWait)->GetBoolValue() ? 1 : 0;
         param->field_18 = 1;
     }
 }
 }  // namespace fnv_007d1570
 
 namespace fnv_007d15d0 {
-struct GlobalObject_00709f00_ext
+struct SettingT_View18 // src: XBOX_DEBUG_PDB 0x8261b3e0 (old: GlobalObject_00709f00_ext)
 {
     void Setting_SetValueB(bool);
     unsigned char GetBoolValue();
 };
 
-extern StartMenu* DAT_011daac0;
-extern GlobalObject_00709f00_ext g_011d89f0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern SettingT_View18 g_011d89f0;
 
 // @fnv 0x007d15d0
 // src: COMMUNITY 0x007d15d0
 void __cdecl SettingsMenu_SaveOnTravel(int* param_1)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         g_011d89f0.Setting_SetValueB(param_1[5] == 1);
     }
@@ -645,10 +645,10 @@ void __cdecl SettingsMenu_SaveOnTravel(int* param_1)
 }
 }  // namespace fnv_007d15d0
 
-extern StartMenu* DAT_011daac0;
-extern GlobalObject_00709f00 g_011d8934;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern INIPrefSetting bDialogueSubtitles; // src: XBOX_RETAIL_PDB 0x83023528 (old: g_011d8934)
 
-struct GlobalObject_00709f00_Compat
+struct SettingT_View17 // src: XBOX_DEBUG_PDB 0x8261b3e0 (old: GlobalObject_00709f00_Compat)
 {
     void Setting_SetValueB(bool);
     bool GetBoolValue();
@@ -665,13 +665,13 @@ struct Param_007d1630
 // src: COMMUNITY 0x007d1630
 void SettingsMenu_ToggleDialogueSubtitles(Param_007d1630* pParams)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        reinterpret_cast<GlobalObject_00709f00_Compat*>(&g_011d8934)->Setting_SetValueB(pParams->field_14 == 1);
+        reinterpret_cast<SettingT_View17*>(&bDialogueSubtitles)->Setting_SetValueB(pParams->field_14 == 1);
     }
     else
     {
-        pParams->field_14 = reinterpret_cast<GlobalObject_00709f00_Compat*>(&g_011d8934)->GetBoolValue() != false;
+        pParams->field_14 = reinterpret_cast<SettingT_View17*>(&bDialogueSubtitles)->GetBoolValue() != false;
         pParams->field_18 = 1;
     }
 }
@@ -687,40 +687,40 @@ struct P1690
     int a;
     int b;
 };
-extern GlobalObject_00709f00 g_011d8928;
-extern StartMenu* DAT_011daac0;
-// If the StartMenu has FLAG_SAVE_OPTIONS set, pushes p->a==1 to g_011d8928; otherwise reads g_011d8928's flag into p->a and clears p->b.
+extern INIPrefSetting bGeneralSubtitles; // src: XBOX_RETAIL_PDB 0x83023538 (old: g_011d8928)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+// If the StartMenu has FLAG_SAVE_OPTIONS set, pushes p->a==1 to bGeneralSubtitles; otherwise reads bGeneralSubtitles's flag into p->a and clears p->b.
 // @fnv 0x007d1690
 // src: COMMUNITY 0x007d1690
 void SettingsMenu_GeneralSubtitles(P1690* pData)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        ((G1690*)&g_011d8928)->Setting_SetValueB(pData->a == 1);
+        ((G1690*)&bGeneralSubtitles)->Setting_SetValueB(pData->a == 1);
     }
     else
     {
-        pData->a = ((G1690*)&g_011d8928)->GetBoolValue() ? 1 : 0;
+        pData->a = ((G1690*)&bGeneralSubtitles)->GetBoolValue() ? 1 : 0;
         pData->b = 0;
     }
 }
 
 namespace fnv_007d16f0 {
-struct GlobalObject_00709f00_ext
+struct SettingT_View18 // src: XBOX_DEBUG_PDB 0x8261b3e0 (old: GlobalObject_00709f00_ext)
 {
     void Setting_SetValueB(bool);
     unsigned char GetBoolValue();
 };
 
-extern StartMenu* DAT_011daac0;
-extern GlobalObject_00709f00_ext g_011d89f0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern SettingT_View18 g_011d89f0;
 
 // If the start menu has FLAG_SAVE_OPTIONS set, updates g_011d89f0 from param_1[5]==1; otherwise sets param_1[5] from g_011d89f0 and param_1[6] to 1.
 // @fnv 0x007d16f0
 // src: COMMUNITY 0x007d16f0
 void __cdecl SettingsMenu_TrueIronSights(int* param_1)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         g_011d89f0.Setting_SetValueB(param_1[5] == 1);
     }
@@ -732,14 +732,14 @@ void __cdecl SettingsMenu_TrueIronSights(int* param_1)
 }
 }  // namespace fnv_007d16f0
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 extern int DAT_0126efc4;
 
-struct GlobalObject_004a4a40
+struct SettingT_View4 // src: XBOX_RETAIL_PDB 0x822a0400 (old: GlobalObject_004a4a40)
 {
     void ProcessAndReturnValue_0045ce80(int);
 };
-extern GlobalObject_004a4a40 g_011c779c;
+extern SettingT_View4 Renderer_iTexMipMapSkip; // src: XBOX_RETAIL_PDB 0x82fff478 (old: g_011c779c)
 
 struct StartMenu_Wrap : public StartMenu
 {
@@ -750,10 +750,10 @@ struct StartMenu_Wrap : public StartMenu
 // src: COMMUNITY 0x007d1b40
 void __cdecl SettingsMenu_TextureSize(int* pOptions)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        g_011c779c.ProcessAndReturnValue_0045ce80(pOptions[5]);
-        ((StartMenu_Wrap*)DAT_011daac0)->StartMenu_SetFlag(StartMenu::FLAG_RESTART_REQUIRED, DAT_0126efc4 != pOptions[5]);
+        Renderer_iTexMipMapSkip.ProcessAndReturnValue_0045ce80(pOptions[5]);
+        ((StartMenu_Wrap*)StartMenu_pMe)->StartMenu_SetFlag(StartMenu::FLAG_RESTART_REQUIRED, DAT_0126efc4 != pOptions[5]);
     }
     else
     {
@@ -763,8 +763,8 @@ void __cdecl SettingsMenu_TextureSize(int* pOptions)
 }
 
 
-extern StartMenu* DAT_011daac0;
-extern FloatOptionAccess g_011f6e20;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern FloatOptionAccess fFootVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032834 (old: g_011f6e20)
 
 struct UserOptionLayout_007d28b0
 {
@@ -781,12 +781,12 @@ void __cdecl SettingsMenu_FootstepsVolume(UserOptionLayout_007d28b0* pOption)
 {
     if (!pOption)
     {
-        BSAudio::GetSingleton()->SetFootVolume(g_011f6e20.FUN_00450410());
+        BSAudio::GetSingleton()->SetFootVolume(fFootVolumeDefault.FUN_00450410());
     }
-    else if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    else if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         BSAudio::GetSingleton()->SetFootVolume(
-            g_011f6e20.ProcessAndReturnValue_004ed780((float)pOption->iOptionId / (pOption->uiNumStates - 1))->FUN_00450410());
+            fFootVolumeDefault.ProcessAndReturnValue_004ed780((float)pOption->iOptionId / (pOption->uiNumStates - 1))->FUN_00450410());
     }
     else
     {
@@ -799,8 +799,8 @@ void __cdecl SettingsMenu_FootstepsVolume(UserOptionLayout_007d28b0* pOption)
 namespace fnv_007d29d0 {
 
 
-extern StartMenu* DAT_011daac0;
-extern FloatOptionAccess g_011f6e44;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern FloatOptionAccess fMusicVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032864 (old: g_011f6e44)
 extern const double DAT_010290b8;
 
 struct UserOptionLayout_007d29d0
@@ -818,17 +818,17 @@ void SettingsMenu_MusicVolume(UserOptionLayout_007d29d0* pOption)
 {
     if (!pOption)
     {
-        BSAudio::GetSingleton()->SetMusicVolume(g_011f6e44.FUN_00450410());
+        BSAudio::GetSingleton()->SetMusicVolume(fMusicVolumeDefault.FUN_00450410());
     }
-    else if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    else if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         BSAudio::GetSingleton()->SetMusicVolume(
-            g_011f6e44.ProcessAndReturnValue_004ed780((float)pOption->i14 / (float)(pOption->ui20 - 1))->FUN_00450410());
+            fMusicVolumeDefault.ProcessAndReturnValue_004ed780((float)pOption->i14 / (float)(pOption->ui20 - 1))->FUN_00450410());
     }
     else
     {
         pOption->i14 = (int)InventoryStackRecord::RoundToNearestStep(
-            BSAudio::GetSingleton()->GetMusicVolume_00ad7ab0() * (float)(pOption->ui20 - 1), 1.0f);
+            BSAudio::GetSingleton()->GetEffectVolume() * (float)(pOption->ui20 - 1), 1.0f);
         pOption->i18 = (int)InventoryStackRecord::RoundToNearestStep((float)(pOption->ui20 - 1) * DAT_010290b8, 1.0f);
     }
 }
@@ -839,18 +839,18 @@ struct G7d2
     void Setting_SetValueB(bool);
     bool GetBoolValue();
 };
-extern StartMenu* DAT_011daac0;
-extern GlobalObject_00709f00 g_011e0a5c;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern INIPrefSetting bInvertYValues; // src: XBOX_RETAIL_PDB 0x8302b53c (old: g_011e0a5c)
 // @fnv 0x007d2e50
 void __cdecl UpdateMenuSaveOptions(Menu* menu)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        ((G7d2*)&g_011e0a5c)->Setting_SetValueB(menu->iIsModal == 1);
+        ((G7d2*)&bInvertYValues)->Setting_SetValueB(menu->iIsModal == 1);
     }
     else
     {
-        menu->iIsModal = ((G7d2*)&g_011e0a5c)->GetBoolValue() != 0;
+        menu->iIsModal = ((G7d2*)&bInvertYValues)->GetBoolValue() != 0;
         menu->iMenuThickness = 0;
     }
 }
@@ -860,20 +860,20 @@ namespace fnv_007d2eb0 {
 
 using ::SettingT;
 
-extern StartMenu* DAT_011daac0;
-extern SettingT<GameSettingCollection> g_011e0a6c;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern SettingT<GameSettingCollection> fMouseSensitivity; // src: XBOX_RETAIL_PDB 0x8302b520 (old: g_011e0a6c)
 
 // @fnv 0x007d2eb0
 void SyncSliderWithSetting(int pSlider)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float ratio = (float)*(int*)(pSlider + 0x14) / (float)(*(unsigned int*)(pSlider + 0x20) - 1);
-        g_011e0a6c.Float()[0] = ratio * 0.0095f + 0.0005f;
+        fMouseSensitivity.Float()[0] = ratio * 0.0095f + 0.0005f;
     }
     else
     {
-        float ratio = (g_011e0a6c.Float()[0] - 0.0005f) / 0.0095f;
+        float ratio = (fMouseSensitivity.Float()[0] - 0.0005f) / 0.0095f;
         *(int*)(pSlider + 0x14) =
             (int)InventoryStackRecord::RoundToNearestStep((float)(*(unsigned int*)(pSlider + 0x20) - 1) * ratio, 1.0f);
         ratio = (0.002f - 0.0005f) / 0.0095f;
@@ -883,32 +883,32 @@ void SyncSliderWithSetting(int pSlider)
 }
 }  // namespace fnv_007d2eb0
 
-extern char* DAT_011f35cc;
+extern char* Controls_pInstance; // src: XBOX_RETAIL_PDB 0x8308d890 (confidence: medium) (old: DAT_011f35cc)
 
 // @fnv 0x007d30b0
 // src: COMMUNITY 0x007d30b0
 void __cdecl Controls_EnableRumble(char acValue)
 {
-    if (DAT_011f35cc)
+    if (Controls_pInstance)
     {
-        DAT_011f35cc[0x1b88] = acValue;
+        Controls_pInstance[0x1b88] = acValue;
     }
 }
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 BGSSaveLoadUI_startmenu* __cdecl XGamerProfile_Instance();
 void __cdecl Controls_EnableRumble(bool);
 
 namespace N {
-class GlobalObject_00709f00
+class INIPrefSetting // src: XBOX_DEBUG_PDB 0x829b5cf8 (old: GlobalObject_00709f00)
 {
   public:
-    GlobalObject_00709f00* Setting_SetValueB(bool);
+    INIPrefSetting* Setting_SetValueB(bool);
     bool GetBoolValue();
 };
 }
 
-extern N::GlobalObject_00709f00 g_011e0850;
+extern N::INIPrefSetting bGamePadRumble; // src: XBOX_RETAIL_PDB 0x8302b5f4 (old: g_011e0850)
 
 struct Struct_007d30e0
 {
@@ -923,18 +923,18 @@ struct Struct_007d30e0
 // pdb params: apUOpt
 void __cdecl StartMenu_SetRumble(Struct_007d30e0* apUOpt)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        Controls_EnableRumble(g_011e0850.Setting_SetValueB(apUOpt->field_14 == 1)->GetBoolValue());
+        Controls_EnableRumble(bGamePadRumble.Setting_SetValueB(apUOpt->field_14 == 1)->GetBoolValue());
     }
     else
     {
-        apUOpt->field_14 = g_011e0850.GetBoolValue() != 0;
+        apUOpt->field_14 = bGamePadRumble.GetBoolValue() != 0;
         apUOpt->field_18 = XGamerProfile_Instance()->XGamerProfile_GetRumbleDefault() != 0;
     }
 }
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d4040
 // src: COMMUNITY 0x007d4040
@@ -942,14 +942,14 @@ extern StartMenu* DAT_011daac0;
 // pdb params: apSaveGame
 bool __cdecl StartMenu_SaveLoadFilterFn(int apSaveGame)
 {
-    return !DAT_011daac0 ||
-           (!DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_MODE) && !apSaveGame &&
-            (unsigned int)reinterpret_cast<VATSMenu*>(&DAT_011daac0->m_kOptionHelper)->GetSelectedTargetIndex() > 1);
+    return !StartMenu_pMe ||
+           (!StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_MODE) && !apSaveGame &&
+            (unsigned int)reinterpret_cast<VATSMenu*>(&StartMenu_pMe->m_kOptionHelper)->GetSelectedTargetIndex() > 1);
 }
 
 struct C7d
 {
-    float GetAccumulatedFloat();
+    float Tile_GetRealY();
 };
 struct B7d
 {
@@ -979,11 +979,11 @@ void OptionPlacement::StartMenu_PopulateConfirmationListBox(void* aiModes, unsig
     int z;
     z = ((aucFlags & 1) ? 0x58 : 0) + 0x50;
     x = (int)((double)(unsigned int)((int)reinterpret_cast<A7d*>(m_pTiles[0])->GetTotalFloat() - z) - InterfaceManager_GetScreenSafeX());
-    y = (int)reinterpret_cast<B7d&>(m_kFirstOptionListBox).v1()->GetAccumulatedFloat() - 0x3c;
+    y = (int)reinterpret_cast<B7d&>(m_kFirstOptionListBox).v1()->Tile_GetRealY() - 0x3c;
     StartMenu_PopulateConfirmationListBox(aiModes, x, y, z, (aucFlags & 2) != 0);
 }
 
-struct S007d4950
+struct StartMenu_View2 // src: XBOX_DEBUG_PDB 0x82abe970 (old: S007d4950)
 {
     void StartMenu_PopulateConfirmationListBox(int, int, int, int, bool);
     void StartMenu_PopulateConfirmationListBox(int aiModes, int aiRealX, int aiRealY, unsigned char aucFlags);
@@ -994,7 +994,7 @@ struct S007d4950
 // pdb: StartMenu::PopulateConfirmationListBox | StartMenu.obj | debug, call graph, high
 // pdb params: aiModes, aiRealX, aiRealY, aucFlags
 // pdb locals: iwidth
-void S007d4950::StartMenu_PopulateConfirmationListBox(int aiModes, int aiRealX, int aiRealY, unsigned char aucFlags)
+void StartMenu_View2::StartMenu_PopulateConfirmationListBox(int aiModes, int aiRealX, int aiRealY, unsigned char aucFlags)
 {
     int v = (aucFlags & 1) ? 0x53 + 0x55 - 0x53 + 0x53 : 0x55;
     StartMenu_PopulateConfirmationListBox(aiModes, aiRealX, aiRealY, v, (aucFlags & 2) != 0);
@@ -1012,7 +1012,7 @@ struct SM7d
     void BGSSaveLoadManager_SetupSavesList();
     N7d* Head();
 };
-extern SM7d* DAT_011de134;
+extern SM7d* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
 struct L7d
 {
     void ListBox_BGSSaveLoadFileEntry_AddItem(int, int, int, int);
@@ -1030,8 +1030,8 @@ void SaveListPopulation::StartMenu_PopulateSaveLoadListBox()
 {
     if (BSSystemUtility::s_iUpdateEnabled)
         BSSystemUtility::GetRandomGenerator();
-    DAT_011de134->BGSSaveLoadManager_SetupSavesList();
-    for (N7d* n = DAT_011de134->Head(); n && *n->Data(); n = n->Next())
+    pSaveLoadManager->BGSSaveLoadManager_SetupSavesList();
+    for (N7d* n = pSaveLoadManager->Head(); n && *n->Data(); n = n->Next())
         reinterpret_cast<L7d*>(&m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_AddItem(*n->Data(), 0, 0, 0);
 }
 }  // namespace fnv_007d4b40
@@ -1055,7 +1055,7 @@ char* __fastcall BGSSaveLoadFileEntry_GetPlayTime(BGSSaveLoadFileEntry* entry)
 }
 
 namespace fnv_007d61e0 {
-struct FUN_007d61e0_shell : public StartMenu
+struct StartMenu_View9 : public StartMenu // src: XBOX_RETAIL_PDB 0x8258b4f0 (old: FUN_007d61e0_shell)
 {
     void FadeTile(int, bool, int, float);
 };
@@ -1067,7 +1067,7 @@ extern double DAT_0101e568;
 // @fnv 0x007d61e0
 // pdb: StartMenu::Fade | StartMenu.obj | retail, call graph, high
 // pdb params: aeIndex, abFadeIn, aiTrait, afFadeTime
-void FUN_007d61e0_shell::FadeTile(int aeIndex, bool abFadeIn, int aiTrait, float afFadeTime)
+void StartMenu_View9::FadeTile(int aeIndex, bool abFadeIn, int aiTrait, float afFadeTime)
 {
     if (aiTrait == -0x80000000)
     {
@@ -1102,22 +1102,23 @@ Tile* OptionListBox::GetTileForButton(int aiButton)
     return (aiButton != 0xF && aiButton != 0x10) ? ListBoxBase::GetTileForButton(aiButton) : 0;
 }
 
-struct FUN_007d6730_shell : public StartMenu
+struct StartMenu_View11 : public StartMenu // src: XBOX_RETAIL_PDB 0x82591000 (old: FUN_007d6730_shell)
 {
-    void ProcessSaveLoadList();
+    void StartMenu__BackOutToMainListbox();
 };
 
 typedef ListBox<BGSSaveLoadFileEntry*> LB7d6;
 struct SM7d6
 {
-    void EnableAndRemoveHighlightedItem();
+    void StartMenu_ReturnToSaveLoad();
     void StartMenu_SetFlag(int, int);
 };
 void StartMenu_ChooseBack();
 // @fnv 0x007d6730
+// src: XBOX_RETAIL_PDB 0x82591000
 // pdb: StartMenu::ReturnToSaveLoad | StartMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to StartMenu::_BackOutToMainListbox
-void FUN_007d6730_shell::ProcessSaveLoadList()
+void StartMenu_View11::StartMenu__BackOutToMainListbox()
 {
     if (((LB7d6*)((char*)this + 0x84))->IsEnabled() && !IsFlagSet((StartMenu::Flag)0x20000))
     {
@@ -1126,7 +1127,7 @@ void FUN_007d6730_shell::ProcessSaveLoadList()
             StartMenu_ChooseBack();
             if (IsFlagSet((StartMenu::Flag)0x40000))
             {
-                ((SM7d6*)this)->EnableAndRemoveHighlightedItem();
+                ((SM7d6*)this)->StartMenu_ReturnToSaveLoad();
                 ((SM7d6*)this)->StartMenu_SetFlag(0x40000, 0);
             }
         }
@@ -1151,9 +1152,9 @@ int __fastcall BGSSaveLoadFileEntry_GetLocation(BGSSaveLoadFileEntry* pThis)
     return reinterpret_cast<int>(pThis->pLocation);
 }
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
-// For action 0, if DAT_011daac0 is set and its field at offset 0x1bc is nonzero, calls IsFlagSet with StartMenu::FLAG_INGAME.
+// For action 0, if StartMenu_pMe is set and its field at offset 0x1bc is nonzero, calls IsFlagSet with StartMenu::FLAG_INGAME.
 // @fnv 0x007d6990
 // src: COMMUNITY 0x007d6990
 // pdb: StartMenu::OnNetworkEvent | StartMenu.obj | debug, upstream name already matches, high
@@ -1163,9 +1164,9 @@ void __cdecl StartMenu_OnNetworkEvent(int param_1)
     switch (param_1)
     {
     case 0:
-        if (DAT_011daac0 && *(int*)((char*)DAT_011daac0 + 0x1bc))
+        if (StartMenu_pMe && *(int*)((char*)StartMenu_pMe + 0x1bc))
         {
-            DAT_011daac0->IsFlagSet(StartMenu::FLAG_INGAME);
+            StartMenu_pMe->IsFlagSet(StartMenu::FLAG_INGAME);
         }
         break;
     }
@@ -1217,9 +1218,9 @@ extern float DAT_011dd300;
 extern float DAT_011dd304;
 extern float DAT_011dd308;
 extern float DAT_011dd30c;
-extern char DAT_011dd310;
-extern char DAT_011dd311;
-extern unsigned long DAT_011dd314;
+extern char FalloutAudioMedia_cMediaAFlags; // src: XBOX_RETAIL_PDB 0x83076558 (old: DAT_011dd310)
+extern char FalloutAudioMedia_cMediaBFlags; // src: XBOX_RETAIL_PDB 0x83076559 (old: DAT_011dd311)
+extern unsigned long FalloutAudioMedia_eMediaAType; // src: XBOX_RETAIL_PDB 0x8307655c (old: DAT_011dd314)
 extern int DAT_011dd318;
 extern int DAT_011dd31c;
 extern int DAT_011dd320;
@@ -1227,12 +1228,12 @@ extern int DAT_011dd324;
 extern unsigned long DAT_011dd328;
 extern unsigned long DAT_011dd32c;
 extern int DAT_011dd330;
-extern unsigned long DAT_011dd334;
+extern unsigned long FalloutAudioMedia_uiMediaAID; // src: XBOX_RETAIL_PDB 0x8307657c (old: DAT_011dd334)
 extern float DAT_011dd338;
 extern float DAT_011dd33c;
 extern float DAT_011dd340;
 extern float DAT_011dd344;
-extern unsigned long DAT_011dd348;
+extern unsigned long FalloutAudioMedia_eMediaBType; // src: XBOX_RETAIL_PDB 0x83076590 (old: DAT_011dd348)
 extern int DAT_011dd34c;
 extern int DAT_011dd350;
 extern int DAT_011dd354;
@@ -1240,8 +1241,8 @@ extern int DAT_011dd358;
 extern unsigned long DAT_011dd35c;
 extern unsigned long DAT_011dd360;
 extern int DAT_011dd364;
-extern unsigned long DAT_011dd368;
-extern int DAT_011dd36c;
+extern unsigned long FalloutAudioMedia_uiMediaBID; // src: XBOX_RETAIL_PDB 0x830765b0 (old: DAT_011dd368)
+extern int FalloutAudioMedia_eMediaNextTrack; // src: XBOX_RETAIL_PDB 0x830765b4 (old: DAT_011dd36c)
 
 // @fnv 0x0082fa30
 // src: XBOX_RETAIL_PDB 0x0082fa30
@@ -1252,9 +1253,9 @@ void __cdecl FalloutAudioMedia_MediaClear()
     DAT_011dd304 = 0.0f;
     DAT_011dd308 = 0.0f;
     DAT_011dd30c = 0.0f;
-    DAT_011dd310 = 0;
+    FalloutAudioMedia_cMediaAFlags = 0;
     TaskQueueInterface::CopyStringToBuffer(&DAT_011dd0f0, 0x104, "NONE");
-    DAT_011dd314 = 0;
+    FalloutAudioMedia_eMediaAType = 0;
     DAT_011dd318 = 0;
     DAT_011dd31c = 0;
     DAT_011dd320 = 0;
@@ -1262,14 +1263,14 @@ void __cdecl FalloutAudioMedia_MediaClear()
     DAT_011dd328 = 0;
     DAT_011dd32c = 0;
     DAT_011dd330 = 0;
-    DAT_011dd334 = 0;
+    FalloutAudioMedia_uiMediaAID = 0;
     DAT_011dd338 = 0.0f;
     DAT_011dd33c = 0.0f;
     DAT_011dd340 = 0.0f;
     DAT_011dd344 = 0.0f;
-    DAT_011dd311 = 0;
+    FalloutAudioMedia_cMediaBFlags = 0;
     TaskQueueInterface::CopyStringToBuffer(&DAT_011dd1f8, 0x104, "NONE");
-    DAT_011dd348 = 0;
+    FalloutAudioMedia_eMediaBType = 0;
     DAT_011dd34c = 0;
     DAT_011dd350 = 0;
     DAT_011dd354 = 0;
@@ -1277,8 +1278,8 @@ void __cdecl FalloutAudioMedia_MediaClear()
     DAT_011dd35c = 0;
     DAT_011dd360 = 0;
     DAT_011dd364 = 0;
-    DAT_011dd368 = 0;
-    DAT_011dd36c = 0;
+    FalloutAudioMedia_uiMediaBID = 0;
+    FalloutAudioMedia_eMediaNextTrack = 0;
 }
 
 void __cdecl Deallocate(void*);
@@ -1293,6 +1294,7 @@ struct DelStandIn
 };
 // Runs the destructor, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x007cb510
+// src: XBOX_RETAIL_PDB 0x82592ce8
 // pdb: StartMenu::`scalar deleting destructor' | StartMenu.obj | retail, vtable slot, high
 void* DelStandIn::Destroy(unsigned int flags)
 {
@@ -1309,15 +1311,16 @@ struct ListX
 };
 namespace p07 {
 void __cdecl InterfaceManager_UnregisterListBox(void*);
-struct FUN_007d6f80
+struct ListBox_View91 // src: XBOX_DEBUG_PDB 0x82ac1cf0 (old: FUN_007d6f80)
 {
     ListX list;
-    virtual ~FUN_007d6f80();
+    virtual ~ListBox_View91();
     void ListBox_int_RemoveAll();
 };
 // @fnv 0x007d6f80
+// src: XBOX_DEBUG_PDB 0x82ac1cf0
 // pdb: ListBox<StartMenu::Option *>::~ListBox<StartMenu::Option *> | StartMenu.obj | debug, call graph (shared callers), high
-FUN_007d6f80::~FUN_007d6f80()
+ListBox_View91::~ListBox_View91()
 {
     ListBox_int_RemoveAll();
     InterfaceManager_UnregisterListBox(this);
@@ -1334,8 +1337,8 @@ struct StartMenuSm
 {
     bool IsFlagSet(int);
 };
-extern Setting g_011d9774;
-extern StartMenuSm* DAT_011daac0;
+extern Setting fHudOpacity; // src: XBOX_RETAIL_PDB 0x8302493c (old: g_011d9774)
+extern StartMenuSm* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 struct MenuCtl
 {
@@ -1350,14 +1353,14 @@ struct MenuCtl
 // src: COMMUNITY 0x007d1750
 void SettingsMenu_HUDOpacity(MenuCtl* pMenuCtl)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(0x20))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(0x20))
     {
-        ((FloatOptionAccess*)&g_011d9774)->ProcessAndReturnValue_004ed780((float)pMenuCtl->a / (float)(pMenuCtl->count - 1));
-        ((SM7d6*)DAT_011daac0)->StartMenu_SetFlag(0x40, 1);
+        ((FloatOptionAccess*)&fHudOpacity)->ProcessAndReturnValue_004ed780((float)pMenuCtl->a / (float)(pMenuCtl->count - 1));
+        ((SM7d6*)StartMenu_pMe)->StartMenu_SetFlag(0x40, 1);
     }
     else
     {
-        pMenuCtl->a = (int)InventoryStackRecord::RoundToNearestStep(*g_011d9774.Float() * (float)(pMenuCtl->count - 1), 1.0f);
+        pMenuCtl->a = (int)InventoryStackRecord::RoundToNearestStep(*fHudOpacity.Float() * (float)(pMenuCtl->count - 1), 1.0f);
         pMenuCtl->b = (int)InventoryStackRecord::RoundToNearestStep(1.0f * (float)(pMenuCtl->count - 1), 1.0f);
     }
 }
@@ -1380,7 +1383,7 @@ struct IMH
 };
 IMH* __stdcall InterfaceManager_GetSingleton(int, float);
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 extern int DAT_011dac50[];
 struct ColorSlot
 {
@@ -1393,7 +1396,7 @@ struct ColorSlot
 // @fnv 0x007d1840
 void UpdateColorSlotIndex(ColorSlot* slot)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         SystemColorManager::GetSingleton(1)->DispatchToTarget(DAT_011dac50[slot->index]);
         InterfaceManager_GetSingleton(1, 0.0f)->CombatController_GetCombatState()->Cmd_SetSystemColor_Execute();
@@ -1431,7 +1434,7 @@ struct IMH
 };
 IMH* __stdcall InterfaceManager_GetSingleton(int, float);
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 extern int DAT_011dac50[];
 struct ColorSlot
 {
@@ -1444,7 +1447,7 @@ struct ColorSlot
 // @fnv 0x007d1900
 void ApplyOrSyncColorSlot(ColorSlot* slot)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         SystemColorManager::GetSingleton(4)->DispatchToTarget(DAT_011dac50[slot->index]);
         InterfaceManager_GetSingleton(4, 0.0f)->CombatController_GetCombatState()->Cmd_SetSystemColor_Execute();
@@ -1480,7 +1483,7 @@ struct Hot
 
 void __cdecl Controls_EnableRumble(bool);
 extern OSGlobals* g_osGlobals;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 struct SaveOpt
 {
     int pad[5];
@@ -1490,13 +1493,13 @@ struct SaveOpt
 // @fnv 0x007d2fc0
 void UpdateSaveOption(SaveOpt* pSaveOpt)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         bool bOn = pSaveOpt->state == 1;
         InterfaceManager_GetSingleton()->InterfaceManager_SetXBOXController(!bOn);
-        if (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011daac0) + 0x1cc))
-            (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(DAT_011daac0) + 0x1cc))
-                ->Set(*reinterpret_cast<int*>(reinterpret_cast<char*>(DAT_011daac0) + 0x1d0), bOn);
+        if (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(StartMenu_pMe) + 0x1cc))
+            (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(StartMenu_pMe) + 0x1cc))
+                ->Set(*reinterpret_cast<int*>(reinterpret_cast<char*>(StartMenu_pMe) + 0x1d0), bOn);
     }
     else
     {
@@ -1522,7 +1525,7 @@ struct blob4
 };
 using ::NiMemObject;
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
-struct FUN_007d51a0_shell : public StartMenu
+struct StartMenu_View8 : public StartMenu // src: XBOX_RETAIL_PDB 0x8258e0a8 (old: FUN_007d51a0_shell)
 {
     bool StartMenu_SetSaveGameScreenshot(BGSSaveLoadFileEntry*);
 };
@@ -1546,7 +1549,7 @@ struct FltOps
 // pdb: StartMenu::SetSaveGameScreenshot | StartMenu.obj | retail, upstream name already matches, high
 // pdb params: apSaveGame
 // pdb locals: pscreenshot, ptileimage
-bool FUN_007d51a0_shell::StartMenu_SetSaveGameScreenshot(BGSSaveLoadFileEntry* apSaveGame)
+bool StartMenu_View8::StartMenu_SetSaveGameScreenshot(BGSSaveLoadFileEntry* apSaveGame)
 {
     if (!apSaveGame)
         apSaveGame = reinterpret_cast<ListOps*>(reinterpret_cast<char*>(this) + 0x174)->GetSelectedData();
@@ -1581,20 +1584,21 @@ void Interface_CloseMessageMenu()
     MessageMenu_ClearMessageQueueHead();
 }
 
-void __fastcall Object_ForwardCall_007cb560(void* p);
+void __fastcall StartMenu_OptionListBox_Destructor(void* p);
 void __cdecl _Deallocate(void* p);
 
-struct FUN_007cb580_Class
+struct StartMenu_OptionListBox_View // src: XBOX_DEBUG_PDB 0x82ab4258 (old: FUN_007cb580_Class)
 {
-    void* FUN_007cb580(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls FUN_007cb560 on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x007cb580
+// src: XBOX_DEBUG_PDB 0x82ab4258
 // pdb: StartMenu::OptionListBox::`scalar deleting destructor' | StartMenu.obj | debug, vtable slot, medium
-void* FUN_007cb580_Class::FUN_007cb580(unsigned int flags)
+void* StartMenu_OptionListBox_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    Object_ForwardCall_007cb560(this);
+    StartMenu_OptionListBox_Destructor(this);
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -1618,16 +1622,16 @@ struct M788
 {
     void FUN_004ed900();
 };
-extern M788 g_011dabd8;
+extern M788 StartMenu_xHiddenTiles; // src: XBOX_RETAIL_PDB 0x83073538 (old: g_011dabd8)
 
 // BGSSaveLoadManager.h does not yet declare the cleanup at 0x00851540.
 struct StartMenuSaveLoadCleanup : BGSSaveLoadManager
 {
     void BGSSaveLoadManager_FreeSavesList();
 };
-extern BGSSaveLoadManager* DAT_011de134;
-extern StartMenu* DAT_011daac0;
-extern FloatOptionAccess g_011d9774;
+extern BGSSaveLoadManager* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern FloatOptionAccess fHudOpacity; // src: XBOX_RETAIL_PDB 0x8302493c (old: g_011d9774)
 
 }  // namespace fnv_007cb5b0
 
@@ -1637,16 +1641,16 @@ StartMenu::~StartMenu()
 {
     using namespace fnv_007cb5b0;
     if (IsFlagSet(StartMenu::FLAG_RESET_HUD_OPACITY))
-        fnv_007cb5b0::HUDMainMenu_ResetHUDOpacity(fnv_007cb5b0::g_011d9774.FUN_00450410());
+        fnv_007cb5b0::HUDMainMenu_ResetHUDOpacity(fnv_007cb5b0::fHudOpacity.FUN_00450410());
     BSAudio::GetSingleton()->BSAudio_UnPauseWorldVoices();
     if (fnv_007cb5b0::StartMenu_MainMenuIsActive())
     {
         fnv_007cb5b0::FalloutAudio_SetMainMenuMusic(false);
         fnv_007cb5b0::FalloutAudioMedia::FadeOutMedia(2000, 0);
     }
-    static_cast<fnv_007cb5b0::StartMenuSaveLoadCleanup*>(fnv_007cb5b0::DAT_011de134)->BGSSaveLoadManager_FreeSavesList();
-    fnv_007cb5b0::DAT_011daac0 = 0;
-    fnv_007cb5b0::g_011dabd8.FUN_004ed900();
+    static_cast<fnv_007cb5b0::StartMenuSaveLoadCleanup*>(fnv_007cb5b0::pSaveLoadManager)->BGSSaveLoadManager_FreeSavesList();
+    fnv_007cb5b0::StartMenu_pMe = 0;
+    fnv_007cb5b0::StartMenu_xHiddenTiles.FUN_004ed900();
     fnv_007cb5b0::OptionManager::Instance()->StartMenu_IdleTimer_Delete();
 }
 
@@ -1654,14 +1658,15 @@ StartMenu::~StartMenu()
 struct StartMenu_Option
 {
     void InitPointer();
-    void* FUN_007ce660(unsigned int flags);
+    void* StartMenu_Option_ScalarDeletingDestructor(unsigned int flags);
 };
 
 void _Deallocate(void* p);
 
 // @fnv 0x007ce660
+// src: XBOX_RETAIL_PDB 0x82589800
 // pdb: StartMenu::Option::`scalar deleting destructor' | StartMenu.obj | retail, vtable slot, high
-void* StartMenu_Option::FUN_007ce660(unsigned int flags)
+void* StartMenu_Option::StartMenu_Option_ScalarDeletingDestructor(unsigned int flags)
 {
     InitPointer();
     if (flags & 1)
@@ -1678,7 +1683,7 @@ struct Arr
 {
     unsigned int* GetAt(int);
 };
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
@@ -1690,8 +1695,8 @@ struct StartMenuEntryStandIn
 {
     virtual ~StartMenuEntryStandIn();
 };
-extern StartmenuOffset08View g_011dab88;
-extern StartmenuOffset08View g_011dab50;
+extern StartmenuOffset08View StartMenu_pOptionsA; // src: XBOX_RETAIL_PDB 0x830255dc (old: g_011dab88)
+extern StartmenuOffset08View StartMenu_pUserOptionsA; // src: XBOX_RETAIL_PDB 0x830255ec (old: g_011dab50)
 extern GlobalObject_007da090 g_011daae0;
 
 // Deletes every entry in the two start-menu arrays, clears both arrays, then calls FUN_007d8e20(true) on g_011daae0.
@@ -1701,16 +1706,16 @@ extern GlobalObject_007da090 g_011daae0;
 // pdb locals: i
 void StartMenu_DestroyMenuElements()
 {
-    for (unsigned int i = 0; i < g_011dab88.GetFlags(); i++)
+    for (unsigned int i = 0; i < StartMenu_pOptionsA.GetFlags(); i++)
     {
-        delete (StartMenuEntryStandIn*)*((Arr*)&g_011dab88)->GetAt(i);
+        delete (StartMenuEntryStandIn*)*((Arr*)&StartMenu_pOptionsA)->GetAt(i);
     }
-    ((GlobalObject_00869f00*)&g_011dab88)->Clear(true);
-    for (unsigned int j = 0; j < g_011dab50.GetFlags(); j++)
+    ((BSSimpleArray_View*)&StartMenu_pOptionsA)->Clear(true);
+    for (unsigned int j = 0; j < StartMenu_pUserOptionsA.GetFlags(); j++)
     {
-        delete (StartMenuEntryStandIn*)*((Arr*)&g_011dab50)->GetAt(j);
+        delete (StartMenuEntryStandIn*)*((Arr*)&StartMenu_pUserOptionsA)->GetAt(j);
     }
-    ((GlobalObject_00869f00*)&g_011dab50)->Clear(true);
+    ((BSSimpleArray_View*)&StartMenu_pUserOptionsA)->Clear(true);
     g_011daae0.FUN_007d8e20(true);
 }
 
@@ -1746,19 +1751,19 @@ struct MenuSI
 };
 
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d04d0
 // src: XBOX_PDB 0x007d04d0
 // pdb: StartMenu::ChooseCrew | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_ChooseCrew()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_SetFlag(0x10000, 1);
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->FadeTile(3, 0, 0xfa9, -1.0f);
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->FadeTile(0, 0, 0x80000000, -1.0f);
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->FadeTile(9, 0, 0xfa9, -1.0f);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_SetFlag(0x10000, 1);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->FadeTile(3, 0, 0xfa9, -1.0f);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->FadeTile(0, 0, 0x80000000, -1.0f);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->FadeTile(9, 0, 0xfa9, -1.0f);
     }
 }
 }  // namespace fnv_007d04d0
@@ -1777,8 +1782,8 @@ struct MenuSI
     void FadeTile(int aiIndex, int aiValue, unsigned int auiTrait, float afTime);
 };
 extern TESDataHandler* g_dataHandler;
-extern GlobalObject_0040c150 g_011d3ad4;
-extern StartMenu* DAT_011daac0;
+extern GlobalObject_0040c150 sOldDownloadsAvailable; // src: XBOX_RETAIL_PDB 0x8301bca8 (old: g_011d3ad4)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d0550
 // pdb: StartMenu::OnDLCContentCounts | StartMenu.obj | debug, object-file run extension, low
@@ -1786,21 +1791,21 @@ extern StartMenu* DAT_011daac0;
 // pdb locals: pnew
 void PopulateFileList()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
         BSSimpleList<TESFile*>* pnode = g_dataHandler->GetFileList();
-        DAT_011daac0->m_kOptionIndexList.RemoveAll();
-        DAT_011daac0->m_kOptionIndexList.AddItem(-1, g_011d3ad4.GetMenuTitle(), 0, 0);
+        StartMenu_pMe->m_kOptionIndexList.RemoveAll();
+        StartMenu_pMe->m_kOptionIndexList.AddItem(-1, sOldDownloadsAvailable.GetMenuTitle(), 0, 0);
         while (pnode)
         {
             TESFile* pfile = reinterpret_cast<StartMenuList<TESFile*>*>(pnode)->GetItem();
             if (pfile && pfile->GetByteAt428())
-                DAT_011daac0->m_kOptionIndexList.AddItem(0, pfile->GetField418(), 0, 0);
+                StartMenu_pMe->m_kOptionIndexList.AddItem(0, pfile->GetField418(), 0, 0);
             pnode = reinterpret_cast<StartMenuList<TESFile*>*>(pnode)->GetNext();
         }
-        DAT_011daac0->m_kOptionIndexList.SetEnabled(true);
-        reinterpret_cast<MenuSI*>(DAT_011daac0)->FadeTile(14, 1, 0x80000000, -1.0f);
-        reinterpret_cast<MenuSI*>(DAT_011daac0)->FadeTile(5, 1, 0x80000000, -1.0f);
+        StartMenu_pMe->m_kOptionIndexList.SetEnabled(true);
+        reinterpret_cast<MenuSI*>(StartMenu_pMe)->FadeTile(14, 1, 0x80000000, -1.0f);
+        reinterpret_cast<MenuSI*>(StartMenu_pMe)->FadeTile(5, 1, 0x80000000, -1.0f);
     }
 }
 
@@ -1829,29 +1834,29 @@ struct VObj
 };
 
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d0dc0
 // src: COMMUNITY 0x007d0dc0
 // pdb: StartMenu::ChooseAudio | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_ChooseAudio()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        ((VObj*)((char*)DAT_011daac0 + 0xb4))->ListBox_StartMenu_Option_SetEnabled(0);
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_PopulateOptionsListBox(0x20);
+        ((VObj*)((char*)StartMenu_pMe + 0xb4))->ListBox_StartMenu_Option_SetEnabled(0);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_PopulateOptionsListBox(0x20);
     }
 }
 }  // namespace fnv_007d0dc0
 
 namespace fnv_007d1bb0 {
 
-struct GlobalObject_0045d060;
-extern GlobalObject_0045d060 g_011c3ec0;
-extern FloatOptionAccess g_011daaf4;
-extern FloatOptionAccess g_011dab1c;
-extern FloatOptionAccess g_011dac38;
-extern StartMenu* DAT_011daac0;
+struct SettingT_View3;
+extern SettingT_View3 fLODFadeOutMultActors; // src: XBOX_RETAIL_PDB 0x82ffa910 (old: g_011c3ec0)
+extern FloatOptionAccess fActorLODMax; // src: XBOX_RETAIL_PDB 0x830255b8 (old: g_011daaf4)
+extern FloatOptionAccess fActorLODMin; // src: XBOX_RETAIL_PDB 0x830255ac (old: g_011dab1c)
+extern FloatOptionAccess fActorLODDefault; // src: XBOX_RETAIL_PDB 0x830255c4 (old: g_011dac38)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 void __cdecl SetFloatAt(int, float);
 float __cdecl BSFadeNode_GetFadeOutMultiplier(int);
 
@@ -1860,23 +1865,23 @@ void SyncOptionWithSettings(StartMenu::UserOption* apOption)
 {
     float fHigh;
     float fLow;
-    fLow = *((Setting*)&g_011dab1c)->Float();
-    fHigh = *((Setting*)&g_011daaf4)->Float();
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    fLow = *((Setting*)&fActorLODMin)->Float();
+    fHigh = *((Setting*)&fActorLODMax)->Float();
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float fValue;
         float fNormalizedPosition =
             (float)*(int*)((char*)apOption + 0x14) / (*(unsigned int*)((char*)apOption + 0x20) - 1);
         fValue = (fHigh - fLow) * fNormalizedPosition + fLow;
         SetFloatAt(3, fValue);
-        ((FloatOptionAccess*)&g_011c3ec0)->ProcessAndReturnValue_004ed780(fValue);
+        ((FloatOptionAccess*)&fLODFadeOutMultActors)->ProcessAndReturnValue_004ed780(fValue);
     }
     else
     {
         float fRatio = (BSFadeNode_GetFadeOutMultiplier(3) - fLow) / (fHigh - fLow);
         *(int*)((char*)apOption + 0x14) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)apOption + 0x20) - 1) * fRatio, 1.0f);
-        fRatio = (*((Setting*)&g_011dac38)->Float() - fLow) / (fHigh - fLow);
+        fRatio = (*((Setting*)&fActorLODDefault)->Float() - fLow) / (fHigh - fLow);
         *(int*)((char*)apOption + 0x18) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)apOption + 0x20) - 1) * fRatio, 1.0f);
     }
@@ -1885,12 +1890,12 @@ void SyncOptionWithSettings(StartMenu::UserOption* apOption)
 
 namespace fnv_007d1d10 {
 
-struct GlobalObject_0045d060;
-extern GlobalObject_0045d060 g_011c3d0c;
-extern FloatOptionAccess g_011dac24;
-extern FloatOptionAccess g_011dabf0;
-extern FloatOptionAccess g_011dabc0;
-extern StartMenu* DAT_011daac0;
+struct SettingT_View3;
+extern SettingT_View3 fLODFadeOutMultItems; // src: XBOX_RETAIL_PDB 0x82ffa91c (old: g_011c3d0c)
+extern FloatOptionAccess fItemLODMax; // src: XBOX_RETAIL_PDB 0x83025594 (old: g_011dac24)
+extern FloatOptionAccess fItemLODMin; // src: XBOX_RETAIL_PDB 0x83025588 (old: g_011dabf0)
+extern FloatOptionAccess fItemLODDefault; // src: XBOX_RETAIL_PDB 0x830255a0 (old: g_011dabc0)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 void __cdecl SetFloatAt(int, float);
 float __cdecl BSFadeNode_GetFadeOutMultiplier(int);
 
@@ -1900,23 +1905,23 @@ void SettingsMenu_ItemFade(StartMenu::UserOption* apOption)
 {
     float fHigh;
     float fLow;
-    fLow = *((Setting*)&g_011dabf0)->Float();
-    fHigh = *((Setting*)&g_011dac24)->Float();
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    fLow = *((Setting*)&fItemLODMin)->Float();
+    fHigh = *((Setting*)&fItemLODMax)->Float();
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float fValue;
         float fNormalizedPosition =
             (float)*(int*)((char*)apOption + 0x14) / (*(unsigned int*)((char*)apOption + 0x20) - 1);
         fValue = (fHigh - fLow) * fNormalizedPosition + fLow;
         SetFloatAt(2, fValue);
-        ((FloatOptionAccess*)&g_011c3d0c)->ProcessAndReturnValue_004ed780(fValue);
+        ((FloatOptionAccess*)&fLODFadeOutMultItems)->ProcessAndReturnValue_004ed780(fValue);
     }
     else
     {
         float fRatio = (BSFadeNode_GetFadeOutMultiplier(2) - fLow) / (fHigh - fLow);
         *(int*)((char*)apOption + 0x14) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)apOption + 0x20) - 1) * fRatio, 1.0f);
-        fRatio = (*((Setting*)&g_011dabc0)->Float() - fLow) / (fHigh - fLow);
+        fRatio = (*((Setting*)&fItemLODDefault)->Float() - fLow) / (fHigh - fLow);
         *(int*)((char*)apOption + 0x18) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)apOption + 0x20) - 1) * fRatio, 1.0f);
     }
@@ -1925,12 +1930,12 @@ void SettingsMenu_ItemFade(StartMenu::UserOption* apOption)
 
 namespace fnv_007d1e60 {
 
-struct GlobalObject_0045d060;
-extern GlobalObject_0045d060 g_011c3d78;
-extern FloatOptionAccess g_011dab78;
-extern FloatOptionAccess g_011dab30;
-extern FloatOptionAccess g_011dab6c;
-extern StartMenu* DAT_011daac0;
+struct SettingT_View3;
+extern SettingT_View3 fLODFadeOutMultObjects; // src: XBOX_RETAIL_PDB 0x82ffa928 (old: g_011c3d78)
+extern FloatOptionAccess fObjectLODMax; // src: XBOX_RETAIL_PDB 0x83025570 (old: g_011dab78)
+extern FloatOptionAccess fObjectLODMin; // src: XBOX_RETAIL_PDB 0x83025564 (old: g_011dab30)
+extern FloatOptionAccess fObjectLODDefault; // src: XBOX_RETAIL_PDB 0x8302557c (old: g_011dab6c)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 void __cdecl SetFloatAt(int, float);
 float __cdecl BSFadeNode_GetFadeOutMultiplier(int);
 
@@ -1939,23 +1944,23 @@ void SyncUserOptionSetting(StartMenu::UserOption* apOption)
 {
     float fHigh;
     float fLow;
-    fLow = *((Setting*)&g_011dab30)->Float();
-    fHigh = *((Setting*)&g_011dab78)->Float();
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    fLow = *((Setting*)&fObjectLODMin)->Float();
+    fHigh = *((Setting*)&fObjectLODMax)->Float();
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float fValue;
         float fNormalizedPosition =
             (float)*(int*)((char*)apOption + 0x14) / (*(unsigned int*)((char*)apOption + 0x20) - 1);
         fValue = (fHigh - fLow) * fNormalizedPosition + fLow;
         SetFloatAt(1, fValue);
-        ((FloatOptionAccess*)&g_011c3d78)->ProcessAndReturnValue_004ed780(fValue);
+        ((FloatOptionAccess*)&fLODFadeOutMultObjects)->ProcessAndReturnValue_004ed780(fValue);
     }
     else
     {
         float fRatio = (BSFadeNode_GetFadeOutMultiplier(1) - fLow) / (fHigh - fLow);
         *(int*)((char*)apOption + 0x14) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)apOption + 0x20) - 1) * fRatio, 1.0f);
-        fRatio = (*((Setting*)&g_011dab6c)->Float() - fLow) / (fHigh - fLow);
+        fRatio = (*((Setting*)&fObjectLODDefault)->Float() - fLow) / (fHigh - fLow);
         *(int*)((char*)apOption + 0x18) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)apOption + 0x20) - 1) * fRatio, 1.0f);
     }
@@ -1964,11 +1969,11 @@ void SyncUserOptionSetting(StartMenu::UserOption* apOption)
 
 namespace fnv_007d1fb0 {
 
-extern FloatOptionAccess g_011ca4ac;
-extern FloatOptionAccess g_011ca4cc;
-extern FloatOptionAccess g_011ca4d8;
+extern FloatOptionAccess fGrassMinStartFadeDistance; // src: XBOX_RETAIL_PDB 0x8300438c (old: g_011ca4ac)
+extern FloatOptionAccess fGrassDefaultStartFadeDistance; // src: XBOX_RETAIL_PDB 0x830043a4 (old: g_011ca4cc)
+extern FloatOptionAccess fGrassMaxStartFadeDistance; // src: XBOX_RETAIL_PDB 0x83004398 (old: g_011ca4d8)
 extern FloatOptionAccess DAT_011ca450;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // Maps a user option's slider index to/from a float setting between low and high bounds, depending on the save-options flag.
 // @fnv 0x007d1fb0
@@ -1976,9 +1981,9 @@ void SyncUserOptionSlider(StartMenu::UserOption* apOption)
 {
     float fHigh;
     float fLow;
-    fLow = *((Setting*)&g_011ca4ac)->Float();
-    fHigh = *((Setting*)&g_011ca4d8)->Float();
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    fLow = *((Setting*)&fGrassMinStartFadeDistance)->Float();
+    fHigh = *((Setting*)&fGrassMaxStartFadeDistance)->Float();
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float fValue;
         float fNormalizedPosition =
@@ -1991,7 +1996,7 @@ void SyncUserOptionSlider(StartMenu::UserOption* apOption)
         float fRatio = (*((Setting*)&DAT_011ca450)->Float() - fLow) / (fHigh - fLow);
         *(int*)((char*)apOption + 0x14) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)apOption + 0x20) - 1) * fRatio, 1.0f);
-        fRatio = (*((Setting*)&g_011ca4cc)->Float() - fLow) / (fHigh - fLow);
+        fRatio = (*((Setting*)&fGrassDefaultStartFadeDistance)->Float() - fLow) / (fHigh - fLow);
         *(int*)((char*)apOption + 0x18) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)apOption + 0x20) - 1) * fRatio, 1.0f);
     }
@@ -2000,20 +2005,20 @@ void SyncUserOptionSlider(StartMenu::UserOption* apOption)
 
 namespace fnv_007d2510 {
 
-extern Setting g_011d86c4;
-extern Setting g_011d86ec;
-extern Setting g_011d870c;
+extern Setting fLowBlockLoadDistanceLow; // src: XBOX_RETAIL_PDB 0x8302322c (old: g_011d86c4)
+extern Setting fHighBlockLoadDistanceLow; // src: XBOX_RETAIL_PDB 0x83023238 (old: g_011d86ec)
+extern Setting fDefaultBlockLoadDistanceLow; // src: XBOX_RETAIL_PDB 0x83023220 (old: g_011d870c)
 extern Setting DAT_011d8724;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // Converts a UserOption's slider index to a float setting value, or back-converts the float settings to slider indices, depending on the save-options flag.
 // @fnv 0x007d2510
 // src: COMMUNITY 0x007d2510
 void SettingsMenu_ObjectLODFade(StartMenu::UserOption* pOption)
 {
-    float fLow = *g_011d86c4.Float();
-    float fHigh = *g_011d86ec.Float();
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    float fLow = *fLowBlockLoadDistanceLow.Float();
+    float fHigh = *fHighBlockLoadDistanceLow.Float();
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float fNormalizedPosition =
             (float)*(int*)((char*)pOption + 0x14) / (float)(*(unsigned int*)((char*)pOption + 0x20) - 1);
@@ -2025,7 +2030,7 @@ void SettingsMenu_ObjectLODFade(StartMenu::UserOption* pOption)
         float fRatio = (*DAT_011d8724.Float() - fLow) / (fHigh - fLow);
         *(int*)((char*)pOption + 0x14) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)pOption + 0x20) - 1) * fRatio, 1.0f);
-        fRatio = (*g_011d870c.Float() - fLow) / (fHigh - fLow);
+        fRatio = (*fDefaultBlockLoadDistanceLow.Float() - fLow) / (fHigh - fLow);
         *(int*)((char*)pOption + 0x18) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)pOption + 0x20) - 1) * fRatio, 1.0f);
     }
@@ -2034,19 +2039,19 @@ void SettingsMenu_ObjectLODFade(StartMenu::UserOption* pOption)
 
 namespace fnv_007d2650 {
 
-extern Setting g_011d8734;
-extern Setting g_011d8718;
-extern Setting g_011d8770;
+extern Setting fLowTreeLoadDistance; // src: XBOX_RETAIL_PDB 0x8302325c (old: g_011d8734)
+extern Setting fHighTreeLoadDistance; // src: XBOX_RETAIL_PDB 0x83023268 (old: g_011d8718)
+extern Setting fDefaultTreeLoadDistance; // src: XBOX_RETAIL_PDB 0x83023250 (old: g_011d8770)
 extern Setting DAT_011d8788;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // Maps the option's stored index to a float setting (or back) using the low/high range, depending on the StartMenu save-options flag.
 // @fnv 0x007d2650
 void SyncOptionValue(StartMenu::UserOption* pOption)
 {
-    float fLow = *g_011d8734.Float();
-    float fHigh = *g_011d8718.Float();
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    float fLow = *fLowTreeLoadDistance.Float();
+    float fHigh = *fHighTreeLoadDistance.Float();
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float fNormalizedPosition =
             (float)*(int*)((char*)pOption + 0x14) / (float)(*(unsigned int*)((char*)pOption + 0x20) - 1);
@@ -2058,7 +2063,7 @@ void SyncOptionValue(StartMenu::UserOption* pOption)
         float fRatio = (*DAT_011d8788.Float() - fLow) / (fHigh - fLow);
         *(int*)((char*)pOption + 0x14) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)pOption + 0x20) - 1) * fRatio, 1.0f);
-        fRatio = (*g_011d8770.Float() - fLow) / (fHigh - fLow);
+        fRatio = (*fDefaultTreeLoadDistance.Float() - fLow) / (fHigh - fLow);
         *(int*)((char*)pOption + 0x18) =
             (int)InventoryStackRecord::RoundToNearestStep((*(unsigned int*)((char*)pOption + 0x20) - 1) * fRatio, 1.0f);
     }
@@ -2067,8 +2072,8 @@ void SyncOptionValue(StartMenu::UserOption* pOption)
 
 namespace fnv_007d2790 {
 
-extern FloatOptionAccess g_011f6e14;
-extern StartMenu* DAT_011daac0;
+extern FloatOptionAccess fMasterVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032824 (old: g_011f6e14)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d2790
 // src: COMMUNITY 0x007d2790
@@ -2076,12 +2081,12 @@ void SettingsMenu_MasterVolume(StartMenu::UserOption* apOption)
 {
     if (!apOption)
     {
-        BSAudio::GetSingleton()->SetMasterVolume(g_011f6e14.FUN_00450410());
+        BSAudio::GetSingleton()->SetMasterVolume(fMasterVolumeDefault.FUN_00450410());
     }
-    else if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    else if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         BSAudio::GetSingleton()->SetMasterVolume(
-            ((FloatOptionAccess*)&g_011f6e14)
+            ((FloatOptionAccess*)&fMasterVolumeDefault)
                 ->ProcessAndReturnValue_004ed780((float)*(int*)((char*)apOption + 0x14) / (*(unsigned int*)((char*)apOption + 0x20) - 1))
                 ->FUN_00450410());
     }
@@ -2097,8 +2102,8 @@ void SettingsMenu_MasterVolume(StartMenu::UserOption* apOption)
 
 namespace fnv_007d2af0 {
 
-extern FloatOptionAccess g_011f6e2c;
-extern StartMenu* DAT_011daac0;
+extern FloatOptionAccess fVoiceVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032844 (old: g_011f6e2c)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d2af0
 // src: COMMUNITY 0x007d2af0
@@ -2106,12 +2111,12 @@ void SettingsMenu_VoiceVolume(StartMenu::UserOption* apOption)
 {
     if (!apOption)
     {
-        BSAudio::GetSingleton()->SetVoiceVolume(g_011f6e2c.FUN_00450410());
+        BSAudio::GetSingleton()->SetVoiceVolume(fVoiceVolumeDefault.FUN_00450410());
     }
-    else if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    else if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         BSAudio::GetSingleton()->SetVoiceVolume(
-            ((FloatOptionAccess*)&g_011f6e2c)
+            ((FloatOptionAccess*)&fVoiceVolumeDefault)
                 ->ProcessAndReturnValue_004ed780((float)*(int*)((char*)apOption + 0x14) / (*(unsigned int*)((char*)apOption + 0x20) - 1))
                 ->FUN_00450410());
     }
@@ -2127,8 +2132,8 @@ void SettingsMenu_VoiceVolume(StartMenu::UserOption* apOption)
 
 namespace fnv_007d2c10 {
 
-extern FloatOptionAccess g_011f6e38;
-extern StartMenu* DAT_011daac0;
+extern FloatOptionAccess fEffectsVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032854 (old: g_011f6e38)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d2c10
 // src: COMMUNITY 0x007d2c10
@@ -2136,11 +2141,11 @@ void SettingsMenu_EffectsVolume(StartMenu::UserOption* pUserOption)
 {
     if (pUserOption == 0)
     {
-        BSAudio::GetSingleton()->SetEffectVolume(g_011f6e38.FUN_00450410());
+        BSAudio::GetSingleton()->SetEffectVolume(fEffectsVolumeDefault.FUN_00450410());
     }
-    else if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    else if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        BSAudio::GetSingleton()->SetEffectVolume(((FloatOptionAccess*)&g_011f6e38)
+        BSAudio::GetSingleton()->SetEffectVolume(((FloatOptionAccess*)&fEffectsVolumeDefault)
                                                   ->ProcessAndReturnValue_004ed780((float)*(int*)((char*)pUserOption + 0x14) /
                                                                  (*(unsigned int*)((char*)pUserOption + 0x20) - 1))
                                                   ->FUN_00450410());
@@ -2169,8 +2174,8 @@ struct UserOptionStandIn
     unsigned int uiNumValues;  // +0x20
 };
 
-extern FloatOptionAccess g_011f6e50;
-extern StartMenu* DAT_011daac0;
+extern FloatOptionAccess fRadioVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032874 (old: g_011f6e50)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d2d30
 // src: COMMUNITY 0x007d2d30
@@ -2178,12 +2183,12 @@ void SettingsMenu_RadioVolume(UserOptionStandIn* pOption)
 {
     if (pOption == 0)
     {
-        BSAudio::GetSingleton()->SetRadioVolume(((FloatOptionAccess*)&g_011f6e50)->FUN_00450410());
+        BSAudio::GetSingleton()->SetRadioVolume(((FloatOptionAccess*)&fRadioVolumeDefault)->FUN_00450410());
     }
-    else if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    else if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         BSAudio::GetSingleton()->SetRadioVolume(
-            g_011f6e50.ProcessAndReturnValue_004ed780((float)pOption->iOptionId / (pOption->uiNumValues - 1))->FUN_00450410());
+            fRadioVolumeDefault.ProcessAndReturnValue_004ed780((float)pOption->iOptionId / (pOption->uiNumValues - 1))->FUN_00450410());
     }
     else
     {
@@ -2196,7 +2201,7 @@ void SettingsMenu_RadioVolume(UserOptionStandIn* pOption)
 
 struct InventoryMenuSetting
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 struct StartMenuInterface
 {
@@ -2215,35 +2220,36 @@ struct SaveLoadManagerStandIn : SaveListPointer
 {
     void BGSSaveLoadManager_SetupSavesList();
 };
-extern SaveLoadManagerStandIn* DAT_011de134;
-extern InventoryMenuSetting g_011d1f14;
+extern SaveLoadManagerStandIn* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
+extern InventoryMenuSetting sSaveGameCorruptMenuMessage; // src: XBOX_RETAIL_PDB 0x8301cb90 (old: g_011d1f14)
 extern InventoryMenuSetting g_011d38b8;
-extern InventoryMenuSetting g_011d48ac;
+extern InventoryMenuSetting sSaveNotAvailable; // src: XBOX_RETAIL_PDB 0x8301cab8 (old: g_011d48ac)
 void __cdecl nullsub_330();
 void StartMenu_ChooseBack();
 
 // @fnv 0x007d3190
+// src: XBOX_RETAIL_PDB 0x8258fde8
 // pdb: StartMenu::ConfirmContinue | StartMenu.obj | retail, object-file run extension, low
-void HandleSaveLoadMenuAction()
+void StartMenu_ConfirmContinue()
 {
-    if (!(SaveEntryNode*)*DAT_011de134 || !*((SaveEntryNode*)*DAT_011de134)->FUN_006815c0())
-        DAT_011de134->BGSSaveLoadManager_SetupSavesList();
-    if ((SaveEntryNode*)*DAT_011de134 && *((SaveEntryNode*)*DAT_011de134)->FUN_006815c0())
+    if (!(SaveEntryNode*)*pSaveLoadManager || !*((SaveEntryNode*)*pSaveLoadManager)->FUN_006815c0())
+        pSaveLoadManager->BGSSaveLoadManager_SetupSavesList();
+    if ((SaveEntryNode*)*pSaveLoadManager && *((SaveEntryNode*)*pSaveLoadManager)->FUN_006815c0())
     {
-        if ((*((SaveEntryNode*)*DAT_011de134)->FUN_006815c0())->IsCorrupt())
+        if ((*((SaveEntryNode*)*pSaveLoadManager)->FUN_006815c0())->IsCorrupt())
         {
-            StartMenuInterface::ShowButtonDialog(g_011d1f14.FUN_00403df0(), 0, 0, 0, 0, 5, 0.0f, 0.0f, g_011d38b8.FUN_00403df0(),
+            StartMenuInterface::ShowButtonDialog(sSaveGameCorruptMenuMessage.Setting_String_2(), 0, 0, 0, 0, 5, 0.0f, 0.0f, g_011d38b8.Setting_String_2(),
                                         0);
         }
         else
         {
             nullsub_330();
-            LoadSaveEntry(*((SaveEntryNode*)*DAT_011de134)->FUN_006815c0());
+            BGSSaveLoadFileEntry_LoadGame(*((SaveEntryNode*)*pSaveLoadManager)->FUN_006815c0());
         }
     }
     else
     {
-        StartMenuInterface::ShowButtonDialog(g_011d48ac.FUN_00403df0(), 0, 0, 0, 0, 5, 0.0f, 0.0f, g_011d38b8.FUN_00403df0(), 0);
+        StartMenuInterface::ShowButtonDialog(sSaveNotAvailable.Setting_String_2(), 0, 0, 0, 0, 5, 0.0f, 0.0f, g_011d38b8.Setting_String_2(), 0);
     }
     StartMenu_ChooseBack();
 }
@@ -2255,7 +2261,7 @@ struct UserOptionArray
     unsigned int FUN_0044ddc0();
     StartMenu::UserOption** FUN_00877a30(unsigned int);
 };
-extern UserOptionArray g_011dab50;
+extern UserOptionArray StartMenu_pUserOptionsA; // src: XBOX_RETAIL_PDB 0x830255ec (old: g_011dab50)
 void __cdecl SettingsMenu_Brightness(StartMenu::UserOption*);
 struct StartMenu_Wrap : StartMenu
 {
@@ -2271,12 +2277,12 @@ struct StartMenu_Wrap : StartMenu
 void StartMenu_Wrap::ApplyUserOptions()
 {
     StartMenu_SetFlag(FLAG_SAVE_OPTIONS, false);
-    for (int i = 0; i < g_011dab50.FUN_0044ddc0(); i++)
+    for (int i = 0; i < StartMenu_pUserOptionsA.FUN_0044ddc0(); i++)
     {
-        if (*(UserOptionCallback*)((char*)*g_011dab50.FUN_00877a30(i) + 0x2c))
-            (*(UserOptionCallback*)((char*)*g_011dab50.FUN_00877a30(i) + 0x2c))(*g_011dab50.FUN_00877a30(i));
-        if (*(UserOptionCallback*)((char*)*g_011dab50.FUN_00877a30(i) + 0x2c) == SettingsMenu_Brightness)
-            *(StartMenu::UserOption**)((char*)this + 0x1b4) = *g_011dab50.FUN_00877a30(i);
+        if (*(UserOptionCallback*)((char*)*StartMenu_pUserOptionsA.FUN_00877a30(i) + 0x2c))
+            (*(UserOptionCallback*)((char*)*StartMenu_pUserOptionsA.FUN_00877a30(i) + 0x2c))(*StartMenu_pUserOptionsA.FUN_00877a30(i));
+        if (*(UserOptionCallback*)((char*)*StartMenu_pUserOptionsA.FUN_00877a30(i) + 0x2c) == SettingsMenu_Brightness)
+            *(StartMenu::UserOption**)((char*)this + 0x1b4) = *StartMenu_pUserOptionsA.FUN_00877a30(i);
     }
     StartMenu_SetFlag(FLAG_SAVE_OPTIONS, true);
 }
@@ -2293,8 +2299,8 @@ void __cdecl StartMenu_ChooseBack();
 // pdb: StartMenu::FailedSaveCallbackFunction | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_FailedSaveCallbackFunction()
 {
-    extern StartMenu* DAT_011daac0;
-    static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_SetFlag(0x8000000, 0);
+    extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+    static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_SetFlag(0x8000000, 0);
     MessageMenu_ClearMessageQueue();
     Interface_CloseMessageMenu();
     StartMenu_ChooseBack();
@@ -2360,7 +2366,7 @@ int FUN_007d6140_Class::Controls_HasMouse()
 }
 
 namespace fnv_007d69d0 {
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d69d0
 // src: COMMUNITY 0x007d69d0
@@ -2368,8 +2374,8 @@ extern StartMenu* DAT_011daac0;
 // pdb params: aeResult, apSaveDataFile
 void StartMenu_SysUtilSaveCompleteCallback()
 {
-    if (DAT_011daac0)
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_SetFlag(0x800, 1);
+    if (StartMenu_pMe)
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_SetFlag(0x800, 1);
 }
 }  // namespace fnv_007d69d0
 
@@ -2386,7 +2392,7 @@ void* memset(void*, int, unsigned int);
 int _sprintf_s(char*, unsigned int, const char*, ...);
 void __cdecl FalloutAudio_SetMainMenuMusic(bool);
 extern TESGlobal* DAT_011c3f3c;
-extern bool DAT_011daacd;
+extern bool StartMenu_bRestartingGame; // src: XBOX_RETAIL_PDB 0x830734f5 (old: DAT_011daacd)
 struct StartMenu_Wrap : StartMenu
 {
     void StartMenu_SetFlag(StartMenu::Flag, bool);
@@ -2412,7 +2418,7 @@ void StartMenu_Wrap::StartMenu__EndCredits()
     }
     StartMenu_SetFlag(FLAG_FADE_IN, true);
     StartMenu_SetFlag(FLAG_SHOWING_CREDITS, false);
-    DAT_011daacd = true;
+    StartMenu_bRestartingGame = true;
     DAT_011c3f3c->SetValue(0.0f);
     LoadingMenu::UpdateLoadingScreenThread();
 }
@@ -2451,10 +2457,10 @@ struct SM7d6
     void StartMenu_SetFlag(int, int);
 };
 extern OSGlobals* g_osGlobals;
-extern StartMenu* DAT_011daac0;
-extern SettingString g_011d3138;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern SettingString sMenuDisplayFailSaveSettings; // src: XBOX_RETAIL_PDB 0x8301cae8 (old: g_011d3138)
 extern SettingString g_011d38b8;
-extern SettingString g_011d493c;
+extern SettingString sMustRestart; // src: XBOX_RETAIL_PDB 0x8301bc84 (old: g_011d493c)
 
 // @fnv 0x007d6d70
 // src: XBOX_PDB 0x007d6d70
@@ -2466,27 +2472,27 @@ void StartMenu_SaveSettings()
             ((TgtOps*)INIPrefSettingCollectionHelper::GetCollection())->GetPosition()))
     {
         reinterpret_cast<InputManagerStandIn*>(g_osGlobals->Main_GetControls())->Controls_SaveControls();
-        if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_RESTART_REQUIRED))
+        if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_RESTART_REQUIRED))
         {
-            StartMenuInterface::ShowButtonDialog(g_011d493c.GetString(), 0, 0, 0, 0, 0x12, 0.0f, 0.0f, g_011d38b8.GetString(),
+            StartMenuInterface::ShowButtonDialog(sMustRestart.GetString(), 0, 0, 0, 0, 0x12, 0.0f, 0.0f, g_011d38b8.GetString(),
                                         0);
-            ((SM7d6*)DAT_011daac0)->StartMenu_SetFlag(StartMenu::FLAG_RESTART_REQUIRED, 0);
+            ((SM7d6*)StartMenu_pMe)->StartMenu_SetFlag(StartMenu::FLAG_RESTART_REQUIRED, 0);
         }
     }
     else
     {
-        StartMenuInterface::ShowButtonDialog(g_011d3138.GetString(), 0, 0, 0, 0, 0x12, 0.0f, 0.0f, g_011d38b8.GetString(), 0);
+        StartMenuInterface::ShowButtonDialog(sMenuDisplayFailSaveSettings.GetString(), 0, 0, 0, 0, 0x12, 0.0f, 0.0f, g_011d38b8.GetString(), 0);
     }
 }
 }  // namespace fnv_007d6d70
 
-extern bool DAT_011a0294;
+extern bool LoadingMenu_bInitialLoad; // src: XBOX_RETAIL_PDB 0x83024ba0 (old: DAT_011a0294)
 
 // @fnv 0x007d6e60
 // src: XBOX_PDB 0x007d6e60
 bool __cdecl StartMenu_IsInitialLoading()
 {
-    return DAT_011a0294;
+    return LoadingMenu_bInitialLoad;
 }
 
 namespace fnv_007d7aa0 {
@@ -2803,7 +2809,7 @@ bool OSInputGlobalsStandIn::BindInputKey(int aiControl, int aiDevice, unsigned c
     return true;
 }
 
-struct FUN_007cf5c0_Class
+struct StartMenu_IdleTimer_View // src: XBOX_DEBUG_PDB 0x82ab80a8 (old: FUN_007cf5c0_Class)
 {
     int a;
     int b;
@@ -2812,7 +2818,7 @@ struct FUN_007cf5c0_Class
 
 // @fnv 0x007cf5c0
 // pdb: StartMenu::IdleTimer::Instance | StartMenu.obj | retail, call graph (shared callers), medium
-void FUN_007cf5c0_Class::Reset()
+void StartMenu_IdleTimer_View::Reset()
 {
     b = 0;
     a = 0;
@@ -2832,19 +2838,19 @@ struct SM7d6
 {
     void FadeTile(int, int, unsigned int, float);
 };
-__declspec(selectany) SM7d6* DAT_011daac0 = 0;
+__declspec(selectany) SM7d6* StartMenu_pMe = 0;
 
 // @fnv 0x007d0700
 // src: COMMUNITY 0x007d0700
 // pdb: StartMenu::ChooseSettings | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_ChooseSettings()
 {
-    if (DAT_011daac0 != 0)
+    if (StartMenu_pMe != 0)
     {
-        ((VObj*)((char*)DAT_011daac0 + 0xb4))->ListBox_StartMenu_Option_SetEnabled(1);
-        DAT_011daac0->FadeTile(1, 1, 0x80000000, -1.0f);
-        ((VObj*)((char*)DAT_011daac0 + 0xb4))->ListBox_StartMenu_Option_DeselectAll(1);
-        DAT_011daac0->FadeTile(5, 1, 0x80000000, -1.0f);
+        ((VObj*)((char*)StartMenu_pMe + 0xb4))->ListBox_StartMenu_Option_SetEnabled(1);
+        StartMenu_pMe->FadeTile(1, 1, 0x80000000, -1.0f);
+        ((VObj*)((char*)StartMenu_pMe + 0xb4))->ListBox_StartMenu_Option_DeselectAll(1);
+        StartMenu_pMe->FadeTile(5, 1, 0x80000000, -1.0f);
     }
 }
 }  // namespace fnv_007d0700
@@ -2859,7 +2865,7 @@ struct IMH
     void RenderMenu(int, int);
 };
 
-struct FUN_005b6cb0_Class
+struct Main_View9 // src: XBOX_DEBUG_PDB 0x827685e8 (old: FUN_005b6cb0_Class)
 {
     void kExitGameViaQQQRetnAddr(void);
 };
@@ -2877,7 +2883,7 @@ void MenuButton_ConfirmExitGame()
     reinterpret_cast<NiAVObject*>(((IMH*)p)->CombatController_GetCombatState()->GetModel_0056c7f0())->SetAppCulled(true);
     reinterpret_cast<NiAVObject*>(((IMH*)p)->GetNext()->GetModel_0056c7f0())->SetAppCulled(true);
     ((IMH*)p)->RenderMenu(0, 0);
-    ((FUN_005b6cb0_Class*)g_osGlobals)->kExitGameViaQQQRetnAddr();
+    ((Main_View9*)g_osGlobals)->kExitGameViaQQQRetnAddr();
 }
 }  // namespace fnv_007d0bf0
 
@@ -2898,19 +2904,19 @@ struct FUN_007d6030_shell
     bool IsKeyActive();
 };
 
-extern SM7d6* DAT_011daac0;
+extern SM7d6* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d0c50
 // src: COMMUNITY 0x007d0c50
 // pdb: StartMenu::ChooseActionMap | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_ChooseActionMap()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        ((MenuSI*)DAT_011daac0)->FadeTile(2, 0, 0x80000000, -1.0f);
-        DAT_011daac0->StartMenu_SetFlag(0x1000, 1);
-        if (!((FUN_007d6030_shell*)DAT_011daac0)->IsKeyActive())
-            DAT_011daac0->ProcessEntries_007d6160();
+        ((MenuSI*)StartMenu_pMe)->FadeTile(2, 0, 0x80000000, -1.0f);
+        StartMenu_pMe->StartMenu_SetFlag(0x1000, 1);
+        if (!((FUN_007d6030_shell*)StartMenu_pMe)->IsKeyActive())
+            StartMenu_pMe->ProcessEntries_007d6160();
     }
 }
 }  // namespace fnv_007d0c50
@@ -2926,18 +2932,18 @@ void VObj::ListBox_StartMenu_Option_SetEnabled(int)
 
 
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
-// If DAT_011daac0 is set, calls FUN_007d74f0(0) on the VObj at offset 0xb4 and then PopulateList(8) on DAT_011daac0.
+// If StartMenu_pMe is set, calls FUN_007d74f0(0) on the VObj at offset 0xb4 and then PopulateList(8) on StartMenu_pMe.
 // @fnv 0x007d0d40
 // src: COMMUNITY 0x007d0d40
 // pdb: StartMenu::ChooseGameplay | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_ChooseGameplay()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        (reinterpret_cast<VObj*>(reinterpret_cast<char*>(DAT_011daac0) + 0xb4))->ListBox_StartMenu_Option_SetEnabled(0);
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_PopulateOptionsListBox(8);
+        (reinterpret_cast<VObj*>(reinterpret_cast<char*>(StartMenu_pMe) + 0xb4))->ListBox_StartMenu_Option_SetEnabled(0);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_PopulateOptionsListBox(8);
     }
 }
 }  // namespace fnv_007d0d40
@@ -2959,7 +2965,7 @@ void HUDMainMenu_SetVisibilityFlag(int aFlags, int aSet)
 }
 
 // pdb: class BSContentPackage, size 0x138 (here 0x4), 2 members
-struct FUN_00b008d0_StandIn
+struct BSContentPackage // src: XBOX_DEBUG_PDB 0x83005648 (old: FUN_00b008d0_StandIn)
 {
     void* m_pUnk;
     void* BSContentPackage_DisplayName();
@@ -2968,23 +2974,23 @@ struct FUN_00b008d0_StandIn
 // @fnv 0x00b008d0
 // src: XBOX_PDB 0x00b008d0
 // pdb: BSContentPackage::DisplayName | BSContentPackage_Xenon.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
-void* FUN_00b008d0_StandIn::BSContentPackage_DisplayName()
+void* BSContentPackage::BSContentPackage_DisplayName()
 {
     return m_pUnk;
 }
 
-extern int DAT_01076ee0;
+extern int StartMenu_Option_vftable; // src: EXE 0x01076ee0 (old: DAT_01076ee0)
 
-struct FUN_007ce690_cls
+struct StartMenu_Option_View2 // src: XBOX_DEBUG_PDB 0x82ab6cd0 (old: FUN_007ce690_cls)
 {
     int* p;
     void InitPointer();
 };
 
 // @fnv 0x007ce690
-void FUN_007ce690_cls::InitPointer()
+void StartMenu_Option_View2::InitPointer()
 {
-    p = &DAT_01076ee0;
+    p = &StartMenu_Option_vftable;
 }
 
 struct FUN_007d1240_Class
@@ -3013,7 +3019,7 @@ void FUN_007d1320_Class::PlayerCharacter_SetKillCamMode(int value)
 
 unsigned int __cdecl gm_GetTickCount();
 
-struct FUN_007d5120_Class
+struct StartMenu_IdleTimer_View2 // src: XBOX_DEBUG_PDB 0x82abf398 (old: FUN_007d5120_Class)
 {
     unsigned int a;
     unsigned int b;
@@ -3023,7 +3029,7 @@ struct FUN_007d5120_Class
 // @fnv 0x007d5120
 // src: XBOX_PDB 0x007d5120
 // pdb: StartMenu::IdleTimer::Start | StartMenu.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
-void __thiscall FUN_007d5120_Class::StartMenu_IdleTimer_Start()
+void __thiscall StartMenu_IdleTimer_View2::StartMenu_IdleTimer_Start()
 {
     a = gm_GetTickCount();
     b = 0;
@@ -3052,20 +3058,20 @@ int* AdvanceCounter(int* piCounter)
 
 extern "C" void __cdecl _ref_008256d0();
 
-struct FUN_007d6e70_class
+struct ListBox_View181 // src: XBOX_DEBUG_PDB 0x82ac18d8 (confidence: medium) (old: FUN_007d6e70_class)
 {
     char pad[4];
     void __thiscall CallOnMemberAtOffset4();
 };
 
 // @fnv 0x007d6e70
-void __thiscall FUN_007d6e70_class::CallOnMemberAtOffset4()
+void __thiscall ListBox_View181::CallOnMemberAtOffset4()
 {
     ((void(__thiscall*)(void*))_ref_008256d0)((char*)this + 4);
 }
 
 struct WeatherEntry;
-struct FUN_007d74c0_class
+struct ListBox_View93 // src: XBOX_RETAIL_PDB 0x82591538 (old: FUN_007d74c0_class)
 {
     void ListBox_StartMenu_Option_Synchronize();
     void SortWeatherEntries(int (*apCompareFn)(WeatherEntry*, WeatherEntry*));
@@ -3074,35 +3080,35 @@ struct FUN_007d74c0_class
 // @fnv 0x007d74c0
 // pdb: ListBox<StartMenu::Option *>::Sort | StartMenu.obj | retail, vtable slot, high
 // pdb params: apCompareFn
-void FUN_007d74c0_class::SortWeatherEntries(int (*apCompareFn)(WeatherEntry*, WeatherEntry*))
+void ListBox_View93::SortWeatherEntries(int (*apCompareFn)(WeatherEntry*, WeatherEntry*))
 {
     ((StartMenuList<WeatherEntry*>*)((char*)this + 4))->Sort(apCompareFn);
     ListBox_StartMenu_Option_Synchronize();
 }
 
-struct FUN_007d9000_shell
+struct ListBox_View193 // src: XBOX_RETAIL_PDB 0x8258c9d0 (old: FUN_007d9000_shell)
 {
     void ApplySelectionAction(int a, int b);
 };
 
-struct FUN_007d8fe0_shell
+struct ListBox_View192 // src: XBOX_DEBUG_PDB 0x82ac65a0 (old: FUN_007d8fe0_shell)
 {
-    void ApplySelectionAction_Thunk(int a);
+    void Deselect(int a);
 };
 
 // @fnv 0x007d8fe0
-// src: GUESS 0x007d8fe0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82ac65a0
 // pdb: ListBox<StartMenu::Option *>::Deselect | StartMenu.obj | debug, object-file gap fill, medium
 // pdb params: apSelectItem
-void FUN_007d8fe0_shell::ApplySelectionAction_Thunk(int a)
+void ListBox_View192::Deselect(int a)
 {
-    ((FUN_007d9000_shell*)this)->ApplySelectionAction(a, 1);
+    ((ListBox_View193*)this)->ApplySelectionAction(a, 1);
 }
 
 namespace fnv_007d64a0 {
 extern "C" void __cdecl _Deallocate(void*);
 void __cdecl Initialize();
-struct FUN_007d64a0
+struct StartMenu_UserOption // src: XBOX_RETAIL_PDB 0x8258c590 (old: FUN_007d64a0)
 {
     void Initialize();
     void* DeleteThis(unsigned int flags);
@@ -3110,7 +3116,7 @@ struct FUN_007d64a0
 // Calls Initialize, frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x007d64a0
 // pdb: StartMenu::UserOption::`scalar deleting destructor' | StartMenu.obj | retail, vtable slot, high
-void* FUN_007d64a0::DeleteThis(unsigned int flags)
+void* StartMenu_UserOption::DeleteThis(unsigned int flags)
 {
     Initialize();
     if (flags & 1)
@@ -3123,7 +3129,7 @@ namespace fnv_007d6ff0 {
 // Tile.h does not yet declare the trait lookup at 0x00a00e90.
 struct StartMenuTileTraits : Tile
 {
-    void* FindTraitValue(int);
+    void* Tile_GetValueQ(int);
 };
 void* __cdecl operator new(unsigned int);
 
@@ -3140,12 +3146,12 @@ struct FUN_007242c0_shell
 {
     bool ListBox_unsigned_int_GetFlag(unsigned int);
 };
-struct FUN_007254d0_t
+struct ListBox_View10 // src: XBOX_RETAIL_PDB 0x824fe428 (old: FUN_007254d0_t)
 {
     void AccumulateTileHeight(Tile*);
 };
 
-struct FUN_007d74c0_class
+struct ListBox_View93 // src: XBOX_RETAIL_PDB 0x82591538 (old: FUN_007d74c0_class)
 {
     void ListBox_StartMenu_Option_Synchronize();
 };
@@ -3156,9 +3162,9 @@ struct FUN_007a62e0
     int c;
     FUN_007a62e0(Tile*, int*);
 };
-struct FUN_00a1ddb0_shell
+struct Menu_View6 // src: XBOX_RETAIL_PDB 0x827efb88 (old: FUN_00a1ddb0_shell)
 {
-    Tile* FUN_00a1ddb0(Tile*, const char*, Tile*);
+    Tile* Menu_RenderTemplate(Tile*, const char*, Tile*);
 };
 struct TGF
 {
@@ -3176,7 +3182,7 @@ int __cdecl GetTileValueID(const char*, int);
 extern double _gModifierZero;
 extern const char _kListBoxNumFiltered[];
 
-struct FUN_007d6ff0_shell
+struct ListBox_View92 // src: XBOX_RETAIL_PDB 0x825912c0 (old: FUN_007d6ff0_shell)
 {
     int pad0;
     int list[2];
@@ -3185,24 +3191,25 @@ struct FUN_007d6ff0_shell
     int pad14;
     const char* pcTemplate;
     unsigned short m_usPassCountLocal;
-    void* CreateListItem(int aAssociatedData, const char* apcItemString,
+    void* ListBox_AddItem(int aAssociatedData, const char* apcItemString,
                          int(__cdecl* apCompareFn)(DebrisData*, DebrisData*), const char* apcTemplateName);
     void ListBox_StartMenu_Option_SetTotalListHeight();
 };
 
 // @fnv 0x007d6ff0
+// src: XBOX_RETAIL_PDB 0x825912c0
 // pdb: ListBox<StartMenu::Option *>::AddItem | StartMenu.obj | retail, call graph (shared callers), high
 // pdb params: aAssociatedData, apcItemString, apCompareFn, apcTemplateName
 // pdb locals: pnew, pheight
-void* FUN_007d6ff0_shell::CreateListItem(int aAssociatedData, const char* apcItemString,
+void* ListBox_View92::ListBox_AddItem(int aAssociatedData, const char* apcItemString,
                                          int(__cdecl* apCompareFn)(DebrisData*, DebrisData*),
                                          const char* apcTemplateName)
 {
     Tile* pTile;
     if (pParent && (pcTemplate || apcTemplateName))
     {
-        pTile = ((FUN_00a1ddb0_shell*)pParent->GetMenu())
-                    ->FUN_00a1ddb0(pParent, apcTemplateName ? apcTemplateName : pcTemplate, 0);
+        pTile = ((Menu_View6*)pParent->GetMenu())
+                    ->Menu_RenderTemplate(pParent, apcTemplateName ? apcTemplateName : pcTemplate, 0);
         if (!pTile->GetValue(0xfaa))
             pTile->Set(0xfaa, -1);
         if (apcItemString)
@@ -3211,14 +3218,14 @@ void* FUN_007d6ff0_shell::CreateListItem(int aAssociatedData, const char* apcIte
         {
             ((AEList*)list)->Insert((DebrisData*)new FUN_007a62e0(pTile, &aAssociatedData), apCompareFn);
             if (((FUN_007242c0_shell*)this)->ListBox_unsigned_int_GetFlag(0))
-                ((FUN_007d74c0_class*)this)->ListBox_StartMenu_Option_Synchronize();
+                ((ListBox_View93*)this)->ListBox_StartMenu_Option_Synchronize();
         }
         else
         {
             ((SoundListView*)list)->AddTail((char*)new FUN_007a62e0(pTile, &aAssociatedData));
             if (((FUN_007242c0_shell*)this)->ListBox_unsigned_int_GetFlag(0))
             {
-                ((FUN_007254d0_t*)this)->AccumulateTileHeight(pTile);
+                ((ListBox_View10*)this)->AccumulateTileHeight(pTile);
                 ListBox_StartMenu_Option_SetTotalListHeight();
             }
             pTile->Set(0xfac, m_usPassCountLocal++);
@@ -3226,7 +3233,7 @@ void* FUN_007d6ff0_shell::CreateListItem(int aAssociatedData, const char* apcIte
         if (((VATSMenu*)this)->GetSelectedTargetIndex() == 1 &&
             ((TGF*)pParent)->GetFloat(GetTileValueID(_kListBoxNumFiltered, -1)) > _gModifierZero)
         {
-            P03Value* pheight = (P03Value*)static_cast<StartMenuTileTraits*>(pParent)->FindTraitValue(0xfb0);
+            P03Value* pheight = (P03Value*)static_cast<StartMenuTileTraits*>(pParent)->Tile_GetValueQ(0xfb0);
             pheight->RemoveFromReactions();
             pheight->Tile_Value_AddRefValueAction(0x7d0, pTile, 0xfb0);
             pheight->AppendFloatAction(0x7d3, ((TGF*)pParent)->GetFloat(GetTileValueID(_kListBoxNumFiltered, -1)));
@@ -3268,9 +3275,9 @@ struct TL
     Tile*& GetNext(void*&);
 };
 
-struct FUN_00a1d910_shell
+struct Menu_View4 // src: XBOX_RETAIL_PDB 0x827ee650 (old: FUN_00a1d910_shell)
 {
-    void FUN_00a1d910();
+    void Menu_StartFadeOut();
 };
 class Main
 {
@@ -3278,13 +3285,13 @@ class Main
     void RunFrame();
 };
 struct GlobalObject_0048f200;
-extern GlobalObject_0048f200 g_011dabd8;
+extern GlobalObject_0048f200 StartMenu_xHiddenTiles; // src: XBOX_RETAIL_PDB 0x83073538 (old: g_011dabd8)
 extern Main* g_osGlobals;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 FORenderedMenu* __cdecl Interface_GetCurrentRenderedMenu();
-void __cdecl SetDialogMenuActive(bool);
+void __cdecl Interface_SetDialogPause(bool);
 void __cdecl MessageMenu_SetPauseMenuMode(bool);
-void __cdecl Runtime_ReleaseStorage_007ce970(Tile*, TESObjectREFR*);
+void __cdecl StartMenu_DeleteOption(Tile*, TESObjectREFR*);
 
 // @fnv 0x007ce7a0
 // pdb: StartMenu::Close | StartMenu.obj | debug, call graph, high
@@ -3296,22 +3303,22 @@ void CloseStartMenu(bool abDeleteOnFade)
     if (PlayerCharacter::UpdatePlayerStatus() && Interface_GetCurrentRenderedMenu() &&
         Interface_GetCurrentRenderedMenu() == StartMenuInterface::GetPipboyManagerInstance())
         static_cast<StartMenuPipboyClose*>(StartMenuInterface::GetPipboyManagerInstance())->FOPipboyManager_ResetColors();
-    if (!DAT_011daac0 || DAT_011daac0->IsStartMenuActive())
+    if (!StartMenu_pMe || StartMenu_pMe->IsStartMenuActive())
         return;
     if (StartMenuInterface::IsInDialog())
-        SetDialogMenuActive(false);
-    if (!DAT_011daac0->IsFlagSet(StartMenu::FLAG_FORCE_RELOAD))
+        Interface_SetDialogPause(false);
+    if (!StartMenu_pMe->IsFlagSet(StartMenu::FLAG_FORCE_RELOAD))
     {
-        if (DAT_011daac0->IsFlagSet(StartMenu::FLAG_ACTION_MAPPING))
-            ((ListBoxQ*)&DAT_011daac0->m_kDownloadOptions)->Traverse(Runtime_ReleaseStorage_007ce970, 0, 0x7fffffff);
+        if (StartMenu_pMe->IsFlagSet(StartMenu::FLAG_ACTION_MAPPING))
+            ((ListBoxQ*)&StartMenu_pMe->m_kDownloadOptions)->Traverse(StartMenu_DeleteOption, 0, 0x7fffffff);
         if (PlayerCharacter::UpdatePlayerStatus())
             MessageMenu_SetPauseMenuMode(false);
-        piter = (void*)(unsigned int)*(Flt*)&g_011dabd8;
+        piter = (void*)(unsigned int)*(Flt*)&StartMenu_xHiddenTiles;
         while (piter)
-            ((Tile*)((TL*)&g_011dabd8)->GetNext(piter))->Set(4003, 1);
-        ((Tile*)DAT_011daac0->pMenu)->Set(6002, abDeleteOnFade);
-        ((FUN_00a1d910_shell*)DAT_011daac0)->FUN_00a1d910();
-        DAT_011daac0 = 0;
+            ((Tile*)((TL*)&StartMenu_xHiddenTiles)->GetNext(piter))->Set(4003, 1);
+        ((Tile*)StartMenu_pMe->pMenu)->Set(6002, abDeleteOnFade);
+        ((Menu_View4*)StartMenu_pMe)->Menu_StartFadeOut();
+        StartMenu_pMe = 0;
     }
     if (StartMenuInterface::IsPipboyMenuOpen())
         g_osGlobals->RunFrame();
@@ -3335,17 +3342,17 @@ class StartMenuUserOptionFields
 // 0x007d1b30 is a free gamma-query thunk; it never receives a StartMenu.
 float __cdecl ReadMenuGamma();
 void __cdecl Renderer_SetGamma(float afValue);
-extern Setting g_011dab98;
-extern Setting g_011dab60;
-extern StartMenu* DAT_011daac0;
+extern Setting fGammaMin; // src: XBOX_RETAIL_PDB 0x8302554c (old: g_011dab98)
+extern Setting fGammaMax; // src: XBOX_RETAIL_PDB 0x83025558 (old: g_011dab60)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 // @fnv 0x007d19c0
 // src: COMMUNITY 0x007d19c0
 void __cdecl SettingsMenu_Brightness(StartMenu::UserOption* apOption)
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        float fMinimum = *g_011dab98.Float();
-        float fScaledValue = *g_011dab60.Float();
+        float fMinimum = *fGammaMin.Float();
+        float fScaledValue = *fGammaMax.Float();
         float fRatio = ((StartMenuUserOptionFields*)apOption)->iValue /
                        (float)(((StartMenuUserOptionFields*)apOption)->ItemUpdateArray - 1);
         Renderer_SetGamma((fScaledValue - fMinimum) * fRatio + fMinimum);
@@ -3353,10 +3360,10 @@ void __cdecl SettingsMenu_Brightness(StartMenu::UserOption* apOption)
     else
     {
         float fNormalizedPosition =
-            (ReadMenuGamma() - *g_011dab98.Float()) / (*g_011dab60.Float() - *g_011dab98.Float());
+            (ReadMenuGamma() - *fGammaMin.Float()) / (*fGammaMax.Float() - *fGammaMin.Float());
         ((StartMenuUserOptionFields*)apOption)->iValue = (int)InventoryStackRecord::RoundToNearestStep(
             (((StartMenuUserOptionFields*)apOption)->ItemUpdateArray - 1) * fNormalizedPosition, 1.0f);
-        fNormalizedPosition = (1.0f - *g_011dab98.Float()) / (*g_011dab60.Float() - *g_011dab98.Float());
+        fNormalizedPosition = (1.0f - *fGammaMin.Float()) / (*fGammaMax.Float() - *fGammaMin.Float());
         ((StartMenuUserOptionFields*)apOption)->iSelected = (int)InventoryStackRecord::RoundToNearestStep(
             (((StartMenuUserOptionFields*)apOption)->ItemUpdateArray - 1) * fNormalizedPosition, 1.0f);
     }
@@ -3384,14 +3391,14 @@ extern Setting DAT_011c7568;
 
 extern float DAT_011f944c;
 extern float DAT_011f9450;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 // @fnv 0x007d20f0
 // src: COMMUNITY 0x007d20f0
 void __cdecl SettingsMenu_ShadowFade(StartMenu::UserOption* apOption)
 {
     float fLow = *g_011c7294.Float();
     float fHigh = *g_011c71b8.Float();
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float fRatio =
             ((UserOptionView_007d20f0*)apOption)->iValue / (float)(((UserOptionView_007d20f0*)apOption)->ItemUpdateArray - 1);
@@ -3438,14 +3445,14 @@ extern GammaSettingFloat DAT_011c7568;
 
 extern float DAT_011f944c;
 extern float DAT_011f9450;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 // @fnv 0x007d2250
 // src: COMMUNITY 0x007d2250
 void __cdecl SettingsMenu_LightFade(StartMenu::UserOption* apOption)
 {
     float fLow = *g_011c7294.Float();
     float fHigh = *g_011c71b8.Float();
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float fRatio = ((GammaOptionFields*)apOption)->iValue / (float)(((GammaOptionFields*)apOption)->ItemUpdateArray - 1);
         float fGamma = (fHigh - fLow) * fRatio + fLow;
@@ -3477,47 +3484,47 @@ class UserOptionView_007d23b0
     int iType;
     unsigned int ItemUpdateArray;
 };
-class SettingFloat_007d23b0
+class Setting_View61 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: SettingFloat_007d23b0)
 {
   public:
     float* Float();
 };
-extern SettingFloat_007d23b0 g_011c7440;
-extern SettingFloat_007d23b0 g_011c71d0;
-extern SettingFloat_007d23b0 g_011c7494;
-extern SettingFloat_007d23b0 g_011c7634;
-extern SettingFloat_007d23b0 DAT_011c7598;
+extern Setting_View61 Renderer_fSpecularLODMinStartFade; // src: XBOX_RETAIL_PDB 0x82fff760 (old: g_011c7440)
+extern Setting_View61 Renderer_fSpecularLODMaxStartFade; // src: XBOX_RETAIL_PDB 0x82fff76c (old: g_011c71d0)
+extern Setting_View61 Renderer_fSpecularLODDefaultStartFade; // src: XBOX_RETAIL_PDB 0x82fff73c (old: g_011c7494)
+extern Setting_View61 Renderer_fSpecularLODRange; // src: XBOX_RETAIL_PDB 0x82fff754 (old: g_011c7634)
+extern Setting_View61 DAT_011c7598;
 
 extern float DAT_011f9454;
-extern float DAT_011f9458;
-extern StartMenu* DAT_011daac0;
+extern float BSShaderManager_fSpecularLODEnd; // src: XBOX_RETAIL_PDB 0x83092210 (confidence: medium) (old: DAT_011f9458)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 // @fnv 0x007d23b0
 // src: COMMUNITY 0x007d23b0
 void __cdecl SettingsMenu_SpecularityFade(UserOptionView_007d23b0* apOption)
 {
-    float fLow = *g_011c7440.Float();
-    float fHigh = *g_011c71d0.Float();
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
+    float fLow = *Renderer_fSpecularLODMinStartFade.Float();
+    float fHigh = *Renderer_fSpecularLODMaxStartFade.Float();
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
         float fRatio = apOption->iValue / (float)(apOption->ItemUpdateArray - 1);
         float fGamma = (fHigh - fLow) * fRatio + fLow;
         *DAT_011c7598.Float() = fGamma;
         DAT_011f9454 = fGamma;
-        DAT_011f9458 = fGamma + *g_011c7634.Float();
+        BSShaderManager_fSpecularLODEnd = fGamma + *Renderer_fSpecularLODRange.Float();
     }
     else
     {
         float fNormalizedPosition = (*DAT_011c7598.Float() - fLow) / (fHigh - fLow);
         apOption->iValue =
             (int)InventoryStackRecord::RoundToNearestStep((apOption->ItemUpdateArray - 1) * fNormalizedPosition, 1.0f);
-        fNormalizedPosition = (*g_011c7494.Float() - fLow) / (fHigh - fLow);
+        fNormalizedPosition = (*Renderer_fSpecularLODDefaultStartFade.Float() - fLow) / (fHigh - fLow);
         apOption->iSelected =
             (int)InventoryStackRecord::RoundToNearestStep((apOption->ItemUpdateArray - 1) * fNormalizedPosition, 1.0f);
     }
 }
 
 
-struct PC_r7d32b0
+struct PlayerCharacter_View12 // src: XBOX_DEBUG_PDB 0x82a923d8 (confidence: medium) (old: PC_r7d32b0)
 {
     void PlayerCharacter_SetDisableFastTravelResetsOnCellChange(bool abFlag);
     void PlayerCharacter_SetHasScriptNotDisabledFastTravel(bool abFlag);
@@ -3528,18 +3535,18 @@ struct PC7d;
 extern PC7d* g_thePlayer;
 void __cdecl StartMenu_ChooseBack();
 BGSSaveLoadUI_startmenu* __cdecl XGamerProfile_Instance();
-struct MenuSetting_r7d32b0
+struct Setting_View44 // src: XBOX_DEBUG_PDB 0x824a60c0 (old: MenuSetting_r7d32b0)
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 struct SettingString
 {
     char* GetString();
 };
-extern MenuSetting_r7d32b0 g_011dac00;
-extern SettingString g_011d4f78;
-extern bool DAT_011d8907;
-extern LoadingMenu* DAT_011da0c0;
+extern Setting_View44 sCharGenQuest; // src: XBOX_RETAIL_PDB 0x83025540 (old: g_011dac00)
+extern SettingString sDefaultPlayerName; // src: XBOX_RETAIL_PDB 0x8301bf30 (old: g_011d4f78)
+extern bool Interface_bIsLoadingNewGame; // src: XBOX_RETAIL_PDB 0x83071763 (old: DAT_011d8907)
+extern LoadingMenu* LoadingMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072c70 (old: DAT_011da0c0)
 class Interface_r7d32b0
 {
   public:
@@ -3570,14 +3577,14 @@ void __cdecl StartMenu_ConfirmNewGame()
 {
     TESQuest* pcharGenQuest;
     char* pstopString;
-    unsigned int icharGenQuest = FUN_00ec8d08(g_011dac00.FUN_00403df0(), &pstopString, 16);
+    unsigned int icharGenQuest = FUN_00ec8d08(sCharGenQuest.Setting_String_2(), &pstopString, 16);
     TESForm* pform = TESForm::GetFormByID(icharGenQuest);
     TESNPC* pplayerBase;
     pcharGenQuest = 0;
     if (g_thePlayer)
     {
-        ((PC_r7d32b0*)g_thePlayer)->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(false);
-        ((PC_r7d32b0*)g_thePlayer)->PlayerCharacter_SetHasScriptNotDisabledFastTravel(true);
+        ((PlayerCharacter_View12*)g_thePlayer)->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(false);
+        ((PlayerCharacter_View12*)g_thePlayer)->PlayerCharacter_SetHasScriptNotDisabledFastTravel(true);
     }
     if (pform && pform->GetFormType() == 0x47)
         pcharGenQuest = dynamic_cast<TESQuest*>(pform);
@@ -3585,12 +3592,12 @@ void __cdecl StartMenu_ConfirmNewGame()
     {
         CloseStartMenu(0);
         nullsub_330();
-        DAT_011d8907 = true;
-        ((PC_r7d32b0*)g_thePlayer)->SetAllow(false);
-        pplayerBase = dynamic_cast<TESNPC*>(((PC_r7d32b0*)g_thePlayer)->GetNext());
-        ((TESFullName*)((char*)pplayerBase + 0xd0))->SetFullName(g_011d4f78.GetString());
+        Interface_bIsLoadingNewGame = true;
+        ((PlayerCharacter_View12*)g_thePlayer)->SetAllow(false);
+        pplayerBase = dynamic_cast<TESNPC*>(((PlayerCharacter_View12*)g_thePlayer)->GetNext());
+        ((TESFullName*)((char*)pplayerBase + 0xd0))->SetFullName(sDefaultPlayerName.GetString());
         pcharGenQuest->SetEnabled(true);
-        DAT_011da0c0->m_pTiles[11]->Set(0xfa3, 1);
+        LoadingMenu_pMe->m_pTiles[11]->Set(0xfa3, 1);
         LoadingMenu_FlagReset(true);
         Interface_r7d32b0::PrintDebugMessage();
         FalloutAudio_SetMainMenuMusic(false);
@@ -3606,24 +3613,24 @@ void __cdecl StartMenu_ConfirmNewGame()
     }
     else
     {
-        Warning("QUESTS: Unable to find character generation quest \x27%s\x27.", g_011dac00.FUN_00403df0());
+        Warning("QUESTS: Unable to find character generation quest \x27%s\x27.", sCharGenQuest.Setting_String_2());
         StartMenu_ChooseBack();
     }
 }
 
-struct FUN_007ce620
+struct StartMenu_Option_View // src: XBOX_DEBUG_PDB 0x82ab6c38 (old: FUN_007ce620)
 {
-    FUN_007ce620(const char* apName, int aiUnused, int aiID);
-    virtual ~FUN_007ce620();
+    StartMenu_Option_View(const char* apName, int aiUnused, int aiID);
+    virtual ~StartMenu_Option_View();
     const char* pName;
     int m_uiSoundID;
     int iFlags;
     const char* pTemplateName;
 };
-struct FUN_007d6350 : FUN_007ce620
+struct StartMenu_UserOption_View : StartMenu_Option_View // src: EXE 0x0107704c (old: FUN_007d6350)
 {
-    FUN_007d6350(const char* apName, void* apCallback, int aiID, int aiType, unsigned int auiCount, int aiDefault, ...);
-    virtual ~FUN_007d6350();
+    StartMenu_UserOption_View(const char* apName, void* apCallback, int aiID, int aiType, unsigned int auiCount, int aiDefault, ...);
+    virtual ~StartMenu_UserOption_View();
     int iValue;
     int iSelected;
     int iType;
@@ -3634,11 +3641,12 @@ struct FUN_007d6350 : FUN_007ce620
 };
 // Constructs a list-box entry: stores type, count, default and callback, then allocates and fills pValues for toggle types or clears it for meter types.
 // @fnv 0x007d6350
+// src: XBOX_RETAIL_PDB 0x8258b5e8
 // pdb: StartMenu::UserOption::UserOption | StartMenu.obj | retail, unique string literal, high
 // pdb params: apDisplayText, apCallBack, aiModes, aeType, aiNumSettings, aiArrowSpacing, pargs
-FUN_007d6350::FUN_007d6350(const char* apName, void* apCallback, int aiID, int aiType, unsigned int auiCount,
+StartMenu_UserOption_View::StartMenu_UserOption_View(const char* apName, void* apCallback, int aiID, int aiType, unsigned int auiCount,
                            int aiDefault, ...)
-    : FUN_007ce620(apName, 0, aiID)
+    : StartMenu_Option_View(apName, 0, aiID)
 {
     iValue = 0;
     iSelected = 0;
@@ -3670,26 +3678,27 @@ namespace fnv_007d67b0 {
 int __cdecl GetTileValueID(const char* apName, int aiIndex);
 struct InventoryMenuSetting
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern InventoryMenuSetting g_011d3f10;
-extern InventoryMenuSetting g_011d4e1c;
+extern InventoryMenuSetting sAutosaveAbbrev; // src: XBOX_RETAIL_PDB 0x8301bf90 (old: g_011d3f10)
+extern InventoryMenuSetting sQuicksaveAbbrev; // src: XBOX_RETAIL_PDB 0x8301bf9c (old: g_011d4e1c)
 extern InventoryMenuSetting g_011d4e04;
-extern InventoryMenuSetting g_011d46e4;
+extern InventoryMenuSetting sSaveGameCorrupt; // src: XBOX_RETAIL_PDB 0x8301cb78 (old: g_011d46e4)
 // @fnv 0x007d67b0
+// src: XBOX_RETAIL_PDB 0x8258e220
 // pdb: StartMenu::InitializeSaveLoadListItem | StartMenu.obj | retail, string-set bridge, high
 // pdb params: apTile, apSaveGame
 // pdb locals: strtmp
-void __cdecl InitSaveLoadTile(void* apTile, BGSSaveLoadFileEntry* apSaveGame)
+void __cdecl StartMenu_InitializeSaveLoadListItem(void* apTile, BGSSaveLoadFileEntry* apSaveGame)
 {
     if (apTile && apSaveGame && !static_cast<Tile*>(apTile)->ContainsTrait(GetTileValueID("_initialized", -1)))
     {
-        if (IsLegacyAutosaveFileName(apSaveGame))
-            static_cast<Tile*>(apTile)->Set(0x1004, g_011d3f10.FUN_00403df0(), true);
+        if (BGSSaveLoadFileEntry_IsAutosave(apSaveGame))
+            static_cast<Tile*>(apTile)->Set(0x1004, sAutosaveAbbrev.Setting_String_2(), true);
         else if (BGSSaveLoadFileEntry_IsQuicksave(apSaveGame))
-            static_cast<Tile*>(apTile)->Set(0x1004, g_011d4e1c.FUN_00403df0(), true);
+            static_cast<Tile*>(apTile)->Set(0x1004, sQuicksaveAbbrev.Setting_String_2(), true);
         else if (apSaveGame->IsAutoSave())
-            static_cast<Tile*>(apTile)->Set(0x1004, g_011d4e04.FUN_00403df0(), true);
+            static_cast<Tile*>(apTile)->Set(0x1004, g_011d4e04.Setting_String_2(), true);
         else
         {
             BSStringT<char> strName;
@@ -3698,7 +3707,7 @@ void __cdecl InitSaveLoadTile(void* apTile, BGSSaveLoadFileEntry* apSaveGame)
         }
         static_cast<Tile*>(apTile)->Set(0x1005,
                     apSaveGame->IsCorrupt()
-                        ? g_011d46e4.FUN_00403df0()
+                        ? sSaveGameCorrupt.Setting_String_2()
                         : reinterpret_cast<const char*>(::BGSSaveLoadFileEntry_GetLocation(apSaveGame)),
                     true);
         static_cast<Tile*>(apTile)->Set(GetTileValueID("_initialized", -1), 1);
@@ -3716,7 +3725,7 @@ struct SystemColorManager
 {
     SystemColor* Find(int);
 };
-struct FUN_007190a0_shell : SystemColorManager
+struct SystemColorManager_View8 : SystemColorManager // src: XBOX_RETAIL_PDB 0x824eedc0 (old: FUN_007190a0_shell)
 {
     void* SystemColorManager_GetColor(int);
 };
@@ -3726,7 +3735,7 @@ struct FUN_007190a0_shell : SystemColorManager
 // pdb: SystemColorManager::GetColor | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb params: aiID
 // pdb locals: pcolor
-void* FUN_007190a0_shell::SystemColorManager_GetColor(int aiColorId)
+void* SystemColorManager_View8::SystemColorManager_GetColor(int aiColorId)
 {
     SystemColor* c = Find(aiColorId);
     return c ? c->v1() : 0;
@@ -3740,7 +3749,7 @@ struct GlobalObject_0040c150
 {
     const char* GetMenuTitle();
 };
-extern GlobalObject_0040c150 g_011d2be0;
+extern GlobalObject_0040c150 sConfirmContinue; // src: XBOX_RETAIL_PDB 0x8301bec4 (old: g_011d2be0)
 
 struct S7d8
 {
@@ -3751,7 +3760,7 @@ struct SM7d6
     Tile* GetTile();
     S7d8* GetS7d8();
 };
-extern SM7d6* DAT_011daac0;
+extern SM7d6* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d0440
 // src: XBOX_PDB 0x007d0440
@@ -3760,8 +3769,8 @@ void StartMenu_ChooseContinue_OOS_Callback()
 {
     if (StartMenu_MainMenuIsActive())
     {
-        (*(Tile**)((char*)DAT_011daac0 + 0x48))->Set(0xfc4, g_011d2be0.GetMenuTitle(), true);
-        ((S7d8*)DAT_011daac0)->StartMenu_PopulateConfirmationListBox((void*)0x100, 0);
+        (*(Tile**)((char*)StartMenu_pMe + 0x48))->Set(0xfc4, sConfirmContinue.GetMenuTitle(), true);
+        ((S7d8*)StartMenu_pMe)->StartMenu_PopulateConfirmationListBox((void*)0x100, 0);
     }
     else
     {
@@ -3791,25 +3800,25 @@ struct GlobalObject_0040c150
 {
     const char* GetMenuTitle();
 };
-extern GlobalObject_0040c150 g_011d3984;
+extern GlobalObject_0040c150 sConfirmQuit; // src: XBOX_RETAIL_PDB 0x8301beac (old: g_011d3984)
 struct S7d8
 {
     void StartMenu_PopulateConfirmationListBox(void*, unsigned char);
 };
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 // @fnv 0x007d0a10
 // src: XBOX_PDB 0x007d0a10
 // pdb: StartMenu::ChooseQuit | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_ChooseQuit()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        DAT_011daac0->m_pTiles[8]->Set(0xfc4, g_011d3984.GetMenuTitle(), true);
+        StartMenu_pMe->m_pTiles[8]->Set(0xfc4, sConfirmQuit.GetMenuTitle(), true);
         if (PlayerCharacter::UpdatePlayerStatus())
-            ((S7d8*)DAT_011daac0)->StartMenu_PopulateConfirmationListBox((void*)0x2000, 3);
+            ((S7d8*)StartMenu_pMe)->StartMenu_PopulateConfirmationListBox((void*)0x2000, 3);
         else
-            ((S7d8*)DAT_011daac0)->StartMenu_PopulateConfirmationListBox((void*)0x1000, 1);
+            ((S7d8*)StartMenu_pMe)->StartMenu_PopulateConfirmationListBox((void*)0x1000, 1);
     }
 }
 }  // namespace fnv_007d0a10
@@ -3821,19 +3830,19 @@ struct VObj
     void ListBox_StartMenu_Option_SetEnabled(int);
 };
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
-// If DAT_011daac0 is set, sets tile slot 20 to 0xfa3/1, calls FUN_007d74f0(0) on the object at offset 0xb4, and calls PopulateList(0x10).
+// If StartMenu_pMe is set, sets tile slot 20 to 0xfa3/1, calls FUN_007d74f0(0) on the object at offset 0xb4, and calls PopulateList(0x10).
 // @fnv 0x007d0d70
 // src: COMMUNITY 0x007d0d70
 // pdb: StartMenu::ChooseDisplay | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_ChooseDisplay()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        DAT_011daac0->m_pTiles[10]->Set(0xfa3, 1);
-        ((VObj*)((char*)DAT_011daac0 + 0xb4))->ListBox_StartMenu_Option_SetEnabled(0);
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_PopulateOptionsListBox(0x10);
+        StartMenu_pMe->m_pTiles[10]->Set(0xfa3, 1);
+        ((VObj*)((char*)StartMenu_pMe + 0xb4))->ListBox_StartMenu_Option_SetEnabled(0);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_PopulateOptionsListBox(0x10);
     }
 }
 }  // namespace fnv_007d0d70
@@ -3844,18 +3853,18 @@ struct VObj
 {
     void ListBox_StartMenu_Option_SetEnabled(int);
 };
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 
 // @fnv 0x007d0df0
 // src: COMMUNITY 0x007d0df0
 // pdb: StartMenu::ChooseControls | StartMenu.obj | retail, upstream name already matches, high
 void StartMenu_ChooseControls()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        ((VObj*)((char*)DAT_011daac0 + 0xb4))->ListBox_StartMenu_Option_SetEnabled(0);
-        DAT_011daac0->m_pTiles[15]->Set(0x1004, 0);
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_PopulateOptionsListBox(0x40);
+        ((VObj*)((char*)StartMenu_pMe + 0xb4))->ListBox_StartMenu_Option_SetEnabled(0);
+        StartMenu_pMe->m_pTiles[15]->Set(0x1004, 0);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_PopulateOptionsListBox(0x40);
     }
 }
 }  // namespace fnv_007d0df0
@@ -3954,10 +3963,10 @@ class DispatchTarget
     virtual void vf008(int a1);
 };
 
-class FUN_00719120_cls
+class SystemColorManager_View5 // src: XBOX_RETAIL_PDB 0x8220bde0 (old: FUN_00719120_cls)
 {
   public:
-    DispatchTarget* FUN_00718fb0(int aiID);
+    DispatchTarget* SystemColorManager_Find(int aiID);
     bool DispatchToTarget(int a1, int a2);
 };
 
@@ -3966,9 +3975,9 @@ class FUN_00719120_cls
 // pdb: SystemColorManager::SetColor | InterfaceManager.obj | debug, object-file run extension, low
 // pdb params: aiID, aiColor
 // pdb locals: pcolor
-bool FUN_00719120_cls::DispatchToTarget(int a1, int a2)
+bool SystemColorManager_View5::DispatchToTarget(int a1, int a2)
 {
-    DispatchTarget* p = FUN_00718fb0(a1);
+    DispatchTarget* p = SystemColorManager_Find(a1);
     if (p != 0)
     {
         p->vf008(a2);
@@ -3980,26 +3989,27 @@ bool FUN_00719120_cls::DispatchToTarget(int a1, int a2)
     }
 }
 
-struct FUN_007d6eb0
+struct ListBox_View182 // src: XBOX_DEBUG_PDB 0x82ac1c18 (old: FUN_007d6eb0)
 {
-    FUN_007d6eb0();
+    ListBox_View182();
     virtual void v0();
 };
 
-FUN_007d6eb0::FUN_007d6eb0()
+ListBox_View182::ListBox_View182()
 {}
 
-void FUN_007d6eb0::v0()
+void ListBox_View182::v0()
 {}
 
-struct FUN_007cb540 : public FUN_007d6eb0
+struct StartMenu_OptionListBox : public ListBox_View182 // src: EXE 0x01076d68 (old: FUN_007cb540)
 {
-    FUN_007cb540();
+    StartMenu_OptionListBox();
 };
 
 // @fnv 0x007cb540
+// src: XBOX_DEBUG_PDB 0x82ab4218
 // pdb: StartMenu::OptionListBox::OptionListBox | StartMenu.obj | debug, call graph, medium
-FUN_007cb540::FUN_007cb540() : FUN_007d6eb0()
+StartMenu_OptionListBox::StartMenu_OptionListBox() : ListBox_View182()
 {}
 
 struct ConfigEntry
@@ -4022,7 +4032,7 @@ extern char DAT_011a0960;
 extern char DAT_011a0980;
 
 ConfigEntry* FUN_00ec43fb(int a1, int a2, void* a3, void* a4, int a5);
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 struct SMCall
 {
     void StartMenu_DisplayOption(void* a1, void* a2);
@@ -4031,10 +4041,11 @@ struct SMCall
 
 // Looks up a ConfigEntry for a1; if its m_14 differs from m_18, syncs m_14 to m_18, calls FUN_007d4ce0, and runs m_2c if set.
 // @fnv 0x007cfdc0
+// src: XBOX_RETAIL_PDB 0x8258dea8
 // pdb: StartMenu::OnDLCContentCounts | StartMenu.obj | retail, object-file run extension, low
 // pdb params: NewOffers, TotalOffers, param
 // pdb locals: pnew
-void ApplyConfigEntry(void* a0, int a1)
+void StartMenu_ResetToDefaults(void* a0, int a1)
 {
     ConfigEntry* entry = FUN_00ec43fb(a1, 0, &DAT_011a0960, &DAT_011a0980, 0);
     if (entry != 0)
@@ -4042,11 +4053,11 @@ void ApplyConfigEntry(void* a0, int a1)
         if (entry->m_14 != entry->m_18)
         {
             entry->m_14 = entry->m_18;
-            reinterpret_cast<SMCall*>(DAT_011daac0)->StartMenu_DisplayOption(entry, a0);
+            reinterpret_cast<SMCall*>(StartMenu_pMe)->StartMenu_DisplayOption(entry, a0);
             if (entry->m_2c != 0)
             {
                 entry->m_2c(entry);
-                reinterpret_cast<SMCall*>(DAT_011daac0)->StartMenu_SetFlag(2, 1);
+                reinterpret_cast<SMCall*>(StartMenu_pMe)->StartMenu_SetFlag(2, 1);
             }
         }
     }
@@ -4054,14 +4065,14 @@ void ApplyConfigEntry(void* a0, int a1)
 
 struct MenuSetting
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern MenuSetting* DAT_011d51d0[];
+extern MenuSetting* psUserActions[]; // src: XBOX_RETAIL_PDB 0x8306d188 (old: DAT_011d51d0)
 extern MenuSetting* DAT_011d5730[];
 extern char DAT_01076e94[];
 void FUN_007dc0a0(int*);
 bool Controls_Remappable(int);
-void Tile_UpdateActionMappingTiles();
+void StartMenu_ChooseUserAction();
 void UpdateBindingText();
 bool InterfaceManager_Has360Controller();
 struct MenuItem
@@ -4073,9 +4084,9 @@ struct MenuItem
 };
 struct MenuTile
 {
-    void FUN_00707e10(const char*);
-    void Tile_Set_00a01350(int, const char*, bool);
-    void FUN_00700320(int, int);
+    void Tile_SetName_2(const char*);
+    void Tile_Set_4(int, const char*, bool);
+    void Tile_Set_2(int, int);
 };
 // Exe 0x007d01b0: unit-local MenuList view; declarations and layout are preserved.
 
@@ -4099,16 +4110,16 @@ void KeyBindingListBuilder::StartMenu_PopulateControlsListBox()
                            i == 16 || i == 27)) ||
             (unk1c8 != 3 && Controls_Remappable(i)))
         {
-            MenuItem* entry = new MenuItem(DAT_011d51d0[i]->FUN_00403df0(), Tile_UpdateActionMappingTiles, i);
+            MenuItem* entry = new MenuItem(psUserActions[i]->Setting_String_2(), StartMenu_ChooseUserAction, i);
             MenuTile* item = reinterpret_cast<MenuTile*>(m_kDownloadOptions.AddItem(reinterpret_cast<StartMenu::Option*>(entry), entry->name, 0, DAT_01076e94));
-            item->FUN_00707e10(DAT_011d51d0[i]->FUN_00403df0());
+            item->Tile_SetName_2(psUserActions[i]->Setting_String_2());
         }
     }
     m_kDownloadOptions.Traverse(reinterpret_cast<void (*)(Tile*, StartMenu::Option*)>(&UpdateBindingText), 0, 0x7fffffff);
     if (!InterfaceManager_Has360Controller())
     {
-        reinterpret_cast<MenuTile*>(m_pTiles[16])->Tile_Set_00a01350(0xfc4, DAT_011d5730[unk1c8]->FUN_00403df0(), true);
-        reinterpret_cast<MenuTile*>(m_pTiles[16])->FUN_00700320(0xfa3, 1);
+        reinterpret_cast<MenuTile*>(m_pTiles[16])->Tile_Set_4(0xfc4, DAT_011d5730[unk1c8]->Setting_String_2(), true);
+        reinterpret_cast<MenuTile*>(m_pTiles[16])->Tile_Set_2(0xfa3, 1);
     }
 }
 
@@ -5032,7 +5043,7 @@ bool C7D1360Actor::PlayerCharacter_IsInSlowMo()
     return m_fValue > gModifierZero;
 }
 
-struct FUN_007d1400_Class
+struct PlayerCharacter_View26 // src: XBOX_RETAIL_PDB 0x826c1e40 (old: FUN_007d1400_Class)
 {
     void __thiscall PlayerCharacter_SetHardcore(int, int);
     void __thiscall PlayerCharacter_SetHardcore_(int);
@@ -5041,7 +5052,7 @@ struct FUN_007d1400_Class
 // Calls FUN_00969e90 with the given argument and 0 when the argument is 0 or 1.
 // @fnv 0x007d1400
 // src: COMMUNITY 0x007d1400
-void FUN_007d1400_Class::PlayerCharacter_SetHardcore_(int arg)
+void PlayerCharacter_View26::PlayerCharacter_SetHardcore_(int arg)
 {
     if (arg == 1)
     {
@@ -5053,7 +5064,7 @@ void FUN_007d1400_Class::PlayerCharacter_SetHardcore_(int arg)
     }
 }
 
-class FUN_007d5eb0_cls
+class StartMenu_IdleTimer // src: XBOX_DEBUG_PDB 0x82abfd38 (confidence: medium) (old: FUN_007d5eb0_cls)
 {
   public:
     int m_00;
@@ -5069,7 +5080,7 @@ int Cmd_GetSessionTime_Execute();
 // @fnv 0x007d5eb0
 // src: GUESS 0x007d5eb0 (confidence: medium)
 // pdb: StartMenu::IdleTimer::GetElapsedTime | StartMenu.obj | debug, call graph, medium
-int FUN_007d5eb0_cls::GetElapsedSessionTime()
+int StartMenu_IdleTimer::GetElapsedSessionTime()
 {
     return Check1() ? (Check2() ? m_04 - m_00 : Cmd_GetSessionTime_Execute() - m_00) : 0;
 }
@@ -5149,10 +5160,11 @@ extern Menu* g_pStartMenu;
 
 // Loads start_menu.xml, validates the start menu by ID, sets it as g_pStartMenu, initializes it, and returns whether it succeeded.
 // @fnv 0x007cb7d0
+// src: XBOX_RETAIL_PDB 0x82596c48
 // pdb: StartMenu::Create | StartMenu.obj | retail, call graph, high
 // pdb params: abInGame, abForceReload
 // pdb locals: xelem, tempMemContext, proot, pmenu, ftop_depth, ptile, pold_menu_tile, pmenutile, xstate
-bool __cdecl InitStartMenu(bool abInGame, bool abForceReload)
+bool __cdecl StartMenu_Create(bool abInGame, bool abForceReload)
 {
     AutoMemContext kMemContext((MEM_CONTEXT)0xd, true,
                              "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Interface\\Menus\\StartMenu.cpp", 0x151);
@@ -5239,9 +5251,9 @@ struct ChainB
 };
 struct ChainA
 {
-    ChainB* FUN_005dfa10();
+    ChainB* BSSystemUtility_QDLCUtility();
 };
-ChainA* __stdcall FUN_00af2640(void*);
+ChainA* __stdcall BSSystemUtility_QInstance(void*);
 void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
 unsigned int __cdecl Cmd_GetSessionTime_Execute();
 void __cdecl StartMenu_ChooseBack();
@@ -5250,17 +5262,17 @@ void __cdecl StartMenu_SaveSettings();
 void __cdecl Interface_CreateMessageMenu(const char*, const char*, const char*, void(__cdecl*)(), int, int, float, float, const char*,
                           const char*, int);
 void __cdecl StartMenu_ConfirmResetToDefaults();
-void __cdecl ApplyConfigEntry();
-void __cdecl Runtime_ReleaseStorage_007ce970();
+void __cdecl StartMenu_ResetToDefaults();
+void __cdecl StartMenu_DeleteOption();
 void __cdecl StartMenu_ChooseActionMap();
 extern unsigned int DAT_011daab4;
 extern int DAT_011a0960;
 extern int DAT_011a0980;
 
-extern SettingT_GameSettingCollection_ DAT_011d34f8;
+extern SettingT_GameSettingCollection_ sYes_View; // src: XBOX_RETAIL_PDB 0x83019fa4 (old: DAT_011d34f8)
 extern SettingT_GameSettingCollection_ DAT_011d3684;
-extern SettingT_GameSettingCollection_ DAT_011d4930;
-extern SettingString DAT_011d29dc;
+extern SettingT_GameSettingCollection_ sMenuDisplayShortXBoxSaveMessage; // src: XBOX_RETAIL_PDB 0x8301cad0 (old: DAT_011d4930)
+extern SettingString sResetToDefaults; // src: XBOX_RETAIL_PDB 0x8301bcd8 (old: DAT_011d29dc)
 struct TileF;
 struct MenuObj
 {
@@ -5275,7 +5287,7 @@ struct LBOpt
     void ListBox_StartMenu_Option_DeselectAll(int);
     void ListBox_StartMenu_Option_Select(Tile*);
     void ListBox_ItemChange_Traverse(void(__cdecl*)(), int, int);
-    bool FUN_007d7630();
+    bool ListBox_IsVisible();
     char rest[0x2c];
 };
 struct LBInt
@@ -5284,7 +5296,7 @@ struct LBInt
     int FindItemData(Tile*);
     bool ContainsKey(Tile*);
     bool ListBox_int_IsEnabled();
-    void FUN_007d7bd0(int);
+    void ListBox_SetEnabled(int);
     char rest[0x2c];
 };
 struct LBSave
@@ -5295,7 +5307,7 @@ struct LBSave
     bool ListBox_BGSSaveLoadFileEntry_IsEnabled();
     void ListBox_BGSSaveLoadFileEntry_SetEnabled(int);
     unsigned int GetRaceCount();
-    void FUN_007d8d60(Tile*);
+    void ListBox_Select_2(Tile*);
     char rest[0x2c];
 };
 // StartMenu.h lacks the click-dispatch operations; it supplies all storage.
@@ -5334,20 +5346,20 @@ void ClickMenuOperations::StartMenu_DoClick(int aiID, Tile* apTarget)
         {
             if (((StartMenu*)this)->IsFlagSet((StartMenu::Flag)0x1000))
             {
-                Interface_CreateMessageMenu(DAT_011d29dc.GetString(), (const char*)0, (const char*)0, StartMenu_ConfirmResetToDefaults, 0, 0x12, 0.0f,
-                             0.0f, DAT_011d3684.String(), DAT_011d34f8.String(), 0);
+                Interface_CreateMessageMenu(sResetToDefaults.GetString(), (const char*)0, (const char*)0, StartMenu_ConfirmResetToDefaults, 0, 0x12, 0.0f,
+                             0.0f, DAT_011d3684.String(), sYes_View.String(), 0);
             }
             else
             {
-                reinterpret_cast<LBOpt&>(m_kDownloadOptions).ListBox_ItemChange_Traverse(ApplyConfigEntry, 0, 0x7fffffff);
+                reinterpret_cast<LBOpt&>(m_kDownloadOptions).ListBox_ItemChange_Traverse(StartMenu_ResetToDefaults, 0, 0x7fffffff);
             }
         }
     }
     else if (aiID == 15)
     {
-        if (reinterpret_cast<LBOpt&>(m_kDownloadOptions).FUN_007d7630())
+        if (reinterpret_cast<LBOpt&>(m_kDownloadOptions).ListBox_IsVisible())
         {
-            reinterpret_cast<LBOpt&>(m_kDownloadOptions).ListBox_ItemChange_Traverse(Runtime_ReleaseStorage_007ce970, 0, 0x7fffffff);
+            reinterpret_cast<LBOpt&>(m_kDownloadOptions).ListBox_ItemChange_Traverse(StartMenu_DeleteOption, 0, 0x7fffffff);
             ProcessEntries_007d6160();
             StartMenu_PopulateControlsListBox();
         }
@@ -5362,10 +5374,10 @@ void ClickMenuOperations::StartMenu_DoClick(int aiID, Tile* apTarget)
         if (!((StartMenu*)this)->IsFlagSet((StartMenu::Flag)0x100000))
         {
             StartMenu_HideOptionsContainer();
-            if (reinterpret_cast<LBInt&>(DAT_011daac0->m_kOptionIndexList).ListBox_int_IsEnabled())
+            if (reinterpret_cast<LBInt&>(StartMenu_pMe->m_kOptionIndexList).ListBox_int_IsEnabled())
             {
-                ((ClickMenuOperations*)DAT_011daac0)->FadeTile(14, 0, 0x80000000, -1.0f);
-                reinterpret_cast<LBInt&>(DAT_011daac0->m_kOptionIndexList).FUN_007d7bd0(0);
+                ((ClickMenuOperations*)StartMenu_pMe)->FadeTile(14, 0, 0x80000000, -1.0f);
+                reinterpret_cast<LBInt&>(StartMenu_pMe->m_kOptionIndexList).ListBox_SetEnabled(0);
             }
             FadeTile(1, 0, 0x80000000, -1.0f);
             reinterpret_cast<LBOpt&>(m_kSecondOptionListBox).ListBox_StartMenu_Option_SetEnabled(0);
@@ -5423,17 +5435,17 @@ void ClickMenuOperations::StartMenu_DoClick(int aiID, Tile* apTarget)
                 {
                     if (reinterpret_cast<LBSave&>(m_kOptionHelper).GetRaceCount() > 1000 && reinterpret_cast<LBSave&>(m_kOptionHelper).GetRaceCount() > 0)
                         return;
-                    apTarget->Tile_Set_00a01350(0xfc4, DAT_011d4930.String(), 1);
-                    reinterpret_cast<LBSave&>(m_kOptionHelper).FUN_007d8d60(apTarget);
-                    m_pTiles[6]->FUN_00700320(0x1004, 0);
-                    ((StartMenu_Wrap*)DAT_011daac0)->StartMenu_SetFlag((StartMenu::Flag)0x4000, true);
+                    apTarget->Tile_Set_4(0xfc4, sMenuDisplayShortXBoxSaveMessage.String(), 1);
+                    reinterpret_cast<LBSave&>(m_kOptionHelper).ListBox_Select_2(apTarget);
+                    m_pTiles[6]->Tile_Set_2(0x1004, 0);
+                    ((StartMenu_Wrap*)StartMenu_pMe)->StartMenu_SetFlag((StartMenu::Flag)0x4000, true);
                 }
                 else
                 {
                     if (reinterpret_cast<LBInt&>(m_kOptionIndexList).ContainsKey(apTarget) && reinterpret_cast<LBInt&>(m_kOptionIndexList).FindItemData(apTarget) == -1)
                     {
-                        void* tmp = FUN_008d8520(XGamerProfile_Instance());
-                        FUN_00af2640(tmp)->FUN_005dfa10()->BSDLCSystemUtility_ShowMarketplace();
+                        void* tmp = BSShaderNoLightingProperty_GetBaseTexture(XGamerProfile_Instance());
+                        BSSystemUtility_QInstance(tmp)->BSSystemUtility_QDLCUtility()->BSDLCSystemUtility_ShowMarketplace();
                     }
                 }
             }
@@ -5461,8 +5473,8 @@ struct KeyTile
     float FUN_00a011b0(int);
     void Tile_PlayTileSound(int);
     KeyTile* Tile_GetChildByID(int);
-    void FUN_00700320(int, int);
-    void Tile_Set_00a01350(int, const char*, bool);
+    void Tile_Set_2(int, int);
+    void Tile_Set_4(int, const char*, bool);
 };
 struct MenuDispatch151
 {
@@ -5482,14 +5494,14 @@ struct Settings151
     const char* FUN_004c69f0();
 };
 
-extern GlobalObject_0040c150 g_011d3108;
+extern GlobalObject_0040c150 sButtonLocked; // src: XBOX_RETAIL_PDB 0x8301bf78 (old: g_011d3108)
 
 bool __cdecl Interface_IsTopMenuID(int);
 int __cdecl InterfaceManager_ConvertButton(int);
 void __cdecl InterfaceManager_PlayMenuSound(int);
 int __cdecl Tile_GetMenuByClass(int);
 void __cdecl Interface_CreateMessageMenu(const char*, int, int, int, int, int, float, float, const char*, int);
-float __cdecl FUN_004bd510(float, float);
+float __cdecl BSRoundToNearest(float, float);
 void StartMenu_ChooseActionMap();
 struct OptionList151 : StartMenu::OptionListBox
 {
@@ -5507,11 +5519,11 @@ struct OtherMenu151
 {
     void Reset();
 };
-OtherMenu151* FUN_007cb710();
+OtherMenu151* StartMenu_IdleTimer_Instance();
 struct Candidate151 : StartMenu
 {
-    bool FUN_007ce8f0();
-    void UpdatePanelState();
+    bool StartMenu_WaitingForControlRemapButtonPress();
+    void StartMenu__UpdateProfileSpecificData();
     void StartMenu_SetFlag(int, bool);
     bool HandleButtonInput(int aiButton, int afValue);
 };
@@ -5534,27 +5546,27 @@ bool Candidate151::HandleButtonInput(int aiButton, int afValue)
             {
                 return ((PauseMenu151*)BSSystemUtility::s_iUpdateEnabled)->UpdateLoadingScreen();
             }
-            else if (((Candidate151*)DAT_011daac0)->unk1c8 == 3 && FUN_007ce8f0())
+            else if (((Candidate151*)StartMenu_pMe)->unk1c8 == 3 && StartMenu_WaitingForControlRemapButtonPress())
             {
                 int action = ((OptionList151*)&m_kDownloadOptions)->FUN_007a1910()->iModes;
                 int key = InterfaceManager_ConvertButton(aiButton);
                 if (reinterpret_cast<Input151* (__thiscall*)(OSGlobals*, int, int, unsigned char)>(GetInputForKeyBinding)(g_osGlobals, action, 3, (unsigned char)key)->BindInputKey())
                 {
                     if (InterfaceManager_Has360Controller())
-                        ((KeyTile*)m_pTiles[16])->FUN_00700320(0xfa3, 0);
+                        ((KeyTile*)m_pTiles[16])->Tile_Set_2(0xfa3, 0);
                     else
-                        ((KeyTile*)m_pTiles[16])->Tile_Set_00a01350(0xfc4, DAT_011d5730[unk1c8]->FUN_00403df0(), true);
+                        ((KeyTile*)m_pTiles[16])->Tile_Set_4(0xfc4, DAT_011d5730[unk1c8]->Setting_String_2(), true);
                     ((OptionList151*)&m_kDownloadOptions)->ListBox_StartMenu_Option_SetEnabled(1);
                     ((OptionList151*)&m_kDownloadOptions)->ListBox_StartMenu_Option_DeselectAll(1);
                     ((OptionList151*)&m_kDownloadOptions)->ListBox_ItemChange_Traverse(UpdateBindingText, 0, 0x7fffffff);
                     StartMenu_SetFlag(2, true);
                     StartMenu_SetFlag(0x4000000, true);
-                    ((KeyTile*)m_pTiles[5])->FUN_00700320(0xfaf, 1);
+                    ((KeyTile*)m_pTiles[5])->Tile_Set_2(0xfaf, 1);
                 }
                 else if (!Tile_GetMenuByClass(0x3e9))
                 {
                     InterfaceManager_PlayMenuSound(10);
-                    Interface_CreateMessageMenu(((MenuSetting*)&g_011d3108)->FUN_00403df0(), 0, 0, 0, 1, 0x12, 0.0f, 0.0f,
+                    Interface_CreateMessageMenu(((MenuSetting*)&sButtonLocked)->Setting_String_2(), 0, 0, 0, 1, 0x12, 0.0f, 0.0f,
                                  ((Settings151*)&g_011d38b8)->FUN_004c69f0(), 0);
                 }
                 return true;
@@ -5567,8 +5579,8 @@ bool Candidate151::HandleButtonInput(int aiButton, int afValue)
             if (!IsFlagSet((Flag)1) && ((KeyTile*)m_pTiles[9])->IsTraitNonZero(0xfa3) &&
                 ((KeyTile*)m_pTiles[9])->FUN_00a011b0(0xfa9) != 0.0)
             {
-                UpdatePanelState();
-                FUN_007cb710()->Reset();
+                StartMenu__UpdateProfileSpecificData();
+                StartMenu_IdleTimer_Instance()->Reset();
                 return true;
             }
             break;
@@ -5616,7 +5628,7 @@ bool Candidate151::HandleButtonInput(int aiButton, int afValue)
                 UserOption* option = dynamic_cast<UserOption*>(((OptionList151*)&m_kDownloadOptions)->FUN_007a1910());
                 if (option && option->eType == 2)
                 {
-                    int iDelta = (int)FUN_004bd510(
+                    int iDelta = (int)BSRoundToNearest(
                         ((KeyTile*)m_kDownloadOptions.GetHighlightedItem())->FUN_00a011b0(0x1005), 1.0f);
                     int iTileId = 101;
                     if (aiButton == 15)
@@ -5686,11 +5698,11 @@ struct FUN_007cfd00_cls
 {
     bool FUN_007cfd00();
 };
-extern FUN_007cfd00_cls* DAT_011da0c4;
+extern FUN_007cfd00_cls* LoadingMenu_pLoadingThread; // src: XBOX_RETAIL_PDB 0x83072c74 (old: DAT_011da0c4)
 
-struct FUN_007e6760_cls
+struct TextEntryMenu // src: XBOX_RETAIL_PDB 0x825a3100 (old: FUN_007e6760_cls)
 {
-    virtual ~FUN_007e6760_cls();
+    virtual ~TextEntryMenu();
     virtual void v01();
     virtual void v02();
     virtual void v03();
@@ -5704,15 +5716,15 @@ struct FUN_007e6760_cls
     virtual void v0b();
     bool TextEntryMenu_IsDone();
 };
-extern FUN_007e6760_cls* DAT_011daac8;
+extern TextEntryMenu* DAT_011daac8;
 
-struct FUN_00789820_shell
+struct LoadingMenu_View2 // src: XBOX_RETAIL_PDB 0x82556db0 (old: FUN_00789820_shell)
 {
-    void Update_00789820();
+    void LoadingMenu_Update();
     bool FUN_00458110(int);
     void MakeLoadScreenList();
 };
-extern FUN_00789820_shell* DAT_011da0c0;
+extern LoadingMenu_View2* LoadingMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072c70 (old: DAT_011da0c0)
 
 struct FUN_0059bb30_Menu
 {
@@ -5721,28 +5733,28 @@ struct FUN_0059bb30_Menu
 
 Tile* __cdecl Tile_GetMenuByClass(int iMenuType);
 
-struct FUN_005dfa10_cls
+struct BSDLCSystemUtility_View // src: XBOX_RETAIL_PDB 0x82824cf0 (old: FUN_005dfa10_cls)
 {
     void BSDLCSystemUtility_MountDLC();
 };
-struct FUN_00af2640_cls
+struct BSSystemUtility_View2 // src: XBOX_DEBUG_PDB 0x825588e8 (old: FUN_00af2640_cls)
 {
-    FUN_005dfa10_cls* FUN_005dfa10();
+    BSDLCSystemUtility_View* BSSystemUtility_QDLCUtility();
 };
-FUN_00af2640_cls* __stdcall FUN_00af2640(int a, void (*pfn)());
+BSSystemUtility_View2* __stdcall BSSystemUtility_QInstance(int a, void (*pfn)());
 void StartMenu_MountDLCCallback();
 
-void FUN_0078d020();
+void LoadingMenu_ResumeBackgroundThread();
 void CreditsMenu_Create();
 void StartMenu_SaveSettings();
-unsigned int GetCurrentArrayElement();
+unsigned int MessageMenu_GetQueueHead();
 extern unsigned int DAT_011dac60;
 
-struct FUN_007cf9a0_shell : public StartMenu
+struct StartMenu_View : public StartMenu // src: XBOX_RETAIL_PDB 0x82593c50 (old: FUN_007cf9a0_shell)
 {
     void StartMenu_SetFlag(int iFlag, bool bSet);
     void StartMenu_MainMenuIdle();
-    bool HandleBindingInput();
+    bool StartMenu_ActionMappingIdle();
     bool StartMenu_SaveLoadIdle();
     void StartMenu_DisplayOption(StartMenu::UserOption* pkOption, int a2);
     void StartMenu_DoIdle();
@@ -5752,9 +5764,9 @@ struct FUN_007cf9a0_shell : public StartMenu
 // src: XBOX_PDB 0x007cf9a0
 // pdb: StartMenu::DoIdle | StartMenu.obj | retail, upstream name already matches, high
 // pdb locals: bresult, pmm, ithisRightForce, ithisLeftForce, pleftArrow, prightArrow, pmenu, ptile, playerIndex
-void FUN_007cf9a0_shell::StartMenu_DoIdle()
+void StartMenu_View::StartMenu_DoIdle()
 {
-    if (!DAT_011da0c4->FUN_007cfd00())
+    if (!LoadingMenu_pLoadingThread->FUN_007cfd00())
         return;
 
     if (DAT_011daac8)
@@ -5767,19 +5779,19 @@ void FUN_007cf9a0_shell::StartMenu_DoIdle()
         }
     }
 
-    if (DAT_011da0c0)
+    if (LoadingMenu_pMe)
     {
-        DAT_011da0c0->Update_00789820();
-        if (IsFlagSet(FLAG_IIS_PREFADE) && DAT_011da0c0->FUN_00458110(0))
+        LoadingMenu_pMe->LoadingMenu_Update();
+        if (IsFlagSet(FLAG_IIS_PREFADE) && LoadingMenu_pMe->FUN_00458110(0))
         {
-            DAT_011da0c0->MakeLoadScreenList();
+            LoadingMenu_pMe->MakeLoadScreenList();
             StartMenu_SetFlag(FLAG_IIS_PREFADE, false);
             StartMenu_SetFlag(FLAG_FADE_IN, true);
         }
     }
 
     StartMenu_MainMenuIdle();
-    if (HandleBindingInput())
+    if (StartMenu_ActionMappingIdle())
         return;
 
     if (IsFlagSet(FLAG_SHOWING_CREDITS))
@@ -5787,7 +5799,7 @@ void FUN_007cf9a0_shell::StartMenu_DoIdle()
         if (((Tile*)m_pTiles[3])->Tile_GetFadeFinished(0xfa9) && m_pTiles[3]->GetFloat(0xfa9) == 0.0 &&
             !Tile_GetMenuByClass(0x417))
         {
-            FUN_0078d020();
+            LoadingMenu_ResumeBackgroundThread();
             CreditsMenu_Create();
         }
         return;
@@ -5806,7 +5818,7 @@ void FUN_007cf9a0_shell::StartMenu_DoIdle()
                 DAT_011dac60 = gm_GetTickCount() + 3000;
                 StartMenu_SaveSettings();
             }
-            else if (!GetCurrentArrayElement())
+            else if (!MessageMenu_GetQueueHead())
             {
                 StartMenu_SaveSettings();
                 StartMenu_SetFlag(FLAG_SAVE_WAIT_MESSAGE, false);
@@ -5838,9 +5850,9 @@ void FUN_007cf9a0_shell::StartMenu_DoIdle()
         FUN_0059bb30_Menu* pkDLCMenu = pkDLCTile ? reinterpret_cast<FUN_0059bb30_Menu*>(pkDLCTile->Tile_GetMenu()) : 0;
         if (pkDLCMenu && pkDLCMenu->FUN_0059bb30() == 1)
         {
-            ((FUN_007cf9a0_shell*)DAT_011daac0)->StartMenu_SetFlag(FLAG_MOUNT_DLC, false);
+            ((StartMenu_View*)StartMenu_pMe)->StartMenu_SetFlag(FLAG_MOUNT_DLC, false);
             int iZero = 0;
-            FUN_00af2640(iZero, StartMenu_MountDLCCallback)->FUN_005dfa10()->BSDLCSystemUtility_MountDLC();
+            BSSystemUtility_QInstance(iZero, StartMenu_MountDLCCallback)->BSSystemUtility_QDLCUtility()->BSDLCSystemUtility_MountDLC();
         }
     }
 }
@@ -5854,46 +5866,46 @@ struct BindingInput
 extern MenuSetting* DAT_011d52f0[];
 extern MenuSetting* DAT_011d5240[];
 extern MenuSetting* DAT_011d5130[];
-extern MenuSetting g_011d2e14;
+extern MenuSetting sButton; // src: XBOX_RETAIL_PDB 0x8301bf48 (old: g_011d2e14)
 
 // Resolves the binding key for the item's action and mode, formats it into a label string, and sets it on the tile.
 // @fnv 0x007cfe40
 void UpdateBindingText(MenuTile* tile, MenuItem* item)
 {
-    if (!DAT_011daac0)
+    if (!StartMenu_pMe)
         return;
     BSStringT<char> text;
-    tile->FUN_00700320(0x1004, 1);
+    tile->Tile_Set_2(0x1004, 1);
     unsigned char key =
-        ((BindingInput*)g_osGlobals->Main_GetControls())->GetByteAt(item->unk0c, DAT_011daac0->unk1c8);
+        ((BindingInput*)g_osGlobals->Main_GetControls())->GetByteAt(item->unk0c, StartMenu_pMe->unk1c8);
     if (key == 255)
     {
         text.Set("--", 0);
     }
-    else if (DAT_011daac0->unk1c8 == 0 && key < 238U && DAT_011d52f0[key])
+    else if (StartMenu_pMe->unk1c8 == 0 && key < 238U && DAT_011d52f0[key])
     {
-        text.PrintfString("%s", DAT_011d52f0[key]->FUN_00403df0());
+        text.PrintfString("%s", DAT_011d52f0[key]->Setting_String_2());
     }
-    else if (DAT_011daac0->unk1c8 == 1 && key < 9U && DAT_011d5240[key])
+    else if (StartMenu_pMe->unk1c8 == 1 && key < 9U && DAT_011d5240[key])
     {
-        text.PrintfString("%s", DAT_011d5240[key]->FUN_00403df0());
+        text.PrintfString("%s", DAT_011d5240[key]->Setting_String_2());
     }
-    else if (DAT_011daac0->unk1c8 == 2)
+    else if (StartMenu_pMe->unk1c8 == 2)
     {
         if (key < ((BindingInput*)g_osGlobals->Main_GetControls())->Controls_GetButtonCount(0))
         {
-            text.PrintfString("%s %d", g_011d2e14.FUN_00403df0(), key + 1);
+            text.PrintfString("%s %d", sButton.Setting_String_2(), key + 1);
         }
         else if (key >= 32 && key < 40 && DAT_011d5130[key])
         {
-            text.PrintfString("%s", DAT_011d5130[key]->FUN_00403df0());
+            text.PrintfString("%s", DAT_011d5130[key]->Setting_String_2());
         }
         else
         {
             text.Set("--", 0);
         }
     }
-    else if (DAT_011daac0->unk1c8 == 3)
+    else if (StartMenu_pMe->unk1c8 == 3)
     {
         const char* button = 0;
         switch (key)
@@ -5932,7 +5944,7 @@ void UpdateBindingText(MenuTile* tile, MenuItem* item)
             if (!button)
                 button = "back";
             text.PrintfString("Interface\\Shared\\Button\\glow_general_button_%s.dds", button);
-            tile->FUN_00700320(0x1004, 2);
+            tile->Tile_Set_2(0x1004, 2);
             break;
         default:
             text.PrintfString("%d", key);
@@ -5943,10 +5955,10 @@ void UpdateBindingText(MenuTile* tile, MenuItem* item)
     {
         text.PrintfString("%d", key);
     }
-    tile->Tile_Set_00a01350(0x1005, text.String(), true);
+    tile->Tile_Set_4(0x1005, text.String(), true);
 }
 
-struct SM7d06c0_menu : public StartMenu
+struct StartMenu_View3 : public StartMenu // src: XBOX_RETAIL_PDB 0x82591c10 (old: SM7d06c0_menu)
 {
     void StartMenu_SetFlag(int aeFlag, bool abSet);
     void StartMenu_PrepSaveLoad();
@@ -5957,11 +5969,11 @@ struct SM7d06c0_menu : public StartMenu
 // pdb: StartMenu::ChooseSave | StartMenu.obj | retail, upstream name already matches, high
 void __cdecl StartMenu_ChooseSave()
 {
-    if (DAT_011daac0 != 0)
+    if (StartMenu_pMe != 0)
     {
-        ((Tile*)DAT_011daac0->m_pTiles[15])->FUN_00700320(0x1004, 0);
-        ((SM7d06c0_menu*)DAT_011daac0)->StartMenu_SetFlag(8, true);
-        ((SM7d06c0_menu*)DAT_011daac0)->StartMenu_PrepSaveLoad();
+        ((Tile*)StartMenu_pMe->m_pTiles[15])->Tile_Set_2(0x1004, 0);
+        ((StartMenu_View3*)StartMenu_pMe)->StartMenu_SetFlag(8, true);
+        ((StartMenu_View3*)StartMenu_pMe)->StartMenu_PrepSaveLoad();
     }
 }
 
@@ -5976,7 +5988,7 @@ void TutorialMenu_Create(BGSMessage*, int);
 // pdb locals: pstartMsg, i, iid, emsgID
 void ShowSelectedMenuMessage()
 {
-    DAT_011daac0->m_pTiles[10]->Set(0xfa3, 1);
+    StartMenu_pMe->m_pTiles[10]->Set(0xfa3, 1);
     BGSMessage* kSelected = 0;
     for (int index = 0; !kSelected && index < 10; ++index)
     {
@@ -6034,7 +6046,7 @@ void ShowSelectedMenuMessage()
 
 struct BackListActions
 {
-    bool FUN_007d7630();
+    bool ListBox_IsVisible();
     bool ListBox_StartMenu_Option_IsEnabled();
     bool ListBox_BGSSaveLoadFileEntry_IsEnabled();
     void ListBox_StartMenu_Option_SetEnabled(bool enabled);
@@ -6046,7 +6058,7 @@ struct BackMenuActions
     void StartMenu_HideOptionsContainer();
     void StartMenu_UpdateCanLoadStatus();
 };
-extern InventoryMenuSetting g_011d2b14;
+extern InventoryMenuSetting sNoDeviceSelected; // src: XBOX_RETAIL_PDB 0x8301cc74 (old: g_011d2b14)
 void StartMenu_ChooseSettings();
 void StartMenu_SaveSettings();
 
@@ -6056,71 +6068,71 @@ void StartMenu_SaveSettings();
 // pdb: StartMenu::ChooseBack | StartMenu.obj | retail, call graph, high
 void StartMenu_ChooseBack()
 {
-    if (DAT_011daac0 && ((BackListActions*)&DAT_011daac0->m_kFirstOptionListBox)->FUN_007d7630())
+    if (StartMenu_pMe && ((BackListActions*)&StartMenu_pMe->m_kFirstOptionListBox)->ListBox_IsVisible())
     {
-        if (DAT_011daac0->IsFlagSet(StartMenu::FLAG_DONT_FORCE_BACK))
+        if (StartMenu_pMe->IsFlagSet(StartMenu::FLAG_DONT_FORCE_BACK))
         {
-            StartMenuInterface::ShowButtonDialog(g_011d2b14.FUN_00403df0(), 0, 0, 0, 0, 0x12, 0.0f, 0.0f,
-                                        g_011d38b8.FUN_00403df0(), 0);
+            StartMenuInterface::ShowButtonDialog(sNoDeviceSelected.Setting_String_2(), 0, 0, 0, 0, 0x12, 0.0f, 0.0f,
+                                        g_011d38b8.Setting_String_2(), 0);
         }
-        ((StartMenu_Wrap*)DAT_011daac0)->StartMenu_SetFlag(StartMenu::FLAG_DONT_FORCE_BACK, false);
-        ((StartMenu_Wrap*)DAT_011daac0)->StartMenu_SetFlag(StartMenu::FLAG_LIVE_MENU, false);
-        ((MenuTile*)DAT_011daac0->m_pTiles[10])->FUN_00700320(0xfa3, 0);
-        if (((BackListActions*)&DAT_011daac0->m_kDownloadOptions)->ListBox_StartMenu_Option_IsEnabled() ||
-            DAT_011daac0->IsFlagSet(StartMenu::FLAG_ACTION_MAPPING))
+        ((StartMenu_Wrap*)StartMenu_pMe)->StartMenu_SetFlag(StartMenu::FLAG_DONT_FORCE_BACK, false);
+        ((StartMenu_Wrap*)StartMenu_pMe)->StartMenu_SetFlag(StartMenu::FLAG_LIVE_MENU, false);
+        ((MenuTile*)StartMenu_pMe->m_pTiles[10])->Tile_Set_2(0xfa3, 0);
+        if (((BackListActions*)&StartMenu_pMe->m_kDownloadOptions)->ListBox_StartMenu_Option_IsEnabled() ||
+            StartMenu_pMe->IsFlagSet(StartMenu::FLAG_ACTION_MAPPING))
         {
-            ((BackMenuActions*)DAT_011daac0)->StartMenu_HideOptionsContainer();
+            ((BackMenuActions*)StartMenu_pMe)->StartMenu_HideOptionsContainer();
             StartMenu_ChooseSettings();
             return;
         }
-        else if (((BackListActions*)&DAT_011daac0->m_kThirdOptionListBox)->ListBox_StartMenu_Option_IsEnabled())
+        else if (((BackListActions*)&StartMenu_pMe->m_kThirdOptionListBox)->ListBox_StartMenu_Option_IsEnabled())
         {
-            ((BackListActions*)&DAT_011daac0->m_kThirdOptionListBox)->ListBox_StartMenu_Option_SetEnabled(false);
-            ((MenuSI*)DAT_011daac0)->FadeTile(7, 0, 0x80000000, -1.0f);
-            if (DAT_011daac0->m_kOptionHelper.IsEnabled())
+            ((BackListActions*)&StartMenu_pMe->m_kThirdOptionListBox)->ListBox_StartMenu_Option_SetEnabled(false);
+            ((MenuSI*)StartMenu_pMe)->FadeTile(7, 0, 0x80000000, -1.0f);
+            if (StartMenu_pMe->m_kOptionHelper.IsEnabled())
             {
-                ((StartMenu_Wrap*)DAT_011daac0)->StartMenu_SetFlag(StartMenu::FLAG_SAVELOAD_BACKOUT, true);
+                ((StartMenu_Wrap*)StartMenu_pMe)->StartMenu_SetFlag(StartMenu::FLAG_SAVELOAD_BACKOUT, true);
                 return;
             }
         }
-        else if (((BackListActions*)&DAT_011daac0->m_kSecondOptionListBox)->ListBox_StartMenu_Option_IsEnabled())
+        else if (((BackListActions*)&StartMenu_pMe->m_kSecondOptionListBox)->ListBox_StartMenu_Option_IsEnabled())
         {
-            ((MenuSI*)DAT_011daac0)->FadeTile(1, 0, 0x80000000, -1.0f);
-            ((BackListActions*)&DAT_011daac0->m_kSecondOptionListBox)->ListBox_StartMenu_Option_SetEnabled(false);
+            ((MenuSI*)StartMenu_pMe)->FadeTile(1, 0, 0x80000000, -1.0f);
+            ((BackListActions*)&StartMenu_pMe->m_kSecondOptionListBox)->ListBox_StartMenu_Option_SetEnabled(false);
         }
-        else if (DAT_011daac0->m_kOptionIndexList.IsEnabled())
+        else if (StartMenu_pMe->m_kOptionIndexList.IsEnabled())
         {
-            ((MenuSI*)DAT_011daac0)->FadeTile(14, 0, 0x80000000, -1.0f);
-            DAT_011daac0->m_kOptionIndexList.SetEnabled(false);
+            ((MenuSI*)StartMenu_pMe)->FadeTile(14, 0, 0x80000000, -1.0f);
+            StartMenu_pMe->m_kOptionIndexList.SetEnabled(false);
         }
-        else if (((BackListActions*)&DAT_011daac0->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_IsEnabled())
+        else if (((BackListActions*)&StartMenu_pMe->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_IsEnabled())
         {
-            ((BackMenuActions*)DAT_011daac0)->StartMenu_UpdateCanLoadStatus();
-            DAT_011daac0->m_kOptionHelper.Highlight(0);
-            StartMenu_UpdateHighlightedSaveGameInfo(DAT_011daac0);
-            ((BackListActions*)&DAT_011daac0->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_SetEnabled(false);
-            ((MenuSI*)DAT_011daac0)->FadeTile(6, 0, 0x80000000, -1.0f);
-            DAT_011daac0->m_kOptionHelper.RemoveAll();
+            ((BackMenuActions*)StartMenu_pMe)->StartMenu_UpdateCanLoadStatus();
+            StartMenu_pMe->m_kOptionHelper.Highlight(0);
+            StartMenu_UpdateHighlightedSaveGameInfo(StartMenu_pMe);
+            ((BackListActions*)&StartMenu_pMe->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_SetEnabled(false);
+            ((MenuSI*)StartMenu_pMe)->FadeTile(6, 0, 0x80000000, -1.0f);
+            StartMenu_pMe->m_kOptionHelper.RemoveAll();
         }
-        else if (((BackListActions*)&DAT_011daac0->m_kFirstOptionListBox)->ListBox_StartMenu_Option_IsEnabled())
+        else if (((BackListActions*)&StartMenu_pMe->m_kFirstOptionListBox)->ListBox_StartMenu_Option_IsEnabled())
         {
-            if (StartMenu::IsInGame() && !DAT_011daac0->IsFlagSet(StartMenu::FLAG_FORCE_RELOAD))
+            if (StartMenu::IsInGame() && !StartMenu_pMe->IsFlagSet(StartMenu::FLAG_FORCE_RELOAD))
             {
                 CloseStartMenu(1);
             }
             return;
         }
-        else if (DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVELOAD_BACKOUT))
+        else if (StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVELOAD_BACKOUT))
         {
             return;
         }
-        ((BackListActions*)&DAT_011daac0->m_kFirstOptionListBox)->ListBox_StartMenu_Option_SetEnabled(true);
-        ((BackListActions*)&DAT_011daac0->m_kFirstOptionListBox)->ListBox_StartMenu_Option_DeselectAll(true);
-        ((MenuSI*)DAT_011daac0)->FadeTile(5, 0, 0x80000000, -1.0f);
-        if (DAT_011daac0->IsFlagSet(StartMenu::FLAG_OPTIONS_DIRTY))
+        ((BackListActions*)&StartMenu_pMe->m_kFirstOptionListBox)->ListBox_StartMenu_Option_SetEnabled(true);
+        ((BackListActions*)&StartMenu_pMe->m_kFirstOptionListBox)->ListBox_StartMenu_Option_DeselectAll(true);
+        ((MenuSI*)StartMenu_pMe)->FadeTile(5, 0, 0x80000000, -1.0f);
+        if (StartMenu_pMe->IsFlagSet(StartMenu::FLAG_OPTIONS_DIRTY))
         {
             StartMenu_SaveSettings();
-            ((StartMenu_Wrap*)DAT_011daac0)->StartMenu_SetFlag(StartMenu::FLAG_OPTIONS_DIRTY, false);
+            ((StartMenu_Wrap*)StartMenu_pMe)->StartMenu_SetFlag(StartMenu::FLAG_OPTIONS_DIRTY, false);
         }
     }
 }
@@ -6137,7 +6149,7 @@ struct SaveListOps
     BGSSaveLoadFileEntry* FUN_007a1910();
     bool ListBox_BGSSaveLoadFileEntry_RemoveItem(Tile*);
     unsigned GetFilteredItemCount();
-    unsigned FUN_007d87b0();
+    unsigned ListBox_NumVisible();
     Tile* FUN_00825c00();
     void ListBox_ItemChange_Traverse(void (*)(Tile*, BGSSaveLoadFileEntry*), int, int);
     unsigned GetRaceCount();
@@ -6147,18 +6159,18 @@ struct SaveListOps
 };
 struct MenuOpsLocal
 {
-    void EnableAndRemoveHighlightedItem();
+    void StartMenu_ReturnToSaveLoad();
     void StartMenu_SetFlag(int, bool);
 };
 struct SettingOpsLocal
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern SettingOpsLocal g_011d25d4, g_011d2c4c;
-extern StartMenu* DAT_011daac0;
+extern SettingOpsLocal sSavesRemaining, sNewSave; // src: XBOX_RETAIL_PDB 0x8301bf0c (old: g_011d25d4)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 void StartMenu_ChooseBack();
 int Tile_AddUserTrait(const char*, int);
-void InitSaveLoadTile(Tile*, BGSSaveLoadFileEntry*);
+void StartMenu_InitializeSaveLoadListItem(Tile*, BGSSaveLoadFileEntry*);
 int BSsprintf(char*, unsigned, const char*, ...);
 // @fnv 0x007d3620
 // src: XBOX_RETAIL_PDB 0x007d3620
@@ -6166,66 +6178,66 @@ int BSsprintf(char*, unsigned, const char*, ...);
 // pdb locals: numitems, ivis, plb, icnt, iindex, i, tTile, tSave, tstring
 void StartMenu_ConfirmDeleteGm()
 {
-    if (DAT_011daac0 && ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->selected())
+    if (StartMenu_pMe && ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->selected())
     {
-        SaveListOps* list3 = (SaveListOps*)&DAT_011daac0->m_kOptionHelper;
+        SaveListOps* list3 = (SaveListOps*)&StartMenu_pMe->m_kOptionHelper;
         BGSSaveLoadFileEntry_DeleteGame(list3->FUN_007a1910());
         list3->ListBox_BGSSaveLoadFileEntry_RemoveItem(list3->selected());
         StartMenu_ChooseBack();
         int count = -1;
         unsigned current = list3->GetFilteredItemCount();
-        unsigned total2 = list3->FUN_007d87b0();
+        unsigned total2 = list3->ListBox_NumVisible();
         if (current == 0)
         {
-            ((MenuOpsLocal*)DAT_011daac0)->EnableAndRemoveHighlightedItem();
-            ((MenuOpsLocal*)DAT_011daac0)->StartMenu_SetFlag(0x40000, false);
+            ((MenuOpsLocal*)StartMenu_pMe)->StartMenu_ReturnToSaveLoad();
+            ((MenuOpsLocal*)StartMenu_pMe)->StartMenu_SetFlag(0x40000, false);
             StartMenu_ChooseBack();
         }
         else if (current >= total2 &&
-                 DAT_011daac0->m_fMenuTimer == list3->FUN_00825c00()->FUN_00a011b0(Tile_AddUserTrait("_current_value", -1)))
+                 StartMenu_pMe->m_fMenuTimer == list3->FUN_00825c00()->FUN_00a011b0(Tile_AddUserTrait("_current_value", -1)))
         {
-            int index = (int)(total2 + DAT_011daac0->m_fMenuTimer - 1.0);
-            list3->ListBox_ItemChange_Traverse(InitSaveLoadTile, index, index + 1);
-            count = ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->GetRaceCount();
-            if (DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_MODE))
+            int index = (int)(total2 + StartMenu_pMe->m_fMenuTimer - 1.0);
+            list3->ListBox_ItemChange_Traverse(StartMenu_InitializeSaveLoadListItem, index, index + 1);
+            count = ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->GetRaceCount();
+            if (StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_MODE))
             {
-                for (unsigned first7 = 0; first7 < ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->GetRaceCount();
+                for (unsigned first7 = 0; first7 < ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->GetRaceCount();
                      first7++)
                 {
-                    Tile* tile3 = ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->tileAt(first7, false);
-                    BGSSaveLoadFileEntry* entry5 = ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_GetDataAt(first7, false);
+                    Tile* tile3 = ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->tileAt(first7, false);
+                    BGSSaveLoadFileEntry* entry5 = ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_GetDataAt(first7, false);
                     if (tile3 && entry5)
                     {
-                        if (::IsLegacyAutosaveFileName(entry5))
+                        if (::BGSSaveLoadFileEntry_IsAutosave(entry5))
                         {
-                            ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_RemoveAt(first7, false);
+                            ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_RemoveAt(first7, false);
                             count--;
                         }
                         else if (::FUN_00846b10(entry5))
                         {
-                            ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_RemoveAt(first7, false);
+                            ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_RemoveAt(first7, false);
                             count--;
                         }
                     }
                 }
             }
         }
-        else if (DAT_011daac0->m_fMenuTimer != 0.0)
-            DAT_011daac0->m_fMenuTimer = DAT_011daac0->m_fMenuTimer - 1.0;
-        if (DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_MODE) &&
-            ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->GetRaceCount() > 0)
+        else if (StartMenu_pMe->m_fMenuTimer != 0.0)
+            StartMenu_pMe->m_fMenuTimer = StartMenu_pMe->m_fMenuTimer - 1.0;
+        if (StartMenu_pMe->IsFlagSet(StartMenu::FLAG_SAVE_MODE) &&
+            ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->GetRaceCount() > 0)
         {
             if (count == -1)
             {
-                count = ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->GetRaceCount();
-                for (unsigned second3 = 0; second3 < ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->GetRaceCount();
+                count = ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->GetRaceCount();
+                for (unsigned second3 = 0; second3 < ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->GetRaceCount();
                      second3++)
                 {
-                    Tile* entry2 = ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->tileAt(second3, false);
-                    BGSSaveLoadFileEntry* tile2 = ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_GetDataAt(second3, false);
+                    Tile* entry2 = ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->tileAt(second3, false);
+                    BGSSaveLoadFileEntry* tile2 = ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_GetDataAt(second3, false);
                     if (entry2 && tile2)
                     {
-                        if (::IsLegacyAutosaveFileName(tile2))
+                        if (::BGSSaveLoadFileEntry_IsAutosave(tile2))
                             count--;
                         else if (::FUN_00846b10(tile2))
                             count--;
@@ -6234,9 +6246,9 @@ void StartMenu_ConfirmDeleteGm()
             }
             count--;
             char text_2[64];
-            BSsprintf(text_2, 64, "%s %u/%i %s", g_011d2c4c.FUN_00403df0(), count, 1000, g_011d25d4.FUN_00403df0());
-            ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->CallVirtualZero()->Tile_Set_00a01350(0xfc4, text_2, true);
-            ((SaveListOps*)&DAT_011daac0->m_kOptionHelper)->CallVirtualZero()->Tile_SetChangeFlag(8);
+            BSsprintf(text_2, 64, "%s %u/%i %s", sNewSave.Setting_String_2(), count, 1000, sSavesRemaining.Setting_String_2());
+            ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->CallVirtualZero()->Tile_Set_4(0xfc4, text_2, true);
+            ((SaveListOps*)&StartMenu_pMe->m_kOptionHelper)->CallVirtualZero()->Tile_SetChangeFlag(8);
         }
     }
 }
@@ -6261,16 +6273,16 @@ void __cdecl UpdateBindingText();
 // pdb: StartMenu::ConfirmResetToDefaults | StartMenu.obj | retail, upstream name already matches, high
 void __cdecl StartMenu_ConfirmResetToDefaults()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
         if (ConsumeByteAtE4() == 1)
         {
             reinterpret_cast<WheelAction*>(
                 reinterpret_cast<OSGlobalsKeyed*>(g_osGlobals)
-                    ->Main_GetControls(*reinterpret_cast<int*>(reinterpret_cast<char*>(DAT_011daac0) + 0x1c8)))
+                    ->Main_GetControls(*reinterpret_cast<int*>(reinterpret_cast<char*>(StartMenu_pMe) + 0x1c8)))
                 ->Controls_InitDefaultKeybinds();
-            reinterpret_cast<StartMenu_Wrap*>(DAT_011daac0)->StartMenu_SetFlag(StartMenu::FLAG_OPTIONS_DIRTY, true);
-            reinterpret_cast<OptionsListSort*>(&DAT_011daac0->m_kDownloadOptions)
+            reinterpret_cast<StartMenu_Wrap*>(StartMenu_pMe)->StartMenu_SetFlag(StartMenu::FLAG_OPTIONS_DIRTY, true);
+            reinterpret_cast<OptionsListSort*>(&StartMenu_pMe->m_kDownloadOptions)
                 ->ListBox_ItemChange_Traverse(&UpdateBindingText, 0, 0x7fffffff);
         }
     }
@@ -6326,7 +6338,7 @@ struct SaveSetting
 {
     const char* String();
 };
-extern SaveSetting g_011d25d4, g_011d2c4c, g_011d39f0, g_011d29e8;
+extern SaveSetting sSavesRemaining, sNewSave, sNoSaves, sDelete; // src: XBOX_RETAIL_PDB 0x8301bf0c (old: g_011d25d4)
 int __cdecl SaveFormat(char*, unsigned int, const char*, ...);
 static const char currentTrait[] = "_current_value";
 int __cdecl Trait(const char*, int);
@@ -6383,13 +6395,13 @@ void SaveModeOperations::StartMenu_FinishPrepSaveLoad()
         }
         if (count > 0)
         {
-            SaveFormat(text, 64, "%s %u/%i %s", g_011d2c4c.String(), count - 1, 1000, g_011d25d4.String());
+            SaveFormat(text, 64, "%s %u/%i %s", sNewSave.String(), count - 1, 1000, sSavesRemaining.String());
             reinterpret_cast<SaveList&>(m_kOptionHelper).Parent()->Text(0xfc4, text, true);
         }
     }
     else if (reinterpret_cast<SaveList&>(m_kOptionHelper).Parent())
     {
-        reinterpret_cast<SaveList&>(m_kOptionHelper).Parent()->Text(0xfc4, g_011d39f0.String(), true);
+        reinterpret_cast<SaveList&>(m_kOptionHelper).Parent()->Text(0xfc4, sNoSaves.String(), true);
         reinterpret_cast<SaveList&>(m_kOptionHelper).Parent()->Int((int)unk1d0, 0);
     }
     reinterpret_cast<SaveList&>(m_kOptionHelper).Enable(true);
@@ -6410,28 +6422,28 @@ void SaveModeOperations::StartMenu_FinishPrepSaveLoad()
     {
         Button(6, 1, 0x80000000, -1.0f);
         Button(5, 1, 0x80000000, -1.0f);
-        reinterpret_cast<SaveTile*>(m_pTiles[4])->Text(0xfc4, g_011d29e8.String(), true);
+        reinterpret_cast<SaveTile*>(m_pTiles[4])->Text(0xfc4, sDelete.String(), true);
     }
 }
 }  // namespace fnv_007d3c70
 
 struct SaveLoadTile : Tile
 {
-    void Tile_Set_00a01350(int, const char*, bool);
+    void Tile_Set_4(int, const char*, bool);
     void Tile_UpdateTile(int);
-    float GetAccumulatedFloat();
+    float Tile_GetRealY();
     float FUN_00a011b0(int);
     float GetTotalFloat();
 };
 struct SaveLoadList : ListBox<BGSSaveLoadFileEntry*>
 {
-    bool FUN_007d8d60(Tile*);
+    bool ListBox_Select_2(Tile*);
     void ListBox_BGSSaveLoadFileEntry_SetEnabled(bool);
     Tile* FUN_00825c00();
 };
-extern InventoryMenuSetting DAT_011d4fb4;
-extern InventoryMenuSetting DAT_011d3294;
-extern InventoryMenuSetting DAT_011d3f28;
+extern InventoryMenuSetting sConfirmDelete; // src: XBOX_RETAIL_PDB 0x8301bee8 (old: DAT_011d4fb4)
+extern InventoryMenuSetting sConfirmSave; // src: XBOX_RETAIL_PDB 0x8301bedc (old: DAT_011d3294)
+extern InventoryMenuSetting sConfirmLoad; // src: XBOX_RETAIL_PDB 0x8301bed0 (old: DAT_011d3f28)
 extern char DAT_01076fdc[];
 int __cdecl Tile_AddUserTrait(const char*, int);
 struct SaveLoadMenu : StartMenu
@@ -6451,26 +6463,26 @@ void SaveLoadMenu::StartMenu_ConfirmSaveLoad()
     if (IsFlagSet(FLAG_DELETE_MODE))
     {
         mode = 0x800;
-        flags = DAT_011d4fb4.FUN_00403df0();
+        flags = sConfirmDelete.Setting_String_2();
     }
     else if (IsFlagSet(FLAG_SAVE_MODE))
     {
         mode = 0x400;
-        flags = DAT_011d3294.FUN_00403df0();
+        flags = sConfirmSave.Setting_String_2();
     }
     else
     {
         mode = 0x200;
-        flags = DAT_011d3f28.FUN_00403df0();
+        flags = sConfirmLoad.Setting_String_2();
         if (IsFlagSet(FLAG_INGAME))
             text = 2;
     }
     if (m_kOptionHelper.GetHighlightedItem())
     {
-        ((SaveLoadList*)&m_kOptionHelper)->FUN_007d8d60(m_kOptionHelper.GetHighlightedItem());
+        ((SaveLoadList*)&m_kOptionHelper)->ListBox_Select_2(m_kOptionHelper.GetHighlightedItem());
         ((SaveLoadList*)&m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_SetEnabled(false);
         m_pTiles[6]->Set(0x1004, 0);
-        ((SaveLoadTile*)m_pTiles[8])->Tile_Set_00a01350(0xfc4, flags, true);
+        ((SaveLoadTile*)m_pTiles[8])->Tile_Set_4(0xfc4, flags, true);
         ((SaveLoadTile*)m_pTiles[8])->Tile_UpdateTile(0);
         StartMenu_PopulateConfirmationListBox(
             mode,
@@ -6478,7 +6490,7 @@ void SaveLoadMenu::StartMenu_ConfirmSaveLoad()
                   ((SaveLoadTile*)m_pTiles[8])->FUN_00a011b0(0xfb1) +
                   ((SaveLoadTile*)((SaveLoadList*)&m_kOptionHelper)->FUN_00825c00())->FUN_00a011b0(0xfb1) +
                   ((SaveLoadTile*)m_pTiles[6])->FUN_00a011b0(Tile_AddUserTrait(DAT_01076fdc, -1))),
-            (int)(((SaveLoadTile*)m_kOptionHelper.GetHighlightedItem())->GetAccumulatedFloat() +
+            (int)(((SaveLoadTile*)m_kOptionHelper.GetHighlightedItem())->Tile_GetRealY() +
                   ((text & 2) ? 2 : 1) * ((SaveLoadTile*)m_kOptionHelper.GetHighlightedItem())->FUN_00a011b0(0xfb0)),
             text);
     }
@@ -6498,7 +6510,7 @@ struct OptSI
     int f24;
     int f28;
     int f2c;
-    bool FUN_007cc5d0(int flags);
+    bool StartMenu_Option_IsForModes(int flags);
 };
 struct ListObj
 {
@@ -6514,13 +6526,13 @@ struct TV30
 };
 struct TV38
 {
-    TV30* FindTraitValue(int id);
+    TV30* Tile_GetValueQ(int id);
     TV30* Tile_GetValue(int id);
 };
 struct LbT : ListBox<OptSI*>
 {
     void ListBox_StartMenu_Option_SetEnabled(int a);
-    Tile* CreateListItem(OptSI* o, int a, int b, int c);
+    Tile* ListBox_AddItem(OptSI* o, int a, int b, int c);
 };
 struct ArrT
 {
@@ -6529,11 +6541,11 @@ struct ArrT
 };
 struct SetObj
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 struct PlayerT
 {
-    bool FUN_005a03f0(unsigned int a);
+    bool PlayerCharacter_GetControlsDisabled_2(unsigned int a);
 };
 
 struct Scratch
@@ -6543,15 +6555,15 @@ struct Scratch
     int s2;
     int s3;
 };
-extern ArrT DAT_011dab50;
-extern ArrT DAT_011dab88;
-extern SetObj DAT_011d42f4;
-extern PlayerT* DAT_011dea3c;
+extern ArrT StartMenu_pUserOptionsA_View; // src: XBOX_RETAIL_PDB 0x830255ec (old: DAT_011dab50)
+extern ArrT StartMenu_pOptionsA_View; // src: XBOX_RETAIL_PDB 0x830255dc (old: DAT_011dab88)
+extern SetObj sDefaults; // src: XBOX_RETAIL_PDB 0x8301bc48 (old: DAT_011d42f4)
+extern PlayerT* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
 bool __cdecl InterfaceManager_Has360Controller();
 bool __cdecl StartMenu_MainMenuIsActive();
 int __stdcall XInputGetState_009f996e(int a, Scratch* s);
-float __cdecl BSMAX_00404010(float a, float b);
+float __cdecl BSMAX_2(float a, float b);
 int __cdecl Tile_AddUserTrait(const char* s, int a);
 void __cdecl UpdateSaveOption();
 void __cdecl SettingsMenu_ToggleHardcore();
@@ -6589,14 +6601,14 @@ void OptionListPopulation::StartMenu_PopulateOptionsListBox(int aiModes)
             reinterpret_cast<LbT&>(m_kDownloadOptions).RemoveAll();
             reinterpret_cast<LbT&>(m_kDownloadOptions).ListBox_StartMenu_Option_SetEnabled(1);
             FadeTile(2, 1, 0x80000000, -1.0f);
-            m_pTiles[4]->Tile_Set_00a01350(0xfc4, DAT_011d42f4.FUN_00403df0(), true);
+            m_pTiles[4]->Tile_Set_4(0xfc4, sDefaults.Setting_String_2(), true);
 
-            for (p = 0; (unsigned int)p < DAT_011dab50.FUN_0044ddc0(); p++)
+            for (p = 0; (unsigned int)p < StartMenu_pUserOptionsA_View.FUN_0044ddc0(); p++)
             {
-                if ((*DAT_011dab50.FUN_00877a30(p))->FUN_007cc5d0(aiModes))
+                if ((*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->StartMenu_Option_IsForModes(aiModes))
                 {
-                    if ((*DAT_011dab50.FUN_00877a30(p))->f2c == (int)UpdateSaveOption ||
-                        (*DAT_011dab50.FUN_00877a30(p))->f2c == (int)StartMenu_SetRumble)
+                    if ((*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->f2c == (int)UpdateSaveOption ||
+                        (*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->f2c == (int)StartMenu_SetRumble)
                     {
                         if (XInputGetState_009f996e(0, &v30))
                         {
@@ -6604,65 +6616,65 @@ void OptionListPopulation::StartMenu_PopulateOptionsListBox(int aiModes)
                             continue;
                         }
                     }
-                    res = reinterpret_cast<LbT&>(m_kDownloadOptions).CreateListItem(*DAT_011dab50.FUN_00877a30(p),
-                                            (int)(*DAT_011dab50.FUN_00877a30(p))->GetValueText, 0,
-                                            (int)(*DAT_011dab50.FUN_00877a30(p))->pTemplate);
-                    if ((*DAT_011dab50.FUN_00877a30(p))->f2c == (int)StartMenu_SetRumble)
+                    res = reinterpret_cast<LbT&>(m_kDownloadOptions).ListBox_AddItem(*StartMenu_pUserOptionsA_View.FUN_00877a30(p),
+                                            (int)(*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->GetValueText, 0,
+                                            (int)(*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->pTemplate);
+                    if ((*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->f2c == (int)StartMenu_SetRumble)
                     {
                         unk1cc = (int)res;
-                        res->FUN_00700320((int)DAT_011daac0->unk1d0, (int)InterfaceManager_Has360Controller());
+                        res->Tile_Set_2((int)StartMenu_pMe->unk1d0, (int)InterfaceManager_Has360Controller());
                     }
-                    if ((*DAT_011dab50.FUN_00877a30(p))->f2c == (int)SettingsMenu_ToggleHardcore)
+                    if ((*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->f2c == (int)SettingsMenu_ToggleHardcore)
                     {
-                        node = !StartMenu_MainMenuIsActive() && 0 != DAT_011dea3c && !DAT_011dea3c->FUN_005a03f0(4);
-                        res->FUN_00700320(0xfaf, (int)node);
-                        res->FUN_00700320((int)DAT_011daac0->unk1d0, (int)node);
+                        node = !StartMenu_MainMenuIsActive() && 0 != crt_pPlayer && !crt_pPlayer->PlayerCharacter_GetControlsDisabled_2(4);
+                        res->Tile_Set_2(0xfaf, (int)node);
+                        res->Tile_Set_2((int)StartMenu_pMe->unk1d0, (int)node);
                         flag = reinterpret_cast<ListObj*>(&res->xChildren)->Modelloader_GetReferencedThis();
                         val = reinterpret_cast<ListObj*>(&res->xChildren);
                         while (flag != 0 && val != 0 && *val->NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead() != 0)
                         {
-                            (*val->AddEight(flag))->FUN_00700320((int)DAT_011daac0->unk1d0, (int)node);
-                            (*val->AddEight(flag))->FUN_00700320(0xfaf, (int)node);
+                            (*val->AddEight(flag))->Tile_Set_2((int)StartMenu_pMe->unk1d0, (int)node);
+                            (*val->AddEight(flag))->Tile_Set_2(0xfaf, (int)node);
                             flag = val->DereferenceIfNotNull(flag);
                         }
                     }
-                    if ((*DAT_011dab50.FUN_00877a30(p))->f1c == 2)
+                    if ((*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->f1c == 2)
                     {
-                        res->SetUInt(0x1007, (*DAT_011dab50.FUN_00877a30(p))->f20 - 1);
+                        res->SetUInt(0x1007, (*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->f20 - 1);
                     }
-                    if ((*DAT_011dab50.FUN_00877a30(p))->f24 != 0)
+                    if ((*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->f24 != 0)
                     {
-                        res->SetUInt(0x1008, (*DAT_011dab50.FUN_00877a30(p))->f24);
+                        res->SetUInt(0x1008, (*StartMenu_pUserOptionsA_View.FUN_00877a30(p))->f24);
                     }
-                    StartMenu_DisplayOption(*DAT_011dab50.FUN_00877a30(p), res);
+                    StartMenu_DisplayOption(*StartMenu_pUserOptionsA_View.FUN_00877a30(p), res);
                 }
             }
 
-            for (kIter = 0; (unsigned int)kIter < DAT_011dab88.FUN_0044ddc0(); kIter++)
+            for (kIter = 0; (unsigned int)kIter < StartMenu_pOptionsA_View.FUN_0044ddc0(); kIter++)
             {
-                if ((*DAT_011dab88.FUN_00877a30(kIter))->FUN_007cc5d0(aiModes))
+                if ((*StartMenu_pOptionsA_View.FUN_00877a30(kIter))->StartMenu_Option_IsForModes(aiModes))
                 {
-                    j = reinterpret_cast<LbT&>(m_kDownloadOptions).CreateListItem(*DAT_011dab88.FUN_00877a30(kIter),
-                                          (int)(*DAT_011dab88.FUN_00877a30(kIter))->GetValueText, 0,
+                    j = reinterpret_cast<LbT&>(m_kDownloadOptions).ListBox_AddItem(*StartMenu_pOptionsA_View.FUN_00877a30(kIter),
+                                          (int)(*StartMenu_pOptionsA_View.FUN_00877a30(kIter))->GetValueText, 0,
                                           (int)"lb_meter_template");
-                    j->SetName((*DAT_011dab88.FUN_00877a30(kIter))->GetValueText);
-                    j->FUN_00700320(0x1007, 0x10);
+                    j->SetName((*StartMenu_pOptionsA_View.FUN_00877a30(kIter))->GetValueText);
+                    j->Tile_Set_2(0x1007, 0x10);
                     pM = reinterpret_cast<TV38*>(j->Tile_GetChildByID(0x64));
-                    q = pM->FindTraitValue(0xfa3);
+                    q = pM->Tile_GetValueQ(0xfa3);
                     q->RemoveFromReactions();
                     q->Tile_Value_SetFloat_00a0a270(0.0f, true);
                     pForm = pM->Tile_GetValue(0xfaf);
                     pForm->RemoveFromReactions();
                     pForm->Tile_Value_SetFloat_00a0a270(0.0f, true);
                     pM = reinterpret_cast<TV38*>(j->Tile_GetChildByID(0x66));
-                    q = pM->FindTraitValue(0xfa3);
+                    q = pM->Tile_GetValueQ(0xfa3);
                     q->RemoveFromReactions();
                     q->Tile_Value_SetFloat_00a0a270(0.0f, true);
                     pForm = pM->Tile_GetValue(0xfaf);
                     pForm->RemoveFromReactions();
                     pForm->Tile_Value_SetFloat_00a0a270(0.0f, true);
                     pM = reinterpret_cast<TV38*>(j->Tile_GetChildByID(0x65));
-                    q = pM->FindTraitValue(0xfa3);
+                    q = pM->Tile_GetValueQ(0xfa3);
                     q->RemoveFromReactions();
                     q->Tile_Value_SetFloat_00a0a270(1.0f, true);
                     pForm = pM->Tile_GetValue(0xfaf);
@@ -6676,19 +6688,19 @@ void OptionListPopulation::StartMenu_PopulateOptionsListBox(int aiModes)
     cnt = 0.0f;
     if (8 & aiModes)
     {
-        cnt = BSMAX_00404010(cnt, reinterpret_cast<Tile*>(pMenu)->FUN_00a011b0(0x1005));
+        cnt = BSMAX_2(cnt, reinterpret_cast<Tile*>(pMenu)->FUN_00a011b0(0x1005));
     }
     if (aiModes & 0x10)
     {
-        cnt = BSMAX_00404010(cnt, reinterpret_cast<Tile*>(pMenu)->FUN_00a011b0(0x1006));
+        cnt = BSMAX_2(cnt, reinterpret_cast<Tile*>(pMenu)->FUN_00a011b0(0x1006));
     }
     if (aiModes & 0x20)
     {
-        cnt = BSMAX_00404010(cnt, reinterpret_cast<Tile*>(pMenu)->FUN_00a011b0(0x1007));
+        cnt = BSMAX_2(cnt, reinterpret_cast<Tile*>(pMenu)->FUN_00a011b0(0x1007));
     }
     if (aiModes & 0x40)
     {
-        cnt = BSMAX_00404010(cnt, reinterpret_cast<Tile*>(pMenu)->FUN_00a011b0(0x1008));
+        cnt = BSMAX_2(cnt, reinterpret_cast<Tile*>(pMenu)->FUN_00a011b0(0x1008));
     }
     reinterpret_cast<Tile*>(pMenu)->Tile_Set(Tile_AddUserTrait("_center_x", -1), cnt, true);
 }
@@ -6751,9 +6763,9 @@ struct MenuTile_7d
 
     double FUN_00a011b0(int);
 
-    void FUN_00700320(int, int);
+    void Tile_Set_2(int, int);
 
-    void Tile_Set_00a01350(int, const char*);
+    void Tile_Set_4(int, const char*);
 };
 
 struct ActionEntry_7d
@@ -6785,30 +6797,30 @@ struct DialogSetting_7d
 
     const char* FUN_004c69f0();
 
-    const char* FUN_00403df0();
-    const char* FUN_00403df0(int);
+    const char* Setting_String_2();
+    const char* Setting_String_2(int);
 };
 
-extern DialogSetting_7d g_011d4750;
+extern DialogSetting_7d sKeyLocked; // src: XBOX_RETAIL_PDB 0x8301bf6c (old: g_011d4750)
 
-extern DialogSetting_7d g_011d3108;
+extern DialogSetting_7d sButtonLocked; // src: XBOX_RETAIL_PDB 0x8301bf78 (old: g_011d3108)
 
 extern DialogSetting_7d* g_011d5730[];
 
 struct StartMenuInput_7d : StartMenu
 {
 
-    bool FUN_004a4080(unsigned int flag);
+    bool StartMenu_IsFlagSet(unsigned int flag);
 
     void StartMenu_PopulateControlsListBox();
 
     void FadeTile(int index, int value, unsigned int trait, float delay);
 
-    bool FUN_007ce8f0();
+    bool StartMenu_WaitingForControlRemapButtonPress();
 
     void StartMenu_SetFlag(int index, bool enable);
 
-    bool HandleBindingInput();
+    bool StartMenu_ActionMappingIdle();
 };
 
 static InputDevice_7d* GetInputDevice_7d()
@@ -6824,17 +6836,18 @@ static void ShowInvalidBindingMessage_7d()
 
     const char* details = reinterpret_cast<DialogSetting_7d*>(&g_011d38b8)->FUN_004c69f0();
 
-    const char* label = g_011d4750.FUN_00403df0();
+    const char* label = sKeyLocked.Setting_String_2();
 
     Interface_CreateMessageMenu(label, 0, 0, 0, 1, 0x12, 0.0f, 0.0f, details, 0);
 }
 
 // @fnv 0x007d52a0
-bool StartMenuInput_7d::HandleBindingInput()
+// src: XBOX_RETAIL_PDB 0x82592468
+bool StartMenuInput_7d::StartMenu_ActionMappingIdle()
 
 {
 
-    if (FUN_004a4080(0x1000))
+    if (StartMenu_IsFlagSet(0x1000))
     {
 
         if (reinterpret_cast<MenuTile_7d*>(m_pTiles[2])->Tile_GetFadeFinished(Tile_AddUserTrait(str_0107702c, -1)))
@@ -6848,9 +6861,9 @@ bool StartMenuInput_7d::HandleBindingInput()
 
                 FadeTile(2, 1, Tile_AddUserTrait(str_0107702c, -1), DAT_0105559c);
 
-                reinterpret_cast<MenuTile_7d*>(m_pTiles[15])->FUN_00700320(0x1004, !static_cast<int>(InterfaceManager_Has360Controller()));
+                reinterpret_cast<MenuTile_7d*>(m_pTiles[15])->Tile_Set_2(0x1004, !static_cast<int>(InterfaceManager_Has360Controller()));
             }
-            else if (FUN_007ce8f0() && !Interface_IsConsoleVisible())
+            else if (StartMenu_WaitingForControlRemapButtonPress() && !Interface_IsConsoleVisible())
             {
 
                 bool mapped = false;
@@ -6879,7 +6892,7 @@ bool StartMenuInput_7d::HandleBindingInput()
 
                             {
 
-                                Interface_CreateMessageMenu(g_011d4750.FUN_00403df0(), 0, 0, 0, 1, 0x12, 0.0f, 0.0f,
+                                Interface_CreateMessageMenu(sKeyLocked.Setting_String_2(), 0, 0, 0, 1, 0x12, 0.0f, 0.0f,
                                              reinterpret_cast<DialogSetting_7d*>(&g_011d38b8)->FUN_004c69f0(), 0);
                             }
 
@@ -6983,16 +6996,16 @@ bool StartMenuInput_7d::HandleBindingInput()
                         ->ListBox_ItemChange_Traverse(&UpdateBindingText, 0, 0x7fffffff);
 
                     reinterpret_cast<MenuTile_7d*>(m_pTiles[16])
-                        ->Tile_Set_00a01350(
+                        ->Tile_Set_4(
                             0xfc4,
                             g_011d5730[*reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x1c8)]
-                                ->FUN_00403df0(1));
+                                ->Setting_String_2(1));
 
                     StartMenu_SetFlag(2, true);
                 }
             }
 
-            if (InterfaceManager_Has360Controller() && FUN_007ce8f0())
+            if (InterfaceManager_Has360Controller() && StartMenu_WaitingForControlRemapButtonPress())
             {
 
                 int b;
@@ -7007,7 +7020,7 @@ bool StartMenuInput_7d::HandleBindingInput()
 
                     {
 
-                        Interface_CreateMessageMenu(g_011d3108.FUN_00403df0(), 0, 0, 0, 1, 0x12, 0.0f, 0.0f,
+                        Interface_CreateMessageMenu(sButtonLocked.Setting_String_2(), 0, 0, 0, 1, 0x12, 0.0f, 0.0f,
                                      reinterpret_cast<DialogSetting_7d*>(&g_011d38b8)->FUN_004c69f0(), 0);
                     }
                 }
@@ -7023,29 +7036,30 @@ bool StartMenuInput_7d::HandleBindingInput()
 }
 }  // namespace fnv_007d52a0
 
-struct FUN_007d62e0_shell : public StartMenu
+struct StartMenu_View10 : public StartMenu // src: XBOX_RETAIL_PDB 0x8258e1a0 (old: FUN_007d62e0_shell)
 {
-    void EnableAndRemoveHighlightedItem();
+    void StartMenu_ReturnToSaveLoad();
 };
 
 // @fnv 0x007d62e0
+// src: XBOX_RETAIL_PDB 0x8258e1a0
 // pdb: StartMenu::ReturnToSaveLoad | StartMenu.obj | debug, object-file gap fill, medium
-void FUN_007d62e0_shell::EnableAndRemoveHighlightedItem()
+void StartMenu_View10::StartMenu_ReturnToSaveLoad()
 {
     this->m_kOptionHelper.SetEnabled(true);
     this->m_kOptionHelper.RemoveItem(this->m_kOptionHelper.GetHighlightedItem());
     this->m_pTiles[6]->Set(0x1004, 1);
     if (!InterfaceManager_Has360Controller())
     {
-        ((FUN_0075f6f0_shell*)this)->StartMenu_SetFlag(0x40000, false);
+        ((StartMenu_View4*)this)->StartMenu_SetFlag(0x40000, false);
     }
 }
 
-extern int DAT_0107704c;
+extern int StartMenu_UserOption_vftable; // src: EXE 0x0107704c (old: DAT_0107704c)
 
-void __cdecl FormHeapFreeAndLog_00401030(int value);
+void __cdecl OperatorDelete(int value);
 
-struct FUN_007d64d0_cls
+struct StartMenu_UserOption_View2 // src: XBOX_DEBUG_PDB 0x82ac08a8 (old: FUN_007d64d0_cls)
 {
     int m_vptr;
     int unk04;
@@ -7065,12 +7079,12 @@ struct FUN_007d64d0_cls
 // Sets the vtable pointer, passes m_28 to FUN_00401030, then calls InitPointer on this object.
 // @fnv 0x007d64d0
 // pdb: StartMenu::UserOption::~UserOption | StartMenu.obj | debug, object-file gap fill, medium
-void FUN_007d64d0_cls::Initialize()
+void StartMenu_UserOption_View2::Initialize()
 {
-    m_vptr = (int)&DAT_0107704c;
+    m_vptr = (int)&StartMenu_UserOption_vftable;
     int value = m_28;
-    FormHeapFreeAndLog_00401030(value);
-    ((FUN_007ce690_cls*)this)->InitPointer();
+    OperatorDelete(value);
+    ((StartMenu_Option_View2*)this)->InitPointer();
 }
 
 struct FlagOwner
@@ -7081,13 +7095,13 @@ struct Manager
 {
     FlagOwner* FUN_007d6720();
 };
-Manager* __cdecl FUN_00af2640();
+Manager* __cdecl BSSystemUtility_QInstance();
 struct TimerProxy
 {
     float BSMultiBoundCapsule_QMultiBoundRadius();
 };
 extern TimerProxy* DAT_011c3f3c;
-extern bool DAT_011daacd, DAT_011daace;
+extern bool StartMenu_bRestartingGame, DAT_011daace; // src: XBOX_RETAIL_PDB 0x830734f5 (old: DAT_011daacd)
 extern const float DAT_01012054;
 extern const double DAT_01012060;
 struct PanelProxy
@@ -7203,32 +7217,33 @@ struct Context
     unsigned int unk16c;
     unsigned int unk170;
     ItemListProxy list;
-    bool FUN_004a4080(unsigned int);
+    bool StartMenu_IsFlagSet(unsigned int);
     void StartMenu_SetFlag(unsigned int, bool);
-    void ProcessSaveLoadList();
+    void StartMenu__BackOutToMainListbox();
     void StartMenu_UpdateCanLoadStatus();
     void ApplyUserOptions();
     void FadeTile(int, int, unsigned int, float);
-    void UpdatePanelState();
+    void StartMenu__UpdateProfileSpecificData();
 };
-// Refreshes the list and toggles panel flags based on FUN_004a4080 checks, timer comparison against DAT_01012060, and DAT_011daac0 state.
+// Refreshes the list and toggles panel flags based on StartMenu_IsFlagSet checks, timer comparison against DAT_01012060, and StartMenu_pMe state.
 // @fnv 0x007d6550
+// src: XBOX_RETAIL_PDB 0x825929f8
 // pdb: StartMenu::_UpdateProfileSpecificData | StartMenu.obj | debug, call graph (shared callers), medium
 // pdb locals: bonline, bsignedIn, pxgp
-void Context::UpdatePanelState()
+void Context::StartMenu__UpdateProfileSpecificData()
 {
-    if (!FUN_004a4080(0x10000))
+    if (!StartMenu_IsFlagSet(0x10000))
     {
         list.Refresh();
-        if (!FUN_004a4080(0x80000))
-            ProcessSaveLoadList();
-        if (!FUN_004a4080(1))
+        if (!StartMenu_IsFlagSet(0x80000))
+            StartMenu__BackOutToMainListbox();
+        if (!StartMenu_IsFlagSet(1))
         {
-            bool j = FUN_00af2640()->FUN_007d6720()->TESTextureList_GetTextureCount();
+            bool j = BSSystemUtility_QInstance()->FUN_007d6720()->TESTextureList_GetTextureCount();
             bool a = j;
-            if (a && DAT_011daac0 && !reinterpret_cast<Context*>(DAT_011daac0)->FUN_004a4080(0x400) && true)
+            if (a && StartMenu_pMe && !reinterpret_cast<Context*>(StartMenu_pMe)->StartMenu_IsFlagSet(0x400) && true)
             {
-                reinterpret_cast<Context*>(DAT_011daac0)->StartMenu_SetFlag(0x400, true);
+                reinterpret_cast<Context*>(StartMenu_pMe)->StartMenu_SetFlag(0x400, true);
                 DAT_011daace = true;
             }
             StartMenu_SetFlag(0x80, true);
@@ -7237,7 +7252,7 @@ void Context::UpdatePanelState()
         ApplyUserOptions();
         StartMenu_SetFlag(2, false);
     }
-    if (FUN_004a4080(0x20000))
+    if (StartMenu_IsFlagSet(0x20000))
     {
         StartMenu_SetFlag(0x20000, false);
     }
@@ -7245,11 +7260,11 @@ void Context::UpdatePanelState()
     {
         if (!DAT_011c3f3c || !(DAT_011c3f3c->BSMultiBoundCapsule_QMultiBoundRadius() > DAT_01012060))
         {
-            DAT_011daacd = false;
+            StartMenu_bRestartingGame = false;
             FadeTile(0, 1, 0x80000000, DAT_01012054);
             panel.ListBox_StartMenu_Option_SetEnabled(true);
         }
-        if (FUN_004a4080(0x10000))
+        if (StartMenu_IsFlagSet(0x10000))
         {
             if (!DAT_011c3f3c || !(DAT_011c3f3c->BSMultiBoundCapsule_QMultiBoundRadius() > DAT_01012060))
             {
@@ -7279,12 +7294,12 @@ struct Iter
     Iter* __thiscall FUN_00726070();
 };
 
-struct FUN_007d8fe0_shell
+struct ListBox_View192 // src: XBOX_DEBUG_PDB 0x82ac65a0 (old: FUN_007d8fe0_shell)
 {
-    void __thiscall ApplySelectionAction_Thunk(int v);
+    void __thiscall Deselect(int v);
 };
 
-struct FUN_007d7b50_shell
+struct ListBox_View186 // src: XBOX_RETAIL_PDB 0x8258e398 (old: FUN_007d7b50_shell)
 {
     void __thiscall ListBox_StartMenu_Option_DeselectAll(unsigned char abUnfilteredOnly);
 };
@@ -7295,13 +7310,13 @@ struct FUN_007d7b50_shell
 // pdb: ListBox<StartMenu::Option *>::DeselectAll | StartMenu.obj | retail, call graph, high
 // pdb params: abUnfilteredOnly
 // pdb locals: pnode
-void __thiscall FUN_007d7b50_shell::ListBox_StartMenu_Option_DeselectAll(unsigned char abUnfilteredOnly)
+void __thiscall ListBox_View186::ListBox_StartMenu_Option_DeselectAll(unsigned char abUnfilteredOnly)
 {
     Iter* it = this ? (Iter*)((char*)this + 4) : 0;
     for (; it != 0 && it->FUN_006815c0()->f0 != 0; it = it->FUN_00726070())
     {
         if (abUnfilteredOnly == 0 || ((X*)it->FUN_006815c0()->f0)->b8 == 0)
-            ((FUN_007d8fe0_shell*)this)->ApplySelectionAction_Thunk((int)((X*)it->FUN_006815c0()->f0)->f0);
+            ((ListBox_View192*)this)->Deselect((int)((X*)it->FUN_006815c0()->f0)->f0);
     }
 }
 }  // namespace fnv_007d7b50
@@ -7321,7 +7336,7 @@ int __cdecl CopyStartMenuPath(char* Destination, unsigned int SizeInBytes, const
 int __cdecl AppendStartMenuPath(char* Destination, unsigned int SizeInBytes, const char* Source);
 const char* __cdecl PrepareScriptMessage(const char*, bool);
 struct GlobalObject2_0045cfe0;
-extern GlobalObject2_0045cfe0 g_011c3f74;
+extern GlobalObject2_0045cfe0 sLocalSavePath; // src: XBOX_RETAIL_PDB 0x82ffaa34 (old: g_011c3f74)
 
 // Builds a path from FUN_004dc110 and a prepared script message, then calls CreateDirectoryA on it and returns the result.
 // @fnv 0x0084ff30
@@ -7330,20 +7345,20 @@ extern GlobalObject2_0045cfe0 g_011c3f74;
 int StartMenuSaveDirectory::CreateScriptMessageDirectory(char* pcPathBuffer)
 {
     CopyStartMenuPath(pcPathBuffer, 0x104u, BSUtilities_GetPersonalPath());
-    AppendStartMenuPath(pcPathBuffer, 0x104u, PrepareScriptMessage(((InventoryMenuSetting*)&g_011c3f74)->FUN_00403df0(), false));
+    AppendStartMenuPath(pcPathBuffer, 0x104u, PrepareScriptMessage(((InventoryMenuSetting*)&sLocalSavePath)->Setting_String_2(), false));
     return CreateDirectoryA(pcPathBuffer, 0);
 }
 
 namespace fnv_007d69f0 {
-struct Item_007d69f0
+struct BSContentPackage_View2 // src: XBOX_DEBUG_PDB 0x83005648 (old: Item_007d69f0)
 {
     void* BSContentPackage_DisplayName();
 };
 
-struct Node_007d69f0
+struct NiPoint3_View136 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: Node_007d69f0)
 {
-    Item_007d69f0** B006815c0();
-    Node_007d69f0* FUN_00726070();
+    BSContentPackage_View2** B006815c0();
+    NiPoint3_View136* FUN_00726070();
 };
 
 struct List_007d69f0
@@ -7351,7 +7366,7 @@ struct List_007d69f0
     bool FUN_008256d0();
 };
 
-struct ListBox_007d69f0
+struct ListBox_View203 // src: XBOX_RETAIL_PDB 0x825339c0 (old: ListBox_007d69f0)
 {
     virtual void v00();
     virtual void v01();
@@ -7364,54 +7379,54 @@ struct ListBox_007d69f0
     void ListBox_int_AddItem(int aAssociatedData, char* apcItemString, int apCompareFn, int apcTemplateName);
 };
 
-struct DLC_007d69f0
+struct BSDLCSystemUtility // src: XBOX_RETAIL_PDB 0x82824cf0 (old: DLC_007d69f0)
 {
     void AddInstalledDlcPackages(int a, int b);
     void BSDLCSystemUtility_MountDLC(int anPlayerIndex, int cb);
     List_007d69f0* FUN_007d6bb0();
-    Node_007d69f0* GetOffsetC();
+    NiPoint3_View136* GetOffsetC();
 };
 
-struct Holder_007d69f0
+struct BSSystemUtility_View4 // src: XBOX_DEBUG_PDB 0x825588e8 (old: Holder_007d69f0)
 {
-    DLC_007d69f0* FUN_005dfa10();
+    BSDLCSystemUtility* BSSystemUtility_QDLCUtility();
 };
 
-Holder_007d69f0* __cdecl FUN_00af2640();
+BSSystemUtility_View4* __cdecl BSSystemUtility_QInstance();
 
 // These entry points are not yet declared by the shared TESDataHandler header.
 // Keep their receiver ABI explicit without a substitute TESDataHandler class.
 int __fastcall FUN_0046fdf0(TESDataHandler*);
 void __cdecl CompileFiles();
-void __fastcall FUN_00465040(TESDataHandler*);
+void __fastcall TESDataHandler_FixAllScriptIDs(TESDataHandler*);
 
-struct SLG_007d69f0
+struct BGSSaveLoadGame_View14 // src: XBOX_DEBUG_PDB 0x82531948 (old: SLG_007d69f0)
 {
     bool BGSSaveLoadGame_SetGlobalAllowChanges(bool b);
 };
 
-struct PL_007d69f0
+struct ProcessLists_View77 // src: XBOX_RETAIL_PDB 0x826ea918 (old: PL_007d69f0)
 {
     void ProcessLists_InitPackageLocations();
 };
 
-struct TIM_007d69f0
+struct TESIdleManager_View14 // src: XBOX_RETAIL_PDB 0x82412a88 (old: TIM_007d69f0)
 {
     void TESIdleManager_RebuildRootFilenameLists();
 };
 
-struct InvSetting_007d69f0
+struct Setting_View43 // src: XBOX_DEBUG_PDB 0x824a60c0 (old: InvSetting_007d69f0)
 {
-    char* FUN_00403df0();
+    char* Setting_String_2();
 };
 
 
-extern TESDataHandler* DAT_011c3f2c;
-extern SLG_007d69f0* DAT_011ddf38;
-extern PL_007d69f0 DAT_011e0e80;
-extern TIM_007d69f0* DAT_011cb6a0;
-extern StartMenu* DAT_011daac0;
-extern InvSetting_007d69f0 DAT_011d3ad4;
+extern TESDataHandler* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+extern BGSSaveLoadGame_View14* pSaveLoadGame; // src: XBOX_RETAIL_PDB 0x83077260 (old: DAT_011ddf38)
+extern ProcessLists_View77 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
+extern TESIdleManager_View14* pIdleManager; // src: XBOX_RETAIL_PDB 0x8306be50 (old: DAT_011cb6a0)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern Setting_View43 sOldDownloadsAvailable_View; // src: XBOX_RETAIL_PDB 0x8301bca8 (old: DAT_011d3ad4)
 extern int DAT_01000000;
 
 void __cdecl MessageMenu_ClearMessageQueue();
@@ -7425,30 +7440,30 @@ void __cdecl FUN_00ecacb2(char* dst, void* src, unsigned int size);
 void __cdecl StartMenu_LoadDownloadedContent()
 {
     int zero = 0;
-    FUN_00af2640()->FUN_005dfa10()->AddInstalledDlcPackages(zero, -1);
-    FUN_00af2640()->FUN_005dfa10()->BSDLCSystemUtility_MountDLC(zero, 0);
-    if (FUN_0046fdf0(DAT_011c3f2c))
+    BSSystemUtility_QInstance()->BSSystemUtility_QDLCUtility()->AddInstalledDlcPackages(zero, -1);
+    BSSystemUtility_QInstance()->BSSystemUtility_QDLCUtility()->BSDLCSystemUtility_MountDLC(zero, 0);
+    if (FUN_0046fdf0(pDataHandler))
     {
-        bool bOld4 = DAT_011ddf38->BGSSaveLoadGame_SetGlobalAllowChanges(false);
-        reinterpret_cast<void (__thiscall*)(TESDataHandler*, int)>(CompileFiles)(DAT_011c3f2c, 1);
-        FUN_00465040(DAT_011c3f2c);
-        DAT_011ddf38->BGSSaveLoadGame_SetGlobalAllowChanges(bOld4);
-        DAT_011e0e80.ProcessLists_InitPackageLocations();
-        DAT_011c3f2c->UpdateAutoCalcNPCs();
+        bool bOld4 = pSaveLoadGame->BGSSaveLoadGame_SetGlobalAllowChanges(false);
+        reinterpret_cast<void (__thiscall*)(TESDataHandler*, int)>(CompileFiles)(pDataHandler, 1);
+        TESDataHandler_FixAllScriptIDs(pDataHandler);
+        pSaveLoadGame->BGSSaveLoadGame_SetGlobalAllowChanges(bOld4);
+        ReferenceProcessLists.ProcessLists_InitPackageLocations();
+        pDataHandler->UpdateAutoCalcNPCs();
     }
-    DAT_011cb6a0->TESIdleManager_RebuildRootFilenameLists();
+    pIdleManager->TESIdleManager_RebuildRootFilenameLists();
     MessageMenu_ClearMessageQueue();
     Interface_CloseMessageMenu();
-    DLC_007d69f0* kPDLC = FUN_00af2640()->FUN_005dfa10();
+    BSDLCSystemUtility* kPDLC = BSSystemUtility_QInstance()->BSSystemUtility_QDLCUtility();
     if (!kPDLC->FUN_007d6bb0()->FUN_008256d0())
     {
-        static_cast<OptionMenuOperations*>(DAT_011daac0)->StartMenu_SetFlag((int)&DAT_01000000, 1);
+        static_cast<OptionMenuOperations*>(StartMenu_pMe)->StartMenu_SetFlag((int)&DAT_01000000, 1);
     }
-    DAT_011daac0->m_kOptionIndexList.RemoveAll();
-    DAT_011daac0->m_kOptionIndexList.AddItem(-1, DAT_011d3ad4.FUN_00403df0(), 0, 0);
+    StartMenu_pMe->m_kOptionIndexList.RemoveAll();
+    StartMenu_pMe->m_kOptionIndexList.AddItem(-1, sOldDownloadsAvailable_View.Setting_String_2(), 0, 0);
     char* p;
-    Item_007d69f0* pItem2 = 0;
-    Node_007d69f0* pNode = kPDLC->GetOffsetC();
+    BSContentPackage_View2* pItem2 = 0;
+    NiPoint3_View136* pNode = kPDLC->GetOffsetC();
     while (pNode != 0)
     {
         pItem2 = *pNode->B006815c0();
@@ -7458,7 +7473,7 @@ void __cdecl StartMenu_LoadDownloadedContent()
             char j[0x104];
             FUN_00ecacb2(j, e, 0x104);
             p = j;
-            DAT_011daac0->m_kOptionIndexList.AddItem(0, p, 0, 0);
+            StartMenu_pMe->m_kOptionIndexList.AddItem(0, p, 0, 0);
         }
         pNode = pNode->FUN_00726070();
     }
@@ -7467,12 +7482,12 @@ void __cdecl StartMenu_LoadDownloadedContent()
 
 namespace fnv_007d4df0 {
 extern Setting DAT_011dabb0x;
-extern Setting DAT_011d1f14, DAT_011c3cb4, DAT_011d3b2c, DAT_011d3954, DAT_011d21b4;
+extern Setting sSaveGameCorruptMenuMessage_View, g_sLanguage, sLevelAbbrev, sPlayTime, sVersionNumber; // src: XBOX_RETAIL_PDB 0x8301cb90 (old: DAT_011d1f14)
 struct GlobX
 {
     bool GetBoolValue();
 };
-extern GlobX DAT_011dabb0;
+extern GlobX bFadeInScreenShot; // src: XBOX_RETAIL_PDB 0x830255d0 (old: DAT_011dabb0)
 struct ListX
 {
     BGSSaveLoadFileEntry* FUN_007a1910();
@@ -7482,7 +7497,7 @@ struct HudX
     void StartMenu_IdleTimer_Start();
     void Reset();
 };
-HudX* FUN_007cb710();
+HudX* StartMenu_IdleTimer_Instance();
 bool InterfaceManager_Has360Controller();
 int __cdecl BSstrcmp(const char* a, const char* b);
 int __cdecl Tile_AddUserTrait(const char* s, int i);
@@ -7510,9 +7525,9 @@ void OptionMenuOperations::StartMenu_UpdateHighlightedSaveGameInfo()
     BGSSaveLoadFileEntry* pkItem9 = reinterpret_cast<fnv_007d4df0::ListX*>(&m_kOptionHelper)->FUN_007a1910();
     if (pkItem9)
     {
-        if (fnv_007d4df0::InterfaceManager_Has360Controller() && DAT_011dabb0.GetBoolValue())
+        if (fnv_007d4df0::InterfaceManager_Has360Controller() && bFadeInScreenShot.GetBoolValue())
         {
-            fnv_007d4df0::FUN_007cb710()->StartMenu_IdleTimer_Start();
+            fnv_007d4df0::StartMenu_IdleTimer_Instance()->StartMenu_IdleTimer_Start();
             bA = true;
             m_pTiles[11]->Tile_Set(0xfa9, 0.0f, true);
         }
@@ -7522,7 +7537,7 @@ void OptionMenuOperations::StartMenu_UpdateHighlightedSaveGameInfo()
         }
         if (pkItem9->IsCorrupt())
         {
-            m_pTiles[12]->Tile_Set_00a01350(0xfc4, DAT_011d1f14.FUN_00403df0(), true);
+            m_pTiles[12]->Tile_Set_4(0xfc4, sSaveGameCorruptMenuMessage_View.Setting_String_2(), true);
             abShow8[0] = true;
             abShow8[1] = false;
             abShow8[2] = false;
@@ -7534,33 +7549,33 @@ void OptionMenuOperations::StartMenu_UpdateHighlightedSaveGameInfo()
             char acSpace2[2];
             acSpace2[0] = 0;
             acSpace2[1] = 0;
-            if (!fnv_007d4df0::BSstrcmp(DAT_011c3cb4.FUN_00403df0(), "FRENCH"))
+            if (!fnv_007d4df0::BSstrcmp(g_sLanguage.Setting_String_2(), "FRENCH"))
                 acSpace2[0] = ' ';
-            m_pTiles[12]->Tile_Set_00a01350(0xfc4, pcName8, true);
+            m_pTiles[12]->Tile_Set_4(0xfc4, pcName8, true);
             abShow8[0] = pcName8 != 0;
             BSStringT<char> kStr6;
-            kStr6.PrintfString("%s %d%s: %s", DAT_011d3b2c.FUN_00403df0(), ::BGSSaveLoadFileEntry_GetPlayerLevel(pkItem9), acSpace2,
+            kStr6.PrintfString("%s %d%s: %s", sLevelAbbrev.Setting_String_2(), ::BGSSaveLoadFileEntry_GetPlayerLevel(pkItem9), acSpace2,
                                pkItem9->GetPlayerTitle());
-            m_pTiles[18]->Tile_Set_00a01350(0xfc4, kStr6.String(), true);
+            m_pTiles[18]->Tile_Set_4(0xfc4, kStr6.String(), true);
             abShow8[1] = true;
-            kStr6.PrintfString("%s%s: %s", DAT_011d3954.FUN_00403df0(), acSpace2, ::BGSSaveLoadFileEntry_GetPlayTime(pkItem9));
-            m_pTiles[19]->Tile_Set_00a01350(0xfc4, kStr6.String(), true);
+            kStr6.PrintfString("%s%s: %s", sPlayTime.Setting_String_2(), acSpace2, ::BGSSaveLoadFileEntry_GetPlayTime(pkItem9));
+            m_pTiles[19]->Tile_Set_4(0xfc4, kStr6.String(), true);
             abShow8[2] = true;
-            kStr6.PrintfString("%s%s: %s", DAT_011d21b4.FUN_00403df0(), acSpace2, ::ComputeValue_005a8080(pkItem9));
-            m_pTiles[22]->Tile_Set_00a01350(0xfc4, kStr6.String(), true);
+            kStr6.PrintfString("%s%s: %s", sVersionNumber.Setting_String_2(), acSpace2, ::ComputeValue_005a8080(pkItem9));
+            m_pTiles[22]->Tile_Set_4(0xfc4, kStr6.String(), true);
             abShow8[3] = true;
         }
     }
     else if (fnv_007d4df0::InterfaceManager_Has360Controller())
     {
-        fnv_007d4df0::FUN_007cb710()->Reset();
+        fnv_007d4df0::StartMenu_IdleTimer_Instance()->Reset();
     }
-    m_pTiles[4]->FUN_00700320(fnv_007d4df0::Tile_AddUserTrait("_target", -1), (int)(pkItem9 != 0));
-    m_pTiles[11]->FUN_00700320(0xfa3, (int)bA);
-    m_pTiles[12]->FUN_00700320(0xfa3, (int)abShow8[0]);
-    m_pTiles[18]->FUN_00700320(0xfa3, (int)abShow8[1]);
-    m_pTiles[19]->FUN_00700320(0xfa3, (int)abShow8[2]);
-    m_pTiles[22]->FUN_00700320(0xfa3, (int)abShow8[3]);
+    m_pTiles[4]->Tile_Set_2(fnv_007d4df0::Tile_AddUserTrait("_target", -1), (int)(pkItem9 != 0));
+    m_pTiles[11]->Tile_Set_2(0xfa3, (int)bA);
+    m_pTiles[12]->Tile_Set_2(0xfa3, (int)abShow8[0]);
+    m_pTiles[18]->Tile_Set_2(0xfa3, (int)abShow8[1]);
+    m_pTiles[19]->Tile_Set_2(0xfa3, (int)abShow8[2]);
+    m_pTiles[22]->Tile_Set_2(0xfa3, (int)abShow8[3]);
 }
 
 
@@ -7595,7 +7610,7 @@ struct SMStringSetting
 };
 struct SMTextSetting
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 struct SMMessageMenu
 {
@@ -7619,17 +7634,17 @@ extern const char DAT_01011584[];  // ""
 SMMessageTile* __cdecl Tile_GetMenuByClass(int aiMenuID);
 int __cdecl BSMAX_00647b70(int aiA, int aiB);
 int __cdecl MinInt(int aiA, int aiB);
-void __cdecl FUN_0078d2d0(int aiValue);
+void __cdecl LoadingMenu_SetupForStartMenu(int aiValue);
 void __cdecl Interface_CreateMessageMenu(const char* apText, int a1, int a2, int a3, int a4, int aiType, float afA, float afB,
                           const char* apButton, ...);
-void __cdecl ProcessArcList();
+void __cdecl ArchiveManager_ReloadArchiveFilenamesAndIndices();
 void __cdecl StartMenu_LoadDownloadedContent();
 
 struct SMStartMenu : StartMenu
 {
     void SetFlag(Flag aFlag, bool abSet);
     void FadeTile(int aiA, int aiB, int aiTrait, float afValue);
-    void UpdatePanelState();
+    void StartMenu__UpdateProfileSpecificData();
     bool StartMenu_MainMenuIdle();
 };
 extern SMStartMenu* g_pkSMStartMenu;
@@ -7652,11 +7667,11 @@ bool SMStartMenu::StartMenu_MainMenuIdle()
         if (fTileAlpha == 0.0)
         {
             FadeTile(3, 1, 0xfa9, 1.0f);
-            FUN_0078d2d0(1);
+            LoadingMenu_SetupForStartMenu(1);
         }
         else if (fTileAlpha == 255.0)
         {
-            UpdatePanelState();
+            StartMenu__UpdateProfileSpecificData();
             int iMinOpacity;
             int iValue = *g_kSMHudOpacity.Int();
             iMinOpacity = 30;
@@ -7677,7 +7692,7 @@ bool SMStartMenu::StartMenu_MainMenuIdle()
         else if (pkMessage->Tile_GetMenu()->FUN_0059bb30() == 1)
         {
             SetFlag(FLAG_DLC_WAIT_MESSAGE, false);
-            ProcessArcList();
+            ArchiveManager_ReloadArchiveFilenamesAndIndices();
             StartMenu_LoadDownloadedContent();
         }
     }
@@ -7689,8 +7704,8 @@ bool SMStartMenu::StartMenu_MainMenuIdle()
     if (IsFlagSet(FLAG_DLC_CORRUPT_MESSAGE) && !Tile_GetMenuByClass(1001))
     {
         SetFlag(FLAG_DLC_CORRUPT_MESSAGE, false);
-        Interface_CreateMessageMenu(g_kSMDLCCorruptText.FUN_00403df0(), 0, 0, 0, 0, 18, 0.0f, 0.0f,
-                     g_kSMDLCCorruptButton.FUN_00403df0(), 0);
+        Interface_CreateMessageMenu(g_kSMDLCCorruptText.Setting_String_2(), 0, 0, 0, 0, 18, 0.0f, 0.0f,
+                     g_kSMDLCCorruptButton.Setting_String_2(), 0);
     }
     return true;
 }
@@ -7701,22 +7716,22 @@ namespace fnv_007d5af0 {
 struct SaveListOps
 {
     bool ListBox_BGSSaveLoadFileEntry_IsEnabled();
-    unsigned FUN_007d87b0();
+    unsigned ListBox_NumVisible();
     Tile* FUN_00825c00();
     void ListBox_ItemChange_Traverse(void (*)(Tile*, BGSSaveLoadFileEntry*), int, int);
     BGSSaveLoadFileEntry* FUN_007a1910();
 };
 struct SettingOpsLocal
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern SettingOpsLocal g_011d38b8, g_011d4420;
+extern SettingOpsLocal g_011d38b8, sDeviceRemoved; // src: XBOX_RETAIL_PDB 0x8301cc68 (old: g_011d4420)
 struct SaveManagerOps
 {
-    bool SaveGame_008503b0(const char*, int, bool);
+    bool BGSSaveLoadManager_SaveGame(const char*, int, bool);
 };
-extern SaveManagerOps* DAT_011de134;
-extern unsigned DAT_011dac68;
+extern SaveManagerOps* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
+extern unsigned uitimer0; // src: XBOX_RETAIL_PDB 0x830735e4 (confidence: medium) (old: DAT_011dac68)
 struct InputOps
 {
     int Controls_GetMouseButton(int, int);
@@ -7731,10 +7746,10 @@ struct InterfaceOps
     unsigned GetElapsedSessionTime();
     void Reset();
 };
-InterfaceOps* FUN_007cb710();
+InterfaceOps* StartMenu_IdleTimer_Instance();
 unsigned gm_GetTickCount();
 int Tile_AddUserTrait(const char*, int);
-void InitSaveLoadTile(Tile*, BGSSaveLoadFileEntry*);
+void StartMenu_InitializeSaveLoadListItem(Tile*, BGSSaveLoadFileEntry*);
 void StartMenu_FailedSaveCallbackFunction();
 void Interface_CreateMessageMenu(const char*, int, int, void (*)(), int, int, float, float, const char*, int);
 void CloseStartMenu(bool);
@@ -7751,7 +7766,7 @@ struct StartSaveMenu : StartMenu
     void StartMenu_SetFlag(int, bool);
     void StartMenu_PopulateSaveLoadListBox();
     void StartMenu_FinishPrepSaveLoad();
-    void EnableAndRemoveHighlightedItem();
+    void StartMenu_ReturnToSaveLoad();
     bool StartMenu_SetSaveGameScreenshot(bool);
     void FadeTile(int, int, unsigned, float);
     bool StartMenu_SaveLoadIdle();
@@ -7768,29 +7783,29 @@ bool StartSaveMenu::StartMenu_SaveLoadIdle()
     {
         if (IsFlagSet(FLAG_SAVE_WAIT_MESSAGE))
         {
-            DAT_011dac68 = gm_GetTickCount() + 3000;
+            uitimer0 = gm_GetTickCount() + 3000;
             StartMenu_SetFlag(0x4000, false);
             StartMenu_SetFlag(0x8000, true);
         }
         else if (IsFlagSet(FLAG_SAVE_WAIT_SAVING))
         {
             if (!IsFlagSet(FLAG_SAVE_SAVING) &&
-                ((reinterpret_cast<BGSSaveLoadFileEntry*>(unk1b0) && ::BGSSaveLoadFileEntry_DeleteSave(reinterpret_cast<BGSSaveLoadFileEntry*>(unk1b0))) || (!reinterpret_cast<BGSSaveLoadFileEntry*>(unk1b0) && DAT_011de134->SaveGame_008503b0(0, -1, false))))
+                ((reinterpret_cast<BGSSaveLoadFileEntry*>(unk1b0) && ::BGSSaveLoadFileEntry_DeleteSave(reinterpret_cast<BGSSaveLoadFileEntry*>(unk1b0))) || (!reinterpret_cast<BGSSaveLoadFileEntry*>(unk1b0) && pSaveLoadManager->BGSSaveLoadManager_SaveGame(0, -1, false))))
             {
                 StartMenu_SetFlag(0x10000000, true);
             }
             else if (!IsFlagSet(FLAG_SAVE_SAVING))
             {
-                Interface_CreateMessageMenu(g_011d4420.FUN_00403df0(), 0, 0, StartMenu_FailedSaveCallbackFunction, 1, 0, 0.0f, 0.0f, g_011d38b8.FUN_00403df0(),
+                Interface_CreateMessageMenu(sDeviceRemoved.Setting_String_2(), 0, 0, StartMenu_FailedSaveCallbackFunction, 1, 0, 0.0f, 0.0f, g_011d38b8.Setting_String_2(),
                              0);
                 StartMenu_SetFlag(0x8000000, true);
                 StartMenu_SetFlag(0x8000, false);
                 StartMenu_SetFlag(0x10000000, false);
             }
             unsigned ticks = gm_GetTickCount();
-            if (ticks >= DAT_011dac68 && ticks - DAT_011dac68 >= 1000)
-                DAT_011dac68 = gm_GetTickCount() + 1000;
-            if (ticks >= DAT_011dac68)
+            if (ticks >= uitimer0 && ticks - uitimer0 >= 1000)
+                uitimer0 = gm_GetTickCount() + 1000;
+            if (ticks >= uitimer0)
             {
                 CloseStartMenu(true);
                 StartMenu_SetFlag(0x8000, false);
@@ -7806,7 +7821,7 @@ bool StartSaveMenu::StartMenu_SaveLoadIdle()
         }
         else if (IsFlagSet(FLAG_SAVELOAD_BACKOUT) && !m_kThirdOptionListBox.IsEnabled())
         {
-            EnableAndRemoveHighlightedItem();
+            StartMenu_ReturnToSaveLoad();
         }
         else
         {
@@ -7816,9 +7831,9 @@ bool StartSaveMenu::StartMenu_SaveLoadIdle()
                     ((SaveListOps*)&m_kOptionHelper)->FUN_00825c00()->FUN_00a011b0(Tile_AddUserTrait("_current_value", -1));
                 if (value > m_fMenuTimer)
                 {
-                    int first = ((SaveListOps*)&m_kOptionHelper)->FUN_007d87b0() + m_fMenuTimer;
+                    int first = ((SaveListOps*)&m_kOptionHelper)->ListBox_NumVisible() + m_fMenuTimer;
                     int last = first + (int)(value - m_fMenuTimer);
-                    ((SaveListOps*)&m_kOptionHelper)->ListBox_ItemChange_Traverse(InitSaveLoadTile, first, last);
+                    ((SaveListOps*)&m_kOptionHelper)->ListBox_ItemChange_Traverse(StartMenu_InitializeSaveLoadListItem, first, last);
                     m_fMenuTimer = value;
                 }
                 if (g_osGlobals->Main_GetControls()->Controls_GetMouseButton(1, 2) && ((SaveListOps*)&m_kOptionHelper)->FUN_007a1910())
@@ -7826,11 +7841,11 @@ bool StartSaveMenu::StartMenu_SaveLoadIdle()
                     ((MenuVirtualOps*)this)->Activate(4, 0);
                 }
             }
-            if (InterfaceManager_Has360Controller() && FUN_007cb710()->GetElapsedSessionTime() >= 500)
+            if (InterfaceManager_Has360Controller() && StartMenu_IdleTimer_Instance()->GetElapsedSessionTime() >= 500)
             {
                 if (StartMenu_SetSaveGameScreenshot(false))
                     FadeTile(11, 1, 0xfa9, -1.0f);
-                FUN_007cb710()->Reset();
+                StartMenu_IdleTimer_Instance()->Reset();
             }
         }
         return true;
@@ -7840,13 +7855,13 @@ bool StartSaveMenu::StartMenu_SaveLoadIdle()
 }  // namespace fnv_007d5af0
 
 namespace fnv_007d1b30 {
-__declspec(selectany) GlobalObject_004de370 g_011c71ac = {};
+__declspec(selectany) GlobalObject_004de370 Renderer_fGamma = {};
 
 // @fnv 0x007d1b30
 // src: COMMUNITY 0x007d1b30
 void Get_fGamma()
 {
-    g_011c71ac.FUN_00450410();
+    Renderer_fGamma.FUN_00450410();
 }
 }  // namespace fnv_007d1b30
 
@@ -7867,7 +7882,7 @@ struct P01ObjA
 struct PC7d;
 extern PC7d* g_thePlayer;
 extern TES* g_TES;
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 int __cdecl BSstrcmp(const char*, const char*);
 void __cdecl nullsub_330();
 void __cdecl CloseStartMenu(bool);
@@ -7882,10 +7897,10 @@ void StartMenu_ConfirmLoadGame()
 {
     BGSSaveLoadFileEntry* psavegame;
     bool bresult;
-    if (DAT_011daac0 && *(BGSSaveLoadFileEntry**)((char*)DAT_011daac0 + 0x1b0))
+    if (StartMenu_pMe && *(BGSSaveLoadFileEntry**)((char*)StartMenu_pMe + 0x1b0))
     {
         nullsub_330();
-        psavegame = *(BGSSaveLoadFileEntry**)((char*)DAT_011daac0 + 0x1b0);
+        psavegame = *(BGSSaveLoadFileEntry**)((char*)StartMenu_pMe + 0x1b0);
         if (g_thePlayer && PlayerCharacter::UpdatePlayerStatus())
         {
             TESNPC* tempPlayer = dynamic_cast<TESNPC*>(((P01ObjA*)g_thePlayer)->GetNext());
@@ -7895,10 +7910,10 @@ void StartMenu_ConfirmLoadGame()
                              BGSSaveLoadFileEntry_GetPlayerName(psavegame)))
                 g_TES->RefreshWorldState(1, 0, 0);
         }
-        bresult = LoadSaveEntry(psavegame);
-        if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_INGAME) && bresult)
+        bresult = BGSSaveLoadFileEntry_LoadGame(psavegame);
+        if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_INGAME) && bresult)
             CloseStartMenu(true);
-        else if (bresult || (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_MISSING_CONTENT)))
+        else if (bresult || (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_MISSING_CONTENT)))
             StartMenu_ChooseBack();
         else
             StartMenu_ChooseBack();
@@ -7936,7 +7951,7 @@ struct SubObjA
 
 void RegisterNode(void* node);
 
-struct FUN_007d6eb0_cls : NodeBase
+struct ListBox_View183 : NodeBase // src: XBOX_DEBUG_PDB 0x82ac1c18 (old: FUN_007d6eb0_cls)
 {
     SubObjA m_sub;
     unsigned int m_0c;
@@ -7950,13 +7965,14 @@ struct FUN_007d6eb0_cls : NodeBase
     float m_28;
     unsigned short m_2c;
 
-    FUN_007d6eb0_cls();
+    ListBox_View183();
 };
 
 // Sets several scalar members to zero, calls Setup(0, 1), and registers this node.
 // @fnv 0x007d6eb0
+// src: XBOX_DEBUG_PDB 0x82ac1c18
 // pdb: ListBox<StartMenu::Option *>::ListBox<StartMenu::Option *> | StartMenu.obj | debug, object-file run extension, low
-FUN_007d6eb0_cls::FUN_007d6eb0_cls() : NodeBase(), m_sub()
+ListBox_View183::ListBox_View183() : NodeBase(), m_sub()
 {
     *(const char**)this = "pv}";
     m_14 = 0;
@@ -7981,9 +7997,9 @@ namespace fnv_007cbaf0 {
 extern TES* g_TES;
 struct TileAccess
 {
-    void Tile_Set_00a01350(int, const char*, bool);
-    void FUN_00700320(int, int);
-    void FUN_00715c60(int, int);
+    void Tile_Set_4(int, const char*, bool);
+    void Tile_Set_2(int, int);
+    void Tile_Set_3(int, int);
     float FUN_00a011b0(int);
     void Tile_Set(int, float, bool);
     NiAVObject* GetModel_0056c7f0();
@@ -7992,7 +8008,7 @@ struct TileAccess
 
 struct OptionAccess : StartMenu::Option
 {
-    bool FUN_007cc5d0(unsigned int);
+    bool StartMenu_Option_IsForModes(unsigned int);
 };
 struct OptionArray
 {
@@ -8001,19 +8017,19 @@ struct OptionArray
 };
 struct OptionListAccess
 {
-    void FUN_0075a0d0(Tile*, const char*);
-    Tile* CreateListItem(StartMenu::Option*, const char*, int, const char*);
+    void ListBox_Initialize(Tile*, const char*);
+    Tile* ListBox_AddItem(StartMenu::Option*, const char*, int, const char*);
     unsigned int GetRaceCount();
     void ListBox_StartMenu_Option_SetEnabled(int);
 };
 struct SaveManagerAccess
 {
     void CreateScriptMessageDirectory(char*);
-    bool FUN_00850fe0(bool);
+    bool BGSSaveLoadManager_CanSave(bool);
 };
 struct InterfaceAccess
 {
-    int FUN_00714f70(int);
+    int InterfaceManager_GetEnterStack(int);
 };
 struct MenuAccess
 {
@@ -8023,16 +8039,16 @@ struct HiddenTileList
 {
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(TileAccess**);
 };
-extern HiddenTileList g_011dabd8;
+extern HiddenTileList StartMenu_xHiddenTiles; // src: XBOX_RETAIL_PDB 0x83073538 (old: g_011dabd8)
 struct OSAccess
 {
     void Main_RenderMenuBackground();
 };
 struct VATSAccess
 {
-    void FUN_009c6c30(int, bool);
+    void NiPoint3Interpolator_CreateObject_2(int, bool);
 };
-extern VATSAccess DAT_011f2250;
+extern VATSAccess pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 
 extern TESGlobal* DAT_011c3f3c;
 struct CallbackAccess
@@ -8045,10 +8061,10 @@ struct SaveGameAccess
 };
 extern SaveGameAccess* g_BGSSaveLoadGame;
 struct SettingOpsLocal;
-extern SettingOpsLocal g_011c3f74, g_011d2eec, g_011d48a0, g_011d2070, g_011d1fec;
+extern SettingOpsLocal sLocalSavePath, sPressStart, sConfirmWarning, sDevice, sBack; // src: XBOX_RETAIL_PDB 0x82ffaa34 (old: g_011c3f74)
 char* BSUtilities_GetPersonalPath();
 const char* PrepareScriptMessage(const char*, bool);
-int __cdecl FUN_00406d30(char*, unsigned int, const char*);
+int __cdecl BSstrcpy(char*, unsigned int, const char*);
 int __cdecl FUN_00406d50(char*, unsigned int, const char*);
 void StartMenu_ChooseSave();
 void StartMenu_ChooseContinue_OOS_Callback();
@@ -8059,7 +8075,7 @@ int TutorialMenu_GetClassStatic();
 TileAccess* Tile_GetMenuByClass(int);
 int Tile_AddUserTrait(const char*, int);
 double InterfaceManager_GetRealScreenWidth();
-double FUN_00706e70();
+double Interface_GetScreenAspectRatio();
 int StartMenu_GetClassStatic();
 bool ShouldHideMenuBehindPauseMenu(int);
 bool Interface_IsInRenderedMenu();
@@ -8068,9 +8084,9 @@ bool StartMenu_MainMenuIsActive();
 void Interface_DisableMessageMenu(bool);
 void MessageMenu_SetPauseMenuMode(bool);
 bool Interface_InDialog();
-void SetDialogMenuActive(bool);
-void PlayAudioMedia(int, const char*, int, bool, bool, float, int);
-void FUN_008304c0();
+void Interface_SetDialogPause(bool);
+void FalloutAudioMedia_MediaOpen(int, const char*, int, bool, bool, float, int);
+void FalloutAudioMedia_MediaPlay();
 CallbackAccess* FUN_00af2c90();
 
 struct MenuOpsLocal
@@ -8080,21 +8096,21 @@ struct MenuOpsLocal
 };
 struct SettingOpsLocal
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern OptionArray g_011dab88;
-extern StartMenu* DAT_011daac0;
-extern SaveManagerAccess* DAT_011de134;
+extern OptionArray StartMenu_pOptionsA; // src: XBOX_RETAIL_PDB 0x830255dc (old: g_011dab88)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
+extern SaveManagerAccess* pSaveLoadManager; // src: XBOX_RETAIL_PDB 0x8307746c (old: DAT_011de134)
 extern OSGlobals* g_osGlobals;
 InterfaceAccess* InterfaceManager_GetSingleton();
 void StartMenu_OnNetworkEvent(int);
-void Warning_005b5e40(int, const char*);
+void crt_Warning(int, const char*);
 
 struct StartMenuInit : StartMenu
 {
     void StartMenu__Create(bool abInGame, bool abForceReload);
     void ApplyUserOptions();
-    void FUN_00a1dc20(int);
+    void Menu_PrepForVisibility(int);
 };
 // Initializes the start menu by creating the screenshot frame, configuring option lists, populating tiles, and handling in-game versus out-of-game state.
 // @fnv 0x007cbaf0
@@ -8109,21 +8125,21 @@ void StartMenuInit::StartMenu__Create(bool abInGame, bool abForceReload)
     g_TES->CreateTextureImage("Textures\\Interface\\Main\\screenshot_alpha_frame.dds", reinterpret_cast<NiPointer<NiSourceTexture>&>(unk1b8), false, false);
     ((MenuOpsLocal*)this)->StartMenu_SetFlag(1, abInGame);
     ((MenuOpsLocal*)this)->StartMenu_SetFlag(4, abForceReload);
-    ((MenuOpsLocal*)this)->StartMenu_SetFlag(DAT_011a0294 && !abInGame ? 0x80000 : 16, true);
-    ((OptionListAccess*)&m_kFirstOptionListBox)->FUN_0075a0d0(m_pTiles[0], "lb_item_template");
-    ((OptionListAccess*)&m_kSecondOptionListBox)->FUN_0075a0d0(m_pTiles[1], "lb_item_template");
-    ((OptionListAccess*)&m_kThirdOptionListBox)->FUN_0075a0d0(m_pTiles[7], "lb_item_template");
-    ((OptionListAccess*)&m_kDownloadOptions)->FUN_0075a0d0(m_pTiles[2], 0);
-    ((OptionListAccess*)&m_kOptionHelper)->FUN_0075a0d0(m_pTiles[6], "lb_saveload_template");
-    ((OptionListAccess*)&m_kOptionIndexList)->FUN_0075a0d0(m_pTiles[14], "lb_item_template");
+    ((MenuOpsLocal*)this)->StartMenu_SetFlag(LoadingMenu_bInitialLoad && !abInGame ? 0x80000 : 16, true);
+    ((OptionListAccess*)&m_kFirstOptionListBox)->ListBox_Initialize(m_pTiles[0], "lb_item_template");
+    ((OptionListAccess*)&m_kSecondOptionListBox)->ListBox_Initialize(m_pTiles[1], "lb_item_template");
+    ((OptionListAccess*)&m_kThirdOptionListBox)->ListBox_Initialize(m_pTiles[7], "lb_item_template");
+    ((OptionListAccess*)&m_kDownloadOptions)->ListBox_Initialize(m_pTiles[2], 0);
+    ((OptionListAccess*)&m_kOptionHelper)->ListBox_Initialize(m_pTiles[6], "lb_saveload_template");
+    ((OptionListAccess*)&m_kOptionIndexList)->ListBox_Initialize(m_pTiles[14], "lb_item_template");
     ((MenuOpsLocal*)this)->StartMenu_SetFlag(128, !abInGame);
     char s[260];
-    if (DAT_011de134)
-        ((SaveManagerAccess*)DAT_011de134)->CreateScriptMessageDirectory(s);
+    if (pSaveLoadManager)
+        ((SaveManagerAccess*)pSaveLoadManager)->CreateScriptMessageDirectory(s);
     else
     {
-        FUN_00406d30(s, 260, BSUtilities_GetPersonalPath());
-        FUN_00406d50(s, 260, PrepareScriptMessage(g_011c3f74.FUN_00403df0(), false));
+        BSstrcpy(s, 260, BSUtilities_GetPersonalPath());
+        FUN_00406d50(s, 260, PrepareScriptMessage(sLocalSavePath.Setting_String_2(), false));
     }
     FUN_00406d50(s, 260, "*");
     FUN_00406d50(s, 260, ".fos");
@@ -8131,67 +8147,67 @@ void StartMenuInit::StartMenu__Create(bool abInGame, bool abForceReload)
     HANDLE q = FindFirstFileA(s, &cf);
     bool eb = q != INVALID_HANDLE_VALUE;
     FindClose(q);
-    for (unsigned int i = 0; i < g_011dab88.FUN_0044ddc0(); ++i)
+    for (unsigned int i = 0; i < StartMenu_pOptionsA.FUN_0044ddc0(); ++i)
     {
         Tile* tile = 0;
-        bool disabled = (((OptionArray*)&g_011dab88)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseSave &&
-                         !((SaveManagerAccess*)DAT_011de134)->FUN_00850fe0(false)) ||
-                        (((OptionArray*)&g_011dab88)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseContinue_OOS_Callback &&
+        bool disabled = (((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseSave &&
+                         !((SaveManagerAccess*)pSaveLoadManager)->BGSSaveLoadManager_CanSave(false)) ||
+                        (((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseContinue_OOS_Callback &&
                          ((abInGame && abForceReload) || (!abInGame && !eb))) ||
-                        (((OptionArray*)&g_011dab88)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseLoad && !eb) ||
-                        (((OptionArray*)&g_011dab88)->FUN_00877a30(i)->pfChooseFn == ShowSelectedMenuMessage &&
+                        (((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseLoad && !eb) ||
+                        (((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->pfChooseFn == ShowSelectedMenuMessage &&
                          Tile_GetMenuByClass(TutorialMenu_GetClassStatic()));
-        if ((abInGame && ((OptionArray*)&g_011dab88)->FUN_00877a30(i)->FUN_007cc5d0(2)) ||
-            (!abInGame && ((OptionArray*)&g_011dab88)->FUN_00877a30(i)->FUN_007cc5d0(1)))
+        if ((abInGame && ((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->StartMenu_Option_IsForModes(2)) ||
+            (!abInGame && ((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->StartMenu_Option_IsForModes(1)))
             tile = ((OptionListAccess*)&m_kFirstOptionListBox)
-                       ->CreateListItem(((OptionArray*)&g_011dab88)->FUN_00877a30(i), 0, 0, 0);
-        else if (((OptionArray*)&g_011dab88)->FUN_00877a30(i)->FUN_007cc5d0(4))
+                       ->ListBox_AddItem(((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i), 0, 0, 0);
+        else if (((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->StartMenu_Option_IsForModes(4))
             tile = ((OptionListAccess*)&m_kSecondOptionListBox)
-                       ->CreateListItem(((OptionArray*)&g_011dab88)->FUN_00877a30(i), 0, 0, 0);
-        if (((OptionArray*)&g_011dab88)->FUN_00877a30(i)->pfChooseFn == PopulateFileList)
+                       ->ListBox_AddItem(((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i), 0, 0, 0);
+        if (((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->pfChooseFn == PopulateFileList)
             reinterpret_cast<Tile*&>(unk1bc) = tile;
-        else if (((OptionArray*)&g_011dab88)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseContinue_OOS_Callback)
+        else if (((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseContinue_OOS_Callback)
             reinterpret_cast<Tile*&>(unk1c4) = tile;
-        else if (((OptionArray*)&g_011dab88)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseLoad)
+        else if (((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->pfChooseFn == StartMenu_ChooseLoad)
             reinterpret_cast<Tile*&>(unk1c0) = tile;
         if (tile)
         {
-            ((TileAccess*)tile)->Tile_Set_00a01350(0xfc4, ((OptionArray*)&g_011dab88)->FUN_00877a30(i)->pDisplayText, true);
+            ((TileAccess*)tile)->Tile_Set_4(0xfc4, ((OptionArray*)&StartMenu_pOptionsA)->FUN_00877a30(i)->pDisplayText, true);
             if (disabled)
-                ((TileAccess*)tile)->FUN_00700320(reinterpret_cast<int&>(unk1d0), 0);
+                ((TileAccess*)tile)->Tile_Set_2(reinterpret_cast<int&>(unk1d0), 0);
         }
     }
     ((TileAccess*)m_pTiles[0])
-        ->FUN_00715c60(Tile_AddUserTrait("_number_of_visible_items", -1),
+        ->Tile_Set_3(Tile_AddUserTrait("_number_of_visible_items", -1),
                        ((OptionListAccess*)&m_kFirstOptionListBox)->GetRaceCount());
     ((TileAccess*)m_pTiles[1])
-        ->FUN_00715c60(Tile_AddUserTrait("_number_of_visible_items", -1),
+        ->Tile_Set_3(Tile_AddUserTrait("_number_of_visible_items", -1),
                        ((OptionListAccess*)&m_kSecondOptionListBox)->GetRaceCount());
-    ((TileAccess*)m_pTiles[10])->Tile_Set_00a01350(0xfc4, "1.4.0.525", true);
-    ((TileAccess*)m_pTiles[9])->Tile_Set_00a01350(0xfc4, g_011d2eec.FUN_00403df0(), true);
-    ((TileAccess*)m_pTiles[20])->Tile_Set_00a01350(0xfc4, g_011d48a0.FUN_00403df0(), true);
-    ((TileAccess*)m_pTiles[15])->Tile_Set_00a01350(0xfc4, g_011d2070.FUN_00403df0(), true);
-    ((TileAccess*)m_pTiles[5])->Tile_Set_00a01350(0xfc4, g_011d1fec.FUN_00403df0(), true);
-    ((TileAccess*)m_pTiles[21])->FUN_00700320(0xfa3, 0);
+    ((TileAccess*)m_pTiles[10])->Tile_Set_4(0xfc4, "1.4.0.525", true);
+    ((TileAccess*)m_pTiles[9])->Tile_Set_4(0xfc4, sPressStart.Setting_String_2(), true);
+    ((TileAccess*)m_pTiles[20])->Tile_Set_4(0xfc4, sConfirmWarning.Setting_String_2(), true);
+    ((TileAccess*)m_pTiles[15])->Tile_Set_4(0xfc4, sDevice.Setting_String_2(), true);
+    ((TileAccess*)m_pTiles[5])->Tile_Set_4(0xfc4, sBack.Setting_String_2(), true);
+    ((TileAccess*)m_pTiles[21])->Tile_Set_2(0xfa3, 0);
     bool p = InterfaceManager_GetRealScreenWidth() <= 640.0 ? 1 : 0;
     if (p && m_pTiles[3])
         ((TileAccess*)m_pTiles[3])
             ->Tile_Set(0xfa2, (float)(((TileAccess*)m_pTiles[3])->FUN_00a011b0(0xfa2) + 25.0), true);
-    ((TileAccess*)pMenu)->FUN_00700320(0x1004, FUN_00706e70() > 1.333299994468689 ? 1 : 0);
+    ((TileAccess*)pMenu)->Tile_Set_2(0x1004, Interface_GetScreenAspectRatio() > 1.333299994468689 ? 1 : 0);
     if (abInGame)
     {
-        ((TileAccess*)m_pTiles[3])->FUN_00700320(0xfa3, 0);
-        ((TileAccess*)pMenu)->FUN_00700320(0xfa9, 64);
+        ((TileAccess*)m_pTiles[3])->Tile_Set_2(0xfa3, 0);
+        ((TileAccess*)pMenu)->Tile_Set_2(0xfa9, 64);
         ((MenuOpsLocal*)this)->FadeTile(0, 1, 0x80000000, -1.0f);
         ((OptionListAccess*)&m_kFirstOptionListBox)->ListBox_StartMenu_Option_SetEnabled(1);
         ApplyUserOptions();
         if (((TileAccess*)m_pTiles[13])->GetModel_0056c7f0())
             ((TileAccess*)m_pTiles[13])->GetModel_0056c7f0()->NiAVObject_SetScale(1.333299994468689f);
         else
-            Warning_005b5e40(18, "Pause Menu: Background tile's model was NULL");
+            crt_Warning(18, "Pause Menu: Background tile's model was NULL");
         for (int j = 0; j < 10; ++j)
         {
-            int menuID = ((InterfaceAccess*)InterfaceManager_GetSingleton())->FUN_00714f70(j);
+            int menuID = ((InterfaceAccess*)InterfaceManager_GetSingleton())->InterfaceManager_GetEnterStack(j);
             if (StartMenu_GetClassStatic() == menuID)
                 break;
             else if (ShouldHideMenuBehindPauseMenu(menuID))
@@ -8200,8 +8216,8 @@ void StartMenuInit::StartMenu__Create(bool abInGame, bool abForceReload)
                 if (menuTile && menuTile->Tile_GetMenu() &&
                     ((MenuAccess*)menuTile->Tile_GetMenu())->FUN_0059bb30() == 1)
                 {
-                    menuTile->FUN_00700320(0xfa3, 0);
-                    g_011dabd8.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(&menuTile);
+                    menuTile->Tile_Set_2(0xfa3, 0);
+                    StartMenu_xHiddenTiles.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(&menuTile);
                 }
             }
         }
@@ -8210,8 +8226,8 @@ void StartMenuInit::StartMenu__Create(bool abInGame, bool abForceReload)
     }
     else
     {
-        DAT_011f2250.FUN_009c6c30(0, false);
-        ((TileAccess*)m_pTiles[3])->FUN_00700320(0xfa3, 1);
+        pVATS.NiPoint3Interpolator_CreateObject_2(0, false);
+        ((TileAccess*)m_pTiles[3])->Tile_Set_2(0xfa3, 1);
         if (Interface_IsTopMenuID(0x3f5))
             ((TileAccess*)m_pTiles[3])->Tile_Set(0xfa9, 0.0f, true);
         else
@@ -8225,20 +8241,20 @@ void StartMenuInit::StartMenu__Create(bool abInGame, bool abForceReload)
     else
         MessageMenu_SetPauseMenuMode(true);
     if (Interface_InDialog())
-        SetDialogMenuActive(true);
+        Interface_SetDialogPause(true);
     if (DAT_011c3f3c && DAT_011c3f3c->GetValue() != 0.0)
     {
-        ((MenuOpsLocal*)DAT_011daac0)->StartMenu_SetFlag(0x10000, true);
-        ((MenuOpsLocal*)DAT_011daac0)->StartMenu_SetFlag(0x40000000, true);
+        ((MenuOpsLocal*)StartMenu_pMe)->StartMenu_SetFlag(0x10000, true);
+        ((MenuOpsLocal*)StartMenu_pMe)->StartMenu_SetFlag(0x40000000, true);
         char musicPath[64];
         memset(musicPath, 0, 64);
         sprintf_s(musicPath, 64, "Data\\Music\\Special\\EndCredits.mp3");
-        PlayAudioMedia(8, musicPath, 2000, true, true, 0.0f, 0);
-        FUN_008304c0();
+        FalloutAudioMedia_MediaOpen(8, musicPath, 2000, true, true, 0.0f, 0);
+        FalloutAudioMedia_MediaPlay();
     }
-    if (!DAT_011daac0->IsFlagSet(FLAG_INGAME))
-        ((TileAccess*)m_pTiles[0])->FUN_00700320(Tile_AddUserTrait("_xbox_extra", -1), 25);
-    FUN_00a1dc20(0);
+    if (!StartMenu_pMe->IsFlagSet(FLAG_INGAME))
+        ((TileAccess*)m_pTiles[0])->Tile_Set_2(Tile_AddUserTrait("_xbox_extra", -1), 25);
+    Menu_PrepForVisibility(0);
     FUN_00af2c90()->FUN_00af2d70(StartMenu_OnNetworkEvent);
     if (g_BGSSaveLoadGame)
         g_BGSSaveLoadGame->SetFlag80(false);
@@ -8355,7 +8371,7 @@ void FileEnumerator::BGSSaveLoadManager_SetupSavesList()
 
         if (!::BGSSaveLoadFileEntry_IsQuicksave(first) &&
 
-            !::IsLegacyAutosaveFileName(first) &&
+            !::BGSSaveLoadFileEntry_IsAutosave(first) &&
 
             !::FUN_00846b10(first))
         {
@@ -8367,10 +8383,10 @@ void FileEnumerator::BGSSaveLoadManager_SetupSavesList()
 
 struct UserActionSettingOps
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern UserActionSettingOps g_011d4b1c;
-extern StartMenu* DAT_011daac0;
+extern UserActionSettingOps sPressControl; // src: XBOX_RETAIL_PDB 0x8301bf60 (old: g_011d4b1c)
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 bool __cdecl InterfaceManager_Has360Controller();
 
 struct UserActionMenu : StartMenu
@@ -8379,19 +8395,19 @@ struct UserActionMenu : StartMenu
 
 // When action mapping is set, updates tile 16; if FUN_004b71d0() and inputDevice is 3, clears tile 5's 0xfaf value.
 // @fnv 0x007d0cb0
-// src: GUESS 0x007d0cb0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82aba2a0
 // pdb: StartMenu::SetKillCam | StartMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to StartMenu::ChooseUserAction
 // pdb params: apUOpt
-void Tile_UpdateActionMappingTiles()
+void StartMenu_ChooseUserAction()
 {
-    if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_ACTION_MAPPING))
+    if (StartMenu_pMe && StartMenu_pMe->IsFlagSet(StartMenu::FLAG_ACTION_MAPPING))
     {
-        ((Tile*)DAT_011daac0->m_pTiles[16])->Tile_Set_00a01350(0xfc4, g_011d4b1c.FUN_00403df0(), true);
-        ((Tile*)DAT_011daac0->m_pTiles[16])->FUN_00700320(0xfa3, 1);
-        if (InterfaceManager_Has360Controller() && ((UserActionMenu*)DAT_011daac0)->unk1c8 == 3)
+        ((Tile*)StartMenu_pMe->m_pTiles[16])->Tile_Set_4(0xfc4, sPressControl.Setting_String_2(), true);
+        ((Tile*)StartMenu_pMe->m_pTiles[16])->Tile_Set_2(0xfa3, 1);
+        if (InterfaceManager_Has360Controller() && ((UserActionMenu*)StartMenu_pMe)->unk1c8 == 3)
         {
-            ((Tile*)DAT_011daac0->m_pTiles[5])->FUN_00700320(0xfaf, 0);
+            ((Tile*)StartMenu_pMe->m_pTiles[5])->Tile_Set_2(0xfaf, 0);
         }
     }
 }
@@ -8411,16 +8427,16 @@ struct SaveLoadListBox
 
 struct PrepSaveSettingOps
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 
-struct FUN_007d3c70_shell
+struct StartMenu_View7 // src: XBOX_RETAIL_PDB 0x825906e8 (old: FUN_007d3c70_shell)
 {
     void StartMenu_FinishPrepSaveLoad();
 };
 struct GlobalObject_0040c150;
-extern GlobalObject_0040c150 g_011d29e8;
-extern GlobalObject_0040c150 g_011d39c0;
+extern GlobalObject_0040c150 sDelete; // src: XBOX_RETAIL_PDB 0x8301cd28 (old: g_011d29e8)
+extern GlobalObject_0040c150 sPleaseStandBy; // src: XBOX_RETAIL_PDB 0x8301c02c (old: g_011d39c0)
 
 // Updates save/load tiles and the list box; one branch sets labels and flags, while the other calls two methods.
 // @fnv 0x007d3b60
@@ -8433,19 +8449,19 @@ void PrepSaveMenu::StartMenu_PrepSaveLoad()
     if (((SaveLoadListBox*)&m_kOptionHelper)->CallOnMemberAtOffset4())
     {
         pNewTile = ((SaveLoadListBox*)&m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_AddItem(0, 0, 0, "lb_newsave_template");
-        ((Tile*)pNewTile)->Set(4036, ((PrepSaveSettingOps*)&g_011d39c0)->FUN_00403df0(), true);
+        ((Tile*)pNewTile)->Set(4036, ((PrepSaveSettingOps*)&sPleaseStandBy)->Setting_String_2(), true);
         ((Tile*)pNewTile)->Set(reinterpret_cast<unsigned int&>(unk1d0), 0);
         ((SaveLoadListBox*)&m_kOptionHelper)->ListBox_BGSSaveLoadFileEntry_SetEnabled(true);
         ((MenuSI*)this)->FadeTile(6, 1, 0x80000000, -1.0f);
         ((MenuSI*)this)->FadeTile(5, 1, 0x80000000, -1.0f);
-        ((Tile*)m_pTiles[4])->Set(4036, ((PrepSaveSettingOps*)&g_011d29e8)->FUN_00403df0(), true);
+        ((Tile*)m_pTiles[4])->Set(4036, ((PrepSaveSettingOps*)&sDelete)->Setting_String_2(), true);
         ((Tile*)m_pTiles[5])->Set(4015, 0);
         ((StartMenu_Wrap*)this)->StartMenu_SetFlag(FLAG_LOADING_SAVEGAMES, true);
     }
     else
     {
         ((SaveLoadListBox*)&m_kOptionHelper)->ApplyFilter(false);
-        ((FUN_007d3c70_shell*)this)->StartMenu_FinishPrepSaveLoad();
+        ((StartMenu_View7*)this)->StartMenu_FinishPrepSaveLoad();
     }
 }
 
@@ -8456,7 +8472,7 @@ struct ListBox4bc0
 {
     Tile_4bc0* AddItem(int aAssociatedData, const char* apcItemString, int(__cdecl* apCompareFn)(ListBoxItem_4bc0*, ListBoxItem_4bc0*),
                        const char* apcTemplateName);
-    void FUN_007d7bd0(bool abVal);
+    void ListBox_SetEnabled(bool abVal);
 };
 
 // StartMenu.h lacks the file-list activation operation.
@@ -8475,8 +8491,8 @@ int __fastcall GetRaceCount(ListBox4bc0* apList);
 void FileListActivation::StartMenu_ShowDLCList()
 {
     if (!GetRaceCount(reinterpret_cast<ListBox4bc0*>(&m_kOptionIndexList)))
-        reinterpret_cast<ListBox4bc0&>(m_kOptionIndexList).AddItem(-1, g_011d3ad4.GetMenuTitle(), 0, 0);
-    reinterpret_cast<ListBox4bc0&>(m_kOptionIndexList).FUN_007d7bd0(true);
+        reinterpret_cast<ListBox4bc0&>(m_kOptionIndexList).AddItem(-1, sOldDownloadsAvailable.GetMenuTitle(), 0, 0);
+    reinterpret_cast<ListBox4bc0&>(m_kOptionIndexList).ListBox_SetEnabled(true);
     FadeTile(14, 1, 0x80000000, -1.0f);
     FadeTile(5, 1, 0x80000000, -1.0f);
 }
@@ -8492,7 +8508,7 @@ struct StartMenuDLC : StartMenu
 {
     void StartMenu_ShowDLCList();
 };
-extern StartMenuDLC* DAT_011daac0;
+extern StartMenuDLC* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 // For the (-1, -1) case, calls two functions; otherwise copies the entry name into a buffer and adds it to the option list.
 // @fnv 0x007d4c50
 // src: COMMUNITY 0x007d4c50
@@ -8504,7 +8520,7 @@ void __cdecl StartMenu_MountDLCCallback(int which, int last, int valid, DLCEntry
     if (which == -1 && last == -1)
     {
         Interface_CloseMessageMenu();
-        DAT_011daac0->StartMenu_ShowDLCList();
+        StartMenu_pMe->StartMenu_ShowDLCList();
     }
     else
     {
@@ -8512,7 +8528,7 @@ void __cdecl StartMenu_MountDLCCallback(int which, int last, int valid, DLCEntry
         char buffer[128];
         FUN_00ecacb2(buffer, name, 128);
         char* text = buffer;
-        DAT_011daac0->m_kOptionIndexList.AddItem(0, text, 0, 0);
+        StartMenu_pMe->m_kOptionIndexList.AddItem(0, text, 0, 0);
     }
 }
 }  // namespace fnv_007d4c50
@@ -8569,7 +8585,7 @@ struct VObj
 {
     void ListBox_StartMenu_Option_SetEnabled(int);
 };
-void __cdecl Runtime_ReleaseStorage_007ce970(Tile*, TESObjectREFR*);
+void __cdecl StartMenu_DeleteOption(Tile*, TESObjectREFR*);
 struct StartMenu_Wrap : StartMenu
 {
     void StartMenu_SetFlag(StartMenu::Flag, bool);
@@ -8588,7 +8604,7 @@ void StartMenu_Wrap::StartMenu_HideOptionsContainer()
     FadeTile(2, 0, 0x80000000, -1.0f);
     if (IsFlagSet(FLAG_ACTION_MAPPING))
     {
-        ((LBTraverseV*)&m_kDownloadOptions)->Traverse(Runtime_ReleaseStorage_007ce970, 0, 0x7fffffff);
+        ((LBTraverseV*)&m_kDownloadOptions)->Traverse(StartMenu_DeleteOption, 0, 0x7fffffff);
         StartMenu_SetFlag(FLAG_ACTION_MAPPING, false);
         m_pTiles[15]->Set(0x1004, 0);
         m_pTiles[16]->Set(0xfa3, 0);
@@ -8599,8 +8615,8 @@ void StartMenu_Wrap::StartMenu_HideOptionsContainer()
 struct EnterTileOps
 {
     ::Tile* FUN_0045cd60();
-    float GetAccumulatedFloat();
-    void FUN_00700320(int, int);
+    float Tile_GetRealY();
+    void Tile_Set_2(int, int);
 };
 struct EnterListOps
 {
@@ -8632,13 +8648,13 @@ void EnterMenuView::StartMenu_DoEnter(int aiID, void* apTarget)
     if (((EnterListOps*)&m_kOptionHelper)->ContainsKey(static_cast<Tile*>(apTarget)))
     {
         if (::InterfaceManager_Has360Controller() || (double)((EnterInterfaceOps*)::InterfaceManager_GetSingleton())->InterfaceManager_GetCursorY() >=
-                                    ((EnterTileOps*)m_pTiles[6])->GetAccumulatedFloat())
+                                    ((EnterTileOps*)m_pTiles[6])->Tile_GetRealY())
             ::StartMenu_UpdateHighlightedSaveGameInfo(this);
     }
     if (((::ListBox< ::BGSSaveLoadFileEntry*>*)&m_kDownloadOptions)->ListBox_StartMenu_Option_IsEnabled())
     {
         if (((EnterListOps*)&m_kDownloadOptions)->FUN_007a1910() == reinterpret_cast<::StartMenu::UserOption*&>(unk1b4))
-            ((EnterTileOps*)m_pTiles[17])->FUN_00700320(0xfa3, 1);
+            ((EnterTileOps*)m_pTiles[17])->Tile_Set_2(0xfa3, 1);
     }
 }
 
@@ -8653,7 +8669,7 @@ struct StartMenuGamepadRelease : ::StartMenu
     };
     struct InterfaceMethods
     {
-        static void __cdecl FUN_00717de0(int button);
+        static void __cdecl InterfaceManager_ClearMenuButton(int button);
     };
     void StartMenu_SetFlag(Flag aFlag, bool abSet);
     bool StartMenu_DoGamepadUpEvent(int aiButton, float afValue);
@@ -8674,7 +8690,7 @@ bool StartMenuGamepadRelease::StartMenu_DoGamepadUpEvent(int aiButton, float afV
         }
         if (((TileMethods*)m_pTiles[5])->IsTraitNonZero(0xfaf) && gm_GetTickCount() - DAT_011daab4 > 500)
         {
-            ((InterfaceMethods*)::InterfaceManager_GetSingleton())->FUN_00717de0(10);
+            ((InterfaceMethods*)::InterfaceManager_GetSingleton())->InterfaceManager_ClearMenuButton(10);
             StartMenu_ChooseBack();
             DAT_011daab4 = gm_GetTickCount();
             return true;

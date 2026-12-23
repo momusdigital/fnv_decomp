@@ -112,13 +112,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -126,16 +126,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -145,13 +145,13 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 // LocalVector3: unit-local copy of the former shared stand-in Vector3. Same layout as NiPoint3 but with the stand-in's inline bodies (constructor, operator-, SquaredLength); with NiPoint3, DistanceSquaredToSegment (0x00eaf1f0) does not match.
 class FloatMatrix3;
@@ -190,18 +190,18 @@ public:
     void Normalize();
     float Length() const;
 
-    LocalVector3 Diff_00b13040(const LocalVector3& other) const;
-    LocalVector3 FUN_00b12890(const FloatMatrix3& matrix) const;
-    LocalVector3 FUN_00b12810(const LocalVector3& other) const;
-    void Normalize_00b12790();
+    LocalVector3 CVec3_OperatorSubtract(const LocalVector3& other) const;
+    LocalVector3 CVec3_OperatorMultiply_2(const FloatMatrix3& matrix) const;
+    LocalVector3 CVec3_OperatorMultiply(const LocalVector3& other) const;
+    void CVec3_Normalize();
     void __thiscall SubtractIntoVector(LocalVector3* dest, void* context);
-    void __thiscall Unitize_004a0c10();
+    void __thiscall NiPoint3_Unitize_2();
 // src: GUESS 0x00439ef0 (confidence: high)
     LocalVector3 SubtractIntoVector(const LocalVector3& other) const
     {
         return LocalVector3(x - other.x, y - other.y, z - other.z);
     }
-    float FUN_004a7290() const
+    float NiPoint3_SqrLength() const
     {
         return x * x + y * y + z * z;
     }
@@ -345,11 +345,12 @@ extern MemoryManager _g_memoryManager;
 struct Isect
 {
     void SetVtbl();
-    Isect* FUN_00eaee30(char);
+    Isect* NiCapsuleSphereIntersector_ScalarDeletingDestructor(char);
 };
 // Calls FUN_00eae6d0, then deallocates this via _g_memoryManager if flag has bit 1 set, and returns this.
 // @fnv 0x00eaee30
-Isect* Isect::FUN_00eaee30(char flag)
+// src: XBOX_RETAIL_PDB 0x82bdfbb0 (confidence: medium)
+Isect* Isect::NiCapsuleSphereIntersector_ScalarDeletingDestructor(char flag)
 {
     SetVtbl();
     if (flag & 1)
@@ -385,10 +386,10 @@ struct S_00eae9e0_P2
     float unk10;
 };
 
-extern char DAT_010f1aa0;
+extern char NiCapsuleSphereIntersector_vftable; // src: EXE 0x010f1aa0 (old: DAT_010f1aa0)
 extern float DAT_010f1a98;
 
-struct FUN_00eae9e0_cls
+struct NiCapsuleSphereIntersector_View // src: XBOX_RETAIL_PDB 0x82bd9948 (confidence: medium) (old: FUN_00eae9e0_cls)
 {
     void* unk00;
     float unk04;
@@ -409,20 +410,20 @@ struct FUN_00eae9e0_cls
     float unk40;
     float unk44;
 
-    void FUN_00eae720(float a1, float a2, float a3, int a4);
-    FUN_00eae9e0_cls* InitFromParams(S_00eae9e0_P1* a1, S_00eae9e0_P2* a2, float a3, float a4, float a5, int a6);
+    void NiIntersector_Constructor(float a1, float a2, float a3, int a4);
+    NiCapsuleSphereIntersector_View* InitFromParams(S_00eae9e0_P1* a1, S_00eae9e0_P2* a2, float a3, float a4, float a5, int a6);
 };
 
 // @fnv 0x00eae9e0
 // pdb: NiCapsuleSphereIntersector::NiCapsuleSphereIntersector | NiCapsuleSphereIntersector.obj | retail, object-file run extension, low
 // pdb params: kCapsule, kSphere, fMaxTime, fDerivativeTimeStep, fPseudodistanceThreshold, iMaxIterations
 // pdb locals: fRadiusSum
-FUN_00eae9e0_cls* FUN_00eae9e0_cls::InitFromParams(S_00eae9e0_P1* a1, S_00eae9e0_P2* a2, float a3, float a4, float a5,
+NiCapsuleSphereIntersector_View* NiCapsuleSphereIntersector_View::InitFromParams(S_00eae9e0_P1* a1, S_00eae9e0_P2* a2, float a3, float a4, float a5,
                                                    int a6)
 {
-    FUN_00eae720(a3, a4, a5, a6);
+    NiIntersector_Constructor(a3, a4, a5, a6);
     unk38 = a1;
-    unk00 = (void*)&DAT_010f1aa0;
+    unk00 = (void*)&NiCapsuleSphereIntersector_vftable;
     unk3c = a2;
     float s = a1->unk38 + a2->unk10;
     unk40 = 1.0f / (s * s);
@@ -462,7 +463,7 @@ struct FNVRegion
     float axis44;
     float axis48;
     float axis4c;
-    void FUN_00eae720(float x, float y, float z, void* userdata);
+    void NiIntersector_Constructor(float x, float y, float z, void* userdata);
     FNVRegion* InitRegion(void* owner, FNVVectorParameter* bounds, float x, float y, float z, void* userdata);
 };
 // @fnv 0x00eb3c40
@@ -472,7 +473,7 @@ struct FNVRegion
 // pdb locals: i
 FNVRegion* FNVRegion::InitRegion(void* owner, FNVVectorParameter* bounds, float x, float y, float z, void* userdata)
 {
-    FUN_00eae720(x, y, z, userdata);
+    NiIntersector_Constructor(x, y, z, userdata);
     bounds3c = bounds;
     vtable = &FUN_00eb3c40_VTable;
     owner38 = owner;
@@ -570,7 +571,7 @@ struct S_00eb5e30_Obj
     int unk0c;
     float unk10;
 };
-struct S_00eb5e30_Base
+struct NiIntersector_View4 // src: XBOX_RETAIL_PDB 0x82bd9630 (old: S_00eb5e30_Base)
 {
     virtual void v00();
     int unk04;
@@ -586,10 +587,10 @@ struct S_00eb5e30_Base
     int unk2c;
     int unk30;
     int unk34;
-    S_00eb5e30_Base(float a, float b, float c, int d);
+    NiIntersector_View4(float a, float b, float c, int d);
 };
 // pdb: class NiSphereTriIntersector, size 0x6c, bases: NiIntersector, 5 members
-struct NiSphereTriIntersector : S_00eb5e30_Base // src: EXE 0x010f1b2c (vtable; old: FUN_00eb5e30)
+struct NiSphereTriIntersector : NiIntersector_View4 // src: EXE 0x010f1b2c (vtable; old: FUN_00eb5e30)
 {
     S_00eb5e30_Obj* m_kSphere; // src: XBOX_RETAIL_PDB +0x38 (old: unk38)
     NiPoint3 m_kTri; // src: XBOX_RETAIL_PDB +0x3c (old: unk3c)
@@ -605,7 +606,7 @@ static float DAT_010f1b24 = 3.4028234663852886e+38f;
 // @fnv 0x00eb5e30
 NiSphereTriIntersector::NiSphereTriIntersector(S_00eb5e30_Obj* pObj, const NiPoint3* pOrigin, const NiPoint3* pPoint1,
                            const NiPoint3* pPoint2, float a, float b, float c, int d)
-    : S_00eb5e30_Base(a, b, c, d)
+    : NiIntersector_View4(a, b, c, d)
 {
     m_kSphere = pObj;
     m_kTri = *pOrigin;
@@ -623,24 +624,25 @@ NiSphereTriIntersector::NiSphereTriIntersector(S_00eb5e30_Obj* pObj, const NiPoi
     m_fParameter1 = m_fParameter0 = DAT_010f1b24;
 }
 
-struct FUN_00aa4060_Class
+struct MemoryManager_View32 // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00aa4060_Class)
 {
     void* __thiscall MemoryManager_Deallocate(void* apMem);
 };
 
-extern FUN_00aa4060_Class DAT_011f6238;
+extern MemoryManager_View32 DAT_011f6238;
 
-struct FUN_00eb6b50_Class
+struct NiOBBNode_View2 // src: XBOX_RETAIL_PDB 0x82be2210 (old: FUN_00eb6b50_Class)
 {
-    void __thiscall FUN_00eb8ab0();
-    int __thiscall FUN_00eb6b50(unsigned char flags);
+    void __thiscall NiOBBNode_Destructor();
+    int __thiscall ScalarDeletingDestructor(unsigned char flags);
 };
 
-// Calls FUN_00eb8ab0, and if bit 0 of flags is set passes this to DAT_011f6238.FUN_00aa4060; returns this as int.
+// Calls NiOBBNode_Destructor, and if bit 0 of flags is set passes this to DAT_011f6238.FUN_00aa4060; returns this as int.
 // @fnv 0x00eb6b50
-int __thiscall FUN_00eb6b50_Class::FUN_00eb6b50(unsigned char flags)
+// src: XBOX_RETAIL_PDB 0x82be0448 (confidence: medium)
+int __thiscall NiOBBNode_View2::ScalarDeletingDestructor(unsigned char flags)
 {
-    this->FUN_00eb8ab0();
+    this->NiOBBNode_Destructor();
     if ((flags & 1) != 0)
     {
         DAT_011f6238.MemoryManager_Deallocate(this);
@@ -654,10 +656,10 @@ class EB8AB0Object
     virtual ~EB8AB0Object();
 };
 
-class FUN_00eb8ab0
+class NiOBBNode_View5 // src: EXE 0x010f1b58 (old: FUN_00eb8ab0)
 {
   public:
-    virtual ~FUN_00eb8ab0();
+    virtual ~NiOBBNode_View5();
 
     int unk04;
     int unk08;
@@ -696,8 +698,9 @@ class FUN_00eb8ab0
 
 // Destructor that deletes m_pkPrimary and, if it was non-null, also deletes m_pkSecondary.
 // @fnv 0x00eb8ab0
+// src: XBOX_RETAIL_PDB 0x82be2210
 // pdb: NiOBBLeaf::`scalar deleting destructor' | NiOBBLeaf.obj | debug, object-file run extension, low
-FUN_00eb8ab0::~FUN_00eb8ab0()
+NiOBBNode_View5::~NiOBBNode_View5()
 {
     if (m_pkPrimary)
     {
@@ -749,7 +752,7 @@ namespace fnv_00eae6d0 {
 // an undefined extern makes the store a plain DIR32 relocation with addend 0;
 // the checker then binds it to 0x010f1a84 from the original's own bytes.
 
-extern int DAT_010f1a84;
+extern int NiIntersector_vftable; // src: EXE 0x010f1a84 (old: DAT_010f1a84)
 
 struct Isect
 {
@@ -761,7 +764,7 @@ struct Isect
 // src: GUESS 0x00eae6d0 (confidence: low)
 void Isect::SetVtbl()
 {
-    m_pVtbl = &DAT_010f1a84;
+    m_pVtbl = &NiIntersector_vftable;
 }
 }  // namespace fnv_00eae6d0
 
@@ -837,8 +840,8 @@ struct Segment3
 {
     LocalVec3 origin, direction;
 };
-extern float __cdecl NiSqrDistance_Compute_00eaff20(const Segment3*, const Triangle3*, float*, float*, float*);
-extern float __cdecl NiSqrDistance_Compute_00eb1d20(const Segment3*, const Triangle3*, float*, float*, float*);
+extern float __cdecl NiSqrDistance_Compute_2(const Segment3*, const Triangle3*, float*, float*, float*);
+extern float __cdecl NiSqrDistance_Compute_3(const Segment3*, const Triangle3*, float*, float*, float*);
 // @fnv 0x00eb3230
 float __cdecl TriangleTriangleDistance(const Triangle3* aTriA, const Triangle3* aTriB, float* aU, float* aV, float* bU,
                                        float* bV)
@@ -846,14 +849,14 @@ float __cdecl TriangleTriangleDistance(const Triangle3* aTriA, const Triangle3* 
     Segment3 segEdge;
     assignVec(segEdge.origin, aTriA->origin);
     assignVec(segEdge.direction, aTriA->edge0);
-    float fBestDist = NiSqrDistance_Compute_00eaff20(&segEdge, aTriB, aU, bU, bV);
+    float fBestDist = NiSqrDistance_Compute_2(&segEdge, aTriB, aU, bU, bV);
     *aV = 0.0f;
 
     float av, au;
     // Barycentric coordinates use the two Pair slots as float storage.
     Pair baryB;
     assignVec(segEdge.direction, aTriA->edge1);
-    float candidate = NiSqrDistance_Compute_00eaff20(&segEdge, aTriB, &av, &reinterpret_cast<float&>(baryB.b), &reinterpret_cast<float&>(baryB.a));
+    float candidate = NiSqrDistance_Compute_2(&segEdge, aTriB, &av, &reinterpret_cast<float&>(baryB.b), &reinterpret_cast<float&>(baryB.a));
     au = 0.0f;
     if (candidate < fBestDist)
     {
@@ -865,7 +868,7 @@ float __cdecl TriangleTriangleDistance(const Triangle3* aTriA, const Triangle3* 
     }
     assignVec(segEdge.origin, sumVec(aTriA->edge0, segEdge.origin));
     assignVec(segEdge.direction, diffVec(segEdge.direction, aTriA->edge0));
-    candidate = NiSqrDistance_Compute_00eaff20(&segEdge, aTriB, &av, &reinterpret_cast<float&>(baryB.b), &reinterpret_cast<float&>(baryB.a));
+    candidate = NiSqrDistance_Compute_2(&segEdge, aTriB, &av, &reinterpret_cast<float&>(baryB.b), &reinterpret_cast<float&>(baryB.a));
     au = 1.0f - av;
     if (candidate < fBestDist)
     {
@@ -878,7 +881,7 @@ float __cdecl TriangleTriangleDistance(const Triangle3* aTriA, const Triangle3* 
 
     assignVec(segEdge.origin, aTriB->origin);
     assignVec(segEdge.direction, aTriB->edge0);
-    candidate = NiSqrDistance_Compute_00eb1d20(&segEdge, aTriA, &reinterpret_cast<float&>(baryB.b), &au, &av);
+    candidate = NiSqrDistance_Compute_3(&segEdge, aTriA, &reinterpret_cast<float&>(baryB.b), &au, &av);
     reinterpret_cast<float&>(baryB.a) = 0.0f;
     if (candidate < fBestDist)
     {
@@ -889,7 +892,7 @@ float __cdecl TriangleTriangleDistance(const Triangle3* aTriA, const Triangle3* 
         *bV = reinterpret_cast<float&>(baryB.a);
     }
     assignVec(segEdge.direction, aTriB->edge1);
-    candidate = NiSqrDistance_Compute_00eb1d20(&segEdge, aTriA, &reinterpret_cast<float&>(baryB.a), &au, &av);
+    candidate = NiSqrDistance_Compute_3(&segEdge, aTriA, &reinterpret_cast<float&>(baryB.a), &au, &av);
     reinterpret_cast<float&>(baryB.b) = 0.0f;
     if (candidate < fBestDist)
     {
@@ -901,7 +904,7 @@ float __cdecl TriangleTriangleDistance(const Triangle3* aTriA, const Triangle3* 
     }
     assignVec(segEdge.origin, sumVecB(aTriB->edge1, aTriB->origin));
     assignVec(segEdge.direction, aTriB->edge0);
-    candidate = NiSqrDistance_Compute_00eb1d20(&segEdge, aTriA, &reinterpret_cast<float&>(baryB.b), &au, &av);
+    candidate = NiSqrDistance_Compute_3(&segEdge, aTriA, &reinterpret_cast<float&>(baryB.b), &au, &av);
     reinterpret_cast<float&>(baryB.a) = 1.0f;
     if (candidate < fBestDist)
     {
@@ -913,7 +916,7 @@ float __cdecl TriangleTriangleDistance(const Triangle3* aTriA, const Triangle3* 
     }
     assignVec(segEdge.origin, sumVec(aTriB->origin, aTriB->edge0));
     assignVec(segEdge.direction, aTriB->edge1);
-    candidate = NiSqrDistance_Compute_00eb1d20(&segEdge, aTriA, &reinterpret_cast<float&>(baryB.a), &au, &av);
+    candidate = NiSqrDistance_Compute_3(&segEdge, aTriA, &reinterpret_cast<float&>(baryB.a), &au, &av);
     if (candidate < fBestDist)
     {
         fBestDist = candidate;
@@ -926,7 +929,7 @@ float __cdecl TriangleTriangleDistance(const Triangle3* aTriA, const Triangle3* 
 }
 }  // namespace fnv_00eb3230
 
-struct FUN_00eb5f10_Tail
+struct NiTransform_View2 // src: XBOX_DEBUG_PDB 0x8396e810 (confidence: medium) (old: FUN_00eb5f10_Tail)
 {
     int unk00;
     int unk04;
@@ -941,24 +944,24 @@ struct FUN_00eb5f10_Tail
     int unk28;
     int unk2c;
     int unk30;
-    void FUN_00a86bf0();
+    void NiTransform_MakeIdentity();
 };
 struct FUN_00eb5f10_Small
 {
     FUN_00eb5f10_Small* FUN_00eb6b90(void*, int, int, int, int);
 };
-struct FUN_00eb5f10_Large
+struct NiOBBNode_View4 // src: XBOX_RETAIL_PDB 0x82be39f0 (old: FUN_00eb5f10_Large)
 {
-    void* FUN_00eba1b0(void*, unsigned short, int, int, int, int);
+    void* NiOBBNode_Constructor(void*, unsigned short, int, int, int, int);
 };
 struct FUN_00eb5f10_Manager
 {
     void* Game_DoHeapAlloc(unsigned int);
 };
-extern int _DAT_011f426c;
+extern int g_NiPoint3_ZERO; // src: XBOX_RETAIL_PDB 0x8310586c (old: _DAT_011f426c)
 extern int _DAT_011f4270;
 extern int _DAT_011f4274;
-extern char UNK_010f1b44;
+extern char NiOBBRoot_vftable; // src: EXE 0x010f1b44 (old: UNK_010f1b44)
 struct FUN_00eb5f10_Class
 {
     void** vtable;
@@ -968,21 +971,21 @@ struct FUN_00eb5f10_Class
     int unk10;
     int unk14;
     int unk18;
-    FUN_00eb5f10_Tail unk1c;
+    NiTransform_View2 unk1c;
     int unk50;
     FUN_00eb5f10_Class* InitFromKind(unsigned short kind, int arg2, int arg3, int arg4, int arg5);
 };
-// Allocates an object sized by kind, stores it in unk08, initialises unk04/unk10/unk14/unk18/unk0c/unk50 and calls unk1c.FUN_00a86bf0.
+// Allocates an object sized by kind, stores it in unk08, initialises unk04/unk10/unk14/unk18/unk0c/unk50 and calls unk1c.NiTransform_MakeIdentity.
 // @fnv 0x00eb5f10
 FUN_00eb5f10_Class* FUN_00eb5f10_Class::InitFromKind(unsigned short kind, int arg2, int arg3, int arg4, int arg5)
 {
-    vtable = (void**)&UNK_010f1b44;
+    vtable = (void**)&NiOBBRoot_vftable;
     FUN_00eb5f10_Manager* manager = (FUN_00eb5f10_Manager*)&_g_memoryManager;
     void* object;
     if (kind > 1)
     {
         object = manager->Game_DoHeapAlloc(0x8c);
-        object = object ? ((FUN_00eb5f10_Large*)object)->FUN_00eba1b0(this, kind, arg2, arg3, arg4, arg5) : 0;
+        object = object ? ((NiOBBNode_View4*)object)->NiOBBNode_Constructor(this, kind, arg2, arg3, arg4, arg5) : 0;
     }
     else
     {
@@ -991,10 +994,10 @@ FUN_00eb5f10_Class* FUN_00eb5f10_Class::InitFromKind(unsigned short kind, int ar
     }
     unk08 = object;
     unk04 = 0.0f;
-    unk10 = _DAT_011f426c;
+    unk10 = g_NiPoint3_ZERO;
     unk14 = _DAT_011f4270;
     unk18 = _DAT_011f4274;
-    unk1c.FUN_00a86bf0();
+    unk1c.NiTransform_MakeIdentity();
     unk0c = 0;
     unk50 = 0;
     return this;
@@ -1066,18 +1069,18 @@ class Node
 
 // Allocates a new Node object on the heap and returns its pointer.
 // @fnv 0x00ead090
-// src: GUESS 0x00ead090 (confidence: high)
-Node* Runtime_CreateNode()
+// src: XBOX_RETAIL_PDB 0x82bd7cc8
+Node* NiCollisionData_CreateObject()
 {
     return new Node;
 }
 
 }
 
-extern int DAT_010f1abc;
+extern int NiCapsuleCapsuleIntersector_vftable; // src: EXE 0x010f1abc (old: DAT_010f1abc)
 static const float DAT_010f1ab4 = 3.402823466e+38f;
 
-extern "C" void __stdcall FUN_00eae720(float a3, float a4, float a5, int a6);
+extern "C" void __stdcall NiIntersector_Constructor(float a3, float a4, float a5, int a6);
 
 struct S_00eaedc0_Class
 {
@@ -1109,9 +1112,9 @@ struct S_00eaedc0_Class
 // pdb: NiCapsuleSphereIntersector::`scalar deleting destructor' | NiCapsuleSphereIntersector.obj | debug, object-file run extension, low
 S_00eaedc0_Class* S_00eaedc0_Class::Initialize(int a1, int a2, float a3, float a4, float a5, int a6)
 {
-    FUN_00eae720(a3, a4, a5, a6);
+    NiIntersector_Constructor(a3, a4, a5, a6);
     m_38 = a1;
-    m_00 = (void*)&DAT_010f1abc;
+    m_00 = (void*)&NiCapsuleCapsuleIntersector_vftable;
     m_3c = a2;
 
     float s = *reinterpret_cast<float*>(m_38 + 0x38) + *reinterpret_cast<float*>(m_3c + 0x38);
@@ -1143,11 +1146,11 @@ float __cdecl NiSqrDistance_Compute(const OriginDirectionPair& kSeg0, const Orig
                            float& fSeg1Param);
 float __cdecl NiSqrDistance_Compute_00eb6150(const NiPoint3& kPnt, const TrianglePointSet& kPgm, float& fPgmParam0, float& fPgmParam1);
 // @fnv 0x00eaff20
-// src: GAMEBRYO_LIB 0x00eaff20
+// src: XBOX_RETAIL_PDB 0x82bdaa58 (was GAMEBRYO_LIB)
 // pdb: NiSqrDistance::Compute | NiDistSegPgm.obj | retail, call graph, low
 // pdb params: kPoint, kBox, fBoxParam0, fBoxParam1, fBoxParam2
 // pdb locals: kClosest, fSqrDistance, kDiff, i, fDelta
-float __cdecl NiSqrDistance_Compute_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointSet& kPgm, float& fR, float& fS,
+float __cdecl NiSqrDistance_Compute_2(const OriginDirectionPair& kSeg, const TrianglePointSet& kPgm, float& fR, float& fS,
                            float& fT)
 {
     NiPoint3 kNormal = kPgm.m_kPoint1.Cross(kPgm.m_kPoint2);
@@ -1782,8 +1785,8 @@ float GetSquaredDistanceToTriangle(const NiPoint3& kPnt, const Triangle3D& kTri,
 
 // Returns the squared distance between segment kSeg and triangle kTri, writing segment parameter fR and triangle parameters fS and fT at the closest points.
 // @fnv 0x00eb1d20
-// src: GAMEBRYO_LIB 0x00eb1d20
-float NiSqrDistance_Compute_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, float& fR, float& fS, float& fT)
+// src: XBOX_RETAIL_PDB 0x82bde4a8 (was GAMEBRYO_LIB)
+float NiSqrDistance_Compute_3(const OriginDirectionPair& kSeg, const Triangle3D& kTri, float& fR, float& fS, float& fT)
 {
     NiPoint3 kDiff = kTri.m_kStartPoint.Sub(kSeg.m_kStartPoint);
     float fA00 = kSeg.m_kLightVector * kSeg.m_kLightVector;
@@ -2605,9 +2608,9 @@ inline NiPoint3 NiPoint3::operator*(double f) const
     return NiPoint3(x * f, y * f, z * f);
 }
 
-struct FUN_00eba1b0
+struct NiOBBNode_View3 // src: EXE 0x010f1b58 (old: FUN_00eba1b0)
 {
-    virtual ~FUN_00eba1b0();
+    virtual ~NiOBBNode_View3();
     int unk04;
     int unk08;
     int unk0c;
@@ -2642,15 +2645,16 @@ struct FUN_00eba1b0
     int unk80;
     int unk84;
     int unk88;
-    FUN_00eba1b0(int, unsigned short, const unsigned short*, const NiPoint3*, int, int);
+    NiOBBNode_View3(int, unsigned short, const unsigned short*, const NiPoint3*, int, int);
     void BuildNode(int, const unsigned short*, const NiPoint3*, int, float*, NiPoint3*, int, int, int*, int*, int);
 };
 // Computes each triangle's area and centroid from indices and vertices, then calls BuildNode with them plus temporary order and scratch arrays.
 // @fnv 0x00eba1b0
+// src: XBOX_RETAIL_PDB 0x82be39f0
 // pdb: NiOBBNode::CreateRecursive | NiOBBNode.obj | retail, object-file run extension, low
 // pdb params: pRoot, pTriList, pVertex, pWVertex, pArea, pCentroid, i0, i1, pISplit, pOSplit, iBinSize
 // pdb locals: j0, j1
-FUN_00eba1b0::FUN_00eba1b0(int arg1, unsigned short count, const unsigned short* indices, const NiPoint3* vertices,
+NiOBBNode_View3::NiOBBNode_View3(int arg1, unsigned short count, const unsigned short* indices, const NiPoint3* vertices,
                            int arg5, int arg6)
 {
     unk7c = 0;
@@ -3765,11 +3769,11 @@ static void ClampPointToBox(const OrientedBox& rkBox, BoxVec3& rkPnt, float& rfS
 
 // Moves the segment into the box frame, finds the squared distance from it to the box, writes segment and box parameters through the pointers, and returns it.
 // @fnv 0x00eb50f0
-// src: GAMEBRYO_LIB 0x00eb50f0
+// src: XBOX_RETAIL_PDB 0x82bdf0a0 (was GAMEBRYO_LIB)
 // pdb: NiSqrDistance::Compute | NiDistSegBox.obj | retail, object-file run extension, low
 // pdb params: kPoint, kBox, fBoxParam0, fBoxParam1, fBoxParam2
 // pdb locals: kClosest, fSqrDistance, kDiff, i, fDelta
-float __cdecl NiSqrDistance_Compute_00eb50f0(const S00eb50f0_Seg* apSegment, const OrientedBox* box, float* pfLParam, float* pfBParam0,
+float __cdecl NiSqrDistance_Compute_4(const S00eb50f0_Seg* apSegment, const OrientedBox* box, float* pfLParam, float* pfBParam0,
                            float* pfBParam1, float* pfBParam2)
 {
     BoxVec3 kDiff = S00eb50f0_Sub(apSegment->origin, box->center);
@@ -4166,13 +4170,13 @@ NiCapsuleTriIntersector::NiCapsuleTriIntersector(float* apFloats, FloatVec3Local
 extern NiPoint3 DAT_011a9490;
 extern NiPoint3 DAT_011f426c;
 extern NiPoint3 DAT_011a946c;
-extern NiPoint3 DAT_011a9478;
-extern NiPoint3 DAT_011a9484;
+extern NiPoint3 NiPoint3_UNIT_Y; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
+extern NiPoint3 NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 
 class Helper
 {
   public:
-    NiBoundingVolume* __thiscall FUN_00ea0820(const NiPoint3& akExtents, const NiPoint3& akCenter,
+    NiBoundingVolume* __thiscall NiBoxBV_Constructor(const NiPoint3& akExtents, const NiPoint3& akCenter,
                                               const NiPoint3& akAxis0, const NiPoint3& akAxis1,
                                               const NiPoint3& akAxis2);
 };
@@ -4182,7 +4186,7 @@ struct MemoryManagerAllocHelper
     void* Allocate(unsigned int auiSize);
 };
 
-// Allocates 0x40 bytes, builds a NiBoundingVolume via FUN_00ea0820 from five global NiPoint3 values, calls LoadBinary(apStream) and returns it.
+// Allocates 0x40 bytes, builds a NiBoundingVolume via NiBoxBV_Constructor from five global NiPoint3 values, calls LoadBinary(apStream) and returns it.
 // @fnv 0x00ea7490
 // src: COMMUNITY 0x00ea7490
 // pdb: NiBoxBV::Clone | NiBoxBV.obj | debug, object-file run extension, low
@@ -4191,7 +4195,7 @@ NiBoundingVolume* __cdecl NiRegisterBVStream(void* apStream)
 {
     Helper* pkHelper = (Helper*)((MemoryManagerAllocHelper*)&_g_memoryManager)->Allocate(0x40);
     NiBoundingVolume* pkVolume =
-        pkHelper ? pkHelper->FUN_00ea0820(DAT_011a9490, DAT_011f426c, DAT_011a946c, DAT_011a9478, DAT_011a9484) : 0;
+        pkHelper ? pkHelper->NiBoxBV_Constructor(DAT_011a9490, DAT_011f426c, DAT_011a946c, NiPoint3_UNIT_Y, NiPoint3_UNIT_Z) : 0;
     pkVolume->LoadBinary(*static_cast<NiStream*>(apStream));
     return pkVolume;
 }

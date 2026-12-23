@@ -18,13 +18,13 @@ struct NiTriStripsDynamicData : NiTriStripsData
 {
     unsigned short m_usActiveVertices;
     unsigned short m_usActiveTriangles;
-    void GetStripData_00a923c0(unsigned short& usStrips, const unsigned short*& pusStripLengths,
+    void NiTriStripsDynamicData_GetStripData(unsigned short& usStrips, const unsigned short*& pusStripLengths,
                       const unsigned short*& pusTriList, unsigned int& uiStripLengthSum);
 };
 
 // @fnv 0x00a923c0
-// src: XBOX_PDB 0x00a923c0
-void NiTriStripsDynamicData::GetStripData_00a923c0(unsigned short& usStrips, const unsigned short*& pusStripLengths,
+// src: XBOX_RETAIL_PDB 0x82c2e550 (was XBOX_PDB)
+void NiTriStripsDynamicData::NiTriStripsDynamicData_GetStripData(unsigned short& usStrips, const unsigned short*& pusStripLengths,
                                           const unsigned short*& pusTriList, unsigned int& uiStripLengthSum)
 {
     usStrips = 1;
@@ -58,16 +58,16 @@ bool NiTriStripsDynamicData::IsEqualDynamic(NiObject* pkObject)
 }
 }  // namespace fnv_00a92430
 
-extern "C" void* g_011f5e8c;
+extern "C" void* NiTriStripsDynamicData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107438 (old: g_011f5e8c)
 
 // @fnv 0x00a92470
 // src: COMMUNITY 0x00a92470
 void* __cdecl NiTriStripsDynamicData_GetRTTI()
 {
-    return &g_011f5e8c;
+    return &NiTriStripsDynamicData_ms_RTTI;
 }
 
-struct FUN_00a92480_shell : NiTriStripsData
+struct NiTriStripsDynamicData_View4 : NiTriStripsData // src: XBOX_DEBUG_PDB 0x83992680 (old: FUN_00a92480_shell)
 {
     unsigned short m_usActiveVertices;
     unsigned short m_usActiveTriangles;
@@ -78,12 +78,12 @@ struct FUN_00a92480_shell : NiTriStripsData
 // src: XBOX_PDB 0x00a92480
 // pdb: NiTriStripsDynamicData::SetActiveVertexCount | NiTriStripsDynamicData.obj | debug, upstream name already matches, high
 // pdb params: usActiveVertices
-void __thiscall FUN_00a92480_shell::NiTriStripsDynamicData_SetActiveVertexCount(short usActiveVertices)
+void __thiscall NiTriStripsDynamicData_View4::NiTriStripsDynamicData_SetActiveVertexCount(short usActiveVertices)
 {
     m_usActiveVertices = usActiveVertices;
 }
 
-extern int DAT_0109fc54;
+extern int NiTriStripsDynamicData_vftable; // src: EXE 0x0109fc54 (old: DAT_0109fc54)
 
 // Allocates the dynamic strips data, constructs its shared base, initializes the active counts and vtable, and returns it or null.
 // @fnv 0x00a923f0
@@ -97,7 +97,7 @@ void* __cdecl NiTriStripsDynamicData_CreateObject()
         char* pBytes = (char*)pNode;
         ::new (pBytes) NiTriStripsData;
         *(unsigned short*)(pBytes + 0x50) = 0;
-        *(int*)pBytes = (int)&DAT_0109fc54;
+        *(int*)pBytes = (int)&NiTriStripsDynamicData_vftable;
         *(unsigned short*)(pBytes + 0x52) = 0;
         return pNode;
     }
@@ -119,20 +119,21 @@ void __thiscall FUN_00a92490_shell::SetShortValue(short value)
         m_pusStripLengths[0] = value;
 }
 
-struct FUN_00a92340 : NiTriStripsData
+struct NiTriStripsDynamicData_View3 : NiTriStripsData // src: EXE 0x0109fc54 (old: FUN_00a92340)
 {
     unsigned short m_usActiveVertices;
     unsigned short m_usActiveTriangles;
-    FUN_00a92340(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6,
+    NiTriStripsDynamicData_View3(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6,
                  unsigned int a7, unsigned int a8, unsigned int a9, unsigned int a10, unsigned int a11,
                  unsigned short a12, unsigned short a13);
 };
 // Initializes the base class with the given arguments and stores the active vertex and triangle counts.
 // @fnv 0x00a92340
+// src: XBOX_RETAIL_PDB 0x82c2e4e8
 // pdb: NiTriStripsDynamicData::NiTriStripsDynamicData | NiTriStripsDynamicData.obj | retail, call graph, low
 // pdb note: debug build links it to NiVectorExtraData::`scalar deleting destructor'
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod, usTriangles, usStrips, pusStripLengths, pusStripLists, usActiveVertices, usActiveTriangles
-FUN_00a92340::FUN_00a92340(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5,
+NiTriStripsDynamicData_View3::NiTriStripsDynamicData_View3(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5,
                            unsigned int a6, unsigned int a7, unsigned int a8, unsigned int a9, unsigned int a10,
                            unsigned int a11, unsigned short ausActiveVertices, unsigned short ausActiveTriangles)
     : NiTriStripsData(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11), m_usActiveVertices(ausActiveVertices)
@@ -140,14 +141,14 @@ FUN_00a92340::FUN_00a92340(unsigned int a1, unsigned int a2, unsigned int a3, un
     m_usActiveTriangles = ausActiveTriangles;
 }
 
-struct Standin00a761a0 : NiTriStripsData
+struct NiTriStripsDynamicData_View2 : NiTriStripsData // src: XBOX_RETAIL_PDB 0x82c2e690 (old: Standin00a761a0)
 {
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
 // Destroys the strips base, optionally frees this, and returns this.
 // @fnv 0x00a924b0
-void* __thiscall Standin00a761a0::DestroyIfFlagged(unsigned int auiFlags)
+void* __thiscall NiTriStripsDynamicData_View2::DestroyIfFlagged(unsigned int auiFlags)
 {
     NiTriStripsData::~NiTriStripsData();
     if (auiFlags & 1)
@@ -215,9 +216,9 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(co
 typedef NiTArray<char*, NiTMallocInterface<char*> > A92590StringArray;
 
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
-char* __cdecl NiGetViewerString_00a7d490(const char* pcPrefix, unsigned short usValue);
+char* __cdecl NiGetViewerString_6(const char* pcPrefix, unsigned short usValue);
 
-struct A92590TriShapeData : NiTriStripsData
+struct NiTriStripsDynamicData_View : NiTriStripsData // src: XBOX_RETAIL_PDB 0x82c2eab0 (old: A92590TriShapeData)
 {
     static const NiRTTI ms_kRTTI;
 
@@ -234,14 +235,14 @@ struct A92590TriShapeData : NiTriStripsData
 // src: XBOX_PDB 0x00a92590
 // pdb: NiTriStripsDynamicData::GetViewerStrings | NiTriStripsDynamicData.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
-void A92590TriShapeData::NiTriStripsDynamicData_GetViewerStrings(A92590StringArray* pkStrings)
+void NiTriStripsDynamicData_View::NiTriStripsDynamicData_GetViewerStrings(A92590StringArray* pkStrings)
 {
     GetBaseViewerStrings(pkStrings);
     char* pcString = NiViewerStrings_NiGetViewerString_Title(ms_kRTTI.GetName());
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_00a7d490("m_usActiveVertices", m_usActiveVertices);
+    pcString = NiGetViewerString_6("m_usActiveVertices", m_usActiveVertices);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_00a7d490("m_usActiveTriangles", m_usActiveTriangles);
+    pcString = NiGetViewerString_6("m_usActiveTriangles", m_usActiveTriangles);
     pkStrings->Add(pcString);
 }
 
@@ -284,7 +285,7 @@ void __thiscall DynamicStripCountWriter::NiTriStripsDynamicData_SaveBinary(void*
     }
 }
 
-struct TriStrips_A923B0 : NiTriStripsData
+struct NiTriStripsDynamicData_View5 : NiTriStripsData // src: XBOX_DEBUG_PDB 0x83991db0 (old: TriStrips_A923B0)
 {
     unsigned short m_usActiveVertices;
     unsigned short m_usActiveTriangles;
@@ -293,7 +294,7 @@ struct TriStrips_A923B0 : NiTriStripsData
 // @fnv 0x00a923b0
 // src: XBOX_PDB 0x00a923b0
 // pdb: NiTriStripsDynamicData::GetActiveTriangleCount | NiTriStripsDynamicData.obj | debug, upstream name already matches, high
-unsigned short TriStrips_A923B0::NiTriStripsDynamicData_GetActiveTriangleCount() const
+unsigned short NiTriStripsDynamicData_View5::NiTriStripsDynamicData_GetActiveTriangleCount() const
 {
     return m_usActiveTriangles;
 }

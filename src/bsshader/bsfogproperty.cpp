@@ -42,7 +42,7 @@ void __fastcall SetDepthParams(FogPropertyWithBase* property, void*, float afDep
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
-extern unsigned char* DAT_0109b244;
+extern unsigned char* NiObjectNET_vftable; // src: EXE 0x0109b244 (old: DAT_0109b244)
 extern int EmptyFS;
 
 inline void NiRefObject::DecRefCount()
@@ -58,7 +58,7 @@ inline void NiRefObject::DecRefCount()
 // pdb note: debug build links it to BSFogProperty::~BSFogProperty
 void __fastcall DestroyProperty(NiProperty* property)
 {
-    *(void**)property = (void*)&DAT_0109b244;
+    *(void**)property = (void*)&NiObjectNET_vftable;
     ((NiAVObject*)property)->UpdateModelBound();
 
     NiRefObject* pExtra = (NiRefObject*)property->m_spControllers;

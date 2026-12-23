@@ -69,7 +69,7 @@ hkMemoryAllocator& alloc = reinterpret_cast<hkMemoryAllocator&>(sharedAlloc);
 }
 
 
-struct C68E30Owner
+struct bhkWorld_View17 // src: XBOX_RETAIL_PDB 0x8293b298 (old: C68E30Owner)
 {
     int unk00;
     int unk04;
@@ -112,7 +112,7 @@ struct C68E30Owner
 // pdb: bhkWorld::SetDebugObjectColor | bhkWorld.obj | retail, upstream name already matches, high
 // pdb params: apObject, aiColor
 // pdb locals: pc, ent
-void C68E30Owner::bhkWorld_SetDebugObjectColor(C68E30Holder* apObject, int aiColor)
+void bhkWorld_View17::bhkWorld_SetDebugObjectColor(C68E30Holder* apObject, int aiColor)
 {
     C68E30Pair pair;
     pair.m_uiFilterValue = aiColor;
@@ -128,7 +128,7 @@ hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 }
 void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
 
-extern int DAT_01268fd0;
+extern int hkpSweptTransformDisplayViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff640 (old: DAT_01268fd0)
 
 struct SweptVirtualObj
 {
@@ -153,7 +153,7 @@ struct SweptEntry
     SweptItemArray m_04;
 };
 
-struct FUN_00d641f0_cls
+struct hkpSweptTransformDisplayViewer_View // src: XBOX_RETAIL_PDB 0x82a54020 (old: FUN_00d641f0_cls)
 {
     int unk00;
     int unk04;
@@ -177,7 +177,7 @@ struct FUN_00d641f0_cls
 // src: XBOX_RETAIL_PDB 0x00d641f0
 // pdb: hkpSweptTransformDisplayViewer::removeAllGeometries | hkpSweptTransformDisplayViewer.obj | retail, object-file gap fill, high
 // pdb params: worldIndex
-void FUN_00d641f0_cls::hkpSweptTransformDisplayViewer_removeAllGeometries(int worldIndex)
+void hkpSweptTransformDisplayViewer_View::hkpSweptTransformDisplayViewer_removeAllGeometries(int worldIndex)
 {
     SweptEntry* pEntry = m_30[worldIndex];
     int i = 0;
@@ -185,7 +185,7 @@ void FUN_00d641f0_cls::hkpSweptTransformDisplayViewer_removeAllGeometries(int wo
     {
         do
         {
-            m_18->v14(pEntry->m_04.m_00[i], DAT_01268fd0, 0);
+            m_18->v14(pEntry->m_04.m_00[i], hkpSweptTransformDisplayViewer_m_tag, 0);
             ++i;
         } while (i < pEntry->m_04.m_04);
     }
@@ -244,7 +244,7 @@ struct Buffer
     void hkOArchive_WriteBinaryData_Thunk_00d609e0(unsigned int, unsigned int) throw();
     void WriteInt(unsigned int) throw();
     void hkOArchive_write32u(unsigned int) throw();
-    void ReleaseReference_00d60590() throw();
+    void hkOArchive_Destructor() throw();
 };
 
 // Serializes a1-a4, data pairs/triples, and payload into sink via buffer, returning total bytes written or -1 on failure.
@@ -265,13 +265,13 @@ static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigne
     buffer.hkOArchive_WriteBinaryData_Thunk_00d609e0(a1, a2);
     if (!*sink->Get(&status))
     {
-        buffer.ReleaseReference_00d60590();
+        buffer.hkOArchive_Destructor();
         return -1;
     }
     buffer.hkOArchive_WriteBinaryData_Thunk_00d609e0(a3, a4);
     if (!*sink->Get(&status))
     {
-        buffer.ReleaseReference_00d60590();
+        buffer.hkOArchive_Destructor();
         return -1;
     }
     count = data->pairCount;
@@ -283,7 +283,7 @@ static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigne
         buffer.WriteInt(data->pairs[i].second);
         if (!*sink->Get(&status))
         {
-            buffer.ReleaseReference_00d60590();
+            buffer.hkOArchive_Destructor();
             return -1;
         }
         bytes += 8;
@@ -298,7 +298,7 @@ static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigne
         buffer.hkOArchive_WriteBinaryData_Thunk_00d609e0(data->triples[i].third, 0);
         if (!*sink->Get(&status))
         {
-            buffer.ReleaseReference_00d60590();
+            buffer.hkOArchive_Destructor();
             return -1;
         }
         bytes += 20;
@@ -306,16 +306,16 @@ static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigne
     buffer.hkOArchive_write32u(payloadBytes);
     if (!*sink->Get(&status))
     {
-        buffer.ReleaseReference_00d60590();
+        buffer.hkOArchive_Destructor();
         return -1;
     }
     sink->Put(payload, payloadBytes);
     if (!*sink->Get(&status))
     {
-        buffer.ReleaseReference_00d60590();
+        buffer.hkOArchive_Destructor();
         return -1;
     }
-    buffer.ReleaseReference_00d60590();
+    buffer.hkOArchive_Destructor();
     return bytes + payloadBytes + 4;
 }
 
@@ -504,13 +504,13 @@ static int _writeData(FixupLists* fixups, Sink* output, unsigned int idLow, unsi
     archive.hkOArchive_WriteBinaryData_Thunk_00d609e0(idLow, idHigh);
     if (!*output->Get(&ok))
     {
-        archive.ReleaseReference_00d60590();
+        archive.hkOArchive_Destructor();
         return -1;
     }
     archive.hkOArchive_WriteBinaryData_Thunk_00d609e0(classLow, classHigh);
     if (!*output->Get(&ok))
     {
-        archive.ReleaseReference_00d60590();
+        archive.hkOArchive_Destructor();
         return -1;
     }
     count = fixups->pairCount;
@@ -522,7 +522,7 @@ static int _writeData(FixupLists* fixups, Sink* output, unsigned int idLow, unsi
         archive.WriteInt(fixups->pairs[j].second);
         if (!*output->Get(&ok))
         {
-            archive.ReleaseReference_00d60590();
+            archive.hkOArchive_Destructor();
             return -1;
         }
         total += 8;
@@ -537,7 +537,7 @@ static int _writeData(FixupLists* fixups, Sink* output, unsigned int idLow, unsi
         archive.hkOArchive_WriteBinaryData_Thunk_00d609e0(fixups->triples[j].third, 0);
         if (!*output->Get(&ok))
         {
-            archive.ReleaseReference_00d60590();
+            archive.hkOArchive_Destructor();
             return -1;
         }
         total += 20;
@@ -545,16 +545,16 @@ static int _writeData(FixupLists* fixups, Sink* output, unsigned int idLow, unsi
     archive.hkOArchive_write32u(payloadSize);
     if (!*output->Get(&ok))
     {
-        archive.ReleaseReference_00d60590();
+        archive.hkOArchive_Destructor();
         return -1;
     }
     output->Put(payload, payloadSize);
     if (!*output->Get(&ok))
     {
-        archive.ReleaseReference_00d60590();
+        archive.hkOArchive_Destructor();
         return -1;
     }
-    archive.ReleaseReference_00d60590();
+    archive.hkOArchive_Destructor();
     return total + payloadSize + 4;
 }
 
@@ -611,7 +611,7 @@ struct ObjectWriteW
     ObjectWriteArrInt m_a2;
     ObjectWriteArrInt m_a3;
     int m_30;
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
 };
 
 struct ObjectWriteZ
@@ -621,8 +621,8 @@ struct ObjectWriteZ
     int unk08;
     int unk0c;
     int unk10;
-    void FUN_00cc06f0(ObjectWriteArrByte* y, int one);
-    void FUN_00cc0780();
+    void hkArrayStreamWriter_nullTerminate(ObjectWriteArrByte* y, int one);
+    void hkArray_ScalarDeletingDestructor();
 };
 
 struct ObjectWriteInfo
@@ -639,7 +639,7 @@ struct ObjectWriteX
     int unk0c;
     void hkPlatformObjectWriter_hkPlatformObjectWriter(ObjectWriteInfo* layout);
     void hkPlatformObjectWriter_writeObject(ObjectWriteZ* writer, int dataIn, int klass, ObjectWriteW* reloc);
-    void FUN_00e02c70();
+    void hkPlatformObjectWriter_Destructor();
 };
 
 extern char DAT_011b7b89;
@@ -660,7 +660,7 @@ int __cdecl hkObjectSerialize_writeObject(Sink* p1, ObjectWriteInfo* p2, unsigne
     y.m_iElementCount = 0;
     y.m_cap = 0x80000000;
     ObjectWriteZ z;
-    z.FUN_00cc06f0(&y, 1);
+    z.hkArrayStreamWriter_nullTerminate(&y, 1);
     ObjectWriteW w;
     w.m_a0.m_data = 0;
     w.m_a0.m_iElementCount = 0;
@@ -699,14 +699,14 @@ int __cdecl hkObjectSerialize_writeObject(Sink* p1, ObjectWriteInfo* p2, unsigne
     }
     int r = _writeData((FixupLists*)&w, p1, aiIdLow, aiIdHigh, p6, 0, y.m_data, y.m_iElementCount,
                          ObjectWriteFlag(p2->m_01 != DAT_011b7b89));
-    w.FUN_00e028e0();
-    z.FUN_00cc0780();
+    w.hkRelocationInfo_Destructor();
+    z.hkArray_ScalarDeletingDestructor();
     hkMemoryAllocator& allocY = GetAudioAllocator(hkMemoryRouter_getInstance());
     y.m_iElementCount = 0;
     if ((y.m_cap & 0x80000000) == 0)
         allocY.bufFree(y.m_data, y.m_cap & 0x3fffffff);
     y.m_data = 0;
     y.m_cap = 0x80000000;
-    x.FUN_00e02c70();
+    x.hkPlatformObjectWriter_Destructor();
     return r;
 }

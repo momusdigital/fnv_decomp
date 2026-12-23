@@ -73,34 +73,34 @@ char* BGSEquipType::GetEquipTypeIconFilename(int aeType)
     return "";
 }
 
-struct FUN_004029d0_shell
+struct AlchemyItem_View2 // src: XBOX_DEBUG_PDB 0x824a3df8 (old: FUN_004029d0_shell)
 {
     bool AlchemyItem_IsFlagSet(int);
 };
-struct S_004036b0
+struct AlchemyItem_View16 // src: XBOX_DEBUG_PDB 0x824a4fa0 (old: S_004036b0)
 {
     int TES_QPlaceableWaterCount();
 };
-struct S_004063e0
+struct EffectItemList_View5 // src: XBOX_RETAIL_PDB 0x822671c0 (old: S_004063e0)
 {
     float GetTotalCost(int);
 };
-struct FUN_00403660_shell
+struct AlchemyItem_View14 // src: XBOX_RETAIL_PDB 0x82264c98 (old: FUN_00403660_shell)
 {
     float GetValue(int);
 };
 // @fnv 0x00403660
 // pdb: AlchemyItem::GetCost | AlchemyItem.obj | retail, vtable slot, high
 // pdb params: apActor
-float FUN_00403660_shell::GetValue(int)
+float AlchemyItem_View14::GetValue(int)
 {
-    if (((FUN_004029d0_shell*)((char*)this - 0x3c))->AlchemyItem_IsFlagSet(1))
+    if (((AlchemyItem_View2*)((char*)this - 0x3c))->AlchemyItem_IsFlagSet(1))
     {
-        return (float)((S_004036b0*)((char*)this - 0x3c))->TES_QPlaceableWaterCount();
+        return (float)((AlchemyItem_View16*)((char*)this - 0x3c))->TES_QPlaceableWaterCount();
     }
     else
     {
-        return ((S_004063e0*)this)->GetTotalCost(0);
+        return ((EffectItemList_View5*)this)->GetTotalCost(0);
     }
 }
 
@@ -123,13 +123,13 @@ struct S_0040a0a0_Primary
     int unk38;
 };
 
-struct S_0040a0a0_AVOwner
+struct EffectItemList_View6 // src: XBOX_RETAIL_PDB 0x822671c0 (old: S_0040a0a0_AVOwner)
 {
     virtual float IngredientItem_GetCost(int avCode);
     float GetTotalCost(int apActor);
 };
 
-struct S_0040a0a0_Actor : S_0040a0a0_Primary, S_0040a0a0_AVOwner
+struct IngredientItem_View : S_0040a0a0_Primary, EffectItemList_View6 // src: XBOX_RETAIL_PDB 0x8226a160 (old: S_0040a0a0_Actor)
 {
     bool IngredientItem_GetFlag(unsigned int flag);
     int CombatController_GetCombatState();
@@ -140,7 +140,7 @@ struct S_0040a0a0_Actor : S_0040a0a0_Primary, S_0040a0a0_AVOwner
 // src: COMMUNITY 0x0040a0a0
 // pdb: IngredientItem::GetCost | IngredientItem.obj | retail, upstream name already matches, high
 // pdb params: apActor
-float S_0040a0a0_Actor::IngredientItem_GetCost(int apActor)
+float IngredientItem_View::IngredientItem_GetCost(int apActor)
 {
     if (IngredientItem_GetFlag(1))
     {

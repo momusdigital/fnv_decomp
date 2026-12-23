@@ -62,10 +62,10 @@ struct ShapeD22DC0 : public ReferencedD22DC0
     hkTransform m_kMotionTransform;
     int m_type;
 };
-struct FUN_00d58510 : public ShapeD22DC0
+struct hkDisplayCylinder_View : public ShapeD22DC0 // src: EXE 0x010d0f84 (old: FUN_00d58510)
 {
-    FUN_00d58510(const Vector4D22DC0& kA, const Vector4D22DC0& kB, float fRadius, int iA, int iB) throw();
-    virtual ~FUN_00d58510() throw();
+    hkDisplayCylinder_View(const Vector4D22DC0& kA, const Vector4D22DC0& kB, float fRadius, int iA, int iB) throw();
+    virtual ~hkDisplayCylinder_View() throw();
     Vector4D22DC0 m_kA;
     Vector4D22DC0 m_kB;
     float m_fBoundRadius;
@@ -139,7 +139,7 @@ struct BoxBuild2190Geom
     BoxBuild2190MatchArrayLocalForm<BoxBuild2190Tri> m_tris;
 };
 
-struct BoxBuild2190BoxShell
+struct hkDisplayBox_View // src: XBOX_RETAIL_PDB 0x82ae6fe8 (old: BoxBuild2190BoxShell)
 {
     int unk00;
     int unk04;
@@ -157,7 +157,7 @@ struct BoxBuild2190BoxShell
 // @fnv 0x00de2190
 // src: HAVOK_SRC 0x00de2190
 // pdb: hkDisplayBox::buildGeometry | hkDisplayBox.obj | retail, upstream name already matches, high
-void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
+void hkDisplayBox_View::hkDisplayBox_buildGeometry()
 {
     BoxBuild2190Router* router = hkMemoryRouter_getInstance();
     BoxBuild2190Geom* mem = (BoxBuild2190Geom*)router->m_10->alloc(sizeof(BoxBuild2190Geom));
@@ -244,7 +244,7 @@ void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
     }
 
     for (int i = 0; i < m_08->m_verts.m_iElementCount; i++)
-        m_08->m_verts.m_data[i].setTransformedPos_00c7f640(m_kMotionTransform, m_08->m_verts.m_data[i]);
+        m_08->m_verts.m_data[i].hkVector4_setTransformedPos(m_kMotionTransform, m_08->m_verts.m_data[i]);
 
     {
         BoxBuild2190MatchArrayLocalForm<BoxBuild2190Tri>* arr = &m_08->m_tris;

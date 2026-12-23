@@ -73,9 +73,9 @@ void __thiscall ParticleDataMethods::SetPointer(void* apPointer)
     m_pkRotationAxes = static_cast<NiPoint3*>(apPointer);
 }
 
-void __fastcall FUN_00a67c00(void* object);
+void __fastcall NiGeometryData_Constructor_2(void* object);
 
-extern char DAT_010a05e4[];
+extern char NiParticlesData_vftable[]; // src: EXE 0x010a05e4 (old: DAT_010a05e4)
 
 // @fnv 0x00a96600
 // src: EXE 0x00a96600
@@ -86,8 +86,8 @@ void* NiParticlesData_CreateObject()
     NiParticlesData* p = (NiParticlesData*)BSFadeNode::operator new(sizeof(NiParticlesData));
     if (p)
     {
-        FUN_00a67c00(p);
-        *(void**)p = DAT_010a05e4;
+        NiGeometryData_Constructor_2(p);
+        *(void**)p = NiParticlesData_vftable;
         p->m_pfRadii = 0;
         p->m_usActive = 0;
         p->m_pfSizes = 0;
@@ -106,12 +106,12 @@ void* NiParticlesData_CreateObject()
 }
 
 void __cdecl _delete(void*, unsigned int);
-void __cdecl ReleaseStorage_00a96800();
+void __cdecl NiParticlesData_Destructor();
 // Calls FUN_00a96800, then deletes this with size 0x70 if flags has bit 0 set, and returns this.
 // @fnv 0x00a96a10
 void* __thiscall ParticleDataMethods::Destroy(unsigned int flags)
 {
-    ReleaseStorage_00a96800();
+    NiParticlesData_Destructor();
     if (flags & 1)
         _delete(this, 0x70);
     return this;
@@ -220,8 +220,8 @@ __forceinline NiParticlesData* InitializeParticleData(NiParticlesData* p) throw(
 {
     if (p)
     {
-        FUN_00a67c00(p);
-        *(void**)p = DAT_010a05e4;
+        NiGeometryData_Constructor_2(p);
+        *(void**)p = NiParticlesData_vftable;
         p->m_pfRadii = 0;
         p->m_usActive = 0;
         p->m_pfSizes = 0;
@@ -232,7 +232,7 @@ __forceinline NiParticlesData* InitializeParticleData(NiParticlesData* p) throw(
         p->m_pkSubTextureOffsets = 0;
         p->m_ucSubTextureOffsetCount = 0;
         p->m_bIsOldRotatingParticlesObject = false;
-        p->FUN_00a67050(0);
+        p->NiGeometryData_SetConsistency(0);
         p->m_bSaveVertexData = false;
         return p;
     }
@@ -273,14 +273,15 @@ struct GeometryEquality : NiGeometryData
 // the const overload. This helper adds its method without duplicating the layout.
 struct ParticlesEquality : NiParticlesData
 {
-    bool IsParticleDataEqual(NiObject*);
+    bool NiParticlesData_IsEqual(NiObject*);
 };
 
 // @fnv 0x00a96a30
+// src: XBOX_RETAIL_PDB 0x82c2d470
 // pdb: NiParticlesData::IsEqual | NiParticlesData.obj | retail, object-file run extension, low
 // pdb params: pkObject
 // pdb locals: pkPart, us, i, ui
-bool ParticlesEquality::IsParticleDataEqual(NiObject* apOther)
+bool ParticlesEquality::NiParticlesData_IsEqual(NiObject* apOther)
 {
     if (!static_cast<GeometryEquality*>(static_cast<NiGeometryData*>(this))->NiGeometryData_IsEqual(apOther))
         return false;
@@ -524,8 +525,8 @@ struct BinStream
         return readBytes;
     }
 };
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
-void __cdecl ReadElements(NiStream* kStream, float* pValue, unsigned int uiNumEls);
+void* __cdecl _NiMalloc_2(unsigned int size);
+void __cdecl NiStreamLoadBinary_2(NiStream* kStream, float* pValue, unsigned int uiNumEls);
 void __cdecl FUN_00ec61c0(void* p, int val, unsigned int n);
 struct AllocSvc
 {
@@ -540,7 +541,7 @@ struct ArrNew
         return DAT_011f6238.Game_DoHeapAlloc(n);
     }
 };
-extern float DAT_011a9ea4;
+extern float NiQuaternion_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043ba8 (old: DAT_011a9ea4)
 extern float DAT_011a9ea8;
 extern float DAT_011a9eac;
 extern float DAT_011a9eb0;
@@ -550,7 +551,7 @@ struct Axis12 : ArrNew
     float ax;
     float ay;
     float az;
-    void __thiscall FUN_00a59be0(NiStream* stream);
+    void __thiscall NiColor_LoadBinary(NiStream* stream);
 };
 struct RTTILink
 {
@@ -595,7 +596,7 @@ void NiParticlesData::LoadBinary(NiStream& kStream)
         BinStream* kReadStream = reinterpret_cast<BinStream*&>(stream->m_pkIstr);
         kReadStream->Read(&value.radius, 2, 2);
     }
-    m_pfRadii = (float*)_NiMalloc_00aa1070((unsigned int)m_usVertices * 4);
+    m_pfRadii = (float*)_NiMalloc_2((unsigned int)m_usVertices * 4);
     if (stream->m_uiNifFileVersion < 0xa00010d)
     {
         BinStream* kReadStream = reinterpret_cast<BinStream*&>(stream->m_pkIstr);
@@ -612,7 +613,7 @@ void NiParticlesData::LoadBinary(NiStream& kStream)
         kReadStream->Read(&flag, 1, 1);
         if (flag != 0 && stream->m_BSStreamHeader.uiVersion < 0x13)
         {
-            ReadElements(stream, m_pfRadii, (unsigned int)m_usVertices);
+            NiStreamLoadBinary_2(stream, m_pfRadii, (unsigned int)m_usVertices);
         }
         else
         {
@@ -638,7 +639,7 @@ void NiParticlesData::LoadBinary(NiStream& kStream)
         BinStream* kReadStream = reinterpret_cast<BinStream*&>(stream->m_pkIstr);
         kReadStream->Read(&sizeFlag, 1, 1);
     }
-    m_pfSizes = (float*)_NiMalloc_00aa1070((unsigned int)m_usVertices * 4);
+    m_pfSizes = (float*)_NiMalloc_2((unsigned int)m_usVertices * 4);
     if (sizeFlag != 0 && stream->m_BSStreamHeader.uiVersion < 0x13)
     {
         BinStream* kReadStream = reinterpret_cast<BinStream*&>(stream->m_pkIstr);
@@ -677,7 +678,7 @@ void NiParticlesData::LoadBinary(NiStream& kStream)
         {
             for (unsigned int i = 0; i < m_usVertices; i++)
             {
-                memcpy(&m_pkRotations[i], &DAT_011a9ea4, sizeof(NiQuaternion));
+                memcpy(&m_pkRotations[i], &NiQuaternion_IDENTITY, sizeof(NiQuaternion));
             }
         }
     }
@@ -721,7 +722,7 @@ void NiParticlesData::LoadBinary(NiStream& kStream)
             kReadStream->Read(&flag, 1, 1);
             if (flag != 0)
             {
-                m_pfRotationAngles = (float*)_NiMalloc_00aa1070((unsigned int)m_usVertices * 4);
+                m_pfRotationAngles = (float*)_NiMalloc_2((unsigned int)m_usVertices * 4);
                 if (stream->m_BSStreamHeader.uiVersion < 0x13)
                 {
                     for (unsigned short i = 0; i < m_usVertices; i++)
@@ -742,7 +743,7 @@ void NiParticlesData::LoadBinary(NiStream& kStream)
                 {
                     for (unsigned short i = 0; i < m_usVertices; i++)
                     {
-                        ((Axis12*)&m_pkRotationAxes[i])->FUN_00a59be0(stream);
+                        ((Axis12*)&m_pkRotationAxes[i])->NiColor_LoadBinary(stream);
                     }
                 }
             }
@@ -754,14 +755,14 @@ void NiParticlesData::LoadBinary(NiStream& kStream)
         kReadStream->Read(&value.flag, 1, 1);
         if (value.flag != 0)
         {
-            m_pucTextureIndices = (unsigned char*)_NiMalloc_00aa1070((unsigned int)m_usVertices);
+            m_pucTextureIndices = (unsigned char*)_NiMalloc_2((unsigned int)m_usVertices);
             FUN_00ec61c0(m_pucTextureIndices, 0, (unsigned int)m_usVertices);
         }
         kReadStream = reinterpret_cast<BinStream*&>(stream->m_pkIstr);
         kReadStream->Read(&m_ucSubTextureOffsetCount, 1, 1);
         if (m_ucSubTextureOffsetCount > 0)
         {
-            m_pkSubTextureOffsets = (NiColorA*)_NiMalloc_00aa1070((unsigned int)m_ucSubTextureOffsetCount * 16);
+            m_pkSubTextureOffsets = (NiColorA*)_NiMalloc_2((unsigned int)m_ucSubTextureOffsetCount * 16);
             for (unsigned short i = 0; i < m_ucSubTextureOffsetCount; i++)
             {
                 m_pkSubTextureOffsets[i].LoadBinary(*stream);

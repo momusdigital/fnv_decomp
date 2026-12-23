@@ -4,7 +4,7 @@
 
 class ArrowRenderer;
 class ArrowWorldObj;
-class B5F750Ref;
+class TESObjectREFR_View56;
 
 // pdb: class ArrowProjectile, size 0xc8 (here 0x150), bases: MobileObject, 17 members
 class ArrowProjectile : public MobileObject
@@ -12,7 +12,7 @@ class ArrowProjectile : public MobileObject
 public:
     int FUN_008ce390();
     ArrowRenderer* GetRenderer();
-    B5F750Ref* GetAttachedRef();
+    TESObjectREFR_View56* GetAttachedRef();
     void Detach();
     bool HandleType0(ArrowWorldObj* apArrowRB);
     bool HandleType1(ArrowWorldObj* apArrowRB);

@@ -13,12 +13,12 @@ typedef float hkReal;
 typedef unsigned int hkUint32;
 typedef unsigned short hkUint16;
 
-struct FUN_00d2b1f0
+struct hkpUnaryAction_View2 // src: XBOX_RETAIL_PDB 0x82a11158 (old: FUN_00d2b1f0)
 {
     void __thiscall EntityRemovedCallback(int);
 };
 
-struct FUN_00cbb1c0 : FUN_00d2b1f0
+struct hkpMouseSpringAction_View3 : hkpUnaryAction_View2 // src: XBOX_RETAIL_PDB 0x829916e0 (old: FUN_00cbb1c0)
 {
     void __thiscall Method(int);
 };
@@ -26,13 +26,13 @@ struct FUN_00cbb1c0 : FUN_00d2b1f0
 // @fnv 0x00cbb1c0
 // pdb: hkpMouseSpringAction::entityRemovedCallback | hkpMouseSpringAction.obj | retail, vtable slot, high
 // pdb params: entity
-void __thiscall FUN_00cbb1c0::Method(int entity)
+void __thiscall hkpMouseSpringAction_View3::Method(int entity)
 {
     EntityRemovedCallback(entity);
     *(int*)((char*)this + 0x18) = 0;
 }
 
-struct FUN_00cbb1b0_Class
+struct hkpMouseSpringAction_View2 // src: XBOX_RETAIL_PDB 0x829916d8 (old: FUN_00cbb1b0_Class)
 {
     char pad0[0x48];
     hkReal m_fMaxRelativeForce;
@@ -41,18 +41,18 @@ struct FUN_00cbb1b0_Class
 
 // @fnv 0x00cbb1b0
 // src: XBOX_PDB 0x00cbb1b0
-void FUN_00cbb1b0_Class::hkpMouseSpringAction_setMaxRelativeForce(hkReal a)
+void hkpMouseSpringAction_View2::hkpMouseSpringAction_setMaxRelativeForce(hkReal a)
 {
     m_fMaxRelativeForce = a;
 }
 
-extern "C" int DAT_01268a14;
+extern "C" int hkpUnaryActionClass; // src: XBOX_RETAIL_PDB 0x830ff094 (old: DAT_01268a14)
 
 // @fnv 0x00cbb8a0
 // src: COMMUNITY 0x00cbb8a0
 int __cdecl hkpUnaryAction_getClassType()
 {
-    return (int)&DAT_01268a14;
+    return (int)&hkpUnaryActionClass;
 }
 
 // Exe 0x00cbb560 FUN_00cbb560: retain this LocalM128 view; the CRT type does not preserve this unit.
@@ -64,11 +64,11 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 
 #include "../../../../../../include/hkVector4.h"
 
-extern int DAT_010c8e94;
-extern int DAT_010c476c;
+extern int hkpMouseSpringAction_vftable; // src: EXE 0x010c8e94 (old: DAT_010c8e94)
+extern int hkpClosestCdPointCollector_vftable; // src: EXE 0x010c476c (old: DAT_010c476c)
 extern float DAT_0101b2d0;
 extern float DAT_0104da48;
-extern const char str_011b1f3c[];
+extern const char hkpMouseSpringAction_s_name[]; // src: XBOX_RETAIL_PDB 0x83036fd4 (old: str_011b1f3c)
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
@@ -82,7 +82,7 @@ struct Ms_Sphere
     int u5;
     int u6;
     int u7;
-    void __thiscall FUN_00cd8160(float r);
+    void __thiscall hkpSphereShape_Constructor(float r);
 };
 struct Ms_Xf
 {
@@ -113,9 +113,9 @@ struct Ms_Body
     int u17;
     int u18;
     int u19;
-    void __thiscall FUN_00cd2d80(Ms_Sphere* s, Ms_Xf* x, int parent);
+    void __thiscall hkpCollidable_Constructor(Ms_Sphere* s, Ms_Xf* x, int parent);
 };
-Ms_Xf* __cdecl FUN_00cd4b50();
+Ms_Xf* __cdecl hkMatrix3_getIdentity();
 
 struct Ms_Input
 {
@@ -225,11 +225,11 @@ struct Ms_Ent
 typedef void(__cdecl* Ms_Fn)(Ms_Body*, void*, Ms_Input*, Ms_Coll*);
 struct Ms_B
 {
-    void __thiscall FUN_00d2b260(void* e, int z);
+    void __thiscall hkpUnaryAction_Constructor(void* e, int z);
 };
 struct Ms_N
 {
-    void __thiscall UpdateState_00cb0c10(const char* s);
+    void __thiscall hkStringPtr_OperatorAssign(const char* s);
 };
 extern "C"
 {
@@ -272,8 +272,8 @@ struct Ms_cls
 Ms_cls* Ms_cls::hkpMouseSpringAction_hkpMouseSpringAction(LocalM128* positionInRbLocal, LocalM128* mousePositionInWorld, float springDamping, float springElasticity, float objectDamping,
                              Ms_Ent* rb, hkArray<int>* appliedCallbacks)
 {
-    ((Ms_B*)this)->FUN_00d2b260(rb, 0);
-    *(int**)this = &DAT_010c8e94;
+    ((Ms_B*)this)->hkpUnaryAction_Constructor(rb, 0);
+    *(int**)this = &hkpMouseSpringAction_vftable;
     _mm_store_ps(&pos.x, *positionInRbLocal);
     _mm_store_ps(&mouse.x, *mousePositionInWorld);
     damping = springDamping;
@@ -305,15 +305,15 @@ Ms_cls* Ms_cls::hkpMouseSpringAction_hkpMouseSpringAction(LocalM128* positionInR
     if (w)
     {
         Ms_Sphere sph;
-        sph.FUN_00cd8160(1.0f);
-        Ms_Xf* ident = FUN_00cd4b50();
+        sph.hkpSphereShape_Constructor(1.0f);
+        Ms_Xf* ident = hkMatrix3_getIdentity();
         Ms_Xf xf;
         xf.c0 = ident->c0;
         xf.c1 = ident->c1;
         xf.c2 = ident->c2;
         xf.t = *mousePositionInWorld;
         Ms_Body body;
-        body.FUN_00cd2d80(&sph, &xf, 0);
+        body.hkpCollidable_Constructor(&sph, &xf, 0);
         Ms_Disp* d = w->disp;
         unsigned char t = *((unsigned char*)d + (((sph.type + 13) << 5) + rb->shape->type));
         Ms_Fn fn = *(Ms_Fn*)((char*)d + t * 20 + 0x9a8);
@@ -331,13 +331,13 @@ Ms_cls* Ms_cls::hkpMouseSpringAction_hkpMouseSpringAction(LocalM128* positionInR
         Ms_Coll coll;
         coll.dist = DAT_0104da48;
         coll.early = DAT_0104da48;
-        coll.vptr = &DAT_010c476c;
+        coll.vptr = &hkpClosestCdPointCollector_vftable;
         coll.hit = 0;
         fn(&body, &rb->shape, &in, &coll);
         if (coll.hit)
             shapeKey = coll.key;
     }
-    ((Ms_N*)&unk14)->UpdateState_00cb0c10(str_011b1f3c);
+    ((Ms_N*)&unk14)->hkStringPtr_OperatorAssign(hkpMouseSpringAction_s_name);
     return this;
 }
 
@@ -376,7 +376,7 @@ __forceinline hkArray<T, Allocator>& hkArray<T, Allocator>::operator=(const hkAr
 
 namespace fnv_00cbb790 {
 
-class FUN_00cbb4e0 : public hkpUnaryAction
+class hkpMouseSpringAction_View : public hkpUnaryAction // src: XBOX_RETAIL_PDB 0x82991a40 (old: FUN_00cbb4e0)
 {
   public:
     hkUint32 m_1c;
@@ -389,7 +389,7 @@ class FUN_00cbb4e0 : public hkpUnaryAction
     hkUint32 m_uiCollisionShapeKey;
     hkArray<void*> m_kAppliedCallbacks;
 
-    FUN_00cbb4e0(hkpEntity* rb) throw();
+    hkpMouseSpringAction_View(hkpEntity* rb) throw();
 
     void* operator new(unsigned int uiSize)
     {
@@ -399,7 +399,7 @@ class FUN_00cbb4e0 : public hkpUnaryAction
         return pkObj;
     }
 
-    FUN_00cbb4e0* CloneForEntity(const hkArray<hkpEntity*>& newEntities,
+    hkpMouseSpringAction_View* CloneForEntity(const hkArray<hkpEntity*>& newEntities,
                                  const hkArray<void*>& newPhantoms) const throw();
 };
 
@@ -408,7 +408,7 @@ class FUN_00cbb4e0 : public hkpUnaryAction
 // pdb: hkpMouseSpringAction::clone | hkpMouseSpringAction.obj | retail, vtable slot, high
 // pdb params: newEntities, newPhantoms
 // pdb locals: assertBuf, ostr
-FUN_00cbb4e0* FUN_00cbb4e0::CloneForEntity(const hkArray<hkpEntity*>& newEntities,
+hkpMouseSpringAction_View* hkpMouseSpringAction_View::CloneForEntity(const hkArray<hkpEntity*>& newEntities,
                                            const hkArray<void*>& newPhantoms) const throw()
 {
     if (newEntities.GetLogicalSize() != 1)
@@ -416,7 +416,7 @@ FUN_00cbb4e0* FUN_00cbb4e0::CloneForEntity(const hkArray<hkpEntity*>& newEntitie
     if (newPhantoms.GetLogicalSize() != 0)
         return 0;
 
-    FUN_00cbb4e0* pkAction = new FUN_00cbb4e0(newEntities[0]);
+    hkpMouseSpringAction_View* pkAction = new hkpMouseSpringAction_View(newEntities[0]);
     pkAction->m_kMousePositionInWorld = m_kMousePositionInWorld;
     pkAction->m_kGrabPointInBodySpace = m_kGrabPointInBodySpace;
     pkAction->m_fSpringDamping = m_fSpringDamping;
@@ -445,10 +445,10 @@ inline void hkpTypedBroadPhaseHandle::SetOwnerPointer(void* owner)
     m_ownerOffset = (signed char)offset;
 }
 
-class FUN_00cd2d80 : public hkpCdBody
+class hkpCollidable_View3 : public hkpCdBody // src: XBOX_RETAIL_PDB 0x829ad038 (old: FUN_00cd2d80)
 {
   public:
-    FUN_00cd2d80(const void* shape, const void* motionState, int type);
+    hkpCollidable_View3(const void* shape, const void* motionState, int type);
 
     signed char m_iOwnerOffset;
     signed char m_uiForceCollideOntoPpu;
@@ -460,9 +460,10 @@ class FUN_00cd2d80 : public hkpCdBody
 
 // Constructs the body from shape and motionState, builds the broad phase handle with type, sets its owner pointer, and sets a default allowed penetration depth.
 // @fnv 0x00cd2d80
+// src: XBOX_RETAIL_PDB 0x829ad038
 // pdb: hkArrayBase<hkpProperty>::operator[] | hkpWorldObject.obj | debug, object-file run extension, low
 // pdb params: i
-FUN_00cd2d80::FUN_00cd2d80(const void* apCollisionShape, const void* motionState, int aiBroadPhaseType)
+hkpCollidable_View3::hkpCollidable_View3(const void* apCollisionShape, const void* motionState, int aiBroadPhaseType)
     : hkpCdBody(apCollisionShape, motionState), m_iOwnerOffset(0), m_kBroadPhaseHandle(aiBroadPhaseType),
       m_fAllowedPenetrationDepth(DAT_01012054)
 {
@@ -479,14 +480,15 @@ struct Cls
     int m_54;
     int m_58;
     int m_5c;
-    Cls* FUN_00cbb8b0(int flags);
+    Cls* hkpMouseSpringAction_ScalarDeletingDestructor(int flags);
     void hkpUnaryAction_dtor();
 };
 
 // Clears the array at m_54 and releases its buffer unless flagged, calls FUN_00d2b2b0, and frees this through the TLS heap when bit 0 of flags is set.
 // @fnv 0x00cbb8b0
+// src: XBOX_RETAIL_PDB 0x82991f60
 // pdb: hkpMouseSpringAction::`scalar deleting destructor' | hkpMouseSpringAction.obj | retail, vtable slot, high
-Cls* Cls::FUN_00cbb8b0(int flags)
+Cls* Cls::hkpMouseSpringAction_ScalarDeletingDestructor(int flags)
 {
     hkMemoryRouter* tls = hkMemoryRouter_getInstance();
     hkMemoryAllocator* heap = (hkMemoryAllocator*)tls->m_heap;
@@ -529,7 +531,7 @@ class UnkCall
     int unk04;
     int m_pOwningWorld;
 
-    void activate_00c9c1d0();
+    void hkpEntity_activate();
 };
 
 class hkpPositionTrackerCBB1
@@ -565,13 +567,13 @@ void hkpPositionTrackerCBB1::hkpMouseSpringAction_setMousePosition(const hkVecto
     if ((iMask & 7) != 7)
     {
         if (m_pOwnerObject && m_pOwnerObject->m_pOwningWorld)
-            m_pOwnerObject->activate_00c9c1d0();
+            m_pOwnerObject->hkpEntity_activate();
     }
     m_vContactPosition = mousePositionInWorld;
 }
 
 extern "C" LocalM128 _mm_setzero_ps(void);
-struct FUN_00cbb4e0
+struct hkpMouseSpringAction_View // src: XBOX_RETAIL_PDB 0x82991a40 (old: FUN_00cbb4e0)
 {
     void* unk00;
     unsigned short unk04;
@@ -590,18 +592,19 @@ struct FUN_00cbb4e0
     hkReal m_fTau;
     unsigned int m_uiCollisionShapeKey;
     hkArrayBase<char> m_kAppliedCallbacks;
-    FUN_00cbb4e0(int rb);
+    hkpMouseSpringAction_View(int rb);
 };
 extern float DAT_01016248, DAT_01017870, DAT_0101ffc0;
 // Initializes the hkpMouseSpringAction fields with default spring constants, zeroed vectors, and the action name.
 // @fnv 0x00cbb4e0
+// src: XBOX_RETAIL_PDB 0x82991a40
 // pdb: hkpMouseSpringAction::hkpMouseSpringAction | hkpMouseSpringAction.obj | retail, object-file gap fill, high
 // pdb params: flag
-FUN_00cbb4e0::FUN_00cbb4e0(int rb) : m_kAppliedCallbacks(FinishingFlag())
+hkpMouseSpringAction_View::hkpMouseSpringAction_View(int rb) : m_kAppliedCallbacks(FinishingFlag())
 {
-    ((Ms_B*)this)->FUN_00d2b260((void*)rb, 0);
+    ((Ms_B*)this)->hkpUnaryAction_Constructor((void*)rb, 0);
     m_fSpringDamping = DAT_01016248;
-    unk00 = (void*)&DAT_010c8e94;
+    unk00 = (void*)&hkpMouseSpringAction_vftable;
     m_fSpringElasticity = DAT_01017870;
     LocalM128 zero = _mm_setzero_ps();
     m_fMaxRelativeForce = DAT_0101b2d0;
@@ -612,5 +615,5 @@ FUN_00cbb4e0::FUN_00cbb4e0(int rb) : m_kAppliedCallbacks(FinishingFlag())
     _mm_store_ps((float*)&m_kMousePositionInWorld, zero);
     _mm_store_ps((float*)&m_kGrabPointInBodySpace, zero);
     m_uiCollisionShapeKey = 0xFFFFFFFF;
-    ((Ms_N*)&m_name)->UpdateState_00cb0c10("hkpMouseSpringAction");
+    ((Ms_N*)&m_name)->hkStringPtr_OperatorAssign("hkpMouseSpringAction");
 }

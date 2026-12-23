@@ -27,8 +27,8 @@ public:
     unsigned char cState; // src: XBOX_RETAIL_PDB +0x52 (old: f052)
 
     void SetCoverData(unsigned short a, unsigned short b, unsigned short c, char e, char f, char g);
-    unsigned char* GetKey_006e4570();
-    bool IsLedgeCover_006e4820();
+    unsigned char* PathingCoverLocation_GetKey();
+    bool PathingCoverLocation_IsLedgeCover();
     bool IsLeftSideClosest(const NiPoint3& arPoint);
 
     PathingCoverLocation& operator=(const PathingCoverLocation&);

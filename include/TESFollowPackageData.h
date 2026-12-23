@@ -24,7 +24,7 @@ public:
     TESFollowPackageData* Construct(float afValue);
     void* DestroyIfFlagged(unsigned int flags);
     void SaveFloatRecord();
-    void FUN_0067c080();
-    void Copy_0067c110(TESPackageData* apCopy);
-    bool Compare_0067c220(TESPackageData* apCompare);
+    void TESFollowPackageData_Destructor();
+    void TESFollowPackageData_Copy(TESPackageData* apCopy);
+    bool Compare(TESPackageData* apCompare);
 };

@@ -26,7 +26,7 @@ public:
     hkpCompressedMeshShape(float radius);
     hkpCompressedMeshShape(FinishingFlag flag) throw();
 
-    unsigned int GetShapeIndexMask();
+    unsigned int hkpCompressedMeshShape_getFirstKey();
     void SetWeldingType(unsigned char weldingType);
     void __thiscall SetAttribute(unsigned long instanceMask, unsigned short attributeValue);
 
@@ -35,7 +35,7 @@ public:
     virtual int CalcSizeForSpu(const PhysicsShape& input, int spuBufferSizeLeft) const;
     virtual void CalculateAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
     virtual void vf11(int);
-    virtual void vf12(int, int);
+    virtual void SetMapName(int, int);
 
     int m_bitsPerIndex; // src: XBOX_RETAIL_PDB +0x18 (old: m_iBitsPerIndex)
     int m_bitsPerWIndex; // src: XBOX_RETAIL_PDB +0x1c (old: m_iBitsPerWIndex)

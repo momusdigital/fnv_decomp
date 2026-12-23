@@ -23,7 +23,7 @@ unsigned long FUN_00d04390::wait(unsigned long amount)
     return (unsigned long)ReleaseSemaphore(*(void**)this, (long)amount, 0);
 }
 
-struct FUN_00d97970_cls
+struct hkKdTree // src: XBOX_RETAIL_PDB 0x82a89eb0 (old: FUN_00d97970_cls)
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -37,14 +37,14 @@ struct FUN_00d97970_cls
     unsigned int m_24;
 
     void InitBase(unsigned int aValue);
-    FUN_00d97970_cls* Init(unsigned int aValue);
+    hkKdTree* Init(unsigned int aValue);
 };
 
 // @fnv 0x00d97970
 // pdb: hkKdTree::hkKdTree | hkKdTree.obj | retail, object-file run extension, low
 // pdb params: prealloc
 // pdb locals: assertBuf, ostr
-FUN_00d97970_cls* FUN_00d97970_cls::Init(unsigned int aValue)
+hkKdTree* hkKdTree::Init(unsigned int aValue)
 {
     volatile unsigned int* pWords = (unsigned int*)this;
     pWords[0] = 0;
@@ -58,32 +58,32 @@ FUN_00d97970_cls* FUN_00d97970_cls::Init(unsigned int aValue)
 }
 
 #include <windows.h>
-struct FUN_00d04350_cls
+struct hkSemaphore_View2 // src: XBOX_RETAIL_PDB 0x829e19c8 (old: FUN_00d04350_cls)
 {
     void* handle;
-    FUN_00d04350_cls* hkSemaphore_ctor(long initialCount, long maxCount);
+    hkSemaphore_View2* hkSemaphore_ctor(long initialCount, long maxCount);
 };
 
 // @fnv 0x00d04350
 // src: XBOX_RETAIL_PDB 0x00d04350
 // pdb: hkSemaphore::hkSemaphore | hkWin32Semaphore.obj | retail, call graph (shared callers), high
 // pdb params: initialCount, maxCount
-FUN_00d04350_cls* FUN_00d04350_cls::hkSemaphore_ctor(long initialCount, long maxCount)
+hkSemaphore_View2* hkSemaphore_View2::hkSemaphore_ctor(long initialCount, long maxCount)
 {
     handle = CreateSemaphoreA(0, initialCount, maxCount, 0);
     return this;
 }
 
-struct FUN_00d04370_cls
+struct hkSemaphore_View3 // src: XBOX_RETAIL_PDB 0x829e1a08 (old: FUN_00d04370_cls)
 {
     HANDLE m_hHandle;
 
-    void ForwardCall_00d04370();
+    void hkSemaphore_Destructor();
 };
 
 // @fnv 0x00d04370
-// src: GUESS 0x00d04370 (confidence: low)
-void FUN_00d04370_cls::ForwardCall_00d04370()
+// src: XBOX_RETAIL_PDB 0x829e1a08
+void hkSemaphore_View3::hkSemaphore_Destructor()
 {
     CloseHandle(m_hHandle);
 }

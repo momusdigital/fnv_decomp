@@ -17,18 +17,18 @@ struct FileFormCollection;
 typedef char _sizecheck_TESTextureList[sizeof(FileEntryList) == 8 ? 1 : -1];
 #endif
 #line 19
-struct FUN_008c1be0_shell
+struct bhkTTNode_View7 // src: XBOX_DEBUG_PDB 0x82c2e9d0 (confidence: medium) (old: FUN_008c1be0_shell)
 {
     void bhkTTNode_TESObjectREFR_GetFlags(int param_1);
 };
 // src: XBOX_PDB 0x008c1be0
-void FUN_008c1be0_shell::bhkTTNode_TESObjectREFR_GetFlags(int param_1)
+void bhkTTNode_View7::bhkTTNode_TESObjectREFR_GetFlags(int param_1)
 {}
 struct FUN_004898c0_shell
 {
     void BSArchive_GetFlag_(int param_1);
 };
-extern bool DAT_011acdf8;
+extern bool ArchiveManager_bUseArchives; // src: XBOX_RETAIL_PDB 0x83032fc8 (old: DAT_011acdf8)
 bool ArchiveManager_ArchivesEnabled();
 struct FUN_00489860_shell
 {
@@ -77,25 +77,25 @@ struct FUN_004898a0_shell : public FUN_004898c0_shell
     int BSArchive_GetFlag_(int param_1);
     bool BSArchive_HasEmbeddedFileNames();
 };
-struct FUN_004f9ec0_shell
+struct BGSDebrisData // src: XBOX_DEBUG_PDB 0x8264e000 (old: FUN_004f9ec0_shell)
 {
     void CallInnerMethod();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
-void __cdecl FUN_00406d30(char* dst, int maxLen, const char* src);
-char* __cdecl strrchr_0040ab30(const char* s, int ch);
-class B479FB0Actor;
-class B479FB0Idle
+void __cdecl BSstrcpy(char* dst, int maxLen, const char* src);
+char* __cdecl crt_strrchr(const char* s, int ch);
+class Actor_View71;
+class TESIdleForm_View5 // src: XBOX_RETAIL_PDB 0x82410ed8 (old: B479FB0Idle)
 {
   public:
-    bool FUN_005ff430(B479FB0Actor* pkActor, int iArg, bool bFlag);
+    bool CheckConditions(Actor_View71* pkActor, int iArg, bool bFlag);
 };
-class B479FB0Actor
+class Actor_View71 // src: XBOX_RETAIL_PDB 0x826306e0 (old: B479FB0Actor)
 {
   public:
-    bool HasIdleInFormArray(B479FB0Idle* pkIdle);
+    bool HasIdleInFormArray(TESIdleForm_View5* pkIdle);
 };
-class B479FB0IdleList
+class BGSIdleCollection_View // src: XBOX_RETAIL_PDB 0x822c2140 (old: B479FB0IdleList)
 {
   public:
     char unk00;
@@ -105,9 +105,9 @@ class B479FB0IdleList
     char unk04;
     unsigned char m_ucCount;
     short unk06;
-    B479FB0Idle** m_ppkIdles;
+    TESIdleForm_View5** m_ppkIdles;
 
-    bool BGSIdleCollection_HasIdleForActor(B479FB0Actor* apActor, int apTargetRef);
+    bool BGSIdleCollection_HasIdleForActor(Actor_View71* apActor, int apTargetRef);
 };
 int __cdecl B489480Stricmp(const char* pcA, const char* pcB);
 struct FUN_004898a0_shell;
@@ -127,9 +127,9 @@ struct Elem
     unsigned char c3;
     int i14;
 };
-struct FUN_00408d60_shell
+struct Setting_View16 // src: XBOX_DEBUG_PDB 0x824aeed8 (old: FUN_00408d60_shell)
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Setting_Bool();
 };
 struct Cls
 {
@@ -137,12 +137,12 @@ struct Cls
     unsigned int* m_04;
     void LoadTextureArchiveEntries(Elem* arr, unsigned int count, TESForm* form, const char* model);
 };
-extern char DAT_011c5574;
-extern char DAT_011c555c;
+extern char bUseOptimizedTextureLoading; // src: XBOX_RETAIL_PDB 0x82ffcb2c (old: DAT_011c5574)
+extern char bWarnOnMissingFileEntry; // src: XBOX_RETAIL_PDB 0x82ffcb20 (old: DAT_011c555c)
 FUN_004898a0_shell* __cdecl GetFltValue(int);
 bool __cdecl ArchiveManager_ArchivesEnabled();
 unsigned int __cdecl FindFileEntryInArchives(int, FUN_00489860_shell*, FUN_00489860_shell*, int);
-void __cdecl Warning_005b5e40(const char* fmt, ...);
+void __cdecl crt_Warning(const char* fmt, ...);
 
 class String;
 #include "../../include/BSSimpleList.h"
@@ -189,7 +189,7 @@ struct DestructionStageChunk
 };
 extern "C" void* __cdecl _alloca(size_t);
 extern "C" void* __cdecl memset(void*, int, size_t);
-void __cdecl Warning_005b5e40(const char*, ...);
+void __cdecl crt_Warning(const char*, ...);
 void __cdecl TESModel_LoadModelTextureChunk(TESModel*, TESFile*);
 
 // @fnv 0x004781e0
@@ -211,7 +211,7 @@ void __cdecl BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* apDe
         if (apFile->GetChunkSize() != 8)
         {
             TESForm* form = dynamic_cast<TESForm*>(apDestruct);
-            Warning_005b5e40("MASTERFILE: Old Destruction data found on form %08X %s.  It needs to be resaved.",
+            crt_Warning("MASTERFILE: Old Destruction data found on form %08X %s.  It needs to be resaved.",
                          static_cast<const TESForm*>(form)->GetFormID(), form->GetName());
             apDestruct->BGSDestructibleObjectForm_RemoveData();
             return;

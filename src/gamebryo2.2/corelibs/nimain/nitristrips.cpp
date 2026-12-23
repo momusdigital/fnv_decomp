@@ -8,7 +8,7 @@
 #include "../../../../include/NiPoint3.h"
 #include "../../../../include/NiGeometry.h"
 #include "../../../../include/NiTriStrips.h"
-extern unsigned int DAT_0109ed94;
+extern unsigned int NiTriBasedGeom_vftable; // src: EXE 0x0109ed94 (old: DAT_0109ed94)
 
 // The shared base has no default constructor declaration.
 // @fnv 0x00a89740
@@ -17,7 +17,7 @@ extern unsigned int DAT_0109ed94;
 NiTriBasedGeom* __fastcall InitTriBasedGeom(NiTriBasedGeom* self, void*)
 {
     self->NiGeometry::NiGeometry();
-    *reinterpret_cast<unsigned int**>(self) = &DAT_0109ed94;
+    *reinterpret_cast<unsigned int**>(self) = &NiTriBasedGeom_vftable;
     return self;
 }
 
@@ -84,13 +84,13 @@ void __fastcall GetTriangleVertices(NiTriStrips* self, void*, unsigned short m_u
     *pkP2 = &pkVertex[usIndex2];
 }
 
-extern char const* const g_012024b8_arg1;
+extern char const* const TallGrassTriStrips_ms_RTTI_View_arg1;
 
 // @fnv 0x00a71d20
 // src: COMMUNITY 0x00a71d20
 char const* const* __cdecl NiTriStrips_GetRTTI()
 {
-    return &g_012024b8_arg1;
+    return &TallGrassTriStrips_ms_RTTI_View_arg1;
 }
 
 // Allocates 0xc4 bytes, constructs a NiGeometry in place, sets its vtable to NiParticleMeshes::vftable, and returns the pointer or 0 on failure.
@@ -124,13 +124,13 @@ void __fastcall RenderTriStrips(NiTriStrips* self, void*, NiRenderer* apkRendere
     }
 }
 
-char* _FUN_00a7d330(char const*);
-// Calls the base handler, then appends the string returned by _FUN_00a7d330 to pkStrings, growing it by m_usGrowBy when m_usSize has reached m_usMaxSize.
+char* NiGetViewerString_2(char const*);
+// Calls the base handler, then appends the string returned by NiGetViewerString_2 to pkStrings, growing it by m_usGrowBy when m_usSize has reached m_usMaxSize.
 // @fnv 0x00a71e70
 void __fastcall AppendString(NiTriStrips* self, void*, StrArr* pkStrings)
 {
     self->NiTriBasedGeom::GetViewerStrings(reinterpret_cast<NiViewerStringsArray*>(pkStrings));
-    char* tmp = _FUN_00a7d330(g_012024b8_arg1);
+    char* tmp = NiGetViewerString_2(TallGrassTriStrips_ms_RTTI_View_arg1);
     unsigned int sz = pkStrings->m_usSize;
     if (sz >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(sz + pkStrings->m_usGrowBy);
@@ -147,7 +147,7 @@ void __fastcall RenderTriStripsAlt(NiTriStrips* self, void*, NiRenderer* apkRend
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern "C" void* DAT_0109cd44;
+extern "C" void* NiTriStrips_vftable; // src: EXE 0x0109cd44 (old: DAT_0109cd44)
 void __fastcall CopyTriStrips(NiTriStrips* self, void*, NiTriStrips* strips, int value);
 // @fnv 0x00a71db0
 NiTriStrips* __fastcall CreateTriStripsObject(NiTriStrips* self, void*, int value)
@@ -156,7 +156,7 @@ NiTriStrips* __fastcall CreateTriStripsObject(NiTriStrips* self, void*, int valu
     if (strips)
     {
         reinterpret_cast<NiTriBasedGeom*(__thiscall*)(NiTriBasedGeom*)>(InitTriBasedGeom)(strips);
-        *reinterpret_cast<void**>(strips) = &DAT_0109cd44;
+        *reinterpret_cast<void**>(strips) = &NiTriStrips_vftable;
     }
     else
     {
@@ -166,7 +166,7 @@ NiTriStrips* __fastcall CreateTriStripsObject(NiTriStrips* self, void*, int valu
     return strips;
 }
 
-void __cdecl FUN_00a80400();
+void __cdecl NiLines_CopyMembers();
 
 // @fnv 0x00a9b140
 // src: XBOX_PDB 0x00a9b140
@@ -174,7 +174,7 @@ void __cdecl FUN_00a80400();
 // pdb params: pkDest, kCloning
 void __cdecl NiParticleMeshes_CopyMembers()
 {
-    FUN_00a80400();
+    NiLines_CopyMembers();
 }
 
 void __cdecl NiLines_LoadBinary();

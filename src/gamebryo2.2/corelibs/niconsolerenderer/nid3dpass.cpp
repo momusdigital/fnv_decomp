@@ -21,17 +21,17 @@ struct D3dxTransformResult_00ee6df8 { float x, y, z, w; };
 #include "../../../../include/BSShader.h"
 #include "../../../../include/NiDX9AdditionalDepthStencilBufferData.h"
 
-// Stores renderer in DAT_0126f710 and, if non-null, copies the pointer at offset 0x8b8 into DAT_0126f714, otherwise clears DAT_0126f714.
+// Stores renderer in NiD3DRenderStateGroup_ms_pkD3DRenderer and, if non-null, copies the pointer at offset 0x8b8 into NiD3DRenderStateGroup_ms_pkD3DRenderState, otherwise clears NiD3DRenderStateGroup_ms_pkD3DRenderState.
 // @fnv 0x00e7eea0
 // pdb: NiD3DRenderStateGroup::SetD3DRenderer | NiD3DRenderStateGroup.obj | debug, call graph, medium
 // pdb params: pkD3DRenderer
 void NiD3DPass::SetActiveRenderer(void* renderer)
 {
-    DAT_0126f710 = renderer;
+    NiD3DRenderStateGroup_ms_pkD3DRenderer = renderer;
     if (renderer)
-        DAT_0126f714 = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(renderer) + 0x8b8);
+        NiD3DRenderStateGroup_ms_pkD3DRenderState = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(renderer) + 0x8b8);
     else
-        DAT_0126f714 = 0;
+        NiD3DRenderStateGroup_ms_pkD3DRenderState = 0;
 }
 
 // Releases every NiPointer slot in the array, decrementing each object's refcount and returning it to the pool at zero, then resets the size fields.
@@ -98,7 +98,7 @@ NiD3DPass* NiD3DPass::SetD3DDevice(unsigned int pkD3DDevice)
 // pdb locals: spReturn
 void NiD3DPass::CreateD3DPass(NiPointer<NiD3DPass>& output)
 {
-    NiD3DPass* pass = DAT_0126f72c->Get();
+    NiD3DPass* pass = NiD3DPass_ms_pkPassPool->Get();
     if (pass)
         ++pass->m_uiRefCount;
     if (!pass->m_bRendererOwned)
@@ -187,7 +187,7 @@ void NiD3DPass::DestroyPass()
     m_uiTexturesPerPass = 0;
     m_bSoftwareVP = false;
     D3DRenderStateGroup* object = reinterpret_cast<D3DRenderStateGroup*>(this);
-    reinterpret_cast<NiTSet<D3DRenderStateGroup*, NiTMallocInterface<D3DRenderStateGroup*> >*>(DAT_0126f72c)
+    reinterpret_cast<NiTSet<D3DRenderStateGroup*, NiTMallocInterface<D3DRenderStateGroup*> >*>(NiD3DPass_ms_pkPassPool)
         ->Add(object);
 }
 
@@ -261,7 +261,7 @@ void __cdecl FreePointerArray(NiPointer<BeamStage>* pkElement)
 
 void* __cdecl NiTObjectArray_NiPointer_NiScreenTexture_NiTObjectArray_NiPointer_NiScreenTexture(unsigned int);
 extern int DAT_010ef35c;
-extern int DAT_010ef378;
+extern int NiTObjectArray_vftable_8; // src: EXE 0x010ef378 (old: DAT_010ef378)
 
 // @fnv 0x00e80020
 // src: COMMUNITY 0x00e80020
@@ -279,19 +279,20 @@ void* __fastcall NiTObjectArray_NiPointer_NiD3DTextureStage_Init(void* pThis, in
         *(void**)((char*)pThis + 4) = NiTObjectArray_NiPointer_NiScreenTexture_NiTObjectArray_NiPointer_NiScreenTexture(usMaxSize);
     else
         *(void**)((char*)pThis + 4) = 0;
-    *(int**)pThis = &DAT_010ef378;
+    *(int**)pThis = &NiTObjectArray_vftable_8;
     return pThis;
 }
 
 #include "../../../../include/NiMemObject.h"
 
-void __fastcall FUN_00e7fea0(void* pThis);
+void __fastcall NiD3DPass_Destructor(void* pThis);
 void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* pMem, size_t stElementSize);
 
-// Destroys an array of 0x68-byte elements, calling FUN_00e7fea0 on each and freeing the base block when flags has bit 1 set.
+// Destroys an array of 0x68-byte elements, calling NiD3DPass_Destructor on each and freeing the base block when flags has bit 1 set.
 // @fnv 0x00e80080
+// src: XBOX_RETAIL_PDB 0x827c1118
 // pdb: NiD3DPass::`vector deleting destructor' | NiD3DPass.obj | retail, object-file run extension, low
-void* __fastcall FUN_00e80080(char* pThis, int, unsigned int flags)
+void* __fastcall NiD3DPass_VectorDeletingDestructor(char* pThis, int, unsigned int flags)
 {
     if (flags & 2)
     {
@@ -301,7 +302,7 @@ void* __fastcall FUN_00e80080(char* pThis, int, unsigned int flags)
         while (--count >= 0)
         {
             p -= 0x68;
-            FUN_00e7fea0(p);
+            NiD3DPass_Destructor(p);
         }
         if (flags & 1)
         {
@@ -309,7 +310,7 @@ void* __fastcall FUN_00e80080(char* pThis, int, unsigned int flags)
         }
         return base;
     }
-    FUN_00e7fea0(pThis);
+    NiD3DPass_Destructor(pThis);
     if (flags & 1)
     {
         NiMemObject::operator delete(pThis, 0x68);
@@ -320,9 +321,9 @@ void* __fastcall FUN_00e80080(char* pThis, int, unsigned int flags)
 namespace fnv_00e80150 {
 
 extern MemoryManager g_memoryManager;
-extern unsigned int* _DAT_0126f72c;
+extern unsigned int* NiD3DPass_ms_pkPassPool_View; // src: XBOX_RETAIL_PDB 0x8308d498 (old: _DAT_0126f72c)
 
-// Allocates a 0x18-byte block, zeroes its first four words, sets words 4 and 5 to 8, and stores it in _DAT_0126f72c (or stores null on failure).
+// Allocates a 0x18-byte block, zeroes its first four words, sets words 4 and 5 to 8, and stores it in NiD3DPass_ms_pkPassPool_View (or stores null on failure).
 // @fnv 0x00e80150
 // src: COMMUNITY 0x00e80150
 // pdb: NiD3DPass::InitializePools | NiD3DPass.obj | retail, upstream name already matches, high
@@ -337,10 +338,10 @@ void __cdecl NiD3DPass_InitializePools()
         p[3] = 0;
         p[4] = 8;
         p[5] = 8;
-        _DAT_0126f72c = p;
+        NiD3DPass_ms_pkPassPool_View = p;
         return;
     }
-    _DAT_0126f72c = 0;
+    NiD3DPass_ms_pkPassPool_View = 0;
 }
 }  // namespace fnv_00e80150
 
@@ -360,25 +361,26 @@ NiTexture* __stdcall GetTextureByIndex(char* apObject, int aiIndex)
     return pTexture;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int x;
 };
-extern GlobalObjectO2_00a7b610 g_0126f5c4;
+extern NiRTTI_View3 g_0126f5c4;
 // @fnv 0x00e7d9c0
 // src: COMMUNITY 0x00e7d9c0
-GlobalObjectO2_00a7b610* __cdecl NiDX9AdditionalDepthStencilBufferData_GetRTTI()
+NiRTTI_View3* __cdecl NiDX9AdditionalDepthStencilBufferData_GetRTTI()
 {
     return &g_0126f5c4;
 }
 
 namespace fnv_00e7e7a0 {
 extern MemoryManager g_memoryManager;
-void __fastcall ReleaseStorage_00e7ec60(void*);
+void __fastcall NiTPoolContainer_Destructor_2(void*);
 // @fnv 0x00e7e7a0
-void* __fastcall FUN_00e7e7a0(void* self, int edx, unsigned int flags)
+// src: GUESS 0x00e7e7a0 (confidence: high)
+void* __fastcall NiTPoolContainer_ScalarDeletingDestructor_2(void* self, int edx, unsigned int flags)
 {
-    ReleaseStorage_00e7ec60(self);
+    NiTPoolContainer_Destructor_2(self);
     if (flags & 1)
         g_memoryManager.Deallocate(self);
     return self;
@@ -387,12 +389,13 @@ void* __fastcall FUN_00e7e7a0(void* self, int edx, unsigned int flags)
 
 namespace fnv_00e7f050 {
 extern MemoryManager g_memoryManager;
-void __fastcall NiD3DPass_ReleaseStorage_00e7f070(void*);
+void __fastcall NiTPoolContainer_Destructor_3(void*);
 // Calls FUN_00e7f070 on self, then deallocates self via g_memoryManager when flags has bit 1 set, and returns self.
 // @fnv 0x00e7f050
-void* __fastcall FUN_00e7f050(void* self, int edx, unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x827d1238 (confidence: medium)
+void* __fastcall NiTPoolContainer_ScalarDeletingDestructor_3(void* self, int edx, unsigned int flags)
 {
-    NiD3DPass_ReleaseStorage_00e7f070(self);
+    NiTPoolContainer_Destructor_3(self);
     if (flags & 1)
         g_memoryManager.Deallocate(self);
     return self;
@@ -403,14 +406,14 @@ namespace fnv_00e7f070 {
 extern MemoryManager g_memoryManager;
 void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* pMem, unsigned int stElementSize);
 // @fnv 0x00e7f070
-// src: GUESS 0x00e7f070 (confidence: low)
-void __fastcall NiD3DPass_ReleaseStorage_00e7f070(void* apList)
+// src: XBOX_RETAIL_PDB 0x827d13e8
+void __fastcall NiTPoolContainer_Destructor_3(void* apList)
 {
     NiMemObject_ReleaseStorage_00aa1490(*(void**)apList, 0x10);
     void* next = ((void**)apList)[2];
     if (next)
     {
-        NiD3DPass_ReleaseStorage_00e7f070(next);
+        NiTPoolContainer_Destructor_3(next);
         g_memoryManager.Deallocate(next);
     }
 }
@@ -434,12 +437,12 @@ unsigned int __fastcall NiD3DPass_PostProcessRenderingPass(PassLike* self, int e
     return 0;
 }
 
-extern int DAT_011bf558;
+extern int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 // @fnv 0x00e7f830
 // src: COMMUNITY 0x00e7f830
 void __cdecl NiD3DPass_SetMaxTextureBlendStages(int v)
 {
-    DAT_011bf558 = v;
+    NiD3DPass_ms_uiMaxTextureBlendStages = v;
 }
 
 extern int DAT_011bf55c;
@@ -450,19 +453,20 @@ void __cdecl NiD3DPass_SetMaxSimultaneousTextures(int v)
     DAT_011bf55c = v;
 }
 
-extern int DAT_011bf560;
+extern int NiD3DPass_ms_uiMaxSamplers; // src: XBOX_RETAIL_PDB 0x83030df0 (old: DAT_011bf560)
 // @fnv 0x00e7f850
 // src: COMMUNITY 0x00e7f850
 void __cdecl NiD3DPass_SetMaxSamplers(int v)
 {
-    DAT_011bf560 = v;
+    NiD3DPass_ms_uiMaxSamplers = v;
 }
 
 namespace fnv_00e7f900 {
 extern MemoryManager g_memoryManager;
 void __fastcall DestroyNode(void*);
 // @fnv 0x00e7f900
-void* __fastcall FUN_00e7f900(void* self, int edx, unsigned int flags)
+// src: GUESS 0x00e7f900 (confidence: medium)
+void* __fastcall NiTPoolContainer_ScalarDeletingDestructor_4(void* self, int edx, unsigned int flags)
 {
     DestroyNode(self);
     if (flags & 1)
@@ -516,15 +520,15 @@ void __cdecl NiD3DPass_SetD3DRenderer(int pkD3DRenderer)
     }
 }
 
-extern int DAT_011bf558;
+extern int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 struct SubArr
 {
     char d[0x10];
     void NiTObjectArray_NiPointer_NiD3DTextureStage_Init(unsigned int, unsigned int);
 };
-struct FUN_00e800f0
+struct NiD3DPass_View6 // src: EXE 0x010ef364 (old: FUN_00e800f0)
 {
-    virtual ~FUN_00e800f0();
+    virtual ~NiD3DPass_View6();
     bool b4;
     int pad8[3];
     int f14, f18, f1c;
@@ -534,16 +538,17 @@ struct FUN_00e800f0
     int f50, f54, f58, f5c;
     char b60, b61;
     int f64;
-    FUN_00e800f0();
+    NiD3DPass_View6();
 };
 // @fnv 0x00e800f0
+// src: XBOX_RETAIL_PDB 0x827c11c0
 // pdb: NiD3DPass::NiD3DPass | NiD3DPass.obj | retail, object-file run extension, low
-FUN_00e800f0::FUN_00e800f0()
+NiD3DPass_View6::NiD3DPass_View6()
 {
     f14 = 0;
     f18 = 0;
     f1c = 0;
-    sub.NiTObjectArray_NiPointer_NiD3DTextureStage_Init(DAT_011bf558, 4);
+    sub.NiTObjectArray_NiPointer_NiD3DTextureStage_Init(NiD3DPass_ms_uiMaxTextureBlendStages, 4);
     f30 = 0;
     f34 = 0;
     f38 = 0;
@@ -639,15 +644,16 @@ FUN_00e7dc60_struct* FUN_00e7dc60_struct::Initialize()
 
 struct Dummy00e7dc40
 {
-    void ReleaseStorage_00e7dbc0();
-    void* FUN_00e7dc40(unsigned int);
+    void NiDX9AdditionalDepthStencilBufferData_Destructor();
+    void* NiDX9AdditionalDepthStencilBufferData_ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
 // Calls FUN_00e7dbc0, then if bit 0 of flags is set frees this with _delete, and returns this.
 // @fnv 0x00e7dc40
-void* Dummy00e7dc40::FUN_00e7dc40(unsigned int flags)
+// src: GUESS 0x00e7dc40 (confidence: medium)
+void* Dummy00e7dc40::NiDX9AdditionalDepthStencilBufferData_ScalarDeletingDestructor(unsigned int flags)
 {
-    ReleaseStorage_00e7dbc0();
+    NiDX9AdditionalDepthStencilBufferData_Destructor();
     if (flags & 1)
         _delete(this, 0x28);
     return this;
@@ -753,10 +759,11 @@ struct S
 {
     int vfptr;
     void* ptr;
-    void* FUN_00e7fe70(unsigned int);
+    void* NiTArray_ScalarDeletingDestructor_41(unsigned int);
 };
 // @fnv 0x00e7fe70
-void* S::FUN_00e7fe70(unsigned int auiFlags)
+// src: XBOX_RETAIL_PDB 0x827c10b0
+void* S::NiTArray_ScalarDeletingDestructor_41(unsigned int auiFlags)
 {
     void* tmp = ptr;
     vfptr = (int)&DAT_010ef35c;
@@ -805,7 +812,7 @@ bool FUN_00e89060_shell::GetSlotValue(int index, int* apiOut, bool* apbFlag)
 }
 
 namespace fnv_00e7f7f0 {
-extern unsigned int DAT_011bf558;
+extern unsigned int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 extern unsigned int DAT_011bf55c;
 struct DummyStruct
 {
@@ -819,7 +826,7 @@ struct DummyStruct
 // src: COMMUNITY 0x00e7f7f0
 unsigned char DummyStruct::NiD3DPass_CheckFreeStages(unsigned int a1, unsigned int a2)
 {
-    if (DAT_011bf558 < a1 + m14)
+    if (NiD3DPass_ms_uiMaxTextureBlendStages < a1 + m14)
         return 0;
     if (DAT_011bf55c < m1c + a2)
         return 0;
@@ -914,7 +921,7 @@ struct TexPtr_e7fd20
 void* __cdecl NiTObjectArray_NiPointer_NiScreenTexture_NiTObjectArray_NiPointer_NiScreenTexture(unsigned int ItemUpdateArray);
 void __cdecl FreePointerArray(TexPtr_e7fd20* pBase);
 
-struct TexArray_e7fd20
+struct NiTArray_View123 // src: XBOX_RETAIL_PDB 0x827c0ba8 (old: TexArray_e7fd20)
 {
     void* m_pVtbl;
     TexPtr_e7fd20* m_pBase;
@@ -928,7 +935,7 @@ struct TexArray_e7fd20
 // Resizes the array to uiMaxSize: releases entries above the new size, reallocates the base, copies existing entries and clears the rest.
 // @fnv 0x00e7fd20
 // src: COMMUNITY 0x00e7fd20
-void TexArray_e7fd20::NiD3DPass_SetAtGrow(unsigned int uiMaxSize)
+void NiTArray_View123::NiD3DPass_SetAtGrow(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_usMaxSize)
         return;
@@ -966,7 +973,7 @@ void TexArray_e7fd20::NiD3DPass_SetAtGrow(unsigned int uiMaxSize)
 }
 
 extern int DAT_0126f6c0;
-extern int DAT_0126f6c4;
+extern int NiD3DTextureStage_ms_pkD3DRenderer; // src: XBOX_RETAIL_PDB 0x8308d7c4 (confidence: medium) (old: DAT_0126f6c4)
 extern int DAT_0126f6c8;
 
 // @fnv 0x00e7e8d0
@@ -975,7 +982,7 @@ extern int DAT_0126f6c8;
 // pdb params: pkD3DRenderer
 void NiD3DTextureStage_SetD3DRenderer(int pkD3DRenderer)
 {
-    DAT_0126f6c4 = pkD3DRenderer;
+    NiD3DTextureStage_ms_pkD3DRenderer = pkD3DRenderer;
     if (pkD3DRenderer)
     {
         int pNewObject = *(int*)(pkD3DRenderer + 0x288);
@@ -992,7 +999,7 @@ void NiD3DTextureStage_SetD3DRenderer(int pkD3DRenderer)
             AddRefFunction addRef = (AddRefFunction) * (int**)(*(int**)pNewObject + 1);
             addRef(pNewObject);
         }
-        DAT_0126f6c8 = *(int*)(DAT_0126f6c4 + 0x8b8);
+        DAT_0126f6c8 = *(int*)(NiD3DTextureStage_ms_pkD3DRenderer + 0x8b8);
     }
     else
     {
@@ -1175,7 +1182,7 @@ struct TextureStage
     int unk00, unk04;
     Texture* texture;
     void ApplyPairToState(int);
-    void FUN_00e7eb00(int);
+    void ShadowLightShader_SetupPassOpt_ApplyAttMap(int);
 };
 struct Pass
 {
@@ -1184,8 +1191,8 @@ struct Pass
     int unk28, unk2c, unk30, unk34, unk38, unk3c, unk40;
     void* target;
 };
-extern Pass* DAT_0126f74c;
-extern Geometry** DAT_011f91e0;
+extern Pass* NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
+extern Geometry** BSShaderManager_pCurrentRenderPass; // src: XBOX_RETAIL_PDB 0x83091fa0 (old: DAT_011f91e0)
 struct Device
 {
     virtual void d0();
@@ -1230,7 +1237,7 @@ struct Shader
     void UpdateLightShaderConstants(Matrix4*, float);
     void SetupTextureStages(Arg*);
 };
-// Assigns textures to both texture stages from the geometry, builds a matrix from DAT_011f91e0[0]'s transform, and draws the pass target through the device.
+// Assigns textures to both texture stages from the geometry, builds a matrix from BSShaderManager_pCurrentRenderPass[0]'s transform, and draws the pass target through the device.
 // @fnv 0x00b7ded0
 // pdb: ShadowLightShader::SetupGeometry_ADT4_Opt | ShadowLightShader.obj | debug, object-file run extension, low
 // pdb params: apState
@@ -1238,15 +1245,15 @@ struct Shader
 void Shader::SetupTextureStages(Arg* arg)
 {
     Geometry* geometry = arg->geometry;
-    TextureStage* stage = DAT_0126f74c->stages[0];
+    TextureStage* stage = NiD3DShader_m_spCurrentPass->stages[0];
     stage->texture = geometry->texture->value;
     stage->ApplyPairToState(geometry->v56());
-    stage = DAT_0126f74c->stages[1];
+    stage = NiD3DShader_m_spCurrentPass->stages[1];
     stage->texture = GetTextureByIndex(geometry, 0);
     stage->ApplyPairToState(geometry->v56());
-    DAT_0126f74c->stages[0]->FUN_00e7eb00(0);
-    DAT_0126f74c->stages[1]->FUN_00e7eb00(0);
-    Geometry* source = DAT_011f91e0[0];
+    NiD3DShader_m_spCurrentPass->stages[0]->ShadowLightShader_SetupPassOpt_ApplyAttMap(0);
+    NiD3DShader_m_spCurrentPass->stages[1]->ShadowLightShader_SetupPassOpt_ApplyAttMap(0);
+    Geometry* source = BSShaderManager_pCurrentRenderPass[0];
     NiTransform* transform = &source->transform;
     Matrix4 matrix;
     BSUtilities_GetInverseWorldMatrix(transform, 0, &matrix);
@@ -1257,8 +1264,8 @@ void Shader::SetupTextureStages(Arg* arg)
     Bound& bound = *reinterpret_cast<Bound*>(boundStorage);
     NiTransform output;
     Device* active = device;
-    if (active && DAT_0126f74c->target)
-        active->Draw(DAT_0126f74c->target, 0, 0, 0, 0, 0, 0, &output, &bound, 0, 1);
+    if (active && NiD3DShader_m_spCurrentPass->target)
+        active->Draw(NiD3DShader_m_spCurrentPass->target, 0, 0, 0, 0, 0, 0, &output, &bound, 0, 1);
 }
 
 // NiDX9AdditionalDepthStencilBufferData's constructor: the base constructors are
@@ -1317,8 +1324,8 @@ NiDX9AdditionalDepthStencilBufferData::NiDX9AdditionalDepthStencilBufferData() t
     LeaveCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(&DAT_0126f600));
 }
 
-extern int DAT_011bf558;
-extern int DAT_011bf560;
+extern int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
+extern int NiD3DPass_ms_uiMaxSamplers; // src: XBOX_RETAIL_PDB 0x83030df0 (old: DAT_011bf560)
 extern int DAT_0126f6c8;
 
 class DispatchObject
@@ -1382,13 +1389,13 @@ class DispatchObject
     virtual void v_dc(int a, int b);
 };
 
-// For each index from start up to DAT_011bf558, calls v_dc and v30 with fixed arguments; then calls v_dc for remaining indices up to DAT_011bf560.
+// For each index from start up to NiD3DPass_ms_uiMaxTextureBlendStages, calls v_dc and v30 with fixed arguments; then calls v_dc for remaining indices up to NiD3DPass_ms_uiMaxSamplers.
 // @fnv 0x00e7dd50
 // src: COMMUNITY 0x00e7dd50
 void __cdecl NiD3DTextureStage_DisableStage(int start)
 {
     unsigned int i = (unsigned int)start;
-    if (i < (unsigned int)DAT_011bf558)
+    if (i < (unsigned int)NiD3DPass_ms_uiMaxTextureBlendStages)
     {
         do
         {
@@ -1400,9 +1407,9 @@ void __cdecl NiD3DTextureStage_DisableStage(int start)
             obj->v30((int)i, 4, 1, 0);
             obj = (DispatchObject*)DAT_0126f6c8;
             obj->v30((int)i, 0x18, 0, 0);
-        } while (++i < (unsigned int)DAT_011bf558);
+        } while (++i < (unsigned int)NiD3DPass_ms_uiMaxTextureBlendStages);
     }
-    while (i < (unsigned int)DAT_011bf560)
+    while (i < (unsigned int)NiD3DPass_ms_uiMaxSamplers)
     {
         DispatchObject* obj = (DispatchObject*)DAT_0126f6c8;
         obj->v_dc((int)i, 0);
@@ -1423,7 +1430,7 @@ struct E7DE90Pair
 
 extern E7DE90Pair g_aE7DE90Pairs[];
 
-class E7DE90Owner
+class ShadowLightShader_View12 // src: XBOX_RETAIL_PDB 0x828a9288 (old: E7DE90Owner)
 {
   public:
     int unk00;
@@ -1439,7 +1446,7 @@ class E7DE90Owner
 // @fnv 0x00e7de90
 // pdb: ShadowLightShader::SetTextureMode | ShadowLightShader.obj | retail, call graph, high
 // pdb params: apStage, apProp
-void E7DE90Owner::ApplyPairToState(unsigned int uiPairIndex)
+void ShadowLightShader_View12::ApplyPairToState(unsigned int uiPairIndex)
 {
     E7DE90Pair kPair = g_aE7DE90Pairs[uiPairIndex];
     m_pkState->NiD3DTextureStageGroup_SetSamplerState(1, kPair.uiFirst, 0, false);
@@ -1492,11 +1499,11 @@ void E7DEF0TextureStage::NiD3DTextureStage_SetFilterMode(int eMode)
     m_eClampMode = eMode;
 }
 
-extern int DAT_011bf558;
+extern int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 extern int DAT_0126f6c0;
-extern int DAT_0126f6c4;
+extern int NiD3DTextureStage_ms_pkD3DRenderer; // src: XBOX_RETAIL_PDB 0x8308d7c4 (confidence: medium) (old: DAT_0126f6c4)
 extern int DAT_0126f6c8;
-extern int DAT_011a9608;
+extern int NiRenderer_iMaxAnisotropy; // src: XBOX_RETAIL_PDB 0x83043b48 (old: DAT_011a9608)
 struct PassState
 {
     int status;
@@ -1521,7 +1528,7 @@ void PassState::ApplyPassState()
         bool needsStage;
         char byteA;
     };
-    if (handle < (unsigned int)DAT_011bf558)
+    if (handle < (unsigned int)NiD3DPass_ms_uiMaxTextureBlendStages)
     {
         void* replacement = 0;
         needsStage = false;
@@ -1535,7 +1542,7 @@ void PassState::ApplyPassState()
     int resultInfo;
     if (texture)
     {
-        void* service = ((void**)DAT_0126f6c4)[0x8c4 / 4];
+        void* service = ((void**)NiD3DTextureStage_ms_pkD3DRenderer)[0x8c4 / 4];
         queryResult = ((ObjectQueryFn)(*(void***)service)[3])(service, texture, &byteA, &byteB, &resultInfo);
     }
     {
@@ -1555,7 +1562,7 @@ void PassState::ApplyPassState()
     if (status == 6)
     {
         void* output = (void*)DAT_0126f6c0;
-        ((DeviceFinishFn)(*(void***)output)[69])(output, handle, 10, DAT_011a9608);
+        ((DeviceFinishFn)(*(void***)output)[69])(output, handle, 10, NiRenderer_iMaxAnisotropy);
     }
 }
 
@@ -1821,7 +1828,7 @@ struct StageArrayStorage_e7fea0
     unsigned short m_usGrowBy;
 };
 
-struct FUN_00e7fea0
+struct NiD3DPass_View5 // src: EXE 0x010ef364 (old: FUN_00e7fea0)
 {
     int unk04;
     int unk08;
@@ -1846,11 +1853,12 @@ struct FUN_00e7fea0
     bool m_bIsInitialized;
     bool m_bHasBeenApplied;
     unsigned int m_uiRefCount;
-    virtual ~FUN_00e7fea0();
+    virtual ~NiD3DPass_View5();
 };
 
 // @fnv 0x00e7fea0
-FUN_00e7fea0::~FUN_00e7fea0()
+// src: XBOX_RETAIL_PDB 0x827c0d58
+NiD3DPass_View5::~NiD3DPass_View5()
 {
     ReleaseRenderStateGroup_e7fea0(m_pRenderStateGroup);
     m_spFirstShaderConstantMap.Clear();
@@ -1999,14 +2007,14 @@ struct BloodSplatterHubStub
 };
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" GeometryDrawContext* DAT_011f91e0 __asm__("_DAT_011f91e0");
+extern "C++" GeometryDrawContext* BSShaderManager_pCurrentRenderPass __asm__("_DAT_011f91e0");
 #else
-extern "C" GeometryDrawContext* DAT_011f91e0;
+extern "C" GeometryDrawContext* BSShaderManager_pCurrentRenderPass; // src: XBOX_RETAIL_PDB 0x83091fa0 (old: DAT_011f91e0)
 #endif
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" BloodSplatterStub* DAT_0126f74c __asm__("_DAT_0126f74c");
+extern "C++" BloodSplatterStub* NiD3DShader_m_spCurrentPass __asm__("_DAT_0126f74c");
 #else
-extern "C" BloodSplatterStub* DAT_0126f74c;
+extern "C" BloodSplatterStub* NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
 #endif
 
 void __stdcall D3DXVec3TransformNormal_00ee6df2(Vec3f* out, Vec3f* in, unsigned int param);
@@ -2019,7 +2027,7 @@ void __stdcall D3DXVec3Normalize_00ee6dec(float* a, Vec3f* b);
 // pdb locals: vLightDir, psslLight, pdirLight, vLightObjectDir, apRenderPass
 void __stdcall ShadowLightShader_SetupGeometryOpt_LightDir(unsigned int aInvworld)
 {
-    void* owner = DAT_011f91e0->unk0C;
+    void* owner = BSShaderManager_pCurrentRenderPass->unk0C;
     void** ownerVt = *(void***)owner;
     Vec3f* pSrcTranslate = &((GeomStub*)ownerVt[0x3e])->kTranslate;
 
@@ -2035,7 +2043,7 @@ void __stdcall ShadowLightShader_SetupGeometryOpt_LightDir(unsigned int aInvworl
     D3DXVec3TransformNormal_00ee6df2(&out, &v1, aInvworld);
     D3DXVec3Normalize_00ee6dec(&v1.x, &out);
 
-    BloodSplatterHubStub* hub = (BloodSplatterHubStub*)DAT_0126f74c->unk5C;
+    BloodSplatterHubStub* hub = (BloodSplatterHubStub*)NiD3DShader_m_spCurrentPass->unk5C;
     void* obj = hub->unk20;
     void** objVt = *(void***)obj;
     ((void(__stdcall*)(void*, int, Vec3f*, int))objVt[0x178 / 4])(obj, 0x19, &out, 1);
@@ -2269,7 +2277,7 @@ class FNV_VirtualDevice
     virtual void vfn_33(int id, int oneOrTwo, int three, int zero);
 };
 
-extern FNV_VirtualDevice* DAT_0126f6c4;
+extern FNV_VirtualDevice* NiD3DTextureStage_ms_pkD3DRenderer; // src: XBOX_RETAIL_PDB 0x8308d7c4 (confidence: medium) (old: DAT_0126f6c4)
 extern FNV_VirtualDevice* DAT_0126f6c8;
 
 class FUN_00e7dc90_Class
@@ -2287,9 +2295,9 @@ void __thiscall FUN_00e7dc90_Class::SendDeviceCommands(bool enabled)
     if (!enabled)
         return;
 
-    if (DAT_0126f6c4->vfn_28() & 8)
+    if (NiD3DTextureStage_ms_pkD3DRenderer->vfn_28() & 8)
         return;
-    if (!(DAT_0126f6c4->vfn_28() & 4))
+    if (!(NiD3DTextureStage_ms_pkD3DRenderer->vfn_28() & 4))
         return;
 
     DAT_0126f6c8->vfn_33(objectId, 1, 3, 0);
@@ -2368,7 +2376,7 @@ struct DeviceStandIn
 extern DeviceStandIn* DAT_0126f6c0;
 extern NiDX9RenderState* DAT_0126f6c8;
 extern int DAT_0126f6d0;
-extern unsigned int DAT_011bf558;
+extern unsigned int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 
 struct SamplerStandIn
 {
@@ -2396,7 +2404,7 @@ struct SamplerStandIn
 // pdb locals: pkNewContainer, i
 void SamplerStandIn::BindTexture()
 {
-    if (m_04 >= DAT_011bf558)
+    if (m_04 >= NiD3DPass_ms_uiMaxTextureBlendStages)
         return;
 
     if (m_5e == 0)
@@ -2450,7 +2458,7 @@ extern FnvInterlockedOperation DAT_00fdf1c4;
 void __cdecl NiShaderFactory_ReleaseGlobalShaderConstant(int* kKey);
 void __cdecl ResetAndRegister(void* value);
 void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* value, unsigned int size);
-void __cdecl FUN_00aa1460(void* value, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* value, unsigned int size);
 
 struct Holder
 {
@@ -2496,7 +2504,7 @@ struct Element
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64;
 
     void UpdateReferenceState_00e7de30();
-    void* FUN_00e7e7c0(unsigned int flags);
+    void* NiD3DTextureStage_VectorDeletingDestructor(unsigned int flags);
 
     void Release()
     {
@@ -2508,7 +2516,8 @@ struct Element
 
 // In array mode releases the preceding count of elements; otherwise calls FUN_00e7de30, then conditionally calls a helper and returns a pointer.
 // @fnv 0x00e7e7c0
-void* Element::FUN_00e7e7c0(unsigned int flags)
+// src: XBOX_DEBUG_PDB 0x82f75358 (confidence: medium)
+void* Element::NiD3DTextureStage_VectorDeletingDestructor(unsigned int flags)
 {
     if (flags & 2)
     {
@@ -2526,7 +2535,7 @@ void* Element::FUN_00e7e7c0(unsigned int flags)
     }
     UpdateReferenceState_00e7de30();
     if (flags & 1)
-        FUN_00aa1460(this, 0x68);
+        NiMemObject_OperatorDelete(this, 0x68);
     return this;
 }
 
@@ -2639,7 +2648,7 @@ void StageArrayStorage_e7fea0::Set(unsigned int index, const StagePtr& value)
 }
 }  // namespace fnv_00e7fb80
 
-extern int DAT_0126f6c4;
+extern int NiD3DTextureStage_ms_pkD3DRenderer; // src: XBOX_RETAIL_PDB 0x8308d7c4 (confidence: medium) (old: DAT_0126f6c4)
 extern float DAT_01016248;
 extern float DAT_0126f6d0;
 extern float DAT_0126f6d4;
@@ -2658,7 +2667,7 @@ extern float DAT_0126f704;
 extern float DAT_0126f708;
 extern float DAT_0126f70c;
 extern "C" void* __cdecl memset(void*, int, size_t);
-// For modes 1–6, combines indexed floats from m and the block at DAT_0126f6c4, writes to DAT_0126f6d0–DAT_0126f70c, and returns false otherwise.
+// For modes 1–6, combines indexed floats from m and the block at NiD3DTextureStage_ms_pkD3DRenderer, writes to DAT_0126f6d0–DAT_0126f70c, and returns false otherwise.
 // @fnv 0x00e7df90
 // src: COMMUNITY 0x00e7df90
 bool __stdcall NiD3DTextureStage_CalculateTransformationMatrix(int mode, float* m)
@@ -2667,7 +2676,7 @@ bool __stdcall NiD3DTextureStage_CalculateTransformationMatrix(int mode, float* 
     switch (mode)
     {
     case 1: {
-        float* pMatrix = (float*)DAT_0126f6c4;
+        float* pMatrix = (float*)NiD3DTextureStage_ms_pkD3DRenderer;
         {
             double term0 = pMatrix[0x291] * m[4];
             double term1 = ((volatile float*)pMatrix)[0x290];
@@ -2788,7 +2797,7 @@ bool __stdcall NiD3DTextureStage_CalculateTransformationMatrix(int mode, float* 
         break;
     }
     case 2: {
-        float* pMatrix = (float*)DAT_0126f6c4;
+        float* pMatrix = (float*)NiD3DTextureStage_ms_pkD3DRenderer;
         {
             double term0 = m[4] * pMatrix[0x291];
             double term1 = ((volatile float*)pMatrix)[0x290];
@@ -2909,7 +2918,7 @@ bool __stdcall NiD3DTextureStage_CalculateTransformationMatrix(int mode, float* 
         break;
     }
     case 3: {
-        float* pMatrix = (float*)DAT_0126f6c4;
+        float* pMatrix = (float*)NiD3DTextureStage_ms_pkD3DRenderer;
         {
             double term0 = m[4] * pMatrix[0x291];
             double term1 = ((volatile float*)pMatrix)[0x290];
@@ -3008,7 +3017,7 @@ bool __stdcall NiD3DTextureStage_CalculateTransformationMatrix(int mode, float* 
         break;
     }
     case 5: {
-        float* pMatrix = (float*)DAT_0126f6c4;
+        float* pMatrix = (float*)NiD3DTextureStage_ms_pkD3DRenderer;
         {
             double term0 = pMatrix[0x291] * m[4];
             double term1 = ((volatile float*)m)[0];
@@ -3099,7 +3108,7 @@ bool __stdcall NiD3DTextureStage_CalculateTransformationMatrix(int mode, float* 
         break;
     }
     case 6: {
-        float* pMatrix = (float*)DAT_0126f6c4;
+        float* pMatrix = (float*)NiD3DTextureStage_ms_pkD3DRenderer;
         {
             double term0 = m[4] * pMatrix[0x291];
             double term1 = ((volatile float*)m)[0];
@@ -3203,9 +3212,9 @@ extern "C++" void* DAT_0126f728 __asm__("_DAT_0126f728");
 extern "C" void* DAT_0126f728;
 #endif
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" unsigned int DAT_011bf558 __asm__("_DAT_011bf558");
+extern "C++" unsigned int NiD3DPass_ms_uiMaxTextureBlendStages __asm__("_DAT_011bf558");
 #else
-extern "C" unsigned int DAT_011bf558;
+extern "C" unsigned int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 #endif
 struct FUN_00e89060_shell;
 struct RendererApi
@@ -3381,7 +3390,7 @@ unsigned int PassUpdate::NiD3DPass_SetupShaderPrograms(unsigned int pkGeometry, 
         if (pConstantMap)
             pConstantMap->ApplyConstants(m_spVertexShader.m_pObject, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass,
                                          0);
-        for (unsigned int stageIndex = 0; stageIndex < (unsigned int)DAT_011bf558; ++stageIndex)
+        for (unsigned int stageIndex = 0; stageIndex < (unsigned int)NiD3DPass_ms_uiMaxTextureBlendStages; ++stageIndex)
         {
             reinterpret_cast<RendererApi*>(DAT_0126f728)->SetTextureStageState(stageIndex, 11, stageIndex, 0);
             unsigned int texcoordFlags = 0;
@@ -3865,7 +3874,7 @@ struct DepthRendererView
         return format;
     }
 };
-extern DepthRendererView* g_011f4748;
+extern DepthRendererView* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: g_011f4748)
 extern IDirect3D9* g_0126f0d8;
 inline IDirect3D9* GetDepthD3D()
 {
@@ -3901,7 +3910,7 @@ bool NiDX9AdditionalDepthStencilBufferData::Recreate(IDirect3DDevice9* pkD3DDevi
         Shutdown();
     if (!m_eCreateFormat)
         return false;
-    DepthRendererView* renderer = g_011f4748;
+    DepthRendererView* renderer = NiRenderer_ms_pkRenderer;
     renderer->PrepareDepthSurface();
     D3DFORMAT displayFormat = renderer->GetFormat();
     D3DDEVTYPE deviceType = renderer->GetDeviceType();
@@ -3948,7 +3957,7 @@ struct StageState
     unsigned int unk00, unk04;
     void* texture;
     void ApplyPairToState(void*);
-    void FUN_00e7eb00(int);
+    void ShadowLightShader_SetupPassOpt_ApplyAttMap(int);
 };
 struct GeoMaterial
 {
@@ -4069,9 +4078,9 @@ struct RendererStageContext
     unsigned int unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58;
     ShaderConstantDeviceAccess* renderer;
 };
-extern RendererStageContext* DAT_0126f74c;
-extern void* DAT_011f951c;
-extern GeometryData** DAT_011f91e0;
+extern RendererStageContext* NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
+extern void* BSShaderManager_pDefaultHeightMap; // src: XBOX_RETAIL_PDB 0x830922a0 (old: DAT_011f951c)
+extern GeometryData** BSShaderManager_pCurrentRenderPass; // src: XBOX_RETAIL_PDB 0x83091fa0 (old: DAT_011f91e0)
 extern NiPoint3 DAT_011fa2a0;
 void BSUtilities_GetInverseWorldMatrix(TransformData const*, int, Matrix4*);
 D3dxTransformResult_00ee6df8* __stdcall D3DXVec3TransformCoord_00ee6df8(D3dxTransformResult_00ee6df8*, NiPoint3 const*, Matrix4 const*);
@@ -4088,22 +4097,22 @@ struct Shell_b7e1
 void Shell_b7e1::ShadowLightShader_Setup_ADT_PxOpt(DrawArg* apDrawArg)
 {
     GeometryData* geom = apDrawArg->geom;
-    StageState* stage = DAT_0126f74c->stages[0];
+    StageState* stage = NiD3DShader_m_spCurrentPass->stages[0];
     stage->texture = geom->material->texture;
     stage->ApplyPairToState(geom->GetTextureState());
-    stage = DAT_0126f74c->stages[1];
+    stage = NiD3DShader_m_spCurrentPass->stages[1];
     stage->texture = GetTextureByIndex(geom, 0);
     stage->ApplyPairToState(geom->GetTextureState());
-    stage = DAT_0126f74c->stages[3];
+    stage = NiD3DShader_m_spCurrentPass->stages[3];
     if (geom->GetTexture(3, 0))
         stage->texture = geom->GetTexture(3, 0);
     else
-        stage->texture = DAT_011f951c;
-    DAT_0126f74c->stages[0]->FUN_00e7eb00(0);
-    DAT_0126f74c->stages[1]->FUN_00e7eb00(0);
-    DAT_0126f74c->stages[3]->FUN_00e7eb00(0);
+        stage->texture = BSShaderManager_pDefaultHeightMap;
+    NiD3DShader_m_spCurrentPass->stages[0]->ShadowLightShader_SetupPassOpt_ApplyAttMap(0);
+    NiD3DShader_m_spCurrentPass->stages[1]->ShadowLightShader_SetupPassOpt_ApplyAttMap(0);
+    NiD3DShader_m_spCurrentPass->stages[3]->ShadowLightShader_SetupPassOpt_ApplyAttMap(0);
     Matrix4 matrix;
-    GeometryData* world = *DAT_011f91e0;
+    GeometryData* world = *BSShaderManager_pCurrentRenderPass;
     TransformData* transform = &world->world;
     BSUtilities_GetInverseWorldMatrix(transform, 0, &matrix);
     ShadowLightShader_SetupGeometryOpt_WorldViewProj(world, transform);
@@ -4114,6 +4123,6 @@ void Shell_b7e1::ShadowLightShader_Setup_ADT_PxOpt(DrawArg* apDrawArg)
     D3dxTransformResult_00ee6df8& data = *reinterpret_cast<D3dxTransformResult_00ee6df8*>(dataStorage);
     D3DXVec3TransformCoord_00ee6df8(&data, &DAT_011fa2a0, &matrix);
     data.w = scale;
-    DAT_0126f74c->renderer->SetConstants(&data.x);
+    NiD3DShader_m_spCurrentPass->renderer->SetConstants(&data.x);
 }
 }

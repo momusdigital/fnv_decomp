@@ -55,10 +55,10 @@ struct FUN_00a2cc10_T
 void __cdecl NiStepBoolKey_Copy(FUN_00a2cc10_T* dst, const FUN_00a2cc10_T* src);
 void CopyFloat2(float* dst, const float* src);
 extern int DAT_011f49e0;
-void __stdcall FUN_00a312d0(int, int, int, int, int);
+void __stdcall NiControllerSequence_IDTag_Constructor(int, int, int, int, int);
 void __cdecl Object_ForwardCall_00a31680();
 extern "C" float __cdecl GetAccumulatedValue();
-struct FUN_00a3ea40_cls
+struct NiPathInterpolator_View5 // src: XBOX_RETAIL_PDB 0x82ba4ba0 (old: FUN_00a3ea40_cls)
 {
     void NiPathInterpolator_SetConstantVelocityData();
 };
@@ -91,20 +91,20 @@ void NiInterpScalar_AdjustBezier(float p0, float t0, float* tan0, float p1, floa
                   float* b);
 void ComputeTCBKeyTangents(TCBKeyS* keys, unsigned int count, unsigned int stride);
 bool NiBezPosKey_Insert(float fTime, TCBKeyS** pkKeys, unsigned int* uiNumKeys);
-extern "C" unsigned char DAT_011f367d;
+extern "C" unsigned char NiBoolKey_ms_bDefault; // src: XBOX_RETAIL_PDB 0x83104c05 (old: DAT_011f367d)
 void StoreGlobalByte(int a, int b, int c, unsigned char* d);
-struct Inner_00a6db50
+struct NiQuaternion_View // src: XBOX_RETAIL_PDB 0x82bfead8 (old: Inner_00a6db50)
 {
     void Set(float, float, float, float);
 };
-Inner_00a6db50* ScaleAndApply(Inner_00a6db50* a, float b, const float* c);
+NiQuaternion_View* ScaleAndApply(NiQuaternion_View* a, float b, const float* c);
 void CopyFloat7(float* dst, const float* src);
-struct FUN_00a30880_T
+struct NiControllerSequence_View13 // src: XBOX_RETAIL_PDB 0x82b92978 (old: FUN_00a30880_T)
 {
     void ClearTargets();
 };
 void CopyFloatBlock(float* dst, const float* src);
-struct FUN_00a29a70 : public Inner_00a6db50
+struct NiEulerRotKey_View : public NiQuaternion_View // src: XBOX_DEBUG_PDB 0x8384bef8 (old: FUN_00a29a70)
 {
     float a, b, c, d;
     float e, f, g;
@@ -112,7 +112,7 @@ struct FUN_00a29a70 : public Inner_00a6db50
     float k, l, m;
     float n, o, p;
     float q, r, s;
-    FUN_00a29a70();
+    NiEulerRotKey_View();
 };
 void __cdecl IsLightEqual();
 void __cdecl NiTCBPosKey_Interpolate();
@@ -131,7 +131,7 @@ struct FUN_00a2ceb0_cls
 extern unsigned char DAT_01096968;
 typedef int(__stdcall* FnInterlockedDecrement)(void*);
 extern FnInterlockedDecrement DAT_00fdf1c4;
-struct FUN_00a31260_StandIn
+struct NiControllerSequence_InterpArrayItem_View // src: XBOX_RETAIL_PDB 0x82b935c8 (old: FUN_00a31260_StandIn)
 {
     void* p0;
     void* p1;
@@ -146,27 +146,27 @@ struct FUN_00a30700_T
     void* p1;
     void ReleaseRefs();
 };
-struct Base_00a26eb0
+struct NiAnimationKey_View // src: XBOX_RETAIL_PDB 0x82ba2c60 (old: Base_00a26eb0)
 {
     void NiAnimationKey_LoadBinary(NiStream&);
 };
-struct FUN_00a27430_T : Base_00a26eb0
+struct NiPosKey_View2 : NiAnimationKey_View // src: XBOX_RETAIL_PDB 0x82b86d98 (old: FUN_00a27430_T)
 {
     char pad[4];
     NiColor m_kDiffuseColor;
-    void LoadBinaryFields_00a27430(NiStream& stream);
+    void NiPosKey_LoadBinary(NiStream& stream);
 };
 void BezKeyEqual();
 void EvaluateCubicKey();
 void NiBezPosKey_InterpolateD1();
 void NiBezPosKey_InterpolateD2();
 void NiBezPosKey_ComputeMaxCurvature();
-extern int DAT_011f3d20;
-extern int DAT_011f3c90;
+extern int NiAnimationKey_ms_interpd2s; // src: XBOX_RETAIL_PDB 0x83105120 (old: DAT_011f3d20)
+extern int NiAnimationKey_ms_interps; // src: XBOX_RETAIL_PDB 0x83105240 (old: DAT_011f3c90)
 extern int DAT_011f3c00;
-extern int DAT_011f3b70;
-extern int DAT_011f3ae0;
-extern int DAT_011f3780;
+extern int NiAnimationKey_ms_curves; // src: XBOX_RETAIL_PDB 0x831052d0 (confidence: medium) (old: DAT_011f3b70)
+extern int NiAnimationKey_ms_equals; // src: XBOX_RETAIL_PDB 0x83105090 (old: DAT_011f3ae0)
+extern int NiAnimationKey_ms_fillderived; // src: XBOX_RETAIL_PDB 0x83104d30 (old: DAT_011f3780)
 extern int DAT_011f3810;
 void NiBezPosKey_RegisterSupportedFunctions(int eContent, int eType);
 struct Helper
@@ -180,7 +180,7 @@ struct SStream;
 struct SObj;
 void __cdecl WriteFloatToStream(SStream*, SObj*);
 void __cdecl NiAnimationKey_SaveToStream(SStream* stream, SObj* pkKeys, unsigned int uiNumKeys);
-extern int DAT_01096114;
+extern int NiTFixedStringMapBase_vftable; // src: EXE 0x01096114 (old: DAT_01096114)
 extern void __cdecl _NiFree(void*);
 extern MemoryManager _g_memoryManager;
 struct FUN_00a2e790_StandIn : public NiTFixedStringMap_NiAVObject___
@@ -191,7 +191,7 @@ struct FUN_00a2e790_StandIn : public NiTFixedStringMap_NiAVObject___
 struct FUN_00a39120_cls
 {
     float x, y, z, w;
-    Inner_00a6db50* ScaleFourComponents(Inner_00a6db50* out, float s);
+    NiQuaternion_View* ScaleFourComponents(NiQuaternion_View* out, float s);
 };
 struct FloatRecord_b5532
 {
@@ -465,13 +465,13 @@ struct FUN_00a27b60_rec
     unsigned int unk30;
 };
 void __cdecl NiBezPosKey_Copy(FUN_00a27b60_rec* dst, const FUN_00a27b60_rec* src);
-struct A27BD0Point3
+struct NiPoint3_View161 // src: XBOX_DEBUG_PDB 0x824f7a30 (old: A27BD0Point3)
 {
     float x;
     float y;
     float z;
 
-    bool IsEqual(const A27BD0Point3& kOther) const;
+    bool IsEqual(const NiPoint3_View161& kOther) const;
 };
 struct A27BD0Key
 {
@@ -486,7 +486,7 @@ struct A27BD0BezKey : A27BD0Key
     float m_fValue;
     float m_fInTangent;
     float m_fOutTangent;
-    A27BD0Point3 m_kTCB;
+    NiPoint3_View161 m_kTCB;
 };
 bool BezKeyEqual(const A27BD0BezKey& kA, const A27BD0BezKey& kB);
 struct DynamicMemoryAllocator
@@ -564,7 +564,7 @@ class A281E0Heap
     void* Allocate(unsigned int uiSize);
 };
 class A281E0Stream;
-struct A281E0Point3
+struct NiColor_View // src: XBOX_RETAIL_PDB 0x82c07598 (old: A281E0Point3)
 {
     float x;
     float y;
@@ -572,10 +572,10 @@ struct A281E0Point3
 
     void LoadBinary(A281E0Stream& kStream);
 };
-class A281E0BezPosKey
+class NiPosKey_View // src: XBOX_RETAIL_PDB 0x82b86d98 (old: A281E0BezPosKey)
 {
   public:
-    ~A281E0BezPosKey();
+    ~NiPosKey_View();
 
     static void* operator new[](unsigned int uiSize)
     {
@@ -585,9 +585,9 @@ class A281E0BezPosKey
     void LoadBinary(A281E0Stream& kStream);
 
     float m_fTime;
-    A281E0Point3 m_kPos;
-    A281E0Point3 m_kInTan;
-    A281E0Point3 m_kOutTan;
+    NiColor_View m_kPos;
+    NiColor_View m_kInTan;
+    NiColor_View m_kOutTan;
     int unk28;
     int unk2C;
     int unk30;
@@ -595,7 +595,7 @@ class A281E0BezPosKey
     int unk38;
     int unk3C;
 };
-A281E0BezPosKey* NiBezPosKey_CreateFromStream(A281E0Stream& stream, unsigned int uiNumKeys);
+NiPosKey_View* NiBezPosKey_CreateFromStream(A281E0Stream& stream, unsigned int uiNumKeys);
 class NiColorSaveHelper
 {
   public:
@@ -631,13 +631,13 @@ struct Inner_b5508
     Vec4* Set(float a, float b, float c, float d);
 };
 void NiRotKey_Interpolate(unsigned int a0, unsigned int a1, unsigned int a2, Vec4* out);
-struct FUN_00a28720_target
+struct NiQuaternion_View4 // src: XBOX_RETAIL_PDB 0x82bff240 (old: FUN_00a28720_target)
 {
-    void __thiscall FUN_00a6e4a0(void* value);
+    void __thiscall NiQuaternion_SaveBinary(void* value);
 };
 void __cdecl CallAnimCallback(void* stream, void* pkKey);
-void __cdecl Object_ProcessState_00a28720(void* a, void* b);
-extern "C" unsigned int DAT_011f366c;
+void __cdecl NiRotKey_SaveBinary(void* a, void* b);
+extern "C" unsigned int NiRotKey_ms_kDefault; // src: XBOX_RETAIL_PDB 0x83104bf4 (confidence: medium) (old: DAT_011f366c)
 extern "C" unsigned int DAT_011f3670;
 extern "C" unsigned int DAT_011f3674;
 extern "C" unsigned int DAT_011f3678;
@@ -660,7 +660,7 @@ struct Obj_a28
     Sub_a28 m_kSub;
 };
 bool __cdecl AreFloatsEqual(Obj_a28* a, Obj_a28* b);
-bool __cdecl Object_ProcessAndReturnValue_00a28a80(Obj_a28* a, Obj_a28* b);
+bool __cdecl NiRotKey_Equal(Obj_a28* a, Obj_a28* b);
 struct Blk16
 {
     unsigned int m_00;
@@ -718,7 +718,7 @@ struct UHelper
     NiBound unk14;
 };
 // The primary comparison: the float at +0 and the NiBound sub-object at +4.
-bool Object_ProcessAndReturnValue_00a28a80(UHelper* a, UHelper* b);
+bool NiRotKey_Equal(UHelper* a, UHelper* b);
 bool NiBezRotKey_Equal(UHelper* key0, UHelper* key1);
 typedef void(__cdecl* A291F0Func)();
 void __cdecl Object_ComputeValue_00a291e0();
@@ -887,10 +887,10 @@ struct FUN_00a29550_owner
     unsigned int unk24C;
     NiBinaryStream* m_250;
 };
-int __cdecl Runtime_UpdateState_00a29550(int a1, int a2);
+int __cdecl NiStreamSaveBinary(int a1, int a2);
 struct Inner
 {
-    void FUN_00a698a0(void* target);
+    void NiColorA_SaveBinary(void* target);
 };
 struct Outer
 {
@@ -898,13 +898,13 @@ struct Outer
     Inner inner04;
 };
 void __cdecl CallAnimCallback(void* stream, Outer* pkKey);
-void __cdecl Object_ProcessState_00a29660(void* target, Outer* source);
+void __cdecl NiColorKey_SaveBinary(void* target, Outer* source);
 // Reconstruction of UpdateArrayElements (0x00a29e40, 189 bytes).
 //
 // The original does two things:
 //
 //  1) If the caller's "already initialised" flag is still zero it lazily
-//     allocates one element of the game's FUN_00a29a70 object through the
+//     allocates one element of the game's NiEulerRotKey_View object through the
 //     global memory manager and hands the pointer back to the caller.
 //     The allocation is the game's array-new support: the memory manager
 //     returns 0x4c bytes (the 0x48 byte element plus a 4 byte element count
@@ -1105,9 +1105,9 @@ template <class T> inline void A29F00LoadBinary(A29F00Stream& kStream, T& value)
     A29F00BinaryStreamLoad(*kStream.m_pUnderlyingStream, &value);
 }
 typedef void*(__cdecl* A29F00LoadFunc)(A29F00Stream& kStream, unsigned int uiNumKeys);
-extern unsigned char DAT_011f3758[];
-extern A29F00LoadFunc DAT_011f3db0[];
-class A29F00KeyData
+extern unsigned char NiAnimationKey_ms_keysizes[]; // src: XBOX_RETAIL_PDB 0x83104d08 (old: DAT_011f3758)
+extern A29F00LoadFunc NiAnimationKey_ms_loaders[]; // src: XBOX_RETAIL_PDB 0x83105360 (confidence: medium) (old: DAT_011f3db0)
+class NiEulerRotKey // src: XBOX_RETAIL_PDB 0x82b89d38 (old: A29F00KeyData)
 {
   public:
     void NiEulerRotKey_RegisterSupportedFunctions(A29F00Stream& kStream);
@@ -1333,7 +1333,7 @@ struct CopyBlk16
     float m_00;
     CopyTail12 m_04;
 };
-void __cdecl Runtime_UpdateState_00a2a7b0(CopyBlk16* dst, const CopyBlk16* src);
+void __cdecl NiLinFloatKey_Copy(CopyBlk16* dst, const CopyBlk16* src);
 class A2A890Point3
 {
   public:
@@ -1360,7 +1360,7 @@ struct VertexRecord
     int x, y, z, w;
     ~VertexRecord()
     {}
-    void LoadBinaryFields_00a27430(int);
+    void NiPosKey_LoadBinary(int);
     static void* operator new[](unsigned int size)
     {
         return ((P03MM*)&g_memoryManager)->Allocate(size);
@@ -1393,18 +1393,18 @@ struct LinPosKey : AnimKeyBase
     }
 };
 bool InsertLinPosKey(float t, LinPosKey** pKeys, unsigned int* pCount);
-struct FUN_00a6e330_StandIn
+struct NiQuaternion_View7 // src: XBOX_DEBUG_PDB 0x8393c790 (old: FUN_00a6e330_StandIn)
 {
-    void __thiscall FUN_00a6e330(float value, const void* p, const void* q);
+    void __thiscall Slerp(float value, const void* p, const void* q);
 };
-void __cdecl Runtime_ForwardCall_00a2ab90(float value, const void* first, const void* second, FUN_00a6e330_StandIn* result);
+void __cdecl NiLinRotKey_Interpolate(float value, const void* first, const void* second, NiQuaternion_View7* result);
 // Structural equality of two light-like objects: base equality, three scalar terms, four vectors.
-struct A2AE90Point3
+struct NiPoint3_View162 // src: XBOX_DEBUG_PDB 0x824f7a30 (old: A2AE90Point3)
 {
     float x;
     float y;
     float z;
-    bool IsEqual(const A2AE90Point3& kOther) const;
+    bool IsEqual(const NiPoint3_View162& kOther) const;
 };
 struct A2AE90Light
 {
@@ -1415,10 +1415,10 @@ struct A2AE90Light
     float m_fDimmer;
     float m_fFirstLightParameter;
     float m_fSecondLightParameter;
-    A2AE90Point3 m_kAmbient;
-    A2AE90Point3 m_kDiffuse;
-    A2AE90Point3 m_kSpecular;
-    A2AE90Point3 m_kLightVector;
+    NiPoint3_View162 m_kAmbient;
+    NiPoint3_View162 m_kDiffuse;
+    NiPoint3_View162 m_kSpecular;
+    NiPoint3_View162 m_kLightVector;
 };
 bool __cdecl A2AE90BaseIsEqual(A2AE90Light* pkA, A2AE90Light* pkB);
 bool __cdecl IsLightEqual(A2AE90Light* pkA, A2AE90Light* pkB);
@@ -1530,14 +1530,14 @@ template <class T> inline void ReadBinaryValue(NiStream& stream, T& value)
     unsigned int size = sizeof(T);
     stream.m_pkIstr->BinaryRead(&value, size, &size, 1);
 }
-struct FUN_00a2b980_cls
+struct NiPosKey // src: XBOX_RETAIL_PDB 0x82b86d98 (old: FUN_00a2b980_cls)
 {
     char unk00[0x10];
     unsigned int m_uiA;
     unsigned int m_uiB;
     unsigned int m_uiC;
 
-    void LoadBinaryFields_00a27430(NiStream& stream);
+    void NiPosKey_LoadBinary(NiStream& stream);
     void ReadKeyFields(NiStream& stream);
 };
 template <class T>
@@ -1823,7 +1823,7 @@ struct S_a2c300_Obj
     int unk14;
     int unk18;
     int unk1c;
-    void ProcessState_00a29640(S_a2c300_Stream* s);
+    void NiColorKey_LoadBinary(S_a2c300_Stream* s);
     void NiTCBRotKey_LoadBinary(S_a2c300_Stream* stream);
 };
 struct S_a2c390_Stream
@@ -1978,7 +1978,7 @@ struct S_a2c390_Stream
     int unk24c;
     NiBinaryStream* unk250;
 };
-void __cdecl Object_ProcessState_00a28720(S_a2c390_Stream* s, void* obj);
+void __cdecl NiRotKey_SaveBinary(S_a2c390_Stream* s, void* obj);
 inline void S_a2c390_BinLoad(NiBinaryStream* i, void* dst, unsigned bytes)
 {
     unsigned comp = bytes;
@@ -2322,13 +2322,13 @@ struct FNVHolder
     int unk08;
     FNVRefObject* object;
     char* text;
-    void ReleaseReference_00a2dd10();
+    void NiActorManager_TimelineData_Destructor();
 };
 struct FUN_00a351d0_cls
 {
     void __thiscall CrossFadeTo(int a, float b, int c, float d, float e);
 };
-void __stdcall CallFUN_00a351d0(FUN_00a351d0_cls* self, int a, float b, int c, float d, float e);
+void __stdcall NiControllerManager_Morph(FUN_00a351d0_cls* self, int a, float b, int c, float d, float e);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 extern unsigned int DAT_011f36a8;
@@ -2346,7 +2346,7 @@ struct PtrA00a2
 {
     ObjA00a2* m_pObject;
 };
-struct ArrA00a2
+struct NiTArray_View51 // src: XBOX_RETAIL_PDB 0x82b90168 (old: ArrA00a2)
 {
     void* m_vtbl;
     ObjA00a2** m_ppData;
@@ -2354,7 +2354,7 @@ struct ArrA00a2
     unsigned short m_usMax;
     unsigned short m_usElementCount;
 
-    void UpdateFields_00a2e680(unsigned int uiIndex, PtrA00a2& pSceneObject);
+    void NiTArray_SetAt_2(unsigned int uiIndex, PtrA00a2& pSceneObject);
 };
 // Target object whose virtual slot 0xE0 (slot 56) is invoked for every entry.
 class A30540Target
@@ -2425,7 +2425,7 @@ struct A30540Entry
     A30540Target* m_pFlagTarget;
     unsigned char m_uiFilterValue;
 };
-class FUN_00a30540_cls
+class NiControllerSequence_View10 // src: XBOX_RETAIL_PDB 0x82b92658 (old: FUN_00a30540_cls)
 {
   public:
     void* unk00;
@@ -2481,7 +2481,7 @@ struct S_00a385d0_T
 //   call eax
 //   ret 8
 // Forwards two arguments to the virtual slot 0xa0 of this object.
-class FUN_00a3a730_cls
+class NiParallelUpdateTaskManager_View // src: XBOX_DEBUG_PDB 0x83961d20 (old: FUN_00a3a730_cls)
 {
   public:
     virtual void v00();
@@ -2542,7 +2542,7 @@ struct AnimSink
     int m_04;
     int(__cdecl* m_08)(AnimSink* self, void* ctx, int count, int* out, int flag);
 };
-class FUN_00a3da20_cls
+class NiAnimationKey_View2 // src: XBOX_RETAIL_PDB 0x82ba2c60 (old: FUN_00a3da20_cls)
 {
   public:
     void NiAnimationKey_LoadBinary(int stream);
@@ -2747,13 +2747,13 @@ struct FUN_00a3ca30
     int unk10;
     int unk14;
 };
-extern "C" void __cdecl _NiFree_00aa10f0(void*) throw();
-struct FUN_00a3dd40 : FUN_00a3ca30
+extern "C" void __cdecl _NiFree_2(void*) throw();
+struct NiPathInterpolator_View4 : FUN_00a3ca30 // src: EXE 0x0109720c (old: FUN_00a3dd40)
 {
     S_a3dd40_Ptr m_kPointA;
     S_a3dd40_Ptr m_kPointB;
     void* m_p;
-    virtual ~FUN_00a3dd40() throw();
+    virtual ~NiPathInterpolator_View4() throw();
 };
 extern "C" float __cdecl func_0x00a42070(float input, float leftStart, float leftExtent, float rightStart,
                                          float rightEnd);
@@ -2771,7 +2771,7 @@ struct FloatKey
 };
 void __cdecl FUN_00ec44d0(void* dst, const void* src, unsigned int count);
 float __cdecl GetValueAtTime(float t, TCBKeyS* keys, int type, unsigned int count, unsigned int stride);
-bool __cdecl Object_ConstructObject_00a2a620(float t, TCBKeyS** pKeys, unsigned int* pCount);
+bool __cdecl NiLinFloatKey_Insert(float t, TCBKeyS** pKeys, unsigned int* pCount);
 struct FUN_00a2ab10_Tail
 {
     unsigned int unk04;
@@ -2830,7 +2830,7 @@ struct Dtor00a2dd70
     int unk04;
     FNVHolder holder;
 
-    Dtor00a2dd70* FUN_00a2dd70(unsigned char acFlags);
+    Dtor00a2dd70* NiActorManager_TimelineData_VectorDeletingDestructor(unsigned char acFlags);
 };
 
 struct Elem48
@@ -2880,14 +2880,14 @@ struct Elem20
     }
 };
 // @fnv 0x00a2ab40
-// src: GUESS 0x00a2ab40 (confidence: low)
-void* Object_GetIndexedValue_00a2ab40(unsigned int count)
+// src: XBOX_RETAIL_PDB 0x82b8ae08
+void* NiLinRotKey_CreateArray(unsigned int count)
 {
     return new Elem20[count];
 }
 
 struct A2ABC0Stream;
-struct A2ABC0Key
+struct NiColorKey_View // src: XBOX_RETAIL_PDB 0x82b880a8 (old: A2ABC0Key)
 {
     float unk00;
     float unk04;
@@ -2895,10 +2895,10 @@ struct A2ABC0Key
     float unk0C;
     float unk10;
 
-    A2ABC0Key();
-    ~A2ABC0Key()
+    NiColorKey_View();
+    ~NiColorKey_View()
     {}
-    void ProcessState_00a29640(A2ABC0Stream* s);
+    void NiColorKey_LoadBinary(A2ABC0Stream* s);
     static void* operator new[](unsigned int aSize)
     {
         return DAT_011f6238.Allocate(aSize);
@@ -2909,12 +2909,12 @@ struct A2ABC0Key
     }
 };
 // @fnv 0x00a2abc0
-// src: GUESS 0x00a2abc0 (confidence: low)
-void* Object_ProcessEntries_00a2abc0(A2ABC0Stream* s, unsigned int count)
+// src: XBOX_RETAIL_PDB 0x82b8aec0
+void* NiLinRotKey_CreateFromStream(A2ABC0Stream* s, unsigned int count)
 {
-    A2ABC0Key* p = new A2ABC0Key[count];
+    NiColorKey_View* p = new NiColorKey_View[count];
     for (unsigned int i = 0; i < count; i++)
-        p[i].ProcessState_00a29640(s);
+        p[i].NiColorKey_LoadBinary(s);
     return p;
 }
 
@@ -2936,8 +2936,8 @@ struct BoolKeyS
 bool GenInterpBool(float t, BoolKeyS* keys, int eType, unsigned int count, unsigned int stride);
 
 // @fnv 0x00a2ccd0
-// src: GUESS 0x00a2ccd0 (confidence: low)
-bool Runtime_AllocateStorage_00a2ccd0(float fTime, BoolKeyS*& pkKeys, unsigned int& uiNumKeys)
+// src: XBOX_RETAIL_PDB 0x82b8dc80
+bool NiStepBoolKey_Insert(float fTime, BoolKeyS*& pkKeys, unsigned int& uiNumKeys)
 {
     unsigned int uiIndex;
     BoolKeyS* pkOldKeys = pkKeys;
@@ -3066,7 +3066,7 @@ bool NiBezRotKey_Insert(float fTime, RotKeyS*& pkKeys, unsigned int& uiNumKeys)
 }
 
 struct A290A0Stream;
-struct A290A0Key
+struct NiColorKey // src: XBOX_RETAIL_PDB 0x82b880a8 (old: A290A0Key)
 {
     int unk00;
     int unk04;
@@ -3077,9 +3077,9 @@ struct A290A0Key
     int unk18;
     int unk1C;
     int unk20;
-    A290A0Key();
-    ~A290A0Key();
-    void __thiscall ProcessState_00a29640(A290A0Stream* pkStream);
+    NiColorKey();
+    ~NiColorKey();
+    void __thiscall NiColorKey_LoadBinary(A290A0Stream* pkStream);
     static void* operator new[](unsigned int uiSize)
     {
         return DAT_011f6238.Allocate(uiSize);
@@ -3091,12 +3091,12 @@ struct A290A0Key
 // pdb: NiBezRotKey::CreateFromStream | NiBezRotKey.obj | retail, upstream name already matches, high
 // pdb params: stream, uiNumKeys
 // pdb locals: pkBezRotKeys, ui
-A290A0Key* __cdecl NiBezRotKey_CreateFromStream(A290A0Stream* stream, unsigned int uiNumKeys)
+NiColorKey* __cdecl NiBezRotKey_CreateFromStream(A290A0Stream* stream, unsigned int uiNumKeys)
 {
-    A290A0Key* pkKeys = new A290A0Key[uiNumKeys];
+    NiColorKey* pkKeys = new NiColorKey[uiNumKeys];
     for (unsigned int i = 0; i < uiNumKeys; i++)
     {
-        pkKeys[i].ProcessState_00a29640(stream);
+        pkKeys[i].NiColorKey_LoadBinary(stream);
     }
     return pkKeys;
 }
@@ -3127,8 +3127,8 @@ void NiColorA_K_InterpolateColorClampedToKeys(RotKeyQuat* pkResult, float fTime,
                   unsigned int uiKeySize);
 
 // @fnv 0x00a2a390
-// src: GUESS 0x00a2a390 (confidence: low)
-bool Runtime_AllocateStorage_00a2a390(float fTime, TimedRotationKey*& pkKeys, unsigned int& uiNumKeys)
+// src: XBOX_RETAIL_PDB 0x82b8a428
+bool NiLinColorKey_Insert(float fTime, TimedRotationKey*& pkKeys, unsigned int& uiNumKeys)
 {
     TimedRotationKey* pkOld = pkKeys;
     unsigned int uiIndex;
@@ -3164,7 +3164,7 @@ struct ColorKey
 {
     float m_fTime;
     ColorKeyValue m_kValue;
-    ColorKey();  // FUN_00a2bdb0
+    ColorKey();  // NiTCBRotKey
     ~ColorKey()
     {}
     static void* operator new[](unsigned int n)
@@ -3181,8 +3181,8 @@ ColorKeyValue* __cdecl SampleKeyedVec4(ColorKeyValue* pkOut, float fTime, ColorK
 void __cdecl NiRotKey_FillDerivedVals(ColorKey* pkKeys, unsigned int ItemUpdateArray, unsigned int ucSize);
 
 // @fnv 0x00a2ac30
-// src: GUESS 0x00a2ac30 (confidence: low)
-bool NiRotKey_FillDerivedVals_AllocateStorage_00a2ac30(float fTime, ColorKey** ppkKeys, unsigned int* puiNumKeys)
+// src: XBOX_RETAIL_PDB 0x82b8afd8
+bool NiLinRotKey_Insert(float fTime, ColorKey** ppkKeys, unsigned int* puiNumKeys)
 {
     ColorKey* pkKeys = *ppkKeys;
     unsigned int uiIndex;
@@ -3213,18 +3213,18 @@ struct QuatA
     {}
     void Set(float, float, float, float);
 };
-struct FUN_00a2bdb0
+struct NiTCBRotKey // src: XBOX_RETAIL_PDB 0x82b8cce0 (old: FUN_00a2bdb0)
 {
     float time;
     QuatA value;
     float tension, continuity, bias;
     QuatA a;
     QuatA b;
-    FUN_00a2bdb0()
+    NiTCBRotKey()
     {
         value.Set(0.0f, 0.0f, 0.0f, 0.0f);
     }
-    ~FUN_00a2bdb0()
+    ~NiTCBRotKey()
     {}
     static void* operator new[](unsigned n)
     {
@@ -3235,25 +3235,25 @@ struct FUN_00a2bdb0
         g_memoryManager.Deallocate(p);
     }
 };
-QuatA __cdecl SampleKeyedVec4(float, FUN_00a2bdb0*, int, unsigned, unsigned);
-void __cdecl NiTCBRotKey_FillDerivedVals(FUN_00a2bdb0*, unsigned, unsigned);
+QuatA __cdecl SampleKeyedVec4(float, NiTCBRotKey*, int, unsigned, unsigned);
+void __cdecl NiTCBRotKey_FillDerivedVals(NiTCBRotKey*, unsigned, unsigned);
 // @fnv 0x00a2c1b0
 // src: XBOX_RETAIL_PDB 0x00a2c1b0
 // pdb: NiTCBRotKey::Insert | NiTCBRotKey.obj | retail, object-file gap fill, high
 // pdb params: fTime, pkKeys, uiNumKeys
 // pdb locals: pkTCBRotKeys, uiDestSize, uiInsertAt, pkNewKey, pkNewKeys, kQ
-bool __cdecl NiTCBRotKey_Insert(float fTime, FUN_00a2bdb0** pkKeys, unsigned* uiNumKeys)
+bool __cdecl NiTCBRotKey_Insert(float fTime, NiTCBRotKey** pkKeys, unsigned* uiNumKeys)
 {
-    FUN_00a2bdb0* oldKeys = *pkKeys;
+    NiTCBRotKey* oldKeys = *pkKeys;
     unsigned index;
     if (FindKeyIndex(fTime, (TCBKeyS*)oldKeys, *uiNumKeys, &index, 64))
     {
-        FUN_00a2bdb0* newKeys = new FUN_00a2bdb0[*uiNumKeys + 1];
-        _memmove(newKeys, oldKeys, index * sizeof(FUN_00a2bdb0));
+        NiTCBRotKey* newKeys = new NiTCBRotKey[*uiNumKeys + 1];
+        _memmove(newKeys, oldKeys, index * sizeof(NiTCBRotKey));
         if (*uiNumKeys > index)
-            _memmove(newKeys + index + 1, oldKeys + index, (*uiNumKeys - index) * sizeof(FUN_00a2bdb0));
+            _memmove(newKeys + index + 1, oldKeys + index, (*uiNumKeys - index) * sizeof(NiTCBRotKey));
         QuatA value = SampleKeyedVec4(fTime, oldKeys, 3, *uiNumKeys, 64);
-        FUN_00a2bdb0& key = newKeys[index];
+        NiTCBRotKey& key = newKeys[index];
         key.time = fTime;
         key.value = value;
         key.bias = key.continuity = key.tension = 0.0f;
@@ -3273,11 +3273,11 @@ struct Alloc
     void* Game_DoHeapAlloc(unsigned int size);
 };
 }
-struct FUN_00a2bdb0
+struct NiTCBRotKey // src: XBOX_RETAIL_PDB 0x82b8cce0 (old: FUN_00a2bdb0)
 {
     int d[16];
-    FUN_00a2bdb0() throw();
-    ~FUN_00a2bdb0() throw()
+    NiTCBRotKey() throw();
+    ~NiTCBRotKey() throw()
     {}
     static void* operator new[](unsigned int aSize)
     {
@@ -3295,9 +3295,9 @@ struct FUN_00a2bdb0
 // pdb: NiTCBRotKey::CreateFromStream | NiTCBRotKey.obj | retail, object-file gap fill, high
 // pdb params: stream, uiNumKeys
 // pdb locals: pkTCBRotKeys, ui
-FUN_00a2bdb0* __cdecl NiTCBRotKey_CreateFromStream(S_a2c300_Stream* stream, unsigned int uiNumKeys)
+NiTCBRotKey* __cdecl NiTCBRotKey_CreateFromStream(S_a2c300_Stream* stream, unsigned int uiNumKeys)
 {
-    FUN_00a2bdb0* arr = new FUN_00a2bdb0[uiNumKeys];
+    NiTCBRotKey* arr = new NiTCBRotKey[uiNumKeys];
     for (unsigned int i = 0; i < uiNumKeys; i++)
         arr[i].NiTCBRotKey_LoadBinary(stream);
     return arr;
@@ -3322,11 +3322,11 @@ bool FindKeyIndex(float, ScalarKeyA2*, unsigned int, unsigned int*, unsigned int
 float GetValueAtTime(float, ScalarKeyA2*, int, unsigned int, unsigned int);
 void NiTCBFloatKey_FillDerivedVals(ScalarKeyA2*, unsigned int, unsigned int);
 // @fnv 0x00a2c890
-// src: GUESS 0x00a2c890 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b8d6f0
 // pdb: NiTCBFloatKey::Insert | NiTCBFloatKey.obj | retail, object-file run extension, low
 // pdb params: fTime, pkKeys, uiNumKeys
 // pdb locals: uiDestSize, uiInsertAt, pkTCBFloatKeys, pkNewKey, pkNewKeys, f
-bool NiTCBFloatKey_FillDerivedVals_AllocateStorage_00a2c890(float time, ScalarKeyA2** keys, unsigned int* count)
+bool NiTCBFloatKey_Insert(float time, ScalarKeyA2** keys, unsigned int* count)
 {
     ScalarKeyA2* old = *keys;
     unsigned int index;
@@ -3350,7 +3350,7 @@ bool NiTCBFloatKey_FillDerivedVals_AllocateStorage_00a2c890(float time, ScalarKe
     return false;
 }
 
-struct A2CF60Elem
+struct NiColorKey_View2 // src: XBOX_RETAIL_PDB 0x82b880a8 (old: A2CF60Elem)
 {
     float unk00;
     float x;
@@ -3358,10 +3358,10 @@ struct A2CF60Elem
     float z;
     float w;
 
-    A2CF60Elem();
-    ~A2CF60Elem()
+    NiColorKey_View2();
+    ~NiColorKey_View2()
     {}
-    void ProcessState_00a29640(void* apStream);
+    void NiColorKey_LoadBinary(void* apStream);
 
     static void* operator new[](unsigned int auiSize)
     {
@@ -3375,11 +3375,11 @@ struct A2CF60Elem
 
 // @fnv 0x00a2cf60
 // src: GUESS 0x00a2cf60 (confidence: low)
-A2CF60Elem* __cdecl Object_ProcessEntries_00a2cf60(void* apStream, unsigned int auiCount)
+NiColorKey_View2* __cdecl Object_ProcessEntries_00a2cf60(void* apStream, unsigned int auiCount)
 {
-    A2CF60Elem* pkItems = new A2CF60Elem[auiCount];
+    NiColorKey_View2* pkItems = new NiColorKey_View2[auiCount];
     for (unsigned int i = 0; i < auiCount; i++)
-        pkItems[i].ProcessState_00a29640(apStream);
+        pkItems[i].NiColorKey_LoadBinary(apStream);
     return pkItems;
 }
 
@@ -3420,8 +3420,8 @@ struct QuatKey
 QuatR NiColorA_K_InterpolateColorClampedToKeys(float t, QuatKey* keys, int type, unsigned int count, unsigned int stride);
 
 // @fnv 0x00a2d000
-// src: GUESS 0x00a2d000 (confidence: low)
-bool Object_ProcessAndReturnValue_00a2d000(float t, QuatKey** pKeys, unsigned int* pCount)
+// src: XBOX_RETAIL_PDB 0x82b8e090
+bool NiStepColorKey_Insert(float t, QuatKey** pKeys, unsigned int* pCount)
 {
     QuatKey* keys = *pKeys;
     unsigned int idx;
@@ -3480,8 +3480,8 @@ A2D6C0Quaternion __cdecl SampleKeyedVec4(float fTime, A2D6C0RotKey* pkKeys, int 
 void __cdecl NiRotKey_FillDerivedVals(A2D6C0RotKey* pkKeys, unsigned int uiNumKeys, unsigned int ucSize);
 
 // @fnv 0x00a2d6c0
-// src: GUESS 0x00a2d6c0 (confidence: low)
-bool __cdecl Object_ProcessAndReturnValue_00a2d6c0(float fTime, A2D6C0RotKey*& pkKeys, unsigned int& uiNumKeys)
+// src: XBOX_RETAIL_PDB 0x82b8ebc0
+bool __cdecl NiStepRotKey_Insert(float fTime, A2D6C0RotKey*& pkKeys, unsigned int& uiNumKeys)
 {
     A2D6C0RotKey* pkOld = pkKeys;
     unsigned int uiInsert;

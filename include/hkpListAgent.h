@@ -20,7 +20,7 @@ public:
     virtual void vf09(void* arg);
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
 
     char m_dispatcher[0x10]; // src: XBOX_RETAIL_PDB +0xc (old: m0)

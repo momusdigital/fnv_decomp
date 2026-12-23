@@ -8,7 +8,7 @@
 #include "../../../../../../include/Pair.h"
 #include "../../../../../../include/V4.h"
 
-struct CallTarget_00e5c370
+struct hkArrayBase_View6 // src: XBOX_RETAIL_PDB 0x82b77f30 (old: CallTarget_00e5c370)
 {
     int InsertAndDelete(int, int, int, int, int);
 };
@@ -23,9 +23,9 @@ struct DispatchTarget
 };
 struct OutObject
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
-struct FUN_00e5c460_cls
+struct hkpConstraintChainInstance_View2 // src: XBOX_RETAIL_PDB 0x82b78008 (old: FUN_00e5c460_cls)
 {
     int unk00;
     int unk04;
@@ -242,7 +242,7 @@ struct RefObject
     virtual void v04();
     virtual void v08();
     unsigned short sizeFlags, refs;
-    void FUN_00c905b0() const;
+    void hkReferencedObject_removeReference() const;
 };
 struct Node : RefObject
 {
@@ -305,26 +305,26 @@ inline void* allocateObject(unsigned int size)
     static_cast<RefObject*>(memory)->sizeFlags = (unsigned short)size;
     return memory;
 }
-struct FUN_00e3b8f0 : RefObject
+struct hkpPoweredChainData_View : RefObject // src: EXE 0x010eb9d4 (old: FUN_00e3b8f0)
 {
     int unk08, unk0c, unk10, unk14;
     Record* records;
     int count;
     int capacity;
     int unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
-    FUN_00e3b8f0();
+    hkpPoweredChainData_View();
     static void* operator new(unsigned int size)
     {
         return allocateObject(size);
     }
     void addConstraintInfoInBodySpace(const V4*, const V4*, const V4*, Body*, Body*, Body*);
 };
-struct FUN_00dd0530 : Edge
+struct hkpConstraintChainInstance_View : Edge // src: XBOX_RETAIL_PDB 0x82ad1050 (old: FUN_00dd0530)
 {
     int unk1c, unk20, unk24, unk28, unk2c, unk30, unk34;
     Array<Node*> nodes;
     void* action;
-    FUN_00dd0530(FUN_00e3b8f0*);
+    hkpConstraintChainInstance_View(hkpPoweredChainData_View*);
     static void* operator new(unsigned int size)
     {
         return allocateObject(size);
@@ -335,7 +335,7 @@ struct FUN_00dd0530 : Edge
 struct Stream
 {
     int unk00, unk04, unk08;
-    void FUN_00cb1600(void*, int);
+    void hkErrStream_Constructor(void*, int);
     void ProcessAndReturnValue_00cc01c0(const char*);
     void FUN_00cc00e0();
 };
@@ -351,7 +351,7 @@ struct Reporter
 {
     ReporterVtable* vtable;
 };
-extern Reporter* DAT_01268360;
+extern Reporter* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 static const char unsupported[] = "Not supported types of constraints used to build a chain!";
 static const char* const filename = ".\\Constraint\\Chain\\hkpConstraintChainUtil.cpp";
 static const char unordered[] =
@@ -390,10 +390,10 @@ inline void __fastcall SetRelativeRotation(V4* result, void*, const V4* left, co
 // pdb: hkpConstraintChainUtil::buildPoweredChain | hkpConstraintChainUtil.obj | retail, upstream name already matches, high
 // pdb params: constraints, cloneMotors
 // pdb locals: pivotB, pivotA, assertBuf, ostr, motors, aTb
-FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraints, ByteFlag cloneMotors)
+hkpConstraintChainInstance_View* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraints, ByteFlag cloneMotors)
 {
-    FUN_00e3b8f0* chain = new FUN_00e3b8f0;
-    FUN_00dd0530* result = new FUN_00dd0530(chain);
+    hkpPoweredChainData_View* chain = new hkpPoweredChainData_View;
+    hkpConstraintChainInstance_View* result = new hkpConstraintChainInstance_View(chain);
     Node* start = constraints.data[0]->getA();
     if (constraints.size > 1 && (start == constraints.data[1]->getA() || start == constraints.data[1]->getB()))
         start = constraints.data[0]->getB();
@@ -415,12 +415,12 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraint
         V4 second;
         if (hkpConstraintUtils_getConstraintPivots(constraints[i], first, second) == 1)
         {
-            validationStream.FUN_00cb1600(buffer, 512);
+            validationStream.hkErrStream_Constructor(buffer, 512);
             validationStream.ProcessAndReturnValue_00cc01c0(unsupported);
-            DAT_01268360->vtable->report(DAT_01268360, 1, 0xabbad88d, buffer, filename, 183);
+            hkSingleton_s_instance_2->vtable->report(hkSingleton_s_instance_2, 1, 0xabbad88d, buffer, filename, 183);
             validationStream.FUN_00cc00e0();
-            chain->FUN_00c905b0();
-            result->FUN_00c905b0();
+            chain->hkReferencedObject_removeReference();
+            result->hkReferencedObject_removeReference();
             return 0;
         }
         if (constraints[i]->getA() != result->nodes.back())
@@ -428,12 +428,12 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraint
             exchangeValues(first, second);
             if (constraints[i]->getB() != result->nodes.back())
             {
-                validationStream.FUN_00cb1600(buffer, 512);
+                validationStream.hkErrStream_Constructor(buffer, 512);
                 validationStream.ProcessAndReturnValue_00cc01c0(unordered);
-                DAT_01268360->vtable->report(DAT_01268360, 1, 0xabbad88d, buffer, filename, 194);
+                hkSingleton_s_instance_2->vtable->report(hkSingleton_s_instance_2, 1, 0xabbad88d, buffer, filename, 194);
                 validationStream.FUN_00cc00e0();
-                chain->FUN_00c905b0();
-                result->FUN_00c905b0();
+                chain->hkReferencedObject_removeReference();
+                result->hkReferencedObject_removeReference();
                 return 0;
             }
         }
@@ -444,12 +444,12 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraint
         if (!a)
         {
             Stream validationStream;
-            validationStream.FUN_00cb1600(buffer, 512);
+            validationStream.hkErrStream_Constructor(buffer, 512);
             validationStream.ProcessAndReturnValue_00cc01c0(nomotors);
-            DAT_01268360->vtable->report(DAT_01268360, 1, 0xabba88d3, buffer, filename, 207);
+            hkSingleton_s_instance_2->vtable->report(hkSingleton_s_instance_2, 1, 0xabba88d3, buffer, filename, 207);
             validationStream.FUN_00cc00e0();
-            chain->FUN_00c905b0();
-            result->FUN_00c905b0();
+            chain->hkReferencedObject_removeReference();
+            result->hkReferencedObject_removeReference();
             return 0;
         }
         if (!b)
@@ -471,7 +471,7 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraint
         else
             result->addEntity(constraints[i]->getA());
     }
-    chain->FUN_00c905b0();
+    chain->hkReferencedObject_removeReference();
     return result;
 }
 
@@ -789,15 +789,15 @@ void __cdecl hkpConstraintChainUtil_getAdjointEntities(const S5ba30_Array<S5ba30
                                            const S5ba30_Entity* entity, S5ba30_Array<S5ba30_Entity*>& entitiesOut,
                                            S5ba30_Array<S5ba30_ConstraintInstance*>& constraintsOut);
 
-struct S5ba30_ErrStream
+struct hkErrStream_View15 // src: XBOX_RETAIL_PDB 0x82984d30 (old: S5ba30_ErrStream)
 {
     void* m_vtbl;
     int m_usMemSizeAndFlags;
     void* m_pStreamWriter;
-    S5ba30_ErrStream(void* buf, int bufSize);
-    ~S5ba30_ErrStream();
-    S5ba30_ErrStream& ProcessAndReturnValue_00cc01c0(const char* str);
-    __forceinline S5ba30_ErrStream& operator<<(const char* str)
+    hkErrStream_View15(void* buf, int bufSize);
+    ~hkErrStream_View15();
+    hkErrStream_View15& ProcessAndReturnValue_00cc01c0(const char* str);
+    __forceinline hkErrStream_View15& operator<<(const char* str)
     {
         return ProcessAndReturnValue_00cc01c0(str);
     }
@@ -813,7 +813,7 @@ struct S5ba30_Error
 };
 inline S5ba30_Error& S5ba30_Error::GetMonitorStream()
 {
-    return *reinterpret_cast<S5ba30_Error*>(DAT_01268360);
+    return *reinterpret_cast<S5ba30_Error*>(hkSingleton_s_instance_2);
 }
 
 namespace fnv_anon_00e5ba30 {
@@ -841,7 +841,7 @@ S5ba30_Result __cdecl hkpConstraintChainUtil_findConstraintLinkBetweenEntities(c
         do
         {
             char assertBuf[512];
-            S5ba30_ErrStream ostr(assertBuf, sizeof(assertBuf));
+            hkErrStream_View15 ostr(assertBuf, sizeof(assertBuf));
             ostr << "Specify two different end bodies.";
             S5ba30_Error::GetMonitorStream().message(1, 0xabba3bb3, assertBuf,
                                                      ".\\Constraint\\Chain\\hkpConstraintChainUtil.cpp", 250);

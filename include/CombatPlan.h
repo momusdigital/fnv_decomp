@@ -25,7 +25,7 @@ public:
     void SaveToBuffer(BGSSaveFormBuffer*);
     void ReadFromStream(BGSLoadFormBuffer* buffer);
     bool CombatPlan_IsFinished();
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
     bool AdvanceActions(CombatController* controller);
     void Revert(BGSLoadFormBuffer* buffer);
 };

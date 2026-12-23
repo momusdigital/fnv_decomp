@@ -375,12 +375,12 @@ static __forceinline __m128 Dot3_3vs3(const __m128& a0, const __m128& b0, const 
 }
 
 // @fnv 0x00dad720
-// src: GUESS 0x00dad720 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aa6870
 // pdb: hkGskManifold_convertPointEdge | hkpGskManifoldUtil.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGskManifold_convertFacePoint
 // pdb params: work, feature, out
 // pdb locals: dots
-static int Object_ProcessAndReturnValue_00dad720(S_00dad720_Rec* rec, S_00dad720_Vec* vecs, S_00dad720_Out* out)
+static int hkGskManifold_convertPointEdge(S_00dad720_Rec* rec, S_00dad720_Vec* vecs, S_00dad720_Out* out)
 {
     const __m128& pa = *(__m128*)((char*)vecs + rec->m_kPointA);
     const __m128& pb = *(__m128*)((char*)vecs + rec->m_kPointB);
@@ -418,7 +418,7 @@ int g_res;
 void CallTarget_dad720()
 {
     S_00dad720_Out* o = (S_00dad720_Out*)g_out;
-    g_res = Object_ProcessAndReturnValue_00dad720((S_00dad720_Rec*)g_rec, (S_00dad720_Vec*)g_vecs, o);
+    g_res = hkGskManifold_convertPointEdge((S_00dad720_Rec*)g_rec, (S_00dad720_Vec*)g_vecs, o);
 }
 
 #include <xmmintrin.h>
@@ -498,12 +498,12 @@ struct TriangleClosestPointInfo
 };
 
 // @fnv 0x00dad860
-// src: GUESS 0x00dad860 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aa69e8
 // pdb: hkGskManifold_convertEdgePoint | hkpGskManifoldUtil.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGskManifold_convertEdgeEdge
 // pdb params: work, feature, out
 // pdb locals: dots
-static int Object_ProcessAndReturnValue_00dad860(const MeshVertexBasisData& work, const AlignedPairData& point,
+static int hkGskManifold_convertEdgePoint(const MeshVertexBasisData& work, const AlignedPairData& point,
                                              TriangleClosestPointInfo& out)
 {
     const hkVector4& a0 = work.getVertexA(point.m_vert0);
@@ -540,7 +540,7 @@ const AlignedPairData* volatile g_point;
 TriangleClosestPointInfo* volatile g_out;
 int S00dad860_Call()
 {
-    return Object_ProcessAndReturnValue_00dad860(*g_work, *g_point, *g_out);
+    return hkGskManifold_convertEdgePoint(*g_work, *g_point, *g_out);
 }
 }  // namespace fnv_00dad860
 

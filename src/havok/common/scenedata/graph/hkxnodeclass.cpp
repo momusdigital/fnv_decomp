@@ -29,7 +29,7 @@ struct DFD840MemoryRouter
 
 extern "C" DFD840MemoryRouter& __cdecl DFD840GetMemoryRouter() throw();
 
-class DFD840ReferencedObject
+class hkReferencedObject_View19 // src: XBOX_RETAIL_PDB 0x8295f080 (old: DFD840ReferencedObject)
 {
   public:
     void removeReference() throw();
@@ -56,7 +56,7 @@ template <class T> struct DFD840RefPtr
 struct DFD840Entry
 {
     DFD840Base m_kControlPoint;
-    DFD840RefPtr<DFD840ReferencedObject> m_pReferencedObject;
+    DFD840RefPtr<hkReferencedObject_View19> m_pReferencedObject;
 };
 
 template <class T> __forceinline void DFD840Destruct(T* p, int n)
@@ -77,17 +77,18 @@ template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
     
 }
 
-class FUN_00dfd840 : public DFD840Base
+class hkxAttributeGroup_View4 : public DFD840Base // src: XBOX_RETAIL_PDB 0x82b03368 (old: FUN_00dfd840)
 {
   public:
-    ~FUN_00dfd840() throw();
+    ~hkxAttributeGroup_View4() throw();
 
     hkArray<DFD840Entry> m_kEntries;
 };
 
 // @fnv 0x00dfd840
+// src: XBOX_RETAIL_PDB 0x82b03368
 // pdb: hkxAttributeGroup::~hkxAttributeGroup | hkxNodeClass.obj | retail, object-file run extension, low
-FUN_00dfd840::~FUN_00dfd840() throw()
+hkxAttributeGroup_View4::~hkxAttributeGroup_View4() throw()
 {}
 
 struct CpuAllocator
@@ -109,14 +110,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e3ed80();
-    CpuObject* FUN_00dfd900(unsigned int flags);
+    void hkxNode_Destructor();
+    CpuObject* hkxNode_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfd900
+// src: XBOX_RETAIL_PDB 0x82b03478
 // pdb: hkxNode::`scalar deleting destructor' | hkxNodeClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfd900(unsigned int flags)
+CpuObject* CpuObject::hkxNode_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e3ed80();
+    hkxNode_Destructor();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
@@ -149,23 +151,24 @@ struct FUN_00dfd8d0_MemoryRouter
 
 extern "C" FUN_00dfd8d0_MemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00dfd8d0
+struct hkxAttributeHolder_View // src: XBOX_RETAIL_PDB 0x82b03410 (old: FUN_00dfd8d0)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00dfd8d0();
-    virtual ~FUN_00dfd8d0();
+    hkxAttributeHolder_View();
+    virtual ~hkxAttributeHolder_View();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00dfd8d0* b = static_cast<FUN_00dfd8d0*>(p);
+        hkxAttributeHolder_View* b = static_cast<hkxAttributeHolder_View*>(p);
         hkMemoryRouter_getInstance().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // @fnv 0x00dfd8d0
+// src: XBOX_RETAIL_PDB 0x82b03410
 // pdb: hkxAttributeHolder::`scalar deleting destructor' | hkxNodeClass.obj | retail, vtable slot, high
-FUN_00dfd8d0::FUN_00dfd8d0()
+hkxAttributeHolder_View::hkxAttributeHolder_View()
 {}
 }  // namespace fnv_00dfd8d0

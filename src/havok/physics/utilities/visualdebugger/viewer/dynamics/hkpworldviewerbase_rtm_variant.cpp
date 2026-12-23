@@ -3,19 +3,19 @@
 
 unsigned int hkpMeshWeldingUtility_modifyCombinedEdgesBitcode(unsigned int combinedBitcode, unsigned int edgeIndex, unsigned int bitcode);
 int __cdecl ExtractBitField(unsigned short ausValue, char acShiftIndex);
-struct DDCC60BaseObject
+struct hkBaseObject_View6 // src: EXE 0x0102e388 (old: DDCC60BaseObject)
 {
-    virtual ~DDCC60BaseObject()
+    virtual ~hkBaseObject_View6()
     {}
 };
-struct DDCC60ReferencedObject : DDCC60BaseObject
+struct DDCC60ReferencedObject : hkBaseObject_View6
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 };
-struct DDCC60Action
+struct hkProcess_View3 // src: EXE 0x010d1508 (old: DDCC60Action)
 {
-    virtual ~DDCC60Action()
+    virtual ~hkProcess_View3()
     {}
 
     int unk04;
@@ -24,21 +24,21 @@ struct DDCC60Action
     int unk10;
     int unk14;
 };
-struct DDCC60Listener
+struct hkpPhysicsContextWorldListener_View3 // src: EXE 0x010d7f04 (old: DDCC60Listener)
 {
-    virtual ~DDCC60Listener()
+    virtual ~hkpPhysicsContextWorldListener_View3()
     {}
 };
-struct DDCC60World
+struct hkpPhysicsContext_View5 // src: XBOX_RETAIL_PDB 0x829ac558 (old: DDCC60World)
 {
-    __declspec(nothrow) void removeListener(DDCC60Listener* listener);
+    __declspec(nothrow) void removeListener(hkpPhysicsContextWorldListener_View3* listener);
     __declspec(nothrow) void removeReference();
 };
-struct FUN_00ddcc60 : DDCC60ReferencedObject, DDCC60Action, DDCC60Listener
+struct hkpWorldViewerBase_View5 : DDCC60ReferencedObject, hkProcess_View3, hkpPhysicsContextWorldListener_View3 // src: XBOX_RETAIL_PDB 0x82ae0840 (old: FUN_00ddcc60)
 {
-    DDCC60World* m_pOwningWorld;
+    hkpPhysicsContext_View5* m_pOwningWorld;
 
-    virtual ~FUN_00ddcc60();
+    virtual ~hkpWorldViewerBase_View5();
 };
 struct CpuAllocator
 {
@@ -59,7 +59,7 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00ddcc60();
+    void hkpWorldViewerBase_Destructor();
     CpuObject* DestroyOrFree(unsigned int flags);
 };
 extern double DAT_010cd5a8;
@@ -82,11 +82,11 @@ class BDDCCB0ProcessContext
     virtual ~BDDCCB0ProcessContext();
     virtual const char* getType();
 };
-class BDDCCB0WorldAddedListener;
-class BDDCCB0PhysicsContext : public BDDCCB0ReferencedObject, public BDDCCB0ProcessContext
+class hkpPhysicsContextWorldListener_View2;
+class hkpPhysicsContext_View : public BDDCCB0ReferencedObject, public BDDCCB0ProcessContext // src: XBOX_RETAIL_PDB 0x829ac900 (old: BDDCCB0PhysicsContext)
 {
   public:
-    void AddWorldAddedListener(BDDCCB0WorldAddedListener* pkListener);
+    void AddWorldAddedListener(hkpPhysicsContextWorldListener_View2* pkListener);
     void RetainReference();
 };
 template <class T> class BDDCCB0Array
@@ -105,12 +105,12 @@ template <class T> class BDDCCB0Array
     int m_iElementCount;
     int m_iCapacityState;
 };
-class BDDCCB0Process
+class hkProcess_View2 // src: EXE 0x010d1508 (old: BDDCCB0Process)
 {
   public:
-    BDDCCB0Process(bool bSelectable) : m_bSelectable(bSelectable)
+    hkProcess_View2(bool bSelectable) : m_bSelectable(bSelectable)
     {}
-    virtual ~BDDCCB0Process();
+    virtual ~hkProcess_View2();
 
     bool m_bSelectable;
     void* m_pkProcessHandler;
@@ -118,18 +118,18 @@ class BDDCCB0Process
     void* m_pkInStream;
     void* m_pkOutStream;
 };
-class BDDCCB0WorldAddedListener
+class hkpPhysicsContextWorldListener_View2 // src: EXE 0x010d7f04 (old: BDDCCB0WorldAddedListener)
 {
   public:
-    virtual ~BDDCCB0WorldAddedListener();
+    virtual ~hkpPhysicsContextWorldListener_View2();
 };
-class FUN_00ddccb0_cls : public BDDCCB0ReferencedObject, public BDDCCB0Process, public BDDCCB0WorldAddedListener
+class hkpWorldViewerBase_View8 : public BDDCCB0ReferencedObject, public hkProcess_View2, public hkpPhysicsContextWorldListener_View2 // src: XBOX_RETAIL_PDB 0x82ae08e0 (old: FUN_00ddccb0_cls)
 {
   public:
-    FUN_00ddccb0_cls(const BDDCCB0Array<BDDCCB0ProcessContext*>& kContexts) throw();
-    virtual ~FUN_00ddccb0_cls();
+    hkpWorldViewerBase_View8(const BDDCCB0Array<BDDCCB0ProcessContext*>& kContexts) throw();
+    virtual ~hkpWorldViewerBase_View8();
 
-    BDDCCB0PhysicsContext* m_pkContext;
+    hkpPhysicsContext_View* m_pkContext;
 };
 struct Item
 {
@@ -143,7 +143,7 @@ struct Flag
     Flag(bool v) : value(v)
     {}
 };
-Flag __cdecl Object_CompareField08_00ddcda0(Item* apLeft, Item* apRight);
+Flag __cdecl OperatorLess(Item* apLeft, Item* apRight);
 #include <math.h>
 struct DDCE80Point
 {
@@ -173,9 +173,9 @@ inline bool DDCE80IsNearlyEqual(float d)
 DDCE80Bool __cdecl AreZDiffering(const DDCE80Point& a, const DDCE80Point& b);
 #include <xmmintrin.h>
 #include <math.h>
-struct FUN_00ddcc40
+struct hkpPhysicsContextWorldListener_View // src: EXE 0x010d7f04 (old: FUN_00ddcc40)
 {
-    virtual ~FUN_00ddcc40();
+    virtual ~hkpPhysicsContextWorldListener_View();
 };
 struct Base1
 {
@@ -212,21 +212,21 @@ struct A2_00ddcd60
     A2_00ddcd60();
     virtual void AdjustThisAndForward_00ddcd60();
 };
-struct Own_00ddcd60 : A1_00ddcd60, A2_00ddcd60
+struct hkpWorldViewerBase_View : A1_00ddcd60, A2_00ddcd60 // src: XBOX_RETAIL_PDB 0x82ae0a00 (old: Own_00ddcd60)
 {
-    Own_00ddcd60();
+    hkpWorldViewerBase_View();
     virtual void key_fn();
 // @fnv 0x00ddcd60
 // src: GUESS 0x00ddcd60 (confidence: low)
     void AdjustThisAndForward_00ddcd60();
 };
-Own_00ddcd60::Own_00ddcd60()
+hkpWorldViewerBase_View::hkpWorldViewerBase_View()
 {}
-void Own_00ddcd60::key_fn()
+void hkpWorldViewerBase_View::key_fn()
 {}
-Own_00ddcd60* make_00ddcd60()
+hkpWorldViewerBase_View* make_00ddcd60()
 {
-    static Own_00ddcd60 o;
+    static hkpWorldViewerBase_View o;
     return &o;
 }
 

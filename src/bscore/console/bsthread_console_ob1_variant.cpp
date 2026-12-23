@@ -12,7 +12,7 @@ struct CRITSEC
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITSEC*);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITSEC*);
-struct FUN_00aa64f0_t
+struct BSThread_View7 // src: XBOX_RETAIL_PDB 0x8286b080 (old: FUN_00aa64f0_t)
 {
     int vt;
     CRITSEC cs;
@@ -38,10 +38,10 @@ struct ThreadCriticalSectionLocalForm
     unsigned long SpinCount;
 };
 
-class FUN_00aa63c0
+class BSThread_View2 // src: EXE 0x010a27d4 (old: FUN_00aa63c0)
 {
   public:
-    virtual ~FUN_00aa63c0();
+    virtual ~BSThread_View2();
     void Shutdown();
 
     ThreadCriticalSectionLocalForm m_kCriticalSection;
@@ -53,8 +53,9 @@ class FUN_00aa63c0
 };
 
 // @fnv 0x00aa63c0
+// src: XBOX_DEBUG_PDB 0x830f1ea0
 // pdb: BSThread::~BSThread | BSThread_Xenon.obj | debug, object-file gap fill, medium
-FUN_00aa63c0::~FUN_00aa63c0()
+BSThread_View2::~BSThread_View2()
 {
     Shutdown();
 }

@@ -48,26 +48,27 @@ LocalCombatThreatMap::LocalCombatThreatMap() : FUN_00993960(0, 1), stamp(-DAT_01
 
 void __fastcall CombatThreatMap_RemoveAllThreats(void*);
 
-struct FUN_009a5df0
+struct NiTMap_View4 // src: XBOX_DEBUG_PDB 0x82d6ff88 (old: FUN_009a5df0)
 {
     virtual void dummy();
-    ~FUN_009a5df0();
+    ~NiTMap_View4();
 };
 
-struct FUN_009a5050 : FUN_009a5df0
+struct CombatThreatMap_View6 : NiTMap_View4 // src: EXE 0x0108e2e8 (old: FUN_009a5050)
 {
-    ~FUN_009a5050();
+    ~CombatThreatMap_View6();
 };
 
 // Destructor that forwards to DeleteAllEntries with this as the argument.
 // @fnv 0x009a5050
+// src: XBOX_DEBUG_PDB 0x82d6e370
 // pdb: CombatThreatMap::~CombatThreatMap | CombatThreatMap.obj | debug, object-file gap fill, medium
-FUN_009a5050::~FUN_009a5050()
+CombatThreatMap_View6::~CombatThreatMap_View6()
 {
     CombatThreatMap_RemoveAllThreats(this);
 }
 
-struct FUN_009a5cd0_cls
+struct CombatThreatMap_View3 // src: XBOX_RETAIL_PDB 0x82717cc8 (old: FUN_009a5cd0_cls)
 {
     void* GetFirstPos();
     void ProcessAllProjectiles(int dt);
@@ -77,7 +78,7 @@ struct FUN_009a5cd0_cls
 // pdb: CombatThreatMap::FinishLoadGame | CombatThreatMap.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: it, pthreat, irefID
-void FUN_009a5cd0_cls::ProcessAllProjectiles(int aiDeltaTime)
+void CombatThreatMap_View3::ProcessAllProjectiles(int aiDeltaTime)
 {
     MagicProjectile* p;
     unsigned int id;
@@ -115,7 +116,7 @@ void* DelStandIn::DestroyIfFlagged(unsigned int flags)
 
 struct NiBound;
 extern NiBound DAT_011f4288;
-struct FUN_0043d450_Owner
+struct NiAVObject_View36 // src: XBOX_DEBUG_PDB 0x824fe2e8 (old: FUN_0043d450_Owner)
 {
     NiBound* NiAVObject_GetWorldBound();
 };
@@ -123,7 +124,7 @@ struct FUN_0043d450_Owner
 // @fnv 0x0043d450
 // src: XBOX_PDB 0x0043d450
 // pdb: Model::GetModel | ModelLoader.obj | debug, object-file run extension, low
-NiBound* FUN_0043d450_Owner::NiAVObject_GetWorldBound()
+NiBound* NiAVObject_View36::NiAVObject_GetWorldBound()
 {
     NiBound* pBound = ((NiBound**)this)[8] ? ((NiBound**)this)[8] : &DAT_011f4288;
     return pBound;
@@ -143,7 +144,7 @@ struct Flt
     operator unsigned int();
 };
 
-struct FUN_00497c10_struct
+struct AnimIdle_View11 // src: XBOX_RETAIL_PDB 0x822dee60 (old: FUN_00497c10_struct)
 {
     char pad0[8];
     unsigned int field_08;
@@ -151,14 +152,15 @@ struct FUN_00497c10_struct
     Flt field_10;
     unsigned int field_14;
 
-    void LoadAnimationData(BGSLoadFormBuffer* buffer, Animation* anim);
+    void LoadGame(BGSLoadFormBuffer* buffer, Animation* anim);
 };
 
 // Reads three 4-byte fields from the buffer, defaults field_08 to 1 when zero, and adds an animation when field_08 is 2 and field_10 is nonzero.
 // @fnv 0x00497c10
+// src: XBOX_RETAIL_PDB 0x822dee60
 // pdb: AnimIdle::LoadGame | Animation.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer, apAnimation
-void FUN_00497c10_struct::LoadAnimationData(BGSLoadFormBuffer* buffer, Animation* anim)
+void AnimIdle_View11::LoadGame(BGSLoadFormBuffer* buffer, Animation* anim)
 {
     buffer->ReadTypedData(static_cast<void*>(&field_08), 4u);
     buffer->ReadTypedData(static_cast<void*>(&field_0C), 4u);

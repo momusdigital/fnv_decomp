@@ -8,7 +8,7 @@ struct StringPointerRecord
 extern "C" float __cdecl _atof(const char*);
 extern int __cdecl _FUN_00ecbf20(const char*, const char*);
 
-struct FUN_00a88c00_shell : StringPointerRecord
+struct NiString_View : StringPointerRecord // src: XBOX_RETAIL_PDB 0x82c30a90 (old: FUN_00a88c00_shell)
 {
     bool NiString_ToFloat(float* f);
 };
@@ -18,7 +18,7 @@ struct FUN_00a88c00_shell : StringPointerRecord
 // pdb: NiString::ToFloat | NiString.obj | retail, upstream name already matches, high
 // pdb params: f
 // pdb locals: pcString
-bool FUN_00a88c00_shell::NiString_ToFloat(float* f)
+bool NiString_View::NiString_ToFloat(float* f)
 {
     if (!m_kHandle)
         return false;

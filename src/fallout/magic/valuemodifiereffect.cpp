@@ -40,7 +40,7 @@ class MagicItemComponent
     virtual bool HasFoodEffect();
 };
 int __cdecl Warning(const char*, ...);
-extern SettingT_GameSettingCollection_ g_011d21a8, g_011d4a5c, g_011d2ce8;
+extern SettingT_GameSettingCollection_ sAttributeDrained, sAttributeDamaged, sYour; // src: XBOX_RETAIL_PDB 0x8301d094 (old: g_011d21a8)
 namespace ActorValue {
 const char* GetActorValueName(Index);
 }
@@ -111,7 +111,7 @@ void ValueModifierEffect::Finalize()
     {
         m_fElapsedTime = -m_fElapsedTime;
         if (actor && GetActorValue() == 16 &&
-            ((ActiveEffect*)this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetRange())
+            ((ActiveEffect*)this)->TESForm_GetFormID()->GetRange())
         {
             Actor* caster = ((HighProcess*)this)->GetProcessLevel()
                                 ? ((MagicCaster*)((HighProcess*)this)->GetProcessLevel())->GetCasterActor()
@@ -196,10 +196,10 @@ void ValueModifierEffect::ShowAttributeReductionMessage()
         {
             bool continuous = pEffect->GetEffectSetting()->IsFlagSet(2) || IsFlagged();
             char buffer[200];
-            sprintf(buffer, "%s %s %s", g_011d2ce8.String(),
+            sprintf(buffer, "%s %s %s", sYour.String(),
                     ActorValue::GetActorValueName((ActorValue::Index)pEffect->GetAffectedActorValue()),
-                    continuous ? g_011d21a8.String()
-                               : g_011d4a5c.String());
+                    continuous ? sAttributeDrained.String()
+                               : sAttributeDamaged.String());
             ValuemodifiereffectInterfaceView::ShowMessage(buffer, 0, 0, 0, 2.0f, false);
         }
     }
@@ -228,8 +228,8 @@ void ValueModifierEffect::ApplyActorValueModifier(Actor* apActor, float afModifi
         Actor* caster = ((HighProcess*)this)->GetProcessLevel()
                             ? ((MagicCaster*)((HighProcess*)this)->GetProcessLevel())->GetCasterActor()
                             : 0;
-        if (!((ActiveEffect*)this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetRange() ||
-            !((ActiveEffect*)this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->IsHostile())
+        if (!((ActiveEffect*)this)->TESForm_GetFormID()->GetRange() ||
+            !((ActiveEffect*)this)->TESForm_GetFormID()->IsHostile())
             caster = 0;
         if (pEffect->GetEffectSetting()->IsFlagSet(2))
             apActor->ModActorValue(value, afModifier, caster);
@@ -262,7 +262,7 @@ ValueModifierEffect* __cdecl ValueModifierEffect_Instantiate(void* apCaster, voi
 LimbConditionEffect::LimbConditionEffect(void* apCaster, void* apSpell, void* apEffect) : ValueModifierEffect(apCaster, apSpell, apEffect)
 {}
 
-struct FUN_0082ccb0_Cls : ActiveEffect
+struct ValueModifierEffect_View : ActiveEffect // src: XBOX_DEBUG_PDB 0x82b500f0 (old: FUN_0082ccb0_Cls)
 {
     EffectSetting* GetEffectSetting();
     bool ValueModifierEffect_IsCausingDamage();
@@ -270,35 +270,36 @@ struct FUN_0082ccb0_Cls : ActiveEffect
 // @fnv 0x0082ccb0
 // src: XBOX_PDB 0x0082ccb0
 // pdb: ValueModifierEffect::IsCausingDamage | ValueModifierEffect.obj | debug, upstream name already matches, high
-bool FUN_0082ccb0_Cls::ValueModifierEffect_IsCausingDamage()
+bool ValueModifierEffect_View::ValueModifierEffect_IsCausingDamage()
 {
     return *(int*)((char*)this + 0x48) == 16 && GetEffectSetting()->IsFlagSet(4) && !GetEffectSetting()->IsFlagSet(2);
 }
 
-extern int DAT_0107c68c;
+extern int ValueModifierEffect_vftable; // src: EXE 0x0107c68c (old: DAT_0107c68c)
 
-struct FUN_0080bc70_base
+struct ActiveEffect_View3 // src: XBOX_RETAIL_PDB 0x825bc268 (old: FUN_0080bc70_base)
 {
-    ~FUN_0080bc70_base();
-    FUN_0080bc70_base(MagicCaster*, MagicItem*, EffectItem*);
+    ~ActiveEffect_View3();
+    ActiveEffect_View3(MagicCaster*, MagicItem*, EffectItem*);
 };
 
 
 
-struct FUN_0082ba60 : public FUN_0080bc70_base
+struct ValueModifierEffect_View2 : public ActiveEffect_View3 // src: XBOX_RETAIL_PDB 0x825df060 (old: FUN_0082ba60)
 {
-    FUN_0082ba60(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+    ValueModifierEffect_View2(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
 // Initializes the base with caster, spell and effect, stores a value derived from the effect setting or effect, and sets a float to 1.0 when flag 0x100 is set.
 // @fnv 0x0082ba60
+// src: XBOX_RETAIL_PDB 0x825df060
 // pdb: ValueModifierEffect::ValueModifierEffect | ValueModifierEffect.obj | retail, call graph (shared callers), high
 // pdb params: apCaster, apSpell, apEffect
 // pdb locals: psetting
-FUN_0082ba60::FUN_0082ba60(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect)
-    : FUN_0080bc70_base(apCaster, apSpell, apEffect)
+ValueModifierEffect_View2::ValueModifierEffect_View2(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+    : ActiveEffect_View3(apCaster, apSpell, apEffect)
 {
-    *(void**)this = &DAT_0107c68c;
+    *(void**)this = &ValueModifierEffect_vftable;
     EffectSetting* psetting = apEffect->GetEffectSetting();
     if (psetting->IsAssociatedActorValueFixed())
         *(int*)((char*)this + 0x48) = psetting->GetAssociatedActorValue();
@@ -358,10 +359,10 @@ void LoadedValueEffect::ValueModifierEffect_FinishInitLoadGame(Actor* apActor)
 
 struct TargetGetter
 {
-    Actor* FUN_00822b40();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 float __cdecl BSMIN(float, float);
-void __cdecl FUN_004d5e10(int, int);
+void __cdecl MiscStatManager_Increment(int, int);
 struct LocalEffect
 {
     int unk00;
@@ -393,7 +394,7 @@ struct LocalEffect
 // pdb locals: pActor, ppotion, bpotion, pspell, fPlayerHealthDiff
 void LocalEffect::ValueModifierEffect_Continue()
 {
-    Actor* target = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
+    Actor* target = FUN_0059bb30() ? FUN_0059bb30()->MagicTarget_GetTargetAsActor() : 0;
     if (target == (Actor*)g_thePlayer && effect && effect->GetDuration() > 0 && which == 16)
     {
         float missing = g_thePlayer->GetPermanentActorValueAdjustment((ActorValue::Index)16) -
@@ -403,18 +404,18 @@ void LocalEffect::ValueModifierEffect_Continue()
         AlchemyItem* item = potion ? dynamic_cast<AlchemyItem*>(pMagicItem) : 0;
         if (item && item->AlchemyItem_IsFlagSet(2))
         {
-            FUN_004d5e10(18, (int)BSMIN(magnitude * effect->GetDuration(), missing));
+            MiscStatManager_Increment(18, (int)BSMIN(magnitude * effect->GetDuration(), missing));
         }
         if (item && item->AlchemyItem_IsFlagSet(4))
         {
-            FUN_004d5e10(16, (int)BSMIN(magnitude * effect->GetDuration(), missing));
+            MiscStatManager_Increment(16, (int)BSMIN(magnitude * effect->GetDuration(), missing));
         }
     }
 }
 
-struct Obj822b40
+struct MagicTarget_View19 // src: XBOX_RETAIL_PDB 0x825d7330 (old: Obj822b40)
 {
-    Actor* FUN_00822b40();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 extern "C" double gModifierZero;
 struct Cls
@@ -456,7 +457,7 @@ struct Cls
     int m_eSpellType;
     unsigned char field30[24];
     int m_eActorValue;
-    float FUN_0082ce70(float);
+    float ValueModifierEffect_CheckAdjustNoNegativeMagnitude(float);
     void ApplyEffect();
 };
 
@@ -466,12 +467,12 @@ struct Cls
 void Cls::ApplyEffect()
 {
     Actor* pActor =
-        ((BSThread*)this)->GetThreadID() ? ((Obj822b40*)((BSThread*)this)->GetThreadID())->FUN_00822b40() : 0;
+        ((BSThread*)this)->GetThreadID() ? ((MagicTarget_View19*)((BSThread*)this)->GetThreadID())->MagicTarget_GetTargetAsActor() : 0;
     if (pEffect->GetEffectSetting()->IsFlagSet(2))
     {
         if (pActor != 0 && m_fElapsedTime > gModifierZero)
         {
-            float fValue = FUN_0082ce70(-m_fElapsedTime) + m_fElapsedTime;
+            float fValue = ValueModifierEffect_CheckAdjustNoNegativeMagnitude(-m_fElapsedTime) + m_fElapsedTime;
             if (GetActorValue() == 0x10)
             {
                 if (((TESObjectREFR*)pActor)->GetHealth() + fValue <= 1.0 + m_fElapsedTime)
@@ -519,7 +520,7 @@ typedef char _sizecheck_TESScriptableForm[sizeof(TESScriptableForm) == 12 ? 1 : 
 typedef char _sizecheck_TESWeightForm[sizeof(TESWeightForm) == 8 ? 1 : -1];
 #endif
 #line 518
-struct FUN_0082c000_shell : public ValueModifierEffect
+struct ValueModifierEffect_View3 : public ValueModifierEffect // src: XBOX_RETAIL_PDB 0x825df510 (old: FUN_0082c000_shell)
 {
     void ValueModifierEffect_Start();
 };
@@ -1019,7 +1020,7 @@ extern double _gModifierZero;
 // src: XBOX_PDB 0x0082c000
 // pdb: ValueModifierEffect::Start | ValueModifierEffect.obj | retail, upstream name already matches, high
 // pdb locals: pActor, ppotion, bpotion, pspell, fPlayerHealthDiff, pcasterActor
-void FUN_0082c000_shell::ValueModifierEffect_Start()
+void ValueModifierEffect_View3::ValueModifierEffect_Start()
 {
     Actor* pActor = ((ActorMover*)this)->GetCurrentMoveModeType()
                         ? ((MagicTarget*)((ActorMover*)this)->GetCurrentMoveModeType())->GetOwnerActor()

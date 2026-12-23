@@ -13,13 +13,13 @@ class BSMultiBoundStreamOperations : public BSMultiBound
 public:
     void LoadBinary(NiStream* arStream);
     void LinkObject(NiStream& arStream);
-    void RegisterShape(NiStream& arStream);
-    bool IsSameBound(BSMultiBound* apObject);
+    void BSMultiBound_SaveBinary(NiStream& arStream);
+    bool BSMultiBound_IsEqual(BSMultiBound* apObject);
     void* Delete(unsigned int flags);
     const NiRTTI* GetRTTI() const;
-    BSMultiBound* CloneBound(int arCloneData);
+    BSMultiBound* BSMultiBound_CreateClone(int arCloneData);
     void CopyBound(BSMultiBound* target, int context);
-    void* GetViewerEntries(int argument);
+    void* BSMultiBound_GetViewerStrings(int argument);
     void* AppendCameraPathEntries(int pStrings);
 };
 
@@ -44,9 +44,10 @@ void BSMultiBoundStreamOperations::LinkObject(NiStream& arStream)
 }
 
 // @fnv 0x00c36220
+// src: XBOX_RETAIL_PDB 0x8284b758
 // pdb: BSMultiBound::GetViewerStrings | BSMultiBound.obj | debug, vtable slot, medium
 // pdb params: apStrings
-void* BSMultiBoundStreamOperations::GetViewerEntries(int arg)
+void* BSMultiBoundStreamOperations::BSMultiBound_GetViewerStrings(int arg)
 {
     return AppendCameraPathEntries(arg);
 }
@@ -83,19 +84,20 @@ void S_00c362c0::UpdateFields_00c362c0()
     }
 }
 
-extern "C" void* g_01202810;
+extern "C" void* BSMultiBound_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8308f760 (old: g_01202810)
 
 // @fnv 0x00c36300
 const NiRTTI* BSMultiBoundStreamOperations::GetRTTI() const
 {
-    return reinterpret_cast<const NiRTTI*>(&g_01202810);
+    return reinterpret_cast<const NiRTTI*>(&BSMultiBound_ms_RTTI);
 }
 
 // @fnv 0x00c35f50
+// src: XBOX_RETAIL_PDB 0x8284bb18
 // pdb: BSMultiBound::CreateClone | BSMultiBound.obj | retail, vtable slot, high
 // pdb params: arCloneData
 // pdb locals: pobj
-BSMultiBound* BSMultiBoundStreamOperations::CloneBound(int arCloneData)
+BSMultiBound* BSMultiBoundStreamOperations::BSMultiBound_CreateClone(int arCloneData)
 {
     BSMultiBound* t = new BSMultiBound;
     CopyBound(t, arCloneData);
@@ -113,10 +115,11 @@ BSMultiBound* BSMultiBound_CreateObject()
 }
 
 // @fnv 0x00c36130
+// src: XBOX_RETAIL_PDB 0x8284b868
 // pdb: BSMultiBound::IsEqual | BSMultiBound.obj | retail, vtable slot, high
 // pdb params: apObject
 // pdb locals: bres, pkDest
-bool BSMultiBoundStreamOperations::IsSameBound(BSMultiBound* apObject)
+bool BSMultiBoundStreamOperations::BSMultiBound_IsEqual(BSMultiBound* apObject)
 {
     bool result = IsSameAs(apObject);
     BSMultiBound* other = apObject;
@@ -137,9 +140,10 @@ bool BSMultiBoundStreamOperations::IsSameBound(BSMultiBound* apObject)
 }
 
 // @fnv 0x00c360f0
+// src: XBOX_RETAIL_PDB 0x8284b818
 // pdb: BSMultiBound::SaveBinary | BSMultiBound.obj | retail, vtable slot, high
 // pdb params: arStream
-void BSMultiBoundStreamOperations::RegisterShape(NiStream& arStream)
+void BSMultiBoundStreamOperations::BSMultiBound_SaveBinary(NiStream& arStream)
 {
     NiObject::LinkObject(arStream);
     const void* object = spShape.m_pObject;

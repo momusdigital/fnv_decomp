@@ -13,13 +13,13 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp
 
-extern "C" void* g_011f3f68;
+extern "C" void* NiPosData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105580 (old: g_011f3f68)
 
 // @fnv 0x00a3dab0
 // src: COMMUNITY 0x00a3dab0
 void* __cdecl NiPosData_GetRTTI()
 {
-    return &g_011f3f68;
+    return &NiPosData_ms_RTTI;
 }
 
 // Returns the pointer stored at offset 8 of the object at this+0x18 for idx 0 or this+0x1c for idx 1, or null if absent.
@@ -109,29 +109,29 @@ char __thiscall NiPathInterpolator::GetKeyStride(unsigned short usChannel)
     return 0;
 }
 
-extern "C" void* g_011f3e48;
+extern "C" void* NiPathInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105400 (old: g_011f3e48)
 
 // @fnv 0x00a3dde0
 const NiRTTI* NiPathInterpolator::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011f3e48;
+    return (const NiRTTI*)&NiPathInterpolator_ms_RTTI;
 }
 
 // NiFloatData.h lacks the time-range method; this bridge declares only that call.
 struct FloatDataHelper
 {
-    void __thiscall FUN_00a3cc40(float m_fStartTime, float m_fMaximumDistance);
+    void __thiscall NiFloatData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance);
 };
 
 // Forwards the two float arguments to the FloatDataHelper stored at offset 0x1c, if that pointer is non-null.
 // @fnv 0x00a3dc50
-// src: XBOX_PDB 0x00a3dc50
-void __thiscall NiPathInterpolator::GuaranteeTimeRange_00a3dc50(float m_fStartTime, float m_fMaximumDistance)
+// src: XBOX_RETAIL_PDB 0x82ba3b50 (was XBOX_PDB)
+void __thiscall NiPathInterpolator::GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance)
 {
     FloatDataHelper* p = (FloatDataHelper*)m_spPctData;
     if (p)
     {
-        p->FUN_00a3cc40(m_fStartTime, m_fMaximumDistance);
+        p->NiFloatData_GuaranteeKeysAtStartAndEnd(m_fStartTime, m_fMaximumDistance);
     }
 }
 
@@ -196,19 +196,19 @@ void* NiPathInterpolator::GenPathInterp(void* pData, int aiIndexA, int aiIndexB,
 // @fnv 0x00a3e980 is the compiler-generated scalar deleting destructor.
 // pdb: NiPathInterpolator::`scalar deleting destructor' | NiPathInterpolator.obj | retail, object-file gap fill, high
 
-struct FUN_00a3cbf0_shell
+struct NiKeyBasedInterpolator_View4 // src: XBOX_RETAIL_PDB 0x82ba25f0 (old: FUN_00a3cbf0_shell)
 {
-    void __thiscall FUN_00a3cbf0(StrArr*);
+    void __thiscall NiKeyBasedInterpolator_GetViewerStrings(StrArr*);
 };
-char* __cdecl _FUN_00a7d330(const char*);
-extern const char* _g_011f3e48;
+char* __cdecl NiGetViewerString_2(const char*);
+extern const char* NiPathInterpolator_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83105400 (old: _g_011f3e48)
 
-// Appends the string returned by _FUN_00a7d330(_g_011f3e48) to pkStrings, growing the array if the size limit is reached.
+// Appends the string returned by NiGetViewerString_2(NiPathInterpolator_ms_RTTI_View) to pkStrings, growing the array if the size limit is reached.
 // @fnv 0x00a3f4d0
 void __thiscall NiPathInterpolator::AppendString(StrArr* pkStrings)
 {
-    ((FUN_00a3cbf0_shell*)this)->FUN_00a3cbf0(pkStrings);
-    char* pcString = _FUN_00a7d330(_g_011f3e48);
+    ((NiKeyBasedInterpolator_View4*)this)->NiKeyBasedInterpolator_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_2(NiPathInterpolator_ms_RTTI_View);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -223,10 +223,10 @@ class CloningProcess
 
 // Calls ProcessClone on this object and on the path and percentage objects if they are set.
 // @fnv 0x00a3dc80
-// src: XBOX_PDB 0x00a3dc80
+// src: XBOX_RETAIL_PDB 0x82ba3b68 (was XBOX_PDB)
 // pdb: NiPathInterpolator::SetPathData | NiPathInterpolator.obj | debug, object-file run extension, low
 // pdb params: pPathData
-void __thiscall NiPathInterpolator::ProcessClone_00a3dc80(CloningProcess& kCloning)
+void __thiscall NiPathInterpolator::NiPathInterpolator_ProcessClone(CloningProcess& kCloning)
 {
     ((NiObject*)this)->NiObject::ProcessClone(kCloning);
     NiObject* pkPath = m_spPathData;
@@ -243,10 +243,10 @@ struct HC1Base
 };
 
 // @fnv 0x00a3dcc0
-// src: XBOX_PDB 0x00a3dcc0
+// src: XBOX_RETAIL_PDB 0x82ba3be0 (was XBOX_PDB)
 // pdb: NiPathInterpolator::SetPctData | NiPathInterpolator.obj | debug, object-file run extension, low
 // pdb params: pPctData
-bool NiPathInterpolator::RegisterStreamables_00a3dcc0(void* pkStream)
+bool NiPathInterpolator::NiPathInterpolator_RegisterStreamables(void* pkStream)
 {
     if (!((HC1Base*)this)->BSPackedAdditionalGeometryData_RegisterStreamables(pkStream))
         return false;
@@ -483,11 +483,11 @@ inline PositionKeyInterpolator* NiPathInterpolator::GetPathKeys(unsigned int& co
 }
 
 // @fnv 0x00a3f2f0
-// src: XBOX_PDB 0x00a3f2f0
+// src: XBOX_RETAIL_PDB 0x82ba5760 (was XBOX_PDB)
 // pdb: NiPathInterpolator::CopyMembers | NiPathInterpolator.obj | retail, object-file run extension, low
 // pdb params: pkDest, kCloning
 // pdb locals: uiNumPathKeys, ePathType, ucSize, uiDestSize
-void NiPathInterpolator::CopyMembers_00a3f2f0(NiPathInterpolator* pDest, CloningProcess& kCloning)
+void NiPathInterpolator::NiPathInterpolator_CopyMembers(NiPathInterpolator* pDest, CloningProcess& kCloning)
 {
     ((NiInterpolatorBase*)this)->CopyMemberData((NiInterpolatorBase*)pDest, kCloning);
     pDest->m_uFlags = m_uFlags;
@@ -619,7 +619,7 @@ void NiPathInterpolator::FindKeyPair(float fTime, unsigned int& ruiKey0, unsigne
 }
 
 static const float kNegMax = -3.402823466e+38f;
-extern const NiPoint3 DAT_011a9424;
+extern const NiPoint3 NiInterpolator_INVALID_POINT3; // src: XBOX_RETAIL_PDB 0x830439cc (old: DAT_011a9424)
 extern NiQuaternion DAT_011f4208;
 
 // @fnv 0x00a3f060
@@ -631,7 +631,7 @@ NiPathInterpolator::NiPathInterpolator(NiPosData* pkPathData, NiFloatData* pkPct
       m_kRotation((IncrementPathPointer((NiFloatData*)m_spPctData), DAT_011f4208)),
       m_kPosition()
 {
-    memcpy(&m_kPosition, &DAT_011a9424, sizeof(m_kPosition));
+    memcpy(&m_kPosition, &NiInterpolator_INVALID_POINT3, sizeof(m_kPosition));
     m_fMaxBankAngle = 0.0f;
     m_fSmoothing = 0.0f;
     m_fPathLength = 0.0f;
@@ -720,11 +720,11 @@ extern CurvatureFunction DAT_011f3d38[];
 
 // Reads path data from a stream, updates constant-velocity state, and computes curvature from the path object's position keys.
 // @fnv 0x00a3ee80
-// src: GAMEBRYO_LIB 0x00a3ee80
+// src: XBOX_RETAIL_PDB 0x82ba50e0 (was GAMEBRYO_LIB)
 // pdb: NiPathInterpolator::LinkObject | NiPathInterpolator.obj | retail, object-file run extension, low
 // pdb params: kStream
 // pdb locals: uiNumPathKeys, pkPathKeys, ePathType, ucSize, pfnCF
-void NiPathInterpolator::LinkObject_00a3ee80(NiStream& stream)
+void NiPathInterpolator::NiPathInterpolator_LinkObject(NiStream& stream)
 {
     ((StreamBase*)this)->NiKeyBasedInterpolator_LinkObject(stream);
     AssignPathPointer(m_spPathData, (NiPosData*)stream.GetLoadedObject());
@@ -790,7 +790,7 @@ bool NiPathInterpolator::UpdateTransform(float fTime, NiObjectNET* pkTarget, NiQ
     NiQuatTransform& kValue = arValue;
     if (!TimeHasChanged(fTime))
     {
-        if (PointEquals(m_kPosition, DAT_011a9424))
+        if (PointEquals(m_kPosition, NiInterpolator_INVALID_POINT3))
         {
             kValue.MakeInvalid();
             return false;
@@ -849,11 +849,11 @@ template <class T> static __forceinline NiPointer<NiObject>& EqualityPointer(T*&
 
 // Compares base equality, path objects and interpolator, path lengths, total length, point count, flags, and timing state.
 // @fnv 0x00a3e7b0
-// src: XBOX_PDB 0x00a3e7b0
+// src: XBOX_RETAIL_PDB 0x82ba4800 (was XBOX_PDB)
 // pdb: NiPathInterpolator::IsEqual | NiPathInterpolator.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: pkDest, uiNumPathKeys, uiCount, ePathType, ucPathSize
-bool NiPathInterpolator::IsEqual_00a3e7b0(NiObject* pkObject)
+bool NiPathInterpolator::NiPathInterpolator_IsEqual(NiObject* pkObject)
 {
     if (!BaseIsEqual(pkObject))
         return false;
@@ -919,34 +919,34 @@ struct FV3
         v.z = -z;
         return v;
     }
-    void __thiscall Unitize_004a0c10();
-    FV3 __thiscall FUN_004b3800(const FV3&) const;
-    FV3 __thiscall FUN_00439e90(const FV3&) const;
+    void __thiscall NiPoint3_Unitize_2();
+    FV3 __thiscall NiPoint3_Cross(const FV3&) const;
+    FV3 __thiscall NiPoint3_OperatorAdd(const FV3&) const;
 };
 struct PathBasis
 {
     float x, y, z;
-    FV3 __thiscall FUN_0053d1a0(const FV3&) const;
+    FV3 __thiscall NiPoint3_UnitCross(const FV3&) const;
 };
 struct PathBlend
 {
-    FV3* __thiscall FUN_00439e90(FV3*, const FV3*);
+    FV3* __thiscall NiPoint3_OperatorAdd(FV3*, const FV3*);
 };
-extern char DAT_011a9448;
+extern char NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-extern PathBasis DAT_011a9484;
+extern PathBasis NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 extern float DAT_011f3e40;
 extern unsigned int DAT_011f3e44;
 extern float DAT_01097304;
 extern unsigned int g_pathBankFactorInitialized;
 extern float g_pathBankFactor;
 extern "C" double __cdecl atan(double);
-extern void __cdecl ComputeFrenetFrame(float, MyPosKey*, MyPosKey*, unsigned int, FV3*, FV3*, FV3*, float*);
-extern FV3 __cdecl FUN_004a3760(float, const FV3&);
+extern void __cdecl NiPosKey_CoordinateFrame(float, MyPosKey*, MyPosKey*, unsigned int, FV3*, FV3*, FV3*, float*);
+extern FV3 __cdecl OperatorMultiply(float, const FV3&);
 
 extern "C" double __cdecl sqrt(double);
 extern double DAT_01017cf8;
-FV3 PathBasis::FUN_0053d1a0(const FV3& pt) const
+FV3 PathBasis::NiPoint3_UnitCross(const FV3& pt) const
 {
     FV3 cross(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
     float length = float(sqrt(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z));
@@ -971,7 +971,7 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
 {
     NiMatrix3* out = kRefFrame;
     NiMatrix3 transform;
-    ::memcpy(&transform, &DAT_011a9448, 36);
+    ::memcpy(&transform, &NiMatrix3_IDENTITY, 36);
     unsigned int count, type;
     unsigned char stride;
     MyPosKey* pKeys = (MyPosKey*)GetPathKeys(count, type, stride);
@@ -985,7 +985,7 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
         float curvature, otherCurvature;
         if (GetBit(4))
         {
-            ComputeFrenetFrame(fNormTime, GetKey(pKeys, ui1, stride), GetKey(pKeys, ui2, stride), type,
+            NiPosKey_CoordinateFrame(fNormTime, GetKey(pKeys, ui1, stride), GetKey(pKeys, ui2, stride), type,
                                &vPosition, &vTangent, &normal, &curvature);
             if (m_fSmoothing != 0.0f)
             {
@@ -1002,16 +1002,16 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
                         FV3 vOtherPos, vOtherTangent;
                         firstWeight = (m_fSmoothing + (1.0f - fNormTime)) / (2.0f * m_fSmoothing);
                         secondWeight = 1.0f - firstWeight;
-                        ComputeFrenetFrame(1.0f - m_fSmoothing, GetKey(pKeys, ui1, stride),
+                        NiPosKey_CoordinateFrame(1.0f - m_fSmoothing, GetKey(pKeys, ui1, stride),
                                            GetKey(pKeys, ui2, stride), type, &vOtherPos, &vTangent, &normal,
                                            &curvature);
-                        ComputeFrenetFrame(m_fSmoothing, GetKey(pKeys, index, stride), GetKey(pKeys, index + 1, stride),
+                        NiPosKey_CoordinateFrame(m_fSmoothing, GetKey(pKeys, index, stride), GetKey(pKeys, index + 1, stride),
                                            type, &vOtherPos, &vOtherTangent, &normal, &otherCurvature);
                         vTangent =
-                            FUN_004a3760(firstWeight, vTangent).FUN_00439e90(FUN_004a3760(secondWeight, vOtherTangent));
-                        vTangent.Unitize_004a0c10();
+                            OperatorMultiply(firstWeight, vTangent).NiPoint3_OperatorAdd(OperatorMultiply(secondWeight, vOtherTangent));
+                        vTangent.NiPoint3_Unitize_2();
                         curvature = firstWeight * curvature + secondWeight * otherCurvature;
-                        normal = vPosition.FUN_004b3800(vTangent);
+                        normal = vPosition.NiPoint3_Cross(vTangent);
                     }
                 }
                 else if (fNormTime <= m_fSmoothing)
@@ -1025,17 +1025,17 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
                         FV3 vOtherPos, vOtherTangent;
                         secondWeight = (m_fSmoothing - fNormTime) / (2.0f * m_fSmoothing);
                         firstWeight = 1.0f - secondWeight;
-                        ComputeFrenetFrame(m_fSmoothing, GetKey(pKeys, ui1, stride),
+                        NiPosKey_CoordinateFrame(m_fSmoothing, GetKey(pKeys, ui1, stride),
                                            GetKey(pKeys, ui2, stride), type, &vOtherPos, &vTangent, &normal,
                                            &curvature);
-                        ComputeFrenetFrame(1.0f - m_fSmoothing, GetKey(pKeys, index - 1, stride),
+                        NiPosKey_CoordinateFrame(1.0f - m_fSmoothing, GetKey(pKeys, index - 1, stride),
                                            GetKey(pKeys, index, stride), type, &vOtherPos, &vOtherTangent, &normal,
                                            &otherCurvature);
                         vTangent =
-                            FUN_004a3760(firstWeight, vTangent).FUN_00439e90(FUN_004a3760(secondWeight, vOtherTangent));
-                        vTangent.Unitize_004a0c10();
+                            OperatorMultiply(firstWeight, vTangent).NiPoint3_OperatorAdd(OperatorMultiply(secondWeight, vOtherTangent));
+                        vTangent.NiPoint3_Unitize_2();
                         curvature = firstWeight * curvature + secondWeight * otherCurvature;
-                        normal = vPosition.FUN_004b3800(vTangent);
+                        normal = vPosition.NiPoint3_Cross(vTangent);
                     }
                 }
             }
@@ -1045,10 +1045,10 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
         }
         else
         {
-            ComputeFrenetFrame(fNormTime, GetKey(pKeys, ui1, stride), GetKey(pKeys, ui2, stride), type,
+            NiPosKey_CoordinateFrame(fNormTime, GetKey(pKeys, ui1, stride), GetKey(pKeys, ui2, stride), type,
                                &vPosition, &vTangent, &normal, &curvature);
             transform.SetCol(0, (const NiPoint3&)vPosition);
-            FV3 vBasis = DAT_011a9484.FUN_0053d1a0(vPosition);
+            FV3 vBasis = NiPoint3_UNIT_Z.NiPoint3_UnitCross(vPosition);
             transform.SetCol(1, (const NiPoint3&)vBasis);
             FV3 vBinormal;
             float fCrossPosY = vPosition.y;

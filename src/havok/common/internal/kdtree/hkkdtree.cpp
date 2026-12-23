@@ -117,7 +117,7 @@ struct D97770Interval
     {}
 };
 
-struct D97770IntervalArrayLocalForm : hkArrayBase<D97770Interval>
+struct hkKdTree_View3 : hkArrayBase<D97770Interval> // src: XBOX_RETAIL_PDB 0x82a89ce0 (old: D97770IntervalArrayLocalForm)
 { // local form of hkArrayBase: 0x00d97770 needs the member reserve/construct split; shared specialization with free growth helper differs in 13 bytes of 149. Storage uses the shared base.
 
     int getCapacity() const
@@ -156,7 +156,7 @@ struct D97770IntervalArrayLocalForm : hkArrayBase<D97770Interval>
 // src: HAVOK_LIB 0x00d97770
 // pdb: hkKdTree::initNodeArray | hkKdTree.obj | retail, upstream name already matches, high
 // pdb params: numNodes
-void D97770IntervalArrayLocalForm::hkKdTree_initNodeArray(int numNodes)
+void hkKdTree_View3::hkKdTree_initNodeArray(int numNodes)
 {
     int n = (numNodes > 2) ? numNodes : 2;
     if (m_iElementCount < n)
@@ -166,12 +166,12 @@ void D97770IntervalArrayLocalForm::hkKdTree_initNodeArray(int numNodes)
     m_data[1].m_kRayStart = 0x7fffffff;
 }
 
-struct FUN_00d97770_base
+struct hkKdTree_View4 // src: XBOX_RETAIL_PDB 0x82a89ce0 (old: FUN_00d97770_base)
 {
     void hkKdTree_initNodeArray(unsigned int numNodes);
 };
 
-struct FUN_00d97810_cls
+struct hkKdTree_View5 // src: XBOX_RETAIL_PDB 0x82a89db8 (old: FUN_00d97810_cls)
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -184,7 +184,7 @@ struct FUN_00d97810_cls
     volatile unsigned int m_20;
     volatile unsigned int m_24;
 
-    FUN_00d97810_cls* hkKdTree_ctor(unsigned int prealloc);
+    hkKdTree_View5* hkKdTree_ctor(unsigned int prealloc);
 };
 
 // @fnv 0x00d97810
@@ -192,7 +192,7 @@ struct FUN_00d97810_cls
 // pdb: hkKdTree::hkKdTree | hkKdTree.obj | retail, object-file gap fill, high
 // pdb params: prealloc
 // pdb locals: assertBuf, ostr
-FUN_00d97810_cls* FUN_00d97810_cls::hkKdTree_ctor(unsigned int prealloc)
+hkKdTree_View5* hkKdTree_View5::hkKdTree_ctor(unsigned int prealloc)
 {
     m_00 = 0;
     m_04 = 0;
@@ -201,7 +201,7 @@ FUN_00d97810_cls* FUN_00d97810_cls::hkKdTree_ctor(unsigned int prealloc)
     m_1c = 0;
     m_20 = 0;
     m_24 = 0x80000000u;
-    reinterpret_cast<FUN_00d97770_base*>(this)->hkKdTree_initNodeArray(prealloc);
+    reinterpret_cast<hkKdTree_View4*>(this)->hkKdTree_initNodeArray(prealloc);
     return this;
 }
 
@@ -226,7 +226,7 @@ struct Holder
 
 Holder* hkMemoryRouter_getInstance();
 
-class FUN_00d97850_cls
+class hkKdTree_View7 // src: XBOX_RETAIL_PDB 0x82a89e10 (old: FUN_00d97850_cls)
 {
   public:
     void* m_pData00;
@@ -247,7 +247,7 @@ class FUN_00d97850_cls
 // @fnv 0x00d97850
 // src: XBOX_RETAIL_PDB 0x00d97850
 // pdb: hkKdTree::~hkKdTree | hkKdTree.obj | retail, object-file gap fill, high
-void FUN_00d97850_cls::hkKdTree_dtor()
+void hkKdTree_View7::hkKdTree_dtor()
 {
     Holder* pAllocHolder = hkMemoryRouter_getInstance();
     Allocator* alloc = pAllocHolder->m_pAllocator;
@@ -277,7 +277,7 @@ void FUN_00d97850_cls::hkKdTree_dtor()
 extern float DAT_0104da48;
 extern float DAT_0104e148;
 
-__declspec(align(16)) struct FUN_00d976d0_cls
+__declspec(align(16)) struct hkKdTreeCinfo_View
 {
     int m_00;
     unsigned char m_04;
@@ -295,7 +295,7 @@ extern "C" void _ReadWriteBarrier(void);
 // Sets m_00 to -1, m_04 to 2, and m_05 to 1, then broadcasts the two globals into m_10 and m_20.
 // @fnv 0x00d976d0
 // src: XBOX_PDB 0x00d976d0
-void FUN_00d976d0_cls::hkKdTreeCinfo_hkKdTreeCinfo()
+void hkKdTreeCinfo_View::hkKdTreeCinfo_hkKdTreeCinfo()
 {
     __m128 v = _mm_set1_ps(DAT_0104da48);
     *(volatile int*)&m_00 = -1;

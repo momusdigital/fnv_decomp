@@ -22,17 +22,17 @@ bool BSBlendTreadTransfInterpolator::UpdateTransform(float time, NiObjectNET* ta
     return result;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 BSBlendTreadTransfInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3ed0 (old: g_011f3ed0)
+struct NiRTTI_View3;
+extern NiRTTI_View3 BSBlendTreadTransfInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3ed0 (old: g_011f3ed0)
 
 // @fnv 0x00a42fe0
 // src: COMMUNITY 0x00a42fe0
-GlobalObjectO2_00a7b610* __cdecl BSBlendTreadTransfInterpolator_GetRTTI()
+NiRTTI_View3* __cdecl BSBlendTreadTransfInterpolator_GetRTTI()
 {
     return &BSBlendTreadTransfInterpolator_ms_RTTI;
 }
 
-extern int DAT_01097904;
+extern int BSBlendTreadTransfInterpolator_vftable; // src: EXE 0x01097904 (old: DAT_01097904)
 NiBlendInterpolator* __fastcall NiBlendInterpolator_NiBlendInterpolator(NiBlendInterpolator*);
 // @fnv 0x00a42ff0
 NiObject* BSBlendTreadTransfInterpolator::MakeClone(CloningProcess& kCloning)
@@ -43,7 +43,7 @@ NiObject* BSBlendTreadTransfInterpolator::MakeClone(CloningProcess& kCloning)
     {
         NiBlendInterpolator_NiBlendInterpolator(pkObject);
         pkObject->fCurrLerp = 0.0f;
-        *(void**)pkObject = (void*)&DAT_01097904;
+        *(void**)pkObject = (void*)&BSBlendTreadTransfInterpolator_vftable;
     }
     else
     {
@@ -219,7 +219,7 @@ bool BSBlendTreadTransfInterpolator::UpdateSingleInterpolator(float afTime, NiOb
 }
 
 static volatile float BlendTimeValue = -3.402823466e+38f;
-extern int DAT_0109697c;
+extern int NiBlendInterpolator_vftable; // src: EXE 0x0109697c (old: DAT_0109697c)
 
 // The shared class has no default constructor; initialize its declared fields here.
 void __fastcall InitializeInterpolator(NiInterpolator* interpolator);
@@ -232,7 +232,7 @@ void __fastcall InitializeInterpolator(NiInterpolator* interpolator);
 NiBlendInterpolator* __fastcall NiBlendInterpolator_NiBlendInterpolator(NiBlendInterpolator* interpolator)
 {
     InitializeInterpolator(interpolator);
-    *reinterpret_cast<void**>(interpolator) = &DAT_0109697c;
+    *reinterpret_cast<void**>(interpolator) = &NiBlendInterpolator_vftable;
     interpolator->m_uFlags = 0;
     interpolator->m_ucArraySize = 0;
     interpolator->m_ucInterpCount = 0;

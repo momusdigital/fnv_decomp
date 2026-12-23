@@ -14,6 +14,6 @@ public:
     virtual void vf08();
     virtual void vf09();
 
-    void FUN_0062d760();
+    void bhkTrapListener_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };

@@ -75,7 +75,7 @@ class MagicCaster
     void ExplodeRigidBody(hkpRigidBody* body, blob12 position, EffectItem* effect, float value);
     bool CanCastOnTarget(MagicTarget* target, MagicItem* item);
     Actor* GetCasterActor();
-    Actor* FUN_00815410();
+    Actor* MagicCaster_GetCasterAsActor();
     int GetState();
     void SetMagicLight(MagicEffectCollection* light);
     MagicEffectCollection* GetMagicLight();

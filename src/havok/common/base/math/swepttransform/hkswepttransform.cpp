@@ -114,11 +114,11 @@ struct Swept_00cf2410_Sub
 {
     void hkSweptTransform_initSweptTransform(LocalM128 const* a, LocalM128 const* b);
 };
-struct Swept_00cf2410_Cb
+struct hkRotation_View10 // src: XBOX_RETAIL_PDB 0x82987010 (old: Swept_00cf2410_Cb)
 {
     void hkRotation_set(void* p);
 };
-struct Swept_00cf2410
+struct hkMotionState_View3 // src: XBOX_RETAIL_PDB 0x829cf518 (old: Swept_00cf2410)
 {
     int unk00;
     int unk04;
@@ -162,10 +162,10 @@ struct Swept_00cf2410
 // src: XBOX_PDB 0x00cf2410
 // pdb: hkMotionState::initMotionState | hkMotionState.obj | retail, upstream name already matches, high
 // pdb params: position, rotation
-void Swept_00cf2410::hkMotionState_initMotionState(LocalM128 const& position, LocalM128 const& rotation)
+void hkMotionState_View3::hkMotionState_initMotionState(LocalM128 const& position, LocalM128 const& rotation)
 {
     ((Swept_00cf2410_Sub*)((char*)this + 0x40))->hkSweptTransform_initSweptTransform(&position, &rotation);
-    ((Swept_00cf2410_Cb*)this)->hkRotation_set(const_cast<LocalM128*>(&rotation));
+    ((hkRotation_View10*)this)->hkRotation_set(const_cast<LocalM128*>(&rotation));
     m_vContactPosition = position;
     m_inverseTime = 1.0f;
     m_vVector = _mm_setzero_ps();

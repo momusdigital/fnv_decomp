@@ -13,7 +13,7 @@ class NiPixelFormat
     unsigned short pad;
     unsigned int data[16];
 };
-extern const NiPixelFormat DAT_011aa2e8;
+extern const NiPixelFormat NiPixelFormat_RGB24; // src: XBOX_RETAIL_PDB 0x83043df8 (old: DAT_011aa2e8)
 extern void(__stdcall* DAT_00fdf054)(void*);
 class NiImageReader
 {

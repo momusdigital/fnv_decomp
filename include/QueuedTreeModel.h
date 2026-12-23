@@ -21,7 +21,7 @@ public:
     virtual void HandleChildCompletion(QueuedFile* apChild) override;
     virtual void OnChildCompletion() override;
     virtual unsigned char GetFileIndex() override;
-    virtual void vf12() override;
+    virtual void SetMapName() override;
 
     bool QueuedFileEntry_GetDescription(char* apDescription, unsigned int aiBufferSize, const char* apFileEntryTypeDescription);
     bool GetTreeModelDescription(char* apDescription, unsigned int aiBufferSize);
@@ -30,8 +30,8 @@ public:
     bool QueuedKF_GetDescription(char* apDescription, unsigned int aiBufferSize);
     bool QueuedModel_GetDescription(char* apDescription, unsigned int aiBufferSize);
     void QueueTreeModelLoad();
-    void Run_0043da00();
-    void SetVtableAndProcessState_0043d8f0();
+    void QueuedTreeModel_Run();
+    void QueuedTreeModel_Destructor();
     void* FUN_0043d8c0(unsigned int flags);
 
     unsigned char padding[0x48 - sizeof(QueuedModel)];

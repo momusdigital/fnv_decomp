@@ -57,7 +57,7 @@ BGSRepairItemList::~BGSRepairItemList()
     BGSRepairItemList::Free();
 }
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_4(unsigned int, unsigned int);
 // @fnv 0x0047b8a0
 // src: XBOX_DEBUG_PDB 0x0047b8a0
 // pdb: BGSRepairItemList::Save | BGSRepairItemList.obj | debug, call graph, high
@@ -68,7 +68,7 @@ void __fastcall BGSRepairItemList_Save(BGSRepairItemList* component)
     if (component->pListForm != 0)
     {
         formID = component->pListForm->GetFormID();
-        TESForm_AddChunk_00485910(0x4C504552, formID);
+        TESForm_AddChunk_4(0x4C504552, formID);
     }
 }
 

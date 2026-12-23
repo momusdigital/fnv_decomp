@@ -507,7 +507,7 @@ void __fastcall SetWheelInBodySpace(hkpWheelConstraintData* self, void*, const h
 }
 }  // namespace fnv_00d4e960
 
-extern int DAT_010d0a64;
+extern int hkpWheelConstraintData_vftable; // src: EXE 0x010d0a64 (old: DAT_010d0a64)
 extern "C" void ConstructWheelAtoms();
 
 static __forceinline void InitializeWheelRotation(hkRotation& r)
@@ -528,7 +528,7 @@ hkpWheelConstraintData* __fastcall ConstructWheel(hkpWheelConstraintData* self, 
 {
     self->m_referenceCount = 1;
     self->m_userData = 0;
-    *reinterpret_cast<int**>(self) = &DAT_010d0a64;
+    *reinterpret_cast<int**>(self) = &hkpWheelConstraintData_vftable;
     typedef void (__thiscall *AtomsConstructor)(hkpWheelConstraintDataAtoms*);
     reinterpret_cast<AtomsConstructor>(ConstructWheelAtoms)(&self->m_atoms);
 
@@ -552,16 +552,17 @@ hkpWheelConstraintData* __fastcall ConstructWheel(hkpWheelConstraintData* self, 
 }
 
 extern "C" void IsOrthonormal();
-extern float DAT_01267e30;
+extern float hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 // Transform IsOrthonormal is not declared by the shared header yet; retain its original thiscall target.
 typedef hkBool (hkTransform::*MemFn)(float tol);
 
 // Returns true if IsOrthonormal passes with 0.001f on both body frames and the two rotation-based transforms and m_suspensionMin <= m_suspensionMax.
 // @fnv 0x00d4eec0
+// src: XBOX_RETAIL_PDB 0x82a3ae98
 // pdb: hkpWheelConstraintData::isValid | hkpWheelConstraintData.obj | retail, vtable slot, high
 // pdb locals: steeringTransformA, steeringTransformB
-hkBool* __fastcall IsWheelValid(hkpWheelConstraintData* self, void*, hkBool* result)
+hkBool* __fastcall hkpWheelConstraintData_isValid(hkpWheelConstraintData* self, void*, hkBool* result)
 {
     const char* atoms = self->m_atoms.pad0;
     const hkTransform& bodyAFrame = *reinterpret_cast<const hkTransform*>(atoms + 0x10);
@@ -583,10 +584,10 @@ hkBool* __fastcall IsWheelValid(hkpWheelConstraintData* self, void*, hkBool* res
         rotationA.m_kColumn1.m_vComponents;
     t1.m_rotation.m_kColumn2.m_vComponents =
         rotationA.m_kColumn2.m_vComponents;
-    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[0] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[0];
-    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[1] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[1];
-    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[2] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[2];
-    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[3] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[3];
+    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[0] = reinterpret_cast<const unsigned int*>(&hkVector4Zero)[0];
+    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[1] = reinterpret_cast<const unsigned int*>(&hkVector4Zero)[1];
+    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[2] = reinterpret_cast<const unsigned int*>(&hkVector4Zero)[2];
+    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[3] = reinterpret_cast<const unsigned int*>(&hkVector4Zero)[3];
 
     t2.m_rotation.m_kColumn0.m_vComponents =
         rotationB.m_kColumn0.m_vComponents;
@@ -594,10 +595,10 @@ hkBool* __fastcall IsWheelValid(hkpWheelConstraintData* self, void*, hkBool* res
         rotationB.m_kColumn1.m_vComponents;
     t2.m_rotation.m_kColumn2.m_vComponents =
         rotationB.m_kColumn2.m_vComponents;
-    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[0] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[0];
-    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[1] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[1];
-    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[2] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[2];
-    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[3] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[3];
+    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[0] = reinterpret_cast<const unsigned int*>(&hkVector4Zero)[0];
+    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[1] = reinterpret_cast<const unsigned int*>(&hkVector4Zero)[1];
+    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[2] = reinterpret_cast<const unsigned int*>(&hkVector4Zero)[2];
+    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[3] = reinterpret_cast<const unsigned int*>(&hkVector4Zero)[3];
 
     result->m_cBooleanValue = static_cast<char>((((hkTransform*)&bodyAFrame)->*fn)(0.001f) &&
             (((hkTransform*)&bodyBFrame)->*fn)(0.001f) &&

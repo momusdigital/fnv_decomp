@@ -25,21 +25,21 @@ CombatWorldStateListNode* __thiscall FUN_009aad60_shell::CombatState_GetUsableCo
 }
 
 class CombatAction;
-extern BSSimpleList<CombatAction*>* DAT_011f13d0[];
+extern BSSimpleList<CombatAction*>* CombatAction_pCombatWorldStateActionsArray[]; // src: XBOX_RETAIL_PDB 0x83089fa8 (confidence: medium) (old: DAT_011f13d0)
 // @fnv 0x009957f0
 // src: COMMUNITY 0x009957f0
 BSSimpleList<CombatAction*>* CombatAction_GetActionsForTargetState(int index)
 {
-    return DAT_011f13d0[index];
+    return CombatAction_pCombatWorldStateActionsArray[index];
 }
 
-struct FUN_009aad00Class
+struct CombatWorldStateArray_View5 // src: XBOX_DEBUG_PDB 0x82d772d8 (confidence: medium) (old: FUN_009aad00Class)
 {
     void __thiscall CombatWorldStateArray_SetValue(int index, int value);
 };
 // @fnv 0x009aad00
 // src: COMMUNITY 0x009aad00
-void __thiscall FUN_009aad00Class::CombatWorldStateArray_SetValue(int index, int value)
+void __thiscall CombatWorldStateArray_View5::CombatWorldStateArray_SetValue(int index, int value)
 {
     ((int*)this)[index] = value;
 }
@@ -102,7 +102,7 @@ struct Weapon
 struct Stamp
 {
     float time;
-    float FUN_00435e00();
+    float CombatTimeStamp_ElapsedTime();
 };
 struct Form
 {
@@ -430,23 +430,23 @@ struct State
     Entry* GetFieldValue();
     Entry* GetActionAtIndex(unsigned int);
     bool FUN_0097fd40();
-    bool CombatState_CheckMovement_009a02a0(Pos*, int, int);
+    bool CombatState_CheckMovement_2(Pos*, int, int);
     RefType* FUN_007058c0();
     unsigned char BSFaceGenNiNode_GetApplyRotToParent();
     float BGSProjectile_GetExplosionTimer();
     void* GetEffectShader_00407820();
-    bool GetHasBufferedDetection_0097ee90();
-    bool GetHasBuffered360LineOfSight_00998980();
+    bool CombatState_GetHasBufferedDetection();
+    bool CombatState_GetHasBuffered360LineOfSight();
     bool CombatState_GetTargetSpaceDifferent();
-    unsigned char GetByteAtOffset114();
+    unsigned char ActorMover_IsStoppingMovement();
     Stamp GetValue94();
     bool IsFlagSet();
-    Weapon* FUN_0097c150(int);
+    Weapon* CombatState_GetCombatWeapon(int);
     int GetField38();
     int GetField1BC();
     int GetAt(unsigned int);
     State* CombatState_GetUsableCombatItemTimer(unsigned int);
-    bool FUN_008d7f80();
+    bool CombatTimer_Check();
     bool CombatState_CheckShouldFlee();
     int BGSExplosion_GetImpactDataSet();
 };
@@ -463,16 +463,16 @@ struct Context
 };
 struct FloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 struct IntSetting
 {
     int* Setting_Int();
 };
-extern FloatSetting originalRuntimeFloatSetting481, originalRuntimeFloatSetting413;
-extern IntSetting g_011ce0b4;
+extern FloatSetting fCombatThreatSignificantScore, originalRuntimeFloatSetting413; // src: XBOX_RETAIL_PDB 0x8301697c (old: originalRuntimeFloatSetting481)
+extern IntSetting iAICombatRestoreHealthPercentage; // src: XBOX_RETAIL_PDB 0x830179cc (old: g_011ce0b4)
 extern double DAT_0108cb08;
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 void CombatUtilities_CalculateCoverPositions(Context*, Entry*, NiPoint3*, int);
 struct WorldStateManager
 {
@@ -515,7 +515,7 @@ void WorldStateManager::CombatWorldStateArray_Update(Context* apCombatController
             CombatUtilities_CalculateCoverPositions(apCombatController, entry7, &point4, 0);
             NiPoint3 delta = point4 - *position6.FUN_006815c0();
             delta.z *= 0.10000000149011612;
-            if (static_cast<const NiPoint3&>(delta).FUN_004a7290() < 1024.0)
+            if (static_cast<const NiPoint3&>(delta).NiPoint3_SqrLength() < 1024.0)
                 q |= 1 << entry7->bit;
         }
     }
@@ -533,7 +533,7 @@ void WorldStateManager::CombatWorldStateArray_Update(Context* apCombatController
         }
     }
     if (target9 && targetPositions5.BGSWorldLocation_GetDistanceSquared(position6) < DAT_0108cb08 && !stateB->FUN_0097fd40() &&
-        stateB->CombatState_CheckMovement_009a02a0(&targetPositions5, 1, 0))
+        stateB->CombatState_CheckMovement_2(&targetPositions5, 1, 0))
         q |= 2;
     q |= 128;
     q |= 256;
@@ -557,7 +557,7 @@ void WorldStateManager::CombatWorldStateArray_Update(Context* apCombatController
             q &= ~65536u;
             break;
         default:
-            Warning_005b5e40("COMBAT: Unsupported target ref type %i in world state update", refrA->type);
+            crt_Warning("COMBAT: Unsupported target ref type %i in world state update", refrA->type);
             break;
         }
     }
@@ -567,26 +567,26 @@ void WorldStateManager::CombatWorldStateArray_Update(Context* apCombatController
         q |= 1024;
     CombatWorldStateArray_SetValue(1, q);
     CombatWorldStateArray_SetValue(2, ~q);
-    CombatWorldStateArray_SetValue(14, stateB->BGSProjectile_GetExplosionTimer() > *originalRuntimeFloatSetting481.Setting_Float_00403e20() ? 1 : 0);
+    CombatWorldStateArray_SetValue(14, stateB->BGSProjectile_GetExplosionTimer() > *fCombatThreatSignificantScore.Setting_Float_2() ? 1 : 0);
     CombatWorldStateArray_SetValue(8, (bool)(stateB->GetEffectShader_00407820() != 0));
     if (target9)
     {
-        CombatWorldStateArray_SetValue(4, stateB->GetHasBufferedDetection_0097ee90());
-        CombatWorldStateArray_SetValue(5, stateB->GetHasBuffered360LineOfSight_00998980() && !stateB->CombatState_GetTargetSpaceDifferent() ? 1 : 0);
-        CombatWorldStateArray_SetValue(6, stateB->GetByteAtOffset114());
+        CombatWorldStateArray_SetValue(4, stateB->CombatState_GetHasBufferedDetection());
+        CombatWorldStateArray_SetValue(5, stateB->CombatState_GetHasBuffered360LineOfSight() && !stateB->CombatState_GetTargetSpaceDifferent() ? 1 : 0);
+        CombatWorldStateArray_SetValue(6, stateB->ActorMover_IsStoppingMovement());
         CombatWorldStateArray_SetValue(7, stateB->CombatState_GetTargetSpaceDifferent());
-        CombatWorldStateArray_SetValue(3, stateB->GetValue94().FUN_00435e00() > *originalRuntimeFloatSetting413.Setting_Float_00403e20() ? 1 : 0);
+        CombatWorldStateArray_SetValue(3, stateB->GetValue94().CombatTimeStamp_ElapsedTime() > *originalRuntimeFloatSetting413.Setting_Float_2() ? 1 : 0);
         CombatWorldStateArray_SetValue(9, stateB->IsFlagSet());
     }
     else
         CombatWorldStateArray_SetValue(3, 1);
     Weapon* weapon0 = reinterpret_cast<Weapon*>(actor15->Actor_GetCurrentWeapon());
     int weapon4 = weapon0 ? weapon0->TESObjectWEAP_GetCombatWeaponType() : 6;
-    if (weapon0 && weapon0 != stateB->FUN_0097c150(weapon4))
+    if (weapon0 && weapon0 != stateB->CombatState_GetCombatWeapon(weapon4))
         weapon4 = 7;
     CombatWorldStateArray_SetValue(11, weapon4);
     SetItem(-65512, weapon4);
-    CombatWorldStateArray_SetValue(10, reinterpret_cast<Process*>(actor15->FUN_008d8520())->Ready() ? weapon4 : 7);
+    CombatWorldStateArray_SetValue(10, reinterpret_cast<Process*>(actor15->BSShaderNoLightingProperty_GetBaseTexture())->Ready() ? weapon4 : 7);
     CombatWorldStateArray_SetValue(12, stateB->GetField38());
     for (unsigned int first = 0; first < 5; ++first)
     {
@@ -599,13 +599,13 @@ void WorldStateManager::CombatWorldStateArray_Update(Context* apCombatController
     CombatWorldStateArray_SetValue(13, stateB->GetField1BC());
     for (unsigned int second = 0; second < 2; ++second)
     {
-        if (stateB->GetAt(second) && stateB->CombatState_GetUsableCombatItemTimer(second)->FUN_008d7f80())
+        if (stateB->GetAt(second) && stateB->CombatState_GetUsableCombatItemTimer(second)->CombatTimer_Check())
         {
             bool usable = false;
             switch (second + 17)
             {
             case 17:
-                if (actor15->GetHealthPercentage() * 100.0 < *g_011ce0b4.Setting_Int())
+                if (actor15->GetHealthPercentage() * 100.0 < *iAICombatRestoreHealthPercentage.Setting_Int())
                     usable = true;
                 break;
             case 18:

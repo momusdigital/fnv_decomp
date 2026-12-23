@@ -8,15 +8,15 @@ struct CharBuffer
     char* end;
     unsigned int capacity;
 };
-struct FUN_00cb1600_class
+struct hkErrStream_View27 // src: XBOX_RETAIL_PDB 0x82984d30 (old: FUN_00cb1600_class)
 {
-    void FUN_00cb1600(char* buf, unsigned int bufSize);
+    void hkErrStream_Constructor(char* buf, unsigned int bufSize);
 };
-struct FUN_00cc01c0_class
+struct hkOstream_View3 // src: XBOX_RETAIL_PDB 0x82997d58 (old: FUN_00cc01c0_class)
 {
-    FUN_00cc01c0_class* ProcessAndReturnValue_00cc01c0(const char* text);
-    FUN_00cc01c0_class* FUN_00cc0120(const void* value);
-    FUN_00cc01c0_class* WriteInt(int i);
+    hkOstream_View3* ProcessAndReturnValue_00cc01c0(const char* text);
+    hkOstream_View3* hkOstream_OperatorShiftLeft(const void* value);
+    hkOstream_View3* WriteInt(int i);
 };
 struct FUN_00cc00e0_class
 {
@@ -29,8 +29,8 @@ struct ErrorReporter
     virtual void vfn_08();
     virtual int Report(int severity, unsigned int category, const char* text, const char* file, int line);
 };
-extern ErrorReporter* DAT_01268360;
-// Builds a reference-count error message from object and context, reports it via DAT_01268360, and breaks if reporting returns nonzero.
+extern ErrorReporter* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
+// Builds a reference-count error message from object and context, reports it via hkSingleton_s_instance_2, and breaks if reporting returns nonzero.
 // @fnv 0x00cb1660
 // src: XBOX_RETAIL_PDB 0x00cb1660
 // pdb: hkReferenceCountError | hkError.obj | retail, string-set bridge, high
@@ -40,11 +40,11 @@ void __cdecl hkReferenceCountError(const void* o, const char* why)
 {
     CharBuffer message;
     unsigned int storage[128];
-    ((FUN_00cb1600_class*)&message)->FUN_00cb1600((char*)storage, 0x200);
+    ((hkErrStream_View27*)&message)->hkErrStream_Constructor((char*)storage, 0x200);
     int referenceCount = *(const short*)((const char*)o + 6);
-    ((FUN_00cc01c0_class*)&message)
+    ((hkOstream_View3*)&message)
         ->ProcessAndReturnValue_00cc01c0("Reference count error on object ")
-        ->FUN_00cc0120(o)
+        ->hkOstream_OperatorShiftLeft(o)
         ->ProcessAndReturnValue_00cc01c0(" with ref count of ")
         ->WriteInt(referenceCount)
         ->ProcessAndReturnValue_00cc01c0(" in ")
@@ -56,7 +56,7 @@ void __cdecl hkReferenceCountError(const void* o, const char* why)
             " * In a multithreaded environment, what is the hkReferencedObject lock mode you use (see setLockMode())?\n")
         ->ProcessAndReturnValue_00cc01c0(" * Is this a valid object?\n")
         ->ProcessAndReturnValue_00cc01c0(" * Do you have more than 32768 references? (unlikely)\n");
-    if (DAT_01268360->Report(3, 0x2c66f2d8, (char*)storage, ".\\System\\Error\\hkError.cpp", 0x21))
+    if (hkSingleton_s_instance_2->Report(3, 0x2c66f2d8, (char*)storage, ".\\System\\Error\\hkError.cpp", 0x21))
         __debugbreak();
     ((FUN_00cc00e0_class*)&message)->FUN_00cc00e0();
 }
@@ -82,7 +82,7 @@ class CB1600ReferencedObject
     void removeReference();
 };
 
-class CB1600MemoryStreamWriter : public CB1600ReferencedObject
+class hkBufferedStreamWriter_View4 : public CB1600ReferencedObject // src: XBOX_RETAIL_PDB 0x82a0c868 (old: CB1600MemoryStreamWriter)
 {
   public:
     static void* operator new(unsigned int, void* p) throw()
@@ -90,7 +90,7 @@ class CB1600MemoryStreamWriter : public CB1600ReferencedObject
         return p;
     }
 
-    CB1600MemoryStreamWriter(void* buf, int bufSize, CB1600Bool isString);
+    hkBufferedStreamWriter_View4(void* buf, int bufSize, CB1600Bool isString);
 
     int unk08;
     int unk0C;
@@ -100,32 +100,33 @@ class CB1600MemoryStreamWriter : public CB1600ReferencedObject
     int unk1C;
 };
 
-class CB1600StreamBase
+class hkOstream_View7 // src: XBOX_RETAIL_PDB 0x82998348 (old: CB1600StreamBase)
 {
   public:
-    CB1600StreamBase(void* mem);
+    hkOstream_View7(void* mem);
     virtual void unk00();
 
     int unk04;
-    CB1600MemoryStreamWriter* m_pStreamWriter;
+    hkBufferedStreamWriter_View4* m_pStreamWriter;
 };
 
-class FUN_00cb1600 : public CB1600StreamBase
+class hkErrStream_View5 : public hkOstream_View7 // src: EXE 0x010c85a0 (old: FUN_00cb1600)
 {
   public:
-    FUN_00cb1600(void* buf, int bufSize);
+    hkErrStream_View5(void* buf, int bufSize);
     virtual void unk00();
 };
 
-// Constructs a CB1600MemoryStreamWriter in place at the end of the buffer and stores it as the stream's writer, then removes its reference.
+// Constructs a hkBufferedStreamWriter_View4 in place at the end of the buffer and stores it as the stream's writer, then removes its reference.
 // @fnv 0x00cb1600
+// src: XBOX_RETAIL_PDB 0x82984d30
 // pdb: hkErrStream::hkErrStream | hkError.obj | retail, call graph, high
 // pdb params: buf, bufSize
-FUN_00cb1600::FUN_00cb1600(void* buf, int bufSize) : CB1600StreamBase(0)
+hkErrStream_View5::hkErrStream_View5(void* buf, int bufSize) : hkOstream_View7(0)
 {
-    CB1600MemoryStreamWriter* writer =
-        new (static_cast<char*>(buf) + bufSize - sizeof(CB1600MemoryStreamWriter))
-            CB1600MemoryStreamWriter(buf, bufSize - sizeof(CB1600MemoryStreamWriter), true);
+    hkBufferedStreamWriter_View4* writer =
+        new (static_cast<char*>(buf) + bufSize - sizeof(hkBufferedStreamWriter_View4))
+            hkBufferedStreamWriter_View4(buf, bufSize - sizeof(hkBufferedStreamWriter_View4), true);
     m_pStreamWriter = writer;
     writer->removeReference();
 }
@@ -175,7 +176,7 @@ struct DiagBuffer
     unsigned int m_04;
     unsigned int m_08;
     unsigned int m_buf[128];
-    void FUN_00cb1600(unsigned int* buf, unsigned int bufSize) throw();
+    void hkErrStream_Constructor(unsigned int* buf, unsigned int bufSize) throw();
     void ProcessAndReturnValue_00cc01c0(const char* s) throw();
     void FUN_00cc00e0() throw();
 };
@@ -198,9 +199,9 @@ extern const char str_010c85ac[];
 void _hkErrorMessage(const char* apMsg)
 {
     DiagBuffer buf;
-    buf.FUN_00cb1600(buf.m_buf, 0x200);
+    buf.hkErrStream_Constructor(buf.m_buf, 0x200);
     buf.ProcessAndReturnValue_00cc01c0(apMsg);
-    if (((DiagLogger*)DAT_01268360)->Report(3, 0x2636fe25, (const char*)buf.m_buf, str_010c85ac, 0x28) != 0)
+    if (((DiagLogger*)hkSingleton_s_instance_2)->Report(3, 0x2636fe25, (const char*)buf.m_buf, str_010c85ac, 0x28) != 0)
     {
         __debugbreak();
     }

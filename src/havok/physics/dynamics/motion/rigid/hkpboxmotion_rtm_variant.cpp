@@ -176,7 +176,7 @@ extern __m128 DAT_010c7200;
 struct BoxInertiaMatrix
 {
     V4 c0, c1, c2;
-    void FUN_00cd5880(const void* rot);
+    void changeBasis(const void* rot);
     float& operator()(int r, int c)
     {
         return (&c0)[c].q.m128_f32[r];
@@ -324,7 +324,7 @@ inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
-extern const char DAT_010c6dc4[];
+extern const char hkpBoxMotion_vftable[]; // src: EXE 0x010c6dc4 (old: DAT_010c6dc4)
 extern const float DAT_01012068;
 struct FUN_00c86530_Obj
 {
@@ -333,7 +333,7 @@ struct FUN_00c86530_Obj
 };
 struct S00d1e690_cls : hkpMotion
 {
-    S00d1e690_cls* FUN_00d1e690(int a1, int a2);
+    S00d1e690_cls* hkpBoxMotion_Constructor(int a1, int a2);
 };
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
 struct S00d1e750_cls : hkpMotion
@@ -347,7 +347,7 @@ extern const float DAT_0104da4c;
 extern "C" __m128 _mm_load_ss(const float* p);
 extern "C" void _mm_store_ps(float* p, __m128 a);
 
-class FUN_00d1e970_cls
+class hkpBoxMotion_View // src: XBOX_RETAIL_PDB 0x82a03390 (old: FUN_00d1e970_cls)
 {
   public:
     virtual void v00();
@@ -371,12 +371,12 @@ class FUN_00d1e970_cls
     virtual void v18();
     virtual void v19();
     virtual void v20(hkVector4& out, int arg3);
-    void hkpBoxMotion_applyForce_00d1e970(float s, const hkVector4& v, int arg3);
+    void applyForce(float s, const hkVector4& v, int arg3);
 };
 
 // @fnv 0x00d1e970
-// src: HAVOK_SRC 0x00d1e970
-void FUN_00d1e970_cls::hkpBoxMotion_applyForce_00d1e970(float s, const hkVector4& v, int arg3)
+// src: XBOX_RETAIL_PDB 0x82a03390 (was HAVOK_SRC)
+void hkpBoxMotion_View::applyForce(float s, const hkVector4& v, int arg3)
 {
     __declspec(align(16)) hkVector4 t;
     N::LocalM128 x = N::_mm_load_ss(&s);
@@ -388,7 +388,7 @@ void FUN_00d1e970_cls::hkpBoxMotion_applyForce_00d1e970(float s, const hkVector4
 
 extern "C" __m128 _mm_load_ss(const float*);
 
-struct FUN_00d1e9b0_cls
+struct hkpBoxMotion_View2 // src: XBOX_RETAIL_PDB 0x82a03420 (old: FUN_00d1e9b0_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -420,7 +420,7 @@ struct FUN_00d1e9b0_cls
 // pdb: hkpBoxMotion::applyTorque | hkpBoxMotion.obj | retail, upstream name already matches, high
 // pdb params: deltaTime, torque
 // pdb locals: impulse
-void FUN_00d1e9b0_cls::hkpBoxMotion_applyTorque(float deltaTime, float* torque)
+void hkpBoxMotion_View2::hkpBoxMotion_applyTorque(float deltaTime, float* torque)
 {
     __declspec(align(16)) float out[4];
     float* pOut = out;

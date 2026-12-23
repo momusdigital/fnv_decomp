@@ -56,7 +56,7 @@ struct ArgHolder_00de7580
     Arg_00de7580* const value;
 };
 
-struct FUN_00de7580_cls
+struct hkpStiffSpringDrawer // src: XBOX_RETAIL_PDB 0x82aecd30 (old: FUN_00de7580_cls)
 {
     __m128 unk00;
     __m128 unk10;
@@ -75,12 +75,12 @@ struct FUN_00de7580_cls
     void hkpConstraintDrawer_updateCommonParameters(Arg_00de7580* a1, hkTransform* refLocalToWorld, hkTransform* attLocalToWorld);
     void hkpConstraintDrawer_drawPivots(int a1, int a2);
     void hkpConstraintDrawer_drawBodyFrames(int id, int tag);
-    void UpdateFields_00de7580(ArgHolder_00de7580 a1, Render_00de7580* a2, int a3, int a4);
+    void hkpStiffSpringDrawer_drawConstraint(ArgHolder_00de7580 a1, Render_00de7580* a2, int a3, int a4);
 };
 
 // @fnv 0x00de7580
-// src: GUESS 0x00de7580 (confidence: low)
-void FUN_00de7580_cls::UpdateFields_00de7580(ArgHolder_00de7580 a1, Render_00de7580* a2, int a3, int a4)
+// src: XBOX_RETAIL_PDB 0x82aecd30
+void hkpStiffSpringDrawer::hkpStiffSpringDrawer_drawConstraint(ArgHolder_00de7580 a1, Render_00de7580* a2, int a3, int a4)
 {
     // Pointer storage preserves the original uninitialized temporaries without adding a /GS cookie.
     __declspec(align(16)) void* transform44Storage[sizeof(hkTransform) / sizeof(void*)];
@@ -92,8 +92,8 @@ void FUN_00de7580_cls::UpdateFields_00de7580(ArgHolder_00de7580 a1, Render_00de7
 
     unkC0.hkpPrimitiveDrawer_setDisplayHandler(a2);
     hkpConstraintDrawer_updateCommonParameters(a1.value, &v44, &v80);
-    unk50.setTransformedPos_00c7f640(v44, reinterpret_cast<const hkVector4&>(b->unk30));
-    unk40.setTransformedPos_00c7f640(v80, reinterpret_cast<const hkVector4&>(b->unk20));
+    unk50.hkVector4_setTransformedPos(v44, reinterpret_cast<const hkVector4&>(b->unk30));
+    unk40.hkVector4_setTransformedPos(v80, reinterpret_cast<const hkVector4&>(b->unk20));
     hkpConstraintDrawer_drawPivots(a3, a4);
     hkpConstraintDrawer_drawBodyFrames(a3, a4);
 

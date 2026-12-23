@@ -3,5 +3,5 @@
 #define SPECTATORPACKAGE_DECLS_H
 #include "../../../include/SpectatorPackage.h"
 void __stdcall Object_ReleaseMediaTypeData(SpectatorPackage*);
-int __stdcall Runtime_CopyMemory_009f9bb0(SpectatorPackage*, const SpectatorPackage*);
+int __stdcall CopyMediaType_2(SpectatorPackage*, const SpectatorPackage*);
 #endif

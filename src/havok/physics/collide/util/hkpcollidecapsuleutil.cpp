@@ -243,8 +243,8 @@ static __forceinline LocalM128 broadcastFloat(float f)
 
 // Computes the triangle normal scaled by p[3], builds m from the edges scaled by p[0..2] crossed with the normal (transposed), and sets m's last column from p.
 // @fnv 0x00cd6120
-// src: GUESS 0x00cd6120 (confidence: low)
-static void hkVector4_UpdateFields_00cd6120(const float* apParams, const hkVector4* apVertices, hkVector4& normal,
+// src: GUESS 0x00cd6120 (confidence: medium)
+static void calcTrianglePlaneDirections(const float* apParams, const hkVector4* apVertices, hkVector4& normal,
                                               hkMatrix4& m)
 {
     hkVector4 e1;
@@ -295,7 +295,7 @@ volatile void* g_m;
 
 void dummy_caller()
 {
-    hkVector4_UpdateFields_00cd6120((const float*)g_p, (const hkVector4*)g_v, *(hkVector4*)g_n, *(hkMatrix4*)g_m);
+    calcTrianglePlaneDirections((const float*)g_p, (const hkVector4*)g_v, *(hkVector4*)g_n, *(hkMatrix4*)g_m);
 }
 
 extern const double DAT_010c9300;
@@ -799,7 +799,7 @@ closestReady:
     return features;
 }
 
-extern const LocalM128 DAT_010ec7f0, DAT_01267e30;
+extern const LocalM128 DAT_010ec7f0, hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern const signed char DAT_010cb440[3], DAT_010cb442[3];
 
 class ContactScalar
@@ -945,7 +945,7 @@ class ContactVector
     }
     __forceinline static const ContactVector& getZero()
     {
-        return reinterpret_cast<const ContactVector&>(DAT_01267e30);
+        return reinterpret_cast<const ContactVector&>(hkVector4Zero);
     }
     __forceinline ContactScalar dot3(const ContactVector& b) const
     {

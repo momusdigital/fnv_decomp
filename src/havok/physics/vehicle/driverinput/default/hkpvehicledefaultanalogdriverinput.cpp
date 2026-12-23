@@ -158,14 +158,15 @@ struct VehicleInput
     virtual float calculateY(float timeStep, void* vehicle, VehicleStatus* status, VehicleOutput* output);
     virtual ButtonResult calculateButton(float timeStep, void* vehicle, VehicleStatus* status, VehicleOutput* output);
     virtual float calculateZ(float timeStep, void* vehicle, VehicleStatus* status, VehicleOutput* output);
-    void CalculateOutput(float deltaTime, void* vehicle, VehicleStatus* deviceStatus, VehicleOutput* filteredInputOut);
+    void hkpVehicleDefaultAnalogDriverInput_calcDriverInput(float deltaTime, void* vehicle, VehicleStatus* deviceStatus, VehicleOutput* filteredInputOut);
 };
 
 // Fills output with the results of calculateX, calculateY, calculateZ and calculateButton, and copies status->unk10 into output->autoReverse.
 // @fnv 0x00e435f0
+// src: XBOX_RETAIL_PDB 0x82b59288
 // pdb: hkpVehicleDefaultAnalogDriverInput::calcDriverInput | hkpVehicleDefaultAnalogDriverInput.obj | retail, vtable slot, high
 // pdb params: deltaTime, vehicle, deviceStatus, filteredInputOut
-void VehicleInput::CalculateOutput(float deltaTime, void* vehicle, VehicleStatus* deviceStatus, VehicleOutput* filteredInputOut)
+void VehicleInput::hkpVehicleDefaultAnalogDriverInput_calcDriverInput(float deltaTime, void* vehicle, VehicleStatus* deviceStatus, VehicleOutput* filteredInputOut)
 {
     filteredInputOut->x = calculateX(deltaTime, vehicle, deviceStatus, filteredInputOut);
     filteredInputOut->y = calculateY(deltaTime, vehicle, deviceStatus, filteredInputOut);
@@ -257,14 +258,14 @@ class hkpVehicleDriverInputAnalogStatus : public hkReferencedObject
     hkBool m_reverseButtonPressed; // src: XBOX_RETAIL_PDB +0x11 (old: m_bReverseButtonPressed)
 
     virtual ~hkpVehicleDriverInputAnalogStatus();
-    hkpVehicleDriverInputAnalogStatus* clone_00e43a60() const;
+    hkpVehicleDriverInputAnalogStatus* clone() const;
 };
 
 // Allocates a new hkpVehicleDriverInputAnalogStatus, copies the current object into it, and returns the pointer to the copy.
 // @fnv 0x00e43a60
-// src: HAVOK_LIB 0x00e43a60
+// src: XBOX_RETAIL_PDB 0x82b59600 (was HAVOK_LIB)
 // pdb: hkpVehicleDriverInputAnalogStatus::clone | hkpVehicleDefaultAnalogDriverInput.obj | retail, vtable slot, high
-hkpVehicleDriverInputAnalogStatus* hkpVehicleDriverInputAnalogStatus::clone_00e43a60() const
+hkpVehicleDriverInputAnalogStatus* hkpVehicleDriverInputAnalogStatus::clone() const
 {
     hkpVehicleDriverInputAnalogStatus* p = new hkpVehicleDriverInputAnalogStatus;
     *p = *this;

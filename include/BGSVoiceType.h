@@ -27,9 +27,9 @@ public:
     virtual bool Compare(TESForm* apCompare);
 
     bool Load(TESFile* apFile);
-    void Save_005f0140();
-    void Copy_005f02a0(TESForm* apCopy);
-    bool Compare_005f02f0(TESForm* apCompare);
+    void BGSVoiceType_Save();
+    void BGSVoiceType_Copy(TESForm* apCopy);
+    bool BGSVoiceType_Compare(TESForm* apCompare);
     void TESForm_CopyAllComponents(TESForm* form);
     bool TESForm_CompareAllComponents(TESForm* apCompare);
 

@@ -43,11 +43,11 @@ __forceinline void Vec4::set(float start, float end)
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010c63bc;
-struct FUN_00d04300
+extern int hkpBroadPhaseListener_vftable; // src: EXE 0x010c63bc (old: DAT_010c63bc)
+struct hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_View2 // src: XBOX_RETAIL_PDB 0x8295f778 (old: FUN_00d04300)
 {
     int* m_p;
-    FUN_00d04300(bool del);
+    hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_View2(bool del);
 };
 int __fastcall hkpMultiThreadedSimulation_getMultithreadConfig(int self, int, int* out);
 void __fastcall hkpMultiThreadedSimulation_setMultithreadConfig(void* this_, int, int* arg, int);
@@ -205,7 +205,7 @@ struct Owner
     int unk54;
     Reserve* reserve;
 };
-struct FUN_00d0d020
+struct hkpContinuousSimulation_View12 // src: XBOX_RETAIL_PDB 0x829ed080 (old: FUN_00d0d020)
 {
     virtual void method0();
     int unk04, unk08;
@@ -226,7 +226,7 @@ struct FUN_00d0d020
     int unk44;
     int unk48;
     int unk4C;
-    __declspec(nothrow) FUN_00d0d020(World*);
+    __declspec(nothrow) hkpContinuousSimulation_View12(World*);
 };
 struct ListenerA
 {
@@ -257,20 +257,20 @@ struct Array
     Array() : data(0), count(0), capacity(0x80000000)
     {}
 };
-struct FUN_00cf6da0
+struct hkCriticalSection_View3 // src: XBOX_RETAIL_PDB 0x829d1998 (old: FUN_00cf6da0)
 {
     int debugInfo, lockCount, recursionCount;
     void* owningThread;
     void* semaphore;
     unsigned spinCount;
-    __declspec(nothrow) FUN_00cf6da0(int);
+    __declspec(nothrow) hkCriticalSection_View3(int);
 };
-struct FUN_00c90f30
+struct hkpMultithreadConfig // src: XBOX_RETAIL_PDB 0x8295f818 (old: FUN_00c90f30)
 {
     int value;
-    __declspec(nothrow) FUN_00c90f30();
+    __declspec(nothrow) hkpMultithreadConfig();
 };
-struct FUN_00d02c80 : FUN_00d0d020
+struct hkpMultiThreadedSimulation_View : hkpContinuousSimulation_View12 // src: EXE 0x010ccbc4 (old: FUN_00d02c80)
 {
     virtual void method0();
     ListenerA a;
@@ -278,10 +278,10 @@ struct FUN_00d02c80 : FUN_00d0d020
     ListenerC c;
     bool enabled;
     Array first;
-    FUN_00cf6da0 firstLock;
+    hkCriticalSection_View3 firstLock;
     Array second;
-    FUN_00cf6da0 secondLock;
-    FUN_00c90f30 counter;
+    hkCriticalSection_View3 secondLock;
+    hkpMultithreadConfig counter;
     int unkB8, unkBC;
     int active;
     int unkC4;
@@ -299,7 +299,7 @@ struct FUN_00d02c80 : FUN_00d0d020
     int unkF4;
     int unkF8;
     int unkFC;
-    FUN_00cf6da0 queueLock;
+    hkCriticalSection_View3 queueLock;
     int unk118;
     int unk11C;
     int unk120;
@@ -310,8 +310,8 @@ struct FUN_00d02c80 : FUN_00d0d020
     int unk134;
     int unk138;
     int unk13C;
-    FUN_00cf6da0 workLock;
-    FUN_00d02c80(World*);
+    hkCriticalSection_View3 workLock;
+    hkpMultiThreadedSimulation_View(World*);
 };
 // FUN_00d01fc0  (0x00d01fc0, 89 bytes)
 //
@@ -379,7 +379,7 @@ struct PairArray
 char* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, PairArray* array, int sizeElem);
 void __cdecl hkpWorldAgentUtil_addAgent(char* collA, char* collB, char* input);
-struct FUN_00d026e0_cls
+struct hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener // src: XBOX_RETAIL_PDB 0x829df800 (old: FUN_00d026e0_cls)
 {
     int unk00;
     char* m_04;
@@ -598,7 +598,7 @@ struct ThreadState
     }
 };
 void* __cdecl hkpAgentSectorHeader_allocate(int, int);
-extern int DAT_01269210;
+extern int hkpWeldingUtility_m_sinCosTable; // src: XBOX_RETAIL_PDB 0x830ff810 (old: DAT_01269210)
 struct Processor;
 struct __declspec(align(16)) ProcessingContext
 {
@@ -758,7 +758,7 @@ struct EntityQ
     SimulationIslandQ* m_pSimulationIsland;
     int unkd0;
     int m_d4;
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 struct SimulationIslandQ
 {
@@ -861,7 +861,7 @@ struct Logger
     virtual void unused2();
     virtual void Log(int level, unsigned int code, void* text, const char* file, int line);
 };
-extern Logger* DAT_01268360;
+extern Logger* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 struct MessageBuilder
 {
     char* buffer;
@@ -946,7 +946,7 @@ struct EventMeta
     char* begin10;
     char* begin14;
 };
-struct FUN_00d02e70_cls
+struct hkpMultiThreadedSimulation_View3 // src: XBOX_RETAIL_PDB 0x829e02b8 (old: FUN_00d02e70_cls)
 {
     int unk00;
     int unk04;
@@ -1027,7 +1027,7 @@ template <class T, class L> inline void sortPairs(T* data, int count, L less)
     }
 }
 void __cdecl sortPairList(PairList<TypedPair>& pairs);
-extern int DAT_01269200;
+extern int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 __declspec(selectany) extern const float DAT_0104da48 = 3.402820018375656e+38f;
 struct ProfileNamedRecord : TraceRecord
 {
@@ -2056,8 +2056,8 @@ struct StepWorld
 
     void IncrementCounter();
     void nullsub_6();
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
     void hkpWorld_unlock();
     int hkpWorld_getMemoryWatchDog();
 };
@@ -4327,8 +4327,8 @@ struct SubObj
     {
         return m_78;
     }
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
 };
 struct ElemSub
 {
@@ -4661,7 +4661,7 @@ struct Elem
     unsigned char unkE9_61;
     unsigned char unkE9_62;
     float m_14c;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct ParamObj
 {
@@ -4736,7 +4736,7 @@ extern "C"
 }
 extern "C" void _ReadWriteBarrier();
 extern "C" void __debugbreak();
-extern int DAT_01269210;
+extern int hkpWeldingUtility_m_sinCosTable; // src: XBOX_RETAIL_PDB 0x830ff810 (old: DAT_01269210)
 extern char DAT_010ccbb0, DAT_010cc5bc, DAT_010cc5b0, DAT_01076f38;
 namespace StepBeginDetail {
 struct Ring
@@ -5188,15 +5188,15 @@ struct Obj
         if (--m_94 == 0 && m_9c == 0)
         {
             if (m_8c)
-                FUN_00c91120();
+                hkpWorld_internal_executePendingOperations();
             if (m_a4 == 1 && m_90)
-                UpdateFields_00c91140();
+                hkpWorld_internal_executePendingBodyOperations();
         }
     }
     void* hkpWorld_getMemoryWatchDog();
     void ComputeMemoryUsage(MemoryInfo* out);
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
     void nullsub_6();
 };
 struct Simulation
@@ -5325,7 +5325,7 @@ int Simulation::hkpMultiThreadedSimulation_stepBeginSt(ArgCls* jobQueue, float p
     edi->m_10.hkpConstraintQueryIn_set(&world->m_1e0, &world->m_1d0, world->m_1b8);
     edi->m_110 = this;
     edi->m_118 = m_0c->m_78->m_08;
-    edi->m_11c = &DAT_01269210;
+    edi->m_11c = &hkpWeldingUtility_m_sinCosTable;
     edi->m_00 = m_0c;
     world = m_0c;
     int count = world->m_2c;

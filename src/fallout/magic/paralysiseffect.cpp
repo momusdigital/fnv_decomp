@@ -6,18 +6,18 @@
 #include "../../../include/ValueModifierEffect.h"
 
 // @fnv 0x008264b0
-// src: XBOX_PDB 0x008264b0
+// src: XBOX_RETAIL_PDB 0x825da878 (was XBOX_PDB)
 // pdb: ParalysisEffect::Finish | ParalysisEffect.obj | debug, vtable slot, medium
-void ParalysisEffect::Finish_008264b0()
+void ParalysisEffect::ParalysisEffect_Finish()
 {
     ValueModifierEffect::ApplyEffect();
 }
 
 // @fnv 0x00826550
-// src: XBOX_PDB 0x00826550
+// src: XBOX_RETAIL_PDB 0x825da880 (was XBOX_PDB)
 // pdb: ParalysisEffect::FinishInitLoadGame | ParalysisEffect.obj | debug, vtable slot, medium
 // pdb params: apActor
-void ParalysisEffect::FinishInitLoadGame_00826550(Actor* apActor)
+void ParalysisEffect::FinishInitLoadGame(Actor* apActor)
 {
     ValueModifierEffect::ValueModifierEffect_FinishInitLoadGame(apActor);
 }
@@ -194,9 +194,10 @@ void ParalysisEffect::UpdateParalysisEffect(float afSecondsElapsed)
 
 // Allocates and constructs a ParalysisEffect from the caster, item and effect pointers, returning the new object.
 // @fnv 0x008264d0
+// src: XBOX_RETAIL_PDB 0x825da918
 // pdb: ParalysisEffect::Instantiate | ParalysisEffect.obj | debug, object-file gap fill, medium
 // pdb params: apCaster, apSpell, apEffect
-ParalysisEffect* __cdecl CreateParalysisEffectFactoryObject(void* caster, void* item, void* effect)
+ParalysisEffect* __cdecl ParalysisEffect_Instantiate(void* caster, void* item, void* effect)
 {
     return new ParalysisEffect(caster, item, effect);
 }
@@ -389,19 +390,19 @@ struct ParalysisEffectSubject
 
 struct ParalysisSourceHolder
 {
-    ParalysisEffectSubject* FUN_00822b40();
+    ParalysisEffectSubject* MagicTarget_GetTargetAsActor();
 };
 
-// Gets the paralysis subject via FUN_0059bb30/FUN_00822b40, calls FUN_00934250 on it, reads IsSubjectActive, then calls FUN_0082c000.
+// Gets the paralysis subject via FUN_0059bb30/MagicTarget_GetTargetAsActor, calls FUN_00934250 on it, reads IsSubjectActive, then calls FUN_0082c000.
 // @fnv 0x008263c0
-// src: XBOX_PDB 0x008263c0
+// src: XBOX_RETAIL_PDB 0x825da798 (was XBOX_PDB)
 // pdb: ParalysisEffect::Start | ParalysisEffect.obj | retail, vtable slot, high
 // pdb locals: ptargetActor, bwasParalyzed
-void ParalysisEffect::Start_008263c0()
+void ParalysisEffect::ParalysisEffect_Start()
 {
     bool active;
     {
-        ParalysisEffectSubject* subject = (this->FUN_0059bb30() != 0) ? ((ParalysisSourceHolder*)this->FUN_0059bb30())->FUN_00822b40() : 0;
+        ParalysisEffectSubject* subject = (this->FUN_0059bb30() != 0) ? ((ParalysisSourceHolder*)this->FUN_0059bb30())->MagicTarget_GetTargetAsActor() : 0;
         if (subject == 0)
         {
         }
@@ -418,11 +419,11 @@ void __cdecl ApplyHavokOperation(NiAVObject*, int, int);
 
 // Calls FUN_004534f0 with actor, then calls FUN_00c8f210 with 0 and 1 if actor->Get3DSimple() is non-null.
 // @fnv 0x00826570
-// src: XBOX_PDB 0x00826570
+// src: XBOX_RETAIL_PDB 0x825da980 (was XBOX_PDB)
 // pdb: ParalysisEffect::Revert | ParalysisEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: pobj3D
-void ParalysisEffect::Revert_00826570(TESObjectREFR* apActor)
+void ParalysisEffect::ParalysisEffect_Revert(TESObjectREFR* apActor)
 {
     NiAVObject* object;
     ActiveEffect::Revert((Actor*)apActor);

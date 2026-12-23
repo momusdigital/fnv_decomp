@@ -13,7 +13,7 @@ public:
     signed char TESCombatStyle_GetPowerAttackF();
     signed char GetByteAtOffset9A();
     signed char GetByteAtOffset9B();
-    signed char FUN_009e8670();
+    signed char PathingRequest_GetSoftGoalRadius();
 };
 #include "../../../../include/BGSLoadFormBuffer.h"
 #include "../../../../include/TimeoutTimer.h"
@@ -94,12 +94,12 @@ class LocalPoint3Ext
     AimVector SubtractIntoVector(const AimVector& point) const;
     LocalPoint3Ext SubtractIntoVector(const NiPoint3& point) const;
     NiPoint3* SubtractIntoVector(NiPoint3* output, const NiPoint3& point) const;
-    AimVector FUN_00439e90(const AimVector& point) const;
-    bool FUN_00439090(const AimVector& point) const;
+    AimVector NiPoint3_OperatorAdd(const AimVector& point) const;
+    bool NiPoint3_OperatorNotEquals(const AimVector& point) const;
     float FUN_00457990() const;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     void FUN_006815c0();
-    float FUN_004a7290() const;
+    float NiPoint3_SqrLength() const;
     float FUN_00457910();
     LocalPoint3Ext& ComputeValue_0063c8a0(const NiPoint3& point);
     NiPoint3 GetNegatedVector() const;
@@ -111,7 +111,7 @@ class LocalPoint3Ext
 // Nonvirtual melee calls not yet declared by the shared Actor header.
 struct ActorMeleeCalls : Actor
 {
-    void FUN_008b3a50();
+    void Actor_ClearForcedMoveMode();
     bool TryAttack(int);
     bool Actor_GetCurrentPathfindingGoal(void*);
     bool Actor_IsAttacking();
@@ -126,14 +126,14 @@ bool TimeoutTimer::CheckTimer() const
     return Actor::GetActorScale() - fStartTime > fTargetTime;
 }
 
-char __fastcall GetByteAtOffset70(char*);
+char __fastcall CombatState_GetHasTargetLineOfSight(char*);
 
 // @fnv 0x0097f2d0
 // src: XBOX_PDB 0x0097f2d0
 // pdb: CombatController::HasLineOfSight | CombatController.obj | debug, upstream name already matches, high
 char __fastcall CombatController_HasLineOfSight(char* this_)
 {
-    return GetByteAtOffset70(*(char**)(this_ + 0x9c));
+    return CombatState_GetHasTargetLineOfSight(*(char**)(this_ + 0x9c));
 }
 
 struct FUN_009cef70_shell
@@ -160,18 +160,19 @@ float __thiscall FUN_009cef90_shell::CombatController_GetPowerAttackHitTime_009c
     return *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x110 + index * 4);
 }
 
-struct FUN_009cf400_shell
+struct TESCombatStyle_View4 // src: XBOX_DEBUG_PDB 0x82da63e0 (old: FUN_009cf400_shell)
 {
-    unsigned char __thiscall GetByteAtOffsetAD();
+    unsigned char __thiscall TESCombatStyle_GetRushingAttackPercentChance();
 };
 
 // @fnv 0x009cf400
-unsigned char __thiscall FUN_009cf400_shell::GetByteAtOffsetAD()
+// src: XBOX_DEBUG_PDB 0x82da63e0
+unsigned char __thiscall TESCombatStyle_View4::TESCombatStyle_GetRushingAttackPercentChance()
 {
     return ((unsigned char*)this)[0xad];
 }
 
-struct FUN_009cf6d0_shell
+struct CombatProcedureAttackMelee_View18 // src: XBOX_DEBUG_PDB 0x82da67f0 (old: FUN_009cf6d0_shell)
 {
     void __thiscall CombatProcedureAttackMelee_SetCombatState(int arg);
 };
@@ -179,25 +180,25 @@ struct FUN_009cf6d0_shell
 // Stores the previous value at offset 0x14 into offset 0x18, then writes arg into offset 0x14.
 // @fnv 0x009cf6d0
 // src: XBOX_PDB 0x009cf6d0
-void __thiscall FUN_009cf6d0_shell::CombatProcedureAttackMelee_SetCombatState(int arg)
+void __thiscall CombatProcedureAttackMelee_View18::CombatProcedureAttackMelee_SetCombatState(int arg)
 {
     *(int*)((char*)this + 0x18) = *(int*)((char*)this + 0x14);
     *(int*)((char*)this + 0x14) = arg;
 }
 
-struct FUN_009cfc40_shell
+struct CombatMovementRestrictions_View3 // src: XBOX_DEBUG_PDB 0x82da6f00 (old: FUN_009cfc40_shell)
 {
     void __thiscall CombatMovementRestrictions_SetReset(int);
 };
 
 // @fnv 0x009cfc40
 // src: XBOX_PDB 0x009cfc40
-void __thiscall FUN_009cfc40_shell::CombatMovementRestrictions_SetReset(int)
+void __thiscall CombatMovementRestrictions_View3::CombatMovementRestrictions_SetReset(int)
 {
     ((unsigned char*)this)[0] = 1;
 }
 
-extern Setting originalRuntimeFloatSetting592;
+extern Setting fBlockScoreNoShieldMult; // src: XBOX_RETAIL_PDB 0x8301712c (old: originalRuntimeFloatSetting592)
 extern double g_d100;
 struct Obj
 {
@@ -220,7 +221,7 @@ float CombatFormulas_ChooseBlock(Obj* apCombatStyle, int aiSkill, int aiLuck, bo
     fResult = apCombatStyle->InterfaceManager_IsDebugTextVisible() + apCombatStyle->GetE0() + apCombatStyle->GetFieldDC() * fPercentScale;
     fResult = fResult * (abTargetAttacking ? apCombatStyle->GetFieldE4Float() : apCombatStyle->GetFieldE8Float());
     return abHasShield ? fResult
-                          : fResult * *originalRuntimeFloatSetting592.Float() * (abTargetAttacking ? 1.0f : 0.25f);
+                          : fResult * *fBlockScoreNoShieldMult.Float() * (abTargetAttacking ? 1.0f : 0.25f);
 }
 
 // @fnv 0x009cc220
@@ -228,7 +229,7 @@ float CombatFormulas_ChooseBlock(Obj* apCombatStyle, int aiSkill, int aiLuck, bo
 CombatProcedureAttackMelee::~CombatProcedureAttackMelee()
 {}
 
-struct FUN_009cc4d0_shell : CombatProcedure
+struct CombatProcedureAttackMelee_View10 : CombatProcedure // src: XBOX_RETAIL_PDB 0x8273afb8 (old: FUN_009cc4d0_shell)
 {
     Actor* CombatProcedure_GetAttacker();
     void RunCombatProcedure();
@@ -237,15 +238,15 @@ struct FUN_009cc4d0_shell : CombatProcedure
 // @fnv 0x009cc4d0
 // pdb: CombatProcedureAttackMelee::Shutdown | CombatProcedureAttackMelee.obj | retail, vtable slot, high
 // pdb locals: pattacker
-void FUN_009cc4d0_shell::RunCombatProcedure()
+void CombatProcedureAttackMelee_View10::RunCombatProcedure()
 {
     Actor* pattacker = CombatProcedure_GetAttacker();
     RunProcedure();
-    pattacker->StopMoving_008b3ab0();
+    pattacker->Actor_StopMoving();
     pattacker->Actor_SetBlock(false);
 }
 
-struct FUN_009cce70_shell : AnimIdle
+struct CombatProcedureAttackMelee_View11 : AnimIdle // src: XBOX_RETAIL_PDB 0x8273b8a0 (old: FUN_009cce70_shell)
 {
     Actor* CombatProcedure_GetAttacker();
     void CombatProcedureAttackMelee_StartAttack(int aeAttack, int abSwitchAttack);
@@ -255,7 +256,7 @@ struct FUN_009cce70_shell : AnimIdle
 // pdb: CombatProcedureAttackMelee::StartAttack | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
 // pdb params: aeAttack, abSwitchAttack
 // pdb locals: bstarted, pattacker
-void FUN_009cce70_shell::CombatProcedureAttackMelee_StartAttack(int aeAttack, int abSwitchAttack)
+void CombatProcedureAttackMelee_View11::CombatProcedureAttackMelee_StartAttack(int aeAttack, int abSwitchAttack)
 {
     if (aeAttack == 0xff || !GetSection())
         return;
@@ -263,13 +264,13 @@ void FUN_009cce70_shell::CombatProcedureAttackMelee_StartAttack(int aeAttack, in
     bool queued = ((ActorMeleeCalls*)pattacker)->TryAttack(aeAttack);
     if (queued)
     {
-        ((FUN_009cf6d0_shell*)this)->CombatProcedureAttackMelee_SetCombatState(0);
+        ((CombatProcedureAttackMelee_View18*)this)->CombatProcedureAttackMelee_SetCombatState(0);
         ((int*)this)[7] = aeAttack;
     }
 }
 
 namespace fnv_009cd3d0 {
-struct FUN_009cd3d0_shell : AnimIdle
+struct CombatProcedureAttackMelee_View16 : AnimIdle // src: XBOX_DEBUG_PDB 0x82da3d08 (old: FUN_009cd3d0_shell)
 {
     void CombatProcedureAttackMelee_HandleHold();
 };
@@ -277,16 +278,16 @@ struct FUN_009cd3d0_shell : AnimIdle
 // @fnv 0x009cd3d0
 // src: COMMUNITY 0x009cd3d0
 // pdb: CombatProcedureAttackMelee::HandleHold | CombatProcedureAttackMelee.obj | debug, upstream name already matches, high
-void FUN_009cd3d0_shell::CombatProcedureAttackMelee_HandleHold()
+void CombatProcedureAttackMelee_View16::CombatProcedureAttackMelee_HandleHold()
 {
     if (GetSection() != 2)
         return;
     if (((TimeoutTimer*)((char*)this + 0x20))->CheckTimer())
-        ((FUN_009cf6d0_shell*)this)->CombatProcedureAttackMelee_SetCombatState(3);
+        ((CombatProcedureAttackMelee_View18*)this)->CombatProcedureAttackMelee_SetCombatState(3);
 }
 }  // namespace fnv_009cd3d0
 
-struct FUN_009cd410_shell
+struct CombatProcedureAttackMelee_View12 // src: XBOX_RETAIL_PDB 0x8273d418 (old: FUN_009cd410_shell)
 {
     void SetMode(int);
     void CombatProcedureAttackMelee_StartEngage();
@@ -294,28 +295,28 @@ struct FUN_009cd410_shell
 // @fnv 0x009cd410
 // src: XBOX_PDB 0x009cd410
 // pdb: CombatProcedureAttackMelee::StartEngage | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
-void FUN_009cd410_shell::CombatProcedureAttackMelee_StartEngage()
+void CombatProcedureAttackMelee_View12::CombatProcedureAttackMelee_StartEngage()
 {
     SetMode(0);
 }
 
-struct FUN_009cdde0_shell
+struct CombatMovementRestrictions_View2 // src: XBOX_DEBUG_PDB 0x82da4900 (old: FUN_009cdde0_shell)
 {
     bool HasNoFlag(unsigned short mask);
 };
 // Returns true when the 16-bit flags at offset 8 do not contain any bit of mask.
 // @fnv 0x009cdde0
-bool FUN_009cdde0_shell::HasNoFlag(unsigned short mask)
+bool CombatMovementRestrictions_View2::HasNoFlag(unsigned short mask)
 {
     return !(*(unsigned short*)((char*)this + 8) & mask) != 0;
 }
 
 extern double DAT_01011588;
-struct FUN_009cde10_shell
+struct CombatProcedureAttackMelee_View2 // src: XBOX_RETAIL_PDB 0x8273d418 (old: FUN_009cde10_shell)
 {
     int GetAudioBackendData();
     int GetSection();
-    ActorMeleeCalls* GetTarget_00996e00();
+    ActorMeleeCalls* CombatProcedure_GetTarget();
     void CombatProcedureAttackMelee_StartEngage();
     void EvaluateReaction();
     float CombatProcedureAttackMelee_GetCurrentAttackReach();
@@ -328,12 +329,12 @@ struct FUN_009cde10_shell
 // src: XBOX_PDB 0x009cde10
 // pdb: CombatProcedureAttackMelee::HandleIdle | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
 // pdb locals: ptarget, freach, fdistance
-void FUN_009cde10_shell::CombatProcedureAttackMelee_HandleIdle()
+void CombatProcedureAttackMelee_View2::CombatProcedureAttackMelee_HandleIdle()
 {
     ActorMeleeCalls* ptarget;
     if (GetAudioBackendData() != 1)
         return;
-    ptarget = GetTarget_00996e00();
+    ptarget = CombatProcedure_GetTarget();
     if (((TimeoutTimer*)((char*)this + 0x28))->CheckTimer())
     {
         CombatProcedureAttackMelee_StartEngage();
@@ -355,40 +356,40 @@ void FUN_009cde10_shell::CombatProcedureAttackMelee_HandleIdle()
     {
         if (GetSection() == 2)
         {
-            ((FUN_009cf6d0_shell*)this)->CombatProcedureAttackMelee_SetCombatState(3);
+            ((CombatProcedureAttackMelee_View18*)this)->CombatProcedureAttackMelee_SetCombatState(3);
             UpdateState();
         }
         EvaluateReaction();
     }
 }
 
-struct FUN_008d7f40_shell
+struct CombatTimer_View4 // src: XBOX_DEBUG_PDB 0x82c52c40 (old: FUN_008d7f40_shell)
 {
-    void FUN_008d7f40(float);
+    void CombatTimer_Reset(float);
 };
-struct FUN_009ce190_shell
+struct CombatProcedureAttackMelee_View6 // src: XBOX_RETAIL_PDB 0x8273d8e0 (old: FUN_009ce190_shell)
 {
-    void SetMoveMode_00996e20(int);
+    void CombatProcedure_SetMoveMode(int);
     void CombatProcedureAttackMelee_HandleAdvance();
     void SetMode(int);
     void CombatProcedureAttackMelee_StartAdvance();
 };
-// Calls SetMode(4), FUN_00996e20(3), FUN_008d7f40(3.0f) on the object at offset 0x28, then UpdateMeleeCombat.
+// Calls SetMode(4), FUN_00996e20(3), CombatTimer_Reset(3.0f) on the object at offset 0x28, then UpdateMeleeCombat.
 // @fnv 0x009ce190
 // src: XBOX_PDB 0x009ce190
 // pdb: CombatProcedureAttackMelee::StartAdvance | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
-void FUN_009ce190_shell::CombatProcedureAttackMelee_StartAdvance()
+void CombatProcedureAttackMelee_View6::CombatProcedureAttackMelee_StartAdvance()
 {
     SetMode(4);
-    SetMoveMode_00996e20(3);
-    ((FUN_008d7f40_shell*)((char*)this + 0x28))->FUN_008d7f40(3.0f);
+    CombatProcedure_SetMoveMode(3);
+    ((CombatTimer_View4*)((char*)this + 0x28))->CombatTimer_Reset(3.0f);
     CombatProcedureAttackMelee_HandleAdvance();
 }
 
 extern double _gModifierZero;
 int __fastcall GetCurrentWeapon(int);
 float __cdecl CombatUtilities_GetWeaponReach(Actor*, int);
-struct FUN_009ce560_shell
+struct CombatProcedureAttackMelee_View13 // src: XBOX_RETAIL_PDB 0x8273b010 (old: FUN_009ce560_shell)
 {
     Actor* CombatProcedure_GetAttacker();
     float CombatProcedureAttackMelee_GetCurrentAttackReach();
@@ -398,7 +399,7 @@ struct FUN_009ce560_shell
 // src: XBOX_PDB 0x009ce560
 // pdb: CombatProcedureAttackMelee::GetCurrentAttackReach | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
 // pdb locals: pattacker
-float FUN_009ce560_shell::CombatProcedureAttackMelee_GetCurrentAttackReach()
+float CombatProcedureAttackMelee_View13::CombatProcedureAttackMelee_GetCurrentAttackReach()
 {
     Actor* pattacker = CombatProcedure_GetAttacker();
     if (((float*)this)[0x16] < _gModifierZero)
@@ -422,7 +423,7 @@ struct Date
 {
     ~Date();
 };
-struct FUN_009cf660_shell
+struct CombatProcedureAttackMelee_View7 // src: XBOX_RETAIL_PDB 0x8273c210 (old: FUN_009cf660_shell)
 {
     unsigned char IsTargetOutOfRange();
     void CombatProcedureAttackMelee_CheckResetMovementRestrictions();
@@ -431,7 +432,7 @@ struct FUN_009cf660_shell
 // @fnv 0x009cf660
 // pdb: CombatProcedureAttackMelee::SetManeuverState | CombatProcedureAttackMelee.obj | debug, call graph, medium
 // pdb params: aeManeuverState
-void FUN_009cf660_shell::SetMode(int mode)
+void CombatProcedureAttackMelee_View7::SetMode(int mode)
 {
     if (((int*)this)[4] != mode)
     {
@@ -445,11 +446,11 @@ void FUN_009cf660_shell::SetMode(int mode)
 }
 
 namespace fnv_009cfbd0 {
-struct FUN_009cdde0_shell
+struct CombatMovementRestrictions_View2 // src: XBOX_DEBUG_PDB 0x82da4900 (old: FUN_009cdde0_shell)
 {
     char HasNoFlag(unsigned short mask);
 };
-struct FUN_009cfbd0_shell
+struct CombatProcedureAttackMelee_View19 // src: XBOX_DEBUG_PDB 0x82da6e68 (old: FUN_009cfbd0_shell)
 {
     char CombatProcedureAttackMelee_CheckDodge(unsigned short asMoveDirection);
 };
@@ -459,15 +460,15 @@ struct FUN_009cfbd0_shell
 // pdb: CombatProcedureAttackMelee::CheckDodge | CombatProcedureAttackMelee.obj | debug, upstream name already matches, high
 // pdb params: asMoveDirection
 // pdb locals: bsafe
-char FUN_009cfbd0_shell::CombatProcedureAttackMelee_CheckDodge(unsigned short asMoveDirection)
+char CombatProcedureAttackMelee_View19::CombatProcedureAttackMelee_CheckDodge(unsigned short asMoveDirection)
 {
     char result = 1;
-    result = ((FUN_009cdde0_shell*)((char*)this + 0x64))->HasNoFlag(asMoveDirection);
+    result = ((CombatMovementRestrictions_View2*)((char*)this + 0x64))->HasNoFlag(asMoveDirection);
     return result;
 }
 }  // namespace fnv_009cfbd0
 
-struct FUN_009cfc00_shell
+struct CombatProcedureAttackMelee_View14 // src: XBOX_DEBUG_PDB 0x82da6eb0 (old: FUN_009cfc00_shell)
 {
     Actor* CombatProcedure_GetAttacker();
     void CombatProcedureAttackMelee_CheckResetMovementRestrictions();
@@ -477,58 +478,58 @@ struct FUN_009cfc00_shell
 // src: XBOX_PDB 0x009cfc00
 // pdb: CombatProcedureAttackMelee::CheckResetMovementRestrictions | CombatProcedureAttackMelee.obj | debug, upstream name already matches, high
 // pdb locals: pattacker
-void FUN_009cfc00_shell::CombatProcedureAttackMelee_CheckResetMovementRestrictions()
+void CombatProcedureAttackMelee_View14::CombatProcedureAttackMelee_CheckResetMovementRestrictions()
 {
     Actor* pattacker = CombatProcedure_GetAttacker();
     if (!pattacker->IsPathing())
-        ((FUN_009cfc40_shell*)((char*)this + 0x64))->CombatMovementRestrictions_SetReset(1);
+        ((CombatMovementRestrictions_View3*)((char*)this + 0x64))->CombatMovementRestrictions_SetReset(1);
 }
 
 namespace fnv_009cfc60 {
-struct FUN_009cfc60_shell
+struct CombatProcedureAttackMelee_View8 // src: XBOX_RETAIL_PDB 0x8273c6b8 (old: FUN_009cfc60_shell)
 {
     Actor* CombatProcedure_GetAttacker();
     void StopIfSpeakerOutOfRange();
     void CombatProcedureAttackMelee_StopMoving();
 };
-// Gets an Actor via FUN_00996de0, calls FUN_008b3a50 and FUN_008b3ab0 on it, then calls StopIfSpeakerOutOfRange.
+// Gets an Actor via FUN_00996de0, calls Actor_ClearForcedMoveMode and FUN_008b3ab0 on it, then calls StopIfSpeakerOutOfRange.
 // @fnv 0x009cfc60
 // src: XBOX_PDB 0x009cfc60
 // pdb: CombatProcedureAttackMelee::StopMoving | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
 // pdb locals: pattacker
-void FUN_009cfc60_shell::CombatProcedureAttackMelee_StopMoving()
+void CombatProcedureAttackMelee_View8::CombatProcedureAttackMelee_StopMoving()
 {
     Actor* pattacker = CombatProcedure_GetAttacker();
-    ((ActorMeleeCalls*)pattacker)->FUN_008b3a50();
-    pattacker->StopMoving_008b3ab0();
+    ((ActorMeleeCalls*)pattacker)->Actor_ClearForcedMoveMode();
+    pattacker->Actor_StopMoving();
     StopIfSpeakerOutOfRange();
 }
 }  // namespace fnv_009cfc60
 
 extern double _gModifierZero;
 float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Actor*, Actor*, int);
-struct FUN_009cfd20_shell
+struct CombatProcedureAttackMelee_View9 // src: XBOX_RETAIL_PDB 0x8273b2a8 (old: FUN_009cfd20_shell)
 {
     Actor* CombatProcedure_GetAttacker();
-    Actor* GetTarget_00996e00();
+    Actor* CombatProcedure_GetTarget();
     float GetModifierValue();
 };
 // @fnv 0x009cfd20
 // pdb: CombatProcedureAttackMelee::GetFacingTargetDistance | CombatProcedureAttackMelee.obj | retail, call graph, high
-float FUN_009cfd20_shell::GetModifierValue()
+float CombatProcedureAttackMelee_View9::GetModifierValue()
 {
     if (((float*)this)[0x17] < _gModifierZero)
-        ((float*)this)[0x17] = CombatUtilities_GetDistanceBetweenFacingActors(CombatProcedure_GetAttacker(), GetTarget_00996e00(), 0);
+        ((float*)this)[0x17] = CombatUtilities_GetDistanceBetweenFacingActors(CombatProcedure_GetAttacker(), CombatProcedure_GetTarget(), 0);
     return ((float*)this)[0x17];
 }
 
 extern NiPoint3 _NiPoint3_ZERO;
-struct FUN_00906f60
+struct CombatTimer_View5 // src: XBOX_DEBUG_PDB 0x82c8e430 (confidence: medium) (old: FUN_00906f60)
 {
-    FUN_00906f60();
+    CombatTimer_View5();
     char d[16];
 };
-struct FUN_009cff10_shell
+struct CombatMovementRestrictions_View4 // src: XBOX_DEBUG_PDB 0x82da72e8 (old: FUN_009cff10_shell)
 {
     bool a;
     bool b;
@@ -539,13 +540,13 @@ struct FUN_009cff10_shell
     bool g;
     bool h;
     NiPoint3 v;
-    FUN_00906f60 m;
-    FUN_009cff10_shell* Reset();
+    CombatTimer_View5 m;
+    CombatMovementRestrictions_View4* Reset();
 };
 // Resets all flags, clears c and d, sets v to _NiPoint3_ZERO, constructs m, and returns this.
 // @fnv 0x009cff10
 // pdb: CombatMovementRestrictions::CombatMovementRestrictions | CombatProcedureAttackMelee.obj | debug, object-file run extension, low
-FUN_009cff10_shell* FUN_009cff10_shell::Reset()
+CombatMovementRestrictions_View4* CombatMovementRestrictions_View4::Reset()
 {
     a = false;
     b = false;
@@ -557,24 +558,24 @@ FUN_009cff10_shell* FUN_009cff10_shell::Reset()
     h = false;
     // Preserve the original trivial vector copy through the shared POD point type.
     *(NiPoint3*)&v = *(const NiPoint3*)&_NiPoint3_ZERO;
-    m.FUN_00906f60::FUN_00906f60();
+    m.CombatTimer_View5::CombatTimer_View5();
     return this;
 }
 
-struct FUN_009d0530_shell
+struct CombatMovementRestrictions_View5 // src: XBOX_DEBUG_PDB 0x82da79e8 (old: FUN_009d0530_shell)
 {
     void UpdateFlags(unsigned short mask, bool clear);
 };
 // Sets or clears the bits of mask in the 16-bit flags word at offset 8 of this object, depending on clear.
 // @fnv 0x009d0530
-void FUN_009d0530_shell::UpdateFlags(unsigned short mask, bool clear)
+void CombatMovementRestrictions_View5::UpdateFlags(unsigned short mask, bool clear)
 {
     clear ? ((unsigned short*)this)[4] &= ~mask : ((unsigned short*)this)[4] |= mask;
 }
 
 namespace fnv_009d0590 {
 
-struct FUN_009d0590_shell
+struct CombatMovementRestrictions_View6 // src: XBOX_DEBUG_PDB 0x82da7a80 (old: FUN_009d0590_shell)
 {
     bool CombatMovementRestrictions_IsLocationSafe(TESObjectREFR* apAttacker, const NiPoint3* aLocation);
 };
@@ -583,7 +584,7 @@ struct FUN_009d0590_shell
 // pdb: CombatMovementRestrictions::IsLocationSafe | CombatProcedureAttackMelee.obj | debug, upstream name already matches, high
 // pdb params: apAttacker, aLocation
 // pdb locals: pathingLocation1
-bool FUN_009d0590_shell::CombatMovementRestrictions_IsLocationSafe(TESObjectREFR* apAttacker, const NiPoint3* aLocation)
+bool CombatMovementRestrictions_View6::CombatMovementRestrictions_IsLocationSafe(TESObjectREFR* apAttacker, const NiPoint3* aLocation)
 {
     PathingLocation loc(apAttacker);
     return Pathing::FindPathingLocation(loc, *aLocation, 0, static_cast<void*>(0));
@@ -595,39 +596,39 @@ struct TESAmmoInitCalls
 {
     unsigned int GetFieldBC();
 };
-extern Setting g_011cee60;
-struct FUN_008d7f40_shell
+extern Setting fMeleeMovementRestrictionsUpdateTime; // src: XBOX_RETAIL_PDB 0x830164d8 (old: g_011cee60)
+struct CombatTimer_View4 // src: XBOX_DEBUG_PDB 0x82c52c40 (old: FUN_008d7f40_shell)
 {
-    void __thiscall FUN_008d7f40(float);
+    void __thiscall CombatTimer_Reset(float);
 };
-struct FUN_009d0610_shell
+struct CombatMovementRestrictions // src: XBOX_RETAIL_PDB 0x8273c708 (old: FUN_009d0610_shell)
 {
     bool active;
     unsigned int elapsed;
-    unsigned int __thiscall UpdateDirection(unsigned int, unsigned int);
+    unsigned int __thiscall CombatMovementRestrictions_CheckMovementRestrictions(unsigned int, unsigned int);
     void CombatMovementRestrictions_Update(TESAmmoInitCalls* apCombatController);
 };
 // @fnv 0x009d0610
 // src: XBOX_PDB 0x009d0610
 // pdb: CombatMovementRestrictions::Update | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
 // pdb params: apCombatController
-void FUN_009d0610_shell::CombatMovementRestrictions_Update(TESAmmoInitCalls* apCombatController)
+void CombatMovementRestrictions::CombatMovementRestrictions_Update(TESAmmoInitCalls* apCombatController)
 {
     if (((TimeoutTimer*)((char*)this + 0x1c))->CheckTimer() || elapsed > 0)
-        elapsed = UpdateDirection(apCombatController->GetFieldBC(), elapsed) + elapsed;
+        elapsed = CombatMovementRestrictions_CheckMovementRestrictions(apCombatController->GetFieldBC(), elapsed) + elapsed;
     if (elapsed >= 4)
     {
         active = false;
         elapsed = 0;
-        ((FUN_008d7f40_shell*)((char*)this + 0x1c))->FUN_008d7f40(*g_011cee60.Float());
+        ((CombatTimer_View4*)((char*)this + 0x1c))->CombatTimer_Reset(*fMeleeMovementRestrictionsUpdateTime.Float());
     }
 }
 }  // namespace fnv_009d0610
 
 namespace fnv_009d0690 {
-struct FUN_009a5eb0_shell
+struct CombatTimer_View12 // src: XBOX_RETAIL_PDB 0x82718810 (old: FUN_009a5eb0_shell)
 {
-    void FUN_009a5eb0(BGSSaveFormBuffer*);
+    void CombatTimer_SaveGame(BGSSaveFormBuffer*);
 };
 }  // namespace fnv_009d0690
 // @fnv 0x009d0690
@@ -640,19 +641,19 @@ void CombatProcedureAttackMelee::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     apSaveGameBuffer->SaveData((char*)this + 0x14, 4, 0);
     apSaveGameBuffer->SaveData((char*)this + 0x18, 4, 0);
     apSaveGameBuffer->SaveData((char*)this + 0x1c, 4, 0);
-    ((fnv_009d0690::FUN_009a5eb0_shell*)((char*)this + 0x20))->FUN_009a5eb0(apSaveGameBuffer);
-    ((fnv_009d0690::FUN_009a5eb0_shell*)((char*)this + 0x28))->FUN_009a5eb0(apSaveGameBuffer);
-    ((fnv_009d0690::FUN_009a5eb0_shell*)((char*)this + 0x30))->FUN_009a5eb0(apSaveGameBuffer);
-    ((fnv_009d0690::FUN_009a5eb0_shell*)((char*)this + 0x38))->FUN_009a5eb0(apSaveGameBuffer);
-    ((fnv_009d0690::FUN_009a5eb0_shell*)((char*)this + 0x40))->FUN_009a5eb0(apSaveGameBuffer);
-    ((fnv_009d0690::FUN_009a5eb0_shell*)((char*)this + 0x48))->FUN_009a5eb0(apSaveGameBuffer);
+    ((fnv_009d0690::CombatTimer_View12*)((char*)this + 0x20))->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((fnv_009d0690::CombatTimer_View12*)((char*)this + 0x28))->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((fnv_009d0690::CombatTimer_View12*)((char*)this + 0x30))->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((fnv_009d0690::CombatTimer_View12*)((char*)this + 0x38))->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((fnv_009d0690::CombatTimer_View12*)((char*)this + 0x40))->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((fnv_009d0690::CombatTimer_View12*)((char*)this + 0x48))->CombatTimer_SaveGame(apSaveGameBuffer);
     ((CombatTargetTimestamp*)((char*)this + 0x60))->SaveTimeStamp(apSaveGameBuffer);
     apSaveGameBuffer->SaveData((char*)this + 0x50, 1, 0);
     apSaveGameBuffer->SaveData((char*)this + 0x54, 4, 0);
 }
 
 namespace fnv_009d0790 {
-struct FUN_009a5e_timer
+struct CombatTimer_View11 // src: XBOX_RETAIL_PDB 0x827188b0 (old: FUN_009a5e_timer)
 {
     void LoadGame(BGSLoadFormBuffer*);
 };
@@ -668,31 +669,31 @@ void CombatProcedureAttackMelee::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->ReadTypedData((char*)this + 0x14, 4);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x18, 4);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x1c, 4);
-    ((fnv_009d0790::FUN_009a5e_timer*)((char*)this + 0x20))->LoadGame(apLoadGameBuffer);
-    ((fnv_009d0790::FUN_009a5e_timer*)((char*)this + 0x28))->LoadGame(apLoadGameBuffer);
-    ((fnv_009d0790::FUN_009a5e_timer*)((char*)this + 0x30))->LoadGame(apLoadGameBuffer);
-    ((fnv_009d0790::FUN_009a5e_timer*)((char*)this + 0x38))->LoadGame(apLoadGameBuffer);
-    ((fnv_009d0790::FUN_009a5e_timer*)((char*)this + 0x40))->LoadGame(apLoadGameBuffer);
-    ((fnv_009d0790::FUN_009a5e_timer*)((char*)this + 0x48))->LoadGame(apLoadGameBuffer);
+    ((fnv_009d0790::CombatTimer_View11*)((char*)this + 0x20))->LoadGame(apLoadGameBuffer);
+    ((fnv_009d0790::CombatTimer_View11*)((char*)this + 0x28))->LoadGame(apLoadGameBuffer);
+    ((fnv_009d0790::CombatTimer_View11*)((char*)this + 0x30))->LoadGame(apLoadGameBuffer);
+    ((fnv_009d0790::CombatTimer_View11*)((char*)this + 0x38))->LoadGame(apLoadGameBuffer);
+    ((fnv_009d0790::CombatTimer_View11*)((char*)this + 0x40))->LoadGame(apLoadGameBuffer);
+    ((fnv_009d0790::CombatTimer_View11*)((char*)this + 0x48))->LoadGame(apLoadGameBuffer);
     if (apLoadGameBuffer->GetVersion() >= 0x12)
         ((CombatTargetTimestamp*)((char*)this + 0x60))->LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x50, 1);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x54, 4);
 }
 
-struct FUN_00996de0_Class
+struct CombatProcedure_View2 // src: XBOX_DEBUG_PDB 0x82d58fb8 (old: FUN_00996de0_Class)
 {
     unsigned int CombatProcedure_GetAttacker();
 };
-struct FUN_00980070_shell
+struct CombatController_View19 // src: XBOX_DEBUG_PDB 0x82d2ef90 (old: FUN_00980070_shell)
 {
     unsigned int GetCurrentCombatStyle();
 };
 
-struct FUN_009cefd0_shell
+struct CombatProcedureAttackMelee_View17 // src: XBOX_RETAIL_PDB 0x8273b068 (old: FUN_009cefd0_shell)
 {
     int m_00;
-    FUN_00980070_shell* m_04;
+    CombatController_View19* m_04;
     char IsWithinThreshold(float afDistance, float afReach, float aeAttackWithinReach);
 };
 
@@ -701,10 +702,10 @@ struct FUN_009cefd0_shell
 // pdb: CombatProcedureAttackMelee::WithinAttackRange | CombatProcedureAttackMelee.obj | retail, object-file run extension, high
 // pdb params: afDistance, afReach, aeAttackWithinReach
 // pdb locals: bresult, ffudge, bpowerAttacksOnly, pattacker
-char FUN_009cefd0_shell::IsWithinThreshold(float afDistance, float afReach, float aeAttackWithinReach)
+char CombatProcedureAttackMelee_View17::IsWithinThreshold(float afDistance, float afReach, float aeAttackWithinReach)
 {
     char bResult = 0;
-    unsigned int pTarget3 = ((FUN_00996de0_Class*)this)->CombatProcedure_GetAttacker();
+    unsigned int pTarget3 = ((CombatProcedure_View2*)this)->CombatProcedure_GetAttacker();
     bool bFlag = ((CombatNode_combatprocedureattackmelee*)this->m_04->GetCurrentCombatStyle())->GetByteAtOffset8C() >= 100;
     float fElapsed3 = 0.0f;
     if (afDistance <= afReach + fElapsed3)
@@ -870,22 +871,22 @@ struct FUN_0051f5f0_shell
 {
     unsigned int GetByteAt11D();
 };
-struct FUN_00996e00_shell
+struct CombatProcedure_View4 // src: XBOX_RETAIL_PDB 0x8270d388 (old: FUN_00996e00_shell)
 {
-    void* GetTarget_00996e00();
+    void* CombatProcedure_GetTarget();
 };
-struct S009cefd0
+struct CombatProcedureAttackMelee_View21 // src: XBOX_RETAIL_PDB 0x8273b068 (old: S009cefd0)
 {
     bool IsWithinThreshold(float, float, int);
 };
-struct S009ce870
+struct CombatProcedureAttackMelee_View20 // src: XBOX_RETAIL_PDB 0x8273bc50 (old: S009ce870)
 {
     int CombatProcedureAttackMelee_SelectPowerAttack(float, float, bool, bool, int);
 };
 unsigned int __cdecl DialogueRandom();
-bool CheckChanceSuccess(unsigned int, float, bool, bool, int);
-extern Setting originalRuntimeFloatSetting597;
-extern int DAT_011a8244;
+bool CombatFormulas_ChoosePowerAttack(unsigned int, float, bool, bool, int);
+extern Setting fCombatStepAdvanceDistance; // src: XBOX_RETAIL_PDB 0x83017168 (old: originalRuntimeFloatSetting597)
+extern int NiControllerSequence_pMorphTag; // src: XBOX_RETAIL_PDB 0x830438d8 (old: DAT_011a8244)
 
 // Chooses a melee attack id from distance, reach, power-attack and animation state, setting the power-attack and switch-attack flags.
 // @fnv 0x009ccb20
@@ -902,35 +903,35 @@ int CombatProcedureAttackMelee::ChooseMeleeAttack(bool abMidAttack, float afDist
     int iAttack;
     ActorV* pattacker;
 
-    pattacker = (ActorV*)((FUN_00996de0_Class*)this)->CombatProcedure_GetAttacker();
-    ptarget = (ActorV*)((FUN_00996e00_shell*)this)->GetTarget_00996e00();
+    pattacker = (ActorV*)((CombatProcedure_View2*)this)->CombatProcedure_GetAttacker();
+    ptarget = (ActorV*)((CombatProcedure_View4*)this)->CombatProcedure_GetTarget();
     *abSwitchAttack = false;
     iAttack = 0xff;
     pweapon = (TESObjectWEAP*)GetCurrentWeapon((int)pCombatController);
     if (!ptarget)
         return iAttack;
-    if (pattacker->V218() && ((MobileObject*)pattacker)->IsSwimming_005a2030())
+    if (pattacker->V218() && ((MobileObject*)pattacker)->Actor_IsSwimming())
         *abDoPowerAttack = false;
     else
-        *abDoPowerAttack = CheckChanceSuccess(((FUN_00980070_shell*)pCombatController)->GetCurrentCombatStyle(), ((Actor*)pattacker)->GetFatiguePercentage(),
+        *abDoPowerAttack = CombatFormulas_ChoosePowerAttack(((CombatController_View19*)pCombatController)->GetCurrentCombatStyle(), ((Actor*)pattacker)->GetFatiguePercentage(),
                                               abTargetRecoiling, ptarget->V230(), 0);
     if ((int)((BSAudio*)this)->GetAudioBackendData() == 4)
     {
-        afReach += *originalRuntimeFloatSetting597.Float();
+        afReach += *fCombatStepAdvanceDistance.Float();
         if (DialogueRandom() % 100 < 2)
             afReach += g_d100;
     }
-    bwithinNormalReach = ((S009cefd0*)this)->IsWithinThreshold(afDistance, afReach, 0);
+    bwithinNormalReach = ((CombatProcedureAttackMelee_View21*)this)->IsWithinThreshold(afDistance, afReach, 0);
     if (!abMidAttack)
     {
         if (*abDoPowerAttack)
-            iAttack = ((S009ce870*)this)->CombatProcedureAttackMelee_SelectPowerAttack(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
+            iAttack = ((CombatProcedureAttackMelee_View20*)this)->CombatProcedureAttackMelee_SelectPowerAttack(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
         if (iAttack == 0xff && bwithinNormalReach)
         {
             iAttack = pweapon ? ((FUN_0051f5f0_shell*)pweapon)->GetByteAt11D() : 0xff;
             if (iAttack == 0xff)
             {
-                if (pattacker->GetAnimData(1)->Animation_FindNextNoteKey(DAT_011a8244, 0) == 'l')
+                if (pattacker->GetAnimData(1)->Animation_FindNextNoteKey(NiControllerSequence_pMorphTag, 0) == 'l')
                     iAttack = 0x1a;
                 else
                     iAttack = 0x20;
@@ -940,10 +941,10 @@ int CombatProcedureAttackMelee::ChooseMeleeAttack(bool abMidAttack, float afDist
     else if (pattacker->GetAnimData(4)->GetSlotValue() == 3)
     {
         if (*abDoPowerAttack)
-            iAttack = ((S009ce870*)this)->CombatProcedureAttackMelee_SelectPowerAttack(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
+            iAttack = ((CombatProcedureAttackMelee_View20*)this)->CombatProcedureAttackMelee_SelectPowerAttack(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
         if (iAttack == 0xff && bwithinNormalReach)
         {
-            switch (((ActorV*)((FUN_00996de0_Class*)this)->CombatProcedure_GetAttacker())->GetAnimData(0)->Animation_FindSwitchKey())
+            switch (((ActorV*)((CombatProcedure_View2*)this)->CombatProcedure_GetAttacker())->GetAnimData(0)->Animation_FindSwitchKey())
             {
             case 0x33:
                 iAttack = 0x26;
@@ -1029,7 +1030,7 @@ struct CombatMeleeData
 
 extern const float fCombatMaxValue;
 
-struct FUN_009cc0c0 : CombatProcBase
+struct CombatProcedureAttackMelee_View15 : CombatProcBase // src: EXE 0x01090c04 (old: FUN_009cc0c0)
 {
     int unk10;
     int unk14;
@@ -1047,14 +1048,15 @@ struct FUN_009cc0c0 : CombatProcBase
     float unk5C;
     CombatValue val60;
     CombatMeleeData data64;
-    FUN_009cc0c0();
-    virtual ~FUN_009cc0c0();
+    CombatProcedureAttackMelee_View15();
+    virtual ~CombatProcedureAttackMelee_View15();
 };
 
 // Initializes the combat procedure object's fields to defaults, sets the value to negative fCombatMaxValue, and stores it in val60.
 // @fnv 0x009cc0c0
+// src: XBOX_DEBUG_PDB 0x82da2460
 // pdb: CombatProcedureAttackMelee::CombatProcedureAttackMelee | CombatProcedureAttackMelee.obj | debug, call graph, medium
-FUN_009cc0c0::FUN_009cc0c0()
+CombatProcedureAttackMelee_View15::CombatProcedureAttackMelee_View15()
 {
     unk04 = 0;
     unk1C = 0xff;
@@ -1072,7 +1074,7 @@ FUN_009cc0c0::FUN_009cc0c0()
 struct AnimData;
 struct SubA4
 {
-    int FUN_0066ef20(int);
+    int ActorValueOwner_GetClampedActorValue(int);
 };
 struct Proc
 {
@@ -1341,7 +1343,7 @@ struct AnimData
 };
 struct Mid2
 {
-    float FUN_00435e00();
+    float CombatTimeStamp_ElapsedTime();
 };
 struct Mid1
 {
@@ -1355,34 +1357,34 @@ struct Mid3
 };
 struct Obj04
 {
-    bool FUN_00981970();
+    bool CombatController_IsSwitchingWeapons();
     bool GetModifierKey();
     void* GetCurrentCombatStyle();
     int CombatController_GetAttackSkill();
     Mid1 CombatController_GetCombatState();
 };
 extern Setting DAT_011cea38;
-extern ActorMeleeCalls* DAT_011dea3c;
+extern ActorMeleeCalls* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 struct GlobalObj
 {
     void CombatDialogueManager_StartDialogue(void*, int, int, int);
 };
-extern GlobalObj* DAT_011f1708;
-int __fastcall GetAnimAction_008a7570(void*);
+extern GlobalObj* pCombatDialogueManager; // src: XBOX_RETAIL_PDB 0x8308a210 (old: DAT_011f1708)
+int __fastcall Actor_GetAnimAction(void*);
 bool __fastcall CombatController_HasLineOfSight(void*);
 bool __fastcall IsWeaponDrawn(void*);
 bool __fastcall TESObjectWEAP_IsRangedWeapon(void*);
-Proc* __fastcall FUN_008d8520(void*);
+Proc* __fastcall BSShaderNoLightingProperty_GetBaseTexture(void*);
 int __fastcall GetCurrentWeapon(int);
-bool __cdecl FUN_005f2540(int);
-float __cdecl CalculateWeightedValue(int, int, int, bool, bool, bool, bool, bool);
+bool __cdecl TESAnimGroup_IsAttackAction_2(int);
+float __cdecl CombatFormulas_ChooseAttack(int, int, int, bool, bool, bool, bool, bool);
 float __cdecl CombatFormulas_ChooseBlock(void*, int, int, bool, bool);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl BSMAX_2(float, float);
 float __cdecl FUN_006465f0(float, float);
-unsigned int __cdecl FUN_00487f50();
+unsigned int __cdecl crt_Random();
 struct Sub20
 {
-    void FUN_008d7f40(float);
+    void CombatTimer_Reset(float);
 };
 struct This
 {
@@ -1396,7 +1398,7 @@ struct This
     int m_1c;
     Sub20 m_20;
     Actor* CombatProcedure_GetAttacker();
-    ActorMeleeCalls* GetTarget_00996e00();
+    ActorMeleeCalls* CombatProcedure_GetTarget();
     int FUN_00825c00();
     float GetModifierValue();
     float CombatProcedureAttackMelee_GetCurrentAttackReach();
@@ -1437,18 +1439,18 @@ void This::CombatProcedureAttackMelee_MeleeDecision()
     Actor* r23;
     bool r39;
     r23 = CombatProcedure_GetAttacker();
-    t45 = GetTarget_00996e00();
+    t45 = CombatProcedure_GetTarget();
     if (FUN_00825c00() != 3 || t45 == 0)
         return;
-    if (m_04->FUN_00981970())
+    if (m_04->CombatController_IsSwitchingWeapons())
         return;
     m_1c = 0xff;
     s12 = GetModifierValue();
     v51 = CombatProcedureAttackMelee_GetCurrentAttackReach();
     s56 = r23->GetAnimData();
-    t43 = GetAnimAction_008a7570(r23);
-    s23 = GetAnimAction_008a7570(t45);
-    t57 = FUN_005f2540(s56->Animation_GetGroup(4));
+    t43 = Actor_GetAnimAction(r23);
+    s23 = Actor_GetAnimAction(t45);
+    t57 = TESAnimGroup_IsAttackAction_2(s56->Animation_GetGroup(4));
     t5 = s56->GetSlotValue(4) == 3;
     r39 = t43 == 4;
     t19 = t43 == 8 || t43 == 10;
@@ -1460,18 +1462,18 @@ void This::CombatProcedureAttackMelee_MeleeDecision()
     if (IsWithinThreshold(s12, v51, 0))
     {
         n44 = 0.0f;
-        n44 = CalculateWeightedValue((int)m_04->GetCurrentCombatStyle(), m_04->CombatController_GetAttackSkill(), r23->GetActorValueAsInteger(11), s33,
+        n44 = CombatFormulas_ChooseAttack((int)m_04->GetCurrentCombatStyle(), m_04->CombatController_GetAttackSkill(), r23->GetActorValueAsInteger(11), s33,
                                      GetCurrentWeapon((int)m_04) == 0, s5, t45->GetHasKnockedState(), r14);
-        if (m_04->CombatController_GetCombatState().GetHandle()->FUN_00435e00() > 5.0 && n44 != 0.0)
+        if (m_04->CombatController_GetCombatState().GetHandle()->CombatTimeStamp_ElapsedTime() > 5.0 && n44 != 0.0)
             n44 += 100.0;
-        if (!s44 && t45 != DAT_011dea3c)
+        if (!s44 && t45 != crt_pPlayer)
             n44 += 100.0;
         m2 = CombatFormulas_ChooseBlock(m_04->GetCurrentCombatStyle(), 50, 50, false, s33);
         v29 = t45->GetIsParalyzed() || t45->GetHasKnockedState() || t45->Actor_IsUnConscious() || t45->Actor_IsSleeping() || t45->Actor_IsRestrained();
         m33 = t45->Actor_GetCurrentWeapon();
         if (v29 || !IsWeaponDrawn(t45) || (m33 != 0 && TESObjectWEAP_IsRangedWeapon(m33)))
             m2 = 0.0f;
-        v30 = (t57 && n44 > 0.0f) ? true : FUN_008d8520(CombatProcedure_GetAttacker())->V254();
+        v30 = (t57 && n44 > 0.0f) ? true : BSShaderNoLightingProperty_GetBaseTexture(CombatProcedure_GetAttacker())->V254();
         if (!v30 || !CombatController_HasLineOfSight(m_04))
         {
             n44 = 0.0f;
@@ -1482,13 +1484,13 @@ void This::CombatProcedureAttackMelee_MeleeDecision()
             m2 = 0.0f;
         if (!s56->Animation_GroupLoaded(0xaa))
             m2 = 0.0f;
-        n45 = BSMAX_00404010((float)(100.0 - (n44 + m2)), *DAT_011cea38.Setting_Float_00403e20());
+        n45 = BSMAX_2((float)(100.0 - (n44 + m2)), *DAT_011cea38.Setting_Float_2());
         if (t57 && !t5)
             n45 = 0.0f;
         if (m_18 == 2)
             n45 = 0.0f;
         m36 = (int)(n44 + m2 + n45);
-        m48 = (float)(FUN_00487f50() % (unsigned int)(m36 > 0 ? m36 : 100));
+        m48 = (float)(crt_Random() % (unsigned int)(m36 > 0 ? m36 : 100));
         if (m48 < n44)
         {
             if (m_04->GetModifierKey())
@@ -1502,15 +1504,15 @@ void This::CombatProcedureAttackMelee_MeleeDecision()
             int res = ((CombatProcedureAttackMelee*)this)->ChooseMeleeAttack(t57, s12, v51, s33, s20, s5, &found, &bp2);
             if (res != 0xff)
             {
-                if (GetTarget_00996e00()->GetNiNode() != 0)
+                if (CombatProcedure_GetTarget()->GetNiNode() != 0)
                 {
                     if (found)
                     {
-                        DAT_011f1708->CombatDialogueManager_StartDialogue(m_04, 2, 1, 0);
+                        pCombatDialogueManager->CombatDialogueManager_StartDialogue(m_04, 2, 1, 0);
                     }
                     else
                     {
-                        DAT_011f1708->CombatDialogueManager_StartDialogue(m_04, 2, 0, 0);
+                        pCombatDialogueManager->CombatDialogueManager_StartDialogue(m_04, 2, 0, 0);
                     }
                     CombatProcedureAttackMelee_StartAttack(res, bp2);
                 }
@@ -1528,42 +1530,42 @@ void This::CombatProcedureAttackMelee_MeleeDecision()
                 CombatProcedureAttackMelee_SetCombatState(2);
                 float f60 = FUN_006465f0(((Mid3*)m_04->GetCurrentCombatStyle())->FUN_004565f0(),
                                          ((Mid3*)m_04->GetCurrentCombatStyle())->GetUnka4());
-                m_20.FUN_008d7f40(f60);
+                m_20.CombatTimer_Reset(f60);
             }
         }
     }
 }
 
 namespace fnv_009cced0 {
-struct FUN_009cced0_cls
+struct CombatProcedureAttackMelee_View4 // src: XBOX_RETAIL_PDB 0x8273dcc0 (old: FUN_009cced0_cls)
 {
     int m_00;
     int m_04;
     int FUN_00825c00();
     Actor* CombatProcedure_GetAttacker();
-    void* GetTarget_00996e00();
+    void* CombatProcedure_GetTarget();
     void CombatProcedureAttackMelee_SetCombatState(int arg);
     void CombatProcedureAttackMelee_MeleeDecision();
     void CombatProcedureAttackMelee_HandleAttack();
 };
 
 unsigned short __fastcall Animation_GetGroup(AnimDataV* p);
-unsigned char __cdecl FUN_005f2540(int asGroup);
+unsigned char __cdecl TESAnimGroup_IsAttackAction_2(int asGroup);
 unsigned char __cdecl TESAnimGroup_IsAttackSpinAction(unsigned int asGroup);
 
 // @fnv 0x009cced0
 // src: COMMUNITY 0x009cced0
 // pdb: CombatProcedureAttackMelee::HandleAttack | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
 // pdb locals: ptarget, bmidAttack, pattacker, pweapon
-void FUN_009cced0_cls::CombatProcedureAttackMelee_HandleAttack()
+void CombatProcedureAttackMelee_View4::CombatProcedureAttackMelee_HandleAttack()
 {
     if (FUN_00825c00())
     {
         return;
     }
     Actor* a = CombatProcedure_GetAttacker();
-    void* b = GetTarget_00996e00();
-    unsigned char r_2 = FUN_005f2540(Animation_GetGroup(((ActorV*)a)->GetAnimData(4)));
+    void* b = CombatProcedure_GetTarget();
+    unsigned char r_2 = TESAnimGroup_IsAttackAction_2(Animation_GetGroup(((ActorV*)a)->GetAnimData(4)));
     if (r_2)
     {
         if (((ActorV*)a)->GetAnimData(4)->GetSlotValue() == 3)
@@ -1751,21 +1753,21 @@ struct MeleeAnimationState
     unsigned short Animation_GetGroup();
 };
 
-struct Controller9cd430
+struct CombatController_View5 // src: XBOX_DEBUG_PDB 0x82d2c4c0 (old: Controller9cd430)
 {
     bool CombatController_HasLineOfSight();
     bool GetModifierKey();
 };
 
-extern Setting originalRuntimeFloatSetting593;
+extern Setting fCombatMinEngageDistance; // src: XBOX_RETAIL_PDB 0x83017138 (old: originalRuntimeFloatSetting593)
 
 bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor*, void*, int);
-bool __cdecl FUN_005f2670(unsigned int);
+bool __cdecl TESAnimGroup_IsPowerAttackAction(unsigned int);
 
-struct CombatProc9cd430
+struct CombatProcedureAttackMelee_View // src: XBOX_RETAIL_PDB 0x8273b918 (old: CombatProc9cd430)
 {
     int m_00;
-    Controller9cd430* m_04;
+    CombatController_View5* m_04;
 
     int Check44edb0();
     Actor* GetActor();
@@ -1788,7 +1790,7 @@ struct CombatProc9cd430
 // src: XBOX_PDB 0x009cd430
 // pdb: CombatProcedureAttackMelee::HandleEngage | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
 // pdb locals: freach, bwithinAttackReach, fmax, ballowedToBackUpIfTooClose, ptarget, fdistance, foptimal, pattacker, bmidPowerAttack
-void CombatProc9cd430::CombatProcedureAttackMelee_HandleEngage()
+void CombatProcedureAttackMelee_View::CombatProcedureAttackMelee_HandleEngage()
 {
     if (Check44edb0())
         return;
@@ -1812,7 +1814,7 @@ void CombatProc9cd430::CombatProcedureAttackMelee_HandleEngage()
     bool bInReach = false;
     if (Test9cf030(distance, reachDist, 0))
     {
-        if (distance - reachDist > *originalRuntimeFloatSetting593.Float() || Test9cfd70())
+        if (distance - reachDist > *fCombatMinEngageDistance.Float() || Test9cfd70())
         {
             Do9ce190();
         }
@@ -1822,10 +1824,10 @@ void CombatProc9cd430::CombatProcedureAttackMelee_HandleEngage()
             return;
         }
     }
-    else if (bInReach && distance < *originalRuntimeFloatSetting593.Float())
+    else if (bInReach && distance < *fCombatMinEngageDistance.Float())
     {
         // The shared slot 0x1E4 has no argument; preserve this call's original int argument.
-        bool ok = FUN_005f2670(((MeleeAnimationState* (__thiscall *)(Actor*, int))(*(void***)actor)[0x79])(actor, 4)->Animation_GetGroup());
+        bool ok = TESAnimGroup_IsPowerAttackAction(((MeleeAnimationState* (__thiscall *)(Actor*, int))(*(void***)actor)[0x79])(actor, 4)->Animation_GetGroup());
         if (!ok)
             Do9cdf00();
     }
@@ -1977,8 +1979,8 @@ class CombatAttackHelper
 {
   public:
     void* CombatProcedure_GetAttacker();
-    CombatAttackVT* GetTarget_00996e00();
-    void SetMoveMode_00996e20(int);
+    CombatAttackVT* CombatProcedure_GetTarget();
+    void CombatProcedure_SetMoveMode(int);
     void SetMode(int mode);
     float CombatProcedureAttackMelee_GetCurrentAttackReach();
     void CombatProcedureAttackMelee_MoveToFaceTargetLocation(CombatVec3* arFaceTargetLocation);
@@ -1997,8 +1999,8 @@ void CombatAttackHelper::CombatProcedureAttackMelee_StartClose()
     CombatVec3 out4;
     SetMode(3);
     a = CombatProcedure_GetAttacker();
-    b = GetTarget_00996e00();
-    SetMoveMode_00996e20(1);
+    b = CombatProcedure_GetTarget();
+    CombatProcedure_SetMoveMode(1);
     CombatUtilities_ComputeFaceTargetLocation(&out4, a, b, b->v07d(), CombatProcedureAttackMelee_GetCurrentAttackReach());
     CombatProcedureAttackMelee_MoveToFaceTargetLocation(&out4);
     CombatProcedureAttackMelee_HandleClose();
@@ -2013,9 +2015,9 @@ struct PowerAttackEntry
     int iAttackId;
 };
 void* __cdecl ourMemset(void*, int, unsigned int);
-float __cdecl BSMAX_00404010(float, float);
-unsigned int __cdecl FUN_00944460(unsigned int, unsigned int);
-void __cdecl Warning_005b5e40(const char*, ...);
+float __cdecl BSMAX_2(float, float);
+unsigned int __cdecl RandomInt(unsigned int, unsigned int);
+void __cdecl crt_Warning(const char*, ...);
 bool __cdecl CombatController_GetShowVerboseMessages();
 void __cdecl Interface_PrintLine(const char*, ...);
 
@@ -2023,9 +2025,9 @@ extern double DAT_01012060;
 extern double DAT_01012070;
 extern double DAT_01090d68;
 extern double DAT_01021798;
-extern int DAT_011a5ac8[];
+extern int ePowerAttacks[]; // src: XBOX_RETAIL_PDB 0x8302df64 (confidence: medium) (old: DAT_011a5ac8)
 
-extern Setting DAT_011ceb98;
+extern Setting fCombatMinEngageDistance_View; // src: XBOX_RETAIL_PDB 0x83017138 (old: DAT_011ceb98)
 
 struct WeapObj
 {
@@ -2050,7 +2052,7 @@ struct AttackInfo
 struct CombatCtrl
 {
     AttackData* GetCurrentCombatStyle();
-    bool FUN_00981970();
+    bool CombatController_IsSwitchingWeapons();
     bool CombatController_ShouldInitPowerAttackDistances();
     void DeterminePowerAttackDeltas();
     bool FUN_008d8220();
@@ -2074,7 +2076,7 @@ struct ProcX
 // pdb: CombatProcedureAttackMelee::SelectPowerAttack | CombatProcedureAttackMelee.obj | retail, string-set bridge, high
 // pdb params: afDistance, afReach, abTargetAttacking, abtargetPostAttack, abForwardOnly
 // pdb locals: pcombatStyle, brushing, ftargetVelocity, frangeMult, eresult, echosenAttack, movedelta, buseInRangeAttacks, bcanDoMovementPowerAttacks, einRangeAttacks, bpowerAttackInRange, fattackSpeed, bcanDo, panim, fmodifiedReach, iinRangeAttackCount, pattacker, i, fpowerAttackRange, fpowerAttackHitTime, fattackRange, epowerAttack, fmodifiedDistance, j ...
-int S009ce870::CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, float afReach, bool, bool, int)
+int CombatProcedureAttackMelee_View20::CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, float afReach, bool, bool, int)
 {
     bool bSelected9 = false;
     bool unk3a5 = false;
@@ -2085,7 +2087,7 @@ int S009ce870::CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, fl
     ourMemset(abAllowedA, 0, 5);
     Actor* pActorF = ((ProcX*)this)->CombatProcedure_GetAttacker();
     AttackData* pDataVal = ((ProcX*)this)->m_04->GetCurrentCombatStyle();
-    if (((ProcX*)this)->m_04->FUN_00981970())
+    if (((ProcX*)this)->m_04->CombatController_IsSwitchingWeapons())
         return 0xff;
     if (!((ProcX*)this)->m_04->CombatController_ShouldInitPowerAttackDistances())
         ((ProcX*)this)->m_04->DeterminePowerAttackDeltas();
@@ -2105,7 +2107,7 @@ int S009ce870::CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, fl
         float fMin = ((ProcX*)this)->m_04->CombatController_GetPowerAttackRange(i);
         if (fMin > DAT_01012070 && !bAny6)
             continue;
-        float fScaledValue = BSMAX_00404010((float)(fMin * fMultX), fReach5);
+        float fScaledValue = BSMAX_2((float)(fMin * fMultX), fReach5);
         float fTime = ((ProcX*)this)->m_04->CombatController_GetPowerAttackHitTime_009cef90(i);
         if (fTime < DAT_01012060)
             continue;
@@ -2130,7 +2132,7 @@ int S009ce870::CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, fl
     }
     else if (count > 1 && bPower7 && !pDataVal->HasCombatFlag(1))
     {
-        int r = FUN_00944460(0, count);
+        int r = RandomInt(0, count);
         iAttack5 = aiAttacks[r];
     }
     if (iAttack5 == 0xff)
@@ -2138,7 +2140,7 @@ int S009ce870::CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, fl
         if (!pDataVal->HasCombatFlag(1))
         {
             int k = 5;
-            if (abAllowedA[2] && afDistance < *DAT_011ceb98.Setting_Float_00403e20())
+            if (abAllowedA[2] && afDistance < *fCombatMinEngageDistance_View.Setting_Float_2())
             {
                 k = 2;
             }
@@ -2163,7 +2165,7 @@ int S009ce870::CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, fl
                 }
             }
             if (k != 5)
-                iAttack5 = DAT_011a5ac8[k];
+                iAttack5 = ePowerAttacks[k];
         }
         if (iAttack5 == 0xff)
         {
@@ -2178,7 +2180,7 @@ int S009ce870::CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, fl
                 uiTotal += aucWeightsA[aiAttacks[u] - 0x5c];
             if (uiTotal > 0)
             {
-                unsigned int uiAttackSelectionRoll = FUN_00944460(0, uiTotal);
+                unsigned int uiAttackSelectionRoll = RandomInt(0, uiTotal);
                 unsigned int uiAcc = 0;
                 for (unsigned int u = 0; u < (unsigned int)count; u++)
                 {
@@ -2194,8 +2196,8 @@ int S009ce870::CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, fl
     }
     AttackInfo info7;
     if (!((ProcX*)this)->m_04->CombatController_GetPowerAttackDelta(iAttack5, &info7))
-        Warning_005b5e40("Melee Attacker %s (%0X) is using %d attack for power attack\n", pActorF->TESObjectREFR_GetFullName(),
-                     pActorF->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), iAttack5);
+        crt_Warning("Melee Attacker %s (%0X) is using %d attack for power attack\n", pActorF->TESObjectREFR_GetFullName(),
+                     pActorF->TESForm_GetFormID(), iAttack5);
     iResult = iAttack5;
     bSelected9 = true;
     if (CombatController_GetShowVerboseMessages() && bSelected9)
@@ -2253,7 +2255,7 @@ bool MeleeProcedure::CombatProcedureAttackMelee_CanDoPowerAttack(unsigned aePowe
                 result = context->GetCurrentCombatStyle()->GetByteAtOffset9B() > 0;
                 break;
             case 96:
-                result = context->GetCurrentCombatStyle()->FUN_009e8670() > 0;
+                result = context->GetCurrentCombatStyle()->PathingRequest_GetSoftGoalRadius() > 0;
                 break;
             }
         }
@@ -2265,7 +2267,7 @@ namespace CombatReaction {
 struct Animation
 {
 };
-extern Actor* DAT_011dea3c;
+extern Actor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 struct Config
 {
     float GetField60Float();
@@ -2275,7 +2277,7 @@ struct Config
     float GetFloatAtOffset68();
     float GetFloatAt64();
     float FUN_006a78f0();
-    float FUN_009b0bd0();
+    float BGSExplosion_GetForce();
 };
 struct Owner
 {
@@ -2284,7 +2286,7 @@ struct Owner
 struct Timer
 {
     int a, b;
-    void FUN_008d7f40(float);
+    void CombatTimer_Reset(float);
 };
 struct Options
 {
@@ -2295,11 +2297,11 @@ extern const double DAT_01012060, DAT_0104f2f0, DAT_01020758, DAT_01017a40;
 extern const char DAT_01090cb8[], DAT_01090cb0[], DAT_01090ca4[], DAT_01090c9c[], DAT_01090c60[];
 bool CombatUtilities_IsActorUsingRanged(Actor*);
 float CombatFormulas_ChooseDodge(Config*, int, float, bool);
-unsigned int FUN_00487f50();
+unsigned int crt_Random();
 unsigned short CombatFormulas_SelectDodgeDirection(Config*, bool, bool, float, float, bool, bool, unsigned short);
 float FUN_006465f0(float, float);
 int FUN_005f2440(unsigned short);
-double BSMAX_00404010(float, float);
+double BSMAX_2(float, float);
 bool CombatController_GetShowVerboseMessages();
 void Interface_PrintLine(const char*, ...);
 struct Procedure
@@ -2326,7 +2328,7 @@ struct Procedure
     int unk54, unk58, unk5c, unk60;
     Options options;
     Actor* CombatProcedure_GetAttacker();
-    Actor* GetTarget_00996e00();
+    Actor* CombatProcedure_GetTarget();
     int FUN_00825c00();
     float GetModifierValue();
     float CombatProcedureAttackMelee_GetCurrentAttackReach();
@@ -2342,10 +2344,10 @@ struct Procedure
 void Procedure::EvaluateReaction()
 {
     Actor* actor2 = CombatProcedure_GetAttacker();
-    Actor* target = GetTarget_00996e00();
+    Actor* target = CombatProcedure_GetTarget();
     if (!target)
         return;
-    bool targetState3 = target->GetAnimAction_008a7570() == 2;
+    bool targetState3 = target->Actor_GetAnimAction() == 2;
     bool targetCondition3 = CombatUtilities_IsActorUsingRanged(target);
     float chance =
         CombatFormulas_ChooseDodge(owner->GetCurrentCombatStyle(), (int)actor2->GetWalkSpeed(), actor2->GetFatigueRatio(), targetState3);
@@ -2355,14 +2357,14 @@ void Procedure::EvaluateReaction()
         chance += DAT_0104f2f0;
     if (FUN_00825c00() == 2)
         chance += DAT_01020758;
-    if (target != DAT_011dea3c && !target->Actor_IsInCombat())
+    if (target != crt_pPlayer && !target->Actor_IsInCombat())
         chance -= DAT_01017a40;
-    if (actor2->IsSwimming_005a2030())
+    if (actor2->Actor_IsSwimming())
         chance = 0.0f;
-    float roll = (float)(FUN_00487f50() % 100);
+    float roll = (float)(crt_Random() % 100);
     if (roll <= chance)
     {
-        bool actorState = actor2->GetAnimAction_008a7570() == 2;
+        bool actorState = actor2->Actor_GetAnimAction() == 2;
         float first2 = GetModifierValue();
         float second7 = CombatProcedureAttackMelee_GetCurrentAttackReach();
         unsigned short action = CombatFormulas_SelectDodgeDirection(owner->GetCurrentCombatStyle(), actorState, targetState3, first2, second7, special,
@@ -2402,12 +2404,12 @@ void Procedure::EvaluateReaction()
                 if (FUN_005f2440(CombatProcedure_GetAttacker()->Actor_GetAnimGroup(state, 0, 0, 0)) == state)
                 {
                     float current = actor2->Actor_GetAnimGroupDuration(state);
-                    duration3 = BSMAX_00404010(current, duration3);
+                    duration3 = BSMAX_2(current, duration3);
                     float amount_2 = 0.0f;
-                    actor2->ForceMoveMode(targetState3 && amount_2 > *DAT_011ce380.Setting_Float_00403e20() ? action | 512
+                    actor2->ForceMoveMode(targetState3 && amount_2 > *DAT_011ce380.Setting_Float_2() ? action | 512
                                                                                                      : action | 256);
-                    reactionTimer.FUN_008d7f40(duration3);
-                    durationTimer.FUN_008d7f40(current);
+                    reactionTimer.CombatTimer_Reset(duration3);
+                    durationTimer.CombatTimer_Reset(current);
                     SetMode(2);
                 }
                 else if (CombatController_GetShowVerboseMessages())
@@ -2421,8 +2423,8 @@ void Procedure::EvaluateReaction()
     }
     else if (TESMain_GetThread() != 1)
     {
-        float delay = FUN_006465f0(owner->GetCurrentCombatStyle()->FUN_009b0bd0(), owner->GetCurrentCombatStyle()->FUN_006a78f0());
-        reactionTimer.FUN_008d7f40(delay);
+        float delay = FUN_006465f0(owner->GetCurrentCombatStyle()->BGSExplosion_GetForce(), owner->GetCurrentCombatStyle()->FUN_006a78f0());
+        reactionTimer.CombatTimer_Reset(delay);
         CombatProcedureAttackMelee_StopMoving();
         SetMode(1);
     }
@@ -2829,7 +2831,7 @@ struct Procedure98
 {
     int unk00;
     Context98* context;
-    Actor* GetTarget_00996e00();
+    Actor* CombatProcedure_GetTarget();
     unsigned int FUN_00825c00();
     void CombatProcedureAttackMelee_HandleAttack();
     void CombatProcedureAttackMelee_HandleBlock();
@@ -2843,7 +2845,7 @@ struct Procedure98
 // pdb locals: ptarget, etargetFadeState
 void Procedure98::UpdateState()
 {
-    Actor* actor = GetTarget_00996e00();
+    Actor* actor = CombatProcedure_GetTarget();
     switch (FUN_00825c00())
     {
     case 0:
@@ -2868,7 +2870,7 @@ struct MeleeDebugTimer
 {
     float started;
     float target;
-    float FUN_00435e00();
+    float CombatTimeStamp_ElapsedTime();
     float CombatTimer_GetTargetTime();
     bool CombatTimer_IsSet();
 };
@@ -2891,13 +2893,13 @@ struct MeleeDebugOutput
 };
 void* FUN_00ec61c0(void*, int, unsigned);
 int BSsprintf(char*, unsigned, const char*, ...);
-int FUN_00406d30(char*, unsigned, const char*);
+int BSstrcpy(char*, unsigned, const char*);
 extern const char DAT_01011584[], DAT_01090e78[], DAT_01090e6c[], DAT_01090e64[], DAT_01090e5c[], DAT_01090e4c[],
     DAT_01090e40[], DAT_01090e30[];
 extern const char DAT_01090cb8[], DAT_01090cb0[], DAT_01090e20[], DAT_01090e10[], DAT_01090e04[], DAT_01090df8[],
     DAT_01090dec[], DAT_01090dc8[], DAT_01090db8[], DAT_01090d8c[], DAT_01090d70[], DAT_01017b68[], DAT_01017b64[];
-extern const char* DAT_011a5aa4[];
-extern const char* DAT_011a5ab8[];
+extern const char* pManeuverNames[]; // src: XBOX_RETAIL_PDB 0x8302df40 (confidence: medium) (old: DAT_011a5aa4)
+extern const char* pCombatStateNames[]; // src: XBOX_RETAIL_PDB 0x8302df54 (confidence: medium) (old: DAT_011a5ab8)
 struct MeleeDebugProcedure
 {
     int unk00, unk04, unk08, unk0C;
@@ -2935,20 +2937,20 @@ void MeleeDebugProcedure::PrintDebugInfo(MeleeDebugOutput* apDebugText, int aeLo
                      : sMovementFlags & 4 ? DAT_01090e64
                      : sMovementFlags & 8 ? DAT_01090e5c
                                           : DAT_01011584,
-                     moveTimer.FUN_00435e00(), moveTimer.CombatTimer_GetTargetTime());
+                     moveTimer.CombatTimeStamp_ElapsedTime(), moveTimer.CombatTimer_GetTargetTime());
         break;
     case 1:
-        BSsprintf(description, 100, DAT_01090e40, moveTimer.FUN_00435e00(), moveTimer.CombatTimer_GetTargetTime());
+        BSsprintf(description, 100, DAT_01090e40, moveTimer.CombatTimeStamp_ElapsedTime(), moveTimer.CombatTimer_GetTargetTime());
         break;
     default:
         description[0] = 0;
         break;
     }
-    apDebugText->Print(aeLocation, aeJustify, DAT_01090e30, DAT_011a5aa4[moveState], description);
+    apDebugText->Print(aeLocation, aeJustify, DAT_01090e30, pManeuverNames[moveState], description);
     switch (attackState)
     {
     case 0:
-        FUN_00406d30(description, 100,
+        BSstrcpy(description, 100,
                      action == 26   ? DAT_01090cb8
                      : action == 32 ? DAT_01090cb0
                      : action == 92 ? DAT_01090e20
@@ -2959,15 +2961,15 @@ void MeleeDebugProcedure::PrintDebugInfo(MeleeDebugOutput* apDebugText, int aeLo
                                     : DAT_01011584);
         break;
     case 2:
-        BSsprintf(description, 100, DAT_01090e40, attackTimer.FUN_00435e00(), attackTimer.CombatTimer_GetTargetTime());
+        BSsprintf(description, 100, DAT_01090e40, attackTimer.CombatTimeStamp_ElapsedTime(), attackTimer.CombatTimer_GetTargetTime());
         break;
     default:
         description[0] = 0;
         break;
     }
     if (delayTimer.CombatTimer_IsSet())
-        apDebugText->Print(aeLocation, aeJustify, DAT_01090dc8, delayTimer.FUN_00435e00(), delayTimer.CombatTimer_GetTargetTime());
-    apDebugText->Print(aeLocation, aeJustify, DAT_01090db8, DAT_011a5ab8[attackState], description);
+        apDebugText->Print(aeLocation, aeJustify, DAT_01090dc8, delayTimer.CombatTimeStamp_ElapsedTime(), delayTimer.CombatTimer_GetTargetTime());
+    apDebugText->Print(aeLocation, aeJustify, DAT_01090db8, pCombatStateNames[attackState], description);
     if (stateFlags.FUN_004a8ae0() && !actor->IsPathing())
         apDebugText->Print(aeLocation, aeJustify, DAT_01090d8c, stateFlags.HasNoFlag(4) ? DAT_01017b68 : DAT_01017b64,
                       stateFlags.HasNoFlag(8) ? DAT_01017b68 : DAT_01017b64,
@@ -3034,7 +3036,7 @@ void Dialogue9CF::StopIfSpeakerOutOfRange()
     {
         Actor* pkSpeaker = GetSpeaker();
         NiPoint3 kDelta = m_kListener.GetPos() - *(const NiPoint3*)((const Actor*)pkSpeaker)->GetPos();
-        if (kDelta.FUN_004a7290() >= *g_kTalkDistance9CF.Float() * *g_kTalkDistance9CF.Float())
+        if (kDelta.NiPoint3_SqrLength() >= *g_kTalkDistance9CF.Float() * *g_kTalkDistance9CF.Float())
             Stop();
     }
 }
@@ -3066,12 +3068,12 @@ bool CombatProcStub::IsTargetOutOfRange()
     return dist >= aRange * aRange;
 }
 
-struct FUN_006815c0
+struct NiPoint3_View // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_006815c0)
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
-    FUN_006815c0();
-    void FUN_004a0c90(float, int);
-    NiPoint3 FUN_004b4500(const NiPoint3&) const;
+    NiPoint3_View();
+    void NiMatrix3_MakeZRotation(float, int);
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3&) const;
 };
 struct Control057
 {
@@ -3335,7 +3337,7 @@ struct Control057
     virtual void v257();
     virtual bool Check(int);
 };
-extern Setting DAT_011cf968;
+extern Setting fAIUpdateMovementRestrictionsDistance; // src: XBOX_RETAIL_PDB 0x830179c0 (old: DAT_011cf968)
 float __cdecl BSMIN(float, float);
 struct State057
 {
@@ -3344,16 +3346,17 @@ struct State057
     short mask;
     bool left, right, forward, back;
     NiPoint3 position;
-    int UpdateDirection(Actor* actor, unsigned direction);
+    int CombatMovementRestrictions_CheckMovementRestrictions(Actor* actor, unsigned direction);
     bool CombatMovementRestrictions_IsLocationSafe(Actor*, const NiPoint3&);
     void UpdateFlags(unsigned short, bool);
 };
 // Initializes direction flags from controls, updates position, and for the given direction tests a rotated offset point, storing the result via UpdateFlags.
 // @fnv 0x009cff90
+// src: XBOX_RETAIL_PDB 0x8273c708
 // pdb: CombatMovementRestrictions::CheckMovementRestrictions | CombatProcedureAttackMelee.obj | debug, object-file run extension, low
 // pdb params: apAttacker, aiWhichDirection
 // pdb locals: flength, imoveMode, fratio, fwidth, rot, distance, backward, forward, left, right
-int State057::UpdateDirection(Actor* actor, unsigned direction)
+int State057::CombatMovementRestrictions_CheckMovementRestrictions(Actor* actor, unsigned direction)
 {
     if (!initialized)
     {
@@ -3368,13 +3371,13 @@ int State057::UpdateDirection(Actor* actor, unsigned direction)
     else if (!active && direction == 0)
     {
         NiPoint3 f = position.SubtractIntoVector(*(NiPoint3*)((const Actor*)actor)->GetPos());
-        if (f.FUN_00457990() < *DAT_011cf968.Setting_Float_00403e20())
+        if (f.FUN_00457990() < *fAIUpdateMovementRestrictionsDistance.Setting_Float_2())
             return 4;
     }
     position = *(NiPoint3*)((const Actor*)actor)->GetPos();
-    FUN_006815c0 a;
+    NiPoint3_View a;
     // The shared slot 0x2BC takes bool; this original call has no argument and returns float.
-    a.FUN_004a0c90(((float (__thiscall *)(Actor*))(*(void***)actor)[0xaf])(actor), 0);
+    a.NiMatrix3_MakeZRotation(((float (__thiscall *)(Actor*))(*(void***)actor)[0xaf])(actor), 0);
     float b = ((ActorMeleeCalls*)actor)->Actor_GetWidth();
     if (b == 0.0)
         b = 32.0f;
@@ -3385,7 +3388,7 @@ int State057::UpdateDirection(Actor* actor, unsigned direction)
     float d = b / e;
     if (d > 0.5 && d < 2.0)
     {
-        b = BSMAX_00404010(b, e);
+        b = BSMAX_2(b, e);
         e = b;
     }
     b = BSMIN(b, 64.0f);
@@ -3397,7 +3400,7 @@ int State057::UpdateDirection(Actor* actor, unsigned direction)
         NiPoint3 g(0.0f, -e, 0.0f);
         if (c & 2)
             g.y -= e;
-        g = a.FUN_004b4500(g).FUN_00439e90(position);
+        g = a.NiMatrix3_OperatorMultiply_2(g).NiPoint3_OperatorAdd(position);
         UpdateFlags(2, back ? CombatMovementRestrictions_IsLocationSafe(actor, g) : false);
         break;
     }
@@ -3405,7 +3408,7 @@ int State057::UpdateDirection(Actor* actor, unsigned direction)
         NiPoint3 h(0.0f, e, 0.0f);
         if (c & 1)
             h.y += e;
-        h = a.FUN_004b4500(h).FUN_00439e90(position);
+        h = a.NiMatrix3_OperatorMultiply_2(h).NiPoint3_OperatorAdd(position);
         UpdateFlags(1, forward ? CombatMovementRestrictions_IsLocationSafe(actor, h) : false);
         break;
     }
@@ -3413,7 +3416,7 @@ int State057::UpdateDirection(Actor* actor, unsigned direction)
         NiPoint3 i(-b, 0.0f, 0.0f);
         if (c & 4)
             i.x -= b;
-        i = a.FUN_004b4500(i).FUN_00439e90(position);
+        i = a.NiMatrix3_OperatorMultiply_2(i).NiPoint3_OperatorAdd(position);
         UpdateFlags(4, left ? CombatMovementRestrictions_IsLocationSafe(actor, i) : false);
         break;
     }
@@ -3421,7 +3424,7 @@ int State057::UpdateDirection(Actor* actor, unsigned direction)
         NiPoint3 j(b, 0.0f, 0.0f);
         if (c & 8)
             j.x += b;
-        j = a.FUN_004b4500(j).FUN_00439e90(position);
+        j = a.NiMatrix3_OperatorMultiply_2(j).NiPoint3_OperatorAdd(position);
         UpdateFlags(8, right ? CombatMovementRestrictions_IsLocationSafe(actor, j) : false);
         break;
     }
@@ -3429,48 +3432,48 @@ int State057::UpdateDirection(Actor* actor, unsigned direction)
     return 1;
 }
 
-class GlobalObject_0045d260
+class TutorialMenu_View4 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: GlobalObject_0045d260)
 {
   public:
     void FUN_00483710();
 };
-extern GlobalObject_0045d260 g_011f24e4;
-extern Setting originalRuntimeFloatSetting594;
+extern TutorialMenu_View4 CombatAIMelee; // src: XBOX_RETAIL_PDB 0x8308ae0c (old: g_011f24e4)
+extern Setting fCombatDistance; // src: XBOX_RETAIL_PDB 0x83017144 (old: originalRuntimeFloatSetting594)
 struct P12_9cc240
 {
     float dst0, y, z;
 };
-struct Act9cc240
+struct Actor_View16 // src: XBOX_DEBUG_PDB 0x82c1cf38 (old: Act9cc240)
 {
     bool DidPathingFail();
     bool Actor_IsPathValid();
-    float TESObjectREFR_GetScale_00567400();
+    float TESObjectREFR_GetScale_2();
 };
-struct Tgt9cc240
+struct TESObjectREFR_View259 // src: XBOX_RETAIL_PDB 0x82242f98 (old: Tgt9cc240)
 {
     P12_9cc240* TESObjectREFR_GetWorldLocation(P12_9cc240* p);
 };
-struct Proc9cc240
+struct CombatState_View23 // src: XBOX_RETAIL_PDB 0x82710430 (old: Proc9cc240)
 {
     void CombatState_SetLocationUnreachable(int);
-    void SetNodeBlockAndTimestamp(P12_9cc240*);
+    void CombatState_AddUnreachableLocation(P12_9cc240*);
 };
 struct Own9cc240
 {
-    Proc9cc240* CombatController_GetCombatState();
+    CombatState_View23* CombatController_GetCombatState();
 };
-struct Sub64_9cc240
+struct CombatMovementRestrictions_View7 // src: XBOX_RETAIL_PDB 0x8273ce60 (old: Sub64_9cc240)
 {
     void CombatMovementRestrictions_Update(Own9cc240*);
 };
-struct Sub48_9cc240
+struct CombatTimer_View // src: XBOX_DEBUG_PDB 0x82c52c40 (old: Sub48_9cc240)
 {
     bool CombatTimer_IsSet();
-    void FUN_008d7f40(float);
-    bool FUN_008d7f80();
+    void CombatTimer_Reset(float);
+    bool CombatTimer_Check();
     void TESWeightForm_InitializeDataComponent();
 };
-P12_9cc240* CombatUtilities_GetTargetFiringLocation(P12_9cc240* r, Tgt9cc240* t, int n);
+P12_9cc240* CombatUtilities_GetTargetFiringLocation(P12_9cc240* r, TESObjectREFR_View259* t, int n);
 struct CPAM9cc240
 {
     int m0;
@@ -3479,13 +3482,13 @@ struct CPAM9cc240
     int m10;
     int m14;
     char pad18[0x30];
-    Sub48_9cc240 m48;
+    CombatTimer_View m48;
     char pad49[0x13];
     float m5c;
     int m60;
-    Sub64_9cc240 m64;
-    Act9cc240* CombatProcedure_GetAttacker();
-    Tgt9cc240* GetTarget_00996e00();
+    CombatMovementRestrictions_View7 m64;
+    Actor_View16* CombatProcedure_GetAttacker();
+    TESObjectREFR_View259* CombatProcedure_GetTarget();
     void UpdateState();
     void FUN_00483710();
     unsigned int TESMain_GetThread();
@@ -3498,7 +3501,7 @@ struct CPAM9cc240
     float GetModifierValue();
     float CombatProcedureAttackMelee_GetCurrentAttackReach();
     void SetLookAtPoint(P12_9cc240*, int);
-    void ClearLookAtTarget_00996ea0();
+    void CombatProcedure_ClearLookAtTarget();
     void UpdateCombatState();
 };
 // @fnv 0x009cc240
@@ -3509,14 +3512,14 @@ void CPAM9cc240::UpdateCombatState()
     float _v;
     float a7;
     int h3;
-    Act9cc240* dst0;
+    Actor_View16* dst0;
     P12_9cc240 j;
     P12_9cc240 dst2;
     dst0 = CombatProcedure_GetAttacker();
-    Tgt9cc240* idxTmp;
-    idxTmp = GetTarget_00996e00();
+    TESObjectREFR_View259* idxTmp;
+    idxTmp = CombatProcedure_GetTarget();
     m5c = -1.0f;
-    g_011f24e4.FUN_00483710();
+    CombatAIMelee.FUN_00483710();
     m64.CombatMovementRestrictions_Update(m4);
     UpdateState();
     FUN_00483710();
@@ -3526,12 +3529,12 @@ void CPAM9cc240::UpdateCombatState()
         {
             if (!m48.CombatTimer_IsSet())
             {
-                m48.FUN_008d7f40(2.0f);
+                m48.CombatTimer_Reset(2.0f);
             }
-            else if (m48.FUN_008d7f80())
+            else if (m48.CombatTimer_Check())
             {
                 m4->CombatController_GetCombatState()->CombatState_SetLocationUnreachable(2);
-                m4->CombatController_GetCombatState()->SetNodeBlockAndTimestamp(idxTmp->TESObjectREFR_GetWorldLocation(&j));
+                m4->CombatController_GetCombatState()->CombatState_AddUnreachableLocation(idxTmp->TESObjectREFR_GetWorldLocation(&j));
                 CombatProcedure_SetFailed("Could not reach target");
             }
         }
@@ -3576,7 +3579,7 @@ void CPAM9cc240::UpdateCombatState()
     {
         _v = GetModifierValue();
         a7 = CombatProcedureAttackMelee_GetCurrentAttackReach();
-        if (_v - a7 < *originalRuntimeFloatSetting594.Float() * dst0->TESObjectREFR_GetScale_00567400() * 2.25)
+        if (_v - a7 < *fCombatDistance.Float() * dst0->TESObjectREFR_GetScale_2() * 2.25)
             bDone6 = true;
     }
     if (bDone6)
@@ -3586,14 +3589,14 @@ void CPAM9cc240::UpdateCombatState()
     }
     else
     {
-        ClearLookAtTarget_00996ea0();
+        CombatProcedure_ClearLookAtTarget();
     }
-    g_011f24e4.FUN_00483710();
+    CombatAIMelee.FUN_00483710();
 }
 
 struct Seq150
 {
-    int FUN_008041a0();
+    int ActiveEffect_GetDisplacementSpell();
 };
 struct Anim150
 {
@@ -3604,13 +3607,13 @@ struct State150
     bool GetModifierKey();
     void CombatController_SetBlock(int);
 };
-unsigned int FUN_00487f50();
+unsigned int crt_Random();
 struct C150
 {
     int pad;
     State150* m04;
     ActorMeleeCalls* CombatProcedure_GetAttacker();
-    ActorMeleeCalls* GetTarget_00996e00();
+    ActorMeleeCalls* CombatProcedure_GetTarget();
     int FUN_00825c00();
     void CombatProcedureAttackMelee_SetCombatState(int);
     float GetModifierValue();
@@ -3624,10 +3627,10 @@ struct C150
 void C150::CombatProcedureAttackMelee_CheckStopBlocking()
 {
     if (((Anim150*)CombatProcedure_GetAttacker()->GetAnimData()) && ((Anim150*)CombatProcedure_GetAttacker()->GetAnimData())->Animation_GetCurrentSequence(2) &&
-        ((Anim150*)CombatProcedure_GetAttacker()->GetAnimData())->Animation_GetCurrentSequence(2)->FUN_008041a0() != 1)
+        ((Anim150*)CombatProcedure_GetAttacker()->GetAnimData())->Animation_GetCurrentSequence(2)->ActiveEffect_GetDisplacementSpell() != 1)
         return;
     ActorMeleeCalls* actor2 = CombatProcedure_GetAttacker();
-    ActorMeleeCalls* target7 = GetTarget_00996e00();
+    ActorMeleeCalls* target7 = CombatProcedure_GetTarget();
     if (m04->GetModifierKey() || FUN_00825c00() == 1)
     {
         if (!target7)
@@ -3640,7 +3643,7 @@ void C150::CombatProcedureAttackMelee_CheckStopBlocking()
             return;
         }
         bool active = target7->Actor_IsAttacking();
-        bool action = target7->GetAnimAction_008a7570() == 4;
+        bool action = target7->Actor_GetAnimAction() == 4;
         bool state2 = false;
         if (((State150*)target7->GetCombatController()))
             state2 = ((State150*)target7->GetCombatController())->GetModifierKey();
@@ -3650,7 +3653,7 @@ void C150::CombatProcedureAttackMelee_CheckStopBlocking()
         bool blocked = target7->GetIsParalyzed() || target7->GetHasKnockedState() || target7->Actor_IsUnConscious() || target7->Actor_IsSleeping() ||
                        target7->Actor_IsRestrained();
         if (!(!(elapsedTmp > limit) && !blocked && !action && !state2 &&
-              (FUN_00487f50() % 100 >= 5 || (active && !flag_)) && actor2->GetBlocked()))
+              (crt_Random() % 100 >= 5 || (active && !flag_)) && actor2->GetBlocked()))
         {
             if (actor2->GetBlocked())
                 actor2->Actor_SetBlock(false);
@@ -3663,14 +3666,14 @@ void C150::CombatProcedureAttackMelee_CheckStopBlocking()
 
 
 
-struct CombatProcedure_shell : public FUN_009cde10_shell
+struct CombatProcedure_shell : public CombatProcedureAttackMelee_View2
 {
     int unk00;
     void* m_04;
 
     int TESMain_GetThread();
     ActorMeleeCalls* CombatProcedure_GetAttacker();
-    Actor* GetTarget_00996e00();
+    Actor* CombatProcedure_GetTarget();
     void CombatProcedureAttackMelee_StartAdvance();
     void CombatProcedureAttackMelee_MoveToFaceTargetLocation(CombatVec3*);
     unsigned char IsWithinThreshold(float, float, int);
@@ -3698,7 +3701,7 @@ void CombatProcedure_shell::CombatProcedureAttackMelee_HandleClose()
     }
 
     actor = this->CombatProcedure_GetAttacker();
-    target8 = this->GetTarget_00996e00();
+    target8 = this->CombatProcedure_GetTarget();
     f0c = this->GetModifierValue();
     fX = this->CombatProcedureAttackMelee_GetCurrentAttackReach();
     wVal = (unsigned short)actor->GetActorStateFlags();
@@ -3711,7 +3714,7 @@ void CombatProcedure_shell::CombatProcedureAttackMelee_HandleClose()
 
     CombatUtilities_ComputeFaceTargetLocation(&vec1c3, actor, (CombatAttackVT*)target8, (int)&*(NiPoint3*)((const Actor*)target8)->GetPos(), this->CombatProcedureAttackMelee_GetCurrentAttackReach());
 
-    if (f0c > *originalRuntimeFloatSetting593.Float() * 2)
+    if (f0c > *fCombatMinEngageDistance.Float() * 2)
     {
         if (!this->GetSection())
         {
@@ -3743,7 +3746,7 @@ void CombatProcedure_shell::CombatProcedureAttackMelee_HandleClose()
 
     if (this->IsWithinThreshold(f0c, fX, 0))
     {
-        if ((wVal & 2) && f0c < *originalRuntimeFloatSetting593.Float())
+        if ((wVal & 2) && f0c < *fCombatMinEngageDistance.Float())
         {
             this->UpdateState();
         }
@@ -4165,18 +4168,18 @@ struct ZActor
     virtual void v132();
     virtual void v133();
     virtual bool Check();
-    ZProcess* FUN_008d8520();
+    ZProcess* BSShaderNoLightingProperty_GetBaseTexture();
     bool IsWaitingOnPath();
     bool Actor_IsStoppingMovement();
     bool Actor_GetCurrentPathfindingGoal(B006815c0*);
-    bool FUN_008b3bb0();
+    bool Actor_IsPathingComplete();
     bool GetBlocked();
     void Actor_SetBlock(bool);
 };
 void __cdecl CombatUtilities_ComputeFaceTargetLocation(ZPoint*, ZActor*, ZActor*, const ZPoint&, float);
 float __cdecl CombatUtilities_GetAttackerTargetExtentSum(ZActor*, ZActor*);
 bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(ZActor*, ZActor*, int);
-extern Setting g_011cf27c;
+extern Setting fCombatAdvanceNormalAttackChance; // src: XBOX_RETAIL_PDB 0x830171bc (old: g_011cf27c)
 extern double DAT_01017a40;
 struct ZMelee
 {
@@ -4185,7 +4188,7 @@ struct ZMelee
     int unk08, unk0C, unk10, unk14;
     int TESMain_GetThread();
     ZActor* CombatProcedure_GetAttacker();
-    ZActor* GetTarget_00996e00();
+    ZActor* CombatProcedure_GetTarget();
     float GetModifierValue();
     float CombatProcedureAttackMelee_GetCurrentAttackReach();
     bool IsTargetOutOfRange();
@@ -4208,11 +4211,11 @@ void ZMelee::CombatProcedureAttackMelee_HandleAdvance()
     if (TESMain_GetThread() != 4)
         return;
     ZActor* actor2 = CombatProcedure_GetAttacker();
-    ZActor* target2 = GetTarget_00996e00();
+    ZActor* target2 = CombatProcedure_GetTarget();
     float distance3 = GetModifierValue();
     float kReach = CombatProcedureAttackMelee_GetCurrentAttackReach();
     bool mid4 = IsTargetOutOfRange();
-    ZProcess* process2 = actor2->FUN_008d8520();
+    ZProcess* process2 = actor2->BSShaderNoLightingProperty_GetBaseTexture();
     if ((CombatProcedureAttackMelee_OutsideAttackRange(distance3, kReach, 0) && CombatController_HasLineOfSight((void*)unk04)) || !CombatController_HasLineOfSight((void*)unk04))
     {
         ZPoint point2;
@@ -4230,7 +4233,7 @@ void ZMelee::CombatProcedureAttackMelee_HandleAdvance()
         if (!ready3)
             CombatProcedureAttackMelee_MoveToFaceTargetLocation(&point2);
     }
-    if (actor2->FUN_008b3bb0())
+    if (actor2->Actor_IsPathingComplete())
     {
         if (!mid4)
             CombatProcedureAttackMelee_StartEngage();
@@ -4239,7 +4242,7 @@ void ZMelee::CombatProcedureAttackMelee_HandleAdvance()
         actor2->Actor_SetBlock(false);
     else if (IsWithinThreshold(distance3, kReach, 0) && CombatController_HasLineOfSight((void*)unk04))
     {
-        if (mid4 && distance3 < *originalRuntimeFloatSetting593.Float() * 2.0f)
+        if (mid4 && distance3 < *fCombatMinEngageDistance.Float() * 2.0f)
             CombatProcedureAttackMelee_StartClose();
         else
             CombatProcedureAttackMelee_StartEngage();
@@ -4250,10 +4253,10 @@ void ZMelee::CombatProcedureAttackMelee_HandleAdvance()
         if (CombatUtilities_IsTargetWithinStrikeAngle(actor2, target2, 0))
         {
             int topicB = GetCurrentWeapon((int)unk04);
-            if (DialogueRandom() % 100 < (int)(*g_011cf27c.Float() * DAT_01017a40))
+            if (DialogueRandom() % 100 < (int)(*fCombatAdvanceNormalAttackChance.Float() * DAT_01017a40))
             {
                 int attackVal = 255;
-                if (actor2->Anim(1, DAT_011a8244, 0)->Animation_FindNextNoteKey() == 108)
+                if (actor2->Anim(1, NiControllerSequence_pMorphTag, 0)->Animation_FindNextNoteKey() == 108)
                     attackVal = 26;
                 else
                     attackVal = 32;
@@ -4531,7 +4534,7 @@ struct ActorProcess_9cf
 
 struct Obj_9cf
 {
-    char GetByteAtOffsetAD();
+    char TESCombatStyle_GetRushingAttackPercentChance();
 };
 
 struct Context_9cf
@@ -4547,15 +4550,15 @@ struct Context_9cf
 struct CTSHelper
 {
     int m_val;
-    void* FUN_00435de0(float);
-    float FUN_00435e00();
+    void* CombatTimeStamp_Constructor(float);
+    float CombatTimeStamp_ElapsedTime();
 };
 
 bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(ActorMeleeCalls*, ActorMeleeCalls*, int);
 bool __cdecl CombatUtilities_CalculateLOS(ActorMeleeCalls*, ActorMeleeCalls*, void*, void*, int, int);
 float __cdecl CombatTimer_GetTimer();
 
-struct FUN_009cf090_Class
+struct CombatProcedureAttackMelee_View3 // src: XBOX_RETAIL_PDB 0x8273b8a0 (old: FUN_009cf090_Class)
 {
     int unk00;
     Context_9cf* m_04;
@@ -4566,7 +4569,7 @@ struct FUN_009cf090_Class
 
     int FUN_00825c00();
     ActorMeleeCalls* CombatProcedure_GetAttacker();
-    ActorMeleeCalls* GetTarget_00996e00();
+    ActorMeleeCalls* CombatProcedure_GetTarget();
     int CombatProcedureAttackMelee_SelectPowerAttack(float, float, bool, bool, int);
     bool CombatProcedureAttackMelee_CanDoPowerAttack(int);
     void CombatProcedureAttackMelee_StartAttack(int, int);
@@ -4580,7 +4583,7 @@ struct FUN_009cf090_Class
 // pdb: CombatProcedureAttackMelee::CheckForwardPowerAttack | CombatProcedureAttackMelee.obj | retail, call graph, high
 // pdb params: afDistance, afReach
 // pdb locals: ptarget, bmidAttack, btargetRecoiling, btargetPostAttack, etargetAnimAction, btargetAttacking, eattack, btargetBlocking, pattacker, idieRoll, fattackScore, fholdScore, fblockScore
-void FUN_009cf090_Class::CombatProcedureAttackMelee_CheckForwardPowerAttack(float afDistance, float afReach)
+void CombatProcedureAttackMelee_View3::CombatProcedureAttackMelee_CheckForwardPowerAttack(float afDistance, float afReach)
 {
     ActorMeleeCalls* pkActorVal;
     bool bTargetRecoiling;
@@ -4604,13 +4607,13 @@ void FUN_009cf090_Class::CombatProcedureAttackMelee_CheckForwardPowerAttack(floa
         }
 
         pkActorVal = this->CombatProcedure_GetAttacker();
-        pkTarget5 = this->GetTarget_00996e00();
+        pkTarget5 = this->CombatProcedure_GetTarget();
         if (!pkTarget5)
         {
             return;
         }
 
-        if (this->m_timer60.FUN_00435e00() < 1.0)
+        if (this->m_timer60.CombatTimeStamp_ElapsedTime() < 1.0)
         {
             return;
         }
@@ -4620,18 +4623,18 @@ void FUN_009cf090_Class::CombatProcedureAttackMelee_CheckForwardPowerAttack(floa
             return;
         }
 
-        if (!((ActorProcess_9cf*)pkActorVal->FUN_008d8520())->V254())
+        if (!((ActorProcess_9cf*)pkActorVal->BSShaderNoLightingProperty_GetBaseTexture())->V254())
         {
             return;
         }
 
-        bInAttackAnim5 = (((AnimData_9cf*)pkActorVal->GetAnimData()) != 0) ? FUN_005f2670(((AnimData_9cf*)pkActorVal->GetAnimData())->Animation_GetGroup(4)) : false;
+        bInAttackAnim5 = (((AnimData_9cf*)pkActorVal->GetAnimData()) != 0) ? TESAnimGroup_IsPowerAttackAction(((AnimData_9cf*)pkActorVal->GetAnimData())->Animation_GetGroup(4)) : false;
         if (bInAttackAnim5)
         {
             return;
         }
 
-        if (pkActorVal->IsCharacter() && pkActorVal->IsSwimming_005a2030())
+        if (pkActorVal->IsCharacter() && pkActorVal->Actor_IsSwimming())
         {
             return;
         }
@@ -4646,7 +4649,7 @@ void FUN_009cf090_Class::CombatProcedureAttackMelee_CheckForwardPowerAttack(floa
             return;
         }
 
-        iAnimAction4 = pkTarget5->GetAnimAction_008a7570();
+        iAnimAction4 = pkTarget5->Actor_GetAnimAction();
         bTargetAttacking4 = pkTarget5->Actor_IsAttacking();
         bTargetMidAttack3 = (iAnimAction4 == 4);
         bTargetPostAttack_2 = (iAnimAction4 == 8 || iAnimAction4 == 10);
@@ -4658,16 +4661,16 @@ void FUN_009cf090_Class::CombatProcedureAttackMelee_CheckForwardPowerAttack(floa
             if (this->CombatProcedureAttackMelee_CanDoPowerAttack(iAttack4))
             {
                 iRandA = DialogueRandom() % 100;
-                if (iRandA < this->m_04->GetCurrentCombatStyle()->GetByteAtOffsetAD())
+                if (iRandA < this->m_04->GetCurrentCombatStyle()->TESCombatStyle_GetRushingAttackPercentChance())
                 {
-                    fChanceTmp = CalculateWeightedValue((int)this->m_04->GetCurrentCombatStyle(), this->m_04->CombatController_GetAttackSkill(),
+                    fChanceTmp = CombatFormulas_ChooseAttack((int)this->m_04->GetCurrentCombatStyle(), this->m_04->CombatController_GetAttackSkill(),
                                                         pkActorVal->GetActorValueAsInteger(11), bTargetAttacking4,
                                                         !this->m_04->GetCurrentWeapon(), bTargetPostAttack_2,
                                                         pkTarget5->GetHasKnockedState(), bTargetRecoiling);
 
                     fPercent4 = CombatFormulas_ChooseBlock((Obj*)this->m_04->GetCurrentCombatStyle(), 50, 50, false, bTargetAttacking4);
 
-                    aFMax = BSMAX_00404010(100.0 - (fChanceTmp + fPercent4), *DAT_011cea38.Setting_Float_00403e20());
+                    aFMax = BSMAX_2(100.0 - (fChanceTmp + fPercent4), *DAT_011cea38.Setting_Float_2());
 
                     if (fChanceTmp > fPercent4 && fChanceTmp > aFMax)
                     {
@@ -4678,7 +4681,7 @@ void FUN_009cf090_Class::CombatProcedureAttackMelee_CheckForwardPowerAttack(floa
                         }
                         else
                         {
-                            helper_.FUN_00435de0(CombatTimer_GetTimer());
+                            helper_.CombatTimeStamp_Constructor(CombatTimer_GetTimer());
                             this->m_timer60 = helper_;
                         }
                     }
@@ -4703,7 +4706,8 @@ struct Obj641
 };
 // Computes a weighted value from object fields scaled by a percent ratio, applying optional additive and multiplicative modifiers.
 // @fnv 0x00644680
-float __cdecl CalculateWeightedValue(Obj641* object, int percent, int unused, bool useMult, bool useThird,
+// src: XBOX_RETAIL_PDB 0x82449918
+float __cdecl CombatFormulas_ChooseAttack(Obj641* object, int percent, int unused, bool useMult, bool useThird,
                                      bool useFirst, bool useSecond, bool useLast)
 {
     float value;
@@ -4872,8 +4876,8 @@ float ProcX::CombatProcedureAttackMelee_GetMovingTargetVelocity()
 {
     FUN_009cfe90_Vector value;
 
-    if (reinterpret_cast<CombatAttackHelper*>(this)->GetTarget_00996e00() == 0 ||
-        !reinterpret_cast<Actor*>(reinterpret_cast<CombatAttackHelper*>(this)->GetTarget_00996e00())
+    if (reinterpret_cast<CombatAttackHelper*>(this)->CombatProcedure_GetTarget() == 0 ||
+        !reinterpret_cast<Actor*>(reinterpret_cast<CombatAttackHelper*>(this)->CombatProcedure_GetTarget())
              ->IsMoving_004938e0())
         return 0.0f;
 
@@ -4881,7 +4885,7 @@ float ProcX::CombatProcedureAttackMelee_GetMovingTargetVelocity()
     value.y = DAT_011f4270;
     value.z = DAT_011f4274;
 
-    reinterpret_cast<Actor*>(reinterpret_cast<CombatAttackHelper*>(this)->GetTarget_00996e00())
+    reinterpret_cast<Actor*>(reinterpret_cast<CombatAttackHelper*>(this)->CombatProcedure_GetTarget())
         ->Unk_AB(*(NiPoint3*)&value.x);
 
     return value.NiPoint3_XYLength();
@@ -4915,11 +4919,11 @@ struct Shape
     int data[9];
     Shape(int, float, float);
 };
-extern "C" char DAT_011cf120;
-extern "C" char DAT_011cf4e0;
+extern "C" char fMovementNearTargetAvoidCost; // src: XBOX_RETAIL_PDB 0x8301646c (old: DAT_011cf120)
+extern "C" char fMovementNearTargetAvoidRadius; // src: XBOX_RETAIL_PDB 0x83016460 (old: DAT_011cf4e0)
 struct Act
 {
-    float FUN_008be1b0();
+    float Actor_GetRadius();
     void PathToLocation(Req*, void const*, unsigned, unsigned, float, Avoid*);
     void SetPathingRequestAvoidNodes(Req*);
 };
@@ -4934,12 +4938,12 @@ struct Holder
 };
 unsigned char __cdecl CombatUtilities_CalculateLOS(Act*, Targ*, NiPoint3*, int, int, int);
 float __cdecl CombatUtilities_ComputeFaceTargetDistance(Act*, Targ*, float);
-struct C009ce5b0
+struct CombatProcedureAttackMelee_View5 // src: XBOX_RETAIL_PDB 0x8273b010 (old: C009ce5b0)
 {
     int pad;
     Holder* holder;
     Act* CombatProcedure_GetAttacker();
-    Targ* GetTarget_00996e00();
+    Targ* CombatProcedure_GetTarget();
     float CombatProcedureAttackMelee_GetCurrentAttackReach();
     void CombatProcedureAttackMelee_MoveToFaceTargetLocation(NiPoint3* arFaceTargetLocation);
 };
@@ -4949,25 +4953,25 @@ struct C009ce5b0
 // pdb: CombatProcedureAttackMelee::MoveToFaceTargetLocation | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
 // pdb params: arFaceTargetLocation
 // pdb locals: ptarget, pathingRequest, faceTargetPathingLocation, pattacker, spavoidNodeArray, fradius
-void C009ce5b0::CombatProcedureAttackMelee_MoveToFaceTargetLocation(NiPoint3* arFaceTargetLocation)
+void CombatProcedureAttackMelee_View5::CombatProcedureAttackMelee_MoveToFaceTargetLocation(NiPoint3* arFaceTargetLocation)
 {
     Act* actor2 = CombatProcedure_GetAttacker();
-    Targ* target = GetTarget_00996e00();
+    Targ* target = CombatProcedure_GetTarget();
     Req request;
     PathingLocation location(*(const NiPoint3*)arFaceTargetLocation, (void*)actor2);
-    if (location.IsValidLocation(actor2->FUN_008be1b0()) &&
+    if (location.IsValidLocation(actor2->Actor_GetRadius()) &&
         CombatUtilities_CalculateLOS(actor2, target, arFaceTargetLocation, target->v07d(), 0, 30))
     {
         Ptr avoidX(new Avoid);
-        avoidX.Modelloader_GetReferencedThis()->AppendNode(Shape(target->v07d(), *((Setting*)&DAT_011cf4e0)->Setting_Float_00403e20(),
-                                                  *((Setting*)&DAT_011cf120)->Setting_Float_00403e20()));
-        actor2->PathToLocation(&request, &location.FUN_005c3420(), (unsigned)location.FUN_006dd4f0(), (unsigned)location.FUN_00441110(), 5.0f,
+        avoidX.Modelloader_GetReferencedThis()->AppendNode(Shape(target->v07d(), *((Setting*)&fMovementNearTargetAvoidRadius)->Setting_Float_2(),
+                                                  *((Setting*)&fMovementNearTargetAvoidCost)->Setting_Float_2()));
+        actor2->PathToLocation(&request, &location.PathingLocation_GetLocation(), (unsigned)location.PathingLocation_GetCell(), (unsigned)location.FUN_00441110(), 5.0f,
                              avoidX.Modelloader_GetReferencedThis());
     }
     else
     {
         float distance = 10.0f;
-        if ((unsigned char)GetByteAtOffset70(holder->CombatController_GetCombatState()))
+        if ((unsigned char)CombatState_GetHasTargetLineOfSight(holder->CombatController_GetCombatState()))
             distance = CombatUtilities_ComputeFaceTargetDistance(actor2, target, CombatProcedureAttackMelee_GetCurrentAttackReach());
         actor2->PathToLocation(&request, (void*)target->v07d(), target->FUN_008d6f30(), (unsigned)target->TESObjectREFR_GetWorldSpace(),
                              distance, 0);
@@ -4976,11 +4980,11 @@ void C009ce5b0::CombatProcedureAttackMelee_MoveToFaceTargetLocation(NiPoint3* ar
 }
 }  // namespace fnv_009ce5b0
 
-struct FUN_00996de0_ClassQ
+struct CombatProcedure_View3 // src: XBOX_DEBUG_PDB 0x82d58fb8 (old: FUN_00996de0_ClassQ)
 {
     Actor* CombatProcedure_GetAttacker();
 };
-struct FUN_00980070_shellQ
+struct CombatController_View20 // src: XBOX_DEBUG_PDB 0x82d2ef90 (old: FUN_00980070_shellQ)
 {
     unsigned int GetCurrentCombatStyle();
 };
@@ -4991,15 +4995,15 @@ struct FUN_00980070_shellQ
 // pdb: CombatProcedureAttackMelee::OutsideAttackRange | CombatProcedureAttackMelee.obj | retail, upstream name already matches, high
 // pdb params: afDistance, afReach, aeAttackWithinReach
 // pdb locals: bresult, ffudge, bpowerAttacksOnly, pattacker
-unsigned char FUN_009cde10_shell::CombatProcedureAttackMelee_OutsideAttackRange(float afDistance, float afReach, int aeAttackWithinReach)
+unsigned char CombatProcedureAttackMelee_View2::CombatProcedureAttackMelee_OutsideAttackRange(float afDistance, float afReach, int aeAttackWithinReach)
 {
     Actor* pTarget3;
     bool bFlag;
     float m_fPackageValue;
     unsigned char bResult = 0;
 
-    pTarget3 = ((FUN_00996de0_ClassQ*)this)->CombatProcedure_GetAttacker();
-    bFlag = ((CombatNode_combatprocedureattackmelee*)(*(FUN_00980070_shellQ**)((char*)this + 4))->GetCurrentCombatStyle())->GetByteAtOffset8C() >= 100;
+    pTarget3 = ((CombatProcedure_View3*)this)->CombatProcedure_GetAttacker();
+    bFlag = ((CombatNode_combatprocedureattackmelee*)(*(CombatController_View20**)((char*)this + 4))->GetCurrentCombatStyle())->GetByteAtOffset8C() >= 100;
     m_fPackageValue = 0.0f;
     if (afDistance >= afReach + m_fPackageValue)
     {

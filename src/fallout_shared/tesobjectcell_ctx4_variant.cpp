@@ -19,7 +19,7 @@ struct Pointer;
 struct Name
 {
     const char* TESModel_GetModel();
-    void FUN_00489100(int);
+    void TESFullName_SetFullName(int);
     unsigned int unk0, unk4;
 };
 struct Extra
@@ -189,10 +189,10 @@ struct Reference
 
     virtual const char* Name();
 
-    bool FUN_004013e0();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    bool TESForm_GetInitialized();
+    unsigned int TESForm_GetFormID();
     void* BGSSaveFormBuffer_GetForm();
-    NiPoint3* FUN_00430830();
+    NiPoint3* TESObjectREFR_GetAngleOnReference();
     Cell* FUN_008d6f30();
 };
 
@@ -213,28 +213,28 @@ struct Pointer
 struct Collection
 {
     unsigned int GetReferenceFlags();
-    Pointer FUN_00464f60(unsigned int);
+    Pointer NavMeshArray_GetNavMeshByIndex(unsigned int);
 };
 
 struct World
 {
-    bool FUN_004623f0(bool);
+    bool BGSSaveLoadGame_SetThreadAllowChanges(bool);
     void ApplyUnloadedChanges(Reference*);
 };
-extern World* DAT_011ddf38;
+extern World* pSaveLoadGame; // src: XBOX_RETAIL_PDB 0x83077260 (old: DAT_011ddf38)
 
 struct Manager
 {
     void TESSaveLoadGame_LoadForm(Reference*);
-    bool FUN_0047c850();
+    bool TESActorBaseData_GetCanBeAllRaces();
     void TESSaveLoadGame_LoadCell(Cell*);
     bool TESSaveLoadGame_GetInitArrayExists();
     void FUN_004534f0(bool);
     void TESSaveLoadGame_InitForms(int, int, int);
-    void FUN_0085f850(int);
+    void TESSaveLoadGame_LoadQueuedData(int);
 };
-extern Manager* DAT_011de45c;
-extern void* DAT_011ca254;
+extern Manager* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+extern void* pNorthMarker; // src: XBOX_RETAIL_PDB 0x8306a338 (old: DAT_011ca254)
 
 extern char DAT_0102ece8, DAT_0102ec58, DAT_0102ebd0, DAT_0102eb60, DAT_0102eb10, DAT_01183028, DAT_0118a8d0;
 extern double DAT_0101a6b0;
@@ -243,8 +243,8 @@ int MessageHandler_QWarningCount();
 void MessageHandler_IncDisableWarningCount(int);
 void MessageHandler_SetWarningCount(int);
 unsigned int FUN_00ec6130(const char*);
-void Warning_005b5e40(const char*, ...);
-void ResolveFormID(unsigned int*, int);
+void crt_Warning(const char*, ...);
+void TESForm_AddCompileIndex(unsigned int*, int);
 TESForm* TESForm_GetFormByNumericID(unsigned int);
 extern "C" void* __cdecl __RTDynamicCast(void*, int, void*, void*, int);
 
@@ -256,17 +256,17 @@ struct Cell : Reference
     unsigned int unk20, unk24;
     Extra extra;
 
-    bool FUN_00425fd0();
-    void FUN_00484ab0(int);
-    Cell* FUN_0054ddd0();
-    int FUN_00544c60();
-    int FUN_00544c30();
+    bool TESObjectCELL_GetInterior();
+    void TESForm_SetInitialized(int);
+    Cell* TESObjectCELL_GetWorldSpace();
+    int TESObjectCELL_GetDataY();
+    int TESObjectCELL_GetDataX();
     unsigned int GetLightingTemplate();
-    int FUN_00484e60(int);
-    void SetLightingTemplate_00558b60(void*);
+    int TESForm_GetFile(int);
+    void TESObjectCELL_SetLightingTemplate(void*);
     Node* GetRefList_009604f0();
     Extras* GetExtraDataList();
-    bool FUN_005516c0();
+    bool TESObjectCELL_GetPersistentCell();
     Collection* DetailedActorPathHandler_GetCurrentNodeIndex();
     void TESObjectCELL_InitItem();
 };
@@ -278,19 +278,19 @@ struct Cell : Reference
 void Cell::TESObjectCELL_InitItem()
 {
 
-    if (!FUN_004013e0())
+    if (!TESForm_GetInitialized())
     {
 
         int saved = MessageHandler_QWarningCount();
         MessageHandler_IncDisableWarningCount(1);
         MessageHandler_SetWarningCount(0);
         extra.ExtraDataList_InitItem(this);
-        if (!FUN_00425fd0())
-            editorName.FUN_00489100(0);
-        FUN_00484ab0(1);
+        if (!TESObjectCELL_GetInterior())
+            editorName.TESFullName_SetFullName(0);
+        TESForm_SetInitialized(1);
 
         if (editorName.TESModel_GetModel() && FUN_00ec6130(editorName.TESModel_GetModel()) > 33)
-            Warning_005b5e40(&DAT_0102ece8, editorName.TESModel_GetModel(), Name(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            crt_Warning(&DAT_0102ece8, editorName.TESModel_GetModel(), Name(), TESForm_GetFormID());
 
         MessageHandler_IncDisableWarningCount(0);
         int errors = MessageHandler_QWarningCount();
@@ -298,48 +298,48 @@ void Cell::TESObjectCELL_InitItem()
 
         if (errors)
         {
-            Cell* other = FUN_0054ddd0();
-            if (!FUN_00425fd0())
+            Cell* other = TESObjectCELL_GetWorldSpace();
+            if (!TESObjectCELL_GetInterior())
             {
                 if (other)
-                    Warning_005b5e40(&DAT_0102ec58, Name(), GetHavokWorldObjectCountInSceneGraph_0084e3a0(), FUN_00544c30(), FUN_00544c60(), other->Name(),
-                                 other->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                    crt_Warning(&DAT_0102ec58, Name(), TESForm_GetFormID(), TESObjectCELL_GetDataX(), TESObjectCELL_GetDataY(), other->Name(),
+                                 other->TESForm_GetFormID());
                 else
-                    Warning_005b5e40(&DAT_0102ebd0, Name(), GetHavokWorldObjectCountInSceneGraph_0084e3a0(), FUN_00544c30(), FUN_00544c60());
+                    crt_Warning(&DAT_0102ebd0, Name(), TESForm_GetFormID(), TESObjectCELL_GetDataX(), TESObjectCELL_GetDataY());
             }
             else
-                Warning_005b5e40(&DAT_0102eb60, Name(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                crt_Warning(&DAT_0102eb60, Name(), TESForm_GetFormID());
         }
 
         if (GetLightingTemplate())
         {
             unsigned int handle = GetLightingTemplate();
-            ResolveFormID(&handle, FUN_00484e60(-1));
+            TESForm_AddCompileIndex(&handle, TESForm_GetFile(-1));
             BGSLightingTemplate* resolved = dynamic_cast<BGSLightingTemplate*>(TESForm_GetFormByNumericID(handle));
-            SetLightingTemplate_00558b60(resolved);
+            TESObjectCELL_SetLightingTemplate(resolved);
             if (!resolved && handle)
-                Warning_005b5e40(&DAT_0102eb10, handle, Name(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                crt_Warning(&DAT_0102eb10, handle, Name(), TESForm_GetFormID());
         }
     }
 
-    bool oldState = DAT_011ddf38->FUN_004623f0(false);
+    bool oldState = pSaveLoadGame->BGSSaveLoadGame_SetThreadAllowChanges(false);
     Node* node = GetRefList_009604f0();
     Node* previous = 0;
 
     while (node && !node->FUN_008256d0())
     {
         Reference* reference = *node->FUN_006815c0();
-        if (!reference->FUN_004013e0())
+        if (!reference->TESForm_GetInitialized())
         {
             reference->Load();
-            DAT_011de45c->TESSaveLoadGame_LoadForm(reference);
-            DAT_011ddf38->ApplyUnloadedChanges(reference);
+            pSaveLoadGameOLD->TESSaveLoadGame_LoadForm(reference);
+            pSaveLoadGame->ApplyUnloadedChanges(reference);
         }
 
-        if (FUN_00425fd0() && reference->BGSSaveFormBuffer_GetForm() == DAT_011ca254)
-            GetExtraDataList()->ExtraDataList_SetNorthRotation(reference->FUN_00430830()->z * DAT_0101a6b0);
+        if (TESObjectCELL_GetInterior() && reference->BGSSaveFormBuffer_GetForm() == pNorthMarker)
+            GetExtraDataList()->ExtraDataList_SetNorthRotation(reference->TESObjectREFR_GetAngleOnReference()->z * DAT_0101a6b0);
 
-        if (!FUN_005516c0() && reference->FUN_008d6f30() != this)
+        if (!TESObjectCELL_GetPersistentCell() && reference->FUN_008d6f30() != this)
         {
             if (previous)
                 node = previous->FUN_00726070();
@@ -357,24 +357,24 @@ void Cell::TESObjectCELL_InitItem()
     {
         for (unsigned int i = 0; i < DetailedActorPathHandler_GetCurrentNodeIndex()->GetReferenceFlags(); i++)
         {
-            Pointer item = DetailedActorPathHandler_GetCurrentNodeIndex()->FUN_00464f60(i);
+            Pointer item = DetailedActorPathHandler_GetCurrentNodeIndex()->NavMeshArray_GetNavMeshByIndex(i);
             item.Modelloader_GetReferencedThis()->Load();
-            DAT_011ddf38->ApplyUnloadedChanges(item.AnimatingText_GetFullText());
+            pSaveLoadGame->ApplyUnloadedChanges(item.AnimatingText_GetFullText());
         }
     }
 
-    DAT_011ddf38->FUN_004623f0(oldState);
+    pSaveLoadGame->BGSSaveLoadGame_SetThreadAllowChanges(oldState);
 
-    if (DAT_011de45c->FUN_0047c850())
+    if (pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces())
     {
-        DAT_011de45c->TESSaveLoadGame_LoadCell(this);
-        if (!DAT_011de45c->FUN_0047c850() && DAT_011de45c->TESSaveLoadGame_GetInitArrayExists())
+        pSaveLoadGameOLD->TESSaveLoadGame_LoadCell(this);
+        if (!pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces() && pSaveLoadGameOLD->TESSaveLoadGame_GetInitArrayExists())
         {
-            bool state = DAT_011de45c->FUN_0047c850();
-            DAT_011de45c->FUN_004534f0(true);
-            DAT_011de45c->TESSaveLoadGame_InitForms(0, 0, 0);
-            DAT_011de45c->FUN_0085f850(0);
-            DAT_011de45c->FUN_004534f0(state);
+            bool state = pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces();
+            pSaveLoadGameOLD->FUN_004534f0(true);
+            pSaveLoadGameOLD->TESSaveLoadGame_InitForms(0, 0, 0);
+            pSaveLoadGameOLD->TESSaveLoadGame_LoadQueuedData(0);
+            pSaveLoadGameOLD->FUN_004534f0(state);
         }
     }
 }

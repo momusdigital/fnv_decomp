@@ -48,8 +48,8 @@ public:
     void SetAccumulator(MenuTarget* apAccumulator);
     void SetCullMode(unsigned int aeType);
     void SetCompoundFrustum(TaskArg1* frustum);
-    void FUN_004a0f60();
-    void* FUN_004a0ff0(unsigned int flags);
+    void BSCullingProcess_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
     void AppendVirtual(NiGeometry& kVisible);
 
     int unk90;

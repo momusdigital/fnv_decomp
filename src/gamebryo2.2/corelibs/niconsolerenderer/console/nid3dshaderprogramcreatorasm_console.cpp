@@ -32,16 +32,17 @@ struct ShaderLoader
     void* m_vtbl;
     unsigned int m_uiValue1;
 
-    bool AssembleShaderFile(const char* pcFileName, void** pvCode, unsigned int* uiCodeSize, int* pvConstantData, int* uiConstantSize,
+    bool NiD3DShaderProgramCreatorAsm_LoadShaderCodeFromFile(const char* pcFileName, void** pvCode, unsigned int* uiCodeSize, int* pvConstantData, int* uiConstantSize,
                             int bRecoverable);
 };
 
 // Resolves the shader path, assembles it with D3DXAssembleShaderFromFileA, copies the bytecode into a NiMalloc buffer, and logs errors on failure.
 // @fnv 0x00e97ea0
+// src: XBOX_RETAIL_PDB 0x827df268
 // pdb: NiD3DShaderProgramCreatorAsm::LoadShaderCodeFromFile | NiD3DShaderProgramCreatorAsm_Xenon.obj | retail, string-set bridge, high
 // pdb params: pcFileName, pvCode, uiCodeSize, pvConstantData, uiConstantSize, bRecoverable
 // pdb locals: uiFlags, pkErrors, acShaderPath, eResult, pkCode, pcErr, pvBuff, uiLen
-bool ShaderLoader::AssembleShaderFile(const char* pcFileName, void** pvCode, unsigned int* uiCodeSize,
+bool ShaderLoader::NiD3DShaderProgramCreatorAsm_LoadShaderCodeFromFile(const char* pcFileName, void** pvCode, unsigned int* uiCodeSize,
                                       int* pvConstantData, int* uiConstantSize, int bRecoverable)
 {
     *pvCode = 0;
@@ -108,7 +109,7 @@ inline void Move266(void* d, const void* s, unsigned int n)
     memmove(d, s, n);
 }
 
-struct FUN_00e98080_shell
+struct NiD3DShaderProgramCreatorAsm_View // src: XBOX_RETAIL_PDB 0x827df4a0 (old: FUN_00e98080_shell)
 {
     void* vtable;
     unsigned int flags;
@@ -122,7 +123,7 @@ struct FUN_00e98080_shell
 // pdb: NiD3DShaderProgramCreatorAsm::LoadShaderCodeFromBuffer | NiD3DShaderProgramCreatorAsm_Xenon.obj | retail, string-set bridge, high
 // pdb params: pvBuffer, uiBufferSize, pvCode, uiCodeSize, pvConstantData, uiConstantSize, bRecoverable
 // pdb locals: uiFlags, pkErrors, eResult, pkCode, pcErr, pvBuff, uiLen
-bool FUN_00e98080_shell::NiD3DShaderProgramCreatorAsm_LoadShaderCodeFromBuffer(const char* pvBuffer, unsigned int uiBufferSize, void** pvCode,
+bool NiD3DShaderProgramCreatorAsm_View::NiD3DShaderProgramCreatorAsm_LoadShaderCodeFromBuffer(const char* pvBuffer, unsigned int uiBufferSize, void** pvCode,
                                       unsigned int* uiCodeSize, void** pvConstantData, unsigned int* uiConstantSize,
                                       int bRecoverable)
 {

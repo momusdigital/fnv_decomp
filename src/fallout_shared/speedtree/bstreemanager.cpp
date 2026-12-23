@@ -29,7 +29,7 @@
 #include "../../../include/BSTreeManager.h"
 
 class LockFreeMap_TESObjectREFR___BSTreeNode___;
-extern BSTreeManager* DAT_011d5c48;
+extern BSTreeManager* pTreeManager; // src: XBOX_RETAIL_PDB 0x8306db24 (old: DAT_011d5c48)
 extern TES* g_TES;
 void BSTreeManager_Destroy();
 void* BSTreeManager_GetInstance(bool);
@@ -37,7 +37,7 @@ void SetGlobalValue(bool);
 void SetGlobalFloatFromUInt(unsigned int);
 void ClampAndStoreValue(float);
 extern float DAT_011fd890;
-extern float DAT_011adce0;
+extern float TallGrassShader_fProjShadowMult; // src: XBOX_RETAIL_PDB 0x830350e8 (confidence: medium) (old: DAT_011adce0)
 
 // @fnv 0x00664870
 // pdb: BSTreeManager::Create | BSTreeManager.obj | retail, upstream name already matches, high
@@ -48,7 +48,7 @@ void BSTreeManager::Create(bool abRecreateIfFound)
     AutoMemContext context(MEM_CONTEXT_MEM_CONTEXT_TREESYSTEM, true,
                            "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\SpeedTree\\BSTreeManager.cpp",
                            0xb1);
-    if (DAT_011d5c48)
+    if (pTreeManager)
     {
         if (abRecreateIfFound)
             BSTreeManager_Destroy();
@@ -56,7 +56,7 @@ void BSTreeManager::Create(bool abRecreateIfFound)
             return;
     }
 
-    DAT_011d5c48 = new BSTreeManager();
+    pTreeManager = new BSTreeManager();
 }
 
 // @fnv 0x00665860
@@ -72,17 +72,17 @@ void BSTreeManager::ClearCanopyShadow()
     }
 }
 
-// Returns DAT_011d5c48, creating the BSTreeManager first when create is true and it is not yet set.
+// Returns pTreeManager, creating the BSTreeManager first when create is true and it is not yet set.
 // @fnv 0x00664840
 // src: XBOX_PDB 0x00664840
 // pdb: BSTreeManager::GetInstance | BSTreeManager.obj | retail, upstream name already matches, high
 // pdb params: abCreateIfNotFound
 void* BSTreeManager_GetInstance(bool abCreateIfNotFound)
 {
-    if (!DAT_011d5c48 && abCreateIfNotFound)
+    if (!pTreeManager && abCreateIfNotFound)
         BSTreeManager::Create(false);
 
-    return DAT_011d5c48;
+    return pTreeManager;
 }
 
 // Stores the unsigned int argument converted to float into the global DAT_011fd890.
@@ -92,7 +92,7 @@ void SetGlobalFloatFromUInt(unsigned int value)
     DAT_011fd890 = (float)value;
 }
 
-// Clamps value to the range [0.0, 1.0] and stores the result in DAT_011adce0.
+// Clamps value to the range [0.0, 1.0] and stores the result in TallGrassShader_fProjShadowMult.
 // @fnv 0x00665520
 // pdb: BSTreeManager::ResetTreeLODLimits | BSTreeManager.obj | debug, object-file gap fill, medium
 // pdb locals: pkey, iter, pmodelarray, i, pspeedtree
@@ -115,18 +115,18 @@ void ClampAndStoreValue(float value)
         fClampedResult = 0.0f;
     }
 
-    DAT_011adce0 = fClampedResult;
+    TallGrassShader_fProjShadowMult = fClampedResult;
 }
 
 
-extern NP DAT_011f95e4;
+extern NP BSShaderManager_pProjectedShadowTexture; // src: XBOX_RETAIL_PDB 0x83092368 (confidence: medium) (old: DAT_011f95e4)
 
 // @fnv 0x00664820
 // pdb: BSShaderManager::SetProjectedShadowTexture | BSTreeManager.obj | debug, call graph, medium
 // pdb params: apTexture
 void SetGlobalValue(unsigned int value)
 {
-    DAT_011f95e4 = (void*)value;
+    BSShaderManager_pProjectedShadowTexture = (void*)value;
 }
 
 // @fnv 0x006652c0
@@ -135,107 +135,108 @@ void BSTreeModel::SetByteAtOffset44(unsigned char value)
     *reinterpret_cast<unsigned char*>(&bInitialized) = value;
 }
 
-extern Setting originalRuntimeFloatSetting1295;
+extern Setting BSTreeManager_fTreeNearDistanceBase; // src: XBOX_RETAIL_PDB 0x8301dca4 (old: originalRuntimeFloatSetting1295)
 
 // @fnv 0x006655a0
 // src: COMMUNITY 0x006655a0
 // pdb: BSTreeManager::GetNearDistanceBase | BSTreeManager.obj | debug, object-file gap fill, medium
 float GameSetting_fTreeNearDistanceBase_Get()
 {
-    return *originalRuntimeFloatSetting1295.Float();
+    return *BSTreeManager_fTreeNearDistanceBase.Float();
 }
 
 namespace fnv_006655f0 {
-extern Setting originalRuntimeFloatSetting1296;
+extern Setting BSTreeManager_fTreeFarDistanceBase; // src: XBOX_RETAIL_PDB 0x8301dcb0 (old: originalRuntimeFloatSetting1296)
 
 // @fnv 0x006655f0
+// src: XBOX_DEBUG_PDB 0x82886b40
 // pdb: BSTreeManager::GetFarDistanceBase | BSTreeManager.obj | debug, object-file gap fill, medium
-float GetOriginalRuntimeFloatSetting1296()
+float BSTreeManager_GetFarDistanceBase()
 {
-    return *originalRuntimeFloatSetting1296.Float();
+    return *BSTreeManager_fTreeFarDistanceBase.Float();
 }
 }  // namespace fnv_006655f0
 
 extern unsigned char __cdecl GetFirstProcessListByte(void);
-extern unsigned char* __cdecl _FUN_00664840(bool);
+extern unsigned char* __cdecl BSTreeManager_GetInstance_2(bool);
 
-// Returns 1 if GetFirstProcessListByte succeeds and the byte at offset 0x18 of the object from _FUN_00664840(true) is nonzero, otherwise 0.
+// Returns 1 if GetFirstProcessListByte succeeds and the byte at offset 0x18 of the object from BSTreeManager_GetInstance_2(true) is nonzero, otherwise 0.
 // @fnv 0x0054ee20
 // src: COMMUNITY 0x0054ee20
 // pdb: BSTreeManager::AreTreesVisible | TESObjectCELL.obj | debug, call graph, medium
 unsigned char BSTreeManager_GetTreesEnabled(bool abCreateIfNotFound)
 {
     int result;
-    if (GetFirstProcessListByte() && ((unsigned char*)(_FUN_00664840(true) + 0x18))[0])
+    if (GetFirstProcessListByte() && ((unsigned char*)(BSTreeManager_GetInstance_2(true) + 0x18))[0])
         result = 1;
     else
         result = 0;
     return result;
 }
 
-struct S664990
+struct BSTreeManager_View11 // src: XBOX_DEBUG_PDB 0x82885998 (old: S664990)
 {
     void* DestroyIfFlagged(int);
 };
-// If DAT_011d5c48 is set, calls its DestroyIfFlagged with 1, then clears DAT_011d5c48.
+// If pTreeManager is set, calls its DestroyIfFlagged with 1, then clears pTreeManager.
 // @fnv 0x00664940
 // src: XBOX_RETAIL_PDB 0x00664940 (was COMMUNITY)
 // pdb: BSTreeManager::Destroy | BSTreeManager.obj | retail, call graph (shared callers), high
 void BSTreeManager_Destroy()
 {
     void* b;
-    if (DAT_011d5c48)
+    if (pTreeManager)
     {
         void* a;
-        a = DAT_011d5c48;
+        a = pTreeManager;
         b = a;
         {
             void* c;
             if (b)
-                c = ((S664990*)b)->DestroyIfFlagged(1);
+                c = ((BSTreeManager_View11*)b)->DestroyIfFlagged(1);
             else
                 c = 0;
         }
-        DAT_011d5c48 = 0;
+        pTreeManager = 0;
     }
 }
 
-struct FUN_00664990_shell
+struct BSTreeManager_View // src: XBOX_DEBUG_PDB 0x82885730 (old: FUN_00664990_shell)
 {
-    void FUN_00664740();
+    void BSTreeManager_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_00664740, then deallocates this when bit 0 of flags is set, and returns this.
+// Calls BSTreeManager_Destructor, then deallocates this when bit 0 of flags is set, and returns this.
 // @fnv 0x00664990
 // pdb: BSTreeManager::`scalar deleting destructor' | BSTreeManager.obj | debug, object-file run extension, low
-void* FUN_00664990_shell::DestroyIfFlagged(unsigned int flags)
+void* BSTreeManager_View::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00664740();
+    BSTreeManager_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern Setting DAT_011f9158;
-// Returns the result of FUN_006655a0 multiplied by the float value stored in DAT_011f9158.
+extern Setting BSFadeNode_fLODMultTrees; // src: XBOX_RETAIL_PDB 0x83034b64 (confidence: medium) (old: DAT_011f9158)
+// Returns the result of FUN_006655a0 multiplied by the float value stored in BSFadeNode_fLODMultTrees.
 // @fnv 0x00665570
 // src: XBOX_DEBUG_PDB 0x00665570 (was COMMUNITY)
 // pdb: BSTreeManager::GetNearDistance | BSTreeManager.obj | debug, call graph, high
 float BSTreeManager_GetNearDistance()
 {
-    return (double)GameSetting_fTreeNearDistanceBase_Get() * *DAT_011f9158.Float();
+    return (double)GameSetting_fTreeNearDistanceBase_Get() * *BSFadeNode_fLODMultTrees.Float();
 }
 
-double GetOriginalRuntimeFloatSetting1296();
-extern Setting DAT_011f9158;
-// Returns the value from GetOriginalRuntimeFloatSetting1296 multiplied by the float stored in DAT_011f9158.
+double BSTreeManager_GetFarDistanceBase();
+extern Setting BSFadeNode_fLODMultTrees; // src: XBOX_RETAIL_PDB 0x83034b64 (confidence: medium) (old: DAT_011f9158)
+// Returns the value from BSTreeManager_GetFarDistanceBase multiplied by the float stored in BSFadeNode_fLODMultTrees.
 // @fnv 0x006655c0
 // src: XBOX_DEBUG_PDB 0x006655c0 (was COMMUNITY)
 // pdb: BSTreeManager::GetFarDistance | BSTreeManager.obj | debug, call graph, high
 float BSTreeManager_GetFarDistance()
 {
-    return GetOriginalRuntimeFloatSetting1296() * *DAT_011f9158.Float();
+    return BSTreeManager_GetFarDistanceBase() * *BSFadeNode_fLODMultTrees.Float();
 }
 
 struct I2_665b80
@@ -250,7 +251,7 @@ struct I1_665b80
     virtual void f3();
     virtual unsigned char Foo(int, I2_665b80**, int);
 };
-struct C665b80
+struct BSTreeManager_View4 // src: XBOX_RETAIL_PDB 0x82468f40 (old: C665b80)
 {
     void BSTreeManager_AddBackgroundLoadedTree(int, I2_665b80*);
 };
@@ -259,7 +260,7 @@ struct C665b80
 // src: XBOX_PDB 0x00665b80
 // pdb: BSTreeManager::AddBackgroundLoadedTree | BSTreeManager.obj | retail, upstream name already matches, high
 // pdb params: apRef, apTreeNode
-void C665b80::BSTreeManager_AddBackgroundLoadedTree(int apRef, I2_665b80* apTreeNode)
+void BSTreeManager_View4::BSTreeManager_AddBackgroundLoadedTree(int apRef, I2_665b80* apTreeNode)
 {
     I2_665b80* p1;
     I2_665b80* p2;
@@ -291,14 +292,14 @@ struct Twin_0084d030
     float GetStoredFloatValue();
 };
 extern GameTimerRecord g_timeGlobal;
-extern float DAT_011d5dd4;
+extern float crt_ftime; // src: XBOX_RETAIL_PDB 0x8306dbc0 (confidence: medium) (old: DAT_011d5dd4)
 void CSpeedTreeRT_SetTime(float);
 void CSpeedTreeRT_SetCamera(float*, float*);
-struct CP_008c48d0
+struct TESObjectCELL_View16 // src: XBOX_RETAIL_PDB 0x82376258 (old: CP_008c48d0)
 {
     int GetPrevPath();
 };
-struct FUN_00450570_shell
+struct Sky_View3 // src: XBOX_DEBUG_PDB 0x825287a0 (old: FUN_00450570_shell)
 {
     TESFile* Sky_GetFog();
 };
@@ -306,12 +307,12 @@ struct FUN_004534f0_shell
 {
     void FUN_004534f0(unsigned int);
 };
-struct FUN_006658b0_shell
+struct BSTreeManager_View9 // src: XBOX_RETAIL_PDB 0x82468d18 (old: FUN_006658b0_shell)
 {
     void BSTreeManager_UpdateWindMatrices();
 };
-extern Setting g_011d5d98;
-extern Setting g_011d5d4c;
+extern Setting BSTreeManager_iCanopyShadowScale; // src: XBOX_RETAIL_PDB 0x8301dd88 (old: g_011d5d98)
+extern Setting BSTreeManager_fCanopyShadowGrassMult; // src: XBOX_RETAIL_PDB 0x8301dd94 (old: g_011d5d4c)
 
 // @fnv 0x006652e0
 // src: XBOX_PDB 0x006652e0
@@ -325,8 +326,8 @@ void BSTreeManager_Update(NiAVObject* apCamera, bool abMenuMode)
     float fcamLoc[3];
     if (!abMenuMode)
     {
-        DAT_011d5dd4 += ((Twin_0084d030*)&g_timeGlobal)->GetStoredFloatValue();
-        CSpeedTreeRT_SetTime(DAT_011d5dd4);
+        crt_ftime += ((Twin_0084d030*)&g_timeGlobal)->GetStoredFloatValue();
+        CSpeedTreeRT_SetTime(crt_ftime);
     }
     if (apCamera)
     {
@@ -343,26 +344,26 @@ void BSTreeManager_Update(NiAVObject* apCamera, bool abMenuMode)
     {
         if (g_TES && ((BSShaderNoLightingProperty*)g_TES)->GetBaseTexture())
         {
-            if (((CP_008c48d0*)g_TES)->GetPrevPath())
-                *(float*)(_FUN_00664840(1) + 0x14) = 0.0f;
+            if (((TESObjectCELL_View16*)g_TES)->GetPrevPath())
+                *(float*)(BSTreeManager_GetInstance_2(1) + 0x14) = 0.0f;
             else
-                *(float*)(_FUN_00664840(1) + 0x14) =
+                *(float*)(BSTreeManager_GetInstance_2(1) + 0x14) =
                     ((Sky*)((BSShaderNoLightingProperty*)g_TES)->GetBaseTexture())->GetFieldCC();
-            if ((unsigned int)(NiProperty*)*(NiPointer<NiProperty>*)(_FUN_00664840(1) + 8) &&
-                ((FUN_00450570_shell*)((BSShaderNoLightingProperty*)g_TES)->GetBaseTexture())->Sky_GetFog())
+            if ((unsigned int)(NiProperty*)*(NiPointer<NiProperty>*)(BSTreeManager_GetInstance_2(1) + 8) &&
+                ((Sky_View3*)((BSShaderNoLightingProperty*)g_TES)->GetBaseTexture())->Sky_GetFog())
             {
-                NiColor col = *(const NiColor*)((FUN_00450570_shell*)((BSShaderNoLightingProperty*)g_TES)->GetBaseTexture())
+                NiColor col = *(const NiColor*)((Sky_View3*)((BSShaderNoLightingProperty*)g_TES)->GetBaseTexture())
                            ->Sky_GetFog()
                            ->GetName();
-                ((FUN_004534f0_shell*)(unsigned int)(NiProperty*)*(NiPointer<NiProperty>*)(_FUN_00664840(1) + 8))->FUN_004534f0((unsigned int)&col);
-                ((FUN_004534f0_shell*)(unsigned int)(NiProperty*)*(NiPointer<NiProperty>*)(_FUN_00664840(1) + 8))->FUN_004534f0((unsigned int)&col);
-                ((NiProperty*)(unsigned int)(NiProperty*)*(NiPointer<NiProperty>*)(_FUN_00664840(1) + 8))->NiMaterialProperty_SetEmittance(&col);
+                ((FUN_004534f0_shell*)(unsigned int)(NiProperty*)*(NiPointer<NiProperty>*)(BSTreeManager_GetInstance_2(1) + 8))->FUN_004534f0((unsigned int)&col);
+                ((FUN_004534f0_shell*)(unsigned int)(NiProperty*)*(NiPointer<NiProperty>*)(BSTreeManager_GetInstance_2(1) + 8))->FUN_004534f0((unsigned int)&col);
+                ((NiProperty*)(unsigned int)(NiProperty*)*(NiPointer<NiProperty>*)(BSTreeManager_GetInstance_2(1) + 8))->NiMaterialProperty_SetEmittance(&col);
             }
         }
-        ((FUN_006658b0_shell*)_FUN_00664840(1))->BSTreeManager_UpdateWindMatrices();
+        ((BSTreeManager_View9*)BSTreeManager_GetInstance_2(1))->BSTreeManager_UpdateWindMatrices();
     }
-    SetGlobalFloatFromUInt(*g_011d5d98.Int());
-    ClampAndStoreValue(*((Setting*)&g_011d5d4c)->Float());
+    SetGlobalFloatFromUInt(*BSTreeManager_iCanopyShadowScale.Int());
+    ClampAndStoreValue(*((Setting*)&BSTreeManager_fCanopyShadowGrassMult)->Float());
 }
 }  // namespace fnv_006652e0
 
@@ -376,17 +377,18 @@ extern TreeLockObj g_treeLock;
 // The shared class has no key getter; this declaration preserves its ECX-only call.
 int __fastcall GetTreeModelKey(const BSTreeModel* model);
 
-struct TreeMgr664b50
+struct BSTreeManager_View2 // src: XBOX_DEBUG_PDB 0x828859e0 (old: TreeMgr664b50)
 {
     NiPointer<BSTreeModel>* GetEntry(TESObjectTREE* tree);
-    void GetOrCreateModel(TESObjectTREE* tree, int key, NiPointer<BSTreeModel>& out);
+    void BSTreeManager_GetModel(TESObjectTREE* tree, int key, NiPointer<BSTreeModel>& out);
 };
 
 // @fnv 0x00664b50
+// src: XBOX_RETAIL_PDB 0x82469d80
 // pdb: BSTreeManager::GetModel | BSTreeManager.obj | debug, object-file run extension, low
 // pdb params: apTree, aiSeed, aspBSTreeModel
 // pdb locals: sprettree, bfound, iemptyslot, pmodelarray, i, ptree
-void TreeMgr664b50::GetOrCreateModel(TESObjectTREE* tree, int key, NiPointer<BSTreeModel>& out)
+void BSTreeManager_View2::BSTreeManager_GetModel(TESObjectTREE* tree, int key, NiPointer<BSTreeModel>& out)
 {
     g_treeLock.Lock(0);
     NiPointer<BSTreeModel> spModel3(0);
@@ -439,7 +441,7 @@ struct FUN_00665be0_interface
     virtual void f5(int);
 };
 
-struct C665be0_shell
+struct BSTreeManager_View5 // src: XBOX_RETAIL_PDB 0x82468fa8 (old: C665be0_shell)
 {
     void* unk00;
     void* unk04;
@@ -460,7 +462,7 @@ extern "C" void __cdecl _free(void*);
 // pdb: BSTreeManager::RemoveBackgroundLoadedTree | BSTreeManager.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: ptreeNode
-void C665be0_shell::BSTreeManager_RemoveBackgroundLoadedTree(int apRef)
+void BSTreeManager_View5::BSTreeManager_RemoveBackgroundLoadedTree(int apRef)
 {
     void* result = 0;
 
@@ -557,10 +559,10 @@ class Child664
     virtual ~Child664();
 };
 
-class FUN_00664740
+class BSTreeManager_View7 // src: XBOX_DEBUG_PDB 0x82885730 (old: FUN_00664740)
 {
   public:
-    ~FUN_00664740();
+    ~BSTreeManager_View7();
 
     int unk00;
     NiPointer<NiTexture> m_kFirst;
@@ -574,8 +576,9 @@ class FUN_00664740
 
 // Resets mode, enabled state, target and state, refreshes, then deletes m_pkChild.
 // @fnv 0x00664740
+// src: XBOX_DEBUG_PDB 0x82885730
 // pdb: BSTreeManager::~BSTreeManager | BSTreeManager.obj | debug, object-file run extension, low
-FUN_00664740::~FUN_00664740()
+BSTreeManager_View7::~BSTreeManager_View7()
 {
     SetMode664(0);
     SetEnabled664(false);
@@ -586,29 +589,30 @@ FUN_00664740::~FUN_00664740()
 }
 
 
-class FUN_00665c50
+class NiTPointerMap_View21 // src: XBOX_RETAIL_PDB 0x824696e0 (old: FUN_00665c50)
 {
   public:
     void* m_ppVirtualMethodTable;
     unsigned int m_hashSize;
     void** m_hashTable;
     unsigned int m_uiItemCount;
-    FUN_00665c50(int hashSize);
-    ~FUN_00665c50();
+    NiTPointerMap_View21(int hashSize);
+    ~NiTPointerMap_View21();
 };
 
-struct Mgr6649c0
+struct BSTreeManager_View10 // src: XBOX_DEBUG_PDB 0x828859e0 (old: Mgr6649c0)
 {
-    FUN_00665c50* m_map;
-    NiPointer<NiTexture>* GetOrCreateTexturePointer(unsigned int key);
+    NiTPointerMap_View21* m_map;
+    NiPointer<NiTexture>* GetModelArray(unsigned int key);
 };
 
 // Looks up key in m_map, creating the map if null and inserting a new NiPointer<NiTexture> array when absent, then returns the pointer.
 // @fnv 0x006649c0
+// src: XBOX_DEBUG_PDB 0x828859e0
 // pdb: BSTreeManager::GetModelArray | BSTreeManager.obj | debug, object-file run extension, low
 // pdb params: apTree
 // pdb locals: pretval, tempMemContext
-NiPointer<NiTexture>* Mgr6649c0::GetOrCreateTexturePointer(unsigned int key)
+NiPointer<NiTexture>* BSTreeManager_View10::GetModelArray(unsigned int key)
 {
     AutoMemContext ctx(MEM_CONTEXT_MEM_CONTEXT_TREEART, true,
                        "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\SpeedTree\\BSTreeManager.cpp", 216);
@@ -616,7 +620,7 @@ NiPointer<NiTexture>* Mgr6649c0::GetOrCreateTexturePointer(unsigned int key)
     if (key == 0)
         return 0;
     if (m_map == 0)
-        m_map = new FUN_00665c50(37);
+        m_map = new NiTPointerMap_View21(37);
     if (((NiTPointerMap<unsigned int, unsigned int>*)m_map)->GetAt(key, *(unsigned int*)&value2))
         return value2;
     value2 = new NiPointer<NiTexture>[1];
@@ -628,7 +632,7 @@ class TreeReference : public TESObjectREFR
 {
   public:
     unsigned int TESObjectREFR_GetSeed();
-    float TESObjectREFR_GetScale_00567400();
+    float TESObjectREFR_GetScale_2();
 };
 class LockFreeMap_TESObjectREFR___BSTreeNode___
 {
@@ -642,7 +646,7 @@ class LockFreeMap_TESObjectREFR___BSTreeNode___
 };
 struct TreeModelManager
 {
-    void GetOrCreateModel(TESObjectTREE*, unsigned int, NiPointer<BSTreeModel>&);
+    void BSTreeManager_GetModel(TESObjectTREE*, unsigned int, NiPointer<BSTreeModel>&);
 };
 struct TreeManager : BSTreeManager
 {
@@ -671,7 +675,7 @@ NiAVObject* TreeManager::CreateTreeInstance(TreeReference* reference, TESObjectT
     unsigned int node = 1;
     if (reference)
         node = reference->TESObjectREFR_GetSeed();
-    ((TreeModelManager*)BSTreeManager_GetInstance(true))->GetOrCreateModel(tree, node, scale);
+    ((TreeModelManager*)BSTreeManager_GetInstance(true))->BSTreeManager_GetModel(tree, node, scale);
     if (!(BSTreeModel*)scale)
         return 0;
     if (((BSTreeModel*)scale)->FUN_00726070() > 2)
@@ -691,7 +695,7 @@ NiAVObject* TreeManager::CreateTreeInstance(TreeReference* reference, TESObjectT
     }
     float key = 1.0f;
     if (reference)
-        key = reference->TESObjectREFR_GetScale_00567400();
+        key = reference->TESObjectREFR_GetScale_2();
     NiAVObject* instanceModel = model->CreateInstance(key);
     if (instanceModel)
         instanceModel->SetName(NiFixedString(tree->GetModelFilePath()));
@@ -700,7 +704,7 @@ NiAVObject* TreeManager::CreateTreeInstance(TreeReference* reference, TESObjectT
 }
 
 namespace fnv_00665610 {
-extern const NiPixelFormat DAT_011aa2e8;
+extern const NiPixelFormat NiPixelFormat_RGB24; // src: XBOX_RETAIL_PDB 0x83043df8 (old: DAT_011aa2e8)
 struct TreeTextureState
 {
     unsigned int unk00;
@@ -708,7 +712,7 @@ struct TreeTextureState
 };
 struct TextureLoader
 {
-    void FUN_004568c0(const char* apfilename, NiPointer<NiSourceTexture>& aspSourceTexture, bool abNoFileOK, bool second);
+    void TES_CreateTextureImage(const char* apfilename, NiPointer<NiSourceTexture>& aspSourceTexture, bool abNoFileOK, bool second);
 };
 struct TextureFormatPrefs
 {
@@ -716,7 +720,7 @@ struct TextureFormatPrefs
     unsigned int alphaFormat;
     unsigned int mipmapped;
 };
-extern const TextureFormatPrefs DAT_011a9598;
+extern const TextureFormatPrefs NiSourceTexture_ms_kDefaultPrefs; // src: XBOX_RETAIL_PDB 0x83043b68 (old: DAT_011a9598)
 NiSourceTexture* NiSourceTexture_Create(NiPixelData* pixels, const char* name, const TextureFormatPrefs& preferences);
 
 // Ensures the tree state's shadow texture is loaded from CanopyShadow.dds or generated as a 16x16 white NiPixelData, then returns it.
@@ -732,7 +736,7 @@ NiSourceTexture* BSTreeManager_GetCanopyShadow()
     {
         if (g_TES)
             ((TextureLoader*)g_TES)
-                ->FUN_004568c0("Data\\Textures\\Trees\\CanopyShadow.dds",
+                ->TES_CreateTextureImage("Data\\Textures\\Trees\\CanopyShadow.dds",
                                ((TreeTextureState*)BSTreeManager_GetInstance(true))->shadow, true, false);
         else
             ((TreeTextureState*)BSTreeManager_GetInstance(true))->shadow.operator=(0);
@@ -740,7 +744,7 @@ NiSourceTexture* BSTreeManager_GetCanopyShadow()
     }
     if (!((TreeTextureState*)BSTreeManager_GetInstance(true))->shadow.operator NiSourceTexture*())
     {
-        NiPixelData* pixels = new NiPixelData(16, 16, &DAT_011aa2e8, 1, 1);
+        NiPixelData* pixels = new NiPixelData(16, 16, &NiPixelFormat_RGB24, 1, 1);
         unsigned char* pPixelBytes = pixels->NiPixelData_GetPixels(0u, 0u);
         for (unsigned int y = 0; y < 16; ++y)
         {
@@ -753,7 +757,7 @@ NiSourceTexture* BSTreeManager_GetCanopyShadow()
         }
         pixels->FUN_004f31b0();
         ((TreeTextureState*)BSTreeManager_GetInstance(true))
-            ->shadow.operator=(NiSourceTexture_Create(pixels, NiFixedString("CanopyShadowTexture"), DAT_011a9598));
+            ->shadow.operator=(NiSourceTexture_Create(pixels, NiFixedString("CanopyShadowTexture"), NiSourceTexture_ms_kDefaultPrefs));
         SetGlobalValue((unsigned int)((TreeTextureState*)BSTreeManager_GetInstance(true))->shadow.operator NiSourceTexture*());
     }
     return ((TreeTextureState*)BSTreeManager_GetInstance(true))->shadow.operator NiSourceTexture*();
@@ -770,7 +774,7 @@ struct Map664
 {
     virtual void* Destroy(unsigned int);
     void* FUN_004b9ba0();
-    void FUN_006b7f20(void*&, unsigned int&, NiPointer<BSTreeModel>*&);
+    void ImpactSwap_AddSwappedImpactData(void*&, unsigned int&, NiPointer<BSTreeModel>*&);
     bool RemoveKey(unsigned int);
     bool IsFieldCZero();
     void FUN_00438af0();
@@ -778,9 +782,9 @@ struct Map664
 struct Timer664
 {
     void BSCriticalSection_Enter(int);
-    void FUN_004538c0();
+    void BSCriticalSection_Leave();
 };
-extern "C" char DAT_011d5cc0;
+extern "C" char BSTreeManager_TreeCritSection; // src: XBOX_RETAIL_PDB 0x8306db50 (old: DAT_011d5cc0)
 struct Entry664
 {
     static void BSTreeManager_ClearModelCache(bool);
@@ -802,15 +806,15 @@ void Entry664::BSTreeManager_ClearModelCache(bool abClearManagerOnlyHeldOnly)
     unsigned int cf;
     NiPointer<BSTreeModel> *b, *q, *c, *l;
     Map664 *k, *ba, *j, *e;
-    if (!*(Map664**)_FUN_00664840(true))
+    if (!*(Map664**)BSTreeManager_GetInstance_2(true))
         return;
-    ((Timer664*)&DAT_011d5cc0)->BSCriticalSection_Enter(0);
+    ((Timer664*)&BSTreeManager_TreeCritSection)->BSCriticalSection_Enter(0);
     if (abClearManagerOnlyHeldOnly)
     {
-        h = (*(Map664**)_FUN_00664840(true))->FUN_004b9ba0();
+        h = (*(Map664**)BSTreeManager_GetInstance_2(true))->FUN_004b9ba0();
         while (h)
         {
-            (*(Map664**)_FUN_00664840(true))->FUN_006b7f20(h, a, p);
+            (*(Map664**)BSTreeManager_GetInstance_2(true))->ImpactSwap_AddSwappedImpactData(h, a, p);
             if (p)
             {
                 i = true;
@@ -830,41 +834,41 @@ void Entry664::BSTreeManager_ClearModelCache(bool abClearManagerOnlyHeldOnly)
                     q = b;
                     q ? reinterpret_cast<TreeModelPointerArrayDeleter*>(q)->Delete(3) : 0;
                     p = 0;
-                    (*(Map664**)_FUN_00664840(true))->RemoveKey(a);
-                    h = (*(Map664**)_FUN_00664840(true))->FUN_004b9ba0();
+                    (*(Map664**)BSTreeManager_GetInstance_2(true))->RemoveKey(a);
+                    h = (*(Map664**)BSTreeManager_GetInstance_2(true))->FUN_004b9ba0();
                 }
             }
         }
-        if ((*(Map664**)_FUN_00664840(true))->IsFieldCZero())
+        if ((*(Map664**)BSTreeManager_GetInstance_2(true))->IsFieldCZero())
         {
-            (*(Map664**)_FUN_00664840(true))->FUN_00438af0();
-            k = *(Map664**)_FUN_00664840(true);
+            (*(Map664**)BSTreeManager_GetInstance_2(true))->FUN_00438af0();
+            k = *(Map664**)BSTreeManager_GetInstance_2(true);
             ba = k;
             ba ? ba->Destroy(1) : 0;
-            *(Map664**)_FUN_00664840(true) = 0;
+            *(Map664**)BSTreeManager_GetInstance_2(true) = 0;
         }
     }
     else
     {
-        f = (*(Map664**)_FUN_00664840(true))->FUN_004b9ba0();
+        f = (*(Map664**)BSTreeManager_GetInstance_2(true))->FUN_004b9ba0();
         while (f)
         {
-            (*(Map664**)_FUN_00664840(true))->FUN_006b7f20(f, cf, eb);
+            (*(Map664**)BSTreeManager_GetInstance_2(true))->ImpactSwap_AddSwappedImpactData(f, cf, eb);
             c = eb;
             l = c;
             l ? reinterpret_cast<TreeModelPointerArrayDeleter*>(l)->Delete(3) : 0;
         }
-        (*(Map664**)_FUN_00664840(true))->FUN_00438af0();
-        j = *(Map664**)_FUN_00664840(true);
+        (*(Map664**)BSTreeManager_GetInstance_2(true))->FUN_00438af0();
+        j = *(Map664**)BSTreeManager_GetInstance_2(true);
         e = j;
         e ? e->Destroy(1) : 0;
-        *(Map664**)_FUN_00664840(true) = 0;
+        *(Map664**)BSTreeManager_GetInstance_2(true) = 0;
     }
-    ((Timer664*)&DAT_011d5cc0)->FUN_004538c0();
+    ((Timer664*)&BSTreeManager_TreeCritSection)->BSCriticalSection_Leave();
 }
 
-extern "C" char DAT_011d5dec, DAT_011d5de8, DAT_011d5dd8, DAT_0119b8cc;
-extern "C" char DAT_011f6394, DAT_011d5dc4, DAT_011d5d3c, DAT_011d5c68, DAT_011d5c74, DAT_011d5c5c, DAT_011d5cdc;
+extern "C" char DAT_011d5dec, foldStrength, DAT_011d5dd8, fmatrixTimes; // src: XBOX_RETAIL_PDB 0x8306dbb8 (confidence: medium) (old: DAT_011d5de8)
+extern "C" char appTimer, BSTreeManager_fLeafRockAmountSwayInfluence, BSTreeManager_fLeafRustleAmountSwayInfluence, BSTreeManager_fLeafRockSpeedSwayInfluence, BSTreeManager_fLeafRustleSpeedSwayInfluence, BSTreeManager_fLeafRustleTimeScale, BSTreeManager_fLeafRockTimeScale; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
 struct Time6658
 {
     float FUN_0084d030();
@@ -879,9 +883,9 @@ float NiCosQ(float);
 namespace std {
 double abs(float);
 }
-void Object_ProcessAndReturnValue_00bb2fc0(int, float, float);
-void Runtime_UpdateState_00bb1390(float, float, float, float);
-struct C6658
+void SpeedTreeShader_SetMatrixRotation(int, float, float);
+void SpeedTreeLeafShader_UpdateWindTimers(float, float, float, float);
+struct BSTreeManager_View3 // src: XBOX_RETAIL_PDB 0x82468d18 (old: C6658)
 {
     char pad[20];
     float value;
@@ -891,43 +895,43 @@ struct C6658
 // src: XBOX_RETAIL_PDB 0x006658b0
 // pdb: BSTreeManager::UpdateWindMatrices | BSTreeManager.obj | retail, object-file run extension, high
 // pdb locals: fswayingScale, frustleAmountSway, fbaseAngle, frockAmountSway, i, frockSpeedSway, frustleSpeedSway, fxPercent, fyPercent, fbaseFreq
-void C6658::BSTreeManager_UpdateWindMatrices()
+void BSTreeManager_View3::BSTreeManager_UpdateWindMatrices()
 {
     if ((*(int*)&DAT_011d5dec & 1) == 0)
     {
         *(int*)&DAT_011d5dec |= 1;
-        (*(float*)&DAT_011d5de8) = value;
+        (*(float*)&foldStrength) = value;
     }
     int i = 0;
     float amplitudeB = value * 0.6100000143051147;
     float sum = 0.0f;
     for (i = 0; i < 4; i++)
     {
-        ((float*)&DAT_011d5dd8)[i] += ((Time6658*)&DAT_011f6394)->FUN_0084d030();
+        ((float*)&DAT_011d5dd8)[i] += ((Time6658*)&appTimer)->FUN_0084d030();
         if (value != 0.0)
-            ((float*)&DAT_011d5dd8)[i] = ((float*)&DAT_011d5dd8)[i] * (*(float*)&DAT_011d5de8) / value;
+            ((float*)&DAT_011d5dd8)[i] = ((float*)&DAT_011d5dd8)[i] * (*(float*)&foldStrength) / value;
         float speed4 = value * 20.0;
-        float s7 = NiSinQ(speed4 * ((WindFrequency*)&DAT_0119b8cc)[i].x * ((float*)&DAT_011d5dd8)[i]);
-        float c = NiCosQ(speed4 * ((WindFrequency*)&DAT_0119b8cc)[i].y * ((float*)&DAT_011d5dd8)[i]);
+        float s7 = NiSinQ(speed4 * ((WindFrequency*)&fmatrixTimes)[i].x * ((float*)&DAT_011d5dd8)[i]);
+        float c = NiCosQ(speed4 * ((WindFrequency*)&fmatrixTimes)[i].y * ((float*)&DAT_011d5dd8)[i]);
         if (i == 2)
         {
             sum += std::abs(s7);
             sum += std::abs(c);
         }
-        Object_ProcessAndReturnValue_00bb2fc0(i, amplitudeB * s7, amplitudeB * c);
+        SpeedTreeShader_SetMatrixRotation(i, amplitudeB * s7, amplitudeB * c);
     }
-    float a7 = (1.0 - *((Setting*)&DAT_011d5dc4)->Float()) +
-               *((Setting*)&DAT_011d5dc4)->Float() * sum / 2.0;
-    float b = (1.0 - *((Setting*)&DAT_011d5d3c)->Float()) +
-              *((Setting*)&DAT_011d5d3c)->Float() * sum / 2.0;
-    float outerc4 = (1.0 - *((Setting*)&DAT_011d5c68)->Float()) +
-                    *((Setting*)&DAT_011d5c68)->Float() * sum / 2.0;
-    float d9 = (1.0 - *((Setting*)&DAT_011d5c74)->Float()) +
-               *((Setting*)&DAT_011d5c74)->Float() * sum / 2.0;
-    Runtime_UpdateState_00bb1390(value * a7, value * b,
-                 ((Time6658*)&DAT_011f6394)->FUN_0084d030() * *((Setting*)&DAT_011d5cdc)->Float() * outerc4,
-                 ((Time6658*)&DAT_011f6394)->FUN_0084d030() * *((Setting*)&DAT_011d5c5c)->Float() * d9);
-    (*(float*)&DAT_011d5de8) = value;
+    float a7 = (1.0 - *((Setting*)&BSTreeManager_fLeafRockAmountSwayInfluence)->Float()) +
+               *((Setting*)&BSTreeManager_fLeafRockAmountSwayInfluence)->Float() * sum / 2.0;
+    float b = (1.0 - *((Setting*)&BSTreeManager_fLeafRustleAmountSwayInfluence)->Float()) +
+              *((Setting*)&BSTreeManager_fLeafRustleAmountSwayInfluence)->Float() * sum / 2.0;
+    float outerc4 = (1.0 - *((Setting*)&BSTreeManager_fLeafRockSpeedSwayInfluence)->Float()) +
+                    *((Setting*)&BSTreeManager_fLeafRockSpeedSwayInfluence)->Float() * sum / 2.0;
+    float d9 = (1.0 - *((Setting*)&BSTreeManager_fLeafRustleSpeedSwayInfluence)->Float()) +
+               *((Setting*)&BSTreeManager_fLeafRustleSpeedSwayInfluence)->Float() * sum / 2.0;
+    SpeedTreeLeafShader_UpdateWindTimers(value * a7, value * b,
+                 ((Time6658*)&appTimer)->FUN_0084d030() * *((Setting*)&BSTreeManager_fLeafRockTimeScale)->Float() * outerc4,
+                 ((Time6658*)&appTimer)->FUN_0084d030() * *((Setting*)&BSTreeManager_fLeafRustleTimeScale)->Float() * d9);
+    (*(float*)&foldStrength) = value;
 }
 
 struct xMemObj
@@ -979,7 +983,7 @@ void xF_b084f0(unsigned char uc);
 void xF_b0d7b0(unsigned char uc);
 void xF_664720(unsigned int ui);
 
-class FUN_00664440
+class BSTreeManager_View6 // src: XBOX_RETAIL_PDB 0x82469a18 (old: FUN_00664440)
 {
   public:
     int m_i0;
@@ -993,13 +997,14 @@ class FUN_00664440
     bool m_b1a;
     bool m_b1b;
     xMapObj* m_pMapObject;
-    FUN_00664440();
+    BSTreeManager_View6();
 };
 
 // Initializes material, alpha, and flag properties with default values, then creates a map object and calls global setup functions.
 // @fnv 0x00664440
+// src: XBOX_RETAIL_PDB 0x82469a18
 // pdb: BSTreeManager::BSTreeManager | BSTreeManager.obj | debug, call graph, medium
-FUN_00664440::FUN_00664440()
+BSTreeManager_View6::BSTreeManager_View6()
     : m_sp4(0), m_spMat(0), m_spAlpha(0), m_spFlags(0)
 {
     m_i0 = 0;

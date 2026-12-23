@@ -115,7 +115,7 @@ struct __declspec(align(16)) S_00cd7850_Vec
     }
 };
 
-extern const hkQuadReal DAT_01267e30;
+extern const hkQuadReal hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 extern const hkQuadReal DAT_010c44d0;
 extern const signed char DAT_010cb438[8];
 extern const signed char DAT_010cb440[];
@@ -172,7 +172,7 @@ int hkpCollideTriangleUtil_closestPointTriangle(const S_00cd7850_Vec& position, 
     uvw.set(u + eps, 1.0f + eps - u - v, v + eps, eps);
 
     TriangleLaneComparison c;
-    c.q = _mm_cmplt_ps(DAT_01267e30, uvw.quad);
+    c.q = _mm_cmplt_ps(hkVector4Zero, uvw.quad);
     int mask = c.get();
     if (c.all())
     {

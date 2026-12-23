@@ -10,7 +10,7 @@ public:
     NiPSysModifierBoolCtlr() throw();
 
     virtual void vf60(bool* value);
-    virtual void vf61(int value);
+    virtual void NiBSplineInterpolator_GetAllocatedSize(int value);
 
     void AppendModifierInfo(StrArr* strings);
 };

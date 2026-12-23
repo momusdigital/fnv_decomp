@@ -22,8 +22,8 @@ class NiScreenElementsData : public NiTriShapeData
 
     void NiScreenElementsData_UpdateBound();
     bool Insert(int, int, int);
-    bool FUN_00a88130(int, int, float, float, float, float);
-    void FUN_00a67050(int);
+    bool SetTextures(int, int, float, float, float, float);
+    void NiGeometryData_SetConsistency(int);
 
     bool SetRectangle(int, float, float, float, float);
     bool SetRectangleBounds(int, unsigned short, float, float, float, float);

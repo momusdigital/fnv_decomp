@@ -16,6 +16,6 @@ public:
     void SetTargetValue(float fValue);
     void GetTargetValue(float& rfValue);
     void UpdateController(float& UpdateData);
-    void __thiscall SynchronizePoseInterpolator_00c32e90(NiObject* pkInterp, unsigned short usIndex);
+    void __thiscall SynchronizePoseInterpolator(NiObject* pkInterp, unsigned short usIndex);
 };
 

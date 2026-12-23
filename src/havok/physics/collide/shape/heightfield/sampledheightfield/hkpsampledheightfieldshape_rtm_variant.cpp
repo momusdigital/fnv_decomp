@@ -13,8 +13,8 @@ public:
     unsigned short m_usMemSizeAndFlags;
     unsigned short m_sReferenceCount;
 
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 // Exe 0x00d248a0 FUN_00d248a0: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
@@ -26,14 +26,14 @@ extern "C" LocalM128 _mm_load_ps(const float*);
 extern "C" LocalM128 _mm_load_ps1(const float*);
 extern float DAT_01012068;
 extern double DAT_01012070;
-struct Cls_00d24670 {
+struct hkpSampledHeightFieldShape_View2 { // src: XBOX_RETAIL_PDB 0x82a097c8 (old: Cls_00d24670)
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30();
     virtual float getH(int x, int y);
     virtual void getFlip(bool& flip);
-    void UpdateState_00d24670(int x, int y, float fx, float fy, LocalM128* nrm, float* height, int* flag);
+    void getHeightAndNormalAt(int x, int y, float fx, float fy, LocalM128* nrm, float* height, int* flag);
 };
 struct hkInfoD260 {
     int unk00;
@@ -51,10 +51,10 @@ public:
     bool m_bHasHit;
     hkInfoD260* m_info;
 };
-struct FUN_00d24b50_Obj {
+struct hkpSampledHeightFieldShape_View4 { // src: XBOX_RETAIL_PDB 0x82a09d78 (old: FUN_00d24b50_Obj)
     void __thiscall hkpSampledHeightFieldShape_castRayInternal(void* object, int flags, hkBool flag2, float f, hkCollectorD260* collector);
 };
-class hkShapeD260 : public FUN_00d24b50_Obj {
+class hkpSampledHeightFieldShape_View7 : public hkpSampledHeightFieldShape_View4 { // src: XBOX_RETAIL_PDB 0x82a0ae28 (old: hkShapeD260)
 public:
     hkBool __thiscall hkpSampledHeightFieldShape_castRayImpl(void* object, hkInfoD260* info);
 };
@@ -67,7 +67,7 @@ struct S00d261b0_Elem {
     int m_slots[8];
     int m_idx40;
 };
-struct S00d261b0_cls {
+struct NearestHitCollector_View { // src: XBOX_RETAIL_PDB 0x82a0af90 (old: S00d261b0_cls)
     int unk00;
     float f04;
     unsigned char b08;
@@ -135,7 +135,7 @@ struct SampledHeightField : hkpSampledHeightFieldShape {
     virtual float getHeightAt(int x, int z);
     void hkpSampledHeightFieldShape_getAabbImpl(hkUlong localToWorld, float tolerance, hkUlong out);
 };
-void __cdecl hkAabbUtil_calcAabb_00d26230(hkUlong, const hkVector4&, const hkVector4&, float, hkUlong);
+void __cdecl hkAabbUtil_calcAabb_4(hkUlong, const hkVector4&, const hkVector4&, float, hkUlong);
 
 inline void* operator new(unsigned int,void* p) throw() { return p; }
 extern "C" { LocalM128 _mm_set_ps(float,float,float,float); LocalM128 _mm_setr_ps(float,float,float,float); LocalM128 _mm_mul_ps(LocalM128,LocalM128); LocalM128 _mm_load_ss(const float*); LocalM128 _mm_shuffle_ps(LocalM128,LocalM128,int); }
@@ -197,7 +197,7 @@ struct HeightField : hkHeightFieldBase
 {
     __forceinline HeightField(const hkSampledHeightFieldShapeCinfo& ci, HeightFieldType hfType);
     ~HeightField();
-    HeightField* ProcessAndReturnValue_00d248a0(const hkSampledHeightFieldShapeCinfo& ci, HeightFieldType hfType);
+    HeightField* hkpSampledHeightFieldShape_Constructor(const hkSampledHeightFieldShapeCinfo& ci, HeightFieldType hfType);
     int m_iXResolution;
     int m_iZResolution;
     float m_fHeightScale;
@@ -239,8 +239,8 @@ __forceinline HeightField::HeightField(const hkSampledHeightFieldShapeCinfo& ci,
 }
 
 // @fnv 0x00d248a0
-// src: GUESS 0x00d248a0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a099d0
 // pdb: hkpSampledHeightFieldShape::hkpSampledHeightFieldShape | hkpSampledHeightFieldShape.obj | retail, object-file run extension, low
 // pdb params: ci, hfType
 // pdb locals: c, c4, assertBuf, ostr
-HeightField* HeightField::ProcessAndReturnValue_00d248a0(const hkSampledHeightFieldShapeCinfo& ci, HeightFieldType hfType) { __assume(this != 0); return new(this) HeightField(ci,hfType); }
+HeightField* HeightField::hkpSampledHeightFieldShape_Constructor(const hkSampledHeightFieldShapeCinfo& ci, HeightFieldType hfType) { __assume(this != 0); return new(this) HeightField(ci,hfType); }

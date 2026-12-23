@@ -92,22 +92,22 @@ class TimeGlobal
 
 
 
-extern unsigned int DAT_011dd42c;
+extern unsigned int FalloutRadio_pCurrentPipboyStation; // src: XBOX_RETAIL_PDB 0x830766cc (old: DAT_011dd42c)
 extern bool DAT_011dd434;
-extern unsigned char DAT_011dd436;
+extern unsigned char FalloutRadio_bShutdown; // src: XBOX_RETAIL_PDB 0x830766d6 (old: DAT_011dd436)
 extern unsigned char DAT_011dd437;
 extern BSSoundHandle DAT_011dd5bc;
 extern BSSoundHandle DAT_011dd638;
 extern BSSimpleList<FalloutRadio::RadioReceiver*> DAT_011dd58c;
-extern BSSimpleList<FalloutRadio::RadioStationState*> DAT_011dd554;
-extern BSSimpleList<unsigned int> DAT_011dd59c;
-extern unsigned int DAT_011dd424;
-extern unsigned char DAT_011dd435;
-extern unsigned int DAT_011dd438;
-extern unsigned int DAT_011dd43c;
-extern unsigned int DAT_011dd430;
-extern TESSound* DAT_011dd440;
-extern SettingT_GameSettingCollection_ DAT_011dd5cc;
+extern BSSimpleList<FalloutRadio::RadioStationState*> FalloutRadio_ActiveStationList; // src: XBOX_RETAIL_PDB 0x830767f0 (old: DAT_011dd554)
+extern BSSimpleList<unsigned int> FalloutRadio_DiscoveredStationList; // src: XBOX_RETAIL_PDB 0x83076828 (old: DAT_011dd59c)
+extern unsigned int FalloutRadio_iLastRadioUpdate; // src: XBOX_RETAIL_PDB 0x830766c4 (old: DAT_011dd424)
+extern unsigned char FalloutRadio_bWasInInterior; // src: XBOX_RETAIL_PDB 0x830766d5 (confidence: medium) (old: DAT_011dd435)
+extern unsigned int FalloutRadio_iQueuedState; // src: XBOX_RETAIL_PDB 0x830766d8 (old: DAT_011dd438)
+extern unsigned int FalloutRadio_iRadioState; // src: XBOX_RETAIL_PDB 0x830766dc (old: DAT_011dd43c)
+extern unsigned int FalloutRadio_pLostPipboyStation; // src: XBOX_RETAIL_PDB 0x830766d0 (old: DAT_011dd430)
+extern TESSound* FalloutRadio_pRadioAttenuationModel; // src: XBOX_RETAIL_PDB 0x830766e0 (old: DAT_011dd440)
+extern SettingT_GameSettingCollection_ iRadioUpdateInterval; // src: XBOX_RETAIL_PDB 0x83027c34 (old: DAT_011dd5cc)
 extern TimeGlobal g_timeGlobal;
 extern PlayerCharacter* g_thePlayer;
 extern TESDataHandler* g_dataHandler;
@@ -126,7 +126,7 @@ void FalloutAudioMedia_MediaSetRadio(bool);
 // pdb params: abEnable
 bool FalloutRadio::SetRadioEnabled(bool enable)
 {
-    if (DAT_011dd436)
+    if (FalloutRadio_bShutdown)
         return false;
 
     if (enable)
@@ -149,7 +149,7 @@ bool FalloutRadio::SetRadioEnabled(bool enable)
 
         DAT_011dd5bc.Stop();
         DAT_011dd5bc.Release();
-        DAT_011dd42c = 0;
+        FalloutRadio_pCurrentPipboyStation = 0;
         DAT_011dd638.Stop();
         DAT_011dd638.Release();
     }
@@ -184,7 +184,7 @@ void FalloutRadio::RefreshRadioReceivers(bool bRemoveAll)
             locals.receiver = locals.node->GetItem();
             DAT_011dd58c.Remove(locals.node->GetItem());
             locals.node = &DAT_011dd58c;
-            locals.stationNode = &DAT_011dd554;
+            locals.stationNode = &FalloutRadio_ActiveStationList;
             while (locals.stationNode && !locals.stationNode->IsEmpty())
             {
                 locals.station = locals.stationNode->GetItem();
@@ -219,13 +219,13 @@ bool FalloutRadio::Update(bool abForceStationUpdate)
 {
     bool update = false;
 
-    if (DAT_011dd424 == 0)
-        DAT_011dd424 = g_timeGlobal.GetTimeStamp();
+    if (FalloutRadio_iLastRadioUpdate == 0)
+        FalloutRadio_iLastRadioUpdate = g_timeGlobal.GetTimeStamp();
 
-    if (g_timeGlobal.GetTimeStamp() - DAT_011dd424 > DAT_011dd5cc.Int()->u && !FalloutradioInterfaceView::IsGamePaused())
+    if (g_timeGlobal.GetTimeStamp() - FalloutRadio_iLastRadioUpdate > iRadioUpdateInterval.Int()->u && !FalloutradioInterfaceView::IsGamePaused())
     {
         update = true;
-        DAT_011dd424 = g_timeGlobal.GetTimeStamp();
+        FalloutRadio_iLastRadioUpdate = g_timeGlobal.GetTimeStamp();
     }
 
     if (g_thePlayer != 0)
@@ -235,11 +235,11 @@ bool FalloutRadio::Update(bool abForceStationUpdate)
             if (reinterpret_cast<TESObjectCELL*>(reinterpret_cast<LowProcess*>(g_thePlayer)->LowProcess::GetTarget())
                     ->IsCellInterior())
             {
-                if (DAT_011dd435 == 0)
+                if (FalloutRadio_bWasInInterior == 0)
                     update = true;
                 else
                     update = false;
-                DAT_011dd435 = 1;
+                FalloutRadio_bWasInInterior = 1;
             }
         }
     }
@@ -247,24 +247,24 @@ bool FalloutRadio::Update(bool abForceStationUpdate)
     if (abForceStationUpdate)
         update = true;
 
-    if (DAT_011dd438 & 1)
+    if (FalloutRadio_iQueuedState & 1)
     {
-        DAT_011dd43c &= ~2;
-        DAT_011dd43c |= 1;
+        FalloutRadio_iRadioState &= ~2;
+        FalloutRadio_iRadioState |= 1;
     }
-    else if (DAT_011dd438 & 2)
+    else if (FalloutRadio_iQueuedState & 2)
     {
-        DAT_011dd43c &= ~1;
-        DAT_011dd43c |= 2;
+        FalloutRadio_iRadioState &= ~1;
+        FalloutRadio_iRadioState |= 2;
     }
-    DAT_011dd438 = 0;
+    FalloutRadio_iQueuedState = 0;
 
     FalloutRadio::RefreshRadioReceivers(false);
-    if (DAT_011dd440 == 0)
-        DAT_011dd440 = g_dataHandler->GetSound(DAT_0107ce14);
+    if (FalloutRadio_pRadioAttenuationModel == 0)
+        FalloutRadio_pRadioAttenuationModel = g_dataHandler->GetSound(DAT_0107ce14);
     FalloutRadio::UpdateRadioConversations(update);
     FalloutRadio::RefreshRadioReceivers(false);
-    DAT_011dd43c = 0;
+    FalloutRadio_iRadioState = 0;
     return true;
 }
 
@@ -312,7 +312,7 @@ void FalloutRadio::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
             reinterpret_cast<TeleportableReference*>(locals.firstReceiver)->InitLoadGame(apLoadGameBuffer);
         locals.firstNode = locals.firstNode->GetNext();
     }
-    locals.stationNode = &DAT_011dd554;
+    locals.stationNode = &FalloutRadio_ActiveStationList;
     locals.stationPrevious = 0;
     while (locals.stationNode && !locals.stationNode->IsEmpty())
     {
@@ -389,15 +389,15 @@ void FalloutRadio::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
             locals.receiverNode = locals.receiverNode->GetNext();
         }
     }
-    if (DAT_011dd42c)
-        DAT_011dd42c =
-            reinterpret_cast<unsigned int>(GetRadioConversation(reinterpret_cast<BGSTalkingActivator*>(DAT_011dd42c)));
-    if (DAT_011dd430)
-        DAT_011dd430 =
-            reinterpret_cast<unsigned int>(GetRadioConversation(reinterpret_cast<BGSTalkingActivator*>(DAT_011dd430)));
+    if (FalloutRadio_pCurrentPipboyStation)
+        FalloutRadio_pCurrentPipboyStation =
+            reinterpret_cast<unsigned int>(GetRadioConversation(reinterpret_cast<BGSTalkingActivator*>(FalloutRadio_pCurrentPipboyStation)));
+    if (FalloutRadio_pLostPipboyStation)
+        FalloutRadio_pLostPipboyStation =
+            reinterpret_cast<unsigned int>(GetRadioConversation(reinterpret_cast<BGSTalkingActivator*>(FalloutRadio_pLostPipboyStation)));
     if (apLoadGameBuffer->GetVersion() >= 10)
     {
-        locals.idNode = &DAT_011dd59c;
+        locals.idNode = &FalloutRadio_DiscoveredStationList;
         locals.idPrevious = 0;
         while (locals.idNode && !locals.idNode->IsEmpty())
         {
@@ -569,16 +569,17 @@ bool __cdecl QueueUIMessage(const char* apText, int aiUnk, const char* apIcon, c
 bool __cdecl Script_IsPendingEnabledReference(RadioStationRef* apRef);
 void __cdecl FalloutRadio_TunePipboyToStation(void* apTargetStation, bool abForceStationUpdate);
 void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStation);
-extern unsigned char DAT_011a179c;
-extern SettingString g_011d4348;
-extern SettingFloat g_011dd580;
+extern unsigned char FalloutRadio_bFirstUpdate; // src: XBOX_RETAIL_PDB 0x83027c20 (confidence: medium) (old: DAT_011a179c)
+extern SettingString sRadioStationDiscovered; // src: XBOX_RETAIL_PDB 0x8301d058 (old: g_011d4348)
+extern SettingFloat fRadioStaticAtOuterRadiusPct; // src: XBOX_RETAIL_PDB 0x83027c4c (old: g_011dd580)
 
 // Updates radio station signal strength and static from player distances, queues a UI alert for newly found stations, and clears the temporary station lists.
 // @fnv 0x00833d00
+// src: XBOX_RETAIL_PDB 0x825e8a68
 // pdb: FalloutRadio::UpdateStations | FalloutRadio.obj | retail, string-set bridge, high
 // pdb params: abUpdateSignals
 // pdb locals: bmatch, pactStations, isignalPower, fradioRadius, fstaticRatio, fstaticDistance, stationlist, fdistance, stations, pdistances, stationDistances, pstationObj, alertSound, strtemp, pstation
-void UpdateRadioSignals(bool abUpdateSignals)
+void FalloutRadio_UpdateStations(bool abUpdateSignals)
 {
     bool bmatch;
     BSSimpleList<FalloutRadio::RadioStationState*>* pactStations;
@@ -592,7 +593,7 @@ void UpdateRadioSignals(bool abUpdateSignals)
     BSSimpleList<float>* pdistances;
     BSSimpleList<float> stationDistances;
 
-    if (DAT_011dd436)
+    if (FalloutRadio_bShutdown)
         return;
 
     if (abUpdateSignals)
@@ -603,23 +604,23 @@ void UpdateRadioSignals(bool abUpdateSignals)
         {
             if (!pstationObj->GetItem()->GetDisabled() || Script_IsPendingEnabledReference(pstationObj->GetItem()))
             {
-                if (!DAT_011dd59c.IsInList((unsigned int&)pstationObj->GetItem()))
+                if (!FalloutRadio_DiscoveredStationList.IsInList((unsigned int&)pstationObj->GetItem()))
                 {
-                    if (!DAT_011a179c)
+                    if (!FalloutRadio_bFirstUpdate)
                     {
                         BSStringT<char> strtemp;
                         BSSoundHandle alertSound =
                             reinterpret_cast<RadioAudioHandleView*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID("UIRadioSignalFound", 0x100121);
                         alertSound.Play(false);
-                        strtemp.PrintfString(g_011d4348.GetString(), pstationObj->GetItem()->GetFullName());
+                        strtemp.PrintfString(sRadioStationDiscovered.GetString(), pstationObj->GetItem()->GetFullName());
                         QueueUIMessage(strtemp, 0, "Interface\\Icons\\Message Icons\\glow_message_radio_tower.dds", 0,
                                        2.0f, false);
                     }
-                    DAT_011dd59c.AddHead((unsigned int&)pstationObj->GetItem());
+                    FalloutRadio_DiscoveredStationList.AddHead((unsigned int&)pstationObj->GetItem());
                 }
             }
         }
-        DAT_011a179c = 0;
+        FalloutRadio_bFirstUpdate = 0;
     }
 
     stations = 0;
@@ -629,8 +630,8 @@ void UpdateRadioSignals(bool abUpdateSignals)
     fradioRadius = 0.0f;
     fstaticRatio = 0.0f;
     isignalPower = 0;
-    fstaticDistance = 1.0f - *g_011dd580.Float();
-    pactStations = &DAT_011dd554;
+    fstaticDistance = 1.0f - *fRadioStaticAtOuterRadiusPct.Float();
+    pactStations = &FalloutRadio_ActiveStationList;
     while (pactStations && !pactStations->IsEmpty())
     {
         stations = &stationlist;
@@ -675,18 +676,18 @@ void UpdateRadioSignals(bool abUpdateSignals)
                 ((RadioSignal*)((char*)pstation + 4))->FalloutRadio_StationState_SetOutOfPBRange(true);
                 ((RadioSignal*)((char*)pstation + 4))->SetByteAtOffset17(0);
             }
-            if (bmatch && DAT_011dd430 == (unsigned int)pstation)
+            if (bmatch && FalloutRadio_pLostPipboyStation == (unsigned int)pstation)
             {
                 BSStringT<char> strtemp;
                 BSSoundHandle alertSound =
                     reinterpret_cast<RadioAudioHandleView*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID("UIRadioSignalFound", 0x100121);
                 alertSound.Play(false);
-                strtemp.PrintfString(g_011d4348.GetString(), ((RadioStationRef*)pstation->form)->GetFullName());
+                strtemp.PrintfString(sRadioStationDiscovered.GetString(), ((RadioStationRef*)pstation->form)->GetFullName());
                 QueueUIMessage(strtemp, 0, "Interface\\Icons\\Message Icons\\glow_message_radio_tower.dds", 0, 2.0f,
                                false);
                 FalloutRadio::SetRadioEnabled(true);
                 FalloutRadio_TunePipboyToStation(pstation->form, false);
-                DAT_011dd430 = 0;
+                FalloutRadio_pLostPipboyStation = 0;
             }
             FalloutRadio_UpdateStation(pstation);
         }
@@ -696,30 +697,30 @@ void UpdateRadioSignals(bool abUpdateSignals)
     stationlist.RemoveAll();
 }
 
-extern unsigned char DAT_011dd313;
+extern unsigned char FalloutAudioMedia_bRadioOn; // src: XBOX_RETAIL_PDB 0x8307655b (confidence: medium) (old: DAT_011dd313)
 
 // @fnv 0x008325a0
 // src: COMMUNITY 0x008325a0
 void FalloutAudioMedia_MediaSetRadio(unsigned char value)
 {
-    DAT_011dd313 = value;
+    FalloutAudioMedia_bRadioOn = value;
 }
 
 void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStation);
 
-// Clears bit 1 of DAT_011dd438, sets bit 0, and if DAT_011dd42c is non-null passes it to FUN_00834260.
+// Clears bit 1 of FalloutRadio_iQueuedState, sets bit 0, and if FalloutRadio_pCurrentPipboyStation is non-null passes it to FUN_00834260.
 // @fnv 0x00832c40
 // src: COMMUNITY 0x00832c40
 // pdb: FalloutRadio::RadioSynchPaused | FalloutRadio.obj | debug, upstream name already matches, high
 void __cdecl FalloutRadio_RadioSynchPaused()
 {
-    DAT_011dd438 &= 0xfffffffd;
-    DAT_011dd438 |= 1;
-    if (DAT_011dd42c != 0)
-        FalloutRadio_UpdateStation((FalloutRadio::RadioStationState*)DAT_011dd42c);
+    FalloutRadio_iQueuedState &= 0xfffffffd;
+    FalloutRadio_iQueuedState |= 1;
+    if (FalloutRadio_pCurrentPipboyStation != 0)
+        FalloutRadio_UpdateStation((FalloutRadio::RadioStationState*)FalloutRadio_pCurrentPipboyStation);
 }
 
-struct FUN_00833040_shell
+struct FalloutRadio_StationState // src: XBOX_DEBUG_PDB 0x82b585b8 (confidence: medium) (old: FUN_00833040_shell)
 {
     int m_00;
     int m_04;
@@ -731,7 +732,7 @@ struct FUN_00833040_shell
 };
 
 // @fnv 0x00833040
-bool __thiscall FUN_00833040_shell::IsFlag20Set()
+bool __thiscall FalloutRadio_StationState::IsFlag20Set()
 {
     return ((m_14 & 0x20) != 0);
 }
@@ -913,7 +914,7 @@ unsigned char FUN_00833c20_shell::ActiveEffect_IsActive()
     return ((char*)this)[0x10];
 }
 
-struct FUN_00834210_shell
+struct FalloutRadio_StationState_View2 // src: XBOX_DEBUG_PDB 0x82b59a68 (confidence: medium) (old: FUN_00834210_shell)
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -926,12 +927,12 @@ struct FUN_00834210_shell
 
 // @fnv 0x00834210
 // src: COMMUNITY 0x00834210
-void FUN_00834210_shell::FalloutRadio_StationState_SetOutOfPBRange(bool enabled)
+void FalloutRadio_StationState_View2::FalloutRadio_StationState_SetOutOfPBRange(bool enabled)
 {
     enabled ? m_14 |= 4 : m_14 &= ~4;
 }
 
-struct FUN_00835690_shell
+struct FalloutRadio_StationState_View3 // src: XBOX_DEBUG_PDB 0x82b5b1d8 (old: FUN_00835690_shell)
 {
     unsigned int a;      // +0x00
     unsigned int b;      // +0x04
@@ -944,42 +945,42 @@ struct FUN_00835690_shell
 
 // Sets or clears bit 0x80 in flags according to value.
 // @fnv 0x00835690
-void FUN_00835690_shell::SetFlag80(bool abSet)
+void FalloutRadio_StationState_View3::SetFlag80(bool abSet)
 {
     abSet ? flags |= 0x80 : flags &= ~0x80;
 }
 
 void _Deallocate(void*);
-struct Holder00832160
+struct FalloutRadio_FORadioStation_View // src: XBOX_DEBUG_PDB 0x82b57248 (old: Holder00832160)
 {
-    void ForwardCall_008321c0();
+    void FalloutRadio_FORadioStation_Destructor();
     void* FalloutRadio_FORadioStation_ScalarDtor(unsigned int);
 };
 // Calls FUN_008321c0, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00832160
 // src: XBOX_DEBUG_PDB 0x00832160
 // pdb: FalloutRadio::FORadioStation::`scalar deleting destructor' | FalloutRadio.obj | debug, call graph, high
-void* Holder00832160::FalloutRadio_FORadioStation_ScalarDtor(unsigned int flags)
+void* FalloutRadio_FORadioStation_View::FalloutRadio_FORadioStation_ScalarDtor(unsigned int flags)
 {
-    this->ForwardCall_008321c0();
+    this->FalloutRadio_FORadioStation_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 void _Deallocate(void*);
-struct FUN_00832190_shell
+struct FalloutRadio_FORadioReceiver // src: XBOX_DEBUG_PDB 0x82b57290 (old: FUN_00832190_shell)
 {
-    void FUN_008321e0();
+    void FalloutRadio_FORadioReceiver_Destructor();
     void* FalloutRadio_FORadioReceiver_ScalarDtor(unsigned int);
 };
-// Calls FUN_008321e0, then deallocates this if flags has bit 0 set, and returns this.
+// Calls FalloutRadio_FORadioReceiver_Destructor, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x00832190
 // src: XBOX_DEBUG_PDB 0x00832190
 // pdb: FalloutRadio::FORadioReceiver::`scalar deleting destructor' | FalloutRadio.obj | debug, call graph (shared callers), high
-void* FUN_00832190_shell::FalloutRadio_FORadioReceiver_ScalarDtor(unsigned int flags)
+void* FalloutRadio_FORadioReceiver::FalloutRadio_FORadioReceiver_ScalarDtor(unsigned int flags)
 {
-    FUN_008321e0();
+    FalloutRadio_FORadioReceiver_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -998,22 +999,23 @@ void FUN_00832490_shell::SetFlag100(bool enabled)
     enabled ? _f14 |= 0x100 : _f14 &= ~0x100;
 }
 
-struct FUN_008327d0
+struct FalloutRadio_FORadioReceiver_View4 // src: XBOX_DEBUG_PDB 0x82b579c8 (old: FUN_008327d0)
 {
     int _00;
     BSSoundHandle _04;
     BSSoundHandle _10;
-    FUN_008327d0();
+    FalloutRadio_FORadioReceiver_View4();
 };
 // Default constructor for a structure holding two sound handles; the member constructors run implicitly.
 // @fnv 0x008327d0
+// src: XBOX_DEBUG_PDB 0x82b579c8
 // pdb: BSSimpleList<float>::RemoveAll | FalloutRadio.obj | retail, object-file run extension, low
 // pdb note: debug build links it to FalloutRadio::FORadioReceiver::FORadioReceiver
 // pdb locals: pkSave
-FUN_008327d0::FUN_008327d0()
+FalloutRadio_FORadioReceiver_View4::FalloutRadio_FORadioReceiver_View4()
 {}
 
-struct FUN_00833170
+struct FalloutRadio_StationState_View // src: XBOX_DEBUG_PDB 0x82b58748 (old: FUN_00833170)
 {
     int m0;
     int m1;
@@ -1022,12 +1024,13 @@ struct FUN_00833170
     int m4;
     int m5;
     SL m6;
-    FUN_00833170();
+    FalloutRadio_StationState_View();
 };
 // Initializes the object's fields m0 through m3 and m5 to zero.
 // @fnv 0x00833170
+// src: XBOX_DEBUG_PDB 0x82b58748
 // pdb: FalloutRadio::StationState::StationState | FalloutRadio.obj | debug, object-file gap fill, medium
-FUN_00833170::FUN_00833170()
+FalloutRadio_StationState_View::FalloutRadio_StationState_View()
 {
     m0 = 0;
     m1 = 0;
@@ -1049,15 +1052,15 @@ void FalloutRadio_SoundCompletionCallback(int* p, bool abSkip)
 }
 
 namespace fnv_00835b90 {
-struct FNVHelper00835b90
+struct TESObjectREFR_View63 // src: XBOX_DEBUG_PDB 0x824c2438 (old: FNVHelper00835b90)
 {
     BGSTalkingActivator* _FNV_GetObjectReference();
 };
-struct FUN_00833040_shell
+struct FalloutRadio_StationState // src: XBOX_DEBUG_PDB 0x82b585b8 (confidence: medium) (old: FUN_00833040_shell)
 {
     bool IsFlag20Set();
 };
-// Returns false if DAT_011dd436 is set; otherwise resolves the target's object reference to a station and returns whether IsFlag20Set on it succeeds.
+// Returns false if FalloutRadio_bShutdown is set; otherwise resolves the target's object reference to a station and returns whether IsFlag20Set on it succeeds.
 // @fnv 0x00835b90
 // src: XBOX_PDB 0x00835b90
 // pdb: FalloutRadio::GetBroadcastState | FalloutRadio.obj | retail, upstream name already matches, high
@@ -1067,12 +1070,12 @@ bool FalloutRadio_GetBroadcastState(TESObjectREFR* apTargetStation)
 {
     FalloutRadio::RadioConversation* pstation;
     bool bretValue;
-    if (DAT_011dd436)
+    if (FalloutRadio_bShutdown)
         return false;
     bretValue = false;
-    pstation = FalloutRadio::GetRadioConversation(((FNVHelper00835b90*)apTargetStation)->_FNV_GetObjectReference());
+    pstation = FalloutRadio::GetRadioConversation(((TESObjectREFR_View63*)apTargetStation)->_FNV_GetObjectReference());
     if (pstation)
-        bretValue = ((FUN_00833040_shell*)((char*)pstation + 4))->IsFlag20Set();
+        bretValue = ((FalloutRadio_StationState*)((char*)pstation + 4))->IsFlag20Set();
     return bretValue;
 }
 }  // namespace fnv_00835b90
@@ -1080,7 +1083,7 @@ bool FalloutRadio_GetBroadcastState(TESObjectREFR* apTargetStation)
 TESForm* __cdecl GetFormByID(unsigned int);
 struct ListStandIn
 {
-    void ProcessEntries_008363a0(void*);
+    void FalloutRadio_StationState_InitLoadGame(void*);
 };
 struct StateStandIn
 {
@@ -1095,7 +1098,7 @@ struct StateStandIn
 void StateStandIn::FalloutRadio_FORadioStation_InitLoadGame(void* apLoadGameBuffer)
 {
     f0 = f0 ? dynamic_cast<TESObjectREFR*>(GetFormByID((unsigned int)f0)) : 0;
-    f4.ProcessEntries_008363a0(apLoadGameBuffer);
+    f4.FalloutRadio_StationState_InitLoadGame(apLoadGameBuffer);
 }
 
 void _Deallocate(void*);
@@ -1110,23 +1113,23 @@ void* RadioConvTask::DestroyIfFlagged(unsigned int flags)
     return this;
 }
 
-struct FUN_0083b9f0_node
+struct NiPoint3_View104 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_0083b9f0_node)
 {
-    FUN_0083b9f0_node* _ref_00726070();
+    NiPoint3_View104* _ref_00726070();
     int* _ref_006815c0();
 };
-struct FUN_0083b9f0_shell
+struct Conversation_View9 // src: XBOX_DEBUG_PDB 0x82b63688 (old: FUN_0083b9f0_shell)
 {
     int _pad0;
     int _pad4;
-    FUN_0083b9f0_node* _f8;
+    NiPoint3_View104* _f8;
     bool Conversation_NextItem();
 };
 // If _f8 is set, replaces it with the result of _ref_00726070, then returns whether _f8 is non-null and its _ref_006815c0 value is non-zero.
 // @fnv 0x0083b9f0
 // src: XBOX_PDB 0x0083b9f0
 // pdb: Conversation::NextItem | Conversation.obj | debug, upstream name already matches, high
-bool FUN_0083b9f0_shell::Conversation_NextItem()
+bool Conversation_View9::Conversation_NextItem()
 {
     if (_f8)
         _f8 = _f8->_ref_00726070();
@@ -1138,7 +1141,7 @@ bool __fastcall _ref_008256d0(void*);
 void** __fastcall _ref_006815c0(void*);
 void* __fastcall _ref_00726070(void*);
 void __fastcall ProcessNodeChain(void*);
-struct FUN_0083c470_holder
+struct Conversation_View10 // src: XBOX_RETAIL_PDB 0x825ec858 (old: FUN_0083c470_holder)
 {
     void Conversation_PrecacheSounds();
 };
@@ -1146,7 +1149,7 @@ struct FUN_0083c470_holder
 // src: XBOX_PDB 0x0083c470
 // pdb: Conversation::PrecacheSounds | Conversation.obj | retail, upstream name already matches, high
 // pdb locals: pList
-void FUN_0083c470_holder::Conversation_PrecacheSounds()
+void Conversation_View10::Conversation_PrecacheSounds()
 {
     void* pNode = this;
     while (pNode && !_ref_008256d0(pNode))
@@ -1159,30 +1162,30 @@ void FUN_0083c470_holder::Conversation_PrecacheSounds()
 }  // namespace fnv_0083c470
 
 namespace fnv_00833150 {
-struct FUN_00833170
+struct FalloutRadio_StationState_View // src: XBOX_DEBUG_PDB 0x82b58748 (old: FUN_00833170)
 {
-    FUN_00833170();
+    FalloutRadio_StationState_View();
     void Call();
 };
 
-struct FUN_00833150_shell
+struct FalloutRadio_FORadioStation_View5 // src: XBOX_DEBUG_PDB 0x82b58718 (old: FUN_00833150_shell)
 {
     int a;
-    FUN_00833170 b;
+    FalloutRadio_StationState_View b;
     int c;
-    FUN_00833150_shell* FalloutRadio_FORadioStation_ctor();
+    FalloutRadio_FORadioStation_View5* FalloutRadio_FORadioStation_ctor();
 };
 
-FUN_00833170::FUN_00833170()
+FalloutRadio_StationState_View::FalloutRadio_StationState_View()
 {}
 
-void FUN_00833170::Call()
+void FalloutRadio_StationState_View::Call()
 {}
 
 // @fnv 0x00833150
 // src: XBOX_DEBUG_PDB 0x00833150
 // pdb: FalloutRadio::FORadioStation::FORadioStation | FalloutRadio.obj | debug, call graph, high
-FUN_00833150_shell* FUN_00833150_shell::FalloutRadio_FORadioStation_ctor()
+FalloutRadio_FORadioStation_View5* FalloutRadio_FORadioStation_View5::FalloutRadio_FORadioStation_ctor()
 {
     b.Call();
     return this;
@@ -1194,16 +1197,16 @@ struct FUN_00836470_shell
     void __thiscall UpdateSoundItems(int a);
 };
 
-struct FUN_008366c0_shell
+struct FalloutRadio_FORadioStation_View7 // src: XBOX_DEBUG_PDB 0x82b5c620 (old: FUN_008366c0_shell)
 {
-    void __thiscall UpdateSoundItems_Thunk(int a);
+    void __thiscall FinishLoadGame(int a);
 };
 
 // @fnv 0x008366c0
-// src: GUESS 0x008366c0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82b5c620
 // pdb: FalloutRadio::FORadioStation::FinishLoadGame | FalloutRadio.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
-void __thiscall FUN_008366c0_shell::UpdateSoundItems_Thunk(int a)
+void __thiscall FalloutRadio_FORadioStation_View7::FinishLoadGame(int a)
 {
     ((FUN_00836470_shell*)((char*)this + 4))->UpdateSoundItems(a);
 }
@@ -1268,9 +1271,9 @@ struct RadioConversation
 }  // namespace fnv_008372e0
 
 // @fnv 0x008372e0
-// src: XBOX_PDB 0x008372e0
+// src: XBOX_RETAIL_PDB 0x825e4d18 (was XBOX_PDB)
 // pdb: RadioConvTask::Run | FalloutRadio.obj | retail, vtable slot, high
-void RadioConvTask::Run_008372e0()
+void RadioConvTask::RadioConvTask_Run()
 {
     typedef fnv_008372e0::RadioConversation RadioConversation;
     if (pStation && !reinterpret_cast<RadioConversation*>(pStation)->m_pkConversation)
@@ -1498,10 +1501,10 @@ FalloutRadio::RadioReceiver* __cdecl FalloutRadio_GetActiveStation(unsigned int 
 {
     BSSimpleList<FalloutRadio::RadioReceiver*>* pNode;
     FalloutRadio::RadioReceiver* pFound2 = 0;
-    pNode = (BSSimpleList<FalloutRadio::RadioReceiver*>*)&DAT_011dd554;
+    pNode = (BSSimpleList<FalloutRadio::RadioReceiver*>*)&FalloutRadio_ActiveStationList;
     unsigned int iFoundState = 0;
 
-    if (DAT_011dd436)
+    if (FalloutRadio_bShutdown)
         return 0;
 
     while (pNode != 0 && !pNode->IsEmpty())
@@ -1531,7 +1534,7 @@ class Conversation
     void* pCurrentItem; // src: XBOX_RETAIL_PDB +0x8 (old: unk08)
     Conversation(Character*, PlayerCharacter*, TESTopic*);
     ~Conversation();
-    void* FUN_00798450(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 struct RadioState
 {
@@ -1539,13 +1542,14 @@ struct RadioState
     Conversation* current;
     Conversation* next;
 };
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 TESTopic* GetTopicSubTypeName(int, int);
 // @fnv 0x00837060
+// src: XBOX_RETAIL_PDB 0x825e5710
 // pdb: FalloutRadio::GetNextConversation | FalloutRadio.obj | retail, call graph (shared callers), medium
 // pdb params: apStation, apOverrideTopic
 // pdb locals: ptopic, bsuccess, pTask
-bool AdvanceConversation(RadioState* state, TESTopic* apSuppliedTopic)
+bool FalloutRadio_GetNextConversation(RadioState* state, TESTopic* apSuppliedTopic)
 {
     bool queued = false;
     TESTopic* pTopic = apSuppliedTopic == 0 ? GetTopicSubTypeName(7, 0) : apSuppliedTopic;
@@ -1556,20 +1560,20 @@ bool AdvanceConversation(RadioState* state, TESTopic* apSuppliedTopic)
         {
             Conversation* previous = state->current;
             Conversation* deleting = previous;
-            deleting ? deleting->FUN_00798450(1) : 0;
+            deleting ? deleting->ScalarDeletingDestructor(1) : 0;
             state->current = 0;
         }
         state->current = state->next;
         {
             Conversation* following = state->next;
             Conversation* deletingNext = following;
-            deletingNext ? deletingNext->FUN_00798450(1) : 0;
+            deletingNext ? deletingNext->ScalarDeletingDestructor(1) : 0;
             state->next = 0;
         }
         {
             pTopicTask = new RadioConvTask(state);
         }
-        DAT_01202d98->AddTask(reinterpret_cast<QIOTask*>(pTopicTask));
+        pIOManager->AddTask(reinterpret_cast<QIOTask*>(pTopicTask));
         queued = true;
     }
     else
@@ -1599,7 +1603,7 @@ struct RefView
 };
 struct AudioClock
 {
-    unsigned int FUN_0063d040();
+    unsigned int BSAudio_GetSynchTime();
 };
 AudioClock* BSAudio_QInstance();
 void ourMemset(void*, int, unsigned int);
@@ -1616,11 +1620,11 @@ struct RadioState
     RefView* form;
     RadioSub sub;
 };
-extern RadioState* g_011dd42c;
+extern RadioState* FalloutRadio_pCurrentPipboyStation_View; // src: XBOX_RETAIL_PDB 0x830766cc (old: g_011dd42c)
 RadioState* FalloutRadio_GetActiveStation(void*);
-RadioState* CreateRadioStationState(RefView*, int);
-void FUN_008324e0(int);
-// Clears DAT_011dd448, resolves a radio station from the player or the given form, stores it in g_011dd42c and updates its sub-state timers and flags.
+RadioState* FalloutRadio_InitStation(RefView*, int);
+void FalloutRadio_PipboyRadioEnable(int);
+// Clears DAT_011dd448, resolves a radio station from the player or the given form, stores it in FalloutRadio_pCurrentPipboyStation_View and updates its sub-state timers and flags.
 // @fnv 0x00832240
 // src: XBOX_PDB 0x00832240
 // pdb: FalloutRadio::TunePipboyToStation | FalloutRadio.obj | retail, upstream name already matches, high
@@ -1628,7 +1632,7 @@ void FUN_008324e0(int);
 // pdb locals: iseekTime, stationlist, stations
 bool FalloutRadio_TunePipboyToStation(RefView* apTargetStation, bool abForceStationUpdate)
 {
-    if (!DAT_011dd434 || DAT_011dd436)
+    if (!DAT_011dd434 || FalloutRadio_bShutdown)
         return false;
     ourMemset(DAT_011dd448, 0, 260);
     int state = 0;
@@ -1642,29 +1646,29 @@ bool FalloutRadio_TunePipboyToStation(RefView* apTargetStation, bool abForceStat
     }
     else if (abForceStationUpdate)
     {
-        DAT_011dd430 = 0;
-        UpdateRadioSignals(true);
+        FalloutRadio_pLostPipboyStation = 0;
+        FalloutRadio_UpdateStations(true);
     }
-    g_011dd42c = FalloutRadio_GetActiveStation(apTargetStation->BGSSaveFormBuffer_GetForm());
-    if (!g_011dd42c)
+    FalloutRadio_pCurrentPipboyStation_View = FalloutRadio_GetActiveStation(apTargetStation->BGSSaveFormBuffer_GetForm());
+    if (!FalloutRadio_pCurrentPipboyStation_View)
     {
-        g_011dd42c = CreateRadioStationState(apTargetStation, 0);
-        if (!g_011dd42c)
-            FUN_008324e0(0);
+        FalloutRadio_pCurrentPipboyStation_View = FalloutRadio_InitStation(apTargetStation, 0);
+        if (!FalloutRadio_pCurrentPipboyStation_View)
+            FalloutRadio_PipboyRadioEnable(0);
         if (!abForceStationUpdate)
-            UpdateRadioSignals(true);
+            FalloutRadio_UpdateStations(true);
     }
-    else if (g_011dd42c->form->BGSSaveFormBuffer_GetForm() == apTargetStation->BGSSaveFormBuffer_GetForm())
+    else if (FalloutRadio_pCurrentPipboyStation_View->form->BGSSaveFormBuffer_GetForm() == apTargetStation->BGSSaveFormBuffer_GetForm())
     {
-        g_011dd42c->form = apTargetStation;
+        FalloutRadio_pCurrentPipboyStation_View->form = apTargetStation;
     }
-    if (g_011dd42c->sub.IsFlag100Set())
+    if (FalloutRadio_pCurrentPipboyStation_View->sub.IsFlag100Set())
     {
-        g_011dd42c->sub.unk08 = BSAudio_QInstance()->FUN_0063d040() + 50;
-        g_011dd42c->sub.SetFlag100(false);
+        FalloutRadio_pCurrentPipboyStation_View->sub.unk08 = BSAudio_QInstance()->BSAudio_GetSynchTime() + 50;
+        FalloutRadio_pCurrentPipboyStation_View->sub.SetFlag100(false);
     }
-    g_011dd42c->sub.FalloutRadio_StationState_SetShouldBePlaying(true);
-    DAT_011dd430 = 0;
+    FalloutRadio_pCurrentPipboyStation_View->sub.FalloutRadio_StationState_SetShouldBePlaying(true);
+    FalloutRadio_pLostPipboyStation = 0;
     return true;
 }
 }  // namespace fnv_00832240
@@ -1677,7 +1681,7 @@ struct Station;
 struct Player;
 extern BSSoundHandle DAT_011dd638, DAT_011dd5bc;
 
-extern Setting DAT_011d25f8;
+extern Setting sRadioSignalLost; // src: XBOX_RETAIL_PDB 0x8301d04c (old: DAT_011d25f8)
 struct Activator
 {
     const char* TESObjectREFR_GetFullName();
@@ -1688,7 +1692,7 @@ struct SoundForm
 };
 struct Info
 {
-    bool FUN_00700270(int);
+    bool BSStringT_OperatorNotEquals_2(int);
     const char* Modelloader_GetReferencedThis();
 };
 struct Entry
@@ -1699,12 +1703,12 @@ struct Entry
 };
 struct Track
 {
-    Entry* FUN_0083c820();
-    void FUN_0083c7b0();
+    Entry* DialogueItem_GetCurrentResponse();
+    void DialogueItem_FirstResponse();
 };
 struct Node
 {
-    Track* FUN_0083c820();
+    Track* DialogueItem_GetCurrentResponse();
 };
 struct State
 {
@@ -1725,21 +1729,21 @@ struct Station
     Activator* form;
     State state;
 };
-extern Station* DAT_011dd42c;
-extern Station* DAT_011dd430;
+extern Station* FalloutRadio_pCurrentPipboyStation; // src: XBOX_RETAIL_PDB 0x830766cc (old: DAT_011dd42c)
+extern Station* FalloutRadio_pLostPipboyStation; // src: XBOX_RETAIL_PDB 0x830766d0 (old: DAT_011dd430)
 struct Manager
 {
     BSSoundHandle BSAudio_GetSoundHandleByEditorName(const char*, unsigned int);
     BSSoundHandle BSAudio_GetSoundHandleByFilename(const char*, unsigned int, SoundForm*);
-    unsigned int FUN_0063d040();
-    float FUN_00ad7ae0();
+    unsigned int BSAudio_GetSynchTime();
+    float BSAudio_GetMusicVolume();
 };
 Manager* BSAudio_QInstance();
 struct UI
 {
     void HUDMainMenu_ShowMessage(const char*, int, const char*, int, float, int);
 };
-extern UI* DAT_011d96c0;
+extern UI* g_HUDMainMenu_pme; // src: XBOX_RETAIL_PDB 0x830722e8 (old: DAT_011d96c0)
 struct Player
 {
     virtual void v0();
@@ -1869,9 +1873,9 @@ struct Player
     virtual void v124();
     virtual const NiPoint3& Position();
 };
-extern Player* DAT_011dea3c;
+extern Player* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 void BSStringT_char_SPrintF(::BSStringT<char>*, const char*, ...);
-void FUN_008324e0(int);
+void FalloutRadio_PipboyRadioEnable(int);
 float powf_004dd150(float, float);
 bool FalloutAudioMedia_MediaIsPlaying(int, int);
 bool FalloutRadio_GetIsDialogueOnlyRadio();
@@ -1881,8 +1885,8 @@ int FUN_00ec7750(const char*, const char*);
 void FalloutRadio_SoundCompletionCallback(Station*);
 void Interface_ShowSubtitle(const char*, BSSoundHandle, NiPoint3, Player*, bool);
 void BSsprintf(char*, unsigned int, const char*, ...);
-void FUN_00406d30(char*, unsigned int, const char*);
-void PlayAudioMedia(int, const char*, int, int, int, float, unsigned int);
+void BSstrcpy(char*, unsigned int, const char*);
+void FalloutAudioMedia_MediaOpen(int, const char*, int, int, int, float, unsigned int);
 unsigned int FalloutAudioMedia_MediaGetDuration(int);
 extern char DAT_011dd448[260];
 // Updates the radio station state: plays or stops sounds, sets volume, handles voice tracks and resets the current sound when idle.
@@ -1893,22 +1897,22 @@ extern char DAT_011dd448[260];
 // pdb locals: fsignalVolumeModifier, bvolumeAlreadySet, alertSound, strtemp, pcurrentItem, bleadIn, iseek, bhasVoice, ivoiceTextLength, bsong, bvoiceSound, lipString, songFile
 void FalloutRadio_PipboyUpdate(bool abForceUpdate)
 {
-    float volume = DAT_011dd42c ? DAT_011dd42c->state.ActiveEffect_IsActive() / DAT_01017a40 : 0.0;
+    float volume = FalloutRadio_pCurrentPipboyStation ? FalloutRadio_pCurrentPipboyStation->state.ActiveEffect_IsActive() / DAT_01017a40 : 0.0;
     bool volumeSet = false;
-    if (DAT_011dd42c && DAT_011dd42c->state.FUN_00833bc0())
+    if (FalloutRadio_pCurrentPipboyStation && FalloutRadio_pCurrentPipboyStation->state.FUN_00833bc0())
     {
         ::BSStringT<char> message3;
         BSSoundHandle sound = BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(DAT_0107ce80, 0x100121);
         sound.Play(0);
-        BSStringT_char_SPrintF(&message3, DAT_011d25f8.FUN_00403df0(), DAT_011dd42c->form->TESObjectREFR_GetFullName());
-        DAT_011dd430 = DAT_011dd42c;
-        FUN_008324e0(0);
+        BSStringT_char_SPrintF(&message3, sRadioSignalLost.Setting_String_2(), FalloutRadio_pCurrentPipboyStation->form->TESObjectREFR_GetFullName());
+        FalloutRadio_pLostPipboyStation = FalloutRadio_pCurrentPipboyStation;
+        FalloutRadio_PipboyRadioEnable(0);
         DAT_011dd638.Stop();
         DAT_011dd638.Release();
-        DAT_011d96c0->HUDMainMenu_ShowMessage(message3.String(), 0, DAT_0107ce44, 0, DAT_010162c0, 0);
+        g_HUDMainMenu_pme->HUDMainMenu_ShowMessage(message3.String(), 0, DAT_0107ce44, 0, DAT_010162c0, 0);
         return;
     }
-    else if (DAT_011dd42c && DAT_011dd42c->state.ActiveEffect_IsActive() < 100)
+    else if (FalloutRadio_pCurrentPipboyStation && FalloutRadio_pCurrentPipboyStation->state.ActiveEffect_IsActive() < 100)
     {
         if (!DAT_011dd638.IsValid())
         {
@@ -1918,139 +1922,139 @@ void FalloutRadio_PipboyUpdate(bool abForceUpdate)
             DAT_011dd638.Play(0);
         }
         DAT_011dd638.SetVolume(
-            powf_004dd150((100 - DAT_011dd42c->state.ActiveEffect_IsActive()) / DAT_01017a40, DAT_01016264));
+            powf_004dd150((100 - FalloutRadio_pCurrentPipboyStation->state.ActiveEffect_IsActive()) / DAT_01017a40, DAT_01016264));
     }
-    else if (DAT_011dd42c && DAT_011dd42c->state.ActiveEffect_IsActive() == 100 && DAT_011dd638.IsValid())
+    else if (FalloutRadio_pCurrentPipboyStation && FalloutRadio_pCurrentPipboyStation->state.ActiveEffect_IsActive() == 100 && DAT_011dd638.IsValid())
     {
         DAT_011dd638.Stop();
         DAT_011dd638.Release();
     }
-    if (DAT_011dd42c && DAT_011dd42c->state.duration <= 0 && DAT_011dd5bc.IsValid() && DAT_011dd5bc.GetDuration())
-        DAT_011dd42c->state.duration = DAT_011dd5bc.GetDuration();
-    if (DAT_011dd42c && DAT_011dd42c->state.node && ((!FalloutAudioMedia_MediaIsPlaying(7, 1) && !DAT_011dd5bc.IsValid()) || abForceUpdate))
+    if (FalloutRadio_pCurrentPipboyStation && FalloutRadio_pCurrentPipboyStation->state.duration <= 0 && DAT_011dd5bc.IsValid() && DAT_011dd5bc.GetDuration())
+        FalloutRadio_pCurrentPipboyStation->state.duration = DAT_011dd5bc.GetDuration();
+    if (FalloutRadio_pCurrentPipboyStation && FalloutRadio_pCurrentPipboyStation->state.node && ((!FalloutAudioMedia_MediaIsPlaying(7, 1) && !DAT_011dd5bc.IsValid()) || abForceUpdate))
     {
-        Track* track = DAT_011dd42c->state.node->FUN_0083c820();
+        Track* track = FalloutRadio_pCurrentPipboyStation->state.node->DialogueItem_GetCurrentResponse();
         if (!track)
             return;
         bool hasVoice_ = false;
         bool FlushUsageData = false;
         bool hasSound3 = false;
         unsigned int kindB = 0;
-        if (!track->FUN_0083c820())
-            track->FUN_0083c7b0();
-        if (track->FUN_0083c820() && track->FUN_0083c820()->BGSSaveFormBuffer_GetForm() && !FalloutRadio_GetIsDialogueOnlyRadio())
+        if (!track->DialogueItem_GetCurrentResponse())
+            track->DialogueItem_FirstResponse();
+        if (track->DialogueItem_GetCurrentResponse() && track->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm() && !FalloutRadio_GetIsDialogueOnlyRadio())
         {
             hasVoice_ = true;
-            if (DAT_011dd42c)
-                DAT_011dd42c->state.FalloutRadio_StationState_SetPlayingSong(true);
+            if (FalloutRadio_pCurrentPipboyStation)
+                FalloutRadio_pCurrentPipboyStation->state.FalloutRadio_StationState_SetPlayingSong(true);
         }
         else
         {
-            if (DAT_011dd42c)
-                DAT_011dd42c->state.FalloutRadio_StationState_SetPlayingSong(false);
+            if (FalloutRadio_pCurrentPipboyStation)
+                FalloutRadio_pCurrentPipboyStation->state.FalloutRadio_StationState_SetPlayingSong(false);
         }
-        if (track->FUN_0083c820() && track->FUN_0083c820()->FUN_006815c0()->String())
+        if (track->DialogueItem_GetCurrentResponse() && track->DialogueItem_GetCurrentResponse()->FUN_006815c0()->String())
         {
-            kindB = BSstrlen(track->FUN_0083c820()->FUN_006815c0()->String());
-            hasSound3 = kindB > 2 && track->FUN_0083c820()->TESDataHandler_GetWorldSpaceList()->FUN_00700270(0);
-            if (!hasSound3 && track->FUN_0083c820()->BGSSaveFormBuffer_GetForm() &&
-                FUN_00ec7750(track->FUN_0083c820()->BGSSaveFormBuffer_GetForm()->TESSound_GetFilename(), DAT_0107ce2c))
+            kindB = BSstrlen(track->DialogueItem_GetCurrentResponse()->FUN_006815c0()->String());
+            hasSound3 = kindB > 2 && track->DialogueItem_GetCurrentResponse()->TESDataHandler_GetWorldSpaceList()->BSStringT_OperatorNotEquals_2(0);
+            if (!hasSound3 && track->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm() &&
+                FUN_00ec7750(track->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm()->TESSound_GetFilename(), DAT_0107ce2c))
                 hasSound3 = true;
         }
-        unsigned int age = BSAudio_QInstance()->FUN_0063d040() - DAT_011dd42c->state.elapsed;
+        unsigned int age = BSAudio_QInstance()->BSAudio_GetSynchTime() - FalloutRadio_pCurrentPipboyStation->state.elapsed;
         if (hasSound3)
         {
-            bool formSound = track->FUN_0083c820()->BGSSaveFormBuffer_GetForm() != 0;
+            bool formSound = track->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm() != 0;
             DAT_011dd5bc.Stop();
             DAT_011dd5bc.Release();
             if (formSound)
-                DAT_011dd5bc = BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(track->FUN_0083c820()->BGSSaveFormBuffer_GetForm()->TESSound_GetFilename(),
-                                                            0x100101, track->FUN_0083c820()->BGSSaveFormBuffer_GetForm());
+                DAT_011dd5bc = BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(track->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm()->TESSound_GetFilename(),
+                                                            0x100101, track->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm());
             else
                 DAT_011dd5bc =
-                    BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(track->FUN_0083c820()->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis(), 0x100101, 0);
+                    BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(track->DialogueItem_GetCurrentResponse()->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis(), 0x100101, 0);
             DAT_011dd5bc.SetCompletionCallback(
-                reinterpret_cast<BSSoundHandle::CompletionCallback>(FalloutRadio_SoundCompletionCallback), DAT_011dd42c);
-            DAT_011dd5bc.SetSynchStartTime(DAT_011dd42c->state.elapsed);
+                reinterpret_cast<BSSoundHandle::CompletionCallback>(FalloutRadio_SoundCompletionCallback), FalloutRadio_pCurrentPipboyStation);
+            DAT_011dd5bc.SetSynchStartTime(FalloutRadio_pCurrentPipboyStation->state.elapsed);
             if (FalloutAudio_IsRadioMute())
                 DAT_011dd5bc.SetVolume(volume * DAT_0101ffa0);
             else
-                DAT_011dd5bc.SetVolume(BSAudio_QInstance()->FUN_00ad7ae0() * volume);
+                DAT_011dd5bc.SetVolume(BSAudio_QInstance()->BSAudio_GetMusicVolume() * volume);
             volumeSet = true;
             DAT_011dd5bc.Play(0);
             if (!DAT_011dd5bc.IsValid())
-                Interface_ShowSubtitle(track->FUN_0083c820()->FUN_006815c0()->String(), DAT_011dd5bc,
-                             DAT_011dea3c->Position(), DAT_011dea3c, false);
+                Interface_ShowSubtitle(track->DialogueItem_GetCurrentResponse()->FUN_006815c0()->String(), DAT_011dd5bc,
+                             crt_pPlayer->Position(), crt_pPlayer, false);
         }
         if (hasVoice_ && !FalloutRadio_GetIsDialogueOnlyRadio())
         {
             char path2[260];
-            BSsprintf(path2, 260, DAT_0101996c, DAT_0107ce20, track->FUN_0083c820()->BGSSaveFormBuffer_GetForm()->TESSound_GetFilename());
+            BSsprintf(path2, 260, DAT_0101996c, DAT_0107ce20, track->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm()->TESSound_GetFilename());
             ::BSStringT<char> filename(path2);
-            PlayAudioMedia(7, path2, 500, 0, 1, 0.0f, DAT_011dd42c->state.elapsed);
-            FUN_00406d30(DAT_011dd448, 260, path2);
-            DAT_011dd42c->state.FalloutRadio_StationState_SetPlayingSong(true);
-            if (DAT_011dd42c->state.duration <= 0 && FalloutAudioMedia_MediaGetDuration(7) > 0)
-                DAT_011dd42c->state.duration = FalloutAudioMedia_MediaGetDuration(7);
+            FalloutAudioMedia_MediaOpen(7, path2, 500, 0, 1, 0.0f, FalloutRadio_pCurrentPipboyStation->state.elapsed);
+            BSstrcpy(DAT_011dd448, 260, path2);
+            FalloutRadio_pCurrentPipboyStation->state.FalloutRadio_StationState_SetPlayingSong(true);
+            if (FalloutRadio_pCurrentPipboyStation->state.duration <= 0 && FalloutAudioMedia_MediaGetDuration(7) > 0)
+                FalloutRadio_pCurrentPipboyStation->state.duration = FalloutAudioMedia_MediaGetDuration(7);
         }
         else
-            DAT_011dd42c->state.FalloutRadio_StationState_SetPlayingSong(false);
+            FalloutRadio_pCurrentPipboyStation->state.FalloutRadio_StationState_SetPlayingSong(false);
         if (!hasVoice_ && !hasSound3)
-            DAT_011dd42c->state.duration = 1;
+            FalloutRadio_pCurrentPipboyStation->state.duration = 1;
     }
-    else if (!DAT_011dd42c->state.IsFlag20Set() && !DAT_011dd42c->state.IsFlag80Set() &&
-             !DAT_011dd42c->state.FalloutRadio_StationState_IsTransmitting() && !DAT_011dd5bc.IsPlaying())
+    else if (!FalloutRadio_pCurrentPipboyStation->state.IsFlag20Set() && !FalloutRadio_pCurrentPipboyStation->state.IsFlag80Set() &&
+             !FalloutRadio_pCurrentPipboyStation->state.FalloutRadio_StationState_IsTransmitting() && !DAT_011dd5bc.IsPlaying())
     {
         DAT_011dd5bc.Stop();
         DAT_011dd5bc.Release();
         DAT_011dd5bc = BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(DAT_0107ce34, 0x100031);
         DAT_011dd5bc.SetAssumeSuccess(1);
         DAT_011dd5bc.Play(0);
-        DAT_011dd42c->state.SetFlag40(true);
-        DAT_011dd42c->state.FalloutRadio_StationState_SetPlayingSong(false);
+        FalloutRadio_pCurrentPipboyStation->state.SetFlag40(true);
+        FalloutRadio_pCurrentPipboyStation->state.FalloutRadio_StationState_SetPlayingSong(false);
     }
     if (!volumeSet)
     {
         if (FalloutAudio_IsRadioMute())
             DAT_011dd5bc.SetVolume(volume * DAT_0101ffa0);
         else
-            DAT_011dd5bc.SetVolume(BSAudio_QInstance()->FUN_00ad7ae0() * volume);
+            DAT_011dd5bc.SetVolume(BSAudio_QInstance()->BSAudio_GetMusicVolume() * volume);
     }
 }
 }
 
-struct S_008356e0_Item
+struct TESObjectREFR_View254 // src: XBOX_DEBUG_PDB 0x824c2438 (old: S_008356e0_Item)
 {
     int BGSSaveFormBuffer_GetForm();
 };
-struct S_008356e0_Node
+struct NiPoint3_View150 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: S_008356e0_Node)
 {
-    S_008356e0_Item** FUN_006815c0();
-    S_008356e0_Node* FUN_00726070();
+    TESObjectREFR_View254** FUN_006815c0();
+    NiPoint3_View150* FUN_00726070();
 };
 struct S_008356e0_Ref;
-extern S_008356e0_Ref* DAT_011dea3c;
-void __cdecl FUN_004ff1a0(S_008356e0_Ref* apListenRef, BSSimpleList<S_008356e0_Item*>* apOutList, int apDistancesList);
+extern S_008356e0_Ref* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+void __cdecl BGSTalkingActivator_GetRadioStationsInRangeOfRef(S_008356e0_Ref* apListenRef, BSSimpleList<TESObjectREFR_View254*>* apOutList, int apDistancesList);
 
-// Builds a list via FUN_004ff1a0 from b or DAT_011dea3c, walks it, and returns the first item whose FUN_007af430 equals a.
+// Builds a list via BGSTalkingActivator_GetRadioStationsInRangeOfRef from b or crt_pPlayer, walks it, and returns the first item whose FUN_007af430 equals a.
 // @fnv 0x008356e0
 // src: COMMUNITY 0x008356e0
 // pdb: FalloutRadio::GetRadioRefrForStation | FalloutRadio.obj | retail, upstream name already matches, high
 // pdb params: apRequestedStation, pWorldRadio
 // pdb locals: stationlist, stations, bdone, presult
-S_008356e0_Item* __cdecl FalloutRadio_GetRadioRefrForStation(int apRequestedStation, S_008356e0_Ref* pWorldRadio)
+TESObjectREFR_View254* __cdecl FalloutRadio_GetRadioRefrForStation(int apRequestedStation, S_008356e0_Ref* pWorldRadio)
 {
-    S_008356e0_Item* result = 0;
-    BSSimpleList<S_008356e0_Item*> _list;
+    TESObjectREFR_View254* result = 0;
+    BSSimpleList<TESObjectREFR_View254*> _list;
     if (pWorldRadio == 0)
     {
-        FUN_004ff1a0(DAT_011dea3c, &_list, 0);
+        BGSTalkingActivator_GetRadioStationsInRangeOfRef(crt_pPlayer, &_list, 0);
     }
     else
     {
-        FUN_004ff1a0(pWorldRadio, &_list, 0);
+        BGSTalkingActivator_GetRadioStationsInRangeOfRef(pWorldRadio, &_list, 0);
     }
-    S_008356e0_Node* node = (S_008356e0_Node*)&_list;
+    NiPoint3_View150* node = (NiPoint3_View150*)&_list;
     bool foundTmp = false;
     while (!foundTmp && node && *node->FUN_006815c0() && (*node->FUN_006815c0())->BGSSaveFormBuffer_GetForm())
     {
@@ -2067,7 +2071,7 @@ S_008356e0_Item* __cdecl FalloutRadio_GetRadioRefrForStation(int apRequestedStat
 #include <windows.h>
 
 namespace radio_detail {
-struct FUN_008327d0
+struct FalloutRadio_FORadioReceiver_View4 // src: XBOX_DEBUG_PDB 0x82b579c8 (old: FUN_008327d0)
 {
     void* form;
     BSSoundHandle sound;
@@ -2078,12 +2082,12 @@ struct FUN_008327d0
     unsigned char playing;
     unsigned char unk1e;
     unsigned char changed;
-    FUN_008327d0();
+    FalloutRadio_FORadioReceiver_View4();
 };
 }
 struct ReceiverList
 {
-    void FUN_005ae3d0(radio_detail::FUN_008327d0**);
+    void FUN_005ae3d0(radio_detail::FalloutRadio_FORadioReceiver_View4**);
 };
 struct StationView
 {
@@ -2097,11 +2101,11 @@ struct ReferenceView
 };
 struct AudioView
 {
-    unsigned int FUN_0063d040();
+    unsigned int BSAudio_GetSynchTime();
 };
 AudioView* BSAudio_QInstance();
 StationView* FalloutRadio_GetActiveStation(void*);
-StationView* CreateRadioStationState(void*, ReferenceView*);
+StationView* FalloutRadio_InitStation(void*, ReferenceView*);
 // Creates or finds the radio station for ref, marks it active/playing/changed, registers it with the receiver list and enables the receiver state.
 // @fnv 0x00835810
 // src: COMMUNITY 0x00835810
@@ -2111,17 +2115,17 @@ StationView* CreateRadioStationState(void*, ReferenceView*);
 void FalloutRadio_EnableNPCRadio(TESObjectREFR* apNPCRadio, ReferenceView* apTargetStation)
 {
     int elapsed = 0;
-    radio_detail::FUN_008327d0* station = (radio_detail::FUN_008327d0*)FalloutRadio_GetActiveReceiver(apNPCRadio);
+    radio_detail::FalloutRadio_FORadioReceiver_View4* station = (radio_detail::FalloutRadio_FORadioReceiver_View4*)FalloutRadio_GetActiveReceiver(apNPCRadio);
     unsigned int soundTime = 0;
     bool created = false;
-    if (DAT_011dd436)
+    if (FalloutRadio_bShutdown)
         return;
     StationView* receiver = FalloutRadio_GetActiveStation(apTargetStation->BGSSaveFormBuffer_GetForm());
     if (receiver)
-        soundTime = BSAudio_QInstance()->FUN_0063d040() - receiver->state.pad2_8;
+        soundTime = BSAudio_QInstance()->BSAudio_GetSynchTime() - receiver->state.pad2_8;
     else
     {
-        receiver = CreateRadioStationState(apNPCRadio, apTargetStation);
+        receiver = FalloutRadio_InitStation(apNPCRadio, apTargetStation);
         if (receiver && !receiver->form)
             DebugBreak();
         if (!receiver)
@@ -2129,7 +2133,7 @@ void FalloutRadio_EnableNPCRadio(TESObjectREFR* apNPCRadio, ReferenceView* apTar
     }
     if (!station)
     {
-        station = new radio_detail::FUN_008327d0;
+        station = new radio_detail::FalloutRadio_FORadioReceiver_View4;
         created = true;
     }
     station->form = apNPCRadio;
@@ -2170,15 +2174,15 @@ struct RadioSource
     RadioRef* BGSSaveFormBuffer_GetForm();
 };
 RadioStation* FalloutRadio_GetActiveStation(RadioRef*);
-struct GlobalObject_0044fae0
+struct BSCriticalSection // src: XBOX_DEBUG_PDB 0x82511920 (old: GlobalObject_0044fae0)
 {
     void BSCriticalSection_Enter(const char*);
-    void FUN_004538c0();
+    void BSCriticalSection_Leave();
 };
-extern GlobalObject_0044fae0 g_011dd5e8;
-void FUN_008304a0();
-void FUN_008304c0();
-void PlayAudioMedia(int, const char*, unsigned int, bool, bool, float, unsigned int);
+extern BSCriticalSection FalloutRadio_RadioUpdateCriticalSection; // src: XBOX_RETAIL_PDB 0x83076840 (old: g_011dd5e8)
+void FalloutAudioMedia_MediaClose();
+void FalloutAudioMedia_MediaPlay();
+void FalloutAudioMedia_MediaOpen(int, const char*, unsigned int, bool, bool, float, unsigned int);
 // @fnv 0x008359e0
 // src: EXE 0x008359e0
 // pdb: FalloutRadio::SetBroadcastState | FalloutRadio.obj | retail, upstream name already matches, high
@@ -2186,10 +2190,10 @@ void PlayAudioMedia(int, const char*, unsigned int, bool, bool, float, unsigned 
 // pdb locals: pstation, puser
 void FalloutRadio_SetBroadcastState(RadioSource* apTargetStation, bool abEnabled)
 {
-    if (DAT_011dd436)
+    if (FalloutRadio_bShutdown)
         return;
     RadioStation* station = FalloutRadio_GetActiveStation(apTargetStation->BGSSaveFormBuffer_GetForm());
-    g_011dd5e8.BSCriticalSection_Enter("FalloutRadio::SetBroadcastState");
+    FalloutRadio_RadioUpdateCriticalSection.BSCriticalSection_Enter("FalloutRadio::SetBroadcastState");
     apTargetStation->BGSSaveFormBuffer_GetForm()->SetRefFlag40000000(abEnabled);
     if (station)
     {
@@ -2205,16 +2209,16 @@ void FalloutRadio_SetBroadcastState(RadioSource* apTargetStation, bool abEnabled
                 }
                 node = _ref_00726070(node);
             }
-            if (DAT_011dd42c == (unsigned int)station && DAT_011dd434)
+            if (FalloutRadio_pCurrentPipboyStation == (unsigned int)station && DAT_011dd434)
             {
                 DAT_011dd5bc.Stop();
                 DAT_011dd5bc.Release();
                 if (!FalloutRadio_GetIsDialogueOnlyRadio())
                 {
-                    FUN_008304a0();
+                    FalloutAudioMedia_MediaClose();
                     FalloutAudioMedia_MediaSetRadio(true);
-                    PlayAudioMedia(7, 0, 1000, false, false, 0.0f, 0);
-                    FUN_008304c0();
+                    FalloutAudioMedia_MediaOpen(7, 0, 1000, false, false, 0.0f, 0);
+                    FalloutAudioMedia_MediaPlay();
                 }
             }
             station->data.SetFlag(false);
@@ -2223,27 +2227,28 @@ void FalloutRadio_SetBroadcastState(RadioSource* apTargetStation, bool abEnabled
         }
         station->data.FalloutRadio_StationState_SetContBroadcast(abEnabled);
     }
-    g_011dd5e8.FUN_004538c0();
+    FalloutRadio_RadioUpdateCriticalSection.BSCriticalSection_Leave();
 }
 }  // namespace fnv_008359e0
 
-void __cdecl FUN_008324e0(bool enabled);
+void __cdecl FalloutRadio_PipboyRadioEnable(bool enabled);
 void __cdecl FalloutRadio_PipboyUpdate(bool abForceUpdate);
-// Iterates the radio receiver list, calls FUN_008366c0 on each receiver, removes null entries, then calls FUN_008324e0 and UpdateRadio.
+// Iterates the radio receiver list, calls FUN_008366c0 on each receiver, removes null entries, then calls FalloutRadio_PipboyRadioEnable and UpdateRadio.
 // @fnv 0x00836e20
+// src: XBOX_RETAIL_PDB 0x825e77f0
 // pdb: FalloutRadio::FinishLoadGame | FalloutRadio.obj | retail, call graph, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: plist, plastList, pstation, bremove
-void __cdecl UpdateRadioReceivers(int updateMode)
+void __cdecl FalloutRadio_FinishLoadGame(int updateMode)
 {
-    BSSimpleList<FalloutRadio::RadioStationState*>* current = &DAT_011dd554;
+    BSSimpleList<FalloutRadio::RadioStationState*>* current = &FalloutRadio_ActiveStationList;
     BSSimpleList<FalloutRadio::RadioStationState*>* previous = 0;
     while (current != 0 && !current->IsEmpty())
     {
         FalloutRadio::RadioStationState* receiver = current->GetItem();
         bool remove = false;
         if (receiver != 0)
-            reinterpret_cast<FUN_008366c0_shell*>(receiver)->UpdateSoundItems_Thunk(updateMode);
+            reinterpret_cast<FalloutRadio_FORadioStation_View7*>(receiver)->FinishLoadGame(updateMode);
         else
             remove = true;
         if (remove)
@@ -2262,22 +2267,22 @@ void __cdecl UpdateRadioReceivers(int updateMode)
             current = current->GetNext();
         }
     }
-    FUN_008324e0(DAT_011dd434);
-    if (DAT_011dd42c != 0)
+    FalloutRadio_PipboyRadioEnable(DAT_011dd434);
+    if (FalloutRadio_pCurrentPipboyStation != 0)
         FalloutRadio_PipboyUpdate(true);
 }
 
-extern unsigned int DAT_011dd428;
+extern unsigned int FalloutRadio_iAvailableStationCount; // src: XBOX_RETAIL_PDB 0x830766c8 (confidence: medium) (old: DAT_011dd428)
 extern bool DAT_011dd448;
-struct FUN_00832160
+struct FalloutRadio_FORadioStation_View3 // src: XBOX_DEBUG_PDB 0x82b57248 (old: FUN_00832160)
 {
-    ~FUN_00832160();
+    ~FalloutRadio_FORadioStation_View3();
 };
-struct FUN_00832190
+struct FalloutRadio_FORadioReceiver_View2 // src: XBOX_DEBUG_PDB 0x82b57290 (old: FUN_00832190)
 {
     void* form;
     BSSoundHandle sound;
-    ~FUN_00832190();
+    ~FalloutRadio_FORadioReceiver_View2();
 };
 struct RadioListCleanup
 {
@@ -2285,26 +2290,27 @@ struct RadioListCleanup
 };
 // Resets radio globals, deletes all queued items from two lists, and stops the sound objects in the radio lists.
 // @fnv 0x00836ef0
+// src: XBOX_RETAIL_PDB 0x825e82e8
 // pdb: FalloutRadio::Revert | FalloutRadio.obj | debug, object-file run extension, low
 // pdb params: apLoadGameBuffer
 // pdb locals: preceiver
-void ResetRadioGlobals()
+void FalloutRadio_Revert()
 {
-    DAT_011dd42c = 0;
-    DAT_011dd430 = 0;
-    DAT_011dd424 = 1;
-    DAT_011dd428 = 0;
+    FalloutRadio_pCurrentPipboyStation = 0;
+    FalloutRadio_pLostPipboyStation = 0;
+    FalloutRadio_iLastRadioUpdate = 1;
+    FalloutRadio_iAvailableStationCount = 0;
     DAT_011dd434 = false;
-    DAT_011a179c = 1;
+    FalloutRadio_bFirstUpdate = 1;
     DAT_011dd448 = false;
-    while (!DAT_011dd554.IsEmpty())
+    while (!FalloutRadio_ActiveStationList.IsEmpty())
     {
-        delete reinterpret_cast<FUN_00832160*>(DAT_011dd554.GetItem());
-        DAT_011dd554.RemoveHead();
+        delete reinterpret_cast<FalloutRadio_FORadioStation_View3*>(FalloutRadio_ActiveStationList.GetItem());
+        FalloutRadio_ActiveStationList.RemoveHead();
     }
     while (!DAT_011dd58c.IsEmpty())
     {
-        FUN_00832190* receiver = reinterpret_cast<FUN_00832190*>(DAT_011dd58c.GetItem());
+        FalloutRadio_FORadioReceiver_View2* receiver = reinterpret_cast<FalloutRadio_FORadioReceiver_View2*>(DAT_011dd58c.GetItem());
         if (receiver->sound.IsValid())
         {
             receiver->sound.Stop();
@@ -2313,7 +2319,7 @@ void ResetRadioGlobals()
         delete receiver;
         DAT_011dd58c.RemoveHead();
     }
-    reinterpret_cast<RadioListCleanup&>(DAT_011dd59c).FUN_00470470();
+    reinterpret_cast<RadioListCleanup&>(FalloutRadio_DiscoveredStationList).FUN_00470470();
     if (DAT_011dd5bc.IsValid())
     {
         DAT_011dd5bc.Stop();
@@ -2381,8 +2387,8 @@ class Ref
 
 Rec* __cdecl FalloutRadio_GetActiveReceiver(Ref*);
 Sta* __cdecl FalloutRadio_GetActiveStation(TESSound*);
-Sta* __cdecl CreateRadioStationState(Ref*, bool);
-void __cdecl FUN_008329a0(bool);
+Sta* __cdecl FalloutRadio_InitStation(Ref*, bool);
+void __cdecl FalloutRadio_ClearInactiveReceivers(bool);
 
 class Shell
 {
@@ -2398,7 +2404,7 @@ class Shell
 // pdb locals: pstation, pemitter, iseekTime, baddToList, prequestedStation
 void Shell::FalloutRadio_ActivateRadio(Ref* apRadio, bool abOn)
 {
-    if (DAT_011dd436)
+    if (FalloutRadio_bShutdown)
     {
         return;
     }
@@ -2423,7 +2429,7 @@ void Shell::FalloutRadio_ActivateRadio(Ref* apRadio, bool abOn)
     {
         if (sta == 0)
         {
-            sta = CreateRadioStationState(apRadio, 0);
+            sta = FalloutRadio_InitStation(apRadio, 0);
             if (sta == 0)
             {
                 return;
@@ -2459,7 +2465,7 @@ void Shell::FalloutRadio_ActivateRadio(Ref* apRadio, bool abOn)
             rec->snd2.Stop();
             rec->snd2.Release();
             rec->active = 0;
-            FUN_008329a0(0);
+            FalloutRadio_ClearInactiveReceivers(0);
         }
     }
 }
@@ -2479,10 +2485,10 @@ class FUN_00475120_shell
 
 
 
-class FUN_00832160
+class FalloutRadio_FORadioStation_View3 // src: XBOX_DEBUG_PDB 0x82b57248 (old: FUN_00832160)
 {
   public:
-    ~FUN_00832160();
+    ~FalloutRadio_FORadioStation_View3();
 };
 
 class FUN_00833100_shell
@@ -2491,7 +2497,7 @@ class FUN_00833100_shell
     void FalloutRadio_StationState_SetContBroadcast(bool);
 };
 
-class FUN_00833040_shell
+class FalloutRadio_StationState // src: XBOX_DEBUG_PDB 0x82b585b8 (confidence: medium) (old: FUN_00833040_shell)
 {
   public:
     bool IsFlag20Set();
@@ -2521,10 +2527,10 @@ class G2
 
 extern "C" void* __cdecl FalloutRadio_GetRadioRefrForStation(void*, TESObjectREFR*);
 
-class FUN_00833150 : public FalloutRadio::RadioStationState
+class FalloutRadio_FORadioStation_View4 : public FalloutRadio::RadioStationState // src: XBOX_DEBUG_PDB 0x82b58718 (old: FUN_00833150)
 {
   public:
-    FUN_00833150();
+    FalloutRadio_FORadioStation_View4();
 };
 
 
@@ -2544,10 +2550,11 @@ struct StationData
 
 // Builds a new radio station state from a1 (and a2), resolving the station form via sound or activator, initialising timing fields and adding it to the list.
 // @fnv 0x00832cb0
+// src: XBOX_RETAIL_PDB 0x825e7940
 // pdb: FalloutRadio::InitStation | FalloutRadio.obj | retail, call graph, medium
 // pdb params: pWorldRadio, apTargetStation
 // pdb locals: pstation, breceiver, btransmitter, presult, ptunedStation
-FalloutRadio::RadioStationState* CreateRadioStationState(TESObjectREFR* a1, TESObjectREFR* a2)
+FalloutRadio::RadioStationState* FalloutRadio_InitStation(TESObjectREFR* a1, TESObjectREFR* a2)
 {
     FalloutRadio::RadioStationState* state3;
     bool isTalkingActivator;
@@ -2563,7 +2570,7 @@ FalloutRadio::RadioStationState* CreateRadioStationState(TESObjectREFR* a1, TESO
     isTalkingActivator = false;
     stationForm3 = 0;
 
-    state3 = new FUN_00833150();
+    state3 = new FalloutRadio_FORadioStation_View4();
 
     if (((FUN_00475120_shell*)((P01ObjA*)a1)->GetNext())->GetFormType() == 0x15 ||
         ((FUN_00475120_shell*)((P01ObjA*)a1)->GetNext())->GetFormType() == 0x2a ||
@@ -2584,13 +2591,13 @@ FalloutRadio::RadioStationState* CreateRadioStationState(TESObjectREFR* a1, TESO
         sound = ((EffectSetting*)((P01ObjA*)a1)->GetNext())->GetBoltSound();
         if (!sound)
         {
-            delete ((FUN_00832160*)state3);
+            delete ((FalloutRadio_FORadioStation_View3*)state3);
             return 0;
         }
         stationForm3 = FalloutRadio_GetRadioRefrForStation(sound, a1);
         if (!stationForm3)
         {
-            delete ((FUN_00832160*)state3);
+            delete ((FalloutRadio_FORadioStation_View3*)state3);
             return 0;
         }
     }
@@ -2599,13 +2606,13 @@ FalloutRadio::RadioStationState* CreateRadioStationState(TESObjectREFR* a1, TESO
         space5 = ((P01ObjA*)a2)->GetNext();
         if (!space5)
         {
-            delete ((FUN_00832160*)state3);
+            delete ((FalloutRadio_FORadioStation_View3*)state3);
             return 0;
         }
         stationForm3 = FalloutRadio_GetRadioRefrForStation(space5, a1);
         if (!stationForm3)
         {
-            delete ((FUN_00832160*)state3);
+            delete ((FalloutRadio_FORadioStation_View3*)state3);
             return 0;
         }
     }
@@ -2616,7 +2623,7 @@ FalloutRadio::RadioStationState* CreateRadioStationState(TESObjectREFR* a1, TESO
 
     if (!stationForm3)
     {
-        delete ((FUN_00832160*)state3);
+        delete ((FalloutRadio_FORadioStation_View3*)state3);
         return 0;
     }
 
@@ -2629,35 +2636,35 @@ FalloutRadio::RadioStationState* CreateRadioStationState(TESObjectREFR* a1, TESO
 
     ((FUN_00833100_shell*)((char*)state3 + 4))
         ->FalloutRadio_StationState_SetContBroadcast(((P01ObjA*)((StationData*)state3)->form)->GetNext()->Unk_2D());
-    ((FUN_008330b0_shell*)((char*)state3 + 4))->SetFlag(((FUN_00833040_shell*)((char*)state3 + 4))->IsFlag20Set());
+    ((FUN_008330b0_shell*)((char*)state3 + 4))->SetFlag(((FalloutRadio_StationState*)((char*)state3 + 4))->IsFlag20Set());
     ((FUN_00833060_shell*)((char*)state3 + 4))->FalloutRadio_StationState_SetJustTurnedOn(true);
 
     ((StationData*)state3)->unk14 = 0x64;
     ((StationData*)state3)->unk15 = 0x64;
 
-    ((G2*)&DAT_011dd554)->AddHead((int*&)state3);
+    ((G2*)&FalloutRadio_ActiveStationList)->AddHead((int*&)state3);
 
     return state3;
 }
 }  // namespace fnv_00832cb0
 
 namespace fnv_008366e0 {
-extern unsigned int DAT_011dd428;
+extern unsigned int FalloutRadio_iAvailableStationCount; // src: XBOX_RETAIL_PDB 0x830766c8 (confidence: medium) (old: DAT_011dd428)
 
 extern unsigned int DAT_011dd448;
 
 struct LoadBuffer : BGSLoadGameBuffer
 {
 
-    void __thiscall FUN_00865e50(void*, unsigned int, unsigned int);
+    void __thiscall BGSSaveGameBuffer_SaveData(void*, unsigned int, unsigned int);
 
     void __thiscall SaveString(void*, unsigned int);
 
     unsigned int __thiscall StartVariableSizedValue();
 
-    void __thiscall SaveVariableSizedValue_00865ff0(unsigned int, unsigned int);
+    void __thiscall BGSSaveGameBuffer_SaveVariableSizedValue(unsigned int, unsigned int);
 
-    void __thiscall FUN_00865df0(unsigned int, unsigned int);
+    void __thiscall BGSSaveGameBuffer_SaveFormID_2(unsigned int, unsigned int);
 };
 
 struct RadioStationSaveView : FalloutRadio::RadioStationState
@@ -2709,9 +2716,9 @@ void __cdecl FalloutRadio_SaveGame(LoadBuffer* apSaveGameBuffer)
 
     unsigned int receiver5;
 
-    apSaveGameBuffer->FUN_00865e50(&DAT_011dd428, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&FalloutRadio_iAvailableStationCount, 4, 0);
 
-    apSaveGameBuffer->FUN_00865e50(&DAT_011dd434, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&DAT_011dd434, 1, 0);
 
     apSaveGameBuffer->SaveString(&DAT_011dd448, 0);
 
@@ -2737,13 +2744,13 @@ void __cdecl FalloutRadio_SaveGame(LoadBuffer* apSaveGameBuffer)
         stationPosition4 = stationPosition4->GetNext();
     }
 
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(firstID2, formCount);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(firstID2, formCount);
 
     stationCount = 0;
 
     receiverCount = apSaveGameBuffer->StartVariableSizedValue();
 
-    formNode2 = &DAT_011dd554;
+    formNode2 = &FalloutRadio_ActiveStationList;
 
     while (formNode2)
     {
@@ -2761,29 +2768,29 @@ void __cdecl FalloutRadio_SaveGame(LoadBuffer* apSaveGameBuffer)
         formNode2 = formNode2->GetNext();
     }
 
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(stationCount, receiverCount);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(stationCount, receiverCount);
 
     secondID5 = 0;
 
-    if (DAT_011dd42c)
+    if (FalloutRadio_pCurrentPipboyStation)
 
-        secondID5 = (*(RadioForm**)DAT_011dd42c)->BGSSaveFormBuffer_GetForm();
+        secondID5 = (*(RadioForm**)FalloutRadio_pCurrentPipboyStation)->BGSSaveFormBuffer_GetForm();
 
-    apSaveGameBuffer->FUN_00865df0(secondID5, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_2(secondID5, 0);
 
     receiverNode4 = 0;
 
-    if (DAT_011dd430)
+    if (FalloutRadio_pLostPipboyStation)
 
-        receiverNode4 = (*(RadioForm**)DAT_011dd430)->BGSSaveFormBuffer_GetForm();
+        receiverNode4 = (*(RadioForm**)FalloutRadio_pLostPipboyStation)->BGSSaveFormBuffer_GetForm();
 
-    apSaveGameBuffer->FUN_00865df0(receiverNode4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_2(receiverNode4, 0);
 
     station_2 = 0;
 
     formPosition4 = apSaveGameBuffer->StartVariableSizedValue();
 
-    stationNode = &DAT_011dd59c;
+    stationNode = &FalloutRadio_DiscoveredStationList;
 
     while (stationNode)
     {
@@ -2793,7 +2800,7 @@ void __cdecl FalloutRadio_SaveGame(LoadBuffer* apSaveGameBuffer)
         if (receiver5)
         {
 
-            apSaveGameBuffer->FUN_00865df0(receiver5, 0);
+            apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_2(receiver5, 0);
 
             ++station_2;
         }
@@ -2801,7 +2808,7 @@ void __cdecl FalloutRadio_SaveGame(LoadBuffer* apSaveGameBuffer)
         stationNode = stationNode->GetNext();
     }
 
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(station_2, formPosition4);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(station_2, formPosition4);
 }
 }  // namespace fnv_008366e0
 
@@ -2844,13 +2851,13 @@ class RadioUpdateActivator
 class RadioUpdateObj
 {
   public:
-    RadioUpdateObj* FUN_0083c820();
+    RadioUpdateObj* DialogueItem_GetCurrentResponse();
     TESBoundObject* BGSSaveFormBuffer_GetForm();
-    RadioUpdateObj* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    RadioUpdateObj* TESForm_GetFormID();
     bool TESTopicInfo_IsRunImmediately();
     void TESTopicInfo_RunResult(int, RadioUpdateObj*);
-    bool FUN_0083c7b0();
-    bool NextResponse_0083c7e0();
+    bool DialogueItem_FirstResponse();
+    bool DialogueItem_NextResponse();
     bool Conversation_NextItem();
     void Conversation_PrecacheSounds();
     void Conversation_FirstItem();
@@ -2885,7 +2892,7 @@ class RadioUpdateRefObj
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -2901,7 +2908,7 @@ class RadioUpdateRefObj
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -2911,7 +2918,7 @@ class RadioUpdateRefObj
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -2932,9 +2939,9 @@ class RadioUpdateRefObj
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
     virtual void vf60();
-    virtual void vf61();
+    virtual void NiBSplineInterpolator_GetAllocatedSize();
     virtual void vf62();
     virtual void vf63();
     virtual bool v100();
@@ -3092,14 +3099,14 @@ struct RadioUpdateState
 class RadioUpdateTimer
 {
   public:
-    unsigned int FUN_0063d040();
+    unsigned int BSAudio_GetSynchTime();
 };
 
 class RadioUpdateAudio
 {
   public:
     void BSAudio_GetListenerPosition(RadioUpdateVec3*);
-    unsigned int FUN_0063d040();
+    unsigned int BSAudio_GetSynchTime();
     BSSoundHandle BSAudio_GetSoundHandleByEditorName(const char*, unsigned int);
     BSSoundHandle BSAudio_GetSoundHandleByFilename(const char*, unsigned int, RadioUpdateSnd*);
 };
@@ -3108,39 +3115,39 @@ class RadioUpdateProf
 {
   public:
     void BSCriticalSection_Enter(const char*);
-    void FUN_004538c0();
+    void BSCriticalSection_Leave();
 };
 
 class RadioUpdateFSetting
 {
   public:
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 
 int __cdecl FalloutAudioMedia_MediaGetDuration(int);
-void __cdecl FUN_008324e0(int);
+void __cdecl FalloutRadio_PipboyRadioEnable(int);
 void __cdecl FalloutAudioMedia_MediaPause();
-void __cdecl ResetThreadFlags();
+void __cdecl FalloutAudioMedia_MediaUnPause();
 unsigned char __cdecl FalloutRadio_GetIsDialogueOnlyRadio();
-void __cdecl FUN_008304a0();
+void __cdecl FalloutAudioMedia_MediaClose();
 void __cdecl FalloutAudioMedia_MediaSetRadio(int);
-void __cdecl PlayAudioMedia(int, const char*, unsigned int, bool, bool, float, unsigned int);
-void __cdecl FUN_008304c0();
-void __cdecl AdvanceConversation(RadioUpdateState*, int);
+void __cdecl FalloutAudioMedia_MediaOpen(int, const char*, unsigned int, bool, bool, float, unsigned int);
+void __cdecl FalloutAudioMedia_MediaPlay();
+void __cdecl FalloutRadio_GetNextConversation(RadioUpdateState*, int);
 void __cdecl FalloutRadio_PipboyUpdate(int);
 float __cdecl powf_004dd150(float, float);
 unsigned int __cdecl BSstrlen(RadioUpdateObj*);
-void __cdecl FUN_00406d30(char*, unsigned int, const char*);
+void __cdecl BSstrcpy(char*, unsigned int, const char*);
 void __cdecl FUN_00406d50(char*, unsigned int, const char*);
 int __cdecl FUN_004812f0(const char*, const char*);
 char* __cdecl FUN_0043b9d0(const char*, int);
 void* __cdecl DynCast(void*, int, void*, void*, int);
 void Callback57e0(void*);
 
-extern RadioUpdateProf DAT_011dd5e8;
+extern RadioUpdateProf FalloutRadio_RadioUpdateCriticalSection_View; // src: XBOX_RETAIL_PDB 0x83076840 (old: DAT_011dd5e8)
 extern RadioUpdateVec3 DAT_011f426c;
-extern RadioUpdateFSetting DAT_011dd62c;
-extern RadioUpdateFSetting DAT_011dd5b0;
+extern RadioUpdateFSetting fCreatureRadioMax; // src: XBOX_RETAIL_PDB 0x83027c70 (old: DAT_011dd62c)
+extern RadioUpdateFSetting fCreatureRadioMin; // src: XBOX_RETAIL_PDB 0x83027c64 (old: DAT_011dd5b0)
 extern char DAT_01183108;
 extern char DAT_01186584;
 
@@ -3164,27 +3171,27 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
         return;
 
     bool aDone = ((RadioUpdateState*)pStation)->form->FUN_00440da0();
-    bool aTag = (DAT_011dd43c & 1) != 0;
-    bool bVal = (DAT_011dd43c & 2) != 0;
-    bool bCurrentVal = ((RadioUpdateState*)pStation) == ((RadioUpdateState*)DAT_011dd42c);
+    bool aTag = (FalloutRadio_iRadioState & 1) != 0;
+    bool bVal = (FalloutRadio_iRadioState & 2) != 0;
+    bool bCurrentVal = ((RadioUpdateState*)pStation) == ((RadioUpdateState*)FalloutRadio_pCurrentPipboyStation);
     float aBound = 3000.0f;
     RadioUpdateVec3 aLight;
     ((RadioUpdateAudio*)::BSAudio_QInstance())->BSAudio_GetListenerPosition(&aLight);
-    DAT_011dd5e8.BSCriticalSection_Enter(radioUpdateProfile);
+    FalloutRadio_RadioUpdateCriticalSection_View.BSCriticalSection_Enter(radioUpdateProfile);
     RadioUpdateObj* aActor =
-        ((RadioUpdateState*)pStation)->sub.ptr ? ((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820() : 0;
+        ((RadioUpdateState*)pStation)->sub.ptr ? ((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse() : 0;
     RadioUpdateRList* aNext = &((RadioUpdateState*)pStation)->list;
 
-    if (DAT_011dd436)
+    if (FalloutRadio_bShutdown)
         return;
 
     if (!bCurrentVal && ((RadioUpdateState*)pStation)->list.FUN_008256d0())
     {
-        DAT_011dd5e8.FUN_004538c0();
+        FalloutRadio_RadioUpdateCriticalSection_View.BSCriticalSection_Leave();
         return;
     }
 
-    RadioUpdateSnd* aData = ((RadioUpdateSnd*)DAT_011dd440);
+    RadioUpdateSnd* aData = ((RadioUpdateSnd*)FalloutRadio_pRadioAttenuationModel);
     if (((RadioUpdateState*)pStation) && ((RadioUpdateState*)pStation)->form)
     {
         TESObjectACTI* act = dynamic_cast<TESObjectACTI*>(((RadioUpdateState*)pStation)->form->BGSSaveFormBuffer_GetForm());
@@ -3222,8 +3229,8 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
         if (bCurrentVal)
         {
             if (aDone)
-                FUN_008324e0(0);
-            if (((RadioUpdateState*)DAT_011dd42c) && ((RadioUpdateState*)DAT_011dd42c)->sub.IsFlag8Set())
+                FalloutRadio_PipboyRadioEnable(0);
+            if (((RadioUpdateState*)FalloutRadio_pCurrentPipboyStation) && ((RadioUpdateState*)FalloutRadio_pCurrentPipboyStation)->sub.IsFlag8Set())
             {
                 if (aTag)
                 {
@@ -3233,7 +3240,7 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
                 else if (bVal)
                 {
                     DAT_011dd638.Play(0);
-                    ResetThreadFlags();
+                    FalloutAudioMedia_MediaUnPause();
                 }
             }
             else if (aTag)
@@ -3247,19 +3254,19 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
                 DAT_011dd5bc.Play(0);
             }
         }
-        DAT_011dd5e8.FUN_004538c0();
+        FalloutRadio_RadioUpdateCriticalSection_View.BSCriticalSection_Leave();
         return;
     }
 
-    if (((RadioUpdateState*)pStation)->f10 <= 0 && ((RadioUpdateState*)pStation) == ((RadioUpdateState*)DAT_011dd42c))
+    if (((RadioUpdateState*)pStation)->f10 <= 0 && ((RadioUpdateState*)pStation) == ((RadioUpdateState*)FalloutRadio_pCurrentPipboyStation))
     {
         if (DAT_011dd5bc.IsValid())
             ((RadioUpdateState*)pStation)->f10 = DAT_011dd5bc.GetDuration();
-        else if (aActor && aActor->FUN_0083c820()->BGSSaveFormBuffer_GetForm() && FalloutAudioMedia_MediaGetDuration(7))
+        else if (aActor && aActor->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm() && FalloutAudioMedia_MediaGetDuration(7))
             ((RadioUpdateState*)pStation)->f10 = FalloutAudioMedia_MediaGetDuration(7);
     }
 
-    unsigned int aIndex = ((RadioUpdateAudio*)::BSAudio_QInstance())->FUN_0063d040();
+    unsigned int aIndex = ((RadioUpdateAudio*)::BSAudio_QInstance())->BSAudio_GetSynchTime();
     if (((RadioUpdateState*)pStation)->fc > aIndex + 100)
         ((RadioUpdateState*)pStation)->fc = aIndex;
 
@@ -3267,21 +3274,21 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
         ((RadioUpdateState*)pStation)->fc + ((RadioUpdateState*)pStation)->f10 < aIndex)
     {
         bool b4d = false;
-        if (((RadioUpdateState*)pStation)->sub.ptr && ((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820())
+        if (((RadioUpdateState*)pStation)->sub.ptr && ((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse())
         {
             if (((RadioUpdateState*)pStation)->sub.ptr->Conversation_NextItem())
             {
                 b4d = true;
-                if (((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() &&
-                    !((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820()->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESTopicInfo_IsRunImmediately())
+                if (((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse()->TESForm_GetFormID() &&
+                    !((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse()->TESForm_GetFormID()->TESTopicInfo_IsRunImmediately())
                     ((RadioUpdateState*)pStation)
-                        ->sub.ptr->FUN_0083c820()
-                        ->GetHavokWorldObjectCountInSceneGraph_0084e3a0()
+                        ->sub.ptr->DialogueItem_GetCurrentResponse()
+                        ->TESForm_GetFormID()
                         ->TESTopicInfo_RunResult(0, ((RadioUpdateState*)pStation)->form);
-                ((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820()->FUN_0083c7b0();
-                ((RadioUpdateState*)pStation)->fc = ((RadioUpdateAudio*)::BSAudio_QInstance())->FUN_0063d040() + 50;
+                ((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse()->DialogueItem_FirstResponse();
+                ((RadioUpdateState*)pStation)->fc = ((RadioUpdateAudio*)::BSAudio_QInstance())->BSAudio_GetSynchTime() + 50;
                 ((RadioUpdateState*)pStation)->f10 = 0;
-                if (((RadioUpdateState*)pStation)->list.FUN_008256d0() && !((RadioUpdateState*)DAT_011dd42c))
+                if (((RadioUpdateState*)pStation)->list.FUN_008256d0() && !((RadioUpdateState*)FalloutRadio_pCurrentPipboyStation))
                     ((RadioUpdateState*)pStation)->sub.SetFlag100(1);
             }
             else
@@ -3301,38 +3308,38 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
                 (*aNext->FUN_006815c0())->snd4.Release();
                 aNext = aNext->FUN_00726070();
             }
-            if (((RadioUpdateState*)pStation) == ((RadioUpdateState*)DAT_011dd42c))
+            if (((RadioUpdateState*)pStation) == ((RadioUpdateState*)FalloutRadio_pCurrentPipboyStation))
             {
                 DAT_011dd5bc.Stop();
                 DAT_011dd5bc.Release();
                 if (!FalloutRadio_GetIsDialogueOnlyRadio())
                 {
-                    FUN_008304a0();
+                    FalloutAudioMedia_MediaClose();
                     FalloutAudioMedia_MediaSetRadio(1);
-                    PlayAudioMedia(7, 0, 1000, 0, 0, 0.0f, 0);
-                    FUN_008304c0();
+                    FalloutAudioMedia_MediaOpen(7, 0, 1000, 0, 0, 0.0f, 0);
+                    FalloutAudioMedia_MediaPlay();
                 }
             }
         }
-        if (!((RadioUpdateState*)pStation)->sub.ptr || !((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820())
+        if (!((RadioUpdateState*)pStation)->sub.ptr || !((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse())
         {
             if (((RadioUpdateState*)pStation)->sub.IsFlag20Set())
             {
                 ((RadioUpdateState*)pStation)->sub.FUN_008330b0(1);
-                AdvanceConversation(((RadioUpdateState*)pStation), 0);
+                FalloutRadio_GetNextConversation(((RadioUpdateState*)pStation), 0);
                 ((RadioUpdateState*)pStation)->sub.ptr->Conversation_PrecacheSounds();
                 ((RadioUpdateState*)pStation)->sub.ptr->Conversation_FirstItem();
-                if (((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820())
+                if (((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse())
                 {
-                    aActor = ((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820();
-                    if (((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() &&
-                        !((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820()->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESTopicInfo_IsRunImmediately())
+                    aActor = ((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse();
+                    if (((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse()->TESForm_GetFormID() &&
+                        !((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse()->TESForm_GetFormID()->TESTopicInfo_IsRunImmediately())
                         ((RadioUpdateState*)pStation)
-                            ->sub.ptr->FUN_0083c820()
-                            ->GetHavokWorldObjectCountInSceneGraph_0084e3a0()
+                            ->sub.ptr->DialogueItem_GetCurrentResponse()
+                            ->TESForm_GetFormID()
                             ->TESTopicInfo_RunResult(0, ((RadioUpdateState*)pStation)->form);
-                    ((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820()->FUN_0083c7b0();
-                    ((RadioUpdateState*)pStation)->fc = ((RadioUpdateAudio*)::BSAudio_QInstance())->FUN_0063d040() + 50;
+                    ((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse()->DialogueItem_FirstResponse();
+                    ((RadioUpdateState*)pStation)->fc = ((RadioUpdateAudio*)::BSAudio_QInstance())->BSAudio_GetSynchTime() + 50;
                     ((RadioUpdateState*)pStation)->f10 = 0;
                     aNext = &((RadioUpdateState*)pStation)->list;
                     while (aNext && !aNext->FUN_008256d0())
@@ -3341,7 +3348,7 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
                         (*aNext->FUN_006815c0())->snd4.Release();
                         aNext = aNext->FUN_00726070();
                     }
-                    if (((RadioUpdateState*)pStation) == ((RadioUpdateState*)DAT_011dd42c))
+                    if (((RadioUpdateState*)pStation) == ((RadioUpdateState*)FalloutRadio_pCurrentPipboyStation))
                     {
                         DAT_011dd5bc.Stop();
                         DAT_011dd5bc.Release();
@@ -3355,12 +3362,12 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
         }
     }
 
-    if (((RadioUpdateState*)pStation)->sub.ptr && ((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820())
+    if (((RadioUpdateState*)pStation)->sub.ptr && ((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse())
     {
-        aActor = ((RadioUpdateState*)pStation)->sub.ptr->FUN_0083c820();
-        if (!aActor->FUN_0083c820() && !aActor->NextResponse_0083c7e0())
+        aActor = ((RadioUpdateState*)pStation)->sub.ptr->DialogueItem_GetCurrentResponse();
+        if (!aActor->DialogueItem_GetCurrentResponse() && !aActor->DialogueItem_NextResponse())
         {
-            ((RadioUpdateState*)pStation)->fc = ((RadioUpdateAudio*)::BSAudio_QInstance())->FUN_0063d040() + 50;
+            ((RadioUpdateState*)pStation)->fc = ((RadioUpdateAudio*)::BSAudio_QInstance())->BSAudio_GetSynchTime() + 50;
             ((RadioUpdateState*)pStation)->f10 = 1;
         }
     }
@@ -3397,10 +3404,10 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
             continue;
         }
 
-        if ((((RadioUpdateObj*)::DAT_011dea3c)->TESObjectREFR_GetWorldSpace() &&
-             ((RadioUpdateObj*)::DAT_011dea3c)->TESObjectREFR_GetWorldSpace() != (*aNext->FUN_006815c0())->ref->TESObjectREFR_GetWorldSpace()) ||
-            (((RadioUpdateObj*)::DAT_011dea3c)->FUN_008d6f30()->IsInterior() &&
-             (*aNext->FUN_006815c0())->ref->FUN_008d6f30() != ((RadioUpdateObj*)::DAT_011dea3c)->FUN_008d6f30()))
+        if ((((RadioUpdateObj*)::crt_pPlayer)->TESObjectREFR_GetWorldSpace() &&
+             ((RadioUpdateObj*)::crt_pPlayer)->TESObjectREFR_GetWorldSpace() != (*aNext->FUN_006815c0())->ref->TESObjectREFR_GetWorldSpace()) ||
+            (((RadioUpdateObj*)::crt_pPlayer)->FUN_008d6f30()->IsInterior() &&
+             (*aNext->FUN_006815c0())->ref->FUN_008d6f30() != ((RadioUpdateObj*)::crt_pPlayer)->FUN_008d6f30()))
         {
             (*aNext->FUN_006815c0())->snd4.SetVolume(0.0f);
             (*aNext->FUN_006815c0())->active = 0;
@@ -3435,27 +3442,27 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
             ((RadioUpdateState*)pStation)->sub.RadioEntry_Data_GetFlags1() && (*aNext->FUN_006815c0())->active &&
             (*aNext->FUN_006815c0())->ref)
         {
-            if (aActor && aActor->FUN_0083c820())
+            if (aActor && aActor->DialogueItem_GetCurrentResponse())
             {
                 char buf[0x104];
-                if (aActor->FUN_0083c820()->BGSSaveFormBuffer_GetForm())
+                if (aActor->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm())
                     aEnabled = true;
-                if (aActor->FUN_0083c820() && aActor->FUN_0083c820()->FUN_006815c0()->Modelloader_GetReferencedThis())
+                if (aActor->DialogueItem_GetCurrentResponse() && aActor->DialogueItem_GetCurrentResponse()->FUN_006815c0()->Modelloader_GetReferencedThis())
                 {
-                    aCont = BSstrlen((RadioUpdateObj*)aActor->FUN_0083c820()->FUN_006815c0()->Modelloader_GetReferencedThis());
-                    aSame = aCont > 1 && aActor->FUN_0083c820()->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis();
+                    aCont = BSstrlen((RadioUpdateObj*)aActor->DialogueItem_GetCurrentResponse()->FUN_006815c0()->Modelloader_GetReferencedThis());
+                    aSame = aCont > 1 && aActor->DialogueItem_GetCurrentResponse()->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis();
                 }
                 if (aEnabled)
                 {
-                    FUN_00406d30(buf, 0x104,
-                                 ((RadioUpdateBoundName*)aActor->FUN_0083c820()->BGSSaveFormBuffer_GetForm())->TESSound_GetFilename());
+                    BSstrcpy(buf, 0x104,
+                                 ((RadioUpdateBoundName*)aActor->DialogueItem_GetCurrentResponse()->BGSSaveFormBuffer_GetForm())->TESSound_GetFilename());
                     if (!FUN_004812f0(buf, radioUpdateMonoSuffix))
                     {
                         char* dot = FUN_0043b9d0(buf, '.');
                         if (dot)
                         {
                             char ext[4];
-                            FUN_00406d30(ext, 4, dot + 1);
+                            BSstrcpy(ext, 4, dot + 1);
                             *dot = 0;
                             FUN_00406d50(buf, 0x104, radioUpdateMonoSuffix);
                             FUN_00406d50(buf, 0x104, ext);
@@ -3465,7 +3472,7 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
                 }
                 else if (aSame)
                 {
-                    FUN_00406d30(buf, 0x104, aActor->FUN_0083c820()->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis());
+                    BSstrcpy(buf, 0x104, aActor->DialogueItem_GetCurrentResponse()->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis());
                     ((RadioUpdateState*)pStation)->sub.FalloutRadio_StationState_SetPlayingSong(0);
                 }
                 else
@@ -3482,7 +3489,7 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
                 if ((*aNext->FUN_006815c0())->ref && (*aNext->FUN_006815c0())->ref->v100())
                 {
                     aRec = (*aNext->FUN_006815c0())->ref;
-                    if (aActor->GetHavokWorldObjectCountInSceneGraph_0084e3a0() && aRec->FUN_004181e0() == aActor->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->FUN_00639b40())
+                    if (aActor->TESForm_GetFormID() && aRec->FUN_004181e0() == aActor->TESForm_GetFormID()->FUN_00639b40())
                         bSame = true;
                     if (aRec->v21c())
                         bNpcVal = true;
@@ -3490,19 +3497,19 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
                 if (aData && !bNpcVal)
                     aBound = aData->GetField45() * 110.0;
                 else if (bNpcVal)
-                    aBound = *DAT_011dd62c.Setting_Float_00403e20() * 1.100000023841858;
+                    aBound = *fCreatureRadioMax.Setting_Float_2() * 1.100000023841858;
 
                 if (aBound < (aLight - pos).FUN_00457990())
                 {
                     aNext = aNext->FUN_00726070();
                     continue;
                 }
-                int elapsed = ((RadioUpdateAudio*)::BSAudio_QInstance())->FUN_0063d040() - ((RadioUpdateState*)pStation)->fc;
+                int elapsed = ((RadioUpdateAudio*)::BSAudio_QInstance())->BSAudio_GetSynchTime() - ((RadioUpdateState*)pStation)->fc;
                 if (aRec && bSame)
                 {
-                    aRec->v284(buf, &(*aNext->FUN_006815c0())->snd4, aActor->FUN_0083c820()->FUN_0044ddc0(),
-                               aActor->FUN_0083c820()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x96, aActor->FUN_0083c820()->NiAVObject_GetParent(),
-                               aActor->FUN_0083c820()->FUN_00441110(), (*aNext->FUN_006815c0())->ref, 0, 0, 0, 1, 1);
+                    aRec->v284(buf, &(*aNext->FUN_006815c0())->snd4, aActor->DialogueItem_GetCurrentResponse()->FUN_0044ddc0(),
+                               aActor->DialogueItem_GetCurrentResponse()->TESForm_GetFormID(), 0x96, aActor->DialogueItem_GetCurrentResponse()->NiAVObject_GetParent(),
+                               aActor->DialogueItem_GetCurrentResponse()->FUN_00441110(), (*aNext->FUN_006815c0())->ref, 0, 0, 0, 1, 1);
                 }
                 else
                 {
@@ -3512,7 +3519,7 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
                         (*aNext->FUN_006815c0())->snd4 =
                             ((RadioUpdateAudio*)::BSAudio_QInstance())->BSAudio_GetSoundHandleByFilename(buf, flags | 0x500102, 0);
                         (*aNext->FUN_006815c0())
-                            ->snd4.SetMinMax(*DAT_011dd5b0.Setting_Float_00403e20(), *DAT_011dd62c.Setting_Float_00403e20());
+                            ->snd4.SetMinMax(*fCreatureRadioMin.Setting_Float_2(), *fCreatureRadioMax.Setting_Float_2());
                     }
                     else
                     {
@@ -3534,9 +3541,9 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
                 if ((*aNext->FUN_006815c0())->b1d)
                     (*aNext->FUN_006815c0())->b1d = 0;
             }
-            else if (aActor && !aActor->NextResponse_0083c7e0() && !aActor->FUN_0083c7b0())
+            else if (aActor && !aActor->DialogueItem_NextResponse() && !aActor->DialogueItem_FirstResponse())
             {
-                ((RadioUpdateState*)pStation)->fc = ((RadioUpdateAudio*)::BSAudio_QInstance())->FUN_0063d040() + 50;
+                ((RadioUpdateState*)pStation)->fc = ((RadioUpdateAudio*)::BSAudio_QInstance())->BSAudio_GetSynchTime() + 50;
                 ((RadioUpdateState*)pStation)->f10 = 1;
             }
         }
@@ -3547,24 +3554,24 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
         aNext = aNext->FUN_00726070();
     }
 
-    if (((RadioUpdateState*)pStation) == ((RadioUpdateState*)DAT_011dd42c) && !aState)
+    if (((RadioUpdateState*)pStation) == ((RadioUpdateState*)FalloutRadio_pCurrentPipboyStation) && !aState)
         FalloutRadio_PipboyUpdate(0);
-    DAT_011dd5e8.FUN_004538c0();
+    FalloutRadio_RadioUpdateCriticalSection_View.BSCriticalSection_Leave();
 }
 
 class RadioLoadBufferView : public BGSLoadGameBuffer
 {
   public:
     void LoadData(void* apDest, unsigned int auiSize);
-    char* FUN_008649a0(char* apDest);
-    unsigned int FUN_00864a60();
-    unsigned int FUN_008648a0();
-    void FUN_008648e0(unsigned int* apID);
+    char* BGSLoadGameBuffer_LoadString(char* apDest);
+    unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();
+    unsigned int BGSLoadGameBuffer_LoadFormID();
+    void BGSLoadGameBuffer_LoadFormID_2(unsigned int* apID);
 };
 
-struct RadioLoadReceiverEntry : public ::radio_detail::FUN_008327d0
+struct RadioLoadReceiverEntry : public ::radio_detail::FalloutRadio_FORadioReceiver_View4
 {
-    __forceinline RadioLoadReceiverEntry() : ::radio_detail::FUN_008327d0()
+    __forceinline RadioLoadReceiverEntry() : ::radio_detail::FalloutRadio_FORadioReceiver_View4()
     {}
 };
 
@@ -3575,9 +3582,9 @@ template <class T> struct RadioLoadListView : public BSSimpleList<T>
 
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 
-struct RadioLoadStationEntry : public ::fnv_00832cb0::FUN_00833150
+struct RadioLoadStationEntry : public ::fnv_00832cb0::FalloutRadio_FORadioStation_View4
 {
-    __forceinline RadioLoadStationEntry() : ::fnv_00832cb0::FUN_00833150()
+    __forceinline RadioLoadStationEntry() : ::fnv_00832cb0::FalloutRadio_FORadioStation_View4()
     {}
 };
 
@@ -3610,11 +3617,11 @@ void FalloutRadio_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     unsigned int e;
     unsigned int j;
 
-    ((RadioLoadBufferView*)apLoadGameBuffer)->LoadData(&::fnv_008366e0::DAT_011dd428, 4);
+    ((RadioLoadBufferView*)apLoadGameBuffer)->LoadData(&::fnv_008366e0::FalloutRadio_iAvailableStationCount, 4);
     ((RadioLoadBufferView*)apLoadGameBuffer)->LoadData(&DAT_011dd434, 1);
-    ((RadioLoadBufferView*)apLoadGameBuffer)->FUN_008649a0(::fnv_00832240::DAT_011dd448);
+    ((RadioLoadBufferView*)apLoadGameBuffer)->BGSLoadGameBuffer_LoadString(::fnv_00832240::DAT_011dd448);
 
-    cf = ((RadioLoadBufferView*)apLoadGameBuffer)->FUN_00864a60();
+    cf = ((RadioLoadBufferView*)apLoadGameBuffer)->BGSLoadGameBuffer_LoadVariableSizedValue();
     for (q = 0; q < cf; ++q)
     {
         b = (FalloutRadio::RadioReceiver*)new RadioLoadReceiverEntry();
@@ -3622,30 +3629,30 @@ void FalloutRadio_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
         ((RadioLoadListView<FalloutRadio::RadioReceiver*>*)&DAT_011dd58c)->FUN_005ae3d0(&b);
     }
 
-    ba = ((RadioLoadBufferView*)apLoadGameBuffer)->FUN_00864a60();
+    ba = ((RadioLoadBufferView*)apLoadGameBuffer)->BGSLoadGameBuffer_LoadVariableSizedValue();
     for (k = 0; k < ba; ++k)
     {
         l = (FalloutRadio::RadioStationState*)new RadioLoadStationEntry();
         ((RadioLoadStationView*)l)->FalloutRadio_FORadioStation_LoadGame(apLoadGameBuffer);
-        ((RadioLoadListView<FalloutRadio::RadioStationState*>*)&DAT_011dd554)->FUN_005ae3d0(&l);
+        ((RadioLoadListView<FalloutRadio::RadioStationState*>*)&FalloutRadio_ActiveStationList)->FUN_005ae3d0(&l);
     }
 
     f = 0;
-    f = dynamic_cast< ::TESBoundObject*>(TESForm_GetFormByNumericID(((RadioLoadBufferView*)apLoadGameBuffer)->FUN_008648a0()));
-    DAT_011dd42c = (unsigned int)f;
+    f = dynamic_cast< ::TESBoundObject*>(TESForm_GetFormByNumericID(((RadioLoadBufferView*)apLoadGameBuffer)->BGSLoadGameBuffer_LoadFormID()));
+    FalloutRadio_pCurrentPipboyStation = (unsigned int)f;
 
     eb = 0;
-    eb = dynamic_cast< ::TESBoundObject*>(TESForm_GetFormByNumericID(((RadioLoadBufferView*)apLoadGameBuffer)->FUN_008648a0()));
-    DAT_011dd430 = (unsigned int)eb;
+    eb = dynamic_cast< ::TESBoundObject*>(TESForm_GetFormByNumericID(((RadioLoadBufferView*)apLoadGameBuffer)->BGSLoadGameBuffer_LoadFormID()));
+    FalloutRadio_pLostPipboyStation = (unsigned int)eb;
 
     if (apLoadGameBuffer->GetVersion() >= 10)
     {
-        c = ((RadioLoadBufferView*)apLoadGameBuffer)->FUN_00864a60();
+        c = ((RadioLoadBufferView*)apLoadGameBuffer)->BGSLoadGameBuffer_LoadVariableSizedValue();
         for (e = 0; e < c; ++e)
         {
             j = 0;
-            ((RadioLoadBufferView*)apLoadGameBuffer)->FUN_008648e0(&j);
-            ((RadioLoadListView<unsigned int>*)&DAT_011dd59c)->FUN_005ae3d0(&j);
+            ((RadioLoadBufferView*)apLoadGameBuffer)->BGSLoadGameBuffer_LoadFormID_2(&j);
+            ((RadioLoadListView<unsigned int>*)&FalloutRadio_DiscoveredStationList)->FUN_005ae3d0(&j);
         }
     }
 }

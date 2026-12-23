@@ -10,13 +10,13 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #include "havok/hkpSphereShape.h"
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkMonitorStream.h"
-extern char const* const g_01268970_arg1;
+extern char const* const hkpConvexTransformShapeBaseClass_arg1;
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const*, char const* const*);
 void __cdecl hkpSphereShape_calcContentStatistics(char const* const* a1, char const* const* a2);
-extern int DAT_010cb5ac;
-struct FUN_00cd8160
+extern int hkpSphereShape_vftable; // src: EXE 0x010cb5ac (old: DAT_010cb5ac)
+struct hkpSphereShape_View2 // src: XBOX_RETAIL_PDB 0x829b27b0 (confidence: medium) (old: FUN_00cd8160)
 {
-    FUN_00cd8160(float radius);
+    hkpSphereShape_View2(float radius);
 };
 int __cdecl hkpSphereShape_ReturnOne();
 int __stdcall hkpSphereShape_ReturnConstant_0x20(int a1, int a2);
@@ -66,7 +66,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern unsigned long DAT_0126835c;
 extern const char DAT_010cb5f4[];
 extern const char DAT_010c41f8[];
-void* __cdecl Object_ProcessAndReturnValue_00cd85c0(void* pvResult, float fValue, int a, int b);
+void* __cdecl hkpSphereUtil_castRayUtil(void* pvResult, float fValue, int a, int b);
 class HostCD81
 {
   public:
@@ -359,8 +359,8 @@ static __forceinline LocalM128 lerp(LocalM128 a, LocalM128 b, const float& t)
 }
 
 // @fnv 0x00cd85c0
-// src: GUESS 0x00cd85c0 (confidence: low)
-FnvBool __cdecl Object_ProcessAndReturnValue_00cd85c0(float radius, const RayIn& input, RayHit& results)
+// src: XBOX_RETAIL_PDB 0x829b2b98
+FnvBool __cdecl hkpSphereUtil_castRayUtil(float radius, const RayIn& input, RayHit& results)
 {
     float extra, p2, gap, disc, negative, root, nearDist;
     LocalM128 point;

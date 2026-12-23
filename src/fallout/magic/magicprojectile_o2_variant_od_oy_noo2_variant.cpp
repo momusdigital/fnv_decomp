@@ -3,12 +3,12 @@
 
 // src/fallout/magic/magicprojectile_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/magic/magicprojectile.cpp
-struct FUN_0081aa80_shell
+struct MagicFogProjectile_SpellTarget_View // src: XBOX_DEBUG_PDB 0x82b36af0 (old: FUN_0081aa80_shell)
 {
     void* m_kPointA;
     void* m_kPointB;
     void* m_iThirdValue;
-    FUN_0081aa80_shell* ComputeValue_0081aa80(void* a, void* b, void* c);
+    MagicFogProjectile_SpellTarget_View* MagicFogProjectile_SpellTarget_Constructor(void* a, void* b, void* c);
 };
 
 #include <xmmintrin.h>
@@ -1118,7 +1118,7 @@ extern const float g_fMaxFallDistance80F;
 CollisionObject80F* __cdecl FindFirstCollisionObject(Node80F* ap3D);
 unsigned int __cdecl bhkCollisionFilter_GetNewSystemGroup();
 bool __cdecl Main_GetSceneIsComplex();
-void __cdecl CopyBlock48(Node80F* pkNode, int iFlag);
+void __cdecl BSShaderUtil_RecursiveSetPropertyWireframe(Node80F* pkNode, int iFlag);
 void __cdecl bhkWorld_SetMotion(Node80F* apObject, int aeType, int abRecurse, int abForce, int abAllowActivate);
 void __cdecl bhkWorld_RemoveObjects(Node80F* apObject, int abRecurse, int abForce);
 void __cdecl bhkWorld_UpdatePosition(Node80F* apObject, int abRecurse, int abForce);
@@ -1198,7 +1198,7 @@ void BallProjectilePhysicsView::MagicBallProjectile_InitHavok()
             if (pkWorld && pkWorld->IsActive())
             {
                 pkController->SetState(0);
-                CopyBlock48(pkController->GetNode(), 1);
+                BSShaderUtil_RecursiveSetPropertyWireframe(pkController->GetNode(), 1);
             }
             bhkWorld_SetMotion(pkNode, 4, 1, 0, 1);
             bReset = true;
@@ -2333,7 +2333,7 @@ extern const float g_fMaxFallDistance80F;
 CollisionObject80F* __cdecl FindFirstCollisionObject(Node80F* ap3D);
 unsigned int __cdecl bhkCollisionFilter_GetNewSystemGroup();
 bool __cdecl Main_GetSceneIsComplex();
-void __cdecl CopyBlock48(Node80F* pkNode, int iFlag);
+void __cdecl BSShaderUtil_RecursiveSetPropertyWireframe(Node80F* pkNode, int iFlag);
 void __cdecl bhkWorld_SetMotion(Node80F* apObject, int aeType, int abRecurse, int abForce, int abAllowActivate);
 void __cdecl bhkWorld_RemoveObjects(Node80F* apObject, int abRecurse, int abForce);
 void __cdecl bhkWorld_UpdatePosition(Node80F* apObject, int abRecurse, int abForce);
@@ -2413,7 +2413,7 @@ void BoltProjectilePhysicsView::MagicBoltProjectile_InitHavok()
             if (pkWorld && pkWorld->IsActive())
             {
                 pkController->SetState(0);
-                CopyBlock48(pkController->GetNode(), 1);
+                BSShaderUtil_RecursiveSetPropertyWireframe(pkController->GetNode(), 1);
             }
             bhkWorld_SetMotion(pkNode, 4, 1, 0, 1);
             bReset = true;
@@ -2510,7 +2510,7 @@ struct __declspec(align(16)) FxState
     FxState(int);
     ~FxState();
     void bhkCharacterControllerCinfo_SetAcrobatics(float);
-    void SetWaterForm(void*);
+    void CombatController_SetCombatGroup(void*);
     void bhkCharacterControllerCinfo_SetPosition(NiPoint3*);
     void SetSound(Scene*);
     void bhkCharacterControllerCinfo_SetGravity(float);
@@ -2649,7 +2649,7 @@ struct Resource
     virtual void slot1c8();
     virtual void slot1cc();
     virtual void* GetUnderlyingObject();
-    Handle* FUN_00931ed0(Handle*);
+    Handle* MobileObject_DeleteCurrentProcess(Handle*);
     Handle* bhkWorldObject_GetCollisionFilter(Handle*);
     Resource* bhkNiCollisionObject_GetWorldObject();
 };
@@ -3299,15 +3299,15 @@ struct Visual
     void bhkCharacterController_SetWorld(Scene*);
     void* bhkCharacterController_GetNiObject();
     void bhkCharacterController_SetNiObject(void*);
-    void SetPosition_005620e0(NiPoint3*);
+    void bhkCharacterController_SetPosition_2(NiPoint3*);
     Handle bhkCharacterController_GetCollisionFilter();
 };
 
 struct RenderGlobals
 {
-    bool FUN_0047c850();
+    bool TESActorBaseData_GetCanBeAllRaces();
 };
-extern RenderGlobals* DAT_011de45c;
+extern RenderGlobals* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 extern float DAT_01015f5c;
 extern double DAT_010240b0;
 extern void* __cdecl operator new(unsigned int);
@@ -3315,7 +3315,7 @@ extern void __cdecl operator delete(void*);
 extern Resource* __cdecl FindFirstCollisionObject(void*);
 extern int __cdecl bhkCollisionFilter_GetNewSystemGroup();
 extern bool __cdecl Main_GetSceneIsComplex();
-extern void __cdecl CopyBlock48(void*, int);
+extern void __cdecl BSShaderUtil_RecursiveSetPropertyWireframe(void*, int);
 extern void __cdecl bhkWorld_SetMotion(void*, int, int, int, int);
 extern void __cdecl bhkWorld_RemoveObjects(void*, int, int);
 extern void __cdecl bhkWorld_UpdatePosition(void*, int, int);
@@ -3334,7 +3334,7 @@ void Actor::MagicFogProjectile_InitHavok()
     using fnv_00819ca0::Main_GetSceneIsComplex;
     if (!pCurrentProcess || reinterpret_cast<Scene*>(pCurrentProcess)->FUN_0045cd60())
         return;
-    Visual* active = reinterpret_cast<Visual*>(FUN_009306d0());
+    Visual* active = reinterpret_cast<Visual*>(MobileObject_GetCharController_2());
     Scene* parent = reinterpret_cast<Scene*>(FUN_008d6f30());
     Scene* target = parent ? parent->TESObjectCELL_GetbhkWorld() : 0;
     if (!active)
@@ -3342,26 +3342,26 @@ void Actor::MagicFogProjectile_InitHavok()
         FxState state(1);
         // Unk_B9 is declared void in the shared header; this slot returns the float used here.
         state.bhkCharacterControllerCinfo_SetAcrobatics(reinterpret_cast<float (__thiscall*)(Actor*)>((*reinterpret_cast<void***>(this))[0xB9])(this));
-        state.SetWaterForm(GetNiNode());
+        state.CombatController_SetCombatGroup(GetNiNode());
         state.bhkCharacterControllerCinfo_SetPosition(reinterpret_cast<NiPoint3*>(static_cast<const Actor*>(this)->GetPos()));
         state.SetSound(target);
         state.bhkCharacterControllerCinfo_SetGravity(0.0f);
         state.SetPointer(new ColorData(1.0f, 1));
         state.bhkCharacterControllerCinfo_SetAvoidBox(0);
         Resource* texture = 0;
-        if (FUN_009185e0())
+        if (TrespassPackage_GetWarningMaxLevel())
         {
-            Scene* sceneObject = reinterpret_cast<Scene*>(FUN_009185e0());
+            Scene* sceneObject = reinterpret_cast<Scene*>(TrespassPackage_GetWarningMaxLevel());
             texture = sceneObject->getTexture();
         }
-        if (!DAT_011de45c->FUN_0047c850())
+        if (!pSaveLoadGameOLD->TESActorBaseData_GetCanBeAllRaces())
         {
             if (texture)
             {
                 if (texture->check())
                 {
                     Handle temporary;
-                    state.bhkCharacterControllerCinfo_SetColFilter(7, texture->FUN_00931ed0(&temporary)->CFilter_GetGroup());
+                    state.bhkCharacterControllerCinfo_SetColFilter(7, texture->MobileObject_DeleteCurrentProcess(&temporary)->CFilter_GetGroup());
                 }
                 else
                 {
@@ -3407,7 +3407,7 @@ void Actor::MagicFogProjectile_InitHavok()
             if (target && target->bhkWorld_QDebugDisplay())
             {
                 active->updateSwitch(0);
-                CopyBlock48(active->bhkCharacterController_GetNiObject(), 1);
+                BSShaderUtil_RecursiveSetPropertyWireframe(active->bhkCharacterController_GetNiObject(), 1);
                 Unk_C4();
             }
             bhkWorld_SetMotion(expected, 4, 1, 0, 1);
@@ -3423,7 +3423,7 @@ void Actor::MagicFogProjectile_InitHavok()
         }
         if (target)
         {
-            active->SetPosition_005620e0(&position);
+            active->bhkCharacterController_SetPosition_2(&position);
             if (dirty)
             {
                 Handle appearanceHandle = active->bhkCharacterController_GetCollisionFilter();

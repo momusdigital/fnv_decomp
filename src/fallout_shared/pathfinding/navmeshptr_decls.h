@@ -6,5 +6,5 @@
 class NavMesh;
 class NavMeshPtr;
 
-void __cdecl ProcessWithScopedRef(NavMeshPtr&, NavMesh*);
+void __cdecl NavMeshPtr_MakeNavMeshPtr_2(NavMeshPtr&, NavMesh*);
 #endif

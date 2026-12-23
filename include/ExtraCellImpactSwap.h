@@ -12,8 +12,8 @@ public:
     virtual ~ExtraCellImpactSwap();
     bool Compare(BSExtraData* extra) override;
 
-    void FUN_0040f210();
-    void* FUN_0040f1e0(unsigned int flags);
+    void ExtraCellImpactSwap_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
     bool ExtraCellImpactSwap_Compare(BSExtraData* apCompare);
 
     CellImpactSwapValue* pImpactSwap; // src: XBOX_RETAIL_PDB +0xc (old: m_pCellImpactSwapValue)

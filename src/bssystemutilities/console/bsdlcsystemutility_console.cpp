@@ -121,26 +121,26 @@ DownloadableContentManager* __fastcall BSDLCSystemUtility_BSDLCSystemUtility(Dow
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00af2850
+struct BSDLCSystemUtility_View2 // src: XBOX_DEBUG_PDB 0x8303d1b8 (old: FUN_00af2850)
 {
-    ~FUN_00af2850();
+    ~BSDLCSystemUtility_View2();
     void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
     }
     char pad[0x24];
 };
-extern FUN_00af2850* DAT_011f7244;
-// Deletes the global object pointed to by DAT_011f7244 and clears the pointer.
+extern BSDLCSystemUtility_View2* BSDLCSystemUtility_m_pInstance; // src: XBOX_RETAIL_PDB 0x8308e588 (old: DAT_011f7244)
+// Deletes the global object pointed to by BSDLCSystemUtility_m_pInstance and clears the pointer.
 // @fnv 0x00af2760
 // src: XBOX_DEBUG_PDB 0x00af2760
 // pdb: BSDLCSystemUtility::Destroy | BSDLCSystemUtility_Xenon.obj | debug, call graph, high
 void __cdecl BSDLCSystemUtility_Destroy()
 {
-    if (DAT_011f7244)
+    if (BSDLCSystemUtility_m_pInstance)
     {
-        delete DAT_011f7244;
-        DAT_011f7244 = 0;
+        delete BSDLCSystemUtility_m_pInstance;
+        BSDLCSystemUtility_m_pInstance = 0;
     }
 }
 
@@ -185,18 +185,19 @@ struct A60Helper
     void __thiscall ClearItems(int);
 };
 
-struct FUN_00af2850
+struct BSDLCSystemUtility_View2 // src: XBOX_DEBUG_PDB 0x8303d1b8 (old: FUN_00af2850)
 {
     char _pad0[0xc];
     BSHelper m0;
     BSHelper m1;
     List_009e03e0 m2;
-    ~FUN_00af2850();
+    ~BSDLCSystemUtility_View2();
 };
 
 // @fnv 0x00af2850
+// src: XBOX_DEBUG_PDB 0x8303d1b8
 // pdb: BSDLCSystemUtility::~BSDLCSystemUtility | BSDLCSystemUtility_Xenon.obj | debug, object-file run extension, low
-FUN_00af2850::~FUN_00af2850()
+BSDLCSystemUtility_View2::~BSDLCSystemUtility_View2()
 {
     int a0;
     int a1;
@@ -279,14 +280,14 @@ struct FUN_00b008b0
     int a;
     int b;
 };
-struct FUN_00af2420_class
+struct BSAwardsSystemUtility // src: XBOX_RETAIL_PDB 0x82825608 (old: FUN_00af2420_class)
 {
     void* item;
-    FUN_00af2420_class* next;
+    BSAwardsSystemUtility* next;
     void FUN_00af25b0(void** apItem)
     {
-        FUN_00af2420_class* pnode = this;
-        FUN_00af2420_class* plast = 0;
+        BSAwardsSystemUtility* pnode = this;
+        BSAwardsSystemUtility* plast = 0;
         while (pnode)
         {
             plast = pnode;
@@ -294,7 +295,7 @@ struct FUN_00af2420_class
         }
         if (plast->item)
         {
-            plast->next = new FUN_00af2420_class;
+            plast->next = new BSAwardsSystemUtility;
             plast->next->item = *apItem;
             plast->next->next = 0;
         }
@@ -322,7 +323,7 @@ unsigned int FUN_00af2940_shell::AddInstalledDlcPackages(unsigned int anPlayerIn
             {
                 uiInstalledCount++;
                 void* package = new FUN_00b008b0(DAT_011accb8[uiIndex].name);
-                ((FUN_00af2420_class*)((char*)this + 0xc))->FUN_00af25b0(&package);
+                ((BSAwardsSystemUtility*)((char*)this + 0xc))->FUN_00af25b0(&package);
             }
         }
     }
@@ -374,7 +375,7 @@ struct SteamFriendsObj
     virtual int v22(int);
 };
 
-struct FUN_00af28f0_cls
+struct BSDLCSystemUtility_View3 // src: XBOX_DEBUG_PDB 0x8303d3d0 (old: FUN_00af28f0_cls)
 {
     int BSDLCSystemUtility_ShowMarketplace(int anPlayerIndex);
 };
@@ -385,7 +386,7 @@ struct FUN_00af28f0_cls
 // pdb: BSDLCSystemUtility::ShowMarketplace | BSDLCSystemUtility_Xenon.obj | debug, upstream name already matches, high
 // pdb params: anPlayerIndex
 // pdb locals: result
-int FUN_00af28f0_cls::BSDLCSystemUtility_ShowMarketplace(int anPlayerIndex)
+int BSDLCSystemUtility_View3::BSDLCSystemUtility_ShowMarketplace(int anPlayerIndex)
 {
     if (SteamFriends() != 0)
     {
@@ -417,7 +418,7 @@ struct NodQ
 struct LstQ
 {
     NodQ kHead;
-    void ProcessEntries_00ae83e0();
+    void BSSimpleList_RemoveAll_2();
 };
 struct OwnQ
 {
@@ -441,5 +442,5 @@ void OwnQ::ClearItems(bool bFlag)
         delete pNode->pItem;
         pNode = pNode->pNext;
     }
-    kList.ProcessEntries_00ae83e0();
+    kList.BSSimpleList_RemoveAll_2();
 }

@@ -14,7 +14,7 @@ class NiAVObject;
 class Animation;
 class BSAnimGroupSequence;
 class NiBSBoneLODController;
-class GlobalObject_0045d260;
+class TutorialMenu_View4;
 class DetectionEvent;
 class DetectionViewData;
 class ActorGroupState;
@@ -65,7 +65,7 @@ class GlobalObject_0040e0b0
 };
 
 #include "../../../include/SettingT_GameSettingCollection_.h"
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting175;
+extern SettingT<GameSettingCollection> fAItalktosameNPCtimer; // src: XBOX_RETAIL_PDB 0x830156bc (old: originalRuntimeFloatSetting175)
 class HighProcessDetectionActor
 {
   public:
@@ -235,9 +235,9 @@ class HighProcessPlayerAlpha
 
 #include "../../../include/QuestDialogueInfo.h"
 extern ProcessLists g_processLists;   // 0x011e0e80
-extern GlobalObject_0045d260 g_011e0244;
-extern BSSimpleList<TESTopicInfo*> DAT_011e0280;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting87, originalRuntimeFloatSetting103,
+extern TutorialMenu_View4 RunDetectionTimer; // src: XBOX_RETAIL_PDB 0x83079254 (old: g_011e0244)
+extern BSSimpleList<TESTopicInfo*> TempRefList; // src: XBOX_RETAIL_PDB 0x83079270 (confidence: medium) (old: DAT_011e0280)
+extern SettingT<GameSettingCollection> fSneakMaxDistance, fDetectionViewCone,
     originalRuntimeFloatSetting922;
 extern SettingT_GameSettingCollection_ DAT_011cf788;
 extern const double DAT_01084d28, runtimeInitializationDouble2;
@@ -254,9 +254,9 @@ class HighProcessCombatSource
 
 
 double TESAIForm_GetConfidenceLevel(unsigned char);
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting106;
-extern GlobalObject_0040e0b0 g_011cdf10;
-extern SettingT_GameSettingCollection_ DAT_011cf414;
+extern SettingT<GameSettingCollection> fSneakNoticedMin; // src: XBOX_RETAIL_PDB 0x8301517c (old: originalRuntimeFloatSetting106)
+extern GlobalObject_0040e0b0 fSneakSeenMin; // src: XBOX_RETAIL_PDB 0x83015188 (old: g_011cdf10)
+extern SettingT_GameSettingCollection_ iCombatTargetPlayerSoftCap; // src: XBOX_RETAIL_PDB 0x83016298 (old: DAT_011cf414)
 
 
 
@@ -270,8 +270,8 @@ class TimeGlobal
 extern TimeGlobal g_timeGlobal;
 class PlayerCharacter;
 extern PlayerCharacter* g_thePlayer;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting109;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting108;
+extern SettingT<GameSettingCollection> fPlayerTeleportFadeSeconds; // src: XBOX_RETAIL_PDB 0x830151dc (old: originalRuntimeFloatSetting109)
+extern SettingT<GameSettingCollection> fActorTeleportFadeSeconds; // src: XBOX_RETAIL_PDB 0x830151d0 (old: originalRuntimeFloatSetting108)
 class DetectionEventData
 {
   public:
@@ -283,22 +283,22 @@ class BSPortalGraph;
 
 
 unsigned int DialogueRandom();
-extern const float g_011c72ac_arg1;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting134;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting135;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting136;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting137;
+extern const float Renderer_fLightLODMinStartFade_arg1;
+extern SettingT<GameSettingCollection> fAISocialRadiusToTriggerConversation; // src: XBOX_RETAIL_PDB 0x830153d4 (old: originalRuntimeFloatSetting134)
+extern SettingT<GameSettingCollection> fAISocialRadiusToTriggerConversationInterior; // src: XBOX_RETAIL_PDB 0x830153e0 (old: originalRuntimeFloatSetting135)
+extern SettingT<GameSettingCollection> fAISocialchanceForConversation; // src: XBOX_RETAIL_PDB 0x830153ec (old: originalRuntimeFloatSetting136)
+extern SettingT<GameSettingCollection> fAISocialchanceForConversationInterior; // src: XBOX_RETAIL_PDB 0x830153f8 (old: originalRuntimeFloatSetting137)
 
 class CombatDamageCalculator
 {
   public:
-    static double GetDamageMultiplier(float, float);
+    static double CombatFormulas_GetRandomBetween(float, float);
 };
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting148;
+extern SettingT<GameSettingCollection> fIdleChatterCommentTimerMax; // src: XBOX_RETAIL_PDB 0x83015488 (old: originalRuntimeFloatSetting148)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting147;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting138;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting139;
-extern unsigned int DAT_011e01e0;
+extern SettingT<GameSettingCollection> fAISocialTimerForConversationsMax; // src: XBOX_RETAIL_PDB 0x83015404 (old: originalRuntimeFloatSetting138)
+extern SettingT<GameSettingCollection> fAISocialTimerForConversationsMin; // src: XBOX_RETAIL_PDB 0x83015410 (old: originalRuntimeFloatSetting139)
+extern unsigned int iStaticDetectionCounter; // src: XBOX_RETAIL_PDB 0x83079218 (confidence: medium) (old: DAT_011e01e0)
 
 
 
@@ -329,7 +329,7 @@ class DetectionEvent
     int eEventType; // src: XBOX_RETAIL_PDB +0x14 (old: state)
     TESObjectREFR* pRef; // src: XBOX_RETAIL_PDB +0x18 (old: source)
     DetectionEvent();
-    void LoadFields_008d72e0(BGSLoadFormBuffer*);
+    void LoadGame(BGSLoadFormBuffer*);
     void SetTargetReference(BGSLoadFormBuffer*);
 };
 class TopicInfoRecord
@@ -337,8 +337,8 @@ class TopicInfoRecord
   public:
     unsigned char state[52];
     TopicInfoRecord();
-    void FUN_008d7420(BGSLoadFormBuffer*);
-    void UpdateFields_008d74a0(BGSLoadFormBuffer*);
+    void AvoidAreaStruct_LoadGame(BGSLoadFormBuffer*);
+    void AvoidAreaStruct_InitLoadGame(BGSLoadFormBuffer*);
 };
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
@@ -350,12 +350,12 @@ class FaderManager
     float GetFadeValue(FADER_ENUM);
 };
 // Exe callers use 0x011d8804 as the fade manager, calling GetFadeValue (0x007014e0).
-extern FaderManager* DAT_011d8804;
+extern FaderManager* pFaderManager; // src: XBOX_RETAIL_PDB 0x83071688 (old: DAT_011d8804)
 
-class GlobalObject_0045d260
+class TutorialMenu_View4 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: GlobalObject_0045d260)
 {
 };
-extern GlobalObject_0045d260 g_011e0246;
+extern TutorialMenu_View4 HighUpdateTimer; // src: XBOX_RETAIL_PDB 0x83079256 (old: g_011e0246)
 extern bool DAT_011f1221;
 #include "../../../include/PTYPE.h"
 
@@ -363,16 +363,16 @@ extern bool DAT_011f1221;
 class Calendar
 {
   public:
-    float GetGameTime();
+    float Calendar_GetHour();
 };
 extern Calendar g_calendar;
-extern int* DAT_011a3ff0[];
+extern int* Procedure_Action[]; // src: XBOX_RETAIL_PDB 0x8302baf8 (old: DAT_011a3ff0)
 extern const double DAT_010240c0, DAT_0101a6b0;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting246;
-extern SettingT_GameSettingCollection_ DAT_011cdd30;
+extern SettingT<GameSettingCollection> fAIIdleAnimationDistance; // src: XBOX_RETAIL_PDB 0x83015ad0 (old: originalRuntimeFloatSetting246)
+extern SettingT_GameSettingCollection_ fAIIdleWaitTime; // src: XBOX_RETAIL_PDB 0x8301553c (old: DAT_011cdd30)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1045;
-extern GlobalObject_0040e0b0 g_011d1314;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1046;
+extern GlobalObject_0040e0b0 fRadiationDecayRate; // src: XBOX_RETAIL_PDB 0x830192a4 (old: g_011d1314)
+extern SettingT<GameSettingCollection> fRadiationAccumulationRate; // src: XBOX_RETAIL_PDB 0x83019298 (old: originalRuntimeFloatSetting1046)
 float BSMIN(float, float);
 double NiAbs_00408820(float);
 double fabsf_00408860(float);
@@ -393,14 +393,14 @@ class IdleAnimationManager
   public:
     TESIdleForm* FindIdleFormForObject(MobileObject*, TESObjectREFR*);
 };
-extern IdleAnimationManager* DAT_011cb6a0;
-extern BSSimpleArray<unsigned int, 1024> DAT_011f2250;
+extern IdleAnimationManager* pIdleManager; // src: XBOX_RETAIL_PDB 0x8306be50 (old: DAT_011cb6a0)
+extern BSSimpleArray<unsigned int, 1024> pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 
 // pdb: class Animation, size 0x13c (here 0x1), 33 members
 class Animation
 {
   public:
-    NiControllerManager* GetControllerManager_00496940();
+    NiControllerManager* Animation_GetControllerManager();
     void SpecialIdleFree(bool, bool);
     bool Animation_SpecialIdleDonePlaying(); // 0x004985f0
     void PlaySpecialIdle(TESIdleForm*, Actor*, int, AnimIdle::PLAY_TYPE_ENUM);
@@ -426,7 +426,7 @@ class LocationDescriptor
 {
   public:
     BSFileEntry* SetLocRef();
-    TESObjectREFR* ResolveLocationReference(Actor*);
+    TESObjectREFR* PackageLocation_GetRunningPackageLocReference(Actor*);
     unsigned int PackageLocation_GetRadius();
     TESObjectREFR* GetLocationReference();   // 0x0067f390
     TESObjectCELL* FUN_0067f3e0(); // 0x0067f3e0
@@ -451,7 +451,7 @@ class MuzzleFlash
     ~MuzzleFlash();
     static void operator delete(void*);
 };
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting185;
+extern SettingT<GameSettingCollection> fAIHoldDefaultHeadTrackTimer; // src: XBOX_RETAIL_PDB 0x83015734 (old: originalRuntimeFloatSetting185)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting347;
 extern const float runtimeFloatSettingDefault13;
 struct PlayerDetectionCounter
@@ -494,7 +494,7 @@ class Biped;
 bool BSShaderManager_IsRefractionEnabled();
 void AttachControllerManager(NiAVObject*, NiAVObjectPalette*);
 void SetReferenceIDOnScenegraph(NiAVObject*, unsigned int);
-extern bool DAT_011c5cb4;
+extern bool bBipedAnimUpdateSkins; // src: XBOX_RETAIL_PDB 0x830661e8 (old: DAT_011c5cb4)
 
 
 #endif

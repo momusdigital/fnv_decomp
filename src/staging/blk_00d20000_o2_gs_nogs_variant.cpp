@@ -68,9 +68,9 @@ public:
     Agent3PacketCallLocal_00d39390* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(Agent3PacketCallLocal_00d39390* vector);
     void __thiscall SetQuaternionComponentsFromVector(const Agent3PacketCallLocal_00d39390* vector);
-    Agent3PacketCallLocal_00d39390& ComputeValue_00e531a0(int parameter);
-    Agent3PacketCallLocal_00d39390 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    Agent3PacketCallLocal_00d39390& hkaNURBS_Point_OperatorAddAssign(int parameter);
+    Agent3PacketCallLocal_00d39390 hkaNURBS_Point_OperatorAdd(int parameter);
+    void hkQuaternion_normalize_2();
 
     void operator=(const Agent3PacketCallLocal_00d39390& vector);
     float& operator()(int index);
@@ -122,9 +122,9 @@ struct FUN_00d2be30
     void* m_8;
     void SetFile(const char* a, const char* b);
 };
-extern "C" void __stdcall FUN_00d2f980(int);
-extern int DAT_010ce930;
-struct FUN_00d2f220_class
+extern "C" void __stdcall hkpBvTreeAgent_Constructor(int);
+extern int hkpMoppAgent_vftable; // src: EXE 0x010ce930 (old: DAT_010ce930)
+struct hkpMoppAgent_View // src: XBOX_RETAIL_PDB 0x82a16d50 (old: FUN_00d2f220_class)
 {
     int* p;
     int __thiscall hkpMoppAgent_ctor(int mgr);
@@ -133,9 +133,9 @@ void __cdecl hkpCollectionAgent3_process();
 void __cdecl Object_InitializeDispatchFunctionTable(int);
 void __cdecl hkpCollectionAgent3_initAgentFunc(int f);
 extern "C" void __cdecl hkpListAgent_createListBAgent();
-extern "C" void __cdecl hkCollectorD347_ProcessState_00d34790();
+extern "C" void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_3();
 extern "C" void __cdecl QueryClosestPoints();
-extern "C" void __cdecl hkpShapeCollectionAgent_staticLinearCast_UpdateState_00d34810();
+extern "C" void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_4();
 void __cdecl hkpListAgent_initAgentFuncInverse(void** p);
 extern "C" void __cdecl hkpListAgent_createListAAgent();
 extern "C" void __cdecl hkpShapeCollectionAgent_staticGetPenetrations();
@@ -144,15 +144,15 @@ extern "C" void __cdecl hkpShapeCollectionAgent_staticLinearCast();
 void __cdecl hkpListAgent_initAgentFunc(void* p);
 void CreateRetObj();
 void hkpSphereTriangleAgent_staticGetPenetrations();
-void hkpCdBody_ProcessAndReturnValue_00d3d8c0();
-void Object_ProcessEntries_00daf8e0();
-void __cdecl Object_InitializeAgentFunctionTable_00d3dbe0(void* p);
+void hkpSphereTriangleAgent_staticGetClosestPoints();
+void hkpIterativeLinearCastAgent_staticLinearCast();
+void __cdecl hkpSphereTriangleAgent_initAgentFunc(void* p);
 void __cdecl hkpSphereTriangleAgent_createTriangleSphereAgent(void);
 void __cdecl hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetPenetrations(void);
 void __cdecl hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetClosestPoints(void);
-void __cdecl Object_UpdateFields_00d3ac80(void);
-void Object_InitializeAgentFunctionTable_00d3dc10(void* p);
-struct FUN_00db0920 {
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6(void);
+void hkpSphereTriangleAgent_initAgentFuncInverse(void* p);
+struct hkpBoxBoxManifold { // src: XBOX_RETAIL_PDB 0x82aa9ce0 (confidence: medium) (old: FUN_00db0920)
     void Init();
 };
 void* __cdecl InitAndGetOffset(void* a, void* b, void* c);
@@ -168,9 +168,9 @@ struct Agent {
     void AppendRecordAndRegisterAgents(CollisionAgentFunctionTable*, int, int);
 };
 void __cdecl hkpBvTreeStreamAgent_createBvTreeShapeAgent();
-void __cdecl hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970();
-void __cdecl hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0();
-void __cdecl Runtime_CopyMemory_00d2daf0();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast();
 void __cdecl hkpBvTreeStreamAgent_createShapeBvAgent();
 void __cdecl hkpBvTreeAgent_staticGetPenetrations();
 void __cdecl hkpBvTreeAgent_staticGetClosestPoints();
@@ -222,34 +222,34 @@ struct D2F2C0AgentFuncs {
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-class D2F2C0Dispatcher {
+class hkpCollisionDispatcher_View10 { // src: XBOX_RETAIL_PDB 0x829d7580 (old: D2F2C0Dispatcher)
 public:
     void registerCollisionAgent(D2F2C0AgentFuncs& f, int typeA, int typeB);
 };
 void __cdecl hkpBvTreeAgent_createBvTreeShapeAgent();
-void __cdecl hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970();
-void __cdecl hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0();
-void __cdecl Runtime_CopyMemory_00d2daf0();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast();
 void __cdecl hkpBvTreeAgent_createShapeBvAgent();
 void __cdecl hkpBvTreeAgent_staticGetPenetrations();
 void __cdecl hkpBvTreeAgent_staticGetClosestPoints();
 void __cdecl hkpMoppAgent_staticLinearCast();
 void __cdecl hkpMoppAgent_createBvBvAgent();
-void __cdecl hkpMoppAgent_registerAgent(D2F2C0Dispatcher* dispatcher);
-struct CallTarget_00d2f760 { int hkpBvTreeAgent_updateShapeCollectionFilter(int, int, int, int); };
+void __cdecl hkpMoppAgent_registerAgent(hkpCollisionDispatcher_View10* dispatcher);
+struct hkpBvTreeAgent_View2 { int hkpBvTreeAgent_updateShapeCollectionFilter(int, int, int, int); };
 struct SearchObject {
     int UpdateState_00d2f3d0(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 struct FnvCpu_FUN_00d31730_CpuCallData { void* descriptor; float bound; unsigned int value; };
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
-struct FnvCpu_FUN_00d31730_CpuObject {
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
+struct hkpSymmetricAgentLinearCast { // src: XBOX_RETAIL_PDB 0x82a170c8 (confidence: medium) (old: FnvCpu_FUN_00d31730_CpuObject)
     void hkpBvTreeAgent_getClosestPoints(void*, void*, unsigned int, FnvCpu_FUN_00d31730_CpuCallData*);
-    void UpdateState_00d31730(void*, void*, unsigned int, unsigned int);
+    void getClosestPoints(void*, void*, unsigned int, unsigned int);
 };
 extern "C" void __cdecl hkAgent1nMachine_Create(void* agentTrack);
-extern int DAT_010ced34;
-struct FUN_00d36b20_Class {
+extern int hkpListAgent_vftable; // src: EXE 0x010ced34 (old: DAT_010ced34)
+struct hkpListAgent_View2 { // src: XBOX_RETAIL_PDB 0x82a1fa78 (old: FUN_00d36b20_Class)
     void* unk00;
     unsigned short unk04;
     unsigned short unk06;
@@ -259,23 +259,23 @@ struct FUN_00d36b20_Class {
     int unk14;
     int unk18;
 
-    FUN_00d36b20_Class* __thiscall hkpListAgent_ctor(int bodyA, int bodyB, int* input, int contactMgr);
+    hkpListAgent_View2* __thiscall hkpListAgent_ctor(int bodyA, int bodyB, int* input, int contactMgr);
 };
 struct FUN_00d36cc0_Obj {
-    void __thiscall FUN_00d368c0(int a1, int a2, int a3, int a4);
-    void __thiscall ForwardCall_00d36cc0(int bodyA, int bodyB, int input, int constraintOwner);
+    void __thiscall hkpListAgent_processCollision(int a1, int a2, int a3, int a4);
+    void __thiscall hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_2(int bodyA, int bodyB, int input, int constraintOwner);
 };
 struct FnvCpu_FUN_00d36ce0_CpuCallData { void* descriptor; float bound; unsigned int value; };
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct FnvCpu_FUN_00d36ce0_CpuObject {
     void hkpListAgent_getClosestPoints(void*, void*, unsigned int, FnvCpu_FUN_00d36ce0_CpuCallData*);
-    void UpdateFields_00d36ce0(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_3(void*, void*, unsigned int, unsigned int);
 };
 extern float DAT_0104da48;
-class D37B90Collector {
+class hkpSymmetricAgentFlipCollector_View3 { // src: EXE 0x010ce7fc (old: D37B90Collector)
 public:
-    D37B90Collector(int iFilter) : m_fEarlyOutDistance(DAT_0104da48), m_iFilter(iFilter) {}
+    hkpSymmetricAgentFlipCollector_View3(int iFilter) : m_fEarlyOutDistance(DAT_0104da48), m_iFilter(iFilter) {}
     virtual void AddCdPoint(const void* pkEvent);
 
     float m_fEarlyOutDistance;
@@ -283,29 +283,29 @@ public:
 };
 class D37B90Agent {
 public:
-    void hkpMultiRayConvexAgent_getClosestPoints(void* pkA, void* pkB, void* pkInput, D37B90Collector* pkCollector);
+    void hkpMultiRayConvexAgent_getClosestPoints(void* pkA, void* pkB, void* pkInput, hkpSymmetricAgentFlipCollector_View3* pkCollector);
     void hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_getClosestPoints(void* bodyA, void* bodyB, void* input, int collector);
 };
 void __cdecl ReleaseHandles(int a1, int a2, int a3, int a4);
 void __cdecl Runtime_ReleaseHandles_Thunk(int a1, int a2, int a3, int a4, int a5);
 struct FnvCpu_FUN_00d3f480_CpuCallData { void* descriptor; float bound; unsigned int value; };
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct FnvCpu_FUN_00d3f480_CpuObject {
     void hkpSphereCapsuleAgent_getClosestPoints(void*, void*, unsigned int, FnvCpu_FUN_00d3f480_CpuCallData*);
     void hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_getClosestPoints(void*, void*, unsigned int, unsigned int);
 };
 extern float DAT_0104da48;
-struct S_00d3f4c0_Obj {
+struct hkpSymmetricAgentFlipCollector_View4 { // src: EXE 0x010ce7fc (old: S_00d3f4c0_Obj)
     virtual void vfn0();
     float unk04;
     int unk08;
-    S_00d3f4c0_Obj(int a) : unk04(DAT_0104da48), unk08(a) {}
+    hkpSymmetricAgentFlipCollector_View4(int a) : unk04(DAT_0104da48), unk08(a) {}
 };
-void* __cdecl staticGetClosestPoints(void* a, void* b, void* c, S_00d3f4c0_Obj* o);
+void* __cdecl staticGetClosestPoints(void* a, void* b, void* c, hkpSymmetricAgentFlipCollector_View4* o);
 void* __cdecl hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_staticGetClosestPoints(void* bodyA, void* bodyB, void* input, int collector);
 void __cdecl hkpSphereSphereAgent_initAgentFunc(CollisionAgentFunctionTable*);
-void __cdecl Object_UpdateFields_00d3fd00(Agent* agent);
+void __cdecl hkpSphereSphereAgent_registerAgent(Agent* agent);
 struct FUN_00d3fd60_cls_Entry { unsigned short m_key; unsigned short m_uiFilterValue; };
 struct FUN_00d3fd60_cls
 {
@@ -368,7 +368,7 @@ public:
     virtual void ResetAgent(unsigned short id, void* pkInfo);
 };
 D3FE10Entry* __cdecl ResetEntryAgents(D3FE10Header* pkHeader, D3FE10Entry* pkEntry, D3FE10Manager* pkManager, void* pkInfo);
-extern int DAT_010ce81c;
+extern int hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 struct SpawnedBuf { void* m_iWordAt00; unsigned char m_iWordAt04; int m_8; };
 struct Wrapper {
     void ForwardToFunction(int,int,int,SpawnedBuf*);
@@ -377,12 +377,12 @@ struct Wrapper {
 typedef void (*CallbackD3D)();
 void CreateRetObj();
 void hkpSphereTriangleAgent_staticGetPenetrations();
-void hkpCdBody_ProcessAndReturnValue_00d3d8c0();
-void Object_ProcessEntries_00daf8e0();
+void hkpSphereTriangleAgent_staticGetClosestPoints();
+void hkpIterativeLinearCastAgent_staticLinearCast();
 void hkpSphereTriangleAgent_createTriangleSphereAgent();
 void hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetPenetrations();
 void hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetClosestPoints();
-void Object_UpdateFields_00d3ac80();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 struct AgentFuncsD3D {
     AgentFuncsD3D() : m_bA(false), m_bB(false) {}
 
@@ -397,8 +397,8 @@ static void InitFuncsB(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateRetObj;
     pkFuncs->m_pfnB = hkpSphereTriangleAgent_staticGetPenetrations;
-    pkFuncs->m_pfnC = hkpCdBody_ProcessAndReturnValue_00d3d8c0;
-    pkFuncs->m_pfnD = Object_ProcessEntries_00daf8e0;
+    pkFuncs->m_pfnC = hkpSphereTriangleAgent_staticGetClosestPoints;
+    pkFuncs->m_pfnD = hkpIterativeLinearCastAgent_staticLinearCast;
     pkFuncs->m_bA = false;
     pkFuncs->m_bB = false;
 }
@@ -407,7 +407,7 @@ static void InitFuncsA(AgentFuncsD3D* pkFuncs)
     pkFuncs->m_pfnA = hkpSphereTriangleAgent_createTriangleSphereAgent;
     pkFuncs->m_pfnB = hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetPenetrations;
     pkFuncs->m_pfnC = hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetClosestPoints;
-    pkFuncs->m_pfnD = Object_UpdateFields_00d3ac80;
+    pkFuncs->m_pfnD = hkpSymmetricAgentLinearCast_staticLinearCast_6;
     pkFuncs->m_bA = true;
     pkFuncs->m_bB = false;
 }
@@ -507,8 +507,8 @@ struct Base {
     Base(int a, int b);
     virtual void v0();
 };
-struct FUN_00d21930 : Base {
-    FUN_00d21930(int a, int b);
+struct hkpThinBoxMotion_View : Base { // src: EXE 0x010c6e34 (old: FUN_00d21930)
+    hkpThinBoxMotion_View(int a, int b);
     virtual void v0();
 };
 struct FUN_00d219e0_node
@@ -528,13 +528,13 @@ struct FUN_00d219e0_cls
     int unk14;
     void __thiscall SetLists(FUN_00d219e0_node* a, FUN_00d219e0_node* b);
 };
-extern int DAT_0101e594;
+extern int hkpRayHitCollector_vftable; // src: EXE 0x0101e594 (old: DAT_0101e594)
 struct VtblStub_0101e594 { void* m_ppVirtualMethodTable; };
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(VtblStub_0101e594*);
-struct FUN_00d26210
+extern "C" void __cdecl OperatorDelete(VtblStub_0101e594*);
+struct NearestHitCollector // src: XBOX_RETAIL_PDB 0x82a0aff0 (old: FUN_00d26210)
 {
     void* m_ppVirtualMethodTable;
-    FUN_00d26210(char construct);
+    NearestHitCollector(char construct);
 };
 struct PairEntry
 {
@@ -575,19 +575,19 @@ struct FUN_00d277f0_arg
     FUN_00d277f0_node* unk10;
 };
 FUN_00d277f0_node* __cdecl hkpWorldConstraintUtil_findLastModifier(FUN_00d277f0_arg* a);
-struct FUN_00d61840_class {
+struct hkStringBuf_View2 { // src: XBOX_RETAIL_PDB 0x82a516f8 (old: FUN_00d61840_class)
     int m_iWordAt00;
-    int __thiscall FUN_00d61c10(int s);
+    int __thiscall hkStringBuf_OperatorAssign_2(int s);
     int __thiscall ReplaceChar(int a, int b, int rtype);
 };
-int __cdecl CallAndGetId(int a, FUN_00d61840_class* obj);
+int __cdecl CallAndGetId(int a, hkStringBuf_View2* obj);
 struct PathHelper {
     char* m_data;
 
-    void __thiscall FUN_00d61c10(const char* s);
+    void __thiscall hkStringBuf_OperatorAssign_2(const char* s);
     void __thiscall ReplaceChar(char from, char to, int rtype);
     void __thiscall hkStringBuf_replace(const char* from, const char* to, int all);
-    int __thiscall FUN_00d61560(const char* s);
+    int __thiscall hkStringBuf_startsWith(const char* s);
     void __thiscall RemoveFront(int n);
 };
 const char* __cdecl hkNativeFileSystem_nativePlatformToHavokConvertPath(const char* pathIn, PathHelper* buffer);
@@ -600,28 +600,28 @@ public:
     virtual ~FUN_00d2c7e0();
     FUN_00d2c7e0(int count);
 };
-class ObjD2C840 : public FUN_00d2c7e0 {
+class hkLiquidAction_View2 : public FUN_00d2c7e0 { // src: EXE 0x010ce740 (old: ObjD2C840)
 public:
-    virtual ~ObjD2C840();
-    ObjD2C840(int count) : FUN_00d2c7e0(count) {}
+    virtual ~hkLiquidAction_View2();
+    hkLiquidAction_View2(int count) : FUN_00d2c7e0(count) {}
     static void* operator new(unsigned int, void* p) throw() { return p; }
     static void operator delete(void*, void*) throw() {}
 };
 void __cdecl ConstructObjD2C840(void* storage, int count);
-struct FUN_00d04350_Obj
+struct hkSemaphore_View // src: XBOX_RETAIL_PDB 0x829e19c8 (old: FUN_00d04350_Obj)
 {
     void __thiscall hkSemaphore_ctor(int a, int maxCount);
 };
 struct FUN_00d2cd80_Obj
 {
     int unk00;
-    FUN_00d04350_Obj unk04;
+    hkSemaphore_View unk04;
 
     FUN_00d2cd80_Obj* __thiscall ProcessAndReturnValue_00d2cd80();
 };
 struct SubA { void hkThread_hkThread(); };
 struct SubB { void hkSemaphore_ctor(int a, int maxCount); };
-struct C_d2cda0 {
+struct hkCpuJobThreadPool_WorkerThreadData { // src: XBOX_RETAIL_PDB 0x82a14360 (old: C_d2cda0)
     int m_iWordAt00;
     int unk04;
     SubA a8;
@@ -633,18 +633,18 @@ struct C_d2cda0 {
     SubB b24;
     int m_28;
     int m_2c;
-    C_d2cda0* InitializeFields_00d2cda0();
+    hkCpuJobThreadPool_WorkerThreadData* hkCpuJobThreadPool_WorkerThreadData_Constructor();
 };
 struct FnvCpu_FUN_00d329b0_CpuCallData { void* descriptor; float bound; unsigned int value; };
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct FnvCpu_FUN_00d329b0_CpuObject {
     void hkpHeightFieldAgent_getClosestPoints(void*, void*, unsigned int, FnvCpu_FUN_00d329b0_CpuCallData*);
     void DispatchWithBound(void*, void*, unsigned int, unsigned int);
 };
-int __cdecl Object_ComputeValue_00d32ac0(int param_1, int param_2);
-void* __cdecl Runtime_EvaluateValue_00d32ad0(int unused, char* p);
-extern int DAT_010ce81c;
+int __cdecl hkConvexListAgent3_getAgent1nTrack(int param_1, int param_2);
+void* __cdecl hkConvexListAgent3_getAgent1nTrack_2(int unused, char* p);
+extern int hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 void __cdecl hkpConvexListAgent_staticGetPenetrations(int bodyA, int bodyB, int input, SpawnedBuf* collector);
 void __cdecl InitSpawnedBuffer(int a, int b, int c, int d);
 struct FUN_00d34aa0_Obj {
@@ -662,7 +662,7 @@ struct FUN_00d34aa0_Obj {
 };
 struct FnvCpu_FUN_00d34b00_CpuCallData { void* descriptor; float bound; unsigned int value; };
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct FnvCpu_FUN_00d34b00_CpuObject {
     void hkpConvexListAgent_getClosestPoints(void*, void*, unsigned int, FnvCpu_FUN_00d34b00_CpuCallData*);
     void DispatchCpuCall(void*, void*, unsigned int, unsigned int);
@@ -673,12 +673,12 @@ void nullsub_15();
 typedef void (*CallbackD3D)();
 void CreateRetObj();
 void hkpSphereTriangleAgent_staticGetPenetrations();
-void hkpCdBody_ProcessAndReturnValue_00d3d8c0();
-void Object_ProcessEntries_00daf8e0();
+void hkpSphereTriangleAgent_staticGetClosestPoints();
+void hkpIterativeLinearCastAgent_staticLinearCast();
 void hkpSphereTriangleAgent_createTriangleSphereAgent();
 void hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetPenetrations();
 void hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetClosestPoints();
-void Object_UpdateFields_00d3ac80();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 struct FUN_00d390a0_Leaf {
     char unk00[0x20];
 };
@@ -744,40 +744,40 @@ struct D3FD30Funcs {
     bool m_bB;
 };
 void __cdecl hkpSphereSphereAgent_initAgentFunc(D3FD30Funcs* pkFuncs);
-class D3FD30Dispatcher {
+class hkpCollisionDispatcher_View11 { // src: XBOX_RETAIL_PDB 0x829d7690 (old: D3FD30Dispatcher)
 public:
     void hkpCollisionDispatcher_registerCollisionAgent2(D3FD30Funcs* f, int typeA, int typeB);
 };
-void __cdecl DispatchFuncs(D3FD30Dispatcher* pkDispatcher);
+void __cdecl DispatchFuncs(hkpCollisionDispatcher_View11* pkDispatcher);
 void nullsub_16();
-extern int DAT_0102e388;
-struct Foo00d24660 {
-    void SetVirtualTable_00d24660();
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+struct hkpSampledHeightFieldShape_View5 { // src: XBOX_RETAIL_PDB 0x82a097b8 (confidence: medium) (old: Foo00d24660)
+    void hkpSampledHeightFieldShape_Destructor();
 };
 // Shared router for the allocator context returned by 0x00c85750.
-class FUN_00d496d0 {
+class hkpStorageSampledHeightFieldShape_View { // src: XBOX_RETAIL_PDB 0x82a338b8 (confidence: medium) (old: FUN_00d496d0)
 public:
     virtual void V0() throw();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    void SetVirtualTable_00d24660() throw();
+    void hkpSampledHeightFieldShape_Destructor() throw();
 
     static void operator delete(void* p) throw()
     {
-        hkMemoryRouter::getInstance().heap().blockFree(p, static_cast<FUN_00d496d0*>(p)->m_usMemSizeAndFlags);
+        hkMemoryRouter::getInstance().heap().blockFree(p, static_cast<hkpStorageSampledHeightFieldShape_View*>(p)->m_usMemSizeAndFlags);
     }
 
-    FUN_00d496d0* FUN_00d262e0(unsigned int uiFlags) throw();
+    hkpStorageSampledHeightFieldShape_View* hkpSampledHeightFieldShape_ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
-void hkpAgent1nSector_ProcessEntries_00da3510(void*, void*);
+void hkAgent1nMachine_InvalidateTim(void*, void*);
 void Object_ForwardCall_00d2d460(int, void* b, void* c);
 extern unsigned char DAT_011b4284;
 void __cdecl Runtime_UpdateState_00d2f530(unsigned char* p);
 extern unsigned char DAT_011b4284;
 void __cdecl Object_SetDAT_011b4284_00d2f540(unsigned char value);
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 extern "C" void __cdecl hkpShapeCollectionAgent_staticGetClosestPoints();
 struct D347D0Query {
     const unsigned char* descriptor;
@@ -786,15 +786,15 @@ struct D347D0Query {
 };
 void __cdecl QueryClosestPoints(void* a, void* b, void* c, unsigned int filter);
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct D34970Context {
     void* pointer;
     float maxDistance;
     int option;
 };
 extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int first, int second, int third, D34970Context* context);
-void __cdecl Runtime_UpdateState_00d34970(int arg0, int arg1, int arg2, int arg3);
-extern int DAT_010ce81c;
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_3(int arg0, int arg1, int arg2, int arg3);
+extern int hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 struct D34ac0Struct {
     void* e;
     unsigned char f;
@@ -802,7 +802,7 @@ struct D34ac0Struct {
 };
 struct FUN_00d33c80_class {
     void hkpConvexListAgent_getPenetrations(void* a, void* b, void* c, void* d);
-    void UpdateFields_00d34ac0(void* bodyA, void* bodyB, void* input, void* collector);
+    void hkpSymmetricAgentLinearCast_getPenetrations_4(void* bodyA, void* bodyB, void* input, void* collector);
 };
 struct D3C380_Allocator {
     virtual void v0();
@@ -815,7 +815,7 @@ struct D3C380_Obj {
     int i8;
     unsigned short wC;
 };
-extern unsigned int DAT_010cefdc;
+extern unsigned int hkpSphereBoxAgent_vftable; // src: EXE 0x010cefdc (old: DAT_010cefdc)
 D3C380_Obj* __cdecl CreateD3C380Obj(int a1, int a2, int a3, int a4);
 // CreateRetObj: builds a 0x20-byte record from the audio allocation pool.
 struct IAlloc
@@ -842,10 +842,10 @@ struct AllocMgr
     int unk00, unk04, unk08, unk0c;
     IAlloc* allocator;
 };
-extern int DAT_010cf060;
+extern int hkpSphereTriangleAgent_vftable; // src: EXE 0x010cf060 (old: DAT_010cf060)
 extern void __cdecl hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* src, void* dst);
 void* __cdecl CreateRetObj(int a1, char** a2, int a3, int a4);
-extern int DAT_010cf0e4;
+extern int hkpSphereCapsuleAgent_vftable; // src: EXE 0x010cf0e4 (old: DAT_010cf0e4)
 struct D3E270_obj;
 struct D3E270_alloc {
     virtual void v00();
@@ -879,8 +879,8 @@ struct Obj_d284f0 {
 };
 
 // @fnv 0x00d284f0
-// src: GUESS 0x00d284f0 (confidence: low)
-static float Runtime_ComputeValues_00d284f0(float t, Obj_d284f0* obj)
+// src: XBOX_RETAIL_PDB 0x82a0dee0
+static float calcVelocityForDeactivation_2(float t, Obj_d284f0* obj)
 {
     __m128 sqA = _mm_mul_ps(obj->m_kFirstVector, obj->m_kFirstVector);
     float a;
@@ -896,7 +896,7 @@ float g_t_d284f0;
 float g_out_d284f0;
 void caller_d284f0()
 {
-    g_out_d284f0 = Runtime_ComputeValues_00d284f0(g_t_d284f0, (Obj_d284f0*)g_in_d284f0);
+    g_out_d284f0 = calcVelocityForDeactivation_2(g_t_d284f0, (Obj_d284f0*)g_in_d284f0);
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

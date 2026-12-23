@@ -58,7 +58,7 @@ __forceinline hkSimdReal hkVector4::length3() const
     return r;
 }
 
-struct FUN_00df6550
+struct hkSimpleLocalFrame_View2 // src: XBOX_RETAIL_PDB 0x82afaf00 (old: FUN_00df6550)
 {
     void AddObjectReference(hkReferencedObject* group);
 };
@@ -66,7 +66,7 @@ struct FUN_00df6550
 // @fnv 0x00df6550
 // pdb: hkSimpleLocalFrame::setGroup | hkLocalFrame.obj | retail, vtable slot, high
 // pdb params: group
-void FUN_00df6550::AddObjectReference(hkReferencedObject* group)
+void hkSimpleLocalFrame_View2::AddObjectReference(hkReferencedObject* group)
 {
     if (group)
         group->addReference();
@@ -76,7 +76,7 @@ void FUN_00df6550::AddObjectReference(hkReferencedObject* group)
     *(hkReferencedObject**)((char*)this + 0x60) = group;
 }
 
-struct FUN_00df6690_StandIn
+struct hkSimpleLocalFrame_View3 // src: XBOX_DEBUG_PDB 0x836ddf60 (old: FUN_00df6690_StandIn)
 {
     char pad[0x50];
     int** m_table;
@@ -88,7 +88,7 @@ struct FUN_00df6690_StandIn
 // src: HAVOK_LIB 0x00df6690
 // pdb: hkSimpleLocalFrame::getChildFrame | hkLocalFrame.obj | debug, upstream name already matches, high
 // pdb params: i
-int* FUN_00df6690_StandIn::hkSimpleLocalFrame_getChildFrame(int i)
+int* hkSimpleLocalFrame_View3::hkSimpleLocalFrame_getChildFrame(int i)
 {
     return m_table[i];
 }
@@ -126,7 +126,7 @@ int FnvCpu_FUN_00df6680_CpuObject::GetValue_00df6680()
     return value;
 }
 
-class FUN_00df66a0_Node
+class hkLocalFrame_View // src: XBOX_RETAIL_PDB 0x82afafb8 (old: FUN_00df66a0_Node)
 {
   public:
     virtual void v0();
@@ -137,7 +137,7 @@ class FUN_00df66a0_Node
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual FUN_00df66a0_Node* v8();
+    virtual hkLocalFrame_View* v8();
     void GetWorldTransform(hkTransform* dest);
 };
 // Computes the node's world transform: if it has a parent, combines the parent's transform with the local transform, otherwise writes the local transform to dest.
@@ -146,7 +146,7 @@ class FUN_00df66a0_Node
 // pdb note: debug build links it to NiAVObject::GetWorldTransform
 // pdb params: transform
 // pdb locals: rootFromParent, parentFromMe
-void FUN_00df66a0_Node::GetWorldTransform(hkTransform* dest)
+void hkLocalFrame_View::GetWorldTransform(hkTransform* dest)
 {
     if (v8())
     {
@@ -235,7 +235,7 @@ struct df6710_frame
 };
 
 // 'this' of FUN_00df6710: vtable slot 0x14 registers the matrix, slot 0x20 returns first frame
-struct df6710_self
+struct hkLocalFrame_View2 // src: XBOX_RETAIL_PDB 0x82afb060 (old: df6710_self)
 {
     virtual void unk00();
     virtual void unk01();
@@ -255,14 +255,14 @@ struct df6710_self
 // pdb: hkLocalFrame::getPositionInRoot | hkLocalFrame.obj | retail, upstream name already matches, high
 // pdb params: position
 // pdb locals: parentTransform
-void df6710_self::hkLocalFrame_getPositionInRoot(hkVector4* position)
+void hkLocalFrame_View2::hkLocalFrame_getPositionInRoot(hkVector4* position)
 {
     hkTransform buf;
     unk05(position);
     for (df6710_frame* p = unk08(); p; p = p->unk08())
     {
         p->unk03(&buf);
-        position->setTransformedPos_00c7f640(buf, *position);
+        position->hkVector4_setTransformedPos(buf, *position);
     }
 }
 

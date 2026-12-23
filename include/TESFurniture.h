@@ -33,7 +33,7 @@ public:
     void InitializeMarkerFlags();
     NiPoint3 GetMarkerOffset(unsigned int aiIndex, float afScale);
     float GetMarkerRotation(unsigned int auMarker);
-    NiPoint3 FUN_00509920(unsigned int aiIndex, float afScale);
+    NiPoint3 TESFurniture_GetMarkerTargetOffset(unsigned int aiIndex, float afScale);
     float GetFurnitureHeading(unsigned int auMarker);
     int _FNV_GetFormType();
 

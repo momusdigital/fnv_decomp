@@ -78,7 +78,7 @@ __forceinline hkSimdReal operator-(hkSimdRealParameter r, hkSimdRealParameter s)
 __forceinline hkSimdReal operator+(hkSimdRealParameter r, hkSimdRealParameter s) { return _mm_add_ss(r.getQuad(), s.getQuad()); }
 __forceinline hkSimdReal operator-(hkSimdRealParameter r) { return _mm_sub_ss(DAT_010c7160, r.getQuad()); }
 hkSimdReal __cdecl SubtractScalarFloat(hkSimdRealParameter r, hkSimdRealParameter s);
-hkSimdReal __cdecl Object_ProcessAndReturnValue_00891060(hkSimdRealParameter r, hkSimdRealParameter s);
+hkSimdReal __cdecl OperatorMultiply_4(hkSimdRealParameter r, hkSimdRealParameter s);
 hkSimdReal __cdecl AddScalarFloat(hkSimdRealParameter r, hkSimdRealParameter s) { return _mm_add_ss(r.getQuad(),s.getQuad()); }
 // Solver adapter: getSimdAtE(2) supplies zero rather than the vector's third lane.
 class SolverVector4
@@ -302,8 +302,8 @@ void __cdecl ValidateHavokKeyCode(unsigned char*);
 class hkpStiffChainSchema : public SolverSchemaHeader { public: unsigned char unk01; unsigned short m_iConstraintCount; int m_sizeOfNext; };
 class hkpBallChainSchema : public SolverSchemaHeader { public: unsigned char unk01; unsigned short m_iConstraintCount; int m_sizeOfNext; };
 class hkpPoweredChainSchema : public SolverSchemaHeader { public: unsigned char flags; unsigned short m_numTemps, m_pBodyA, m_pBodyB; int unk08, unk0c, m_nextOffset; };
-void __cdecl Object_ProcessEntries_00d893a0(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpStiffChainSchema*, FloatRecord*);
-void __cdecl hkpSolverInfo_ProcessEntries_00d89690(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpBallChainSchema*, FloatRecord*);
+void __cdecl hkSolver_solveStiffSpringChain(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpStiffChainSchema*, FloatRecord*);
+void __cdecl hkSolver_solveBallAndSocketChain(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpBallChainSchema*, FloatRecord*);
 void __cdecl hkSolver_solvePoweredChain(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpPoweredChainSchema*, FloatRecord*);
 __forceinline void loadFixedRegisters() {}
 struct FloatRecord;
@@ -980,7 +980,7 @@ __forceinline void solvePulley(const ConstraintSolverInfo& info, const SingleJac
 {
     hkSimdReal dv = getDv2Lin2Ang(schema, mA, mB, info);
     {
-        hkSimdReal impulse = Object_ProcessAndReturnValue_00891060(dv, schema.getInvJacDiagSr());
+        hkSimdReal impulse = OperatorMultiply_4(dv, schema.getInvJacDiagSr());
         applyImpulse2Lin2Ang(impulse, schema, mA, mB, sr[0]);
     }
 }
@@ -1233,7 +1233,7 @@ case_1D_LINEAR_MOTOR:
                 QuantizedBoundsData* accum = hkSelect(bodyIndex, mA, mB);
                 const hkReal f = info.m_kGravity(0) * hkReal(int(temp.m_intStep));
                 hkSimdReal fs;
-                fs.FUN_005dbf20(f);
+                fs.hkSimdReal_Constructor(f);
                 SolverVector4 integratedVel; integratedVel.setMul4(fs, sc->m_fVelocity);
                 sc->m_fVelocity.commitIncrement(accum->m_vLinearVelocity);
                 accum->m_vLinearVelocity.add4(integratedVel);
@@ -1271,7 +1271,7 @@ case_1D_LINEAR_MOTOR:
         case SCHEMA_TYPE_STIFF_SPRING_CHAIN:
             {
                 const hkpStiffChainSchema* chain = reinterpret_cast<const hkpStiffChainSchema*>(com);
-                Object_ProcessEntries_00d893a0(&info, &temp, accums, chain, sr);
+                hkSolver_solveStiffSpringChain(&info, &temp, accums, chain, sr);
                 sr += chain->m_iConstraintCount;
                 com = hkAddByteOffsetConst(com, chain->m_sizeOfNext);
                 break;
@@ -1279,7 +1279,7 @@ case_1D_LINEAR_MOTOR:
         case SCHEMA_TYPE_BALL_SOCKET_CHAIN:
             {
                 const hkpBallChainSchema* chain = reinterpret_cast<const hkpBallChainSchema*>(com);
-                hkpSolverInfo_ProcessEntries_00d89690(&info, &temp, accums, chain, sr);
+                hkSolver_solveBallAndSocketChain(&info, &temp, accums, chain, sr);
                 sr += 3 * chain->m_iConstraintCount;
                 com = hkAddByteOffsetConst(com, chain->m_sizeOfNext);
                 break;
@@ -1419,11 +1419,11 @@ LocalM128 oldOutput=_mm_load_ss(output);
 _mm_store_ss(output,_mm_add_ss(oldOutput,scalar));
 }
 // @fnv 0x00d893a0
-// src: GUESS 0x00d893a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x835a8ce0
 // pdb: hkSolver_solveStiffSpringChain | hkpSolver.obj | debug, object-file run extension, low
 // pdb params: info, temp, accums, chain, sr
 // pdb locals: imp
-void __cdecl Object_ProcessEntries_00d893a0(unsigned int settingsAddress, void* unused, unsigned int bodies, ProbeHeader* header, float* output)
+void __cdecl hkSolver_solveStiffSpringChain(unsigned int settingsAddress, void* unused, unsigned int bodies, ProbeHeader* header, float* output)
 {
     ProbeRow* rowData;
     long count;
@@ -1609,11 +1609,11 @@ static __forceinline void applyImpulse(hkSimdRealParameter imp, const hkp1Lin2An
 }
 
 // @fnv 0x00d89690
-// src: GUESS 0x00d89690 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a7c280 (confidence: medium)
 // pdb: hkSolver_solveBallAndSocketChain | hkpSolver.obj | debug, object-file run extension, low
 // pdb params: info, temp, accums, chain, sr
 // pdb locals: numConstraints, g, triple, va, dv
-void __cdecl hkpSolverInfo_ProcessEntries_00d89690(const hkpSolverInfo& info, const hkSolverQ::SolverStepInfo& temp, hkpVelocityAccumulator* accums, hkpJacobianBallSocketChainSchema* chain, hkpSolverElemTemp* sr)
+void __cdecl hkSolver_solveBallAndSocketChain(const hkpSolverInfo& info, const hkSolverQ::SolverStepInfo& temp, hkpVelocityAccumulator* accums, hkpJacobianBallSocketChainSchema* chain, hkpSolverElemTemp* sr)
 {
     int numConstraints = chain->m_padding;
     hkp1Lin2AngJacobian* j = hkpJacobianBallSocketChainSchema::getJacobians(chain);
@@ -1918,12 +1918,12 @@ struct PoweredChainContext {
     PoweredChainCell<PoweredChainVector8*> m_velocities;
 };
 void __cdecl hkpPoweredChain_ComputeLinkVelocityDeltas(const PoweredChainContext& info, PoweredChainVector8* velocities);
-void __cdecl hkAabb_ProcessEntries_00df11a0(const PoweredChainContext& info, PoweredChainVector8* temp);
+void __cdecl hkPoweredChain_SolveConstraintMatrix_ComputeVectorG(const PoweredChainContext& info, PoweredChainVector8* temp);
 void __cdecl CopyChannelValue(int link, int axis, const PoweredChainMotor* motors, PoweredChainVector8* velocities);
-void __cdecl hkChainInfo_ProcessEntries_00df1430(const PoweredChainContext& info, int& link, int& axis, hkReal& impulse, PoweredChainMotor* motors);
-void __cdecl Object_ProcessEntries_00df1260(const PoweredChainContext& info, int& link, int& axis, hkReal& impulse, PoweredChainMotor* motors);
-void __cdecl Object_ProcessEntries_00df2040(int link, int count, PoweredChainMotor* motors, PoweredChainMatrixTriple* matrices);
-void __cdecl Object_UpdateFields_00df1060(int link, int axis, const PoweredChainContext& info, PoweredChainVector8* velocities);
+void __cdecl hkPoweredChain_ScanAndEnableMotors(const PoweredChainContext& info, int& link, int& axis, hkReal& impulse, PoweredChainMotor* motors);
+void __cdecl hkPoweredChain_ScanAndDisableMotors(const PoweredChainContext& info, int& link, int& axis, hkReal& impulse, PoweredChainMotor* motors);
+void __cdecl hkPoweredChain_UpdateLuDecomposition(int link, int count, PoweredChainMotor* motors, PoweredChainMatrixTriple* matrices);
+void __cdecl hkPoweredChain_RestoreVelocityValue(int link, int axis, const PoweredChainContext& info, PoweredChainVector8* velocities);
 
 // @fnv 0x00d8a3a0
 // src: XBOX_RETAIL_PDB 0x00d8a3a0
@@ -1979,15 +1979,15 @@ void __cdecl hkSolver_solvePoweredChain(const PoweredChainSettings& solverInfo, 
 
     while (true)
     {
-        hkAabb_ProcessEntries_00df11a0(chainInfo, chainInfo.m_tempBuffer);
+        hkPoweredChain_SolveConstraintMatrix_ComputeVectorG(chainInfo, chainInfo.m_tempBuffer);
         int link = -1;
         int axis = -1;
         hkReal impulse = 0.0f;
-        hkChainInfo_ProcessEntries_00df1430(chainInfo, link, axis, impulse, chainInfo.m_kAngularMotors);
+        hkPoweredChain_ScanAndEnableMotors(chainInfo, link, axis, impulse, chainInfo.m_kAngularMotors);
         if (link >= 0)
         {
-            Object_ProcessEntries_00df2040(link, chainInfo.m_iConstraintCount, chainInfo.m_kAngularMotors, chainInfo.m_kMatrices);
-            Object_UpdateFields_00df1060(link, axis, chainInfo, chainInfo.m_velocities);
+            hkPoweredChain_UpdateLuDecomposition(link, chainInfo.m_iConstraintCount, chainInfo.m_kAngularMotors, chainInfo.m_kMatrices);
+            hkPoweredChain_RestoreVelocityValue(link, axis, chainInfo, chainInfo.m_velocities);
         }
         else
         {
@@ -1996,14 +1996,14 @@ void __cdecl hkSolver_solvePoweredChain(const PoweredChainSettings& solverInfo, 
     }
     while (true)
     {
-        hkAabb_ProcessEntries_00df11a0(chainInfo, chainInfo.m_tempBuffer);
+        hkPoweredChain_SolveConstraintMatrix_ComputeVectorG(chainInfo, chainInfo.m_tempBuffer);
         int link = -1;
         int axis = -1;
         hkReal impulse = 0.0f;
-        Object_ProcessEntries_00df1260(chainInfo, link, axis, impulse, chainInfo.m_kAngularMotors);
+        hkPoweredChain_ScanAndDisableMotors(chainInfo, link, axis, impulse, chainInfo.m_kAngularMotors);
         if (link >= 0)
         {
-            Object_ProcessEntries_00df2040(link, chainInfo.m_iConstraintCount, chainInfo.m_kAngularMotors, chainInfo.m_kMatrices);
+            hkPoweredChain_UpdateLuDecomposition(link, chainInfo.m_iConstraintCount, chainInfo.m_kAngularMotors, chainInfo.m_kMatrices);
             CopyChannelValue(link, axis, chainInfo.m_kAngularMotors, chainInfo.m_velocities);
         }
         else
@@ -2069,7 +2069,7 @@ public:
     }
     __forceinline ConstraintStepQuad broadcast() const { return _mm_shuffle_ps(m_vValue, m_vValue, 0); }
     __forceinline const ConstraintStepQuad& getQuad() const { return m_vValue; }
-    void FUN_005dbf20(ConstraintStepReal x);
+    void hkSimdReal_Constructor(ConstraintStepReal x);
     ConstraintStepQuad m_vValue;
 };
 typedef const ConstraintStepScalar& ConstraintStepScalarParameter;
@@ -2090,7 +2090,7 @@ __forceinline ConstraintStepScalar operator-(ConstraintStepScalarParameter r, Co
 __forceinline ConstraintStepScalar operator+(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s) { return _mm_add_ss(r.getQuad(), s.getQuad()); }
 __forceinline ConstraintStepScalar operator-(ConstraintStepScalarParameter r) { return _mm_sub_ss(DAT_010c7160, r.getQuad()); }
 ConstraintStepScalar __cdecl SubtractScalarFloat(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s);
-ConstraintStepScalar __cdecl Object_ProcessAndReturnValue_00891060(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s);
+ConstraintStepScalar __cdecl OperatorMultiply_4(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s);
 ConstraintStepScalar __cdecl AddScalarFloat(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s) { return _mm_add_ss(r.getQuad(),s.getQuad()); }
 class ConstraintStepVector
 {
@@ -2298,8 +2298,8 @@ void __cdecl ValidateHavokKeyCode(unsigned char*);
 class hkpStiffChainSchema : public SolverSchemaHeader { public: unsigned char unk01; unsigned short m_iConstraintCount; int m_sizeOfNext; };
 class hkpBallChainSchema : public SolverSchemaHeader { public: unsigned char unk01; unsigned short m_iConstraintCount; int m_sizeOfNext; };
 class hkpPoweredChainSchema : public SolverSchemaHeader { public: unsigned char flags; unsigned short m_numTemps, m_pBodyA, m_pBodyB; int unk08, unk0c, m_nextOffset; };
-void __cdecl Object_ProcessEntries_00d893a0(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpStiffChainSchema*, FloatRecord*);
-void __cdecl hkpSolverInfo_ProcessEntries_00d89690(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpBallChainSchema*, FloatRecord*);
+void __cdecl hkSolver_solveStiffSpringChain(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpStiffChainSchema*, FloatRecord*);
+void __cdecl hkSolver_solveBallAndSocketChain(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpBallChainSchema*, FloatRecord*);
 void __cdecl hkSolver_solvePoweredChain(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpPoweredChainSchema*, FloatRecord*);
 __forceinline void loadFixedRegisters() {}
 struct FloatRecord;
@@ -2900,7 +2900,7 @@ __forceinline void solvePulley(const ConstraintSolverInfo& info, const SingleJac
 {
     ConstraintStepScalar dv = getDv2Lin2Ang(schema, mA, mB, info);
     {
-        ConstraintStepScalar impulse = Object_ProcessAndReturnValue_00891060(dv, schema.getInvJacDiagSr());
+        ConstraintStepScalar impulse = OperatorMultiply_4(dv, schema.getInvJacDiagSr());
         applyImpulse2Lin2Ang(impulse, schema, mA, mB, sr[0]);
     }
 }
@@ -3153,7 +3153,7 @@ case_1D_LINEAR_MOTOR:
                 ConstraintStepAccumulator* accum = hkSelect(bodyIndex, mA, mB);
                 const ConstraintStepReal f = info.m_kGravity(0) * ConstraintStepReal(int(temp.m_intStep));
                 ConstraintStepScalar fs;
-                fs.FUN_005dbf20(f);
+                fs.hkSimdReal_Constructor(f);
                 ConstraintStepVector integratedVel; integratedVel.setMul4(fs, sc->m_fVelocity);
                 sc->m_fVelocity.commitIncrement(accum->m_vLinearVelocity);
                 accum->m_vLinearVelocity.add4(integratedVel);
@@ -3191,7 +3191,7 @@ case_1D_LINEAR_MOTOR:
         case SCHEMA_TYPE_STIFF_SPRING_CHAIN:
             {
                 const hkpStiffChainSchema* chain = reinterpret_cast<const hkpStiffChainSchema*>(com);
-                Object_ProcessEntries_00d893a0(&info, &temp, accums, chain, sr);
+                hkSolver_solveStiffSpringChain(&info, &temp, accums, chain, sr);
                 sr += chain->m_iConstraintCount;
                 com = hkAddByteOffsetConst(com, chain->m_sizeOfNext);
                 break;
@@ -3199,7 +3199,7 @@ case_1D_LINEAR_MOTOR:
         case SCHEMA_TYPE_BALL_SOCKET_CHAIN:
             {
                 const hkpBallChainSchema* chain = reinterpret_cast<const hkpBallChainSchema*>(com);
-                hkpSolverInfo_ProcessEntries_00d89690(&info, &temp, accums, chain, sr);
+                hkSolver_solveBallAndSocketChain(&info, &temp, accums, chain, sr);
                 sr += 3 * chain->m_iConstraintCount;
                 com = hkAddByteOffsetConst(com, chain->m_sizeOfNext);
                 break;

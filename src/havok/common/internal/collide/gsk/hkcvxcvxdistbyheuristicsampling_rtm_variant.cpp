@@ -157,7 +157,7 @@ extern "C" ::LocalM128(_mm_andnot_ps)(::LocalM128, ::LocalM128);
 
 extern "C" ::LocalM128(_mm_mul_ss)(::LocalM128, ::LocalM128);
 
-extern ::CvxDistVector4 DAT_01268370;
+extern ::CvxDistVector4 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 struct SamplingOutPair_e62740
 {
@@ -242,8 +242,8 @@ static void Object_UpdateFields_00e625c0(const Matrix* matrix, Shape* shape, Sha
 }
 
 // @fnv 0x00e62740
-// src: GUESS 0x00e62740 (confidence: low)
-void Object_CopyData_00e62740(Shape* shape, Shape* other, const Matrix* matrix, ::CvxDistVector4* outA, ::CvxDistVector4* outB,
+// src: XBOX_RETAIL_PDB 0x82b7f558
+void hkCvxCvxDistByHeuristicSampling(Shape* shape, Shape* other, const Matrix* matrix, ::CvxDistVector4* outA, ::CvxDistVector4* outB,
                                        SamplingOutPair_e62740* outPair)
 
 {
@@ -252,7 +252,7 @@ void Object_CopyData_00e62740(Shape* shape, Shape* other, const Matrix* matrix, 
 
     result.plane.w = -3.402820018375656e+38f;
 
-    const ::CvxDistVector4* axisPtr = &DAT_01268370;
+    const ::CvxDistVector4* axisPtr = &hkTransformIdentity;
 
     int count = 3;
 

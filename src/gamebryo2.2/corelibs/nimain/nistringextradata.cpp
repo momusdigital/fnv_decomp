@@ -8,25 +8,25 @@
 
 
 // @fnv 0x00a74200
-// src: GAMEBRYO_LIB 0x00a74200
-void NiStringExtraData::SaveBinary_00a74200(NiStream& stream)
+// src: XBOX_RETAIL_PDB 0x82c06838 (was GAMEBRYO_LIB)
+void NiStringExtraData::NiStringExtraData_SaveBinary(NiStream& stream)
 {
     NiExtraData::SaveBinary(stream);
     stream.SerializeString(m_kStringBuffer);
 }
 
-extern "C" void* DAT_011f4a38;
+extern "C" void* NiStringExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831060a4 (old: DAT_011f4a38)
 
-// Returns the address of the global DAT_011f4a38.
+// Returns the address of the global NiStringExtraData_ms_RTTI.
 // @fnv 0x00a74220
 // src: COMMUNITY 0x00a74220
 void* __cdecl NiStringExtraData_GetRTTI()
 {
-    return &DAT_011f4a38;
+    return &NiStringExtraData_ms_RTTI;
 }
 
 extern "C" int EmptyFS;
-extern "C" void* DAT_0109d39c;
+extern "C" void* NiStringExtraData_vftable; // src: EXE 0x0109d39c (old: DAT_0109d39c)
 // @fnv 0x00a74230
 // src: EXE 0x00a74230
 // pdb: NiStringExtraData::CreateObject | NiStringExtraData.obj | retail, upstream name already matches, high
@@ -36,8 +36,8 @@ void* __cdecl NiStringExtraData_CreateObject()
     void* p = BSFadeNode::operator new(0x10);
     if (p)
     {
-        static_cast<NiExtraData*>(p)->FUN_00a7b2e0();
-        *(void**)p = &DAT_0109d39c;
+        static_cast<NiExtraData*>(p)->NiExtraData_Constructor();
+        *(void**)p = &NiStringExtraData_vftable;
         static_cast<NiStringExtraData*>(p)->m_p = reinterpret_cast<char*>(EmptyFS);
         return p;
     }
@@ -65,7 +65,7 @@ void __fastcall NiStringExtraData_LoadBinary(NiStringExtraData* self, void*, NiS
 }
 }  // namespace fnv_00a74260
 
-extern "C" bool FUN_00a7b290();
+extern "C" bool NiExtraData_RegisterStreamables();
 struct VHack
 {
     virtual void v0();
@@ -83,7 +83,7 @@ struct VHack
 // pdb params: stream
 bool __fastcall NiStringExtraData_RegisterStreamables(NiStringExtraData* self, void*, NiStream& stream)
 {
-    if (!reinterpret_cast<bool (__thiscall*)(NiExtraData*, NiStream&)>(&FUN_00a7b290)(self, stream))
+    if (!reinterpret_cast<bool (__thiscall*)(NiExtraData*, NiStream&)>(&NiExtraData_RegisterStreamables)(self, stream))
         return false;
     ((VHack*)&stream)->v8(self->m_kStringBuffer);
     return true;
@@ -102,25 +102,25 @@ unsigned char __fastcall NiStringExtraData_Equals(NiStringExtraData* self, void*
     return self->m_p == pOther->m_p;
 }
 
-extern "C" void* DAT_0109d39c;
+extern "C" void* NiStringExtraData_vftable; // src: EXE 0x0109d39c (old: DAT_0109d39c)
 extern "C" void* DAT_0109b220;
 extern "C" __declspec(dllimport) void __stdcall FUN_00fdf1c4_import(void* apMemory);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 // Resets the vtable pointer, frees the data buffer if it is not the default, calls FUN_00a7b300, and optionally deallocates the object.
 // @fnv 0x00a742c0
 NiStringExtraData* __fastcall NiStringExtraData_Destroy(NiStringExtraData* self, void*, unsigned int acFlags)
 {
-    *reinterpret_cast<volatile int*>(self) = (int)&DAT_0109d39c;
+    *reinterpret_cast<volatile int*>(self) = (int)&NiStringExtraData_vftable;
     char* pData = *(char* volatile*)&self->m_p;
     if (pData != (char*)DAT_0109b220)
     {
         FUN_00fdf1c4_import(pData - 8);
     }
-    self->DestroyFields_00a7b300();
+    self->NiExtraData_Destructor();
     if (acFlags & 1)
     {
-        FUN_00aa1460(self, 0x10);
+        NiMemObject_OperatorDelete(self, 0x10);
     }
     return self;
 }
@@ -128,7 +128,7 @@ NiStringExtraData* __fastcall NiStringExtraData_Destroy(NiStringExtraData* self,
 namespace fnv_00a74300 {
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
 extern "C" char* DAT_0109b220;
-extern "C" void* DAT_0109d39c;
+extern "C" void* NiStringExtraData_vftable; // src: EXE 0x0109d39c (old: DAT_0109d39c)
 extern "C" void(__stdcall* DAT_00fdf1c0)(void*);
 extern "C" void(__stdcall* DAT_00fdf1c4)(void*);
 
@@ -140,8 +140,8 @@ void* __fastcall NiStringExtraData_CreateCopy(NiStringExtraData* self, void*, in
     NiStringExtraData* esi = (NiStringExtraData*)Object_DispatchCommandFour(0x10);
     if (esi != 0)
     {
-        esi->FUN_00a7b2e0();
-        *reinterpret_cast<void**>(esi) = (void*)&DAT_0109d39c;
+        esi->NiExtraData_Constructor();
+        *reinterpret_cast<void**>(esi) = (void*)&NiStringExtraData_vftable;
         esi->m_p = DAT_0109b220;
     }
     else
@@ -188,17 +188,17 @@ struct NiStrTable
 };
 
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(char* s);
-extern "C" char* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, char* pcValue);
+extern "C" char* __cdecl NiGetViewerString_11(const char* pcPrefix, char* pcValue);
 
-extern "C" void FUN_00a7b580();
+extern "C" void NiExtraData_GetViewerStrings();
 
 // @fnv 0x00a74380
 // pdb: NiStringExtraData::GetViewerStrings | NiStringExtraData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 void __fastcall NiStringExtraData_GetViewerStrings(NiStringExtraData* self, void*, NiStream& stream)
 {
-    reinterpret_cast<void (__thiscall*)(NiExtraData*, NiStream&)>(&FUN_00a7b580)(self, stream);
-    reinterpret_cast<NiStrTable&>(stream).Add(NiViewerStrings_NiGetViewerString_Title((char*)DAT_011f4a38));
+    reinterpret_cast<void (__thiscall*)(NiExtraData*, NiStream&)>(&NiExtraData_GetViewerStrings)(self, stream);
+    reinterpret_cast<NiStrTable&>(stream).Add(NiViewerStrings_NiGetViewerString_Title((char*)NiStringExtraData_ms_RTTI));
     char* s = self->m_p;
-    reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_00a7d5e0("m_kString", s));
+    reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_11("m_kString", s));
 }

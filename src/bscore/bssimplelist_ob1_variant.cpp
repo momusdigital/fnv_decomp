@@ -13,12 +13,13 @@ struct Node185
 {
     InventoryStackRecord* item;
     Node185* next;
-    void ProcessEntries_00ae83e0();
+    void BSSimpleList_RemoveAll_2();
 // @fnv 0x00ae83e0
+// src: GUESS 0x00ae83e0 (confidence: high)
 // pdb: BSSimpleList<BSContentPackage *>::~BSSimpleList<BSContentPackage *> | BSDLCSystemUtility_Xenon.obj | debug, call graph, low
     inline ~Node185()
     {
-        ProcessEntries_00ae83e0();
+        BSSimpleList_RemoveAll_2();
     }
     static inline void operator delete(void* pointer)
     {
@@ -26,7 +27,7 @@ struct Node185
     }
 };
 // src: GUESS 0x00ae83e0 (confidence: low)
-void Node185::ProcessEntries_00ae83e0()
+void Node185::BSSimpleList_RemoveAll_2()
 {
     while (next)
     {
@@ -38,11 +39,11 @@ void Node185::ProcessEntries_00ae83e0()
     item = 0;
 }
 
-struct Mem_00a0cbe0
+struct MemoryManager_View68 // src: XBOX_RETAIL_PDB 0x82219368 (old: Mem_00a0cbe0)
 {
     void Deallocate(void* apMem);
 };
-extern Mem_00a0cbe0 DAT_011f6238;
+extern MemoryManager_View68 DAT_011f6238;
 
 template <class T> struct List_00a0cbe0
 {
@@ -63,12 +64,12 @@ template <class T> struct List_00a0cbe0
         return m_pkNext == 0 && m_item == 0;
     }
     void RemoveAll();
-    void ProcessEntries_00a0cbe0(const T& item);
+    void BSSimpleList_Remove_2(const T& item);
 };
 
 // @fnv 0x00a0cbe0
-// src: GUESS 0x00a0cbe0 (confidence: low)
-template <class T> void List_00a0cbe0<T>::ProcessEntries_00a0cbe0(const T& item)
+// src: XBOX_RETAIL_PDB 0x822af2b8
+template <class T> void List_00a0cbe0<T>::BSSimpleList_Remove_2(const T& item)
 {
     if (!item || IsEmpty())
         return;

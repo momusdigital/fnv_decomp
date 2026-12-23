@@ -7,5 +7,5 @@
 #include "../../../include/PathingLocation.h"
 
 
-void __cdecl ProcessWithScopedRef(NavMeshPtr&, NavMesh*);
+void __cdecl NavMeshPtr_MakeNavMeshPtr_2(NavMeshPtr&, NavMesh*);
 #endif

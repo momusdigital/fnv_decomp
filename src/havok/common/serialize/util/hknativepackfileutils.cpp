@@ -8,21 +8,21 @@
 
 extern "C" void __cdecl ProcessElements(int, int, int);
 
-struct FUN_00dc0ed0_class
+struct hkNativeResource_View // src: XBOX_RETAIL_PDB 0x82abcea8 (confidence: medium) (old: FUN_00dc0ed0_class)
 {
     void ProcessElements_Thunk(int a, int b);
 };
 
 // @fnv 0x00dc0ed0
 // src: GUESS 0x00dc0ed0 (confidence: medium)
-void FUN_00dc0ed0_class::ProcessElements_Thunk(int aiFirst, int aiSecond)
+void hkNativeResource_View::ProcessElements_Thunk(int aiFirst, int aiSecond)
 {
     ProcessElements(*(int*)((char*)this + 8), aiSecond, aiFirst);
 }
 
 void __cdecl hkNativePackfileUtils_unload(void*, void*);
 
-struct FUN_00dc0ef0_class
+struct hkNativeResource_View2 // src: XBOX_RETAIL_PDB 0x82abcf70 (old: FUN_00dc0ef0_class)
 {
     void* m_00;
     void* m_04;
@@ -31,14 +31,14 @@ struct FUN_00dc0ef0_class
     int m_10;
     int m_14;
     int m_18;
-    void UpdateState_00dc0ef0();
+    void callDestructors();
 };
 
 // If m_14 is set, calls FUN_00dc0de0 on m_08 and m_0c, then clears m_14 and m_18.
 // @fnv 0x00dc0ef0
-// src: GUESS 0x00dc0ef0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82abcf70
 // pdb: `anonymous namespace'::hkNativeResource::callDestructors | hkNativePackfileUtils.obj | retail, vtable slot, high
-void FUN_00dc0ef0_class::UpdateState_00dc0ef0()
+void hkNativeResource_View2::callDestructors()
 {
     if (m_14)
     {
@@ -117,7 +117,7 @@ struct S_00dc0de0_Pair
     S_00dc0de0_Value* val;
 };
 
-struct S_00dc0de0_Map
+struct hkMapBase_View10 // src: XBOX_RETAIL_PDB 0x829853a8 (confidence: medium) (old: S_00dc0de0_Map)
 {
     S_00dc0de0_Pair* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -189,7 +189,7 @@ struct S_00dc0de0
 {
     int m_00;
     int unk04;
-    S_00dc0de0_Map m_map;
+    hkMapBase_View10 m_map;
     S_00dc0de0_Array m_ppData;
 };
 
@@ -201,7 +201,7 @@ struct S_00dc0de0
 void hkNativePackfileUtils_unload(S_00dc0de0* s)
 {
     s->m_00 = 0;
-    S_00dc0de0_Map& map = s->m_map;
+    hkMapBase_View10& map = s->m_map;
     for (int it = map.GetFirstIterator(); map.isValid(it); it = map.getNext(it))
     {
         S_00dc0de0_Value* pValue = map.getValue(it);
@@ -216,8 +216,8 @@ void hkNativePackfileUtils_unload(S_00dc0de0* s)
 extern char DAT_010d6ab4[];
 
 // @fnv 0x00dc0eb0
-// src: GUESS 0x00dc0eb0 (confidence: low)
-void* __cdecl Hknativepackfileutils_GetDAT010d6ab4()
+// src: XBOX_RETAIL_PDB 0x82abce98
+void* __cdecl hkNativeResource_getName()
 {
     return DAT_010d6ab4;
 }
@@ -369,12 +369,12 @@ void* __cdecl hkNativePackfileUtils_load(void* packfileData, void* dataSize, voi
 class BSAudio;
 namespace fnv_00dc0f20 {
 extern int DAT_010d6a94;
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 void __cdecl hkNativePackfileUtils_unload(void*, void*);
 
 
-struct FUN_00dc0f20_cls
+struct hkNativeResource_View3 // src: XBOX_RETAIL_PDB 0x82abcfc0 (old: FUN_00dc0f20_cls)
 {
     int m_vptr;
     int unk04;
@@ -390,7 +390,7 @@ struct FUN_00dc0f20_cls
 // @fnv 0x00dc0f20
 // src: XBOX_RETAIL_PDB 0x00dc0f20
 // pdb: `anonymous namespace'::hkNativeResource::~hkNativeResource | hkNativePackfileUtils.obj | retail, object-file gap fill, high
-void FUN_00dc0f20_cls::anonymous_namespace_hkNativeResource_dtor()
+void hkNativeResource_View3::anonymous_namespace_hkNativeResource_dtor()
 {
     m_vptr = (int)&DAT_010d6a94;
     if (m_14 != 0)
@@ -409,7 +409,7 @@ void FUN_00dc0f20_cls::anonymous_namespace_hkNativeResource_dtor()
     }
     m_08 = 0;
     m_10 = 0x80000000u;
-    *(volatile int*)&m_vptr = (int)&DAT_0102e388;
+    *(volatile int*)&m_vptr = (int)&hkBaseObject_vftable;
 }
 }  // namespace fnv_00dc0f20
 
@@ -421,7 +421,7 @@ struct StructureLayoutRules
     unsigned char m_bEmptyBaseClassOptimization;
 };
 
-extern StructureLayoutRules DAT_011b7b88;
+extern StructureLayoutRules hkStructureLayout_HostLayoutRules; // src: XBOX_RETAIL_PDB 0x8303c3a0 (old: DAT_011b7b88)
 
 void __cdecl hkString_memSet(void* p, int a, int b);
 void* __cdecl hkVersionUtil_getCurrentVersion();
@@ -487,7 +487,7 @@ int __cdecl hkNativePackfileUtils_validatePackfileHeader(const hkPackfileHeader*
         return 1;
     }
 
-    const StructureLayoutRules& hostRules = DAT_011b7b88;
+    const StructureLayoutRules& hostRules = hkStructureLayout_HostLayoutRules;
     if (packfileData->m_layoutRules != hostRules.m_ucBytesInPointer)
     {
         if (errOut)
@@ -500,13 +500,13 @@ int __cdecl hkNativePackfileUtils_validatePackfileHeader(const hkPackfileHeader*
             *errOut = "Trying to process a binary file with a different endian than this platform.";
         return 1;
     }
-    if (packfileData->m_layoutRules_2 != DAT_011b7b88.m_bReusePaddingOptimization)
+    if (packfileData->m_layoutRules_2 != hkStructureLayout_HostLayoutRules.m_bReusePaddingOptimization)
     {
         if (errOut)
             *errOut = "Trying to process a binary file with a different padding optimization than this platform.";
         return 1;
     }
-    if (packfileData->m_layoutRules_3 != DAT_011b7b88.m_bEmptyBaseClassOptimization)
+    if (packfileData->m_layoutRules_3 != hkStructureLayout_HostLayoutRules.m_bEmptyBaseClassOptimization)
     {
         if (errOut)
             *errOut =
@@ -805,19 +805,20 @@ extern "C" int __cdecl hkPackfile_ComputeNativeStorageSize(void* packfileData, v
 
 namespace fnv_00dc0f80 {
 hkMemoryRouter* hkMemoryRouter_getInstance();
-struct FUN_00dc0f80
+struct hkNativeResource // src: XBOX_RETAIL_PDB 0x82abcfc0 (old: FUN_00dc0f80)
 {
     unsigned short allocationSize;
-    FUN_00dc0f80();
-    virtual ~FUN_00dc0f80();
+    hkNativeResource();
+    virtual ~hkNativeResource();
     void operator delete(void* ptr)
     {
         hkMemoryRouter* manager = hkMemoryRouter_getInstance();
-        reinterpret_cast<hkMemoryAllocator*>(manager->m_heap)->blockFree(ptr, static_cast<FUN_00dc0f80*>(ptr)->allocationSize);
+        reinterpret_cast<hkMemoryAllocator*>(manager->m_heap)->blockFree(ptr, static_cast<hkNativeResource*>(ptr)->allocationSize);
     }
 };
 // @fnv 0x00dc0f80
+// src: XBOX_RETAIL_PDB 0x82abd058
 // pdb: `anonymous namespace'::hkNativeResource::`scalar deleting destructor' | hkNativePackfileUtils.obj | retail, vtable slot, high
-FUN_00dc0f80::FUN_00dc0f80()
+hkNativeResource::hkNativeResource()
 {}
 }  // namespace fnv_00dc0f80

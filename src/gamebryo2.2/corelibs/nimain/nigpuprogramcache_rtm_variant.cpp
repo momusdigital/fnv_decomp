@@ -11,7 +11,7 @@
 
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp
-extern void* DAT_11ac230;
+extern void* NiFile_ms_pfnDirExistsFunc; // src: XBOX_RETAIL_PDB 0x83034a3c (old: DAT_11ac230)
 void __cdecl NiFile_DirectoryExists();
 struct S_00a8d8b0
 {
@@ -22,23 +22,23 @@ struct S_00a8d8b0
 void __cdecl AdvancePosition(S_00a8d8b0* apState, void* b, unsigned int c);
 void _NiFreeAlias(void*);
 extern MemoryManager g_memoryManager;
-extern int DAT_01101378;
-extern int DAT_01101388;
+extern int NiTFixedStringMapBase_vftable_3; // src: EXE 0x01101378 (old: DAT_01101378)
+extern int NiTFixedStringMap_vftable_3; // src: EXE 0x01101388 (old: DAT_01101388)
 struct SomeClass
 {
-    void* FUN_00ee90b0(unsigned int);
+    void* NiTFixedStringMap_ScalarDeletingDestructor_3(unsigned int);
 };
-void __cdecl FUN_00ee9a60();
+void __cdecl NiGPUProgramCache_Destructor();
 void __cdecl operator delete(void*, unsigned int);
 void* __cdecl NiStandardAllocator::operator new(unsigned int n)
 {
     return g_memoryManager.Game_DoHeapAlloc(n);
 }
-struct FUN_00aa2200
+struct NiInitOptions // src: XBOX_RETAIL_PDB 0x82870950 (old: FUN_00aa2200)
 {
     NiStandardAllocator* object;
     unsigned char initialized;
-    FUN_00aa2200();
+    NiInitOptions();
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -75,7 +75,7 @@ bool __cdecl NiPath_GetCurrentWorkingDirectory(char*, unsigned int) throw();
 int __cdecl BuildAbsolutePath(char*, unsigned int, const char*, const char*) throw();
 // helpers of the game (declared only)
 void __cdecl BuildAbsolutePath(char* buffer, unsigned int size, char* a, char* b);
-char* __cdecl FUN_00a5b690(char* str);
+char* __cdecl NiGlobalStringTable_AddString(char* str);
 class FUN_00ee8fe0_cls
 {
   public:
@@ -85,7 +85,7 @@ class FUN_00ee8fe0_cls
 
     void RemoveAt(unsigned int idx);
 };
-extern void* DAT_11ac230;
+extern void* NiFile_ms_pfnDirExistsFunc; // src: XBOX_RETAIL_PDB 0x83034a3c (old: DAT_11ac230)
 void __cdecl NiFile_DirectoryExists();
 void __cdecl AdvancePosition(S_00a8d8b0* a, void* b, unsigned int c);
 bool __stdcall NiGPUProgramCache_LoadStringA(S_00a8d8b0* self, unsigned int pBuffer, unsigned int a3);
@@ -96,7 +96,7 @@ struct S_00ee97e0_Stream
     int unk08;
     unsigned int(__cdecl* fn)(S_00ee97e0_Stream*, void*, unsigned int, unsigned int*, unsigned int);
 };
-struct S_00ee97e0_Elem
+struct NiD3DShader_View // src: XBOX_DEBUG_PDB 0x82f76698 (old: S_00ee97e0_Elem)
 {
     int* GetFilename_00a62660();
     int* NiMaterialResource_GetSemantic();
@@ -113,7 +113,7 @@ struct S_00ee97e0_Obj
     int unk00;
     int unk04;
     int unk08;
-    S_00ee97e0_Elem** unk0c;
+    NiD3DShader_View** unk0c;
     int unk10;
     unsigned int unk14;
 };
@@ -134,7 +134,7 @@ struct RecordPair
 };
 extern "C" MemoryManager DAT_011f6238;
 RecordPair* __cdecl CreateRecordPair();
-char* __cdecl FUN_00a5b690(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 struct ItemWithDtor
 {
     void* m_pkNext;
@@ -150,7 +150,7 @@ struct ItemWithDtor
     }
 };
 void __stdcall ClearAndDeleteItem(ItemWithDtor* pkItem);
-extern long DAT_011f4400;
+extern long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 extern char* DAT_0109b220;
 void __cdecl FreeTable(void* p);
 void __cdecl FreeBlock(void* p);
@@ -167,7 +167,7 @@ class SpawnedRoot
   public:
     virtual ~SpawnedRoot() throw()
     {
-        InterlockedDecrement(&DAT_011f4400);
+        InterlockedDecrement(&NiRefObject_ms_uiObjects);
     }
 };
 class SpawnedBase
@@ -266,12 +266,12 @@ inline void S_00ee9230_WriteBinary(S_00ee9230_Stream* pkStream, const void* pvBu
     pkStream->m_uiPos += pkStream->m_pfnWrite(pkStream, pvBuffer, uiBytes, &uiComponentSize, 1);
 }
 bool __stdcall NiGPUProgramCache_SaveString(S_00ee9230_Stream* pkStream, const char* pcString);
-extern bool DAT_011c2fdd;
+extern bool NiGPUProgramCache_ms_bOverwriteDeprecatedCacheFiles; // src: XBOX_RETAIL_PDB 0x83044e74 (confidence: medium) (old: DAT_011c2fdd)
 bool __cdecl NiFile_DirectoryExists(const char* pcName);
 bool __cdecl NiFile_CreateDirectoryRecursive(const char* pcFullPath);
-NiFile* __cdecl FUN_00aa1a20(const char* pcName, int eMode, unsigned int uiSize);
+NiFile* __cdecl NiFile_GetFile(const char* pcName, int eMode, unsigned int uiSize);
 void __cdecl AdvancePosition(NiFile* pkFile, char* pcBuffer, unsigned int uiLen);
-int __cdecl FUN_00aa1360(const char* s1, const char* s2);
+int __cdecl NiStricmp_2(const char* s1, const char* s2);
 void __cdecl InvokeAndAccumulate(NiFile* pkFile, bool* pbValue);
 void __cdecl NiStreamLoadBinary_00a575b0(NiFile* pkFile, unsigned int* puiValue);
 extern "C" size_t strlen(const char*);

@@ -27,12 +27,12 @@ void __stdcall hkpMousePickingViewer_getConsumableCommands(void** pOut, void** p
     *pCount = (void*)3;
 }
 
-struct FUN_00d66c10_class
+struct hkpMousePickingViewer_View2 // src: XBOX_RETAIL_PDB 0x82a57b10 (old: FUN_00d66c10_class)
 {
     void RemoveAmbientLight();
 };
 
-struct FUN_00d66cb0_class
+struct hkpMousePickingViewer_View4 // src: XBOX_RETAIL_PDB 0x82a57c40 (old: FUN_00d66cb0_class)
 {
     int m0;
     int m4;
@@ -42,15 +42,15 @@ struct FUN_00d66cb0_class
 
 // @fnv 0x00d66cb0
 // src: HAVOK_LIB 0x00d66cb0
-void FUN_00d66cb0_class::hkpMousePickingViewer_worldRemovedCallback(int aiValue)
+void hkpMousePickingViewer_View4::hkpMousePickingViewer_worldRemovedCallback(int aiValue)
 {
     if (aiValue == *(int*)((char*)this + 8))
-        ((FUN_00d66c10_class*)((char*)this - 0x20))->RemoveAmbientLight();
+        ((hkpMousePickingViewer_View2*)((char*)this - 0x20))->RemoveAmbientLight();
 }
 
-extern int DAT_010d1cb4;
-extern int DAT_010d1cc4;
-extern int DAT_010d1ce4;
+extern int hkpMousePickingViewer_vftable_20; // src: EXE 0x010d1cb4 (old: DAT_010d1cb4)
+extern int hkpMousePickingViewer_vftable_8; // src: EXE 0x010d1cc4 (old: DAT_010d1cc4)
+extern int hkpMousePickingViewer_vftable; // src: EXE 0x010d1ce4 (old: DAT_010d1ce4)
 // The approved base header does not yet declare its context constructor.
 extern "C" void ConstructWorldViewerBase();
 typedef void (__thiscall* WorldViewerBaseConstructor)(hkpWorldViewerBase*, const void*);
@@ -76,14 +76,14 @@ hkpMousePickingViewer* hkpMousePickingViewer::Initialize(int contexts)
     m_fMaxRelativeForce = 1000.0f;
     m_iValueAtOffset0C = 0;
     unk20 = 0;
-    *(int*)this = (int)&DAT_010d1ce4;
-    *(int*)((char*)this + 8) = (int)&DAT_010d1cc4;
-    *(int*)((char*)this + 0x20) = (int)&DAT_010d1cb4;
+    *(int*)this = (int)&hkpMousePickingViewer_vftable;
+    *(int*)((char*)this + 8) = (int)&hkpMousePickingViewer_vftable_8;
+    *(int*)((char*)this + 0x20) = (int)&hkpMousePickingViewer_vftable_20;
     return this;
 }
 }
 
-extern int DAT_01269cd0;
+extern int hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
 extern int hkpMousePickingViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01268ff8 (old: DAT_01268ff8)
 void __cdecl hkpMousePickingViewer_create();
 // @fnv 0x00d66c90
@@ -91,15 +91,15 @@ void __cdecl hkpMousePickingViewer_create();
 // pdb: hkpMousePickingViewer::registerViewer | hkpMousePickingViewer.obj | retail, string-set bridge, high
 void* __cdecl hkpMousePickingViewer_registerViewer()
 {
-    hkpMousePickingViewer_m_tag = (int)((hkProcessFactory*)DAT_01269cd0)->RegisterProcess("Mouse Picking", (void*)hkpMousePickingViewer_create);
+    hkpMousePickingViewer_m_tag = (int)((hkProcessFactory*)hkSingleton_s_instance_12)->RegisterProcess("Mouse Picking", (void*)hkpMousePickingViewer_create);
     return (void*)hkpMousePickingViewer_m_tag;
 }
 
 extern int hkpMousePickingViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01268ff8 (old: DAT_01268ff8)
 
 // @fnv 0x00d66ed0
-// src: GUESS 0x00d66ed0 (confidence: low)
-int __cdecl Hkpmousepickingviewer_GetDAT01268ff8()
+// src: XBOX_RETAIL_PDB 0x82a57ee8
+int __cdecl hkpMousePickingViewer_getProcessTag()
 {
     return hkpMousePickingViewer_m_tag;
 }
@@ -201,7 +201,7 @@ struct Stream
 {
     void readQuadVector4(void* v);
     int hkIArchive_readArrayGeneric(void* array, int elemsize, int arraySize);
-    char* GetStreamResult(char* buf);
+    char* hkIArchive_isOk(char* buf);
 };
 
 struct Base2
@@ -254,7 +254,7 @@ void Base2::hkpMousePickingViewer_consumeCommand(unsigned char command)
         return;
     case 0xb1: {
         stream->readQuadVector4(&u.b1_vec);
-        if (stream->GetStreamResult(&buf.b1)[0])
+        if (stream->hkIArchive_isOk(&buf.b1)[0])
         {
             getDerived()->DispatchToChild(&u.b1_vec);
         }
@@ -263,7 +263,7 @@ void Base2::hkpMousePickingViewer_consumeCommand(unsigned char command)
     case 0xb0: {
         stream->readQuadVector4(&u.b0.vec);
         stream->hkIArchive_readArrayGeneric(&u.b0.pair0, 8, 1);
-        if (stream->GetStreamResult(&buf.b2)[0])
+        if (stream->hkIArchive_isOk(&buf.b2)[0])
         {
             getDerived()->hkpMousePickingViewer_pickObject(&buf.b3, u.b0.pair0, u.b0.pair1, &u.b0.vec);
         }
@@ -276,17 +276,18 @@ void Base2::hkpMousePickingViewer_consumeCommand(unsigned char command)
 
 namespace fnv_00d66f00 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00d66f00_CpuObject
+struct hkpMousePickingViewer_View // src: XBOX_RETAIL_PDB 0x82a57c58 (old: FnvCpu_FUN_00d66f00_CpuObject)
 {
     unsigned int unk00;
     unsigned short size;
     void FUN_00d66cd0();
-    FnvCpu_FUN_00d66f00_CpuObject* FUN_00d66f00(unsigned int flags);
+    hkpMousePickingViewer_View* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00d66cd0, then if flags bit 0 is set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
 // @fnv 0x00d66f00
+// src: XBOX_RETAIL_PDB 0x82a57f08
 // pdb: hkpMousePickingViewer::`scalar deleting destructor' | hkpMousePickingViewer.obj | retail, vtable slot, high
-FnvCpu_FUN_00d66f00_CpuObject* FnvCpu_FUN_00d66f00_CpuObject::FUN_00d66f00(unsigned int flags)
+hkpMousePickingViewer_View* hkpMousePickingViewer_View::ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00d66cd0();
     if (flags & 1)
@@ -301,7 +302,7 @@ FnvCpu_FUN_00d66f00_CpuObject* FnvCpu_FUN_00d66f00_CpuObject::FUN_00d66f00(unsig
 extern "C" void hkpWorld_removeAction();
 typedef void (__thiscall* WorldActionRemover)(hkpWorld*, hkpUnaryAction*);
 
-class FUN_00d66c10_cls
+class hkpMousePickingViewer_View3 // src: XBOX_RETAIL_PDB 0x82a57b10 (old: FUN_00d66c10_cls)
 {
   public:
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
@@ -314,14 +315,14 @@ class FUN_00d66c10_cls
 // @fnv 0x00d66c10
 // src: HAVOK_LIB 0x00d66c10
 // pdb: hkpMousePickingViewer::releaseObject | hkpMousePickingViewer.obj | retail, upstream name already matches, high
-void FUN_00d66c10_cls::hkpMousePickingViewer_releaseObject()
+void hkpMousePickingViewer_View3::hkpMousePickingViewer_releaseObject()
 {
     if (m_pEntity)
     {
         if (m_pEntity->m_world)
         {
             reinterpret_cast<WorldActionRemover>(&hkpWorld_removeAction)(m_pOwningWorld, m_pEntity);
-            m_pEntity->m_entity->activate_00c9c1d0();
+            m_pEntity->m_entity->hkpEntity_activate();
             m_pEntity->removeReference();
         }
         else

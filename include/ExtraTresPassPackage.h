@@ -11,7 +11,7 @@ public:
     ExtraTresPassPackage(TrespassPackage* pack);
     virtual ~ExtraTresPassPackage();
 
-    void FUN_00432900();
+    void ExtraTresPassPackage_Destructor();
     void* FUN_0042c890(unsigned int flags);
 
     union

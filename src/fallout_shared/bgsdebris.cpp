@@ -255,7 +255,7 @@ bool __fastcall InsertDebrisIfValid(char* self, DArg aDebrisArg)
     return true;
 }
 
-struct FUN_004fa670_shell : public DebrisModelEntry
+struct BGSDebrisData_View2 : public DebrisModelEntry // src: XBOX_RETAIL_PDB 0x82323ee8 (old: FUN_004fa670_shell)
 {
     void BGSDebrisData_SetFileName(char*);
 };
@@ -275,7 +275,7 @@ class TaskQueueInterface
 // pdb: BGSDebrisData::SetFileName | BGSDebris.obj | retail, upstream name already matches, high
 // pdb params: apFileName
 // pdb locals: iFilenameLen
-void FUN_004fa670_shell::BGSDebrisData_SetFileName(char* apFileName)
+void BGSDebrisData_View2::BGSDebrisData_SetFileName(char* apFileName)
 {
     if (*(char**)((char*)this + 4))
     {
@@ -299,13 +299,13 @@ BGSDebris::BGSDebris()
     TESForm::ClearData();
 }
 
-struct FUN_004fa950_shell
+struct BGSDebrisData_View3 // src: XBOX_DEBUG_PDB 0x8264ee10 (old: FUN_004fa950_shell)
 {
     int __thiscall IsFlagSet();
 };
 
 // @fnv 0x004fa950
-int __thiscall FUN_004fa950_shell::IsFlagSet()
+int __thiscall BGSDebrisData_View3::IsFlagSet()
 {
     return (*reinterpret_cast<signed char*>(this + 1) & 1);
 }
@@ -359,7 +359,7 @@ extern const float DAT_010249d8;
 extern const float DAT_01017b78;
 extern const double DAT_01020758;
 extern NiPoint3 DAT_011f426c;
-float __cdecl FUN_00476b70(float, float);
+float __cdecl RandomFloat_2(float, float);
 
 void __cdecl BSTempEffectParticle_Spawn(void* apCell, float afLifetime, void* apParticleFilename, NiPoint3 aVector, NiPoint3 aPosition, float afScale, int aiFlags, int apFollowObject);
 // @fnv 0x004fa6f0
@@ -383,9 +383,9 @@ void BGSDebris::SpawnDebris(void* apCell, NiPoint3* arLocation, unsigned int aiN
             for (unsigned int j3 = 0; j3 < n; j3++)
             {
                 NiPoint3 v4;
-                v4.x = FUN_00476b70(DAT_01012054, 1.0f);
-                v4.y = FUN_00476b70(DAT_01012054, 1.0f);
-                v4.z = FUN_00476b70(DAT_01012054, 1.0f);
+                v4.x = RandomFloat_2(DAT_01012054, 1.0f);
+                v4.y = RandomFloat_2(DAT_01012054, 1.0f);
+                v4.z = RandomFloat_2(DAT_01012054, 1.0f);
                 v4.Normalize();
                 if (d9->IsFlagSet())
                 {

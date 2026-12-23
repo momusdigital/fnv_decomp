@@ -56,7 +56,7 @@ public:
     virtual hkBool castRay(const hkVector4& fromWS, const hkVector4& toWS,
                            float& hitFractionOut, hkVector4& normalWSOut);
 
-    void* FUN_00c7de30(unsigned int);
+    void* bhkRagdollController_ScalarDeletingDestructor(unsigned int);
     void bhkRagdollController_SetLookIKActive(unsigned char enabled);
     void bhkRagdollController_DoRagdollAnim(float);
     void bhkRagdollController_DoRagdollAnim(int);

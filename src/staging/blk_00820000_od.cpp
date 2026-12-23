@@ -92,13 +92,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -106,16 +106,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -125,13 +125,13 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 #include "../../include/TESSound.h"
 #include "../../include/NiTPointerMap.h"
@@ -197,18 +197,18 @@ bool ActiveEffect::IsFlag200Set()
     return (iFlags & 0x200) != 0;
 }
 
-struct FUN_00827200_class
+struct hkQuaternion_View2 // src: XBOX_RETAIL_PDB 0x829b6020 (old: FUN_00827200_class)
 {
     void __thiscall _ref_006815c0();
     void __thiscall FUN_00cb26e0(int);
-    FUN_00827200_class* __thiscall hkQuaternion_hkQuaternion(int a);
+    hkQuaternion_View2* __thiscall hkQuaternion_hkQuaternion(int a);
 };
 // Calls _ref_006815c0, then FUN_00cb26e0 with a, and returns this.
 // @fnv 0x00827200
 // src: XBOX_PDB 0x00827200
 // pdb: hkQuaternion::hkQuaternion | hkaTwoJointsIkSolver.obj | retail, upstream name already matches, high
 // pdb params: r
-FUN_00827200_class* __thiscall FUN_00827200_class::hkQuaternion_hkQuaternion(int a)
+hkQuaternion_View2* __thiscall hkQuaternion_View2::hkQuaternion_hkQuaternion(int a)
 {
     _ref_006815c0();
     FUN_00cb26e0(a);
@@ -247,7 +247,7 @@ unsigned int __thiscall TESSound::GetPriority_0082d720()
     return data.unk18 & 0xff;
 }
 
-extern int DAT_0107ca44;
+extern int NiTPointerMap_vftable_10; // src: EXE 0x0107ca44 (old: DAT_0107ca44)
 void __cdecl InitArray(int);
 struct FUN_0082ee80_class
 {
@@ -255,18 +255,18 @@ struct FUN_0082ee80_class
     void InitArray(int);
     FUN_0082ee80_class* InitializeWithGlobal(int a);
 };
-// Calls InitArray with the argument, stores the address of DAT_0107ca44 in m_p, and returns this.
+// Calls InitArray with the argument, stores the address of NiTPointerMap_vftable_10 in m_p, and returns this.
 // @fnv 0x0082ee80
 // pdb: NiTPointerMap<unsigned int,BSSoundHandle *>::NiTPointerMap<unsigned int,BSSoundHandle *> | FalloutAudio.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
 FUN_0082ee80_class* FUN_0082ee80_class::InitializeWithGlobal(int a)
 {
     InitArray(a);
-    m_p = &DAT_0107ca44;
+    m_p = &NiTPointerMap_vftable_10;
     return this;
 }
 
-extern "C" void* DAT_0107cb6c;
+extern "C" void* CAsyncStream_vftable; // src: EXE 0x0107cb6c (old: DAT_0107cb6c)
 
 struct FUN_0082f140_class
 {
@@ -277,7 +277,7 @@ struct FUN_0082f140_class
 // src: GUESS 0x0082f140 (confidence: low)
 void __thiscall FUN_0082f140_class::SetVirtualTable_0082f140()
 {
-    *reinterpret_cast<void**>(this) = &DAT_0107cb6c;
+    *reinterpret_cast<void**>(this) = &CAsyncStream_vftable;
 }
 
 void __fastcall NiCriticalSection_Lock(void*);
@@ -302,7 +302,7 @@ void CBSAStream::Unlock_0082f1d0()
 }
 
 namespace fnv_0082f240 {
-extern int DAT_0107cb6c;
+extern int CAsyncStream_vftable; // src: EXE 0x0107cb6c (old: DAT_0107cb6c)
 
 struct FUN_0082f240_class
 {
@@ -313,7 +313,7 @@ struct FUN_0082f240_class
 // @fnv 0x0082f240
 FUN_0082f240_class::FUN_0082f240_class()
 {
-    vtbl = &DAT_0107cb6c;
+    vtbl = &CAsyncStream_vftable;
 }
 }  // namespace fnv_0082f240
 
@@ -322,13 +322,13 @@ void __fastcall NiCriticalSection_Lock(void*);
 struct FUN_0082f520Class
 {
     void* p;
-    void* __thiscall ProcessAndReturnValue_0082f520(void* v);
+    void* __thiscall CAutoLock_Constructor(void* v);
 };
 
 // Stores v into p, calls FUN_0082f1b0 on p, and returns this.
 // @fnv 0x0082f520
-// src: GUESS 0x0082f520 (confidence: low)
-void* __thiscall FUN_0082f520Class::ProcessAndReturnValue_0082f520(void* pValue)
+// src: GUESS 0x0082f520 (confidence: medium)
+void* __thiscall FUN_0082f520Class::CAutoLock_Constructor(void* pValue)
 {
     p = pValue;
     NiCriticalSection_Lock(p);
@@ -369,28 +369,28 @@ void FUN_00831f40_Class::ReceiveConnection_Thunk(int aiArg1, int aiArg2)
     ReceiveConnection((int)this + 0x104, aiArg1, aiArg2);
 }
 
-struct FUN_008321c0_Class
+struct FalloutRadio_FORadioStation // src: XBOX_DEBUG_PDB 0x82b572d8 (old: FUN_008321c0_Class)
 {
     int m_kPointA;
     int m_kPointB;
     int m_iThirdValue;
     int m_iFourthElementInteger;
-    void FUN_00836030();
-    void ForwardCall_008321c0();
+    void FalloutRadio_StationState_Destructor();
+    void FalloutRadio_FORadioStation_Destructor();
 };
 // @fnv 0x008321c0
-// src: GUESS 0x008321c0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82b572d8
 // pdb: FalloutRadio::FORadioStation::~FORadioStation | FalloutRadio.obj | debug, object-file gap fill, medium
-void FUN_008321c0_Class::ForwardCall_008321c0()
+void FalloutRadio_FORadioStation::FalloutRadio_FORadioStation_Destructor()
 {
-    ((FUN_008321c0_Class*)((char*)this + 4))->FUN_00836030();
+    ((FalloutRadio_FORadioStation*)((char*)this + 4))->FalloutRadio_StationState_Destructor();
 }
 
-struct FUN_00836240
+struct FalloutRadio_StationState_View5 // src: XBOX_RETAIL_PDB 0x825e59e0 (old: FUN_00836240)
 {
     void LoadGame(BGSLoadFormBuffer*);
 };
-struct FUN_00836630
+struct FalloutRadio_FORadioStation_View6 // src: XBOX_DEBUG_PDB 0x82b5c540 (old: FUN_00836630)
 {
     void FalloutRadio_FORadioStation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
@@ -398,10 +398,10 @@ struct FUN_00836630
 // src: XBOX_DEBUG_PDB 0x00836630
 // pdb: FalloutRadio::FORadioStation::LoadGame | FalloutRadio.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
-void FUN_00836630::FalloutRadio_FORadioStation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void FalloutRadio_FORadioStation_View6::FalloutRadio_FORadioStation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->ReadFormIdentifier(this);
-    reinterpret_cast<FUN_00836240*>(reinterpret_cast<char*>(this) + 4)->LoadGame(apLoadGameBuffer);
+    reinterpret_cast<FalloutRadio_StationState_View5*>(reinterpret_cast<char*>(this) + 4)->LoadGame(apLoadGameBuffer);
 }
 
 extern int DAT_011a1888[];
@@ -428,17 +428,17 @@ void __cdecl SetGlobalPointerAtOffset(int aiOffset, const char* apValue)
 }  // namespace fnv_008374e0
 
 extern "C" void __cdecl ImpactMixer_InitFootsteps();
-extern unsigned char DAT_011dd85c;
+extern unsigned char ImpactMixer_bFootStepInitialized; // src: XBOX_RETAIL_PDB 0x83076a94 (old: DAT_011dd85c)
 
 // @fnv 0x00837500
 // src: COMMUNITY 0x00837500
 void ResetFootstepSounds()
 {
-    DAT_011dd85c = 0;
+    ImpactMixer_bFootStepInitialized = 0;
     ImpactMixer_InitFootsteps();
 }
 
-extern "C" void* DAT_0107d9c4;
+extern "C" void* NiTPointerMap_vftable_11; // src: EXE 0x0107d9c4 (old: DAT_0107d9c4)
 
 struct FUN_0083b5e0_class
 {
@@ -447,7 +447,7 @@ struct FUN_0083b5e0_class
     void* NiTPointerMap_int_unsigned_int_NiTPointerMap(int a);
 };
 
-// Calls InitBuffer with the argument, sets m_ptr to DAT_0107d9c4, and returns this.
+// Calls InitBuffer with the argument, sets m_ptr to NiTPointerMap_vftable_11, and returns this.
 // @fnv 0x0083b5e0
 // src: EXE 0x0083b5e0
 // pdb: NiTPointerMap<int,unsigned int>::NiTPointerMap<int,unsigned int> | ImpactMixer.obj | debug, object-file run extension, low
@@ -455,7 +455,7 @@ struct FUN_0083b5e0_class
 void* FUN_0083b5e0_class::NiTPointerMap_int_unsigned_int_NiTPointerMap(int a)
 {
     InitBuffer(a);
-    m_ptr = &DAT_0107d9c4;
+    m_ptr = &NiTPointerMap_vftable_11;
     return this;
 }
 
@@ -463,14 +463,14 @@ struct S7010
 {
     unsigned int Length();
 };
-struct FUN_0083dea0_class
+struct TESTopic_View23 // src: XBOX_DEBUG_PDB 0x82b66a08 (old: FUN_0083dea0_class)
 {
     unsigned int TESTopic_HasDummyPrompt();
 };
 // @fnv 0x0083dea0
 // src: XBOX_PDB 0x0083dea0
 // pdb: TESTopic::HasDummyPrompt | MenuTopic.obj | debug, upstream name already matches, high
-unsigned int FUN_0083dea0_class::TESTopic_HasDummyPrompt()
+unsigned int TESTopic_View23::TESTopic_HasDummyPrompt()
 {
     return 0 < ((S7010*)((char*)this + 0x34))->Length();
 }
@@ -480,7 +480,7 @@ struct S7010
 {
     unsigned int Length();
 };
-struct FUN_0083e0a0_Class
+struct AngleSinCosArc_View // src: XBOX_RETAIL_PDB 0x82238fd0 (old: FUN_0083e0a0_Class)
 {
     unsigned int GetLength();
 };
@@ -488,7 +488,7 @@ struct FUN_0083e0a0_Class
 // pdb: AngleSinCosArc::GetLength | NavMeshPOVSearch.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: afRadius
 // pdb locals: fdeltaAngle, deltaAngle
-unsigned int FUN_0083e0a0_Class::GetLength()
+unsigned int AngleSinCosArc_View::GetLength()
 {
     return ((S7010*)((char*)this + 0x18))->Length();
 }
@@ -497,15 +497,15 @@ unsigned int FUN_0083e0a0_Class::GetLength()
 extern "C" void* __cdecl _NiFreeAlias(void*);
 extern void* DAT_0107ca64;
 
-struct FUN_0082efb0
+struct NiTMapBase_View186 // src: XBOX_DEBUG_PDB 0x82b53330 (old: FUN_0082efb0)
 {
-    void SetVtableAndProcessState_0082efb0();
+    void NiTMapBase_Destructor_25();
 };
 
 // Sets the vtable pointer, clears the pointer map, and frees the pointer stored at offset 8.
 // @fnv 0x0082efb0
-// src: GUESS 0x0082efb0 (confidence: low)
-void FUN_0082efb0::SetVtableAndProcessState_0082efb0()
+// src: XBOX_DEBUG_PDB 0x82b53330
+void NiTMapBase_View186::NiTMapBase_Destructor_25()
 {
     *(void**)((char*)this + 0) = (void*)&DAT_0107ca64;
     ((NiTPointerMap<int, int>*)this)->RemoveAll();
@@ -516,14 +516,14 @@ namespace fnv_0083b710 {
 extern "C" void __cdecl _NiFreeAlias(void*);
 extern void* DAT_0107d9e4;
 
-struct FUN_0083b710_cls : public NiTPointerMap<int, int>
+struct NiTMapBase_View188 : public NiTPointerMap<int, int> // src: XBOX_DEBUG_PDB 0x82b63348 (old: FUN_0083b710_cls)
 {
-    void SetVtableAndProcessState_0083b710();
+    void NiTMapBase_Destructor_26();
 };
 
 // @fnv 0x0083b710
-// src: GUESS 0x0083b710 (confidence: low)
-void FUN_0083b710_cls::SetVtableAndProcessState_0083b710()
+// src: XBOX_DEBUG_PDB 0x82b63348
+void NiTMapBase_View188::NiTMapBase_Destructor_26()
 {
     *reinterpret_cast<void**>(this) = &DAT_0107d9e4;
     RemoveAll();
@@ -531,28 +531,30 @@ void FUN_0083b710_cls::SetVtableAndProcessState_0083b710()
 }
 }  // namespace fnv_0083b710
 
-struct FUN_00438690
+struct BSSimpleArray_View13 // src: XBOX_DEBUG_PDB 0x824f3b68 (old: FUN_00438690)
 {
-    ~FUN_00438690();
+    ~BSSimpleArray_View13();
 };
-struct FUN_00822630
+struct BSSimpleArray_View406 // src: XBOX_DEBUG_PDB 0x82b40568 (old: FUN_00822630)
 {
-    ~FUN_00822630();
+    ~BSSimpleArray_View406();
 };
-struct FUN_008224b0_Class
+struct BSWeightedRandom_View // src: XBOX_RETAIL_PDB 0x825d5a28 (old: FUN_008224b0_Class)
 {
-    FUN_00822630 a;
+    BSSimpleArray_View406 a;
     int pad[3];
-    FUN_00438690 b;
-    ~FUN_008224b0_Class();
+    BSSimpleArray_View13 b;
+    ~BSWeightedRandom_View();
 };
 // @fnv 0x008224b0
-FUN_008224b0_Class::~FUN_008224b0_Class()
+// src: XBOX_RETAIL_PDB 0x825d5a28
+BSWeightedRandom_View::~BSWeightedRandom_View()
 {}
 
 // Runs the destructor and, if flags has bit 0 set, frees the object; returns the pointer.
 // @fnv 0x008228f0
-GO* __thiscall GO::FUN_008228f0(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x824d0340 (confidence: medium)
+GO* __thiscall GO::NiPointer_ScalarDeletingDestructor(unsigned int flags)
 {
     GO::~GO();
     if (flags & 1)
@@ -597,9 +599,9 @@ void* __thiscall FUN_00831f80_class::FUN_00831f80(unsigned int flags)
     return this;
 }
 
-extern int DAT_0107cd54;
-extern int DAT_0107cd6c;
-extern int DAT_0107cdac;
+extern int CBSAReader_vftable_10; // src: EXE 0x0107cd54 (old: DAT_0107cd54)
+extern int CBSAReader_vftable_c; // src: EXE 0x0107cd6c (old: DAT_0107cd6c)
+extern int CBSAReader_vftable; // src: EXE 0x0107cdac (old: DAT_0107cdac)
 extern "C" void __fastcall FUN_009fdc10(void*);
 struct FUN_00831fb0_class
 {
@@ -615,9 +617,9 @@ struct FUN_00831fb0_class
 // src: GUESS 0x00831fb0 (confidence: low)
 void __thiscall FUN_00831fb0_class::SetVtableAndProcessState_00831fb0()
 {
-    vtbl = &DAT_0107cdac;
-    c = (int)&DAT_0107cd6c;
-    d = (int)&DAT_0107cd54;
+    vtbl = &CBSAReader_vftable;
+    c = (int)&CBSAReader_vftable_c;
+    d = (int)&CBSAReader_vftable_10;
     FUN_009fdc10(this);
 }
 
@@ -678,31 +680,33 @@ FUN_0083b640_class* __thiscall FUN_0083b640_class::InitBuffer(int aiCount)
 }  // namespace fnv_0083b640
 
 void __cdecl Deallocate(void*);
-struct FUN_0083b740_Class
+struct NiTMapBase_View50 // src: XBOX_DEBUG_PDB 0x82b63348 (old: FUN_0083b740_Class)
 {
-    void* __thiscall FUN_0083b740(unsigned int flags);
-    void __thiscall SetVtableAndProcessState_0083b710();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall NiTMapBase_Destructor_26();
 };
 // Calls FUN_0083b710, then frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0083b740
+// src: XBOX_RETAIL_PDB 0x825ec150
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,int,unsigned int>::`scalar deleting destructor' | ImpactMixer.obj | retail, vtable slot, high
-void* __thiscall FUN_0083b740_Class::FUN_0083b740(unsigned int flags)
+void* __thiscall NiTMapBase_View50::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_0083b710();
+    NiTMapBase_Destructor_26();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_0083b770
+struct ImpactMixer_IMPACT_HANDLE // src: XBOX_DEBUG_PDB 0x82b63448 (old: FUN_0083b770)
 {
     BSSoundHandle a;
     BSSoundHandle b;
-    FUN_0083b770();
+    ImpactMixer_IMPACT_HANDLE();
 };
 // @fnv 0x0083b770
+// src: XBOX_DEBUG_PDB 0x82b63448
 // pdb: ImpactMixer::IMPACT_HANDLE::IMPACT_HANDLE | ImpactMixer.obj | debug, object-file run extension, low
-FUN_0083b770::FUN_0083b770()
+ImpactMixer_IMPACT_HANDLE::ImpactMixer_IMPACT_HANDLE()
 {}
 
 // pdb: class Date, size 0x4 (here 0x1), 2 members
@@ -710,39 +714,41 @@ struct Date
 {
     ~Date();
 };
-struct FUN_0083b7d0
+struct ImpactMixer_IMPACT_HANDLE_View // src: XBOX_DEBUG_PDB 0x82b63480 (old: FUN_0083b7d0)
 {
     Date a;
     int b;
     int c;
     Date d;
-    ~FUN_0083b7d0();
+    ~ImpactMixer_IMPACT_HANDLE_View();
 };
 // Destructor for a structure holding two Date members and two ints; it performs no work.
 // @fnv 0x0083b7d0
+// src: XBOX_DEBUG_PDB 0x82b63480
 // pdb: ImpactMixer::IMPACT_HANDLE::~IMPACT_HANDLE | ImpactMixer.obj | debug, object-file run extension, low
-FUN_0083b7d0::~FUN_0083b7d0()
+ImpactMixer_IMPACT_HANDLE_View::~ImpactMixer_IMPACT_HANDLE_View()
 {}
 
 void __cdecl Deallocate(void*);
-struct FUN_0083c750_class
+struct DialogueResponse_View // src: XBOX_DEBUG_PDB 0x82b648d8 (old: FUN_0083c750_class)
 {
-    void __thiscall FUN_0083c750();
-    void* __thiscall FUN_0083c720(unsigned int flags);
+    void __thiscall DialogueResponse_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_0083c750, frees this with Deallocate when flags has bit 0 set, and returns this.
+// Calls DialogueResponse_Destructor, frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0083c720
+// src: XBOX_DEBUG_PDB 0x82b648d8
 // pdb: DialogueResponse::`scalar deleting destructor' | DialogueItem.obj | debug, object-file gap fill, medium
-void* __thiscall FUN_0083c750_class::FUN_0083c720(unsigned int flags)
+void* __thiscall DialogueResponse_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0083c750();
+    DialogueResponse_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 TESForm* __cdecl ref_004839c0(TESForm* p);
-struct FUN_0083d0d0_Class
+struct DialogueItem_View6 // src: XBOX_RETAIL_PDB 0x825ece20 (old: FUN_0083d0d0_Class)
 {
     void RefreshObjectRef(int a);
 };
@@ -750,7 +756,7 @@ struct FUN_0083d0d0_Class
 // @fnv 0x0083d0d0
 // pdb: DialogueItem::InitLoadGame | DialogueItem.obj | debug, object-file run extension, low
 // pdb params: apLoadGameBuffer
-void FUN_0083d0d0_Class::RefreshObjectRef(int a)
+void DialogueItem_View6::RefreshObjectRef(int a)
 {
     *(TESObjectREFR**)((char*)this + 0x18) =
         *(TESObjectREFR**)((char*)this + 0x18)
@@ -770,7 +776,7 @@ struct G2
 {
     void AddHead(WeatherEntry**);
 };
-struct FUN_00824290_class
+struct MagicTarget_View14 // src: XBOX_RETAIL_PDB 0x825d8550 (old: FUN_00824290_class)
 {
     void __thiscall AddWeatherEntry(int a, int b, int c);
 };
@@ -780,7 +786,7 @@ struct FUN_00824290_class
 // pdb note: debug build links it to MagicTarget::QueueSpellDispel
 // pdb params: apSpell, apCaster, apActiveEffect
 // pdb locals: plist, pnext, peffect
-void __thiscall FUN_00824290_class::AddWeatherEntry(int aiFirst, int aiSecond, int aiThird)
+void __thiscall MagicTarget_View14::AddWeatherEntry(int aiFirst, int aiSecond, int aiThird)
 {
     WeatherEntry* pEntry = new WeatherEntry;
     pEntry->pWeather = aiFirst;
@@ -819,7 +825,7 @@ struct SndItem
 int __fastcall FNV_GetFormType(TESForm*);
 struct ContNode
 {
-    SndItem** ref_006815c0();
+    SndItem** NiPoint3_Constructor();
 };
 bool __fastcall FUN_008256d0(ContNode*);
 ContNode* __fastcall FUN_00726070(ContNode*);
@@ -857,17 +863,17 @@ void S_00836470::UpdateSoundItems(int)
         m_uiCommandId = BSAudio::GetSingleton()->GetSynchTime() - m_uiCommandId;
     }
     ContNode* node = &m_kNode;
-    while (node && !FUN_008256d0(node) && *node->ref_006815c0())
+    while (node && !FUN_008256d0(node) && *node->NiPoint3_Constructor())
     {
-        if (!(*node->ref_006815c0())->obj || !(*node->ref_006815c0())->obj->GetNext() ||
-            (FNV_GetFormType((TESForm*)(*node->ref_006815c0())->obj->GetNext()) == 0x15 &&
-             !((EffectSetting*)(*node->ref_006815c0())->obj->GetNext())->GetBoltSound()))
+        if (!(*node->NiPoint3_Constructor())->obj || !(*node->NiPoint3_Constructor())->obj->GetNext() ||
+            (FNV_GetFormType((TESForm*)(*node->NiPoint3_Constructor())->obj->GetNext()) == 0x15 &&
+             !((EffectSetting*)(*node->NiPoint3_Constructor())->obj->GetNext())->GetBoltSound()))
         {
-            (*node->ref_006815c0())->first.Stop();
-            (*node->ref_006815c0())->first.Clear();
-            (*node->ref_006815c0())->second.Stop();
-            (*node->ref_006815c0())->second.Clear();
-            (*node->ref_006815c0())->active = false;
+            (*node->NiPoint3_Constructor())->first.Stop();
+            (*node->NiPoint3_Constructor())->first.Clear();
+            (*node->NiPoint3_Constructor())->second.Stop();
+            (*node->NiPoint3_Constructor())->second.Clear();
+            (*node->NiPoint3_Constructor())->active = false;
         }
         node = FUN_00726070(node);
     }
@@ -876,7 +882,7 @@ void S_00836470::UpdateSoundItems(int)
 void* __cdecl operator new(unsigned int);
 
 TESForm* __cdecl GetFormByID(unsigned int formID);
-struct FUN_0083d1e0
+struct DialogueResponse_View2 // src: XBOX_DEBUG_PDB 0x82b65b58 (old: FUN_0083d1e0)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -889,14 +895,14 @@ struct FUN_0083d1e0
     unsigned int unk20;
     unsigned int unk24;
     unsigned int unk28;
-    FUN_0083d1e0();
+    DialogueResponse_View2();
     void DialogueResponse_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 struct DialogueResponseList
 {
-    FUN_0083d1e0* item;
+    DialogueResponse_View2* item;
     DialogueResponseList* next;
-    void AddTail(FUN_0083d1e0* const& data);
+    void AddTail(DialogueResponse_View2* const& data);
 };
 struct DialogueItem_shell
 {
@@ -906,8 +912,8 @@ struct DialogueItem_shell
     TESTopic* topic;
     TESQuest* quest;
     unsigned int speaker;
-    FUN_0083d1e0* GetResponseByIndex(short id);
-    void FUN_0083c8a0(FUN_0083d1e0* response);
+    DialogueResponse_View2* GetResponseByIndex(short id);
+    void DialogueItem_SetCurrentResponse(DialogueResponse_View2* response);
     void DialogueItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 // Reads a response count and its responses, an optional current response id, topic info, topic, quest and speaker from the load buffer.
@@ -923,7 +929,7 @@ void DialogueItem_shell::DialogueItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuff
         unsigned int count = ((BGSLoadGameBuffer*)apLoadGameBuffer)->ReadElementCount();
         for (unsigned int i = 0; i < count; ++i)
         {
-            FUN_0083d1e0* response = new FUN_0083d1e0;
+            DialogueResponse_View2* response = new DialogueResponse_View2;
             response->DialogueResponse_LoadGame(apLoadGameBuffer);
             responses.AddTail(response);
         }
@@ -931,7 +937,7 @@ void DialogueItem_shell::DialogueItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuff
     currentID = -1;
     ((BGSLoadGameBuffer*)apLoadGameBuffer)->ReadTypedData(&currentID, 2);
     if (currentID != -1)
-        FUN_0083c8a0(GetResponseByIndex(currentID));
+        DialogueItem_SetCurrentResponse(GetResponseByIndex(currentID));
     topicInfo = dynamic_cast<TESTopicInfo*>(GetFormByID(((BGSLoadGameBuffer*)apLoadGameBuffer)->ReadFormIdentifier()));
     topic = dynamic_cast<TESTopic*>(GetFormByID(((BGSLoadGameBuffer*)apLoadGameBuffer)->ReadFormIdentifier()));
     quest = dynamic_cast<TESQuest*>(GetFormByID(((BGSLoadGameBuffer*)apLoadGameBuffer)->ReadFormIdentifier()));
@@ -942,17 +948,18 @@ struct ListX
 {
     ~ListX();
 };
-struct FUN_00836030_class
+struct FalloutRadio_StationState_View4 // src: XBOX_DEBUG_PDB 0x82b5bdf0 (old: FUN_00836030_class)
 {
     Q* a;
     Q* b;
     int pad[4];
     ListX c;
-    ~FUN_00836030_class();
+    ~FalloutRadio_StationState_View4();
 };
 // @fnv 0x00836030
+// src: XBOX_DEBUG_PDB 0x82b5bdf0
 // pdb: FalloutRadio::StationState::~StationState | FalloutRadio.obj | debug, object-file gap fill, medium
-FUN_00836030_class::~FUN_00836030_class()
+FalloutRadio_StationState_View4::~FalloutRadio_StationState_View4()
 {
     if (b != a)
     {
@@ -968,32 +975,33 @@ FUN_00836030_class::~FUN_00836030_class()
     a = 0;
 }
 
-struct FUN_00822a40_Class
+struct MagicTarget_View9 // src: XBOX_DEBUG_PDB 0x82b42168 (old: FUN_00822a40_Class)
 {
     int* vtbl;
     unsigned char flag4;
     unsigned char flag5;
     SL sl;
 
-    FUN_00822a40_Class();
+    MagicTarget_View9();
 };
 
-extern int DAT_0107bc28;
+extern int MagicTarget_vftable; // src: EXE 0x0107bc28 (old: DAT_0107bc28)
 
-// Initializes the object's vtable pointer to DAT_0107bc28 and clears flag4 and flag5.
+// Initializes the object's vtable pointer to MagicTarget_vftable and clears flag4 and flag5.
 // @fnv 0x00822a40
+// src: XBOX_DEBUG_PDB 0x82b42168
 // pdb: MagicTarget::MagicTarget | MagicTarget.obj | debug, call graph (shared callers), medium
-FUN_00822a40_Class::FUN_00822a40_Class() : vtbl(&DAT_0107bc28)
+MagicTarget_View9::MagicTarget_View9() : vtbl(&MagicTarget_vftable)
 {
     flag4 = 0;
     flag5 = 0;
 }
 
-struct FUN_0080d930
+struct AssociatedItemEffect_View // src: XBOX_DEBUG_PDB 0x82b1d6d0 (old: FUN_0080d930)
 {
-    ~FUN_0080d930();
+    ~AssociatedItemEffect_View();
 };
-struct FUN_00825740 : FUN_0080d930
+struct FUN_00825740 : AssociatedItemEffect_View
 {
     ~FUN_00825740();
 };
@@ -1022,41 +1030,43 @@ struct BCaster_S
     ~BCaster_S();
 };
 
-extern int DAT_0107be2c;
-extern int DAT_0107be80;
+extern int NonActorMagicCaster_vftable_c; // src: EXE 0x0107be2c (old: DAT_0107be2c)
+extern int NonActorMagicCaster_vftable; // src: EXE 0x0107be80 (old: DAT_0107be80)
 extern int _data_011c16bc;
 
-struct FUN_00825a10 : BE
+struct NonActorMagicCaster_View4 : BE // src: XBOX_RETAIL_PDB 0x825d9ff8 (old: FUN_00825a10)
 {
     BCaster_S m_caster;
     int m_18;
     int m_1c;
     int m_20;
 
-    FUN_00825a10();
+    NonActorMagicCaster_View4();
 };
 
 // Initializes the object: sets both vtables, zeroes m_18, m_1c and m_20, and constructs the base with value 0x32.
 // @fnv 0x00825a10
+// src: XBOX_RETAIL_PDB 0x825d9ff8
 // pdb: NonActorMagicCaster::~NonActorMagicCaster | NonActorMagicCaster.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NonActorMagicCaster::NonActorMagicCaster
-FUN_00825a10::FUN_00825a10() : BE((unsigned char)0x32), m_caster()
+NonActorMagicCaster_View4::NonActorMagicCaster_View4() : BE((unsigned char)0x32), m_caster()
 {
-    this->vtable = reinterpret_cast<void*>(&DAT_0107be80);
-    this->m_caster.vtable = reinterpret_cast<void*>(&DAT_0107be2c);
+    this->vtable = reinterpret_cast<void*>(&NonActorMagicCaster_vftable);
+    this->m_caster.vtable = reinterpret_cast<void*>(&NonActorMagicCaster_vftable_c);
     this->m_20 = 0;
     this->m_18 = 0;
     this->m_1c = 0;
 }
 
-struct FUN_008260b0 : ActiveEffect
+struct OpenEffect : ActiveEffect // src: EXE 0x0107bf1c (old: FUN_008260b0)
 {
-    FUN_008260b0(MagicCaster* caster, MagicItem* item, EffectItem* effect);
+    OpenEffect(MagicCaster* caster, MagicItem* item, EffectItem* effect);
 };
 // Constructs the ActiveEffect base from caster, item and effect, then sets the vtable pointer to DAT_0107bf1c.
 // @fnv 0x008260b0
+// src: XBOX_DEBUG_PDB 0x82b47388 (confidence: medium)
 // pdb: OpenEffect::~OpenEffect | OpenEffect.obj | debug, object-file run extension, low
-FUN_008260b0::FUN_008260b0(MagicCaster* caster, MagicItem* item, EffectItem* effect)
+OpenEffect::OpenEffect(MagicCaster* caster, MagicItem* item, EffectItem* effect)
     : ActiveEffect(caster, item, effect)
 {
 
@@ -1064,51 +1074,52 @@ FUN_008260b0::FUN_008260b0(MagicCaster* caster, MagicItem* item, EffectItem* eff
 
 namespace fnv_00826260 {
 
-// Allocates and constructs a FUN_008260b0 object from the three given arguments, returning the new instance.
+// Allocates and constructs a OpenEffect object from the three given arguments, returning the new instance.
 // @fnv 0x00826260
+// src: XBOX_RETAIL_PDB 0x825da730
 // pdb: OpenEffect::Instantiate | OpenEffect.obj | retail, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-FUN_008260b0* __cdecl CreateFUN008260b0(void* a, void* b, void* c)
+OpenEffect* __cdecl OpenEffect_Instantiate(void* a, void* b, void* c)
 {
-    return new FUN_008260b0(static_cast<MagicCaster*>(a), static_cast<MagicItem*>(b), static_cast<EffectItem*>(c));
+    return new OpenEffect(static_cast<MagicCaster*>(a), static_cast<MagicItem*>(b), static_cast<EffectItem*>(c));
 }
 }  // namespace fnv_00826260
 
-struct FUN_0082b370 : ActiveEffect
+struct TurnUndeadEffect_View2 : ActiveEffect // src: EXE 0x0107c53c (old: FUN_0082b370)
 {
     unsigned char m_bFlag;
     unsigned char padding49[3];
-    FUN_0082b370(MagicCaster* caster, MagicItem* item, EffectItem* effect);
+    TurnUndeadEffect_View2(MagicCaster* caster, MagicItem* item, EffectItem* effect);
 };
 
-// Allocates a FUN_0082b370 object by calling its constructor with the three arguments and returns the new pointer.
+// Allocates a TurnUndeadEffect_View2 object by calling its constructor with the three arguments and returns the new pointer.
 // @fnv 0x0082b6d0
 // pdb: TurnUndeadEffect::Instantiate | TurnUndeadEffect.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TurnUndeadEffect::GetSaveSize
 // pdb params: apCaster, apSpell, apEffect
-FUN_0082b370* CreateFUN0082b370(int a, int b, int c)
+TurnUndeadEffect_View2* CreateFUN0082b370(int a, int b, int c)
 {
-    return new FUN_0082b370(reinterpret_cast<MagicCaster*>(a), reinterpret_cast<MagicItem*>(b), reinterpret_cast<EffectItem*>(c));
+    return new TurnUndeadEffect_View2(reinterpret_cast<MagicCaster*>(a), reinterpret_cast<MagicItem*>(b), reinterpret_cast<EffectItem*>(c));
 }
 
 namespace fnv_0082cf80 {
-class FUN_0082cf80 : public ActiveEffect
+class VampirismEffect_View : public ActiveEffect // src: XBOX_DEBUG_PDB 0x82b504c0 (old: FUN_0082cf80)
 {
   public:
-    FUN_0082cf80(MagicCaster* pkCaster, MagicItem* pkItem, EffectItem* pkEffect);
-    virtual ~FUN_0082cf80();
+    VampirismEffect_View(MagicCaster* pkCaster, MagicItem* pkItem, EffectItem* pkEffect);
+    virtual ~VampirismEffect_View();
 };
 
 }
 
-// Allocates a FUN_0082cf80 object by calling its constructor with the three arguments and returns the pointer.
+// Allocates a VampirismEffect_View object by calling its constructor with the three arguments and returns the pointer.
 // @fnv 0x0082d090
 // src: XBOX_RETAIL_PDB 0x0082d090
 // pdb: VampirismEffect::Instantiate | VampirismEffect.obj | retail, object-file gap fill, high
 // pdb params: apCaster, apSpell, apEffect
 void* __cdecl VampirismEffect_Instantiate(int apCaster, int apSpell, int apEffect)
 {
-    return new fnv_0082cf80::FUN_0082cf80(reinterpret_cast<MagicCaster*>(apCaster), reinterpret_cast<MagicItem*>(apSpell), reinterpret_cast<EffectItem*>(apEffect));
+    return new fnv_0082cf80::VampirismEffect_View(reinterpret_cast<MagicCaster*>(apCaster), reinterpret_cast<MagicItem*>(apSpell), reinterpret_cast<EffectItem*>(apEffect));
 }
 
 // @fnv 0x0082d6e0
@@ -1117,32 +1128,34 @@ unsigned char TESSound::GetHighByteOfField4E()
     return (unsigned char)((data.stopTime & 0xff00) >> 8);
 }
 
-struct GlobalObject_0082ee80
+struct NiTPointerMap_View3 // src: XBOX_RETAIL_PDB 0x825e1c80 (old: GlobalObject_0082ee80)
 {
-    ~GlobalObject_0082ee80();
-    GlobalObject_0082ee80* __thiscall FUN_0082eeb0(unsigned int flags);
+    ~NiTPointerMap_View3();
+    NiTPointerMap_View3* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor, frees the object with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0082eeb0
+// src: XBOX_RETAIL_PDB 0x825e1c80
 // pdb: NiTPointerMap<unsigned int,BSSoundHandle *>::`scalar deleting destructor' | FalloutAudio.obj | retail, vtable slot, high
-GlobalObject_0082ee80* __thiscall GlobalObject_0082ee80::FUN_0082eeb0(unsigned int flags)
+NiTPointerMap_View3* __thiscall NiTPointerMap_View3::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->GlobalObject_0082ee80::~GlobalObject_0082ee80();
+    this->NiTPointerMap_View3::~NiTPointerMap_View3();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_0082efb0_Ext : FUN_0082efb0
+struct NiTMapBase_View187 : NiTMapBase_View186 // src: XBOX_RETAIL_PDB 0x825e1c10 (old: FUN_0082efb0_Ext)
 {
-    FUN_0082efb0* FUN_0082efe0(unsigned int flags);
+    NiTMapBase_View186* NiTMapBase_ScalarDeletingDestructor_46(unsigned int flags);
 };
 // Initializes the object, deallocates it when bit 0 of flags is set, and returns this.
 // @fnv 0x0082efe0
+// src: XBOX_RETAIL_PDB 0x825e1c10
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,BSSoundHandle *>::`scalar deleting destructor' | FalloutAudio.obj | retail, vtable slot, high
-FUN_0082efb0* FUN_0082efb0_Ext::FUN_0082efe0(unsigned int flags)
+NiTMapBase_View186* NiTMapBase_View187::NiTMapBase_ScalarDeletingDestructor_46(unsigned int flags)
 {
-    SetVtableAndProcessState_0082efb0();
+    NiTMapBase_Destructor_25();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1165,13 +1178,14 @@ void* __thiscall FUN_0082f160_class::FUN_0082f160(unsigned int flags)
 void __cdecl Deallocate(void*);
 struct FUN_0082f260_class
 {
-    void __thiscall FUN_0082f260();
-    void* __thiscall FUN_0082f210(unsigned int flags);
+    void __thiscall CBSAStream_Destructor();
+    void* __thiscall CBSAStream_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x0082f210
-void* FUN_0082f260_class::FUN_0082f210(unsigned int flags)
+// src: GUESS 0x0082f210 (confidence: medium)
+void* FUN_0082f260_class::CBSAStream_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0082f260();
+    CBSAStream_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1194,8 +1208,8 @@ int FUN_00831de0_Class::ForwardToMember()
 typedef void(__stdcall* FUN_00831eb0_callback)(void*, int, int);
 
 // @fnv 0x00831eb0
-// src: GUESS 0x00831eb0 (confidence: low)
-void __stdcall BSSimpleList_UpdateState_00831eb0(void* object, int aiArg1, int aiArg2)
+// src: GUESS 0x00831eb0 (confidence: medium)
+void __stdcall CBaseFilter_QueryInterface(void* object, int aiArg1, int aiArg2)
 {
     BSSimpleList<ContNode>* next =
         reinterpret_cast<BSSimpleList<ContNode>*>(reinterpret_cast<char*>(object) - 0x0C)->GetNext();
@@ -1212,8 +1226,8 @@ struct FUN_00831ee0_class
 
 // Retrieves the ContNode at p-0xc via FUN_00726070 and calls its first virtual method.
 // @fnv 0x00831ee0
-// src: GUESS 0x00831ee0 (confidence: low)
-void __stdcall Object_UpdateFields_00831ee0(void* p)
+// src: GUESS 0x00831ee0 (confidence: medium)
+void __stdcall CBaseFilter_AddRef(void* p)
 {
     FUN_00831ee0_class* node = (FUN_00831ee0_class*)FUN_00726070((ContNode*)((char*)p - 0xc));
 
@@ -1227,6 +1241,7 @@ struct FloatListDeletion
 };
 // Destroys the float list and, when flags has bit 0 set, deallocates this object; returns this.
 // @fnv 0x00837480
+// src: XBOX_DEBUG_PDB 0x82b5e188
 void* __thiscall FloatListDeletion::DeleteThis(unsigned int flags)
 {
     reinterpret_cast<BSSimpleList<float>*>(this)->~BSSimpleList();
@@ -1235,18 +1250,19 @@ void* __thiscall FloatListDeletion::DeleteThis(unsigned int flags)
     return this;
 }
 
-struct GlobalObject_0083b5e0
+struct NiTPointerMap_View // src: XBOX_RETAIL_PDB 0x825ec1c0 (old: GlobalObject_0083b5e0)
 {
-    ~GlobalObject_0083b5e0();
-    void* __thiscall FUN_0083b610(unsigned int flags);
+    ~NiTPointerMap_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Runs the destructor, then frees the object with Deallocate when flags has bit 0 set, and returns the object pointer.
 // @fnv 0x0083b610
+// src: XBOX_RETAIL_PDB 0x825ec1c0
 // pdb: NiTPointerMap<int,unsigned int>::`scalar deleting destructor' | ImpactMixer.obj | retail, vtable slot, high
-void* GlobalObject_0083b5e0::FUN_0083b610(unsigned int flags)
+void* NiTPointerMap_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->GlobalObject_0083b5e0::~GlobalObject_0083b5e0();
+    this->NiTPointerMap_View::~NiTPointerMap_View();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1259,9 +1275,9 @@ struct BGSLoadGameBufferHelper
     char* __thiscall LoadString(char* destination);
 };
 
-TESForm* __cdecl _ref_004839c0(unsigned int formID);
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int formID);
 
-struct FUN_0083d740_Class
+struct DialogueResponse_View8 // src: XBOX_DEBUG_PDB 0x82b66178 (old: FUN_0083d740_Class)
 {
     void __thiscall DialogueResponse_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
@@ -1271,7 +1287,7 @@ struct FUN_0083d740_Class
 // pdb: DialogueResponse::LoadGame | DialogueResponse.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
 // pdb locals: pstring
-void __thiscall FUN_0083d740_Class::DialogueResponse_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+void __thiscall DialogueResponse_View8::DialogueResponse_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     char text[1000];
 
@@ -1286,18 +1302,18 @@ void __thiscall FUN_0083d740_Class::DialogueResponse_LoadGame(BGSLoadGameBuffer*
     apLoadGameBuffer->ReadTypedData(reinterpret_cast<char*>(this) + 0x24, 1);
 
     *reinterpret_cast<TESIdleForm**>(reinterpret_cast<char*>(this) + 0x18) =
-        dynamic_cast<TESIdleForm*>(_ref_004839c0(apLoadGameBuffer->ReadFormIdentifier()));
+        dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID_2(apLoadGameBuffer->ReadFormIdentifier()));
 
     *reinterpret_cast<TESIdleForm**>(reinterpret_cast<char*>(this) + 0x1c) =
-        dynamic_cast<TESIdleForm*>(_ref_004839c0(apLoadGameBuffer->ReadFormIdentifier()));
+        dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID_2(apLoadGameBuffer->ReadFormIdentifier()));
 
     *reinterpret_cast<TESSound**>(reinterpret_cast<char*>(this) + 0x20) =
-        dynamic_cast<TESSound*>(_ref_004839c0(apLoadGameBuffer->ReadFormIdentifier()));
+        dynamic_cast<TESSound*>(TESForm_GetFormByNumericID_2(apLoadGameBuffer->ReadFormIdentifier()));
 }
 
 namespace fnv_0083da50 {
 
-struct FUN_0083da50 : StrMem
+struct MenuTopic_View : StrMem // src: XBOX_RETAIL_PDB 0x825eeae8 (old: FUN_0083da50)
 {
     // The owner stores its four flag bytes after the eight-byte string.
     unsigned char stringFlags[4];
@@ -1309,14 +1325,15 @@ struct FUN_0083da50 : StrMem
     int m_24;
     int m_28;
 
-    FUN_0083da50();
+    MenuTopic_View();
 };
 
 extern char $SG3295[];
 
 // @fnv 0x0083da50
+// src: XBOX_RETAIL_PDB 0x825eeae8
 // pdb: MenuTopic::MenuTopic | MenuTopic.obj | retail, object-file run extension, high
-FUN_0083da50::FUN_0083da50() : StrMem(), m_sl()
+MenuTopic_View::MenuTopic_View() : StrMem(), m_sl()
 {
     m_20 = 0;
     m_14 = 0;
@@ -1344,10 +1361,10 @@ struct BGSLoadFormBufferHelper
     void __thiscall ReadTypedData(void*, unsigned int);
 };
 
-TESForm* __cdecl _ref_004839c0(unsigned int formID);
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int formID);
 extern void* _DAT_01183028;
 
-struct FUN_0083fbe0_Class
+struct MenuTopic_View7 // src: XBOX_DEBUG_PDB 0x82b69020 (old: FUN_0083fbe0_Class)
 {
     void __thiscall ExtraInfoGeneralTopic_Data_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
@@ -1357,7 +1374,7 @@ struct FUN_0083fbe0_Class
 // pdb: MenuTopic::LoadGame | MenuTopic.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
 // pdb locals: pstring
-void __thiscall FUN_0083fbe0_Class::ExtraInfoGeneralTopic_Data_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+void __thiscall MenuTopic_View7::ExtraInfoGeneralTopic_Data_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     char string[500];
 
@@ -1371,16 +1388,16 @@ void __thiscall FUN_0083fbe0_Class::ExtraInfoGeneralTopic_Data_LoadGame(BGSLoadG
     reinterpret_cast<BGSLoadFormBufferHelper*>(apLoadGameBuffer)->ReadTypedData(reinterpret_cast<char*>(this) + 0x0A, 1);
 
     *reinterpret_cast<TESQuest**>(reinterpret_cast<char*>(this) + 0x14) = dynamic_cast<TESQuest*>(
-        _ref_004839c0(reinterpret_cast<BGSLoadFormBufferHelper*>(apLoadGameBuffer)->ReadFormIdentifier()));
+        TESForm_GetFormByNumericID_2(reinterpret_cast<BGSLoadFormBufferHelper*>(apLoadGameBuffer)->ReadFormIdentifier()));
 
     *reinterpret_cast<TESTopic**>(reinterpret_cast<char*>(this) + 0x28) = dynamic_cast<TESTopic*>(
-        _ref_004839c0(reinterpret_cast<BGSLoadFormBufferHelper*>(apLoadGameBuffer)->ReadFormIdentifier()));
+        TESForm_GetFormByNumericID_2(reinterpret_cast<BGSLoadFormBufferHelper*>(apLoadGameBuffer)->ReadFormIdentifier()));
 
     *reinterpret_cast<TESTopic**>(reinterpret_cast<char*>(this) + 0x1C) = dynamic_cast<TESTopic*>(
-        _ref_004839c0(reinterpret_cast<BGSLoadFormBufferHelper*>(apLoadGameBuffer)->ReadFormIdentifier()));
+        TESForm_GetFormByNumericID_2(reinterpret_cast<BGSLoadFormBufferHelper*>(apLoadGameBuffer)->ReadFormIdentifier()));
 
     *reinterpret_cast<TESTopicInfo**>(reinterpret_cast<char*>(this) + 0x18) = dynamic_cast<TESTopicInfo*>(
-        _ref_004839c0(reinterpret_cast<BGSLoadFormBufferHelper*>(apLoadGameBuffer)->ReadFormIdentifier()));
+        TESForm_GetFormByNumericID_2(reinterpret_cast<BGSLoadFormBufferHelper*>(apLoadGameBuffer)->ReadFormIdentifier()));
 }
 
 // FUN_00822440 - 0x00822440, 99 bytes.
@@ -1438,28 +1455,29 @@ struct FnvSimpleArrayInt
     ~FnvSimpleArrayInt();
 };
 
-struct FUN_00822440_Class
+struct BSWeightedRandom // src: XBOX_DEBUG_PDB 0x82b3ff20 (old: FUN_00822440_Class)
 {
     FnvSimpleArrayPtr m_arrPtr;  // +0x00
     FnvSimpleArrayInt m_arrInt;  // +0x10
     int m_unk20;                 // +0x20
-    FUN_00822440_Class();
-    ~FUN_00822440_Class();
+    BSWeightedRandom();
+    ~BSWeightedRandom();
 };
 
 // Constructs the object, default-initializing m_arrPtr and m_arrInt and setting m_unk20 to 0.
 // @fnv 0x00822440
-FUN_00822440_Class::FUN_00822440_Class() : m_arrPtr(), m_arrInt(), m_unk20(0)
+// src: XBOX_DEBUG_PDB 0x82b3ff20
+BSWeightedRandom::BSWeightedRandom() : m_arrPtr(), m_arrInt(), m_unk20(0)
 {}
 
-struct PrimaryBase_b5774
+struct BSExtraData_View19 // src: XBOX_DEBUG_PDB 0x824b8720 (old: PrimaryBase_b5774)
 {
-    virtual ~PrimaryBase_b5774();
+    virtual ~BSExtraData_View19();
     unsigned int unk04;
     unsigned int unk08;
 };
 
-struct SecondaryBase_b5774
+struct MagicCaster_View17 // src: XBOX_RETAIL_PDB 0x825cb788 (old: SecondaryBase_b5774)
 {
     virtual void Vslot00()
     {}
@@ -1467,35 +1485,36 @@ struct SecondaryBase_b5774
     unsigned int unk08;
     unsigned int unk0C;
     unsigned int unk10;
-    ~SecondaryBase_b5774();
+    ~MagicCaster_View17();
 };
 
-struct GlobalMgr_b5774
+struct TESDataHandler_View21 // src: XBOX_DEBUG_PDB 0x824d12e0 (old: GlobalMgr_b5774)
 {
     bool TESDataHandler_GetClearingData();
 };
 
-extern GlobalMgr_b5774* DAT_011c3f2c;
+extern TESDataHandler_View21* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 
-struct Holder_b5774
+struct TESObjectREFR_View227 // src: XBOX_RETAIL_PDB 0x8238cd48 (old: Holder_b5774)
 {
     void Release();
 };
 
-class FUN_00825b60 : public PrimaryBase_b5774, public SecondaryBase_b5774
+class NonActorMagicCaster_View2 : public BSExtraData_View19, public MagicCaster_View17 // src: XBOX_DEBUG_PDB 0x82b46c28 (old: FUN_00825b60)
 {
   public:
-    Holder_b5774* m_20;
-    virtual ~FUN_00825b60();
+    TESObjectREFR_View227* m_20;
+    virtual ~NonActorMagicCaster_View2();
     void Cleanup();
 };
 
 // If the global manager check fails, releases m_20 when non-null and calls Cleanup.
 // @fnv 0x00825b60
+// src: XBOX_DEBUG_PDB 0x82b46c28
 // pdb: NonActorMagicCaster::~NonActorMagicCaster | NonActorMagicCaster.obj | debug, object-file run extension, low
-FUN_00825b60::~FUN_00825b60()
+NonActorMagicCaster_View2::~NonActorMagicCaster_View2()
 {
-    if (!DAT_011c3f2c->TESDataHandler_GetClearingData())
+    if (!pDataHandler->TESDataHandler_GetClearingData())
     {
         if (m_20 != 0)
         {
@@ -1505,21 +1524,21 @@ FUN_00825b60::~FUN_00825b60()
     }
 }
 
-struct S_00825ea0_A
+struct BSExtraData_View20 // src: XBOX_DEBUG_PDB 0x824b86a0 (old: S_00825ea0_A)
 {
     unsigned char unk04;
     int unk08;
-    S_00825ea0_A(unsigned char c);
-    virtual ~S_00825ea0_A();
+    BSExtraData_View20(unsigned char c);
+    virtual ~BSExtraData_View20();
 };
-struct S_00825ea0_B
+struct MagicTarget_View20 // src: XBOX_DEBUG_PDB 0x82b42168 (old: S_00825ea0_B)
 {
     unsigned char unk04;
     unsigned char unk05;
     int unk08;
     int unk0c;
-    S_00825ea0_B();
-    virtual ~S_00825ea0_B();
+    MagicTarget_View20();
+    virtual ~MagicTarget_View20();
 };
 struct S_00825ea0_P
 {
@@ -1527,17 +1546,18 @@ struct S_00825ea0_P
     int unk04;
     S_00825ea0_P();
 };
-struct FUN_00825ea0 : S_00825ea0_A, S_00825ea0_B
+struct NonActorMagicTarget_View : BSExtraData_View20, MagicTarget_View20 // src: XBOX_RETAIL_PDB 0x825da4f0 (old: FUN_00825ea0)
 {
     int unk1c;
     S_00825ea0_P unk20;
-    FUN_00825ea0();
-    virtual ~FUN_00825ea0();
+    NonActorMagicTarget_View();
+    virtual ~NonActorMagicTarget_View();
 };
 // Initializes the base subobject with 0x33 and sets unk1c to 0.
 // @fnv 0x00825ea0
+// src: XBOX_RETAIL_PDB 0x825da4f0
 // pdb: NonActorMagicTarget::NonActorMagicTarget | NonActorMagicTarget.obj | retail, object-file run extension, high
-FUN_00825ea0::FUN_00825ea0() : S_00825ea0_A(0x33)
+NonActorMagicTarget_View::NonActorMagicTarget_View() : BSExtraData_View20(0x33)
 {
     unk1c = 0;
 }
@@ -1588,26 +1608,27 @@ bool GetSoundPathAndFlags(unsigned int formID, char* path, unsigned int* flags, 
     return true;
 }
 
-struct Base_82efb0
+struct NiTMapBase_View88 // src: XBOX_DEBUG_PDB 0x82b53330 (old: Base_82efb0)
 {
-    virtual ~Base_82efb0();
+    virtual ~NiTMapBase_View88();
 };
 
-struct FUN_0082ef50 : public Base_82efb0
+struct NiTPointerMap_View24 : public NiTMapBase_View88 // src: XBOX_DEBUG_PDB 0x82b532f0 (old: FUN_0082ef50)
 {
     void RemoveAll();
-    virtual ~FUN_0082ef50();
+    virtual ~NiTPointerMap_View24();
 };
 
 // @fnv 0x0082ef50
+// src: XBOX_DEBUG_PDB 0x82b532f0
 // pdb: NiTPointerMap<unsigned int,BSSoundHandle *>::~NiTPointerMap<unsigned int,BSSoundHandle *> | FalloutAudio.obj | debug, object-file run extension, low
-FUN_0082ef50::~FUN_0082ef50()
+NiTPointerMap_View24::~NiTPointerMap_View24()
 {
     RemoveAll();
 }
 
-extern "C" void __cdecl FUN_00406d30(char*, unsigned int, const char*);
-extern "C" void* __cdecl FUN_00afdf20(const char*, int, int, int);
+extern "C" void __cdecl BSstrcpy(char*, unsigned int, const char*);
+extern "C" void* __cdecl FileFinder_GetFile(const char*, int, int, int);
 struct FNVHandle
 {
     virtual ~FNVHandle();
@@ -1632,24 +1653,25 @@ struct FUN_0044fae0
     unsigned int state1c;
     unsigned int state20;
 };
-struct FUN_0082f010 : FUN_0082f240
+struct CBSAStream_View : FUN_0082f240 // src: EXE 0x0107cb4c (old: FUN_0082f010)
 {
     char path[0x104];
     FNVHandle* handle;
     FUN_0044fae0 lock;
     unsigned __int64 counter;
-    FUN_0082f010(const char* pathName);
-    virtual ~FUN_0082f010();
+    CBSAStream_View(const char* pathName);
+    virtual ~CBSAStream_View();
 };
 
 // @fnv 0x0082f010
+// src: GUESS 0x0082f010 (confidence: medium)
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,BSSoundHandle *>::RemoveAll | FalloutAudio.obj | debug, object-file run extension, low
 // pdb locals: i, pkSave
-FUN_0082f010::FUN_0082f010(const char* pathName)
+CBSAStream_View::CBSAStream_View(const char* pathName)
 {
     counter = 0;
-    FUN_00406d30(path, 0x104, pathName);
-    handle = (FNVHandle*)FUN_00afdf20(path, 0, 0x4000, 8);
+    BSstrcpy(path, 0x104, pathName);
+    handle = (FNVHandle*)FileFinder_GetFile(path, 0, 0x4000, 8);
     if (!handle || !handle->TESAnimGroup_GetDecal())
     {
         if (handle)
@@ -1881,7 +1903,7 @@ int ArchiveStream::CBSAStream_Read(void* buffer, unsigned int count, int unused,
     return 0;
 }
 
-// FUN_0082f6c0 @ 0x0082f6c0 (size 150)
+// FAMThread_View @ 0x0082f6c0 (size 150)
 // Base-object destructor of a thread-like class: clears the "running" flag bit,
 // signals the object at +0x34, waits for the worker thread to leave, closes its
 // handle, then runs the base class destructor.
@@ -1890,9 +1912,9 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
 void __cdecl BSSleep(int auiMSec);
 
-struct FUN_00aa63c0
+struct BSThread_View2 // src: EXE 0x010a27d4 (old: FUN_00aa63c0)
 {
-    virtual ~FUN_00aa63c0();
+    virtual ~BSThread_View2();
     int unk04;
     int unk08;
     int unk0C;
@@ -1906,7 +1928,7 @@ struct FUN_00aa63c0
     int unk2C;
 };
 
-struct FUN_0082f6c0 : FUN_00aa63c0
+struct FAMThread_View : BSThread_View2 // src: XBOX_RETAIL_PDB 0x825e2338 (confidence: medium) (old: FUN_0082f6c0)
 {
     void* unk30;
     int unk34;
@@ -1914,13 +1936,14 @@ struct FUN_0082f6c0 : FUN_00aa63c0
     unsigned int unk3C;
 
     void CopyAndSleep(void* arg);
-    virtual ~FUN_0082f6c0();
+    virtual ~FAMThread_View();
 };
 
 // Clears the low bit of unk3C, calls CopyAndSleep on unk34, waits while bit 1 of unk3C is set, then closes unk30.
 // @fnv 0x0082f6c0
+// src: XBOX_RETAIL_PDB 0x825e2338 (confidence: medium)
 // pdb: `anonymous namespace'::FAMThread::~FAMThread | FalloutAudioMedia.obj | debug, object-file run extension, low
-FUN_0082f6c0::~FUN_0082f6c0()
+FAMThread_View::~FAMThread_View()
 {
     unk3C &= 0xFFFFFFFE;
     CopyAndSleep(&unk34);
@@ -1929,9 +1952,9 @@ FUN_0082f6c0::~FUN_0082f6c0()
     CloseHandle(unk30);
 }
 
-extern unsigned int DAT_011dd1f4;
+extern unsigned int s_thread; // src: XBOX_RETAIL_PDB 0x8307622c (confidence: medium) (old: DAT_011dd1f4)
 
-void __cdecl FormHeapFreeAndLog_00401030(unsigned int p);
+void __cdecl OperatorDelete(unsigned int p);
 
 struct FUN_0082f9c0_obj
 {
@@ -1943,7 +1966,7 @@ struct FUN_0082f9c0_obj
 // pdb: FalloutAudioMedia::Shutdown | FalloutAudioMedia.obj | retail, upstream name already matches, high
 void __cdecl FalloutAudioMedia_Shutdown()
 {
-    unsigned int a = DAT_011dd1f4;
+    unsigned int a = s_thread;
     unsigned int b_2 = a;
     unsigned int c7 = b_2;
     unsigned int r_2;
@@ -1956,7 +1979,7 @@ void __cdecl FalloutAudioMedia_Shutdown()
         }
         else
         {
-            FormHeapFreeAndLog_00401030(c7 - 4);
+            OperatorDelete(c7 - 4);
             r_2 = 0;
         }
         s = r_2;
@@ -1965,7 +1988,7 @@ void __cdecl FalloutAudioMedia_Shutdown()
     {
         s = 0;
     }
-    DAT_011dd1f4 = 0;
+    s_thread = 0;
 }
 
 // FUN_00831f70: stdcall stub taking one stack argument and returning 0.
@@ -2204,13 +2227,13 @@ struct ProcResult
 };
 struct Cell
 {
-    bool __thiscall FUN_00425fd0();
-    bool __thiscall FUN_00454b10();
+    bool __thiscall TESObjectCELL_GetInterior();
+    bool __thiscall TESObjectCELL_GetFakeExterior();
 };
 struct Player
 {
     Cell* __thiscall FUN_008d6f30();
-    VObj148* __thiscall FUN_008d8520();
+    VObj148* __thiscall BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct ListObj
 {
@@ -2218,19 +2241,19 @@ struct ListObj
 };
 struct SettingObj
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Setting_Float_2();
 };
 bool __cdecl ImpactMixer_GetGunshotsInitialized();
 bool __fastcall PlayerCharacter_IsActually3rdPerson(void* p);
 unsigned int __cdecl Cmd_GetSessionTime_Execute();
 bool __cdecl SoundDistanceTest(void* apSound, LocalVec3 aLoc, float aMod);
-extern Player* DAT_011dea3c;
+extern Player* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 extern LocalVec3 DAT_011f426c;
 extern const float DAT_01016970;
-extern SettingObj DAT_011dd008;
-extern SettingObj DAT_011dd034;
-extern SettingObj DAT_011dd0ac;
-extern SettingObj DAT_011dcff4;
+extern SettingObj FalloutAudio_fWeaponInteriorNearVolumeMod; // src: XBOX_RETAIL_PDB 0x83027a1c (old: DAT_011dd008)
+extern SettingObj FalloutAudio_fWeaponInteriorFarVolumeMod; // src: XBOX_RETAIL_PDB 0x83027a34 (old: DAT_011dd034)
+extern SettingObj FalloutAudio_fWeaponInteriorNearAttenuationMod; // src: XBOX_RETAIL_PDB 0x83027a28 (old: DAT_011dd0ac)
+extern SettingObj FalloutAudio_fWeaponInteriorFarAttenuationMod; // src: XBOX_RETAIL_PDB 0x83027a40 (old: DAT_011dcff4)
 extern Entry DAT_011dd9e8[20];
 // @fnv 0x0083ac30
 // src: XBOX_RETAIL_PDB 0x0083ac30
@@ -2246,7 +2269,7 @@ void __cdecl ImpactMixer_PlayGunshot(Weap* apWeapon, VObj1d0* apSource, ListObj*
     LocalVec3 jvec = DAT_011f426c;
     bool ib15 = false;
     int iflags = 0;
-    bool kb52 = !PlayerCharacter_IsActually3rdPerson(DAT_011dea3c);
+    bool kb52 = !PlayerCharacter_IsActually3rdPerson(crt_pPlayer);
     bool b83d = false;
     ::NiPoint3 cpt;
     float ef60 = DAT_01016970;
@@ -2263,27 +2286,27 @@ void __cdecl ImpactMixer_PlayGunshot(Weap* apWeapon, VObj1d0* apSource, ListObj*
     unsigned char qb75 = 0;
     unsigned char cg59 = 0;
     unsigned char sb0d = 0;
-    if (DAT_011dea3c->FUN_008d6f30() != 0)
+    if (crt_pPlayer->FUN_008d6f30() != 0)
     {
-        if (DAT_011dea3c->FUN_008d6f30()->FUN_00425fd0())
+        if (crt_pPlayer->FUN_008d6f30()->TESObjectCELL_GetInterior())
         {
-            if (!DAT_011dea3c->FUN_008d6f30()->FUN_00454b10())
+            if (!crt_pPlayer->FUN_008d6f30()->TESObjectCELL_GetFakeExterior())
             {
-                cf38 = *DAT_011dd008.Setting_Float_00403e20();
-                if68 = *DAT_011dd034.Setting_Float_00403e20();
-                yf50 = *DAT_011dd0ac.Setting_Float_00403e20();
-                cf4c = *DAT_011dcff4.Setting_Float_00403e20();
+                cf38 = *FalloutAudio_fWeaponInteriorNearVolumeMod.Setting_Float_2();
+                if68 = *FalloutAudio_fWeaponInteriorFarVolumeMod.Setting_Float_2();
+                yf50 = *FalloutAudio_fWeaponInteriorNearAttenuationMod.Setting_Float_2();
+                cf4c = *FalloutAudio_fWeaponInteriorFarAttenuationMod.Setting_Float_2();
             }
         }
     }
     if (abPlayer)
     {
         iflags = iflags | 0x200000;
-        if (DAT_011dea3c->FUN_008d8520() != 0)
+        if (crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture() != 0)
         {
-            if (DAT_011dea3c->FUN_008d8520()->VCall148() != 0)
+            if (crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->VCall148() != 0)
             {
-                ProcResult* res84 = (ProcResult*)DAT_011dea3c->FUN_008d8520()->VCall148();
+                ProcResult* res84 = (ProcResult*)crt_pPlayer->BSShaderNoLightingProperty_GetBaseTexture()->VCall148();
                 if (res84 != 0)
                 {
                     if (res84->HasEffect(11) || res84->HasEffect(16))
@@ -2365,7 +2388,7 @@ void __cdecl ImpactMixer_PlayGunshot(Weap* apWeapon, VObj1d0* apSource, ListObj*
                 {
                     mentry3c = &DAT_011dd9e8[ai];
                 }
-                if (!abPlayer || DAT_011dd9e8[ai].f18 == DAT_011dea3c)
+                if (!abPlayer || DAT_011dd9e8[ai].f18 == crt_pPlayer)
                     continue;
                 if (tentry64 == 0)
                 {
@@ -2464,10 +2487,10 @@ void __cdecl ImpactMixer_PlayGunshot(Weap* apWeapon, VObj1d0* apSource, ListObj*
 
 } // namespace weapon_audio
 
-class B3B6B0MapBase
+class NiTMapBase_View5 // src: XBOX_DEBUG_PDB 0x82b63348 (old: B3B6B0MapBase)
 {
   public:
-    virtual ~B3B6B0MapBase();
+    virtual ~NiTMapBase_View5();
 
     void RemoveAll();
 
@@ -2476,38 +2499,39 @@ class B3B6B0MapBase
     unsigned int m_uiCount;
 };
 
-class FUN_0083b6b0 : public B3B6B0MapBase
+class NiTPointerMap_View55 : public NiTMapBase_View5 // src: XBOX_DEBUG_PDB 0x82b63308 (old: FUN_0083b6b0)
 {
   public:
-    virtual ~FUN_0083b6b0();
+    virtual ~NiTPointerMap_View55();
 };
 
 // @fnv 0x0083b6b0
+// src: XBOX_DEBUG_PDB 0x82b63308
 // pdb: NiTPointerMap<int,unsigned int>::~NiTPointerMap<int,unsigned int> | ImpactMixer.obj | debug, object-file run extension, low
-FUN_0083b6b0::~FUN_0083b6b0()
+NiTPointerMap_View55::~NiTPointerMap_View55()
 {
     RemoveAll();
 }
 
 namespace fnv_0083d130 {
-struct S_0083d130_Str
+struct BSStringT_View93 // src: XBOX_DEBUG_PDB 0x824a1420 (old: S_0083d130_Str)
 {
     const char* __thiscall Modelloader_GetReferencedThis();
 };
-struct S_0083d130_Obj
+struct NiPoint3_View151 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: S_0083d130_Obj)
 {
-    S_0083d130_Str* ref_006815c0();
-    S_0083d130_Str* __thiscall TESDataHandler_GetWorldSpaceList();
+    BSStringT_View93* NiPoint3_Constructor();
+    BSStringT_View93* __thiscall TESDataHandler_GetWorldSpaceList();
 };
-struct S_0083d130_Node
+struct NiPoint3_View247 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: S_0083d130_Node)
 {
-    S_0083d130_Obj** ref_006815c0();
+    NiPoint3_View151** NiPoint3_Constructor();
 };
 unsigned int __cdecl BSstrlen(const char* s);
-bool __fastcall FUN_008256d0(S_0083d130_Node*);
-S_0083d130_Node* __fastcall FUN_00726070(S_0083d130_Node*);
+bool __fastcall FUN_008256d0(NiPoint3_View247*);
+NiPoint3_View247* __fastcall FUN_00726070(NiPoint3_View247*);
 
-struct S_0083d130_Class : S_0083d130_Node
+struct DialogueItem_View7 : NiPoint3_View247 // src: XBOX_RETAIL_PDB 0x825ed260 (confidence: medium) (old: S_0083d130_Class)
 {
     void ProcessNodeChain();
 };
@@ -2515,16 +2539,16 @@ struct S_0083d130_Class : S_0083d130_Node
 // @fnv 0x0083d130
 // pdb: DialogueItem::PrecacheSounds | DialogueItem.obj | debug, object-file run extension, low
 // pdb locals: plist
-void S_0083d130_Class::ProcessNodeChain()
+void DialogueItem_View7::ProcessNodeChain()
 {
-    S_0083d130_Node* node = this;
+    NiPoint3_View247* node = this;
     while (node && !FUN_008256d0(node))
     {
-        if ((*node->ref_006815c0())->ref_006815c0()->Modelloader_GetReferencedThis())
+        if ((*node->NiPoint3_Constructor())->NiPoint3_Constructor()->Modelloader_GetReferencedThis())
         {
-            if (BSstrlen((*node->ref_006815c0())->ref_006815c0()->Modelloader_GetReferencedThis()) > 1)
+            if (BSstrlen((*node->NiPoint3_Constructor())->NiPoint3_Constructor()->Modelloader_GetReferencedThis()) > 1)
             {
-                BSAudio::BSAudio_QInstance()->Precache_00ad8100((unsigned int)(*node->ref_006815c0())->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis(), 0x20100001, 0);
+                BSAudio::BSAudio_QInstance()->BSAudio_Precache_2((unsigned int)(*node->NiPoint3_Constructor())->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis(), 0x20100001, 0);
             }
         }
         node = FUN_00726070(node);
@@ -2568,8 +2592,8 @@ struct EffectCollection
     unsigned int FUN_0044ddc0();
     EffectHandle* BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
 };
-float BSMAX_00404010(float, float);
-struct FUN_008216c0_shell
+float BSMAX_2(float, float);
+struct MagicShaderHitEffect_View6 // src: XBOX_RETAIL_PDB 0x825d5610 (old: FUN_008216c0_shell)
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
     bool reset;
@@ -2585,11 +2609,11 @@ struct FUN_008216c0_shell
 // src: XBOX_RETAIL_PDB 0x008216c0
 // pdb: MagicShaderHitEffect::ResetAlphaTimer | MagicShaderHitEffect.obj | retail, call graph (shared callers), high
 // pdb locals: fAlpha, i
-void FUN_008216c0_shell::MagicShaderHitEffect_ResetAlphaTimer()
+void MagicShaderHitEffect_View6::MagicShaderHitEffect_ResetAlphaTimer()
 {
     float value = 0.0f;
     if (active.Modelloader_GetReferencedThis())
-        value = BSMAX_00404010(active.Modelloader_GetReferencedThis()->time38, active.Modelloader_GetReferencedThis()->time48);
+        value = BSMAX_2(active.Modelloader_GetReferencedThis()->time38, active.Modelloader_GetReferencedThis()->time48);
     if (reset)
     {
         value = 0.0f;
@@ -2609,9 +2633,9 @@ void FUN_008216c0_shell::MagicShaderHitEffect_ResetAlphaTimer()
 #include "../../include/MobileObjectProcessArray.h"
 struct ProcessRegistry
 {
-    MobileObjectProcessArray* FUN_00717e50();
+    MobileObjectProcessArray* FOHUDEffectManager_GetPacker();
 };
-extern ProcessRegistry DAT_011e0e80;
+extern ProcessRegistry ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 extern Actor* g_thePlayer;
 struct CasterUpdate : BE, BCaster_S
 {
@@ -2624,7 +2648,7 @@ struct CasterUpdate : BE, BCaster_S
 // pdb locals: parray, i, pprojectile, pmob, pactor
 void CasterUpdate::UpdateCasters()
 {
-    MobileObjectProcessArray* pProcessList = DAT_011e0e80.FUN_00717e50();
+    MobileObjectProcessArray* pProcessList = ReferenceProcessLists.FOHUDEffectManager_GetPacker();
     for (unsigned int i = 0; i < pProcessList->ProcessArray_GetProcessLevelTail(0); ++i)
     {
         MagicProjectile* object;
@@ -2655,8 +2679,9 @@ void CasterUpdate::UpdateCasters()
 namespace fnv_0082cf80 {
 // Constructs the object by forwarding the caster, item and effect pointers to the ActiveEffect base constructor.
 // @fnv 0x0082cf80
+// src: XBOX_DEBUG_PDB 0x82b504c0
 // pdb: VampirismEffect::~VampirismEffect | VampirismEffect.obj | debug, object-file run extension, low
-FUN_0082cf80::FUN_0082cf80(MagicCaster* pkCaster, MagicItem* pkItem, EffectItem* pkEffect)
+VampirismEffect_View::VampirismEffect_View(MagicCaster* pkCaster, MagicItem* pkItem, EffectItem* pkEffect)
     : ActiveEffect(pkCaster, pkItem, pkEffect)
 {}
 }  // namespace fnv_0082cf80
@@ -2713,7 +2738,7 @@ unsigned int __cdecl ApplySoundFormToGameSound(BSSoundHandle* apSound, void* apF
     return uiFlags;
 }
 
-class Thread82F
+class TESAnimGroup_View9 // src: XBOX_DEBUG_PDB 0x82bef558 (old: Thread82F)
 {
   public:
     virtual void vfn00();
@@ -2732,12 +2757,12 @@ class Thread82F
 // @fnv 0x0082f570
 unsigned __int64 CBSAStream::GetStreamPosition(unsigned __int64* puiPosition)
 {
-    if (!(*reinterpret_cast<Thread82F**>(reinterpret_cast<char*>(this) + 0x108)) || !(*reinterpret_cast<Thread82F**>(reinterpret_cast<char*>(this) + 0x108))->IsRunning())
+    if (!(*reinterpret_cast<TESAnimGroup_View9**>(reinterpret_cast<char*>(this) + 0x108)) || !(*reinterpret_cast<TESAnimGroup_View9**>(reinterpret_cast<char*>(this) + 0x108))->IsRunning())
     {
         *puiPosition = 0;
         return 0;
     }
-    (*reinterpret_cast<unsigned __int64*>(reinterpret_cast<char*>(this) + 0x128)) = (*reinterpret_cast<Thread82F**>(reinterpret_cast<char*>(this) + 0x108))->GetPosition();
+    (*reinterpret_cast<unsigned __int64*>(reinterpret_cast<char*>(this) + 0x128)) = (*reinterpret_cast<TESAnimGroup_View9**>(reinterpret_cast<char*>(this) + 0x108))->GetPosition();
     *puiPosition = (*reinterpret_cast<unsigned __int64*>(reinterpret_cast<char*>(this) + 0x128));
     return (*reinterpret_cast<unsigned __int64*>(reinterpret_cast<char*>(this) + 0x128));
 }
@@ -3078,11 +3103,11 @@ int __cdecl AudStrStr(char* s, const char* sub);
 float __cdecl AudTargetVolume(int type, float value);
 float __cdecl AudToDecibel(float value);
 
-extern AudSetting DAT_011dcfd4;
+extern AudSetting FalloutAudio_iMusicSynchOverride; // src: XBOX_RETAIL_PDB 0x83027a58 (old: DAT_011dcfd4)
 extern int DAT_011dd370;
 extern double DAT_01032980;
-extern void* DAT_011dd3b0;
-extern unsigned char DAT_011dd312;
+extern void* FalloutAudioMedia_hUpdate; // src: XBOX_RETAIL_PDB 0x830765f4 (confidence: medium) (old: DAT_011dd3b0)
+extern unsigned char FalloutAudioMedia_bMediaMenuPaused; // src: XBOX_RETAIL_PDB 0x8307655a (old: DAT_011dd312)
 extern AudGuid DAT_0107cae8;
 extern AudGuid DAT_0107caf8;
 extern AudGuid DAT_0107cb18;
@@ -3097,8 +3122,8 @@ extern float DAT_011dd300;
 extern float DAT_011dd304;
 extern float DAT_011dd308;
 extern float DAT_011dd30c;
-extern char DAT_011dd310;
-extern int DAT_011dd314;
+extern char FalloutAudioMedia_cMediaAFlags; // src: XBOX_RETAIL_PDB 0x83076558 (old: DAT_011dd310)
+extern int FalloutAudioMedia_eMediaAType; // src: XBOX_RETAIL_PDB 0x8307655c (old: DAT_011dd314)
 extern unsigned int DAT_011dd318;
 extern unsigned int DAT_011dd31c;
 extern unsigned int DAT_011dd320;
@@ -3106,15 +3131,15 @@ extern unsigned int DAT_011dd324;
 extern unsigned int DAT_011dd328;
 extern unsigned int DAT_011dd32c;
 extern unsigned int DAT_011dd330;
-extern int DAT_011dd334;
+extern int FalloutAudioMedia_uiMediaAID; // src: XBOX_RETAIL_PDB 0x8307657c (old: DAT_011dd334)
 extern char DAT_011dd0f0[];
 
 extern float DAT_011dd338;
 extern float DAT_011dd33c;
 extern float DAT_011dd340;
 extern float DAT_011dd344;
-extern char DAT_011dd311;
-extern int DAT_011dd348;
+extern char FalloutAudioMedia_cMediaBFlags; // src: XBOX_RETAIL_PDB 0x83076559 (old: DAT_011dd311)
+extern int FalloutAudioMedia_eMediaBType; // src: XBOX_RETAIL_PDB 0x83076590 (old: DAT_011dd348)
 extern unsigned int DAT_011dd34c;
 extern unsigned int DAT_011dd350;
 extern unsigned int DAT_011dd354;
@@ -3122,7 +3147,7 @@ extern unsigned int DAT_011dd358;
 extern unsigned int DAT_011dd35c;
 extern unsigned int DAT_011dd360;
 extern unsigned int DAT_011dd364;
-extern int DAT_011dd368;
+extern int FalloutAudioMedia_uiMediaBID; // src: XBOX_RETAIL_PDB 0x830765b0 (old: DAT_011dd368)
 extern char DAT_011dd1f8[];
 
 // @fnv 0x00830b30
@@ -3175,11 +3200,11 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
     fadeTimeNow = 0;
     fadeEnd2 = 0;
 
-    syncLimitTmp = AudMin(500, *DAT_011dcfd4.Get() + 500);
+    syncLimitTmp = AudMin(500, *FalloutAudio_iMusicSynchOverride.Get() + 500);
     AudLock();
     DAT_011dd370 = DAT_011dd370 + 1;
-    if ((channel == 0 && (id2 != DAT_011dd334 || (DAT_011dd310 & 1))) ||
-        (channel == 1 && (id2 != DAT_011dd368 || (DAT_011dd311 & 1))))
+    if ((channel == 0 && (id2 != FalloutAudioMedia_uiMediaAID || (FalloutAudioMedia_cMediaAFlags & 1))) ||
+        (channel == 1 && (id2 != FalloutAudioMedia_uiMediaBID || (FalloutAudioMedia_cMediaBFlags & 1))))
     {
         ok4 = false;
     }
@@ -3193,8 +3218,8 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
         DAT_011dd324 = totalLength2;
         baseVolumeM = DAT_011dd304;
         targetParam3 = DAT_011dd30c;
-        flags = DAT_011dd310;
-        curveType = DAT_011dd314;
+        flags = FalloutAudioMedia_cMediaAFlags;
+        curveType = FalloutAudioMedia_eMediaAType;
         startTime = DAT_011dd318;
         fadeTimeNow = DAT_011dd328;
         fadeEnd2 = DAT_011dd32c;
@@ -3209,8 +3234,8 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
         DAT_011dd358 = totalLength2;
         baseVolumeM = DAT_011dd33c;
         targetParam3 = DAT_011dd344;
-        flags = DAT_011dd311;
-        curveType = DAT_011dd348;
+        flags = FalloutAudioMedia_cMediaBFlags;
+        curveType = FalloutAudioMedia_eMediaBType;
         startTime = DAT_011dd34c;
         fadeTimeNow = DAT_011dd35c;
         fadeEnd2 = DAT_011dd360;
@@ -3297,7 +3322,7 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
         float target;
         long p22;
         long codeC;
-        WaitForSingleObject(DAT_011dd3b0, 100);
+        WaitForSingleObject(FalloutAudioMedia_hUpdate, 100);
         AudLock();
         now = AudGetTimer()->GetTime();
         if (graphS != 0 && seeking != 0)
@@ -3327,8 +3352,8 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
             DAT_011dd324 = totalLength2;
             baseVolumeM = DAT_011dd304;
             targetParam3 = DAT_011dd30c;
-            flags = DAT_011dd310;
-            curveType = DAT_011dd314;
+            flags = FalloutAudioMedia_cMediaAFlags;
+            curveType = FalloutAudioMedia_eMediaAType;
             startTime = DAT_011dd318;
             fadeTimeNow = DAT_011dd328;
             fadeEnd2 = DAT_011dd32c;
@@ -3342,8 +3367,8 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
             DAT_011dd358 = totalLength2;
             baseVolumeM = DAT_011dd33c;
             targetParam3 = DAT_011dd344;
-            flags = DAT_011dd311;
-            curveType = DAT_011dd348;
+            flags = FalloutAudioMedia_cMediaBFlags;
+            curveType = FalloutAudioMedia_eMediaBType;
             startTime = DAT_011dd34c;
             fadeTimeNow = DAT_011dd35c;
             fadeEnd2 = DAT_011dd360;
@@ -3439,7 +3464,7 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
                 controlTmp->Stop();
             }
         }
-        else if ((flags & 4) || DAT_011dd312 || AudGetTimer()->IsPaused())
+        else if ((flags & 4) || FalloutAudioMedia_bMediaMenuPaused || AudGetTimer()->IsPaused())
         {
             if (builder3 != 0 && controlTmp != 0)
             {
@@ -3493,8 +3518,8 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
             ok4 = false;
         }
         AudLock();
-        if ((channel == 0 && (id2 != DAT_011dd334 || (DAT_011dd310 & 1))) ||
-            (channel == 1 && (id2 != DAT_011dd368 || (DAT_011dd311 & 1))))
+        if ((channel == 0 && (id2 != FalloutAudioMedia_uiMediaAID || (FalloutAudioMedia_cMediaAFlags & 1))) ||
+            (channel == 1 && (id2 != FalloutAudioMedia_uiMediaBID || (FalloutAudioMedia_cMediaBFlags & 1))))
         {
             ok4 = false;
         }
@@ -3502,15 +3527,15 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
     }
 
     AudLock();
-    if (channel == 0 && id2 == DAT_011dd334)
+    if (channel == 0 && id2 == FalloutAudioMedia_uiMediaAID)
     {
         DAT_011dd300 = 0.0f;
         DAT_011dd304 = 0.0f;
         DAT_011dd308 = 0.0f;
         DAT_011dd30c = 0.0f;
-        DAT_011dd310 = 0;
+        FalloutAudioMedia_cMediaAFlags = 0;
         AudStrCpy(DAT_011dd0f0, 0x104, "NONE");
-        DAT_011dd314 = 0;
+        FalloutAudioMedia_eMediaAType = 0;
         DAT_011dd318 = 0;
         DAT_011dd31c = 0;
         DAT_011dd320 = 0;
@@ -3518,17 +3543,17 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
         DAT_011dd328 = 0;
         DAT_011dd32c = 0;
         DAT_011dd330 = 0;
-        DAT_011dd334 = 0;
+        FalloutAudioMedia_uiMediaAID = 0;
     }
-    else if (channel == 1 && id2 == DAT_011dd368)
+    else if (channel == 1 && id2 == FalloutAudioMedia_uiMediaBID)
     {
         DAT_011dd338 = 0.0f;
         DAT_011dd33c = 0.0f;
         DAT_011dd340 = 0.0f;
         DAT_011dd344 = 0.0f;
-        DAT_011dd311 = 0;
+        FalloutAudioMedia_cMediaBFlags = 0;
         AudStrCpy(DAT_011dd1f8, 0x104, "NONE");
-        DAT_011dd348 = 0;
+        FalloutAudioMedia_eMediaBType = 0;
         DAT_011dd34c = 0;
         DAT_011dd350 = 0;
         DAT_011dd354 = 0;
@@ -3536,7 +3561,7 @@ int __cdecl FalloutAudioMedia_ThreadProc(int* input)
         DAT_011dd35c = 0;
         DAT_011dd360 = 0;
         DAT_011dd364 = 0;
-        DAT_011dd368 = 0;
+        FalloutAudioMedia_uiMediaBID = 0;
     }
     DAT_011dd370 = DAT_011dd370 - 1;
     AudUnlock();
@@ -3654,16 +3679,16 @@ void SoundTimer::RadioEntry_Data_Save(BGSSaveFormBuffer* buffer)
         }
         node3 = node3->Next();
     }
-    buffer->SaveVariableSizedValue_00865ff0(count, position);
+    buffer->BGSSaveGameBuffer_SaveVariableSizedValue(count, position);
     bool hasQueue7 = (bool)(m_queue != 0);
     buffer->SaveData(&hasQueue7, 1u, 0);
     if (hasQueue7)
         m_queue->SaveGame(buffer);
 }
 
-extern int DAT_0107cdac;
-extern int DAT_0107cd6c;
-extern int DAT_0107cd54;
+extern int CBSAReader_vftable; // src: EXE 0x0107cdac (old: DAT_0107cdac)
+extern int CBSAReader_vftable_c; // src: EXE 0x0107cd6c (old: DAT_0107cd6c)
+extern int CBSAReader_vftable_10; // src: EXE 0x0107cd54 (old: DAT_0107cd54)
 
 struct FUN_009f9d10_cls
 {
@@ -3689,9 +3714,9 @@ struct FUN_00831e20 : SpawnedBase
 // @fnv 0x00831e20
 FUN_00831e20::FUN_00831e20(int aiArg1, int aiArg2, int aiArg3) : SpawnedBase(0, 0, aiArg1, aiArg3)
 {
-    unk00 = &DAT_0107cdac;
-    unk0C = &DAT_0107cd6c;
-    unk10 = &DAT_0107cd54;
+    unk00 = &CBSAReader_vftable;
+    unk0C = &CBSAReader_vftable_c;
+    unk10 = &CBSAReader_vftable_10;
     reinterpret_cast<FUN_009f9d10_cls*>(reinterpret_cast<char*>(this) + 0x1a0)->CallAndReturnThis(aiArg2);
 }
 
@@ -3708,14 +3733,14 @@ class SecondaryBase8229
     virtual void vfn_00();
 };
 
-class FUN_0081dd00 : public PrimaryBase8229, public SecondaryBase8229
+class MagicProjectile_View6 : public PrimaryBase8229, public SecondaryBase8229 // src: XBOX_RETAIL_PDB 0x825d3998 (old: FUN_0081dd00)
 {
   public:
-    FUN_0081dd00(int iParam1, int iParam2, int iParam3, int iParam4, NiPoint3 kPoint1, NiPoint3 kPoint2);
+    MagicProjectile_View6(int iParam1, int iParam2, int iParam3, int iParam4, NiPoint3 kPoint1, NiPoint3 kPoint2);
 };
 
 // pdb: class MagicSprayProjectile, size 0xa8 (here 0x1c), bases: MagicProjectile, 0 members
-class MagicSprayProjectile : public FUN_0081dd00 // src: EXE 0x0107b8b8 (vtable; old: FUN_00822920)
+class MagicSprayProjectile : public MagicProjectile_View6 // src: EXE 0x0107b8b8 (vtable; old: FUN_00822920)
 {
   public:
     MagicSprayProjectile(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, NiPoint3 aOrigin, NiPoint3 aRotation);
@@ -3728,32 +3753,33 @@ class MagicSprayProjectile : public FUN_0081dd00 // src: EXE 0x0107b8b8 (vtable;
 // pdb params: apCaster, apSpell, apDominantEffect, apAVEffect, aOrigin, aRotation
 MagicSprayProjectile::MagicSprayProjectile(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, NiPoint3 aOrigin,
                            NiPoint3 aRotation)
-    : FUN_0081dd00(apCaster, apSpell, apDominantEffect, apAVEffect, aOrigin, aRotation)
+    : MagicProjectile_View6(apCaster, apSpell, apDominantEffect, apAVEffect, aOrigin, aRotation)
 {
     MobileObject_InitHavok();
 }
 
-class List8321E0
+class TutorialMenu_View23 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: List8321E0)
 {
   public:
-    ~List8321E0();
+    ~TutorialMenu_View23();
     void* m_pkHead;
     void* m_pkTail;
     unsigned int m_uiCount;
 };
-class FUN_008321e0
+class FalloutRadio_FORadioReceiver_View3 // src: XBOX_DEBUG_PDB 0x82b57308 (old: FUN_008321e0)
 {
   public:
-    ~FUN_008321e0();
+    ~FalloutRadio_FORadioReceiver_View3();
     int unk00;
-    List8321E0 m_kFirst;
-    List8321E0 m_kSecond;
+    TutorialMenu_View23 m_kFirst;
+    TutorialMenu_View23 m_kSecond;
 };
 
-// Destructor for the FUN_008321e0 class, which contains two List8321E0 members and an int field.
+// Destructor for the FalloutRadio_FORadioReceiver_View3 class, which contains two TutorialMenu_View23 members and an int field.
 // @fnv 0x008321e0
+// src: XBOX_DEBUG_PDB 0x82b57308
 // pdb: FalloutRadio::FORadioReceiver::~FORadioReceiver | FalloutRadio.obj | debug, object-file gap fill, medium
-FUN_008321e0::~FUN_008321e0()
+FalloutRadio_FORadioReceiver_View3::~FalloutRadio_FORadioReceiver_View3()
 {}
 
 struct FUN_0082f260_tex
@@ -3773,7 +3799,7 @@ struct FUN_0082f260_base
     int unk04;
 };
 
-struct FUN_0082f260_cls : FUN_0082f260_base
+struct CBSAStream_View2 : FUN_0082f260_base // src: EXE 0x0107cb4c (old: FUN_0082f260_cls)
 {
     int unk08;
     int unk0C;
@@ -3841,12 +3867,13 @@ struct FUN_0082f260_cls : FUN_0082f260_base
     int unk104;
     FUN_0082f260_tex* m_108;
     FUN_0082f260_mem m_10c;
-    virtual ~FUN_0082f260_cls();
+    virtual ~CBSAStream_View2();
 };
 
 // Destructor: if m_108 is non-null, calls its virtual v00(1).
 // @fnv 0x0082f260
-FUN_0082f260_cls::~FUN_0082f260_cls()
+// src: GUESS 0x0082f260 (confidence: medium)
+CBSAStream_View2::~CBSAStream_View2()
 {
     FUN_0082f260_tex* copy;
     FUN_0082f260_tex* tmp;
@@ -3885,17 +3912,18 @@ Derived_00831fe0::Derived_00831fe0()
 {}
 
 
-struct FUN_0083c750 : ::BSStringT<char>
+struct DialogueResponse_View4 : ::BSStringT<char> // src: XBOX_DEBUG_PDB 0x82b64920 (old: FUN_0083c750)
 {
     char baseStringPadding[8];
     ::BSStringT<char> m_uiX;
     char memberStringPadding[8];
-    ~FUN_0083c750();
+    ~DialogueResponse_View4();
 };
 // Destructor with an empty body; the m_uiX member and the ::BSStringT<char> base are destroyed implicitly.
 // @fnv 0x0083c750
+// src: XBOX_DEBUG_PDB 0x82b64920
 // pdb: DialogueResponse::~DialogueResponse | DialogueItem.obj | debug, object-file gap fill, medium
-FUN_0083c750::~FUN_0083c750()
+DialogueResponse_View4::~DialogueResponse_View4()
 {}
 
 namespace fnv_0082f1b0 {
@@ -3912,11 +3940,12 @@ void __fastcall NiCriticalSection_Lock(void* apCriticalSection)
 }
 }  // namespace fnv_0082f1b0
 
-// FUN_0082b370 constructs its ActiveEffect base and clears the flag at +0x48.
+// TurnUndeadEffect_View2 constructs its ActiveEffect base and clears the flag at +0x48.
 
 // Constructs the ActiveEffect base and clears the derived flag.
 // @fnv 0x0082b370
-FUN_0082b370::FUN_0082b370(MagicCaster* caster, MagicItem* item, EffectItem* effect)
+// src: XBOX_DEBUG_PDB 0x82b4de40 (confidence: medium)
+TurnUndeadEffect_View2::TurnUndeadEffect_View2(MagicCaster* caster, MagicItem* item, EffectItem* effect)
     : ActiveEffect(caster, item, effect)
 {
     m_bFlag = 0;

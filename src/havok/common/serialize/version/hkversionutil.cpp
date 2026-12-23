@@ -77,13 +77,13 @@ int __fastcall GetMemberSize(const hkClassMember* member);
 const hkClass* __fastcall GetMemberClass(const hkClassMember* member) throw();
 const char* __fastcall GetClassName(const hkClass* klass) throw();
 
-struct FUN_00d871a0
+struct hkClassMemberAccessor_View // src: XBOX_RETAIL_PDB 0x82a79320 (old: FUN_00d871a0)
 {
     int m_00;
     int m_04;
 
-    FUN_00d871a0(void*, int);
-    bool& ComputeValue_00d871e0(bool&);
+    hkClassMemberAccessor_View(void*, int);
+    bool& hkClassMemberAccessor_isOk(bool&);
     void* GetValue();
     hkClassMember* hkClassMemberAccessor_getClassMember();
 };
@@ -97,16 +97,16 @@ extern "C" void* __cdecl hkString_memCpy(void*, const void*, unsigned int);
 // pdb locals: newMember, oldMember
 void __cdecl hkVersionUtil_renameMember(void* oldObj, int oldName, void* newObj, int newName)
 {
-    FUN_00d871a0 obj1(oldObj, oldName);
-    FUN_00d871a0 obj2(newObj, newName);
+    hkClassMemberAccessor_View obj1(oldObj, oldName);
+    hkClassMemberAccessor_View obj2(newObj, newName);
     bool b;
-    if (obj1.ComputeValue_00d871e0(b) && obj2.ComputeValue_00d871e0(b))
+    if (obj1.hkClassMemberAccessor_isOk(b) && obj2.hkClassMemberAccessor_isOk(b))
     {
         hkString_memCpy(obj2.GetValue(), obj1.GetValue(), GetMemberSize(obj2.hkClassMemberAccessor_getClassMember()));
     }
 }
 
-extern hkClass g_01268748;
+extern hkClass hkReferencedObjectClass; // src: XBOX_RETAIL_PDB 0x830fedf0 (old: g_01268748)
 
 int __cdecl hkString_strCmp(const char* pcA, const char* pcB) throw();
 
@@ -130,13 +130,13 @@ int hkVersionCheckDC11::IsMemberCompatible(const hkClassMember* src, const hkCla
     bool bVariantToPtr =
         (src->m_type == hkClassMember::TYPE_VARIANT && dst->m_type == hkClassMember::TYPE_POINTER &&
          dst->m_subtype == hkClassMember::TYPE_STRUCT && GetMemberClass(dst) &&
-         hkString_strCmp(GetClassName(&g_01268748), GetClassName(dst->GetClass())) == 0);
+         hkString_strCmp(GetClassName(&hkReferencedObjectClass), GetClassName(dst->GetClass())) == 0);
     bool bSubTypeCompatible =
         (src->m_subtype == dst->m_subtype) || (src->m_subtype == hkClassMember::TYPE_CSTRING &&
                                                      dst->m_subtype == hkClassMember::TYPE_STRINGPTR);
     bool bSubVariantToPtr =
         (src->m_subtype == hkClassMember::TYPE_VARIANT && dst->m_subtype == hkClassMember::TYPE_POINTER &&
-         GetMemberClass(dst) && hkString_strCmp(GetClassName(&g_01268748), GetClassName(dst->GetClass())) == 0);
+         GetMemberClass(dst) && hkString_strCmp(GetClassName(&hkReferencedObjectClass), GetClassName(dst->GetClass())) == 0);
 
     if (hkObjectCopier_areMembersCompatible(src, dst) || bCStringToStringPtr || bVariantToPtr ||
         (bTypeCompatible && (bSubTypeCompatible || bSubVariantToPtr)))
@@ -198,7 +198,7 @@ extern "C" void __cdecl VisitObjectList(int apvList, int iFlags)
     kDone.ProcessArgument(reinterpret_cast<hkMemoryAllocatorDC12&>(hkMemoryRouter_getInstance().heap()));
 }
 
-class FUN_00d27520
+class hkBufferedStreamWriter_View11 // src: XBOX_RETAIL_PDB 0x82a0c970 (old: FUN_00d27520)
 {
   public:
     void FUN_00d27520_dtor() throw();
@@ -212,10 +212,10 @@ class FUN_00d27520
     char m_overflowed;
 };
 
-class FUN_00d274c0 : public FUN_00d27520
+class hkBufferedStreamWriter_View2 : public hkBufferedStreamWriter_View11 // src: EXE 0x010ce448 (old: FUN_00d274c0)
 {
   public:
-    FUN_00d274c0(void* pvMem, int m_uiSizeAndFlags, hkBool bMemoryIsString) throw();
+    hkBufferedStreamWriter_View2(void* pvMem, int m_uiSizeAndFlags, hkBool bMemoryIsString) throw();
     int hkBufferedStreamWriter_seek(int relOffset, int whence) throw();
 };
 
@@ -228,13 +228,13 @@ class SetDC10
 class SectionsDC10
 {
   public:
-    int FUN_00d470d0() throw();
-    int FUN_00d46f00() throw();
+    int hkClass_getObjectSize() throw();
+    int hkClass_getNumMembers() throw();
     hkClassMember* getMember(int memberIndex) throw();
-    void InvokeTarget(int i, FUN_00d27520* pkWriter) throw();
+    void InvokeTarget(int i, hkBufferedStreamWriter_View11* pkWriter) throw();
 };
 
-// Writes entries from pkSections whose key is not in pkSet to pvBuf via a FUN_00d274c0 writer.
+// Writes entries from pkSections whose key is not in pkSet to pvBuf via a hkBufferedStreamWriter_View2 writer.
 // @fnv 0x00dc1070
 // src: XBOX_PDB 0x00dc1070
 // pdb: hkVersionUtil::copyDefaults | hkVersionUtil.obj | retail, upstream name already matches, high
@@ -242,8 +242,8 @@ class SectionsDC10
 // pdb locals: writer
 void __cdecl hkVersionUtil_copyDefaults(void* obj, SetDC10* oldClass, SectionsDC10* newClass)
 {
-    FUN_00d274c0 kWriter(obj, newClass->FUN_00d470d0(), false);
-    for (int i = 0; i < newClass->FUN_00d46f00(); i++)
+    hkBufferedStreamWriter_View2 kWriter(obj, newClass->hkClass_getObjectSize(), false);
+    for (int i = 0; i < newClass->hkClass_getNumMembers(); i++)
     {
         hkClassMember* pkEntry = newClass->getMember(i);
         int key = reinterpret_cast<int>(pkEntry->m_name);
@@ -285,7 +285,7 @@ extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 extern "C" void __cdecl hkArrayUtil__reserve(S00dc15a0_Buffer* mem, int** array, int numElem, int sizeElem);
 
 // src: GUESS 0x00dc12c0 (confidence: low)
-static __declspec(noinline) int Object_ComputeValue_00dc12c0(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
+static __declspec(noinline) int copySomeObjects(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
 {
     arr->m_iElementCount = (int)&params + (int)&value + (int)&flags;
     return arr->m_capFlags;
@@ -327,7 +327,7 @@ int __cdecl Object_BuildIndexArrayAndDispatch(S00dc15a0_Params* params, int valu
         } while (index < params->unk04);
     }
 
-    int result = Object_ComputeValue_00dc12c0(params, value, flags, &arr);
+    int result = copySomeObjects(params, value, flags, &arr);
 
     router = fnvc_adapt::hkMemoryRouter_getInstance();
     S00dc15a0_Buffer* heap2 = reinterpret_cast<S00dc15a0_Buffer*>(router->m_temp);

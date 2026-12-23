@@ -47,7 +47,7 @@ class C621EF0Object
     virtual unsigned int GetFormID();
 };
 
-struct GlobalObject_004aff00
+struct NiTObjectArray_View2 // src: XBOX_DEBUG_PDB 0x825d8ed0 (old: GlobalObject_004aff00)
 {
     void RemoveAll();
 };
@@ -57,33 +57,34 @@ struct GlobalObject_004aff00
 void CellMopp::Remove()
 {
     Kill();
-    ((GlobalObject_004aff00*)((char*)this + 8))->RemoveAll();
+    ((NiTObjectArray_View2*)((char*)this + 8))->RemoveAll();
 }
 
-struct FUN_00622290_cls
+struct CFilter_View5 // src: XBOX_DEBUG_PDB 0x8280bfb0 (old: FUN_00622290_cls)
 {
     int __thiscall CFilter_CFilter(int aeLayer, int aiGroup, int aePart);
-    void __thiscall SetPackedValue(int a, int b, int c);
+    void __thiscall CFilter_Init(int a, int b, int c);
 };
 
-// Calls SetPackedValue with the three arguments, then returns this.
+// Calls CFilter_Init with the three arguments, then returns this.
 // @fnv 0x00622290
 // src: XBOX_PDB 0x00622290
 // pdb: CFilter::CFilter | CellMopp.obj | debug, upstream name already matches, high
 // pdb params: aeLayer, aiGroup, aePart
-int __thiscall FUN_00622290_cls::CFilter_CFilter(int aeLayer, int aiGroup, int aePart)
+int __thiscall CFilter_View5::CFilter_CFilter(int aeLayer, int aiGroup, int aePart)
 {
-    SetPackedValue(aeLayer, aiGroup, aePart);
+    CFilter_Init(aeLayer, aiGroup, aePart);
     return (int)this;
 }
 
-struct FUN_006222c0_class
+struct CFilter_View13 // src: XBOX_DEBUG_PDB 0x8280bff8 (old: FUN_006222c0_class)
 {
-    void SetPackedValue(unsigned int a, unsigned int c, unsigned int b);
+    void CFilter_Init(unsigned int a, unsigned int c, unsigned int b);
 };
 
 // @fnv 0x006222c0
-void FUN_006222c0_class::SetPackedValue(unsigned int auiLow, unsigned int auiHigh, unsigned int auiMid)
+// src: XBOX_DEBUG_PDB 0x8280bff8
+void CFilter_View13::CFilter_Init(unsigned int auiLow, unsigned int auiHigh, unsigned int auiMid)
 {
     *(unsigned int*)this = (auiHigh << 0x10) | (auiMid << 8) | auiLow;
 }
@@ -112,7 +113,7 @@ const char* const* bhkBvTreeShape::GetArg1Ptr()
 
 void* __fastcall bhkBvTreeShape_GetShapeCollection(void*);
 
-struct FUN_006223d0
+struct bhkBvTreeShape_View7 // src: XBOX_RETAIL_PDB 0x8237b6b0 (old: FUN_006223d0)
 {
     void* bhkBvTreeShape_GetShapeCollection();
 };
@@ -120,7 +121,7 @@ struct FUN_006223d0
 // @fnv 0x006223d0
 // src: XBOX_PDB 0x00577190
 // pdb: bhkBvTreeShape::FindShapeCollection | CellMopp.obj | retail, vtable slot, high
-void* FUN_006223d0::bhkBvTreeShape_GetShapeCollection()
+void* bhkBvTreeShape_View7::bhkBvTreeShape_GetShapeCollection()
 {
     return ::bhkBvTreeShape_GetShapeCollection(this);
 }
@@ -158,13 +159,14 @@ struct HeightFieldResetCall
 {
     void __thiscall Reset();
 };
-struct FUN_00622490 : Base537
+struct hkTriSampledHeightFieldBvTreeShapeCinfo : Base537 // src: XBOX_DEBUG_PDB 0x8280c298 (old: FUN_00622490)
 {
-    FUN_00622490();
+    hkTriSampledHeightFieldBvTreeShapeCinfo();
 };
 // @fnv 0x00622490
+// src: XBOX_DEBUG_PDB 0x8280c298
 // pdb: hkTriSampledHeightFieldBvTreeShapeCinfo::hkTriSampledHeightFieldBvTreeShapeCinfo | CellMopp.obj | debug, call graph (shared callers), high
-FUN_00622490::FUN_00622490()
+hkTriSampledHeightFieldBvTreeShapeCinfo::hkTriSampledHeightFieldBvTreeShapeCinfo()
 {
     hkUnaryActionCinfo_hkUnaryActionCinfo();
     ((HeightFieldResetCall*)((char*)this + 0x10))->Reset();
@@ -195,42 +197,43 @@ void* __thiscall CellMopp::Destroy(unsigned int flags)
     return this;
 }
 
-extern "C" void* DAT_0104dbac;
-extern "C" int DAT_012682cc;
-struct FUN_00622390_Class
+extern "C" void* bhkBvTreeShape_vftable; // src: EXE 0x0104dbac (old: DAT_0104dbac)
+extern "C" int bhkBvTreeShape_iCount; // src: XBOX_RETAIL_PDB 0x830fea60 (confidence: medium) (old: DAT_012682cc)
+struct bhkBvTreeShape_View2 // src: XBOX_RETAIL_PDB 0x8242e0e0 (old: FUN_00622390_Class)
 {
-    void __thiscall FUN_0056e6f0();
+    void __thiscall bhkShape_Constructor();
     void* __thiscall bhkBvTreeShape_bhkBvTreeShape();
 };
 // @fnv 0x00622390
 // src: EXE 0x00622390
 // pdb: bhkBvTreeShape::bhkBvTreeShape | CellMopp.obj | retail, upstream name already matches, high
-void* __thiscall FUN_00622390_Class::bhkBvTreeShape_bhkBvTreeShape()
+void* __thiscall bhkBvTreeShape_View2::bhkBvTreeShape_bhkBvTreeShape()
 {
-    FUN_0056e6f0();
-    *(void**)this = &DAT_0104dbac;
-    ++DAT_012682cc;
+    bhkShape_Constructor();
+    *(void**)this = &bhkBvTreeShape_vftable;
+    ++bhkBvTreeShape_iCount;
     return this;
 }
 
-struct FUN_00622440_Class
+struct bhkTriSampledHeightFieldBvTreeShape_View // src: XBOX_RETAIL_PDB 0x8242e238 (old: FUN_00622440_Class)
 {
-    void __thiscall FUN_00caff80();
-    void* __thiscall FUN_00622440(unsigned int flags);
+    void __thiscall bhkTriSampledHeightFieldBvTreeShape_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
     static void operator delete(void* p, unsigned int size);
 };
 
 // @fnv 0x00622440
+// src: XBOX_RETAIL_PDB 0x8242e238
 // pdb: bhkTriSampledHeightFieldBvTreeShape::`scalar deleting destructor' | CellMopp.obj | retail, vtable slot, high
-void* __thiscall FUN_00622440_Class::FUN_00622440(unsigned int flags)
+void* __thiscall bhkTriSampledHeightFieldBvTreeShape_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00caff80();
+    bhkTriSampledHeightFieldBvTreeShape_Destructor();
     if (flags & 1)
         operator delete(this, 0x14);
     return this;
 }
 
-struct This5380d0
+struct bhkWorld_View53 // src: XBOX_RETAIL_PDB 0x823545e8 (old: This5380d0)
 {
     bool bhkWorld_RemoveBody(unsigned int);
 };
@@ -254,26 +257,26 @@ void CellMopp::Kill()
         {
             unsigned int p = *(Flt*)((Arr*)((char*)this + 8))->GetAt(i);
             if (p)
-                ((This5380d0*)pArray)->bhkWorld_RemoveBody(p);
+                ((bhkWorld_View53*)pArray)->bhkWorld_RemoveBody(p);
         }
     }
 }
 
 void __cdecl operator delete(void* p, unsigned int size);
-struct FUN_00ca4da0
+struct bhkBvTreeShape_View3 // src: EXE 0x0104dbac (old: FUN_00ca4da0)
 {
-    ~FUN_00ca4da0();
+    ~bhkBvTreeShape_View3();
 };
-struct FUN_006223f0 : FUN_00ca4da0
+struct bhkBvTreeShape_View8 : bhkBvTreeShape_View3 // src: XBOX_RETAIL_PDB 0x8242e168 (old: FUN_006223f0)
 {
     void* __thiscall Delete(unsigned int flags);
 };
 // Runs the base destructor, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x006223f0
 // pdb: bhkBvTreeShape::`scalar deleting destructor' | CellMopp.obj | retail, vtable slot, high
-void* FUN_006223f0::Delete(unsigned int flags)
+void* bhkBvTreeShape_View8::Delete(unsigned int flags)
 {
-    this->FUN_00ca4da0::~FUN_00ca4da0();
+    this->bhkBvTreeShape_View3::~bhkBvTreeShape_View3();
     if (flags & 1)
         operator delete(this, 0x14);
     return this;
@@ -297,41 +300,42 @@ void* HeightFieldSampleParameters::Reset()
     return this;
 }
 
-extern int DAT_011cc1c8;
+extern int CellMopp_iCMCount; // src: XBOX_RETAIL_PDB 0x8306c510 (old: DAT_011cc1c8)
 
 // @fnv 0x00621dc0
 // pdb: CellMopp::~CellMopp | CellMopp.obj | retail, upstream name already matches, high
 CellMopp::~CellMopp()
 {
-    --DAT_011cc1c8;
+    --CellMopp_iCMCount;
     Remove();
 }
 
 extern int g_i622310Count;
 
-class B622310Base
+class bhkBvTreeShape_View6 // src: XBOX_RETAIL_PDB 0x8242e0e0 (old: B622310Base)
 {
   public:
     int unk04;
 
-    B622310Base();
-    virtual ~B622310Base();
+    bhkBvTreeShape_View6();
+    virtual ~bhkBvTreeShape_View6();
 };
 
-class FUN_00622310 : public B622310Base
+class bhkTriSampledHeightFieldBvTreeShape : public bhkBvTreeShape_View6 // src: EXE 0x0104dac4 (old: FUN_00622310)
 {
   public:
     void bhkTriSampledHeightFieldBvTreeShape_Init(void* arInfo);
 
-    FUN_00622310(void* pvArg);
-    virtual ~FUN_00622310();
+    bhkTriSampledHeightFieldBvTreeShape(void* pvArg);
+    virtual ~bhkTriSampledHeightFieldBvTreeShape();
 };
 
 // Calls FUN_00cb0820 with pvArg, then increments g_i622310Count.
 // @fnv 0x00622310
+// src: XBOX_RETAIL_PDB 0x8242e1c0
 // pdb: bhkTriSampledHeightFieldBvTreeShape::bhkTriSampledHeightFieldBvTreeShape | CellMopp.obj | debug, object-file run extension, low
 // pdb params: arInfo
-FUN_00622310::FUN_00622310(void* pvArg)
+bhkTriSampledHeightFieldBvTreeShape::bhkTriSampledHeightFieldBvTreeShape(void* pvArg)
 {
     bhkTriSampledHeightFieldBvTreeShape_Init(pvArg);
     g_i622310Count++;
@@ -405,13 +409,13 @@ struct FUN_00622730_S : public B006815c0
     void NiQuaternion_FromAngleAxisX(float fAngle);
 };
 
-struct FUN_005610f0_Class
+struct bhkRigidBody_View8 // src: XBOX_DEBUG_PDB 0x826eb148 (old: FUN_005610f0_Class)
 {
     void bhkRigidBody_SetNiPosition(NiPoint3* arPos);
     void bhkRigidBody_SetNiRotation(FUN_00622730_S* arRot);
 };
 
-struct FUN_0056d2c0_Class
+struct bhkWorld_View9 // src: XBOX_DEBUG_PDB 0x826fd158 (old: FUN_0056d2c0_Class)
 {
     void bhkWorld_Add(void* apObj);
     void bhkWorld_SetDebugObjectColor(void* apObject, unsigned int aiColor);
@@ -420,10 +424,11 @@ struct FUN_0056d2c0_Class
 unsigned int __cdecl PackBytesBigEndian(int r, int g, int b, int a);
 
 // @fnv 0x00622590
+// src: XBOX_RETAIL_PDB 0x8242e290
 // pdb: CellMopp::Make | CellMopp.obj | debug, call graph, medium
 // pdb params: apWorld, arPosition, arRotation
 // pdb locals: bres, fy, K, rot, I, fx, J, pos, prb
-bool CellMopp::PlaceGridObjects(bhkWorld* p1, const NiPoint3* pPos, int p3)
+bool CellMopp::CellMopp_Make(bhkWorld* p1, const NiPoint3* pPos, int p3)
 {
     bool bResultTmp = false;
     if (p1 && QCreated())
@@ -437,7 +442,7 @@ bool CellMopp::PlaceGridObjects(bhkWorld* p1, const NiPoint3* pPos, int p3)
             float _offsetX = -2048.0f;
             for (unsigned int j8 = 0; j8 < 2; j8++)
             {
-                FUN_005610f0_Class* pObj4 = (FUN_005610f0_Class*)(bhkRigidBody*)spRigidBodyA.GetAt(kIdx++);
+                bhkRigidBody_View8* pObj4 = (bhkRigidBody_View8*)(bhkRigidBody*)spRigidBodyA.GetAt(kIdx++);
                 NiPoint3 kPos = *pPos;
                 kPos.x += _offsetX;
                 kPos.y += offsetY2;
@@ -451,9 +456,9 @@ bool CellMopp::PlaceGridObjects(bhkWorld* p1, const NiPoint3* pPos, int p3)
         {
             for (unsigned int k = 0; k < (unsigned int)NiTArray_char_NiTMallocInterface_char_GetEffectiveSize(&spRigidBodyA); k++)
             {
-                FUN_005610f0_Class* pObj3 = (FUN_005610f0_Class*)(bhkRigidBody*)spRigidBodyA.GetAt(k);
-                ((FUN_0056d2c0_Class*)p1)->bhkWorld_Add(pObj3);
-                ((FUN_0056d2c0_Class*)p1)->bhkWorld_SetDebugObjectColor(pObj3, PackBytesBigEndian(0xdc, 0x96, 0x28, 0xff));
+                bhkRigidBody_View8* pObj3 = (bhkRigidBody_View8*)(bhkRigidBody*)spRigidBodyA.GetAt(k);
+                ((bhkWorld_View9*)p1)->bhkWorld_Add(pObj3);
+                ((bhkWorld_View9*)p1)->bhkWorld_SetDebugObjectColor(pObj3, PackBytesBigEndian(0xdc, 0x96, 0x28, 0xff));
             }
         }
     }

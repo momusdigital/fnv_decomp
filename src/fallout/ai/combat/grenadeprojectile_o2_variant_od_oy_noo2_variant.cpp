@@ -40,7 +40,7 @@ class RigidBodyMotionAccess
     void SetLinearVelocity(ProjectileVelocityVector* arVel);
 };
 
-bhkCollisionObject* __cdecl FUN_0043b610(void* pvRoot);
+bhkCollisionObject* __cdecl bhkCollisionObject_GetbhkCollisionObject(void* pvRoot);
 bool __cdecl bhkRigidBody_IsMotionTypeDynamic(int* areMotion);
 bool __cdecl Projectile_IsValidImpact(TESObjectREFR* apCollidee, int apTargetCollidable, void* apProjectile, void* apProjectileBase);
 void __cdecl TESHavokUtilities_AddVelocity(void* pvRoot, const void* pvPos, int iFlag);
@@ -205,7 +205,7 @@ class GrenadeImpactState
 
     void* GetProjectileBase();
     bool ProcessCollision(TESObjectREFR* apCollidee, int aContactPoint, int aContactNormal, int apTargetCollidable, int aiKey, int aeForceMaterial);
-    float FUN_00885bd0();
+    float CombatController_GetRunSpeedMult();
     void GrenadeProjectile_ProcessBounce();
     bool GrenadeProjectile_AddImpact(TESObjectREFR* apCollidee, int aContactPoint, int aContactNormal, int apTargetCollidable, int aiKey, int aeForceMaterial);
 };
@@ -219,7 +219,7 @@ bool GrenadeImpactState::GrenadeProjectile_AddImpact(TESObjectREFR* apCollidee, 
 {
     if (g_kGameMode9B4.GetMode() == 4)
     {
-        bhkCollisionObject* pkNode = FUN_0043b610(Get3D());
+        bhkCollisionObject* pkNode = bhkCollisionObject_GetbhkCollisionObject(Get3D());
         if (pkNode)
         {
             RigidBodyMotionAccess* pkObject = reinterpret_cast<RigidBodyMotionAccess*>(pkNode->bhkNiCollisionObject_GetWorldObject());
@@ -246,7 +246,7 @@ bool GrenadeImpactState::GrenadeProjectile_AddImpact(TESObjectREFR* apCollidee, 
         {
             TESHavokUtilities_AddVelocity(Get3D(), g_kZeroPoint9B4, 1);
         }
-        else if (FUN_00885bd0() == 0.0)
+        else if (CombatController_GetRunSpeedMult() == 0.0)
         {
             GrenadeProjectile_ProcessBounce();
             m_bHasImpactData = true;
@@ -260,12 +260,12 @@ bool GrenadeImpactState::GrenadeProjectile_AddImpact(TESObjectREFR* apCollidee, 
 struct hkVector4Mul
 {
     __m128 m_vComponents;
-    void MultiplyComponentsInPlace(const hkVector4Mul& a);
+    void hkVector4_mul4_2(const hkVector4Mul& a);
 };
 // @fnv 0x009b4670
-// src: GUESS 0x009b4670 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x82d83ff0
 // pdb: GrenadeProjectile::GrenadeProjectile | GrenadeProjectile.obj | retail, object-file run extension, low
-void hkVector4Mul::MultiplyComponentsInPlace(const hkVector4Mul& a)
+void hkVector4Mul::hkVector4_mul4_2(const hkVector4Mul& a)
 {
     m_vComponents = _mm_mul_ps(m_vComponents, a.m_vComponents);
 }

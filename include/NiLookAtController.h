@@ -23,13 +23,13 @@ public:
     virtual void Update(NiUpdateData& UpdateData);
 
     void* Destroy(unsigned int flags);
-    void* FUN_00a4cd40(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
     void LinkObject_00a4c840(NiStream& stream);
-    NiLookAtController* CreateClone_00a4cd60(void* process);
-    void LoadBinary_00a4ce20(NiStream& stream);
-    bool RegisterStreamables_00a4c860(NiStream& stream);
-    void SaveBinary_00a4cea0(NiStream* stream);
-    bool IsEqual_00a4c890(NiLookAtController* other);
+    NiLookAtController* CreateClone(void* process);
+    void NiLookAtController_LoadBinary(NiStream& stream);
+    bool NiLookAtController_RegisterStreamables(NiStream& stream);
+    void NiLookAtController_SaveBinary(NiStream* stream);
+    bool NiLookAtController_IsEqual(NiLookAtController* other);
     void LookupAndLinkItem(void* item);
     void AppendString(StrArr* strings);
     void SetBit(bool value, unsigned short mask);

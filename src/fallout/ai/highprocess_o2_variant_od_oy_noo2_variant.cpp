@@ -31,7 +31,7 @@ struct xHasFilter
 struct xVec4
 {
     float m_q[4];
-    void SetFromScaledVector3(const xPoint3*);
+    void bhkVector4_NI2HK(const xPoint3*);
 };
 struct __declspec(align(16)) xCinfo
 {
@@ -116,10 +116,10 @@ struct xCell
 {
     void* FUN_008d6f30();
 };
-void* __fastcall xFUN_004543c0(void*);
+void* __fastcall TESObjectCELL_GetbhkWorld_2(void*);
 struct xSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 extern xSetting xg_setting_11e029c;
 struct xMiddle
@@ -637,7 +637,7 @@ struct xActor
     char m_pad04[0x64];
     xMiddle* m_68;
     xCell* FUN_008d6f30();
-    float TESObjectREFR_GetScale_00567400();
+    float TESObjectREFR_GetScale_2();
 };
 struct xController
 {
@@ -823,7 +823,7 @@ void xController::HighProcess_SetupPhantom(xActor* apActor)
         if (!m_434.Modelloader_GetReferencedThis())
         {
             xPoint3 HALF = *apActor->m_68->FUN_5f0()->FUN_00500940();
-            float fActorScale = apActor->TESObjectREFR_GetScale_00567400();
+            float fActorScale = apActor->TESObjectREFR_GetScale_2();
             if (HALF.y > HALF.z)
                 HALF.y = HALF.y * fActorScale;
             else
@@ -839,11 +839,11 @@ void xController::HighProcess_SetupPhantom(xActor* apActor)
             xCinfo CINFO;
             CINFO.m_uiFilterInfo = FILTER.Modelloader_GetReferencedThis();
             CINFO.m_pCollisionShape = xFUN_004ae750(SHAPE);
-            CINFO.m_vContactPosition.SetFromScaledVector3(apActor->FUN_1f4());
+            CINFO.m_vContactPosition.bhkVector4_NI2HK(apActor->FUN_1f4());
             m_434.FUN_0066b0d0(new xBody(&CINFO));
-            m_438 = *xg_setting_11e029c.Setting_Float_00403e20();
+            m_438 = *xg_setting_11e029c.Setting_Float_2();
         }
-        void* WORLD = xFUN_004543c0(apActor->FUN_008d6f30());
+        void* WORLD = TESObjectCELL_GetbhkWorld_2(apActor->FUN_008d6f30());
         m_434->FUN_9c(WORLD);
     }
 }
@@ -863,7 +863,7 @@ struct __declspec(align(16)) xVec4
     xM128 m_vComponents;
     xVec4();
 };
-xVec4* xFUN_004a3e00(xVec4*, const xP3&);
+xVec4* NI2HK_2(xVec4*, const xP3&);
 extern int xg_126825c;
 struct xConvexShape
 {
@@ -886,6 +886,6 @@ xBoxShape::xBoxShape(const xP3& akHalfExtents)
 {
     ++xg_126825c;
     xVec4 HALF;
-    bhkBoxShape_Init(xFUN_004a3e00(&HALF, akHalfExtents));
+    bhkBoxShape_Init(NI2HK_2(&HALF, akHalfExtents));
 }
 }  // namespace fnv_008e5100

@@ -23,12 +23,12 @@ inline void* __cdecl operator new(unsigned int, void* memory) throw()
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niscreentexture.cpp
 
-extern const void* g_011f5ee0;
+extern const void* NiScreenTexture_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831076b4 (old: g_011f5ee0)
 
 // @fnv 0x00a955f0
 const NiRTTI* NiScreenTexture::GetRTTI() const
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011f5ee0);
+    return reinterpret_cast<const NiRTTI*>(&NiScreenTexture_ms_RTTI);
 }
 
 // Calls NiObject::RegisterStreamables on the stream, then registers the texturing property's streamables; returns false if the base call fails.
@@ -43,15 +43,15 @@ bool NiScreenTexture::RegisterStreamables(NiStream& kStream)
     return true;
 }
 
-extern int DAT_010a048c;
+extern int NiScreenTexture_vftable; // src: EXE 0x010a048c (old: DAT_010a048c)
 void __cdecl _NiFreeAlias(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 // @fnv 0x00a95590
-// src: GUESS 0x00a95590 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82c3cb78
 // pdb: NiScreenTexture::~NiScreenTexture | NiScreenTexture.obj | retail, object-file run extension, low
-void NiScreenTexture::ReleaseReference_00a95590()
+void NiScreenTexture::NiScreenTexture_Destructor()
 {
-    *reinterpret_cast<void**>(this) = (void*)&DAT_010a048c;
+    *reinterpret_cast<void**>(this) = (void*)&NiScreenTexture_vftable;
     NiRenderer* r = NiRenderer::ms_pRenderer;
     if (r)
     {
@@ -72,10 +72,11 @@ void NiScreenTexture::ReleaseReference_00a95590()
 void __cdecl _delete(void*, unsigned int);
 // Calls FUN_00a95590, then if flags has bit 1 set frees this with size 0x20, and returns this.
 // @fnv 0x00a95740
+// src: XBOX_RETAIL_PDB 0x82c3cda0
 // pdb: NiScreenTexture::`scalar deleting destructor' | NiScreenTexture.obj | retail, object-file gap fill, high
-void* __thiscall NiScreenTexture::FUN_00a95740(unsigned int flags)
+void* __thiscall NiScreenTexture::ScalarDeletingDestructor(unsigned int flags)
 {
-    ReleaseReference_00a95590();
+    NiScreenTexture_Destructor();
     if (flags & 1)
         _delete(this, sizeof(NiScreenTexture));
     return this;
@@ -144,8 +145,8 @@ void NiScreenTexture::SaveBinary(NiStream& kStream)
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spTexProp));
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int bytes);
-void __cdecl _NiFree_00aa10f0(void* memory);
+void* __cdecl _NiMalloc_2(unsigned int bytes);
+void __cdecl _NiFree_2(void* memory);
 
 struct ScreenRectArray
 {
@@ -167,7 +168,7 @@ void ScreenRectArray::NiTSet_NiScreenTexture_ScreenRect_NiTMallocInterface_NiScr
         RendererDataRecord* pNew;
         if (uiNewSize > 0)
         {
-            pNew = static_cast<RendererDataRecord*>(_NiMalloc_00aa1070(uiNewSize * sizeof(RendererDataRecord)));
+            pNew = static_cast<RendererDataRecord*>(_NiMalloc_2(uiNewSize * sizeof(RendererDataRecord)));
             for (unsigned int i = 0; i < m_uiAllocatedCapacity; ++i)
             {
                 pNew[i] = m_pBase[i];
@@ -177,7 +178,7 @@ void ScreenRectArray::NiTSet_NiScreenTexture_ScreenRect_NiTMallocInterface_NiScr
         {
             pNew = 0;
         }
-        _NiFree_00aa10f0(m_pBase);
+        _NiFree_2(m_pBase);
         m_pBase = pNew;
         m_uiElementCount = uiNewSize;
     }
@@ -244,7 +245,7 @@ void* __cdecl Object_DispatchCommandFour(unsigned int size);
 static inline void InitScreenTextureBase(NiScreenTexture* p) throw()
 {
     ::new (p) NiObject;
-    *reinterpret_cast<void**>(p) = &DAT_010a048c;
+    *reinterpret_cast<void**>(p) = &NiScreenTexture_vftable;
 }
 
 // @fnv 0x00a958b0
@@ -257,7 +258,7 @@ NiScreenTexture* __cdecl NiScreenTexture_CreateObject()
     if (p != 0)
     {
         ::new (p) NiObject;
-        *reinterpret_cast<void* volatile*>(p) = (void*)&DAT_010a048c;
+        *reinterpret_cast<void* volatile*>(p) = (void*)&NiScreenTexture_vftable;
         *(RendererDataRecord* volatile*)&p->m_kScreenRects = 0;
         *(unsigned int*)&p->m_uiElementCount = 0;
         *(unsigned int*)&p->m_uiAllocatedCapacity = 0;

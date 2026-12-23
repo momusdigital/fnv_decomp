@@ -3,34 +3,34 @@
 
 #include "havok/hkMotionState.h"
 
-struct FUN_00c9ea90_Base
+struct hkpWorldObject_View10 // src: XBOX_RETAIL_PDB 0x829ad508 (old: FUN_00c9ea90_Base)
 {
     virtual void b0();
-    FUN_00c9ea90_Base(int a, int b);
+    hkpWorldObject_View10(int a, int b);
 };
 
-struct FUN_00c9ea90 : FUN_00c9ea90_Base
+struct hkpPhantom_View3 : hkpWorldObject_View10 // src: EXE 0x010c7214 (old: FUN_00c9ea90)
 {
     virtual void v0();
-    FUN_00c9ea90(int a1);
+    hkpPhantom_View3(int a1);
 };
 
-struct __declspec(align(16)) FUN_00827200_class
+struct __declspec(align(16)) hkQuaternion_View2 // src: XBOX_RETAIL_PDB 0x829b6020 (old: FUN_00827200_class)
 {
     int unk00;
     int unk04;
     void __thiscall FUN_00cb26e0(int);
 };
 
-struct FUN_00cf2410_class
+struct hkMotionState_View // src: XBOX_RETAIL_PDB 0x829cf518 (old: FUN_00cf2410_class)
 {
     int __thiscall hkMotionState_initMotionState(int, void*);
 };
 
-class FUN_00c9ea40_cls : public FUN_00c9ea90
+class hkpShapePhantom_View6 : public hkpPhantom_View3 // src: EXE 0x010c7254 (old: FUN_00c9ea40_cls)
 {
   public:
-    virtual ~FUN_00c9ea40_cls();
+    virtual ~hkpShapePhantom_View6();
     virtual void v1();
 
     int unk04;
@@ -80,17 +80,18 @@ class FUN_00c9ea40_cls : public FUN_00c9ea90
     __declspec(property(get=GetSweptStorage)) hkMotionState m_swept;
     __forceinline hkMotionState& GetSweptStorage() { return *reinterpret_cast<hkMotionState*>(m_sweptStorage); }
 
-    FUN_00c9ea40_cls(int a, int b);
+    hkpShapePhantom_View6(int a, int b);
 };
 
 // Calls the base constructor, initializes a temporary from b, passes it with b + 0x30 to FUN_00cf2410, and points m_motionPtr at m_swept.
 // @fnv 0x00c9ea40
+// src: XBOX_RETAIL_PDB 0x8296fbf8
 // pdb: hkpShapePhantom::hkpShapePhantom | hkpShapePhantom.obj | retail, call graph (shared callers), medium
 // pdb params: flag
-FUN_00c9ea40_cls::FUN_00c9ea40_cls(int a, int b) : FUN_00c9ea90(a)
+hkpShapePhantom_View6::hkpShapePhantom_View6(int a, int b) : hkpPhantom_View3(a)
 {
-    FUN_00827200_class tmp;
+    hkQuaternion_View2 tmp;
     tmp.FUN_00cb26e0(b);
-    ((FUN_00cf2410_class*)&m_swept)->hkMotionState_initMotionState(b + 0x30, &tmp);
+    ((hkMotionState_View*)&m_swept)->hkMotionState_initMotionState(b + 0x30, &tmp);
     m_motionPtr = &m_swept;
 }

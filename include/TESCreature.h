@@ -64,22 +64,22 @@ public:
     NiNode* Create3DModel(TESObjectREFR* apRef);
     void UpdateModel3D(TESObjectREFR* reference, bool weapon, bool armor, bool update);
 
-    bool Compare_005f9b90(TESForm* apCompare);
+    bool TESCreature_Compare(TESForm* apCompare);
     bool TESForm_CompareAllComponents(TESCreature* apCompare);
     unsigned char ShadowSceneNode_GetDisableLightUpdate();
     float TESObjectWEAP_GetShotsPerSecond();
     float TESEffectShader_GetAddOnScaleStart();
     float GetFootWeight();
-    SOUND_LEVEL FUN_009c0070();
+    SOUND_LEVEL BGSSaveLoadFile_GetFilePosition_2();
     void TESBoundObject_CopyBoundData(TESCreature* other);
-    unsigned char FUN_0059f3a0();
+    unsigned char TESCreature_GetCreatureType();
     void SetTypeAtOffset12C(unsigned char value);
     void FUN_005f8bd0(BGSListForm* list);
     void FUN_00507780(float value);
     SoundOps* PickCreatureSound(int type);
     void* Return_0();
     bool IsHumanoidCreature() const;
-    void FUN_005f9e00(Actor* actor, bool weapon, bool armor, bool update);
+    void TESCreature_InitDefaultWorn(Actor* actor, bool weapon, bool armor, bool update);
 
     union
     {

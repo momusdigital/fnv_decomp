@@ -14,7 +14,7 @@ public:
     virtual ~hkpLinearParametricCurve() throw();
 
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
 
     hkReal m_smoothingFactor; // src: XBOX_RETAIL_PDB +0x8 (old: m_fSmoothingValue)

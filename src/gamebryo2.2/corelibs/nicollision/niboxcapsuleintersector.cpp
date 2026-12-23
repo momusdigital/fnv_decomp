@@ -36,7 +36,7 @@ struct Struct3C
     Struct24 bounds;
 };
 
-float NiSqrDistance_Compute_00eb50f0(Struct24* b, Struct60* t, float* res, int* u1, int* u2, int* u3);
+float NiSqrDistance_Compute_4(Struct24* b, Struct60* t, float* res, int* u1, int* u2, int* u3);
 
 struct TestClass
 {
@@ -70,7 +70,7 @@ float TestClass::NiBoxCapsuleIntersector_Pseudodistance(const NiPoint3& kV0, con
     boundsCopy.min += vOffset;
 
     float res;
-    return NiSqrDistance_Compute_00eb50f0(&boundsCopy, &dataCopy, &res, &unk44, &unk48, &unk4c) * unk40 - 1.0;
+    return NiSqrDistance_Compute_4(&boundsCopy, &dataCopy, &res, &unk44, &unk48, &unk4c) * unk40 - 1.0;
 }
 
 struct Inner
@@ -81,7 +81,7 @@ struct Inner
     NiPoint3* Compute(const NiPoint3* p, int sx, int sy, int sz, NiPoint3 diff);
 };
 
-struct FUN_00eb3a00_cls
+struct NiBoxCapsuleIntersector_View // src: XBOX_RETAIL_PDB 0x82bddb28 (old: FUN_00eb3a00_cls)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     float s0;
@@ -116,7 +116,7 @@ inline void Scale(NiPoint3& result, const NiPoint3& v, float s)
 // pdb: NiBoxCapsuleIntersector::ComputeContactInformation | NiBoxCapsuleIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1
 // pdb locals: aiSign, i, kRelVel
-void FUN_00eb3a00_cls::NiBoxCapsuleIntersector_ComputeContactInformation(const NiPoint3* kV0, const NiPoint3* kV1)
+void NiBoxCapsuleIntersector_View::NiBoxCapsuleIntersector_ComputeContactInformation(const NiPoint3* kV0, const NiPoint3* kV1)
 {
     NiPoint3 t;
     Scale(t, *kV0, s0);

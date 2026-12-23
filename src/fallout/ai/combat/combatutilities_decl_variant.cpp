@@ -45,12 +45,12 @@ class LookTarget
 public:
     void* TESObjectCELL_Pick(BhkPickData* arResult);
 };
-class GlobalObject_0045d260
+class TutorialMenu_View4 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: GlobalObject_0045d260)
 {
   public:
     bool IsInCombat();
 };
-extern GlobalObject_0045d260 g_011f1c7c;
+extern TutorialMenu_View4 CombatAILOS; // src: XBOX_RETAIL_PDB 0x8308a794 (old: g_011f1c7c)
 float __cdecl CombatUtilities_GetAttackerFiringZOffset(TESObjectREFR* apAttacker, int abIgnoreCrouch);
 float __cdecl CombatUtilities_GetTargetFiringZOffset(TESObjectREFR* apTarget, int aeTargetSegmentInView, bool abIgnoreCrouch);
 TESObjectREFR* __cdecl TESObjectREFR_FindReferenceFor3D(void* hit);
@@ -62,7 +62,7 @@ TESObjectREFR* __cdecl TESObjectREFR_FindReferenceFor3D(void* hit);
 bool __cdecl CombatUtilities_CalculateLOS(Actor* apAttacker, TESObjectREFR* apTarget, const NiPoint3& arAttackerLocation, const NiPoint3& arTargetLocation,
                           int abIgnoreCrouch, int aiCollisionLayer)
 {
-    g_011f1c7c.IsInCombat();
+    CombatAILOS.IsInCombat();
     int layer = 37;
     if (aiCollisionLayer != -1)
         layer = aiCollisionLayer;
@@ -72,15 +72,15 @@ bool __cdecl CombatUtilities_CalculateLOS(Actor* apAttacker, TESObjectREFR* apTa
     if (apTarget)
         end.z += CombatUtilities_GetTargetFiringZOffset(apTarget, 2, true);
     BhkPickData ray;
-    HandleRef filter = apAttacker->FUN_00931ed0();
+    HandleRef filter = apAttacker->MobileObject_DeleteCurrentProcess();
     if (apTarget && apTarget->IsMobileObject())
     {
         Actor* mobile = static_cast<Actor*>(apTarget);
-        filter = mobile->FUN_00931ed0();
+        filter = mobile->MobileObject_DeleteCurrentProcess();
     }
     hkpClosestRayHitCollector collector(layer, reinterpret_cast<const SightFilter*>(&filter));
     ray.bhkPickData_SetClosestCollector(&collector);
-    filter = apAttacker->FUN_00931ed0();
+    filter = apAttacker->MobileObject_DeleteCurrentProcess();
     filter.CFilter_SetLayer(layer);
     ray.bhkPickData_SetFilter(filter);
     ray.bhkPickData_SetFrom(start);
@@ -88,15 +88,15 @@ bool __cdecl CombatUtilities_CalculateLOS(Actor* apAttacker, TESObjectREFR* apTa
     void* hit = apAttacker->FUN_008d6f30()->TESObjectCELL_Pick(&ray);
     if (!hit)
     {
-        g_011f1c7c.IsInCombat();
+        CombatAILOS.IsInCombat();
         return true;
     }
     TESObjectREFR* hitRef = TESObjectREFR_FindReferenceFor3D(hit);
     if (apTarget && hitRef == apTarget)
     {
-        g_011f1c7c.IsInCombat();
+        CombatAILOS.IsInCombat();
         return true;
     }
-    g_011f1c7c.IsInCombat();
+    CombatAILOS.IsInCombat();
     return false;
 }

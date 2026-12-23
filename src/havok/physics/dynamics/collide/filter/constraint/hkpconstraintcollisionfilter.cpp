@@ -90,9 +90,9 @@ __forceinline void hkpWorld::unlockAndAttemptToExecutePendingOperations()
     if (m_criticalOperationsLockCount == 0 && !m_blockExecutingPendingOperations.m_cBooleanValue)
     {
         if (m_pendingOperationsCount)
-            FUN_00c91120();
+            hkpWorld_internal_executePendingOperations();
         if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount)
-            UpdateFields_00c91140();
+            hkpWorld_internal_executePendingBodyOperations();
     }
 }
 
@@ -145,18 +145,19 @@ struct S_00d87e30_Base
 };
 struct S_00d87e30_Listener
 {
-    virtual void ProcessCollisionEvent(S_00d87e30_Event* pEvent);
+    virtual void constraintRemovedCallback(S_00d87e30_Event* pEvent);
 };
-struct S_00d87e30 : S_00d87e30_Base, S_00d87e30_Listener
+struct hkpConstraintCollisionFilter_View3 : S_00d87e30_Base, S_00d87e30_Listener // src: XBOX_RETAIL_PDB 0x82a7a5d8 (old: S_00d87e30)
 {
     int hkpPairCollisionFilter_enableCollisionsBetween(hkpEntity* entityA, hkpEntity* entityB);
-    virtual void ProcessCollisionEvent(S_00d87e30_Event* constraint);
+    virtual void constraintRemovedCallback(S_00d87e30_Event* constraint);
 };
 // Validates the event's two entities and collision filter, then locks the world, dispatches the collision pair, and unlocks it.
 // @fnv 0x00d87e30
+// src: XBOX_RETAIL_PDB 0x82a7a5d8
 // pdb: hkpConstraintCollisionFilter::constraintRemovedCallback | hkpConstraintCollisionFilter.obj | retail, vtable slot, high
 // pdb params: constraint
-void S_00d87e30::ProcessCollisionEvent(S_00d87e30_Event* constraint)
+void hkpConstraintCollisionFilter_View3::constraintRemovedCallback(S_00d87e30_Event* constraint)
 {
     if (!constraint || constraint->m_typed->getType() == 11)
         return;
@@ -212,7 +213,7 @@ class Cls40
 int __cdecl CallA(void* a, void* b);
 void __cdecl CallB(void* agent);
 
-class FUN_00d87d70_cls
+class hkpConstraintCollisionFilter_View5 // src: XBOX_RETAIL_PDB 0x82a7a4d8 (old: FUN_00d87d70_cls)
 {
   public:
     void hkpConstraintCollisionFilter_constraintAddedCallback(A* constraint);
@@ -223,7 +224,7 @@ class FUN_00d87d70_cls
 // src: HAVOK_LIB 0x00d87d70
 // pdb: hkpConstraintCollisionFilter::constraintAddedCallback | hkpConstraintCollisionFilter.obj | retail, upstream name already matches, high
 // pdb params: constraint
-void FUN_00d87d70_cls::hkpConstraintCollisionFilter_constraintAddedCallback(A* constraint)
+void hkpConstraintCollisionFilter_View5::hkpConstraintCollisionFilter_constraintAddedCallback(A* constraint)
 {
     if (constraint == 0)
     {
@@ -271,7 +272,7 @@ void FUN_00d87d70_cls::hkpConstraintCollisionFilter_constraintAddedCallback(A* c
     }
     if (d->m_pendingOperationsCount != 0)
     {
-        d->FUN_00c91120();
+        d->hkpWorld_internal_executePendingOperations();
     }
     if (d->m_pendingOperationQueueCount != 1)
     {
@@ -281,7 +282,7 @@ void FUN_00d87d70_cls::hkpConstraintCollisionFilter_constraintAddedCallback(A* c
     {
         return;
     }
-    d->UpdateFields_00c91140();
+    d->hkpWorld_internal_executePendingBodyOperations();
 }
 
 struct S_00d87f60_Arg
@@ -317,7 +318,7 @@ struct PendingWorldOperationReceiver
 {
     void hkpWorld_queueOperation(void* operation);
 };
-struct S_00d87f60
+struct hkpConstraintCollisionFilter_View7 // src: XBOX_RETAIL_PDB 0x82a7a788 (old: S_00d87f60)
 {
     int unk00;
     void hkpConstraintCollisionFilter_constraintRepairedCallback(S_00d87f60_Arg*);
@@ -327,7 +328,7 @@ struct S_00d87f60
 // pdb: hkpConstraintCollisionFilter::constraintRepairedCallback | hkpConstraintCollisionFilter.obj | retail, upstream name already matches, high
 // pdb params: event
 // pdb locals: op
-void S_00d87f60::hkpConstraintCollisionFilter_constraintRepairedCallback(S_00d87f60_Arg* event)
+void hkpConstraintCollisionFilter_View7::hkpConstraintCollisionFilter_constraintRepairedCallback(S_00d87f60_Arg* event)
 {
     hkpWorld* obj = event->unk00;
     if (obj->m_criticalOperationsLockCount != 0)
@@ -499,15 +500,15 @@ struct D87FD0Secondary
     virtual void FUN_00d87fd0();
 };
 
-struct D87FD0Object : D87FD0Primary, D87FD0Secondary
+struct hkpConstraintCollisionFilter_View : D87FD0Primary, D87FD0Secondary // src: XBOX_RETAIL_PDB 0x82a7a828 (old: D87FD0Object)
 {
-    D87FD0Object();
+    hkpConstraintCollisionFilter_View();
 
 // @fnv 0x00d87fd0
     virtual void FUN_00d87fd0();
 };
 
-D87FD0Object::D87FD0Object()
+hkpConstraintCollisionFilter_View::hkpConstraintCollisionFilter_View()
 {}
 
 struct D87FE0Primary
@@ -524,16 +525,16 @@ struct D87FE0Secondary
     virtual void AdjustThisAndForward_00d87fe0();
 };
 
-struct D87FE0Object : D87FE0Primary, D87FE0Secondary
+struct hkpConstraintCollisionFilter_View2 : D87FE0Primary, D87FE0Secondary // src: XBOX_RETAIL_PDB 0x82a7a828 (old: D87FE0Object)
 {
-    D87FE0Object();
+    hkpConstraintCollisionFilter_View2();
 
 // @fnv 0x00d87fe0
 // src: GUESS 0x00d87fe0 (confidence: low)
     virtual void AdjustThisAndForward_00d87fe0();
 };
 
-D87FE0Object::D87FE0Object()
+hkpConstraintCollisionFilter_View2::hkpConstraintCollisionFilter_View2()
 {}
 
 namespace fnv_00d87ff0 {
@@ -635,7 +636,7 @@ struct Owner_d87f00
     void hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(unsigned int aValue, Flag_d87f00 aFlag);
 };
 
-struct S_00d87f00
+struct hkpConstraintCollisionFilter_View6 // src: XBOX_RETAIL_PDB 0x82a7a708 (old: S_00d87f00)
 {
     int unk00;
     void hkpConstraintCollisionFilter_constraintBreakingCallback(ConstraintFilterWorldCallbackContext* event);
@@ -647,7 +648,7 @@ struct S_00d87f00
 // pdb: hkpConstraintCollisionFilter::constraintBreakingCallback | hkpConstraintCollisionFilter.obj | retail, upstream name already matches, high
 // pdb params: event
 // pdb locals: op
-void S_00d87f00::hkpConstraintCollisionFilter_constraintBreakingCallback(ConstraintFilterWorldCallbackContext* event)
+void hkpConstraintCollisionFilter_View6::hkpConstraintCollisionFilter_constraintBreakingCallback(ConstraintFilterWorldCallbackContext* event)
 {
     hkpWorld* obj = event->m_pHeadNode;
     if (obj->m_criticalOperationsLockCount != 0)
@@ -671,15 +672,16 @@ struct ConstraintFilterDeleteReceiver
 {
     unsigned int unk00;
     unsigned short size4, unk06;
-    void FUN_00d87bf0();
-    ConstraintFilterDeleteReceiver* FUN_00d88000(unsigned int flags);
+    void hkpConstraintCollisionFilter_Destructor();
+    ConstraintFilterDeleteReceiver* hkpConstraintCollisionFilter_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00d87bf0, then if flags has bit 0 set, releases this object via the BSAudio allocator using size4 bytes, and returns this.
+// Calls hkpConstraintCollisionFilter_Destructor, then if flags has bit 0 set, releases this object via the BSAudio allocator using size4 bytes, and returns this.
 // @fnv 0x00d88000
+// src: XBOX_RETAIL_PDB 0x82a7a828
 // pdb: hkpConstraintCollisionFilter::`scalar deleting destructor' | hkpConstraintCollisionFilter.obj | retail, vtable slot, high
-ConstraintFilterDeleteReceiver* ConstraintFilterDeleteReceiver::FUN_00d88000(unsigned int flags)
+ConstraintFilterDeleteReceiver* ConstraintFilterDeleteReceiver::hkpConstraintCollisionFilter_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00d87bf0();
+    hkpConstraintCollisionFilter_Destructor();
     if (flags & 1u)
     {
         BSAudio* audio = hkMemoryRouter_getInstance();

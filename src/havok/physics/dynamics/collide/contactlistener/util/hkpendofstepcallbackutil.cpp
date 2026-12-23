@@ -54,24 +54,25 @@ struct Target
 
 // Calls FUN_00c93920 on apTarget, passing apObject as the argument.
 // @fnv 0x00d9e250
-void __fastcall PassObjectToTarget(Derived* apObject, void* apUnused, Target* apTarget)
+// src: XBOX_RETAIL_PDB 0x82a91450
+void __fastcall hkpEndOfStepCallbackUtil_addToWorld(Derived* apObject, void* apUnused, Target* apTarget)
 {
     apTarget->hkpWorld_addWorldPostSimulationListener(apObject);
 }
 
-struct S_00d9e280_World
+struct hkpWorld_View95 // src: XBOX_RETAIL_PDB 0x829603c0 (old: S_00d9e280_World)
 {
     int ClearValue(hkpWorldPostSimulationListener* p);
 };
-struct S_00d9e280_D : hkReferencedObject, hkpWorldPostSimulationListener
+struct hkpEndOfStepCallbackUtil_View6 : hkReferencedObject, hkpWorldPostSimulationListener // src: XBOX_RETAIL_PDB 0x82a91470 (old: S_00d9e280_D)
 {
-    virtual void ClearValue_Thunk_00d9e280(S_00d9e280_World* w);
+    virtual void hkpEndOfStepCallbackUtil_removeFromWorld(hkpWorld_View95* w);
 };
 
 // Passes this object to the world's ClearValue method.
 // @fnv 0x00d9e280
-// src: GUESS 0x00d9e280 (confidence: medium)
-void S_00d9e280_D::ClearValue_Thunk_00d9e280(S_00d9e280_World* apWorld)
+// src: XBOX_RETAIL_PDB 0x82a91470
+void hkpEndOfStepCallbackUtil_View6::hkpEndOfStepCallbackUtil_removeFromWorld(hkpWorld_View95* apWorld)
 {
     apWorld->ClearValue(this);
 }
@@ -111,7 +112,7 @@ struct RecordArray
     unsigned int count;
     unsigned int capacity;
 };
-struct FUN_00d9e450_class
+struct hkpEndOfStepCallbackUtil_View5 // src: XBOX_RETAIL_PDB 0x82a916a8 (old: FUN_00d9e450_class)
 {
     int unk00;
     int unk04;
@@ -127,20 +128,20 @@ struct FUN_00d9e450_class
     RecordArray records;
     void hkpEndOfStepCallbackUtil_unregisterCollision(void* mgr, void* listener, void* source);
 };
-MemoryManager* __cdecl FUN_00885750();
-void __cdecl FUN_00890940(void* mem, RecordArray* array, unsigned int sizeElem);
+MemoryManager* __cdecl hkMemoryRouter_getInstance_2();
+void __cdecl hkArrayUtil__reserveMore(void* mem, RecordArray* array, unsigned int sizeElem);
 // Appends a record of three pointers to the records array, growing it via the allocator when count reaches capacity.
 // @fnv 0x00d9e450
 // src: XBOX_RETAIL_PDB 0x00d9e450
 // pdb: hkpEndOfStepCallbackUtil::unregisterCollision | hkpEndOfStepCallbackUtil.obj | retail, object-file gap fill, high
 // pdb params: mgr, listener, source
 // pdb locals: assertBuf, ostr
-void FUN_00d9e450_class::hkpEndOfStepCallbackUtil_unregisterCollision(void* mgr, void* listener, void* source)
+void hkpEndOfStepCallbackUtil_View5::hkpEndOfStepCallbackUtil_unregisterCollision(void* mgr, void* listener, void* source)
 {
     RecordArray* array = &records;
-    MemoryManager* manager = FUN_00885750();
+    MemoryManager* manager = hkMemoryRouter_getInstance_2();
     if (array->count == (array->capacity & 0x3fffffff))
-        FUN_00890940(manager->allocator, array, sizeof(Record));
+        hkArrayUtil__reserveMore(manager->allocator, array, sizeof(Record));
     unsigned int index = array->count;
     Record* data = array->data;
     Record* slot = data + index;
@@ -205,7 +206,7 @@ struct S_00d9e3f0_Arr
     }
 };
 
-struct FUN_00d9e3f0_class
+struct hkpEndOfStepCallbackUtil_View4 // src: XBOX_RETAIL_PDB 0x82a91620 (old: FUN_00d9e3f0_class)
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     S_00d9e3f0_Arr m_aiIndexedValues;
@@ -218,7 +219,7 @@ struct FUN_00d9e3f0_class
 // pdb: hkpEndOfStepCallbackUtil::registerCollision | hkpEndOfStepCallbackUtil.obj | retail, object-file gap fill, high
 // pdb params: mgr, listener, source
 // pdb locals: assertBuf, ostr
-void FUN_00d9e3f0_class::hkpEndOfStepCallbackUtil_registerCollision(int mgr, int listener, int source)
+void hkpEndOfStepCallbackUtil_View4::hkpEndOfStepCallbackUtil_registerCollision(int mgr, int listener, int source)
 {
     S_00d9e3f0_Item& it = m_aiIndexedValues.AllocatePair();
     it.unk00 = mgr;
@@ -345,10 +346,11 @@ template <typename T> inline void S_00d9ec40_swap2(T& x, T& y)
 
 // Sorts the entry range [d,h] in place with a Hoare-style quicksort using cmpLess, recursing on the left part and looping on the right.
 // @fnv 0x00d9ec40
+// src: XBOX_RETAIL_PDB 0x82a920e0
 // pdb: hkAlgorithm::quickSortRecursive<hkpEndOfStepCallbackUtil::NewCollision,hkAlgorithm::less<hkpEndOfStepCallbackUtil::NewCollision> > | hkpEndOfStepCallbackUtil.obj | retail, call graph, medium
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str, zal
-void QuickSortEntries(S_00d9ec40_Entry* pEntries, int iLow, int iHigh, S_00d9ec40_Less comparator)
+void hkAlgorithm_quickSortRecursive_7(S_00d9ec40_Entry* pEntries, int iLow, int iHigh, S_00d9ec40_Less comparator)
 {
 setRecursionStart:
     int i = iLow;
@@ -371,7 +373,7 @@ setRecursionStart:
         }
     } while (i <= iRight);
     if (iLow < iRight)
-        QuickSortEntries(pEntries, iLow, iRight, comparator);
+        hkAlgorithm_quickSortRecursive_7(pEntries, iLow, iRight, comparator);
     if (i < iHigh)
     {
         iLow = i;
@@ -382,25 +384,25 @@ setRecursionStart:
 namespace fnv_00d9ee20 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00d9ee20_cls
+struct hkpEndOfStepCallbackUtil_View // src: XBOX_RETAIL_PDB 0x829ea968 (old: FUN_00d9ee20_cls)
 {
     int unk00;
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void FUN_00d0b0d0();
+    void hkpEndOfStepCallbackUtil_Destructor();
 
-    FUN_00d9ee20_cls* hkpEndOfStepCallbackUtil_Destroy(unsigned char acFlags);
+    hkpEndOfStepCallbackUtil_View* hkpEndOfStepCallbackUtil_Destroy(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
-// Calls FUN_00d0b0d0, then if acFlags bit 0 is set frees this through the allocator from FUN_00c85750 with m_uSize, and returns this.
+// Calls hkpEndOfStepCallbackUtil_Destructor, then if acFlags bit 0 is set frees this through the allocator from FUN_00c85750 with m_uSize, and returns this.
 // @fnv 0x00d9ee20
 // src: COMMUNITY 0x00d9ee20
 // pdb: hkpEndOfStepCallbackUtil::`scalar deleting destructor' | hkpEndOfStepCallbackUtil.obj | retail, vtable slot, high
-FUN_00d9ee20_cls* FUN_00d9ee20_cls::hkpEndOfStepCallbackUtil_Destroy(unsigned char acFlags)
+hkpEndOfStepCallbackUtil_View* hkpEndOfStepCallbackUtil_View::hkpEndOfStepCallbackUtil_Destroy(unsigned char acFlags)
 {
-    FUN_00d0b0d0();
+    hkpEndOfStepCallbackUtil_Destructor();
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
@@ -456,7 +458,7 @@ struct S_00d9ea80_Info
     short unk24;
     unsigned char flags26;
 };
-struct S_00d9ea80_Sub
+struct hkpConstraintInstance_View6 // src: XBOX_RETAIL_PDB 0x82a01e10 (old: S_00d9ea80_Sub)
 {
     S_00d9ea80_Info* hkpConstraintInstance_getSimulationIsland();
 };
@@ -478,7 +480,7 @@ struct S_00d9ea80_Obj
     virtual void v34();
     virtual void v38();
     virtual void v3c();
-    virtual S_00d9ea80_Sub* FUN_vfn40();
+    virtual hkpConstraintInstance_View6* FUN_vfn40();
 };
 void __cdecl hkpEndOfStepCallbackUtil_fireContactPointEventsForCollision(S_00d9ea80_Obj* mgr, int a, int source);
 
@@ -523,9 +525,9 @@ struct S_00d9ea80_Less
 void __cdecl stripArray_struct_hkpEndOfStepCallbackUtil_NewCollision(void* removals, S_00d9ea80_SrcArray* target);
 void __cdecl stripArray_struct_hkpEndOfStepCallbackUtil_Collision(void* removals, S_00d9ea80_EntryArray* target);
 void __cdecl mergeArrays(S_00d9ea80_SrcArray* source, S_00d9ea80_EntryArray* target);
-void __cdecl QuickSortEntries(S_00d9ea80_Src* data, int lo, int hi, S_00d9ea80_Less l);
+void __cdecl hkAlgorithm_quickSortRecursive_7(S_00d9ea80_Src* data, int lo, int hi, S_00d9ea80_Less l);
 
-struct S_00d9ea80
+struct hkpEndOfStepCallbackUtil_View7 // src: XBOX_RETAIL_PDB 0x82a91eb0 (old: S_00d9ea80)
 {
     int unk0;
     int unk4;
@@ -543,7 +545,7 @@ struct S_00d9ea80
 // pdb: hkpEndOfStepCallbackUtil::postSimulationCallback | hkpEndOfStepCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: assertBuf, ostr
-void S_00d9ea80::hkpEndOfStepCallbackUtil_postSimulationCallback(int world)
+void hkpEndOfStepCallbackUtil_View7::hkpEndOfStepCallbackUtil_postSimulationCallback(int world)
 {
     int off;
     S_00d9ea80_Timers* tm = (S_00d9ea80_Timers*)TlsGetValue(DAT_0126835c);
@@ -564,7 +566,7 @@ void S_00d9ea80::hkpEndOfStepCallbackUtil_postSimulationCallback(int world)
         S_00d9ea80_Less less;
         less.c = 0;
         if (m_src.m_iElementCount > 1)
-            QuickSortEntries(m_src.m_data, 0, m_src.m_iElementCount - 1, less);
+            hkAlgorithm_quickSortRecursive_7(m_src.m_data, 0, m_src.m_iElementCount - 1, less);
         mergeArrays(&m_src, arr);
     }
     else

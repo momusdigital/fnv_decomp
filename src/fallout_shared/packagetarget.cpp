@@ -348,7 +348,7 @@ void PackageTargetRecord::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         break;
     case 0:
     case 1:
-        apLoadGameBuffer->FUN_008648e0(&pTargetForm);
+        apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(&pTargetForm);
         break;
     case 2:
         apLoadGameBuffer->LoadData(&pTargetForm, 4);
@@ -375,9 +375,10 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 // Legacy save/load entry points have no declarations in the shared class.
 // __fastcall passes the explicit target in ECX, matching their original no-argument thiscall ABI.
 // @fnv 0x00680590
+// src: XBOX_RETAIL_PDB 0x824803d0
 // pdb: PackageTarget::SaveGame | PackageTarget.obj | debug, object-file run extension, low
 // pdb locals: iformID
-void __fastcall SavePackageTargetRecordOLD(PackageTargetRecord* target)
+void __fastcall PackageTarget_SaveGame(PackageTargetRecord* target)
 {
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&target->eTargType, 1);
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&target->iValue, 4);
@@ -406,9 +407,10 @@ TESForm* TESForm_GetFormByNumericID(unsigned int formID);
 
 // For reference or object target types, replaces pTargetForm with the TESForm resolved from its formID via FUN_004839c0.
 // @fnv 0x006806e0
+// src: XBOX_RETAIL_PDB 0x82480548
 // pdb: PackageTarget::InitLoadGame | PackageTarget.obj | retail, object-file run extension, low
 // pdb locals: iformID
-void __fastcall ResolvePackageTargetForm(PackageTargetRecord* target)
+void __fastcall PackageTarget_InitLoadGame(PackageTargetRecord* target)
 {
     switch (target->eTargType)
     {
@@ -422,29 +424,30 @@ void __fastcall ResolvePackageTargetForm(PackageTargetRecord* target)
 struct SaveLoadStub
 {
     void TESSaveLoadGame_LoadGameDataOLD(void* apData, int aiSize);
-    void FUN_00857aa0(void* data, int size);
+    void TESSaveLoadGame_LoadNumericID(void* data, int size);
 };
-extern SaveLoadStub* g_saveLoad_011de45c;
+extern SaveLoadStub* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: g_saveLoad_011de45c)
 // @fnv 0x00680640
+// src: XBOX_RETAIL_PDB 0x82480498
 // pdb: PackageTarget::LoadGame | PackageTarget.obj | debug, object-file run extension, low
 // pdb locals: iformID
-void __fastcall LoadPackageTargetRecordOLD(PackageTargetRecord* target)
+void __fastcall PackageTarget_LoadGame(PackageTargetRecord* target)
 {
-    g_saveLoad_011de45c->TESSaveLoadGame_LoadGameDataOLD(target, 1);
-    g_saveLoad_011de45c->TESSaveLoadGame_LoadGameDataOLD(&target->iValue, 4);
-    g_saveLoad_011de45c->TESSaveLoadGame_LoadGameDataOLD(&target->fAcquireRadius, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(target, 1);
+    pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&target->iValue, 4);
+    pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&target->fAcquireRadius, 4);
     switch (target->eTargType)
     {
         break;
     case 0:
     case 1: {
         int value;
-        g_saveLoad_011de45c->FUN_00857aa0(&value, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_LoadNumericID(&value, 4);
         target->eObjType = (PACKAGE_OBJECT_TYPE)value;
     }
     break;
     case 2:
-        g_saveLoad_011de45c->TESSaveLoadGame_LoadGameDataOLD(&target->eObjType, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&target->eObjType, 4);
         break;
     }
 }

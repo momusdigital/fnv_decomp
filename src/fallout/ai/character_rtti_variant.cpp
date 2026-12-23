@@ -16,22 +16,22 @@ namespace CharacterRTTIVariant
 {
 extern double _gModifierZero;
 
-struct FUN_004bc5f0
+struct ItemChange_View8 // src: XBOX_DEBUG_PDB 0x82507e50 (old: FUN_004bc5f0)
 {
     void* extraData;
     int count;
     TESBoundObject* object;
-    ~FUN_004bc5f0();
+    ~ItemChange_View8();
     TESBoundObject* FUN_0044ddc0();
-    float FUN_004be0b0(ActorValueOwner*);
+    float GetModifiedDamageThreshold(ActorValueOwner*);
 };
 struct EquipmentList536
 {
-    FUN_004bc5f0* InventoryChanges_GetWornItem(int, bool);
+    ItemChange_View8* InventoryChanges_GetWornItem(int, bool);
 };
 struct ExtraList536
 {
-    EquipmentList536* FUN_00418520();
+    EquipmentList536* ExtraDataList_GetContainerChanges();
 };
 // These adapters declare unit-local entry points missing from the shared class;
 // all object layout and base-class conversions come from Character.
@@ -51,8 +51,8 @@ float CharacterEquipmentWeight::Character_GetArmorDamageThreshold()
     if (fArmorThreshold < _gModifierZero)
     {
         fArmorThreshold = 0.0f;
-        EquipmentList536* list6 = static_cast<ExtraList536*>(Actor::BSFile_GetDevice())->FUN_00418520();
-        FUN_004bc5f0* item7 = 0;
+        EquipmentList536* list6 = static_cast<ExtraList536*>(Actor::BSFile_GetDevice())->ExtraDataList_GetContainerChanges();
+        ItemChange_View8* item7 = 0;
         if (list6)
         {
             for (int index = 0; index < 20; ++index)
@@ -71,7 +71,7 @@ float CharacterEquipmentWeight::Character_GetArmorDamageThreshold()
                         }
                         if (!found4)
                         {
-                            fArmorThreshold += item7->FUN_004be0b0(static_cast<ActorValueOwner*>(this));
+                            fArmorThreshold += item7->GetModifiedDamageThreshold(static_cast<ActorValueOwner*>(this));
                             forms3[count] = armor;
                             ++count;
                         }
@@ -89,22 +89,22 @@ float __cdecl BSMIN(float a, float b);
 
 // Adapted from an unverified 2026-10-23 contribution by another contributor.
 
-struct InventoryEntry_8d22b0
+struct ItemChange_View12 // src: XBOX_DEBUG_PDB 0x82507e50 (old: InventoryEntry_8d22b0)
 {
-    ~InventoryEntry_8d22b0();
+    ~ItemChange_View12();
     TESBoundObject* GetBaseObject();
     float ItemChange_GetModifiedArmorRating(ActorValueOwner* apActor);
 };
-struct InventoryData_8d22b0
+struct InventoryChanges_View32 // src: XBOX_RETAIL_PDB 0x82300970 (old: InventoryData_8d22b0)
 {
-    InventoryEntry_8d22b0* GetEquippedEntry(int aeBodyPart, int flags);
+    ItemChange_View12* GetEquippedEntry(int aeBodyPart, int flags);
 };
-struct ContainerChanges_8d22b0
+struct ExtraDataList_View89 // src: XBOX_RETAIL_PDB 0x82270640 (old: ContainerChanges_8d22b0)
 {
-    InventoryData_8d22b0* GetData();
+    InventoryChanges_View32* GetData();
 };
 
-extern ::Setting originalRuntimeFloatSetting1016;
+extern ::Setting fMaxArmorRating; // src: XBOX_RETAIL_PDB 0x83019070 (old: originalRuntimeFloatSetting1016)
 
 struct CharacterArmorWeight : public Character
 {
@@ -123,8 +123,8 @@ float CharacterArmorWeight::Character_GetArmorDamageResistance()
     if (fArmorRating < 0.0)
     {
         fArmorRating = 0.0f;
-        InventoryData_8d22b0* items = static_cast<ContainerChanges_8d22b0*>(Actor::BSFile_GetDevice())->GetData();
-        InventoryEntry_8d22b0* entry = 0;
+        InventoryChanges_View32* items = static_cast<ExtraDataList_View89*>(Actor::BSFile_GetDevice())->GetData();
+        ItemChange_View12* entry = 0;
         if (items)
         {
             for (int i = 0; i < 20; i++)
@@ -155,8 +155,8 @@ float CharacterArmorWeight::Character_GetArmorDamageResistance()
             }
         }
     }
-    return *originalRuntimeFloatSetting1016.GetFloat() > 0.0
-               ? BSMIN(fArmorRating, *originalRuntimeFloatSetting1016.GetFloat())
+    return *fMaxArmorRating.GetFloat() > 0.0
+               ? BSMIN(fArmorRating, *fMaxArmorRating.GetFloat())
                : fArmorRating;
 }
 
@@ -166,13 +166,13 @@ struct InventoryEntryWeight534
 };
 struct EquipmentList534
 {
-    FUN_004bc5f0* InventoryChanges_GetWornItem(int, bool);
+    ItemChange_View8* InventoryChanges_GetWornItem(int, bool);
 };
 struct ExtraList534
 {
-    EquipmentList534* FUN_00418520();
+    EquipmentList534* ExtraDataList_GetContainerChanges();
 };
-extern ::Setting DAT_011d0ca8, DAT_011d1104, DAT_011d0d14, DAT_011d043c;
+extern ::Setting fClothingArmorScale, fClothingArmorBase, DAT_011d0d14, fClothingBase; // src: XBOX_RETAIL_PDB 0x83018e18 (old: DAT_011d0ca8)
 struct CharacterClothingWeight : Character
 {
     float Character_GetClothingValue();
@@ -184,8 +184,8 @@ struct CharacterClothingWeight : Character
 float CharacterClothingWeight::Character_GetClothingValue()
 {
     float weight = 0.0f;
-    EquipmentList534* list = static_cast<ExtraList534*>(Actor::BSFile_GetDevice())->FUN_00418520();
-    FUN_004bc5f0* item9 = 0;
+    EquipmentList534* list = static_cast<ExtraList534*>(Actor::BSFile_GetDevice())->ExtraDataList_GetContainerChanges();
+    ItemChange_View8* item9 = 0;
     int index2;
     ::TESObjectARMO* armor7;
     ::TESObjectCLOT* clothing;
@@ -200,10 +200,10 @@ float CharacterClothingWeight::Character_GetClothingValue()
                 clothing = dynamic_cast<::TESObjectCLOT*>(item9->FUN_0044ddc0());
                 if (armor7)
                     weight +=
-                        ((InventoryEntryWeight534*)item9)->FUN_004bd400() * *DAT_011d0ca8.GetFloat() + *DAT_011d1104.GetFloat();
+                        ((InventoryEntryWeight534*)item9)->FUN_004bd400() * *fClothingArmorScale.GetFloat() + *fClothingArmorBase.GetFloat();
                 else if (clothing)
                     weight +=
-                        ((InventoryEntryWeight534*)item9)->FUN_004bd400() * *DAT_011d0d14.GetFloat() + *DAT_011d043c.GetFloat();
+                        ((InventoryEntryWeight534*)item9)->FUN_004bd400() * *DAT_011d0d14.GetFloat() + *fClothingBase.GetFloat();
                 // GetEquippedItem returns an owned temporary inventory entry.
                 delete item9;
                 item9 = 0;

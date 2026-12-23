@@ -51,7 +51,7 @@ struct EmbeddedState
     int unkB8;
     int unkBC;
 };
-struct FUN_00de4470_class
+struct hkpConstraintDrawer_View2 // src: XBOX_RETAIL_PDB 0x82ae9950 (old: FUN_00de4470_class)
 {
     float unk00;
     float unk04;
@@ -68,7 +68,7 @@ struct FUN_00de4470_class
 // Resets the embedded state, then sets the float fields to fixed values and unk18 to 24, returning this.
 // @fnv 0x00de4470
 // pdb: hkpConstraintDrawer::hkpConstraintDrawer | hkpConstraintDrawer.obj | debug, object-file run extension, low
-void* __thiscall FUN_00de4470_class::InitializeDefaults()
+void* __thiscall hkpConstraintDrawer_View2::InitializeDefaults()
 {
     reset.return_input_and_0_it_1();
     unk08 = 0.25f;
@@ -82,13 +82,13 @@ void* __thiscall FUN_00de4470_class::InitializeDefaults()
     return this;
 }
 
-struct DE44C0Display
+struct hkpPrimitiveDrawer // src: XBOX_RETAIL_PDB 0x82b1c2f0 (old: DE44C0Display)
 {
-    void UpdateState_00e10bf0(const Vec4* a, const Vec4* b, float radius, unsigned int color, int id,
+    void hkpPrimitiveDrawer_displayOrientedPoint(const Vec4* a, const Vec4* b, float radius, unsigned int color, int id,
                       int tag);
 };
 
-struct DE44C0Object
+struct hkpConstraintDrawer // src: XBOX_RETAIL_PDB 0x82ae99c8 (old: DE44C0Object)
 {
     int unk00;
     int unk04;
@@ -114,7 +114,7 @@ struct DE44C0Object
     Vec4 m_dirB;
     Vec4 unkA0;
     Vec4 unkB0;
-    DE44C0Display m_display;
+    hkpPrimitiveDrawer m_display;
 
     float getScaledRadius() const
     {
@@ -127,10 +127,10 @@ struct DE44C0Object
 // src: HAVOK_LIB 0x00de44c0
 // pdb: hkpConstraintDrawer::drawPivots | hkpConstraintDrawer.obj | retail, upstream name already matches, high
 // pdb params: id, tag
-void DE44C0Object::hkpConstraintDrawer_drawPivots(int id, int tag)
+void hkpConstraintDrawer::hkpConstraintDrawer_drawPivots(int id, int tag)
 {
-    m_display.UpdateState_00e10bf0(&m_vFirstVector, &m_dirA, getScaledRadius(), 0xffff0000, id, tag);
-    m_display.UpdateState_00e10bf0(&m_vSecondVector, &m_dirB, getScaledRadius(), 0xffffffff, id, tag);
+    m_display.hkpPrimitiveDrawer_displayOrientedPoint(&m_vFirstVector, &m_dirA, getScaledRadius(), 0xffff0000, id, tag);
+    m_display.hkpPrimitiveDrawer_displayOrientedPoint(&m_vSecondVector, &m_dirB, getScaledRadius(), 0xffffffff, id, tag);
 }
 
 struct FUN_00de4780_cls
@@ -191,7 +191,7 @@ void CpuObject::SetValue_00de47c0(float input)
     value = input;
 }
 
-struct FUN_00de47d0_cls
+struct hkpConstraintDrawer_View4 // src: XBOX_RETAIL_PDB 0x82ae9c90 (old: FUN_00de47d0_cls)
 {
     int unk00;
     int unk04;
@@ -206,7 +206,7 @@ struct FUN_00de47d0_cls
 
 // @fnv 0x00de47d0
 // src: COMMUNITY 0x00de47d0
-void FUN_00de47d0_cls::hkpConstraintDrawer_setScale(float afValue)
+void hkpConstraintDrawer_View4::hkpConstraintDrawer_setScale(float afValue)
 {
     m_fValue = afValue;
 }
@@ -235,13 +235,13 @@ extern float DAT_01016248;
 
 unsigned int PackColorBigEndian(float red, float green, float blue, float alpha);
 
-struct Struct00e10d50
+struct hkpPrimitiveDrawer_View // src: XBOX_RETAIL_PDB 0x82b1c498 (old: Struct00e10d50)
 {
-    void ComputeValues_00e10d50(const void* origin, const Vec4* from, const Vec4* to, unsigned int color, float width, int arg6,
+    void hkpPrimitiveDrawer_displayArrow(const void* origin, const Vec4* from, const Vec4* to, unsigned int color, float width, int arg6,
                       int arg7);
 };
 
-struct FUN_00de4530Owner
+struct hkpConstraintDrawer_View3 // src: XBOX_RETAIL_PDB 0x82ae9a40 (old: FUN_00de4530Owner)
 {
     int unk00;
     int unk04;
@@ -261,7 +261,7 @@ struct FUN_00de4530Owner
     Vec4 unk90;
     Vec4 unka0;
     Vec4 unkb0;
-    Struct00e10d50 unkc0;
+    hkpPrimitiveDrawer_View unkc0;
 
     void hkpConstraintDrawer_drawBodyFrames(int id, int tag);
 };
@@ -272,7 +272,7 @@ struct FUN_00de4530Owner
 // pdb: hkpConstraintDrawer::drawBodyFrames | hkpConstraintDrawer.obj | retail, upstream name already matches, high
 // pdb params: id, tag
 // pdb locals: Bz, Ay, Ax, Az, Bx, By
-void FUN_00de4530Owner::hkpConstraintDrawer_drawBodyFrames(int id, int tag)
+void hkpConstraintDrawer_View3::hkpConstraintDrawer_drawBodyFrames(int id, int tag)
 {
     unsigned int color1 = PackColorBigEndian(1.0f, 1.0f, 0.0f, 1.0f);
     unsigned int color2 = PackColorBigEndian(1.0f, DAT_01016248, 0.0f, 1.0f);
@@ -294,25 +294,25 @@ void FUN_00de4530Owner::hkpConstraintDrawer_drawBodyFrames(int id, int tag)
     float width;
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk20, &a0, &a1, 0xffff0000, width, id, tag);
+    unkc0.hkpPrimitiveDrawer_displayArrow(&unk20, &a0, &a1, 0xffff0000, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk20, &a1, &a2, 0xff008000, width, id, tag);
+    unkc0.hkpPrimitiveDrawer_displayArrow(&unk20, &a1, &a2, 0xff008000, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk20, &a2, &a0, 0xff0000ff, width, id, tag);
+    unkc0.hkpPrimitiveDrawer_displayArrow(&unk20, &a2, &a0, 0xff0000ff, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk30, &b0, &b1, color1, width, id, tag);
+    unkc0.hkpPrimitiveDrawer_displayArrow(&unk30, &b0, &b1, color1, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk30, &b1, &b2, color2, width, id, tag);
+    unkc0.hkpPrimitiveDrawer_displayArrow(&unk30, &b1, &b2, color2, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk30, &b2, &b0, color3, width, id, tag);
+    unkc0.hkpPrimitiveDrawer_displayArrow(&unk30, &b2, &b0, color3, width, id, tag);
 }
 
-class FUN_00de47e0_cls
+class hkpConstraintDrawer_View5 // src: XBOX_RETAIL_PDB 0x82ae9c98 (old: FUN_00de47e0_cls)
 {
   public:
     void hkpConstraintDrawer_updateCommonParameters(char* a1, __m128* refLocalToWorld, __m128* attLocalToWorld);
@@ -323,7 +323,7 @@ class FUN_00de47e0_cls
 // src: COMMUNITY 0x00de47e0
 // pdb: hkpConstraintDrawer::updateCommonParameters | hkpConstraintDrawer.obj | retail, upstream name already matches, high
 // pdb params: constraint, refLocalToWorld, attLocalToWorld
-void FUN_00de47e0_cls::hkpConstraintDrawer_updateCommonParameters(char* a1, __m128* refLocalToWorld, __m128* attLocalToWorld)
+void hkpConstraintDrawer_View5::hkpConstraintDrawer_updateCommonParameters(char* a1, __m128* refLocalToWorld, __m128* attLocalToWorld)
 {
     char* pFirst = *(char**)(a1 + 0x18);
     char* pSecond = *(char**)(a1 + 0x14);

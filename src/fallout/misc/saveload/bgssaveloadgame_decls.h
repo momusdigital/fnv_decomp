@@ -34,6 +34,6 @@ class FormChangeRecord
 class BGSSaveLoadReferencesMap
 {
   public:
-    void LoadCellReferences(TESObjectCELL*, BGSReconstructFormsInAllFilesMap*);
+    void LoadReferencesForCell(TESObjectCELL*, BGSReconstructFormsInAllFilesMap*);
 };
 #endif

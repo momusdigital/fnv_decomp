@@ -140,7 +140,8 @@ unsigned int BGSIdleCollection::GetAvailableIdles(Actor* actor, TESObjectREFR* t
 
 // Returns true if chunk matches one of six IDLE-family chunk IDs, otherwise false.
 // @fnv 0x00479e20
-bool IsIdleCollectionChunk(int chunk)
+// src: XBOX_DEBUG_PDB 0x82581760
+bool BGSIdleCollection_IsValidChunk(int chunk)
 {
     switch (chunk)
     {
@@ -266,7 +267,7 @@ void BGSIdleCollection::CopyFromBase(BaseFormComponent* apCopyFC)
 
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
 void __cdecl _FUN_00485910(unsigned int, float);
-void __cdecl _FUN_00485710(unsigned int, unsigned int*, unsigned int);
+void __cdecl TESForm_AddChunkArray_2(unsigned int, unsigned int*, unsigned int);
 extern "C" void* __cdecl _alloca(size_t);
 
 // @fnv 0x004799f0
@@ -296,7 +297,7 @@ void __fastcall BGSIdleCollection_Save(BGSIdleCollection* self)
                 parray[i] = 0;
         }
 
-        _FUN_00485710(0x414c4449, parray, self->cIdleCount);
+        TESForm_AddChunkArray_2(0x414c4449, parray, self->cIdleCount);
     }
 }
 

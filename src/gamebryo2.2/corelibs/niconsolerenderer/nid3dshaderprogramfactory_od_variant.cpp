@@ -28,7 +28,7 @@ struct Lst
 int __fastcall NiD3D10ShaderProgramFactory_GetFirstProgramDirectory(Lst* l, int, Nd** pos);
 void NiD3DShaderProgramFactory__SDMInit();
 extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-void __cdecl UpdateFields_00e93e00();
+void __cdecl NiD3DShaderProgramFactory_Destructor();
 struct P03MM
 {
     void* __thiscall Allocate(unsigned int size);
@@ -37,11 +37,11 @@ extern P03MM g_memoryManager;
 extern "C" void* __cdecl _NiMalloc(unsigned int size);
 extern "C" void* __cdecl _fnv_zlib_memset(void* dst, int value, unsigned int size);
 extern int DAT_010f0eb0;
-extern int DAT_010f0f50;
+extern int NiTStringPointerMap_vftable_3; // src: EXE 0x010f0f50 (old: DAT_010f0f50)
 void CreateCreatorMap();
 
 #include "../../../../include/RecursiveSpinLock.h"
-extern RecursiveSpinLock g_011c5f80;
+extern RecursiveSpinLock NiTAbstractPoolAllocator_ms_kSpinLock; // src: XBOX_RETAIL_PDB 0x8306350c (old: g_011c5f80)
 template <class T> struct PoolAllocatorBase
 {
     struct LinkedListEntry
@@ -51,7 +51,7 @@ template <class T> struct PoolAllocatorBase
     };
     static LinkedListEntry* ms_pFreeList;
 };
-struct FUN_0045cee0_shell
+struct NiTPointerAllocator_View4 // src: XBOX_DEBUG_PDB 0x8253df78 (old: FUN_0045cee0_shell)
 {
     void __thiscall NiTPointerAllocator_unsigned_int_Deallocate(void*);
 };
@@ -60,13 +60,13 @@ struct FUN_0045cee0_shell
 // pdb: NiTPointerAllocator<unsigned int>::Deallocate | TES.obj | retail, call graph (shared callers), medium
 // pdb params: pkDel
 // pdb locals: pDel
-void __thiscall FUN_0045cee0_shell::NiTPointerAllocator_unsigned_int_Deallocate(void* pkItem)
+void __thiscall NiTPointerAllocator_View4::NiTPointerAllocator_unsigned_int_Deallocate(void* pkItem)
 {
-    g_011c5f80.Lock(0);
+    NiTAbstractPoolAllocator_ms_kSpinLock.Lock(0);
     PoolAllocatorBase<unsigned int>::LinkedListEntry* pkNode =
         (PoolAllocatorBase<unsigned int>::LinkedListEntry*)pkItem;
     pkNode->m_iData = 0;
     pkNode->m_pkNext = PoolAllocatorBase<unsigned int>::ms_pFreeList;
     PoolAllocatorBase<unsigned int>::ms_pFreeList = pkNode;
-    g_011c5f80.Unlock();
+    NiTAbstractPoolAllocator_ms_kSpinLock.Unlock();
 }

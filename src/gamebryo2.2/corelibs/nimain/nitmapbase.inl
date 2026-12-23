@@ -143,10 +143,10 @@ NiTPointerMap<int, TESObjectCELL*>::NiTPointerMap(unsigned int uiHashSize)
 }
 
 // @fnv 0x004701d0
-FUN_004701d0_TESFormLargeArray::FUN_004701d0_TESFormLargeArray(unsigned int size, unsigned int flags)
+NiTLargePrimitiveArray_View::NiTLargePrimitiveArray_View(unsigned int size, unsigned int flags)
 {
  NiTLargeArray_TESForm_NiTMallocInterface_TESForm_NiTLargeArray(size,flags);
- vtable = DAT_01019a3c;
+ vtable = NiTLargePrimitiveArray_vftable;
 }
 
 // @fnv 0x00402d00
@@ -156,7 +156,7 @@ TESFullName::TESFullName() {}
 
 // @fnv 0x00845690
 // pdb: BGSFormChanges::`scalar deleting destructor' | BGSSaveLoadChangesMap.obj | debug, call graph, medium
-FUN_00845690_Owner* FUN_00845690_Owner::Destructor(unsigned int flags)
+BGSFormChanges* BGSFormChanges::Destructor(unsigned int flags)
 {
  Object_ForwardCall_008456c0();
  if (flags & 1) operator delete(this);

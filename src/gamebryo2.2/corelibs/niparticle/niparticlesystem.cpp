@@ -87,9 +87,9 @@ struct ParticleListCleanup
 {
     void __thiscall RemoveAll();
 };
-struct S_00a80580
+struct NiGeometry_View14 // src: XBOX_RETAIL_PDB 0x82c13eb0 (old: S_00a80580)
 {
-    void __thiscall UpdateFields_00a80580();
+    void __thiscall NiGeometry_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 
@@ -102,7 +102,7 @@ void __cdecl _delete(void*, unsigned int);
 void* __fastcall DestroyParticleSystem(NiParticleSystem* system, void*, unsigned int auiFlags)
 {
     ((ParticleListCleanup*)((char*)system + 0xC8))->RemoveAll();
-    ((S_00a80580*)system)->UpdateFields_00a80580();
+    ((NiGeometry_View14*)system)->NiGeometry_Destructor();
     if (auiFlags & 1)
         _delete(system, 0x110);
     return system;
@@ -118,21 +118,21 @@ struct S_00c1b060_Cloning
     S_00c1b060_Map* m_pCloneMap;
 };
 
-struct S_00c1b060_Base
+struct NiGeometry_View16 // src: XBOX_RETAIL_PDB 0x821ffd98 (old: S_00c1b060_Base)
 {
-    void FUN_00a80a10(S_00c1b060_Cloning* kCloning);
+    void ProcessClone(S_00c1b060_Cloning* kCloning);
 };
 
 // Calls the base clone handler, looks up this object in the cloning map, then calls ProcessClone on each item in the unkC8 list and on unkB8.
 // @fnv 0x00c1b060
-// src: XBOX_PDB 0x00c1b060
+// src: XBOX_RETAIL_PDB 0x82872e28 (was XBOX_PDB)
 // pdb: NiParticleSystem::LinkObject | NiParticleSystem.obj | debug, object-file run extension, low
 // pdb params: kStream
 // pdb locals: uiNumModifiers, ui, pkModifier
-void NiParticleSystem::ProcessClone_00c1b060(CloningProcess& cloning)
+void NiParticleSystem::NiParticleSystem_ProcessClone(CloningProcess& cloning)
 {
     S_00c1b060_Cloning* pkCloning = (S_00c1b060_Cloning*)&cloning;
-    ((S_00c1b060_Base*)this)->FUN_00a80a10(pkCloning);
+    ((NiGeometry_View16*)this)->ProcessClone(pkCloning);
     NiObject* pkClone;
     pkCloning->m_pCloneMap->GetAt((NiObject*)this, pkClone);
     NiTListItem<NiObject*>* pos = (NiTListItem<NiObject*>*)m_kModifiers.m_pkHead;
@@ -145,7 +145,7 @@ void NiParticleSystem::ProcessClone_00c1b060(CloningProcess& cloning)
     ((NiObject*)m_spModelData.m_pObject)->ProcessClone(*(CloningProcess*)pkCloning);
 }
 
-extern const NiRTTI DAT_012027c8;
+extern const NiRTTI NiPSysModifierCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091ba0 (old: DAT_012027c8)
 static const float DAT_01015f5c = -3.402823466e+38F;
 
 inline bool S_00c1b120_IsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
@@ -222,9 +222,9 @@ void NiParticleSystem::PerformSystemReset()
 
     for (NiTimeController* pkCtlr = m_spControllers; pkCtlr; pkCtlr = pkCtlr->m_spNext.m_pObject)
     {
-        NiObject* pkCast = S_00c1b120_DynamicCast(&DAT_012027c8, pkCtlr);
+        NiObject* pkCast = S_00c1b120_DynamicCast(&NiPSysModifierCtlr_ms_RTTI, pkCtlr);
         if (pkCast)
-            ((NiPSysModifierCtlr*)pkCast)->vf59();
+            ((NiPSysModifierCtlr*)pkCast)->NiBlendAccumTransformInterpolator_GetValue();
     }
 }
 
@@ -237,7 +237,7 @@ NiParticleSystem* __cdecl NiParticleSystem_CreateObject()
 {
     NiParticleSystem* p = (NiParticleSystem*)Object_DispatchCommandFour(0x110);
     if (p)
-        return p->NiParticleSystem_00c1b5c0();
+        return p->NiParticleSystem_Constructor();
     return 0;
 }
 
@@ -248,10 +248,10 @@ NiObject* NiParticleSystem::MakeClone(CloningProcess& cloning)
     void* memory = NiParticleSystem::operator new(0x110);
     NiParticleSystem* node;
     if (memory)
-        node = ((NiParticleSystem*)memory)->NiParticleSystem_00c1b5c0();
+        node = ((NiParticleSystem*)memory)->NiParticleSystem_Constructor();
     else
         node = 0;
-    CopyMembers_00c1b6f0(node, cloning);
+    NiParticleSystem_CopyMembers(node, cloning);
     return node;
 }
 
@@ -272,11 +272,11 @@ struct Block9
     int unk20;
 };
 
-extern "C" const Block9 DAT_011a9448;
+extern "C" const Block9 NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 
 struct ParticleWorldDataBase
 {
-    void FUN_00a68c60(NiUpdateData& UpdateData);
+    void NiAVObject_UpdateWorldData(NiUpdateData& UpdateData);
 };
 
 // Preserve the world transform before applying the world-space particle transform.
@@ -285,14 +285,14 @@ struct ParticleWorldDataBase
 // pdb params: UpdateData
 void NiParticleSystem::UpdateWorldData(NiUpdateData& UpdateData)
 {
-    ((ParticleWorldDataBase*)this)->FUN_00a68c60(UpdateData);
+    ((ParticleWorldDataBase*)this)->NiAVObject_UpdateWorldData(UpdateData);
     m_kUnmodifiedWorld = m_kWorld;
     if (m_bFlag != 0)
     {
         *(int*)&m_kWorld.m_Translate.x = DAT_011f426c;
         *(int*)&m_kWorld.m_Translate.y = DAT_011f4270;
         *(int*)&m_kWorld.m_Translate.z = DAT_011f4274;
-        m_kWorld.m_Rotate = *(const NiMatrix3*)&DAT_011a9448;
+        m_kWorld.m_Rotate = *(const NiMatrix3*)&NiMatrix3_IDENTITY;
     }
 }
 
@@ -409,12 +409,12 @@ struct Vec4Obj
     float y;
     float z;
     float w;
-    void __thiscall FUN_00a7fdd0(Vec4Obj const* src, void* p);
+    void __thiscall NiBound_Update(Vec4Obj const* src, void* p);
 };
 
-struct S_00a80710
+struct NiGeometry_View15 // src: XBOX_RETAIL_PDB 0x82c13fe8 (old: S_00a80710)
 {
-    void __thiscall FUN_00a80710();
+    void __thiscall UpdateWorldBound();
 };
 
 struct Vec3Tmp
@@ -437,7 +437,7 @@ struct Holder
 // pdb: NiParticleSystem::UpdateWorldBound | NiParticleSystem.obj | retail, upstream name already matches, high
 void NiParticleSystem::UpdateWorldBound()
 {
-    ((S_00a80710*)this)->FUN_00a80710();
+    ((NiGeometry_View15*)this)->UpdateWorldBound();
     if (m_bC4 == 0)
     {
         return;
@@ -508,7 +508,7 @@ NiPSysModifier* NiParticleSystem::GetModifier(const NiFixedString& name)
     return 0;
 }
 
-struct S_00c1b260_Data
+struct NiGeometryData_View18 // src: XBOX_RETAIL_PDB 0x82bf7e60 (old: S_00c1b260_Data)
 {
     virtual void v00();
     virtual void v04();
@@ -561,7 +561,7 @@ struct S_00c1b260_Data
     int unk14;
     int unk18;
     int m_uiItemCount;
-    void FUN_00a67090(int flags);
+    void NiGeometryData_MarkAsChanged(int flags);
 };
 
 struct S_00c1b260_Mod
@@ -601,7 +601,7 @@ struct S_00c1b260_Mod
     virtual void v80();
     virtual void v84();
     virtual void v88();
-    virtual void update(float fTime, S_00c1b260_Data* pkData);
+    virtual void update(float fTime, NiGeometryData_View18* pkData);
     virtual void v90();
     virtual void v94();
     virtual void v98();
@@ -644,7 +644,7 @@ extern double DAT_010241b0;
 // pdb locals: bnobound, pkPSysUpdateModifier, pkData, kIter, pkModifier, pparent
 void NiParticleSystem::Do_UpdateSystem(float fTime)
 {
-    S_00c1b260_Data* pkData = (S_00c1b260_Data*)m_spModelData.m_pObject;
+    NiGeometryData_View18* pkData = (NiGeometryData_View18*)m_spModelData.m_pObject;
     bool bWasEmpty = false;
     if (pkData->m_uiItemCount == 0)
         bWasEmpty = true;
@@ -672,7 +672,7 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
     if (pkLast && pkLast->m_bModifierActive)
         pkLast->update(fTime, pkData);
 
-    pkData->FUN_00a67090(7);
+    pkData->NiGeometryData_MarkAsChanged(7);
     m_fLastTime = fTime;
     if (bWasEmpty && pkData->m_uiItemCount != 0)
     {
@@ -705,7 +705,7 @@ struct Sub_c1b3a0
     int(__cdecl* m_08)(Sub_c1b3a0* self, void* pFlag, int nOne, void* pCount, int nTwo);
 };
 
-struct Obj_c1b3a0
+struct NiStream_View27 // src: XBOX_RETAIL_PDB 0x82bf0b60 (old: Obj_c1b3a0)
 {
     int unk00;
     int unk04;
@@ -864,7 +864,7 @@ struct Obj_c1b3a0
 // pdb locals: bWorldSpace
 void NiParticleSystem::LoadBinary(NiStream& kStream)
 {
-    Obj_c1b3a0* pObj = (Obj_c1b3a0*)&kStream;
+    NiStream_View27* pObj = (NiStream_View27*)&kStream;
     ((ParticleLoadBase*)this)->NiLines_LoadBinary(&kStream);
     Sub_c1b3a0* pSub = pObj->m_24c;
     bool bFlag;
@@ -878,7 +878,7 @@ void NiParticleSystem::LoadBinary(NiStream& kStream)
     pObj->NiStream_ReadMultipleLinkIDs();
 }
 
-struct FUN_00a59fd0_shell
+struct NiAVObject_View61 // src: XBOX_DEBUG_PDB 0x83910f58 (old: FUN_00a59fd0_shell)
 {
     void __thiscall UpdateDownwardPassIfSelective(void*, unsigned int);
 };
@@ -911,7 +911,7 @@ void NiParticleSystem::UpdateParticleSystem(NiUpdateData& UpdateData, unsigned i
     {
         UpdateWorldData(UpdateData);
     }
-    FUN_00a59fd0_shell* s = reinterpret_cast<FUN_00a59fd0_shell*>(this);
+    NiAVObject_View61* s = reinterpret_cast<NiAVObject_View61*>(this);
     s->UpdateDownwardPassIfSelective(&aUpd, uFlags);
 }
 
@@ -935,10 +935,10 @@ inline NiPSysModifier* FindBound(NiTListItem<NiPSysModifier*>* pkPos, NiPSysModi
     return 0;
 }
 
-class B1D0Base
+class NiLines_View2 // src: XBOX_DEBUG_PDB 0x839472c0 (old: B1D0Base)
 {
   public:
-    bool IsEqual(B1D0Base* pkObject);
+    bool IsEqual(NiLines_View2* pkObject);
 };
 
 // Compares base data, m_ucType and m_ucMode with pkOther, then checks each bound in m_pkBounds has an equal match in pkOther's bounds.
@@ -949,7 +949,7 @@ class B1D0Base
 bool NiParticleSystem::IsEqual(NiObject* pkObject) const
 {
     NiParticleSystem* pkOther = (NiParticleSystem*)pkObject;
-    if (!((B1D0Base*)this)->IsEqual((B1D0Base*)pkOther))
+    if (!((NiLines_View2*)this)->IsEqual((NiLines_View2*)pkOther))
         return false;
     if (m_c4 != pkOther->m_c4)
         return false;
@@ -1002,7 +1002,7 @@ template <class T> inline T& NiTListGetNextC1B(NiTListItem<T>*& pkPos)
     return element;
 }
 
-class BaseC1B400
+class NiLines_View3 // src: XBOX_DEBUG_PDB 0x83947290 (old: BaseC1B400)
 {
   public:
     void SaveBinary(NiStream& kStream);
@@ -1015,7 +1015,7 @@ class BaseC1B400
 // pdb locals: bWorldSpace, kIter, pkModifier
 void NiParticleSystem::SaveBinary(NiStream& kStream)
 {
-    ((BaseC1B400*)this)->SaveBinary(kStream);
+    ((NiLines_View3*)this)->SaveBinary(kStream);
     unsigned char ucFlag = m_bFlag;
     C1B400SaveBinary(kStream, ucFlag);
     unsigned int uiValue = m_kModifiers.m_kItemCount.m_uiCount;
@@ -1069,20 +1069,20 @@ struct ParticleViewerBase
     void NiParticles_GetViewerStrings(FUN_00c1b850_list* pStrings);
 };
 
-struct C_0096ad30
+struct NiTArray_View56 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: C_0096ad30)
 {
-    void __thiscall FUN_0096ad30(unsigned int n);
+    void __thiscall NiTArray_SetSize_2(unsigned int n);
 };
 struct C_0096ae90
 {
     void __thiscall FUN_0096ae90(unsigned int idx, unsigned int* p);
 };
 
-extern unsigned int g_012024e0;
+extern unsigned int NiParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b00 (old: g_012024e0)
 unsigned int __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
 unsigned int __cdecl NiGetViewerString(const char* pcPrefix, unsigned int bValue);
-unsigned int __cdecl NiGetViewerString_00a7d510(const char* s, unsigned int v);
-unsigned int __cdecl NiGetViewerString_00a7d490(const char* pcPrefix, unsigned int usValue);
+unsigned int __cdecl NiGetViewerString_8(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_6(const char* pcPrefix, unsigned int usValue);
 
 // Appends World Space, NumMods, NumParticles and MaxParticles entries to the list via FUN_00a9b2e0 and FUN_0096ae90, growing it when full.
 // @fnv 0x00c1b850
@@ -1092,11 +1092,11 @@ void NiParticleSystem::WriteParticleSystemInfo(StrArr* pkStrings)
 {
     FUN_00c1b850_list* pList = (FUN_00c1b850_list*)pkStrings;
     ((ParticleViewerBase*)this)->NiParticles_GetViewerStrings(pList);
-    unsigned int v = NiViewerStrings_NiGetViewerString_Title(g_012024e0);
+    unsigned int v = NiViewerStrings_NiGetViewerString_Title(NiParticleSystem_ms_RTTI);
     unsigned int uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_View56*)pList)->NiTArray_SetSize_2(uiIndex + pList->m_0e);
     }
     ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
 
@@ -1104,34 +1104,34 @@ void NiParticleSystem::WriteParticleSystemInfo(StrArr* pkStrings)
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_View56*)pList)->NiTArray_SetSize_2(uiIndex + pList->m_0e);
     }
     ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
 
     unsigned int uiNumMods = m_kModifiers.m_kItemCount.m_uiCount;
-    v = NiGetViewerString_00a7d510("NumMods", uiNumMods);
+    v = NiGetViewerString_8("NumMods", uiNumMods);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_View56*)pList)->NiTArray_SetSize_2(uiIndex + pList->m_0e);
     }
     ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
 
     unsigned int uiNumParticles = ((FUN_00c1b850_info*)m_spModelData.m_pObject)->m_50;
-    v = NiGetViewerString_00a7d490("NumParticles", uiNumParticles);
+    v = NiGetViewerString_6("NumParticles", uiNumParticles);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_View56*)pList)->NiTArray_SetSize_2(uiIndex + pList->m_0e);
     }
     ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
 
     unsigned int uiMaxParticles = ((FUN_00c1b850_info*)m_spModelData.m_pObject)->m_08;
-    v = NiGetViewerString_00a7d490("MaxParticles", uiMaxParticles);
+    v = NiGetViewerString_6("MaxParticles", uiMaxParticles);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_View56*)pList)->NiTArray_SetSize_2(uiIndex + pList->m_0e);
     }
     ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
 }
@@ -1277,7 +1277,7 @@ Node* __thiscall Self::NiTPointerList_NiPSysModifierPtr_InsertBefore(Anchor* anc
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern bool DAT_012024d8;
-extern unsigned long DAT_012024dc;
+extern unsigned long NiParticleSystem_iMainThreadID; // src: XBOX_RETAIL_PDB 0x83091afc (confidence: medium) (old: DAT_012024dc)
 extern unsigned char* DAT_011f5b04;
 extern unsigned int DAT_011ae6e0;
 
@@ -1454,7 +1454,7 @@ struct BoundDataBlock
 void NiParticleSystem::UpdateSystem(float fTime)
 {
     if (DAT_012024d8 && DAT_011f5b04 && ((TaskManager*)DAT_011f5b04)->enabled && ((BoundDataBlock*)m_spModelData.m_pObject)->time > 0.0f &&
-        GetCurrentThreadId() == DAT_012024dc)
+        GetCurrentThreadId() == NiParticleSystem_iMainThreadID)
     {
         NiPSysUpdateTask* task = PopNiPSysUpdateTask();
         if (task)
@@ -1469,7 +1469,7 @@ void NiParticleSystem::UpdateSystem(float fTime)
     Update(fTime);
 }
 
-struct S_00c1b0b0_Base
+struct NiLines_View4 // src: XBOX_RETAIL_PDB 0x82c07348 (old: S_00c1b0b0_Base)
 {
     bool NiLines_RegisterStreamables(NiStream* kStream);
 };
@@ -1482,7 +1482,7 @@ struct S_00c1b0b0_Base
 bool NiParticleSystem::RegisterStreamables(NiStream& stream)
 {
     NiStream* kStream = &stream;
-    if (!((S_00c1b0b0_Base*)this)->NiLines_RegisterStreamables(kStream))
+    if (!((NiLines_View4*)this)->NiLines_RegisterStreamables(kStream))
         return false;
 
     for (NiTListItem<NiObject*>* pkPos = (NiTListItem<NiObject*>*)m_kModifiers.m_pkHead; pkPos;)
@@ -1587,11 +1587,11 @@ struct ParticleCloneBase
 
 // Clone particle-system state, modifiers, and model data after the base clone routine.
 // @fnv 0x00c1b6f0
-// src: XBOX_PDB 0x00c1b6f0
+// src: XBOX_RETAIL_PDB 0x82873490 (was XBOX_PDB)
 // pdb: NiParticleSystem::CopyMembers | NiParticleSystem.obj | retail, call graph, high
 // pdb params: pkDest, kCloning
 // pdb locals: kIter, pkModifier
-void NiParticleSystem::CopyMembers_00c1b6f0(NiParticleSystem* pkDest, CloningProcess& kCloning)
+void NiParticleSystem::NiParticleSystem_CopyMembers(NiParticleSystem* pkDest, CloningProcess& kCloning)
 {
     ((ParticleCloneBase*)this)->NiParticleMeshes_CopyMembers(pkDest, kCloning);
 

@@ -239,7 +239,7 @@ struct PatrolRefArray
     bool IsEmpty() const;
     TESObjectREFR*& GetAt(unsigned int);
 };
-struct PatrolData9f3610
+struct PatrolActorPackageData_View // src: XBOX_RETAIL_PDB 0x827597e8 (old: PatrolData9f3610)
 {
     void* vtable;
     int unk04;
@@ -263,7 +263,7 @@ struct PatrolData9f3610
 // pdb: PatrolActorPackageData::InitLoadGame | PatrolPackage.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: bremovedAny, isaveGameCount, i, pref, bremove, ppatrolRef, ppatrolExtra
-void PatrolData9f3610::PatrolActorPackageData_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void PatrolActorPackageData_View::PatrolActorPackageData_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     bool bAnyRemoved = false;
     unsigned int ItemUpdateArray = kRefs.GetSize();

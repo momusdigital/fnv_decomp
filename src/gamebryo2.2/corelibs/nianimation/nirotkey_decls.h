@@ -23,8 +23,8 @@ extern "C" double DAT_010241b0;
 extern "C" NiRotKeyInterpFn DAT_011f3cc0[];
 
 // Placeholders for the 0x00a3ca30 span (thunk + padding + accessor); rename in one place later.
-extern "C" void* DAT_01097054;  // NiKeyBasedInterpolator vtbl (JIP-LN-NVSE)
-extern "C" void* DAT_011f3740;
-void FUN_00a57010();  // ctor tail-target of the thunk (thiscall, no stack args)
+extern "C" void* NiKeyBasedInterpolator_vftable;  // NiKeyBasedInterpolator vtbl (JIP-LN-NVSE)
+extern "C" void* NiKeyBasedInterpolator_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83104cfc (old: DAT_011f3740)
+void NiInterpolator_Destructor();  // ctor tail-target of the thunk (thiscall, no stack args)
 
 #endif

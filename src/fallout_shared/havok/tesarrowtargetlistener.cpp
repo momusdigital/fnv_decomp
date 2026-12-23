@@ -2,8 +2,8 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/tesarrowtargetlistener.cpp
 
 struct Obj;
-extern Obj DAT_011e0e80;
-extern int DAT_012681c0;
+extern Obj ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
+extern int bhkRigidBody_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe98c (old: DAT_012681c0)
 
 struct Obj
 {
@@ -158,19 +158,19 @@ struct Obj
     unsigned int ProcessArray_GetProcessLevelTail(int a);
     Obj* ProcessArray_GetItem(unsigned int i);
     bool Projectile_IsFlagSet(int a);
-    int FUN_00401170();
+    int TESForm_GetFormType();
     Obj* Projectile_GetImpactData();
     int MissileProjectile_GetImpactResult();
     void Projectile_Kill();
-    Obj* FUN_00717e50();
+    Obj* FOHUDEffectManager_GetPacker();
 };
 
 Obj* bhkEntity_Getbhk(int apEnt);
 Obj* NiObject_DynamicCast(int* dat, Obj* o_tmp);
-Obj* FUN_004b5a20(Obj* apBody);
+Obj* bhkCollisionObject_Getbhk(Obj* apBody);
 int TESObjectREFR_FindReferenceFor3D(Obj* o_tmp);
 
-struct FUN_0062a510_cls
+struct TESArrowTargetListener_View2 // src: XBOX_RETAIL_PDB 0x82434d88 (old: FUN_0062a510_cls)
 {
     void TESArrowTargetListener_entityRemovedCallback(int apEntity);
 };
@@ -180,16 +180,16 @@ struct FUN_0062a510_cls
 // pdb: TESArrowTargetListener::entityRemovedCallback | TESArrowTargetListener.obj | retail, upstream name already matches, high
 // pdb params: apEntity
 // pdb locals: pe, pb, pcol, pMobArray, pav, pstuckRef, i, pmob, pprojectile, pimpact
-void FUN_0062a510_cls::TESArrowTargetListener_entityRemovedCallback(int apEntity)
+void TESArrowTargetListener_View2::TESArrowTargetListener_entityRemovedCallback(int apEntity)
 {
     Obj* o_tmp = bhkEntity_Getbhk(apEntity);
-    Obj* p = NiObject_DynamicCast(&DAT_012681c0, o_tmp);
+    Obj* p = NiObject_DynamicCast(&bhkRigidBody_ms_RTTI, o_tmp);
     if (p != 0 && p->MaskWithField(0x100) != 0)
     {
-        Obj* m_tmp = FUN_004b5a20(p->Bipedanim_GetReferenceFlagsOrZero());
+        Obj* m_tmp = bhkCollisionObject_Getbhk(p->Bipedanim_GetReferenceFlagsOrZero());
         Obj* r = (m_tmp != 0) ? m_tmp->FUN_0044ddc0() : 0;
         int g_tmp = TESObjectREFR_FindReferenceFor3D(r);
-        Obj* t = DAT_011e0e80.FUN_00717e50();
+        Obj* t = ReferenceProcessLists.FOHUDEffectManager_GetPacker();
         for (unsigned int i = 0; i < t->ProcessArray_GetProcessLevelTail(0); ++i)
         {
             Obj* e = t->ProcessArray_GetItem(i);
@@ -202,7 +202,7 @@ void FUN_0062a510_cls::TESArrowTargetListener_entityRemovedCallback(int apEntity
                     {
                         if (u->Projectile_IsFlagSet(0x80))
                         {
-                            if (u->FUN_00401170() == 0x3d)
+                            if (u->TESForm_GetFormType() == 0x3d)
                             {
                                 if (((int)u->FUN_0044ddc0() & 0x20) == 0)
                                 {
@@ -233,7 +233,7 @@ struct ListNodeHelper
     void* item;
     void** FUN_006815c0();
 };
-struct Owner_0062a670
+struct Projectile_View38 // src: XBOX_DEBUG_PDB 0x8281a270 (old: Owner_0062a670)
 {
     UnknownBlock prefix00;
     UnknownBlock prefix10;
@@ -250,7 +250,7 @@ struct Owner_0062a670
 // @fnv 0x0062a670
 // src: XBOX_DEBUG_PDB 0x0062a670
 // pdb: Projectile::GetImpactData | TESArrowTargetListener.obj | debug, call graph (shared callers), high
-void* Owner_0062a670::Projectile_GetImpactData()
+void* Projectile_View38::Projectile_GetImpactData()
 {
     return *node.FUN_006815c0();
 }
@@ -268,7 +268,7 @@ struct S_0062a690_Extra
     int unk1c;
 };
 
-struct S_0062a690_Actor
+struct Projectile_View // src: XBOX_DEBUG_PDB 0x825070a8 (old: S_0062a690_Actor)
 {
     virtual void unk_000();
     virtual void unk_001();
@@ -410,43 +410,43 @@ struct S_0062a690_Actor
     virtual bool vfn_0224();
 
     bool __thiscall Projectile_IsFlagSet(unsigned int flag);
-    unsigned int __thiscall FUN_00401170();
+    unsigned int __thiscall TESForm_GetFormType();
     S_0062a690_Extra* __thiscall Projectile_GetImpactData();
     int __thiscall MissileProjectile_GetImpactResult();
     void __thiscall Projectile_Kill();
 };
 
-struct S_0062a690_ProcessArray
+struct ProcessArray_View // src: XBOX_DEBUG_PDB 0x82771ea8 (old: S_0062a690_ProcessArray)
 {
     unsigned int __thiscall ProcessArray_GetProcessLevelTail(int param);
-    S_0062a690_Actor* __thiscall ProcessArray_GetItem(unsigned int idx);
+    Projectile_View* __thiscall ProcessArray_GetItem(unsigned int idx);
 };
 
-struct S_0062a690_ProcessLists
+struct FOHUDEffectManager_View7 // src: XBOX_DEBUG_PDB 0x829c5178 (old: S_0062a690_ProcessLists)
 {
-    S_0062a690_ProcessArray* __thiscall FUN_00717e50();
+    ProcessArray_View* __thiscall FOHUDEffectManager_GetPacker();
 };
 
-extern S_0062a690_ProcessLists DAT_011e0e80;
-extern int DAT_012681c0;
+extern FOHUDEffectManager_View7 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
+extern int bhkRigidBody_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe98c (old: DAT_012681c0)
 
-struct S_0062a690_A
+struct bhkWorldObject_View10 // src: XBOX_DEBUG_PDB 0x826edc38 (old: S_0062a690_A)
 {
     int __thiscall MaskWithField(unsigned int flag);
     void* __thiscall Bipedanim_GetReferenceFlagsOrZero();
 };
 
-struct S_0062a690_B
+struct ItemChange_View71 // src: XBOX_DEBUG_PDB 0x824b0950 (old: S_0062a690_B)
 {
     void* __thiscall FUN_0044ddc0();
 };
 
 void* __cdecl bhkEntity_Getbhk(int apEnt);
-S_0062a690_A* __cdecl NiObject_DynamicCast(void* rtti, void* obj);
-S_0062a690_B* __cdecl FUN_004b5a20(void* apBody);
+bhkWorldObject_View10* __cdecl NiObject_DynamicCast(void* rtti, void* obj);
+ItemChange_View71* __cdecl bhkCollisionObject_Getbhk(void* apBody);
 void* __cdecl TESObjectREFR_FindReferenceFor3D(void* p);
 
-struct S_0062a690_Class
+struct TESArrowTargetListener_View3 // src: XBOX_RETAIL_PDB 0x82434ec0 (old: S_0062a690_Class)
 {
     void TESArrowTargetListener_entityDeletedCallback(int apEntity);
 };
@@ -456,24 +456,24 @@ struct S_0062a690_Class
 // pdb: TESArrowTargetListener::entityDeletedCallback | TESArrowTargetListener.obj | retail, upstream name already matches, high
 // pdb params: apEntity
 // pdb locals: pe, pb, pcol, pMobArray, pav, pstuckRef, i, pmob, pprojectile, pimpact
-void S_0062a690_Class::TESArrowTargetListener_entityDeletedCallback(int apEntity)
+void TESArrowTargetListener_View3::TESArrowTargetListener_entityDeletedCallback(int apEntity)
 {
     void* v_08 = bhkEntity_Getbhk(apEntity);
-    S_0062a690_A* v_04 = NiObject_DynamicCast(&DAT_012681c0, v_08);
+    bhkWorldObject_View10* v_04 = NiObject_DynamicCast(&bhkRigidBody_ms_RTTI, v_08);
     if (v_04 && v_04->MaskWithField(0x100))
     {
-        S_0062a690_B* v_18 = FUN_004b5a20(v_04->Bipedanim_GetReferenceFlagsOrZero());
+        ItemChange_View71* v_18 = bhkCollisionObject_Getbhk(v_04->Bipedanim_GetReferenceFlagsOrZero());
         void* ptr = v_18 ? v_18->FUN_0044ddc0() : 0;
         void* v_0c = TESObjectREFR_FindReferenceFor3D(ptr);
-        S_0062a690_ProcessArray* v_14 = DAT_011e0e80.FUN_00717e50();
+        ProcessArray_View* v_14 = ReferenceProcessLists.FOHUDEffectManager_GetPacker();
 
         for (unsigned int v_1c = 0; v_1c < v_14->ProcessArray_GetProcessLevelTail(0); v_1c++)
         {
-            S_0062a690_Actor* v_20 = v_14->ProcessArray_GetItem(v_1c);
+            Projectile_View* v_20 = v_14->ProcessArray_GetItem(v_1c);
             if (v_20 && v_20->vfn_0224())
             {
-                S_0062a690_Actor* v_24 = v_20;
-                if (v_24 && v_24->Projectile_IsFlagSet(0x80) && v_24->FUN_00401170() == 0x3d)
+                Projectile_View* v_24 = v_20;
+                if (v_24 && v_24->Projectile_IsFlagSet(0x80) && v_24->TESForm_GetFormType() == 0x3d)
                 {
                     S_0062a690_Extra* v_28 = v_24->Projectile_GetImpactData();
                     if (v_28->unk1c == apEntity && v_24->MissileProjectile_GetImpactResult() == 4)

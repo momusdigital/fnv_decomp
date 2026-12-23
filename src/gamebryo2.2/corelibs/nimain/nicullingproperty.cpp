@@ -8,19 +8,19 @@
 #include "../../../../include/NiProperty.h"
 #include "../../../../include/NiStream.h"
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f5d20;
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiCullingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107608 (old: g_011f5d20)
 
 // @fnv 0x00a8f520
 // src: COMMUNITY 0x00a8f520
-GlobalObjectO2_00a7b610* __cdecl NiCullingProperty_GetRTTI()
+NiRTTI_View3* __cdecl NiCullingProperty_GetRTTI()
 {
-    return &g_011f5d20;
+    return &NiCullingProperty_ms_RTTI;
 }
 
-struct FUN_00a8fce0_shell
+struct NiSingleShaderMaterialLibrary_View // src: XBOX_RETAIL_PDB 0x82c36d90 (old: FUN_00a8fce0_shell)
 {
-    void* __thiscall FUN_00a8fce0();
+    void* __thiscall NiSingleShaderMaterialLibrary_Constructor();
 };
 extern int DAT_011f5e40;
 
@@ -33,8 +33,8 @@ void __cdecl NiSingleShaderMaterialLibrary__SDMInit()
     void* p = BSFadeNode::operator new(0x14);
     if (p)
     {
-        FUN_00a8fce0_shell* object = reinterpret_cast<FUN_00a8fce0_shell*>(p);
-        DAT_011f5e40 = (int)object->FUN_00a8fce0();
+        NiSingleShaderMaterialLibrary_View* object = reinterpret_cast<NiSingleShaderMaterialLibrary_View*>(p);
+        DAT_011f5e40 = (int)object->NiSingleShaderMaterialLibrary_Constructor();
     }
     else
     {
@@ -42,22 +42,22 @@ void __cdecl NiSingleShaderMaterialLibrary__SDMInit()
     }
 }
 
-extern int DAT_0109f68c;
+extern int NiCullingProperty_vftable; // src: EXE 0x0109f68c (old: DAT_0109f68c)
 struct CloningProcess
 {
     void* m_pCloneMap;
 };
 // Allocates a NiCullingProperty, initialises its vtable and flags, runs the cloning routine, then copies m_usFlags and returns it.
 // @fnv 0x00a8f530
-// src: XBOX_PDB 0x00a8f530
-NiCullingProperty* NiCullingProperty::CreateClone_00a8f530(CloningProcess& kCloning)
+// src: XBOX_RETAIL_PDB 0x82c35a38 (was XBOX_PDB)
+NiCullingProperty* NiCullingProperty::CreateClone(CloningProcess& kCloning)
 {
     NiCullingProperty* p = static_cast<NiCullingProperty*>(BSFadeNode::operator new(0x1c));
     if (p)
     {
         p->NiProperty::NiProperty();
         p->m_uFlags &= 0xfffe;
-        *(void**)p = &DAT_0109f68c;
+        *(void**)p = &NiCullingProperty_vftable;
     }
     else
         p = 0;
@@ -68,10 +68,10 @@ NiCullingProperty* NiCullingProperty::CreateClone_00a8f530(CloningProcess& kClon
 
 // Calls NiProperty::LoadBinary then reads 2 bytes from the stream into m_usFlags, advancing the stream position.
 // @fnv 0x00a8f650
-// src: XBOX_PDB 0x00a8f650
+// src: XBOX_RETAIL_PDB 0x82c35c00 (was XBOX_PDB)
 // pdb: NiCullingProperty::LoadBinary | NiCullingProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void __thiscall NiCullingProperty::LoadBinary_00a8f650(NiStream& kStream)
+void __thiscall NiCullingProperty::NiCullingProperty_LoadBinary(NiStream& kStream)
 {
     NiProperty::LoadBinary(kStream);
     // NiStream's shared definition keeps this field in opaque storage.
@@ -83,8 +83,8 @@ void __thiscall NiCullingProperty::LoadBinary_00a8f650(NiStream& kStream)
 }
 
 extern void* __cdecl Object_DispatchCommandFour(unsigned int);
-extern "C" void __fastcall FUN_00a5c200(void*);
-extern int DAT_0109f68c;
+extern "C" void __fastcall NiObjectNET_Constructor(void*);
+extern int NiCullingProperty_vftable; // src: EXE 0x0109f68c (old: DAT_0109f68c)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
@@ -109,32 +109,33 @@ struct NiPointerProperty
         }
     }
 };
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int unk00;
     int unk04;
     NiPointerProperty cullingProperty;
 };
 
-// Allocates a NiCullingProperty, initialises it via FUN_00a5c200, clears flag bit 0, sets its vtable, and assigns it to g_011f5d20.cullingProperty.
+// Allocates a NiCullingProperty, initialises it via NiObjectNET_Constructor, clears flag bit 0, sets its vtable, and assigns it to NiCullingProperty_ms_RTTI.cullingProperty.
 // @fnv 0x00a8f5b0
+// src: XBOX_RETAIL_PDB 0x82c35b18
 // pdb: NiCullingProperty::_SDMInit | NiCullingProperty.obj | retail, call graph, high
-void __cdecl CreateCullingProperty()
+void __cdecl NiCullingProperty__SDMInit()
 {
     NiCullingProperty* allocated = static_cast<NiCullingProperty*>(Object_DispatchCommandFour(sizeof(NiCullingProperty)));
     NiCullingProperty* fresh;
     if (allocated)
     {
-        FUN_00a5c200(allocated);
+        NiObjectNET_Constructor(allocated);
         allocated->m_uFlags &= 0xfffe;
-        *(void**)allocated = &DAT_0109f68c;
+        *(void**)allocated = &NiCullingProperty_vftable;
         fresh = allocated;
     }
     else
     {
         fresh = 0;
     }
-    g_011f5d20.cullingProperty = fresh;
+    NiCullingProperty_ms_RTTI.cullingProperty = fresh;
 }
 
 extern NiCullingProperty* DAT_011f5d28;
@@ -156,12 +157,12 @@ void __cdecl NiCullingProperty__SDMShutdown()
     }
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int bytes);
+void* __cdecl _NiMalloc_2(unsigned int bytes);
 
-struct FUN_00a7b690
+struct NiTriShapeData_View6 // src: XBOX_RETAIL_PDB 0x82c0ec18 (old: FUN_00a7b690)
 {
     virtual void baseVirtual();
-    FUN_00a7b690();
+    NiTriShapeData_View6();
     int unk04;
     int unk08;
     int unk0c;
@@ -199,7 +200,7 @@ struct FNV_A90A50_ArrayBase
         capacity = 4;
         allocated = 0;
         size = 0;
-        data = _NiMalloc_00aa1070(16);
+        data = _NiMalloc_2(16);
     }
 };
 
@@ -210,7 +211,7 @@ struct FNV_A90A50_Array : FNV_A90A50_ArrayBase
     {}
 };
 
-struct FUN_00a90a50 : FUN_00a7b690
+struct NiScreenGeometryData_View : NiTriShapeData_View6 // src: EXE 0x0109f9c4 (old: FUN_00a90a50)
 {
     unsigned char unk58;
     unsigned char unk59;
@@ -218,12 +219,13 @@ struct FUN_00a90a50 : FUN_00a7b690
     unsigned int unk5c;
     FNV_A90A50_Array member60;
     virtual void baseVirtual();
-    FUN_00a90a50();
+    NiScreenGeometryData_View();
 };
 
 // Constructor that zero-initialises unk58, unk59 and unk5c and default-constructs the member60 array.
 // @fnv 0x00a90a50
-FUN_00a90a50::FUN_00a90a50() : unk58(0), unk59(0), unk5c(0)
+// src: XBOX_DEBUG_PDB 0x839a74b8
+NiScreenGeometryData_View::NiScreenGeometryData_View() : unk58(0), unk59(0), unk5c(0)
 {}
 
 template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::SetAtGrow(unsigned int uiIndex, const T& element)
@@ -261,12 +263,12 @@ void __fastcall NiCullingProperty_GetViewerStrings(NiCullingProperty* property, 
     pkStrings->Add(NiGetViewerString("bCulled", bCulled));
 }
 
-extern int DAT_0109f68c;
+extern int NiCullingProperty_vftable; // src: EXE 0x0109f68c (old: DAT_0109f68c)
 inline void* __cdecl operator new(unsigned int, void* p)
 {
     return p;
 }
-// Allocates a NiProperty, clears the low bit of the 0x18 field, sets the vtable to DAT_0109f68c, and returns it.
+// Allocates a NiProperty, clears the low bit of the 0x18 field, sets the vtable to NiCullingProperty_vftable, and returns it.
 // @fnv 0x00a8f580
 NiProperty* __cdecl CreateProperty()
 {
@@ -275,7 +277,7 @@ NiProperty* __cdecl CreateProperty()
     {
         ::new (pProperty) NiProperty();
         pProperty->m_uFlags &= 0xFFFE;
-        *(void**)pProperty = (void*)&DAT_0109f68c;
+        *(void**)pProperty = (void*)&NiCullingProperty_vftable;
         return pProperty;
     }
     return 0;

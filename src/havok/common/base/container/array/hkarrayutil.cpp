@@ -27,7 +27,7 @@ struct CB1BC0Pair
     CB1BC0Key val;
 };
 
-struct CB1BC0Map
+struct hkMapBase_View2 // src: XBOX_RETAIL_PDB 0x82985540 (old: CB1BC0Map)
 {
     CB1BC0Pair* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -42,7 +42,7 @@ struct CB1BC0Map
 // pdb: hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::insert | hkMap.obj | retail, call graph (shared callers), high
 // pdb params: alloc, key, val
 // pdb locals: assertBuf, ostr
-int CB1BC0Map::InsertKeyValue(hkMemoryAllocator& alloc, CB1BC0Key key, CB1BC0Key val)
+int hkMapBase_View2::InsertKeyValue(hkMemoryAllocator& alloc, CB1BC0Key key, CB1BC0Key val)
 {
     {
         int iCount = m_iCapacityFlags & 0x7fffffff;
@@ -639,14 +639,14 @@ __declspec(noinline) MeshBool __cdecl CheckDuplicateValues(const MeshTriangle& t
     return MeshBool(tri.a == tri.b || tri.a == tri.c || tri.b == tri.c);
 }
 
-void __cdecl hkMemoryRouter_getInstance_ProcessEntries_00da0f10(ScriptProgram*, MeshArray<MeshVertex>*, MeshArray<int>*, float);
+void __cdecl hkWeldVertices(ScriptProgram*, MeshArray<MeshVertex>*, MeshArray<int>*, float);
 
 // @fnv 0x00da12b0
-// src: GUESS 0x00da12b0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a96d50
 // pdb: hkGeometryUtils::weldVertices | hkGeometryUtils.obj | retail, object-file run extension, low
 // pdb params: meshGeometry, threshold, keepVertexOrder, vertexRemapOut, triangleRemapOut
 // pdb locals: originalNumTriangles, uniqueVerts, extraMap, orderedVerts
-void __cdecl hkMemoryAllocator_ProcessEntries_00da12b0(ScriptProgram* mesh, float tolerance, bool unique, MeshArray<int>* vertexMap,
+void __cdecl hkGeometryUtils_weldVertices(ScriptProgram* mesh, float tolerance, bool unique, MeshArray<int>* vertexMap,
                           MeshArray<int>* triangleMap)
 {
 
@@ -656,7 +656,7 @@ void __cdecl hkMemoryAllocator_ProcessEntries_00da12b0(ScriptProgram* mesh, floa
 
     MeshArray<MeshVertex> vertices = {0, 0, 0x80000000};
 
-    hkMemoryRouter_getInstance_ProcessEntries_00da0f10(mesh, &vertices, vertexMap, tolerance);
+    hkWeldVertices(mesh, &vertices, vertexMap, tolerance);
 
     if (unique)
     {

@@ -174,7 +174,7 @@ struct Rot_d849a0
     }
 };
 
-struct Out_d847c0 : public Vec_d849a0
+struct hkVector4_View22 : public Vec_d849a0 // src: XBOX_DEBUG_PDB 0x825e9e88 (old: Out_d847c0)
 {
     void setRotatedInverseDir(const Rot_d849a0& r, const Vec_d849a0& v);
 };
@@ -228,7 +228,7 @@ void PointToPlane_d847c0::SetFromTransforms(const Trans_d847c0& bodyA, const Tra
 
     Rot_d849a0& rot = m_60;
     int n = m_a2;
-    static_cast<Out_d847c0&>(rot.getColumn(n)).setRotatedInverseDir(bodyB.m_rotation, normal);
+    static_cast<hkVector4_View22&>(rot.getColumn(n)).setRotatedInverseDir(bodyB.m_rotation, normal);
     int i1 = (n + 1) % 3;
 
     Perp_d849a0(rot.getColumn(n), rot.getColumn(i1));
@@ -347,7 +347,7 @@ struct Rot_d849a0
     }
 };
 
-struct Cls_d849a0
+struct NiBSplineBasisData_View // src: XBOX_DEBUG_PDB 0x838b5d50 (old: Cls_d849a0)
 {
     int unk00;
     int unk04;
@@ -372,7 +372,7 @@ struct Cls_d849a0
 // @fnv 0x00d849a0
 // pdb: NiBSplineBasisData::SetBasis | NiBSplineBasisData.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: pkBasisDegree3
-void Cls_d849a0::SetBasis(const Vec_d849a0& a1, const Vec_d849a0& a2, const Vec_d849a0& a3)
+void NiBSplineBasisData_View::SetBasis(const Vec_d849a0& a1, const Vec_d849a0& a2, const Vec_d849a0& a3)
 {
     m_50.q = a1.q;
     m_90.q = a2.q;

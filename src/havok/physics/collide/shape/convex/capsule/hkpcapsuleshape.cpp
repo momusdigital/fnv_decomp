@@ -32,14 +32,14 @@ extern "C" LocalM128 _mm_set_ps1(float);
 #include "../../../../../../../include/hkVector4q.h"
 
 
-extern char const* const g_01268970_arg1;
+extern char const* const hkpConvexTransformShapeBaseClass_arg1;
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const* collector, char const* const* cls);
 
 // @fnv 0x00d22360
 // src: XBOX_PDB 0x00d22360
 void __cdecl hkpCapsuleShape_calcContentStatistics(char const* const* arg1, char const* const* arg2)
 {
-    hkReferencedObject_calcContentStatistics(arg1, &g_01268970_arg1);
+    hkReferencedObject_calcContentStatistics(arg1, &hkpConvexTransformShapeBaseClass_arg1);
 }
 
 // @fnv 0x00d22350
@@ -92,7 +92,7 @@ const hkSphere* hkpCapsuleShape::GetCollisionSpheres(hkSphere* sphereBuffer) con
     return sphereBuffer;
 }
 
-extern int DAT_010ce25c;
+extern int hkpCapsuleShape_vftable; // src: EXE 0x010ce25c (old: DAT_010ce25c)
 
 
 template <typename ENUM, typename STORAGE>
@@ -122,7 +122,7 @@ hkpCapsuleShape::hkpCapsuleShape(const hkVector4& vertexA, const hkVector4& vert
     m_referenceCount = 1;
     m_userData = 0;
     *reinterpret_cast<unsigned int*>(&m_type) = 5;
-    *reinterpret_cast<void**>(this) = &DAT_010ce25c;
+    *reinterpret_cast<void**>(this) = &hkpCapsuleShape_vftable;
     m_vertexA.m_vComponents = vertexA.m_vComponents;
     m_vertexB.m_vComponents = vertexB.m_vComponents;
     *reinterpret_cast<volatile float*>(&m_vertexA.w) = radius;
@@ -145,10 +145,11 @@ struct ClosestLineResult
 void __cdecl hkLineSegmentUtil_closestPointInfLineInfLine(const Point4& a, const Point4& b, const Point4& c, const Point4& d, ClosestLineResult* out);
 // Calls FUN_00d231b0 to compute the closest points between two lines and writes the points, fractions and distance to the output pointers.
 // @fnv 0x00d22700
+// src: XBOX_RETAIL_PDB 0x82a07c00
 // pdb: hkpCapsuleShape::closestInfLineSegInfLineSeg | hkpCapsuleShape.obj | retail, object-file run extension, low
 // pdb params: A, dA, B, dB, distSquared, t, u, p, q
 // pdb locals: result
-void __cdecl GetClosestLinePoints(const Point4& aLineAStart, const Point4& aLineAEnd, const Point4& aLineBStart,
+void __cdecl hkpCapsuleShape_closestInfLineSegInfLineSeg(const Point4& aLineAStart, const Point4& aLineAEnd, const Point4& aLineBStart,
                                   const Point4& aLineBEnd, float* pfDistance, float* pfFractionA, float* pfFractionB,
                                   Point4* pointA, Point4* pointB)
 {

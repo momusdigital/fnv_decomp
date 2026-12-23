@@ -97,7 +97,7 @@ void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
 void TESEyes::SaveEyes()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
     TESTexture::Save(0x4E4F4349);
     TESForm_AddChunk_3(0x41544144, cFlags);
     TESForm::FinishFormRecord();

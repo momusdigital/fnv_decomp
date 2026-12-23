@@ -89,7 +89,7 @@ struct V3
 {
     float x, y, z;
 };
-struct FUN_00440460_S
+struct NiAVObject_View37 // src: XBOX_DEBUG_PDB 0x825022d8 (old: FUN_00440460_S)
 {
     char pad[0x58];
     V3 t;
@@ -100,7 +100,7 @@ struct FUN_00440460_S
 // src: XBOX_PDB 0x00440460
 // pdb: NiAVObject::SetTranslate | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: kTrn
-void FUN_00440460_S::NiAVObject_SetTranslate(const V3* k)
+void NiAVObject_View37::NiAVObject_SetTranslate(const V3* k)
 {
     t = *k;
 }
@@ -137,18 +137,18 @@ void GridCellArray::ClearCanopyShadowMaskTexture()
     }
 }
 
-struct FUN_004bc1f0_S
+struct NiAVObject_View44 // src: XBOX_DEBUG_PDB 0x825f4518 (old: FUN_004bc1f0_S)
 {
     char pad[0x58];
     NiPoint3 t;
-    void NiAVObject_SetTranslate_004bc1f0(float x, float y, float z);
+    void NiAVObject_SetTranslate_3(float x, float y, float z);
 };
 // Stores the given x, y and z into the t point of this object.
 // @fnv 0x004bc1f0
-// src: XBOX_PDB 0x004bc1f0
+// src: XBOX_DEBUG_PDB 0x825f4518 (was XBOX_PDB)
 // pdb: NiAVObject::SetTranslate | GridCell.obj | debug, call graph, high
 // pdb params: x, y, z
-void FUN_004bc1f0_S::NiAVObject_SetTranslate_004bc1f0(float x, float y, float z)
+void NiAVObject_View44::NiAVObject_SetTranslate_3(float x, float y, float z)
 {
     t = NiPoint3(x, y, z);
 }
@@ -158,7 +158,7 @@ struct C3
     float r, g, b;
 };
 
-struct FUN_004bc280_S
+struct NiLight_View3 // src: XBOX_DEBUG_PDB 0x825f4618 (old: FUN_004bc280_S)
 {
     char pad[0xc8];
     C3 c;
@@ -169,7 +169,7 @@ struct FUN_004bc280_S
 // src: COMMUNITY 0x004bc280
 // pdb: NiLight::SetAmbientColor | GridCell.obj | debug, upstream name already matches, high
 // pdb params: color
-void FUN_004bc280_S::NiLight_SetAmbientColor(const C3* apColor)
+void NiLight_View3::NiLight_SetAmbientColor(const C3* apColor)
 {
     c = *apColor;
     reinterpret_cast<NiDynamicEffect*>(this)->IncRevisionID();
@@ -187,13 +187,13 @@ void NiDynamicEffect::SetEffectColor(const NiColor& color)
 
 
 
-extern Setting g_011c75a4;
+extern Setting Renderer_bDoCanopyShadowPass; // src: XBOX_RETAIL_PDB 0x82fff3c4 (old: g_011c75a4)
 
 // @fnv 0x004bc400
 // src: COMMUNITY 0x004bc400
 unsigned char TESRenderer_GetDoCanopyShadowPass()
 {
-    return *g_011c75a4.FUN_00408d60();
+    return *Renderer_bDoCanopyShadowPass.Setting_Bool();
 }
 
 namespace fnv_004bc450 {
@@ -201,7 +201,7 @@ struct C3
 {
     float r, g, b;
 };
-struct FUN_004bc450_S
+struct NiMaterialProperty_View2 // src: XBOX_DEBUG_PDB 0x825f4790 (old: FUN_004bc450_S)
 {
     char pad[0x28];
     C3 c;
@@ -213,7 +213,7 @@ struct FUN_004bc450_S
 // src: XBOX_PDB 0x004bc450
 // pdb: NiMaterialProperty::SetEmittance | GridCell.obj | debug, upstream name already matches, high
 // pdb params: c
-void FUN_004bc450_S::NiMaterialProperty_SetEmittance(const C3* apColor)
+void NiMaterialProperty_View2::NiMaterialProperty_SetEmittance(const C3* apColor)
 {
     c = *apColor;
     NiMaterialProperty_SetChanged(1);
@@ -246,16 +246,16 @@ bool GridCellArray::IsOutdoorCell(unsigned int aiX, unsigned int aiY)
     return false;
 }
 
-extern int DAT_011f91d8;
+extern int BSShaderManager_iEnabledPasses; // src: XBOX_RETAIL_PDB 0x83091f98 (old: DAT_011f91d8)
 
 // @fnv 0x004bc3d0
 // src: COMMUNITY 0x004bc3d0
 void BSShaderManager_SetEnabledPasses(int aiEnabledPasses)
 {
-    DAT_011f91d8 = aiEnabledPasses;
+    BSShaderManager_iEnabledPasses = aiEnabledPasses;
 }
 
-extern int DAT_011f91d8;
+extern int BSShaderManager_iEnabledPasses; // src: XBOX_RETAIL_PDB 0x83091f98 (old: DAT_011f91d8)
 
 // @fnv 0x004bc3e0
 // src: COMMUNITY 0x004bc3e0
@@ -263,7 +263,7 @@ extern int DAT_011f91d8;
 // pdb params: nptr
 int __cdecl BSShaderManager_GetEnabledPasses()
 {
-    return DAT_011f91d8;
+    return BSShaderManager_iEnabledPasses;
 }
 
 struct Flt
@@ -271,14 +271,14 @@ struct Flt
     operator unsigned int(void) const;
 };
 
-extern Flt g_011c73b4;
+extern Flt Renderer_spRenderer; // src: XBOX_RETAIL_PDB 0x8306783c (confidence: medium) (old: g_011c73b4)
 
 // @fnv 0x004bc3f0
 // src: XBOX_PDB 0x004bc3f0
 // pdb: Renderer::GetNIRenderer | BSDiscErrorThread.obj | debug, upstream name already matches, high
 unsigned int Renderer_GetNIRenderer()
 {
-    return g_011c73b4.operator unsigned int();
+    return Renderer_spRenderer.operator unsigned int();
 }
 
 extern float DAT_011fd874;
@@ -338,7 +338,7 @@ struct DH
     bool TESDataHandler_GetClearingData();
 };
 extern DH* g_dataHandler;
-struct FUN_004b9e90_shell
+struct GridArray_View // src: XBOX_RETAIL_PDB 0x82beb390 (old: FUN_004b9e90_shell)
 {
     void CallVirtualMethod2();
 };
@@ -349,7 +349,7 @@ void TESObjectCELL_KillStatics();
 // pdb: GridCellArray::KillAll | GridCell.obj | retail, upstream name already matches, high
 void GridCellArray::KillAll()
 {
-    ((FUN_004b9e90_shell*)this)->CallVirtualMethod2();
+    ((GridArray_View*)this)->CallVirtualMethod2();
     if (g_dataHandler->TESDataHandler_GetClearingData())
         TESObjectCELL_KillStatics();
 }
@@ -398,7 +398,7 @@ void GridCellArray::SwapCells(unsigned int aiX1, unsigned int aiY1, unsigned int
     SetCellAtXY(aiX2, aiY2, &tempgridcell);
 }
 
-struct FUN_00552970_Call
+struct TESObjectCELL_View // src: XBOX_DEBUG_PDB 0x824d5620 (old: FUN_00552970_Call)
 {
     void UpdateCellScene(NiNode* apRoot);
 };
@@ -413,7 +413,7 @@ void GridCellArray::AttachToWorld(NiNode* apRoot, unsigned int aiX, unsigned int
     GridCell* pgridcell;
     pgridcell = Get(aiX, aiY);
     if (pgridcell->pCell)
-        ((FUN_00552970_Call*)pgridcell->pCell)->UpdateCellScene(apRoot);
+        ((TESObjectCELL_View*)pgridcell->pCell)->UpdateCellScene(apRoot);
 }
 
 struct Arr
@@ -425,7 +425,7 @@ struct KFModel
 {
     void* GetControllerSequence();
 };
-struct CLS_004bc240
+struct NiTexturingProperty_View2 // src: XBOX_DEBUG_PDB 0x825f4590 (old: CLS_004bc240)
 {
     char _pad[0x1c];
     Arr arr;
@@ -435,7 +435,7 @@ struct CLS_004bc240
 // src: COMMUNITY 0x004bc240
 // pdb: NiTexturingProperty::GetBaseTexture | GridCell.obj | debug, upstream name already matches, high
 // pdb locals: pkBaseMap
-void* CLS_004bc240::NiTexturingProperty_GetBaseTexture()
+void* NiTexturingProperty_View2::NiTexturingProperty_GetBaseTexture()
 {
     KFModel* p = *(KFModel**)arr.GetAt(0);
     if (p)
@@ -461,10 +461,10 @@ void FUN_004bc480_shell::NiMaterialProperty_SetChanged(int arg)
 struct bhkWorld;
 bool __fastcall bhkWorld_QDebugDisplay(char const*);
 // @fnv 0x004bad40
-// src: COMMUNITY 0x004bad40
+// src: XBOX_DEBUG_PDB 0x825f3240 (was COMMUNITY)
 // pdb: GridCellArray::ToggleCollisionGeometry | GridCell.obj | debug, call graph, high
 // pdb locals: pw, btd, x, y, pgridcell
-void GridCellArray::ToggleCollisionGeometry_004bad40()
+void GridCellArray::GridCellArray_ToggleCollisionGeometry()
 {
     bhkWorld* pWorld = TESObjectCELL::GetExteriorbhkWorld();
     if (pWorld)
@@ -480,7 +480,7 @@ void GridCellArray::ToggleCollisionGeometry_004bad40()
     }
 }
 
-struct FUN_005549d0_shell
+struct TESObjectCELL_View99 // src: XBOX_RETAIL_PDB 0x82369450 (old: FUN_005549d0_shell)
 {
     void TESObjectCELL_TogglePrimitives(bool);
 };
@@ -500,22 +500,22 @@ void GridCellArray::ShowPrimitives(bool abShow)
             {
                 GridCell* cell = Get(x, y);
                 if (cell->pCell && cell->pCell->IsOutdoorCell())
-                    ((FUN_005549d0_shell*)cell->pCell)->TESObjectCELL_TogglePrimitives(abShow);
+                    ((TESObjectCELL_View99*)cell->pCell)->TESObjectCELL_TogglePrimitives(abShow);
             }
         }
     }
 }
 
-struct FUN_00553820_shell
+struct TESObjectCELL_View96 // src: XBOX_RETAIL_PDB 0x82368dc0 (old: FUN_00553820_shell)
 {
     void TESObjectCELL_RunAnimations();
 };
 // Iterates every grid cell and calls FUN_00553820 on each cell's pCell when it is non-null.
 // @fnv 0x004baba0
-// src: COMMUNITY 0x004baba0
+// src: XBOX_RETAIL_PDB 0x822f9a68 (was COMMUNITY)
 // pdb: GridCellArray::RunAnimations | GridCell.obj | retail, object-file gap fill, high
 // pdb locals: x, y, pgridcell
-void GridCellArray::RunAnimations_004baba0()
+void GridCellArray::GridCellArray_RunAnimations()
 {
     unsigned int i;
     for (i = 0; i < GetGridDimension(); i++)
@@ -525,7 +525,7 @@ void GridCellArray::RunAnimations_004baba0()
         {
             GridCell* cell = Get(i, j);
             if (cell->pCell)
-                reinterpret_cast<FUN_00553820_shell*>(cell->pCell)->TESObjectCELL_RunAnimations();
+                reinterpret_cast<TESObjectCELL_View96*>(cell->pCell)->TESObjectCELL_RunAnimations();
         }
     }
 }
@@ -536,10 +536,10 @@ struct CellOwner
 };
 // Iterates every grid cell and calls PlayCellSoundEffects on each cell's pCell when both the cell and its pCell are non-null.
 // @fnv 0x004bac20
-// src: COMMUNITY 0x004bac20
+// src: XBOX_RETAIL_PDB 0x822f9af8 (was COMMUNITY)
 // pdb: GridCellArray::UpdateRefSounds | GridCell.obj | retail, object-file gap fill, high
 // pdb locals: x, y, pGridCell
-void GridCellArray::UpdateRefSounds_004bac20()
+void GridCellArray::GridCellArray_UpdateRefSounds()
 {
     for (unsigned int x = 0; x < GetGridDimension(); ++x)
     {
@@ -582,7 +582,7 @@ void GridCellArray::ShowLandBorders(bool abShow)
 
 typedef AutoMemHelper AutoMemContext;
 
-struct FUN_005535f0_shell
+struct TESObjectCELL_View95 // src: XBOX_RETAIL_PDB 0x8236fb40 (old: FUN_005535f0_shell)
 {
     void SetupMopp();
 };
@@ -613,7 +613,7 @@ void GridCellArray::AttachAllLand3D()
             {
                 TESObjectLAND_Attach3D(pgc->pCell->GetLandscape());
 
-                reinterpret_cast<FUN_005535f0_shell*>(pgc->pCell)->SetupMopp();
+                reinterpret_cast<TESObjectCELL_View95*>(pgc->pCell)->SetupMopp();
             }
         }
     }
@@ -621,7 +621,7 @@ void GridCellArray::AttachAllLand3D()
     *reinterpret_cast<bool*>(&bLandAttached) = true;
 }
 
-void __cdecl CallIfPresent(float value);
+void __cdecl TESObjectCELL_UpdateExteriorWorld(float value);
 
 extern bool DAT_011c642c;
 
@@ -644,7 +644,7 @@ void GridCellArray::UpdateManagedNodes(float afTime)
     bool bupdate;
     unsigned int pgridcell;
 
-    CallIfPresent(afTime);
+    TESObjectCELL_UpdateExteriorWorld(afTime);
 
     y = GetGridDimension();
     pgridcell = y - 1;
@@ -678,7 +678,7 @@ void GridCellArray::UpdateManagedNodes(float afTime)
 
 extern unsigned int _data_011c16bc;
 
-struct FUN_004bc320_shell
+struct BSRenderedTexture_View3 // src: XBOX_RETAIL_PDB 0x8222f508 (old: FUN_004bc320_shell)
 {
     unsigned char _pad_0[0x30];
     GO m_textures[1];
@@ -691,7 +691,7 @@ struct FUN_004bc320_shell
 // src: COMMUNITY 0x004bc320
 // pdb: BSRenderedTexture::GetTexture | GridCell.obj | retail, upstream name already matches, high
 // pdb params: aiIndex
-unsigned int FUN_004bc320_shell::BSRenderedTexture_GetTexture(int aiIndex)
+unsigned int BSRenderedTexture_View3::BSRenderedTexture_GetTexture(int aiIndex)
 {
     return (this ? m_textures[aiIndex] : GO(0)).operator unsigned int();
 }
@@ -731,7 +731,7 @@ void GridCellArray::SetCellAtXY(unsigned int aiX, unsigned int aiY, GridCell* ap
     }
 }
 
-struct FUN_00552840_cell
+struct TESObjectCELL_View93 // src: XBOX_RETAIL_PDB 0x8236fa40 (old: FUN_00552840_cell)
 {
     void TESObjectCELL_UpdateManagedNodeTransforms();
 };
@@ -769,7 +769,7 @@ void GridCellArray::UpdateManagedNodeTransforms()
                 GridCell* cell = this->Get(i, j);
                 if (cell->pCell != 0)
                 {
-                    reinterpret_cast<FUN_00552840_cell*>(cell->pCell)->TESObjectCELL_UpdateManagedNodeTransforms();
+                    reinterpret_cast<TESObjectCELL_View93*>(cell->pCell)->TESObjectCELL_UpdateManagedNodeTransforms();
                 }
             }
         }
@@ -778,7 +778,7 @@ void GridCellArray::UpdateManagedNodeTransforms()
 
 struct InventoryItem
 {
-    bool FUN_00418750();
+    bool ExtraDataList_HasLeveledItem();
     short ExtraDataList_GetCount();
 };
 struct LinkedEntry
@@ -786,7 +786,7 @@ struct LinkedEntry
     InventoryItem** FUN_006815c0();
     LinkedEntry* FUN_00726070();
 };
-struct FUN_004bcc30_List
+struct ItemChange_View45 // src: XBOX_RETAIL_PDB 0x822fb4b8 (old: FUN_004bcc30_List)
 {
     LinkedEntry* first;
     int ItemChange_NumberLeveledExtra();
@@ -796,14 +796,14 @@ struct FUN_004bcc30_List
 // src: XBOX_PDB 0x004bcc30
 // pdb: ItemChange::NumberLeveledExtra | InventoryChanges.obj | retail, upstream name already matches, high
 // pdb locals: icount, pkFirst, pExtra
-int FUN_004bcc30_List::ItemChange_NumberLeveledExtra()
+int ItemChange_View45::ItemChange_NumberLeveledExtra()
 {
     LinkedEntry* pEntry = first;
     int total = 0;
     while (pEntry && *pEntry->FUN_006815c0())
     {
         InventoryItem* item = *pEntry->FUN_006815c0();
-        if (item && item->FUN_00418750())
+        if (item && item->ExtraDataList_HasLeveledItem())
         {
             total += item->ExtraDataList_GetCount();
         }
@@ -821,21 +821,21 @@ struct HealthForm4bcdb0
     virtual int GetHealth();
 };
 HealthForm4bcdb0* GetHealthForm(TESBoundObject* pkForm);
-struct HealthExtra4bcdb0
+struct ExtraDataList_View403 // src: XBOX_RETAIL_PDB 0x82270828 (old: HealthExtra4bcdb0)
 {
     float ExtraDataList_GetHealth();
 };
-struct HealthList4bcdb0
+struct NiPoint3_View218 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: HealthList4bcdb0)
 {
-    HealthExtra4bcdb0*& FUN_006815c0();
+    ExtraDataList_View403*& FUN_006815c0();
 };
 float BSMIN(float a, float b);
 extern const float g_011c7294_arg1;
 extern const float DAT_01012054;
 extern double DAT_01017a40;
-struct FUN_004bcdb0_shell
+struct ItemChange_View26 // src: XBOX_RETAIL_PDB 0x822ff028 (old: FUN_004bcdb0_shell)
 {
-    HealthList4bcdb0* m_pkExtendData;
+    NiPoint3_View218* m_pkExtendData;
     int m_iArrayLength;
     TESBoundObject* m_pkForm;
     bool HasEffect(int iFlag);
@@ -846,7 +846,7 @@ struct FUN_004bcdb0_shell
 // pdb: ItemChange::GetItemHealth | InventoryChanges.obj | retail, upstream name already matches, high
 // pdb params: abPercentage
 // pdb locals: phealth, iFormHealth, pkFirst, pform, pextra
-float FUN_004bcdb0_shell::ItemChange_GetItemHealth(bool bPercent)
+float ItemChange_View26::ItemChange_GetItemHealth(bool bPercent)
 {
     HealthForm4bcdb0* pkHealth = GetHealthForm(m_pkForm);
     if (pkHealth)
@@ -855,10 +855,10 @@ float FUN_004bcdb0_shell::ItemChange_GetItemHealth(bool bPercent)
         int m_uiHealthValue = pkHealth->GetHealth();
         if (pkWeapon5)
             m_uiHealthValue = pkWeapon5->GetModdedValue(HasEffect(10));
-        HealthList4bcdb0* pkList2 = m_pkExtendData;
+        NiPoint3_View218* pkList2 = m_pkExtendData;
         if (pkList2 && pkList2->FUN_006815c0())
         {
-            HealthExtra4bcdb0* pkExtra = pkList2->FUN_006815c0();
+            ExtraDataList_View403* pkExtra = pkList2->FUN_006815c0();
             if (pkExtra && pkExtra->ExtraDataList_GetHealth() != -1.0)
             {
                 if (!bPercent)
@@ -1051,7 +1051,7 @@ void RenderA(int, unsigned int);
 void RenderB(Obj*, Obj*, VisArray*);
 void RenderC(Obj*, Obj*, int);
 void RenderD();
-extern char DAT_011a9bd0;
+extern char NiColorA_BLACK; // src: XBOX_RETAIL_PDB 0x83043c0c (old: DAT_011a9bd0)
 
 struct LoadInfo
 {
@@ -1081,10 +1081,10 @@ void SetTexture(unsigned int);
 void Prep(Obj*, int, int);
 
 extern char DAT_01189184;
-extern NiPoint3 DAT_011a9484;
-extern char DAT_011a9478;
+extern NiPoint3 NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
+extern char NiPoint3_UNIT_Y; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
 extern char DAT_011f426c;
-extern char DAT_011a9b7c;
+extern char NiColor_WHITE; // src: XBOX_RETAIL_PDB 0x83043bb8 (old: DAT_011a9b7c)
 
 // Builds a grid of textured cell meshes, sets up an orthographic camera and light, and renders the scene into a render target texture.
 // @fnv 0x004baf10
@@ -1156,7 +1156,7 @@ void GridCellArray::RecreateCanopyShadowMaskTexture()
     pValueVal[3] = NiPoint3(0.0f, 1.0f, 0.0f);
 
     pNewA = new NiPoint3[4];
-    pNewA[0] = pNewA[1] = pNewA[2] = pNewA[3] = DAT_011a9484;
+    pNewA[0] = pNewA[1] = pNewA[2] = pNewA[3] = NiPoint3_UNIT_Z;
 
     puVal = new Pt2[4];
     puVal[0] = Pt2(0.0f, 0.0f);
@@ -1237,7 +1237,7 @@ void GridCellArray::RecreateCanopyShadowMaskTexture()
     sp5_2->SetLocalTranslate(0.0f, 0.0f, 1.0f);
     NiUpdateData kUninitB(0.0f, false, false);
     sp5_2->Update(&kUninitB);
-    spData_->SetTarget(&DAT_011f426c, &DAT_011a9478);
+    spData_->SetTarget(&DAT_011f426c, &NiPoint3_UNIT_Y);
     NiUpdateData kUnlock(0.0f, false, false);
     spData_->Update(&kUnlock);
     NiUpdateData kUiCopy1(0.0f, false, false);
@@ -1251,14 +1251,14 @@ void GridCellArray::RecreateCanopyShadowMaskTexture()
     spData_->UpdateViewFrustum(&kFrustumVal);
 
     spCameraVal = new Light();
-    spCameraVal->SetAmbient(&DAT_011a9b7c);
-    spCameraVal->SetDiffuse(&DAT_011a9b7c);
+    spCameraVal->SetAmbient(&NiColor_WHITE);
+    spCameraVal->SetDiffuse(&NiColor_WHITE);
     spCameraVal->AttachAffected(reinterpret_cast<Obj*>(m_pMenuLightParameters.operator->()));
 
     pMat8 = new MatProp();
-    pMat8->SetColA(&DAT_011a9b7c);
-    pMat8->SetColA(&DAT_011a9b7c);
-    pMat8->SetEmit(&DAT_011a9b7c);
+    pMat8->SetColA(&NiColor_WHITE);
+    pMat8->SetColA(&NiColor_WHITE);
+    pMat8->SetEmit(&NiColor_WHITE);
     m_pMenuLightParameters->AttachProperty(reinterpret_cast<NiObject*>(pMat8));
 
     pStencil4 = new StencilProp();
@@ -1270,7 +1270,7 @@ void GridCellArray::RecreateCanopyShadowMaskTexture()
         spTexRendered = GetTexMgr()->Create(MakeFormat(0x17, 0, 0, 0));
     }
     GetRenderer()->GetBackground(&kColorA);
-    GetRenderer()->SetBackground(&DAT_011a9bd0);
+    GetRenderer()->SetBackground(&NiColorA_BLACK);
     m_pMenuLightParameters->UpdateSceneObject();
     NiUpdateData kUiMaxRow(0.0f, false, false);
     m_pMenuLightParameters->Update(&kUiMaxRow);

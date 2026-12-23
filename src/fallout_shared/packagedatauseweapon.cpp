@@ -28,7 +28,7 @@ void TESUseWeaponPackageData::InitItem(TESForm* apOwner)
             if (reference)
             {
                 TESBoundObject* object = reference->GetObjectReference();
-                if (object == DAT_011ca244 || object == DAT_011ca248)
+                if (object == pXMarker || object == pXMarkerHeading)
                 {
                     ExtraDataList* extra = reference->GetExtraData();
                     if (extra)
@@ -71,9 +71,9 @@ void* TESUseWeaponPackageData::DestroyIfFlagged(unsigned int flags)
     return this;
 }
 
-struct FUN_00670b30
+struct PackageLocation_View // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_00670b30)
 {
-    ~FUN_00670b30();
+    ~PackageLocation_View();
 };
 
 // Deletes the target and location objects and clears both pointers.
@@ -83,11 +83,11 @@ TESUseWeaponPackageData::~TESUseWeaponPackageData()
 {
     delete m_pUseTarget;
     m_pUseTarget = 0;
-    delete reinterpret_cast<FUN_00670b30*>(pTargetLocation);
+    delete reinterpret_cast<PackageLocation_View*>(pTargetLocation);
     pTargetLocation = 0;
 }
 
-struct FUN_0067fc50_impl
+struct PackageLocation_View22 // src: XBOX_RETAIL_PDB 0x8247fb50 (old: FUN_0067fc50_impl)
 {
     void __thiscall PackageLocation_InitLoadGame(BGSLoadFormBuffer*);
 };
@@ -101,7 +101,7 @@ void TESUseWeaponPackageData::LoadForm(BGSLoadFormBuffer* apLoadGameBuffer)
     if (m_pUseTarget)
         m_pUseTarget->InitLoadGame(apLoadGameBuffer);
     if (pTargetLocation)
-        ((FUN_0067fc50_impl*)pTargetLocation)->PackageLocation_InitLoadGame(apLoadGameBuffer);
+        ((PackageLocation_View22*)pTargetLocation)->PackageLocation_InitLoadGame(apLoadGameBuffer);
 }
 
 // @fnv 0x0067da20
@@ -110,7 +110,7 @@ void UseWeaponActorPackageData::InitLoadGame(BGSLoadFormBuffer* arg)
     m_pUseTarget = 0;
 }
 
-struct FUN_0067f600_shell
+struct PackageLocation_View2 // src: XBOX_RETAIL_PDB 0x8247f0b0 (old: FUN_0067f600_shell)
 {
     bool PackageLocation_Compare(void* apCompare);
 };
@@ -123,11 +123,11 @@ extern char DAT_0119bf00;
 
 // Compares this use-weapon package data against apCompare field by field, returning true when any field differs or the cast fails.
 // @fnv 0x0067cfc0
-// src: XBOX_PDB 0x0067cfc0
+// src: XBOX_RETAIL_PDB 0x8247d2e0 (was XBOX_PDB)
 // pdb: TESUseWeaponPackageData::Compare | PackageDataUseWeapon.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool TESUseWeaponPackageData::Compare_0067cfc0(TESPackageData* apCompare)
+bool TESUseWeaponPackageData::TESUseWeaponPackageData_Compare(TESPackageData* apCompare)
 {
     TESUseWeaponPackageData* pOtherData =
         static_cast<TESUseWeaponPackageData*>(FUN_00ec43fb(apCompare, 0, &DAT_0119bdec, &DAT_0119bf00, 0));
@@ -150,7 +150,7 @@ bool TESUseWeaponPackageData::Compare_0067cfc0(TESPackageData* apCompare)
 
     if (this->pTargetLocation)
     {
-        if (reinterpret_cast<FUN_0067f600_shell*>(this->pTargetLocation)
+        if (reinterpret_cast<PackageLocation_View2*>(this->pTargetLocation)
                 ->PackageLocation_Compare(static_cast<void*>(pOtherData->pTargetLocation)))
             return true;
     }
@@ -223,10 +223,10 @@ struct FlaggedValueData
 };
 
 // @fnv 0x0067d350
-// src: XBOX_PDB 0x0067d350
+// src: XBOX_RETAIL_PDB 0x8247d5a8 (was XBOX_PDB)
 // pdb: TESUseWeaponPackageData::Save | PackageDataUseWeapon.obj | retail, vtable slot, high
 // pdb locals: diastruct
-void TESUseWeaponPackageData::Save_0067d350()
+void TESUseWeaponPackageData::TESUseWeaponPackageData_Save()
 {
     FlaggedValueData saveData;
 
@@ -314,7 +314,7 @@ struct PackageLocationObj
     unsigned int location;
     unsigned int radius;
     PackageLocationObj();
-    void PackageLocation_LoadGame_0067fbe0(BGSLoadFormBuffer*);
+    void PackageLocation_LoadGame_2(BGSLoadFormBuffer*);
 };
 // Reads the use-weapon package data from the buffer: fixed-size fields, a weapon form, and optional target and location objects.
 // @fnv 0x0067d6b0
@@ -334,7 +334,7 @@ void TESUseWeaponPackageData::LoadUseWeaponData(BGSLoadFormBuffer* apLoadGameBuf
     apLoadGameBuffer->LoadData(&sVolleyShotsMax, 2);
     apLoadGameBuffer->LoadData(&fVolleyWaitMin, 4);
     apLoadGameBuffer->LoadData(&fVolleyWaitMax, 4);
-    pWeapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
+    pWeapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID()));
     bool hasTarget;
     bool hasLocation = false;
     apLoadGameBuffer->LoadData(&hasLocation, 1);
@@ -348,7 +348,7 @@ void TESUseWeaponPackageData::LoadUseWeaponData(BGSLoadFormBuffer* apLoadGameBuf
     if (hasTarget)
     {
         pTargetLocation = reinterpret_cast<LocationDescriptor*>(new PackageLocationObj);
-        reinterpret_cast<PackageLocationObj*>(pTargetLocation)->PackageLocation_LoadGame_0067fbe0(apLoadGameBuffer);
+        reinterpret_cast<PackageLocationObj*>(pTargetLocation)->PackageLocation_LoadGame_2(apLoadGameBuffer);
     }
 }
 
@@ -422,11 +422,11 @@ struct LocationSave
     void PackageLocation_SaveGame(BGSSaveFormBuffer*);
 };
 // @fnv 0x0067d550
-// src: XBOX_PDB 0x0067d550
+// src: XBOX_RETAIL_PDB 0x8247d818 (was XBOX_PDB)
 // pdb: TESUseWeaponPackageData::SaveGame | PackageDataUseWeapon.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 // pdb locals: bhasLocation, bhasTarget
-void TESUseWeaponPackageData::SaveGame_0067d550(BGSSaveFormBuffer* apSaveGameBuffer)
+void TESUseWeaponPackageData::TESUseWeaponPackageData_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData(&bAlwaysHit, 1, 0);
     apSaveGameBuffer->SaveData(&bDoNoDamage, 1, 0);
@@ -439,7 +439,7 @@ void TESUseWeaponPackageData::SaveGame_0067d550(BGSSaveFormBuffer* apSaveGameBuf
     apSaveGameBuffer->SaveData(&sVolleyShotsMax, 2, 0);
     apSaveGameBuffer->SaveData(&fVolleyWaitMin, 4, 0);
     apSaveGameBuffer->SaveData(&fVolleyWaitMax, 4, 0);
-    apSaveGameBuffer->FUN_00865df0(pWeapon, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_2(pWeapon, 0);
     bool p = m_pUseTarget;
     apSaveGameBuffer->SaveData(&p, 1, 0);
     if (p)

@@ -4,7 +4,7 @@
 #include "../../include/NiPoint3.h"
 #include "../../include/Setting.h"
 
-struct FUN_00c5b5a0_cls
+struct BSPortalGraph_View10 // src: XBOX_DEBUG_PDB 0x830dbd50 (old: FUN_00c5b5a0_cls)
 {
     int __thiscall BSPortalGraph_GetAlwaysRenderAt(int i);
 };
@@ -13,14 +13,14 @@ struct FUN_00c5b5a0_cls
 // src: COMMUNITY 0x00c5b5a0
 // pdb: BSPortalGraph::GetAlwaysRenderAt | BSPortalGraph.obj | debug, upstream name already matches, high
 // pdb params: i
-int __thiscall FUN_00c5b5a0_cls::BSPortalGraph_GetAlwaysRenderAt(int i)
+int __thiscall BSPortalGraph_View10::BSPortalGraph_GetAlwaysRenderAt(int i)
 {
     int* p = *(int**)((char*)this + 0x40) + i;
     int result = *p;
     return result;
 }
 
-extern "C" char DAT_01203144, DAT_01203150, DAT_011f9426, DAT_011f9434, DAT_01016264, DAT_01023128, DAT_01070c80,
+extern "C" char BSSceneGraph_fNearDistance, BSSceneGraph_fDefaultFOV, DAT_011f9426, DAT_011f9434, DAT_01016264, DAT_01023128, DAT_01070c80,
     DAT_01070c70;
 struct Rect2180
 {
@@ -33,10 +33,10 @@ struct Frustum2180
     bool ortho;
     Frustum2180(bool);
 };
-struct Update2180
+struct NiUpdateData_View20 // src: XBOX_DEBUG_PDB 0x824fe278 (old: Update2180)
 {
     int data[3];
-    void FUN_0043d410(float, bool, bool);
+    void NiUpdateData_Constructor(float, bool, bool);
 };
 struct String2180
 {
@@ -115,51 +115,51 @@ struct Provider2180
 Provider2180* Main_GetWorldSceneGraph();
 int Renderer_GetScreenHeight();
 int Renderer_GetScreenWidth();
-float tan_0057dd70(float);
-struct FUN_00a712f0
+float crt_tan(float);
+struct NiCamera_View // src: XBOX_DEBUG_PDB 0x829bfb10 (old: FUN_00a712f0)
 {
     int bytes[0x114 / 4];
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
-    FUN_00a712f0();
-    void FUN_00712e60(const Rect2180&);
+    NiCamera_View();
+    void NiCamera_SetViewPort(const Rect2180&);
     void NiCamera_SetMaxFarNearRatio(float);
-    void FUN_00a6faf0(const Frustum2180&);
+    void NiCamera_SetViewFrustum(const Frustum2180&);
     void SetLookAt(const NiPoint3&, const NiPoint3&);
     void NiCamera_SetMinNearPlaneDist(float);
-    void NiAVObject_Update(const Update2180&);
+    void NiAVObject_Update(const NiUpdateData_View20&);
     void AssignFixedString(const String2180&);
 };
 struct Target2180
 {
-    FUN_00a712f0* BlackJackMenu_SetupCamera();
+    NiCamera_View* BlackJackMenu_SetupCamera();
 };
 // @fnv 0x007c2180
 // src: COMMUNITY 0x007c2180
 // pdb: SlotMachineMenu::Create3DCamera | SlotMachineMenu.obj | debug, object-file gap fill, medium
 // pdb locals: theta, faspectDelta, fr, fHeightByWidth, pcam, port, UpdateData2
-FUN_00a712f0* Target2180::BlackJackMenu_SetupCamera()
+NiCamera_View* Target2180::BlackJackMenu_SetupCamera()
 {
-    FUN_00a712f0* camera5 = new FUN_00a712f0;
+    NiCamera_View* camera5 = new NiCamera_View;
     Rect2180 rect(0.0f, 1.0f, 1.0f, 0.0f);
-    camera5->FUN_00712e60(rect);
+    camera5->NiCamera_SetViewPort(rect);
     Frustum2180 frustum5(false);
     frustum5.farz = Main_GetWorldSceneGraph()->get();
-    frustum5.nearz = *((Setting*)&DAT_01203144)->Setting_Float_00403e20();
+    frustum5.nearz = *((Setting*)&BSSceneGraph_fNearDistance)->Setting_Float_2();
     camera5->NiCamera_SetMaxFarNearRatio(frustum5.farz / frustum5.nearz);
     float ratio3 = (double)(*(unsigned char*)&DAT_011f9426 ? *(int*)&DAT_011f9434 : Renderer_GetScreenHeight()) / Renderer_GetScreenWidth();
     float nearz = *(float*)&DAT_01016264;
-    float angle = *((Setting*)&DAT_01203150)->Setting_Float_00403e20() * *(double*)&DAT_01023128 * *(double*)&DAT_01070c80;
-    frustum5.left = -tan_0057dd70(angle) * nearz;
-    frustum5.right = tan_0057dd70(angle) * nearz;
-    frustum5.bottom = -tan_0057dd70(angle) * ratio3 * nearz;
-    frustum5.top = tan_0057dd70(angle) * ratio3 * nearz;
+    float angle = *((Setting*)&BSSceneGraph_fDefaultFOV)->Setting_Float_2() * *(double*)&DAT_01023128 * *(double*)&DAT_01070c80;
+    frustum5.left = -crt_tan(angle) * nearz;
+    frustum5.right = crt_tan(angle) * nearz;
+    frustum5.bottom = -crt_tan(angle) * ratio3 * nearz;
+    frustum5.top = crt_tan(angle) * ratio3 * nearz;
     frustum5.ortho = false;
-    camera5->FUN_00a6faf0(frustum5);
+    camera5->NiCamera_SetViewFrustum(frustum5);
     camera5->SetLookAt(NiPoint3(0.0f, 0.0f, 1.0f), NiPoint3(0.0f, 0.0f, 1.0f));
     camera5->NiCamera_SetMinNearPlaneDist(1.0f);
-    Update2180 update2;
-    update2.FUN_0043d410(0.0f, false, false);
+    NiUpdateData_View20 update2;
+    update2.NiUpdateData_Constructor(0.0f, false, false);
     camera5->NiAVObject_Update(update2);
     camera5->AssignFixedString(String2180(&DAT_01070c70));
     return camera5;

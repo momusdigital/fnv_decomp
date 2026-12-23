@@ -24,18 +24,18 @@ SeenData::SeenData()
     memset(m_uiSeenData, 0, 0x20);
 }
 
-// Sets position from the index's row/column scaled by DAT_011a31e8 when index < DAT_011a31ec, otherwise to FLT_MAX.
+// Sets position from the index's row/column scaled by SeenData_fPosSize when index < SeenData_iTotalBitCount, otherwise to FLT_MAX.
 // @fnv 0x00879bd0
 void SeenData::GetPositionForIndex(unsigned int index, NiPoint3& position)
 {
     float remainder;
     float quotient;
 
-    if (index < DAT_011a31ec)
+    if (index < SeenData_iTotalBitCount)
     {
         remainder = static_cast<float>(index % 16);
         quotient = static_cast<float>(index >> 4);
-        position = NiPoint3(DAT_011a31e8 * remainder, DAT_011a31e8 * quotient, 0.0f);
+        position = NiPoint3(SeenData_fPosSize * remainder, SeenData_fPosSize * quotient, 0.0f);
     }
     else
     {
@@ -112,14 +112,14 @@ struct GlobalObject2_0040c150
 {
     int* Int();
 };
-extern GlobalObject2_0040c150 g_011df198;
+extern GlobalObject2_0040c150 iNumBitsForFullySeen; // src: XBOX_RETAIL_PDB 0x8302a288 (old: g_011df198)
 float __cdecl GetRuntimeFloatSetting37();
 
 // @fnv 0x00879ad0
 bool SeenData::HasEnoughSeenPoints(const NiPoint3& aPoint, const NiPoint3& aOffset)
 {
     int iSeenCount = 0;
-    for (unsigned int uiIndex = 0; uiIndex < DAT_011a31ec; uiIndex++)
+    for (unsigned int uiIndex = 0; uiIndex < SeenData_iTotalBitCount; uiIndex++)
     {
         if (!IsBitSet(uiIndex))
         {
@@ -142,14 +142,15 @@ bool SeenData::HasEnoughSeenPoints(const NiPoint3& aPoint, const NiPoint3& aOffs
             iSeenCount++;
         }
     }
-    return iSeenCount >= *g_011df198.Int();
+    return iSeenCount >= *iNumBitsForFullySeen.Int();
 }
 
 int __cdecl TruncateFloatToInt(float);
 
-// Quantizes pos.x and pos.y to multiples of DAT_011a31e8 within their 4096-unit cells and sets pos.z to 0.
+// Quantizes pos.x and pos.y to multiples of SeenData_fPosSize within their 4096-unit cells and sets pos.z to 0.
 // @fnv 0x00879ca0
-void SnapToGridCell(NiPoint3& pos)
+// src: XBOX_RETAIL_PDB 0x826194c8
+void SeenData_ShiftCoordToSeenPos(NiPoint3& pos)
 {
     int cellY;
     int subX;
@@ -157,10 +158,10 @@ void SnapToGridCell(NiPoint3& pos)
     int iSubCellY;
     subX = TruncateFloatToInt(pos.x) >> 12;
     cellX = TruncateFloatToInt(pos.y) >> 12;
-    cellY = (int)(TruncateFloatToInt(pos.x - (subX << 12)) / DAT_011a31e8);
-    iSubCellY = (int)(TruncateFloatToInt(pos.y - (cellX << 12)) / DAT_011a31e8);
-    pos.x = (subX << 12) + cellY * DAT_011a31e8;
-    pos.y = (cellX << 12) + iSubCellY * DAT_011a31e8;
+    cellY = (int)(TruncateFloatToInt(pos.x - (subX << 12)) / SeenData_fPosSize);
+    iSubCellY = (int)(TruncateFloatToInt(pos.y - (cellX << 12)) / SeenData_fPosSize);
+    pos.x = (subX << 12) + cellY * SeenData_fPosSize;
+    pos.y = (cellX << 12) + iSubCellY * SeenData_fPosSize;
     pos.z = 0.0f;
 }
 
@@ -168,7 +169,7 @@ void SnapToGridCell(NiPoint3& pos)
 // src: XBOX_PDB 0x00879d90
 float SeenData_GetSeenPosSize()
 {
-    return DAT_011a31e8;
+    return SeenData_fPosSize;
 }
 
 // Returns the save size for this object: a fixed 0x20 bytes, ignoring the recursion flag.
@@ -229,8 +230,9 @@ void SeenData::SaveGame_0087a060(bool abRecursing)
 void _Deallocate(void*);
 // Calls FUN_0087a170, then if the low bit of flags is set deallocates this, and returns this.
 // @fnv 0x0087a140
+// src: XBOX_RETAIL_PDB 0x82619f90
 // pdb: IntSeenData::`scalar deleting destructor' | SeenData.obj | retail, vtable slot, high
-void* IntSeenData::FUN_0087a140(unsigned int flags)
+void* IntSeenData::IntSeenData_ScalarDeletingDestructor(unsigned int flags)
 {
     IntSeenData::~IntSeenData();
     if (flags & 1)
@@ -256,13 +258,13 @@ void IntSeenData::SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
         pNode = pNode->pNextSection;
         ++icount;
     }
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(icount, icountPosition);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(icount, icountPosition);
 }
 
 // @fnv 0x008799a0
 void SeenData::SetVtable()
 {
-    *(void**)this = &DAT_01083fc4;
+    *(void**)this = &SeenData_vftable;
 }
 
 namespace fnv_0087a3e0 {
@@ -272,7 +274,7 @@ class SaveManager
 {
 };
 
-extern SaveManager* DAT_011de45c;
+extern SaveManager* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 
 
 }  // namespace fnv_0087a3e0
@@ -286,10 +288,10 @@ void IntSeenData::LoadGame_0087a090(unsigned short aiCount)
     SeenData::LoadGame_0087a090(0xffff);
 
     if (aiCount == 0xffff)
-        reinterpret_cast<TESSaveLoadGame*>(fnv_0087a3e0::DAT_011de45c)->ReadTypedData(&aiCount, 2);
+        reinterpret_cast<TESSaveLoadGame*>(fnv_0087a3e0::pSaveLoadGameOLD)->ReadTypedData(&aiCount, 2);
 
-    reinterpret_cast<TESSaveLoadGame*>(fnv_0087a3e0::DAT_011de45c)->ReadTypedData(&cSectionX, 1);
-    reinterpret_cast<TESSaveLoadGame*>(fnv_0087a3e0::DAT_011de45c)->ReadTypedData(&cSectionY, 1);
+    reinterpret_cast<TESSaveLoadGame*>(fnv_0087a3e0::pSaveLoadGameOLD)->ReadTypedData(&cSectionX, 1);
+    reinterpret_cast<TESSaveLoadGame*>(fnv_0087a3e0::pSaveLoadGameOLD)->ReadTypedData(&cSectionY, 1);
 
     aiCount--;
 
@@ -303,9 +305,9 @@ void IntSeenData::LoadGame_0087a090(unsigned short aiCount)
 
 struct Marker
 {
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void NiAVObject_SetTranslate_3(float, float, float);
 };
-Marker* __cdecl CreateSquareLines(float, NiColorA*, int);
+Marker* __cdecl MakeRectangle(float, NiColorA*, int);
 struct Parent
 {
     virtual void v0();
@@ -374,8 +376,8 @@ void SeenData::AttachMarkersForSeenData(NiNode* apDrawNode, const NiPoint3& aSee
     if (apDrawNode)
     {
         NiColorA effectColor(1.0f, 0.0f, 0.0f, 0.0f);
-        float half = DAT_011a31e8 / 2.0;
-        for (unsigned int i3 = 0; i3 < DAT_011a31ec; i3++)
+        float half = SeenData_fPosSize / 2.0;
+        for (unsigned int i3 = 0; i3 < SeenData_iTotalBitCount; i3++)
         {
             if (IsBitSet(i3))
             {
@@ -384,9 +386,9 @@ void SeenData::AttachMarkersForSeenData(NiNode* apDrawNode, const NiPoint3& aSee
                 reinterpret_cast<NiPoint3*>(positionStorage)->FUN_006815c0();
                 SeenData::GetPositionForIndex(i3, *reinterpret_cast<NiPoint3*>(positionStorage));
                 reinterpret_cast<NiPoint3*>(positionStorage)->ComputeValue_0063c8a0(aSeenStart);
-                Marker* marker3 = CreateSquareLines(DAT_011a31e8, &effectColor, 1);
+                Marker* marker3 = MakeRectangle(SeenData_fPosSize, &effectColor, 1);
                 reinterpret_cast<Parent*>(apDrawNode)->Attach(marker3, 1);
-                marker3->NiAVObject_SetTranslate_004bc1f0(reinterpret_cast<NiPoint3*>(positionStorage)->x + half, reinterpret_cast<NiPoint3*>(positionStorage)->y + half, reinterpret_cast<NiPoint3*>(positionStorage)->z);
+                marker3->NiAVObject_SetTranslate_3(reinterpret_cast<NiPoint3*>(positionStorage)->x + half, reinterpret_cast<NiPoint3*>(positionStorage)->y + half, reinterpret_cast<NiPoint3*>(positionStorage)->z);
             }
         }
     }
@@ -429,7 +431,7 @@ struct SaveDataWriter
 {
     void TESSaveLoadGame_SaveGameDataOLD(void* apData, unsigned int aiSize);
 };
-extern SaveDataWriter* DAT_011de45c;
+extern SaveDataWriter* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 
 // Writes the section's two bytes and, when not recursing, the section count, then recurses into the next section.
 // @fnv 0x0087a330
@@ -450,41 +452,42 @@ void IntSeenData::SaveGame_0087a060(bool abRecursing)
         {
             ++usSectionCount;
         }
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&usSectionCount, 2);
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&usSectionCount, 2);
     }
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&cSectionX, 1);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&cSectionY, 1);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&cSectionX, 1);
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&cSectionY, 1);
     if (pNextSection)
     {
         pNextSection->SaveGame_0087a060(true);
     }
 }
 
-extern float DAT_011a31e8;
-// Converts a world position into cell-local x/y offsets, dividing by DAT_011a31e8, using centered or grid-aligned cell origins.
+extern float SeenData_fPosSize; // src: XBOX_RETAIL_PDB 0x8302a270 (old: DAT_011a31e8)
+// Converts a world position into cell-local x/y offsets, dividing by SeenData_fPosSize, using centered or grid-aligned cell origins.
 // @fnv 0x00879da0
+// src: XBOX_RETAIL_PDB 0x826195f8
 // pdb: SeenData::GetPosForCoord | SeenData.obj | debug, object-file run extension, low
 // pdb params: aCoord, abInterior, aiOutX, aiOutY
 // pdb locals: isecty, isectx, icellx, icelly
-void WorldToCellOffset(const NiPoint3& position, bool centered, int& x, int& y)
+void SeenData_GetPosForCoord(const NiPoint3& position, bool centered, int& x, int& y)
 {
     if (centered)
     {
         int cellX = (TruncateFloatToInt(position.x) - 2048) >> 12;
         int cellY = (TruncateFloatToInt(position.y) - 2048) >> 12;
         x = TruncateFloatToInt(position.x) - ((cellX << 12) + 2048);
-        x /= (int)DAT_011a31e8;
+        x /= (int)SeenData_fPosSize;
         y = TruncateFloatToInt(position.y) - ((cellY << 12) + 2048);
-        y /= (int)DAT_011a31e8;
+        y /= (int)SeenData_fPosSize;
     }
     else
     {
         int gridX = TruncateFloatToInt(position.x) >> 12;
         int gridY = TruncateFloatToInt(position.y) >> 12;
         x = TruncateFloatToInt(position.x) - (gridX << 12);
-        x /= (int)DAT_011a31e8;
+        x /= (int)SeenData_fPosSize;
         y = TruncateFloatToInt(position.y) - (gridY << 12);
-        y /= (int)DAT_011a31e8;
+        y /= (int)SeenData_fPosSize;
     }
 }
 

@@ -49,7 +49,7 @@ struct S_00d1bcb0_Entry
     int m_kPointB;
 };
 typedef hkArray<S_00d1bcb0_Entry> S_00d1bcb0_Array;
-struct S_00d1bcb0
+struct hkAabbTreeQueryUtils_TreeTreeNodePairCollector_View // src: XBOX_RETAIL_PDB 0x829ff228 (old: S_00d1bcb0)
 {
     int unk00;
     S_00d1bcb0_Array* m_ppData;
@@ -73,20 +73,20 @@ extern "C" void* __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsi
 
 extern "C" void* __cdecl Object_CollectOverlappingTreeLeaves(void* p, int a, int b, int c, int d, int e);
 // @fnv 0x00d1d570
-// src: GUESS 0x00d1d570 (confidence: low)
-extern "C" void* __cdecl AabbTree_ProcessIfPresent_00d1d570(void* p, int a, int b)
+// src: XBOX_RETAIL_PDB 0x82a00ef8 (confidence: medium)
+extern "C" void* __cdecl hkAabbTreeQueryUtils_queryAabb(void* p, int a, int b)
 {
     if (!p)
         return p;
     return Object_CollectOverlappingTreeLeaves(p, a, b, 0, 0, 0);
 }
 
-extern "C" void __cdecl Object_ProcessEntries_00d1ca00();
+extern "C" void __cdecl hkAabbTreeQueryUtils_castRayBundleSpu();
 // @fnv 0x00d1d530
 // src: GUESS 0x00d1d530 (confidence: low)
 extern "C" void __cdecl AabbTree_ForwardCall_00d1d530()
 {
-    Object_ProcessEntries_00d1ca00();
+    hkAabbTreeQueryUtils_castRayBundleSpu();
 }
 
 extern int __cdecl Object_CollectRayTreeHits();
@@ -158,7 +158,7 @@ template <class T> __forceinline void hkConstructWithCopy(T* p, int n, const T& 
 
 extern "C" void _ReadWriteBarrier(void);
 
-float __cdecl Runtime_ComputeValues_00d1bad0(const AabbQ* aabb, const hkVector4* point);
+float __cdecl CalcSquaredDistancePointToAabb(const AabbQ* aabb, const hkVector4* point);
 
 struct NodeStack
 {
@@ -204,11 +204,11 @@ struct NodeStack
 };
 
 // @fnv 0x00d1dbb0
-// src: GUESS 0x00d1dbb0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a016b8
 // pdb: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::queryClosestPoint | hkAabbTreeQueryUtils.obj | retail, object-file run extension, low
 // pdb params: tree, point, collector
 // pdb locals: rootNode, stack, c1, c0
-void __cdecl hkVector4_ProcessEntries_00d1dbb0(AabbTree* tree, const hkVector4& point, ClosestCollector* collector)
+void __cdecl hkAabbTreeQueryUtils_queryClosestPoint(AabbTree* tree, const hkVector4& point, ClosestCollector* collector)
 {
     TreeNode* root = tree->m_pTreeNode;
     if (root)
@@ -231,8 +231,8 @@ void __cdecl hkVector4_ProcessEntries_00d1dbb0(AabbTree* tree, const hkVector4& 
                     a0 = c0->m_kBounds;
                     AabbQ a1;
                     a1 = c1->m_kBounds;
-                    float d0 = Runtime_ComputeValues_00d1bad0(&a0, &point);
-                    float d1 = Runtime_ComputeValues_00d1bad0(&a1, &point);
+                    float d0 = CalcSquaredDistancePointToAabb(&a0, &point);
+                    float d1 = CalcSquaredDistancePointToAabb(&a1, &point);
                     int mask = ((d0 < maxDist) ? 1 : 0) + ((maxDist > d1) ? 2 : 0);
                     switch (mask & 3)
                     {

@@ -8,7 +8,7 @@
 // pdb: BSSimpleArray<int,1024>::BSSimpleArray<int,1024> | NavMesh_LoadSave.obj | debug, call graph (shared callers), high
 EdgeExtraInfo* EdgeExtraInfo::BSSimpleArray_int_1024_ctor()
 {
-    vtable = &DAT_0106b0dc;
+    vtable = &BSSimpleArray_vftable_23;
     reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(this)->BSSimpleArray_float_1024_InitialSetup(0, false);
     return this;
 }

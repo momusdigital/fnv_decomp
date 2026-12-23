@@ -7,10 +7,10 @@
 
 // src/fallout_shared/havok/teswaterlistener_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/teswaterlistener.cpp
-struct FUN_0062e750_shell
+struct TESWaterListener_View // src: XBOX_RETAIL_PDB 0x8243a298 (old: FUN_0062e750_shell)
 {
-    void* __thiscall FUN_0062e750(unsigned int flags);
-    void __thiscall FUN_0062e860();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall TESWaterListener_Destructor();
 };
 void __cdecl _Deallocate(void* p);
 extern int DAT_011c7a3c;
@@ -21,26 +21,26 @@ extern float _DAT_011c7a5c;
 void TESWaterSystem_SetCameraRelevantWaterHeight(float value);
 unsigned int __cdecl GetOcclusionPlaneThreadID(BSOcclusionPlane* pPlane);
 extern "C" float __cdecl ExpFloat(float);
-float exp_00630aa0(float value);
+float crt_exp(float value);
 extern "C" double __cdecl _exp(double);
 float ExpFloat(float value);
 extern float _gModifierZero;
 float __cdecl SignOfFloat(float a);
-struct FUN_005631e0_shell
+struct bhkWorldObject_View4 // src: XBOX_DEBUG_PDB 0x826edbf8 (old: FUN_005631e0_shell)
 {
     int __thiscall MaskWithField(int a);
     bool __thiscall IsNonZero(int a);
 };
 float __cdecl NI2HK_004a3e90(float);
-struct FUN_0062e710_shell
+struct TESWaterListener_View5 // src: XBOX_DEBUG_PDB 0x82820900 (old: FUN_0062e710_shell)
 {
     void __thiscall TESWaterListener_SetWaterHeight(float afWaterHeight, int auX, int auY);
 };
-struct FUN_006310c0_shell
+struct hkpRigidBody_View25 // src: XBOX_DEBUG_PDB 0x82823a78 (old: FUN_006310c0_shell)
 {
     void __thiscall hkpRigidBody_getCenterOfMassInWorld();
 };
-struct FUN_00c9a460_shell
+struct bhkEntityListener_View2 // src: XBOX_RETAIL_PDB 0x8296b5a8 (old: FUN_00c9a460_shell)
 {
     void __thiscall bhkEntityListener_AddEntity(int apEntity);
     void __thiscall bhkEntityListener_entityAddedCallback(int apEntity);
@@ -51,29 +51,29 @@ struct PhysicsVector
 {
     __m128 m_vComponents;
     void FUN_006815c0();
-    void FUN_004a3c90(const PhysicsVector*);
-    void FUN_005dbf20(float);
+    void hkVector4_Constructor(const PhysicsVector*);
+    void hkSimdReal_Constructor(float);
     void hkVector4_hkVector4(float, float, float, float);
     float& FUN_00560d30(int);
     PhysicsVector* hkVector4_getSimdAt(PhysicsVector*, int);
     float EvaluateValue_004586d0();
-    void FUN_00630ae0(const PhysicsVector*, const PhysicsVector*);
+    void hkVector4_setMul4(const PhysicsVector*, const PhysicsVector*);
     void hkVector4_setSub4(const PhysicsVector*, const PhysicsVector*);
     void FUN_00630bb0(const PhysicsVector*, const PhysicsVector*);
     void hkVector4_add4(const PhysicsVector*);
     void SetValue(const PhysicsVector*);
-    PhysicsVector* FUN_00630b40(PhysicsVector*);
+    PhysicsVector* hkVector4_length3(PhysicsVector*);
     void hkVector4_mul4(const PhysicsVector*);
     void BGSPrimitive_EvaluateValue_006240d0();
 };
 struct PhysicsBounds
 {
     PhysicsVector minimum, maximum;
-    void FUN_00437c10();
+    void ExtraFollowerSwimBreadcrumb_Constructor();
 };
-struct FUN_005dbf20 : PhysicsVector
+struct hkSimdReal_View : PhysicsVector // src: XBOX_DEBUG_PDB 0x8279d780 (confidence: medium) (old: FUN_005dbf20)
 {
-    FUN_005dbf20(float);
+    hkSimdReal_View(float);
 };
 struct PhysicsBody
 {
@@ -163,25 +163,25 @@ struct PhysicsReference
 };
 PhysicsBody* bhkEntity_Getbhk(PhysicsReference*);
 bool bhkRigidBody_IsMotionTypeDynamic(int*);
-float GetObjectMass(PhysicsBody*);
-float FUN_00408840(float);
+float TESHavokUtilities_GetTotalBuoyancy(PhysicsBody*);
+float crt_fabs(float);
 float HK2NI(float);
 extern float DAT_0119af4c, DAT_0119af48, DAT_0119af44;
 extern float DAT_0119af40, DAT_011cc5e4, DAT_011cc5e0, DAT_0119af3c, DAT_0119af38;
 struct RuntimeFloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern RuntimeFloatSetting DAT_011d0478, DAT_011d0cf0, DAT_011d0ee8, DAT_011d0580;
+extern RuntimeFloatSetting DAT_011d0478, DAT_011d0cf0, fSubmergedLinearDampingH, fSubmergedAngularDamping; // src: XBOX_RETAIL_PDB 0x83018cec (old: DAT_011d0ee8)
 struct ReferenceMap
 {
     void NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_SetAt(PhysicsReference*, bool);
 };
-extern ReferenceMap DAT_011cc584;
+extern ReferenceMap TESWaterListener_RigidBodyUnderwaterMap; // src: XBOX_RETAIL_PDB 0x8301459c (confidence: medium) (old: DAT_011cc584)
 struct PhysicsController
 {
     int TESWaterListener_ProcessRigidBody(PhysicsReference*, float, float, bool);
-    void SpawnWaterSplash(PhysicsBody*, float);
+    void TESWaterListener_PlaySplashEffects_2(PhysicsBody*, float);
 };
 // @fnv 0x00630170
 // src: COMMUNITY 0x00630170
@@ -192,10 +192,10 @@ int PhysicsController::TESWaterListener_ProcessRigidBody(PhysicsReference* phkBo
 {
     int result = 0;
     PhysicsVector position;
-    position.FUN_004a3c90(phkBody->hkpRigidBody_getPosition());
+    position.hkVector4_Constructor(phkBody->hkpRigidBody_getPosition());
     PhysicsBody* body = bhkEntity_Getbhk(phkBody);
     PhysicsBounds bounds;
-    bounds.FUN_00437c10();
+    bounds.ExtraFollowerSwimBreadcrumb_Constructor();
     body->GetBounds(&bounds);
     if (bounds.minimum.FUN_00560d30(2) <= fwaterHeight)
     {
@@ -207,9 +207,9 @@ int PhysicsController::TESWaterListener_ProcessRigidBody(PhysicsReference* phkBo
             {
                 state->FUN_00483710();
                 PhysicsVector direction;
-                direction.FUN_004a3c90(state->TESDataHandler_GetWorldSpaceList());
+                direction.hkVector4_Constructor(state->TESDataHandler_GetWorldSpaceList());
                 PhysicsVector velocity;
-                velocity.FUN_004a3c90(phkBody->hkpRigidBody_getLinearVelocity());
+                velocity.hkVector4_Constructor(phkBody->hkpRigidBody_getLinearVelocity());
                 float mass = phkBody->hkpRigidBody_getMass();
                 float extent = bounds.maximum.FUN_00560d30(2) - bounds.minimum.FUN_00560d30(2);
                 float lower = extent * 0.25 + bounds.minimum.FUN_00560d30(2);
@@ -220,7 +220,7 @@ int PhysicsController::TESWaterListener_ProcessRigidBody(PhysicsReference* phkBo
                     state->FUN_00483710();
                     return result;
                 }
-                float strength = GetObjectMass(body);
+                float strength = TESHavokUtilities_GetTotalBuoyancy(body);
                 bool dampVertical = true;
                 if (amount < DAT_0119af4c && strength > 0.0)
                 {
@@ -231,20 +231,20 @@ int PhysicsController::TESWaterListener_ProcessRigidBody(PhysicsReference* phkBo
                     else if (amount > DAT_011cc5e0)
                         strength = DAT_0119af3c;
                     PhysicsVector component;
-                    if (DAT_0119af38 > FUN_00408840(velocity.hkVector4_getSimdAt(&component, 2)->EvaluateValue_004586d0()))
+                    if (DAT_0119af38 > crt_fabs(velocity.hkVector4_getSimdAt(&component, 2)->EvaluateValue_004586d0()))
                         dampVertical = false;
                 }
                 strength = -strength;
                 PhysicsVector force;
                 force.FUN_006815c0();
-                FUN_005dbf20 multiplier(strength * mass);
-                force.FUN_00630ae0(&multiplier, &direction);
+                hkSimdReal_View multiplier(strength * mass);
+                force.hkVector4_setMul4(&multiplier, &direction);
                 PhysicsVector torque;
                 torque.FUN_006815c0();
                 if (!phkBody->getNumConstraints())
                 {
                     PhysicsBounds inertiaBounds;
-                    inertiaBounds.FUN_00437c10();
+                    inertiaBounds.ExtraFollowerSwimBreadcrumb_Constructor();
                     body->bhkRigidBody_GetAabbLocal(&inertiaBounds);
                     PhysicsVector localTorque;
                     localTorque.hkVector4_hkVector4(0, 0, 0, 0);
@@ -276,29 +276,29 @@ int PhysicsController::TESWaterListener_ProcessRigidBody(PhysicsReference* phkBo
                 phkBody->hkpRigidBody_applyForce_00631140(afTime, &force, &torque);
                 PhysicsVector secondForce;
                 secondForce.FUN_006815c0();
-                FUN_005dbf20 secondMultiplier(mass * -1.0);
-                secondForce.FUN_00630ae0(&secondMultiplier, &direction);
+                hkSimdReal_View secondMultiplier(mass * -1.0);
+                secondForce.hkVector4_setMul4(&secondMultiplier, &direction);
                 phkBody->hkpRigidBody_applyForce(afTime, &secondForce);
                 state->FUN_00483710();
                 PhysicsVector linear;
-                linear.FUN_004a3c90(phkBody->hkpRigidBody_getLinearVelocity());
+                linear.hkVector4_Constructor(phkBody->hkpRigidBody_getLinearVelocity());
                 float vertical = linear.FUN_00560d30(2);
                 linear.FUN_00560d30(2) = 0;
                 if (dampVertical)
                 {
-                    vertical *= exp_00630aa0(*DAT_011d0478.Setting_Float_00403e20() * -1.0 * afTime);
+                    vertical *= crt_exp(*DAT_011d0478.Setting_Float_2() * -1.0 * afTime);
                 }
                 PhysicsVector magnitude;
-                if (linear.FUN_00630b40(&magnitude)->EvaluateValue_004586d0() > *DAT_011d0cf0.Setting_Float_00403e20())
+                if (linear.hkVector4_length3(&magnitude)->EvaluateValue_004586d0() > *DAT_011d0cf0.Setting_Float_2())
                 {
-                    FUN_005dbf20 factor(exp_00630aa0(*DAT_011d0ee8.Setting_Float_00403e20() * -1.0 * afTime));
+                    hkSimdReal_View factor(crt_exp(*fSubmergedLinearDampingH.Setting_Float_2() * -1.0 * afTime));
                     linear.hkVector4_mul4(&factor);
                 }
                 linear.FUN_00560d30(2) = vertical;
                 phkBody->OnTrigger(&linear);
                 PhysicsVector angular;
-                angular.FUN_004a3c90(phkBody->hkpRigidBody_getAngularVelocity());
-                FUN_005dbf20 factor(exp_00630aa0(*DAT_011d0580.Setting_Float_00403e20() * -1.0 * afTime));
+                angular.hkVector4_Constructor(phkBody->hkpRigidBody_getAngularVelocity());
+                hkSimdReal_View factor(crt_exp(*fSubmergedAngularDamping.Setting_Float_2() * -1.0 * afTime));
                 angular.hkVector4_mul4(&factor);
                 phkBody->hkpRigidBody_setAngularVelocity(&angular);
                 state->FUN_00483710();
@@ -308,17 +308,17 @@ int PhysicsController::TESWaterListener_ProcessRigidBody(PhysicsReference* phkBo
         if (!body->IsNonZero(flag))
         {
             body->SetFlag(flag, true);
-            SpawnWaterSplash(body, HK2NI(fwaterHeight));
+            TESWaterListener_PlaySplashEffects_2(body, HK2NI(fwaterHeight));
             result = 1;
         }
-        DAT_011cc584.NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_SetAt(phkBody, true);
+        TESWaterListener_RigidBodyUnderwaterMap.NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_SetAt(phkBody, true);
     }
     else
     {
         int flag = abPlaceableWater ? 128 : 8;
         if (body->IsNonZero(flag))
         {
-            SpawnWaterSplash(body, HK2NI(fwaterHeight));
+            TESWaterListener_PlaySplashEffects_2(body, HK2NI(fwaterHeight));
             result = 2;
         }
         body->SetFlag(flag, false);

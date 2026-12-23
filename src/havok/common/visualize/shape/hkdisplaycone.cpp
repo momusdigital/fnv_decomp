@@ -180,7 +180,7 @@ struct S_00de58c0_Alloc;
 S_00de58c0_Router* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkArrayUtil__reserve(S_00de58c0_Alloc* mem, S_00de58c0_Arr* array, int numElem, int sizeElem);
 
-struct S_00de58c0_Obj
+struct hkDisplayCone_View // src: XBOX_RETAIL_PDB 0x82aeab50 (old: S_00de58c0_Obj)
 {
     int unk00;
     int unk04;
@@ -227,7 +227,7 @@ static inline __m128& Q(S_00de58c0_V4& v)
 // pdb: hkDisplayCone::getWireframeGeometry | hkDisplayCone.obj | retail, upstream name already matches, high
 // pdb params: lines, a
 // pdb locals: conePoints
-void S_00de58c0_Obj::hkDisplayCone_getWireframeGeometry(S_00de58c0_Arr* lines, S_00de58c0_Alloc* a)
+void hkDisplayCone_View::hkDisplayCone_getWireframeGeometry(S_00de58c0_Arr* lines, S_00de58c0_Alloc* a)
 {
     S_00de58c0_Local tmp;
     tmp.m_data = (S_00de58c0_V4*)tmp.m_buf;

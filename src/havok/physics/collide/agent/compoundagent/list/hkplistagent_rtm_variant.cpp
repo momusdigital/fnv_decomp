@@ -90,7 +90,7 @@ struct S00d369a0_Config
     float f58;
 };
 
-struct S00d369a0_Transform
+struct hkTransform_View10 // src: XBOX_RETAIL_PDB 0x82987618 (old: S00d369a0_Transform)
 {
     LocalM128 c0, c1, c2, translation;
     void __thiscall hkTransform_setMulInverseMul(S00d369a0_Motion* a, S00d369a0_Motion* b);
@@ -103,7 +103,7 @@ struct S00d369a0_ProcessInput
     S00d369a0_Config* config;
     void* cache;
     int unk14, unk18, unk1C;
-    S00d369a0_Transform transform;
+    hkTransform_View10 transform;
     LocalM128 unk60;
     LocalM128 tim;
 };

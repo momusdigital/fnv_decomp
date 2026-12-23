@@ -27,7 +27,7 @@ struct Matrix;
 struct __declspec(align(16)) HingeVectorStorageLocal_00de
 {
     __m128 value;
-    void setTransformedPos_00c7f640(const Matrix*, const HingeVectorStorageLocal_00de*);
+    void hkVector4_setTransformedPos(const Matrix*, const HingeVectorStorageLocal_00de*);
     void hkVector4_setRotatedDir(const void*, const HingeVectorStorageLocal_00de*);
 };
 struct AxisPair
@@ -40,7 +40,7 @@ struct Matrix
 };
 struct Shape
 {
-    void UpdateState_00de4950(float, float, float, int, const HingeVectorStorageLocal_00de*, const HingeVectorStorageLocal_00de*, const HingeVectorStorageLocal_00de*);
+    void hkDisplaySemiCircle_setParameters(float, float, float, int, const HingeVectorStorageLocal_00de*, const HingeVectorStorageLocal_00de*, const HingeVectorStorageLocal_00de*);
 };
 struct Array
 {
@@ -137,8 +137,8 @@ void Viewer::DrawHingeConstraintGeometry(Input* input, Display* display, int id,
     context.hkpPrimitiveDrawer_setDisplayHandler(display);
     Matrix first, second;
     hkpConstraintDrawer_updateCommonParameters(input, &first, &second);
-    origin.setTransformedPos_00c7f640(&first, &data->v90);
-    pivot.setTransformedPos_00c7f640(&second, &data->v50);
+    origin.hkVector4_setTransformedPos(&first, &data->v90);
+    pivot.hkVector4_setTransformedPos(&second, &data->v50);
     hkpConstraintDrawer_drawBodyFrames(id, tag);
     hkpConstraintDrawer_drawPivots(id, tag);
     AxisPair axes;
@@ -168,7 +168,7 @@ void Viewer::DrawHingeConstraintGeometry(Input* input, Display* display, int id,
         float high = data->maximum, low = data->minimum;
         if (high - low < 100000000376832.0)
         {
-            shape.UpdateState_00de4950(scale * multiplier, low, high, flags, &origin, &axes.axis, &axes.other);
+            shape.hkDisplaySemiCircle_setParameters(scale * multiplier, low, high, flags, &origin, &axes.axis, &axes.other);
             scratch.shapes.data = 0;
             scratch.shapes.size = 0;
             scratch.shapes.capacity = 0x80000000;

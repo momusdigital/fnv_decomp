@@ -7,6 +7,6 @@
 extern NiFixedString EmptyFS;
 
 extern void* NiPSysModifierCtlr_vtable[];
-extern void* DAT_012027c8;
+extern void* NiPSysModifierCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091ba0 (old: DAT_012027c8)
 
 #endif

@@ -9,9 +9,9 @@
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkbuiltintyperegistry.cpp
 // This RTM unit only uses the declarations below; the unused class skeletons from
 // hkbuiltintyperegistry.cpp are supplied by shared headers where needed.
-extern int DAT_01269b18;
-extern int DAT_01269b14;
-extern int DAT_01269b10;
+extern int hkSingleton_s_instance_9; // src: XBOX_RETAIL_PDB 0x83100098 (old: DAT_01269b18)
+extern int hkSingleton_s_instance_8; // src: XBOX_RETAIL_PDB 0x83100094 (old: DAT_01269b14)
+extern int hkSingleton_s_instance_7; // src: XBOX_RETAIL_PDB 0x83100090 (old: DAT_01269b10)
 // @fnv 0x00d47860
 struct DefaultNameRegistry
 {
@@ -40,18 +40,18 @@ struct NameRegistryTable
 extern int DAT_01268b0c;
 extern void* DAT_010d5430[];
 extern int DAT_010d59b8;
-void __cdecl FUN_00d47860()
+void __cdecl init()
 {
-    DefaultNameRegistry* reg = (DefaultNameRegistry*)DAT_01269b14;
+    DefaultNameRegistry* reg = (DefaultNameRegistry*)hkSingleton_s_instance_8;
     reg->registerName(&DAT_01268b0c);
-    RuntimeTypeInfoRegistry* types = (RuntimeTypeInfoRegistry*)DAT_01269b18;
+    RuntimeTypeInfoRegistry* types = (RuntimeTypeInfoRegistry*)hkSingleton_s_instance_9;
     void** curr = DAT_010d5430;
     while (*curr)
     {
         types->registerType(*curr);
         ++curr;
     }
-    ((NameRegistryTable*)DAT_01269b10)->hkVtableClassRegistry_registerList(DAT_010d5430, &DAT_010d59b8);
+    ((NameRegistryTable*)hkSingleton_s_instance_7)->hkVtableClassRegistry_registerList(DAT_010d5430, &DAT_010d59b8);
 }
 
 extern hkMemoryRouter* _D1A0E0GetMemoryRouter();
@@ -60,7 +60,7 @@ extern hkMemoryRouter* _D1A0E0GetMemoryRouter();
 // src: GUESS 0x00d47820 (confidence: medium)
 hkDefaultBuiltinTypeRegistry* hkDefaultBuiltinTypeRegistry_AllocateStorage()
 {
-    if (DAT_01269b10 != 0 && DAT_01269b14 != 0 && DAT_01269b18 != 0)
+    if (hkSingleton_s_instance_7 != 0 && hkSingleton_s_instance_8 != 0 && hkSingleton_s_instance_9 != 0)
     {
         hkMemoryRouter* router = _D1A0E0GetMemoryRouter();
         void* memory = reinterpret_cast<hkMemoryAllocator*>(router->m_heap)->blockAlloc(8);

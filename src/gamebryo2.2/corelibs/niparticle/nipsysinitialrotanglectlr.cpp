@@ -16,7 +16,7 @@ const NiRTTI* __cdecl NiPSysInitialRotAngleCtlr_GetRTTI()
     return &NiPSysInitialRotAngleCtlr_ms_RTTI;
 }
 
-extern NiRTTI _g_01202528;
+extern NiRTTI NiPSysRotationModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b50 (old: _g_01202528)
 inline bool NiObject::IsKindOfType(const NiRTTI* pkRTTI) const
 {
     const NiRTTI* pkMy = GetRTTI();
@@ -31,7 +31,7 @@ inline bool NiObject::IsKindOfType(const NiRTTI* pkRTTI) const
 
 struct BaseStandIn
 {
-    bool IsTargetParticleSystem(NiObjectNET*);
+    bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiObjectNET*);
 };
 // pdb: class NiPSysInitialRotAngleCtlr, size 0x40 (here 0x1), bases: NiPSysModifierFloatCtlr, 0 members
 struct NiPSysInitialRotAngleCtlr : BaseStandIn
@@ -45,13 +45,13 @@ struct NiPSysInitialRotAngleCtlr : BaseStandIn
 // pdb locals: pkModifier
 bool NiPSysInitialRotAngleCtlr::IsModifierOfType(NiObjectNET* pkTarget)
 {
-    if (!BaseStandIn::IsTargetParticleSystem(pkTarget))
+    if (!BaseStandIn::NiPSysModifierCtlr_InterpTargetIsCorrectType(pkTarget))
         return false;
     NiPSysModifier* pkModifier = static_cast<NiParticleSystem*>(pkTarget)->GetModifier(
         *reinterpret_cast<const NiFixedString*>((char*)this + 0x38));
     if (!pkModifier)
         return false;
-    return pkModifier->IsKindOfType(&_g_01202528);
+    return pkModifier->IsKindOfType(&NiPSysRotationModifier_ms_RTTI);
 }
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
@@ -71,7 +71,7 @@ void __stdcall NiPSysInitialRotAngleCtlr_GetViewerStrings(StrArr* pkStrings)
     pkStrings->SetAt(iCount, pStr);
 }
 
-extern char DAT_010befbc;
+extern char NiPSysInitialRotAngleCtlr_vftable; // src: EXE 0x010befbc (old: DAT_010befbc)
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 
 struct SpawnedObject
@@ -97,7 +97,7 @@ SpawnedObject* SpawnedCtlr::CreateSpawnedObject(void* pArg)
     if (pkObj != 0)
     {
         pkObj->FUN_00c32d80();
-        *(char**)pkObj = &DAT_010befbc;
+        *(char**)pkObj = &NiPSysInitialRotAngleCtlr_vftable;
     }
     else
     {

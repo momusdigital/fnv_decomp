@@ -65,14 +65,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00d496d0();
-    CpuObject* FUN_00d49630(unsigned int flags);
+    void hkpStorageSampledHeightFieldShape_Destructor();
+    CpuObject* hkpStorageSampledHeightFieldShape_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00d49630
+// src: XBOX_RETAIL_PDB 0x82a33798
 // pdb: hkpStorageSampledHeightFieldShape::`scalar deleting destructor' | hkpStorageSampledHeightFieldShapeClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00d49630(unsigned int flags)
+CpuObject* CpuObject::hkpStorageSampledHeightFieldShape_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00d496d0();
+    hkpStorageSampledHeightFieldShape_Destructor();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

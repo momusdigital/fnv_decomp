@@ -19,8 +19,8 @@ public:
     void* FUN_004a71f0(unsigned int flags);
     void SetRadii(NiPoint3& aRadii);
     bool IsInside(TESCombatStyle& point);
-    void SetColor_004a7830(NiColorA& color);
+    void BGSPrimitiveSphere_SetColor(NiColorA& color);
 
-    void CreateSphereGeometry();
+    void BGSPrimitiveSphere_Build();
     void SetRadius(float fRadius);
 };

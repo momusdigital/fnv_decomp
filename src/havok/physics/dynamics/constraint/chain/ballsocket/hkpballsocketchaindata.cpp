@@ -106,7 +106,7 @@ public:
     void GetConstraintSizeInfo(bool enabled, ChainRuntimeInfo* info);
     void addConstraintInfoInBodySpace(const LocalM128& pivotInA, const LocalM128& pivotInB);
     hkpBallSocketChainData* DestroyAndFree(unsigned int flags) throw();
-    void buildJacobian_00d53e80(const PortQuery& inChain, QueryResultSchema& out);
+    void hkpBallSocketChainData_buildJacobian(const PortQuery& inChain, QueryResultSchema& out);
 };
 
 // @fnv 0x00d53cf0
@@ -407,11 +407,11 @@ extern "C"
 }
 // Iterates a rigid-body constraint chain, computing transformed pivot positions and accumulating query results into the output schema.
 // @fnv 0x00d53e80
-// src: XBOX_PDB 0x00d53e80
+// src: XBOX_RETAIL_PDB 0x82a40a10 (was XBOX_PDB)
 // pdb: hkpBallSocketChainData::buildJacobian | hkpBallSocketChainData.obj | retail, vtable slot, high
 // pdb params: inChain, out
 // pdb locals: newIn, accumulators, numConstraints, entities, baseAccum, assertBuf, ostr, posA, posB
-void hkpBallSocketChainData::buildJacobian_00d53e80(const PortQuery& inChain, QueryResultSchema& out)
+void hkpBallSocketChainData::hkpBallSocketChainData_buildJacobian(const PortQuery& inChain, QueryResultSchema& out)
 {
     void* solver = inChain.m_pByteBuffer.val();
     AppendEventRecord(&inChain, &out, solver, 8);

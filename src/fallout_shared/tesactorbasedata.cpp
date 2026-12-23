@@ -36,8 +36,8 @@ TESActorBaseData::~TESActorBaseData()
 }
 
 extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting18;
-extern SettingT_GameSettingCollection_ g_011c5074;
-extern SettingT_GameSettingCollection_ g_011c50d8;
+extern SettingT_GameSettingCollection_ TESActorBaseData_fDefaultKarma; // src: XBOX_RETAIL_PDB 0x82ffbb5c (old: g_011c5074)
+extern SettingT_GameSettingCollection_ TESActorBaseData_iBaseDisposition; // src: XBOX_RETAIL_PDB 0x82ffbb74 (old: g_011c50d8)
 
 // @fnv 0x0047c8e0
 // pdb: TESActorBaseData::InitializeDataComponent | TESActorBaseData.obj | debug, vtable slot, medium
@@ -50,8 +50,8 @@ void TESActorBaseData::InitializeComponent()
     actorData.m_usField0A = 0;
     actorData.m_usField0C = 0;
     actorData.m_usField0E = 100;
-    actorData.m_fField10 = g_011c5074.Float()->f;
-    actorData.m_usField14 = (unsigned short)*g_011c50d8.Setting_Int();
+    actorData.m_fField10 = TESActorBaseData_fDefaultKarma.Float()->f;
+    actorData.m_usField14 = (unsigned short)*TESActorBaseData_iBaseDisposition.Setting_Int();
     pVoiceType = 0;
     pDeathItem = 0;
     pTemplateForm = 0;
@@ -233,7 +233,7 @@ struct FACTION_RANK_local
 
 FACTION_RANK_local** __fastcall _ref_006815c0(void*);
 void* __fastcall _ref_00726070(void*);
-bool __fastcall HasFactionFlag8(TESFaction*);
+bool __fastcall TESFaction_GetPCExpelled(TESFaction*);
 
 }  // namespace fnv_0047d680
 
@@ -250,7 +250,7 @@ int TESActorBaseData::GetFactionRank(TESFaction* apFaction, bool abPC)
         FACTION_RANK_local* prank = *fnv_0047d680::_ref_006815c0(pList);
         if (abPC)
         {
-            if (prank && !fnv_0047d680::HasFactionFlag8(prank->faction) && prank->faction == apFaction)
+            if (prank && !fnv_0047d680::TESFaction_GetPCExpelled(prank->faction) && prank->faction == apFaction)
                 return prank->rank;
         }
         else
@@ -353,7 +353,7 @@ const char* TESActorBaseData_GetKarmicTitle(Actor* apActor)
 namespace fnv_0047e1c0 {
 
 extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting25;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting24;
+extern SettingT_GameSettingCollection_ fAlignMinKarma; // src: XBOX_RETAIL_PDB 0x82ffbbb0 (old: originalRuntimeFloatSetting24)
 }  // namespace fnv_0047e1c0
 
 // Clamps karma to the runtime settings and records the change.
@@ -368,8 +368,8 @@ void TESActorBaseData::SetKarmaValue(float afValue)
     actorData.m_fField10 = afValue;
     if (actorData.m_fField10 > originalRuntimeFloatSetting25.Float()->f)
         actorData.m_fField10 = originalRuntimeFloatSetting25.Float()->f;
-    else if (actorData.m_fField10 < originalRuntimeFloatSetting24.Float()->f)
-        actorData.m_fField10 = originalRuntimeFloatSetting24.Float()->f;
+    else if (actorData.m_fField10 < fAlignMinKarma.Float()->f)
+        actorData.m_fField10 = fAlignMinKarma.Float()->f;
     AddFormChange(2);
 }
 
@@ -475,10 +475,10 @@ void TESActorBaseData::CopyFactionList(TESActorBaseData* apCopy)
 
 namespace fnv_0047e040 {
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting20;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting21;
+extern SettingT_GameSettingCollection_ TESActorBaseData_fAlignEvilMaxKarma; // src: XBOX_RETAIL_PDB 0x82ffbb80 (old: originalRuntimeFloatSetting20)
+extern SettingT_GameSettingCollection_ TESActorBaseData_fAlignGoodMinKarma; // src: XBOX_RETAIL_PDB 0x82ffbb8c (old: originalRuntimeFloatSetting21)
 extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting22;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting23;
+extern SettingT_GameSettingCollection_ TESActorBaseData_fAlignVeryGoodMinKarma; // src: XBOX_RETAIL_PDB 0x82ffbba4 (old: originalRuntimeFloatSetting23)
 
 // Maps a karma value to a level code (0-4) by comparing it against four runtime float thresholds.
 // @fnv 0x0047e040
@@ -489,7 +489,7 @@ extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting23;
 int TESActorBaseData_GetAlignmentForKarma(float afKarma)
 {
     int iLevel = 1;
-    if (afKarma <= originalRuntimeFloatSetting20.Float()->f)
+    if (afKarma <= TESActorBaseData_fAlignEvilMaxKarma.Float()->f)
     {
         if (afKarma <= originalRuntimeFloatSetting22.Float()->f)
             iLevel = 4;
@@ -498,9 +498,9 @@ int TESActorBaseData_GetAlignmentForKarma(float afKarma)
     }
     else
     {
-        if (afKarma >= originalRuntimeFloatSetting21.Float()->f)
+        if (afKarma >= TESActorBaseData_fAlignGoodMinKarma.Float()->f)
         {
-            if (afKarma >= originalRuntimeFloatSetting23.Float()->f)
+            if (afKarma >= TESActorBaseData_fAlignVeryGoodMinKarma.Float()->f)
                 iLevel = 3;
             else
                 iLevel = 0;
@@ -552,7 +552,8 @@ void TESActorBaseData::ClearComponent()
 }
 
 // @fnv 0x0047d720
-bool __fastcall HasFactionFlag8(const TESFaction* faction)
+// src: XBOX_DEBUG_PDB 0x82587540
+bool __fastcall TESFaction_GetPCExpelled(const TESFaction* faction)
 {
     return (faction->data.iFlags & 8) ? true : false;
 }
@@ -568,7 +569,7 @@ struct SoundH
 {
     void* Deallocate();
 };
-void __cdecl TESForm_AddChunk_00485910(int, int);
+void __cdecl TESForm_AddChunk_4(int, int);
 void __cdecl AppendChunk(int, void*, int);
 bool __cdecl TESForm_QEndianSwapOnSave();
 // @fnv 0x0047cac0
@@ -584,17 +585,17 @@ void TESActorBaseData::Save()
     if (pDeathItem)
     {
         unsigned int itempint = (unsigned int)((SoundH*)pDeathItem)->Deallocate();
-        TESForm_AddChunk_00485910(0x4d414e49, itempint);
+        TESForm_AddChunk_4(0x4d414e49, itempint);
     }
     if (pVoiceType)
     {
         unsigned int itempint = (unsigned int)((SoundH*)pVoiceType)->Deallocate();
-        TESForm_AddChunk_00485910(0x4b435456, itempint);
+        TESForm_AddChunk_4(0x4b435456, itempint);
     }
     if (pTemplateForm)
     {
         unsigned int itempint = (unsigned int)((SoundH*)pTemplateForm)->Deallocate();
-        TESForm_AddChunk_00485910(0x544c5054, itempint);
+        TESForm_AddChunk_4(0x544c5054, itempint);
     }
 }
 
@@ -638,9 +639,9 @@ struct TesactorbasedataInterfaceView
     static void __cdecl PrintDebugMessage(const char*, ...);
 };
 
-extern TESSaveLoadGame* DAT_011de45c;
-extern SettingT_GameSettingCollection_ g_011de4e8;
-TESForm* __cdecl _ref_004839c0(unsigned int);
+extern TESSaveLoadGame* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+extern SettingT_GameSettingCollection_ bDebugSaveBuffer; // src: XBOX_RETAIL_PDB 0x83029060 (old: g_011de4e8)
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int);
 
 }  // namespace fnv_0047e380
 
@@ -660,7 +661,7 @@ unsigned short TESActorBaseData::GetSaveSize(unsigned int aiFlags)
     pform = 0;
     pheader = pform;
 
-    if (fnv_0047e380::DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (fnv_0047e380::pSaveLoadGameOLD->TESSaveLoadGame_UseSaveGameBlocks())
     {
         pform += 4;
         pform += 2;
@@ -672,12 +673,12 @@ unsigned short TESActorBaseData::GetSaveSize(unsigned int aiFlags)
     pform += 2;
     pform += reinterpret_cast<BSSimpleListTESRaceSize*>(reinterpret_cast<unsigned char*>(this) + 0x2c)->GetSize() * 5;
 
-    if (*g_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer.Setting_Bool())
     {
-        isize = static_cast<FormIDEntry*>(fnv_0047e380::DAT_011de45c->GetHitSound());
+        isize = static_cast<FormIDEntry*>(fnv_0047e380::pSaveLoadGameOLD->GetHitSound());
         if (isize)
         {
-            itempStartSize = _ref_004839c0(isize->iFormID);
+            itempStartSize = TESForm_GetFormByNumericID_2(isize->iFormID);
             fnv_0047e380::TesactorbasedataInterfaceView::PrintDebugMessage(
                 "GetSaveSize(): %-5i for form %08X %s with flags %08X ending at line %i in file %s", pform - pheader,
                 isize->iFormID, itempStartSize->GetName(),
@@ -780,7 +781,7 @@ struct GlobalMgr
     unsigned char Test(int value, NameRef name);
 };
 
-extern GlobalMgr* DAT_011ddf38;
+extern GlobalMgr* pSaveLoadGame; // src: XBOX_RETAIL_PDB 0x83077260 (old: DAT_011ddf38)
 
 extern const char DAT_01183028[];
 extern const char DAT_01186cb4[];
@@ -801,7 +802,7 @@ void TESActorBaseData::UpdateFlagBit(int aiFlag, bool abVal, bool abAddChange)
             int r = FUN_00ec43fb(this, 0, DAT_01186cb4, DAT_01183028, 0);
             if (r != 0)
             {
-                if (!DAT_011ddf38->Test(r, NameRef("")))
+                if (!pSaveLoadGame->Test(r, NameRef("")))
                 {
                     AddFormChange(reinterpret_cast<int>(""));
                 }
@@ -855,9 +856,9 @@ struct FUN_0047d410_link
     signed char rank;
 };
 
-struct FUN_0047d410_node
+struct NiPoint3_View28 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_0047d410_node)
 {
-    FUN_0047d410_node* FUN_00726070();
+    NiPoint3_View28* FUN_00726070();
     FUN_0047d410_link** FUN_006815c0();
     int FUN_005ae380();
 };
@@ -914,11 +915,11 @@ bool TESActorBaseData::CompareWithBase(BaseFormComponent* apCompareFC)
     {
         return true;
     }
-    if (((FUN_0047d410_node*)this->GetFactionList())->FUN_005ae380() != ((FUN_0047d410_node*)other->GetFactionList())->FUN_005ae380())
+    if (((NiPoint3_View28*)this->GetFactionList())->FUN_005ae380() != ((NiPoint3_View28*)other->GetFactionList())->FUN_005ae380())
     {
         return true;
     }
-    FUN_0047d410_node* node2 = ((FUN_0047d410_node*)this->GetFactionList());
+    NiPoint3_View28* node2 = ((NiPoint3_View28*)this->GetFactionList());
     FUN_0047d410_link* link;
     while (node2 != 0)
     {
@@ -959,8 +960,8 @@ class ExtraShell_tesactorbasedata : public ExtraDataList
 public:
     ExtraShell_tesactorbasedata();
 
-    int FUN_00418520();
-    bool FUN_00418750();
+    int ExtraDataList_GetContainerChanges();
+    bool ExtraDataList_HasLeveledItem();
     short ExtraDataList_GetCount();
     bool ExtraDataList_CompareList(ExtraShell_tesactorbasedata*);
     void ExtraDataList_SetCount(int);
@@ -968,7 +969,7 @@ public:
     signed char GetExtraByteValue();
     void ExtraDataList_RemoveHotkey();
     OpacityFadeState* GetOffsetC();
-    void FUN_0041aeb0();
+    void ExtraDataList_RemoveContainerChanges();
     void ExtraDataList_RemoveScript();
     void* ExtraDataList_GetModelSwap();
     RefNode* ExtraDataList_GetDroppedItemList();
@@ -1017,7 +1018,7 @@ class RefShell
         v143(), v144();
     virtual void update();
     bool TESObjectREFR_HasLeveledCreatureCalced();
-    void* FUN_008d8520();
+    void* BSShaderNoLightingProperty_GetBaseTexture();
     ExtraShell_tesactorbasedata* BSFile_GetDevice();
     void SetWalkRunFlagDirty();
     void* BGSSaveFormBuffer_GetForm();
@@ -1042,13 +1043,13 @@ struct InvShell
     bool InventoryChanges_IsEmpty();
 };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" char DAT_011ddf38 __asm__("_DAT_011ddf38");
+extern "C++" char pSaveLoadGame __asm__("_DAT_011ddf38");
 #else
-extern "C" char DAT_011ddf38;
+extern "C" char pSaveLoadGame; // src: XBOX_RETAIL_PDB 0x83077260 (old: DAT_011ddf38)
 #endif
-StateShell* GetPathManager();
+StateShell* PathManager_QInstance();
 void* TESActorBaseData_CreateTemplateActorBase(void*, void*);
-InvShell* FUN_004bf220(RefShell*);
+InvShell* InventoryChanges_GetInventoryChanges(RefShell*);
 }  // namespace fnv_0047ce10
 
 // @fnv 0x0047ce10
@@ -1062,12 +1063,12 @@ void TESActorBaseData::CalcTemplateForRef(::TESObjectREFR* apRef)
     if (!apRef || !GetUsesLeveledTemplate() || ((RefShell*)apRef)->TESObjectREFR_HasLeveledCreatureCalced())
         return;
     LeveledShell* level = 0;
-    if (QTemplateForm()->FUN_00401170() == 45)
+    if (QTemplateForm()->TESForm_GetFormType() == 45)
     {
         NPCShell* npc2 = (NPCShell*)QTemplateForm();
         level = npc2;
     }
-    else if (QTemplateForm()->FUN_00401170() == 44)
+    else if (QTemplateForm()->TESForm_GetFormType() == 44)
     {
         CreatureShell* creature3 = (CreatureShell*)QTemplateForm();
         level = creature3;
@@ -1076,20 +1077,20 @@ void TESActorBaseData::CalcTemplateForRef(::TESObjectREFR* apRef)
     {
         TESContainer container;
         level->CalculateCurrentFormListForRef((RefShell*)apRef, &container);
-        void* base6 = (*reinterpret_cast<fnv_0047ce10::ListShell*>(container.FUN_00717e50())->FUN_006815c0())->value;
-        if (!*(GlobalShell**)&fnv_0047ce10::DAT_011ddf38 || !(*(GlobalShell**)&fnv_0047ce10::DAT_011ddf38)->BGSSaveLoadGame_GetReconstructingForms())
+        void* base6 = (*reinterpret_cast<fnv_0047ce10::ListShell*>(container.FOHUDEffectManager_GetPacker())->FUN_006815c0())->value;
+        if (!*(GlobalShell**)&fnv_0047ce10::pSaveLoadGame || !(*(GlobalShell**)&fnv_0047ce10::pSaveLoadGame)->BGSSaveLoadGame_GetReconstructingForms())
         {
             if (((RefShell*)apRef)->isActor())
             {
                 RefShell* actor4 = (RefShell*)apRef;
-                if (actor4->FUN_008d8520())
+                if (actor4->BSShaderNoLightingProperty_GetBaseTexture())
                     actor4->update();
             }
             ((RefShell*)apRef)->reset(0, 1);
         }
-        if (GetPathManager()->Modelloader_GetReferencedThis())
-            GetPathManager()->PathManager_CancelCurrentPathsAndPause_0(((RefShell*)apRef)->BSFile_GetDevice()->FUN_00418520());
-        ((RefShell*)apRef)->BSFile_GetDevice()->FUN_0041aeb0();
+        if (PathManager_QInstance()->Modelloader_GetReferencedThis())
+            PathManager_QInstance()->PathManager_CancelCurrentPathsAndPause_0(((RefShell*)apRef)->BSFile_GetDevice()->ExtraDataList_GetContainerChanges());
+        ((RefShell*)apRef)->BSFile_GetDevice()->ExtraDataList_RemoveContainerChanges();
         ((RefShell*)apRef)->BSFile_GetDevice()->ExtraDataList_RemoveScript();
         if (((RefShell*)apRef)->isOther())
         {
@@ -1101,13 +1102,13 @@ void TESActorBaseData::CalcTemplateForRef(::TESObjectREFR* apRef)
         ((RefShell*)apRef)->TESObjectREFR_SetLeveledCreature(oldbase2, base6);
         ((RefShell*)apRef)->TESObjectREFR_SetObjectReference(newbase);
         ((RefShell*)apRef)->TESObjectREFR_InitScript();
-        InvShell* inventory = FUN_004bf220((RefShell*)apRef);
+        InvShell* inventory = InventoryChanges_GetInventoryChanges((RefShell*)apRef);
         inventory->InventoryChanges_InitLeveledItems();
         inventory->InventoryChanges_InitFromContainerExtra();
         inventory->InventoryChanges_InitScripts();
         if (inventory->InventoryChanges_IsEmpty())
         {
-            ((RefShell*)apRef)->BSFile_GetDevice()->FUN_0041aeb0();
+            ((RefShell*)apRef)->BSFile_GetDevice()->ExtraDataList_RemoveContainerChanges();
             inventory = 0;
         }
     }
@@ -1136,10 +1137,10 @@ class SaveGameBuffer
     SaveRefRecord* GetSavedRef();
 };
 
-extern SaveGameBuffer* DAT_011de45c;
-extern SettingT_GameSettingCollection_ DAT_011de4e8;
+extern SaveGameBuffer* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+extern SettingT_GameSettingCollection_ bDebugSaveBuffer_View; // src: XBOX_RETAIL_PDB 0x83029060 (old: DAT_011de4e8)
 
-void __cdecl Warning_005b5e40(const char* fmt, const char* file, int line);
+void __cdecl crt_Warning(const char* fmt, const char* file, int line);
 int __cdecl ProgramFlow(const char* fmt, ...);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int formId);
 
@@ -1167,25 +1168,25 @@ void TESActorBaseData::SaveGame(unsigned int aiFlags)
     TESForm* _obj;
     SaveRefRecord* aRefF;
 
-    startPosP = DAT_011de45c->GetWritePos();
-    if (*DAT_011de4e8.FUN_00408d60())
+    startPosP = pSaveLoadGameOLD->GetWritePos();
+    if (*bDebugSaveBuffer_View.Setting_Bool())
     {
-        startPosP = DAT_011de45c->GetWritePos();
+        startPosP = pSaveLoadGameOLD->GetWritePos();
     }
-    if (DAT_011de45c->IsSaving())
+    if (pSaveLoadGameOLD->IsSaving())
     {
         magic = 0x424c4f4b;
-        DAT_011de45c->WriteBytes(&magic, 4);
-        blockPosY = DAT_011de45c->GetWritePos();
-        DAT_011de45c->WriteBytes(&kBlockSize, 2);
+        pSaveLoadGameOLD->WriteBytes(&magic, 4);
+        blockPosY = pSaveLoadGameOLD->GetWritePos();
+        pSaveLoadGameOLD->WriteBytes(&kBlockSize, 2);
     }
     if (aiFlags & 2)
     {
-        DAT_011de45c->WriteBytes(&actorData, 0x18);
+        pSaveLoadGameOLD->WriteBytes(&actorData, 0x18);
     }
     aCount = 0;
-    countPos_ = DAT_011de45c->GetWritePos();
-    DAT_011de45c->WriteBytes(&aCount, 2);
+    countPos_ = pSaveLoadGameOLD->GetWritePos();
+    pSaveLoadGameOLD->WriteBytes(&aCount, 2);
     nodeV = (BSSimpleList<FactionReaction*>*)GetFactionList();
     while (nodeV)
     {
@@ -1194,18 +1195,18 @@ void TESActorBaseData::SaveGame(unsigned int aiFlags)
         {
             formIdQ = itemL->pFaction->GetFormID();
             rank = itemL->ucRank;
-            DAT_011de45c->WriteDword(&formIdQ, 4);
-            DAT_011de45c->WriteBytes(&rank, 1);
+            pSaveLoadGameOLD->WriteDword(&formIdQ, 4);
+            pSaveLoadGameOLD->WriteBytes(&rank, 1);
             aCount++;
         }
         nodeV = nodeV->GetNext();
     }
     *(unsigned short*)countPos_ = aCount;
 
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_View.Setting_Bool())
     {
-        endPos = DAT_011de45c->GetWritePos();
-        aRefF = DAT_011de45c->GetSavedRef();
+        endPos = pSaveLoadGameOLD->GetWritePos();
+        aRefF = pSaveLoadGameOLD->GetSavedRef();
         if (aRefF)
         {
             _obj = TESForm_GetFormByNumericID(aRefF->formId);
@@ -1221,13 +1222,13 @@ void TESActorBaseData::SaveGame(unsigned int aiFlags)
         }
     }
 
-    if (DAT_011de45c->IsSaving())
+    if (pSaveLoadGameOLD->IsSaving())
     {
-        endPosB = DAT_011de45c->GetWritePos();
+        endPosB = pSaveLoadGameOLD->GetWritePos();
         baseStart = blockPosY;
         if (endPosB > baseStart + 0xffff)
         {
-            Warning_005b5e40("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
+            crt_Warning("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
                          "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESActorBaseData.cpp", 0xc77);
         }
         *(unsigned short*)blockPosY = (unsigned short)(endPosB - baseStart);
@@ -1373,7 +1374,7 @@ void TESActorBaseData::LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlag
     g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&totalItems, 2);
     for (idx = 0; idx < totalItems; ++idx)
     {
-        g_TESSaveLoadGame->FUN_00857aa0(&factID, 4);
+        g_TESSaveLoadGame->TESSaveLoadGame_LoadNumericID(&factID, 4);
         g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&val, 1);
         form2 = fnv_0047e6f0::TESForm_GetFormByNumericID(factID);
         if (form2)
@@ -1433,7 +1434,7 @@ void TESActorBaseData::LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlag
     }
 }
 
-void __cdecl ResolveFormID(unsigned int* pId, TESFile* pFile);
+void __cdecl TESForm_AddCompileIndex(unsigned int* pId, TESFile* pFile);
 
 bool __cdecl FloatEQ(float a, float b, float c);
 
@@ -1455,11 +1456,11 @@ extern float DAT_011c52a0;
 
 extern float DAT_011c529c;
 
-extern SettingT_GameSettingCollection_ DAT_011c5090;
+extern SettingT_GameSettingCollection_ TESActorBaseData_fAlignVeryGoodMinKarma_View; // src: XBOX_RETAIL_PDB 0x82ffbba4 (old: DAT_011c5090)
 
-extern SettingT_GameSettingCollection_ DAT_011c4e54;
+extern SettingT_GameSettingCollection_ TESActorBaseData_fAlignGoodMinKarma_View; // src: XBOX_RETAIL_PDB 0x82ffbb8c (old: DAT_011c4e54)
 
-extern SettingT_GameSettingCollection_ DAT_011c5144;
+extern SettingT_GameSettingCollection_ TESActorBaseData_fAlignEvilMaxKarma_View; // src: XBOX_RETAIL_PDB 0x82ffbb80 (old: DAT_011c5144)
 
 extern SettingT_GameSettingCollection_ DAT_011c4f64;
 
@@ -1501,7 +1502,7 @@ void TESActorBaseData::InitItem(TESForm* apOwner)
 
                 faction = link5->pFaction;
 
-                ResolveFormID((unsigned int*)&faction, file4);
+                TESForm_AddCompileIndex((unsigned int*)&faction, file4);
 
                 link5->pFaction =
                     (TESFaction*)dynamic_cast< ::TESFaction*>((TESForm*)TESForm_GetFormByNumericID((unsigned int)faction));
@@ -1530,7 +1531,7 @@ void TESActorBaseData::InitItem(TESForm* apOwner)
     if (form4 != 0)
     {
 
-        ResolveFormID((unsigned int*)&form4, file4);
+        TESForm_AddCompileIndex((unsigned int*)&form4, file4);
 
         pVoiceType = (::BGSVoiceType*)dynamic_cast<BGSVoiceType*>((TESForm*)TESForm_GetFormByNumericID((unsigned int)form4));
     }
@@ -1540,7 +1541,7 @@ void TESActorBaseData::InitItem(TESForm* apOwner)
     if (form4 != 0)
     {
 
-        ResolveFormID((unsigned int*)&form4, file4);
+        TESForm_AddCompileIndex((unsigned int*)&form4, file4);
 
         pDeathItem = (::TESLevItem*)dynamic_cast<TESLevItem*>((TESForm*)TESForm_GetFormByNumericID((unsigned int)form4));
 
@@ -1557,7 +1558,7 @@ void TESActorBaseData::InitItem(TESForm* apOwner)
     if (form4 != 0)
     {
 
-        ResolveFormID((unsigned int*)&form4, file4);
+        TESForm_AddCompileIndex((unsigned int*)&form4, file4);
 
         pTemplateForm = (TESForm*)TESForm_GetFormByNumericID((unsigned int)form4);
 
@@ -1583,11 +1584,11 @@ void TESActorBaseData::InitItem(TESForm* apOwner)
 
                     DAT_01186f78 = 1;
 
-                    DAT_011c52a4 = DAT_011c5090.Float()->f - DAT_011c4e54.Float()->f;
+                    DAT_011c52a4 = TESActorBaseData_fAlignVeryGoodMinKarma_View.Float()->f - TESActorBaseData_fAlignGoodMinKarma_View.Float()->f;
 
-                    DAT_011c52a0 = DAT_011c4e54.Float()->f - DAT_011c5144.Float()->f;
+                    DAT_011c52a0 = TESActorBaseData_fAlignGoodMinKarma_View.Float()->f - TESActorBaseData_fAlignEvilMaxKarma_View.Float()->f;
 
-                    DAT_011c529c = DAT_011c4f64.Float()->f - DAT_011c5144.Float()->f;
+                    DAT_011c529c = DAT_011c4f64.Float()->f - TESActorBaseData_fAlignEvilMaxKarma_View.Float()->f;
 
                     break;
                 }
@@ -1606,22 +1607,22 @@ void TESActorBaseData::InitItem(TESForm* apOwner)
             if (FloatEQ(actorData.m_fField10, DAT_01186d08[1], 0.001f))
             {
 
-                actorData.m_fField10 = DAT_011c4e54.Float()->f - DAT_011c52a0 * 0.5f;
+                actorData.m_fField10 = TESActorBaseData_fAlignGoodMinKarma_View.Float()->f - DAT_011c52a0 * 0.5f;
             }
             else if (FloatEQ(actorData.m_fField10, DAT_01186d08[0], 0.001f))
             {
 
-                actorData.m_fField10 = DAT_011c4e54.Float()->f + DAT_011c52a4 * 0.5f;
+                actorData.m_fField10 = TESActorBaseData_fAlignGoodMinKarma_View.Float()->f + DAT_011c52a4 * 0.5f;
             }
             else if (FloatEQ(actorData.m_fField10, DAT_01186d08[2], 0.001f))
             {
 
-                actorData.m_fField10 = DAT_011c5144.Float()->f + DAT_011c529c * 0.5f;
+                actorData.m_fField10 = TESActorBaseData_fAlignEvilMaxKarma_View.Float()->f + DAT_011c529c * 0.5f;
             }
             else if (FloatEQ(actorData.m_fField10, DAT_01186d08[3], 0.001f))
             {
 
-                actorData.m_fField10 = DAT_011c5090.Float()->f + 100.0;
+                actorData.m_fField10 = TESActorBaseData_fAlignVeryGoodMinKarma_View.Float()->f + 100.0;
             }
             else if (FloatEQ(actorData.m_fField10, DAT_01186d08[4], 0.001f))
             {

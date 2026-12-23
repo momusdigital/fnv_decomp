@@ -5,20 +5,20 @@
 #include "../../../../../../../include/hkMemoryRouter.h"
 
 
-struct FUN_00dd9380_class
+struct hkProcessFactory_View8 // src: XBOX_RETAIL_PDB 0x82adbac0 (old: FUN_00dd9380_class)
 {
     void* hkProcessFactory_registerProcess(const char* viewerName, void* creationFunction);
 };
-extern int DAT_01269cd0;
-extern int DAT_01268fbc;
+extern int hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
+extern int hkpWeldingViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff62c (old: DAT_01268fbc)
 void* __cdecl FUN_00d62e20();
 // @fnv 0x00d62e60
 // src: XBOX_RETAIL_PDB 0x00d62e60
 // pdb: hkpWeldingViewer::registerViewer | hkpWeldingViewer.obj | retail, string-set bridge, high
 void __cdecl hkpWeldingViewer_registerViewer()
 {
-    void* result = ((FUN_00dd9380_class*)DAT_01269cd0)->hkProcessFactory_registerProcess("WeldingViewer", (void*)&FUN_00d62e20);
-    DAT_01268fbc = (int)result;
+    void* result = ((hkProcessFactory_View8*)hkSingleton_s_instance_12)->hkProcessFactory_registerProcess("WeldingViewer", (void*)&FUN_00d62e20);
+    hkpWeldingViewer_m_tag = (int)result;
 }
 
 struct S_00d62650_B1
@@ -30,23 +30,23 @@ struct S_00d62650_B3
 {
     virtual void vfn3();
 };
-struct S_00d62650_Arg
+struct hkpWorld_View92 // src: XBOX_RETAIL_PDB 0x82963138 (old: S_00d62650_Arg)
 {
     void __thiscall hkpWorld_addWorldPostSimulationListener(S_00d62650_B3* worldListener);
 };
 struct S_00d62650_B2
 {
-    virtual void DispatchToArg(S_00d62650_Arg* arg);
+    virtual void DispatchToArg(hkpWorld_View92* arg);
     int unk04;
 };
 struct S_00d62650_D : S_00d62650_B1, S_00d62650_B2, S_00d62650_B3
 {
-    virtual void DispatchToArg(S_00d62650_Arg* arg);
+    virtual void DispatchToArg(hkpWorld_View92* arg);
 };
 
 // Calls FUN_00c93920 on arg, passing this as the argument.
 // @fnv 0x00d62650
-void S_00d62650_D::DispatchToArg(S_00d62650_Arg* arg)
+void S_00d62650_D::DispatchToArg(hkpWorld_View92* arg)
 {
     arg->hkpWorld_addWorldPostSimulationListener(this);
 }
@@ -67,18 +67,18 @@ struct HKConstraint
     int unk00;
     int unk04;
     void* unk08;
-    void ProcessAndTransformResult_00d62680(HKWorldList* list);
+    void hkpWeldingViewer_worldRemovedCallback(HKWorldList* list);
 };
 
 // Passes a pointer to unk08 to the list's add method, or null when the adjusted this pointer is zero.
 // @fnv 0x00d62680
-// src: GUESS 0x00d62680 (confidence: low)
-void HKConstraint::ProcessAndTransformResult_00d62680(HKWorldList* pWorldList)
+// src: XBOX_RETAIL_PDB 0x82a51c60 (confidence: medium)
+void HKConstraint::hkpWeldingViewer_worldRemovedCallback(HKWorldList* pWorldList)
 {
     pWorldList->IsEntityAdded(((char*)this - 0x20) ? (void*)&unk08 : (void*)0);
 }
 
-struct S_00d626b0_Item
+struct hkpWorld_View93 // src: XBOX_RETAIL_PDB 0x82963138 (old: S_00d626b0_Item)
 {
     void hkpWorld_addWorldPostSimulationListener(void* worldListener);
 };
@@ -112,7 +112,7 @@ struct S_00d626b0_Owner
     int unk60;
     int unk64;
     int unk68;
-    S_00d626b0_Item** m_6c;
+    hkpWorld_View93** m_6c;
     int m_70;
 };
 
@@ -135,20 +135,20 @@ struct S_00d626b0_C
     virtual void c0();
     S_00d626b0_Owner* m_24;
 };
-struct S_00d626b0_R : S_00d626b0_A, S_00d626b0_B, S_00d626b0_C
+struct hkpWorldViewerBase_View9 : S_00d626b0_A, S_00d626b0_B, S_00d626b0_C // src: XBOX_RETAIL_PDB 0x82ae08e0 (old: S_00d626b0_R)
 {
-    S_00d626b0_R(int contexts) throw();
+    hkpWorldViewerBase_View9(int contexts) throw();
 };
-struct S_00d626b0_S
+struct hkpWorldPostSimulationListener_View5 // src: EXE 0x010ccf7c (old: S_00d626b0_S)
 {
     virtual void s0();
-    S_00d626b0_S() throw()
+    hkpWorldPostSimulationListener_View5() throw()
     {}
 };
 
-struct FUN_00d626b0 : S_00d626b0_R, S_00d626b0_S
+struct hkpWeldingViewer_View5 : hkpWorldViewerBase_View9, hkpWorldPostSimulationListener_View5 // src: XBOX_RETAIL_PDB 0x82a51c80 (old: FUN_00d626b0)
 {
-    FUN_00d626b0(int a) throw();
+    hkpWeldingViewer_View5(int a) throw();
     virtual void a0();
     virtual void b0();
     virtual void c0();
@@ -157,28 +157,29 @@ struct FUN_00d626b0 : S_00d626b0_R, S_00d626b0_S
 
 // If the owner pointer m_24 is set, calls FUN_00c93920 on each of its m_70 items, passing this object.
 // @fnv 0x00d626b0
+// src: XBOX_RETAIL_PDB 0x82a51c80
 // pdb: hkpWeldingViewer::hkpWeldingViewer | hkpWeldingViewer.obj | retail, object-file run extension, low
 // pdb params: contexts
-FUN_00d626b0::FUN_00d626b0(int aiArg) throw() : S_00d626b0_R(aiArg)
+hkpWeldingViewer_View5::hkpWeldingViewer_View5(int aiArg) throw() : hkpWorldViewerBase_View9(aiArg)
 {
     if (m_24)
     {
         for (int i = 0; i < m_24->m_70; i++)
-            m_24->m_6c[i]->hkpWorld_addWorldPostSimulationListener((S_00d626b0_S*)this);
+            m_24->m_6c[i]->hkpWorld_addWorldPostSimulationListener((hkpWorldPostSimulationListener_View5*)this);
     }
 }
 
-class D62720Listener
+class hkpWorldPostSimulationListener_View2 // src: EXE 0x010ccf7c (old: D62720Listener)
 {
   public:
-    virtual ~D62720Listener() throw()
+    virtual ~hkpWorldPostSimulationListener_View2() throw()
     {}
 };
 
-class D62720Island
+class hkpWorld_View44 // src: XBOX_RETAIL_PDB 0x829603c0 (old: D62720Island)
 {
   public:
-    void removeListener(D62720Listener* listener);
+    void removeListener(hkpWorldPostSimulationListener_View2* listener);
 };
 
 struct D62720World
@@ -210,7 +211,7 @@ struct D62720World
     int unk60;
     int unk64;
     int unk68;
-    D62720Island** m_islands;
+    hkpWorld_View44** m_islands;
     int m_iIslandCount;
 };
 
@@ -240,24 +241,25 @@ class D62720BaseC
     virtual void unk00();
 };
 
-class D62720Base : public D62720BaseA, public D62720BaseB, public D62720BaseC
+class hkpWorldViewerBase_View2 : public D62720BaseA, public D62720BaseB, public D62720BaseC // src: XBOX_RETAIL_PDB 0x82ae0840 (old: D62720Base)
 {
   public:
-    virtual ~D62720Base();
+    virtual ~hkpWorldViewerBase_View2();
 
     D62720World* m_pOwningWorld;
 };
 
-class FUN_00d62720 : public D62720Base, public D62720Listener
+class hkpWeldingViewer_View6 : public hkpWorldViewerBase_View2, public hkpWorldPostSimulationListener_View2 // src: XBOX_RETAIL_PDB 0x82a51d30 (old: FUN_00d62720)
 {
   public:
-    virtual ~FUN_00d62720() throw();
+    virtual ~hkpWeldingViewer_View6() throw();
 };
 
 // Destructor that unregisters this listener from every island in the world, if a world is set.
 // @fnv 0x00d62720
+// src: XBOX_RETAIL_PDB 0x82a51d30
 // pdb: hkpWeldingViewer::~hkpWeldingViewer | hkpWeldingViewer.obj | retail, object-file run extension, low
-FUN_00d62720::~FUN_00d62720() throw()
+hkpWeldingViewer_View6::~hkpWeldingViewer_View6() throw()
 {
     if (m_pOwningWorld)
     {
@@ -297,10 +299,10 @@ extern "C" void* __cdecl hkMemoryRouter_getInstance();
 
 // Allocates a 0x2c-byte Viewer from the manager's pool, sets its size field, constructs it with arg, and returns a pointer offset by 8 or null.
 // @fnv 0x00d62e20
-// src: GUESS 0x00d62e20 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a524c8
 // pdb: hkpWeldingViewer::create | hkpWeldingViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
-void* __cdecl Object_ProcessAndReturnValue_00d62e20(void* contexts)
+void* __cdecl hkpWeldingViewer_create(void* contexts)
 {
     Manager* pManager = (Manager*)hkMemoryRouter_getInstance();
     Viewer* pViewer = pManager->unk10->alloc0x2c(0x2c);
@@ -323,24 +325,24 @@ int __cdecl Object_GetG_D62E80Value_00d62e80()
 namespace fnv_00d62ec0 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00d62ec0_cls
+struct hkpWeldingViewer_View2 // src: XBOX_RETAIL_PDB 0x82a51d30 (old: FUN_00d62ec0_cls)
 {
     int unk00;
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void FUN_00d62720();
+    void hkpWeldingViewer_Destructor();
 
-    FUN_00d62ec0_cls* Destroy(unsigned char acFlags);
+    hkpWeldingViewer_View2* Destroy(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
-// Calls FUN_00d62720, then if acFlags bit 0 is set frees this via the audio allocator with m_uSize and returns this.
+// Calls hkpWeldingViewer_View6, then if acFlags bit 0 is set frees this via the audio allocator with m_uSize and returns this.
 // @fnv 0x00d62ec0
 // pdb: hkpWeldingViewer::`scalar deleting destructor' | hkpWeldingViewer.obj | retail, vtable slot, high
-FUN_00d62ec0_cls* FUN_00d62ec0_cls::Destroy(unsigned char acFlags)
+hkpWeldingViewer_View2* hkpWeldingViewer_View2::Destroy(unsigned char acFlags)
 {
-    FUN_00d62720();
+    hkpWeldingViewer_Destructor();
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
@@ -363,20 +365,20 @@ struct A2_00d62e90
     A2_00d62e90();
     virtual void FUN_00d62e90();
 };
-struct Own_00d62e90 : A1_00d62e90, A2_00d62e90
+struct hkpWeldingViewer_View3 : A1_00d62e90, A2_00d62e90 // src: XBOX_RETAIL_PDB 0x82a525a8 (old: Own_00d62e90)
 {
-    Own_00d62e90();
+    hkpWeldingViewer_View3();
     virtual void key_fn();
 // @fnv 0x00d62e90
     void FUN_00d62e90();
 };
-Own_00d62e90::Own_00d62e90()
+hkpWeldingViewer_View3::hkpWeldingViewer_View3()
 {}
-void Own_00d62e90::key_fn()
+void hkpWeldingViewer_View3::key_fn()
 {}
-Own_00d62e90* make_00d62e90()
+hkpWeldingViewer_View3* make_00d62e90()
 {
-    static Own_00d62e90 o;
+    static hkpWeldingViewer_View3 o;
     return &o;
 }
 
@@ -393,16 +395,16 @@ struct D62EA0Secondary
     virtual void AdjustThisAndForward_00d62ea0();
 };
 
-struct D62EA0Object : D62EA0Primary, D62EA0Secondary
+struct hkpWeldingViewer_View : D62EA0Primary, D62EA0Secondary // src: XBOX_RETAIL_PDB 0x82a525a8 (old: D62EA0Object)
 {
-    D62EA0Object();
+    hkpWeldingViewer_View();
 
 // @fnv 0x00d62ea0
 // src: GUESS 0x00d62ea0 (confidence: low)
     virtual void AdjustThisAndForward_00d62ea0();
 };
 
-D62EA0Object::D62EA0Object()
+hkpWeldingViewer_View::hkpWeldingViewer_View()
 {}
 
 // FUN_00d62eb0 : MSVC this-adjusting thunk  (sub ecx, 0x28 ; jmp <impl>)
@@ -417,19 +419,19 @@ struct A2_00d62eb0
     A2_00d62eb0();
     virtual void FUN_00d62eb0();
 };
-struct Own_00d62eb0 : A1_00d62eb0, A2_00d62eb0
+struct hkpWeldingViewer_View4 : A1_00d62eb0, A2_00d62eb0 // src: XBOX_RETAIL_PDB 0x82a525a8 (old: Own_00d62eb0)
 {
-    Own_00d62eb0();
+    hkpWeldingViewer_View4();
     virtual void key_fn();
 // @fnv 0x00d62eb0
     void FUN_00d62eb0();
 };
-Own_00d62eb0::Own_00d62eb0()
+hkpWeldingViewer_View4::hkpWeldingViewer_View4()
 {}
-void Own_00d62eb0::key_fn()
+void hkpWeldingViewer_View4::key_fn()
 {}
-Own_00d62eb0* make_00d62eb0()
+hkpWeldingViewer_View4* make_00d62eb0()
 {
-    static Own_00d62eb0 o;
+    static hkpWeldingViewer_View4 o;
     return &o;
 }

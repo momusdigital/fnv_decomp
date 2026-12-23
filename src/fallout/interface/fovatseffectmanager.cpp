@@ -135,8 +135,8 @@ EffectSetting::EffectSetting()
     data.m_pBoltSound = 0;
     data.m_pContactSound = 0;
     data.m_pAreaEffectSound = 0;
-    data.m_fEnchantmentFactor = ((SettingT_GameSettingCollection_&)g_011c36c0).Float()->f;
-    data.m_fBarterFactor = ((SettingT_GameSettingCollection_&)g_011c37e8).Float()->f;
+    data.m_fEnchantmentFactor = ((SettingT_GameSettingCollection_&)fMagicDefaultCEEnchantFactor).Float()->f;
+    data.m_fBarterFactor = ((SettingT_GameSettingCollection_&)fMagicDefaultCEBarterFactor).Float()->f;
     data.m_eEffectTypeItem = (EffectArchetypes__ArchetypeID)0;
     m_iActorValue = 0;
     m_iEffectID = 0;
@@ -156,9 +156,9 @@ FOHUDEffectManager::FOHUDEffectManager() : spPartialScreenGeometry(0)
     pUnpackShaderParams->m_eShaderFilterMode = (NiTexturingProperty::FilterMode)1;
     spPartialScreenGeometry = 0;
     bShudderActive = false;
-    ShudderCurrentPosition = DAT_011f4980;
+    ShudderCurrentPosition = NiPoint2_ZERO;
     bHideHUD = false;
-    fCurrentScanlineFrequencyHUD = ((SettingT_GameSettingCollection_&)g_011db25c).Float()->f;
-    fCurrentBlurIntensityHUD = ((SettingT_GameSettingCollection_&)g_011db238).Float()->f;
-    fCurrentBlurRadiusHUD = ((SettingT_GameSettingCollection_&)g_011db200).Float()->f;
+    fCurrentScanlineFrequencyHUD = ((SettingT_GameSettingCollection_&)fScanlineFrequencyHUD).Float()->f;
+    fCurrentBlurIntensityHUD = ((SettingT_GameSettingCollection_&)fBlurIntensityHUD).Float()->f;
+    fCurrentBlurRadiusHUD = ((SettingT_GameSettingCollection_&)fBlurRadiusHUD).Float()->f;
 }

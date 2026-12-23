@@ -10,7 +10,7 @@ class NiObjectNET;
 class NiBlendAccumTransformInterpolator : public NiBlendInterpolator
 {
 public:
-    virtual bool vf59(NiQuatTransform* value);
+    virtual bool NiBlendAccumTransformInterpolator_GetValue(NiQuatTransform* value);
 
     void ClearAccumulatedTransform();
     void CalculateSingleValue(float fTime, NiObjectNET* pkInterpTarget);

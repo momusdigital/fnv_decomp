@@ -16,15 +16,15 @@
 extern "C" int __cdecl FUN_00ec7d40(int);
 
 // @fnv 0x0072fa80
-// src: XBOX_PDB 0x0072fa80
+// src: XBOX_DEBUG_PDB 0x829f0458 (was XBOX_PDB)
 // pdb: abs | BarterMenu.obj | debug, object-file gap fill, medium
 // pdb params: _X
-int __cdecl abs_0072fa80(int param_1)
+int __cdecl crt_abs(int param_1)
 {
     return FUN_00ec7d40(param_1);
 }
 
-struct FUN_00ad8d60_shell
+struct BSSoundHandle_View7 // src: XBOX_RETAIL_PDB 0x827fa150 (old: FUN_00ad8d60_shell)
 {
     int m_uiSoundResourceID;
     int pad;
@@ -36,7 +36,7 @@ struct FUN_00ad8d60_shell
 // src: COMMUNITY 0x00ad8d60
 // pdb: BSSoundHandle::FadeInPlay | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiMilliseconds
-bool FUN_00ad8d60_shell::BSSoundHandle_FadeInPlay(int aiMilliseconds)
+bool BSSoundHandle_View7::BSSoundHandle_FadeInPlay(int aiMilliseconds)
 {
     if (m_uiSoundResourceID == 0xffffffff)
     {
@@ -49,8 +49,8 @@ bool FUN_00ad8d60_shell::BSSoundHandle_FadeInPlay(int aiMilliseconds)
 
 // Stores param at offset 0xa4 and fval at offset 0xa8 of this object.
 // @fnv 0x00ada300
-// src: COMMUNITY 0x00ada300
-void BSAudioManager::SetConditions_00ada300(float fval, unsigned int param)
+// src: XBOX_RETAIL_PDB 0x827fa428 (was COMMUNITY)
+void BSAudioManager::BSAudioManager_SetConditions(float fval, unsigned int param)
 {
     iWeatherFlags = param;
     fCurrentGamehour = fval;
@@ -90,26 +90,26 @@ SoundMessageRecord* BSAudioManager::GetFreeQueueMessage()
 }
 
 // Remaining manager method views cover declarations absent from BSAudioManager.h.
-struct FUN_00adb960_shell
+struct BSAudioManager_View40 // src: XBOX_DEBUG_PDB 0x82fcf200 (old: FUN_00adb960_shell)
 {
     bool __thiscall BSAudioManager_SetBalance(int arg1, int arg2);
 };
 
 // @fnv 0x00adb960
 // src: COMMUNITY 0x00adb960
-bool __thiscall FUN_00adb960_shell::BSAudioManager_SetBalance(int arg1, int arg2)
+bool __thiscall BSAudioManager_View40::BSAudioManager_SetBalance(int arg1, int arg2)
 {
     return false;
 }
 
-struct FUN_00adbf40_shell
+struct BSAudioManager_View41 // src: XBOX_DEBUG_PDB 0x82fcf6f0 (old: FUN_00adbf40_shell)
 {
     bool BSAudioManager_SetOrientation(float f1, float f2, float f3, float f4);
 };
 
 // @fnv 0x00adbf40
 // src: COMMUNITY 0x00adbf40
-bool FUN_00adbf40_shell::BSAudioManager_SetOrientation(float f1, float f2, float f3, float f4)
+bool BSAudioManager_View41::BSAudioManager_SetOrientation(float f1, float f2, float f3, float f4)
 {
     return false;
 }
@@ -122,7 +122,7 @@ bool __thiscall AudioLoadTask::GetDescription(char* apDescription, unsigned int 
     return QueuedFileEntry::GetDescription(apDescription, aiBufferSize, const_cast<char*>("audio load task"));
 }
 
-struct FUN_00adcaa0_shell
+struct BSAudioManager_View44 // src: XBOX_RETAIL_PDB 0x827fcd00 (old: FUN_00adcaa0_shell)
 {
     void BSAudioManager_UnMuteAllOfType(int aiTargetType, int aiFadeTimeMS);
 };
@@ -133,10 +133,10 @@ struct FUN_00adcaa0_shell
 // pdb params: aiType, aiFadeTimeMS
 void BSAudio::ForwardToManager(unsigned int aiType, unsigned int aiFadeTimeMS)
 {
-    ((FUN_00adcaa0_shell*)&BSAudioManager::GetRandomGenerator())->BSAudioManager_UnMuteAllOfType(aiType, aiFadeTimeMS);
+    ((BSAudioManager_View44*)&BSAudioManager::GetRandomGenerator())->BSAudioManager_UnMuteAllOfType(aiType, aiFadeTimeMS);
 }
 
-struct FUN_00adcc10_shell
+struct BSAudioManager_View45 // src: XBOX_RETAIL_PDB 0x827fcdb0 (old: FUN_00adcc10_shell)
 {
     void __thiscall BSAudioManager_UnPauseAllOfType(int, int);
 };
@@ -146,7 +146,7 @@ struct FUN_00adcc10_shell
 // pdb params: aiType, abExactMatch
 void __thiscall BSAudio::ForwardToManager(unsigned int aiType, bool abExactMatch)
 {
-    ((FUN_00adcc10_shell*)&BSAudioManager::GetRandomGenerator())->BSAudioManager_UnPauseAllOfType(aiType, abExactMatch);
+    ((BSAudioManager_View45*)&BSAudioManager::GetRandomGenerator())->BSAudioManager_UnPauseAllOfType(aiType, abExactMatch);
 }
 
 struct S_00ae5f70
@@ -183,26 +183,26 @@ int __cdecl BSAudioManager_CompareUnsignedValues(unsigned int* puiLeft, unsigned
     return v1 < v2 ? -1 : v1 > v2;
 }
 
-extern int g_011f6ec8;
+extern int iAudioCacheSize; // src: XBOX_RETAIL_PDB 0x830328f0 (old: g_011f6ec8)
 extern int DAT_011f6ecc;
 extern int DAT_01202800;
-struct FUN_00ae6c60_shell
+struct BSAudioManager_View49 // src: XBOX_DEBUG_PDB 0x82fd76d0 (old: FUN_00ae6c60_shell)
 {
     int __thiscall _BSAudioManager_AudioCacheSize();
 };
 // @fnv 0x00ae6c60
 // src: COMMUNITY 0x00ae6c60
 // pdb: BSAudioManager::GetAudioCacheSizeInK | BSAudioManager.obj | debug, object-file gap fill, medium
-int __thiscall FUN_00ae6c60_shell::_BSAudioManager_AudioCacheSize()
+int __thiscall BSAudioManager_View49::_BSAudioManager_AudioCacheSize()
 {
-    int* p = &g_011f6ec8 ? &DAT_011f6ecc : (DAT_01202800 = 0, &DAT_01202800);
+    int* p = &iAudioCacheSize ? &DAT_011f6ecc : (DAT_01202800 = 0, &DAT_01202800);
     return *p;
 }
 
 namespace fnv_00ae6ca0 {
 extern int DAT_011f6ec0;
 extern char DAT_01202800;
-extern int g_011f6ebc;
+extern int bEnableAudioCache; // src: XBOX_RETAIL_PDB 0x830328e4 (old: g_011f6ebc)
 struct BSAudioManager_shell : BSAudioManager
 {
     void __thiscall AddToCache(int apToCache);
@@ -215,7 +215,7 @@ struct BSAudioManager_shell : BSAudioManager
 // pdb params: abEnableCache
 void __thiscall BSAudioManager_shell::BSAudioManager_SetCacheEnabled(bool abEnableCache)
 {
-    char* target = &g_011f6ebc ? (char*)&DAT_011f6ec0 : ((void)(DAT_01202800 = 0), (char*)&DAT_01202800);
+    char* target = &bEnableAudioCache ? (char*)&DAT_011f6ec0 : ((void)(DAT_01202800 = 0), (char*)&DAT_01202800);
     *target = abEnableCache;
     if (!abEnableCache)
         AddToCache(0);
@@ -223,32 +223,32 @@ void __thiscall BSAudioManager_shell::BSAudioManager_SetCacheEnabled(bool abEnab
 }  // namespace fnv_00ae6ca0
 
 namespace fnv_00ae6cf0 {
-extern int g_011f6ebc;
+extern int bEnableAudioCache; // src: XBOX_RETAIL_PDB 0x830328e4 (old: g_011f6ebc)
 extern bool DAT_011f6ec0;
 extern bool DAT_01202800;
-struct FUN_00ae6cf0_shell
+struct BSAudioManager_View50 // src: XBOX_DEBUG_PDB 0x82fd7750 (confidence: medium) (old: FUN_00ae6cf0_shell)
 {
     bool __thiscall BSAudioManager_IsEnableAudioCache();
 };
 // @fnv 0x00ae6cf0
 // src: COMMUNITY 0x00ae6cf0
 // pdb: BSAudioManager::GetCacheEnabled | BSAudioManager.obj | debug, object-file run extension, low
-bool __thiscall FUN_00ae6cf0_shell::BSAudioManager_IsEnableAudioCache()
+bool __thiscall BSAudioManager_View50::BSAudioManager_IsEnableAudioCache()
 {
-    bool* mode = &g_011f6ebc ? &DAT_011f6ec0 : (DAT_01202800 = 0, &DAT_01202800);
+    bool* mode = &bEnableAudioCache ? &DAT_011f6ec0 : (DAT_01202800 = 0, &DAT_01202800);
     return *mode;
 }
 }  // namespace fnv_00ae6cf0
 
-extern int DAT_010a3718;
+extern int AudioLoadTask_vftable; // src: EXE 0x010a3718 (old: DAT_010a3718)
 
-// Sets the vtable pointer to DAT_010a3718, touches the field at offset 0x30, then calls the base destructor.
+// Sets the vtable pointer to AudioLoadTask_vftable, touches the field at offset 0x30, then calls the base destructor.
 // @fnv 0x00ae7020
-// src: GUESS 0x00ae7020 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x82fd7b08
 // pdb: AudioLoadTask::~AudioLoadTask | BSAudioManager.obj | debug, object-file gap fill, medium
-void __thiscall AudioLoadTask::DestroyFields_00ae7020()
+void __thiscall AudioLoadTask::AudioLoadTask_Destructor()
 {
-    *reinterpret_cast<void**>(this) = &DAT_010a3718;
+    *reinterpret_cast<void**>(this) = &AudioLoadTask_vftable;
     SoundAssetTmp = SoundAssetTmp;
     QueuedFileEntry::~QueuedFileEntry();
 }
@@ -273,16 +273,17 @@ typedef char _sizecheck_AudioMessageStack[sizeof(BottomlessStack) == 16 ? 1 : -1
 #line 271
 struct FUN_00ae7510_shell : public BottomlessStack
 {
-    void FUN_00ae7510();
+    void AudioMessageStack_Constructor();
 };
 
-struct FUN_00ae7510 : public BottomlessStack
+struct AudioMessageStack_View2 : public BottomlessStack // src: XBOX_DEBUG_PDB 0x82fd80e0 (old: FUN_00ae7510)
 {
-    FUN_00ae7510();
+    AudioMessageStack_View2();
 };
 // Initializes the stack: clears the count, top pointer, bottomless flag and the extra field.
 // @fnv 0x00ae7510
-FUN_00ae7510::FUN_00ae7510()
+// src: XBOX_DEBUG_PDB 0x82fd80e0
+AudioMessageStack_View2::AudioMessageStack_View2()
 {
     iCount = 0;
     pTop = 0;
@@ -291,20 +292,21 @@ FUN_00ae7510::FUN_00ae7510()
 }
 
 extern MemoryManager* g_memoryManager;
-struct FUN_00ad93f0_shell
+struct BSAudioManager_View35 // src: XBOX_DEBUG_PDB 0x82fcd3f8 (old: FUN_00ad93f0_shell)
 {
-    void __thiscall FUN_00ad93f0(void);
+    void __thiscall BSAudioManager_Destructor(void);
 };
-struct FUN_00ae77a0_shell
+struct BSAudioManager_View51 // src: XBOX_RETAIL_PDB 0x82800e40 (old: FUN_00ae77a0_shell)
 {
-    void* FUN_00ae77a0(unsigned int flags);
+    void* BSAudioManager_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00ad93f0 on this, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
+// Calls BSAudioManager_Destructor on this, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
 // @fnv 0x00ae77a0
+// src: XBOX_RETAIL_PDB 0x82800e40
 // pdb: NiTPointerList<AudioLoadTask *>::~NiTPointerList<AudioLoadTask *> | BSAudioManager.obj | debug, object-file run extension, low
-void* FUN_00ae77a0_shell::FUN_00ae77a0(unsigned int flags)
+void* BSAudioManager_View51::BSAudioManager_ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00ad93f0_shell*)this)->FUN_00ad93f0();
+    ((BSAudioManager_View35*)this)->BSAudioManager_Destructor();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
@@ -317,14 +319,15 @@ struct P03MM
 };
 extern P03MM* g_memoryManager;
 
-struct FUN_00ae7870_shell
+struct BSAudioManagerThread_View // src: XBOX_RETAIL_PDB 0x827fa938 (old: FUN_00ae7870_shell)
 {
     void __thiscall CloseAudioManagerHandles();
-    void* __thiscall FUN_00ae7870(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00ae7870
-void* FUN_00ae7870_shell::FUN_00ae7870(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x827fa938
+void* BSAudioManagerThread_View::ScalarDeletingDestructor(unsigned int flags)
 {
     CloseAudioManagerHandles();
     if (flags & 1)
@@ -335,10 +338,11 @@ void* FUN_00ae7870_shell::FUN_00ae7870(unsigned int flags)
 
 // Calls FUN_00ae7020, then deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
 // @fnv 0x00ae7b10
+// src: XBOX_RETAIL_PDB 0x827fad20 (confidence: medium)
 // pdb: AudioLoadTask::`scalar deleting destructor' | BSAudioManager.obj | debug, object-file run extension, low
-void* __thiscall AudioLoadTask::FUN_00ae7b10(unsigned int flags)
+void* __thiscall AudioLoadTask::AudioLoadTask_ScalarDeletingDestructor(unsigned int flags)
 {
-    DestroyFields_00ae7020();
+    AudioLoadTask_Destructor();
     if (flags & 1)
         reinterpret_cast<MemoryManager*>(&g_memoryManager)->Deallocate(this);
     return this;
@@ -372,16 +376,17 @@ namespace fnv_00ae8f20 {
 void __cdecl _NiFreeAlias(void*);
 extern MemoryManager g_memoryManager;
 extern int DAT_010a3370;
-struct S00a0d390
+struct NiTMapBase_View // src: XBOX_DEBUG_PDB 0x82fb4d18 (old: S00a0d390)
 {
     int _0;
     int _4;
     void* _8;
     void __thiscall ClearAll();
-    void* __thiscall FUN_00ae8f20(int);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_71(int);
 };
 // @fnv 0x00ae8f20
-void* __thiscall S00a0d390::FUN_00ae8f20(int aiFlags)
+// src: GUESS 0x00ae8f20 (confidence: high)
+void* __thiscall NiTMapBase_View::NiTMapBase_ScalarDeletingDestructor_71(int aiFlags)
 {
     int _u1;
     int _u2;
@@ -402,7 +407,7 @@ namespace fnv_00ae9010 {
 extern int DAT_010a3390;
 void __cdecl _NiFreeAlias(void*);
 extern MemoryManager g_memoryManager;
-struct S00a0d390
+struct NiTMapBase_View // src: XBOX_DEBUG_PDB 0x82fb4d18 (old: S00a0d390)
 {
     void __thiscall ClearAll();
 };
@@ -419,7 +424,7 @@ void* __thiscall FUN_00ae9010Owner::DestroyOwner(int aiFlags)
     int x;
     int y;
     *(void**)this = (void*)&DAT_010a3390;
-    ((S00a0d390*)this)->ClearAll();
+    ((NiTMapBase_View*)this)->ClearAll();
     _NiFreeAlias(f8);
     if (aiFlags & 1)
         g_memoryManager._DeallocateAlias(this);
@@ -429,19 +434,20 @@ void* __thiscall FUN_00ae9010Owner::DestroyOwner(int aiFlags)
 
 namespace fnv_00ae9100 {
 void _NiFreeAlias(void*);
-struct S00a0d390
+struct NiTMapBase_View // src: XBOX_DEBUG_PDB 0x82fb4d18 (old: S00a0d390)
 {
     void* _00;
     int _04;
     void* _08;
     void __thiscall ClearAll();
-    void* __thiscall FUN_00ae9100(unsigned int);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_72(unsigned int);
 };
 extern int DAT_010a33b0;
 extern MemoryManager g_memoryManager;
 // Sets the vtable, calls ClearAll, frees _08 via _NiFreeAlias, and deallocates this when flag bit 0 is set.
 // @fnv 0x00ae9100
-void* __thiscall S00a0d390::FUN_00ae9100(unsigned int auiFlags)
+// src: GUESS 0x00ae9100 (confidence: high)
+void* __thiscall NiTMapBase_View::NiTMapBase_ScalarDeletingDestructor_72(unsigned int auiFlags)
 {
     int d1;
     int d2;
@@ -460,9 +466,9 @@ struct Helper
 };
 // Calls a helper on the BSAudioManager singleton with this task, then assigns the task's pointer field to itself.
 // @fnv 0x00ae7360
-// src: XBOX_PDB 0x00ae7360
+// src: XBOX_RETAIL_PDB 0x82801d40 (was XBOX_PDB)
 // pdb: AudioLoadTask::Finish | BSAudioManager.obj | retail, object-file gap fill, high
-void AudioLoadTask::Finish_00ae7360()
+void AudioLoadTask::AudioLoadTask_Finish()
 {
     ((Helper*)&BSAudioManager::GetRandomGenerator())->NiTPointerListBase_NiTPointerAllocator_unsigned_int_ShadowSceneLight_Remove(this);
     SoundAssetTmp = SoundAssetTmp;
@@ -472,7 +478,7 @@ struct BSAudioDefinition
 {
     BSAudioDefinition();
 };
-struct FUN_00ae89f0
+struct BSSoundInfo_View // src: XBOX_DEBUG_PDB 0x82fdbec0 (old: FUN_00ae89f0)
 {
     unsigned int m_uiSoundID;
     float m_fSoundVolume;
@@ -482,12 +488,13 @@ struct FUN_00ae89f0
     bool m_bValueAt14;
     char _pad[3];
     BSAudioDefinition _18;
-    FUN_00ae89f0();
+    BSSoundInfo_View();
 };
 // @fnv 0x00ae89f0
+// src: XBOX_DEBUG_PDB 0x82fdbec0
 // pdb: BSSoundInfo::BSSoundInfo | BSAudioManager.obj | debug, object-file run extension, low
 // pdb params: i, f, v, t, d, p
-FUN_00ae89f0::FUN_00ae89f0()
+BSSoundInfo_View::BSSoundInfo_View()
 {
     m_uiSoundID = 0;
     m_fSoundVolume = 0.0f;
@@ -496,18 +503,18 @@ FUN_00ae89f0::FUN_00ae89f0()
     m_bValueAt14 = 0;
 }
 
-extern Setting g_011f6e14;
-extern Setting g_011f6e20;
-extern Setting g_011f6e2c;
-extern Setting g_011f6e38;
-extern Setting g_011f6e44;
-extern Setting g_011f6e50;
+extern Setting fMasterVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032824 (old: g_011f6e14)
+extern Setting fFootVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032834 (old: g_011f6e20)
+extern Setting fVoiceVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032844 (old: g_011f6e2c)
+extern Setting fEffectsVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032854 (old: g_011f6e38)
+extern Setting fMusicVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032864 (old: g_011f6e44)
+extern Setting fRadioVolumeDefault; // src: XBOX_RETAIL_PDB 0x83032874 (old: g_011f6e50)
 struct AudioVolumes_00ad9da0
 {
     float fVal[6];
     float fMult[6];
 };
-struct FUN_00ad9da0_t
+struct BSAudioManager_View36 // src: XBOX_DEBUG_PDB 0x82fcdb18 (old: FUN_00ad9da0_t)
 {
     void InitAudioVolumes();
 };
@@ -515,26 +522,26 @@ struct FUN_00ad9da0_t
 // Copies the six setting values into the fVal array at this+0x140 and sets all six fMult entries to 1.0.
 // @fnv 0x00ad9da0
 // pdb: BSAudioManager::InitializeAudio | BSAudioManager.obj | debug, object-file gap fill, medium
-void FUN_00ad9da0_t::InitAudioVolumes()
+void BSAudioManager_View36::InitAudioVolumes()
 {
-    float* r0 = &g_011f6e14 ? &g_011f6e14.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
+    float* r0 = &fMasterVolumeDefault ? &fMasterVolumeDefault.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
     ((AudioVolumes_00ad9da0*)((char*)this + 0x140))->fVal[0] = *r0;
     {
-        float* r1 = &g_011f6e20 ? &g_011f6e20.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
+        float* r1 = &fFootVolumeDefault ? &fFootVolumeDefault.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
         ((AudioVolumes_00ad9da0*)((char*)this + 0x140))->fVal[1] = *r1;
         {
-            float* r2 = &g_011f6e2c ? &g_011f6e2c.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
+            float* r2 = &fVoiceVolumeDefault ? &fVoiceVolumeDefault.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
             ((AudioVolumes_00ad9da0*)((char*)this + 0x140))->fVal[2] = *r2;
             {
-                float* r3 = &g_011f6e38 ? &g_011f6e38.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
+                float* r3 = &fEffectsVolumeDefault ? &fEffectsVolumeDefault.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
                 ((AudioVolumes_00ad9da0*)((char*)this + 0x140))->fVal[3] = *r3;
                 {
                     float* r4 =
-                        &g_011f6e44 ? &g_011f6e44.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
+                        &fMusicVolumeDefault ? &fMusicVolumeDefault.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
                     ((AudioVolumes_00ad9da0*)((char*)this + 0x140))->fVal[4] = *r4;
                     {
                         float* r5 =
-                            &g_011f6e50 ? &g_011f6e50.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
+                            &fRadioVolumeDefault ? &fRadioVolumeDefault.uValue.f : (*(float*)& DAT_01202800 = 0.0f, (float*)&DAT_01202800);
                         ((AudioVolumes_00ad9da0*)((char*)this + 0x140))->fVal[5] = *r5;
                     }
                 }
@@ -600,20 +607,20 @@ struct blob12
     char b[12];
 };
 
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* BSAudio_pAudioInstance; // src: XBOX_RETAIL_PDB 0x8308db20 (confidence: medium) (old: DAT_011f6d98)
 extern char $SG6265[];
 
-struct FUN_00ada330_shell
+struct BSAudioManager_View38 // src: XBOX_RETAIL_PDB 0x827fb000 (old: FUN_00ada330_shell)
 {
     void __thiscall BSAudioManager_SynchVoiceStates();
 };
 
-struct FUN_00addc00_shell
+struct BSAudioManager_View46 // src: XBOX_RETAIL_PDB 0x82801b50 (old: FUN_00addc00_shell)
 {
     void __thiscall BSAudioManager_Process();
 };
 
-struct FUN_00ada1d0_shell
+struct BSAudioManager_View37 // src: XBOX_RETAIL_PDB 0x82801f70 (old: FUN_00ada1d0_shell)
 {
     unsigned char _pad[0x134];
     bool m_bUISoundsEnabled;
@@ -624,30 +631,30 @@ struct FUN_00ada1d0_shell
 // src: XBOX_RETAIL_PDB 0x00ada1d0
 // pdb: BSAudioManager::Update | BSAudioManager.obj | retail, string-set bridge, high
 // pdb params: abPlayGameWorldSounds
-void FUN_00ada1d0_shell::BSAudioManager_Update(bool abPlayGameWorldSounds)
+void BSAudioManager_View37::BSAudioManager_Update(bool abPlayGameWorldSounds)
 {
     if (!m_bUISoundsEnabled)
     {
-        DAT_011f6d98->Precache($SG6265, 0);
-        DAT_011f6d98->Precache(const_cast<char*>("UIMenuFocus"), 0x20000);
-        DAT_011f6d98->Precache(const_cast<char*>("UIMenuCancel"), 0x20001);
-        DAT_011f6d98->Precache(const_cast<char*>("UIMenuTab"), 0x20000);
-        DAT_011f6d98->Precache(const_cast<char*>("UIMenuOK"), 0x20001);
-        DAT_011f6d98->Precache(const_cast<char*>("UIMenuPrevNext"), 1);
-        DAT_011f6d98->Precache(const_cast<char*>("WPNRifleAssaultFire3D"), 0x102);
-        DAT_011f6d98->Precache(const_cast<char*>("FXBulletImpactConc"), 0x102);
-        DAT_011f6d98->Precache(const_cast<char*>("UILoadScreenMicroFiche01"), 0x101);
-        DAT_011f6d98->Precache(const_cast<char*>("UILoadScreenInitial"), 0x101);
+        BSAudio_pAudioInstance->Precache($SG6265, 0);
+        BSAudio_pAudioInstance->Precache(const_cast<char*>("UIMenuFocus"), 0x20000);
+        BSAudio_pAudioInstance->Precache(const_cast<char*>("UIMenuCancel"), 0x20001);
+        BSAudio_pAudioInstance->Precache(const_cast<char*>("UIMenuTab"), 0x20000);
+        BSAudio_pAudioInstance->Precache(const_cast<char*>("UIMenuOK"), 0x20001);
+        BSAudio_pAudioInstance->Precache(const_cast<char*>("UIMenuPrevNext"), 1);
+        BSAudio_pAudioInstance->Precache(const_cast<char*>("WPNRifleAssaultFire3D"), 0x102);
+        BSAudio_pAudioInstance->Precache(const_cast<char*>("FXBulletImpactConc"), 0x102);
+        BSAudio_pAudioInstance->Precache(const_cast<char*>("UILoadScreenMicroFiche01"), 0x101);
+        BSAudio_pAudioInstance->Precache(const_cast<char*>("UILoadScreenInitial"), 0x101);
         m_bUISoundsEnabled = true;
     }
 
-    reinterpret_cast<FUN_00ada330_shell*>(this)->BSAudioManager_SynchVoiceStates();
+    reinterpret_cast<BSAudioManager_View38*>(this)->BSAudioManager_SynchVoiceStates();
 
-    BSAudio* pAudio = DAT_011f6d98;
+    BSAudio* pAudio = BSAudio_pAudioInstance;
     volatile bool bAudioMultiThreaded = pAudio->bMultiThread;
     if (!bAudioMultiThreaded)
     {
-        reinterpret_cast<FUN_00addc00_shell&>(BSAudioManager::GetRandomGenerator()).BSAudioManager_Process();
+        reinterpret_cast<BSAudioManager_View46&>(BSAudioManager::GetRandomGenerator()).BSAudioManager_Process();
     }
 }
 
@@ -780,9 +787,9 @@ bool ObjRegistry::BSAudioManager_IsInCache(int aiSoundHash, bool abFuzzy)
     return bFound;
 }
 
-extern "C" void __cdecl Warning_005b5e40(const char* msg, int value);
+extern "C" void __cdecl crt_Warning(const char* msg, int value);
 
-extern int g_011f6ec8;
+extern int iAudioCacheSize; // src: XBOX_RETAIL_PDB 0x830328f0 (old: g_011f6ec8)
 extern int DAT_011f6ecc;
 extern int DAT_01202800;
 
@@ -805,12 +812,12 @@ void AudioCacheOwner::BSAudioManager_SetAudioCacheSizeInK(int aiNewSize)
     }
     if ((unsigned int)aiNewSize < 0x1000)
     {
-        int* piCacheSize = (&g_011f6ec8 != 0) ? &DAT_011f6ecc : (DAT_01202800 = 0, &DAT_01202800);
+        int* piCacheSize = (&iAudioCacheSize != 0) ? &DAT_011f6ecc : (DAT_01202800 = 0, &DAT_01202800);
         *piCacheSize = aiNewSize;
     }
     else
     {
-        Warning_005b5e40("AUDIO: Attempted to set audio cache size to %i. Cache size must be < 4MB", aiNewSize);
+        crt_Warning("AUDIO: Attempted to set audio cache size to %i. Cache size must be < 4MB", aiNewSize);
     }
 }
 
@@ -842,7 +849,7 @@ bool BSAudioManager::AddSlot(void* pData, bool bPrimary)
 extern "C" int __cdecl StandardizeDataPath(int apFileName, char* apStandardizedFileName, unsigned int aiOutSize);
 
 // AudioLoadTask.h lacks AudioLoadTask(int); retain its constructor and base method view.
-class BaseObj_b5112
+class QueuedFileEntry_View // src: XBOX_DEBUG_PDB 0x830b9420 (old: BaseObj_b5112)
 {
   public:
     virtual void vfn_0000();
@@ -858,26 +865,27 @@ class BaseObj_b5112
     unsigned int m_28;
     unsigned int m_2c;
 
-    BaseObj_b5112(int aValue);
-    ~BaseObj_b5112();
+    QueuedFileEntry_View(int aValue);
+    ~QueuedFileEntry_View();
     void SetupBuffer(char* apFileName);
     void SetMode(int aeArchiveTypeIndex);
 };
 
-class FUN_00ae6f50 : public BaseObj_b5112
+class AudioLoadTask_View : public QueuedFileEntry_View // src: EXE 0x010a3718 (old: FUN_00ae6f50)
 {
   public:
     virtual void vfn_0000();
     int m_30;
 
-    FUN_00ae6f50(int apSound);
+    AudioLoadTask_View(int apSound);
 };
 
 // @fnv 0x00ae6f50
+// src: XBOX_RETAIL_PDB 0x827faca8
 // pdb: AudioLoadTask::AudioLoadTask | BSAudioManager.obj | retail, call graph (shared callers), high
 // pdb params: apSound
 // pdb locals: pstandardFileName
-FUN_00ae6f50::FUN_00ae6f50(int apSound) : BaseObj_b5112(0)
+AudioLoadTask_View::AudioLoadTask_View(int apSound) : QueuedFileEntry_View(0)
 {
     m_30 = apSound;
     char buf[0x104];
@@ -898,13 +906,13 @@ struct AudioHelper7390
 {
     void __thiscall NiTPointerListBase_NiTPointerAllocator_unsigned_int_ShadowSceneLight_Remove();
 };
-AudioHelper7390* __stdcall BSAudioManager_QInstance_00ad9060(AudioLoadTask*);
+AudioHelper7390* __stdcall BSAudioManager_QInstance_2(AudioLoadTask*);
 // @fnv 0x00ae7390
 // pdb: AudioLoadTask::Cancel | BSAudioManager.obj | retail, upstream name already matches, high
 // pdb params: aePreviousState, apTaskOwner
 void __thiscall AudioLoadTask::Cancel(BS_TASK_STATE, void*)
 {
-    BSAudioManager_QInstance_00ad9060(this)->NiTPointerListBase_NiTPointerAllocator_unsigned_int_ShadowSceneLight_Remove();
+    BSAudioManager_QInstance_2(this)->NiTPointerListBase_NiTPointerAllocator_unsigned_int_ShadowSceneLight_Remove();
     unsigned int uiSoundFlags;
     Sound7390* pDeleteFirst;
     Sound7390* pSoundToDelete;
@@ -929,7 +937,7 @@ struct Ptr_6e5cc0
     Ptr_6e5cc0& operator=(const Ptr_6e5cc0& rhs);
 };
 
-struct Msg_ae7990
+struct BSSoundMessage_View2 // src: XBOX_RETAIL_PDB 0x827fab98 (old: Msg_ae7990)
 {
     int unk00;
     int unk04;
@@ -941,14 +949,14 @@ struct Msg_ae7990
         float f14[3];
         unsigned short s14[5];
     };
-    Msg_ae7990& CopyFrom(const Msg_ae7990& rhs);
+    BSSoundMessage_View2& CopyFrom(const BSSoundMessage_View2& rhs);
 };
 
 // @fnv 0x00ae7990
 // pdb: BSSoundMessage::operator= | BSAudioManager.obj | retail, call graph (shared callers), high
 // pdb params: __that
 // pdb locals: S2, S3
-Msg_ae7990& Msg_ae7990::CopyFrom(const Msg_ae7990& aOther)
+BSSoundMessage_View2& BSSoundMessage_View2::CopyFrom(const BSSoundMessage_View2& aOther)
 {
     int j;
     int e;
@@ -1096,7 +1104,7 @@ void __thiscall FUN_00ae8550_shell::SortValuesByComparison(int* values, int(__cd
     }
 }
 
-extern Setting g_011f6ee0;
+extern Setting iAudioHWThread; // src: XBOX_RETAIL_PDB 0x83032908 (old: g_011f6ee0)
 
 void __cdecl SetAudioThreadName(int hThread, const char* nPriority);
 
@@ -1115,7 +1123,7 @@ void BSAudioManager::StartAudioThread(void)
             int iHandleAfterInit = pUpdateThread->m_uiCreatedThreadId;
             dwAudioThreadID = iHandleAfterInit;
 
-            int* pSettingValue = &g_011f6ee0 ? &g_011f6ee0.uValue.i : &(DAT_01202800 = 0);
+            int* pSettingValue = &iAudioHWThread ? &iAudioHWThread.uValue.i : &(DAT_01202800 = 0);
             int iSetPriority = *pSettingValue;
             pUpdateThread->SetPriority(iSetPriority);
 
@@ -1131,26 +1139,26 @@ void BSAudioManager::StartAudioThread(void)
 typedef bool(__cdecl* ADD630ResolveFunc)(const char* pcName, char* pcPath, unsigned int* puiFlags,
                                          unsigned int* puiExtra);
 
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* BSAudio_pAudioInstance; // src: XBOX_RETAIL_PDB 0x8308db20 (confidence: medium) (old: DAT_011f6d98)
 
 // @fnv 0x00add630
-// src: COMMUNITY 0x00add630
+// src: XBOX_RETAIL_PDB 0x82801ab0 (was COMMUNITY)
 // pdb: BSAudioManager::Precache | BSAudioManager.obj | retail, object-file run extension, high
 // pdb params: apToCache, aiFlags
 // pdb locals: filename, pSettingsContext, isoundTypeFlags, pfncallback
-void BSAudioManager::Precache_00add630(unsigned int apToCache, unsigned int aiFlags)
+void BSAudioManager::BSAudioManager_Precache_2(unsigned int apToCache, unsigned int aiFlags)
 {
     unsigned int uiResolvedFlags3 = aiFlags;
-    BSAudio* pkAudio5 = DAT_011f6d98;
+    BSAudio* pkAudio5 = BSAudio_pAudioInstance;
     ADD630ResolveFunc pfnResolve4 = reinterpret_cast<ADD630ResolveFunc>(pkAudio5->pfnIDCallback);
     unsigned int _uiExtra = 0;
-    BSAudio* pkAudio2 = DAT_011f6d98;
+    BSAudio* pkAudio2 = BSAudio_pAudioInstance;
     bool bEnabled6 = pkAudio2->bAudioEnabled;
     char acPath4[260];
     if (!bEnabled6 || !pfnResolve4 || !pfnResolve4(reinterpret_cast<const char*>(apToCache), acPath4, &uiResolvedFlags3, &_uiExtra))
         return;
     aiFlags |= uiResolvedFlags3;
-    BSAudioManager_Precache_00add6f0(reinterpret_cast<unsigned int>(acPath4), aiFlags, _uiExtra);
+    BSAudioManager_Precache_3(reinterpret_cast<unsigned int>(acPath4), aiFlags, _uiExtra);
 }
 
 struct Sub
@@ -1188,7 +1196,7 @@ S* __thiscall S::AssignFrom(const S* apSource)
     return this;
 }
 
-extern Setting g_011f6e74;
+extern Setting fMasterVolumeMult; // src: XBOX_RETAIL_PDB 0x8303289c (old: g_011f6e74)
 
 
 // Scales a1 by fMasterVolume*fMasterSecondaryVolume and a setting value, then applies a further gain pair chosen by the flags in a2 and returns the result.
@@ -1200,7 +1208,7 @@ extern Setting g_011f6e74;
 float BSAudioManager::GetVolumeValue(float afBase, unsigned int auiFlags)
 {
     float f6 = afBase;
-    float* pSettingValue = &g_011f6e74 ? &g_011f6e74.uValue.f : &(*(float*)& DAT_01202800 = 0.0f);
+    float* pSettingValue = &fMasterVolumeMult ? &fMasterVolumeMult.uValue.f : &(*(float*)& DAT_01202800 = 0.0f);
     f6 = fMasterVolume * fMasterSecondaryVolume * *pSettingValue * f6;
     if (auiFlags & 0x800000)
     {
@@ -1229,9 +1237,9 @@ float BSAudioManager::GetVolumeValue(float afBase, unsigned int auiFlags)
     return f6;
 }
 
-extern "C" char DAT_011f6ebc;
-extern "C" char DAT_011f6ed4;
-extern "C" char DAT_011f6ec8;
+extern "C" char bEnableAudioCache_View; // src: XBOX_RETAIL_PDB 0x830328e4 (old: DAT_011f6ebc)
+extern "C" char iMaxSizeForCachedSound; // src: XBOX_RETAIL_PDB 0x830328fc (old: DAT_011f6ed4)
+extern "C" char iAudioCacheSize_View; // src: XBOX_RETAIL_PDB 0x830328f0 (old: DAT_011f6ec8)
 struct Sound
 {
     virtual ~Sound();
@@ -1292,7 +1300,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
         count = n;
     }
     {
-        unsigned char* p = &DAT_011f6ebc ? (unsigned char*)&DAT_011f6ebc + 4
+        unsigned char* p = &bEnableAudioCache_View ? (unsigned char*)&bEnableAudioCache_View + 4
                                          : (*(unsigned char*)& DAT_01202800 = 0, (unsigned char*)&DAT_01202800);
         if (!*p && count > 0)
         {
@@ -1316,7 +1324,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
         }
         else
         {
-            unsigned char* p = &DAT_011f6ebc ? (unsigned char*)&DAT_011f6ebc + 4
+            unsigned char* p = &bEnableAudioCache_View ? (unsigned char*)&bEnableAudioCache_View + 4
                                              : (*(unsigned char*)& DAT_01202800 = 0, (unsigned char*)&DAT_01202800);
             {
                 unsigned int n;
@@ -1326,7 +1334,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
                         unsigned int f;
                         if (!*p || !apToCache ||
                             (n = reinterpret_cast<Sound*>(apToCache)->size,
-                             pi = &DAT_011f6ed4 ? (unsigned int*)(&DAT_011f6ed4 + 4)
+                             pi = &iMaxSizeForCachedSound ? (unsigned int*)(&iMaxSizeForCachedSound + 4)
                                                 : (*(unsigned int*)& DAT_01202800 = 0, (unsigned int*)&DAT_01202800),
                              n > (*pi << 10)) ||
                             (f = reinterpret_cast<Sound*>(apToCache)->flags, f & 0x10000))
@@ -1350,7 +1358,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
         }
         v3 = v3 ? v3->next : 0;
     }
-    Sound* v15 = reinterpret_cast<Sound*>((*(BSAudio* volatile*)&DAT_011f6d98)->Create(0));
+    Sound* v15 = reinterpret_cast<Sound*>((*(BSAudio* volatile*)&BSAudio_pAudioInstance)->Create(0));
     {
         unsigned int f = reinterpret_cast<Sound*>(apToCache)->flags;
         {
@@ -1399,7 +1407,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
                 unsigned int g;
                 {
                     unsigned int n;
-                    while ((p = &DAT_011f6ec8 ? (unsigned int*)(&DAT_011f6ec8 + 4)
+                    while ((p = &iAudioCacheSize_View ? (unsigned int*)(&iAudioCacheSize_View + 4)
                                               : (*(unsigned int*)& DAT_01202800 = 0, (unsigned int*)&DAT_01202800),
                             iCurrentCachSize > (*p << 10)) &&
                            !(unsigned char)(int)(reinterpret_cast<LinkedSoundQueue*>(CachedSoundList)->count == 0))
@@ -1444,9 +1452,9 @@ struct LinkedSoundQueue
     int __thiscall FUN_00ae7f90();
     void __thiscall FUN_00ae8370();
 };
-struct FUN_00ae76b0_shell
+struct AudioMessageStack_View // src: XBOX_RETAIL_PDB 0x827fb998 (old: FUN_00ae76b0_shell)
 {
-    void __thiscall FUN_00ae75f0(int apMsg);
+    void __thiscall AudioMessageStack_Push(int apMsg);
     int __thiscall AudioMessageStack_Pop_00ae76b0();
 };
 struct AudioThreadData
@@ -1464,7 +1472,7 @@ struct AudioThreadData
     int unk38;
     int unk3C;
     int unk40;
-    FUN_00ae76b0_shell kQueue;
+    AudioMessageStack_View kQueue;
     int unk48;
     int unk4C;
     int unk50;
@@ -1491,7 +1499,7 @@ struct AudioThreadData
     int unkA4;
     int unkA8;
     CritSecA kLock;
-    bool __thiscall ProcessMessage_00adf080(int apMsg);
+    bool __thiscall BSAudioManager_ProcessMessage(int apMsg);
     void __thiscall BSAudioManager_FreeMessage(int apMsgToFree);
     void __thiscall BSAudioManager_ProcessMessages();
 };
@@ -1520,9 +1528,9 @@ void AudioThreadData::BSAudioManager_ProcessMessages()
     while (!(bool)(int)(pListU->iCount == 0) && (aPHead = pListU->pHead) != 0 && (kPTail = pListU->pTail) != 0)
     {
         item9 = pListU->FUN_00ae7f90();
-        if (ProcessMessage_00adf080(item9))
+        if (BSAudioManager_ProcessMessage(item9))
             return;
-        kQueue.FUN_00ae75f0(item9);
+        kQueue.AudioMessageStack_Push(item9);
     }
     if (!(bool)(int)(pListU->iCount == 0) && ((pHead2 = pListU->pHead) == 0 || (pTail2 = pListU->pTail) == 0))
         pListU->FUN_00ae8370();
@@ -1548,21 +1556,22 @@ struct Handle_ae5680
 
 typedef bool(__cdecl* Resolver_ae5680)(int, void*, unsigned int*, int*);
 
-struct AudioClass_ae5680
+struct BSAudioManager_View2 // src: XBOX_RETAIL_PDB 0x828009e8 (old: AudioClass_ae5680)
 {
     Handle_ae5680 __thiscall BSAudioManager_GetSoundHandleByFilename(const void* apFilename, unsigned int aiTypeFlags, int apSettingsContext);
-    Handle_ae5680* __thiscall ResolveAudioHandle(Handle_ae5680* pOut, int aiSoundId, unsigned int uiFlags);
+    Handle_ae5680* __thiscall BSAudioManager_GetSoundHandleByName(Handle_ae5680* pOut, int aiSoundId, unsigned int uiFlags);
 };
 
 // @fnv 0x00ae5680
+// src: XBOX_RETAIL_PDB 0x828009e8
 // pdb: BSAudioManager::GetSoundHandleByName | BSAudioManager.obj | retail, call graph, high
 // pdb params: apSoundName, aiTypeFlags
 // pdb locals: filename, pSettingsContext, returnHandle, isoundTypeFlags, pfncallback
-Handle_ae5680* AudioClass_ae5680::ResolveAudioHandle(Handle_ae5680* pOut, int aiSoundId, unsigned int uiFlags)
+Handle_ae5680* BSAudioManager_View2::BSAudioManager_GetSoundHandleByName(Handle_ae5680* pOut, int aiSoundId, unsigned int uiFlags)
 {
     int iState = 0;
     unsigned int uiOutFlags = 0;
-    BSAudio* pMgrJ = reinterpret_cast<BSAudio*>(DAT_011f6d98);
+    BSAudio* pMgrJ = reinterpret_cast<BSAudio*>(BSAudio_pAudioInstance);
     bool bReady_ = pMgrJ->bAudioEnabled;
     BSAudio* pMgr4;
     Resolver_ae5680 pfn3;
@@ -1576,7 +1585,7 @@ Handle_ae5680* AudioClass_ae5680::ResolveAudioHandle(Handle_ae5680* pOut, int ai
         iState |= 1;
         return pOut;
     }
-    pMgr4 = reinterpret_cast<BSAudio*>(DAT_011f6d98);
+    pMgr4 = reinterpret_cast<BSAudio*>(BSAudio_pAudioInstance);
     pfn3 = reinterpret_cast<Resolver_ae5680>(pMgr4->pfnNameCallback);
     aIExtra = 0;
     if (pfn3 == 0 || !pfn3(aiSoundId, path3, &uiOutFlags, &aIExtra))
@@ -1655,18 +1664,18 @@ FUN_00ae8650_cls* FUN_00ae8650_cls::InitializeFields()
 extern "C" int __cdecl atexit(void(__cdecl*)());
 void __cdecl FUN_00fdbfd0();
 extern int DAT_011f6ef0;
-struct FUN_00ad90e0_shell
+struct BSAudioManager_View33 // src: XBOX_RETAIL_PDB 0x82800c20 (old: FUN_00ad90e0_shell)
 {
-    FUN_00ad90e0_shell();
-    ~FUN_00ad90e0_shell();
+    BSAudioManager_View33();
+    ~BSAudioManager_View33();
 };
-// Returns a pointer to a static singleton instance of FUN_00ad90e0_shell.
+// Returns a pointer to a static singleton instance of BSAudioManager_View33.
 // @fnv 0x00ad9060
-// src: XBOX_PDB 0x00ad9060
+// src: XBOX_RETAIL_PDB 0x82801998 (was XBOX_PDB)
 // pdb: BSAudioManager::QInstance | BSAudioManager.obj | retail, call graph, high
-FUN_00ad90e0_shell* __cdecl BSAudioManager_QInstance_00ad9060()
+BSAudioManager_View33* __cdecl BSAudioManager_QInstance_2()
 {
-    static FUN_00ad90e0_shell sInstance;
+    static BSAudioManager_View33 sInstance;
     return &sInstance;
 }
 
@@ -1703,13 +1712,13 @@ struct AudioManagerUpdate
 // pdb: BSAudioManager::Process | BSAudioManager.obj | retail, upstream name already matches, high
 void AudioManagerUpdate::BSAudioManager_Process()
 {
-    BSAudio* p = DAT_011f6d98;
+    BSAudio* p = BSAudio_pAudioInstance;
     reinterpret_cast<AudioHelperA*>(&p->SynchTimer)->BSAudioSynchTimer_Update();
     bool locked = fnv_Import_TryEnterCriticalSection(&m_cs) != 0;
     if (locked)
     {
-        reinterpret_cast<AudioHelperB*>(BSAudioManager_QInstance_00ad9060())->BSAudioManager_ProcessMessages();
-        reinterpret_cast<AudioHelperB*>(BSAudioManager_QInstance_00ad9060())->BSAudioManager_ProcessSoundUpdates();
+        reinterpret_cast<AudioHelperB*>(BSAudioManager_QInstance_2())->BSAudioManager_ProcessMessages();
+        reinterpret_cast<AudioHelperB*>(BSAudioManager_QInstance_2())->BSAudioManager_ProcessSoundUpdates();
         LeaveCriticalSection(&m_cs);
     }
 }
@@ -1722,18 +1731,19 @@ struct S_00ae77d0_Sem
     long max;
 };
 // BSAudioManagerThread.h lacks an explicit default constructor; retain this constructor view.
-struct FUN_00ae77d0 : BSThread
+struct BSAudioManagerThread_View2 : BSThread // src: EXE 0x010a33d0 (old: FUN_00ae77d0)
 {
     S_00ae77d0_Sem sem0;
     S_00ae77d0_Sem sem1;
     char unk48;
-    FUN_00ae77d0();
+    BSAudioManagerThread_View2();
     virtual void v0();
 };
 // Initializes two binary semaphores with initial count 0 and max 1, and sets unk48 to 1.
 // @fnv 0x00ae77d0
+// src: XBOX_DEBUG_PDB 0x82fd8620
 // pdb: BSAudioManagerThread::BSAudioManagerThread | BSAudioManager.obj | debug, call graph, high
-FUN_00ae77d0::FUN_00ae77d0()
+BSAudioManagerThread_View2::BSAudioManagerThread_View2()
 {
     S_00ae77d0_Sem* a = &sem0;
     a->initial = 0;
@@ -1778,9 +1788,9 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*, long, lon
 
 // Sets waiting48, releases workSemaphore3c, increments its count, and calls FUN_00aa6590.
 // @fnv 0x00ae7ac0
-// src: COMMUNITY 0x00ae7ac0
+// src: XBOX_RETAIL_PDB 0x827fa8b8 (was COMMUNITY)
 // pdb: BSAudioManagerThread::Exited | BSAudioManager.obj | retail, object-file run extension, low
-void BSAudioManagerThread::ExitThread_00ae7ac0()
+void BSAudioManagerThread::Exited()
 {
     waiting48 = true;
     BSSemaphore_adf080* semaphore = &workSemaphore3c;
@@ -1793,7 +1803,7 @@ struct S00ae6f10_SubObj_00ae6f10
 {
     void __thiscall NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSTextureManager_RenderedTextureData_RemovePos(void* p);
 };
-struct S00ae6f10_FUN_00ae6f10_cls
+struct BSAudioManager_View52 // src: XBOX_DEBUG_PDB 0x82fd7a18 (old: S00ae6f10_FUN_00ae6f10_cls)
 {
     int unk00;
     int unk04;
@@ -1888,7 +1898,7 @@ struct S00ae6f10_FUN_00ae6f10_frame
 // src: XBOX_PDB 0x00ae6f10
 // pdb: BSAudioManager::RemoveLoadTask | BSAudioManager.obj | debug, call graph, medium
 // pdb params: pTask
-void S00ae6f10_FUN_00ae6f10_cls::NiTPointerListBase_NiTPointerAllocator_unsigned_int_ShadowSceneLight_Remove(int aValue)
+void BSAudioManager_View52::NiTPointerListBase_NiTPointerAllocator_unsigned_int_ShadowSceneLight_Remove(int aValue)
 {
     S00ae6f10_FUN_00ae6f10_frame frame;
     EnterCriticalSection(&m_10c);
@@ -1897,9 +1907,9 @@ void S00ae6f10_FUN_00ae6f10_cls::NiTPointerListBase_NiTPointerAllocator_unsigned
 }
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-extern int DAT_01202d98;
+extern int pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 
-// Waits on doneSemaphore30, then loops calling FUN_00addc00 on the update object when DAT_01202d98 is set, sleeping 1 ms each iteration.
+// Waits on doneSemaphore30, then loops calling FUN_00addc00 on the update object when pIOManager is set, sleeping 1 ms each iteration.
 // @fnv 0x00ae74b0
 // pdb: BSAudioManagerThread::ThreadProc | BSAudioManager.obj | retail, upstream name already matches, high
 unsigned int BSAudioManagerThread::ThreadProc()
@@ -1910,9 +1920,9 @@ unsigned int BSAudioManagerThread::ThreadProc()
     waiting48 = false;
     while (1)
     {
-        if (DAT_01202d98 != 0)
+        if (pIOManager != 0)
         {
-            reinterpret_cast<AudioManagerUpdate*>(BSAudioManager_QInstance_00ad9060())->BSAudioManager_Process();
+            reinterpret_cast<AudioManagerUpdate*>(BSAudioManager_QInstance_2())->BSAudioManager_Process();
         }
         Sleep(1);
     }
@@ -1924,7 +1934,7 @@ struct BSMapBase
 {
     bool __thiscall GetAt(unsigned long, ScrapHeapBuffer*&);
 };
-struct FUN_00adc8b0_shell
+struct BSAudioManager_View42 // src: XBOX_RETAIL_PDB 0x827fb6f8 (old: FUN_00adc8b0_shell)
 {
     float __thiscall BSAudioManager_GetVolume(unsigned long);
 };
@@ -1933,7 +1943,7 @@ struct FUN_00adc8b0_shell
 // pdb: BSAudioManager::GetVolume | BSAudioManager.obj | retail, upstream name already matches, high
 // pdb params: aiSoundID
 // pdb locals: si, fretValue
-float __thiscall FUN_00adc8b0_shell::BSAudioManager_GetVolume(unsigned long aiSoundID)
+float __thiscall BSAudioManager_View42::BSAudioManager_GetVolume(unsigned long aiSoundID)
 {
     float fVol;
     {

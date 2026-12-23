@@ -69,15 +69,15 @@ void ConcussionEffect::CheckApplyConcussion(Actor* apTarget)
         {
             if (!apTarget->GetActorValue(static_cast<ActorValue::Index>(0x48)))
             {
-                DAT_011dbe50 = true;
+                ConcussionEffect_bCheckingConcussions = true;
                 if (apTarget->IsPlayerRef() && !g_thePlayer->IsSleepingOrResting())
                 {
                     ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetConcussionModifier(),
-                                                            DAT_011cf834.Float()->f, 0);
+                                                            fGetHitPainMult.Float()->f, 0);
                     BSAudio::GetSingleton()->GetSoundHandleByEditorID(kConcussionFXCrippleHead, 0x101).Play(false);
                 }
                 apTarget->GetProcess()->StartIdleAnimation(apTarget, 0, static_cast<ANIM_IDLE_PLAY_TYPE>(2), true, false, true);
-                DAT_011dbe50 = false;
+                ConcussionEffect_bCheckingConcussions = false;
             }
         }
     }
@@ -93,17 +93,17 @@ ConcussionEffect::ConcussionEffect(MagicCaster* apCaster, MagicItem* apSpell, Ef
 }
 
 TESForm* __cdecl GetFormByID(unsigned int);
-extern unsigned char DAT_0118abb1;
-extern TESImageSpaceModifier* DAT_011c9704;
+extern unsigned char TESImageSpaceModifier_bAllowGetHit; // src: XBOX_RETAIL_PDB 0x83002c21 (old: DAT_0118abb1)
+extern TESImageSpaceModifier* TESImageSpaceModifier_pConcussion; // src: XBOX_RETAIL_PDB 0x830698d4 (old: DAT_011c9704)
 
 // @fnv 0x0080bfa0
 TESImageSpaceModifier* TESImageSpaceModifier::GetConcussionModifier()
 {
-    if (!DAT_0118abb1)
+    if (!TESImageSpaceModifier_bAllowGetHit)
         return 0;
-    if (!DAT_011c9704)
-        DAT_011c9704 = dynamic_cast<TESImageSpaceModifier*>(GetFormByID(0x164));
-    return DAT_011c9704;
+    if (!TESImageSpaceModifier_pConcussion)
+        TESImageSpaceModifier_pConcussion = dynamic_cast<TESImageSpaceModifier*>(GetFormByID(0x164));
+    return TESImageSpaceModifier_pConcussion;
 }
 
 struct FUN_0052d240_shell

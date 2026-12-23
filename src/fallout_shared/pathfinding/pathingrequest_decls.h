@@ -39,8 +39,8 @@ class PathingLocationLoadView
     virtual void LoadGame(BGSLoadFormBuffer*);
 };
 template <class T, unsigned int N> class BSSimpleArray;
-extern unsigned char DAT_0106d1d8;
-extern unsigned char DAT_0106d1e4;
+extern unsigned char PathingAvoidNodeArray_vftable_10; // src: EXE 0x0106d1d8 (old: DAT_0106d1d8)
+extern unsigned char PathingAvoidNodeArray_vftable; // src: EXE 0x0106d1e4 (old: DAT_0106d1e4)
 // PathingAvoidNodeArray as this unit's constructor (0x006e3850), destructor (0x006e38b0) and deleting destructor
 // (0x006e3880) build it: 24 raw bytes whose two vtable pointers the constructor stores by hand after FUN_006e3960;
 // the shared PathingAvoidNodeArray (a BSSimpleArrayRefCounted with virtuals) would install them itself.
@@ -52,7 +52,7 @@ class PathingAvoidNodeArrayStorage
     ~PathingAvoidNodeArrayStorage();
     PathingAvoidNodeArrayStorage* Destroy(unsigned int);
     void FUN_006e3960();
-    void FUN_006e39d0();
+    void BSSimpleArrayRefCounted_Destructor();
 
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
@@ -73,17 +73,17 @@ class PathingAvoidPointerView
 };
 
 int Warning(const char*, ...);
-class FUN_006e4080 : public PathingRequest
+class PathingRequestCover_View4 : public PathingRequest // src: EXE 0x0106d29c (old: FUN_006e4080)
 {
   public:
     char extra[60];
-    FUN_006e4080();
+    PathingRequestCover_View4();
 };
-class FUN_006e4a50 : public PathingRequest
+class PathingRequestCoveredMove_View4 : public PathingRequest // src: EXE 0x0106d2d4 (old: FUN_006e4a50)
 {
   public:
     char extra[92];
-    FUN_006e4a50();
+    PathingRequestCoveredMove_View4();
 };
 extern const float runtimeFloatSettingDefault65;
 extern const NiPoint3 pathingrequestZero;

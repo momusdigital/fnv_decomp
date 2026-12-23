@@ -14,13 +14,13 @@ struct NiStringMapStorage
     unsigned int m_unused;
     bool m_sState;
 };
-extern void* DAT_011f4a64;
-extern void* DAT_0126fa0c;
-extern void* DAT_011f6044;
+extern void* NiMaterialProperty_ms_spDefault; // src: XBOX_RETAIL_PDB 0x831060d0 (old: DAT_011f4a64)
+extern void* NiD3DShaderFactory_ms_pkD3DShaderFactory; // src: XBOX_RETAIL_PDB 0x8308d59c (old: DAT_0126fa0c)
+extern void* NiShaderFactory_ms_pkShaderFactory; // src: XBOX_RETAIL_PDB 0x831073d8 (old: DAT_011f6044)
 extern void* DAT_010f0bc0;
 extern void* DAT_010f0c20;
-extern void* DAT_010f0c80;
-extern void* DAT_010f0ca0;
+extern void* g_NiTStringPointerMap_vftable; // src: EXE 0x010f0c80 (old: DAT_010f0c80)
+extern void* NiTStringPointerMap_vftable_2; // src: EXE 0x010f0ca0 (old: DAT_010f0ca0)
 extern void(__stdcall* DAT_00fdf054)(void*);
 extern unsigned char kVtbl_NiD3DShaderFactory;
 extern MemoryManager g_memoryManager;

@@ -7,6 +7,6 @@
 // pdb params: arNavmeshPtr, apNavMesh
 bool NavMeshInfo::AcquireNavMesh(NavMeshPtr& out)
 {
-    ProcessWithScopedRef(out, pNavMesh);
+    NavMeshPtr_MakeNavMeshPtr_2(out, pNavMesh);
     return pNavMesh != 0;
 }

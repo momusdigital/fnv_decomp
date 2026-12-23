@@ -90,30 +90,30 @@ void __cdecl SPECIALBookMenu_Create35()
     SPECIALBookMenu_Create(0x23);
 }
 
-extern int* DAT_011daa38;
-// If DAT_011daa38 is set and its byte at offset 0x54 is nonzero, calls FUN_007c9dc0(1) and InvokeCallbacksForSlot on it.
+extern int* SPECIALBookMenu_pSPECIALBookMenu; // src: XBOX_RETAIL_PDB 0x83073474 (old: DAT_011daa38)
+// If SPECIALBookMenu_pSPECIALBookMenu is set and its byte at offset 0x54 is nonzero, calls FUN_007c9dc0(1) and InvokeCallbacksForSlot on it.
 // @fnv 0x007cabb0
 // src: GUESS 0x007cabb0 (confidence: medium)
 void Runtime_TurnPageForwardAndInvokeCallbacks()
 {
-    if (DAT_011daa38 && *(unsigned char*)((unsigned char*)DAT_011daa38 + 0x54))
+    if (SPECIALBookMenu_pSPECIALBookMenu && *(unsigned char*)((unsigned char*)SPECIALBookMenu_pSPECIALBookMenu + 0x54))
     {
-        ((BookMenu*)DAT_011daa38)->TurnPage(1);
-        ((BookMenu*)DAT_011daa38)->SPECIALBookMenu_RefreshPage();
+        ((BookMenu*)SPECIALBookMenu_pSPECIALBookMenu)->TurnPage(1);
+        ((BookMenu*)SPECIALBookMenu_pSPECIALBookMenu)->SPECIALBookMenu_RefreshPage();
     }
 }
 
 namespace fnv_007cabf0 {
-extern int* DAT_011daa38;
-// If DAT_011daa38 is set and its byte at offset 0x54 is nonzero, calls FUN_007c9dc0(0) and InvokeCallbacksForSlot on it.
+extern int* SPECIALBookMenu_pSPECIALBookMenu; // src: XBOX_RETAIL_PDB 0x83073474 (old: DAT_011daa38)
+// If SPECIALBookMenu_pSPECIALBookMenu is set and its byte at offset 0x54 is nonzero, calls FUN_007c9dc0(0) and InvokeCallbacksForSlot on it.
 // @fnv 0x007cabf0
 // src: GUESS 0x007cabf0 (confidence: medium)
 void Runtime_TurnPageBackwardAndInvokeCallbacks()
 {
-    if (DAT_011daa38 && *(unsigned char*)((char*)DAT_011daa38 + 0x54))
+    if (SPECIALBookMenu_pSPECIALBookMenu && *(unsigned char*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x54))
     {
-        ((BookMenu*)DAT_011daa38)->TurnPage(0);
-        ((BookMenu*)DAT_011daa38)->SPECIALBookMenu_RefreshPage();
+        ((BookMenu*)SPECIALBookMenu_pSPECIALBookMenu)->TurnPage(0);
+        ((BookMenu*)SPECIALBookMenu_pSPECIALBookMenu)->SPECIALBookMenu_RefreshPage();
     }
 }
 }  // namespace fnv_007cabf0
@@ -136,7 +136,7 @@ struct FUN_00570f40_Class
 {
     bool BGSSaveLoadGame_GetGlobalAllowChanges() const;
 };
-struct FUN_007d6bd0_Class : FUN_00570f40_Class
+struct BGSSaveLoadGame_View9 : FUN_00570f40_Class // src: XBOX_DEBUG_PDB 0x82531948 (old: FUN_007d6bd0_Class)
 {
     unsigned int m_uiInitializationFlags;
     bool BGSSaveLoadGame_SetGlobalAllowChanges(bool abValue);
@@ -147,7 +147,7 @@ struct FUN_007d6bd0_Class : FUN_00570f40_Class
 // pdb: BGSSaveLoadGame::SetGlobalAllowChanges | TES.obj | debug, upstream name already matches, high
 // pdb params: abValue
 // pdb locals: bret
-bool FUN_007d6bd0_Class::BGSSaveLoadGame_SetGlobalAllowChanges(bool abValue)
+bool BGSSaveLoadGame_View9::BGSSaveLoadGame_SetGlobalAllowChanges(bool abValue)
 {
     bool bret = BGSSaveLoadGame_GetGlobalAllowChanges();
     if (!abValue)
@@ -180,7 +180,7 @@ void BSSimpleArray<StartMenuVideoRes>::_InitialSetup(unsigned int uiRequestedSiz
     }
 }
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* StartMenu_pMe; // src: XBOX_RETAIL_PDB 0x830734e8 (old: DAT_011daac0)
 bool __cdecl InterfaceManager_Has360Controller();
 void __cdecl Controls_EnableRumble(char);
 void __cdecl StartMenu_ChooseBack();
@@ -349,32 +349,32 @@ struct FUN_007ca530_Params
     FUN_007ca530_CallbackBase* callback;
 };
 
-// Computes a state from DAT_011daa38 and calls one of the callback's virtual methods with a value from the matching offset.
+// Computes a state from SPECIALBookMenu_pSPECIALBookMenu and calls one of the callback's virtual methods with a value from the matching offset.
 // @fnv 0x007ca530
 // pdb: SPECIALBookMenu::RefreshTotalPointsText | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apTextItem
 // pdb locals: ipoints
 void DispatchStateCallback(FUN_007ca530_Params* params)
 {
-    int state = *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(DAT_011daa38) + 0x58) -
-                SPECIALBookMenu_GetTotalPointsUsed(reinterpret_cast<void*>(DAT_011daa38));
+    int state = *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(SPECIALBookMenu_pSPECIALBookMenu) + 0x58) -
+                SPECIALBookMenu_GetTotalPointsUsed(reinterpret_cast<void*>(SPECIALBookMenu_pSPECIALBookMenu));
 
     if (state > 1)
     {
         params->callback->FUN_000000fc(
-            0, reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(DAT_011daa38) + 0x1b0)->operator unsigned int());
+            0, reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(SPECIALBookMenu_pSPECIALBookMenu) + 0x1b0)->operator unsigned int());
     }
     else if (state == 1)
     {
         params->callback->FUN_000000f0(
             0, 0,
-            reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(DAT_011daa38) + 0x1b4)->operator unsigned int());
+            reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(SPECIALBookMenu_pSPECIALBookMenu) + 0x1b4)->operator unsigned int());
     }
     else if (state == 0)
     {
         params->callback->FUN_000000f0(
             0, 0,
-            reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(DAT_011daa38) + 0x1b8)->operator unsigned int());
+            reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(SPECIALBookMenu_pSPECIALBookMenu) + 0x1b8)->operator unsigned int());
     }
 }
 
@@ -541,7 +541,7 @@ void UpdateLodVisibility(FUN_007ca5f0_Argument* p)
     if (!p->field4 || !p->field8)
         return;
 
-    int difference = reinterpret_cast<GameGlobal*>(DAT_011daa38)->timestamp - SPECIALBookMenu_GetTotalPointsUsed(DAT_011daa38);
+    int difference = reinterpret_cast<GameGlobal*>(SPECIALBookMenu_pSPECIALBookMenu)->timestamp - SPECIALBookMenu_GetTotalPointsUsed(SPECIALBookMenu_pSPECIALBookMenu);
 
     if (difference == 0)
     {
@@ -558,7 +558,7 @@ void UpdateLodVisibility(FUN_007ca5f0_Argument* p)
     if (remainder > 0)
     {
         p->fieldC->SetAppCulled(false);
-        p->field4->v60(0, 0, reinterpret_cast<GameGlobal*>(DAT_011daa38)->gos[remainder].operator unsigned int());
+        p->field4->v60(0, 0, reinterpret_cast<GameGlobal*>(SPECIALBookMenu_pSPECIALBookMenu)->gos[remainder].operator unsigned int());
     }
     else
     {
@@ -566,7 +566,7 @@ void UpdateLodVisibility(FUN_007ca5f0_Argument* p)
     }
 
     p->field10->SetAppCulled(false);
-    p->field8->v60(0, 0, reinterpret_cast<GameGlobal*>(DAT_011daa38)->gos[quotient].operator unsigned int());
+    p->field8->v60(0, 0, reinterpret_cast<GameGlobal*>(SPECIALBookMenu_pSPECIALBookMenu)->gos[quotient].operator unsigned int());
 }
 }  // namespace fnv_007ca5f0
 
@@ -576,12 +576,12 @@ void __fastcall BSAudio_PauseWorldVoices(BSAudio*);
 int __fastcall SPECIALBookMenu_GetTotalPointsUsed(void* object);
 void __cdecl SPECIALBookMenu_Close();
 
-// If DAT_011daa38 is set and FUN_00794d80 returns its element 22, calls FUN_007c6120; otherwise plays the "UIActivateNothing" sound via BSAudio.
+// If SPECIALBookMenu_pSPECIALBookMenu is set and FUN_00794d80 returns its element 22, calls FUN_007c6120; otherwise plays the "UIActivateNothing" sound via BSAudio.
 // @fnv 0x007cac30
-// src: GUESS 0x007cac30 (confidence: high)
-void __cdecl BSAudio_CloseBookMenuOrPlayInactiveSound()
+// src: XBOX_RETAIL_PDB 0x82586cc0
+void __cdecl SPECIALBookMenu_CloseCallback()
 {
-    if (DAT_011daa38 && SPECIALBookMenu_GetTotalPointsUsed(DAT_011daa38) == DAT_011daa38[22])
+    if (SPECIALBookMenu_pSPECIALBookMenu && SPECIALBookMenu_GetTotalPointsUsed(SPECIALBookMenu_pSPECIALBookMenu) == SPECIALBookMenu_pSPECIALBookMenu[22])
     {
         SPECIALBookMenu_Close();
     }
@@ -615,8 +615,8 @@ int __cdecl SPECIALBookMenu_GetClassStatic()
     return (int)1060u;
 }
 
-extern char* DAT_011dea3c;
-extern int* DAT_011daa38;
+extern char* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern int* SPECIALBookMenu_pSPECIALBookMenu; // src: XBOX_RETAIL_PDB 0x83073474 (old: DAT_011daa38)
 
 struct FUN_007ca700_Virt
 {
@@ -630,47 +630,47 @@ struct FUN_007ca700_Virt
     virtual int v07(int value);
 };
 
-struct FUN_00450f90_Obj
+struct NiAVObject_View40 // src: XBOX_DEBUG_PDB 0x82529488 (old: FUN_00450f90_Obj)
 {
-    void FUN_00450f90();
+    void NiAVObject_SetAppCulled();
 };
 
-struct FUN_00559450_Owner
+struct BSStringT_View53 // src: XBOX_DEBUG_PDB 0x824a1420 (old: FUN_00559450_Owner)
 {
-    FUN_00450f90_Obj* Modelloader_GetReferencedThis(int flag);
+    NiAVObject_View40* Modelloader_GetReferencedThis(int flag);
 };
 
 bool __cdecl InterfaceManager_Has360Controller();
 
 // @fnv 0x007ca700
-// src: GUESS 0x007ca700 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82ab2840
 // pdb: SPECIALBookMenu::RefreshLeftAVButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
 // pdb locals: eav
-void __cdecl Object_UpdateFields_007ca700(void* pObject)
+void __cdecl SPECIALBookMenu_RefreshLeftAVButton(void* pObject)
 {
     int iValue = *(int*)((char*)pObject + 0x24);
-    if (((FUN_007ca700_Virt*)(DAT_011dea3c + 0xa4))->v07(iValue) > 1)
+    if (((FUN_007ca700_Virt*)(crt_pPlayer + 0xa4))->v07(iValue) > 1)
     {
-        ((FUN_00559450_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(0)->FUN_00450f90();
+        ((BSStringT_View53*)((char*)pObject + 8))->Modelloader_GetReferencedThis(0)->NiAVObject_SetAppCulled();
     }
     else
     {
-        ((FUN_00559450_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(1)->FUN_00450f90();
+        ((BSStringT_View53*)((char*)pObject + 8))->Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
     }
     if (InterfaceManager_Has360Controller())
     {
-        if (*(int*)((char*)DAT_011daa38 + 0x48) == 8)
+        if (*(int*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x48) == 8)
         {
-            if (iValue != *(int*)((char*)DAT_011daa38 + 0x4c) + 4)
+            if (iValue != *(int*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x4c) + 4)
             {
-                ((FUN_00559450_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(1)->FUN_00450f90();
+                ((BSStringT_View53*)((char*)pObject + 8))->Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
             }
         }
     }
 }
 
-struct FUN_007ca860_Obj
+struct BSStringT_View64 // src: XBOX_DEBUG_PDB 0x824a1420 (old: FUN_007ca860_Obj)
 {
     void* Modelloader_GetReferencedThis();
 };
@@ -745,19 +745,19 @@ struct FUN_007ca860_Arg
     int unk08;
     FUN_007ca860_Vt* unk0C;
 };
-extern int* DAT_011daa38;
+extern int* SPECIALBookMenu_pSPECIALBookMenu; // src: XBOX_RETAIL_PDB 0x83073474 (old: DAT_011daa38)
 
-// Calls vfunc60 on arg->unk0C with (0, 0, result of FUN_00559450 on DAT_011daa38 + 0x1c0).
+// Calls vfunc60 on arg->unk0C with (0, 0, result of FUN_00559450 on SPECIALBookMenu_pSPECIALBookMenu + 0x1c0).
 // @fnv 0x007ca860
 // pdb: SPECIALBookMenu::RefreshNextPageButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
 void __cdecl CallVfunc60WithGlobalOffset(FUN_007ca860_Arg* arg)
 {
     arg->unk0C->vfunc60(
-        0, 0, reinterpret_cast<FUN_007ca860_Obj*>(reinterpret_cast<char*>(DAT_011daa38) + 0x1c0)->Modelloader_GetReferencedThis());
+        0, 0, reinterpret_cast<BSStringT_View64*>(reinterpret_cast<char*>(SPECIALBookMenu_pSPECIALBookMenu) + 0x1c0)->Modelloader_GetReferencedThis());
 }
 
-struct FUN_00559450_Source
+struct BSStringT_View54 // src: XBOX_DEBUG_PDB 0x824a1420 (old: FUN_00559450_Source)
 {
     unsigned int __thiscall Modelloader_GetReferencedThis();
 };
@@ -768,19 +768,19 @@ struct FUN_007ca8e0_Params
     unsigned int m_unknown08;
     FUN_007ca530_CallbackBase* callback;
 };
-// Calls the callback with a value from one of two source objects on DAT_011daa38, chosen by comparing FUN_00794d80's result against the field at offset 0x58.
+// Calls the callback with a value from one of two source objects on SPECIALBookMenu_pSPECIALBookMenu, chosen by comparing FUN_00794d80's result against the field at offset 0x58.
 // @fnv 0x007ca8e0
 // pdb: SPECIALBookMenu::RefreshAllDoneButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
 void __cdecl DispatchSourceCallback(FUN_007ca8e0_Params* params)
 {
-    if (SPECIALBookMenu_GetTotalPointsUsed(DAT_011daa38) < *(int*)((char*)DAT_011daa38 + 0x58))
+    if (SPECIALBookMenu_GetTotalPointsUsed(SPECIALBookMenu_pSPECIALBookMenu) < *(int*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x58))
     {
-        params->callback->FUN_000000f0(0, 0, ((FUN_00559450_Source*)((char*)DAT_011daa38 + 0x1d0))->Modelloader_GetReferencedThis());
+        params->callback->FUN_000000f0(0, 0, ((BSStringT_View54*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x1d0))->Modelloader_GetReferencedThis());
     }
     else
     {
-        params->callback->FUN_000000f0(0, 0, ((FUN_00559450_Source*)((char*)DAT_011daa38 + 0x1cc))->Modelloader_GetReferencedThis());
+        params->callback->FUN_000000f0(0, 0, ((BSStringT_View54*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x1cc))->Modelloader_GetReferencedThis());
     }
 }
 
@@ -860,15 +860,15 @@ StartMenu::StartMenu() : unk1b8(0)
     BSAudio_PauseWorldVoices(BSAudio::GetSingleton());
 }
 
-// If DAT_011daac0 exists, sets its next tile to (0x1009, FUN_004b71d0()), calls FUN_007d30b0 with that value, and calls HandleBackAction when flag 0x1000 is set.
+// If StartMenu_pMe exists, sets its next tile to (0x1009, FUN_004b71d0()), calls FUN_007d30b0 with that value, and calls HandleBackAction when flag 0x1000 is set.
 // @fnv 0x007d6c30
 void __cdecl UpdateStartMenuTile()
 {
-    if (DAT_011daac0)
+    if (StartMenu_pMe)
     {
-        ((Tile*)DAT_011daac0->FUN_00726070())->Set(0x1009, InterfaceManager_Has360Controller());
+        ((Tile*)StartMenu_pMe->FUN_00726070())->Set(0x1009, InterfaceManager_Has360Controller());
         Controls_EnableRumble(InterfaceManager_Has360Controller());
-        if (DAT_011daac0->IsFlagSet(0x1000))
+        if (StartMenu_pMe->IsFlagSet(0x1000))
             StartMenu_ChooseBack();
     }
 }
@@ -920,15 +920,15 @@ class B7CE970Object
 
 // Deletes the object passed in pkObject.
 // @fnv 0x007ce970
-// src: GUESS 0x007ce970 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82ab7088
 // pdb: StartMenu::DeleteOption | StartMenu.obj | debug, object-file gap fill, medium
 // pdb params: apTile, apOption
-void Runtime_ReleaseStorage_007ce970(void* pvContext, B7CE970Object* pkObject)
+void StartMenu_DeleteOption(void* pvContext, B7CE970Object* pkObject)
 {
     delete pkObject;
 }
 
-class C7D8EE0List
+class ListBox_View32 // src: XBOX_RETAIL_PDB 0x8258d910 (old: C7D8EE0List)
 {
   public:
     virtual void vfunc00();
@@ -945,7 +945,7 @@ class C7D8EE0List
 // Selects the last entry by calling SetSelection with GetCount(0) minus one.
 // @fnv 0x007d8ee0
 // pdb: ListBox<BGSSaveLoadFileEntry *>::GetLastItem | StartMenu.obj | debug, call graph, medium
-void C7D8EE0List::SelectLast()
+void ListBox_View32::SelectLast()
 {
     SetSelection(GetCount(0) - 1);
 }
@@ -963,7 +963,7 @@ void BSSimpleArray<StartMenuVideoRes>::InitializeItems(StartMenuVideoRes* record
     }
 }
 
-struct FUN_00501c10_Class
+struct BSStringT_View48 // src: XBOX_DEBUG_PDB 0x82659228 (old: FUN_00501c10_Class)
 {
     void CallAndReturnSelf(int arString);
 };
@@ -983,10 +983,10 @@ struct FUN_007df120_Class
 // src: XBOX_PDB 0x007df120
 void FUN_007df120_Class::Tile_SetName(int aiValue)
 {
-    ((FUN_00501c10_Class*)((char*)this + 0x20))->CallAndReturnSelf(aiValue);
+    ((BSStringT_View48*)((char*)this + 0x20))->CallAndReturnSelf(aiValue);
 }
 
-struct FUN_00a712f0
+struct NiCamera_View // src: XBOX_DEBUG_PDB 0x829bfb10 (old: FUN_00a712f0)
 {
     unsigned int unk000;
     unsigned int unk004;
@@ -1059,11 +1059,11 @@ struct FUN_00a712f0
     unsigned int unk110;
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
-    FUN_00a712f0();
-    void FUN_00712e60(const NiColorA&);
+    NiCamera_View();
+    void NiCamera_SetViewPort(const NiColorA&);
     void NiCamera_SetMaxFarNearRatio(float);
-    void FUN_00a6faf0(const NiFrustum&);
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void NiCamera_SetViewFrustum(const NiFrustum&);
+    void NiAVObject_SetTranslate_3(float, float, float);
     void NiAVObject_Update(NiUpdateData&);
     void SetLookAt(const NiPoint3&, const NiPoint3&);
     void NiCamera_SetMinNearPlaneDist(float);
@@ -1143,14 +1143,14 @@ struct SettingFloat
 {
     float* Float();
 };
-extern SettingFloat DAT_01203144;
-extern SettingFloat DAT_01203150;
+extern SettingFloat BSSceneGraph_fNearDistance; // src: XBOX_RETAIL_PDB 0x83034528 (old: DAT_01203144)
+extern SettingFloat BSSceneGraph_fDefaultFOV; // src: XBOX_RETAIL_PDB 0x83034534 (old: DAT_01203150)
 extern bool DAT_011f9426;
 extern int DAT_011f9434;
 extern NiColorA DAT_011ad840;
 int Renderer_GetScreenHeight();
 int Renderer_GetScreenWidth();
-float tan_0057dd70(float);
+float crt_tan(float);
 
 // Allocates a camera object, configures its viewport, frustum, aspect ratio, transform and name, and returns it.
 // @fnv 0x007c99c0
@@ -1161,26 +1161,26 @@ void* BookMenu::SPECIALBookMenu_InitCamera()
 {
     // Local identifiers and declaration order preserve the MSVC9 /Od stack layout.
     float frustum;                              // Viewport aspect ratio.
-    FUN_00a712f0* distance = new FUN_00a712f0;  // Newly allocated camera.
+    NiCamera_View* distance = new NiCamera_View;  // Newly allocated camera.
     NiColorA viewport(0.0f, 1.0f, 1.0f, 0.0f);
     if (DAT_011f9426)
         viewport = DAT_011ad840;
-    distance->FUN_00712e60(viewport);
+    distance->NiCamera_SetViewPort(viewport);
     NiFrustum angle;
     angle.Init(false);  // Perspective frustum.
     angle.farPlane = Main_GetWorldSceneGraph()->GetScale();
-    angle.nearPlane = *DAT_01203144.Float();
+    angle.nearPlane = *BSSceneGraph_fNearDistance.Float();
     distance->NiCamera_SetMaxFarNearRatio(angle.farPlane / angle.nearPlane);
     frustum = float(DAT_011f9426 ? DAT_011f9434 : Renderer_GetScreenHeight()) / Renderer_GetScreenWidth();
     float camera = 0.75f;  // Frustum scale.
-    float update = *DAT_01203150.Float() * 0.01745329238474369 * 0.15000000596046448;
-    angle.left = -tan_0057dd70(update) * camera;
-    angle.right = tan_0057dd70(update) * camera;
-    angle.bottom = -tan_0057dd70(update) * frustum * camera;
-    angle.top = tan_0057dd70(update) * frustum * camera;
+    float update = *BSSceneGraph_fDefaultFOV.Float() * 0.01745329238474369 * 0.15000000596046448;
+    angle.left = -crt_tan(update) * camera;
+    angle.right = crt_tan(update) * camera;
+    angle.bottom = -crt_tan(update) * frustum * camera;
+    angle.top = crt_tan(update) * frustum * camera;
     angle.ortho = false;
-    distance->FUN_00a6faf0(angle);
-    distance->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, 1.0f);
+    distance->NiCamera_SetViewFrustum(angle);
+    distance->NiAVObject_SetTranslate_3(0.0f, 0.0f, 1.0f);
     NiUpdateData aspect(0.0f, false, false);  // Initial scene update.
     distance->NiAVObject_Update(aspect);
     distance->SetLookAt(NiPoint3(0.0f, 0.0f, 0.0f), NiPoint3(0.0f, 1.0f, 0.0f));
@@ -1252,7 +1252,7 @@ class CA4D0Player
 };
 extern CA4D0Player* g_pkCA4D0Player;
 
-class CA4D0Title
+class BSStringT_View36 // src: XBOX_DEBUG_PDB 0x824a1420 (old: CA4D0Title)
 {
   public:
     const char* GetText();
@@ -1358,7 +1358,7 @@ class CA4D0RankData
     int unk174;
     int unk178;
     int unk17C;
-    CA4D0Title m_akTitles[8];
+    BSStringT_View36 m_akTitles[8];
 };
 extern CA4D0RankData* g_pkCA4D0RankData;
 
@@ -1462,7 +1462,7 @@ struct CsVObj
 };
 struct CsTarget
 {
-    void FUN_00450f90();
+    void NiAVObject_SetAppCulled();
 };
 struct CsSub
 {
@@ -1481,31 +1481,31 @@ struct CsParam
     int unk20;
     int unk24;
 };
-extern char* DAT_011dea3c;
+extern char* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
 // @fnv 0x007ca7a0
-// src: GUESS 0x007ca7a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82ab2920
 // pdb: SPECIALBookMenu::RefreshRightAVButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
 // pdb locals: eav
-void __cdecl Object_UpdateFields_007ca7a0(CsParam* param_1)
+void __cdecl SPECIALBookMenu_RefreshRightAVButton(CsParam* param_1)
 {
     int iValue = param_1->unk24;
-    if (((CsVObj*)(DAT_011dea3c + 0xa4))->vf07(iValue) < 10 &&
-        (DAT_011daa38 == 0 || SPECIALBookMenu_GetTotalPointsUsed(DAT_011daa38) < *(int*)((char*)DAT_011daa38 + 0x58)))
+    if (((CsVObj*)(crt_pPlayer + 0xa4))->vf07(iValue) < 10 &&
+        (SPECIALBookMenu_pSPECIALBookMenu == 0 || SPECIALBookMenu_GetTotalPointsUsed(SPECIALBookMenu_pSPECIALBookMenu) < *(int*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x58)))
     {
-        param_1->sub08.Modelloader_GetReferencedThis(0)->FUN_00450f90();
+        param_1->sub08.Modelloader_GetReferencedThis(0)->NiAVObject_SetAppCulled();
     }
     else
     {
-        param_1->sub08.Modelloader_GetReferencedThis(1)->FUN_00450f90();
+        param_1->sub08.Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
     }
 
-    if (InterfaceManager_Has360Controller() && *(int*)((char*)DAT_011daa38 + 0x48) == 8)
+    if (InterfaceManager_Has360Controller() && *(int*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x48) == 8)
     {
-        if (iValue != *(int*)((char*)DAT_011daa38 + 0x4c) + 4)
+        if (iValue != *(int*)((char*)SPECIALBookMenu_pSPECIALBookMenu + 0x4c) + 4)
         {
-            param_1->sub08.Modelloader_GetReferencedThis(1)->FUN_00450f90();
+            param_1->sub08.Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
         }
     }
 }
@@ -1718,10 +1718,10 @@ class Event7CA
 
 // Calls Apply on the event's target with first and second set to 0 and the owner's handle object.
 // @fnv 0x007ca8a0
-// src: GUESS 0x007ca8a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82ab2a90 (confidence: medium)
 // pdb: SPECIALBookMenu::RefreshPreviousPageButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
-void __cdecl Object_ProcessState_007ca8a0(Event7CA* pkEvent)
+void __cdecl SPECIALBookMenu_RefreshPreviousPageButton(Event7CA* pkEvent)
 {
     pkEvent->m_pkTarget->Apply(0, 0, g_pkOwner7CA->m_kHandle.Get());
 }
@@ -1730,52 +1730,52 @@ class Mgr
 {
   public:
     int Modelloader_GetReferencedThis();
-    void FUN_004037f0(int apString);
+    void BSStringT_Set(int apString);
     void BSStringT_MakeUpper();
-    int FUN_00403df0(int v);
-    int FUN_00403df0();
+    int Setting_String_2(int v);
+    int Setting_String_2();
     char* FUN_004c69f0();
     void FUN_007cb2e0(void* const& pp);
 };
-extern Mgr DAT_011d1e84;
-extern Mgr DAT_011d1f50;
-extern Mgr DAT_011d1fe0;
-extern Mgr DAT_011d216c;
-extern Mgr DAT_011d219c;
-extern Mgr DAT_011d2580;
-extern Mgr DAT_011d2730;
-extern Mgr DAT_011d29f4;
-extern Mgr DAT_011d34f8;
-extern Mgr DAT_011d3564;
+extern Mgr sExitGame; // src: XBOX_RETAIL_PDB 0x8301bea0 (old: DAT_011d1e84)
+extern Mgr sControls; // src: XBOX_RETAIL_PDB 0x8301bc3c (old: DAT_011d1f50)
+extern Mgr sSettings; // src: XBOX_RETAIL_PDB 0x8301bbf4 (old: DAT_011d1fe0)
+extern Mgr sNew; // src: XBOX_RETAIL_PDB 0x8301bbe8 (old: DAT_011d216c)
+extern Mgr sAudio; // src: XBOX_RETAIL_PDB 0x8301bc30 (old: DAT_011d219c)
+extern Mgr sHelp; // src: XBOX_RETAIL_PDB 0x8301bf24 (old: DAT_011d2580)
+extern Mgr sMainMenu; // src: XBOX_RETAIL_PDB 0x8301be94 (old: DAT_011d2730)
+extern Mgr sCancel; // src: XBOX_RETAIL_PDB 0x83019fbc (old: DAT_011d29f4)
+extern Mgr sYes_View; // src: XBOX_RETAIL_PDB 0x83019fa4 (old: DAT_011d34f8)
+extern Mgr sContinue; // src: XBOX_RETAIL_PDB 0x8301a118 (old: DAT_011d3564)
 extern Mgr DAT_011d3684;
-extern Mgr DAT_011d375c;
-extern Mgr DAT_011d3828;
-extern Mgr DAT_011d3b8c;
-extern Mgr DAT_011d3d90;
-extern Mgr DAT_011d42e8;
-extern Mgr DAT_011d433c;
-extern Mgr DAT_011d4354;
-extern Mgr DAT_011d4630;
-extern Mgr DAT_011d46b4;
-extern Mgr DAT_011d4888;
+extern Mgr sDisplay; // src: XBOX_RETAIL_PDB 0x8301bc24 (old: DAT_011d375c)
+extern Mgr sActnMapping; // src: XBOX_RETAIL_PDB 0x8301bf3c (old: DAT_011d3828)
+extern Mgr sSave; // src: XBOX_RETAIL_PDB 0x8301bbd0 (old: DAT_011d3b8c)
+extern Mgr sGameplay; // src: XBOX_RETAIL_PDB 0x8301bc18 (old: DAT_011d3d90)
+extern Mgr sQuit; // src: XBOX_RETAIL_PDB 0x8301bc0c (old: DAT_011d42e8)
+extern Mgr sDownloads; // src: XBOX_RETAIL_PDB 0x8301bc60 (old: DAT_011d433c)
+extern Mgr sGreen; // src: XBOX_RETAIL_PDB 0x8301af04 (old: DAT_011d4354)
+extern Mgr sBlue; // src: XBOX_RETAIL_PDB 0x8301af10 (old: DAT_011d4630)
+extern Mgr sCrew; // src: XBOX_RETAIL_PDB 0x8301bc00 (old: DAT_011d46b4)
+extern Mgr sLoad; // src: XBOX_RETAIL_PDB 0x8301bbdc (old: DAT_011d4888)
 extern Mgr DAT_011daad0;
-extern Mgr DAT_011dab88;
+extern Mgr StartMenu_pOptionsA_View; // src: XBOX_RETAIL_PDB 0x830255dc (old: DAT_011dab88)
 extern Mgr DAT_011dabcc;
 class Holder
 {
   public:
     void* m_00;
 };
-class FUN_007ce620
+class StartMenu_Option_View // src: XBOX_DEBUG_PDB 0x82ab6c38 (old: FUN_007ce620)
 {
   public:
     void* type;
     char* name;
     char* description;
     int flags;
-    FUN_007ce620(char*, char*, int);
+    StartMenu_Option_View(char*, char*, int);
 };
-class FUN_007d6350
+class StartMenu_UserOption_View // src: EXE 0x0107704c (old: FUN_007d6350)
 {
   public:
     void* type;
@@ -1790,7 +1790,7 @@ class FUN_007d6350
     int step;
     int extra;
     int state;
-    FUN_007d6350(char*, char*, int, ...);
+    StartMenu_UserOption_View(char*, char*, int, ...);
 };
 void __cdecl StartMenu_DestroyMenuElements();
 void* __cdecl FormHeap_Allocate(int size);
@@ -1817,20 +1817,20 @@ extern char DAT_007d3470[];
 extern char DAT_007d35c0[];
 extern char DAT_007d3620[];
 
-extern Mgr DAT_011d4fc0;
-extern Mgr DAT_011d466c;
-extern Mgr DAT_011d4ed0;
-extern Mgr DAT_011d366c;
-extern Mgr DAT_011dab50;
+extern Mgr sKillCamModeCinematic; // src: XBOX_RETAIL_PDB 0x8301bd08 (old: DAT_011d4fc0)
+extern Mgr sKillCamModePlayer; // src: XBOX_RETAIL_PDB 0x8301bcfc (old: DAT_011d466c)
+extern Mgr sKillCamModeNone; // src: XBOX_RETAIL_PDB 0x8301bcf0 (old: DAT_011d4ed0)
+extern Mgr sKillCamMode; // src: XBOX_RETAIL_PDB 0x8301bd14 (old: DAT_011d366c)
+extern Mgr StartMenu_pUserOptionsA_View; // src: XBOX_RETAIL_PDB 0x830255ec (old: DAT_011dab50)
 extern Mgr DAT_011d4dec;
-extern Mgr DAT_011d258c;
-extern Mgr DAT_011d1d78;
-extern Mgr DAT_011c39a8;
-extern Mgr DAT_011c3a94;
-extern Mgr DAT_011d2fc4;
-extern Mgr DAT_011c3a70;
-extern Mgr DAT_011c39e8;
-extern Mgr DAT_011d1e30;
+extern Mgr sOff; // src: XBOX_RETAIL_PDB 0x8301a07c (old: DAT_011d258c)
+extern Mgr sHardcore; // src: XBOX_RETAIL_PDB 0x8301bd20 (old: DAT_011d1d78)
+extern Mgr sLockLevelNameVeryHard; // src: XBOX_RETAIL_PDB 0x82ff9034 (old: DAT_011c39a8)
+extern Mgr sLockLevelNameHard; // src: XBOX_RETAIL_PDB 0x82ff9028 (old: DAT_011c3a94)
+extern Mgr sNormal; // src: XBOX_RETAIL_PDB 0x8301bf84 (old: DAT_011d2fc4)
+extern Mgr sLockLevelNameEasy; // src: XBOX_RETAIL_PDB 0x82ff9010 (old: DAT_011c3a70)
+extern Mgr sLockLevelNameVeryEasy; // src: XBOX_RETAIL_PDB 0x82ff9004 (old: DAT_011c39e8)
+extern Mgr sDifficulty; // src: XBOX_RETAIL_PDB 0x8301bd2c (old: DAT_011d1e30)
 extern char DAT_007d1260[];
 extern char DAT_007d13a0[];
 extern char DAT_007d11d0[];
@@ -1865,42 +1865,42 @@ extern char DAT_007d2e50[];
 extern char DAT_007d2eb0[];
 extern char DAT_007d2fc0[];
 extern char DAT_007d30e0[];
-extern Mgr DAT_011d1dc0;
-extern Mgr DAT_011d2124;
-extern Mgr DAT_011d21f0;
-extern Mgr DAT_011d22bc;
-extern Mgr DAT_011d23c4;
-extern Mgr DAT_011d2430;
-extern Mgr DAT_011d2484;
-extern Mgr DAT_011d24e4;
-extern Mgr DAT_011d2520;
-extern Mgr DAT_011d25c8;
-extern Mgr DAT_011d2610;
-extern Mgr DAT_011d28f8;
-extern Mgr DAT_011d2940;
-extern Mgr DAT_011d2afc;
-extern Mgr DAT_011d2bec;
-extern Mgr DAT_011d2cdc;
-extern Mgr DAT_011d2e5c;
-extern Mgr DAT_011d2e8c;
-extern Mgr DAT_011d2f34;
-extern Mgr DAT_011d3054;
-extern Mgr DAT_011d31b0;
-extern Mgr DAT_011d34d4;
-extern Mgr DAT_011d3750;
-extern Mgr DAT_011d399c;
-extern Mgr DAT_011d3a50;
-extern Mgr DAT_011d3b98;
-extern Mgr DAT_011d3bec;
-extern Mgr DAT_011d3c28;
-extern Mgr DAT_011d3ef8;
-extern Mgr DAT_011d4270;
-extern Mgr DAT_011d4648;
-extern Mgr DAT_011d49fc;
-extern Mgr DAT_011d4a20;
-extern Mgr DAT_011d4abc;
-extern Mgr DAT_011d4e40;
-extern Mgr DAT_011d5074;
+extern Mgr sRadioVolume; // src: XBOX_RETAIL_PDB 0x8301be88 (old: DAT_011d1dc0)
+extern Mgr sWhite; // src: XBOX_RETAIL_PDB 0x8301bfc0 (old: DAT_011d2124)
+extern Mgr sTextureSize; // src: XBOX_RETAIL_PDB 0x8301bdb0 (old: DAT_011d21f0)
+extern Mgr sItemFade; // src: XBOX_RETAIL_PDB 0x8301bdd4 (old: DAT_011d22bc)
+extern Mgr sPipboyColor; // src: XBOX_RETAIL_PDB 0x8301bda4 (old: DAT_011d23c4)
+extern Mgr sSmall; // src: XBOX_RETAIL_PDB 0x8301a01c (old: DAT_011d2430)
+extern Mgr sSpecularityFade; // src: XBOX_RETAIL_PDB 0x8301c008 (old: DAT_011d2484)
+extern Mgr sVoiceVolume; // src: XBOX_RETAIL_PDB 0x8301be70 (old: DAT_011d24e4)
+extern Mgr g_sBrightness; // src: XBOX_RETAIL_PDB 0x8301be04 (old: DAT_011d2520)
+extern Mgr sMouseSens; // src: XBOX_RETAIL_PDB 0x8301be10 (old: DAT_011d25c8)
+extern Mgr sShadowFade; // src: XBOX_RETAIL_PDB 0x8301bff0 (old: DAT_011d2610)
+extern Mgr sCrosshair; // src: XBOX_RETAIL_PDB 0x8301bd38 (old: DAT_011d28f8)
+extern Mgr sHUDColor; // src: XBOX_RETAIL_PDB 0x8301bd8c (old: DAT_011d2940)
+extern Mgr sTreeLODFade; // src: XBOX_RETAIL_PDB 0x8301c020 (old: DAT_011d2afc)
+extern Mgr sObjectLODFade; // src: XBOX_RETAIL_PDB 0x8301c014 (old: DAT_011d2bec)
+extern Mgr sMedium; // src: XBOX_RETAIL_PDB 0x8301a028 (old: DAT_011d2cdc)
+extern Mgr sDialogSubtitles; // src: XBOX_RETAIL_PDB 0x8301bd68 (old: DAT_011d2e5c)
+extern Mgr sMasterVolume; // src: XBOX_RETAIL_PDB 0x8301be4c (old: DAT_011d2e8c)
+extern Mgr sHUDOpacity; // src: XBOX_RETAIL_PDB 0x8301bd98 (old: DAT_011d2f34)
+extern Mgr sMusicVolume; // src: XBOX_RETAIL_PDB 0x8301be58 (old: DAT_011d3054)
+extern Mgr sObjectFade; // src: XBOX_RETAIL_PDB 0x8301bde0 (old: DAT_011d31b0)
+extern Mgr sLightFade; // src: XBOX_RETAIL_PDB 0x8301bffc (old: DAT_011d34d4)
+extern Mgr sRumble; // src: XBOX_RETAIL_PDB 0x8301be40 (old: DAT_011d3750)
+extern Mgr sEffectsVolume; // src: XBOX_RETAIL_PDB 0x8301be7c (old: DAT_011d399c)
+extern Mgr sSaveOnTravel; // src: XBOX_RETAIL_PDB 0x8301bd5c (old: DAT_011d3a50)
+extern Mgr sGrassFade; // src: XBOX_RETAIL_PDB 0x8301bfe4 (old: DAT_011d3b98)
+extern Mgr sSaveOnWait; // src: XBOX_RETAIL_PDB 0x8301bd50 (old: DAT_011d3bec)
+extern Mgr sGeneralSubtitles; // src: XBOX_RETAIL_PDB 0x8301bd74 (old: DAT_011d3c28)
+extern Mgr sTrueIronSights; // src: XBOX_RETAIL_PDB 0x8301c038 (old: DAT_011d3ef8)
+extern Mgr sLarge; // src: XBOX_RETAIL_PDB 0x8301a034 (old: DAT_011d4270)
+extern Mgr sCameraPitch; // src: XBOX_RETAIL_PDB 0x8301be34 (old: DAT_011d4648)
+extern Mgr sDisableXBoxController; // src: XBOX_RETAIL_PDB 0x8301c4e8 (old: DAT_011d49fc)
+extern Mgr sSaveOnRest; // src: XBOX_RETAIL_PDB 0x8301bd44 (old: DAT_011d4a20)
+extern Mgr sFootstepsVolume; // src: XBOX_RETAIL_PDB 0x8301be64 (old: DAT_011d4abc)
+extern Mgr sActorFade; // src: XBOX_RETAIL_PDB 0x8301bdc8 (old: DAT_011d4e40)
+extern Mgr sAmber; // src: XBOX_RETAIL_PDB 0x8301bfb4 (old: DAT_011d5074)
 // @fnv 0x007cc6e0
 // src: COMMUNITY 0x007cc6e0
 // pdb: StartMenu::CreateMenuElements | StartMenu.obj | retail, upstream name already matches, high
@@ -1908,93 +1908,93 @@ void __cdecl StartMenu_CreateMenuElements()
 {
     if (!DAT_011dabcc.Modelloader_GetReferencedThis())
     {
-        DAT_011dabcc.FUN_004037f0(DAT_011d4630.FUN_00403df0(0));
+        DAT_011dabcc.BSStringT_Set(sBlue.Setting_String_2(0));
         DAT_011dabcc.BSStringT_MakeUpper();
-        DAT_011daad0.FUN_004037f0(DAT_011d4354.FUN_00403df0(0));
+        DAT_011daad0.BSStringT_Set(sGreen.Setting_String_2(0));
         DAT_011daad0.BSStringT_MakeUpper();
     }
     StartMenu_DestroyMenuElements();
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3564.FUN_004c69f0(), DAT_007d0440, 3));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d216c.FUN_004c69f0(), DAT_007d0490, 1));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3b8c.FUN_004c69f0(), DAT_007d06c0, 2));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d4888.FUN_004c69f0(), DAT_007d0680, 3));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d1fe0.FUN_004c69f0(), DAT_007d0700, 3));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d2580.FUN_004c69f0(), DAT_007d0770, 2));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d46b4.FUN_004c69f0(), DAT_007d04d0, 1));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d433c.FUN_004c69f0(), DAT_007d0550, 1));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d42e8.FUN_004c69f0(), DAT_007d0a10, 3));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3d90.FUN_004c69f0(), DAT_007d0d40, 4));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d375c.FUN_004c69f0(), DAT_007d0d70, 4));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d219c.FUN_004c69f0(), DAT_007d0dc0, 4));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d1f50.FUN_004c69f0(), DAT_007d0df0, 4));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d32b0, 128));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d3190, 256));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d3470, 512));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d35c0, 1024));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d3620, 2048));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3684.FUN_004c69f0(), DAT_007d0e40, 3968));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d2730.FUN_004c69f0(), DAT_007d0a70, 8192));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d1e84.FUN_004c69f0(), DAT_007d0bf0, 12288));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d29f4.FUN_004c69f0(), DAT_007d0e40, 12288));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3828.FUN_004c69f0(), DAT_007d0c50, 64));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sContinue.FUN_004c69f0(), DAT_007d0440, 3));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sNew.FUN_004c69f0(), DAT_007d0490, 1));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sSave.FUN_004c69f0(), DAT_007d06c0, 2));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sLoad.FUN_004c69f0(), DAT_007d0680, 3));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sSettings.FUN_004c69f0(), DAT_007d0700, 3));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sHelp.FUN_004c69f0(), DAT_007d0770, 2));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sCrew.FUN_004c69f0(), DAT_007d04d0, 1));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sDownloads.FUN_004c69f0(), DAT_007d0550, 1));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sQuit.FUN_004c69f0(), DAT_007d0a10, 3));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sGameplay.FUN_004c69f0(), DAT_007d0d40, 4));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sDisplay.FUN_004c69f0(), DAT_007d0d70, 4));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sAudio.FUN_004c69f0(), DAT_007d0dc0, 4));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sControls.FUN_004c69f0(), DAT_007d0df0, 4));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sYes_View.FUN_004c69f0(), DAT_007d32b0, 128));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sYes_View.FUN_004c69f0(), DAT_007d3190, 256));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sYes_View.FUN_004c69f0(), DAT_007d3470, 512));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sYes_View.FUN_004c69f0(), DAT_007d35c0, 1024));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sYes_View.FUN_004c69f0(), DAT_007d3620, 2048));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(DAT_011d3684.FUN_004c69f0(), DAT_007d0e40, 3968));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sMainMenu.FUN_004c69f0(), DAT_007d0a70, 8192));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sExitGame.FUN_004c69f0(), DAT_007d0bf0, 12288));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sCancel.FUN_004c69f0(), DAT_007d0e40, 12288));
+    StartMenu_pOptionsA_View.FUN_007cb2e0(new StartMenu_Option_View(sActnMapping.FUN_004c69f0(), DAT_007d0c50, 64));
 
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d366c.FUN_004c69f0(), DAT_007d1260, 8, 0, 3, 0x55,
-                                               DAT_011d4ed0.FUN_00403df0(), DAT_011d466c.FUN_00403df0(),
-                                               DAT_011d4fc0.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d1d78.FUN_004c69f0(), DAT_007d13a0, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d1e30.FUN_004c69f0(), DAT_007d11d0, 8, 0, 5, 0x55,
-                                               DAT_011c39e8.FUN_00403df0(), DAT_011c3a70.FUN_00403df0(),
-                                               DAT_011d2fc4.FUN_00403df0(), DAT_011c3a94.FUN_00403df0(),
-                                               DAT_011c39a8.FUN_00403df0()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sKillCamMode.FUN_004c69f0(), DAT_007d1260, 8, 0, 3, 0x55,
+                                               sKillCamModeNone.Setting_String_2(), sKillCamModePlayer.Setting_String_2(),
+                                               sKillCamModeCinematic.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sHardcore.FUN_004c69f0(), DAT_007d13a0, 8, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sDifficulty.FUN_004c69f0(), DAT_007d11d0, 8, 0, 5, 0x55,
+                                               sLockLevelNameVeryEasy.Setting_String_2(), sLockLevelNameEasy.Setting_String_2(),
+                                               sNormal.Setting_String_2(), sLockLevelNameHard.Setting_String_2(),
+                                               sLockLevelNameVeryHard.Setting_String_2()));
 
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d4a20.FUN_004c69f0(), DAT_007d1510, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3bec.FUN_004c69f0(), DAT_007d1570, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3a50.FUN_004c69f0(), DAT_007d15d0, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3ef8.FUN_004c69f0(), DAT_007d16f0, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2520.FUN_004c69f0(), DAT_007d19c0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2f34.FUN_004c69f0(), DAT_007d1750, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2940.FUN_004c69f0(), DAT_007d1840, 0x10, 0, 4, 0x37,
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sSaveOnRest.FUN_004c69f0(), DAT_007d1510, 8, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sSaveOnWait.FUN_004c69f0(), DAT_007d1570, 8, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sSaveOnTravel.FUN_004c69f0(), DAT_007d15d0, 8, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sTrueIronSights.FUN_004c69f0(), DAT_007d16f0, 8, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(g_sBrightness.FUN_004c69f0(), DAT_007d19c0, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sHUDOpacity.FUN_004c69f0(), DAT_007d1750, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sHUDColor.FUN_004c69f0(), DAT_007d1840, 0x10, 0, 4, 0x37,
                                                DAT_011daad0.Modelloader_GetReferencedThis(), DAT_011dabcc.Modelloader_GetReferencedThis(),
-                                               DAT_011d5074.FUN_00403df0(), DAT_011d2124.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d23c4.FUN_004c69f0(), DAT_007d1900, 0x10, 0, 4, 0x37,
+                                               sAmber.Setting_String_2(), sWhite.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sPipboyColor.FUN_004c69f0(), DAT_007d1900, 0x10, 0, 4, 0x37,
                                                DAT_011daad0.Modelloader_GetReferencedThis(), DAT_011dabcc.Modelloader_GetReferencedThis(),
-                                               DAT_011d5074.FUN_00403df0(), DAT_011d2124.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d21f0.FUN_004c69f0(), DAT_007d1b40, 0x10, 0, 3, 0x37,
-                                               DAT_011d4270.FUN_00403df0(), DAT_011d2cdc.FUN_00403df0(),
-                                               DAT_011d2430.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d4e40.FUN_004c69f0(), DAT_007d1bb0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d22bc.FUN_004c69f0(), DAT_007d1d10, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d31b0.FUN_004c69f0(), DAT_007d1e60, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3b98.FUN_004c69f0(), DAT_007d1fb0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2610.FUN_004c69f0(), DAT_007d20f0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d34d4.FUN_004c69f0(), DAT_007d2250, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2484.FUN_004c69f0(), DAT_007d23b0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2bec.FUN_004c69f0(), DAT_007d2510, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2afc.FUN_004c69f0(), DAT_007d2650, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d28f8.FUN_004c69f0(), DAT_007d1440, 0x10, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2e5c.FUN_004c69f0(), DAT_007d1630, 0x10, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3c28.FUN_004c69f0(), DAT_007d1690, 0x10, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2e8c.FUN_004c69f0(), DAT_007d2790, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3054.FUN_004c69f0(), DAT_007d29d0, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d4abc.FUN_004c69f0(), DAT_007d28b0, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d24e4.FUN_004c69f0(), DAT_007d2af0, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d399c.FUN_004c69f0(), DAT_007d2c10, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d1dc0.FUN_004c69f0(), DAT_007d2d30, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d4648.FUN_004c69f0(), DAT_007d2e50, 0x40, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d25c8.FUN_004c69f0(), DAT_007d2eb0, 0x40, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d49fc.FUN_004c69f0(), DAT_007d2fc0, 0x40, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3750.FUN_004c69f0(), DAT_007d30e0, 0x40, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
+                                               sAmber.Setting_String_2(), sWhite.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sTextureSize.FUN_004c69f0(), DAT_007d1b40, 0x10, 0, 3, 0x37,
+                                               sLarge.Setting_String_2(), sMedium.Setting_String_2(),
+                                               sSmall.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sActorFade.FUN_004c69f0(), DAT_007d1bb0, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sItemFade.FUN_004c69f0(), DAT_007d1d10, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sObjectFade.FUN_004c69f0(), DAT_007d1e60, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sGrassFade.FUN_004c69f0(), DAT_007d1fb0, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sShadowFade.FUN_004c69f0(), DAT_007d20f0, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sLightFade.FUN_004c69f0(), DAT_007d2250, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sSpecularityFade.FUN_004c69f0(), DAT_007d23b0, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sObjectLODFade.FUN_004c69f0(), DAT_007d2510, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sTreeLODFade.FUN_004c69f0(), DAT_007d2650, 0x10, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sCrosshair.FUN_004c69f0(), DAT_007d1440, 0x10, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sDialogSubtitles.FUN_004c69f0(), DAT_007d1630, 0x10, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sGeneralSubtitles.FUN_004c69f0(), DAT_007d1690, 0x10, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sMasterVolume.FUN_004c69f0(), DAT_007d2790, 0x20, 2, 0x1a, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sMusicVolume.FUN_004c69f0(), DAT_007d29d0, 0x20, 2, 0x1a, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sFootstepsVolume.FUN_004c69f0(), DAT_007d28b0, 0x20, 2, 0x1a, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sVoiceVolume.FUN_004c69f0(), DAT_007d2af0, 0x20, 2, 0x1a, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sEffectsVolume.FUN_004c69f0(), DAT_007d2c10, 0x20, 2, 0x1a, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sRadioVolume.FUN_004c69f0(), DAT_007d2d30, 0x20, 2, 0x1a, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sCameraPitch.FUN_004c69f0(), DAT_007d2e50, 0x40, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sMouseSens.FUN_004c69f0(), DAT_007d2eb0, 0x40, 2, 0x10, 0));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sDisableXBoxController.FUN_004c69f0(), DAT_007d2fc0, 0x40, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
+    StartMenu_pUserOptionsA_View.FUN_007cb2e0(new StartMenu_UserOption_View(sRumble.FUN_004c69f0(), DAT_007d30e0, 0x40, 0, 2, 0,
+                                               sOff.Setting_String_2(), DAT_011d4dec.Setting_String_2()));
 }
 
 struct BookInterface
@@ -2003,14 +2003,14 @@ struct BookInterface
 };
 BookInterface* InterfaceManager_GetSingleton();
 int SPECIALBookMenu_GetClassStatic();
-void Warning_005b5e40(const char*, ...);
+void crt_Warning(const char*, ...);
 void Interface_EmergencyCloseAllMenusAndBreakStuff();
 void HUDMainMenu_SetAutoDisplayObjectives(bool);
 struct BookNodePointer
 {
     void FUN_0066b0d0(void*);
 };
-extern BookNodePointer DAT_011daa9c;
+extern BookNodePointer SPECIALBookMenu_sp3DCamera; // src: XBOX_RETAIL_PDB 0x830734c8 (old: DAT_011daa9c)
 // Creates the SPECIAL book menu from its XML, checks its ID, stores the value, and reports a missing index on failure.
 // @fnv 0x007c5fc0
 // src: COMMUNITY 0x007c5fc0
@@ -2022,21 +2022,21 @@ extern "C" void SPECIALBookMenu_Create(int aiTotalPoints)
     if (tile && tile->GetClass() == SPECIALBookMenu_GetClassStatic())
     {
         tile->SetTileMenu(reinterpret_cast<TileMenu*>(menu), false);
-        DAT_011daa38 = reinterpret_cast<int*>(tile);
+        SPECIALBookMenu_pSPECIALBookMenu = reinterpret_cast<int*>(tile);
         int index;
-        if (!reinterpret_cast<BookMenu*>(DAT_011daa38)->HasAllFlagsSet(&index))
+        if (!reinterpret_cast<BookMenu*>(SPECIALBookMenu_pSPECIALBookMenu)->HasAllFlagsSet(&index))
         {
-            Warning_005b5e40("MENUS:  Special book menu creation failed... Missing index = #%d", index);
+            crt_Warning("MENUS:  Special book menu creation failed... Missing index = #%d", index);
             delete menu;
             Interface_EmergencyCloseAllMenusAndBreakStuff();
             return;
         }
         // The SPECIAL book menu extends BookMenu with its value at 0x58.
-        *reinterpret_cast<int*>(reinterpret_cast<char*>(DAT_011daa38) + 0x58) = aiTotalPoints;
-        reinterpret_cast<BookMenu*>(DAT_011daa38)->InitBook();
-        DAT_011daa9c.FUN_0066b0d0(reinterpret_cast<BookMenu*>(DAT_011daa38)->SPECIALBookMenu_InitCamera());
+        *reinterpret_cast<int*>(reinterpret_cast<char*>(SPECIALBookMenu_pSPECIALBookMenu) + 0x58) = aiTotalPoints;
+        reinterpret_cast<BookMenu*>(SPECIALBookMenu_pSPECIALBookMenu)->InitBook();
+        SPECIALBookMenu_sp3DCamera.FUN_0066b0d0(reinterpret_cast<BookMenu*>(SPECIALBookMenu_pSPECIALBookMenu)->SPECIALBookMenu_InitCamera());
         HUDMainMenu_SetAutoDisplayObjectives(true);
-        tile->FUN_00a1dc20(false);
+        tile->Menu_PrepForVisibility(false);
     }
     else if (tile && tile->FUN_00726070())
     {
@@ -2046,7 +2046,7 @@ extern "C" void SPECIALBookMenu_Create(int aiTotalPoints)
 
 int __cdecl BSMAX_00647b70(int a, int b);
 
-struct FUN_007ca960_Owner
+struct PlayerCharacter_View83 // src: XBOX_DEBUG_PDB 0x82cd1150 (old: FUN_007ca960_Owner)
 {
     int unk00[41];
     FUN_007ca700_Virt kSub;
@@ -2054,27 +2054,27 @@ struct FUN_007ca960_Owner
 };
 
 // @fnv 0x007ca960
-// src: GUESS 0x007ca960 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82ab2bb0
 // pdb: SPECIALBookMenu::DecreaseActorValue | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apAVButton, eav
 // pdb locals: ioldValue, psoundHand
-void __cdecl Object_ProcessAndReturnValue_007ca960(void* apSelf)
+void __cdecl SPECIALBookMenu_DecreaseActorValue(void* apSelf)
 {
-    if (!DAT_011daa38)
+    if (!SPECIALBookMenu_pSPECIALBookMenu)
         return;
     int m_uiSoundID = ((int*)apSelf)[9];
     if (m_uiSoundID != -1)
     {
-        int iCount = ((FUN_007ca960_Owner*)DAT_011dea3c)->kSub.v07(m_uiSoundID);
+        int iCount = ((PlayerCharacter_View83*)crt_pPlayer)->kSub.v07(m_uiSoundID);
         if (iCount > 1)
         {
             BSSoundHandle kSound;
             kSound = BSAudio::GetSingleton()->BSAudio_GetSoundHandleByEditorName("OBJBookSpecialNumber", 0x121);
             kSound.Play(false);
         }
-        ((FUN_007ca960_Owner*)DAT_011dea3c)->PlayerCharacter_SetActorBaseValue(m_uiSoundID, BSMAX_00647b70(iCount - 1, 1));
+        ((PlayerCharacter_View83*)crt_pPlayer)->PlayerCharacter_SetActorBaseValue(m_uiSoundID, BSMAX_00647b70(iCount - 1, 1));
     }
-    ((BookMenu*)DAT_011daa38)->SPECIALBookMenu_RefreshPage();
+    ((BookMenu*)SPECIALBookMenu_pSPECIALBookMenu)->SPECIALBookMenu_RefreshPage();
 }
 
 // @fnv 0x007da240

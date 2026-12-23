@@ -31,8 +31,8 @@ public:
     void BaseFormRecord(BaseFormComponent* apCopyFC);
     void InitItem(TESForm* apOwner);
     void Save();
-    void TESSpellList_AddSpell_0048d210(TESLevSpell* apSpellIn);
-    void TESSpellList_AddSpell_0048d290(unsigned int spellID);
+    void TESSpellList_AddSpell_2(TESLevSpell* apSpellIn);
+    void TESSpellList_AddSpell_3(unsigned int spellID);
     void TESSpellList_SaveSubRecord();
     BSSimpleList<InventoryStackRecord*>* GetOffsetC();
     void LoadGame(BGSLoadFormBuffer* buffer);

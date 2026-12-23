@@ -1,4 +1,4 @@
-// bsshader/bsshaderbloodsplatter.cpp: BloodSplatterShaderLocal_00b80d30, BloodShader (17 functions)
+// bsshader/bsshaderbloodsplatter.cpp: BSShaderBloodSplatter_View, BloodShader (17 functions)
 
 #include "../../include/BSShader.h"
 #include "../../include/NiRefObject.h"
@@ -45,13 +45,13 @@ inline void NiD3DShaderConstantMap::DecRefCount() { NiRefObject::DecRefCount(); 
 
 // Retain this definition: the approved shared header lacks the BSShader base and virtual destructor.
 // local form of BSShaderBloodSplatter: 0x00b80d30 needs the BSShader base, virtual destructor and unit render-input call surfaces absent from the shared header.
-class BloodSplatterShaderLocal_00b80d30 : public BSShader
+class BSShaderBloodSplatter_View : public BSShader // src: XBOX_RETAIL_PDB 0x828b0f80 (old: BloodSplatterShaderLocal_00b80d30)
 {
   public:
     NiPointer<NiD3DPass> spRenderPass[2];                    // +0x6C, 8 bytes
     NiPointer<NiD3DVertexShader> m_spTreeVertexShader[2];    // +0x74, 8 bytes
     NiPointer<NiD3DPixelShader> m_spPixelShaderVariants[2];  // +0x7C, 8 bytes
-    BloodSplatterShaderLocal_00b80d30();
+    BSShaderBloodSplatter_View();
     static void* __cdecl operator new(unsigned int size);
     BSShader* BSShaderBloodSplatter_CreateShader();
     void BSShaderBloodSplatter_LoadShaders();
@@ -60,7 +60,7 @@ class BloodSplatterShaderLocal_00b80d30 : public BSShader
     void BSShaderBloodSplatter_InitPass(unsigned int);
     void NiD3DPass_SetPixelShader(NiRefObject*);
     void SetupConstantMaps();
-    virtual ~BloodSplatterShaderLocal_00b80d30();
+    virtual ~BSShaderBloodSplatter_View();
     int ImageSpaceShader_GetShaderDeclaration(void*, void*);
     void X_Shader_ClearPassStages();
     bool BSShaderBloodSplatter_ReloadShaders();
@@ -97,7 +97,7 @@ struct SplatterFloat4
 // src: XBOX_RETAIL_PDB 0x00b80e70
 // pdb: BSShaderBloodSplatter::CreateShader | BSShaderBloodSplatter.obj | retail, call graph, high
 // pdb locals: pdecl, pshader
-BSShader* BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_CreateShader()
+BSShader* BSShaderBloodSplatter_View::BSShaderBloodSplatter_CreateShader()
 {
     NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create(g_pkRenderer, 2, 1);
     typedef void(__thiscall * Method5)(void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
@@ -106,7 +106,7 @@ BSShader* BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_CreateShader(
     reinterpret_cast<Method5>((*reinterpret_cast<void***>(declaration))[35])(declaration, 1, 7, 5, 1, 0);
     reinterpret_cast<Method0>((*reinterpret_cast<void***>(declaration))[45])(declaration);
 
-    BloodSplatterShaderLocal_00b80d30* shader = new BloodSplatterShaderLocal_00b80d30;
+    BSShaderBloodSplatter_View* shader = new BSShaderBloodSplatter_View;
     shader->Initialize();
     shader->BSShaderBloodSplatter_LoadShaders();
     shader->BSShaderBloodSplatter_LoadStagesAndPasses();
@@ -117,8 +117,9 @@ BSShader* BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_CreateShader(
 }
 
 // @fnv 0x00b80d30
+// src: XBOX_RETAIL_PDB 0x828b1ae0
 // pdb: BSShaderBloodSplatter::BSShaderBloodSplatter | BSShaderBloodSplatter.obj | retail, unique string literal, high
-BloodSplatterShaderLocal_00b80d30::BloodSplatterShaderLocal_00b80d30() : BSShader()
+BSShaderBloodSplatter_View::BSShaderBloodSplatter_View() : BSShader()
 {
     SplatterFloat4 values = {g_splatterDefaultFirst, g_splatterDefaultFirst, 0.0f, g_splatterDefaultSecond};
     iShaderType = 0x17;
@@ -214,14 +215,14 @@ void ConfigureBeamStage(BeamStage*, unsigned int, unsigned int, unsigned int, bo
 #include "../../include/_D3DXMACRO.h"
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 extern "C" int __cdecl sprintf_s(char*, unsigned int, const char*, ...);
-extern NiD3DPass* DAT_0126f74c;
+extern NiD3DPass* NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
 
 // Configures two NiD3DPass objects with two texture stages each, render states, vertex and pixel shaders, and returns true.
 // @fnv 0x00b807d0
 // src: XBOX_RETAIL_PDB 0x00b807d0
 // pdb: BSShaderBloodSplatter::LoadStagesAndPasses | BSShaderBloodSplatter.obj | retail, call graph, high
 // pdb locals: i, spStage
-bool BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_LoadStagesAndPasses()
+bool BSShaderBloodSplatter_View::BSShaderBloodSplatter_LoadStagesAndPasses()
 {
     NiD3DPass::CreateD3DPass(spRenderPass[0]);
     for (unsigned int i = 0; i < 2; ++i)
@@ -273,7 +274,7 @@ struct SplatterShaderInfo
 // src: XBOX_RETAIL_PDB 0x00b80090
 // pdb: BSShaderBloodSplatter::LoadShaders | BSShaderBloodSplatter.obj | retail, string-set bridge, high
 // pdb locals: pixelShaderParams, ptempFName, vertexShaderParamsFlare, vertexShaderParams, pcacheFName, pixelShaderParamsFlare
-void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_LoadShaders()
+void BSShaderBloodSplatter_View::BSShaderBloodSplatter_LoadShaders()
 {
     SplatterShaderInfo vertex;
     vertex.file = "BloodSplatter\\BloodSplatter.v.hlsl";
@@ -313,7 +314,7 @@ void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_LoadShaders()
 
 // @fnv 0x00b81110
 // src: XBOX_PDB 0x00b81110
-void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatterProperty_SetClampD3D(unsigned int value)
+void BSShaderBloodSplatter_View::BSShaderBloodSplatterProperty_SetClampD3D(unsigned int value)
 {
     iShaderType = (value != 3) ? 3 : 0;
 }
@@ -322,15 +323,15 @@ void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatterProperty_SetClampD3
 // src: COMMUNITY 0x00b805d0
 // pdb: BSShaderBloodSplatter::InitPass | BSShaderBloodSplatter.obj | debug, upstream name already matches, high
 // pdb params: auiCurrentPass
-void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_InitPass(unsigned int auiCurrentPass)
+void BSShaderBloodSplatter_View::BSShaderBloodSplatter_InitPass(unsigned int auiCurrentPass)
 {
     switch (auiCurrentPass)
     {
     case 0x2f0:
-        DAT_0126f74c = spRenderPass[1].m_pObject;
+        NiD3DShader_m_spCurrentPass = spRenderPass[1].m_pObject;
         break;
     case 0x2f1:
-        DAT_0126f74c = spRenderPass[0].m_pObject;
+        NiD3DShader_m_spCurrentPass = spRenderPass[0].m_pObject;
         break;
     }
 }
@@ -340,7 +341,7 @@ void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_InitPass(unsigned 
 // src: COMMUNITY 0x00b80600
 // pdb: NiD3DPass::SetPixelShader | NiXenonErrorShader.obj | debug, upstream name already matches, high
 // pdb params: pkPixelShader
-void BloodSplatterShaderLocal_00b80d30::NiD3DPass_SetPixelShader(NiRefObject* pkPixelShader)
+void BSShaderBloodSplatter_View::NiD3DPass_SetPixelShader(NiRefObject* pkPixelShader)
 {
     NiRefObject** ppSlot = reinterpret_cast<NiRefObject**>(&m_uiRemainingStages);
     NiRefObject* old = *ppSlot;
@@ -356,7 +357,7 @@ void BloodSplatterShaderLocal_00b80d30::NiD3DPass_SetPixelShader(NiRefObject* pk
 
 // @fnv 0x00b807c0
 // src: COMMUNITY 0x00b807c0
-int __thiscall BloodSplatterShaderLocal_00b80d30::ImageSpaceShader_GetShaderDeclaration(void* a, void* b)
+int __thiscall BSShaderBloodSplatter_View::ImageSpaceShader_GetShaderDeclaration(void* a, void* b)
 {
     return reinterpret_cast<int>(m_spShaderDecl.m_pObject);
 }
@@ -373,7 +374,7 @@ int* __cdecl BSShaderBloodSplatter_GetRTTI()
 // Clears the texture stages in both shader passes.
 // @fnv 0x00b80380
 // src: COMMUNITY 0x00b80380
-void BloodSplatterShaderLocal_00b80d30::X_Shader_ClearPassStages()
+void BSShaderBloodSplatter_View::X_Shader_ClearPassStages()
 {
     NiPointer<NiD3DPass>* p = spRenderPass;
     int n = 2;
@@ -390,7 +391,7 @@ void BloodSplatterShaderLocal_00b80d30::X_Shader_ClearPassStages()
 // @fnv 0x00b80b20
 // src: COMMUNITY 0x00b80b20
 // pdb: BSShaderBloodSplatter::ReloadShaders | BSShaderBloodSplatter.obj | retail, upstream name already matches, high
-bool BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_ReloadShaders()
+bool BSShaderBloodSplatter_View::BSShaderBloodSplatter_ReloadShaders()
 {
     BSShaderBloodSplatter_LoadShaders();
     return BSShaderBloodSplatter_LoadStagesAndPasses();
@@ -399,10 +400,11 @@ bool BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_ReloadShaders()
 void __cdecl _delete(void*, unsigned int);
 // Destroys the shader and releases its allocation when bit 0 of the flags is set.
 // @fnv 0x00b80e40
+// src: XBOX_RETAIL_PDB 0x828b1bb0
 // pdb: BSShaderBloodSplatter::`scalar deleting destructor' | BSShaderBloodSplatter.obj | retail, object-file gap fill, high
-void* __thiscall BloodSplatterShaderLocal_00b80d30::FUN_00b80e40(unsigned int auiFlags)
+void* __thiscall BSShaderBloodSplatter_View::FUN_00b80e40(unsigned int auiFlags)
 {
-    this->BloodSplatterShaderLocal_00b80d30::~BloodSplatterShaderLocal_00b80d30();
+    this->BSShaderBloodSplatter_View::~BSShaderBloodSplatter_View();
     if (auiFlags & 1)
         _delete(this, 0x84);
     return this;
@@ -423,15 +425,15 @@ inline NiPoint3 NiPoint3::operator-(const NiPoint3& kV) const
     return NiPoint3(x - kV.x, y - kV.y, z - kV.z);
 }
 
-struct Picker_00b803b0
+struct ShadowSceneNode_View13 // src: XBOX_RETAIL_PDB 0x821f5b30 (old: Picker_00b803b0)
 {
     bool ShadowSceneNode_GetAverageLightPos(const NiPoint3& aTargetCenter, const NiPoint3& aTargetDir, NiPoint3& aLoc);
 };
-extern Picker_00b803b0* DAT_011f91c8;
+extern ShadowSceneNode_View13* DAT_011f91c8;
 extern float DAT_011fed90;
-extern SplatterFloat4 DAT_011fed94;
+extern SplatterFloat4 BSShaderBloodSplatter_LightLoc; // src: XBOX_RETAIL_PDB 0x830979e4 (confidence: medium) (old: DAT_011fed94)
 
-struct Camera_00b803b0
+struct NiCamera_View4 // src: XBOX_DEBUG_PDB 0x83940730 (old: Camera_00b803b0)
 {
     char pad00[0x68];
     float m00;  // +0x68
@@ -449,7 +451,7 @@ struct Camera_00b803b0
 // pdb: BSShaderBloodSplatter::ComputeScreenSpaceLightLoc | BSShaderBloodSplatter.obj | retail, upstream name already matches, high
 // pdb params: apCamera
 // pdb locals: loc, vect, worlddir, ud, fy, fz, lightvect, fx
-void __cdecl BSShaderBloodSplatter_ComputeScreenSpaceLightLoc(Camera_00b803b0* apCamera)
+void __cdecl BSShaderBloodSplatter_ComputeScreenSpaceLightLoc(NiCamera_View4* apCamera)
 {
     DAT_011fed90 = 0.0f;
     NiPoint3 kHit;
@@ -477,7 +479,7 @@ void __cdecl BSShaderBloodSplatter_ComputeScreenSpaceLightLoc(Camera_00b803b0* a
             kResult.y = 2.0 * fY - 1.0f;
             kResult.z = fZ;
             kResult.w = 0.1f;
-            DAT_011fed94 = kResult;
+            BSShaderBloodSplatter_LightLoc = kResult;
         }
         else
         {
@@ -486,7 +488,7 @@ void __cdecl BSShaderBloodSplatter_ComputeScreenSpaceLightLoc(Camera_00b803b0* a
             kResult.y = 0.0f;
             kResult.z = 0.0f;
             kResult.w = 0.1f;
-            DAT_011fed94 = kResult;
+            BSShaderBloodSplatter_LightLoc = kResult;
         }
     }
     else
@@ -496,13 +498,13 @@ void __cdecl BSShaderBloodSplatter_ComputeScreenSpaceLightLoc(Camera_00b803b0* a
         kResult.y = 0.0f;
         kResult.z = 0.0f;
         kResult.w = 0.1f;
-        DAT_011fed94 = kResult;
+        BSShaderBloodSplatter_LightLoc = kResult;
     }
 }
 
 extern char $SG3295[];
 extern char _DAT_010A1E50[];
-extern int DAT_011fedb4;
+extern int BSShaderBloodSplatter_Alpha; // src: XBOX_RETAIL_PDB 0x83097a04 (confidence: medium) (old: DAT_011fedb4)
 extern float DAT_011feda4;
 
 // Lazily creates the two NiD3DShaderConstantMap objects stored at offsets 0x30 and 0x34 and registers their shader constant entries.
@@ -510,14 +512,14 @@ extern float DAT_011feda4;
 // src: XBOX_RETAIL_PDB 0x00b80f50
 // pdb: BSShaderBloodSplatter::CreateConstantMaps | BSShaderBloodSplatter.obj | retail, string-set bridge, high
 // pdb locals: uiConstantPoint4Flags, uiDefinedMatrixFlags
-void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_CreateConstantMaps()
+void BSShaderBloodSplatter_View::BSShaderBloodSplatter_CreateConstantMaps()
 {
     NiPointer<NiD3DShaderConstantMap>& pAlphaMap = m_spPixelConstantMap;
     NiPointer<NiD3DShaderConstantMap>& m_pVertexShaderConstantMap = m_spVertexConstantMap;
     if (!pAlphaMap.m_pObject)
     {
         pAlphaMap = new NiD3DShaderConstantMap(static_cast<void*>(m_pkD3DRenderer), 2);
-        pAlphaMap.m_pObject->SetConstant("alpha", 0x10000007, 0, 0, 1, $SG3295, 0x10, 4, &DAT_011fedb4, false);
+        pAlphaMap.m_pObject->SetConstant("alpha", 0x10000007, 0, 0, 1, $SG3295, 0x10, 4, &BSShaderBloodSplatter_Alpha, false);
     }
     if (!m_pVertexShaderConstantMap.m_pObject)
     {
@@ -531,9 +533,10 @@ void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_CreateConstantMaps
 
 // Releases the two pass, vertex-shader and pixel-shader references and the white-flash texture, clearing each pointer.
 // @fnv 0x00b80650
+// src: XBOX_DEBUG_PDB 0x8319e8a8
 // pdb: BSShaderBloodSplatter::~BSShaderBloodSplatter | BSShaderBloodSplatter.obj | debug, call graph, medium
 // pdb locals: ui
-BloodSplatterShaderLocal_00b80d30::~BloodSplatterShaderLocal_00b80d30()
+BSShaderBloodSplatter_View::~BSShaderBloodSplatter_View()
 {
     for (unsigned int i = 0; i < 2; ++i)
     {
@@ -654,14 +657,14 @@ struct FUN_00b80b30_arg
     FUN_00b80b30_sub* m_pSub;
 };
 
-struct FUN_00b80b30_mgr
+struct ImageSpaceTexture_View7 // src: XBOX_DEBUG_PDB 0x831d9e68 (old: FUN_00b80b30_mgr)
 {
     void* ImageSpaceTexture_GetTexture();
 };
 
-extern FUN_00b80b30_mgr ImageSpaceEffectHDR_spAdaptedLight; // src: XBOX_RETAIL_PDB 0x012005a4 (old: DAT_012005a4)
-extern int DAT_011f91e4;
-extern int DAT_011fedc4;
+extern ImageSpaceTexture_View7 ImageSpaceEffectHDR_spAdaptedLight; // src: XBOX_RETAIL_PDB 0x012005a4 (old: DAT_012005a4)
+extern int BSShaderManager_eCurrentPass; // src: XBOX_RETAIL_PDB 0x83091fa4 (old: DAT_011f91e4)
+extern int BSShaderBloodSplatter_DefaultFlareTexture; // src: XBOX_RETAIL_PDB 0x83097a14 (old: DAT_011fedc4)
 
 // Updates the pass texture stages and configures them for the current render pass.
 // @fnv 0x00b80b30
@@ -669,10 +672,10 @@ extern int DAT_011fedc4;
 // pdb: BSShaderBloodSplatter::SetupGeometryTextures | BSShaderBloodSplatter.obj | retail, object-file gap fill, high
 // pdb params: apState
 // pdb locals: pstage, epass, ppass, pprop, i
-void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_SetupGeometryTextures(FUN_00b80b30_arg* apState)
+void BSShaderBloodSplatter_View::BSShaderBloodSplatter_SetupGeometryTextures(FUN_00b80b30_arg* apState)
 {
     FUN_00b80b30_sub* sub = apState->m_pSub;
-    if (DAT_011f91e4 == 0x2f1)
+    if (BSShaderManager_eCurrentPass == 0x2f1)
     {
         NiD3DPass* pass = spRenderPass[0].m_pObject;
         for (unsigned int i = 0; i < 2; i++)
@@ -683,7 +686,7 @@ void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_SetupGeometryTextu
             item->ApplyPairToState(value);
         }
     }
-    else if (DAT_011f91e4 == 0x2f0)
+    else if (BSShaderManager_eCurrentPass == 0x2f0)
     {
         NiD3DPass* pass = spRenderPass[1].m_pObject;
         BeamStage* pFirstItem = pass->m_kStages.m_pBase[0].m_pObject;
@@ -697,7 +700,7 @@ void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_SetupGeometryTextu
         }
         else
         {
-            pSecondItem->m_uiTexture = DAT_011fedc4;
+            pSecondItem->m_uiTexture = BSShaderBloodSplatter_DefaultFlareTexture;
         }
         void* value1 = sub->v51();
         pSecondItem->ApplyPairToState(value1);
@@ -708,9 +711,9 @@ void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_SetupGeometryTextu
 
 namespace fnv_00b80c20 {
 extern NiBound DAT_011f4288;
-extern unsigned int DAT_011f91e4;
+extern unsigned int BSShaderManager_eCurrentPass; // src: XBOX_RETAIL_PDB 0x83091fa4 (old: DAT_011f91e4)
 extern float DAT_011ad874, DAT_011ad878;
-extern NiGeometry** DAT_011f91e0;
+extern NiGeometry** BSShaderManager_pCurrentRenderPass; // src: XBOX_RETAIL_PDB 0x83091fa0 (old: DAT_011f91e0)
 // 0x00e6fbb0 is ApplyObjectTransform; the shared renderer header lacks this method.
 extern void ApplyRendererObjectTransform();
 struct EffectObject
@@ -757,10 +760,10 @@ struct RenderInput
 // pdb: BSShaderBloodSplatter::SetupGeometryConstants | BSShaderBloodSplatter.obj | retail, object-file gap fill, high
 // pdb params: apState
 // pdb locals: pgeometry, epass, worldTransform, apRenderPass, worldBound, pprop, pbufferData, pskin
-void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_SetupGeometryConstants(fnv_00b80c20::RenderInput* apState)
+void BSShaderBloodSplatter_View::BSShaderBloodSplatter_SetupGeometryConstants(fnv_00b80c20::RenderInput* apState)
 {
     using namespace fnv_00b80c20;
-    NiGeometry* geom = *DAT_011f91e0;
+    NiGeometry* geom = *BSShaderManager_pCurrentRenderPass;
     NiTransform* transform = &geom->m_kWorld;
     NiBound* bound = reinterpret_cast<NiBound*>(geom->m_kWorldBound);
     if (!bound)
@@ -771,13 +774,13 @@ void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_SetupGeometryConst
     reinterpret_cast<ApplyObjectTransform>(&ApplyRendererObjectTransform)(
         reinterpret_cast<NiDX9Renderer*>(m_pkD3DRenderer), *transform, false);
     float value = *apState->object->value * apState->object->scale;
-    *(float*)&DAT_011fedb4 = value * DAT_011ad878;
-    if (fnv_00b80c20::DAT_011f91e4 == 0x2f0)
-        *(float*)&DAT_011fedb4 = DAT_011fed90 * DAT_011ad874 * *(float*)&DAT_011fedb4;
+    *(float*)&BSShaderBloodSplatter_Alpha = value * DAT_011ad878;
+    if (fnv_00b80c20::BSShaderManager_eCurrentPass == 0x2f0)
+        *(float*)&BSShaderBloodSplatter_Alpha = DAT_011fed90 * DAT_011ad874 * *(float*)&BSShaderBloodSplatter_Alpha;
     NiD3DShaderConstantMap* map = m_spPixelConstantMap.m_pObject;
     if (map)
     {
-        NiD3DPixelShader* shader = DAT_0126f74c->m_spPixelShader.m_pObject;
+        NiD3DPixelShader* shader = NiD3DShader_m_spCurrentPass->m_spPixelShader.m_pObject;
         if (shader)
             map->ConfigureShaderConstantMap(shader, geom, properties,
                 static_cast<const NiSkinPartition::Partition*>(0), data,
@@ -787,7 +790,7 @@ void BloodSplatterShaderLocal_00b80d30::BSShaderBloodSplatter_SetupGeometryConst
     map = m_spVertexConstantMap.m_pObject;
     if (map)
     {
-        NiD3DVertexShader* shader = DAT_0126f74c->m_spVertexShader.m_pObject;
+        NiD3DVertexShader* shader = NiD3DShader_m_spCurrentPass->m_spVertexShader.m_pObject;
         if (shader)
             map->ConfigureShaderConstantMap(shader, geom, properties,
                 static_cast<const NiSkinPartition::Partition*>(0), data,

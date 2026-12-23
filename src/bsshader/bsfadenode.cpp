@@ -37,10 +37,10 @@ public:
     float GetSquaredXYLength();
     float GetSquaredXYLength() const;
 
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     LocalPt3* SubtractIntoVector(LocalPt3* out, LocalPt3* other);
     LocalPt3 SubtractIntoVector(const LocalPt3& rhs);
-    bool FUN_00439090(LocalPt3* other);
+    bool NiPoint3_OperatorNotEquals(LocalPt3* other);
     float FUN_00457990() const;
 
     static const LocalPt3 ms_kFirstPoint;
@@ -70,7 +70,7 @@ typedef char NiAlphaPropertySizeCheck[sizeof(NiAlphaProperty) == 0x1C ? 1 : -1];
 #line 67
 // PC depth texture forwarding declarations. The singleton has no known
 // canonical data name, so its address-based name is kept here.
-extern ImageSpaceManager* DAT_011f91ac;
+extern ImageSpaceManager* BSShaderManager_pImageSpaceManager; // src: XBOX_RETAIL_PDB 0x83091f6c (old: DAT_011f91ac)
 
 // Keep the original inline bodies with the shared class declarations.
 inline NiAlphaProperty::NiAlphaProperty() : m_uFlags(0xEC), m_ucAlphaTestRef(0)
@@ -169,7 +169,7 @@ void BSFadeNode::SetRange(float afNearDist, float afFarDist)
 // pdb: BSShaderManager::GetSceneDepthRenderedTexture | BSShaderManager.obj | debug, upstream name already matches, high
 BSRenderedTexture* BSShaderManager::GetSceneDepthRenderedTexture()
 {
-    return DAT_011f91ac->GetDepthRenderedTexture();
+    return BSShaderManager_pImageSpaceManager->GetDepthRenderedTexture();
 }
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -177,12 +177,12 @@ BSRenderedTexture* BSShaderManager::GetSceneDepthRenderedTexture()
 typedef char _sizecheck_BSTreeNode[sizeof(BSTreeNode) == 304 ? 1 : -1];
 #endif
 #line 172
-struct FUN_00b4def0_shell : public BSFadeNode
+struct BSFadeNode_View13 : public BSFadeNode // src: XBOX_DEBUG_PDB 0x8313dcc0 (old: FUN_00b4def0_shell)
 {
     bool BSFadeNode_RegisterStreamables(NiStream*);
 };
 
-struct FUN_00a5e5b0_helper
+struct NiNode_View38 // src: XBOX_RETAIL_PDB 0x82bf41f8 (old: FUN_00a5e5b0_helper)
 {
     unsigned char RegisterChildStreamables(NiStream*);
 };
@@ -191,9 +191,9 @@ struct FUN_00a5e5b0_helper
 // src: XBOX_PDB 0x00b4def0
 // pdb: BSFadeNode::RegisterStreamables | BSFadeNode.obj | debug, upstream name already matches, high
 // pdb params: arStream
-bool FUN_00b4def0_shell::BSFadeNode_RegisterStreamables(NiStream* arStream)
+bool BSFadeNode_View13::BSFadeNode_RegisterStreamables(NiStream* arStream)
 {
-    if (!((FUN_00a5e5b0_helper*)this)->RegisterChildStreamables(arStream))
+    if (!((NiNode_View38*)this)->RegisterChildStreamables(arStream))
         return false;
     return true;
 }
@@ -208,8 +208,9 @@ struct Dummy
 };
 
 // @fnv 0x00b4dfb0
+// src: XBOX_RETAIL_PDB 0x82892148
 // pdb: BSSimpleList<BSMultiBoundRoom *>::~BSSimpleList<BSMultiBoundRoom *> | BSFadeNode.obj | debug, object-file run extension, low
-void __cdecl SetFlagOnVirtualResult(Dummy* apDummy)
+void __cdecl BSFadeNode_AddMovingSoundCallback(Dummy* apDummy)
 {
     if (apDummy)
     {
@@ -263,14 +264,14 @@ float __fastcall BSFadeNode_GetMaxAlpha(void* param_1)
     return f;
 }
 
-struct FUN_00b4dec0_shell : public BSFadeNode
+struct BSFadeNode_View12 : public BSFadeNode // src: XBOX_RETAIL_PDB 0x82892128 (confidence: medium) (old: FUN_00b4dec0_shell)
 {
     void BSFadeNode_SetLODMultType(int);
 };
 
 // @fnv 0x00b4dec0
 // src: XBOX_PDB 0x00b4dec0
-void FUN_00b4dec0_shell::BSFadeNode_SetLODMultType(int aeMultType)
+void BSFadeNode_View12::BSFadeNode_SetLODMultType(int aeMultType)
 {
     *(int*)((char*)this + 0xc4) = aeMultType;
 }
@@ -291,19 +292,19 @@ void* __fastcall BSFadeNode_CreateClone(void* apSource, int dummy, void* kClonin
     return pFadeNode;
 }
 
-struct FUN_00b4ed40_t
+struct BSFadeNode_View8 // src: XBOX_RETAIL_PDB 0x828922a0 (old: FUN_00b4ed40_t)
 {
-    void FUN_00b4e1e0();
-    FUN_00b4ed40_t* BSFadeNode_ScalarDtor(unsigned char flags);
+    void BSFadeNode_Destructor();
+    BSFadeNode_View8* BSFadeNode_ScalarDtor(unsigned char flags);
 };
 void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
-// Calls FUN_00b4e1e0, then if bit 0 of flags is set calls __Dummy_00b6fef0 on this with size 0xe4, and returns this.
+// Calls BSFadeNode_Destructor, then if bit 0 of flags is set calls __Dummy_00b6fef0 on this with size 0xe4, and returns this.
 // @fnv 0x00b4ed40
 // src: XBOX_RETAIL_PDB 0x00b4ed40
 // pdb: BSFadeNode::`scalar deleting destructor' | BSFadeNode.obj | retail, object-file gap fill, high
-FUN_00b4ed40_t* FUN_00b4ed40_t::BSFadeNode_ScalarDtor(unsigned char flags)
+BSFadeNode_View8* BSFadeNode_View8::BSFadeNode_ScalarDtor(unsigned char flags)
 {
-    FUN_00b4e1e0();
+    BSFadeNode_Destructor();
     if (flags & 1)
         __Dummy_00b6fef0(this, 0xe4);
     return this;
@@ -328,8 +329,8 @@ void __cdecl BSFadeNode_KillSDM()
     BSFadeNode::ms_pFadeNodeAnimationName = 0;
 }
 
-extern unsigned char DAT_011ad7b4;
-extern int DAT_011f36ac;
+extern unsigned char BSFadeNode_bFadeEnabled; // src: XBOX_RETAIL_PDB 0x83034b04 (old: DAT_011ad7b4)
+extern int NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 
 bool __cdecl HasActiveRB(void* apScene);
 
@@ -350,7 +351,7 @@ struct FUN_00b4ea20_holder
     FUN_00b4ea20_mid* m_pMid;
 };
 
-class FUN_00b4ea20_cls
+class BSFadeNode_View7 // src: XBOX_RETAIL_PDB 0x828924a8 (old: FUN_00b4ea20_cls)
 {
   public:
     unsigned char unk00[0xa0];
@@ -368,9 +369,9 @@ class FUN_00b4ea20_cls
 // pdb: BSFadeNode::UpdateSelectedDownwardPass | BSFadeNode.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: btestFrustum, pchild, pmanager, pcont
-void FUN_00b4ea20_cls::BSFadeNode_UpdateSelectedDownwardPass(float* UpdateData, int uFlags)
+void BSFadeNode_View7::BSFadeNode_UpdateSelectedDownwardPass(float* UpdateData, int uFlags)
 {
-    if (DAT_011ad7b4 == 0)
+    if (BSFadeNode_bFadeEnabled == 0)
     {
         m_fC0 = *UpdateData;
         if (*UpdateData > 0.0f)
@@ -386,7 +387,7 @@ void FUN_00b4ea20_cls::BSFadeNode_UpdateSelectedDownwardPass(float* UpdateData, 
                         FUN_00b4ea20_child* pChild = pMid->m_pChildObject;
                         if (pChild != 0)
                         {
-                            pChild->Apply(&DAT_011f36ac);
+                            pChild->Apply(&NiControllerManager_ms_RTTI);
                         }
                     }
                 }
@@ -401,13 +402,13 @@ struct Strings
     void* vtable;
     char** data;
     unsigned short capacity, size, count, grow;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, char*&);
     void Add(char*& text)
     {
         unsigned int index = size;
         if (index >= capacity)
-            FUN_0096ad30(index + grow);
+            NiTArray_SetSize_2(index + grow);
         FUN_0096ae90(index, text);
     }
 };
@@ -439,11 +440,11 @@ struct Extra
     virtual void v23();
     virtual void Viewer(Strings*);
 };
-extern const char* DAT_011f9140;
-extern void* DAT_01202ddc;
+extern const char* BSFadeNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091eec (old: DAT_011f9140)
+extern void* BSXFlags_pTag; // src: XBOX_RETAIL_PDB 0x8308f79c (confidence: medium) (old: DAT_01202ddc)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-char* __cdecl NiGetViewerString_00a7d550(const char*, float);
-char* __cdecl NiGetViewerString_00a7d4d0(const char*, int);
+char* __cdecl NiGetViewerString_9(const char*, float);
+char* __cdecl NiGetViewerString_7(const char*, int);
 struct ViewerBool
 {
     bool value;
@@ -498,7 +499,7 @@ struct FadeViewer
     float nearDist, farDist, lastFade, currentFade, boundRadius, timeSinceUpdate;
     int multType, frameCounter;
     void NiNode_GetViewerStrings(Strings*);
-    Extra* FUN_00a5bdd0(void*);
+    Extra* NiObjectNET_GetExtraData(void*);
     void BSFadeNode_GetViewerStrings(Strings* pkStrings);
 };
 // Appends formatted fade-viewer fields and bit flags from field30 to the strings list, then forwards to an Extra viewer if found.
@@ -511,7 +512,7 @@ void FadeViewer::BSFadeNode_GetViewerStrings(Strings* pkStrings)
 {
     NiNode_GetViewerStrings(pkStrings);
     {
-        char* text = NiViewerStrings_NiGetViewerString_Title(DAT_011f9140);
+        char* text = NiViewerStrings_NiGetViewerString_Title(BSFadeNode_ms_RTTI);
         pkStrings->Add(text);
         float fNearDist = nearDist;
         float fFarDist = farDist;
@@ -530,13 +531,13 @@ void FadeViewer::BSFadeNode_GetViewerStrings(Strings* pkStrings)
         text = (char*)g_memoryManager.Allocate(64);
         BSsprintf(text, 64, "eMultType = %d", multType);
         pkStrings->Add(text);
-        text = NiGetViewerString_00a7d550("fLastFade", lastFade);
+        text = NiGetViewerString_9("fLastFade", lastFade);
         pkStrings->Add(text);
-        text = NiGetViewerString_00a7d550("fCurrentFade", currentFade);
+        text = NiGetViewerString_9("fCurrentFade", currentFade);
         pkStrings->Add(text);
-        text = NiGetViewerString_00a7d550("fTimeSinceUpdate", timeSinceUpdate);
+        text = NiGetViewerString_9("fTimeSinceUpdate", timeSinceUpdate);
         pkStrings->Add(text);
-        text = NiGetViewerString_00a7d4d0("iFrameCounter", frameCounter);
+        text = NiGetViewerString_7("iFrameCounter", frameCounter);
         pkStrings->Add(text);
     }
     {
@@ -569,12 +570,12 @@ void FadeViewer::BSFadeNode_GetViewerStrings(Strings* pkStrings)
         char* text = FlagString("bHighDetail", flag);
         pkStrings->Add(text);
     }
-    Extra* extra = FUN_00a5bdd0(DAT_01202ddc);
+    Extra* extra = NiObjectNET_GetExtraData(BSXFlags_pTag);
     if (extra)
         extra->Viewer(pkStrings);
 }
 
-void FUN_00a5dd70();
+void NiNode_UpdateDownwardPass();
 
 // @fnv 0x00b4ded0
 // src: XBOX_PDB 0x00b4ded0
@@ -582,7 +583,7 @@ void FUN_00a5dd70();
 // pdb params: arUpdateData, aiFlags
 void BSFadeNode_UpdateDownwardPass()
 {
-    FUN_00a5dd70();
+    NiNode_UpdateDownwardPass();
 }
 
 void NiNode_LoadBinary();
@@ -595,10 +596,10 @@ void BSFadeNode_LoadBinary()
     NiNode_LoadBinary();
 }
 
-struct Cls00b4df20
+struct BSFadeNode_View3 // src: XBOX_DEBUG_PDB 0x8313dd38 (old: Cls00b4df20)
 {
-    bool NiNode_IsEqual(Cls00b4df20* other);
-    bool BSFadeNode_IsEqual(Cls00b4df20* apObject);
+    bool NiNode_IsEqual(BSFadeNode_View3* other);
+    bool BSFadeNode_IsEqual(BSFadeNode_View3* apObject);
 };
 
 // @fnv 0x00b4df20
@@ -606,7 +607,7 @@ struct Cls00b4df20
 // pdb: BSFadeNode::IsEqual | BSFadeNode.obj | debug, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres
-bool Cls00b4df20::BSFadeNode_IsEqual(Cls00b4df20* apObject)
+bool BSFadeNode_View3::BSFadeNode_IsEqual(BSFadeNode_View3* apObject)
 {
     return NiNode_IsEqual(apObject);
 }
@@ -684,10 +685,10 @@ struct Fade
     float unk110;
     bool BSFadeNode_CheckFadeRadius(Fade* apCamera, int abNoFade);
 };
-extern unsigned char DAT_011ad7b4;
+extern unsigned char BSFadeNode_bFadeEnabled; // src: XBOX_RETAIL_PDB 0x83034b04 (old: DAT_011ad7b4)
 extern float DAT_011ad7b8[];
 extern int DAT_011f9138;
-extern float DAT_011ad7f4, DAT_011ad7f0;
+extern float BSFadeNode_fDistanceMultiplier, BSFadeNode_fFadeOutAlphaThreshold; // src: XBOX_RETAIL_PDB 0x83034b44 (old: DAT_011ad7f4)
 void RecursiveSetPropertyFadeAlpha(Fade*, float);
 // @fnv 0x00b4eb10
 // src: XBOX_RETAIL_PDB 0x00b4eb10
@@ -697,7 +698,7 @@ void RecursiveSetPropertyFadeAlpha(Fade*, float);
 bool Fade::BSFadeNode_CheckFadeRadius(Fade* apCamera, int abNoFade)
 {
     float alpha = 1.0f;
-    if (DAT_011ad7b4)
+    if (BSFadeNode_bFadeEnabled)
     {
         float scale = apCamera->unk110;
         NiPoint3 vDelta;
@@ -741,15 +742,15 @@ bool Fade::BSFadeNode_CheckFadeRadius(Fade* apCamera, int abNoFade)
             if (dist < 0.0f)
                 dist = 0.0f;
             dist *= scale;
-            float nearDist = unkac * DAT_011ad7f4;
-            float farDist = unkb0 * DAT_011ad7f4;
+            float nearDist = unkac * BSFadeNode_fDistanceMultiplier;
+            float farDist = unkb0 * BSFadeNode_fDistanceMultiplier;
             if (dist > farDist)
                 return false;
             if (dist > nearDist)
             {
                 float range = farDist - nearDist;
                 float fade = 1.0f - (dist - nearDist) / range;
-                if (fade < DAT_011ad7f0)
+                if (fade < BSFadeNode_fFadeOutAlphaThreshold)
                     return false;
             }
         }
@@ -769,21 +770,22 @@ bool Fade::BSFadeNode_CheckFadeRadius(Fade* apCamera, int abNoFade)
 
 class NiCamera;
 
-struct FUN_00b4e030_shell : public BSFadeNode
+struct BSFadeNode_View15 : public BSFadeNode // src: XBOX_RETAIL_PDB 0x828921e8 (old: FUN_00b4e030_shell)
 {
-    bool IsWithinFadeDistance(NiCamera*, float);
+    bool ShouldUpdate(NiCamera*, float);
 };
 
 extern float DAT_011ad7b8[];
-extern float DAT_011ad7f4;
+extern float BSFadeNode_fDistanceMultiplier; // src: XBOX_RETAIL_PDB 0x83034b44 (old: DAT_011ad7f4)
 
 
 // Checks whether the camera is within the node's fade distance, adjusted by a per-state factor, and returns true if the scaled distance is below the fade limit.
 // @fnv 0x00b4e030
+// src: XBOX_RETAIL_PDB 0x828921e8
 // pdb: BSFadeNode::ShouldUpdate | BSFadeNode.obj | debug, call graph, medium
 // pdb params: apCamera, afDistMult
 // pdb locals: ffadeAdjust, fdiff, kDiff, fSqrDist, fadeMult
-bool FUN_00b4e030_shell::IsWithinFadeDistance(NiCamera* apCamera, float afDistMult)
+bool BSFadeNode_View15::ShouldUpdate(NiCamera* apCamera, float afDistMult)
 {
     float ffadeAdjust = *(float*)((char*)apCamera + 0x110);
     if (*(int*)((char*)this + 0xc4) == 9)
@@ -801,7 +803,7 @@ bool FUN_00b4e030_shell::IsWithinFadeDistance(NiCamera* apCamera, float afDistMu
     if (fDist < 0.0f)
         fDist = 0.0f;
     float fadeMult = fDist * ffadeAdjust;
-    if (fadeMult > *(float*)((char*)this + 0xb0) * DAT_011ad7f4)
+    if (fadeMult > *(float*)((char*)this + 0xb0) * BSFadeNode_fDistanceMultiplier)
         return false;
     return true;
 }
@@ -900,22 +902,22 @@ struct FadeQueueHolder
     FadeQueue* m_pQueue;
 };
 
-extern char DAT_011ad7b4;
+extern char BSFadeNode_bFadeEnabled; // src: XBOX_RETAIL_PDB 0x83034b04 (old: DAT_011ad7b4)
 extern float DAT_011ad7b8[11];
 extern float DAT_011ad7e4;
 extern float DAT_011ad7e8;
 extern float DAT_011ad7ec;
-extern float DAT_011ad7f0;
-extern float DAT_011ad7f4;
+extern float BSFadeNode_fFadeOutAlphaThreshold; // src: XBOX_RETAIL_PDB 0x83034b40 (confidence: medium) (old: DAT_011ad7f0)
+extern float BSFadeNode_fDistanceMultiplier; // src: XBOX_RETAIL_PDB 0x83034b44 (old: DAT_011ad7f4)
 extern float DAT_011ad7f8;
 extern float DAT_011f63a0;
 extern int DAT_011f9138;
-extern FadeQueueHolder* DAT_011f4748;
+extern FadeQueueHolder* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 extern int BSShaderAccumulator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011fa000 (old: DAT_011fa000/g_011fa000)
 extern char DAT_011f4288[];
 
 float BSMIN(float a, float b);
-float BSMAX_00404010(float a, float b);
+float BSMAX_2(float a, float b);
 bool NiObject_IsKindOf(void* list, FadeQueue* q);
 
 struct FadeNodeObj;
@@ -998,7 +1000,7 @@ struct FadeNodeObj
 // pdb locals: diff, fadjusteddist, ftestnear, bspecialAlphaGroup, fdistance, ffadeperc, ftestfar, apCamera, ffadeadjust, fmaxA, fmult, paccum, pbsAccum
 void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& arCuller)
 {
-    if (!DAT_011ad7b4 || IsCulledFlag())
+    if (!BSFadeNode_bFadeEnabled || IsCulledFlag())
     {
         NiNode_OnVisible(arCuller);
         return;
@@ -1038,10 +1040,10 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& arCuller)
     kDiff = m_kWorldTranslate - pCamera->m_kWorldTranslate;
     fDist = kDiff.Length() * fDist;
     fFadeAmount = 1.0f;
-    float fNear = fNearDistSqr * DAT_011ad7f4;
+    float fNear = fNearDistSqr * BSFadeNode_fDistanceMultiplier;
     if (fDist > fNear)
     {
-        float fFar = fFarDistSqr * DAT_011ad7f4;
+        float fFar = fFarDistSqr * BSFadeNode_fDistanceMultiplier;
         fFadeAmount = 1.0f - (fDist - fNear) / (fFar - fNear);
     }
     if (eMultType == 10)
@@ -1054,7 +1056,7 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& arCuller)
 
     if (eMultType != 8 && iFrameCounter < DAT_011f9138 - 20 && m_fFadeDelta < 600.0f)
     {
-        if (fFadeAmount > DAT_011ad7ec || (IsFadedIn() && fFadeAmount > DAT_011ad7f0))
+        if (fFadeAmount > DAT_011ad7ec || (IsFadedIn() && fFadeAmount > BSFadeNode_fFadeOutAlphaThreshold))
         {
             RecursiveSetPropertyFadeAlpha(this, 1.0f);
             fLastFade = fCurrentFade = 1.0f;
@@ -1073,7 +1075,7 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& arCuller)
     bool bFadeQueuedCur = false;
     if (IsFadedIn() && fTarget > 0.0f && fTarget < 1.0f)
     {
-        FadeQueue* m_pPrimaryTaskProcessor = DAT_011f4748->m_pQueue;
+        FadeQueue* m_pPrimaryTaskProcessor = NiRenderer_ms_pkRenderer->m_pQueue;
         if (NiObject_IsKindOf(&BSShaderAccumulator_ms_RTTI, m_pPrimaryTaskProcessor))
         {
             m_pPrimaryTaskProcessor->RenderBound(m_pcName ? m_pcName : DAT_011f4288, 1);
@@ -1092,10 +1094,10 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& arCuller)
         if (fCurrentFade >= 1.0f)
             m_uiValue1 |= 0x4000;
     }
-    else if ((IsFadedIn() && fFadeAmount < DAT_011ad7f0) ||
-             (fCurrentFade < 1.0f && fCurrentFade > 0.0f && fFadeAmount < DAT_011ad7f0))
+    else if ((IsFadedIn() && fFadeAmount < BSFadeNode_fFadeOutAlphaThreshold) ||
+             (fCurrentFade < 1.0f && fCurrentFade > 0.0f && fFadeAmount < BSFadeNode_fFadeOutAlphaThreshold))
     {
-        fCurrentFade = BSMAX_00404010(0.0f, fCurrentFade - BSMIN(DAT_011f63a0 / DAT_011ad7e8, DAT_011ad7f8));
+        fCurrentFade = BSMAX_2(0.0f, fCurrentFade - BSMIN(DAT_011f63a0 / DAT_011ad7e8, DAT_011ad7f8));
         RecursiveSetPropertyFadeAlpha(this, fCurrentFade);
         fLastFade = fCurrentFade;
         if (fCurrentFade <= 0.0f)
@@ -1105,7 +1107,7 @@ void FadeNodeObj::BSFadeNode_OnVisible(FadeCuller& arCuller)
     if (fCurrentFade > 0.0f && fTarget != 0.0f)
         NiNode_OnVisible(arCuller);
     if (bFadeQueuedCur)
-        DAT_011f4748->m_pQueue->DispatchBatchRenderer();
+        NiRenderer_ms_pkRenderer->m_pQueue->DispatchBatchRenderer();
 }
 }  // namespace fnv_00b4e490
 

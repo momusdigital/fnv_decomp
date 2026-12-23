@@ -6,16 +6,16 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravitystrengthctlr.cpp
 
-extern "C" void* g_01202700;
+extern "C" void* NiPSysGravityStrengthCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091df8 (old: g_01202700)
 
 // @fnv 0x00c2a8a0
 // src: COMMUNITY 0x00c2a8a0
 void* __cdecl NiPSysGravityStrengthCtlr_GetRTTI()
 {
-    return &g_01202700;
+    return &NiPSysGravityStrengthCtlr_ms_RTTI;
 }
 
-extern NiRTTI g_01202548;
+extern NiRTTI NiPSysGravityModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b68 (old: g_01202548)
 inline bool NiObject::IsKindOfType(const NiRTTI* pkRTTI) const
 {
     const NiRTTI* pkMy = GetRTTI();
@@ -35,7 +35,7 @@ struct B00c1bff0
 };
 struct BaseStandIn
 {
-    bool IsTargetParticleSystem(NiObjectNET*);
+    bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiObjectNET*);
     char _pad[0x38];
 };
 // pdb: class NiPSysGravityStrengthCtlr, size 0x40 (here 0x3c), bases: NiPSysModifierFloatCtlr, 0 members
@@ -51,31 +51,31 @@ struct NiPSysGravityStrengthCtlr : BaseStandIn
 // pdb locals: pkModifier
 bool NiPSysGravityStrengthCtlr::InterpTargetIsCorrectType(NiObjectNET* pkTarget)
 {
-    if (!BaseStandIn::IsTargetParticleSystem(pkTarget))
+    if (!BaseStandIn::NiPSysModifierCtlr_InterpTargetIsCorrectType(pkTarget))
         return false;
     NiPSysModifier* pkModifier = (NiPSysModifier*)((B00c1bff0*)pkTarget)->FUN_00c1b0f0((void*)&m_p38);
     if (!pkModifier)
         return false;
-    return pkModifier->IsKindOfType(&g_01202548);
+    return pkModifier->IsKindOfType(&NiPSysGravityModifier_ms_RTTI);
 }
 
 namespace fnv_00c2a960 {
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_2(void*);
 struct NiPSysGravityStrengthCtlr
 {
-    void GetViewerStrings_00c2a960(StrArr*);
+    void NiPSysGravityStrengthCtlr_GetViewerStrings(StrArr*);
 };
-// Appends the string returned by _FUN_00a7d330(g_01202700) to pkStrings, growing the array if it is full.
+// Appends the string returned by NiGetViewerString_2(NiPSysGravityStrengthCtlr_ms_RTTI) to pkStrings, growing the array if it is full.
 // @fnv 0x00c2a960
-// src: XBOX_PDB 0x00c2a960
+// src: XBOX_RETAIL_PDB 0x828880b0 (was XBOX_PDB)
 // pdb: NiPSysGravityStrengthCtlr::GetViewerStrings | NiPSysGravityStrengthCtlr.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysGravityStrengthCtlr::GetTargetFloatValue
 // pdb params: pkStrings
-void NiPSysGravityStrengthCtlr::GetViewerStrings_00c2a960(StrArr* pkStrings)
+void NiPSysGravityStrengthCtlr::NiPSysGravityStrengthCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* pStr = _FUN_00a7d330(g_01202700);
+    char* pStr = NiGetViewerString_2(NiPSysGravityStrengthCtlr_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
@@ -110,15 +110,15 @@ class C2A8C0Base
     int unk3C;
 };
 
-class C2A8C0Object : public C2A8C0Base
+class NiPSysGravityStrengthCtlr_View : public C2A8C0Base // src: EXE 0x010bf1ac (old: C2A8C0Object)
 {
   public:
-    __forceinline C2A8C0Object() throw()
+    __forceinline NiPSysGravityStrengthCtlr_View() throw()
     {}
-    virtual ~C2A8C0Object();
+    virtual ~NiPSysGravityStrengthCtlr_View();
 
-    void CopyMemberData(C2A8C0Object* pkDest, C2A8C0CloningProcess& kCloning);
-    C2A8C0Object* NiPSysGravityStrengthCtlr_CreateClone(C2A8C0CloningProcess& kCloning);
+    void CopyMemberData(NiPSysGravityStrengthCtlr_View* pkDest, C2A8C0CloningProcess& kCloning);
+    NiPSysGravityStrengthCtlr_View* NiPSysGravityStrengthCtlr_CreateClone(C2A8C0CloningProcess& kCloning);
 };
 
 // @fnv 0x00c2a8c0
@@ -126,9 +126,9 @@ class C2A8C0Object : public C2A8C0Base
 // pdb: NiPSysGravityStrengthCtlr::CreateClone | NiPSysGravityStrengthCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-C2A8C0Object* C2A8C0Object::NiPSysGravityStrengthCtlr_CreateClone(C2A8C0CloningProcess& kCloning)
+NiPSysGravityStrengthCtlr_View* NiPSysGravityStrengthCtlr_View::NiPSysGravityStrengthCtlr_CreateClone(C2A8C0CloningProcess& kCloning)
 {
-    C2A8C0Object* pkDest = new C2A8C0Object;
+    NiPSysGravityStrengthCtlr_View* pkDest = new NiPSysGravityStrengthCtlr_View;
     CopyMemberData(pkDest, kCloning);
     return pkDest;
 }

@@ -34,7 +34,7 @@ public:
     static void SetActiveRenderer(void* renderer);
 
     void DestroyPass();
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
     void NiD3DPass_SetVertexShader(NiD3DPixelShader* pkVertexShader);
     void NiD3DPass_SetPixelShader(NiD3DVertexShader* pkPixelShader);
     void DeleteThis();

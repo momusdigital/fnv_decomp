@@ -29,7 +29,7 @@ struct FUN_00b3ed20_range
     unsigned int m_uEnd;
 };
 unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_00b3ed20_cls
+struct CTreeFileAccess_View5 // src: XBOX_DEBUG_PDB 0x8309d0d8 (old: FUN_00b3ed20_cls)
 {
     unsigned int m_nCursor;
     FUN_00b3ed20_range m_range;
@@ -51,12 +51,12 @@ struct S_00b3ed80
     void* GetNextElement();
 };
 // Constructor of an object whose base class constructor lives in another unit.
-struct FUN_00b40150_base
+struct CIdvCamera_View4 // src: XBOX_DEBUG_PDB 0x8309dda8 (old: FUN_00b40150_base)
 {
     virtual void vBaseSlot();
-    FUN_00b40150_base();
+    CIdvCamera_View4();
 };
-struct FUN_00b40150_cls : public FUN_00b40150_base
+struct CBillboardLeaf_View2 : public CIdvCamera_View4 // src: EXE 0x010a58fc (old: FUN_00b40150_cls)
 {
     int m_unk04;
     int m_unk08;
@@ -71,7 +71,7 @@ struct FUN_00b40150_cls : public FUN_00b40150_base
     float m_f44;
     int m_i48;
 
-    FUN_00b40150_cls();
+    CBillboardLeaf_View2();
 };
 
 struct Alloc_00b3ee40
@@ -80,7 +80,7 @@ struct Alloc_00b3ee40
     {}
 };
 extern unsigned int DAT_010173f0;
-struct Str_00b3ee40
+struct std_basic_string_View9 // src: XBOX_RETAIL_PDB 0x82337210 (old: Str_00b3ee40)
 {
     int f00;
     union
@@ -90,28 +90,28 @@ struct Str_00b3ee40
     } bx;
     unsigned int mysize;
     unsigned int myres;
-    Str_00b3ee40()
+    std_basic_string_View9()
     {
         int k;
         Alloc_00b3ee40 c;
         Alloc_00b3ee40* pal = &c;
         int j, o, e, t, f7;
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
     }
-    Str_00b3ee40(const Str_00b3ee40& rhs)
+    std_basic_string_View9(const std_basic_string_View9& rhs)
     {
         int k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16;
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         AssignSubstring(rhs, 0, DAT_010173f0);
     }
-    ~Str_00b3ee40()
+    ~std_basic_string_View9()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
-    void fopen_0044a730(bool, unsigned int);
-    Str_00b3ee40& AssignSubstring(const Str_00b3ee40&, unsigned int, unsigned int);
-    Str_00b3ee40& AppendChars(unsigned int, char);
-    Str_00b3ee40& operator+=(char ch)
+    void std_basic_string__Tidy(bool, unsigned int);
+    std_basic_string_View9& AssignSubstring(const std_basic_string_View9&, unsigned int, unsigned int);
+    std_basic_string_View9& AppendChars(unsigned int, char);
+    std_basic_string_View9& operator+=(char ch)
     {
         int k;
         char c;
@@ -142,15 +142,15 @@ struct SpeedTreeFileInput
     unsigned int pos;
     Buf_00b3ee40 buf;
     int GetNextElement();
-    Str_00b3ee40 CTreeFileAccess_ParseString();
+    std_basic_string_View9 CTreeFileAccess_ParseString();
 };
 // @fnv 0x00b3ee40
 // src: COMMUNITY 0x00b3ee40
 // pdb: CTreeFileAccess::ParseString | FileAccess.obj | retail, upstream name already matches, high
 // pdb locals: nLength, strReturn, i
-Str_00b3ee40 SpeedTreeFileInput::CTreeFileAccess_ParseString()
+std_basic_string_View9 SpeedTreeFileInput::CTreeFileAccess_ParseString()
 {
-    Str_00b3ee40 s;
+    std_basic_string_View9 s;
     int count4 = GetNextElement();
     for (int i3 = 0; i3 < count4; i3++)
     {

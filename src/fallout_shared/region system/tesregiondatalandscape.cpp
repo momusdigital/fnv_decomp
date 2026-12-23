@@ -110,8 +110,8 @@ struct LandscapeOperations : TESRegionDataLandscape
     bool HasModel();
     void SetFullName(BSStringT<char>& aDest);
     void SaveLandscapeData();
-    bool SetTextureName(const Flt& aCanopyShadowTexture);
-    LandscapeCopy* CloneLandscapeData();
+    bool TESRegionDataLandscape_SetCanopyShadowTexture(const Flt& aCanopyShadowTexture);
+    LandscapeCopy* TESRegionDataLandscape_Copy();
 };
 
 // Returns true if the landscape texture has a non-empty path.
@@ -151,9 +151,10 @@ struct Flt
 };
 int __cdecl CompareTexturePaths(const char*, const char*);
 // @fnv 0x004f2ab0
+// src: XBOX_RETAIL_PDB 0x8231e1c8
 // pdb: TESRegionDataLandscape::SetCanopyShadowTexture | TESRegionDataLandscape.obj | retail, vtable slot, high
 // pdb params: aCanopyShadowTexture
-bool __thiscall LandscapeOperations::SetTextureName(const Flt& aCanopyShadowTexture)
+bool __thiscall LandscapeOperations::TESRegionDataLandscape_SetCanopyShadowTexture(const Flt& aCanopyShadowTexture)
 {
     if (m_pLandscapeTexture)
     {
@@ -174,9 +175,9 @@ struct TextureFormatPreferences
     int m_iWordAt04;
     int m_8;
 };
-extern GO g_011c7f0c;
+extern GO TESRegionDataLandscape_spDefaultFullMaskTextureProp; // src: XBOX_RETAIL_PDB 0x83067f88 (confidence: medium) (old: g_011c7f0c)
 float RandomFloat(float, float);
-// Creates a 64x64 random RGBA NiPixelData, wraps it in a texturing property named DefaultFullMaskTextureProp, caches it in g_011c7f0c and returns it.
+// Creates a 64x64 random RGBA NiPixelData, wraps it in a texturing property named DefaultFullMaskTextureProp, caches it in TESRegionDataLandscape_spDefaultFullMaskTextureProp and returns it.
 // @fnv 0x004f2ee0
 // src: XBOX_RETAIL_PDB 0x004f2ee0
 // pdb: TESRegionDataLandscape::GetDefaultFullMaskTextureProp | TESRegionDataLandscape.obj | retail, string-set bridge, high
@@ -188,8 +189,8 @@ NiTexturingProperty* TESRegionDataLandscape_GetDefaultFullMaskTextureProp()
     unsigned int iy;
     TextureFormatPreferences myPrefs;
     unsigned int ix;
-    if ((NiTexturingProperty*)g_011c7f0c)
-        return g_011c7f0c;
+    if ((NiTexturingProperty*)TESRegionDataLandscape_spDefaultFullMaskTextureProp)
+        return TESRegionDataLandscape_spDefaultFullMaskTextureProp;
     ppixeldata = new NiPixelData(64, 64, &gNiPoint3StartupSrc, 1, 1);
     ppixels = ppixeldata->NiPixelData_GetPixels(0, 0);
     for (iy = 0; iy < 64; iy++)
@@ -204,9 +205,9 @@ NiTexturingProperty* TESRegionDataLandscape_GetDefaultFullMaskTextureProp()
     }
     ppixeldata->AddString();
     InitIntArray((int*)&myPrefs);
-    g_011c7f0c = new NiTexturingProperty(ppixeldata, NiFixedString("DefaultFullMaskTextureProp"), myPrefs);
-    ((NiTexturingProperty*)g_011c7f0c)->SetBaseMapClampMode(0);
-    return g_011c7f0c;
+    TESRegionDataLandscape_spDefaultFullMaskTextureProp = new NiTexturingProperty(ppixeldata, NiFixedString("DefaultFullMaskTextureProp"), myPrefs);
+    ((NiTexturingProperty*)TESRegionDataLandscape_spDefaultFullMaskTextureProp)->SetBaseMapClampMode(0);
+    return TESRegionDataLandscape_spDefaultFullMaskTextureProp;
 }
 
 // The shared landscape header has no explicit copy constructor. Retain this
@@ -222,9 +223,10 @@ class LandscapeCopy : public TESRegionData
 
 // Allocates a copy of this landscape region and its texture.
 // @fnv 0x004f2b10
+// src: XBOX_RETAIL_PDB 0x8231e288
 // pdb: TESRegionDataLandscape::Copy | TESRegionDataLandscape.obj | retail, vtable slot, high
 // pdb locals: pdata
-LandscapeCopy* LandscapeOperations::CloneLandscapeData()
+LandscapeCopy* LandscapeOperations::TESRegionDataLandscape_Copy()
 {
     LandscapeCopy* pdata = new LandscapeCopy(*(const LandscapeCopy*)this);
     return pdata;
@@ -267,8 +269,8 @@ struct ThisT
     unsigned char m_05;
     unsigned char m_06;
     unsigned char TESRegionData_GetOverride();
-    void FUN_004f15a0(int v);
-    bool FUN_004f15c0(unsigned char v);
+    void TESForm_SetFormType(int v);
+    bool TESRegionData_SetPriority(unsigned char v);
     unsigned char TESRegionData_GetPriority();
     void __thiscall UpdateFromSource(ThisT* apRegionData, int aiTotalBlending);
 };
@@ -286,8 +288,8 @@ void __thiscall ThisT::UpdateFromSource(ThisT* apRegionData, int aiTotalBlending
         return;
     if (m_05)
     {
-        FUN_004f15a0(a1p->TESRegionData_GetOverride());
-        FUN_004f15c0(a1p->TESRegionData_GetPriority());
+        TESForm_SetFormType(a1p->TESRegionData_GetOverride());
+        TESRegionData_SetPriority(a1p->TESRegionData_GetPriority());
         a1p->Slot10(&str3);
         Slot11(&str3);
     }
@@ -305,8 +307,8 @@ void __thiscall ThisT::UpdateFromSource(ThisT* apRegionData, int aiTotalBlending
                 {
                     if (a1p->TESRegionData_GetPriority() > TESRegionData_GetPriority())
                     {
-                        FUN_004f15a0(a1p->TESRegionData_GetOverride());
-                        FUN_004f15c0(a1p->TESRegionData_GetPriority());
+                        TESForm_SetFormType(a1p->TESRegionData_GetOverride());
+                        TESRegionData_SetPriority(a1p->TESRegionData_GetPriority());
                         a1p->Slot10(&str3);
                         Slot11(&str3);
                     }
@@ -317,8 +319,8 @@ void __thiscall ThisT::UpdateFromSource(ThisT* apRegionData, int aiTotalBlending
             {
                 if (a1p->TESRegionData_GetOverride())
                 {
-                    FUN_004f15a0(a1p->TESRegionData_GetOverride());
-                    FUN_004f15c0(a1p->TESRegionData_GetPriority());
+                    TESForm_SetFormType(a1p->TESRegionData_GetOverride());
+                    TESRegionData_SetPriority(a1p->TESRegionData_GetPriority());
                     a1p->Slot10(&str3);
                     Slot11(&str3);
                 }
@@ -333,7 +335,7 @@ void __thiscall ThisT::UpdateFromSource(ThisT* apRegionData, int aiTotalBlending
                     f += (float)((100 - a1p->TESRegionData_GetPriority()) * TESRegionData_GetPriority() +
                                  a1p->TESRegionData_GetPriority() * a1p->TESRegionData_GetPriority());
                     f *= DAT_01023b88;
-                    FUN_004f15c0((unsigned char)floor(f));
+                    TESRegionData_SetPriority((unsigned char)floor(f));
                 }
             }
         }

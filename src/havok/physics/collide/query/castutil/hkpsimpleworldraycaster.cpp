@@ -147,7 +147,7 @@ struct S_00cfa890_Filter
                                                const S_00cfa890_Collidable& col) const;
 };
 
-struct S_00cfa890_RayCaster
+struct hkpSimpleWorldRayCaster_View3 // src: XBOX_RETAIL_PDB 0x829d6090 (old: S_00cfa890_RayCaster)
 {
     void* vtbl;
     const S_00cfa890_RayInput* m_pRayCastInput;
@@ -155,14 +155,15 @@ struct S_00cfa890_RayCaster
     S_00cfa890_Output* m_result;
     S_00cfa890_ShapeRayInput m_kShapeRayInput;
 
-    float RayCastCollidable(const S_00cfa890_Handle* broadPhaseHandle, int castIndex);
+    float addBroadPhaseHandle(const S_00cfa890_Handle* broadPhaseHandle, int castIndex);
 };
 
 // Transforms the ray into the collidable's local space, tests its shape for a hit, and stores the hit fraction and root collidable in m_result.
 // @fnv 0x00cfa890
+// src: XBOX_RETAIL_PDB 0x829d6090
 // pdb: hkpSimpleWorldRayCaster::addBroadPhaseHandle | hkpSimpleWorldRayCaster.obj | retail, vtable slot, high
 // pdb params: broadPhaseHandle, castIndex
-float S_00cfa890_RayCaster::RayCastCollidable(const S_00cfa890_Handle* broadPhaseHandle, int castIndex)
+float hkpSimpleWorldRayCaster_View3::addBroadPhaseHandle(const S_00cfa890_Handle* broadPhaseHandle, int castIndex)
 {
     const S_00cfa890_Collidable* col = (const S_00cfa890_Collidable*)broadPhaseHandle->getOwner();
     const S_00cfa890_Shape* shape = col->m_pCollisionShape;

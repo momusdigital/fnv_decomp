@@ -137,12 +137,12 @@ public:
     void AddActivatingRef(TESObjectREFR* apRef);
     BoundNodeV* TESObjectCELL_GetMultiBoundNode(RefV* apRef);
     BSPortalGraph* GetPortalGraph();
-    NiNode* Get3D_00545cb0();
-    void* FUN_00546c20();
+    NiNode* TESObjectCELL_Get3D();
+    void* TESObjectCELL_GetEncounterZone();
     void __thiscall SetDetachTime_0();
     void GetInteriorLocalMapTexture(void* aiSectionX, unsigned int aiSectionY, Helper62d0* aspTexture);
     void TESObjectCELL_TakeInteriorLocalMapPicture(void* aiSectionX, unsigned int aiSectionY, GO* aspRenderedTexture);
-    void __thiscall SetImageSpace_00547750(int value);
+    void __thiscall TESObjectCELL_SetImageSpace(int value);
     TESWaterForm* Actor_GetRadiationLevel();
     void FillBarterContainer(Ref54* apActor, Destination54* apBarterContainer);
     void SaveGameTest();
@@ -156,12 +156,12 @@ public:
     void TESObjectCELL_GetCOCPlacementInfo(CellPoint3* position, CellPoint3* rotation);
     void TESObjectCELL_GetCOCPlacementInfo(NiPoint3* position, NiPoint3* rotation);
     void TESObjectCELL_DetermineCOCPlacement(NiPoint3* aOutPos, NiPoint3* aOutRot);
-    bool FUN_00550200(NiPoint3* position);
+    bool TESObjectCELL_IsPointInCellExterior(NiPoint3* position);
     bool LoadAllTempData();
     RefX* CreateLootBagAtRef(RefX* apRef);
     void TESObjectCELL_FillLootBag(RefX* apBagRef);
     void TESObjectCELL_SetHasTempData(bool active);
-    bool FUN_005516c0();
+    bool TESObjectCELL_GetPersistentCell();
     unsigned char NavMeshRender_GetDraw();
     void AdjustCoordForNorthRotation(NiPoint3& aStartCoord, NiPoint3& aOutCoord, bool abClockwise);
     void QueueReferences(bool abHighPriorityOnly);
@@ -180,19 +180,19 @@ public:
     void RegisterReferenceInCell(TESObjectREFR* reference);
     TESGlobal* GetOwnershipGlobal();
     unsigned int GetDetachTime();
-    BGSAcousticSpace* GetAcousticSpace_00547590();
+    BGSAcousticSpace* TESObjectCELL_GetAcousticSpace();
     ImpactSwap* GetImpactSwap();
     NiNode* GetLightMarkerNode();
     NiNode* GetActorNode();
     void AttachSounds(bool attach);
     void SetWorldSpace(TESWorldSpace* world);
-    void SetTempDataOffset_0054de80(int value);
+    void TESObjectCELL_SetTempDataOffset(int value);
     unsigned int GetInteriorOffset();
     bool GetHasTempData();
-    void SetAltered_00552900(bool altered);
+    void TESObjectCELL_SetAltered(bool altered);
     void SetupMopp();
-    void RevertBGS_00555a50(BGSLoadFormBuffer* buffer);
-    void SetLightingTemplate_00558b60(BGSLightingTemplate* lightingTemplate);
+    void TESObjectCELL_Revert(BGSLoadFormBuffer* buffer);
+    void TESObjectCELL_SetLightingTemplate(BGSLightingTemplate* lightingTemplate);
     bool GetLightingTemplateInheritanceFlag(unsigned int mask);
     void RemoveAutoWaterReferenceFromReferencesCurrentWater(int apThis);
     void ActivateAllSubmergedReferencesIslands();
@@ -204,13 +204,13 @@ public:
     void AttachMultiBoundNodes();
     bool RunScripts(bool, bool);
     void CalcLeveledCreatures(bool);
-    void LoadGame_00555740(BGSLoadFormBuffer* buffer);
+    void TESObjectCELL_LoadGame_2(BGSLoadFormBuffer* buffer);
     bool GetWaterHeight(void* arPos, float* height);
     void UpdateCellExtraData(BSExtraData* aiTime, bool abForce);
     int GetCanopyShadowMask(int, int);
     void AddReference_0(TESObjectREFR* reference);
     void LockAndProcessPerks();
-    void FUN_00541ac0();
+    void TESObjectCELL_CellRefLockEnter();
     void TESObjectCELL_CellRefLockLeave();
     void* GetRefList_009604f0(unsigned char flag);
     void ChangeProcessLevel(unsigned char abChangeLevel);
@@ -218,17 +218,17 @@ public:
     bool IsActorCellOwner(Actor* actor);
     bool TESObjectCELL_GetAttached();                     // 0x00450ff0 (HighProcess::Update 0x008eeec0)
     int TESObjectCELL_GetOwnershipRank();
-    bool IsOwnedBy_00546ee0(TESActorBase* actorBase);
-    void InitLoadGameBGS_005559d0(BGSLoadFormBuffer* buffer);
-    void Save_00541ce0();
-    bool Compare_00543c50(TESForm* form);
+    bool IsActorBaseCellOwner(TESActorBase* actorBase);
+    void TESObjectCELL_InitLoadGame_2(BGSLoadFormBuffer* buffer);
+    void TESObjectCELL_Save();
+    bool TESObjectCELL_Compare(TESForm* form);
 
     bool PickWorldDistance(NiPick* apPick, int aOrigin, int aDir, float afDistance, char acNodeFlags);
     NiAVObject* ChildNodeAt(int index);
     bool SaveCellToFile(CellFileStub* apFile);
     bool SaveCellToFile(TESFile* file);
     void SaveReferences(CellFileStub* apFile);
-    bool FUN_00460340();
+    bool TESForm_GetAltered();
     bool TestObjectAgainstRoom(AObj* apRef, P2Obj* apRef3D, int apBoundRef,
                       unsigned char* abFoundRoom, unsigned char abMultipleRoomTest);
     void Prepare();
@@ -237,8 +237,8 @@ public:
     bool IsInteriorCell();
     void ProcessCellRefs();
     void DetachHavok();
-    SeenData_Stub* FUN_00555bc0();
-    unsigned short GetSaveSize_00554b90(unsigned int aiFlags);
+    SeenData_Stub* TESObjectCELL_GetSeenData();
+    unsigned short TESObjectCELL_GetSaveSize(unsigned int aiFlags);
 
     static void InitializeCell();
     static unsigned int InitializeTESResources(

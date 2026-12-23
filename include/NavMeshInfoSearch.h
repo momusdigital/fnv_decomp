@@ -22,7 +22,7 @@ public:
     virtual bool HasReachedGoal(const AStarNodeType* pNode);
 
     void* DestroyAndFree(unsigned int flags);
-    bool SetupNavMeshSearch(PathingActorData* apActorLockData, void* aStartLocation,
+    bool NavMeshInfoSearch_Pathfind(PathingActorData* apActorLockData, void* aStartLocation,
         void* apStartMesh, void* aGoalLocation, void* apGoalMesh,
         void* apReturnNodes, void* apReturnLinks, int aeDoorLockDisposition);
 

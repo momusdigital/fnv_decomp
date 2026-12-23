@@ -152,7 +152,7 @@ struct FUN_00a269f0_Class
 {
     void ReadTwoShorts(int);
 };
-struct FUN_00a257c0_Class
+struct Controls_View9 // src: XBOX_RETAIL_PDB 0x827e1ef8 (old: FUN_00a257c0_Class)
 {
     void Controls_Poll(float v);
 };
@@ -161,7 +161,7 @@ struct FUN_00a257c0_Class
 // pdb: Controls::Poll | XControls.obj | retail, upstream name already matches, high
 // pdb params: fTime, bDoSwapsOnDisconnect, bClearOnSwap
 // pdb locals: uiTime
-void FUN_00a257c0_Class::Controls_Poll(float afValue)
+void Controls_View9::Controls_Poll(float afValue)
 {
     if (DAT_011f35c8 && *(unsigned char*)((char*)this + 0x1b88))
     {
@@ -531,14 +531,14 @@ char FUN_00a25da0_Class::nullsub_304()
 
 void* _memmove(void* dst, const void* src, unsigned int count);
 
-struct FUN_00a25e20_Class
+struct XGamerProfile_View4 // src: XBOX_DEBUG_PDB 0x82f9b688 (old: FUN_00a25e20_Class)
 {
-    void UpdateFields_00a25e20(int* a, int* b, void* src);
+    void WriteSettingToBuffer(int* a, int* b, void* src);
 };
 
 // @fnv 0x00a25e20
-// src: GUESS 0x00a25e20 (confidence: low)
-void FUN_00a25e20_Class::UpdateFields_00a25e20(int* a, int* b, void* src)
+// src: XBOX_DEBUG_PDB 0x82f9b688
+void XGamerProfile_View4::WriteSettingToBuffer(int* a, int* b, void* src)
 {
     int size = 4;
     int* dst2 = (int*)*a;
@@ -601,19 +601,19 @@ void FUN_00a25f10_Class::CopyBytesToBuffer(int* pBufferPtr, int* b, void* src)
     *pBufferPtr += nA;
 }
 
-struct FUN_00a26220_Class
+struct BSSimpleList_View7 // src: XBOX_DEBUG_PDB 0x82f9be08 (confidence: medium) (old: FUN_00a26220_Class)
 {
     unsigned int ProcessAndReturnValue_00a26220();
-    unsigned int FUN_00a26240();
+    unsigned int BSSimpleList_Destructor();
 };
 // @fnv 0x00a26220
 // src: GUESS 0x00a26220 (confidence: low)
-unsigned int FUN_00a26220_Class::ProcessAndReturnValue_00a26220()
+unsigned int BSSimpleList_View7::ProcessAndReturnValue_00a26220()
 {
     int a;
     int b;
     int c;
-    return FUN_00a26240();
+    return BSSimpleList_Destructor();
 }
 
 extern "C" __declspec(dllimport) unsigned int __stdcall GetTickCount();
@@ -2795,7 +2795,7 @@ unsigned int A24080Property::GetFlagForType(int iType)
     return uiFlag;
 }
 
-struct FUN_00a25180_cls
+struct Controls_View2 // src: XBOX_RETAIL_PDB 0x827e24c8 (old: FUN_00a25180_cls)
 {
     void Controls_RemoveDuplicateControls(int a, int b);
     void Controls_SetActionMapping(int a1, int a2, unsigned char a3);
@@ -2804,7 +2804,7 @@ struct FUN_00a25180_cls
 // Skips the write for a2==0 with a3 in {0xb7,1,0x29}; otherwise calls FUN_00a24eb0(a2,a3) and stores a3 at this + a2*0x1c + a1 + 0x1b94.
 // @fnv 0x00a25180
 // src: COMMUNITY 0x00a25180
-void FUN_00a25180_cls::Controls_SetActionMapping(int aiOffset, int a2, unsigned char a3)
+void Controls_View2::Controls_SetActionMapping(int aiOffset, int a2, unsigned char a3)
 {
     if (a2 == 0 && (a3 == 0xb7 || a3 == 1 || a3 == 0x29))
     {
@@ -4734,7 +4734,7 @@ struct InputPair
     int unk00;
     int unk04;
 };
-struct FUN_00a259b0
+struct XGamerProfile_View3 // src: XBOX_RETAIL_PDB 0x827e2fa8 (confidence: medium) (old: FUN_00a259b0)
 {
     unsigned char keys[4];
     unsigned char unk04;
@@ -4782,16 +4782,17 @@ struct FUN_00a259b0
     int unk3b4;
     unsigned char buf3b8[0x13ec0];
     int unk14278;
-    FUN_00a259b0();
+    XGamerProfile_View3();
 };
 
 // Zeroes the object's buffers and key array, then sets default flag and index fields to their initial values.
 // @fnv 0x00a259b0
+// src: XBOX_RETAIL_PDB 0x827e2fa8 (confidence: medium)
 // pdb: XGamerProfile::ReadSettings | XGamerProfile.obj | retail, object-file run extension, low
 // pdb note: debug build links it to XGamerProfile::XGamerProfile
 // pdb params: apData, awSize
 // pdb locals: ffloat, bbool, pdifficultySetting, pdata, uint, pkillcamSetting, iint, psetting
-FUN_00a259b0::FUN_00a259b0()
+XGamerProfile_View3::XGamerProfile_View3()
 {
     int i;
     InputPair& pair = unk3ac;
@@ -4853,11 +4854,11 @@ void S::nullsub_311()
 {}
 
 extern int* DAT_011f63a8;
-extern int DAT_011f3638;
+extern int uXenonPresenceUpdateInterval; // src: XBOX_RETAIL_PDB 0x83031f30 (old: DAT_011f3638)
 extern int DAT_011f363c;
 extern int DAT_01202800;
 
-struct S_00a25c80_Class
+struct XGamerProfile_View7 // src: XBOX_RETAIL_PDB 0x827e28a8 (confidence: medium) (old: S_00a25c80_Class)
 {
     int m_00;
     unsigned char m_04;
@@ -4917,12 +4918,12 @@ struct S_00a25c80_Class
     unsigned char m_85;
     unsigned char m_86;
     unsigned char m_87;
-    void ProcessAndReturnValue_00a25c80();
+    void UpdatePresence();
 };
 
 // @fnv 0x00a25c80
-// src: GUESS 0x00a25c80 (confidence: low)
-void S_00a25c80_Class::ProcessAndReturnValue_00a25c80()
+// src: XBOX_RETAIL_PDB 0x827e28a8 (confidence: medium)
+void XGamerProfile_View7::UpdatePresence()
 {
     if (!(*(reinterpret_cast<unsigned char*>(this) + this->m_68) != 0 &&
           *(reinterpret_cast<unsigned char*>(this) + 4) != 0 &&
@@ -4934,10 +4935,10 @@ void S_00a25c80_Class::ProcessAndReturnValue_00a25c80()
         int* unused = DAT_011f63a8;
         if (this->m_87 == 0)
         {
-            int* p = ((int*)&DAT_011f3638) ? &DAT_011f363c : (DAT_01202800 = 0, &DAT_01202800);
+            int* p = ((int*)&uXenonPresenceUpdateInterval) ? &DAT_011f363c : (DAT_01202800 = 0, &DAT_01202800);
             if (*p != 0)
             {
-                int* q = ((int*)&DAT_011f3638) ? &DAT_011f363c : (DAT_01202800 = 0, &DAT_01202800);
+                int* q = ((int*)&uXenonPresenceUpdateInterval) ? &DAT_011f363c : (DAT_01202800 = 0, &DAT_01202800);
                 (void)q;
             }
         }
@@ -5044,7 +5045,7 @@ struct FUN_00a26410_arg
 
 struct FUN_00a26a50_Class
 {
-    unsigned short UpdateState_00a26a50(FUN_00a26410_arg* a, unsigned int b);
+    unsigned short EvaluateSquareWave(FUN_00a26410_arg* a, unsigned int b);
 };
 
 struct FUN_00a26410_cls : FUN_00a26a50_Class
@@ -5064,7 +5065,7 @@ unsigned short FUN_00a26410_cls::ClampOrDispatchValue(FUN_00a26410_arg* a, unsig
         value = (unsigned short)(a->m_00 > 0xffff ? 0xffff : a->m_00);
         break;
     case 1:
-        value = this->UpdateState_00a26a50(a, uiValue);
+        value = this->EvaluateSquareWave(a, uiValue);
         break;
     }
     return value;
@@ -5104,13 +5105,13 @@ double __cdecl FUN_00eca060(double v);
 
 struct FUN_00a26a50_cls
 {
-    unsigned short UpdateState_00a26a50(unsigned int* p, unsigned int angle);
+    unsigned short EvaluateSquareWave(unsigned int* p, unsigned int angle);
 };
 
 // Computes a scaled value from *p and angle, then returns *p when angle mod 360 is in [0,180), otherwise 0.
 // @fnv 0x00a26a50
-// src: GUESS 0x00a26a50 (confidence: low)
-unsigned short FUN_00a26a50_cls::UpdateState_00a26a50(unsigned int* puiValue, unsigned int angle)
+// src: GUESS 0x00a26a50 (confidence: medium)
+unsigned short FUN_00a26a50_cls::EvaluateSquareWave(unsigned int* puiValue, unsigned int angle)
 {
     unsigned short usResult;
     usResult = (unsigned short)((double)*puiValue * (FUN_00eca060((double)angle * DAT_01023128) + DAT_01012070) /
@@ -7070,7 +7071,7 @@ void Controller::Controls_Rumble(float leftMotor, float rightMotor, int timeInMi
 
 int __cdecl FUN_00ec68e4(const char* name, unsigned int a1);
 
-class FUN_00a261a0_cls
+class XGamerProfile_View5 // src: XBOX_RETAIL_PDB 0x827e2af0 (old: FUN_00a261a0_cls)
 {
   public:
     int XGamerProfile_GetContentBit(unsigned int cCode);
@@ -7081,7 +7082,7 @@ class FUN_00a261a0_cls
 // pdb: XGamerProfile::GetContentBit | XGamerProfile.obj | retail, string-set bridge, high
 // pdb params: cCode
 // pdb locals: codes, i
-int FUN_00a261a0_cls::XGamerProfile_GetContentBit(unsigned int cCode)
+int XGamerProfile_View5::XGamerProfile_GetContentBit(unsigned int cCode)
 {
     const char* names[4];
     names[0] = "Classic";
@@ -7233,7 +7234,7 @@ void WaveController::UpdateWaveChannel(int channel, short* output, unsigned int 
 
 void SettingT_INIPrefSettingCollection_InitCollection();
 namespace a260 {
-extern SettingCollectionList<Setting>* DAT_011f35a0;
+extern SettingCollectionList<Setting>* SettingT_pCollection; // src: XBOX_RETAIL_PDB 0x8308d83c (confidence: medium) (old: DAT_011f35a0)
 }
 class RedeemedContentA26
 {
@@ -7256,7 +7257,7 @@ bool RedeemedContentA26::XGamerProfile_IsCodeRedeemed(unsigned int cCode)
     int unk24;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingCollectionList<Setting>* pForm;
-    pForm = a260::DAT_011f35a0;
+    pForm = a260::SettingT_pCollection;
     Setting* r;
     r = 0;
     pForm->Get("uiRedeemedContent:GamePlay", r);
@@ -7264,7 +7265,7 @@ bool RedeemedContentA26::XGamerProfile_IsCodeRedeemed(unsigned int cCode)
     pSetting3 = r;
     {
         unsigned int unk08;
-        return pSetting3 ? (unk08 = ((FUN_00a261a0_cls*)this)->XGamerProfile_GetContentBit(cCode), (*reinterpret_cast<unsigned int*>(&pSetting3->uValue) & unk08) != 0)
+        return pSetting3 ? (unk08 = ((XGamerProfile_View5*)this)->XGamerProfile_GetContentBit(cCode), (*reinterpret_cast<unsigned int*>(&pSetting3->uValue) & unk08) != 0)
                          : false;
     }
 }
@@ -7536,7 +7537,7 @@ bool FUN_00a25fd0_class::WalkToListEndAndReturnTrue()
     return true;
 }
 
-extern unsigned int DAT_011f35a0;
+extern unsigned int SettingT_pCollection; // src: XBOX_RETAIL_PDB 0x8308d83c (confidence: medium) (old: DAT_011f35a0)
 extern int DAT_01202800;
 
 void SettingT_INIPrefSettingCollection_InitCollection();
@@ -7547,7 +7548,7 @@ class RedeemSettingOwner
     void Lookup(const char* name, unsigned int* out);
 };
 
-class FUN_00a26090_cls
+class XGamerProfile_View // src: XBOX_RETAIL_PDB 0x827e3278 (old: FUN_00a26090_cls)
 {
   public:
     int XGamerProfile_RedeemCode(int cCode);
@@ -7560,7 +7561,7 @@ class FUN_00a26090_cls
 // pdb: XGamerProfile::RedeemCode | XGamerProfile.obj | retail, upstream name already matches, high
 // pdb params: cCode
 // pdb locals: bit, pContent
-int FUN_00a26090_cls::XGamerProfile_RedeemCode(int cCode)
+int XGamerProfile_View::XGamerProfile_RedeemCode(int cCode)
 {
     unsigned int unk0;
     unsigned int unk1;
@@ -7569,7 +7570,7 @@ int FUN_00a26090_cls::XGamerProfile_RedeemCode(int cCode)
     unsigned int unk4;
     unsigned int unk5;
     SettingT_INIPrefSettingCollection_InitCollection();
-    unsigned int nu = DAT_011f35a0;
+    unsigned int nu = SettingT_pCollection;
     unsigned int tau = 0;
     reinterpret_cast<RedeemSettingOwner*>(nu)->Lookup("uiRedeemedContent:GamePlay", &tau);
     unsigned int* mu = reinterpret_cast<unsigned int*>(tau);
@@ -7588,10 +7589,10 @@ struct ObjA_a26120
 {
     void FindByKey(const char* s, unsigned int* out);
 };
-extern ObjA_a26120* DAT_011f35a0;
+extern ObjA_a26120* SettingT_pCollection; // src: XBOX_RETAIL_PDB 0x8308d83c (confidence: medium) (old: DAT_011f35a0)
 extern int DAT_01202800;
 
-struct FUN_00a26120_cls
+struct XGamerProfile_View2 // src: XBOX_RETAIL_PDB 0x827e3318 (old: FUN_00a26120_cls)
 {
     unsigned int m_00;
     unsigned int XGamerProfile_GetContentBit(unsigned int cCode);
@@ -7604,7 +7605,7 @@ struct FUN_00a26120_cls
 // pdb: XGamerProfile::RevokeCode | XGamerProfile.obj | retail, upstream name already matches, high
 // pdb params: cCode
 // pdb locals: pContent
-void FUN_00a26120_cls::XGamerProfile_RevokeCode(unsigned int cCode)
+void XGamerProfile_View2::XGamerProfile_RevokeCode(unsigned int cCode)
 {
     unsigned int* p;
     unsigned int u1;
@@ -7615,7 +7616,7 @@ void FUN_00a26120_cls::XGamerProfile_RevokeCode(unsigned int cCode)
         ObjA_a26120* obj;
 
         SettingT_INIPrefSettingCollection_InitCollection();
-        obj = DAT_011f35a0;
+        obj = SettingT_pCollection;
         out = 0;
         obj->FindByKey("uiRedeemedContent:GamePlay", &out);
         p = (unsigned int*)out;
@@ -7702,7 +7703,7 @@ extern char DAT_01202fa0[];
 extern char* DAT_011a2ff8;
 extern const char* DAT_011a7e60[];
 
-struct S_00a22e10_Cls
+struct Controls_View3 // src: XBOX_RETAIL_PDB 0x827e1eb8 (old: S_00a22e10_Cls)
 {
     unsigned int Controls_GetKeybind(unsigned int i);
     void Controls_SaveControls();
@@ -7713,7 +7714,7 @@ struct S_00a22e10_Cls
 // src: XBOX_PDB 0x00a22e10
 // pdb: Controls::SaveControls | XControls.obj | retail, upstream name already matches, high
 // pdb locals: data
-void S_00a22e10_Cls::Controls_SaveControls()
+void Controls_View3::Controls_SaveControls()
 {
     int i;
     char szPath[0x104];

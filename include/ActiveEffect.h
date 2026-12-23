@@ -112,11 +112,11 @@ public:
     MagicTarget* FUN_0059bb30();
     void* FUN_006733e0();
     MagicItem* FUN_0044ddc0();
-    EffectItem* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    EffectSetting* FUN_007df1d0();
+    EffectItem* TESForm_GetFormID();
+    EffectSetting* ActiveEffect_GetEffectSetting();
     void FUN_00808680();
-    void FUN_00804bc0(float);
-    bool FUN_00705cf0();
+    void ActiveEffect_AdjustEffectiveness(float);
+    bool InterfaceManager_GetInventoryPageNumber();
 
     static void LoadActiveEffectList(BGSLoadFormBuffer*, BSSimpleList<ActiveEffect*>*);
     static ActiveEffect* LoadActiveEffect(BGSLoadFormBuffer*);

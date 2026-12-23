@@ -139,7 +139,7 @@ void QuestStage::MarkDone(bool done)
     }
     if (done || reinterpret_cast<PlayerQuestData*>(this)->GetConditions()->ContainsTrait(g_thePlayer, 0))
     {
-        m_pCompletionDate = new Date(g_calendar.GetGameHour(), g_calendar.GetCurrentMonth(), g_calendar.Calendar_GetYear());
+        m_pCompletionDate = new Date(g_calendar.GetGameHour(), g_calendar.GetMonth(), g_calendar.Calendar_GetYear());
 
         if (TESQuestStageItem_GetEndQuest())
         {
@@ -224,7 +224,7 @@ void PlayerQuestData::TESQuestStage_InitItem(TESForm* form, QuestStage* stage)
 
 void __fastcall ResetFlags(void* pThis);
 
-// The 8-byte item list at quest stage +4 (a BSSimpleList: ctor 0x0096a2d0, dtor 0x0046ffb0 via FUN_0060f260).
+// The 8-byte item list at quest stage +4 (a BSSimpleList: ctor 0x0096a2d0, dtor 0x0046ffb0 via TESQuestStage).
 class QuestStageItemList
 {
   public:
@@ -245,20 +245,21 @@ struct IntList
 {
     ~IntList();
 };
-struct FUN_0060f260
+struct TESQuestStage // src: XBOX_DEBUG_PDB 0x827eff50 (old: FUN_0060f260)
 {
     char pad[4];
     IntList list;
-    void ProcessEntries_0060f3a0();
-    ~FUN_0060f260();
+    void TESQuestStage_ClearStageItemList();
+    ~TESQuestStage();
 };
 // @fnv 0x0060f260
+// src: XBOX_DEBUG_PDB 0x827eff50
 // pdb: TESQuestStage::GetStageItem | TESQuestStage.obj | debug, object-file run extension, low
 // pdb params: acIndex
 // pdb locals: pstageitems, pstageitem
-FUN_0060f260::~FUN_0060f260()
+TESQuestStage::~TESQuestStage()
 {
-    ProcessEntries_0060f3a0();
+    TESQuestStage_ClearStageItemList();
 }
 
 struct FUN_0060f320_shell : public QuestStage
@@ -267,7 +268,7 @@ struct FUN_0060f320_shell : public QuestStage
 };
 
 struct StageItemNode;
-StageItemNode* __fastcall FUN_00717e50(void* p);
+StageItemNode* __fastcall FOHUDEffectManager_GetPacker(void* p);
 PlayerQuestData** __fastcall _ref_006815c0(StageItemNode* node);
 StageItemNode* __fastcall _ref_00726070(StageItemNode* node);
 
@@ -276,7 +277,7 @@ StageItemNode* __fastcall _ref_00726070(StageItemNode* node);
 // src: COMMUNITY 0x0060f320
 void FUN_0060f320_shell::TESQuestStage_InitItem(TESForm* apOwner)
 {
-    StageItemNode* pNode = FUN_00717e50(this);
+    StageItemNode* pNode = FOHUDEffectManager_GetPacker(this);
     int iCount = 0;
     while (pNode)
     {
@@ -317,7 +318,7 @@ void StageHolder::TESQuestStage_SetDone(TESQuest* quest, bool done)
     }
 }
 
-struct FUN_0060f520
+struct TESQuestStageItem_View3 // src: XBOX_RETAIL_PDB 0x8241e8b0 (old: FUN_0060f520)
 {
     char b0[4];
     PerkEntryConditionSet cond;
@@ -329,10 +330,11 @@ struct FUN_0060f520
     int v68;
     int v6c;
     int v70;
-    FUN_0060f520();
+    TESQuestStageItem_View3();
 };
 // @fnv 0x0060f520
-FUN_0060f520::FUN_0060f520()
+// src: XBOX_RETAIL_PDB 0x8241e8b0
+TESQuestStageItem_View3::TESQuestStageItem_View3()
 {
     memset(this, 0, 1);
     v70 = 0;
@@ -360,19 +362,20 @@ bool FUN_0060fd70_shell::TESQuestStageItem_GetEndQuest()
 
 namespace fnv_0060f2c0 {
 struct StageItemNode;
-StageItemNode* __fastcall FUN_00717e50(void*);
+StageItemNode* __fastcall FOHUDEffectManager_GetPacker(void*);
 const char** __fastcall _ref_006815c0(void*);
 StageItemNode* __fastcall _ref_00726070(void*);
 char __fastcall BGSBodyPart_GetToHitChance(char const*);
-struct FUN_0060f2c0_shell
+struct TESQuestStage_View // src: XBOX_RETAIL_PDB 0x8241e940 (old: FUN_0060f2c0_shell)
 {
-    const char* FindItemByDoneFlag(unsigned char);
+    const char* TESQuestStage_GetStageItem(unsigned char);
 };
 // Walks the linked StageItemNode list, returning the first item whose FUN_005dc980 result equals done, or null.
 // @fnv 0x0060f2c0
-const char* FUN_0060f2c0_shell::FindItemByDoneFlag(unsigned char done)
+// src: XBOX_RETAIL_PDB 0x8241e940
+const char* TESQuestStage_View::TESQuestStage_GetStageItem(unsigned char done)
 {
-    StageItemNode* pNode = FUN_00717e50(this);
+    StageItemNode* pNode = FOHUDEffectManager_GetPacker(this);
     while (pNode)
     {
         const char* item = *_ref_006815c0(pNode);
@@ -386,17 +389,17 @@ const char* FUN_0060f2c0_shell::FindItemByDoneFlag(unsigned char done)
 
 // Stage reset helper: clears the two flag bytes of the stage object and
 // hands the object back to the caller.
-class FUN_0060f240_cls
+class QUEST_STAGE_DATA // src: XBOX_DEBUG_PDB 0x827eff28 (old: FUN_0060f240_cls)
 {
   public:
     unsigned char m_bDone;
     unsigned char m_bHasSomething;
-    FUN_0060f240_cls* ResetFlags();
+    QUEST_STAGE_DATA* ResetFlags();
 };
 
 // @fnv 0x0060f240
 // pdb: TESQuestStage::~TESQuestStage | TESQuestStage.obj | debug, object-file run extension, low
-FUN_0060f240_cls* FUN_0060f240_cls::ResetFlags()
+QUEST_STAGE_DATA* QUEST_STAGE_DATA::ResetFlags()
 {
     m_bDone = 0;
     m_bHasSomething = 0;
@@ -414,29 +417,30 @@ class F5F0String
 extern int g_iF5F0CurrentEntry;
 extern F5F0String g_kF5F0CurrentName;
 
-class F5F0DecalData
+class RaceSexMenu_MenuOption_View5 // src: XBOX_DEBUG_PDB 0x82a99810 (old: F5F0DecalData)
 {
   public:
-    ~F5F0DecalData();
+    ~RaceSexMenu_MenuOption_View5();
     int unk00;
 };
 
-class FUN_0060f5f0
+class TESQuestStageItem_View4 // src: XBOX_DEBUG_PDB 0x827f04b0 (old: FUN_0060f5f0)
 {
   public:
-    ~FUN_0060f5f0();
+    ~TESQuestStageItem_View4();
 
     int m_iArrayLength;
     PerkEntryConditionSet m_kConditions;
     Script m_kScript;
     int unk60;
     int unk64;
-    F5F0DecalData* m_pkDecalData;
+    RaceSexMenu_MenuOption_View5* m_pkDecalData;
 };
 
 // Resets the current entry index and name, then deletes m_pkDecalData if set.
 // @fnv 0x0060f5f0
-FUN_0060f5f0::~FUN_0060f5f0()
+// src: XBOX_DEBUG_PDB 0x827f04b0
+TESQuestStageItem_View4::~TESQuestStageItem_View4()
 {
     g_iF5F0CurrentEntry = 0;
     g_kF5F0CurrentName.Set(0, 0);

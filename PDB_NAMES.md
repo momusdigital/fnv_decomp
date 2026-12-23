@@ -144,6 +144,70 @@ linked by their name-string argument, which has to match a public symbol in the 
 
 All of these still get the real name in a comment.
 
+## Second pass: the placeholders (December 2026)
+
+The first pass, described above, renamed only what a C++ parser could prove and only at the high tier. This one goes after the
+names that were still an address: `FUN_…`, `DAT_…`, `g_…` and the stand-in classes named after a function.
+
+| Readable names | Before | After |
+|---|---|---|
+| Share of functions | 74.4% | 94.2% |
+| Share of the game's code, in bytes | 85.4% | 98.0% |
+
+| Renamed | High | Medium | Example |
+|---|---|---|---|
+| Functions | 8,402 | 764 | `FUN_005fda50` → `TESFaction_AddMajorCrime` |
+| Globals | 7,059 | 446 | `DAT_010c1844` → `BSTaskThread_vftable` |
+| Classes | 16,154 | 1,236 | `FUN_00c4cba0` → `BSPolygon2D` |
+
+Sources: functions 5,976 `XBOX_RETAIL_PDB`, 2,537 `XBOX_DEBUG_PDB`, 653 `GUESS`; globals 5,882 `XBOX_RETAIL_PDB`, 1,619 `EXE`, 4 `XBOX_DEBUG_PDB`; classes 9,753 `XBOX_RETAIL_PDB`, 6,818 `XBOX_DEBUG_PDB`, 819 `EXE`.
+
+**Medium names now rename code.** The first pass left them in comments. They carry `(confidence: medium)` in the marker, so
+`grep -rn "confidence: medium"` finds them all. Names below medium are not used at all.
+
+### Where the names come from
+
+- **The links of the first pass**, where they are high.
+- **A second linker**, written without looking at the first. It compares each function's size, constants, strings, calls, callers and
+  position in its object file. Medium names mostly come from here.
+- **Reading.** About 3,700 functions the linkers could not settle were read by an AI model against a short list of candidates.
+  Where no original name fits, the name says what the code does and is tagged `GUESS`. That is also the tag for compiler library
+  templates, which the symbols name but cannot be tied to one address.
+- **Globals** by the string the start-up code registers them with (settings), and by which linked functions use them.
+- **Classes** by the type information in the game's own executable where the class sets a vtable (`EXE`), otherwise by the linked
+  functions they contain.
+
+### How sure they are
+
+| Check | Result |
+|---|---|
+| Reading, on functions whose name was already known (hidden from the reader) | 166 of 168 firm answers right |
+| Second linker, wide margin (high) | 143 of 147 right |
+| Second linker, narrower margin (medium) | 90 of 97 right |
+| Globals from start-up strings | 3,191 of 3,192 right |
+| Globals from use, on known globals held out | 289 of 290 right by name; about 4% landed off any known global |
+| Classes named from their functions, against the executable's type information | 516 of 534 the same (the executable's name is used where they differ) |
+
+So some of the medium names are wrong, perhaps 1 in 10. If the code contradicts a name, the code wins.
+
+A medium name from a single method never replaces a readable name it shares no word with. A symbol link alone was not enough for
+functions of 160 bytes or less: checked against readable names, those were too often wrong.
+
+### Naming rules added
+
+- **`_View`.** One class is often declared several times here, once per file, with the few members that file needs. The first gets
+  the plain name if it is free (`BSPolygon2D`), the others `BSPolygon2D_View`, `BSPolygon2D_View2` and so on. Each says that it is one
+  view of that class, not a different class. A global declared twice in one unit gets the same ending.
+- **`Class_Method`** in front of a method name means the code has the method outside its real class: in a stand-in, in several classes at
+  once, or in a class with bases, where a plain name could hide another one. A method in its own class has its plain name.
+- **A number at the end** (`TESFile_GetTESForm_2`) keeps functions of the same name apart, usually overloads. A number belongs to one
+  address in the whole tree.
+- **`crt_`** is for C library functions whose plain name the compiler's headers already use (`crt_sqrt`).
+- **Vtables** are `Class_vftable`, with the offset inside the class when it has several.
+- **`ScalarDeletingDestructor`** stands for the compiler's own `` `scalar deleting destructor' ``, which C++ cannot spell.
+- Names that exist only in the console build (`NiXenonRenderer`) are not used.
+- Each renamed class and global has the same end-of-line marker as in the first pass, with the old name.
+
 ## Known risks
 
 - **Linking errors.** About 1 in 1,000 high-tier retail links is expected to be wrong, and somewhat more for

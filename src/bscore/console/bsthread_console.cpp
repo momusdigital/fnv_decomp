@@ -79,7 +79,7 @@ struct CRITSEC
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITSEC*);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITSEC*);
-struct FUN_00aa64f0_t
+struct BSThread_View7 // src: XBOX_RETAIL_PDB 0x8286b080 (old: FUN_00aa64f0_t)
 {
     int vt;
     CRITSEC cs;
@@ -91,7 +91,7 @@ struct FUN_00aa64f0_t
 // If handle is set, clears running, closes handle under the critical section, and resets handle to 0.
 // @fnv 0x00aa64f0
 // pdb: BSThread::Close | BSThread_Xenon.obj | retail, call graph, high
-void FUN_00aa64f0_t::StopAndCloseHandle()
+void BSThread_View7::StopAndCloseHandle()
 {
     if (handle)
     {

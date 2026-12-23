@@ -2,14 +2,14 @@
 
 #include "actorvalue_decls.h"
 
-// Registers all built-in actor values with their flags and callbacks, sets enumerated names for AI attributes, then marks DAT_011d6154 as initialized.
+// Registers all built-in actor values with their flags and callbacks, sets enumerated names for AI attributes, then marks bActorValuesRegistered as initialized.
 // @fnv 0x0066f260
 // src: XBOX_RETAIL_PDB 0x0066f260
 // pdb: ActorValue::RegisterActorValues | ActorValue.obj | retail, unique string literal, high
 // pdb locals: pinfo, i
 void ActorValue::RegisterActorValues()
 {
-    if (DAT_011d6154)
+    if (bActorValuesRegistered)
         return;
     ActorValueInfo* info;
     RegisterActorValue(ActorValue__Index_AGGRESSION, "Aggression", AI_ATTRIBUTE, 0x101, 0x0, 0x0, AV_Aggression_HandleChange, 0x0);
@@ -52,7 +52,7 @@ void ActorValue::RegisterActorValues()
     RegisterActorValue(ActorValue__Index_HEALING_RATE, "HealRate", DERIVED_ATTRIBUTE, 0x801, AiFormulas_AVDeriveHealingRate, 0x0,
                        AV_HealRate_HandleChange, 0x0);
     RegisterActorValue(ActorValue__Index_HEALTH, "Health", DERIVED_ATTRIBUTE, 0x10c1, AiFormulas_AVDeriveHealth, 0x0,
-                       UpdateActorValueFlag, 0x0);
+                       Actor_HealthFatigueModifiedCallback, 0x0);
     RegisterActorValue(ActorValue__Index_MELEE_DAMAGE, "MeleeDamage", DERIVED_ATTRIBUTE, 0x800, AiFormulas_AVDeriveFromPrimary, 0x0, 0x0,
                        0x0);
     RegisterActorValue(ActorValue__Index_DAMAGE_RESISTANCE, "DamageResist", RESISTANCE, 0x800, AV_DamageResist_CalculateDefault, 0x0,
@@ -68,7 +68,7 @@ void ActorValue::RegisterActorValues()
     RegisterActorValue(ActorValue__Index_EMP_RESISTANCE, "EmpResist", RESISTANCE, 0x0, 0x0, 0x0, 0x0, 0x0);
     RegisterActorValue(ActorValue__Index_SPEED_MULT, "SpeedMult", DERIVED_ATTRIBUTE, 0x801, 0x0, 0x0, 0x0, 0x0);
     RegisterActorValue(ActorValue__Index_FATIGUE, "Fatigue", DERIVED_ATTRIBUTE, 0x1841, AiFormulas_AVDeriveFatigue, 0x0,
-                       UpdateActorValueFlag, 0x0);
+                       Actor_HealthFatigueModifiedCallback, 0x0);
     RegisterActorValue(ActorValue__Index_PERCEPTION_CONDITION, "PerceptionCondition", CONDITION, 0x821, AiFormulas_AVDeriveBodyPartCondition, 0x0,
                        Actor::UpdateActorConditionValue, 0x0);
     RegisterActorValue(ActorValue__Index_ENDURANCE_CONDITION, "EnduranceCondition", CONDITION, 0x821, AiFormulas_AVDeriveBodyPartCondition, 0x0,
@@ -135,7 +135,7 @@ void ActorValue::RegisterActorValues()
     for (int index = 0; index < ActorValue__Index_ACTOR_VALUE_COUNT; ++index)
     {
     }
-    DAT_011d6154 = true;
+    bActorValuesRegistered = true;
 }
 
 // @fnv 0x006701a0
@@ -193,20 +193,21 @@ bool ActorValueInfo::Load(TESFile* apFile)
 
 // Clamps value to [0,100] when flag 0x10 is set, or to [0 or 1,10] when flag 8 is set, otherwise returns it unchanged.
 // @fnv 0x0066f190
+// src: XBOX_RETAIL_PDB 0x82471a20
 // pdb: ActorValue::ClampActorValue | ActorValue.obj | debug, call graph, medium
 // pdb params: aiWhich, afValue
 // pdb locals: fresult, fmin
-float ActorValue::ClampValue(Index index, float value)
+float ActorValue::ActorValue_ClampActorValue(Index index, float value)
 {
     float result = value;
     if (GetFlag(index, 0x10))
     {
-        result = BSMAX_00404010(0.0f, BSMIN(result, 100.0f));
+        result = BSMAX_2(0.0f, BSMIN(result, 100.0f));
     }
     else if (GetFlag(index, 8))
     {
         float minimum = GetFlag(index, 0x8000) ? 1.0f : 0.0f;
-        result = BSMAX_00404010(minimum, BSMIN(result, 10.0f));
+        result = BSMAX_2(minimum, BSMIN(result, 10.0f));
     }
     return result;
 }
@@ -359,7 +360,7 @@ ActorValue::Index* ActorValue::GetDependentActorValueIndices(Index index, int& c
 float ActorValueOwner::GetActorValueFloatByIndex(ActorValue::Index aiWhich)
 {
     float result = GetCurrentActorValue(aiWhich);
-    result = ActorValue::ClampValue(aiWhich, result);
+    result = ActorValue::ActorValue_ClampActorValue(aiWhich, result);
     return result;
 }
 
@@ -417,7 +418,7 @@ void ActorValue::RegisterActorValue(Index index, char* name, Section section, un
                                     ActorValueDeriveCallback derive, ActorValueMappingCallback mapping,
                                     ActorValueModifiedCallback modified, int count, ...)
 {
-    if (!g_011d61c8.values[index])
+    if (!ActorValue_Instance.values[index])
     {
         ActorValueInfo* info = new ActorValueInfo(index, name);
         info->eAVType = section;
@@ -437,7 +438,7 @@ void ActorValue::RegisterActorValue(Index index, char* name, Section section, un
             }
             va_end(args);
         }
-        g_011d61c8.values[index] = info;
+        ActorValue_Instance.values[index] = info;
     }
 }
 
@@ -533,8 +534,9 @@ unsigned int ActorValueInfo::GetActorValueFormID(ActorValue::Index aiWhich)
 
 // Initializes all 77 entries of the values array to zero.
 // @fnv 0x0066ef90
+// src: XBOX_DEBUG_PDB 0x82895920 (confidence: medium)
 // pdb: ActorValue::~ActorValue | ActorValue.obj | debug, object-file run extension, low
-GlobalObject_0066ef90::GlobalObject_0066ef90()
+ActorValue_View::ActorValue_View()
 {
     for (int i = 0; i < 77; ++i)
         values[i] = 0;
@@ -554,7 +556,7 @@ bool ActorValue::IsAIAttribute(Index index)
     return index >= 0 && index < 5;
 }
 
-// Returns the pointer stored at index aiIndex in the g_011d61c8 array if aiIndex is in [0, 0x4d), otherwise returns null.
+// Returns the pointer stored at index aiIndex in the ActorValue_Instance array if aiIndex is in [0, 0x4d), otherwise returns null.
 // @fnv 0x0066e920
 // src: XBOX_PDB 0x0066e920
 void* __cdecl ActorValue_GetActorValueInfo(int aiIndex)
@@ -562,7 +564,7 @@ void* __cdecl ActorValue_GetActorValueInfo(int aiIndex)
     void* pinfo = 0;
     if (aiIndex >= 0 && aiIndex < 0x4d)
     {
-        pinfo = ((void**)&g_011d61c8)[aiIndex];
+        pinfo = ((void**)&ActorValue_Instance)[aiIndex];
     }
     return pinfo;
 }
@@ -620,14 +622,15 @@ void __fastcall ActorValue_ClearActorValueSlots_Thunk(int)
 }
 
 int _stricmp(const char* a, const char* b);
-// Scans up to 0x4D entries in g_011d61c8, comparing each entry's name case-insensitively to str, and returns the matching index or 0x4D if none match.
+// Scans up to 0x4D entries in ActorValue_Instance, comparing each entry's name case-insensitively to str, and returns the matching index or 0x4D if none match.
 // @fnv 0x0066eb40
-int FindEntryIndexByName(const char* apName)
+// src: XBOX_RETAIL_PDB 0x824715c0
+int ActorValue_GetActorValueIndex(const char* apName)
 {
     int result = 0x4D;
     for (int i = 0; i < 0x4D && result == 0x4D; ++i)
     {
-        if (!_stricmp(g_011d61c8.values[i]->m_pName, apName))
+        if (!_stricmp(ActorValue_Instance.values[i]->m_pName, apName))
             result = i;
     }
     return result;
@@ -668,8 +671,8 @@ void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 void ActorValueInfo::Save()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
-    TESDescription::Save_00482cb0();
+    TESFullName::TESFullName_Save();
+    TESDescription::TESDescription_Save();
     TESTexture::Save(0x4e4f4349);
     if (m_cAbbreviation.Length())
         TESForm_AddChunkArray(0x4d414e41, (void*)m_cAbbreviation.operator const char*(), m_cAbbreviation.Length() + 1);
@@ -718,7 +721,7 @@ float __cdecl Actor_CheckClampDamageModifier(ActorValueOwner* apActor, int aiWhi
     return result;
 }
 
-extern ActorValueInfo* DAT_011d61c8[0x4d];
+extern ActorValueInfo* ActorValue_Instance_View[0x4d]; // src: XBOX_RETAIL_PDB 0x8306de68 (confidence: medium) (old: DAT_011d61c8)
 
 // Deletes each non-null actor value, nulls the entries, and clears the initialization flag.
 // @fnv 0x0066f110
@@ -728,13 +731,13 @@ void ClearActorValueSlots()
 {
     for (int i = 0; i < 0x4d; i++)
     {
-        if (DAT_011d61c8[i] != 0)
+        if (ActorValue_Instance_View[i] != 0)
         {
-            delete DAT_011d61c8[i];
-            DAT_011d61c8[i] = 0;
+            delete ActorValue_Instance_View[i];
+            ActorValue_Instance_View[i] = 0;
         }
     }
-    DAT_011d6154 = 0;
+    bActorValuesRegistered = 0;
 }
 
 // Clears data, copies fields and up to 15 array entries from a dynamic-cast ActorValueInfo source, pads the rest, then copies the base form.
@@ -767,7 +770,7 @@ void ActorValueInfo::Copy(TESForm* apCopy)
 class ActorValueStringCompare : public BSStringT<char>
 {
 public:
-    bool FUN_00501c30(const BSStringT<char>*);
+    bool BSStringT_OperatorNotEquals(const BSStringT<char>*);
 };
 
 // Returns true when the cast fails, the base forms compare equal, or the abbreviations compare equal.
@@ -782,7 +785,7 @@ bool ActorValueInfo::Compare(TESForm* apCompare)
         return true;
     if (TESForm::Compare(other))
         return true;
-    if (static_cast<ActorValueStringCompare&>(m_cAbbreviation).FUN_00501c30(&other->m_cAbbreviation))
+    if (static_cast<ActorValueStringCompare&>(m_cAbbreviation).BSStringT_OperatorNotEquals(&other->m_cAbbreviation))
         return true;
     return false;
 }

@@ -39,7 +39,7 @@ public:
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp
 
 extern "C" void __cdecl _NiFreeAlias(void*);
-extern int DAT_0109a2a4;
+extern int NiTArray_vftable_33; // src: EXE 0x0109a2a4 (old: DAT_0109a2a4)
 
 struct FUN_00a543f0_shell
 {
@@ -53,21 +53,21 @@ struct FUN_00a543f0_shell
 void FUN_00a543f0_shell::ReleaseStorage_00a543f0()
 {
     void* p = m_ptr;
-    m_kPointA = &DAT_0109a2a4;
+    m_kPointA = &NiTArray_vftable_33;
     _NiFreeAlias(p);
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
 
-extern GlobalObjectO2_00a7b610 g_011f405c;
+extern NiRTTI_View3 NiBoneLODController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105644 (old: g_011f405c)
 
 // @fnv 0x00a55120
 // src: COMMUNITY 0x00a55120
-GlobalObjectO2_00a7b610* __cdecl NiBoneLODController_GetRTTI()
+NiRTTI_View3* __cdecl NiBoneLODController_GetRTTI()
 {
-    return &g_011f405c;
+    return &NiBoneLODController_ms_RTTI;
 }
 
 extern MemoryManager g_memoryManager;
@@ -122,7 +122,7 @@ void NiStreamLinkIDSet_nibonelodcontroller::Add(Item* item)
 }
 
 namespace fnv_00a54410 {
-extern int DAT_0109a2ac;
+extern int NiTArray_vftable_34; // src: EXE 0x0109a2ac (old: DAT_0109a2ac)
 extern MemoryManager g_memoryManager;
 struct FUN_00a54410_shell
 {
@@ -137,7 +137,7 @@ struct FUN_00a54410_shell
 void* FUN_00a54410_shell::FreeAndMaybeDeallocate(unsigned int flags)
 {
     void* tmp = m_ptr;
-    m_kPointA = (void*)&DAT_0109a2ac;
+    m_kPointA = (void*)&NiTArray_vftable_34;
     _NiFreeAlias(tmp);
     if (flags & 1)
         g_memoryManager.Deallocate(this);
@@ -146,37 +146,38 @@ void* FUN_00a54410_shell::FreeAndMaybeDeallocate(unsigned int flags)
 }  // namespace fnv_00a54410
 
 // @fnv 0x00a552c0
-// src: XBOX_PDB 0x00a552c0
-NiBoneLODController* NiBoneLODController::CreateClone_00a552c0(CloningProcess& kCloning)
+// src: XBOX_RETAIL_PDB 0x82bc0ae8 (was XBOX_PDB)
+NiBoneLODController* NiBoneLODController::CreateClone(CloningProcess& kCloning)
 {
     NiBoneLODController* pkObject = static_cast<NiBoneLODController*>(BSFadeNode::operator new(0x68));
     if (pkObject)
-        pkObject = pkObject->FUN_00a550b0();
+        pkObject = pkObject->NiBoneLODController_Constructor();
     else
         pkObject = 0;
-    FUN_00a6cfe0(pkObject, &kCloning);
+    NiTimeController_CopyMembers(pkObject, &kCloning);
     pkObject->m_iLOD = m_iLOD;
     pkObject->m_uiNumLODs = m_uiNumLODs;
     return pkObject;
 }
 
-extern int DAT_0109a2ac;
-extern int DAT_0109a2d4;
+extern int NiTArray_vftable_34; // src: EXE 0x0109a2ac (old: DAT_0109a2ac)
+extern int NiBoneLODController_vftable; // src: EXE 0x0109a2d4 (old: DAT_0109a2d4)
 
 void _delete(void*, unsigned int);
 
 // @fnv 0x00a553f0
+// src: XBOX_RETAIL_PDB 0x82bc0ce8
 // pdb: NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator | NiBlendQuaternionInterpolator.obj | debug, object-file run extension, low
-void* NiBoneLODController::FUN_00a553f0(unsigned int flags)
+void* NiBoneLODController::ScalarDeletingDestructor(unsigned int flags)
 {
-    *(void**)this = (void*)&DAT_0109a2d4;
+    *(void**)this = (void*)&NiBoneLODController_vftable;
     ClearEntries();
     _NiFreeAlias(*(void**)((char*)this + 0x5c));
     void* p1 = *(void**)((char*)this + 0x50);
-    *(void**)((char*)this + 0x4c) = (void*)&DAT_0109a2ac;
+    *(void**)((char*)this + 0x4c) = (void*)&NiTArray_vftable_34;
     _NiFreeAlias(p1);
     void* p2 = *(void**)((char*)this + 0x40);
-    *(void**)((char*)this + 0x3c) = (void*)&DAT_0109a2a4;
+    *(void**)((char*)this + 0x3c) = (void*)&NiTArray_vftable_33;
     _NiFreeAlias(p2);
     reinterpret_cast<NiTimeController*>(this)->NiTimeController::~NiTimeController();
     if (flags & 1)
@@ -186,8 +187,8 @@ void* NiBoneLODController::FUN_00a553f0(unsigned int flags)
 
 // Calls NiObject::LinkObject, saves m_iLOD, sets m_iLOD to -1, then passes the saved value to FUN_00a541f0.
 // @fnv 0x00a54340
-// src: GAMEBRYO_LIB 0x00a54340
-void NiBoneLODController::PostLinkObject_00a54340(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x82bbfba8 (was GAMEBRYO_LIB)
+void NiBoneLODController::NiBoneLODController_PostLinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
     int iLOD = m_iLOD;
@@ -195,9 +196,9 @@ void NiBoneLODController::PostLinkObject_00a54340(NiStream& kStream)
     FUN_00a541f0(iLOD);
 }
 
-extern NiRTTI DAT_011f4428;
+extern NiRTTI NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
 
-// Checks whether m_target's RTTI chain contains DAT_011f4428, returning false if m_target or its RTTI is null.
+// Checks whether m_target's RTTI chain contains NiNode_ms_RTTI, returning false if m_target or its RTTI is null.
 // @fnv 0x00a55130
 bool NiBoneLODController::IsTargetOfType() const
 {
@@ -209,7 +210,7 @@ bool NiBoneLODController::IsTargetOfType() const
         return false;
     do
     {
-        if (pkRTTI == &DAT_011f4428)
+        if (pkRTTI == &NiNode_ms_RTTI)
             return true;
         pkRTTI = pkRTTI->m_pkBaseRTTI;
     } while (pkRTTI);
@@ -239,7 +240,7 @@ NiBoneLODController* CreateBoneLODController()
 {
     NiBoneLODController* p = (NiBoneLODController*)BSFadeNode::operator new(0x68);
     if (p)
-        return p->FUN_00a550b0();
+        return p->NiBoneLODController_Constructor();
     return 0;
 }
 
@@ -261,8 +262,8 @@ class GeometrySkinInstancePair
 
 // Calls the base RegisterStreamables, then registers the skin instance of every skin info in each LOD skin info set, returning false if the base call fails.
 // @fnv 0x00a53d00
-// src: XBOX_PDB 0x00a53d00
-bool NiBoneLODController::RegisterStreamables_00a53d00(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x82bbf4d0 (was XBOX_PDB)
+bool NiBoneLODController::NiBoneLODController_RegisterStreamables(NiStream& kStream)
 {
     if (!NiTimeController::RegisterStreamables(kStream))
         return false;
@@ -434,7 +435,7 @@ struct MemoryAllocator
     void MemoryManager_Deallocate(void* apMem);
 };
 extern MemoryAllocator g_011f6238;
-extern "C" void __cdecl _NiFree_00aa10f0(void* object);
+extern "C" void __cdecl _NiFree_2(void* object);
 extern "C" long __declspec(dllimport) __stdcall InterlockedDecrement(volatile long* addend);
 
 struct FirstEntry
@@ -463,7 +464,7 @@ void NiBoneLODController::ClearEntries()
         FirstEntry* entry = reinterpret_cast<FirstEntry**>(m_kBoneArray.m_pBase)[i];
         if (entry)
         {
-            _NiFree_00aa10f0(entry->allocation);
+            _NiFree_2(entry->allocation);
             g_011f6238.MemoryManager_Deallocate(entry);
         }
     }
@@ -488,7 +489,7 @@ void NiBoneLODController::ClearEntries()
                     g_011f6238.MemoryManager_Deallocate(object);
                 }
             }
-            _NiFree_00aa10f0(group->objects);
+            _NiFree_2(group->objects);
             g_011f6238.MemoryManager_Deallocate(group);
         }
     }
@@ -569,8 +570,8 @@ class NiTimeControllerEqualityMethods : public NiTimeController
 
 // Compares LOD, LOD counts, node/skin/shape sets and their elements against pkObject after BaseIsEqual, returning false on any mismatch.
 // @fnv 0x00a53ea0
-// src: XBOX_PDB 0x00a53ea0
-bool NiBoneLODController::IsEqual_00a53ea0(NiObject* pkObject)
+// src: XBOX_RETAIL_PDB 0x82bbf708 (was XBOX_PDB)
+bool NiBoneLODController::NiBoneLODController_IsEqual(NiObject* pkObject)
 {
     if (!reinterpret_cast<NiTimeControllerEqualityMethods*>(this)->BaseIsEqual(pkObject))
         return false;
@@ -635,8 +636,8 @@ bool NiBoneLODController::IsEqual_00a53ea0(NiObject* pkObject)
     return true;
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
-void __cdecl _NiFree_00aa10f0(void*);
+void* __cdecl _NiMalloc_2(unsigned int);
+void __cdecl _NiFree_2(void*);
 
 inline unsigned int NiBinaryStream::Read(void* data, unsigned int size)
 {
@@ -673,13 +674,13 @@ template <class T> struct LinkGroup
             T* replacement;
             if (size > 0)
             {
-                replacement = (T*)_NiMalloc_00aa1070(size * sizeof(T));
+                replacement = (T*)_NiMalloc_2(size * sizeof(T));
                 for (unsigned int i = 0; i < count; i++)
                     replacement[i] = data[i];
             }
             else
                 replacement = 0;
-            _NiFree_00aa10f0(data);
+            _NiFree_2(data);
             data = replacement;
             capacity = size;
         }
@@ -741,7 +742,7 @@ template <class T> struct LinkGroupArray
 void NiBoneLODController::ReadFromStream(NiStream* stream)
 {
     unsigned int i;
-    FUN_00a6d5e0(stream);
+    NiTimeController_LoadBinary(stream);
     ReadLOD32(*stream, &m_iLOD);
     ReadLOD32(*stream, &m_uiNumLODs);
     unsigned int nodeCount = 0;
@@ -812,11 +813,11 @@ template <class T> inline void SaveStream(NiStream& kStream, const T& value)
 }
 // Serializes the LOD level, node groups, skin groups, and default nodes of a bone LOD entry to the stream.
 // @fnv 0x00a549d0
-// src: XBOX_PDB 0x00a549d0
+// src: XBOX_RETAIL_PDB 0x82bc0080 (was XBOX_PDB)
 // pdb: NiBoneLODController::SaveBinary | NiBoneLODController.obj | retail, object-file run extension, low
 // pdb params: kStream
 // pdb locals: ui, pkSet, uj, pkBone, pkInfo, pkGeom
-void NiBoneLODController::SaveBinary_00a549d0(NiStream& stream)
+void NiBoneLODController::NiBoneLODController_SaveBinary(NiStream& stream)
 {
     reinterpret_cast<NiTimeControllerStreamMethods*>(this)->NiTimeControllerStreamMethods::SaveBinary(stream);
     NiTPrimitiveArray<BoneSet*>& nodes = m_kBoneArray;
@@ -885,7 +886,7 @@ __declspec(nothrow) inline NiTArray<T, TAlloc>::NiTArray(unsigned int size, unsi
     m_usSize = 0;
     m_usESize = 0;
     if (m_usMaxSize > 0)
-        m_pBase = (T*)_NiMalloc_00aa1070(m_usMaxSize * sizeof(T));
+        m_pBase = (T*)_NiMalloc_2(m_usMaxSize * sizeof(T));
     else
         m_pBase = 0;
 }
@@ -904,7 +905,7 @@ template <class T, class TAlloc> __declspec(nothrow) inline NiTSet<T, TAlloc>::N
 template <class T> __declspec(nothrow) inline NiTPrimitiveSet<T>::NiTPrimitiveSet(unsigned int size)
     : NiTSet<T, NiTMallocInterface<T> >(size) {}
 
-extern int DAT_0109a2c8;
+extern int NiTPrimitiveArray_vftable_19; // src: EXE 0x0109a2c8 (old: DAT_0109a2c8)
 
 template <>
 __declspec(nothrow) inline NiTPrimitiveArray<NiBoneLODController::SkinInfoSet*>::NiTPrimitiveArray(unsigned int size, unsigned int grow)
@@ -914,10 +915,10 @@ __declspec(nothrow) inline NiTPrimitiveArray<NiBoneLODController::SkinInfoSet*>:
     m_usSize = 0;
     m_usESize = 0;
     if (m_usMaxSize > 0)
-        m_pBase = (NiBoneLODController::SkinInfoSet**)_NiMalloc_00aa1070(m_usMaxSize * sizeof(NiBoneLODController::SkinInfoSet*));
+        m_pBase = (NiBoneLODController::SkinInfoSet**)_NiMalloc_2(m_usMaxSize * sizeof(NiBoneLODController::SkinInfoSet*));
     else
         m_pBase = 0;
-    *reinterpret_cast<void**>(this) = &DAT_0109a2c8;
+    *reinterpret_cast<void**>(this) = &NiTPrimitiveArray_vftable_19;
 }
 
 // @fnv 0x00a550b0
@@ -940,14 +941,14 @@ struct A54440Heap : MemoryAllocator
 {
     void* Game_DoHeapAlloc(unsigned int bytes);
 };
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
-struct A54440PointerGroup
+void* __cdecl _NiMalloc_2(unsigned int);
+struct NiTSet_View6 // src: XBOX_RETAIL_PDB 0x827cd158 (confidence: medium) (old: A54440PointerGroup)
 {
     static void* operator new(unsigned int bytes)
     {
         return ((A54440Heap*)&g_011f6238)->Game_DoHeapAlloc(bytes);
     }
-    A54440PointerGroup() : elements(0), capacity(0), count(0)
+    NiTSet_View6() : elements(0), capacity(0), count(0)
     {}
     void** elements;
     unsigned int capacity;
@@ -982,13 +983,13 @@ struct A54440GrowGroup
                 void** newData;
                 if (newCapacity > 0)
                 {
-                    newData = (void**)_NiMalloc_00aa1070(newCapacity * 4);
+                    newData = (void**)_NiMalloc_2(newCapacity * 4);
                     for (unsigned int j = 0; j < count; j++)
                         newData[j] = elements[j];
                 }
                 else
                     newData = 0;
-                _NiFree_00aa10f0(elements);
+                _NiFree_2(elements);
                 elements = newData;
                 capacity = newCapacity;
             }
@@ -1016,13 +1017,13 @@ struct A54440LinkGroup
                 A54440Link** newData;
                 if (newCapacity > 0)
                 {
-                    newData = (A54440Link**)_NiMalloc_00aa1070(newCapacity * 4);
+                    newData = (A54440Link**)_NiMalloc_2(newCapacity * 4);
                     for (unsigned int j = 0; j < count; j++)
                         newData[j] = entries[j];
                 }
                 else
                     newData = 0;
-                _NiFree_00aa10f0(entries);
+                _NiFree_2(entries);
                 entries = newData;
                 capacity = newCapacity;
             }
@@ -1182,7 +1183,7 @@ struct A54440CloneWork
 void NiBoneLODController::CloneFrom(CloningProcess* process)
 {
     unsigned int i;
-    FUN_00a6d0c0(process);
+    NiTimeController_ProcessClone(process);
     A54440Remap* remap = reinterpret_cast<A54440Remap*>(process);
     A54440Array& groups = reinterpret_cast<A54440Array&>(m_kBoneArray);
     A54440Array& links = reinterpret_cast<A54440Array&>(m_kSkinArray);
@@ -1195,10 +1196,10 @@ void NiBoneLODController::CloneFrom(CloningProcess* process)
         work.boneArray = reinterpret_cast<A54440Array*>(&work.clone->m_kBoneArray);
         do
         {
-            A54440PointerGroup* boneSource = (A54440PointerGroup*)groups.elements[i];
+            NiTSet_View6* boneSource = (NiTSet_View6*)groups.elements[i];
             if (boneSource)
             {
-                A54440PointerGroup* dst = new A54440PointerGroup;
+                NiTSet_View6* dst = new NiTSet_View6;
                 work.boneValue = dst;
                 work.boneArray->SetCloneGroup(i, work.boneValue);
                 for (work.boneIndex = 0; work.boneIndex < boneSource->count; work.boneIndex++)
@@ -1299,8 +1300,8 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* p)
 
 // Calls the base LinkObject, then loads objects into bone sets, skin pair fields, and shape groups.
 // @fnv 0x00a53d70
-// src: GAMEBRYO_LIB 0x00a53d70
-void NiBoneLODController::LinkObject_00a53d70(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x82bbf598 (was GAMEBRYO_LIB)
+void NiBoneLODController::NiBoneLODController_LinkObject(NiStream& kStream)
 {
     NiTimeController::LinkObject(kStream);
 

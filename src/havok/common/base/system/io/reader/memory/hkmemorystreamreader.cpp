@@ -53,15 +53,15 @@ unsigned char* __thiscall hkMemoryStreamReader::IsSupported(unsigned char* suppo
 
 hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 
-struct FUN_00e05bf0Class : hkMemoryStreamReader
+struct hkMemoryStreamReader_View : hkMemoryStreamReader // src: XBOX_RETAIL_PDB 0x82b0e138 (old: FUN_00e05bf0Class)
 {
-    void __thiscall FUN_00e05bb0();
-    hkMemoryStreamReader* __thiscall FUN_00e05bf0(int flags);
+    void __thiscall hkMemoryStreamReader_Destructor();
+    hkMemoryStreamReader* __thiscall ScalarDeletingDestructor(int flags);
 };
 
-hkMemoryStreamReader* __thiscall FUN_00e05bf0Class::FUN_00e05bf0(int flags)
+hkMemoryStreamReader* __thiscall hkMemoryStreamReader_View::ScalarDeletingDestructor(int flags)
 {
-    FUN_00e05bb0();
+    hkMemoryStreamReader_Destructor();
 
     if (flags & 1)
     {
@@ -175,7 +175,7 @@ int FnvCpu_FUN_00e05a70_CpuObject::GetValue()
     return value;
 }
 
-struct FUN_00e05a80Class
+struct ArchiveFile_View5 // src: XBOX_RETAIL_PDB 0x82817f78 (old: FUN_00e05a80Class)
 {
     virtual void first();
     virtual void second();
@@ -195,7 +195,7 @@ extern "C" void __cdecl hkString_memCpy(void* destination, const void* source, i
 // pdb: ArchiveFile::ReadFromBuffer | Archive_Xenon.obj | retail, upstream name already matches, high; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): apReadBuffer, aiByteCount
 // pdb locals (unverified): uiAvailBufferBytes, uiRead, ioffset, iarchivePos, ialignedArchivePos, iamountRead, isizeToRead
-int __thiscall FUN_00e05a80Class::ReadFromBuffer(void* destination, int count)
+int __thiscall ArchiveFile_View5::ReadFromBuffer(void* destination, int count)
 {
     unsigned char state;
     if (*checkState(&state))
@@ -211,7 +211,7 @@ int __thiscall FUN_00e05a80Class::ReadFromBuffer(void* destination, int count)
     return 0;
 }
 
-struct FUN_00e05af0_Obj : hkMemoryStreamReader
+struct hkMemoryStreamReader_View3 : hkMemoryStreamReader // src: XBOX_RETAIL_PDB 0x82b0e010 (old: FUN_00e05af0_Obj)
 {
     virtual void vf00();
     virtual void vf04();
@@ -224,7 +224,7 @@ struct FUN_00e05af0_Obj : hkMemoryStreamReader
 // @fnv 0x00e05af0
 // pdb: hkMemoryStreamReader::skip | hkMemoryStreamReader.obj | retail, vtable slot, high
 // pdb params: nbytes
-int __thiscall FUN_00e05af0_Obj::ReadBytes(int nbytes)
+int __thiscall hkMemoryStreamReader_View3::ReadBytes(int nbytes)
 {
     int local;
     unsigned char* result = IsNotAtEnd(((unsigned char*)&local) + 3);
@@ -253,7 +253,7 @@ extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance() throw();
 void* __cdecl AllocateWithHeader(hkMemoryAllocator& kAlloc, int iNumBytes) throw();
 void __cdecl hkString_memCpy(void* pvDst, const void* pvSrc, int iNumBytes) throw();
 
-class FUN_00e05b40 : public hkReferencedObject
+class hkMemoryStreamReader_View4 : public hkReferencedObject // src: EXE 0x010ea540 (old: FUN_00e05b40)
 {
   public:
     void* m_data;
@@ -262,15 +262,16 @@ class FUN_00e05b40 : public hkReferencedObject
     int unk14;
     int m_external;
 
-    FUN_00e05b40(void* mem, int memSize, int mt) throw();
-    virtual ~FUN_00e05b40() throw();
+    hkMemoryStreamReader_View4(void* mem, int memSize, int mt) throw();
+    virtual ~hkMemoryStreamReader_View4() throw();
 };
 
 // Stores size and external flag; if not external, allocates size bytes from the router heap and copies data into it, otherwise keeps the data pointer.
 // @fnv 0x00e05b40
+// src: XBOX_RETAIL_PDB 0x82b0e0b0
 // pdb: hkMemoryStreamReader::hkMemoryStreamReader | hkMemoryStreamReader.obj | retail, object-file gap fill, high
 // pdb params: mem, memSize, mt
-FUN_00e05b40::FUN_00e05b40(void* mem, int memSize, int mt) throw()
+hkMemoryStreamReader_View4::hkMemoryStreamReader_View4(void* mem, int memSize, int mt) throw()
 {
     unk0C = 0;
     m_iElementCount = memSize;
@@ -313,12 +314,12 @@ class MemoryStreamStorage : public hkReferencedObject
             hkDeallocateE05B(m_data);
     }
 
-    void FUN_00e05bb0();
+    void hkMemoryStreamReader_Destructor();
 };
 
 // @fnv 0x00e05bb0
 // pdb: hkMemoryStreamReader::~hkMemoryStreamReader | hkMemoryStreamReader.obj | retail, object-file gap fill, high
-void MemoryStreamStorage::FUN_00e05bb0()
+void MemoryStreamStorage::hkMemoryStreamReader_Destructor()
 {
     this->MemoryStreamStorage::~MemoryStreamStorage();
 }

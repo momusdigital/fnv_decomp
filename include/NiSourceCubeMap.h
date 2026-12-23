@@ -18,20 +18,20 @@ class NiSourceCubeMap : public NiSourceTexture
 
 
     bool NiSourceTexture_IsEqual(NiObject*);
-    bool IsEqual_00a60880(NiObject*);
+    bool NiSourceCubeMap_IsEqual(NiObject*);
     bool CreateCubeOrRelease();
     void GetFileStrings(StrArr*);
     void AppendGlobalString(StrArr*);
-    void LinkObject_00a60ba0(NiStream&);
+    void NiSourceCubeMap_LinkObject(NiStream&);
     void LinkObjectOld(NiStream&);
     void SetFaces(NiObject*, NiObject*, NiObject*, NiObject*, NiObject*, NiObject*);
     void Load(void*, void*, void*, void*, void*, void*, LoadBuffer*);
     void CreateFaces(char*, char*, char*, char*, char*, char*, int);
-    void LoadBinary_00a612a0(NiStream&);
+    void NiSourceCubeMap_LoadBinary(NiStream&);
     void LoadFromPixelData(NiRefObject*, NiRefObject*, NiRefObject*,
                       NiRefObject*, NiRefObject*, NiRefObject*);
     void LoadResources(char*, char*, char*, char*, char*, char*, CubeMapLoader*);
-    void* FUN_00a61250(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
     void LoadFromPixelData(Pixels*, Pixels*, Pixels*, Pixels*, Pixels*, Pixels*);
 
     unsigned int m_eFace; // src: XBOX_RETAIL_PDB +0x48 (old: m_uiFace)

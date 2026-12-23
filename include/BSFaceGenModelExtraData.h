@@ -12,13 +12,13 @@ public:
     virtual ~BSFaceGenModelExtraData();
 
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
 
     void IncRefCount();
     unsigned int DecRefCount();
     BSFaceGenModel* GetModelFilePath();
-    void FUN_0065bf20();
-    void* FUN_0065bef0(unsigned int flags);
+    void BSFaceGenModelExtraData_Destructor();
+    void* BSFaceGenModelExtraData_ScalarDeletingDestructor(unsigned int flags);
 
 
     union

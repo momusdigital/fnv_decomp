@@ -34,12 +34,12 @@ class PipboyRayPoint : public NiPoint3
 class PipboySceneGraph : public SceneGraph
 {
   public:
-    NiCamera* FUN_006629f0();
+    NiCamera* BSFaceGenNiNode_GetAnimationData();
 };
 
 SceneGraph* Main_GetWorldSceneGraph();
 bool InterfaceManager_IsInPipboyMenu();
-bool FUN_00717920();
+bool InterfaceManager_IsPipboyMenuTopmost();
 double InterfaceManager_GetRealScreenHeight();
 extern int DAT_011a0ba0;
 // @fnv 0x007f8720
@@ -51,7 +51,7 @@ bool FOPipboyManager::CheckOrangeButtonsClicked(bool press, bool release, float&
     if (!SkyObject_GetNiNode() || !(NiAVObject*)m_cPipBoyButtonAvailability[0] ||
         !(NiAVObject*)m_cPipBoyButtonAvailability[1] || !(NiAVObject*)m_cPipBoyButtonAvailability[2])
         return false;
-    if (InterfaceManager_IsInPipboyMenu() && FUN_00717920() && (NiNode*)spPipboyRoot)
+    if (InterfaceManager_IsInPipboyMenu() && InterfaceManager_IsPipboyMenuTopmost() && (NiNode*)spPipboyRoot)
     {
         PipboyRayPoint origin;
         PipboyRayPoint c;
@@ -60,9 +60,9 @@ bool FOPipboyManager::CheckOrangeButtonsClicked(bool press, bool release, float&
         b.SetTarget_00705fc0(SkyObject_GetNiNode());
         b.FUN_006ecd40(0);
         b.SetByteAtOffset30(true);
-        NiCamera* a = static_cast<PipboySceneGraph*>(Main_GetWorldSceneGraph())->FUN_006629f0();
+        NiCamera* a = static_cast<PipboySceneGraph*>(Main_GetWorldSceneGraph())->BSFaceGenNiNode_GetAnimationData();
         a->MapScreenToRay((int)ui->TESCombatStyle_GetWeaponMinRangeMult(), (int)ui->QueuedModel_GetOverriddenVisualDistance(), origin, c, false);
-        if (b.FUN_00e98e20(origin, c, false))
+        if (b.PickObjects(origin, c, false))
         {
             unsigned int firstIndex = 0;
             NiPick::Record* hit = b.FUN_00500940()->ProcessArray_GetItem(firstIndex);
@@ -84,9 +84,9 @@ bool FOPipboyManager::CheckOrangeButtonsClicked(bool press, bool release, float&
             for (int i = 0; i < 3; i++)
             {
                 b.SetTarget_00705fc0(m_cPipBoyButtonAvailability[i]);
-                static_cast<PipboySceneGraph*>(Main_GetWorldSceneGraph())->FUN_006629f0()->MapScreenToRay((int)ui->TESCombatStyle_GetWeaponMinRangeMult(), (int)ui->QueuedModel_GetOverriddenVisualDistance(), origin,
+                static_cast<PipboySceneGraph*>(Main_GetWorldSceneGraph())->BSFaceGenNiNode_GetAnimationData()->MapScreenToRay((int)ui->TESCombatStyle_GetWeaponMinRangeMult(), (int)ui->QueuedModel_GetOverriddenVisualDistance(), origin,
                                                                c, false);
-                if (b.FUN_00e98e20(origin, c, false))
+                if (b.PickObjects(origin, c, false))
                 {
                     unsigned int hit = 0;
                     NiPick::Record* hitIndex = b.FUN_00500940()->ProcessArray_GetItem(hit);

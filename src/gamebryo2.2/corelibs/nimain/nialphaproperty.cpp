@@ -55,10 +55,11 @@ struct EqBase
     bool NiSequenceStreamHelper_IsEqual(NiObject*);
 };
 // @fnv 0x00a5cb10
+// src: XBOX_RETAIL_PDB 0x82beb8a0
 // pdb: NiAlphaProperty::IsEqual | NiAlphaProperty.obj | retail, object-file run extension, high
 // pdb params: pkObject
 // pdb locals: pkAlpha
-unsigned char __fastcall IsAlphaPropertyEqual(NiAlphaProperty* self, int, NiObject* pkObject)
+unsigned char __fastcall NiAlphaProperty_IsEqual(NiAlphaProperty* self, int, NiObject* pkObject)
 {
     NiAlphaProperty* pkAlpha = reinterpret_cast<NiAlphaProperty*>(pkObject);
     return reinterpret_cast<EqBase*>(self)->NiSequenceStreamHelper_IsEqual(pkObject) &&
@@ -83,17 +84,17 @@ struct RefObj
             DeleteThis();
     }
 };
-extern RefObj* DAT_011f4410;
+extern RefObj* NiAlphaProperty_ms_spDefault; // src: XBOX_RETAIL_PDB 0x83105a24 (old: DAT_011f4410)
 // If the global RefObj pointer is set, decrements its reference count and clears the pointer.
 // @fnv 0x00a5cf60
 // src: COMMUNITY 0x00a5cf60
 // pdb: NiAlphaProperty::_SDMShutdown | NiAlphaProperty.obj | retail, upstream name already matches, high
 void NiAlphaProperty__SDMShutdown()
 {
-    if (DAT_011f4410)
+    if (NiAlphaProperty_ms_spDefault)
     {
-        DAT_011f4410->DecRefCount();
-        DAT_011f4410 = 0;
+        NiAlphaProperty_ms_spDefault->DecRefCount();
+        NiAlphaProperty_ms_spDefault = 0;
     }
 }
 
@@ -153,7 +154,7 @@ struct NiPropertyCtorStub
 extern unsigned char vftable_NiAlphaProperty[];
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
-// Allocates a 0x1c-byte NiAlphaProperty, initialises its vtable and flags, and stores it in DAT_011f4410 with reference counting.
+// Allocates a 0x1c-byte NiAlphaProperty, initialises its vtable and flags, and stores it in NiAlphaProperty_ms_spDefault with reference counting.
 // @fnv 0x00a5cef0
 // src: XBOX_PDB 0x00a5cef0
 // pdb: NiAlphaProperty::_SDMInit | NiAlphaProperty.obj | retail, upstream name already matches, high
@@ -173,20 +174,21 @@ void NiAlphaProperty__SDMInit()
         pAlphaProperty = 0;
     }
 
-    if (DAT_011f4410 != (RefObj*)pAlphaProperty)
+    if (NiAlphaProperty_ms_spDefault != (RefObj*)pAlphaProperty)
     {
-        if (DAT_011f4410)
-            DAT_011f4410->DecRefCount();
-        DAT_011f4410 = (RefObj*)pAlphaProperty;
+        if (NiAlphaProperty_ms_spDefault)
+            NiAlphaProperty_ms_spDefault->DecRefCount();
+        NiAlphaProperty_ms_spDefault = (RefObj*)pAlphaProperty;
         if (pAlphaProperty)
             InterlockedIncrement(&((RefObj*)pAlphaProperty)->m_uiRefCount);
     }
 }
 
 // @fnv 0x00a5ceb0
+// src: XBOX_RETAIL_PDB 0x82bebc60
 // pdb: NiAlphaProperty::CreateObject | NiAlphaProperty.obj | retail, object-file gap fill, high
 // pdb locals: pkObject
-NiAlphaProperty* __cdecl CreateNiAlphaProperty()
+NiAlphaProperty* __cdecl NiAlphaProperty_CreateObject()
 {
     NiAlphaProperty* p = (NiAlphaProperty*)BSFadeNode::operator new(0x1c);
     if (p)
@@ -220,7 +222,7 @@ template <class T> inline void A5D020SaveBinary(NiStream& kStream, const T& valu
     NiBinaryStreamSave(*kStream.GetBinaryStream(), &value);
 }
 
-class A5D020Base
+class NiSequenceStreamHelper_View // src: XBOX_DEBUG_PDB 0x8389e7b0 (old: A5D020Base)
 {
   public:
     int unk00;
@@ -235,26 +237,27 @@ class A5D020Base
 
 // The shared header does not declare the alpha SaveBinary override.
 // @fnv 0x00a5d020
+// src: XBOX_RETAIL_PDB 0x82bebe78
 // pdb: NiAlphaProperty::SaveBinary | NiAlphaProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void __fastcall SaveAlphaPropertyBinary(NiAlphaProperty* self, int, NiStream& kStream)
+void __fastcall NiAlphaProperty_SaveBinary(NiAlphaProperty* self, int, NiStream& kStream)
 {
-    reinterpret_cast<A5D020Base*>(self)->NiSequenceStreamHelper_SaveBinary(kStream);
+    reinterpret_cast<NiSequenceStreamHelper_View*>(self)->NiSequenceStreamHelper_SaveBinary(kStream);
     A5D020SaveBinary(kStream, self->m_uFlags);
     A5D020SaveBinary(kStream, self->m_ucAlphaTestRef);
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     const char* m_name;
 };
-extern GlobalObjectO2_00a7b610 NiAlphaProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4408 (old: g_011f4408)
+extern NiRTTI_View3 NiAlphaProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4408 (old: g_011f4408)
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 char* __cdecl NiGetViewerString(const char*, bool);
-char* __cdecl NiGetViewerString_00a7d410(const char*, unsigned char);
-char* __cdecl GetAlphaBlendFuncName(const char*, unsigned int);
-char* __cdecl FormatTestCondition(const char*, unsigned int);
+char* __cdecl NiGetViewerString_4(const char*, unsigned char);
+char* __cdecl NiAlphaProperty_GetViewerString(const char*, unsigned int);
+char* __cdecl NiAlphaProperty_GetViewerString_2(const char*, unsigned int);
 
 inline unsigned int StrArr::AddInline(char* pcElement)
 {
@@ -268,7 +271,7 @@ inline unsigned int StrArr::AddInline(char* pcElement)
     return uiAlloced;
 }
 
-class FUN_00a62a40_this : public A5D020Base
+class FUN_00a62a40_this : public NiSequenceStreamHelper_View
 {
   public:
     void AppendString(StrArr* pkStrings);
@@ -305,18 +308,19 @@ inline bool GetNoSorter(const NiAlphaProperty* self)
 
 // The shared header does not declare the alpha viewer-string override.
 // @fnv 0x00a5d080
+// src: XBOX_RETAIL_PDB 0x82bebf08
 // pdb: NiAlphaProperty::GetViewerStrings | NiAlphaProperty.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall AppendAlphaPropertyStrings(NiAlphaProperty* self, int, StrArr* pkStrings)
+void __fastcall NiAlphaProperty_GetViewerStrings(NiAlphaProperty* self, int, StrArr* pkStrings)
 {
     reinterpret_cast<FUN_00a62a40_this*>(self)->AppendString(pkStrings);
     pkStrings->AddInline(NiViewerStrings_NiGetViewerString_Title(NiAlphaProperty_ms_RTTI.m_name));
     pkStrings->AddInline(NiGetViewerString("m_bAlpha", GetAlphaBlending(self)));
-    pkStrings->AddInline(GetAlphaBlendFuncName("m_eSrcBlend", GetSrcBlend(self)));
-    pkStrings->AddInline(GetAlphaBlendFuncName("m_eDestBlend", GetDestBlend(self)));
+    pkStrings->AddInline(NiAlphaProperty_GetViewerString("m_eSrcBlend", GetSrcBlend(self)));
+    pkStrings->AddInline(NiAlphaProperty_GetViewerString("m_eDestBlend", GetDestBlend(self)));
     pkStrings->AddInline(NiGetViewerString("m_bAlphaTest", GetAlphaTesting(self)));
-    pkStrings->AddInline(FormatTestCondition("m_eTestMode", GetTestMode(self)));
-    pkStrings->AddInline(NiGetViewerString_00a7d410("m_ucTestRef", GetTestRef(self)));
+    pkStrings->AddInline(NiAlphaProperty_GetViewerString_2("m_eTestMode", GetTestMode(self)));
+    pkStrings->AddInline(NiGetViewerString_4("m_ucTestRef", GetTestRef(self)));
     pkStrings->AddInline(NiGetViewerString("m_bNoSorter", GetNoSorter(self)));
 }
 
@@ -331,26 +335,27 @@ void __cdecl NiAlphaProperty_RegisterStreamables()
     NiSequenceStreamHelper_RegisterStreamables();
 }
 
-extern char DAT_011f4404;
-extern int DAT_010162dc;
+extern char NiAlphaProperty_abCloneUnique; // src: XBOX_RETAIL_PDB 0x83105a18 (old: DAT_011f4404)
+extern int NiAlphaProperty_vftable; // src: EXE 0x010162dc (old: DAT_010162dc)
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
 // Base helpers not exposed by the shared NiProperty declaration.
 struct NiPropertyCloneStub
 {
-    void FUN_00a5c200();
+    void NiObjectNET_Constructor();
     void NiProperty_CopyMembers(NiAlphaProperty* dst, int proc);
 };
 void __stdcall CreateVertexBufferSet(NiAlphaProperty* self, int proc);
 
 // The shared header does not declare the alpha clone override.
 // @fnv 0x00a5ce30
+// src: XBOX_RETAIL_PDB 0x82bebbb0
 // pdb: NiAlphaProperty::CreateClone | NiAlphaProperty.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiAlphaProperty* __fastcall CloneAlphaProperty(NiAlphaProperty* self, int, int a0)
+NiAlphaProperty* __fastcall NiAlphaProperty_CreateClone(NiAlphaProperty* self, int, int a0)
 {
-    if (self->m_spControllers == 0 && DAT_011f4404 == 0)
+    if (self->m_spControllers == 0 && NiAlphaProperty_abCloneUnique == 0)
     {
         CreateVertexBufferSet(self, a0);
         return self;
@@ -358,8 +363,8 @@ NiAlphaProperty* __fastcall CloneAlphaProperty(NiAlphaProperty* self, int, int a
     NiAlphaProperty* n = (NiAlphaProperty*)Object_DispatchCommandFour(0x1c);
     if (n)
     {
-        reinterpret_cast<NiPropertyCloneStub*>(n)->FUN_00a5c200();
-        *(int**)n = &DAT_010162dc;
+        reinterpret_cast<NiPropertyCloneStub*>(n)->NiObjectNET_Constructor();
+        *(int**)n = &NiAlphaProperty_vftable;
         n->m_uFlags = 0xec;
         n->m_ucAlphaTestRef = 0;
     }
@@ -378,10 +383,11 @@ int _NiSprintf(char*, unsigned int, const char*, ...);
 
 // Allocates a string and formats it as "pcPrefix = ALPHA_..." based on the eFunc index, returning the new string.
 // @fnv 0x00a5cb90
+// src: XBOX_RETAIL_PDB 0x82beb980
 // pdb: NiAlphaProperty::GetViewerString | NiAlphaProperty.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eFunc
 // pdb locals: pcString, uiLen
-char* GetAlphaBlendFuncName(const char* pcPrefix, int eFunc)
+char* NiAlphaProperty_GetViewerString(const char* pcPrefix, int eFunc)
 {
     char* pcString;
     unsigned int uiPrefixLen = (unsigned int)strlen(pcPrefix);
@@ -435,10 +441,11 @@ int __cdecl _NiSprintf(char* buffer, unsigned int size, const char* format, ...)
 
 // Allocates a buffer and formats a string like "name = TEST_LESS" based on the test code, returning the buffer.
 // @fnv 0x00a5cd00
+// src: XBOX_RETAIL_PDB 0x82bebab8
 // pdb: NiAlphaProperty::GetViewerString | NiAlphaProperty.obj | retail, object-file gap fill, high
 // pdb params: pcPrefix, eFunc
 // pdb locals: pcString, uiLen
-char* FormatTestCondition(const char* pcPrefix, int eFunc)
+char* NiAlphaProperty_GetViewerString_2(const char* pcPrefix, int eFunc)
 {
     unsigned int length = (unsigned int)strlen(pcPrefix);
     unsigned int size = length + 0x16;

@@ -24,12 +24,12 @@ bool GetLimbConditionEffectInitialized()
 unsigned short __thiscall LimbConditionEffect::GetSaveSize(Actor* apActor)
 {
     unsigned short isize = 0;
-    isize += ValueModifierEffect::FUN_00802d90(apActor);
+    isize += ValueModifierEffect::ValueModifierEffect_GetSaveSize(apActor);
     isize += 4;
     return isize;
 }
 
-extern int DAT_0107a3fc;
+extern int LimbConditionEffect_vftable; // src: EXE 0x0107a3fc (old: DAT_0107a3fc)
 extern "C" void ConstructValueModifierEffect();
 
 // Constructs the value-modifier base, installs the game vtable and initializes the limb actor value.
@@ -40,7 +40,7 @@ LimbConditionEffect* LimbConditionEffect::LimbConditionEffect_0080f060(void* a, 
 {
     typedef ValueModifierEffect* (__thiscall* BaseConstructor)(ValueModifierEffect*, void*, void*, void*);
     ((BaseConstructor)&ConstructValueModifierEffect)(this, a, b, c);
-    *(void**)this = (void*)&DAT_0107a3fc;
+    *(void**)this = (void*)&LimbConditionEffect_vftable;
     eTargetBodyPart = -1;
     return this;
 }
@@ -51,7 +51,7 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 // pdb params: apActor
 void LimbConditionEffect::LoadGame(Actor* apActor)
 {
-    ValueModifierEffect::FUN_00802dd0(apActor);
+    ValueModifierEffect::ValueModifierEffect_LoadGame(apActor);
     g_TESSaveLoadGame->ReadTypedData(&eTargetBodyPart, 4);
 }
 
@@ -100,13 +100,13 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 // pdb params: apActor
 void ValueModifierEffect::LimbConditionEffect_SaveGame(Actor* apActor)
 {
-    FUN_00802db0(apActor);
+    ValueModifierEffect_SaveGame(apActor);
     fnv_0082ba30::g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((int*)((char*)this + 0x4C), 4);
 }
 
 using ::SettingT;
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1213;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1214;
+extern SettingT<GameSettingCollection> fMagicVACNoPartTargetedMult; // src: XBOX_RETAIL_PDB 0x83019ea0 (old: originalRuntimeFloatSetting1214)
 // @fnv 0x0080f220
 // pdb: LimbConditionEffect::ModifyActorValue | LimbConditionEffect.obj | retail, vtable slot, high
 // pdb params: apActor, afModifier, aeOverrideActorValue
@@ -121,7 +121,7 @@ void __thiscall LimbConditionEffect::ApplyActorValueModifier(Actor* apActor, flo
     }
     else
     {
-        float fScaledMagnitude = afModifier * *originalRuntimeFloatSetting1214.Float();
+        float fScaledMagnitude = afModifier * *fMagicVACNoPartTargetedMult.Float();
         for (int i = ActorValue::ActorValue__Index_PERCEPTION_CONDITION; i < 32; ++i)
             ValueModifierEffect::ApplyActorValueModifier(apActor, fScaledMagnitude, (ActorValue::Index)i);
     }

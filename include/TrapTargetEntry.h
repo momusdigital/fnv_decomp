@@ -9,7 +9,7 @@ class ZoneEntry;
 class TrapTargetEntry : public TargetEntry
 {
 public:
-    virtual void Run_0062c600(ZoneEntry* apTrap);
+    virtual void Run(ZoneEntry* apTrap);
 
     unsigned char unk0C[4];
     CombatWorldStateListNode _list;

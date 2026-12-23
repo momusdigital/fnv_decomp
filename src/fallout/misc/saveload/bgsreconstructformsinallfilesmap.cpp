@@ -120,7 +120,7 @@ void BGSReconstructFormsInAllFilesMap::BuildMap()
 
     g_BGSSaveLoadGame->SetFlag4(true);
     static_cast<FormChangeMapOperations*>(&ReconstructedForms)->BGSReconstructedForms_SetAllocSize(iCount);
-    state.wasLocked = g_dataHandler->FUN_004516b0();
+    state.wasLocked = g_dataHandler->TESDataHandler_GetSaveLoad();
     g_dataHandler->SetBoolAt61a(true);
 
     state.position = GetFirstPos();
@@ -243,7 +243,7 @@ void* __fastcall SaveGameSizeStateConstructor(void* pThis)
     return pThis;
 }
 
-class GlobalObject_00869f00
+class BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
   public:
     void Clear(bool);
@@ -254,7 +254,7 @@ extern int DAT_0107ed08;
 // @fnv 0x00844ac0
 // src: XBOX_DEBUG_PDB 0x00844ac0
 // pdb: BSSimpleArray<ReconstructFormData,1024>::~BSSimpleArray<ReconstructFormData,1024> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), high
-void __fastcall BSSimpleArray_ReconstructFormData_1024_dtor(GlobalObject_00869f00* _this)
+void __fastcall BSSimpleArray_ReconstructFormData_1024_dtor(BSSimpleArray_View* _this)
 {
     *(int**)_this = &DAT_0107ed08;
     _this->Clear(true);
@@ -262,21 +262,22 @@ void __fastcall BSSimpleArray_ReconstructFormData_1024_dtor(GlobalObject_00869f0
 
 void __fastcall DeleteAllEntries(void*);
 
-struct FUN_009a5df0
+struct NiTMap_View4 // src: XBOX_DEBUG_PDB 0x82d6ff88 (old: FUN_009a5df0)
 {
     virtual void dummy();
-    ~FUN_009a5df0();
+    ~NiTMap_View4();
 };
 
-struct FUN_00844e20 : FUN_009a5df0
+struct NiTMap_View156 : NiTMap_View4 // src: XBOX_DEBUG_PDB 0x82b72f20 (old: FUN_00844e20)
 {
-    ~FUN_00844e20();
+    ~NiTMap_View156();
 };
 
 // Destructor that forwards to DeleteAllEntries with this as the argument.
 // @fnv 0x00844e20
+// src: XBOX_DEBUG_PDB 0x82b72f20
 // pdb: NiTMap<TESFile *,BGSReconstructFormsInFileMap *>::~NiTMap<TESFile *,BGSReconstructFormsInFileMap *> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph, medium
-FUN_00844e20::~FUN_00844e20()
+NiTMap_View156::~NiTMap_View156()
 {
     DeleteAllEntries(this);
 }
@@ -307,7 +308,7 @@ OffsetData* BSScrapArray<OffsetData>::_Allocate(unsigned int aiSizeInItem)
 struct ReconstructFormsMapOperations : BGSReconstructFormsMap
 {
     void AddFlags(int arg);
-    void ProcessRef(unsigned int, unsigned int, unsigned int);
+    void BGSReconstructFormsMap_AddForm(unsigned int, unsigned int, unsigned int);
 };
 
 // @fnv 0x00841320
@@ -343,12 +344,13 @@ void* __thiscall FUN_00844fc0_shell::BSSimpleArray_Alloc8BytesMembers(int arg)
 
 extern "C" void _Deallocate(void*);
 
-// Calls FUN_008411f0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BGSReconstructFormsMap_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x008411c0
+// src: XBOX_RETAIL_PDB 0x825f2208
 // pdb: BGSReconstructFormsMap::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* BGSReconstructFormsMap::FUN_008411c0(unsigned int flags)
+void* BGSReconstructFormsMap::BGSReconstructFormsMap_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_008411f0();
+    this->BGSReconstructFormsMap_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -358,8 +360,9 @@ void* BGSReconstructFormsMap::FUN_008411c0(unsigned int flags)
 void __cdecl _Deallocate(void*);
 
 // @fnv 0x00841370
+// src: XBOX_RETAIL_PDB 0x825f2310
 // pdb: BGSReconstructCellsMap::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* BGSReconstructCellsMap::FUN_00841370(unsigned int flags)
+void* BGSReconstructCellsMap::BGSReconstructCellsMap_ScalarDeletingDestructor(unsigned int flags)
 {
     BGSReconstructCellsMap::~BGSReconstructCellsMap();
     if (flags & 1)
@@ -401,18 +404,19 @@ unsigned int FUN_00844160_shell::BSSimpleArray_GroupMemberData_1024_GetAt(unsign
 namespace fnv_00844180 {
 void* __cdecl _Deallocate(void* p);
 
-struct FUN_00844180_shell
+struct NiTMap_View74 // src: XBOX_RETAIL_PDB 0x825f1cb0 (old: FUN_00844180_shell)
 {
-    void __thiscall FUN_00844470();
-    void* __thiscall FUN_00844180(unsigned int flags);
+    void __thiscall NiTMap_Destructor_30();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00844470, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls NiTMap_Destructor_30, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00844180
+// src: XBOX_RETAIL_PDB 0x825f1cb0
 // pdb: NiTMap<unsigned int,ReconstructFormData>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* __thiscall FUN_00844180_shell::FUN_00844180(unsigned int flags)
+void* __thiscall NiTMap_View74::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00844470();
+    NiTMap_Destructor_30();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -423,12 +427,13 @@ extern "C" void _Deallocate(void*);
 
 struct ReconstructFilesMapBaseOperations : NiTMap<TESFile*, BGSReconstructFormsInFileMap*>
 {
-    void* FUN_00844270(unsigned int flags);
+    void* NiTMap_ScalarDeletingDestructor_33(unsigned int flags);
 };
 
 // @fnv 0x00844270
+// src: XBOX_RETAIL_PDB 0x825f1f30
 // pdb: NiTMap<TESFile *,BGSReconstructFormsInFileMap *>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* ReconstructFilesMapBaseOperations::FUN_00844270(unsigned int flags)
+void* ReconstructFilesMapBaseOperations::NiTMap_ScalarDeletingDestructor_33(unsigned int flags)
 {
     NiTMap<TESFile*, BGSReconstructFormsInFileMap*>::~NiTMap();
     if (flags & 1)
@@ -436,25 +441,25 @@ void* ReconstructFilesMapBaseOperations::FUN_00844270(unsigned int flags)
     return this;
 }
 
-struct FUN_00845260_holder
+struct DFALL_View5 // src: XBOX_DEBUG_PDB 0x82b736a0 (confidence: medium) (old: FUN_00845260_holder)
 {
     void __thiscall CreateObj();
 };
 
-struct FUN_00844500_shell
+struct NiTMap_View154 // src: XBOX_RETAIL_PDB 0x825f32c8 (old: FUN_00844500_shell)
 {
     void __thiscall ForwardToHolder();
 };
 
 // @fnv 0x00844500
 // pdb: NiTMap<LowProcess *,LP_LOCK_DATA>::NewItem | LowProcess.obj | retail, vtable slot, high
-void __thiscall FUN_00844500_shell::ForwardToHolder()
+void __thiscall NiTMap_View154::ForwardToHolder()
 {
-    ((FUN_00845260_holder*)((char*)this + 0xc))->CreateObj();
+    ((DFALL_View5*)((char*)this + 0xc))->CreateObj();
 }
 
 namespace fnv_00844fa0 {
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void* m_p;
     void __thiscall Clear(bool);
@@ -462,7 +467,7 @@ struct GlobalObject_00869f00
 
 extern int DAT_0107ed50;
 
-struct FUN_00844fa0_shell
+struct BSSimpleArray_View409 // src: XBOX_DEBUG_PDB 0x82b73220 (old: FUN_00844fa0_shell)
 {
     void* m_p;
     void InitGlobalObject();
@@ -470,10 +475,10 @@ struct FUN_00844fa0_shell
 
 // @fnv 0x00844fa0
 // pdb: BSSimpleArray<OffsetData,1024>::~BSSimpleArray<OffsetData,1024> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), medium
-void __thiscall FUN_00844fa0_shell::InitGlobalObject()
+void __thiscall BSSimpleArray_View409::InitGlobalObject()
 {
     m_p = &DAT_0107ed50;
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((BSSimpleArray_View*)this)->Clear(true);
 }
 }  // namespace fnv_00844fa0
 
@@ -488,9 +493,9 @@ struct FUN_00416870_shell : public NiPoint3
     void SetComponents(float, float, float);
 };
 
-struct FUN_00416870_t : public NiPoint3
+struct NiPoint3_View188 : public NiPoint3 // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_00416870_t)
 {
-    FUN_00416870_t* SetComponents(float, float, float);
+    NiPoint3_View188* SetComponents(float, float, float);
 };
 // Sets the point's x, y and z components from the three arguments and returns this.
 // @fnv 0x00416870
@@ -498,7 +503,7 @@ struct FUN_00416870_t : public NiPoint3
 // pdb: TESHavokUtilities::AddVelocity | TEShavokUtilities.obj | retail, call graph, medium
 // pdb params: apObject, aVelocity, abReset
 // pdb locals: vec
-FUN_00416870_t* FUN_00416870_t::SetComponents(float fX, float fY, float fZ)
+NiPoint3_View188* NiPoint3_View188::SetComponents(float fX, float fY, float fZ)
 {
     x = fX;
     y = fY;
@@ -521,7 +526,7 @@ BGSReconstructCellsMap::BGSReconstructCellsMap()
 {}
 
 
-struct FUN_00452420_shell
+struct LOADED_REF_DATA_View // src: XBOX_DEBUG_PDB 0x8252b5b8 (old: FUN_00452420_shell)
 {
     bool GetFlag(unsigned int) const;
 };
@@ -541,7 +546,7 @@ bool BGSReconstructCellsMap::HasFileMapWithFlag(unsigned int aiFlags)
         icellKey = 0;
         pformsMap = 0;
         reinterpret_cast<NiTPointerMap<unsigned int, BGSReconstructFormsMap*>*>(this)->GetNext(it, icellKey, pformsMap);
-        if (((FUN_00452420_shell*)pformsMap)->GetFlag(aiFlags))
+        if (((LOADED_REF_DATA_View*)pformsMap)->GetFlag(aiFlags))
             return true;
     }
     return false;
@@ -555,10 +560,11 @@ BGSReconstructCellSubBlocksMap::BGSReconstructCellSubBlocksMap()
 
 // Iterates the map's entries and returns true as soon as a contained cells map reports the given flags via HasFileMapWithFlag.
 // @fnv 0x00841990
+// src: XBOX_RETAIL_PDB 0x825f1178
 // pdb: BGSReconstructCellSubBlocksMap::GetFormMapFlag | BGSReconstructFormsInAllFilesMap.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags
 // pdb locals: it, isubBlock, pcellsMap
-bool BGSReconstructCellSubBlocksMap::HasCellWithFlag(unsigned int aiFlags)
+bool BGSReconstructCellSubBlocksMap::GetFormMapFlag(unsigned int aiFlags)
 {
     void* it;
     unsigned int pFile;
@@ -587,12 +593,13 @@ BGSReconstructCellBlocksMap::BGSReconstructCellBlocksMap(bool abExteriors)
 }
 
 void __cdecl _Deallocate(void*);
-// Calls FUN_00841a60, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BGSReconstructCellBlocksMap_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00841a30
+// src: XBOX_RETAIL_PDB 0x825f27b0
 // pdb: BGSReconstructCellBlocksMap::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* BGSReconstructCellBlocksMap::FUN_00841a30(unsigned int flags)
+void* BGSReconstructCellBlocksMap::BGSReconstructCellBlocksMap_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00841a60();
+    BGSReconstructCellBlocksMap_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -605,12 +612,13 @@ BGSReconstructWorldSpacesMap::BGSReconstructWorldSpacesMap()
 {}
 
 void __cdecl _Deallocate(void*);
-// Calls FUN_00841f00, deallocates this when flags has bit 0 set, and returns this.
+// Calls BGSReconstructWorldSpacesMap_Destructor, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00841ed0
+// src: XBOX_RETAIL_PDB 0x825f2b00
 // pdb: BGSReconstructWorldSpacesMap::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* BGSReconstructWorldSpacesMap::FUN_00841ed0(unsigned int flags)
+void* BGSReconstructWorldSpacesMap::BGSReconstructWorldSpacesMap_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00841f00();
+    BGSReconstructWorldSpacesMap_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -681,9 +689,9 @@ bool FormChangeMap::RemoveForm(unsigned int auiIndex)
 }
 
 template <typename T> class BSSimpleList;
-TESForm* __cdecl _ref_004839c0(unsigned int);
+TESForm* __cdecl TESForm_GetFormByNumericID_2(unsigned int);
 unsigned int __cdecl TESFile_GetFileForTempID(unsigned int);
-struct FUN_00485b60
+struct TESForm_View2 // src: XBOX_DEBUG_PDB 0x825945b0 (old: FUN_00485b60)
 {
     TESFile* GetFile(int);
 };
@@ -700,10 +708,10 @@ TESFile* ReconstructFilesSourceLookup::BGSReconstructFormsInAllFilesMap_GetFileF
 {
     TESFile* pfile;
     TESForm* pform;
-    pform = _ref_004839c0(aiFormID);
+    pform = TESForm_GetFormByNumericID_2(aiFormID);
     if (pform)
     {
-        return ((FUN_00485b60*)pform)->GetFile(-1);
+        return ((TESForm_View2*)pform)->GetFile(-1);
     }
     pfile = (TESFile*)TESFile_GetFileForTempID(aiFormID);
     if (pfile)
@@ -714,125 +722,128 @@ TESFile* ReconstructFilesSourceLookup::BGSReconstructFormsInAllFilesMap_GetFileF
 }
 
 namespace fnv_00844040 {
-extern int DAT_0107eba8;
-struct S008442a0
+extern int NiTMap_vftable_32; // src: EXE 0x0107eba8 (old: DAT_0107eba8)
+struct NiTMapBase_View259 // src: XBOX_DEBUG_PDB 0x82b6ff70 (old: S008442a0)
 {
     void NiTMapBase_DFALL_NiTMapItem_unsigned_int_ReconstructFormData_unsigned_int_ReconstructFormData_NiTMapBase(int);
 };
-struct FUN_00844040
+struct NiTMap_View153 // src: XBOX_DEBUG_PDB 0x82b6fac0 (old: FUN_00844040)
 {
     int vfptr;
-    FUN_00844040(int);
+    NiTMap_View153(int);
 };
-// Calls FUN_008442a0 on this with a, then sets vfptr to the address of DAT_0107eba8.
+// Calls FUN_008442a0 on this with a, then sets vfptr to the address of NiTMap_vftable_32.
 // @fnv 0x00844040
+// src: XBOX_DEBUG_PDB 0x82b6fac0
 // pdb: NiTMap<unsigned int,ReconstructFormData>::NiTMap<unsigned int,ReconstructFormData> | BGSReconstructFormsInAllFilesMap.obj | debug, object-file gap fill, medium
 // pdb params: uiHashSize
-FUN_00844040::FUN_00844040(int a)
+NiTMap_View153::NiTMap_View153(int a)
 {
-    ((S008442a0*)this)->NiTMapBase_DFALL_NiTMapItem_unsigned_int_ReconstructFormData_unsigned_int_ReconstructFormData_NiTMapBase(a);
-    vfptr = (int)&DAT_0107eba8;
+    ((NiTMapBase_View259*)this)->NiTMapBase_DFALL_NiTMapItem_unsigned_int_ReconstructFormData_unsigned_int_ReconstructFormData_NiTMapBase(a);
+    vfptr = (int)&NiTMap_vftable_32;
 }
 }  // namespace fnv_00844040
 
-extern int DAT_0107ebc8;
+extern int NiTMap_vftable_33; // src: EXE 0x0107ebc8 (old: DAT_0107ebc8)
 struct S_844070
 {
-    void FUN_00844590(int);
+    void NiTMapBase_Constructor_7(int);
     S_844070* NiTMap_unsigned_int_BGSReconstructFormsMap_ctor(int);
 };
-// Calls FUN_00844590 with a, stores the address of DAT_0107ebc8 into this, and returns this.
+// Calls NiTMapBase_Constructor_7 with a, stores the address of NiTMap_vftable_33 into this, and returns this.
 // @fnv 0x00844070
 // src: XBOX_DEBUG_PDB 0x00844070 (was EXE)
 // pdb: NiTMap<unsigned int,BGSReconstructFormsMap *>::NiTMap<unsigned int,BGSReconstructFormsMap *> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), high
 // pdb params: uiHashSize
 S_844070* S_844070::NiTMap_unsigned_int_BGSReconstructFormsMap_ctor(int uiHashSize)
 {
-    FUN_00844590(uiHashSize);
-    *(int*)this = (int)&DAT_0107ebc8;
+    NiTMapBase_Constructor_7(uiHashSize);
+    *(int*)this = (int)&NiTMap_vftable_33;
     return this;
 }
 
-extern int DAT_0107ebe8;
-struct C008440a0
+extern int NiTMap_vftable_34; // src: EXE 0x0107ebe8 (old: DAT_0107ebe8)
+struct NiTMap_View8 // src: XBOX_DEBUG_PDB 0x82b6fb50 (old: C008440a0)
 {
     int m0;
     void NiTMapBase_DFALL_NiTMapItem_unsigned_int_BGSReconstructCellsMap_unsigned_int_BGSReconstructCellsMap_NiTMapBase(int);
-    C008440a0* NiTMap_unsigned_int_BGSReconstructCellsMap_NiTMap(int);
+    NiTMap_View8* NiTMap_unsigned_int_BGSReconstructCellsMap_NiTMap(int);
 };
-// Calls FUN_00844690 with a, stores the address of DAT_0107ebe8 in m0, and returns this.
+// Calls FUN_00844690 with a, stores the address of NiTMap_vftable_34 in m0, and returns this.
 // @fnv 0x008440a0
 // src: EXE 0x008440a0
-C008440a0* C008440a0::NiTMap_unsigned_int_BGSReconstructCellsMap_NiTMap(int a)
+NiTMap_View8* NiTMap_View8::NiTMap_unsigned_int_BGSReconstructCellsMap_NiTMap(int a)
 {
     NiTMapBase_DFALL_NiTMapItem_unsigned_int_BGSReconstructCellsMap_unsigned_int_BGSReconstructCellsMap_NiTMapBase(a);
-    m0 = (int)&DAT_0107ebe8;
+    m0 = (int)&NiTMap_vftable_34;
     return this;
 }
 
-extern int DAT_0107ec08;
-struct S008440d0
+extern int NiTMap_vftable_35; // src: EXE 0x0107ec08 (old: DAT_0107ec08)
+struct NiTMap_View106 // src: XBOX_DEBUG_PDB 0x82b6fb98 (old: S008440d0)
 {
     int field0;
     void FUN_00844870(int);
-    S008440d0* NiTMap_unsigned_int_BGSReconstructCellSubBlocksMap_NiTMap(int);
+    NiTMap_View106* NiTMap_unsigned_int_BGSReconstructCellSubBlocksMap_NiTMap(int);
 };
-// Calls FUN_00844870 with a, stores the address of DAT_0107ec08 in field0, and returns this.
+// Calls FUN_00844870 with a, stores the address of NiTMap_vftable_35 in field0, and returns this.
 // @fnv 0x008440d0
 // src: EXE 0x008440d0
-S008440d0* S008440d0::NiTMap_unsigned_int_BGSReconstructCellSubBlocksMap_NiTMap(int a)
+NiTMap_View106* NiTMap_View106::NiTMap_unsigned_int_BGSReconstructCellSubBlocksMap_NiTMap(int a)
 {
     FUN_00844870(a);
-    field0 = (int)&DAT_0107ec08;
+    field0 = (int)&NiTMap_vftable_35;
     return this;
 }
 
-extern int DAT_0107ec28;
+extern int NiTMap_vftable_36; // src: EXE 0x0107ec28 (old: DAT_0107ec28)
 struct C844100
 {
     int* f0;
-    void FUN_00844970(int);
+    void NiTMapBase_Constructor_8(int);
     C844100* NiTMap_unsigned_int_BGSReconstructCellBlocksMap_NiTMap(int);
 };
-// Calls FUN_00844970 with a, sets f0 to point at DAT_0107ec28, and returns this.
+// Calls NiTMapBase_Constructor_8 with a, sets f0 to point at NiTMap_vftable_36, and returns this.
 // @fnv 0x00844100
 // src: EXE 0x00844100
 C844100* C844100::NiTMap_unsigned_int_BGSReconstructCellBlocksMap_NiTMap(int a)
 {
-    FUN_00844970(a);
-    f0 = &DAT_0107ec28;
+    NiTMapBase_Constructor_8(a);
+    f0 = &NiTMap_vftable_36;
     return this;
 }
 
-struct UnnamedClass008441b0
+struct NiTMap_View107 // src: XBOX_RETAIL_PDB 0x825f1d30 (old: UnnamedClass008441b0)
 {
-    void FUN_00844600();
-    void* FUN_008441b0(unsigned int);
+    void NiTMap_Destructor_31();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_00844600, then deallocates this when flags has bit 1 set, and returns this.
+// Calls NiTMap_Destructor_31, then deallocates this when flags has bit 1 set, and returns this.
 // @fnv 0x008441b0
+// src: XBOX_RETAIL_PDB 0x825f1d30
 // pdb: NiTMap<unsigned int,BGSReconstructFormsMap *>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* UnnamedClass008441b0::FUN_008441b0(unsigned int flags)
+void* NiTMap_View107::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00844600();
+    NiTMap_Destructor_31();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 void __cdecl _Deallocate(void*);
-struct Fake8441e0
+struct NiTMap_View101 // src: XBOX_RETAIL_PDB 0x825f1db0 (old: Fake8441e0)
 {
-    void FUN_008447e0();
-    void* FUN_008441e0(unsigned int);
+    void NiTMap_Destructor_32();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_008447e0, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls NiTMap_Destructor_32, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x008441e0
+// src: XBOX_RETAIL_PDB 0x825f1db0
 // pdb: NiTMap<unsigned int,BGSReconstructCellsMap *>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* Fake8441e0::FUN_008441e0(unsigned int flags)
+void* NiTMap_View101::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_008447e0();
+    this->NiTMap_Destructor_32();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -842,12 +853,13 @@ void __cdecl _Deallocate(void*);
 struct UnknownClass
 {
     void FUN_008448e0();
-    void* FUN_00844210(unsigned int);
+    void* NiTMap_ScalarDeletingDestructor_31(unsigned int);
 };
 // Calls FUN_008448e0, frees this via _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00844210
+// src: XBOX_RETAIL_PDB 0x825f1e30
 // pdb: NiTMap<unsigned int,BGSReconstructCellSubBlocksMap *>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* UnknownClass::FUN_00844210(unsigned int flags)
+void* UnknownClass::NiTMap_ScalarDeletingDestructor_31(unsigned int flags)
 {
     FUN_008448e0();
     if (flags & 1)
@@ -855,18 +867,19 @@ void* UnknownClass::FUN_00844210(unsigned int flags)
     return this;
 }
 
-struct C844240
+struct NiTMap_View9 // src: XBOX_RETAIL_PDB 0x825f1eb0 (old: C844240)
 {
-    void FUN_008449e0();
-    void* FUN_00844240(unsigned int);
+    void NiTMap_Destructor_33();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_008449e0, frees this via _Deallocate when flags has bit 1 set, and returns this.
+// Calls NiTMap_Destructor_33, frees this via _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00844240
+// src: XBOX_RETAIL_PDB 0x825f1eb0
 // pdb: NiTMap<unsigned int,BGSReconstructCellBlocksMap *>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* C844240::FUN_00844240(unsigned int flags)
+void* NiTMap_View9::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_008449e0();
+    this->NiTMap_Destructor_33();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -874,7 +887,7 @@ void* C844240::FUN_00844240(unsigned int flags)
 
 extern int DAT_0107ec68;
 void _NiFreeAlias(void*);
-struct Unk008444d0
+struct NiTMapBase_View263 // src: XBOX_DEBUG_PDB 0x82b70670 (old: Unk008444d0)
 {
     void* _0;
     int _4;
@@ -885,7 +898,7 @@ struct Unk008444d0
 // @fnv 0x008444d0
 // src: XBOX_DEBUG_PDB 0x008444d0
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,ReconstructFormData> >,unsigned int,ReconstructFormData>::~NiTMapBase<DFALL<NiTMapItem<unsigned int,ReconstructFormData> >,unsigned int,ReconstructFormData> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), high
-void Unk008444d0::NiTMapBase_DFALL_NiTMapItem_unsigned_int_ReconstructFormData_unsigned_int_ReconstructFormData_dtor()
+void NiTMapBase_View263::NiTMapBase_DFALL_NiTMapItem_unsigned_int_ReconstructFormData_unsigned_int_ReconstructFormData_dtor()
 {
     *(void**)this = (void*)&DAT_0107ec68;
     ((NiTPointerMap<unsigned int, unsigned int>*)this)->RemoveAll();
@@ -894,7 +907,7 @@ void Unk008444d0::NiTMapBase_DFALL_NiTMapItem_unsigned_int_ReconstructFormData_u
 
 extern int DAT_0107ed1c;
 void _NiFreeAlias(void*);
-struct S_00844e80
+struct NiTMapBase_View79 // src: XBOX_DEBUG_PDB 0x82b72f60 (old: S_00844e80)
 {
     int _0;
     int _4;
@@ -904,7 +917,7 @@ struct S_00844e80
 // @fnv 0x00844e80
 // src: XBOX_DEBUG_PDB 0x00844e80
 // pdb: NiTMapBase<DFALL<NiTMapItem<TESFile *,BGSReconstructFormsInFileMap *> >,TESFile *,BGSReconstructFormsInFileMap *>::~NiTMapBase<DFALL<NiTMapItem<TESFile *,BGSReconstructFormsInFileMap *> >,TESFile *,BGSReconstructFormsInFileMap *> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), high
-void S_00844e80::NiTMapBase_DFALL_NiTMapItem_TESFile_BGSReconstructFormsInFileMap_TESFile_BGSReconstructFormsInFileMap_dtor()
+void NiTMapBase_View79::NiTMapBase_DFALL_NiTMapItem_TESFile_BGSReconstructFormsInFileMap_TESFile_BGSReconstructFormsInFileMap_dtor()
 {
     *(void**)this = (void*)&DAT_0107ed1c;
     ((NiTPointerMap<unsigned int, unsigned int>*)this)->RemoveAll();
@@ -981,7 +994,7 @@ extern "C" void* __cdecl memset(void* dst, int c, size_t n);
 extern "C" void* __cdecl _NiMalloc(unsigned int size);
 extern int DAT_0107ec68;
 
-struct FUN_008442a0_shell
+struct NiTMapBase_View189 // src: XBOX_DEBUG_PDB 0x82b6ff70 (old: FUN_008442a0_shell)
 {
     int* p1;
     int p2;
@@ -994,7 +1007,7 @@ struct FUN_008442a0_shell
 // src: EXE 0x008442a0
 // pdb: BSSimpleArray<ReconstructFormData,1024>::SetReservedSize | BGSReconstructFormsInAllFilesMap.obj | retail, object-file run extension, low
 // pdb params: aiReserveSize
-int __thiscall FUN_008442a0_shell::NiTMapBase_DFALL_NiTMapItem_unsigned_int_ReconstructFormData_unsigned_int_ReconstructFormData_NiTMapBase(int aiCount)
+int __thiscall NiTMapBase_View189::NiTMapBase_DFALL_NiTMapItem_unsigned_int_ReconstructFormData_unsigned_int_ReconstructFormData_NiTMapBase(int aiCount)
 {
     p1 = &DAT_0107ec68;
     p2 = aiCount;
@@ -1045,13 +1058,13 @@ void FormChangeMapOperations::BGSReconstructedForms_SetAllocSize(unsigned int au
 }
 
 namespace fnv_00841e20 {
-struct FUN_00452420_shell
+struct LOADED_REF_DATA_View // src: XBOX_DEBUG_PDB 0x8252b5b8 (old: FUN_00452420_shell)
 {
     bool GetFlag(unsigned int) const;
 };
-struct FUN_00841990_shell
+struct BGSReconstructCellSubBlocksMap_View2 // src: XBOX_RETAIL_PDB 0x825f1178 (old: FUN_00841990_shell)
 {
-    bool HasCellWithFlag(unsigned int);
+    bool GetFormMapFlag(unsigned int);
 };
 struct CellBlockFlagOperations : BGSReconstructCellBlocksMap
 {
@@ -1064,7 +1077,7 @@ struct CellBlockFlagOperations : BGSReconstructCellBlocksMap
 // pdb locals: it, psubBlocksMap, iblock
 bool CellBlockFlagOperations::BGSReconstructCellBlocksMap_GetFormMapFlag(unsigned int aiFlags)
 {
-    if (pPersistentCell && reinterpret_cast<FUN_00452420_shell*>(pPersistentCell)->GetFlag(aiFlags))
+    if (pPersistentCell && reinterpret_cast<LOADED_REF_DATA_View*>(pPersistentCell)->GetFlag(aiFlags))
         return true;
     void* it = reinterpret_cast<BGSReconstructFormsInAllFilesMap*>(this)->GetFirstPos();
     while (it)
@@ -1072,7 +1085,7 @@ bool CellBlockFlagOperations::BGSReconstructCellBlocksMap_GetFormMapFlag(unsigne
         TESFile* file = 0;
         BGSReconstructFormsInFileMap* map = 0;
         reinterpret_cast<BGSReconstructFormsInAllFilesMap*>(this)->GetNext(it, file, map);
-        if (((FUN_00841990_shell*)map)->HasCellWithFlag(aiFlags))
+        if (((BGSReconstructCellSubBlocksMap_View2*)map)->GetFormMapFlag(aiFlags))
             return true;
     }
     return false;
@@ -1090,19 +1103,20 @@ void __thiscall BGSSaveLoadGame::SetFlag4(bool bSet)
         DAT_00843c10_tls &= 0xfffffffb;
 }
 
-extern int DAT_0107ec08;
-struct FUN_00844940_class
+extern int NiTMap_vftable_35; // src: EXE 0x0107ec08 (old: DAT_0107ec08)
+struct NiTMapBase_View192 // src: XBOX_DEBUG_PDB 0x82b71ac0 (old: FUN_00844940_class)
 {
-    virtual ~FUN_00844940_class();
+    virtual ~NiTMapBase_View192();
 };
-struct FUN_008448e0 : public FUN_00844940_class
+struct NiTMap_View77 : public NiTMapBase_View192 // src: XBOX_DEBUG_PDB 0x82b71a80 (old: FUN_008448e0)
 {
-    virtual ~FUN_008448e0();
+    virtual ~NiTMap_View77();
     void FUN_008448e0_RemoveAll();
 };
 // @fnv 0x008448e0
+// src: XBOX_DEBUG_PDB 0x82b71a80
 // pdb: NiTMap<unsigned int,BGSReconstructCellSubBlocksMap *>::~NiTMap<unsigned int,BGSReconstructCellSubBlocksMap *> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), high
-FUN_008448e0::~FUN_008448e0()
+NiTMap_View77::~NiTMap_View77()
 {
     FUN_008448e0_RemoveAll();
 }
@@ -1115,7 +1129,7 @@ struct S5460
 {
     void BSSimpleArray_NiPoint2_1024_ReallocateBuffer(unsigned int, unsigned int);
 };
-struct FUN_00844c20_shell
+struct ExtraDataList_View399 // src: XBOX_RETAIL_PDB 0x82276358 (old: FUN_00844c20_shell)
 {
     void SetCount(unsigned int);
 };
@@ -1125,7 +1139,7 @@ struct FUN_00844c20_shell
 // pdb: ExtraDataList::SetCount | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): aiCount
 // pdb locals (unverified): pcount
-void FUN_00844c20_shell::SetCount(unsigned int idx)
+void ExtraDataList_View399::SetCount(unsigned int idx)
 {
     if (idx == *(unsigned int*)((char*)this + 0xc))
         return;
@@ -1140,24 +1154,25 @@ void FUN_00844c20_shell::SetCount(unsigned int idx)
 }
 
 namespace fnv_00844ff0 {
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
-struct FUN_00844fa0_class
+struct BSSimpleArray_View408 // src: XBOX_DEBUG_PDB 0x82b73220 (old: FUN_00844fa0_class)
 {
-    virtual ~FUN_00844fa0_class();
+    virtual ~BSSimpleArray_View408();
 };
-struct FUN_00844ff0 : FUN_00844fa0_class, GlobalObject_00869f00
+struct BSScrapArray_View101 : BSSimpleArray_View408, BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x82b731d8 (old: FUN_00844ff0)
 {
-    virtual ~FUN_00844ff0();
+    virtual ~BSScrapArray_View101();
 };
 // Destructor that calls Clear(true) on the GlobalObject base subobject of this instance.
 // @fnv 0x00844ff0
+// src: XBOX_DEBUG_PDB 0x82b731d8
 // pdb: BSScrapArray<OffsetData,1024>::~BSScrapArray<OffsetData,1024> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), medium
-FUN_00844ff0::~FUN_00844ff0()
+BSScrapArray_View101::~BSScrapArray_View101()
 {
-    reinterpret_cast<GlobalObject_00869f00*>(this)->Clear(true);
+    reinterpret_cast<BSSimpleArray_View*>(this)->Clear(true);
 }
 }  // namespace fnv_00844ff0
 
@@ -1185,7 +1200,7 @@ void ReconstructCellsOperations::SetAtCoordinates(unsigned int, short aiCellX, s
         SetAt(value, reinterpret_cast<BGSReconstructFormsMap*>(key));
     }
 
-    reinterpret_cast<ReconstructFormsMapOperations*>(key)->ProcessRef(apForm, aiFormID, aiFlags);
+    reinterpret_cast<ReconstructFormsMapOperations*>(key)->BGSReconstructFormsMap_AddForm(apForm, aiFormID, aiFlags);
 }
 
 struct SetAtHelper : public DummyPointerMap
@@ -1220,7 +1235,7 @@ void* operator new(unsigned int);
 
 int __cdecl TESObjectCELL_CalcExtGroupSubBlockKey(int, int);
 
-struct FUN_008418b0_shell : public DummyPointerMap
+struct BGSReconstructCellSubBlocksMap_View : public DummyPointerMap // src: XBOX_RETAIL_PDB 0x825f2680 (old: FUN_008418b0_shell)
 {
     void BGSReconstructCellSubBlocksMap_AddCellForm(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 };
@@ -1230,7 +1245,7 @@ struct FUN_008418b0_shell : public DummyPointerMap
 // pdb: BGSReconstructCellSubBlocksMap::AddCellForm | BGSReconstructFormsInAllFilesMap.obj | retail, call graph, high
 // pdb params: apCell, apForm, aiFormID, aiFlags
 // pdb locals: isubBlock, pcellsMap
-void FUN_008418b0_shell::BGSReconstructCellSubBlocksMap_AddCellForm(unsigned int apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int apForm,
+void BGSReconstructCellSubBlocksMap_View::BGSReconstructCellSubBlocksMap_AddCellForm(unsigned int apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int apForm,
                                           unsigned int aiFormID, unsigned int aiFlags)
 {
     unsigned int key = TESObjectCELL_CalcExtGroupSubBlockKey(aiCellX, aiCellY);
@@ -1265,7 +1280,7 @@ struct CellBlockEntryOperations : BGSReconstructCellBlocksMap
     void BGSReconstructCellBlocksMap_AddCellForm(DoorH*, unsigned int, unsigned int, unsigned int);
 };
 
-struct FUN_00841fc0_class : DummyPointerMap
+struct BGSReconstructWorldSpacesMap_View : DummyPointerMap // src: XBOX_RETAIL_PDB 0x825f2b58 (old: FUN_00841fc0_class)
 {
     void BGSReconstructWorldSpacesMap_AddCellForm(DoorH*, unsigned int, unsigned int, unsigned int);
 };
@@ -1275,7 +1290,7 @@ struct FUN_00841fc0_class : DummyPointerMap
 // pdb: BGSReconstructWorldSpacesMap::AddCellForm | BGSReconstructFormsInAllFilesMap.obj | retail, call graph, high
 // pdb params: apCell, apForm, aiFormID, aiFlags
 // pdb locals: pcellBlocksMap, iworldSpaceID, pworldSpace
-void FUN_00841fc0_class::BGSReconstructWorldSpacesMap_AddCellForm(DoorH* apCell, unsigned int apForm, unsigned int aiFormID, unsigned int aiFlags)
+void BGSReconstructWorldSpacesMap_View::BGSReconstructWorldSpacesMap_AddCellForm(DoorH* apCell, unsigned int apForm, unsigned int aiFormID, unsigned int aiFlags)
 {
     void* id;
     unsigned int value;
@@ -1305,17 +1320,17 @@ void* __cdecl operator new(unsigned int);
 
 unsigned int __fastcall _ref_0084e3a0(unsigned int);
 
-struct FUN_008420a0_class : public DummyPointerMap
+struct BGSReconstructWorldSpacesMap_View3 : public DummyPointerMap // src: XBOX_RETAIL_PDB 0x825f2c08 (old: FUN_008420a0_class)
 {
-    void BGSReconstructWorldSpacesMap_AddCellForm_008420a0(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+    void BGSReconstructWorldSpacesMap_AddCellForm_2(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 };
 
 // @fnv 0x008420a0
-// src: XBOX_PDB 0x008420a0
+// src: XBOX_RETAIL_PDB 0x825f2c08 (was XBOX_PDB)
 // pdb: BGSReconstructWorldSpacesMap::AddCellForm | BGSReconstructFormsInAllFilesMap.obj | retail, object-file gap fill, high
 // pdb params: apCell, apForm, aiFormID, aiFlags
 // pdb locals: pcellBlocksMap, iworldSpaceID, pworldSpace
-void FUN_008420a0_class::BGSReconstructWorldSpacesMap_AddCellForm_008420a0(unsigned int apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int apForm,
+void BGSReconstructWorldSpacesMap_View3::BGSReconstructWorldSpacesMap_AddCellForm_2(unsigned int apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int apForm,
                                       unsigned int aiFormID, unsigned int aiFlags)
 {
     unsigned int map = _ref_0084e3a0(apWorldSpace);
@@ -1339,7 +1354,7 @@ struct CellBlockReferenceOperations : BGSReconstructCellBlocksMap
     void BGSReconstructCellBlocksMap_AddCellForm(TESObjectCELL*, int, int, int);
 };
 
-struct FUN_00841fc0_standin
+struct BGSReconstructWorldSpacesMap_View2 // src: XBOX_RETAIL_PDB 0x825f2b58 (old: FUN_00841fc0_standin)
 {
     void BGSReconstructWorldSpacesMap_AddCellForm(TESObjectCELL*, int, int, int);
 };
@@ -1373,7 +1388,7 @@ void FileCellReconstructionOperations::ProcessCell(TESObjectCELL* apCell, int ap
             pWorldSpaces = new BGSReconstructWorldSpacesMap();
         }
 
-        reinterpret_cast<FUN_00841fc0_standin*>(
+        reinterpret_cast<BGSReconstructWorldSpacesMap_View2*>(
             pWorldSpaces)
             ->BGSReconstructWorldSpacesMap_AddCellForm(apCell, apForm, aiFormID, aiFlags);
     }
@@ -1387,27 +1402,28 @@ void* __cdecl operator new(unsigned int);
 
 struct WorldSpaceMapOperations : BGSReconstructWorldSpacesMap
 {
-    void __thiscall BGSReconstructWorldSpacesMap_AddCellForm_008420a0(int, int, int, int, int, int);
+    void __thiscall BGSReconstructWorldSpacesMap_AddCellForm_2(int, int, int, int, int, int);
 };
 
 struct FileWorldReconstructionOperations : BGSReconstructFormsInFileMap
 {
 
-    void EnsureObjectAndCall(int, int, int, int, int, int);
+    void BGSReconstructFormsInFileMap_AddCellForm(int, int, int, int, int, int);
 };
 
 // Allocates the object if null, forwards the six arguments to its method, and increments the count.
 // @fnv 0x00842730
+// src: XBOX_RETAIL_PDB 0x825f2e90
 // pdb: BGSReconstructFormsInFileMap::AddCellForm | BGSReconstructFormsInAllFilesMap.obj | retail, call graph, high
 // pdb params: apCell, apForm, aiFormID, aiFlags
-void FileWorldReconstructionOperations::EnsureObjectAndCall(int apWorldSpace, int aiCellX, int aiCellY, int apForm, int aiFormID, int aiFlags)
+void FileWorldReconstructionOperations::BGSReconstructFormsInFileMap_AddCellForm(int apWorldSpace, int aiCellX, int aiCellY, int apForm, int aiFormID, int aiFlags)
 {
     if (pWorldSpaces == 0)
     {
         pWorldSpaces = new BGSReconstructWorldSpacesMap;
     }
 
-    static_cast<WorldSpaceMapOperations*>(pWorldSpaces)->BGSReconstructWorldSpacesMap_AddCellForm_008420a0(apWorldSpace, aiCellX, aiCellY, apForm, aiFormID, aiFlags);
+    static_cast<WorldSpaceMapOperations*>(pWorldSpaces)->BGSReconstructWorldSpacesMap_AddCellForm_2(apWorldSpace, aiCellX, aiCellY, apForm, aiFormID, aiFlags);
 
     iCount += 1;
 }
@@ -1561,7 +1577,7 @@ struct ReferenceSaveCheck : TESObjectREFR
 
 struct FormReferenceOperations : BGSReconstructFormsMap
 {
-    void ProcessRef(ReferenceSaveCheck*, unsigned int, unsigned int);
+    void BGSReconstructFormsMap_AddForm(ReferenceSaveCheck*, unsigned int, unsigned int);
 };
 
 struct CellSubBlockDispatch : BGSReconstructCellSubBlocksMap
@@ -1591,7 +1607,7 @@ void CellBlockReferenceOperations::BGSReconstructCellBlocksMap_AddCellForm(TESOb
             if (!pPersistentCell)
                 pPersistentCell = reinterpret_cast<int>(new BGSReconstructFormsMap());
 
-            reinterpret_cast<FormReferenceOperations*>(pPersistentCell)->ProcessRef(apForm, aiFormID, aiFlags);
+            reinterpret_cast<FormReferenceOperations*>(pPersistentCell)->BGSReconstructFormsMap_AddForm(apForm, aiFormID, aiFlags);
             return;
         }
     }
@@ -1703,12 +1719,12 @@ BGSReconstructCellSubBlocksMap::~BGSReconstructCellSubBlocksMap()
     }
 }
 
-struct FUN_00401170_shell
+struct TESForm_View35 // src: XBOX_DEBUG_PDB 0x824a0300 (old: FUN_00401170_shell)
 {
-    unsigned int FUN_00401170();
+    unsigned int TESForm_GetFormType();
 };
 
-struct FUN_00844eb0_shell
+struct BSSimpleArray_View407 // src: XBOX_RETAIL_PDB 0x825f3320 (confidence: medium) (old: FUN_00844eb0_shell)
 {
     void AppendElementAndRecordSize(ChangedFormRecord* apData);
 };
@@ -1720,14 +1736,14 @@ struct FUN_00844eb0_shell
 // pdb params: arFormData
 void FormChangeMapOperations::BGSReconstructedForms_AddFormData(ChangedFormRecord* arFormData)
 {
-    if (!arFormData->pForm->GetIsReference() && ((FUN_00401170_shell*)arFormData->pForm)->FUN_00401170() != 0x39 &&
-        ((FUN_00401170_shell*)arFormData->pForm)->FUN_00401170() != 0x41)
+    if (!arFormData->pForm->GetIsReference() && ((TESForm_View35*)arFormData->pForm)->TESForm_GetFormType() != 0x39 &&
+        ((TESForm_View35*)arFormData->pForm)->TESForm_GetFormType() != 0x41)
     {
-        ((FUN_00844eb0_shell*)&first)->AppendElementAndRecordSize(arFormData);
+        ((BSSimpleArray_View407*)&first)->AppendElementAndRecordSize(arFormData);
     }
     else
     {
-        ((FUN_00844eb0_shell*)&second)->AppendElementAndRecordSize(arFormData);
+        ((BSSimpleArray_View407*)&second)->AppendElementAndRecordSize(arFormData);
     }
 }
 
@@ -1787,21 +1803,22 @@ void FNV_BucketMap::SetValue(unsigned int key, FNV_ValuePair valuePair)
     entryCount += 1;
 }
 
-struct Base00844660
+struct NiTMapBase_View84 // src: XBOX_DEBUG_PDB 0x82b70d60 (old: Base00844660)
 {
-    virtual ~Base00844660();
+    virtual ~NiTMapBase_View84();
 };
 
-struct FUN_00844600 : Base00844660
+struct NiTMap_View76 : NiTMapBase_View84 // src: XBOX_DEBUG_PDB 0x82b70d20 (old: FUN_00844600)
 {
     void FUN_00438af0();
-    virtual ~FUN_00844600();
+    virtual ~NiTMap_View76();
 };
 
 // Destructor that calls FUN_00438af0 before the object is destroyed.
 // @fnv 0x00844600
+// src: XBOX_DEBUG_PDB 0x82b70d20
 // pdb: NiTMap<unsigned int,BGSReconstructFormsMap *>::~NiTMap<unsigned int,BGSReconstructFormsMap *> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), high
-FUN_00844600::~FUN_00844600()
+NiTMap_View76::~NiTMap_View76()
 {
     FUN_00438af0();
 }
@@ -1811,33 +1828,35 @@ struct Base
     virtual ~Base();
 };
 
-struct FUN_008447e0 : Base
+struct NiTMap_View155 : Base // src: XBOX_DEBUG_PDB 0x82b713d0 (old: FUN_008447e0)
 {
-    virtual ~FUN_008447e0();
+    virtual ~NiTMap_View155();
 };
 
 // Destructor that clears the NiTPointerMap by calling RemoveAll.
 // @fnv 0x008447e0
+// src: XBOX_DEBUG_PDB 0x82b713d0
 // pdb: NiTMap<unsigned int,BGSReconstructCellsMap *>::~NiTMap<unsigned int,BGSReconstructCellsMap *> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), high
-FUN_008447e0::~FUN_008447e0()
+NiTMap_View155::~NiTMap_View155()
 {
     ((NiTPointerMap<int, int>*)this)->RemoveAll();
 }
 
-struct FUN_00844a40
+struct NiTMapBase_View194 // src: XBOX_DEBUG_PDB 0x82b72170 (old: FUN_00844a40)
 {
-    virtual ~FUN_00844a40();
+    virtual ~NiTMapBase_View194();
 };
 
-struct FUN_008449e0_cls : public FUN_00844a40
+struct NiTMap_View78 : public NiTMapBase_View194 // src: XBOX_DEBUG_PDB 0x82b72130 (old: FUN_008449e0_cls)
 {
     void Clear();
-    virtual ~FUN_008449e0_cls();
+    virtual ~NiTMap_View78();
 };
 
 // @fnv 0x008449e0
+// src: XBOX_DEBUG_PDB 0x82b72130
 // pdb: NiTMap<unsigned int,BGSReconstructCellBlocksMap *>::~NiTMap<unsigned int,BGSReconstructCellBlocksMap *> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), high
-FUN_008449e0_cls::~FUN_008449e0_cls()
+NiTMap_View78::~NiTMap_View78()
 {
     Clear();
 }
@@ -1921,21 +1940,21 @@ struct FormContext
     virtual void Slot74();
     virtual void Slot75();
     virtual const char* GetDisplayName();
-    TESFile* FUN_00484e60(int aiIndex);
-    const char* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    TESFile* TESForm_GetFile(int aiIndex);
+    const char* TESForm_GetFormID();
 };
 
 struct FormTypeReader
 {
-    unsigned int FUN_00401170();
+    unsigned int TESForm_GetFormType();
 };
 
-void __cdecl ResolveFormID(unsigned int* numericID, TESFile* file);
-extern "C" void __cdecl Warning_005b5e40(const char* format, ...);
+void __cdecl TESForm_AddCompileIndex(unsigned int* numericID, TESFile* file);
+extern "C" void __cdecl crt_Warning(const char* format, ...);
 extern char DAT_01014168[];
 extern char DAT_01014100[];
 
-struct FUN_0040e7f0_owner
+struct ContainerItemExtra_View4 // src: XBOX_RETAIL_PDB 0x8226e100 (old: FUN_0040e7f0_owner)
 {
     TESForm* primary;
     TESGlobal* secondary;
@@ -1948,29 +1967,29 @@ struct FUN_0040e7f0_owner
 // pdb: ContainerItemExtra::InitItem | ContainerItemExtra.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: itempint
-void FUN_0040e7f0_owner::ContainerItemExtra_InitItem(FormContext* apOwner)
+void ContainerItemExtra_View4::ContainerItemExtra_InitItem(FormContext* apOwner)
 {
     if (primary != 0)
     {
         unsigned int numericID = (unsigned int)primary;
-        ResolveFormID(&numericID, apOwner->FUN_00484e60(-1));
-        primary = _ref_004839c0(numericID);
+        TESForm_AddCompileIndex(&numericID, apOwner->TESForm_GetFile(-1));
+        primary = TESForm_GetFormByNumericID_2(numericID);
         if (primary == 0)
         {
-            Warning_005b5e40(DAT_01014168, numericID, apOwner->GetDisplayName(), apOwner->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            crt_Warning(DAT_01014168, numericID, apOwner->GetDisplayName(), apOwner->TESForm_GetFormID());
         }
     }
 
     if (primary != 0)
     {
-        if (((FormTypeReader*)primary)->FUN_00401170() == 42 && secondary != 0)
+        if (((FormTypeReader*)primary)->TESForm_GetFormType() == 42 && secondary != 0)
         {
             unsigned int uiSecondaryID = (unsigned int)secondary;
-            ResolveFormID(&uiSecondaryID, apOwner->FUN_00484e60(-1));
-            secondary = dynamic_cast<TESGlobal*>(_ref_004839c0(uiSecondaryID));
+            TESForm_AddCompileIndex(&uiSecondaryID, apOwner->TESForm_GetFile(-1));
+            secondary = dynamic_cast<TESGlobal*>(TESForm_GetFormByNumericID_2(uiSecondaryID));
             if (secondary == 0)
             {
-                Warning_005b5e40(DAT_01014100, uiSecondaryID, apOwner->GetDisplayName(), apOwner->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                crt_Warning(DAT_01014100, uiSecondaryID, apOwner->GetDisplayName(), apOwner->TESForm_GetFormID());
             }
         }
     }
@@ -2005,10 +2024,10 @@ struct FormWithSaveCheck : TESForm
 };
 struct ReconstructEntry
 {
-    void ProcessRef(FormWithSaveCheck*, int, int);
+    void BGSReconstructFormsMap_AddForm(FormWithSaveCheck*, int, int);
     void BGSReconstructCellSubBlocksMap_AddCellForm(int, int, int, FormWithSaveCheck*, int, int);
 };
-int __cdecl GetCellCoordKey(int, int);
+int __cdecl TESObjectCELL_CalcExtGroupBlockKey(int, int);
 struct CellBlockSaveLoadOperations : BGSReconstructCellBlocksMap
 {
     void BGSReconstructCellBlocksMap_AddCellForm(int, int, int, FormWithSaveCheck*, int, int);
@@ -2029,11 +2048,11 @@ void CellBlockSaveLoadOperations::BGSReconstructCellBlocksMap_AddCellForm(int ap
     {
         if (pPersistentCell == 0)
             pPersistentCell = reinterpret_cast<int>(new BGSReconstructFormsMap);
-        reinterpret_cast<ReconstructEntry*>(pPersistentCell)->ProcessRef(apForm, aiFormID, aiFlags);
+        reinterpret_cast<ReconstructEntry*>(pPersistentCell)->BGSReconstructFormsMap_AddForm(apForm, aiFormID, aiFlags);
     }
     else
     {
-        handle3 = GetCellCoordKey(aiCellX, aiCellY);
+        handle3 = TESObjectCELL_CalcExtGroupBlockKey(aiCellX, aiCellY);
         entry7 = 0;
         if (!GetAt(handle3, reinterpret_cast<BGSReconstructCellSubBlocksMap*&>(entry7)))
         {
@@ -2071,13 +2090,13 @@ struct RegPoint
 };
 
 struct RegRef;
-void __cdecl FUN_00846190(int aiIndex, void** appCell, void** appWorld);
+void __cdecl GetLocationCellOrWorld(int aiIndex, void** appCell, void** appWorld);
 
 struct RegLand
 {
-    void* FUN_0054ddd0();
-    int FUN_00544c30();
-    int FUN_00544c60();
+    void* TESObjectCELL_GetWorldSpace();
+    int TESObjectCELL_GetDataX();
+    int TESObjectCELL_GetDataY();
 };
 
 struct RegRef
@@ -2217,7 +2236,7 @@ struct RegList
 {
     int unk00, unk04, unk08, unk0C, unk10;
     RegList();
-    void ProcessRef(RegRef* apForm, int aiFormID, int aiFlags);
+    void BGSReconstructFormsMap_AddForm(RegRef* apForm, int aiFormID, int aiFlags);
 };
 
 struct RegFormTypeEntry
@@ -2231,10 +2250,10 @@ extern RegFormTypeEntry g_aRegFormTypes[];
 struct RegManager : BGSReconstructFormsInFileMap
 {
 
-    void EnsureObjectAndCall(void* apWorldSpace, int aiCellX, int aiCellY, RegRef* apForm, int aiFormID, int aiFlags);
+    void BGSReconstructFormsInFileMap_AddCellForm(void* apWorldSpace, int aiCellX, int aiCellY, RegRef* apForm, int aiFormID, int aiFlags);
     void ProcessCell(void* apCell, RegRef* apForm, int aiFormID, int aiFlags);
     bool FUN_00853130(int aiKey, RegList** appList);
-    void FUN_00844700(int aiKey, RegList* apList);
+    void NiTMapBase_SetAt(int aiKey, RegList* apList);
     void BGSReconstructFormsInFileMap_AddForm(RegRef* apForm, int aiFlags);
 };
 
@@ -2256,7 +2275,7 @@ void RegManager::BGSReconstructFormsInFileMap_AddForm(RegRef* apForm, int aiFlag
         void* pWorldX = 0;
         void* pCellB = 0;
         if (pRef6->GetPosition(&_kPos, &kRotX, &iIndex6, 0))
-            FUN_00846190(iIndex6, &pWorldX, &pCellB);
+            GetLocationCellOrWorld(iIndex6, &pWorldX, &pCellB);
         else if ((pCellB = pRef6->TESObjectREFR_GetWorldSpace()) != 0)
             _kPos = pRef6->GetPos();
         else
@@ -2265,7 +2284,7 @@ void RegManager::BGSReconstructFormsInFileMap_AddForm(RegRef* apForm, int aiFlag
         {
             int iX8 = FloatToInt(_kPos.x) >> 12;
             int kIY = FloatToInt(_kPos.y) >> 12;
-            EnsureObjectAndCall(pCellB, iX8, kIY, apForm, 0, aiFlags);
+            BGSReconstructFormsInFileMap_AddCellForm(pCellB, iX8, kIY, apForm, 0, aiFlags);
         }
         else if (pWorldX)
             ProcessCell(pWorldX, apForm, 0, aiFlags);
@@ -2274,9 +2293,9 @@ void RegManager::BGSReconstructFormsInFileMap_AddForm(RegRef* apForm, int aiFlag
     {
         RegRef* pLandRef3 = apForm;
         RegLand* pLand4 = pLandRef3->FUN_0059bb30();
-        void* pLandCell9 = pLand4 ? pLand4->FUN_0054ddd0() : 0;
+        void* pLandCell9 = pLand4 ? pLand4->TESObjectCELL_GetWorldSpace() : 0;
         if (pLandCell9)
-            EnsureObjectAndCall(pLandCell9, pLand4->FUN_00544c30(), pLand4->FUN_00544c60(), apForm, 0, aiFlags);
+            BGSReconstructFormsInFileMap_AddCellForm(pLandCell9, pLand4->TESObjectCELL_GetDataX(), pLand4->TESObjectCELL_GetDataY(), apForm, 0, aiFlags);
         else if (pLand4)
             ProcessCell(pLand4, apForm, 0, aiFlags);
     }
@@ -2291,9 +2310,9 @@ void RegManager::BGSReconstructFormsInFileMap_AddForm(RegRef* apForm, int aiFlag
         if (!FUN_00853130(iKey8, &pList5))
         {
             pList5 = new RegList;
-            FUN_00844700(iKey8, pList5);
+            NiTMapBase_SetAt(iKey8, pList5);
         }
-        pList5->ProcessRef(apForm, 0, aiFlags);
+        pList5->BGSReconstructFormsMap_AddForm(apForm, 0, aiFlags);
         iCount++;
     }
 }
@@ -2309,23 +2328,23 @@ struct ExtendedForm : TESForm
 
 struct ExtendedFileMap : BGSReconstructFormsInFileMap
 {
-    void EnsureObjectAndCall(ExtendedForm* apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int apForm,
+    void BGSReconstructFormsInFileMap_AddCellForm(ExtendedForm* apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int apForm,
                              unsigned int aiFormID, unsigned int aiFlags);
 };
 
 struct ReconstructMapHelper : BGSReconstructFormsInAllFilesMap
 {
     TESFile* BGSReconstructFormsInAllFilesMap_GetFileForFormID(BSSimpleList<TESFile*>* apFileList, unsigned int arg4);
-    void BGSReconstructFormsInAllFilesMap_AddReference_008438b0(ExtendedForm* apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int aiRefID, unsigned int aiFlags);
+    void BGSReconstructFormsInAllFilesMap_AddReference_2(ExtendedForm* apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int aiRefID, unsigned int aiFlags);
 };
 
 // Resolves the form's source file, creates or fetches its ExtendedFileMap, adds the reference to it, and increments iCount; logs an error if no file is found.
 // @fnv 0x008438b0
-// src: EXE 0x008438b0
+// src: XBOX_RETAIL_PDB 0x825f31c0 (was EXE)
 // pdb: BGSReconstructFormsInAllFilesMap::AddReference | BGSReconstructFormsInAllFilesMap.obj | retail, string-set bridge, high
 // pdb params: apParentCell, aiRefID, aiFlags
 // pdb locals: pformsInFileMap, pfile
-void ReconstructMapHelper::BGSReconstructFormsInAllFilesMap_AddReference_008438b0(ExtendedForm* apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int aiRefID,
+void ReconstructMapHelper::BGSReconstructFormsInAllFilesMap_AddReference_2(ExtendedForm* apWorldSpace, unsigned int aiCellX, unsigned int aiCellY, unsigned int aiRefID,
                                         unsigned int aiFlags)
 {
     if (!apWorldSpace)
@@ -2345,7 +2364,7 @@ void ReconstructMapHelper::BGSReconstructFormsInAllFilesMap_AddReference_008438b
         subMap = new ExtendedFileMap();
         this->SetAt(file, subMap);
     }
-    subMap->EnsureObjectAndCall(apWorldSpace, aiCellX, aiCellY, 0, aiRefID, aiFlags);
+    subMap->BGSReconstructFormsInFileMap_AddCellForm(apWorldSpace, aiCellX, aiCellY, 0, aiRefID, aiFlags);
     ++this->iCount;
 }
 
@@ -2365,20 +2384,20 @@ struct EnableState
 };
 struct WorldSpaceView
 {
-    EnableState* FUN_00586170(ReferenceView*, bool);
+    EnableState* TESWorldSpace_GetTerrainManager(ReferenceView*, bool);
 };
 struct ActorBaseView
 {
-    void FUN_005f9e00(ReferenceView*, bool, bool, bool);
+    void TESCreature_InitDefaultWorn(ReferenceView*, bool, bool, bool);
     void InitDefaultWorn(ReferenceView*, bool, bool, bool, bool);
 };
 struct ProcessView
 {
     virtual ~ProcessView();
 };
-struct FUN_00906dc0 : ProcessView
+struct LowProcess_View3 : ProcessView // src: XBOX_RETAIL_PDB 0x82698868 (old: FUN_00906dc0)
 {
-    FUN_00906dc0();
+    LowProcess_View3();
     unsigned int field_04;
     unsigned int field_08;
     unsigned int field_0c;
@@ -2456,11 +2475,11 @@ struct ReferenceView : TESObjectREFR
     virtual void slot150();
     virtual void slot151();
     virtual void InitializeProcess();
-    float FUN_00598040();
+    float TESObjectREFR_GetScale_3();
     void TESObjectREFR_SetScale(float);
     bool TESForm_GetDisabledOrDeleted();
-    ProcessView* FUN_008d8520();
-    int FUN_00931850();
+    ProcessView* BSShaderNoLightingProperty_GetBaseTexture();
+    int MobileObject_GetProcessLevel();
     void FUN_00407800(ProcessView*);
     ActorBaseView* FUN_004181e0();
 };
@@ -2468,7 +2487,7 @@ struct ActorDeletionQueue
 {
     void ProcessLists_RemoveReference(ReferenceView*, int);
 };
-extern ActorDeletionQueue DAT_011e0e80;
+extern ActorDeletionQueue ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 // Additional operation over the shared save/load-game layout.
 struct SaveLoadView : BGSSaveLoadGame
 {
@@ -2476,67 +2495,68 @@ struct SaveLoadView : BGSSaveLoadGame
 };
 struct ReconstructDataView : ChangedFormRecord
 {
-    bool FUN_00461580(unsigned int);
+    bool TESActorBaseData_GetFlagBit(unsigned int);
 };
 struct NavInfoView
 {
-    void FUN_00693ef0(bool);
+    void NavMeshInfo_SetDisabled(bool);
 };
 struct NavFormView : TESForm
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
     NavInfoView* GetNavMeshInfo_0068efb0();
     bool FUN_00440da0();
 };
 struct ReconstructionWorker
 {
-    void ReconstructForm(ReconstructDataView* data);
+    void BGSReconstructFormsInAllFilesMap_InitReconstructedForm(ReconstructDataView* data);
 };
 // @fnv 0x00843c90
+// src: XBOX_RETAIL_PDB 0x825f0af0
 // pdb: BGSReconstructFormsInAllFilesMap::InitReconstructedForm | BGSReconstructFormsInAllFilesMap.obj | retail, object-file run extension, low
 // pdb params: apFormData
 // pdb locals: pref, p3D, pworld, pmob, pactor, pcreature, pnpc, pbase, pbasedata, pNavMesh
-void ReconstructionWorker::ReconstructForm(ReconstructDataView* data)
+void ReconstructionWorker::BGSReconstructFormsInAllFilesMap_InitReconstructedForm(ReconstructDataView* data)
 {
     if (data->pForm->GetIsReference())
     {
         ReferenceView* reference = (ReferenceView*)data->pForm;
         SceneNode* sceneNode = reinterpret_cast<SceneNode*>(reference->GetNiNode());
-        if (sceneNode && sceneNode->GetFloatAt64() != reference->TESObjectREFR_GetScale_00567400())
-            reference->TESObjectREFR_SetScale(reference->FUN_00598040());
-        if (data->FUN_00461580(8) && reinterpret_cast<ObjectBaseView*>(reference->BGSSaveFormBuffer_GetForm())->TESForm_GetHasSpokenFlag() && reference->FUN_00440da0())
+        if (sceneNode && sceneNode->GetFloatAt64() != reference->TESObjectREFR_GetScale_2())
+            reference->TESObjectREFR_SetScale(reference->TESObjectREFR_GetScale_3());
+        if (data->TESActorBaseData_GetFlagBit(8) && reinterpret_cast<ObjectBaseView*>(reference->BGSSaveFormBuffer_GetForm())->TESForm_GetHasSpokenFlag() && reference->FUN_00440da0())
         {
             WorldSpaceView* world = reinterpret_cast<WorldSpaceView*>(reference->TESObjectREFR_GetWorldSpace());
             if (world)
-                world->FUN_00586170(reference, true)->HideTree();
+                world->TESWorldSpace_GetTerrainManager(reference, true)->HideTree();
         }
         if (reference->IsMobileObject())
         {
             ReferenceView* mobile = reference;
             if (mobile->TESForm_GetDisabledOrDeleted())
             {
-                if (data->FUN_00461580(8) && mobile->FUN_008d8520())
+                if (data->TESActorBaseData_GetFlagBit(8) && mobile->BSShaderNoLightingProperty_GetBaseTexture())
                 {
-                    DAT_011e0e80.ProcessLists_RemoveReference(mobile, mobile->FUN_00931850());
-                    delete mobile->FUN_008d8520();
+                    ReferenceProcessLists.ProcessLists_RemoveReference(mobile, mobile->MobileObject_GetProcessLevel());
+                    delete mobile->BSShaderNoLightingProperty_GetBaseTexture();
                     mobile->FUN_00407800(0);
                 }
             }
-            else if (!mobile->FUN_008d8520())
+            else if (!mobile->BSShaderNoLightingProperty_GetBaseTexture())
             {
-                mobile->FUN_00407800(new FUN_00906dc0);
+                mobile->FUN_00407800(new LowProcess_View3);
                 mobile->InitializeProcess();
             }
             if (mobile->IsActor())
             {
                 ReferenceView* actor = mobile;
                 ((SaveLoadView*)g_BGSSaveLoadGame)->QueueInitPackageLocations(actor);
-                if (data->FUN_00461580(8) && actor->GetNiNode())
+                if (data->TESActorBaseData_GetFlagBit(8) && actor->GetNiNode())
                 {
                     if (actor->IsCreature())
                     {
                         ActorBaseView* creatureBase = actor->FUN_004181e0();
-                        creatureBase->FUN_005f9e00(actor, true, true, true);
+                        creatureBase->TESCreature_InitDefaultWorn(actor, true, true, true);
                     }
                     else
                     {
@@ -2553,30 +2573,30 @@ void ReconstructionWorker::ReconstructForm(ReconstructDataView* data)
         SecondaryForm* secondary = form;
         secondary->Reset(0);
     }
-    else if (((NavFormView*)data->pForm)->FUN_00401170() == 0x43)
+    else if (((NavFormView*)data->pForm)->TESForm_GetFormType() == 0x43)
     {
         NavFormView* pNavForm = (NavFormView*)data->pForm;
         if (pNavForm->GetNavMeshInfo_0068efb0())
-            pNavForm->GetNavMeshInfo_0068efb0()->FUN_00693ef0(pNavForm->FUN_00440da0());
+            pNavForm->GetNavMeshInfo_0068efb0()->NavMeshInfo_SetDisabled(pNavForm->FUN_00440da0());
     }
 }
 }  // namespace fnv_00843c90
 
 class B844F00Allocator;
 
-class B844F00MemoryManager
+class MemoryManager_View13 // src: XBOX_RETAIL_PDB 0x8220af80 (old: B844F00MemoryManager)
 {
   public:
     B844F00Allocator* GetDefaultAllocator();
 };
 
-B844F00MemoryManager* B844F00GetMemoryManager();
+MemoryManager_View13* B844F00GetMemoryManager();
 
-class B844F00Base
+class BSSimpleArray_View51 // src: XBOX_DEBUG_PDB 0x82b74490 (old: B844F00Base)
 {
   public:
-    B844F00Base();
-    virtual ~B844F00Base();
+    BSSimpleArray_View51();
+    virtual ~BSSimpleArray_View51();
 
     void Init(int iSize, int iGrowBy);
 
@@ -2586,16 +2606,17 @@ class B844F00Base
     B844F00Allocator* m_pHeapAllocator;
 };
 
-class FUN_00844f00_cls : public B844F00Base
+class BSScrapArray_View100 : public BSSimpleArray_View51 // src: XBOX_DEBUG_PDB 0x82b73150 (old: FUN_00844f00_cls)
 {
   public:
-    FUN_00844f00_cls(int iSize, int iGrowBy, B844F00Allocator* pkAllocator);
-    virtual ~FUN_00844f00_cls();
+    BSScrapArray_View100(int iSize, int iGrowBy, B844F00Allocator* pkAllocator);
+    virtual ~BSScrapArray_View100();
 };
 
 // Stores the given allocator, or the memory manager's default allocator when none is given, then calls Init with the size and grow-by values.
 // @fnv 0x00844f00
-FUN_00844f00_cls::FUN_00844f00_cls(int iSize, int iGrowBy, B844F00Allocator* pkAllocator)
+// src: XBOX_DEBUG_PDB 0x82b73150
+BSScrapArray_View100::BSScrapArray_View100(int iSize, int iGrowBy, B844F00Allocator* pkAllocator)
 {
     m_pHeapAllocator = pkAllocator ? pkAllocator : B844F00GetMemoryManager()->GetDefaultAllocator();
     Init(iSize, iGrowBy);
@@ -2640,21 +2661,22 @@ bool FUN_8443Map::Lookup(unsigned int key, Val8443& val)
     return false;
 }
 
-class FUN_008444d0
+class NiTMapBase_View190 // src: XBOX_DEBUG_PDB 0x82b70670 (old: FUN_008444d0)
 {
   public:
-    virtual ~FUN_008444d0();
+    virtual ~NiTMapBase_View190();
 };
-class FUN_00844470 : public FUN_008444d0
+class NiTMap_View75 : public NiTMapBase_View190 // src: XBOX_DEBUG_PDB 0x82b70630 (old: FUN_00844470)
 {
   public:
     void FUN_00438af0();
-    virtual ~FUN_00844470();
+    virtual ~NiTMap_View75();
 };
 // Destructor that calls FUN_00438af0 before the object is destroyed.
 // @fnv 0x00844470
+// src: XBOX_DEBUG_PDB 0x82b70630
 // pdb: NiTMap<unsigned int,ReconstructFormData>::~NiTMap<unsigned int,ReconstructFormData> | BGSReconstructFormsInAllFilesMap.obj | debug, call graph (shared callers), high
-FUN_00844470::~FUN_00844470()
+NiTMap_View75::~NiTMap_View75()
 {
     FUN_00438af0();
 }
@@ -2664,7 +2686,7 @@ FUN_00844470::~FUN_00844470()
 
 struct RebuildForm
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
 };
 
 struct RebuildMap;
@@ -2700,7 +2722,7 @@ struct RebuildMap
     bool FUN_00853130(unsigned int, RebuildMap**);
 
     bool BGSReconstructCellBlocksMap_GetFormMapFlag(int);
-    bool FUN_00452420(unsigned int);
+    bool LOADED_REF_DATA_GetFlag(unsigned int);
     bool InterfaceManager_GetMagicPageNumber();
 
     RebuildMap* TESMain_GetThread();
@@ -2735,9 +2757,9 @@ struct RebuildOutput
 };
 
 
-void ResolveFormID(unsigned int*, TESFile*);
+void TESForm_AddCompileIndex(unsigned int*, TESFile*);
 
-unsigned int PackShortPair(unsigned short, unsigned short);
+unsigned int TESWorldSpace_GetKeyForCellCoord_2(unsigned short, unsigned short);
 
 RebuildForm* TESForm_GetFormByNumericID(unsigned int);
 
@@ -2745,14 +2767,14 @@ void* ourMemset(void*, int, unsigned int);
 
 void SaveGameWarning(const char*, ...);
 
-const char* FindFormEnumIndex(unsigned int);
+const char* TESForm_GetFormTypeFromFormString(unsigned int);
 const char* GetStringForByte(const char*);
 
 extern unsigned int DAT_01187014, DAT_01187020, DAT_011872b4, DAT_01187314, DAT_011873c8;
 
-extern RebuildForm* DAT_011c3f30;
+extern RebuildForm* pLastLoadedCell; // src: XBOX_RETAIL_PDB 0x830640a4 (old: DAT_011c3f30)
 
-extern TESDataHandler* DAT_011c3f2c;
+extern TESDataHandler* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 
 // Walks a RebuildFile, resolving world/block/record context and reconstructing forms into output, queueing pending results as needed.
 // @fnv 0x008427f0
@@ -2772,7 +2794,7 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
     RebuildHeader* pData7 = reinterpret_cast<RebuildHeader*>(apFile->GetRecordHeader());
 
     while (pData7->type == DAT_01187014)
-        apFile->NextForm_00472150(true);
+        apFile->TESFile_NextForm(true);
 
     RebuildMap* world8 = 0;
 
@@ -2785,7 +2807,7 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
     unsigned int idA = 0;
     unsigned int formId4 = 0;
 
-    DAT_011c3f30 = 0;
+    pLastLoadedCell = 0;
 
     bool cached = apFile->GetCached();
 
@@ -2818,10 +2840,10 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                 {
 
                     if (reinterpret_cast<RebuildMap*>(pWorldSpaces))
-                        apFile->NextForm_00472150(true);
+                        apFile->TESFile_NextForm(true);
 
                     else
-                        apFile->FUN_00473660();
+                        apFile->TESFile_NextGroup_2();
                 }
                 else
                 {
@@ -2829,11 +2851,11 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                     if (reinterpret_cast<RebuildMap*>(pInteriorCells))
                     {
                         world8 = reinterpret_cast<RebuildMap*>(pInteriorCells);
-                        apFile->NextForm_00472150(true);
+                        apFile->TESFile_NextForm(true);
                     }
 
                     else
-                        apFile->FUN_00473660();
+                        apFile->TESFile_NextGroup_2();
                 }
 
                 block3 = 0;
@@ -2850,7 +2872,7 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
 
                     unsigned int id = pData7->label;
 
-                    ResolveFormID(&id, apFile);
+                    TESForm_AddCompileIndex(&id, apFile);
 
                     if (reinterpret_cast<RebuildMap*>(pWorldSpaces)->FUN_00853130(id, &world8))
                     {
@@ -2858,10 +2880,10 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                         if (cached && world8->BGSReconstructCellBlocksMap_GetFormMapFlag(5))
                             queued3.ConstructAndForward(pData7->formId4, 0);
 
-                        apFile->NextForm_00472150(true);
+                        apFile->TESFile_NextForm(true);
                     }
                     else
-                        apFile->FUN_00473660();
+                        apFile->TESFile_NextGroup_2();
 
                     block3 = 0;
                     subBlock = 0;
@@ -2873,10 +2895,10 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                 case 4:
 
                     if (world8->FUN_00853130(pData7->label, &block3))
-                        apFile->NextForm_00472150(true);
+                        apFile->TESFile_NextForm(true);
 
                     else
-                        apFile->FUN_00473660();
+                        apFile->TESFile_NextGroup_2();
 
                     subBlock = 0;
                     recordC = 0;
@@ -2887,10 +2909,10 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                 case 5:
 
                     if (block3->FUN_00853130(pData7->label, &subBlock))
-                        apFile->NextForm_00472150(true);
+                        apFile->TESFile_NextForm(true);
 
                     else
-                        apFile->FUN_00473660();
+                        apFile->TESFile_NextGroup_2();
 
                     recordC = 0;
 
@@ -2901,9 +2923,9 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                     if (recordC)
                     {
 
-                        bool persistent = recordC->FUN_00452420(2);
+                        bool persistent = recordC->LOADED_REF_DATA_GetFlag(2);
 
-                        bool temp = recordC->FUN_00452420(4);
+                        bool temp = recordC->LOADED_REF_DATA_GetFlag(4);
 
                         if (cached && !idA && temp)
                         {
@@ -2913,48 +2935,48 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                         }
 
                         if (persistent || temp)
-                            apFile->NextForm_00472150(true);
+                            apFile->TESFile_NextForm(true);
 
                         else
-                            apFile->FUN_00473660();
+                            apFile->TESFile_NextGroup_2();
                     }
                     else
-                        apFile->FUN_00473660();
+                        apFile->TESFile_NextGroup_2();
 
                     break;
 
                 case 8:
 
-                    if (recordC->FUN_00452420(2))
-                        apFile->NextForm_00472150(true);
+                    if (recordC->LOADED_REF_DATA_GetFlag(2))
+                        apFile->TESFile_NextForm(true);
 
                     else
-                        apFile->FUN_00473660();
+                        apFile->TESFile_NextGroup_2();
 
                     break;
 
                 case 9:
 
-                    if (recordC->FUN_00452420(4))
-                        apFile->NextForm_00472150(true);
+                    if (recordC->LOADED_REF_DATA_GetFlag(4))
+                        apFile->TESFile_NextForm(true);
 
                     else
-                        apFile->FUN_00473660();
+                        apFile->TESFile_NextGroup_2();
 
                     break;
 
                 default:
-                    apFile->FUN_00473660();
+                    apFile->TESFile_NextGroup_2();
                 }
             }
             else
             {
 
                 if (GetAt(pData7->label, reinterpret_cast<BGSReconstructFormsMap*&>(recordC)))
-                    apFile->NextForm_00472150(true);
+                    apFile->TESFile_NextForm(true);
 
                 else
-                    apFile->FUN_00473660();
+                    apFile->TESFile_NextGroup_2();
             }
         }
         else if (pData7->type == DAT_01187314)
@@ -2962,7 +2984,7 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
 
             idA = pData7->group;
 
-            apFile->NextForm_00472150(true);
+            apFile->TESFile_NextForm(true);
         }
         else if (pData7->type == DAT_011872b4)
         {
@@ -2989,32 +3011,32 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                         if (type3 == 0x434c4358)
                         {
 
-                            apFile->FUN_00472890(&coords9, 12);
+                            apFile->TESFile_GetChunkData_2(&coords9, 12);
 
                             if (apFile->IsEndianConversionRequired())
                                 coords9.TwoValues_Endian();
 
                             break;
                         }
-                        type3 = apFile->FUN_004726f0() ? apFile->TESFile_GetTESChunk() : 0;
+                        type3 = apFile->TESFile_NextChunk() ? apFile->TESFile_GetTESChunk() : 0;
                     }
 
                     static_cast<ReconstructionFileOperations*>(apFile)->SkipCurrentForm();
 
-                    key = PackShortPair((unsigned short)coords9.x, (unsigned short)coords9.y);
+                    key = TESWorldSpace_GetKeyForCellCoord_2((unsigned short)coords9.x, (unsigned short)coords9.y);
                 }
 
-                DAT_011c3f30 = 0;
+                pLastLoadedCell = 0;
 
                 if (subBlock->FUN_00853130(key, &recordC))
                 {
 
-                    if (recordC->FUN_00452420(1))
+                    if (recordC->LOADED_REF_DATA_GetFlag(1))
                     {
 
-                        DAT_011c3f2c->ConstructObject(apFile, false, 0, false);
+                        pDataHandler->ConstructObject(apFile, false, 0, false);
 
-                        apFile->NextForm_00472150(true);
+                        apFile->TESFile_NextForm(true);
 
                         RebuildForm* form = TESForm_GetFormByNumericID(formId4);
 
@@ -3031,10 +3053,10 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                         ++restoredA;
                     }
                     else
-                        apFile->NextForm_00472150(true);
+                        apFile->TESFile_NextForm(true);
                 }
                 else
-                    apFile->NextForm_00472150(true);
+                    apFile->TESFile_NextForm(true);
             }
             else
             {
@@ -3043,9 +3065,9 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
 
                 formId4 = pData7->group;
 
-                DAT_011c3f30 = 0;
+                pLastLoadedCell = 0;
 
-                apFile->NextForm_00472150(true);
+                apFile->TESFile_NextForm(true);
             }
         }
         else if (pData7->type == DAT_011873c8)
@@ -3067,7 +3089,7 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
                     pData7->type = 0;
             }
             else
-                apFile->NextForm_00472150(true);
+                apFile->TESFile_NextForm(true);
         }
         else
         {
@@ -3081,12 +3103,12 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
             if (recordC->Lookup(id, &item))
             {
 
-                if (formId4 && (!DAT_011c3f30 || DAT_011c3f30->GetHavokWorldObjectCountInSceneGraph_0084e3a0() != formId4))
-                    DAT_011c3f30 = TESForm_GetFormByNumericID(formId4);
+                if (formId4 && (!pLastLoadedCell || pLastLoadedCell->TESForm_GetFormID() != formId4))
+                    pLastLoadedCell = TESForm_GetFormByNumericID(formId4);
 
-                DAT_011c3f2c->ConstructObject(apFile, false, reinterpret_cast<TESForm*>(item.form), true);
+                pDataHandler->ConstructObject(apFile, false, reinterpret_cast<TESForm*>(item.form), true);
 
-                apFile->NextForm_00472150(true);
+                apFile->TESFile_NextForm(true);
 
                 if (!item.form)
                     item.form = TESForm_GetFormByNumericID(id);
@@ -3096,12 +3118,12 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
 
                 else
                     SaveGameWarning("Form %08X with type %s was not able to be reconstructed", id,
-                                 GetStringForByte(FindFormEnumIndex(pData7->type)));
+                                 GetStringForByte(TESForm_GetFormTypeFromFormString(pData7->type)));
 
                 ++restoredA;
             }
             else
-                apFile->NextForm_00472150(true);
+                apFile->TESFile_NextForm(true);
         }
 
         if (groupEndA && groupEndA <= apFile->GetOffset())
@@ -3130,7 +3152,7 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
 
                 sizeXA = pData7->sizeXA;
 
-                apFile->NextForm_00472150(true);
+                apFile->TESFile_NextForm(true);
             }
             else
                 sizeXA = pData7->sizeXA;
@@ -3162,11 +3184,11 @@ void BGSReconstructFormsInFileMap::ReconstructForms(TESFile* apFile, FormChangeM
             result.ClearFields();
 
             if (idA && pData7->group == 9)
-                apFile->FUN_00473660();
+                apFile->TESFile_NextGroup_2();
         }
     }
 
-    DAT_011c3f30 = 0;
+    pLastLoadedCell = 0;
 }
 
 struct MapValue41f
@@ -3235,7 +3257,7 @@ struct CellSaveParentLookup : TESObjectCELL
 {
     TESObjectCELL* GetSaveParentCell();
 };
-bool __fastcall FUN_00425fd0(TESObjectCELL* apForm);
+bool __fastcall TESObjectCELL_GetInterior(TESObjectCELL* apForm);
 struct FileReferenceOperations : public BGSReconstructFormsInFileMap
 {
     void ProcessCell(TESObjectCELL* apCell, int apForm, unsigned int aiFormID, unsigned int aiFlags);
@@ -3255,14 +3277,14 @@ void ReconstructFilesCellOperations::BGSReconstructFormsInAllFilesMap_AddReferen
     if (!apParentCell)
         return;
     TESFile* pFile = 0;
-    if (FUN_00425fd0(apParentCell))
+    if (TESObjectCELL_GetInterior(apParentCell))
         pFile = ((ReconstructFilesSourceLookup*)this)->BGSReconstructFormsInAllFilesMap_GetFileForFormID(apParentCell->GetSourceFiles(), aiRefID);
     else
         pFile = ((ReconstructFilesSourceLookup*)this)->BGSReconstructFormsInAllFilesMap_GetFileForFormID(static_cast<CellSaveParentLookup*>(apParentCell)->GetSaveParentCell()->GetSourceFiles(), aiRefID);
     if (!pFile)
     {
         SaveGameWarning("Cell %08X %s with no file passed to BGSReconstructFormsInAllFilesMap::AddReference()",
-                     apParentCell->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), apParentCell->GetName());
+                     apParentCell->TESForm_GetFormID(), apParentCell->GetName());
         return;
     }
     BGSReconstructFormsInFileMap* pFileMap = 0;
@@ -3279,13 +3301,14 @@ extern "C" void _Deallocate(void*);
 
 struct ReconstructMapDeletingView : BGSReconstructFormsInAllFilesMap
 {
-    void* __thiscall FUN_00843440(unsigned int flags);
+    void* __thiscall BGSReconstructFormsInAllFilesMap_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Destroys the BGSReconstructFormsInAllFilesMap base and deallocates the object when flags has bit 0 set.
 // @fnv 0x00843440
+// src: XBOX_RETAIL_PDB 0x825f4238
 // pdb: BGSReconstructFormsInAllFilesMap::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | retail, vtable slot, high
-void* __thiscall ReconstructMapDeletingView::FUN_00843440(unsigned int flags)
+void* __thiscall ReconstructMapDeletingView::BGSReconstructFormsInAllFilesMap_ScalarDeletingDestructor(unsigned int flags)
 {
     BGSReconstructFormsInAllFilesMap::~BGSReconstructFormsInAllFilesMap();
     if (flags & 1)

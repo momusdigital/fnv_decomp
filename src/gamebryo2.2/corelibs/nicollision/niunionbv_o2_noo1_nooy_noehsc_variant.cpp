@@ -35,10 +35,10 @@ void NiFree(void* pvMem);
 extern MemoryManager g_kE9EE20MemoryManager;
 
 // NiUnionBV remains local: its shared header has no buffer member or FUN_00e9e860.
-class E9EE20Base
+class NiBoundingVolume_View2 // src: EXE 0x010f16f4 (old: E9EE20Base)
 {
   public:
-    virtual ~E9EE20Base()
+    virtual ~NiBoundingVolume_View2()
     {}
 
     static void operator delete(void* pvMem)
@@ -58,17 +58,18 @@ class E9EE20Buffer
     void* m_pResource;
 };
 
-class FUN_00e9ee20 : public E9EE20Base
+class NiUnionBV_View : public NiBoundingVolume_View2 // src: EXE 0x010f1778 (old: FUN_00e9ee20)
 {
   public:
-    virtual ~FUN_00e9ee20();
+    virtual ~NiUnionBV_View();
     void NiUnionBV_RemoveAllBoundingVolumes();
 
     E9EE20Buffer m_kBuffer;
 };
 
 // @fnv 0x00e9ee20
-FUN_00e9ee20::~FUN_00e9ee20()
+// src: XBOX_RETAIL_PDB 0x82bcbc98
+NiUnionBV_View::~NiUnionBV_View()
 {
     NiUnionBV_RemoveAllBoundingVolumes();
 }

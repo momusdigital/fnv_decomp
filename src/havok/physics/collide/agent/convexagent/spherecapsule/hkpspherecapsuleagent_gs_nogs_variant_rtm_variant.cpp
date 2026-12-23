@@ -39,21 +39,21 @@ struct S_00d3ef70_AgentFuncs
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-struct S_00d3ef70_Dispatcher
+struct hkpCollisionDispatcher_View24 // src: XBOX_RETAIL_PDB 0x829d7580 (old: S_00d3ef70_Dispatcher)
 {
     void registerCollisionAgent(S_00d3ef70_AgentFuncs& f, int typeA, int typeB);
 };
 S_00d3ef70_Agent* hkpSphereCapsuleAgent_createCapsuleSphereAgent(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, void*);
 void Object_UpdateFields_00d3f040(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
 void Object_ProcessAndReturnValue_00d3f4c0(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-void Object_UpdateFields_00d3ac80(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&,
+void hkpSymmetricAgentLinearCast_staticLinearCast_6(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&,
                   S_00d3ef70_Collector*);
 S_00d3ef70_Agent* hkMemoryRouter_getInstance_AllocateAndInitializeObject16(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, void*);
 void hkpSphereCapsuleAgent_staticGetPenetrations(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-void FUN_00d3ebe0(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-void Object_ProcessEntries_00daf8e0(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&,
+void staticGetClosestPoints(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
+void hkpIterativeLinearCastAgent_staticLinearCast(const hkpCdBody&, const hkpCdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&,
                   S_00d3ef70_Collector*);
-void hkpSphereCapsuleAgent_registerAgent(S_00d3ef70_Dispatcher* dispatcher);
+void hkpSphereCapsuleAgent_registerAgent(hkpCollisionDispatcher_View24* dispatcher);
 class InnerCls
 {
   public:
@@ -79,7 +79,7 @@ inline void InnerCls::v5(unsigned short a, int b)
     a;
     b;
 }
-class FUN_00d3e2b0_cls
+class hkpSphereCapsuleAgent_View // src: XBOX_RETAIL_PDB 0x82a264a0 (old: FUN_00d3e2b0_cls)
 {
   public:
     virtual void v0(int a);
@@ -107,7 +107,7 @@ hkMemoryRouter* hkMemoryRouter_getInstance();
 void __cdecl hkpSphereCapsuleAgent_createCapsuleSphereAgent(int bodyA, int bodyB, int input, int mgr);
 void __cdecl hkpSphereCapsuleAgent_staticGetPenetrations(int a, int b, int c, int d);
 void __stdcall hkpSphereCapsuleAgent_getPenetrations(int a, int b, int c, int d);
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vftable; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 struct FUN_00d3f040_tmp
 {
     const char* str;

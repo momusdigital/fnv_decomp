@@ -8,7 +8,7 @@ template <> void BSSimpleList<const char*>::RemoveHead();
 class GlobalObject2_0096a2d0
 {
 };
-extern GlobalObject2_0096a2d0 g_011e0098;
+extern GlobalObject2_0096a2d0 FollowerBarks_m_BarkHistory; // src: XBOX_RETAIL_PDB 0x8307909c (old: g_011e0098)
 class BarkPlaybackEntry
 {
   public:
@@ -16,9 +16,9 @@ class BarkPlaybackEntry
     void* topic;
     unsigned int startTime;
     unsigned int endTime;
-    bool IsHealthConditionMet();
+    bool FollowerBarks_FollowerBarkEntry_GetShouldRepeat();
     void InitTiming(Actor*, void*);
     void PlayBark();
-    static void UpdateBarks();
+    static void FollowerBarks_ProcessFollowerBarks();
 };
 #endif

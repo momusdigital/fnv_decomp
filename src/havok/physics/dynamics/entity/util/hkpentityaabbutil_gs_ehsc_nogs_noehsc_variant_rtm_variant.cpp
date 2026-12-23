@@ -19,7 +19,7 @@ __forceinline void S_00d1b1d0_swap(T& x, T& y)
     x = y;
     y = t;
 }
-void Hkpentityaabbutil_ProcessEntries_00d1b1d0(S_00d1b1d0_Item* pItems, int iLow, int iHigh, S_00d1b1d0_Less cmpLess);
+void hkAlgorithm_quickSortRecursive_4(S_00d1b1d0_Item* pItems, int iLow, int iHigh, S_00d1b1d0_Less cmpLess);
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
 // Computes quantized and expanded bounds for compound or single collision objects, sorts and scatters compound records.
@@ -32,9 +32,9 @@ extern "C" float DAT_01016248;
 
 extern "C" float DAT_010ec7f0[4];
 
-extern "C" __m128 DAT_011b6d70;
+extern "C" __m128 hkVector4Util_hkAabbUint32MaxVal; // src: XBOX_RETAIL_PDB 0x8303b480 (old: DAT_011b6d70)
 
-extern "C" float DAT_01267e30[4];
+extern "C" float hkVector4Zero[4]; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 
 
 class ScalarLane {
@@ -185,7 +185,7 @@ InputField<int> count;
 Mat4Like start,inverseEnd;
 };
 extern "C" void* hkMemoryRouter_getInstance();
-extern "C" void hkMotionStateq_SampleSweptMotionTransforms(void*,void*);
+extern "C" void hkAabbUtil_initOffsetAabbInput(void*,void*);
 __forceinline void Vec4::transform(const Mat4Like& matrix,const Vec4& input) {
     __m128 x=_mm_shuffle_ps(reinterpret_cast<const __m128&>(input),reinterpret_cast<const __m128&>(input),0);
     __m128 rowx=_mm_mul_ps(matrix.r0.getQuad(),x);
@@ -196,7 +196,7 @@ __forceinline void Vec4::transform(const Mat4Like& matrix,const Vec4& input) {
     reinterpret_cast<__m128&>(*this)=_mm_add_ps(_mm_add_ps(rowx,rowy),_mm_add_ps(rowz,matrix.r3.getQuad()));
 }
 
-static __forceinline const Vec4& ZeroVector() { return *reinterpret_cast<const Vec4*>(DAT_01267e30); }
+static __forceinline const Vec4& ZeroVector() { return *reinterpret_cast<const Vec4*>(hkVector4Zero); }
 
 // Preserve the original no-initialization bounds and whole-record copy behavior.
 struct UpperVector : Vec4 {
@@ -232,7 +232,7 @@ static __forceinline void ConvertToUint32(const Vec4& maximum,const __m128& mini
 
 static __forceinline void ConvertAabb(const FloatBounds& aabb, const Vec4& offsetLow,const Vec4& offsetHigh,const Vec4& scale,BoundsRecord& out) {
     Vec4 maxVal;
-    maxVal.getQuad() = DAT_011b6d70;
+    maxVal.getQuad() = hkVector4Util_hkAabbUint32MaxVal;
     ConvertToUint32(maxVal,ZeroVector().getQuad(),aabb.minimum,offsetLow,scale,out.minimum);
     ConvertToUint32(maxVal,ZeroVector().getQuad(),aabb.maximum,offsetHigh,scale,out.maximum);
 }
@@ -349,7 +349,7 @@ extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(const CollisionContext* 
             *stack+=(n*4+127)&~127;
             __declspec(align(16)) unsigned char sweepStorage[sizeof(OffsetInput)];
             OffsetInput& sweepInput=*reinterpret_cast<OffsetInput*>(sweepStorage);
-            hkMotionStateq_SampleSweptMotionTransforms(object->m_pMotionState.GetMotionState(),&sweepInput);
+            hkAabbUtil_initOffsetAabbInput(object->m_pMotionState.GetMotionState(),&sweepInput);
             FloatBounds total;
             const Vec4& position=object->m_pMotionState.GetMotionState()->getSweptTransform().center1;
             total.minimum.getQuad()=position.getQuad();
@@ -396,7 +396,7 @@ extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(const CollisionContext* 
                     }
                     S_00d1b1d0_Less less;
                     *reinterpret_cast<unsigned char*>(&less) = 0;
-                    Hkpentityaabbutil_ProcessEntries_00d1b1d0(pairs,0,n-1,less);
+                    hkAlgorithm_quickSortRecursive_4(pairs,0,n-1,less);
                 } else if (n == 1) pairs[0].m_uiFilterValue = 0;
                 BoundsRecord* destination = (BoundsRecord*)collider->childBounds;
                 int* destinationKeys = reinterpret_cast<int*>(collider->childKeys);

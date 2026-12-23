@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define Destroy Destroy_fnv_00aa02b0
+#define Destroy NiTFixedStringMapBase_ScalarDeletingDestructor
 
 
 // src/staging/blk_00aa0000_o2.cpp: functions whose original source file is not known yet
@@ -12,18 +12,18 @@
 #include "../../include/NiTFixedStringMap.h"
 #include "../../include/NiTFixedStringMap_NiAVObject___.h"
 
-extern void* DAT_011f6044;
+extern void* NiShaderFactory_ms_pkShaderFactory; // src: XBOX_RETAIL_PDB 0x831073d8 (old: DAT_011f6044)
 
 // @fnv 0x00aa0000
 // src: COMMUNITY 0x00aa0000
 // pdb: NiShaderFactory::ReleaseAllShaders | NiShaderFactory.obj | debug, upstream name already matches, high
 void NiShaderFactory_ReleaseAllShaders()
 {
-    if (DAT_011f6044)
-        ((void(__thiscall*)(void*)) * (void**)(*(char**)DAT_011f6044 + 0x20))(DAT_011f6044);
+    if (NiShaderFactory_ms_pkShaderFactory)
+        ((void(__thiscall*)(void*)) * (void**)(*(char**)NiShaderFactory_ms_pkShaderFactory + 0x20))(NiShaderFactory_ms_pkShaderFactory);
 }
 
-extern "C" void* DAT_011f6078;
+extern "C" void* NiSystemDesc_ms_pkSystemDesc; // src: XBOX_RETAIL_PDB 0x83091928 (old: DAT_011f6078)
 
 extern MemoryManager g_memoryManager;
 
@@ -32,7 +32,7 @@ extern MemoryManager g_memoryManager;
 // pdb: NiSystemDesc::ShutdownSystemDesc | NiSystemDesc.obj | debug, upstream name already matches, high
 void NiSystemDesc_ShutdownSystemDesc()
 {
-    g_memoryManager.Deallocate(DAT_011f6078);
+    g_memoryManager.Deallocate(NiSystemDesc_ms_pkSystemDesc);
 }
 
 class NiFileHack : public NiFile
@@ -63,17 +63,17 @@ extern "C" void __cdecl NiStaticDataManager_SetRootLibrary(int aiFirst, int aiSe
 extern "C" void __cdecl NiMemManager__SDMInit();
 extern "C" void __cdecl NiSystemDesc_InitSystemDesc();
 extern "C" void __cdecl OEI_IO_initialize();
-extern unsigned char DAT_011f6229;
+extern unsigned char NiSystemSDM_ms_bInitialized; // src: XBOX_RETAIL_PDB 0x83091ad8 (old: DAT_011f6229)
 
-// If the global flag DAT_011f6229 is clear, sets it to 1 and calls InitHolder, FUN_00aa1920 and FUN_00aa7eb0 once.
+// If the global flag NiSystemSDM_ms_bInitialized is clear, sets it to 1 and calls InitHolder, FUN_00aa1920 and FUN_00aa7eb0 once.
 // @fnv 0x00aa3050
 // src: COMMUNITY 0x00aa3050
 // pdb: NiSystemSDM::Init | NiSystemSDM.obj | retail, upstream name already matches, high
 void __cdecl NiSystemSDM_Init()
 {
-    if (DAT_011f6229 == 0)
+    if (NiSystemSDM_ms_bInitialized == 0)
     {
-        DAT_011f6229 = 1;
+        NiSystemSDM_ms_bInitialized = 1;
         NiMemManager__SDMInit();
         NiSystemDesc_InitSystemDesc();
         OEI_IO_initialize();
@@ -105,10 +105,10 @@ void FUN_00aa1010_s::ResizeAndCopy(unsigned int uiNewSize, const void* pData)
 }
 
 // Placeholder declarations
-void __cdecl FUN_00aa1d10();
-void _FUN_00aa2e60();
-void _FUN_00aa2ea0();
-extern int DAT_010a256c;
+void __cdecl NiBinaryStream_Constructor();
+void NiMemStream_ReadNoSwap_2();
+void NiMemStream_WriteNoSwap_2();
+extern int NiMemStream_vftable; // src: EXE 0x010a256c (old: DAT_010a256c)
 
 struct FUN_00aa2ff0_s
 {
@@ -132,28 +132,29 @@ struct FUN_00aa2ff0_s
 // pdb params: pBuffer, uiSize
 FUN_00aa2ff0_s* FUN_00aa2ff0_s::NiMemStream_NiMemStream()
 {
-    FUN_00aa1d10();
-    m_pVtable = &DAT_010a256c;
+    NiBinaryStream_Constructor();
+    m_pVtable = &NiMemStream_vftable;
     m_uiSize = 0x400;
     m_pData = _NiMalloc(0x400);
     m_uiCount = 0;
     m_uiCapacity = 0;
     m_bFlag20 = 0;
     m_bFlag21 = 0;
-    m_pFunc08 = (void*)_FUN_00aa2e60;
-    m_pFunc0c = (void*)_FUN_00aa2ea0;
+    m_pFunc08 = (void*)NiMemStream_ReadNoSwap_2;
+    m_pFunc0c = (void*)NiMemStream_WriteNoSwap_2;
     return this;
 }
 
-extern char DAT_010a2138;
+extern char NiTFixedStringMapBase_vftable_2; // src: EXE 0x010a2138 (old: DAT_010a2138)
 extern MemoryManager _g_memoryManager;
 
 // @fnv 0x00aa02b0
+// src: GUESS 0x00aa02b0 (confidence: medium)
 // pdb: NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString,NiAVObject *> >,NiAVObject *>::IsKeysEqual | NiControllerManager.obj | debug, object-file run extension, low
 // pdb params: kKey1, kKey2
 void* NiTFixedStringMap_NiAVObject___::Destroy(int flags)
 {
-    m_baseData0 = &DAT_010a2138;
+    m_baseData0 = &NiTFixedStringMapBase_vftable_2;
     RemoveAll();
     _NiFree(*(void**)((char*)this + 0x08));
     if (flags & 1)
@@ -162,25 +163,26 @@ void* NiTFixedStringMap_NiAVObject___::Destroy(int flags)
 }
 
 namespace fnv_00aa02f0 {
-struct FUN_00aa02f0_s : public NiTFixedStringMap_NiAVObject___
+struct NiTFixedStringMap_View : public NiTFixedStringMap_NiAVObject___ // src: XBOX_RETAIL_PDB 0x82c1f198 (confidence: medium) (old: FUN_00aa02f0_s)
 {
     void* m_pData;
-    void* FUN_00aa02f0(unsigned char bDelete);
+    void* ScalarDeletingDestructor(unsigned char bDelete);
 };
 
-extern void* DAT_010a2138;
-extern void* DAT_010a2154;
+extern void* NiTFixedStringMapBase_vftable_2; // src: EXE 0x010a2138 (old: DAT_010a2138)
+extern void* NiTFixedStringMap_vftable_2; // src: EXE 0x010a2154 (old: DAT_010a2154)
 extern MemoryManager _g_memoryManager;
 
 // @fnv 0x00aa02f0
+// src: XBOX_RETAIL_PDB 0x82c1f198 (confidence: medium)
 // pdb: NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString,NiAVObject *> >,NiAVObject *>::SetValue | NiControllerManager.obj | debug, object-file run extension, low
 // pdb params: pkItem, kKey, val
-void* FUN_00aa02f0_s::FUN_00aa02f0(unsigned char bDelete)
+void* NiTFixedStringMap_View::ScalarDeletingDestructor(unsigned char bDelete)
 {
-    m_baseData0 = &DAT_010a2154;
+    m_baseData0 = &NiTFixedStringMap_vftable_2;
     RemoveAll();
 
-    m_baseData0 = &DAT_010a2138;
+    m_baseData0 = &NiTFixedStringMapBase_vftable_2;
     RemoveAll();
 
     _NiFree(m_pData);
@@ -287,13 +289,13 @@ bool HashTableBase::NiTStringPointerMap_NiAVObject_RemoveAt(const unsigned int* 
     return false;
 }
 
-struct FUN_00aa09c0_cls : NiRefObject
+struct NiLODData_View2 : NiRefObject // src: EXE 0x010a2254 (old: FUN_00aa09c0_cls)
 {
-    virtual ~FUN_00aa09c0_cls();
+    virtual ~NiLODData_View2();
 };
 
 // @fnv 0x00aa09c0
-FUN_00aa09c0_cls::~FUN_00aa09c0_cls()
+NiLODData_View2::~NiLODData_View2()
 {}
 
 struct FUN_00aa0ff0_cls
@@ -319,7 +321,7 @@ struct DeviceInterface
     virtual void Unknown();
     virtual void Dispatch(int* value, int* command, int a, int b, int c, int d, int e);
 };
-extern "C" DeviceInterface** DAT_011f6080;
+extern "C" DeviceInterface** NiMemManager_ms_pkMemManager; // src: XBOX_RETAIL_PDB 0x83091934 (old: DAT_011f6080)
 
 // Defaults value to 1 if zero, then dispatches command 4 with the adjusted value through the device interface.
 // @fnv 0x00aa13e0
@@ -332,12 +334,12 @@ void __cdecl Object_DispatchCommandFour(int value)
     if (!value)
         value = 1;
     int adjusted = value;
-    DeviceInterface* device = *DAT_011f6080;
+    DeviceInterface* device = *NiMemManager_ms_pkMemManager;
     int command = 4;
     device->Dispatch(&adjusted, &command, 1, 1, 0, -1, 0);
 }
 
-struct FUN_00aff950_shell
+struct BSFile_View2 // src: XBOX_RETAIL_PDB 0x82814f48 (old: FUN_00aff950_shell)
 {
     unsigned int __thiscall FUN_00aa1810(void* buffer, unsigned int size);
 };
@@ -348,37 +350,38 @@ struct FUN_00aff950_shell
 // pdb params: pkThis, pvBuffer, uiBytes, __formal, __formal
 void __cdecl NiFile_WriteNoSwap(void* object, void* buffer, unsigned int size)
 {
-    reinterpret_cast<FUN_00aff950_shell*>(object)->FUN_00aa1810(buffer, size);
+    reinterpret_cast<BSFile_View2*>(object)->FUN_00aa1810(buffer, size);
 }
 
-// FUN_00aa1d10 : constructor of the object whose first member is the class
+// NiBinaryStream_Constructor : constructor of the object whose first member is the class
 // vtable pointer; the constructor installs the vtable and clears the three
 // trailing dword members (stored in the order +8, +0xc, +4).
 
-extern int DAT_010a24b8;
+extern int NiBinaryStream_vftable; // src: EXE 0x010a24b8 (old: DAT_010a24b8)
 
-struct FUN_00aa1d10_cls
+struct NiBinaryStream_View4 // src: XBOX_RETAIL_PDB 0x82870438 (confidence: medium) (old: FUN_00aa1d10_cls)
 {
     void* m_pVTable;
     int m_iValue04;
     int m_iValue08;
     int m_iValue0c;
 
-    FUN_00aa1d10_cls();
+    NiBinaryStream_View4();
 };
 
 // @fnv 0x00aa1d10
-FUN_00aa1d10_cls::FUN_00aa1d10_cls()
+// src: XBOX_RETAIL_PDB 0x82870438 (confidence: medium)
+NiBinaryStream_View4::NiBinaryStream_View4()
 {
-    m_pVTable = (void*)&DAT_010a24b8;
+    m_pVTable = (void*)&NiBinaryStream_vftable;
     m_iValue08 = 0;
     m_iValue0c = 0;
     m_iValue04 = 0;
 }
 
-extern int DAT_010a24b8;
+extern int NiBinaryStream_vftable; // src: EXE 0x010a24b8 (old: DAT_010a24b8)
 
-struct FUN_00aa1d30_cls
+struct NiBinaryStream_View5 // src: XBOX_RETAIL_PDB 0x82870458 (confidence: medium) (old: FUN_00aa1d30_cls)
 {
     int m_vptr00;
 
@@ -387,18 +390,18 @@ struct FUN_00aa1d30_cls
 
 // @fnv 0x00aa1d30
 // src: GUESS 0x00aa1d30 (confidence: low)
-void FUN_00aa1d30_cls::SetVptr00()
+void NiBinaryStream_View5::SetVptr00()
 {
-    m_vptr00 = (int)&DAT_010a24b8;
+    m_vptr00 = (int)&NiBinaryStream_vftable;
 }
 
-class FUN_00aa1fd0_cls
+class NiBinaryStream_View6 // src: XBOX_RETAIL_PDB 0x82870650 (confidence: medium) (old: FUN_00aa1fd0_cls)
 {
   public:
     unsigned int unk00;
     int m_04;
     unsigned int unk08;
-    int(__cdecl* m_0c)(FUN_00aa1fd0_cls* self, char* s, int a, int* out, int b);
+    int(__cdecl* m_0c)(NiBinaryStream_View6* self, char* s, int a, int* out, int b);
     unsigned int AdvanceChars(char* s);
 };
 
@@ -407,7 +410,7 @@ class FUN_00aa1fd0_cls
 // pdb: NiBinaryStream::PutS | NiBinaryStream.obj | retail, object-file run extension, low
 // pdb params: pBuffer
 // pdb locals: i
-unsigned int FUN_00aa1fd0_cls::AdvanceChars(char* s)
+unsigned int NiBinaryStream_View6::AdvanceChars(char* s)
 {
     unsigned int count = 0;
     if (*s != 0)
@@ -453,7 +456,7 @@ struct FUN_00aa2020_Source
 
 extern MemoryManager DAT_011f6238;
 extern FUN_00aa2020_Source* DAT_011f6118;
-extern FUN_00aa2020_Holder* DAT_011f6080;
+extern FUN_00aa2020_Holder* NiMemManager_ms_pkMemManager; // src: XBOX_RETAIL_PDB 0x83091934 (old: DAT_011f6080)
 
 // Allocates a 4-byte holder, stores the impl obtained from DAT_011f6118 into it, then calls the impl's method.
 // @fnv 0x00aa2020
@@ -461,18 +464,18 @@ extern FUN_00aa2020_Holder* DAT_011f6080;
 // pdb: NiMemManager::_SDMInit | NiMemManager.obj | retail, call graph, high
 extern "C" void __cdecl NiMemManager__SDMInit()
 {
-    DAT_011f6080 = static_cast<FUN_00aa2020_Holder*>(DAT_011f6238.Allocate(4));
-    DAT_011f6080->m_pImpl = DAT_011f6118->NiInitOptions_GetAllocator();
-    DAT_011f6080->m_pImpl->FUN_00aa2020_07();
+    NiMemManager_ms_pkMemManager = static_cast<FUN_00aa2020_Holder*>(DAT_011f6238.Allocate(4));
+    NiMemManager_ms_pkMemManager->m_pImpl = DAT_011f6118->NiInitOptions_GetAllocator();
+    NiMemManager_ms_pkMemManager->m_pImpl->FUN_00aa2020_07();
 }
 }  // namespace fnv_00aa2020
 
 typedef void(__cdecl* FUN_00aa2080_callback)();
 
-extern int DAT_011f6108;
-extern unsigned char DAT_011f610c;
-extern FUN_00aa2080_callback DAT_011f60c8[];
-extern int DAT_011f6088[];
+extern int NiStaticDataManager_ms_uiNumLibraries; // src: XBOX_RETAIL_PDB 0x830919b8 (old: DAT_011f6108)
+extern unsigned char NiStaticDataManager_ms_bInitialized; // src: XBOX_RETAIL_PDB 0x830919bc (old: DAT_011f610c)
+extern FUN_00aa2080_callback NiStaticDataManager_ms_apfnInitFunctions[]; // src: XBOX_RETAIL_PDB 0x83091978 (confidence: medium) (old: DAT_011f60c8)
+extern int NiStaticDataManager_ms_apfnShutdownFunctions[]; // src: XBOX_RETAIL_PDB 0x83091938 (old: DAT_011f6088)
 
 // Stores callback and value in parallel arrays at the current index, increments the index, and invokes the callback if the flag is set.
 // @fnv 0x00aa2080
@@ -481,20 +484,20 @@ extern int DAT_011f6088[];
 // pdb params: pfnInit, pfnShutdown
 void __cdecl NiStaticDataManager_AddLibrary(FUN_00aa2080_callback pfnInit, int pfnShutdown)
 {
-    DAT_011f60c8[DAT_011f6108] = pfnInit;
-    DAT_011f6088[DAT_011f6108] = pfnShutdown;
-    ++DAT_011f6108;
+    NiStaticDataManager_ms_apfnInitFunctions[NiStaticDataManager_ms_uiNumLibraries] = pfnInit;
+    NiStaticDataManager_ms_apfnShutdownFunctions[NiStaticDataManager_ms_uiNumLibraries] = pfnShutdown;
+    ++NiStaticDataManager_ms_uiNumLibraries;
 
-    if (DAT_011f610c)
+    if (NiStaticDataManager_ms_bInitialized)
         return pfnInit();
 }
 
 namespace fnv_00aa2170 {
 extern MemoryManager DAT_011f6238;
-extern unsigned char DAT_011f610c;
+extern unsigned char NiStaticDataManager_ms_bInitialized; // src: XBOX_RETAIL_PDB 0x830919bc (old: DAT_011f610c)
 extern unsigned char DAT_011f610d;
-extern unsigned int DAT_011f6108;
-extern void* DAT_011f6088[];
+extern unsigned int NiStaticDataManager_ms_uiNumLibraries; // src: XBOX_RETAIL_PDB 0x830919b8 (old: DAT_011f6108)
+extern void* NiStaticDataManager_ms_apfnShutdownFunctions[]; // src: XBOX_RETAIL_PDB 0x83091938 (old: DAT_011f6088)
 extern int DAT_011f6114;
 extern void* DAT_011f6118;
 
@@ -511,9 +514,9 @@ struct FUN_00aa21e0_shell
 // pdb locals: ui
 void __cdecl NiStaticDataManager_Shutdown()
 {
-    for (unsigned int i = 0; i < DAT_011f6108; ++i)
+    for (unsigned int i = 0; i < NiStaticDataManager_ms_uiNumLibraries; ++i)
     {
-        ((void(__cdecl*)())DAT_011f6088[i])();
+        ((void(__cdecl*)())NiStaticDataManager_ms_apfnShutdownFunctions[i])();
     }
     if (DAT_011f6114 != 0)
     {
@@ -529,7 +532,7 @@ void __cdecl NiStaticDataManager_Shutdown()
             DAT_011f6238.Deallocate(obj);
         }
     }
-    DAT_011f610c = 0;
+    NiStaticDataManager_ms_bInitialized = 0;
 }
 }  // namespace fnv_00aa2170
 
@@ -579,24 +582,24 @@ void FUN_00aa21e0_cls::ProcessState_00aa21e0()
 // offset 0 of the object.
 //
 // The stand-in class is named with the FUN_00aa2230 tag so that the mangled
-// constructor symbol ??0FUN_00aa2230_BSNiAllocator@@QAE@XZ is the one and only
+// constructor symbol ??0BSNiAllocator_View@@QAE@XZ is the one and only
 // defined function symbol that carries the tag the checker looks for.
 // One virtual is enough to make the compiler emit a vftable; the checker's
 // literal-content check masks every relocated slot of that table, so the
 // number of slots does not have to match the original's fourteen.
 // ---------------------------------------------------------------------------
 
-struct FUN_00aa2230_BSNiAllocator
+struct BSNiAllocator_View // src: EXE 0x010a2528 (old: FUN_00aa2230_BSNiAllocator)
 {
     virtual void m_virtual0();
-    FUN_00aa2230_BSNiAllocator();
+    BSNiAllocator_View();
 };
 
 // @fnv 0x00aa2230
-FUN_00aa2230_BSNiAllocator::FUN_00aa2230_BSNiAllocator()
+BSNiAllocator_View::BSNiAllocator_View()
 {}
 
-extern char DAT_010a2554[];
+extern char NiSearchPath_vftable[]; // src: EXE 0x010a2554 (old: DAT_010a2554)
 
 struct FUN_00aa24d0
 {
@@ -678,14 +681,14 @@ struct FUN_00aa24d0
 // @fnv 0x00aa24d0
 FUN_00aa24d0::FUN_00aa24d0()
 {
-    unk00 = DAT_010a2554;
+    unk00 = NiSearchPath_vftable;
     unk04 = 0;
     unk08 = 0;
     unk10c = 0;
 }
 
 namespace fnv_00aa24f0 {
-extern int DAT_010a2554;
+extern int NiSearchPath_vftable; // src: EXE 0x010a2554 (old: DAT_010a2554)
 
 struct FUN_00aa24f0_cls
 {
@@ -698,7 +701,7 @@ struct FUN_00aa24f0_cls
 // src: GUESS 0x00aa24f0 (confidence: low)
 void FUN_00aa24f0_cls::SetVptr00()
 {
-    m_vptr00 = (int)&DAT_010a2554;
+    m_vptr00 = (int)&NiSearchPath_vftable;
 }
 }  // namespace fnv_00aa24f0
 
@@ -740,7 +743,7 @@ unsigned int FUN_00aa2710_cls::SuspendThreadHandle()
     return uResult;
 }
 
-struct FUN_00aa2d60_cls
+struct NiMemStream_View // src: XBOX_RETAIL_PDB 0x82d6b5e0 (confidence: medium) (old: FUN_00aa2d60_cls)
 {
     int unk00;
     int unk04;
@@ -757,7 +760,7 @@ struct FUN_00aa2d60_cls
 
 // @fnv 0x00aa2d60
 // src: XBOX_PDB 0x00aa2d60
-void* FUN_00aa2d60_cls::NiMemStream_Str()
+void* NiMemStream_View::NiMemStream_Str()
 {
     m_21 = 1;
     return m_10;
@@ -766,16 +769,16 @@ void* FUN_00aa2d60_cls::NiMemStream_Str()
 void NiMemStream_ReadNoSwap();
 void NiMemStream_WriteNoSwap();
 
-struct S_00aa2fb0_Base
+struct NiBinaryStream_View7 // src: XBOX_RETAIL_PDB 0x82870438 (confidence: medium) (old: S_00aa2fb0_Base)
 {
     virtual void v0();
     int unk04;
     void (*unk08)();
     void (*unk0c)();
-    S_00aa2fb0_Base();
+    NiBinaryStream_View7();
 };
 
-struct FUN_00aa2fb0 : S_00aa2fb0_Base
+struct NiMemStream_View2 : NiBinaryStream_View7 // src: EXE 0x010a256c (old: FUN_00aa2fb0)
 {
     void* unk10;
     unsigned int unk14;
@@ -783,13 +786,14 @@ struct FUN_00aa2fb0 : S_00aa2fb0_Base
     unsigned int unk1c;
     unsigned char unk20;
     unsigned char unk21;
-    FUN_00aa2fb0(void* pBuffer, unsigned int uiSize);
+    NiMemStream_View2(void* pBuffer, unsigned int uiSize);
 };
 
 // @fnv 0x00aa2fb0
+// src: XBOX_RETAIL_PDB 0x82d6b918
 // pdb: NiMemStream::NiMemStream | NiMemStream.obj | retail, call graph, high
 // pdb params: pBuffer, uiSize
-FUN_00aa2fb0::FUN_00aa2fb0(void* pBuffer, unsigned int uiSize) : unk10(pBuffer), unk14(0), unk1c(uiSize), unk20(1), unk21(0)
+NiMemStream_View2::NiMemStream_View2(void* pBuffer, unsigned int uiSize) : unk10(pBuffer), unk14(0), unk1c(uiSize), unk20(1), unk21(0)
 {
     unk18 = uiSize;
     unk08 = NiMemStream_ReadNoSwap;
@@ -797,20 +801,20 @@ FUN_00aa2fb0::FUN_00aa2fb0(void* pBuffer, unsigned int uiSize) : unk10(pBuffer),
 }
 
 namespace fnv_00aa3070 {
-extern unsigned char DAT_011f6229;
+extern unsigned char NiSystemSDM_ms_bInitialized; // src: XBOX_RETAIL_PDB 0x83091ad8 (old: DAT_011f6229)
 void OEI_IO_terminate();
 void NiSystemDesc_ShutdownSystemDesc();
 void Object_DoNothing();
 
-// If DAT_011f6229 is set, clears it and calls FUN_00aa81d0, FUN_00aa1980 and FUN_00a29680.
+// If NiSystemSDM_ms_bInitialized is set, clears it and calls FUN_00aa81d0, FUN_00aa1980 and FUN_00a29680.
 // @fnv 0x00aa3070
 // src: COMMUNITY 0x00aa3070
 // pdb: NiSystemSDM::Shutdown | NiSystemSDM.obj | retail, upstream name already matches, high
 void NiSystemSDM_Shutdown()
 {
-    if (DAT_011f6229 != 0)
+    if (NiSystemSDM_ms_bInitialized != 0)
     {
-        DAT_011f6229 = 0;
+        NiSystemSDM_ms_bInitialized = 0;
         OEI_IO_terminate();
         NiSystemDesc_ShutdownSystemDesc();
         Object_DoNothing();
@@ -826,7 +830,7 @@ struct S_00aa36f0_State
 };
 
 void __cdecl SwapIntPairs(void* a, void* b);
-void __cdecl FreeAllocatorBlock(unsigned int value);
+void __cdecl _NiExternalAlignedFree(unsigned int value);
 
 struct S_00aa36f0_Foo
 {
@@ -878,7 +882,7 @@ void S_00aa36f0_Foo::WriteBufferByte(unsigned char* buffer)
                 SwapIntPairs(next, entry);
             }
 
-            FreeAllocatorBlock(entry->unk00);
+            _NiExternalAlignedFree(entry->unk00);
 
             state = unk18;
             --unk0c;
@@ -918,11 +922,11 @@ __forceinline NiTFixedStringMap<NiGlobalConstantEntry*>::NiTFixedStringMap(unsig
     : NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString, NiGlobalConstantEntry*> >, NiGlobalConstantEntry*>(uiHashSize)
 {}
 
-class FUN_00aa0390 : public NiRefObject
+class NiShaderFactory_View : public NiRefObject // src: EXE 0x010a2164 (old: FUN_00aa0390)
 {
   public:
-    FUN_00aa0390() throw();
-    virtual ~FUN_00aa0390() throw();
+    NiShaderFactory_View() throw();
+    virtual ~NiShaderFactory_View() throw();
 
     NiTFixedStringMap<NiGlobalConstantEntry*> m_kFormatEntries;
     void* m_pkFirst;
@@ -932,8 +936,9 @@ class FUN_00aa0390 : public NiRefObject
 
 // Initializes the three pointers to null and default-constructs the string map; the base NiRefObject constructor runs first.
 // @fnv 0x00aa0390
+// src: XBOX_RETAIL_PDB 0x82c2a1e0
 // pdb: NiShaderFactory::NiShaderFactory | NiShaderFactory.obj | retail, object-file run extension, low
-FUN_00aa0390::FUN_00aa0390() throw() : m_pkFirst(0), m_pkSecond(0), m_pkThird(0)
+NiShaderFactory_View::NiShaderFactory_View() throw() : m_pkFirst(0), m_pkSecond(0), m_pkThird(0)
 {}
 
 extern "C" unsigned int __cdecl strlen(const char* pcString);
@@ -970,9 +975,9 @@ void __cdecl NormalizePathSeparators(char* pcPath)
     pcPath[uiDest] = 0;
 }
 
-extern char DAT_010a2490[];
+extern char NiFile_vftable[]; // src: EXE 0x010a2490 (old: DAT_010a2490)
 
-struct FUN_00aa14b0_Obj
+struct NiBinaryStream_View2 // src: XBOX_RETAIL_PDB 0x82870438 (confidence: medium) (old: FUN_00aa14b0_Obj)
 {
     void* m_pVtable;
     int unk04;
@@ -985,19 +990,19 @@ struct FUN_00aa14b0_Obj
     unsigned int unk20;
     unsigned int unk24;
 
-    void FUN_00aa1d10();
+    void NiBinaryStream_Constructor();
     unsigned int* Reset();
 };
 
 // @fnv 0x00aa14b0
-unsigned int* FUN_00aa14b0_Obj::Reset()
+unsigned int* NiBinaryStream_View2::Reset()
 {
-    FUN_00aa1d10();
+    NiBinaryStream_Constructor();
 
     unk20 = 0;
     unk24 = 0;
     unk1C = 0;
-    m_pVtable = DAT_010a2490;
+    m_pVtable = NiFile_vftable;
 
     return reinterpret_cast<unsigned int*>(this);
 }
@@ -1147,7 +1152,7 @@ bool FileNameComponents::BuildFullPath(char* pcOutPath, unsigned int uiBufferSiz
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 extern "C" char* DAT_0109b220;
-char* __cdecl FUN_00a5b690(const char* pcString);
+char* __cdecl NiGlobalStringTable_AddString(const char* pcString);
 extern MemoryManager DAT_011f6238;
 class FixedStringAA0
 {
@@ -1165,7 +1170,7 @@ class FixedStringAA0
         if (pcString == 0)
             m_kHandle = DAT_0109b220;
         else
-            m_kHandle = FUN_00a5b690(pcString);
+            m_kHandle = NiGlobalStringTable_AddString(pcString);
     }
     FixedStringAA0& operator=(const FixedStringAA0& kString) throw()
     {
@@ -1182,11 +1187,11 @@ class FixedStringAA0
     }
     char* m_kHandle;
 };
-class FUN_00aa00d0 : public NiRefObject
+class NiGlobalConstantEntry_View : public NiRefObject // src: EXE 0x010a2148 (old: FUN_00aa00d0)
 {
   public:
-    FUN_00aa00d0(const char* pcKey, unsigned int eType, unsigned int uiDataSize, const void* pvDataSource) throw();
-    virtual ~FUN_00aa00d0() throw();
+    NiGlobalConstantEntry_View(const char* pcKey, unsigned int eType, unsigned int uiDataSize, const void* pvDataSource) throw();
+    virtual ~NiGlobalConstantEntry_View() throw();
     void ResizeAndCopy(unsigned int uiNewSize, const void* pvData);
 
     FixedStringAA0 m_kName;
@@ -1195,10 +1200,11 @@ class FUN_00aa00d0 : public NiRefObject
     void* m_pResource;
 };
 // @fnv 0x00aa00d0
+// src: XBOX_RETAIL_PDB 0x82c29f68
 // pdb: NiGlobalConstantEntry::NiGlobalConstantEntry | NiShaderFactory.obj | retail, call graph, high
 // pdb params: pcKey, eType, uiDataSize, pvDataSource
 // pdb locals: key
-FUN_00aa00d0::FUN_00aa00d0(const char* pcKey, unsigned int eType, unsigned int uiDataSize, const void* pvDataSource) throw()
+NiGlobalConstantEntry_View::NiGlobalConstantEntry_View(const char* pcKey, unsigned int eType, unsigned int uiDataSize, const void* pvDataSource) throw()
     : m_uiCurrentValue(0), m_uiSize(0), m_pResource(0)
 {
     m_kName = *new FixedStringAA0(pcKey);
@@ -1234,7 +1240,7 @@ struct FixedStrAA0
         if (m_kHandle != pcString)
         {
             char* kHandle = m_kHandle;
-            m_kHandle = FUN_00a5b690(pcString);
+            m_kHandle = NiGlobalStringTable_AddString(pcString);
             DecRefStringAA0(kHandle);
         }
         return *this;
@@ -1248,9 +1254,9 @@ struct StringMapItemAA0
 };
 // Resets the key and value of a StringMapItemAA0, runs its destructor, and returns it to the memory manager.
 // @fnv 0x00aa0330
-// src: GUESS 0x00aa0330 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c01168 (confidence: medium)
 // pdb: NiGlobalConstantEntry::`scalar deleting destructor' | NiShaderFactory.obj | retail, object-file run extension, low
-void __stdcall Runtime_ReleaseStorage_00aa0330(StringMapItemAA0* pkItem)
+void __stdcall NiTFixedStringMap_DeleteItem(StringMapItemAA0* pkItem)
 {
     pkItem->m_key = 0;
     pkItem->m_val = 0;
@@ -1263,10 +1269,10 @@ struct ProcessingState
     unsigned int FUN_00aa1810(void* buffer, unsigned int size);
 };
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl _NiMalloc_2(unsigned int size);
 void __cdecl FUN_00ec44d0(void* destination, const void* source, unsigned int size);
 void __cdecl NiBinaryStream_DoByteSwap(void* pvData, unsigned int uiTotalBytes, void* puiComponentSizes, void* uiNumComponents);
-void __cdecl _NiFree_00aa10f0(void* buffer);
+void __cdecl _NiFree_2(void* buffer);
 
 // If size is non-zero, copies data to a temporary buffer, calls SwapBufferBySizes on it, returns state->FUN_00aa1810(buffer, size) and frees the buffer; else 0.
 // @fnv 0x00aa1ad0
@@ -1279,11 +1285,11 @@ unsigned int __cdecl NiFile_WriteAndSwap(ProcessingState* pkThis, const void* pv
 {
     if (uiBytes <= 0u)
         return 0;
-    void* buffer = _NiMalloc_00aa1070(uiBytes);
+    void* buffer = _NiMalloc_2(uiBytes);
     FUN_00ec44d0(buffer, pvBuffer, uiBytes);
     NiBinaryStream_DoByteSwap(buffer, uiBytes, puiComponentSizes, uiNumComponents);
     unsigned int result = pkThis->FUN_00aa1810(buffer, uiBytes);
-    _NiFree_00aa10f0(buffer);
+    _NiFree_2(buffer);
     return result;
 }
 
@@ -1468,14 +1474,14 @@ extern __declspec(thread) TLSState s_tlsData;
 extern void* DAT_011f6118;
 extern unsigned char DAT_011f610d;
 
-struct FUN_00aa2200_shell
+struct NiInitOptions_View // src: XBOX_RETAIL_PDB 0x82870950 (old: FUN_00aa2200_shell)
 {
-    void* __thiscall FUN_00aa2200();
+    void* __thiscall NiInitOptions_Constructor();
 };
 namespace InitSystemCall {
 void __cdecl NiSystemSDM_Init();
 }
-// Sets TLS unk2b4 to 15, selects or allocates the object stored in DAT_011f6118, runs FUN_00aa3050 and the init callbacks, restores unk2b4 and sets DAT_011f610c.
+// Sets TLS unk2b4 to 15, selects or allocates the object stored in DAT_011f6118, runs FUN_00aa3050 and the init callbacks, restores unk2b4 and sets NiStaticDataManager_ms_bInitialized.
 // @fnv 0x00aa20b0
 // src: COMMUNITY 0x00aa20b0
 // pdb: NiStaticDataManager::Init | NiStaticDataManager.obj | retail, upstream name already matches, high
@@ -1492,7 +1498,7 @@ void __cdecl NiStaticDataManager_Init(void* pkOptions)
         {
             void* allocated = DAT_011f6238.Allocate(8);
             if (allocated)
-                pkOptions = ((FUN_00aa2200_shell*)allocated)->FUN_00aa2200();
+                pkOptions = ((NiInitOptions_View*)allocated)->NiInitOptions_Constructor();
             else
                 pkOptions = 0;
             DAT_011f610d = 1;
@@ -1513,10 +1519,10 @@ void __cdecl NiStaticDataManager_Init(void* pkOptions)
     InitSystemCall::NiSystemSDM_Init();
     if (DAT_011f6110)
         ((void(__cdecl*)())DAT_011f6110)();
-    for (unsigned int i = 0; i < (unsigned int)DAT_011f6108; ++i)
-        DAT_011f60c8[i]();
+    for (unsigned int i = 0; i < (unsigned int)NiStaticDataManager_ms_uiNumLibraries; ++i)
+        NiStaticDataManager_ms_apfnInitFunctions[i]();
     s_tlsData.unk2b4 = oldState;
-    DAT_011f610c = 1;
+    NiStaticDataManager_ms_bInitialized = 1;
 }
 
 class ThreadSuspendForward : public FUN_00aa2710_cls
@@ -1548,7 +1554,7 @@ struct SysInfoQ
     unsigned short wProcessorRevision;
 };
 extern "C" __declspec(dllimport) void __stdcall GetSystemInfo(SysInfoQ*);
-extern void* _DAT_011f6078;
+extern void* NiSystemDesc_ms_pkSystemDesc_View; // src: XBOX_RETAIL_PDB 0x83091928 (old: _DAT_011f6078)
 
 // Allocates 8 bytes from the memory manager, stores the processor count and performance frequency, and sets the global pointer to the block.
 // @fnv 0x00aa1920
@@ -1565,8 +1571,8 @@ void __cdecl NiSystemDesc_InitSystemDesc()
         long long perfFreq;
         QueryPerformanceFrequency(&perfFreq);
         *(float*)(p + 1) = (float)perfFreq;
-        _DAT_011f6078 = p;
+        NiSystemDesc_ms_pkSystemDesc_View = p;
         return;
     }
-    _DAT_011f6078 = 0;
+    NiSystemDesc_ms_pkSystemDesc_View = 0;
 }

@@ -31,7 +31,7 @@ inline float S00c365f0_Abs(float _X)
 {
     return (S00c365f0_fabsf(_X));
 }
-struct S00c365f0_Box
+struct BSMultiBoundOBB_View5 // src: XBOX_RETAIL_PDB 0x8284c430 (old: S00c365f0_Box)
 {
     int unk00, unk04, unk08;
     NiPoint3 center;
@@ -45,7 +45,7 @@ struct S00c365f0_Box
 // pdb: BSMultiBoundOBB::CheckBound | BSMultiBoundOBB.obj | retail, upstream name already matches, high
 // pdb params: aTargetBound
 // pdb locals: r, bintersect, fDx, Bz, bwithin, P, Bx, By, fDy, fDz
-int S00c365f0_Box::BSMultiBoundOBB_CheckBound(const NiBound& aTargetBound)
+int BSMultiBoundOBB_View5::BSMultiBoundOBB_CheckBound(const NiBound& aTargetBound)
 {
     NiPoint3 c2 = aTargetBound.m_kCenter;
     float r = aTargetBound.m_fBoundRadius;

@@ -92,5 +92,5 @@ public:
     void CombatManager_UpdateCombatants();
     ActorCombatGroup* FindByKey(unsigned int aiGroupID);
     void FUN_00993800(BGSLoadGameBuffer*);
-    void InitLoadGame_00993600(void* apLoadGameBuffer);
+    void CombatManager_InitLoadGame(void* apLoadGameBuffer);
 };

@@ -5,24 +5,24 @@
 #include "../../../../../include/hkMemoryRouter.h"
 #include "../../../../../include/hkMemoryAllocator.h"
 
-extern "C" unsigned char DAT_01268414;
+extern "C" unsigned char hkBaseSystemIsInitialized; // src: XBOX_RETAIL_PDB 0x830febd0 (old: DAT_01268414)
 
 // @fnv 0x00cbb950
 // src: GUESS 0x00cbb950 (confidence: medium)
 void __cdecl Hkbasesystem_CopyGlobalValueToOutput(unsigned char* out)
 {
-    *out = DAT_01268414;
+    *out = hkBaseSystemIsInitialized;
 }
 
-struct FUN_00c903b0_Class
+struct hkReferencedObject_View30 // src: XBOX_RETAIL_PDB 0x8295ee00 (confidence: medium) (old: FUN_00c903b0_Class)
 {
     void ReleaseReference();
 };
-extern int DAT_01268360;
-extern int DAT_01268364;
-extern unsigned char DAT_01268a44;
-extern unsigned char DAT_01268414;
-extern int DAT_011b3dec;
+extern int hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
+extern int hkSingleton_s_instance_3; // src: XBOX_RETAIL_PDB 0x830feb18 (old: DAT_01268364)
+extern unsigned char hkSocket_s_platformNetInitialized; // src: XBOX_RETAIL_PDB 0x830ff0c4 (old: DAT_01268a44)
+extern unsigned char hkBaseSystemIsInitialized; // src: XBOX_RETAIL_PDB 0x830febd0 (old: DAT_01268414)
+extern int hkSocket_s_platformNetQuit; // src: XBOX_RETAIL_PDB 0x830385c0 (old: DAT_011b3dec)
 extern "C" void __cdecl hkReferencedObject_setLockMode(int);
 extern "C" void __cdecl hkBaseSystem_quitThread();
 extern "C" void __cdecl hkBaseSystem_quitSingletons();
@@ -30,23 +30,23 @@ extern "C" void __cdecl hkBaseSystem_quitSingletons();
 // pdb: hkBaseSystem::quit | hkBaseSystem.obj | retail, object-file run extension, low
 int __cdecl ShutdownIfInitialized()
 {
-    if (DAT_01268414)
+    if (hkBaseSystemIsInitialized)
     {
         hkReferencedObject_setLockMode(0);
         hkBaseSystem_quitSingletons();
-        if (DAT_01268a44 && DAT_011b3dec)
+        if (hkSocket_s_platformNetInitialized && hkSocket_s_platformNetQuit)
         {
-            ((void(__cdecl*)())DAT_011b3dec)();
-            DAT_01268a44 = 0;
+            ((void(__cdecl*)())hkSocket_s_platformNetQuit)();
+            hkSocket_s_platformNetInitialized = 0;
         }
-        if (DAT_01268360)
-            ((FUN_00c903b0_Class*)DAT_01268360)->ReleaseReference();
-        DAT_01268360 = 0;
-        if (DAT_01268364)
-            ((FUN_00c903b0_Class*)DAT_01268364)->ReleaseReference();
-        DAT_01268364 = 0;
+        if (hkSingleton_s_instance_2)
+            ((hkReferencedObject_View30*)hkSingleton_s_instance_2)->ReleaseReference();
+        hkSingleton_s_instance_2 = 0;
+        if (hkSingleton_s_instance_3)
+            ((hkReferencedObject_View30*)hkSingleton_s_instance_3)->ReleaseReference();
+        hkSingleton_s_instance_3 = 0;
         hkBaseSystem_quitThread();
-        DAT_01268414 = 0;
+        hkBaseSystemIsInitialized = 0;
     }
     return 0;
 }
@@ -109,14 +109,14 @@ struct LocalBuf
     void hkStringBuf_ctor();
 };
 
-extern "C" int(__cdecl* DAT_011b3dc0)(int, LocalBuf*);
+extern "C" int(__cdecl* hkNativeFileSystem_s_havokToPlatformConvert)(int, LocalBuf*);
 
 struct RefObj
 {
     void* vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct ObjA : RefObj
@@ -128,7 +128,7 @@ struct ObjA : RefObj
 struct ObjB : RefObj
 {
     int pad[5];
-    ObjB* FUN_00d27460(ObjA*, int);
+    ObjB* hkBufferedStreamWriter_Constructor(ObjA*, int);
 };
 
 inline void* hkAlloc(int n)
@@ -148,10 +148,10 @@ ObjB* __stdcall hkNativeFileSystem_openWriter(int name)
     LocalBuf localBuf;
     localBuf.hkStringBuf_ctor();
     ObjA* objA = (ObjA*)hkAlloc(sizeof(ObjA));
-    ObjA* src = objA->OpenFile(DAT_011b3dc0(name, &localBuf));
+    ObjA* src = objA->OpenFile(hkNativeFileSystem_s_havokToPlatformConvert(name, &localBuf));
     ObjB* objB = (ObjB*)hkAlloc(sizeof(ObjB));
-    ObjB* result = objB->FUN_00d27460(src, 0x1000);
-    src->FUN_00c905b0();
+    ObjB* result = objB->hkBufferedStreamWriter_Constructor(src, 0x1000);
+    src->hkReferencedObject_removeReference();
     hkMemoryAllocator& alloc = audio()->temp();
     localBuf.m_iElementCount = 0;
     if ((localBuf.m_iCapacityState & 0x80000000) == 0)
@@ -159,19 +159,19 @@ ObjB* __stdcall hkNativeFileSystem_openWriter(int name)
     return result;
 }
 
-struct FUN_00cbc810_cls;
+struct NiTMapBase_View71;
 
-struct FUN_00aa4060_cls
+struct MemoryManager_View36 // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00aa4060_cls)
 {
-    void MemoryManager_Deallocate(FUN_00cbc810_cls* apMem);
+    void MemoryManager_Deallocate(NiTMapBase_View71* apMem);
 };
 
-extern FUN_00aa4060_cls DAT_011f6238;
+extern MemoryManager_View36 DAT_011f6238;
 
-struct FUN_00cbc810_cls
+struct NiTMapBase_View71 // src: XBOX_DEBUG_PDB 0x833778c8 (old: FUN_00cbc810_cls)
 {
     unsigned int m_key;
-    FUN_00cbc810_cls* m_next;
+    NiTMapBase_View71* m_next;
 
     void BSFadeNode_FreeLinkedNodesRecursively();
     void NiTMapBase_DFALL_NiTMapItem_NiAVObject_BSSimpleList_bhkLiquidAction_NiAVObject_BSSimpleList_bhkLiquidAction_GetAt(unsigned int* pKey);
@@ -182,20 +182,20 @@ struct FUN_00cbc810_cls
 // pdb: NiTMapBase<DFALL<NiTMapItem<NiAVObject *,BSSimpleList<bhkLiquidAction *> *> >,NiAVObject *,BSSimpleList<bhkLiquidAction *> *>::GetAt | bhkLiquidAction.obj | debug, call graph, high
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex
-void FUN_00cbc810_cls::NiTMapBase_DFALL_NiTMapItem_NiAVObject_BSSimpleList_bhkLiquidAction_NiAVObject_BSSimpleList_bhkLiquidAction_GetAt(unsigned int* puiKey)
+void NiTMapBase_View71::NiTMapBase_DFALL_NiTMapItem_NiAVObject_BSSimpleList_bhkLiquidAction_NiAVObject_BSSimpleList_bhkLiquidAction_GetAt(unsigned int* puiKey)
 {
     unsigned int key = *puiKey;
     if (key == 0)
     {
         return;
     }
-    FUN_00cbc810_cls* head_next = m_next;
+    NiTMapBase_View71* head_next = m_next;
     if (head_next == 0 && m_key == 0)
     {
         return;
     }
-    FUN_00cbc810_cls* cur = this;
-    FUN_00cbc810_cls* prev = this;
+    NiTMapBase_View71* cur = this;
+    NiTMapBase_View71* prev = this;
     do
     {
         if (cur->m_key == key)
@@ -236,7 +236,7 @@ struct SoundNode
     int unk00;
     int unk04;
     SoundNode* m_next;
-    FUN_00c903b0_Class** m_handle;
+    hkReferencedObject_View30** m_handle;
 };
 
 struct PendingArray
@@ -270,7 +270,7 @@ extern "C" void __cdecl hkBaseSystem_quitSingletons()
 
     for (int i = pendingList.m_iElementCount - 1; i >= 0; --i)
     {
-        FUN_00c903b0_Class* pHandleObj = *pendingList.m_data[i]->m_handle;
+        hkReferencedObject_View30* pHandleObj = *pendingList.m_data[i]->m_handle;
         if (pHandleObj)
         {
             pHandleObj->ReleaseReference();
@@ -433,8 +433,8 @@ void __cdecl hkDummySingletoncreate()
 namespace fnv_00cbbb10 {
 extern "C" void __cdecl hkBaseSystem_initThread(int memoryRouter);
 extern "C" void __cdecl hkBaseSystem_initSingletons();
-extern "C" unsigned char DAT_010c8eb8;
-extern int DAT_01268410;
+extern "C" unsigned char hkNativeFileSystem_vftable; // src: EXE 0x010c8eb8 (old: DAT_010c8eb8)
+extern int hkSingleton_s_instance_4; // src: XBOX_RETAIL_PDB 0x830febcc (old: DAT_01268410)
 
 struct SpawnedObject8
 {
@@ -467,7 +467,7 @@ hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 // pdb params: memoryRouter, errorReportFunction, errorReportObject
 int __cdecl hkBaseSystem_init(int memoryRouter, unsigned int errorReportFunction, unsigned int errorReportObject)
 {
-    if (DAT_01268414 != 0)
+    if (hkBaseSystemIsInitialized != 0)
     {
         return 0;
     }
@@ -476,25 +476,25 @@ int __cdecl hkBaseSystem_init(int memoryRouter, unsigned int errorReportFunction
     SpawnedObject8* obj8 = (SpawnedObject8*)reinterpret_cast<hkMemoryAllocator*>(holder->m_heap)->blockAlloc(8);
     obj8->m_size04 = 8;
     obj8->m_flags06 = 1;
-    obj8->m_vtbl = &DAT_010c8eb8;
-    if (DAT_01268364 != 0)
+    obj8->m_vtbl = &hkNativeFileSystem_vftable;
+    if (hkSingleton_s_instance_3 != 0)
     {
-        ((FUN_00c903b0_Class*)DAT_01268364)->ReleaseReference();
+        ((hkReferencedObject_View30*)hkSingleton_s_instance_3)->ReleaseReference();
     }
-    DAT_01268364 = (int)obj8;
+    hkSingleton_s_instance_3 = (int)obj8;
 
     holder = hkMemoryRouter_getInstance();
     SpawnedObject28* obj28 = (SpawnedObject28*)reinterpret_cast<hkMemoryAllocator*>(holder->m_heap)->blockAlloc(0x28);
     obj28->m_size04 = 0x28;
     obj28 = obj28->hkDefaultError_ctor(errorReportFunction, errorReportObject);
-    if (DAT_01268360 != 0)
+    if (hkSingleton_s_instance_2 != 0)
     {
-        ((FUN_00c903b0_Class*)DAT_01268360)->ReleaseReference();
+        ((hkReferencedObject_View30*)hkSingleton_s_instance_2)->ReleaseReference();
     }
-    DAT_01268360 = (int)obj28;
+    hkSingleton_s_instance_2 = (int)obj28;
     hkBaseSystem_initSingletons();
-    ((VirtualIface*)DAT_01268410)->v3();
-    DAT_01268414 = 1;
+    ((VirtualIface*)hkSingleton_s_instance_4)->v3();
+    hkBaseSystemIsInitialized = 1;
     return 0;
 }
 }  // namespace fnv_00cbbb10
@@ -513,7 +513,7 @@ struct S_00cbbde0_Bool
     }
 };
 
-struct S_00cbbde0_StringBuf
+struct hkStringBuf_View6 // src: XBOX_RETAIL_PDB 0x82992670 (old: S_00cbbde0_StringBuf)
 {
     char* m_data;
     int m_iElementCount;
@@ -521,8 +521,8 @@ struct S_00cbbde0_StringBuf
     // inline storage for 128 chars; declared as ints because the original has no /GS cookie
     unsigned int m_kStorage[32];
 
-    S_00cbbde0_StringBuf() throw();
-    ~S_00cbbde0_StringBuf() throw()
+    hkStringBuf_View6() throw();
+    ~hkStringBuf_View6() throw()
     {
         hkMemoryAllocator& a = hkMemoryRouter_getInstance()->temp();
         m_iElementCount = 0;
@@ -531,24 +531,24 @@ struct S_00cbbde0_StringBuf
     }
 };
 
-struct S_00cbbde0_RefObject
+struct hkReferencedObject_View54 // src: XBOX_RETAIL_PDB 0x8295f080 (old: S_00cbbde0_RefObject)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    virtual ~S_00cbbde0_RefObject() throw();
+    virtual ~hkReferencedObject_View54() throw();
     void* operator new(unsigned int n)
     {
-        S_00cbbde0_RefObject* b = static_cast<S_00cbbde0_RefObject*>(hkMemoryRouter_getInstance()->heap().blockAlloc(n));
+        hkReferencedObject_View54* b = static_cast<hkReferencedObject_View54*>(hkMemoryRouter_getInstance()->heap().blockAlloc(n));
         b->m_usMemSizeAndFlags = (unsigned short)n;
         return b;
     }
     void operator delete(void*)
     {}
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 
-struct S_00cbbde0_Reader : S_00cbbde0_RefObject
+struct S_00cbbde0_Reader : hkReferencedObject_View54
 {
     virtual void vfn4();
     virtual void vfn8();
@@ -558,15 +558,15 @@ struct S_00cbbde0_Reader : S_00cbbde0_RefObject
     virtual S_00cbbde0_Bool vfn18();
 };
 
-struct S_00cbbde0_StdioReader : S_00cbbde0_Reader
+struct hkStdioStreamReader_View : S_00cbbde0_Reader // src: XBOX_RETAIL_PDB 0x82a12470 (old: S_00cbbde0_StdioReader)
 {
     int unk8;
     int unkc;
     int unk10;
-    S_00cbbde0_StdioReader(const char* name) throw();
+    hkStdioStreamReader_View(const char* name) throw();
 };
 
-struct S_00cbbde0_BufferedReader : S_00cbbde0_Reader
+struct hkBufferedStreamReader_View5 : S_00cbbde0_Reader // src: XBOX_RETAIL_PDB 0x82a12248 (old: S_00cbbde0_BufferedReader)
 {
     int unk8;
     int unkc;
@@ -575,10 +575,10 @@ struct S_00cbbde0_BufferedReader : S_00cbbde0_Reader
     int unk18;
     int unk1c;
     int unk20;
-    S_00cbbde0_BufferedReader(S_00cbbde0_Reader* s, int bufSize) throw();
+    hkBufferedStreamReader_View5(S_00cbbde0_Reader* s, int bufSize) throw();
 };
 
-extern const char*(__cdecl* DAT_011b3dc0)(const char* name, S_00cbbde0_StringBuf& buf);
+extern const char*(__cdecl* hkNativeFileSystem_s_havokToPlatformConvert)(const char* name, hkStringBuf_View6& buf);
 
 // Creates a StdioReader from the resolved path, wraps it in a 4096-byte BufferedReader when vfn18() is false, and returns the resulting reader.
 // @fnv 0x00cbbde0
@@ -588,12 +588,12 @@ extern const char*(__cdecl* DAT_011b3dc0)(const char* name, S_00cbbde0_StringBuf
 // pdb locals: buffer
 S_00cbbde0_Reader* __stdcall hkNativeFileSystem_openReader(const char* name) throw()
 {
-    S_00cbbde0_StringBuf buf;
-    S_00cbbde0_Reader* reader = new S_00cbbde0_StdioReader(DAT_011b3dc0(name, buf));
+    hkStringBuf_View6 buf;
+    S_00cbbde0_Reader* reader = new hkStdioStreamReader_View(hkNativeFileSystem_s_havokToPlatformConvert(name, buf));
     if (!reader->vfn18())
     {
-        S_00cbbde0_Reader* pBufferedReader = new S_00cbbde0_BufferedReader(reader, 0x1000);
-        reader->FUN_00c905b0();
+        S_00cbbde0_Reader* pBufferedReader = new hkBufferedStreamReader_View5(reader, 0x1000);
+        reader->hkReferencedObject_removeReference();
         return pBufferedReader;
     }
     return reader;

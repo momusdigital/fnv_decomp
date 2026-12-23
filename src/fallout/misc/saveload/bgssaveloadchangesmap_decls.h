@@ -13,7 +13,7 @@ class FormChangeRecord : public FormChangeMask
     FormChangeMask flags;
     FormChangeRecord();
     ~FormChangeRecord();
-    bool FUN_00562210(unsigned int flags);
+    bool BGSChangeFlags_RemoveFlags(unsigned int flags);
     void FUN_00841100(char* buffer);
 };
 

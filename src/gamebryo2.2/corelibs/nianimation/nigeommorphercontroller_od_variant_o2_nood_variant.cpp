@@ -16,10 +16,10 @@ NiFixedString::operator const char*() const
     return m_kHandle;
 }
 char* NiViewerStrings_NiGetViewerString_Title(char*);
-char* NiGetViewerString_00a7d510(const char*, unsigned int);
+char* NiGetViewerString_8(const char*, unsigned int);
 void* NiMalloc(unsigned int);
 extern char* NiGeomMorpherController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3728 (old: DAT_011f3728/g_011f3728)
-extern NiRTTI DAT_011f3e58, DAT_011f3738;
+extern NiRTTI NiBlendFloatInterpolator_ms_RTTI_View, NiFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105410 (old: DAT_011f3e58)
 __forceinline void StrArr::append(char*& value)
 {
     unsigned int index = m_usSize;
@@ -87,11 +87,11 @@ void MorphViewer::NiGeomMorpherController_GetViewerStrings(StrArr* pkStrings)
     {
         header.text = NiViewerStrings_NiGetViewerString_Title(NiGeomMorpherController_ms_RTTI);
         pkStrings->append(header.text);
-        header.text = NiGetViewerString_00a7d510("NumTargets",
+        header.text = NiGetViewerString_8("NumTargets",
                                    m_spMorphData.m_pObject ? m_spMorphData.m_pObject->m_uiNumTargets : 0);
         pkStrings->append(header.text);
         header.text =
-            NiGetViewerString_00a7d510("NumVertsPerTarget",
+            NiGetViewerString_8("NumVertsPerTarget",
                          m_spMorphData.m_pObject ? m_spMorphData.m_pObject->m_uiNumVertsPerTarget : 0);
         pkStrings->append(header.text);
     }
@@ -113,9 +113,9 @@ void MorphViewer::NiGeomMorpherController_GetViewerStrings(StrArr* pkStrings)
             if (interpolator)
             {
                 BlendValueView* blend =
-                    interpolator->IsKindOfType(&DAT_011f3e58) ? static_cast<BlendValueView*>(interpolator) : 0;
+                    interpolator->IsKindOfType(&NiBlendFloatInterpolator_ms_RTTI_View) ? static_cast<BlendValueView*>(interpolator) : 0;
                 FloatValueView* scalar =
-                    interpolator->IsKindOfType(&DAT_011f3738) ? static_cast<FloatValueView*>(interpolator) : 0;
+                    interpolator->IsKindOfType(&NiFloatInterpolator_ms_RTTI) ? static_cast<FloatValueView*>(interpolator) : 0;
                 if (blend)
                 {
                     value = blend->value;

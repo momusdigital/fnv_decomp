@@ -9,9 +9,9 @@ struct MotorAllocator
     virtual void Release(void*);
     virtual void* Allocate(unsigned int size);
 };
-extern int DAT_010cb76c;
-extern int DAT_010cb780;
-extern int DAT_010cb798;
+extern int hkpConstraintMotor_vftable; // src: EXE 0x010cb76c (old: DAT_010cb76c)
+extern int hkpLimitedForceConstraintMotor_vftable; // src: EXE 0x010cb780 (old: DAT_010cb780)
+extern int hkpPositionConstraintMotor_vftable; // src: EXE 0x010cb798 (old: DAT_010cb798)
 struct ReferencedMotorView
 {
     void* m_ppVirtualMethodTable;
@@ -49,16 +49,16 @@ PositionConstraintMotor* __thiscall PositionConstraintMotor::Clone()
     hkMemoryRouter* router = (&hkMemoryRouter::getInstance());
     PositionConstraintMotor* copy = (PositionConstraintMotor*)reinterpret_cast<MotorAllocator*>(router->m_heap)->Allocate(0x24);
     ReferencedMotorView* referenced = (ReferencedMotorView*)copy;
-    referenced->m_ppVirtualMethodTable = &DAT_010cb76c;
+    referenced->m_ppVirtualMethodTable = &hkpConstraintMotor_vftable;
     referenced->m_memorySizeAndFlags = 0x24;
     referenced->m_sReferenceCount = 1;
     const unsigned char motorType = m_motorType;
     ConstraintMotorView* pConstraintMotor = (ConstraintMotorView*)copy;
-    pConstraintMotor->m_ppVirtualMethodTable = &DAT_010cb780;
+    pConstraintMotor->m_ppVirtualMethodTable = &hkpLimitedForceConstraintMotor_vftable;
     pConstraintMotor->m_motorType = motorType;
     copy->m_fMinForce = m_fMinForce;
     copy->m_fMaxForce = m_fMaxForce;
-    copy->m_ppVirtualMethodTable = &DAT_010cb798;
+    copy->m_ppVirtualMethodTable = &hkpPositionConstraintMotor_vftable;
     copy->m_fTau = m_fTau;
     copy->m_fMotorDamping = m_fMotorDamping;
     copy->m_fProportionalRecoveryVelocity = m_fProportionalRecoveryVelocity;

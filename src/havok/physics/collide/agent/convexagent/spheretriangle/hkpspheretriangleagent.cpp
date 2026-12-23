@@ -46,11 +46,11 @@ struct D3DD50CollectorBase
     {}
 };
 
-struct D3DD50Collector : D3DD50CollectorBase
+struct hkpSymmetricAgentFlipBodyCollector_View2 : D3DD50CollectorBase // src: EXE 0x010ce81c (old: D3DD50Collector)
 {
     int m_iData;
 
-    D3DD50Collector(int iData) : m_iData(iData)
+    hkpSymmetricAgentFlipBodyCollector_View2(int iData) : m_iData(iData)
     {}
 
     virtual void unk00();
@@ -59,7 +59,7 @@ struct D3DD50Collector : D3DD50CollectorBase
 
 void __cdecl D3DD50Query(int bodyA, int bodyB, int input, D3DD50CollectorBase* collector);
 
-// Constructs a D3DD50Collector from d and passes it to D3DD50Query with b, a, c.
+// Constructs a hkpSymmetricAgentFlipBodyCollector_View2 from d and passes it to D3DD50Query with b, a, c.
 // @fnv 0x00d3dd50
 // src: XBOX_RETAIL_PDB 0x00d3dd50
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::staticGetPenetrations | hkpSphereTriangleAgent.obj | retail, object-file gap fill, high
@@ -67,11 +67,11 @@ void __cdecl D3DD50Query(int bodyA, int bodyB, int input, D3DD50CollectorBase* c
 // pdb locals: flip
 void __cdecl hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetPenetrations(int bodyA, int bodyB, int input, int aiData)
 {
-    D3DD50Collector collector(aiData);
+    hkpSymmetricAgentFlipBodyCollector_View2 collector(aiData);
     D3DD50Query(bodyB, bodyA, input, &collector);
 }
 
-extern char DAT_010ce7fc[];
+extern char hkpSymmetricAgentFlipCollector_vftable[]; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 
 struct Functor_d3e110
 {
@@ -80,9 +80,9 @@ struct Functor_d3e110
     int m_uiFilterValue;
 };
 
-void __cdecl hkpCdBody_ProcessAndReturnValue_00d3d8c0(int a, int b, int c, Functor_d3e110* f);
+void __cdecl hkpSphereTriangleAgent_staticGetClosestPoints(int a, int b, int c, Functor_d3e110* f);
 
-// Builds a Functor_d3e110 with a max-float value and d, sets its vtable to DAT_010ce7fc, and calls FUN_00d3d8c0(b, a, c, &f).
+// Builds a Functor_d3e110 with a max-float value and d, sets its vtable to hkpSymmetricAgentFlipCollector_vftable, and calls FUN_00d3d8c0(b, a, c, &f).
 // @fnv 0x00d3e110
 // src: XBOX_RETAIL_PDB 0x00d3e110
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::staticGetClosestPoints | hkpSphereTriangleAgent.obj | retail, object-file gap fill, high
@@ -93,8 +93,8 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetClosest
     Functor_d3e110 f;
     f.m_fHitFraction = 3.40282e+38f;
     f.m_uiFilterValue = collector;
-    f.m_vtbl = DAT_010ce7fc;
-    hkpCdBody_ProcessAndReturnValue_00d3d8c0(bodyB, bodyA, input, &f);
+    f.m_vtbl = hkpSymmetricAgentFlipCollector_vftable;
+    hkpSphereTriangleAgent_staticGetClosestPoints(bodyB, bodyA, input, &f);
 }
 
 struct SpawnedInner
@@ -107,7 +107,7 @@ struct SpawnedInner
     virtual void unk14(unsigned short flags, void* param);
 };
 
-class FUN_00d3d200_cls
+class hkpSphereTriangleAgent_View // src: XBOX_RETAIL_PDB 0x82a25450 (old: FUN_00d3d200_cls)
 {
   public:
     virtual void unk00(int flags);
@@ -123,7 +123,7 @@ class FUN_00d3d200_cls
 // src: HAVOK_SRC 0x00d3d200
 // pdb: hkpSphereTriangleAgent::cleanup | hkpSphereTriangleAgent.obj | retail, upstream name already matches, high
 // pdb params: constraintOwner
-void FUN_00d3d200_cls::hkpSphereTriangleAgent_cleanup(void* constraintOwner)
+void hkpSphereTriangleAgent_View::hkpSphereTriangleAgent_cleanup(void* constraintOwner)
 {
     if (m_wFlags != 0xFFFF)
     {
@@ -143,8 +143,8 @@ inline void* hkThreadMemory::allocateChunk(int size) throw()
     return m_pMemoryAllocator->allocateChunk(size);
 }
 extern "C" void __cdecl hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* src, void* dst);
-extern "C" const void* DAT_010cf060;
-extern "C" const void* DAT_010cf09c;
+extern "C" const void* hkpSphereTriangleAgent_vftable; // src: EXE 0x010cf060 (old: DAT_010cf060)
+extern "C" const void* g_hkpSymmetricAgentLinearCast_vftable; // src: EXE 0x010cf09c (old: DAT_010cf09c)
 
 struct TargetAgent
 {
@@ -159,10 +159,10 @@ struct TargetAgent
     TargetAgent(const void* bodyA, void* mgr)
         : m_usMemSizeAndFlags(0x20), m_sReferenceCount(1), m_pContactManager(mgr), m_padC(0xffff)
     {
-        vtable = &DAT_010cf060;
+        vtable = &hkpSphereTriangleAgent_vftable;
         void* triangle = *(void**)bodyA;
         hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)triangle + 0x20, m_pAccessManager);
-        vtable = &DAT_010cf09c;
+        vtable = &g_hkpSymmetricAgentLinearCast_vftable;
     }
 };
 
@@ -178,7 +178,7 @@ void* __cdecl hkpSphereTriangleAgent_createTriangleSphereAgent(void* bodyA, void
     return agent;
 }
 
-extern char DAT_010ce81c[];
+extern char hkpSymmetricAgentFlipBodyCollector_vftable[]; // src: EXE 0x010ce81c (old: DAT_010ce81c)
 
 struct D3DD10Data
 {
@@ -194,7 +194,7 @@ struct D3DD10Object
     void __thiscall hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_getPenetrations(unsigned int bodyA, unsigned int bodyB, unsigned int input, unsigned int collector);
 };
 
-// Builds a D3DD10Data with value p3, flag 0 and vt DAT_010ce81c, then calls FUN_00d3d2a0 with p1, p0, p2 and that data.
+// Builds a D3DD10Data with value p3, flag 0 and vt hkpSymmetricAgentFlipBodyCollector_vftable, then calls FUN_00d3d2a0 with p1, p0, p2 and that data.
 // @fnv 0x00d3dd10
 // src: XBOX_PDB 0x00d3dd10
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::getPenetrations | hkpSphereTriangleAgent.obj | retail, vtable slot, high
@@ -206,7 +206,7 @@ void __thiscall D3DD10Object::hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent
 
     data.value = collector;
     data.flag = 0;
-    data.vt = &DAT_010ce81c[0];
+    data.vt = &hkpSymmetricAgentFlipBodyCollector_vftable[0];
 
     this->hkpSphereTriangleAgent_getPenetrations(bodyB, bodyA, input, &data);
 }
@@ -639,13 +639,13 @@ struct CpuCallData
     unsigned int value;
 };
 extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vftable; // src: EXE 0x010ce7fc (old: DAT_010ce7fc)
 struct CpuObject
 {
     void hkpSphereTriangleAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
     void hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_getClosestPoints(void*, void*, unsigned int, unsigned int);
 };
-// Fills a CpuCallData with fourth, DAT_0104da48 and &DAT_010ce7fc, then calls FUN_00d3d6b0 with second, first, third and the data pointer.
+// Fills a CpuCallData with fourth, DAT_0104da48 and &hkpSymmetricAgentFlipCollector_vftable, then calls FUN_00d3d6b0 with second, first, third and the data pointer.
 // @fnv 0x00d3e0d0
 // src: XBOX_PDB 0x00d3e0d0
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::getClosestPoints | hkpSphereTriangleAgent.obj | retail, vtable slot, high
@@ -656,7 +656,7 @@ void CpuObject::hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_getClosestPoi
     CpuCallData data;
     data.value = collector;
     data.bound = DAT_0104da48;
-    data.descriptor = &DAT_010ce7fc;
+    data.descriptor = &hkpSymmetricAgentFlipCollector_vftable;
     hkpSphereTriangleAgent_getClosestPoints(bodyB, bodyA, input, &data);
 }
 }  // namespace fnv_00d3e0d0

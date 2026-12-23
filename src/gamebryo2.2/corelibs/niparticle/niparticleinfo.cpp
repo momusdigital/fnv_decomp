@@ -30,7 +30,7 @@ bool __thiscall Point3ParameterData::Equals(const Point3ParameterData& kData)
 // float fields are cleared and the two generation/code counters are zeroed.
 extern NiPoint3 DAT_011f426c;
 
-struct FUN_00c31e50_cls
+struct NiParticleInfo // src: XBOX_RETAIL_PDB 0x82890870 (old: FUN_00c31e50_cls)
 {
     NiPoint3 m_kValue;
     float m_fXValue;
@@ -39,13 +39,14 @@ struct FUN_00c31e50_cls
     unsigned short m_usFirstValue;
     unsigned short m_usSecondValue;
 
-    FUN_00c31e50_cls();
+    NiParticleInfo();
 };
 
 // Initializes the point from DAT_011f426c and sets the three floats and two shorts to zero.
 // @fnv 0x00c31e50
+// src: XBOX_RETAIL_PDB 0x82890870
 // pdb: NiPSysVolumeEmitter::`scalar deleting destructor' | NiPSysVolumeEmitter.obj | debug, object-file run extension, low
-FUN_00c31e50_cls::FUN_00c31e50_cls()
+NiParticleInfo::NiParticleInfo()
 {
     m_kValue = DAT_011f426c;
     m_fXValue = 0.0f;
@@ -239,7 +240,7 @@ template <class T> inline void C31F10LoadBinary(C31F10Stream& kStream, T& value)
     C31F10BinaryStreamLoad(*kStream.m_pUnderlyingStream, &value);
 }
 
-struct C31F10Point3
+struct NiColor_View4 // src: XBOX_RETAIL_PDB 0x82c07598 (old: C31F10Point3)
 {
     float x;
     float y;
@@ -250,7 +251,7 @@ struct C31F10Point3
 
 struct C31F10ParticleInfo
 {
-    C31F10Point3 m_kValue;
+    NiColor_View4 m_kValue;
     float m_fXValue;
     float m_fYValue;
     float m_fZValue;
@@ -268,7 +269,7 @@ void C31F10ParticleInfo::LoadParticleInfo(C31F10Stream& kStream)
     m_kValue.LoadBinary(kStream);
     if (kStream.GetFileVersion() < 0x0a030005)
     {
-        C31F10Point3 kRotationAxis;
+        NiColor_View4 kRotationAxis;
         kRotationAxis.LoadBinary(kStream);
     }
     C31F10LoadBinary(kStream, m_fXValue);

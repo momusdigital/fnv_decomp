@@ -9,13 +9,13 @@ struct DFB610Ostream
     __declspec(nothrow) DFB610Ostream& operator<<(const char* str);
 };
 
-struct DFB610ErrStream : DFB610Ostream
+struct hkErrStream_View21 : DFB610Ostream // src: XBOX_RETAIL_PDB 0x82984d30 (old: DFB610ErrStream)
 {
     int unk00;
     int unk04;
     int unk08;
 
-    DFB610ErrStream(void* buf, int bufSize);
+    hkErrStream_View21(void* buf, int bufSize);
     void release();
 };
 
@@ -32,22 +32,23 @@ extern DFB610Error* g_DFB610ErrorInstance;
 struct DFB610QsTransform;
 struct DFB610ChunkCache;
 
-struct DFB610Animation
+struct hkaAnimation_View // src: XBOX_RETAIL_PDB 0x82b00a38 (old: DFB610Animation)
 {
-    void SamplePartialPose(float time, int maxNumTransformTracks, DFB610QsTransform* transformTracksOut, int maxNumFloatTracks,
+    void samplePartialTracks(float time, int maxNumTransformTracks, DFB610QsTransform* transformTracksOut, int maxNumFloatTracks,
                            float* floatTracksOut, DFB610ChunkCache* cache) const;
 };
 
 // Reports an assertion that samplePartialPose is not implemented for this animation type, then releases the error stream.
 // @fnv 0x00dfb610
+// src: XBOX_RETAIL_PDB 0x82b00a38
 // pdb: hkaAnimation::samplePartialTracks | hkaWaveletCompressedAnimationClass.obj | retail, string-set bridge, high
 // pdb params: time, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, cache
 // pdb locals: assertBuf, ostr
-void DFB610Animation::SamplePartialPose(float time, int maxNumTransformTracks, DFB610QsTransform* transformTracksOut,
+void hkaAnimation_View::samplePartialTracks(float time, int maxNumTransformTracks, DFB610QsTransform* transformTracksOut,
                                         int maxNumFloatTracks, float* floatTracksOut, DFB610ChunkCache* cache) const
 {
     int assertBuf[128];
-    DFB610ErrStream ostr(assertBuf, sizeof(assertBuf));
+    hkErrStream_View21 ostr(assertBuf, sizeof(assertBuf));
     ostr << "samplePartialPose not implemented for this type of animation";
     if (g_DFB610ErrorInstance->message(
             3, 0x54e32123, (const char*)assertBuf,
@@ -64,7 +65,7 @@ struct HkError
     virtual int Message(int aiKind, unsigned int auiId, const char* apText, const char* apFile, int aiLine);
 };
 
-extern HkError* g_01268360;
+extern HkError* hkSingleton_s_instance_2_View; // src: XBOX_RETAIL_PDB 0x830feb14 (old: g_01268360)
 
 struct HkStringBuf
 {
@@ -76,7 +77,7 @@ struct HkStringBuf
     void Release();
 };
 
-// Builds a fixed message about getDataChunks being unimplemented, reports it via g_01268360->Message and breaks if it returns nonzero.
+// Builds a fixed message about getDataChunks being unimplemented, reports it via hkSingleton_s_instance_2_View->Message and breaks if it returns nonzero.
 // @fnv 0x00dfb670
 // pdb: hkaAnimation::getDataChunks | hkaWaveletCompressedAnimationClass.obj | retail, string-set bridge, high
 // pdb params: frame, delta, dataChunks, numDataChunks
@@ -86,7 +87,7 @@ void __stdcall ReportGetDataChunksNotImplemented(int frame, int delta, int dataC
     unsigned int auBuffer[128];
     HkStringBuf buf((char*)auBuffer, sizeof(auBuffer));
     buf.Append("getDataChunks not implemented for this type of animation");
-    if (g_01268360->Message(
+    if (hkSingleton_s_instance_2_View->Message(
             3, 0x54e32124, (char*)auBuffer,
             "d:\\Projects\\fallout\\code\\Havok\\Source\\Animation/Animation/Animation/hkaAnimation.inl", 0x25))
         __debugbreak();
@@ -131,17 +132,17 @@ template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
      }
     
 }
-struct S_00dfb720_Elem
+struct hkaAnnotationTrack_View3 // src: XBOX_RETAIL_PDB 0x82b009a0 (confidence: medium) (old: S_00dfb720_Elem)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    ~S_00dfb720_Elem() throw();
+    ~hkaAnnotationTrack_View3() throw();
 };
-struct S_00dfb720_Ref
+struct hkReferencedObject_View61 // src: XBOX_RETAIL_PDB 0x8295f080 (old: S_00dfb720_Ref)
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 template <class T> struct S_00dfb720_RefPtr
 {
@@ -149,13 +150,13 @@ template <class T> struct S_00dfb720_RefPtr
     __forceinline ~S_00dfb720_RefPtr() throw()
     {
         if (m_pRetainedObject)
-            m_pRetainedObject->FUN_00c905b0();
+            m_pRetainedObject->hkReferencedObject_removeReference();
         m_pRetainedObject = 0;
     }
 };
-struct S_00dfb720_Base
+struct hkBaseObject_View10 // src: EXE 0x0102e388 (old: S_00dfb720_Base)
 {
-    virtual ~S_00dfb720_Base() throw()
+    virtual ~hkBaseObject_View10() throw()
     {}
     int unk04;
     int unk08;
@@ -163,16 +164,17 @@ struct S_00dfb720_Base
     int unk10;
     int unk14;
 };
-struct __declspec(novtable) FUN_00dfb720 : S_00dfb720_Base
+struct __declspec(novtable) hkaAnimation_View3 : hkBaseObject_View10 // src: XBOX_RETAIL_PDB 0x82b00b60 (old: FUN_00dfb720)
 {
-    S_00dfb720_RefPtr<S_00dfb720_Ref> m_ref;
-    hkArray<S_00dfb720_Elem> m_ppData;
-    virtual ~FUN_00dfb720() throw();
+    S_00dfb720_RefPtr<hkReferencedObject_View61> m_ref;
+    hkArray<hkaAnnotationTrack_View3> m_ppData;
+    virtual ~hkaAnimation_View3() throw();
 };
-// Destructor of FUN_00dfb720; the body is empty, member destructors run implicitly.
+// Destructor of hkaAnimation_View3; the body is empty, member destructors run implicitly.
 // @fnv 0x00dfb720
+// src: XBOX_RETAIL_PDB 0x82b00b60
 // pdb: hkaAnimation::~hkaAnimation | hkaWaveletCompressedAnimationClass.obj | retail, call graph (shared callers), high
-FUN_00dfb720::~FUN_00dfb720() throw()
+hkaAnimation_View3::~hkaAnimation_View3() throw()
 {}
 
 namespace fnv_00dfb7e0 {
@@ -220,7 +222,7 @@ struct Container
     int unk58;
     int unk5c;
     int unk60;
-    void FUN_00dfb720();
+    void hkaAnimation_Destructor();
 };
 struct Record : Container
 {
@@ -229,7 +231,7 @@ struct Record : Container
     int state6c;
     Record* ClearAndNotify(unsigned int flags);
 };
-// Releases data64 through the manager callback, resets state6c and unk68, calls FUN_00dfb720, and notifies the callback when flags bit 0 is set.
+// Releases data64 through the manager callback, resets state6c and unk68, calls hkaAnimation_View3, and notifies the callback when flags bit 0 is set.
 // @fnv 0x00dfb7e0
 // pdb: hkaWaveletCompressedAnimation::`scalar deleting destructor' | hkaWaveletCompressedAnimationClass.obj | retail, vtable slot, high
 Record* Record::ClearAndNotify(unsigned int flags)
@@ -242,7 +244,7 @@ Record* Record::ClearAndNotify(unsigned int flags)
         callback->Release(data64, size & 0x3fffffff);
     data64 = 0;
     state6c = 0x80000000;
-    FUN_00dfb720();
+    hkaAnimation_Destructor();
     if (flags & 1)
     {
         manager = hkMemoryRouter_getInstance();
@@ -287,7 +289,7 @@ struct Sub
     virtual void V10(float afA, float afB, int aiC, int aiD);
 };
 
-struct FUN_00dfb6f0_cls
+struct hkaAnimation_View2 // src: XBOX_DEBUG_PDB 0x8370bd98 (old: FUN_00dfb6f0_cls)
 {
     int unk00;
     int unk04;
@@ -302,7 +304,7 @@ struct FUN_00dfb6f0_cls
 
 // Forwards the four arguments to the virtual V10 method of m_pSub.
 // @fnv 0x00dfb6f0
-void FUN_00dfb6f0_cls::ForwardToSub(float afA, float afB, int aiC, int aiD)
+void hkaAnimation_View2::ForwardToSub(float afA, float afB, int aiC, int aiD)
 {
     m_pSub->V10(afA, afB, aiC, aiD);
 }
@@ -319,15 +321,16 @@ struct Owner
 {
     unsigned int unk00;
     unsigned short size4, unk06;
-    void FUN_00dfb720();
-    Owner* FUN_00dfb7b0(unsigned int flags);
+    void hkaAnimation_Destructor();
+    Owner* hkaAnimation_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00dfb720, and if flags has bit 0 set, releases this object via the BSAudio allocator using size4 bytes, then returns this.
+// Calls hkaAnimation_View3, and if flags has bit 0 set, releases this object via the BSAudio allocator using size4 bytes, then returns this.
 // @fnv 0x00dfb7b0
+// src: XBOX_RETAIL_PDB 0x82b00c08
 // pdb: hkaAnimation::`scalar deleting destructor' | hkaWaveletCompressedAnimationClass.obj | retail, vtable slot, high
-Owner* Owner::FUN_00dfb7b0(unsigned int flags)
+Owner* Owner::hkaAnimation_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00dfb720();
+    hkaAnimation_Destructor();
     if (flags & 1u)
     {
         BSAudio* audio = hkMemoryRouter_getInstance();

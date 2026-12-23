@@ -16,7 +16,7 @@ struct Entry {
     unsigned short value;
 };
 Entry* __stdcall LowerBoundEntry(Entry* first, Entry* last, unsigned short key);
-struct FUN_00d11960_cls {
+struct hkp3AxisSweep_hkpBpAxis_View { // src: XBOX_RETAIL_PDB 0x829f2410 (old: FUN_00d11960_cls)
     int* m_pEntryData;
     int m_iArrayLength;
     void hkp3AxisSweep_hkpBpAxis_remove(int minPosition, int maxPosition);
@@ -59,7 +59,7 @@ struct D1A0E0EntryArray {
 struct S_00d1a180_Allocator {
     int unk0;
 };
-struct S_00d1a180_ArrayUtil {
+struct hkArrayUtil_View { // src: XBOX_RETAIL_PDB 0x8295f480 (old: S_00d1a180_ArrayUtil)
     static int __cdecl hkArrayUtil__reserve(S_00d1a180_Allocator& alloc, void* arr, int numElem, int elemSize);
 };
 extern int DAT_011b37b4[2];
@@ -84,7 +84,7 @@ struct S_00d1a180_Axis {
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            S_00d1a180_ArrayUtil::hkArrayUtil__reserve(a, this, newSize, sizeof(S_00d1a180_EndPoint));
+            hkArrayUtil_View::hkArrayUtil__reserve(a, this, newSize, sizeof(S_00d1a180_EndPoint));
         }
     }
 
@@ -211,7 +211,7 @@ struct FUN_00d119c0_owner {
     int unk9C;
     SweepEntry* unkA0; // entry array base pointer at this+0xA0
 
-    void getAabb_00d119c0(UnkHandle* handle);
+    void hkp3AxisSweep_getAabb(UnkHandle* handle);
 };
 struct PairEntry {
     int m_pHeadNode;
@@ -248,13 +248,13 @@ struct FnvPair8 {
     unsigned int second;
 };
 void __fastcall hkp3AxisSweep_beginOverlapCheckMarker(void* markers, FnvNode* p, unsigned short nodeIndexA, FnvNode* b, FnvArr* newPairsOut);
-struct FUN_00d11da0_cls;
+struct hkp3AxisSweep_hkpBpAxis_View2;
 struct FUN_00d11da0_entry {
     unsigned short key;
     unsigned short value;
 };
-void __cdecl hkArrayUtil__reserve(void* mem, FUN_00d11da0_cls* array, unsigned int numElem, int sizeElem);
-struct FUN_00d11da0_cls {
+void __cdecl hkArrayUtil__reserve(void* mem, hkp3AxisSweep_hkpBpAxis_View2* array, unsigned int numElem, int sizeElem);
+struct hkp3AxisSweep_hkpBpAxis_View2 { // src: XBOX_RETAIL_PDB 0x829f29f0 (old: FUN_00d11da0_cls)
     FUN_00d11da0_entry* m_data;
     int m_uiItemCount;
     unsigned int m_capFlags;
@@ -286,7 +286,7 @@ struct SpawnedObject {
 };
 SpawnedObject* hk3AxisSweep16CreateBroadPhase(int worldMin, int worldMax, int numMarkers);
 int __cdecl getMinComponent(const float* v, float* out);
-extern int DAT_011b37a4[];
+extern int hkp3AxisSweep_hkpBpNode_s_memberOffsets[]; // src: XBOX_RETAIL_PDB 0x83037e04 (old: DAT_011b37a4)
 struct hkp3AxisSweep;
 struct Endpoint {
     unsigned short value;
@@ -303,14 +303,14 @@ struct BpEndPoint {
 };
 struct FUN_00d19ef0_cls {
     BpEndPoint* m_pItems;
-    void ProcessEntries_00d19ef0(char* out, int n, BpEndPoint* src, int k);
+    void hkp3AxisSweep_hkpBpAxis_mergeRest(char* out, int n, BpEndPoint* src, int k);
 };
 void __cdecl hkAlgorithm_quickSortRecursive_class_hkp3AxisSweep_hkpBpEndPoint_class_hkAlgorithm_less_class_hkp3AxisSweep_hkpBpEndPoint(unsigned int* base, int lo, int hi, int unkArg);
 void __cdecl QuickSortByLowWord(unsigned int* base, int lo, int hi, int unkArg);
 static int staticIsBitSet(void* self, int index, unsigned int* bits);
 int IsBitmapBitSet(void* table, int index, unsigned int* bits);
-extern int DAT_011b37a4[];
-class FUN_00d11120_cls {
+extern int hkp3AxisSweep_hkpBpNode_s_memberOffsets[]; // src: XBOX_RETAIL_PDB 0x83037e04 (old: DAT_011b37a4)
+class hkp3AxisSweep_hkpBpAxis { // src: XBOX_RETAIL_PDB 0x829f19b8 (old: FUN_00d11120_cls)
 public:
     Endpoint* m_endpoints;
     void hkp3AxisSweep_hkpBpAxis_mergeBatch(char* nodes, int indexOfNewEps, int newNum,
@@ -337,7 +337,7 @@ static __forceinline void S_d11790_Fix(S_d11790_Node* nodes, S_d11790_Edge* edge
 
     *currentField = i;
 }
-struct S_d11790_Sweep {
+struct hkp3AxisSweep_View8 { // src: XBOX_RETAIL_PDB 0x829f2198 (old: S_d11790_Sweep)
     int unk00;
     int unk04;
     int unk08;
@@ -415,7 +415,7 @@ __forceinline void addArray(hkStatisticsCollector* collector, const char* name, 
         collector->AddMemoryChunk(3, name, arr.m_data, arr.m_iElementCount * sizeof(T), allocated);
     }
 }
-struct S_00d119e0 {
+struct hkp3AxisSweep_View7 { // src: XBOX_RETAIL_PDB 0x829f2508 (old: S_00d119e0)
     int unk00; int unk04; int unk08; int unk0C;
     int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C;
@@ -545,7 +545,7 @@ struct BroadPhasePairArray : hkArray<S_00d138a0_Pair> {
         return _expandOne(*reinterpret_cast<Allocator*>((&hkMemoryRouter::getInstance())->m_heap));
     }
 };
-struct C_00d13620 {
+struct hkp3AxisSweep_View2 { // src: XBOX_RETAIL_PDB 0x829f5010 (old: C_00d13620)
     int unk00;
     int unk04;
     int unk08;
@@ -810,7 +810,7 @@ struct S00d11470_Owner {
     bool __thiscall areAabbsOverlapping(int* first, int* second);
 };
 void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
-struct FUN_00d11e80_cls {
+struct hkp3AxisSweep_hkpBpAxis_View3 { // src: XBOX_RETAIL_PDB 0x829f2be8 (old: FUN_00d11e80_cls)
     S_00d1a180_EndPoint* m_data;
     int m_iElementCount;
     int m_iCapacityState;
@@ -1126,9 +1126,9 @@ struct S_00d1a2d0_Base {
         ((S_00d1a2d0_Allocator*)(&hkMemoryRouter::getInstance())->m_heap)->ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
-struct FUN_00d1a2d0 : S_00d1a2d0_Base {
-    FUN_00d1a2d0();
-    virtual ~FUN_00d1a2d0();
+struct hkp3AxisSweep_View4 : S_00d1a2d0_Base { // src: XBOX_RETAIL_PDB 0x829fb448 (old: FUN_00d1a2d0)
+    hkp3AxisSweep_View4();
+    virtual ~hkp3AxisSweep_View4();
 };
 #include <xmmintrin.h>
 extern "C" void _ReadWriteBarrier();

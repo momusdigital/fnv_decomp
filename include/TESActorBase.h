@@ -70,8 +70,8 @@ public:
     void NotifyFormIDChanged(int aiChangeFlags);
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    int GetHealth_005f0b00();
-    void SetHealth_005f0b30(int value);
+    int TESActorBase_GetHealth();
+    void TESActorBase_SetHealth(int value);
     bool DoesSwim();
     bool FightsInWater();
     bool DoesWalk();
@@ -79,10 +79,10 @@ public:
     bool IsImmobile();
     float GetDesirability(TESForm* apForm);
     void RemoveChange(int flags);
-    unsigned short GetSaveSize_005f16f0(unsigned int aiFlags);
-    void SaveGame_005f18c0(unsigned int aiFlags);
-    void LoadGame_005f1b30(unsigned int flags, unsigned int aiCurrentFlags);
-    void SaveGame_005f1f30(unsigned int apSaveGameBuffer);
+    unsigned short TESActorBase_GetSaveSize(unsigned int aiFlags);
+    void TESActorBase_SaveGame(unsigned int aiFlags);
+    void TESActorBase_LoadGame(unsigned int flags, unsigned int aiCurrentFlags);
+    void TESActorBase_SaveGame_2(unsigned int apSaveGameBuffer);
     void Reset3DForLoadedActors(bool acResetFlags);
     void* BGSProjectile_GetExplosion();
 

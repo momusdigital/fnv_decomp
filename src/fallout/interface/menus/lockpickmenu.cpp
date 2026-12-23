@@ -43,14 +43,15 @@ int LockPickMenu_GetClassStatic()
     return 1014;
 }
 
-void __fastcall FUN_0078e0f0(void*);
+void __fastcall LockPickMenu_Destructor(void*);
 void __cdecl _Deallocate(void*);
-// Calls FUN_0078e0f0 on this, frees this with _Deallocate when flags has bit 1 set, and returns this.
+// Calls LockPickMenu_Destructor on this, frees this with _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x0078dad0
+// src: XBOX_RETAIL_PDB 0x82558360
 // pdb: LockPickMenu::`scalar deleting destructor' | LockPickMenu.obj | retail, vtable slot, high
-void* LockPickMenu::FUN_0078dad0(unsigned int flags)
+void* LockPickMenu::LockPickMenu_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0078e0f0(this);
+    LockPickMenu_Destructor(this);
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -84,10 +85,10 @@ void* __cdecl InterfaceManager_GetSingleton();
 
 // If aiID equals 0xD, gets the next object from FUN_004b7210 and calls Set(0xFA9, 255.0f, true) on it as a Tile.
 // @fnv 0x007902f0
-// src: XBOX_PDB 0x007902f0
+// src: XBOX_RETAIL_PDB 0x82557a80 (was XBOX_PDB)
 // pdb: LockPickMenu::DoLeave | LockPickMenu.obj | debug, vtable slot, medium
 // pdb params: aiID, apTarget
-void LockPickMenu::DoLeave_007902f0(int aiID, Tile* apTarget)
+void LockPickMenu::LockPickMenu_DoLeave(int aiID, Tile* apTarget)
 {
     if (aiID == 0xD)
     {
@@ -97,13 +98,13 @@ void LockPickMenu::DoLeave_007902f0(int aiID, Tile* apTarget)
 
 struct ObjectRef
 {
-    NiAVObject* FUN_0043b4a0();
+    NiAVObject* NiNode_GetAt();
 };
 struct Manager
 {
     ObjectRef* Modelloader_GetReferencedThis(int);
 };
-extern Manager DAT_011da24c;
+extern Manager LockPickMenu_spLockModel_View; // src: XBOX_RETAIL_PDB 0x83072d40 (old: DAT_011da24c)
 // Rotates the lock object by an angle derived from amount and tile->FUN_00a011b0(0xfb1), then applies the rotation and position and updates it.
 // @fnv 0x00790df0
 // src: XBOX_RETAIL_PDB 0x00790df0
@@ -115,13 +116,13 @@ void LockPickMenu::RotateLockpickModel(float afNewArrowX)
     NiAVObject* object;
     {
         NiMatrix3 matrix;
-        object = DAT_011da24c.Modelloader_GetReferencedThis(1)->FUN_0043b4a0();
+        object = LockPickMenu_spLockModel_View.Modelloader_GetReferencedThis(1)->NiNode_GetAt();
         NiUpdateData kUpdateData(0.0f, false, false);
-        NiPoint3 offset = position.GetNegatedVector().FUN_00439e90(NiPoint3(0.0f, 0.0f, 0.6f));
+        NiPoint3 offset = position.GetNegatedVector().NiPoint3_OperatorAdd(NiPoint3(0.0f, 0.0f, 0.6f));
         matrix.MakeYRotation((float)((afNewArrowX / m_64->FUN_00a011b0(0xfb1) * -180.0 + 90.0) * 0.01745329238474369));
-        object->NiAVObject_SetTranslate(position.FUN_00439e90(offset).SubtractIntoVector(matrix.operator*(offset)));
+        object->NiAVObject_SetTranslate(position.NiPoint3_OperatorAdd(offset).SubtractIntoVector(matrix.operator*(offset)));
         matrix = matrix.operator*(rotation);
-        object->SetRotate_0043fa80(matrix);
+        object->NiAVObject_SetRotate(matrix);
         object->Update(kUpdateData);
     }
 }
@@ -134,7 +135,7 @@ struct NiNodePointer
     NiNode* GetObject();
 };
 
-extern NiNodePointer g_011da24c;
+extern NiNodePointer LockPickMenu_spLockModel; // src: XBOX_RETAIL_PDB 0x83072d40 (old: g_011da24c)
 
 struct Sequence
 {
@@ -159,11 +160,11 @@ void LockPickMenu::RotateLock(float afAngleOffset)
     {
         reinterpret_cast<Sequence*>(m_a0)->SetTime((float)(reinterpret_cast<Sequence*>(m_a0)->GetStartTime(0) +
                                      (reinterpret_cast<Sequence*>(m_a0)->GetEndTime() - reinterpret_cast<Sequence*>(m_a0)->GetCurrentTime()) * fSequenceTimeRatio));
-        g_011da24c.GetObject()->GetAt(0)->Update(kData);
+        LockPickMenu_spLockModel.GetObject()->GetAt(0)->Update(kData);
     }
 }
 
-extern char DAT_011da224;
+extern char LockPickMenu_sp3DCamera; // src: XBOX_RETAIL_PDB 0x83072d1c (old: DAT_011da224)
 extern float DAT_01030ff4;
 
 struct SingletonGetter
@@ -179,7 +180,7 @@ struct ProcBase
 struct ObjB
 {
     void* FUN_008d80e0();
-    void* FUN_006629f0();
+    void* BSFaceGenNiNode_GetAnimationData();
 };
 
 struct ObjC
@@ -206,10 +207,10 @@ struct Guard : SingletonGetter
 void* __stdcall NiXenonRenderer_GetRenderer(int, int);
 void* __cdecl Main_GetWorldSceneGraph();
 void* __cdecl InterfaceManager_GetSingleton();
-int __cdecl FUN_00450b80(int);
+int __cdecl BSShaderManager_GetShadowSceneNode(int);
 void __cdecl UpdateCameraFrustum(void*, float);
 void __cdecl BSShaderUtil_AccumulateScene(void*, int, void*);
-void __cdecl FUN_00b6c0d0(void*, void*, int);
+void __cdecl BSShaderUtil_RenderScene(void*, void*, int);
 
 // @fnv 0x0078e7c0
 // src: XBOX_RETAIL_PDB 0x0078e7c0 (was COMMUNITY)
@@ -223,7 +224,7 @@ void __cdecl LockPickMenu_Draw3DElements()
     void* v1c3;
     void* v24;
 
-    if (reinterpret_cast<SingletonGetter*>(&DAT_011da24c)->Modelloader_GetReferencedThis() == 0)
+    if (reinterpret_cast<SingletonGetter*>(&LockPickMenu_spLockModel_View)->Modelloader_GetReferencedThis() == 0)
     {
         return;
     }
@@ -231,7 +232,7 @@ void __cdecl LockPickMenu_Draw3DElements()
     v6 = Main_GetWorldSceneGraph();
     v1c3 = reinterpret_cast<ObjB*>(v6)->FUN_008d80e0();
     reinterpret_cast<ObjC*>(v1c3)->BSCullingProcess_PushCullMode(1);
-    v18 = reinterpret_cast<SingletonGetter*>(&DAT_011da224)->Modelloader_GetReferencedThis();
+    v18 = reinterpret_cast<SingletonGetter*>(&LockPickMenu_sp3DCamera)->Modelloader_GetReferencedThis();
     UpdateCameraFrustum(v18, DAT_01030ff4);
     Guard g(reinterpret_cast<ObjD*>(InterfaceManager_GetSingleton())->RaceSexMenu_GetProjectorFile());
     reinterpret_cast<ObjC*>(v1c3)->BSCullingProcess_SetAccumulator(g.Modelloader_GetReferencedThis());
@@ -241,11 +242,11 @@ void __cdecl LockPickMenu_Draw3DElements()
     }
     else
     {
-        v24 = reinterpret_cast<ObjB*>(v6)->FUN_006629f0();
+        v24 = reinterpret_cast<ObjB*>(v6)->BSFaceGenNiNode_GetAnimationData();
     }
     v14 = v24;
-    BSShaderUtil_AccumulateScene(v14, FUN_00450b80(1), v1c3);
-    FUN_00b6c0d0(v14, g.Modelloader_GetReferencedThis(), 0);
+    BSShaderUtil_AccumulateScene(v14, BSShaderManager_GetShadowSceneNode(1), v1c3);
+    BSShaderUtil_RenderScene(v14, g.Modelloader_GetReferencedThis(), 0);
     reinterpret_cast<ObjC*>(v1c3)->BSCullingProcess_SetAccumulator(0);
     g.FUN_0066b0d0(0);
     reinterpret_cast<ObjC*>(v1c3)->BSCullingProcess_PopCullMode();
@@ -253,13 +254,13 @@ void __cdecl LockPickMenu_Draw3DElements()
 
 namespace fnv_0078e900 {
 // Stand-in types are named after the game function whose constructor they wrap.
-struct FUN_00414430
+struct NiColorA_View2 // src: XBOX_DEBUG_PDB 0x824bfc88 (old: FUN_00414430)
 {  // 4-float rectangle (viewport)
     float unk00;
     float unk04;
     float unk08;
     float unk0c;
-    FUN_00414430(float, float, float, float);
+    NiColorA_View2(float, float, float, float);
 };
 struct FUN_00a71b70
 {  // frustum: four edges, near, far, orthographic flag
@@ -272,12 +273,12 @@ struct FUN_00a71b70
     bool unk18;
     FUN_00a71b70(int);
 };
-struct FUN_0043d410
+struct NiUpdateData_View8 // src: XBOX_DEBUG_PDB 0x824fe278 (old: FUN_0043d410)
 {  // small 12-byte value object
     float unk00;
     int unk04;
     int unk08;
-    FUN_0043d410(float, int, int);
+    NiUpdateData_View8(float, int, int);
 };
 struct Renderer
 {
@@ -293,7 +294,7 @@ struct Renderer
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -309,7 +310,7 @@ struct Renderer
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -319,7 +320,7 @@ struct Renderer
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -340,9 +341,9 @@ struct Renderer
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void NiBlendAccumTransformInterpolator_GetValue();
     virtual void vf60();
-    virtual void vf61();
+    virtual void NiBSplineInterpolator_GetAllocatedSize();
     virtual void vf62();
     virtual void vf63();
     virtual float vf64();  // vtable slot 0x100: returns the far-plane distance
@@ -352,7 +353,7 @@ struct FUN_00aa13e0
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
 };
-struct FUN_00a712f0 : FUN_00aa13e0
+struct NiCamera_View : FUN_00aa13e0 // src: XBOX_DEBUG_PDB 0x829bfb10 (old: FUN_00a712f0)
 {  // camera object, size 0x114
     int unk00;
     int unk04;
@@ -423,20 +424,20 @@ struct FUN_00a712f0 : FUN_00aa13e0
     int unk108;
     int unk10c;
     int unk110;
-    FUN_00a712f0();
-    void FUN_00712e60(FUN_00414430*);
+    NiCamera_View();
+    void NiCamera_SetViewPort(NiColorA_View2*);
     void NiCamera_SetMaxFarNearRatio(float);
-    void FUN_00a6faf0(FUN_00a71b70*);
+    void NiCamera_SetViewFrustum(FUN_00a71b70*);
     void SetLookAt(const NiPoint3&, const NiPoint3&);
     void NiCamera_SetMinNearPlaneDist(float);
-    void NiAVObject_Update(FUN_0043d410*);
+    void NiAVObject_Update(NiUpdateData_View8*);
 };
 Renderer* Main_GetWorldSceneGraph();
 int Renderer_GetScreenHeight();
 int Renderer_GetScreenWidth();
-float __cdecl tan_0057dd70(float);
-extern Setting DAT_01203144;
-extern Setting DAT_01203150;
+float __cdecl crt_tan(float);
+extern Setting BSSceneGraph_fNearDistance; // src: XBOX_RETAIL_PDB 0x83034528 (old: DAT_01203144)
+extern Setting BSSceneGraph_fDefaultFOV; // src: XBOX_RETAIL_PDB 0x83034534 (old: DAT_01203150)
 extern bool DAT_011f9426;
 extern int DAT_011f9434;
 extern float DAT_01016264;
@@ -457,27 +458,27 @@ void* LockPickMenu::Create3DCamera()
 {
     using namespace fnv_0078e900;
     float g;
-    FUN_00a712f0* b = new FUN_00a712f0;
-    FUN_00414430 f(0.0f, 1.0f, 1.0f, 0.0f);
+    NiCamera_View* b = new NiCamera_View;
+    NiColorA_View2 f(0.0f, 1.0f, 1.0f, 0.0f);
     float d;
-    b->FUN_00712e60(&f);
+    b->NiCamera_SetViewPort(&f);
     FUN_00a71b70 c(0);
     float e;
     c.unk14 = fnv_0078e900::Main_GetWorldSceneGraph()->vf64();
-    c.unk10 = *DAT_01203144.Setting_Float_00403e20();
+    c.unk10 = *BSSceneGraph_fNearDistance.Setting_Float_2();
     b->NiCamera_SetMaxFarNearRatio(c.unk14 / c.unk10);
     g = (double)(DAT_011f9426 ? DAT_011f9434 : Renderer_GetScreenHeight()) / Renderer_GetScreenWidth();
     d = DAT_01016264;
-    e = *DAT_01203150.Setting_Float_00403e20() * DAT_01023128 * DAT_01070c80;
-    c.unk00 = -tan_0057dd70(e) * d;
-    c.unk04 = tan_0057dd70(e) * d;
-    c.unk0c = -tan_0057dd70(e) * g * d;
-    c.unk08 = tan_0057dd70(e) * g * d;
+    e = *BSSceneGraph_fDefaultFOV.Setting_Float_2() * DAT_01023128 * DAT_01070c80;
+    c.unk00 = -crt_tan(e) * d;
+    c.unk04 = crt_tan(e) * d;
+    c.unk0c = -crt_tan(e) * g * d;
+    c.unk08 = crt_tan(e) * g * d;
     c.unk18 = false;
-    b->FUN_00a6faf0(&c);
+    b->NiCamera_SetViewFrustum(&c);
     b->SetLookAt(NiPoint3(0.0f, 0.0f, 1.0f), NiPoint3(0.0f, 0.0f, 1.0f));
     b->NiCamera_SetMinNearPlaneDist(1.0f);
-    FUN_0043d410 a(0.0f, 0, 0);
+    NiUpdateData_View8 a(0.0f, 0, 0);
     b->NiAVObject_Update(&a);
     return b;
 }
@@ -519,27 +520,27 @@ struct PlayerStandIn
     char pad00[0xa4];
     ActorValueOwner kAVOwner;
 };
-extern PlayerStandIn* g_player_011dea3c;
+extern PlayerStandIn* crt_pPlayer_View; // src: XBOX_RETAIL_PDB 0x83077e10 (old: g_player_011dea3c)
 
 struct RNG
 {
-    unsigned int FUN_00aa5230(unsigned int auiMax);
+    unsigned int BSRandom_UnsignedInt_2(unsigned int auiMax);
 };
 RNG* __cdecl FUN_00476c00();
-void __cdecl FUN_005e58f0(int aiEntryPoint, PlayerStandIn* apActor, float* apValue);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int aiEntryPoint, PlayerStandIn* apActor, float* apValue);
 int __cdecl GamePlayFormulas_GetForceLockChance(int aiSkill, int aiLockLevel);
 struct StringSetting
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
-extern StringSetting g_setting_011d3e98;
+extern StringSetting sLockBroken; // src: XBOX_RETAIL_PDB 0x8301c5b4 (old: g_setting_011d3e98)
 void __cdecl DispatchMessageToSink(const char* apText, int a2, const char* apIcon, const char* apSound, float afTime,
                                    int a6);
 void __cdecl LockPickMenu_Close();
 float __cdecl BSMIN(float afA, float afB);
-float __cdecl BSMAX_00404010(float afA, float afB);
+float __cdecl BSMAX_2(float afA, float afB);
 
-extern int g_aiLockLevels_011da28c[6];
+extern int LockPickMenu_ciMinSkillRequiredA_View[6]; // src: XBOX_RETAIL_PDB 0x83072d78 (confidence: medium) (old: g_aiLockLevels_011da28c)
 extern int g_iPickAngle_011da208;
 extern int g_iDriverAngle_011da20c;
 
@@ -567,9 +568,9 @@ void LockPickMenu::HandleLockPickAction(int aiID, int apTarget)
         break;
     case 9: {
         float fPerk = 0.0f;
-        FUN_005e58f0(0x20, g_player_011dea3c, &fPerk);
-        if (FUN_00476c00()->FUN_00aa5230(100) <
-            (unsigned int)GamePlayFormulas_GetForceLockChance(g_player_011dea3c->kAVOwner.GetActorValueAsInteger(0x24), g_aiLockLevels_011da28c[m_70]))
+        BGSEntryPoint_HandleEntryPoint(0x20, crt_pPlayer_View, &fPerk);
+        if (FUN_00476c00()->BSRandom_UnsignedInt_2(100) <
+            (unsigned int)GamePlayFormulas_GetForceLockChance(crt_pPlayer_View->kAVOwner.GetActorValueAsInteger(0x24), LockPickMenu_ciMinSkillRequiredA_View[m_70]))
         {
             m_98 = 1;
             m_90 = 90.0f;
@@ -577,30 +578,30 @@ void LockPickMenu::HandleLockPickAction(int aiID, int apTarget)
         }
         else if (!m_6c && fPerk == 0.0)
         {
-            m_58->Tile_Set_00a01350(0xfc4, s_szLockBroken, true);
-            m_58->FUN_00700320(0xfa3, 1);
+            m_58->Tile_Set_4(0xfc4, s_szLockBroken, true);
+            m_58->Tile_Set_2(0xfa3, 1);
             m_28 = 6;
         }
         else
         {
             reinterpret_cast<LockRef*>(m_6c)->TESObjectREFR_GetLock()->iBreakCount++;
             reinterpret_cast<LockRef*>(m_6c)->TESObjectREFR_AddLockChange();
-            DispatchMessageToSink(g_setting_011d3e98.FUN_00403df0(), 0, s_szForceFailIcon, s_szForceFailSound, 2.0f, 0);
+            DispatchMessageToSink(sLockBroken.Setting_String_2(), 0, s_szForceFailIcon, s_szForceFailSound, 2.0f, 0);
             LockPickMenu_Close();
         }
         break;
     }
     case 3:
     case 5: {
-        int m_eRange = g_aiLockLevels_011da28c[m_70 + 1] - g_aiLockLevels_011da28c[m_70];
+        int m_eRange = LockPickMenu_ciMinSkillRequiredA_View[m_70 + 1] - LockPickMenu_ciMinSkillRequiredA_View[m_70];
         float fT =
-            BSMAX_00404010(BSMIN((float)(m_74 - g_aiLockLevels_011da28c[m_70]) / (m_eRange * 2.0f), 1.0f), 0.0f);
+            BSMAX_2(BSMIN((float)(m_74 - LockPickMenu_ciMinSkillRequiredA_View[m_70]) / (m_eRange * 2.0f), 1.0f), 0.0f);
         int iDelta = (aiID != 5 ? 1 : -1) * iStep;
         StrMem kStr;
         g_iPickAngle_011da208 += iDelta;
         m_88 += iDelta / 2;
         BSStringT_char_SPrintF(&kStr, s_szIntFormat, g_iPickAngle_011da208);
-        unk3c->Tile_Set_00a01350(0xfc4, kStr.Modelloader_GetReferencedThis(), true);
+        unk3c->Tile_Set_4(0xfc4, kStr.Modelloader_GetReferencedThis(), true);
         g_apLockNodes0_011a0328[m_70]->ProcessAndReturnValue_0045ce80(*g_apLockNodes0_011a0328[m_70]->Setting_Int() +
                                                      (int)(iDelta * (1.0f - fT)));
         g_apLockNodes1_011a033c[m_70]->ProcessAndReturnValue_0045ce80(*g_apLockNodes1_011a033c[m_70]->Setting_Int() +
@@ -615,15 +616,15 @@ void LockPickMenu::HandleLockPickAction(int aiID, int apTarget)
     }
     case 6:
     case 8: {
-        int iRange7 = g_aiLockLevels_011da28c[m_70 + 1] - g_aiLockLevels_011da28c[m_70];
+        int iRange7 = LockPickMenu_ciMinSkillRequiredA_View[m_70 + 1] - LockPickMenu_ciMinSkillRequiredA_View[m_70];
         float fT2_2 =
-            BSMAX_00404010(BSMIN((float)(m_74 - g_aiLockLevels_011da28c[m_70]) / (iRange7 * 2.0f), 1.0f), 0.0f);
+            BSMAX_2(BSMIN((float)(m_74 - LockPickMenu_ciMinSkillRequiredA_View[m_70]) / (iRange7 * 2.0f), 1.0f), 0.0f);
         int iDeltaX = (aiID != 8 ? 1 : -1) * iStep;
         StrMem kStrTmp;
         g_iDriverAngle_011da20c += iDeltaX;
         m_88 += iDeltaX;
         BSStringT_char_SPrintF(&kStrTmp, s_szIntFormat, g_iDriverAngle_011da20c);
-        unk48->Tile_Set_00a01350(0xfc4, kStrTmp.Modelloader_GetReferencedThis(), true);
+        unk48->Tile_Set_4(0xfc4, kStrTmp.Modelloader_GetReferencedThis(), true);
         g_apLockNodes2_011a0350[m_70]->ProcessAndReturnValue_0045ce80(*g_apLockNodes2_011a0350[m_70]->Setting_Int() +
                                                      (int)(iDeltaX * (1.0f - fT2_2)));
         g_apLockNodes3_011a0364[m_70]->ProcessAndReturnValue_0045ce80(*g_apLockNodes3_011a0364[m_70]->Setting_Int() +
@@ -650,10 +651,10 @@ extern double DAT_01034208;
 extern double DAT_01066808;
 extern double DAT_01015a38;
 extern char DAT_0107462c;
-extern void* DAT_011da1fc;
-extern float DAT_011da2c0;
+extern void* LockPickMenu_iUT_X; // src: XBOX_RETAIL_PDB 0x83072cf8 (old: DAT_011da1fc)
+extern float fprevDelta; // src: XBOX_RETAIL_PDB 0x83072d90 (confidence: medium) (old: DAT_011da2c0)
 
-extern OSGlobals* DAT_011dea0c;
+extern OSGlobals* appMain; // src: XBOX_RETAIL_PDB 0x83077ddc (old: DAT_011dea0c)
 
 struct FooA
 {
@@ -666,16 +667,16 @@ struct DummyA
 
 bool __cdecl InterfaceManager_Has360Controller();
 double __cdecl NiAbs_00408820(float x);
-float __cdecl NiPow_006494b0(float fBase, float fExponent);
-double __cdecl FUN_00715d40();
+float __cdecl NiPow_2(float fBase, float fExponent);
+double __cdecl InterfaceManager_GetScreenWidth();
 double __cdecl InterfaceManager_GetRealScreenWidth();
-float __cdecl BSMAX_00404010(float a0, float a1);
+float __cdecl BSMAX_2(float a0, float a1);
 float __cdecl BSMIN(float a0, float a1);
 void* __stdcall FUN_00476c00(int n);
 
 struct Checker
 {
-    int __thiscall FUN_00aa5230();
+    int __thiscall BSRandom_UnsignedInt_2();
 };
 
 struct TileList
@@ -696,36 +697,36 @@ void __thiscall LockPickMenu::RotateLockpick()
     denom = DAT_0102978c;
     if (InterfaceManager_Has360Controller())
     {
-        cnt4 = ((FooA*)DAT_011dea0c->Main_GetControls())->GetAxisState(0, 7);
+        cnt4 = ((FooA*)appMain->Main_GetControls())->GetAxisState(0, 7);
         if (NiAbs_00408820((float)cnt4) <= DAT_010718f0)
         {
             cnt4 = 0;
         }
-        RunSeventhVirtualOperation = (float)(NiPow_006494b0((float)cnt4 / denom, DAT_01017718) * DAT_01072310);
+        RunSeventhVirtualOperation = (float)(NiPow_2((float)cnt4 / denom, DAT_01017718) * DAT_01072310);
     }
     else
     {
-        RunSeventhVirtualOperation = (float)((double)((DummyA*)DAT_011dea0c->Main_GetControls())->Controls_GetMouseAxis(1) *
-                                             (FUN_00715d40() / InterfaceManager_GetRealScreenWidth()));
+        RunSeventhVirtualOperation = (float)((double)((DummyA*)appMain->Main_GetControls())->Controls_GetMouseAxis(1) *
+                                             (InterfaceManager_GetScreenWidth() / InterfaceManager_GetRealScreenWidth()));
     }
-    float kVal = m_68->FUN_00a011b0((int)DAT_011da1fc) + RunSeventhVirtualOperation;
-    int remA8 = (int)m_68->FUN_00a011b0((int)DAT_011da1fc) % 100;
+    float kVal = m_68->FUN_00a011b0((int)LockPickMenu_iUT_X) + RunSeventhVirtualOperation;
+    int remA8 = (int)m_68->FUN_00a011b0((int)LockPickMenu_iUT_X) % 100;
     int val3 = (int)kVal % 100;
-    kVal = BSMAX_00404010(kVal, 0.0f);
+    kVal = BSMAX_2(kVal, 0.0f);
     kVal = BSMIN(kVal, m_64->FUN_00a011b0(0xfb1));
 
     if (((RunSeventhVirtualOperation > DAT_01012060 && remA8 > val3) ||
          (RunSeventhVirtualOperation < DAT_01012060 && val3 > remA8)) &&
-        ((Checker*)FUN_00476c00(10))->FUN_00aa5230() == 0)
+        ((Checker*)FUN_00476c00(10))->BSRandom_UnsignedInt_2() == 0)
     {
         (BSAudio::GetSingleton()->*reinterpret_cast<SoundHandleByEditorID>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(&DAT_0107462c, 0x101).Play(false);
     }
-    else if (RunSeventhVirtualOperation != DAT_01012060 && DAT_011da2c0 == DAT_01012060)
+    else if (RunSeventhVirtualOperation != DAT_01012060 && fprevDelta == DAT_01012060)
     {
         (BSAudio::GetSingleton()->*reinterpret_cast<SoundHandleByEditorID>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(&DAT_0107462c, 0x101).Play(false);
     }
-    m_68->Tile_Set((int)DAT_011da1fc, kVal, true);
-    DAT_011da2c0 = RunSeventhVirtualOperation;
+    m_68->Tile_Set((int)LockPickMenu_iUT_X, kVal, true);
+    fprevDelta = RunSeventhVirtualOperation;
     RotateLockpickModel(kVal);
     float x9 = (float)NiAbs_00408820(kVal - m_84);
     if (x9 < (float)m_88)
@@ -772,10 +773,10 @@ struct ModelLoader
 {
     void* ModelLoader_LoadFile(const char* path, int a, bool b, bool c, bool d, bool e);
 };
-extern ModelLoader* DAT_011c3b3c;
+extern ModelLoader* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 struct SortNode
 {
-    SortNode* FUN_00a5ecb0(unsigned int a);
+    SortNode* NiNode_Constructor(unsigned int a);
 };
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int n);
 struct Glob
@@ -783,18 +784,18 @@ struct Glob
     void FUN_0066b0d0(void* p);
     void* Modelloader_GetReferencedThis();
 };
-extern void* DAT_011f36ac;
+extern void* NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 struct MatA
 {
     int m_00[9];
     void FUN_006815c0();
-    void FUN_00524ac0(float fAngle);
+    void NiMatrix3_MakeXRotation(float fAngle);
 };
 struct MatB
 {
     int m_00[9];
     void FUN_006815c0();
-    void FUN_004a0c90(float fAngle);
+    void NiMatrix3_MakeZRotation(float fAngle);
 };
 struct MatrixResult
 {
@@ -802,20 +803,20 @@ struct MatrixResult
 };
 struct Comb
 {
-    MatrixResult FUN_0043f8d0(void* a);
+    MatrixResult NiMatrix3_OperatorMultiply(void* a);
 };
 struct CtrlNode
 {
     void* NiControllerManager_GetSequenceByName(const NiFixedString& str);
-    void FUN_0048fef0(float fEaseOutTime);
-    void FUN_0047aab0(void* child, int a, int b, float c, float d, int e);
+    void NiControllerManager_DeactivateAll(float fEaseOutTime);
+    void NiControllerManager_ActivateSequence(void* child, int a, int b, float c, float d, int e);
 };
 struct ChildObj
 {
     bool NiControllerSequence_SetCycleType(int a);
 };
 extern "C" void __cdecl NiTimeController_StartAnimations(void* pkObj);
-extern "C" void* __cdecl FUN_00450b80(unsigned int a);
+extern "C" void* __cdecl BSShaderManager_GetShadowSceneNode(unsigned int a);
 struct TimeObj
 {
     float FUN_0084d030();
@@ -887,7 +888,7 @@ struct Mat9
 {
     int d[9];
 };
-extern unsigned char DAT_011a9448;
+extern unsigned char NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
 // Loads the lock interface and bobby pin NIFs, sets up their scene nodes and controllers, and attaches the resulting node to the scene.
 // @fnv 0x0078e1c0
 // src: XBOX_RETAIL_PDB 0x0078e1c0
@@ -896,40 +897,40 @@ extern unsigned char DAT_011a9448;
 void LockPickMenu::Prepare3DElements()
 {
     void* pin;
-    pin = DAT_011c3b3c->ModelLoader_LoadFile("Meshes\\Terminals\\LockInterface01.NIF", 0, true, false, false, false);
+    pin = pModelLoader->ModelLoader_LoadFile("Meshes\\Terminals\\LockInterface01.NIF", 0, true, false, false, false);
     void* idx;
-    idx = DAT_011c3b3c->ModelLoader_LoadFile("Meshes\\Terminals\\BobbyPin01.NIF", 0, true, false, false, false);
-    *(Mat9*)&rotation = *(Mat9*)&DAT_011a9448;
+    idx = pModelLoader->ModelLoader_LoadFile("Meshes\\Terminals\\BobbyPin01.NIF", 0, true, false, false, false);
+    *(Mat9*)&rotation = *(Mat9*)&NiMatrix3_IDENTITY;
     {
         position = NiPoint3(0.0f, 0.0f, -1.6f);
     }
     ((NiNode*)idx)->NiAVObject_SetTranslate(position);
-    ((NiNode*)idx)->SetRotate_0043fa80(&rotation);
-    ((Glob*)&DAT_011da24c)->FUN_0066b0d0(new NiSortAdjustNode(0u));
-    ((VObj*)((Glob*)&DAT_011da24c)->Modelloader_GetReferencedThis())->m_dc(pin, 1);
-    ((VObj*)((Glob*)&DAT_011da24c)->Modelloader_GetReferencedThis())->m_dc(idx, 1);
+    ((NiNode*)idx)->NiAVObject_SetRotate(&rotation);
+    ((Glob*)&LockPickMenu_spLockModel_View)->FUN_0066b0d0(new NiSortAdjustNode(0u));
+    ((VObj*)((Glob*)&LockPickMenu_spLockModel_View)->Modelloader_GetReferencedThis())->m_dc(pin, 1);
+    ((VObj*)((Glob*)&LockPickMenu_spLockModel_View)->Modelloader_GetReferencedThis())->m_dc(idx, 1);
     MatA ptr;
     ptr.FUN_006815c0();
     MatB z;
     z.FUN_006815c0();
-    ptr.FUN_00524ac0(1.57079637f);
-    z.FUN_004a0c90(1.57079637f);
-    ((NiNode*)((Glob*)&DAT_011da24c)->Modelloader_GetReferencedThis())->SetRotate_0043fa80(&((Comb*)&ptr)->FUN_0043f8d0(&z));
-    ((NiNode*)((Glob*)&DAT_011da24c)->Modelloader_GetReferencedThis())->NiAVObject_SetTranslate_004bc1f0(125.0f, 0.0f, 0.0f);
+    ptr.NiMatrix3_MakeXRotation(1.57079637f);
+    z.NiMatrix3_MakeZRotation(1.57079637f);
+    ((NiNode*)((Glob*)&LockPickMenu_spLockModel_View)->Modelloader_GetReferencedThis())->NiAVObject_SetRotate(&((Comb*)&ptr)->NiMatrix3_OperatorMultiply(&z));
+    ((NiNode*)((Glob*)&LockPickMenu_spLockModel_View)->Modelloader_GetReferencedThis())->NiAVObject_SetTranslate_3(125.0f, 0.0f, 0.0f);
     NiUpdateData i(0.0f, false, false);
-    ((NiNode*)((Glob*)&DAT_011da24c)->Modelloader_GetReferencedThis())->NiAVObject_Update(i);
+    ((NiNode*)((Glob*)&LockPickMenu_spLockModel_View)->Modelloader_GetReferencedThis())->NiAVObject_Update(i);
     void* s;
-    s = ((NiNode*)pin)->NiObjectNET_GetController(reinterpret_cast<NiRTTI*>(&DAT_011f36ac));
+    s = ((NiNode*)pin)->NiObjectNET_GetController(reinterpret_cast<NiRTTI*>(&NiControllerManager_ms_RTTI));
     CtrlNode* r;
     if (!!s)
     {
         r = (CtrlNode*)s;
         m_9c = (NiControllerSequence*)r->NiControllerManager_GetSequenceByName(NiFixedString("Forward"));
         m_a0 = (NiControllerSequence*)r->NiControllerManager_GetSequenceByName(NiFixedString("Backward"));
-        r->FUN_0048fef0(0.0f);
+        r->NiControllerManager_DeactivateAll(0.0f);
         if (!!m_9c)
         {
-            r->FUN_0047aab0(m_9c, 0, 1, 1.0f, 0.0f, 0);
+            r->NiControllerManager_ActivateSequence(m_9c, 0, 1, 1.0f, 0.0f, 0);
         }
         if (!!m_a0)
         {
@@ -938,17 +939,17 @@ void LockPickMenu::Prepare3DElements()
         NiTimeController_StartAnimations(pin);
     }
     void* cnt;
-    cnt = ((NiNode*)idx)->NiObjectNET_GetController(reinterpret_cast<NiRTTI*>(&DAT_011f36ac));
+    cnt = ((NiNode*)idx)->NiObjectNET_GetController(reinterpret_cast<NiRTTI*>(&NiControllerManager_ms_RTTI));
     if (!!cnt)
     {
         m_a4 = (NiControllerManager*)cnt;
         m_a8 = (NiControllerSequence*)reinterpret_cast<CtrlNode*>(m_a4)->NiControllerManager_GetSequenceByName(NiFixedString("Forward"));
         m_ac = (NiControllerSequence*)reinterpret_cast<CtrlNode*>(m_a4)->NiControllerManager_GetSequenceByName(NiFixedString("Backward"));
         m_b0 = (NiControllerSequence*)reinterpret_cast<CtrlNode*>(m_a4)->NiControllerManager_GetSequenceByName(NiFixedString("Left"));
-        reinterpret_cast<CtrlNode*>(m_a4)->FUN_0048fef0(0.0f);
+        reinterpret_cast<CtrlNode*>(m_a4)->NiControllerManager_DeactivateAll(0.0f);
         if (!!m_a8)
         {
-            reinterpret_cast<CtrlNode*>(m_a4)->FUN_0047aab0(m_a8, 0, 1, 1.0f, 0.0f, 0);
+            reinterpret_cast<CtrlNode*>(m_a4)->NiControllerManager_ActivateSequence(m_a8, 0, 1, 1.0f, 0.0f, 0);
         }
         if (!!m_b0)
         {
@@ -956,17 +957,17 @@ void LockPickMenu::Prepare3DElements()
         }
         NiTimeController_StartAnimations(idx);
     }
-    ((Glob*)&DAT_011da224)->FUN_0066b0d0(Create3DCamera());
-    ((VObj*)FUN_00450b80(1))->m_dc(((Glob*)&DAT_011da24c)->Modelloader_GetReferencedThis(), 1);
+    ((Glob*)&LockPickMenu_sp3DCamera)->FUN_0066b0d0(Create3DCamera());
+    ((VObj*)BSShaderManager_GetShadowSceneNode(1))->m_dc(((Glob*)&LockPickMenu_spLockModel_View)->Modelloader_GetReferencedThis(), 1);
     float val;
-    val = (float)(((TimeObj*)((NiNode*)((Glob*)&DAT_011da24c)->Modelloader_GetReferencedThis())->NiAVObject_GetWorldBound())->FUN_0084d030() * 3.0);
-    ((SceneNode*)FUN_00450b80(1))->FUN_00b5ca70(((Glob*)&DAT_011da24c)->Modelloader_GetReferencedThis(), val);
+    val = (float)(((TimeObj*)((NiNode*)((Glob*)&LockPickMenu_spLockModel_View)->Modelloader_GetReferencedThis())->NiAVObject_GetWorldBound())->FUN_0084d030() * 3.0);
+    ((SceneNode*)BSShaderManager_GetShadowSceneNode(1))->FUN_00b5ca70(((Glob*)&LockPickMenu_spLockModel_View)->Modelloader_GetReferencedThis(), val);
 }
 
 int __cdecl BSStringT_char_SPrintF(StrMem*, const char*, ...);
 struct PickTemplate
 {
-    Tile* FUN_00a1ddb0();
+    Tile* Menu_RenderTemplate();
 };
 struct PickWrapper
 {
@@ -974,10 +975,10 @@ struct PickWrapper
 };
 struct PickRandom
 {
-    float FUN_004dff60();
+    float BSRandom_Float0To1();
 };
 
-extern int DAT_011da28c[6];
+extern int LockPickMenu_ciMinSkillRequiredA[6]; // src: XBOX_RETAIL_PDB 0x83072d78 (confidence: medium) (old: DAT_011da28c)
 // Interpolates pick and driver angles from lock nodes, updates the two angle labels, and builds six sweet-spot tiles with fading colors.
 // @fnv 0x00791000
 // src: XBOX_RETAIL_PDB 0x00791000
@@ -986,8 +987,8 @@ extern int DAT_011da28c[6];
 void LockPickMenu::CreateSweetSpot()
 {
     float fraction;
-    int angle = DAT_011da28c[m_70 + 1] - DAT_011da28c[m_70];
-    fraction = BSMAX_00404010(BSMIN((float)(m_74 - DAT_011da28c[m_70]) / ((float)angle * 2.0f), 1.0f), 0.0f);
+    int angle = LockPickMenu_ciMinSkillRequiredA[m_70 + 1] - LockPickMenu_ciMinSkillRequiredA[m_70];
+    fraction = BSMAX_2(BSMIN((float)(m_74 - LockPickMenu_ciMinSkillRequiredA[m_70]) / ((float)angle * 2.0f), 1.0f), 0.0f);
     int range = 0;
     int start = 6;
     NiColorA end(0.0f, 1.0f, 0.0f, 1.0f);
@@ -1004,20 +1005,20 @@ void LockPickMenu::CreateSweetSpot()
               (*g_apLockNodes3_011a0364[m_70]->Setting_Int() - *g_apLockNodes2_011a0350[m_70]->Setting_Int()) *
                   fraction);
     BSStringT_char_SPrintF(&text, "%d", g_iPickAngle_011da208);
-    unk3c->Tile_Set_00a01350(0xfc4, text.Modelloader_GetReferencedThis(), true);
+    unk3c->Tile_Set_4(0xfc4, text.Modelloader_GetReferencedThis(), true);
     BSStringT_char_SPrintF(&text, "%d", g_iDriverAngle_011da20c);
-    unk48->Tile_Set_00a01350(0xfc4, text.Modelloader_GetReferencedThis(), true);
+    unk48->Tile_Set_4(0xfc4, text.Modelloader_GetReferencedThis(), true);
     m_88 = g_iDriverAngle_011da20c + g_iPickAngle_011da208 / 2;
-    m_84 = m_64->FUN_00a011b0(0xfb1) * ((PickRandom*)FUN_00476c00())->FUN_004dff60();
-    m_84 = BSMIN(BSMAX_00404010(m_84, (float)m_88), m_64->FUN_00a011b0(0xfb1) - m_88);
+    m_84 = m_64->FUN_00a011b0(0xfb1) * ((PickRandom*)FUN_00476c00())->BSRandom_Float0To1();
+    m_84 = BSMIN(BSMAX_2(m_84, (float)m_88), m_64->FUN_00a011b0(0xfb1) - m_88);
     range = (int)(m_84 - g_iPickAngle_011da208 / 2);
     for (int i = 0; i < 6; i++)
     {
-        Tile* tile = FUN_00726070(m_64, "LPM_SweetSpotTemplate", 0)->FUN_00639b40()->FUN_00a1ddb0();
-        tile->FUN_00700320(0xfaa, i + 17);
+        Tile* tile = FUN_00726070(m_64, "LPM_SweetSpotTemplate", 0)->FUN_00639b40()->Menu_RenderTemplate();
+        tile->Tile_Set_2(0xfaa, i + 17);
         tile->Tile_Set(0xfb1, (m_84 - range) * 2.0f, true);
-        tile->FUN_00700320(0xfa1, range);
-        tile->FUN_00700320(0xfad, start);
+        tile->Tile_Set_2(0xfa1, range);
+        tile->Tile_Set_2(0xfad, start);
         tile->Tile_Set(0xfb2, (float)(count.r * 255.0), true);
         tile->Tile_Set(0xfb3, (float)(count.g * 255.0), true);
         tile->Tile_Set(0xfb4, (float)(count.b * 255.0), true);
@@ -1048,30 +1049,30 @@ struct LKRef
 };
 struct LKPlayer
 {
-    int FUN_00575610(int iItem);
+    int TESObjectREFR_GetInventoryObjectCount(int iItem);
 };
 
-extern LockPickMenu* DAT_011da204;
-extern int DAT_011da1f8;
-extern int DAT_011ca268;
-extern StringSetting DAT_011d1efc;
-extern StringSetting DAT_011d345c;
-extern StringSetting DAT_011c3cb4;
-extern StringSetting DAT_011d4d2c;
-extern StringSetting DAT_011d4360;
-extern StringSetting DAT_011d25bc;
-extern StringSetting DAT_011d33fc;
+extern LockPickMenu* LockPickMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072d00 (confidence: medium) (old: DAT_011da204)
+extern int LockPickMenu_iUT_Value; // src: XBOX_RETAIL_PDB 0x83072cf4 (confidence: medium) (old: DAT_011da1f8)
+extern int pLockpick; // src: XBOX_RETAIL_PDB 0x8306a34c (old: DAT_011ca268)
+extern StringSetting sLockpickSkillTooLow; // src: XBOX_RETAIL_PDB 0x8301c548 (old: DAT_011d1efc)
+extern StringSetting sForceLock; // src: XBOX_RETAIL_PDB 0x8301c530 (old: DAT_011d345c)
+extern StringSetting g_sLanguage; // src: XBOX_RETAIL_PDB 0x82ffa880 (old: DAT_011c3cb4)
+extern StringSetting sLockpickSkillText; // src: XBOX_RETAIL_PDB 0x8301c578 (old: DAT_011d4d2c)
+extern StringSetting sPicksRemainingText; // src: XBOX_RETAIL_PDB 0x8301c590 (old: DAT_011d4360)
+extern StringSetting sLockLevelText; // src: XBOX_RETAIL_PDB 0x8301c584 (old: DAT_011d25bc)
+extern StringSetting sExit; // src: XBOX_RETAIL_PDB 0x8301a160 (old: DAT_011d33fc)
 extern StringSetting* DAT_01184a98[];
 
 LKSelection* Tile_GetMenuByClass(int m_uiSoundID);
-int FUN_00430b40(int iValue);
+int REFR_LOCK_NumericValueToEnum(int iValue);
 int BSMAX_00647b70(int iValue, int iMin);
 int MinInt(int iValue, int iMax);
 int BSsprintf(char* pcBuffer, unsigned int uiSize, const char* pcFormat, ...);
 int FUN_00406d50(char* pcBuffer, unsigned int uiSize, const char* pcText);
-void Warning_005b5e40(const char* pcMessage);
+void crt_Warning(const char* pcMessage);
 int Tile_TextToTrait(const char* pcTrait);
-float FUN_00a01530();
+float Tile_GetMaximumDepth();
 int BSstrcmp(const char* pcA, const char* pcB);
 
 // Creates the lockpick UI menu from lockpick_menu.xml, sets skill, level, and pick count labels, and returns the menu tile or null on failure.
@@ -1086,11 +1087,11 @@ Tile* LockPickMenu_Create(LockRef* apTarget, int aiLockLevel, bool abDebugMode)
     char acLabel[64];
     LKSelection* pkSelection = Tile_GetMenuByClass(0x3f6);
     LKInterface* pkInterfaceVal = (LKInterface*)InterfaceManager_GetSingleton();
-    int iLockLevelNum = apTarget ? FUN_00430b40(((LKRef*)apTarget)->TESObjectREFR_GetLockLevel()) : aiLockLevel;
+    int iLockLevelNum = apTarget ? REFR_LOCK_NumericValueToEnum(((LKRef*)apTarget)->TESObjectREFR_GetLockLevel()) : aiLockLevel;
     iLockLevelNum = MinInt(BSMAX_00647b70(iLockLevelNum, 0), 4);
-    if (apTarget && g_player_011dea3c->kAVOwner.GetActorValueAsInteger(0x24) < g_aiLockLevels_011da28c[iLockLevelNum])
+    if (apTarget && crt_pPlayer_View->kAVOwner.GetActorValueAsInteger(0x24) < LockPickMenu_ciMinSkillRequiredA_View[iLockLevelNum])
     {
-        BSsprintf(acMessageVal, 0x104, DAT_011d1efc.FUN_00403df0(), g_aiLockLevels_011da28c[iLockLevelNum]);
+        BSsprintf(acMessageVal, 0x104, sLockpickSkillTooLow.Setting_String_2(), LockPickMenu_ciMinSkillRequiredA_View[iLockLevelNum]);
         DispatchMessageToSink(acMessageVal, 0, "Interface\\Icons\\Message Icons\\glow_message_padlock.dds", 0, 2.0f, 0);
         (BSAudio::BSAudio_QInstance()->*reinterpret_cast<SoundHandleByEditorID>(&BSAudio::BSAudio_GetSoundHandleByEditorName))("UIPopUpMessageGeneral", 0x121).Play(false);
         return 0;
@@ -1098,49 +1099,49 @@ Tile* LockPickMenu_Create(LockRef* apTarget, int aiLockLevel, bool abDebugMode)
     if (pkSelection)
         delete pkSelection;
     Tile* pkMenuTileNew = pkInterfaceVal->CombatController_GetCombatState("Data\\Menus\\lockpick_menu.xml")->Tile_ReadFile();
-    DAT_011da204 = (LockPickMenu*)pkMenuTileNew->Tile_GetMenu();
-    if (DAT_011da204 && DAT_011da204->GetClass() == LockPickMenu_GetClassStatic())
+    LockPickMenu_pMe = (LockPickMenu*)pkMenuTileNew->Tile_GetMenu();
+    if (LockPickMenu_pMe && LockPickMenu_pMe->GetClass() == LockPickMenu_GetClassStatic())
     {
-        DAT_011da204->FUN_00a1dc70(reinterpret_cast<TileMenu*>(pkMenuTileNew), false);
-        if (!DAT_011da204->LockPickMenu_HasTiles())
+        LockPickMenu_pMe->Menu_SetMenuTile(reinterpret_cast<TileMenu*>(pkMenuTileNew), false);
+        if (!LockPickMenu_pMe->LockPickMenu_HasTiles())
         {
-            Warning_005b5e40("MENUS: Lockpicking Menu Creation Failed... Are your menu and art resources up to date?");
+            crt_Warning("MENUS: Lockpicking Menu Creation Failed... Are your menu and art resources up to date?");
             return 0;
         }
         if (pkMenuTileNew->FUN_00a011b0(0xfa7) == 6006.0 || pkMenuTileNew->FUN_00a011b0(0xfa7) == 102.0)
-            pkMenuTileNew->Tile_Set(0xfad, FUN_00a01530(), 1);
-        DAT_011da204->m_6c = reinterpret_cast<TESObjectREFR*>(apTarget);
-        DAT_011da204->m_70 = iLockLevelNum;
-        DAT_011da204->FUN_00726070()->FUN_00700320(Tile_TextToTrait("_DebugMode"), abDebugMode);
-        BSsprintf(acLabel, 0x40, "%d", DAT_011da204->m_74);
-        DAT_011da204->m_pkSkillTile->Tile_Set_00a01350(DAT_011da1f8, acLabel, 1);
-        BSsprintf(acLabel, 0x40, "%s [%d", DAT_011d345c.FUN_00403df0(),
-                     GamePlayFormulas_GetForceLockChance(g_player_011dea3c->kAVOwner.GetActorValueAsInteger(0x24),
-                                  g_aiLockLevels_011da28c[DAT_011da204->m_70]));
+            pkMenuTileNew->Tile_Set(0xfad, Tile_GetMaximumDepth(), 1);
+        LockPickMenu_pMe->m_6c = reinterpret_cast<TESObjectREFR*>(apTarget);
+        LockPickMenu_pMe->m_70 = iLockLevelNum;
+        LockPickMenu_pMe->FUN_00726070()->Tile_Set_2(Tile_TextToTrait("_DebugMode"), abDebugMode);
+        BSsprintf(acLabel, 0x40, "%d", LockPickMenu_pMe->m_74);
+        LockPickMenu_pMe->m_pkSkillTile->Tile_Set_4(LockPickMenu_iUT_Value, acLabel, 1);
+        BSsprintf(acLabel, 0x40, "%s [%d", sForceLock.Setting_String_2(),
+                     GamePlayFormulas_GetForceLockChance(crt_pPlayer_View->kAVOwner.GetActorValueAsInteger(0x24),
+                                  LockPickMenu_ciMinSkillRequiredA_View[LockPickMenu_pMe->m_70]));
         FUN_00406d50(acLabel, 0x40, "%]");
-        DAT_011da204->m_pkSkillLabel->Tile_Set_00a01350(0xfc4, acLabel, 1);
-        DAT_011da204->m_pkLevelTile->Tile_Set_00a01350(DAT_011da1f8,
-                                                  DAT_01184a98[DAT_011da204->m_70]->FUN_00403df0(), 1);
-        DAT_011da204->m_5c->Tile_Set_00a01350(0xfc4, "PICK HEALTH: 100%", 1);
-        DAT_011da204->m_30->SetTraitFloat(DAT_011da1f8, 1.0f);
-        DAT_011da204->m_30->FUN_00700320(
-            DAT_011da1f8, apTarget ? ((LKPlayer*)g_player_011dea3c)->FUN_00575610(DAT_011ca268) : 0);
-        if (BSstrcmp(DAT_011c3cb4.FUN_00403df0(), "ENGLISH"))
+        LockPickMenu_pMe->m_pkSkillLabel->Tile_Set_4(0xfc4, acLabel, 1);
+        LockPickMenu_pMe->m_pkLevelTile->Tile_Set_4(LockPickMenu_iUT_Value,
+                                                  DAT_01184a98[LockPickMenu_pMe->m_70]->Setting_String_2(), 1);
+        LockPickMenu_pMe->m_5c->Tile_Set_4(0xfc4, "PICK HEALTH: 100%", 1);
+        LockPickMenu_pMe->m_30->SetTraitFloat(LockPickMenu_iUT_Value, 1.0f);
+        LockPickMenu_pMe->m_30->Tile_Set_2(
+            LockPickMenu_iUT_Value, apTarget ? ((LKPlayer*)crt_pPlayer_View)->TESObjectREFR_GetInventoryObjectCount(pLockpick) : 0);
+        if (BSstrcmp(g_sLanguage.Setting_String_2(), "ENGLISH"))
         {
-            pkMenuTileNew->GetNamedChild("LPM_SkillTitle")->Tile_Set_00a01350(0xfc4, DAT_011d4d2c.FUN_00403df0(), 1);
-            pkMenuTileNew->GetNamedChild("LPM_PickCountTitle")->Tile_Set_00a01350(0xfc4, DAT_011d4360.FUN_00403df0(), 1);
-            pkMenuTileNew->GetNamedChild("LPM_LevelTitle")->Tile_Set_00a01350(0xfc4, DAT_011d25bc.FUN_00403df0(), 1);
-            DAT_011da204->m_pkLevelLabel->Tile_Set_00a01350(0xfc4, DAT_011d33fc.FUN_00403df0(), 1);
+            pkMenuTileNew->GetNamedChild("LPM_SkillTitle")->Tile_Set_4(0xfc4, sLockpickSkillText.Setting_String_2(), 1);
+            pkMenuTileNew->GetNamedChild("LPM_PickCountTitle")->Tile_Set_4(0xfc4, sPicksRemainingText.Setting_String_2(), 1);
+            pkMenuTileNew->GetNamedChild("LPM_LevelTitle")->Tile_Set_4(0xfc4, sLockLevelText.Setting_String_2(), 1);
+            LockPickMenu_pMe->m_pkLevelLabel->Tile_Set_4(0xfc4, sExit.Setting_String_2(), 1);
         }
-        DAT_011da204->Prepare3DElements();
-        DAT_011da204->CreateSweetSpot();
-        DAT_011da204->FUN_00a1dc20(0);
+        LockPickMenu_pMe->Prepare3DElements();
+        LockPickMenu_pMe->CreateSweetSpot();
+        LockPickMenu_pMe->Menu_PrepForVisibility(0);
         return pkMenuTileNew;
     }
     else
     {
-        if (DAT_011da204 && DAT_011da204->FUN_00726070())
-            delete DAT_011da204;
+        if (LockPickMenu_pMe && LockPickMenu_pMe->FUN_00726070())
+            delete LockPickMenu_pMe;
     }
     return 0;
 }
@@ -1203,9 +1204,9 @@ struct xSeq
 };
 struct xCtrlMgr
 {
-    void FUN_0047b220(xSeq*, float);
-    void FUN_0047aab0(xSeq*, int, int, float, float, int);
-    void FUN_0048fef0(float);
+    void NiControllerManager_DeactivateSequence(xSeq*, float);
+    void NiControllerManager_ActivateSequence(xSeq*, int, int, float, float, int);
+    void NiControllerManager_DeactivateAll(float);
 };
 struct xNodePtr
 {
@@ -1244,11 +1245,11 @@ struct ClockSource
 extern ClockSource xg_timer_11f6394;
 struct xStrSetting
 {
-    const char* FUN_00403df0();
+    const char* Setting_String_2();
 };
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 extern xStrSetting xg_s_11d34ec;
 extern xFltSetting xg_f_11cde20;
@@ -1256,7 +1257,7 @@ extern xFltSetting xg_f_11d41c8;
 extern xFltSetting xg_f_11d0de0;
 struct xForm
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 struct xLock
 {
@@ -1285,7 +1286,7 @@ struct xRef : xForm
 };
 struct xCrimeMgr
 {
-    void* ProcessLists_GetActorRefInHigh_00970b30(xFaction*, int, int);
+    void* ProcessLists_GetActorRefInHigh_2(xFaction*, int, int);
     void* ProcessLists_GetActorRefInHigh(xNPC*, int);
 };
 extern xCrimeMgr xg_crime_11e0e80;
@@ -1586,7 +1587,7 @@ struct xPlayer
     char m_auiShapeKeys[0x208];
     bool m_20c;
     void MiddleHighProcess_SetWantWeaponDrawn(int);
-    void FUN_008bfa40(void*, int, int, int, xForm*);
+    void Actor_StealAlarm(void*, int, int, int, xForm*);
     void PlayerCharacter_RewardKarma(int);
 };
 
@@ -1632,10 +1633,10 @@ extern const char s_litEnd78eb50[] = "";
 
 // Updates the lockpicking menu state machine, advancing sequences, adjusting tension, and handling lock success or pick breakage.
 // @fnv 0x0078eb50
-// src: XBOX_PDB 0x0078eb50
+// src: XBOX_RETAIL_PDB 0x82559f60 (was XBOX_PDB)
 // pdb: LockPickMenu::DoIdle | LockPickMenu.obj | retail, string-set bridge, high
 // pdb locals: ielaspedMillis, bisMenuOnTop, fxAxisRatio, ixAxis, cimaxAxisValue, UpdateData1, UpdateData2, plockAnimManager, pscrewdriver, origtrans, UpdateData, fprevLockAngle, pvictim, pform, pfaction, pnpc, bkarma, ealign, felapsedRatio, strtemp
-void LockPickMenu::DoIdle_0078eb50()
+void LockPickMenu::LockPickMenu_DoIdle()
 {
     using namespace fnv_0078eb50;
     int qSVM = 0;
@@ -1683,27 +1684,27 @@ void LockPickMenu::DoIdle_0078eb50()
         {
             xUpdateData UPD0(xg_fElapsed_11da2ac, true, false);
             xUpdateData UPD1(xg_fElapsed_11da2ac, true, false);
-            xg_spNode_11da24c.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPD0));
+            xg_spNode_11da24c.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPD0));
             if (xg_fElapsed_11da2ac == 0.0 || !m_6c || m_30->FUN_00a011b0(xg_iTileId_11da1f8) > 0.0)
-                xg_spNode_11da24c.Modelloader_GetReferencedThis()->FUN_0043b4a0(1)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPD1));
+                xg_spNode_11da24c.Modelloader_GetReferencedThis()->NiNode_GetAt(1)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPD1));
             if (xg_fElapsed_11da2ac == 0.0 && m_6c)
             {
                 if (m_30->FUN_00a011b0(xg_iTileId_11da1f8) <= 0.0)
-                    xQueueMsg(xg_s_11d34ec.FUN_00403df0(), 0, s_szIcon, 0, 2.0f, 0);
+                    xQueueMsg(xg_s_11d34ec.Setting_String_2(), 0, s_szIcon, 0, 2.0f, 0);
                 else
                     (BSAudio::BSAudio_QInstance()->*reinterpret_cast<SoundHandleByEditorID>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(s_szEnter, 0x121).Play(false);
             }
             if (reinterpret_cast<xSeq*>(m_9c)->GetEndKeyTime_00508100() <= xg_fElapsed_11da2ac)
             {
                 xCtrlMgr* qArxcFu =
-                    (xCtrlMgr*)((NiNode*)xg_spNode_11da24c.Modelloader_GetReferencedThis()->FUN_0043b4a0(0u))->NiObjectNET_GetController(reinterpret_cast<NiRTTI*>(&xg_rtti_11f36ac));
-                NiAVObject* qAhbO = ((NiNode*)((NiNode*)xg_spNode_11da24c.Modelloader_GetReferencedThis()->FUN_0043b4a0(0u))->FUN_0043b4a0(0u))->FUN_0043b4a0(2u);
+                    (xCtrlMgr*)((NiNode*)xg_spNode_11da24c.Modelloader_GetReferencedThis()->NiNode_GetAt(0u))->NiObjectNET_GetController(reinterpret_cast<NiRTTI*>(&xg_rtti_11f36ac));
+                NiAVObject* qAhbO = ((NiNode*)((NiNode*)xg_spNode_11da24c.Modelloader_GetReferencedThis()->NiNode_GetAt(0u))->NiNode_GetAt(0u))->NiNode_GetAt(2u);
                 NiPoint3 qxQHW = qAhbO->GetTranslate_0043c490();
                 m_28 = 2;
-                qArxcFu->FUN_0047b220(reinterpret_cast<xSeq*>(m_9c), 0.0f);
-                qArxcFu->FUN_0047aab0(reinterpret_cast<xSeq*>(m_a0), 0, 1, 1.0f, 0.0f, 0);
-                reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0047b220(reinterpret_cast<xSeq*>(m_a8), 0.0f);
-                reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0047aab0(reinterpret_cast<xSeq*>(m_ac), 0, 1, 1.0f, 0.0f, 0);
+                qArxcFu->NiControllerManager_DeactivateSequence(reinterpret_cast<xSeq*>(m_9c), 0.0f);
+                qArxcFu->NiControllerManager_ActivateSequence(reinterpret_cast<xSeq*>(m_a0), 0, 1, 1.0f, 0.0f, 0);
+                reinterpret_cast<xCtrlMgr*>(m_a4)->NiControllerManager_DeactivateSequence(reinterpret_cast<xSeq*>(m_a8), 0.0f);
+                reinterpret_cast<xCtrlMgr*>(m_a4)->NiControllerManager_ActivateSequence(reinterpret_cast<xSeq*>(m_ac), 0, 1, 1.0f, 0.0f, 0);
             }
         }
         break;
@@ -1711,12 +1712,12 @@ void LockPickMenu::DoIdle_0078eb50()
         if (m_a8)
         {
             xUpdateData UPDB(xg_fElapsed_11da2ac, true, false);
-            xg_spNode_11da24c.Modelloader_GetReferencedThis()->FUN_0043b4a0(1)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPDB));
+            xg_spNode_11da24c.Modelloader_GetReferencedThis()->NiNode_GetAt(1)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPDB));
             if (reinterpret_cast<xSeq*>(m_a8)->GetEndKeyTime_00508100() <= xg_fElapsed_11da2ac)
             {
                 m_28 = 2;
-                reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0047b220(reinterpret_cast<xSeq*>(m_a8), 0.0f);
-                reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0047aab0(reinterpret_cast<xSeq*>(m_ac), 0, 1, 1.0f, 0.0f, 0);
+                reinterpret_cast<xCtrlMgr*>(m_a4)->NiControllerManager_DeactivateSequence(reinterpret_cast<xSeq*>(m_a8), 0.0f);
+                reinterpret_cast<xCtrlMgr*>(m_a4)->NiControllerManager_ActivateSequence(reinterpret_cast<xSeq*>(m_ac), 0, 1, 1.0f, 0.0f, 0);
             }
         }
         break;
@@ -1790,10 +1791,10 @@ void LockPickMenu::DoIdle_0078eb50()
                         {
                             xForm* OWNER = reinterpret_cast<xRef*>(m_6c)->TESObjectREFR_GetOwner();
                             void* CRIME = 0;
-                            if (OWNER->FUN_00401170() == 8)
+                            if (OWNER->TESForm_GetFormType() == 8)
                             {
                                 xFaction* FACA = (xFaction*)OWNER;
-                                CRIME = xg_crime_11e0e80.ProcessLists_GetActorRefInHigh_00970b30(FACA, 1, 1);
+                                CRIME = xg_crime_11e0e80.ProcessLists_GetActorRefInHigh_2(FACA, 1, 1);
                             }
                             else
                             {
@@ -1803,12 +1804,12 @@ void LockPickMenu::DoIdle_0078eb50()
                             if (CRIME)
                             {
                                 xg_player_11dea3c->MiddleHighProcess_SetWantWeaponDrawn(1);
-                                xg_player_11dea3c->FUN_008bfa40(CRIME, 0, 0, 0, OWNER);
+                                xg_player_11dea3c->Actor_StealAlarm(CRIME, 0, 0, 0, OWNER);
                             }
                             else
                             {
                                 bool BOUNTY = false;
-                                if (OWNER && OWNER->FUN_00401170() == 8)
+                                if (OWNER && OWNER->TESForm_GetFormType() == 8)
                                 {
                                     xFaction* FACB = (xFaction*)OWNER;
                                     if (!FACB->GetEvil())
@@ -1825,26 +1826,26 @@ void LockPickMenu::DoIdle_0078eb50()
                                     }
                                 }
                                 if (BOUNTY)
-                                    xg_player_11dea3c->PlayerCharacter_RewardKarma((int)*xg_f_11cde20.Setting_Float_00403e20());
+                                    xg_player_11dea3c->PlayerCharacter_RewardKarma((int)*xg_f_11cde20.Setting_Float_2());
                             }
                         }
                         (BSAudio::BSAudio_QInstance()->*reinterpret_cast<SoundHandleByEditorID>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(s_szUnlock, 0x101).Play(false);
                         reinterpret_cast<xRef*>(m_6c)->TESObjectREFR_UnLock();
-                        if (reinterpret_cast<xRef*>(m_6c)->FUN_00401170() == 0x1c)
+                        if (reinterpret_cast<xRef*>(m_6c)->TESForm_GetFormType() == 0x1c)
                             xg_player_11dea3c->m_20c = true;
-                        if (reinterpret_cast<xRef*>(m_6c)->BGSSaveFormBuffer_GetForm() && reinterpret_cast<xRef*>(m_6c)->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x1b)
+                        if (reinterpret_cast<xRef*>(m_6c)->BGSSaveFormBuffer_GetForm() && reinterpret_cast<xRef*>(m_6c)->BGSSaveFormBuffer_GetForm()->TESForm_GetFormType() == 0x1b)
                             xF75b6e0(1);
                         reinterpret_cast<xRef*>(m_6c)->TESObjectREFR_Activate(xg_player_11dea3c, 0, 0, 1);
-                        if (reinterpret_cast<xRef*>(m_6c)->FUN_00401170() == 0x1c)
+                        if (reinterpret_cast<xRef*>(m_6c)->TESForm_GetFormType() == 0x1c)
                             xg_player_11dea3c->m_20c = false;
                         xF78e0d0();
                     }
                     else
                     {
-                        m_58->Tile_Set_00a01350(0xfc4, s_szOpened, true);
-                        m_58->FUN_00700320(0xfa3, 1);
+                        m_58->Tile_Set_4(0xfc4, s_szOpened, true);
+                        m_58->Tile_Set_2(0xfa3, 1);
                         if (!m_6c)
-                            m_30->FUN_00700320(xg_iTileId_11da1f8, 0);
+                            m_30->Tile_Set_2(xg_iTileId_11da1f8, 0);
                         xg_bMsg_11da2a4 = true;
                         m_28 = 6;
                     }
@@ -1873,8 +1874,8 @@ void LockPickMenu::DoIdle_0078eb50()
             xUpdateData qxWmVch(0.0f, true, false);
             float qQMZREG = qSVM / 1000.0;
             char qJDuOZ[0x20];
-            if (*xg_f_11d41c8.Setting_Float_00403e20() != 0.0)
-                m_94 -= qQMZREG / *xg_f_11d41c8.Setting_Float_00403e20();
+            if (*xg_f_11d41c8.Setting_Float_2() != 0.0)
+                m_94 -= qQMZREG / *xg_f_11d41c8.Setting_Float_2();
             m_94 = xF404010(m_94, 0.0f);
             RotateLock(xg_iDir_11a0394 * 0.25);
             if (xIface::InterfaceManager_Has360Controller())
@@ -1888,7 +1889,7 @@ void LockPickMenu::DoIdle_0078eb50()
             RotateLockpickModel(m_68->FUN_00a011b0(xg_iTileId2_11da1fc) + xg_iDir_11a0394 * 2.5);
             xg_iDir_11a0394 = -xg_iDir_11a0394;
             xSprintf(qJDuOZ, 0x20, s_szHealthFmt, (int)xF4bd510(m_94 * 100.0, 1.0f), s_szPercent);
-            m_5c->Tile_Set_00a01350(0xfc4, qJDuOZ, true);
+            m_5c->Tile_Set_4(0xfc4, qJDuOZ, true);
             if (m_94 <= 0.0)
             {
                 s_kTension.FadeOutAndRelease(100);
@@ -1896,8 +1897,8 @@ void LockPickMenu::DoIdle_0078eb50()
                 if (m_6c)
                     xg_player_11dea3c->RemoveItem(xg_pLockpick_11ca268, 0, 1, 0, 0, 0, 0, 0, 1, 0);
                 m_30->Tile_Set(xg_iTileId_11da1f8, m_30->FUN_00a011b0(xg_iTileId_11da1f8) - 1.0, true);
-                reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0047b220(reinterpret_cast<xSeq*>(m_ac), 0.0f);
-                reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0047aab0(reinterpret_cast<xSeq*>(m_b0), 0, 1, 1.0f, 0.0f, 0);
+                reinterpret_cast<xCtrlMgr*>(m_a4)->NiControllerManager_DeactivateSequence(reinterpret_cast<xSeq*>(m_ac), 0.0f);
+                reinterpret_cast<xCtrlMgr*>(m_a4)->NiControllerManager_ActivateSequence(reinterpret_cast<xSeq*>(m_b0), 0, 1, 1.0f, 0.0f, 0);
                 xg_os_11dea0c->Main_GetControls()->ResetTargetState();
                 m_28 = 5;
             }
@@ -1907,7 +1908,7 @@ void LockPickMenu::DoIdle_0078eb50()
         if (m_b0 && qpqRa)
         {
             xUpdateData UPD5(xg_fElapsed_11da2ac, true, false);
-            xg_spNode_11da24c.Modelloader_GetReferencedThis()->FUN_0043b4a0(1)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPD5));
+            xg_spNode_11da24c.Modelloader_GetReferencedThis()->NiNode_GetAt(1)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPD5));
             if (reinterpret_cast<xSeq*>(m_b0)->GetEndKeyTime_00508100() <= xg_fElapsed_11da2ac)
                 m_28 = 6;
         }
@@ -1915,16 +1916,16 @@ void LockPickMenu::DoIdle_0078eb50()
     case 6:
         if (xg_fElapsed_11da2ac >= 1.0 && qpqRa)
         {
-            m_58->FUN_00700320(0xfa3, 0);
-            m_5c->Tile_Set_00a01350(0xfc4, s_szHealthFull, true);
-            m_94 = 1.0f + m_78 * *xg_f_11d0de0.Setting_Float_00403e20();
+            m_58->Tile_Set_2(0xfa3, 0);
+            m_5c->Tile_Set_4(0xfc4, s_szHealthFull, true);
+            m_94 = 1.0f + m_78 * *xg_f_11d0de0.Setting_Float_2();
             m_8c = 0.0f;
             RotateLock(0.0f);
             m_68->Tile_Set(xg_iTileId2_11da1fc, m_64->FUN_00a011b0(0xfb1) / 2.0, true);
-            xg_spNode_11da24c.Modelloader_GetReferencedThis()->FUN_0043b4a0(1)->NiAVObject_SetTranslate(position);
-            xg_spNode_11da24c.Modelloader_GetReferencedThis()->FUN_0043b4a0(1)->SetRotate_0043fa80(reinterpret_cast<const NiMatrix3&>(rotation));
-            reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0048fef0(0.0f);
-            reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0047aab0(reinterpret_cast<xSeq*>(m_a8), 0, 1, 1.0f, 0.0f, 0);
+            xg_spNode_11da24c.Modelloader_GetReferencedThis()->NiNode_GetAt(1)->NiAVObject_SetTranslate(position);
+            xg_spNode_11da24c.Modelloader_GetReferencedThis()->NiNode_GetAt(1)->NiAVObject_SetRotate(reinterpret_cast<const NiMatrix3&>(rotation));
+            reinterpret_cast<xCtrlMgr*>(m_a4)->NiControllerManager_DeactivateAll(0.0f);
+            reinterpret_cast<xCtrlMgr*>(m_a4)->NiControllerManager_ActivateSequence(reinterpret_cast<xSeq*>(m_a8), 0, 1, 1.0f, 0.0f, 0);
             if (xg_bMsg_11da2a4)
             {
                 CreateSweetSpot();
@@ -1932,10 +1933,10 @@ void LockPickMenu::DoIdle_0078eb50()
             }
             if (m_6c && m_30->FUN_00a011b0(xg_iTileId_11da1f8) == 0.0)
             {
-                xQueueMsg(xg_s_11d34ec.FUN_00403df0(), 0, s_szIcon, 0, 2.0f, 0);
-                m_58->FUN_00700320(0xfa3, 0);
+                xQueueMsg(xg_s_11d34ec.Setting_String_2(), 0, s_szIcon, 0, 2.0f, 0);
+                m_58->Tile_Set_2(0xfa3, 0);
                 xUpdateData UPD6(0.0f, true, false);
-                xg_spNode_11da24c.Modelloader_GetReferencedThis()->FUN_0043b4a0(1)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPD6));
+                xg_spNode_11da24c.Modelloader_GetReferencedThis()->NiNode_GetAt(1)->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(UPD6));
                 m_28 = 2;
             }
             else
@@ -1949,8 +1950,8 @@ void LockPickMenu::DoIdle_0078eb50()
         {
             xF4b7210()->FUN_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
             xF4b7210()->InterfaceManager_SetLockpickControlsDisable(1);
-            FUN_00726070()->FUN_00700320(0x1772, 1);
-            FUN_00a1d910();
+            FUN_00726070()->Tile_Set_2(0x1772, 1);
+            Menu_StartFadeOut();
         }
         break;
     }

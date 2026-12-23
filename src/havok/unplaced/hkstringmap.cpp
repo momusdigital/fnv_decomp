@@ -90,7 +90,7 @@ void __thiscall FUN_00d87460_class::SetElement(int aiIndex, int aiValue)
     *(int*)((int*)m_iWordAt00 + m_8 * 2 + 2 + aiIndex) = aiValue;
 }
 
-struct FUN_00d87760_class
+struct hkCachedHashMap_View15 // src: XBOX_RETAIL_PDB 0x82a79aa0 (confidence: medium) (old: FUN_00d87760_class)
 {
     void** m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -99,7 +99,7 @@ struct FUN_00d87760_class
 };
 
 // @fnv 0x00d87760
-void FUN_00d87760_class::ClearEntries()
+void hkCachedHashMap_View15::ClearEntries()
 {
     int i;
     for (i = 0; i < m_iPairCount + 1; i++)
@@ -109,7 +109,7 @@ void FUN_00d87760_class::ClearEntries()
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
-struct FUN_00d877d0_class
+struct hkCachedHashMap_View18 // src: XBOX_RETAIL_PDB 0x82a79b50 (old: FUN_00d877d0_class)
 {
     unsigned long* m_kPrimitiveElement;
     int m_auiShapeKeys;
@@ -119,61 +119,61 @@ struct FUN_00d877d0_class
 
 // @fnv 0x00d877d0
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::~hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator> | hkStringMap.obj | retail, call graph, medium
-void FUN_00d877d0_class::FreeBuffer()
+void hkCachedHashMap_View18::FreeBuffer()
 {
     hkMemoryRouter* router = _D1A0E0GetMemoryRouter();
     reinterpret_cast<hkMemoryAllocator*>(router->m_heap)->blockFree(m_kPrimitiveElement, 12 * (m_iPairCount + 1));
 }
 
-struct FUN_00d87820_Class
+struct hkCachedHashMap_View2 // src: XBOX_RETAIL_PDB 0x82a79880 (old: FUN_00d87820_Class)
 {
     char* SetBoolFromThreshold(char* p, int value);
-    int FindStringKey(int);
-    void ProcessEntries_00d876a0(int);
-    int ProcessAndReturnValue_00d87820(int key);
+    int hkCachedHashMap_findKey(int);
+    void remove(int);
+    int hkCachedHashMap_remove_2(int key);
 };
 
 // @fnv 0x00d87820
-// src: GUESS 0x00d87820 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a79ca8
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::remove | hkStringMap.obj | retail, call graph, high
 // pdb params: it
-int FUN_00d87820_Class::ProcessAndReturnValue_00d87820(int key)
+int hkCachedHashMap_View2::hkCachedHashMap_remove_2(int key)
 {
-    int v = FindStringKey(key);
+    int v = hkCachedHashMap_findKey(key);
     char r;
     if (*SetBoolFromThreshold(&r, v))
     {
-        ProcessEntries_00d876a0(v);
+        remove(v);
         return 0;
     }
     return 1;
 }
 
 namespace fnv_00dc8080 {
-struct FUN_00dc7750_class
+struct hkDataWorldDict_ObjectTracker_View2 // src: XBOX_RETAIL_PDB 0x82ac4bb8 (old: FUN_00dc7750_class)
 {
     void ClearWorldContainers();
 };
 
-extern int DAT_010d7510;
-extern int _DAT_0102e388;
+extern int hkDataWorldDict_vftable; // src: EXE 0x010d7510 (old: DAT_010d7510)
+extern int hkBaseObject_vftable_View; // src: EXE 0x0102e388 (old: _DAT_0102e388)
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
-struct FUN_00dc8080_class
+struct hkDataWorldDict_View11 // src: XBOX_RETAIL_PDB 0x82ac5968 (old: FUN_00dc8080_class)
 {
     void* m_vptr;
     int m_iWordAt04;
-    FUN_00dc7750_class* m_8;
+    hkDataWorldDict_ObjectTracker_View2* m_8;
 
-    void ReleaseStorage_00dc8080();
+    void hkDataWorldDict_Destructor();
 };
 
 // src: GUESS 0x00dc8080 (confidence: medium)
-void FUN_00dc8080_class::ReleaseStorage_00dc8080()
+void hkDataWorldDict_View11::hkDataWorldDict_Destructor()
 {
-    FUN_00dc7750_class* object = m_8;
-    m_vptr = &DAT_010d7510;
+    hkDataWorldDict_ObjectTracker_View2* object = m_8;
+    m_vptr = &hkDataWorldDict_vftable;
 
     if (object)
     {
@@ -185,7 +185,7 @@ void FUN_00dc8080_class::ReleaseStorage_00dc8080()
         allocator->blockFree(object, 0x88);
     }
 
-    m_vptr = &_DAT_0102e388;
+    m_vptr = &hkBaseObject_vftable_View;
 }
 }  // namespace fnv_00dc8080
 
@@ -207,9 +207,10 @@ static __forceinline int stringHash(const char* str)
 }
 
 // @fnv 0x00d87580
+// src: XBOX_RETAIL_PDB 0x82a79880
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::findKey | hkStringMap.obj | retail, call graph (shared callers), high
 // pdb params: key
-int FUN_00d87820_Class::FindStringKey(int key)
+int hkCachedHashMap_View2::hkCachedHashMap_findKey(int key)
 {
     const char* str = (const char*)key;
     SlotBitmap* table = (SlotBitmap*)this;
@@ -228,19 +229,20 @@ int FUN_00d87820_Class::FindStringKey(int key)
 hkMemoryRouter* hkMemoryRouter_getInstance();
 extern "C" void* hkString_memSet(void*, int, unsigned int);
 
-struct FUN_00d87790
+struct hkCachedHashMap // src: XBOX_RETAIL_PDB 0x82a79748 (old: FUN_00d87790)
 {
     void* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    FUN_00d87790(int ops);
+    hkCachedHashMap(int ops);
 };
 
 // @fnv 0x00d87790
+// src: XBOX_RETAIL_PDB 0x82a79ae8
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator> | hkStringMap.obj | retail, call graph, high
 // pdb params: ops
-FUN_00d87790::FUN_00d87790(int ops)
+hkCachedHashMap::hkCachedHashMap(int ops)
 {
     hkMemoryRouter* router = hkMemoryRouter_getInstance();
     void* p = reinterpret_cast<hkMemoryAllocator*>(router->m_heap)->blockAlloc(0xc0);
@@ -274,7 +276,7 @@ class hkStringMapD876
     int unk04;
     int unk08;
 
-    int FindStringKey(const char* key);
+    int hkCachedHashMap_findKey(const char* key);
     hkBool SetBoolFromThreshold(int it);
     int hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(int it);
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
@@ -287,21 +289,21 @@ class hkStringMapD876
 // pdb params: key, ifNotFound
 int hkStringMapD876::GetOrSetInt(const char* key, int iDefault)
 {
-    int it = FindStringKey(key);
+    int it = hkCachedHashMap_findKey(key);
     if (SetBoolFromThreshold(it))
         return hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(it);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(key, iDefault);
     return iDefault;
 }
 
-class hkStringMapD8765
+class hkCachedHashMap_View4 // src: XBOX_RETAIL_PDB 0x82a79880 (old: hkStringMapD8765)
 {
   public:
     int unk00;
     int unk04;
     int unk08;
 
-    int FindStringKey(const char* key);
+    int hkCachedHashMap_findKey(const char* key);
     hkBool SetBoolFromThreshold(int it);
     int hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(int it);
     int hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_get(const char* key, int* out);
@@ -312,9 +314,9 @@ class hkStringMapD8765
 // src: XBOX_PDB 0x00d87650
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::get | hkStringMap.obj | retail, call graph, high
 // pdb params: key, out
-int hkStringMapD8765::hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_get(const char* key, int* out)
+int hkCachedHashMap_View4::hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_get(const char* key, int* out)
 {
-    int it = FindStringKey(key);
+    int it = hkCachedHashMap_findKey(key);
     if (SetBoolFromThreshold(it))
     {
         *out = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(it);
@@ -327,7 +329,7 @@ namespace fnvc_adapt {
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance() throw();
 }
 
-class FUN_00d874d0_s
+class hkCachedHashMap_View8 // src: XBOX_RETAIL_PDB 0x82a79748 (old: FUN_00d874d0_s)
 {
   public:
     unsigned int* m_kPrimitiveElement;
@@ -344,7 +346,7 @@ class FUN_00d874d0_s
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::resizeTable | hkStringMap.obj | retail, object-file run extension, low
 // pdb params: newcap
 // pdb locals: assertBuf, ostr
-void FUN_00d874d0_s::hkCachedHashMap_struct_hkStringMapOperations_struct_hkContainerHeapAllocator_resizeTable(int iNewCap)
+void hkCachedHashMap_View8::hkCachedHashMap_struct_hkStringMapOperations_struct_hkContainerHeapAllocator_resizeTable(int iNewCap)
 {
     int iOldCap = m_iPairCount + 1;
     unsigned int* puiOldElements = m_kPrimitiveElement;
@@ -363,21 +365,21 @@ void FUN_00d874d0_s::hkCachedHashMap_struct_hkStringMapOperations_struct_hkConta
     kAlloc.blockFree(puiOldElements, iOldCap * 3 * sizeof(unsigned int));
 }
 
-struct S00d876a0_Map
+struct hkCachedHashMap_View20 // src: XBOX_RETAIL_PDB 0x82a79950 (confidence: medium) (old: S00d876a0_Map)
 {
     unsigned long* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    void ProcessEntries_00d876a0(int it);
+    void remove(int it);
 };
 
 // Removes the element at index it from the open-addressing hash table, compacting remaining entries to fill the gap.
 // @fnv 0x00d876a0
-// src: GUESS 0x00d876a0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a79950 (confidence: medium)
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::remove | hkStringMap.obj | debug, call graph, low
 // pdb params: it
-void S00d876a0_Map::ProcessEntries_00d876a0(int aiIndex)
+void hkCachedHashMap_View20::remove(int aiIndex)
 {
     unsigned i = aiIndex;
 
@@ -480,7 +482,7 @@ extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance() throw();
 
 char* __cdecl hkString_strDup(const char* pcString, hkMemoryAllocator& kAlloc);
 
-class FUN_00d87790
+class hkCachedHashMap // src: XBOX_RETAIL_PDB 0x82a79748 (old: FUN_00d87790)
 {
   public:
     void* m_kPrimitiveElement;
@@ -488,7 +490,7 @@ class FUN_00d87790
     int m_iPairCount;
     int unk0C;
 
-    FUN_00d87790(hkBool ops) throw();
+    hkCachedHashMap(hkBool ops) throw();
 
     static void* operator new(unsigned int uiSize)
     {
@@ -496,7 +498,7 @@ class FUN_00d87790
     }
     static void operator delete(void* p);
 
-    int FindStringKey(const char* pcKey);
+    int hkCachedHashMap_findKey(const char* pcKey);
     char* SetBoolFromThreshold(char* pcOut, int iIt);
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
     int GetEntry(int iIt);
@@ -510,10 +512,10 @@ class FUN_00d87790
     }
 };
 
-class StringMapE028 : public FUN_00d87790
+class StringMapE028 : public hkCachedHashMap
 {
   public:
-    StringMapE028() throw() : FUN_00d87790(hkBool(false))
+    StringMapE028() throw() : hkCachedHashMap(hkBool(false))
     {}
 };
 
@@ -543,7 +545,7 @@ void NamedObjectsE028::AddNamedPooledObject(void* pkObject, const char* pcName)
     if (!m_pkPool)
         m_pkPool = new StringMapE028();
     StringMapE028* pkPool = m_pkPool;
-    int iIt = pkPool->FindStringKey(pcName);
+    int iIt = pkPool->hkCachedHashMap_findKey(pcName);
     const char* pcPooled;
     if (!pkPool->isValid(iIt))
     {

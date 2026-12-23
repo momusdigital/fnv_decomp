@@ -54,7 +54,7 @@ struct ItemSink
     ItemSinkVtbl* m_pVtbl;
 };
 
-struct FUN_00d634e0_cls
+struct hkpVehicleViewer_View5 // src: XBOX_RETAIL_PDB 0x82a53020 (old: FUN_00d634e0_cls)
 {
     int unk00;
     int unk04;
@@ -71,7 +71,7 @@ struct FUN_00d634e0_cls
 // Iterates m_pHolder's items and passes each to the sink's Process callback when m_pHolder is non-null.
 // @fnv 0x00d634e0
 // pdb: hkpVehicleViewer::init | hkpVehicleViewer.obj | retail, vtable slot, high
-void FUN_00d634e0_cls::ProcessItems()
+void hkpVehicleViewer_View5::ProcessItems()
 {
     if (m_pHolder != 0)
     {
@@ -128,8 +128,8 @@ void OurPart::RegisterAndNotify(hkpWorld* w)
     pItemList->removeReference();
 }
 
-extern void* DAT_01268fcc;
-extern hkProcessFactory* DAT_01269cd0;
+extern void* hkpVehicleViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff63c (old: DAT_01268fcc)
+extern hkProcessFactory* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
 extern const char DAT_010d17c4;
 extern void hkpVehicleViewer_create();
 // @fnv 0x00d63da0
@@ -137,14 +137,14 @@ extern void hkpVehicleViewer_create();
 // pdb: hkpVehicleViewer::registerViewer | hkpVehicleViewer.obj | retail, string-set bridge, high
 void __cdecl hkpVehicleViewer_registerViewer()
 {
-    DAT_01268fcc = DAT_01269cd0->RegisterProcess(&DAT_010d17c4, (void*)hkpVehicleViewer_create);
+    hkpVehicleViewer_m_tag = hkSingleton_s_instance_12->RegisterProcess(&DAT_010d17c4, (void*)hkpVehicleViewer_create);
 }
 
 extern int g_D63DC0Value;
 
 // @fnv 0x00d63dc0
-// src: GUESS 0x00d63dc0 (confidence: low)
-int __cdecl Object_GetG_D63DC0Value_00d63dc0()
+// src: XBOX_RETAIL_PDB 0x82a53aa0
+int __cdecl hkpVehicleViewer_getProcessTag()
 {
     return g_D63DC0Value;
 }
@@ -156,9 +156,9 @@ int __cdecl Object_GetG_D63DC0Value_00d63dc0()
 // two Target methods, which are called with the owner as their `this`.
 // These two listener-removal methods are absent from the shared hkpWorld declaration.
 extern void hkpWorld_removeActionListener();
-extern void FUN_00c918e0();
+extern void hkpWorld_removeWorldPostSimulationListener();
 
-struct FUN_00d63480_cls
+struct hkpVehicleViewer_View4 // src: XBOX_RETAIL_PDB 0x82a52fc0 (old: FUN_00d63480_cls)
 {
     int unk00;
     int unk04;
@@ -176,15 +176,15 @@ struct FUN_00d63480_cls
 // @fnv 0x00d63480
 // pdb: hkpVehicleViewer::worldRemovedCallback | hkpVehicleViewer.obj | retail, vtable slot, high
 // pdb params: w
-void FUN_00d63480_cls::PassMembersToTarget(hkpWorld* w)
+void hkpVehicleViewer_View4::PassMembersToTarget(hkpWorld* w)
 {
     char* pOwner = (char*)this - 0x20;
     typedef void (__thiscall* RemoveListenerFn)(hkpWorld*, void*);
     reinterpret_cast<RemoveListenerFn>(hkpWorld_removeActionListener)(w, pOwner ? (void*)((char*)this + 8) : (void*)0);
-    reinterpret_cast<RemoveListenerFn>(FUN_00c918e0)(w, pOwner ? (void*)((char*)this + 0xc) : (void*)0);
+    reinterpret_cast<RemoveListenerFn>(hkpWorld_removeWorldPostSimulationListener)(w, pOwner ? (void*)((char*)this + 0xc) : (void*)0);
 }
 
-// FUN_00d63c50 - the constructor of the Havok vehicle viewer
+// hkpVehicleViewer_Constructor - the constructor of the Havok vehicle viewer
 // (hkpVehicleViewer).
 //
 // The base class constructor (hkpWorldViewerBase) is called first with the
@@ -216,9 +216,9 @@ struct WorldViewerBase
     int unk24;      // +0x24
 };
 
-struct FUN_00d63c50 : public WorldViewerBase
+struct hkpVehicleViewer_View6 : public WorldViewerBase // src: XBOX_RETAIL_PDB 0x82a53828 (old: FUN_00d63c50)
 {
-    FUN_00d63c50(ViewerArg* contexts);
+    hkpVehicleViewer_View6(ViewerArg* contexts);
     int* volatile m_vtbl28;  // +0x28
     int* volatile m_vtbl2c;  // +0x2c
     volatile int m_30;       // +0x30
@@ -227,26 +227,27 @@ struct FUN_00d63c50 : public WorldViewerBase
 };
 
 // the vftables of the class and of its bases
-extern int DAT_010cb1d4;
-extern int DAT_010ccf7c;
-extern int DAT_010d1854;
-extern int DAT_010d1834;
-extern int DAT_010d1824;
-extern int DAT_010d1814;
-extern int DAT_010d1804;
+extern int hkpActionListener_vftable; // src: EXE 0x010cb1d4 (old: DAT_010cb1d4)
+extern int hkpWorldPostSimulationListener_vftable; // src: EXE 0x010ccf7c (old: DAT_010ccf7c)
+extern int hkpVehicleViewer_vftable; // src: EXE 0x010d1854 (old: DAT_010d1854)
+extern int hkpVehicleViewer_vftable_8; // src: EXE 0x010d1834 (old: DAT_010d1834)
+extern int hkpVehicleViewer_vftable_20; // src: EXE 0x010d1824 (old: DAT_010d1824)
+extern int hkpVehicleViewer_vftable_28; // src: EXE 0x010d1814 (old: DAT_010d1814)
+extern int hkpVehicleViewer_vftable_2c; // src: EXE 0x010d1804 (old: DAT_010d1804)
 
 // @fnv 0x00d63c50
+// src: XBOX_RETAIL_PDB 0x82a53828
 // pdb: hkpVehicleViewer::hkpVehicleViewer | hkpVehicleViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
-FUN_00d63c50::FUN_00d63c50(ViewerArg* contexts) : WorldViewerBase(contexts)
+hkpVehicleViewer_View6::hkpVehicleViewer_View6(ViewerArg* contexts) : WorldViewerBase(contexts)
 {
-    m_vtbl28 = &DAT_010cb1d4;
-    m_vtbl2c = &DAT_010ccf7c;
-    m_vtbl00 = &DAT_010d1854;
-    m_vtbl08 = &DAT_010d1834;
-    m_vtbl20 = &DAT_010d1824;
-    m_vtbl28 = &DAT_010d1814;
-    m_vtbl2c = &DAT_010d1804;
+    m_vtbl28 = &hkpActionListener_vftable;
+    m_vtbl2c = &hkpWorldPostSimulationListener_vftable;
+    m_vtbl00 = &hkpVehicleViewer_vftable;
+    m_vtbl08 = &hkpVehicleViewer_vftable_8;
+    m_vtbl20 = &hkpVehicleViewer_vftable_20;
+    m_vtbl28 = &hkpVehicleViewer_vftable_28;
+    m_vtbl2c = &hkpVehicleViewer_vftable_2c;
     m_30 = 0;
     m_34 = 0;
     m_38 = 0x80000000;
@@ -258,10 +259,10 @@ struct S_B20
     virtual void b20v0();
     void PassMembersToTarget(void* w);
 };
-struct FUN_00ddcc60 : hkReferencedObject, hkProcess, S_B20
+struct hkpWorldViewerBase_View5 : hkReferencedObject, hkProcess, S_B20 // src: XBOX_RETAIL_PDB 0x82ae0840 (old: FUN_00ddcc60)
 {
     hkpPhysicsContext* m24;
-    virtual ~FUN_00ddcc60() throw();
+    virtual ~hkpWorldViewerBase_View5() throw();
 };
 inline hkpActionListener::~hkpActionListener()
 {}
@@ -287,15 +288,16 @@ template <typename T, typename A> __forceinline hkArray<T, A>::~hkArray()
     clearAndDeallocate();
 }
 
-struct FUN_00d63cb0 : FUN_00ddcc60, hkpActionListener, hkpWorldPostSimulationListener
+struct hkpVehicleViewer_View7 : hkpWorldViewerBase_View5, hkpActionListener, hkpWorldPostSimulationListener // src: XBOX_RETAIL_PDB 0x82a538c0 (old: FUN_00d63cb0)
 {
     hkArray<void*> m30;
-    virtual ~FUN_00d63cb0() throw();
+    virtual ~hkpVehicleViewer_View7() throw();
 };
 // Destroys the object: calls PassMembersToTarget on each of m24->m_ppWorlds up to m24->m_numWorlds, then clears m30.
 // @fnv 0x00d63cb0
+// src: XBOX_RETAIL_PDB 0x82a538c0
 // pdb: hkpVehicleViewer::~hkpVehicleViewer | hkpVehicleViewer.obj | retail, object-file gap fill, high
-FUN_00d63cb0::~FUN_00d63cb0() throw()
+hkpVehicleViewer_View7::~hkpVehicleViewer_View7() throw()
 {
     if (m24)
     {
@@ -307,16 +309,16 @@ FUN_00d63cb0::~FUN_00d63cb0() throw()
 namespace fnv_00d63d60 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00d63d60_obj
+struct hkpVehicleViewer_View8 // src: XBOX_RETAIL_PDB 0x82a53828 (old: FUN_00d63d60_obj)
 {
     int unk00;
     unsigned short m_wSize;
     unsigned short m_u06;
 
-    void* FUN_00d63c50(int contexts);
+    void* hkpVehicleViewer_Constructor(int contexts);
 };
 
-// Allocates a 0x3c-byte object via the global allocator, sets its size, calls FUN_00d63c50(a1), and returns the result offset by 8 or null.
+// Allocates a 0x3c-byte object via the global allocator, sets its size, calls hkpVehicleViewer_Constructor(a1), and returns the result offset by 8 or null.
 // @fnv 0x00d63d60
 // src: XBOX_RETAIL_PDB 0x00d63d60
 // pdb: hkpVehicleViewer::create | hkpVehicleViewer.obj | retail, object-file gap fill, high
@@ -326,10 +328,10 @@ void* hkpVehicleViewer_create(int contexts)
     hkMemoryRouter* pAllocHolder = reinterpret_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance());
     hkMemoryAllocator* pAllocator = pAllocHolder->m_heap;
     typedef void* (__thiscall* AllocFn)(hkMemoryAllocator*, unsigned int);
-    FUN_00d63d60_obj* obj = reinterpret_cast<FUN_00d63d60_obj*>(
+    hkpVehicleViewer_View8* obj = reinterpret_cast<hkpVehicleViewer_View8*>(
         reinterpret_cast<AllocFn>((*reinterpret_cast<void***>(pAllocator))[1])(pAllocator, 0x3c));
     obj->m_wSize = 0x3c;
-    void* pResult = obj->FUN_00d63c50(contexts);
+    void* pResult = obj->hkpVehicleViewer_Constructor(contexts);
     if (pResult != 0)
     {
         return (char*)pResult + 8;
@@ -341,23 +343,23 @@ void* hkpVehicleViewer_create(int contexts)
 namespace fnv_00d63e10 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00d63e10_cls
+struct hkpVehicleViewer_View // src: XBOX_RETAIL_PDB 0x82a538c0 (old: FUN_00d63e10_cls)
 {
     int unk00;
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void FUN_00d63cb0();
+    void hkpVehicleViewer_Destructor();
 
-    FUN_00d63e10_cls* Destroy(unsigned char acFlags);
+    hkpVehicleViewer_View* Destroy(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
 // @fnv 0x00d63e10
 // pdb: hkpVehicleViewer::`scalar deleting destructor' | hkpVehicleViewer.obj | retail, vtable slot, high
-FUN_00d63e10_cls* FUN_00d63e10_cls::Destroy(unsigned char acFlags)
+hkpVehicleViewer_View* hkpVehicleViewer_View::Destroy(unsigned char acFlags)
 {
-    FUN_00d63cb0();
+    hkpVehicleViewer_Destructor();
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
@@ -400,7 +402,7 @@ __forceinline hkVtableClassRegistry* GetVtableClassRegistry(hkBuiltinTypeRegistr
 extern void hkClass_isSuperClass();
 
 namespace hkD635 {
-extern hkBuiltinTypeRegistry* DAT_01268b08;
+extern hkBuiltinTypeRegistry* hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
 }
 
 // Keep the array operations inline here; hkArray's shared declaration supplies its layout.
@@ -441,7 +443,7 @@ class VehicleViewerD635
 // pdb params: action
 void VehicleViewerD635::AddVehicle(hkReferencedObject* action)
 {
-    hkBuiltinTypeRegistry* pkReg = hkD635::DAT_01268b08;
+    hkBuiltinTypeRegistry* pkReg = hkD635::hkSingleton_s_instance_5;
     const hkClass* pkVehicleClass = GetClassByName(GetClassNameRegistry(pkReg), &d_010d17d0);
     const hkClass* pkObjClass = GetVtableClassRegistry(pkReg)->GetClassFromVirtualInstance(action);
     // The shared hkClass lacks this declaration. A member-function pointer
@@ -544,21 +546,21 @@ struct A2_00d63e00
     A2_00d63e00();
     virtual void AdjustThisAndForward_00d63e00();
 };
-struct Own_00d63e00 : A1_00d63e00, A2_00d63e00
+struct hkpVehicleViewer_View2 : A1_00d63e00, A2_00d63e00 // src: XBOX_RETAIL_PDB 0x82a53ad0 (old: Own_00d63e00)
 {
-    Own_00d63e00();
+    hkpVehicleViewer_View2();
     virtual void key_fn();
 // @fnv 0x00d63e00
 // src: GUESS 0x00d63e00 (confidence: low)
     void AdjustThisAndForward_00d63e00();
 };
-Own_00d63e00::Own_00d63e00()
+hkpVehicleViewer_View2::hkpVehicleViewer_View2()
 {}
-void Own_00d63e00::key_fn()
+void hkpVehicleViewer_View2::key_fn()
 {}
-Own_00d63e00* make_00d63e00()
+hkpVehicleViewer_View2* make_00d63e00()
 {
-    static Own_00d63e00 o;
+    static hkpVehicleViewer_View2 o;
     return &o;
 }
 
@@ -581,7 +583,7 @@ inline void removeAt(hkArray<T>& array, int index)
         array.m_data[index] = array.m_data[array.m_iElementCount];
 }
 
-class D63590List
+class hkpVehicleViewer_View3 // src: XBOX_DEBUG_PDB 0x83539f48 (old: D63590List)
 {
   public:
     int unk00;
@@ -596,7 +598,7 @@ class D63590List
 // src: HAVOK_LIB 0x00d63590
 // pdb: hkpVehicleViewer::actionRemovedCallback | hkpVehicleViewer.obj | debug, upstream name already matches, high
 // pdb params: action
-void D63590List::hkpVehicleViewer_actionRemovedCallback(unsigned int action)
+void hkpVehicleViewer_View3::hkpVehicleViewer_actionRemovedCallback(unsigned int action)
 {
     int index = indexOf(m_items, action);
     if (index != -1)

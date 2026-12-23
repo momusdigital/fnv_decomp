@@ -20,7 +20,7 @@ public:
     bool CannotSell();
     int GetSpellType();
     int FUN_0044ddc0();
-    unsigned int FUN_00401170();
+    unsigned int TESForm_GetFormType();
     void TESBoundObject_GetBoundMax(NiPoint3* point);
     NiPoint3* TESBoundObject_GetBoundMin(NiPoint3* point);
     TESBoundObject* BGSSaveFormBuffer_GetForm();

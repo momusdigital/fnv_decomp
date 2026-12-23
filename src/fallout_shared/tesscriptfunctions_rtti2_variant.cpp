@@ -555,7 +555,7 @@ struct FNVWipController_SV
 struct Actor_5c98e0_Shell
 {
     FNVActorContext* BSFile_GetDevice();
-    FNVWipController_SV* FUN_008d8520();
+    FNVWipController_SV* BSShaderNoLightingProperty_GetBaseTexture();
     void ClearLookAtTarget();
 };
 
@@ -579,11 +579,11 @@ bool __cdecl Cmd_StopLook_Execute(const ScriptParameter* apParameters, const cha
         if (actor)
         {
             actor->BSFile_GetDevice()->ExtraDataList_SetHeadTrackTargetExtra(0);
-            if (actor->FUN_008d8520())
+            if (actor->BSShaderNoLightingProperty_GetBaseTexture())
             {
-                actor->FUN_008d8520()->v648(1);
+                actor->BSShaderNoLightingProperty_GetBaseTexture()->v648(1);
                 actor->ClearLookAtTarget();
-                actor->FUN_008d8520()->v7ac(0);
+                actor->BSShaderNoLightingProperty_GetBaseTexture()->v7ac(0);
             }
         }
     }

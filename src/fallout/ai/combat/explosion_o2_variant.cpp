@@ -27,28 +27,28 @@ public:
 #include "../../../../include/bhkLiquidAction.h"
 
 void __cdecl _Deallocate(void*);
-extern NiRTTI g_01268420;
-struct FUN_009afc30_shell
+extern NiRTTI bhkLiquidAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830febdc (old: g_01268420)
+struct hkpFixedBufferCdPointCollector_View4 // src: XBOX_DEBUG_PDB 0x82d7d360 (old: FUN_009afc30_shell)
 {
     NavMeshPtr m_navMeshPtr;
     NavMesh* hkpFixedBufferCdPointCollector_getHits();
 };
-struct FUN_009afbb0_shell
+struct hkpFixedBufferCdPointCollector_View // src: XBOX_RETAIL_PDB 0x8271dd20 (old: FUN_009afbb0_shell)
 {
-    virtual ~FUN_009afbb0_shell();
-    void* FUN_009afbb0(unsigned int flags);
+    virtual ~hkpFixedBufferCdPointCollector_View();
+    void* ScalarDeletingDestructor(unsigned int flags);
     void hkpFixedBufferCdPointCollector_dtor();
 };
-extern "C" void __cdecl Object_UpdateFields_009afbe0(void*);
-struct FUN_00621100_shell
+extern "C" void __cdecl hkpFixedBufferCdPointCollector_OperatorDelete(void*);
+struct hkpCdPointCollector_View5 // src: XBOX_DEBUG_PDB 0x8280a140 (old: FUN_00621100_shell)
 {
     void __thiscall SetVtable(void);
 };
-struct FUN_009afc10_shell
+struct hkpFixedBufferCdPointCollector_View3 // src: XBOX_DEBUG_PDB 0x82d7d338 (old: FUN_009afc10_shell)
 {
     void __thiscall hkpFixedBufferCdPointCollector_dtor();
 };
-struct FUN_009afc50_shell
+struct hkpFixedBufferCdPointCollector_View5 // src: XBOX_DEBUG_PDB 0x82d7d390 (old: FUN_009afc50_shell)
 {
     char m_auiShapeKeys[0x14];
     NavMeshPtr m_navMeshPtr;
@@ -206,7 +206,7 @@ struct FUN_00cbc650_obj
     unsigned char m_1e5;
 };
 
-struct FUN_00cbc650_cls
+struct bhkLiquidAction_View2 // src: XBOX_RETAIL_PDB 0x82993130 (old: FUN_00cbc650_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -263,7 +263,7 @@ struct FUN_00cbc650_cls
 // pdb: bhkLiquidAction::LoadBinary | bhkLiquidAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void FUN_00cbc650_cls::bhkLiquidAction_LoadBinary(FUN_00cbc650_obj* volatile arStream)
+void bhkLiquidAction_View2::bhkLiquidAction_LoadBinary(FUN_00cbc650_obj* volatile arStream)
 {
     FUN_00cbc650_obj* obj = arStream;
     bhkUnaryAction_LoadBinary(obj);
@@ -287,7 +287,7 @@ struct FUN_00cbc6a0_Data
     volatile unsigned int unk14;
 };
 
-struct FUN_00cbc6a0_Class
+struct bhkLiquidAction_View3 // src: XBOX_RETAIL_PDB 0x829931c0 (old: FUN_00cbc6a0_Class)
 {
     virtual void vf00();
     virtual void vf01();
@@ -301,7 +301,7 @@ struct FUN_00cbc6a0_Class
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -317,7 +317,7 @@ struct FUN_00cbc6a0_Class
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -327,7 +327,7 @@ struct FUN_00cbc6a0_Class
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -343,7 +343,7 @@ struct FUN_00cbc6a0_Class
 // pdb: bhkLiquidAction::SaveBinary | bhkLiquidAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void FUN_00cbc6a0_Class::bhkLiquidAction_SaveBinary(unsigned char* arStream)
+void bhkLiquidAction_View3::bhkLiquidAction_SaveBinary(unsigned char* arStream)
 {
     unsigned char value;
     FUN_00cbc6a0_Data* data = vf45((int*)&value);
@@ -380,7 +380,7 @@ inline AutoMemContext::~AutoMemContext()
 {
     g_memoryContext = (int)iOldMemContext;
 }
-struct FUN_00cbc550_class
+struct bhkLiquidAction_View7 // src: XBOX_RETAIL_PDB 0x82993038 (old: FUN_00cbc550_class)
 {
     int unk00;
     int unk04;
@@ -402,23 +402,23 @@ struct FUN_00cbc550_class
     {
         return Object_DispatchCommandFour(size);
     }
-    FUN_00cbc550_class();
+    bhkLiquidAction_View7();
 };
-struct FUN_00cbca20_class
+struct bhkLiquidAction_View5 // src: XBOX_RETAIL_PDB 0x82993368 (old: FUN_00cbca20_class)
 {
-    void __thiscall bhkUnaryAction_CopyMembers(FUN_00cbc550_class* pDest, int arCloneData);
-    FUN_00cbc550_class* __thiscall bhkLiquidAction_CreateClone(int arCloneData);
+    void __thiscall bhkUnaryAction_CopyMembers(bhkLiquidAction_View7* pDest, int arCloneData);
+    bhkLiquidAction_View7* __thiscall bhkLiquidAction_CreateClone(int arCloneData);
 };
 // @fnv 0x00cbca20
 // src: XBOX_PDB 0x00cbca20
 // pdb: bhkLiquidAction::CreateClone | bhkLiquidAction.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-FUN_00cbc550_class* __thiscall FUN_00cbca20_class::bhkLiquidAction_CreateClone(int arCloneData)
+bhkLiquidAction_View7* __thiscall bhkLiquidAction_View5::bhkLiquidAction_CreateClone(int arCloneData)
 {
     AutoMemContext context;
     bhkSerializable_CloneCritLock();
-    FUN_00cbc550_class* result = new FUN_00cbc550_class();
+    bhkLiquidAction_View7* result = new bhkLiquidAction_View7();
     bhkUnaryAction_CopyMembers(result, arCloneData);
     bhkSerializable_CloneCritUnlock();
     return result;
@@ -485,8 +485,8 @@ struct GarbageCollectorObjectPtr
     int m_unk04;
 };
 
-extern const void* DAT_01267b70;
-extern const void* g_012043f8;
+extern const void* bhkNiCollisionObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830fe610 (old: DAT_01267b70)
+extern const void* bhkCollisionObject_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x8309acb0 (old: g_012043f8)
 
 GarbageCollectorObjectPtr* __cdecl bhkWorldObject_GetProperty(GarbageCollectorObjectPtr* out, void* obj, const void* rtti);
 
@@ -520,7 +520,7 @@ struct TargetClass
     virtual void vf0f();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -542,7 +542,7 @@ struct TargetClass
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf29();
     virtual void vf2a();
     virtual void vf2b();
@@ -584,10 +584,10 @@ void TargetClass::bhkLiquidAction_Init(ArgStruct* arInfo)
 
     GarbageCollectorObjectPtr gcPtr;
     void* pObj = arInfo->unk04;
-    GarbageCollectorObjectPtr* res = bhkWorldObject_GetProperty(&gcPtr, pObj, &DAT_01267b70);
+    GarbageCollectorObjectPtr* res = bhkWorldObject_GetProperty(&gcPtr, pObj, &bhkNiCollisionObject_ms_RTTI);
     if (res->m_ptr)
     {
-        DynCastHelper1* dyn = res->m_ptr->DynamicCast(&g_012043f8);
+        DynCastHelper1* dyn = res->m_ptr->DynamicCast(&bhkCollisionObject_ms_RTTI_View);
         if (dyn && dyn->unk08 && dyn->unk08->unk18)
         {
             this->bhkLiquidAction_SetTargetObject(dyn->unk08->unk18);
@@ -610,28 +610,28 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(co
 }
 
 typedef NiTArray<char*, NiTMallocInterface<char*> > NiViewerStringArray;
-class FUN_00cbd650_base
+class bhkUnaryAction_View18 // src: XBOX_RETAIL_PDB 0x82958da8 (old: FUN_00cbd650_base)
 {
   public:
     void bhkUnaryAction_GetViewerStrings(NiViewerStringArray* apStrings);
 };
-class FUN_00cbd650_cls : public FUN_00cbd650_base
+class bhkLiquidAction_View10 : public bhkUnaryAction_View18 // src: XBOX_RETAIL_PDB 0x82993f88 (old: FUN_00cbd650_cls)
 {
   public:
     void bhkLiquidAction_GetViewerStrings(NiViewerStringArray* apStrings);
 };
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
-extern const char* DAT_01268420;
+extern const char* bhkLiquidAction_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x830febdc (old: DAT_01268420)
 // @fnv 0x00cbd650
 // src: XBOX_PDB 0x00cbd650
 // pdb: bhkLiquidAction::GetViewerStrings | bhkLiquidAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void FUN_00cbd650_cls::bhkLiquidAction_GetViewerStrings(NiViewerStringArray* apStrings)
+void bhkLiquidAction_View10::bhkLiquidAction_GetViewerStrings(NiViewerStringArray* apStrings)
 {
     AutoMemContext kContext;
     bhkUnaryAction_GetViewerStrings(apStrings);
-    apStrings->Add(NiViewerStrings_NiGetViewerString_Title(DAT_01268420));
+    apStrings->Add(NiViewerStrings_NiGetViewerString_Title(bhkLiquidAction_ms_RTTI_View));
 }
 
 inline void* operator new(size_t, void* p)
@@ -893,7 +893,7 @@ struct CauseMap
     bool __thiscall FUN_00a53c30(void* key, void** out);
     void __thiscall InsertOrUpdate(void* key, void* value);
 };
-extern CauseMap DAT_011b2190;
+extern CauseMap bhkLiquidAction_LiquidListMap; // src: XBOX_RETAIL_PDB 0x83037158 (old: DAT_011b2190)
 struct CauseList
 {
     void* unk00;
@@ -914,7 +914,7 @@ void TargetClass::bhkLiquidAction_SetTargetObject(void* apObject)
         void* key = apObject;
         apObject = 0;
         unk10 = (int)key;
-        DAT_011b2190.FUN_00a53c30(key, &apObject);
+        bhkLiquidAction_LiquidListMap.FUN_00a53c30(key, &apObject);
         CauseList* list = (CauseList*)apObject;
         switch ((unsigned int)list)
         {
@@ -926,7 +926,7 @@ void TargetClass::bhkLiquidAction_SetTargetObject(void* apObject)
                 allocated->unk04 = list;
                 list = allocated;
             }
-            DAT_011b2190.InsertOrUpdate((void*)unk10, list);
+            bhkLiquidAction_LiquidListMap.InsertOrUpdate((void*)unk10, list);
             if (list)
             {
                 restore = *(volatile unsigned int*)&scope.saved;

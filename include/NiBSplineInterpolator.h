@@ -22,9 +22,9 @@ class NiBSplineInterpolator : public NiInterpolator
     virtual unsigned int vf56(unsigned short channel);
     virtual unsigned int vf57(unsigned short channel);
     virtual bool vf58(unsigned short channel);
-    virtual unsigned int vf59(unsigned short channel);
+    virtual unsigned int NiBlendAccumTransformInterpolator_GetValue(unsigned short channel);
     virtual bool vf60();
-    virtual unsigned int vf61(unsigned short channel);
+    virtual unsigned int NiBSplineInterpolator_GetAllocatedSize(unsigned short channel);
     virtual int vf62(int channel);
     virtual void vf63();
 

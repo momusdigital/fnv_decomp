@@ -9,7 +9,7 @@ class NiRenderedCubeMap : public NiRenderedTexture
     NiRenderedCubeMap() throw();
     virtual ~NiRenderedCubeMap();
 
-    void __thiscall ReleaseReference_00ee82b0();
+    void __thiscall NiRenderedCubeMap_Destructor();
 
     static NiRenderedCubeMap* Create_00ee8330(unsigned int uiFaceSize, NiRenderer* pkRenderer,
                                          NiTexture::TextureFormatPreferences& kPrefs);

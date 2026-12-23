@@ -8,7 +8,7 @@ class bhkMouseSpringAction : public bhkUnaryAction
 public:
     virtual ~bhkMouseSpringAction();
 
-    void __thiscall FUN_00c86cb0();
-    void* __thiscall FUN_004b5230(unsigned int);
+    void __thiscall bhkMouseSpringAction_Destructor();
+    void* __thiscall bhkMouseSpringAction_ScalarDeletingDestructor(unsigned int);
     static NiObject* __cdecl CreateObject();
 };

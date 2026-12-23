@@ -5,25 +5,25 @@
 #include "../../include/layout_support.h"
 #include "../../include/NiPoint3.h"
 #include "../../include/Random.h"
-extern "C" void __cdecl FUN_00b02c90();
-struct FUN_00b274a0_class
+extern "C" void __cdecl CSpeedTreeRT_SGeometry_SLeaf_Constructor();
+struct CSpeedTreeRT_SGeometry_SLeaf // src: XBOX_RETAIL_PDB 0x82826578 (old: FUN_00b274a0_class)
 {
-    void __thiscall FUN_00b02c90();
-    FUN_00b274a0_class* __thiscall ResetState();
+    void __thiscall CSpeedTreeRT_SGeometry_SLeaf_Constructor();
+    CSpeedTreeRT_SGeometry_SLeaf* __thiscall ResetState();
 };
 extern "C" void FUN_0044a450(int);
-extern int DAT_010a57fc;
+extern int std_out_of_range_vftable; // src: EXE 0x010a57fc (old: DAT_010a57fc)
 struct FUN_00b3c440_class
 {
     int* vtbl;
     int std_out_of_range_out_of_range(int a);
 };
-extern int DAT_010a31fc;
+extern int std_locale_facet_vftable; // src: EXE 0x010a31fc (old: DAT_010a31fc)
 struct FUN_00b3c910_class
 {
     void InitVTable();
 };
-extern int DAT_010a5890;
+extern int CIdvCamera_vftable; // src: EXE 0x010a5890 (old: DAT_010a5890)
 struct FUN_00b3f0a0_Class
 {
     void __thiscall SetVirtualTable_00b3f0a0();
@@ -34,9 +34,9 @@ struct FUN_00b393b0_Class
     int* vtbl;
     int __thiscall GetVtblAndValue(int a);
 };
-struct FUN_00b3c4b0_class
+struct CVec_View2 // src: XBOX_RETAIL_PDB 0x8283ebb0 (old: FUN_00b3c4b0_class)
 {
-    FUN_00b3c4b0_class* __thiscall UpdateState_00b3c4b0(int a);
+    CVec_View2* __thiscall CVec_Constructor(int a);
 };
 double __cdecl FUN_00ec6054(double);
 struct FUN_00b3c5a0_class
@@ -52,7 +52,7 @@ struct FUN_00b3c600_class
     double __thiscall ComputeRootOfSumSquares();
     void NormalizeData();
 };
-struct FUN_00b27660_class
+struct CLeafGeometry_View // src: XBOX_DEBUG_PDB 0x8306aec8 (old: FUN_00b27660_class)
 {
     unsigned char b0;
     unsigned char b1;
@@ -67,9 +67,9 @@ struct FUN_00b27660_class
     int c24;
     unsigned short w28;
     int c2c;
-    FUN_00b27660_class(int a);
+    CLeafGeometry_View(int a);
 };
-struct FUN_00b373c0_class
+struct CWindEngine // src: XBOX_RETAIL_PDB 0x82833688 (confidence: medium) (old: FUN_00b373c0_class)
 {
     float f0;
     float f4;
@@ -88,7 +88,7 @@ struct FUN_00b373c0_class
     int i38;
     float f3C;
     float f40;
-    FUN_00b373c0_class();
+    CWindEngine();
 };
 struct FUN_00b3c550_class
 {
@@ -130,10 +130,10 @@ struct FUN_00b3c470_class
     int i14;
     FUN_00b3c470_class();
 };
-struct FUN_00b3f030_Class
+struct CIdvCamera_View3 // src: XBOX_DEBUG_PDB 0x8309dda8 (old: FUN_00b3f030_Class)
 {
     int* vtbl;
-    FUN_00b3f030_Class();
+    CIdvCamera_View3();
 };
 extern const int vftable_Random[];
 void _Deallocate(void*);
@@ -200,9 +200,9 @@ class FUN_00b276f0_cls
 
     void Reset();
 };
-extern void __cdecl FormHeapFreeAndLog_00401030(void* p);
+extern void __cdecl OperatorDelete(void* p);
 // InitBuffer
-extern "C" int __cdecl Object_AllocateElementStorage_00b2e4a0(unsigned int count, int flag);
+extern "C" int __cdecl std__Allocate_14(unsigned int count, int flag);
 extern "C" void __cdecl BxLengthError_Thunk();
 struct FnvB2e080
 {
@@ -220,7 +220,7 @@ struct SpanPair
     int b;
     bool Compare(SpanPair& other);
 };
-struct FUN_00b2e250_cls
+struct std_vector_View64 // src: XBOX_DEBUG_PDB 0x83075c80 (old: FUN_00b2e250_cls)
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -228,14 +228,14 @@ struct FUN_00b2e250_cls
     unsigned int m_0c;
     unsigned int m_10;
     void Update(int newValue, int oldValue);
-    SpanPair* UpdateState_00b2e250(SpanPair* out, int unk04, unsigned int idx1, int unk14, unsigned int idx2);
+    SpanPair* std_vector_erase_23(SpanPair* out, int unk04, unsigned int idx1, int unk14, unsigned int idx2);
 };
-extern "C" int __cdecl Runtime_EvaluateValue_00b2e3f0(int, int, int);
+extern "C" int __cdecl stdext_unchecked_copy_17(int, int, int);
 struct ProbePair
 {
     unsigned int m_00;
     unsigned int m_04;
-    bool AreValuesEqual_00b16830(const ProbePair* key);
+    bool std__Vector_const_iterator_OperatorNotEquals_3(const ProbePair* key);
 };
 struct FUN_00b335c0_tmp
 {
@@ -254,14 +254,14 @@ struct FUN_00b335c0_tmp
     unsigned int unk2C;
 };
 unsigned int __cdecl std__Move(unsigned int a, unsigned int b, unsigned int c);
-struct FUN_00b335c0_cls
+struct std_vector_View128 // src: XBOX_DEBUG_PDB 0x8307f078 (old: FUN_00b335c0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int m_0c;
     unsigned int m_10;
-    ProbePair ProcessAndReturnValue_00b335c0(unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5);
+    ProbePair std_vector_erase_26(unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5);
 };
 struct FUN_00b33af0_pair
 {
@@ -286,7 +286,7 @@ struct FUN_00b33af0_iter
     unsigned int unk28;
     unsigned int unk2c;
 };
-struct FUN_00b33af0_cls
+struct std_vector_View129 // src: XBOX_DEBUG_PDB 0x830805b8 (old: FUN_00b33af0_cls)
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -294,10 +294,10 @@ struct FUN_00b33af0_cls
     unsigned int m_0c;
     unsigned int m_10;
     unsigned int m_14;
-    FUN_00b33af0_pair* UpdateState_00b33af0(FUN_00b33af0_pair* out, unsigned int unk0c, unsigned int a, unsigned int unk14,
+    FUN_00b33af0_pair* std_vector_erase_27(FUN_00b33af0_pair* out, unsigned int unk0c, unsigned int a, unsigned int unk14,
                                     unsigned int b);
 };
-extern "C" unsigned int __cdecl Runtime_EvaluateValue_00b35c30(unsigned int, unsigned int, unsigned int);
+extern "C" unsigned int __cdecl stdext_unchecked_copy_20(unsigned int, unsigned int, unsigned int);
 struct Hldr0044
 {
     int m_iWordAt00;
@@ -308,10 +308,10 @@ struct Hldr0044
 extern "C" void __stdcall FUN_00ec7894(Hldr0044* p, void* dat);
 extern "C" void __cdecl FormHeap_Allocate(unsigned int scaled);
 extern "C" int DAT_01140ef8;
-extern "C" int DAT_010176f8;
+extern "C" int std_bad_alloc_vftable; // src: EXE 0x010176f8 (old: DAT_010176f8)
 // @fnv 0x00b35f00
-// src: GUESS 0x00b35f00 (confidence: low)
-extern "C" void __cdecl Object_UpdateFields_00b35f00(unsigned int n)
+// src: GUESS 0x00b35f00 (confidence: high)
+extern "C" void __cdecl std__Allocate_15(unsigned int n)
 {
     Hldr0044 h;
     unsigned int tmp;
@@ -326,7 +326,7 @@ extern "C" void __cdecl Object_UpdateFields_00b35f00(unsigned int n)
         {
             tmp = 0;
             h.Init(&tmp);
-            h.m_iWordAt00 = (int)&DAT_010176f8;
+            h.m_iWordAt00 = (int)&std_bad_alloc_vftable;
             FUN_00ec7894(&h, &DAT_01140ef8);
         }
     }
@@ -344,7 +344,7 @@ struct FUN_00b31270
     FUN_00b31270();
     ~FUN_00b31270();
 };
-struct FUN_00449fd0
+struct std_vector_View8 // src: XBOX_DEBUG_PDB 0x8250eec8 (old: FUN_00449fd0)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -352,20 +352,20 @@ struct FUN_00449fd0
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    FUN_00449fd0();
-    ~FUN_00449fd0();
+    std_vector_View8();
+    ~std_vector_View8();
 };
-struct FUN_00b37590
+struct CIdvBezierSpline_View3 // src: XBOX_RETAIL_PDB 0x828439c0 (old: FUN_00b37590)
 {
     float m_00;
     float m_04;
     float m_08;
     FUN_00b31270 m_0c;
     FUN_00b31270 m_24;
-    FUN_00449fd0 m_3c;
+    std_vector_View8 m_3c;
     FUN_00b31270 m_54;
     FUN_00b31270 m_6c;
-    FUN_00b37590();
+    CIdvBezierSpline_View3();
 };
 struct LocalScratch
 {
@@ -464,30 +464,30 @@ struct LocalScratch
     unsigned int unk170;
     unsigned int unk174;
 };
-FUN_00449fd0::FUN_00449fd0()
+std_vector_View8::std_vector_View8()
 {}
-FUN_00449fd0::~FUN_00449fd0()
+std_vector_View8::~std_vector_View8()
 {}
-struct FUN_00b3c660_cls
+struct CVec // src: XBOX_RETAIL_PDB 0x8283ebb0 (old: FUN_00b3c660_cls)
 {
     float data[5];
     int count;
-    FUN_00b3c660_cls(int n);
-    ~FUN_00b3c660_cls();
-    FUN_00b3c660_cls ProcessEntries_00b3c660(FUN_00b3c660_cls* other);
+    CVec(int n);
+    ~CVec();
+    CVec ProcessEntries_00b3c660(CVec* other);
 };
-struct FUN_00aa7830_cls
+struct CVec_View // src: XBOX_RETAIL_PDB 0x8283ebb0 (old: FUN_00aa7830_cls)
 {
     float data[5];
     int count;
-    FUN_00aa7830_cls(int n);
-    ~FUN_00aa7830_cls();
+    CVec_View(int n);
+    ~CVec_View();
 };
 struct FUN_00b3c750_cls
 {
     float data[5];
     int count;
-    FUN_00aa7830_cls __thiscall Subtract(const FUN_00b3c5a0_class* other);
+    CVec_View __thiscall Subtract(const FUN_00b3c5a0_class* other);
 };
 struct FUN_00aa7830_holder
 {
@@ -498,8 +498,8 @@ struct ScaledVec6
     float m_v[6];
     ScaledVec6(int n)
     {
-        FUN_00b3c4b0_class* p = reinterpret_cast<FUN_00b3c4b0_class*>(this);
-        p->UpdateState_00b3c4b0(n);
+        CVec_View2* p = reinterpret_cast<CVec_View2*>(this);
+        p->CVec_Constructor(n);
     }
     ~ScaledVec6()
     {
@@ -533,20 +533,20 @@ struct FNV_00b3c930_Member
     FNV_00b3c930_Member();
     ~FNV_00b3c930_Member();
 };
-struct FUN_00b3c930_Obj
+struct CRegion_View // src: XBOX_RETAIL_PDB 0x828450a0 (old: FUN_00b3c930_Obj)
 {
     FNV_00b3c930_Member m00;  // +0x00
     FNV_00b3c930_Member m18;  // +0x18
-    void FNV_00b3cc30();
-    FUN_00b3c930_Obj();
-    ~FUN_00b3c930_Obj();
+    void CRegion_Initialize();
+    CRegion_View();
+    ~CRegion_View();
 };
 struct SubB3
 {
     int unk[6];
     SubB3();
 };
-struct FUN_00b3cd60
+struct SIdvLeafInfo // src: XBOX_DEBUG_PDB 0x83099528 (old: FUN_00b3cd60)
 {
     bool m_b00;
     float m_f04;
@@ -566,7 +566,7 @@ struct FUN_00b3cd60
     int m_i50;
     int m_i54;
 
-    FUN_00b3cd60();
+    SIdvLeafInfo();
 };
 // ClearString : forwards to a string-like member stored at +0x14 and resets it.
 struct StringLike
@@ -610,11 +610,11 @@ struct FNV_00b3efe0_Obj
     unsigned int GetElementAtOffset();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_00b37880_class
+struct CIdvBezierSpline_View5 // src: XBOX_RETAIL_PDB 0x82843a20 (old: FUN_00b37880_class)
 {
-    void __thiscall FUN_00b37880();
+    void __thiscall CIdvBezierSpline_Destructor();
 };
-struct FUN_00b3fdd0_class
+struct SIdvBranchInfo_View2 // src: XBOX_DEBUG_PDB 0x830a0708 (old: FUN_00b3fdd0_class)
 {
     int unk00;
     int unk04;
@@ -639,20 +639,20 @@ struct FUN_00b3fdd0_class
     int unk50;
     int unk54;
     int unk58;
-    FUN_00b37880_class* unk5c;
-    void __thiscall SIdvBranchInfo_SetFlexibilityScale(FUN_00b37880_class* pSpline);
+    CIdvBezierSpline_View5* unk5c;
+    void __thiscall SIdvBranchInfo_SetFlexibilityScale(CIdvBezierSpline_View5* pSpline);
 };
-extern int DAT_010173e8;
-struct FUN_00b3c3b0_Sub
+extern int std_logic_error_vftable; // src: EXE 0x010173e8 (old: DAT_010173e8)
+struct std_basic_string_View26 // src: XBOX_RETAIL_PDB 0x82337210 (old: FUN_00b3c3b0_Sub)
 {
-    void __thiscall fopen_0044a730(int a, int b);
+    void __thiscall std_basic_string__Tidy(int a, int b);
 };
 struct FUN_00b3c3b0_Class
 {
     int* unk00;
     int unk04;
     int unk08;
-    FUN_00b3c3b0_Sub unk0c;
+    std_basic_string_View26 unk0c;
 
     void __thiscall FUN_00ec79a1();
     void __thiscall Initialize();
@@ -664,14 +664,14 @@ struct PtrVector
     void** m_ppLast;   // +0x10
     void** m_ppEnd;    // +0x14
 
-    void*& EvaluateValue_00b31230(unsigned int uiPos);
+    void*& std_vector_OperatorIndex_7(unsigned int uiPos);
 };
 unsigned int FUN_00ec7c56();
 struct FUN_00b2ac30_t
 {
     int* m_00;
     int m_04;
-    bool EvaluateValue_00b2ac30(FUN_00b2ac30_t* other);
+    bool std__Vector_const_iterator_OperatorEquals_2(FUN_00b2ac30_t* other);
 };
 extern const double DAT_010a4d90;
 double __cdecl FUN_00ec9f30(double value);
@@ -695,7 +695,7 @@ struct ElemAlloc
 {
     char c;
 };
-void __cdecl Object_ProcessState_00b35ca0(int* pFirst, unsigned int ItemUpdateArray, const int& kVal, ElemAlloc& kAl);
+void __cdecl stdext_unchecked_uninitialized_fill_n_2(int* pFirst, unsigned int ItemUpdateArray, const int& kVal, ElemAlloc& kAl);
 class IntVector
 {
   public:
@@ -707,10 +707,10 @@ class IntVector
     int* m_pRecordEnd;
 
     bool ResizeArray(unsigned int ItemUpdateArray);
-    void UpdateState_00b17f50();
-    void UpdateFields_00b32600(unsigned int ItemUpdateArray, const int& kVal);
+    void std_vector__Tidy_12();
+    void std_vector__Construct_n(unsigned int ItemUpdateArray, const int& kVal);
 };
-struct S_00b3db50
+struct std_vector_View146 // src: XBOX_DEBUG_PDB 0x8309a578 (old: S_00b3db50)
 {
     int m0;
     int m4;
@@ -718,7 +718,7 @@ struct S_00b3db50
     int mC;
     int m10;
     int m14;
-    void UpdateState_00b3db50();
+    void std_vector__Tidy_21();
 };
 struct Item32780
 {
@@ -734,22 +734,22 @@ struct ItemArrayStorage
     int m_00, m_04, m_08;
     Item32780* m_0c;
     Item32780* m_10;
-    bool UpdateState_00b1f590(int n);
-    void UpdateFields_00b32c60();
-    void InitializeFilledElements_00b32780(int n, const Item32780* value);
+    bool std_vector__Buy_12(int n);
+    void std_vector__Tidy_18();
+    void std_vector__Construct_n_2(int n, const Item32780* value);
 };
-extern void __cdecl Object_ProcessEntries_00b360a0(Item32780*, int, const Item32780*, void*, unsigned char, unsigned char);
-extern "C" void* __cdecl Object_ProcessAndReturnValue_00b35b60(unsigned int, unsigned int, unsigned int);
-struct S_B33030
+extern void __cdecl std__Uninit_fill_n_19(Item32780*, int, const Item32780*, void*, unsigned char, unsigned char);
+extern "C" void* __cdecl stdext_unchecked_copy_19(unsigned int, unsigned int, unsigned int);
+struct std_vector_View69 // src: XBOX_DEBUG_PDB 0x8307fc10 (confidence: medium) (old: S_B33030)
 {
     int unk00[3];
     unsigned int m_pHeadNode;
     unsigned int m_last;
     unsigned int m_kRayEnd;
 
-    void __thiscall ForwardCall_00b33110(unsigned int, unsigned int);
+    void __thiscall std_vector__Destroy_13(unsigned int, unsigned int);
 
-    ProbePair UpdateState_00b33030(ProbePair first, ProbePair last);
+    ProbePair std_vector_erase_25(ProbePair first, ProbePair last);
 };
 struct CheckedTag
 {
@@ -781,7 +781,7 @@ struct FUN_00b29fd0_Params
     float f2c;
     float f30;
 };
-struct FUN_00b29fd0_cls
+struct CLightingEngine // src: XBOX_RETAIL_PDB 0x828337c0 (old: FUN_00b29fd0_cls)
 {
     int unk00;
     FUN_00b29fd0_Params m_04;
@@ -791,12 +791,12 @@ struct FUN_00b29fd0_cls
     int unk74;
     int unk78;
     FUN_00b29fd0_Params m_7c;
-    FUN_00b29fd0_cls* CLightingEngine_CLightingEngine();
+    CLightingEngine* CLightingEngine_CLightingEngine();
 };
-struct FUN_00b3f070 : FUN_00b3f0a0_Class
+struct CIdvCamera_View : FUN_00b3f0a0_Class // src: XBOX_RETAIL_PDB 0x8282ef98 (confidence: medium) (old: FUN_00b3f070)
 {
     void SetVirtualTable_00b3f0a0();
-    virtual ~FUN_00b3f070();
+    virtual ~CIdvCamera_View();
 };
 
 namespace eraseb2d {
@@ -1387,7 +1387,7 @@ struct AsVector : AsContainer
     {
         return AsUncheckedUninitCopy(_First, _Last, _Ptr, _Alval);
     }
-    AsIterator EvaluateValue_00b2def0(AsConstIterator _Where);
+    AsIterator std_vector_erase_22(AsConstIterator _Where);
 };
 inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvector)
 {
@@ -1400,10 +1400,10 @@ inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvecto
 using namespace eraseb2d;
 
 // @fnv 0x00b2def0
-// src: GUESS 0x00b2def0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83073d68
 // pdb: SIdvTreeInfo::operator= | TreeEngine.obj | debug, object-file run extension, low
 // pdb params: __that
-AsIterator AsVector::EvaluateValue_00b2def0(AsConstIterator _Where)
+AsIterator AsVector::std_vector_erase_22(AsConstIterator _Where)
 {
     AsUncheckedCopy(_Where._Myptr + 1, _Mylast, _Where._Myptr);
     _Destroy(_Mylast - 1, _Mylast);
@@ -1465,7 +1465,7 @@ struct PointerVectorStorage : ::std::_Container_base_aux_alloc_real< ::std::allo
         ::std::_Destroy_range(start, finish, _Alval);
     }
 // src: GUESS 0x00b17f50 (confidence: low)
-    void UpdateState_00b17f50()
+    void std_vector__Tidy_12()
     {
         if (first)
         {
@@ -1481,13 +1481,14 @@ struct PointerVectorStorage : ::std::_Container_base_aux_alloc_real< ::std::allo
     }
 };
 
-struct FUN_00b355d0 : PointerVectorStorage
+struct std_vector_View23 : PointerVectorStorage // src: XBOX_RETAIL_PDB 0x8283f738 (old: FUN_00b355d0)
 {
-    FUN_00b355d0(const FUN_00b355d0& source);
+    std_vector_View23(const std_vector_View23& source);
 };
 
 // @fnv 0x00b355d0
-FUN_00b355d0::FUN_00b355d0(const FUN_00b355d0& source) : PointerVectorStorage(source._Alval)
+// src: GUESS 0x00b355d0 (confidence: high)
+std_vector_View23::std_vector_View23(const std_vector_View23& source) : PointerVectorStorage(source._Alval)
 {
     if (ResizeArray(source.size()))
     {
@@ -1497,7 +1498,7 @@ FUN_00b355d0::FUN_00b355d0(const FUN_00b355d0& source) : PointerVectorStorage(so
         }
         catch (...)
         {
-            UpdateState_00b17f50();
+            std_vector__Tidy_12();
             throw;
         }
     }

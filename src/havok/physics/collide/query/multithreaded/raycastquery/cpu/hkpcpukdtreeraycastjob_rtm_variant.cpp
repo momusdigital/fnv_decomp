@@ -10,7 +10,7 @@ struct FUN_00e4dd90_shell
 {
     void __thiscall hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(float* output);
 };
-struct FUN_00e4dde0
+struct hkKdTreeCpuBroadphaseBundleCastCollector // src: EXE 0x010ec614 (old: FUN_00e4dde0)
 {
     virtual void Vfn0();
     int unk04;
@@ -48,10 +48,10 @@ struct FUN_00e4dde0
     int unk84;
     int unk88;
     int unk8C;
-    FUN_00e4dde0();
+    hkKdTreeCpuBroadphaseBundleCastCollector();
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00e4e3c0
+struct hkKdTreeBundleCastCollector_View // src: EXE 0x010d4050 (old: FUN_00e4e3c0)
 {
     int m_i04;
     int m_i08;
@@ -89,21 +89,22 @@ struct FUN_00e4e3c0
     int m_i88;
     int m_i8c;
 
-    FUN_00e4e3c0();
+    hkKdTreeBundleCastCollector_View();
 
 // @fnv 0x00e4e3c0
+// src: XBOX_RETAIL_PDB 0x82b65ca0
 // pdb: hkKdTreeCpuBroadphaseBundleCastCollector::`scalar deleting destructor' | hkpCpuKdTreeRayCastJob.obj | retail, vtable slot, high
-    virtual ~FUN_00e4e3c0()
+    virtual ~hkKdTreeBundleCastCollector_View()
     {}
 
     static void operator delete(void* apMemory)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
-        reinterpret_cast<hkMemoryAllocator*>(pAllocator)->blockFree(apMemory, sizeof(FUN_00e4e3c0));
+        reinterpret_cast<hkMemoryAllocator*>(pAllocator)->blockFree(apMemory, sizeof(hkKdTreeBundleCastCollector_View));
     }
 };
-FUN_00e4e3c0::FUN_00e4e3c0()
+hkKdTreeBundleCastCollector_View::hkKdTreeBundleCastCollector_View()
 {
     m_i04 = 0;
 }
@@ -220,17 +221,17 @@ struct FloatMatrix3
     LocalM128 col2;
 };
 
-void __cdecl Object_ProcessAndReturnValue_00e2ab00(InputStruct* input, FloatMatrix3* m1, FloatMatrix3* m2);
-void __cdecl hkKdTreeUtils_castRayBundleIterative(unsigned char* out, void* a1, FloatMatrix3* end, FloatMatrix3* m2, FUN_00e4dde0* rayMask,
+void __cdecl hkKdTreeRayCastJobUtil_makeBundleFromInputs(InputStruct* input, FloatMatrix3* m1, FloatMatrix3* m2);
+void __cdecl hkKdTreeUtils_castRayBundleIterative(unsigned char* out, void* a1, FloatMatrix3* end, FloatMatrix3* m2, hkKdTreeCpuBroadphaseBundleCastCollector* rayMask,
                           int flag);
-extern int DAT_011b3830[];
+extern int hkAabbTreeQueryUtilsData_s_numRaysToMask[]; // src: XBOX_RETAIL_PDB 0x83037e90 (old: DAT_011b3830)
 
 // @fnv 0x00e2acf0
-// src: GUESS 0x00e2acf0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b3acd8
 // pdb: hkTreeRayCastJobUtil::castRayBundleKdTree | hkpRayCastQueryJobUtils.obj | retail, object-file run extension, low
 // pdb params: kdTree, command, filter, earlyHitFractionInOut, collidableCache, shapeCache, transformCache, resultLocalArray, numResultsInOut
 // pdb locals: kdFromBundle, localResults, kdCurrentBundledCommand, kBundleCollector, kdToBundle
-void hkKdTreeUtils_castRayBundleIterative_ProcessEntries_00e2acf0(void* a1, InputStruct* a2, void* a3, float* a4)
+void hkTreeRayCastJobUtil_castRayBundleKdTree(void* a1, InputStruct* a2, void* a3, float* a4)
 {
     if (!a1)
         return;
@@ -250,7 +251,7 @@ void hkKdTreeUtils_castRayBundleIterative_ProcessEntries_00e2acf0(void* a1, Inpu
         local.saved[j] = a2->saved[j];
     }
 
-    FUN_00e4dde0 obj;
+    hkKdTreeCpuBroadphaseBundleCastCollector obj;
     obj.unk04 = (int)a3;
     obj.unk08 = (int)a2;
     obj.unk0C = (int)&local;
@@ -262,10 +263,10 @@ void hkKdTreeUtils_castRayBundleIterative_ProcessEntries_00e2acf0(void* a1, Inpu
 
     FloatMatrix3 m1;
     FloatMatrix3 m2;
-    Object_ProcessAndReturnValue_00e2ab00(a2, &m1, &m2);
+    hkKdTreeRayCastJobUtil_makeBundleFromInputs(a2, &m1, &m2);
 
     unsigned char result;
-    hkKdTreeUtils_castRayBundleIterative(&result, a1, &m1, &m2, &obj, DAT_011b3830[a2->count]);
+    hkKdTreeUtils_castRayBundleIterative(&result, a1, &m1, &m2, &obj, hkAabbTreeQueryUtilsData_s_numRaysToMask[a2->count]);
 
     for (int k = 0; k < a2->count; k++)
     {

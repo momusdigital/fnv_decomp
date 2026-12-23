@@ -121,7 +121,7 @@ struct StringMap
     unsigned int unk08;
     unsigned int unk0c;
 
-    void FUN_00d87790(NameFlag ops);
+    void hkCachedHashMap_Constructor(NameFlag ops);
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
     void* GetValue(const char* aKey, int aDefault);
     void FreeBuffer();
@@ -137,7 +137,7 @@ void ClearMatchingRefs(FirstNode* pNodesToClear, FirstNode* pKeyNodes)
     flag.m_bValue = 0;
 
     StringMap nodeMap;
-    nodeMap.FUN_00d87790(flag);
+    nodeMap.hkCachedHashMap_Constructor(flag);
 
     if (pKeyNodes != 0)
     {

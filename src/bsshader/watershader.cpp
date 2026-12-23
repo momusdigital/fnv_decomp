@@ -87,11 +87,11 @@ WaterShader::WaterShader()
     m_spTexture4 = 0;
     m_spFirstTexture = 0;
     WaterShaderTextures = 0;
-    DAT_011ff370 = this;
-    DAT_011ff104 = false;
-    DAT_011ff103 = false;
-    DAT_011ff102 = false;
-    DAT_011ff458 = NiColorA(0.0f, 0.0f, 0.0f, 0.0f);
+    WaterShader_pInstance = this;
+    WaterShader_bUnderWater = false;
+    WaterShader_bNoReflections = false;
+    WaterShader_bNoRefractions = false;
+    WaterShader_pNormalOffset = NiColorA(0.0f, 0.0f, 0.0f, 0.0f);
     if (fnv_particle_shader_renderer_level <= 2)
         DAT_011ff100 = false;
     memset(&DAT_011ff118, 0, sizeof(DAT_011ff118.count) + sizeof(DAT_011ff118.active));
@@ -106,7 +106,7 @@ BSShader* WaterShader::CreateShader()
 {
     WaterShaderThreadState* threadState = WaterShaderGetThreadState();
     WaterShaderMemContext m_uiMemoryContext(threadState, 29);
-    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create(DAT_011f9508, 4, 1);
+    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create(BSShaderManager_pRenderer, 4, 1);
     declaration->SetEntry(0, 0, (NiShaderDeclaration::ShaderParameter)0, (NiShaderDeclaration::ShaderParameterType)2, 0);
     declaration->SetEntry(1, 3, (NiShaderDeclaration::ShaderParameter)3, (NiShaderDeclaration::ShaderParameterType)2, 0);
     declaration->SetEntry(2, 5, (NiShaderDeclaration::ShaderParameter)4, (NiShaderDeclaration::ShaderParameterType)4, 0);
@@ -122,21 +122,21 @@ BSShader* WaterShader::CreateShader()
     return shader;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
-extern GlobalObjectO2_00a7b610 WaterShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011ff498 (old: g_011ff498)
+extern NiRTTI_View3 WaterShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011ff498 (old: g_011ff498)
 
 // @fnv 0x00b827b0
 // src: COMMUNITY 0x00b827b0
-GlobalObjectO2_00a7b610* __cdecl WaterShader_GetRTTI()
+NiRTTI_View3* __cdecl WaterShader_GetRTTI()
 {
     return &WaterShader_ms_RTTI;
 }
 
 extern "C" void __cdecl _delete(void*, int);
 
-struct FUN_00b86db0_shell
+struct WaterShader_View3 // src: XBOX_RETAIL_PDB 0x828b7f40 (old: FUN_00b86db0_shell)
 {
     void* WaterShader_ScalarDtor(int);
 };
@@ -145,7 +145,7 @@ struct FUN_00b86db0_shell
 // @fnv 0x00b86db0
 // src: XBOX_RETAIL_PDB 0x00b86db0
 // pdb: WaterShader::`scalar deleting destructor' | WaterShader.obj | retail, object-file gap fill, high
-void* FUN_00b86db0_shell::WaterShader_ScalarDtor(int aiFlags)
+void* WaterShader_View3::WaterShader_ScalarDtor(int aiFlags)
 {
     extern void __cdecl FUN_00b824b0();
     FUN_00b824b0();
@@ -154,7 +154,7 @@ void* FUN_00b86db0_shell::WaterShader_ScalarDtor(int aiFlags)
     return this;
 }
 
-extern unsigned int DAT_011f91e4;
+extern unsigned int BSShaderManager_eCurrentPass; // src: XBOX_RETAIL_PDB 0x83091fa4 (old: DAT_011f91e4)
 void __cdecl BSRenderState_SetWireframeEnable(int, int);
 void __cdecl _FUN_00b98070(int, int);
 struct FUN_00b86b80_inner
@@ -178,7 +178,7 @@ struct FUN_00b86b80_arg
 void __stdcall WaterShader_SetStencil(FUN_00b86b80_arg* apArg)
 {
     FUN_00b86b80_inner* pInner = apArg->m_p;
-    unsigned int mode = DAT_011f91e4;
+    unsigned int mode = BSShaderManager_eCurrentPass;
     if (pInner && (pInner->m_flags & 0x10000) > 0)
         BSRenderState_SetWireframeEnable(0, 0);
     if (mode != 0x288 && mode != 0x289 && pInner->m_b60 != 0)
@@ -311,14 +311,14 @@ struct WaterConstantState
 {
     void SetNodeValue(unsigned int, unsigned int, unsigned int);
 };
-extern WaterConstantState* __cdecl FUN_00e7f5d0();
-extern void __cdecl FUN_00e804d0(NiD3DPass**);
+extern WaterConstantState* __cdecl NiD3DRenderStateGroup_GetFreeRenderStateGroup();
+extern void __cdecl NiD3DPass_CreateNewPass(NiD3DPass**);
 extern void __cdecl AssignStageFromPool(Stage112**);
 extern void __cdecl ConfigureBeamStage(Stage112*, unsigned int, unsigned int, unsigned int, unsigned int);
 static __forceinline void AssignPassConstant(NiD3DPass* pass, unsigned int index, unsigned int kind, unsigned int stages)
 {
     if (!reinterpret_cast<WaterConstantState*&>(pass->m_pkRenderStateGroup))
-        reinterpret_cast<WaterConstantState*&>(pass->m_pkRenderStateGroup) = FUN_00e7f5d0();
+        reinterpret_cast<WaterConstantState*&>(pass->m_pkRenderStateGroup) = NiD3DRenderStateGroup_GetFreeRenderStateGroup();
     reinterpret_cast<WaterConstantState*&>(pass->m_pkRenderStateGroup)->SetNodeValue(index, kind, stages);
 }
 template <class T> static __forceinline void AssignWaterShader(NiPointer<T>& dst, T* src)
@@ -356,7 +356,7 @@ bool Water112::WaterShader_LoadStagesAndPasses()
         NiD3DPass** slot = (NiD3DPass**)&spRenderPass[iPass];
         if ((*slot) == 0)
         {
-            FUN_00e804d0(slot);
+            NiD3DPass_CreateNewPass(slot);
             StagePtr112 declaration;
             AssignStageFromPool(&declaration.p);
             ConfigureBeamStage(declaration.p, 0, 3, 2, 1);
@@ -670,7 +670,7 @@ struct ShaderState
     int unk20;
     TextureBindings* bindings;
 };
-extern ShaderState* DAT_0126f74c;
+extern ShaderState* NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
 extern TextureReceiver* DAT_011f943c;
 extern void* DAT_011f9510;
 struct MaterialProperties
@@ -842,8 +842,8 @@ struct MaterialShader
 // pdb locals: uiCurrentPass, ppass, pkWaterProp
 void MaterialShader::BindMaterialTextures(ShaderArgument* argument)
 {
-    unsigned int mode = DAT_011f91e4;
-    ShaderState* state = DAT_0126f74c;
+    unsigned int mode = BSShaderManager_eCurrentPass;
+    ShaderState* state = NiD3DShader_m_spCurrentPass;
     MaterialProperties* properties = argument->properties;
     state->bindings->slots[0]->texture = 0;
     state->bindings->slots[1]->texture = 0;
@@ -1605,11 +1605,11 @@ struct WaterFog
     float power;
 };
 
-extern WaterGeometry** DAT_011f91e0;
+extern WaterGeometry** BSShaderManager_pCurrentRenderPass; // src: XBOX_RETAIL_PDB 0x83091fa0 (old: DAT_011f91e0)
 
 extern WaterVec4 DAT_011fa2a0, DAT_011f4288;
 
-extern WaterVec3 DAT_011f474c;
+extern WaterVec3 NiRenderer_PosAdjust; // src: XBOX_RETAIL_PDB 0x83105cdc (old: DAT_011f474c)
 
 extern unsigned char DAT_011f91c4;
 
@@ -1621,7 +1621,7 @@ extern float DAT_011ff108;
 
 WaterFog* BSShaderManager_GetFogProperty(int);
 
-void UpdateRendererStateCount(int, int);
+void BSRenderState_SetStencilEnable(int, int);
 
 void BSRenderState_SetStencilFunc(int, int, unsigned int, int);
 
@@ -1682,7 +1682,7 @@ __forceinline void SetWaterAlpha(WaterMaterial* material, unsigned int mode)
     if (mode != 0x29a && mode != 0x2ab)
     {
 
-        UpdateRendererStateCount(1, 0);
+        BSRenderState_SetStencilEnable(1, 0);
 
         BSRenderState_SetStencilFunc(2, 255, material->alpha, 0);
 
@@ -1693,7 +1693,7 @@ __forceinline void SetWaterAlpha(WaterMaterial* material, unsigned int mode)
         return;
     }
 
-    UpdateRendererStateCount(1, 0);
+    BSRenderState_SetStencilEnable(1, 0);
 
     BSRenderState_SetStencilFunc(2, 255, material->alpha, 0);
 
@@ -1713,9 +1713,9 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
 
     WaterSetup* volatile savedSetup = this;
 
-    unsigned int mode = DAT_011f91e4;
+    unsigned int mode = BSShaderManager_eCurrentPass;
 
-    WaterGeometry* geometry = *DAT_011f91e0;
+    WaterGeometry* geometry = *BSShaderManager_pCurrentRenderPass;
 
     void* world = &geometry->unk068;
 
@@ -1732,7 +1732,7 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
 
     WaterVec4 light = DAT_011fa2a0;
 
-    WaterVec3 vDifference = WaterVec3(light.x, light.y, light.z) - DAT_011f474c;
+    WaterVec3 vDifference = WaterVec3(light.x, light.y, light.z) - NiRenderer_PosAdjust;
 
     (*reinterpret_cast<WaterVec4*>(DAT_011ff588)) = WaterVec4(vDifference.x, vDifference.y, vDifference.z, 0);
 
@@ -1760,7 +1760,7 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
 
     DAT_011ff5e4 = DAT_011ff108;
 
-    WaterVec3 vCamera = DAT_011f474c;
+    WaterVec3 vCamera = NiRenderer_PosAdjust;
 
     DAT_011ff558.x = DAT_011ff5e8.x = vCamera.x;
 
@@ -1855,7 +1855,7 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
     NiD3DShaderConstantMap* vertex = setup->vertex;
     if (vertex)
     {
-        NiD3DShaderProgram* shader = reinterpret_cast<NiD3DPass*>(DAT_0126f74c)->m_spPixelShader.m_pObject;
+        NiD3DShaderProgram* shader = reinterpret_cast<NiD3DPass*>(NiD3DShader_m_spCurrentPass)->m_spPixelShader.m_pObject;
         if (shader)
             vertex->ConfigureShaderConstantMap(shader, reinterpret_cast<NiGeometry*>(geometry),
                 static_cast<const NiSkinInstance*>(geometryData), static_cast<const NiSkinPartition::Partition*>(0),
@@ -1867,7 +1867,7 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
     NiD3DShaderConstantMap* pixel = setup->pixel;
     if (pixel)
     {
-        NiD3DShaderProgram* shader = reinterpret_cast<NiD3DPass*>(DAT_0126f74c)->m_spVertexShader.m_pObject;
+        NiD3DShaderProgram* shader = reinterpret_cast<NiD3DPass*>(NiD3DShader_m_spCurrentPass)->m_spVertexShader.m_pObject;
         if (shader)
             pixel->ConfigureShaderConstantMap(shader, reinterpret_cast<NiGeometry*>(geometry),
                 static_cast<const NiSkinInstance*>(geometryData), static_cast<const NiSkinPartition::Partition*>(0),

@@ -14,13 +14,13 @@ class CommandEffect : public ActiveEffect
 public:
     CommandEffect(MagicCaster*, MagicItem*, EffectItem*);
     virtual CommandEffect* Copy();
-    void CheckTarget_0080b640(const char*);
-    void Start_0080b660();
-    void Update_0080b6f0(int);
-    void Finish_0080b7c0();
+    void CheckTarget(const char*);
+    void CommandEffect_Start();
+    void CommandEffect_Update(int);
+    void CommandEffect_Finish();
 
     MagicCaster* FUN_0045cd60();
-    void FUN_00804210(int);
+    void ActiveEffect_Dispel(int);
 };
 
 // pdb: class CommandCreatureEffect, size 0x48, bases: CommandEffect, 0 members
@@ -55,10 +55,10 @@ CommandEffect* CommandEffect::Copy()
 }
 
 // @fnv 0x0080b640
-// src: XBOX_PDB 0x0080b640
+// src: XBOX_DEBUG_PDB 0x82b23620 (was XBOX_PDB)
 // pdb: CommandEffect::CheckTarget | CommandEffect.obj | debug, vtable slot, medium
 // pdb params: apTarget
-void CommandEffect::CheckTarget_0080b640(const char* apName)
+void CommandEffect::CheckTarget(const char* apName)
 {
     reinterpret_cast<const ActorValueInfo*>(this)->SetScriptName(apName);
 }
@@ -66,13 +66,13 @@ void CommandEffect::CheckTarget_0080b640(const char* apName)
 void __cdecl CommandEffect_InitCommandedActor(Actor*, Actor*);
 
 // @fnv 0x0080b660
-// src: XBOX_PDB 0x0080b660
+// src: XBOX_RETAIL_PDB 0x825c28f8 (was XBOX_PDB)
 // pdb: CommandEffect::Start | CommandEffect.obj | retail, vtable slot, high
 // pdb locals: pcaster, ptarget
-void CommandEffect::Start_0080b660()
+void CommandEffect::CommandEffect_Start()
 {
-    Actor* pSourceActor = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : (Actor*)0;
-    Actor* pCasterActor = FUN_0045cd60() ? FUN_0045cd60()->FUN_00815410() : (Actor*)0;
+    Actor* pSourceActor = FUN_0059bb30() ? FUN_0059bb30()->MagicTarget_GetTargetAsActor() : (Actor*)0;
+    Actor* pCasterActor = FUN_0045cd60() ? FUN_0045cd60()->MagicCaster_GetCasterAsActor() : (Actor*)0;
     if (pSourceActor && pCasterActor)
         CommandEffect_InitCommandedActor(pSourceActor, pCasterActor);
 }
@@ -80,10 +80,10 @@ void CommandEffect::Start_0080b660()
 void CommandEffect_CleanupCommandedActor(Actor*, Actor*, int);
 
 // @fnv 0x0080b7c0
-// src: XBOX_PDB 0x0080b7c0
+// src: XBOX_RETAIL_PDB 0x825c2a40 (was XBOX_PDB)
 // pdb: CommandEffect::Finish | CommandEffect.obj | retail, vtable slot, high
 // pdb locals: pcaster, ptarget
-void CommandEffect::Finish_0080b7c0()
+void CommandEffect::CommandEffect_Finish()
 {
     Actor* ptarget =
         ((BSThread*)this)->GetThreadID() ? ((MagicTarget*)((BSThread*)this)->GetThreadID())->GetOwnerActor() : 0;
@@ -285,28 +285,28 @@ class EffectHost
 };
 void __cdecl CommandEffect_UpdateCommandedActor(void*, void*);
 // @fnv 0x0080b6f0
-// src: XBOX_PDB 0x0080b6f0
+// src: XBOX_RETAIL_PDB 0x825c2978 (was XBOX_PDB)
 // pdb: CommandEffect::Update | CommandEffect.obj | retail, vtable slot, high
 // pdb params: afSecondsElapsed
 // pdb locals: pcaster, ptarget
-void CommandEffect::Update_0080b6f0(int)
+void CommandEffect::CommandEffect_Update(int)
 {
     EffectHost* a;
     void* b;
-    a = FUN_0059bb30() != 0 ? reinterpret_cast<EffectHost*>(FUN_0059bb30()->FUN_00822b40())
+    a = FUN_0059bb30() != 0 ? reinterpret_cast<EffectHost*>(FUN_0059bb30()->MagicTarget_GetTargetAsActor())
                                                          : 0;
-    b = FUN_0045cd60() != 0 ? FUN_0045cd60()->FUN_00815410()
+    b = FUN_0045cd60() != 0 ? FUN_0045cd60()->MagicCaster_GetCasterAsActor()
                                                          : 0;
     if (a != 0 && b != 0)
     {
         if (a->v22c(0) || a->v2e8())
-            FUN_00804210(0);
+            ActiveEffect_Dispel(0);
         else
             CommandEffect_UpdateCommandedActor(a, b);
     }
 }
 
-struct B850Actor;
+struct BSShaderNoLightingProperty_View4;
 
 struct B850Package
 {
@@ -645,10 +645,10 @@ struct B850Process
     virtual void vfunc51C();
     virtual void vfunc520();
     virtual void vfunc524();
-    virtual void SetCombatTarget(B850Actor* pkTarget);
+    virtual void SetCombatTarget(BSShaderNoLightingProperty_View4* pkTarget);
 };
 
-struct B850Actor
+struct BSShaderNoLightingProperty_View4 // src: XBOX_DEBUG_PDB 0x83183220 (old: B850Actor)
 {
     virtual void vfunc000();
     virtual void vfunc004();
@@ -930,12 +930,12 @@ struct B850Actor
     virtual void vfunc454();
     virtual void vfunc458();
     virtual void vfunc45C();
-    virtual void AddHostility(B850Actor* pkTarget, float fAmount);
+    virtual void AddHostility(BSShaderNoLightingProperty_View4* pkTarget, float fAmount);
 
     B850Process* GetProcess();
 };
 
-extern "C" B850Actor* g_thePlayer;
+extern "C" BSShaderNoLightingProperty_View4* g_thePlayer;
 
 // Adds 100 hostility toward pkTarget, sets it as combat target, raises disposition, and calls get() on the target's current package if not the player.
 // @fnv 0x0080b850
@@ -943,7 +943,7 @@ extern "C" B850Actor* g_thePlayer;
 // pdb: CommandEffect::InitCommandedActor | CommandEffect.obj | retail, call graph, high
 // pdb params: apTarget, apCaster
 // pdb locals: pcasterpack
-void __cdecl CommandEffect_InitCommandedActor(B850Actor* apTarget, B850Actor* apCaster)
+void __cdecl CommandEffect_InitCommandedActor(BSShaderNoLightingProperty_View4* apTarget, BSShaderNoLightingProperty_View4* apCaster)
 {
     apTarget->AddHostility(apCaster, 100.0f);
     B850Process* pkProcess = apTarget->GetProcess();
@@ -1294,7 +1294,7 @@ struct VirtOwner
 
 struct ActorRef
 {
-    VirtOwner* FUN_008d8520();
+    VirtOwner* BSShaderNoLightingProperty_GetBaseTexture();
     unsigned char Actor_IsInCombat();
     unsigned char Actor_IsRunningRunOnce();
     void FUN_004534f0(void* other);
@@ -1302,10 +1302,10 @@ struct ActorRef
 
 struct ResultRef
 {
-    int FUN_0041ca90();
+    int TESPackage_GetPackType();
 };
 
-extern int DAT_011dea3c;
+extern int crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
 
 // @fnv 0x0080b8f0
 // src: XBOX_PDB 0x0080b8f0
@@ -1320,27 +1320,27 @@ void CommandEffect_UpdateCommandedActor(void* apTarget, void* apCaster)
     VirtOwner* w0;
     VirtOwner* w5;
     VirtOwner* w2;
-    if (reinterpret_cast<ActorRef*>(apTarget)->FUN_008d8520() == 0)
+    if (reinterpret_cast<ActorRef*>(apTarget)->BSShaderNoLightingProperty_GetBaseTexture() == 0)
         return;
     {
-        w4 = reinterpret_cast<ActorRef*>(apTarget)->FUN_008d8520();
+        w4 = reinterpret_cast<ActorRef*>(apTarget)->BSShaderNoLightingProperty_GetBaseTexture();
         if (w4->v52c() != apCaster)
         {
-            w0 = reinterpret_cast<ActorRef*>(apTarget)->FUN_008d8520();
+            w0 = reinterpret_cast<ActorRef*>(apTarget)->BSShaderNoLightingProperty_GetBaseTexture();
             w0->v528(apCaster);
         }
     }
     if (reinterpret_cast<ActorRef*>(apTarget)->Actor_IsInCombat() == 0)
     {
         w3 = 0;
-        if ((int)apCaster != DAT_011dea3c)
+        if ((int)apCaster != crt_pPlayer)
         {
-            w5 = reinterpret_cast<ActorRef*>(apCaster)->FUN_008d8520();
+            w5 = reinterpret_cast<ActorRef*>(apCaster)->BSShaderNoLightingProperty_GetBaseTexture();
             w3 = w5->v27c();
         }
-        w2 = reinterpret_cast<ActorRef*>(apTarget)->FUN_008d8520();
+        w2 = reinterpret_cast<ActorRef*>(apTarget)->BSShaderNoLightingProperty_GetBaseTexture();
         w1 = w2->v27c();
-        if (w3 == 0 || reinterpret_cast<ResultRef*>(w3)->FUN_0041ca90() == 0x12)
+        if (w3 == 0 || reinterpret_cast<ResultRef*>(w3)->TESPackage_GetPackType() == 0x12)
         {
             if (w1 == 0 || reinterpret_cast<ActorRef*>(apTarget)->Actor_IsRunningRunOnce() == 0)
                 reinterpret_cast<ActorRef*>(apTarget)->FUN_004534f0(apCaster);
@@ -1348,9 +1348,9 @@ void CommandEffect_UpdateCommandedActor(void* apTarget, void* apCaster)
     }
 }
 
-struct FUN_008d8520_class
+struct BSShaderNoLightingProperty_View5 // src: XBOX_DEBUG_PDB 0x83183220 (old: FUN_008d8520_class)
 {
-    void* FUN_008d8520();
+    void* BSShaderNoLightingProperty_GetBaseTexture();
 };
 
 typedef void(__thiscall* SlotNoFloat)(void* self, int aArg);
@@ -1359,16 +1359,16 @@ typedef void(__thiscall* SlotThreeInts)(void* self, int aA, int aB, int aC);
 
 extern float DAT_01024100;
 
-// If the owner's FUN_008d8520 result is non-null and abFlag is set, calls slot 330 on it with 0, then calls slots 280 and 232 on apOwner.
+// If the owner's BSShaderNoLightingProperty_GetBaseTexture result is non-null and abFlag is set, calls slot 330 on it with 0, then calls slots 280 and 232 on apOwner.
 // @fnv 0x0080b9e0
 // src: XBOX_PDB 0x0080b9e0
 // pdb: CommandEffect::CleanupCommandedActor | CommandEffect.obj | retail, upstream name already matches, high
 // pdb params: apTarget, apCaster, abClearCommandingActor
 void CommandEffect_CleanupCommandedActor(void* apTarget, int apCaster, bool abClearCommandingActor)
 {
-    if (((FUN_008d8520_class*)apTarget)->FUN_008d8520() != 0 && abClearCommandingActor)
+    if (((BSShaderNoLightingProperty_View5*)apTarget)->BSShaderNoLightingProperty_GetBaseTexture() != 0 && abClearCommandingActor)
     {
-        void* pTarget = ((FUN_008d8520_class*)apTarget)->FUN_008d8520();
+        void* pTarget = ((BSShaderNoLightingProperty_View5*)apTarget)->BSShaderNoLightingProperty_GetBaseTexture();
         ((SlotNoFloat)(*(void***)pTarget)[330])(pTarget, 0);
     }
     ((SlotWithFloat)(*(void***)apTarget)[280])(apTarget, apCaster, DAT_01024100);

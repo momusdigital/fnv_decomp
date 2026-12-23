@@ -74,10 +74,10 @@ public:
     static bool __cdecl IsConsolePlatform();
 
     void* FUN_0055b980();
-    ScriptLocals* FUN_005abf60();
-    bool FUN_005ac1e0(TESObjectREFR*, ScriptLocals*, TESObjectREFR*, bool);
+    ScriptLocals* Script_CloneLocals();
+    bool Script_Run(TESObjectREFR*, ScriptLocals*, TESObjectREFR*, bool);
     static bool HandleScriptLocals(TESObjectREFR*, void*, void*, double&);
-    Data* FUN_00671d10();
+    Data* TESPackage_GetPackageTarget();
     char GetByteAt(unsigned int i);
     char GetNavMeshAndTriangleForIndex(unsigned int aiIndex, unsigned int aRetNavMesh, unsigned int aRetTriangle);
     void RunScriptEffectStart(TESObjectREFR*, ScriptLocals*);

@@ -75,12 +75,12 @@ void FUN_00aa6e60_shell::UnlinkNode(Node_00aa6e60* node)
     count--;
 }
 
-struct FUN_00aa6eb0_shell : public MemoryPool
+struct MemoryPool_View11 : public MemoryPool // src: XBOX_RETAIL_PDB 0x8286dea0 (old: FUN_00aa6eb0_shell)
 {
     void MemoryPool_FreePage(unsigned int, bool);
 };
 
-struct Helper_00aa6eb0
+struct MemoryPool_View4 // src: XBOX_DEBUG_PDB 0x830faee8 (old: Helper_00aa6eb0)
 {
     void MemoryPool_SortFreeBlockList();
     void FreeMemory(unsigned int, void*);
@@ -97,12 +97,12 @@ struct DoublyLinkedListNode
 // pdb: MemoryPool::FreePage | MemoryPool.obj | retail, upstream name already matches, high
 // pdb params: aiPageIndex, abSortRequired
 // pdb locals: ppageAddress, pfirstFreeBlock, ientriesPerPage, plastFreeBlock
-void FUN_00aa6eb0_shell::MemoryPool_FreePage(unsigned int aiPageIndex, bool abSortRequired)
+void MemoryPool_View11::MemoryPool_FreePage(unsigned int aiPageIndex, bool abSortRequired)
 {
     char* ppageAddress = *(char**)((char*)this + 0x4) + (aiPageIndex << 12);
     if (abSortRequired)
     {
-        ((Helper_00aa6eb0*)this)->MemoryPool_SortFreeBlockList();
+        ((MemoryPool_View4*)this)->MemoryPool_SortFreeBlockList();
     }
     DoublyLinkedListNode* pfirstFreeBlock = (DoublyLinkedListNode*)ppageAddress;
     unsigned int ientriesPerPage = 0x1000 / *(unsigned int*)((char*)this + 0x40);
@@ -124,12 +124,12 @@ void FUN_00aa6eb0_shell::MemoryPool_FreePage(unsigned int aiPageIndex, bool abSo
     }
 
     *(unsigned int*)((char*)this + 0x54) -= ientriesPerPage;
-    ((Helper_00aa6eb0*)this)->FreeMemory(aiPageIndex, ppageAddress);
+    ((MemoryPool_View4*)this)->FreeMemory(aiPageIndex, ppageAddress);
     (*(unsigned short**)((char*)this + 0x48))[aiPageIndex] = 0xffff;
     *(unsigned int*)((char*)this + 0x58) -= 1;
 }
 
-extern MemoryPool* DAT_011f67b8[];
+extern MemoryPool* MemoryPool_pMemoryPoolsBySize[]; // src: XBOX_RETAIL_PDB 0x830914d0 (old: DAT_011f67b8)
 extern MemoryPool* ms_pPoolAddressMap[];
 struct FUN_00aa6980_stub
 {
@@ -147,7 +147,7 @@ struct FUN_00aa6980_stub
 void FUN_00aa6980_stub::RegisterInPools()
 {
     unsigned int index = f40 >> 2;
-    DAT_011f67b8[index] = (MemoryPool*)this;
+    MemoryPool_pMemoryPoolsBySize[index] = (MemoryPool*)this;
     unsigned int count = f50 >> 24;
     if (f50 % 0x1000000 != 0)
         count++;
@@ -158,7 +158,7 @@ void FUN_00aa6980_stub::RegisterInPools()
     }
 }
 
-struct FUN_00aa6c70_shell : public MemoryPool
+struct MemoryPool_View9 : public MemoryPool // src: XBOX_RETAIL_PDB 0x822192c8 (old: FUN_00aa6c70_shell)
 {
     void MemoryPool_Free(void*);
 };
@@ -168,7 +168,7 @@ struct FUN_00aa6c70_shell : public MemoryPool
 // pdb: MemoryPool::Free | MemoryPool.obj | retail, upstream name already matches, high
 // pdb params: apPointer
 // pdb locals: ipageIndex
-void FUN_00aa6c70_shell::MemoryPool_Free(void* apPointer)
+void MemoryPool_View9::MemoryPool_Free(void* apPointer)
 {
     unsigned int ipageIndex;
     int u1, u2;
@@ -187,16 +187,16 @@ void FUN_00aa6c70_shell::MemoryPool_Free(void* apPointer)
 }
 
 namespace fnv_00aa6f90 {
-struct FUN_00aa6f90_shell : public MemoryPool
+struct MemoryPool_View12 : public MemoryPool // src: XBOX_RETAIL_PDB 0x8286e048 (old: FUN_00aa6f90_shell)
 {
     void MemoryPool_FreeUnusedPagesForAllPools();
 };
 
-struct FUN_00aa6eb0_shell
+struct MemoryPool_View11 // src: XBOX_RETAIL_PDB 0x8286dea0 (old: FUN_00aa6eb0_shell)
 {
     void MemoryPool_FreePage(unsigned int, bool);
 };
-struct Helper_00aa6eb0
+struct MemoryPool_View4 // src: XBOX_DEBUG_PDB 0x830faee8 (old: Helper_00aa6eb0)
 {
     void MemoryPool_SortFreeBlockList();
 };
@@ -204,7 +204,7 @@ struct Helper_00aa6eb0
 // src: EXE 0x00aa6f90
 // pdb: MemoryPool::FreeUnusedPagesForAllPools | MemoryPool.obj | retail, string-set bridge, high
 // pdb locals: i
-void FUN_00aa6f90_shell::MemoryPool_FreeUnusedPagesForAllPools()
+void MemoryPool_View12::MemoryPool_FreeUnusedPagesForAllPools()
 {
     bool blistSorted;
     m_kCriticalSection.Lock("MemoryPool::FreeUnusedPagesForAllPools()");
@@ -216,10 +216,10 @@ void FUN_00aa6f90_shell::MemoryPool_FreeUnusedPagesForAllPools()
             int u1, u2;
             if (!blistSorted)
             {
-                ((Helper_00aa6eb0*)this)->MemoryPool_SortFreeBlockList();
+                ((MemoryPool_View4*)this)->MemoryPool_SortFreeBlockList();
                 blistSorted = true;
             }
-            ((FUN_00aa6eb0_shell*)this)->MemoryPool_FreePage(i, false);
+            ((MemoryPool_View11*)this)->MemoryPool_FreePage(i, false);
         }
     }
     {
@@ -232,7 +232,7 @@ void FUN_00aa6f90_shell::MemoryPool_FreeUnusedPagesForAllPools()
 }  // namespace fnv_00aa6f90
 
 namespace fnv_00aa6aa0 {
-struct FUN_00aa6aa0_shell : public MemoryPool
+struct MemoryPool_View8 : public MemoryPool // src: XBOX_RETAIL_PDB 0x8286dcc8 (old: FUN_00aa6aa0_shell)
 {
     void* MemoryPool_Allocate(unsigned int);
 };
@@ -254,7 +254,7 @@ struct MemoryPool_PCP
 // pdb: MemoryPool::Allocate | MemoryPool.obj | retail, upstream name already matches, high
 // pdb params: requested
 // pdb locals: pmem, inewPageIndex, ientriesPerPage, pfirstFreePage, i, ipageIndex, ptemp
-void* FUN_00aa6aa0_shell::MemoryPool_Allocate(unsigned int requested)
+void* MemoryPool_View8::MemoryPool_Allocate(unsigned int requested)
 {
     void* pmem;
     {
@@ -340,7 +340,7 @@ void* FUN_00aa6aa0_shell::MemoryPool_Allocate(unsigned int requested)
 
 extern MemoryManager g_memoryManager;
 
-struct FUN_00aa6800
+struct MemoryPool_View2 // src: XBOX_DEBUG_PDB 0x830f9dd0 (old: FUN_00aa6800)
 {
     char pad0[4];
     char* m_pPoolBase;
@@ -348,12 +348,13 @@ struct FUN_00aa6800
     void* pBlock;
     void FreeAllocation();
     void ClearPoolSlots();
-    ~FUN_00aa6800();
+    ~MemoryPool_View2();
 };
 
 // @fnv 0x00aa6800
+// src: XBOX_DEBUG_PDB 0x830f9dd0
 // pdb: MemoryPool::~MemoryPool | MemoryPool.obj | debug, object-file gap fill, medium
-FUN_00aa6800::~FUN_00aa6800()
+MemoryPool_View2::~MemoryPool_View2()
 {
     if (m_pPoolBase)
     {
@@ -380,7 +381,7 @@ struct PoolInfo
     unsigned int f9;
 };
 
-struct FUN_00aa6d00_holder
+struct MemoryPool_View10 // src: XBOX_DEBUG_PDB 0x830fa570 (old: FUN_00aa6d00_holder)
 {
     unsigned int m0;
     char pad0[0x3c];
@@ -391,14 +392,15 @@ struct FUN_00aa6d00_holder
     unsigned int m50;
     unsigned int m54;
     unsigned int m58;
-    PoolInfo GetPoolInfo();
+    PoolInfo GetStats();
 };
 
 // Builds a PoolInfo from the holder's fields, computing f1 from m4c and f9 as f5 divided by m40 minus m54.
 // @fnv 0x00aa6d00
+// src: XBOX_DEBUG_PDB 0x830fa570
 // pdb: MemoryPool::GetStats | MemoryPool.obj | debug, object-file gap fill, medium
 // pdb locals: stats
-PoolInfo FUN_00aa6d00_holder::GetPoolInfo()
+PoolInfo MemoryPool_View10::GetStats()
 {
     PoolInfo info;
     _fnv_zlib_memset(&info, 0, sizeof(PoolInfo));
@@ -415,7 +417,7 @@ PoolInfo FUN_00aa6d00_holder::GetPoolInfo()
     return info;
 }
 
-struct FUN_00aa7260_holder
+struct MemoryPool_View3 // src: XBOX_DEBUG_PDB 0x830fac98 (old: FUN_00aa7260_holder)
 {
     char pad0[8];
     void* ptr;
@@ -429,7 +431,7 @@ struct FUN_00aa7260_holder
 // @fnv 0x00aa7260
 // src: COMMUNITY 0x00aa7260
 // pdb: MemoryPool::SortFreeBlockList | MemoryPool.obj | debug, upstream name already matches, high
-void FUN_00aa7260_holder::MemoryPool_SortFreeBlockList()
+void MemoryPool_View3::MemoryPool_SortFreeBlockList()
 {
     if (count > 1)
     {
@@ -439,7 +441,7 @@ void FUN_00aa7260_holder::MemoryPool_SortFreeBlockList()
 
 struct MemoryPool;
 extern MemoryPool* ms_pPoolAddressMap[];
-extern MemoryPool* DAT_011f67b8[];
+extern MemoryPool* MemoryPool_pMemoryPoolsBySize[]; // src: XBOX_RETAIL_PDB 0x830914d0 (old: DAT_011f67b8)
 extern int DAT_01000000;
 
 struct FUN_00aa6a10_shell
@@ -462,7 +464,7 @@ void FUN_00aa6a10_shell::ClearPoolSlots()
 {
     unsigned int count;
     unsigned int base = f40 >> 2;
-    DAT_011f67b8[base] = 0;
+    MemoryPool_pMemoryPoolsBySize[base] = 0;
 
     count = f50 >> 24;
     if (f50 % (unsigned int)&DAT_01000000)
@@ -498,7 +500,7 @@ struct PoolSpinLock66a0
     }
 };
 
-struct FUN_00aa66a0
+struct MemoryPool_View // src: XBOX_RETAIL_PDB 0x8286d8e0 (old: FUN_00aa66a0)
 {
     const char* pDescription;
     char* m_pPoolBase;
@@ -524,17 +526,18 @@ struct FUN_00aa66a0
     unsigned int m_uiAllocatedPageCount;
     unsigned int iFirstReserve;
     unsigned int iSecondReserve;
-    FUN_00aa66a0(unsigned int aiBlockSize, unsigned int aiPoolSize, const char* apDesc);
+    MemoryPool_View(unsigned int aiBlockSize, unsigned int aiPoolSize, const char* apDesc);
     void MemoryPool_PlatformReserveHeap();
     void RegisterInPools();
 };
 
 // Initializes a memory pool: rounds the block size, allocates the page ref-count array, computes reserve counts and sets each page count to 0xffff.
 // @fnv 0x00aa66a0
+// src: XBOX_RETAIL_PDB 0x8286db28
 // pdb: MemoryPool::MemoryPool | MemoryPool.obj | debug, object-file gap fill, medium
 // pdb params: aiBlockSize, aiPoolSize, apDesc
 // pdb locals: i
-FUN_00aa66a0::FUN_00aa66a0(unsigned int aiBlockSize, unsigned int aiPoolSize, const char* apDesc)
+MemoryPool_View::MemoryPool_View(unsigned int aiBlockSize, unsigned int aiPoolSize, const char* apDesc)
     : pDescription(apDesc), m_pPoolBase(0), m_pFreeBlockHead(0), m_uiPeakPageCount(0), m_pPageBlockCounts(0),
       m_uiPoolSize(aiPoolSize), m_uiFreeBlockCount(0), m_uiAllocatedPageCount(0)
 {

@@ -10,14 +10,14 @@ class SetColl_011f35a0_004de4a0
     virtual void vfn0();
     virtual void Add(void* setting);
 };
-extern SetColl_011f35a0_004de4a0* g_coll_011f35a0;
+extern SetColl_011f35a0_004de4a0* SettingT_pCollection; // src: XBOX_RETAIL_PDB 0x8308d83c (confidence: medium) (old: g_coll_011f35a0)
 inline SetColl_011f35a0_004de4a0* GetSetColl_011f35a0_004de4a0()
 {
     int a;
     int b;
     int c;
     SettingT_INIPrefSettingCollection_InitCollection();
-    return g_coll_011f35a0;
+    return SettingT_pCollection;
 }
 void FUN_0044f570();
 class SetColl_011f96a0_0044f570
@@ -35,34 +35,34 @@ inline SetColl_011f96a0_0044f570* GetSetColl_011f96a0_0044f570()
     FUN_0044f570();
     return g_coll_011f96a0;
 }
-class SettingBase_01012120
+class Setting_View60 // src: EXE 0x01012120 (old: SettingBase_01012120)
 {
   public:
-    SettingBase_01012120(const char* name)
+    Setting_View60(const char* name)
     {
         m_name = name;
     }
-    SettingBase_01012120(const char* name, const char* value)
+    Setting_View60(const char* name, const char* value)
     {
         m_name = name;
         m_uiFilterValue.s = value;
     }
-    SettingBase_01012120(const char* name, int value)
+    Setting_View60(const char* name, int value)
     {
         m_name = name;
         m_uiFilterValue.i = value;
     }
-    SettingBase_01012120(const char* name, float value)
+    Setting_View60(const char* name, float value)
     {
         m_name = name;
         m_uiFilterValue.f = value;
     }
-    SettingBase_01012120(const char* name, bool value)
+    Setting_View60(const char* name, bool value)
     {
         m_name = name;
         m_uiFilterValue.b = value;
     }
-    virtual ~SettingBase_01012120();
+    virtual ~Setting_View60();
     union
     {
         const char* s;
@@ -72,51 +72,51 @@ class SettingBase_01012120
     } m_uiFilterValue;
     const char* m_name;
 };
-class Setting_01017720_011f96a0 : public SettingBase_01012120
+class Setting_01017720_011f96a0 : public Setting_View60
 {
   public:
-    Setting_01017720_011f96a0(const char* name) : SettingBase_01012120(name)
+    Setting_01017720_011f96a0(const char* name) : Setting_View60(name)
     {
         GetSetColl_011f96a0_0044f570()->Add(this);
     }
-    Setting_01017720_011f96a0(const char* name, const char* value) : SettingBase_01012120(name, value)
+    Setting_01017720_011f96a0(const char* name, const char* value) : Setting_View60(name, value)
     {
         GetSetColl_011f96a0_0044f570()->Add(this);
     }
-    Setting_01017720_011f96a0(const char* name, int value) : SettingBase_01012120(name, value)
+    Setting_01017720_011f96a0(const char* name, int value) : Setting_View60(name, value)
     {
         GetSetColl_011f96a0_0044f570()->Add(this);
     }
-    Setting_01017720_011f96a0(const char* name, float value) : SettingBase_01012120(name, value)
+    Setting_01017720_011f96a0(const char* name, float value) : Setting_View60(name, value)
     {
         GetSetColl_011f96a0_0044f570()->Add(this);
     }
-    Setting_01017720_011f96a0(const char* name, bool value) : SettingBase_01012120(name, value)
+    Setting_01017720_011f96a0(const char* name, bool value) : Setting_View60(name, value)
     {
         GetSetColl_011f96a0_0044f570()->Add(this);
     }
     virtual ~Setting_01017720_011f96a0();
 };
-class Setting_01022738_011f35a0 : public SettingBase_01012120
+class Setting_01022738_011f35a0 : public Setting_View60
 {
   public:
-    Setting_01022738_011f35a0(const char* name) : SettingBase_01012120(name)
+    Setting_01022738_011f35a0(const char* name) : Setting_View60(name)
     {
         GetSetColl_011f35a0_004de4a0()->Add(this);
     }
-    Setting_01022738_011f35a0(const char* name, const char* value) : SettingBase_01012120(name, value)
+    Setting_01022738_011f35a0(const char* name, const char* value) : Setting_View60(name, value)
     {
         GetSetColl_011f35a0_004de4a0()->Add(this);
     }
-    Setting_01022738_011f35a0(const char* name, int value) : SettingBase_01012120(name, value)
+    Setting_01022738_011f35a0(const char* name, int value) : Setting_View60(name, value)
     {
         GetSetColl_011f35a0_004de4a0()->Add(this);
     }
-    Setting_01022738_011f35a0(const char* name, float value) : SettingBase_01012120(name, value)
+    Setting_01022738_011f35a0(const char* name, float value) : Setting_View60(name, value)
     {
         GetSetColl_011f35a0_004de4a0()->Add(this);
     }
-    Setting_01022738_011f35a0(const char* name, bool value) : SettingBase_01012120(name, value)
+    Setting_01022738_011f35a0(const char* name, bool value) : Setting_View60(name, value)
     {
         GetSetColl_011f35a0_004de4a0()->Add(this);
     }

@@ -42,13 +42,13 @@ public:
 class SandboxPackageOperations : public SandBoxActorPackageData
 {
 public:
-    bool IsObjectWithinLocationRadius(MobileObject*, float);
+    bool SandBoxActorPackageData_UpdateIsActorAtLocation(MobileObject*, float);
     void SandBoxActorPackageData_ReleaseTargetObject();
-    void BeginGettingUp();
+    void SandBoxActorPackageData_HandleSubprocessFinished();
     void ClearTargetReferences(void*, void*);
-    void SelectActivity();
+    void SandBoxActorPackageData_SetUpNextActivity();
     void SelectSandboxActivity(Actor*, TESPackage*);
-    void ScanSandboxTargets(Actor*);
+    void SandBoxActorPackageData_ScanWorld(Actor*);
     void SandBoxActorPackageData_InitLocation(Actor*, TESPackage*);
 };
 
@@ -98,7 +98,7 @@ class Calendar
     unsigned int m_uiDaysPassed;         // +0x18, 4 bytes
     // Unit-local out-of-line declarations.
     unsigned int GetDaysPassed();
-    float GetGameTime();
+    float Calendar_GetHour();
 };
 #pragma pack(pop)
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds

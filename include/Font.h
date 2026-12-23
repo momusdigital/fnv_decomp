@@ -117,8 +117,8 @@ public:
     void Load();
     void LoadFont();
     void ClearArray();
-    void FUN_00a121e0();
-    void Unload_00a152d0();
+    void Font_Destructor();
+    void Unload();
     NiTriShape* Font_MakeString(float fX, float fY, float fZ, SStr* text, int* piX,
                             int iFlags, void* pUnk, bool bShift, bool bSkip);
     NiTriShape* Font_MakeString(float afStartX, float afStartY, float afZ, BSStringT<char>* apTextString,

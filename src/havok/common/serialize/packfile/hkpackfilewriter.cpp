@@ -38,15 +38,15 @@ void __cdecl hkPackfileWriter_getCurrentVersion(void* a, void* b)
     hkString_snprintf(a, b, "Havok-%i.%i.%i-%s", 7, 1, 0, "r1");
 }
 
-struct FUN_00dbdd40_s
+struct hkPackfileWriter_View4 // src: XBOX_RETAIL_PDB 0x82ab90a8 (old: FUN_00dbdd40_s)
 {
     int __thiscall hkPackfileWriter_sectionTagToIndex(int sectionTag);
 };
-struct FUN_00d874d0_s
+struct hkCachedHashMap_View8 // src: XBOX_RETAIL_PDB 0x82a79748 (old: FUN_00d874d0_s)
 {
     void __thiscall hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char*, int);
 };
-struct FUN_00dbdf30_s
+struct hkPackfileWriter_View6 // src: XBOX_RETAIL_PDB 0x82ab9348 (old: FUN_00dbdf30_s)
 {
     int m_kPointA;
     int m_kPointB;
@@ -56,30 +56,30 @@ struct FUN_00dbdf30_s
 // src: HAVOK_SRC 0x00dbdf30
 // pdb: hkPackfileWriter::setSectionForClass | hkPackfileWriter.obj | retail, upstream name already matches, high
 // pdb params: k, sectionTag
-void __thiscall FUN_00dbdf30_s::hkPackfileWriter_setSectionForClass(int k, int sectionTag)
+void __thiscall hkPackfileWriter_View6::hkPackfileWriter_setSectionForClass(int k, int sectionTag)
 {
-    int idx = ((FUN_00dbdd40_s*)this)->hkPackfileWriter_sectionTagToIndex(sectionTag);
+    int idx = ((hkPackfileWriter_View4*)this)->hkPackfileWriter_sectionTagToIndex(sectionTag);
     const char* name = ((const hkClass*)(void*)k)->getName();
-    ((FUN_00d874d0_s*)((char*)this + 0xa8))->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(name, idx);
+    ((hkCachedHashMap_View8*)((char*)this + 0xa8))->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(name, idx);
 }
 
 struct DepthLimit
 {
     void hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(void*, void*, int);
 };
-struct FUN_00dbdae0
+struct hkPackfileWriter_View3 // src: XBOX_RETAIL_PDB 0x82ab8e38 (old: FUN_00dbdae0)
 {
     char m[0x2c];
     DepthLimit m_dl;
-    void UpdateFields_00dbdae0(void* object, int id);
+    void addExport(void* object, int id);
 };
 // Gets the memory router's stream allocator and forwards it with a and b to m_dl.FUN_00cb1870.
 // @fnv 0x00dbdae0
-// src: GUESS 0x00dbdae0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82ab8e38
 // pdb: hkPackfileWriter::addExport | hkPackfileWriter.obj | retail, vtable slot, high
 // pdb params: object, id
 // pdb locals: assertBuf, ostr
-void FUN_00dbdae0::UpdateFields_00dbdae0(void* object, int id)
+void hkPackfileWriter_View3::addExport(void* object, int id)
 {
     void* r = (&hkMemoryRouter::getInstance())->m_heap;
     m_dl.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(r, object, id);
@@ -91,7 +91,7 @@ struct DepthLimit
     void __thiscall hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(void*, void*, int);
 };
 
-struct FUN_00dbdf00_s
+struct hkPackfileWriter_View5 // src: XBOX_RETAIL_PDB 0x82ab9300 (old: FUN_00dbdf00_s)
 {
     void __thiscall hkPackfileWriter_setSectionForPointer(void*, int);
 };
@@ -101,34 +101,35 @@ struct FUN_00dbdf00_s
 // src: HAVOK_SRC 0x00dbdf00
 // pdb: hkPackfileWriter::setSectionForPointer | hkPackfileWriter.obj | retail, upstream name already matches, high
 // pdb params: ptr, sectionTag
-void FUN_00dbdf00_s::hkPackfileWriter_setSectionForPointer(void* ptr, int sectionTag)
+void hkPackfileWriter_View5::hkPackfileWriter_setSectionForPointer(void* ptr, int sectionTag)
 {
-    int result = reinterpret_cast<FUN_00dbdd40_s*>(this)->hkPackfileWriter_sectionTagToIndex(sectionTag);
+    int result = reinterpret_cast<hkPackfileWriter_View4*>(this)->hkPackfileWriter_sectionTagToIndex(sectionTag);
     hkMemoryRouter* router = (&hkMemoryRouter::getInstance());
 
     reinterpret_cast<DepthLimit*>(reinterpret_cast<char*>(this) + 0x9c)->hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(router->m_heap, ptr, result);
 }
 }  // namespace fnv_00dbdf00
 
-struct FUN_00dbe760_s;
+struct hkPackfileWriter_View9;
 
-struct FUN_00dbc6e0_s
+struct hkBinaryPackfileWriter_View3 // src: XBOX_RETAIL_PDB 0x82ab73f0 (old: FUN_00dbc6e0_s)
 {
-    virtual void FUN_00dbdf60();
+    virtual void hkPackfileWriter_Destructor();
 };
 
-struct FUN_00dbe760_s : public FUN_00dbc6e0_s
+struct hkPackfileWriter_View9 : public hkBinaryPackfileWriter_View3 // src: XBOX_RETAIL_PDB 0x82ab9dc8 (old: FUN_00dbe760_s)
 {
     unsigned short m_uiFilterValue;
 
-    FUN_00dbe760_s* __thiscall FUN_00dbe760(int a);
+    hkPackfileWriter_View9* __thiscall ScalarDeletingDestructor(int a);
 };
 
 // @fnv 0x00dbe760
+// src: XBOX_RETAIL_PDB 0x82ab9dc8
 // pdb: hkPackfileWriter::`scalar deleting destructor' | hkPackfileWriter.obj | retail, vtable slot, high
-FUN_00dbe760_s* __thiscall FUN_00dbe760_s::FUN_00dbe760(int aiFlags)
+hkPackfileWriter_View9* __thiscall hkPackfileWriter_View9::ScalarDeletingDestructor(int aiFlags)
 {
-    FUN_00dbc6e0_s::FUN_00dbdf60();
+    hkBinaryPackfileWriter_View3::hkPackfileWriter_Destructor();
 
     if (aiFlags & 1)
     {
@@ -152,7 +153,7 @@ struct TrackedElement
     int state;
     unsigned int unk14;
 };
-struct FUN_00dbda80_s
+struct hkPackfileWriter_View2 // src: XBOX_RETAIL_PDB 0x82ab8da8 (old: FUN_00dbda80_s)
 {
     void* m00;
     void* m04;
@@ -169,7 +170,7 @@ struct FUN_00dbda80_s
 // src: HAVOK_SRC 0x00dbda80
 // pdb: hkPackfileWriter::addImport | hkPackfileWriter.obj | retail, upstream name already matches, high
 // pdb params: object, id
-void FUN_00dbda80_s::hkPackfileWriter_addImport(void* object, int id)
+void hkPackfileWriter_View2::hkPackfileWriter_addImport(void* object, int id)
 {
     int index = entryIndex.LookupHashEntry(object, -1);
     if (index >= 0)
@@ -182,7 +183,7 @@ void FUN_00dbda80_s::hkPackfileWriter_addImport(void* object, int id)
     firstDepth.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(router2->m_heap, object, id);
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 struct FUN_00dbdb10_buf
 {
@@ -197,12 +198,12 @@ struct FUN_00dbdb10_buf
     int unk20;
 };
 
-struct FUN_00dc1670_Obj
+struct hkStructureLayout_View // src: XBOX_RETAIL_PDB 0x82abd9e8 (confidence: medium) (old: FUN_00dc1670_Obj)
 {
     void hkStructureLayout_hkStructureLayout();
 };
 
-struct FUN_00e02bb0_Obj
+struct hkPlatformObjectWriter_View7 // src: XBOX_RETAIL_PDB 0x82b0a2a0 (old: FUN_00e02bb0_Obj)
 {
     void hkPlatformObjectWriter_hkPlatformObjectWriter(void* layout);
 };
@@ -212,14 +213,14 @@ struct FUN_00e02ef0_Obj
     void FUN_00e02ef0();
 };
 
-struct FUN_00e02a80_Obj
+struct hkPlatformObjectWriter_View6 // src: XBOX_RETAIL_PDB 0x82b0a128 (old: FUN_00e02a80_Obj)
 {
     void hkPlatformObjectWriter_writeObject(void* writer, void* dataIn, void* klass, void* reloc);
 };
 
-struct FUN_00e02c70_Obj
+struct hkPlatformObjectWriter_View8 // src: XBOX_RETAIL_PDB 0x82b0a3d0 (old: FUN_00e02c70_Obj)
 {
-    void FUN_00e02c70();
+    void hkPlatformObjectWriter_Destructor();
 };
 
 // @fnv 0x00dbdb10
@@ -231,12 +232,12 @@ void __cdecl chasePointers(void* pointer, void* klass, void* reloc)
 {
     FUN_00dbdb10_buf buf;
 
-    reinterpret_cast<FUN_00dc1670_Obj*>(&buf.unk00)->hkStructureLayout_hkStructureLayout();
-    reinterpret_cast<FUN_00e02bb0_Obj*>(&buf.unk14)->hkPlatformObjectWriter_hkPlatformObjectWriter(&buf);
+    reinterpret_cast<hkStructureLayout_View*>(&buf.unk00)->hkStructureLayout_hkStructureLayout();
+    reinterpret_cast<hkPlatformObjectWriter_View7*>(&buf.unk14)->hkPlatformObjectWriter_hkPlatformObjectWriter(&buf);
     reinterpret_cast<FUN_00e02ef0_Obj*>(&buf.unk04)->FUN_00e02ef0();
-    reinterpret_cast<FUN_00e02a80_Obj*>(&buf.unk14)->hkPlatformObjectWriter_writeObject(&buf.unk04, pointer, klass, reloc);
-    buf.unk04 = (int)&DAT_0102e388;
-    reinterpret_cast<FUN_00e02c70_Obj*>(&buf.unk14)->FUN_00e02c70();
+    reinterpret_cast<hkPlatformObjectWriter_View6*>(&buf.unk14)->hkPlatformObjectWriter_writeObject(&buf.unk04, pointer, klass, reloc);
+    buf.unk04 = (int)&hkBaseObject_vftable;
+    reinterpret_cast<hkPlatformObjectWriter_View8*>(&buf.unk14)->hkPlatformObjectWriter_Destructor();
 }
 
 extern "C" void __cdecl hkPackfileWriter_sectionTagToIndex(void);
@@ -406,21 +407,21 @@ __forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& 
     m_iElementCount++;
 }
 
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char* str);
+extern "C" char* __cdecl hkString_strDup_2(const char* str);
 
-class hkStringMapXdbdd40
+class hkCachedHashMap_View13 // src: XBOX_RETAIL_PDB 0x82a79748 (old: hkStringMapXdbdd40)
 {
   public:
     int hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_get(const char* key, int* out);
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
 };
 
-class hkStringPoolXdbdd40
+class hkPackfileWriter_View14 // src: XBOX_RETAIL_PDB 0x82ab90a8 (old: hkStringPoolXdbdd40)
 {
   public:
     int unk00[25];
     hkArray<char*> m_pStringFunctions;
-    hkStringMapXdbdd40 m_map;
+    hkCachedHashMap_View13 m_map;
 
     int hkPackfileWriter_sectionTagToIndex(const char* sectionTag);
 };
@@ -431,19 +432,19 @@ class hkStringPoolXdbdd40
 // pdb: hkPackfileWriter::sectionTagToIndex | hkPackfileWriter.obj | retail, call graph, high
 // pdb params: sectionTag
 // pdb locals: key
-int hkStringPoolXdbdd40::hkPackfileWriter_sectionTagToIndex(const char* sectionTag)
+int hkPackfileWriter_View14::hkPackfileWriter_sectionTagToIndex(const char* sectionTag)
 {
     int index;
     if (m_map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_get(sectionTag, &index) == 0)
         return index;
-    char* copy = hkString_strDup_00cb1410(sectionTag);
+    char* copy = hkString_strDup_2(sectionTag);
     int newIndex = m_pStringFunctions.m_iElementCount;
     m_map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(copy, newIndex);
     m_pStringFunctions.pushBack(copy);
     return newIndex;
 }
 
-struct S00dbde40_Base
+struct hkPackfileWriter_View12 // src: XBOX_RETAIL_PDB 0x82ab9158 (old: S00dbde40_Base)
 {
     int __thiscall hkPackfileWriter_findSectionFor(int pointer, int klass, int sectionTag);
 };
@@ -465,7 +466,7 @@ struct S00dbde40_Arr
     unsigned int m_capFlags;
 };
 
-struct S00dbde40_Obj : public S00dbde40_Base
+struct hkPackfileWriter_View13 : public hkPackfileWriter_View12 // src: XBOX_RETAIL_PDB 0x82ab91f8 (old: S00dbde40_Obj)
 {
     int unk00;
     int unk04;
@@ -509,7 +510,7 @@ struct S00dbde40_Obj : public S00dbde40_Base
 };
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
-extern char DAT_0126cae8;
+extern char hkClassClass; // src: XBOX_RETAIL_PDB 0x83102e10 (old: DAT_0126cae8)
 
 // Calls FUN_00dbddc0, builds an S00dbde40_Entry, appends it to arr, and increments unk98 or unk94 depending on b.
 // @fnv 0x00dbde40
@@ -517,7 +518,7 @@ extern char DAT_0126cae8;
 // pdb: hkPackfileWriter::addPendingWrite | hkPackfileWriter.obj | retail, upstream name already matches, high
 // pdb params: pointer, klass, pointerIn, klassIn, sectionTag
 // pdb locals: data
-void S00dbde40_Obj::hkPackfileWriter_addPendingWrite(int pointer, int klass, int pointerIn, int klassIn, int sectionTag)
+void hkPackfileWriter_View13::hkPackfileWriter_addPendingWrite(int pointer, int klass, int pointerIn, int klassIn, int sectionTag)
 {
     int result = this->hkPackfileWriter_findSectionFor(pointerIn, klassIn, sectionTag);
     S00dbde40_Entry tmp;
@@ -544,8 +545,8 @@ void S00dbde40_Obj::hkPackfileWriter_addPendingWrite(int pointer, int klass, int
     }
 
     ++arr.m_iElementCount;
-    this->unk98 += (klass == (int)&DAT_0126cae8);
-    this->unk94 += (klass != (int)&DAT_0126cae8);
+    this->unk98 += (klass == (int)&hkClassClass);
+    this->unk94 += (klass != (int)&hkClassClass);
 }
 
 void __cdecl hkDeallocateDF6(hkMemoryAllocator& kAlloc, void* pvData) throw();
@@ -595,10 +596,10 @@ struct SectionTableDF6
     hkPointerMapDF6 m_uiEdgeIndex;
 };
 // Retained writer layout: include/hkPackfileWriter.h is not available.
-class FUN_00dbdf60 : public hkReferencedObject
+class hkPackfileWriter_View7 : public hkReferencedObject // src: EXE 0x010d6708 (old: FUN_00dbdf60)
 {
   public:
-    virtual ~FUN_00dbdf60() throw();
+    virtual ~hkPackfileWriter_View7() throw();
     hkArray<SectionDF6> m_sections;
     hkPointerMapDF6 m_kObjectNameMap;
     hkPointerMapDF6 m_kObjectIndexMap;
@@ -620,8 +621,9 @@ class FUN_00dbdf60 : public hkReferencedObject
 
 // Frees each object pointer stored in m_pendingObjects via the global memory router allocator.
 // @fnv 0x00dbdf60
+// src: XBOX_RETAIL_PDB 0x82ab9388
 // pdb: hkPackfileWriter::~hkPackfileWriter | hkPackfileWriter.obj | retail, object-file gap fill, high
-FUN_00dbdf60::~FUN_00dbdf60() throw()
+hkPackfileWriter_View7::~hkPackfileWriter_View7() throw()
 {
     for (int i = 0; i < m_pendingObjects.m_iElementCount; i++)
     {
@@ -659,11 +661,11 @@ extern hkClass g_kClassAE4D;
 extern hkClass g_kClassBE4D;
 extern hkClass g_kClassCE4D;
 // Retained writer layout: include/hkPackfileWriter.h is not available.
-class FUN_00dbe4d0 : public hkReferencedObject
+class hkPackfileWriter_View8 : public hkReferencedObject // src: EXE 0x010d6708 (old: FUN_00dbe4d0)
 {
   public:
-    FUN_00dbe4d0() throw();
-    virtual ~FUN_00dbe4d0();
+    hkPackfileWriter_View8() throw();
+    virtual ~hkPackfileWriter_View8();
     hkArray<void*> m_sections;
     hkPointerMapE4D m_kObjectNameMap;
     hkPointerMapE4D m_kObjectIndexMap;
@@ -685,8 +687,9 @@ class FUN_00dbe4d0 : public hkReferencedObject
 
 // Constructs the object, initialising string maps with a container heap allocator and inserting three class pointers into m_kObjectNameMap with value -1.
 // @fnv 0x00dbe4d0
+// src: XBOX_RETAIL_PDB 0x82ab99b8
 // pdb: hkPackfileWriter::hkPackfileWriter | hkPackfileWriter.obj | retail, object-file gap fill, high
-FUN_00dbe4d0::FUN_00dbe4d0() throw()
+hkPackfileWriter_View8::hkPackfileWriter_View8() throw()
     : m_kClassNameMap(hkContainerHeapAllocator()), m_classNames(hkContainerHeapAllocator()),
       m_kImports(hkContainerHeapAllocator()), m_iContentsSection(-1), m_iDataSection(-1), m_pvContents(0),
       m_pvContentsClass(0), m_classesWritten(hkContainerHeapAllocator())
@@ -705,7 +708,7 @@ struct Mgr
     virtual void v4();
     virtual void* vf5();
 };
-extern Mgr* DAT_01268b08;
+extern Mgr* hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
 struct Cls
 {
     virtual void v0();
@@ -714,17 +717,17 @@ struct Cls
     virtual void vf3(void* a, void* b, void* r, void* c);
     void hkPackfileWriter_setContents(void* object, void* klass, void* addListen);
 };
-// Invokes vf3 on the object, passing a, b, the result of DAT_01268b08->vf5(), and c.
+// Invokes vf3 on the object, passing a, b, the result of hkSingleton_s_instance_5->vf5(), and c.
 // @fnv 0x00dbda50
 // src: HAVOK_SRC 0x00dbda50
 // pdb: hkPackfileWriter::setContents | hkPackfileWriter.obj | retail, upstream name already matches, high
 // pdb params: object, klass, addListen
 void Cls::hkPackfileWriter_setContents(void* object, void* klass, void* addListen)
 {
-    vf3(object, klass, DAT_01268b08->vf5(), addListen);
+    vf3(object, klass, hkSingleton_s_instance_5->vf5(), addListen);
 }
 
-struct S00dbddc0_Base
+struct hkPackfileWriter_View10 // src: XBOX_RETAIL_PDB 0x82ab90a8 (old: S00dbddc0_Base)
 {
     int __thiscall hkPackfileWriter_sectionTagToIndex(int sectionTag);
 };
@@ -744,11 +747,11 @@ struct S00dbddc0_SubA8
 
 struct S00dbddc0_Node
 {
-    int __thiscall FUN_00d46d40();
-    S00dbddc0_Node* __thiscall FUN_00d46d50();
+    int __thiscall hkClass_getName();
+    S00dbddc0_Node* __thiscall CellMopp_GetParent();
 };
 
-struct S00dbddc0_cls : public S00dbddc0_Base
+struct hkPackfileWriter_View11 : public hkPackfileWriter_View10 // src: XBOX_RETAIL_PDB 0x82ab9158 (old: S00dbddc0_cls)
 {
     int unk00;
     int unk04;
@@ -801,7 +804,7 @@ struct S00dbddc0_cls : public S00dbddc0_Base
 // pdb: hkPackfileWriter::findSectionFor | hkPackfileWriter.obj | retail, upstream name already matches, high
 // pdb params: pointer, klass, sectionTag
 // pdb locals: assertBuf, ostr
-int S00dbddc0_cls::hkPackfileWriter_findSectionFor(int pointer, S00dbddc0_Node* klass, int sectionTag)
+int hkPackfileWriter_View11::hkPackfileWriter_findSectionFor(int pointer, S00dbddc0_Node* klass, int sectionTag)
 {
     int r = m_sub9c.LookupHashEntry(pointer, -1);
     if (r != -1)
@@ -809,7 +812,7 @@ int S00dbddc0_cls::hkPackfileWriter_findSectionFor(int pointer, S00dbddc0_Node* 
         return r;
     }
     S00dbddc0_Node* n = klass;
-    int iKey = n->FUN_00d46d40();
+    int iKey = n->hkClass_getName();
     r = m_suba8.GetValue(iKey, -1);
     if (r != -1)
     {
@@ -817,12 +820,12 @@ int S00dbddc0_cls::hkPackfileWriter_findSectionFor(int pointer, S00dbddc0_Node* 
     }
     do
     {
-        n = n->FUN_00d46d50();
+        n = n->CellMopp_GetParent();
         if (n == 0)
         {
             return hkPackfileWriter_sectionTagToIndex(sectionTag);
         }
-        iKey = n->FUN_00d46d40();
+        iKey = n->hkClass_getName();
         r = m_suba8.GetValue(iKey, -1);
     } while (r == -1);
     return r;
@@ -864,10 +867,10 @@ struct S00dbe680_Glob
     virtual S00dbe680_A3* v5();
 };
 
-extern S00dbe680_Glob* DAT_01268b08;
-extern void* DAT_011b7ae8;
+extern S00dbe680_Glob* hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
+extern void* hkPackfileWriter_SECTION_TAG_DATA; // src: XBOX_RETAIL_PDB 0x8303c300 (old: DAT_011b7ae8)
 
-struct Class_00dbe680
+struct hkPackfileWriter_View // src: XBOX_RETAIL_PDB 0x82ab95b8 (old: Class_00dbe680)
 {
     int unk00;
     int unk04;
@@ -912,7 +915,7 @@ struct Class_00dbe680
 };
 
 // src: XBOX_PDB 0x00dbe150
-__declspec(noinline) void Class_00dbe680::hkPackfileWriter_addObject(int pointerIn, void* klassIn, S00dbe680_A3* classRegistry, int addListener, void* sectionTag)
+__declspec(noinline) void hkPackfileWriter_View::hkPackfileWriter_addObject(int pointerIn, void* klassIn, S00dbe680_A3* classRegistry, int addListener, void* sectionTag)
 {
     unk00 = pointerIn;
     unk04 = addListener;
@@ -924,9 +927,9 @@ __declspec(noinline) void Class_00dbe680::hkPackfileWriter_addObject(int pointer
 // pdb: hkPackfileWriter::setContentsWithRegistry | hkPackfileWriter.obj | retail, upstream name already matches, high
 // pdb params: pointer, klass, classRegistry, addListener
 // pdb locals: assertBuf, ostr
-void Class_00dbe680::hkPackfileWriter_setContentsWithRegistry(int pointer, S00dbe680_A2* klass, S00dbe680_A3* classRegistry, int addListener)
+void hkPackfileWriter_View::hkPackfileWriter_setContentsWithRegistry(int pointer, S00dbe680_A2* klass, S00dbe680_A3* classRegistry, int addListener)
 {
-    void* target = classRegistry ? (void*)classRegistry : (void*)DAT_01268b08->v5();
+    void* target = classRegistry ? (void*)classRegistry : (void*)hkSingleton_s_instance_5->v5();
     if (klass->GetLastNodeFlag().b)
     {
         target = ((S00dbe680_A3*)target)->v4(pointer);
@@ -935,13 +938,13 @@ void Class_00dbe680::hkPackfileWriter_setContentsWithRegistry(int pointer, S00db
     {
         target = klass;
     }
-    hkPackfileWriter_addObject(pointer, target, classRegistry, addListener, DAT_011b7ae8);
+    hkPackfileWriter_addObject(pointer, target, classRegistry, addListener, hkPackfileWriter_SECTION_TAG_DATA);
     m_8c = m_hashTable.LookupHashEntry(pointer, -1);
     m_90 = m_hashTable.LookupHashEntry((int)target, -1);
 }
 }  // namespace fnv_00dbe680
 
-struct FUN_00cb18f0_t
+struct hkMapBase_View // src: XBOX_RETAIL_PDB 0x82985248 (old: FUN_00cb18f0_t)
 {
     int unk00;
     int unk04;
@@ -960,7 +963,7 @@ struct MapB8E150
     int unk00;
     int unk04;
     int unk08;
-    FUN_00cb18f0_t indices;
+    hkMapBase_View indices;
     int __thiscall AllocateSlot();
     __declspec(noinline) void __thiscall hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(void* a, int* b);
 };
@@ -1005,11 +1008,11 @@ struct BufObjE150
     int unk28;
     int unk2c;
     int unk30;
-    void __thiscall FUN_00dbd870();
-    void __thiscall FUN_00e028e0();
+    void __thiscall hkRelocationInfo_Constructor();
+    void __thiscall hkRelocationInfo_Destructor();
 };
-extern hkError* DAT_01268360;
-extern int DAT_011b7aec;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
+extern int hkPackfileWriter_SECTION_TAG_TYPES; // src: XBOX_RETAIL_PDB 0x8303c304 (old: DAT_011b7aec)
 extern const char DAT_010d6734;
 extern const char DAT_010d6760;
 extern const char DAT_010d67a8;
@@ -1154,7 +1157,7 @@ struct OwnerE150
     int unk08;
     int unk0c;
     int unk10;
-    FUN_00cb18f0_t map14;
+    hkMapBase_View map14;
     int u20;
     int u24;
     int u28;
@@ -1169,7 +1172,7 @@ struct OwnerE150
     int u4c;
     int u50;
     int u54;
-    FUN_00cb18f0_t map58;
+    hkMapBase_View map58;
     int u64;
     int u68;
     int u6c;
@@ -1182,7 +1185,7 @@ struct OwnerE150
     int u90;
     int u94;
     int u98;
-    FUN_00cb18f0_t map9c;
+    hkMapBase_View map9c;
     int ua8;
     int uac;
     int ub0;
@@ -1201,7 +1204,7 @@ struct OwnerE150
 // pdb locals: pointer, klass, assertBuf, ostr, relocs, pwi, v
 void __thiscall OwnerE150::hkPackfileWriter_addObject(void* pointerIn, void* klassIn, void* classRegistry, void* addListener, void* sectionTag)
 {
-    FUN_00cb18f0_t* pMap = &map14;
+    hkMapBase_View* pMap = &map14;
     if (pMap->FindSlot((int)pointerIn) <= pMap->unk08)
     {
         return;
@@ -1236,7 +1239,7 @@ void __thiscall OwnerE150::hkPackfileWriter_addObject(void* pointerIn, void* kla
             }
             hkPackfileWriter_addPendingWrite(pResolvedKey, pResolvedValue, pointerIn, klassIn, sectionTag);
             BufObjE150 buf;
-            buf.FUN_00dbd870();
+            buf.hkRelocationInfo_Constructor();
             chasePointers(pResolvedKey, pResolvedValue, &buf);
             int idx = 0;
             if (buf.m_uiItemCount > 0)
@@ -1251,10 +1254,10 @@ void __thiscall OwnerE150::hkPackfileWriter_addObject(void* pointerIn, void* kla
                     {
                         if (e->m0c)
                         {
-                            FUN_00cb18f0_t* map9cp = &map9c;
+                            hkMapBase_View* map9cp = &map9c;
                             if (map9cp->FindSlot((int)k1) > map9cp->unk08)
                             {
-                                int code = ((FUN_00dbdd40_s*)this)->hkPackfileWriter_sectionTagToIndex((int)sectionTag);
+                                int code = ((hkPackfileWriter_View4*)this)->hkPackfileWriter_sectionTagToIndex((int)sectionTag);
                                 int iValue = map9cp->LookupHashEntry((int)pResolvedKey, code);
                                 map9cp->insert(k1, iValue);
                             }
@@ -1273,8 +1276,8 @@ void __thiscall OwnerE150::hkPackfileWriter_addObject(void* pointerIn, void* kla
                     iOffset += 0x10;
                 } while (idx < buf.m_uiItemCount);
             }
-            hkPackfileWriter_addObject(pResolvedValue, (void*)&DAT_0126cae8, classRegistry, addListener, (void*)DAT_011b7aec);
-            buf.FUN_00e028e0();
+            hkPackfileWriter_addObject(pResolvedValue, (void*)&hkClassClass, classRegistry, addListener, (void*)hkPackfileWriter_SECTION_TAG_TYPES);
+            buf.hkRelocationInfo_Destructor();
         }
         else
         {
@@ -1286,13 +1289,13 @@ void __thiscall OwnerE150::hkPackfileWriter_addObject(void* pointerIn, void* kla
         ErrBufE150 errorBuffer;
         unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
         hkOstream& stream = *reinterpret_cast<hkOstream*>(streamStorage);
-        stream.FUN_00cb1600((char*)&errorBuffer, 0x200);
+        stream.hkErrStream_Constructor((char*)&errorBuffer, 0x200);
         stream.ProcessAndReturnValue_00cc01c0(&DAT_010d6734)
             .ProcessAndReturnValue_00cc01c0(((const hkClass*)klassIn)->getName())
             .ProcessAndReturnValue_00cc01c0(&DAT_010d6760)
             .ProcessAndReturnValue_00cc01c0(&DAT_010d67a8)
             .ProcessAndReturnValue_00cc01c0(&DAT_010d67e0);
-        DAT_01268360->message(1, (int)0xabbaabba, (const char*)&errorBuffer, &DAT_010d664c, 0x121);
+        hkSingleton_s_instance_2->message(1, (int)0xabbaabba, (const char*)&errorBuffer, &DAT_010d664c, 0x121);
         stream.FUN_00cc00e0();
         pMap->insert(pointerIn, -1);
         PairListE150* exports = &list80;

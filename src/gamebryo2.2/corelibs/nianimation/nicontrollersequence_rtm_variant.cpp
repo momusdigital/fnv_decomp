@@ -11,7 +11,7 @@ extern "C" unsigned int __cdecl strlen(const char*);
 extern float DAT_01015f5c;
 extern double DAT_010241b0;
 void __cdecl FUN_00ec65a6(char*, unsigned int, const char*);
-void __cdecl _NiFree_00aa10f0(void*);
+void __cdecl _NiFree_2(void*);
 
 struct RefObj
 {
@@ -23,8 +23,8 @@ void __cdecl ReleaseObjectArray(void*);
 extern float DAT_01096548;
 extern double DAT_010231b0;
 extern unsigned char DAT_01096968;
-extern unsigned int DAT_01096688;
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
+extern unsigned int NiTObjectArray_vftable_6; // src: EXE 0x01096688 (old: DAT_01096688)
+void* __cdecl _NiMalloc_2(unsigned int);
 struct LegacyStream
 {
     unsigned int unk00;
@@ -90,7 +90,7 @@ struct LegacyTag
     char* type;
     char* controller;
     char* interpolator;
-    void LoadFromPalette(RefObj*, NiStream&);
+    void NiControllerSequence_IDTag_HandleDeprecatedExtraData(RefObj*, NiStream&);
     void ResetStrings();
 };
 struct LegacyController : RefObj
@@ -200,7 +200,7 @@ void NiControllerSequence::LinkObject(NiStream& kStream)
     if (m_spStringPalette.m_pObject)
     {
         for (unsigned int i = 0; i < m_uiNumControlledBlocks; ++i)
-            ((LegacyTag*)m_pkIDTags)[i].LoadFromPalette((RefObj*)m_spStringPalette.m_pObject, kStream);
+            ((LegacyTag*)m_pkIDTags)[i].NiControllerSequence_IDTag_HandleDeprecatedExtraData((RefObj*)m_spStringPalette.m_pObject, kStream);
         if (m_spStringPalette.m_pObject)
         {
             RefObj* palette = (RefObj*)m_spStringPalette.m_pObject;
@@ -235,7 +235,7 @@ void NiControllerSequence::LinkObject(NiStream& kStream)
         names.capacity = (unsigned short)n;
         names.length = 0;
         if (names.capacity > 0)
-            names.data = (char**)_NiMalloc_00aa1070(names.capacity * 4);
+            names.data = (char**)_NiMalloc_2(names.capacity * 4);
         else
             names.data = 0;
         LegacyArray controllers;
@@ -247,13 +247,13 @@ void NiControllerSequence::LinkObject(NiStream& kStream)
             MakeRefs(controllers.capacity, controllers.data);
         else
             controllers.data = 0;
-        controllers.vtable = &DAT_01096688;
+        controllers.vtable = &NiTObjectArray_vftable_6;
         for (unsigned int i = 0; i < m_uiNumControlledBlocks; ++i)
         {
             {
                 const char* name = ((LegacyTag*)m_pkIDTags)[i].name;
                 unsigned int bytes = strlen(name) + 1;
-                char* copy = (char*)_NiMalloc_00aa1070(bytes);
+                char* copy = (char*)_NiMalloc_2(bytes);
                 FUN_00ec65a6(copy, bytes, name);
                 if (i >= names.length)
                     names.length = (unsigned short)(i + 1);
@@ -280,8 +280,8 @@ void NiControllerSequence::LinkObject(NiStream& kStream)
             AssignControllers(names.data[i], (NiInterpController*)controller);
         }
         for (unsigned int i = 0; i < names.length; ++i)
-            _NiFree_00aa10f0(names.data[i]);
+            _NiFree_2(names.data[i]);
         ReleaseObjectArray(controllers.data);
-        _NiFree_00aa10f0(names.data);
+        _NiFree_2(names.data);
     }
 }

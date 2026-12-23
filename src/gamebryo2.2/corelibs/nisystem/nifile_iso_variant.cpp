@@ -42,7 +42,7 @@ extern "C" FileAllocator DAT_011f6238;
 
 struct FileConstructor
 {
-    NiFile* FUN_00aa14d0(const char*, NiFile::OpenMode, unsigned int);
+    NiFile* NiFile_Constructor(const char*, NiFile::OpenMode, unsigned int);
 };
 
 // @fnv 0x00aa1b60
@@ -53,7 +53,7 @@ extern "C" NiFile* __cdecl NiFile_DefaultFileCreateFunc(const char* pcName, NiFi
 {
     void* storage = DAT_011f6238.Game_DoHeapAlloc(0x30);
     if (storage)
-        return static_cast<FileConstructor*>(storage)->FUN_00aa14d0(pcName, eMode, uiSize);
+        return static_cast<FileConstructor*>(storage)->NiFile_Constructor(pcName, eMode, uiSize);
     return 0;
 }
 
@@ -63,9 +63,9 @@ extern "C" NiFile* __cdecl NiFile_DefaultFileCreateFunc(const char* pcName, NiFi
 // src: COMMUNITY 0x00aa1b90
 void __cdecl NiFile_SetFileCreateFunc(::NiFile*(__cdecl* replacement)(const char*, ::NiFile::OpenMode, unsigned int))
 {
-    ::DAT_011ac224 = &NiFile_DefaultFileCreateFunc;
+    ::NiFile_ms_pfnFileCreateFunc = &NiFile_DefaultFileCreateFunc;
     if (replacement)
-        ::DAT_011ac224 = replacement;
+        ::NiFile_ms_pfnFileCreateFunc = replacement;
 }
 
 extern int EmptyFS;
@@ -128,17 +128,17 @@ extern "C" bool __cdecl NiFile_DefaultFileAccessFunc(const char* pcName, NiFile:
     return file.good;
 }
 
-extern bool(__cdecl* DAT_011ac228)(const char*, ::NiFile::OpenMode);
+extern bool(__cdecl* NiFile_ms_pfnFileAccessFunc)(const char*, ::NiFile::OpenMode);
 bool __cdecl NiFile_DefaultFileAccessFunc(const char*, ::NiFile::OpenMode);
 
 // @fnv 0x00aa1a70
 // src: COMMUNITY 0x00aa1a70
 extern "C" void __cdecl NiFile_SetFileAccessFunc(bool(__cdecl* handler)(const char*, ::NiFile::OpenMode))
 {
-    DAT_011ac228 = NiFile_DefaultFileAccessFunc;
+    NiFile_ms_pfnFileAccessFunc = NiFile_DefaultFileAccessFunc;
     if (handler != 0)
     {
-        DAT_011ac228 = handler;
+        NiFile_ms_pfnFileAccessFunc = handler;
     }
 }
 
@@ -164,7 +164,7 @@ void RelativeSeekFile::NiFile_Seek_00aa1a90(int distance)
 extern "C" unsigned int __cdecl strlen(const char* str);
 extern "C" int __cdecl strcpy_s(char* dst, unsigned int size, const char* src);
 
-extern bool(__cdecl* DAT_011ac230)(const char*);
+extern bool(__cdecl* NiFile_ms_pfnDirExistsFunc)(const char*);
 extern bool(__cdecl* DAT_011ac22c)(const char*);
 void __cdecl fnv_StandardizeFilePath(char*);
 
@@ -175,7 +175,7 @@ void __cdecl fnv_StandardizeFilePath(char*);
 // pdb locals: acFullPathCopy, uiStart, ui, cCurChar
 bool __cdecl NiFile_CreateDirectoryRecursive(const char* pcFullPath)
 {
-    if (DAT_011ac230(pcFullPath))
+    if (NiFile_ms_pfnDirExistsFunc(pcFullPath))
         return true;
 
     if (strlen(pcFullPath) > 0x104)
@@ -198,7 +198,7 @@ bool __cdecl NiFile_CreateDirectoryRecursive(const char* pcFullPath)
         if (c == '/' || c == '\\')
         {
             acPath[i] = '\0';
-            if (!DAT_011ac230(acPath))
+            if (!NiFile_ms_pfnDirExistsFunc(acPath))
             {
                 if (!DAT_011ac22c(acPath))
                     return false;
@@ -207,19 +207,19 @@ bool __cdecl NiFile_CreateDirectoryRecursive(const char* pcFullPath)
         }
     }
 
-    if (DAT_011ac230(acPath) || DAT_011ac22c(acPath))
+    if (NiFile_ms_pfnDirExistsFunc(acPath) || DAT_011ac22c(acPath))
         return true;
     return false;
 }
 
 namespace fnv_00aa1a30 {
-extern void(__cdecl* DAT_011ac228)(const char*, NiFile::OpenMode);
+extern void(__cdecl* NiFile_ms_pfnFileAccessFunc)(const char*, NiFile::OpenMode);
 // @fnv 0x00aa1a30
 // src: XBOX_PDB 0x00aa1a30
 // pdb: NiFile::Access | NiFile.obj | debug, upstream name already matches, high
 // pdb params: pcName, eMode
 void __cdecl NiFile_Access(const char* pcName, NiFile::OpenMode eMode)
 {
-    DAT_011ac228(pcName, eMode);
+    NiFile_ms_pfnFileAccessFunc(pcName, eMode);
 }
 }  // namespace fnv_00aa1a30

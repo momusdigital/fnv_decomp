@@ -41,24 +41,24 @@ struct CopyComponentState
     BSSimpleList<InventoryStackRecord*>* list;
     TESContainer* source;
 };
-class B81390Extra
+class ContainerItemExtra_View2 // src: XBOX_RETAIL_PDB 0x8226e100 (old: B81390Extra)
 {
   public:
     void ContainerItemExtra_InitItem(TESForm* apOwner);
 };
 
-void __cdecl ResolveFormID(unsigned int* puiFormID, TESFile* file);
+void __cdecl TESForm_AddCompileIndex(unsigned int* puiFormID, TESFile* file);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int auiFormId);
-void __cdecl Warning_005b5e40(const char* pcFormat, ...);
+void __cdecl crt_Warning(const char* pcFormat, ...);
 
-class B81390ContainerObject
+class ContainerObject // src: XBOX_RETAIL_PDB 0x822c8f90 (old: B81390ContainerObject)
 {
   public:
     void ContainerObject_InitItem(TESForm* apOwner);
 
     int m_iArrayLength;
     TESBoundObject* m_pPointer;
-    B81390Extra* m_pkExtra;
+    ContainerItemExtra_View2* m_pkExtra;
 };
 
 // @fnv 0x00481390
@@ -66,25 +66,25 @@ class B81390ContainerObject
 // pdb: ContainerObject::InitItem | TESContainer.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: tempint
-void B81390ContainerObject::ContainerObject_InitItem(TESForm* apOwner)
+void ContainerObject::ContainerObject_InitItem(TESForm* apOwner)
 {
     unsigned int auiFormId = (unsigned int)m_pPointer;
-    ResolveFormID(&auiFormId, apOwner->FUN_00484e60(-1));
+    TESForm_AddCompileIndex(&auiFormId, apOwner->TESForm_GetFile(-1));
     m_pPointer = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(auiFormId));
     if (!m_pPointer)
     {
         if (apOwner)
         {
             if (apOwner->GetFormEditorIDLength())
-                Warning_005b5e40("MASTERFILE: Unable to find container object (%08X) on owner object \"%s\".", auiFormId,
+                crt_Warning("MASTERFILE: Unable to find container object (%08X) on owner object \"%s\".", auiFormId,
                              apOwner->GetName());
             else
-                Warning_005b5e40("MASTERFILE: Unable to find container object (%08X) on owner object (%08X).", auiFormId,
-                             apOwner->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                crt_Warning("MASTERFILE: Unable to find container object (%08X) on owner object (%08X).", auiFormId,
+                             apOwner->TESForm_GetFormID());
         }
         else
         {
-            Warning_005b5e40("MASTERFILE: Unable to find container object (%08X) on unknown owner.", auiFormId);
+            crt_Warning("MASTERFILE: Unable to find container object (%08X) on unknown owner.", auiFormId);
         }
     }
     if (m_pkExtra)

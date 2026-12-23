@@ -45,7 +45,7 @@ class NavMeshEdgeReference
 class BGSLoadGameBuffer;
 
 #include "../../../include/MEM_CONTEXT.h"
-NiPointer<NavMesh> MakeNavMeshPointer(NavMesh*);
+NiPointer<NavMesh> NavMeshPtr_MakeNavMeshPtr(NavMesh*);
 #define OPERATION_AT(array, index) (array).GetAt(index)
 #define EDGE_AT(array, index) (array).GetAt(index)
 typedef NiPointer<NiNode> BoundSmartPointer;

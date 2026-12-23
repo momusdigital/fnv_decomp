@@ -4,7 +4,7 @@
 
 class Tile;
 class TileMenu;
-extern bool DAT_011f308f[];
+extern bool Menu_pMenusVisible[]; // src: XBOX_RETAIL_PDB 0x8308da50 (old: DAT_011f308f)
 enum MenuID
 {
     kMenuID = 0
@@ -32,7 +32,7 @@ class Menu
     static __forceinline void SetVisible(int id, bool b)
     {
         if (id >= 1001 && id <= 1084)
-            DAT_011f308f[id] = b;
+            Menu_pMenusVisible[id] = b;
     }
     void SetTileMenu(TileMenu*, bool);
     static void SetMenuRootTile(int, Tile*);
@@ -46,7 +46,7 @@ class Menu
     char pad2[8];
     int m_iMenuId;
 };
-extern bool DAT_011f308f[];
+extern bool Menu_pMenusVisible[]; // src: XBOX_RETAIL_PDB 0x8308da50 (old: DAT_011f308f)
 class Interface
 {
   public:

@@ -34,7 +34,7 @@ class NiQuaternionInterpolator : public NiKeyBasedInterpolator
     virtual void vf58();
     virtual NiAnimationKey* GetChannelKeys(unsigned short usChannel) const;
     virtual unsigned char GetColorKeySize(unsigned short usChannel) const;
-    virtual void vf61(unsigned short usChannel);
+    virtual void NiBSplineInterpolator_GetAllocatedSize(unsigned short usChannel);
 
     NiAnimationKey::KeyContent __stdcall GetKeyContent();
     NiAnimationKey::KeyContent __stdcall ComputeValue_00a487e0();

@@ -83,16 +83,16 @@ template <class T> inline T& ScreenPolygonMember(ScreenReference*& member)
 }
 
 
-extern NiRTTI g_011f5e5c;
-// Returns the address of the global object g_011f5e5c.
+extern NiRTTI NiScreenGeometry_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107640 (old: g_011f5e5c)
+// Returns the address of the global object NiScreenGeometry_ms_RTTI.
 // @fnv 0x00a8ff70
 // src: COMMUNITY 0x00a8ff70
 NiRTTI* __cdecl NiScreenGeometry_GetRTTI()
 {
-    return &g_011f5e5c;
+    return &NiScreenGeometry_ms_RTTI;
 }
 
-extern void* DAT_0109f81c;
+extern void* NiScreenGeometry_vftable; // src: EXE 0x0109f81c (old: DAT_0109f81c)
 
 // @fnv 0x00a8ff80
 // src: EXE 0x00a8ff80
@@ -103,28 +103,28 @@ void* __cdecl NiScreenGeometry_CreateObject()
     void* p = BSFadeNode::operator new(0xc4);
     if (p)
     {
-        ((BSFadeNode*)p)->FUN_00a744a0();
-        *(void**)p = &DAT_0109f81c;
+        ((BSFadeNode*)p)->NiTriShape_Constructor();
+        *(void**)p = &NiScreenGeometry_vftable;
         return p;
     }
     return 0;
 }
 
 
-extern NiRTTI g_011f5e64;
+extern NiRTTI NiScreenPolygon_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107648 (old: g_011f5e64)
 
-// Returns the address of the global object g_011f5e64.
+// Returns the address of the global object NiScreenPolygon_ms_RTTI.
 // @fnv 0x00a8ffb0
 // src: COMMUNITY 0x00a8ffb0
 NiRTTI* __cdecl NiScreenPolygon_GetRTTI()
 {
-    return &g_011f5e64;
+    return &NiScreenPolygon_ms_RTTI;
 }
 
 namespace fnv_00a8ffc0 {
 void __fastcall ConstructNiRefObject(NiRefObject*);
 
-extern int DAT_0109f914;
+extern int NiScreenPolygon_vftable; // src: EXE 0x0109f914 (old: DAT_0109f914)
 
 // @fnv 0x00a8ffc0
 // src: EXE 0x00a8ffc0
@@ -142,7 +142,7 @@ void* __cdecl NiScreenPolygon_CreateObject()
         *puiField10 = 0;
         puiField10[1] = 0;
         puiField10[2] = 0;
-        *reinterpret_cast<unsigned*>(p) = reinterpret_cast<unsigned>(&DAT_0109f914);
+        *reinterpret_cast<unsigned*>(p) = reinterpret_cast<unsigned>(&NiScreenPolygon_vftable);
         return p;
     }
     return 0;
@@ -151,13 +151,13 @@ void* __cdecl NiScreenPolygon_CreateObject()
 
 namespace fnv_00a90040 {
 void __fastcall FUN_00a89760(void*);
-extern int DAT_0109f81c;
+extern int NiScreenGeometry_vftable; // src: EXE 0x0109f81c (old: DAT_0109f81c)
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 // @fnv 0x00a90040
 void* __fastcall DestroyScreenGeometry(NiScreenGeometry* self, void*, unsigned int flags)
 {
-    *(int*)self = (int)&DAT_0109f81c;
+    *(int*)self = (int)&NiScreenGeometry_vftable;
     FUN_00a89760(self);
     if (flags & 1)
         __Dummy_00b6fef0(self, 0xc4);
@@ -243,7 +243,7 @@ void _NiFreeAlias(void*);
 extern MemoryManager g_memoryManager;
 struct S_e7f900
 {
-    void FUN_00e7f900(int);
+    void NiTPoolContainer_ScalarDeletingDestructor_4(int);
 };
 struct V0
 {
@@ -281,29 +281,29 @@ void HostA::ReleaseResources()
         }
         void* r = pInner->p8;
         if (r)
-            ((S_e7f900*)r)->FUN_00e7f900(1);
+            ((S_e7f900*)r)->NiTPoolContainer_ScalarDeletingDestructor_4(1);
         g_memoryManager.Deallocate(pInner);
     }
     _NiFreeAlias(p0);
 }
 
-struct Caller74690
+struct BSScissorTriShape // src: XBOX_RETAIL_PDB 0x828641a8 (old: Caller74690)
 {
-    void __thiscall FUN_00a74690(StrArr*);
+    void __thiscall NiTriShape_GetViewerStrings(StrArr*);
 };
-char* __cdecl _FUN_00a7d330(const char*);
-struct Outer913a0 : Caller74690
+char* __cdecl NiGetViewerString_2(const char*);
+struct NiScreenGeometry_View : BSScissorTriShape // src: XBOX_RETAIL_PDB 0x82c38b60 (old: Outer913a0)
 {
     void __thiscall AppendGlobalString(StrArr*);
 };
-// Appends the string returned by _FUN_00a7d330(g_011f5e5c) to pkStrings, growing the array by its grow amount when full.
+// Appends the string returned by NiGetViewerString_2(NiScreenGeometry_ms_RTTI) to pkStrings, growing the array by its grow amount when full.
 // @fnv 0x00a913a0
 // pdb: NiScreenGeometry::GetViewerStrings | NiOldScreenSpace.obj | retail, object-file gap fill, high
 // pdb params: pkStrings
-void __thiscall Outer913a0::AppendGlobalString(StrArr* pkStrings)
+void __thiscall NiScreenGeometry_View::AppendGlobalString(StrArr* pkStrings)
 {
-    FUN_00a74690(pkStrings);
-    char* psz = _FUN_00a7d330(*(const char**)&g_011f5e5c);
+    NiTriShape_GetViewerStrings(pkStrings);
+    char* psz = NiGetViewerString_2(*(const char**)&NiScreenGeometry_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMaxSize;
     if (uiSize >= uiMax)
@@ -318,13 +318,13 @@ struct CameraViewerCalls
 {
     void __thiscall NiCamera_GetViewerStrings(StrArr*);
 };
-char* __cdecl _FUN_00a7d330(const char*);
-// Calls the base implementation, then appends the string returned by _FUN_00a7d330 to pkStrings, growing it if needed.
+char* __cdecl NiGetViewerString_2(const char*);
+// Calls the base implementation, then appends the string returned by NiGetViewerString_2 to pkStrings, growing it if needed.
 // @fnv 0x00a91890
 void __fastcall AppendScreenSpaceCameraStrings(NiScreenSpaceCamera* self, void*, StrArr* pkStrings)
 {
     reinterpret_cast<CameraViewerCalls*>(self)->NiCamera_GetViewerStrings(pkStrings);
-    char* tmp = _FUN_00a7d330(*(const char**)&NiScreenSpaceCamera_ms_RTTI);
+    char* tmp = NiGetViewerString_2(*(const char**)&NiScreenSpaceCamera_ms_RTTI);
     unsigned int sz = *(unsigned short*)((char*)pkStrings + 0xa);
     if (sz >= *(unsigned short*)((char*)pkStrings + 8))
     {
@@ -347,10 +347,11 @@ void* __fastcall DestroyScreenGeometryData(NiScreenGeometryData* self, void*, un
 }
 
 // @fnv 0x00a91e60
+// src: XBOX_RETAIL_PDB 0x82c398f8
 // pdb: NiScreenSpaceCamera::`scalar deleting destructor' | NiOldScreenSpace.obj | retail, object-file gap fill, high
-void* __thiscall NiScreenSpaceCamera::FUN_00a91e60(unsigned int flags)
+void* __thiscall NiScreenSpaceCamera::NiScreenSpaceCamera_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a915d0();
+    NiScreenSpaceCamera_Destructor();
     if (flags & 1)
         _delete(this, 0x134);
     return this;
@@ -364,27 +365,28 @@ BSFadeNode* NiScreenSpaceCamera_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x134);
     if (p)
-        return (BSFadeNode*)((NiScreenSpaceCamera*)p)->NiScreenSpaceCamera_00a91d80();
+        return (BSFadeNode*)((NiScreenSpaceCamera*)p)->NiScreenSpaceCamera_Constructor();
     return 0;
 }
 
 namespace fnv_00a90560 {
 
 extern MemoryManager g_memoryManager;
-extern int DAT_0109f914;
+extern int NiScreenPolygon_vftable; // src: EXE 0x0109f914 (old: DAT_0109f914)
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00a90560_host : NiRefObject
+struct NiScreenPolygon_View : NiRefObject // src: XBOX_RETAIL_PDB 0x82c37938 (old: FUN_00a90560_host)
 {
     char _pad[8];
     void* m1;
     void* m2;
     void* m3;
-    void* __thiscall FUN_00a90560(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00a90560
-void* __thiscall FUN_00a90560_host::FUN_00a90560(unsigned int auiFlags)
+// src: XBOX_RETAIL_PDB 0x82c37938
+void* __thiscall NiScreenPolygon_View::ScalarDeletingDestructor(unsigned int auiFlags)
 {
-    *(void**)this = (void*)&DAT_0109f914;
+    *(void**)this = (void*)&NiScreenPolygon_vftable;
     g_memoryManager.Deallocate(m1);
     g_memoryManager.Deallocate(m2);
     g_memoryManager.Deallocate(m3);
@@ -445,10 +447,11 @@ template <class T> inline void ReadBinaryValue(NiStream& kStream, T& val)
 
 // Loads vertex count, vertex colors, and optional texture and color arrays from the stream, then reads the stream link.
 // @fnv 0x00a90d70
+// src: XBOX_RETAIL_PDB 0x82c382e0
 // pdb: NiScreenPolygon::LoadBinary | NiOldScreenSpace.obj | retail, object-file run extension, low
 // pdb params: stream
 // pdb locals: bHasTexture, bHasColor, i
-void __fastcall LoadScreenPolygon(NiScreenPolygon* self, void*, NiStream& kStream)
+void __fastcall NiScreenPolygon_LoadBinary(NiScreenPolygon* self, void*, NiStream& kStream)
 {
     self->NiObject::LoadBinary(kStream);
 
@@ -515,13 +518,13 @@ void* __cdecl NiScreenGeometryData_CreateObject()
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct ObjA8F260 : NiRefObject
+struct Ni2DBuffer_View4 : NiRefObject // src: EXE 0x0109f4dc (old: ObjA8F260)
 {
     int m_08;
     int m_0c;
     int m_10;
 
-    ObjA8F260() throw()
+    Ni2DBuffer_View4() throw()
     {
         *(int*)&m_08 = 0;
         *(int*)&m_0c = 0;
@@ -534,7 +537,7 @@ struct ObjA8F260 : NiRefObject
     }
 };
 
-// Allocates an ObjA8F260, stores the two arguments in m_08 and m_0c, and returns it.
+// Allocates an Ni2DBuffer_View4, stores the two arguments in m_08 and m_0c, and returns it.
 // @fnv 0x00a8f260
 // pdb: Ni2DBuffer::Create | Ni2DBuffer.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Ni2DBuffer::FastCopy
@@ -542,7 +545,7 @@ struct ObjA8F260 : NiRefObject
 // pdb locals: pkBuffer
 void* __cdecl CreateObjA8F260(int aiValue08, int aiValue0c)
 {
-    ObjA8F260* p = new ObjA8F260();
+    Ni2DBuffer_View4* p = new Ni2DBuffer_View4();
     p->m_08 = aiValue08;
     p->m_0c = aiValue0c;
     return p;
@@ -571,12 +574,12 @@ void __fastcall ProcessScreenSpaceCameraClones(NiScreenSpaceCamera* self, void*,
     }
 }
 
-extern int DAT_0109f814;
+extern int NiScreenGeometryData_ScreenElement_vftable; // src: EXE 0x0109f814 (old: DAT_0109f814)
 
 
 extern MemoryManager g_011f6238;
 
-struct FUN_00a902e0_cls
+struct NiScreenGeometryData_ScreenElement // src: XBOX_RETAIL_PDB 0x82c37678 (old: FUN_00a902e0_cls)
 {
     int m_vptr00;
     int m_04;
@@ -584,25 +587,26 @@ struct FUN_00a902e0_cls
     void* m_0c;
     void* m_10;
 
-    FUN_00a902e0_cls* FUN_00a902e0(unsigned char acFlags);
+    NiScreenGeometryData_ScreenElement* VectorDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00a902e0
-FUN_00a902e0_cls* FUN_00a902e0_cls::FUN_00a902e0(unsigned char acFlags)
+// src: XBOX_RETAIL_PDB 0x82c37678
+NiScreenGeometryData_ScreenElement* NiScreenGeometryData_ScreenElement::VectorDeletingDestructor(unsigned char acFlags)
 {
     if (acFlags & 2)
     {
         char* base = (char*)this - 4;
         int i = *(int*)base;
-        FUN_00a902e0_cls* p = (FUN_00a902e0_cls*)((char*)this + i * 20);
+        NiScreenGeometryData_ScreenElement* p = (NiScreenGeometryData_ScreenElement*)((char*)this + i * 20);
         i = i - 1;
         if (i >= 0)
         {
             do
             {
-                p = (FUN_00a902e0_cls*)((char*)p - 20);
+                p = (NiScreenGeometryData_ScreenElement*)((char*)p - 20);
                 void* a = p->m_08;
-                p->m_vptr00 = (int)&DAT_0109f814;
+                p->m_vptr00 = (int)&NiScreenGeometryData_ScreenElement_vftable;
                 g_011f6238.Deallocate(a);
                 g_011f6238.Deallocate(p->m_0c);
                 g_011f6238.Deallocate(p->m_10);
@@ -612,11 +616,11 @@ FUN_00a902e0_cls* FUN_00a902e0_cls::FUN_00a902e0(unsigned char acFlags)
         {
             g_011f6238.Deallocate(base);
         }
-        return (FUN_00a902e0_cls*)base;
+        return (NiScreenGeometryData_ScreenElement*)base;
     }
 
     void* a = m_08;
-    m_vptr00 = (int)&DAT_0109f814;
+    m_vptr00 = (int)&NiScreenGeometryData_ScreenElement_vftable;
     g_011f6238.Deallocate(a);
     g_011f6238.Deallocate(m_0c);
     g_011f6238.Deallocate(m_10);
@@ -690,13 +694,13 @@ bool __fastcall IsScreenGeometryDataEqual(NiScreenGeometryData* self, void*, con
                 NiPoint2* pkTB = pkB->m_pkTexture;
                 for (unsigned int j = 0; j < uiPolygons; j++)
                 {
-                    if (pkVA[j].ForwardCall_0051c330(pkVB[j]))
+                    if (pkVA[j].NiPoint2_OperatorNotEquals(pkVB[j]))
                         return false;
                     if (pkCA[j] != pkCB[j])
                         return false;
                     for (unsigned int k = 0; k < uiVertices; k++)
                     {
-                        if (pkTA[j * uiVertices + k].ForwardCall_0051c330(pkTB[j * uiVertices + k]))
+                        if (pkTA[j * uiVertices + k].NiPoint2_OperatorNotEquals(pkTB[j * uiVertices + k]))
                             return false;
                     }
                 }
@@ -711,7 +715,7 @@ bool __fastcall IsScreenGeometryDataEqual(NiScreenGeometryData* self, void*, con
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_0109f914;
+extern int NiScreenPolygon_vftable; // src: EXE 0x0109f914 (old: DAT_0109f914)
 
 
 extern MemoryManager DAT_011f6238;
@@ -721,7 +725,7 @@ struct Sub_a905c0
     void* FUN_00a89810(void* arg);
 };
 
-struct SpawnedObj_a905c0
+struct NiObject_View26 // src: XBOX_DEBUG_PDB 0x83916698 (old: SpawnedObj_a905c0)
 {
     void* m_pVTable;
     unsigned int unk04;
@@ -732,39 +736,39 @@ struct SpawnedObj_a905c0
     unsigned int unk14;
     unsigned int unk18;
 
-    void FUN_00a5d3a0();
-    SpawnedObj_a905c0() throw();
+    void NiObject_Constructor();
+    NiObject_View26() throw();
     static void* operator new(unsigned int size) throw()
     {
         return Object_DispatchCommandFour(size);
     }
 };
 
-SpawnedObj_a905c0::SpawnedObj_a905c0() throw()
+NiObject_View26::NiObject_View26() throw()
 {
-    FUN_00a5d3a0();
-    m_pVTable = (void*)&DAT_0109f914;
+    NiObject_Constructor();
+    m_pVTable = (void*)&NiScreenPolygon_vftable;
     m_0c = 0;
     unk10 = 0;
     unk14 = 0;
     unk18 = 0;
 }
 
-struct OwnerCls_a905c0
+struct NiObject_View3 // src: XBOX_RETAIL_PDB 0x82beb370 (old: OwnerCls_a905c0)
 {
     unsigned int unk00;
     unsigned int unk04;
     void* m_08;
 
-    void CreateVertexBufferSet(SpawnedObj_a905c0* p, unsigned int arg);
-    SpawnedObj_a905c0* CreateSpawnedObj(unsigned int arg);
+    void CreateVertexBufferSet(NiObject_View26* p, unsigned int arg);
+    NiObject_View26* CreateSpawnedObj(unsigned int arg);
 };
 
-// Allocates a SpawnedObj_a905c0, initializes it with arg, then stores a sub-object created from m_08 into m_08 and returns it.
+// Allocates a NiObject_View26, initializes it with arg, then stores a sub-object created from m_08 into m_08 and returns it.
 // @fnv 0x00a905c0
-SpawnedObj_a905c0* OwnerCls_a905c0::CreateSpawnedObj(unsigned int arg)
+NiObject_View26* NiObject_View3::CreateSpawnedObj(unsigned int arg)
 {
-    SpawnedObj_a905c0* p = new SpawnedObj_a905c0();
+    NiObject_View26* p = new NiObject_View26();
     CreateVertexBufferSet(p, arg);
     void* pAlloc = DAT_011f6238.Game_DoHeapAlloc(0x1c);
     p->m_08 = pAlloc ? ((Sub_a905c0*)pAlloc)->FUN_00a89810(m_08) : 0;
@@ -900,8 +904,8 @@ inline unsigned int StrArr::AddInline(char* element)
 
 void __stdcall AppendCameraPathEntries(StrArr* pStrings);
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
-char* __cdecl NiGetViewerString_00a7d490(const char* pcPrefix, unsigned short usValue);
-char* __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, const void* pvValue);
+char* __cdecl NiGetViewerString_6(const char* pcPrefix, unsigned short usValue);
+char* __cdecl NiGetViewerString_10(const char* pcPrefix, const void* pvValue);
 
 extern NiRTTI ms_RTTI_ScreenPolygon;
 
@@ -909,22 +913,23 @@ extern NiRTTI ms_RTTI_ScreenPolygon;
 
 // Appends the RTTI name, m_usVertices, m_pkVertex, m_pkTexture, m_pkColor and the seven property names/pointers to the ViewerStrings list.
 // @fnv 0x00a913f0
+// src: XBOX_RETAIL_PDB 0x82c38bd8
 // pdb: NiScreenPolygon::GetViewerStrings | NiOldScreenSpace.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: i, pkProperty
-void __fastcall AppendScreenPolygonStrings(NiScreenPolygon* self, void*, StrArr* apViewerStrings)
+void __fastcall NiScreenPolygon_GetViewerStrings(NiScreenPolygon* self, void*, StrArr* apViewerStrings)
 {
     AppendCameraPathEntries(apViewerStrings);
     apViewerStrings->AddInline(NiViewerStrings_NiGetViewerString_Title(ms_RTTI_ScreenPolygon.m_pcName));
-    apViewerStrings->AddInline(NiGetViewerString_00a7d490("m_usVertices", ScreenPolygonMember<unsigned short>(self->m_usVertices)));
-    apViewerStrings->AddInline(NiGetViewerString_00a7d5a0("m_pkVertex", self->m_pkVertex));
-    apViewerStrings->AddInline(NiGetViewerString_00a7d5a0("m_pkTexture", self->m_pkTexture));
-    apViewerStrings->AddInline(NiGetViewerString_00a7d5a0("m_pkColor", self->m_pkColor));
+    apViewerStrings->AddInline(NiGetViewerString_6("m_usVertices", ScreenPolygonMember<unsigned short>(self->m_usVertices)));
+    apViewerStrings->AddInline(NiGetViewerString_10("m_pkVertex", self->m_pkVertex));
+    apViewerStrings->AddInline(NiGetViewerString_10("m_pkTexture", self->m_pkTexture));
+    apViewerStrings->AddInline(NiGetViewerString_10("m_pkColor", self->m_pkColor));
     for (unsigned int i = 0; i < 7; i++)
     {
         NiProperty* pkProp = reinterpret_cast<NiPropertyState*>(self->m_spPropertyState)->m_aspProps[i];
         const char* pcRTTIName = pkProp->GetRTTI()->m_pcName;
-        apViewerStrings->AddInline(NiGetViewerString_00a7d5a0(pcRTTIName, pkProp));
+        apViewerStrings->AddInline(NiGetViewerString_10(pcRTTIName, pkProp));
     }
 }
 
@@ -974,10 +979,10 @@ NiCamera* __fastcall ConstructScreenCameraBase(NiCamera*);
 extern void* ScreenSpaceCameraVtable;
 // Initializes the screen-space camera and its orthographic frustum, then updates world data and world bound.
 // @fnv 0x00a91d80
-// src: EXE 0x00a91d80
+// src: XBOX_RETAIL_PDB 0x82c39858 (was EXE)
 // pdb: NiScreenSpaceCamera::NiScreenSpaceCamera | NiOldScreenSpace.obj | retail, call graph, high
 // pdb locals: UpdateData
-NiScreenSpaceCamera* NiScreenSpaceCamera::NiScreenSpaceCamera_00a91d80()
+NiScreenSpaceCamera* NiScreenSpaceCamera::NiScreenSpaceCamera_Constructor()
 {
     ConstructScreenCameraBase(this);
     *reinterpret_cast<void**>(this) = &ScreenSpaceCameraVtable;
@@ -997,13 +1002,14 @@ struct ScreenCameraCopyOperation
 
 // Allocates and initializes a screen-space camera, copies the source camera into it, and returns it.
 // @fnv 0x00a91e90
+// src: XBOX_RETAIL_PDB 0x82c39950
 // pdb: NiScreenSpaceCamera::CreateClone | NiOldScreenSpace.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiScreenSpaceCamera* __fastcall CreateScreenSpaceCamera(NiScreenSpaceCamera* self, void*, unsigned int a1)
+NiScreenSpaceCamera* __fastcall NiScreenSpaceCamera_CreateClone(NiScreenSpaceCamera* self, void*, unsigned int a1)
 {
     NiScreenSpaceCamera* p = (NiScreenSpaceCamera*)NiScreenSpaceCamera::operator new(sizeof(NiScreenSpaceCamera));
-    NiScreenSpaceCamera* r = p ? p->NiScreenSpaceCamera_00a91d80() : 0;
+    NiScreenSpaceCamera* r = p ? p->NiScreenSpaceCamera_Constructor() : 0;
     reinterpret_cast<ScreenCameraCopyOperation*>(self)->Copy(r, a1);
     return r;
 }
@@ -1024,7 +1030,7 @@ inline NiTPrimitiveArray<ElemRef*>& ScreenEffectEntries(void* array)
 
 
 void __stdcall FUN_00ec5fce(void* p, unsigned int size, unsigned int count, void (*ctor)());
-void FUN_00ba3a00();
+void ImageSpaceTexture_Destructor();
 
 struct NodeBase
 {
@@ -1032,7 +1038,7 @@ struct NodeBase
     ~NodeBase();
 };
 
-struct FUN_00ba4480 : NodeBase
+struct ImageSpaceEffectFullScreenBlur_View : NodeBase // src: XBOX_RETAIL_PDB 0x828ca220 (old: FUN_00ba4480)
 {
     unsigned int unk04;
     unsigned int unk08;
@@ -1056,14 +1062,15 @@ struct FUN_00ba4480 : NodeBase
     unsigned int unk50;
     unsigned int unk54;
     ImageSpaceTexture m_vec58[3];
-    ~FUN_00ba4480();
+    ~ImageSpaceEffectFullScreenBlur_View();
 };
 
 // @fnv 0x00ba4480
+// src: XBOX_RETAIL_PDB 0x828ca220
 // pdb: ImageSpaceEffectFullScreenBlur::~ImageSpaceEffectFullScreenBlur | ImageSpaceEffectBlur.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceEffectFullScreenBlur::ImageSpaceEffectFullScreenBlur
 // pdb locals: i
-FUN_00ba4480::~FUN_00ba4480()
+ImageSpaceEffectFullScreenBlur_View::~ImageSpaceEffectFullScreenBlur_View()
 {
     for (int i = 0; i < 11; ++i)
     {
@@ -1095,12 +1102,12 @@ class NiPSysBaseA90
     int unkA4, unkA8, unkAC, unkB0, unkB4, unkB8, unkBC, unkC0;
 };
 
-class NiPSysDerivedA90 : public NiPSysBaseA90
+class NiScreenGeometry_View2 : public NiPSysBaseA90 // src: EXE 0x0109f81c (old: NiPSysDerivedA90)
 {
   public:
-    NiPSysDerivedA90() throw()
+    NiScreenGeometry_View2() throw()
     {}
-    virtual ~NiPSysDerivedA90();
+    virtual ~NiScreenGeometry_View2();
 };
 
 class NiPSysOwnerA90
@@ -1117,7 +1124,7 @@ class NiPSysOwnerA90
 // pdb locals: pkObject
 NiPSysBaseA90* NiPSysOwnerA90::NiScreenGeometry_CreateClone(void* kCloning)
 {
-    NiPSysDerivedA90* pkClone = new NiPSysDerivedA90;
+    NiScreenGeometry_View2* pkClone = new NiScreenGeometry_View2;
     CopyMemberData(pkClone, kCloning);
     return pkClone;
 }
@@ -1246,7 +1253,7 @@ struct Pool00a91290
 {
     void ReleaseResources();
 };
-extern Pool00a91290* DAT_011f5e50;
+extern Pool00a91290* NiScreenGeometryData_ms_pkScreenElementPool; // src: XBOX_RETAIL_PDB 0x83107634 (old: DAT_011f5e50)
 inline void DestroyPool(Pool00a91290* p)
 {
     if (p)
@@ -1259,7 +1266,7 @@ inline void DestroyPool(Pool00a91290* p)
 // @fnv 0x00a91930
 void __cdecl DestroyGlobalPool()
 {
-    DestroyPool(DAT_011f5e50);
+    DestroyPool(NiScreenGeometryData_ms_pkScreenElementPool);
 }
 
 void __cdecl NiCamera_LoadBinary();
@@ -1367,7 +1374,7 @@ inline unsigned int NiTArray<T, Allocator>::SetAtGrow(unsigned int index, const 
 
 template <> void NiTArray<A72BB0_DataStream*, NiTMallocInterface<A72BB0_DataStream*> >::SetAt(unsigned int, A72BB0_DataStream* const&);
 
-class A72BB0_DataStreamOwner
+class NiAdditionalGeometryData_View5 // src: XBOX_RETAIL_PDB 0x82c04ea0 (old: A72BB0_DataStreamOwner)
 {
   public:
     virtual void Unk_00();
@@ -1447,7 +1454,7 @@ template <> void NiTArray<A72BB0_DataStream*, NiTMallocInterface<A72BB0_DataStre
 // pdb: NiAdditionalGeometryData::SetDataBlock | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: uiIndex, pucData, uiTotalSize, bCopyData
 // pdb locals: pkBlock, pucCopyData
-bool A72BB0_DataStreamOwner::NiAdditionalGeometryData_SetDataBlock(unsigned int uiIndex, void* pucData, unsigned int uiTotalSize, bool bCopyData)
+bool NiAdditionalGeometryData_View5::NiAdditionalGeometryData_SetDataBlock(unsigned int uiIndex, void* pucData, unsigned int uiTotalSize, bool bCopyData)
 {
     A72BB0_DataStream* pkStream = 0;
     if (uiIndex < m_kStreams.GetSize())
@@ -1656,7 +1663,7 @@ struct Pool91950
     }
 };
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
+void* __cdecl _NiMalloc_2(unsigned int);
 // Loads the geometry base data, screen flag, legacy fields, and vertex/color/texture elements.
 // @fnv 0x00a91950
 // pdb: NiScreenGeometryData::LoadBinary | NiOldScreenSpace.obj | retail, object-file run extension, low
@@ -1685,7 +1692,7 @@ void __fastcall LoadScreenGeometryData(NiScreenGeometryData* self, void*, NiStre
             self->m_uiTriListLength = legacyCount;
             if (legacyCount > 0)
             {
-                self->m_pusTriList = (unsigned short*)_NiMalloc_00aa1070(legacyCount * sizeof(unsigned short));
+                self->m_pusTriList = (unsigned short*)_NiMalloc_2(legacyCount * sizeof(unsigned short));
                 Read91950(Input91950(stream), self->m_pusTriList, legacyCount);
             }
         }
@@ -1734,7 +1741,7 @@ void __fastcall LoadScreenGeometryData(NiScreenGeometryData* self, void*, NiStre
                     textures = new NiPoint2[total];
                     Read91950(Input91950(stream), textures, total);
                 }
-                Element91950* element = ((Pool91950*)DAT_011f5e50)->Get();
+                Element91950* element = ((Pool91950*)NiScreenGeometryData_ms_pkScreenElementPool)->Get();
                 g_011f6238.Deallocate(element->m08);
                 element->m04 = vertices;
                 element->m08 = points;
@@ -1902,10 +1909,11 @@ inline NiTObjectArray<NiScreenGeometryPtr>& ScreenCameraSequencesB(NiScreenSpace
 
 // Copies the base camera members and clones both shared camera arrays into pkDest.
 // @fnv 0x00a916a0
+// src: XBOX_RETAIL_PDB 0x82c38f00
 // pdb: NiScreenSpaceCamera::CopyMembers | NiOldScreenSpace.obj | debug, call graph, medium
 // pdb params: pkDest, kCloning
 // pdb locals: i, spPoly, pkClone, spTexture
-void __fastcall CopyScreenSpaceCameraMembers(NiScreenSpaceCamera* self, void*, NiScreenSpaceCamera* pkDest, CloningProcess& kCloning) throw()
+void __fastcall NiScreenSpaceCamera_CopyMembers(NiScreenSpaceCamera* self, void*, NiScreenSpaceCamera* pkDest, CloningProcess& kCloning) throw()
 {
     reinterpret_cast<CameraCopyCalls*>(self)->CopyBaseMembers(pkDest, kCloning);
 

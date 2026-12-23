@@ -2,9 +2,9 @@
 
 #include "../../include/StrArr.h"
 void __stdcall BSShaderLightingProperty_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_2(const char*);
 extern const char* SkyShaderProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012005b8 (old: DAT_012005b8/g_012005b8)
-// Grows the string array if it is full, then appends the string returned by _FUN_00a7d330(DAT_012005b8) at the end.
+// Grows the string array if it is full, then appends the string returned by NiGetViewerString_2(DAT_012005b8) at the end.
 // @fnv 0x00bb44a0
 // src: XBOX_PDB 0x00bb44a0
 // pdb: GeometryDecalShaderProperty::GetViewerStrings | GeometryDecalShaderProperty.obj | retail, upstream name already matches, high
@@ -12,7 +12,7 @@ extern const char* SkyShaderProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012005b8
 void __stdcall GeometryDecalShaderProperty_GetViewerStrings(StrArr* apStrings)
 {
     BSShaderLightingProperty_GetViewerStrings(apStrings);
-    char* pString = _FUN_00a7d330(SkyShaderProperty_ms_RTTI);
+    char* pString = NiGetViewerString_2(SkyShaderProperty_ms_RTTI);
     unsigned int uiIndex = apStrings->m_usSize;
     if (uiIndex >= apStrings->m_usMaxSize)
         apStrings->SetSize(uiIndex + apStrings->m_usGrowBy);

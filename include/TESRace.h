@@ -45,8 +45,8 @@ public:
     bool GetBodyTextureFileName(TESNPC* apNPC, BIPED_OBJECT aePart, char* apFileName);
     TESModel* GetPartModel(SEX aeSex, BIPED_OBJECT aePart);
     TESModel* GetBodyPartModel(SEX sex, int part);
-    TESModel* GetHeadPartModel_00613970(int sex, int part);
-    TESModel* GetBodyPartModel_00613a20(int sex, int part);
+    TESModel* TESRace_GetHeadPartModel(int sex, int part);
+    TESModel* TESRace_GetBodyPartModel(int sex, int part);
     TESTexture* GetBodyPartTexture(int sex, int part);
     TESTexture* GetBodyPartTexture(unsigned int sex, unsigned int part);
     TESTexture* GetBodyPartTexture(int sex, unsigned int part);

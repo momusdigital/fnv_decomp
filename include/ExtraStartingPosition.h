@@ -12,7 +12,7 @@ public:
     ExtraStartingPosition(TESObjectREFR* apObject);
 
     bool Compare(BSExtraData* extra) override;
-    bool Compare_00430850(BSExtraData* apCompare);
+    bool ExtraStartingPosition_Compare(BSExtraData* apCompare);
 
     float x;
     float y;

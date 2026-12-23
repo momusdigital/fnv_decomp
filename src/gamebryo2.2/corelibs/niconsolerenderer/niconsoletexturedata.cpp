@@ -1,45 +1,46 @@
-extern "C" void* const DAT_010a080c[];
+extern "C" void* const NiTexture_RendererData_vftable[]; // src: EXE 0x010a080c (old: DAT_010a080c)
 
 #include "../../../../include/NiRefObject.h"
 
 
 struct NiTexture_RendererData : NiRefObject
 {
-    void* __thiscall FUN_00a981a0(unsigned int flags);
+    void* __thiscall NiTexture_RendererData_ScalarDeletingDestructor(unsigned int flags);
 };
 
 extern "C" void _delete(void* p, unsigned int size);
 
 // Sets the vtable pointer, calls the NiRefObject destructor, and frees the object with _delete when flags has bit 0 set; returns pThis.
 // @fnv 0x00a981a0
-void* __thiscall NiTexture_RendererData::FUN_00a981a0(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x827bf6a0 (confidence: medium)
+void* __thiscall NiTexture_RendererData::NiTexture_RendererData_ScalarDeletingDestructor(unsigned int flags)
 {
     NiTexture_RendererData* pThis = this;
-    *reinterpret_cast<void**>(pThis) = (void*)DAT_010a080c;
+    *reinterpret_cast<void**>(pThis) = (void*)NiTexture_RendererData_vftable;
     pThis->NiRefObject::~NiRefObject();
     if (flags & 1)
         _delete(pThis, 0x60);
     return pThis;
 }
 
-struct S_00a981d0_Base
+struct NiObject_View24 // src: XBOX_DEBUG_PDB 0x83916698 (old: S_00a981d0_Base)
 {
-    S_00a981d0_Base() throw();
-    virtual ~S_00a981d0_Base() throw();
+    NiObject_View24() throw();
+    virtual ~NiObject_View24() throw();
     int unk04;
 };
-struct S_00a981d0_Mem
+struct NiPixelFormat_View3 // src: XBOX_RETAIL_PDB 0x82c10998 (old: S_00a981d0_Mem)
 {
-    S_00a981d0_Mem() throw();
+    NiPixelFormat_View3() throw();
     char b[0x44];
 };
-struct S_00a981d0_Mid : S_00a981d0_Base
+struct NiTexture_RendererData_View : NiObject_View24 // src: EXE 0x010a080c (old: S_00a981d0_Mid)
 {
     int unk08, unk0c, unk10;
-    S_00a981d0_Mem m14;
+    NiPixelFormat_View3 m14;
     unsigned char c58, c59, c5a, c5b;
     int unk5c, u60, u64, u68, u6c, u70, u74, u78, u7c, u80, u84, u88, u8c;
-    __forceinline S_00a981d0_Mid() throw()
+    __forceinline NiTexture_RendererData_View() throw()
     {
         c58 = 0xff;
         c59 = 0xff;
@@ -58,7 +59,7 @@ struct S_00a981d0_Mid : S_00a981d0_Base
         u88 = 0;
         u8c = 0;
     }
-    virtual ~S_00a981d0_Mid() throw();
+    virtual ~NiTexture_RendererData_View() throw();
 };
 struct S_00a981d0_P
 {
@@ -68,16 +69,17 @@ struct S_00a981d0_P
         v = 0;
     }
 };
-struct FUN_00a981d0 : S_00a981d0_Mid
+struct NiPersistentSrcTextureRendererData_View2 : NiTexture_RendererData_View // src: EXE 0x010a08ac (old: FUN_00a981d0)
 {
     S_00a981d0_P u90;
-    FUN_00a981d0() throw();
-    virtual ~FUN_00a981d0() throw();
+    NiPersistentSrcTextureRendererData_View2() throw();
+    virtual ~NiPersistentSrcTextureRendererData_View2() throw();
 };
 // Initializes the three base integer fields unk08, unk0c and unk10 to zero.
 // @fnv 0x00a981d0
+// src: XBOX_RETAIL_PDB 0x82c2a8b0
 // pdb: NiPersistentSrcTextureRendererData::NiPersistentSrcTextureRendererData | NiPersistentSrcTextureRendererData.obj | retail, call graph, high
-FUN_00a981d0::FUN_00a981d0() throw()
+NiPersistentSrcTextureRendererData_View2::NiPersistentSrcTextureRendererData_View2() throw()
 {
     unk08 = 0;
     unk0c = 0;

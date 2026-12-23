@@ -8,12 +8,12 @@ void ValidateHavokKeyCode(char* pKey);
 struct S_00e647e0_Shape;
 struct S_00e647e0_Input { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; S_00e647e0_Shape* m_pCollisionShape; };
 struct S_00e647e0_Local { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; };
-struct S_00e647e0 {
+struct hkpMoppEarlyExitObbVirtualMachine_View { // src: XBOX_RETAIL_PDB 0x82b80db8 (old: S_00e647e0)
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
     hkBool m_bHasHit; char unk41; char unk42; char unk43;
     S_00e647e0_Input* m_pRayCastInput;
-    void ComputeValues_00e645b0(const void* a, const void* b, const void* c, S_00e647e0_Local* out);
+    void hkpMoppEarlyExitObbVirtualMachine_generateQueryFromNode(const void* a, const void* b, const void* c, S_00e647e0_Local* out);
     void queryOBBOnTree(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
     hkBool SetupAndProcessShape(S_00e647e0_Input* input, const void* b, const void* c, const void* d);
 };
@@ -77,15 +77,15 @@ struct PointerArg { const void* p; };
 struct BoundsWorker {
  int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C,unk30,unk34,unk38,unk3C;
  hkBool m_bHasHit; char unk41,unk42,unk43; S_00e647e0_Input* m_pRayCastInput;
- void ComputeValues_00e645b0(const void* a, PointerArg b, const void* c, S_00e647e0_Local* out);
+ void hkpMoppEarlyExitObbVirtualMachine_generateQueryFromNode(const void* a, PointerArg b, const void* c, S_00e647e0_Local* out);
 };
 
 // @fnv 0x00e645b0
-// src: GUESS 0x00e645b0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b81708
 // pdb: hkpMoppEarlyExitObbVirtualMachine::generateQueryFromNode | hkpMoppEarlyExitObbVirtualMachine.obj | retail, object-file run extension, low
 // pdb params: extent, BvToWorld, radius, query
 // pdb locals: max, rad4, min
-void BoundsWorker::ComputeValues_00e645b0(const void* a, PointerArg b, const void* c, S_00e647e0_Local* out) {
+void BoundsWorker::hkpMoppEarlyExitObbVirtualMachine_generateQueryFromNode(const void* a, PointerArg b, const void* c, S_00e647e0_Local* out) {
     const __m128* pExt = (const __m128*)a;
     const S_00e645b0_Transform* t = (const S_00e645b0_Transform*)b.p;
     const float* pRadius = (const float*)c;

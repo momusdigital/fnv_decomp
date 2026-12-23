@@ -769,7 +769,7 @@ void ExtraDataList::AddExtraCopy(BSExtraData* apCopy)
             pRenderFlags = new ConstructibleExtraSpecialRenderFlags;
             AddExtra((BSExtraData*)pRenderFlags);
         }
-        pRenderFlags->Copy_00438330(apCopy);
+        pRenderFlags->ExtraSpecialRenderFlags_Copy(apCopy);
         break;
     }
     default:

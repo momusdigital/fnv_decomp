@@ -5,13 +5,13 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/cameracaster.cpp
 #include "../../../include/bhkCharacterListener.h"
 
-extern int DAT_0104da3c;
-struct FUN_00621100_shell
+extern int hkpCdPointCollector_vftable; // src: EXE 0x0104da3c (old: DAT_0104da3c)
+struct hkpCdPointCollector_View5 // src: XBOX_DEBUG_PDB 0x8280a140 (old: FUN_00621100_shell)
 {
     void SetVtable();
 };
 extern float DAT_0104da4c;
-struct FUN_00621290_shell
+struct hkpLinearCastInput // src: XBOX_DEBUG_PDB 0x8280a348 (old: FUN_00621290_shell)
 {
     void* InitFloats();
     void _ref_006815c0();
@@ -37,7 +37,7 @@ struct __declspec(align(16)) xVec4b
     int m_auiShapeKeys[4];
     xVec4b();
 };
-void xFUN_004a3e00(void*, const xP3&);
+void NI2HK_2(void*, const xP3&);
 struct xHit
 {
     int m_iWordAt00[18];
@@ -73,12 +73,12 @@ struct xFilter
     int CFilter_GetLayer();
     unsigned int m_uiFilterValue;
 };
-unsigned int __fastcall xFUN_0043b540(void*);
+unsigned int __fastcall hkpCollidable_getCollisionFilterInfo(void*);
 struct xNode
 {
-    bool GetAppCulled_00456610();
+    bool NiAVObject_GetAppCulled();
 };
-xNode* xFUN_00c7fa90(void*);
+xNode* bhkUtilFunctions_GetNiAVObject(void*);
 struct xOwnerP
 {
     bool bhkCharacterController_QChaseBip();
@@ -149,10 +149,10 @@ struct xActor
     virtual void v61();
     virtual void v62();
     virtual bool FUN_fc();
-    xOwnerP* FUN_009306d0();
+    xOwnerP* MobileObject_GetCharController_2();
 };
 
-xActor* xFUN_0056f930(xNode*);
+xActor* TESObjectREFR_FindReferenceFor3D_2(xNode*);
 struct xMenuItem
 {
     int m_iWordAt00[3];
@@ -168,7 +168,7 @@ extern xActor* xg_11f21cc;
 extern xActor* xg_player_11dea3c;
 struct xOutHit
 {
-    void InitializeFields_006212c0(xHit*);
+    void hkpRootCdPoint_OperatorAssign(xHit*);
     xVec4* FUN_006815c0();
 };
 void xFUN_00458620(xP3&, xVec4*);
@@ -195,8 +195,8 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
         xVec4 FROM;
         xCollector COL;
         xVec4b TO;
-        xFUN_004a3e00(&FROM, arFrom);
-        xFUN_004a3e00(&TO, arTo);
+        NI2HK_2(&FROM, arFrom);
+        NI2HK_2(&TO, arTo);
         m_iWordAt00.Modelloader_GetReferencedThis()->InvokeInterfaceCall(&FROM, &TO, &COL, 0);
         RESULT = COL.hkpAllCdPointCollector_hasHit().FUN_005609f0();
         if (RESULT)
@@ -219,10 +219,10 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
             while (!FOUND && I < COL.TESDataHandler_GetWorldSpaceList()->FUN_00726070())
             {
                 void* SHAPE = COL.TESDataHandler_GetWorldSpaceList()->EvaluateValue_00807770(I)->m_48;
-                xFilter FILTER(xFUN_0043b540(SHAPE));
+                xFilter FILTER(hkpCollidable_getCollisionFilterInfo(SHAPE));
                 int TYPE = FILTER.CFilter_GetLayer();
-                xNode* NODE = xFUN_00c7fa90(SHAPE);
-                if (TYPE != 0x11 && (!NODE || NODE->GetAppCulled_00456610()))
+                xNode* NODE = bhkUtilFunctions_GetNiAVObject(SHAPE);
+                if (TYPE != 0x11 && (!NODE || NODE->NiAVObject_GetAppCulled()))
                 {
                     I++;
                     continue;
@@ -242,7 +242,7 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
                 case 32:
                     if (NODE)
                     {
-                        xActor* ACTOR = xFUN_0056f930(NODE);
+                        xActor* ACTOR = TESObjectREFR_FindReferenceFor3D_2(NODE);
                         if (ACTOR)
                         {
                             if (ISX && ACTOR == TARGET)
@@ -250,7 +250,7 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
                             else if (ACTOR->FUN_fc())
                             {
                                 xActor* PACTOR = ACTOR;
-                                xOwnerP* OWNER = PACTOR->FUN_009306d0();
+                                xOwnerP* OWNER = PACTOR->MobileObject_GetCharController_2();
                                 if (OWNER && OWNER->bhkCharacterController_QChaseBip())
                                     FOUND = false;
                             }
@@ -265,7 +265,7 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
             }
             if (FOUND)
             {
-                arPoint->InitializeFields_006212c0(COL.TESDataHandler_GetWorldSpaceList()->EvaluateValue_00807770(I));
+                arPoint->hkpRootCdPoint_OperatorAssign(COL.TESDataHandler_GetWorldSpaceList()->EvaluateValue_00807770(I));
                 xFUN_00458620(arTo, arPoint->FUN_006815c0());
             }
             else

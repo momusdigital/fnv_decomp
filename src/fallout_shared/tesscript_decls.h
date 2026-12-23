@@ -73,7 +73,7 @@ ScriptFunctionInfo* GetFunctionByOpcode(SCRIPT_OUTPUT output);
 
 #include "../../include/SETTING_VALUE.h"
 #include "../../include/SettingT_GameSettingCollection_.h"
-extern SettingT_GameSettingCollection_ DAT_011cac68;
+extern SettingT_GameSettingCollection_ fQuestScriptDelayTime_View; // src: XBOX_RETAIL_PDB 0x83005094 (old: DAT_011cac68)
 extern float DAT_011cad20[8];
 extern int DAT_011cad40;
 char* ourCalloc(unsigned int count, unsigned int size);
@@ -84,18 +84,18 @@ class FormRecordMetadata
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-extern RecursiveSpinLock DAT_011cacf8;
-extern BSSimpleList<TESObjectREFR*> DAT_011caca8;
-extern BSSimpleList<TESObjectREFR*> DAT_011cac98;
-extern BSSimpleList<TESObjectREFR*> DAT_011cace8;
-extern BSSimpleList<TESObjectREFR*> DAT_011cacb8;
+extern RecursiveSpinLock Script_ScriptRefListCrit; // src: XBOX_RETAIL_PDB 0x8306b160 (old: DAT_011cacf8)
+extern BSSimpleList<TESObjectREFR*> Script_ReferencesToEnable; // src: XBOX_RETAIL_PDB 0x8306b11c (old: DAT_011caca8)
+extern BSSimpleList<TESObjectREFR*> Script_ReferencesToDisable; // src: XBOX_RETAIL_PDB 0x8306b10c (old: DAT_011cac98)
+extern BSSimpleList<TESObjectREFR*> Script_ReferencesToFadeDisable; // src: XBOX_RETAIL_PDB 0x8306b150 (old: DAT_011cace8)
+extern BSSimpleList<TESObjectREFR*> Script_ReferencesToDelete; // src: XBOX_RETAIL_PDB 0x8306b128 (old: DAT_011cacb8)
 class TimeGlobal
 {
   public:
     float FUN_0084d030();
 };
 extern TimeGlobal g_timeGlobal;
-extern int DAT_011cae50;
+extern int iCurrentLine; // src: XBOX_RETAIL_PDB 0x8306b294 (confidence: medium) (old: DAT_011cae50)
 class FormFlagRecord
 {
   public:

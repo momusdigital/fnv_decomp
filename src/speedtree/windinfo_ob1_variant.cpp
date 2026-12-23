@@ -15,16 +15,16 @@ struct S00b408b0_Reader
     int GetNextElement();
     S00b408b0_Vec* GetVector3(S00b408b0_Vec* out);
     float CTreeFileAccess_ParseFloat();
-    void ProcessAndTransformResult_00b06180();
+    void CTreeFileAccess_ParseBool();
 };
 
-struct S00b408b0_Str
+struct std_basic_string_View19 // src: XBOX_RETAIL_PDB 0x82337210 (old: S00b408b0_Str)
 {
-    S00b408b0_Str(const char* s);
-    void fopen_0044a730(int a, int b);
-    ~S00b408b0_Str()
+    std_basic_string_View19(const char* s);
+    void std_basic_string__Tidy(int a, int b);
+    ~std_basic_string_View19()
     {
-        fopen_0044a730(1, 0);
+        std_basic_string__Tidy(1, 0);
     }
     int m00;
     int m04;
@@ -35,9 +35,9 @@ struct S00b408b0_Str
     int m18;
 };
 
-struct S00b408b0_Exc
+struct IdvFileError_View8 // src: XBOX_RETAIL_PDB 0x82829a78 (old: S00b408b0_Exc)
 {
-    S00b408b0_Exc(S00b408b0_Str& s, int n);
+    IdvFileError_View8(std_basic_string_View19& s, int n);
     int m00;
     int m04;
     int m08;
@@ -125,7 +125,7 @@ inline void S00b408b0_Prep()
     big.f38 = 0;
 }
 
-struct S00b408b0_Obj
+struct SIdvWindInfo_View // src: XBOX_RETAIL_PDB 0x828462a0 (old: S00b408b0_Obj)
 {
     S00b408b0_Vec pos;
     S00b408b0_Vec rot;
@@ -138,7 +138,7 @@ struct S00b408b0_Obj
 // pdb: SIdvWindInfo::Parse | WindInfo.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: nToken
-void S00b408b0_Obj::SIdvWindInfo_Parse(S00b408b0_Reader* cFile)
+void SIdvWindInfo_View::SIdvWindInfo_Parse(S00b408b0_Reader* cFile)
 {
     S00b408b0_Vec spare;
     S00b408b0_Vec a;
@@ -171,11 +171,11 @@ void S00b408b0_Obj::SIdvWindInfo_Parse(S00b408b0_Reader* cFile)
             scale = cFile->CTreeFileAccess_ParseFloat();
             break;
         case 5006:
-            cFile->ProcessAndTransformResult_00b06180();
+            cFile->CTreeFileAccess_ParseBool();
             break;
         default: {
-            S00b408b0_Str msg("malformed general wind information");
-            S00b408b0_Exc ex(msg, 0);
+            std_basic_string_View19 msg("malformed general wind information");
+            IdvFileError_View8 ex(msg, 0);
             FUN_00ec7894(&ex, &DAT_01170384);
             break;
         }

@@ -18,28 +18,28 @@ void FUN_00b2bcf0_shell::CTreeEngine_GetSize(float* a, float* b)
 
 
 // @fnv 0x00b2bd20
-// src: COMMUNITY 0x00b2bd20
-void CTreeEngine::SetSize_00b2bd20(float afValue, float fVariance)
+// src: XBOX_RETAIL_PDB 0x8283f010 (was COMMUNITY)
+void CTreeEngine::SetSize(float afValue, float fVariance)
 {
     *(float*)((char*)this + 0x4c) = afValue;
     *(float*)((char*)this + 0x50) = fVariance;
 }
 
-struct FUN_00b2bdc0_shell
+struct CTreeEngine_View5 // src: XBOX_RETAIL_PDB 0x8283f0b8 (old: FUN_00b2bdc0_shell)
 {
-    void UpdateFields_00b2bdc0(float a, float b);
+    void SetLodLimits(float a, float b);
 };
 
 // @fnv 0x00b2bdc0
-// src: GUESS 0x00b2bdc0 (confidence: low)
-void FUN_00b2bdc0_shell::UpdateFields_00b2bdc0(float afValue44, float afValue40)
+// src: XBOX_RETAIL_PDB 0x8283f0b8
+void CTreeEngine_View5::SetLodLimits(float afValue44, float afValue40)
 {
     *(float*)(this + 0x44) = afValue44;
     *(float*)(this + 0x40) = afValue40;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_00b2ae60_shell
+struct CTreeEngine_View2 // src: XBOX_RETAIL_PDB 0x8283f910 (old: FUN_00b2ae60_shell)
 {
     void __thiscall FUN_00b2ae90();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
@@ -47,7 +47,7 @@ struct FUN_00b2ae60_shell
 // Calls FUN_00b2ae90, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x00b2ae60
 // pdb: CTreeEngine::`scalar deleting destructor' | TreeEngine.obj | retail, vtable slot, high
-void* __thiscall FUN_00b2ae60_shell::DestroyIfFlagged(unsigned int flags)
+void* __thiscall CTreeEngine_View2::DestroyIfFlagged(unsigned int flags)
 {
     char stack[0x58];
     FUN_00b2ae90();
@@ -63,7 +63,7 @@ struct RandomNumberGenerator
 };
 extern float DAT_0108cb00;
 extern float _DAT_010162c0;
-struct FUN_00b2c0c0_shell
+struct CTreeEngine_View6 // src: XBOX_RETAIL_PDB 0x8283f0c8 (old: FUN_00b2c0c0_shell)
 {
     void CTreeEngine_SetSeed(unsigned int nSeed);
 };
@@ -72,7 +72,7 @@ struct FUN_00b2c0c0_shell
 // pdb: CTreeEngine::SetSeed | TreeEngine.obj | retail, call graph (shared callers), high
 // pdb params: nSeed
 // pdb locals: c_nMaxSeed
-void FUN_00b2c0c0_shell::CTreeEngine_SetSeed(unsigned int nSeed)
+void CTreeEngine_View6::CTreeEngine_SetSeed(unsigned int nSeed)
 {
     if (nSeed == 0)
     {
@@ -92,7 +92,7 @@ struct ElementIterator
 {
     int __thiscall GetNextElement();
 };
-struct FUN_00b2daf0_shell : CTreeEngine
+struct CTreeEngine_View7 : CTreeEngine // src: XBOX_RETAIL_PDB 0x8283f148 (old: FUN_00b2daf0_shell)
 {
     void __thiscall CTreeEngine_ParseFlareSeed(ElementIterator* cFile);
 };
@@ -100,7 +100,7 @@ struct FUN_00b2daf0_shell : CTreeEngine
 // src: COMMUNITY 0x00b2daf0
 // pdb: CTreeEngine::ParseFlareSeed | TreeEngine.obj | retail, upstream name already matches, high
 // pdb params: cFile
-void __thiscall FUN_00b2daf0_shell::CTreeEngine_ParseFlareSeed(ElementIterator* cFile)
+void __thiscall CTreeEngine_View7::CTreeEngine_ParseFlareSeed(ElementIterator* cFile)
 {
     *(int*)((char*)this + 0x54) = cFile->GetNextElement();
 }
@@ -141,16 +141,16 @@ NarrowString& NarrowString::AssignFromString(const NarrowString& aString)
     return *this;
 }
 
-struct FUN_00b04d40_Obj
+struct CVec3_View // src: XBOX_DEBUG_PDB 0x83043068 (old: FUN_00b04d40_Obj)
 {
     float CVec3_Distance(int cVec);
 };
 
-extern FUN_00b04d40_Obj DAT_011f8e9c;
+extern CVec3_View CIdvCamera_m_cCameraPos; // src: XBOX_RETAIL_PDB 0x8308f408 (confidence: medium) (old: DAT_011f8e9c)
 extern double DAT_01012060;
 extern double DAT_01012070;
 
-struct FUN_00b2bd40_Obj
+struct CTreeEngine_View4 // src: XBOX_RETAIL_PDB 0x8283f020 (old: FUN_00b2bd40_Obj)
 {
     int unk00;
     int unk04;
@@ -174,13 +174,13 @@ struct FUN_00b2bd40_Obj
     float __thiscall GetNormalizedValue();
 };
 
-// Computes 1 - (v - unk44)/(unk40 - unk44) from DAT_011f8e9c.FUN_00b04d40, sets 1 or 0 past the two thresholds, stores it in unk14 and returns it.
+// Computes 1 - (v - unk44)/(unk40 - unk44) from CIdvCamera_m_cCameraPos.FUN_00b04d40, sets 1 or 0 past the two thresholds, stores it in unk14 and returns it.
 // @fnv 0x00b2bd40
-float __thiscall FUN_00b2bd40_Obj::GetNormalizedValue()
+float __thiscall CTreeEngine_View4::GetNormalizedValue()
 {
     float local;
     float fUnused;
-    float value = DAT_011f8e9c.CVec3_Distance((int)((char*)this + 4));
+    float value = CIdvCamera_m_cCameraPos.CVec3_Distance((int)((char*)this + 4));
 
     unk14 = 1.0f - (value - unk44) / (unk40 - unk44);
 
@@ -196,9 +196,9 @@ float __thiscall FUN_00b2bd40_Obj::GetNormalizedValue()
     return unk14;
 }
 
-struct FUN_00b3d720_String
+struct std_basic_string_View27 // src: XBOX_RETAIL_PDB 0x82337210 (old: FUN_00b3d720_String)
 {
-    void __thiscall fopen_0044a730(bool a, unsigned int b);
+    void __thiscall std_basic_string__Tidy(bool a, unsigned int b);
     int unk00;
     int unk04;
     int unk08;
@@ -208,14 +208,14 @@ struct FUN_00b3d720_String
     int unk18;
 };
 
-struct FUN_00b3d720_Class
+struct SIdvLeafTexture // src: XBOX_RETAIL_PDB 0x8283fa00 (old: FUN_00b3d720_Class)
 {
     bool unk00;
     float unk04;
     float unk08;
     float unk0C;
     float unk10;
-    FUN_00b3d720_String unk14;
+    std_basic_string_View27 unk14;
     float unk30;
     float unk34;
     float unk38;
@@ -226,7 +226,7 @@ struct FUN_00b3d720_Class
     float unk4C;
     float unk50;
 
-    FUN_00b3d720_Class* __thiscall SIdvLeafTexture_SIdvLeafTexture();
+    SIdvLeafTexture* __thiscall SIdvLeafTexture_SIdvLeafTexture();
 };
 
 extern float DAT_01030ff0;
@@ -239,7 +239,7 @@ extern float DAT_01017b78;
 // @fnv 0x00b3d720
 // src: XBOX_PDB 0x00b3d720
 // pdb: SIdvLeafTexture::SIdvLeafTexture | TreeEngine.obj | retail, upstream name already matches, high
-FUN_00b3d720_Class* __thiscall FUN_00b3d720_Class::SIdvLeafTexture_SIdvLeafTexture()
+SIdvLeafTexture* __thiscall SIdvLeafTexture::SIdvLeafTexture_SIdvLeafTexture()
 {
     int unused01;
     int unused02;
@@ -254,7 +254,7 @@ FUN_00b3d720_Class* __thiscall FUN_00b3d720_Class::SIdvLeafTexture_SIdvLeafTextu
         float* color42Pointer;
         float* color33Pointer5;
         float* color24Pointer9;
-        FUN_00b3d720_String* stringlPointer;
+        std_basic_string_View27* stringlPointer;
 
         this->unk00 = false;
 
@@ -267,7 +267,7 @@ FUN_00b3d720_Class* __thiscall FUN_00b3d720_Class::SIdvLeafTexture_SIdvLeafTextu
 
         stringlPointer = &this->unk14;
         bufferPointer = &buffer_;
-        stringlPointer->fopen_0044a730(false, 0);
+        stringlPointer->std_basic_string__Tidy(false, 0);
 
         color24Pointer9 = &this->unk30;
         color24Pointer9[0] = DAT_01016248;
@@ -288,72 +288,72 @@ FUN_00b3d720_Class* __thiscall FUN_00b3d720_Class::SIdvLeafTexture_SIdvLeafTextu
     return this;
 }
 
-extern int DAT_010a5670;
+extern int CTreeEngine_vftable; // src: EXE 0x010a5670 (old: DAT_010a5670)
 extern const float DAT_01012054;
 extern float DAT_01016248;
 extern const float DAT_01017870;
 extern float DAT_010181bc;
 extern const float runtimeFloatSettingDefault1000;
 
-struct FUN_00b3f030
+struct CIdvCamera_View2 // src: XBOX_DEBUG_PDB 0x8309dda8 (old: FUN_00b3f030)
 {
-    FUN_00b3f030();
-    ~FUN_00b3f030();
+    CIdvCamera_View2();
+    ~CIdvCamera_View2();
     void* vfptr;
     int unk04;
     int unk08;
     int unk0c;
 };
 
-struct GlobalObject_00b3f100
+struct CIdvRandom_View2 // src: XBOX_RETAIL_PDB 0x82845380 (old: GlobalObject_00b3f100)
 {
-    GlobalObject_00b3f100();
-    ~GlobalObject_00b3f100();
+    CIdvRandom_View2();
+    ~CIdvRandom_View2();
 };
-struct FUN_00b40a60
+struct SIdvTreeInfo_View // src: XBOX_DEBUG_PDB 0x8309f290 (old: FUN_00b40a60)
 {
-    FUN_00b40a60();
-    ~FUN_00b40a60();
+    SIdvTreeInfo_View();
+    ~SIdvTreeInfo_View();
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30;
 };
 
-struct FUN_00b17db0
+struct std_vector_View10 // src: XBOX_RETAIL_PDB 0x82830fb0 (old: FUN_00b17db0)
 {
-    FUN_00b17db0();
-    ~FUN_00b17db0();
+    std_vector_View10();
+    ~std_vector_View10();
     int unk00, unk04, unk08, unk0c, unk10, unk14;
 };
 
-struct FUN_00b3cd60
+struct SIdvLeafInfo // src: XBOX_DEBUG_PDB 0x83099528 (old: FUN_00b3cd60)
 {
-    FUN_00b3cd60();
-    ~FUN_00b3cd60();
+    SIdvLeafInfo();
+    ~SIdvLeafInfo();
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     int unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54;
 };
 
-struct FUN_00b40850
+struct SIdvWindInfo // src: XBOX_RETAIL_PDB 0x82846270 (old: FUN_00b40850)
 {
-    FUN_00b40850();
+    SIdvWindInfo();
     int unk00;
 };
 
-struct FUN_00b2ac80
+struct CTreeEngine_View // src: XBOX_RETAIL_PDB 0x8283f348 (old: FUN_00b2ac80)
 {
-    FUN_00b3f030 base00;
+    CIdvCamera_View2 base00;
     float f10;
     float f14;
     float f18;
     float f1c;
-    GlobalObject_00b3f100 go20;
+    CIdvRandom_View2 go20;
     char b21;
-    FUN_00b40a60 s24;
+    SIdvTreeInfo_View s24;
     int i58;
     int i5c;
-    FUN_00b17db0 s60;
+    std_vector_View10 s60;
     int i78;
-    FUN_00b17db0 s7c;
-    FUN_00b3cd60 s94;
+    std_vector_View10 s7c;
+    SIdvLeafInfo s94;
     int iec;
     char bf0;
     float ff4;
@@ -362,16 +362,17 @@ struct FUN_00b2ac80
     float f100;
     float f104;
     int i108;
-    FUN_00b40850 s10c;
+    SIdvWindInfo s10c;
     void SetWind(float fStrength);
-    FUN_00b2ac80(int param);
+    CTreeEngine_View(int param);
 };
 
 // @fnv 0x00b2ac80
+// src: XBOX_RETAIL_PDB 0x8283f348
 // pdb: CTreeEngine::CTreeEngine | TreeEngine.obj | debug, object-file run extension, low
 // pdb params: pBranchGeometry
-FUN_00b2ac80::FUN_00b2ac80(int param)
-    : base00(), f10((base00.vfptr = &DAT_010a5670, 1.0f)), f14(1.0f), f18(DAT_01012054), f1c(0.0f), go20(), b21(1),
+CTreeEngine_View::CTreeEngine_View(int param)
+    : base00(), f10((base00.vfptr = &CTreeEngine_vftable, 1.0f)), f14(1.0f), f18(DAT_01012054), f1c(0.0f), go20(), b21(1),
       s24(), i58(0), i5c(0), s60(), i78(6), s7c(), s94(), iec(0), bf0(0), ff4(DAT_01016248), ff8(1.0f),
       ffc(DAT_01017870), f100(0.0f), f104(DAT_010181bc), i108(1), s10c()
 {

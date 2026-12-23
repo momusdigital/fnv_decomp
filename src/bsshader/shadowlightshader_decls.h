@@ -39,9 +39,9 @@ extern "C" const char DAT_010A1E50[];
 extern "C" const char DAT_010AF568[];
 extern "C" const char DAT_010AF5E4[];
 extern "C" const char DAT_010AF60C[];
-extern const float DAT_011fa090[];
+extern const float BSShaderLightingProperty_pHairTint[]; // src: XBOX_RETAIL_PDB 0x83092d60 (confidence: medium) (old: DAT_011fa090)
 extern const float DAT_011fa0b0[];
-extern "C" const unsigned char DAT_011FA0C0[];
+extern "C" const unsigned char BSShaderLightingProperty_pShaderLightConstants[]; // src: XBOX_RETAIL_PDB 0x83092d90 (confidence: medium) (old: DAT_011FA0C0)
 extern "C" const unsigned char DAT_011FA0D0[];
 extern const float DAT_011fa270[];
 extern "C" const unsigned char DAT_011FA280[];
@@ -68,19 +68,19 @@ extern const float DAT_011fd904[];
 extern const float DAT_011fd914[];
 extern const float DAT_011fd924[];
 extern const float DAT_011fd934[];
-extern const float DAT_011fd944[];
-extern const float DAT_011fd954[];
-extern const float DAT_011fd968[];
+extern const float ShadowLightShader_fRefractionParams[]; // src: XBOX_RETAIL_PDB 0x830965c0 (confidence: medium) (old: DAT_011fd944)
+extern const float ShadowLightShader_fFarNear[]; // src: XBOX_RETAIL_PDB 0x830965d0 (confidence: medium) (old: DAT_011fd954)
+extern const float ShadowLightShader_ShadowProjMatrix[]; // src: XBOX_RETAIL_PDB 0x830965e0 (confidence: medium) (old: DAT_011fd968)
 extern const float DAT_011fd9a8[];
 extern const float DAT_011fd9b8[];
 extern const float DAT_011fd9c8[];
 extern const float DAT_011fd9d8[];
 extern const float DAT_011fd9e8[];
 extern const float DAT_011fec88[];
-extern const float DAT_011fecc8[];
+extern const float ShadowLightShader_kObjectToWorldTranspose[]; // src: XBOX_RETAIL_PDB 0x83097918 (confidence: medium) (old: DAT_011fecc8)
 extern const float DAT_011fed08[];
 extern const float DAT_011fed48[];
-extern NiPointer<NiShaderConstantMapEntry> DAT_011febd8;
+extern NiPointer<NiShaderConstantMapEntry> ShadowLightShader_pVertexConstantMapEntry; // src: XBOX_RETAIL_PDB 0x83097828 (confidence: medium) (old: DAT_011febd8)
 extern NiPointer<NiShaderConstantMapEntry> DAT_011febdc;
 extern NiPointer<NiShaderConstantMapEntry> DAT_011febe0;
 extern NiPointer<NiShaderConstantMapEntry> DAT_011febe4;
@@ -102,7 +102,7 @@ extern NiPointer<NiShaderConstantMapEntry> DAT_011fec20;
 extern NiPointer<NiShaderConstantMapEntry> DAT_011fec24;
 extern NiPointer<NiShaderConstantMapEntry> DAT_011fec28;
 extern NiPointer<NiShaderConstantMapEntry> DAT_011fec2c;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011fec30;
+extern NiPointer<NiShaderConstantMapEntry> ShadowLightShader_pPixelConstantMapEntry; // src: XBOX_RETAIL_PDB 0x83097880 (confidence: medium) (old: DAT_011fec30)
 extern NiPointer<NiShaderConstantMapEntry> DAT_011fec34;
 extern NiPointer<NiShaderConstantMapEntry> DAT_011fec38;
 extern NiPointer<NiShaderConstantMapEntry> DAT_011fec3c;

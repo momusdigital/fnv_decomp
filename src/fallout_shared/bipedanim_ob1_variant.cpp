@@ -5,7 +5,7 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern char* DAT_0109b220;
-char* __cdecl FUN_00a5b690(const char* s);
+char* __cdecl NiGlobalStringTable_AddString(const char* s);
 struct FixStrQ
 {
     char* m_kHandle;
@@ -14,7 +14,7 @@ struct FixStrQ
         if (s == 0)
             m_kHandle = DAT_0109b220;
         else
-            m_kHandle = FUN_00a5b690(s);
+            m_kHandle = NiGlobalStringTable_AddString(s);
     }
     ~FixStrQ()
     {
@@ -42,7 +42,7 @@ struct ExtQ
         return p;
     }
 };
-extern "C" char DAT_011f36ac;
+extern "C" char NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 struct ObjQ
 {
     virtual void v00(), v01(), v02(), v03(), v04(), v05(), v06(), v07(), v08(), v09(), v10(), v11(), v12(), v13(),
@@ -52,14 +52,14 @@ struct ObjQ
     ExtQ* __thiscall NiObjectNET_GetController(void* rtti);
 };
 // @fnv 0x00c4b310
-// src: XBOX_PDB 0x00c4b310
+// src: XBOX_RETAIL_PDB 0x82859a30 (was XBOX_PDB)
 // pdb: BSUtilities::GetObjectByName | BSUtilities.obj | retail, call graph, high
 // pdb params: apScene, apName
-ResultQ* __cdecl BSUtilities_GetObjectByName_00c4b310(ObjQ* apScene, const char* apName, bool bTestScenegraph)
+ResultQ* __cdecl BSUtilities_GetObjectByName_4(ObjQ* apScene, const char* apName, bool bTestScenegraph)
 {
     if (!apScene || !apName)
         return 0;
-    ExtQ* pExt3 = apScene->NiObjectNET_GetController(&DAT_011f36ac);
+    ExtQ* pExt3 = apScene->NiObjectNET_GetController(&NiControllerManager_ms_RTTI);
     FixStrQ kName9(apName);
     if (pExt3)
     {

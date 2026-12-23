@@ -8,11 +8,11 @@
 #include "tesbipedmodelform_types_SEX.h"
 #include "tesbipedmodelform_types_BGSBipedModelList.h"
 
-class FUN_00480400
+class TESBipedModelForm_View // src: EXE 0x0101bfd8 (old: FUN_00480400)
 {
   public:
-    virtual ~FUN_00480400();
-    void FreeModels();
+    virtual ~TESBipedModelForm_View();
+    void ClearDataComponent();
 
     BipedModelForm m_kBipedModelForm;
     TESModelTextureSwap bipedModel[2];
@@ -23,8 +23,9 @@ class FUN_00480400
 };
 
 // @fnv 0x00480400
+// src: XBOX_RETAIL_PDB 0x822c8770
 // pdb: TESBipedModelForm::~TESBipedModelForm | TESBipedModelForm.obj | retail, call graph (shared callers), high
-FUN_00480400::~FUN_00480400()
+TESBipedModelForm_View::~TESBipedModelForm_View()
 {
-    FreeModels();
+    ClearDataComponent();
 }

@@ -208,7 +208,7 @@ struct CollisionAgentContext
 {
     char* m_pCollisionDispatcher;
 };
-void hkpAgent1nSector_ProcessEntries_00da3510(AgentSectorPointerArray& agentTrack, CollisionAgentContext& input);
+void hkAgent1nMachine_InvalidateTim(AgentSectorPointerArray& agentTrack, CollisionAgentContext& input);
 typedef void (__cdecl *Da35FuncPtr)(void* entry, void* payload, float fa, float fb, void* holder);
 void __cdecl _hkAgent1nMachine_WarpTime(hkpAgent1nSector*** container, float fa, float fb, void** holder);
 static void* __cdecl Da35Search(hkpAgent1nSector*** container, int key1, int key2, void** out)
@@ -634,11 +634,11 @@ return HK_CONTACT_PAIR_NO_CONFLICT;
 }
 return HK_CONTACT_PAIR_REJECT_NEW;}
 // @fnv 0x00da3930
-// src: GUESS 0x00da3930 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a9bff0
 // pdb: hkAgent1nMachine_Weld | hkpAgent1nMachine.obj | retail, object-file run extension, low
 // pdb params: input, shapeCollection, output
 // pdb locals: shapeBuffer, conflictContacts, newIds, modifiedBodyB, points, shapesB, shapeBuffer2
-void __cdecl hkpAgent3Input_ProcessEntries_00da3930(hkpAgent3Input&input,const hkpShapeContainer*shapeCollection,WorldOperationEntry&output)
+void __cdecl hkAgent1nMachine_Weld(hkpAgent3Input&input,const hkpShapeContainer*shapeCollection,WorldOperationEntry&output)
 {
 int numConflictContacts=0;
 hkUint16 conflictContacts[HK_MAX_CONTACT_POINT];

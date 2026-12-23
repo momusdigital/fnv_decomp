@@ -4,9 +4,10 @@
 extern "C" int __cdecl NiStricmp(char const*, char const*);
 
 // @fnv 0x00a8ad80
+// src: XBOX_RETAIL_PDB 0x82c32370
 // pdb: NiNIFImageReader::CanReadFile | NiNIFImageReader.obj | retail, string-set bridge, high
 // pdb params: pcFileExtension
-char __stdcall IsNifExtension(const char* pcFileExtension)
+char __stdcall NiNIFImageReader_CanReadFile(const char* pcFileExtension)
 {
     return NiStricmp(pcFileExtension, ".nif") == 0;
 }
@@ -23,12 +24,12 @@ struct A8AE50CriticalSection
     int unk14;
 };
 
-struct A8AE50Stream
+struct NiStream_View8 // src: XBOX_RETAIL_PDB 0x82bf2c58 (old: A8AE50Stream)
 {
-    A8AE50Stream();
+    NiStream_View8();
 };
 
-class A8AE50ImageReader
+class NiImageReader_View2 // src: EXE 0x0109f3d0 (old: A8AE50ImageReader)
 {
   public:
     virtual void vfunc00();
@@ -91,34 +92,35 @@ class A8AE50ImageReader
     int unkF8;
     int unkFC;
 
-    A8AE50ImageReader()
+    NiImageReader_View2()
     {
         InitializeCriticalSection(&m_kCriticalSection);
     }
 };
 
-class FUN_00a8ae50 : public A8AE50ImageReader
+class NiNIFImageReader_View2 : public NiImageReader_View2 // src: EXE 0x0109f3e4 (old: FUN_00a8ae50)
 {
   public:
-    A8AE50Stream m_kVertexStream;
+    NiStream_View8 m_kVertexStream;
 
-    FUN_00a8ae50();
+    NiNIFImageReader_View2();
     virtual void vfunc00();
 };
 
-// Constructs the object, initializing its critical section via the base A8AE50ImageReader constructor.
+// Constructs the object, initializing its critical section via the base NiImageReader_View2 constructor.
 // @fnv 0x00a8ae50
+// src: XBOX_RETAIL_PDB 0x82c324f0
 // pdb: NiNIFImageReader::NiNIFImageReader | NiNIFImageReader.obj | retail, object-file gap fill, high
-FUN_00a8ae50::FUN_00a8ae50()
+NiNIFImageReader_View2::NiNIFImageReader_View2()
 {}
 
 #include <windows.h>
-extern int DAT_0109f3e4[];
-extern int DAT_0109f3d0[];
+extern int NiNIFImageReader_vftable[]; // src: EXE 0x0109f3e4 (old: DAT_0109f3e4)
+extern int NiImageReader_vftable[]; // src: EXE 0x0109f3d0 (old: DAT_0109f3d0)
 
 struct A8NiStream
 {
-    void __thiscall Object_ReleaseStorage_00a65300();
+    void __thiscall NiStream_Destructor();
 };
 
 struct A8Class
@@ -187,15 +189,15 @@ struct A8Class
     void __thiscall NiNIFImageReader_dtor();
 };
 
-// Sets unk00 to DAT_0109f3e4, calls unk100.FUN_00a65300, sets unk00 to DAT_0109f3d0, and deletes the critical section at unk80.
+// Sets unk00 to NiNIFImageReader_vftable, calls unk100.FUN_00a65300, sets unk00 to NiImageReader_vftable, and deletes the critical section at unk80.
 // @fnv 0x00a8ada0
 // src: XBOX_RETAIL_PDB 0x00a8ada0
 // pdb: NiNIFImageReader::~NiNIFImageReader | NiNIFImageReader.obj | retail, object-file gap fill, high
 void __thiscall A8Class::NiNIFImageReader_dtor()
 {
-    unk00 = DAT_0109f3e4;
-    unk100.Object_ReleaseStorage_00a65300();
-    unk00 = DAT_0109f3d0;
+    unk00 = NiNIFImageReader_vftable;
+    unk100.NiStream_Destructor();
+    unk00 = NiImageReader_vftable;
     DeleteCriticalSection(&unk80);
 }
 
@@ -220,12 +222,12 @@ struct FUN_00a8add0_blob
     unsigned int unk40;
 };
 
-class FUN_00a8add0_cls
+class NiNIFImageReader_View // src: XBOX_RETAIL_PDB 0x82c323f0 (old: FUN_00a8add0_cls)
 {
   public:
     virtual void v0();
     virtual void v1();
-    virtual FUN_00a8add0_cls* v2(const char* pcFileExtension, int iFlag);
+    virtual NiNIFImageReader_View* v2(const char* pcFileExtension, int iFlag);
 
     bool NiNIFImageReader_ReadHeader(const char* kIst, unsigned int* uiWidth, unsigned int* uiHeight, FUN_00a8add0_blob* kFormat,
                       bool* bMipmap, unsigned int* uiFaces);
@@ -249,10 +251,10 @@ class FUN_00a8add0_cls
 // pdb: NiNIFImageReader::ReadHeader | NiNIFImageReader.obj | retail, upstream name already matches, high
 // pdb params: kIst, uiWidth, uiHeight, kFormat, bMipmap, uiFaces
 // pdb locals: spData
-bool FUN_00a8add0_cls::NiNIFImageReader_ReadHeader(const char* kIst, unsigned int* uiWidth, unsigned int* uiHeight,
+bool NiNIFImageReader_View::NiNIFImageReader_ReadHeader(const char* kIst, unsigned int* uiWidth, unsigned int* uiHeight,
                                     FUN_00a8add0_blob* kFormat, bool* bMipmap, unsigned int* uiFaces)
 {
-    FUN_00a8add0_cls* obj = this->v2(kIst, 0);
+    NiNIFImageReader_View* obj = this->v2(kIst, 0);
     if (obj != 0)
     {
         InterlockedIncrement(&obj->m_04);
@@ -271,22 +273,22 @@ bool FUN_00a8add0_cls::NiNIFImageReader_ReadHeader(const char* kIst, unsigned in
 }
 
 namespace fnv_00a8ae80 {
-extern int DAT_0109f3e4;
-extern int DAT_0109f3d0;
+extern int NiNIFImageReader_vftable; // src: EXE 0x0109f3e4 (old: DAT_0109f3e4)
+extern int NiImageReader_vftable; // src: EXE 0x0109f3d0 (old: DAT_0109f3d0)
 
-struct FUN_00a8ae80_member
+struct NiStream_View24 // src: XBOX_RETAIL_PDB 0x82bf1a98 (old: FUN_00a8ae80_member)
 {
     int unk00;
     void Cleanup();
 };
 
-struct FUN_00a8ae80_pool
+struct MemoryManager_View30 // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00a8ae80_pool)
 {
     void Free(void* apMem);
 };
-extern FUN_00a8ae80_pool DAT_011f6238;
+extern MemoryManager_View30 DAT_011f6238;
 
-struct FUN_00a8ae80_cls
+struct NiNIFImageReader_View3 // src: XBOX_RETAIL_PDB 0x82c32548 (old: FUN_00a8ae80_cls)
 {
     int m_vptr;
     int unk04;
@@ -347,20 +349,21 @@ struct FUN_00a8ae80_cls
     int unkF4;
     int unkF8;
     int unkFC;
-    FUN_00a8ae80_member m_100;
+    NiStream_View24 m_100;
 
-    FUN_00a8ae80_cls* FUN_00a8ae80(unsigned char acFlags);
+    NiNIFImageReader_View3* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // Calls Cleanup, updates m_vptr twice, deletes m_cs, and passes this to DAT_011f6238.Free when acFlags bit 0 is set.
 // @fnv 0x00a8ae80
+// src: XBOX_RETAIL_PDB 0x82c32548
 // pdb: NiNIFImageReader::`scalar deleting destructor' | NiNIFImageReader.obj | retail, object-file gap fill, high
-FUN_00a8ae80_cls* FUN_00a8ae80_cls::FUN_00a8ae80(unsigned char acFlags)
+NiNIFImageReader_View3* NiNIFImageReader_View3::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    FUN_00a8ae80_member* pMember = &m_100;
-    m_vptr = (int)&DAT_0109f3e4;
+    NiStream_View24* pMember = &m_100;
+    m_vptr = (int)&NiNIFImageReader_vftable;
     pMember->Cleanup();
-    m_vptr = (int)&DAT_0109f3d0;
+    m_vptr = (int)&NiImageReader_vftable;
     DeleteCriticalSection(&m_cs);
     if (acFlags & 1)
     {

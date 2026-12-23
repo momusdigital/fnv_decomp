@@ -9,8 +9,8 @@
 // pdb params: aiNavMeshIndex
 NavMeshPtr NavMeshCollection::GetNavMeshAt(unsigned int aiNavMeshIndex)
 {
-    if (aiNavMeshIndex >= reinterpret_cast<GlobalObject_00869f00*>(data)->GetSize())
-        return MakeNavMeshPointer(0);
-    return reinterpret_cast<const NavMeshPtr&>(reinterpret_cast<GlobalObject_00869f00*>(data)->GetAt(aiNavMeshIndex));
+    if (aiNavMeshIndex >= reinterpret_cast<BSSimpleArray_View*>(data)->GetSize())
+        return NavMeshPtr_MakeNavMeshPtr(0);
+    return reinterpret_cast<const NavMeshPtr&>(reinterpret_cast<BSSimpleArray_View*>(data)->GetAt(aiNavMeshIndex));
 }
 #endif

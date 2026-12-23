@@ -10,7 +10,7 @@
 class MobileObjectCellAccess
 {
   public:
-    bool FUN_004518e0() const;
+    bool TESObjectCELL_HasWater() const;
 };
 
 struct MobileObjectWaterPositionHeight
@@ -22,6 +22,6 @@ struct MobileObjectWaterPositionHeight
 extern "C" double DAT_010241b0;
 extern const double DAT_01020998;
 extern const double DAT_0101de30;
-extern int DAT_011df880;
-extern NiPoint3 DAT_011df7a0[5];
+extern int currentActorPos; // src: XBOX_RETAIL_PDB 0x83078758 (confidence: medium) (old: DAT_011df880)
+extern NiPoint3 iposIndex[5]; // src: XBOX_RETAIL_PDB 0x830787d8 (confidence: medium) (old: DAT_011df7a0)
 #endif

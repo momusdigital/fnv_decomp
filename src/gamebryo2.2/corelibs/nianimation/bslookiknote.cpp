@@ -4,22 +4,22 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bslookiknote.cpp
 
-extern char const* const g_011f3ee8_arg1;
+extern char const* const BSLookIKNote_ms_RTTI_arg1;
 
 // @fnv 0x00a43f70
 // src: COMMUNITY 0x00a43f70
 char const* const* __cdecl BSAnimNote_GetRTTI()
 {
-    return &g_011f3ee8_arg1;
+    return &BSLookIKNote_ms_RTTI_arg1;
 }
 
-extern int g_011f3ee8;
+extern int BSLookIKNote_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105500 (old: g_011f3ee8)
 
 // @fnv 0x00a43f80
 // src: COMMUNITY 0x00a43f80
 int* __cdecl BSLookIKNote_GetRTTI()
 {
-    return &g_011f3ee8;
+    return &BSLookIKNote_ms_RTTI;
 }
 
 extern "C" void __cdecl _delete(void* p, unsigned int size);
@@ -34,7 +34,7 @@ void* __thiscall BSLookIKNote::Destroy(unsigned int flags)
     return this;
 }
 
-extern int DAT_01097c8c;
+extern int BSLookIKNote_vftable; // src: EXE 0x01097c8c (old: DAT_01097c8c)
 inline void* operator new(unsigned int, void* storage) { return storage; }
 
 // @fnv 0x00a43fb0
@@ -49,7 +49,7 @@ BSLookIKNote* __cdecl CreateLookIKNote()
         pNote->fTime = 0.0f;
         *reinterpret_cast<int*>(pNote->eType) = 2;
         pNote->fGain = 0.0f;
-        *reinterpret_cast<void**>(pNote) = &DAT_01097c8c;
+        *reinterpret_cast<void**>(pNote) = &BSLookIKNote_vftable;
         pNote->eState = 0;
         return pNote;
     }
@@ -474,7 +474,7 @@ NiObject* BSLookIKNote::MakeClone(CloningProcess& cloning)
         pkClone->fTime = 0.0f;
         *reinterpret_cast<int*>(pkClone->eType) = 2;
         pkClone->fGain = 0.0f;
-        *reinterpret_cast<void**>(pkClone) = &DAT_01097c8c;
+        *reinterpret_cast<void**>(pkClone) = &BSLookIKNote_vftable;
         pkClone->eState = 0;
     }
     else
@@ -550,7 +550,7 @@ bool BSLookIKNote::vf35(const TimedTextEntry* apTextKey)
     return bResult;
 }
 
-struct S_00a441f0_arg
+struct NiTArray_View42 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: S_00a441f0_arg)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -558,7 +558,7 @@ struct S_00a441f0_arg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
+    void NiTArray_SetSize_2(unsigned int n);
     void FUN_0096ae90(unsigned int idx, char* const& v);
 };
 
@@ -567,15 +567,15 @@ extern const char str_01044a7c[];
 extern const char str_010477f4[];
 extern const char str_010639ec[];
 extern const char str_0102909c[];
-char* __cdecl NiGetViewerString_00a7d550(const char* fmt, float v);
-char* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
+char* __cdecl NiGetViewerString_9(const char* fmt, float v);
+char* __cdecl NiGetViewerString_11(const char* pcPrefix, const char* pcValue);
 
-inline void S_Push(S_00a441f0_arg* p, char* s)
+inline void S_Push(NiTArray_View42* p, char* s)
 {
     unsigned int n = p->m_0a;
     if (n >= p->m_08)
     {
-        p->FUN_0096ad30(n + p->m_0e);
+        p->NiTArray_SetSize_2(n + p->m_0e);
     }
     p->FUN_0096ae90(n, s);
 }
@@ -586,15 +586,15 @@ inline void S_Push(S_00a441f0_arg* p, char* s)
 void BSLookIKNote::GetViewerStrings(NiViewerStringsArray* apStrings)
 {
     BSAnimNote::GetViewerStrings(apStrings);
-    S_00a441f0_arg* p = reinterpret_cast<S_00a441f0_arg*>(apStrings);
-    S_Push(p, NiGetViewerString_00a7d550(str_01097d24, fGain));
+    NiTArray_View42* p = reinterpret_cast<NiTArray_View42*>(apStrings);
+    S_Push(p, NiGetViewerString_9(str_01097d24, fGain));
     switch (eState)
     {
     case 1:
-        S_Push(p, NiGetViewerString_00a7d5e0(str_01044a7c, str_010477f4));
+        S_Push(p, NiGetViewerString_11(str_01044a7c, str_010477f4));
     case 2:
-        S_Push(p, NiGetViewerString_00a7d5e0(str_01044a7c, str_010639ec));
+        S_Push(p, NiGetViewerString_11(str_01044a7c, str_010639ec));
     default:
-        S_Push(p, NiGetViewerString_00a7d5e0(str_01044a7c, str_0102909c));
+        S_Push(p, NiGetViewerString_11(str_01044a7c, str_0102909c));
     }
 }

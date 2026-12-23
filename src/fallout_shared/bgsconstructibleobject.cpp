@@ -21,7 +21,7 @@ class ConstructibleObjectOperations : public BGSConstructibleObject
 public:
     void Save();
     bool Load(TESFile* file);
-    void LoadFormReferences();
+    void BGSConstructibleObject_InitItem();
     void Copy(unsigned int apCopy);
     bool Compare(void* form);
     unsigned int GetItemList();
@@ -33,7 +33,7 @@ public:
 
 void* __cdecl _Deallocate(void*);
 extern "C" void* __cdecl _alloca(size_t);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_4(unsigned int, unsigned int);
 
 struct ModelSave
 {
@@ -50,7 +50,7 @@ unsigned int ConstructibleObjectOperations::GetItemList()
 // pdb: BGSConstructibleObject::`scalar deleting destructor' | BGSConstructibleObject.obj | retail, vtable slot, high
 void* BGSConstructibleObject::Destroy(unsigned int flags)
 {
-    FUN_004f94b0();
+    BGSConstructibleObject_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -70,7 +70,7 @@ void BGSConstructibleObject::InitializeData()
 void ConstructibleObjectOperations::Save()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
     ((ModelSave*)((char*)this + 0x3c))->ProcessAndFreeData(0x4C444f4d, 0x54444f4d, 0x53444f4d);
     TESIcon::Save(0x4e4f4349);
     BGSMessageIcon::Save(0x4f43494d);
@@ -79,13 +79,13 @@ void ConstructibleObjectOperations::Save()
     SaveEmptyData();
     if (pRequiredItems)
     {
-        unsigned int itempint = ((TESForm*)pRequiredItems)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e52, itempint);
+        unsigned int itempint = ((TESForm*)pRequiredItems)->TESForm_GetFormID();
+        TESForm_AddChunk_4(0x4d414e52, itempint);
     }
     if (pCreatedItem)
     {
-        unsigned int itempint2 = ((TESForm*)pCreatedItem)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e43, itempint2);
+        unsigned int itempint2 = ((TESForm*)pCreatedItem)->TESForm_GetFormID();
+        TESForm_AddChunk_4(0x4d414e43, itempint2);
     }
     TESForm::FinishFormRecord();
 }
@@ -191,13 +191,14 @@ void ConstructibleObjectOperations::Copy(unsigned int apCopy)
 }
 
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int id);
-void __cdecl ResolveFormID(unsigned int* id, void* file);
-int __cdecl Warning_005b5e40(const char* fmt, ...);
+void __cdecl TESForm_AddCompileIndex(unsigned int* id, void* file);
+int __cdecl crt_Warning(const char* fmt, ...);
 
 // @fnv 0x004f95a0
+// src: XBOX_RETAIL_PDB 0x82323710
 // pdb: BGSConstructibleObject::InitItem | BGSConstructibleObject.obj | retail, string-set bridge, high
 // pdb locals: itempint
-void ConstructibleObjectOperations::LoadFormReferences()
+void ConstructibleObjectOperations::BGSConstructibleObject_InitItem()
 {
     if (GetInitialized())
         return;
@@ -205,20 +206,20 @@ void ConstructibleObjectOperations::LoadFormReferences()
     unsigned int id = (unsigned int)pRequiredItems;
     if (id)
     {
-        ResolveFormID(&id, FUN_00484e60(-1));
+        TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
         pRequiredItems = dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(id));
         if (!pRequiredItems)
-            Warning_005b5e40("MASTERFILE: Could not find item list (%08X) on constructible object '%s' (%08X).", id, GetName(),
-                         GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            crt_Warning("MASTERFILE: Could not find item list (%08X) on constructible object '%s' (%08X).", id, GetName(),
+                         TESForm_GetFormID());
     }
     id = (unsigned int)pCreatedItem;
     if (id)
     {
-        ResolveFormID(&id, FUN_00484e60(-1));
+        TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
         pCreatedItem = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(id));
         if (!pCreatedItem)
-            Warning_005b5e40("MASTERFILE: Could not find created item (%08X) on constructible object '%s' (%08X).", id,
-                         GetName(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            crt_Warning("MASTERFILE: Could not find created item (%08X) on constructible object '%s' (%08X).", id,
+                         GetName(), TESForm_GetFormID());
     }
     SetInitializationState(true);
 }

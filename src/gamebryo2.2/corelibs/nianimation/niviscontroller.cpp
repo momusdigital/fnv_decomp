@@ -22,19 +22,19 @@ void NiVisController::GetVisibility(bool& abVisible)
     abVisible = !(target->m_uFlags & 1);
 }
 
-extern void* g_011f3f08;
+extern void* NiVisController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105520 (old: g_011f3f08)
 
 // @fnv 0x00a44eb0
 // src: COMMUNITY 0x00a44eb0
 void* __cdecl NiVisController_GetRTTI()
 {
-    return &g_011f3f08;
+    return &NiVisController_ms_RTTI;
 }
 
 NiBoolInterpController* __fastcall ConstructBoolInterpController(NiBoolInterpController* controller, void*);
 typedef NiBoolInterpController* (__thiscall* BoolInterpControllerConstructor)(NiBoolInterpController*);
 
-extern void* DAT_01097e8c;
+extern void* NiVisController_vftable; // src: EXE 0x01097e8c (old: DAT_01097e8c)
 
 // Allocates and initializes a visibility controller, returning zero on allocation failure.
 // @fnv 0x00a44f10
@@ -47,7 +47,7 @@ void* __cdecl NiVisController_CreateObject()
     if (mem)
     {
         reinterpret_cast<BoolInterpControllerConstructor>(&ConstructBoolInterpController)(static_cast<NiBoolInterpController*>(mem));
-        *reinterpret_cast<void**>(mem) = &DAT_01097e8c;
+        *reinterpret_cast<void**>(mem) = &NiVisController_vftable;
         return mem;
     }
     return 0;
@@ -62,16 +62,16 @@ const char* __cdecl NiFloatInterpController_GetRTTI()
     return (const char*)&g_011f3ec8_arg1;
 }
 
-extern const char* const g_011f3f08_arg1;
+extern const char* const NiVisController_ms_RTTI_arg1;
 
 // @fnv 0x00a577b0
 // src: COMMUNITY 0x00a577b0
 const char* const* __cdecl NiBoolInterpController_GetRTTI()
 {
-    return &g_011f3f08_arg1;
+    return &NiVisController_ms_RTTI_arg1;
 }
 
-void __stdcall FUN_00a57c70(void*);
+void __stdcall NiFloatInterpController_LoadBinary(void*);
 // @fnv 0x00a44d20
 // src: XBOX_PDB 0x00a44d20
 // pdb: BSFrustumFOVController::LoadBinary | BSFrustumFOVController.obj | debug, upstream name already matches, high
@@ -79,13 +79,13 @@ void __stdcall FUN_00a57c70(void*);
 void __stdcall BSFrustumFOVController_LoadBinary(void* kStream)
 {
     NiStream* pStream = static_cast<NiStream*>(kStream);
-    FUN_00a57c70(pStream);
+    NiFloatInterpController_LoadBinary(pStream);
     if (pStream->m_uiNifFileVersion < 0xa010068)
         pStream->ResetStreamState();
 }
 
-extern NiRTTI g_011f4428_arg1;
-// Walks the target's RTTI base chain and returns true if it reaches g_011f4428_arg1, otherwise false.
+extern NiRTTI NiNode_ms_RTTI_arg1;
+// Walks the target's RTTI base chain and returns true if it reaches NiNode_ms_RTTI_arg1, otherwise false.
 // @fnv 0x00a44de0
 bool NiTransformController::IsTargetOfType(NiObjectNET* pkTarget) const
 {
@@ -96,7 +96,7 @@ bool NiTransformController::IsTargetOfType(NiObjectNET* pkTarget) const
         {
             do
             {
-                if (pkRTTI == &g_011f4428_arg1)
+                if (pkRTTI == &NiNode_ms_RTTI_arg1)
                     return true;
                 pkRTTI = pkRTTI->m_pkBaseRTTI;
             } while (pkRTTI);
@@ -109,30 +109,30 @@ bool NiTransformController::IsTargetOfType(NiObjectNET* pkTarget) const
 void __cdecl InitializeInterpControllerBase();
 typedef void (__thiscall* InterpControllerBaseInitializer)(NiTimeController*);
 
-extern void* DAT_0109ab44;
+extern void* NiFloatInterpController_vftable; // src: EXE 0x0109ab44 (old: DAT_0109ab44)
 // @fnv 0x00a57640
 // pdb: NiFloatInterpController::NiFloatInterpController | NiFloatInterpController.obj | retail, call graph, medium
 NiInterpController* __fastcall ConstructInterpController(NiInterpController* controller, void*)
 {
     reinterpret_cast<InterpControllerBaseInitializer>(&InitializeInterpControllerBase)(controller);
-    *reinterpret_cast<void**>(controller) = &DAT_0109ab44;
+    *reinterpret_cast<void**>(controller) = &NiFloatInterpController_vftable;
     return controller;
 }
 
-extern int DAT_0109ac54;
+extern int NiBoolInterpController_vftable; // src: EXE 0x0109ac54 (old: DAT_0109ac54)
 
 // @fnv 0x00a57790
 // pdb: NiBoolInterpController::NiBoolInterpController | NiBoolInterpController.obj | retail, call graph, medium
 NiBoolInterpController* __fastcall ConstructBoolInterpController(NiBoolInterpController* controller, void*)
 {
     reinterpret_cast<InterpControllerBaseInitializer>(&InitializeInterpControllerBase)(controller);
-    *reinterpret_cast<int**>(controller) = &DAT_0109ac54;
+    *reinterpret_cast<int**>(controller) = &NiBoolInterpController_vftable;
     return controller;
 }
 
 
 void __stdcall NiBoolInterpController_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_2(void*);
 
 // @fnv 0x00a44f40
 // src: XBOX_PDB 0x00a44f40
@@ -141,7 +141,7 @@ char* __cdecl _FUN_00a7d330(void*);
 void __stdcall NiVisController_GetViewerStrings(StrArr* pkStrings)
 {
     NiBoolInterpController_GetViewerStrings(pkStrings);
-    char* pcStr = _FUN_00a7d330(g_011f3f08);
+    char* pcStr = NiGetViewerString_2(NiVisController_ms_RTTI);
     unsigned int uiElementCount = *(unsigned short*)((char*)pkStrings + 0xa);
     unsigned int uiSize = *(unsigned short*)((char*)pkStrings + 8);
     if (uiElementCount >= uiSize)
@@ -206,7 +206,7 @@ __forceinline NiVisController* InitializeVisController(void* memory)
 {
     NiVisController* controller = static_cast<NiVisController*>(memory);
     reinterpret_cast<BoolInterpControllerConstructor>(&ConstructBoolInterpController)(controller);
-    *reinterpret_cast<void***>(controller) = &DAT_01097e8c;
+    *reinterpret_cast<void***>(controller) = &NiVisController_vftable;
     return controller;
 }
 

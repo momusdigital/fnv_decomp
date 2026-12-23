@@ -30,11 +30,11 @@ public:
         unsigned int state;
         unsigned int flags;
         AudioPlaybackHandle& operator=(const AudioPlaybackHandle&);
-        bool FUN_00ad8ce0();
-        void FUN_00ad8d10();
-        bool FUN_00ad8b60(float x, float y, float z);
-        void FUN_00ad8f20(SceneNode*);
-        bool FUN_00ad8830(bool);
+        bool BSSoundHandle_IsValid();
+        void BSSoundHandle_Release();
+        bool BSSoundHandle_SetPosition(float x, float y, float z);
+        void BSSoundHandle_SetObjectToFollow(SceneNode*);
+        bool BSSoundHandle_Play(bool);
     };
 
     int unk88;
@@ -68,8 +68,8 @@ public:
     virtual void vf199();
 
     unsigned short GetSaveRecordSize(unsigned int);
-    void SaveGame_0081e8c0(unsigned int);
-    void LoadGame_0081e980(unsigned int, unsigned int);
+    void MagicProjectile_SaveGame(unsigned int);
+    void MagicProjectile_LoadGame(unsigned int, unsigned int);
     void ResolveMagicReferences(unsigned int, unsigned int);
     void ResolveMagicReferences(int arg1, int arg2);
     void InitEffect();

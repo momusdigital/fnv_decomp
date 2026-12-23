@@ -33,9 +33,9 @@ struct FUN_00509c20_shell
 {
     bool IsFlag4Set();
 };
-struct FUN_00509c90_shell
+struct TESGrass_View2 // src: XBOX_RETAIL_PDB 0x823322d8 (old: FUN_00509c90_shell)
 {
-    void FUN_00509cc0();
+    void TESGrass_Destructor();
     void* DestroyIfFlagged(unsigned int flags);
 };
 struct FUN_00509d30_shell
@@ -62,7 +62,7 @@ struct FUN_006fe520_shell
 {
     char GetByteAtOffset48();
 };
-struct FUN_009cdac0_shell
+struct CombatMovementRestrictions_View // src: XBOX_DEBUG_PDB 0x82da4568 (old: FUN_009cdac0_shell)
 {
     float GetField60Float();
 };

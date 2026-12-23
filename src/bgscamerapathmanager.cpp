@@ -70,7 +70,7 @@ void CameraPathManager::UpdateCameraPaths()
     m_kCameraPathList.Compact();
 }
 
-struct FUN_0058b510_shell
+struct BGSCameraPath_View // src: XBOX_RETAIL_PDB 0x823a4140 (old: FUN_0058b510_shell)
 {
     TESFile* GetCameraPathToPlay(unsigned int apActionRef, unsigned int apTargetRef);
 };
@@ -92,7 +92,7 @@ TESFile* CameraPathManager::BGSCameraPathManager_GetCameraPathToPlay(unsigned in
         {
             TESForm* form = PathArray.GetFormAt(i);
             if (form)
-                pFile = reinterpret_cast<FUN_0058b510_shell*>(form)->GetCameraPathToPlay(apActionRef, apTargetRef);
+                pFile = reinterpret_cast<BGSCameraPath_View*>(form)->GetCameraPathToPlay(apActionRef, apTargetRef);
             if (pFile)
                 break;
         }
@@ -108,21 +108,21 @@ TESFile* CameraPathManager::BGSCameraPathManager_GetCameraPathToPlay(unsigned in
     return pFile;
 }
 
-extern int DAT_01032748;
+extern int NiTArray_vftable_9; // src: EXE 0x01032748 (old: DAT_01032748)
 struct ActorCombatGroup;
 #include "../include/NiTMallocInterface.h"
-struct FUN_0058bc00_obj
+struct NiTArray_View74 // src: XBOX_DEBUG_PDB 0x8272a7a8 (old: FUN_0058bc00_obj)
 {
     void* vtbl;
     ActorCombatGroup** data;
 };
-// Sets the object's vtbl to DAT_01032748 and deallocates its data array via NiTMallocInterface.
+// Sets the object's vtbl to NiTArray_vftable_9 and deallocates its data array via NiTMallocInterface.
 // @fnv 0x0058bc00
 // src: XBOX_DEBUG_PDB 0x0058bc00
 // pdb: NiTArray<BGSCameraPath *,NiTMallocInterface<BGSCameraPath *> >::~NiTArray<BGSCameraPath *,NiTMallocInterface<BGSCameraPath *> > | BGSCameraPathManager.obj | debug, call graph (shared callers), high
-void __fastcall NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_dtor(FUN_0058bc00_obj* self)
+void __fastcall NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_dtor(NiTArray_View74* self)
 {
-    self->vtbl = &DAT_01032748;
+    self->vtbl = &NiTArray_vftable_9;
     NiTMallocInterface<ActorCombatGroup*>::Deallocate(self->data);
 }
 
@@ -132,7 +132,7 @@ struct Arr
     unsigned int* GetAt(int index);
 };
 
-struct GlobalObject_00869b10
+struct NiTObjectArray_View // src: XBOX_DEBUG_PDB 0x82bb84c0 (confidence: medium) (old: GlobalObject_00869b10)
 {
     void RemoveAll();
 };
@@ -143,9 +143,10 @@ struct FUN_00863db0_class
 };
 
 // @fnv 0x0058ba40
+// src: XBOX_RETAIL_PDB 0x823a4d50
 // pdb: BGSCameraPathManager::DestroyRootPathArrayForms | BGSCameraPathManager.obj | retail, object-file run extension, low
 // pdb locals: icount, isize, i, ppath
-void CameraPathManager::DestroyCameraPaths()
+void CameraPathManager::BGSCameraPathManager_DestroyRootPathArrayForms()
 {
     unsigned int count = PathArray.GetSize();
     for (unsigned int index = 0; index < count; ++index)
@@ -163,7 +164,7 @@ void CameraPathManager::DestroyCameraPaths()
         delete childPath;
     }
 
-    reinterpret_cast<GlobalObject_00869b10*>(reinterpret_cast<unsigned char*>(this) + 0x18)->RemoveAll();
+    reinterpret_cast<NiTObjectArray_View*>(reinterpret_cast<unsigned char*>(this) + 0x18)->RemoveAll();
     CameraPathManager::ms_pDefaultCameraPath = 0;
     reinterpret_cast<FUN_00863db0_class*>(this)->ClearItems();
 }

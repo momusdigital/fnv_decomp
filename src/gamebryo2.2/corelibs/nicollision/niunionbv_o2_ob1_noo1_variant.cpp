@@ -162,10 +162,10 @@ struct State365
     Array365 arr;
 
     unsigned int unk14;
-    State365* __thiscall FUN_00e9edd0();
+    State365* __thiscall NiUnionBV_Constructor();
 };
 
-struct Source365
+struct NiUnionBV_View3 // src: XBOX_RETAIL_PDB 0x82bcbdc8 (old: Source365)
 {
     int unk00;
     int unk04;
@@ -184,13 +184,13 @@ struct Source365
 // src: GAMEBRYO_SRC 0x00e9eef0
 // pdb: NiUnionBV::Create | NiUnionBV.obj | retail, upstream name already matches, high
 // pdb locals: pUnion, i, pBvSrc, pBvDst
-State365* __thiscall Source365::NiUnionBV_Create()
+State365* __thiscall NiUnionBV_View3::NiUnionBV_Create()
 {
     State365* state = static_cast<State365*>(g_memoryManager.Allocate(sizeof(State365)));
 
     unsigned int i = 0;
     if (state)
-        state = state->FUN_00e9edd0();
+        state = state->NiUnionBV_Constructor();
 
     else
         state = 0;

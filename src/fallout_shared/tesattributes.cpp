@@ -21,16 +21,16 @@ void TESAttributes::InitializeComponent()
 }
 
 void* __cdecl memcpy(void*, const void*, unsigned int);
-unsigned int __fastcall FUN_009d2510(void*);
+unsigned int __fastcall CombatProcedureBeInCover_GetType(void*);
 
-// Copies 7 bytes from apData into the object at offset 4, then calls FUN_009d2510 on this and returns its result.
+// Copies 7 bytes from apData into the object at offset 4, then calls CombatProcedureBeInCover_GetType on this and returns its result.
 // @fnv 0x00480130
 // pdb: TESAttributes::Load | TESAttributes.obj | debug, upstream name already matches, high
 // pdb params: apData
 unsigned int TESAttributes::Load(void* apData)
 {
     memcpy(reinterpret_cast<char*>(this) + 4, apData, 7);
-    return FUN_009d2510(this);
+    return CombatProcedureBeInCover_GetType(this);
 }
 
 // @fnv 0x00480160
@@ -40,16 +40,16 @@ unsigned char TESAttributes::GetAttributeValue(int aeAttribute)
 }
 
 extern "C" void* _memcpy(void* dst, const void* src, unsigned int n);
-unsigned int __fastcall FUN_009d2510(void* p);
+unsigned int __fastcall CombatProcedureBeInCover_GetType(void* p);
 
-// Copies 7 bytes from this+4 into apData, then returns the result of FUN_009d2510(this).
+// Copies 7 bytes from this+4 into apData, then returns the result of CombatProcedureBeInCover_GetType(this).
 // @fnv 0x00480100
 // pdb: TESAttributes::Save | TESAttributes.obj | debug, upstream name already matches, high
 // pdb params: apData
 unsigned int __thiscall TESAttributes::Save(void* apData)
 {
     _memcpy(apData, reinterpret_cast<char*>(this) + 4, 7);
-    return FUN_009d2510(this);
+    return CombatProcedureBeInCover_GetType(this);
 }
 
 // @fnv 0x004801e0

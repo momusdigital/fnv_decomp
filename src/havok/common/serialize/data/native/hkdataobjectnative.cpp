@@ -38,7 +38,7 @@ void __stdcall hkDataWorldNative_getType(int* p)
     *p = 0;
 }
 
-struct FUN_00dbb490_class
+struct hkDataWorldNative_View4 // src: XBOX_RETAIL_PDB 0x82ab5aa0 (old: FUN_00dbb490_class)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -50,7 +50,7 @@ struct FUN_00dbb490_class
 // src: XBOX_RETAIL_PDB 0x00dbb490
 // pdb: hkDataWorldNative::setClassRegistry | hkDataObjectNative.obj | retail, object-file gap fill, high
 // pdb params: r
-void FUN_00dbb490_class::hkDataWorldNative_setClassRegistry(hkReferencedObject* r)
+void hkDataWorldNative_View4::hkDataWorldNative_setClassRegistry(hkReferencedObject* r)
 {
     if (r)
         r->addReference();
@@ -60,7 +60,7 @@ void FUN_00dbb490_class::hkDataWorldNative_setClassRegistry(hkReferencedObject* 
 }
 
 namespace fnv_00dbb4c0 {
-struct FUN_00dbb4c0_class
+struct hkDataWorldNative_View5 // src: XBOX_RETAIL_PDB 0x82ab5af8 (old: FUN_00dbb4c0_class)
 {
     int m_uiStandInValue;
     int m_iValueAfterStandIn;
@@ -72,7 +72,7 @@ struct FUN_00dbb4c0_class
 // src: XBOX_RETAIL_PDB 0x00dbb4c0
 // pdb: hkDataWorldNative::setVtableRegistry | hkDataObjectNative.obj | retail, object-file gap fill, high
 // pdb params: vt
-void FUN_00dbb4c0_class::hkDataWorldNative_setVtableRegistry(hkReferencedObject* vt)
+void hkDataWorldNative_View5::hkDataWorldNative_setVtableRegistry(hkReferencedObject* vt)
 {
     if (vt)
         vt->addReference();
@@ -82,7 +82,7 @@ void FUN_00dbb4c0_class::hkDataWorldNative_setVtableRegistry(hkReferencedObject*
 }
 }  // namespace fnv_00dbb4c0
 
-struct FUN_00dbbb20_Class
+struct hkDataObjectNative_View5 // src: XBOX_RETAIL_PDB 0x82ab6328 (old: FUN_00dbbb20_Class)
 {
     int m_00;
     int m_04;
@@ -92,18 +92,18 @@ struct FUN_00dbbb20_Class
     int __thiscall hkDataObjectNative_isValid(int it);
 };
 
-struct FUN_00d46f00_Class
+struct hkClass_View14 // src: XBOX_RETAIL_PDB 0x82a2ff60 (confidence: medium) (old: FUN_00d46f00_Class)
 {
-    int __thiscall FUN_00d46f00();
+    int __thiscall hkClass_getNumMembers();
 };
 
 // @fnv 0x00dbbb20
 // src: XBOX_PDB 0x00dbbb20
 // pdb: hkDataObjectNative::isValid | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: it
-int __thiscall FUN_00dbbb20_Class::hkDataObjectNative_isValid(int it)
+int __thiscall hkDataObjectNative_View5::hkDataObjectNative_isValid(int it)
 {
-    return (it < ((FUN_00d46f00_Class*)m_10)->FUN_00d46f00()) ? 1 : 0;
+    return (it < ((hkClass_View14*)m_10)->hkClass_getNumMembers()) ? 1 : 0;
 }
 
 // @fnv 0x00dbbc50
@@ -146,9 +146,9 @@ const char* hkDataClassNative::getName() const
 
 namespace fnv_00dbb940 {
 
-struct FUN_00d46d50_s
+struct CellMopp_View2 // src: XBOX_DEBUG_PDB 0x8280bc98 (old: FUN_00d46d50_s)
 {
-    hkClass* FUN_00d46d50();
+    hkClass* CellMopp_GetParent();
 };
 
 struct FUN_00dbb940_VirtualClass
@@ -171,7 +171,7 @@ struct FUN_00dbb940_VirtualClass
 // pdb: hkDataClassNative::getParent | hkDataObjectNative.obj | retail, upstream name already matches, high
 hkDataClassImpl* hkDataClassNative::getParent() const
 {
-    hkClass* parent = reinterpret_cast<fnv_00dbb940::FUN_00d46d50_s*>(m_0C)->FUN_00d46d50();
+    hkClass* parent = reinterpret_cast<fnv_00dbb940::CellMopp_View2*>(m_0C)->CellMopp_GetParent();
 
     if (parent)
     {
@@ -205,7 +205,7 @@ struct FUN_00dbba80_Manager
     virtual hkClass* GetVariantValue(char const* name) = 0;
 };
 
-struct FUN_00dbba80_Class
+struct hkDataObjectNative_View3 // src: XBOX_RETAIL_PDB 0x82ab6240 (old: FUN_00dbba80_Class)
 {
     int m_00;
     int m_04;
@@ -214,13 +214,14 @@ struct FUN_00dbba80_Class
     hkClass* m_10;
     FUN_00dbba80_Manager* m_14;
 
-    hkClass* __thiscall GetNamedClass();
+    hkClass* __thiscall getClass();
 };
 
 // If m_10 is set, looks up its name through m_14 and returns the resulting hkClass; otherwise returns 0.
 // @fnv 0x00dbba80
+// src: XBOX_RETAIL_PDB 0x82ab6240
 // pdb: hkDataObjectNative::getClass | hkDataObjectNative.obj | retail, vtable slot, high
-hkClass* __thiscall FUN_00dbba80_Class::GetNamedClass()
+hkClass* __thiscall hkDataObjectNative_View3::getClass()
 {
     if (m_10)
         return m_14->GetVariantValue(m_10->getName());
@@ -246,7 +247,7 @@ struct DataWorldClassLookup
 
 };
 
-struct FUN_00dbbc20_Class : DataWorldClassLookup
+struct hkDataArrayNative_View : DataWorldClassLookup // src: XBOX_RETAIL_PDB 0x82ab6490 (old: FUN_00dbbc20_Class)
 {
     int m_04;
     int m_08;
@@ -264,7 +265,7 @@ struct FUN_00dbbc20_Class : DataWorldClassLookup
 // @fnv 0x00dbbc20
 // src: XBOX_PDB 0x00dbbc20
 // pdb: hkDataArrayNative::getClass | hkDataObjectNative.obj | retail, upstream name already matches, high
-int FUN_00dbbc20_Class::hkDataArrayNative_getClass()
+int hkDataArrayNative_View::hkDataArrayNative_getClass()
 {
     if (m_20)
         return m_0C->FUN_00dbbc20_10(m_20->getName());
@@ -344,7 +345,7 @@ void hkDataClassNative::getDeclaredMemberInfo(int i, hkDataClassMemberInfo& info
     fillMemberInfo(reinterpret_cast<const Shape*>(&m_0c->GetDeclaredMember(i)), info);
 }
 
-struct FUN_00d46f20_Class
+struct hkClass_View15 // src: XBOX_DEBUG_PDB 0x833f29a8 (old: FUN_00d46f20_Class)
 {
     const Shape* __thiscall getMember(int memberIndex) const;
 };
@@ -354,24 +355,24 @@ struct FUN_00d46f20_Class
 // pdb params: i, info
 void hkDataClassNative::getMemberInfo(int i, hkDataClassMemberInfo& info) const
 {
-    fillMemberInfo(reinterpret_cast<FUN_00d46f20_Class*>(m_0c)->getMember(i), info);
+    fillMemberInfo(reinterpret_cast<hkClass_View15*>(m_0c)->getMember(i), info);
 }
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
-struct FUN_00dbc640_class
+struct hkDataWorldNative_View // src: XBOX_RETAIL_PDB 0x82ab59b8 (old: FUN_00dbc640_class)
 {
     int m_00;
     unsigned short m_04;
 
-    void __thiscall FUN_00dbb3f0();
+    void __thiscall hkDataWorldNative_Destructor();
 
-    FUN_00dbc640_class* __thiscall FUN_00dbc640(int flags);
+    hkDataWorldNative_View* __thiscall ScalarDeletingDestructor(int flags);
 };
 
-FUN_00dbc640_class* FUN_00dbc640_class::FUN_00dbc640(int flags)
+hkDataWorldNative_View* hkDataWorldNative_View::ScalarDeletingDestructor(int flags)
 {
-    this->FUN_00dbb3f0();
+    this->hkDataWorldNative_Destructor();
 
     if (flags & 1)
     {
@@ -382,7 +383,7 @@ FUN_00dbc640_class* FUN_00dbc640_class::FUN_00dbc640(int flags)
     return this;
 }
 
-struct FUN_00d47120_Class
+struct hkClass_View17 // src: XBOX_RETAIL_PDB 0x82a302c8 (confidence: medium) (old: FUN_00d47120_Class)
 {
     int __thiscall getDescribedVersion() const;
 };
@@ -390,7 +391,7 @@ struct FUN_00d47120_Class
 // @fnv 0x00dbb930
 int hkDataClassNative::getVersion() const
 {
-    return reinterpret_cast<const FUN_00d47120_Class*>(m_0C)->getDescribedVersion();
+    return reinterpret_cast<const hkClass_View17*>(m_0C)->getDescribedVersion();
 }
 
 struct FUN_00d47080_Class
@@ -407,7 +408,7 @@ int hkDataClassNative::getDeclaredMemberIndexByName(const char* name) const
 // @fnv 0x00dbb9f0
 int hkDataClassNative::getNumMembers() const
 {
-    return reinterpret_cast<FUN_00d46f00_Class*>(m_0C)->FUN_00d46f00();
+    return reinterpret_cast<hkClass_View14*>(m_0C)->hkClass_getNumMembers();
 }
 
 struct ClassMemberLookup
@@ -459,9 +460,9 @@ struct FUN_00d87790_Result
 {
     unsigned char value;
 };
-struct FUN_00d87790_Obj
+struct hkCachedHashMap_View17 // src: XBOX_RETAIL_PDB 0x82a79ae8 (old: FUN_00d87790_Obj)
 {
-    void __thiscall FUN_00d87790(FUN_00d87790_Result);
+    void __thiscall hkCachedHashMap_Constructor(FUN_00d87790_Result);
 };
 struct FUN_00dbb360_Global
 {
@@ -472,40 +473,40 @@ struct FUN_00dbb360_Global
     virtual hkReferencedObject* vf10();
     virtual hkReferencedObject* vf14();
 };
-extern FUN_00dbb360_Global* DAT_01268b08;
-extern int DAT_010d6518[];
-struct FUN_00dbb360_Class
+extern FUN_00dbb360_Global* hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
+extern int hkDataWorldNative_vftable[]; // src: EXE 0x010d6518 (old: DAT_010d6518)
+struct hkDataWorldNative_View3 // src: XBOX_RETAIL_PDB 0x82ab58e8 (old: FUN_00dbb360_Class)
 {
     int m_00;
     unsigned short m_04, m_06;
     hkReferencedObject* m_08;
     hkReferencedObject* m_0C;
-    FUN_00d87790_Obj m_10;
+    hkCachedHashMap_View17 m_10;
     int m_14, m_18, m_1C, m_20, m_24;
-    FUN_00dbb360_Class* __thiscall hkDataWorldNative_ctor();
+    hkDataWorldNative_View3* __thiscall hkDataWorldNative_ctor();
 };
-// Initializes the object's fields, resets m_10, and stores referenced objects obtained from DAT_01268b08's vf14 and vf10.
+// Initializes the object's fields, resets m_10, and stores referenced objects obtained from hkSingleton_s_instance_5's vf14 and vf10.
 // @fnv 0x00dbb360
 // src: XBOX_RETAIL_PDB 0x00dbb360
 // pdb: hkDataWorldNative::hkDataWorldNative | hkDataObjectNative.obj | retail, object-file gap fill, high
-FUN_00dbb360_Class* __thiscall FUN_00dbb360_Class::hkDataWorldNative_ctor()
+hkDataWorldNative_View3* __thiscall hkDataWorldNative_View3::hkDataWorldNative_ctor()
 {
     FUN_00d87790_Result result;
     m_06 = 1;
     result.value = 0;
-    m_00 = (int)DAT_010d6518;
+    m_00 = (int)hkDataWorldNative_vftable;
     *reinterpret_cast<hkReferencedObject* volatile*>(&m_08) = 0;
     *reinterpret_cast<hkReferencedObject* volatile*>(&m_0C) = 0;
-    m_10.FUN_00d87790(result);
+    m_10.hkCachedHashMap_Constructor(result);
     m_24 = 0;
     m_20 = 0;
-    hkReferencedObject* p = DAT_01268b08->vf14();
+    hkReferencedObject* p = hkSingleton_s_instance_5->vf14();
     if (p)
         p->addReference();
     if (m_0C)
         m_0C->removeReference();
     m_0C = p;
-    p = DAT_01268b08->vf10();
+    p = hkSingleton_s_instance_5->vf10();
     if (p)
         p->addReference();
     if (m_08)
@@ -556,7 +557,7 @@ struct hkNameDescDBB5
     int m_len;
 };
 
-class hkLibDBB5;
+class hkDataWorldNative_View7;
 
 // Native object reference state at 0x08; this is the 12-byte object-implementation base.
 class NativeObjectReferenceBase : public hkRefObjDBB5
@@ -569,25 +570,25 @@ class NativeObjectReferenceBase : public hkRefObjDBB5
     virtual ~NativeObjectReferenceBase() throw();
 };
 
-class hkNodeDBB5 : public NativeObjectReferenceBase
+class hkDataObjectNative_View11 : public NativeObjectReferenceBase // src: EXE 0x010d6334 (old: hkNodeDBB5)
 {
   public:
     Pair m_name;
-    hkLibDBB5* m_pOwnerObject;
+    hkDataWorldNative_View7* m_pOwnerObject;
 
-    hkNodeDBB5() throw()
+    hkDataObjectNative_View11() throw()
     {}
-    virtual ~hkNodeDBB5() throw();
+    virtual ~hkDataObjectNative_View11() throw();
 };
 
-class hkNodeRefDBB5
+class hkDataObject_View14 // src: XBOX_RETAIL_PDB 0x82ab4658 (old: hkNodeRefDBB5)
 {
   public:
-    void hkDataObject_hkDataObject(hkNodeDBB5* node) throw();
-    hkNodeDBB5* m_node;
+    void hkDataObject_hkDataObject(hkDataObjectNative_View11* node) throw();
+    hkDataObjectNative_View11* m_node;
 };
 
-class hkLibDBB5
+class hkDataWorldNative_View7 // src: XBOX_RETAIL_PDB 0x82ab5c38 (old: hkLibDBB5)
 {
   public:
     int unk00;
@@ -595,26 +596,26 @@ class hkLibDBB5
     int unk08;
     hkStringFnDBB5* m_pStringFunctions;
 
-    hkNodeRefDBB5 CreateNode(const hkNameDescDBB5& handle);
+    hkDataObject_View14 CreateNode(const hkNameDescDBB5& handle);
 };
 
 // @fnv 0x00dbb5a0
 // pdb: hkDataWorldNative::findObject | hkDataObjectNative.obj | retail, vtable slot, high
 // pdb params: handle
-hkNodeRefDBB5 hkLibDBB5::CreateNode(const hkNameDescDBB5& handle)
+hkDataObject_View14 hkDataWorldNative_View7::CreateNode(const hkNameDescDBB5& handle)
 {
-    hkNodeDBB5* node = new hkNodeDBB5();
+    hkDataObjectNative_View11* node = new hkDataObjectNative_View11();
     int len = handle.m_len;
     if (!len)
         len = m_pStringFunctions->strLen(handle.m_name);
     node->m_name.Pair::Pair(reinterpret_cast<int>(handle.m_name), len);
     node->m_pOwnerObject = this;
-    hkNodeRefDBB5 r;
+    hkDataObject_View14 r;
     r.hkDataObject_hkDataObject(node);
     return r;
 }
 
-extern hkError* DAT_01268360;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 
 // Class registry lookup uses slot 4; the data-world lookup uses slot 9.
@@ -671,13 +672,13 @@ void NativeWorldContents::hkDataWorldNative_setContents(void* object, hkClass& k
         unsigned int auiReportBuf[0x80];
         unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
         hkOstream& kReportStream = *reinterpret_cast<hkOstream*>(streamStorage);
-        kReportStream.FUN_00cb1600(auiReportBuf, sizeof(auiReportBuf));
+        kReportStream.hkErrStream_Constructor(auiReportBuf, sizeof(auiReportBuf));
         kReportStream.ProcessAndReturnValue_00cc01c0("Cannot set contents with object at 0x")
             .operator<<(object)
             .ProcessAndReturnValue_00cc01c0(". Class '")
             .ProcessAndReturnValue_00cc01c0(klass.getName())
             .ProcessAndReturnValue_00cc01c0("' is not registered in the hkDataWorldNative. Ignore it.");
-        DAT_01268360->message(1, 0x1800473b, (char*)auiReportBuf, ".\\Data\\Native\\hkDataObjectNative.cpp", 0x2fc);
+        hkSingleton_s_instance_2->message(1, 0x1800473b, (char*)auiReportBuf, ".\\Data\\Native\\hkDataObjectNative.cpp", 0x2fc);
         kReportStream.FUN_00cc00e0();
         m_pvObject = 0;
     }
@@ -708,14 +709,14 @@ hkHalf __stdcall MakeZeroHalf(int a)
     return hkHalf(0.0f);
 }
 
-struct FUN_00d871a0_Data
+struct hkClassMemberAccessor_View5 // src: XBOX_RETAIL_PDB 0x82a79320 (old: FUN_00d871a0_Data)
 {
     int memberData;
     int key;
     void hkClassMemberAccessor_ctor(void* var, int memberName);
-    const char* ComputeValue_00d871e0(const int* argument);
+    const char* hkClassMemberAccessor_isOk(const int* argument);
 };
-struct FUN_00dbbae0_Class
+struct hkDataObjectNative_View4 // src: XBOX_RETAIL_PDB 0x82ab62e0 (old: FUN_00dbbae0_Class)
 {
     int unk00;
     int unk04;
@@ -728,11 +729,11 @@ struct FUN_00dbbae0_Class
 // pdb: hkDataObjectNative::hasMember | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: name
 // pdb locals: mem
-int FUN_00dbbae0_Class::hkDataObjectNative_hasMember(int name)
+int hkDataObjectNative_View4::hkDataObjectNative_hasMember(int name)
 {
-    FUN_00d871a0_Data lookup;
+    hkClassMemberAccessor_View5 lookup;
     lookup.hkClassMemberAccessor_ctor(&unk0C, name);
-    return *lookup.ComputeValue_00d871e0(&name) != 0;
+    return *lookup.hkClassMemberAccessor_isOk(&name) != 0;
 }
 
 class hkOwnerDBBB;
@@ -835,26 +836,27 @@ hkDataArrayNative* hkDataArrayNative::GetElement(int index)
     return new hkDataArrayNative(m_world, pkArray->m_data, pkArray->m_iElementCount, 0, 0, 0, 0);
 }
 
-struct FUN_00d46f20_Map
+struct hkClass_View16 // src: XBOX_DEBUG_PDB 0x833f29a8 (old: FUN_00d46f20_Map)
 {
     int* getMember(int memberIndex);
 };
 
-struct FUN_00dbbe30_cls
+struct hkDataObjectNative_View7 // src: XBOX_RETAIL_PDB 0x82ab6808 (old: FUN_00dbbe30_cls)
 {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
-    FUN_00d46f20_Map* m_map;
+    hkClass_View16* m_map;
 
-    int GetValueForKey(int it);
+    int getMemberName(int it);
 };
 
 // @fnv 0x00dbbe30
+// src: XBOX_RETAIL_PDB 0x82ab6808
 // pdb: hkDataObjectNative::getMemberName | hkDataObjectNative.obj | retail, vtable slot, high
 // pdb params: it
-int FUN_00dbbe30_cls::GetValueForKey(int it)
+int hkDataObjectNative_View7::getMemberName(int it)
 {
     return *m_map->getMember(it);
 }
@@ -869,14 +871,14 @@ class hkBaseDBBE
 
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance() throw();
 
-class hkObjdbbe50 : public hkBaseDBBE
+class hkDataRefCounted_View : public hkBaseDBBE // src: XBOX_RETAIL_PDB 0x82ab6830 (old: hkObjdbbe50)
 {
   public:
-    hkObjdbbe50* FUN_00dbbe50(unsigned int uiFlags) throw();
+    hkDataRefCounted_View* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
     {
-        GetRouterHeap<hkMemoryAllocator>(hkMemoryRouter_getInstance()).blockFree(p, static_cast<hkObjdbbe50*>(p)->GetAllocationSize());
+        GetRouterHeap<hkMemoryAllocator>(hkMemoryRouter_getInstance()).blockFree(p, static_cast<hkDataRefCounted_View*>(p)->GetAllocationSize());
     }
     int GetAllocationSize() const
     {
@@ -886,13 +888,14 @@ class hkObjdbbe50 : public hkBaseDBBE
 
 // Destroys the base object and, when bit 0 of uiFlags is set, frees this object through the heap allocator.
 // @fnv 0x00dbbe50
+// src: XBOX_RETAIL_PDB 0x82ab6830
 // pdb: hkDataRefCounted::`scalar deleting destructor' | hkDataObjectNative.obj | retail, vtable slot, high
 // pdb params: this
-hkObjdbbe50* hkObjdbbe50::FUN_00dbbe50(unsigned int uiFlags) throw()
+hkDataRefCounted_View* hkDataRefCounted_View::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     this->hkBaseDBBE::~hkBaseDBBE();
     if (uiFlags & 1)
-        hkObjdbbe50::operator delete(this);
+        hkDataRefCounted_View::operator delete(this);
     return this;
 }
 }  // namespace fnv_00dbbe50
@@ -913,11 +916,11 @@ struct hkDataWorld
     virtual void* GetClassFromName(const char* pcName) throw();
 };
 
-struct FUN_00d871a0
+struct hkClassMemberAccessor_View // src: XBOX_RETAIL_PDB 0x82a79320 (old: FUN_00d871a0)
 {
     void* m_object;
     const void* m_pObjectTypeInfo;
-    FUN_00d871a0(void* var, const char* memberName) throw();
+    hkClassMemberAccessor_View(void* var, const char* memberName) throw();
     const char** hkClassMemberAccessor_asCstring(int iIndex) throw();
 };
 
@@ -961,10 +964,10 @@ void hkDataClassNative::fillMemberInfo(const hkClassMember& mem, hkMemberInfo& i
     info.m_type = hkDataObjectUtil_getTypeFromMemberType(iType, iSubType, mem.getClass(), mem.getCstyleArraySize());
     if (mem.getClass())
     {
-        void* pvAttr = const_cast<hkVariant*>(mem.getAttribute_00d86960(DAT_011b7958));
+        void* pvAttr = const_cast<hkVariant*>(mem.getAttribute(DAT_011b7958));
         if (pvAttr)
         {
-            FUN_00d871a0 kAccess(pvAttr, "typeName");
+            hkClassMemberAccessor_View kAccess(pvAttr, "typeName");
             info.m_valueClass = reinterpret_cast<fnv_00dbbe80::hkDataWorld*>(m_pOwningWorld)->GetClassFromName(*kAccess.hkClassMemberAccessor_asCstring(0));
         }
         else
@@ -1100,7 +1103,7 @@ __int64 hkDataObjectNative::GetMemberValueAsInt64(const hkClassMember* name) thr
     }
 }
 
-struct FUN_00dba490_class
+struct hkDataClass_Cinfo // src: XBOX_RETAIL_PDB 0x82ab41b0 (old: FUN_00dba490_class)
 {
     int m_00;
     int m_04;
@@ -1116,7 +1119,7 @@ struct FUN_00dba490_class
 // @fnv 0x00dba490
 // src: XBOX_RETAIL_PDB 0x00dba490
 // pdb: hkDataClass::Cinfo::~Cinfo | hkVersionPatchManager.obj | retail, object-file gap fill, high
-void FUN_00dba490_class::hkDataClass_Cinfo_dtor()
+void hkDataClass_Cinfo::hkDataClass_Cinfo_dtor()
 {
     hkMemoryRouter* result = _D1A0E0GetMemoryRouter();
     hkMemoryAllocator* heap = reinterpret_cast<hkMemoryAllocator*>(result->m_heap);
@@ -1153,29 +1156,29 @@ struct hkNameDescDBB6
     int m_len;
 };
 
-class hkLibDBB6;
+class hkDataWorldNative_View8;
 
 
 
-class hkNodeDBB6 : public NativeObjectReferenceBase
+class hkDataObjectNative_View12 : public NativeObjectReferenceBase // src: EXE 0x010d6334 (old: hkNodeDBB6)
 {
   public:
     Pair m_name;
-    hkLibDBB6* m_pOwnerObject;
+    hkDataWorldNative_View8* m_pOwnerObject;
 
-    hkNodeDBB6() throw()
+    hkDataObjectNative_View12() throw()
     {}
-    virtual ~hkNodeDBB6() throw();
+    virtual ~hkDataObjectNative_View12() throw();
 };
 
-class hkNodeRefDBB6
+class hkDataObject_View15 // src: XBOX_RETAIL_PDB 0x82ab4658 (old: hkNodeRefDBB6)
 {
   public:
-    void hkDataObject_hkDataObject(hkNodeDBB6* node) throw();
-    hkNodeDBB6* m_node;
+    void hkDataObject_hkDataObject(hkDataObjectNative_View12* node) throw();
+    hkDataObjectNative_View12* m_node;
 };
 
-class hkLibDBB6
+class hkDataWorldNative_View8 // src: XBOX_RETAIL_PDB 0x82ab5ca8 (old: hkLibDBB6)
 {
   public:
     int unk00;
@@ -1186,19 +1189,19 @@ class hkLibDBB6
     int unk10[4];
     Pair m_name;
 
-    hkNodeRefDBB6 hkDataWorldNative_getContents();
+    hkDataObject_View15 hkDataWorldNative_getContents();
 };
 
-// Allocates a new hkNodeDBB6, copies m_name into it, sets m_pOwnerObject to this, and returns it wrapped in an hkNodeRefDBB6.
+// Allocates a new hkDataObjectNative_View12, copies m_name into it, sets m_pOwnerObject to this, and returns it wrapped in an hkDataObject_View15.
 // @fnv 0x00dbb620
 // src: HAVOK_SRC 0x00dbb620
 // pdb: hkDataWorldNative::getContents | hkDataObjectNative.obj | retail, upstream name already matches, high
-hkNodeRefDBB6 hkLibDBB6::hkDataWorldNative_getContents()
+hkDataObject_View15 hkDataWorldNative_View8::hkDataWorldNative_getContents()
 {
-    hkNodeDBB6* node = new hkNodeDBB6();
+    hkDataObjectNative_View12* node = new hkDataObjectNative_View12();
     node->m_name.Imath_Vec2_int_Vec2_int(m_name);
     node->m_pOwnerObject = this;
-    hkNodeRefDBB6 r;
+    hkDataObject_View15 r;
     r.hkDataObject_hkDataObject(node);
     return r;
 }
@@ -1218,7 +1221,7 @@ struct FUN_00d470f0_Obj
     unsigned char* __thiscall GetLastNodeFlag(unsigned char* flag);
 };
 
-struct FUN_00dbba50_Obj
+struct hkDataObjectNative_View2 // src: XBOX_RETAIL_PDB 0x82ab61e0 (old: FUN_00dbba50_Obj)
 {
     int m_00;
     int m_04;
@@ -1231,7 +1234,7 @@ struct FUN_00dbba50_Obj
 
 // @fnv 0x00dbba50
 // pdb: hkDataObjectNative::getHandle | hkDataObjectNative.obj | retail, vtable slot, high
-hkVariant* FUN_00dbba50_Obj::GetHandle(hkVariant* __restrict handle)
+hkVariant* hkDataObjectNative_View2::GetHandle(hkVariant* __restrict handle)
 {
     int first = m_0C;
     unsigned char flag;
@@ -1242,15 +1245,15 @@ hkVariant* FUN_00dbba50_Obj::GetHandle(hkVariant* __restrict handle)
     return handle;
 }
 
-struct FUN_00d871a0
+struct hkClassMemberAccessor_View // src: XBOX_RETAIL_PDB 0x82a79320 (old: FUN_00d871a0)
 {
     int m_00;
     int m_04;
-    FUN_00d871a0(void* var, int memberName);
+    hkClassMemberAccessor_View(void* var, int memberName);
     void* hkClassMemberAccessor_getAddress();
 };
 
-struct FUN_00dbbb60_cls
+struct hkDataObjectNative_View6 // src: XBOX_RETAIL_PDB 0x82ab63d0 (old: FUN_00dbbb60_cls)
 {
     int m_00;
     int m_04;
@@ -1260,22 +1263,22 @@ struct FUN_00dbbb60_cls
     void* __thiscall hkDataObjectNative_asVec(int name, int nreal);
 };
 
-// Constructs a FUN_00d871a0 with m_0c and a, then returns the result of FUN_00d87200.
+// Constructs a hkClassMemberAccessor_View with m_0c and a, then returns the result of FUN_00d87200.
 // @fnv 0x00dbbb60
 // src: XBOX_PDB 0x00dbbb60
 // pdb: hkDataObjectNative::asVec | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: name, nreal
 // pdb locals: mem
-void* FUN_00dbbb60_cls::hkDataObjectNative_asVec(int name, int nreal)
+void* hkDataObjectNative_View6::hkDataObjectNative_asVec(int name, int nreal)
 {
-    FUN_00d871a0 t(&this->m_0c, name);
+    hkClassMemberAccessor_View t(&this->m_0c, name);
     return t.hkClassMemberAccessor_getAddress();
 }
 
 struct StreamDBC5C0;
-struct AccessorDBC5C0
+struct hkClassMemberAccessor_View2 // src: XBOX_RETAIL_PDB 0x82a79320 (old: AccessorDBC5C0)
 {
-    AccessorDBC5C0(StreamDBC5C0* var, int memberName);
+    hkClassMemberAccessor_View2(StreamDBC5C0* var, int memberName);
     const hkClassMember* GetDesc();
     const float* hkClassMemberAccessor_asReal(int iComponent);
     const short* hkClassMemberAccessor_asHalf(int index);
@@ -1286,7 +1289,7 @@ struct StreamDBC5C0
 {
     int unk00;
 };
-struct VertexDataDBC5C0
+struct hkDataObjectNative_View10 // src: XBOX_RETAIL_PDB 0x82ab7240 (old: VertexDataDBC5C0)
 {
     int unk00;
     int unk04;
@@ -1300,9 +1303,9 @@ struct VertexDataDBC5C0
 // pdb: hkDataObjectNative::asReal | hkDataObjectNative.obj | retail, vtable slot, high
 // pdb params: name
 // pdb locals: mem, value, assertBuf, ostr
-float VertexDataDBC5C0::GetFloat(int name)
+float hkDataObjectNative_View10::GetFloat(int name)
 {
-    AccessorDBC5C0 kAccessor(&m_kVertexStream, name);
+    hkClassMemberAccessor_View2 kAccessor(&m_kVertexStream, name);
     union
     {
         float f;
@@ -1358,7 +1361,7 @@ struct DbbOwner
 {
     int unk00;
     int unk04;
-    void __thiscall SetNativeDataObjectFromPair(int object, int klass);
+    void __thiscall hkDataWorldNative_wrapObject(int object, int klass);
 };
 
 // src: XBOX_PDB 0x00dbb260
@@ -1374,11 +1377,11 @@ static __declspec(noinline) void hkNativeDataObjectImplCreate(Pair* v, DbbOwner*
 
 // Stores the two input integers into a Pair and passes it to FUN_00dbb260 for in-place modification.
 // @fnv 0x00dbb4f0
-// src: GUESS 0x00dbb4f0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82ab5b50
 // pdb: hkDataWorldNative::wrapObject | hkDataObjectNative.obj | retail, object-file gap fill, high
 // pdb params: object, klass
 // pdb locals: v
-void DbbOwner::SetNativeDataObjectFromPair(int object, int klass)
+void DbbOwner::hkDataWorldNative_wrapObject(int object, int klass)
 {
     Pair p;
     p.a = object;
@@ -1392,7 +1395,7 @@ struct Input680
 };
 struct Size680
 {
-    int FUN_00d470d0();
+    int hkClass_getObjectSize();
 };
 struct Dispatch680
 {
@@ -1437,7 +1440,7 @@ struct Node680
     Dispatch680* owner;
 };
 extern const char DAT_010d64bc[], DAT_010d64d0[], DAT_010d64dc[], DAT_010d6394[];
-extern int DAT_010d6334;
+extern int hkDataObjectNative_vftable; // src: EXE 0x010d6334 (old: DAT_010d6334)
 extern "C" void hkString_memSet(void*, int, int);
 
 // src: XBOX_PDB 0x00dbb260
@@ -1455,13 +1458,13 @@ static __declspec(noinline) Node680* hkNativeDataObjectImplCreate(Pair* v, Dispa
             char buffer[512];
             unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
             hkOstream& stream = *reinterpret_cast<hkOstream*>(streamStorage);
-            stream.FUN_00cb1600(buffer, 512);
+            stream.hkErrStream_Constructor(buffer, 512);
             stream.ProcessAndReturnValue_00cc01c0(DAT_010d64bc)
                 .operator<<(reinterpret_cast<void*>(v->a))
                 .ProcessAndReturnValue_00cc01c0(DAT_010d64d0)
                 .ProcessAndReturnValue_00cc01c0(reinterpret_cast<hkClass*>(v->b)->getName())
                 .ProcessAndReturnValue_00cc01c0(DAT_010d64dc);
-            DAT_01268360->message(1, 0x1800473a, buffer, DAT_010d6394, 0x2c7);
+            hkSingleton_s_instance_2->message(1, 0x1800473a, buffer, DAT_010d6394, 0x2c7);
             stream.FUN_00cc00e0();
             v->a = 0;
             v->b = 0;
@@ -1471,7 +1474,7 @@ static __declspec(noinline) Node680* hkNativeDataObjectImplCreate(Pair* v, Dispa
     e->refs = 0;
     e->unk08 = 0;
     e->size = 24;
-    e->vtable = &DAT_010d6334;
+    e->vtable = &hkDataObjectNative_vftable;
     e->name.Imath_Vec2_int_Vec2_int(*v);
     e->owner = w;
     return e;
@@ -1505,13 +1508,13 @@ void Owner680::hkDataWorldNative_newObject(Input680* klass)
     Pair p;
     DispatchFn680* firstSlot = &pRawDispatch->table->v4;
     void* r2 = (*firstSlot)(pRawDispatch, klass->hkDataClass_getName());
-    int size = ((Size680*)r2)->FUN_00d470d0();
+    int size = ((Size680*)r2)->hkClass_getObjectSize();
     p.a = reinterpret_cast<int>(GetRouterHeap<hkMemoryAllocator>(hkRouterDBB6::hkMemoryRouter_getInstance()).blockAlloc(size));
     p.b = reinterpret_cast<int>(r2);
     if (p.a)
     {
-        hkString_memSet(reinterpret_cast<void*>(p.a), 0, ((Size680*)r2)->FUN_00d470d0());
-        RawDispatch680* d = (RawDispatch680*)((Manager680*)DAT_01268b08)->RunFourthVirtual();
+        hkString_memSet(reinterpret_cast<void*>(p.a), 0, ((Size680*)r2)->hkClass_getObjectSize());
+        RawDispatch680* d = (RawDispatch680*)((Manager680*)hkSingleton_s_instance_5)->RunFourthVirtual();
         DispatchFn680* secondSlot = &d->table->v7;
         CallbackEntry680* pCallbackEntry = (CallbackEntry680*)(*secondSlot)(d, klass->hkDataClass_getName());
         if (pCallbackEntry && pCallbackEntry->callback)
@@ -1521,7 +1524,7 @@ void Owner680::hkDataWorldNative_newObject(Input680* klass)
 }
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem) throw();
-void* __fastcall FUN_00d47280(void* item) throw();
+void* __fastcall hkClass_getFlags(void* item) throw();
 
 template <typename T> __forceinline void constructWithCopyRange(T* p, int n, const T& t) throw()
 {
@@ -1565,7 +1568,7 @@ struct TargetClass
     virtual void getDeclaredMembers(hkArray<hkClass*>* out) throw();
 };
 
-struct FUN_00dbb840_class
+struct hkDataWorldNative_View6 // src: XBOX_RETAIL_PDB 0x82ab5f40 (old: FUN_00dbb840_class)
 {
     virtual void v0() throw();
     virtual void v1() throw();
@@ -1589,7 +1592,7 @@ struct FUN_00dbb840_class
 // pdb: hkDataWorldNative::findAllClasses | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: classesOut
 // pdb locals: classes, c
-void FUN_00dbb840_class::hkDataWorldNative_findAllClasses(hkArray<hkClass*>& classesOut) throw()
+void hkDataWorldNative_View6::hkDataWorldNative_findAllClasses(hkArray<hkClass*>& classesOut) throw()
 {
     int i = 0;
     TargetClass* cls = this->m_class;
@@ -1599,7 +1602,7 @@ void FUN_00dbb840_class::hkDataWorldNative_findAllClasses(hkArray<hkClass*>& cla
     cls->getDeclaredMembers(&declaredMembers);
     for (; i < declaredMembers.getSize(); ++i)
     {
-        if (*(char*)FUN_00d47280(declaredMembers[i]) & 1)
+        if (*(char*)hkClass_getFlags(declaredMembers[i]) & 1)
         {
             continue;
         }
@@ -1627,18 +1630,18 @@ hkDataArrayNative* hkDataArrayNative::swizzleObjectMember(int name)
                             member->getCstyleArraySize());
 }
 
-struct S00dbc150_ClassDef
+struct hkClass_View22 // src: XBOX_RETAIL_PDB 0x82a30288 (confidence: medium) (old: S00dbc150_ClassDef)
 {
-    int FUN_00d470d0();
+    int hkClass_getObjectSize();
 };
 
 
-struct S00dbc150_Pair
+struct hkClassMemberAccessor_View3 // src: XBOX_RETAIL_PDB 0x82a79320 (old: S00dbc150_Pair)
 {
     void* m_data;
     const hkClassMember* m_kMemberDescriptor;
 
-    S00dbc150_Pair(void* obj, const char* name)
+    hkClassMemberAccessor_View3(void* obj, const char* name)
     {
         hkClassMemberAccessor_ctor(obj, name);
     }
@@ -1647,7 +1650,7 @@ struct S00dbc150_Pair
     const hkClassMember* hkClassMemberAccessor_getClassMember();
 };
 
-struct S00dbc150_Obj
+struct hkDataObjectNative_View9 // src: XBOX_RETAIL_PDB 0x82ab6c30 (old: S00dbc150_Obj)
 {
     int unk00;
     int unk04;
@@ -1665,14 +1668,14 @@ struct S00dbc150_Obj
 // pdb: hkDataObjectNative::asArray | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: name
 // pdb locals: acc, arr
-hkDataArrayNative* S00dbc150_Obj::hkDataObjectNative_asArray(const char* name)
+hkDataArrayNative* hkDataObjectNative_View9::hkDataObjectNative_asArray(const char* name)
 {
-    S00dbc150_Pair pair(&this->unk0c, name);
+    hkClassMemberAccessor_View3 pair(&this->unk0c, name);
     const hkClassMember* member = pair.hkClassMemberAccessor_getClassMember();
     hkArrayBaseDBBD out;
     int tupleSize;
     int subType;
-    S00dbc150_ClassDef* classDef;
+    hkClass_View22* classDef;
 
     switch (member->m_type)
     {
@@ -1680,11 +1683,11 @@ hkDataArrayNative* S00dbc150_Obj::hkDataObjectNative_asArray(const char* name)
         hkHomogeneousArray* pArray = (hkHomogeneousArray*)pair.hkClassMemberAccessor_getAddress();
         out.m_data = pArray->m_data;
         out.m_iElementCount = pArray->m_iElementCount;
-        S00dbc150_ClassDef* cls = reinterpret_cast<S00dbc150_ClassDef*>(const_cast<hkClass*>(((hkHomogeneousArray*)pair.hkClassMemberAccessor_getAddress())->m_class));
+        hkClass_View22* cls = reinterpret_cast<hkClass_View22*>(const_cast<hkClass*>(((hkHomogeneousArray*)pair.hkClassMemberAccessor_getAddress())->m_class));
         classDef = cls;
         if (cls)
         {
-            tupleSize = cls->FUN_00d470d0();
+            tupleSize = cls->hkClass_getObjectSize();
             subType = 25;
         }
         else
@@ -1699,7 +1702,7 @@ hkDataArrayNative* S00dbc150_Obj::hkDataObjectNative_asArray(const char* name)
         hkArrayBaseDBBD* pArray = (hkArrayBaseDBBD*)pair.hkClassMemberAccessor_getAddress();
         out.m_data = pArray->m_data;
         out.m_iElementCount = pArray->m_iElementCount;
-        S00dbc150_ClassDef* cls = reinterpret_cast<S00dbc150_ClassDef*>(const_cast<hkClass*>(member->getClass()));
+        hkClass_View22* cls = reinterpret_cast<hkClass_View22*>(const_cast<hkClass*>(member->getClass()));
         classDef = cls;
         subType = member->m_subtype;
         hkClassMemberTypeDBBD* pTypeInfo = hkClassMember_getClassMemberTypeProperties(subType);
@@ -1710,7 +1713,7 @@ hkDataArrayNative* S00dbc150_Obj::hkDataObjectNative_asArray(const char* name)
         }
         if (tupleSize == -1)
         {
-            tupleSize = cls->FUN_00d470d0();
+            tupleSize = cls->hkClass_getObjectSize();
         }
         break;
     }
@@ -1740,11 +1743,11 @@ hkDataArrayNative* S00dbc150_Obj::hkDataObjectNative_asArray(const char* name)
         int c = pair.hkClassMemberAccessor_getClassMember()->getCstyleArraySize();
         subType = member->m_type;
         out.m_iElementCount = c;
-        S00dbc150_ClassDef* cls = reinterpret_cast<S00dbc150_ClassDef*>(const_cast<hkClass*>(member->getClass()));
+        hkClass_View22* cls = reinterpret_cast<hkClass_View22*>(const_cast<hkClass*>(member->getClass()));
         classDef = cls;
         if (subType == 25)
         {
-            tupleSize = cls->FUN_00d470d0();
+            tupleSize = cls->hkClass_getObjectSize();
         }
         else
         {
@@ -1873,7 +1876,7 @@ static int hkNativeDataObjectImplCreate(Pair* v, int* w)
     p->world = w;
     return (int)p;
 }
-struct FUN_00dbc4d0_Class
+struct hkDataObjectNative_View8 // src: XBOX_RETAIL_PDB 0x82ab7138 (old: FUN_00dbc4d0_Class)
 {
     int m_00;
     int m_04;
@@ -1890,7 +1893,7 @@ struct FUN_00dbc4d0_Class
 // pdb: hkDataObjectNative::asObject | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: name
 // pdb locals: acc, v
-int FUN_00dbc4d0_Class::hkDataObjectNative_asObject(int name)
+int hkDataObjectNative_View8::hkDataObjectNative_asObject(int name)
 {
     const hkClassMember* member;
     VariantC4D0 v;
@@ -1942,7 +1945,7 @@ ClassRegistryDispatch* volatile inputWorld;
 void* volatile inputObject;
 void* volatile outputObject;
 void* volatile outputClass;
-extern hkError* DAT_01268360;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 static __forceinline void* CreateDataObjectFromNativeInstance(void* object, hkVtableClassRegistry* registry,
                                                               ClassRegistryDispatch* world)
@@ -1981,13 +1984,13 @@ static hkVariant
                 unsigned int buffer[128];
                 unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
                 hkOstream& stream = *reinterpret_cast<hkOstream*>(streamStorage);
-                stream.FUN_00cb1600(buffer, 512);
+                stream.hkErrStream_Constructor(buffer, 512);
                 stream.ProcessAndReturnValue_00cc01c0("Could not find the most derived class for virtual object ")
                     .ProcessAndReturnValue_00cc01c0(pClass->getName())
                     .ProcessAndReturnValue_00cc01c0(" at ")
                     .operator<<(object)
                     .ProcessAndReturnValue_00cc01c0(". The object is replaced with HK_NULL.");
-                DAT_01268360->message(1, 0x3476d70f, (char*)buffer, ".\\Data\\Native\\hkDataObjectNative.cpp", 55);
+                hkSingleton_s_instance_2->message(1, 0x3476d70f, (char*)buffer, ".\\Data\\Native\\hkDataObjectNative.cpp", 55);
                 stream.FUN_00cc00e0();
                 return result;
             }
@@ -2009,7 +2012,7 @@ void nativeCaller()
 }
 
 namespace fnv_00dbb520 {
-extern int DAT_010d62fc;
+extern int hkDataClassNative_vftable; // src: EXE 0x010d62fc (old: DAT_010d62fc)
 struct Source
 {
     virtual void a();
@@ -2059,7 +2062,7 @@ Record* Object::hkDataWorldNative_findClass(void* name)
     record->byteSize = 20;
     record->flags = 0;
     record->state = 0;
-    record->type = &DAT_010d62fc;
+    record->type = &hkDataClassNative_vftable;
     record->reference = reference;
     record->owner = this;
     index.unk(name, record);
@@ -2076,7 +2079,7 @@ struct NativeMemberReferenceDBBA
     {}
 };
 
-struct C_dbbab0
+struct hkDataObjectNative_View // src: XBOX_RETAIL_PDB 0x82ab62a8 (old: C_dbbab0)
 {
     int m_00;
     int m_04;
@@ -2086,14 +2089,14 @@ struct C_dbbab0
     NativeMemberReferenceDBBA __thiscall hkDataObjectNative_accessByName(int name);
 };
 
-// Calls FUN_00d871a0 on m_0C with param_1, then returns a NativeMemberReferenceDBBA pairing this object with param_1.
+// Calls hkClassMemberAccessor_View on m_0C with param_1, then returns a NativeMemberReferenceDBBA pairing this object with param_1.
 // @fnv 0x00dbbab0
 // src: XBOX_PDB 0x00dbbab0
 // pdb: hkDataObjectNative::accessByName | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: name
 // pdb locals: mem
-NativeMemberReferenceDBBA C_dbbab0::hkDataObjectNative_accessByName(int name)
+NativeMemberReferenceDBBA hkDataObjectNative_View::hkDataObjectNative_accessByName(int name)
 {
-    FUN_00d871a0 member(&m_0C, name);
+    hkClassMemberAccessor_View member(&m_0C, name);
     return NativeMemberReferenceDBBA((int)this, name);
 }

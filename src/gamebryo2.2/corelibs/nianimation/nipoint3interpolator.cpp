@@ -29,7 +29,7 @@ bool NiPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPo
     if (m_fLastTime == fTime)
     {
         kValue = m_kValue;
-        if (m_kValue.x != DAT_011a9424 || m_kValue.y != DAT_011a9428 || m_kValue.z != DAT_011a942c)
+        if (m_kValue.x != NiInterpolator_INVALID_POINT3 || m_kValue.y != DAT_011a9428 || m_kValue.z != DAT_011a942c)
             return true;
         return false;
     }
@@ -48,7 +48,7 @@ bool NiPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPo
         }
     }
 
-    if (m_kValue.x == DAT_011a9424 && m_kValue.y == DAT_011a9428 && m_kValue.z == DAT_011a942c)
+    if (m_kValue.x == NiInterpolator_INVALID_POINT3 && m_kValue.y == DAT_011a9428 && m_kValue.z == DAT_011a942c)
         return false;
 
     kValue = m_kValue;
@@ -66,26 +66,26 @@ void NiPoint3Interpolator::CreateObject(int state, bool force)
 {
     if (state != reinterpret_cast<int&>(m_fLastTime) || force)
     {
-        DAT_011f21f0 = g_thePlayer;
+        pVATSAttacker = g_thePlayer;
         switch (state)
         {
         case 3:
             state40 = 0;
             state44 = 0;
-            if (!reinterpret_cast<VATS*>(&g_011f2250)->VATS_GetVATSLight())
+            if (!reinterpret_cast<VATS*>(&pVATS_View)->VATS_GetVATSLight())
             {
                 NiPointLight* pPointLight = new NiPointLight;
-                reinterpret_cast<VATS*>(&g_011f2250)->SetVATSLight(pPointLight, true);
+                reinterpret_cast<VATS*>(&pVATS_View)->SetVATSLight(pPointLight, true);
             }
             break;
         case 2:
             state40 = 0;
             state44 = 0;
             GetVATSEffect()->FOVATSEffectManager_DisableScan();
-            if (!reinterpret_cast<VATS*>(&g_011f2250)->VATS_GetVATSLight())
+            if (!reinterpret_cast<VATS*>(&pVATS_View)->VATS_GetVATSLight())
             {
                 NiPointLight* pPointLight = new NiPointLight;
-                reinterpret_cast<VATS*>(&g_011f2250)->SetVATSLight(pPointLight, true);
+                reinterpret_cast<VATS*>(&pVATS_View)->SetVATSLight(pPointLight, true);
             }
             break;
         case 4:
@@ -106,21 +106,21 @@ void NiPoint3Interpolator::CreateObject(int state, bool force)
                 ImageSpaceModifierInstance_Stop(state2c);
                 state2c = 0;
             }
-            state2c = ImageSpaceModifierInstanceRB_Trigger(0.0f, DAT_011ce564.Float()->f, DAT_011ce424.Float()->f, DAT_011cf1f8.Float()->f,
-                                   DAT_011ce6d8.Float()->f, &NiPoint2(DAT_01016248, DAT_01016248), 0.0f);
+            state2c = ImageSpaceModifierInstanceRB_Trigger(0.0f, DAT_011ce564.Float()->f, fVATSCamTransRBStart.Float()->f, fVATSCamTransRBRampDown.Float()->f,
+                                   fVATSCamTransRBDownStart.Float()->f, &NiPoint2(DAT_01016248, DAT_01016248), 0.0f);
             if (state2c)
                 state2c->ImageSpaceModifierInstance_SetPermanent(true);
             break;
         case 0:
-            if (DAT_011f21e8)
+            if (pStranger)
             {
-                delete DAT_011f21e8;
-                DAT_011f21e8 = 0;
+                delete pStranger;
+                pStranger = 0;
             }
-            if (DAT_011f21ec)
+            if (pMissFortune)
             {
-                delete DAT_011f21ec;
-                DAT_011f21ec = 0;
+                delete pMissFortune;
+                pMissFortune = 0;
             }
             reinterpret_cast<GameTimerRecord*>(&g_timeGlobal)->SetGlobalTimeMultiplier(1.0f, true);
             DAT_011f21c0 = 0;
@@ -136,7 +136,7 @@ void NiPoint3Interpolator::CreateObject(int state, bool force)
             state1c = 0;
             state20 = 0;
             DAT_011f21dc = 0;
-            DAT_011f21d3 = false;
+            bVATSDelay3rdPerson = false;
             if (state28)
             {
                 ImageSpaceModifierInstance_Stop(state28);
@@ -171,16 +171,16 @@ void NiPoint3Interpolator::CreateObject(int state, bool force)
     {
     case 2:
     case 3:
-        if (DAT_011f21cc)
-            reinterpret_cast<VATS*>(&g_011f2250)->SetCurrentTarget(DAT_011f21cc);
+        if (pVATSTarget)
+            reinterpret_cast<VATS*>(&pVATS_View)->SetCurrentTarget(pVATSTarget);
         break;
     case 0:
-        if (reinterpret_cast<VATS*>(&g_011f2250)->VATS_GetVATSLight())
+        if (reinterpret_cast<VATS*>(&pVATS_View)->VATS_GetVATSLight())
         {
-            reinterpret_cast<ExtraDataList*>(FUN_00450b80(0))
-                ->Set3DObject(reinterpret_cast<VATS*>(&g_011f2250)->VATS_GetVATSLight()->ShadowSceneLight_GetLight());
-            static_cast<NiNode*>(FUN_00450b80(0))->RemoveObject(reinterpret_cast<VATS*>(&g_011f2250)->VATS_GetVATSLight()->ShadowSceneLight_GetLight());
-            reinterpret_cast<VATS*>(&g_011f2250)->SetVATSLight(0, true);
+            reinterpret_cast<ExtraDataList*>(BSShaderManager_GetShadowSceneNode(0))
+                ->Set3DObject(reinterpret_cast<VATS*>(&pVATS_View)->VATS_GetVATSLight()->ShadowSceneLight_GetLight());
+            static_cast<NiNode*>(BSShaderManager_GetShadowSceneNode(0))->RemoveObject(reinterpret_cast<VATS*>(&pVATS_View)->VATS_GetVATSLight()->ShadowSceneLight_GetLight());
+            reinterpret_cast<VATS*>(&pVATS_View)->SetVATSLight(0, true);
         }
         break;
     }
@@ -216,8 +216,9 @@ struct NiMemObject_Delete : public NiMemObject
 };
 
 // @fnv 0x00a49ae0
+// src: XBOX_RETAIL_PDB 0x82bb4850
 // pdb: NiPoint3Interpolator::`scalar deleting destructor' | NiPoint3Interpolator.obj | retail, object-file gap fill, high
-NiPoint3Interpolator* __fastcall FUN_00a49ae0(NiPoint3Interpolator* pThis, int, unsigned int uiFlags)
+NiPoint3Interpolator* __fastcall NiPoint3Interpolator_ScalarDeletingDestructor(NiPoint3Interpolator* pThis, int, unsigned int uiFlags)
 {
     NiPosData* pkData = *(NiPosData**)((char*)pThis + 0x18);
     if (pkData)
@@ -327,7 +328,7 @@ bool NiPoint3Interpolator::RegisterStreamables(NiStream& stream)
     return true;
 }
 
-struct FUN_00a95ca0_helper
+struct NiKeyBasedInterpolator_View5 // src: XBOX_DEBUG_PDB 0x83877820 (old: FUN_00a95ca0_helper)
 {
     void NiKeyBasedInterpolator_LinkObject(NiStream*);
 };
@@ -337,21 +338,21 @@ struct FUN_00a95ca0_helper
 void NiPoint3Interpolator::SaveBinary(NiStream& kStream)
 {
     NiStream* stream = &kStream;
-    ((FUN_00a95ca0_helper*)this)->NiKeyBasedInterpolator_LinkObject(stream);
+    ((NiKeyBasedInterpolator_View5*)this)->NiKeyBasedInterpolator_LinkObject(stream);
     reinterpret_cast<NiColor*>(reinterpret_cast<char*>(this) + 0xc)->SaveBinary(*stream);
     stream->SaveLinkID(reinterpret_cast<const NiObject*>(*(void**)((char*)this + 0x18)));
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f3f70;
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiPoint3Interpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105588 (old: g_011f3f70)
 // @fnv 0x00a49640
 // src: COMMUNITY 0x00a49640
-GlobalObjectO2_00a7b610* NiPoint3Interpolator_GetRTTI()
+NiRTTI_View3* NiPoint3Interpolator_GetRTTI()
 {
-    return &g_011f3f70;
+    return &NiPoint3Interpolator_ms_RTTI;
 }
 
-extern float DAT_011a9424;
+extern float NiInterpolator_INVALID_POINT3; // src: XBOX_RETAIL_PDB 0x830439cc (old: DAT_011a9424)
 extern float DAT_011a9428;
 extern float DAT_011a942c;
 
@@ -363,7 +364,7 @@ bool __fastcall NiPoint3Interpolator_GetChannelPosed(NiPoint3Interpolator* self,
 {
     if (*(int*)((char*)self + 0x18))
         return false;
-    if (*(float*)((char*)self + 0x0c) != DAT_011a9424 || *(float*)((char*)self + 0x10) != DAT_011a9428 ||
+    if (*(float*)((char*)self + 0x0c) != NiInterpolator_INVALID_POINT3 || *(float*)((char*)self + 0x10) != DAT_011a9428 ||
         *(float*)((char*)self + 0x14) != DAT_011a942c)
         return true;
     return false;
@@ -473,10 +474,10 @@ void NiPoint3Interpolator::CloneTo(NiPoint3Interpolator* pkDest, CloningProcess&
     pkDest->m_uiLastKeyIndex = m_uiLastKeyIndex;
 }
 
-extern "C" float DAT_011a9424;
+extern "C" float NiInterpolator_INVALID_POINT3; // src: XBOX_RETAIL_PDB 0x830439cc (old: DAT_011a9424)
 
 inline NiPoint3Interpolator::NiPoint3Interpolator() throw()
-: m_kValue(reinterpret_cast<const NiPoint3&>(DAT_011a9424))
+: m_kValue(reinterpret_cast<const NiPoint3&>(NiInterpolator_INVALID_POINT3))
 {
     m_spPosData = 0;
     // Keep VC9's stores ordered as in the original smart-pointer constructor.
@@ -484,11 +485,11 @@ inline NiPoint3Interpolator::NiPoint3Interpolator() throw()
 }
 
 // @fnv 0x00a49b30
-// src: XBOX_PDB 0x00a49b30
+// src: XBOX_RETAIL_PDB 0x82bb48a8 (was XBOX_PDB)
 // pdb: NiPoint3Interpolator::CreateClone | NiPoint3Interpolator.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiPoint3Interpolator* NiPoint3Interpolator::CreateClone_00a49b30(void* kCloning)
+NiPoint3Interpolator* NiPoint3Interpolator::CreateClone(void* kCloning)
 {
     // The original point3 allocation is 0x20 bytes; the shared union also describes VATS state.
     NiPoint3Interpolator* pkClone = ::new (NiPoint3Interpolator::operator new(0x20)) NiPoint3Interpolator;
@@ -513,12 +514,12 @@ struct Sub0cHelper
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    unsigned int GetViewerString_00a59af0(const char* pPrefix);
+    unsigned int NiPoint3_GetViewerString(const char* pPrefix);
 };
 
-extern "C" unsigned int DAT_011f3f70;
+extern "C" unsigned int NiPoint3Interpolator_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83105588 (old: DAT_011f3f70)
 unsigned int __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
-unsigned int __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, unsigned int pvValue);
+unsigned int __cdecl NiGetViewerString_10(const char* pcPrefix, unsigned int pvValue);
 
 // The shared base does not declare its viewer-string helper.
 struct InterpolatorViewerHelper
@@ -535,7 +536,7 @@ void NiPoint3Interpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
     unsigned int value;
 
     reinterpret_cast<InterpolatorViewerHelper*>(this)->GetViewerStrings(list);
-    value = NiViewerStrings_NiGetViewerString_Title(DAT_011f3f70);
+    value = NiViewerStrings_NiGetViewerString_Title(NiPoint3Interpolator_ms_RTTI_View);
     {
         unsigned int count = list->count;
         if (count >= list->cap)
@@ -545,7 +546,7 @@ void NiPoint3Interpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
         list->SetAt(count, &value);
     }
 
-    value = reinterpret_cast<Sub0cHelper*>(&m_kValue)->GetViewerString_00a59af0("m_kPoint3Value");
+    value = reinterpret_cast<Sub0cHelper*>(&m_kValue)->NiPoint3_GetViewerString("m_kPoint3Value");
     {
         unsigned int count = list->count;
         if (count >= list->cap)
@@ -556,7 +557,7 @@ void NiPoint3Interpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
     }
 
     unsigned int v18 = reinterpret_cast<unsigned int>(m_spPosData);
-    value = NiGetViewerString_00a7d5a0("m_spPoint3Data", v18);
+    value = NiGetViewerString_10("m_spPoint3Data", v18);
     {
         unsigned int count = list->count;
         if (count >= list->cap)
@@ -631,7 +632,7 @@ void NiPoint3Interpolator::CollapseConstantPosData()
     if (uiNumKeys == 0)
     {
         ClearPosData(m_spPosData);
-        m_kValue = reinterpret_cast<const NiPoint3&>(DAT_011a9424);
+        m_kValue = reinterpret_cast<const NiPoint3&>(NiInterpolator_INVALID_POINT3);
         return;
     }
     else

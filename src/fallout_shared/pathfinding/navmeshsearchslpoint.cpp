@@ -11,24 +11,24 @@ class NavMeshSearchLink;
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_006ac1b0_shell
+struct NavMeshSearchSLPoint_View // src: XBOX_RETAIL_PDB 0x824a1898 (old: FUN_006ac1b0_shell)
 {
-    void __thiscall FUN_006ac1b0();
+    void __thiscall NavMeshSearchSLPoint_Destructor();
     void* __thiscall Destroy(unsigned int flags);
 };
 
-// Calls FUN_006ac1b0, frees this with Deallocate when flags has bit 0 set, and returns this.
+// Calls NavMeshSearchSLPoint_Destructor, frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x006ac180
 // pdb: NavMeshSearchSLPoint::`scalar deleting destructor' | NavMeshSearchSLPoint.obj | retail, vtable slot, high
-void* __thiscall FUN_006ac1b0_shell::Destroy(unsigned int flags)
+void* __thiscall NavMeshSearchSLPoint_View::Destroy(unsigned int flags)
 {
-    FUN_006ac1b0();
+    NavMeshSearchSLPoint_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006ac340_shell : NavMeshSearch
+struct NavMeshSearchSLPoint_View4 : NavMeshSearch // src: XBOX_DEBUG_PDB 0x82908228 (old: FUN_006ac340_shell)
 {
     PathingLocation pLocation;
     bool NavMeshSearchSLPoint_BuildPathToSafeStraightLine(PathingRequest* apRequest, NavMeshTriangleReference const& aStartNode,
@@ -41,7 +41,7 @@ struct FUN_006ac340_shell : NavMeshSearch
 // src: XBOX_DEBUG_PDB 0x006ac340
 // pdb: NavMeshSearchSLPoint::BuildPathToSafeStraightLine | NavMeshSearchSLPoint.obj | debug, call graph, high
 // pdb params: apRequest, aStartNode, aGoalNode, apNodes, apLinks
-bool FUN_006ac340_shell::NavMeshSearchSLPoint_BuildPathToSafeStraightLine(PathingRequest* apRequest, NavMeshTriangleReference const& aStartNode,
+bool NavMeshSearchSLPoint_View4::NavMeshSearchSLPoint_BuildPathToSafeStraightLine(PathingRequest* apRequest, NavMeshTriangleReference const& aStartNode,
                                                        NavMeshTriangleReference const& aGoalNode,
                                                        BSSimpleArray<NavMeshTriangleReference, 1024>* apNodes,
                                                        BSSimpleArray<NavMeshTriangleEdgeReference, 1024>* apLinks)
@@ -55,7 +55,7 @@ bool FUN_006ac340_shell::NavMeshSearchSLPoint_BuildPathToSafeStraightLine(Pathin
 }
 
 #include "../../../include/BSSimpleArray.h"
-struct FUN_006ac220_shell : NavMeshSearch
+struct NavMeshSearchSLPoint_View3 : NavMeshSearch // src: XBOX_RETAIL_PDB 0x824a2258 (old: FUN_006ac220_shell)
 {
     PathingLocation pLocation;
     int unk20CC, unk20D0, unk20D4,
@@ -73,7 +73,7 @@ struct FUN_006ac220_shell : NavMeshSearch
 // pdb: NavMeshSearchSLPoint::FindStraightLinePath | NavMeshSearchSLPoint.obj | debug, object-file gap fill, medium
 // pdb params: apRequest, aStartNode, aGoalNode
 // pdb locals: nodes, links
-bool FUN_006ac220_shell::SearchPath(PathingRequest* request, NavMeshTriangleReference const& start,
+bool NavMeshSearchSLPoint_View3::SearchPath(PathingRequest* request, NavMeshTriangleReference const& start,
                                     NavMeshTriangleReference const& end)
 {
     pLocation = *request->NiAVObject_GetRotate_006a9540();
@@ -199,19 +199,20 @@ bool Search::TestNode(Node* apNode)
     return false;
 }
 
-struct FUN_006ac1b0_sub
+struct PathingLocation_View8 // src: XBOX_DEBUG_PDB 0x82656368 (old: FUN_006ac1b0_sub)
 {
-    ~FUN_006ac1b0_sub();
+    ~PathingLocation_View8();
 };
 
-struct FUN_006ac1b0_cls : NavMeshSearch
+struct NavMeshSearchSLPoint_View2 : NavMeshSearch // src: EXE 0x0106b96c (old: FUN_006ac1b0_cls)
 {
-    FUN_006ac1b0_sub m_20a4;
-    virtual ~FUN_006ac1b0_cls();
+    PathingLocation_View8 m_20a4;
+    virtual ~NavMeshSearchSLPoint_View2();
 };
 
 // The destructor body is empty.
 // @fnv 0x006ac1b0
+// src: XBOX_DEBUG_PDB 0x82908070
 // pdb: NavMeshSearchSLPoint::~NavMeshSearchSLPoint | NavMeshSearchSLPoint.obj | debug, call graph, high
-FUN_006ac1b0_cls::~FUN_006ac1b0_cls()
+NavMeshSearchSLPoint_View2::~NavMeshSearchSLPoint_View2()
 {}

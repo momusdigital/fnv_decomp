@@ -21,7 +21,7 @@ public:
     void CombatProcedureAttackLow_Update();
     void DisplayAttackDebugText(IDebugText* apDebugText, DEBUGTEXT_LOCATION aeLocation,
                                 DEBUGTEXT_JUSTIFY aeJustify);
-    void SaveGame_009cbfd0(BGSSaveFormBuffer* apSaveGameBuffer);
+    void CombatProcedureAttackLow_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
     void CombatProcedureAttackLow_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
     int eState; // src: XBOX_RETAIL_PDB +0x10 (old: m_10)

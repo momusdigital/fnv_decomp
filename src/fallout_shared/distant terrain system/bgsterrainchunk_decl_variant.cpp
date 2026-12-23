@@ -21,7 +21,7 @@ struct FUN_006fa840_shell
 {
     unsigned char GetByteAt5D();
 };
-struct FUN_006fb150_shell
+struct BGSTerrainNode_View11 // src: XBOX_DEBUG_PDB 0x8299ff20 (old: FUN_006fb150_shell)
 {
     unsigned char GetByteAtOffset5C();
 };
@@ -29,7 +29,7 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_006fb6e0_shell
+struct BGSTerrainChunk_View6 // src: XBOX_DEBUG_PDB 0x829a0640 (old: FUN_006fb6e0_shell)
 {
     void BGSTerrainChunk_Hide();
 };
@@ -203,17 +203,17 @@ struct FakeFab
     virtual const char* GetStr();
 };
 void __cdecl BGSTerrainChunk_BuildChunkNormalTextureFileName(char* apOutput, FakeFab* apWorld, int aiLevel, short asCellX, short asCellY);
-struct FUN_006fb760_shell
+struct BGSTerrainChunk_View7 // src: XBOX_DEBUG_PDB 0x829a06d8 (old: FUN_006fb760_shell)
 {
     void BGSTerrainChunk_Show();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_006fbfe0_shell
+struct BSSegmentedTriShape_View2 // src: XBOX_RETAIL_PDB 0x824dda78 (old: FUN_006fbfe0_shell)
 {
     unsigned int GetFlagOrValue();
 };
 class BSSoundHandle;
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 struct FakeObj
 {
     virtual void v0();
@@ -297,7 +297,7 @@ struct FakeObj
 int __cdecl _sprintf(char*, const char*, ...);
 void __cdecl BGSTerrainChunk_BuildChunkDiffuseTextureFileName(char* apOutput, FakeObj* apWorld, int aiLevel, short asCellX, short asCellY);
 struct GO;
-struct FUN_006fea10_Class
+struct BGSTerrainNode_View5 // src: XBOX_RETAIL_PDB 0x824e05b8 (old: FUN_006fea10_Class)
 {
     unsigned char BGSTerrainNode_CheckMeshSolidUnderMe(bool);
 };
@@ -307,25 +307,25 @@ struct SoundListView
     GO** _ref_006815c0();
     SoundListView* _ref_00726070();
 };
-extern SoundListView g_011d8624;
+extern SoundListView BGSTerrainChunk_ChunksLoaded; // src: XBOX_RETAIL_PDB 0x830713c4 (old: g_011d8624)
 void UpdateSoundListItems();
 // pdb: class ModelLoader, size 0x30 (here 0x1), 12 members
 struct ModelLoader
 {
     void QueueModelFilePath(const char*, int, QueuedFile*);
 };
-struct FUN_0043cc60_shell
+struct IOTask_View5 // src: XBOX_DEBUG_PDB 0x824fd9f8 (old: FUN_0043cc60_shell)
 {
     int IOTask_GetIOTaskPriority();
 };
 extern ModelLoader* g_modelLoader;
 void __cdecl BGSTerrainChunk_BuildChunkDiffuseTextureFileName(char*, FakeObj*, int, short, short);
-extern "C" char DAT_011d85ec;
+extern "C" char BGSTerrainChunk_iChunkCount; // src: XBOX_RETAIL_PDB 0x83071394 (old: DAT_011d85ec)
 // NiPoint3: FUN_00439680 at 0x00439680 takes const NiPoint3& in Bound and bgsautowater.
-struct FUN_0043d410
+struct NiUpdateData_View8 // src: XBOX_DEBUG_PDB 0x824fe278 (old: FUN_0043d410)
 {
     int a, b, c;
-    FUN_0043d410(float, bool, bool);
+    NiUpdateData_View8(float, bool, bool);
 };
 struct TESObjectDoorController
 {
@@ -343,14 +343,14 @@ struct Obj006fac
 {
     Obj006fac* Modelloader_GetReferencedThis();
     Obj006fac* BGSTerrainManager_GetLODLandRoot();
-    Obj006fac* FUN_006629f0();
+    Obj006fac* BSFaceGenNiNode_GetAnimationData();
     Obj006fac* NiObjectNET_GetControllers();
     NiPoint3& GetOffsetC();
     NiPoint3& FUN_00500940();
     float GetFieldCC();
-    void FUN_00439920(void*);
+    void BSFaceGenNiNode_SetAnimationData(void*);
     void UpdateProperties();
-    void NiAVObject_Update(const FUN_0043d410&);
+    void NiAVObject_Update(const NiUpdateData_View8&);
     unsigned char GetByteAtOffset5C();
     unsigned char GetByteAt5D();
     virtual void v0();
@@ -410,10 +410,10 @@ struct Obj006fac
     virtual void v54();
     virtual void attach(Obj006fac*, int);
 };
-struct FUN_00c37ec0 : TESObjectDoorController
+struct BSMultiBoundAABB_View : TESObjectDoorController // src: XBOX_RETAIL_PDB 0x8284d680 (old: FUN_00c37ec0)
 {
     int pad[8];
-    FUN_00c37ec0();
+    BSMultiBoundAABB_View();
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -463,10 +463,10 @@ struct FUN_00c37ec0 : TESObjectDoorController
     virtual void position(const NiPoint3&);
     void BSMultiBound_SetHalfExtents(const NiPoint3&);
 };
-struct FUN_00c46970 : TESObjectDoorController
+struct BSMultiBoundNode_View : TESObjectDoorController // src: XBOX_RETAIL_PDB 0x82858988 (old: FUN_00c46970)
 {
     int pad[45];
-    FUN_00c46970();
+    BSMultiBoundNode_View();
 };
 struct Target006fac
 {
@@ -573,7 +573,7 @@ struct PropState
     virtual void* v70(NiGeometry*, NiProperty*);
 };
 int NiShadeProperty_GetType();
-void __cdecl FUN_00b57e30(NiGeometry*, int, int);
+void __cdecl BSShaderManager_PrepareObject(NiGeometry*, int, int);
 NiRenderer* NiXenonRenderer_GetRenderer();
 class TerrainChunk
 {
@@ -620,6 +620,6 @@ BGSTerrainChunkLoadTask::BGSTerrainChunkLoadTask(void* block, TESWorldSpace* spa
 {
     char fileName[260];
     BGSTerrainChunkLoadTask_ctor(fileName, world, level, (short)x, (short)y);
-    SetFileName_00c3cee0(fileName + 5);
+    QueuedFileEntry_SetFileName(fileName + 5);
     LookupFileEntryByArchive(0);
 }

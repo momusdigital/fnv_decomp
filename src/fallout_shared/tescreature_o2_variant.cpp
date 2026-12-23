@@ -303,15 +303,15 @@ class FC010Secondary
     virtual void FUN_005fc010(unsigned int uiA, unsigned int uiB);
 };
 
-class FC010Derived : public FC010Primary, public FC010Secondary
+class TESCreature_View3 : public FC010Primary, public FC010Secondary // src: XBOX_RETAIL_PDB 0x8240bb88 (old: FC010Derived)
 {
   public:
-    FC010Derived();
+    TESCreature_View3();
 // @fnv 0x005fc010
     virtual void FUN_005fc010(unsigned int uiA, unsigned int uiB);
 };
 
-FC010Derived::FC010Derived()
+TESCreature_View3::TESCreature_View3()
 {}
 
 namespace fnv_005fc030 {

@@ -2,16 +2,16 @@
 
 #include "../../include/BSFadeNode.h"
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
-    GlobalObjectO2_00a7b610();
+    NiRTTI_View3();
 };
-extern GlobalObjectO2_00a7b610 NiMaterialProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a5c (old: DAT_011f4a5c/g_011f4a5c)
+extern NiRTTI_View3 NiMaterialProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a5c (old: DAT_011f4a5c/g_011f4a5c)
 
 // Returns the address of the global object g_011f4a5c.
 // @fnv 0x00a756c0
 // src: COMMUNITY 0x00a756c0
-GlobalObjectO2_00a7b610* __cdecl NiMaterialProperty_GetRTTI()
+NiRTTI_View3* __cdecl NiMaterialProperty_GetRTTI()
 {
     return &NiMaterialProperty_ms_RTTI;
 }
@@ -32,11 +32,11 @@ void* __cdecl NiMaterialProperty_CreateObject()
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 
-extern long DAT_011aa070;
+extern long NiMaterialProperty_ms_iNextIndex; // src: XBOX_RETAIL_PDB 0x83043c8c (old: DAT_011aa070)
 extern float DAT_0101e570;
-extern char DAT_0109d6c4;
+extern char NiMaterialProperty_vftable; // src: EXE 0x0109d6c4 (old: DAT_0109d6c4)
 
-void __fastcall FUN_00a5c200(void* self);
+void __fastcall NiObjectNET_Constructor(void* self);
 
 struct ObjectWithFloats
 {
@@ -67,8 +67,8 @@ struct ObjectWithFloats
 void* __fastcall NiMaterialProperty_ctor(void* self)
 {
     ObjectWithFloats* p = (ObjectWithFloats*)self;
-    FUN_00a5c200(self);
-    p->m_vptr = (void*)&DAT_0109d6c4;
+    NiObjectNET_Constructor(self);
+    p->m_vptr = (void*)&NiMaterialProperty_vftable;
     p->m_1c = 0.0f;
     p->m_20 = 0.0f;
     p->m_24 = 0.0f;
@@ -85,7 +85,7 @@ void* __fastcall NiMaterialProperty_ctor(void* self)
     p->m_38 = DAT_0101e570;
     p->m_3c = 1.0f;
     p->m_40 = 1.0f;
-    p->m_18 = InterlockedIncrement(&DAT_011aa070);
+    p->m_18 = InterlockedIncrement(&NiMaterialProperty_ms_iNextIndex);
     p->m_44 = 1;
     p->m_48 = 0;
     return self;

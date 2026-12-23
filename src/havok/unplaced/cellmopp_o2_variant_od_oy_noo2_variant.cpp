@@ -128,7 +128,7 @@ struct Child
     virtual void v51();
     virtual bool IsRejected(int value);
 };
-struct S_00ca4ec0_Stream
+struct NiStream_View31 // src: XBOX_RETAIL_PDB 0x82bf0a60 (old: S_00ca4ec0_Stream)
 {
     void ReadLinkID();
 };
@@ -137,7 +137,7 @@ struct S_00ca4ec0_Out
     int unk00;
     int m_04;
 };
-struct S_00ca4ec0_Base
+struct bhkShape_View19 // src: XBOX_RETAIL_PDB 0x82956678 (old: S_00ca4ec0_Base)
 {
     virtual void v00();
     virtual void v04();
@@ -185,11 +185,11 @@ struct S_00ca4ec0_Base
     virtual void vac();
     virtual void vb0();
     virtual S_00ca4ec0_Out* vb4(int* out);
-    void bhkShape_LoadBinary(S_00ca4ec0_Stream& arStream);
+    void bhkShape_LoadBinary(NiStream_View31& arStream);
 };
-struct S_00ca4ec0 : S_00ca4ec0_Base
+struct bhkBvTreeShape_View11 : bhkShape_View19 // src: XBOX_RETAIL_PDB 0x829733e0 (old: S_00ca4ec0)
 {
-    void bhkBvTreeShape_LoadBinary(S_00ca4ec0_Stream& arStream);
+    void bhkBvTreeShape_LoadBinary(NiStream_View31& arStream);
 };
 struct NiStream;
 struct FirstInterface
@@ -333,7 +333,7 @@ struct FUN_00cb0780_Manager
     FUN_00cb0780_Allocator* allocator;
 };
 void* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00cb0780_class
+struct bhkTriSampledHeightFieldBvTreeShape_View7 // src: XBOX_RETAIL_PDB 0x829843a8 (old: FUN_00cb0780_class)
 {
     int unk00;
     int unk04;
@@ -527,7 +527,7 @@ struct NiStringArray
     unsigned short count;
     unsigned short unk0C;
     unsigned short growth;
-    void FUN_0096ad30(unsigned int newCapacity);
+    void NiTArray_SetSize_2(unsigned int newCapacity);
     void FUN_0096ae90(unsigned int index, char** value);
 };
 struct GlobalString
@@ -558,7 +558,7 @@ struct EP
     int u0[0x50];
     int m254;
     int m260;
-    int __thiscall FUN_00a63430();
+    int __thiscall NiStream_GetObjectFromLinkID();
 };
 struct K46
 {
@@ -717,7 +717,7 @@ struct FUN_00ca4fd0_Value
     virtual void v52();
     virtual void Target(int first, int second);
 };
-class FUN_00ca4fd0_cls
+class bhkBvTreeShape_View9 // src: XBOX_RETAIL_PDB 0x82973658 (old: FUN_00ca4fd0_cls)
 {
   public:
     int unk00;
@@ -741,11 +741,11 @@ struct Owner_Ext : public Owner
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
 extern "C" void __cdecl bhkSerializable_CloneCritLock();
 extern "C" void __cdecl bhkSerializable_CloneCritUnlock();
-extern "C" char DAT_01030bf4[];
-extern "C" char DAT_0104dbac[];
+extern "C" char bhkShape_vftable[]; // src: EXE 0x01030bf4 (old: DAT_01030bf4)
+extern "C" char bhkBvTreeShape_vftable[]; // src: EXE 0x0104dbac (old: DAT_0104dbac)
 extern "C" int DAT_012680f8;
-extern "C" int DAT_012682cc;
-extern "C" int DAT_0126834c;
+extern "C" int bhkBvTreeShape_iCount; // src: XBOX_RETAIL_PDB 0x830fea60 (confidence: medium) (old: DAT_012682cc)
+extern "C" int bhkTriSampledHeightFieldBvTreeShape_iCount; // src: XBOX_RETAIL_PDB 0x830feb04 (old: DAT_0126834c)
 struct SpawnedObject
 {
     void* m_vtbl;
@@ -757,21 +757,21 @@ struct SpawnedObject
     SpawnedObject()
     {
         ctorBase();
-        m_vtbl = (void*)DAT_01030bf4;
+        m_vtbl = (void*)bhkShape_vftable;
         unk0C = 0;
         unk10 = 0;
         DAT_012680f8++;
-        m_vtbl = (void*)DAT_0104dbac;
-        DAT_012682cc++;
+        m_vtbl = (void*)bhkBvTreeShape_vftable;
+        bhkBvTreeShape_iCount++;
         m_vtbl = (void*)"@$b";
-        DAT_0126834c++;
+        bhkTriSampledHeightFieldBvTreeShape_iCount++;
     }
     void* operator new(unsigned int size) throw()
     {
         return Object_DispatchCommandFour(size);
     }
 };
-struct FUN_00cb05d0_cls
+struct bhkTriSampledHeightFieldBvTreeShape_View6 // src: XBOX_RETAIL_PDB 0x82984228 (old: FUN_00cb05d0_cls)
 {
     virtual void v00();
     virtual void v01();
@@ -838,17 +838,17 @@ struct FUN_00cb06c0_Holder
     int unk0c;
     FUN_00cb06c0_Alloc* allocator;
 };
-struct FUN_00cb06c0_Obj
+struct hkTriSampledHeightFieldBvTreeShapeCinfo_View // src: XBOX_DEBUG_PDB 0x8280c298 (old: FUN_00cb06c0_Obj)
 {
-    void* FUN_00622490();
+    void* hkTriSampledHeightFieldBvTreeShapeCinfo_Constructor();
 };
-struct FUN_00cb06c0_cls
+struct bhkTriSampledHeightFieldBvTreeShape_View4 // src: XBOX_RETAIL_PDB 0x82983be0 (old: FUN_00cb06c0_cls)
 {
     int unk00;
     int unk04;
     void* unk08;
     void* unk0c;
-    void UpdateState_00cb0030(void* value);
+    void bhkTriSampledHeightFieldBvTreeShape_CopyCinfo(void* value);
     void* bhkTriSampledHeightFieldBvTreeShape_CreateCinfo(bool* arCreated);
 };
 struct S00cb0820_Alloc
@@ -869,19 +869,19 @@ struct S00cb0820_Mem
         return *allocator;
     }
 };
-struct S00cb0820_Ref
+struct hkReferencedObject_View49 // src: XBOX_RETAIL_PDB 0x8295f080 (old: S00cb0820_Ref)
 {
     void* m_vtbl;
     unsigned short m_usAllocationSize;
     short m_iObjectReferenceCount;
     void* operator new(unsigned int size)
     {
-        S00cb0820_Ref* b = (S00cb0820_Ref*)((S00cb0820_Mem*)hkMemoryRouter_getInstance())->heap().Alloc(size);
+        hkReferencedObject_View49* b = (hkReferencedObject_View49*)((S00cb0820_Mem*)hkMemoryRouter_getInstance())->heap().Alloc(size);
         b->m_usAllocationSize = (unsigned short)size;
         return b;
     }
     void operator delete(void* p, unsigned int size);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct S00cb0820_Src
 {
@@ -908,18 +908,18 @@ struct S00cb0820_Outer
     int unk0c;
     S00cb0820_Src src;
 };
-extern char DAT_010c853c;
+extern char hkBSHeightFieldShape_vftable; // src: EXE 0x010c853c (old: DAT_010c853c)
 extern double DAT_01012070;
 extern float DAT_01016248;
-struct S00cb0820_Shape : S00cb0820_Ref
+struct hkpSampledHeightFieldShape_View6 : hkReferencedObject_View49 // src: XBOX_RETAIL_PDB 0x82a099d0 (old: S00cb0820_Shape)
 {
     int unk08;
     int unk0c;
     int unk10;
     int unk14;
-    void ProcessAndReturnValue_00d248a0(S00cb0820_Src* src, int n);
+    void hkpSampledHeightFieldShape_Constructor(S00cb0820_Src* src, int n);
 };
-struct S00cb0820_Shape70 : S00cb0820_Shape
+struct S00cb0820_Shape70 : hkpSampledHeightFieldShape_View6
 {
     int unk18;
     int unk1c;
@@ -945,15 +945,15 @@ struct S00cb0820_Shape70 : S00cb0820_Shape
     int unk6c;
     S00cb0820_Shape70(S00cb0820_Src* src)
     {
-        ProcessAndReturnValue_00d248a0(src, 2);
-        m_vtbl = &DAT_010c853c;
+        hkpSampledHeightFieldShape_Constructor(src, 2);
+        m_vtbl = &hkBSHeightFieldShape_vftable;
         double d = unk14 - DAT_01012070;
         unk60 = src->unk30;
         unk64 = (int)d;
         unk68 = src->unk34;
     }
 };
-struct S00cb0820_Obj40 : S00cb0820_Ref
+struct hkpTriSampledHeightFieldCollection_View13 : hkReferencedObject_View49 // src: XBOX_RETAIL_PDB 0x82a0b580 (old: S00cb0820_Obj40)
 {
     int unk08;
     int unk0c;
@@ -969,7 +969,7 @@ struct S00cb0820_Obj40 : S00cb0820_Ref
     int unk34;
     int unk38;
     int unk3c;
-    S00cb0820_Obj40(S00cb0820_Shape70* shape, float radius);
+    hkpTriSampledHeightFieldCollection_View13(S00cb0820_Shape70* shape, float radius);
 };
 struct S00cb0820_Tag
 {
@@ -979,7 +979,7 @@ struct S00cb0820_Tag
     S00cb0820_Tag(const S00cb0820_Tag& o) : v(o.v)
     {}
 };
-struct S00cb0820_Obj30 : S00cb0820_Ref
+struct hkpTriSampledHeightFieldBvTreeShape_View7 : hkReferencedObject_View49 // src: XBOX_RETAIL_PDB 0x82a0bc58 (old: S00cb0820_Obj30)
 {
     int unk08;
     int unk0c;
@@ -991,9 +991,9 @@ struct S00cb0820_Obj30 : S00cb0820_Ref
     int unk24;
     int unk28;
     int unk2c;
-    S00cb0820_Obj30(S00cb0820_Obj40* body, S00cb0820_Tag doAabbRejection);
+    hkpTriSampledHeightFieldBvTreeShape_View7(hkpTriSampledHeightFieldCollection_View13* body, S00cb0820_Tag doAabbRejection);
 };
-struct S00cb0820_World
+struct bhkTriSampledHeightFieldBvTreeShape_View8 // src: XBOX_RETAIL_PDB 0x82984418 (old: S00cb0820_World)
 {
     virtual void v00();
     virtual void v01();
@@ -1030,7 +1030,7 @@ struct S00cb0820_World
     virtual void v32();
     virtual void v33();
     virtual void v34();
-    virtual void v35(S00cb0820_Obj30* obj);
+    virtual void v35(hkpTriSampledHeightFieldBvTreeShape_View7* obj);
     virtual void v36();
     virtual void v37();
     virtual void v38();
@@ -1060,7 +1060,7 @@ struct __declspec(align(16)) xVec4
 float xFUN_004a3e90(float);
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 extern xFltSetting xg_11cc1d8;
 struct xFilter
@@ -1082,7 +1082,7 @@ struct __declspec(align(16)) xPhantomCinfo
 };
 struct xRef
 {
-    unsigned int FUN_0049ec60();
+    unsigned int NiGeometry_GetVertices();
 };
 struct __declspec(align(16)) xShapeCinfo
 {
@@ -1152,7 +1152,7 @@ bool xMgr::CellMopp_Create(xRef** appStripArray, unsigned int aiCount, float afO
             xPhantomCinfo CI;
             CI.PathingRequestClosePoint_SetMinDistance(0.0f);
             CI.bhkRigidBodyCinfo_SetMotionType(5);
-            CI.PathingRequestCoveredMove_SetAttackerHealth(*xg_11cc1d8.Setting_Float_00403e20());
+            CI.PathingRequestCoveredMove_SetAttackerHealth(*xg_11cc1d8.Setting_Float_2());
             xFilter FILTER(0x11, 1, 0);
             CI.bhkRigidBodyCinfo_SetCollisionFilter(FILTER.Modelloader_GetReferencedThis());
             for (unsigned int I = 0; I < aiCount; I++)
@@ -1163,7 +1163,7 @@ bool xMgr::CellMopp_Create(xRef** appStripArray, unsigned int aiCount, float afO
                     xShapeCinfo SC;
                     SC.m_20 = SC.m_24 = 0x11;
                     SC.m_10.FUN_004b4d50(xFUN_004a3e90(128.0f), xFUN_004a3e90(1.0f), xFUN_004a3e90(128.0f), 0.0f);
-                    SC.m_40 = REF->FUN_0049ec60();
+                    SC.m_40 = REF->NiGeometry_GetVertices();
                     SC.m_44 = afOffset;
                     SC.m_10.UpdateBoundsFromElements();
                     xPtr SHAPE(new xShape(&SC));

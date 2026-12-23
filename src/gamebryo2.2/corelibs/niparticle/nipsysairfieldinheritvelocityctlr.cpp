@@ -9,13 +9,13 @@ inline void* __cdecl operator new(unsigned int, void* p)
     return p;
 }
 
-extern "C" void* g_012027b0;
+extern "C" void* NiPSysAirFieldInheritVelocityCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091ea8 (old: g_012027b0)
 
 // @fnv 0x00c30630
 // src: COMMUNITY 0x00c30630
 void* __cdecl NiPSysAirFieldInheritVelocityCtlr_GetRTTI()
 {
-    return &g_012027b0;
+    return &NiPSysAirFieldInheritVelocityCtlr_ms_RTTI;
 }
 
 // pdb: class NiPSysAirFieldInheritVelocityCtlr, size 0x40, bases: NiPSysModifierFloatCtlr, 0 members
@@ -79,7 +79,7 @@ void NiPSysAirFieldInheritVelocityCtlr::SetModValue(float fValue)
     reinterpret_cast<S_00c30650_Mod*>(m_pkModifier)->Set(fValue);
 }
 
-extern "C" char DAT_010c05e4;
+extern "C" char NiPSysAirFieldInheritVelocityCtlr_vftable; // src: EXE 0x010c05e4 (old: DAT_010c05e4)
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
 // Allocates and initialises a controller, copies its members, and returns it.
@@ -92,7 +92,7 @@ NiPSysModifierFloatCtlr* NiPSysAirFieldInheritVelocityCtlr::CreateSpawnedCtlr(vo
     if (obj != 0)
     {
         ::new (obj) NiPSysModifierFloatCtlr;
-        *(void* volatile*)obj = &DAT_010c05e4;
+        *(void* volatile*)obj = &NiPSysAirFieldInheritVelocityCtlr_vftable;
     }
     else
     {
@@ -112,7 +112,7 @@ void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
 void __stdcall NiPSysAirFieldInheritVelocityCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* value = NiViewerStrings_NiGetViewerString_Title(static_cast<char*>(g_012027b0));
+    char* value = NiViewerStrings_NiGetViewerString_Title(static_cast<char*>(NiPSysAirFieldInheritVelocityCtlr_ms_RTTI));
     unsigned int index = pkStrings->m_usSize;
     unsigned int capacity = pkStrings->m_usMaxSize;
     if (index >= capacity)

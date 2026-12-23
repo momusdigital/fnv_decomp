@@ -76,7 +76,7 @@ class NiBound
     void SaveBinary(NiStream& kStream);
     char* FormatToBuffer(char* buffer);
     char* FormatToBuffer(const char* prefix);
-    char* GetViewerString_00a7fb20(const char* prefix);
+    char* NiBound_GetViewerString(const char* prefix);
 };
 
 typedef char NiBound_size_check[(sizeof(NiBound) == 16) ? 1 : -1];

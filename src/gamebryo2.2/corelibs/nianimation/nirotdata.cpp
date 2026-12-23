@@ -43,12 +43,12 @@ void NiRotData::SetKeys(TimedRotationKey* pkKeys, unsigned int uiNumKeys, NiAnim
 }
 
 void __cdecl ReleaseObjectArray(void*);
-extern int DAT_0109844c;
-struct MM00a47ba0
+extern int NiTArray_vftable_32; // src: EXE 0x0109844c (old: DAT_0109844c)
+struct MemoryManager_View63 // src: XBOX_RETAIL_PDB 0x82219368 (old: MM00a47ba0)
 {
     void __thiscall _DeallocateAlias(void*);
 };
-extern MM00a47ba0 g_memoryManager;
+extern MemoryManager_View63 g_memoryManager;
 struct Struct00a47ba0
 {
     int _0;
@@ -59,21 +59,21 @@ struct Struct00a47ba0
 void* Struct00a47ba0::FUN_00a47ba0(unsigned int auiFlags)
 {
     void* p = _4;
-    ((void**)this)[0] = (void*)&DAT_0109844c;
+    ((void**)this)[0] = (void*)&NiTArray_vftable_32;
     ReleaseObjectArray(p);
     if (auiFlags & 1)
         g_memoryManager._DeallocateAlias(this);
     return this;
 }
 
-extern int DAT_010984ec;
+extern int NiRotData_vftable; // src: EXE 0x010984ec (old: DAT_010984ec)
 void __cdecl _delete(void*, unsigned int);
 
 // @fnv 0x00a481e0
 void* __fastcall DestroyRotData(NiRotData* self, int, unsigned int auiFlags)
 {
     TimedRotationKey* pk = self->m_pkKeys;
-    *(void**)self = (void*)&DAT_010984ec;
+    *(void**)self = (void*)&NiRotData_vftable;
     if (pk)
         DAT_011f38d0[self->m_eType](pk);
     ((NiRefObject*)self)->NiRefObject::~NiRefObject();
@@ -275,24 +275,25 @@ struct NiRTTIAccess
     void* m_pIntegerData;
 };
 
-void* __cdecl _FUN_00a7d330(void* pObject);
-char* __cdecl NiGetViewerString_00a7d510(char const* pName, unsigned int uiValue);
+void* __cdecl NiGetViewerString_2(void* pObject);
+char* __cdecl NiGetViewerString_8(char const* pName, unsigned int uiValue);
 void __stdcall AppendCameraPathEntries(StrArr* pStrings);
 
 // @fnv 0x00a484c0
-void __fastcall AppendNumKeysToStringArray(NiRotData* self, int, StrArr* apViewerStrings)
+// src: XBOX_RETAIL_PDB 0x82bb2a50
+void __fastcall NiRotData_GetViewerStrings(NiRotData* self, int, StrArr* apViewerStrings)
 {
     AppendCameraPathEntries(apViewerStrings);
 
     char* pString =
-        static_cast<char*>(_FUN_00a7d330(reinterpret_cast<const NiRTTIAccess*>(&NiRotData_ms_RTTI)->m_pIntegerData));
+        static_cast<char*>(NiGetViewerString_2(reinterpret_cast<const NiRTTIAccess*>(&NiRotData_ms_RTTI)->m_pIntegerData));
 
     unsigned int uiSize = apViewerStrings->m_usSize;
     if (uiSize >= apViewerStrings->m_usMaxSize)
         apViewerStrings->SetSize(uiSize + apViewerStrings->m_usGrowBy);
     apViewerStrings->SetAt(uiSize, pString);
 
-    pString = NiGetViewerString_00a7d510("m_uiNumKeys", self->m_uiNumKeys);
+    pString = NiGetViewerString_8("m_uiNumKeys", self->m_uiNumKeys);
 
     uiSize = apViewerStrings->m_usSize;
     if (uiSize >= apViewerStrings->m_usMaxSize)

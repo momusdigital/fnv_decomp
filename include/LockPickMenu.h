@@ -89,9 +89,9 @@ public:
     LockPickMenu();
     int GetClass_0078da90();
     void SetTile(int id, Tile* tile);
-    void* FUN_0078dad0(unsigned int flags);
+    void* LockPickMenu_ScalarDeletingDestructor(unsigned int flags);
     void DoEnter_007902b0(int, Tile*);
-    void DoLeave_007902f0(int, Tile*);
+    void LockPickMenu_DoLeave(int, Tile*);
     void HandleLockPickAction(int aiID, int apTarget);
     void RotateLockpickModel(float afNewArrowX);
     void RotateLock(float afAngleOffset);
@@ -101,8 +101,8 @@ public:
     void Prepare3DElements();
     void* Create3DCamera();
     bool LockPickMenu_HasTiles();
-    void DoIdle_0078eb50();
-    void FUN_00a1d910();
+    void LockPickMenu_DoIdle();
+    void Menu_StartFadeOut();
     int FUN_0059bb30();
     PickWrapper* FUN_00726070(Tile*, const char*, int);
     using Menu::FUN_00726070;

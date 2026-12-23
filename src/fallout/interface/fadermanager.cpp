@@ -170,7 +170,7 @@ void FaderManager::AddFader(FADER_ENUM aeFader, float afFadeSpeed, bool abBeginB
     textureName.PrintfString("Data\\Textures\\Interface\\Faders\\%s", s_faders[aeFader].pTextureName);
     faderShape->SetName(NiFixedString(textureName.String()));
     NiPointer<NiTexture> spTextureImage(
-        NiSourceTexture::Create(NiFixedString(textureName.String()), DAT_011a9598, true, false));
+        NiSourceTexture::Create(NiFixedString(textureName.String()), NiSourceTexture_ms_kDefaultPrefs, true, false));
     surface.fInitialAlpha = 0.0f;
     if (abBeginBlack || afFadeSpeed == 0.0)
     {
@@ -295,26 +295,26 @@ bool FM7::FaderManager_IsFaderActive(int aiIndex)
 }
 }  // namespace fnv_007014a0
 
-extern int DAT_0119f278;
-extern int DAT_0119f27c;
-extern int DAT_0119f280;
-struct FUN_006ffe80_shell
+extern int AnimatingText_dwDefaultDisplayInterval; // src: XBOX_RETAIL_PDB 0x83023300 (old: DAT_0119f278)
+extern int AnimatingText_dwDefaultFlashOnDuration; // src: XBOX_RETAIL_PDB 0x83023304 (old: DAT_0119f27c)
+extern int AnimatingText_dwDefaultFlashOffDuration; // src: XBOX_RETAIL_PDB 0x83023308 (old: DAT_0119f280)
+struct AnimatingText_View // src: XBOX_DEBUG_PDB 0x829a6770 (old: FUN_006ffe80_shell)
 {
     int m_00, m_04, m_08, m_0c, m_10, m_14, m_18, m_1c, m_20, m_24;
     unsigned char m_28, m_29;
     void AnimatingText_SetTraits(int, int);
     void AnimatingText_Initialize();
 };
-// Calls FUN_006ffe80(0, 0), then initializes fields from DAT_0119f278/27c/280 and zeroes m_20, m_1c, m_24, m_29 while setting m_28 to 1.
+// Calls FUN_006ffe80(0, 0), then initializes fields from AnimatingText_dwDefaultDisplayInterval/27c/280 and zeroes m_20, m_1c, m_24, m_29 while setting m_28 to 1.
 // @fnv 0x006ffe10
 // src: XBOX_PDB 0x006ffe10
 // pdb: AnimatingText::Initialize | AnimatingText.obj | debug, upstream name already matches, high
-void FUN_006ffe80_shell::AnimatingText_Initialize()
+void AnimatingText_View::AnimatingText_Initialize()
 {
     AnimatingText_SetTraits(0, 0);
-    m_10 = DAT_0119f278;
-    m_14 = DAT_0119f27c;
-    m_18 = DAT_0119f280;
+    m_10 = AnimatingText_dwDefaultDisplayInterval;
+    m_14 = AnimatingText_dwDefaultFlashOnDuration;
+    m_18 = AnimatingText_dwDefaultFlashOffDuration;
     m_20 = 0;
     m_1c = 0;
     m_24 = 0;

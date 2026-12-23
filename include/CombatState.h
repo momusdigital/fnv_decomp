@@ -219,9 +219,9 @@ public:
 #endif
     void BuildCoveredMoveRequest(PathingRequest*);
     bool FindBestAdvanceLocation(Arg0Class*, Arg1Class*, Arg2Class*, int, const NiPoint3&, float, void*);
-    bool GetHasBufferedDetection_0097ee90();
+    bool CombatState_GetHasBufferedDetection();
     bool FUN_0097fd40();
-    bool FUN_00461580(unsigned int);
+    bool TESActorBaseData_GetFlagBit(unsigned int);
     CombatSlot* GetActionAtIndex(int);
     bool CombatState_FindBestCoverLocation(void*, void*, CombatSearch*, CombatSpot*, int);
     bool FindBestDodgeLocation(CombatSpot*, int, int, float, float);
@@ -229,8 +229,8 @@ public:
     bool CombatState_FindGrenadeThrowLocation(CombatSpot*, char*, int);
     bool CombatState_FindBestFleeLocation(CombatSearch*, CombatSpot*, int);
     bool TryAssignAllyTarget(CombatSpot*, int);
-    bool CombatState_CheckMovement_009a02a0(CombatPos*, int, bool);
-    bool FindCombatLocation_0099ac20(int);
+    bool CombatState_CheckMovement_2(CombatPos*, int, bool);
+    bool CombatState_FindCombatLocation(int);
     int GetInventoryItemCount(TESForm*);
     void ProcessCoverLOSResult();
     void UpdateCombatStateData(int, float*, float*, float);
@@ -241,10 +241,10 @@ public:
     void ActivatedReference(TESObjectREFR*, TESBoundObject*, int, bool);
     Actor* CombatController_GetTarget();
     DetectionViewData* CombatController_GetCombatState(Actor*, Actor*);
-    float FUN_0097ac90(int);
+    float CombatState_GetCombatWeaponDPS(int);
     void SaveToStream(BGSSaveFormBuffer*);
     bool TestLoc(LocS*, int, int);
-    WEAPStub* FUN_0097c150(int);
-    bool GetHasBuffered360LineOfSight_00998980();
-    int FUN_0041ca90();
+    WEAPStub* CombatState_GetCombatWeapon(int);
+    bool CombatState_GetHasBuffered360LineOfSight();
+    int TESPackage_GetPackType();
 };

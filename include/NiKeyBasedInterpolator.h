@@ -21,5 +21,5 @@ class NiKeyBasedInterpolator : public NiInterpolator
     virtual void vf58() = 0;
     virtual NiAnimationKey* GetChannelKeys(unsigned short usChannel) const = 0;
     virtual unsigned char GetColorKeySize(unsigned short usChannel) const = 0;
-    virtual void vf61(unsigned short usChannel) = 0;
+    virtual void NiBSplineInterpolator_GetAllocatedSize(unsigned short usChannel) = 0;
 };

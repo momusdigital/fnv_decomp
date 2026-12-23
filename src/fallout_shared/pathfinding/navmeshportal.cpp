@@ -6,15 +6,15 @@ struct DFD0SwapFlag
     bool m_bValue;
 };
 
-void __cdecl BSEndian_00401080(int* piValue, DFD0SwapFlag kFlag);
+void __cdecl BSEndian_2(int* piValue, DFD0SwapFlag kFlag);
 void __cdecl BSEndian_00407a90(short* psValue, DFD0SwapFlag kFlag);
 
-struct DFD0File
+struct TESFile_View3 // src: XBOX_DEBUG_PDB 0x824a0be0 (old: DFD0File)
 {
     bool IsEndianConversionRequired();
 };
 
-void __cdecl ResolveFormID(int* piFormID, DFD0File* pkFile);
+void __cdecl TESForm_AddCompileIndex(int* piFormID, TESFile_View3* pkFile);
 
 struct DFD0Form
 {
@@ -33,17 +33,17 @@ struct DFD0Data
     void* m_pBase;
     short m_sCount;
 
-    void LoadFormRef(void* pUnused, DFD0File* pkFile, const char* pBuffer);
+    void LoadFormRef(void* pUnused, TESFile_View3* pkFile, const char* pBuffer);
 };
 
 // Reads a form ID and a count from the buffer, byte-swaps them if the file needs endian conversion, resolves the form ID to a base pointer, and stores both.
 // @fnv 0x0069dfd0
-void DFD0Data::LoadFormRef(void* pUnused, DFD0File* pkFile, const char* pBuffer)
+void DFD0Data::LoadFormRef(void* pUnused, TESFile_View3* pkFile, const char* pBuffer)
 {
     int iFormID = *(const int*)pBuffer;
     if (pkFile->IsEndianConversionRequired())
-        BSEndian_00401080(&iFormID, DFD0SwapFlag());
-    ResolveFormID(&iFormID, pkFile);
+        BSEndian_2(&iFormID, DFD0SwapFlag());
+    TESForm_AddCompileIndex(&iFormID, pkFile);
     if (iFormID)
         m_pBase = g_DFD0TES->GetForm(iFormID)->GetBase();
     else

@@ -6,7 +6,7 @@
 #include "../../../include/RecursiveSpinLock.h"
 
 
-struct S00a67410
+struct NiGeometryData_View17 // src: XBOX_RETAIL_PDB 0x82bf82f8 (old: S00a67410)
 {
     char _pad0[0x20];
     void* m_pDefaultData;  // +0x20
@@ -23,7 +23,7 @@ struct S00a67410
 // pdb: NiGeometryData::GetVerticesIterator | NiGeometryData.obj | retail, upstream name already matches, high
 // pdb params: arIterator
 // pdb locals: pucData, pkAGD, bcompressed, uiStride, usCount, uiType, uiStream, pkPackedAGD, bResult, uiTotalSize, uiUnitSize, uiIndex
-void S00a67410::NiGeometryData_GetVerticesIterator(BSFaceGenMorphData::Buffers* arIterator)
+void NiGeometryData_View17::NiGeometryData_GetVerticesIterator(BSFaceGenMorphData::Buffers* arIterator)
 {
     if (!m_bModifierActive)
         return;
@@ -59,7 +59,7 @@ void S00a67410::NiGeometryData_GetVerticesIterator(BSFaceGenMorphData::Buffers* 
     *reinterpret_cast<unsigned char*>(&arIterator->tangents) = 0;
 }
 
-extern RecursiveSpinLock g_011c5f80;  // the pool allocator's lock (recursion count at 0x011c5f84)
+extern RecursiveSpinLock NiTAbstractPoolAllocator_ms_kSpinLock;  // the pool allocator's lock (recursion count at 0x011c5f84)
 
 template <class T> struct PoolAllocatorBase
 {
@@ -73,7 +73,7 @@ template <class T> struct PoolAllocatorBase
     static LinkedListEntry* ms_pFreeList;
 };
 
-struct FUN_00a68e30_shell
+struct NiDynamicEffect_View2 // src: XBOX_RETAIL_PDB 0x82bfa720 (old: FUN_00a68e30_shell)
 {
     char m_auiShapeKeys[0xb8];
     PoolAllocatorBase<unsigned int>::LinkedListEntry* m_pkHead;
@@ -86,7 +86,7 @@ struct FUN_00a68e30_shell
 // @fnv 0x00a68e30
 // src: XBOX_PDB 0x00a68e30
 // pdb: NiDynamicEffect::DetachAllUnaffectedNodes | NiDynamicEffect.obj | retail, upstream name already matches, high
-void FUN_00a68e30_shell::NiDynamicEffect_DetachAllUnaffectedNodes()
+void NiDynamicEffect_View2::NiDynamicEffect_DetachAllUnaffectedNodes()
 {
     while (m_uiCount)
     {
@@ -98,11 +98,11 @@ void FUN_00a68e30_shell::NiDynamicEffect_DetachAllUnaffectedNodes()
             m_pkTail = 0;
 
         node->data = 0;
-        g_011c5f80.Lock(0);
+        NiTAbstractPoolAllocator_ms_kSpinLock.Lock(0);
         node->prev = 0;
         node->next = PoolAllocatorBase<unsigned int>::ms_pFreeList;
         PoolAllocatorBase<unsigned int>::ms_pFreeList = node;
-        g_011c5f80.Unlock();
+        NiTAbstractPoolAllocator_ms_kSpinLock.Unlock();
 
         --m_uiCount;
     }
@@ -126,7 +126,7 @@ struct A72720Record
     unsigned int m_uiValueBeforeCount;
 };
 
-class A72720StreamSet
+class NiAdditionalGeometryData_View4 // src: XBOX_RETAIL_PDB 0x82c04918 (old: A72720StreamSet)
 {
   public:
     int unk00;
@@ -151,7 +151,7 @@ class A72720StreamSet
 // pdb: NiAdditionalGeometryData::GetDataStream | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: uiStreamIndex, pucData, uiType, usCount, uiTotalSize, uiUnitSize, uiStride
 // pdb locals: pkBlock, pkDataStream
-bool A72720StreamSet::NiAdditionalGeometryData_GetDataStream(unsigned int uiStreamIndex, char** pucData, void** uiType,
+bool NiAdditionalGeometryData_View4::NiAdditionalGeometryData_GetDataStream(unsigned int uiStreamIndex, char** pucData, void** uiType,
                                    unsigned short* usCount, int* uiTotalSize, int* uiUnitSize, int* uiStride)
 {
     if (uiStreamIndex >= m_uiRecordCount)

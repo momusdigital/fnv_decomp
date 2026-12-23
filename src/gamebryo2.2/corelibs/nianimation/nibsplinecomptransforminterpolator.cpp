@@ -121,13 +121,14 @@ bool NiBSplineCompTransformInterpolator::Update(float fTime, NiObjectNET* pkInte
     return true;
 }
 
-void __fastcall FUN_00a57f80(void* pThis);
+void __fastcall NiBSplineInterpolator_Destructor(void* pThis);
 
 // Calls the spline base destructor, then frees pThis when flags has bit 0 set.
 // @fnv 0x00a50e50
-void* __fastcall FUN_00a50e50(void* pThis, int, unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82bbd4c8 (confidence: medium)
+void* __fastcall NiBSplineCompTransformInterpolator_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
-    FUN_00a57f80(pThis);
+    NiBSplineInterpolator_Destructor(pThis);
     if (flags & 1)
     {
         NiMemObject::operator delete(pThis, 0x60);
@@ -168,7 +169,7 @@ bool __fastcall IsEqualCompTransform(NiBSplineCompTransformInterpolator* self, i
 }
 
 extern int NiBSplineCompTransformInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4004 (old: g_011f4004)
-char* _FUN_00a7d330(const char*);
+char* NiGetViewerString_2(const char*);
 struct Holder
 {
     void LoadBSplineTransform(StrArr*);
@@ -180,7 +181,7 @@ struct Holder
 void Holder::AppendString(StrArr* pkStrings)
 {
     LoadBSplineTransform(pkStrings);
-    char* s = _FUN_00a7d330((const char*)NiBSplineCompTransformInterpolator_ms_RTTI);
+    char* s = NiGetViewerString_2((const char*)NiBSplineCompTransformInterpolator_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiCapacity = pkStrings->m_usMaxSize;
     if (uiSize >= uiCapacity)
@@ -210,7 +211,7 @@ extern int DAT_011f3708;
 extern int DAT_011f370c;
 extern int DAT_011f3710;
 extern float DAT_01096b8c;
-extern int DAT_0109957c;
+extern int NiBSplineTransformInterpolator_vftable; // src: EXE 0x0109957c (old: DAT_0109957c)
 
 // The shared classes do not declare the parameterized constructors. Keep the
 // original thiscall entry point here, operating on their checked layouts.
@@ -223,7 +224,7 @@ NiBSplineTransformInterpolator* SplineTransformOperations::NiBSplineTransformInt
 {
     NiBSplineTransformInterpolator* self = reinterpret_cast<NiBSplineTransformInterpolator*>(this);
     reinterpret_cast<SplineBaseOperations*>(self)->NiBSplineInterpolator_ctor(pkData, pkBasisData);
-    *reinterpret_cast<int*>(self) = (int)&DAT_0109957c;
+    *reinterpret_cast<int*>(self) = (int)&NiBSplineTransformInterpolator_vftable;
     reinterpret_cast<int&>(self->m_kTransformValue.m_kTranslate) = DAT_011a8400;
     reinterpret_cast<int&>(self->m_kTransformValue.y) = DAT_011a8404;
     reinterpret_cast<int&>(self->m_kTransformValue.z) = DAT_011a8408;
@@ -239,7 +240,7 @@ NiBSplineTransformInterpolator* SplineTransformOperations::NiBSplineTransformInt
 }
 
 static const float NI_INFINITY = 3.402823466e+38f;
-extern int DAT_0109991c;
+extern int NiBSplineCompTransformInterpolator_vftable; // src: EXE 0x0109991c (old: DAT_0109991c)
 
 __forceinline NiBSplineCompTransformInterpolator* NewCompTransform()
 {
@@ -249,7 +250,7 @@ __forceinline NiBSplineCompTransformInterpolator* NewCompTransform()
     {
         reinterpret_cast<SplineTransformOperations*>(result)->NiBSplineTransformInterpolator_ctor(0, 0xffff, 0xffff, 0xffff, 0);
         // Keep vtable installation before the range stores, as in the original constructor.
-        *reinterpret_cast<int*>(result) = (int)&DAT_0109991c;
+        *reinterpret_cast<int*>(result) = (int)&NiBSplineCompTransformInterpolator_vftable;
         volatile float* ranges = result->m_afCompScalars;
         ranges[0] = NI_INFINITY;
         ranges[1] = NI_INFINITY;

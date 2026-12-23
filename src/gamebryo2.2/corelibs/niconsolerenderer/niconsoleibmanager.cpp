@@ -30,13 +30,13 @@ COMBaseInterface* IndexBufferManager::PackBuffer(const unsigned short* pusIndice
         COMBaseInterface* pkNewIB = 0;
         if (m_pDirect3DDevice->CreateIndexBuffer(uiMaxBufferSize, uiUsage, 101, ulPool, &pkNewIB, 0) < 0)
         {
-            NiD3DDefaultShader::SetShaderName("NiDX9IndexBufferManager::CreateIndexBuffer FAILED");
+            NiD3DDefaultShader_View::SetShaderName("NiDX9IndexBufferManager::CreateIndexBuffer FAILED");
             pkNewIB = 0;
         }
         pkIB = pkNewIB;
         if (!pkIB)
         {
-            NiD3DDefaultShader::SetShaderName("NiDX9IndexBufferManager::PackBuffer> Failed to create index buffer\n");
+            NiD3DDefaultShader_View::SetShaderName("NiDX9IndexBufferManager::PackBuffer> Failed to create index buffer\n");
             return 0;
         }
         uiBufferSize = uiMaxBufferSize;
@@ -51,7 +51,7 @@ COMBaseInterface* IndexBufferManager::PackBuffer(const unsigned short* pusIndice
         }
         else
         {
-            NiD3DDefaultShader::SetShaderName("NiDX9IndexBufferManager::PackBuffer> Failed to lock index buffer\n");
+            NiD3DDefaultShader_View::SetShaderName("NiDX9IndexBufferManager::PackBuffer> Failed to lock index buffer\n");
             pkIB->Unlock();
             pkIB->Release();
         }

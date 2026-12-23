@@ -223,12 +223,13 @@ void HungerStageData::Reinitialize()
 }
 
 void __cdecl _Deallocate(void*);
-// Calls FUN_00401ac0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BGSHungerStage_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00401a90
+// src: XBOX_RETAIL_PDB 0x82263e58
 // pdb: BGSHungerStage::`scalar deleting destructor' | BGSHunger.obj | retail, vtable slot, high
-void* BGSHungerStage::FUN_00401a90(unsigned int flags)
+void* BGSHungerStage::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00401ac0();
+    BGSHungerStage_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -249,7 +250,7 @@ void __thiscall BGSHungerStage::CopyFromForm(TESForm* apCopy)
     memcpy(FUN_00500940(), copy->FUN_00500940(), 8);
 }
 
-bool _FUN_00401500();
+bool TESForm_QEndianSwapOnSave_2();
 
 // @fnv 0x00591e10
 // pdb: BGSRadiationStage::Save | BGSRadiation.obj | retail, vtable slot, high
@@ -263,14 +264,14 @@ void BGSDehydrationStage::InitDehydrationStage()
     FUN_0050f9a0(FUN_00441110() ? reinterpret_cast<SpellItem*>(reinterpret_cast<TESForm*>(FUN_00441110())->GetFormID())
                                 : 0);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
     {
         data.TwoValues_Endian();
     }
 
     TESForm::TESForm___SaveData(&data, 8);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
     {
         data.TwoValues_Endian();
     }

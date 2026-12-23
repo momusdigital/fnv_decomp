@@ -31,30 +31,31 @@ template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
      }
     
 }
-struct S_00e3eaa0_Elem
+struct hkxAttributeGroup_View6 // src: XBOX_RETAIL_PDB 0x82b03368 (old: S_00e3eaa0_Elem)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    ~S_00e3eaa0_Elem() throw();
+    ~hkxAttributeGroup_View6() throw();
 };
-struct S_00e3eaa0_Base
+struct hkBaseObject_View16 // src: EXE 0x0102e388 (old: S_00e3eaa0_Base)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    virtual ~S_00e3eaa0_Base() throw()
+    virtual ~hkBaseObject_View16() throw()
     {}
 };
-struct FUN_00e3eaa0 : S_00e3eaa0_Base
+struct hkxAttributeHolder_View6 : hkBaseObject_View16 // src: EXE 0x010e310c (old: FUN_00e3eaa0)
 {
-    hkArray<S_00e3eaa0_Elem> m_ppData;
-    virtual ~FUN_00e3eaa0() throw();
+    hkArray<hkxAttributeGroup_View6> m_ppData;
+    virtual ~hkxAttributeHolder_View6() throw();
 };
 // Destructor for the container; the array member is destroyed automatically after this body runs.
 // @fnv 0x00e3eaa0
+// src: XBOX_RETAIL_PDB 0x82b53718
 // pdb: hkxAttributeHolder::~hkxAttributeHolder | hkxAttributeHolder.obj | retail, call graph (shared callers), high
-FUN_00e3eaa0::~FUN_00e3eaa0() throw()
+hkxAttributeHolder_View6::~hkxAttributeHolder_View6() throw()
 {}
 
 inline void* __cdecl operator new(unsigned int, void* where) throw()
@@ -72,10 +73,10 @@ inline S_00e3e950_Heap& heap(hkMemoryRouter& holder)
 }
 int __cdecl hkArrayUtil__reserve(S_00e3e950_Heap& mem, void* array, int numElem, int sizeElem);
 
-struct S_00e3e950_Str
+struct hkStringPtr_View17 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: S_00e3e950_Str)
 {
     int m_ptr;
-    S_00e3e950_Str();
+    hkStringPtr_View17();
 };
 
 struct S_00e3e950_Arr8
@@ -85,20 +86,20 @@ struct S_00e3e950_Arr8
     int m_iCapacityState;
 };
 
-struct S_00e3e950_Elem
+struct hkxAttributeGroup_View5 // src: XBOX_RETAIL_PDB 0x82b03368 (old: S_00e3e950_Elem)
 {
-    S_00e3e950_Str m_name;
+    hkStringPtr_View17 m_name;
     S_00e3e950_Arr8 m_aiIndexedValues;
 
-    S_00e3e950_Elem(const S_00e3e950_Elem& o)
+    hkxAttributeGroup_View5(const hkxAttributeGroup_View5& o)
     {
         m_aiIndexedValues.m_data = 0;
         m_aiIndexedValues.m_iElementCount = 0;
         m_aiIndexedValues.m_iCapacityState = 0x80000000;
         *this = o;
     }
-    ~S_00e3e950_Elem();
-    S_00e3e950_Elem& operator=(const S_00e3e950_Elem& o);
+    ~hkxAttributeGroup_View5();
+    hkxAttributeGroup_View5& operator=(const hkxAttributeGroup_View5& o);
 };
 
 struct S_00e3e950_ArrayUtil
@@ -181,19 +182,20 @@ struct S_00e3e950_RefObj
     virtual void vfn0();
 };
 
-struct FUN_00e3e950 : S_00e3e950_RefObj
+struct hkxAttributeHolder_View5 : S_00e3e950_RefObj // src: EXE 0x010e310c (old: FUN_00e3e950)
 {
-    S_00e3e950_ArrayLocalForm<S_00e3e950_Elem> m_aiIndexedValues;
+    S_00e3e950_ArrayLocalForm<hkxAttributeGroup_View5> m_aiIndexedValues;
 
-    FUN_00e3e950(const FUN_00e3e950& o);
+    hkxAttributeHolder_View5(const hkxAttributeHolder_View5& o);
     virtual void vfn0();
 };
 
 // Copy constructor: copies the element array from o into this object's array.
 // @fnv 0x00e3e950
+// src: XBOX_RETAIL_PDB 0x82b535c0
 // pdb: hkxAttributeHolder::hkxAttributeHolder | hkxAttributeHolder.obj | retail, object-file run extension, low
 // pdb params: other
-FUN_00e3e950::FUN_00e3e950(const FUN_00e3e950& o)
+hkxAttributeHolder_View5::hkxAttributeHolder_View5(const hkxAttributeHolder_View5& o)
 {
     m_aiIndexedValues = o.m_aiIndexedValues;
 }
@@ -203,7 +205,7 @@ namespace fnv_00dfe360 {
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00dfe360_cls
+struct hkaInterleavedUncompressedAnimation_View // src: XBOX_RETAIL_PDB 0x82b04060 (old: FUN_00dfe360_cls)
 {
     int unk00;
     int unk04;
@@ -222,14 +224,14 @@ struct FUN_00dfe360_cls
     int m_iCount1;
     unsigned int m_uCapBits1;
 
-    void UpdateFields_00dfe360();
-    void FUN_00dfb720();
+    void hkaInterleavedUncompressedAnimation_Destructor();
+    void hkaAnimation_Destructor();
 };
 
 // @fnv 0x00dfe360
-// src: GUESS 0x00dfe360 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b04060
 // pdb: hkaInterleavedUncompressedAnimation::~hkaInterleavedUncompressedAnimation | hkaInterleavedUncompressedAnimationClass.obj | retail, object-file run extension, low
-void FUN_00dfe360_cls::UpdateFields_00dfe360()
+void hkaInterleavedUncompressedAnimation_View::hkaInterleavedUncompressedAnimation_Destructor()
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -252,6 +254,6 @@ void FUN_00dfe360_cls::UpdateFields_00dfe360()
     }
     m_pData2 = 0;
     m_uCapBits2 = 0x80000000u;
-    FUN_00dfb720();
+    hkaAnimation_Destructor();
 }
 }  // namespace fnv_00dfe360

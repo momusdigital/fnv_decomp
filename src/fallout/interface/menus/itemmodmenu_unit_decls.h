@@ -31,8 +31,8 @@ class BGSPerkEntry;
 
 extern "C"
 {
-    extern void* DAT_01073b7c;
-    extern void* DAT_01075c5c;
+    extern void* ItemModMenu_vftable; // src: EXE 0x01073b7c (old: DAT_01073b7c)
+    extern void* RepairMenu_vftable; // src: EXE 0x01075c5c (old: DAT_01075c5c)
 
     extern const char DAT_0106ed18[];
     extern const char DAT_0106ed20[];
@@ -46,17 +46,17 @@ extern "C"
     extern double DAT_010704e8;
     extern double DAT_010704f0;
 
-    extern int DAT_011d9f3c;
-    extern unsigned char DAT_011d9f40;
-    extern int DAT_011d9f44;
+    extern int ItemModMenu_iUT_Title; // src: XBOX_RETAIL_PDB 0x83072b28 (old: DAT_011d9f3c)
+    extern unsigned char ItemModMenu_bIsEquipped; // src: XBOX_RETAIL_PDB 0x83072b2c (old: DAT_011d9f40)
+    extern int ItemModMenu_iUT_Value; // src: XBOX_RETAIL_PDB 0x83072b30 (old: DAT_011d9f44)
     extern int DAT_011d9f48;
     extern int DAT_011d9f4c;
 
-    extern int DAT_011da748;
-    extern int DAT_011da74c;
+    extern int RepairMenu_iUT_IsRepairItem; // src: XBOX_RETAIL_PDB 0x830731d4 (old: DAT_011da748)
+    extern int RepairMenu_iUT_Title; // src: XBOX_RETAIL_PDB 0x830731d8 (old: DAT_011da74c)
     extern int DAT_011da750;
-    extern int DAT_011da754;
-    extern Menu* DAT_011d9f54;
+    extern int RepairMenu_iUT_Value; // src: XBOX_RETAIL_PDB 0x830731e0 (old: DAT_011da754)
+    extern Menu* ItemModMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072b40 (old: DAT_011d9f54)
 }
 
 InterfaceManager* __cdecl InterfaceManager_GetSingleton();

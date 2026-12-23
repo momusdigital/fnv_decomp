@@ -24,22 +24,23 @@ struct DFC1E0MemoryRouter
 
 extern "C" DFC1E0MemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00dfc1e0
+struct hkpVehicleData_View // src: XBOX_RETAIL_PDB 0x82b01910 (old: FUN_00dfc1e0)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00dfc1e0();
-    virtual ~FUN_00dfc1e0();
+    hkpVehicleData_View();
+    virtual ~hkpVehicleData_View();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00dfc1e0* b = static_cast<FUN_00dfc1e0*>(p);
+        hkpVehicleData_View* b = static_cast<hkpVehicleData_View*>(p);
         hkMemoryRouter_getInstance().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // @fnv 0x00dfc1e0
+// src: XBOX_RETAIL_PDB 0x82b019e8
 // pdb: hkpVehicleData::`scalar deleting destructor' | hkpVehicleDataClass.obj | retail, vtable slot, high
-FUN_00dfc1e0::FUN_00dfc1e0()
+hkpVehicleData_View::hkpVehicleData_View()
 {}

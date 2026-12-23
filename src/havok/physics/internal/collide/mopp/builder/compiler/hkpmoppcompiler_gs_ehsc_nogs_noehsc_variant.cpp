@@ -66,9 +66,9 @@ public:
     PacketCallLocal_00dd4cb0* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(PacketCallLocal_00dd4cb0* vector);
     void __thiscall SetQuaternionComponentsFromVector(const PacketCallLocal_00dd4cb0* vector);
-    PacketCallLocal_00dd4cb0& ComputeValue_00e531a0(int parameter);
-    PacketCallLocal_00dd4cb0 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    PacketCallLocal_00dd4cb0& hkaNURBS_Point_OperatorAddAssign(int parameter);
+    PacketCallLocal_00dd4cb0 hkaNURBS_Point_OperatorAdd(int parameter);
+    void hkQuaternion_normalize_2();
 
     void operator=(const PacketCallLocal_00dd4cb0& vector);
     float& operator()(int index);
@@ -138,7 +138,7 @@ struct SubSecond
 
     void hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams(InitArg* apArg);
 };
-struct FUN_00dd4bf0
+struct hkpMoppCompiler_View // src: XBOX_RETAIL_PDB 0x82ad5de0 (old: FUN_00dd4bf0)
 {
     int m_i00;
     int m_i04;
@@ -152,7 +152,7 @@ struct FUN_00dd4bf0
     int m_iMode;
     char m_bFlag;
 
-    FUN_00dd4bf0(InitArg* apArg);
+    hkpMoppCompiler_View(InitArg* apArg);
 };
 struct SourceData
 {
@@ -263,7 +263,7 @@ template <class T> struct MergeArray
         capacity = 0x80000000;
     }
 };
-extern char DAT_0102e368;
+extern char hkpMoppCode_vftable; // src: EXE 0x0102e368 (old: DAT_0102e368)
 inline void* hkpMoppCode::operator new(std::size_t n)
 {
     hkReferencedObject* b = (hkReferencedObject*)(&hkMemoryRouter::getInstance())->heap().blockAlloc(n);
@@ -305,7 +305,7 @@ struct CostSettings
 {
     float primitive, plane, axis, split, balance, minimum, maximum, scale;
 };
-extern char DAT_0102e388;
+extern char hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 // pdb: class hkpMoppCostFunction, size 0x20, bases: hkReferencedObject, 1 members
 struct hkpMoppCostFunction
 {
@@ -316,7 +316,7 @@ struct hkpMoppCostFunction
     hkpMoppCostFunction(CostSettings*) throw();
     ~hkpMoppCostFunction() throw()
     {
-        vfptr = &DAT_0102e388;
+        vfptr = &hkBaseObject_vftable;
     }
 };
 struct AssemblerSettings
@@ -387,15 +387,15 @@ struct hkpMoppDefaultSplitter
     hkpMoppDefaultAssembler* m_assembler; // src: XBOX_RETAIL_PDB +0x24 (old: assembler)
     PrimitiveSource* m_mediator; // src: XBOX_RETAIL_PDB +0x28 (old: source)
     int m_rootNode, m_numPlaneDirections, m_planeDirections, m_optimalDepth; // src: XBOX_RETAIL_PDB m_optimalDepth +0x38 (old: treeDepth); m_rootNode +0x2c (old: unk2C); m_numPlaneDirections +0x30 (old: unk30); m_planeDirections +0x34 (old: unk34)
-    void FUN_00e09ba0() throw();
-    void Hkpmoppdefaultsplitter_UpdateState_00e09bd0() throw();
+    void hkpMoppDefaultSplitter_Constructor() throw();
+    void hkpMoppDefaultSplitter_Destructor() throw();
     hkpMoppDefaultSplitter() throw()
     {
-        FUN_00e09ba0();
+        hkpMoppDefaultSplitter_Constructor();
     }
     ~hkpMoppDefaultSplitter() throw()
     {
-        Hkpmoppdefaultsplitter_UpdateState_00e09bd0();
+        hkpMoppDefaultSplitter_Destructor();
     }
     int hkpMoppDefaultSplitter_buildTree(PrimitiveSource*, hkpMoppCostFunction*, hkpMoppDefaultAssembler*, int*, ScratchLayout*) throw();
 };
@@ -427,11 +427,11 @@ struct MoppBuilder
     CostSettings cost;
     AssemblerSettings assembler;
     int FUN_00dd4b80(PrimitiveSource*) throw();
-    hkpMoppCode* AllocateStorage_00dd4cb0(PrimitiveSource*, void*, int) throw();
+    hkpMoppCode* hkpMoppCompiler_compile(PrimitiveSource*, void*, int) throw();
 };
 // @fnv 0x00dd4cb0
-// src: GUESS 0x00dd4cb0 (confidence: low)
-hkpMoppCode* MoppBuilder::AllocateStorage_00dd4cb0(PrimitiveSource* source, void* buffer, int bufferSize)
+// src: XBOX_RETAIL_PDB 0x82ad5ec0
+hkpMoppCode* MoppBuilder::hkpMoppCompiler_compile(PrimitiveSource* source, void* buffer, int bufferSize)
 {
     int primitiveCount = source->count() + extraPrimitives;
     hkpMoppCodeGenerator generator(primitiveCount * 12);

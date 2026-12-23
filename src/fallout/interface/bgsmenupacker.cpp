@@ -14,12 +14,12 @@ struct FNVAccessor
 struct FNVNested;
 struct FNVNestedProxy
 {
-    int GetName_00700300();
+    int Tile_GetName();
 };
 struct FNVNested
 {
     FNVNestedProxy* FUN_0045cd60();
-    int GetName_00700300();
+    int Tile_GetName();
     FNVAccessor* GetModel_0056c7f0();
 };
 struct FNVEntry
@@ -54,7 +54,7 @@ void FNVCollection::BGSMenuPacker_DumpInfo()
     for (int index = 0; index < GetShortAtOffsetA(); ++index)
     {
         FNVEntry* entry = *FUN_00877a30(index);
-        Interface_PrintLine(UNK_0106e87c, entry->member18->GetName_00700300(), entry->member18->FUN_0045cd60()->GetName_00700300());
+        Interface_PrintLine(UNK_0106e87c, entry->member18->Tile_GetName(), entry->member18->FUN_0045cd60()->Tile_GetName());
         Interface_PrintLine(UNK_0106e84c, entry->value00, entry->value04, entry->value10, entry->value14);
         Interface_PrintLine(UNK_0106e820, entry->value08, entry->value0c, entry->member18->GetModel_0056c7f0()->GetTranslate_0043c490()->x,
                      entry->member18->GetModel_0056c7f0()->GetTranslate_0043c490()->z);

@@ -24,7 +24,7 @@ typedef unsigned short hkUint16;
 
 extern hkReal DAT_0104da48;
 extern hkReal DAT_0104da4c;
-extern const void* DAT_0108f288[];
+extern const void* hkpFixedBufferCdPointCollector_vftable[]; // src: EXE 0x0108f288 (old: DAT_0108f288)
 
 inline void* operator new(size_t, void* p) throw()
 {
@@ -62,7 +62,7 @@ inline hkpCdPointCollector::~hkpCdPointCollector()
 
 inline hkpFixedBufferCdPointCollector::hkpFixedBufferCdPointCollector(RootContactPoint* buffer, int capacity)
 {
-    *reinterpret_cast<const void***>(this) = DAT_0108f288;
+    *reinterpret_cast<const void***>(this) = hkpFixedBufferCdPointCollector_vftable;
     m_earlyOutDistance = DAT_0104da48;
     m_pointsArrayBase = buffer;
     m_nextFreePoint = buffer;
@@ -199,10 +199,10 @@ inline hkxNode::hkxNode(FinishingFlag flag) throw()
 {}
 
 // @fnv 0x00dfd800
-// src: GUESS 0x00dfd800 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b03318
 // pdb: getVtablehkxNode | hkxNodeClass.obj | retail, object-file run extension, low
 // pdb locals: u
-void* __cdecl Object_ProcessAndReturnValue_00dfd800()
+void* __cdecl getVtablehkxNode()
 {
     __declspec(align(16)) unsigned char storage[sizeof(hkxNode)];
     ::new (storage) hkxNode(FinishingFlag(0));

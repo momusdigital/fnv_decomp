@@ -7,7 +7,7 @@
 class GlobalObject2_0040c150 : public SettingT_GameSettingCollection_
 {
 };
-extern GlobalObject2_0040c150 g_011c8f00;
+extern GlobalObject2_0040c150 TESLevItem_iLevItemLevelDifferenceMax; // src: XBOX_RETAIL_PDB 0x83001cd0 (old: g_011c8f00)
 #include "layout_support.h"
 #include "../../include/TESBoundObject.h"
 #include "../../include/TESLeveledList.h"

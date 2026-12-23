@@ -297,9 +297,9 @@ struct Result
     __m128 v;
 };
 // @fnv 0x00da8350
-// src: GUESS 0x00da8350 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aa1578 (confidence: medium)
 static Result
-    HkpgskGsNogs_ComputeValues_00da8350(const __m128* pkPoint, const __m128* pkOrigin, const __m128* pkNormal, __m128* pkNormalOut)
+    hkGskRecalcContact_pointEdge(const __m128* pkPoint, const __m128* pkOrigin, const __m128* pkNormal, __m128* pkNormalOut)
 {
 
     __m128 kDelta = _mm_sub_ps(*pkPoint, *pkOrigin);
@@ -321,5 +321,5 @@ __m128* volatile gOut;
 __m128* volatile gD;
 void Caller()
 {
-    *gD = HkpgskGsNogs_ComputeValues_00da8350(gP, gO, gN, gOut).v;
+    *gD = hkGskRecalcContact_pointEdge(gP, gO, gN, gOut).v;
 }

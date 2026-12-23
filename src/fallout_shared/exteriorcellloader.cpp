@@ -10,8 +10,8 @@
 
 
 // @fnv 0x00527ce0
-// src: XBOX_PDB 0x00527ce0
-void __thiscall ExteriorCellLoaderTask::Finish_00527ce0()
+// src: XBOX_DEBUG_PDB 0x8268fc10 (was XBOX_PDB)
+void __thiscall ExteriorCellLoaderTask::ExteriorCellLoaderTask_Finish()
 {
     ((IOManager*)this)->SubmitTask();
 }
@@ -38,7 +38,8 @@ bool ExteriorCellLoaderTask::GetDescription(char* apDescription, unsigned int ai
 
 // TES.h exposes the flag but does not declare this accessor.
 // @fnv 0x00528790
-char __fastcall GetTESRegionState(TES* tes)
+// src: XBOX_DEBUG_PDB 0x826908e0
+char __fastcall TES_GetShowLandBorders(TES* tes)
 {
     return (char)tes->bShowLANDborders;
 }
@@ -97,7 +98,7 @@ ExteriorCellLoaderTask::~ExteriorCellLoaderTask()
 
 extern int g_TES;
 
-struct FUN_005287b0_shell
+struct ExteriorCellLoader_View8 // src: XBOX_RETAIL_PDB 0x8234b910 (old: FUN_005287b0_shell)
 {
     void ExteriorCellLoader_AttachLoadedCell(TESObjectCELL* apCell);
 };
@@ -107,11 +108,11 @@ struct FUN_005287b0_shell
 // src: XBOX_PDB 0x005287b0
 // pdb: ExteriorCellLoader::AttachLoadedCell | ExteriorCellLoader.obj | retail, upstream name already matches, high
 // pdb params: apCell
-void FUN_005287b0_shell::ExteriorCellLoader_AttachLoadedCell(TESObjectCELL* apCell)
+void ExteriorCellLoader_View8::ExteriorCellLoader_AttachLoadedCell(TESObjectCELL* apCell)
 {
     if (apCell)
     {
-        if (apCell->Get3D_00545cb0())
+        if (apCell->TESObjectCELL_Get3D())
         {
             ((TES*)g_TES)->AddToBuffer(apCell);
         }
@@ -133,15 +134,16 @@ void ExteriorCellLoaderTask::Cancel(BS_TASK_STATE, void*)
     (*(TESWorldSpace**)((char*)this + 0x18))->GetCellAtGridCoord(((IntPoint2D*)*(void**)((char*)this + 0x1c))->iX, ((IntPoint2D*)*(void**)((char*)this + 0x1c))->iY);
 }
 
-struct FUN_00528840_shell : public FUN_00528800_shell
+struct LockFreeMap_LockFreeMapIterator_View9 : public FUN_00528800_shell // src: XBOX_RETAIL_PDB 0x8234b960 (old: FUN_00528840_shell)
 {
-    void* FUN_00528840(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls FUN_00528800, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00528840
+// src: XBOX_RETAIL_PDB 0x8234b960
 // pdb: LockFreeMap<unsigned int,NiPointer<ExteriorCellLoaderTask> >::LockFreeMapIterator::`scalar deleting destructor' | ExteriorCellLoader.obj | retail, vtable slot, high
-void* FUN_00528840_shell::FUN_00528840(unsigned int flags)
+void* LockFreeMap_LockFreeMapIterator_View9::ScalarDeletingDestructor(unsigned int flags)
 {
     UpdateFields_00528800();
     if (flags & 1)
@@ -176,7 +178,7 @@ void ExteriorCellLoaderTask::Finish()
         {
             if (*(unsigned char*)(*(char**)((char*)this + 0x1c) + 0x10) != 0)
             {
-                (*(FUN_005287b0_shell**)((char*)this + 0x18))->ExteriorCellLoader_AttachLoadedCell((TESObjectCELL*)*(int*)(*(char**)((char*)this + 0x1c) + 0xc));
+                (*(ExteriorCellLoader_View8**)((char*)this + 0x18))->ExteriorCellLoader_AttachLoadedCell((TESObjectCELL*)*(int*)(*(char**)((char*)this + 0x1c) + 0xc));
             }
         }
     }
@@ -206,20 +208,20 @@ struct CellEffects : TESObjectCELL
     bool __thiscall TESClimate_GetVolatilityIndex();
     float __thiscall TESObjectCELL_GetWaterHeight();
     void __thiscall SetFlag2(bool value);
-    bool __thiscall FUN_004518e0();
+    bool __thiscall TESObjectCELL_HasWater();
     void __thiscall SetByteAt54(bool value);
 };
 struct GameWorld : TES
 {
-    CellEffects* __thiscall FUN_00461330(int mode, int x, int y, WorldSpaceAccess* worldSpace);
+    CellEffects* __thiscall TESDataHandler_NewCell(int mode, int x, int y, WorldSpaceAccess* worldSpace);
 };
-extern GameWorld* DAT_011c3f2c;
-extern TES* DAT_011dea10;
+extern GameWorld* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
+extern TES* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
 struct GlobalSettings
 {
-    unsigned char* __thiscall FUN_00408d60();
+    unsigned char* __thiscall Setting_Bool();
 };
-extern GlobalSettings DAT_011c7adc;
+extern GlobalSettings TESWaterSystem_bUseWater_View; // src: XBOX_RETAIL_PDB 0x82fffe10 (old: DAT_011c7adc)
 void __cdecl BGSAutoWater_GeneratePlaceableWaterForCell(CellEffects* apCell);
 struct CellLoadData : IntPoint2D
 {
@@ -243,13 +245,13 @@ void CellLoader::ExteriorCellLoader_LoadCellData(CellLoadData* apCellData)
         if (apCellData->cell == 0)
             apCellData->cell = apCellData->worldSpace->TESWorldSpace_LoadCell(apCellData->iX, apCellData->iY);
         if (apCellData->cell == 0)
-            apCellData->cell = DAT_011c3f2c->FUN_00461330(0, apCellData->iX, apCellData->iY, apCellData->worldSpace);
+            apCellData->cell = pDataHandler->TESDataHandler_NewCell(0, apCellData->iX, apCellData->iY, apCellData->worldSpace);
         apCellData->cell->GetOrCreateWidget();
         LandscapeEffects* pLandscape = apCellData->cell->TESObjectCELL_GetLand();
         if (pLandscape != 0)
         {
             pLandscape->TESObjectLAND_LoadVertices(true);
-            pLandscape->TESObjectLAND_DrawLandBorder(GetTESRegionState(DAT_011dea10));
+            pLandscape->TESObjectLAND_DrawLandBorder(TES_GetShowLandBorders(g_tes));
         }
         if (!apCellData->cell->TESClimate_GetVolatilityIndex())
         {
@@ -257,7 +259,7 @@ void CellLoader::ExteriorCellLoader_LoadCellData(CellLoadData* apCellData)
             float position[2];
             apCellData->cell->TESObjectCELL_GetLand((NiPoint2*)position)->TESObjectLAND_GetMinMaxLandHeight();
             apCellData->cell->SetFlag2(position[0] < apCellData->cell->TESObjectCELL_GetWaterHeight());
-            if (*DAT_011c7adc.FUN_00408d60() && apCellData->cell->FUN_004518e0() && !apCellData->cell->TESClimate_GetVolatilityIndex())
+            if (*TESWaterSystem_bUseWater_View.Setting_Bool() && apCellData->cell->TESObjectCELL_HasWater() && !apCellData->cell->TESClimate_GetVolatilityIndex())
             {
                 BGSAutoWater_GeneratePlaceableWaterForCell(apCellData->cell);
             }
@@ -281,7 +283,7 @@ struct QueuedTask
     void Model_IncManualRefCount();
     void BSTask_int64_DecRefCount();
 };
-struct FUN_00528870_shell
+struct BSTaskManager_View2 // src: XBOX_DEBUG_PDB 0x82690a08 (old: FUN_00528870_shell)
 {
     void BSTaskManager_int64_RemoveTask(QueuedTask* pTask);
     bool BSTaskManager_int64_TryCancelTask(QueuedTask* apTask, void* apTaskOwner);
@@ -292,7 +294,7 @@ struct FUN_00528870_shell
 // pdb: BSTaskManager<__int64>::TryCancelTask | ExteriorCellLoader.obj | debug, call graph (shared callers), high
 // pdb params: apTask, apTaskOwner
 // pdb locals: estate
-bool FUN_00528870_shell::BSTaskManager_int64_TryCancelTask(QueuedTask* apTask, void* apTaskOwner)
+bool BSTaskManager_View2::BSTaskManager_int64_TryCancelTask(QueuedTask* apTask, void* apTaskOwner)
 {
     while (true)
     {

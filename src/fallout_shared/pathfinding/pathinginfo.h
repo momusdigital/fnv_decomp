@@ -9,6 +9,6 @@ NiRefObject::NiRefObject()
 {
 
     m_uiRefCount = 0;
-    InitScriptRunLock((void*)&DAT_011f4400);
+    InitScriptRunLock((void*)&NiRefObject_ms_uiObjects);
 }
 #endif

@@ -94,7 +94,7 @@ class BSTreeModel : public NiRefObject
     bool BSTreeModel_InitFromBase(TreeModelInput*, int);
     bool CombatProcedure_GetFinished();
     unsigned short __thiscall GetNumBranchLODLevels();
-    unsigned short FUN_006699d0();
+    unsigned short BSTreeModel_GetNumLeafLODLevels();
     unsigned short GetUnsignedShort();
     bool CloneFromModel(BSTreeModel*);
     void SetByteAtOffset44(unsigned char);

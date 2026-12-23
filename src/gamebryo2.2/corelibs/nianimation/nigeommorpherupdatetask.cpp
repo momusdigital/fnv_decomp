@@ -120,7 +120,7 @@ void NiGeomMorpherUpdateTask::vf35()
 }
 
 extern int(__stdcall* DAT_00fdf1c4)(void*);
-extern int DAT_01069674;
+extern int NiTask_vftable; // src: EXE 0x01069674 (old: DAT_01069674)
 
 // These helpers use the shared task layout. The unused EDX parameter keeps ECX
 // and the stack arguments in their original locations. The release call uses a
@@ -142,7 +142,7 @@ void __fastcall ReleaseMorpherRefObjects(NiGeomMorpherUpdateTask* task, void*)
         if (f(&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
-    *(void**)task = &DAT_01069674;
+    *(void**)task = &NiTask_vftable;
     ((NiRefObject*)task)->NiRefObject::~NiRefObject();
 }
 
@@ -179,7 +179,7 @@ void __fastcall SetMorpherRefObjects(NiGeomMorpherUpdateTask* task, void*, NiRef
     }
 }
 
-extern "C" void __cdecl FUN_00aa1460(void* apMemory, unsigned int aiSize);
+extern "C" void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int aiSize);
 extern "C" void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* apMemory, unsigned int aiSize);
 
 // @fnv 0x00a56d40
@@ -206,8 +206,8 @@ NiGeomMorpherUpdateTask* __fastcall DestroyMorpherUpdateTask(NiGeomMorpherUpdate
                 {
                     b->DeleteThis();
                 }
-                *(void**)p = &DAT_01069674;
-                p->FUN_00a5d3d0();
+                *(void**)p = &NiTask_vftable;
+                p->NiRefObject_Destructor();
             } while (--i >= 0);
         }
         if (acFlags & 1)
@@ -221,18 +221,18 @@ NiGeomMorpherUpdateTask* __fastcall DestroyMorpherUpdateTask(NiGeomMorpherUpdate
     reinterpret_cast<ReleaseRefs>(&ReleaseMorpherRefObjects)(task);
     if (acFlags & 1)
     {
-        FUN_00aa1460(task, sizeof(NiGeomMorpherUpdateTask));
+        NiMemObject_OperatorDelete(task, sizeof(NiGeomMorpherUpdateTask));
     }
     return task;
 }
 
-class A56DF0Heap
+class MemoryManager_View8 // src: XBOX_RETAIL_PDB 0x82219368 (old: A56DF0Heap)
 {
   public:
     void Deallocate(void* apMem);
 };
 
-extern A56DF0Heap g_kA56DF0Heap;
+extern MemoryManager_View8 g_kA56DF0Heap;
 
 void operator delete(void* pvMem)
 {

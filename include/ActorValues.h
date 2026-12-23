@@ -5,5 +5,5 @@ class ActorValues
 public:
     int unk00;
 
-    int FUN_0066ef20(int aiWhich);
+    int ActorValueOwner_GetClampedActorValue(int aiWhich);
 };

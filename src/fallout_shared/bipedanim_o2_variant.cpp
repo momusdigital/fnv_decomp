@@ -77,8 +77,8 @@ void __cdecl BSShaderManager_SetEmittanceRecurse(NiGeometry* apObject, NiPoint3*
     }
 }
 
-NiAVObject* BSUtilities_GetObjectByName_00c4b310(NiAVObject* apScene, const char* apName, int bTestScenegraph);
-NiAVObject* BSUtilities_GetObjectByName_00c4b470(NiAVObject* apScene, NiFixedString* apName, int bTestScenegraph);
+NiAVObject* BSUtilities_GetObjectByName_4(NiAVObject* apScene, const char* apName, int bTestScenegraph);
+NiAVObject* BSUtilities_GetObjectByName_5(NiAVObject* apScene, NiFixedString* apName, int bTestScenegraph);
 struct AttachInfo
 {
     void* m_data;
@@ -115,13 +115,13 @@ static __forceinline NiAVObject* FindAttachParent(NiAVObject* obj, NiAVObject* r
 // pdb locals: pweaponBone, pbackpack, pweaponAttach, pbackpackAttach
 void __stdcall WeaponObject_UpdateConstraints(void* abEnable, AttachInfo aOwnerFilter, NiAVObject* apRoot3d, bool abDefaultKeyframed)
 {
-    NiAVObject* obj = BSUtilities_GetObjectByName_00c4b310(apRoot3d, "Weapon", 0);
+    NiAVObject* obj = BSUtilities_GetObjectByName_4(apRoot3d, "Weapon", 0);
     NiAVObject* parent = FindAttachParent(obj, apRoot3d);
     if (obj && parent)
         WeaponObject_Constrain(abEnable, aOwnerFilter, obj, parent, abDefaultKeyframed);
 
     static NiFixedString kBackpack("Backpack");
-    obj = BSUtilities_GetObjectByName_00c4b470(apRoot3d, &kBackpack, 0);
+    obj = BSUtilities_GetObjectByName_5(apRoot3d, &kBackpack, 0);
     parent = FindAttachParent(obj, apRoot3d);
     if (obj && parent)
         WeaponObject_Constrain(abEnable, aOwnerFilter, obj, parent, abDefaultKeyframed);

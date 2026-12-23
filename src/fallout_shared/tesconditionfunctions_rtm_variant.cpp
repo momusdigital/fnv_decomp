@@ -20,7 +20,7 @@ void Interface_PrintLine(const char* pcFormat, ...);
 
 struct Quest
 {
-    bool FUN_0060d600(unsigned char ucStage);
+    bool TESQuest_IsStageDone(unsigned char ucStage);
 };
 
 static const char s_szGetStageDoneFormat[] = "GetStageDone >> %0.2f";
@@ -38,7 +38,7 @@ bool Script_GetStageDoneConditionFunction(void* apRefObject, Quest* apParam1, un
     *afReturnValue = 0.0;
     pkQuest = apParam1 ? apParam1 : 0;
     uiStageIndex = apParam2;
-    if (pkQuest && pkQuest->FUN_0060d600((unsigned char)uiStageIndex))
+    if (pkQuest && pkQuest->TESQuest_IsStageDone((unsigned char)uiStageIndex))
         *afReturnValue = 1.0;
     if (tls_bEchoConsole)
         Interface_PrintLine(s_szGetStageDoneFormat, *afReturnValue);

@@ -39,13 +39,13 @@ inline NiPoint3 operator*(float scalar, const NiPoint3& point)
 // Actor.h lacks the player-comparison call at 0x008bc7f0; this adds no actor layout or virtual slots.
 struct PlayerComparisonCall : Actor
 {
-    bool Actor_IsFollowing_008bc7f0(PlayerCharacter*);
+    bool Actor_IsFollowing_2(PlayerCharacter*);
 };
 
 class UseDoorCalls
 {
   public:
-    void QueueActorLocationTask();
+    void TaskQueueInterface_QueueActorSetPosition();
     void TaskQueueInterface_QueueActorMoveCharController();
 };
 class FullNameCall
@@ -53,8 +53,8 @@ class FullNameCall
   public:
     const char* GetFullName();
 };
-void* __stdcall FUN_004537b0(Actor*);
-void* __stdcall FUN_004537b0(Actor*, NiPoint3&);
+void* __stdcall TaskQueueInterface_GetInstance(Actor*);
+void* __stdcall TaskQueueInterface_GetInstance(Actor*, NiPoint3&);
 extern const double DAT_0102f078;
 extern PlayerCharacter* g_thePlayer;
 int Warning(const char*, ...);
@@ -113,7 +113,7 @@ class PlayerS
 class Calendar
 {
   public:
-    float GetGameTimeScale();
+    float Calendar_GetTimeScale();
 };
 extern Calendar g_calendar;
 extern double _gModifierZero;
@@ -121,7 +121,7 @@ extern const double _DAT_01012640;
 extern const double DAT_010848d0;
 extern float g_f5920GameTime;
 extern const NiPoint3 NiPoint3_ZERO;
-float __cdecl GetDirectionAngle(const NiPoint3&);
+float __cdecl GetZAngleFromVector(const NiPoint3&);
 
 // Advances the actor along its path solution by the distance it can travel this frame, updating position, angle and path index, and returns a status code.
 // @fnv 0x009ea8a0
@@ -134,17 +134,17 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
     BaseProcess* pprocess = pActor->GetCurrentProcess();
     if (pprocess && pprocess->GetSitSleepState())
         return 0;
-    if (((PlayerS*)g_thePlayer)->IsSleepingOrResting() || ((PlayerComparisonCall*)pActor)->Actor_IsFollowing_008bc7f0(g_thePlayer))
+    if (((PlayerS*)g_thePlayer)->IsSleepingOrResting() || ((PlayerComparisonCall*)pActor)->Actor_IsFollowing_2(g_thePlayer))
     {
-        fdelta = _DAT_01012640 / g_calendar.GetGameTimeScale();
+        fdelta = _DAT_01012640 / g_calendar.Calendar_GetTimeScale();
     }
     else if (!pActor->HasCombatState())
     {
-        fdelta = DAT_010848d0 / g_calendar.GetGameTimeScale();
+        fdelta = DAT_010848d0 / g_calendar.Calendar_GetTimeScale();
         BaseProcess* pactorProcess = pActor->GetCurrentProcess();
         if (pactorProcess)
             fdelta = (g_f5920GameTime - pactorProcess->FUN_007df1f0()) * _DAT_01012640 /
-                     g_calendar.GetGameTimeScale();
+                     g_calendar.Calendar_GetTimeScale();
     }
     if (m_uiPathPointIndex >= ((PathingSolution*)pCurrentPathingSolution)->PathingSolution_GetVirtualNodeCount())
         return 5;
@@ -165,7 +165,7 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
             fDistanceTraveled += fdistToNode;
             fdistCanTravel -= fdistToNode;
             currentLoc = reinterpret_cast<const NiPoint3&>(nextLoc);
-            float fangle = GetDirectionAngle(deltaToNode);
+            float fangle = GetZAngleFromVector(deltaToNode);
             pActor->SetFurnitureHeading(fangle);
             if (((PathingGraphNode*)((PathingSolution*)pCurrentPathingSolution)->GetVirtualNode(m_uiPathPointIndex))
                     ->IsTransitionNode())
@@ -201,7 +201,7 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
     reinterpret_cast<NiPoint3&>(deltaToNode) *= fscale;
     reinterpret_cast<NiPoint3&>(currentLoc) += deltaToNode;
     fDistanceTraveled += reinterpret_cast<NiPoint3&>(deltaToNode).Length();
-    float fangle = GetDirectionAngle(deltaToNode);
+    float fangle = GetZAngleFromVector(deltaToNode);
     pActor->SetFurnitureHeading(fangle);
     pActor->TESObjectREFR::Actor_MoveActorAndFollowers(currentLoc, fangle, pActor->GetParentCell(), pActor->GetParentWorldSpace(), 1,
                        0);
@@ -209,7 +209,7 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
         return 0;
     if (pCurrentPathingSolution &&
         m_uiPathPointIndex + 1 == ((PathingSolution*)pCurrentPathingSolution)->PathingSolution_GetVirtualNodeCount() &&
-        ((PathingRequest*)spRequest)->FUN_009b0bd0() + fdistCanTravel >= fdistToNode)
+        ((PathingRequest*)spRequest)->BGSExplosion_GetForce() + fdistCanTravel >= fdistToNode)
     {
         m_uiPathPointIndex++;
         return 5;
@@ -217,17 +217,17 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
     return 0;
 }
 
-extern "C" float __cdecl BSMAX_00404010(float, float);
+extern "C" float __cdecl BSMAX_2(float, float);
 
 
 // @fnv 0x009eb070
-// src: XBOX_PDB 0x009eb070
+// src: XBOX_DEBUG_PDB 0x82dccb40 (was XBOX_PDB)
 // pdb: VirtualActorPathHandler::GetDistanceRemaining | VirtualActorPathHandler.obj | debug, vtable slot, medium
 // pdb locals: flength
-float VirtualActorPathHandler::GetDistanceRemaining_009eb070()
+float VirtualActorPathHandler::GetDistanceRemaining()
 {
     float flength = ((float*)this)[7] - ((float*)this)[6];
-    flength = BSMAX_00404010(flength, 0.0f);
+    flength = BSMAX_2(flength, 0.0f);
     return flength;
 }
 
@@ -398,7 +398,7 @@ struct CellNameView : TESForm
 };
 struct PointComparison : NiPoint3
 {
-    bool FUN_00439090(const NiPoint3&);
+    bool NiPoint3_OperatorNotEquals(const NiPoint3&);
 };
 struct PointMagnitude : NiPoint3
 {
@@ -414,15 +414,15 @@ int VirtualActorPathHandler::UseDoorAtNode(NiPoint3& aNewLoc)
 {
     if (AILinearTaskThreadManager_ShouldQueue3DTask())
     {
-        ((UseDoorCalls*)FUN_004537b0(pActor, aNewLoc))->QueueActorLocationTask();
-        ((UseDoorCalls*)FUN_004537b0(pActor))->TaskQueueInterface_QueueActorMoveCharController();
+        ((UseDoorCalls*)TaskQueueInterface_GetInstance(pActor, aNewLoc))->TaskQueueInterface_QueueActorSetPosition();
+        ((UseDoorCalls*)TaskQueueInterface_GetInstance(pActor))->TaskQueueInterface_QueueActorMoveCharController();
     }
     else
     {
         ((DoorReference*)pActor)->TESObjectREFR_SetLocationOnReference(aNewLoc);
     }
     DoorReference* pPathNodeDoor =
-        (DoorReference*)((PathingGraphNode*)((PathingSolution*)pCurrentPathingSolution)->GetVirtualNode_006e78b0(m_uiPathPointIndex))->GetTeleportDoor();
+        (DoorReference*)((PathingGraphNode*)((PathingSolution*)pCurrentPathingSolution)->PathingSolution_GetVirtualNode(m_uiPathPointIndex))->GetTeleportDoor();
     ++m_uiPathPointIndex;
     if (pPathNodeDoor && !pPathNodeDoor->TESObjectREFR_Activate(pActor, false, 0, 1))
         return -1;
@@ -437,7 +437,7 @@ int VirtualActorPathHandler::UseDoorAtNode(NiPoint3& aNewLoc)
                 .GetSquaredXYLength();
         if (distance > DAT_0102f078)
         {
-            if (((PointComparison&)aNewLoc).FUN_00439090(actorPosition))
+            if (((PointComparison&)aNewLoc).NiPoint3_OperatorNotEquals(actorPosition))
             {
                 Warning(
                     "PATHFINDING: Actor %s used teleport door %s in cell %s and was not moved to the expected pathing location, check teleport marker",

@@ -28,10 +28,11 @@ void __fastcall ApplySphereForce(hkpSphereMotion* motion, void*, float dt, const
 }
 
 // @fnv 0x00d1e520
+// src: XBOX_RETAIL_PDB 0x82a02f90
 // pdb: hkpSphereMotion::applyForce | hkpSphereMotion.obj | retail, vtable slot, high
 // pdb params: deltaTime, force, p
 // pdb locals: impulse
-void __fastcall ApplySphereForceAtPoint(hkpSphereMotion* motion, void*, float dt,
+void __fastcall hkpSphereMotion_applyForce(hkpSphereMotion* motion, void*, float dt,
                                       const hkVector4& force, const hkVector4& point)
 {
     __m128 s = _mm_load_ss(&dt);

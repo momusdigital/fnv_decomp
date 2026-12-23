@@ -22,7 +22,7 @@ public:
     virtual ~NiPSysEmitterLifeSpanCtlr();
 
     void __thiscall GetTargetFloatValue(float& fValue);
-    void SetTargetFloatValue_00c2b670(float fValue);
+    void SetTargetFloatValue(float fValue);
     void CopyMemberData(NiPSysEmitterLifeSpanCtlr* pkDest, void* pvCloning);
     NiPSysEmitterLifeSpanCtlr* CreateClone_00c2b680(void* pvCloning);
 };
@@ -38,16 +38,16 @@ void __thiscall NiPSysEmitterLifeSpanCtlr::GetTargetFloatValue(float& fValue)
 }
 
 // @fnv 0x00c2b670
-// src: XBOX_PDB 0x00c2b670
-void NiPSysEmitterLifeSpanCtlr::SetTargetFloatValue_00c2b670(float fValue)
+// src: XBOX_RETAIL_PDB 0x828895e0 (was XBOX_PDB)
+void NiPSysEmitterLifeSpanCtlr::SetTargetFloatValue(float fValue)
 {
     NiPSysModifier* p = m_pkModifier;
     float* f = (float*)((char*)p + 0x48);
     *f = fValue;
 }
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
-// Appends the string returned by _FUN_00a7d330(g_01202740) to pkStrings, growing the array by its growth step when it is full.
+char* __cdecl NiGetViewerString_2(void*);
+// Appends the string returned by NiGetViewerString_2(g_01202740) to pkStrings, growing the array by its growth step when it is full.
 // @fnv 0x00c2b6d0
 // src: XBOX_PDB 0x00c2b6d0
 // pdb: NiPSysEmitterLifeSpanCtlr::GetViewerStrings | NiPSysEmitterLifeSpanCtlr.obj | retail, upstream name already matches, high
@@ -55,7 +55,7 @@ char* __cdecl _FUN_00a7d330(void*);
 void __stdcall NiPSysEmitterLifeSpanCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* pszStr = _FUN_00a7d330(NiPSysEmitterLifeSpanCtlr_ms_RTTI);
+    char* pszStr = NiGetViewerString_2(NiPSysEmitterLifeSpanCtlr_ms_RTTI);
     unsigned int uSize = pkStrings->m_usSize;
     unsigned int uCap = pkStrings->m_usMaxSize;
     if (uSize >= uCap)

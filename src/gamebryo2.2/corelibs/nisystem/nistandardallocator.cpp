@@ -88,7 +88,7 @@ struct SmallAlloc
 };
 extern SmallAlloc* NiStandardAllocator_ms_pkSmallAlloc; // src: XBOX_RETAIL_PDB 0x011f622c (old: DAT_011f622c)
 unsigned int __cdecl ReadUInt32(void* p);
-void __cdecl FreeAllocatorBlock(void* p);
+void __cdecl _NiExternalAlignedFree(void* p);
 // @fnv 0x00aa3150
 // src: COMMUNITY 0x00aa3150
 // pdb: NiStandardAllocator::Deallocate | NiStandardAllocator.obj | retail, upstream name already matches, high
@@ -108,7 +108,7 @@ void __stdcall NiStandardAllocator_Deallocate(void* pvMemory, int eEventType, un
         if (stSizeInBytes <= 0x100)
             NiStandardAllocator_ms_pkSmallAlloc->NiSmallObjectAllocator_Deallocate(pvMemory, stSizeInBytes);
         else
-            FreeAllocatorBlock(pvMemory);
+            _NiExternalAlignedFree(pvMemory);
     }
 }
 
@@ -188,7 +188,7 @@ extern P03MM g_memoryManager;
 
 extern SmallAlloc* NiStandardAllocator_ms_pkSmallAlloc; // src: XBOX_RETAIL_PDB 0x011f622c (old: DAT_011f622c)
 
-struct AA3460Pool
+struct NiFixedAllocator_View // src: XBOX_RETAIL_PDB 0x82871e20 (old: AA3460Pool)
 {
     void Shutdown();
     int unk00;
@@ -259,11 +259,11 @@ struct AA3460Pool
 
 struct AA3460Pools
 {
-    AA3460Pool m_akPools[256];
+    NiFixedAllocator_View m_akPools[256];
 
     ~AA3460Pools()
     {
-        AA3460Pool* pkPool = m_akPools + 256;
+        NiFixedAllocator_View* pkPool = m_akPools + 256;
         for (int i = 255; i >= 0; i--)
         {
             --pkPool;
@@ -486,8 +486,8 @@ void* __stdcall NiStandardAllocator_ReallocateExternal(void* pvMemory, unsigned 
 
 #include <windows.h>
 void __cdecl FreeAlignedBlock(void*);
-void __cdecl FreeAllocatorBlock(void*);
-struct FUN_00aa3560
+void __cdecl _NiExternalAlignedFree(void*);
+struct NiFixedAllocator_View2 // src: XBOX_RETAIL_PDB 0x82871e20 (old: FUN_00aa3560)
 {
     char _pad0[8];
     struct Entry
@@ -498,17 +498,18 @@ struct FUN_00aa3560
     unsigned int m_cnt;
     char _pad1[112];
     CRITICAL_SECTION m_cs;
-    ~FUN_00aa3560();
+    ~NiFixedAllocator_View2();
 };
 // Frees each allocated block in m_ptr, then frees the m_ptr array and deletes the critical section.
 // @fnv 0x00aa3560
+// src: XBOX_RETAIL_PDB 0x82871e20
 // pdb: NiFixedAllocator::~NiFixedAllocator | NiSmallObjectAllocator.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiFixedAllocator::Reserve
 // pdb locals: i
-FUN_00aa3560::~FUN_00aa3560()
+NiFixedAllocator_View2::~NiFixedAllocator_View2()
 {
     for (unsigned int i = 0; i < m_cnt; ++i)
-        FreeAllocatorBlock(m_ptr[i].p);
+        _NiExternalAlignedFree(m_ptr[i].p);
     FreeAlignedBlock(m_ptr);
     DeleteCriticalSection(&m_cs);
 }

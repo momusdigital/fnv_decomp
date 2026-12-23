@@ -5,7 +5,7 @@
 class NiDynamicEffectState;
 
 // pdb: class NiD3DDefaultShader, size 0x5c, bases: NiD3DShader, 9 members
-class NiD3DDefaultShader : public NiD3DShader
+class NiD3DDefaultShader_View : public NiD3DShader // src: XBOX_RETAIL_PDB 0x82d6a3e8 (old: NiD3DDefaultShader)
 {
 public:
     enum PassFogStatus
@@ -15,10 +15,10 @@ public:
         STANDARD_FOG = 2
     };
 
-    NiD3DDefaultShader();
-    virtual ~NiD3DDefaultShader();
+    NiD3DDefaultShader_View();
+    virtual ~NiD3DDefaultShader_View();
 
-    NiD3DDefaultShader& operator=(const NiD3DDefaultShader&);
+    NiD3DDefaultShader_View& operator=(const NiD3DDefaultShader_View&);
     static void __cdecl SetShaderName(const char*);
 
     bool m_bBaseTextureAlphaNeeded;

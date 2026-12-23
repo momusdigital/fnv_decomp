@@ -20,15 +20,16 @@ struct Record
 {
     int unk00;
     unsigned short value;
-    void DestroyFields_00dffca0();
-    Record* FUN_00dffd50(unsigned int flags);
+    void hkpConvexPieceStreamData_Destructor();
+    Record* hkpConvexPieceStreamData_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00dffca0, and if flags has bit 0 set, notifies the manager from FUN_00c85750 with this record and value; returns this.
 // @fnv 0x00dffd50
+// src: XBOX_RETAIL_PDB 0x82b063d0
 // pdb: hkpConvexPieceStreamData::`scalar deleting destructor' | hkpConvexPieceStreamDataClass.obj | retail, vtable slot, high
-Record* Record::FUN_00dffd50(unsigned int flags)
+Record* Record::hkpConvexPieceStreamData_ScalarDeletingDestructor(unsigned int flags)
 {
-    DestroyFields_00dffca0();
+    hkpConvexPieceStreamData_Destructor();
     if (flags & 1)
     {
         Holder* holder = hkMemoryRouter_getInstance();
@@ -59,14 +60,14 @@ struct BufferOwnerBase
     {}
 };
 
-struct FUN_00dffca0_cls : BufferOwnerBase
+struct hkpConvexPieceStreamData_View : BufferOwnerBase // src: XBOX_RETAIL_PDB 0x82b062e0 (old: FUN_00dffca0_cls)
 {
     unsigned int unk04;
     OwnedBuffer m_buf0;
     OwnedBuffer m_buf1;
     OwnedBuffer m_buf2;
 
-    void DestroyFields_00dffca0();
+    void hkpConvexPieceStreamData_Destructor();
 };
 
 static void ReleaseOwnedBuffer(OwnedBuffer& buf)
@@ -85,9 +86,9 @@ static void ReleaseOwnedBuffer(OwnedBuffer& buf)
 
 // Releases the three owned buffers and then calls the base class destructor.
 // @fnv 0x00dffca0
-// src: GUESS 0x00dffca0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82b062e0
 // pdb: hkpConvexPieceStreamData::~hkpConvexPieceStreamData | hkpConvexPieceStreamDataClass.obj | retail, object-file run extension, low
-void FUN_00dffca0_cls::DestroyFields_00dffca0()
+void hkpConvexPieceStreamData_View::hkpConvexPieceStreamData_Destructor()
 {
     ReleaseOwnedBuffer(m_buf2);
     ReleaseOwnedBuffer(m_buf1);

@@ -43,13 +43,13 @@ bool FileEntryList::ClearData()
     return bresult;
 }
 
-struct FUN_008c1be0_shell
+struct bhkTTNode_View7 // src: XBOX_DEBUG_PDB 0x82c2e9d0 (confidence: medium) (old: FUN_008c1be0_shell)
 {
     void bhkTTNode_TESObjectREFR_GetFlags(int param_1);
 };
 
 // src: XBOX_PDB 0x008c1be0
-void FUN_008c1be0_shell::bhkTTNode_TESObjectREFR_GetFlags(int param_1)
+void bhkTTNode_View7::bhkTTNode_TESObjectREFR_GetFlags(int param_1)
 {}
 
 struct FUN_004898c0_shell
@@ -61,26 +61,26 @@ struct FUN_004898c0_shell
 // src: COMMUNITY 0x004898c0
 void FUN_004898c0_shell::BSArchive_GetFlag_(int param_1)
 {
-    ((FUN_008c1be0_shell*)((char*)this + 0xc))->bhkTTNode_TESObjectREFR_GetFlags(param_1);
+    ((bhkTTNode_View7*)((char*)this + 0xc))->bhkTTNode_TESObjectREFR_GetFlags(param_1);
 }
 
-extern bool DAT_011acdf8;
+extern bool ArchiveManager_bUseArchives; // src: XBOX_RETAIL_PDB 0x83032fc8 (old: DAT_011acdf8)
 
 // @fnv 0x004898e0
 // src: COMMUNITY 0x004898e0
 bool ArchiveManager_ArchivesEnabled()
 {
-    return DAT_011acdf8;
+    return ArchiveManager_bUseArchives;
 }
 
-struct FUN_004890e0_shell
+struct TESModel_View10 // src: XBOX_RETAIL_PDB 0x822d01e8 (old: FUN_004890e0_shell)
 {
     void ForwardToMember();
 };
 
 // @fnv 0x004890e0
 // pdb: TESModel::ClearDataComponent | TESModel.obj | retail, vtable slot, high
-void FUN_004890e0_shell::ForwardToMember()
+void TESModel_View10::ForwardToMember()
 {
     ((FileEntryList*)((char*)this + 0xc))->ClearData();
 }
@@ -154,8 +154,9 @@ void TESLeveledList::AddScriptAddedLeveledObject(TESForm* apOwner, unsigned shor
 void __cdecl _Deallocate(void*);
 // Calls the TESModel destructor and, when flags has bit 0 set, deallocates this; returns this.
 // @fnv 0x00489010
+// src: XBOX_DEBUG_PDB 0x8259c188
 // pdb: TESModel::`scalar deleting destructor' | TESModel.obj | debug, vtable slot, medium
-void* TESModel::FUN_00489010(unsigned int flags)
+void* TESModel::TESModel_ScalarDeletingDestructor(unsigned int flags)
 {
     this->TESModel::~TESModel();
     if (flags & 1)
@@ -168,7 +169,7 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_00489040_shell
+struct TESModel_View9 // src: XBOX_RETAIL_PDB 0x822d0710 (old: FUN_00489040_shell)
 {
     char b0;
     char b1;
@@ -180,7 +181,7 @@ struct FUN_00489040_shell
 // If the ::BSStringT<char> member converts to a nonzero value, clears it via Set(0, 0), then zeroes the byte at offset 0x14.
 // @fnv 0x00489040
 // pdb: TESModel::InitializeDataComponent | TESModel.obj | retail, vtable slot, high
-void FUN_00489040_shell::ClearString()
+void TESModel_View9::ClearString()
 {
     if ((Flt&)FullNameComponent)
         FullNameComponent.Set(0, 0);
@@ -258,7 +259,7 @@ void FileEntryList::Load(TESFile* apFile, TESForm* apParentForm, char* apModelNa
     }
 }
 
-struct FUN_004f9ec0_shell
+struct BGSDebrisData // src: XBOX_DEBUG_PDB 0x8264e000 (old: FUN_004f9ec0_shell)
 {
     void CallInnerMethod();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
@@ -266,7 +267,7 @@ struct FUN_004f9ec0_shell
 // Calls CallInnerMethod, then deletes this if bit 0 of flags is set, and returns this.
 // @fnv 0x004f9ec0
 // pdb: BGSDebrisData::`scalar deleting destructor' | BGSDebris.obj | debug, object-file gap fill, medium
-void* FUN_004f9ec0_shell::DestroyIfFlagged(unsigned int flags)
+void* BGSDebrisData::DestroyIfFlagged(unsigned int flags)
 {
     CallInnerMethod();
     if (flags & 1)
@@ -296,24 +297,25 @@ struct SubObjB
     ~SubObjB();
 };
 
-struct FUN_00488f50_cls : SpawnedBase
+struct TESModel_View : SpawnedBase // src: EXE 0x0101cf44 (old: FUN_00488f50_cls)
 {
     SubObjA m_04;
     SubObjB m_0c;
 
-    FUN_00488f50_cls();
+    TESModel_View();
     virtual void unk00();
     void ClearString();
 };
 
 // @fnv 0x00488f50
+// src: XBOX_RETAIL_PDB 0x822d07d8
 // pdb: TESModel::TESModel | TESModel.obj | retail, call graph, medium
-FUN_00488f50_cls::FUN_00488f50_cls()
+TESModel_View::TESModel_View()
 {
     ClearString();
 }
 
-struct FUN_00489120_cls
+struct TESModel_View11 // src: XBOX_RETAIL_PDB 0x822cfdd0 (old: FUN_00489120_cls)
 {
     virtual void v0();
     virtual void v1();
@@ -324,40 +326,40 @@ struct FUN_00489120_cls
     void TESModel_GetDistantModelName(char* apModelName);
 };
 
-void __cdecl FUN_00406d30(char* dst, int maxLen, const char* src);
-char* __cdecl strrchr_0040ab30(const char* s, int ch);
+void __cdecl BSstrcpy(char* dst, int maxLen, const char* src);
+char* __cdecl crt_strrchr(const char* s, int ch);
 
 // @fnv 0x00489120
 // src: XBOX_RETAIL_PDB 0x00489120
 // pdb: TESModel::GetDistantModelName | TESModel.obj | retail, string-set bridge, high
 // pdb params: apModelName
 // pdb locals: pext
-void FUN_00489120_cls::TESModel_GetDistantModelName(char* apModelName)
+void TESModel_View11::TESModel_GetDistantModelName(char* apModelName)
 {
     char* ext;
-    FUN_00406d30(apModelName, 0x104, GetPath());
-    ext = strrchr_0040ab30(apModelName, 0x2e);
+    BSstrcpy(apModelName, 0x104, GetPath());
+    ext = crt_strrchr(apModelName, 0x2e);
     if (ext != 0)
     {
-        FUN_00406d30(ext, 0x104 - (ext - apModelName), "_far.NIF");
+        BSstrcpy(ext, 0x104 - (ext - apModelName), "_far.NIF");
     }
 }
 
-class B479FB0Actor;
+class Actor_View71;
 
-class B479FB0Idle
+class TESIdleForm_View5 // src: XBOX_RETAIL_PDB 0x82410ed8 (old: B479FB0Idle)
 {
   public:
-    bool FUN_005ff430(B479FB0Actor* pkActor, int iArg, bool bFlag);
+    bool CheckConditions(Actor_View71* pkActor, int iArg, bool bFlag);
 };
 
-class B479FB0Actor
+class Actor_View71 // src: XBOX_RETAIL_PDB 0x826306e0 (old: B479FB0Actor)
 {
   public:
-    bool HasIdleInFormArray(B479FB0Idle* pkIdle);
+    bool HasIdleInFormArray(TESIdleForm_View5* pkIdle);
 };
 
-class B479FB0IdleList
+class BGSIdleCollection_View // src: XBOX_RETAIL_PDB 0x822c2140 (old: B479FB0IdleList)
 {
   public:
     char unk00;
@@ -367,9 +369,9 @@ class B479FB0IdleList
     char unk04;
     unsigned char m_ucCount;
     short unk06;
-    B479FB0Idle** m_ppkIdles;
+    TESIdleForm_View5** m_ppkIdles;
 
-    bool BGSIdleCollection_HasIdleForActor(B479FB0Actor* apActor, int apTargetRef);
+    bool BGSIdleCollection_HasIdleForActor(Actor_View71* apActor, int apTargetRef);
 };
 
 // @fnv 0x00479fb0
@@ -377,14 +379,14 @@ class B479FB0IdleList
 // pdb: BGSIdleCollection::HasIdleForActor | BGSIdleCollection.obj | retail, upstream name already matches, high
 // pdb params: apActor, apTargetRef
 // pdb locals: i, pidle
-bool B479FB0IdleList::BGSIdleCollection_HasIdleForActor(B479FB0Actor* apActor, int apTargetRef)
+bool BGSIdleCollection_View::BGSIdleCollection_HasIdleForActor(Actor_View71* apActor, int apTargetRef)
 {
     if (apActor)
     {
         for (int i = 0; i < m_ucCount; i++)
         {
-            B479FB0Idle* pkIdle = m_ppkIdles[i];
-            if (pkIdle && apActor->HasIdleInFormArray(pkIdle) && pkIdle->FUN_005ff430(apActor, apTargetRef, true))
+            TESIdleForm_View5* pkIdle = m_ppkIdles[i];
+            if (pkIdle && apActor->HasIdleInFormArray(pkIdle) && pkIdle->CheckConditions(apActor, apTargetRef, true))
                 return true;
         }
     }
@@ -400,55 +402,57 @@ FileEntryList::FileEntryList()
 
 // Destructor: clear the entries; the entry list and the name string are destroyed afterwards.
 
-class B9070String
+class BSStringT_View32 // src: XBOX_DEBUG_PDB 0x824a7008 (old: B9070String)
 {
   public:
-    ~B9070String();
+    ~BSStringT_View32();
     char* m_pString;
     unsigned short m_usLen;
     unsigned short m_usMax;
 };
 
-class B9070List
+class TESTextureList_View2 // src: XBOX_DEBUG_PDB 0x8259c278 (old: B9070List)
 {
   public:
-    ~B9070List();
+    ~TESTextureList_View2();
     void* m_pkHead;
     void* m_pkNext;
 };
 
-class FUN_00489070
+class TESModel_View2 // src: EXE 0x0101cf44 (old: FUN_00489070)
 {
   public:
-    virtual ~FUN_00489070();
+    virtual ~TESModel_View2();
     void Clear();
 
-    B9070String m_kName;
-    B9070List m_kEntries;
+    BSStringT_View32 m_kName;
+    TESTextureList_View2 m_kEntries;
 };
 
 // @fnv 0x00489070
+// src: XBOX_RETAIL_PDB 0x822d0850
 // pdb: TESModel::~TESModel | TESModel.obj | retail, call graph, high
-FUN_00489070::~FUN_00489070()
+TESModel_View2::~TESModel_View2()
 {
     Clear();
 }
 
 int __cdecl B489480Stricmp(const char* pcA, const char* pcB);
 
-struct FUN_00489480_shell : public TESModel
+struct TESModel_View13 : public TESModel // src: XBOX_RETAIL_PDB 0x822cff88 (old: FUN_00489480_shell)
 {
 
-    bool IsModelPathDifferent(BaseFormComponent* apCompareFC);
+    bool CompareComponent(BaseFormComponent* apCompareFC);
 };
 
 // @fnv 0x00489480
+// src: XBOX_RETAIL_PDB 0x822cff88
 // pdb: TESModel::CompareComponent | TESModel.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcompmodel, pCompare, pmodel
-bool FUN_00489480_shell::IsModelPathDifferent(BaseFormComponent* apCompareFC)
+bool TESModel_View13::CompareComponent(BaseFormComponent* apCompareFC)
 {
-    FUN_00489480_shell* pkOther = static_cast<FUN_00489480_shell*>(dynamic_cast<TESModel*>(apCompareFC));
+    TESModel_View13* pkOther = static_cast<TESModel_View13*>(dynamic_cast<TESModel*>(apCompareFC));
     if (!pkOther)
         return true;
     const char* pcPath = GetModelFilePath();
@@ -487,16 +491,16 @@ struct FileFormCollection
     unsigned char c3;
     int i14;
 };
-struct FUN_00408d60_shell
+struct Setting_View16 // src: XBOX_DEBUG_PDB 0x824aeed8 (old: FUN_00408d60_shell)
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Setting_Bool();
 };
-extern char DAT_011c5574;
-extern char DAT_011c555c;
+extern char bUseOptimizedTextureLoading; // src: XBOX_RETAIL_PDB 0x82ffcb2c (old: DAT_011c5574)
+extern char bWarnOnMissingFileEntry; // src: XBOX_RETAIL_PDB 0x82ffcb20 (old: DAT_011c555c)
 FUN_004898a0_shell* __cdecl GetFltValue(int);
 bool __cdecl ArchiveManager_ArchivesEnabled();
 unsigned int __cdecl FindFileEntryInArchives(int, FUN_00489860_shell*, FUN_00489860_shell*, int);
-void __cdecl Warning_005b5e40(const char* fmt, ...);
+void __cdecl crt_Warning(const char* fmt, ...);
 
 // Stores the count and allocates an array, then for each Elem builds two keys, looks up an archive entry, and logs a warning when the lookup fails.
 // @fnv 0x00489670
@@ -508,7 +512,7 @@ void FileEntryList::LoadFromBuffer(FileFormCollection* apBuffer, unsigned int ai
 {
     FUN_004898a0_shell* s = GetFltValue(1);
     if (!(s != 0 && ((FUN_004898a0_shell*)((char*)s + 0x160))->BSArchive_HasEmbeddedFileNames() &&
-          *((FUN_00408d60_shell*)&DAT_011c5574)->FUN_00408d60() != 0))
+          *((Setting_View16*)&bUseOptimizedTextureLoading)->Setting_Bool() != 0))
         return;
     cTextureCount = (unsigned char)aiCount;
     pTextureOffsetArray = (BSFileEntry**)new unsigned int[aiCount];
@@ -519,7 +523,7 @@ void FileEntryList::LoadFromBuffer(FileFormCollection* apBuffer, unsigned int ai
         FUN_00489860_shell key1;
         key1.BSHash_BSHash_0(apBuffer[i].c0, apBuffer[i].c1, apBuffer[i].c2, apBuffer[i].c3, apBuffer[i].i14);
         pTextureOffsetArray[i] = (BSFileEntry*)FindFileEntryInArchives(1, &key1, &key0, 0);
-        if (*((FUN_00408d60_shell*)&DAT_011c555c)->FUN_00408d60() != 0)
+        if (*((Setting_View16*)&bWarnOnMissingFileEntry)->Setting_Bool() != 0)
         {
             if (ArchiveManager_ArchivesEnabled())
             {
@@ -527,19 +531,19 @@ void FileEntryList::LoadFromBuffer(FileFormCollection* apBuffer, unsigned int ai
                 {
                     if (apParentForm != 0 && apModelName != 0)
                     {
-                        Warning_005b5e40(
+                        crt_Warning(
                             "MASTERFILE: Failed to find archive file entry for texture on model '%s' for form %s (%08X).",
-                            apModelName, apParentForm->GetName(), apParentForm->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                            apModelName, apParentForm->GetName(), apParentForm->TESForm_GetFormID());
                     }
                     else if (apModelName != 0)
                     {
-                        Warning_005b5e40(
+                        crt_Warning(
                             "MASTERFILE: Failed to find archive file entry for texture on model '%s' on UNKNOWN form.",
                             apModelName);
                     }
                     else
                     {
-                        Warning_005b5e40("MASTERFILE: Failed to find archive file entry for texture on UNKNOWN Model");
+                        crt_Warning("MASTERFILE: Failed to find archive file entry for texture on UNKNOWN Model");
                     }
                 }
             }
@@ -554,7 +558,7 @@ struct FUN_004891d0_hash
     void FUN_008d0600(void* pkOut, const char* pcPath);
 };
 
-struct FUN_004891d0_cls
+struct BSSendSceneGraphCommand // src: XBOX_DEBUG_PDB 0x8329ff50 (old: FUN_004891d0_cls)
 {
     virtual void v0();
     virtual void v1();
@@ -574,7 +578,7 @@ struct FUN_004891d0_cls
 // pdb: BSSendSceneGraphCommand::WriteToBuffer | BSSendSceneGraphCommand.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: apSrc, apDest, aiWrite, apiAvailable
 // pdb locals: pcurrentPos, iwritten
-void FUN_004891d0_cls::WriteToBuffer(char* pcBuffer, void* pkOut)
+void BSSendSceneGraphCommand::WriteToBuffer(char* pcBuffer, void* pkOut)
 {
     if (FUN_0048cee0())
     {
@@ -687,19 +691,19 @@ unsigned int __cdecl TESModel_GetModelLength(void* apObj)
     }
     if (result != 0)
     {
-        return ((::FUN_004891d0_cls*)result)->FUN_0048cee0();
+        return ((::BSSendSceneGraphCommand*)result)->FUN_0048cee0();
     }
     return 0;
 }
 
-struct ReferenceOwnerView481010
+struct TESObjectREFR_View242 // src: XBOX_RETAIL_PDB 0x8221ab50 (old: ReferenceOwnerView481010)
 {
     TESForm* TESObjectREFR_GetOwner();
 };
 
-struct ActorSexView481010
+struct TESActorBase_View2 // src: XBOX_DEBUG_PDB 0x827c1928 (old: ActorSexView481010)
 {
-    int FUN_005f0cc0();
+    int TESActorBase_GetSex();
 };
 
 int __fastcall _FNV_GetFormType(TESForm*);
@@ -721,9 +725,9 @@ FUN_004895b0_model* __cdecl TESBipedModelForm_GetWorldTESModel(TESForm* apObj, T
     if (apRef == 0)
         return reinterpret_cast<FUN_004895b0_model*>(&sex->groundModel[0]);
 
-    biped = reinterpret_cast<ReferenceOwnerView481010*>(apRef)->TESObjectREFR_GetOwner();
+    biped = reinterpret_cast<TESObjectREFR_View242*>(apRef)->TESObjectREFR_GetOwner();
     iOwnerSex = 0;
     if (biped != 0 && _FNV_GetFormType(biped) == 0x2a)
-        iOwnerSex = reinterpret_cast<ActorSexView481010*>(biped)->FUN_005f0cc0();
+        iOwnerSex = reinterpret_cast<TESActorBase_View2*>(biped)->TESActorBase_GetSex();
     return reinterpret_cast<FUN_004895b0_model*>(sex->GetWorldModel(iOwnerSex));
 }

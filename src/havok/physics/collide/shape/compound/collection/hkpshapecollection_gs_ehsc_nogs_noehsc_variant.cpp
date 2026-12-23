@@ -14,7 +14,7 @@ class hkpShapeCollection_L
     virtual ~hkpShapeCollection_L();
     virtual int hkpShapeCollection_getContainer();
 };
-extern char const* const DAT_01268910;
+extern char const* const hkpShapeClass; // src: XBOX_RETAIL_PDB 0x830fef90 (old: DAT_01268910)
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const* collector, char const* const* cls);
 void __cdecl hkpShapeCollection_calcContentStatistics(char const* const* first, char const* const* ignored);
 void __stdcall nullsub_53(int, int);
@@ -33,8 +33,8 @@ struct MemorySystem
     unsigned int field0c;
     Allocator* allocator;
 };
-extern char DAT_010c6fb0;
-extern char DAT_0102e388;
+extern char hkpShapeContainer_vftable; // src: EXE 0x010c6fb0 (old: DAT_010c6fb0)
+extern char hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 struct Holder
 {
     void* vtable;

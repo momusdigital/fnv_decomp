@@ -85,13 +85,13 @@ void NiBlendQuaternionInterpolator::SaveBinary(NiStream& kStream)
     ((NiQuaternion*)((char*)this + 0x30))->SaveBinary(&kStream);
 }
 
-extern int g_011f4064;
+extern int NiBlendQuaternionInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310564c (old: g_011f4064)
 
 // @fnv 0x00a55500
 // src: COMMUNITY 0x00a55500
 int* __cdecl NiBlendQuaternionInterpolator_GetRTTI()
 {
-    return &g_011f4064;
+    return &NiBlendQuaternionInterpolator_ms_RTTI;
 }
 
 void __fastcall NiBlendInterpolator_NiBlendInterpolator(void*);
@@ -99,7 +99,7 @@ extern int DAT_011f4208;
 extern int DAT_011f420c;
 extern int DAT_011f4210;
 extern int DAT_011f4214;
-extern int DAT_0109a3ac;
+extern int NiBlendQuaternionInterpolator_vftable; // src: EXE 0x0109a3ac (old: DAT_0109a3ac)
 
 // @fnv 0x00a55470
 // src: EXE 0x00a55470
@@ -111,7 +111,7 @@ void* __cdecl NiBlendQuaternionInterpolator_CreateObject()
     if (p)
     {
         NiBlendInterpolator_NiBlendInterpolator(p);
-        *(int**)((char*)p + 0) = &DAT_0109a3ac;
+        *(int**)((char*)p + 0) = &NiBlendQuaternionInterpolator_vftable;
         *(int*)((char*)p + 0x30) = DAT_011f4208;
         *(int*)((char*)p + 0x34) = DAT_011f420c;
         *(int*)((char*)p + 0x38) = DAT_011f4210;
@@ -138,7 +138,7 @@ void* NiBlendQuaternionInterpolator::CloneInterpolator(void* kCloning)
     if (pkObject)
     {
         NiBlendInterpolator_NiBlendInterpolator(pkObject);
-        *(int*)pkObject = (int)&DAT_0109a3ac;
+        *(int*)pkObject = (int)&NiBlendQuaternionInterpolator_vftable;
         *(NiQuadWords*)((char*)pkObject + 0x30) = *(NiQuadWords*)&DAT_011f4208;
     }
     else
@@ -160,7 +160,7 @@ bool NiBlendQuaternionInterpolator::Interpolate(float fTime, void* pkInterpTarge
     unsigned char ucCount = *(unsigned char*)((char*)this + 0xe);
     if (ucCount == 1)
     {
-        bReturnValue = UpdateSingle(fTime, pkInterpTarget, (NiQuadWords*)kValue);
+        bReturnValue = StoreSingleValue(fTime, pkInterpTarget, (NiQuadWords*)kValue);
     }
     else if (ucCount > 0)
     {
@@ -171,7 +171,7 @@ bool NiBlendQuaternionInterpolator::Interpolate(float fTime, void* pkInterpTarge
     return bReturnValue;
 }
 
-char* __cdecl _FUN_00a7d330(int);
+char* __cdecl NiGetViewerString_2(int);
 
 extern char str_01098800[];
 
@@ -182,7 +182,7 @@ void NiBlendQuaternionInterpolator::AppendInterpolatorStrings(StrArr* pkStrings)
 {
     NiBlendInterpolator::AppendInterpolatorStrings(pkStrings);
 
-    char* pString = _FUN_00a7d330(g_011f4064);
+    char* pString = NiGetViewerString_2(NiBlendQuaternionInterpolator_ms_RTTI);
 
     unsigned int uiIndex = pkStrings->m_usSize;
     unsigned int uiSize = pkStrings->m_usMaxSize;
@@ -220,9 +220,10 @@ extern int DAT_011f4210;
 extern int DAT_011f4214;
 
 // @fnv 0x00a555c0
+// src: XBOX_RETAIL_PDB 0x82bc0fa0
 // pdb: NiBlendQuaternionInterpolator::StoreSingleValue | NiBlendQuaternionInterpolator.obj | retail, object-file run extension, low
 // pdb params: fTime, pkInterpTarget, kValue
-bool NiBlendQuaternionInterpolator::UpdateSingle(float t, void* p2, NiQuadWords* out)
+bool NiBlendQuaternionInterpolator::StoreSingleValue(float t, void* p2, NiQuadWords* out)
 {
     if ((m_uFlags & 1) != 0)
     {

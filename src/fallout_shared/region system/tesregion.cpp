@@ -10,7 +10,7 @@
 #include "../../../include/SL.h"
 #include "../../../include/NiPoint3.h"
 // 0x004f15a0 stores its argument byte at +4 (the form type here); the same folded code is BSSoundHandle::SetAssumeSuccess.
-struct FormTypeSetter_4f15a0
+struct TESForm_View101 // src: XBOX_DEBUG_PDB 0x824a02b8 (old: FormTypeSetter_4f15a0)
 {
     void SetFormType(int);
 };
@@ -190,12 +190,12 @@ void __fastcall TESWeatherList_GetRandomWeather_(char* param_1)
     TESWeatherList_GetRandomWeather(param_1 + 8);
 }
 
-struct RDL_004f3330
+struct TESRegionDataList_View // src: XBOX_RETAIL_PDB 0x8231e530 (old: RDL_004f3330)
 {
     void* a;
     void* b;
     void* c;
-    RDL_004f3330(bool);
+    TESRegionDataList_View(bool);
 };
 
 // Initialises the object: zeroes the point, allocates two members, sets form type 0x37, clears two pointers and sets a float to -1.
@@ -204,9 +204,9 @@ struct RDL_004f3330
 TESRegion::TESRegion()
 {
     ((NiPoint3*)&m_kDiffuseColor)->Set(0.0f, 0.0f, 0.0f);
-    m_pRegionDataList = (RegionDataList*)new RDL_004f3330(true);
+    m_pRegionDataList = (RegionDataList*)new TESRegionDataList_View(true);
     pRegionPointList = (BSSimpleList<RegionPointList*>*)new SL;
-    ((FormTypeSetter_4f15a0*)this)->SetFormType(0x37);
+    ((TESForm_View101*)this)->SetFormType(0x37);
     m_pContainingWorldspace = 0;
     m_pRegionWeather = 0;
     fWeatherChance = -1.0f;
@@ -236,7 +236,7 @@ TESRegion::~TESRegion()
 
 struct PointProxy
 {
-    PointProxy* CloneRegionPointList(int);
+    PointProxy* TESRegionPointList_Copy(int);
 };
 struct ListProxy
 {
@@ -261,15 +261,15 @@ TESRegion* TESRegion::Clone(TESRegion* apCopyInto)
     NiAVObject_GetParent()->TESRegionDataList_Copy(result->NiAVObject_GetParent());
     while (pNode && pNode->FUN_006815c0())
     {
-        result->FUN_00441110()->FUN_005ae3d0(pNode->FUN_006815c0()->CloneRegionPointList(0));
+        result->FUN_00441110()->FUN_005ae3d0(pNode->FUN_006815c0()->TESRegionPointList_Copy(0));
         pNode = pNode->FUN_00726070();
     }
     return result;
 }
 
-struct S_004f1300_Item
+struct TESForm_View15 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: S_004f1300_Item)
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int TESForm_GetFormID();
     float TESTopic_GetPriority_GetUnk28();
 };
 
@@ -278,7 +278,7 @@ struct S_004f1300_Base0
     virtual void vfn00();
 };
 
-struct S_004f1300_Holder : S_004f1300_Base0, BSSimpleList<S_004f1300_Item*>
+struct S_004f1300_Holder : S_004f1300_Base0, BSSimpleList<TESForm_View15*>
 {
 };
 
@@ -287,15 +287,15 @@ struct S_004f1300_Mgr
     S_004f1300_Holder* TESDataHandler_GetRegionList();
 };
 
-struct S_004f1300_Save
+struct TESSaveLoadGame_View7 // src: XBOX_RETAIL_PDB 0x82605c50 (old: S_004f1300_Save)
 {
     unsigned short* FUN_00825c00();
     void TESSaveLoadGame_SaveGameDataOLD(void* apData, unsigned int aiSize);
     void TESSaveLoadGame_SaveNumericID(void* apFormID, unsigned int aiSize);
 };
 
-extern S_004f1300_Save* DAT_011de45c;
-extern S_004f1300_Mgr* DAT_011c3f2c;
+extern TESSaveLoadGame_View7* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
+extern S_004f1300_Mgr* pDataHandler; // src: XBOX_RETAIL_PDB 0x830640a0 (old: DAT_011c3f2c)
 
 // @fnv 0x004f1300
 // src: XBOX_DEBUG_PDB 0x004f1300
@@ -304,29 +304,29 @@ extern S_004f1300_Mgr* DAT_011c3f2c;
 void __cdecl TESRegion_SaveGame()
 {
     unsigned short m_usPassCountLocal = 0;
-    unsigned short* pusCount4 = DAT_011de45c->FUN_00825c00();
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&m_usPassCountLocal, 2);
+    unsigned short* pusCount4 = pSaveLoadGameOLD->FUN_00825c00();
+    pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&m_usPassCountLocal, 2);
 
-    BSSimpleList<S_004f1300_Item*>* pNodeX = DAT_011c3f2c->TESDataHandler_GetRegionList();
+    BSSimpleList<TESForm_View15*>* pNodeX = pDataHandler->TESDataHandler_GetRegionList();
     while (pNodeX && !pNodeX->IsEmpty())
     {
-        S_004f1300_Item* pItem = pNodeX->GetItem();
+        TESForm_View15* pItem = pNodeX->GetItem();
         int iID2 = 0;
         float fSecondFunctionValue = 0.0f;
         if (pItem)
         {
-            iID2 = pItem->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            iID2 = pItem->TESForm_GetFormID();
             fSecondFunctionValue = pItem->TESTopic_GetPriority_GetUnk28();
         }
-        DAT_011de45c->TESSaveLoadGame_SaveNumericID(&iID2, 4);
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&fSecondFunctionValue, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveNumericID(&iID2, 4);
+        pSaveLoadGameOLD->TESSaveLoadGame_SaveGameDataOLD(&fSecondFunctionValue, 4);
         m_usPassCountLocal++;
         pNodeX = pNodeX->GetNext();
     }
     *pusCount4 = m_usPassCountLocal;
 }
 
-class B4F1050DataList
+class TESRegionDataList_View3 // src: XBOX_RETAIL_PDB 0x8231e548 (old: B4F1050DataList)
 {
   public:
     TESRegionData* GetDataByType(int aFind);
@@ -343,16 +343,16 @@ void TESRegion::UpdateWeather()
     m_pRegionWeather = 0;
     if (m_pRegionDataList)
     {
-        TESRegionDataWeather* pkWeather = dynamic_cast<TESRegionDataWeather*>(((B4F1050DataList*)m_pRegionDataList)->GetDataByType(3));
+        TESRegionDataWeather* pkWeather = dynamic_cast<TESRegionDataWeather*>(((TESRegionDataList_View3*)m_pRegionDataList)->GetDataByType(3));
         if (pkWeather)
             m_pRegionWeather = (TESWeather*)B4F1050GetWeatherTypes(pkWeather);
     }
 }
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int uiType, unsigned int uiID_ldrt);
+void __cdecl TESForm_AddChunk_4(unsigned int uiType, unsigned int uiID_ldrt);
 struct RefQ
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
 };
 struct ElemQ
 {
@@ -385,8 +385,8 @@ void TESRegion::SaveForm()
     RefQ* pRef_gmplt = (RefQ*)GetParentWorldSpace();
     if (pRef_gmplt)
     {
-        unsigned int uiID_ldrt = pRef_gmplt->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e57, uiID_ldrt);
+        unsigned int uiID_ldrt = pRef_gmplt->TESForm_GetFormID();
+        TESForm_AddChunk_4(0x4d414e57, uiID_ldrt);
     }
     LstAQ* pIterA_kkeo = (LstAQ*)FUN_00441110();
     while (pIterA_kkeo && !pIterA_kkeo->FUN_008256d0())

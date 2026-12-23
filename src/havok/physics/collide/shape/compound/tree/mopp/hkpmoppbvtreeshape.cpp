@@ -31,8 +31,8 @@ void hkpMoppBvTreeShape::CalculateAabb(const hkTransform& transform, hkReal tole
     m_child.m_childShape->CalculateAabb(transform, tolerance, out);
 }
 
-extern int DAT_010c6fd0;
-extern int DAT_010d0dac;
+extern int hkpSingleShapeContainer_vftable; // src: EXE 0x010c6fd0 (old: DAT_010c6fd0)
+extern int hkpMoppBvTreeShape_vftable; // src: EXE 0x010d0dac (old: DAT_010d0dac)
 
 // The shared headers have no constructor declarations. These initializers take the real objects;
 // the unused EDX parameter preserves the original ECX-this, stack-argument calling convention.
@@ -47,8 +47,8 @@ hkpMoppBvTreeShape* __fastcall hkpMoppBvTreeShape_ctor(hkpMoppBvTreeShape* self,
 {
     typedef hkMoppBvTreeShapeBase* (__thiscall* BaseInitializer)(hkMoppBvTreeShapeBase*, int, const hkpMoppCode&);
     reinterpret_cast<BaseInitializer>(&hkMoppBvTreeShapeBase_ctor)(self, 10, code);
-    *reinterpret_cast<int**>(self) = &DAT_010d0dac;
-    *reinterpret_cast<int**>(&self->m_child) = &DAT_010c6fd0;
+    *reinterpret_cast<int**>(self) = &hkpMoppBvTreeShape_vftable;
+    *reinterpret_cast<int**>(&self->m_child) = &hkpSingleShapeContainer_vftable;
     self->m_child.m_childShape = child;
 
     child->addReference();
@@ -72,7 +72,7 @@ hkpMoppBvTreeShape* __fastcall DeleteMoppTree(hkpMoppBvTreeShape* self, void*, u
     return self;
 }
 
-extern const hkClass DAT_01269c8c;
+extern const hkClass hkpBvTreeShapeClass; // src: XBOX_RETAIL_PDB 0x8310026c (old: DAT_01269c8c)
 
 // @fnv 0x00d54300
 // pdb: hkpMoppBvTreeShape::calcContentStatistics | hkpMoppBvTreeShape.obj | retail, string-set bridge, high
@@ -81,10 +81,10 @@ void hkpMoppBvTreeShape::calcContentStatistics(hkStatisticsCollector* collector,
 {
     collector->beginObject("Mesh", m_child.m_childShape, 0);
     collector->beginObject("Mopp", m_code, 0);
-    hkReferencedObject::calcContentStatistics(collector, &DAT_01269c8c);
+    hkReferencedObject::calcContentStatistics(collector, &hkpBvTreeShapeClass);
 }
 
-struct __declspec(align(16)) FUN_00dd1bf0_Obj
+struct __declspec(align(16)) hkpMoppObbVirtualMachine_View // src: XBOX_RETAIL_PDB 0x82ad2c90 (old: FUN_00dd1bf0_Obj)
 {
     int unk00;
     int unk04;
@@ -114,7 +114,7 @@ struct __declspec(align(16)) FUN_00dd1bf0_Obj
 void hkpMoppBvTreeShape::GetObbHits(const hkTransform& obbToMopp, const hkVector4& extent,
                                   hkReal tolerance, hkArray<hkpShapeKey>& hits) const
 {
-    FUN_00dd1bf0_Obj local;
+    hkpMoppObbVirtualMachine_View local;
     local.hkpMoppObbVirtualMachine_queryObb(m_code, obbToMopp, extent, tolerance, hits);
 }
 
@@ -186,7 +186,7 @@ int hkpMoppBvTreeShape::CalcSizeForSpu(const PhysicsShape& input, int spuBufferS
 }
 
 #include <xmmintrin.h>
-extern char DAT_010d0d70;
+extern char hkMoppBvTreeShapeBase_vftable; // src: EXE 0x010d0d70 (old: DAT_010d0d70)
 // @fnv 0x00d54490
 // src: XBOX_RETAIL_PDB 0x00d54490
 // pdb: hkMoppBvTreeShapeBase::hkMoppBvTreeShapeBase | hkpMoppBvTreeShape.obj | retail, object-file gap fill, high
@@ -199,7 +199,7 @@ hkMoppBvTreeShapeBase* __fastcall hkMoppBvTreeShapeBase_ctor(hkMoppBvTreeShapeBa
     reinterpret_cast<volatile hkUlong&>(self->m_userData) = 0;
     reinterpret_cast<int&>(self->m_type) = type;
     reinterpret_cast<volatile unsigned char&>(self->m_bvTreeType) = 0;
-    *reinterpret_cast<void* volatile*>(self) = &DAT_010d0d70;
+    *reinterpret_cast<void* volatile*>(self) = &hkMoppBvTreeShapeBase_vftable;
     self->m_code = src;
     const_cast<hkpMoppCode*>(src)->addReference();
     self->m_codeInfoCopy.m_vComponents = src->m_info.m_offset.m_vComponents;
@@ -259,7 +259,7 @@ struct S54520_Timer
     unsigned int m_ticks;
     unsigned int m_unk08;
 };
-struct __declspec(align(16)) S54520_Work
+struct __declspec(align(16)) hkpMoppLongRayVirtualMachine_View // src: XBOX_RETAIL_PDB 0x82ad4158 (old: S54520_Work)
 {
     LocalM128 m_kShapeVectorData[4];
     int m_z0;
@@ -272,12 +272,12 @@ struct __declspec(align(16)) S54520_Work
     int t5c;
     int t60;
     int t64;
-    void UpdateState_00dd2df0(hkBool*, const hkpShapeContainer*, hkpMoppCode*, const ShapeRayCastQuery&, ShapeRayCastOutput*);
+    void hkpMoppLongRayVirtualMachine_queryLongRay_2(hkBool*, const hkpShapeContainer*, hkpMoppCode*, const ShapeRayCastQuery&, ShapeRayCastOutput*);
 };
 struct S54520_Frame
 {
     unsigned int m_codeStorage[16];
-    S54520_Work m_vm;
+    hkpMoppLongRayVirtualMachine_View m_vm;
 };
 } // namespace fnv_00d54520
 
@@ -315,7 +315,7 @@ hkBool hkpMoppBvTreeShape::IntersectRayWithShape(const ShapeRayCastQuery& input,
     frame.m_vm.m_z0 = 0;
     frame.m_vm.m_z1 = 0;
     reinterpret_cast<signed char&>(box.m_buildType) = 2;
-    frame.m_vm.UpdateState_00dd2df0(&out,
+    frame.m_vm.hkpMoppLongRayVirtualMachine_queryLongRay_2(&out,
                           m_child.m_childShape ? static_cast<const hkpShapeContainer*>(static_cast<const hkpShapeCollection*>(m_child.m_childShape)) : 0,
                           &box, input, &results);
     results.m_uiShapeKeyIndex--;
@@ -405,7 +405,7 @@ struct hkpMoppRayBundleVirtualMachine
     int m_80, m_84, m_88, m_8c, m_90, m_94, m_98, m_9c;
     int m_hitsFound, m_a4, m_a8, m_ac, m_earlyOutHitFraction, m_b4, m_b8, m_bc; // src: XBOX_RETAIL_PDB m_hitsFound +0xa0 (old: m_a0); m_earlyOutHitFraction +0xb0 (old: m_b0)
     int m_rayResultPtr, m_collector, m_body, m_collection, m_reindexingMask, m_d4, m_d8, m_dc; // src: XBOX_RETAIL_PDB m_rayResultPtr +0xc0 (old: m_c0); m_collector +0xc4 (old: m_c4); m_body +0xc8 (old: m_c8); m_collection +0xcc (old: m_cc); m_reindexingMask +0xd0 (old: m_d0)
-    Vector4Comparison UpdateState_00dd4870(const hkpShapeContainer* pkCollection, const hkpMoppCode* pkCode,
+    Vector4Comparison hkpMoppRayBundleVirtualMachine_queryRayBundle(const hkpShapeContainer* pkCollection, const hkpMoppCode* pkCode,
                                          const ShapeRayBundleCastInput& kInput,
                                          ShapeRayCastOutputArray& kResults,
                                          const Vector4Comparison& kRayMask) throw();
@@ -443,7 +443,7 @@ Vector4Comparison hkpMoppBvTreeShape::castRayBundleImpl(const ShapeRayBundleCast
             : (const hkpShapeContainer*)0;
 
     hkpMoppRayBundleVirtualMachine kVm;
-    Vector4Comparison kRet = kVm.UpdateState_00dd4870(pkContainer, pkCode, input, results, mask);
+    Vector4Comparison kRet = kVm.hkpMoppRayBundleVirtualMachine_queryRayBundle(pkContainer, pkCode, input, results, mask);
 
     for (int i = 0; i < 4; i++)
     {
@@ -496,7 +496,7 @@ struct S00d54720_CodeBuf
     void* unk38;
     void* unk3c;
 };
-struct S00d54720_Vm
+struct hkpMoppLongRayVirtualMachine // src: XBOX_RETAIL_PDB 0x82ad4288 (old: S00d54720_Vm)
 {
     void* unk00;
     void* unk04;
@@ -558,7 +558,7 @@ void hkpMoppBvTreeShape::CastRayWithCollector(const ShapeRayCastQuery& input, co
     }
     {
         S00d54720_Frame frame;
-        S00d54720_Vm vm;
+        hkpMoppLongRayVirtualMachine vm;
 
         frame.body.unk0c = (void*)&cdBody;
         vm.unk40 = 0;
@@ -631,7 +631,7 @@ extern "C++" LocalM128 _mm_min_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_min_ps(LocalM128 a, LocalM128 b);
 #endif
 
-struct hkMoppObbVirtualMachineD543
+struct hkpMoppObbVirtualMachine_View4 // src: XBOX_RETAIL_PDB 0x82ad2e98 (old: hkMoppObbVirtualMachineD543)
 
 {
 
@@ -669,7 +669,7 @@ void hkpMoppBvTreeShape::hkMoppBvTreeShapeBase_queryAabb(const hkAabb& aabb, hkA
     reinterpret_cast<BoundsQuad&>(kAabb.m_kMaximumCorner.m_vComponents) =
         fnv_00d54380::_mm_min_ps(maxPoint, reinterpret_cast<const BoundsQuad&>(aabb.m_kMaximumCorner.m_vComponents));
 
-    fnv_00d54380::hkMoppObbVirtualMachineD543 kQuery;
+    fnv_00d54380::hkpMoppObbVirtualMachine_View4 kQuery;
 
     kQuery.hkpMoppObbVirtualMachine_queryAabb(m_code, kAabb, &hits);
 

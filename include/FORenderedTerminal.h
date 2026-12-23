@@ -23,7 +23,7 @@ public:
 
     NiAVObject* GetTerminalScreenObject();
     NiAVObject* GetParentNodeToRender();
-    void FUN_007060d0();
+    void FORenderedTerminal_Destructor();
     void* DestroyIfFlagged(unsigned int);
     void FORenderedTerminal_FadeOut();
     void FUN_00984f60(TilePX* item);

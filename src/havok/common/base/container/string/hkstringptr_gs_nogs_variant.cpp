@@ -7,11 +7,11 @@ int __cdecl hkString_strLen(const char* s);
 char* __cdecl AllocateWithHeader(void* alloc, int size);
 void __cdecl hkString_strCpy(char* dst, const char* src);
 char* __cdecl hkString_strDup(const char* s, void* alloc);
-extern void* g_01268358;
-struct FUN_00cb0a60
+extern void* s_emptyString; // src: XBOX_RETAIL_PDB 0x830feb10 (old: g_01268358)
+struct hkStringPtr_View10 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: FUN_00cb0a60)
 {
     void* unk00;
-    FUN_00cb0a60();
+    hkStringPtr_View10();
 };
 int __cdecl hkMemoryRouter_easyFree(int, int);
 int __cdecl CallSwappedArgs(unsigned int arg0, unsigned int arg1);
@@ -95,11 +95,11 @@ template <class T, int N> struct hkInplaceArrayq
 
 
 // @fnv 0x00cb0c70
-// src: HAVOK_LIB 0x00cb0c70
+// src: XBOX_RETAIL_PDB 0x82984ab8 (was HAVOK_LIB)
 // pdb: hkStringPtr::printf | hkStringPtr.obj | debug, object-file run extension, low
 // pdb params: fmt, buf
 // pdb locals: args
-void hkStringPtr::printf_00cb0c70(const char* fmt, ...)
+void hkStringPtr::hkStringPtr_printf(const char* fmt, ...)
 {
     hkInplaceArrayq<char, 255> buf;
     hk_va_list args = (hk_va_list)&fmt + sizeof(fmt);

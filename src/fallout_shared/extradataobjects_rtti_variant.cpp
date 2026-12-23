@@ -83,7 +83,7 @@ public:
     ExtraDataList* BSFile_GetDevice(TESForm* owner, bool flag);
 };
 
-void __cdecl ResolveFormID(unsigned int* apFormID, TESFile* apFile);
+void __cdecl TESForm_AddCompileIndex(unsigned int* apFormID, TESFile* apFile);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int auiFormID);
 void __cdecl FNV_Warning(const char* apFormat, ...);
 
@@ -92,11 +92,11 @@ class BSExtraDataEx;
 
 
 // @fnv 0x00434050
-// src: XBOX_PDB 0x00434050
+// src: XBOX_RETAIL_PDB 0x8228d2a8 (was XBOX_PDB)
 // pdb: ExtraLitWaterRefs::InitItem | ExtraDataObjects.obj | retail, object-file run extension, high
 // pdb params: apOwner
 // pdb locals: preflist, pnewlist, newlist, pdata, tempint, pref
-void ExtraLitWaterRefs::InitItem_00434050(TESForm* apOwner)
+void ExtraLitWaterRefs::ExtraLitWaterRefs_InitItem(TESForm* apOwner)
 {
     BSSimpleList<TESObjectREFR*>* pNodeB8 = &kRefs;
     BSSimpleList<TESObjectREFR*> kResolved4;
@@ -104,7 +104,7 @@ void ExtraLitWaterRefs::InitItem_00434050(TESForm* apOwner)
     {
         TESObjectREFR* pItem3 = pNodeB8->GetItem();
         unsigned int auiFormId = (unsigned int)pItem3;
-        ResolveFormID(&auiFormId, apOwner->GetFile(-1));
+        TESForm_AddCompileIndex(&auiFormId, apOwner->GetFile(-1));
         TESObjectREFR* pRef = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(auiFormId));
         if (!pRef || !pRef->GetReferencePersistence())
         {

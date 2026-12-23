@@ -5,9 +5,9 @@
 #include "../../../include/SettingT.h"
 
 class INISettingCollection;
-extern SettingT<INISettingCollection> DAT_011d7450;
+extern SettingT<INISettingCollection> bCreateDebugInfo; // src: XBOX_RETAIL_PDB 0x830216f0 (old: DAT_011d7450)
 
-class GlobalObject_00869f00
+class BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
   public:
     unsigned int GetSize();

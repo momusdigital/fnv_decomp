@@ -34,6 +34,6 @@ __pragma(optimize("gsty", on))
 {
     if (apMemory != 0)
     {
-        (*reinterpret_cast<_NiAllocatorDummy**>(DAT_011f6080))->Deallocate(apMemory, 4, static_cast<size_t>(-1));
+        (*reinterpret_cast<_NiAllocatorDummy**>(NiMemManager_ms_pkMemManager))->Deallocate(apMemory, 4, static_cast<size_t>(-1));
     }
 }

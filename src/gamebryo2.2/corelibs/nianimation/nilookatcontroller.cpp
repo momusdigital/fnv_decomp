@@ -16,14 +16,15 @@ void* __cdecl NiLookAtController_GetRTTI()
     return &NiLookAtController_ms_RTTI;
 }
 
-void __cdecl FUN_00a6d290();
+void __cdecl NiTimeController_Destructor();
 extern "C" void __cdecl _delete(void* p, unsigned int flags);
 
-// Calls FUN_00a6d290, then frees this with _delete when flags has bit 0 set, and returns this.
+// Calls NiTimeController_Destructor, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a4cd40
-void* __thiscall NiLookAtController::FUN_00a4cd40(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82bb83a8
+void* __thiscall NiLookAtController::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a6d290();
+    NiTimeController_Destructor();
     if (flags & 1)
         _delete(this, 0x3c);
     return this;
@@ -31,16 +32,16 @@ void* __thiscall NiLookAtController::FUN_00a4cd40(unsigned int flags)
 
 struct BaseStub
 {
-    void FUN_00a6d830(StrArr*);
+    void NiTimeController_GetViewerStrings(StrArr*);
 };
-char* _FUN_00a7d330(const char*);
+char* NiGetViewerString_2(const char*);
 
-// Appends the string returned by _FUN_00a7d330(g_011f3f98) to pkStrings, growing its size first if it is full.
+// Appends the string returned by NiGetViewerString_2(g_011f3f98) to pkStrings, growing its size first if it is full.
 // @fnv 0x00a4cef0
 void NiLookAtController::AppendString(StrArr* pkStrings)
 {
-    ((BaseStub*)this)->FUN_00a6d830(pkStrings);
-    char* s = _FUN_00a7d330((const char*)NiLookAtController_ms_RTTI);
+    ((BaseStub*)this)->NiTimeController_GetViewerStrings(pkStrings);
+    char* s = NiGetViewerString_2((const char*)NiLookAtController_ms_RTTI);
     unsigned int sz = pkStrings->m_usSize;
     if (sz >= pkStrings->m_usMaxSize)
     {
@@ -67,8 +68,8 @@ struct TCReg
 };
 
 // @fnv 0x00a4c860
-// src: XBOX_PDB 0x00a4c860
-bool __thiscall NiLookAtController::RegisterStreamables_00a4c860(NiStream& s)
+// src: XBOX_RETAIL_PDB 0x82bb8168 (was XBOX_PDB)
+bool __thiscall NiLookAtController::NiLookAtController_RegisterStreamables(NiStream& s)
 {
     if (!((TCReg*)this)->NiTimeController_RegisterStreamables(s))
         return false;
@@ -251,7 +252,7 @@ struct StreamLayout
 };
 struct BaseLoad
 {
-    void FUN_00a6d5e0(NiStream&);
+    void NiTimeController_LoadBinary(NiStream&);
 };
 struct StreamFinish
 {
@@ -259,10 +260,10 @@ struct StreamFinish
 };
 
 // @fnv 0x00a4ce20
-// src: XBOX_PDB 0x00a4ce20
-void NiLookAtController::LoadBinary_00a4ce20(NiStream& stream)
+// src: XBOX_RETAIL_PDB 0x82bb89d8 (was XBOX_PDB)
+void NiLookAtController::NiLookAtController_LoadBinary(NiStream& stream)
 {
-    reinterpret_cast<BaseLoad*>(this)->FUN_00a6d5e0(stream);
+    reinterpret_cast<BaseLoad*>(this)->NiTimeController_LoadBinary(stream);
     StreamLayout& streamLayout = reinterpret_cast<StreamLayout&>(stream);
     if (streamLayout.version < 0x0a000102)
     {
@@ -280,7 +281,7 @@ void NiLookAtController::LoadBinary_00a4ce20(NiStream& stream)
 
 struct BaseClone
 {
-    void FUN_00a6d0c0(void* item);
+    void NiTimeController_ProcessClone(void* item);
 };
 
 // Resolves the look-at object through the cloning map after the base controller.
@@ -298,7 +299,7 @@ void NiLookAtController::LookupAndLinkItem(void* apItem)
     NiTPointerMap<NiObject*, NiObject*>* pMap;
 
     pItem = apItem;
-    reinterpret_cast<BaseClone*>(this)->FUN_00a6d0c0(pItem);
+    reinterpret_cast<BaseClone*>(this)->NiTimeController_ProcessClone(pItem);
     pMap = *reinterpret_cast<NiTPointerMap<NiObject*, NiObject*>**>(pItem);
     apItem = 0;
     pMap->GetAt(this, reinterpret_cast<NiObject*&>(apItem));
@@ -498,15 +499,15 @@ struct StreamObj
 // The base class that owns the shared stream handling.
 struct Base44
 {
-    void FUN_00a6d730(StreamObj* stream);
+    void NiTimeController_SaveBinary(StreamObj* stream);
 };
 
 // @fnv 0x00a4cea0
-// src: XBOX_PDB 0x00a4cea0
-void NiLookAtController::SaveBinary_00a4cea0(NiStream* pkStream)
+// src: XBOX_RETAIL_PDB 0x82bb8a68 (was XBOX_PDB)
+void NiLookAtController::NiLookAtController_SaveBinary(NiStream* pkStream)
 {
     StreamObj* stream = reinterpret_cast<StreamObj*>(pkStream);
-    reinterpret_cast<Base44*>(this)->FUN_00a6d730(stream);
+    reinterpret_cast<Base44*>(this)->NiTimeController_SaveBinary(stream);
     Handler* handler = stream->m250;
     {
         // The out-value is kept in an inner block on purpose: that way the
@@ -555,10 +556,10 @@ inline const LookAtFlags& Flags(const NiLookAtController* controller)
 
 struct BaseCopy
 {
-    void FUN_00a6cfe0(NiTimeController* destination, void* process);
+    void NiTimeController_CopyMembers(NiTimeController* destination, void* process);
 };
-extern int DAT_01098c14;
-void __fastcall FUN_00a6d220(void*) throw();
+extern int NiLookAtController_vftable; // src: EXE 0x01098c14 (old: DAT_01098c14)
+void __fastcall NiTimeController_Constructor(void*) throw();
 
 // The base constructor's nonthrowing entry is not declared in the shared header.
 inline NiLookAtController* AllocateLookAtController()
@@ -568,8 +569,8 @@ inline NiLookAtController* AllocateLookAtController()
     NiLookAtController* result;
     if (controller)
     {
-        FUN_00a6d220(controller);
-        *reinterpret_cast<void**>(controller) = &DAT_01098c14;
+        NiTimeController_Constructor(controller);
+        *reinterpret_cast<void**>(controller) = &NiLookAtController_vftable;
         controller->m_pkLookAt = 0;
         *reinterpret_cast<unsigned short*>(controller->m_uFlags) = 0;
         controller->m_uiObjectFlags &= ~0x40;
@@ -581,11 +582,11 @@ inline NiLookAtController* AllocateLookAtController()
 }
 
 // @fnv 0x00a4cd60
-// src: XBOX_PDB 0x00a4cd60
-NiLookAtController* NiLookAtController::CreateClone_00a4cd60(void* pkCloning)
+// src: XBOX_RETAIL_PDB 0x82bb88e0 (was XBOX_PDB)
+NiLookAtController* NiLookAtController::CreateClone(void* pkCloning)
 {
     NiLookAtController* pkClone = AllocateLookAtController();
-    reinterpret_cast<BaseCopy*>(this)->FUN_00a6cfe0(pkClone, pkCloning);
+    reinterpret_cast<BaseCopy*>(this)->NiTimeController_CopyMembers(pkClone, pkCloning);
     LookAtFlags& source = Flags(this);
     LookAtFlags& destination = Flags(pkClone);
     destination.value = source.value;
@@ -608,9 +609,9 @@ struct BaseEqual
 
 // Compares the base controller and the optional look-at object.
 // @fnv 0x00a4c890
-// src: XBOX_PDB 0x00a4c890
+// src: XBOX_RETAIL_PDB 0x82bb81e0 (was XBOX_PDB)
 // pdb: NiLookAtController::`scalar deleting destructor' | NiLookAtController.obj | retail, object-file run extension, low
-bool NiLookAtController::IsEqual_00a4c890(NiLookAtController* other)
+bool NiLookAtController::NiLookAtController_IsEqual(NiLookAtController* other)
 {
     if (!reinterpret_cast<BaseEqual*>(this)->NiTimeController_IsEqual(other))
         return false;
@@ -621,51 +622,51 @@ bool NiLookAtController::IsEqual_00a4c890(NiLookAtController* other)
     return true;
 }
 
-struct S00a4c8e0_Pt
+struct NiPoint3_View241 // src: XBOX_DEBUG_PDB 0x825c1d88 (old: S00a4c8e0_Pt)
 {
     float x, y, z;
-    S00a4c8e0_Pt()
+    NiPoint3_View241()
     {}
-    S00a4c8e0_Pt(float a, float b, float c) : x(a), y(b), z(c)
+    NiPoint3_View241(float a, float b, float c) : x(a), y(b), z(c)
     {}
-    S00a4c8e0_Pt operator-(const S00a4c8e0_Pt& b) const
+    NiPoint3_View241 operator-(const NiPoint3_View241& b) const
     {
-        return S00a4c8e0_Pt(x - b.x, y - b.y, z - b.z);
+        return NiPoint3_View241(x - b.x, y - b.y, z - b.z);
     }
-    S00a4c8e0_Pt operator+(const S00a4c8e0_Pt& b) const
+    NiPoint3_View241 operator+(const NiPoint3_View241& b) const
     {
-        return S00a4c8e0_Pt(x + b.x, y + b.y, z + b.z);
+        return NiPoint3_View241(x + b.x, y + b.y, z + b.z);
     }
-    S00a4c8e0_Pt operator*(float f) const
+    NiPoint3_View241 operator*(float f) const
     {
-        return S00a4c8e0_Pt(x * f, y * f, z * f);
+        return NiPoint3_View241(x * f, y * f, z * f);
     }
-    S00a4c8e0_Pt operator-() const
+    NiPoint3_View241 operator-() const
     {
-        return S00a4c8e0_Pt(-x, -y, -z);
+        return NiPoint3_View241(-x, -y, -z);
     }
-    S00a4c8e0_Pt& operator-=(const S00a4c8e0_Pt& p)
+    NiPoint3_View241& operator-=(const NiPoint3_View241& p)
     {
         x -= p.x;
         y -= p.y;
         z -= p.z;
         return *this;
     }
-    float Dot(const S00a4c8e0_Pt& p) const
+    float Dot(const NiPoint3_View241& p) const
     {
         return x * p.x + y * p.y + z * p.z;
     }
-    S00a4c8e0_Pt Cross(const S00a4c8e0_Pt& p) const
+    NiPoint3_View241 Cross(const NiPoint3_View241& p) const
     {
-        return S00a4c8e0_Pt(y * p.z - z * p.y, z * p.x - x * p.z, x * p.y - y * p.x);
+        return NiPoint3_View241(y * p.z - z * p.y, z * p.x - x * p.z, x * p.y - y * p.x);
     }
-    __declspec(noalias) void Unitize_004a0c10();
+    __declspec(noalias) void NiPoint3_Unitize_2();
 };
-struct S00a4c8e0_Mat
+struct NiMatrix3_View5 // src: XBOX_DEBUG_PDB 0x825e7638 (old: S00a4c8e0_Mat)
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    S00a4c8e0_Pt FUN_004b4500(const S00a4c8e0_Pt&) const;
-    S00a4c8e0_Mat FUN_00a588a0(const S00a4c8e0_Mat&) const;
+    NiPoint3_View241 NiMatrix3_OperatorMultiply_2(const NiPoint3_View241&) const;
+    NiMatrix3_View5 NiMatrix3_TransposeTimes(const NiMatrix3_View5&) const;
     void Identity()
     {
         m00 = 1;
@@ -678,19 +679,19 @@ struct S00a4c8e0_Mat
         m21 = 0;
         m22 = 1;
     }
-    void Column0(const S00a4c8e0_Pt& p)
+    void Column0(const NiPoint3_View241& p)
     {
         m00 = p.x;
         m10 = p.y;
         m20 = p.z;
     }
-    void Column1(const S00a4c8e0_Pt& p)
+    void Column1(const NiPoint3_View241& p)
     {
         m01 = p.x;
         m11 = p.y;
         m21 = p.z;
     }
-    void Column2(const S00a4c8e0_Pt& p)
+    void Column2(const NiPoint3_View241& p)
     {
         m02 = p.x;
         m12 = p.y;
@@ -698,9 +699,9 @@ struct S00a4c8e0_Mat
     }
 };
 
-extern S00a4c8e0_Mat DAT_011a9448;
-extern S00a4c8e0_Pt DAT_011a9478;
-extern S00a4c8e0_Pt DAT_011a9484;
+extern NiMatrix3_View5 NiMatrix3_IDENTITY; // src: XBOX_RETAIL_PDB 0x83043a80 (old: DAT_011a9448)
+extern NiPoint3_View241 NiPoint3_UNIT_Y; // src: XBOX_RETAIL_PDB 0x83043abc (old: DAT_011a9478)
+extern NiPoint3_View241 NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 
 inline bool NiLookAtController::GetFlip() const
 {
@@ -724,24 +725,24 @@ void NiLookAtController::Update(NiUpdateData& UpdateData)
 {
     if (!m_pkLookAt || !IsActive())
         return;
-    S00a4c8e0_Pt targetPos = reinterpret_cast<const S00a4c8e0_Pt&>(m_pkLookAt->m_kWorld.m_Translate);
+    NiPoint3_View241 targetPos = reinterpret_cast<const NiPoint3_View241&>(m_pkLookAt->m_kWorld.m_Translate);
     NiAVObject* node = reinterpret_cast<NiAVObject*>(m_pkTarget);
     NiAVObject* pParent = reinterpret_cast<NiAVObject*>(node->m_pkParent);
-    S00a4c8e0_Mat parentRot;
-    S00a4c8e0_Pt worldPos;
+    NiMatrix3_View5 parentRot;
+    NiPoint3_View241 worldPos;
     if (pParent)
     {
-        parentRot = reinterpret_cast<const S00a4c8e0_Mat&>(pParent->m_kWorld.m_Rotate);
+        parentRot = reinterpret_cast<const NiMatrix3_View5&>(pParent->m_kWorld.m_Rotate);
         float parentScale = pParent->m_kWorld.m_fScale;
-        worldPos = reinterpret_cast<const S00a4c8e0_Pt&>(pParent->m_kWorld.m_Translate) + parentRot.FUN_004b4500(reinterpret_cast<const S00a4c8e0_Pt&>(node->m_kLocal.m_Translate)) * parentScale;
+        worldPos = reinterpret_cast<const NiPoint3_View241&>(pParent->m_kWorld.m_Translate) + parentRot.NiMatrix3_OperatorMultiply_2(reinterpret_cast<const NiPoint3_View241&>(node->m_kLocal.m_Translate)) * parentScale;
     }
     else
     {
-        parentRot = DAT_011a9448;
-        worldPos = reinterpret_cast<const S00a4c8e0_Pt&>(node->m_kLocal.m_Translate);
+        parentRot = NiMatrix3_IDENTITY;
+        worldPos = reinterpret_cast<const NiPoint3_View241&>(node->m_kLocal.m_Translate);
     }
-    S00a4c8e0_Pt at = targetPos - worldPos;
-    S00a4c8e0_Mat rot;
+    NiPoint3_View241 at = targetPos - worldPos;
+    NiMatrix3_View5 rot;
     float fDistSq = at.Dot(at);
     if (fDistSq < 0.001f)
     {
@@ -749,24 +750,24 @@ void NiLookAtController::Update(NiUpdateData& UpdateData)
     }
     else
     {
-        at.Unitize_004a0c10();
-        S00a4c8e0_Pt up;
+        at.NiPoint3_Unitize_2();
+        NiPoint3_View241 up;
         float d;
         if (at.z < 1.001f && at.z > 0.9990000128746033)
         {
-            up = DAT_011a9478;
+            up = NiPoint3_UNIT_Y;
             d = at.y;
         }
         else
         {
-            up = DAT_011a9484;
+            up = NiPoint3_UNIT_Z;
             d = at.z;
         }
         up -= at * d;
-        up.Unitize_004a0c10();
+        up.NiPoint3_Unitize_2();
         if (!GetFlip())
             at = -at;
-        S00a4c8e0_Pt right = up.Cross(at);
+        NiPoint3_View241 right = up.Cross(at);
         switch (GetAxis())
         {
         case 0:
@@ -785,7 +786,7 @@ void NiLookAtController::Update(NiUpdateData& UpdateData)
             rot.Column2(at);
             break;
         }
-        rot = parentRot.FUN_00a588a0(rot);
+        rot = parentRot.NiMatrix3_TransposeTimes(rot);
     }
-    reinterpret_cast<S00a4c8e0_Mat&>(node->m_kLocal.m_Rotate) = rot;
+    reinterpret_cast<NiMatrix3_View5&>(node->m_kLocal.m_Rotate) = rot;
 }

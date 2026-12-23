@@ -166,10 +166,10 @@ public:
     static TESObjectREFR* GetTempRef();
     void RemoveExtraFromObject(TESObject*, ExtraDataList*);
     void DeleteExtraData(TESBoundObject*, ExtraDataList*);
-    ExtraDataList* FUN_004bfda0(TESForm*, int);
+    ExtraDataList* InventoryChanges_WearingObject(TESForm*, int);
     InventoryStackRecord* InventoryChanges_GetInventoryItem(TESForm*, int);
-    int GetCount_004c8fd0(int);
-    int GetCount_004c8fd0(bool);
+    int InventoryChanges_GetCount(int);
+    int InventoryChanges_GetCount(bool);
     ItemChangeShell* InventoryChanges_GetItembyIndex(int);
     ArrSI* InventoryChanges_GetWornItem(unsigned int, int);
     void InventoryChanges_InitScripts();

@@ -12,7 +12,7 @@ void BSSleep(unsigned long);
 extern OSGlobals* g_osGlobals;
 
 extern TES* g_TES;
-extern unsigned int DAT_011de70c;
+extern unsigned int ioutofmempasses; // src: XBOX_RETAIL_PDB 0x83077afc (confidence: medium) (old: DAT_011de70c)
 // pdb: class ScrapHeapManager, size 0x210 (here 0x1), 4 members
 struct ScrapHeapManager
 {
@@ -24,7 +24,7 @@ struct Worker
     bool FUN_00529ea0();
     void PurgeUnusedModels(int);
 };
-Worker* FUN_00652110();
+Worker* BSFaceGenManager_GetModelCache();
 bool BSFaceGenManager_TryLockFaceGenAccess();
 int BSFaceGenModelMap_GetFaceGenLockCount();
 void BSFaceGenManager_UnlockFaceGenAccess();
@@ -35,7 +35,7 @@ void MemoryPool_FreeUnusedPagesForAllPools_00aa7030();
 #include "../../../include/RecursiveSpinLock.h"
 extern RecursiveSpinLock DAT_011f11a0;
 
-extern IOManager* DAT_01202d98;
+extern IOManager* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 struct StateMachine
 {
     int unknown000;
@@ -131,18 +131,18 @@ int StateMachine::MemoryManager_ProcessMemoryProblem(void* apHeap, unsigned int 
     switch (aiMemoryPass)
     {
     case 0:
-        DAT_011de70c = 0;
+        ioutofmempasses = 0;
         if (mainThread)
-            g_TES->FUN_00452490(0);
+            g_TES->TES_CleanUpUnusedTextures(0);
         break;
     case 1:
         ScrapHeapManager::Instance().ScrapHeapManager_FreeAllBuffers();
         break;
     case 2:
-        if (FUN_00652110() && FUN_00652110()->FUN_00529ea0() && BSFaceGenManager_TryLockFaceGenAccess())
+        if (BSFaceGenManager_GetModelCache() && BSFaceGenManager_GetModelCache()->FUN_00529ea0() && BSFaceGenManager_TryLockFaceGenAccess())
         {
             if (BSFaceGenModelMap_GetFaceGenLockCount() == 1)
-                FUN_00652110()->PurgeUnusedModels(0);
+                BSFaceGenManager_GetModelCache()->PurgeUnusedModels(0);
             BSFaceGenManager_UnlockFaceGenAccess();
         }
         break;
@@ -154,7 +154,7 @@ int StateMachine::MemoryManager_ProcessMemoryProblem(void* apHeap, unsigned int 
                 aiMemoryPass = aiMemoryPass - 1;
             else
                 g_TES->TES_ClearAllCells(1, 0);
-            g_TES->FUN_00452490(0);
+            g_TES->TES_CleanUpUnusedTextures(0);
             SetTlsFlag(1);
             GarbageCollector_ClearAll(1);
         }
@@ -183,20 +183,20 @@ int StateMachine::MemoryManager_ProcessMemoryProblem(void* apHeap, unsigned int 
         if (!mainThread)
         {
             state = 6;
-            if (DAT_011de70c < 15000)
+            if (ioutofmempasses < 15000)
             {
-                if (DAT_01202d98->CallSlotMethod(0) == gm_GetCurrentThreadId())
+                if (pIOManager->CallSlotMethod(0) == gm_GetCurrentThreadId())
                 {
-                    DAT_01202d98->IOManager_PauseThread(0);
-                    DAT_01202d98->CallElementAt(0);
+                    pIOManager->IOManager_PauseThread(0);
+                    pIOManager->CallElementAt(0);
                 }
-                if (DAT_01202d98->CallSlotMethod(1) == gm_GetCurrentThreadId())
+                if (pIOManager->CallSlotMethod(1) == gm_GetCurrentThreadId())
                 {
-                    DAT_01202d98->IOManager_PauseThread(1);
-                    DAT_01202d98->CallElementAt(1);
+                    pIOManager->IOManager_PauseThread(1);
+                    pIOManager->CallElementAt(1);
                 }
                 BSSleep(1);
-                DAT_011de70c = DAT_011de70c + 1;
+                ioutofmempasses = ioutofmempasses + 1;
                 aiMemoryPass = aiMemoryPass - 1;
                 break;
             }

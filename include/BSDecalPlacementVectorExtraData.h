@@ -14,7 +14,7 @@ class BSDecalPlacementVectorExtraData : public NiIntegerExtraData
 
         ExtraList();
         ~ExtraList();
-        void ReleaseStorage_00c64710();
+        void NiTPointerListBase_RemoveAll_3();
     };
 
     BSDecalPlacementVectorExtraData(int iValue);

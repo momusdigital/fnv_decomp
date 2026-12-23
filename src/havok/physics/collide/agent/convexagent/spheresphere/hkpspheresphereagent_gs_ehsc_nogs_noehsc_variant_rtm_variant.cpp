@@ -14,9 +14,9 @@ struct S_00d3f660_Owner
     virtual void v4();
     virtual void Release(unsigned short id, void* arg);
 };
-struct S_00d3f660
+struct hkpSphereSphereAgent // src: XBOX_RETAIL_PDB 0x82a274d8 (old: S_00d3f660)
 {
-    virtual ~S_00d3f660();
+    virtual ~hkpSphereSphereAgent();
     int unk4;
     S_00d3f660_Owner* unk8;
     unsigned short unkC;
@@ -209,7 +209,7 @@ struct __declspec(align(16)) S_00d3fb20_Vector4
     }
 };
 
-extern S_00d3fb20_Vector4 DAT_01268370;
+extern S_00d3fb20_Vector4 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 struct __declspec(align(16)) S_00d3fb20_Transform
 {
@@ -349,7 +349,7 @@ void __cdecl hkpSphereSphereAgent_staticGetClosestPoints(const S_00d3fb20_CdBody
         else
         {
             dist = 0.0f;
-            event.m_kPoint.m_vSeparatingNormal.setXYZ(DAT_01268370);
+            event.m_kPoint.m_vSeparatingNormal.setXYZ(hkTransformIdentity);
         }
         float w = S_00d3fb20_W(dist, sphereB->getRadius(), sphereA->getRadius());
         event.m_kPoint.m_vContactPosition.setAddMul4(posB, event.m_kPoint.m_vSeparatingNormal, sphereB->getRadius());

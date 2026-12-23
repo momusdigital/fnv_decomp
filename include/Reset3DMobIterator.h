@@ -13,7 +13,7 @@ public:
     bool cFlags; // src: XBOX_RETAIL_PDB +0xc (old: reset)
 
     Reset3DMobIterator();
-    void Tesscriptfunctions_UpdateState_005d8b10();
+    void MobIterOperator_Constructor();
     void FUN_006ecd40(int);
     virtual void Operate(MobileObject* mobile);
     void operator()(Actor* actor);

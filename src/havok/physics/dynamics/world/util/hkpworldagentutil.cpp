@@ -516,9 +516,9 @@ struct S_00cc0ed0_Blocks
     int m60;
 };
 
-void __cdecl DispatchSlotCallback(S_00cc0ed0_Rec* r, float a, float b, int c);
+void __cdecl hkAgentNnMachine_WarpTimeInAgent(S_00cc0ed0_Rec* r, float a, float b, int c);
 
-// Iterates over the block pointers in m5c, calling DispatchSlotCallback on each record up to the block end (m58 for the last block, 0x200 otherwise).
+// Iterates over the block pointers in m5c, calling hkAgentNnMachine_WarpTimeInAgent on each record up to the block end (m58 for the last block, 0x200 otherwise).
 // @fnv 0x00cc0ed0
 // src: XBOX_RETAIL_PDB 0x00cc0ed0
 // pdb: hkpWorldAgentUtil::warpTime | hkpWorldAgentUtil.obj | retail, call graph, high
@@ -543,7 +543,7 @@ void __cdecl hkpWorldAgentUtil_warpTime(S_00cc0ed0_Blocks* island, float oldTime
             }
             while ((char*)p < end)
             {
-                DispatchSlotCallback(p, oldTime, newTime, collisionInput);
+                hkAgentNnMachine_WarpTimeInAgent(p, oldTime, newTime, collisionInput);
                 p = (S_00cc0ed0_Rec*)((char*)p + p->size);
             }
         } while (i < island->m60);
@@ -663,7 +663,7 @@ struct S_00cc0f40_In
 };
 void __cdecl hkpWorldOperationUtil_mergeIslands(int a, S_00cc0f40_Body* entityA, S_00cc0f40_Body* entityB);
 S_00cc0f40_Coll* __cdecl hkAgentMachine_processTransformedShapes(S_00cc0f40_Coll* cdBody, void* newCdBodies, void* newMotionStates, int numSlots, char* cdBodyHasTransformFlag);
-void __cdecl GetNodePairValue(S_00cc0f40_Coll* a, S_00cc0f40_Coll* b, S_00cc0f40_In* in, int* o1, int* o2);
+void __cdecl hkAgentNnMachine_GetAgentType(S_00cc0f40_Coll* a, S_00cc0f40_Coll* b, S_00cc0f40_In* in, int* o1, int* o2);
 void __cdecl hkAgentNnMachine_CreateAgent(S_00cc0f40_Body* track, S_00cc0f40_Coll* collA, S_00cc0f40_Coll* firstNonTransformBodyA, S_00cc0f40_Coll* collB,
                           S_00cc0f40_Coll* firstNonTransformBodyB, S_00cc0f40_Flag cdBodyHasTransformFlag, int v, S_00cc0f40_In* in, int mgr);
 // Resolves the bodies behind two collision objects, swaps them if needed, calls the table's v3 handler and passes the result to FUN_00cfe8a0.
@@ -694,7 +694,7 @@ void __cdecl hkpWorldAgentUtil_addAgent(S_00cc0f40_Coll* collA, S_00cc0f40_Coll*
     if (collB->type->kind == 0xf)
         s2 = hkAgentMachine_processTransformedShapes(collB, outB, bufB, 4, &flag.v);
     int swap, o;
-    GetNodePairValue(s1, s2, input, &o, &swap);
+    hkAgentNnMachine_GetAgentType(s1, s2, input, &o, &swap);
     if (swap)
     {
         S_00cc0f40_Coll* pTemp = collA;

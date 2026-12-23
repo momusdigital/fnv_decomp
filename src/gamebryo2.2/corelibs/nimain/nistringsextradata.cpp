@@ -15,7 +15,7 @@ void* __cdecl NiStringsExtraData_GetRTTI()
     return &NiStringsExtraData_ms_RTTI;
 }
 
-extern int DAT_010a0134;
+extern int NiStringsExtraData_vftable; // src: EXE 0x010a0134 (old: DAT_010a0134)
 
 // @fnv 0x00a94930
 // src: EXE 0x00a94930
@@ -27,8 +27,8 @@ void* __cdecl NiStringsExtraData_CreateObject()
     if (p)
     {
         NiExtraData* pExtraData = static_cast<NiExtraData*>(p);
-        pExtraData->FUN_00a7b2e0();
-        *static_cast<void**>(p) = &DAT_010a0134;
+        pExtraData->NiExtraData_Constructor();
+        *static_cast<void**>(p) = &NiStringsExtraData_vftable;
         *(static_cast<int*>(p) + 4) = 0;
         *(static_cast<int*>(p) + 3) = 0;
         return p;
@@ -42,18 +42,19 @@ void __cdecl NiFreeAlias(void*);
 // pdb locals: i
 void __thiscall NiStringsExtraData::FreeStrings()
 {
-    *reinterpret_cast<void**>(this) = &DAT_010a0134;
+    *reinterpret_cast<void**>(this) = &NiStringsExtraData_vftable;
     for (unsigned int i = 0; i < m_uiItemCount; ++i)
         NiFreeAlias(m_ppData[i]);
     NiFreeAlias(m_ppData);
     m_ppData = 0;
-    DestroyFields_00a7b300();
+    NiExtraData_Destructor();
 }
 
 // Calls FreeStrings, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a94970
+// src: XBOX_RETAIL_PDB 0x82c3bbe0
 // pdb: NiStringsExtraData::`scalar deleting destructor' | NiStringsExtraData.obj | retail, object-file gap fill, high
-void* __thiscall NiStringsExtraData::FUN_00a94970(unsigned int flags)
+void* __thiscall NiStringsExtraData::ScalarDeletingDestructor(unsigned int flags)
 {
     FreeStrings();
     if (flags & 1)
@@ -103,7 +104,7 @@ void __thiscall NiStringsExtraData::CopyMembers(NiStringsExtraData* pDest, void*
     }
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl _NiMalloc_2(unsigned int size);
 
 static __forceinline void BinRead(NiBinaryStream* b, void* v, unsigned int bytes, unsigned int n)
 {
@@ -125,7 +126,7 @@ void NiStringsExtraData::LoadStringArray(NiStream* kStream)
     LoadU32(kStream, &m_uiItemCount, 1);
     if (m_uiItemCount > 0)
     {
-        m_ppData = (void**)_NiMalloc_00aa1070(m_uiItemCount * 4);
+        m_ppData = (void**)_NiMalloc_2(m_uiItemCount * 4);
         for (unsigned int i = 0; i < m_uiItemCount; i++)
         {
             m_ppData[i] = 0;
@@ -141,7 +142,7 @@ void NiStringsExtraData::LoadStringArray(NiStream* kStream)
 extern "C" void* NiStringsExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5ebc (old: g_011f5ebc)
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
-char* __cdecl NiGetViewerString_00a7d510(const char* pcPrefix, unsigned int uiValue);
+char* __cdecl NiGetViewerString_8(const char* pcPrefix, unsigned int uiValue);
 char* __cdecl ViewerStringStr(const char* pcPrefix, const char* pcValue);
 
 struct ViewerStringArray
@@ -174,15 +175,15 @@ struct ExtraDataViewerBase : NiExtraData
 
 // Appends the base viewer strings, the m_uiSize value and one formatted string per m_ppcValue entry to the viewer string array.
 // @fnv 0x00a94ae0
-// src: XBOX_PDB 0x00a94ae0
+// src: XBOX_RETAIL_PDB 0x82c3be00 (was XBOX_PDB)
 // pdb: NiStringsExtraData::GetViewerStrings | NiStringsExtraData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 // pdb locals: i
-void NiStringsExtraData::GetViewerStrings_00a94ae0(ViewerStringArray* pStrings)
+void NiStringsExtraData::NiStringsExtraData_GetViewerStrings(ViewerStringArray* pStrings)
 {
     reinterpret_cast<ExtraDataViewerBase*>(this)->ExtraDataViewerBase::GetViewerStrings(pStrings);
     pStrings->Add(NiViewerStrings_NiGetViewerString_Title((const char*)NiStringsExtraData_ms_RTTI));
-    pStrings->Add(NiGetViewerString_00a7d510("m_uiSize", m_uiSize));
+    pStrings->Add(NiGetViewerString_8("m_uiSize", m_uiSize));
     for (unsigned int i = 0; i < m_uiSize; i++)
     {
         char* pcValue = ViewerStringStr("m_ppcValue[i]", m_ppcValue[i]);
@@ -210,24 +211,24 @@ void NiStringsExtraData::GetViewerStrings_00a94ae0(ViewerStringArray* pStrings)
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_010a0134;
+extern int NiStringsExtraData_vftable; // src: EXE 0x010a0134 (old: DAT_010a0134)
 
 static __forceinline NiStringsExtraData* InitializeStringsExtraData(void* memory) throw()
 {
     NiStringsExtraData* p = static_cast<NiStringsExtraData*>(memory);
-    p->NiExtraData::FUN_00a7b2e0();
-    *reinterpret_cast<void**>(p) = &DAT_010a0134;
+    p->NiExtraData::NiExtraData_Constructor();
+    *reinterpret_cast<void**>(p) = &NiStringsExtraData_vftable;
     p->m_ppData = 0;
     p->m_uiItemCount = 0;
     return p;
 }
 
 // @fnv 0x00a94990
-// src: XBOX_PDB 0x00a94990
+// src: XBOX_RETAIL_PDB 0x82c3bc38 (was XBOX_PDB)
 // pdb: NiStringsExtraData::CreateClone | NiStringsExtraData.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiStringsExtraData* NiStringsExtraData::CreateClone_00a94990(void* kCloning)
+NiStringsExtraData* NiStringsExtraData::CreateClone(void* kCloning)
 {
     void* memory = Object_DispatchCommandFour(0x14);
     NiStringsExtraData* p = memory ? InitializeStringsExtraData(memory) : 0;
@@ -254,11 +255,11 @@ template <class T> inline void SaveBinaryValue(NiStream& kStream, const T& value
 }
 
 // @fnv 0x00a949f0
-// src: XBOX_PDB 0x00a949f0
+// src: XBOX_RETAIL_PDB 0x82c3bca0 (was XBOX_PDB)
 // pdb: NiStringsExtraData::SaveBinary | NiStringsExtraData.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: i
-void NiStringsExtraData::SaveBinary_00a949f0(NiStream& kStream)
+void NiStringsExtraData::NiStringsExtraData_SaveBinary(NiStream& kStream)
 {
     NiExtraData::SaveBinary(kStream);
     SaveBinaryValue(kStream, m_uiSize);

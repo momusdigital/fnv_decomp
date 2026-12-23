@@ -16,7 +16,7 @@ void __cdecl hkPredGskCylinderAgent3_process(void);
 void __cdecl hkConvexListAgent3_process(void);
 void __cdecl hkListAgent3_process(void);
 void __fastcall hkBvTreeAgent3_process(void*, int, void*, int);
-void __cdecl process_00d35770(void);
+void __cdecl hkpCollectionCollectionAgent3_process(void);
 void __cdecl hkpCollectionAgent3_process(void);
 int __cdecl hkpSaveContactPointsUtil_getSerializedAgentType(void* p);
 struct D10710Object
@@ -66,7 +66,7 @@ struct Item
     unsigned key;
     Object* object;
 };
-struct FUN_00dcb550_class
+struct StructArrayImplementation_View2 // src: XBOX_RETAIL_PDB 0x82ac80b0 (old: FUN_00dcb550_class)
 {
     virtual void slot0();
     virtual void slot1();
@@ -1607,36 +1607,36 @@ struct S_00dcdd80_Heap
     virtual void unk00();
     virtual void* AllocateMemoryBlock(int nbytes);
 };
-struct S_00dcdd80_Router
+struct hkMemoryRouter_View10 // src: XBOX_RETAIL_PDB 0x82953860 (old: S_00dcdd80_Router)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
     S_00dcdd80_Heap* m_pStreamAllocator;
-    static S_00dcdd80_Router& hkMemoryRouter_getInstance();
+    static hkMemoryRouter_View10& hkMemoryRouter_getInstance();
     S_00dcdd80_Heap& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-struct S_00dcdd80_RefObj
+struct hkReferencedObject_View60 // src: XBOX_RETAIL_PDB 0x8295f080 (old: S_00dcdd80_RefObj)
 {
     void* vtbl;
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     static void* operator new(unsigned int nbytes)
     {
-        S_00dcdd80_RefObj* b =
-            static_cast<S_00dcdd80_RefObj*>(S_00dcdd80_Router::hkMemoryRouter_getInstance().heap().AllocateMemoryBlock(nbytes));
+        hkReferencedObject_View60* b =
+            static_cast<hkReferencedObject_View60*>(hkMemoryRouter_View10::hkMemoryRouter_getInstance().heap().AllocateMemoryBlock(nbytes));
         b->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return b;
     }
     static void operator delete(void*, unsigned int)
     {}
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-struct FUN_00dce930 : S_00dcdd80_RefObj
+struct hkpSerializedAgentNnEntry_View2 : hkReferencedObject_View60 // src: XBOX_RETAIL_PDB 0x82acf120 (old: FUN_00dce930)
 {
     int unk08;
     int unk0C;
@@ -1716,7 +1716,7 @@ struct FUN_00dce930 : S_00dcdd80_RefObj
     int unk134;
     int unk138;
     int unk13C;
-    FUN_00dce930() throw();
+    hkpSerializedAgentNnEntry_View2() throw();
 };
 struct S_00dcdd80_WorldObj
 {
@@ -1782,18 +1782,18 @@ struct S_00dcdd80_Item
     int unk0C;
     S_00dcdd80_Collidable* unk10;
 };
-struct S_00dcdd80_Listener
+struct hkpPhysicsSystemWithContacts_View3 // src: XBOX_RETAIL_PDB 0x82acf540 (old: S_00dcdd80_Listener)
 {
-    void addContact(FUN_00dce930* c);
+    void addContact(hkpSerializedAgentNnEntry_View2* c);
 };
-int __cdecl hkpSaveContactPointsUtil_serializeCollisionEntry(void* input, S_00dcdd80_Item* entry, int collisionInput, FUN_00dce930* serializedEntryOut);
+int __cdecl hkpSaveContactPointsUtil_serializeCollisionEntry(void* input, S_00dcdd80_Item* entry, int collisionInput, hkpSerializedAgentNnEntry_View2* serializedEntryOut);
 static inline S_00dcdd80_WorldObj* S_00dcdd80_getRigidBody(S_00dcdd80_Collidable* c)
 {
     if (c->m_type == 1)
         return (S_00dcdd80_WorldObj*)c->getOwner();
     return 0;
 }
-void hkpSaveContactPointsUtil_saveContactPoints_00dcdd80(void* input, S_00dcdd80_Item** entries, int numEntries, S_00dcdd80_Listener* sys);
+void hkpSaveContactPointsUtil_saveContactPoints_2(void* input, S_00dcdd80_Item** entries, int numEntries, hkpPhysicsSystemWithContacts_View3* sys);
 struct LocalContext
 {
     void* vtable;
@@ -1809,7 +1809,7 @@ struct FUN_00dce7e0_local
     int unk04;
     int unk08;
     int unk0c;
-    void __thiscall FUN_00dce840(void*, void*);
+    void __thiscall hkEntitySelectorListed_Constructor(void*, void*);
     void __thiscall ProcessArgument(int);
     void __thiscall Object_DoNothing();
 };
@@ -2020,7 +2020,7 @@ struct S_00dcda40_Arr
     void Search(S_00dcda40_Heap& h, int idx, void* src, int n);
     __forceinline S_00dcda40_Arr(const S_00dcda40_Arr& other) : data(0), size(0), cap(0x80000000)
     {
-        S_00dcda40_Heap& heap = (S_00dcda40_Heap&)S_00dcdd80_Router::hkMemoryRouter_getInstance().heap();
+        S_00dcda40_Heap& heap = (S_00dcda40_Heap&)hkMemoryRouter_View10::hkMemoryRouter_getInstance().heap();
         if ((cap & 0x3fffffff) < other.size)
         {
             if ((cap & 0x80000000) == 0)
@@ -2041,7 +2041,7 @@ struct S_00dcda40_Arr
         int count = other.size;
         void* src = other.data;
         int at = size;
-        S_00dcda40_Heap& heap = (S_00dcda40_Heap&)S_00dcdd80_Router::hkMemoryRouter_getInstance().heap();
+        S_00dcda40_Heap& heap = (S_00dcda40_Heap&)hkMemoryRouter_View10::hkMemoryRouter_getInstance().heap();
         Search(heap, at, src, count);
     }
 };
@@ -2075,7 +2075,7 @@ struct S_00dcda40_World
     int unk74;
     int unk78;
 };
-void __cdecl ProcessCollisionRecords(void* input, S_00dcda40_World* world, S_00dcdd80_Listener* sys);
+void __cdecl ProcessCollisionRecords(void* input, S_00dcda40_World* world, hkpPhysicsSystemWithContacts_View3* sys);
 
 struct LinkedCollidable;
 
@@ -2095,7 +2095,7 @@ struct EntryArray
     {}
     __forceinline ~EntryArray()
     {
-        _clearAndDeallocate((S_00dcda40_Heap&)S_00dcdd80_Router::hkMemoryRouter_getInstance().heap());
+        _clearAndDeallocate((S_00dcda40_Heap&)hkMemoryRouter_View10::hkMemoryRouter_getInstance().heap());
     }
     __forceinline void _clearAndDeallocate(S_00dcda40_Heap& alloc)
     {
@@ -2148,19 +2148,19 @@ struct PointerMap
     }
     void reserve(int numElements)
     {
-        EnsureCapacity(S_00dcdd80_Router::hkMemoryRouter_getInstance().heap(), numElements);
+        EnsureCapacity(hkMemoryRouter_View10::hkMemoryRouter_getInstance().heap(), numElements);
     }
     void insert(LinkedCollidable* key, int val)
     {
-        hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(S_00dcdd80_Router::hkMemoryRouter_getInstance().heap(), key, val);
+        hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(hkMemoryRouter_View10::hkMemoryRouter_getInstance().heap(), key, val);
     }
     void clear()
     {
-        ProcessArgument(S_00dcdd80_Router::hkMemoryRouter_getInstance().heap());
+        ProcessArgument(hkMemoryRouter_View10::hkMemoryRouter_getInstance().heap());
     }
 };
 
-__forceinline int AddAgentHelper(void* a, const CollisionKeyEntry& e, int c, FUN_00dce930* agent)
+__forceinline int AddAgentHelper(void* a, const CollisionKeyEntry& e, int c, hkpSerializedAgentNnEntry_View2* agent)
 {
     return hkpSaveContactPointsUtil_serializeCollisionEntry(a, e.m_pAgentEntry, c, agent);
 }
@@ -2170,7 +2170,7 @@ __forceinline int AddAgentHelper(void* a, const CollisionKeyEntry& e, int c, FUN
 // pdb: hkpSaveContactPointsUtil::saveContactPoints | hkpSaveContactPointsUtil.obj | retail, object-file gap fill, high
 // pdb params: input, world, sys
 // pdb locals: islands
-void __cdecl hkpSaveContactPointsUtil_saveContactPoints(void* input, BodyEntity** entities, int numEntities, S_00dcdd80_Listener* sys)
+void __cdecl hkpSaveContactPointsUtil_saveContactPoints(void* input, BodyEntity** entities, int numEntities, hkpPhysicsSystemWithContacts_View3* sys)
 {
     S_00dcdd80_World2* world = entities[0]->m_pOwningWorld;
     PointerMap map;
@@ -2188,10 +2188,10 @@ void __cdecl hkpSaveContactPointsUtil_saveContactPoints(void* input, BodyEntity*
             CollisionKeyEntry& entry = entries[j];
             if (!map.isValid(map.FindSlot(entry.m_pCollidable)))
             {
-                FUN_00dce930* agent = new FUN_00dce930();
+                hkpSerializedAgentNnEntry_View2* agent = new hkpSerializedAgentNnEntry_View2();
                 if (!AddAgentHelper(input, entry, world->unk78, agent))
                     sys->addContact(agent);
-                agent->FUN_00c905b0();
+                agent->hkReferencedObject_removeReference();
             }
         }
     }

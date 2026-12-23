@@ -56,8 +56,8 @@ extern __m128 DAT_010c44d0;
 extern void __cdecl hk1dAngularBilateralConstraintBuildJacobian(ThreeVectors*, int, int);
 
 // @fnv 0x00d6c470
-// src: GUESS 0x00d6c470 (confidence: low)
-static void Runtime_UpdateState_00d6c470(const FaceCode* face, const __m128* normals, const unsigned char* points,
+// src: XBOX_RETAIL_PDB 0x82a5e8a8
+static void buildJacobianFrom2dAngAtom(const FaceCode* face, const __m128* normals, const unsigned char* points,
                                               int a, int b)
 {
     unsigned int index = face->index;
@@ -83,7 +83,7 @@ extern "C" int getA();
 extern "C" int getB();
 void invoke()
 {
-    Runtime_UpdateState_00d6c470(getFace(), getNormals(), getPoints(), getA(), getB());
+    buildJacobianFrom2dAngAtom(getFace(), getNormals(), getPoints(), getA(), getB());
 }
 }  // namespace fnv_00d6c470
 
@@ -112,8 +112,8 @@ struct Triple
 };
 
 // @fnv 0x00d6c500
-// src: GUESS 0x00d6c500 (confidence: low)
-static void Object_ProcessEntries_00d6c500(Span* span, int a1, Box base, Box p10, int a2)
+// src: XBOX_RETAIL_PDB 0x82a5e950
+static void buildJacobianFromAngAtom(Span* span, int a1, Box base, Box p10, int a2)
 {
     char* b = base.p;
     for (int i = span->start; i < span->start + span->count; ++i)
@@ -135,6 +135,6 @@ extern int g_sink;
 
 void zz_call()
 {
-    Object_ProcessEntries_00d6c500(g_span, g_a1, g_base, g_p10, g_a2);
+    buildJacobianFromAngAtom(g_span, g_a1, g_base, g_p10, g_a2);
     g_sink = 1;
 }

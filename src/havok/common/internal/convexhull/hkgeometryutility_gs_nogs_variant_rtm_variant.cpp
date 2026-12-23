@@ -5,7 +5,7 @@ typedef ::__m128 LocalM128;
 
 // src/havok/common/internal/convexhull/hkgeometryutility_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_View3 // src: XBOX_RETAIL_PDB 0x82a68828 (old: FUN_00d5a5e0_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -18,7 +18,7 @@ struct FUN_00d5a5e0_ctxA
     void SetB(int inputs, int geometry);
     void FinishA();
 };
-struct FUN_00d5a5e0_ctxB
+struct hkgpConvexHull_BuildConfig // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a5e0_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -30,7 +30,7 @@ struct FUN_00d5a5e0_ctxB
     void InitB();
 };
 void __cdecl InitAndSetB(void* a1, int a2);
-struct FUN_00d5a630_ctxA
+struct hkgpConvexHull_View // src: XBOX_RETAIL_PDB 0x82a68620 (old: FUN_00d5a630_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -45,7 +45,7 @@ struct FUN_00d5a630_ctxA
     void SetC(int a3);
     void FinishA();
 };
-struct FUN_00d5a630_ctxB
+struct hkgpConvexHull_BuildConfig_View // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a630_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -172,7 +172,7 @@ struct __declspec(align(16)) S00d5c060_Result
 };
 char* __cdecl AllocateWithHeader(D5C110Allocator* alloc, int size);
 char* __cdecl hkMemoryRouter_easyFree(D5C110Allocator* owner, char* data);
-void __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(S00d5c060_Result* self, char* data, int count, int flags, float scale);
+void __cdecl miniSphereRecurseCall(S00d5c060_Result* self, char* data, int count, int flags, float scale);
 S00d5c060_Result hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* stridedVertsIn, float radiusEpsilon);
 
 extern "C" LocalM128 _mm_load_ps(const float*);
@@ -219,8 +219,8 @@ static __forceinline int S00d5a6e0_FindCol(const float* sub, int start)
 }
 
 // @fnv 0x00d5a6e0
-// src: GUESS 0x00d5a6e0 (confidence: low)
-hkBool __cdecl Object_ProcessEntries_00d5a6e0(float m[3][4], int maxIterations)
+// src: XBOX_RETAIL_PDB 0x82a49460
+hkBool __cdecl makeEigenvectors(float m[3][4], int maxIterations)
 {
     float maxLen = 0.0f;
     for (int i = 0; i < 3; i++)
@@ -430,8 +430,8 @@ template <typename T> inline T* S00d5ae60_addByteOffset(T* base, long offset)
 }
 
 // @fnv 0x00d5ae60
-// src: GUESS 0x00d5ae60 (confidence: low)
-static void Object_ProcessEntries_00d5ae60(const float* verts, int numVerts, int striding,
+// src: XBOX_RETAIL_PDB 0x82a489d8 (confidence: medium)
+static void makeOBBUsingAxes(const float* verts, int numVerts, int striding,
                                               S00d5ae60_Vector4& halfExtents, const S00d5ae60_Vector4* axes,
                                               S00d5ae60_Vector4& center)
 {
@@ -496,5 +496,5 @@ struct S00d5ae60_Strided
 void S00d5ae60_calcObb(const S00d5ae60_Strided& sv, S00d5ae60_Vector4& halfExtents, S00d5ae60_Vector4* axes,
                        S00d5ae60_Vector4& center)
 {
-    Object_ProcessEntries_00d5ae60(sv.m_kVertices, sv.m_iStridedVertexCount, sv.m_iVertexStride, halfExtents, axes, center);
+    makeOBBUsingAxes(sv.m_kVertices, sv.m_iStridedVertexCount, sv.m_iVertexStride, halfExtents, axes, center);
 }

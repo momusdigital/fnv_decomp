@@ -14,11 +14,11 @@ class NiOBBNode
 public:
     virtual ~NiOBBNode();
     virtual bool IsTerminalNode();
-    virtual bool CompareTreeRecursive(NiOBBNode* pTestNode, char* pkObj0, char* pkObj1,
+    virtual bool NiOBBNode_TestCollision(NiOBBNode* pTestNode, char* pkObj0, char* pkObj1,
                                       int iMaxDepth, int iTestMaxDepth, int uiChangeStamp0, int uiChangeStamp1);
     virtual int Intersect(NiOBBNode* other, void* a2, void* a3, void* a4, void* a5,
                           int depthA, Depth depthB, int idA, int idB, void* a10);
-    virtual int TestChildren(void* origin, void* dir, int pick, int bIntersects, void* pObj, int uiChangeStamp);
+    virtual int NiOBBNode_FindIntersections(void* origin, void* dir, int pick, int bIntersects, void* pObj, int uiChangeStamp);
 
     struct BoundsMatrix
     {

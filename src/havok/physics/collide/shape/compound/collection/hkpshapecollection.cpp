@@ -29,13 +29,13 @@ int hkpShapeCollection_L::hkpShapeCollection_getContainer()
     return 0;
 }
 
-extern char const* const DAT_01268910;
+extern char const* const hkpShapeClass; // src: XBOX_RETAIL_PDB 0x830fef90 (old: DAT_01268910)
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const* collector, char const* const* cls);
 // @fnv 0x00d213e0
 // src: XBOX_PDB 0x00d213e0
 void __cdecl hkpShapeCollection_calcContentStatistics(char const* const* first, char const* const* ignored)
 {
-    hkReferencedObject_calcContentStatistics(first, &DAT_01268910);
+    hkReferencedObject_calcContentStatistics(first, &hkpShapeClass);
 }
 
 // @fnv 0x00d213f0
@@ -68,8 +68,8 @@ struct MemorySystem
     unsigned int field0c;
     Allocator* allocator;
 };
-extern char DAT_010c6fb0;
-extern char DAT_0102e388;
+extern char hkpShapeContainer_vftable; // src: EXE 0x010c6fb0 (old: DAT_010c6fb0)
+extern char hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 struct Holder
 {
     void* vtable;
@@ -86,8 +86,8 @@ struct Holder
 // pdb: hkpShapeCollection::`scalar deleting destructor' | hkpShapeCollection.obj | retail, vtable slot, high
 Holder* __thiscall Holder::Destroy(unsigned char flags)
 {
-    shapeVtable = &DAT_010c6fb0;
-    vtable = &DAT_0102e388;
+    shapeVtable = &hkpShapeContainer_vftable;
+    vtable = &hkBaseObject_vftable;
     if ((flags & 1) != 0)
     {
         MemorySystem* memory = hkMemoryRouter_getInstance();
@@ -110,7 +110,7 @@ struct hkBoolRet
     {}
 };
 
-class FUN_00d21450_Class : public hkpShapeCollection
+class hkpShapeCollection_View4 : public hkpShapeCollection // src: XBOX_RETAIL_PDB 0x82a058e0 (old: FUN_00d21450_Class)
 {
   public:
     hkBoolRet hkpShapeCollection_castRayImpl(const ShapeRayCastQuery& input, ShapeRayCastOutput& results) const;
@@ -150,7 +150,7 @@ struct ShapeRayCastOutput
 // pdb: hkpShapeCollection::castRayImpl | hkpShapeCollection.obj | retail, upstream name already matches, high
 // pdb params: input, results
 // pdb locals: shapeBuffer
-hkBoolRet FUN_00d21450_Class::hkpShapeCollection_castRayImpl(const ShapeRayCastQuery& input, ShapeRayCastOutput& results) const
+hkBoolRet hkpShapeCollection_View4::hkpShapeCollection_castRayImpl(const ShapeRayCastQuery& input, ShapeRayCastOutput& results) const
 {
     volatile unsigned int time;
     hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
@@ -473,17 +473,18 @@ struct WeldingAndType
     }
 };
 
-class FUN_00d21410 : public hkpShape_ctor, public hkpShapeContainer
+class hkpShapeCollection_View3 : public hkpShape_ctor, public hkpShapeContainer // src: XBOX_RETAIL_PDB 0x82a05898 (old: FUN_00d21410)
 {
   public:
     WeldingAndType m_info;
-    FUN_00d21410(int type, char collectionType);
-    ~FUN_00d21410();
+    hkpShapeCollection_View3(int type, char collectionType);
+    ~hkpShapeCollection_View3();
     virtual int hkpShapeCollection_getContainer();
 };
 
 // Constructs a shape object, initializing the reference count, user data, type, and collection type fields.
 // @fnv 0x00d21410
-FUN_00d21410::FUN_00d21410(int type, char collectionType)
+// src: XBOX_RETAIL_PDB 0x82a05898
+hkpShapeCollection_View3::hkpShapeCollection_View3(int type, char collectionType)
     : hkpShape_ctor(type), hkpShapeContainer(), m_info(collectionType)
 {}

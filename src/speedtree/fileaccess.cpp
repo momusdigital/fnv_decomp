@@ -66,7 +66,7 @@ struct FUN_00b3ed20_range
 
 unsigned int __cdecl FUN_00ec7c56(void);
 
-struct FUN_00b3ed20_cls
+struct CTreeFileAccess_View5 // src: XBOX_DEBUG_PDB 0x8309d0d8 (old: FUN_00b3ed20_cls)
 {
     unsigned int m_nCursor;
     FUN_00b3ed20_range m_range;
@@ -77,7 +77,7 @@ struct FUN_00b3ed20_cls
 // src: COMMUNITY 0x00b3ed20
 // pdb: CTreeFileAccess::ParseFloat | FileAccess.obj | debug, upstream name already matches, high
 // pdb locals: pReturn, ulRawValue
-float FUN_00b3ed20_cls::CTreeFileAccess_ParseFloat()
+float CTreeFileAccess_View5::CTreeFileAccess_ParseFloat()
 {
     unsigned int idx = m_nCursor;
     FUN_00b3ed20_range* p2 = &m_range;
@@ -122,13 +122,13 @@ void* S_00b3ed80::GetNextElement()
 
 // Constructor of an object whose base class constructor lives in another unit.
 
-struct FUN_00b40150_base
+struct CIdvCamera_View4 // src: XBOX_DEBUG_PDB 0x8309dda8 (old: FUN_00b40150_base)
 {
     virtual void vBaseSlot();
-    FUN_00b40150_base();
+    CIdvCamera_View4();
 };
 
-struct FUN_00b40150_cls : public FUN_00b40150_base
+struct CBillboardLeaf_View2 : public CIdvCamera_View4 // src: EXE 0x010a58fc (old: FUN_00b40150_cls)
 {
     int m_unk04;
     int m_unk08;
@@ -144,12 +144,13 @@ struct FUN_00b40150_cls : public FUN_00b40150_base
     float m_f44;
     int m_i48;
 
-    FUN_00b40150_cls();
+    CBillboardLeaf_View2();
 };
 
 // @fnv 0x00b40150
+// src: XBOX_DEBUG_PDB 0x8309e5e0
 // pdb: CBillboardLeaf::CBillboardLeaf | BillboardLeaf.obj | debug, call graph, high
-FUN_00b40150_cls::FUN_00b40150_cls()
+CBillboardLeaf_View2::CBillboardLeaf_View2()
 {
     m_unk10 = 0;
     m_i14 = -1;

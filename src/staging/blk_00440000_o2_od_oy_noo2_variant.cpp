@@ -22,7 +22,7 @@ float S004586d0_Obj::EvaluateValue_004586d0()
 struct Holder
 {
     __m128 value;
-    void FUN_004a3c90(Holder* other);
+    void hkVector4_Constructor(Holder* other);
     Holder* hkVector4_getSimdAt(Holder* target, int index);
 };
 
@@ -36,16 +36,16 @@ Holder* Holder::hkVector4_getSimdAt(Holder* target, int index)
     switch (index)
     {
     case 0:
-        target->FUN_004a3c90(this);
+        target->hkVector4_Constructor(this);
         return target;
     case 1:
-        target->FUN_004a3c90((Holder*)&static_cast<const __m128&>(_mm_shuffle_ps(value, value, 0x55)));
+        target->hkVector4_Constructor((Holder*)&static_cast<const __m128&>(_mm_shuffle_ps(value, value, 0x55)));
         return target;
     case 2:
-        target->FUN_004a3c90((Holder*)&static_cast<const __m128&>(_mm_shuffle_ps(value, value, 0xaa)));
+        target->hkVector4_Constructor((Holder*)&static_cast<const __m128&>(_mm_shuffle_ps(value, value, 0xaa)));
         return target;
     default:
-        target->FUN_004a3c90((Holder*)&static_cast<const __m128&>(_mm_shuffle_ps(value, value, 0xff)));
+        target->hkVector4_Constructor((Holder*)&static_cast<const __m128&>(_mm_shuffle_ps(value, value, 0xff)));
         return target;
     }
 }
@@ -98,7 +98,7 @@ int FUN_00458990_Holder::hkVector4Comparison_allAreSet(int mask)
     return (_mm_movemask_ps(m_v) & mask) == mask;
 }
 
-struct FUN_004589c0_cls
+struct hkVector4_View12 // src: XBOX_DEBUG_PDB 0x832ae460 (old: FUN_004589c0_cls)
 {
     __m128 m_v;
     void hkVector4_setAll(float value);
@@ -107,7 +107,7 @@ struct FUN_004589c0_cls
 // src: COMMUNITY 0x004589c0
 // pdb: hkVector4::setAll | bhkWorld.obj | debug, upstream name already matches, high
 // pdb params: a
-void FUN_004589c0_cls::hkVector4_setAll(float value)
+void hkVector4_View12::hkVector4_setAll(float value)
 {
     m_v = _mm_set1_ps(value);
 }

@@ -11,8 +11,8 @@ class ExtraSecuritronFace : public BSExtraData
 public:
     virtual ~ExtraSecuritronFace();
 
-    void* __thiscall FUN_0042cd40(unsigned int flags);
-    void __thiscall FUN_0042cd70();
+    void* __thiscall ExtraSecuritronFace_ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall ExtraSecuritronFace_Destructor();
 
     BSStringT<char> GetStr1();
     BSStringT<char> GetStr2();

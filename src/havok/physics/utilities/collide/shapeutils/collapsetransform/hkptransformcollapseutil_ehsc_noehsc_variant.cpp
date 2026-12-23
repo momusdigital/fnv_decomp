@@ -59,11 +59,11 @@ struct ShapeData
     void _SharedShapeData_removeSingleReferencedShapeData();
     ShapeData* _SharedShapeData__SharedShapeData(ShapeRefArray* rigidBodies);
 };
-struct FUN_00d74980_Class
+struct _SharedShapeData_View2 // src: XBOX_RETAIL_PDB 0x82a66838 (old: FUN_00d74980_Class)
 {
     int* refs;
     int count;
-    int FindMappedValue(int value);
+    int _SharedShapeData_numberOfReferences(int value);
 };
 // RunContextOperation — __cdecl (caller pops its arguments).
 //
@@ -71,7 +71,7 @@ struct FUN_00d74980_Class
 // (0, 0, 0x80000000), runs its setup pass, resets it, then delegates to the
 // helper FUN_00d739f0 and stores its result through the caller's out pointer.
 // Finally the context's cleanup pass runs and the function returns 0.
-struct FUN_00d74420_Context
+struct _SharedShapeData // src: XBOX_RETAIL_PDB 0x82a653e0 (old: FUN_00d74420_Context)
 {
     int m_kPointA;  // +0x00
     int m_kPointB;  // +0x04
@@ -80,7 +80,7 @@ struct FUN_00d74420_Context
     void _SharedShapeData_removeSingleReferencedShapeData();
     void SharedShapeData_dtor();
 };
-int hkpShape_ProcessEntries_00d739f0(int a1, int a2, FUN_00d74420_Context* ctx, int a3);
+int hkpTransformCollapseUtil_collapseTransformShape(int a1, int a2, _SharedShapeData* ctx, int a3);
 int RunContextOperation(int a1, int a2, int a3, int* out);
 // Other units bind GetMonitorStream to 0x00c85750; the allocator is at +0x10.
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
@@ -307,9 +307,9 @@ __forceinline void setTransformedPos(hkVector4& result, const hkTransform& t, co
     LocalM128 r2 = _mm_mul_ps(r.getColumn(2).m_vComponents, b2);
     result.m_vComponents = _mm_add_ps(_mm_add_ps(r0, r1), _mm_add_ps(r2, t.getTranslation().m_vComponents));
 }
-extern hkTransform DAT_01268370;
-extern int DAT_010d0e5c;
-extern float DAT_011b153c;
+extern hkTransform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
+extern int hkpConvexTranslateShape_vftable; // src: EXE 0x010d0e5c (old: DAT_010d0e5c)
+extern float hkConvexShapeDefaultRadius; // src: XBOX_RETAIL_PDB 0x83036cac (old: DAT_011b153c)
 extern const double DAT_01032980;
 
 __forceinline hkMemoryAllocator& heapAllocator()
@@ -333,16 +333,16 @@ __forceinline void* shapeNew(int nbytes)
 // The shared headers omit these pointer-returning initializers, vector
 // overloads and cylinder getter. Typed thiscall adapters retain the original
 // entry points without duplicating a game class.
-extern "C" void setTransformedPos_00c7f640();
+extern "C" void hkVector4_setTransformedPos();
 extern "C" void hkVector4_setRotatedDir();
-extern "C" void FUN_00cf5990();
-extern "C" void FUN_00d22590();
-extern "C" void FUN_00d571a0();
+extern "C" void hkpTransformShape_Constructor();
+extern "C" void hkpCapsuleShape_Constructor();
+extern "C" void hkpCylinderShape_getCylinderRadius();
 extern "C" void hkpCylinderShape_hkpCylinderShape();
 extern "C" void hkpConvexTransformShape_hkpConvexTransformShape();
 __forceinline void transformPoint(hkVector4& result, const hkTransform* transform, const hkVector4* point)
 {
-    reinterpret_cast<void(__thiscall*)(hkVector4*, const hkTransform*, const hkVector4*)>(setTransformedPos_00c7f640)(&result, transform, point);
+    reinterpret_cast<void(__thiscall*)(hkVector4*, const hkTransform*, const hkVector4*)>(hkVector4_setTransformedPos)(&result, transform, point);
 }
 __forceinline const hkpShape* hkpTransformShape::GetShapeForKey() const { return m_childShape.getChild(); }
 __forceinline const hkTransform& hkpTransformShape::getTransform() const { return m_transform; }
@@ -362,7 +362,7 @@ __forceinline hkpConvexTranslateShape* hkpConvexTranslateShape::init(const hkpCo
     // The base initializer returns through the original constructor ABI.
     extern void __cdecl initializeConvexTransformBase();
     reinterpret_cast<void(__thiscall*)(hkpConvexTransformShapeBase*, int, float, const hkpConvexShape*, int)>(initializeConvexTransformBase)(this, 11, child->m_radius, child, 1);
-    *reinterpret_cast<void**>(this) = &DAT_010d0e5c;
+    *reinterpret_cast<void**>(this) = &hkpConvexTranslateShape_vftable;
     m_translation.m_vComponents = _mm_and_ps(translation.m_vComponents, DAT_010c4c10);
     m_childShapeSize = 0;
     return this;
@@ -387,11 +387,11 @@ __forceinline void TransformPointArray(const hkTransform& t, const hkVector4* ve
     } while (--i >= 0);
 }
 // @fnv 0x00d739f0
-// src: GUESS 0x00d739f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a65560
 // pdb: hkpTransformCollapseUtil::collapseTransformShape | hkpTransformCollapseUtil.obj | retail, object-file run extension, low
 // pdb params: transformShape, options, sharedShapeData, resultsOut
 // pdb locals: parentFromChild, newChildren, collapsedGrandChild, parentB, parentA, vertices, newplanes, newverts, plane, map, newHalfExtents, translateOnly
-const hkpShape* hkpShape_ProcessEntries_00d739f0(const hkpShape* transformShape, const Options& options, D749Table& sharedShapeData,
+const hkpShape* hkpTransformCollapseUtil_collapseTransformShape(const hkpShape* transformShape, const Options& options, D749Table& sharedShapeData,
                              Results& resultsOut)
 {
     const int transformShapeType = transformShape->getType();
@@ -424,8 +424,8 @@ const hkpShape* hkpShape_ProcessEntries_00d739f0(const hkpShape* transformShape,
     }
     const int childShapeType = childShape->getType();
     if (childShapeType == 1)
-        parentFromChild.SetBodyOrientation(DAT_01268370.getRotation());
-    if (parentFromChild.IsEqualWithinTolerance(DAT_01268370, 1e-3f))
+        parentFromChild.SetBodyOrientation(hkTransformIdentity.getRotation());
+    if (parentFromChild.IsEqualWithinTolerance(hkTransformIdentity, 1e-3f))
     {
         resultsOut.m_iSecondResult++;
         childShape->addReference();
@@ -443,7 +443,7 @@ const hkpShape* hkpShape_ProcessEntries_00d739f0(const hkpShape* transformShape,
         break;
     case 2:
         allowChangesToChildShape =
-            reinterpret_cast<FUN_00d74980_Class&>(sharedShapeData).FindMappedValue(reinterpret_cast<int>(childShape)) <
+            reinterpret_cast<_SharedShapeData_View2&>(sharedShapeData)._SharedShapeData_numberOfReferences(reinterpret_cast<int>(childShape)) <
             options.m_iSecondOptionValue;
         break;
     }
@@ -458,14 +458,14 @@ const hkpShape* hkpShape_ProcessEntries_00d739f0(const hkpShape* transformShape,
             {
                 const hkpShape* grandChildShape = listShape->getChildShapeInl(i);
                 hkpTransformShape* wrapperMem = static_cast<hkpTransformShape*>(shapeNew(0x70));
-                const hkpShape* childTransformShape = reinterpret_cast<hkpTransformShape*(__thiscall*)(hkpTransformShape*, const hkpShape*, const hkTransform*)>(FUN_00cf5990)(wrapperMem, grandChildShape, &parentFromChild);
+                const hkpShape* childTransformShape = reinterpret_cast<hkpTransformShape*(__thiscall*)(hkpTransformShape*, const hkpShape*, const hkTransform*)>(hkpTransformShape_Constructor)(wrapperMem, grandChildShape, &parentFromChild);
                 const hkpShape* collapsedGrandChild =
-                    hkpShape_ProcessEntries_00d739f0(childTransformShape, options, sharedShapeData, resultsOut);
+                    hkpTransformCollapseUtil_collapseTransformShape(childTransformShape, options, sharedShapeData, resultsOut);
                 newChildren.pushBack(collapsedGrandChild);
                 childTransformShape->removeReference();
             }
             hkpListShape* newListMem = static_cast<hkpListShape*>(shapeNew(0x70));
-            hkpListShape* newListShape = newListMem->FUN_00cf5640(newChildren.begin(), newChildren.GetLogicalSize(), 1);
+            hkpListShape* newListShape = newListMem->hkpListShape_Constructor(newChildren.begin(), newChildren.GetLogicalSize(), 1);
             for (int n = 0; n < newChildren.GetLogicalSize(); n++)
                 newChildren[n]->removeReference();
             sharedShapeData.SetEntryValue(reinterpret_cast<int>(transformShape), reinterpret_cast<int>(newListShape));
@@ -488,7 +488,7 @@ const hkpShape* hkpShape_ProcessEntries_00d739f0(const hkpShape* transformShape,
             hkVector4 parentB;
             transformPoint(parentB, &parentFromChild, childB);
             hkpCapsuleShape* newCapsuleMem = static_cast<hkpCapsuleShape*>(shapeNew(0x40));
-            hkpCapsuleShape* newCapsule = reinterpret_cast<hkpCapsuleShape*(__thiscall*)(hkpCapsuleShape*, const hkVector4&, const hkVector4&, float)>(FUN_00d22590)(newCapsuleMem, parentA, parentB, radius);
+            hkpCapsuleShape* newCapsule = reinterpret_cast<hkpCapsuleShape*(__thiscall*)(hkpCapsuleShape*, const hkVector4&, const hkVector4&, float)>(hkpCapsuleShape_Constructor)(newCapsuleMem, parentA, parentB, radius);
             sharedShapeData.SetEntryValue(reinterpret_cast<int>(transformShape), reinterpret_cast<int>(newCapsule));
             resultsOut.m_iFirstResult++;
             return newCapsule;
@@ -497,7 +497,7 @@ const hkpShape* hkpShape_ProcessEntries_00d739f0(const hkpShape* transformShape,
             const hkpCylinderShape* childCylinderShape = static_cast<const hkpCylinderShape*>(childShape);
             const hkVector4* childA = &childCylinderShape->GetIndexedVertices()[0];
             const hkVector4* childB = &childCylinderShape->GetIndexedVertices()[1];
-            const float cylRadius = reinterpret_cast<float(__thiscall*)(const hkpCylinderShape*)>(FUN_00d571a0)(childCylinderShape);
+            const float cylRadius = reinterpret_cast<float(__thiscall*)(const hkpCylinderShape*)>(hkpCylinderShape_getCylinderRadius)(childCylinderShape);
             const float radius = childCylinderShape->getRadius();
             hkVector4 parentA;
             transformPoint(parentA, &parentFromChild, childA);
@@ -542,7 +542,7 @@ const hkpShape* hkpShape_ProcessEntries_00d739f0(const hkpShape* transformShape,
             const double& tol = DAT_01032980;
             if (!(parentFromChild.getRotation().IsOrthonormal(1e-3f) && parentFromChild.getRotation().isOk()))
                 break;
-            if (parentFromChild.getRotation().IsEqualWithinTolerance(DAT_01268370.getRotation(), 1e-3f))
+            if (parentFromChild.getRotation().IsEqualWithinTolerance(hkTransformIdentity.getRotation(), 1e-3f))
                 break;
             bool failedA = false;
             bool failedB = false;
@@ -583,7 +583,7 @@ const hkpShape* hkpShape_ProcessEntries_00d739f0(const hkpShape* transformShape,
             const hkVector4& halfExtents = childBoxShape->getHalfExtents();
             hkVector4 newHalfExtents(halfExtents(map[0]), halfExtents(map[1]), halfExtents(map[2]), 0.0f);
             hkpBoxShape* newBoxShapeMem = static_cast<hkpBoxShape*>(shapeNew(0x30));
-            hkpBoxShape* newBoxShape = newBoxShapeMem->SetExtentsAndRadius(newHalfExtents, DAT_011b153c);
+            hkpBoxShape* newBoxShape = newBoxShapeMem->SetExtentsAndRadius(newHalfExtents, hkConvexShapeDefaultRadius);
             if (parentFromChild.getTranslation().length3() < tol)
             {
                 sharedShapeData.SetEntryValue(reinterpret_cast<int>(transformShape),
@@ -609,7 +609,7 @@ const hkpShape* hkpShape_ProcessEntries_00d739f0(const hkpShape* transformShape,
     case 6:
     case 18: {
         const hkpConvexShape* childConvexShape = static_cast<const hkpConvexShape*>(childShape);
-        hkBool translateOnly = parentFromChild.getRotation().IsEqualWithinTolerance(DAT_01268370.getRotation(), 1e-3f);
+        hkBool translateOnly = parentFromChild.getRotation().IsEqualWithinTolerance(hkTransformIdentity.getRotation(), 1e-3f);
         if (translateOnly && transformShapeType != 11)
         {
             hkpConvexTranslateShape* newShapeMem = static_cast<hkpConvexTranslateShape*>(shapeNew(0x30));

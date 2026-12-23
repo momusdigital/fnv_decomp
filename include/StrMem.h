@@ -27,7 +27,7 @@ public:
     operator const char*() const;
     StrMem& operator+=(const char*);
 
-    StrMem& FUN_00404820(const char*);
+    StrMem& BSStringT_OperatorAddAssign(const char*);
     unsigned int BSStringT_char_Length();
     char* Modelloader_GetReferencedThis();
     const char* Modelloader_GetReferencedThis() const;

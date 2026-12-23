@@ -7,7 +7,7 @@
 #include "../../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../../include/hkMemoryAllocator.h"
 
-// The getter at 0x00e48260 reads the same +0x08 memory limit used by ProcessList at 0x00e48300.
+// The getter at 0x00e48260 reads the same +0x08 memory limit used by hkpDefaultWorldMemoryWatchDog_freeHeapMemoryTillRequestedAmountIsAvailable at 0x00e48300.
 class WatchdogReclaimer
 {
   public:
@@ -15,7 +15,7 @@ class WatchdogReclaimer
     int unk04;
     int m_memoryLimit;
     int GetMemoryLimit();
-    void ProcessList(hkpWorld* world);
+    void hkpDefaultWorldMemoryWatchDog_freeHeapMemoryTillRequestedAmountIsAvailable(hkpWorld* world);
 };
 
 // @fnv 0x00e48260
@@ -55,9 +55,10 @@ struct WatchdogState
 };
 
 // @fnv 0x00e48270
+// src: XBOX_RETAIL_PDB 0x82b5ee10
 // pdb: hkpDefaultWorldMemoryWatchDog::reduceConstraintsInIsland | hkpDefaultWorldMemoryWatchDog.obj | retail, vtable slot, high
 // pdb params: island, solverBufferSize
-void __stdcall NotifyWatchdogCallback(WatchdogState* island, int solverBufferSize)
+void __stdcall hkpDefaultWorldMemoryWatchDog_reduceConstraintsInIsland(WatchdogState* island, int solverBufferSize)
 {
     island->callback18->ProcessTarget(reinterpret_cast<void**>(&island), *island->value48);
 }
@@ -105,10 +106,11 @@ void __cdecl hkpDefaultWorldMemoryWatchDog_removeObjectsFromIsland(EntityRemoval
 
 // Remove entities by descending auto-remove level until the heap can satisfy the memory limit.
 // @fnv 0x00e48300
+// src: XBOX_RETAIL_PDB 0x82b5eee8
 // pdb: hkpDefaultWorldMemoryWatchDog::freeHeapMemoryTillRequestedAmountIsAvailable | hkpDefaultWorldMemoryWatchDog.obj | retail, vtable slot, high
 // pdb params: world
 // pdb locals: maxFoundAutoRemoveLevel, assertBuf, ostr
-void WatchdogReclaimer::ProcessList(hkpWorld* world)
+void WatchdogReclaimer::hkpDefaultWorldMemoryWatchDog_freeHeapMemoryTillRequestedAmountIsAvailable(hkpWorld* world)
 {
     int bytes = m_memoryLimit;
     int iFlags = 0x7f;

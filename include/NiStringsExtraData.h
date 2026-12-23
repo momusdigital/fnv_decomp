@@ -17,13 +17,13 @@ class NiStringsExtraData : public NiExtraData
     virtual void GetViewerStrings(NiViewerStringsArray* apStrings);
 
     void __thiscall FreeStrings();
-    void __thiscall DestroyFields_00a7b300();
-    void* __thiscall FUN_00a94970(unsigned int flags);
+    void __thiscall NiExtraData_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
     void __thiscall CopyMembers(NiStringsExtraData* pDest, void* kCloning);
     void LoadStringArray(NiStream* kStream);
-    NiStringsExtraData* CreateClone_00a94990(void* kCloning);
-    void SaveBinary_00a949f0(NiStream& kStream);
-    void GetViewerStrings_00a94ae0(ViewerStringArray* pStrings);
+    NiStringsExtraData* CreateClone(void* kCloning);
+    void NiStringsExtraData_SaveBinary(NiStream& kStream);
+    void NiStringsExtraData_GetViewerStrings(ViewerStringArray* pStrings);
 
     union
     {

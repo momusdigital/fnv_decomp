@@ -14,7 +14,7 @@ public:
     ExtraInfoGeneralTopic(void* topic);
     virtual ~ExtraInfoGeneralTopic();
 
-    void* FUN_00432440(unsigned int flags);
+    void* ExtraInfoGeneralTopic_ScalarDeletingDestructor(unsigned int flags);
 
     extra_save::SForm* topic;
 };

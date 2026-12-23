@@ -45,22 +45,23 @@ inline NiFixedString::operator const char*() const
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp
 
-extern const char* const g_011c7d74_arg1;
+extern const char* const BSAnimGroupSequence_ms_RTTI_arg1;
 
 // @fnv 0x00a31730
 // src: COMMUNITY 0x00a31730
 const char* const* __cdecl NiControllerSequence_GetRTTI()
 {
-    return &g_011c7d74_arg1;
+    return &BSAnimGroupSequence_ms_RTTI_arg1;
 }
 
 
 extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 // @fnv 0x00a35820
-void* NiControllerSequence::FUN_00a35820(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82b98e30
+void* NiControllerSequence::NiControllerSequence_ScalarDeletingDestructor(unsigned int flags)
 {
-    ProcessState_00a35640();
+    NiControllerSequence_Destructor();
     if (flags & 1)
         __Dummy_00b6fef0(this, 0x74);
     return this;
@@ -87,12 +88,12 @@ bool __thiscall NiControllerSequence::IsNotInChain(void* pStart)
 }
 
 void __cdecl ReleaseObjectArray(void*);
-struct MM_00a34450
+struct MemoryManager_View64 // src: XBOX_RETAIL_PDB 0x82219368 (old: MM_00a34450)
 {
     void __thiscall _DeallocateAlias(void*);
 };
-extern MM_00a34450 g_memoryManager;
-extern int DAT_01096620;
+extern MemoryManager_View64 g_memoryManager;
+extern int NiTArray_vftable_30; // src: EXE 0x01096620 (old: DAT_01096620)
 struct FUN_00a34450_shell
 {
     void* __thiscall FUN_00a34450(unsigned int);
@@ -101,7 +102,7 @@ struct FUN_00a34450_shell
 void* __thiscall FUN_00a34450_shell::FUN_00a34450(unsigned int auiFlags)
 {
     void* p = *(void**)((char*)this + 4);
-    *(void**)this = (void*)&DAT_01096620;
+    *(void**)this = (void*)&NiTArray_vftable_30;
     ReleaseObjectArray(p);
     if (auiFlags & 1)
         g_memoryManager._DeallocateAlias(this);
@@ -197,7 +198,7 @@ void NiControllerSequence::SaveToStream(NiStream& kStream)
         kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_pkAnimNotes[usIndex].m_pObject));
 }
 
-struct FUN_00a2e420_shell
+struct NiControllerManager_View4 // src: XBOX_RETAIL_PDB 0x82b8ff90 (old: FUN_00a2e420_shell)
 {
     unsigned char NiControllerManager_StopTransSourceSequence(float);
 };
@@ -224,7 +225,7 @@ unsigned char NiControllerSequence::SetEaseOut(float fEaseOutTime, bool bTransit
         *(float*)((char*)this + 0x48) = *(float*)((char*)this + 0x38) / *(float*)((char*)this + 0x28) -
                                         *(float*)((char*)this + 0x34) + *(float*)((char*)this + 0x48);
     if (*(unsigned int*)((char*)this + 0x44) == 5 && *(void**)((char*)this + 0x40))
-        ((FUN_00a2e420_shell*)*(void**)((char*)this + 0x40))->NiControllerManager_StopTransSourceSequence(0.0f);
+        ((NiControllerManager_View4*)*(void**)((char*)this + 0x40))->NiControllerManager_StopTransSourceSequence(0.0f);
     *(float*)((char*)this + 0x54) = DAT_01015f5c;
     *(unsigned int*)((char*)this + 0x44) = 0;
     *(void**)((char*)this + 0x58) = 0;
@@ -275,11 +276,11 @@ void* __cdecl NiControllerSequence_CreateObject()
 {
     void* p = A51BF0Base::operator new(0x74);
     if (p)
-        return reinterpret_cast<NiControllerSequence*>(p)->FUN_00a316a0();
+        return reinterpret_cast<NiControllerSequence*>(p)->NiControllerSequence_Constructor();
     return 0;
 }
 
-extern char DAT_01096584;
+extern char NiControllerSequence_vftable; // src: EXE 0x01096584 (old: DAT_01096584)
 extern void* _EmptyFS;
 extern int(__stdcall* DAT_00fdf1c4)(void*);
 
@@ -293,17 +294,17 @@ struct FUN_00a315b0_shell
     void __thiscall NiControllerSequence_IDTag_Free(int);
 };
 
-struct FUN_00a31740_shell
+struct NiPointer_View57 // src: XBOX_RETAIL_PDB 0x8246ea10 (confidence: medium) (old: FUN_00a31740_shell)
 {
-    void __thiscall FUN_00a31740(int);
+    void __thiscall VectorDeletingDestructor(int);
 };
 
 
 // @fnv 0x00a35640
-// src: GUESS 0x00a35640 (confidence: low)
-void NiControllerSequence::ProcessState_00a35640()
+// src: XBOX_RETAIL_PDB 0x82b98ad8
+void NiControllerSequence::NiControllerSequence_Destructor()
 {
-    *reinterpret_cast<void**>(this) = &DAT_01096584;
+    *reinterpret_cast<void**>(this) = &NiControllerSequence_vftable;
 
     if (*reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(this) + 0x44) != 0)
     {
@@ -325,8 +326,8 @@ void NiControllerSequence::ProcessState_00a35640()
     if (*reinterpret_cast<unsigned short*>(reinterpret_cast<unsigned char*>(this) + 0x70) > 0 &&
         *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0x6c) != 0)
     {
-        reinterpret_cast<FUN_00a31740_shell*>(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0x6c))
-            ->FUN_00a31740(3);
+        reinterpret_cast<NiPointer_View57*>(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0x6c))
+            ->VectorDeletingDestructor(3);
     }
 
     int(__stdcall * pDecrementRef)(void*) = DAT_00fdf1c4;
@@ -365,7 +366,7 @@ void NiControllerSequence::ProcessState_00a35640()
 }
 
 extern "C" unsigned int __cdecl strlen(const char* s);
-void __cdecl FUN_00a305b0(char* out, unsigned int size, const char* fmt, const char* a, const char* b, const char* c);
+void __cdecl NiSprintf_2(char* out, unsigned int size, const char* fmt, const char* a, const char* b, const char* c);
 void __cdecl FUN_00ec65a6(char* c, unsigned int b, const char* a);
 
 struct FUN_00a307c0_entry
@@ -412,7 +413,7 @@ void NiControllerSequence::GetEntryText(unsigned int uiIndex, char* out)
             unsigned int propLen = strlen(propStr);
             unsigned int ctrlLen = strlen(ctrl);
             unsigned int total = ctrlLen + propLen + nameLen + 1;
-            FUN_00a305b0(out, total, "%s\n%s%s", name, "PROP\n", ctrl);
+            NiSprintf_2(out, total, "%s\n%s%s", name, "PROP\n", ctrl);
         }
         else
         {
@@ -463,11 +464,11 @@ extern "C" double __cdecl fmod(double, double);
 
 // Advances the sequence's accumulated time by frequency times the delta, wraps it into [begin,end] when cycleType is 0, and optionally stores the new state.
 // @fnv 0x00a30970
-// src: XBOX_PDB 0x00a30970
+// src: XBOX_RETAIL_PDB 0x82b92af0 (was XBOX_PDB)
 // pdb: NiControllerSequence::ComputeScaledTime | NiControllerSequence.obj | retail, call graph (shared callers), high
 // pdb params: fTime, bStoreLastTime
 // pdb locals: fDeltaTime, fScaledTime, fWeightedLastTime, fSpan, fdeltaTime
-float NiControllerSequence::ComputeScaledTime_00a30970(float fTime, bool bStoreLastTime)
+float NiControllerSequence::NiControllerSequence_ComputeScaledTime(float fTime, bool bStoreLastTime)
 {
     float accumulated = m_fWeightAdjustedLastTime;
     float delta;
@@ -569,7 +570,7 @@ struct FUN_00a30cc0_target
     virtual bool V23(void* pOther);
 };
 
-struct FUN_00a30cc0_cls
+struct NiControllerSequence_InterpArrayItem // src: XBOX_RETAIL_PDB 0x82b92e58 (old: FUN_00a30cc0_cls)
 {
     FUN_00a30cc0_target* m_pKey0;
     FUN_00a30cc0_target* m_pKey4;
@@ -580,7 +581,7 @@ struct FUN_00a30cc0_cls
     unsigned char unk0C;
     unsigned char m_bFlag0D;
 
-    unsigned char NiControllerSequence_InterpArrayItem_IsEqual(FUN_00a30cc0_cls* kDest);
+    unsigned char NiControllerSequence_InterpArrayItem_IsEqual(NiControllerSequence_InterpArrayItem* kDest);
 };
 
 // Compares two objects' key pointers via V23 and returns whether both keys match and m_bFlag0D is equal.
@@ -588,7 +589,7 @@ struct FUN_00a30cc0_cls
 // src: XBOX_RETAIL_PDB 0x00a30cc0
 // pdb: NiControllerSequence::InterpArrayItem::IsEqual | NiControllerSequence.obj | retail, object-file gap fill, high
 // pdb params: kDest
-unsigned char FUN_00a30cc0_cls::NiControllerSequence_InterpArrayItem_IsEqual(FUN_00a30cc0_cls* kDest)
+unsigned char NiControllerSequence_InterpArrayItem::NiControllerSequence_InterpArrayItem_IsEqual(NiControllerSequence_InterpArrayItem* kDest)
 {
     if ((m_pKey0 != 0 && kDest->m_pKey0 == 0) || (m_pKey0 == 0 && kDest->m_pKey0 != 0) ||
         (m_pKey0 != 0 && kDest->m_pKey0 != 0 && !m_pKey0->V23(kDest->m_pKey0)))
@@ -617,11 +618,11 @@ struct TagView
 };
 
 // @fnv 0x00a30ea0
-// src: XBOX_PDB 0x00a30ea0
+// src: XBOX_RETAIL_PDB 0x82b93180 (was XBOX_PDB)
 // pdb: NiControllerSequence::RegisterStreamables | NiControllerSequence.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: ui, us
-bool NiControllerSequence::RegisterStreamables_00a30ea0(NiStream& kStream)
+bool NiControllerSequence::NiControllerSequence_RegisterStreamables(NiStream& kStream)
 {
     if (!NiObject::RegisterStreamables(kStream))
         return false;
@@ -654,22 +655,23 @@ bool NiControllerSequence::RegisterStreamables_00a30ea0(NiStream& kStream)
 extern void* _EmptyFS;
 
 
-struct FUN_00a312d0
+struct NiControllerSequence_IDTag // src: XBOX_RETAIL_PDB 0x82b936b0 (old: FUN_00a312d0)
 {
     NiFixedString m_kAVObjectName;
     NiFixedString m_kPropertyType;
     NiFixedString m_kCtlrType;
     NiFixedString m_kCtlrID;
     NiFixedString m_kInterpolatorID;
-    __forceinline ~FUN_00a312d0() {}
+    __forceinline ~NiControllerSequence_IDTag() {}
     __declspec(nothrow) void ClearIdentifiers();
-    FUN_00a312d0(const NiFixedString& kAVObjectName, const NiFixedString& kPropertyType, const NiFixedString& kCtlrType, const NiFixedString& kCtlrID, const NiFixedString& kInterpolatorID);
+    NiControllerSequence_IDTag(const NiFixedString& kAVObjectName, const NiFixedString& kPropertyType, const NiFixedString& kCtlrType, const NiFixedString& kCtlrID, const NiFixedString& kInterpolatorID);
 };
 
 // @fnv 0x00a312d0
+// src: XBOX_RETAIL_PDB 0x82b936b0
 // pdb: NiControllerSequence::IDTag::IDTag | NiControllerSequence.obj | retail, call graph, high
 // pdb params: kAVObjectName, kPropertyType, kCtlrType, kCtlrID, kInterpolatorID
-FUN_00a312d0::FUN_00a312d0(const NiFixedString& kAVObjectName, const NiFixedString& kPropertyType, const NiFixedString& kCtlrType,
+NiControllerSequence_IDTag::NiControllerSequence_IDTag(const NiFixedString& kAVObjectName, const NiFixedString& kPropertyType, const NiFixedString& kCtlrType,
                            const NiFixedString& kCtlrID, const NiFixedString& kInterpolatorID)
 {
     ClearIdentifiers();
@@ -683,11 +685,11 @@ FUN_00a312d0::FUN_00a312d0(const NiFixedString& kAVObjectName, const NiFixedStri
 extern int DAT_0109b220;
 extern int(__stdcall* DAT_00fdf1c4)(void*);
 
-struct S_00aa4060_Class
+struct MemoryManager_View79 // src: XBOX_RETAIL_PDB 0x82219368 (old: S_00aa4060_Class)
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern S_00aa4060_Class DAT_011f6238;
+extern MemoryManager_View79 DAT_011f6238;
 
 struct FUN_00a315b0_Elem
 {
@@ -698,7 +700,7 @@ struct FUN_00a315b0_Elem
     char* m_10;
 };
 
-class FUN_00a315b0_Base
+class NiControllerSequence_IDTag_View4 // src: XBOX_DEBUG_PDB 0x83866e60 (old: FUN_00a315b0_Base)
 {
   public:
     void NiControllerSequence_IDTag_dtor();
@@ -762,7 +764,7 @@ FUN_00a315b0_cls* FUN_00a315b0_cls::NiControllerSequence_IDTag_Free(unsigned cha
         return (FUN_00a315b0_cls*)base;
     }
 
-    ((FUN_00a315b0_Base*)this)->NiControllerSequence_IDTag_dtor();
+    ((NiControllerSequence_IDTag_View4*)this)->NiControllerSequence_IDTag_dtor();
     if (acFlags & 1)
     {
         DAT_011f6238.MemoryManager_Deallocate(this);
@@ -770,26 +772,27 @@ FUN_00a315b0_cls* FUN_00a315b0_cls::NiControllerSequence_IDTag_Free(unsigned cha
     return this;
 }
 
-struct a31740_Mem
+struct MemoryManager_View90 // src: XBOX_RETAIL_PDB 0x82219368 (old: a31740_Mem)
 {
     void __thiscall _DeallocateAlias(void*);
 };
 
-extern a31740_Mem g_memMgr31740;
+extern MemoryManager_View90 g_memMgr31740;
 
-struct FUN_00a31740_cls
+struct NiPointer_View56 // src: XBOX_RETAIL_PDB 0x8246ea10 (confidence: medium) (old: FUN_00a31740_cls)
 {
     NiRefObject* m_pReference;
 
-    void* FUN_00a31740(unsigned char acFlags);
+    void* VectorDeletingDestructor(unsigned char acFlags);
 };
 
 // Releases the referenced objects (decrementing refcounts and calling Release at zero) and optionally deallocates this or the array block based on acFlags.
 // @fnv 0x00a31740
+// src: XBOX_RETAIL_PDB 0x8246ea10 (confidence: medium)
 // pdb: NiControllerSequence::AddInterpolator | NiControllerSequence.obj | debug, object-file run extension, low
 // pdb params: pkInterpolator, kAVObjectName, kPropertyType, kCtlrType, kCtlrID, kInterpolatorID
 // pdb locals: kIDTag
-void* FUN_00a31740_cls::FUN_00a31740(unsigned char acFlags)
+void* NiPointer_View56::VectorDeletingDestructor(unsigned char acFlags)
 {
     if (acFlags & 2)
     {
@@ -831,7 +834,7 @@ void* FUN_00a31740_cls::FUN_00a31740(unsigned char acFlags)
 extern int(__stdcall* DAT_00fdf1c0)(void*);
 extern int(__stdcall* DAT_00fdf1c4)(void*);
 
-struct FUN_00a317e0_interp
+struct NiControllerSequence_InterpArrayItem_View2 // src: XBOX_RETAIL_PDB 0x82b935c8 (old: FUN_00a317e0_interp)
 {
     void* m_spControllerInterpolator;
     void* unk04;
@@ -862,7 +865,7 @@ __declspec(noalias) void __thiscall NiControllerSequence::AssignInterpolatorRef(
     if (pNewRef)
         DAT_00fdf1c0((int*)&pNewRef->m_uiRefCount);
 
-    reinterpret_cast<FUN_00a317e0_interp*>(m_pInterpArray + index)->ReleaseReferencedObjectsAndResetFlags();
+    reinterpret_cast<NiControllerSequence_InterpArrayItem_View2*>(m_pInterpArray + index)->ReleaseReferencedObjectsAndResetFlags();
 
     reinterpret_cast<FUN_00a317e0_tag*>(m_pkIDTags + index)->ResetStrings();
 
@@ -1007,17 +1010,18 @@ struct FUN_00a34480_obj
     float m_f0c;
 };
 
-extern int DAT_011f36b4;
+extern int NiInterpController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c2c (old: DAT_011f36b4)
 
 
-// Walks the linked list from a2's V02() looking for DAT_011f36b4; if found, merges m_word24 into a2->m_word08, copies m_f28 to a2->m_f0c and calls AssignControllers.
+// Walks the linked list from a2's V02() looking for NiInterpController_ms_RTTI; if found, merges m_word24 into a2->m_word08, copies m_f28 to a2->m_f0c and calls AssignControllers.
 // The shared AddFromOld entry point returns void. Keep the original boolean
 // result in this free entry point while using the shared sequence layout.
 // @fnv 0x00a34480
+// src: XBOX_RETAIL_PDB 0x82b97428
 // pdb: NiControllerSequence::AddNameControllerPair | NiControllerSequence.obj | retail, object-file run extension, low
 // pdb params: pcObjectName, pkController
 // pdb locals: pkInterpCtlr, bSuccess
-bool __fastcall AddSequenceFromOld(NiControllerSequence* sequence, void*, void* a1, SeqController* controller)
+bool __fastcall NiControllerSequence_AddNameControllerPair(NiControllerSequence* sequence, void*, void* a1, SeqController* controller)
 {
     FUN_00a34480_obj* pNode = (FUN_00a34480_obj*)controller;
     FUN_00a34480_obj* cur = 0;
@@ -1030,7 +1034,7 @@ bool __fastcall AddSequenceFromOld(NiControllerSequence* sequence, void*, void* 
             {
                 do
                 {
-                    if (cur == (FUN_00a34480_obj*)&DAT_011f36b4)
+                    if (cur == (FUN_00a34480_obj*)&NiInterpController_ms_RTTI)
                     {
                         goto found;
                     }
@@ -1050,7 +1054,7 @@ found:
     return sequence->AssignControllers(a1, (NiInterpController*)pNode);
 }
 
-extern void* DAT_011f36dc;
+extern void* NiControllerSequence_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c64 (old: DAT_011f36dc)
 extern char DAT_01044a7c, DAT_01096678, DAT_0105ac84, DAT_0109666c;
 extern char DAT_01096664, DAT_01044c94, DAT_01044c90, DAT_0109665c;
 extern char DAT_01096654, DAT_010477f4, DAT_01096648, DAT_0109663c;
@@ -1064,13 +1068,13 @@ struct OutputArray
     unsigned short length;
     unsigned short populated;
     unsigned short growth;
-    void FUN_0096ad30(unsigned int capacity);
+    void NiTArray_SetSize_2(unsigned int capacity);
     void FUN_0096ae90(unsigned int index, void** value);
     void Append(void* value)
     {
         unsigned int index = length;
         if (index >= capacity)
-            FUN_0096ad30(index + growth);
+            NiTArray_SetSize_2(index + growth);
         FUN_0096ae90(index, &value);
     }
 };
@@ -1095,11 +1099,11 @@ struct TagItem
 
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
 void* __cdecl NiControllerSequence_GetViewerString(const char*, void*);
-void* __cdecl NiGetViewerString_00a7d510(const char*, unsigned int);
-void* __cdecl NiGetViewerString_00a7d550(const char*, float);
+void* __cdecl NiGetViewerString_8(const char*, unsigned int);
+void* __cdecl NiGetViewerString_9(const char*, float);
 void* __cdecl NiTimeController_GetViewerString(const char*, void*);
-int __cdecl FUN_00a305b0(char*, unsigned int, const char*, ...);
-void* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
+int __cdecl NiSprintf_2(char*, unsigned int, const char*, ...);
+void* __cdecl NiGetViewerString_11(const char*, const char*);
 
 struct Position
 {
@@ -1117,20 +1121,20 @@ void NiControllerSequence::AddViewerStrings(NiViewerStringsArray* apStrings)
 {
     OutputArray* output = (OutputArray*)apStrings;
     NiObject::AddViewerStrings(apStrings);
-    output->Append(NiViewerStrings_NiGetViewerString_Title(DAT_011f36dc));
+    output->Append(NiViewerStrings_NiGetViewerString_Title(NiControllerSequence_ms_RTTI));
     output->Append(NiControllerSequence_GetViewerString(&DAT_01044a7c, (void*)m_eAnimationState));
-    output->Append(NiGetViewerString_00a7d510(&DAT_01096678, m_uiNumControlledBlocks));
-    output->Append(NiGetViewerString_00a7d550(&DAT_0105ac84, m_fWeight));
+    output->Append(NiGetViewerString_8(&DAT_01096678, m_uiNumControlledBlocks));
+    output->Append(NiGetViewerString_9(&DAT_0105ac84, m_fWeight));
     output->Append(NiTimeController_GetViewerString(&DAT_0109666c, (void*)m_eAnimationCycleType));
-    output->Append(NiGetViewerString_00a7d550(&DAT_01096664, m_fFrequency));
-    output->Append(NiGetViewerString_00a7d550(&DAT_01044c94, m_fFirstKeyTime));
-    output->Append(NiGetViewerString_00a7d550(&DAT_01044c90, m_fLastKeyTime));
-    output->Append(NiGetViewerString_00a7d550(&DAT_0109665c, m_fLastTime));
-    output->Append(NiGetViewerString_00a7d550(&DAT_01096654, m_fSequenceOffset));
-    output->Append(NiGetViewerString_00a7d550(&DAT_010477f4, m_fStartTime));
-    output->Append(NiGetViewerString_00a7d550(&DAT_01044c90, m_fEndTime));
-    output->Append(NiGetViewerString_00a7d550(&DAT_01096648, m_fWeightAdjustedLastTime));
-    output->Append(NiGetViewerString_00a7d550(&DAT_0109663c, m_fScaledLastTime));
+    output->Append(NiGetViewerString_9(&DAT_01096664, m_fFrequency));
+    output->Append(NiGetViewerString_9(&DAT_01044c94, m_fFirstKeyTime));
+    output->Append(NiGetViewerString_9(&DAT_01044c90, m_fLastKeyTime));
+    output->Append(NiGetViewerString_9(&DAT_0109665c, m_fLastTime));
+    output->Append(NiGetViewerString_9(&DAT_01096654, m_fSequenceOffset));
+    output->Append(NiGetViewerString_9(&DAT_010477f4, m_fStartTime));
+    output->Append(NiGetViewerString_9(&DAT_01044c90, m_fEndTime));
+    output->Append(NiGetViewerString_9(&DAT_01096648, m_fWeightAdjustedLastTime));
+    output->Append(NiGetViewerString_9(&DAT_0109663c, m_fScaledLastTime));
     Position pos;
     pos.i = 0;
     if (pos.i < m_uiNumControlledBlocks)
@@ -1143,12 +1147,12 @@ void NiControllerSequence::AddViewerStrings(NiViewerStringsArray* apStrings)
         {
             TagItem* tag = (TagItem*)((char*)m_pkIDTags + pos.tagOffset);
             ControlItem* ctrl = (ControlItem*)((char*)m_pInterpArray + controlOffset);
-            FUN_00a305b0(key, sizeof(key), &DAT_01096630, pos.i);
-            FUN_00a305b0(val, sizeof(val), &DAT_01096624, tag->first, tag->third, ctrl->priority);
-            void* entry = NiGetViewerString_00a7d5e0(key, val);
+            NiSprintf_2(key, sizeof(key), &DAT_01096630, pos.i);
+            NiSprintf_2(val, sizeof(val), &DAT_01096624, tag->first, tag->third, ctrl->priority);
+            void* entry = NiGetViewerString_11(key, val);
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->FUN_0096ad30(index + output->growth);
+                output->NiTArray_SetSize_2(index + output->growth);
             if (index >= output->length)
             {
                 output->length = index + 1;
@@ -1309,21 +1313,21 @@ struct HolderB3718
     SomeObjectB3718* m_pEntryObject;
 };
 
-extern HolderB3718* DAT_011f6080;
+extern HolderB3718* NiMemManager_ms_pkMemManager; // src: XBOX_RETAIL_PDB 0x83091934 (old: DAT_011f6080)
 
 // @fnv 0x00aa10f0
-// src: GAMEBRYO_LIB 0x00aa10f0
+// src: XBOX_RETAIL_PDB 0x8223c628 (was GAMEBRYO_LIB)
 // pdb: NiTPoolContainer<NiD3DRenderStateGroup::NiD3DRSEntry,NiTNewInterface<NiD3DRenderStateGroup::NiD3DRSEntry> >::`scalar deleting destructor' | NiD3DRenderStateGroup.obj | retail, call graph, low
 // pdb note: debug build links it to _NiFree
-void __cdecl _NiFree_00aa10f0(void* pv)
+void __cdecl _NiFree_2(void* pv)
 {
     if (pv != 0)
     {
-        DAT_011f6080->m_pEntryObject->V02(pv, 9, -1);
+        NiMemManager_ms_pkMemManager->m_pEntryObject->V02(pv, 9, -1);
     }
 }
 
-struct FUN_00a30750_shell
+struct NiControllerSequence_IDTag_View3 // src: XBOX_DEBUG_PDB 0x83866e60 (old: FUN_00a30750_shell)
 {
     char* m_kPointA[5];
     void NiControllerSequence_IDTag_dtor();
@@ -1334,7 +1338,7 @@ extern int EmptyFS;
 // @fnv 0x00a30750
 // src: XBOX_DEBUG_PDB 0x00a30750 (was COMMUNITY)
 // pdb: NiControllerSequence::IDTag::~IDTag | NiControllerSequence.obj | debug, call graph (shared callers), high
-void FUN_00a30750_shell::NiControllerSequence_IDTag_dtor()
+void NiControllerSequence_IDTag_View3::NiControllerSequence_IDTag_dtor()
 {
     char* p;
     p = m_kPointA[4];
@@ -1370,7 +1374,7 @@ struct SeqTagCmp
         return a == x.a && b == x.b && c == x.c && d == x.d && e == x.e;
     }
 };
-extern "C" int __cdecl FUN_00aa1360(const char* s1, const char* s2);
+extern "C" int __cdecl NiStricmp_2(const char* s1, const char* s2);
 struct SeqTK
 {
     NiObject* p;
@@ -1386,21 +1390,21 @@ struct SeqTK
 
 // Compares this sequence with another field by field, including interpolators, tags, text keys and owner, returning true only if all match.
 // @fnv 0x00a30fb0
-// src: XBOX_PDB 0x00a30fb0
+// src: XBOX_RETAIL_PDB 0x82b932e0 (was XBOX_PDB)
 // pdb: NiControllerSequence::IsEqual | NiControllerSequence.obj | retail, vtable slot, high
 // pdb params: pkObject
 // pdb locals: pkDest, ui
-unsigned char NiControllerSequence::IsEqual_00a30fb0(NiControllerSequence* pkObject)
+unsigned char NiControllerSequence::NiControllerSequence_IsEqual(NiControllerSequence* pkObject)
 {
     if (!((TCEq*)this)->IsSameAs((NiObject*)pkObject))
         return false;
-    if (m_kName.m_kHandle != pkObject->m_kName.m_kHandle && FUN_00aa1360(m_kName.m_kHandle, pkObject->m_kName.m_kHandle))
+    if (m_kName.m_kHandle != pkObject->m_kName.m_kHandle && NiStricmp_2(m_kName.m_kHandle, pkObject->m_kName.m_kHandle))
         return false;
     if (m_uiNumControlledBlocks != pkObject->m_uiNumControlledBlocks || m_uiNumIDTags != pkObject->m_uiNumIDTags)
         return false;
     for (unsigned int i = 0; i < m_uiNumControlledBlocks; ++i)
     {
-        if (!((FUN_00a30cc0_cls*)&m_pInterpArray[i])->NiControllerSequence_InterpArrayItem_IsEqual((FUN_00a30cc0_cls*)&pkObject->m_pInterpArray[i]))
+        if (!((NiControllerSequence_InterpArrayItem*)&m_pInterpArray[i])->NiControllerSequence_InterpArrayItem_IsEqual((NiControllerSequence_InterpArrayItem*)&pkObject->m_pInterpArray[i]))
             return false;
         if (!((SeqTagCmp*)m_pkIDTags)[i].equal(((SeqTagCmp*)pkObject->m_pkIDTags)[i]))
             return false;
@@ -1480,7 +1484,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 
 
-class A1400StringGroup
+class NiControllerSequence_IDTag_View2 // src: XBOX_DEBUG_PDB 0x83868d38 (confidence: medium) (old: A1400StringGroup)
 {
   public:
     NiFixedString m_kName0;
@@ -1489,7 +1493,7 @@ class A1400StringGroup
     NiFixedString m_kName3;
     NiFixedString m_kName4;
 
-    A1400StringGroup& NiControllerSequence_IDTag_Operator_Set(const A1400StringGroup& kOther);
+    NiControllerSequence_IDTag_View2& NiControllerSequence_IDTag_Operator_Set(const NiControllerSequence_IDTag_View2& kOther);
 };
 
 // Assigns each of the five fixed-string members from kOther and returns *this.
@@ -1497,7 +1501,7 @@ class A1400StringGroup
 // src: COMMUNITY 0x00a31400
 // pdb: NiControllerSequence::IDTag::operator= | NiControllerSequence.obj | debug, call graph, medium
 // pdb params: kTag
-A1400StringGroup& A1400StringGroup::NiControllerSequence_IDTag_Operator_Set(const A1400StringGroup& kOther)
+NiControllerSequence_IDTag_View2& NiControllerSequence_IDTag_View2::NiControllerSequence_IDTag_Operator_Set(const NiControllerSequence_IDTag_View2& kOther)
 {
     m_kName0 = kOther.m_kName0;
     m_kName1 = kOther.m_kName1;
@@ -1507,7 +1511,7 @@ A1400StringGroup& A1400StringGroup::NiControllerSequence_IDTag_Operator_Set(cons
     return *this;
 }
 
-struct IDTagA33a50
+struct NiControllerSequence_IDTag_View5 // src: XBOX_RETAIL_PDB 0x82b96658 (old: IDTagA33a50)
 {
     char* m_kAVObjectName;
     char* m_kPropertyType;
@@ -1521,7 +1525,7 @@ struct IDTagA33a50
 // pdb: NiControllerSequence::IDTag::LoadBinary | NiControllerSequence.obj | retail, object-file run extension, low
 // pdb params: kStream, pvDeprecatedExtraData
 // pdb locals: uiCtlrType, uiNameValue, uiCtlrID, uiInterpolatorID, uiPropertyType, pvPreviousExtraData, kDefault
-void IDTagA33a50::ReadFromStream(void* streamObject, unsigned int& uiPaletteLink)
+void NiControllerSequence_IDTag_View5::ReadFromStream(void* streamObject, unsigned int& uiPaletteLink)
 {
     NiStream& kStream = *static_cast<NiStream*>(streamObject);
     if (SequenceStreamVersion(kStream) < 0x0A010071)
@@ -1607,11 +1611,11 @@ struct UpdateOwner
 };
 
 // @fnv 0x00a34ba0
-// src: XBOX_PDB 0x00a34ba0
+// src: XBOX_RETAIL_PDB 0x82b97d08 (was XBOX_PDB)
 // pdb: NiControllerSequence::Update | NiControllerSequence.obj | retail, call graph (shared callers), high
 // pdb params: fTime, bUpdateInterpolators
 // pdb locals: flastUpdateTime, fTransSpinner, fEaseSpinner, fStartFrame, fUpdateTime, ssNextIdx
-void NiControllerSequence::Update_00a34ba0(float fTime, bool bUpdateInterpolators)
+void NiControllerSequence::NiControllerSequence_Update(float fTime, bool bUpdateInterpolators)
 {
     if (m_eAnimationState == 0)
     {
@@ -1705,13 +1709,13 @@ void NiControllerSequence::Update_00a34ba0(float fTime, bool bUpdateInterpolator
         else if (m_pkTimeSyncSequence)
         {
             if (m_pkTimeSyncSequence->m_fLastTime != fTime + m_pkTimeSyncSequence->m_fSequenceOffset)
-                m_pkTimeSyncSequence->Update_00a34ba0(fTime, false);
+                m_pkTimeSyncSequence->NiControllerSequence_Update(fTime, false);
             localTime = FindCorrespondingMorphFrame(m_pkTimeSyncSequence, fTime + m_pkTimeSyncSequence->m_fSequenceOffset);
             localTime /= m_fFrequency;
         }
         else
             localTime = fTime + m_fSequenceOffset;
-        NiControllerSequence_SetInterpsWeightAndTime(m_fWeight * transition, ease, ComputeScaledTime_00a30970(localTime, true));
+        NiControllerSequence_SetInterpsWeightAndTime(m_fWeight * transition, ease, NiControllerSequence_ComputeScaledTime(localTime, true));
         if (((UpdateNote**)m_pkAnimNotes))
         {
             if (fOldScaledTime > m_fScaledLastTime)
@@ -1870,7 +1874,7 @@ extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
 NiObject* NiControllerSequence::MakeClone(CloningProcess& cloning)
 {
     void* p = Object_DispatchCommandFour(0x74);
-    void* result = p ? ((NiControllerSequence*)p)->FUN_00a316a0() : 0;
+    void* result = p ? ((NiControllerSequence*)p)->NiControllerSequence_Constructor() : 0;
     NiControllerSequence_CopyMembers((NiControllerSequence*)result, (int)&cloning);
     return (NiObject*)result;
 }
@@ -1921,15 +1925,16 @@ struct SeqIDTagOffsets
     NiFixedString m_kCtlrType;
     NiFixedString m_kCtlrID;
     NiFixedString m_kInterpolatorID;
-    void LoadFromPalette(NiStringPalette* pkPalette, int kStream);
+    void NiControllerSequence_IDTag_HandleDeprecatedExtraData(NiStringPalette* pkPalette, int kStream);
 };
 
 // Resolves five string offsets against pkPalette->m_pString, assigning each to the matching NiFixedString field when the offset is not -1.
 // @fnv 0x00a30d40
+// src: XBOX_RETAIL_PDB 0x82b92f58
 // pdb: NiControllerSequence::IDTag::HandleDeprecatedExtraData | NiControllerSequence.obj | retail, object-file gap fill, high
 // pdb params: pkPalette, kStream
 // pdb locals: uiAVObjectName, uiCtlrType, uiCtlrID, uiInterpolatorID, uiPropertyType, kString
-void SeqIDTagOffsets::LoadFromPalette(NiStringPalette* pkPalette, int kStream)
+void SeqIDTagOffsets::NiControllerSequence_IDTag_HandleDeprecatedExtraData(NiStringPalette* pkPalette, int kStream)
 {
     int iAVObjectNameOffset = (int)m_kAVObjectName.m_kHandle;
     int iPropertyTypeOffset = (int)m_kPropertyType.m_kHandle;
@@ -2005,7 +2010,7 @@ struct Rtti31910
     const char* name;
     Rtti31910* parent;
 };
-struct Node31910;
+struct NiObjectNET_View;
 struct Blend31910
 {
     int unk00;
@@ -2056,7 +2061,7 @@ struct Morph31910
     MorphItem31910* items;
     unsigned int count;
 };
-struct Node31910
+struct NiObjectNET_View // src: XBOX_RETAIL_PDB 0x82beab40 (old: Node31910)
 {
     virtual void V00();
     virtual void V01();
@@ -2093,10 +2098,10 @@ struct Node31910
     virtual void V32();
     virtual void V33();
     virtual void V34();
-    virtual Node31910* FindObject(const void*);
+    virtual NiObjectNET_View* FindObject(const void*);
     virtual void V36();
     virtual void V37();
-    virtual void SetTarget(Node31910*);
+    virtual void SetTarget(NiObjectNET_View*);
     long refCount;
     union
     {
@@ -2114,25 +2119,25 @@ struct Node31910
     int unk2c;
     unsigned int flags30;
 
-    Node31910* NiObjectNET_GetController(const void*);
-    void NiObjectNET_RemoveController(Node31910*);
+    NiObjectNET_View* NiObjectNET_GetController(const void*);
+    void NiObjectNET_RemoveController(NiObjectNET_View*);
     unsigned int FUN_00dbbc10();
 };
-struct NiSingleInterpControllerBase : Node31910
+struct NiSingleInterpControllerBase : NiObjectNET_View
 {
     NiSingleInterpControllerBase();
 };
-struct MorphController31910 : NiSingleInterpControllerBase
+struct BSMultiTargetTreadTransfController_View : NiSingleInterpControllerBase // src: XBOX_RETAIL_PDB 0x82b9e8c0 (old: MorphController31910)
 {
     BlendTransform31910* blends;
-    Node31910** targets;
+    NiObjectNET_View** targets;
     unsigned short count;
     unsigned short unk3e;
-    unsigned short FindIndexByValue(Node31910*);
-    unsigned short BSMultiTargetTreadTransfController_AddInterpolatorTarget(Node31910*, unsigned short, MorphItem31910*);
-    void SetSlotEntry(unsigned short, Node31910*, unsigned short, MorphItem31910*);
-    Blend31910* FUN_00a358a0(unsigned short);
-    MorphController31910* FUN_00a36070(unsigned short, unsigned short);
+    unsigned short FindIndexByValue(NiObjectNET_View*);
+    unsigned short BSMultiTargetTreadTransfController_AddInterpolatorTarget(NiObjectNET_View*, unsigned short, MorphItem31910*);
+    void SetSlotEntry(unsigned short, NiObjectNET_View*, unsigned short, MorphItem31910*);
+    Blend31910* BSMultiTargetTreadTransfController_GetInterpolator(unsigned short);
+    BSMultiTargetTreadTransfController_View* BSMultiTargetTreadTransfController_Constructor(unsigned short, unsigned short);
 };
 struct Owner31910
 {
@@ -2147,8 +2152,8 @@ struct Owner31910
     int unk20;
     int unk24;
     int unk28;
-    Node31910* root;
-    Node31910* controller;
+    NiObjectNET_View* root;
+    NiObjectNET_View* controller;
     int unk34;
     int unk38;
     int unk3c;
@@ -2167,21 +2172,21 @@ struct Owner31910
 struct Entry31910
 {
     Morph31910* interpolator;
-    Node31910* controller;
+    NiObjectNET_View* controller;
     Blend31910* blend;
     unsigned char index;
     unsigned char priority;
     unsigned short unk0e;
 };
 
-extern Rtti31910 DAT_011f36bc, DAT_011f36e4, NiDefaultAVObjectPalette_ms_RTTI, g_011f36ec; // src: XBOX_RETAIL_PDB 0x011f4a04 (old: DAT_011f4a04/g_011f4a04/resetPaletteRTTI)
+extern Rtti31910 NiMultiTargetTransformController_ms_RTTI, BSMultiTargetTreadTransfController_ms_RTTI, NiDefaultAVObjectPalette_ms_RTTI, NiTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a04 (old: DAT_011f4a04/g_011f4a04/resetPaletteRTTI)
 extern unsigned int DAT_011f36c8, DAT_011f36d0;
 extern const char* DAT_011f36c4;
 extern const char* DAT_011f36cc;
 extern const char DAT_01096564, DAT_0101e460;
 extern unsigned short DAT_01096320;
-extern void* DAT_01096444;
-char* __cdecl FUN_00a5b690(const char*);
+extern void* NiMultiTargetTransformController_vftable; // src: EXE 0x01096444 (old: DAT_01096444)
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 void __cdecl FUN_00fdad60();
 void __cdecl FUN_00fdad80();
 extern "C" int __cdecl atexit(void(__cdecl*)());
@@ -2193,7 +2198,7 @@ static inline NiMultiTargetTransformController* ConstructMultiTargetController(
     NiMultiTargetTransformController* controller, unsigned short count)
 {
     NiInterpController_NiInterpController(controller);
-    *reinterpret_cast<void**>(controller) = &DAT_01096444;
+    *reinterpret_cast<void**>(controller) = &NiMultiTargetTransformController_vftable;
     controller->m_usNumInterps = 0;
     controller->m_pkBlendInterpolators = 0;
     controller->m_ppTargetObjects = 0;
@@ -2204,7 +2209,7 @@ void* __cdecl operator new(unsigned int, void* p)
 {
     return p;
 }
-static bool IsKind31910(Node31910* node, Rtti31910* type)
+static bool IsKind31910(NiObjectNET_View* node, Rtti31910* type)
 {
     Rtti31910* rtti = node->GetRTTI();
     while (rtti)
@@ -2215,32 +2220,32 @@ static bool IsKind31910(Node31910* node, Rtti31910* type)
     }
     return false;
 }
-static void Retain31910(Node31910* p)
+static void Retain31910(NiObjectNET_View* p)
 {
     if (p)
         InterlockedIncrement(&p->refCount);
 }
-static void Release31910(Node31910* p)
+static void Release31910(NiObjectNET_View* p)
 {
     if (p && !InterlockedDecrement(&p->refCount))
         p->V01();
 }
 struct ControllerPtr31910
 {
-    MorphController31910* p;
-    ControllerPtr31910(MorphController31910* v) : p(v)
+    BSMultiTargetTreadTransfController_View* p;
+    ControllerPtr31910(BSMultiTargetTreadTransfController_View* v) : p(v)
     {
         Retain31910(p);
     }
-    operator MorphController31910*() const
+    operator BSMultiTargetTreadTransfController_View*() const
     {
         return p;
     }
-    MorphController31910* operator->() const
+    BSMultiTargetTreadTransfController_View* operator->() const
     {
         return p;
     }
-    ControllerPtr31910& operator=(MorphController31910* v)
+    ControllerPtr31910& operator=(BSMultiTargetTreadTransfController_View* v)
     {
         if (p != v)
         {
@@ -2251,7 +2256,7 @@ struct ControllerPtr31910
         return *this;
     }
 };
-static void Assign31910(Node31910*& dst, Node31910* src)
+static void Assign31910(NiObjectNET_View*& dst, NiObjectNET_View* src)
 {
     if (dst != src)
     {
@@ -2265,19 +2270,19 @@ static const char* MorphType31910()
     if (!(DAT_011f36c8 & 1))
     {
         DAT_011f36c8 |= 1;
-        DAT_011f36c4 = FUN_00a5b690(&DAT_01096564);
+        DAT_011f36c4 = NiGlobalStringTable_AddString(&DAT_01096564);
         atexit(FUN_00fdad60);
     }
     return DAT_011f36c4;
 }
-static __forceinline unsigned short FindTarget31910(NiMultiTargetTransformController* c, Node31910* node)
+static __forceinline unsigned short FindTarget31910(NiMultiTargetTransformController* c, NiObjectNET_View* node)
 {
     for (unsigned short i = 0; i < c->m_usNumInterps; ++i)
         if (c->m_ppTargetObjects[i] == (NiAVObject*)node)
             return i;
     return DAT_01096320;
 }
-static __forceinline unsigned short AddTarget31910(NiMultiTargetTransformController* c, Node31910* node)
+static __forceinline unsigned short AddTarget31910(NiMultiTargetTransformController* c, NiObjectNET_View* node)
 {
     for (unsigned short i = 0; i < c->m_usNumInterps; ++i)
         if (!c->m_ppTargetObjects[i])
@@ -2295,13 +2300,13 @@ static __forceinline unsigned short AddTarget31910(NiMultiTargetTransformControl
 // pdb locals: bAddedController, bresize, spCtlr, uslinkCount, uitreadBlendIntrpIdx, sptreadCtlr, ustreadInterpCount, ui, pkID, ptreadIntrp, usTransformInterpCount, pobjPallette, pkItem, pkTransCtlr, pkAVObj, usIndex, pinfo
 bool NiControllerSequence::ResolveTransformInterpolators(NiAVObject* pkRoot, NiAVObject* pkObjectPalette, int aiTransformControllerCount)
 {
-    Node31910* target = (Node31910*)pkRoot;
-    Node31910* root = (Node31910*)pkObjectPalette;
+    NiObjectNET_View* target = (NiObjectNET_View*)pkRoot;
+    NiObjectNET_View* root = (NiObjectNET_View*)pkObjectPalette;
     bool spMorphController;
     spMorphController = false;
-    NiMultiTargetTransformController* ctrl = (NiMultiTargetTransformController*)target->NiObjectNET_GetController(&DAT_011f36bc);
-    Retain31910((Node31910*)ctrl);
-    MorphController31910* pMorphCtrl = (MorphController31910*)target->NiObjectNET_GetController(&DAT_011f36e4);
+    NiMultiTargetTransformController* ctrl = (NiMultiTargetTransformController*)target->NiObjectNET_GetController(&NiMultiTargetTransformController_ms_RTTI);
+    Retain31910((NiObjectNET_View*)ctrl);
+    BSMultiTargetTreadTransfController_View* pMorphCtrl = (BSMultiTargetTreadTransfController_View*)target->NiObjectNET_GetController(&BSMultiTargetTreadTransfController_ms_RTTI);
     Retain31910(pMorphCtrl);
     unsigned short uiMorphEntries = 0, usMorphTargetCount = 0;
     for (unsigned int i = 0; i < m_uiNumControlledBlocks; i++)
@@ -2316,7 +2321,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiAVObject* pkRoot, NiA
     if (!ctrl || (!pMorphCtrl && uiMorphEntries))
     {
         unsigned short usExistingTargets = 0;
-        Node31910* morphIndex = 0;
+        NiObjectNET_View* morphIndex = 0;
         if (root)
         {
             morphIndex = IsKind31910(root, &NiDefaultAVObjectPalette_ms_RTTI) ? root : 0;
@@ -2334,34 +2339,34 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiAVObject* pkRoot, NiA
         if (!usExistingTargets && !uiMorphEntries)
         {
             Release31910(pMorphCtrl);
-            Release31910((Node31910*)ctrl);
+            Release31910((NiObjectNET_View*)ctrl);
             return false;
         }
         if (usExistingTargets && !ctrl)
         {
-            MorphController31910* tag;
-            tag = (MorphController31910*)Object_DispatchCommandFour(0x40);
+            BSMultiTargetTreadTransfController_View* tag;
+            tag = (BSMultiTargetTreadTransfController_View*)Object_DispatchCommandFour(0x40);
             if (tag)
             {
                 ctrl = ConstructMultiTargetController((NiMultiTargetTransformController*)tag, usExistingTargets);
-                Retain31910((Node31910*)ctrl);
+                Retain31910((NiObjectNET_View*)ctrl);
             }
             ctrl->SetTarget((NiObjectNET*)target);
             ctrl->m_uiObjectFlags |= 0x20;
             spMorphController = true;
             if (target == ((Owner31910*)m_pkOwnerManager)->root)
             {
-                target->NiObjectNET_RemoveController((Node31910*)ctrl);
-                Assign31910((Node31910*&)ctrl->m_spNext.m_pObject, ((Owner31910*)m_pkOwnerManager)->controller);
-                Assign31910(((Owner31910*)m_pkOwnerManager)->controller, (Node31910*)ctrl);
+                target->NiObjectNET_RemoveController((NiObjectNET_View*)ctrl);
+                Assign31910((NiObjectNET_View*&)ctrl->m_spNext.m_pObject, ((Owner31910*)m_pkOwnerManager)->controller);
+                Assign31910(((Owner31910*)m_pkOwnerManager)->controller, (NiObjectNET_View*)ctrl);
             }
         }
         if (uiMorphEntries && !pMorphCtrl)
         {
-            MorphController31910* tag = (MorphController31910*)Object_DispatchCommandFour(0x44);
+            BSMultiTargetTreadTransfController_View* tag = (BSMultiTargetTreadTransfController_View*)Object_DispatchCommandFour(0x44);
             if (tag)
             {
-                tag = tag->FUN_00a36070(uiMorphEntries, usMorphTargetCount);
+                tag = tag->BSMultiTargetTreadTransfController_Constructor(uiMorphEntries, usMorphTargetCount);
                 if (tag)
                 {
                     pMorphCtrl = tag;
@@ -2374,7 +2379,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiAVObject* pkRoot, NiA
             if (target == ((Owner31910*)m_pkOwnerManager)->root)
             {
                 target->NiObjectNET_RemoveController(pMorphCtrl);
-                Assign31910((Node31910*&)pMorphCtrl->flags30, ((Owner31910*)m_pkOwnerManager)->controller);
+                Assign31910((NiObjectNET_View*&)pMorphCtrl->flags30, ((Owner31910*)m_pkOwnerManager)->controller);
                 Assign31910(((Owner31910*)m_pkOwnerManager)->controller, pMorphCtrl);
             }
         }
@@ -2383,7 +2388,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiAVObject* pkRoot, NiA
     if (!(DAT_011f36d0 & 1))
     {
         DAT_011f36d0 |= 1;
-        DAT_011f36cc = FUN_00a5b690(&DAT_0101e460);
+        DAT_011f36cc = NiGlobalStringTable_AddString(&DAT_0101e460);
         atexit(FUN_00fdad80);
     }
     for (unsigned int i = 0; i < m_uiNumControlledBlocks; i++)
@@ -2392,10 +2397,10 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiAVObject* pkRoot, NiA
         TagItem& v = ((TagItem*)m_pkIDTags)[i];
         if (v.third != (const char*)DAT_0109b220 && v.third && v.third[2] == 'T' && v.third[7] == 'f')
         {
-            Node31910* spTransformController = root->FindObject(&v);
-            if (!spTransformController || ((*(Node31910**)&m_pkAccumulationRoot) == spTransformController && ((Owner31910*)m_pkOwnerManager)->skipAccum))
+            NiObjectNET_View* spTransformController = root->FindObject(&v);
+            if (!spTransformController || ((*(NiObjectNET_View**)&m_pkAccumulationRoot) == spTransformController && ((Owner31910*)m_pkOwnerManager)->skipAccum))
                 continue;
-            Node31910* z = spTransformController->NiObjectNET_GetController(&g_011f36ec);
+            NiObjectNET_View* z = spTransformController->NiObjectNET_GetController(&NiTransformController_ms_RTTI);
             unsigned short s = FindTarget31910(ctrl, spTransformController);
             if (s == DAT_01096320)
             {
@@ -2410,7 +2415,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiAVObject* pkRoot, NiA
             }
             if (spTransformController->name != DAT_011f36cc)
                 spTransformController->NiObjectNET_RemoveController(z);
-            Assign31910(entry.controller, (Node31910*)ctrl);
+            Assign31910(entry.controller, (NiObjectNET_View*)ctrl);
             entry.blend = (Blend31910*)&ctrl->m_pkBlendInterpolators[s];
             entry.blend->flags |= 1;
         }
@@ -2421,7 +2426,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiAVObject* pkRoot, NiA
             for (unsigned int j = 0; j < interp->count; j++)
             {
                 MorphItem31910* item = &interp->items[j];
-                Node31910* spTransformController = root->FindObject(&item->name);
+                NiObjectNET_View* spTransformController = root->FindObject(&item->name);
                 unsigned short usMorphSlot = pMorphCtrl->FindIndexByValue(spTransformController);
                 if (usMorphSlot == DAT_01096320)
                     s = pMorphCtrl->BSMultiTargetTreadTransfController_AddInterpolatorTarget(spTransformController, idx, item);
@@ -2429,13 +2434,13 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiAVObject* pkRoot, NiA
                     pMorphCtrl->SetSlotEntry(usMorphSlot, spTransformController, idx, item);
             }
             Assign31910(entry.controller, pMorphCtrl);
-            entry.blend = pMorphCtrl->FUN_00a358a0(idx);
+            entry.blend = pMorphCtrl->BSMultiTargetTreadTransfController_GetInterpolator(idx);
             entry.blend->flags |= 1;
             idx += 1;
         }
     }
     Release31910(pMorphCtrl);
-    Release31910((Node31910*)ctrl);
+    Release31910((NiObjectNET_View*)ctrl);
     return spMorphController;
 }
 
@@ -2457,7 +2462,7 @@ struct TimedTextEntry
 extern const char* ms_kMorphTextKey;
 extern int ms_iMorphTextKeyLength;
 int __cdecl NiStrnicmp(const char*, const char*, unsigned int);
-int __cdecl FUN_00aa1360(const char*, const char*);
+int __cdecl NiStricmp_2(const char*, const char*);
 
 // Interpolates between matching key times in this sequence using surrounding morph-key times from the partner sequence.
 // @fnv 0x00a32010
@@ -2468,7 +2473,7 @@ int __cdecl FUN_00aa1360(const char*, const char*);
 float NiControllerSequence::FindCorrespondingMorphFrame(NiControllerSequence* pkSourceSequence, float fSourceSequenceTime)
 {
     TimedTextEntry* pkNextKey = 0;
-    float fPartnerTime = pkSourceSequence->ComputeScaledTime_00a30970(fSourceSequenceTime, false);
+    float fPartnerTime = pkSourceSequence->NiControllerSequence_ComputeScaledTime(fSourceSequenceTime, false);
 
     unsigned int uiNumPartnerKeys;
     TimedTextEntry* pkPartnerKeys = ((NiTextKeyExtraData*)pkSourceSequence->m_spTextKeyData.m_pObject)->GetKeys(uiNumPartnerKeys);
@@ -2527,12 +2532,12 @@ float NiControllerSequence::FindCorrespondingMorphFrame(NiControllerSequence* pk
         if (bFoundPrev && bFoundNext)
             break;
 
-        if (!bFoundPrev && FUN_00aa1360(pkKeys[ui].GetText(), pkPrevKey->GetText()) == 0)
+        if (!bFoundPrev && NiStricmp_2(pkKeys[ui].GetText(), pkPrevKey->GetText()) == 0)
         {
             pkMatchPrev = &pkKeys[ui];
             bFoundPrev = true;
         }
-        if (!bFoundNext && FUN_00aa1360(pkKeys[ui].GetText(), pkNextKey->GetText()) == 0)
+        if (!bFoundNext && NiStricmp_2(pkKeys[ui].GetText(), pkNextKey->GetText()) == 0)
         {
             pkMatchNext = &pkKeys[ui];
             bFoundNext = true;
@@ -2752,10 +2757,10 @@ void NiControllerSequence::ClearInterpolatorRefs(NiControllerSequence* pkSrc, in
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
-class GlobalObjectO2_00a7b610
+class NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
-extern GlobalObjectO2_00a7b610 g_011f36dc;
+extern NiRTTI_View3 NiControllerSequence_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83104c64 (old: g_011f36dc)
 
 inline void NiNode::IncRefCount() throw()
 {
@@ -2844,7 +2849,7 @@ void __cdecl NiControllerSequence_CreateSequenceFromFile(void* kStream, unsigned
     else
     {
         NiObject* value = SequenceStreamObjects(*stream)[uiIndex];
-        a = value == 0 ? null : (NiNode*)value->DynamicCast((const void*)&g_011f36dc);
+        a = value == 0 ? null : (NiNode*)value->DynamicCast((const void*)&NiControllerSequence_ms_RTTI_View);
     }
     NiNode* p = a.p;
     aspControllerSequence = p;
@@ -3195,13 +3200,13 @@ struct BindObj
 };
 struct BindCtrl : BindObj
 {
-    void FUN_00a67260(BindCtrl*);
+    void NiGeometryData_SetAdditionalGeometryData(BindCtrl*);
 };
 struct Blend
 {
     Blend* FUN_00653290(const void*);
 };
-extern const int DAT_011f36fc;
+extern const int NiBlendInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c94 (old: DAT_011f36fc)
 extern int DAT_0109b220;
 
 struct BindOwner
@@ -3322,8 +3327,8 @@ bool NiControllerSequence::StoreTargets(bool pkRoot)
             if (object == ((BindOwner*)m_pkOwnerManager)->target)
             {
                 object->NiObjectNET_RemoveController(controller);
-                controller->FUN_00a67260(((BindOwner*)m_pkOwnerManager)->program);
-                ((BindCtrl*)((BindOwner*)m_pkOwnerManager))->FUN_00a67260(controller);
+                controller->NiGeometryData_SetAdditionalGeometryData(((BindOwner*)m_pkOwnerManager)->program);
+                ((BindCtrl*)((BindOwner*)m_pkOwnerManager))->NiGeometryData_SetAdditionalGeometryData(controller);
             }
         }
         const char* interpolatorName = tag.interpolator;
@@ -3335,7 +3340,7 @@ bool NiControllerSequence::StoreTargets(bool pkRoot)
             if (!blend)
                 blend = 0;
             else
-                blend = blend->FUN_00653290(&DAT_011f36fc);
+                blend = blend->FUN_00653290(&NiBlendInterpolator_ms_RTTI);
             bool special = false;
             if ((*(BindObj**)&m_pkAccumulationRoot) == object && ((BindOwner*)m_pkOwnerManager)->managerFlag)
                 special = true;
@@ -3464,9 +3469,9 @@ bool NiControllerSequence::AssignControllers(void* pcObjectName, NiInterpControl
     {
         const NiFixedString& empty = *(const NiFixedString*)&DAT_011f49e0;
         // The original explicitly manages this temporary's lifetime without unwind cleanup.
-        void* tagStorage[sizeof(FUN_00a312d0) / sizeof(void*)];
-        ::new (tagStorage) FUN_00a312d0(empty, empty, empty, empty, empty);
-        FUN_00a312d0& tag = *reinterpret_cast<FUN_00a312d0*>(tagStorage);
+        void* tagStorage[sizeof(NiControllerSequence_IDTag) / sizeof(void*)];
+        ::new (tagStorage) NiControllerSequence_IDTag(empty, empty, empty, empty, empty);
+        NiControllerSequence_IDTag& tag = *reinterpret_cast<NiControllerSequence_IDTag*>(tagStorage);
         Assign33130(tag.m_kAVObjectName, objectName);
         if (strcmp(propertyName, "PROP") == 0)
             Assign33130(tag.m_kPropertyType, controllerID);
@@ -3477,7 +3482,7 @@ bool NiControllerSequence::AssignControllers(void* pcObjectName, NiInterpControl
         int index = ((NiControllerSequence*)this)->AddInterpolator(interpolator, (unsigned int)&tag, 255);
         if (index == -1)
         {
-            tag.~FUN_00a312d0();
+            tag.~NiControllerSequence_IDTag();
             return false;
         }
         NiRefObject*& slot = *(NiRefObject**)&((NiControllerSequence*)this)->m_pInterpArray[index].m_pkController;
@@ -3489,7 +3494,7 @@ bool NiControllerSequence::AssignControllers(void* pcObjectName, NiInterpControl
             slot = (NiRefObject*)controller;
             InterlockedIncrement((long*)&slot->m_uiRefCount);
         }
-        tag.~FUN_00a312d0();
+        tag.~NiControllerSequence_IDTag();
     }
     return true;
 }
@@ -3732,7 +3737,7 @@ struct S00a32fa0_Ctl
     virtual void V45();
     virtual void V46();
     virtual void V47();
-    virtual unsigned short GetTargetIndex(const FUN_00a312d0& tag);
+    virtual unsigned short GetTargetIndex(const NiControllerSequence_IDTag& tag);
     virtual void V49();
     virtual void V50();
     virtual void V51();
@@ -3822,7 +3827,7 @@ void NiControllerSequence::PopulatePoseSequence(NiControllerSequence* pkPoseSequ
         S00a32fa0_Ctl* controller = (S00a32fa0_Ctl*)item.controller.m_p;
         if (item.interpolator && controller)
         {
-            const FUN_00a312d0* info = (FUN_00a312d0*)&m_pkIDTags[i];
+            const NiControllerSequence_IDTag* info = (NiControllerSequence_IDTag*)&m_pkIDTags[i];
             unsigned short index = controller->GetTargetIndex(*info);
             if (index != DAT_01096320)
             {
@@ -3831,10 +3836,10 @@ void NiControllerSequence::PopulatePoseSequence(NiControllerSequence* pkPoseSequ
                 unsigned int newIndex = pkPoseSequence->AddInterpolator(
                     interpolator,
                     (unsigned int)new (&tag)
-                        FUN_00a312d0((NiFixedString&)DAT_011f49e0, (NiFixedString&)DAT_011f49e0, (NiFixedString&)DAT_011f49e0,
+                        NiControllerSequence_IDTag((NiFixedString&)DAT_011f49e0, (NiFixedString&)DAT_011f49e0, (NiFixedString&)DAT_011f49e0,
                                      (NiFixedString&)DAT_011f49e0, (NiFixedString&)DAT_011f49e0),
                     0xff);
-                ((FUN_00a30750_shell*)&tag)->NiControllerSequence_IDTag_dtor();
+                ((NiControllerSequence_IDTag_View3*)&tag)->NiControllerSequence_IDTag_dtor();
                 S00a32fa0_Item& newItem = ((S00a32fa0_Item*)pkPoseSequence->m_pInterpArray)[newIndex];
                 newItem.blend = item.blend;
                 newItem.controller = item.controller;

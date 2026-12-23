@@ -66,7 +66,7 @@ public:
                                         unsigned int, unsigned short*);
 
     unsigned int GetCodeSize() const;
-    void UpdateFields_00e89840();
+    void NiD3DShaderProgram_Destructor();
     void SetCreator_00eea540(NiD3DShaderProgramCreator* pkCreator);
     void* DestroyIfFlagged(unsigned int flags);
     void SetShaderCode(unsigned int uiSize, void* pvCode);

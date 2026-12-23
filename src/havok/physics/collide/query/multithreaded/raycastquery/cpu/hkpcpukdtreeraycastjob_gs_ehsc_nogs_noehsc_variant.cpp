@@ -8,7 +8,7 @@ struct FUN_00e4dd90_shell
 {
     void __thiscall hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(float* output);
 };
-struct FUN_00e4dde0
+struct hkKdTreeCpuBroadphaseBundleCastCollector // src: EXE 0x010ec614 (old: FUN_00e4dde0)
 {
     virtual void Vfn0();
     int unk04;
@@ -46,10 +46,10 @@ struct FUN_00e4dde0
     int unk84;
     int unk88;
     int unk8C;
-    FUN_00e4dde0();
+    hkKdTreeCpuBroadphaseBundleCastCollector();
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00e4e3c0
+struct hkKdTreeBundleCastCollector_View // src: EXE 0x010d4050 (old: FUN_00e4e3c0)
 {
     int m_i04;
     int m_i08;
@@ -87,11 +87,12 @@ struct FUN_00e4e3c0
     int m_i88;
     int m_i8c;
 
-    FUN_00e4e3c0();
+    hkKdTreeBundleCastCollector_View();
 
 // @fnv 0x00e4e3c0
+// src: XBOX_RETAIL_PDB 0x82b65ca0
 // pdb: hkKdTreeCpuBroadphaseBundleCastCollector::`scalar deleting destructor' | hkpCpuKdTreeRayCastJob.obj | retail, vtable slot, high
-    virtual ~FUN_00e4e3c0()
+    virtual ~hkKdTreeBundleCastCollector_View()
     {}
 
     static void operator delete(void* apMemory)
@@ -100,10 +101,10 @@ struct FUN_00e4e3c0
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         // The game dispatches Free through vtable slot 2.
         typedef void (__thiscall* FreeFunction)(hkMemoryAllocator*, void*, unsigned int);
-        ((FreeFunction)(*(void***)pAllocator)[2])(pAllocator, apMemory, sizeof(FUN_00e4e3c0));
+        ((FreeFunction)(*(void***)pAllocator)[2])(pAllocator, apMemory, sizeof(hkKdTreeBundleCastCollector_View));
     }
 };
-FUN_00e4e3c0::FUN_00e4e3c0()
+hkKdTreeBundleCastCollector_View::hkKdTreeBundleCastCollector_View()
 {
     m_i04 = 0;
 }
@@ -236,7 +237,7 @@ struct F04Obj
     GuardInner inner;
 };
 
-__declspec(align(16)) struct FUN_009c1aa0_Class
+__declspec(align(16)) struct hkpWorldRayCastOutput_View2
 {
 
   public:
@@ -258,7 +259,7 @@ __declspec(align(16)) struct FUN_009c1aa0_Class
     float f44;
     float f48;
 
-    FUN_009c1aa0_Class& __thiscall ProcessEntries_009c1aa0(const FUN_009c1aa0_Class& src);
+    hkpWorldRayCastOutput_View2& __thiscall hkpWorldRayCastOutput_OperatorAssign(const hkpWorldRayCastOutput_View2& src);
     bool DidHit() const
     {
         return gate < 1.0f;
@@ -441,9 +442,9 @@ class LocalArr
 {
 
   public:
-    FUN_009c1aa0_Class entries[4];
+    hkpWorldRayCastOutput_View2 entries[4];
 
-    void __thiscall FUN_00d98390();
+    void __thiscall hkpShapeRayBundleCastOutput_Constructor();
 
     void __thiscall FUN_00d98300();
 };
@@ -527,7 +528,7 @@ void __thiscall Cls::hkKdTreeCpuBroadphaseBundleCastCollector_addMidPhaseHit(Par
             }
 
             LocalArr bundleOutput;
-            bundleOutput.FUN_00d98390();
+            bundleOutput.hkpShapeRayBundleCastOutput_Constructor();
             bundleOutput.FUN_00d98300();
             head->V28(&work, &bundleOutput, mask);
             for (int i = 0; i < 4; i++)
@@ -536,7 +537,7 @@ void __thiscall Cls::hkKdTreeCpuBroadphaseBundleCastCollector_addMidPhaseHit(Par
                     (flags80[i] == 0 || bundleOutput.entries[i].gate < f0c->entries[i].gate))
                 {
                     DestEntry* dst = &f0c->entries[i];
-                    ((FUN_009c1aa0_Class*)dst)->ProcessEntries_009c1aa0(bundleOutput.entries[i]);
+                    ((hkpWorldRayCastOutput_View2*)dst)->hkpWorldRayCastOutput_OperatorAssign(bundleOutput.entries[i]);
                     dst->info50 = *(int*)&(&bundleOutput.entries[i])[1].x;
                     f0c->entries[i].field50 = primId;
                     const KdRayRotation& rot = transform.getRotation();

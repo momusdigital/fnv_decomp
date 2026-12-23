@@ -10,39 +10,39 @@ struct FUN_0062d2f0_shell
 {
     void* GetOffset160();
 };
-extern int DAT_0104e328;
+extern int hkpCdBodyPairCollector_vftable; // src: EXE 0x0104e328 (old: DAT_0104e328)
 void* __cdecl _Deallocate(void*);
-extern int DAT_0104e3d0;
-struct FUN_0062d740_shell
+extern int hkpPhantomListener_vftable; // src: EXE 0x0104e3d0 (old: DAT_0104e3d0)
+struct hkpPhantomListener_View3 // src: XBOX_DEBUG_PDB 0x8281efd0 (old: FUN_0062d740_shell)
 {
     int m_field;
-    void UpdateFields_0062d740();
+    void hkpPhantomListener_Destructor();
 };
-struct FUN_0062dee0_shell
+struct TESTrapListener_View10 // src: XBOX_RETAIL_PDB 0x82436968 (old: FUN_0062dee0_shell)
 {
     CombatWorldStateListNode* m_kNode;
-    bool ProcessEntries_0062dee0(int arg);
+    bool TESTrapListener_IsCurrentTrigger(int arg);
 };
-extern int DAT_0104e3f4;
-struct FUN_0062e040_shell
+extern int BSListBase_vftable; // src: EXE 0x0104e3f4 (old: DAT_0104e3f4)
+struct BSListBase_View3 // src: XBOX_DEBUG_PDB 0x8281fb20 (confidence: medium) (old: FUN_0062e040_shell)
 {
-    void SetVirtualTable_0062e040();
+    void BSListBase_Destructor();
 };
 struct FUN_0062c700_shell
 {
     void ForwardCall_0062c700();
 };
-struct FUN_0062dfe0_shell
+struct BSPointerListBase_View5 // src: XBOX_DEBUG_PDB 0x8281fae0 (old: FUN_0062dfe0_shell)
 {
-    void FUN_0062dfe0();
+    void BSPointerListBase_Destructor();
 };
-struct FUN_0062d710_shell : FUN_0062d740_shell
+struct hkpPhantomListener_View2 : hkpPhantomListener_View3 // src: XBOX_RETAIL_PDB 0x82436410 (old: FUN_0062d710_shell)
 {
-    void* FUN_0062d710(unsigned int flags);
+    void* hkpPhantomListener_ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_0062e200_shell
+struct BSListBase_View4 // src: XBOX_RETAIL_PDB 0x82436698 (old: FUN_0062e200_shell)
 {
-    void* FUN_0062e200(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 struct FUN_0062e230_shell
 {

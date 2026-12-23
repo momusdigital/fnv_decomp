@@ -43,12 +43,12 @@ struct Unk65
 
 struct Unk65a
 {
-    Unk65* __thiscall EvaluateValue_007ab230(Unk65* other);
+    Unk65* __thiscall std_basic_string_get_allocator(Unk65* other);
 };
 
 // @fnv 0x007ab230
-// src: GUESS 0x007ab230 (confidence: low)
-Unk65* __thiscall Unk65a::EvaluateValue_007ab230(Unk65* other)
+// src: XBOX_DEBUG_PDB 0x82a8d928 (confidence: medium)
+Unk65* __thiscall Unk65a::std_basic_string_get_allocator(Unk65* other)
 {
     other->FUN_0065de30((int)this);
     return other;
@@ -91,13 +91,13 @@ BSSimpleArray<PerkActivation*, 1024>::~BSSimpleArray()
     Clear(true);
 }
 
-struct FUN_007adcc0_class
+struct PlayerCharacter_View82 // src: XBOX_DEBUG_PDB 0x82a923d8 (confidence: medium) (old: FUN_007adcc0_class)
 {
     void SetAllow(bool abAllow);
 };
 
 // @fnv 0x007adcc0
-void FUN_007adcc0_class::SetAllow(bool abAllow)
+void PlayerCharacter_View82::SetAllow(bool abAllow)
 {
     ((unsigned char*)this)[0x75d] = abAllow;
 }
@@ -115,7 +115,7 @@ unsigned int __thiscall FUN_007b8f10_Class::GetField630()
 
 void __cdecl BSstrupr(char*, int);
 
-struct FUN_007b52a0_class
+struct BSStringT_View63 // src: XBOX_DEBUG_PDB 0x82a9b110 (old: FUN_007b52a0_class)
 {
     char* m_ptr;
     unsigned short m_uiItemCount;
@@ -125,13 +125,13 @@ struct FUN_007b52a0_class
 // @fnv 0x007b52a0
 // src: COMMUNITY 0x007b52a0
 // pdb: BSStringT<char>::MakeUpper | RaceSexMenu.obj | debug, call graph, high
-void __thiscall FUN_007b52a0_class::BSStringT_MakeUpper()
+void __thiscall BSStringT_View63::BSStringT_MakeUpper()
 {
     if (m_ptr)
         BSstrupr(m_ptr, m_uiItemCount + 1);
 }
 
-extern MapMenu* DAT_011da368;
+extern MapMenu* MapMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072e44 (old: DAT_011da368)
 // The parent-world accessor shares 0x004fd380 with EffectSetting::GetLight (pointer at offset 0xc0).
 // @fnv 0x007a1880
 // src: XBOX_PDB 0x007a1880
@@ -140,13 +140,13 @@ extern MapMenu* DAT_011da368;
 // pdb locals: porigRootSpace
 void __cdecl MapMenu_SetRootMapSpace(TESWorldSpace* apNewSpace)
 {
-    if (DAT_011da368)
+    if (MapMenu_pMe)
     {
-        TESWorldSpace* previous = DAT_011da368->pRootMapSpace;
-        DAT_011da368->pRootMapSpace = apNewSpace;
-        while (DAT_011da368->pRootMapSpace && reinterpret_cast<EffectSetting*>(DAT_011da368->pRootMapSpace)->GetLight())
-            DAT_011da368->pRootMapSpace = reinterpret_cast<TESWorldSpace*>(reinterpret_cast<EffectSetting*>(DAT_011da368->pRootMapSpace)->GetLight());
-        DAT_011da368->bRootSpaceChanged = previous != DAT_011da368->pRootMapSpace;
+        TESWorldSpace* previous = MapMenu_pMe->pRootMapSpace;
+        MapMenu_pMe->pRootMapSpace = apNewSpace;
+        while (MapMenu_pMe->pRootMapSpace && reinterpret_cast<EffectSetting*>(MapMenu_pMe->pRootMapSpace)->GetLight())
+            MapMenu_pMe->pRootMapSpace = reinterpret_cast<TESWorldSpace*>(reinterpret_cast<EffectSetting*>(MapMenu_pMe->pRootMapSpace)->GetLight());
+        MapMenu_pMe->bRootSpaceChanged = previous != MapMenu_pMe->pRootMapSpace;
     }
 }
 
@@ -170,7 +170,7 @@ void FUN_007a1450_Class::SetNavMeshInfo(NavMeshInfo4& source)
     m_pMesh = source;
 }
 
-struct FUN_007a8030_Class
+struct ListBox_View178 // src: XBOX_DEBUG_PDB 0x82a87d78 (old: FUN_007a8030_Class)
 {
     virtual void v0();
     virtual void v1();
@@ -181,7 +181,7 @@ struct FUN_007a8030_Class
     virtual void FUN_007a8030_v5(int);
 };
 
-struct FUN_007a62b0_Class : FUN_007a8030_Class
+struct ListBox_View171 : ListBox_View178 // src: XBOX_DEBUG_PDB 0x82a83258 (old: FUN_007a62b0_Class)
 {
     void ListBox_TESChallenge_GetLastItem();
 };
@@ -190,7 +190,7 @@ struct FUN_007a62b0_Class : FUN_007a8030_Class
 // @fnv 0x007a62b0
 // src: XBOX_PDB 0x007a62b0
 // pdb: ListBox<TESChallenge *>::GetLastItem | MapMenu.obj | debug, call graph, high
-void FUN_007a62b0_Class::ListBox_TESChallenge_GetLastItem()
+void ListBox_View171::ListBox_TESChallenge_GetLastItem()
 {
     FUN_007a8030_v5(ListBox_TESChallenge_NumUnfiltered(0) - 1);
 }
@@ -199,7 +199,7 @@ void FUN_007a62b0_Class::ListBox_TESChallenge_GetLastItem()
 // Destructs the object and, if bit 0 of flags is set, frees its memory, then returns the pointer.
 // @fnv 0x007a86b0
 // pdb: BSSimpleList<ListBoxItem<TESChallenge *> *>::~BSSimpleList<ListBoxItem<TESChallenge *> *> | MapMenu.obj | debug, object-file run extension, low
-template <> BSStringT<char>* BSStringT<char>::FUN_007a86b0(unsigned int flags)
+template <> BSStringT<char>* BSStringT<char>::BSStringT_ScalarDeletingDestructor(unsigned int flags)
 {
     this->~BSStringT();
     if (flags & 1)
@@ -254,19 +254,20 @@ struct FUN_0046ffb0
     ~FUN_0046ffb0();
 };
 
-struct FUN_007a28c0
+struct ListBox_View80 // src: XBOX_DEBUG_PDB 0x82a7cb30 (old: FUN_007a28c0)
 {
-    virtual ~FUN_007a28c0();
+    virtual ~ListBox_View80();
     FUN_0046ffb0 member;
     void ClearEntries();
 };
 
-void __cdecl InterfaceManager_UnregisterListBox(FUN_007a28c0* apLB);
+void __cdecl InterfaceManager_UnregisterListBox(ListBox_View80* apLB);
 
 // Calls ClearEntries, then passes this to FUN_007211c0 as part of destruction.
 // @fnv 0x007a28c0
+// src: XBOX_DEBUG_PDB 0x82a7cb30
 // pdb: ListBox<BGSNote *>::~ListBox<BGSNote *> | MapMenu.obj | debug, call graph (shared callers), medium
-FUN_007a28c0::~FUN_007a28c0()
+ListBox_View80::~ListBox_View80()
 {
     ClearEntries();
     InterfaceManager_UnregisterListBox(this);
@@ -279,20 +280,21 @@ class SubObj
     ~SubObj();
 };
 
-class FUN_007a37b0
+class ListBox_View83 // src: XBOX_DEBUG_PDB 0x82a7e5d8 (old: FUN_007a37b0)
 {
   public:
     virtual void unk00();
     void Cleanup();
     SubObj m_sub;
-    ~FUN_007a37b0();
+    ~ListBox_View83();
 };
 
-void __cdecl ReleaseObject(FUN_007a37b0* apLB);
+void __cdecl ReleaseObject(ListBox_View83* apLB);
 
 // @fnv 0x007a37b0
+// src: XBOX_DEBUG_PDB 0x82a7e5d8
 // pdb: ListBox<TESObjectREFR *>::~ListBox<TESObjectREFR *> | MapMenu.obj | debug, call graph (shared callers), medium
-FUN_007a37b0::~FUN_007a37b0()
+ListBox_View83::~ListBox_View83()
 {
     Cleanup();
     ReleaseObject(this);
@@ -305,20 +307,21 @@ class FUN_007a4470_sub
     int m_00;
 };
 
-class FUN_007a4470_cls
+class ListBox_View84 // src: XBOX_DEBUG_PDB 0x82a7fda0 (old: FUN_007a4470_cls)
 {
   public:
-    virtual ~FUN_007a4470_cls();
+    virtual ~ListBox_View84();
     void Step();
     FUN_007a4470_sub m_04;
 };
 
-void __cdecl InterfaceManager_UnregisterListBox(FUN_007a4470_cls* apLB);
+void __cdecl InterfaceManager_UnregisterListBox(ListBox_View84* apLB);
 
 // Calls Step, then passes this to FUN_007211c0 during destruction.
 // @fnv 0x007a4470
+// src: XBOX_DEBUG_PDB 0x82a7fda0
 // pdb: ListBox<BGSQuestObjective *>::~ListBox<BGSQuestObjective *> | MapMenu.obj | debug, call graph (shared callers), medium
-FUN_007a4470_cls::~FUN_007a4470_cls()
+ListBox_View84::~ListBox_View84()
 {
     Step();
     InterfaceManager_UnregisterListBox(this);
@@ -332,23 +335,24 @@ struct FUN_007a51c0_m4
 
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
 
-struct FUN_007a51c0_cls
+struct ListBox_View85 // src: XBOX_DEBUG_PDB 0x82a81568 (old: FUN_007a51c0_cls)
 {
-    virtual ~FUN_007a51c0_cls();
+    virtual ~ListBox_View85();
     FUN_007a51c0_m4 m_04;
 
-    void ReleaseStorage_007a54d0();
+    void ListBox_RemoveAll_6();
 };
 
 // @fnv 0x007a51c0
+// src: XBOX_DEBUG_PDB 0x82a81568
 // pdb: ListBox<TESChallenge *>::~ListBox<TESChallenge *> | MapMenu.obj | debug, call graph (shared callers), medium
-FUN_007a51c0_cls::~FUN_007a51c0_cls()
+ListBox_View85::~ListBox_View85()
 {
-    ReleaseStorage_007a54d0();
+    ListBox_RemoveAll_6();
     InterfaceManager_UnregisterListBox(this);
 }
 
-struct FUN_007a6220_class
+struct ListBox_View88 // src: XBOX_DEBUG_PDB 0x82a82f60 (old: FUN_007a6220_class)
 {
     virtual void FUN_007a6220_v1();
     virtual void FUN_007a6220_v2();
@@ -366,7 +370,7 @@ struct FUN_007a6220_class
 // @fnv 0x007a6220
 // src: XBOX_PDB 0x007a6220
 // pdb: ListBox<BGSNote *>::GetLastItem | MapMenu.obj | debug, call graph, medium
-void __thiscall FUN_007a6220_class::ListBox_BGSNote_GetLastItem()
+void __thiscall ListBox_View88::ListBox_BGSNote_GetLastItem()
 {
     FUN_007a6220_v6(GetUnfilteredCount(0) - 1);
 }
@@ -385,20 +389,20 @@ struct SpawnedObject
 
     int GetUnfilteredRaceCount(int mode);
 
-    void ForwardCall_007a6250();
+    void ListBox_GetLastItem();
 };
 
 // Calls FUN_007a71b0 with 0, subtracts 1 from the result, and passes it to v05.
 // @fnv 0x007a6250
-// src: GUESS 0x007a6250 (confidence: low)
-void SpawnedObject::ForwardCall_007a6250()
+// src: XBOX_DEBUG_PDB 0x82a83038
+void SpawnedObject::ListBox_GetLastItem()
 {
     this->v05(this->GetUnfilteredRaceCount(0) - 1);
 }
 
 struct SceneThing
 {
-    void __thiscall FUN_00700320(unsigned int flags, unsigned int index);
+    void __thiscall Tile_Set_2(unsigned int flags, unsigned int index);
 };
 
 struct SceneInner
@@ -408,7 +412,7 @@ struct SceneInner
     unsigned char m_flag08;
 };
 
-struct FUN_007a80e0_cls
+struct ListBox_View22 // src: XBOX_RETAIL_PDB 0x8258cb50 (old: FUN_007a80e0_cls)
 {
     int unk00;
     int unk04;
@@ -431,7 +435,7 @@ struct FUN_007a80e0_cls
 // src: XBOX_RETAIL_PDB 0x007a80e0
 // pdb: ListBox<TESChallenge *>::Synchronize | MapMenu.obj | retail, call graph, high
 // pdb locals: pnode
-void FUN_007a80e0_cls::ListBox_TESChallenge_Synchronize()
+void ListBox_View22::ListBox_TESChallenge_Synchronize()
 {
     this->m_1c = 0;
     this->m_20 = 0.0f;
@@ -440,7 +444,7 @@ void FUN_007a80e0_cls::ListBox_TESChallenge_Synchronize()
     {
         if (reinterpret_cast<SceneInner*>(pNodeRef->FUN_006815c0())->m_flag08 == 0)
         {
-            reinterpret_cast<SceneInner*>(pNodeRef->FUN_006815c0())->m_00->FUN_00700320(0xfac, this->m_1c++);
+            reinterpret_cast<SceneInner*>(pNodeRef->FUN_006815c0())->m_00->Tile_Set_2(0xfac, this->m_1c++);
             this->AccumulateTileHeight(reinterpret_cast<SceneInner*>(pNodeRef->FUN_006815c0())->m_00);
         }
     }
@@ -456,9 +460,9 @@ class ManagedSubObject
     ~ManagedSubObject();
 };
 
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void* p);
+extern "C" void __cdecl OperatorDelete(void* p);
 
-class FUN_007a8960_cls : public ManagedSubObject
+class MessageMenu_MessageMenuEntry_View3 : public ManagedSubObject // src: XBOX_RETAIL_PDB 0x8256db10 (old: FUN_007a8960_cls)
 {
   public:
     int unk04;
@@ -473,15 +477,16 @@ class FUN_007a8960_cls : public ManagedSubObject
     int unk28;
     int unk2c;
     ManagedSubObject m_30;
-    ~FUN_007a8960_cls();
+    ~MessageMenu_MessageMenuEntry_View3();
 };
 
 // @fnv 0x007a8960
+// src: XBOX_RETAIL_PDB 0x8256db10
 // pdb: MessageMenu::MessageMenuEntry::~MessageMenuEntry | MessageMenu.obj | debug, object-file gap fill, medium
-FUN_007a8960_cls::~FUN_007a8960_cls()
+MessageMenu_MessageMenuEntry_View3::~MessageMenu_MessageMenuEntry_View3()
 {
     void* p = m_08;
-    FormHeapFreeAndLog_00401030(p);
+    OperatorDelete(p);
     m_08 = 0;
 }
 
@@ -514,10 +519,10 @@ struct RefObj7ac9f0
     void DecRefCount();
 };
 
-struct Base7ac9f0
+struct FORenderedMenu_View3 // src: XBOX_DEBUG_PDB 0x82af4ee0 (old: Base7ac9f0)
 {
-    Base7ac9f0();
-    virtual ~Base7ac9f0();
+    FORenderedMenu_View3();
+    virtual ~FORenderedMenu_View3();
     int unk04;
     int unk08;
     int unk0C;
@@ -573,7 +578,7 @@ struct Base7ac9f0
     int unkD4;
 };
 
-struct FUN_007ac9f0 : Base7ac9f0
+struct FORenderedMenuRaceSex_View : FORenderedMenu_View3 // src: EXE 0x010759ec (old: FUN_007ac9f0)
 {
     NiPointer<RefObj7ac9f0> pFirst[4];
     NiPointer<RefObj7ac9f0> pSecond[4];
@@ -592,13 +597,14 @@ struct FUN_007ac9f0 : Base7ac9f0
     int unk138;
     int unk13C;
     NiPoint3 kPos2;
-    FUN_007ac9f0();
-    virtual ~FUN_007ac9f0();
+    FORenderedMenuRaceSex_View();
+    virtual ~FORenderedMenuRaceSex_View();
 };
 
 // @fnv 0x007ac9f0
+// src: XBOX_RETAIL_PDB 0x82571c90
 // pdb: FORenderedMenuRaceSex::FORenderedMenuRaceSex | RaceSexMenu.obj | debug, object-file run extension, low
-FUN_007ac9f0::FUN_007ac9f0() : spObj0(0), spObj1(0), spObj2(0), spObj3(0), spObj4(0), spObj5(0)
+FORenderedMenuRaceSex_View::FORenderedMenuRaceSex_View() : spObj0(0), spObj1(0), spObj2(0), spObj3(0), spObj4(0), spObj5(0)
 {}
 
 extern "C" const double DAT_01012060;
@@ -673,7 +679,7 @@ void __thiscall FUN_007b5330_Class::NiTPointerListBase_InsertBefore_0(int arg1, 
 
 struct Target
 {
-    void FUN_00700320(int id, int idx);
+    void Tile_Set_2(int id, int idx);
 };
 struct Item
 {
@@ -682,10 +688,10 @@ struct Item
     bool m_bSkip;
 };
 // @fnv 0x007a7260
-// src: GUESS 0x007a7260 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82565c08
 // pdb: ListBox<TESObjectREFR *>::Synchronize | MapMenu.obj | retail, call graph, medium
 // pdb locals: pnode
-void Menu::ProcessEntries_007a7260()
+void Menu::ListBox_Synchronize_5()
 {
     // Preserve the original word/float accesses at 0x1c/0x20 and list head at 0x04.
     *reinterpret_cast<unsigned short*>(&bRenderedMenu) = 0;
@@ -694,10 +700,10 @@ void Menu::ProcessEntries_007a7260()
     {
         if (!it->FUN_006815c0()->m_bSkip)
         {
-            it->FUN_006815c0()->m_pFlagTarget->FUN_00700320(0xfac, (*reinterpret_cast<unsigned short*>(&bRenderedMenu))++);
+            it->FUN_006815c0()->m_pFlagTarget->Tile_Set_2(0xfac, (*reinterpret_cast<unsigned short*>(&bRenderedMenu))++);
             AccumulateTileHeight(it->FUN_006815c0()->m_pFlagTarget);
         }
     }
     ListBox_TESObjectREFR_SetTotalListHeight();
-    UpdateHighlightTraits_007a73e0();
+    ListBox_UpdateHighlightBoxPos_4();
 }

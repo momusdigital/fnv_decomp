@@ -22,21 +22,22 @@ float WrapAngle(float afAngle)
     return afAngle;
 }
 
-struct C006e39d0
+struct BSSimpleArrayRefCounted_View // src: XBOX_DEBUG_PDB 0x82974350 (old: C006e39d0)
 {
-    void FUN_006e39d0();
+    void BSSimpleArrayRefCounted_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
-struct S006e3a50
+struct BSSimpleArrayRefCounted_View3 // src: XBOX_DEBUG_PDB 0x829743b0 (old: S006e3a50)
 {
-    void* FUN_006e3a50(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_006e39d0 on this, deletes this with size 24 when flags has bit 0 set, and returns this.
+// Calls BSSimpleArrayRefCounted_Destructor on this, deletes this with size 24 when flags has bit 0 set, and returns this.
 // @fnv 0x006e3a50
+// src: XBOX_DEBUG_PDB 0x829743b0
 // pdb: BSSimpleArrayRefCounted<PathingAvoidNode,1024>::`scalar deleting destructor' | PathingRequest.obj | debug, vtable slot, medium
-void* S006e3a50::FUN_006e3a50(unsigned int flags)
+void* BSSimpleArrayRefCounted_View3::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<C006e39d0*>(this)->FUN_006e39d0();
+    reinterpret_cast<BSSimpleArrayRefCounted_View*>(this)->BSSimpleArrayRefCounted_Destructor();
     if (flags & 1)
         _delete(this, 24);
     return this;

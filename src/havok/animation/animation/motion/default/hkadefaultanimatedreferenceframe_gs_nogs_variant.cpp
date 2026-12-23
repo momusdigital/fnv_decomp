@@ -61,9 +61,9 @@ struct E41090Bool
         return *this;
     }
 };
-struct FUN_00e41090
+struct hkaDefaultAnimatedReferenceFrame_MotionExtractionOptions // src: XBOX_RETAIL_PDB 0x82b56738 (old: FUN_00e41090)
 {
-    FUN_00e41090();
+    hkaDefaultAnimatedReferenceFrame_MotionExtractionOptions();
 
     int unk00;
     int unk04;
@@ -128,18 +128,18 @@ struct Config
     hkVector4 m_vEnd;
 };
 
-extern hkError* DAT_01268360;
-extern int DAT_01268700;
-extern int DAT_010e57a4;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
+extern int hkQsTransformIdentity; // src: XBOX_RETAIL_PDB 0x830fedc0 (old: DAT_01268700)
+extern int hkaDefaultAnimatedReferenceFrame_vftable; // src: EXE 0x010e57a4 (old: DAT_010e57a4)
 extern const char DAT_010ebe28[], DAT_010ebdec[], DAT_010ebdcc[], DAT_01012630[], DAT_010ebde0[], DAT_010ebd70[];
 extern "C" void __cdecl hkaDefaultAnimatedReferenceFrame_project(const Config* options, const void* transform, void* previousProjection, const void* projectionOut) throw();
-extern "C" void __cdecl hkQsTransform_UpdateState_00e41bf0(void* outTransform, float time, const hkQsTransform* transforms, int numTransforms,
+extern "C" void __cdecl sampleReferenceFrame(void* outTransform, float time, const hkQsTransform* transforms, int numTransforms,
                                      float duration) throw();
 
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 extern "C" void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem) throw();
 
-class FUN_00e41830
+class hkaDefaultAnimatedReferenceFrame_View // src: XBOX_RETAIL_PDB 0x82b56dc8 (old: FUN_00e41830)
 {
   public:
     int* m_ppVirtualMethodTable;
@@ -151,7 +151,7 @@ class FUN_00e41830
     hkVector4 m_vEnd;
     float m_fAnimationDuration;
     hkArray<hkVector4> m_kAnimationVectorSamples;
-    FUN_00e41830(const Config& options) throw();
+    hkaDefaultAnimatedReferenceFrame_View(const Config& options) throw();
 };
 static __forceinline float dot3(__m128 a, __m128 b)
 {
@@ -222,10 +222,11 @@ extern "C" void __cdecl hkaDefaultAnimatedReferenceFrame_project(const Config* o
 }
 
 // @fnv 0x00e41830
+// src: XBOX_RETAIL_PDB 0x82b56dc8
 // pdb: hkaDefaultAnimatedReferenceFrame::hkaDefaultAnimatedReferenceFrame | hkaDefaultAnimatedReferenceFrame.obj | retail, object-file run extension, high
 // pdb params: options
 // pdb locals: initialProjection, previousProjection, assertBuf, ostr, diff, rootPose, newProjection
-FUN_00e41830::FUN_00e41830(const Config& options) throw() : m_ppVirtualMethodTable(&DAT_010e57a4), m_sReferenceCount(1)
+hkaDefaultAnimatedReferenceFrame_View::hkaDefaultAnimatedReferenceFrame_View(const Config& options) throw() : m_ppVirtualMethodTable(&hkaDefaultAnimatedReferenceFrame_vftable), m_sReferenceCount(1)
 {
     int numSamples =
         options.m_iValueAfterAnimationDuration == -1 ? options.m_numQsTransforms : options.m_iValueAfterAnimationDuration;
@@ -243,7 +244,7 @@ FUN_00e41830::FUN_00e41830(const Config& options) throw() : m_ppVirtualMethodTab
     {
         hkVector4 outV0;
         tempV0.v = _mm_setzero_ps();
-        hkaDefaultAnimatedReferenceFrame_project(&options, &DAT_01268700, &tempV0, &outV0);
+        hkaDefaultAnimatedReferenceFrame_project(&options, &hkQsTransformIdentity, &tempV0, &outV0);
         tempV0.v = outV0.v;
     }
     if (options.m_bFlag13)
@@ -258,7 +259,7 @@ FUN_00e41830::FUN_00e41830(const Config& options) throw() : m_ppVirtualMethodTab
                 char buf[512];
                 hkOstream os((void*)buf, 512);
                 os.operator<<(DAT_010ebe28);
-                DAT_01268360->message(1, 0xabba9245, (const char*)buf, DAT_010ebdec, 88);
+                hkSingleton_s_instance_2->message(1, 0xabba9245, (const char*)buf, DAT_010ebdec, 88);
             }
             {
                 char buf[512];
@@ -268,13 +269,13 @@ FUN_00e41830::FUN_00e41830(const Config& options) throw() : m_ppVirtualMethodTab
                     .operator<<(DAT_01012630)
                     .WriteFloat(dotSide)
                     .operator<<(DAT_010ebde0);
-                DAT_01268360->message(1, 0xabba9245, (const char*)buf, DAT_010ebdec, 89);
+                hkSingleton_s_instance_2->message(1, 0xabba9245, (const char*)buf, DAT_010ebdec, 89);
             }
             {
                 char buf[512];
                 hkOstream os((void*)buf, 512);
                 os.operator<<(DAT_010ebd70);
-                DAT_01268360->message(1, 0xabba9245, (const char*)buf, DAT_010ebdec, 90);
+                hkSingleton_s_instance_2->message(1, 0xabba9245, (const char*)buf, DAT_010ebdec, 90);
             }
         }
     }
@@ -295,7 +296,7 @@ FUN_00e41830::FUN_00e41830(const Config& options) throw() : m_ppVirtualMethodTab
         __m128 unitScale = _mm_set1_ps(1.0f);
         float time = (float)i * dt;
         hkQsTransform curTransform;
-        hkQsTransform_UpdateState_00e41bf0(&curTransform, time, options.m_kTransforms, options.m_numQsTransforms, options.m_fAnimationDuration);
+        sampleReferenceFrame(&curTransform, time, options.m_kTransforms, options.m_numQsTransforms, options.m_fAnimationDuration);
         hkQsTransform qh;
         qh.m_rotation.setMulInverse(&curTransform.m_rotation, &startTransform.m_rotation);
         qh.m_vTranslation.v = _mm_sub_ps(curTransform.m_vTranslation.v, startTransform.m_vTranslation.v);

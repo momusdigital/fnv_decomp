@@ -190,27 +190,27 @@ bool BSFaceGenKeyframeMultiple::DiffersFrom(BSFaceGenKeyframe* apOther)
     return false;
 }
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting1262;
+extern SettingT_GameSettingCollection_ BSFaceGenAnimationData_fExpressionChangePerSec; // src: XBOX_RETAIL_PDB 0x8301d330 (old: originalRuntimeFloatSetting1262)
 
-// Returns the float value of originalRuntimeFloatSetting1262 if it is greater than 0.0, otherwise returns 0.0f.
+// Returns the float value of BSFaceGenAnimationData_fExpressionChangePerSec if it is greater than 0.0, otherwise returns 0.0f.
 // @fnv 0x0064fb10
 // src: XBOX_PDB 0x0064fb10
 // pdb: BSFaceGenAnimationData::GetExpressionTargetChangePerSec | BSFaceGenKeyframe.obj | debug, upstream name already matches, high
 float __cdecl BSFaceGenAnimationData_GetExpressionTargetChangePerSec()
 {
-    return originalRuntimeFloatSetting1262.Float()->f > 0.0 ? originalRuntimeFloatSetting1262.Float()->f : 0.0f;
+    return BSFaceGenAnimationData_fExpressionChangePerSec.Float()->f > 0.0 ? BSFaceGenAnimationData_fExpressionChangePerSec.Float()->f : 0.0f;
 }
 
 namespace fnv_0064fb50 {
-extern SettingT_GameSettingCollection_ g_011d577c;
+extern SettingT_GameSettingCollection_ BSFaceGenAnimationData_fExpressionStrengthAdd; // src: XBOX_RETAIL_PDB 0x8301d33c (old: g_011d577c)
 
-// Returns the float value from g_011d577c if it is greater than zero, otherwise returns 0.0f.
+// Returns the float value from BSFaceGenAnimationData_fExpressionStrengthAdd if it is greater than zero, otherwise returns 0.0f.
 // @fnv 0x0064fb50
 // src: XBOX_PDB 0x0064fb50
 // pdb: BSFaceGenAnimationData::GetExpressionStrengthAddPerSec | BSFaceGenKeyframe.obj | debug, upstream name already matches, high
 float __cdecl BSFaceGenAnimationData_GetExpressionStrengthAddPerSec()
 {
-    return g_011d577c.Float()->f > 0.0 ? g_011d577c.Float()->f : 0.0f;
+    return BSFaceGenAnimationData_fExpressionStrengthAdd.Float()->f > 0.0 ? BSFaceGenAnimationData_fExpressionStrengthAdd.Float()->f : 0.0f;
 }
 }  // namespace fnv_0064fb50
 
@@ -249,10 +249,10 @@ void BSFaceGenKeyframeMultiple::CopyFromKeyframe(BSFaceGenKeyframe* apFrom)
 
 // Allocates a new keyframe by copying *this and returns the pointer.
 // @fnv 0x0064f530
-// src: XBOX_PDB 0x0064f530
+// src: XBOX_RETAIL_PDB 0x824539d8 (was XBOX_PDB)
 // pdb: BSFaceGenKeyframeMultiple::CreateCopy | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb locals: preturn
-BSFaceGenKeyframeMultiple* BSFaceGenKeyframeMultiple::CreateCopy_0064f530()
+BSFaceGenKeyframeMultiple* BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple_CreateCopy()
 {
     BSFaceGenKeyframeMultiple* preturn;
     preturn = new BSFaceGenKeyframeMultiple(*this);

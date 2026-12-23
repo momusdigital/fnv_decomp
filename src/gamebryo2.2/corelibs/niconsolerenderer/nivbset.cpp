@@ -103,7 +103,7 @@ void FUN_00e94220_cls::InsertSortedNode(NiVBBlock* node)
 }
 
 extern unsigned int DAT_011c0cdc;
-extern int DAT_010f0f8c;
+extern int NiTPrimitiveArray_vftable_27; // src: EXE 0x010f0f8c (old: DAT_010f0f8c)
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 __forceinline NiVBBlock* InitializeVBBlock(NiVBBlock* block)
 {
@@ -112,12 +112,12 @@ __forceinline NiVBBlock* InitializeVBBlock(NiVBBlock* block)
     block->m_apkChips.m_36 = 0;
     block->m_apkChips.m_38 = 0;
     block->m_apkChips.m_30 = 0;
-    block->m_apkChips.unk00 = &DAT_010f0f8c;
+    block->m_apkChips.unk00 = &NiTPrimitiveArray_vftable_27;
     block->ClearAllData();
     return block;
 }
-extern NiVBBlock* DAT_0126fa30;
-// Allocates DAT_011c0cdc NiVBBlock objects, initializes each, and links them into a doubly linked list headed by DAT_0126fa30.
+extern NiVBBlock* NiVBSet_ms_pkBlockDump; // src: XBOX_RETAIL_PDB 0x8308d800 (old: DAT_0126fa30)
+// Allocates DAT_011c0cdc NiVBBlock objects, initializes each, and links them into a doubly linked list headed by NiVBSet_ms_pkBlockDump.
 // @fnv 0x00e944f0
 void __cdecl AllocateVBBlocks()
 {
@@ -131,11 +131,11 @@ void __cdecl AllocateVBBlocks()
             previous->m_pkPrevBlock = reinterpret_cast<unsigned int>(next);
         if (next)
             next->m_pkNextBlock = reinterpret_cast<unsigned int>(previous);
-        if (DAT_0126fa30)
-            DAT_0126fa30->m_pkPrevBlock = reinterpret_cast<unsigned int>(p);
-        p->m_pkNextBlock = reinterpret_cast<unsigned int>(DAT_0126fa30);
+        if (NiVBSet_ms_pkBlockDump)
+            NiVBSet_ms_pkBlockDump->m_pkPrevBlock = reinterpret_cast<unsigned int>(p);
+        p->m_pkNextBlock = reinterpret_cast<unsigned int>(NiVBSet_ms_pkBlockDump);
         p->m_pkPrevBlock = 0;
-        DAT_0126fa30 = p;
+        NiVBSet_ms_pkBlockDump = p;
     }
 }
 
@@ -308,12 +308,12 @@ struct VBSetX
 
 __forceinline NiVBBlock* PopBlock()
 {
-    if (!DAT_0126fa30)
+    if (!NiVBSet_ms_pkBlockDump)
         AllocateVBBlocks();
-    NiVBBlock* block = DAT_0126fa30;
-    DAT_0126fa30 = reinterpret_cast<NiVBBlock*>(DAT_0126fa30->m_pkNextBlock);
-    if (DAT_0126fa30)
-        DAT_0126fa30->m_pkPrevBlock = 0;
+    NiVBBlock* block = NiVBSet_ms_pkBlockDump;
+    NiVBSet_ms_pkBlockDump = reinterpret_cast<NiVBBlock*>(NiVBSet_ms_pkBlockDump->m_pkNextBlock);
+    if (NiVBSet_ms_pkBlockDump)
+        NiVBSet_ms_pkBlockDump->m_pkPrevBlock = 0;
     block->m_pkNextBlock = 0;
     block->m_pkPrevBlock = 0;
     return block;
@@ -353,7 +353,7 @@ NiVBBlock* VBSetX::NiVBSet_CreateBlock(unsigned int uiSize)
     return p;
 }
 
-extern "C" void __cdecl _NiFree_00aa10f0(void*);
+extern "C" void __cdecl _NiFree_2(void*);
 struct VBReleaseInterface
 {
     virtual long __stdcall QueryInterface(const void*, void**) = 0;
@@ -366,7 +366,7 @@ struct VBReleaseInterface
 // Gamebryo NiTArray.inl / NiTCollection.h bodies the original inlines (FUN_00aa10f0 = NiFree)
 template <class T> inline void NiTMallocInterface<T>::Deallocate(T* pArray)
 {
-    _NiFree_00aa10f0(pArray);
+    _NiFree_2(pArray);
 }
 template <class T, class TAlloc> inline NiTArray<T, TAlloc>::~NiTArray()
 {
@@ -423,15 +423,15 @@ void VBSetCleanup::NiVBSet_dtor()
                 previous->m_pkPrevBlock = reinterpret_cast<unsigned int>(next);
             if (next)
                 next->m_pkNextBlock = reinterpret_cast<unsigned int>(previous);
-            NiVBBlock* head = DAT_0126fa30;
+            NiVBBlock* head = NiVBSet_ms_pkBlockDump;
             if (head)
             {
                 head->m_pkPrevBlock = reinterpret_cast<unsigned int>(block);
-                head = DAT_0126fa30;
+                head = NiVBSet_ms_pkBlockDump;
             }
             block->m_pkNextBlock = reinterpret_cast<unsigned int>(head);
             block->m_pkPrevBlock = 0;
-            DAT_0126fa30 = block;
+            NiVBSet_ms_pkBlockDump = block;
         }
     }
     if (buffer)

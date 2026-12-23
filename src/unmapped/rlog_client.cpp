@@ -18,7 +18,7 @@ struct ByteSwapFlag
     unsigned char m_bDoSwap;
 };
 
-struct FUN_0060ce80_Obj
+struct PACK_SCHED_DATA // src: XBOX_DEBUG_PDB 0x828ac150 (old: FUN_0060ce80_Obj)
 {
     void* unk00;
     void* unk04;
@@ -29,16 +29,16 @@ struct FUN_0060ce80_Obj
 // @fnv 0x0060ce80
 // src: XBOX_PDB 0x0060ce80
 // pdb: PACK_SCHED_DATA::Endian | PackageSchedule.obj | debug, upstream name already matches, high
-void FUN_0060ce80_Obj::PACK_SCHED_DATA_Endian()
+void PACK_SCHED_DATA::PACK_SCHED_DATA_Endian()
 {
     FUN_00401080_helper((void*)((char*)this + 4), ByteSwapFlag().m_bDoSwap);
 }
 
 struct LodCell
 {
-    bool FUN_00425fd0();
-    int FUN_00544c30();
-    int FUN_00544c60();
+    bool TESObjectCELL_GetInterior();
+    int TESObjectCELL_GetDataX();
+    int TESObjectCELL_GetDataY();
 };
 struct LodPoint
 {
@@ -48,7 +48,7 @@ struct LodSetting
 {
     unsigned int* Setting_Int();
 };
-extern LodSetting g_s_011c63cc;
+extern LodSetting uGridsToLoad; // src: XBOX_RETAIL_PDB 0x82ffef54 (old: g_s_011c63cc)
 extern LodCell* g_pkLastCell_011c3f04;
 extern int g_iLastLod_011c3f00;
 int __cdecl TruncateFloatToInt(float f);
@@ -74,23 +74,23 @@ int LodGrid::TES_GetCellPriority(LodCell* apCell, LodPoint* apPos)
         return g_iLastLod_011c3f00;
     int iDXVal2;
     int iDYVal2;
-    if (apCell->FUN_00425fd0())
+    if (apCell->TESObjectCELL_GetInterior())
     {
-        iDXVal2 = *g_s_011c63cc.Setting_Int() >> 1;
-        iDYVal2 = *g_s_011c63cc.Setting_Int() >> 1;
+        iDXVal2 = *uGridsToLoad.Setting_Int() >> 1;
+        iDYVal2 = *uGridsToLoad.Setting_Int() >> 1;
     }
     else if (apPos)
     {
-        iDXVal2 = apCell->FUN_00544c30() - ((TruncateFloatToInt(apPos->x) >> 12) - (*g_s_011c63cc.Setting_Int() >> 1));
-        iDYVal2 = apCell->FUN_00544c60() - ((TruncateFloatToInt(apPos->y) >> 12) - (*g_s_011c63cc.Setting_Int() >> 1));
+        iDXVal2 = apCell->TESObjectCELL_GetDataX() - ((TruncateFloatToInt(apPos->x) >> 12) - (*uGridsToLoad.Setting_Int() >> 1));
+        iDYVal2 = apCell->TESObjectCELL_GetDataY() - ((TruncateFloatToInt(apPos->y) >> 12) - (*uGridsToLoad.Setting_Int() >> 1));
     }
     else
     {
-        iDXVal2 = apCell->FUN_00544c30() - (m_iCenterX - (*g_s_011c63cc.Setting_Int() >> 1));
-        iDYVal2 = apCell->FUN_00544c60() - (m_iCenterY - (*g_s_011c63cc.Setting_Int() >> 1));
+        iDXVal2 = apCell->TESObjectCELL_GetDataX() - (m_iCenterX - (*uGridsToLoad.Setting_Int() >> 1));
+        iDYVal2 = apCell->TESObjectCELL_GetDataY() - (m_iCenterY - (*uGridsToLoad.Setting_Int() >> 1));
     }
-    int iXY = iDXVal2 - (*g_s_011c63cc.Setting_Int() >> 1);
-    int iY8 = iDYVal2 - (*g_s_011c63cc.Setting_Int() >> 1);
+    int iXY = iDXVal2 - (*uGridsToLoad.Setting_Int() >> 1);
+    int iY8 = iDYVal2 - (*uGridsToLoad.Setting_Int() >> 1);
     unsigned char ucDistZ;
     if (iXY > iY8)
         ucDistZ = abs(iXY) * 10 + 10;

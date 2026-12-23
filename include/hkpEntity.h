@@ -75,8 +75,8 @@ public:
     hkpSimulationIsland* GetSimulationIsland() const;
     void __thiscall hkpRigidBody_getPointVelocity(const SpringVector* p, SpringVector* vecOut);
     unsigned char* __thiscall isActive_00c9bff0(unsigned char* out);
-    void __thiscall activate_00c9c1d0();
-    void removeEntityListener_00c9c670(void* arg1);
+    void __thiscall hkpEntity_activate();
+    void hkpEntity_removeEntityListener(void* arg1);
     void ApplyForceAtPoint(float dt, const hkVector4& force, const SpringVector& point);
     void __thiscall addContactListener(void* cl);
     void __thiscall RemoveContactListener(void* listener);

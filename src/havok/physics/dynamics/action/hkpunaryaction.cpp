@@ -15,7 +15,7 @@ public:
     void RemoveAction(hkpAction* action);
 };
 
-struct FUN_00d2b1f0
+struct hkpUnaryAction_View2 // src: XBOX_RETAIL_PDB 0x82a11158 (old: FUN_00d2b1f0)
 {
     char m0[8];
     hkpWorld* m1;
@@ -23,26 +23,26 @@ struct FUN_00d2b1f0
 };
 
 // @fnv 0x00d2b1f0
-void FUN_00d2b1f0::EntityRemovedCallback(int)
+void hkpUnaryAction_View2::EntityRemovedCallback(int)
 {
     if (m1)
         static_cast<UnaryActionWorld*>(m1)->RemoveAction(reinterpret_cast<hkpAction*>(this));
 }
 
-extern int DAT_010cc2fc;
-extern int DAT_010ce528;
-extern int _DAT_0102e388;
+extern int hkpAction_vftable; // src: EXE 0x010cc2fc (old: DAT_010cc2fc)
+extern int hkpUnaryAction_vftable; // src: EXE 0x010ce528 (old: DAT_010ce528)
+extern int hkBaseObject_vftable_View; // src: EXE 0x0102e388 (old: _DAT_0102e388)
 
-struct S_00d49310_Lock
+struct hkStringPtr_View7 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: S_00d49310_Lock)
 {
-    ~S_00d49310_Lock();
+    ~hkStringPtr_View7();
 };
 
-struct FUN_00d2b2b0_class
+struct hkpUnaryAction_View5 // src: XBOX_RETAIL_PDB 0x82a11280 (old: FUN_00d2b2b0_class)
 {
     void* vptr;
     unsigned char padding[0x10];
-    S_00d49310_Lock lock;
+    hkStringPtr_View7 lock;
     hkpEntity* entity;
 
     void hkpUnaryAction_dtor();
@@ -52,9 +52,9 @@ struct FUN_00d2b2b0_class
 // @fnv 0x00d2b2b0
 // src: XBOX_RETAIL_PDB 0x00d2b2b0
 // pdb: hkpUnaryAction::~hkpUnaryAction | hkpUnaryAction.obj | retail, call graph (shared callers), high
-void FUN_00d2b2b0_class::hkpUnaryAction_dtor()
+void hkpUnaryAction_View5::hkpUnaryAction_dtor()
 {
-    vptr = &DAT_010ce528;
+    vptr = &hkpUnaryAction_vftable;
 
     if (entity)
     {
@@ -62,9 +62,9 @@ void FUN_00d2b2b0_class::hkpUnaryAction_dtor()
         entity = 0;
     }
 
-    vptr = &DAT_010cc2fc;
-    lock.~S_00d49310_Lock();
-    vptr = &_DAT_0102e388;
+    vptr = &hkpAction_vftable;
+    lock.~hkStringPtr_View7();
+    vptr = &hkBaseObject_vftable_View;
 }
 
 void hkpUnaryAction_dtor();
@@ -75,12 +75,13 @@ struct Action
     virtual void FUN_00d4d950_2() = 0;
     unsigned short size;
 
-    Action* FUN_00d4d950(unsigned char flags);
+    Action* hkpMotorAction_ScalarDeletingDestructor(unsigned char flags);
 };
 
 // Calls FUN_00d2b2b0, then if flags bit 0 is set frees this via the memory router's memory manager, and returns this.
 // @fnv 0x00d4d950
-Action* Action::FUN_00d4d950(unsigned char flags)
+// src: XBOX_RETAIL_PDB 0x82a10d28 (confidence: medium)
+Action* Action::hkpMotorAction_ScalarDeletingDestructor(unsigned char flags)
 {
     hkpUnaryAction_dtor();
 
@@ -122,12 +123,12 @@ void UnaryActionHelper::SetEntity(hkpEntity* entity)
     }
 }
 
-struct FUN_00cb0a60_Field
+struct hkStringPtr_View11 // src: XBOX_RETAIL_PDB 0x82984678 (confidence: medium) (old: FUN_00cb0a60_Field)
 {
     unsigned int value;
     void initialize();
 };
-struct FUN_00d2b260
+struct hkpUnaryAction_View3 // src: XBOX_RETAIL_PDB 0x82a111f8 (old: FUN_00d2b260)
 {
     void* vptr;
     unsigned short memSizeAndFlags;
@@ -135,22 +136,23 @@ struct FUN_00d2b260
     void* world;
     void* island;
     unsigned int userData;
-    FUN_00cb0a60_Field name;
+    hkStringPtr_View11 name;
     hkpEntity* entity;
-    FUN_00d2b260(hkpEntity* entity, unsigned int userData);
+    hkpUnaryAction_View3(hkpEntity* entity, unsigned int userData);
 };
 // @fnv 0x00d2b260
+// src: XBOX_RETAIL_PDB 0x82a111f8
 // pdb: hkpUnaryAction::hkpUnaryAction | hkpUnaryAction.obj | retail, call graph (shared callers), high
 // pdb params: flag
-FUN_00d2b260::FUN_00d2b260(hkpEntity* apEntity, unsigned int auiUserData)
+hkpUnaryAction_View3::hkpUnaryAction_View3(hkpEntity* apEntity, unsigned int auiUserData)
 {
     referenceCount = 1;
     userData = auiUserData;
-    vptr = &DAT_010cc2fc;
+    vptr = &hkpAction_vftable;
     world = 0;
     island = 0;
     name.initialize();
-    vptr = &DAT_010ce528;
+    vptr = &hkpUnaryAction_vftable;
     entity = apEntity;
     if (apEntity)
         apEntity->RetainReference();
@@ -176,7 +178,7 @@ static __forceinline void hkArrayXd2b2f0_AddBack(hkArrayBase<T>& self, const T& 
         self.m_iElementCount++;
     }
 
-class hkObjXd2b2f0
+class hkpUnaryAction_View7 // src: XBOX_RETAIL_PDB 0x82a112f0 (old: hkObjXd2b2f0)
 {
   public:
     int unk00;
@@ -194,7 +196,7 @@ class hkObjXd2b2f0
 // @fnv 0x00d2b2f0
 // pdb: hkpUnaryAction::getEntities | hkpUnaryAction.obj | retail, vtable slot, high
 // pdb params: entitiesOut
-void hkObjXd2b2f0::AppendPointer(hkArrayBase<void*>& entitiesOut)
+void hkpUnaryAction_View7::AppendPointer(hkArrayBase<void*>& entitiesOut)
 {
     hkArrayXd2b2f0_AddBack(entitiesOut, m_uiFilterValue);
 }

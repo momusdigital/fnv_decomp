@@ -1,4 +1,4 @@
-extern "C" unsigned char DAT_011f6370[];
+extern "C" unsigned char BSCoreMessage_bWarningsDisabled[]; // src: XBOX_RETAIL_PDB 0x83091084 (old: DAT_011f6370)
 
 
 // src/staging/blk_00aa0000_od.cpp: functions whose original source file is not known yet
@@ -35,7 +35,7 @@ void __thiscall MemoryManager::DoSystemDeallocation(void* p, bool aligned)
     free(p);
 }
 
-struct FUN_00aa4790_Class
+struct MemoryManager_View3 // src: XBOX_RETAIL_PDB 0x8286a6b8 (old: FUN_00aa4790_Class)
 {
     void __thiscall MemoryManager_GetHeapStats(int, unsigned char, int);
     void __thiscall MemoryManager_GetDefaultHeapStats(int aiDefaultHeapIndex, int abFullBlockInfo, int apStats);
@@ -46,7 +46,7 @@ struct FUN_00aa4790_Class
 // src: COMMUNITY 0x00aa4790
 // pdb: MemoryManager::GetDefaultHeapStats | MemoryManager.obj | debug, upstream name already matches, high
 // pdb params: aiDefaultHeapIndex, abFullBlockInfo, apStats
-void __thiscall FUN_00aa4790_Class::MemoryManager_GetDefaultHeapStats(int aiDefaultHeapIndex, int abFullBlockInfo, int apStats)
+void __thiscall MemoryManager_View3::MemoryManager_GetDefaultHeapStats(int aiDefaultHeapIndex, int abFullBlockInfo, int apStats)
 {
     MemoryManager_GetHeapStats(aiDefaultHeapIndex, (unsigned char)abFullBlockInfo, apStats);
 }
@@ -56,10 +56,10 @@ void __thiscall FUN_00aa4790_Class::MemoryManager_GetDefaultHeapStats(int aiDefa
 // pdb params: aWarningContext, abValue
 void SetByteAtOffset(char* p, char c)
 {
-    p[(int)DAT_011f6370] = c;
+    p[(int)BSCoreMessage_bWarningsDisabled] = c;
 }
 
-struct FUN_00aa4c10_class
+struct BSCoreMessage_View // src: XBOX_DEBUG_PDB 0x830ef7b0 (old: FUN_00aa4c10_class)
 {
     void __thiscall CheckWarningDisabled(int arg);
 };
@@ -72,7 +72,7 @@ extern "C" void __cdecl BSCoreMessage_IsWarningDisabled(int);
 // pdb: BSCoreMessage::CheckWarningContexts | BSCoreMessage.obj | debug, object-file gap fill, medium
 // pdb params: aWarningContext
 // pdb locals: i
-void __thiscall FUN_00aa4c10_class::CheckWarningDisabled(int arg)
+void __thiscall BSCoreMessage_View::CheckWarningDisabled(int arg)
 {
     int local = arg;
     BSCoreMessage_IsWarningDisabled(local);
@@ -80,7 +80,7 @@ void __thiscall FUN_00aa4c10_class::CheckWarningDisabled(int arg)
 
 extern "C" void __cdecl SetByteAtOffset(int, int);
 
-struct FUN_00aa4c40_class
+struct BSCoreMessage_View2 // src: XBOX_DEBUG_PDB 0x830ef800 (old: FUN_00aa4c40_class)
 {
     void __thiscall BSCoreMessage_DisableContextMessages(int aWarningContext);
 };
@@ -89,14 +89,14 @@ struct FUN_00aa4c40_class
 // src: COMMUNITY 0x00aa4c40
 // pdb: BSCoreMessage::DisableContextMessages | BSCoreMessage.obj | debug, upstream name already matches, high
 // pdb params: aWarningContext
-void __thiscall FUN_00aa4c40_class::BSCoreMessage_DisableContextMessages(int aWarningContext)
+void __thiscall BSCoreMessage_View2::BSCoreMessage_DisableContextMessages(int aWarningContext)
 {
     SetByteAtOffset(aWarningContext, 1);
 }
 
-extern "C" void* DAT_010a2708;
+extern "C" void* BSCoreMessage_vftable; // src: EXE 0x010a2708 (old: DAT_010a2708)
 
-struct FUN_00aa4c60_class
+struct BSCoreMessage_View3 // src: XBOX_DEBUG_PDB 0x830ef838 (old: FUN_00aa4c60_class)
 {
     void* m_p;
     void* BSCoreMessage_BSCoreMessage();
@@ -105,14 +105,14 @@ struct FUN_00aa4c60_class
 // @fnv 0x00aa4c60
 // src: COMMUNITY 0x00aa4c60
 // pdb: BSCoreMessage::BSCoreMessage | BSCoreMessage.obj | debug, upstream name already matches, high
-void* FUN_00aa4c60_class::BSCoreMessage_BSCoreMessage()
+void* BSCoreMessage_View3::BSCoreMessage_BSCoreMessage()
 {
-    m_p = &DAT_010a2708;
+    m_p = &BSCoreMessage_vftable;
     return this;
 }
 
 namespace fnv_00aa4c80 {
-extern int DAT_010a2708;
+extern int BSCoreMessage_vftable; // src: EXE 0x010a2708 (old: DAT_010a2708)
 
 struct FUN_00aa4c80_class
 {
@@ -125,7 +125,7 @@ struct FUN_00aa4c80_class
 // pdb: BSCoreMessage::~BSCoreMessage | BSCoreMessage.obj | debug, call graph, medium
 void FUN_00aa4c80_class::UpdateFields_00aa4c80()
 {
-    m_p = &DAT_010a2708;
+    m_p = &BSCoreMessage_vftable;
 }
 }  // namespace fnv_00aa4c80
 
@@ -133,32 +133,32 @@ struct AbstractHeapLogger
 {
     void ProcessState_00aa4ce0();
 };
-extern AbstractHeapLogger* DAT_011f6388;
+extern AbstractHeapLogger* BSCoreMessage_pHandler; // src: XBOX_RETAIL_PDB 0x8309109c (old: DAT_011f6388)
 // @fnv 0x00aa4ce0
 // src: GUESS 0x00aa4ce0 (confidence: low)
 // pdb: BSCoreMessage::StatusOff | BSCoreMessage.obj | debug, object-file run extension, low
 void AbstractHeapLogger::ProcessState_00aa4ce0()
 {
-    if (DAT_011f6388)
-        DAT_011f6388->ProcessState_00aa4ce0();
+    if (BSCoreMessage_pHandler)
+        BSCoreMessage_pHandler->ProcessState_00aa4ce0();
 }
 
-extern MemoryPool* DAT_011f67b8[];
+extern MemoryPool* MemoryPool_pMemoryPoolsBySize[]; // src: XBOX_RETAIL_PDB 0x830914d0 (old: DAT_011f67b8)
 
-struct FUN_00aa6950_Class
+struct MemoryPool_View7 // src: XBOX_DEBUG_PDB 0x830f9fd8 (confidence: medium) (old: FUN_00aa6950_Class)
 {
     void __thiscall ClearPoolSlot(unsigned int a);
 };
 
-// Clears the entry at index a >> 2 in the DAT_011f67b8 pool array.
+// Clears the entry at index a >> 2 in the MemoryPool_pMemoryPoolsBySize pool array.
 // @fnv 0x00aa6950
 // pdb: MemoryPool::RemovePoolAsBlockSize | MemoryPool.obj | debug, object-file gap fill, medium
 // pdb params: aiSize
 // pdb locals: isizeIndex
-void __thiscall FUN_00aa6950_Class::ClearPoolSlot(unsigned int uiIndex)
+void __thiscall MemoryPool_View7::ClearPoolSlot(unsigned int uiIndex)
 {
     unsigned int idx = uiIndex >> 2;
-    DAT_011f67b8[idx] = 0;
+    MemoryPool_pMemoryPoolsBySize[idx] = 0;
 }
 
 // @fnv 0x00aa7e50
@@ -168,20 +168,21 @@ const char* AbstractHeap::GetName()
     return pName;
 }
 
-extern int DAT_010a29c0;
+extern int OEI_IO_IO_Thread_vftable; // src: EXE 0x010a29c0 (old: DAT_010a29c0)
 
 
-struct FUN_00aa8410 : BSThread
+struct OEI_IO_IO_Thread : BSThread // src: EXE 0x010a29c0 (old: FUN_00aa8410)
 {
-    FUN_00aa8410();
+    OEI_IO_IO_Thread();
 };
 
 // @fnv 0x00aa8410
+// src: XBOX_DEBUG_PDB 0x83e7e238
 // pdb: OEI::IO::IO_Thread::IO_Thread | oei_io_thread.obj | debug, object-file gap fill, medium
-FUN_00aa8410::FUN_00aa8410()
+OEI_IO_IO_Thread::OEI_IO_IO_Thread()
 {}
 
-extern int DAT_010a29b0;
+extern int BSListBase_vftable_2; // src: EXE 0x010a29b0 (old: DAT_010a29b0)
 
 struct FUN_00aa8a00_cls
 {
@@ -193,10 +194,10 @@ struct FUN_00aa8a00_cls
 // src: GUESS 0x00aa8a00 (confidence: low)
 void FUN_00aa8a00_cls::UpdateFields_00aa8a00()
 {
-    m = &DAT_010a29b0;
+    m = &BSListBase_vftable_2;
 }
 
-extern int DAT_010a2980;
+extern int g_BSListBase_vftable; // src: EXE 0x010a2980 (old: DAT_010a2980)
 
 struct FUN_00aa8a20_class
 {
@@ -207,7 +208,7 @@ struct FUN_00aa8a20_class
 // src: GUESS 0x00aa8a20 (confidence: low)
 void FUN_00aa8a20_class::UpdateFields_00aa8a20()
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010a2980);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&g_BSListBase_vftable);
 }
 
 extern MemoryManager g_memoryManager;
@@ -266,11 +267,11 @@ IMemoryHeap* MemoryManager::GetHeapForPointer(void* apMem)
     return 0;
 }
 
-struct FUN_00aa46a0_holder
+struct MemoryManager_View44 // src: XBOX_RETAIL_PDB 0x8286a670 (old: FUN_00aa46a0_holder)
 {
     void* __thiscall GetEntryAt(unsigned int a);
 };
-struct FUN_00aa4710_Class
+struct MemoryManager_View45 // src: XBOX_RETAIL_PDB 0x8286a6b8 (old: FUN_00aa4710_Class)
 {
     char __thiscall MemoryManager_GetHeapStats(int aiIndex, unsigned char abFullBlockInfo, int apStats);
 };
@@ -279,10 +280,10 @@ struct FUN_00aa4710_Class
 // pdb: MemoryManager::GetHeapStats | MemoryManager.obj | retail, upstream name already matches, high
 // pdb params: aiIndex, abFullBlockInfo, apStats
 // pdb locals: pheap, bstatus
-char __thiscall FUN_00aa4710_Class::MemoryManager_GetHeapStats(int aiIndex, unsigned char abFullBlockInfo, int apStats)
+char __thiscall MemoryManager_View45::MemoryManager_GetHeapStats(int aiIndex, unsigned char abFullBlockInfo, int apStats)
 {
     char flag_ = 0;
-    void* p2 = ((FUN_00aa46a0_holder*)this)->GetEntryAt((unsigned int)aiIndex);
+    void* p2 = ((MemoryManager_View44*)this)->GetEntryAt((unsigned int)aiIndex);
     if (p2)
     {
         flag_ = 1;
@@ -306,7 +307,7 @@ void __thiscall FUN_00aa4b20_Class::ClearAndDeallocate(void* p)
 }
 
 namespace fnv_00aa4b50 {
-extern int DAT_010a2618;
+extern int BSMapBase_vftable_6; // src: EXE 0x010a2618 (old: DAT_010a2618)
 extern MemoryManager _g_memoryManager;
 struct FUN_00aa4b50_Class
 {
@@ -319,7 +320,7 @@ struct FUN_00aa4b50_Class
 // @fnv 0x00aa4b50
 void* __thiscall FUN_00aa4b50_Class::Destroy(unsigned int flags)
 {
-    vtbl = (int*)&DAT_010a2618;
+    vtbl = (int*)&BSMapBase_vftable_6;
     if (p)
     {
         void* tmp = p;
@@ -331,7 +332,7 @@ void* __thiscall FUN_00aa4b50_Class::Destroy(unsigned int flags)
 }
 }  // namespace fnv_00aa4b50
 
-struct FUN_00aa50f0_Class
+struct BSTimer_View5 // src: XBOX_DEBUG_PDB 0x830f0060 (old: FUN_00aa50f0_Class)
 {
     void __thiscall BSTimer_Init(unsigned int aiTime);
 };
@@ -340,7 +341,7 @@ struct FUN_00aa50f0_Class
 // src: COMMUNITY 0x00aa50f0
 // pdb: BSTimer::Init | BSTimer.obj | debug, upstream name already matches, high
 // pdb params: aiTime
-void __thiscall FUN_00aa50f0_Class::BSTimer_Init(unsigned int aiTime)
+void __thiscall BSTimer_View5::BSTimer_Init(unsigned int aiTime)
 {
     *(unsigned char*)this = 0;
     *(float*)(this + 4) = 0.0f;
@@ -357,12 +358,13 @@ extern MemoryManager _g_memoryManager;
 struct FUN_00aa8b20_Class
 {
     int* p;
-    void* __thiscall FUN_00aa8b20(int flag);
+    void* __thiscall BSListBase_ScalarDeletingDestructor_3(int flag);
 };
 // @fnv 0x00aa8b20
-void* __thiscall FUN_00aa8b20_Class::FUN_00aa8b20(int flag)
+// src: GUESS 0x00aa8b20 (confidence: medium)
+void* __thiscall FUN_00aa8b20_Class::BSListBase_ScalarDeletingDestructor_3(int flag)
 {
-    p = &DAT_010a29b0;
+    p = &BSListBase_vftable_2;
     if (flag & 1)
         _g_memoryManager.Deallocate(this);
     return this;
@@ -373,13 +375,14 @@ namespace fnv_00aa8b50 {
 struct FUN_00aa8b50_Class
 {
     int* m;
-    void* __thiscall FUN_00aa8b50(int a);
+    void* __thiscall BSListBase_ScalarDeletingDestructor_4(int a);
 };
-// Sets m to &DAT_010a2980 and, when bit 0 of a is set, deallocates this via g_memoryManager; returns this.
+// Sets m to &g_BSListBase_vftable and, when bit 0 of a is set, deallocates this via g_memoryManager; returns this.
 // @fnv 0x00aa8b50
-void* __thiscall FUN_00aa8b50_Class::FUN_00aa8b50(int aiFlags)
+// src: GUESS 0x00aa8b50 (confidence: medium)
+void* __thiscall FUN_00aa8b50_Class::BSListBase_ScalarDeletingDestructor_4(int aiFlags)
 {
-    m = &DAT_010a2980;
+    m = &g_BSListBase_vftable;
     if (aiFlags & 1)
         g_memoryManager.Deallocate(this);
     return this;
@@ -475,7 +478,7 @@ void __thiscall FUN_00aaa6e0_Class::SetFlags(unsigned int flags, int unused)
     unused = 0;
 }
 
-extern int DAT_010a2618;
+extern int BSMapBase_vftable_6; // src: EXE 0x010a2618 (old: DAT_010a2618)
 void* __cdecl _fnv_zlib_memset(void* dst, int val, unsigned int len);
 struct FUN_00aa47e0_Class
 {
@@ -495,7 +498,7 @@ FUN_00aa47e0_Class* FUN_00aa47e0_Class::BSMapBase_unsigned_int_ScrapHeap_BSMapBa
 {
     unsigned int bytes;
     void* p5;
-    m0 = (int)&DAT_010a2618;
+    m0 = (int)&BSMapBase_vftable_6;
     m4 = count;
     mC = 0;
     if (count)
@@ -508,7 +511,7 @@ FUN_00aa47e0_Class* FUN_00aa47e0_Class::BSMapBase_unsigned_int_ScrapHeap_BSMapBa
     return this;
 }
 
-struct FUN_00aba370_s
+struct std_basic_string_View4 // src: XBOX_RETAIL_PDB 0x8281b8e0 (old: FUN_00aba370_s)
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -524,7 +527,7 @@ extern unsigned int DAT_010173f0;
 // If pos is within m_14, calls EraseRange with pos and DAT_010173f0; otherwise calls AppendChars with pos - m_14 and b.
 // @fnv 0x00aba370
 // src: GUESS 0x00aba370 (confidence: medium)
-void FUN_00aba370_s::ResizeStringRange(unsigned int pos, unsigned char ucValue)
+void std_basic_string_View4::ResizeStringRange(unsigned int pos, unsigned char ucValue)
 {
     unsigned int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, va, vb, vc, vd;
     if (pos <= m_14)
@@ -562,18 +565,18 @@ FUN_00abbeb0_Class* FUN_00abbeb0_Class::SetCheckedRangeSize(unsigned int size, F
 
 void FUN_00ec7c56();
 
-struct FUN_00abbf00_Class
+struct TESRegionPointList_ScaleResult // src: XBOX_RETAIL_PDB 0x82321e58 (old: FUN_00abbf00_Class)
 {
     int m0;
     int m4;
-    char Matches(FUN_00abbf00_Class* other);
+    char Matches(TESRegionPointList_ScaleResult* other);
 };
 
 // Calls FUN_00ec7c56 unless m0 is nonzero and equal to other's m0, then returns whether m4 equals other's m4.
 // @fnv 0x00abbf00
 // pdb: TESRegionPointList::ScaleResult::Matches | TESRegionPointList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: apPoint, afDistance
-char FUN_00abbf00_Class::Matches(FUN_00abbf00_Class* other)
+char TESRegionPointList_ScaleResult::Matches(TESRegionPointList_ScaleResult* other)
 {
     if (!static_cast<bool>(static_cast<int>(this->m0 != 0)) ||
         !static_cast<bool>(static_cast<int>(this->m0 == other->m0)))
@@ -581,7 +584,7 @@ char FUN_00abbf00_Class::Matches(FUN_00abbf00_Class* other)
     return static_cast<char>(static_cast<int>(this->m4 == other->m4));
 }
 
-struct FUN_00aa4760_Class : public FUN_00aa4710_Class
+struct MemoryManager_View46 : public MemoryManager_View45 // src: XBOX_RETAIL_PDB 0x8286a740 (old: FUN_00aa4760_Class)
 {
     char CallBaseWithOffset(int a, unsigned char b, int c);
 };
@@ -589,7 +592,7 @@ struct FUN_00aa4760_Class : public FUN_00aa4710_Class
 // @fnv 0x00aa4760
 // pdb: MemoryManager::GetPhysicalHeapStats | MemoryManager.obj | debug, object-file gap fill, medium
 // pdb params: aiPhysicalHeapIndex, abFullBlockInfo, apStats
-char FUN_00aa4760_Class::CallBaseWithOffset(int aiValue, unsigned char b, int c)
+char MemoryManager_View46::CallBaseWithOffset(int aiValue, unsigned char b, int c)
 {
     return MemoryManager_GetHeapStats(aiValue + *(unsigned short*)((char*)this + 2), b, c);
 }
@@ -600,24 +603,24 @@ char FUN_00aa4760_Class::CallBaseWithOffset(int aiValue, unsigned char b, int c)
 // pdb params: aWarningContext
 unsigned char __cdecl BSCoreMessage_IsWarningDisabled(char* aWarningContext)
 {
-    return aWarningContext[(int)DAT_011f6370];
+    return aWarningContext[(int)BSCoreMessage_bWarningsDisabled];
 }
 
-struct FUN_00aa4ca0_class
+struct BSCoreMessage_View4 // src: XBOX_DEBUG_PDB 0x830ef8b0 (old: FUN_00aa4ca0_class)
 {
-    void __thiscall ProcessState_00aa4ca0(unsigned int a, unsigned int b, float c, unsigned int d, unsigned int e);
+    void __thiscall StatusOn(unsigned int a, unsigned int b, float c, unsigned int d, unsigned int e);
 };
 
 // @fnv 0x00aa4ca0
-// src: GUESS 0x00aa4ca0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x830ef8b0
 // pdb: BSCoreMessage::StatusOn | BSCoreMessage.obj | debug, object-file run extension, low
 // pdb params: apcText, apcCaption, afMinTime, auiTextID, auiCaptionID
-void __thiscall FUN_00aa4ca0_class::ProcessState_00aa4ca0(unsigned int a, unsigned int b, float c, unsigned int d,
+void __thiscall BSCoreMessage_View4::StatusOn(unsigned int a, unsigned int b, float c, unsigned int d,
                                                  unsigned int e)
 {
-    if (DAT_011f6388)
+    if (BSCoreMessage_pHandler)
     {
-        ((FUN_00aa4ca0_class*)DAT_011f6388)->ProcessState_00aa4ca0(a, b, c, d, e);
+        ((BSCoreMessage_View4*)BSCoreMessage_pHandler)->StatusOn(a, b, c, d, e);
     }
 }
 
@@ -635,19 +638,19 @@ int FUN_00aa5fc0_Class::ClearFields()
     return (int)this;
 }
 
-struct FUN_00aa6920_Class
+struct MemoryPool_View6 // src: XBOX_DEBUG_PDB 0x830f9f88 (confidence: medium) (old: FUN_00aa6920_Class)
 {
     void __thiscall RegisterInPool(unsigned int index);
 };
-// Stores this object into the DAT_011f67b8 pool array at slot index >> 2.
+// Stores this object into the MemoryPool_pMemoryPoolsBySize pool array at slot index >> 2.
 // @fnv 0x00aa6920
 // pdb: MemoryPool::AddPoolAsBlockSize | MemoryPool.obj | debug, object-file gap fill, medium
 // pdb params: aiSize
 // pdb locals: isizeIndex
-void __thiscall FUN_00aa6920_Class::RegisterInPool(unsigned int index)
+void __thiscall MemoryPool_View6::RegisterInPool(unsigned int index)
 {
     unsigned int i = index >> 2;
-    DAT_011f67b8[i] = (MemoryPool*)this;
+    MemoryPool_pMemoryPoolsBySize[i] = (MemoryPool*)this;
 }
 
 struct FUN_00aa8a40_vt
@@ -688,13 +691,13 @@ void AbstractHeap::Clear()
 
         while (list->pTail != 0)
         {
-            this->RemoveBlockFromFreeList_00aa9e50(list, list->pTail);
+            this->AbstractHeap_RemoveBlockFromFreeList(list, list->pTail);
         }
     }
 
     while (LargeFreeList.pTail != 0)
     {
-        this->RemoveBlockFromFreeList_00aa9e50(&LargeFreeList, LargeFreeList.pTail);
+        this->AbstractHeap_RemoveBlockFromFreeList(&LargeFreeList, LargeFreeList.pTail);
     }
 
     FreeHeapMemory(pMemHeap);
@@ -703,24 +706,24 @@ void AbstractHeap::Clear()
     MemHeapSize = 0;
 }
 
-struct FUN_00aaaa80_Class
+struct FutBinaryFileC_View3 // src: XBOX_RETAIL_PDB 0x8281b520 (old: FUN_00aaaa80_Class)
 {
-    void* __thiscall FUN_00aaaa80();
+    void* __thiscall FutBinaryFileC_Destructor();
     void* __thiscall DestroyWithFlags(unsigned int flags);
 };
 
 // @fnv 0x00aaab00
 // pdb: FutBinaryFileC::`scalar deleting destructor' | FanCtlFile.obj | retail, vtable slot, high
-void* FUN_00aaaa80_Class::DestroyWithFlags(unsigned int flags)
+void* FutBinaryFileC_View3::DestroyWithFlags(unsigned int flags)
 {
     int a, b, c, d, e, f, g, h, i, j;
-    FUN_00aaaa80();
+    FutBinaryFileC_Destructor();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
 
-struct FUN_00ab2e70
+struct std_vector_View60 // src: XBOX_RETAIL_PDB 0x828216e8 (confidence: medium) (old: FUN_00ab2e70)
 {
     int a;
     int b;
@@ -728,8 +731,8 @@ struct FUN_00ab2e70
     int d;
     int e;
     int f;
-    FUN_00ab2e70();
-    ~FUN_00ab2e70();
+    std_vector_View60();
+    ~std_vector_View60();
 };
 struct FUN_00ab2e40
 {
@@ -737,7 +740,7 @@ struct FUN_00ab2e40
     int m4;
     int m8;
     int mC;
-    FUN_00ab2e70 m10[3];
+    std_vector_View60 m10[3];
     FUN_00ab2e40();
 };
 // @fnv 0x00ab2e40
@@ -772,14 +775,14 @@ void* MemoryPool_GetClosestPoolForSize(unsigned int size)
 
     if (size < 0x12c)
     {
-        result = (size <= 0x3fc) ? (unsigned int)DAT_011f67b8[((size + 15) & 0xfffffff0) >> 2] : 0;
+        result = (size <= 0x3fc) ? (unsigned int)MemoryPool_pMemoryPoolsBySize[((size + 15) & 0xfffffff0) >> 2] : 0;
     }
     else if (size < 0x200)
     {
-        result = (size <= 0x3fc) ? (unsigned int)DAT_011f67b8[((size + 15) & 0xfffffff0) >> 2] : 0;
+        result = (size <= 0x3fc) ? (unsigned int)MemoryPool_pMemoryPoolsBySize[((size + 15) & 0xfffffff0) >> 2] : 0;
         if (result == 0)
         {
-            result = (size <= 0x3fc) ? (unsigned int)DAT_011f67b8[((size + 0x1f) & 0xffffffe0) >> 2] : 0;
+            result = (size <= 0x3fc) ? (unsigned int)MemoryPool_pMemoryPoolsBySize[((size + 0x1f) & 0xffffffe0) >> 2] : 0;
         }
     }
     else if (size < 0x240)
@@ -805,14 +808,14 @@ struct FUN_00aa4ae0_Class
     void ResetAndFree();
 };
 
-extern int DAT_010a2618;
+extern int BSMapBase_vftable_6; // src: EXE 0x010a2618 (old: DAT_010a2618)
 extern MemoryManager DAT_011f6238;
 
-// Points unk00 at DAT_010a2618 and, if unk08 is non-null, deallocates it through DAT_011f6238.
+// Points unk00 at BSMapBase_vftable_6 and, if unk08 is non-null, deallocates it through DAT_011f6238.
 // @fnv 0x00aa4ae0
 void __thiscall FUN_00aa4ae0_Class::ResetAndFree()
 {
-    this->unk00 = &DAT_010a2618;
+    this->unk00 = &BSMapBase_vftable_6;
     if (this->unk08 != 0)
     {
         void* p = this->unk08;
@@ -822,10 +825,10 @@ void __thiscall FUN_00aa4ae0_Class::ResetAndFree()
 
 extern MemoryManager DAT_011f6238;
 
-struct FUN_00aa4bb0_Class
+struct BSMap_View10 // src: XBOX_DEBUG_PDB 0x830ef410 (confidence: medium) (old: FUN_00aa4bb0_Class)
 {
-    void FUN_00aa4a60();
-    int __thiscall FUN_00aa4bb0(int arg);
+    void BSMap_Destructor_5();
+    int __thiscall ScalarDeletingDestructor(int arg);
 };
 
 struct FUN_00aa4bb0_Local
@@ -835,13 +838,14 @@ struct FUN_00aa4bb0_Local
     int unk08;
 };
 
-// Calls FUN_00aa4a60, then deallocates this via DAT_011f6238 when bit 0 of arg is set, and returns this.
+// Calls BSMap_Destructor_5, then deallocates this via DAT_011f6238 when bit 0 of arg is set, and returns this.
 // @fnv 0x00aa4bb0
-int __thiscall FUN_00aa4bb0_Class::FUN_00aa4bb0(int aiFlags)
+// src: XBOX_RETAIL_PDB 0x8286cb78 (confidence: medium)
+int __thiscall BSMap_View10::ScalarDeletingDestructor(int aiFlags)
 {
     FUN_00aa4bb0_Local local;
 
-    this->FUN_00aa4a60();
+    this->BSMap_Destructor_5();
 
     if ((aiFlags & 1) != 0)
     {
@@ -853,9 +857,9 @@ int __thiscall FUN_00aa4bb0_Class::FUN_00aa4bb0(int aiFlags)
 
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(__int64* frequency);
 extern double DAT_01017b70;
-extern float DAT_011ac39c;
+extern float BSPrecisionTimer_fFrequencyMS; // src: XBOX_RETAIL_PDB 0x83034980 (old: DAT_011ac39c)
 
-// Queries the performance counter frequency and stores it divided by DAT_01017b70 as a float in DAT_011ac39c.
+// Queries the performance counter frequency and stores it divided by DAT_01017b70 as a float in BSPrecisionTimer_fFrequencyMS.
 // @fnv 0x00aa4d50
 // pdb: BSPrecisionTimer::Initialize | BSPrecisionTimer.obj | debug, object-file run extension, low
 // pdb locals: iperformanceCounterFrequency
@@ -863,7 +867,7 @@ void __cdecl InitPerformanceFrequency(void)
 {
     __int64 frequency;
     QueryPerformanceFrequency(&frequency);
-    DAT_011ac39c = static_cast<float>(frequency / DAT_01017b70);
+    BSPrecisionTimer_fFrequencyMS = static_cast<float>(frequency / DAT_01017b70);
 }
 
 struct ScrapHeapEntry
@@ -895,7 +899,7 @@ void ScrapHeapManager::RemoveEntry(unsigned int index)
     }
 }
 
-struct FUN_00aa5ff0_Class
+struct BSReadWriteLock_View // src: XBOX_RETAIL_PDB 0x8286b768 (old: FUN_00aa5ff0_Class)
 {
     unsigned int m_uiItemCount;
     unsigned int m_uiThreadId;
@@ -912,7 +916,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volat
 // src: XBOX_PDB 0x00aa5ff0
 // pdb: BSReadWriteLock::LockForRead | BSReadWriteLock.obj | retail, upstream name already matches, high
 // pdb locals: uicurrentThread, uioldLockCount
-void __thiscall FUN_00aa5ff0_Class::BSReadWriteLock_LockForRead()
+void __thiscall BSReadWriteLock_View::BSReadWriteLock_LockForRead()
 {
     unsigned long threadId = GetCurrentThreadId();
 
@@ -1049,7 +1053,7 @@ LinkedNode* NodeSorter::SortList(LinkedNode* head)
 }
 
 
-extern MemoryPool* DAT_011f67b8[];
+extern MemoryPool* MemoryPool_pMemoryPoolsBySize[]; // src: XBOX_RETAIL_PDB 0x830914d0 (old: DAT_011f67b8)
 extern char DAT_010a2850;
 
 // @fnv 0x00aa7290
@@ -1059,11 +1063,11 @@ void MemoryPool_SortFreeBlocks(int aiIndex)
     int pad0;
     int pad1;
     RecursiveSpinLock* pool;
-    if (DAT_011f67b8[aiIndex])
+    if (MemoryPool_pMemoryPoolsBySize[aiIndex])
     {
-        DAT_011f67b8[aiIndex]->m_kCriticalSection.BSSpinLock_Lock(&DAT_010a2850);
-        DAT_011f67b8[aiIndex]->MemoryPool_SortFreeBlockList();
-        pool = &DAT_011f67b8[aiIndex]->m_kCriticalSection;
+        MemoryPool_pMemoryPoolsBySize[aiIndex]->m_kCriticalSection.BSSpinLock_Lock(&DAT_010a2850);
+        MemoryPool_pMemoryPoolsBySize[aiIndex]->MemoryPool_SortFreeBlockList();
+        pool = &MemoryPool_pMemoryPoolsBySize[aiIndex]->m_kCriticalSection;
         pool->m_uiRecursionCount = pool->m_uiRecursionCount - 1;
         if (pool->m_uiRecursionCount == 0)
         {
@@ -1086,7 +1090,7 @@ extern FUN_00fdf100_t DAT_00fdf100;
 int __cdecl FUN_00ec658f(void(__cdecl*)(void));
 void __cdecl FUN_00fdb2b0(void);
 
-struct FUN_00aa7300_Obj
+struct MemoryPool_View13 // src: XBOX_DEBUG_PDB 0x830faf38 (old: FUN_00aa7300_Obj)
 {
     void MemoryPool_CheckFreeBlocks();
 };
@@ -1108,10 +1112,10 @@ void MemoryPool_CheckPools(void)
 
     for (int index = 0; index < 0x100; index = index + 1)
     {
-        MemoryPool* pool = DAT_011f67b8[index];
+        MemoryPool* pool = MemoryPool_pMemoryPoolsBySize[index];
         if (pool != 0)
         {
-            reinterpret_cast<FUN_00aa7300_Obj*>(pool)->MemoryPool_CheckFreeBlocks();
+            reinterpret_cast<MemoryPool_View13*>(pool)->MemoryPool_CheckFreeBlocks();
         }
     }
 
@@ -1205,8 +1209,8 @@ void __thiscall FUN_00aa8be0_cls::ClearList()
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 
-extern "C" char DAT_010a28c8;
-extern "C" char DAT_010a2bbc;
+extern "C" char IMemoryHeap_vftable; // src: EXE 0x010a28c8 (old: DAT_010a28c8)
+extern "C" char AbstractHeap_vftable; // src: EXE 0x010a2bbc (old: DAT_010a2bbc)
 
 // The shared class has no constructor overload for these four arguments. Keep
 // its initialization and teardown helpers here, using the shared layout.
@@ -1220,8 +1224,8 @@ struct AbstractHeapLifecycle : AbstractHeap
 // @fnv 0x00aa8ca0
 AbstractHeap* AbstractHeapLifecycle::Initialize(int a1, int a2, int a3, int a4)
 {
-    *(void**)this = &DAT_010a28c8;
-    *(void**)this = &DAT_010a2bbc;
+    *(void**)this = &IMemoryHeap_vftable;
+    *(void**)this = &AbstractHeap_vftable;
     pName = (const char*)a3;
     iDefaultAlignment = 4;
     iPageSize = a4;
@@ -1305,21 +1309,22 @@ struct FrameBlock40
     unsigned int unk24;
 };
 
-struct FUN_00aaab30_base
+struct FutBinaryFileC_View7 // src: XBOX_RETAIL_PDB 0x8281b520 (old: FUN_00aaab30_base)
 {
-    virtual ~FUN_00aaab30_base();
+    virtual ~FutBinaryFileC_View7();
 };
 
-struct FUN_00aaab30_cls : FUN_00aaab30_base
+struct BSFaceGenBinaryFile_View : FutBinaryFileC_View7 // src: EXE 0x010a2c38 (old: FUN_00aaab30_cls)
 {
     void unk04();
-    virtual ~FUN_00aaab30_cls();
+    virtual ~BSFaceGenBinaryFile_View();
 };
 
 // Destructor that calls unk04() on the object.
 // @fnv 0x00aaab30
+// src: XBOX_DEBUG_PDB 0x8300f848
 // pdb: BSFaceGenBinaryFile::~BSFaceGenBinaryFile | FanCtlFile.obj | debug, object-file gap fill, medium
-FUN_00aaab30_cls::~FUN_00aaab30_cls()
+BSFaceGenBinaryFile_View::~BSFaceGenBinaryFile_View()
 {
     FrameBlock40 blk;
     this->unk04();
@@ -1334,10 +1339,10 @@ struct S_00aadd20_Vector
 };
 
 // @fnv 0x00aadd20
-// src: GUESS 0x00aadd20 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83012420
 // pdb: futMatInverse | FanControls.obj | debug, call graph, medium
 // pdb params: m
-S_00aadd20_Vector* __cdecl Object_ComputeValue_00aadd20(S_00aadd20_Vector* out, S_00aadd20_Vector* in)
+S_00aadd20_Vector* __cdecl futMatInverse(S_00aadd20_Vector* out, S_00aadd20_Vector* in)
 {
     float v = in->x * in->w - in->y * in->z;
     S_00aadd20_Vector r7;
@@ -1352,21 +1357,21 @@ S_00aadd20_Vector* __cdecl Object_ComputeValue_00aadd20(S_00aadd20_Vector* out, 
     return out;
 }
 
-struct FUN_00aadda0_Class
+struct FR2MatrixVTC_View6 // src: XBOX_RETAIL_PDB 0x8245b030 (old: FUN_00aadda0_Class)
 {
-    void __thiscall BuildScaledValues(int d, float b);
+    void __thiscall FR2MatrixVTC_OperatorMultiply(int d, float b);
     int __thiscall BuildReciprocalScaledValues(int a, float b);
 };
 
-// Calls BuildScaledValues with the reciprocal of b, sets bit 0 of flags, and returns a.
+// Calls FR2MatrixVTC_OperatorMultiply with the reciprocal of b, sets bit 0 of flags, and returns a.
 // @fnv 0x00aadda0
 // src: GUESS 0x00aadda0 (confidence: medium)
 // pdb: FR2MatrixVTC<float>::operator/ | FanControls.obj | debug, call graph, medium
 // pdb params: v
-int FUN_00aadda0_Class::BuildReciprocalScaledValues(int a, float b)
+int FR2MatrixVTC_View6::BuildReciprocalScaledValues(int a, float b)
 {
     int flags = 0;
-    BuildScaledValues(a, 1.0f / b);
+    FR2MatrixVTC_OperatorMultiply(a, 1.0f / b);
     flags |= 1;
     return a;
 }
@@ -1376,11 +1381,11 @@ struct FlagBox
 {
     unsigned char v;
 };
-void __cdecl Object_ProcessEntries_00aafa80(int a0, int a1, int a2, int a3, unsigned char f4, unsigned char f5);
+void __cdecl std__Uninit_copy_3(int a0, int a1, int a2, int a3, unsigned char f4, unsigned char f5);
 
 // @fnv 0x00aafa30
-// src: GUESS 0x00aafa30 (confidence: low)
-void __cdecl Runtime_UpdateState_00aafa30(int a0, int a1, int a2, int a3)
+// src: GUESS 0x00aafa30 (confidence: medium)
+void __cdecl stdext_unchecked_uninitialized_copy_7(int a0, int a1, int a2, int a3)
 {
     FlagBox b0 = {};
     unsigned char qq;
@@ -1388,7 +1393,7 @@ void __cdecl Runtime_UpdateState_00aafa30(int a0, int a1, int a2, int a3)
     int dd = a1;
     int n6 = a0;
     int n8;
-    Object_ProcessEntries_00aafa80(n6, dd, a2, a3, cc, b0.v);
+    std__Uninit_copy_3(n6, dd, a2, a3, cc, b0.v);
 }
 
 struct FUN_00aafbd0_cls
@@ -1447,7 +1452,7 @@ struct FnvAbaf60Iter
 {
     void* m_pBase;
     unsigned int m_uiPosition;
-    bool __thiscall ProcessAndReturnValue_00ac0460(FnvAbaf60Iter* pOther);
+    bool __thiscall std__Vector_const_iterator_OperatorNotEquals(FnvAbaf60Iter* pOther);
 };
 
 // A scratch block of 48 bytes.  Only its first two bytes are touched.
@@ -1471,23 +1476,23 @@ struct FnvAbaf60Block
 };
 
 // The container the range handles belong to.
-struct FnvAbaf60Owner
+struct std_vector_View130 // src: XBOX_DEBUG_PDB 0x8301d078 (old: FnvAbaf60Owner)
 {
     void* m_pBase;
     int m_i04;
     int m_i08;
     int m_i0c;
     int m_i10;
-    FnvAbaf60Iter* __thiscall ProcessEntries_00abaf60(FnvAbaf60Iter* pOut, FnvAbaf60Iter a, FnvAbaf60Iter b);
+    FnvAbaf60Iter* __thiscall std_vector_erase_8(FnvAbaf60Iter* pOut, FnvAbaf60Iter a, FnvAbaf60Iter b);
 };
 
 // The helper that turns two offsets into the offset of the element behind the
 // last one of the range.
-int __cdecl Runtime_EvaluateValue_00ac12d0(int nFirst, int nLast, int nExtra);
+int __cdecl stdext_unchecked_copy_7(int nFirst, int nLast, int nExtra);
 
 // @fnv 0x00abaf60
-// src: GUESS 0x00abaf60 (confidence: low)
-FnvAbaf60Iter* FnvAbaf60Owner::ProcessEntries_00abaf60(FnvAbaf60Iter* pOut, FnvAbaf60Iter aBegin, FnvAbaf60Iter aEnd)
+// src: XBOX_DEBUG_PDB 0x8301d078
+FnvAbaf60Iter* std_vector_View130::std_vector_erase_8(FnvAbaf60Iter* pOut, FnvAbaf60Iter aBegin, FnvAbaf60Iter aEnd)
 {
     FnvAbaf60Iter itA;
     itA.m_pBase = 0;
@@ -1503,9 +1508,9 @@ FnvAbaf60Iter* FnvAbaf60Owner::ProcessEntries_00abaf60(FnvAbaf60Iter* pOut, FnvA
     itB.m_pBase = this->m_pBase;
     itB.m_uiPosition = aEnd.m_uiPosition;
 
-    if (itA.ProcessAndReturnValue_00ac0460(&itB))
+    if (itA.std__Vector_const_iterator_OperatorNotEquals(&itB))
     {
-        int nNew4 = Runtime_EvaluateValue_00ac12d0(itB.m_uiPosition, this->m_i10, itA.m_uiPosition);
+        int nNew4 = stdext_unchecked_copy_7(itB.m_uiPosition, this->m_i10, itA.m_uiPosition);
         int nEnd4 = this->m_i10;
         int nLimit6 = nEnd4;
         int nBegin2 = nNew4;
@@ -1572,7 +1577,7 @@ void FUN_00abc0a0_cls::std_vector_char_std_allocator_char_Tidy()
 }
 }  // namespace fnv_00abc0a0
 
-unsigned int __cdecl Object_ProcessAndReturnValue_00ac13c0(unsigned int b, unsigned int end, unsigned int a);
+unsigned int __cdecl stdext_unchecked_copy_8(unsigned int b, unsigned int end, unsigned int a);
 
 struct FUN_00abc180_Pair
 {
@@ -1595,20 +1600,20 @@ struct FUN_00abc180_Pad
     unsigned int g00, g04, g08, g0C, g10, g14, g18, g1C;
 };
 
-struct FUN_00abc180_cls
+struct std_vector_View115 // src: XBOX_DEBUG_PDB 0x8301c8c8 (old: FUN_00abc180_cls)
 {
     void* m0;
     unsigned int m4;
     unsigned int m8;
     unsigned int mC;
     unsigned int m10;
-    FUN_00abc180_Pair ProcessAndReturnValue_00abc180(unsigned int x, unsigned int a, unsigned int y, unsigned int b);
+    FUN_00abc180_Pair std_vector_erase_13(unsigned int x, unsigned int a, unsigned int y, unsigned int b);
 };
 
 // Validates indices a and b against mC/m10, builds two pairs from m0, and if they compare, updates m10 via FUN_00ac13c0 and returns the first pair.
 // @fnv 0x00abc180
-// src: GUESS 0x00abc180 (confidence: low)
-FUN_00abc180_Pair FUN_00abc180_cls::ProcessAndReturnValue_00abc180(unsigned int auiUnused, unsigned int auiIndexA,
+// src: XBOX_DEBUG_PDB 0x8301c8c8
+FUN_00abc180_Pair std_vector_View115::std_vector_erase_13(unsigned int auiUnused, unsigned int auiIndexA,
                                                  unsigned int auiUnused2, unsigned int auiIndexB)
 {
     FUN_00abc180_Pair p9;
@@ -1632,7 +1637,7 @@ FUN_00abc180_Pair FUN_00abc180_cls::ProcessAndReturnValue_00abc180(unsigned int 
     p2.i = auiIndexB;
     if (p9.Compare(&p2))
     {
-        res4 = Object_ProcessAndReturnValue_00ac13c0(p2.i, m10, p9.i);
+        res4 = stdext_unchecked_copy_8(p2.i, m10, p9.i);
         FUN_00abc180_Tmp t;
         t.f0 = m10;
         t.f4 = t.f0;
@@ -1743,14 +1748,14 @@ struct FUN_00aa7300_node
     FUN_00aa7300_node* m_04;
 };
 
-struct FUN_00aa7300_pool
+struct BSSpinLock_View10 // src: XBOX_RETAIL_PDB 0x8221c6e0 (old: FUN_00aa7300_pool)
 {
     int m_00;
     int m_04;
     void BSSpinLock_Lock(const char* name);
 };
 
-class FUN_00aa7300_cls
+class MemoryPool_View14 // src: XBOX_DEBUG_PDB 0x830faf38 (old: FUN_00aa7300_cls)
 {
   public:
     int m_00;
@@ -1761,7 +1766,7 @@ class FUN_00aa7300_cls
     int m_14;
     int m_18;
     int m_1c;
-    FUN_00aa7300_pool m_20;
+    BSSpinLock_View10 m_20;
     int m_28;
     int m_2c;
     int m_30;
@@ -1777,7 +1782,7 @@ class FUN_00aa7300_cls
 // src: COMMUNITY 0x00aa7300
 // pdb: MemoryPool::CheckFreeBlocks | MemoryPool.obj | debug, upstream name already matches, high
 // pdb locals: pcurrentBlock
-void FUN_00aa7300_cls::MemoryPool_CheckFreeBlocks()
+void MemoryPool_View14::MemoryPool_CheckFreeBlocks()
 {
     int scratch0;
     int scratch1;
@@ -1792,7 +1797,7 @@ void FUN_00aa7300_cls::MemoryPool_CheckFreeBlocks()
         }
     }
     {
-        FUN_00aa7300_pool* pool = &m_20;
+        BSSpinLock_View10* pool = &m_20;
         pool->m_04 = pool->m_04 - 1;
         if (pool->m_04 == 0)
         {
@@ -1889,26 +1894,26 @@ void __cdecl CompleteJob(JobA* job)
     }
 }
 
-struct S_0044a730_Class
+struct std_basic_string_View33 // src: XBOX_RETAIL_PDB 0x82337210 (old: S_0044a730_Class)
 {
-    void fopen_0044a730(int a, int b);
+    void std_basic_string__Tidy(int a, int b);
 };
 
-struct S_00aba220_Class
+struct FffTriSurfLabelS_View // src: XBOX_DEBUG_PDB 0x83025498 (old: S_00aba220_Class)
 {
     int unk00;
     float unk04;
     float unk08;
     float unk0c;
-    S_0044a730_Class unk10;
+    std_basic_string_View33 unk10;
 
-    S_00aba220_Class* ProcessAndReturnValue_00aba220();
+    FffTriSurfLabelS_View* FffTriSurfLabelS_Constructor();
 };
 
 // Clears the three floats at unk04 and calls FUN_0044a730(0, 0) on the embedded object at offset 0x10, then returns this.
 // @fnv 0x00aba220
-// src: GUESS 0x00aba220 (confidence: low)
-S_00aba220_Class* S_00aba220_Class::ProcessAndReturnValue_00aba220()
+// src: XBOX_DEBUG_PDB 0x83025498
+FffTriSurfLabelS_View* FffTriSurfLabelS_View::FffTriSurfLabelS_Constructor()
 {
     long child;
     unsigned int tmp;
@@ -1924,20 +1929,20 @@ S_00aba220_Class* S_00aba220_Class::ProcessAndReturnValue_00aba220()
     p[1] = 0.0f;
     p[2] = 0.0f;
 
-    S_0044a730_Class* unk0c = reinterpret_cast<S_0044a730_Class*>(reinterpret_cast<char*>(this) + 0x10);
+    std_basic_string_View33* unk0c = reinterpret_cast<std_basic_string_View33*>(reinterpret_cast<char*>(this) + 0x10);
 
     char i;
     char* unk08;
     unk08 = &i;
 
-    unk0c->fopen_0044a730(0, 0);
+    unk0c->std_basic_string__Tidy(0, 0);
 
     return this;
 }
 
-struct FUN_00aa6800_class
+struct MemoryPool_View5 // src: XBOX_DEBUG_PDB 0x830f9dd0 (old: FUN_00aa6800_class)
 {
-    void __thiscall FUN_00aa6800();
+    void __thiscall MemoryPool_Destructor();
 };
 
 // @fnv 0x00aa68a0
@@ -1953,11 +1958,11 @@ void __cdecl DestroyMemoryPools()
         MemoryPool* tmp;
         MemoryPool* result;
 
-        tmp = DAT_011f67b8[i];
+        tmp = MemoryPool_pMemoryPoolsBySize[i];
         _pool = tmp;
         if (_pool != 0)
         {
-            reinterpret_cast<FUN_00aa6800_class*>(_pool)->FUN_00aa6800();
+            reinterpret_cast<MemoryPool_View5*>(_pool)->MemoryPool_Destructor();
             // Inlined bool-policy helper from the original (unit is really /Ob1): the flag survives as an int temp.
             if ((_pool, 1) & 1)
             {
@@ -1969,14 +1974,14 @@ void __cdecl DestroyMemoryPools()
         {
             result = 0;
         }
-        DAT_011f67b8[i] = 0;
+        MemoryPool_pMemoryPoolsBySize[i] = 0;
     }
 }
 
 extern unsigned int DAT_010173f0;
 extern "C" void __cdecl _Xlen(void);
 
-class S_00aadeb0_Class
+class std_basic_string_View35 // src: XBOX_RETAIL_PDB 0x8281b8e0 (old: S_00aadeb0_Class)
 {
   public:
     unsigned int m_00;
@@ -1987,7 +1992,7 @@ class S_00aadeb0_Class
     unsigned int m_14;
     unsigned int m_18;
 
-    S_00aadeb0_Class* AppendChars(unsigned int _Count, unsigned char _Ch);
+    std_basic_string_View35* AppendChars(unsigned int _Count, unsigned char _Ch);
 };
 
 struct S_00aae180_Class
@@ -1995,7 +2000,7 @@ struct S_00aae180_Class
     void __thiscall WriteBufferValue(unsigned int pos, unsigned int count, unsigned char ch);
 };
 
-struct S_0044a8d0_Class
+struct std_basic_string_View34 // src: XBOX_RETAIL_PDB 0x82337398 (confidence: medium) (old: S_0044a8d0_Class)
 {
     bool __thiscall std_basic_string_char_std_char_traits_char_std_allocator_char_Grow(unsigned int newSize, int reserve);
 };
@@ -2014,7 +2019,7 @@ struct S_00aadeb0_pad
 // @fnv 0x00aadeb0
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append | FanControls.obj | retail, call graph, high
 // pdb params: _Ptr
-S_00aadeb0_Class* S_00aadeb0_Class::AppendChars(unsigned int _Count, unsigned char _Ch)
+std_basic_string_View35* std_basic_string_View35::AppendChars(unsigned int _Count, unsigned char _Ch)
 {
     S_00aadeb0_pad pad;
     unsigned int newsize;
@@ -2025,7 +2030,7 @@ S_00aadeb0_Class* S_00aadeb0_Class::AppendChars(unsigned int _Count, unsigned ch
     if (_Count > 0)
     {
         newsize = m_14 + _Count;
-        if (((S_0044a8d0_Class*)this)->std_basic_string_char_std_char_traits_char_std_allocator_char_Grow(newsize, 0))
+        if (((std_basic_string_View34*)this)->std_basic_string_char_std_char_traits_char_std_allocator_char_Grow(newsize, 0))
         {
             ((S_00aae180_Class*)this)->WriteBufferValue(m_14, _Count, _Ch);
             zero = 0;
@@ -2056,21 +2061,21 @@ struct FaceGenCoordinateBasis
     int unk14;
     unsigned int m_uiRowCount;
     unsigned int m_uiColumnCount;
-    FaceGenCoordinateValue* ForwardCall_0060b370(FaceGenCoordinateValue* out, int index);
-    void std_vector_float_std_allocator_float_resize_0060b410(unsigned int count, float value);
+    FaceGenCoordinateValue* FR2MatrixVTC_OperatorIndex(FaceGenCoordinateValue* out, int index);
+    void std_vector_resize(unsigned int count, float value);
 };
 
 struct FaceGenBasisOwner
 {
-    void ProcessEntries_00aad500(float scale, FaceGenCoordinateBasis (*src)[2], FaceGenCoordinateBasis (*dst)[2]);
+    void FanGenCtlsGrpC_geneticRandom(float scale, FaceGenCoordinateBasis (*src)[2], FaceGenCoordinateBasis (*dst)[2]);
 };
 
 // @fnv 0x00aad500
-// src: GUESS 0x00aad500 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83011b40
 // pdb: FanGenCtlsGrpC::geneticRandom | FanControls.obj | debug, object-file run extension, low
 // pdb params: randomness, currCoord, outCoord
 // pdb locals: type, symm, rr, cc, delta
-void FaceGenBasisOwner::ProcessEntries_00aad500(float scale, FaceGenCoordinateBasis (*src)[2], FaceGenCoordinateBasis (*dst)[2])
+void FaceGenBasisOwner::FanGenCtlsGrpC_geneticRandom(float scale, FaceGenCoordinateBasis (*src)[2], FaceGenCoordinateBasis (*dst)[2])
 {
     int pad2;
     int i8;
@@ -2101,7 +2106,7 @@ void FaceGenBasisOwner::ProcessEntries_00aad500(float scale, FaceGenCoordinateBa
             nRows6 = ((FaceGenCoordinateBasis*)((char*)dst + ((jB << 5) + (i8 << 6))));
             nRows6->m_uiRowCount = rowsKG;
             nRows6->m_uiColumnCount = colsK8;
-            nRows6->std_vector_float_std_allocator_float_resize_0060b410(rowsKG * colsK8, 0.0f);
+            nRows6->std_vector_resize(rowsKG * colsK8, 0.0f);
             for (k4 = 0;
                  k4 < (basisPtrD = ((FaceGenCoordinateBasis*)((char*)src + ((jB << 5) + (i8 << 6))))->m_uiRowCount);
                  k4++)
@@ -2113,10 +2118,10 @@ void FaceGenBasisOwner::ProcessEntries_00aad500(float scale, FaceGenCoordinateBa
                 {
                     deltaDM = GenerateGaussianRandom() * scale * DAT_01016ff0;
                     basisIn =
-                        ((FaceGenCoordinateBasis*)((char*)src + ((jB << 5) + (i8 << 6))))->ForwardCall_0060b370(&basisOut, k4);
+                        ((FaceGenCoordinateBasis*)((char*)src + ((jB << 5) + (i8 << 6))))->FR2MatrixVTC_OperatorIndex(&basisOut, k4);
                     from = &basisIn->data[m6];
                     dstPtrULen = ((FaceGenCoordinateBasis*)((char*)dst + ((jB << 5) + (i8 << 6))))
-                                     ->ForwardCall_0060b370(&dstValueY4, k4);
+                                     ->FR2MatrixVTC_OperatorIndex(&dstValueY4, k4);
                     dstPtrULen->data[m6] = *from + deltaDM;
                 }
             }
@@ -2133,8 +2138,8 @@ struct FillElem6
 };
 
 // @fnv 0x00ab23c0
-// src: GUESS 0x00ab23c0 (confidence: low)
-void __cdecl Object_ProcessEntries_00ab23c0(char* first, unsigned int count, const FillElem6* val)
+// src: GUESS 0x00ab23c0 (confidence: high)
+void __cdecl std__Uninit_fill_n_2(char* first, unsigned int count, const FillElem6* val)
 {
     char* start = first;
     try
@@ -2168,7 +2173,7 @@ struct FUN_00aba9a0_pair
 {
     unsigned int a;
     unsigned int b;
-    bool ProcessAndReturnValue_00ac0460(FUN_00aba9a0_pair* other);
+    bool std__Vector_const_iterator_OperatorNotEquals(FUN_00aba9a0_pair* other);
 };
 
 struct __declspec(align(4)) FUN_00aba9a0_iter
@@ -2193,7 +2198,7 @@ struct __declspec(align(4)) FUN_00aba9a0_iter
     unsigned int unk3c;
 };
 
-struct FUN_00aba9a0_cls
+struct std_vector_View114 // src: XBOX_DEBUG_PDB 0x8301c518 (old: FUN_00aba9a0_cls)
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -2201,15 +2206,15 @@ struct FUN_00aba9a0_cls
     unsigned int m_0c;
     unsigned int m_10;
     unsigned int m_14;
-    FUN_00aba9a0_pair* ProcessEntries_00aba9a0(FUN_00aba9a0_pair* out, unsigned int unk0c, unsigned int a, unsigned int unk14,
+    FUN_00aba9a0_pair* std_vector_erase_6(FUN_00aba9a0_pair* out, unsigned int unk0c, unsigned int a, unsigned int unk14,
                                     unsigned int b);
 };
 
-extern "C" unsigned int __cdecl Runtime_EvaluateValue_00ac1170(unsigned int, unsigned int, unsigned int);
+extern "C" unsigned int __cdecl stdext_unchecked_copy_5(unsigned int, unsigned int, unsigned int);
 
 // @fnv 0x00aba9a0
-// src: GUESS 0x00aba9a0 (confidence: low)
-FUN_00aba9a0_pair* FUN_00aba9a0_cls::ProcessEntries_00aba9a0(FUN_00aba9a0_pair* out, unsigned int unk0c, unsigned int a,
+// src: XBOX_DEBUG_PDB 0x8301c518
+FUN_00aba9a0_pair* std_vector_View114::std_vector_erase_6(FUN_00aba9a0_pair* out, unsigned int unk0c, unsigned int a,
                                                   unsigned int uiUnused, unsigned int b)
 {
     FUN_00aba9a0_pair p9;
@@ -2231,9 +2236,9 @@ FUN_00aba9a0_pair* FUN_00aba9a0_cls::ProcessEntries_00aba9a0(FUN_00aba9a0_pair* 
     }
     p2.a = this->m_00;
     p2.b = b;
-    if (p9.ProcessAndReturnValue_00ac0460(&p2))
+    if (p9.std__Vector_const_iterator_OperatorNotEquals(&p2))
     {
-        r = Runtime_EvaluateValue_00ac1170(p2.b, this->m_10, p9.b);
+        r = stdext_unchecked_copy_5(p2.b, this->m_10, p9.b);
         it9.m_00 = this->m_10;
         it9.m_04 = it9.m_00;
         it9.m_08 = r;
@@ -2258,15 +2263,16 @@ struct VectorOwnedItem
     void* vtable;
     void* handle;
     void* other;
-    void* __thiscall FUN_00aa8850(unsigned int flags);
+    void* __thiscall BSSemaphore_VectorDeletingDestructor(unsigned int flags);
 };
 
 // If flags & 2 runs FUN_00ec5fce over the array elements, else closes handle; with flags & 1 deallocates the block via DAT_011f6238; returns the block pointer.
 // @fnv 0x00aa8850
+// src: XBOX_DEBUG_PDB 0x83e7e880
 // pdb: CloseHandle | closehandle.obj | retail, call graph, low
 // pdb note: debug build links it to BSSemaphore::`vector deleting destructor'
 // pdb params: hObject
-void* VectorOwnedItem::FUN_00aa8850(unsigned int flags)
+void* VectorOwnedItem::BSSemaphore_VectorDeletingDestructor(unsigned int flags)
 {
     if (flags & 2)
     {
@@ -2313,12 +2319,12 @@ void FUN_00aae180_cls::WriteBufferValue(int offset, int aiSize, char value)
     }
 }
 
-void __cdecl Object_ProcessAndReturnValue_00aaf9a0(int, int, int, FlagBox, FlagBox, FlagBox);
+void __cdecl std__Copy_backward_opt_3(int, int, int, FlagBox, FlagBox, FlagBox);
 
 // Zero-initializes f3, copies an uninitialized FlagBox into f2, and calls FUN_00aaf9a0 with a1, a2, a3, a4, f2 and f3.
 // @fnv 0x00aaf860
-// src: GUESS 0x00aaf860 (confidence: low)
-void __cdecl Object_UpdateFields_00aaf860(int a1, int a2, int a3, FlagBox a4)
+// src: GUESS 0x00aaf860 (confidence: medium)
+void __cdecl std__Move_backward_opt_2(int a1, int a2, int a3, FlagBox a4)
 {
     FlagBox f3 = {};
     FlagBox f2;
@@ -2350,10 +2356,10 @@ void __cdecl Object_UpdateFields_00aaf860(int a1, int a2, int a3, FlagBox a4)
     int _FYaw9;
     int _FuturePhase6;
     int _FuturePhaseTmp;
-    Object_ProcessAndReturnValue_00aaf9a0(a1, a2, a3, a4, f2, f3);
+    std__Copy_backward_opt_3(a1, a2, a3, a4, f2, f3);
 }
 
-extern "C" void __cdecl Object_ProcessAndReturnValue_00ab2580(int a, int b, int c, unsigned char d, bool e, bool f);
+extern "C" void __cdecl std__Copy_backward_opt_4(int a, int b, int c, unsigned char d, bool e, bool f);
 
 struct ZeroTag
 {
@@ -2362,8 +2368,8 @@ struct ZeroTag
 
 // Zero-initializes tagB, copies an uninitialized bool into tagA, and calls FUN_00ab2580 with a, b, c, d, tagA and tagB.v.
 // @fnv 0x00ab2380
-// src: GUESS 0x00ab2380 (confidence: low)
-void __cdecl Object_UpdateFields_00ab2380(int a, int b, int c, unsigned char d)
+// src: GUESS 0x00ab2380 (confidence: medium)
+void __cdecl std__Move_backward_opt_4(int a, int b, int c, unsigned char d)
 {
     ZeroTag tagB = {};
     bool tagA;
@@ -2450,7 +2456,7 @@ void __cdecl Object_UpdateFields_00ab2380(int a, int b, int c, unsigned char d)
     unsigned int dn9;
     unsigned int dp2;
     unsigned int dq2;
-    Object_ProcessAndReturnValue_00ab2580(a, b, c, d, tagA, tagB.v);
+    std__Copy_backward_opt_4(a, b, c, d, tagA, tagB.v);
 }
 
 struct ContainerAux;
@@ -2478,22 +2484,22 @@ template <class T> struct VectorVal : ProxyBase<T>
 {
     GameAllocator<T> allocator;
 };
-void __cdecl Object_ProcessState_00ac16e0(char* ptr, unsigned int count, const char& val, GameAllocator<char>& al);
-struct FUN_00aba0d0 : VectorVal<char>
+void __cdecl stdext_unchecked_uninitialized_fill_n(char* ptr, unsigned int count, const char& val, GameAllocator<char>& al);
+struct std_vector_View14 : VectorVal<char> // src: XBOX_RETAIL_PDB 0x828216e8 (old: FUN_00aba0d0)
 {
     char* first;
     char* last;
     char* limit;
-    bool ProcessAndReturnValue_00ac03a0(unsigned int count);
+    bool std_vector__Buy_7(unsigned int count);
     void std_vector_char_std_allocator_char_Tidy();
     void InitializeFilledElements(unsigned int count, const char& val);
 };
 // If FUN_00ac03a0(count) succeeds, fills count copies of val from first and sets last to first + count; on exception calls FUN_00abc0a0 and rethrows.
 // @fnv 0x00abbfc0
 // src: GUESS 0x00abbfc0 (confidence: medium)
-void FUN_00aba0d0::InitializeFilledElements(unsigned int count, const char& val)
+void std_vector_View14::InitializeFilledElements(unsigned int count, const char& val)
 {
-    if (ProcessAndReturnValue_00ac03a0(count))
+    if (std_vector__Buy_7(count))
     {
         try
         {
@@ -2503,7 +2509,7 @@ void FUN_00aba0d0::InitializeFilledElements(unsigned int count, const char& val)
                 actor90, adj30, af4, ah6, ai7, aim5, aim9, aimed1, aimed100, aimed104, aimed108, aimed17, aimed28,
                 aimed49, aimed59;
             char* filled = first;
-            Object_ProcessState_00ac16e0(filled, count, val, allocator);
+            stdext_unchecked_uninitialized_fill_n(filled, count, val, allocator);
             last = filled + count;
         }
         catch (...)
@@ -2570,15 +2576,15 @@ void __thiscall FUN_00aa6590_cls::ForwardCall_00aa6590(unsigned int exitCode, in
 }  // namespace fnv_00aa6590
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
-extern "C" char DAT_010a28c8;
-extern "C" char DAT_010a2bbc;
+extern "C" char IMemoryHeap_vftable; // src: EXE 0x010a28c8 (old: DAT_010a28c8)
+extern "C" char AbstractHeap_vftable; // src: EXE 0x010a2bbc (old: DAT_010a2bbc)
 
 // @fnv 0x00aa8da0
 void AbstractHeapLifecycle::Destroy()
 {
-    *(void**)this = &DAT_010a2bbc;
+    *(void**)this = &AbstractHeap_vftable;
     DeleteCriticalSection(CriticalSectionO);
-    *(void**)this = &DAT_010a28c8;
+    *(void**)this = &IMemoryHeap_vftable;
 }
 
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, size_t, unsigned long, unsigned long);
@@ -2638,7 +2644,7 @@ void __fastcall MemoryPool_FreeUnusedPagesForAllPools(MemoryPool* pPool);
 void __cdecl FUN_00fdb2a0();
 int FUN_00ec658f(void(__cdecl* fn)());
 
-// Initializes the lock on first call, then under the lock calls FUN_00aa6f90 on each non-null entry of the 256-entry table DAT_011f67b8.
+// Initializes the lock on first call, then under the lock calls FUN_00aa6f90 on each non-null entry of the 256-entry table MemoryPool_pMemoryPoolsBySize.
 // @fnv 0x00aa7030
 // src: COMMUNITY 0x00aa7030
 // pdb: MemoryLevelManager::CleanUpHeaps | MemoryLevelManager.obj | retail, call graph, medium
@@ -2654,9 +2660,9 @@ void MemoryPool_FreeUnusedPagesForAllPools_00aa7030()
     DAT_00fdf05c(&DAT_011f6bb8);
     for (unsigned int i = 0; i < 0x100; i++)
     {
-        if (DAT_011f67b8[i] != 0)
+        if (MemoryPool_pMemoryPoolsBySize[i] != 0)
         {
-            MemoryPool_FreeUnusedPagesForAllPools(DAT_011f67b8[i]);
+            MemoryPool_FreeUnusedPagesForAllPools(MemoryPool_pMemoryPoolsBySize[i]);
         }
     }
     DAT_00fdf100(&DAT_011f6bb8);

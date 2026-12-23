@@ -1,4 +1,4 @@
-extern "C" void* const DAT_010cb1e4[];
+extern "C" void* const hkpConstraintListener_vftable[]; // src: EXE 0x010cb1e4 (old: DAT_010cb1e4)
 
 #include "../../../../../include/hkArray.h"
 #include "../../../../../include/hkMemoryAllocator.h"
@@ -64,20 +64,20 @@ struct Owner
 {
     void UntrackObject(int);
 };
-struct FUN_00cd1f60_cls
+struct hkpPhysicsContext_View15 // src: XBOX_RETAIL_PDB 0x829ac120 (old: FUN_00cd1f60_cls)
 {
     void hkpPhysicsContext_entityRemovedCallback(int);
 };
 // @fnv 0x00cd1f60
 // src: HAVOK_LIB 0x00cd1f60
-void FUN_00cd1f60_cls::hkpPhysicsContext_entityRemovedCallback(int value)
+void hkpPhysicsContext_View15::hkpPhysicsContext_entityRemovedCallback(int value)
 {
     Owner* owner = *(Owner**)((char*)this - 0x50);
     if (owner)
         owner->UntrackObject(value);
 }
 
-struct CD1FA0Target
+struct hkVisualDebugger_View2 // src: XBOX_RETAIL_PDB 0x829aabd8 (old: CD1FA0Target)
 {
     void UntrackObject(int value);
 };
@@ -86,7 +86,7 @@ struct CD1FA0Primary
 {
     virtual void vfunc00();
 
-    CD1FA0Target* m_target;
+    hkVisualDebugger_View2* m_target;
     int unk08;
     int unk0C;
     int unk10;
@@ -114,14 +114,14 @@ struct CD1FA0Listener
     virtual void hkpPhysicsContext_phantomRemovedCallback(int value);
 };
 
-struct CD1FA0Object : CD1FA0Primary, CD1FA0Listener
+struct hkpPhysicsContext_View10 : CD1FA0Primary, CD1FA0Listener // src: XBOX_RETAIL_PDB 0x829ac160 (old: CD1FA0Object)
 {
     virtual void hkpPhysicsContext_phantomRemovedCallback(int value);
 };
 
 // @fnv 0x00cd1fa0
 // src: HAVOK_LIB 0x00cd1fa0
-void CD1FA0Object::hkpPhysicsContext_phantomRemovedCallback(int value)
+void hkpPhysicsContext_View10::hkpPhysicsContext_phantomRemovedCallback(int value)
 {
     if (m_target)
         m_target->UntrackObject(value);
@@ -151,14 +151,15 @@ struct Owner
 };
 struct Sub
 {
-    void DispatchEventToOwner(Event* constraint);
+    void hkpPhysicsContext_constraintRemovedCallback(Event* constraint);
 };
 
 // If the event's object exists and its GetType() is not 11, forwards the event to the owner stored before this sub-object.
 // @fnv 0x00cd1ff0
+// src: XBOX_RETAIL_PDB 0x829ac200
 // pdb: hkpPhysicsContext::constraintRemovedCallback | hkpPhysicsContext.obj | retail, vtable slot, high
 // pdb params: constraint
-void Sub::DispatchEventToOwner(Event* constraint)
+void Sub::hkpPhysicsContext_constraintRemovedCallback(Event* constraint)
 {
     Owner* owner = *(Owner**)((char*)this - 0x58);
     if (owner)
@@ -171,18 +172,18 @@ void Sub::DispatchEventToOwner(Event* constraint)
 }  // namespace fnv_00cd1ff0
 
 namespace fnv_00cd2020 {
-struct GlobalObjectO2_00d472a0
+struct hkClass_View7 // src: XBOX_RETAIL_PDB 0x82a2fd40 (old: GlobalObjectO2_00d472a0)
 {
     int x;
 };
-extern GlobalObjectO2_00d472a0 g_012690d4;
-struct FUN_00cd12b0_cls
+extern hkClass_View7 hkpActionClass; // src: XBOX_RETAIL_PDB 0x830ff744 (old: g_012690d4)
+struct hkVisualDebugger_View5 // src: XBOX_RETAIL_PDB 0x829ab028 (old: FUN_00cd12b0_cls)
 {
     void AddElementAndNotify(int value, const void* category, const char* name, int flags);
 };
 struct Prefix
 {
-    FUN_00cd12b0_cls* owner;
+    hkVisualDebugger_View5* owner;
     int unk04;
     int unk08;
     int unk0c;
@@ -220,25 +221,25 @@ struct Owner : Prefix, Context
 void Context::hkpPhysicsContext_actionAddedCallback(int value)
 {
     Owner* object = reinterpret_cast<Owner*>(reinterpret_cast<char*>(this) - sizeof(Prefix));
-    FUN_00cd12b0_cls* target = object->owner;
+    hkVisualDebugger_View5* target = object->owner;
     if (target)
-        target->AddElementAndNotify(value, &g_012690d4, "Actions", 0);
+        target->AddElementAndNotify(value, &hkpActionClass, "Actions", 0);
 }
 }  // namespace fnv_00cd2020
 
-struct FUN_00cd10a0_Class
+struct hkVisualDebugger_View4 // src: XBOX_RETAIL_PDB 0x829aabd8 (old: FUN_00cd10a0_Class)
 {
     void UntrackObject(int value);
 };
-struct FUN_00cd2040_Class
+struct hkpPhysicsContext_View16 // src: XBOX_RETAIL_PDB 0x829ac298 (old: FUN_00cd2040_Class)
 {
     void ForwardToTarget(int value);
 };
 // Reads a pointer stored at this-0x5c and, if non-null, forwards value to its UntrackObject method.
 // @fnv 0x00cd2040
-void FUN_00cd2040_Class::ForwardToTarget(int value)
+void hkpPhysicsContext_View16::ForwardToTarget(int value)
 {
-    FUN_00cd10a0_Class* target = *(FUN_00cd10a0_Class**)((char*)this - 0x5c);
+    hkVisualDebugger_View4* target = *(hkVisualDebugger_View4**)((char*)this - 0x5c);
     if (target)
         target->UntrackObject(value);
 }
@@ -272,14 +273,14 @@ struct Prefix
 struct FUN_00cd2460_class;
 struct Secondary
 {
-    virtual int HkpPhysicsContext_removeWorld_Thunk(int value);
+    virtual int hkpPhysicsContext_worldDeletedCallback(int value);
 };
 struct FUN_00cd2460_class : Prefix, Secondary
 {
 };
 // @fnv 0x00cd2460
-// src: GUESS 0x00cd2460 (confidence: medium)
-int __thiscall Secondary::HkpPhysicsContext_removeWorld_Thunk(int value)
+// src: XBOX_RETAIL_PDB 0x829ac8f8
+int __thiscall Secondary::hkpPhysicsContext_worldDeletedCallback(int value)
 {
     return reinterpret_cast<Prefix*>(reinterpret_cast<char*>(this) - sizeof(Prefix))->hkpPhysicsContext_removeWorld(value);
 }
@@ -336,13 +337,14 @@ struct Candidate
     int unk7C;
     int unk80;
     PointerArray items;
-    void* FindOrAddPointer(void* value);
+    void* hkpPhysicsContext_addWorldAddedListener(void* value);
 };
 // Searches items for value and returns its index; if absent, appends value to items and returns the new slot pointer.
 // @fnv 0x00cd2470
+// src: XBOX_RETAIL_PDB 0x829ac900
 // pdb: hkpPhysicsContext::addWorldAddedListener | hkpPhysicsContext.obj | retail, object-file run extension, low
 // pdb params: cb
-void* Candidate::FindOrAddPointer(void* value)
+void* Candidate::hkpPhysicsContext_addWorldAddedListener(void* value)
 {
     PointerArray* array = &items;
     register int index = 0;
@@ -441,19 +443,19 @@ struct Manager
     DeleteInterface* iface;
 };
 Manager* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00cd2900_owner
+struct hkpPhysicsContext_View8 // src: XBOX_RETAIL_PDB 0x829acc98 (old: FUN_00cd2900_owner)
 {
     int unk00;
     unsigned short unk04;
-    void FUN_00cd2690();
+    void hkpPhysicsContext_Destructor();
     void* DestroyIfFlagged(unsigned flags);
 };
-// Calls FUN_00cd2690, and if bit 0 of flags is set, deletes this via the manager's deleteObject interface, then returns this.
+// Calls hkpPhysicsContext_Destructor, and if bit 0 of flags is set, deletes this via the manager's deleteObject interface, then returns this.
 // @fnv 0x00cd2900
 // pdb: hkpPhysicsContext::`scalar deleting destructor' | hkpPhysicsContext.obj | retail, vtable slot, high
-void* FUN_00cd2900_owner::DestroyIfFlagged(unsigned flags)
+void* hkpPhysicsContext_View8::DestroyIfFlagged(unsigned flags)
 {
-    FUN_00cd2690();
+    hkpPhysicsContext_Destructor();
     if (flags & 1)
     {
         Manager* manager = hkMemoryRouter_getInstance();
@@ -463,16 +465,16 @@ void* FUN_00cd2900_owner::DestroyIfFlagged(unsigned flags)
 }
 }  // namespace fnv_00cd2900
 
-class GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 g_012688c8;
+class hkClass_View7;
+extern hkClass_View7 hkpEntityClass; // src: XBOX_RETAIL_PDB 0x830fef48 (old: g_012688c8)
 class Handler
 {
   public:
-    void AddElementAndNotify(void* input, const GlobalObjectO2_00d472a0* global, const char* name, void* payload);
+    void AddElementAndNotify(void* input, const hkClass_View7* global, const char* name, void* payload);
 };
 struct Receiver
 {
-    void DispatchEntityPayload(void* input);
+    void hkpPhysicsContext_entityAddedCallback(void* input);
 };
 struct UnknownBlock
 {
@@ -490,12 +492,13 @@ struct Container
 };
 // Recovers the enclosing Container from this, and if its handler is set, forwards input, a global, "Entities" and input+0x10 to the handler.
 // @fnv 0x00cd1f30
-void Receiver::DispatchEntityPayload(void* input)
+// src: XBOX_RETAIL_PDB 0x829ac0f8
+void Receiver::hkpPhysicsContext_entityAddedCallback(void* input)
 {
     Container* owner = reinterpret_cast<Container*>(reinterpret_cast<char*>(this) - sizeof(Container::Prefix));
     Handler* handler = owner->prefix.handler;
     if (handler)
-        handler->AddElementAndNotify(input, &g_012688c8, "Entities", reinterpret_cast<char*>(input) + 0x10);
+        handler->AddElementAndNotify(input, &hkpEntityClass, "Entities", reinterpret_cast<char*>(input) + 0x10);
 }
 
 struct CD1F70Stats
@@ -509,7 +512,7 @@ struct CD1F70Stats
 
 extern const char g_CD1F70Parent[];
 
-struct CD1F70Collection
+struct hkVisualDebugger_View // src: XBOX_RETAIL_PDB 0x829ab028 (old: CD1F70Collection)
 {
     void AddStat(CD1F70Stats* stats, const char* parent, const char* name, int* childStats);
 };
@@ -519,7 +522,7 @@ class CD1F70Primary
   public:
     virtual void unk00();
 
-    CD1F70Collection* m_kPhantoms;
+    hkVisualDebugger_View* m_kPhantoms;
     int unk08;
     int unk0C;
     int unk10;
@@ -545,18 +548,19 @@ class CD1F70Primary
 class CD1F70Secondary
 {
   public:
-    virtual void CollectPhantoms(CD1F70Stats* stats);
+    virtual void phantomAddedCallback(CD1F70Stats* stats);
 };
 
-class CD1F70World : public CD1F70Primary, public CD1F70Secondary
+class hkpPhysicsContext_View9 : public CD1F70Primary, public CD1F70Secondary // src: XBOX_RETAIL_PDB 0x829ac138 (old: CD1F70World)
 {
   public:
-    virtual void CollectPhantoms(CD1F70Stats* stats);
+    virtual void phantomAddedCallback(CD1F70Stats* stats);
 };
 
 // If the collection pointer is set, forwards stats to its child-stats collector under the "Phantoms" name.
 // @fnv 0x00cd1f70
-void CD1F70World::CollectPhantoms(CD1F70Stats* stats)
+// src: XBOX_RETAIL_PDB 0x829ac138
+void hkpPhysicsContext_View9::phantomAddedCallback(CD1F70Stats* stats)
 {
     if (m_kPhantoms)
         m_kPhantoms->AddStat(stats, g_CD1F70Parent, "Phantoms", &stats->m_childStats);
@@ -585,7 +589,7 @@ struct CD1FB0Stats
 
 extern const char g_CD1FB0Parent[];
 
-struct CD1FB0Collection
+struct hkVisualDebugger_View3 // src: XBOX_RETAIL_PDB 0x829ab028 (old: CD1FB0Collection)
 {
     void AddStat(CD1FB0Stats* stats, const char* parent, const char* name, int* childStats);
 };
@@ -595,7 +599,7 @@ class CD1FB0Primary
   public:
     virtual void unk00();
 
-    CD1FB0Collection* m_ppConstraints;
+    hkVisualDebugger_View3* m_ppConstraints;
     int unk08;
     int unk0C;
     int unk10;
@@ -625,7 +629,7 @@ class CD1FB0Secondary
     virtual void CollectConstraints(CD1FB0Stats* stats);
 };
 
-class CD1FB0World : public CD1FB0Primary, public CD1FB0Secondary
+class hkpPhysicsContext_View11 : public CD1FB0Primary, public CD1FB0Secondary // src: XBOX_RETAIL_PDB 0x829ac178 (old: CD1FB0World)
 {
   public:
     virtual void CollectConstraints(CD1FB0Stats* constraint);
@@ -634,7 +638,7 @@ class CD1FB0World : public CD1FB0Primary, public CD1FB0Secondary
 // @fnv 0x00cd1fb0
 // pdb: hkpPhysicsContext::constraintAddedCallback | hkpPhysicsContext.obj | retail, vtable slot, high
 // pdb params: constraint
-void CD1FB0World::CollectConstraints(CD1FB0Stats* constraint)
+void hkpPhysicsContext_View11::CollectConstraints(CD1FB0Stats* constraint)
 {
     if (m_ppConstraints)
     {
@@ -644,7 +648,7 @@ void CD1FB0World::CollectConstraints(CD1FB0Stats* constraint)
     }
 }
 
-struct CD2050World
+struct hkpPhysicsContext_View12 // src: XBOX_RETAIL_PDB 0x829ac2b0 (old: CD2050World)
 {
     int unk00;
     int unk04;
@@ -676,12 +680,13 @@ struct CD2050World
     void** m_kTrackedObjects;
     int m_numObjects;
 
-    int FindObjectIndex(void* object) const;
+    int findWorld(void* object) const;
 };
 
 // Searches the object array for the given pointer and returns its index, or -1 if not found.
 // @fnv 0x00cd2050
-int CD2050World::FindObjectIndex(void* object) const
+// src: XBOX_RETAIL_PDB 0x829ac2b0
+int hkpPhysicsContext_View12::findWorld(void* object) const
 {
     for (int i = 0; i < m_numObjects; i++)
     {
@@ -708,7 +713,7 @@ struct S_00cd2080_Element
     int unk04[59];
 };
 
-struct S_00cd2080_Lists
+struct hkReferencedObject_View55 // src: XBOX_RETAIL_PDB 0x8295f080 (old: S_00cd2080_Lists)
 {
     int unk00;
     int unk04;
@@ -725,24 +730,24 @@ struct S_00cd2080_Lists
     int m_30;
     int m_34;
 
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 
-struct S_00cd2080_Param
+struct hkpWorld_View2 // src: XBOX_DEBUG_PDB 0x832f5b88 (old: S_00cd2080_Param)
 {
     void hkpWorld_removeEntityListener(void* worldListener) throw();
     void hkpWorld_removePhantomListener(void* worldListener) throw();
     void hkpWorld_removeActionListener(void* worldListener) throw();
     void hkpWorld_removeConstraintListener(void* worldListener) throw();
-    S_00cd2080_Lists* hkpWorld_getWorldAsOneSystem() throw();
+    hkReferencedObject_View55* hkpWorld_getWorldAsOneSystem() throw();
 };
 
-struct S_00cd2080_Class
+struct hkpPhysicsContext_View19 // src: XBOX_RETAIL_PDB 0x829ac2f8 (old: S_00cd2080_Class)
 {
     int unk00;
     int unk04;
     int unk08;
-    CD1FA0Target* m_target;
+    hkVisualDebugger_View2* m_target;
     int unk10;
     int unk14;
     int unk18;
@@ -766,21 +771,21 @@ struct S_00cd2080_Class
     S_00cd2080_Listener m_listener1;
     S_00cd2080_Listener m_listener2;
     S_00cd2080_Listener m_listener3;
-    S_00cd2080_Param** m_params;
+    hkpWorld_View2** m_params;
     int m_paramCount;
     int m_paramCapacity;
     S_00cd2080_Element* m_elements;
     int m_elementCount;
     int m_elementCapacity;
 
-    void hkpPhysicsContext_removeFromInspection(S_00cd2080_Param* w) throw();
+    void hkpPhysicsContext_removeFromInspection(hkpWorld_View2* w) throw();
 };
 
 // @fnv 0x00cd2080
 // src: HAVOK_LIB 0x00cd2080
 // pdb: hkpPhysicsContext::removeFromInspection | hkpPhysicsContext.obj | retail, upstream name already matches, high
 // pdb params: w
-void S_00cd2080_Class::hkpPhysicsContext_removeFromInspection(S_00cd2080_Param* w) throw()
+void hkpPhysicsContext_View19::hkpPhysicsContext_removeFromInspection(hkpWorld_View2* w) throw()
 {
     if (!this->m_target)
         return;
@@ -825,7 +830,7 @@ done_search:
         }
     }
 
-    S_00cd2080_Lists* lists = w->hkpWorld_getWorldAsOneSystem();
+    hkReferencedObject_View55* lists = w->hkpWorld_getWorldAsOneSystem();
     for (int iItem = 0; iItem < lists->m_0c; iItem++)
     {
         pListener0->onEvent((void*)lists->m_08[iItem]);
@@ -842,14 +847,14 @@ done_search:
     {
         pListener2->onEvent((void*)lists->m_14[iItem]);
     }
-    lists->FUN_00c905b0();
+    lists->hkReferencedObject_removeReference();
 }
 
 
 
 struct CD2210Listener;
 
-struct CD2210World
+struct hkpPhysicsContext_View13 // src: XBOX_RETAIL_PDB 0x829ac558 (old: CD2210World)
 {
     int unk00;
     int unk04;
@@ -893,21 +898,21 @@ struct CD2210World
 // @fnv 0x00cd2210
 // pdb: hkpPhysicsContext::removeWorldAddedListener | hkpPhysicsContext.obj | debug, call graph, medium
 // pdb params: cb
-void CD2210World::RemoveListener(CD2210Listener* listener)
+void hkpPhysicsContext_View13::RemoveListener(CD2210Listener* listener)
 {
     int i = m_kListeners.indexOf(listener);
     if (i >= 0)
         m_kListeners.removeAt(i);
 }
 
-struct CD2260Object;
+struct hkpWorld_View39;
 
 struct CD2260Interface
 {
     virtual void vfunc00();
 };
 
-struct CD2260Object
+struct hkpWorld_View39 // src: XBOX_DEBUG_PDB 0x832f69a0 (old: CD2260Object)
 {
     void removeOwner(CD2260Interface* worldListener);
 };
@@ -916,7 +921,7 @@ struct CD2260Listener
 {
     virtual void vfunc00();
     virtual void vfunc04();
-    virtual void objectRemovedCallback(CD2260Object* object);
+    virtual void objectRemovedCallback(hkpWorld_View39* object);
 };
 
 
@@ -949,21 +954,21 @@ class CD2260Primary
     int unk54;
 };
 
-class CD2260World : public CD2260Primary, public CD2260Interface
+class hkpPhysicsContext_View2 : public CD2260Primary, public CD2260Interface // src: XBOX_RETAIL_PDB 0x829ac2f8 (old: CD2260World)
 {
   public:
     int unk5C;
     int unk60;
     int unk64;
     int unk68;
-    hkArrayBase<CD2260Object*> m_kTrackedObjects;
+    hkArrayBase<hkpWorld_View39*> m_kTrackedObjects;
     int unk78;
     int unk7C;
     int unk80;
     hkArrayBase<CD2260Listener*> m_kListeners;
 
-    void removeInternal(CD2260Object* w);
-    void hkpPhysicsContext_removeWorld(CD2260Object* oldWorld);
+    void removeInternal(hkpWorld_View39* w);
+    void hkpPhysicsContext_removeWorld(hkpWorld_View39* oldWorld);
 };
 
 // If object is in the array, removes this as its owner, notifies listeners via objectRemovedCallback, calls removeInternal and removes it from the array.
@@ -971,7 +976,7 @@ class CD2260World : public CD2260Primary, public CD2260Interface
 // src: HAVOK_LIB 0x00cd2260
 // pdb: hkpPhysicsContext::removeWorld | hkpPhysicsContext.obj | retail, upstream name already matches, high
 // pdb params: oldWorld
-void CD2260World::hkpPhysicsContext_removeWorld(CD2260Object* oldWorld)
+void hkpPhysicsContext_View2::hkpPhysicsContext_removeWorld(hkpWorld_View39* oldWorld)
 {
     int index = m_kTrackedObjects.indexOf(oldWorld);
     if (index >= 0)
@@ -990,14 +995,14 @@ struct CD22Listener
     virtual void Notify(void* item);
 };
 
-struct CD22Elem
+struct hkpWorldCinfo_View2 // src: XBOX_RETAIL_PDB 0x8296b8e0 (old: CD22Elem)
 {
-    void FUN_00c90b80();
+    void hkpWorldCinfo_Constructor();
 };
 
 struct CD22Array
 {
-    CD22Elem* data;
+    hkpWorldCinfo_View2* data;
     int count;
     unsigned int cap;
 };
@@ -1017,7 +1022,7 @@ struct CD22Table
     int unk28;
     void** items2C;
     int count30;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct CD22Registry
@@ -1028,13 +1033,13 @@ struct CD22Registry
     void hkpWorld_addActionListener(void* worldListener);
     void hkpWorld_addConstraintListener(void* worldListener);
     CD22Table* hkpWorld_getWorldAsOneSystem();
-    void hkpWorld_getCinfo(CD22Elem* info);
+    void hkpWorld_getCinfo(hkpWorldCinfo_View2* info);
     void hkpWorld_unlock();
 };
 
 struct CD22Owner
 {
-    void AddElementAndNotify(CD22Elem* e, const char* d, const char* s, int z);
+    void AddElementAndNotify(hkpWorldCinfo_View2* e, const char* d, const char* s, int z);
 };
 
 extern char hkpWorldCinfoClass[]; // src: XBOX_RETAIL_PDB 0x01269104 (old: DAT_01269104/g_01269104)
@@ -1103,13 +1108,13 @@ void CD22Object::hkpPhysicsContext_addForInspection(CD22Registry* w)
         ResizeAudioStream(holder->allocator, pArray, 0xf0);
     }
 
-    CD22Elem* pNewElem = (CD22Elem*)((char*)pArray->data + pArray->count * 0xf0);
+    hkpWorldCinfo_View2* pNewElem = (hkpWorldCinfo_View2*)((char*)pArray->data + pArray->count * 0xf0);
     if (pNewElem != 0)
     {
-        pNewElem->FUN_00c90b80();
+        pNewElem->hkpWorldCinfo_Constructor();
     }
 
-    CD22Elem* e = (CD22Elem*)((char*)pArray->data + pArray->count * 0xf0);
+    hkpWorldCinfo_View2* e = (hkpWorldCinfo_View2*)((char*)pArray->data + pArray->count * 0xf0);
     pArray->count++;
     w->hkpWorld_getCinfo(e);
 
@@ -1135,7 +1140,7 @@ void CD22Object::hkpPhysicsContext_addForInspection(CD22Registry* w)
     {
         ((CD22Listener*)&m_64)->Notify(tbl->items14[i]);
     }
-    tbl->FUN_00c905b0();
+    tbl->hkReferencedObject_removeReference();
     w->hkpWorld_unlock();
 }
 
@@ -1145,7 +1150,7 @@ struct SpawnedCallee
     void hkpPhysicsContext_addForInspection(void* w);
 };
 
-struct FUN_00cd24d0_cls
+struct hkpPhysicsContext_View17 // src: XBOX_RETAIL_PDB 0x829ac9b8 (old: FUN_00cd24d0_cls)
 {
     int unk00;
     int m_04;
@@ -1183,7 +1188,7 @@ struct FUN_00cd24d0_cls
 // src: HAVOK_LIB 0x00cd24d0
 // pdb: hkpPhysicsContext::setOwner | hkpPhysicsContext.obj | retail, upstream name already matches, high
 // pdb params: vdb
-void FUN_00cd24d0_cls::hkpPhysicsContext_setOwner(int vdb)
+void hkpPhysicsContext_View17::hkpPhysicsContext_setOwner(int vdb)
 {
     if (m_04 != 0)
     {
@@ -1204,7 +1209,7 @@ void FUN_00cd24d0_cls::hkpPhysicsContext_setOwner(int vdb)
     }
 }
 
-struct FUN_00c93a60_cls
+struct hkpWorld_View70 // src: XBOX_RETAIL_PDB 0x82963390 (old: FUN_00c93a60_cls)
 {
     void hkpWorld_addWorldDeletionListener(void* worldListener);
 };
@@ -1215,7 +1220,7 @@ struct Sink
     virtual void vfunc04(int value);
 };
 
-struct FUN_00cd2530_cls
+struct hkpPhysicsContext_View6 // src: XBOX_RETAIL_PDB 0x829ac6b0 (old: FUN_00cd2530_cls)
 {
     int unk00;
     int unk04;
@@ -1260,7 +1265,7 @@ struct FUN_00cd2530_cls
 // src: XBOX_RETAIL_PDB 0x00cd2530
 // pdb: hkpPhysicsContext::addWorld | hkpPhysicsContext.obj | retail, object-file gap fill, high
 // pdb params: newWorld
-void FUN_00cd2530_cls::hkpPhysicsContext_addWorld(int newWorld)
+void hkpPhysicsContext_View6::hkpPhysicsContext_addWorld(int newWorld)
 {
     PointerArray* items = &m_items;
     int count = items->count;
@@ -1287,8 +1292,8 @@ found:
     }
 
 notFound:
-    FUN_00c93a60_cls* obj = (FUN_00c93a60_cls*)newWorld;
-    FUN_00cd2530_cls* self = this;
+    hkpWorld_View70* obj = (hkpWorld_View70*)newWorld;
+    hkpPhysicsContext_View6* self = this;
     void* param = self != 0 ? (char*)self + 0x58 : 0;
     obj->hkpWorld_addWorldDeletionListener(param);
 
@@ -1318,14 +1323,14 @@ struct CD2890Class
 
 extern const CD2890Class g_CD2890WorldClass;
 
-struct CD2890World
+struct hkpPhysicsContext_View14 // src: XBOX_RETAIL_PDB 0x829acf90 (old: CD2890World)
 {
-    virtual const CD2890Class* GetCD2890WorldClassAddress() const;
+    virtual const CD2890Class* getType() const;
 };
 
 // @fnv 0x00cd2890
-// src: GUESS 0x00cd2890 (confidence: low)
-const CD2890Class* CD2890World::GetCD2890WorldClassAddress() const
+// src: XBOX_RETAIL_PDB 0x829acf90
+const CD2890Class* hkpPhysicsContext_View14::getType() const
 {
     return &g_CD2890WorldClass;
 }
@@ -1348,7 +1353,7 @@ struct EmptyArray
     }
 };
 
-struct FUN_00cd25d0 : hkReferencedObject,
+struct hkpPhysicsContext_View18 : hkReferencedObject, // src: XBOX_RETAIL_PDB 0x829acb78 (old: FUN_00cd25d0)
                       hkProcessContext,
                       hkpWorldDeletionListener,
                       hkpEntityListener,
@@ -1360,15 +1365,16 @@ struct FUN_00cd25d0 : hkReferencedObject,
     EmptyArray m_78;
     EmptyArray m_84;
 
-    FUN_00cd25d0();
+    hkpPhysicsContext_View18();
     virtual void d04();
     virtual void d08();
 };
 
 // Constructs the object; the base classes and member arrays are initialized by their own constructors.
 // @fnv 0x00cd25d0
+// src: XBOX_RETAIL_PDB 0x829acb78
 // pdb: hkpPhysicsContext::hkpPhysicsContext | hkpPhysicsContext.obj | retail, object-file gap fill, high
-FUN_00cd25d0::FUN_00cd25d0()
+hkpPhysicsContext_View18::hkpPhysicsContext_View18()
 {}
 
 inline hkMemoryAllocator& physicsContextHeap(AllocatorState* state)
@@ -1442,7 +1448,7 @@ class ElementD269
     int unkC0, unkC4, unkC8, unkCC, unkD0, unkD4, unkD8, unkDC, unkE0, unkE4, unkE8, unkEC;
 };
 
-class FUN_00cd2690 : public hkReferencedObject,
+class hkpPhysicsContext_View7 : public hkReferencedObject, // src: XBOX_RETAIL_PDB 0x829ac5c8 (old: FUN_00cd2690)
                      public hkProcessContext,
                      public ListenerD269_58,
                      public ListenerD269_5C,
@@ -1451,7 +1457,7 @@ class FUN_00cd2690 : public hkReferencedObject,
                      public ListenerD269_68
 {
   public:
-    virtual ~FUN_00cd2690() throw();
+    virtual ~hkpPhysicsContext_View7() throw();
 
     void hkpPhysicsContext_removeWorld(void* oldWorld);
 
@@ -1462,8 +1468,9 @@ class FUN_00cd2690 : public hkReferencedObject,
 
 // Destructor that iterates m_kTrackedObjects in reverse and calls FUN_00cd2260 on each element.
 // @fnv 0x00cd2690
+// src: XBOX_RETAIL_PDB 0x829acc98
 // pdb: hkpPhysicsContext::~hkpPhysicsContext | hkpPhysicsContext.obj | retail, object-file gap fill, high
-FUN_00cd2690::~FUN_00cd2690() throw()
+hkpPhysicsContext_View7::~hkpPhysicsContext_View7() throw()
 {
     for (int i = m_kTrackedObjects.GetLogicalSize() - 1; i >= 0; i--)
         hkpPhysicsContext_removeWorld(m_kTrackedObjects[i]);
@@ -1535,25 +1542,27 @@ ValueCD2A OwnerCD2A::hkpWorldObject_removeProperty(int key)
     return ValueCD2A();
 }
 
-struct FUN_00cd1e70
+struct hkpWorldDeletionListener_View // src: EXE 0x010cb1c4 (old: FUN_00cd1e70)
 {
-    virtual ~FUN_00cd1e70();
+    virtual ~hkpWorldDeletionListener_View();
 };
 
 // @fnv 0x00cd1e70
+// src: XBOX_RETAIL_PDB 0x829abfb8
 // pdb: hkpWorldDeletionListener::`scalar deleting destructor' | hkpPhysicsContext.obj | retail, vtable slot, high
-FUN_00cd1e70::~FUN_00cd1e70()
+hkpWorldDeletionListener_View::~hkpWorldDeletionListener_View()
 {}
 
-struct FUN_00cd1e90_cls
+struct hkpActionListener_View // src: EXE 0x010cb1d4 (old: FUN_00cd1e90_cls)
 {
     int unk04;
-    virtual ~FUN_00cd1e90_cls();
+    virtual ~hkpActionListener_View();
 };
 
 // @fnv 0x00cd1e90
+// src: XBOX_RETAIL_PDB 0x829ac000
 // pdb: hkpActionListener::`scalar deleting destructor' | hkpPhysicsContext.obj | retail, vtable slot, high
-FUN_00cd1e90_cls::~FUN_00cd1e90_cls()
+hkpActionListener_View::~hkpActionListener_View()
 {}
 
 // sub ecx,0x58; jmp target == MSVC adjustor thunk (second base's vtable slot, this moved back by sizeof(PrimaryBase)=0x58).
@@ -1757,16 +1766,16 @@ struct CD28E0Secondary
     virtual void AdjustThisAndForward_00cd28e0();
 };
 
-struct CD28E0Object : CD28E0Primary, CD28E0Secondary
+struct hkpPhysicsContext_View3 : CD28E0Primary, CD28E0Secondary // src: XBOX_RETAIL_PDB 0x829acfd0 (old: CD28E0Object)
 {
-    CD28E0Object();
+    hkpPhysicsContext_View3();
 
 // @fnv 0x00cd28e0
 // src: GUESS 0x00cd28e0 (confidence: low)
     virtual void AdjustThisAndForward_00cd28e0();
 };
 
-CD28E0Object::CD28E0Object()
+hkpPhysicsContext_View3::hkpPhysicsContext_View3()
 {}
 
 // sub ecx,0x68; jmp target == MSVC adjustor thunk for a secondary base slot.
@@ -1805,32 +1814,33 @@ struct CD28F0Secondary
     virtual void FUN_00cd28f0();
 };
 
-struct CD28F0Derived : CD28F0Primary, CD28F0Secondary
+struct hkpPhysicsContext_View4 : CD28F0Primary, CD28F0Secondary // src: XBOX_RETAIL_PDB 0x829acfd0 (old: CD28F0Derived)
 {
-    CD28F0Derived();
+    hkpPhysicsContext_View4();
 // @fnv 0x00cd28f0
     virtual void FUN_00cd28f0();
 };
 
-CD28F0Derived::CD28F0Derived()
+hkpPhysicsContext_View4::hkpPhysicsContext_View4()
 {}
 
-struct FUN_00cd1eb0_StandIn
+struct hkpConstraintListener_View // src: XBOX_RETAIL_PDB 0x829ac048 (old: FUN_00cd1eb0_StandIn)
 {
     int unk00;
-    int __thiscall FUN_00cd1eb0(int param);
+    int __thiscall ScalarDeletingDestructor(int param);
 };
 
-extern void __cdecl FormHeapFreeAndLog_00401030(void* ptr);
+extern void __cdecl OperatorDelete(void* ptr);
 
 // @fnv 0x00cd1eb0
+// src: XBOX_RETAIL_PDB 0x829ac048
 // pdb: hkpConstraintListener::`scalar deleting destructor' | hkpPhysicsContext.obj | retail, vtable slot, high
-int __thiscall FUN_00cd1eb0_StandIn::FUN_00cd1eb0(int aiFlags)
+int __thiscall hkpConstraintListener_View::ScalarDeletingDestructor(int aiFlags)
 {
-    unk00 = (int)DAT_010cb1e4;
+    unk00 = (int)hkpConstraintListener_vftable;
     if (aiFlags & 1)
     {
-        FormHeapFreeAndLog_00401030(this);
+        OperatorDelete(this);
     }
     return (int)this;
 }

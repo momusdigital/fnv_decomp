@@ -6,7 +6,7 @@
 
 #include <string.h>
 
-extern NiGlobalStringTable* DAT_011f42c0;
+extern NiGlobalStringTable* NiGlobalStringTable_ms_pkTable; // src: XBOX_RETAIL_PDB 0x83105860 (old: DAT_011f42c0)
 extern "C" volatile unsigned _tls_index;
 extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
@@ -47,8 +47,8 @@ class NiPlaybackManager
     bool GetNameByKey(const char*, char*);
     void MoviePlayer_SignalBinkOpen();
 };
-extern NiPlaybackManager* DAT_0126fac4;
-extern NiPlaybackTimestamp DAT_0126fad4;
+extern NiPlaybackManager* pMoviePlayer; // src: XBOX_RETAIL_PDB 0x8308f74c (old: DAT_0126fac4)
+extern NiPlaybackTimestamp iPreloadSizeLimit; // src: XBOX_RETAIL_PDB 0x83033af0 (old: DAT_0126fad4)
 extern int DAT_01202800;
 class NiPlaybackFile
 {

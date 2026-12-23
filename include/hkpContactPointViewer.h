@@ -19,8 +19,8 @@ public:
 
     void hkpContactPointViewer_dtor() throw();
     void ProcessSpawnedList();
-    void drawAllContactPointsInIsland_00de2da0(Cont* island);
-    void drawAllContactPointsInIsland_00de2da0(void* island);
+    void hkpContactPointViewer_drawAllContactPointsInIsland(Cont* island);
+    void hkpContactPointViewer_drawAllContactPointsInIsland(void* island);
     void drawAllContactPointsInIsland(hkpSimulationIsland* island);
 
     float m_limit; // src: XBOX_RETAIL_PDB +0x2c (old: m_uiFilterValue)

@@ -21,14 +21,14 @@ struct FUN_00d08210_Pair
 int __cdecl CompareByNestedValue(const FUN_00d08210_Pair*, const FUN_00d08210_Pair*);
 void __cdecl QuickSortPairs(FUN_00d08210_Pair*, int, int,
                             int(__cdecl*)(const FUN_00d08210_Pair*, const FUN_00d08210_Pair*));
-struct FUN_00d08210_Collidable : hkpLinkedCollidable
+struct hkpLinkedCollidable_View2 : hkpLinkedCollidable // src: XBOX_RETAIL_PDB 0x829e6cf0 (old: FUN_00d08210_Collidable)
 {
     void hkpLinkedCollidable_sortEntries();
 };
 // @fnv 0x00d08210
 // src: XBOX_RETAIL_PDB 0x00d08210
 // pdb: hkpLinkedCollidable::sortEntries | hkpLinkedCollidable.obj | retail, call graph, high
-void FUN_00d08210_Collidable::hkpLinkedCollidable_sortEntries()
+void hkpLinkedCollidable_View2::hkpLinkedCollidable_sortEntries()
 {
     if (m_collisionEntries.m_iElementCount > 1)
         QuickSortPairs((FUN_00d08210_Pair*)m_collisionEntries.m_data, 0, m_collisionEntries.m_iElementCount - 1,

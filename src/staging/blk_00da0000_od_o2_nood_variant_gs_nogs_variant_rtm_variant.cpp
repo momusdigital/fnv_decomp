@@ -40,10 +40,10 @@ struct S00da0780_Member
     S00da0780_Member(FinishingFlag flag);  // FUN_00cb0a70
     int m_iWordAt00;
 };
-class __declspec(align(16)) S00da0780_Object
+class __declspec(align(16)) hkLocalFrameGroup // src: EXE 0x010d460c (old: S00da0780_Object)
 {
   public:
-    S00da0780_Object(FinishingFlag flag) : m_kMember(flag)
+    hkLocalFrameGroup(FinishingFlag flag) : m_kMember(flag)
     {}
     virtual void vf00();
     int unk04;
@@ -52,7 +52,7 @@ class __declspec(align(16)) S00da0780_Object
 };
 const void* __cdecl getVtablehkLocalFrameGroup();
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00da7180_cls
+__declspec(align(16)) struct hkpMoppAabbCastVirtualMachineQueryInt
 {
     __m128 m_v00;
     __m128 m_v10;
@@ -62,7 +62,7 @@ __declspec(align(16)) struct FUN_00da7180_cls
     unsigned int m_i2C;
     unsigned int m_i30;
 
-    FUN_00da7180_cls* AssignFields_00da7180(const FUN_00da7180_cls* src);
+    hkpMoppAabbCastVirtualMachineQueryInt* OperatorAssign(const hkpMoppAabbCastVirtualMachineQueryInt* src);
 };
 
 extern char g_initFlag;
@@ -226,7 +226,7 @@ struct __declspec(align(16)) Vector4Pair
     S00da8180_Quad4 m_vTo;
 };
 
-class S00da8180_AabbCastMachine
+class hkpMoppAabbCastVirtualMachine_View // src: XBOX_RETAIL_PDB 0x82aa00f0 (old: S00da8180_AabbCastMachine)
 {
   public:
     int m_pad00;
@@ -244,13 +244,13 @@ class S00da8180_AabbCastMachine
     int m_isStartQuery;
 
     void hkpMoppAabbCastVirtualMachine_queryRayOnTree(const MachineVectorIndexRecord* query, const unsigned char* pc, Vector4Pair* fQuery, int level);
-    void ProcessAndReturnValue_00da8180(const AabbCastInput& input, void* castCollector, void* startCollector);
+    void hkpMoppAabbCastVirtualMachine_aabbCast(const AabbCastInput& input, void* castCollector, void* startCollector);
 };
 
 extern void visitLevel(int);
 
 // src: XBOX_RETAIL_PDB 0x00da71c0
-__declspec(noinline) void S00da8180_AabbCastMachine::hkpMoppAabbCastVirtualMachine_queryRayOnTree(const MachineVectorIndexRecord* query,
+__declspec(noinline) void hkpMoppAabbCastVirtualMachine_View::hkpMoppAabbCastVirtualMachine_queryRayOnTree(const MachineVectorIndexRecord* query,
                                                                   const unsigned char* pc, Vector4Pair* fQuery,
                                                                   int level)
 {
@@ -265,11 +265,11 @@ __declspec(noinline) void S00da8180_AabbCastMachine::hkpMoppAabbCastVirtualMachi
 }
 
 // @fnv 0x00da8180
-// src: GUESS 0x00da8180 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aa1388
 // pdb: hkpMoppAabbCastVirtualMachine::aabbCast | hkpMoppAabbCastVirtualMachine.obj | retail, object-file run extension, low
 // pdb params: input, castCollector, startCollector
 // pdb locals: query, fQuery
-void S00da8180_AabbCastMachine::ProcessAndReturnValue_00da8180(const AabbCastInput& input, void* castCollector, void* startCollector)
+void hkpMoppAabbCastVirtualMachine_View::hkpMoppAabbCastVirtualMachine_aabbCast(const AabbCastInput& input, void* castCollector, void* startCollector)
 {
     if (!g_initFlag)
     {

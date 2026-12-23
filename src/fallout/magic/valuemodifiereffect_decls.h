@@ -340,7 +340,7 @@ class GlobalObject_0040c150
   public:
     char padding00[12];
 };
-extern GlobalObject_0040c150 g_011d21a8, g_011d4a5c, g_011d2ce8;
+extern GlobalObject_0040c150 sAttributeDrained, sAttributeDamaged, sYour; // src: XBOX_RETAIL_PDB 0x8301d094 (old: g_011d21a8)
 class SettingT_GameSettingCollection_
 {
   public:

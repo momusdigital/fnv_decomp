@@ -3,13 +3,13 @@
 
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/hkgeometryprocessing.cpp
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
-struct FUN_00dee620
+extern int IFunction_vftable; // src: EXE 0x010d9fc4 (old: DAT_010d9fc4)
+struct hkGeometryProcessing_IFunction // src: XBOX_RETAIL_PDB 0x82af38b0 (old: FUN_00dee620)
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction(int testFlag);
 };
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
+extern "C" void __cdecl hkGeometryProcessing_generateUniformDistribution(void*, void*, void*, void*, int, int);
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth);
 struct FUN_00dee6b0_Class
 {
@@ -21,11 +21,11 @@ extern int DAT_010cd664;
 #include "../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../include/hkMemoryRouter.h"
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00dee6c0_cls
+struct hkGeometryProcessingInternals_NearestFeaturePolicy_View // src: XBOX_RETAIL_PDB 0x82af38f8 (old: FUN_00dee6c0_cls)
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkGeometryProcessingInternals_NearestFeaturePolicy_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -109,7 +109,7 @@ struct FUN_00dee640_cls
     void* m_pTag30;
     float UpdateNearestDistance(void* pair);
 };
-extern __m128 DAT_01267e30;
+extern __m128 hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 struct Vertex
 {
     unsigned int unk00;
@@ -198,9 +198,9 @@ struct Sub08_cls
 };
 struct Sub20_cls
 {
-    Triangle* UpdateFields_00e241a0(Triangle* node);
+    Triangle* hkgpAbstractMeshDefinitions_List_allocate(Triangle* node);
 };
-struct FUN_00e19200_cls
+struct hkgpMesh_View25 // src: XBOX_RETAIL_PDB 0x82b26118 (old: FUN_00e19200_cls)
 {
     unsigned int unk00;
     unsigned int unk04;

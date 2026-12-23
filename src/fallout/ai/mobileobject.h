@@ -7,29 +7,29 @@
 // @fnv 0x008ae4c0
 NiPoint3* MobileObject::GetPos() const
 {
-    if (!IsSwimming_005a2030())
+    if (!Actor_IsSwimming())
         return reinterpret_cast<NiPoint3*>(
             reinterpret_cast<TESTopicInfo*>(const_cast<MobileObject*>(this))->GetAddTopicList());
     if (GetRelevantWaterHeight() == DAT_010241b0)
         return reinterpret_cast<NiPoint3*>(
             reinterpret_cast<TESTopicInfo*>(const_cast<MobileObject*>(this))->GetAddTopicList());
-    ++DAT_011df880;
-    if (DAT_011df880 >= 5)
-        DAT_011df880 = 0;
-    DAT_011df7a0[DAT_011df880] = *reinterpret_cast<NiPoint3*>(
+    ++currentActorPos;
+    if (currentActorPos >= 5)
+        currentActorPos = 0;
+    iposIndex[currentActorPos] = *reinterpret_cast<NiPoint3*>(
         reinterpret_cast<TESTopicInfo*>(const_cast<MobileObject*>(this))->GetAddTopicList());
     TESObjectCELL* cell = const_cast<MobileObject*>(this)->GetParentCell();
-    if (cell && reinterpret_cast<MobileObjectCellAccess*>(cell)->FUN_004518e0())
+    if (cell && reinterpret_cast<MobileObjectCellAccess*>(cell)->TESObjectCELL_HasWater())
     {
         MobileObjectWaterPositionHeight heights;
         heights.waterHeight = GetRelevantWaterHeight() - DAT_01020998;
         heights.heightOffset = GetActorHeight() * DAT_0101de30;
-        if (heights.waterHeight > DAT_011df7a0[DAT_011df880].z + heights.heightOffset)
-            DAT_011df7a0[DAT_011df880].z += heights.heightOffset;
+        if (heights.waterHeight > iposIndex[currentActorPos].z + heights.heightOffset)
+            iposIndex[currentActorPos].z += heights.heightOffset;
         else
-            DAT_011df7a0[DAT_011df880].z = heights.waterHeight;
+            iposIndex[currentActorPos].z = heights.waterHeight;
     }
-    return &DAT_011df7a0[DAT_011df880];
+    return &iposIndex[currentActorPos];
 }
 // The original linker folded the position-address accessor with this getter.
 // Use the decorated name already bound by canonical source.

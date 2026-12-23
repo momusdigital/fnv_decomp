@@ -27,12 +27,12 @@ public:
     BSSimpleList<BGSHeadPart*>* GetExtraParts();
     void* GetExtraPartList();
     unsigned char IsPlayable_005e7a60();
-    void ClearData_005e7460();
-    bool Load_005e7530(TESFile* file);
-    void FUN_005e7790(BGSHeadPart* apPart);
-    void InitItem_005e77b0();
-    void Copy_005e78f0(TESForm* form);
-    bool Compare_005e79a0(TESForm* form);
+    void BGSHeadPart_ClearData();
+    bool BGSHeadPart_Load(TESFile* file);
+    void BGSHeadPart_AddExtraPart(BGSHeadPart* apPart);
+    void BGSHeadPart_InitItem();
+    void BGSHeadPart_Copy(TESForm* form);
+    bool BGSHeadPart_Compare(TESForm* form);
 
     unsigned char cFlags;
     unsigned char padding[3];

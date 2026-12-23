@@ -25,6 +25,6 @@ void PlayerCharacter::UpdateCameraMode()
     if (DAT_011e07dc > DAT_0101db88)
         return;
     previousThirdPerson = thirdPerson;
-    if (!DAT_011e07b8 && firstPersonNode.operator->() && !previousThirdPerson)
+    if (!bVanityMode && firstPersonNode.operator->() && !previousThirdPerson)
         Show1stPerson(!previousThirdPerson);
 }

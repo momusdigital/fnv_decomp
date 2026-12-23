@@ -56,19 +56,19 @@ ShaderBufferCollection::~ShaderBufferCollection()
 void InitializeShaderBufferTables()
 {
     fnv_zlib_memset(DAT_011ffa30, -1, 0x3fc);
-    fnv_zlib_memset(DAT_011ff9d8, 0, 0x54);
+    fnv_zlib_memset(g_pRenderState, 0, 0x54);
     g_uiB7DE0Level = 0;
     DAT_011ffa68 = 1;
-    DAT_011ffa8c = 2;
+    NiToD3DCmpFunc = 2;
     DAT_011ffd3c = 3;
     DAT_011ffa6c = 4;
     DAT_011ffa90 = DAT_011ffa94 = 5;
     DAT_011ffa9c = 6;
-    DAT_011ffa80 = DAT_011ffa7c = 7;
+    NiToD3DAlphaFunc = DAT_011ffa7c = 7;
     DAT_011ffcdc = 8;
     DAT_011ffb00 = 9;
     DAT_011ffb0c = DAT_011ffb08 = DAT_011ffb04 = 10;
-    DAT_011ffb18 = DAT_011ffb14 = DAT_011ffb10 = 11;
+    DAT_011ffb18 = NiToD3DStencilTestCmpFunc = DAT_011ffb10 = 11;
     DAT_011ffb1c = 12;
     DAT_011ffce8 = 13;
     DAT_011ffc90 = 15;
@@ -78,12 +78,12 @@ void InitializeShaderBufferTables()
     DAT_011ffa88 = 19;
 }
 
-struct FUN_00aa4060_Manager
+struct MemoryManager_View33 // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00aa4060_Manager)
 {
     void* MemoryManager_Deallocate(void* apMem);
 };
 
-extern FUN_00aa4060_Manager DAT_011f6238;
+extern MemoryManager_View33 DAT_011f6238;
 extern void* DAT_010ef53c;
 
 extern void FUN_0045cec0(void* object);

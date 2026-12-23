@@ -222,7 +222,7 @@ struct hkRefObjDC82
     void removeReference() const;
 };
 
-extern hkRefObjDC82 DAT_011b7c00;
+extern hkRefObjDC82 InternedNullRefCounted; // src: XBOX_RETAIL_PDB 0x8303c418 (old: DAT_011b7c00)
 
 template <class T> class hkRefPtrDC82
 {
@@ -264,8 +264,8 @@ struct hkHandleDC82
 {
     hkHandleDC82()
     {
-        DAT_011b7c00.addReference();
-        m_pRetainedObject = &DAT_011b7c00;
+        InternedNullRefCounted.addReference();
+        m_pRetainedObject = &InternedNullRefCounted;
     }
     void operator=(const hkRefPtrDC82<hkRefObjDC82>& rp)
     {
@@ -312,7 +312,7 @@ struct hkStringMapDC82
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, const char* val);
 };
 
-extern "C" char* hkString_strDup_00cb1410(const char* s);
+extern "C" char* hkString_strDup_2(const char* s);
 struct hkTrackerDC82
 {
     hkStringMapDC82 m_kLookupMap;
@@ -343,7 +343,7 @@ struct hkTrackerDC82
             const char* r = (const char*)m_pStringFunctions.GetValue(s, 0);
             if (r == 0)
             {
-                r = hkString_strDup_00cb1410(s);
+                r = hkString_strDup_2(s);
                 m_pStringFunctions.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(r, r);
             }
             return r;
@@ -351,11 +351,11 @@ struct hkTrackerDC82
         return 0;
     }
     void RegisterObject(hkDataClassDict* klass);
-    hkRefPtrDC82<hkRefObjDC82> FindOrCreateTypeEntry(const char* name);
+    hkRefPtrDC82<hkRefObjDC82> hkDataWorldDict_ObjectTracker_internClassNameHandle(const char* name);
 };
 
 extern const char* DAT_011b7bfc;
-extern "C" char* hkString_strDup_00cb1410(const char* s);
+extern "C" char* hkString_strDup_2(const char* s);
 int hkDataObjectUtil_getTypeFromMemberType(int mtype, int stype, const hkClass* klass, int count);
 
 // Shared hkDataWorldDict.h is absent; both dictionary-world functions use this tracker at +0x08.
@@ -400,22 +400,22 @@ class hkDataWorldDict
 // pdb locals: typeName, attrTypeName
 hkDataClassDict* hkDataWorldDict::wrapClass(const hkClass& klass)
 {
-    hkDataClassDict* c = new hkDataClassDict(this, klass.FUN_00d46d40(), klass.FUN_00d47120());
-    if (klass.FUN_00d46d50())
+    hkDataClassDict* c = new hkDataClassDict(this, klass.hkClass_getName(), klass.hkClass_getDescribedVersion());
+    if (klass.CellMopp_GetParent())
     {
-        const hkClass* parent = klass.FUN_00d46d50();
-        hkDataClassDict* p = FindTrackedClass(parent->FUN_00d46d40());
+        const hkClass* parent = klass.CellMopp_GetParent();
+        hkDataClassDict* p = FindTrackedClass(parent->hkClass_getName());
         if (p == 0)
         {
-            p = wrapClass(*klass.FUN_00d46d50());
+            p = wrapClass(*klass.CellMopp_GetParent());
         }
         c->setParent(p);
     }
     c->addReference();
     m_tracker->RegisterObject(c);
-    for (int i = 0; i < klass.FUN_00d46f70(); ++i)
+    for (int i = 0; i < klass.hkClass_getNumDeclaredMembers(); ++i)
     {
-        const hkClassMember& m = klass.FUN_00d46f80(i);
+        const hkClassMember& m = klass.hkClass_getDeclaredMember(i);
         int type = 0;
         hkHandleDC82 typeName;
         if ((m.m_flags & 0x400) != 0x400)
@@ -423,25 +423,25 @@ hkDataClassDict* hkDataWorldDict::wrapClass(const hkClass& klass)
             type = hkDataObjectUtil_getTypeFromMemberType(GetDataDictMemberType(m), GetDataDictMemberSubtype(m), m.getClass(), m.getCstyleArraySize());
             if (m.getClass())
             {
-                if (const hkVariant* attr = m.getAttribute_00d86960(DAT_011b7bfc))
+                if (const hkVariant* attr = m.getAttribute(DAT_011b7bfc))
                 {
                     hkMemberAccessorDC82 acc(attr, "typeName");
-                    typeName = m_tracker->FindOrCreateTypeEntry(*acc.GetStringPointerAt(0));
+                    typeName = m_tracker->hkDataWorldDict_ObjectTracker_internClassNameHandle(*acc.GetStringPointerAt(0));
                 }
-                else if (const hkVariant* attr = m.getClass()->FUN_00d47260(DAT_011b7bfc))
+                else if (const hkVariant* attr = m.getClass()->hkClass_getAttribute(DAT_011b7bfc))
                 {
                     hkMemberAccessorDC82 acc(attr, "typeName");
-                    typeName = m_tracker->FindOrCreateTypeEntry(*acc.GetStringPointerAt(0));
+                    typeName = m_tracker->hkDataWorldDict_ObjectTracker_internClassNameHandle(*acc.GetStringPointerAt(0));
                 }
                 else
                 {
-                    typeName = m_tracker->FindOrCreateTypeEntry(m.getClass()->FUN_00d46d40());
+                    typeName = m_tracker->hkDataWorldDict_ObjectTracker_internClassNameHandle(m.getClass()->hkClass_getName());
                 }
             }
         }
         const char* name = internString(m.m_name);
         hkRefObjDC82* typeObj = typeName.m_pRetainedObject;
-        c->FUN_00dc9f20(name, type, typeName, m.getCstyleArraySize());
+        c->addMember(name, type, typeName, m.getCstyleArraySize());
         if (typeObj)
             typeObj->removeReference();
     }
@@ -503,6 +503,6 @@ void hkDataWorldDict::addClassMember(hkDataClass& klass, const char* name, int t
     hkDataClassDict* pkClass = static_cast<hkDataClassDict*>(klass.m_impl);
     const char* pcPooled = m_tracker->InternString(name);
     if (pkClass->getDeclaredMemberIndexByName(name) != -1)
-        pkClass->FUN_00dc9470(pcPooled);
-    pkClass->FUN_00dc9f20(pcPooled, type, m_tracker->FindOrCreateTypeEntry(typeName), tupleCount);
+        pkClass->removeMember(pcPooled);
+    pkClass->addMember(pcPooled, type, m_tracker->hkDataWorldDict_ObjectTracker_internClassNameHandle(typeName), tupleCount);
 }

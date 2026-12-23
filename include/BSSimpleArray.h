@@ -74,7 +74,7 @@ public:
     void AppendValue(const T&);
     T& GetBufferElementAddress(unsigned int index);
     void GrowCapacity(unsigned int capacity);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
     const T& GetLastEdge();
     const T& GetFirstElement() const;
     const T& GetLastElement() const;

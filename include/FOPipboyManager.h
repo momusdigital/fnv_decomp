@@ -45,7 +45,7 @@ public:
     void FORenderedMenu_SetTintColor(const NiColorA&);
     void TESQuest_SetScriptProcessingDelay(float);
     void bhkCharacterControllerCinfo_SetAvoidBox(bool);
-    FORenderedMenu* FUN_00704370();
+    FORenderedMenu* InterfaceManager_GetPipboy();
     void ReInitialize();
 
     NiPointer<NiNode> spPipboyRoot; // src: XBOX_RETAIL_PDB +0xd8 (old: m_pPipBoyObject0)

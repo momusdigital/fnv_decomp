@@ -25,7 +25,7 @@ struct CacheEntry
     CacheLookup lookup;
 };
 
-CacheLookup* GetArrayHolder();
+CacheLookup* TallGrassShaderProperty_GetGrassMap();
 
 // @fnv 0x00b61940
 // src: COMMUNITY 0x00b61940
@@ -35,7 +35,7 @@ bool TallGrassShaderProperty_ContainsChunk(void* aiGrassID, const char* alTerrai
 {
     const char* groupName = static_cast<CacheEntry*>(aiGrassID)->name;
     aiGrassID = 0;
-    if (!GetArrayHolder()->FUN_00a53c30(groupName, aiGrassID))
+    if (!TallGrassShaderProperty_GetGrassMap()->FUN_00a53c30(groupName, aiGrassID))
         return false;
     return static_cast<CacheEntry*>(aiGrassID)->lookup.FUN_00a53c30(alTerrainChunkSeed, aiGrassID);
 }
@@ -92,7 +92,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCri
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 extern bool DAT_0126f0d0;
 
-void __cdecl FUN_00aa1460(void* p, unsigned int s);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int s);
 
 struct UploadBatchHeader
 {
@@ -990,7 +990,7 @@ void Mgr_e74120::NiDX9Renderer_PerformPrecache()
             h2->ClearOwnership();
             FUN_00e6fa90(h, delList->unk04, delList->unk08);
         }
-        FUN_00aa1460(delList, sizeof(UploadBatchItem));
+        NiMemObject_OperatorDelete(delList, sizeof(UploadBatchItem));
         delList = nx;
     }
 
@@ -1015,7 +1015,7 @@ struct CacheAllocationScope
 struct CacheItem
 {
     int TallGrassGroup_RemoveTerrainChunk(const char*);
-    void FUN_00bd8f90();
+    void TallGrassGroup_Destructor();
 };
 struct CacheListNode
 {
@@ -1029,9 +1029,9 @@ struct CacheLock
     unsigned int live;
     void BSSpinLock_Lock(const char*);
 };
-extern CacheLock DAT_011c5f80;
-extern CacheListNode* DAT_011c5f58;
-extern unsigned int DAT_011f9ef4;
+extern CacheLock NiTAbstractPoolAllocator_ms_kSpinLock_View; // src: XBOX_RETAIL_PDB 0x8306350c (old: DAT_011c5f80)
+extern CacheListNode* NiTAbstractPoolAllocator_ms_pkFreeMem; // src: XBOX_RETAIL_PDB 0x83063518 (old: DAT_011c5f58)
+extern unsigned int TallGrassShaderProperty_sDebugTextStats; // src: XBOX_RETAIL_PDB 0x830923e0 (old: DAT_011f9ef4)
 struct CacheMemory
 {
     void MemoryManager_Deallocate(void*);
@@ -1070,13 +1070,13 @@ struct CacheList
             if (next)
                 next->previous = previous;
             slot = 0;
-            DAT_011c5f80.BSSpinLock_Lock(0);
+            NiTAbstractPoolAllocator_ms_kSpinLock_View.BSSpinLock_Lock(0);
             node->previous = 0;
-            node->next = DAT_011c5f58;
-            DAT_011c5f80.live--;
-            DAT_011c5f58 = node;
-            if (!DAT_011c5f80.live)
-                DAT_011c5f80.state = 0;
+            node->next = NiTAbstractPoolAllocator_ms_pkFreeMem;
+            NiTAbstractPoolAllocator_ms_kSpinLock_View.live--;
+            NiTAbstractPoolAllocator_ms_pkFreeMem = node;
+            if (!NiTAbstractPoolAllocator_ms_kSpinLock_View.live)
+                NiTAbstractPoolAllocator_ms_kSpinLock_View.state = 0;
             count--;
             return item;
         }
@@ -1085,7 +1085,7 @@ struct CacheList
 struct CacheLookup
 {
     bool FUN_00a53c30(const char*, void*&);
-    bool FUN_00e91fd0(const char*);
+    bool NiTMapBase_RemoveAt_2(const char*);
 };
 struct CacheBucket
 {
@@ -1125,7 +1125,7 @@ struct CacheMap
     }
     void FUN_00b57f20(void*&, unsigned int&, CacheBucket*&);
 };
-CacheMap* GetArrayHolder();
+CacheMap* TallGrassShaderProperty_GetGrassMap();
 // @fnv 0x00b61370
 // src: COMMUNITY 0x00b61370
 // pdb: TallGrassShaderProperty::RemoveFromTerrainChunk | TallGrassShaderProperty.obj | retail, upstream name already matches, high
@@ -1134,9 +1134,9 @@ CacheMap* GetArrayHolder();
 void TallGrassShaderProperty_RemoveFromTerrainChunk(const char* alTerrainChunkSeed)
 {
     CacheAllocationScope scope(0x1c);
-    void* position = GetArrayHolder()->First();
+    void* position = TallGrassShaderProperty_GetGrassMap()->First();
     CacheBucket* removed = 0;
-    if (GetArrayHolder()->count > 0 && position)
+    if (TallGrassShaderProperty_GetGrassMap()->count > 0 && position)
     {
         do
         {
@@ -1145,7 +1145,7 @@ void TallGrassShaderProperty_RemoveFromTerrainChunk(const char* alTerrainChunkSe
                 unsigned int key;
                 void* value;
             } kv;
-            GetArrayHolder()->FUN_00b57f20(position, kv.key, removed);
+            TallGrassShaderProperty_GetGrassMap()->FUN_00b57f20(position, kv.key, removed);
             CacheLookup* lookup = removed ? &removed->lookup : 0;
             if (removed && lookup->FUN_00a53c30(alTerrainChunkSeed, kv.value))
             {
@@ -1160,12 +1160,12 @@ void TallGrassShaderProperty_RemoveFromTerrainChunk(const char* alTerrainChunkSe
                     if (item && !item->TallGrassGroup_RemoveTerrainChunk(alTerrainChunkSeed))
                     {
                         entries->Remove(bucket, slot);
-                        item->FUN_00bd8f90();
+                        item->TallGrassGroup_Destructor();
                         DAT_011f6238.MemoryManager_Deallocate(item);
-                        DAT_011f9ef4--;
+                        TallGrassShaderProperty_sDebugTextStats--;
                     }
                 }
-                lookup->FUN_00e91fd0(alTerrainChunkSeed);
+                lookup->NiTMapBase_RemoveAt_2(alTerrainChunkSeed);
             }
         } while (position);
     }

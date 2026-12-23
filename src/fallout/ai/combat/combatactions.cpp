@@ -71,17 +71,17 @@ CombatActionIgnoreBlockedTarget::CombatActionIgnoreBlockedTarget(COMBAT_ACTION a
 {
     AddEffect(6, 0);
 }
-// Ensures the list at DAT_011f13d0[index] exists, then appends action to it.
+// Ensures the list at CombatAction_pCombatWorldStateActionsArray[index] exists, then appends action to it.
 // @fnv 0x0097ab30
 // pdb: CombatActionAttackRangedExplosive::Execute | CombatActions.obj | debug, upstream name already matches, high
 // pdb params: apCombatController, aiActionValue
 void CombatActionAttackRangedExplosive::Execute(int apCombatController, CombatAction* aiActionValue)
 {
-    if (!DAT_011f13d0[apCombatController])
+    if (!CombatAction_pCombatWorldStateActionsArray[apCombatController])
     {
-        DAT_011f13d0[apCombatController] = new BSSimpleList<CombatAction*>;
+        CombatAction_pCombatWorldStateActionsArray[apCombatController] = new BSSimpleList<CombatAction*>;
     }
-    DAT_011f13d0[apCombatController]->AddTail(aiActionValue);
+    CombatAction_pCombatWorldStateActionsArray[apCombatController]->AddTail(aiActionValue);
 }
 // Forwards the state and value to Effects.AddSoundEntry.
 // @fnv 0x0097adc0
@@ -399,7 +399,7 @@ CombatActionAcquireLineOfSight::CombatActionAcquireLineOfSight(CombatAction::COM
     AddEffect(5, 1);
 }
 
-extern int DAT_0108cdd4;
+extern int CombatActionHide_vftable; // src: EXE 0x0108cdd4 (old: DAT_0108cdd4)
 // Constructs a CombatAction of the given type, then calls AddActionWorldState(1, 10) and AddEffect(0x11, -1).
 // @fnv 0x0097d250
 // pdb: CombatActionHide::CombatActionHide | CombatActions.obj | retail, upstream name already matches, high
@@ -461,72 +461,72 @@ int __thiscall CombatState::GetAt(int index)
     return *(int*)((int)this + index * 4 + 0x1a4);
 }
 
-double __cdecl GetWeaponDPSDeficit(CombatController*, int);
+double __cdecl CombatAction_GetAttackCost(CombatController*, int);
 
 
-// Returns the sum of FUN_00979e40(apCombatController, aiActionValue) and GetWeaponDPSDeficit(apCombatController, 1).
+// Returns the sum of FUN_00979e40(apCombatController, aiActionValue) and CombatAction_GetAttackCost(apCombatController, 1).
 // @fnv 0x0097b070
-// src: XBOX_PDB 0x0097b070
+// src: XBOX_RETAIL_PDB 0x826f6f98 (was XBOX_PDB)
 // pdb: CombatActionAttackRangedFromCover::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-float CombatActionAttackRangedFromCover::GetCost_0097b070(CombatController* apCombatController, int aiActionValue)
+float CombatActionAttackRangedFromCover::CombatActionAttackRangedFromCover_GetCost(CombatController* apCombatController, int aiActionValue)
 {
-    return GetCost_00979e40(apCombatController, aiActionValue) + GetWeaponDPSDeficit(apCombatController, 1);
+    return GetCost_00979e40(apCombatController, aiActionValue) + CombatAction_GetAttackCost(apCombatController, 1);
 }
 
 namespace fnv_0097b240 {
-float __cdecl GetWeaponDPSDeficit(CombatController*, int);
+float __cdecl CombatAction_GetAttackCost(CombatController*, int);
 }  // namespace fnv_0097b240
 
 // @fnv 0x0097b240
-// src: COMMUNITY 0x0097b240
+// src: XBOX_RETAIL_PDB 0x826f7130 (was COMMUNITY)
 // pdb: CombatActionAttackRangedExplosive::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-float CombatActionAttackRangedExplosive::GetCost_0097b240(CombatController* apCombatController, int aiActionValue)
+float CombatActionAttackRangedExplosive::CombatActionAttackRangedExplosive_GetCost(CombatController* apCombatController, int aiActionValue)
 {
-    return GetCost_00979e40(apCombatController, aiActionValue) + fnv_0097b240::GetWeaponDPSDeficit(apCombatController, 0);
+    return GetCost_00979e40(apCombatController, aiActionValue) + fnv_0097b240::CombatAction_GetAttackCost(apCombatController, 0);
 }
 
 namespace fnv_0097b4a0 {
-float __cdecl GetWeaponDPSDeficit(CombatController*, int);
+float __cdecl CombatAction_GetAttackCost(CombatController*, int);
 }  // namespace fnv_0097b4a0
 
-// Returns the sum of FUN_00979e40(c, v) and fnv_0097b4a0::GetWeaponDPSDeficit(c, 2).
+// Returns the sum of FUN_00979e40(c, v) and fnv_0097b4a0::CombatAction_GetAttackCost(c, 2).
 // @fnv 0x0097b4a0
-// src: XBOX_PDB 0x0097b4a0
+// src: XBOX_RETAIL_PDB 0x826f7408 (was XBOX_PDB)
 // pdb: CombatActionAttackMelee::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-float CombatActionAttackMelee::GetCost_0097b4a0(CombatController* apCombatController, int aiActionValue)
+float CombatActionAttackMelee::CombatActionAttackMelee_GetCost(CombatController* apCombatController, int aiActionValue)
 {
-    return GetCost_00979e40(apCombatController, aiActionValue) + fnv_0097b4a0::GetWeaponDPSDeficit(apCombatController, 2);
+    return GetCost_00979e40(apCombatController, aiActionValue) + fnv_0097b4a0::CombatAction_GetAttackCost(apCombatController, 2);
 }
 
 namespace fnv_0097b5a0 {
 extern float DAT_0108cb10;
-float __cdecl GetWeaponDPSDeficit(CombatController*, int);
+float __cdecl CombatAction_GetAttackCost(CombatController*, int);
 }  // namespace fnv_0097b5a0
 
 // @fnv 0x0097b5a0
-// src: XBOX_PDB 0x0097b5a0
+// src: XBOX_RETAIL_PDB 0x826f7510 (was XBOX_PDB)
 // pdb: CombatActionAttackHandToHand::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-float CombatActionAttackHandToHand::GetCost_0097b5a0(CombatController* apCombatController, int aiActionValue)
+float CombatActionAttackHandToHand::CombatActionAttackHandToHand_GetCost(CombatController* apCombatController, int aiActionValue)
 {
     if (apCombatController->GetFieldBC() && reinterpret_cast<Actor*>(apCombatController->GetFieldBC())->IsPlayerTeammate() &&
         reinterpret_cast<Actor*>(apCombatController->GetFieldBC())->GetActiveWeapon())
         return fnv_0097b5a0::DAT_0108cb10;
-    return GetCost_00979e40(apCombatController, aiActionValue) + fnv_0097b5a0::GetWeaponDPSDeficit(apCombatController, 6);
+    return GetCost_00979e40(apCombatController, aiActionValue) + fnv_0097b5a0::CombatAction_GetAttackCost(apCombatController, 6);
 }
 
 // @fnv 0x0097b840
-// src: XBOX_PDB 0x0097b840
+// src: XBOX_RETAIL_PDB 0x826f77c0 (was XBOX_PDB)
 // pdb: CombatActionAttackGrenadeFlushTarget::CanExecute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, apWorldStateArray, aiActionValue
-bool CombatActionAttackGrenadeFlushTarget::CanExecute_0097b840(CombatController* apCombatController, CombatWorldStateArray* apWorldStateArray, int aiActionValue)
+bool CombatActionAttackGrenadeFlushTarget::CombatActionAttackGrenadeFlushTarget_CanExecute(CombatController* apCombatController, CombatWorldStateArray* apWorldStateArray, int aiActionValue)
 {
     if (!CanExecute(apCombatController, apWorldStateArray, aiActionValue))
         return false;
-    return static_cast<Tile*>(static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState(0xb))->FindCombatLocation_0099ac20();
+    return static_cast<Tile*>(static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState(0xb))->CombatState_FindCombatLocation();
 }
 
 struct B006815c0
@@ -534,7 +534,7 @@ struct B006815c0
     void _ref_006815c0();
 };
 
-struct FUN_0097b940_shell
+struct CombatLocation_View2 // src: XBOX_DEBUG_PDB 0x82d281f0 (old: FUN_0097b940_shell)
 {
     void CombatLocation_GetPoint();
 };
@@ -542,7 +542,7 @@ struct FUN_0097b940_shell
 // @fnv 0x0097b940
 // src: XBOX_PDB 0x0097b940
 // pdb: CombatLocation::GetPoint | CombatActions.obj | debug, upstream name already matches, high
-void FUN_0097b940_shell::CombatLocation_GetPoint()
+void CombatLocation_View2::CombatLocation_GetPoint()
 {
     reinterpret_cast<B006815c0*>(this)->_ref_006815c0();
 }
@@ -556,37 +556,37 @@ unsigned char CombatState::GetByte76()
 
 namespace fnv_0097b980 {
 extern float DAT_0108cb10;
-float __cdecl GetWeaponDPSDeficit(CombatController*, int);
+float __cdecl CombatAction_GetAttackCost(CombatController*, int);
 }  // namespace fnv_0097b980
 
 // @fnv 0x0097b980
-// src: XBOX_PDB 0x0097b980
+// src: XBOX_RETAIL_PDB 0x826f7888 (was XBOX_PDB)
 // pdb: CombatActionAttackGrenadeFlushTarget::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
 // pdb locals: fattackCost
-float CombatActionAttackGrenadeFlushTarget::GetCost_0097b980(CombatController* apCombatController, int aiActionValue)
+float CombatActionAttackGrenadeFlushTarget::CombatActionAttackGrenadeFlushTarget_GetCost(CombatController* apCombatController, int aiActionValue)
 {
-    float attack = fnv_0097b980::GetWeaponDPSDeficit(apCombatController, 3);
+    float attack = fnv_0097b980::CombatAction_GetAttackCost(apCombatController, 3);
     if (attack >= fnv_0097b980::DAT_0108cb10)
         return fnv_0097b980::DAT_0108cb10;
     return GetCost_00979e40(apCombatController, aiActionValue) + attack;
 }
 
 namespace fnv_0097bb90 {
-float __cdecl GetWeaponDPSDeficit(CombatController*, int);
+float __cdecl CombatAction_GetAttackCost(CombatController*, int);
 }  // namespace fnv_0097bb90
 
-// Returns the sum of FUN_00979e40(c, v) and fnv_0097bb90::GetWeaponDPSDeficit(c, 3).
+// Returns the sum of FUN_00979e40(c, v) and fnv_0097bb90::CombatAction_GetAttackCost(c, 3).
 // @fnv 0x0097bb90
 // src: COMMUNITY 0x0097bb90
 // pdb: CombatActionAttackGrenade::GetCost | CombatActions.obj | retail, upstream name already matches, high
 // pdb params: apCombatController, aiActionValue
 float CombatActionAttackGrenadeFromCover::CombatActionAttackGrenade_GetCost(CombatController* apCombatController, int aiActionValue)
 {
-    return GetCost_00979e40(apCombatController, aiActionValue) + fnv_0097bb90::GetWeaponDPSDeficit(apCombatController, 3);
+    return GetCost_00979e40(apCombatController, aiActionValue) + fnv_0097bb90::CombatAction_GetAttackCost(apCombatController, 3);
 }
 
-bool __cdecl IsCombatActionValid(CombatController*, int);
+bool __cdecl CombatActionMove_CheckLocationIdentical(CombatController*, int);
 
 
 // @fnv 0x0097bc80
@@ -595,7 +595,7 @@ bool __cdecl IsCombatActionValid(CombatController*, int);
 // pdb params: apCombatController, aiActionValue
 bool CombatActionMove::CheckIdentical(CombatController* apCombatController, int aiActionValue)
 {
-    return IsCombatActionValid(apCombatController, aiActionValue);
+    return CombatActionMove_CheckLocationIdentical(apCombatController, aiActionValue);
 }
 
 namespace fnv_0097bca0 {
@@ -604,10 +604,10 @@ void __cdecl CombatActionMove_StartMovementProcedure(CombatController*, int);
 
 
 // @fnv 0x0097bca0
-// src: XBOX_PDB 0x0097bca0
+// src: XBOX_RETAIL_PDB 0x826f8828 (was XBOX_PDB)
 // pdb: CombatActionMove::Execute | CombatActions.obj | debug, vtable slot, medium
 // pdb params: apCombatController, aiActionValue
-void CombatActionMove::Execute_0097bca0(CombatController* apCombatController, int aiActionValue)
+void CombatActionMove::CombatActionMove_Execute(CombatController* apCombatController, int aiActionValue)
 {
     fnv_0097bca0::CombatActionMove_StartMovementProcedure(apCombatController, aiActionValue);
 }
@@ -617,11 +617,11 @@ struct Sub
     float CombatPlannerData_GetCombatLocationCost();
 };
 // @fnv 0x0097bcc0
-// src: XBOX_PDB 0x0097bcc0
+// src: XBOX_RETAIL_PDB 0x826f7ae0 (was XBOX_PDB)
 // pdb: CombatActionMove::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
 // pdb locals: fcost
-float CombatActionMove::GetCost_0097bcc0(CombatController* apCombatController, int aiActionValue)
+float CombatActionMove::CombatActionMove_GetCost(CombatController* apCombatController, int aiActionValue)
 {
     float cost = GetCost_00979e40(apCombatController, aiActionValue);
     cost += static_cast<CombatControllerAccess*>(apCombatController)->Get(aiActionValue)->CombatPlannerData_GetCombatLocationCost();
@@ -653,7 +653,7 @@ TESObjectWEAP* CombatState::GetCombatWeapon(int uiIndex)
 // @fnv 0x0097c470
 void CombatActionMoveAndAttackRangedExplosive::FUN_0097c470()
 {
-    FUN_00979c80();
+    CombatAction_Destructor();
 }
 
 bool __cdecl CombatController_FindCombatLocation(CombatController*, CombatWorldStateArray*, int);
@@ -670,22 +670,22 @@ bool CombatActionMoveAndAttackRangedExplosive::CombatActionMove_CanExecute(Comba
 
 namespace fnv_0097c4d0 {
 extern float DAT_0108cb10;
-float __cdecl GetWeaponDPSDeficit(CombatController*, int);
+float __cdecl CombatAction_GetAttackCost(CombatController*, int);
 }  // namespace fnv_0097c4d0
 
-// Returns DAT_0108cb10 if fnv_0097c4d0::GetWeaponDPSDeficit(c, 0) is at least DAT_0108cb10, otherwise returns FUN_00979e40(c, v).
+// Returns DAT_0108cb10 if fnv_0097c4d0::CombatAction_GetAttackCost(c, 0) is at least DAT_0108cb10, otherwise returns FUN_00979e40(c, v).
 // @fnv 0x0097c4d0
-// src: XBOX_PDB 0x0097c4d0
+// src: XBOX_RETAIL_PDB 0x826f7ce8 (was XBOX_PDB)
 // pdb: CombatActionMoveAndAttackRangedExplosive::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-float CombatActionMoveAndAttackRangedExplosive::GetCost_0097c4d0(CombatController* apCombatController, int aiActionValue)
+float CombatActionMoveAndAttackRangedExplosive::CombatActionMoveAndAttackRangedExplosive_GetCost(CombatController* apCombatController, int aiActionValue)
 {
-    if (fnv_0097c4d0::GetWeaponDPSDeficit(apCombatController, 0) >= fnv_0097c4d0::DAT_0108cb10)
+    if (fnv_0097c4d0::CombatAction_GetAttackCost(apCombatController, 0) >= fnv_0097c4d0::DAT_0108cb10)
         return fnv_0097c4d0::DAT_0108cb10;
     return GetCost_00979e40(apCombatController, aiActionValue);
 }
 
-extern const char* DAT_011a5700[];
+extern const char* pCombatVariableName[]; // src: XBOX_RETAIL_PDB 0x8302d800 (old: DAT_011a5700)
 int _sprintf_s(char*, unsigned int, const char*, ...);
 // @fnv 0x0097c520
 // src: XBOX_PDB 0x0097c520
@@ -693,38 +693,38 @@ int _sprintf_s(char*, unsigned int, const char*, ...);
 // pdb params: apDebugText, aiMaxLength, aiActionValue
 void CombatActionMoveAndAttackRangedExplosive::CombatActionActivateCombatItem_GetDebugText(char* apDebugText, unsigned int aiMaxLength, int aiActionValue)
 {
-    _sprintf_s(apDebugText, aiMaxLength, "%s: %s", GetCombatActionName(), DAT_011a5700[aiActionValue & 0xffff]);
+    _sprintf_s(apDebugText, aiMaxLength, "%s: %s", GetCombatActionName(), pCombatVariableName[aiActionValue & 0xffff]);
 }
 
 namespace fnv_0097c6b0 {
 extern float DAT_0108cb10;
-float __cdecl GetWeaponDPSDeficit(CombatController*, int);
+float __cdecl CombatAction_GetAttackCost(CombatController*, int);
 }  // namespace fnv_0097c6b0
 
-// Returns DAT_0108cb10 if fnv_0097c6b0::GetWeaponDPSDeficit(c, 3) reaches it, otherwise returns FUN_00979e40(c, v).
+// Returns DAT_0108cb10 if fnv_0097c6b0::CombatAction_GetAttackCost(c, 3) reaches it, otherwise returns FUN_00979e40(c, v).
 // @fnv 0x0097c6b0
-// src: XBOX_PDB 0x0097c6b0
+// src: XBOX_RETAIL_PDB 0x826f7e00 (was XBOX_PDB)
 // pdb: CombatActionMoveAndAttackGrenade::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-float CombatActionMoveAndAttackGrenade::GetCost_0097c6b0(CombatController* apCombatController, int aiActionValue)
+float CombatActionMoveAndAttackGrenade::CombatActionMoveAndAttackGrenade_GetCost(CombatController* apCombatController, int aiActionValue)
 {
-    if (fnv_0097c6b0::GetWeaponDPSDeficit(apCombatController, 3) >= fnv_0097c6b0::DAT_0108cb10)
+    if (fnv_0097c6b0::CombatAction_GetAttackCost(apCombatController, 3) >= fnv_0097c6b0::DAT_0108cb10)
         return fnv_0097c6b0::DAT_0108cb10;
     return GetCost_00979e40(apCombatController, aiActionValue);
 }
 
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
-extern const char* DAT_0118a8a8[];
+extern const char* pCombatWeaponTypeName[]; // src: XBOX_RETAIL_PDB 0x83002720 (old: DAT_0118a8a8)
 
 
-// Writes "%s: %s" into apDebugText using GetCombatActionName() and DAT_0118a8a8[aiActionValue].
+// Writes "%s: %s" into apDebugText using GetCombatActionName() and pCombatWeaponTypeName[aiActionValue].
 // @fnv 0x0097c990
-// src: XBOX_PDB 0x0097c990
+// src: XBOX_RETAIL_PDB 0x826f7ee8 (was XBOX_PDB)
 // pdb: CombatActionDrawWeapon::GetDebugText | CombatActions.obj | retail, vtable slot, high
 // pdb params: apDebugText, aiMaxLength, aiActionValue
-void CombatActionDrawWeapon::GetDebugText_0097c990(char* apDebugText, unsigned int aiMaxLength, int aiActionValue)
+void CombatActionDrawWeapon::CombatActionDrawWeapon_GetDebugText(char* apDebugText, unsigned int aiMaxLength, int aiActionValue)
 {
-    _sprintf_s(apDebugText, aiMaxLength, "%s: %s", GetCombatActionName(), DAT_0118a8a8[aiActionValue]);
+    _sprintf_s(apDebugText, aiMaxLength, "%s: %s", GetCombatActionName(), pCombatWeaponTypeName[aiActionValue]);
 }
 
 namespace fnv_0097ccf0 {
@@ -732,10 +732,10 @@ namespace fnv_0097ccf0 {
 }  // namespace fnv_0097ccf0
 
 // @fnv 0x0097ccf0
-// src: XBOX_PDB 0x0097ccf0
+// src: XBOX_RETAIL_PDB 0x826f8358 (was XBOX_PDB)
 // pdb: CombatActionIgnoreBlockedTarget::Execute | CombatActions.obj | debug, vtable slot, medium
 // pdb params: apCombatController, aiActionValue
-void CombatActionIgnoreBlockedTarget::Execute_0097ccf0(CombatController* apCombatController, int aiActionValue)
+void CombatActionIgnoreBlockedTarget::CombatActionIgnoreBlockedTarget_Execute(CombatController* apCombatController, int aiActionValue)
 {
     static_cast<CombatState*>(static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState())->SetTargetBlocked(static_cast<unsigned char>(0));
 }
@@ -759,33 +759,33 @@ int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 
 // Writes "<name>: <value>" into apDebugText using _sprintf_s, with the name from GetCombatActionName and aiActionValue.
 // @fnv 0x0097d370
-// src: XBOX_PDB 0x0097d370
+// src: XBOX_RETAIL_PDB 0x826f87e8 (was XBOX_PDB)
 // pdb: CombatActionHide::GetDebugText | CombatActions.obj | retail, string-set bridge, high
 // pdb params: apDebugText, aiMaxLength, aiActionValue
-void CombatActionHide::GetDebugText_0097d370(char* apDebugText, unsigned int aiMaxLength, int aiActionValue)
+void CombatActionHide::CombatActionHide_GetDebugText(char* apDebugText, unsigned int aiMaxLength, int aiActionValue)
 {
     _sprintf_s(apDebugText, aiMaxLength, "%s: %i", GetCombatActionName(), aiActionValue);
 }
 
-struct FUN_009d8b60
+struct CombatProcedureSearch_View // src: XBOX_DEBUG_PDB 0x82db1208 (old: FUN_009d8b60)
 {
-    FUN_009d8b60();
+    CombatProcedureSearch_View();
     char pad[0x40];
 };
-// Allocates a new FUN_009d8b60 and passes it to c->FUN_009801b0; v is unused.
+// Allocates a new CombatProcedureSearch_View and passes it to c->FUN_009801b0; v is unused.
 // @fnv 0x0097caf0
-// src: XBOX_PDB 0x0097caf0
+// src: XBOX_RETAIL_PDB 0x826f81d0 (was XBOX_PDB)
 // pdb: CombatActionSearch::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-void CombatActionSearch::Execute_0097caf0(CombatController* apCombatController, int aiActionValue)
+void CombatActionSearch::CombatActionSearch_Execute(CombatController* apCombatController, int aiActionValue)
 {
-    apCombatController->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new FUN_009d8b60));
+    apCombatController->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new CombatProcedureSearch_View));
 }
 
 namespace fnv_0097ae00 {
 
 
-float __cdecl GetWeaponDPSDeficit(CombatController*, int);
+float __cdecl CombatAction_GetAttackCost(CombatController*, int);
 
 extern float DAT_0108cb10;
 
@@ -793,10 +793,10 @@ extern float DAT_0108cb10;
 }  // namespace fnv_0097ae00
 
 // @fnv 0x0097ae00
-// src: XBOX_PDB 0x0097ae00
+// src: XBOX_RETAIL_PDB 0x826f6e30 (was XBOX_PDB)
 // pdb: CombatActionAttackRanged::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-float CombatActionAttackRanged::GetCost_0097ae00(CombatController* apCombatController, int aiActionValue)
+float CombatActionAttackRanged::GetCost(CombatController* apCombatController, int aiActionValue)
 {
     if (apCombatController->GetFieldBC() &&
         reinterpret_cast<Actor*>(apCombatController->GetFieldBC())->IsPlayerTeammate() &&
@@ -805,7 +805,7 @@ float CombatActionAttackRanged::GetCost_0097ae00(CombatController* apCombatContr
         return fnv_0097ae00::DAT_0108cb10;
     }
     return CombatAction::GetCost_00979e40(apCombatController, aiActionValue) +
-           fnv_0097ae00::GetWeaponDPSDeficit(apCombatController, 1);
+           fnv_0097ae00::CombatAction_GetAttackCost(apCombatController, 1);
 }
 
 namespace fnv_0097af70 {
@@ -818,25 +818,25 @@ struct FUN_009d0890
     FUN_009d0890();
 };
 
-struct FUN_009d2440
+struct CombatProcedureBeInCover_View // src: XBOX_DEBUG_PDB 0x82da9e58 (old: FUN_009d2440)
 {
     char pad[0x6c];
-    FUN_009d2440(unsigned int);
+    CombatProcedureBeInCover_View(unsigned int);
 };
 
 
 }  // namespace fnv_0097af70
 
-// Creates a FUN_009d0890 and a FUN_009d2440 from GetFieldValue of the controller's combat state, passing both to the controller's FUN_00980110 and FUN_009801b0.
+// Creates a FUN_009d0890 and a CombatProcedureBeInCover_View from GetFieldValue of the controller's combat state, passing both to the controller's FUN_00980110 and FUN_009801b0.
 // @fnv 0x0097af70
-// src: XBOX_PDB 0x0097af70
+// src: XBOX_RETAIL_PDB 0x826f7258 (was XBOX_PDB)
 // pdb: CombatActionAttackRangedFromCover::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-void CombatActionAttackRangedFromCover::Execute_0097af70(CombatController* apCombatController, int aiActionValue)
+void CombatActionAttackRangedFromCover::CombatActionAttackRangedFromCover_Execute(CombatController* apCombatController, int aiActionValue)
 {
     apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097af70::FUN_009d0890()));
     apCombatController
-        ->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097af70::FUN_009d2440(fnv_0097af70::GetFieldValue((unsigned int*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState()))));
+        ->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097af70::CombatProcedureBeInCover_View(fnv_0097af70::GetFieldValue((unsigned int*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState()))));
 }
 
 namespace fnv_0097b170 {
@@ -847,16 +847,16 @@ struct FUN_009d0890
     FUN_009d0890();
 };
 
-struct FUN_009d3a00
+struct CombatProcedureEngageTarget_View // src: EXE 0x01091514 (old: FUN_009d3a00)
 {
     char pad[0x64];
-    FUN_009d3a00();
+    CombatProcedureEngageTarget_View();
 };
 
 
 }  // namespace fnv_0097b170
 
-// Allocates a FUN_009d0890 and a FUN_009d3a00 and passes them to FUN_00980110 and FUN_009801b0 on the combat controller.
+// Allocates a FUN_009d0890 and a CombatProcedureEngageTarget_View and passes them to FUN_00980110 and FUN_009801b0 on the combat controller.
 // @fnv 0x0097b170
 // src: COMMUNITY 0x0097b170
 // pdb: CombatActionAttackRanged::Execute | CombatActions.obj | retail, vtable slot, high
@@ -864,56 +864,56 @@ struct FUN_009d3a00
 void CombatActionAttackRangedExplosive::CombatActionAttackRanged_AddProcedureToController(CombatController* apCombatController, int aiActionValue)
 {
     apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b170::FUN_009d0890()));
-    apCombatController->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b170::FUN_009d3a00()));
+    apCombatController->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b170::CombatProcedureEngageTarget_View()));
 }
 
 namespace fnv_0097b410 {
 
-struct FUN_009cc0c0
+struct CombatProcedureAttackMelee_View15 // src: EXE 0x01090c04 (old: FUN_009cc0c0)
 {
     char pad[0x88];
-    FUN_009cc0c0();
+    CombatProcedureAttackMelee_View15();
 };
 
 
 }  // namespace fnv_0097b410
 
-// Allocates a FUN_009cc0c0 object and passes it to the combat controller's FUN_00980110 method.
+// Allocates a CombatProcedureAttackMelee_View15 object and passes it to the combat controller's FUN_00980110 method.
 // @fnv 0x0097b410
 // src: COMMUNITY 0x0097b410
 // pdb: CombatActionAttackMelee::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
 void CombatActionAttackMelee::AddProcedureToController(CombatController* apCombatController, int aiActionValue)
 {
-    apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b410::FUN_009cc0c0));
+    apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b410::CombatProcedureAttackMelee_View15));
 }
 
 namespace fnv_0097b6d0 {
 
-struct FUN_009cadf0
+struct CombatProcedureAttackGrenade_View3 // src: XBOX_DEBUG_PDB 0x82da0c00 (old: FUN_009cadf0)
 {
     char pad[0x3c];
-    FUN_009cadf0();
+    CombatProcedureAttackGrenade_View3();
 };
 
-struct FUN_009d3a00
+struct CombatProcedureEngageTarget_View // src: EXE 0x01091514 (old: FUN_009d3a00)
 {
     char pad[0x64];
-    FUN_009d3a00();
+    CombatProcedureEngageTarget_View();
 };
 
 
 }  // namespace fnv_0097b6d0
 
-// Allocates a FUN_009cadf0 and a FUN_009d3a00 and passes each to the combat controller's FUN_00980110 and FUN_009801b0 methods.
+// Allocates a CombatProcedureAttackGrenade_View3 and a CombatProcedureEngageTarget_View and passes each to the combat controller's FUN_00980110 and FUN_009801b0 methods.
 // @fnv 0x0097b6d0
-// src: XBOX_PDB 0x0097b6d0
+// src: XBOX_RETAIL_PDB 0x826f7648 (was XBOX_PDB)
 // pdb: CombatActionAttackGrenade::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-void CombatActionAttackGrenade::Execute_0097b6d0(CombatController* apCombatController, int aiActionValue)
+void CombatActionAttackGrenade::CombatActionAttackGrenade_Execute(CombatController* apCombatController, int aiActionValue)
 {
-    apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b6d0::FUN_009cadf0()));
-    apCombatController->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b6d0::FUN_009d3a00()));
+    apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b6d0::CombatProcedureAttackGrenade_View3()));
+    apCombatController->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b6d0::CombatProcedureEngageTarget_View()));
 }
 
 namespace fnv_0097b880 {
@@ -921,33 +921,33 @@ struct CombatAvoidanceSphere;
 
 int __fastcall GetField18C(char*);
 
-struct FUN_0097b940_shell
+struct CombatLocation_View2 // src: XBOX_DEBUG_PDB 0x82d281f0 (old: FUN_0097b940_shell)
 {
     int CombatLocation_GetPoint();
 };
 
 
-struct FUN_009caee0
+struct CombatProcedureAttackGrenade_View5 // src: XBOX_DEBUG_PDB 0x82da0d18 (old: FUN_009caee0)
 {
     char pad[0x3c];
-    FUN_009caee0(int, unsigned char);
+    CombatProcedureAttackGrenade_View5(int, unsigned char);
 };
 
 
 }  // namespace fnv_0097b880
 
 // @fnv 0x0097b880
-// src: XBOX_PDB 0x0097b880
+// src: XBOX_RETAIL_PDB 0x826f7820 (was XBOX_PDB)
 // pdb: CombatActionAttackGrenadeFlushTarget::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
 // pdb locals: pcombatState, pcombatLocation
-void CombatActionAttackGrenadeFlushTarget::Execute_0097b880(CombatController* apCombatController, int aiActionValue)
+void CombatActionAttackGrenadeFlushTarget::CombatActionAttackGrenadeFlushTarget_Execute(CombatController* apCombatController, int aiActionValue)
 {
     CombatState* pcombatState = (CombatState*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState();
     fnv_0097b880::CombatAvoidanceSphere* pcombatLocation =
         (fnv_0097b880::CombatAvoidanceSphere*)fnv_0097b880::GetField18C((char*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState());
     apCombatController
-        ->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b880::FUN_009caee0(((fnv_0097b880::FUN_0097b940_shell*)pcombatLocation)->CombatLocation_GetPoint(),
+        ->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097b880::CombatProcedureAttackGrenade_View5(((fnv_0097b880::CombatLocation_View2*)pcombatLocation)->CombatLocation_GetPoint(),
                                              ((CombatState*)pcombatState)->GetByte76())));
 }
 
@@ -955,54 +955,54 @@ namespace fnv_0097bab0 {
 
 unsigned int __fastcall GetFieldValue(unsigned int*);
 
-struct FUN_009cadf0
+struct CombatProcedureAttackGrenade_View3 // src: XBOX_DEBUG_PDB 0x82da0c00 (old: FUN_009cadf0)
 {
     char pad[0x3c];
-    FUN_009cadf0();
+    CombatProcedureAttackGrenade_View3();
 };
 
-struct FUN_009d2440
+struct CombatProcedureBeInCover_View // src: XBOX_DEBUG_PDB 0x82da9e58 (old: FUN_009d2440)
 {
     char pad[0x6c];
-    FUN_009d2440(unsigned int);
+    CombatProcedureBeInCover_View(unsigned int);
 };
 
 
 }  // namespace fnv_0097bab0
 
 // @fnv 0x0097bab0
-// src: XBOX_PDB 0x0097bab0
+// src: XBOX_RETAIL_PDB 0x826f79c8 (was XBOX_PDB)
 // pdb: CombatActionAttackGrenadeFromCover::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-void CombatActionAttackGrenadeFromCover::Execute_0097bab0(CombatController* apCombatController, int aiActionValue)
+void CombatActionAttackGrenadeFromCover::CombatActionAttackGrenadeFromCover_Execute(CombatController* apCombatController, int aiActionValue)
 {
-    apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097bab0::FUN_009cadf0()));
+    apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097bab0::CombatProcedureAttackGrenade_View3()));
     apCombatController
-        ->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097bab0::FUN_009d2440(fnv_0097bab0::GetFieldValue((unsigned int*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState()))));
+        ->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097bab0::CombatProcedureBeInCover_View(fnv_0097bab0::GetFieldValue((unsigned int*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState()))));
 }
 
 namespace fnv_0097c090 {
 
 
-struct FUN_009da720
+struct CombatProcedureSwitchWeapon_View // src: XBOX_DEBUG_PDB 0x82db3050 (old: FUN_009da720)
 {
     char pad[0x18];
-    FUN_009da720(TESObjectWEAP*);
+    CombatProcedureSwitchWeapon_View(TESObjectWEAP*);
 };
 
 
 }  // namespace fnv_0097c090
 
 // @fnv 0x0097c090
-// src: XBOX_PDB 0x0097c090
+// src: XBOX_RETAIL_PDB 0x826f8a58 (was XBOX_PDB)
 // pdb: CombatActionMoveAndSwitchToMelee::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
 // pdb locals: pweapon
-void CombatActionMoveAndSwitchToMelee::Execute_0097c090(CombatController* apCombatController, int aiActionValue)
+void CombatActionMoveAndSwitchToMelee::CombatActionMoveAndSwitchToMelee_Execute(CombatController* apCombatController, int aiActionValue)
 {
-    Execute_0097bca0(apCombatController, aiActionValue);
+    CombatActionMove_Execute(apCombatController, aiActionValue);
     TESObjectWEAP* pweapon = ((CombatState*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState())->GetCombatWeapon(2);
-    apCombatController->AddBackgroundProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097c090::FUN_009da720(pweapon)));
+    apCombatController->AddBackgroundProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097c090::CombatProcedureSwitchWeapon_View(pweapon)));
     static_cast<CombatControllerAccess*>(apCombatController)->SetWeapon((int)pweapon);
 }
 
@@ -1021,10 +1021,10 @@ void __cdecl CombatActionMove_StartMovementProcedure(CombatController*, int);
 
 // Allocates a FUN_009d0890 object, passes it to the combat controller's FUN_00980110, then calls FUN_0097bed0 with the action value.
 // @fnv 0x0097c280
-// src: COMMUNITY 0x0097c280
+// src: XBOX_RETAIL_PDB 0x826f7c78 (was COMMUNITY)
 // pdb: CombatActionMoveAndAttackRanged::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-void CombatActionMoveAndAttackRanged::AddProcedureToController_0097c280(CombatController* apCombatController, int aiActionValue)
+void CombatActionMoveAndAttackRanged::CombatActionMoveAndAttackRanged_Execute(CombatController* apCombatController, int aiActionValue)
 {
     apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097c280::FUN_009d0890));
     fnv_0097c280::CombatActionMove_StartMovementProcedure(apCombatController, aiActionValue);
@@ -1033,21 +1033,21 @@ void CombatActionMoveAndAttackRanged::AddProcedureToController_0097c280(CombatCo
 namespace fnv_0097c310 {
 
 
-float __cdecl GetWeaponDPSDeficit(CombatController*, int);
+float __cdecl CombatAction_GetAttackCost(CombatController*, int);
 
 extern float DAT_0108cb10;
 
 
 }  // namespace fnv_0097c310
 
-// Returns DAT_0108cb10 when GetWeaponDPSDeficit reaches it or the actor is a teammate with CombatStyleMelee 1.0, otherwise FUN_00979e40's result.
+// Returns DAT_0108cb10 when CombatAction_GetAttackCost reaches it or the actor is a teammate with CombatStyleMelee 1.0, otherwise FUN_00979e40's result.
 // @fnv 0x0097c310
-// src: XBOX_PDB 0x0097c310
+// src: XBOX_RETAIL_PDB 0x826f7be0 (was XBOX_PDB)
 // pdb: CombatActionMoveAndAttackRanged::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-float CombatActionMoveAndAttackRanged::GetCost_0097c310(CombatController* apCombatController, int aiActionValue)
+float CombatActionMoveAndAttackRanged::CombatActionMoveAndAttackRanged_GetCost(CombatController* apCombatController, int aiActionValue)
 {
-    if (fnv_0097c310::GetWeaponDPSDeficit(apCombatController, 1) >= fnv_0097c310::DAT_0108cb10)
+    if (fnv_0097c310::CombatAction_GetAttackCost(apCombatController, 1) >= fnv_0097c310::DAT_0108cb10)
     {
         return fnv_0097c310::DAT_0108cb10;
     }
@@ -1062,10 +1062,10 @@ float CombatActionMoveAndAttackRanged::GetCost_0097c310(CombatController* apComb
 
 namespace fnv_0097c620 {
 
-struct FUN_009cadf0
+struct CombatProcedureAttackGrenade_View3 // src: XBOX_DEBUG_PDB 0x82da0c00 (old: FUN_009cadf0)
 {
     char pad[0x3c];
-    FUN_009cadf0();
+    CombatProcedureAttackGrenade_View3();
 };
 
 void __cdecl CombatActionMove_StartMovementProcedure(CombatController*, int);
@@ -1073,35 +1073,35 @@ void __cdecl CombatActionMove_StartMovementProcedure(CombatController*, int);
 
 }  // namespace fnv_0097c620
 
-// Allocates a FUN_009cadf0 object, passes it to FUN_00980110 on the controller, then calls FUN_0097bed0 with the action value.
+// Allocates a CombatProcedureAttackGrenade_View3 object, passes it to FUN_00980110 on the controller, then calls FUN_0097bed0 with the action value.
 // @fnv 0x0097c620
-// src: XBOX_PDB 0x0097c620
+// src: XBOX_RETAIL_PDB 0x826f7d90 (was XBOX_PDB)
 // pdb: CombatActionMoveAndAttackGrenade::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-void CombatActionMoveAndAttackGrenade::Execute_0097c620(CombatController* apCombatController, int aiActionValue)
+void CombatActionMoveAndAttackGrenade::CombatActionMoveAndAttackGrenade_Execute(CombatController* apCombatController, int aiActionValue)
 {
-    apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097c620::FUN_009cadf0));
+    apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097c620::CombatProcedureAttackGrenade_View3));
     fnv_0097c620::CombatActionMove_StartMovementProcedure(apCombatController, aiActionValue);
 }
 
 namespace fnv_0097c790 {
 
 
-struct FUN_009da720
+struct CombatProcedureSwitchWeapon_View // src: XBOX_DEBUG_PDB 0x82db3050 (old: FUN_009da720)
 {
     char pad[0x18];
-    FUN_009da720(TESObjectWEAP*);
+    CombatProcedureSwitchWeapon_View(TESObjectWEAP*);
 };
 
 
 }  // namespace fnv_0097c790
 
 // @fnv 0x0097c790
-// src: COMMUNITY 0x0097c790
+// src: XBOX_RETAIL_PDB 0x826f7fb0 (was COMMUNITY)
 // pdb: CombatActionDrawWeapon::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
 // pdb locals: pweapon, ecombatWeaponType
-void CombatActionDrawWeapon::AddProcedureToController_0097c790(CombatController* apCombatController, int aiActionValue)
+void CombatActionDrawWeapon::CombatActionDrawWeapon_Execute(CombatController* apCombatController, int aiActionValue)
 {
     TESObjectWEAP* pweapon = 0;
     int ecombatWeaponType = aiActionValue;
@@ -1109,7 +1109,7 @@ void CombatActionDrawWeapon::AddProcedureToController_0097c790(CombatController*
     {
         pweapon = ((CombatState*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState())->GetCombatWeapon(ecombatWeaponType);
     }
-    apCombatController->AddBackgroundProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097c790::FUN_009da720(pweapon)));
+    apCombatController->AddBackgroundProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097c790::CombatProcedureSwitchWeapon_View(pweapon)));
     static_cast<CombatControllerAccess*>(apCombatController)->SetWeapon((int)pweapon);
 }
 
@@ -1123,11 +1123,11 @@ bool __fastcall TESObjectWEAP_IsMeleeWeapon(TESObjectWEAP*);
 }  // namespace fnv_0097c8e0
 
 // @fnv 0x0097c8e0
-// src: XBOX_PDB 0x0097c8e0
+// src: XBOX_RETAIL_PDB 0x826f8038 (was XBOX_PDB)
 // pdb: CombatActionSwitchWeapon::GetCost | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
 // pdb locals: pweapon, ecombatWeaponType
-float CombatActionSwitchWeapon::GetCost_0097c8e0(CombatController* apCombatController, int aiActionValue)
+float CombatActionSwitchWeapon::CombatActionSwitchWeapon_GetCost(CombatController* apCombatController, int aiActionValue)
 {
     if (apCombatController->GetFieldBC() &&
         reinterpret_cast<Actor*>(apCombatController->GetFieldBC())->IsPlayerTeammate() &&
@@ -1153,24 +1153,24 @@ extern Setting originalRuntimeFloatSetting432;
 
 unsigned int __fastcall GetFieldValue(unsigned int*);
 
-struct FUN_009d6030
+struct CombatProcedureHideFromTarget_View // src: XBOX_DEBUG_PDB 0x82dadf60 (old: FUN_009d6030)
 {
     char pad[0x40];
-    FUN_009d6030(unsigned int, float, bool, bool);
+    CombatProcedureHideFromTarget_View(unsigned int, float, bool, bool);
 };
 
 
 }  // namespace fnv_0097cdb0
 
 // @fnv 0x0097cdb0
-// src: XBOX_PDB 0x0097cdb0
+// src: XBOX_RETAIL_PDB 0x826f83c8 (was XBOX_PDB)
 // pdb: CombatActionFlee::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-void CombatActionFlee::Execute_0097cdb0(CombatController* apCombatController, int aiActionValue)
+void CombatActionFlee::CombatActionFlee_Execute(CombatController* apCombatController, int aiActionValue)
 {
     ((BSFaceGenNiNode*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState())->SetApplyRotToParent(2);
     apCombatController
-        ->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097cdb0::FUN_009d6030(fnv_0097cdb0::GetFieldValue((unsigned int*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState()),
+        ->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097cdb0::CombatProcedureHideFromTarget_View(fnv_0097cdb0::GetFieldValue((unsigned int*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState()),
                                              *fnv_0097cdb0::originalRuntimeFloatSetting432.Float(), true, true)));
 }
 
@@ -1185,28 +1185,28 @@ struct CombatReferenceEntry
 };
 
 
-struct FUN_009ca5f0
+struct CombatProcedureActivateObject_View // src: XBOX_RETAIL_PDB 0x82739718 (old: FUN_009ca5f0)
 {
     char pad[0x1c];
-    FUN_009ca5f0(TESObjectREFR*, TESBoundObject*);
+    CombatProcedureActivateObject_View(TESObjectREFR*, TESBoundObject*);
 };
 
 
 }  // namespace fnv_0097cf10
 
 // @fnv 0x0097cf10
-// src: XBOX_PDB 0x0097cf10
+// src: XBOX_RETAIL_PDB 0x826f84a8 (was XBOX_PDB)
 // pdb: CombatActionActivateCombatItem::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
 // pdb locals: pcombatItem
-void CombatActionActivateCombatItem::Execute_0097cf10(CombatController* apCombatController, int aiActionValue)
+void CombatActionActivateCombatItem::CombatActionActivateCombatItem_Execute(CombatController* apCombatController, int aiActionValue)
 {
     fnv_0097cf10::CombatReferenceEntry* pcombatItem =
         (fnv_0097cf10::CombatReferenceEntry*)((CombatState*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState())->GetActionAtIndex(static_cast<unsigned int>(aiActionValue - 17));
     if (pcombatItem)
     {
         apCombatController
-            ->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097cf10::FUN_009ca5f0(pcombatItem->pRef, pcombatItem->m_pBaseObject)));
+            ->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097cf10::CombatProcedureActivateObject_View(pcombatItem->pRef, pcombatItem->m_pBaseObject)));
     }
 }
 
@@ -1214,28 +1214,28 @@ class TESBoundObject;
 namespace fnv_0097d060 {
 
 
-struct FUN_009daa10
+struct CombatProcedureUseCombatItem_View // src: XBOX_DEBUG_PDB 0x82db34a0 (old: FUN_009daa10)
 {
     char pad[0x18];
-    FUN_009daa10(TESBoundObject*);
+    CombatProcedureUseCombatItem_View(TESBoundObject*);
 };
 
 
 }  // namespace fnv_0097d060
 
-// Looks up a TESBoundObject for the given action value minus 17 and, if found, passes a new FUN_009daa10 wrapping it to the combat controller.
+// Looks up a TESBoundObject for the given action value minus 17 and, if found, passes a new CombatProcedureUseCombatItem_View wrapping it to the combat controller.
 // @fnv 0x0097d060
-// src: XBOX_PDB 0x0097d060
+// src: XBOX_RETAIL_PDB 0x826f8588 (was XBOX_PDB)
 // pdb: CombatActionUseCombatItem::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
 // pdb locals: pitem
-void CombatActionUseCombatItem::Execute_0097d060(CombatController* apCombatController, int aiActionValue)
+void CombatActionUseCombatItem::CombatActionUseCombatItem_Execute(CombatController* apCombatController, int aiActionValue)
 {
     ::TESBoundObject* pitem =
         (::TESBoundObject*)((CombatState*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState())->GetAt(aiActionValue - 17);
     if (pitem)
     {
-        apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097d060::FUN_009daa10(pitem)));
+        apCombatController->SetActionProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097d060::CombatProcedureUseCombatItem_View(pitem)));
     }
 }
 
@@ -1243,24 +1243,24 @@ namespace fnv_0097d2d0 {
 
 unsigned int __fastcall GetFieldValue(unsigned int*);
 
-struct FUN_009d6030
+struct CombatProcedureHideFromTarget_View // src: XBOX_DEBUG_PDB 0x82dadf60 (old: FUN_009d6030)
 {
     char pad[0x40];
-    FUN_009d6030(unsigned int, float, int, int);
+    CombatProcedureHideFromTarget_View(unsigned int, float, int, int);
 };
 
 
 }  // namespace fnv_0097d2d0
 
-// Allocates a FUN_009d6030 from the combat controller's combat state and aiActionValue, then passes it to FUN_009801b0.
+// Allocates a CombatProcedureHideFromTarget_View from the combat controller's combat state and aiActionValue, then passes it to FUN_009801b0.
 // @fnv 0x0097d2d0
-// src: XBOX_PDB 0x0097d2d0
+// src: XBOX_RETAIL_PDB 0x826f8760 (was XBOX_PDB)
 // pdb: CombatActionHide::Execute | CombatActions.obj | retail, vtable slot, high
 // pdb params: apCombatController, aiActionValue
-void CombatActionHide::Execute_0097d2d0(CombatController* apCombatController, int aiActionValue)
+void CombatActionHide::CombatActionHide_Execute(CombatController* apCombatController, int aiActionValue)
 {
     apCombatController
-        ->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097d2d0::FUN_009d6030(
+        ->SetMovementProcedure(reinterpret_cast<CombatProcedure*>(new fnv_0097d2d0::CombatProcedureHideFromTarget_View(
             fnv_0097d2d0::GetFieldValue((unsigned int*)static_cast<CombatControllerAccess*>(apCombatController)->GetCombatState()), (float)aiActionValue, 0, 0)));
 }
 
@@ -1276,16 +1276,16 @@ struct CombatAvoidanceSphere : AvoidSphere
     bool CombatLocation_GetFlag(int);
 };
 
-struct FUN_009d5ad0
+struct CombatProcedureEvade_View // src: EXE 0x01091984 (old: FUN_009d5ad0)
 {
     unsigned char data[0x18];
-    FUN_009d5ad0(int);
+    CombatProcedureEvade_View(int);
 };
 
-struct FUN_009d69f0
+struct CombatProcedureMove_View2 // src: XBOX_RETAIL_PDB 0x827426c8 (old: FUN_009d69f0)
 {
     unsigned char data[0x7c];
-    FUN_009d69f0(CombatAvoidanceSphere*, float, int);
+    CombatProcedureMove_View2(CombatAvoidanceSphere*, float, int);
 };
 
 int __fastcall GetField18C(char*);
@@ -1305,12 +1305,12 @@ void CombatActionMove_StartMovementProcedure(CombatController* apCombatControlle
 
     if (pcombatLocation->CombatLocation_GetFlag(1))
     {
-        pmovementProcedure = reinterpret_cast<CombatProcedure*>(new FUN_009d5ad0(aiLocation));
+        pmovementProcedure = reinterpret_cast<CombatProcedure*>(new CombatProcedureEvade_View(aiLocation));
     }
     else
     {
         pmovementProcedure = reinterpret_cast<CombatProcedure*>(
-            new FUN_009d69f0(pcombatLocation, pcombatLocation->GetRadius(), aiLocation));
+            new CombatProcedureMove_View2(pcombatLocation, pcombatLocation->GetRadius(), aiLocation));
     }
 
     apCombatController->SetMovementProcedure(pmovementProcedure);
@@ -1321,7 +1321,7 @@ void CombatActionMove_StartMovementProcedure(CombatController* apCombatControlle
 //
 // The original reads a 32-bit field at this+0x1C, masks it with the
 // stack argument and returns the (non-zero) result of that test.
-struct FUN_0097be60_cls
+struct CombatLocation_View3 // src: XBOX_DEBUG_PDB 0x82d28910 (confidence: medium) (old: FUN_0097be60_cls)
 {
     int unk00;
     int unk04;
@@ -1336,7 +1336,7 @@ struct FUN_0097be60_cls
 
 // @fnv 0x0097be60
 // src: COMMUNITY 0x0097be60
-unsigned char FUN_0097be60_cls::CombatLocation_GetFlag(unsigned int aValue)
+unsigned char CombatLocation_View3::CombatLocation_GetFlag(unsigned int aValue)
 {
     return (m_1c & aValue) != 0;
 }
@@ -1372,7 +1372,8 @@ struct CombatLocationAccess
 
 // Checks the current form header and interface tile against the given section and action type, returning false on any mismatch.
 // @fnv 0x0097bd20
-bool __cdecl IsCombatActionValid(CombatController* controller, int iSection)
+// src: XBOX_RETAIL_PDB 0x826f8890
+bool __cdecl CombatActionMove_CheckLocationIdentical(CombatController* controller, int iSection)
 
 {
 

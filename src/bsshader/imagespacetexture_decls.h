@@ -7,7 +7,7 @@ class NiTexture;
 class BSRenderedTexture;
 class ImageSpaceTexture;
 #include "../../include/BSTextureManager.h"
-extern BSTextureManager* DAT_011f91a8;
+extern BSTextureManager* BSShaderManager_pTextureManager; // src: XBOX_RETAIL_PDB 0x83091f68 (old: DAT_011f91a8)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 #endif

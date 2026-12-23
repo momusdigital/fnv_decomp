@@ -131,34 +131,36 @@ struct PassBase
     PassBase(void* pkRenderer, unsigned int eType);
 };
 
-struct FUN_00be08f0 : PassBase
+struct NiD3DPixelShader_View : PassBase // src: EXE 0x010ef7d4 (old: FUN_00be08f0)
 {
     unsigned int unk2c;
-    FUN_00be08f0(void* owner);
+    NiD3DPixelShader_View(void* owner);
     virtual void OnRelease();
 };
 
 // Constructs a PassBase-derived object in mode 2 and initialises its extra field to zero.
 // @fnv 0x00be08f0
-FUN_00be08f0::FUN_00be08f0(void* owner) : PassBase(owner, 2), unk2c(0)
+// src: XBOX_DEBUG_PDB 0x82f92b60
+NiD3DPixelShader_View::NiD3DPixelShader_View(void* owner) : PassBase(owner, 2), unk2c(0)
 {}
 
-void __cdecl FUN_00aa1460(void* object, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* object, unsigned int size);
 
 struct ShaderDerivedDestructor
 {
-    void __thiscall FUN_00be0f10();
-    void* __thiscall FUN_00be2290(unsigned int flags);
+    void __thiscall BSShader_Destructor();
+    void* __thiscall BSShader_ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00be0f10, then if bit 0 of flags is set calls FUN_00aa1460 on this with size 0x6c, and returns this.
+// Calls BSShader_Destructor, then if bit 0 of flags is set calls NiMemObject_OperatorDelete on this with size 0x6c, and returns this.
 // @fnv 0x00be2290
-void* __thiscall ShaderDerivedDestructor::FUN_00be2290(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x828e7e30
+void* __thiscall ShaderDerivedDestructor::BSShader_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00be0f10();
+    BSShader_Destructor();
 
     if (flags & 1)
-        FUN_00aa1460(this, 0x6c);
+        NiMemObject_OperatorDelete(this, 0x6c);
 
     return this;
 }
@@ -191,7 +193,7 @@ struct RenderStateBlock
 {
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
-RenderStateBlock* FUN_00e7f5d0();
+RenderStateBlock* NiD3DRenderStateGroup_GetFreeRenderStateGroup();
 struct ShaderStage
 {
     unsigned int unk00;
@@ -263,7 +265,7 @@ __forceinline void NiD3DPass::DecRefCount()
 __forceinline RenderStateBlock* GetPassState(NiD3DPass* pass)
 {
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     return reinterpret_cast<RenderStateBlock*>(pass->m_pkRenderStateGroup);
 }
 struct ShaderPassPointer
@@ -492,7 +494,7 @@ struct RenderState
 {
     void SetNodeValue(unsigned int state, unsigned int value, unsigned int flags);
 };
-RenderState* __cdecl FUN_00e7f5d0();
+RenderState* __cdecl NiD3DRenderStateGroup_GetFreeRenderStateGroup();
 struct StageReturn
 {
     unsigned int unk00;
@@ -559,22 +561,22 @@ void __cdecl ShadowLightShader_PresetConstAlphaPasses_1x()
     reinterpret_cast<NiPointer<RenderObject>&>(pass->m_spVertexShader) = DAT_011fdd88;
     reinterpret_cast<NiPointer<RenderObject>&>(pass->m_spPixelShader) = DAT_011fdb04;
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(27, 0, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(15, 0, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(7, 1, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(23, 4, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(14, 1, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(168, 3, 1);
     DAT_011fcc98 = 0;
     DAT_011fc0b8 = 4;
@@ -588,22 +590,22 @@ void __cdecl ShadowLightShader_PresetConstAlphaPasses_1x()
     reinterpret_cast<NiPointer<RenderObject>&>(pass->m_spVertexShader) = DAT_011fdd88;
     reinterpret_cast<NiPointer<RenderObject>&>(pass->m_spPixelShader) = DAT_011fdb04;
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(27, 0, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(15, 1, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(7, 1, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(23, 4, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(14, 1, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(168, 3, 1);
     DAT_011fcc9c = 0;
     DAT_011fc0bc = 4;
@@ -617,22 +619,22 @@ void __cdecl ShadowLightShader_PresetConstAlphaPasses_1x()
     reinterpret_cast<NiPointer<RenderObject>&>(pass->m_spVertexShader) = DAT_011fde04;
     reinterpret_cast<NiPointer<RenderObject>&>(pass->m_spPixelShader) = DAT_011fdb04;
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(27, 0, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(15, 0, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(7, 1, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(23, 4, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(14, 1, 1);
     if (!pass->m_pkRenderStateGroup)
-        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        pass->m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(NiD3DRenderStateGroup_GetFreeRenderStateGroup());
     reinterpret_cast<RenderState*>(pass->m_pkRenderStateGroup)->SetNodeValue(168, 3, 1);
     DAT_011fcca0 = 2048;
     DAT_011fc0c0 = 4;

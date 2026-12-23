@@ -9,7 +9,7 @@
 // pdb locals: ci
 hkTransform& FromHK(hkTransform& out, const NiTransform& in)
 {
-    VisitAndFetchThree(*reinterpret_cast<hkRotation*>(&reinterpret_cast<BSSimpleList<BGSPerkEntry*>*>(&out)->GetItem()),
+    NI2HK_4(*reinterpret_cast<hkRotation*>(&reinterpret_cast<BSSimpleList<BGSPerkEntry*>*>(&out)->GetItem()),
                        in.m_Rotate);
     // The conversion fills SIMD storage without calling a default constructor.
     __m128 position;

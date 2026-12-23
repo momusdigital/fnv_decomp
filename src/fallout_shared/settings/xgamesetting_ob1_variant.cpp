@@ -14,9 +14,9 @@ template <class T> inline NiPointer<T>::operator T*() const { return m_pObject; 
 #include "../../../include/StrArr.h"
 #include "../../../include/Transform.h"
 
-extern const NiRTTI g_011f3fd4;
+extern const NiRTTI NiFlipController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105434 (old: g_011f3fd4)
 extern const NiRTTI NiTexturingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f49a4 (old: DAT_011f49a4/g_011f49a4/g_kTexturingPropertyRTTI)
-extern const NiRTTI g_011f4428;
+extern const NiRTTI NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: g_011f4428)
 struct FUN_00a4f300_shell
 {
     int unk[16];
@@ -50,7 +50,7 @@ __forceinline bool IsKindOfN(const NiRTTI* r)
 {
     while (r)
     {
-        if (r == &g_011f4428)
+        if (r == &NiNode_ms_RTTI)
             return true;
         r = r->m_pkBaseRTTI;
     }
@@ -87,13 +87,13 @@ void __cdecl BSUtilities_FindAnimatedTextures(NiAVObject* apObject, StrArr* arTe
     unsigned int j;
     if (apObject)
     {
-        c7 = (FUN_00a4f300_shell*)apObject->GetController(&g_011f3fd4);
+        c7 = (FUN_00a4f300_shell*)apObject->GetController(&NiFlipController_ms_RTTI);
         if (!c7 && (apObject->IsTriBasedGeometry() || apObject->IsParticlesGeom()))
         {
             geom2 = apObject;
             propA = CastA((NiAVObject*)geom2->GetProperty(5));
             if (propA)
-                c7 = (FUN_00a4f300_shell*)((NiAVObject*)propA)->GetController(&g_011f3fd4);
+                c7 = (FUN_00a4f300_shell*)((NiAVObject*)propA)->GetController(&NiFlipController_ms_RTTI);
         }
         if (c7)
         {
@@ -126,7 +126,7 @@ struct Mat4
 {
     float m[4][4];
 };
-extern NiPoint3 DAT_011f474c;
+extern NiPoint3 NiRenderer_PosAdjust; // src: XBOX_RETAIL_PDB 0x83105cdc (old: DAT_011f474c)
 extern "C" Mat4* __stdcall D3DXMatrixInverse_00ee6dda(Mat4* pOut, float* pDet, const Mat4* pM);
 inline void Dead21()
 {
@@ -202,7 +202,7 @@ void __cdecl BSUtilities_GetInverseWorldMatrix(NiAVObject* aWorld, int apSkin, M
         kM.m[2][2] = 1.0f;
         kM.m[1][1] = 1.0f;
         kM.m[0][0] = 1.0f;
-        const NiPoint3& rPos = DAT_011f474c;
+        const NiPoint3& rPos = NiRenderer_PosAdjust;
         kM.m[3][0] = rPos.x;
         kM.m[3][1] = rPos.y;
         kM.m[3][2] = rPos.z;
@@ -326,7 +326,7 @@ void* __cdecl BSUtilities_GetTextureName(NiObject* apTexture)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern char* DAT_0109b220;
-char* __cdecl FUN_00a5b690(const char* s);
+char* __cdecl NiGlobalStringTable_AddString(const char* s);
 int __cdecl FUN_00ec65a6(char* dst, unsigned size, const char* src);
 int __cdecl FUN_00ec6bd2(char* dst, unsigned size, const char* src);
 static __forceinline void DeadQ3()
@@ -349,7 +349,7 @@ struct FixStrQ
         if (s == 0)
             m_kHandle = DAT_0109b220;
         else
-            m_kHandle = FUN_00a5b690(s);
+            m_kHandle = NiGlobalStringTable_AddString(s);
     }
     ~FixStrQ()
     {
@@ -437,7 +437,7 @@ class NiPoint3R
     float Dot(const NiPoint3R&) const;
     float Length() const;
 // src: XBOX_PDB 0x004a0c10
-    void Unitize_004a0c10()
+    void NiPoint3_Unitize_2()
     {
         float len = Length();
         if (len > 1e-06)
@@ -459,7 +459,7 @@ inline NiPoint3R __cdecl operator*(float f, const NiPoint3R& p)
 {
     return NiPoint3R(f * p.x, f * p.y, f * p.z);
 }
-extern "C" NiPoint3R __cdecl FUN_004a3760(float f, const NiPoint3R& p);
+extern "C" NiPoint3R __cdecl OperatorMultiply(float f, const NiPoint3R& p);
 class NiMatrix3R
 {
   public:
@@ -500,14 +500,14 @@ void __cdecl BSUtilities_ReflectCameraAboutArbitraryPlane(NiCamera* apCamera, Pl
     NiPoint3R thirdB = reinterpret_cast<const NiMatrix3R&>(apCamera->m_kWorld.m_Rotate).Column(1);
     NiPoint3R reflected6 = position + (-apPlane->normal) * (float)(2.0 * apPlane->Distance(position));
     NiPoint3R direction6 = -first7;
-    direction6.Unitize_004a0c10();
+    direction6.NiPoint3_Unitize_2();
     NiPoint3R axisA = (float)(2.0 * apPlane->normal.Dot(direction6)) * apPlane->normal - direction6;
     direction6 = -second3;
-    direction6.Unitize_004a0c10();
-    NiPoint3R axis2 = FUN_004a3760((float)(2.0 * apPlane->normal.Dot(direction6)), apPlane->normal) - direction6;
+    direction6.NiPoint3_Unitize_2();
+    NiPoint3R axis2 = OperatorMultiply((float)(2.0 * apPlane->normal.Dot(direction6)), apPlane->normal) - direction6;
     direction6 = thirdB;
-    direction6.Unitize_004a0c10();
-    NiPoint3R axis7 = FUN_004a3760((float)(2.0 * apPlane->normal.Dot(direction6)), apPlane->normal) - direction6;
+    direction6.NiPoint3_Unitize_2();
+    NiPoint3R axis7 = OperatorMultiply((float)(2.0 * apPlane->normal.Dot(direction6)), apPlane->normal) - direction6;
     NiMatrix3R matrix;
     matrix.NiMatrix3_NiMatrix3(axisA, axis7, axis2);
     apReflectedCamera->m_kLocal.m_Translate = reinterpret_cast<const NiPoint3&>(reflected6);

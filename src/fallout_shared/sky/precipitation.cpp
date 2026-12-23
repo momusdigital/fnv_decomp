@@ -30,9 +30,9 @@ void Precipitation::Load(const char* apFilename)
             fBirthRate = 0.0f;
             for (unsigned int index = 0; index < model->NiNode_GetChildCount(); ++index)
             {
-                NiAVObject* m_pShaderGeometry = model->FUN_0043b4a0(index)->IsSceneNode();
+                NiAVObject* m_pShaderGeometry = model->NiNode_GetAt(index)->IsSceneNode();
                 SkyShaderProperty* pShaderProperty =
-                    m_pShaderGeometry ? NiObject_DynamicCast(&DAT_012024e0, m_pShaderGeometry->NiNode_GetAtChecked(false)) : 0;
+                    m_pShaderGeometry ? NiObject_DynamicCast(&NiParticleSystem_ms_RTTI, m_pShaderGeometry->NiNode_GetAtChecked(false)) : 0;
                 if (!pShaderProperty)
                     continue;
                 NiAVObject* precipParticle = CreateShaderGeometry(pShaderProperty, pParent->NiAVObject_GetWorldRotate(bIsSnow));
@@ -95,10 +95,10 @@ struct PrecipQueuedObject
 
 struct PrecipManager
 {
-    void ModelLoader_QueueModel_00444040(void* apModelFileName);
+    void ModelLoader_QueueModel_3(void* apModelFileName);
 };
 
-extern PrecipManager* DAT_011c3b3c;
+extern PrecipManager* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
 
 // @fnv 0x00636bd0
 // pdb: Precipitation::Load | Precipitation.obj | debug, object-file run extension, low
@@ -110,7 +110,7 @@ void Precipitation::QueuePrecipitationObject(PrecipQueuedObject* object)
 
     if (object != 0 && object->FUN_0048cee0() != 0)
     {
-        DAT_011c3b3c->ModelLoader_QueueModel_00444040(object->vfn_0014(0, 0, 0, 0, 0, 0));
+        pModelLoader->ModelLoader_QueueModel_3(object->vfn_0014(0, 0, 0, 0, 0, 0));
         pQueuedModel = object;
     }
     else

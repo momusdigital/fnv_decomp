@@ -90,13 +90,14 @@ void BGSMusicType::InitItem()
 
 struct MusicTypeDeletion : public BGSMusicType
 {
-    void* FUN_005912a0(unsigned int flags);
+    void* BGSMusicType_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls the BGSMusicType destructor and frees the object with operator delete when the low bit of flags is set.
 // @fnv 0x005912a0
+// src: XBOX_RETAIL_PDB 0x823aae08
 // pdb: BGSMusicType::`scalar deleting destructor' | BGSMusicType.obj | retail, vtable slot, high
-void* MusicTypeDeletion::FUN_005912a0(unsigned int flags)
+void* MusicTypeDeletion::BGSMusicType_ScalarDeletingDestructor(unsigned int flags)
 {
     this->BGSMusicType::~BGSMusicType();
     if (flags & 1)
@@ -114,7 +115,7 @@ BGSMusicType::~BGSMusicType()
     BGSMusicType_ClearData();
 }
 
-struct MusicTypeFileList_005913b0 : BGSMusicType
+struct BGSMusicType_View2 : BGSMusicType // src: XBOX_RETAIL_PDB 0x823aa998 (old: MusicTypeFileList_005913b0)
 {
     void BGSMusicType_ClearData();
 };
@@ -123,7 +124,7 @@ struct MusicTypeFileList_005913b0 : BGSMusicType
 // src: COMMUNITY 0x005913b0
 // pdb: BGSMusicType::ClearData | BGSMusicType.obj | retail, upstream name already matches, high
 // pdb locals: ptoDelete
-void MusicTypeFileList_005913b0::BGSMusicType_ClearData()
+void BGSMusicType_View2::BGSMusicType_ClearData()
 {
     void* pEntry = 0;
     while (!pMusicFileList.IsEmpty())
@@ -138,7 +139,7 @@ void MusicTypeFileList_005913b0::BGSMusicType_ClearData()
 
 struct MusicSoundWriter : TESSoundFile
 {
-    void FUN_0048cea0();
+    void TESFullName_Save_2();
 };
 
 struct MusicSaveComponents
@@ -147,7 +148,7 @@ struct MusicSaveComponents
     MusicSoundWriter soundFile;
 };
 
-void TESForm_AddChunk_00485910(int chunk, float value);
+void TESForm_AddChunk_4(int chunk, float value);
 
 struct MusicTypeWriter : BGSMusicType
 {
@@ -163,8 +164,8 @@ struct MusicTypeWriter : BGSMusicType
 void MusicTypeWriter::BGSMusicType_Save()
 {
     BeginFormRecord();
-    reinterpret_cast<MusicSaveComponents*>(this)->soundFile.FUN_0048cea0();
-    TESForm_AddChunk_00485910(0x4d414e41, fAttenuation);
+    reinterpret_cast<MusicSaveComponents*>(this)->soundFile.TESFullName_Save_2();
+    TESForm_AddChunk_4(0x4d414e41, fAttenuation);
     FinishFormRecord();
 }
 

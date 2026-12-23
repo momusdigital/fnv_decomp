@@ -3,7 +3,7 @@
 
 // src/havok/common/internal/convexhull/hkgeometryutility_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_View3 // src: XBOX_RETAIL_PDB 0x82a68828 (old: FUN_00d5a5e0_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -16,7 +16,7 @@ struct FUN_00d5a5e0_ctxA
     void SetB(int inputs, int geometry);
     void FinishA();
 };
-struct FUN_00d5a5e0_ctxB
+struct hkgpConvexHull_BuildConfig // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a5e0_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -28,7 +28,7 @@ struct FUN_00d5a5e0_ctxB
     void InitB();
 };
 void __cdecl InitAndSetB(void* a1, int a2);
-struct FUN_00d5a630_ctxA
+struct hkgpConvexHull_View // src: XBOX_RETAIL_PDB 0x82a68620 (old: FUN_00d5a630_ctxA)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -43,7 +43,7 @@ struct FUN_00d5a630_ctxA
     void SetC(int a3);
     void FinishA();
 };
-struct FUN_00d5a630_ctxB
+struct hkgpConvexHull_BuildConfig_View // src: XBOX_RETAIL_PDB 0x82a66e20 (old: FUN_00d5a630_ctxB)
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -160,7 +160,7 @@ struct S_00d5ac50_P
     }
 };
 extern __m128 DAT_010c44d0;
-S_00d5ac50_R Object_ProcessEntries_00d5a6e0(S_00d5ac50_M& m, int iters);
+S_00d5ac50_R makeEigenvectors(S_00d5ac50_M& m, int iters);
 static __forceinline __m128& S_q(S_00d5ac50_V& v)
 {
     return reinterpret_cast<__m128&>(v);
@@ -173,7 +173,7 @@ static __forceinline float S_dot3(__m128 x)
 {
     return _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(x, x, 0xaa), _mm_add_ss(_mm_shuffle_ps(x, x, 0x55), x)));
 }
-S_00d5ac50_R HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(S_00d5ac50_M& m, S_00d5ac50_V* p0, S_00d5ac50_V* p1, S_00d5ac50_V* p2);
+S_00d5ac50_R hkGeometryUtility_getAxesFromCovariance(S_00d5ac50_M& m, S_00d5ac50_V* p0, S_00d5ac50_V* p1, S_00d5ac50_V* p2);
 
 struct S00d5bb80_hkSimdReal
 {

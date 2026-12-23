@@ -80,7 +80,7 @@ struct Param
     bhkLimitedHingeVector_bstreenode_o2_nood_variant vecs[4];
 };
 
-extern const __m128 g_01268370[4];
+extern const __m128 hkTransformIdentity[4]; // src: XBOX_RETAIL_PDB 0x830feb30 (old: g_01268370)
 
 struct MyObj
 {
@@ -100,7 +100,7 @@ void __thiscall MyObj::bhkTransformShape_CopyCinfo(void* arInfo)
     this->bhkShape_CopyCinfo(arInfo);
     Param* p = (Param*)arInfo;
     p->m4 = (this && this->m8) ? this->m8->m14 : 0;
-    const __m128* src = (this && this->m8) ? (const __m128*)((char*)this->m8 + 0x30) : g_01268370;
+    const __m128* src = (this && this->m8) ? (const __m128*)((char*)this->m8 + 0x30) : hkTransformIdentity;
     __m128 tmp[4];
     tmp[0] = src[0];
     tmp[1] = src[1];
@@ -127,17 +127,17 @@ struct AllocObj
 };
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00cf5990
+struct hkpTransformShape_View // src: XBOX_RETAIL_PDB 0x82a106f0 (old: FUN_00cf5990)
 {
     unsigned int unk00;
     unsigned short w4;
-    FUN_00cf5990(unsigned int, void*);
-    void FUN_00c905b0();
+    hkpTransformShape_View(unsigned int, void*);
+    void hkReferencedObject_removeReference();
     static void* operator new(unsigned int)
     {
         hkMemoryRouter* h = hkMemoryRouter_getInstance();
         AllocObj* al = reinterpret_cast<AllocObj*>(h->m_heap);
-        FUN_00cf5990* p = (FUN_00cf5990*)al->vt->Alloc(al, 0x70);
+        hkpTransformShape_View* p = (hkpTransformShape_View*)al->vt->Alloc(al, 0x70);
         p->w4 = 0x70;
         return p;
     }
@@ -210,9 +210,9 @@ void TargetHolder::bhkTransformShape_Init(Src* arInfo)
     Guard g0;
     // Keep the original alignment and /GS buffer treatment of the temporary.
     __declspec(align(16)) char storage[sizeof(Transform)];
-    FUN_00cf5990* n = new FUN_00cf5990(arInfo->m4, InitializeTransform(reinterpret_cast<Transform*>(storage), arInfo));
-    ((void(__thiscall*)(void*, FUN_00cf5990*))this->vt[35])(this, n);
-    n->FUN_00c905b0();
+    hkpTransformShape_View* n = new hkpTransformShape_View(arInfo->m4, InitializeTransform(reinterpret_cast<Transform*>(storage), arInfo));
+    ((void(__thiscall*)(void*, hkpTransformShape_View*))this->vt[35])(this, n);
+    n->hkReferencedObject_removeReference();
     ((void(__thiscall*)(void*, Src*))this->vt[47])(this, arInfo);
     if (this->m8)
     {
@@ -426,7 +426,7 @@ struct Output
     int unk34;
     int unk38;
 };
-struct FUN_00d22dc0
+struct hkDisplayCapsule_View // src: EXE 0x010ce2cc (old: FUN_00d22dc0)
 {
     virtual void v0();
     virtual void v1();
@@ -435,7 +435,7 @@ struct FUN_00d22dc0
     virtual void v4();
     int unk04;
     void* unk08;
-    FUN_00d22dc0(const __m128&, const __m128&, float, int, int);
+    hkDisplayCapsule_View(const __m128&, const __m128&, float, int, int);
     int unk0c;
     int unk10;
     int unk14;
@@ -537,9 +537,9 @@ struct Obj
 };
 extern unsigned int DAT_0126fd98;
 extern float DAT_010c72bc;
-extern float DAT_01267e30[];
+extern float hkVector4Zero[]; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-void* FUN_00d22dc0::operator new(unsigned int n)
+void* hkDisplayCapsule_View::operator new(unsigned int n)
 {
     hkMemoryRouter* h = hkMemoryRouter_getInstance();
     Alloc* allocator = reinterpret_cast<Alloc*>(h->m_heap);
@@ -582,10 +582,10 @@ void Obj::bhkCapsuleShape_BuildDisplayGeometry(void* apNode, void* arDefColor)
     out.unk20.z = 0;
     out.unk2c = 0;
     bhkConvexShape_CopyCinfo(&out);
-    out.unk10.SetQuaternionComponentsFromVector(this && unk08 ? unk08->unk20 : DAT_01267e30);
-    out.unk20.SetQuaternionComponentsFromVector(this && unk08 ? unk08->unk30 : DAT_01267e30);
-    FUN_00d22dc0* sub =
-        new FUN_00d22dc0(_mm_setr_ps(out.unk10.x, out.unk10.y, out.unk10.z, out.unk1c),
+    out.unk10.SetQuaternionComponentsFromVector(this && unk08 ? unk08->unk20 : hkVector4Zero);
+    out.unk20.SetQuaternionComponentsFromVector(this && unk08 ? unk08->unk30 : hkVector4Zero);
+    hkDisplayCapsule_View* sub =
+        new hkDisplayCapsule_View(_mm_setr_ps(out.unk10.x, out.unk10.y, out.unk10.z, out.unk1c),
                          _mm_setr_ps(out.unk20.x, out.unk20.y, out.unk20.z, out.unk2c), out.unk04, 6, 1);
     sub->v4();
     void* inner = sub->unk08;
@@ -661,15 +661,15 @@ struct SpawnedSourceOwner
     virtual void Apply(SpawnedSource* apSource);
 
     void bhkCapsuleShape_Init(__m128* apA, __m128* apB, float afT);
-    void bhkCapsuleShape_Init_00cab820(SpawnedSource* arInfo);
+    void bhkCapsuleShape_Init_2(SpawnedSource* arInfo);
 };
 
 // @fnv 0x00cab820
-// src: XBOX_PDB 0x00cab820
+// src: XBOX_RETAIL_PDB 0x8297e608 (was XBOX_PDB)
 // pdb: bhkCapsuleShape::Init | bhkCapsuleShape.obj | retail, vtable slot, high
 // pdb params: arInfo
 // pdb locals: hka, cinfo, hkb
-void SpawnedSourceOwner::bhkCapsuleShape_Init_00cab820(SpawnedSource* arInfo)
+void SpawnedSourceOwner::bhkCapsuleShape_Init_2(SpawnedSource* arInfo)
 {
     __m128 vA = _mm_setr_ps(arInfo->m_f20, arInfo->m_f24, arInfo->m_f28, arInfo->m_f2C);
     __m128 vB = _mm_setr_ps(arInfo->m_f10, arInfo->m_f14, arInfo->m_f18, arInfo->m_f1C);
@@ -1056,7 +1056,7 @@ extern char str_010c88f8[];
 extern char str_010c88ec[];
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
-char* __cdecl NiGetViewerString_00a7d4d0(const char* pcPrefix, int iValue);
+char* __cdecl NiGetViewerString_7(const char* pcPrefix, int iValue);
 void __cdecl BSsprintf(char* buf, unsigned int size, const char* fmt, unsigned int idx);
 
 struct NiStrArr
@@ -1067,13 +1067,13 @@ struct NiStrArr
     unsigned short m_w0A;
     unsigned short unk0C;
     unsigned short m_w0E;
-    void FUN_0096ad30(unsigned int a);
+    void NiTArray_SetSize_2(unsigned int a);
     void FUN_0096ae90(unsigned int a, char** out);
     void append(char*& text)
     {
         unsigned count = m_w0A;
         if (count >= m_w08)
-            FUN_0096ad30(count + m_w0E);
+            NiTArray_SetSize_2(count + m_w0E);
         FUN_0096ae90(count, &text);
     }
 };
@@ -1141,7 +1141,7 @@ inline NiPoint3 scale(__m128 v, float k)
     r.z = getZ(v) * k;
     return r;
 }
-char* __cdecl NiGetViewerString_00a7d550(const char* buf, float f);
+char* __cdecl NiGetViewerString_9(const char* buf, float f);
 
 // @fnv 0x00cb7d80
 // src: XBOX_PDB 0x00cb7d80
@@ -1165,7 +1165,7 @@ void RecordCollection::bhkMultiSphereShape_GetViewerStrings(NiStrArr* apStrings)
         {
             n = 0;
         }
-        text = NiGetViewerString_00a7d4d0(str_010c8900, n);
+        text = NiGetViewerString_7(str_010c8900, n);
 
         apStrings->append(text);
     }
@@ -1186,11 +1186,11 @@ void RecordCollection::bhkMultiSphereShape_GetViewerStrings(NiStrArr* apStrings)
                     char buf[0x20];
                     BSsprintf(buf, 0x20, str_010c88f8, i);
                     {
-                        char* t2 = pt.GetViewerString_00a59af0(buf);
+                        char* t2 = pt.NiPoint3_GetViewerString(buf);
                         apStrings->append(t2);
                     }
                     BSsprintf(buf, 0x20, str_010c88ec, i);
-                    scalar.text = NiGetViewerString_00a7d550(buf, scalar.value);
+                    scalar.text = NiGetViewerString_9(buf, scalar.value);
                     apStrings->append(scalar.text);
                     ++rec;
                 }

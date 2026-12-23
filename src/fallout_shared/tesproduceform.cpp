@@ -40,7 +40,7 @@ void TESProduceForm::Save()
     unsigned int tmp;
     if (pFormIngredient != 0)
     {
-        tmp = pFormIngredient->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        tmp = pFormIngredient->TESForm_GetFormID();
         _FUN_00485910(0x47494650, tmp);
     }
     TESForm_AddChunkArray(0x43504650, iProduceChance, 4);
@@ -78,7 +78,7 @@ bool TESProduceForm::CompareWithBase(BaseFormComponent* apCompareFC)
     return false;
 }
 
-void ResolveFormID(unsigned int* apFormID, TESFile* apFile);
+void TESForm_AddCompileIndex(unsigned int* apFormID, TESFile* apFile);
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 void FNV_Warning(const char* apMsg, ...);
 
@@ -97,7 +97,7 @@ void TESProduceForm::InitItem(TESForm* apOwner)
     if (pFormIngredient != 0)
     {
         unsigned int formID = (unsigned int)pFormIngredient;
-        ResolveFormID(&formID, apOwner->GetFile(-1));
+        TESForm_AddCompileIndex(&formID, apOwner->GetFile(-1));
         pFormIngredient = dynamic_cast<IngredientItem*>(TESForm_GetFormByNumericID(formID));
         if (pFormIngredient == 0)
         {
@@ -109,7 +109,7 @@ void TESProduceForm::InitItem(TESForm* apOwner)
                 }
                 else
                 {
-                    FNV_Warning(DAT_0101d2f8, formID, apOwner->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                    FNV_Warning(DAT_0101d2f8, formID, apOwner->TESForm_GetFormID());
                 }
             }
             else

@@ -27,7 +27,7 @@ public:
     unsigned int uiHighActorCount; // src: XBOX_RETAIL_PDB +0x30 (old: MobileObjectTaskletState)
     unsigned int iThread; // src: XBOX_RETAIL_PDB +0x34 (old: eType)
 
-    void FUN_008c83a0();
+    void MobileObjectTaskletData_Destructor();
     bool HandleMessage(void* apMessage, int aiThread);
     void ProcessMessages(int aiType);
 };

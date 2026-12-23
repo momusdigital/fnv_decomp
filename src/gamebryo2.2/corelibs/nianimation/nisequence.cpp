@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define DestroyIfFlagged DestroyIfFlagged_fnv_00a47cc0
+#define DestroyIfFlagged NiSequence_ScalarDeletingDestructor
 
 // gamebryo2.2/corelibs/nianimation/nisequence.cpp: AHSeqOwner (5 functions)
 
@@ -18,16 +18,17 @@ void* __cdecl NiSequence_GetRTTI()
 
 struct S
 {
-    void __thiscall FUN_00a478f0();
+    void __thiscall NiSequence_Destructor();
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00a478f0, then if bit 0 of flag is set deletes this with size 0x34, and returns this.
+// Calls NiSequence_Destructor, then if bit 0 of flag is set deletes this with size 0x34, and returns this.
 // @fnv 0x00a47cc0
+// src: XBOX_RETAIL_PDB 0x82bb1f10
 // pdb: NiSequence::`scalar deleting destructor' | NiSequence.obj | retail, object-file gap fill, high
 void* __thiscall S::DestroyIfFlagged(unsigned int uiFlags)
 {
-    FUN_00a478f0();
+    NiSequence_Destructor();
     if (uiFlags & 1)
         _delete(this, 0x34);
     return this;
@@ -68,9 +69,9 @@ struct S_00a47ae0_Ptr
         return *this;
     }
 };
-struct S_00a47ae0_Src
+struct NiStream_View29 // src: XBOX_RETAIL_PDB 0x82bef6a0 (old: S_00a47ae0_Src)
 {
-    S_00a47ae0_Rc* FUN_00a63430() throw();
+    S_00a47ae0_Rc* NiStream_GetObjectFromLinkID() throw();
 };
 struct S_00a47ae0_Arr
 {
@@ -83,7 +84,7 @@ struct S_00a47ae0_Arr
 };
 struct S_00a47ae0_Base
 {
-    void nullsub_3(S_00a47ae0_Src* s) throw();
+    void nullsub_3(NiStream_View29* s) throw();
 };
 struct S_00a47ae0_Obj : S_00a47ae0_Base
 {
@@ -97,18 +98,18 @@ struct S_00a47ae0_Obj : S_00a47ae0_Base
     int unk18;
     S_00a47ae0_Arr arr;
     S_00a47ae0_Ptr ptr;
-    void CopyFromSource(S_00a47ae0_Src* src) throw();
+    void CopyFromSource(NiStream_View29* src) throw();
 };
 // @fnv 0x00a47ae0
-void S_00a47ae0_Obj::CopyFromSource(S_00a47ae0_Src* pSource) throw()
+void S_00a47ae0_Obj::CopyFromSource(NiStream_View29* pSource) throw()
 {
     nullsub_3(pSource);
-    ptr = pSource->FUN_00a63430();
+    ptr = pSource->NiStream_GetObjectFromLinkID();
     unsigned int n = count;
     arr.FUN_00a47770(n);
     for (unsigned int i = 0; i < n; i++)
     {
-        S_00a47ae0_Rc* pObject = pSource->FUN_00a63430();
+        S_00a47ae0_Rc* pObject = pSource->NiStream_GetObjectFromLinkID();
         S_00a47ae0_Rc* slot = pObject;
         if (pObject)
             InterlockedIncrement(&pObject->m_ref);
@@ -199,7 +200,7 @@ void FUN_00a47470_cls::SetItem(unsigned int aiIndex, RefObject** appValue)
     }
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
+void* __cdecl _NiMalloc_2(unsigned int);
 extern "C" int __cdecl strcpy_s(char*, size_t, const char*);
 
 struct AHNameArray
@@ -210,7 +211,7 @@ struct AHNameArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiMaxSize) throw();
+    void NiTArray_SetSize_2(unsigned int uiMaxSize) throw();
     __declspec(noinline) void FUN_0096ae90(unsigned int uiIndex, char* const& element) throw()
     {
         if (uiIndex >= m_usSize)
@@ -228,7 +229,7 @@ struct AHNameArray
     unsigned int SetAtGrow(unsigned int uiIndex, char* const& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
+            NiTArray_SetSize_2(uiIndex + m_usGrowBy);
         FUN_0096ae90(uiIndex, element);
         return uiIndex;
     }
@@ -278,7 +279,7 @@ unsigned int AHSeqOwner::AddSeq(const char* pcName, S_00a47ae0_Rc* pkSeq)
 {
     unsigned int uiIndex = m_kNames.GetSize();
     unsigned int uiLen = strlen(pcName) + 1;
-    char* pcCopy = (char*)_NiMalloc_00aa1070(uiLen);
+    char* pcCopy = (char*)_NiMalloc_2(uiLen);
     strcpy_s(pcCopy, uiLen, pcName);
     m_kNames.SetAtGrow(uiIndex, (char*)pcCopy);
     m_kSeqs.SetAtGrow(uiIndex, pkSeq);

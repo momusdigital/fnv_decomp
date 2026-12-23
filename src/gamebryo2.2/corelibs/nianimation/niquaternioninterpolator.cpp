@@ -34,7 +34,7 @@ const void* __cdecl NiQuaternionInterpolator_GetRTTI()
     return &NiQuaternionInterpolator_ms_RTTI;
 }
 
-extern int DAT_010986f4;
+extern int NiQuaternionInterpolator_vftable; // src: EXE 0x010986f4 (old: DAT_010986f4)
 extern int DAT_011f4208;
 extern int DAT_011f420c;
 extern int DAT_011f4210;
@@ -47,7 +47,7 @@ NiQuaternionInterpolator* __cdecl CreateNiQuaternionInterpolator()
     if (p)
     {
         p->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
-        *(int*)(p) = (int)&DAT_010986f4;
+        *(int*)(p) = (int)&NiQuaternionInterpolator_vftable;
         *reinterpret_cast<int*>(&p->m_kQuaternionValue.m_fW) = DAT_011f4208;
         *reinterpret_cast<int*>(&p->m_kQuaternionValue.m_fX) = DAT_011f420c;
         *reinterpret_cast<int*>(&p->m_kQuaternionValue.m_fY) = DAT_011f4210;
@@ -272,15 +272,15 @@ struct Stream
     unsigned short unk0c;
     unsigned short unk0e;
 
-    void __thiscall FUN_0096ad30(unsigned int index);
+    void __thiscall NiTArray_SetSize_2(unsigned int index);
     void __thiscall FUN_0096ae90(unsigned int index, void** value);
 };
 
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(const void* value);
-void* __cdecl NiGetViewerString_00a7d5a0(const void* pcPrefix, void* pvValue);
+void* __cdecl NiGetViewerString_10(const void* pcPrefix, void* pvValue);
 
 // The shared base does not declare its viewer-string override.
-void GetKeyBasedViewerStrings();
+void NiKeyBasedInterpolator_GetViewerStrings();
 
 // @fnv 0x00a48ea0
 // pdb: NiQuaternionInterpolator::GetViewerStrings | NiQuaternionInterpolator.obj | retail, string-set bridge, high
@@ -288,24 +288,24 @@ void GetKeyBasedViewerStrings();
 void NiQuaternionInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     Stream* stream = (Stream*)pkStrings;
-    reinterpret_cast<void (__thiscall*)(NiKeyBasedInterpolator*, NiViewerStringsArray*)>(&GetKeyBasedViewerStrings)(this, pkStrings);
+    reinterpret_cast<void (__thiscall*)(NiKeyBasedInterpolator*, NiViewerStringsArray*)>(&NiKeyBasedInterpolator_GetViewerStrings)(this, pkStrings);
     void* value = NiViewerStrings_NiGetViewerString_Title(NiQuaternionInterpolator_ms_RTTI);
     unsigned int index = stream->unk0a;
     if (index >= stream->unk08)
-        stream->FUN_0096ad30(index + stream->unk0e);
+        stream->NiTArray_SetSize_2(index + stream->unk0e);
     stream->FUN_0096ae90(index, &value);
 
     value = m_kQuaternionValue.GetViewerString(&DAT_01098800);
     index = stream->unk0a;
     if (index >= stream->unk08)
-        stream->FUN_0096ad30(index + stream->unk0e);
+        stream->NiTArray_SetSize_2(index + stream->unk0e);
     stream->FUN_0096ae90(index, &value);
 
     void* payload = m_spQuaternionData.m_pObject;
-    value = NiGetViewerString_00a7d5a0(&DAT_010987ec, payload);
+    value = NiGetViewerString_10(&DAT_010987ec, payload);
     index = stream->unk0a;
     if (index >= stream->unk08)
-        stream->FUN_0096ad30(index + stream->unk0e);
+        stream->NiTArray_SetSize_2(index + stream->unk0e);
     stream->FUN_0096ae90(index, &value);
 }
 
@@ -423,7 +423,7 @@ void CopyQuaternionInterpolator();
 inline NiQuaternionInterpolator* InitializeQuaternionInterpolator(NiQuaternionInterpolator* object)
 {
     object->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
-    *(void**)object = &DAT_010986f4;
+    *(void**)object = &NiQuaternionInterpolator_vftable;
     CopyQuaternionValue(object->m_kQuaternionValue, *reinterpret_cast<const NiQuaternion*>(&DAT_011f4208));
     object->m_spQuaternionData.m_pObject = 0;
     *(volatile unsigned int*)&object->m_uiLastIdx = 0;

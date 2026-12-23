@@ -43,13 +43,14 @@ void NiPSysEmitter::LoadBinary(NiStream& kStream)
 void __cdecl FUN_00c31750(void);
 void __cdecl _delete(void*, unsigned int);
 
-struct FUN_00c220a0_shell
+struct NiPSysEmitter_View6 // src: XBOX_RETAIL_PDB 0x8287c528 (old: FUN_00c220a0_shell)
 {
-    void* __thiscall FUN_00c220a0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00c220a0
-void* __thiscall FUN_00c220a0_shell::FUN_00c220a0(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x8287c528
+void* __thiscall NiPSysEmitter_View6::ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00c31750();
     if (flags & 1)
@@ -57,33 +58,33 @@ void* __thiscall FUN_00c220a0_shell::FUN_00c220a0(unsigned int flags)
     return this;
 }
 
-struct FUN_00c21fd0_shell : public NiPSysEmitter
+struct NiPSysEmitter_View5 : public NiPSysEmitter // src: XBOX_RETAIL_PDB 0x8287c518 (old: FUN_00c21fd0_shell)
 {
     void* NiPSysEmitter_GetRTTI();
 };
 
-extern char const* const g_01202500_arg1;
+extern char const* const NiPSysMeshEmitter_ms_RTTI_arg1;
 
 // @fnv 0x00c21fd0
 // src: COMMUNITY 0x00c21fd0
-void* __thiscall FUN_00c21fd0_shell::NiPSysEmitter_GetRTTI()
+void* __thiscall NiPSysEmitter_View5::NiPSysEmitter_GetRTTI()
 {
-    return (void*)&g_01202500_arg1;
+    return (void*)&NiPSysMeshEmitter_ms_RTTI_arg1;
 }
 
 
-struct Base00c319e0
+struct NiPSysModifier_View2 // src: XBOX_RETAIL_PDB 0x82881ca0 (old: Base00c319e0)
 {
-    void FUN_00c319e0(StrArr*);
+    void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 
-struct FUN_00a69720_shell
+struct NiColorA_View8 // src: XBOX_RETAIL_PDB 0x82c07500 (old: FUN_00a69720_shell)
 {
     char* ToString(char const*);
 };
 
-char* __cdecl _FUN_00a7d330(char const*);
-char* __cdecl NiGetViewerString_00a7d550(char const*, float);
+char* __cdecl NiGetViewerString_2(char const*);
+char* __cdecl NiGetViewerString_9(char const*, float);
 
 extern char const str_01044b18[];
 extern char const str_010bdf30[];
@@ -97,7 +98,7 @@ extern char const str_010bdfac[];
 extern char const str_010bdfc4[];
 extern char const str_010bdfd0[];
 
-struct FUN_00c22780_shell : public Base00c319e0
+struct NiPSysEmitter_View7 : public NiPSysModifier_View2 // src: XBOX_RETAIL_PDB 0x8287cf20 (old: FUN_00c22780_shell)
 {
     void NiPSysEmitter_GetViewerStrings(StrArr* pkStrings);
 };
@@ -106,80 +107,80 @@ struct FUN_00c22780_shell : public Base00c319e0
 // src: XBOX_PDB 0x00c22780
 // pdb: NiPSysEmitter::GetViewerStrings | NiPSysEmitter.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00c22780_shell::NiPSysEmitter_GetViewerStrings(StrArr* pkStrings)
+void NiPSysEmitter_View7::NiPSysEmitter_GetViewerStrings(StrArr* pkStrings)
 {
     char* pString;
     unsigned int index;
 
-    Base00c319e0::FUN_00c319e0(pkStrings);
+    NiPSysModifier_View2::NiPSysModifier_GetViewerStrings(pkStrings);
 
-    pString = _FUN_00a7d330(g_01202500_arg1);
+    pString = NiGetViewerString_2(NiPSysMeshEmitter_ms_RTTI_arg1);
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_01044b18, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x18));
+    pString = NiGetViewerString_9(str_01044b18, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x18));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdfd0, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x1c));
+    pString = NiGetViewerString_9(str_010bdfd0, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x1c));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdfc4, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x20));
+    pString = NiGetViewerString_9(str_010bdfc4, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x20));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdfac, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x24));
+    pString = NiGetViewerString_9(str_010bdfac, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x24));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf9c, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x28));
+    pString = NiGetViewerString_9(str_010bdf9c, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x28));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf84, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x2c));
+    pString = NiGetViewerString_9(str_010bdf84, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x2c));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = reinterpret_cast<FUN_00a69720_shell*>(reinterpret_cast<char*>(this) + 0x30)->ToString(str_010bdf74);
+    pString = reinterpret_cast<NiColorA_View8*>(reinterpret_cast<char*>(this) + 0x30)->ToString(str_010bdf74);
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf64, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x40));
+    pString = NiGetViewerString_9(str_010bdf64, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x40));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf50, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x44));
+    pString = NiGetViewerString_9(str_010bdf50, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x44));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf44, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x48));
+    pString = NiGetViewerString_9(str_010bdf44, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x48));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf30, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x4c));
+    pString = NiGetViewerString_9(str_010bdf30, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x4c));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
@@ -188,17 +189,17 @@ void FUN_00c22780_shell::NiPSysEmitter_GetViewerStrings(StrArr* pkStrings)
 
 // Equals: thiscall bool compare of two objects (float fields + sub-object)
 
-class FUN_00c226a0_sub
+class NiColorA_View9 // src: XBOX_RETAIL_PDB 0x822e7228 (old: FUN_00c226a0_sub)
 {
   public:
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
-    bool unk4a4c90(FUN_00c226a0_sub* other);
+    bool unk4a4c90(NiColorA_View9* other);
 };
 
-class FUN_00c226a0_cls
+class NiPSysEmitter_View2 // src: XBOX_RETAIL_PDB 0x8287ce18 (old: FUN_00c226a0_cls)
 {
   public:
     unsigned int unk00;
@@ -213,20 +214,20 @@ class FUN_00c226a0_cls
     float m_24;
     float m_28;
     float m_2c;
-    FUN_00c226a0_sub m_30;
+    NiColorA_View9 m_30;
     float m_40;
     float m_44;
     float m_48;
     float m_4c;
-    bool unk00c31830(FUN_00c226a0_cls* other);
-    bool Equals(FUN_00c226a0_cls* pkObject);
+    bool unk00c31830(NiPSysEmitter_View2* other);
+    bool Equals(NiPSysEmitter_View2* pkObject);
 };
 
 // @fnv 0x00c226a0
 // pdb: NiPSysEmitter::IsEqual | NiPSysEmitter.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool FUN_00c226a0_cls::Equals(FUN_00c226a0_cls* pkObject)
+bool NiPSysEmitter_View2::Equals(NiPSysEmitter_View2* pkObject)
 {
     if (unk00c31830(pkObject) && pkObject->m_18 == m_18 && pkObject->m_1c == m_1c && pkObject->m_20 == m_20 &&
         pkObject->m_24 == m_24 && pkObject->m_28 == m_28 && pkObject->m_2c == m_2c && !pkObject->m_30.unk4a4c90(&m_30) &&
@@ -337,7 +338,7 @@ void Emitter::NiPSysEmitter_EmitParticles(float fTime, unsigned short usNumParti
     }
 }
 
-char* __cdecl FUN_00a5b690(const char* pcString);
+char* __cdecl NiGlobalStringTable_AddString(const char* pcString);
 
 extern char* g_pcC21FE0NullString;
 
@@ -364,7 +365,7 @@ NiPSysEmitter::NiPSysEmitter(const char* pcName, unsigned int uiOrder, float fEm
 
 struct EmitterColorWriter
 {
-    void FUN_00a698a0(NiStream& stream);
+    void NiColorA_SaveBinary(NiStream& stream);
 };
 struct S_00c22530_BinaryStream : NiBinaryStream
 {
@@ -385,26 +386,26 @@ inline void S_00c22530_ReadFloat(S_00c22530_Stream& s, float& f)
 {
     S_00c22530_BinaryRead(*reinterpret_cast<S_00c22530_BinaryStream**>(reinterpret_cast<char*>(&s) + 0x250), &f);
 }
-struct S_00c22530_Emitter : NiPSysEmitter
+struct NiPSysEmitter_View3 : NiPSysEmitter // src: XBOX_RETAIL_PDB 0x8287cbe0 (old: S_00c22530_Emitter)
 {
-    void FUN_00c31950(NiStream& kStream);
+    void NiPSysModifier_SaveBinary(NiStream& kStream);
     void NiPSysEmitter_SaveBinary(S_00c22530_Stream& kStream);
 };
-// Calls FUN_00c31950, then reads emitter fields and particle color from the stream.
+// Calls NiPSysModifier_SaveBinary, then reads emitter fields and particle color from the stream.
 // @fnv 0x00c22530
 // src: XBOX_PDB 0x00c22530
 // pdb: NiPSysEmitter::SaveBinary | NiPSysEmitter.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void S_00c22530_Emitter::NiPSysEmitter_SaveBinary(S_00c22530_Stream& kStream)
+void NiPSysEmitter_View3::NiPSysEmitter_SaveBinary(S_00c22530_Stream& kStream)
 {
-    FUN_00c31950(kStream);
+    NiPSysModifier_SaveBinary(kStream);
     S_00c22530_ReadFloat(kStream, m_fSpeed);
     S_00c22530_ReadFloat(kStream, m_fSpeedVar);
     S_00c22530_ReadFloat(kStream, m_fDeclination);
     S_00c22530_ReadFloat(kStream, m_fDeclinationVar);
     S_00c22530_ReadFloat(kStream, m_fPlanarAngle);
     S_00c22530_ReadFloat(kStream, m_fPlanarAngleVar);
-    reinterpret_cast<EmitterColorWriter*>(&m_kInitialColor)->FUN_00a698a0(kStream);
+    reinterpret_cast<EmitterColorWriter*>(&m_kInitialColor)->NiColorA_SaveBinary(kStream);
     S_00c22530_ReadFloat(kStream, m_fInitialRadius);
     S_00c22530_ReadFloat(kStream, m_fRadiusVar);
     S_00c22530_ReadFloat(kStream, m_fLifeSpan);

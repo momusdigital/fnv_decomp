@@ -22,10 +22,10 @@ class NiExtraData : public NiObject
     void SetName(const NiFixedString& name);
     void* CloneFloatExtraData(void* cloning);
     void BSXFlags_SetFlags(bool, bool);
-    bool FUN_00448a40();
+    bool BSXFlags_QAddon();
     bool BSXFlags_QEditorMarker();
-    void FUN_00a7b2e0();
-    void DestroyFields_00a7b300();
+    void NiExtraData_Constructor();
+    void NiExtraData_Destructor();
     void CopyMembers_00a7b330(void* destination, void* cloning);
     void CopyMembers_00a7b330(void* destination, CloningProcess* cloning);
     void BSAttachPoints_LinkObject(NiStream& arStream);

@@ -42,15 +42,15 @@ struct FNV_Owner
     hkpShapeCollection* p20;
     int* p24;
     int n28;
-    void ProcessEntries_00e608d0(hkVector4* dir, hkVector4* supportingVertex);
+    void hkpConvexPieceShape_getSupportingVertexImpl(hkVector4* dir, hkVector4* supportingVertex);
 };
 
 // @fnv 0x00e608d0
-// src: GUESS 0x00e608d0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b7d3b8
 // pdb: hkpConvexPieceShape::getSupportingVertexImpl | hkpConvexPieceShape.obj | retail, vtable slot, high
 // pdb params: dir, supportingVertex
 // pdb locals: triangleBuffer, support
-void FNV_Owner::ProcessEntries_00e608d0(hkVector4* dir, hkVector4* supportingVertex)
+void FNV_Owner::hkpConvexPieceShape_getSupportingVertexImpl(hkVector4* dir, hkVector4* supportingVertex)
 {
     ShapeBuffer338 big;
     hkVector4 buf;
@@ -215,7 +215,7 @@ class S5fb50_MoppVm
     }
 };
 
-class S5fb50_SphereQueryObject : public S5fb50_MoppVm
+class hkpMoppFindAllVirtualMachine_View : public S5fb50_MoppVm // src: XBOX_RETAIL_PDB 0x82b83e90 (old: S5fb50_SphereQueryObject)
 {
   public:
     hkSphere m_pSphere;
@@ -251,7 +251,7 @@ class S5fb50_SphereQueryObject : public S5fb50_MoppVm
     }
 };
 
-class S5fb50_FloatAabbVm : public S5fb50_MoppVm
+class hkpMoppUsingFloatAabbVirtualMachine_View : public S5fb50_MoppVm // src: XBOX_RETAIL_PDB 0x82b7c350 (old: S5fb50_FloatAabbVm)
 {
   public:
     struct TempAabb : public hkAabb
@@ -263,17 +263,17 @@ class S5fb50_FloatAabbVm : public S5fb50_MoppVm
     int unk14;
     int unk18;
     int unk1c;
-    S5fb50_SphereQueryObject m_kSphereQueryObject;
+    hkpMoppFindAllVirtualMachine_View m_kSphereQueryObject;
 
-    void ProcessEntries_00e5fb50(const S5fb50_Query* query, const unsigned char* PC, TempAabb& aabb);
+    void hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree_3(const S5fb50_Query* query, const unsigned char* PC, TempAabb& aabb);
 };
 
 // @fnv 0x00e5fb50
-// src: GUESS 0x00e5fb50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b7c350
 // pdb: hkpMoppUsingFloatAabbVirtualMachine<hkSphere,hkMoppSphereQueryObjectOptimized>::queryMoppTree | hkpMoppMachine.obj | retail, object-file run extension, low
 // pdb params: query, PC, fQueryL
 // pdb locals: scaledQuery, fQueryR, assertBuf, ostr
-void S5fb50_FloatAabbVm::ProcessEntries_00e5fb50(const S5fb50_Query* query, const unsigned char* PC, TempAabb& aabb)
+void hkpMoppUsingFloatAabbVirtualMachine_View::hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree_3(const S5fb50_Query* query, const unsigned char* PC, TempAabb& aabb)
 {
     S5fb50_Query localQuery;
     while (1)
@@ -298,7 +298,7 @@ void S5fb50_FloatAabbVm::ProcessEntries_00e5fb50(const S5fb50_Query* query, cons
             PC += 4;
             tempAabb.m_kMinimumCorner = aabb.m_kMinimumCorner;
             tempAabb.m_kMaximumCorner = aabb.m_kMaximumCorner;
-            ProcessEntries_00e5fb50(query, PC, tempAabb);
+            hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree_3(query, PC, tempAabb);
             PC += offsetR;
             continue;
         }
@@ -421,7 +421,7 @@ void S5fb50_FloatAabbVm::ProcessEntries_00e5fb50(const S5fb50_Query* query, cons
                 PC += offsetR;
                 continue;
             }
-            ProcessEntries_00e5fb50(query, PC + offsetR, tempAabb);
+            hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree_3(query, PC + offsetR, tempAabb);
             PC += offsetL;
             continue;
         }
@@ -641,7 +641,7 @@ void S5fb50_FloatAabbVm::ProcessEntries_00e5fb50(const S5fb50_Query* query, cons
                 // Keep the original explicit stream lifetime without automatic unwinding.
                 void* streamStorage[sizeof(hkOstream) / sizeof(void*)];
                 hkOstream& ostr = *reinterpret_cast<hkOstream*>(streamStorage);
-                ostr.FUN_00cb1600(buf, sizeof(buf));
+                ostr.hkErrStream_Constructor(buf, sizeof(buf));
                 ostr.ProcessAndReturnValue_00cc01c0(
                     "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
                 if (hkError::s_instance->message(

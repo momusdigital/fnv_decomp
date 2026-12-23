@@ -73,7 +73,7 @@ struct __declspec(align(16)) VecA
     float z;
     float w;
 };
-extern float DAT_012684d0[4];
+extern float hkVector4Comparison_s_maskFromBits[4]; // src: XBOX_RETAIL_PDB 0x8309acc0 (confidence: medium) (old: DAT_012684d0)
 struct InElem
 {
     DWORD* m_20ptr;
@@ -173,7 +173,7 @@ struct Ctx
     int ProcessCallback(ArgStruct* oldJob, ArgStruct* jobOut, int waitStatus);
 };
 extern "C" void __cdecl hkKdTreeBuildingUtils_buildTree(Head* buffers, char* treeOut, int projEntOut, int treeSize, int numPrims, int _numAvailableEmptyNodes, DWORD* maxDepth);
-extern "C" void __cdecl ProcessEntries_00df37b0(Head* a1, char* a2, int a3, int a4, void* a5, int* a6, unsigned short* a7);
+extern "C" void __cdecl hkKdTreeBuilder_splitTreeBuilding(Head* a1, char* a2, int a3, int a4, void* a5, int* a6, unsigned short* a7);
 struct ContextHandle
 {
     Ctx* object;
@@ -235,7 +235,7 @@ int __cdecl hkCpuKdTreeBuildFastDistributedJob(ContextHandle jobQueue, ArgStruct
     else
     {
         InElem in[4];
-        __m128 initial = _mm_load_ps(DAT_012684d0);
+        __m128 initial = _mm_load_ps(hkVector4Comparison_s_maskFromBits);
         // The helper fills these pairs without running Pair constructors.
         int pairStorage[4 * sizeof(Pair) / sizeof(int)];
         Pair* pairs = reinterpret_cast<Pair*>(pairStorage);
@@ -257,7 +257,7 @@ int __cdecl hkCpuKdTreeBuildFastDistributedJob(ContextHandle jobQueue, ArgStruct
         _mm_store_ps(&in[2].initialVector.x, initial);
         in[3].m_28 = -1;
         _mm_store_ps(&in[3].initialVector.x, initial);
-        ProcessEntries_00df37b0(&head, arg->m_28, arg->m_3c, arg->m_38, &in[0].m_20ptr, arg->m_34, &head.s0);
+        hkKdTreeBuilder_splitTreeBuilding(&head, arg->m_28, arg->m_3c, arg->m_38, &in[0].m_20ptr, arg->m_34, &head.s0);
         OutElem out[4];
         result = 0;
         int iQuarter = arg->m_40 / 4;
@@ -561,7 +561,7 @@ struct S00d947e0_Cmd : S00d947e0_DynJob
     }
 };
 
-struct S00d947e0_Queue
+struct hkJobQueue_View7 // src: XBOX_RETAIL_PDB 0x829e24f0 (old: S00d947e0_Queue)
 {
     void hkJobQueue_addJob(const S00d947e0_Job& job, int priority);
     void ProcessCallback(S00d947e0_Data* oldJob, S00d947e0_Data* jobOut, int waitStatus);
@@ -588,7 +588,7 @@ void __cdecl hkExportImpulsesAndRhs(void* a, int b, int c, int d);
 // pdb: hkCpuSolveConstraintsJob | hkpCpuSolveConstraintsJobs.obj | retail, string-set bridge, high
 // pdb params: tl, jobQueue, jobInOut
 // pdb locals: zero, assertBuf, ostr, jobBuffer
-void __cdecl hkCpuSolveConstraintsJob(S00d947e0_Obj** tl, S00d947e0_Queue* jobQueue, S00d947e0_Data* jobInOut)
+void __cdecl hkCpuSolveConstraintsJob(S00d947e0_Obj** tl, hkJobQueue_View7* jobQueue, S00d947e0_Data* jobInOut)
 {
     volatile unsigned int tb;
 

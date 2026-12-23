@@ -13,8 +13,8 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     virtual void vf37();
 
-    void FUN_004f9270();
-    void* FUN_004f9240(unsigned int flags);
+    void BGSAddonNodeSoundHandleExtra_Destructor();
+    void* BGSAddonNodeSoundHandleExtra_ScalarDeletingDestructor(unsigned int flags);
 
     BSSoundHandle SoundHandle; // src: XBOX_RETAIL_PDB +0xc (old: m_kData)
 };

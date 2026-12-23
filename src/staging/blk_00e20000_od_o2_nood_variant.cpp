@@ -75,11 +75,11 @@ struct Hull {
     Vertex vertices[55];
     Face* freeFaces[100];
     Face faces[4];
-    void ProcessEntries_00e2d440();
+    void hkpWingedEdge_addTetrahedron();
 };
 // @fnv 0x00e2d440
-// src: GUESS 0x00e2d440 (confidence: low)
-void Hull::ProcessEntries_00e2d440() {
+// src: XBOX_RETAIL_PDB 0x82b3d858 (confidence: medium)
+void Hull::hkpWingedEdge_addTetrahedron() {
     faceCount = 4;
     InitEntry* init = DAT_010ed0f0;
     Face* end = faces + 4;
@@ -177,10 +177,10 @@ extern "C" { LocalM128 _mm_load_ps(const LocalM128*); void _mm_store_ps(LocalM12
 #endif
 
 // @fnv 0x00e2ab00
-// src: GUESS 0x00e2ab00 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b3aab8 (confidence: medium)
 // pdb: hkKdTreeRayCastJobUtil::makeBundleFromInputs | hkpRayCastQueryJobUtils.obj | retail, object-file run extension, low
 // pdb params: inputs, fromBundle, toBundle
-LocalM128* Object_ProcessAndReturnValue_00e2ab00(LocalM128* src, LocalM128* out1, LocalM128* out2) {
+LocalM128* hkKdTreeRayCastJobUtil_makeBundleFromInputs(LocalM128* src, LocalM128* out1, LocalM128* out2) {
     out1[0] = src[0];
     out2[0] = src[1];
     out1[1] = src[3];
@@ -267,10 +267,10 @@ extern "C" void _mm_store_ps(float*, LocalM128);
 #endif
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 
-extern int DAT_010dbacc, DAT_010dbad8, DAT_010dbae4, DAT_010dbaf8;
-extern int DAT_010ccfac, DAT_010ccfa0, DAT_010ccf8c, DAT_010c3bb8;
-extern void* DAT_011b3830[];
-void __cdecl Runtime_UpdateState_00d1bb50(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
+extern int hkCpuWorldRayCastCollector_vftable_c, hkCpuWorldRayCastCollector_vftable_8, hkCpuWorldRayCastCollector_vftable_4, hkCpuWorldRayCastCollector_vftable; // src: EXE 0x010dbacc (old: DAT_010dbacc)
+extern int DAT_010ccfac, DAT_010ccfa0, hkKdTreeCastCollector_vftable, hkpBroadPhaseCastCollector_vftable; // src: EXE 0x010ccf8c (old: DAT_010ccf8c)
+extern void* hkAabbTreeQueryUtilsData_s_numRaysToMask[]; // src: XBOX_RETAIL_PDB 0x83037e90 (old: DAT_011b3830)
+void __cdecl hkAabbTreeQueryUtilsData_bundleRays(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
 void __cdecl hkAabbTreeQueryUtils_ForwardCall_00d1d490(void*, void*, int, void*, void*, void*) throw();
 typedef LocalM128 FourFloatVector;
 __forceinline FourFloatVector packFractions(float x,float y,float z,float w) { FourFloatVector v; v.m128_f32[0]=x; v.m128_f32[1]=y; v.m128_f32[2]=z; v.m128_f32[3]=w; return v; }
@@ -323,7 +323,7 @@ struct Collector {
 ray.mode=m;         return r;
     }
     __forceinline void init() {
-        ray.fraction = 1.0f; vt0 = &DAT_010dbaf8; vt1 = &DAT_010dbae4; vt2 = &DAT_010dbad8; ray.vtable = &DAT_010dbacc;
+        ray.fraction = 1.0f; vt0 = &hkCpuWorldRayCastCollector_vftable; vt1 = &hkCpuWorldRayCastCollector_vftable_4; vt2 = &hkCpuWorldRayCastCollector_vftable_8; ray.vtable = &hkCpuWorldRayCastCollector_vftable_c;
         unk50 = 0; unk54 = 0; unk60 = 0; ray.hit = 0;
     }
 };
@@ -342,7 +342,7 @@ struct Owner { unsigned unk00, unk04, unk08, unk0c; void* context; };
 void __cdecl Runtime_ProcessEntries_00e2b510(Owner* owner, RayBatch* input, int mode, FourFloatVector& fractions) {
     if (!owner) return;
     Bundle bundle;
-    Runtime_UpdateState_00d1bb50(&bundle, &input->rays[0].from, &input->rays[0].to,
+    hkAabbTreeQueryUtilsData_bundleRays(&bundle, &input->rays[0].from, &input->rays[0].to,
         &input->rays[1].from, &input->rays[1].to, &input->rays[2].from,
         &input->rays[2].to, &input->rays[3].from, &input->rays[3].to, 15);
     LocalRay rays[4];
@@ -365,7 +365,7 @@ void __cdecl Runtime_ProcessEntries_00e2b510(Owner* owner, RayBatch* input, int 
         values[i] = fractions.m128_f32[i];
         pointers[i] = &collectors[i].ray;
     }
-    bundle.dispatch = DAT_011b3830[input->type];
+    bundle.dispatch = hkAabbTreeQueryUtilsData_s_numRaysToMask[input->type];
     hkAabbTreeQueryUtils_ForwardCall_00d1d490(owner, owner->context, 0, &bundle, pointers, values);
     for (int i = 0; i < 4; i++) input->hits[i] = rays[i].zero;
     fractions = _mm_setr_ps(values[0], values[1], values[2], values[3]);
@@ -374,7 +374,7 @@ void __cdecl Runtime_ProcessEntries_00e2b510(Owner* owner, RayBatch* input, int 
     do {
         --p;
         p->ray.vtable = &DAT_010ccfac; p->vt2 = &DAT_010ccfa0;
-        p->vt1 = &DAT_010ccf8c; p->vt0 = &DAT_010c3bb8;
+        p->vt1 = &hkKdTreeCastCollector_vftable; p->vt0 = &hkpBroadPhaseCastCollector_vftable;
     } while (--n >= 0);
 }
 
@@ -499,7 +499,7 @@ struct SplitResult
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
 };
 
-void __cdecl Object_ProcessEntries_00e29b80(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
+void __cdecl hkTreeBundleRayCastUtil_splitToOctant(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
 
 __forceinline void ProfMark(const char* pName)
 {
@@ -660,7 +660,7 @@ void __cdecl hkTreeBundleRayCastUtil_startWorldRayCastWithAutoBundleJobs(int ray
         }
     }
     SplitResult out;
-    Object_ProcessEntries_00e29b80(rayFrom, rayTo, numRays, pData1, pData2, pData3, &out);
+    hkTreeBundleRayCastUtil_splitToOctant(rayFrom, rayTo, numRays, pData1, pData2, pData3, &out);
     ArrInit(pData4, uiCap4, 8);
     ArrInit(pData5, uiCap5, 8);
 
@@ -722,8 +722,8 @@ namespace SplineMax {
 struct MaxVec4 { LocalM128 value; };
 }
 // @fnv 0x00e314c0
-// src: GUESS 0x00e314c0 (confidence: low)
-SplineMax::MaxVec4 __cdecl hkArrayBase_ProcessEntries_00e314c0(const hkArrayBase<SplineMax::MaxVec4>& input)
+// src: XBOX_RETAIL_PDB 0x82b42880
+SplineMax::MaxVec4 __cdecl hkaSplineCompressedAnimation_getMax(const hkArrayBase<SplineMax::MaxVec4>& input)
 {
     SplineMax::MaxVec4 result = input.m_data[0];
     const int count = input.m_iElementCount;
@@ -741,8 +741,8 @@ struct MinVec4 {
     void setMin4(const MinVec4& a, const MinVec4& b) { m_vComponents = (S31470_Intrinsics::_mm_min_ps)(a.m_vComponents, b.m_vComponents); }
 };
 // @fnv 0x00e31470
-// src: GUESS 0x00e31470 (confidence: low)
-MinVec4 __cdecl hkArrayBase_ProcessEntries_00e31470(const hkArrayBase<MinVec4>& arr)
+// src: XBOX_RETAIL_PDB 0x82b42848
+MinVec4 __cdecl hkaSplineCompressedAnimation_getMin(const hkArrayBase<MinVec4>& arr)
 {
     MinVec4 r = arr.m_data[0];
     for (int i = 1; i < arr.m_iElementCount; i++)

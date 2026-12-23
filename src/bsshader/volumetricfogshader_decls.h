@@ -211,7 +211,7 @@ class VolumetricFogShaderVTable
     virtual void vfn_148();
 };
 
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 extern const char g_emptyTopicInfoPrompt[];
 extern const char DAT_010babec[];
 extern const char DAT_010bb0ac[];

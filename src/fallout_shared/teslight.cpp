@@ -45,9 +45,9 @@ struct LightRecordAccess : TESObjectLIGH
     LightSourceData* GetLightData();
     unsigned short GetSize(unsigned int flags);
     void MarkChanged(unsigned int flags);
-    void MarkUnchanged(unsigned int aiFlags, unsigned int aiCurrentFlags);
-    void SaveChanged(unsigned int apSaveGameBuffer);
-    void LoadLightGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void TESObjectLIGH_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags);
+    void TESObjectLIGH_SaveGame_2(unsigned int apSaveGameBuffer);
+    void TESObjectLIGH_LoadGame_2(BGSLoadFormBuffer* apLoadGameBuffer);
     void* DestroyIfFlagged(unsigned int flags);
     void CopyFromLight(TESForm* form);
     void SaveLight();
@@ -60,7 +60,7 @@ struct LightRecordAccess : TESObjectLIGH
 
 template <class T> unsigned int __cdecl BSStringLength(const T* string);
 bool __cdecl NiObject_IsKindOf(const NiRTTI* type, NiAVObject* object);
-extern NiRTTI DAT_011f4a28;
+extern NiRTTI NiLight_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106094 (old: DAT_011f4a28)
 extern "C" void* __cdecl _alloca(size_t);
 
 extern "C" void* __cdecl memset(void* destination, int value, size_t size);
@@ -101,7 +101,7 @@ NiAVObject* TESObjectLIGH::Get3DObject(TESObjectREFR* apRef)
     return result;
 }
 
-// Recursively searches a NiNode's children for the first NiAVObject matching DAT_011f4a28 and returns it as a NiLight, or null.
+// Recursively searches a NiNode's children for the first NiAVObject matching NiLight_ms_RTTI and returns it as a NiLight, or null.
 // @fnv 0x0050d6d0
 // pdb: FindLight | TESLight.obj | retail, object-file gap fill, high
 // pdb params: apNode
@@ -123,7 +123,7 @@ NiLight* FindLightInNode(NiNode* apNode)
                 if (result)
                     return result;
             }
-            else if (NiObject_IsKindOf(&DAT_011f4a28, static_cast<NiAVObject*>(child)))
+            else if (NiObject_IsKindOf(&NiLight_ms_RTTI, static_cast<NiAVObject*>(child)))
             {
                 return static_cast<NiLight*>(static_cast<NiAVObject*>(child));
             }
@@ -144,7 +144,7 @@ void TESFullName::SetFullName(const char* apFullName)
 // pdb: TESObjectLIGH::InitializeData | TESLight.obj | retail, vtable slot, high
 void TESObjectLIGH::ResetFormData()
 {
-    FUN_0050c9e0(0);
+    TESObjectLIGH_SetSound(0);
     memset(&data, 0, 0x18);
     fFade = 1.0f;
     data.fFOV = DAT_010249d8;
@@ -261,32 +261,35 @@ unsigned short __thiscall LightRecordAccess::GetSize(unsigned int aiFlags)
 void LightRecordAccess::MarkChanged(unsigned int aiFlags)
 {
     reinterpret_cast<FormRecordAccess*>(this)->BeginRecordSave(aiFlags);
-    reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x8c)->SaveGame_0048e9e0(aiFlags);
+    reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x8c)->TESValueForm_SaveGame(aiFlags);
 }
 
 // @fnv 0x0050e580
+// src: XBOX_RETAIL_PDB 0x82334b08
 // pdb: TESObjectLIGH::LoadGame | TESLight.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
-void LightRecordAccess::MarkUnchanged(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void LightRecordAccess::TESObjectLIGH_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     reinterpret_cast<FormRecordAccess*>(this)->LoadRecordArguments(aiFlags, aiCurrentFlags);
-    ((TESValueForm*)((char*)this + 0x8c))->LoadGame_0048ea10(aiFlags, aiCurrentFlags);
+    ((TESValueForm*)((char*)this + 0x8c))->TESValueForm_LoadGame(aiFlags, aiCurrentFlags);
 }
 
 // @fnv 0x0050e5c0
+// src: XBOX_RETAIL_PDB 0x82334b40
 // pdb: TESObjectLIGH::SaveGame | TESLight.obj | retail, vtable slot, high
 // pdb params: aiFlags
-void LightRecordAccess::SaveChanged(unsigned int apSaveGameBuffer)
+void LightRecordAccess::TESObjectLIGH_SaveGame_2(unsigned int apSaveGameBuffer)
 {
     reinterpret_cast<FormRecordAccess*>(this)->SaveIfChanged(apSaveGameBuffer);
-    reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x8c)->SaveGameBGS_0048ea40(reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer));
+    reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x8c)->TESValueForm_SaveGame_2(reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer));
 }
 
 // Loads the TESForm base and the TESValueForm subobject at offset 0x8c from the buffer.
 // @fnv 0x0050e5f0
+// src: XBOX_RETAIL_PDB 0x82334b88
 // pdb: TESObjectLIGH::LoadGame | TESLight.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
-void LightRecordAccess::LoadLightGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void LightRecordAccess::TESObjectLIGH_LoadGame_2(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<TESForm*>(this)->TESForm::LoadGame(apLoadGameBuffer);
     reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x8c)->LoadGame(apLoadGameBuffer);
@@ -380,7 +383,7 @@ void LightRecordAccess::CopyFromLight(TESForm* apCopy)
         reinterpret_cast<LightRecordAccess*>(ligh)->GetSound());
 }
 
-bool _FUN_00401500();
+bool TESForm_QEndianSwapOnSave_2();
 void _FUN_00485910(unsigned int, float);
 void _FUN_00485910(unsigned int, unsigned int);
 void __fastcall SwapEndian(void*);
@@ -393,12 +396,12 @@ void LightRecordAccess::SaveLight()
     TESForm::BeginFormRecord();
 
     TESModelTextureSwap::ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    TESScriptableForm::Save_0048cca0();
+    TESScriptableForm::TESScriptableForm_Save();
     BGSDestructibleObjectForm::Save();
 
     if (data.flags & 2)
     {
-        TESFullName::Save_00487010();
+        TESFullName::TESFullName_Save();
         TESIcon::Save(0x4e4f4349);
         BGSMessageIcon::Save(0x4f43494d);
     }
@@ -408,12 +411,12 @@ void LightRecordAccess::SaveLight()
         data.time = 0xffffffff;
     }
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         SwapEndian(&data.time);
 
     TESForm::TESForm___SaveData(&data.time, 0x18);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         SwapEndian(&data.time);
 
     _FUN_00485910(0x4d414e46, fFade);
@@ -795,13 +798,13 @@ struct Reference
 };
 struct Manager
 {
-    void FUN_00b5c940(Light*, bool);
+    void ShadowSceneNode_AddLight(Light*, bool);
 };
-Manager* __cdecl FUN_00450b80(int);
+Manager* __cdecl BSShaderManager_GetShadowSceneNode(int);
 bool __cdecl TESObjectREFR_HasAddonNodes(Scene*);
 void __cdecl TESObjectLIGH_StopParticlesRecursive(Scene*);
 const char* __cdecl FixedStrings_GetAttachLight();
-Light* __cdecl FUN_0050d6d0(Scene*);
+Light* __cdecl FindLight(Scene*);
 void __cdecl BSsprintf(char*, unsigned int, const char*, ...);
 void __cdecl SetLightAttenuation(Light*, unsigned int);
 extern const char DAT_010290a4[];
@@ -847,7 +850,7 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* pRequester, NiAVObject* pModel
         rootSlot19 = extra->GetScene();
     if (!rootSlot19)
         rootSlot19 = reinterpret_cast<Scene*>(pModel);
-    lightSlot12 = FUN_0050d6d0(rootSlot19);
+    lightSlot12 = FindLight(rootSlot19);
     if (!lightSlot12)
     {
         char name[260];
@@ -877,7 +880,7 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* pRequester, NiAVObject* pModel
     if (!(reinterpret_cast<Reference*>(pRequester) && reinterpret_cast<Reference*>(pRequester)->BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs()) ||
         (reinterpret_cast<Reference*>(pRequester) && reinterpret_cast<Reference*>(pRequester)->BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs() &&
          reinterpret_cast<Reference*>(pRequester)->BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs()->FUN_008256d0()))
-        FUN_00450b80(0)->FUN_00b5c940(lightSlot12, abForceDynamic ? true : GetDynamic());
+        BSShaderManager_GetShadowSceneNode(0)->ShadowSceneNode_AddLight(lightSlot12, abForceDynamic ? true : GetDynamic());
     if (lightSlot12)
     {
         SetLightAttenuation(lightSlot12, (unsigned int)radiusValueSlot21);
@@ -888,7 +891,7 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* pRequester, NiAVObject* pModel
 
 // 0x0050c350  unit_0e65a86e7dd7.cpp  /MT /Od /Oy- /GS /EHsc /Gy
 
-class GlobalObject_0044f440
+class SettingT_View2 // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0044f440)
 {
   public:
     float* Float();
@@ -899,22 +902,22 @@ class GlobalObject_0045cfe0
   public:
     int* Int();
 };
-class GlobalObject_0045cf30
+class SettingT_View // src: XBOX_RETAIL_PDB 0x822a0460 (old: GlobalObject_0045cf30)
 {
   public:
     bool IOTask_SetPriority_Thunk(bool abRef);
 };
 
-extern GlobalObject_0044f440 g_011c8fb0;
-extern GlobalObject_0044f440 g_011c9000;
-extern GlobalObject_0044f440 g_011c9040;
-extern GlobalObject_0044f440 g_011c906c;
-extern GlobalObject_0044f440 g_011c908c;
-extern GlobalObject_0045cfe0 g_011c9054;
-extern GlobalObject_0045cfe0 g_011c907c;
-extern GlobalObject_0045cf30 g_011c8fc0;
-extern unsigned char DAT_011c8fa0;
-extern NiRTTI DAT_011f4a98;
+extern SettingT_View2 ATTENUATION_SETTINGS_fLinearRadiusMult; // src: XBOX_RETAIL_PDB 0x83001db8 (old: g_011c8fb0)
+extern SettingT_View2 ATTENUATION_SETTINGS_fConstantValue; // src: XBOX_RETAIL_PDB 0x83001da0 (old: g_011c9000)
+extern SettingT_View2 ATTENUATION_SETTINGS_fQuadraticValue; // src: XBOX_RETAIL_PDB 0x83001d94 (old: g_011c9040)
+extern SettingT_View2 ATTENUATION_SETTINGS_fQuadraticRadiusMult; // src: XBOX_RETAIL_PDB 0x83001dc4 (old: g_011c906c)
+extern SettingT_View2 ATTENUATION_SETTINGS_fLinearValue; // src: XBOX_RETAIL_PDB 0x83001d88 (old: g_011c908c)
+extern GlobalObject_0045cfe0 ATTENUATION_SETTINGS_eLinearMethod; // src: XBOX_RETAIL_PDB 0x83001d70 (old: g_011c9054)
+extern GlobalObject_0045cfe0 ATTENUATION_SETTINGS_eQuadraticMethod; // src: XBOX_RETAIL_PDB 0x83001d7c (old: g_011c907c)
+extern SettingT_View ATTENUATION_SETTINGS_bOutQuadInLin; // src: XBOX_RETAIL_PDB 0x83001dac (old: g_011c8fc0)
+extern unsigned char ATTENUATION_SETTINGS_cUsageFlags; // src: XBOX_RETAIL_PDB 0x83068f30 (old: DAT_011c8fa0)
+extern NiRTTI NiPointLight_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106104 (old: DAT_011f4a98)
 
 extern TES* g_TES;
 
@@ -927,43 +930,43 @@ NiAVObject* NiDynamicCast(const NiRTTI* type, NiAVObject* object);
 // pdb locals: ppointLight, useRadius
 void SetLightAttenuation(NiAVObject* apLight, unsigned int aiRadius)
 {
-    NiPointLight* light = (NiPointLight*)NiDynamicCast(&DAT_011f4a98, apLight);
+    NiPointLight* light = (NiPointLight*)NiDynamicCast(&NiPointLight_ms_RTTI, apLight);
     if (light)
     {
-        light->SetConstantAttenuation((DAT_011c8fa0 & 1) ? *g_011c9000.Float() : 0.0f);
+        light->SetConstantAttenuation((ATTENUATION_SETTINGS_cUsageFlags & 1) ? *ATTENUATION_SETTINGS_fConstantValue.Float() : 0.0f);
         light->SetLinearAttenuation(0.0f);
         light->SetQuadraticAttenuation(0.0f);
 
-        if ((DAT_011c8fa0 & 2) || (g_TES->GetPrevPath() != 0 && g_011c8fc0.IOTask_SetPriority_Thunk(true)))
+        if ((ATTENUATION_SETTINGS_cUsageFlags & 2) || (g_TES->GetPrevPath() != 0 && ATTENUATION_SETTINGS_bOutQuadInLin.IOTask_SetPriority_Thunk(true)))
         {
-            float a = (double)aiRadius * *g_011c8fb0.Float();
-            switch (*g_011c9054.Int())
+            float a = (double)aiRadius * *ATTENUATION_SETTINGS_fLinearRadiusMult.Float();
+            switch (*ATTENUATION_SETTINGS_eLinearMethod.Int())
             {
             case 0:
-                light->SetLinearAttenuation(*g_011c908c.Float());
+                light->SetLinearAttenuation(*ATTENUATION_SETTINGS_fLinearValue.Float());
                 break;
             default:
-                light->SetLinearAttenuation((a != 0.0) ? ((1.0 / a) * *g_011c908c.Float()) : 0.01f);
+                light->SetLinearAttenuation((a != 0.0) ? ((1.0 / a) * *ATTENUATION_SETTINGS_fLinearValue.Float()) : 0.01f);
                 break;
             case 2:
-                light->SetLinearAttenuation((a != 0.0) ? (*g_011c908c.Float() / (a * a)) : 0.01f);
+                light->SetLinearAttenuation((a != 0.0) ? (*ATTENUATION_SETTINGS_fLinearValue.Float() / (a * a)) : 0.01f);
                 break;
             }
         }
 
-        if ((DAT_011c8fa0 & 4) || (g_TES->GetPrevPath() == 0 && g_011c8fc0.IOTask_SetPriority_Thunk(true)))
+        if ((ATTENUATION_SETTINGS_cUsageFlags & 4) || (g_TES->GetPrevPath() == 0 && ATTENUATION_SETTINGS_bOutQuadInLin.IOTask_SetPriority_Thunk(true)))
         {
-            float b = (double)aiRadius * *g_011c906c.Float();
-            switch (*g_011c907c.Int())
+            float b = (double)aiRadius * *ATTENUATION_SETTINGS_fQuadraticRadiusMult.Float();
+            switch (*ATTENUATION_SETTINGS_eQuadraticMethod.Int())
             {
             case 0:
-                light->SetQuadraticAttenuation(*g_011c9040.Float());
+                light->SetQuadraticAttenuation(*ATTENUATION_SETTINGS_fQuadraticValue.Float());
                 break;
             case 1:
-                light->SetQuadraticAttenuation((b != 0.0) ? ((1.0 / (double)aiRadius) * g_011c9040.FUN_00450410()) : 0.01f);
+                light->SetQuadraticAttenuation((b != 0.0) ? ((1.0 / (double)aiRadius) * ATTENUATION_SETTINGS_fQuadraticValue.FUN_00450410()) : 0.01f);
                 break;
             default:
-                light->SetQuadraticAttenuation((b != 0.0) ? (g_011c9040.FUN_00450410() / (b * b)) : 0.01f);
+                light->SetQuadraticAttenuation((b != 0.0) ? (ATTENUATION_SETTINGS_fQuadraticValue.FUN_00450410() / (b * b)) : 0.01f);
                 break;
             }
         }

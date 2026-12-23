@@ -44,16 +44,16 @@ struct FUN_00e898c0_shell : NiD3DPixelShader
     void FUN_00e898c0();
 };
 
-extern "C" unsigned int DAT_011f5fc4[];
+extern "C" unsigned int NiShaderConstantMapEntry_ms_aeAttribType[]; // src: XBOX_RETAIL_PDB 0x83107398 (old: DAT_011f5fc4)
 
 inline ScriptAttributeTypes::AttributeType NiShaderConstantMapEntry::GetAttributeType() const
 {
-    return static_cast<ScriptAttributeTypes::AttributeType>(DAT_011f5fc4[m_uiFlags & 0xff]);
+    return static_cast<ScriptAttributeTypes::AttributeType>(NiShaderConstantMapEntry_ms_aeAttribType[m_uiFlags & 0xff]);
 }
 
 typedef void(__stdcall* S_00e89a40_Callback)(void* object, void* source, void* destination, unsigned int stride);
 
-struct S_00e89a40_Shell : NiD3DPixelShader
+struct NiD3DPixelShader_View3 : NiD3DPixelShader // src: XBOX_RETAIL_PDB 0x827dfce8 (old: S_00e89a40_Shell)
 {
     bool NiD3DPixelShader_SetShaderConstantArray(NiShaderConstantMapEntry* pkEntry, void* pvDataSource, unsigned int uiNumEntries, unsigned int uiRegistersPerEntry,
                       const unsigned short* pusReorderArray);
@@ -64,10 +64,10 @@ struct S_00e89a40_Shell : NiD3DPixelShader
 // pdb: NiD3DPixelShader::SetShaderConstantArray | NiD3DPixelShader.obj | retail, upstream name already matches, high
 // pdb params: pkEntry, pvDataSource, uiNumEntries, uiRegistersPerEntry, pusReorderArray
 // pdb locals: uiRegister, i, usNewIndex, bSuccess
-bool __thiscall S_00e89a40_Shell::NiD3DPixelShader_SetShaderConstantArray(NiShaderConstantMapEntry* pkEntry, void* pvDataSource, unsigned int uiNumEntries,
+bool __thiscall NiD3DPixelShader_View3::NiD3DPixelShader_SetShaderConstantArray(NiShaderConstantMapEntry* pkEntry, void* pvDataSource, unsigned int uiNumEntries,
                                                unsigned int uiRegistersPerEntry, const unsigned short* pusReorderArray)
 {
-    unsigned int type = DAT_011f5fc4[pkEntry->m_uiFlags & 0xff];
+    unsigned int type = NiShaderConstantMapEntry_ms_aeAttribType[pkEntry->m_uiFlags & 0xff];
 
     if (type != 8 && type != 9)
         return false;
@@ -136,7 +136,7 @@ struct ShaderConstantRenderState
     }
 };
 
-struct FUN_00e899a0_shell : NiD3DPixelShader
+struct NiD3DPixelShader_View2 : NiD3DPixelShader // src: XBOX_RETAIL_PDB 0x827dfc08 (old: FUN_00e899a0_shell)
 {
     bool NiD3DPixelShader_SetShaderConstant(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource, unsigned int uiRegisterCount);
 };
@@ -146,7 +146,7 @@ struct FUN_00e899a0_shell : NiD3DPixelShader
 // pdb: NiD3DPixelShader::SetShaderConstant | NiD3DPixelShader.obj | retail, upstream name already matches, high
 // pdb params: pkEntry, pvDataSource, uiRegisterCount
 // pdb locals: eAttributeType
-bool FUN_00e899a0_shell::NiD3DPixelShader_SetShaderConstant(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource,
+bool NiD3DPixelShader_View2::NiD3DPixelShader_SetShaderConstant(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource,
                                       unsigned int uiRegisterCount)
 {
     if (!pvDataSource)

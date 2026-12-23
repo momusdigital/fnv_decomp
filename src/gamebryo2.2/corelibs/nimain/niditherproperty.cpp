@@ -22,7 +22,7 @@ int __cdecl Object_ComputeValue_00dc9bc0()
     return 8;
 }
 
-extern void* DAT_010a0f6c;
+extern void* NiDitherProperty_vftable; // src: EXE 0x010a0f6c (old: DAT_010a0f6c)
 
 // @fnv 0x00a9a640
 // src: EXE 0x00a9a640
@@ -36,7 +36,7 @@ void* __cdecl NiDitherProperty_CreateObject()
         NiProperty* property = static_cast<NiProperty*>(p);
         property->NiProperty::NiProperty();
         *(short*)((char*)p + 0x18) = 0;
-        *(void**)((char*)p + 0) = &DAT_010a0f6c;
+        *(void**)((char*)p + 0) = &NiDitherProperty_vftable;
         return p;
     }
     return 0;
@@ -54,7 +54,7 @@ NiCullingProperty* NiCullingProperty::NiDitherProperty_CreateClone(CloningProces
     if (copy)
     {
         copy->NiProperty::NiProperty();
-        *(void**)copy = &DAT_010a0f6c;
+        *(void**)copy = &NiDitherProperty_vftable;
         copy->m_uFlags = 0;
     }
     else
@@ -74,7 +74,7 @@ struct NiDitherProperty : NiProperty
 {
     unsigned char m_uFlags; // src: XBOX_RETAIL_PDB +0x18 (old: m_bDither)
     void AppendString(StrArr*);
-    void AppendDitherSettings(StrArr*);
+    void NiDitherProperty_GetViewerStrings(StrArr*);
 };
 union Temporary
 {
@@ -83,9 +83,10 @@ union Temporary
 };
 // Appends the g_011f5f48 string and a formatted "m_bDither" flag value to the array, growing it as needed.
 // @fnv 0x00a9a670
+// src: XBOX_RETAIL_PDB 0x82c3f8d0
 // pdb: NiDitherProperty::GetViewerStrings | NiDitherProperty.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void NiDitherProperty::AppendDitherSettings(StrArr* pkStrings)
+void NiDitherProperty::NiDitherProperty_GetViewerStrings(StrArr* pkStrings)
 {
     AppendString(pkStrings);
     Temporary value;

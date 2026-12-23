@@ -18,9 +18,10 @@ extern "C" LocalM128 _mm_setzero_ps();
 
 
 // @fnv 0x00d1df70
+// src: XBOX_RETAIL_PDB 0x82a029f0
 // pdb: hkpKeyframedRigidMotion::setStoredMotion | hkpKeyframedRigidMotion.obj | retail, vtable slot, high
 // pdb params: savedMotion
-void __fastcall SetAndAddReference(hkpKeyframedRigidMotion* motion, void*, hkReferencedObject* apObject)
+void __fastcall hkpKeyframedRigidMotion_setStoredMotion(hkpKeyframedRigidMotion* motion, void*, hkReferencedObject* apObject)
 {
     if (apObject)
         apObject->addReference();
@@ -29,18 +30,18 @@ void __fastcall SetAndAddReference(hkpKeyframedRigidMotion* motion, void*, hkRef
     motion->m_savedMotion = reinterpret_cast<hkpMaxSizeMotion*>(apObject);
 }
 
-extern int DAT_010c6bec;
-extern int _DAT_0102e388;
-// Sets the vtable to DAT_010c6bec, releases the reference at offset 0x118 if present, then sets the vtable to _DAT_0102e388.
+extern int hkpKeyframedRigidMotion_vftable; // src: EXE 0x010c6bec (old: DAT_010c6bec)
+extern int hkBaseObject_vftable_View; // src: EXE 0x0102e388 (old: _DAT_0102e388)
+// Sets the vtable to hkpKeyframedRigidMotion_vftable, releases the reference at offset 0x118 if present, then sets the vtable to hkBaseObject_vftable_View.
 // @fnv 0x00d1dff0
 // src: XBOX_RETAIL_PDB 0x00d1dff0
 // pdb: hkpKeyframedRigidMotion::~hkpKeyframedRigidMotion | hkpKeyframedRigidMotion.obj | retail, call graph (shared callers), high
 void __fastcall hkpKeyframedRigidMotion_dtor(hkpKeyframedRigidMotion* motion, void*)
 {
-    *reinterpret_cast<void**>(motion) = (void*)&DAT_010c6bec;
+    *reinterpret_cast<void**>(motion) = (void*)&hkpKeyframedRigidMotion_vftable;
     if (motion->m_savedMotion)
         reinterpret_cast<hkReferencedObject*>(motion->m_savedMotion)->removeReference();
-    *reinterpret_cast<void**>(motion) = (void*)&_DAT_0102e388;
+    *reinterpret_cast<void**>(motion) = (void*)&hkBaseObject_vftable_View;
 }
 
 // @fnv 0x00d1dec0

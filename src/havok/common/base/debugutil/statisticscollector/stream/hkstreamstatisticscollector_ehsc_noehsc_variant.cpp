@@ -101,7 +101,7 @@ struct MonitorString
 {
     unsigned int tagged;
     void InitializeTextHandle(const char* s);
-    void FUN_00cb0bd0(const MonitorString& s);
+    void hkStringPtr_Constructor_2(const MonitorString& s);
     void Object_UpdateFields_00cb0c00();
 };
 struct MonitorStrings
@@ -138,7 +138,7 @@ static MonitorNode* _newNode(const char* name, MonitorStrings* strings, MonitorN
             if (strings->size == (strings->capacity & 0x3fffffff))
                 ResizeAudioStream(heap, strings, 4);
             if (&strings->data[strings->size])
-                strings->data[strings->size].FUN_00cb0bd0(text);
+                strings->data[strings->size].hkStringPtr_Constructor_2(text);
             ++strings->size;
             text.Object_UpdateFields_00cb0c00();
             name = (const char*)(strings->data[strings->size - 1].tagged & ~1u);
@@ -185,10 +185,10 @@ class ObjDDF9
 };
 void __stdcall hkStreamStatisticsCollector_makeTree(hkArray<ObjDDF9*>& m_nodesOut, int stringTable) throw();
 void __stdcall hkStreamStatisticsCollector_writeStatistics(int outstream, int reportLevel);
-extern int DAT_010d8040;
+extern int hkStreamStatisticsCollector_vftable; // src: EXE 0x010d8040 (old: DAT_010d8040)
 struct SubBase
 {
-    void FUN_00d06f50(int a1);
+    void hkStatisticsCollector_Constructor(int a1);
 };
 inline hkMemoryRouter* holderGet()
 {
@@ -219,7 +219,7 @@ struct SpawnedHandle
         m_uiFilterValue = n;
     }
 };
-struct FUN_00ddf170_cls
+struct hkStreamStatisticsCollector_View2 // src: XBOX_RETAIL_PDB 0x82ae30b8 (old: FUN_00ddf170_cls)
 {
     void* m_vtbl;
     int unk04;
@@ -229,7 +229,7 @@ struct FUN_00ddf170_cls
     SpawnedHandle m_14;
     SpawnedHandle m_20;
 
-    FUN_00ddf170_cls* hkStreamStatisticsCollector_hkStreamStatisticsCollector(int vtblReg, int memSize);
+    hkStreamStatisticsCollector_View2* hkStreamStatisticsCollector_hkStreamStatisticsCollector(int vtblReg, int memSize);
 };
 int hkString_strLen(const char* s);
 struct StrPacker
@@ -238,11 +238,11 @@ struct StrPacker
     hkArray<char> m14;
     void hkStreamStatisticsCollector_pushDir(const char* dirName);
 };
-struct FUN_00ddeff0
+struct hkMonitorStreamAnalyzer_Node // src: XBOX_RETAIL_PDB 0x82ae3df8 (old: FUN_00ddeff0)
 {
     int unk4;
-    FUN_00ddeff0();
-    virtual ~FUN_00ddeff0();
+    hkMonitorStreamAnalyzer_Node();
+    virtual ~hkMonitorStreamAnalyzer_Node();
     void operator delete(void* p, unsigned int nbytes)
     {
         if (p)
@@ -269,7 +269,7 @@ struct FUN_00ddeff0
     int unk50;
     int unk54;
 };
-struct FUN_00ddf640_Cls : Obj
+struct hkStreamStatisticsCollector_View4 : Obj // src: XBOX_RETAIL_PDB 0x82ae36e0 (old: FUN_00ddf640_Cls)
 {
     unsigned char* hkStreamStatisticsCollector_popDir();
 };

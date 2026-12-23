@@ -12,7 +12,7 @@ class RadioConvTask
 {
 public:
     virtual void* DestroyIfFlagged(unsigned int flags);
-    virtual void Run_008372e0();
+    virtual void RadioConvTask_Run();
     virtual void vf02();
     virtual void vf03();
     virtual bool __thiscall GetDescription(char* apDescription, unsigned int aiBufferSize);
@@ -23,7 +23,7 @@ public:
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
 
     RadioConvTask(RadioState*);
     ~RadioConvTask();

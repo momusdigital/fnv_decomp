@@ -92,9 +92,9 @@ struct Modifier
 };
 
 extern int DAT_0101a4c4;
-void __fastcall FUN_008c6060(void* pThis);
+void __fastcall CombatTimer_Clear(void* pThis);
 
-// Runs the BaseFormComponent constructor, installs the vtable pointer from DAT_0101a4c4, calls FUN_008c6060, and returns pThis.
+// Runs the BaseFormComponent constructor, installs the vtable pointer from DAT_0101a4c4, calls CombatTimer_Clear, and returns pThis.
 // @fnv 0x0048eac0
 // src: XBOX_DEBUG_PDB 0x0048eac0
 // pdb: TESWeightForm::TESWeightForm | TESWeightForm.obj | debug, call graph, high
@@ -102,7 +102,7 @@ void* __fastcall TESWeightForm_ctor(void* pThis)
 {
     ((BaseFormComponent*)pThis)->BaseFormComponent::BaseFormComponent();
     *(int**)pThis = &DAT_0101a4c4;
-    FUN_008c6060(pThis);
+    CombatTimer_Clear(pThis);
     return pThis;
 }
 
@@ -111,9 +111,9 @@ extern int DAT_0101a4c4;
 void __fastcall DestroyBaseFormComponent(void* component);
 
 // @fnv 0x0048eaf0
-// src: GUESS 0x0048eaf0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x822d5d70
 // pdb: TESWeightForm::~TESWeightForm | TESWeightForm.obj | debug, call graph, medium
-void __fastcall TESWeightForm_UpdateState_0048eaf0(void* pThis)
+void __fastcall TESWeightForm_Destructor(void* pThis)
 {
     *reinterpret_cast<int*>(pThis) = reinterpret_cast<int>(&DAT_0101a4c4);
     DestroyBaseFormComponent(pThis);
@@ -123,7 +123,7 @@ class PC7d;
 extern PC7d* g_thePlayer;
 void __cdecl Interface_QueueMenuCreate(int, int, int, int, int, int);
 void __cdecl BGSOpenCloseForm_HandleActivate(int, PC7d*, int);
-struct S00517380
+struct TESObjectCONT_View5 // src: XBOX_RETAIL_PDB 0x8233d288 (old: S00517380)
 {
     void TESObjectCONT_HandleOpenFinish(int, PC7d*);
 };
@@ -132,7 +132,7 @@ struct S00517380
 // src: COMMUNITY 0x00517380
 // pdb: TESObjectCONT::HandleOpenFinish | TESObjectCONT.obj | retail, upstream name already matches, high
 // pdb params: apItemActivated, apActionRef
-void S00517380::TESObjectCONT_HandleOpenFinish(int apItemActivated, PC7d* apActionRef)
+void TESObjectCONT_View5::TESObjectCONT_HandleOpenFinish(int apItemActivated, PC7d* apActionRef)
 {
     if (apItemActivated != 0 && apActionRef == g_thePlayer)
     {

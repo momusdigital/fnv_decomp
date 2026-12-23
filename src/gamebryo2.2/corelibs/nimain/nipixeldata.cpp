@@ -98,8 +98,9 @@ NiPixelData::NiPixelData(unsigned int uiWidth, unsigned int uiHeight, const NiPi
 void __fastcall NiPixelData_dtor(void*);
 
 // @fnv 0x00a7c450
+// src: XBOX_RETAIL_PDB 0x82c0ff40
 // pdb: NiPixelData::`scalar deleting destructor' | NiPixelData.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a7c450(void* pThis, int, unsigned int flags)
+void* __fastcall NiPixelData_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     NiPixelData_dtor(pThis);
     if (flags & 1)
@@ -107,11 +108,11 @@ void* __fastcall FUN_00a7c450(void* pThis, int, unsigned int flags)
     return pThis;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int pad;
 };
-extern GlobalObjectO2_00a7b610 NiPixelData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a90 (old: DAT_011f4a90/g_011f4a90)
+extern NiRTTI_View3 NiPixelData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a90 (old: DAT_011f4a90/g_011f4a90)
 // @fnv 0x00a7c020
 const NiRTTI* NiPixelData::GetRTTI() const
 {
@@ -139,7 +140,7 @@ bool NiPixelData::RegisterStreamables(NiStream& kStream)
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-extern int DAT_0109dbb4;
+extern int NiPixelData_vftable; // src: EXE 0x0109dbb4 (old: DAT_0109dbb4)
 // Constructor entry points used by the default and copy initialization paths.
 struct NiObjectInitialization
 {
@@ -153,16 +154,17 @@ struct NiPixelFormatInitialization
 static __forceinline void InitializePixelData(NiPixelData* data)
 {
     reinterpret_cast<NiObjectInitialization*>(data)->Construct();
-    *reinterpret_cast<void**>(data) = &DAT_0109dbb4;
+    *reinterpret_cast<void**>(data) = &NiPixelData_vftable;
     reinterpret_cast<NiPixelFormatInitialization*>(&data->m_kPixelFormat)->Construct();
     data->m_spPalette.value = 0;
 }
 
 // Allocates and initializes the default pixel data object.
 // @fnv 0x00a7c3f0
+// src: XBOX_RETAIL_PDB 0x82c0fef8
 // pdb: NiPixelData::CreateObject | NiPixelData.obj | retail, object-file gap fill, high
 // pdb locals: pkObject
-void* __cdecl CreateSpawnedPixelData()
+void* __cdecl NiPixelData_CreateObject()
 {
     NiPixelData* data = static_cast<NiPixelData*>(Object_DispatchCommandFour(sizeof(NiPixelData)));
     if (data)
@@ -305,7 +307,7 @@ void NiPixelData::LoadBinary(NiStream& kStream)
 }
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char* pcText);
-char* __cdecl NiGetViewerString_00a7d510(const char* pcName, unsigned int uiValue);
+char* __cdecl NiGetViewerString_8(const char* pcName, unsigned int uiValue);
 inline void StrArr::AppendReference(char*& element)
 {
     unsigned int uiIndex = m_usSize;
@@ -314,7 +316,7 @@ inline void StrArr::AppendReference(char*& element)
     SetAt(uiIndex, element);
 }
 
-struct Base00a5d6e0
+struct NiObject_View8 // src: XBOX_RETAIL_PDB 0x82beb6a8 (old: Base00a5d6e0)
 {
     void AppendCameraPathEntries(StrArr* pStrings);
 };
@@ -333,20 +335,20 @@ inline unsigned int PixelTotalSize(const NiPixelData* p)
 void NiPixelData::GetViewerStrings(NiViewerStringsArray* strings)
 {
     StrArr* pkStrings = reinterpret_cast<StrArr*>(strings);
-    ((Base00a5d6e0*)this)->AppendCameraPathEntries(pkStrings);
+    ((NiObject_View8*)this)->AppendCameraPathEntries(pkStrings);
     char* pcString = NiViewerStrings_NiGetViewerString_Title(*(char**)&NiPixelData_ms_RTTI);
     pkStrings->AppendReference(pcString);
-    pcString = NiGetViewerString_00a7d510("Width", GetWidth());
+    pcString = NiGetViewerString_8("Width", GetWidth());
     pkStrings->AppendReference(pcString);
-    pcString = NiGetViewerString_00a7d510("Height", GetHeight());
+    pcString = NiGetViewerString_8("Height", GetHeight());
     pkStrings->AppendReference(pcString);
-    pcString = NiGetViewerString_00a7d510("m_uiMipmapLevels", m_uiMipmapLevels);
+    pcString = NiGetViewerString_8("m_uiMipmapLevels", m_uiMipmapLevels);
     pkStrings->AppendReference(pcString);
-    pcString = NiGetViewerString_00a7d510("m_uiFaces", m_uiFaces);
+    pcString = NiGetViewerString_8("m_uiFaces", m_uiFaces);
     pkStrings->AppendReference(pcString);
-    pcString = NiGetViewerString_00a7d510("TotalSizeInBytes", PixelTotalSize(this));
+    pcString = NiGetViewerString_8("TotalSizeInBytes", PixelTotalSize(this));
     pkStrings->AppendReference(pcString);
-    pcString = NiGetViewerString_00a7d510("FaceSizeInBytes", PixelFaceSize(this));
+    pcString = NiGetViewerString_8("FaceSizeInBytes", PixelFaceSize(this));
     pkStrings->AppendReference(pcString);
 }
 
@@ -379,7 +381,7 @@ static __forceinline void AssignPalette(NiPalettePointer& palette, NiObject* obj
 void NiPixelData::LinkObject(NiStream& kStream)
 {
     reinterpret_cast<RendererDataBase_s*>(this)->LinkObject(kStream);
-    AssignPalette(m_spPalette, kStream.FUN_00a63430());
+    AssignPalette(m_spPalette, kStream.NiStream_GetObjectFromLinkID());
 }
 
 
@@ -393,7 +395,7 @@ void __fastcall TeardownPixelDataBase(NiObject* data);
 void __fastcall NiPixelData_dtor(void* object)
 {
     NiPixelData* data = static_cast<NiPixelData*>(object);
-    *(void* volatile*)data = (void*)&DAT_0109dbb4;
+    *(void* volatile*)data = (void*)&NiPixelData_vftable;
     NiPalette* first = *(NiPalette* volatile*)&data->m_spPalette.value;
     if (first != 0)
     {
@@ -532,12 +534,12 @@ class NiPalettePtr
 };
 
 // @fnv 0x00a7c030
-// src: EXE 0x00a7c030
+// src: XBOX_RETAIL_PDB 0x82c0f9c8 (was EXE)
 // pdb: NiPixelData::NiPixelData | NiPixelData.obj | retail, object-file run extension, low
-NiPixelData* NiPixelData::NiPixelData_00a7c030(const NiPixelData& kSrc)
+NiPixelData* NiPixelData::NiPixelData_Constructor(const NiPixelData& kSrc)
 {
     reinterpret_cast<NiObjectInitialization*>(this)->Construct();
-    *reinterpret_cast<void**>(this) = &DAT_0109dbb4;
+    *reinterpret_cast<void**>(this) = &NiPixelData_vftable;
     reinterpret_cast<NiPixelFormatInitialization*>(&m_kPixelFormat)->Construct();
     m_spPalette = NiPalettePointer();
     bNoConvert = false;

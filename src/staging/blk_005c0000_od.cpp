@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define Reset3DMobIterator Reset3DMobIterator_fnv_005d8af0
+#define Reset3DMobIterator MobIterOperator_View
 
 
 // src/staging/blk_005c0000_od.cpp: functions whose original source file is not known yet
@@ -9,14 +9,14 @@
 #include "../../include/EffectSetting.h"
 #include "../../include/Reset3DMobIterator.h"
 
-struct FUN_005c1ae0_class
+struct CombatController_View9 // src: XBOX_DEBUG_PDB 0x82777da0 (confidence: medium) (old: FUN_005c1ae0_class)
 {
     void CombatController_ForceStopCombat();
 };
 
 // @fnv 0x005c1ae0
 // src: XBOX_PDB 0x005c1ae0
-void FUN_005c1ae0_class::CombatController_ForceStopCombat()
+void CombatController_View9::CombatController_ForceStopCombat()
 {
     *reinterpret_cast<char*>(this + 0x125) = 1;
 }
@@ -24,7 +24,8 @@ void FUN_005c1ae0_class::CombatController_ForceStopCombat()
 extern "C" void* __cdecl Script_GetScaleConditionFunction(void* a, void* b, void* c, void* d);
 
 // @fnv 0x005c1b60
-void* __cdecl CallWithZeroedArgs(void* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6,
+// src: XBOX_RETAIL_PDB 0x823d1950
+void* __cdecl Script_GetScaleFunction(void* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6,
                                  void* apArg7)
 {
     return Script_GetScaleConditionFunction(apArg3, 0, 0, apArg7);
@@ -105,9 +106,9 @@ void FUN_005dd540_Class::SetByteAtOffsetE3(unsigned char value)
 }
 
 // @fnv 0x005de080
-// src: XBOX_PDB 0x005de080
+// src: XBOX_DEBUG_PDB 0x827a0c60 (was XBOX_PDB)
 // pdb: BGSProjectile::GetHasExplosionDetonates | TESScriptFunctions.obj | debug, call graph, high
-bool BGSProjectile::GetHasExplosionDetonates_005de080()
+bool BGSProjectile::BGSProjectile_GetHasExplosionDetonates()
 {
     return GetFlag(0x400);
 }

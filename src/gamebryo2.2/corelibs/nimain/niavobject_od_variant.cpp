@@ -11,9 +11,9 @@
 #include "../../../../include/NiMemObject.h"
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
-extern char const* const g_011f4428_arg1;
+extern char const* const NiNode_ms_RTTI_arg1;
 char const* const* __cdecl NiAVObject_GetRTTI();
-extern const void* DAT_011f9140;
+extern const void* BSFadeNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091eec (old: DAT_011f9140)
 const void* __cdecl BSFadeNode_GetRTTI();
 extern MemoryManager g_memoryManager;
 
@@ -28,14 +28,14 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_00456650_shell
+struct NiGeometry_View7 // src: XBOX_DEBUG_PDB 0x82531c38 (old: FUN_00456650_shell)
 {
     unsigned short NiGeometry_GetVertexCount() const;
 };
 // @fnv 0x00456650
 // src: XBOX_PDB 0x00456650
 // pdb: NiGeometry::GetVertexCount | TES.obj | debug, upstream name already matches, high
-unsigned short FUN_00456650_shell::NiGeometry_GetVertexCount() const
+unsigned short NiGeometry_View7::NiGeometry_GetVertexCount() const
 {
     return ((TESActorBaseData*)((const Flt*)((const char*)this + 0xb8))->operator unsigned int())->GetFatigue();
 }

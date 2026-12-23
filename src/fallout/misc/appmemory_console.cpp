@@ -44,7 +44,7 @@ struct FUN_00aa78a0 : Heap
     unsigned short unk20F2;
     FUN_00aa78a0(unsigned, unsigned, const char*, bool);
 };
-struct FUN_00aa7400 : Heap
+struct ZeroOverheadHeap_View : Heap // src: EXE 0x010a2884 (old: FUN_00aa7400)
 {
     int unk4;
     int unk8;
@@ -61,7 +61,7 @@ struct FUN_00aa7400 : Heap
     int unk34;
     int unk38;
     int unk3C;
-    FUN_00aa7400(unsigned, const char*);
+    ZeroOverheadHeap_View(unsigned, const char*);
 };
 extern char DAT_010824fc, DAT_010824f0, DAT_010824e4;
 // Clears the context heap array, allocates three heaps, assigns them to context slots, and resets the physical heap count.
@@ -76,7 +76,7 @@ void MemoryManager::SpecifyMemoryLayout()
     ppHeaps = new IMemoryHeap*[iNumHeaps];
     ppHeaps[0] = reinterpret_cast<IMemoryHeap*>(new FUN_00aa78a0(0xc800000, 0x5500000, &DAT_010824fc, false));
     pHeapsByContextA[65] = ppHeaps[0];
-    ppHeaps[1] = reinterpret_cast<IMemoryHeap*>(new FUN_00aa7400(0x183800, &DAT_010824f0));
+    ppHeaps[1] = reinterpret_cast<IMemoryHeap*>(new ZeroOverheadHeap_View(0x183800, &DAT_010824f0));
     pHeapsByContextA[0] = ppHeaps[1];
     pHeapsByContextA[9] = ppHeaps[1];
     pHeapsByContextA[3] = ppHeaps[1];

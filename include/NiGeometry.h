@@ -37,12 +37,12 @@ class NiGeometry : public NiAVObject
     NiGeometry* CopyMemberData();
     void UpdatePropertyControllers(NiGeometryProperties& properties);
 
-    bool FUN_00a59f00(NiStream& stream);
+    bool NiAVObject_RegisterStreamables(NiStream& stream);
     bool FUN_00a5a260(NiGeometry* object);
-    void FUN_00a5ad00(void* strings);
+    void NiAVObject_GetViewerStrings(void* strings);
     NiGeometryData* NiGeometry_GetModelData();
     NiObjectNET* FUN_0050d100();
-    GeomInfo* FUN_00a59d30(int index);
+    GeomInfo* NiAVObject_GetProperty(int index);
 
     virtual const NiRTTI* GetRTTI() const;
     using NiAVObject::GetRTTI;

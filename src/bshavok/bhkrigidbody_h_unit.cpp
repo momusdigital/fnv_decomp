@@ -21,11 +21,11 @@ struct AllocationManager
     void* Game_DoHeapAlloc(unsigned int size);
 };
 extern AllocationManager DAT_011f6238;
-struct FUN_00c8f510
+struct bhkRigidBodyCinfo_View4 // src: XBOX_RETAIL_PDB 0x8295e388 (old: FUN_00c8f510)
 {
     unsigned int value;
-    FUN_00c8f510();
-    ~FUN_00c8f510();
+    bhkRigidBodyCinfo_View4();
+    ~bhkRigidBodyCinfo_View4();
 };
 __forceinline void* __cdecl operator new(unsigned int size, AllocationManager& allocator)
 {
@@ -36,40 +36,41 @@ __forceinline void* __cdecl operator new(unsigned int size, AllocationManager& a
     return storage;
 }
 void __cdecl operator delete(void* memory, AllocationManager& allocator);
-struct FUN_00c8f5a0_Class
+struct bhkRigidBody_View13 // src: XBOX_RETAIL_PDB 0x8295b698 (old: FUN_00c8f5a0_Class)
 {
     void* virtualFunctions;
     unsigned int referenceCount;
     void* havokObject;
-    FUN_00c8f510* rigidBodyInfo;
-    void bhkRigidBody_CopyCinfo(FUN_00c8f510* arInfo);
-    FUN_00c8f510* GetOrCreateRigidBodyInfo(unsigned char* arCreated);
+    bhkRigidBodyCinfo_View4* rigidBodyInfo;
+    void bhkRigidBody_CopyCinfo(bhkRigidBodyCinfo_View4* arInfo);
+    bhkRigidBodyCinfo_View4* CreateCinfo(unsigned char* arCreated);
 };
 // @fnv 0x00c8f5a0
+// src: XBOX_RETAIL_PDB 0x8295e410
 // pdb: bhkRigidBody::CreateCinfo | bhkRigidBody.obj | retail, vtable slot, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-FUN_00c8f510* FUN_00c8f5a0_Class::GetOrCreateRigidBodyInfo(unsigned char* arCreated)
+bhkRigidBodyCinfo_View4* bhkRigidBody_View13::CreateCinfo(unsigned char* arCreated)
 {
     MemoryContextGuard context;
     const bool needsCreation = rigidBodyInfo == 0;
     *arCreated = needsCreation;
     if (needsCreation)
     {
-        rigidBodyInfo = new (DAT_011f6238) FUN_00c8f510();
+        rigidBodyInfo = new (DAT_011f6238) bhkRigidBodyCinfo_View4();
         if (havokObject)
             bhkRigidBody_CopyCinfo(rigidBodyInfo);
     }
     return rigidBodyInfo;
 }
 
-class C8F670Heap
+class MemoryManager_View20 // src: XBOX_RETAIL_PDB 0x82219368 (old: C8F670Heap)
 {
   public:
     void Deallocate(void* apMem);
 };
 
-extern C8F670Heap g_memoryManager;
+extern MemoryManager_View20 g_memoryManager;
 
 struct C8F670Allocator
 {
@@ -224,7 +225,7 @@ struct C8D9List
     }
 };
 
-class FUN_00c8d960_cls
+class bhkRigidBody_View11 // src: XBOX_RETAIL_PDB 0x8295c178 (old: FUN_00c8d960_cls)
 {
   public:
     virtual void v00();
@@ -290,7 +291,7 @@ class FUN_00c8d960_cls
 // pdb: bhkRigidBody::SaveBinary | bhkRigidBody.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: icount, plist, cinfo
-void FUN_00c8d960_cls::bhkRigidBody_SaveBinary(C8D9Stream* arStream)
+void bhkRigidBody_View11::bhkRigidBody_SaveBinary(C8D9Stream* arStream)
 {
     bool bCreated;
     C8D9HavokData* pkData = CreateHavokData(&bCreated);
@@ -337,7 +338,7 @@ struct DebugShape
     NiPoint3 pos;
 };
 
-extern void FUN_00458620(NiPoint3* dst, NiPoint3* src);
+extern void HK2NI_2(NiPoint3* dst, NiPoint3* src);
 extern void* BSTestObjects_CreateCoordinateJack(float afScale);
 
 struct WorldObject
@@ -402,11 +403,11 @@ struct WorldObject
     virtual void v57();
     virtual void v58();
     virtual void v59(void* out);
-    void* AddDebugNodeToWorld(void* apNode);
+    void* bhkWorldObject_CreateDisplayGeometry(void* apNode);
     void* bhkRigidBody_CreateDisplayGeometry(void* apNode);
 };
 
-// Gets a node from AddDebugNodeToWorld, creates a shape with 6.0f, sets its position, attaches it, and returns the node.
+// Gets a node from bhkWorldObject_CreateDisplayGeometry, creates a shape with 6.0f, sets its position, attaches it, and returns the node.
 // @fnv 0x00c8d2f0
 // src: XBOX_PDB 0x00c8d2f0
 // pdb: bhkRigidBody::CreateDisplayGeometry | bhkRigidBody.obj | retail, upstream name already matches, high
@@ -414,13 +415,13 @@ struct WorldObject
 // pdb locals: com, pcom, pnt
 void* WorldObject::bhkRigidBody_CreateDisplayGeometry(void* apNode)
 {
-    WorldObject* pDebugNode = (WorldObject*)AddDebugNodeToWorld(apNode);
+    WorldObject* pDebugNode = (WorldObject*)bhkWorldObject_CreateDisplayGeometry(apNode);
     if (pDebugNode != 0)
     {
         __m128 src;
         v59(&src);
         NiPoint3 p;
-        FUN_00458620(&p, (NiPoint3*)&src);
+        HK2NI_2(&p, (NiPoint3*)&src);
         DebugShape* __restrict pDebugShape = (DebugShape*)BSTestObjects_CreateCoordinateJack(6.0f);
         if (pDebugShape != 0)
         {

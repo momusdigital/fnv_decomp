@@ -2,7 +2,7 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/manager/hkpvehiclemanager.cpp
 
-class FUN_00d1df70
+class hkpKeyframedRigidMotion_View // src: XBOX_RETAIL_PDB 0x82a029f0 (old: FUN_00d1df70)
 {
   public:
     void removeReference();
@@ -12,11 +12,11 @@ class RefPtrArray
 {
     int m_iWordAt00;
     int m_iWordAt04;
-    FUN_00d1df70** m_items;
+    hkpKeyframedRigidMotion_View** m_items;
     int m_uiItemCount;
 
   public:
-    void Remove(FUN_00d1df70* pObj);
+    void Remove(hkpKeyframedRigidMotion_View* pObj);
 };
 
 // Finds pObj in m_items, removes it by moving the last element into its slot, decrements the count and releases a reference to pObj.
@@ -24,13 +24,13 @@ class RefPtrArray
 // pdb: hkpVehicleManager::removeVehicle | hkpVehicleManager.obj | debug, vtable slot, medium
 // pdb params: vehicle
 // pdb locals: assertBuf, ostr
-void RefPtrArray::Remove(FUN_00d1df70* pObj)
+void RefPtrArray::Remove(hkpKeyframedRigidMotion_View* pObj)
 {
     int count = m_uiItemCount;
     int idx = 0;
     if (count > 0)
     {
-        FUN_00d1df70** ppItem = m_items;
+        hkpKeyframedRigidMotion_View** ppItem = m_items;
         for (; idx < count; idx++, ppItem++)
         {
             if (*ppItem == pObj)
@@ -68,40 +68,40 @@ struct E426F0MemoryRouter
 extern "C" E426F0MemoryRouter& __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
-struct E426F0Object
+struct hkReferencedObject_View21 // src: XBOX_RETAIL_PDB 0x8295efd0 (old: E426F0Object)
 {
     void RetainReference() const;
 };
 
-static __forceinline void E426F0ObjectArray_construct(E426F0Object** p, int n, E426F0Object* const& e)
+static __forceinline void E426F0ObjectArray_construct(hkReferencedObject_View21** p, int n, hkReferencedObject_View21* const& e)
 {
         for (int i = 0; i < n; i++)
             p[i] = e;
     }
 
-static __forceinline void E426F0ObjectArray_AddBack(hkArrayBase<E426F0Object*>& self, E426F0Object* const& e)
+static __forceinline void E426F0ObjectArray_AddBack(hkArrayBase<hkReferencedObject_View21*>& self, hkReferencedObject_View21* const& e)
 {
         E426F0Allocator& alloc = hkMemoryRouter_getInstance().heap();
         if (self.m_iElementCount == self.getCapacity())
-            ResizeAudioStream(&alloc, (&self), sizeof(E426F0Object*));
+            ResizeAudioStream(&alloc, (&self), sizeof(hkReferencedObject_View21*));
         E426F0ObjectArray_construct(self.m_data + self.m_iElementCount, 1, e);
         self.m_iElementCount++;
     }
 
-struct E426F0Container
+struct hkpVehicleManager_View // src: XBOX_RETAIL_PDB 0x82b57f28 (old: E426F0Container)
 {
     int unk00;
     int unk04;
-    hkArrayBase<E426F0Object*> m_kTrackedObjects;
+    hkArrayBase<hkReferencedObject_View21*> m_kTrackedObjects;
 
-    void AddObject(E426F0Object* vehicle);
+    void AddObject(hkReferencedObject_View21* vehicle);
 };
 
 // @fnv 0x00e426f0
 // pdb: hkpVehicleManager::addVehicle | hkpVehicleManager.obj | retail, vtable slot, high
 // pdb params: vehicle
 // pdb locals: assertBuf, ostr
-void E426F0Container::AddObject(E426F0Object* vehicle)
+void hkpVehicleManager_View::AddObject(hkReferencedObject_View21* vehicle)
 {
     vehicle->RetainReference();
     E426F0ObjectArray_AddBack(m_kTrackedObjects, vehicle);
@@ -133,10 +133,10 @@ struct E42740MemoryRouter
 
 extern "C" E42740MemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-class E42740ReferencedObject
+class hkReferencedObject_View22 // src: XBOX_RETAIL_PDB 0x8295f080 (old: E42740ReferencedObject)
 {
   public:
-    virtual ~E42740ReferencedObject() throw()
+    virtual ~hkReferencedObject_View22() throw()
     {}
 
     void removeReference() const;
@@ -145,33 +145,34 @@ class E42740ReferencedObject
     short m_sReferenceCount;
 };
 
-static __forceinline void E42740ObjectArray_destroy(hkArrayBase<E42740ReferencedObject*>& self)
+static __forceinline void E42740ObjectArray_destroy(hkArrayBase<hkReferencedObject_View22*>& self)
 {
         E42740Allocator& alloc = hkMemoryRouter_getInstance().heap();
         self.m_iElementCount = 0;
         if ((self.m_iCapacityState & 0x80000000) == 0)
-            alloc.ReturnMemory(self.m_data, (self.m_iCapacityState & 0x3fffffff) * sizeof(E42740ReferencedObject*));
+            alloc.ReturnMemory(self.m_data, (self.m_iCapacityState & 0x3fffffff) * sizeof(hkReferencedObject_View22*));
         self.m_data = 0;
         self.m_iCapacityState = 0x80000000;
     }
 
 struct E42740ObjectArrayPolicy
 {
-    static __forceinline void destroy(hkArrayBase<E42740ReferencedObject*>& self) { E42740ObjectArray_destroy(self); }
+    static __forceinline void destroy(hkArrayBase<hkReferencedObject_View22*>& self) { E42740ObjectArray_destroy(self); }
 };
 
-class FUN_00e42740 : public E42740ReferencedObject
+class hkpVehicleManager_View4 : public hkReferencedObject_View22 // src: XBOX_RETAIL_PDB 0x82b57fb0 (old: FUN_00e42740)
 {
   public:
-    virtual ~FUN_00e42740() throw();
+    virtual ~hkpVehicleManager_View4() throw();
 
-    hkArray<E42740ReferencedObject*, E42740ObjectArrayPolicy> m_kTrackedObjects;
+    hkArray<hkReferencedObject_View22*, E42740ObjectArrayPolicy> m_kTrackedObjects;
 };
 
 // Destructor releases the reference held on each object in the array before the array is destroyed.
 // @fnv 0x00e42740
+// src: XBOX_RETAIL_PDB 0x82b57fb0
 // pdb: hkpVehicleManager::~hkpVehicleManager | hkpVehicleManager.obj | retail, object-file gap fill, high
-FUN_00e42740::~FUN_00e42740() throw()
+hkpVehicleManager_View4::~hkpVehicleManager_View4() throw()
 {
     int numObjects = m_kTrackedObjects.m_iElementCount;
     for (int i = 0; i < numObjects; i++)
@@ -250,7 +251,7 @@ struct LocalArray
     void* m_initialBuffer;
 };
 
-struct FUN_00e427b0_cls
+struct hkpVehicleManager_View5 // src: XBOX_RETAIL_PDB 0x82b58050 (old: FUN_00e427b0_cls)
 {
     int unk00;
     int unk04;
@@ -265,7 +266,7 @@ struct FUN_00e427b0_cls
 // pdb: hkpVehicleManager::stepVehicles | hkpVehicleManager.obj | retail, vtable slot, high
 // pdb params: stepInfo
 // pdb locals: cdInfo
-void FUN_00e427b0_cls::ProcessItems(ParamObj* stepInfo)
+void hkpVehicleManager_View5::ProcessItems(ParamObj* stepInfo)
 {
     LocalArray buffer;
     buffer.m_data = 0;

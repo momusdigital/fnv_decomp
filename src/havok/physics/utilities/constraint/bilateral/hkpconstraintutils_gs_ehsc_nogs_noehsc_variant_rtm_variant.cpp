@@ -45,13 +45,13 @@ struct CloneDataA : CloneDataBase
     Block5 unk80;
     Block5b unk94;
     Block5 unka8;
-    CloneDataA* FUN_00d4f2a0();
+    CloneDataA* hkpRagdollLimitsData_Constructor();
     void hkpRagdollLimitsData_setConeLimitStabilization(hkBool flag);
 };
 struct CloneDataB : CloneDataBase
 {
     Block5 unk80;
-    CloneDataB* FUN_00d52fc0();
+    CloneDataB* hkpHingeLimitsData_Constructor();
 };
 struct SourceDataHeader
 {
@@ -95,7 +95,7 @@ struct Instance : hkReferencedObject
     void* unk14;
     void* unk18;
     unsigned char unk1c;
-    Instance* FUN_00cf3ea0(void* entityA, void* entityB, CloneDataBase* data, int priority);
+    Instance* hkpConstraintInstance_Constructor(void* entityA, void* entityB, CloneDataBase* data, int priority);
 };
 inline void* hkAlloc(int size)
 {
@@ -112,7 +112,7 @@ class FnvSink
     virtual void Slot2() throw();
     virtual void Write(int level, unsigned int hash, const char* msg, const char* file, int line) throw();
 };
-extern FnvSink* DAT_01268360;
+extern FnvSink* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 class MsgWriter
 {
   public:
@@ -183,7 +183,7 @@ struct FnvHolder2 : FnvHolder
 struct Conv
 {
     __m128 m;
-    void setTransformedPos_00c7f640(__m128* src, __m128* arg);
+    void hkVector4_setTransformedPos(__m128* src, __m128* arg);
 };
 // Constraint pivots followed by their transformed positions.
 struct WorkVectors
@@ -294,11 +294,11 @@ __forceinline const hkVector4& hkpRigidBody::getCenterOfMassLocal()
 }
 
 // @fnv 0x00e5a800
-// src: GUESS 0x00e5a800 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b760b0
 // pdb: hkpConstraintUtils::setHingePivotToOptimalPosition | hkpConstraintUtils.obj | retail, object-file run extension, low
 // pdb params: constraint
 // pdb locals: assertBuf, ostr, invRot, inertiaLocA, inertiaLocB
-void __cdecl Object_ProcessAndReturnValue_00e5a800(Instance* constraint)
+void __cdecl hkpConstraintUtils_setHingePivotToOptimalPosition(Instance* constraint)
 {
     SourceData* data = constraint->unk0c;
     hkpSetLocalTransformsConstraintAtom* transformsAtom = 0;

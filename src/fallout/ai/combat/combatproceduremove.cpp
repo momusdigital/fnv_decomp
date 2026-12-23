@@ -21,20 +21,20 @@
 // pdb: CombatProcedureMove::`scalar deleting destructor' | CombatProcedureMove.obj | retail, vtable slot, high
 void* CombatProcedureMove::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_009d6ba0();
+    CombatProcedureMove_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_009d7bd0_shell
+struct CombatState_View68 // src: XBOX_DEBUG_PDB 0x82dafef8 (old: FUN_009d7bd0_shell)
 {
     bool IsFlagSet(unsigned int flags);
 };
 
 // Tests whether the bit selected by flags is set in the 32-bit mask at offset 0x90 of this object.
 // @fnv 0x009d7bd0
-bool FUN_009d7bd0_shell::IsFlagSet(unsigned int flags)
+bool CombatState_View68::IsFlagSet(unsigned int flags)
 {
     return ((1 << flags) & *(unsigned int*)((char*)this + 0x90)) ? true : false;
 }
@@ -80,13 +80,13 @@ void CombatProcedureMove::ClearTargetRef(TESObjectREFR* apRef)
     }
 }
 
-struct FUN_009d6c80_shell
+struct CombatState_View12 // src: XBOX_DEBUG_PDB 0x82d64d80 (old: FUN_009d6c80_shell)
 {
     void CombatState_UnreserveSecondaryCoverLocation();
 };
 struct IMH
 {
-    FUN_009d6c80_shell* CombatController_GetCombatState();
+    CombatState_View12* CombatController_GetCombatState();
 };
 // If the bool at offset 0x54 is set, calls FUN_009d6c80 through the object at offset 4 and clears the flag.
 // @fnv 0x009d84b0
@@ -107,7 +107,7 @@ struct IMH
 {
     Tile* CombatController_GetCombatState();
 };
-struct FUN_009d7c20_shell
+struct CombatState_View21 // src: XBOX_DEBUG_PDB 0x82d64c88 (old: FUN_009d7c20_shell)
 {
     void CombatState_ReserveSecondaryCoverLocation();
 };
@@ -120,7 +120,7 @@ void CombatProcedureMove::FinishedPlanning()
 {
     if (eState == 2 || eState == 3)
     {
-        reinterpret_cast<fnv_009d84e0::FUN_009d7c20_shell*>(reinterpret_cast<fnv_009d84e0::IMH*>(pCombatController)->CombatController_GetCombatState())
+        reinterpret_cast<fnv_009d84e0::CombatState_View21*>(reinterpret_cast<fnv_009d84e0::IMH*>(pCombatController)->CombatController_GetCombatState())
             ->CombatState_ReserveSecondaryCoverLocation();
         bReservedSecondaryLocation = true;
     }
@@ -155,10 +155,10 @@ void CombatProcedureMove::UpdateCombatMovement()
 
 
 // @fnv 0x009d8880
-// src: XBOX_PDB 0x009d8880
+// src: XBOX_RETAIL_PDB 0x82742d70 (was XBOX_PDB)
 // pdb: CombatProcedureMove::SaveGame | CombatProcedureMove.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
-void CombatProcedureMove::SaveGame_009d8880(BGSSaveFormBuffer* apSaveGameBuffer)
+void CombatProcedureMove::CombatProcedureMove_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatProcedure::SaveGame(apSaveGameBuffer);
 
@@ -192,10 +192,10 @@ void CombatProcedureMove::SaveGame_009d8880(BGSSaveFormBuffer* apSaveGameBuffer)
 
 
 // @fnv 0x009d89a0
-// src: XBOX_PDB 0x009d89a0
+// src: XBOX_RETAIL_PDB 0x82742578 (was XBOX_PDB)
 // pdb: CombatProcedureMove::LoadGame | CombatProcedureMove.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void CombatProcedureMove::LoadGame_009d89a0(BGSLoadFormBuffer* apLoadGameBuffer)
+void CombatProcedureMove::CombatProcedureMove_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatProcedure::LoadGame(apLoadGameBuffer);
 
@@ -399,7 +399,7 @@ struct TargetActor
 };
 struct ResultValue
 {
-    void* BuildAvoidanceNodes();
+    void* CombatThreatMap_CreateAvoidNodeArray();
     void* CombatGroup_CreateFlankingAvoidNodeArray();
     void* CombatGroup_CreateMovementAvoidNodeArray(void*);
 };
@@ -407,7 +407,7 @@ struct ManagerValue
 {
     ResultValue* FUN_00825c00(void*);
 };
-extern ManagerValue* DAT_011f1958;
+extern ManagerValue* pCombatManager; // src: XBOX_RETAIL_PDB 0x8308a408 (old: DAT_011f1958)
 extern const float DAT_01012054;
 extern float CombatTimer_GetTimer();
 struct OutputValue
@@ -432,8 +432,8 @@ struct ModeValue
     unsigned char enabled;
     int unk04;
 };
-extern ModeValue DAT_011a5650[];
-// Calls the vtable getter on the holder, updates the target, and writes values to output depending on unk3c and DAT_011a5650[unk3c].enabled.
+extern ModeValue CombatLocationData[]; // src: XBOX_RETAIL_PDB 0x8302d750 (confidence: medium) (old: DAT_011a5650)
+// Calls the vtable getter on the holder, updates the target, and writes values to output depending on unk3c and CombatLocationData[unk3c].enabled.
 // @fnv 0x009d82e0
 // pdb: CombatProcedureMove::CreateAvoidNodeArray | CombatProcedureMove.obj | debug, call graph, medium
 // pdb params: arspAvoidNodeArray
@@ -443,7 +443,7 @@ void CombatProcedureMove::UpdateOutput(OutputValue* output)
     TargetActor* holder = reinterpret_cast<TargetActor*>(reinterpret_cast<CombatProcedureEngageTarget*>(this)->CombatProcedure_GetAttacker());
     Holder* target = reinterpret_cast<IMValue*>(pCombatController)->CombatController_GetCombatState();
     output->Assign(
-        DAT_011f1958->FUN_00825c00(holder->vtable->get(holder, holder, DAT_01012054))->BuildAvoidanceNodes());
+        pCombatManager->FUN_00825c00(holder->vtable->get(holder, holder, DAT_01012054))->CombatThreatMap_CreateAvoidNodeArray());
     target->SetValue(CombatTimer_GetTimer());
     void* actor = 0;
     switch (static_cast<int>(iLocation))
@@ -453,10 +453,10 @@ void CombatProcedureMove::UpdateOutput(OutputValue* output)
         break;
     case 0:
     case 1:
-        actor = reinterpret_cast<CombatProcedureEngageTarget*>(this)->GetTarget_00996e00();
+        actor = reinterpret_cast<CombatProcedureEngageTarget*>(this)->CombatProcedure_GetTarget();
         break;
     }
-    if (DAT_011a5650[iLocation].enabled)
+    if (CombatLocationData[iLocation].enabled)
     {
         output->Assign(
             reinterpret_cast<IMValue*>(pCombatController)->FUN_004fb070(holder, reinterpret_cast<MemberValue*>(&startTransform)->FUN_006815c0(0.0f, output->Modelloader_GetReferencedThis()))->CombatGroup_CreateMovementAvoidNodeArray(actor));
@@ -486,8 +486,8 @@ struct MoveSetting
 {
     float* Float();
 };
-extern MoveSetting originalRuntimeFloatSetting461, originalRuntimeFloatSetting390, originalRuntimeFloatSetting389,
-    originalRuntimeFloatSetting391, originalRuntimeFloatSetting460, g_011cfad4;
+extern MoveSetting fCombatSearchCheckInvestigateInitialTime, fTargetMovedCoveredMoveRepathLength, fTargetMovedRepathLength,
+    fTargetMovedRepathLengthLow, fCombatSearchCheckInvestigateMaxDistance, fCombatSearchCheckInvestigateTime;
 struct MoveRef
 {
     virtual void slot000();
@@ -749,10 +749,10 @@ struct ByteAndFlagState
 extern ByteAndFlagState MoveModes[];
 extern bool DAT_011a5bfc;
 // @fnv 0x009d6ca0
-// src: XBOX_PDB 0x009d6ca0
+// src: XBOX_RETAIL_PDB 0x822549a0 (was XBOX_PDB)
 // pdb: CombatProcedureMove::Update | CombatProcedureMove.obj | retail, string-set bridge, high
 // pdb locals: eattackerProcessLevel, ptarget, pcombatState, pattacker, bcreateNewPath, bforceComplete, prequest, pcoveredMoveRequest, pcombatCoverLocation, coverLocation, psecondaryCoverLocation, pcoverLocation, frepathDistanceSquared, etargetProcessLevel, targetWorldLocation, ptargetRefActor, attackerWorldLoc, targetWorldLoc, icurrentNode, fminAdvanceDistance, previousNodeLocation, nextNodeLocation, fpathLength, bdone ...
-void CombatProcedureMove::Update_009d6ca0()
+void CombatProcedureMove::CombatProcedureMove_Update()
 {
     bool changed3;
     bool stop5;
@@ -768,7 +768,7 @@ void CombatProcedureMove::Update_009d6ca0()
         if (!Begin())
             return;
         if (iLocation == 15)
-            reinterpret_cast<MoveTimer*>(&CheckDestinationTimer)->Set(*originalRuntimeFloatSetting461.Float());
+            reinterpret_cast<MoveTimer*>(&CheckDestinationTimer)->Set(*fCombatSearchCheckInvestigateInitialTime.Float());
         break;
     case 1:
     case 2:
@@ -877,10 +877,10 @@ void CombatProcedureMove::Update_009d6ca0()
             float distance8 = 0.0f;
             if (!actorStatus5 && !targetStatus8)
                 distance8 = eState == 2
-                                ? *originalRuntimeFloatSetting390.Float() * *originalRuntimeFloatSetting390.Float()
-                                : *originalRuntimeFloatSetting389.Float() * *originalRuntimeFloatSetting389.Float();
+                                ? *fTargetMovedCoveredMoveRepathLength.Float() * *fTargetMovedCoveredMoveRepathLength.Float()
+                                : *fTargetMovedRepathLength.Float() * *fTargetMovedRepathLength.Float();
             else
-                distance8 = *originalRuntimeFloatSetting391.Float() * *originalRuntimeFloatSetting391.Float();
+                distance8 = *fTargetMovedRepathLengthLow.Float() * *fTargetMovedRepathLengthLow.Float();
             if (distance8 < locationB.Distance(startTransform))
             {
                 startTransform = locationB;
@@ -979,13 +979,13 @@ void CombatProcedureMove::Update_009d6ca0()
         {
             MoveLoc loc = actorsB->Location();
             if (loc.Distance(startTransform) <
-                *originalRuntimeFloatSetting460.Float() * *originalRuntimeFloatSetting460.Float())
+                *fCombatSearchCheckInvestigateMaxDistance.Float() * *fCombatSearchCheckInvestigateMaxDistance.Float())
             {
                 MoveProbe request(startTransform);
                 if (Probe(&request, loc.Point(), 0, 0))
                     stop5 = true;
             }
-            reinterpret_cast<MoveTimer*>(&CheckDestinationTimer)->Set(*g_011cfad4.Float());
+            reinterpret_cast<MoveTimer*>(&CheckDestinationTimer)->Set(*fCombatSearchCheckInvestigateTime.Float());
         }
         if (stop5)
             actorsB->Stop();
@@ -1170,7 +1170,7 @@ struct SpecialRequest052
     int unk10c;
     SpecialRequest052();
     ~SpecialRequest052();
-    void FUN_00705b10(int);
+    void InterfaceManager_SetDragDroppingState(int);
 };
 // Actor methods at 0x008b38d0 and 0x008b3820 are absent from the shared API; inherit its layout and virtual slots.
 class CombatMovementRequestAccess : public Actor
@@ -1182,7 +1182,7 @@ public:
 struct LocationMember052
 {
     NiPoint3* FUN_006815c0();
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* TESForm_GetFormID();
     void FUN_0098ddd0(NiPoint3*);
     int unk00, unk04, unk08, unk0c;
 };
@@ -1196,7 +1196,7 @@ struct State052
 struct Holder052
 {
     State052* FUN_007058c0();
-    bool FUN_00461580(int);
+    bool TESActorBaseData_GetFlagBit(int);
     float CombatState_GetLocationTargetDistance();
     bool IsFlagSet(int);
     void BuildCoveredMoveRequest(SpecialRequest052*);
@@ -1234,8 +1234,8 @@ struct Output052
     Avoid052* Modelloader_GetReferencedThis();
     void Assign(Avoid052*);
 };
-extern Setting DAT_011cf120, DAT_011cf4e0;
-struct Ref052
+extern Setting fMovementNearTargetAvoidCost, fMovementNearTargetAvoidRadius; // src: XBOX_RETAIL_PDB 0x8301646c (old: DAT_011cf120)
+struct NiPointer_View76 // src: XBOX_DEBUG_PDB 0x824b9cc0 (confidence: medium) (old: Ref052)
 {
     int value;
     void FUN_0066b0d0(void*);
@@ -1253,7 +1253,7 @@ bool CombatProcedureMove::CreatePath(Output052* arspAvoidNodeArray)
     bool d;
     float g;
     ::Actor* a = reinterpret_cast<CombatProcedureEngageTarget*>(this)->CombatProcedure_GetAttacker();
-    void* c = reinterpret_cast<CombatProcedureEngageTarget*>(this)->GetTarget_00996e00();
+    void* c = reinterpret_cast<CombatProcedureEngageTarget*>(this)->CombatProcedure_GetTarget();
     Holder052* k = reinterpret_cast<Manager052*>(pCombatController)->CombatController_GetCombatState();
     int b = 3;
     NiPoint3 h = DAT_011f426c;
@@ -1270,12 +1270,12 @@ bool CombatProcedureMove::CreatePath(Output052* arspAvoidNodeArray)
         break;
     }
     State052* i = k->FUN_007058c0();
-    if (i && i->type == 1 && !k->FUN_00461580(256) && iLocation != 8 && i->location.GetHavokWorldObjectCountInSceneGraph_0084e3a0() == a->TESObjectREFR_GetSpace())
+    if (i && i->type == 1 && !k->TESActorBaseData_GetFlagBit(256) && iLocation != 8 && i->location.TESForm_GetFormID() == a->TESObjectREFR_GetSpace())
     {
         h = *i->location.FUN_006815c0();
         g = k->CombatState_GetLocationTargetDistance();
         NiPoint3 delta = h - *static_cast<const ::Actor*>(a)->GetPos();
-        if (delta.FUN_004a7290() > g * g)
+        if (delta.NiPoint3_SqrLength() > g * g)
             g = 0.0f;
     }
     request = 0.0f;
@@ -1285,23 +1285,23 @@ bool CombatProcedureMove::CreatePath(Output052* arspAvoidNodeArray)
     {
         NiPoint3 position = CombatUtilities_ComputeFaceTargetLocation(a, reinterpret_cast<::Actor*>(pTargetRef), reinterpret_cast<LocationMember052*>(&startTransform)->FUN_006815c0(), DAT_01012054);
         Location052 location(position, a);
-        if (location.IsValidLocation(a->FUN_008be1b0()) &&
+        if (location.IsValidLocation(a->Actor_GetRadius()) &&
             CombatUtilities_CalculateLOS(a, reinterpret_cast<::Actor*>(pTargetRef), &position, reinterpret_cast<LocationMember052*>(&startTransform)->FUN_006815c0(), 0, -1))
         {
             reinterpret_cast<LocationMember052*>(&CurrentDestination)->FUN_0098ddd0(&position);
             if (!arspAvoidNodeArray->Modelloader_GetReferencedThis())
                 arspAvoidNodeArray->Assign(new Avoid052);
             arspAvoidNodeArray->Modelloader_GetReferencedThis()->AppendNode(
-                PathingAvoidNode(*reinterpret_cast<const ::Actor*>(pTargetRef)->GetPos(), *DAT_011cf4e0.Setting_Float_00403e20(), *DAT_011cf120.Setting_Float_00403e20()));
+                PathingAvoidNode(*reinterpret_cast<const ::Actor*>(pTargetRef)->GetPos(), *fMovementNearTargetAvoidRadius.Setting_Float_2(), *fMovementNearTargetAvoidCost.Setting_Float_2()));
         }
     }
     void* e = 0;
     Request052 j;
     SpecialRequest052 f;
-    if (DAT_011a5bfc && (unsigned char)DAT_011a5650[iLocation].unk02 && k->IsFlagSet(1) && !a->FUN_00931850())
+    if (DAT_011a5bfc && (unsigned char)CombatLocationData[iLocation].unk02 && k->IsFlagSet(1) && !a->MobileObject_GetProcessLevel())
     {
         k->BuildCoveredMoveRequest(&f);
-        f.FUN_00705b10(iLocation);
+        f.InterfaceManager_SetDragDroppingState(iLocation);
         e = &f;
     }
     else
@@ -1312,7 +1312,7 @@ bool CombatProcedureMove::CreatePath(Output052* arspAvoidNodeArray)
         request = -request;
         d = true;
     }
-    static_cast<CombatMovementRequestAccess*>(a)->BuildPathingRequest(e, reinterpret_cast<LocationMember052*>(&CurrentDestination)->FUN_006815c0(), reinterpret_cast<LocationMember052*>(&CurrentDestination)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), request, arspAvoidNodeArray->Modelloader_GetReferencedThis());
+    static_cast<CombatMovementRequestAccess*>(a)->BuildPathingRequest(e, reinterpret_cast<LocationMember052*>(&CurrentDestination)->FUN_006815c0(), reinterpret_cast<LocationMember052*>(&CurrentDestination)->TESForm_GetFormID(), request, arspAvoidNodeArray->Modelloader_GetReferencedThis());
     ((Request052*)e)->PathingRequest_SetCenterRadius(h, g);
     if (d)
         ((Request052*)e)->SetUseSoft(0);
@@ -1322,8 +1322,8 @@ bool CombatProcedureMove::CreatePath(Output052* arspAvoidNodeArray)
         return false;
     }
     iCurrentNode = -1;
-    reinterpret_cast<Ref052*>(&spQueuedPathingRequest)->FUN_0066b0d0(static_cast<CombatMovementRequestAccess*>(a)->Actor_GetCurrentPathingRequest());
-    reinterpret_cast<CombatProcedureEngageTarget*>(this)->SetMoveMode_00996e20(b);
+    reinterpret_cast<NiPointer_View76*>(&spQueuedPathingRequest)->FUN_0066b0d0(static_cast<CombatMovementRequestAccess*>(a)->Actor_GetCurrentPathingRequest());
+    reinterpret_cast<CombatProcedureEngageTarget*>(this)->CombatProcedure_SetMoveMode(b);
     return true;
 }
 
@@ -1460,7 +1460,7 @@ struct DebugReference
     virtual void slot124();
     virtual const DebugPoint& GetDebugPosition();
     DebugReference* TESObjectREFR_GetSpace();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
     int GetFormEditorIDLength();
     const char* TESObjectREFR_GetFullName();
 };
@@ -1471,12 +1471,12 @@ struct DebugOwner
 struct DebugLocation
 {
     DebugPoint& FUN_006815c0();
-    DebugReference* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    DebugReference* TESForm_GetFormID();
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
 };
 struct DebugTimer
 {
-    float FUN_00435e00();
+    float CombatTimeStamp_ElapsedTime();
     float CombatTimer_GetTargetTime();
     bool CombatTimer_IsSet();
     float start, duration;
@@ -1507,16 +1507,16 @@ void CombatProcedureMove::PrintDebugInfo(DebugDisplay* apDebugText, int aeLocati
         break;
     case 2:
         apDebugText->Print(aeLocation, aeJustify, "MOVING_USING_COVER");
-        apDebugText->Print(aeLocation, aeJustify, "Check Cover Timer: %.02f/%.02f", reinterpret_cast<DebugTimer*>(&CheckCoverTimer)->FUN_00435e00(), reinterpret_cast<DebugTimer*>(&CheckCoverTimer)->CombatTimer_GetTargetTime());
+        apDebugText->Print(aeLocation, aeJustify, "Check Cover Timer: %.02f/%.02f", reinterpret_cast<DebugTimer*>(&CheckCoverTimer)->CombatTimeStamp_ElapsedTime(), reinterpret_cast<DebugTimer*>(&CheckCoverTimer)->CombatTimer_GetTargetTime());
         break;
     case 3:
         apDebugText->Print(aeLocation, aeJustify, "HIDING_BEHIND_COVER");
-        apDebugText->Print(aeLocation, aeJustify, "Hiding Timer: %.02f/%.02f", reinterpret_cast<DebugTimer*>(&HidingTimer)->FUN_00435e00(), reinterpret_cast<DebugTimer*>(&HidingTimer)->CombatTimer_GetTargetTime());
-        apDebugText->Print(aeLocation, aeJustify, "Check Cover Timer: %.02f/%.02f", reinterpret_cast<DebugTimer*>(&CheckCoverTimer)->FUN_00435e00(), reinterpret_cast<DebugTimer*>(&CheckCoverTimer)->CombatTimer_GetTargetTime());
+        apDebugText->Print(aeLocation, aeJustify, "Hiding Timer: %.02f/%.02f", reinterpret_cast<DebugTimer*>(&HidingTimer)->CombatTimeStamp_ElapsedTime(), reinterpret_cast<DebugTimer*>(&HidingTimer)->CombatTimer_GetTargetTime());
+        apDebugText->Print(aeLocation, aeJustify, "Check Cover Timer: %.02f/%.02f", reinterpret_cast<DebugTimer*>(&CheckCoverTimer)->CombatTimeStamp_ElapsedTime(), reinterpret_cast<DebugTimer*>(&CheckCoverTimer)->CombatTimer_GetTargetTime());
         break;
     }
     DebugPoint position = reinterpret_cast<DebugLocation*>(&startTransform)->FUN_006815c0();
-    DebugReference* cell = reinterpret_cast<DebugLocation*>(&startTransform)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    DebugReference* cell = reinterpret_cast<DebugLocation*>(&startTransform)->TESForm_GetFormID();
     if (cell && cell != reinterpret_cast<DebugOwner*>(pCombatController)->GetFieldBC()->TESObjectREFR_GetSpace())
         apDebugText->Print(aeLocation, aeJustify, "Destination: %s (%.02f,%.02f,%.02f)", cell->GetDebugName(), position.x, position.y,
                        position.z);
@@ -1526,11 +1526,11 @@ void CombatProcedureMove::PrintDebugInfo(DebugDisplay* apDebugText, int aeLocati
     {
         DebugPoint targetPosition = reinterpret_cast<DebugReference*>(pTargetRef)->GetDebugPosition();
         apDebugText->Print(aeLocation, aeJustify, "Target: '%s' (%08X) - Position: (%.02f,%.02f,%.02f)",
-                       reinterpret_cast<DebugReference*>(pTargetRef)->GetFormEditorIDLength() ? reinterpret_cast<DebugReference*>(pTargetRef)->GetDebugName() : reinterpret_cast<DebugReference*>(pTargetRef)->TESObjectREFR_GetFullName(), reinterpret_cast<DebugReference*>(pTargetRef)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
+                       reinterpret_cast<DebugReference*>(pTargetRef)->GetFormEditorIDLength() ? reinterpret_cast<DebugReference*>(pTargetRef)->GetDebugName() : reinterpret_cast<DebugReference*>(pTargetRef)->TESObjectREFR_GetFullName(), reinterpret_cast<DebugReference*>(pTargetRef)->TESForm_GetFormID(),
                        targetPosition.x, targetPosition.y, targetPosition.z);
     }
     if (reinterpret_cast<DebugTimer*>(&CheckDestinationTimer)->CombatTimer_IsSet())
-        apDebugText->Print(aeLocation, aeJustify, "Check Destination Timer: %.02f/%.02f", reinterpret_cast<DebugTimer*>(&CheckDestinationTimer)->FUN_00435e00(),
+        apDebugText->Print(aeLocation, aeJustify, "Check Destination Timer: %.02f/%.02f", reinterpret_cast<DebugTimer*>(&CheckDestinationTimer)->CombatTimeStamp_ElapsedTime(),
                        reinterpret_cast<DebugTimer*>(&CheckDestinationTimer)->CombatTimer_GetTargetTime());
 }
 
@@ -1559,12 +1559,13 @@ struct CommandTarget
 
 // Resolves the saved target form and restores the movement request when active5C is set.
 // @fnv 0x009d8ad0
+// src: XBOX_RETAIL_PDB 0x82742eb0
 // pdb: CombatProcedureMove::InitLoadGame | CombatProcedureMove.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 // pdb locals: pattacker
 
 // src: XBOX_PDB 0x009d8ad0
-void CombatProcedureMove::InitLoadGame_009d8ad0(unsigned int apLoadGameBuffer)
+void CombatProcedureMove::CombatProcedureMove_InitLoadGame(unsigned int apLoadGameBuffer)
 {
     ::Actor* context = reinterpret_cast<CombatProcedureEngageTarget*>(this)->CombatProcedure_GetAttacker();
 

@@ -35,7 +35,7 @@ class NiCullingProcess
 
     const NiCamera* GetCamera() const;
     void NiCullingProcess_SetFrustum(void* kFrustum);
-    void BSCullingProcess_Process_00c4f070(NiNodeX* apCamera, NiAVObject* apScene, int apVisibleSet);
+    void BSCullingProcess_Process_2(NiNodeX* apCamera, NiAVObject* apScene, int apVisibleSet);
 
     // Gamebryo's members (allocations of the derived cullers: 0x90 bytes up to BSCullingProcess's own at +0x90).
     const bool m_bUseVirtualAppend;  // +0x04

@@ -77,9 +77,9 @@ public:
     VehiclePacketLocal_00e2* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(VehiclePacketLocal_00e2* vector);
     void __thiscall SetQuaternionComponentsFromVector(const VehiclePacketLocal_00e2* vector);
-    VehiclePacketLocal_00e2& ComputeValue_00e531a0(int parameter);
-    VehiclePacketLocal_00e2 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    VehiclePacketLocal_00e2& hkaNURBS_Point_OperatorAddAssign(int parameter);
+    VehiclePacketLocal_00e2 hkaNURBS_Point_OperatorAdd(int parameter);
+    void hkQuaternion_normalize_2();
 
     void operator=(const VehiclePacketLocal_00e2& vector);
     float& operator()(int index);
@@ -275,7 +275,7 @@ struct Motion
     int unkBC;
     VehiclePacketLocal_00e2 m_kInertiaAndMassInv;
 
-    float FUN_00c86430() const;
+    float hkpMotion_getMass() const;
     __forceinline SimdReal getMassInv() const
     {
         return m_kInertiaAndMassInv.getSimdAt3();
@@ -344,7 +344,7 @@ struct RigidBody
 
     __forceinline float GetMassValue() const
     {
-        return m_pMotionState.FUN_00c86430();
+        return m_pMotionState.hkpMotion_getMass();
     }
     __forceinline SimdReal getMassInv() const
     {

@@ -213,7 +213,7 @@ int __cdecl ForwardVTableCall(DummyVTable_00aff9d0* apObject, int aiArg1, int ai
     return apObject->v44(aiArg1, aiArg2);
 }
 
-struct FUN_005d43c0_
+struct BSFile_View8 // src: XBOX_DEBUG_PDB 0x83005080 (old: FUN_005d43c0_)
 {
     void* BSFile_GetDevice();
 };
@@ -221,7 +221,7 @@ struct FUN_005d43c0_
 // @fnv 0x005d43c0
 // src: XBOX_PDB 0x005d43c0
 // pdb: BSFile::GetDevice | BSFile.obj | debug, upstream name already matches, high
-void* FUN_005d43c0_::BSFile_GetDevice()
+void* BSFile_View8::BSFile_GetDevice()
 {
     return (char*)this + 0x44;
 }
@@ -346,7 +346,7 @@ unsigned int FUN_00affc90_t::ReadUntilTerminator(char* pBuffer, unsigned int max
     return itotal;
 }
 
-struct S_00aff2a0_Class
+struct BSFile_View4 // src: XBOX_RETAIL_PDB 0x828156a0 (old: S_00aff2a0_Class)
 {
     virtual void v00();
 
@@ -371,7 +371,7 @@ struct S_00aff2a0_Class
 // src: XBOX_PDB 0x00aff2a0
 // pdb: BSFile::OpenByFilePointer | BSFile.obj | retail, upstream name already matches, high
 // pdb params: apFile
-unsigned char __thiscall S_00aff2a0_Class::BSFile_OpenByFilePointer(int apFile)
+unsigned char __thiscall BSFile_View4::BSFile_OpenByFilePointer(int apFile)
 {
     if ((bool)(int)(unk24 != 0))
     {
@@ -460,7 +460,7 @@ struct FUN_00affaf0_W
     unsigned int(__cdecl* m_pfnWrite)(void* self, unsigned int h, unsigned int n, int* flag, int x);
 };
 
-struct FUN_00affaf0_cls : public BSFile
+struct BSFile_View14 : public BSFile // src: XBOX_DEBUG_PDB 0x83004c30 (confidence: medium) (old: FUN_00affaf0_cls)
 {
     unsigned int BSFile_Write(FUN_00affaf0_H* a1, bool b);
 };
@@ -470,7 +470,7 @@ struct FUN_00affaf0_cls : public BSFile
 // pdb: BSFile::Write | BSFile.obj | debug, vtable slot, medium
 // pdb params: arString, abBinary
 // pdb locals: ibytesWritten
-unsigned int FUN_00affaf0_cls::BSFile_Write(FUN_00affaf0_H* pEntry, bool bIncrement)
+unsigned int BSFile_View14::BSFile_Write(FUN_00affaf0_H* pEntry, bool bIncrement)
 {
     unsigned int key;
     unsigned int h4;

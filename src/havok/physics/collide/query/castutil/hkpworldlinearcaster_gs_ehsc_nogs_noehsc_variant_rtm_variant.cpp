@@ -38,7 +38,7 @@ struct NodeMatcher
     virtual void v00();
     virtual unsigned char* Match(SlotRecord** ppRecord, int aKey, int aSlot);
 };
-struct FUN_00cfae50_cls
+struct hkpWorldLinearCaster // src: XBOX_RETAIL_PDB 0x829d66d8 (old: FUN_00cfae50_cls)
 {
     int unk00;
     int unk04;
@@ -133,7 +133,7 @@ __forceinline float S_00cfaed0_Length(__m128 d)
                  _mm_sqrt_ss(_mm_add_ss(_mm_shuffle_ps(sq, sq, 0xaa), _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq))));
     return r;
 }
-struct S_00cfaed0_This;
+struct hkpWorldLinearCaster_View;
 struct S_00cfaed0_Iface;
 struct S_00cfaed0_IfaceP
 {
@@ -172,9 +172,9 @@ struct S_00cfaed0_Iface
     virtual void v18();
     virtual void v19();
     virtual void v1a();
-    virtual void v1b(S_00cfaed0_Info* info, S_00cfaed0_This* t);
+    virtual void v1b(S_00cfaed0_Info* info, hkpWorldLinearCaster_View* t);
 };
-struct S_00cfaed0_This
+struct hkpWorldLinearCaster_View // src: XBOX_RETAIL_PDB 0x829d6790 (old: S_00cfaed0_This)
 {
     int unk00;
     S_00cfaed0_P3* p3;
@@ -190,7 +190,7 @@ struct S_00cfaed0_This
     float f80;
     float f84;
     int p6;
-    void ComputeValues_00cfaed0(S_00cfaed0_Iface* p1, S_00cfaed0_P2* a2, S_00cfaed0_P3* a3, int a4, S_00cfaed0_P5* a5, int a6,
+    void hkpWorldLinearCaster_linearCast(S_00cfaed0_Iface* p1, S_00cfaed0_P2* a2, S_00cfaed0_P3* a3, int a4, S_00cfaed0_P5* a5, int a6,
                       int a7, int a8, int a9);
 };
 
@@ -228,11 +228,11 @@ struct S_00cfaed0_Vec
     }
 };
 // @fnv 0x00cfaed0
-// src: GUESS 0x00cfaed0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829d6790
 // pdb: hkpWorldLinearCaster::linearCast | hkpWorldLinearCaster.obj | retail, object-file run extension, low
 // pdb params: broadphase, collA, input, filter, collInput, config, m_broadPhaseCache, castCollector, startPointCollector
 // pdb locals: ci, assertBuf, ostr, aabb
-void S_00cfaed0_This::ComputeValues_00cfaed0(S_00cfaed0_Iface* p1, S_00cfaed0_P2* a2, S_00cfaed0_P3* a3, int a4,
+void hkpWorldLinearCaster_View::hkpWorldLinearCaster_linearCast(S_00cfaed0_Iface* p1, S_00cfaed0_P2* a2, S_00cfaed0_P3* a3, int a4,
                                    S_00cfaed0_P5* a5, int a6, int a7, int a8, int a9)
 {
     *(volatile int*)&p8 = a8;

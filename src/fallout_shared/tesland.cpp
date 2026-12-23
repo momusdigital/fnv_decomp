@@ -17,18 +17,18 @@ bool TESLandFlagsView::TESPackage_GetLockDoorsAtStart()
         return false;
 }
 
-extern int DAT_0102de10;
+extern int TESChildCell_vftable; // src: EXE 0x0102de10 (old: DAT_0102de10)
 
-struct FUN_00533240_helper
+struct TESChildCell_View2 // src: XBOX_DEBUG_PDB 0x826a18e0 (old: FUN_00533240_helper)
 {
     int* vtable;
-    FUN_00533240_helper* InitVtable();
+    TESChildCell_View2* InitVtable();
 };
 
 // @fnv 0x00533240
-FUN_00533240_helper* FUN_00533240_helper::InitVtable()
+TESChildCell_View2* TESChildCell_View2::InitVtable()
 {
-    this->vtable = &DAT_0102de10;
+    this->vtable = &TESChildCell_vftable;
     return this;
 }
 
@@ -119,27 +119,27 @@ CellMopp* __fastcall GetCellMopp(char* pThis)
     return ExtraDataList_GetCellMopp(pThis + 0x28);
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
-struct FUN_00538e30_class
+struct hkBaseObject_View // src: XBOX_RETAIL_PDB 0x82354590 (old: FUN_00538e30_class)
 {
     int vtable;
     void SetVtable();
 };
 
 // @fnv 0x00538e30
-void __fastcall SetVtable(FUN_00538e30_class* this_ptr)
+void __fastcall SetVtable(hkBaseObject_View* this_ptr)
 {
-    this_ptr->vtable = (int)&DAT_0102e388;
+    this_ptr->vtable = (int)&hkBaseObject_vftable;
 }
 
 // Returns a new NiPoint3 with each component divided by denom.
 // @fnv 0x0053d280
-// src: GUESS 0x0053d280 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x826b40b0
 // pdb: NiPoint3::operator/ | TESLand.obj | debug, call graph, medium
 // pdb params: fScalar
 // pdb locals: fInvScalar
-NiPoint3 NiPoint3::ProcessAndReturnValue_0053d280(float denom) const
+NiPoint3 NiPoint3::NiPoint3_OperatorDivide(float denom) const
 {
     float inv = 1.0f / denom;
     return NiPoint3(inv * this->x, inv * this->y, inv * this->z);

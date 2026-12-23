@@ -19,16 +19,16 @@ struct SevenInts
 {
     int v[7];
 };
-struct H74e10
+struct NiFrustumPlanes_View4 // src: XBOX_DEBUG_PDB 0x83947808 (old: H74e10)
 {
     void __thiscall SetFromFrustum(void*, void*);
 };
-struct S694a0
+struct NiCullingProcess_View8 // src: XBOX_RETAIL_PDB 0x82208290 (old: S694a0)
 {
     char _00[12];
     char* _0c;
     char _10[28];
-    H74e10 _2c;
+    NiFrustumPlanes_View4 _2c;
     char _pad[95];
     int _8c;
     void __thiscall NiCullingProcess_SetFrustum(void*);
@@ -38,7 +38,7 @@ struct S694a0
 // src: XBOX_PDB 0x00a694a0
 // pdb: NiCullingProcess::SetFrustum | NiCullingProcess.obj | retail, upstream name already matches, high
 // pdb params: kFrustum
-void __thiscall S694a0::NiCullingProcess_SetFrustum(void* kFrustum)
+void __thiscall NiCullingProcess_View8::NiCullingProcess_SetFrustum(void* kFrustum)
 {
     if (_0c)
     {
@@ -48,7 +48,7 @@ void __thiscall S694a0::NiCullingProcess_SetFrustum(void* kFrustum)
     }
 }
 
-struct WorkerS694a0
+struct NiCullingProcess_View9 // src: XBOX_RETAIL_PDB 0x82223410 (old: WorkerS694a0)
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28;
     NiPlane planes[6];
@@ -60,7 +60,7 @@ struct WorkerS694a0
 // pdb: NiCullingProcess::DoCulling | NiCullingProcess.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: uiSaveActive, pnty, yy, res1, signMask, pntz, rad, rbnd, zz, tmp, pntx, negRad, xx, dot, res2, dot2
-void WorkerS694a0::NiCullingProcess_DoCulling(NiAVObject* apObject)
+void NiCullingProcess_View9::NiCullingProcess_DoCulling(NiAVObject* apObject)
 {
     NiBound* bound = reinterpret_cast<NiBound*>(apObject->m_kWorldBound);
     if (!bound)
@@ -115,10 +115,10 @@ class A69400FrustumPlanes
     unsigned int m_uiActivePlaneMask;
 };
 
-class FUN_00a69400
+class NiCullingProcess_View2 // src: EXE 0x0109c28c (old: FUN_00a69400)
 {
   public:
-    FUN_00a69400(void* pkCamera);
+    NiCullingProcess_View2(void* pkCamera);
     virtual void vfunc00();
 
     bool m_bUpdated;
@@ -129,9 +129,10 @@ class FUN_00a69400
 };
 
 // @fnv 0x00a69400
+// src: XBOX_RETAIL_PDB 0x821fd510
 // pdb: NiCullingProcess::NiCullingProcess | NiCullingProcess.obj | retail, call graph (shared callers), medium
 // pdb params: pkVisibleSet
-FUN_00a69400::FUN_00a69400(void* pkCamera)
+NiCullingProcess_View2::NiCullingProcess_View2(void* pkCamera)
     : m_bUpdated(false), m_kCameraFrustum(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, false)
 {
     m_pkAccumulationCamera = pkCamera;
@@ -186,7 +187,7 @@ struct GlobalMgr
     void* unk08;
     void __thiscall SetFromCamera(void*);
 };
-extern GlobalMgr* DAT_011f4748;
+extern GlobalMgr* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 struct RefLookup
 {
     RefObjView* volatile obj;
@@ -194,9 +195,9 @@ struct RefLookup
 };
 struct Handler
 {
-    void __thiscall FUN_00a59e00(void*);
+    void __thiscall NiAVObject_Cull(void*);
 };
-struct Sub694a0 : S694a0
+struct Sub694a0 : NiCullingProcess_View8
 {
     void __thiscall ProcessWorkerWithHandler(void* worker, Handler* handler, void* temporary);
 };
@@ -218,15 +219,15 @@ void Sub694a0::ProcessWorkerWithHandler(void* worker, Handler* handler, void* te
         refLookup.obj = 0;
         if (!*(void**)(_00 + 8))
         {
-            refLookup.FUN_0066b0d0(DAT_011f4748->unk08);
+            refLookup.FUN_0066b0d0(NiRenderer_ms_pkRenderer->unk08);
             ref = refLookup.obj;
             if (ref)
                 ref->vslot35(worker);
         }
-        handler->FUN_00a59e00(this);
+        handler->NiAVObject_Cull(this);
         if (ref)
         {
-            DAT_011f4748->SetFromCamera(worker);
+            NiRenderer_ms_pkRenderer->SetFromCamera(worker);
             ref->vslot36();
         }
         if (temporary)
@@ -237,7 +238,7 @@ void Sub694a0::ProcessWorkerWithHandler(void* worker, Handler* handler, void* te
     }
 }
 
-struct WorkerA69640 : WorkerS694a0
+struct WorkerA69640 : NiCullingProcess_View9
 {
     void __thiscall ProcessObject(NiAVObject* object);
 };
@@ -263,14 +264,15 @@ void WorkerA69640::ProcessObject(NiAVObject* object)
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00a69470
+struct NiCullingProcess_View7 // src: EXE 0x0109c28c (old: FUN_00a69470)
 {
-    virtual ~FUN_00a69470();
+    virtual ~NiCullingProcess_View7();
     void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
     }
 };
 // @fnv 0x00a69470
-FUN_00a69470::~FUN_00a69470()
+// src: XBOX_RETAIL_PDB 0x82bfad90 (confidence: medium)
+NiCullingProcess_View7::~NiCullingProcess_View7()
 {}

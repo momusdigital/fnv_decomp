@@ -1,5 +1,5 @@
-struct Dummy_00afbbf0;
-int __cdecl ArchiveFile_ReadNoSwap(Dummy_00afbbf0*, int, int);
+struct ArchiveFile_View;
+int __cdecl ArchiveFile_ReadNoSwap(ArchiveFile_View*, int, int);
 void __cdecl CallVirtualMethodAtOffset48(void*, int, int);
 void __cdecl CompressedArchiveFile_ReadNoSwap(void*, int, int);
 
@@ -72,10 +72,11 @@ extern "C" const char kTexturePrefix[];
 
 // Skips a drive letter, leading backslash, the data prefix and optionally the textures prefix, returning the offset into path where the remainder starts.
 // @fnv 0x00af4170
+// src: XBOX_RETAIL_PDB 0x8280cc50
 // pdb: FindTexturePathOffset | Archive.obj | retail, string-set bridge, high
 // pdb params: apPath, abStripTexture
 // pdb locals: pp
-unsigned int __cdecl GetPathHash(const char* apPath, bool abStripTexture)
+unsigned int __cdecl FindTexturePathOffset(const char* apPath, bool abStripTexture)
 {
     const char* current = apPath;
     if (current[1] == ':')
@@ -98,7 +99,7 @@ bool __cdecl CleanPath(const char* apInPath, char* output, unsigned int aiOutSiz
     bool result = true;
     output[0] = 0;
     {
-        unsigned int offset = GetPathHash(apInPath, false);
+        unsigned int offset = FindTexturePathOffset(apInPath, false);
         strcat_s(output, aiOutSize, apInPath + offset);
     }
     _strlwr_s(output, aiOutSize);
@@ -167,10 +168,10 @@ unsigned int __fastcall Archive_GetRuntimeID(const char* pThis)
 class bhkCharacterController;
 
 int __fastcall bhkCharacterController_GetState(bhkCharacterController*);
-float __fastcall GetSettingFloat(bhkCharacterController*);
+float __fastcall bhkCharacterController_GetRadius(bhkCharacterController*);
 float __cdecl HK2NI(float);
 bool __fastcall bhkCharacterListener_QQuadruped(void*);
-int __cdecl LengthCheck_004b5470(const NiPoint3&, float);
+int __cdecl LengthCheck_2(const NiPoint3&, float);
 
 extern double gModifierZero;
 extern double DAT_0101db88;
@@ -216,7 +217,7 @@ bool MobileObject::Actor_IsAtPoint(const NiPoint3& aPoint, float afRadius, bool 
                 float charRadius;
                 if (charCtrl)
                 {
-                    charRadius = HK2NI(GetSettingFloat(charCtrl));
+                    charRadius = HK2NI(bhkCharacterController_GetRadius(charCtrl));
                     if (bhkCharacterListener_QQuadruped((char*)charCtrl + 0x410))
                     {
                         charRadius *= 2.0f;
@@ -232,7 +233,7 @@ bool MobileObject::Actor_IsAtPoint(const NiPoint3& aPoint, float afRadius, bool 
                 }
                 afRadius = afRadius + charRadius;
             }
-            return LengthCheck_004b5470(diff, afRadius) <= 0;
+            return LengthCheck_2(diff, afRadius) <= 0;
         }
     }
 }
@@ -251,9 +252,10 @@ class TESObjectREFRHelper
 bool __cdecl Actor_AreReferencedValuesEqual(NavMesh* const&, NavMesh* const&);
 
 // @fnv 0x009f2da0
+// src: XBOX_RETAIL_PDB 0x8275a2a8
 // pdb: PatrolActorPackageData::BuildReferenceArray | PatrolPackage.obj | debug, object-file run extension, low
 // pdb locals: pcurrentReference, brepeatable, iloopIndex
-bool __fastcall BuildLinkedRefChain(char* _this)
+bool __fastcall PatrolActorPackageData_BuildReferenceArray(char* _this)
 {
     bool bLoop;
     TESObjectREFR* pRef =
@@ -310,17 +312,18 @@ struct LNode
     Archive* item;
     LNode* next;
 };
-extern LNode* DAT_011f8160;
+extern LNode* ArchiveManager_pArchiveList; // src: XBOX_RETAIL_PDB 0x8308de98 (old: DAT_011f8160)
 // If the global node list is non-empty, sets the cache state to 2 when it is 1, calls LoadNames on each node's Archive, then restores state 2 to 1.
 // @fnv 0x00af59f0
+// src: XBOX_RETAIL_PDB 0x82810230
 // pdb: ArchiveFile::Read | Archive.obj | retail, object-file run extension, low
 // pdb params: arString, aiMaxLength
 // pdb locals: ptempBuf, ibytesRead, itotal, ibuffer, iread, ch
-void __cdecl ProcessArcList()
+void __cdecl ArchiveManager_ReloadArchiveFilenamesAndIndices()
 {
     bool b;
     LNode* pCurrentElementNext;
-    if (DAT_011f8160)
+    if (ArchiveManager_pArchiveList)
     {
         BSFileCache* c1 = &BSFileCache::GetRandomGenerator();
         b = c1->eFileCacheState == 2 || c1->eFileCacheState == 3;
@@ -330,7 +333,7 @@ void __cdecl ProcessArcList()
             if (c2->eFileCacheState == 1)
                 c2->eFileCacheState = FILE_CACHING_PAUSED;
         }
-        pCurrentElementNext = DAT_011f8160;
+        pCurrentElementNext = ArchiveManager_pArchiveList;
         while (pCurrentElementNext)
         {
             Archive* a = pCurrentElementNext->item;
@@ -358,9 +361,9 @@ bool __cdecl ArchiveManager_FindFile(int apFileName, int aeArchiveType)
 }
 
 unsigned int __cdecl _strlen(const char*);
-int __cdecl LookupExtensionType(const char*);
+int __cdecl ArchiveManager_GetArchiveTypeFromFileExtension(const char*);
 
-// Computes the string length, then passes a pointer to its last three characters to LookupExtensionType and returns that result.
+// Computes the string length, then passes a pointer to its last three characters to ArchiveManager_GetArchiveTypeFromFileExtension and returns that result.
 // @fnv 0x00af7d80
 // src: COMMUNITY 0x00af7d80
 // pdb: ArchiveManager::GetArchiveTypeFromFileExtension | Archive.obj | retail, call graph, low
@@ -370,7 +373,7 @@ int __cdecl LookupExtensionType(const char*);
 int __cdecl ArchiveManager_GetArchiveTypeFromFileName(const char* pcString)
 {
     unsigned int len = _strlen(pcString);
-    return LookupExtensionType(pcString + len - 3);
+    return ArchiveManager_GetArchiveTypeFromFileExtension(pcString + len - 3);
 }
 
 // 0x00af9c50/0x00af9bf0: Archive.h lacks FindHashEntry and FUN_00afa120; local methods use the shared layout.
@@ -381,10 +384,10 @@ struct ArchiveHashLookup : public Archive
 };
 // Returns true if FindHashEntry(a, c, e) succeeds and FUN_00afa120 then succeeds on *c with b, d, e and 0.
 // @fnv 0x00af9bf0
-// src: COMMUNITY 0x00af9bf0
+// src: XBOX_RETAIL_PDB 0x82810c00 (was COMMUNITY)
 // pdb: Archive::FindFile | Archive.obj | debug, object-file gap fill, medium
 // pdb params: arDirectoryHash, arFileNameHash, ariDirectoryIndex, ariFileIndex, apFileName
-bool Archive::FindFile_00af9bf0(int a, int b, int* c, int d, int e)
+bool Archive::Archive_FindFile(int a, int b, int* c, int d, int e)
 {
     if (reinterpret_cast<ArchiveHashLookup*>(this)->Archive_FindDirectory(a, c, e) &&
         reinterpret_cast<ArchiveHashLookup*>(this)->Archive_FindFileInDirectory(*c, b, d, e, 0))
@@ -428,7 +431,7 @@ bool __fastcall Archive_CheckRetain(void* abArchive, FUN_00afb170_Args aiINI)
     return aiINI.param_2;
 }
 
-struct FUN_00afb670_shell : public ArchiveFile
+struct ArchiveFile_View3 : public ArchiveFile // src: XBOX_DEBUG_PDB 0x82ffa830 (old: FUN_00afb670_shell)
 {
     void ArchiveFile_Seek(int, int);
 };
@@ -439,7 +442,7 @@ struct FUN_00afb670_shell : public ArchiveFile
 // pdb: ArchiveFile::Seek | Archive.obj | debug, upstream name already matches, high
 // pdb params: aiByteCount, aiSeekFlags
 // pdb locals: ioldFilePos
-void FUN_00afb670_shell::ArchiveFile_Seek(int aiByteCount, int aiSeekFlags)
+void ArchiveFile_View3::ArchiveFile_Seek(int aiByteCount, int aiSeekFlags)
 {
     unsigned int ioldFilePos = m_uiBufferSize;
 
@@ -503,14 +506,14 @@ int S_afbb::ArchiveFile_ReadF(void* apReadBuffer, unsigned int aiByteCount)
     return r;
 }
 
-struct Dummy_00afbbf0
+struct ArchiveFile_View // src: XBOX_RETAIL_PDB 0x8280d890 (old: Dummy_00afbbf0)
 {
     int ArchiveFile_ReadF(int, int);
 };
 
 // @fnv 0x00afbf80
 // src: COMMUNITY 0x00afbf80
-int __cdecl ArchiveFile_ReadNoSwap(Dummy_00afbbf0* pTarget, int b, int c)
+int __cdecl ArchiveFile_ReadNoSwap(ArchiveFile_View* pTarget, int b, int c)
 {
     return pTarget->ArchiveFile_ReadF(b, c);
 }
@@ -538,24 +541,24 @@ struct ZlibStream
 typedef char _sizecheck_z_stream_s[sizeof(ZlibStream) == 56 ? 1 : -1];
 #endif
 #line 536
-struct FUN_00afbfe0_shell : public CompressedArchiveFile
+struct CompressedArchiveFile_View2 : public CompressedArchiveFile // src: XBOX_DEBUG_PDB 0x82ffb3d8 (old: FUN_00afbfe0_shell)
 {
     void DestroyCompressedArchiveFile();
 };
 
 extern MemoryManager g_memoryManager;
-extern int DAT_010a464c;
+extern int CompressedArchiveFile_vftable; // src: EXE 0x010a464c (old: DAT_010a464c)
 int __cdecl _inflateEnd(ZlibStream* kReadStream);
-void __fastcall FUN_00afb520(void* pThis);
+void __fastcall ArchiveFile_Destructor(void* pThis);
 
-// Sets the vtable, ends and frees the zlib stream at offset 0x160, frees the buffer at 0x164, then calls FUN_00afb520.
+// Sets the vtable, ends and frees the zlib stream at offset 0x160, frees the buffer at 0x164, then calls ArchiveFile_Destructor.
 // @fnv 0x00afbfe0
 // pdb: CompressedArchiveFile::~CompressedArchiveFile | Archive.obj | debug, object-file gap fill, medium
 // pdb locals: pzstream
-void FUN_00afbfe0_shell::DestroyCompressedArchiveFile()
+void CompressedArchiveFile_View2::DestroyCompressedArchiveFile()
 {
     ZlibStream* pzstream;
-    *(int**)this = &DAT_010a464c;
+    *(int**)this = &CompressedArchiveFile_vftable;
     if (m_pArchiveStream != 0)
     {
         pzstream = reinterpret_cast<ZlibStream*>(m_pArchiveStream);
@@ -568,10 +571,10 @@ void FUN_00afbfe0_shell::DestroyCompressedArchiveFile()
         void* p2 = m_pCompressedBuffer;
         g_memoryManager._DeallocateAlias(p2);
     }
-    ::FUN_00afb520(this);
+    ::ArchiveFile_Destructor(this);
 }
 
-struct FUN_00afc060_shell2 : public CompressedArchiveFile
+struct CompressedArchiveFile_View : public CompressedArchiveFile // src: XBOX_DEBUG_PDB 0x82ffb470 (old: FUN_00afc060_shell2)
 {
     bool AttachFileStream(bool, bool);
     bool CompressedArchiveFile_Open(bool abWaitForOpen, bool abTextMode);
@@ -581,7 +584,7 @@ struct FUN_00afc060_shell2 : public CompressedArchiveFile
 // src: XBOX_PDB 0x00afc060
 // pdb: CompressedArchiveFile::Open | Archive.obj | debug, upstream name already matches, high
 // pdb params: abWaitForOpen, abTextMode
-bool FUN_00afc060_shell2::CompressedArchiveFile_Open(bool abWaitForOpen, bool abTextMode)
+bool CompressedArchiveFile_View::CompressedArchiveFile_Open(bool abWaitForOpen, bool abTextMode)
 {
     return AttachFileStream(abWaitForOpen, abTextMode);
 }
@@ -767,10 +770,11 @@ void __cdecl ComputeNameHash(char*, char*, FileNameHash*);
 
 // Splits a path into drive, directory, file and extension, hashes the file name with its extension and the directory path into the two output hashes.
 // @fnv 0x00afd270
+// src: XBOX_RETAIL_PDB 0x82814300
 // pdb: BSHash::MakeDirAndFile | BSArchive.obj | retail, call graph, high
 // pdb params: apString, arDirHash, arFileHash
 // pdb locals: pfile, pdrive, ilength, pdir, pext
-void __cdecl HashPathComponents(const char* apString, FileNameHash* arDirHash, FileNameHash* arFileHash)
+void __cdecl BSHash_MakeDirAndFile(const char* apString, FileNameHash* arDirHash, FileNameHash* arFileHash)
 {
     char pfile[260];
     char pdrive[16];
@@ -810,7 +814,7 @@ extern "C" int __cdecl strcpy_s(char*, size_t, const char*);
 extern "C" size_t __cdecl strlen(const char*);
 void __cdecl ComputeNameHash(const char*, const char*, void*);
 
-struct FUN_00afd390_class
+struct BSHash_View4 // src: XBOX_RETAIL_PDB 0x828143f0 (old: FUN_00afd390_class)
 {
     void* BSHash_ctor(const char* apString, int aeProcess);
 };
@@ -820,7 +824,7 @@ struct FUN_00afd390_class
 // pdb: BSHash::BSHash | BSArchive.obj | retail, call graph (shared callers), high
 // pdb params: apString, aeProcess
 // pdb locals: pfile, pdrive, pdir, pext, pextension, ilength
-void* FUN_00afd390_class::BSHash_ctor(const char* apString, int aeProcess)
+void* BSHash_View4::BSHash_ctor(const char* apString, int aeProcess)
 {
     const char* pExt = 0;
     if (aeProcess != 2)
@@ -867,14 +871,14 @@ void* FUN_00afd390_class::BSHash_ctor(const char* apString, int aeProcess)
     return this;
 }
 
-extern bool DAT_011acdf9;
-extern char* DAT_011f8158;
+extern bool ArchiveManager_bInvalidateOlderFiles; // src: XBOX_RETAIL_PDB 0x8308de8e (old: DAT_011acdf9)
+extern char* ArchiveManager_sArchiveInvalidationFile; // src: XBOX_RETAIL_PDB 0x8308de90 (old: DAT_011f8158)
 int __cdecl _strcpy_s(char*, unsigned int, const char*);
 struct MemoryManagerAllocHelper
 {
     void* Allocate(unsigned int);
 };
-// Stores abInvalidate in DAT_011acdf9 and, when apInvalidationFile is non-null, allocates a copy of it into DAT_011f8158.
+// Stores abInvalidate in ArchiveManager_bInvalidateOlderFiles and, when apInvalidationFile is non-null, allocates a copy of it into ArchiveManager_sArchiveInvalidationFile.
 // @fnv 0x00af4490
 // src: COMMUNITY 0x00af4490
 // pdb: ArchiveManager::SetInvalidation | Archive.obj | retail, upstream name already matches, high
@@ -882,16 +886,16 @@ struct MemoryManagerAllocHelper
 // pdb locals: ilistSize
 void __cdecl ArchiveManager_SetInvalidation(bool abInvalidate, const char* apInvalidationFile)
 {
-    DAT_011acdf9 = abInvalidate;
+    ArchiveManager_bInvalidateOlderFiles = abInvalidate;
     if (apInvalidationFile)
     {
         unsigned int ilistSize = _strlen(apInvalidationFile) + 1;
         {
             char* pBuf = (char*)reinterpret_cast<MemoryManagerAllocHelper*>(&g_memoryManager)->Allocate(ilistSize);
-            DAT_011f8158 = pBuf;
+            ArchiveManager_sArchiveInvalidationFile = pBuf;
         }
         {
-            char* pDst = DAT_011f8158;
+            char* pDst = ArchiveManager_sArchiveInvalidationFile;
             _strcpy_s(pDst, ilistSize, apInvalidationFile);
         }
     }
@@ -902,18 +906,19 @@ struct ArchiveFileEntryStand
     char pad[0xc];
     unsigned int uiSize;
 };
-// 0x00afb2a0: Archive.h lacks IsFileEntryValid; retain only its local method declaration.
+// 0x00afb2a0: Archive.h lacks Archive_CheckValidFile; retain only its local method declaration.
 struct ArchiveEntryValidation : public Archive
 {
-    bool IsFileEntryValid(ArchiveFileEntryStand* apFile, bool abIgnore);
+    bool Archive_CheckValidFile(ArchiveFileEntryStand* apFile, bool abIgnore);
 };
 // Checks a file entry's size flag against the archive's compression bit unless ignored, and rejects entries with zero size.
 // @fnv 0x00afb2a0
+// src: XBOX_DEBUG_PDB 0x82ffa350
 // pdb: Archive::InvalidateFile | Archive.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiStrcpy
 // pdb params: arDirectoryHash, arFileNameHash, apFileName
 // pdb locals: ifileIndex, idirectoryIndex
-bool ArchiveEntryValidation::IsFileEntryValid(ArchiveFileEntryStand* apFile, bool abIgnore)
+bool ArchiveEntryValidation::Archive_CheckValidFile(ArchiveFileEntryStand* apFile, bool abIgnore)
 {
     if (!abIgnore)
     {
@@ -930,8 +935,8 @@ namespace fnv_00afc430 {
 extern MemoryManager g_memoryManager;
 int __cdecl _inflateInit_(void*, const char*, int);
 int __cdecl _inflateEnd(void*);
-extern int DAT_010a464c;
-extern unsigned int DAT_011f8164;
+extern int CompressedArchiveFile_vftable; // src: EXE 0x010a464c (old: DAT_010a464c)
+extern unsigned int ArchiveManager_iArchiveFileBufferSize; // src: XBOX_RETAIL_PDB 0x8308de9c (old: DAT_011f8164)
 struct S_afbb
 {
     int ArchiveFile_ReadF(void*, unsigned int);
@@ -956,22 +961,23 @@ struct P03CAF
     int f170;
     int f174;
 };
-struct FUN_00afb300
+struct ArchiveFile_View2 // src: XBOX_RETAIL_PDB 0x82810d20 (old: FUN_00afb300)
 {
-    FUN_00afb300(int, int, int, int, int);
-    ~FUN_00afb300();
+    ArchiveFile_View2(int, int, int, int, int);
+    ~ArchiveFile_View2();
 };
-struct FUN_00afc430 : public FUN_00afb300
+struct CompressedArchiveFile_View6 : public ArchiveFile_View2 // src: XBOX_RETAIL_PDB 0x82812220 (old: FUN_00afc430)
 {
-    FUN_00afc430(int, int, int, int, int);
+    CompressedArchiveFile_View6(int, int, int, int, int);
 };
 // @fnv 0x00afc430
+// src: XBOX_RETAIL_PDB 0x82812220
 // pdb: CompressedArchiveFile::CompressedArchiveFile | Archive.obj | debug, object-file gap fill, medium
 // pdb params: apFileName, apArchive, aiOffset, aiSize, aiBufferSize
 // pdb locals: ret, pbuf
-FUN_00afc430::FUN_00afc430(int a, int b, int c, int d, int e) : FUN_00afb300(a, b, c, d, e)
+CompressedArchiveFile_View6::CompressedArchiveFile_View6(int a, int b, int c, int d, int e) : ArchiveFile_View2(a, b, c, d, e)
 {
-    *(int**)this = &DAT_010a464c;
+    *(int**)this = &CompressedArchiveFile_vftable;
     ((CompressedArchiveFile*)this)->CompressedArchiveFile::SetEndianSwap(false);
     ((S_afbb*)this)->ArchiveFile_ReadF((char*)this + 0x168, 4);
     char* pStream;
@@ -995,7 +1001,7 @@ FUN_00afc430::FUN_00afc430(int a, int b, int c, int d, int e) : FUN_00afb300(a, 
     }
     else
     {
-        ((P03CAF*)this)->uiCap = ((P03CAF*)this)->uiBufSize < DAT_011f8164 ? ((P03CAF*)this)->uiBufSize : DAT_011f8164;
+        ((P03CAF*)this)->uiCap = ((P03CAF*)this)->uiBufSize < ArchiveManager_iArchiveFileBufferSize ? ((P03CAF*)this)->uiBufSize : ArchiveManager_iArchiveFileBufferSize;
         unsigned int pBuf = ((P03CAF*)this)->uiCap;
         void* uiSize = g_memoryManager.Allocate(pBuf);
         ((P03CAF*)this)->pBuffer = uiSize;
@@ -1005,7 +1011,7 @@ FUN_00afc430::FUN_00afc430(int a, int b, int c, int d, int e) : FUN_00afb300(a, 
 }
 }  // namespace fnv_00afc430
 
-struct FUN_00afcde0_shell
+struct BSSimpleArray_View187 // src: XBOX_DEBUG_PDB 0x82ffcdf0 (old: FUN_00afcde0_shell)
 {
     unsigned int* data;
     unsigned int size;
@@ -1016,7 +1022,7 @@ struct FUN_00afcde0_shell
 };
 // Initializes the array to empty, reserves aiReserveSize elements via v1, and sets size to aiInitialSize.
 // @fnv 0x00afcde0
-void FUN_00afcde0_shell::InitArray(unsigned int aiReserveSize, unsigned int aiInitialSize)
+void BSSimpleArray_View187::InitArray(unsigned int aiReserveSize, unsigned int aiInitialSize)
 {
     data = 0;
     size = 0;
@@ -1057,8 +1063,8 @@ int FUN_00afce90_S::BSHash_Compare(const unsigned __int64& aullValue)
     return 0;
 }
 
-extern bool DAT_011acdf9;
-extern bool DAT_011f8154;
+extern bool ArchiveManager_bInvalidateOlderFiles; // src: XBOX_RETAIL_PDB 0x8308de8e (old: DAT_011acdf9)
+extern bool ArchiveManager_bCheckRuntimeCollisions; // src: XBOX_RETAIL_PDB 0x8308de8c (confidence: medium) (old: DAT_011f8154)
 extern int DAT_011acdfc;
 extern int DAT_011ace00;
 extern int DAT_011ace04;
@@ -1076,11 +1082,11 @@ struct P03MM
 };
 unsigned int __cdecl _strlen(const char*);
 int __cdecl _strcpy_s(char*, unsigned int, const char*);
-extern bool DAT_011acdf8;
+extern bool ArchiveManager_bUseArchives; // src: XBOX_RETAIL_PDB 0x83032fc8 (old: DAT_011acdf8)
 extern char DAT_011f8050[];
 extern const char DAT_010a433a[];
 extern char* DAT_011f815c;
-extern unsigned int DAT_011f8164;
+extern unsigned int ArchiveManager_iArchiveFileBufferSize; // src: XBOX_RETAIL_PDB 0x8308de9c (old: DAT_011f8164)
 // Stores the archive flag, copies the archive list and master file path into globals, and sets the file buffer size.
 // @fnv 0x00af43a0
 // src: COMMUNITY 0x00af43a0
@@ -1093,7 +1099,7 @@ void __cdecl ArchiveManager_Init(bool abUseArchives, char* apMasterFilePath, cha
     int ilistSize;
     char* pEmpty;
     char* pNew;
-    DAT_011acdf8 = abUseArchives;
+    ArchiveManager_bUseArchives = abUseArchives;
     if (apArchiveList)
     {
         ilistSize = _strlen(apArchiveList) + 1;
@@ -1116,7 +1122,7 @@ void __cdecl ArchiveManager_Init(bool abUseArchives, char* apMasterFilePath, cha
         _strcpy_s(DAT_011f8050, 0x104, apMasterFilePath);
     else
         _strcpy_s(DAT_011f8050, 0x104, DAT_010a433a);
-    DAT_011f8164 = aiFileBufferSize;
+    ArchiveManager_iArchiveFileBufferSize = aiFileBufferSize;
 }
 
 namespace fnv_00af7db0 {
@@ -1134,10 +1140,11 @@ struct ExtType_00af7db0
 extern ExtEntry_00af7db0 str_011ace08[];
 extern ExtType_00af7db0 DAT_011ace0c[];
 // @fnv 0x00af7db0
+// src: XBOX_DEBUG_PDB 0x82ff6c58
 // pdb: ArchiveManager::GetArchiveTypeFromFileExtension | Archive.obj | debug, object-file gap fill, medium
 // pdb params: apExtension
 // pdb locals: ioffset, icompare, iupperBound, icurrent, ilowerBound
-unsigned int __cdecl LookupExtensionType(const char* apExt)
+unsigned int __cdecl ArchiveManager_GetArchiveTypeFromFileExtension(const char* apExt)
 {
     unsigned int iCmp = 0;
     unsigned int uiStep = 0x1a;
@@ -1191,7 +1198,7 @@ ArchiveFile* __cdecl ArchiveManager_GetFileByFileEntry(int aeArchiveTypeIndex, B
 }
 }  // namespace fnv_00af6340
 
-extern bool DAT_011f8154;
+extern bool ArchiveManager_bCheckRuntimeCollisions; // src: XBOX_RETAIL_PDB 0x8308de8c (confidence: medium) (old: DAT_011f8154)
 
 // @fnv 0x00af4460
 // src: COMMUNITY 0x00af4460
@@ -1199,25 +1206,25 @@ extern bool DAT_011f8154;
 // pdb params: abCheckRuntimeCollisions
 void ArchiveManager_SetCheckRuntimeCollisions(bool abCheckRuntimeCollisions)
 {
-    DAT_011f8154 = abCheckRuntimeCollisions;
+    ArchiveManager_bCheckRuntimeCollisions = abCheckRuntimeCollisions;
 }
 
 namespace fnv_00af44f0 {
-extern char* DAT_011f8158;
+extern char* ArchiveManager_sArchiveInvalidationFile; // src: XBOX_RETAIL_PDB 0x8308de90 (old: DAT_011f8158)
 extern char* DAT_011f815c;
 extern "C" void __cdecl _DeallocateAlias(void* ptr);
 extern MemoryManager g_memoryManager;
 
 // @fnv 0x00af44f0
-// src: GUESS 0x00af44f0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82ff3d78
 // pdb: ArchiveManager::Shutdown | Archive.obj | debug, object-file gap fill, medium
-void Archive_UpdateState_00af44f0()
+void ArchiveManager_Shutdown()
 {
     char* ptr0;
     char* ptr1;
-    if (DAT_011f8158)
+    if (ArchiveManager_sArchiveInvalidationFile)
     {
-        ptr0 = DAT_011f8158;
+        ptr0 = ArchiveManager_sArchiveInvalidationFile;
         g_memoryManager._DeallocateAlias(ptr0);
     }
     if (DAT_011f815c)
@@ -1228,30 +1235,30 @@ void Archive_UpdateState_00af44f0()
 }
 }  // namespace fnv_00af44f0
 
-extern unsigned int DAT_011f8164;
+extern unsigned int ArchiveManager_iArchiveFileBufferSize; // src: XBOX_RETAIL_PDB 0x8308de9c (old: DAT_011f8164)
 
 // @fnv 0x00af4540
 // src: COMMUNITY 0x00af4540
 // pdb: ArchiveManager::SetStartupFinished | Archive.obj | debug, upstream name already matches, high
 void ArchiveManager_SetStartupFinished()
 {
-    DAT_011f8164 = 0x20000;
+    ArchiveManager_iArchiveFileBufferSize = 0x20000;
 }
 
 namespace fnv_00af56d0 {
 extern "C" int __cdecl RemoveArchiveFile(int);
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_011f8160 __asm__("_DAT_011f8160");
+extern "C++" int ArchiveManager_pArchiveList __asm__("_DAT_011f8160");
 #else
-extern "C" int DAT_011f8160;
+extern "C" int ArchiveManager_pArchiveList; // src: XBOX_RETAIL_PDB 0x8308de98 (old: DAT_011f8160)
 #endif
 
-// Returns false if DAT_011f8160 or arg is zero; otherwise calls RemoveArchiveFile with arg and returns true.
+// Returns false if ArchiveManager_pArchiveList or arg is zero; otherwise calls RemoveArchiveFile with arg and returns true.
 // @fnv 0x00af56d0
 // src: GUESS 0x00af56d0 (confidence: medium)
 bool __cdecl Archive_RemoveArchiveFileIfAvailable(int aiValue)
 {
-    if (DAT_011f8160 == 0 || aiValue == 0)
+    if (ArchiveManager_pArchiveList == 0 || aiValue == 0)
         return false;
     RemoveArchiveFile(aiValue);
     return true;
@@ -1344,7 +1351,7 @@ bool ArchiveEntrySizeReset::Archive_InvalidateFile(int a, int b, int c)
 {
     int iGroupIndex;
     int idx;
-    if (FindFile_00af9bf0(a, b, &iGroupIndex, (int)&idx, 0))
+    if (Archive_FindFile(a, b, &iGroupIndex, (int)&idx, 0))
     {
         FUN_00afac20_entry* e =
             (FUN_00afac20_entry*)((char*)((FUN_00afac20_group*)*(char**)((char*)this + 0x184) + iGroupIndex)->entries +
@@ -1401,7 +1408,7 @@ bool ArchiveFolderSizeReset::Archive_InvalidateFile_(int aiGroupIndex, int b, in
 }
 }  // namespace fnv_00afac90
 
-struct FUN_00afbf50_shell
+struct ArchiveFile_View4 // src: XBOX_DEBUG_PDB 0x82ffb298 (old: FUN_00afbf50_shell)
 {
     unsigned int ArchiveFile_WriteF(void* apBuffer, unsigned int aiBytes);
 };
@@ -1409,12 +1416,12 @@ struct FUN_00afbf50_shell
 // src: COMMUNITY 0x00afbf50
 // pdb: ArchiveFile::WriteF | Archive.obj | debug, upstream name already matches, high
 // pdb params: apBuffer, aiBytes
-unsigned int FUN_00afbf50_shell::ArchiveFile_WriteF(void* apBuffer, unsigned int aiBytes)
+unsigned int ArchiveFile_View4::ArchiveFile_WriteF(void* apBuffer, unsigned int aiBytes)
 {
     return 0;
 }
 
-struct FUN_00afc3e0_shell
+struct CompressedArchiveFile_View3 // src: XBOX_DEBUG_PDB 0x82ffbd50 (confidence: medium) (old: FUN_00afc3e0_shell)
 {
     unsigned int CompressedArchiveFile_ReadStringAlt(void* a, unsigned int b);
 };
@@ -1422,12 +1429,12 @@ struct FUN_00afc3e0_shell
 // src: COMMUNITY 0x00afc3e0
 // pdb: CompressedArchiveFile::Read | Archive.obj | debug, object-file gap fill, medium
 // pdb params: arString, aiMaxLength
-unsigned int FUN_00afc3e0_shell::CompressedArchiveFile_ReadStringAlt(void* a, unsigned int b)
+unsigned int CompressedArchiveFile_View3::CompressedArchiveFile_ReadStringAlt(void* a, unsigned int b)
 {
     return 0;
 }
 
-struct FUN_00afc3f0_shell
+struct CompressedArchiveFile_View4 // src: XBOX_DEBUG_PDB 0x82ffbd88 (confidence: medium) (old: FUN_00afc3f0_shell)
 {
     unsigned int CompressedArchiveFile_ReadString(void* a, unsigned int b);
 };
@@ -1435,12 +1442,12 @@ struct FUN_00afc3f0_shell
 // src: COMMUNITY 0x00afc3f0
 // pdb: CompressedArchiveFile::Read | Archive.obj | debug, object-file gap fill, medium
 // pdb params: arString, aiMaxLength
-unsigned int FUN_00afc3f0_shell::CompressedArchiveFile_ReadString(void* a, unsigned int b)
+unsigned int CompressedArchiveFile_View4::CompressedArchiveFile_ReadString(void* a, unsigned int b)
 {
     return 0;
 }
 
-struct FUN_00afc400_shell
+struct CompressedArchiveFile_View5 // src: XBOX_DEBUG_PDB 0x82ffbdc0 (confidence: medium) (old: FUN_00afc400_shell)
 {
     int CompressedArchiveFile_DoWrite(int a, int b);
 };
@@ -1448,7 +1455,7 @@ struct FUN_00afc400_shell
 // src: COMMUNITY 0x00afc400
 // pdb: CompressedArchiveFile::WriteF | Archive.obj | debug, object-file gap fill, medium
 // pdb params: apBuffer, aiBytes
-int FUN_00afc400_shell::CompressedArchiveFile_DoWrite(int a, int b)
+int CompressedArchiveFile_View5::CompressedArchiveFile_DoWrite(int a, int b)
 {
     return 0;
 }
@@ -1558,7 +1565,7 @@ struct ArchiveListNode
     BSFile* pArchive;
     ArchiveListNode* pNext;
 };
-extern ArchiveListNode* DAT_011f8160;
+extern ArchiveListNode* ArchiveManager_pArchiveList; // src: XBOX_RETAIL_PDB 0x8308de98 (old: DAT_011f8160)
 void __cdecl RemoveArchiveFile(BSFile* apArchive);
 
 // @fnv 0x00af5700
@@ -1568,12 +1575,12 @@ void __cdecl RemoveArchiveFile(BSFile* apArchive);
 bool __cdecl ArchiveManager_CloseArchive(char* apArchiveName)
 {
     char acPath[260];
-    if (!DAT_011f8160)
+    if (!ArchiveManager_pArchiveList)
         return false;
     strcpy_s(acPath, 260, apArchiveName);
     if (!(g_fileFinder ? g_fileFinder->GetFileLocation(apArchiveName, acPath, 1, 0xffffffff) : 0))
         return false;
-    ArchiveListNode* pnode = DAT_011f8160;
+    ArchiveListNode* pnode = ArchiveManager_pArchiveList;
     while (pnode)
     {
         BSFile* parchive = pnode->pArchive;
@@ -1608,7 +1615,7 @@ struct FileNameHash
 };
 
 
-extern BSSimpleList<NiPointer<Archive> >* DAT_011f8160;
+extern BSSimpleList<NiPointer<Archive> >* ArchiveManager_pArchiveList; // src: XBOX_RETAIL_PDB 0x8308de98 (old: DAT_011f8160)
 // @fnv 0x00af5fa0
 // src: XBOX_DEBUG_PDB 0x00af5fa0
 // pdb: ArchiveManager::GetFile | Archive.obj | debug, call graph, high
@@ -1624,12 +1631,12 @@ void* ArchiveManager_GetFile(const char* apFileName, unsigned int aiBufferSize, 
     if (aeArchiveType == 0xffff)
         aeArchiveType = ArchiveManager_GetArchiveTypeFromFileName(apFileName);
     FileNameHash::CreateDirectoryAndFileHashes(apFileName, kDirectoryNameHash, kFileNameHash);
-    BSSimpleList<NiPointer<Archive> >* pCurrentElementNext = DAT_011f8160;
+    BSSimpleList<NiPointer<Archive> >* pCurrentElementNext = ArchiveManager_pArchiveList;
     while (pCurrentElementNext)
     {
         NiPointer<Archive> sparchive(pCurrentElementNext->m_item);
         if (sparchive && sparchive->HasArchiveTypeFlags(aeArchiveType) &&
-            sparchive->FindFile_00af9bf0((int)&kDirectoryNameHash, (int)&kFileNameHash, (int*)&uiFolderIndex,
+            sparchive->Archive_FindFile((int)&kDirectoryNameHash, (int)&kFileNameHash, (int*)&uiFolderIndex,
                                     (int)&uiFileIndex, (int)apFileName))
         {
             return sparchive->OpenFile(uiFolderIndex, uiFileIndex, aiBufferSize, apFileName);
@@ -1656,7 +1663,7 @@ struct FileNameHash
 };
 
 
-extern BSSimpleList<NiPointer<Archive> >* DAT_011f8160;
+extern BSSimpleList<NiPointer<Archive> >* ArchiveManager_pArchiveList; // src: XBOX_RETAIL_PDB 0x8308de98 (old: DAT_011f8160)
 extern CRITICAL_SECTION DAT_011f8170;
 // @fnv 0x00af6160
 // src: XBOX_RETAIL_PDB 0x00af6160
@@ -1665,7 +1672,7 @@ extern CRITICAL_SECTION DAT_011f8170;
 // pdb locals: plist, ifileIndex, directoryHash, idirectoryIndex, filenameHash, sptempLastArchive, sparchive
 Archive* ArchiveManager_GetArchiveForFile(const char* apFileName, unsigned int aeArchiveType)
 {
-    if (!DAT_011f8160)
+    if (!ArchiveManager_pArchiveList)
         return 0;
     unsigned int uiFolderIndex;
     unsigned int uiFileIndex;
@@ -1676,12 +1683,12 @@ Archive* ArchiveManager_GetArchiveForFile(const char* apFileName, unsigned int a
         aeArchiveType = ArchiveManager_GetArchiveTypeFromFileName(apFileName);
     FileNameHash::CreateDirectoryAndFileHashes(apFileName, kDirectoryNameHash, kFileNameHash);
     EnterCriticalSection(&DAT_011f8170);
-    BSSimpleList<NiPointer<Archive> >* pCurrentElementNext = DAT_011f8160;
+    BSSimpleList<NiPointer<Archive> >* pCurrentElementNext = ArchiveManager_pArchiveList;
     while (pCurrentElementNext)
     {
         NiPointer<Archive> sparchive(pCurrentElementNext->m_item);
         if (sparchive && sparchive->HasArchiveTypeFlags(aeArchiveType) &&
-            sparchive->FindFile_00af9bf0((int)&kDirectoryNameHash, (int)&kFileNameHash, (int*)&uiFolderIndex,
+            sparchive->Archive_FindFile((int)&kDirectoryNameHash, (int)&kFileNameHash, (int*)&uiFolderIndex,
                                     (int)&uiFileIndex, (int)apFileName))
         {
             LeaveCriticalSection(&DAT_011f8170);
@@ -1695,13 +1702,13 @@ Archive* ArchiveManager_GetArchiveForFile(const char* apFileName, unsigned int a
 }  // namespace fnv_00af6160
 
 namespace fnv_00af7e80 {
-struct FUN_00afd390_class
+struct BSHash_View4 // src: XBOX_RETAIL_PDB 0x828143f0 (old: FUN_00afd390_class)
 {
     void* v;
     void* __thiscall BSHash_ctor(const char*, int);
 };
 
-struct FUN_00afcf00_class
+struct BSHash_View // src: XBOX_RETAIL_PDB 0x8280cd58 (old: FUN_00afcf00_class)
 {
     int __thiscall BSHash_WildCardCompare(void*);
 };
@@ -1713,7 +1720,7 @@ struct Local28
     void* c;
     void* d;
     void* e;
-    FUN_00afd390_class obj;
+    BSHash_View4 obj;
     void* f;
 };
 
@@ -1722,7 +1729,7 @@ struct Local28
 // pdb: ArchiveManager::WildCardMatch | Archive.obj | debug, upstream name already matches, high
 // pdb params: apSearchName, apHash
 // pdb locals: hash
-bool __cdecl ArchiveManager_WildCardMatch(const char* apSearchName, FUN_00afcf00_class* apHash)
+bool __cdecl ArchiveManager_WildCardMatch(const char* apSearchName, BSHash_View* apHash)
 {
     Local28 l;
     l.obj.BSHash_ctor(apSearchName, 0);
@@ -1735,7 +1742,7 @@ bool __cdecl ArchiveManager_WildCardMatch(const char* apSearchName, FUN_00afcf00
 namespace fnv_00afcce0 {
 extern int DAT_010a469c;
 
-struct FUN_00afcde0_shell
+struct BSSimpleArray_View187 // src: XBOX_DEBUG_PDB 0x82ffcdf0 (old: FUN_00afcde0_shell)
 {
     void* vptr;
     void InitArray(unsigned int, unsigned int);
@@ -1746,7 +1753,7 @@ struct FUN_00afcde0_shell
 // @fnv 0x00afcce0
 // src: XBOX_DEBUG_PDB 0x00afcce0
 // pdb: BSSimpleArray<BSHash *,1024>::BSSimpleArray<BSHash *,1024> | Archive.obj | debug, call graph, high
-void* FUN_00afcde0_shell::BSSimpleArray_BSHash_1024_ctor()
+void* BSSimpleArray_View187::BSSimpleArray_BSHash_1024_ctor()
 {
     int a;
     int b;
@@ -1924,16 +1931,16 @@ struct _BSAHelper
     void Clear(bool abFreeMemory);
 };
 
-struct FUN_00afcdc0_StandIn
+struct BSSimpleArray_View466 // src: XBOX_DEBUG_PDB 0x82ffd998 (confidence: medium) (old: FUN_00afcdc0_StandIn)
 {
     void* vptr;
-    void ResetVirtualTableAndClear_00afcdc0();
+    void BSSimpleArray_Destructor_49();
 };
 
 // Sets the object's vtable pointer to DAT_010a469c and calls Clear(true) on it.
 // @fnv 0x00afcdc0
-// src: GUESS 0x00afcdc0 (confidence: medium)
-void FUN_00afcdc0_StandIn::ResetVirtualTableAndClear_00afcdc0()
+// src: XBOX_DEBUG_PDB 0x82ffd998 (confidence: medium)
+void BSSimpleArray_View466::BSSimpleArray_Destructor_49()
 {
     int _t;
     *(void**)this = &DAT_010a469c;
@@ -1952,7 +1959,7 @@ struct ArchiveListNode
     NiPointer<Archive> spItem;
     ArchiveListNode* pNext;
 };
-extern ArchiveListNode* _DAT_011f8160;
+extern ArchiveListNode* ArchiveManager_pArchiveList_View; // src: XBOX_RETAIL_PDB 0x8308de98 (old: _DAT_011f8160)
 extern CRITICAL_SECTION DAT_011f8170;
 
 // Searches the archive list under the critical section for an entry whose file name matches apName case-insensitively and returns it, else 0.
@@ -1962,10 +1969,10 @@ extern CRITICAL_SECTION DAT_011f8170;
 // pdb locals: plist, sparchive
 Archive* __cdecl FindArchiveByName(const char* apName)
 {
-    if (!_DAT_011f8160)
+    if (!ArchiveManager_pArchiveList_View)
         return 0;
     EnterCriticalSection(&DAT_011f8170);
-    ArchiveListNode* pNode = _DAT_011f8160;
+    ArchiveListNode* pNode = ArchiveManager_pArchiveList_View;
     while (pNode)
     {
         NiPointer<Archive> m_pArchive(pNode->spItem);
@@ -2010,32 +2017,32 @@ struct ArchiveFolderEntryStand
     ArchiveFileEntryStand* pFiles;
 };
 struct ArchiveFileOpen;
-struct FUN_00afb300 : public ArchiveFile
+struct ArchiveFile_View2 : public ArchiveFile // src: XBOX_RETAIL_PDB 0x82810d20 (old: FUN_00afb300)
 {
-    FUN_00afb300(const char*, ArchiveFileOpen*, unsigned int, unsigned int, int);
+    ArchiveFile_View2(const char*, ArchiveFileOpen*, unsigned int, unsigned int, int);
     static void* operator new(unsigned int uiSize)
     {
         return _g_memoryManager.Allocate(uiSize);
     }
     static void operator delete(void* p);
 };
-struct FUN_00afc430 : public CompressedArchiveFile
+struct CompressedArchiveFile_View6 : public CompressedArchiveFile // src: XBOX_RETAIL_PDB 0x82812220 (old: FUN_00afc430)
 {
-    FUN_00afc430(const char*, ArchiveFileOpen*, unsigned int, unsigned int, int);
+    CompressedArchiveFile_View6(const char*, ArchiveFileOpen*, unsigned int, unsigned int, int);
     static void* operator new(unsigned int uiSize)
     {
         return _g_memoryManager.Allocate(uiSize);
     }
     static void operator delete(void* p);
 };
-// 0x00afa550: Archive.h lacks IsFileEntryValid and this OpenFile signature.
+// 0x00afa550: Archive.h lacks Archive_CheckValidFile and this OpenFile signature.
 struct ArchiveFileOpen : public Archive
 {
     bool GetArchiveFlag(unsigned int uiFlag) const
     {
         return !!(oFlags & uiFlag);
     }
-    bool IsFileEntryValid(ArchiveFileEntryStand*, bool);
+    bool Archive_CheckValidFile(ArchiveFileEntryStand*, bool);
     ArchiveFile* OpenFile(int iFolder, int iFile, int iMode, const char* pName);
 };
 
@@ -2047,16 +2054,16 @@ ArchiveFile* ArchiveFileOpen::OpenFile(int iFolder, int iFile, int iMode, const 
 {
     ArchiveFile* pArchiveFile = 0;
     ArchiveFileEntryStand* pEntry = &reinterpret_cast<ArchiveFolderEntryStand*>(pDirectories)[iFolder].pFiles[iFile];
-    if (pEntry && IsFileEntryValid(pEntry, false))
+    if (pEntry && Archive_CheckValidFile(pEntry, false))
     {
         unsigned int iOffset = pEntry->iOffset & 0x7fffffff;
         if (GetArchiveFlag(4) == pEntry->IsCompressed())
         {
-            pArchiveFile = new FUN_00afb300(pName, this, iOffset, pEntry->GetSize(), iMode);
+            pArchiveFile = new ArchiveFile_View2(pName, this, iOffset, pEntry->GetSize(), iMode);
         }
         else
         {
-            pArchiveFile = new FUN_00afc430(pName, this, iOffset, pEntry->GetSize(), iMode);
+            pArchiveFile = new CompressedArchiveFile_View6(pName, this, iOffset, pEntry->GetSize(), iMode);
         }
     }
     return pArchiveFile;
@@ -2088,33 +2095,33 @@ struct ArchiveFileEntryStand
     }
 };
 struct ArchiveFileCreate;
-struct FUN_00afb300 : ArchiveFile
+struct ArchiveFile_View2 : ArchiveFile // src: XBOX_RETAIL_PDB 0x82810d20 (old: FUN_00afb300)
 {
-    FUN_00afb300(unsigned int, ArchiveFileCreate*, unsigned int, unsigned int, unsigned int);
+    ArchiveFile_View2(unsigned int, ArchiveFileCreate*, unsigned int, unsigned int, unsigned int);
     __forceinline static void* operator new(unsigned int s)
     {
         return g_memoryManager.Allocate(s);
     }
 };
-struct FUN_00afc430 : CompressedArchiveFile
+struct CompressedArchiveFile_View6 : CompressedArchiveFile // src: XBOX_RETAIL_PDB 0x82812220 (old: FUN_00afc430)
 {
-    FUN_00afc430(unsigned int, ArchiveFileCreate*, unsigned int, unsigned int, unsigned int);
+    CompressedArchiveFile_View6(unsigned int, ArchiveFileCreate*, unsigned int, unsigned int, unsigned int);
     __forceinline static void* operator new(unsigned int s)
     {
         return g_memoryManager.Allocate(s);
     }
 };
-// 0x00afa750: Archive.h lacks IsFileEntryValid and the ArchiveFileEntryStand overload.
+// 0x00afa750: Archive.h lacks Archive_CheckValidFile and the ArchiveFileEntryStand overload.
 struct ArchiveFileCreate : public Archive
 {
     __forceinline bool IsCompressed()
     {
         return (oFlags & 4) != 0;
     }
-    bool IsFileEntryValid(ArchiveFileEntryStand*, bool);
+    bool Archive_CheckValidFile(ArchiveFileEntryStand*, bool);
     ArchiveFile* Archive_GetFileByFileEntry(ArchiveFileEntryStand*, unsigned int, unsigned int);
 };
-// If entry is valid and passes IsFileEntryValid, allocates a compressed or uncompressed archive file matching the archive's compression state and returns it.
+// If entry is valid and passes Archive_CheckValidFile, allocates a compressed or uncompressed archive file matching the archive's compression state and returns it.
 // @fnv 0x00afa750
 // src: XBOX_RETAIL_PDB 0x00afa750
 // pdb: Archive::GetFileByFileEntry | Archive.obj | retail, call graph, high
@@ -2125,12 +2132,12 @@ ArchiveFile* ArchiveFileCreate::Archive_GetFileByFileEntry(ArchiveFileEntryStand
     ArchiveFile* file = 0;
     if (apFileEntry)
     {
-        if (IsFileEntryValid(apFileEntry, false))
+        if (Archive_CheckValidFile(apFileEntry, false))
         {
             if (IsCompressed() == apFileEntry->IsCompressionToggled())
-                file = new FUN_00afb300(apFileName, this, apFileEntry->GetOffset(), apFileEntry->GetSize(), aiBufferSize);
+                file = new ArchiveFile_View2(apFileName, this, apFileEntry->GetOffset(), apFileEntry->GetSize(), aiBufferSize);
             else
-                file = new FUN_00afc430(apFileName, this, apFileEntry->GetOffset(), apFileEntry->GetSize(), aiBufferSize);
+                file = new CompressedArchiveFile_View6(apFileName, this, apFileEntry->GetOffset(), apFileEntry->GetSize(), aiBufferSize);
         }
     }
     return file;
@@ -2139,22 +2146,23 @@ ArchiveFile* ArchiveFileCreate::Archive_GetFileByFileEntry(ArchiveFileEntryStand
 
 namespace fnv_00afc7f0 {
 
-struct FUN_00afc7f0
+struct BSSimpleList_View8 // src: XBOX_RETAIL_PDB 0x8280db20 (old: FUN_00afc7f0)
 {
     NiPointer<Archive> m_spArchive;
 
-    ~FUN_00afc7f0();
-    void ReleaseStorage_00afcaf0();
+    ~BSSimpleList_View8();
+    void BSSimpleList_RemoveAll_3();
 };
 
 // Destructor that calls FUN_00afcaf0 and releases the held Archive through the NiPointer member.
 // @fnv 0x00afc7f0
+// src: XBOX_RETAIL_PDB 0x8280db20
 // pdb: BSSimpleList<NiPointer<Archive> >::~BSSimpleList<NiPointer<Archive> > | Archive.obj | retail, call graph, low
 // pdb note: debug build links it to BSSimpleList<NiPointer<Archive> >::`scalar deleting destructor'
-FUN_00afc7f0::~FUN_00afc7f0()
+BSSimpleList_View8::~BSSimpleList_View8()
 {
     int l1, l2, l3, l4, l5, l6, l7, l8;
-    ReleaseStorage_00afcaf0();
+    BSSimpleList_RemoveAll_3();
 }
 }  // namespace fnv_00afc7f0
 
@@ -2302,7 +2310,7 @@ struct FileNameHash
 };
 
 
-extern BSSimpleList<NiPointer<Archive> >* DAT_011f8160;
+extern BSSimpleList<NiPointer<Archive> >* ArchiveManager_pArchiveList; // src: XBOX_RETAIL_PDB 0x8308de98 (old: DAT_011f8160)
 // @fnv 0x00af6540
 // pdb: ArchiveManager::GetFileEntryForFileFromAllArchives | Archive.obj | retail, call graph, high
 // pdb params: aeArchiveTypeIndex, arDirectoryHash, arFileNameHash, apFileName
@@ -2310,7 +2318,7 @@ extern BSSimpleList<NiPointer<Archive> >* DAT_011f8160;
 BSFileEntry* FindFileEntryInArchives(int aeArchiveTypeIndex, FileNameHash& arDirectoryHash,
                                      FileNameHash& arFileNameHash, const char* apFileName)
 {
-    BSSimpleList<NiPointer<Archive> >* pCurrentElementNext = DAT_011f8160;
+    BSSimpleList<NiPointer<Archive> >* pCurrentElementNext = ArchiveManager_pArchiveList;
     while (pCurrentElementNext)
     {
         NiPointer<Archive> sparchive(pCurrentElementNext->m_item);
@@ -2332,13 +2340,13 @@ struct MemMgr_00affd80
 {
     void* Allocate(unsigned int);
 };
-struct DeallocMM_00affd80
+struct MemoryManager_View25 // src: XBOX_RETAIL_PDB 0x82219368 (old: DeallocMM_00affd80)
 {
     void _DeallocateAlias(void*);
 };
 extern MemMgr_00affd80 _g_memoryManager;
 extern int DAT_010a2480;
-extern unsigned int DAT_011acff8;
+extern unsigned int uiTESStandardBufferSize; // src: XBOX_RETAIL_PDB 0x8303311c (confidence: medium) (old: DAT_011acff8)
 extern __declspec(thread) int DAT_tls_memctx;
 __forceinline void* operator new[](unsigned int auiSize)
 {
@@ -2346,7 +2354,7 @@ __forceinline void* operator new[](unsigned int auiSize)
 }
 __forceinline void operator delete[](void* apMem)
 {
-    ((DeallocMM_00affd80*)&_g_memoryManager)->_DeallocateAlias(apMem);
+    ((MemoryManager_View25*)&_g_memoryManager)->_DeallocateAlias(apMem);
 }
 __forceinline int GetMemCtx_00affd80()
 {
@@ -2391,7 +2399,7 @@ bool BSFile::SetBufferSize(unsigned int auiSize)
     m_pBuffer = new char[m_uiBufferAllocSize];
     if (!m_pBuffer)
     {
-        m_uiBufferAllocSize = DAT_011acff8;
+        m_uiBufferAllocSize = uiTESStandardBufferSize;
         m_pBuffer = new char[m_uiBufferAllocSize];
         bResult = false;
     }
@@ -2676,11 +2684,11 @@ void __cdecl ClearArchiveTables()
     unsigned int uiIndex2;
     unsigned int k;
 
-    if (DAT_011f8160)
+    if (ArchiveManager_pArchiveList)
     {
-        reinterpret_cast<ArchiveList*>(DAT_011f8160)->RemoveAll();
-        delete reinterpret_cast<ArchiveList*>(DAT_011f8160);
-        DAT_011f8160 = 0;
+        reinterpret_cast<ArchiveList*>(ArchiveManager_pArchiveList)->RemoveAll();
+        delete reinterpret_cast<ArchiveList*>(ArchiveManager_pArchiveList);
+        ArchiveManager_pArchiveList = 0;
     }
     if (DAT_011f8168)
     {
@@ -2719,18 +2727,19 @@ struct ArcNode_af5
 
 // Normalizes apName, hashes it into directory and file hashes, then walks the archive list and returns true if any archive contains the file.
 // @fnv 0x00af5e40
+// src: XBOX_RETAIL_PDB 0x828113e8
 // pdb: ArchiveManager::InvalidateFile | Archive.obj | debug, object-file gap fill, medium
 // pdb params: apFileName
 // pdb locals: plist, directoryHash, filenameHash, sparchive
-bool __cdecl HasFileInArchives(const char* apName)
+bool __cdecl ArchiveManager_InvalidateFile(const char* apName)
 {
-    if (!DAT_011f8160)
+    if (!ArchiveManager_pArchiveList)
         return false;
     apName = ArchiveManager_TrimFileName(apName);
     FileNameHash kDirHash6;
     FileNameHash kFileHash;
-    HashPathComponents(apName, &kDirHash6, &kFileHash);
-    ArcNode_af5* pNode = (ArcNode_af5*)DAT_011f8160;
+    BSHash_MakeDirAndFile(apName, &kDirHash6, &kFileHash);
+    ArcNode_af5* pNode = (ArcNode_af5*)ArchiveManager_pArchiveList;
     while (pNode)
     {
         NiPointer<ArchiveFilePresence> spArchive3(*(const NiPointer<ArchiveFilePresence>*)&pNode->item);
@@ -2800,13 +2809,14 @@ __forceinline void ReleaseArchiveReference(RefObj* reference)
 
 // Searches the archive list under a critical section for an archive whose types match and that contains key, falling back to a type-mismatched match.
 // @fnv 0x00af6910
+// src: XBOX_RETAIL_PDB 0x8280df88
 // pdb: ArchiveManager::GetArchiveForFileEntry | Archive.obj | retail, call graph (shared callers), medium
 // pdb params: apFileEntry
 // pdb locals: plist, sparchive
-LookupArchive* __cdecl FindArchiveByKey(const FileNameHash* key, unsigned int types)
+LookupArchive* __cdecl ArchiveManager_GetArchiveForFileEntry(const FileNameHash* key, unsigned int types)
 {
     EnterCriticalSection(&DAT_011f8170);
-    LNode* node = DAT_011f8160;
+    LNode* node = ArchiveManager_pArchiveList;
     while (node)
     {
         NiPointer<LookupArchive> archive(*(const NiPointer<LookupArchive>*)&node->item);
@@ -2820,7 +2830,7 @@ LookupArchive* __cdecl FindArchiveByKey(const FileNameHash* key, unsigned int ty
     }
     if (types == 0xffff)
         return 0;
-    node = DAT_011f8160;
+    node = ArchiveManager_pArchiveList;
     while (node)
     {
         NiPointer<LookupArchive> archive(*(const NiPointer<LookupArchive>*)&node->item);
@@ -2857,7 +2867,7 @@ void** __cdecl ArchiveManager_AddArchiveToFileList(Archive*, unsigned int, void*
 // pdb locals: plist, pbaseFileName, directoryHash, searchHash, pslash, phashArray, inumFiles, ilength, sparchive, i
 void __cdecl ArchiveManager_AddToFileList(LNode* apFileNameList, const char* apSearchName, const char* apBaseFilename, unsigned int aeArchiveType)
 {
-    if (!DAT_011f8160)
+    if (!ArchiveManager_pArchiveList)
         return;
     apSearchName = ArchiveManager_TrimFileName(apSearchName);
     char buffer[260];
@@ -2869,9 +2879,9 @@ void __cdecl ArchiveManager_AddToFileList(LNode* apFileNameList, const char* apS
         aeArchiveType = ArchiveManager_GetArchiveTypeFromFileName(apSearchName);
     void** value = 0;
     FileNameHash bound, n;
-    HashPathComponents(apSearchName, &bound, &n);
+    BSHash_MakeDirAndFile(apSearchName, &bound, &n);
     unsigned int count_2 = CountEntries(apFileNameList);
-    for (LNode* archive = DAT_011f8160; archive;)
+    for (LNode* archive = ArchiveManager_pArchiveList; archive;)
     {
         NiPointer<Archive> owner(*(const NiPointer<Archive>*)&archive->item);
         if (owner && (unsigned short)(owner->GetFlags() & aeArchiveType))
@@ -2903,10 +2913,11 @@ __forceinline int CompareSortKeys(SortKey* current, SortKey* other)
 
 // Partitions entries around a pivot key and recurses to sort the range by SortKey value.
 // @fnv 0x00af6e50
+// src: XBOX_RETAIL_PDB 0x8280d398
 // pdb: QuickSortHashArray | Archive.obj | debug, object-file gap fill, medium
 // pdb params: apHashArray, aiLeft, aiRight
 // pdb locals: ppivot, itempLeft, ipivot, itempRight
-void __cdecl QuickSortSortKeys(SortKey** entries, int left, int right)
+void __cdecl QuickSortHashArray(SortKey** entries, int left, int right)
 {
     int e = left;
     int l = right;
@@ -2942,9 +2953,9 @@ void __cdecl QuickSortSortKeys(SortKey** entries, int left, int right)
     left = e;
     right = l;
     if (left < c)
-        QuickSortSortKeys(entries, left, c - 1);
+        QuickSortHashArray(entries, left, c - 1);
     if (right > c)
-        QuickSortSortKeys(entries, c + 1, right);
+        QuickSortHashArray(entries, c + 1, right);
 }
 
 __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -3198,7 +3209,7 @@ bool ArchiveHashLookup::Archive_FindDirectory(int arDirectoryHash, int* ariDirec
                 *ariDirectoryIndex = x;
                 ((ArchiveSearch*)this)->m_uiCacheIndex = x;
                 result = true;
-                if (apFileName && DAT_011f8154 && ((ArchiveSearch*)this)->HasNames())
+                if (apFileName && ArchiveManager_bCheckRuntimeCollisions && ((ArchiveSearch*)this)->HasNames())
                 {
                     char path[260];
                     _splitpath_s((const char*)apFileName, 0, 0, path, 260, 0, 0, 0, 0);
@@ -3266,11 +3277,11 @@ inline unsigned int Length97(const char* s)
 }
 extern "C" char* __cdecl strtok_s(char*, const char*, char**);
 extern "C" int __cdecl _stricmp(const char*, const char*);
-void __cdecl Warning_005b5e40(const char*, ...);
-// 0x00afa120: Archive.h lacks FUN_00afa120, FUN_00afb190 and IsFileEntryValid.
+void __cdecl crt_Warning(const char*, ...);
+// 0x00afa120: Archive.h lacks FUN_00afa120, FUN_00afb190 and Archive_CheckValidFile.
 struct ArchiveFileHashLookup : public Archive
 {
-    bool IsFileEntryValid(Entry97*, bool);
+    bool Archive_CheckValidFile(Entry97*, bool);
     bool Archive_CheckInvalidateFile(Entry97*, const char*);
     const char* Archive_GetFileString(unsigned int, unsigned int);
     bool Archive_FindFileInDirectory(unsigned int, Hash97*, unsigned int*, const char*, bool);
@@ -3291,7 +3302,7 @@ bool ArchiveFileHashLookup::Archive_FindFileInDirectory(unsigned int aiDirectory
     if (last9 < files31->Size())
     {
         Entry97* entry = &files31->entries[last9];
-        if (IsFileEntryValid(entry, abSkipSecondaryArchiveCheck) && arFileNameHash->BSHash_Compare(*entry) == 0)
+        if (Archive_CheckValidFile(entry, abSkipSecondaryArchiveCheck) && arFileNameHash->BSHash_Compare(*entry) == 0)
         {
             if (!Archive_CheckInvalidateFile(entry, apFileName))
             {
@@ -3323,12 +3334,12 @@ bool ArchiveFileHashLookup::Archive_FindFileInDirectory(unsigned int aiDirectory
             else
                 break;
         }
-        if (comparison20 == 0 && IsFileEntryValid(candidate26, abSkipSecondaryArchiveCheck) && !Archive_CheckInvalidateFile(candidate26, apFileName))
+        if (comparison20 == 0 && Archive_CheckValidFile(candidate26, abSkipSecondaryArchiveCheck) && !Archive_CheckInvalidateFile(candidate26, apFileName))
         {
             *ariFileIndex = middle91;
             m_uiCacheOffset = middle91;
             found5 = true;
-            if (apFileName && DAT_011f8154 && (unsigned char)((oFlags & 2) ? 1 : 0))
+            if (apFileName && ArchiveManager_bCheckRuntimeCollisions && (unsigned char)((oFlags & 2) ? 1 : 0))
             {
                 char filename4[260];
                 _splitpath_s(apFileName, 0, 0, 0, 0, filename4, 260, 0, 0);
@@ -3344,7 +3355,7 @@ bool ArchiveFileHashLookup::Archive_FindFileInDirectory(unsigned int aiDirectory
                 Lower97(right19, Length97(right19) + 1);
                 if (_stricmp(left22, right19))
                 {
-                    Warning_005b5e40("DEFAULT: HashMap Collision between %s and %s", original27, filename4);
+                    crt_Warning("DEFAULT: HashMap Collision between %s and %s", original27, filename4);
                     found5 = false;
                 }
                 delete[] left22;
@@ -3569,11 +3580,11 @@ int ArchiveMatchedEntries::ClearMatchedEntries()
 
 extern "C" int __cdecl _strnicmp(const char*, const char*, size_t);
 
-struct FUN_00afb520_mm
+struct MemoryManager_View48 // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00afb520_mm)
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00afb520_mm DAT_011f6238;
+extern MemoryManager_View48 DAT_011f6238;
 
 struct FUN_00afb520_sub
 {
@@ -3825,15 +3836,15 @@ struct OwnerList
         }
         return this;
     }
-    void ReleaseStorage_00afcaf0();
+    void BSSimpleList_RemoveAll_3();
 };
 
 // Deletes every node in the head list, resetting each node's next pointer, then releases the object reference via FUN_00afc770 with a null reference.
 // @fnv 0x00afcaf0
-// src: GUESS 0x00afcaf0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8280fa60
 // pdb: BSSimpleList<NiPointer<Archive> >::RemoveAll | Archive.obj | retail, call graph, low
 // pdb locals: pkSave
-void OwnerList::ReleaseStorage_00afcaf0()
+void OwnerList::BSSimpleList_RemoveAll_3()
 {
     while (head)
     {
@@ -4019,8 +4030,8 @@ inline unsigned long Archive::BufferSize()
 namespace fnv_00af4550 {
 extern const char DAT_010a4398[];
 extern const char DAT_010a43a8[];
-extern unsigned char DAT_011acdf8;
-extern const char* DAT_011f8158;
+extern unsigned char ArchiveManager_bUseArchives; // src: XBOX_RETAIL_PDB 0x83032fc8 (old: DAT_011acdf8)
+extern const char* ArchiveManager_sArchiveInvalidationFile; // src: XBOX_RETAIL_PDB 0x8308de90 (old: DAT_011f8158)
 extern const char* DAT_011f815c;
 extern const char DAT_010a433a[];
 extern "C" int __cdecl _access(const char*, int);
@@ -4040,7 +4051,7 @@ inline unsigned int MainArchiveGroup()
     return 0;
 }
 extern NiPointer<Archive> DAT_011f8190[2][9];
-extern unsigned int DAT_011aced8[9];
+extern unsigned int MasterArchiveBufferSize[9]; // src: XBOX_RETAIL_PDB 0x830330b0 (confidence: medium) (old: DAT_011aced8)
 struct ArchiveMemory
 {
     void* Allocate(unsigned int);
@@ -4091,9 +4102,9 @@ bool __cdecl ArchiveManager_OpenMasterArchives()
                     unsigned long zz;
                     {
                         char* zz2;
-                        if (!DAT_011acdf8)
+                        if (!ArchiveManager_bUseArchives)
                             return pForm;
-                        ArchiveManager_LoadInvalidationFile(DAT_011f8158);
+                        ArchiveManager_LoadInvalidationFile(ArchiveManager_sArchiveInvalidationFile);
                         for (unsigned int i = 0; i < 25; i++)
                         {
                             unsigned int minimum = i;
@@ -4160,8 +4171,8 @@ bool __cdecl ArchiveManager_OpenMasterArchives()
                                         {
                                             AssignArchivePointer(DAT_011f8190[MainArchiveGroup()][kind],
                                                                  GetForAssignment(archive));
-                                            if (DAT_011aced8[kind] > archive->BufferSize())
-                                                archive->SetBufferSize(DAT_011aced8[kind]);
+                                            if (MasterArchiveBufferSize[kind] > archive->BufferSize())
+                                                archive->SetBufferSize(MasterArchiveBufferSize[kind]);
                                         }
                                     }
                                 }
@@ -4194,8 +4205,8 @@ struct FileNameHash
     unsigned int unk04;
 };
 int __cdecl FUN_00ec67aa(int);
-extern char DAT_011acfbc[6][10];
-// Hashes a name (and optional extension) into out's bytes and hash field, using FUN_00ec67aa per character and matching the extension against DAT_011acfbc.
+extern char HashFileExtensionStrings[6][10]; // src: XBOX_RETAIL_PDB 0x830330d4 (confidence: medium) (old: DAT_011acfbc)
+// Hashes a name (and optional extension) into out's bytes and hash field, using FUN_00ec67aa per character and matching the extension against HashFileExtensionStrings.
 // @fnv 0x00afd4e0
 // pdb: BSHash::Create | BSArchive.obj | debug, object-file gap fill, medium
 // pdb params: apString, apExtension, arHash
@@ -4284,7 +4295,7 @@ void __cdecl ComputeNameHash(const unsigned char* name, const unsigned char* ext
         unsigned int code7 = *(unsigned int*)ext;
         for (unsigned int i4 = 0; i4 < 6; ++i4)
         {
-            unsigned int test3 = *(unsigned int*)DAT_011acfbc[i4];
+            unsigned int test3 = *(unsigned int*)HashFileExtensionStrings[i4];
             if (test3 == code7)
             {
                 out->unk03 = out->unk03 + (unsigned char)((i4 << 5) & 0x80);
@@ -4304,7 +4315,7 @@ struct MemoryManagerAllocHelper
 };
 extern MemoryManagerAllocHelper g_memoryManager;
 struct LNode;
-extern LNode* DAT_011f8160;
+extern LNode* ArchiveManager_pArchiveList; // src: XBOX_RETAIL_PDB 0x8308de98 (old: DAT_011f8160)
 static const char emptyPathWarning[] = "Loading a user created or misnamed BSA";
 extern const char DAT_010a4454[];
 extern const char DAT_010a444c[];
@@ -4312,7 +4323,7 @@ extern const char DAT_010a4444[];
 extern const char DAT_010a443c[];
 extern const char DAT_010a4434[];
 extern const char DAT_010a442c[];
-extern bool DAT_011acdf8;
+extern bool ArchiveManager_bUseArchives; // src: XBOX_RETAIL_PDB 0x83032fc8 (old: DAT_011acdf8)
 int __cdecl strcpy_s(char*, unsigned int, const char*);
 unsigned int __cdecl strlen(const char*);
 const char* __cdecl FUN_00ec7750(const char*, const char*);
@@ -4454,14 +4465,14 @@ struct OpenPaths
 OpenPaths* __cdecl GetOpenPaths();
 __forceinline void SetOpenNode(OpenNode* const& p)
 {
-    DAT_011f8160 = (LNode*)p;
+    ArchiveManager_pArchiveList = (LNode*)p;
 }
 // Opens a BSA archive by path, determines its load rank, and inserts it into the global archive list at the correct priority position.
 // @fnv 0x00af4be0
 // src: COMMUNITY 0x00af4be0
 Archive* __cdecl LoadBSAFileHook(const char* path, unsigned short types, bool option)
 {
-    if (!DAT_011acdf8)
+    if (!ArchiveManager_bUseArchives)
         return 0;
     char found3[260];
     char resolved2[260];
@@ -4478,7 +4489,7 @@ Archive* __cdecl LoadBSAFileHook(const char* path, unsigned short types, bool op
         delete archive5;
         return 0;
     }
-    if (!DAT_011f8160)
+    if (!ArchiveManager_pArchiveList)
         SetOpenNode(new OpenNode);
     int rank4 = 0;
     if (path && strlen(path) > 0)
@@ -4508,7 +4519,7 @@ Archive* __cdecl LoadBSAFileHook(const char* path, unsigned short types, bool op
     }
     if (rank4 > 0)
     {
-        OpenNode* node5 = (OpenNode*)DAT_011f8160;
+        OpenNode* node5 = (OpenNode*)ArchiveManager_pArchiveList;
         bool inserted7 = false;
         while (node5 && (Archive*)node5->item)
         {
@@ -4536,10 +4547,10 @@ Archive* __cdecl LoadBSAFileHook(const char* path, unsigned short types, bool op
             node5 = node5->next;
         }
         if (!inserted7)
-            ((OpenNode*)DAT_011f8160)->PushArchive(archive5);
+            ((OpenNode*)ArchiveManager_pArchiveList)->PushArchive(archive5);
     }
     else
-        ((OpenNode*)DAT_011f8160)->AppendArchive(archive5);
+        ((OpenNode*)ArchiveManager_pArchiveList)->AppendArchive(archive5);
     if (types)
         archive5->iArchiveType = types;
     return archive5;
@@ -4687,14 +4698,14 @@ struct Filter
 {
     int BSHash_WildCardCompare(FileRecord*);
 };
-// 0x00af7060: Archive.h lacks FindHashEntry/IsFileEntryValid and this filename lookup signature.
+// 0x00af7060: Archive.h lacks FindHashEntry/Archive_CheckValidFile and this filename lookup signature.
 struct ArchivePathSearch : public Archive
 {
     bool Archive_FindDirectory(int, int*, int);
-    bool IsFileEntryValid(FileRecord*, bool);
+    bool Archive_CheckValidFile(FileRecord*, bool);
     const char* Archive_GetFileString(int, unsigned int);
 };
-void QuickSortSortKeys(HashKey**, unsigned int, unsigned int);
+void QuickSortHashArray(HashKey**, unsigned int, unsigned int);
 // @fnv 0x00af7060
 // src: COMMUNITY 0x00af7060
 // pdb: ArchiveManager::AddArchiveToFileList | Archive.obj | retail, upstream name already matches, high
@@ -4718,13 +4729,13 @@ HashKey** __cdecl ArchiveManager_AddArchiveToFileList(ArchivePathSearch* apArchi
                 apHashArray[keyIndex] = new HashKey(path, 0);
                 node = node->next;
             }
-            QuickSortSortKeys(apHashArray, 0, aiNumFiles - 1);
+            QuickSortHashArray(apHashArray, 0, aiNumFiles - 1);
         }
         dir = &reinterpret_cast<DirectoryRecord*>(apArchive->pDirectories)[directoryIndex];
         for (unsigned int fileIndex = 0; fileIndex < dir->Count(); ++fileIndex)
         {
             FileRecord* file = &dir->files[fileIndex];
-            if (apArchive->IsFileEntryValid(file, false))
+            if (apArchive->Archive_CheckValidFile(file, false))
             {
                 int result = arSearchHash->BSHash_WildCardCompare(file);
                 if (result == 0)
@@ -4774,10 +4785,10 @@ HashKey** __cdecl ArchiveManager_AddArchiveToFileList(ArchivePathSearch* apArchi
 }  // namespace fnv_00af7060
 
 namespace fnv_00af7eb0 {
-extern unsigned int DAT_011f81d8;
-extern volatile long DAT_011f4400;
-extern unsigned char DAT_011acdf9;
-extern bool DAT_011f8154;
+extern unsigned int s_iArchiveRuntimeID; // src: XBOX_RETAIL_PDB 0x8308df10 (confidence: medium) (old: DAT_011f81d8)
+extern volatile long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
+extern unsigned char ArchiveManager_bInvalidateOlderFiles; // src: XBOX_RETAIL_PDB 0x8308de8e (old: DAT_011acdf9)
+extern bool ArchiveManager_bCheckRuntimeCollisions; // src: XBOX_RETAIL_PDB 0x8308de8c (confidence: medium) (old: DAT_011f8154)
 extern int DAT_011acdfc, DAT_011ace00, DAT_011ace04;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" size_t __cdecl strlen(const char*);
@@ -4826,7 +4837,7 @@ inline int CacheMode2()
 inline bool Archive::GetLoadStrings()
 {
     ArgPair p[5];
-    return (DAT_011acdf9 || DAT_011f8154 || (unsigned char)+((oFlags & 0x80) != 0) ||
+    return (ArchiveManager_bInvalidateOlderFiles || ArchiveManager_bCheckRuntimeCollisions || (unsigned char)+((oFlags & 0x80) != 0) ||
             (p[4].i = DAT_011acdfc, p[4].b = (oFlags & 8) != 0, Archive_CheckRetain(p[4].b, p[4].i)) ||
             (p[3].i = DAT_011ace00, p[3].b = (oFlags & 0x10) != 0, Archive_CheckRetain(p[3].b, p[3].i)) ||
             (p[2].i = DAT_011ace04, p[2].b = (oFlags & 0x20) != 0, Archive_CheckRetain(p[2].b, p[2].i))) &&
@@ -4847,7 +4858,7 @@ using fnv_00af7eb0::FileStat077;
 Archive::Archive(const char* apArchiveName, int aiBufferSize, bool abSecondaryArchive, bool abInvalidateOtherArchives)
     : BSFile(apArchiveName, 0, aiBufferSize, false)
 {
-    m_uiID = fnv_00af7eb0::DAT_011f81d8++;
+    m_uiID = fnv_00af7eb0::s_iArchiveRuntimeID++;
     m_uiCacheIndex = -1;
     m_uiCacheOffset = -1;
     pDirectories = 0;
@@ -4947,7 +4958,7 @@ Archive::Archive(const char* apArchiveName, int aiBufferSize, bool abSecondaryAr
     m_kTimeStamp = *(TimeStamp*)&stat.mtime;
     if (!HasStatus(8))
     {
-        if (fnv_00af7eb0::DAT_011acdf9)
+        if (fnv_00af7eb0::ArchiveManager_bInvalidateOlderFiles)
         {
             unsigned int uiElapsedTime = fnv_00af7eb0::GetTickCount();
             ClearMatchedEntries();
@@ -5068,7 +5079,7 @@ struct PoolY
     void MemoryManager_Deallocate(void* apMem);
 };
 extern PoolY DAT_011f6238;
-extern bool DAT_011f8154;
+extern bool ArchiveManager_bCheckRuntimeCollisions; // src: XBOX_RETAIL_PDB 0x8308de8c (confidence: medium) (old: DAT_011f8154)
 extern "C" int __cdecl FUN_00ec7f1e(const char* path, char* drive, unsigned int drvsz, char* dir, unsigned int dirsz,
                                     char* fname, unsigned int fnsz, char* ext, unsigned int extsz);
 extern "C" unsigned int __cdecl FUN_00ec6130(const char* s);
@@ -5109,13 +5120,13 @@ struct ArchivePathComponent : public Archive
 // pdb locals: ifileIndex, idirectoryIndex, pdirectoryName, pfileName, pfileString, pdirectoryString, comp2, comp1
 const char* ArchivePathComponent::GetPathComponent(int a1, int a2, const char* pPath)
 {
-    if (DAT_011f8154 && Flag1() && Flag2())
+    if (ArchiveManager_bCheckRuntimeCollisions && Flag1() && Flag2())
     {
         char szDirX[0x104];
         char szFile7[0x104];
         FUN_00ec7f1e(pPath, 0, 0, szDirX, 0x104, szFile7, 0x104, 0, 0);
         int iA4, iB3;
-        if (FindFile_00af9bf0(a1, a2, &iA4, (int)&iB3, 0))
+        if (Archive_FindFile(a1, a2, &iA4, (int)&iB3, 0))
         {
             char* pDirCopyX_lvyahv;
             char* pFileCopyTmp_lun;
@@ -5170,14 +5181,14 @@ inline bool Archive::IsFlag()
 namespace fnv_00afb300 {
 void __cdecl FUN_00ec65a6(char* d, unsigned int n, const char* s);
 void __cdecl FUN_00ec44d0(void* d, const void* s, unsigned int n);
-extern unsigned int DAT_011f8164;
+extern unsigned int ArchiveManager_iArchiveFileBufferSize; // src: XBOX_RETAIL_PDB 0x8308de9c (old: DAT_011f8164)
 
 // 0x00afb300 calls the default BSFile constructor at 0x00aff180, which BSFile.h does not declare.
 struct ArchiveFileBufferInit : BSFile
 {
     ArchiveFileBufferInit();
-    void FUN_00afbfa0(int);
-    void FUN_00afb5f0(int, int);
+    void ArchiveFile_SetEndianSwap(int);
+    void ArchiveFile_Open(int, int);
     unsigned int ReadAtOffset(char*, unsigned int, int);
     void DebugCheck()
     {
@@ -5190,19 +5201,20 @@ struct ArchiveFileBufferInit : BSFile
         return r;
     }
 };
-struct FUN_00afb300 : ArchiveFileBufferInit
+struct ArchiveFile_View2 : ArchiveFileBufferInit // src: XBOX_RETAIL_PDB 0x82810d20 (old: FUN_00afb300)
 {
     NiPointer<Archive> m_pArchive;
     unsigned int m_uiFileIndex;
-    virtual ~FUN_00afb300();
-    FUN_00afb300(const char* name, Archive* arch, unsigned int off, unsigned int size, int mode);
+    virtual ~ArchiveFile_View2();
+    ArchiveFile_View2(const char* name, Archive* arch, unsigned int off, unsigned int size, int mode);
 };
 // Initializes the archive-backed object and buffer, then may read bytes and copy a length-prefixed name from the buffer.
 // @fnv 0x00afb300
+// src: XBOX_RETAIL_PDB 0x82810d20
 // pdb: Archive::FindNewerAndInvalidate | Archive.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ArchiveFile::ArchiveFile
 // pdb locals: inumInvalidated, i, pdirectoryName, iresult, pdirectory, bfound, k, phash, j, pdirectoryname, pfilename, pfileName, pfile, LastWriteTime
-FUN_00afb300::FUN_00afb300(const char* name, Archive* arch, unsigned int off, unsigned int size, int mode)
+ArchiveFile_View2::ArchiveFile_View2(const char* name, Archive* arch, unsigned int off, unsigned int size, int mode)
     : m_pArchive((Archive*)0)
 {
     DebugCheck();
@@ -5212,9 +5224,9 @@ FUN_00afb300::FUN_00afb300(const char* name, Archive* arch, unsigned int off, un
     AssignArchivePointer(m_pArchive, arch);
     m_uiFileIndex = off;
     m_uiValueId = size;
-    FUN_00afbfa0(0);
-    m_uiBufferAllocSize = (size > DAT_011f8164 && mode != -1) ? DAT_011f8164 : size;
-    FUN_00afb5f0(0, 0);
+    ArchiveFile_SetEndianSwap(0);
+    m_uiBufferAllocSize = (size > ArchiveManager_iArchiveFileBufferSize && mode != -1) ? ArchiveManager_iArchiveFileBufferSize : size;
+    ArchiveFile_Open(0, 0);
     if (mode == -1 || m_pArchive->IsFlag())
     {
         int x = 0;
@@ -5240,7 +5252,7 @@ namespace fnv_00af7400 {
 const char* __cdecl ArchiveManager_TrimFileName(const char*);
 int __cdecl ArchiveManager_GetArchiveTypeFromFileName(const char*);
 
-class FUN_00afd390_class
+class BSHash_View4 // src: XBOX_RETAIL_PDB 0x828143f0 (old: FUN_00afd390_class)
 {
   public:
     int unk00;
@@ -5260,20 +5272,20 @@ struct LNode
     NiPointer<Archive> item;
     LNode* next;
 };
-extern LNode* DAT_011f8160;
+extern LNode* ArchiveManager_pArchiveList; // src: XBOX_RETAIL_PDB 0x8308de98 (old: DAT_011f8160)
 
-class FUN_00aa5140
+class BSRandom_View // src: XBOX_DEBUG_PDB 0x830f2458 (confidence: medium) (old: FUN_00aa5140)
 {
   public:
-    FUN_00aa5140();
-    const char* FUN_00aa5230(int);
+    BSRandom_View();
+    const char* BSRandom_UnsignedInt_2(int);
 };
 
 __forceinline const char* ResolveNameInline(ArchiveEntry& entry, NiPointer<Archive>& archive, int& index)
 {
     int id = entry.m_uiCount;
-    static FUN_00aa5140 s_obj;
-    const char* name = s_obj.FUN_00aa5230(id);
+    static BSRandom_View s_obj;
+    const char* name = s_obj.BSRandom_UnsignedInt_2(id);
     return (const char*)((Archive*)(Archive*)archive)->Archive_GetFileString(index, (unsigned int)name);
 }
 
@@ -5292,7 +5304,7 @@ bool __cdecl ArchiveManager_GetRandomFileNameForDirectory(const char* apDirector
     {
         aeArchiveType = ArchiveManager_GetArchiveTypeFromFileName(apDirectory);
     }
-    FUN_00afd390_class key;
+    BSHash_View4 key;
     key.BSHash_ctor(apDirectory, 1);
 
     ArchiveEntry* spFoundArchive2 = 0;
@@ -5300,7 +5312,7 @@ bool __cdecl ArchiveManager_GetRandomFileNameForDirectory(const char* apDirector
 
     if (!pEntry)
     {
-        LNode* pNode = DAT_011f8160;
+        LNode* pNode = ArchiveManager_pArchiveList;
         while (pNode)
         {
             NiPointer<Archive> spArchiveB = pNode->item;
@@ -5395,17 +5407,18 @@ struct FUN_00afcdc0
 {
     ~FUN_00afcdc0();
 };
-struct FUN_00afcd90 : FUN_00afcdc0
+struct BSSimpleArray_View186 : FUN_00afcdc0 // src: XBOX_RETAIL_PDB 0x82819a88 (confidence: medium) (old: FUN_00afcd90)
 {
-    virtual ~FUN_00afcd90();
+    virtual ~BSSimpleArray_View186();
     static void operator delete(void* p)
     {
         g_memoryManager._DeallocateAlias(p);
     }
 };
-// Empty virtual destructor for FUN_00afcd90, allowing polymorphic deletion through its base class.
+// Empty virtual destructor for BSSimpleArray_View186, allowing polymorphic deletion through its base class.
 // @fnv 0x00afcd90
-FUN_00afcd90::~FUN_00afcd90()
+// src: XBOX_RETAIL_PDB 0x82819a88 (confidence: medium)
+BSSimpleArray_View186::~BSSimpleArray_View186()
 {}
 
 struct ArchiveStreamBase : public BSFile
@@ -5428,22 +5441,22 @@ ArchiveStreamFile::ArchiveStreamFile()
 
 unsigned char __fastcall BSHash_ExtensionIndex(void*);
 
-struct FUN_00afcf00_t
+struct BSHash_View2 // src: XBOX_RETAIL_PDB 0x8280cd58 (old: FUN_00afcf00_t)
 {
     char pad_0[2];
     unsigned char field_2;
     unsigned char field_3;
     unsigned int field_4;
 
-    int BSHash_WildCardCompare(FUN_00afcf00_t* other);
+    int BSHash_WildCardCompare(BSHash_View2* other);
 };
 
-// Compares two FUN_00afcf00_t objects by field_4, field_2, and FUN_00afcfe0 result, returning -1, 0, or 1.
+// Compares two BSHash_View2 objects by field_4, field_2, and FUN_00afcfe0 result, returning -1, 0, or 1.
 // @fnv 0x00afcf00
 // src: COMMUNITY 0x00afcf00
 // pdb: BSHash::WildCardCompare | Archive.obj | debug, call graph, medium
 // pdb params: arHash
-int FUN_00afcf00_t::BSHash_WildCardCompare(FUN_00afcf00_t* other)
+int BSHash_View2::BSHash_WildCardCompare(BSHash_View2* other)
 {
     if ((unsigned char)(field_3 & 0x7f) == 0x2a)
     {
@@ -5510,7 +5523,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 int __cdecl ArchiveManager_GetArchiveTypeFromFileName(const char*);
 struct LNode;
-extern LNode* DAT_011f8160;
+extern LNode* ArchiveManager_pArchiveList; // src: XBOX_RETAIL_PDB 0x8308de98 (old: DAT_011f8160)
 
 struct ArchiveDirectoryKey
 {
@@ -5629,7 +5642,7 @@ bool ArchiveManager_GetFileNameForSmallestFileInDirectory(const char* apDirector
     if (!archiveTmp)
     {
 
-        for (node9 = (PathArchiveNode*)DAT_011f8160; node9;)
+        for (node9 = (PathArchiveNode*)ArchiveManager_pArchiveList; node9;)
         {
 
             NiPointer<ArchivePathLookup> entry3(node9->value);
@@ -5714,11 +5727,11 @@ inline void* operator new(unsigned int, void* memory)
 }
 extern const char DAT_010a445c[];
 BSFile* __cdecl FileFinder_GetFile_(const char*, int, unsigned int);
-struct FUN_00afd390
+struct BSHash_View3 // src: XBOX_RETAIL_PDB 0x828143f0 (old: FUN_00afd390)
 {
     unsigned int low;
     unsigned int high;
-    FUN_00afd390(const char*, int);
+    BSHash_View3(const char*, int);
     inline void* operator new(unsigned int size)
     {
         return g_arcMemMgr.Allocate(size);
@@ -5728,14 +5741,14 @@ struct FUN_00afd390
         g_arcMemMgr.Deallocate(memory);
     }
 };
-struct FUN_00afcce0
+struct BSSimpleArray_View185 // src: XBOX_DEBUG_PDB 0x82ffcdf0 (old: FUN_00afcce0)
 {
-    virtual ~FUN_00afcce0();
-    virtual FUN_00afd390** Allocate(unsigned int);
-    FUN_00afd390** entries;
+    virtual ~BSSimpleArray_View185();
+    virtual BSHash_View3** Allocate(unsigned int);
+    BSHash_View3** entries;
     unsigned int count;
     unsigned int capacity;
-    FUN_00afcce0();
+    BSSimpleArray_View185();
     inline void* operator new(unsigned int size)
     {
         return g_arcMemMgr.Allocate(size);
@@ -5759,11 +5772,11 @@ struct FUN_00afcce0
         if (size > 0)
         {
             for (unsigned int i = 0; i < size; ++i)
-                new (&entries[i]) FUN_00afd390*;
+                new (&entries[i]) BSHash_View3*;
             count = size;
         }
     }
-    void UpdateFields_00a0d0c0(unsigned int, unsigned int);
+    void BSSimpleArray_AddUninitialized_3(unsigned int, unsigned int);
 // src: COMMUNITY 0x00a11ee0
     unsigned int BSSimpleArray_AddUninitialized_0()
     {
@@ -5778,7 +5791,7 @@ struct FUN_00afcce0
             else
             {
                 unsigned int newCapacity = capacity > 1024 ? capacity + 1024 : capacity * 2;
-                UpdateFields_00a0d0c0(newCapacity, count);
+                BSSimpleArray_AddUninitialized_3(newCapacity, count);
                 capacity = newCapacity;
             }
         }
@@ -5786,11 +5799,11 @@ struct FUN_00afcce0
         return count - 1;
     }
 // src: COMMUNITY 0x00a11d20
-    unsigned int BSSimpleArray_Add(FUN_00afd390* const& value)
+    unsigned int BSSimpleArray_Add(BSHash_View3* const& value)
     {
         unsigned int index = BSSimpleArray_AddUninitialized_0();
         for (unsigned int i = 0; i < 1; ++i)
-            new (&entries[index + i]) FUN_00afd390*;
+            new (&entries[index + i]) BSHash_View3*;
         entries[index] = value;
         return index;
     }
@@ -5835,17 +5848,17 @@ void __cdecl ArchiveManager_LoadInvalidationFile(const char* apFileName)
             if (strstr(lineBuffer, DAT_010a445c))
             {
                 if (!DAT_011f816c)
-                    DAT_011f816c = reinterpret_cast<ArchiveArray*>(new FUN_00afcce0);
+                    DAT_011f816c = reinterpret_cast<ArchiveArray*>(new BSSimpleArray_View185);
                 entryPath = lineBuffer;
                 if (lineBuffer[0] == '\\')
                     entryPath++;
-                reinterpret_cast<FUN_00afcce0*>(DAT_011f816c)->BSSimpleArray_Add(new FUN_00afd390(entryPath, 1));
+                reinterpret_cast<BSSimpleArray_View185*>(DAT_011f816c)->BSSimpleArray_Add(new BSHash_View3(entryPath, 1));
             }
             else
             {
                 if (!DAT_011f8168)
-                    DAT_011f8168 = reinterpret_cast<ArchiveArray*>(new FUN_00afcce0);
-                reinterpret_cast<FUN_00afcce0*>(DAT_011f8168)->BSSimpleArray_Add(new FUN_00afd390(lineBuffer, 0));
+                    DAT_011f8168 = reinterpret_cast<ArchiveArray*>(new BSSimpleArray_View185);
+                reinterpret_cast<BSSimpleArray_View185*>(DAT_011f8168)->BSSimpleArray_Add(new BSHash_View3(lineBuffer, 0));
             }
         }
         delete file;
@@ -5861,11 +5874,11 @@ struct ArcInflateReadState
     unsigned int m_uiAvailableOutputBytes;
 };
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
-int __cdecl FUN_00b44000(ArcInflateReadState* state, int flush);
-int __cdecl FUN_00b45db0(ArcInflateReadState* state);
+int __cdecl inflate_2(ArcInflateReadState* state, int flush);
+int __cdecl inflateEnd(ArcInflateReadState* state);
 struct DecompReadFile : public CompressedArchiveFile
 {
-    void FUN_00aa15a0();
+    void NiFile_Flush();
     unsigned int ReadAtOffset(void* buffer, unsigned int size, int mode);
     unsigned int CompressedArchiveFile_ReadF(char* apReadBuffer, unsigned int aiByteCount);
 };
@@ -5912,10 +5925,10 @@ unsigned int DecompReadFile::CompressedArchiveFile_ReadF(char* apReadBuffer, uns
 
                 if (available != 0)
                 {
-                    status = FUN_00b44000(state, 2);
+                    status = inflate_2(state, 2);
                     if (status == -2 || status == 2 || status == -3 || status == -4)
                     {
-                        FUN_00b45db0(state);
+                        inflateEnd(state);
                         bytesToRead = 0;
                         break;
                     }
@@ -5926,7 +5939,7 @@ unsigned int DecompReadFile::CompressedArchiveFile_ReadF(char* apReadBuffer, uns
                 m_uiBufferSize += available - state->m_uiAvailableInputBytes;
                 if (state->m_uiAvailableInputBytes == 0)
                 {
-                    FUN_00aa15a0();
+                    NiFile_Flush();
                     m_uiBufferReadSize = ReadAtOffset(m_pBuffer, m_uiBufferAllocSize, 0);
                 }
             }

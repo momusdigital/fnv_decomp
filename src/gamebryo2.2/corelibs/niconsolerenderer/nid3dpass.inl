@@ -40,8 +40,8 @@ public:
     }
 };
 
-extern ObjectPool<D3DRenderStateGroup, NiTNewInterface<D3DRenderStateGroup> >* DAT_0126f718;
-extern ObjectPool<D3DRenderStateGroup::NiD3DRenderStateEntry, NiTNewInterface<D3DRenderStateGroup::NiD3DRenderStateEntry> >* DAT_0126f71c;
+extern ObjectPool<D3DRenderStateGroup, NiTNewInterface<D3DRenderStateGroup> >* NiD3DRenderStateGroup_ms_pkRenderStateGroupPool; // src: XBOX_RETAIL_PDB 0x8308d5d4 (old: DAT_0126f718)
+extern ObjectPool<D3DRenderStateGroup::NiD3DRenderStateEntry, NiTNewInterface<D3DRenderStateGroup::NiD3DRenderStateEntry> >* NiD3DRenderStateGroup_ms_pkRenderStateEntryPool; // src: XBOX_RETAIL_PDB 0x8308d5d8 (old: DAT_0126f71c)
 
 // @fnv 0x00e7f6b0
 // pdb: NiD3DRenderStateGroup::ReleaseRenderStateGroup | NiD3DRenderStateGroup.obj | retail, call graph (shared callers), high
@@ -58,7 +58,7 @@ void D3DRenderStateGroup::ReleaseRenderStateGroup(D3DRenderStateGroup* pkGroup)
         while (entry)
         {
             NiD3DRenderStateEntry* next = entry->m_pkNext;
-            DAT_0126f71c->FreeObject(entry);
+            NiD3DRenderStateGroup_ms_pkRenderStateEntryPool->FreeObject(entry);
             entry = next;
         }
         pkGroup->m_pkRenderStateEntries = 0;
@@ -68,12 +68,12 @@ void D3DRenderStateGroup::ReleaseRenderStateGroup(D3DRenderStateGroup* pkGroup)
         while (entry)
         {
             NiD3DRenderStateEntry* next = entry->m_pkNext;
-            DAT_0126f71c->FreeObject(entry);
+            NiD3DRenderStateGroup_ms_pkRenderStateEntryPool->FreeObject(entry);
             entry = next;
         }
         pkGroup->m_pkFreeEntries = 0;
         pkGroup->m_uiFreeEntryCount = 0;
-        DAT_0126f718->FreeObject(pkGroup);
+        NiD3DRenderStateGroup_ms_pkRenderStateGroupPool->FreeObject(pkGroup);
     }
     else
     {

@@ -70,10 +70,10 @@ struct ShadowTextureManager : BSTextureManager
     BSRenderedTexture* BSTextureManager_BorrowFrustumShadowTexture();
 };
 
-extern volatile long DAT_011f4400;
+extern volatile long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 inline NiRefObject::NiRefObject() : m_uiRefCount(0)
 {
-    InterlockedIncrement(&DAT_011f4400);
+    InterlockedIncrement(&NiRefObject_ms_uiObjects);
 }
 __forceinline void NiRefObject::IncRefCount()
 {
@@ -323,7 +323,8 @@ static __forceinline int IsShaderProp_00b9e770(char* prop)
 
 // Walks the list at self+0x138, clears field +0x38 of each item's shader property, then nulls the list head.
 // @fnv 0x00b9e770
-void __fastcall ClearShaderPropRefs(ShadowSceneLight* self)
+// src: XBOX_RETAIL_PDB 0x8224b460
+void __fastcall ShadowSceneLight_ClearRenderPasses(ShadowSceneLight* self)
 {
     NiTListItem<NiTriBasedGeom*>* pNode = static_cast<NiTListItem<NiTriBasedGeom*>*>(self->kGeomListFence);
     while (pNode)
@@ -517,7 +518,7 @@ float ShadowSceneLight::ComputeLightAttenuation(NiPoint3 apPoint, NiLight* apIgn
     return fLuminance;
 }
 
-extern BSTextureManager* DAT_011f91a8;
+extern BSTextureManager* BSShaderManager_pTextureManager; // src: XBOX_RETAIL_PDB 0x83091f68 (old: DAT_011f91a8)
 
 template <> inline BSSimpleArray<BSMultiBoundNode*>::~BSSimpleArray()
 {
@@ -552,7 +553,7 @@ template <> inline BSSimpleArray<NiNode*>::~BSSimpleArray()
 
 NiRefObject::~NiRefObject()
 {
-    InterlockedDecrement(&DAT_011f4400);
+    InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 
 // @fnv 0x00b9f0c0
@@ -564,7 +565,7 @@ ShadowSceneLight::~ShadowSceneLight()
     spLight = 0;
     if (spDynamicShadowMap.m_pObject)
     {
-        DAT_011f91a8->RemoveRenderedTexture(spDynamicShadowMap.m_pObject);
+        BSShaderManager_pTextureManager->RemoveRenderedTexture(spDynamicShadowMap.m_pObject);
     }
     spDynamicShadowMap = 0;
     usFrustumCull = 0;
@@ -606,10 +607,10 @@ ShadowSceneLight::~ShadowSceneLight()
     }
 }
 
-extern NiColorA DAT_011a9bd0;
+extern NiColorA NiColorA_BLACK; // src: XBOX_RETAIL_PDB 0x83043c0c (old: DAT_011a9bd0)
 extern unsigned int DAT_011f91b8;
 extern const float runtimeFloatSettingDefault408;
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 
 template <class T> inline NiPtr<T>::NiPtr(T* object) : m_pObject(object)
 {
@@ -657,7 +658,7 @@ struct LightView : NiCamera
 };
 void BSRenderedTexture_StartOffscreen(unsigned int, void*);
 void BSShaderUtil_AccumulateScene(LightView*, void*, BSCullingProcess*);
-void FUN_00b6c0d0(LightView*, BSShaderAccumulator*, int);
+void BSShaderUtil_RenderScene(LightView*, BSShaderAccumulator*, int);
 void BSShaderLightingProperty_SetLight(unsigned int, ShadowSceneLight*, float);
 void FUN_00b6b790();
 // @fnv 0x00bd77c0
@@ -666,14 +667,14 @@ void FUN_00b6b790();
 // pdb locals: uslightCull, koldcol, i, iflag, pcm, UpdateData, tmp
 void LightView::BSCubeMapCamera_ClickCubeMap()
 {
-    NiColorA old = DAT_011a9bd0;
+    NiColorA old = NiColorA_BLACK;
     unsigned short uiFaceMask = 0;
-    DAT_011f9508->GetBackgroundColor(reinterpret_cast<NiVector4*>(&old));
+    BSShaderManager_pRenderer->GetBackgroundColor(reinterpret_cast<NiVector4*>(&old));
     if (DAT_011f91b8 == 7)
     {
         uiFaceMask = unk134->usFrustumCull;
         NiColorA clear(runtimeFloatSettingDefault408, runtimeFloatSettingDefault408, runtimeFloatSettingDefault408, 1.0f);
-        DAT_011f9508->SetBackgroundColor(reinterpret_cast<NiVector4*>(&clear));
+        BSShaderManager_pRenderer->SetBackgroundColor(reinterpret_cast<NiVector4*>(&clear));
     }
     for (int face = 0; face < 6; ++face)
     {
@@ -734,7 +735,7 @@ void LightView::BSCubeMapCamera_ClickCubeMap()
                     void* scene = unk138;
                     BSShaderUtil_AccumulateScene(this, scene, &cullingProcess);
                     BSShaderAccumulator* pCurrentAccumulator = unk13C;
-                    FUN_00b6c0d0(this, pCurrentAccumulator, 0);
+                    BSShaderUtil_RenderScene(this, pCurrentAccumulator, 0);
                     if (cullingProcess.m_acRendererDataA.m_pObject)
                     {
                         cullingProcess.m_acRendererDataA.m_pObject->NiRefObject::DecRefCount();
@@ -751,7 +752,7 @@ void LightView::BSCubeMapCamera_ClickCubeMap()
         }
         FUN_00b6b790();
     }
-    DAT_011f9508->SetBackgroundColor(reinterpret_cast<NiVector4*>(&old));
+    BSShaderManager_pRenderer->SetBackgroundColor(reinterpret_cast<NiVector4*>(&old));
 }
 
 template <> void ShadowRefList::AddTail(const NiPointer<BSRenderedTexture>& item)
@@ -897,7 +898,7 @@ __forceinline NiPoint3* ShadowCross(const NiPoint3& vector, NiPoint3* result, co
 {
     typedef NiPoint3 (NiPoint3::*SharedCross)(const NiPoint3&) const;
     typedef NiPoint3* (NiPoint3::*BufferedCross)(NiPoint3*, const NiPoint3&) const;
-    return (vector.*reinterpret_cast<BufferedCross>(static_cast<SharedCross>(&NiPoint3::FUN_0053d1a0)))(result, other);
+    return (vector.*reinterpret_cast<BufferedCross>(static_cast<SharedCross>(&NiPoint3::NiPoint3_UnitCross)))(result, other);
 }
 __forceinline NiPoint3* ShadowScale(const NiPoint3& vector, NiPoint3* result, float scale)
 {
@@ -941,15 +942,15 @@ struct ShadowEvents
     void MTRenderingSystem_SetThreadStage(int, unsigned char*);
     void MTRenderingSystem_AddAccumTask(NiCamera*, int, NiAVObject*, int, int, BSShaderAccumulator*, int, unsigned char*, int);
 };
-extern ShadowTextureManager* DAT_011f91a8;
-extern int DAT_011f91c0, DAT_011f91b0;
-extern int DAT_011f91d8;
+extern ShadowTextureManager* BSShaderManager_pTextureManager; // src: XBOX_RETAIL_PDB 0x83091f68 (old: DAT_011f91a8)
+extern int BSShaderManager_eShaderLevel, DAT_011f91b0; // src: XBOX_RETAIL_PDB 0x83091f80 (old: DAT_011f91c0)
+extern int BSShaderManager_iEnabledPasses; // src: XBOX_RETAIL_PDB 0x83091f98 (old: DAT_011f91d8)
 extern double DAT_01082cb0, DAT_01031148, DAT_010b7ea0;
 extern double DAT_01016ff0, DAT_0106c948, DAT_01020758;
 extern double DAT_0106b178, DAT_01018a90;
 extern float DAT_01032adc;
-extern NiPoint3 DAT_011a9484, DAT_011a946c, DAT_011f426c;
-extern const void* DAT_012031e4;
+extern NiPoint3 NiPoint3_UNIT_Z, DAT_011a946c, DAT_011f426c; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
+extern const void* BSBound_pTag; // src: XBOX_RETAIL_PDB 0x8308fdf0 (old: DAT_012031e4)
 extern ShadowEvents DAT_01200088;
 inline float ShadowNegate(float f)
 {
@@ -959,13 +960,13 @@ inline float ShadowRadius(const NiBound& b)
 {
     return b.radius;
 }
-extern float __cdecl BSMAX_00404010(float, float);
+extern float __cdecl BSMAX_2(float, float);
 extern float __cdecl BSMIN(float, float);
 extern bool __cdecl BSShaderManager_GetShadows();
-extern BSShaderAccumulator* __cdecl PopNextInt();
+extern BSShaderAccumulator* __cdecl BSShaderManager_GetNextAvailableShadowMapAccumulator();
 inline void ShadowEnabled(int& result)
 {
-    result = (DAT_011f91d8 & 0x10) > 0;
+    result = (BSShaderManager_iEnabledPasses & 0x10) > 0;
 }
 inline int ShadowEnabledValue()
 {
@@ -989,23 +990,24 @@ class ShadowSceneCameraUpdate : public ShadowSceneLight
         return spShadowCamera.m_pObject;
     }
     void ShadowSceneLight_SetDynamicShadowMap(BSRenderedTexture*);
-    void UpdateShadow(void*, unsigned char*);
+    void ShadowSceneLight_MTSetupFrustumDepthMap(void*, unsigned char*);
 };
 
 // Updates the shadow camera frustum and viewport when conditions hold; otherwise releases an existing shadow texture.
 // @fnv 0x00b9dfc0
+// src: XBOX_RETAIL_PDB 0x828c7ab0
 // pdb: ShadowSceneLight::MTSetupFrustumDepthMap | ShadowSceneLight.obj | debug, call graph, medium
 // pdb params: arCuller, aiIndex
 // pdb locals: bupdate, pbstex, kD3DView, pbound, kport, kd3dtransform, kD3DProj, dist, kworldright, kTargetCenter, kextents, ktransform, kworldvect, kworldup, kfrustum, frad, kobjtolight, ffar, ptLookAt, fnear, UpdateData1, UpdateData2, pnodename
-void ShadowSceneCameraUpdate::UpdateShadow(void* unused, unsigned char* renderFlags)
+void ShadowSceneCameraUpdate::ShadowSceneLight_MTSetupFrustumDepthMap(void* unused, unsigned char* renderFlags)
 {
     bool updateShadow = true;
-    if (!(CastsShadow() && DAT_011f91c0 >= 3 && (unsigned char)ShadowEnabledValue()) && !bShadowSpotlight)
+    if (!(CastsShadow() && BSShaderManager_eShaderLevel >= 3 && (unsigned char)ShadowEnabledValue()) && !bShadowSpotlight)
         updateShadow = false;
 
     if (!spDynamicShadowMap.m_pObject)
     {
-        BSRenderedTexture* texture = DAT_011f91a8->BSTextureManager_BorrowFrustumShadowTexture();
+        BSRenderedTexture* texture = BSShaderManager_pTextureManager->BSTextureManager_BorrowFrustumShadowTexture();
         if (!texture)
             reinterpret_cast<NiAVObject*>(spLight.m_pObject)->m_uFlags |= 1;
         ShadowSceneLight_SetDynamicShadowMap(texture);
@@ -1026,8 +1028,8 @@ void ShadowSceneCameraUpdate::UpdateShadow(void* unused, unsigned char* renderFl
             spShadowScene.m_pObject->m_kWorld.m_Translate.y - lightTransform.m_Translate.y,
             spShadowScene.m_pObject->m_kWorld.m_Translate.z -
                 lightTransform.m_Translate.z);
-        a.Unitize_004a0c10();
-        ShadowSet(e, -DAT_011a9484.x, -DAT_011a9484.y, -DAT_011a9484.z);
+        a.NiPoint3_Unitize_2();
+        ShadowSet(e, -NiPoint3_UNIT_Z.x, -NiPoint3_UNIT_Z.y, -NiPoint3_UNIT_Z.z);
         ShadowCross(a, &b, e);
         if (b.x < DAT_01031148 && b.x > DAT_010b7ea0 && b.y < DAT_01031148 && b.y > DAT_010b7ea0 &&
             b.z < DAT_01031148 && b.z > DAT_010b7ea0)
@@ -1041,7 +1043,7 @@ void ShadowSceneCameraUpdate::UpdateShadow(void* unused, unsigned char* renderFl
         frustum.Init(false);
         frustum.m_bOrthographic = true;
         ShadowExtraData* pExtraData =
-            reinterpret_cast<ShadowExtraData*>(spShadowScene.m_pObject->FUN_00a5bdd0(*reinterpret_cast<const NiFixedString*>(DAT_012031e4)));
+            reinterpret_cast<ShadowExtraData*>(spShadowScene.m_pObject->NiObjectNET_GetExtraData(*reinterpret_cast<const NiFixedString*>(BSBound_pTag)));
         float radius;
         {
             NiAVObject* __restrict scene = spShadowScene.m_pObject;
@@ -1057,9 +1059,9 @@ void ShadowSceneCameraUpdate::UpdateShadow(void* unused, unsigned char* renderFl
             const NiBound* bound = reinterpret_cast<NiBound*>(scene->m_kWorldBound);
             if (!bound)
                 bound = &DAT_011f4288;
-            radius = BSMIN(DAT_01032adc, BSMAX_00404010(float(d.x * DAT_01016ff0),
-                                                             BSMAX_00404010(float(d.y * DAT_01016ff0),
-                                                                          BSMAX_00404010(float(d.z * DAT_01016ff0),
+            radius = BSMIN(DAT_01032adc, BSMAX_2(float(d.x * DAT_01016ff0),
+                                                             BSMAX_2(float(d.y * DAT_01016ff0),
+                                                                          BSMAX_2(float(d.z * DAT_01016ff0),
                                                                                        ShadowRadius(*bound)))));
         }
         NiAVObject* light = static_cast<NiAVObject*>(spLight.m_pObject);
@@ -1080,7 +1082,7 @@ void ShadowSceneCameraUpdate::UpdateShadow(void* unused, unsigned char* renderFl
 
         if (bCastShadow && BSShaderManager_GetShadows())
         {
-            reinterpret_cast<NiPointer<NiRefObject>&>(spShadowAccumulator) = static_cast<NiRefObject*>(PopNextInt());
+            reinterpret_cast<NiPointer<NiRefObject>&>(spShadowAccumulator) = static_cast<NiRefObject*>(BSShaderManager_GetNextAvailableShadowMapAccumulator());
             reinterpret_cast<ShadowAccumulator*>(spShadowAccumulator.m_pObject)->SetPass(7);
             if (!GetShadowCamera())
             {
@@ -1098,7 +1100,7 @@ void ShadowSceneCameraUpdate::UpdateShadow(void* unused, unsigned char* renderFl
             GetShadowCamera()->NiAVObject_Update(reinterpret_cast<NiUpdateData&>(a));
             memcpy(&b, &spShadowScene.m_pObject->m_kWorld.m_Translate,
                    sizeof(b));
-            pExtraData = reinterpret_cast<ShadowExtraData*>(spShadowScene.m_pObject->FUN_00a5bdd0(*reinterpret_cast<const NiFixedString*>(DAT_012031e4)));
+            pExtraData = reinterpret_cast<ShadowExtraData*>(spShadowScene.m_pObject->NiObjectNET_GetExtraData(*reinterpret_cast<const NiFixedString*>(BSBound_pTag)));
             NiPoint3 tempOffset;
             NiAVObject* __restrict scaleSource = spShadowScene.m_pObject;
             float scale = static_cast<const volatile float&>(scaleSource->m_kWorld.m_fScale);
@@ -1108,16 +1110,16 @@ void ShadowSceneCameraUpdate::UpdateShadow(void* unused, unsigned char* renderFl
             ShadowScale(pExtraData->extent, &c, ShadowOrderedScale(spShadowScene.m_pObject));
             if (c.z > c.x + c.y)
             {
-                c.x = float(DAT_011a9484.x * DAT_01020758);
-                c.y = float(DAT_011a9484.y * DAT_01020758);
-                c.z = float(DAT_011a9484.z * DAT_01020758);
+                c.x = float(NiPoint3_UNIT_Z.x * DAT_01020758);
+                c.y = float(NiPoint3_UNIT_Z.y * DAT_01020758);
+                c.z = float(NiPoint3_UNIT_Z.z * DAT_01020758);
                 b.x = c.x + b.x;
                 b.y = c.y + (*static_cast<const volatile float*>(&b.y));
                 b.z = c.z + (*static_cast<const volatile float*>(&b.z));
             }
             GetShadowCamera()->SetLookAt(b, e);
-            GetShadowCamera()->FUN_00a6faf0(frustum);
-            GetShadowCamera()->FUN_00712e60(viewport);
+            GetShadowCamera()->NiCamera_SetViewFrustum(frustum);
+            GetShadowCamera()->NiCamera_SetViewPort(viewport);
             reinterpret_cast<NiUpdateData&>(d).fTime = 0.0f;
             reinterpret_cast<NiUpdateData&>(d).pad1 = false;
             reinterpret_cast<NiUpdateData&>(d).pad2 = false;
@@ -1139,7 +1141,7 @@ void ShadowSceneCameraUpdate::UpdateShadow(void* unused, unsigned char* renderFl
             kShadowCameraPlanes.Set(&frustum, &GetShadowCamera()->m_kWorld);
             frustum.m_fNearPlane = nearPlane;
             frustum.m_fFarPlane = farPlane;
-            GetShadowCamera()->FUN_00a6faf0(frustum);
+            GetShadowCamera()->NiCamera_SetViewFrustum(frustum);
             reinterpret_cast<ShadowAccumulator*>(spShadowAccumulator.m_pObject)->AssignRefCounted(this);
             DAT_01200088.MTRenderingSystem_AddAccumTask(spShadowCamera.m_pObject, 0, spShadowScene.m_pObject, 0, 0,
                                       spShadowAccumulator.m_pObject, 0, renderFlags + 0x11, 0);
@@ -1147,7 +1149,7 @@ void ShadowSceneCameraUpdate::UpdateShadow(void* unused, unsigned char* renderFl
     }
     else if (spDynamicShadowMap.m_pObject)
     {
-        DAT_011f91a8->RemoveRenderedTexture(spDynamicShadowMap.m_pObject);
+        BSShaderManager_pTextureManager->RemoveRenderedTexture(spDynamicShadowMap.m_pObject);
         spDynamicShadowMap = 0;
         spShadowAccumulator = 0;
     }
@@ -1161,7 +1163,7 @@ struct ShadowGeometryList : NiTPointerListBase<NiTPointerAllocator<unsigned int>
     void MoveNodeBefore(void*, void*);
 };
 
-extern NiRTTI g_011fed88_arg1;
+extern NiRTTI ShadowLightShader_ms_RTTI_arg1;
 
 // For qualifying shader properties, searches the geometry list; a match may move before pIter, otherwise the geometry is processed and passed to a list helper.
 // @fnv 0x00b9f480
@@ -1172,7 +1174,7 @@ extern NiRTTI g_011fed88_arg1;
 inline void ShadowSceneLight::AddGeometry(NiTriBasedGeom* apGeom)
 {
     static NiPointer<NiTriBasedGeom> spGeom;
-    if (apGeom->m_spShader && apGeom->m_spShader->DynamicCast(&g_011fed88_arg1))
+    if (apGeom->m_spShader && apGeom->m_spShader->DynamicCast(&ShadowLightShader_ms_RTTI_arg1))
     {
         NiPropertyState* pState = &apGeom->m_PropertyState;
         if (pState)
@@ -1213,40 +1215,40 @@ struct RenderPassSetup
 };
 extern RenderPassSetup g_01200088;
 
-extern NiColorA DAT_011a9bd0;
+extern NiColorA NiColorA_BLACK; // src: XBOX_RETAIL_PDB 0x83043c0c (old: DAT_011a9bd0)
 
-extern NiRenderer* DAT_011f4748;
+extern NiRenderer* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
 // This call passes a texture index; the shared declaration currently omits it.
 typedef void* (__thiscall BSRenderedTexture::*RenderedTextureAt)(int);
 void BSRenderedTexture_StartOffscreen(unsigned int, void*);
 
-extern NiDX9Renderer* DAT_011f9508;
-void FUN_00b6c0d0(NiCamera*, BSShaderAccumulator*, int);
+extern NiDX9Renderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
+void BSShaderUtil_RenderScene(NiCamera*, BSShaderAccumulator*, int);
 void __stdcall D3DXMatrixMultiply_00ee6de0(D3DXMATRIX*, D3DXMATRIX*, D3DXMATRIX*);
 void FUN_00b6b790();
 extern int DAT_011f91b0;
 
-extern ShadowTextureManager* DAT_011f91a8;
+extern ShadowTextureManager* BSShaderManager_pTextureManager; // src: XBOX_RETAIL_PDB 0x83091f68 (old: DAT_011f91a8)
 
 // local form of ImageSpaceEffectParam: 0x00b9f780 needs a 0x24-byte stack object (shared extent 1053 vs 1056).
-struct ShadowEffectParamLocal_00b9f780
+struct ImageSpaceEffectParam_View // src: XBOX_RETAIL_PDB 0x8224add8 (old: ShadowEffectParamLocal_00b9f780)
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
-    ShadowEffectParamLocal_00b9f780();
-    ~ShadowEffectParamLocal_00b9f780();
+    ImageSpaceEffectParam_View();
+    ~ImageSpaceEffectParam_View();
 };
 struct PassEffect
 {
     void SetAccumulatorAt(int, ImageSpaceTexture*, int);
 };
 
-extern ImageSpaceManager* DAT_011f91ac;
+extern ImageSpaceManager* BSShaderManager_pImageSpaceManager; // src: XBOX_RETAIL_PDB 0x83091f6c (old: DAT_011f91ac)
 __forceinline ImageSpaceManager* GetImageManager()
 {
-    return DAT_011f91ac;
+    return BSShaderManager_pImageSpaceManager;
 }
 extern float DAT_010162c0;
-extern float DAT_012003c4;
+extern float ImageSpaceEffectBlur_fBlurRadius; // src: XBOX_RETAIL_PDB 0x83098bf8 (confidence: medium) (old: DAT_012003c4)
 struct PassDebug
 {
     void DebugShader_SetTextureToRender(void*);
@@ -1265,18 +1267,18 @@ struct ShadowPass : ShadowSceneLight
 void ShadowPass::ShadowSceneLight_MTRenderFrustumDepthMap(BSCullingProcess* arCuller, int aiIndex)
 {
     g_01200088.MTRenderingSystem_WaitOnThreadStage(1, aiIndex + 17);
-    NiColorA previous = DAT_011a9bd0;
-    DAT_011f4748->GetBackgroundColor(reinterpret_cast<NiVector4*>(&previous));
+    NiColorA previous = NiColorA_BLACK;
+    NiRenderer_ms_pkRenderer->GetBackgroundColor(reinterpret_cast<NiVector4*>(&previous));
     {
         NiColorA white(1.0f, 1.0f, 1.0f, 1.0f);
-        DAT_011f4748->SetBackgroundColor(reinterpret_cast<NiVector4*>(&white));
+        NiRenderer_ms_pkRenderer->SetBackgroundColor(reinterpret_cast<NiVector4*>(&white));
     }
     BSRenderedTexture_StartOffscreen(7, static_cast<void*>(spDynamicShadowMap.m_pObject->GetGroup()));
-    DAT_011f4748->SetBackgroundColor(reinterpret_cast<NiVector4*>(&previous));
+    NiRenderer_ms_pkRenderer->SetBackgroundColor(reinterpret_cast<NiVector4*>(&previous));
     arCuller->m_acRendererDataA = reinterpret_cast<BSShaderAccumulator*>(spShadowAccumulator.m_pObject);
     BSShaderAccumulator* renderAccum = reinterpret_cast<BSShaderAccumulator*>(spShadowAccumulator.m_pObject);
     NiCamera* renderCamera = spShadowCamera.m_pObject;
-    FUN_00b6c0d0(renderCamera, renderAccum, 0);
+    BSShaderUtil_RenderScene(renderCamera, renderAccum, 0);
     {
         BSShaderAccumulator* accum = reinterpret_cast<BSShaderAccumulator*>(spShadowAccumulator.m_pObject);
         if (accum->spShadowLight.m_pObject)
@@ -1303,7 +1305,7 @@ void ShadowPass::ShadowSceneLight_MTRenderFrustumDepthMap(BSCullingProcess* arCu
     dir.x = camera->m_kWorld.m_Rotate.m_pEntry[0][0];
     dir.y = camera->m_kWorld.m_Rotate.m_pEntry[1][0];
     dir.z = camera->m_kWorld.m_Rotate.m_pEntry[2][0];
-    NiDX9Renderer* renderer = DAT_011f9508;
+    NiDX9Renderer* renderer = BSShaderManager_pRenderer;
     renderer->SetCurrentCamera(camera);
     __declspec(align(16)) D3DXMATRIX view = reinterpret_cast<const D3DXMATRIX&>(renderer->kD3DView);
     NiLight* light = spLight.m_pObject;
@@ -1319,17 +1321,17 @@ void ShadowPass::ShadowSceneLight_MTRenderFrustumDepthMap(BSCullingProcess* arCu
     FUN_00b6b790();
     if (!DAT_011f91b0)
     {
-        BSRenderedTexture* texture = DAT_011f91a8->BSTextureManager_BorrowFrustumShadowTexture();
+        BSRenderedTexture* texture = BSShaderManager_pTextureManager->BSTextureManager_BorrowFrustumShadowTexture();
         ImageSpaceTexture input;
         input.ImageSpaceTexture_SetTexture(texture);
-        ShadowEffectParamLocal_00b9f780 param;
-        DAT_012003c4 = DAT_010162c0;
+        ImageSpaceEffectParam_View param;
+        ImageSpaceEffectBlur_fBlurRadius = DAT_010162c0;
         PassEffect* effect = reinterpret_cast<PassEffect**>(*reinterpret_cast<void**>(GetImageManager()->pEffectList + 4))[17];
         effect->SetAccumulatorAt(2, &input, 0);
-        NiDX9Renderer* renderer2 = DAT_011f9508;
+        NiDX9Renderer* renderer2 = BSShaderManager_pRenderer;
         GetImageManager()->RenderEffect(17, reinterpret_cast<GraphicsRenderer*>(renderer2), spDynamicShadowMap.m_pObject,
                                         spDynamicShadowMap.m_pObject, reinterpret_cast<::ImageSpaceEffectParam*>(&param), true);
-        DAT_011f91a8->RemoveRenderedTexture(texture);
+        BSShaderManager_pTextureManager->RemoveRenderedTexture(texture);
     }
     if (bShowDebugTexture)
     {
@@ -1361,23 +1363,23 @@ struct RenderContextView_b9e
 };
 namespace sb9e {
 extern "C" RenderContextView_b9e* __cdecl BSShaderManager_GetAccumulator();
-extern "C" int DAT_011f91c0;
-extern "C" char DAT_011f91d8;
-extern "C" float DAT_011f9444, DAT_011f9448, DAT_011f9410, DAT_011ad834;
+extern "C" int BSShaderManager_eShaderLevel; // src: XBOX_RETAIL_PDB 0x83091f80 (old: DAT_011f91c0)
+extern "C" char BSShaderManager_iEnabledPasses; // src: XBOX_RETAIL_PDB 0x83091f98 (old: DAT_011f91d8)
+extern "C" float DAT_011f9444, DAT_011f9448, DAT_011f9410, BSShaderManager_fShadowFadeTime; // src: XBOX_RETAIL_PDB 0x83034bb4 (old: DAT_011ad834)
 extern "C" int DAT_011f944c, DAT_011f9450;
 }
 
 inline bool ShadowFeatureEnabled_b9e()
 {
-    return (sb9e::DAT_011f91d8 & 16) > 0;
+    return (sb9e::BSShaderManager_iEnabledPasses & 16) > 0;
 }
 inline bool CanCube_b9e()
 {
-    return sb9e::DAT_011f91c0 >= 3 ? (sb9e::DAT_011f91d8 & 16) > 0 : false;
+    return sb9e::BSShaderManager_eShaderLevel >= 3 ? (sb9e::BSShaderManager_iEnabledPasses & 16) > 0 : false;
 }
 
 namespace sb9e {
-extern "C" BSTextureManager* DAT_011f91a8;
+extern "C" BSTextureManager* BSShaderManager_pTextureManager; // src: XBOX_RETAIL_PDB 0x83091f68 (old: DAT_011f91a8)
 }
 
 struct ShadowSceneCulling : ShadowSceneLight
@@ -1478,12 +1480,12 @@ cullDone:
     propertyFade:
         if (spShadowScene.m_pObject)
         {
-            NiMaterialProperty* pAlphaProperty = reinterpret_cast<NiMaterialProperty*>(static_cast<NiGeometry*>(spShadowScene.m_pObject)->FUN_00a59d30(2));
+            NiMaterialProperty* pAlphaProperty = reinterpret_cast<NiMaterialProperty*>(static_cast<NiGeometry*>(spShadowScene.m_pObject)->NiAVObject_GetProperty(2));
             if (pAlphaProperty)
                 shadow *= reinterpret_cast<float&>(pAlphaProperty->m_fAlpha);
         }
         fShadowLODDimmerElapsed += sb9e::DAT_011f9410;
-        float ratio = fShadowLODDimmerElapsed / sb9e::DAT_011ad834;
+        float ratio = fShadowLODDimmerElapsed / sb9e::BSShaderManager_fShadowFadeTime;
         blend = (1.0f < ratio) ? 1.0f : ratio;
         if (fShadowLODDimmerTarget == 0.0f)
             shadow = (1.0f - blend) * shadow;
@@ -1510,7 +1512,7 @@ cullDone:
         }
         if (fShadowLODDimmer == 0.0f && spDynamicShadowMap.m_pObject)
         {
-            sb9e::DAT_011f91a8->RemoveRenderedTexture(spDynamicShadowMap.m_pObject);
+            sb9e::BSShaderManager_pTextureManager->RemoveRenderedTexture(spDynamicShadowMap.m_pObject);
             spDynamicShadowMap = 0;
         }
     }

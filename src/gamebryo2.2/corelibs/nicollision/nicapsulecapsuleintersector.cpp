@@ -37,7 +37,7 @@ struct S_00eaee50_Shape
 
 float NiSqrDistance_Compute(const S_00eaee50_Line& a, const S_00eaee50_Line& b, float* pS, float* pT);
 
-struct S_00eaee50
+struct NiCapsuleCapsuleIntersector // src: XBOX_RETAIL_PDB 0x82bd9e20 (old: S_00eaee50)
 {
     int unk00;
     int unk04;
@@ -67,7 +67,7 @@ struct S_00eaee50
 // pdb: NiCapsuleCapsuleIntersector::Pseudodistance | NiCapsuleCapsuleIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1, fTime
 // pdb locals: kSegment1, fPseudodistance, kSegment0
-float S_00eaee50::NiCapsuleCapsuleIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
+float NiCapsuleCapsuleIntersector::NiCapsuleCapsuleIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
 {
     S_00eaee50_Line kA = m_pkShapeA->m_kLine;
     S_00eaee50_Line kB = m_pkShapeB->m_kLine;
@@ -91,7 +91,7 @@ inline void FUN_Offset(NiPoint3& kPt, const NiPoint3& kOff, float fScale)
     kPt += kOff * fScale;
 }
 
-extern const NiPoint3 DAT_011a9484;
+extern const NiPoint3 NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 
 struct S_Line : S_00eaee50_Line
 {
@@ -112,7 +112,7 @@ struct S_Shape
     float m_fBoundRadius;
 };
 
-struct S_00eaef80
+struct BSStripPSysData_View13 // src: XBOX_RETAIL_PDB 0x82881018 (old: S_00eaef80)
 {
     int unk00;
     int unk04;
@@ -139,7 +139,7 @@ inline NiPoint3 CopyPoint(const NiPoint3& p) { return NiPoint3(p.x, p.y, p.z); }
 // pdb: BSStripPSysData::UpdatePoints | BSStripPSysData.obj | retail, upstream name already matches, high; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): ausParticle, afTime
 // pdb locals (unverified): pkCurrentParticle, iprevindex, fsize, pprevDir, stripData, icurrindex
-void S_00eaef80::UpdatePoints(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB)
+void BSStripPSysData_View13::UpdatePoints(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB)
 {
     NiPoint3 kPointA;
     m_pkShapeA->m_kLine.NiSegment_GetPoint(kPointA, m_fParamA);
@@ -156,7 +156,7 @@ void S_00eaef80::UpdatePoints(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB
         FUN_Offset(kPointB, kOffsetB, unk1C);
 
         m_kPoint2C = kPointB - kPointA;
-        m_kPoint2C.Unitize_004a0c10();
+        m_kPoint2C.NiPoint3_Unitize_2();
 
         m_kPoint20 = kPointA + m_kPoint2C * m_pkShapeA->m_fBoundRadius;
     }
@@ -168,11 +168,11 @@ void S_00eaef80::UpdatePoints(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB
         if (kPointB != kPointA)
         {
             m_kPoint2C = kPointB - kPointA;
-            m_kPoint2C.Unitize_004a0c10();
+            m_kPoint2C.NiPoint3_Unitize_2();
         }
         else
         {
-            m_kPoint2C = DAT_011a9484;
+            m_kPoint2C = NiPoint3_UNIT_Z;
         }
     }
 }

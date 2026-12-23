@@ -208,7 +208,7 @@ void PackageEventAction::Clear()
 }
 
 extern "C" void TESForm_AddChunk(int);
-extern "C" void TESForm_AddChunk_00485910(int, int);
+extern "C" void TESForm_AddChunk_4(int, int);
 // These operations are not declared by the shared Script header yet.
 // This adapter supplies only the missing methods, with no copied Script layout.
 struct PackageEventScriptMethods
@@ -224,11 +224,11 @@ void PackageEventAction::Save(int aeChunk)
 {
     TESForm_AddChunk(aeChunk);
     unsigned int iid = pIdle ? ((TESForm*)pIdle)->GetFormID() : 0;
-    TESForm_AddChunk_00485910(0x4d414e49, iid);
+    TESForm_AddChunk_4(0x4d414e49, iid);
     iid = pTopic ? pTopic->GetFormID() : 0;
     if (pResultScript)
         ((PackageEventScriptMethods*)pResultScript)->Script_SaveResultScript();
-    TESForm_AddChunk_00485910(0x4d414e54, iid);
+    TESForm_AddChunk_4(0x4d414e54, iid);
 }
 
 struct QuantityData

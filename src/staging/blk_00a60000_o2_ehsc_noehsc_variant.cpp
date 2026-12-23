@@ -34,18 +34,18 @@
 #include "../../include/NiPixelData.h"
 #include <string.h>
 void* __cdecl _fnv_zlib_memset(void* p, int c, unsigned int n);
-struct FUN_00a61590_class
+struct BSTexMap_View // src: XBOX_RETAIL_PDB 0x82becc10 (old: FUN_00a61590_class)
 {
     void* __thiscall ClearAndReset();
 };
-extern NiTStringTemplateMap<NiTPointerMap<char const*, NiShader*>, NiShader*>* DAT_011f4784;
+extern NiTStringTemplateMap<NiTPointerMap<char const*, NiShader*>, NiShader*>* NiStream_ms_pkLoaders; // src: XBOX_RETAIL_PDB 0x83105d84 (old: DAT_011f4784)
 class NiUnionBV;
-extern NiUnionBV* DAT_011f4788;
+extern NiUnionBV* NiStream_ms_pkPostProcessFunctions; // src: XBOX_RETAIL_PDB 0x83105d88 (old: DAT_011f4788)
 void NiStream__SDMShutdown();
 extern "C" void NiFreeAlias(void*);
 extern void* NiPoint3_ms_pSqrtTable; // src: XBOX_RETAIL_PDB 0x011f4aa8 (old: DAT_011f4aa8)
 void FreeGlobalAlias();
-extern int DAT_0109df2c;
+extern int NiGeometryGroupManager_vftable; // src: EXE 0x0109df2c (old: DAT_0109df2c)
 extern int DAT_011f4ab4;
 struct FUN_00a7f820_Class
 {
@@ -53,27 +53,27 @@ struct FUN_00a7f820_Class
 };
 void __fastcall NiColor_Clamp(float* p);
 extern MemoryManager g_memoryManager;
-struct FUN_00a615c0_Class
+struct BSEntryMap_View // src: XBOX_RETAIL_PDB 0x82becc80 (old: FUN_00a615c0_Class)
 {
     void __thiscall BSEntryMap_RemoveAll();
 };
-extern RecursiveSpinLock g_011c5f80;
+extern RecursiveSpinLock NiTAbstractPoolAllocator_ms_kSpinLock; // src: XBOX_RETAIL_PDB 0x8306350c (old: g_011c5f80)
 extern unsigned int DAT_011c5f84;
-extern void* DAT_011c5f58;
+extern void* NiTAbstractPoolAllocator_ms_pkFreeMem; // src: XBOX_RETAIL_PDB 0x83063518 (old: DAT_011c5f58)
 void __stdcall FUN_00a638c0(void* p);
 struct NiTriBasedGeomData;
 NiTriBasedGeomData* __fastcall InitializeTriBasedGeomData(NiTriBasedGeomData*);
-extern int DAT_0109dac4;
+extern int NiTriShapeData_vftable; // src: EXE 0x0109dac4 (old: DAT_0109dac4)
 void* __cdecl NiTriShapeData_CreateObject();
-void __fastcall FUN_00a71f60(void*);
-extern int DAT_0109dd0c;
+void __fastcall NiLight_Constructor(void*);
+extern int NiPointLight_vftable; // src: EXE 0x0109dd0c (old: DAT_0109dd0c)
 extern "C" int __cdecl tolower(int);
 unsigned int BSTexturePalette_GetContainerNumber(const char* apName);
 struct FUN_00a755f0_Class : NiCullingProperty
 {
     void __thiscall CopyCullingData(void* dst, CloningProcess& proc);
 };
-struct FUN_00a72590_Class
+struct NiAdditionalGeometryData_View10 // src: XBOX_RETAIL_PDB 0x82c047a0 (old: FUN_00a72590_Class)
 {
     int NiAdditionalGeometryData_LockDataBlock(unsigned int uiIndex, int* uiBlockSize);
 };
@@ -84,26 +84,26 @@ struct A51BF0Base
 void* NiPointLight_CreateObject();
 extern void _NiFree(void*);
 extern int DAT_0109bc84;
-extern int DAT_0109bca4;
-extern int DAT_0109bcc4;
-struct FUN_00a699d0_Class
+extern int NiTPointerMap_vftable_21; // src: EXE 0x0109bca4 (old: DAT_0109bca4)
+extern int NiTStringTemplateMap_vftable_5; // src: EXE 0x0109bcc4 (old: DAT_0109bcc4)
+struct NiPlane_View7 // src: XBOX_DEBUG_PDB 0x83933e08 (old: FUN_00a699d0_Class)
 {
     NiPoint3 normal;
     float distance;
 
-    FUN_00a699d0_Class* __thiscall SetPlaneFromThreePoints(NiPoint3 const* kP0, NiPoint3 const* kP1, NiPoint3 const* kP2);
+    NiPlane_View7* __thiscall SetPlaneFromThreePoints(NiPoint3 const* kP0, NiPoint3 const* kP1, NiPoint3 const* kP2);
 };
 struct FUN_00a6ea00_Class : NiTFixedStringMap_NiAVObject___
 {
     void* m_pData;
     void* __thiscall FUN_00a6ea00(unsigned char flag);
 };
-extern int DAT_0109ca08;
+extern int g_NiTFixedStringMapBase_vftable; // src: EXE 0x0109ca08 (old: DAT_0109ca08)
 extern MemoryManager _g_memoryManager;
 void _NiFree(void* p);
-extern int DAT_0109cd44;
+extern int NiTriStrips_vftable; // src: EXE 0x0109cd44 (old: DAT_0109cd44)
 void* CreateNiTriStrips();
-struct FUN_00a72ca0_Class
+struct NiAdditionalGeometryData_View14 // src: XBOX_RETAIL_PDB 0x82c05008 (old: FUN_00a72ca0_Class)
 {
     void SetSize_Thunk(unsigned int size);
 };
@@ -122,7 +122,7 @@ struct HashNode_00a61670
     HashValue_00a61670* value;
     HashNode_00a61670* next;
 };
-struct FUN_00a61670_Map
+struct BSEntryMap_View2 // src: XBOX_RETAIL_PDB 0x82becd80 (old: FUN_00a61670_Map)
 {
     HashNode_00a61670* buckets[1001];
     unsigned int count;
@@ -226,14 +226,14 @@ struct FUN_00a61920_Node
     short unk0c;
     short unk0e;
 };
-class FUN_00a61920_Class
+class BSTexMap_View4 // src: XBOX_RETAIL_PDB 0x82bed0d0 (old: FUN_00a61920_Class)
 {
   public:
     FUN_00a61920_Node* m_pBuckets[1];
 
     bool __thiscall BSTexMap_GetAt(int, int, NiShader**);
 };
-class FUN_00a61ec0_cls;
+class BSTexMap_View5;
 class RefCountedNodeObject
 {
   public:
@@ -253,7 +253,7 @@ class NodePool
     void Free(PoolNode* apMem);
 };
 extern NodePool DAT_011f6238;
-class FUN_00a61ec0_cls
+class BSTexMap_View5 // src: XBOX_RETAIL_PDB 0x82bedc10 (old: FUN_00a61ec0_cls)
 {
   public:
     PoolNode* m_slots[0x2c9];
@@ -278,7 +278,7 @@ struct A62190Component
     bool m_bSigned;
 };
 // NiPixelFormat::GetMask
-class A62190PixelFormat
+class NiPixelFormat_View // src: XBOX_DEBUG_PDB 0x82f34d60 (old: A62190PixelFormat)
 {
   public:
     unsigned char m_ucFlags;
@@ -437,7 +437,7 @@ struct Obj_a674
     unsigned char m_2c;
     void __thiscall NiAdditionalGeometryData_GetDataStream(int uiStreamIndex, int* pucData, int* uiType, int* usCount, int* uiTotalSize, int* uiUnitSize, int* uiStride);
 };
-struct FUN_00a674b0_cls
+struct NiGeometryData_View9 // src: XBOX_RETAIL_PDB 0x82bf83d0 (old: FUN_00a674b0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -458,16 +458,16 @@ struct FUN_00a674b0_cls
     unsigned char m_3a;
     void __thiscall NiGeometryData_GetBlendWeightsIterator(OutRec674* arIterator);
 };
-extern int DAT_0109c28c;
-struct FUN_00a693e0_cls
+extern int NiCullingProcess_vftable; // src: EXE 0x0109c28c (old: DAT_0109c28c)
+struct NiCullingProcess_View6 // src: XBOX_RETAIL_PDB 0x82246d20 (confidence: medium) (old: FUN_00a693e0_cls)
 {
     int m_vptr00;
 
-    void UpdateFields_00a693e0();
+    void NiCullingProcess_Destructor();
 };
-extern unsigned int DAT_011f4980;
+extern unsigned int NiPoint2_ZERO; // src: XBOX_RETAIL_PDB 0x83106010 (old: DAT_011f4980)
 extern unsigned int DAT_011f4984;
-struct FUN_00a69b00
+struct NiTextureTransform_View4 // src: XBOX_RETAIL_PDB 0x82c2b938 (old: FUN_00a69b00)
 {
     unsigned int originXBits, originYBits;
     float originZ, extentX, extentY, scaleX, scaleY;
@@ -475,15 +475,15 @@ struct FUN_00a69b00
     unsigned char unk1D, unk1E, unk1F;
     int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40;
     int mode;
-    FUN_00a69b00();
+    NiTextureTransform_View4();
 };
-struct FUN_00a69b40_Class
+struct NiTexturingProperty_View5 // src: XBOX_DEBUG_PDB 0x83934768 (old: FUN_00a69b40_Class)
 {
     void __thiscall NiTexturingProperty_SetMultiTexture(int pkMap);
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
-extern NiRefObject* DAT_011f49ac;
-extern NiFixedString DAT_011f49b0;
+extern NiRefObject* NiTexturingProperty_ms_spDefault; // src: XBOX_RETAIL_PDB 0x83106020 (old: DAT_011f49ac)
+extern NiFixedString NiTexturingProperty_ms_akMapIDtoNames; // src: XBOX_RETAIL_PDB 0x83106024 (old: DAT_011f49b0)
 extern NiFixedString DAT_011f49b4;
 extern NiFixedString DAT_011f49b8;
 extern NiFixedString DAT_011f49bc;
@@ -517,7 +517,7 @@ class A6DB70ColorA
     float b;
     float a;
 };
-struct FUN_00a6dbd0_cls
+struct NiQuaternion_View5 // src: XBOX_RETAIL_PDB 0x82bfead8 (old: FUN_00a6dbd0_cls)
 {
     float m_f0;
     float m_f1;
@@ -546,8 +546,8 @@ struct FUN_00a75dc0_cls
                        unsigned int a11);
 };
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_0109cd44;
-struct FUN_00a72550_Class
+extern int NiTriStrips_vftable; // src: EXE 0x0109cd44 (old: DAT_0109cd44)
+struct NiAdditionalGeometryData_View9 // src: XBOX_RETAIL_PDB 0x82c04760 (old: FUN_00a72550_Class)
 {
     struct Item
     {
@@ -610,7 +610,7 @@ struct BA726A0Entry
     unsigned int m_uiCount;
     unsigned int m_uiElapsedTime;
 };
-class FUN_00a726a0_cls
+class NiAdditionalGeometryData_View12 // src: XBOX_RETAIL_PDB 0x82c048a0 (old: FUN_00a726a0_cls)
 {
   public:
     int unk00;
@@ -648,7 +648,7 @@ struct ColorState
 
     void NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiStream* stream);
 };
-class BA72DB0Data
+class NiAdditionalGeometryData_NiAGDDataStream_View2 // src: XBOX_RETAIL_PDB 0x82c051a0 (old: BA72DB0Data)
 {
   public:
     void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiStream& kStream);
@@ -661,7 +661,7 @@ class BA72DB0Data
     int m_iValue4;
     int m_iValue5;
 };
-extern int DAT_0109d55c;
+extern int NiLines_vftable; // src: EXE 0x0109d55c (old: DAT_0109d55c)
 struct SceneFactoryObject
 {
     void* m_vtbl;
@@ -683,7 +683,7 @@ void __cdecl NiProcessorSpecificCode_SetVectorTransformFunction(int param_1);
 // collide with the canonical "?DAT_011aa050@@3HA" entry in the symbol DB.
 extern void* DAT_011aa050;
 void __cdecl NiProcessorSpecificCode_SetPointTransformFunction(void* callback);
-struct CallTarget_00a74e10
+struct NiFrustumPlanes_View2 // src: XBOX_DEBUG_PDB 0x83947808 (old: CallTarget_00a74e10)
 {
     int SetFromFrustum(int, int);
 };
@@ -786,7 +786,7 @@ struct Entry
     char c;
     char d;
 };
-struct FUN_00a7d1a0_Class
+struct NiPixelFormat_View2 // src: XBOX_RETAIL_PDB 0x82c110d8 (old: FUN_00a7d1a0_Class)
 {
     char m_c0;
     char m_c1;
@@ -914,7 +914,7 @@ struct A619B0Iterator
     A619B0Item* m_pkItem;
     unsigned int m_uiBucket;
 };
-class A619B0Map
+class BSTexMap // src: XBOX_RETAIL_PDB 0x82bed168 (old: A619B0Map)
 {
   public:
     A619B0Item* m_apkBuckets[713];
@@ -923,13 +923,13 @@ class A619B0Map
 };
 struct MyPool
 {
-    FUN_00a61ec0_cls m_buckets[7];
+    BSTexMap_View5 m_buckets[7];
 };
 struct FUN_0040fbf0_Class
 {
     void BSSpinLock_Lock(int);
 };
-extern FUN_00a615c0_Class* DAT_011f4468;
+extern BSEntryMap_View* BSTexturePalette_pEntryMap; // src: XBOX_RETAIL_PDB 0x83105bcc (old: DAT_011f4468)
 extern FUN_0040fbf0_Class g_spinLock;
 extern int DAT_011f4484;
 void __cdecl BSTexturePalette_RemoveAll();
@@ -1119,7 +1119,7 @@ struct Q67530Data
     int e;
     int f;
 };
-struct Q67530Cls : FUN_00a674b0_cls
+struct NiGeometryData_View16 : NiGeometryData_View9 // src: XBOX_RETAIL_PDB 0x82bf8490 (old: Q67530Cls)
 {
     void NiGeometryData_GetBlendIndicesIterator(OutRec674* arIterator);
 };
@@ -1192,12 +1192,12 @@ void __cdecl NiDevImageConverter_ConvertBUMPLUMA32To32(unsigned int uiWidth, uns
                           const unsigned char* pucSrc, const NiPixelChannelsA776* kSrcBits);
 extern "C" int __cdecl tolower(int);
 bool __cdecl BSTexturePalette_ArePathsEqual(const char* a, const char* b);
-struct A5FC10Stub
+struct NiSourceTexture_View2 // src: XBOX_RETAIL_PDB 0x82bf5310 (old: A5FC10Stub)
 {
-    A5FC10Stub* __thiscall NiSourceTexture_NiSourceTexture();
+    NiSourceTexture_View2* __thiscall NiSourceTexture_NiSourceTexture();
 };
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-A5FC10Stub* __cdecl CreateA5FC10Stub();
+NiSourceTexture_View2* __cdecl CreateA5FC10Stub();
 struct This;
 // pdb: structure T, size 0x8 (here 0x5c), 1 members
 struct T
@@ -1248,11 +1248,11 @@ struct This
     T* m24;
     void DispatchIfStateFour();
 };
-struct FUN_00a5fca0_cls
+struct NiSourceTexture_View // src: XBOX_RETAIL_PDB 0x82bf53d0 (old: FUN_00a5fca0_cls)
 {
-    void UpdateFields_00a5fca0();
+    void NiSourceTexture_Destructor();
 };
-struct FUN_00a60160_cls : FUN_00a5fca0_cls
+struct FUN_00a60160_cls : NiSourceTexture_View
 {
     void* DestroyIfFlagged(unsigned int flags);
 };
@@ -1368,7 +1368,7 @@ struct A61E60Node
 
     A61E60Node* m_pNext;
 };
-unsigned int __cdecl FUN_00af4170(const char* apPath, int abStripTexture);
+unsigned int __cdecl FindTexturePathOffset(const char* apPath, int abStripTexture);
 unsigned int BSTexturePalette_GetContainerNumber(const char* apName);
 struct NodeList
 {
@@ -1409,11 +1409,11 @@ class ColorAStandIn
     }
     ColorAStandIn Subtract(const ColorAStandIn& c) const;
 };
-struct FUN_00a727b0_Class
+struct NiAdditionalGeometryData_View13 // src: XBOX_DEBUG_PDB 0x83944d68 (old: FUN_00a727b0_Class)
 {
     unsigned int NiAdditionalGeometryData_GetDataBlockCount();
 };
-extern void __cdecl FUN_00a8a9b0();
+extern void __cdecl NiTriBasedGeomData_RegisterStreamables();
 void __cdecl NiPSysData_RegisterStreamables();
 unsigned short __fastcall NiTriBasedGeomData_GetActiveTriangleCount(char* p, int);
 class FileA609
@@ -1421,7 +1421,7 @@ class FileA609
   public:
     virtual ~FileA609();
 };
-FileA609* __cdecl FUN_00aa1a20(const char* pcName, NiFile::OpenMode eMode, unsigned int uiBufferSize);
+FileA609* __cdecl NiFile_GetFile(const char* pcName, NiFile::OpenMode eMode, unsigned int uiBufferSize);
 class ObjA609;
 struct NamedA609
 {
@@ -1540,18 +1540,18 @@ enum SourceAlphaFormat
     AlphaBinary = 2,
     AlphaSmooth = 3
 };
-extern bool DAT_011f4780;
+extern bool NiStream_bUseDefaultPath; // src: XBOX_RETAIL_PDB 0x83105d80 (old: DAT_011f4780)
 void __cdecl NiImageConverter_ConvertFilenameToPlatformSpecific(void*, void*);
 bool __cdecl NiFile_Access(const char*, int);
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f444c;
+class NiRTTI_View3;
+extern NiRTTI_View3 NiSourceTexture_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e8c (old: g_011f444c)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char* pcText);
-char* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
+char* __cdecl NiGetViewerString_11(const char* pcPrefix, const char* pcValue);
 struct FUN_00a62a40_this
 {
     void NiTexture_GetViewerStrings(NiTPrimitiveArray<char*>* pkStrings);
 };
-struct FUN_00a60770_shell : FUN_00a62a40_this
+struct NiSourceTexture_View6 : FUN_00a62a40_this // src: XBOX_RETAIL_PDB 0x82bf6418 (old: FUN_00a60770_shell)
 {
     int unk00;
     int unk04;
@@ -1604,12 +1604,12 @@ struct PixelChannelPacking
 void __cdecl ConvertPixelFormat(unsigned int uiWidth, unsigned int uiHeight, unsigned int uiDestStride,
                                 unsigned char* pucDest, unsigned int uiSrcStride, unsigned int uiSrcSize,
                                 const unsigned char* pucSrc, const PixelChannelPacking* pkSrcFmt);
-void __cdecl FUN_00a8a9a0();
+void __cdecl NiTriBasedGeomData_LinkObject();
 void __cdecl NiPSysData_LinkObject();
 void __cdecl AddScaledPoints(NiPoint3* dest, float scale, const NiPoint3* src, unsigned int count);
-extern int DAT_0109b944;
-extern int DAT_0109df8c;
-struct FUN_00a7fb80_Class
+extern int NiTexture_vftable; // src: EXE 0x0109b944 (old: DAT_0109b944)
+extern int NiRenderedTexture_vftable; // src: EXE 0x0109df8c (old: DAT_0109df8c)
+struct NiRenderedTexture_View // src: XBOX_RETAIL_PDB 0x82c135d0 (old: FUN_00a7fb80_Class)
 {
     void* m_ppVirtualMethodTable;
     int m_04;
@@ -1624,7 +1624,7 @@ struct FUN_00a7fb80_Class
     int m_28;
     int m_2C;
     int m_30;
-    void* __thiscall FUN_00a5c200();
+    void* __thiscall NiObjectNET_Constructor();
     void* __thiscall NiRenderedTexture_NiRenderedTexture();
 };
 struct Z2Setup
@@ -1661,7 +1661,8 @@ struct CheckerColor
 };
 // Creates a 32x32 NiPixelData and fills each face with a two-color checkerboard pattern using the given colors and pixel format.
 // @fnv 0x00a62330
-NiPixelData* __cdecl CreateCheckerboardTexture(const CheckerColor& color0, const CheckerColor& color1,
+// src: XBOX_RETAIL_PDB 0x82bec310
+NiPixelData* __cdecl NiTexture_RendererData_MakeDataFromColors(const CheckerColor& color0, const CheckerColor& color1,
                                                const NiPixelFormat& format, unsigned int faces)
 {
     NiPixelData* data = new NiPixelData(32, 32, format, 1, faces);

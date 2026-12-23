@@ -10,8 +10,8 @@
 #include <xmmintrin.h>
 
 // @fnv 0x00da0ce0
-// src: GUESS 0x00da0ce0 (confidence: low)
-void __cdecl hkTransform_ProcessEntries_00da0ce0(const hkTransform& t, hkArray<hkVector4>& points)
+// src: XBOX_RETAIL_PDB 0x82a967c8
+void __cdecl hkGeometryUtils_transformGeometry(const hkTransform& t, hkArray<hkVector4>& points)
 {
     for (int i = 0; i < points.m_iElementCount; i++)
     {

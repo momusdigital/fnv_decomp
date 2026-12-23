@@ -3,23 +3,23 @@
 
 #include "../../../../include/BGSLoadFormBuffer.h"
 
-extern int DAT_0107f494;
+extern int NiTMap_vftable_38; // src: EXE 0x0107f494 (old: DAT_0107f494)
 
-struct FUN_0084b4e0_shell
+struct NiTMap_View79 // src: XBOX_DEBUG_PDB 0x82b7d708 (old: FUN_0084b4e0_shell)
 {
-    void FUN_0084b750(void* arg);
+    void NiTMapBase_Constructor_9(void* arg);
     int NiTMap_int64_int_ctor(void* uiHashSize);
 };
 
-// Calls FUN_0084b750 with arg, stores the address of DAT_0107f494 into this, and returns this.
+// Calls NiTMapBase_Constructor_9 with arg, stores the address of NiTMap_vftable_38 into this, and returns this.
 // @fnv 0x0084b4e0
 // src: XBOX_DEBUG_PDB 0x0084b4e0 (was EXE)
 // pdb: NiTMap<__int64,int>::NiTMap<__int64,int> | BGSSaveLoadGame.obj | debug, call graph, high
 // pdb params: uiHashSize
-int FUN_0084b4e0_shell::NiTMap_int64_int_ctor(void* uiHashSize)
+int NiTMap_View79::NiTMap_int64_int_ctor(void* uiHashSize)
 {
-    FUN_0084b750(uiHashSize);
-    *(int*)this = (int)&DAT_0107f494;
+    NiTMapBase_Constructor_9(uiHashSize);
+    *(int*)this = (int)&NiTMap_vftable_38;
     return (int)this;
 }
 
@@ -73,7 +73,7 @@ SIZE_TYPE __fastcall BGSUnloadedFormBuffer_GetSizeType(void* a)
     return BGSSaveLoadFormInfo_GetSizeType(*(void**)a);
 }
 
-struct FUN_00866450_shell
+struct BGSUnloadedFormBuffer_View // src: XBOX_DEBUG_PDB 0x82bb2458 (old: FUN_00866450_shell)
 {
     unsigned int __thiscall BGSUnloadedFormBuffer_GetSizeType();
     unsigned int __thiscall GetAdjustedValue();
@@ -85,14 +85,14 @@ unsigned int __cdecl GetSizeTypeSize(unsigned int);
 // @fnv 0x00866450
 // pdb: BGSUnloadedFormBuffer::GetOverhead | BGSUnloadedFormBuffer.obj | debug, object-file run extension, low
 // pdb locals: isizeTypeSize
-unsigned int __thiscall FUN_00866450_shell::GetAdjustedValue()
+unsigned int __thiscall BGSUnloadedFormBuffer_View::GetAdjustedValue()
 {
     unsigned int result = GetSizeTypeSize(BGSUnloadedFormBuffer_GetSizeType());
     return result + 9;
 }
 
-void __cdecl ReadValueBySizeType(void* a1, unsigned int* a2, unsigned int a3);
-struct FUN_008663e0_shell
+void __cdecl LoadGameSizeFromBuffer(void* a1, unsigned int* a2, unsigned int a3);
+struct BGSUnloadedFormBuffer_View5 // src: XBOX_RETAIL_PDB 0x8260d398 (old: FUN_008663e0_shell)
 {
     char* pBuffer;
     unsigned int BGSUnloadedFormBuffer_GetSize();
@@ -101,7 +101,7 @@ struct FUN_008663e0_shell
 // src: COMMUNITY 0x008663e0
 // pdb: BGSUnloadedFormBuffer::GetSize | BGSUnloadedFormBuffer.obj | retail, upstream name already matches, high
 // pdb locals: esizeType, padvancedBuffer, isize
-unsigned int FUN_008663e0_shell::BGSUnloadedFormBuffer_GetSize()
+unsigned int BGSUnloadedFormBuffer_View5::BGSUnloadedFormBuffer_GetSize()
 {
     unsigned int uiOut;
     if (pBuffer == 0)
@@ -110,7 +110,7 @@ unsigned int FUN_008663e0_shell::BGSUnloadedFormBuffer_GetSize()
         unsigned int uiSize = BGSUnloadedFormBuffer_GetSizeType(this);
         char* pData = pBuffer + 2;
         uiOut = 0;
-        ReadValueBySizeType(pData, &uiOut, uiSize);
+        LoadGameSizeFromBuffer(pData, &uiOut, uiSize);
     }
     return uiOut;
 }
@@ -124,7 +124,7 @@ struct FUN_0084b450_Class
     unsigned char BGSUnloadedFormBuffer_GetVersion();
 };
 
-struct FUN_00866480_shell : FormBufferContext
+struct BGSUnloadedFormBuffer_View2 : FormBufferContext // src: XBOX_DEBUG_PDB 0x82bb2458 (old: FUN_00866480_shell)
 {
     unsigned int BGSUnloadedFormBuffer_GetSizeType();
     BGSLoadFormBuffer* BGSUnloadedFormBuffer_FillLoadFormBuffer();
@@ -134,7 +134,7 @@ struct FUN_00866480_shell : FormBufferContext
 // src: COMMUNITY 0x00866480
 // pdb: BGSUnloadedFormBuffer::CreateLoadFormBuffer | BGSUnloadedFormBuffer.obj | debug, object-file run extension, low
 // pdb locals: esizeType, padvancedBuffer, isize, iposition, ploadFormBuffer
-BGSLoadFormBuffer* FUN_00866480_shell::BGSUnloadedFormBuffer_FillLoadFormBuffer()
+BGSLoadFormBuffer* BGSUnloadedFormBuffer_View2::BGSUnloadedFormBuffer_FillLoadFormBuffer()
 {
     SIZE_TYPE esizeType;
     char* padvancedBuffer;
@@ -149,12 +149,12 @@ BGSLoadFormBuffer* FUN_00866480_shell::BGSUnloadedFormBuffer_FillLoadFormBuffer(
     padvancedBuffer = this->pBuffer + 2;
     isize = 0;
     iposition += (*reinterpret_cast<unsigned int(__cdecl*)(void const*, unsigned int*, unsigned int)>(
-        &ReadValueBySizeType))(padvancedBuffer, &isize, esizeType);
+        &LoadGameSizeFromBuffer))(padvancedBuffer, &isize, esizeType);
     ploadFormBuffer->SetBuffer(this->pBuffer, isize + iposition, iposition);
     return ploadFormBuffer;
 }
 
-struct FUN_0044ddc0_shell
+struct ItemChange_View39 // src: XBOX_DEBUG_PDB 0x824b0950 (old: FUN_0044ddc0_shell)
 {
     void FUN_0044ddc0();
 };
@@ -181,7 +181,7 @@ struct FUN_00866da0_shell
     int unk44;
     int unk48;
     int unk4C;
-    FUN_0044ddc0_shell** unk50;
+    ItemChange_View39** unk50;
 
     void CallSlotMethod(int index);
 };

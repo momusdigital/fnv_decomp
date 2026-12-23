@@ -27,16 +27,17 @@ unsigned int ScriptFunctionData::GetParamCount(const FunctionData* apData)
 
 // Returns whether the given function parameter is a TESForm, checking the special function case and otherwise the command's parameter type table.
 // @fnv 0x006822a0
+// src: XBOX_RETAIL_PDB 0x82481bc0
 // pdb: TESParameters::GetParamIsTESForm | TESParameters.obj | debug, call graph, medium
 // pdb params: apFuncData, aiParam
 // pdb locals: bretval
-bool ScriptFunctionData::IsParamTESForm(const FunctionData* apData, unsigned int auiParam)
+bool ScriptFunctionData::TESParameters_GetParamIsTESForm(const FunctionData* apData, unsigned int auiParam)
 {
     bool isTESForm = false;
     if (apData && apData->usFunction + 0x1000 == 0x1198)
         isTESForm = IsValidTypeValue(apData, auiParam);
     else if (apData && auiParam < GetParamCount(apData))
-        isTESForm = DAT_0118cdd5[reinterpret_cast<ParamInfo*>(g_scriptCommands[apData->usFunction].pParameters)[auiParam].typeID].isTESForm;
+        isTESForm = scriptParameterDefs[reinterpret_cast<ParamInfo*>(g_scriptCommands[apData->usFunction].pParameters)[auiParam].typeID].isTESForm;
     return isTESForm;
 }
 
@@ -56,7 +57,7 @@ void ScriptFunctionData::TESParameters_InitItem(TESForm* apOwner, FunctionData* 
             TESFile* file = apOwner ? apOwner->GetFile(-1) : 0;
             for (unsigned int uiIndex = 0; uiIndex < paramCount; ++uiIndex)
             {
-                if (IsParamTESForm(apData, uiIndex))
+                if (TESParameters_GetParamIsTESForm(apData, uiIndex))
                 {
                     unsigned int formID = apData->uParam[uiIndex].m_uiFormID;
                     if (formID)

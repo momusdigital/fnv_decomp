@@ -63,7 +63,7 @@ void __fastcall LoadBinaryWithVersionCheck(NiPSysModifierCtlr* pThis, int, NiStr
     }
 }
 
-extern int DAT_0109aa14;
+extern int NiExtraDataController_vftable; // src: EXE 0x0109aa14 (old: DAT_0109aa14)
 extern int EmptyFS;
 
 struct NiTimeController_Call
@@ -78,27 +78,27 @@ struct NiTimeController_Call
 int* __fastcall InitTimeController(int* pThis)
 {
     reinterpret_cast<NiTimeController_Call*>(pThis)->SetControllerActive();
-    pThis[0] = reinterpret_cast<int>(&DAT_0109aa14);
+    pThis[0] = reinterpret_cast<int>(&NiExtraDataController_vftable);
     pThis[14] = EmptyFS;
     pThis[15] = 0;
     return pThis;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int pad;
 };
-extern GlobalObjectO2_00a7b610 g_011f3e6c;
+extern NiRTTI_View3 NiFloatExtraDataController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105424 (old: g_011f3e6c)
 
 // @fnv 0x00a41230
 // src: COMMUNITY 0x00a41230
-const GlobalObjectO2_00a7b610* __cdecl NiFloatExtraDataController_GetRTTI()
+const NiRTTI_View3* __cdecl NiFloatExtraDataController_GetRTTI()
 {
-    return &g_011f3e6c;
+    return &NiFloatExtraDataController_ms_RTTI;
 }
 
 // The shared NiFloatInterpolator header does not yet declare its float constructor.
-extern "C" void FUN_00a3c390();
+extern "C" void NiFloatInterpolator_Constructor();
 struct FloatSrc
 {
     char pad[0xc];
@@ -112,19 +112,20 @@ struct FloatSrc
 
 // Constructs a float pose interpolator from the float extra data at self+0x3c.
 // @fnv 0x00a41240
+// src: XBOX_RETAIL_PDB 0x82ba7800
 // pdb: NiFloatExtraDataController::CreatePoseInterpolator | NiFloatExtraDataController.obj | retail, object-file run extension, low
 // pdb params: usIndex
-void* __fastcall CreateFadeNodeFromFloatSource(void* self, int edx, unsigned short usIndex)
+void* __fastcall NiFloatExtraDataController_CreatePoseInterpolator(void* self, int edx, unsigned short usIndex)
 {
     NiFloatInterpolator* p = static_cast<NiFloatInterpolator*>(BSFadeNode::operator new(sizeof(NiFloatInterpolator)));
     if (p)
-        return reinterpret_cast<NiFloatInterpolator* (__thiscall*)(NiFloatInterpolator*, float)>(&FUN_00a3c390)(
+        return reinterpret_cast<NiFloatInterpolator* (__thiscall*)(NiFloatInterpolator*, float)>(&NiFloatInterpolator_Constructor)(
             p, (*(FloatSrc**)((char*)self + 0x3c))->Get());
     return 0;
 }
 
 namespace fnv_00a41280 {
-extern void* DAT_010975fc;
+extern void* NiFloatExtraDataController_vftable; // src: EXE 0x010975fc (old: DAT_010975fc)
 int* __fastcall InitTimeController(int*);
 struct CopyHelper
 {
@@ -134,7 +135,7 @@ struct CopyHelper
 static void* Init(void* p)
 {
     InitTimeController((int*)p);
-    *(void**)p = &DAT_010975fc;
+    *(void**)p = &NiFloatExtraDataController_vftable;
     return p;
 }
 
@@ -154,8 +155,8 @@ void* __fastcall NiFloatExtraDataController_CreateClone(CopyHelper* self, int ed
 
 class ActorCombatGroup;
 namespace fnv_00a41380 {
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610* g_011f3e6c;
+struct NiRTTI_View3;
+extern NiRTTI_View3* NiFloatExtraDataController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105424 (old: g_011f3e6c)
 struct ArrHelper
 {
     void* vt;
@@ -167,16 +168,16 @@ struct ArrHelper
     void SetSize(unsigned int n);
     void SetAt(unsigned int i, ActorCombatGroup*& v);
 };
-void __stdcall FUN_00a57420(ArrHelper* a);
-ActorCombatGroup* __cdecl NiViewerStrings_NiGetViewerString_Title(GlobalObjectO2_00a7b610* g);
+void __stdcall NiExtraDataController_GetViewerStrings(ArrHelper* a);
+ActorCombatGroup* __cdecl NiViewerStrings_NiGetViewerString_Title(NiRTTI_View3* g);
 
 // @fnv 0x00a41380
 // pdb: NiFloatExtraDataController::GetViewerStrings | NiFloatExtraDataController.obj | retail, object-file run extension, low
 // pdb params: pkStrings
 void __stdcall AppendGlobalObject(ArrHelper* pkStrings)
 {
-    FUN_00a57420(pkStrings);
-    ActorCombatGroup* v = NiViewerStrings_NiGetViewerString_Title(g_011f3e6c);
+    NiExtraDataController_GetViewerStrings(pkStrings);
+    ActorCombatGroup* v = NiViewerStrings_NiGetViewerString_Title(NiFloatExtraDataController_ms_RTTI);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -218,25 +219,26 @@ struct FadeNode
     void SetValue(float fValue);
 };
 
-extern int g_011f3738;
+extern int NiFloatInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104cf4 (old: g_011f3738)
 
-struct FUN_00a412d0_cls : public NiFloatExtraDataController
+struct NiFloatExtraDataController_View : public NiFloatExtraDataController // src: XBOX_RETAIL_PDB 0x82ba78c0 (old: FUN_00a412d0_cls)
 {
-    void ApplyFadeValue(FadeNode* pkInterp, int usIndex);
+    void SynchronizePoseInterpolator(FadeNode* pkInterp, int usIndex);
 };
 
-// Looks up the fade node for g_011f3738 and sets its value from this controller's float extra data.
+// Looks up the fade node for NiFloatInterpolator_ms_RTTI and sets its value from this controller's float extra data.
 // @fnv 0x00a412d0
+// src: XBOX_RETAIL_PDB 0x82ba78c0
 // pdb: NiFloatExtraDataController::SynchronizePoseInterpolator | NiFloatExtraDataController.obj | retail, object-file gap fill, high
 // pdb params: pkInterp, usIndex
 // pdb locals: pkFloatInterp
-void FUN_00a412d0_cls::ApplyFadeValue(FadeNode* pkInterp, int usIndex)
+void NiFloatExtraDataController_View::SynchronizePoseInterpolator(FadeNode* pkInterp, int usIndex)
 {
     FadeNode* pTarget;
     if (pkInterp == 0)
         pTarget = 0;
     else
-        pTarget = pkInterp->LookupNode(&g_011f3738);
+        pTarget = pkInterp->LookupNode(&NiFloatInterpolator_ms_RTTI);
 
     NiFloatExtraData* pExtraData = static_cast<NiFloatExtraData*>(this->m_spExtraData.m_pObject);
     pTarget->SetValue(pExtraData->m_fValue);

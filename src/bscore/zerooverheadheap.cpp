@@ -66,7 +66,7 @@ struct MemoryHeapStats
     int m_iBlockOverhead;
     int m_iTotalFree;
 };
-struct FUN_00aa7630_t
+struct ZeroOverheadHeap_View3 // src: XBOX_RETAIL_PDB 0x8286d2b8 (old: FUN_00aa7630_t)
 {
     virtual void v0();
     virtual const char* GetName();
@@ -81,7 +81,7 @@ struct FUN_00aa7630_t
 // src: XBOX_PDB 0x00aa7630
 // pdb: ZeroOverheadHeap::GetHeapStats | ZeroOverheadHeap.obj | retail, upstream name already matches, high
 // pdb params: apStats, abFullBlockInfo
-void FUN_00aa7630_t::ZeroOverheadHeap_GetHeapStats(MemoryHeapStats* apStats, bool abFullBlockInfo)
+void ZeroOverheadHeap_View3::ZeroOverheadHeap_GetHeapStats(MemoryHeapStats* apStats, bool abFullBlockInfo)
 {
     if (!apStats)
         return;

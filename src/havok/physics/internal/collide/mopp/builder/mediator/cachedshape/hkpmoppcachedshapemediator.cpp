@@ -45,22 +45,22 @@ struct S_00d54cd0_Base
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 };
-struct S_00d54cd0_All : S_00d54cd0_Base
+struct hkpMoppCachedShapeMediator_View2 : S_00d54cd0_Base // src: XBOX_RETAIL_PDB 0x82ad6fd8 (old: S_00d54cd0_All)
 {
     void* m_data;
     int m_iElementCount;
     int m_cap;
     void* unk14;
     int unk18;
-    S_00d54cd0_All(void* shapeArray) throw();
-    ~S_00d54cd0_All() throw();
+    hkpMoppCachedShapeMediator_View2(void* shapeArray) throw();
+    ~hkpMoppCachedShapeMediator_View2() throw();
 };
-struct S_00d54cd0_Closest : S_00d54cd0_Base
+struct hkpMoppShapeMediator : S_00d54cd0_Base // src: XBOX_RETAIL_PDB 0x82ad6698 (old: S_00d54cd0_Closest)
 {
     void* unk8;
     int unkC;
-    S_00d54cd0_Closest(void* shapeArray) throw();
-    ~S_00d54cd0_Closest() throw();
+    hkpMoppShapeMediator(void* shapeArray) throw();
+    ~hkpMoppShapeMediator() throw();
 };
 struct S_00d54cd0_Input
 {
@@ -103,12 +103,12 @@ S_00d54cd0_Result* hkpMoppUtility_buildCode(void* shapeContainer, S_00d54cd0_Inp
     S_00d54cd0_Result* r;
     if (moppInput->unk20)
     {
-        S_00d54cd0_All col(shapeContainer);
+        hkpMoppCachedShapeMediator_View2 col(shapeContainer);
         r = hkpMoppUtility_buildCodeInternal(&col, shapeContainer, moppInput, reindexInfo);
     }
     else
     {
-        S_00d54cd0_Closest col(shapeContainer);
+        hkpMoppShapeMediator col(shapeContainer);
         r = hkpMoppUtility_buildCodeInternal(&col, shapeContainer, moppInput, reindexInfo);
     }
     r->unk2C = moppInput->unk1E == 0;
@@ -176,18 +176,19 @@ struct RecordBase
     {}
 };
 
-struct FUN_00dd5d90 : RecordBase
+struct hkpMoppCachedShapeMediator_View5 : RecordBase // src: EXE 0x010d7be4 (old: FUN_00dd5d90)
 {
     RecordArray m_kArray;
     int m_iExtra;
 
-    virtual ~FUN_00dd5d90() throw();
+    virtual ~hkpMoppCachedShapeMediator_View5() throw();
 };
 
 // Destructor that zeroes m_iExtra; the m_kArray member is destroyed afterwards by the compiler-generated code.
 // @fnv 0x00dd5d90
+// src: XBOX_RETAIL_PDB 0x82ad7048
 // pdb: hkpMoppCachedShapeMediator::~hkpMoppCachedShapeMediator | hkpMoppCachedShapeMediator.obj | retail, call graph, high
-FUN_00dd5d90::~FUN_00dd5d90() throw()
+hkpMoppCachedShapeMediator_View5::~hkpMoppCachedShapeMediator_View5() throw()
 {
     m_iExtra = 0;
 }
@@ -212,7 +213,7 @@ struct Mgr
     virtual Item* v14(int, int*);
 };
 
-class FUN_00dd5cd0_cls
+class hkpMoppCachedShapeMediator // src: XBOX_RETAIL_PDB 0x82ad6d80 (old: FUN_00dd5cd0_cls)
 {
   public:
     int unk00;
@@ -231,7 +232,7 @@ class FUN_00dd5cd0_cls
 // pdb: hkpMoppCachedShapeMediator::setSplittingPlaneDirections | hkpMoppCachedShapeMediator.obj | retail, vtable slot, high
 // pdb params: directions, numDirections
 // pdb locals: buffer, assertBuf, ostr
-void FUN_00dd5cd0_cls::ProcessItems(int directions, int numDirections)
+void hkpMoppCachedShapeMediator::ProcessItems(int directions, int numDirections)
 {
     __declspec(align(16)) int slots[127];
     int i;
@@ -280,10 +281,10 @@ struct DD5D50Source
     virtual int getCount();
 };
 
-class FUN_00dd5d50 : public DD5D50ReferencedObject
+class hkpMoppCachedShapeMediator_View4 : public DD5D50ReferencedObject // src: EXE 0x010d7be4 (old: FUN_00dd5d50)
 {
   public:
-    FUN_00dd5d50(DD5D50Source* shapeArray);
+    hkpMoppCachedShapeMediator_View4(DD5D50Source* shapeArray);
     virtual void unk00();
 
     DD5D50Array m_items;
@@ -292,14 +293,15 @@ class FUN_00dd5d50 : public DD5D50ReferencedObject
 };
 
 // @fnv 0x00dd5d50
+// src: XBOX_RETAIL_PDB 0x82ad6fd8
 // pdb: hkpMoppCachedShapeMediator::hkpMoppCachedShapeMediator | hkpMoppCachedShapeMediator.obj | retail, call graph, high
 // pdb params: shapeArray
-FUN_00dd5d50::FUN_00dd5d50(DD5D50Source* shapeArray) : m_pObservedSource(shapeArray)
+hkpMoppCachedShapeMediator_View4::hkpMoppCachedShapeMediator_View4(DD5D50Source* shapeArray) : m_pObservedSource(shapeArray)
 {
     m_uiItemCount = shapeArray->getCount();
 }
 
-struct FUN_00dd5660_cls
+struct hkpMoppCachedShapeMediator_View3 // src: XBOX_RETAIL_PDB 0x82ad6a70 (confidence: medium) (old: FUN_00dd5660_cls)
 {
     int unk00;
     int unk04;
@@ -308,12 +310,12 @@ struct FUN_00dd5660_cls
     int unk10;
     int unk14;
     int unk18;
-    int GetUnk18_00dd5660();
+    int getNumPrimitives();
 };
 
 // @fnv 0x00dd5660
-// src: GUESS 0x00dd5660 (confidence: low)
-int FUN_00dd5660_cls::GetUnk18_00dd5660()
+// src: XBOX_RETAIL_PDB 0x82ad6a70 (confidence: medium)
+int hkpMoppCachedShapeMediator_View3::getNumPrimitives()
 {
     return unk18;
 }
@@ -370,7 +372,7 @@ struct Vec_00dd5b00
     unsigned int m_uCapFlags;
 };
 
-struct Obj_00dd5b00
+struct hkpMoppCachedShapeMediator_View6 // src: XBOX_RETAIL_PDB 0x82ad6d80 (old: Obj_00dd5b00)
 {
     int unk00;
     int unk04;
@@ -396,7 +398,7 @@ inline float Dot3_00dd5b00(const LocalM128& a, const LocalM128& b)
 // src: XBOX_RETAIL_PDB 0x00dd5b00
 // pdb: hkpMoppCachedShapeMediator::addConvexShape | hkpMoppCachedShapeMediator.obj | retail, object-file gap fill, high
 // pdb params: convexShape, key, directions, numDirections
-void Obj_00dd5b00::hkpMoppCachedShapeMediator_addConvexShape(Src_00dd5b00* convexShape, int key, Item_00dd5b00* directions, int numDirections)
+void hkpMoppCachedShapeMediator_View6::hkpMoppCachedShapeMediator_addConvexShape(Src_00dd5b00* convexShape, int key, Item_00dd5b00* directions, int numDirections)
 {
     int nVerts = convexShape->v2c();
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
@@ -472,24 +474,25 @@ inline hkMemoryAllocator& heap(hkMemoryRouter& holder)
 }
 }
 
-struct FUN_00dd5de0
+struct hkpMoppCachedShapeMediator_View // src: XBOX_RETAIL_PDB 0x82ad7048 (old: FUN_00dd5de0)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00dd5de0();
-    virtual ~FUN_00dd5de0();
+    hkpMoppCachedShapeMediator_View();
+    virtual ~hkpMoppCachedShapeMediator_View();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00dd5de0* b = static_cast<FUN_00dd5de0*>(p);
+        hkpMoppCachedShapeMediator_View* b = static_cast<hkpMoppCachedShapeMediator_View*>(p);
         fnvc_adapt::heap(fnvc_adapt::hkMemoryRouter_getInstance()).blockFree(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // @fnv 0x00dd5de0
+// src: XBOX_RETAIL_PDB 0x82ad70c8
 // pdb: hkpMoppCachedShapeMediator::`scalar deleting destructor' | hkpMoppCachedShapeMediator.obj | retail, vtable slot, high
-FUN_00dd5de0::FUN_00dd5de0()
+hkpMoppCachedShapeMediator_View::hkpMoppCachedShapeMediator_View()
 {}
 
 struct OutCollection

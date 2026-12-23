@@ -168,16 +168,17 @@ unsigned int QuestObjectiveLocalMethods::GetDisplayTextLength()
 
 struct StandIn
 {
-    void FUN_0060ffe0();
-    void* FUN_005ec4d0(unsigned int);
+    void TESQuestTarget_Destructor();
+    void* TESQuestTarget_ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_0060ffe0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls TESQuestTarget_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x005ec4d0
+// src: XBOX_DEBUG_PDB 0x827b9410
 // pdb: TESQuestTarget::`scalar deleting destructor' | BGSQuestObjective.obj | debug, object-file run extension, low
-void* StandIn::FUN_005ec4d0(unsigned int flags)
+void* StandIn::TESQuestTarget_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0060ffe0();
+    TESQuestTarget_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -200,11 +201,11 @@ void QuestObjectiveLocalMethods::BGSQuestObjective_SetDisplayText(const char* ap
 }
 
 namespace fnv_005ec280 {
-struct FUN_00485910_shell
+struct TESForm_View74 // src: XBOX_RETAIL_PDB 0x822cd258 (old: FUN_00485910_shell)
 {
-    static void __cdecl TESForm_AddChunk_00485910(int, void*);
+    static void __cdecl TESForm_AddChunk_4(int, void*);
 };
-struct FUN_004856f0_shell
+struct TESForm_View73 // src: XBOX_DEBUG_PDB 0x825951d0 (old: FUN_004856f0_shell)
 {
     static void __cdecl TESForm_AddChunkArray(int, const char*, unsigned int);
 };
@@ -220,8 +221,8 @@ struct Date
 // pdb locals: pTargetList
 void QuestObjectiveLocalMethods::BGSQuestObjective_Save()
 {
-    fnv_005ec280::FUN_00485910_shell::TESForm_AddChunk_00485910(0x4a424f51, ((BSSimpleList<RegionObjectEntry*>*)this)->GetNext());
-    fnv_005ec280::FUN_004856f0_shell::TESForm_AddChunkArray(0x4d414e4e, GetDisplayText(),
+    fnv_005ec280::TESForm_View74::TESForm_AddChunk_4(0x4a424f51, ((BSSimpleList<RegionObjectEntry*>*)this)->GetNext());
+    fnv_005ec280::TESForm_View73::TESForm_AddChunkArray(0x4d414e4e, GetDisplayText(),
                                      GetDisplayTextLength() + 1);
     BSSimpleList<RegionObjectEntry*>* list = GetTargetList();
     while (list && !list->IsEmpty())
@@ -297,7 +298,7 @@ BGSQuestObjective::~BGSQuestObjective()
     static_cast<QuestObjectiveLocalMethods*>(this)->Clear();
 }
 
-struct FUN_005ec460_List
+struct NiPoint3_View32 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_005ec460_List)
 {
     bool FUN_008256d0();
     StandIn** FUN_006815c0();
@@ -308,12 +309,12 @@ struct FUN_005ec460_List
 // pdb locals: pList
 void QuestObjectiveLocalMethods::ClearTargets()
 {
-    FUN_005ec460_List* list = reinterpret_cast<FUN_005ec460_List*>(GetTargetList());
+    NiPoint3_View32* list = reinterpret_cast<NiPoint3_View32*>(GetTargetList());
     while (list && !list->FUN_008256d0())
     {
         StandIn* target = *list->FUN_006815c0();
         StandIn* deletionTarget = target;
-        deletionTarget ? deletionTarget->FUN_005ec4d0(1) : 0;
+        deletionTarget ? deletionTarget->TESQuestTarget_ScalarDeletingDestructor(1) : 0;
         list->FUN_0063f7b0();
     }
 }

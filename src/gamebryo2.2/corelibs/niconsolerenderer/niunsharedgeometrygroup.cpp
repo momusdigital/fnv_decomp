@@ -7,21 +7,21 @@
 
 
 // Placeholder declarations
-extern int DAT_010f1008;
+extern int NiUnsharedGeometryGroup_vftable; // src: EXE 0x010f1008 (old: DAT_010f1008)
 extern int DAT_0126fa34;
-void __cdecl FUN_00e98710();
+void __cdecl NiGeometryGroup_Destructor();
 void __cdecl _delete(void*, unsigned int);
 
 
-// Restores the vtable, clears the global pointer if it refers to this object, calls FUN_00e98710, and optionally deletes the object.
+// Restores the vtable, clears the global pointer if it refers to this object, calls NiGeometryGroup_Destructor, and optionally deletes the object.
 // @fnv 0x00e94d30
 void* __thiscall NiUnsharedGeometryGroup::Destroy(unsigned int flags)
 {
     NiUnsharedGeometryGroup* pThis = this;
-    *(void**)pThis = &DAT_010f1008;
+    *(void**)pThis = &NiUnsharedGeometryGroup_vftable;
     if (pThis == *(void**)&DAT_0126fa34)
         *(void**)&DAT_0126fa34 = 0;
-    FUN_00e98710();
+    NiGeometryGroup_Destructor();
     if (flags & 1)
         _delete(pThis, 0xc);
     return pThis;
@@ -118,11 +118,11 @@ struct NiSkinInstance;
 void* _fnv_zlib_memset(void*, int, unsigned int);
 // Removes the geometry buffer data stored at offset 0x28 of pkData, clears its chip array, deletes it and nulls the pointer.
 // @fnv 0x00e95140
-// src: XBOX_PDB 0x00e95140
+// src: XBOX_RETAIL_PDB 0x827dda88 (was XBOX_PDB)
 // pdb: NiDynamicGeometryGroup::RemoveObject | NiDynamicGeometryGroup.obj | retail, object-file run extension, low
 // pdb params: pkData
 // pdb locals: pkBuffData
-void __fastcall NiDynamicGeometryGroup_RemoveObject_00e95140(NiDynamicGeometryGroup* pkGroup, void*, NiGeometryData* pkData)
+void __fastcall NiDynamicGeometryGroup_RemoveObject_2(NiDynamicGeometryGroup* pkGroup, void*, NiGeometryData* pkData)
 {
     NiGeometryBufferData* pkBuffData = *(NiGeometryBufferData**)((char*)pkData + 0x28);
     if (pkBuffData)
@@ -137,11 +137,11 @@ void __fastcall NiDynamicGeometryGroup_RemoveObject_00e95140(NiDynamicGeometryGr
 
 void* _fnv_zlib_memset(void*, int, unsigned int);
 // @fnv 0x00e95190
-// src: XBOX_PDB 0x00e95190
+// src: XBOX_RETAIL_PDB 0x827ddb08 (was XBOX_PDB)
 // pdb: NiDynamicGeometryGroup::RemoveObject | NiDynamicGeometryGroup.obj | retail, object-file run extension, low
 // pdb params: pkData
 // pdb locals: pkBuffData
-void __fastcall NiDynamicGeometryGroup_RemoveObject_00e95190(NiDynamicGeometryGroup* pkGroup, void*, NiGeometryData* pkData)
+void __fastcall NiDynamicGeometryGroup_RemoveObject_3(NiDynamicGeometryGroup* pkGroup, void*, NiGeometryData* pkData)
 {
     NiGeometryBufferData* pkBuffData = *(NiGeometryBufferData**)((char*)pkData + 0x1c);
     if (pkBuffData)
@@ -155,9 +155,9 @@ void __fastcall NiDynamicGeometryGroup_RemoveObject_00e95190(NiDynamicGeometryGr
     }
 }
 
-extern int DAT_010f1008;
+extern int NiUnsharedGeometryGroup_vftable; // src: EXE 0x010f1008 (old: DAT_010f1008)
 extern int DAT_0126fa34;
-void __cdecl FUN_00e98710();
+void __cdecl NiGeometryGroup_Destructor();
 void __cdecl _delete(void*, unsigned int);
 struct Direct3DDeviceInterface;
 struct NiScreenTexture;

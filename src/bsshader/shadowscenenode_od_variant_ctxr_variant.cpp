@@ -5,11 +5,11 @@
 #include "../../include/NiPoint3.h"
 #include "../../include/Setting.h"
 
-struct FUN_00c5b5a0_cls
+struct BSPortalGraph_View10 // src: XBOX_DEBUG_PDB 0x830dbd50 (old: FUN_00c5b5a0_cls)
 {
     int __thiscall BSPortalGraph_GetAlwaysRenderAt(int i);
 };
-extern "C" char DAT_01203144, DAT_01203150, DAT_011f9426, DAT_011f9434, DAT_01016264, DAT_01023128, DAT_01070c80,
+extern "C" char BSSceneGraph_fNearDistance, BSSceneGraph_fDefaultFOV, DAT_011f9426, DAT_011f9434, DAT_01016264, DAT_01023128, DAT_01070c80,
     DAT_01070c70;
 struct Rect2180
 {
@@ -22,10 +22,10 @@ struct Frustum2180
     bool ortho;
     Frustum2180(bool);
 };
-struct Update2180
+struct NiUpdateData_View20 // src: XBOX_DEBUG_PDB 0x824fe278 (old: Update2180)
 {
     int data[3];
-    void FUN_0043d410(float, bool, bool);
+    void NiUpdateData_Constructor(float, bool, bool);
 };
 struct String2180
 {
@@ -104,24 +104,24 @@ struct Provider2180
 Provider2180* Main_GetWorldSceneGraph();
 int Renderer_GetScreenHeight();
 int Renderer_GetScreenWidth();
-float tan_0057dd70(float);
-struct FUN_00a712f0
+float crt_tan(float);
+struct NiCamera_View // src: XBOX_DEBUG_PDB 0x829bfb10 (old: FUN_00a712f0)
 {
     int bytes[0x114 / 4];
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
-    FUN_00a712f0();
-    void FUN_00712e60(const Rect2180&);
+    NiCamera_View();
+    void NiCamera_SetViewPort(const Rect2180&);
     void NiCamera_SetMaxFarNearRatio(float);
-    void FUN_00a6faf0(const Frustum2180&);
+    void NiCamera_SetViewFrustum(const Frustum2180&);
     void SetLookAt(const NiPoint3&, const NiPoint3&);
     void NiCamera_SetMinNearPlaneDist(float);
-    void NiAVObject_Update(const Update2180&);
+    void NiAVObject_Update(const NiUpdateData_View20&);
     void AssignFixedString(const String2180&);
 };
 struct Target2180
 {
-    FUN_00a712f0* BlackJackMenu_SetupCamera();
+    NiCamera_View* BlackJackMenu_SetupCamera();
 };
 extern "C" int __cdecl strncmp_r006056f0(const char*, const char*, unsigned int);
 
@@ -296,14 +296,14 @@ struct UpdateObject
     virtual UpdateObject* GetRoot();
     UpdateObject* NiNode_GetAtChecked(unsigned);
     unsigned NiNode_GetChildCount();
-    UpdateObject* FUN_0043b4a0(unsigned);
-    unsigned FUN_00a59d30(unsigned);
+    UpdateObject* NiNode_GetAt(unsigned);
+    unsigned NiAVObject_GetProperty(unsigned);
     UpdateObject* FUN_00413f40();
     const char* FUN_0043b1b0();
     UpdateObject* GetBackTexture();
     bool FUN_008256d0();
     unsigned* FUN_006815c0();
-    unsigned GetHeadPartModel_00613970(unsigned, unsigned);
+    unsigned TESRace_GetHeadPartModel(unsigned, unsigned);
     unsigned GetBodyPartTexture(unsigned, unsigned);
 };
 struct NodePointer
@@ -434,13 +434,13 @@ struct UpdateOwner
     unsigned unknown1C0;
     NodePointer previous;
     NodePointer current;
-    unsigned FUN_00603b50();
+    unsigned TESNPC_GetHair();
     float GetHairLength();
     unsigned FUN_00602150();
-    unsigned FUN_005f0cc0();
+    unsigned TESActorBase_GetSex();
     unsigned TESDataHandler_GetRegionList();
-    void FUN_00603ad0(UpdatePacket&);
-    void CreatePartTexture(unsigned, LocalNodePtr&);
+    void TESNPC_GetFaceCoord(UpdatePacket&);
+    void TESNPC_GetHeadPartModTexture(unsigned, LocalNodePtr&);
     void TESNPC_FixNPCNormals(UpdateObject* apRef);
 };
 bool FUN_00605d20();
@@ -493,11 +493,11 @@ void UpdateOwner::TESNPC_FixNPCNormals(UpdateObject* apRef)
                         entry = list->NiNode_GetChildCount();
                         for (unsigned i = 0; i < entry; i++)
                         {
-                            found = list->FUN_0043b4a0(i);
+                            found = list->NiNode_GetAt(i);
                             root = found ? found->GetNode() : 0;
                             if (root)
                             {
-                                count = root->FUN_00a59d30(2);
+                                count = root->NiAVObject_GetProperty(2);
                                 key = NiObject_DynamicCast(&NiMaterialProperty_ms_RTTI, count);
                                 if (key && !strncmp_r006056f0(key->FUN_00413f40()->FUN_0043b1b0(), &DAT_0104a7bc, 4))
                                 {
@@ -516,11 +516,11 @@ void UpdateOwner::TESNPC_FixNPCNormals(UpdateObject* apRef)
                     entry = nested->NiNode_GetChildCount();
                     for (unsigned j = 0; j < entry; j++)
                     {
-                        found = nested->FUN_0043b4a0(j);
+                        found = nested->NiNode_GetAt(j);
                         root = found ? found->GetNode() : 0;
                         if (root)
                         {
-                            count = root->FUN_00a59d30(2);
+                            count = root->NiAVObject_GetProperty(2);
                             key = NiObject_DynamicCast(&NiMaterialProperty_ms_RTTI, count);
                             if (key && !strncmp_r006056f0(key->FUN_00413f40()->FUN_0043b1b0(), &DAT_0104a7bc, 4))
                             {
@@ -539,26 +539,26 @@ void UpdateOwner::TESNPC_FixNPCNormals(UpdateObject* apRef)
     if (references.FUN_00726070())
     {
         UpdatePacket packet;
-        packet.identity = FUN_00603b50();
+        packet.identity = TESNPC_GetHair();
         packet.weight = GetHairLength();
         packet.flags = FUN_00602150();
-        packet.sex = FUN_005f0cc0();
+        packet.sex = TESActorBase_GetSex();
         packet.region = TESDataHandler_GetRegionList();
-        FUN_00603ad0(packet);
+        TESNPC_GetFaceCoord(packet);
         if (!packet.flags && references.FUN_00726070()->GetBackTexture() &&
             !references.FUN_00726070()->GetBackTexture()->FUN_008256d0())
             packet.flags = *references.FUN_00726070()->GetBackTexture()->FUN_006815c0();
         for (unsigned k = 0; k < 8; k++)
         {
-            packet.primary.FUN_0096a610(references.FUN_00726070()->GetHeadPartModel_00613970(FUN_005f0cc0(), k));
-            packet.secondary.FUN_0096a610(references.FUN_00726070()->GetBodyPartTexture(FUN_005f0cc0(), k));
+            packet.primary.FUN_0096a610(references.FUN_00726070()->TESRace_GetHeadPartModel(TESActorBase_GetSex(), k));
+            packet.secondary.FUN_0096a610(references.FUN_00726070()->GetBodyPartTexture(TESActorBase_GetSex(), k));
             references.FUN_00726070();
             packet.names.FUN_0096a610((unsigned)TESRace_GetHeadPartNodeName(k));
             references.FUN_00726070();
             if (General_bFaceGenTexturing_Get())
             {
                 LocalNodePtr ptr(0);
-                CreatePartTexture(k, ptr);
+                TESNPC_GetHeadPartModTexture(k, ptr);
                 packet.nodes.NiTObjectArray_NiPointer_NiTexture_Add(ptr);
             }
         }

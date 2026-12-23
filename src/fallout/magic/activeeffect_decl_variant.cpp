@@ -83,7 +83,7 @@ ActiveEffect* ActiveEffect_LoadActiveEffect(BGSLoadFormBuffer* apActor)
     MagicItem* magicItem;
     if (g_TESSaveLoadGame->FUN_008df040() >= 42)
         g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&effectSize, 2);
-    g_TESSaveLoadGame->FUN_00857aa0(&magicItemID, 4);
+    g_TESSaveLoadGame->TESSaveLoadGame_LoadNumericID(&magicItemID, 4);
     g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&recordIndex, 1);
     magicItem = MagicItem::GetMagicItemByNumericID(magicItemID);
     if (magicItem)
@@ -98,7 +98,7 @@ ActiveEffect* ActiveEffect_LoadActiveEffect(BGSLoadFormBuffer* apActor)
             return active;
         }
     }
-    g_TESSaveLoadGame->FUN_00857bd0(effectSize);
+    g_TESSaveLoadGame->TESSaveLoadGame_AdvanceBuffer(effectSize);
     FNV_Warning(DAT_010793e0, magicItemID, recordIndex);
     return 0;
 }

@@ -53,10 +53,10 @@ extern char* EmptyFS;
 extern MemoryManager g_memoryManager;
 
 // @fnv 0x00a644a0
-// src: GUESS 0x00a644a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82f616c8 (confidence: medium)
 // pdb: NiFixedString::`vector deleting destructor' | NiD3DGPUProgramCache.obj | retail, call graph, low
 // pdb note: debug build links it to NiStream::RemoveObject
-void Object_ProcessEntries_00a644a0(char** p)
+void NiTNewInterface_Deallocate_2(char** p)
 {
     if (p)
     {
@@ -128,20 +128,20 @@ void Holder::ReleaseAll()
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct S00e8ea20
+struct NiGPUProgramCache_View2 // src: XBOX_RETAIL_PDB 0x82c286a0 (old: S00e8ea20)
 {
     char _pad[0x44];
     char* _s;
-    void FUN_00ee9a60();
+    void NiGPUProgramCache_Destructor();
     void* ReleaseAndDestroy(unsigned int);
 };
-// Decrements the refcount at _s-8 if _s is set, calls FUN_00ee9a60, and frees this with _delete when f has bit 0 set; returns this.
+// Decrements the refcount at _s-8 if _s is set, calls NiGPUProgramCache_Destructor, and frees this with _delete when f has bit 0 set; returns this.
 // @fnv 0x00e8ea20
-void* S00e8ea20::ReleaseAndDestroy(unsigned int auiFlags)
+void* NiGPUProgramCache_View2::ReleaseAndDestroy(unsigned int auiFlags)
 {
     if (_s != EmptyFS)
         InterlockedDecrement((volatile long*)(_s - 8));
-    FUN_00ee9a60();
+    NiGPUProgramCache_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x48);
     return this;
@@ -246,7 +246,7 @@ class E8DF70Shader
     virtual const char* GetCode();
 };
 
-class E8DF70Writer
+class NiGPUProgramCache_View // src: XBOX_RETAIL_PDB 0x82c27c20 (old: E8DF70Writer)
 {
   public:
     void WriteName(E8DF70BinaryStream& kStream, const char* pcName);
@@ -258,7 +258,7 @@ class E8DF70Writer
 // pdb: NiD3DGPUProgramCache::SaveGPUProgram | NiD3DGPUProgramCache.obj | retail, object-file run extension, low
 // pdb params: kStream, pkProgram
 // pdb locals: pbCode, pkShader, uiCodeSize, pkRTTI
-bool E8DF70Writer::WriteShader(E8DF70BinaryStream& kStream, E8DF70Shader* pkShader)
+bool NiGPUProgramCache_View::WriteShader(E8DF70BinaryStream& kStream, E8DF70Shader* pkShader)
 {
     if (!pkShader)
         return false;
@@ -296,7 +296,7 @@ struct S_00e8e1d0_Node
     unsigned key;
     S_00e8e1d0_Ptr val;
 };
-struct S_00e8e1d0_Map
+struct NiTFixedStringMapBase_View // src: XBOX_RETAIL_PDB 0x827c4c10 (old: S_00e8e1d0_Map)
 {
     virtual void vf0();
     virtual S_00e8e1d0_Node* Alloc() throw();
@@ -311,7 +311,7 @@ struct S_00e8e1d0_Map
 // pdb: NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString,NiPointer<NiGPUProgramCache::NiGPUProgramDesc> > >,NiPointer<NiGPUProgramCache::NiGPUProgramDesc> >::SetAt | NiD3DGPUProgramCache.obj | retail, call graph, high
 // pdb params: kKey, val
 // pdb locals: pkItem, uiIndex, uiDepth
-void S_00e8e1d0_Map::NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_SetAt(const unsigned* kKey, S_00e8e1d0_Ptr val)
+void NiTFixedStringMapBase_View::NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_SetAt(const unsigned* kKey, S_00e8e1d0_Ptr val)
 {
     unsigned i = *kKey % nBuckets;
     for (S_00e8e1d0_Node* n = buckets[i]; n; n = n->next)
@@ -331,11 +331,11 @@ void S_00e8e1d0_Map::NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPoin
     val.Release();
 }
 
-extern int DAT_0101dce4;
-extern long DAT_011f4400;
+extern int NiRefObject_vftable; // src: EXE 0x0101dce4 (old: DAT_0101dce4)
+extern long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
 
 void __cdecl ReleaseObjectArray(void* apData);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00e8eb10_cls
 {
@@ -362,16 +362,16 @@ FUN_00e8eb10_cls* FUN_00e8eb10_cls::Destroy(unsigned char acFlags)
             pRef->f1();
         }
     }
-    m_vptr = (int)&DAT_0101dce4;
-    InterlockedDecrement(&DAT_011f4400);
+    m_vptr = (int)&NiRefObject_vftable;
+    InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x18);
+        NiMemObject_OperatorDelete(this, 0x18);
     }
     return this;
 }
 
-__declspec(nothrow) int FUN_00aa1360(const char*, const char*);
+__declspec(nothrow) int NiStricmp_2(const char*, const char*);
 __declspec(dllimport) __declspec(nothrow) long __stdcall InterlockedDecrement(volatile long*);
 __declspec(dllimport) __declspec(nothrow) long __stdcall InterlockedIncrement(volatile long*);
 extern char* EmptyFS;
@@ -405,7 +405,7 @@ inline bool NiFixedString::operator==(const char* text) const
         return true;
     if (!text || !m_kHandle)
         return false;
-    return FUN_00aa1360(m_kHandle, text) == 0;
+    return NiStricmp_2(m_kHandle, text) == 0;
 }
 
 inline NiFixedString::operator const char*() const
@@ -438,21 +438,22 @@ struct W20Base
     __declspec(nothrow) void SetString(const NiFixedString&);
     __declspec(nothrow) void LoadCacheFile();
 };
-struct FUN_00e8e450 : W20Base
+struct NiD3DGPUProgramCache_View : W20Base // src: EXE 0x010f0094 (old: FUN_00e8e450)
 {
     int type;
     bool flag;
     NiFixedString suffix;
     virtual void foo();
-    __declspec(nothrow) FUN_00e8e450(int, const char*, int, const NiFixedString&, const char*, int, bool, int, bool);
+    __declspec(nothrow) NiD3DGPUProgramCache_View(int, const char*, int, const NiFixedString&, const char*, int, bool, int, bool);
 };
-__declspec(nothrow) void FUN_00a305b0(char*, unsigned int, const char*, ...);
+__declspec(nothrow) void NiSprintf_2(char*, unsigned int, const char*, ...);
 // Builds a shader cache filename from path, requested profile and "DX9", sets name/profile, fills the fallback profile list by kind, and loads if requested.
 // @fnv 0x00e8e450
+// src: XBOX_RETAIL_PDB 0x827c4ec8
 // pdb: NiD3DGPUProgramCache::NiD3DGPUProgramCache | NiD3DGPUProgramCache.obj | retail, unique string literal, high
 // pdb params: uiVersion, pcWorkingDir, eType, kShaderProfile, pcMaterialIdentifier, bAutoWriteCacheToDisk, bWriteDebugHLSLFile, bLocked, bLoad
 // pdb locals: acFilename, bSuccess
-__declspec(nothrow) FUN_00e8e450::FUN_00e8e450(int uiVersion, const char* pcWorkingDir, int eType, const NiFixedString& kShaderProfile,
+__declspec(nothrow) NiD3DGPUProgramCache_View::NiD3DGPUProgramCache_View(int uiVersion, const char* pcWorkingDir, int eType, const NiFixedString& kShaderProfile,
                                                const char* pcMaterialIdentifier, int bAutoWriteCacheToDisk, bool bWriteDebugHLSLFile, int bLocked, bool bLoad)
     : W20Base(uiVersion, bAutoWriteCacheToDisk, bLocked)
 {
@@ -460,7 +461,7 @@ __declspec(nothrow) FUN_00e8e450::FUN_00e8e450(int uiVersion, const char* pcWork
     type = eType;
     suffix = pcMaterialIdentifier;
     char filename[260];
-    FUN_00a305b0(filename, 260, "%s_%s_%s.cache", pcMaterialIdentifier, kShaderProfile.m_kHandle, "DX9");
+    NiSprintf_2(filename, 260, "%s_%s_%s.cache", pcMaterialIdentifier, kShaderProfile.m_kHandle, "DX9");
     name = (const char*)filename;
     SetString(pcWorkingDir);
     profile = kShaderProfile;
@@ -656,9 +657,9 @@ bool ShaderLoader8e::LoadShaderProgram(ShaderStream8e* pkStream, const NiFixedSt
     NiGPUProgramCache_LoadString(pkStream, acType, 0x100);
 
     bool bVertex;
-    if (FUN_00aa1360(acType, NiD3DHLSLVertexShader_ms_RTTI) == 0)
+    if (NiStricmp_2(acType, NiD3DHLSLVertexShader_ms_RTTI) == 0)
         bVertex = true;
-    else if (FUN_00aa1360(acType, NiD3DHLSLPixelShader_ms_RTTI) == 0)
+    else if (NiStricmp_2(acType, NiD3DHLSLPixelShader_ms_RTTI) == 0)
         bVertex = false;
     else
         return false;
@@ -736,11 +737,11 @@ bool __stdcall WriteTextToFile(const char* pcFileName, const char* pcText)
     return false;
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
-void __cdecl _NiFree_00aa10f0(void* p);
+void* __cdecl _NiMalloc_2(unsigned int size);
+void __cdecl _NiFree_2(void* p);
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-__declspec(nothrow) void FUN_00a305b0(char*, unsigned int, const char*, ...);
-char* __cdecl FUN_00a5b690(const char* name);
+__declspec(nothrow) void NiSprintf_2(char*, unsigned int, const char*, ...);
+char* __cdecl NiGlobalStringTable_AddString(const char* name);
 void* __cdecl NiD3DShaderProgramFactory_CreateVertexShaderFromBuffer(char* pvBuffer, unsigned int uiBufferSize, char* pcExt, char* pcShaderName, const char* pcEntryPoint, int pcShaderTarget, int hDecl,
                            int uiUsage, int bSoftwareVP, int bRecoverable);
 void* __cdecl NiD3DShaderProgramFactory_CreatePixelShaderFromBuffer(char* pvBuffer, unsigned int uiBufferSize, char* pcExt, char* pcShaderName, const char* pcEntryPoint, int pcShaderTarget, int bRecoverable);
@@ -824,7 +825,7 @@ struct ArrayHolder
     void ReleaseAll();
 };
 
-class S00e8eb80_Obj
+class NiD3DGPUProgramCache_View2 // src: XBOX_RETAIL_PDB 0x827c60f0 (old: S00e8eb80_Obj)
 {
   public:
     virtual void vfn00();
@@ -897,7 +898,7 @@ class S00e8eb80_Obj
 // pdb: NiD3DGPUProgramCache::GenerateProgram | NiD3DGPUProgramCache.obj | retail, upstream name already matches, high
 // pdb params: pcName, pcProgramText, kUniforms
 // pdb locals: stNewProgramLength, pcNewProgramText, stProgramLength, spProgram, acFilename, pkDesc, kName, ui
-RefCountedBase* S00e8eb80_Obj::NiD3DGPUProgramCache_GenerateProgram(const char* pcName, const char* pcProgramText, ArrayHolder* kUniforms)
+RefCountedBase* NiD3DGPUProgramCache_View2::NiD3DGPUProgramCache_GenerateProgram(const char* pcName, const char* pcProgramText, ArrayHolder* kUniforms)
 {
     if (!m_3a)
     {
@@ -906,14 +907,14 @@ RefCountedBase* S00e8eb80_Obj::NiD3DGPUProgramCache_GenerateProgram(const char* 
         pObj.m_p = 0;
 
         unsigned int srcLen = strlen(pcProgramText);
-        char* text = (char*)_NiMalloc_00aa1070(srcLen + 0x208);
+        char* text = (char*)_NiMalloc_2(srcLen + 0x208);
 
         if (m_3c == 0)
         {
             const char** stem = vfn58();
             const char* ext = vfn60();
-            FUN_00a305b0(path, 0x104, "%s\\%s\\%s-V.%s", *stem, m_44, pcName, ext);
-            FUN_00a305b0(text, srcLen + 0x208, "#line 2 \"%s\"\n%s", path, pcProgramText);
+            NiSprintf_2(path, 0x104, "%s\\%s\\%s-V.%s", *stem, m_44, pcName, ext);
+            NiSprintf_2(text, srcLen + 0x208, "#line 2 \"%s\"\n%s", path, pcProgramText);
             unsigned int len = strlen(text);
             int tgt = m_24;
             RefCountedBase* r = (RefCountedBase*)NiD3DShaderProgramFactory_CreateVertexShaderFromBuffer(text, len, path, path, "Main", tgt, 0, 0, 0, 1);
@@ -923,8 +924,8 @@ RefCountedBase* S00e8eb80_Obj::NiD3DGPUProgramCache_GenerateProgram(const char* 
         {
             const char** stem = vfn58();
             const char* ext = vfn60();
-            FUN_00a305b0(path, 0x104, "%s\\%s\\%s-P.%s", *stem, m_44, pcName, ext);
-            FUN_00a305b0(text, srcLen + 0x208, "#line 2 \"%s\"\n%s", path, pcProgramText);
+            NiSprintf_2(path, 0x104, "%s\\%s\\%s-P.%s", *stem, m_44, pcName, ext);
+            NiSprintf_2(text, srcLen + 0x208, "#line 2 \"%s\"\n%s", path, pcProgramText);
             unsigned int len = strlen(text);
             int tgt = m_24;
             RefCountedBase* r = (RefCountedBase*)NiD3DShaderProgramFactory_CreatePixelShaderFromBuffer(text, len, path, path, "Main", tgt, 1);
@@ -948,7 +949,7 @@ RefCountedBase* S00e8eb80_Obj::NiD3DGPUProgramCache_GenerateProgram(const char* 
             }
 
             node->m_08 = pObj.m_p;
-            char* value = !pcName ? EmptyFS : FUN_00a5b690(pcName);
+            char* value = !pcName ? EmptyFS : NiGlobalStringTable_AddString(pcName);
 
             if (m_38 != 0)
             {
@@ -963,7 +964,7 @@ RefCountedBase* S00e8eb80_Obj::NiD3DGPUProgramCache_GenerateProgram(const char* 
             obj = pObj.m_p;
         }
 
-        _NiFree_00aa10f0(text);
+        _NiFree_2(text);
 
         if (obj != 0)
         {

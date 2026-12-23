@@ -78,8 +78,8 @@ void __stdcall hkpPrismaticConstraintData_getRuntimeInfo(int aiUnused, hkpPrisma
     *(int*)((char*)apConstraintData + 0) = 0x48;
 }
 
-extern int DAT_010d0b3c;
-extern int DAT_0102e388;
+extern int hkpPrismaticConstraintData_vftable; // src: EXE 0x010d0b3c (old: DAT_010d0b3c)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 inline hkpConstraintData::~hkpConstraintData() throw() {}
 
 // Releases the motor stored at +0xAC before destroying the constraint base.
@@ -88,10 +88,10 @@ inline hkpConstraintData::~hkpConstraintData() throw() {}
 hkpPrismaticConstraintData::~hkpPrismaticConstraintData() throw()
 {
     hkReferencedObject* motor = *reinterpret_cast<hkReferencedObject**>(m_atoms + 0x9C);
-    *reinterpret_cast<int**>(this) = &DAT_010d0b3c;
+    *reinterpret_cast<int**>(this) = &hkpPrismaticConstraintData_vftable;
     if (motor)
         motor->removeReference();
-    *reinterpret_cast<int**>(this) = &DAT_0102e388;
+    *reinterpret_cast<int**>(this) = &hkBaseObject_vftable;
 }
 
 // FUN_00d4f8c0: cdecl constant-return leaf (mov eax,6; ret)
@@ -133,7 +133,7 @@ hkpPrismaticConstraintData* hkpPrismaticConstraintData::DestroyObject(unsigned i
     return this;
 }
 
-extern int DAT_010d0b9c;
+extern int hkpGenericConstraintData_vftable; // src: EXE 0x010d0b9c (old: DAT_010d0b9c)
 
 struct Embedded
 {
@@ -153,7 +153,7 @@ struct Embedded
     void hkpGenericConstraintDataScheme_dtor();
 };
 
-struct FUN_00d50c50
+struct hkpGenericConstraintData_View9 // src: XBOX_RETAIL_PDB 0x82a3ca18 (old: FUN_00d50c50)
 {
     int* vtbl;
     int unk04;
@@ -164,20 +164,21 @@ struct FUN_00d50c50
     Embedded mSub;
     hkReferencedObject** mArr;
     int mCount;
-    ~FUN_00d50c50();
+    ~hkpGenericConstraintData_View9();
 };
 
 // @fnv 0x00d50c50
+// src: XBOX_RETAIL_PDB 0x82a3ca18
 // pdb: hkpGenericConstraintData::~hkpGenericConstraintData | hkpGenericConstraintData.obj | debug, object-file gap fill, medium
-FUN_00d50c50::~FUN_00d50c50()
+hkpGenericConstraintData_View9::~hkpGenericConstraintData_View9()
 {
-    vtbl = &DAT_010d0b9c;
+    vtbl = &hkpGenericConstraintData_vftable;
     for (int i = 0; i < mCount; ++i)
     {
         mArr[i]->removeReference();
     }
     mSub.hkpGenericConstraintDataScheme_dtor();
-    vtbl = &DAT_0102e388;
+    vtbl = &hkBaseObject_vftable;
 }
 
 // Raw SIMD arithmetic temporaries: these expose no game-class methods or ABI.

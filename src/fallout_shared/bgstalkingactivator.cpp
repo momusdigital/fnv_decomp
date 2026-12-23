@@ -398,27 +398,28 @@ void BGSTalkingActivator_ClearRadioStationList()
 }
 
 void _Deallocate(void*);
-struct FUN_004fe6e0_Class
+struct BGSTalkingActivator_View // src: XBOX_RETAIL_PDB 0x82328e40 (old: FUN_004fe6e0_Class)
 {
-    void __thiscall FUN_004fe710();
-    void* __thiscall FUN_004fe6e0(unsigned int);
+    void __thiscall BGSTalkingActivator_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_004fe710, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls BGSTalkingActivator_Destructor, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x004fe6e0
+// src: XBOX_RETAIL_PDB 0x82328e40
 // pdb: BGSTalkingActivator::`scalar deleting destructor' | BGSTalkingActivator.obj | retail, vtable slot, high
-void* __thiscall FUN_004fe6e0_Class::FUN_004fe6e0(unsigned int flags)
+void* __thiscall BGSTalkingActivator_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004fe710();
+    BGSTalkingActivator_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct Proxy00511120
+struct TESObjectACTI_View10 // src: XBOX_RETAIL_PDB 0x82338538 (old: Proxy00511120)
 {
     void TESObjectACTI_Copy(TESForm*);
 };
-struct FUN_004fecf0_ : BGSTalkingActivator
+struct BGSTalkingActivator_View5 : BGSTalkingActivator // src: XBOX_RETAIL_PDB 0x82328780 (old: FUN_004fecf0_)
 {
     void CopyVoiceTypeFromActivator(TESForm*);
 };
@@ -426,12 +427,12 @@ struct FUN_004fecf0_ : BGSTalkingActivator
 // pdb: BGSTalkingActivator::Copy | BGSTalkingActivator.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: acti
-void FUN_004fecf0_::CopyVoiceTypeFromActivator(TESForm* apCopy)
+void BGSTalkingActivator_View5::CopyVoiceTypeFromActivator(TESForm* apCopy)
 {
     BGSTalkingActivator* acti = dynamic_cast<BGSTalkingActivator*>(apCopy);
     if (!acti)
         return;
-    ((Proxy00511120*)this)->TESObjectACTI_Copy(apCopy);
+    ((TESObjectACTI_View10*)this)->TESObjectACTI_Copy(apCopy);
     SetVoiceType((BGSVoiceType*)((PlayerMover*)acti)->GetActorStateFlags());
 }
 
@@ -446,11 +447,11 @@ struct TalkingActivatorSaveBuffer : BGSSaveFormBuffer
 {
     TalkingActivatorChangeMask GetChangeFlags(int flags);
 };
-struct FUN_00511860_shell
+struct TESObjectACTI_View8 // src: XBOX_RETAIL_PDB 0x82337e28 (old: FUN_00511860_shell)
 {
     void TESObjectACTI_SaveGame(void*);
 };
-struct FUN_004ff800_shell : public FUN_00511860_shell
+struct BGSTalkingActivator_View9 : public TESObjectACTI_View8 // src: XBOX_RETAIL_PDB 0x82328c28 (old: FUN_004ff800_shell)
 {
     void BGSTalkingActivator_SaveGame(BGSSaveFormBuffer*);
 };
@@ -458,19 +459,19 @@ struct FUN_004ff800_shell : public FUN_00511860_shell
 // src: XBOX_PDB 0x004ff800
 // pdb: BGSTalkingActivator::SaveGame | BGSTalkingActivator.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
-void FUN_004ff800_shell::BGSTalkingActivator_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void BGSTalkingActivator_View9::BGSTalkingActivator_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    FUN_00511860_shell::TESObjectACTI_SaveGame(apSaveGameBuffer);
+    TESObjectACTI_View8::TESObjectACTI_SaveGame(apSaveGameBuffer);
     if (static_cast<TalkingActivatorSaveBuffer*>(apSaveGameBuffer)->GetChangeFlags(0x800000))
         apSaveGameBuffer->SerializeFormData(((void**)this)[36], 0);
 }
 
 namespace fnv_004ff850 {
-struct Base005118c0
+struct TESObjectACTI_View3 // src: XBOX_RETAIL_PDB 0x82337e90 (old: Base005118c0)
 {
     void TESObjectACTI_LoadGame(BGSLoadFormBuffer*);
 };
-struct FUN_004ff850_shell
+struct BGSTalkingActivator_View10 // src: XBOX_RETAIL_PDB 0x82328c80 (old: FUN_004ff850_shell)
 {
     char _pad[0x90];
     int _90;
@@ -479,9 +480,9 @@ struct FUN_004ff850_shell
 // @fnv 0x004ff850
 // pdb: BGSTalkingActivator::LoadGame | BGSTalkingActivator.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void FUN_004ff850_shell::LoadForm(BGSLoadFormBuffer* apLoadGameBuffer)
+void BGSTalkingActivator_View10::LoadForm(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    ((Base005118c0*)this)->TESObjectACTI_LoadGame(apLoadGameBuffer);
+    ((TESObjectACTI_View3*)this)->TESObjectACTI_LoadGame(apLoadGameBuffer);
     if (apLoadGameBuffer->GetChangeFlags(0x800000).operator bool())
     {
         apLoadGameBuffer->ReadFormIdentifier(&_90);
@@ -490,14 +491,14 @@ void FUN_004ff850_shell::LoadForm(BGSLoadFormBuffer* apLoadGameBuffer)
 }  // namespace fnv_004ff850
 
 namespace fnv_004ff930 {
-struct FUN_004ff930_shell : TESForm
+struct BGSTalkingActivator_View12 : TESForm // src: XBOX_RETAIL_PDB 0x82328d58 (old: FUN_004ff930_shell)
 {
     void RevertAndClearField(BGSLoadFormBuffer*);
 };
 // @fnv 0x004ff930
 // pdb: BGSTalkingActivator::Revert | BGSTalkingActivator.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void FUN_004ff930_shell::RevertAndClearField(BGSLoadFormBuffer* apLoadGameBuffer)
+void BGSTalkingActivator_View12::RevertAndClearField(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::Revert((unsigned int)apLoadGameBuffer);
     if (apLoadGameBuffer->GetOldChangeFlags(0x800000).operator bool())
@@ -505,32 +506,32 @@ void FUN_004ff930_shell::RevertAndClearField(BGSLoadFormBuffer* apLoadGameBuffer
 }
 }  // namespace fnv_004ff930
 
-struct S_00477f20
+struct BGSDestructibleObjectForm_View10 // src: XBOX_RETAIL_PDB 0x822bebf8 (old: S_00477f20)
 {
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
-struct FUN_004855a0
-{
-    void M();
-};
-struct FUN_00485680
+struct TESForm_View70 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0)
 {
     void M();
 };
-struct S_00487010
+struct TESForm_View71 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680)
 {
-    void Save_00487010();
+    void M();
 };
-struct S_0048a520
+struct TESFullName_View8 // src: XBOX_RETAIL_PDB 0x822ce0f0 (old: S_00487010)
+{
+    void TESFullName_Save();
+};
+struct TESModelTextureSwap_View7 // src: XBOX_RETAIL_PDB 0x822d1968 (old: S_0048a520)
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct S_0048cca0
+struct TESScriptableForm_View3 // src: XBOX_RETAIL_PDB 0x822d39c0 (old: S_0048cca0)
 {
-    void Save_0048cca0();
+    void TESScriptableForm_Save();
 };
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
-struct FUN_004fec10_shell
+void TESForm_AddChunk_4(unsigned int, unsigned int);
+struct BGSTalkingActivator_View4 // src: XBOX_RETAIL_PDB 0x823286c0 (old: FUN_004fec10_shell)
 {
     void BGSTalkingActivator_Save();
 };
@@ -538,49 +539,50 @@ struct FUN_004fec10_shell
 // src: XBOX_PDB 0x004fec10
 // pdb: BGSTalkingActivator::Save | BGSTalkingActivator.obj | retail, upstream name already matches, high
 // pdb locals: itempint
-void FUN_004fec10_shell::BGSTalkingActivator_Save()
+void BGSTalkingActivator_View4::BGSTalkingActivator_Save()
 {
-    reinterpret_cast<FUN_004855a0*>(this)->M();
-    reinterpret_cast<S_00487010*>(reinterpret_cast<char*>(this) + 0x30)->Save_00487010();
-    reinterpret_cast<S_0048a520*>(reinterpret_cast<char*>(this) + 0x3c)
+    reinterpret_cast<TESForm_View70*>(this)->M();
+    reinterpret_cast<TESFullName_View8*>(reinterpret_cast<char*>(this) + 0x30)->TESFullName_Save();
+    reinterpret_cast<TESModelTextureSwap_View7*>(reinterpret_cast<char*>(this) + 0x3c)
         ->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    reinterpret_cast<S_0048cca0*>(reinterpret_cast<char*>(this) + 0x5c)->Save_0048cca0();
-    reinterpret_cast<S_00477f20*>(reinterpret_cast<char*>(this) + 0x68)->FUN_00477f20();
+    reinterpret_cast<TESScriptableForm_View3*>(reinterpret_cast<char*>(this) + 0x5c)->TESScriptableForm_Save();
+    reinterpret_cast<BGSDestructibleObjectForm_View10*>(reinterpret_cast<char*>(this) + 0x68)->BGSDestructibleObjectForm_Save();
     if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x74))
     {
         unsigned int id =
             reinterpret_cast<TESForm*>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x74))
                 ->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e53, id);
+        TESForm_AddChunk_4(0x4d414e53, id);
     }
     if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x94))
     {
         unsigned int id =
             reinterpret_cast<TESForm*>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x94))
                 ->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e56, id);
+        TESForm_AddChunk_4(0x4d414e56, id);
     }
     if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x7c))
     {
         unsigned int id =
             reinterpret_cast<TESForm*>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x7c))
                 ->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e49, id);
+        TESForm_AddChunk_4(0x4d414e49, id);
     }
-    reinterpret_cast<FUN_00485680*>(this)->M();
+    reinterpret_cast<TESForm_View71*>(this)->M();
 }
 
-extern void* DAT_01025520;
+extern void* BGSTalkingActivator_vftable_70; // src: EXE 0x01025520 (old: DAT_01025520)
 
-struct FUN_004fe640 : public TESObjectACTI
+struct BGSTalkingActivator_View2 : public TESObjectACTI // src: XBOX_RETAIL_PDB 0x82328db0 (old: FUN_004fe640)
 {
-    FUN_004fe640();
-    virtual ~FUN_004fe640();
+    BGSTalkingActivator_View2();
+    virtual ~BGSTalkingActivator_View2();
 };
 
 // @fnv 0x004fe640
+// src: XBOX_RETAIL_PDB 0x82328db0
 // pdb: BGSTalkingActivator::BGSTalkingActivator | BGSTalkingActivator.obj | retail, call graph, high
-FUN_004fe640::FUN_004fe640()
+BGSTalkingActivator_View2::BGSTalkingActivator_View2()
 {
     SetFormType((ENUM_FORM_ID)0x16);
     reinterpret_cast<BGSTalkingActivator*>(this)->BGSTalkingActivator::ResetFormData();
@@ -658,18 +660,19 @@ class C4FE710Activator : public C4FE710BoundAnimObject,
     void ClearData();
 };
 
-class FUN_004fe710 : public C4FE710Activator
+class BGSTalkingActivator_View3 : public C4FE710Activator // src: XBOX_RETAIL_PDB 0x82328290 (old: FUN_004fe710)
 {
   public:
-    virtual ~FUN_004fe710();
+    virtual ~BGSTalkingActivator_View3();
 };
 
 // @fnv 0x004fe710
+// src: XBOX_RETAIL_PDB 0x82328290
 // pdb: BSSimpleList<float>::AddHead | BGSTalkingActivator.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSTalkingActivator::~BGSTalkingActivator
 // pdb params: item
 // pdb locals: pkTmp
-FUN_004fe710::~FUN_004fe710()
+BGSTalkingActivator_View3::~BGSTalkingActivator_View3()
 {
     ClearData();
 }
@@ -679,7 +682,7 @@ struct FUN_004534f0_shell
     void FUN_004534f0(void* a);
 };
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int a);
-struct FUN_004ff8a0_shell : public BGSTalkingActivator
+struct BGSTalkingActivator_View11 : public BGSTalkingActivator // src: XBOX_RETAIL_PDB 0x82328cd8 (old: FUN_004ff8a0_shell)
 {
     void BGSTalkingActivator_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
@@ -688,7 +691,7 @@ struct FUN_004ff8a0_shell : public BGSTalkingActivator
 // src: COMMUNITY 0x004ff8a0
 // pdb: BGSTalkingActivator::InitLoadGame | BGSTalkingActivator.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
-void FUN_004ff8a0_shell::BGSTalkingActivator_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void BGSTalkingActivator_View11::BGSTalkingActivator_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ((FUN_004534f0_shell*)this)->FUN_004534f0(apLoadGameBuffer);
     if (apLoadGameBuffer->GetChangeFlags(0x800000).operator bool())
@@ -705,16 +708,16 @@ struct ActivatorComparison
 
 struct TalkingActivatorComparison : BGSTalkingActivator
 {
-    BGSVoiceType* __thiscall FUN_009185e0();
+    BGSVoiceType* __thiscall TrespassPackage_GetWarningMaxLevel();
     bool __thiscall BGSTalkingActivator_Compare(TESForm* apCompare);
 };
 
-BGSVoiceType* __thiscall TalkingActivatorComparison::FUN_009185e0()
+BGSVoiceType* __thiscall TalkingActivatorComparison::TrespassPackage_GetWarningMaxLevel()
 {
     return pVoiceType;
 }
 
-// Returns true if form is not a BGSTalkingActivator, FUN_005111e0 returns true, or the two FUN_009185e0 results differ.
+// Returns true if form is not a BGSTalkingActivator, FUN_005111e0 returns true, or the two TrespassPackage_GetWarningMaxLevel results differ.
 // @fnv 0x004fed50
 // src: XBOX_PDB 0x004fed50
 // pdb: BGSTalkingActivator::Compare | BGSTalkingActivator.obj | retail, upstream name already matches, high
@@ -727,7 +730,7 @@ bool __thiscall TalkingActivatorComparison::BGSTalkingActivator_Compare(TESForm*
         return true;
     if (reinterpret_cast<ActivatorComparison*>(this)->TESObjectACTI_Compare(apCompare))
         return true;
-    if (FUN_009185e0() != static_cast<TalkingActivatorComparison*>(activator)->FUN_009185e0())
+    if (TrespassPackage_GetWarningMaxLevel() != static_cast<TalkingActivatorComparison*>(activator)->TrespassPackage_GetWarningMaxLevel())
         return true;
     return false;
 }

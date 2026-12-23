@@ -51,7 +51,7 @@ void BGSCellNumericIDArrayMap::Clear()
 // pdb: BGSSaveLoadReferencesMap::LoadReferencesForCell | BGSSaveLoadReferencesMap.obj | debug, object-file gap fill, medium
 // pdb params: apCell, apReconstructForms
 // pdb locals: pcellNumericIDArrayMap, tempAutoEvent, icellID, pnumericIDArray, i
-void BGSSaveLoadReferencesMap::LoadCellReferences(TESObjectCELL* cell, BGSReconstructFormsInAllFilesMap* forms)
+void BGSSaveLoadReferencesMap::LoadReferencesForCell(TESObjectCELL* cell, BGSReconstructFormsInAllFilesMap* forms)
 {
     struct CellReferences
     {
@@ -95,17 +95,18 @@ struct OL4C
     ~OL4C();
     int d[4];
 };
-struct FUN_00852a70
+struct BGSSaveLoadReferencesMap_View3 // src: XBOX_RETAIL_PDB 0x82600cd0 (old: FUN_00852a70)
 {
     OL4A a;
     BGSCellNumericIDArrayMap b;
     OL4C c;
-    FUN_00852a70();
+    BGSSaveLoadReferencesMap_View3();
 };
 // Initializes members a and c with 0x25 and default-constructs b.
 // @fnv 0x00852a70
+// src: XBOX_RETAIL_PDB 0x82600cd0
 // pdb: BGSSaveLoadReferencesMap::BGSSaveLoadReferencesMap | BGSSaveLoadReferencesMap.obj | retail, call graph, high
-FUN_00852a70::FUN_00852a70() : a(0x25), c(0x25)
+BGSSaveLoadReferencesMap_View3::BGSSaveLoadReferencesMap_View3() : a(0x25), c(0x25)
 {}
 
 extern "C" bool __cdecl Actor_AreReferencedValuesEqual(const unsigned int&, const unsigned int&);
@@ -153,7 +154,7 @@ void FUN_00852cd0_shell::RemoveReferenceFromCell(unsigned int aiCellID, unsigned
     }
 }
 
-struct FUN_00852c00_shell
+struct BGSSaveLoadReferencesMap_View4 // src: XBOX_RETAIL_PDB 0x82600e30 (old: FUN_00852c00_shell)
 {
     void BGSSaveLoadReferencesMap_AddReference(unsigned int aiWorldSpaceID, unsigned int aiReferenceID, NiPoint3 const& arReferenceLocation);
 };
@@ -163,7 +164,7 @@ struct FUN_00852c00_shell
 // pdb: BGSSaveLoadReferencesMap::AddReference | BGSSaveLoadReferencesMap.obj | retail, call graph (shared callers), high
 // pdb params: aiWorldSpaceID, aiReferenceID, arReferenceLocation
 // pdb locals: pcellNumericIDArrayMap, icellKey
-void FUN_00852c00_shell::BGSSaveLoadReferencesMap_AddReference(unsigned int aiWorldSpaceID, unsigned int aiReferenceID, NiPoint3 const& arReferenceLocation)
+void BGSSaveLoadReferencesMap_View4::BGSSaveLoadReferencesMap_AddReference(unsigned int aiWorldSpaceID, unsigned int aiReferenceID, NiPoint3 const& arReferenceLocation)
 {
     BGSCellNumericIDArrayMap* pNumericIDArray = 0;
     if (!((DummyPointerMap*)((char*)this + 0x20))->GetAt(aiWorldSpaceID, (unsigned int&)pNumericIDArray))
@@ -191,43 +192,44 @@ unsigned int BGSCellNumericIDArrayMap::GetOrCreateEntryAdd(unsigned int aiKey, v
     return pEntry->Add(reinterpret_cast<unsigned int&>(apValue));
 }
 
-struct B852AE0MapB
+struct NiTPointerMap_View40 // src: XBOX_DEBUG_PDB 0x82b8bba0 (old: B852AE0MapB)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    ~B852AE0MapB();
+    ~NiTPointerMap_View40();
 };
 
-struct B852AE0Base
+struct NiTPointerMap_View39 // src: XBOX_DEBUG_PDB 0x82b8b3f8 (old: B852AE0Base)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    ~B852AE0Base();
+    ~NiTPointerMap_View39();
 };
 
 // BGSSaveLoadReferencesMap destructor
-class FUN_00852ae0 : public B852AE0Base
+class BGSSaveLoadReferencesMap_View : public NiTPointerMap_View39 // src: XBOX_RETAIL_PDB 0x826007e8 (old: FUN_00852ae0)
 {
   public:
     BGSCellNumericIDArrayMap m_kMapA;
-    B852AE0MapB m_kMapB;
+    NiTPointerMap_View40 m_kMapB;
 
     void Clear();
-    ~FUN_00852ae0();
+    ~BGSSaveLoadReferencesMap_View();
 };
 
 // @fnv 0x00852ae0
+// src: XBOX_RETAIL_PDB 0x826007e8
 // pdb: BGSCellNumericIDArrayMap::AddReference | BGSSaveLoadReferencesMap.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSSaveLoadReferencesMap::~BGSSaveLoadReferencesMap
 // pdb params: aiCellID, aiReferenceID
 // pdb locals: pnumericIDArray
-FUN_00852ae0::~FUN_00852ae0()
+BGSSaveLoadReferencesMap_View::~BGSSaveLoadReferencesMap_View()
 {
     Clear();
 }
@@ -251,7 +253,7 @@ struct Host2e40
     Changes2e40* Modelloader_GetReferencedThis();
     void ApplyUnloadedChanges(TESObjectCELL*);
 };
-extern Host2e40* DAT_011ddf38;
+extern Host2e40* pSaveLoadGame; // src: XBOX_RETAIL_PDB 0x83077260 (old: DAT_011ddf38)
 int __cdecl BGSSaveLoadInitialData_GetInitialDataType(unsigned int, int, int);
 void __cdecl SaveGameWarning(const char*, ...);
 struct Info2e40
@@ -265,7 +267,7 @@ TESObjectCELL* __cdecl BGSSaveLoadInitialData_CreateReference(unsigned int, Info
 struct Forms2e40
 {
     void BGSReconstructFormsInAllFilesMap_AddReference(TESObjectCELL*, unsigned int, bool);
-    void BGSReconstructFormsInAllFilesMap_AddReference_008438b0(TESWorldSpace*, int, int, unsigned int, bool);
+    void BGSReconstructFormsInAllFilesMap_AddReference_2(TESWorldSpace*, int, int, unsigned int, bool);
 };
 struct Target2e40
 {
@@ -278,7 +280,7 @@ struct Target2e40
 // pdb locals: pchanges, refData, einitialDataType, pform, pcell, pworld
 void Target2e40::BGSSaveLoadReferencesMap_LoadChangedReference(unsigned int aiRefID, Forms2e40* apReconstructForms)
 {
-    Change2e40* change = DAT_011ddf38->Modelloader_GetReferencedThis()->FUN_009a4250(aiRefID);
+    Change2e40* change = pSaveLoadGame->Modelloader_GetReferencedThis()->FUN_009a4250(aiRefID);
     if (change)
     {
         int iChangeType = BGSSaveLoadInitialData_GetInitialDataType(aiRefID, 0x3a, change->key);
@@ -302,7 +304,7 @@ void Target2e40::BGSSaveLoadReferencesMap_LoadChangedReference(unsigned int aiRe
         {
             TESObjectCELL* cell = BGSSaveLoadInitialData_CreateReference(aiRefID, &changeInfo, false);
             if (cell)
-                DAT_011ddf38->ApplyUnloadedChanges(cell);
+                pSaveLoadGame->ApplyUnloadedChanges(cell);
         }
         else
         {
@@ -313,7 +315,7 @@ void Target2e40::BGSSaveLoadReferencesMap_LoadChangedReference(unsigned int aiRe
                 if (interior)
                     apReconstructForms->BGSReconstructFormsInAllFilesMap_AddReference(interior, aiRefID, false);
                 else
-                    apReconstructForms->BGSReconstructFormsInAllFilesMap_AddReference_008438b0(world, changeInfo.x, changeInfo.y, aiRefID, false);
+                    apReconstructForms->BGSReconstructFormsInAllFilesMap_AddReference_2(world, changeInfo.x, changeInfo.y, aiRefID, false);
             }
             else
             {

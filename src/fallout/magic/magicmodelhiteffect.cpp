@@ -61,7 +61,7 @@ bool MagicModelHitEffect::Init()
                     if (model)
                     {
                         NiControllerManager* manager = reinterpret_cast<NiControllerManager*>(NiObject_DynamicCast(
-                            &DAT_011f36ac,
+                            &NiControllerManager_ms_RTTI,
                             reinterpret_cast<NiProperty*>(reinterpret_cast<NiObjectNET*>(model)->GetControllers())));
                         if (manager)
                         {
@@ -72,7 +72,7 @@ bool MagicModelHitEffect::Init()
                         }
                     }
 
-                    this->spObject = LoadAndCloneModel(this->pFilename);
+                    this->spObject = MagicProjectile_Clone3D_2(this->pFilename);
                     g_modelLoader->QueueModelLoad(this->pFilename, false, 1);
                     if (reinterpret_cast<NiPointer<NiNode>*>(&this->spObject)->operator->())
                     {
@@ -92,7 +92,7 @@ bool MagicModelHitEffect::Init()
                             }
 
                             NiControllerManager* targetManager = reinterpret_cast<NiControllerManager*>(NiObject_DynamicCast(
-                                &DAT_011f36ac,
+                                &NiControllerManager_ms_RTTI,
                                 reinterpret_cast<NiProperty*>(
                                     reinterpret_cast<NiObjectNET*>(
                                         reinterpret_cast<NiPointer<NiNode>*>(&this->spObject)->operator->())
@@ -106,7 +106,7 @@ bool MagicModelHitEffect::Init()
                                 {
                                     targetManager->DeactivateAllSequences(0.0f);
                                     targetManager->ActivateControllerSequence(targetSequence, 0, false, 1.0f, 0.0f, (NiControllerSequence*)0);
-                                    targetManager->FUN_0047aa40(true);
+                                    targetManager->NiTimeController_SetActive(true);
                                     if (this->m_fFirstFloatValue > 0.0f)
                                         targetSequence->SetSequenceTime(this->m_fFirstFloatValue, false);
                                     return true;
@@ -121,7 +121,7 @@ bool MagicModelHitEffect::Init()
     return false;
 }
 
-struct MI_0081c630
+struct MagicItem_View5 // src: XBOX_RETAIL_PDB 0x8226a5e8 (old: MI_0081c630)
 {
     EffectSetting* GetEffectSettingForRange(int);
 };
@@ -135,7 +135,7 @@ MagicModelHitEffect::MagicModelHitEffect(TESObjectREFR* ref, ActiveEffect* ae) :
     spTarget = static_cast<NiAVObject*>(0);
     b3rdPerson = false;
     pFilename = 0;
-    pFilename = reinterpret_cast<TESModel*>(reinterpret_cast<char*>(((MI_0081c630*)ae->FUN_0044ddc0())->GetEffectSettingForRange(0)) + sizeof(TESForm))->GetModelFilePath();
+    pFilename = reinterpret_cast<TESModel*>(reinterpret_cast<char*>(((MagicItem_View5*)ae->FUN_0044ddc0())->GetEffectSettingForRange(0)) + sizeof(TESForm))->GetModelFilePath();
     bOwnPath = false;
 }
 
@@ -146,12 +146,12 @@ struct ModelEffectLoadFormBuffer : BGSLoadGameBuffer
 {
 };
 
-extern const NiRTTI g_011dc724;
+extern const NiRTTI MagicModelHitEffect_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8307582c (old: g_011dc724)
 
 // @fnv 0x0081c5f0
 const NiRTTI* MagicModelHitEffect::GetRTTI() const
 {
-    return &g_011dc724;
+    return &MagicModelHitEffect_ms_RTTI;
 }
 
 extern double _gModifierZero;
@@ -194,7 +194,7 @@ unsigned short MagicModelHitEffect::GetSaveSize(ActiveEffect* apEffect, TESObjec
     if (*reinterpret_cast<Flt*>(&spObject))
     {
         NiControllerManager* pmanager = (NiControllerManager*)NiObject_DynamicCast(
-            &DAT_011f36ac, (NiProperty*)((NiObjectNET*)(unsigned int)*reinterpret_cast<Flt*>(&spObject))->GetControllers());
+            &NiControllerManager_ms_RTTI, (NiProperty*)((NiObjectNET*)(unsigned int)*reinterpret_cast<Flt*>(&spObject))->GetControllers());
         if (pmanager)
         {
             isize += TESObjectREFR_GetControllerManagerSaveSize(pmanager);
@@ -344,7 +344,7 @@ void MagicModelHitEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     pmanager = 0;
     if (*reinterpret_cast<fnv_0081d800::Flt*>(&spObject))
         pmanager = (NiControllerManager*)NiObject_DynamicCast(
-            &DAT_011f36ac, (NiProperty*)((NiObjectNET*)(unsigned int)*reinterpret_cast<fnv_0081d800::Flt*>(&spObject))->GetControllers());
+            &NiControllerManager_ms_RTTI, (NiProperty*)((NiObjectNET*)(unsigned int)*reinterpret_cast<fnv_0081d800::Flt*>(&spObject))->GetControllers());
     {
         unsigned int uiStartPosition = ((BGSSaveFormBuffer*)apSaveGameBuffer)->StartVariableSizedValue();
         unsigned int uiFormIdBefore = ((TESForm*)apSaveGameBuffer)->GetFormID();
@@ -356,7 +356,7 @@ void MagicModelHitEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
             fnv_0081d800::TESObjectREFR_SaveControllerManagerBGS(pmanager, apSaveGameBuffer, -1.0f);
         }
         unsigned int uiFormIdAfter = ((TESForm*)apSaveGameBuffer)->GetFormID();
-        ((BGSSaveFormBuffer*)apSaveGameBuffer)->SaveVariableSizedValue_00865ff0(uiFormIdAfter - uiFormIdBefore, uiStartPosition);
+        ((BGSSaveFormBuffer*)apSaveGameBuffer)->BGSSaveGameBuffer_SaveVariableSizedValue(uiFormIdAfter - uiFormIdBefore, uiStartPosition);
     }
 }
 
@@ -377,19 +377,19 @@ unsigned short MagicModelHitEffect::GetSaveSize()
     return usSize;
 }
 
-struct FUN_0081d640_target
+struct TESForm_View87 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: FUN_0081d640_target)
 {
     unsigned int GetKey();
 };
 
-struct FUN_0081d640_mgr
+struct TESSaveLoadGame_View10 // src: XBOX_RETAIL_PDB 0x82605c50 (old: FUN_0081d640_mgr)
 {
     void Add(void* apFormID, unsigned int aiSize);
     void Set(void* apData, unsigned int aiSize);
 };
 
-extern FUN_0081d640_mgr* g_mgr;
-unsigned char __cdecl Query_0044a670(unsigned int v);
+extern TESSaveLoadGame_View10* g_mgr;
+unsigned char __cdecl BSstrlen_2(unsigned int v);
 
 // Reads the key of the object at m_1c, adds it to g_mgr, queries m_2c for a flag, sets it, and calls SaveGame(0, pTarget).
 // @fnv 0x0081d640
@@ -397,9 +397,9 @@ unsigned char __cdecl Query_0044a670(unsigned int v);
 // pdb locals: clength, itargetID
 void MagicModelHitEffect::SaveGame()
 {
-    unsigned int uiKey = ((FUN_0081d640_target*)pTarget)->GetKey();
+    unsigned int uiKey = ((TESForm_View87*)pTarget)->GetKey();
     g_mgr->Add(&uiKey, 4);
-    unsigned char flag = Query_0044a670((unsigned int)pFilename);
+    unsigned char flag = BSstrlen_2((unsigned int)pFilename);
     g_mgr->Set(&flag, 1);
     g_mgr->Set((void*)pFilename, flag);
     SaveGame(0, pTarget);
@@ -446,19 +446,19 @@ class B81D920Handle
     B81D920Object* GetObject();
 };
 
-class B81D920Ref
+class TESForm_View25 // src: XBOX_DEBUG_PDB 0x824a09f0 (old: B81D920Ref)
 {
   public:
     B81D920Handle* GetHandle();
 };
 
-class B81D920ModelLoader
+class ModelLoader_View13 // src: XBOX_RETAIL_PDB 0x8229aed0 (old: B81D920ModelLoader)
 {
   public:
     void ProcessModelRequest(void* apModelFileName, int aePriority, bool apParent, bool bB, int iC, int iD, int iE);
 };
 
-extern B81D920ModelLoader* g_pkB81D920ModelLoader;
+extern ModelLoader_View13* g_pkB81D920ModelLoader;
 
 class B81D920Base
 {
@@ -475,8 +475,8 @@ void MagicModelHitEffect::LoadGame(BGSLoadGameBuffer* pkBuffer)
     pFilename = pkBuffer->LoadString(0);
     bOwnPath = true;
     LoadedDataSubBuffer.LoadGame(pkBuffer);
-    if (reinterpret_cast<B81D920Ref*>(pEffect) && reinterpret_cast<B81D920Ref*>(pEffect)->GetHandle()->GetObject()->m_kLoadable.GetModelFilePath())
-        g_pkB81D920ModelLoader->ProcessModelRequest(reinterpret_cast<B81D920Ref*>(pEffect)->GetHandle()->GetObject()->m_kLoadable.GetModelFilePath(),
+    if (reinterpret_cast<TESForm_View25*>(pEffect) && reinterpret_cast<TESForm_View25*>(pEffect)->GetHandle()->GetObject()->m_kLoadable.GetModelFilePath())
+        g_pkB81D920ModelLoader->ProcessModelRequest(reinterpret_cast<TESForm_View25*>(pEffect)->GetHandle()->GetObject()->m_kLoadable.GetModelFilePath(),
                                                     5, 0, 0, 1, 0, 0);
 }
 
@@ -610,7 +610,7 @@ class FUN_0081cc70_refvt
     virtual int s116();
 };
 
-struct FUN_0081cc70_helper
+struct BSStringT_View67 // src: XBOX_DEBUG_PDB 0x824a1420 (old: FUN_0081cc70_helper)
 {
     NiAVObject* Modelloader_GetReferencedThis();
 };
@@ -633,12 +633,12 @@ bool MagicModelHitEffect::Update(float afTimeDelta)
     {
         return false;
     }
-    if (((FUN_0081cc70_helper*)&spObject)->Modelloader_GetReferencedThis() != 0)
+    if (((BSStringT_View67*)&spObject)->Modelloader_GetReferencedThis() != 0)
     {
         AttachToTarget();
         SkyShaderProperty* prop = NiObject_DynamicCast(
-            &DAT_011f36ac,
-            reinterpret_cast<NiProperty*>(((NiObjectNET*)((FUN_0081cc70_helper*)&spObject)->Modelloader_GetReferencedThis())->GetControllers()));
+            &NiControllerManager_ms_RTTI,
+            reinterpret_cast<NiProperty*>(((NiObjectNET*)((BSStringT_View67*)&spObject)->Modelloader_GetReferencedThis())->GetControllers()));
         if (prop != 0)
         {
             NiControllerSequence* seq =
@@ -672,7 +672,7 @@ struct B006815c0
 {
     float x, y, z;
     B006815c0();
-    bool FUN_00439090(const B006815c0&);
+    bool NiPoint3_OperatorNotEquals(const B006815c0&);
 };
 struct Node505
 {
@@ -680,19 +680,19 @@ struct Node505
     virtual void v1();
     virtual void v2();
     virtual Node505* IsSceneNode();
-    unsigned int FUN_0043b480();
-    Node505* FUN_0043b4a0(unsigned int);
+    unsigned int NiNode_GetArrayCount();
+    Node505* NiNode_GetAt(unsigned int);
     B006815c0& GetTranslate_0043c490();
     const B006815c0& NiAVObject_GetWorldTranslate();
     Node505* NiAVObject_GetWorldBound();
     B006815c0& FUN_006815c0();
     void NiAVObject_SetTranslate(const B006815c0&);
     void* NiAVObject_GetRotate_006a9540();
-    void SetRotate_0043fa80(void*);
+    void NiAVObject_SetRotate(void*);
 };
 struct Form505
 {
-    int FUN_00401170();
+    int TESForm_GetFormType();
 };
 
 struct Holder505
@@ -715,7 +715,7 @@ void MagicModelHitEffect::AttachToTarget()
     if (pTarget == reinterpret_cast<TESObjectREFR*>(g_thePlayer))
     {
         b3rdPerson = g_thePlayer->PlayerCharacter_Is3rdPerson();
-        node = reinterpret_cast<Node505*>(g_thePlayer->PlayerCharacter_Get3D_00950bb0(0));
+        node = reinterpret_cast<Node505*>(g_thePlayer->PlayerCharacter_Get3D_2(0));
     }
     else
     {
@@ -730,15 +730,15 @@ void MagicModelHitEffect::AttachToTarget()
         {
             bool lower = true;
             Node505* root = node->IsSceneNode();
-            if (root && root->FUN_0043b480() > 0)
+            if (root && root->NiNode_GetArrayCount() > 0)
             {
-                Node505* pBranchNode = root->FUN_0043b4a0(0);
+                Node505* pBranchNode = root->NiNode_GetAt(0);
                 Node505* pChildNode = pBranchNode ? pBranchNode->IsSceneNode() : 0;
-                if (pChildNode && pChildNode->FUN_0043b480() > 0)
+                if (pChildNode && pChildNode->NiNode_GetArrayCount() > 0)
                 {
-                    pBranchNode = pChildNode->FUN_0043b4a0(0);
+                    pBranchNode = pChildNode->NiNode_GetAt(0);
                     Node505* pLeafNode = pBranchNode ? pBranchNode->IsSceneNode() : 0;
-                    if (pLeafNode && pLeafNode->GetTranslate_0043c490().FUN_00439090(DAT_011f426c))
+                    if (pLeafNode && pLeafNode->GetTranslate_0043c490().NiPoint3_OperatorNotEquals(DAT_011f426c))
                         lower = false;
                 }
             }
@@ -747,7 +747,7 @@ void MagicModelHitEffect::AttachToTarget()
                 vecPosition.z -= 64.0;
         }
         else if (pTarget->GetObjectReference() &&
-                 reinterpret_cast<Form505*>(pTarget->GetObjectReference())->FUN_00401170() == 28)
+                 reinterpret_cast<Form505*>(pTarget->GetObjectReference())->TESForm_GetFormType() == 28)
         {
             vecPosition = node->NiAVObject_GetWorldBound()->FUN_006815c0();
             vecPosition.z = node->NiAVObject_GetWorldTranslate().z;
@@ -759,7 +759,7 @@ void MagicModelHitEffect::AttachToTarget()
         if (reinterpret_cast<Holder505*>(&spObject)->Modelloader_GetReferencedThis())
         {
             reinterpret_cast<Holder505*>(&spObject)->Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(vecPosition);
-            reinterpret_cast<Holder505*>(&spObject)->Modelloader_GetReferencedThis()->SetRotate_0043fa80(node->NiAVObject_GetRotate_006a9540());
+            reinterpret_cast<Holder505*>(&spObject)->Modelloader_GetReferencedThis()->NiAVObject_SetRotate(node->NiAVObject_GetRotate_006a9540());
         }
     }
 }
@@ -776,11 +776,11 @@ struct SaveManagerLocal
     void FUN_00600ab0(const char*);
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned int);
 };
-extern SaveManagerLocal* DAT_011de45c;
+extern SaveManagerLocal* pSaveLoadGameOLD; // src: XBOX_RETAIL_PDB 0x8307772c (old: DAT_011de45c)
 extern const float DAT_01012054;
 void* __cdecl NiObject_DynamicCast(const NiRTTI*, NiTimeController*);
 void __cdecl TESObjectREFR_LoadControllerManager(void*, NiAVObject*, float);
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 // @fnv 0x0081d3b0
 // pdb: MagicModelHitEffect::FinishInitLoadGame | MagicModelHitEffect.obj | debug, object-file run extension, low
 // pdb params: apEffect, apTarget, apData
@@ -791,7 +791,7 @@ void MagicModelHitEffect::FinishLoadGameTES(ActiveEffect* effect, TESObjectREFR*
     const char* previous = pFilename;
     if (effect)
     {
-        pFilename = reinterpret_cast<const char*>(reinterpret_cast<TESModel*>(reinterpret_cast<char*>(effect->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetEffectSetting()) + sizeof(TESForm))->GetModelFilePath());
+        pFilename = reinterpret_cast<const char*>(reinterpret_cast<TESModel*>(reinterpret_cast<char*>(effect->TESForm_GetFormID()->GetEffectSetting()) + sizeof(TESForm))->GetModelFilePath());
     }
     else
     {
@@ -802,14 +802,14 @@ void MagicModelHitEffect::FinishLoadGameTES(ActiveEffect* effect, TESObjectREFR*
     Init();
     MagicHitEffect::m_fFirstFloatValue = age;
     bWasPlaying = finished;
-    const char* saved = DAT_011de45c->FUN_00825c00();
-    DAT_011de45c->FUN_00600ab0(previous);
+    const char* saved = pSaveLoadGameOLD->FUN_00825c00();
+    pSaveLoadGameOLD->FUN_00600ab0(previous);
     unsigned short version3;
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&version3, 2);
+    pSaveLoadGameOLD->TESSaveLoadGame_LoadGameDataOLD(&version3, 2);
     if (reinterpret_cast<ObjectPtrLocal*>(&spObject)->Modelloader_GetReferencedThis())
     {
         void* controller4 = NiObject_DynamicCast(
-            &DAT_011f36ac,
+            &NiControllerManager_ms_RTTI,
             reinterpret_cast<NiObjectNET*>(reinterpret_cast<ObjectPtrLocal*>(&spObject)->Modelloader_GetReferencedThis())
                 ->GetControllers());
         if (controller4)
@@ -817,14 +817,14 @@ void MagicModelHitEffect::FinishLoadGameTES(ActiveEffect* effect, TESObjectREFR*
             float time_ = DAT_01012054;
             Actor* actor4 = target && target->IsActor() ? reinterpret_cast<Actor*>(target) : 0;
             MiddleHighProcess* aProcess;
-            if (actor4 && effect && (aProcess = dynamic_cast<MiddleHighProcess*>(actor4->MobileObject::FUN_008d8520())) &&
+            if (actor4 && effect && (aProcess = dynamic_cast<MiddleHighProcess*>(actor4->MobileObject::BSShaderNoLightingProperty_GetBaseTexture())) &&
                 static_cast<const MiddleHighProcess*>(aProcess)->GetAnimation())
                 time_ = static_cast<const MiddleHighProcess*>(aProcess)->GetAnimation()->FUN_00453700();
             TESObjectREFR_LoadControllerManager(controller4, reinterpret_cast<ObjectPtrLocal*>(&spObject)->Modelloader_GetReferencedThis(), time_);
         }
     }
-    DAT_011de45c->FUN_00600ab0(saved);
-    FormHeapFreeAndLog_00401030(const_cast<char*>(previous));
+    pSaveLoadGameOLD->FUN_00600ab0(saved);
+    OperatorDelete(const_cast<char*>(previous));
     Update(0.0f);
 }
 
@@ -858,7 +858,7 @@ void MagicModelHitEffect::ApplyLoadBuffer(BGSLoadGameBuffer* apBuffer)
         NiNode* pNodeX = 0;
         if (*(ModelPtrAccess*)&spObject)
             pNodeX =
-                NiDynamicCastNode(&DAT_011f36ac, ((ModelObjectStub*)*(ModelPtrAccess*)&spObject)->GetRoot());
+                NiDynamicCastNode(&NiControllerManager_ms_RTTI, ((ModelObjectStub*)*(ModelPtrAccess*)&spObject)->GetRoot());
         if (pNodeX)
         {
             Actor* pActor4 = (Actor*)apBuffer->GetActor();
@@ -960,7 +960,7 @@ void MagicModelHitEffect::SaveGame(ActiveEffect* apEffect, TESObjectREFR* apTarg
     NiControllerManager* pmanager = 0;
     if ((unsigned int)*reinterpret_cast<Flt*>(&spObject))
         pmanager = (NiControllerManager*)NiObject_DynamicCast(
-            &DAT_011f36ac, (NiProperty*)((NiObjectNET*)(unsigned int)*reinterpret_cast<Flt*>(&spObject))->GetControllers());
+            &NiControllerManager_ms_RTTI, (NiProperty*)((NiObjectNET*)(unsigned int)*reinterpret_cast<Flt*>(&spObject))->GetControllers());
     unsigned short usState = 0;
     if (pmanager)
         usState = TESObjectREFR_GetControllerManagerSaveSize(pmanager);
@@ -983,7 +983,7 @@ void MagicModelHitEffect::SaveGame(ActiveEffect* apEffect, TESObjectREFR* apTarg
 namespace fnv_0081d2a0 {
 struct QueueHelper
 {
-    void ModelLoader_QueueModel_00444040(int, int, int, int, bool, bool, bool);
+    void ModelLoader_QueueModel_3(int, int, int, int, bool, bool, bool);
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 // Calls SaveLoad, queues the effect model for loading if present, and reads a size-prefixed buffer from the save stream into the object.
@@ -1003,7 +1003,7 @@ void MagicModelHitEffect::LoadGame(ActiveEffect* apEffect, TESObjectREFR* apTarg
         ((TESModel*)(((TimeGlobal*)((TESForm*)apEffect)->GetFormID())->GetTimeStamp() + 0x18))->GetModelFilePath())
     {
         ((fnv_0081d2a0::QueueHelper*)g_modelLoader)
-            ->ModelLoader_QueueModel_00444040((int)((TESModel*)(((TimeGlobal*)((TESForm*)apEffect)->GetFormID())->GetTimeStamp() + 0x18))
+            ->ModelLoader_QueueModel_3((int)((TESModel*)(((TimeGlobal*)((TESForm*)apEffect)->GetFormID())->GetTimeStamp() + 0x18))
                                ->GetModelFilePath(),
                            5, 0, 0, true, false, false);
     }

@@ -133,15 +133,15 @@ struct LongRayVm
     int m_iCurrentChunkId;
 
     void hkpMoppLongRayVirtualMachine_queryRayOnTree(const LongRayQueryInt* query, const unsigned char* PC, LongRayQueryFloat* fQuery, int chunkOffset);
-    LongRayBool UpdateState_00dd2df0(const void* collection, const LongRayCode* code, const LongRayInput& input,
+    LongRayBool hkpMoppLongRayVirtualMachine_queryLongRay_2(const void* collection, const LongRayCode* code, const LongRayInput& input,
                              void* collector);
 };
 
 // @fnv 0x00dd2df0
-// src: GUESS 0x00dd2df0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82ad4158
 // pdb: hkpMoppLongRayVirtualMachine::queryLongRay | hkpMoppLongRayVirtualMachine.obj | retail, object-file run extension, low
 // pdb params: collection, code, input, rayResult
-LongRayBool LongRayVm::UpdateState_00dd2df0(const void* collection, const LongRayCode* code, const LongRayInput& input,
+LongRayBool LongRayVm::hkpMoppLongRayVirtualMachine_queryLongRay_2(const void* collection, const LongRayCode* code, const LongRayInput& input,
                                     void* collector)
 {
     m_fEarlyOutHitFraction = 1.0f;
@@ -223,7 +223,7 @@ struct RayState
     float scale;
     unsigned primitiveOffset;
     unsigned properties[1];
-    void FUN_00dd1f00(const RayState*);
+    void hkpMoppLongRayVirtualMachine_QueryInt_OperatorAssign(const RayState*);
 };
 struct MoppData
 {
@@ -296,7 +296,7 @@ struct ErrorText
     int unk00;
     int unk04;
     void* writer;
-    void FUN_00cb1600(void*, int);
+    void hkErrStream_Constructor(void*, int);
     void ProcessAndReturnValue_00cc01c0(const char*);
     void FUN_00cc00e0();
 };
@@ -307,7 +307,7 @@ struct ErrorLogger
     virtual void unused08();
     virtual int report(int, int, const char*, const char*, int);
 };
-extern "C" ErrorLogger* DAT_01268360;
+extern "C" ErrorLogger* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 extern "C" unsigned char DAT_01269cbd;
 void __cdecl FUN_00df22f0(unsigned char*);
 struct MoppMachine
@@ -635,7 +635,7 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
             int value = code[1];
             if (state != &localState)
             {
-                localState.FUN_00dd1f00(state);
+                localState.hkpMoppLongRayVirtualMachine_QueryInt_OperatorAssign(state);
                 state = &localState;
             }
             localState.primitiveOffset += value;
@@ -646,7 +646,7 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
             int value = (code[1] << 8) + code[2];
             if (state != &localState)
             {
-                localState.FUN_00dd1f00(state);
+                localState.hkpMoppLongRayVirtualMachine_QueryInt_OperatorAssign(state);
                 state = &localState;
             }
             localState.primitiveOffset += value;
@@ -657,7 +657,7 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
             int value = (((((code[1] << 8) + code[2]) << 8) + code[3]) << 8) + code[4];
             if (state != &localState)
             {
-                localState.FUN_00dd1f00(state);
+                localState.hkpMoppLongRayVirtualMachine_QueryInt_OperatorAssign(state);
                 state = &localState;
             }
             localState.primitiveOffset = value;
@@ -691,7 +691,7 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
             int saved = localState.properties[0];
             if (state != &localState)
             {
-                localState.FUN_00dd1f00(state);
+                localState.hkpMoppLongRayVirtualMachine_QueryInt_OperatorAssign(state);
                 state = &localState;
             }
             localState.properties[0] = saved;
@@ -700,9 +700,9 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
         default: {
             __declspec(align(16)) char buffer[512];
             ErrorText message;
-            message.FUN_00cb1600(buffer, 512);
+            message.hkErrStream_Constructor(buffer, 512);
             message.ProcessAndReturnValue_00cc01c0(DAT_010d5100);
-            if (DAT_01268360->report(3, 0x1298fedd, buffer, DAT_010d7b2c, 554))
+            if (hkSingleton_s_instance_2->report(3, 0x1298fedd, buffer, DAT_010d7b2c, 554))
             {
                 __debugbreak();
                 message.FUN_00cc00e0();

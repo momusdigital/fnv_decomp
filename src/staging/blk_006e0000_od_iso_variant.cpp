@@ -69,28 +69,28 @@ struct BlkInterfaceView
     static void __cdecl PrintDebugMessage(void);
 };
 int __cdecl BSAtomicCompareExchange(long volatile* a1, long a2, long a3);
-struct FUN_006ec0d0_Class
+struct BSTCommonMessageQueue_View9 // src: XBOX_RETAIL_PDB 0x82662948 (old: FUN_006ec0d0_Class)
 {
     bool __thiscall BSTCommonMessageQueue_TryPush(int aMessage);
 };
-struct FUN_006e1020_shell
+struct BSSimpleArray_View124 // src: XBOX_DEBUG_PDB 0x8296f9a8 (confidence: medium) (old: FUN_006e1020_shell)
 {
-    FUN_006e1020_shell* __thiscall BSSimpleArray_PathingLOSGridCell_1024_BSSimpleArray_PathingLOSGridCell_1024();
-    FUN_006e1020_shell* __thiscall ProcessAndReturnValue_006e0e80();
+    BSSimpleArray_View124* __thiscall BSSimpleArray_PathingLOSGridCell_1024_BSSimpleArray_PathingLOSGridCell_1024();
+    BSSimpleArray_View124* __thiscall PathingLOSGrid_Constructor();
 };
 // src: COMMUNITY 0x006e1020
-FUN_006e1020_shell* __thiscall FUN_006e1020_shell::BSSimpleArray_PathingLOSGridCell_1024_BSSimpleArray_PathingLOSGridCell_1024()
+BSSimpleArray_View124* __thiscall BSSimpleArray_View124::BSSimpleArray_PathingLOSGridCell_1024_BSSimpleArray_PathingLOSGridCell_1024()
 {
     return this;
 }
-extern int DAT_0106ceb8;
-struct FUN_006e0ea0_Class
+extern int NiTMap_vftable_29; // src: EXE 0x0106ceb8 (old: DAT_0106ceb8)
+struct NiTMap_View70 // src: XBOX_DEBUG_PDB 0x8296ef40 (confidence: medium) (old: FUN_006e0ea0_Class)
 {
     int* __thiscall NiTMap_unsigned_int_PathingLOSGrid_NiTMap(int a1);
     void __thiscall ConstructHashTable(int a1);
 };
 extern int DAT_0106cef8;
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void __thiscall Clear(bool);
     void __thiscall BSSimpleArray_PathingLOSGridCell_1024_dtor();
@@ -100,30 +100,30 @@ struct S006d0420
 {
     void __thiscall BSSimpleArray_char_1024_InitialSetup(int a1, int a2);
 };
-struct FUN_006e1070_Class
+struct BSSimpleArray_View350 // src: XBOX_DEBUG_PDB 0x8296fe98 (old: FUN_006e1070_Class)
 {
-    FUN_006e1070_Class* __thiscall BSSimpleArray_char_1024_ctor();
+    BSSimpleArray_View350* __thiscall BSSimpleArray_char_1024_ctor();
 };
-extern int DAT_0106cf68;
+extern int NiTMap_vftable_30; // src: EXE 0x0106cf68 (old: DAT_0106cf68)
 struct FUN_006e2080_Class
 {
     void __thiscall FUN_006e20e0(int a1);
     int m;
-    int __thiscall FUN_006e2080(int a1);
+    int __thiscall NiTMap_Constructor_8(int a1);
 };
 struct Copy9
 {
     Copy9* __thiscall FUN_00502630(const Copy9* a1);
 };
 struct PathingAvoidNode;
-struct FUN_006e3a80
+struct BSSimpleArray_View125 // src: XBOX_DEBUG_PDB 0x82974400 (old: FUN_006e3a80)
 {
     void __thiscall _InitialSetup(unsigned int, unsigned int);
     const char* m_p;
-    FUN_006e3a80();
+    BSSimpleArray_View125();
 };
 void __cdecl hkDeallocateStack_char(void*);
-struct FUN_006e6bd0_Class
+struct PathingSearchRayCast_View4 // src: XBOX_DEBUG_PDB 0x82978648 (old: FUN_006e6bd0_Class)
 {
     void __thiscall PathingSearchRayCast_FreeCache();
 };
@@ -137,41 +137,41 @@ struct FUN_006e8fc0_Class
 };
 void __cdecl InitSizeState(int a1, int a2);
 extern void* DAT_0106d4d4;
-struct FUN_006e9050_Class
+struct BSSimpleArray_View127 // src: XBOX_DEBUG_PDB 0x8297d570 (old: FUN_006e9050_Class)
 {
     void __thiscall InitSizeState(int a1, int a2);
     void* __thiscall BSSimpleArray_VirtualPathingNode_1024_BSSimpleArray();
 };
-extern int DAT_0106d6b8;
+extern int BSTMessageQueue_vftable; // src: EXE 0x0106d6b8 (old: DAT_0106d6b8)
 struct FUN_006ec1e0_Class
 {
     void __thiscall SetVirtualTable_006ec1e0();
 };
-extern int DAT_0106d6d0;
+extern int BSTCommonStaticMessageQueue_vftable; // src: EXE 0x0106d6d0 (old: DAT_0106d6d0)
 struct FUN_006ec3f0_Class
 {
     void __thiscall SetVtableAndProcessState_006ec3f0();
     void __thiscall FUN_006ec410();
 };
-extern const void* DAT_0106d6f0;
+extern const void* g_BSTCommonMessageQueue_vftable; // src: EXE 0x0106d6f0 (old: DAT_0106d6f0)
 struct FUN_006ec410_Class
 {
     virtual ~FUN_006ec410_Class();
     void __thiscall SetVtableAndProcessState_006ec430();
 };
-extern int DAT_0106d710;
+extern int g_BSTMessageQueue_vftable; // src: EXE 0x0106d710 (old: DAT_0106d710)
 struct FUN_006ec430_Class
 {
     void __thiscall SetVtableAndProcessState_006ec430();
 };
 extern "C" void __cdecl BSTMessageQueue_PathingMessage_BSTMessageQueue_PathingMessage();
-extern int DAT_0106d698;
+extern int BSTCommonMessageQueue_vftable; // src: EXE 0x0106d698 (old: DAT_0106d698)
 struct FUN_006ecb40_Class
 {
     void __thiscall BSTMessageQueue_PathingMessage_BSTMessageQueue_PathingMessage();
     FUN_006ecb40_Class* __thiscall BSTCommonMessageQueue_PathingMessage_BSTCommonMessageQueue();
 };
-extern int DAT_0106d7a0;
+extern int g_BSTFreeList_vftable; // src: EXE 0x0106d7a0 (old: DAT_0106d7a0)
 struct FUN_006ecf20_Class
 {
     void __thiscall SetVirtualTable_006ecf20();
@@ -182,7 +182,7 @@ struct FUN_006ed0e0_Class
 };
 extern NiPoint3 _NiPoint3_ZERO;
 struct PathingLocation;
-struct FUN_006ed7a0_Class
+struct PathSmoother_View11 // src: XBOX_DEBUG_PDB 0x82987250 (old: FUN_006ed7a0_Class)
 {
     void __thiscall PathSmoother_AddPathingNode_0(const PathingLocation&);
 };
@@ -200,10 +200,10 @@ struct FUN_006f30e0_Class
     AX* __thiscall BSSimpleArray_PathSmoother_PathEdge_1024_BSSimpleArray_PathSmoother_PathEdge_1024();
 };
 extern int DAT_0106d88c;
-struct FUN_006f3320_Class
+struct BSSimpleArray_View139 // src: XBOX_DEBUG_PDB 0x82990c60 (old: FUN_006f3320_Class)
 {
     void __thiscall InitBuffer(int a1, int a2);
-    FUN_006f3320_Class* __thiscall InitializeFields_006f31c0();
+    BSSimpleArray_View139* __thiscall BSSimpleArray_Constructor_13();
 };
 // pdb: structure ScrapHeapBuffer, size 0x8 (here 0x4), 2 members
 struct ScrapHeapBuffer
@@ -219,36 +219,36 @@ struct FUN_006f4320_Class : public ScrapHeapBuffer
     ScrapHeapBuffer* __thiscall ProcessAndReturnValue_006f4320();
 };
 extern int DAT_0106d974;
-struct Dummy_0061bf20
+struct BSSimpleArray_View3 // src: XBOX_DEBUG_PDB 0x828ede38 (old: Dummy_0061bf20)
 {
     void __thiscall BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(int a1, int a2);
-    Dummy_0061bf20* __thiscall SetVtableAndProcessState_006f4b10();
+    BSSimpleArray_View3* __thiscall BSSimpleArray_Constructor_15();
 };
 extern void* DAT_0106d988;
-struct FUN_006f4b60_Class
+struct BSSimpleArray_View143 // src: XBOX_DEBUG_PDB 0x82994368 (confidence: medium) (old: FUN_006f4b60_Class)
 {
     void __thiscall ResetAndWrite(void* a1, void* a2);
-    void* __thiscall InitializeFields_006f4b60();
+    void* __thiscall BSSimpleArray_Constructor_16();
 };
 void* __cdecl operator new(unsigned int);
 struct FUN_006f4bb0_Class
 {
     void* __thiscall BSSimpleArray_Alloc16BytesMembers(int a1);
 };
-extern int DAT_0106df38;
+extern int BSMap_vftable_3; // src: EXE 0x0106df38 (old: DAT_0106df38)
 struct FUN_006f98c0_Class
 {
-    void __thiscall FUN_006f98c0(int a1);
+    void __thiscall BSMapBase_Constructor_2(int a1);
 };
 struct FUN_006f9680_Class
 {
     int m_iWordAt00;
     int __thiscall BSMap_unsigned_int_BGSDistantTreeBlock_InstanceData_BSMap(int a1);
 };
-extern int DAT_0106df58;
-struct FUN_006f9a00_Class
+extern int BSMap_vftable_4; // src: EXE 0x0106df58 (old: DAT_0106df58)
+struct BSMapBase_View15 // src: XBOX_DEBUG_PDB 0x8299ccc8 (old: FUN_006f9a00_Class)
 {
-    void __thiscall FUN_006f9a00(int a2);
+    void __thiscall BSMapBase_Constructor_3(int a2);
 };
 struct FUN_006f96b0_Class
 {
@@ -266,9 +266,9 @@ struct FUN_006f9850_Class
     void* __thiscall Reallocate_Thunk(void* p, unsigned int count);
 };
 extern int DAT_0106dfe0;
-struct FUN_006fa180_Class
+struct BSSimpleArray_View379 // src: XBOX_DEBUG_PDB 0x8299eae8 (old: FUN_006fa180_Class)
 {
-    void __thiscall UpdateFields_006fa180(int, int);
+    void __thiscall BSSimpleArray__InitialSetup_9(int, int);
 };
 struct FUN_006fa100_Class
 {
@@ -283,12 +283,12 @@ struct FUN_006fa160_Class
 {
     void __thiscall UpdateFields_006fa160();
 };
-struct FUN_006fc920_Class
+struct BSFile_View9 // src: XBOX_DEBUG_PDB 0x829a2010 (old: FUN_006fc920_Class)
 {
     int __thiscall ReadFromStream(NiBinaryStream* arVal);
 };
 void __cdecl BGSTerrainNode_DestroyRecurse();
-struct FUN_006fca70_Class
+struct BGSTerrainManager_View6 // src: XBOX_DEBUG_PDB 0x829a21d0 (old: FUN_006fca70_Class)
 {
     void __thiscall BGSTerrainManager_UnloadPersistentData();
     void* m_p;
@@ -297,7 +297,7 @@ struct FUN_006ff880_Class
 {
     void __thiscall SteamAPI_SetNoCloud(unsigned char a1);
 };
-extern int DAT_0106e7b4;
+extern int CCallbackBase_vftable; // src: EXE 0x0106e7b4 (old: DAT_0106e7b4)
 struct FUN_006ff970_Class
 {
     int* m_p;
@@ -305,25 +305,25 @@ struct FUN_006ff970_Class
     int m_i;
     FUN_006ff970_Class();
 };
-extern int DAT_0106e7a4;
+extern int CCallback_vftable; // src: EXE 0x0106e7a4 (old: DAT_0106e7a4)
 struct FUN_006ffc00_Class
 {
     void __thiscall UnregisterSteamCallback();
-    void __thiscall UpdateFields_006ff9a0();
+    void __thiscall CCallback_Destructor();
 };
-extern int DAT_0106e7c4;
+extern int g_CCallback_vftable; // src: EXE 0x0106e7c4 (old: DAT_0106e7c4)
 struct FUN_006ffa40_Class
 {
     int m_vtbl;
     bool m_flag;
     void __thiscall UnregisterSteamCallback();
-    void __thiscall SetVirtualTable_006ffa40();
+    void __thiscall CCallback_Destructor_2();
 };
-extern "C" void* DAT_0106e7d4;
+extern "C" void* CCallback_vftable_2; // src: EXE 0x0106e7d4 (old: DAT_0106e7d4)
 struct FUN_006ffac0_Class
 {
     void __thiscall UnregisterSteamCallback();
-    void __thiscall UpdateFields_006ffac0();
+    void __thiscall CCallback_Destructor_3();
 };
 struct FUN_006ffb10_Class
 {
@@ -331,19 +331,19 @@ struct FUN_006ffb10_Class
 };
 extern void* __cdecl NiFreeAlias(void*);
 extern void* DAT_0106ced8;
-struct FUN_006e0ff0_Class : NiTPointerMap<int, int>
+struct NiTMapBase_View181 : NiTPointerMap<int, int> // src: XBOX_DEBUG_PDB 0x8296f8f0 (old: FUN_006e0ff0_Class)
 {
     void __thiscall NiTMapBase_DFALL_NiTMapItem_unsigned_int_PathingLOSGrid_unsigned_int_PathingLOSGrid_dtor();
 };
-extern int DAT_0106d63c;
-struct FUN_006ecc40_Class
+extern int BSTFreeList_vftable; // src: EXE 0x0106d63c (old: DAT_0106d63c)
+struct BSTFreeList_View5 // src: XBOX_DEBUG_PDB 0x82984ad0 (confidence: medium) (old: FUN_006ecc40_Class)
 {
     int m0;
     int m4;
     int m8;
-    FUN_006ecc40_Class();
+    BSTFreeList_View5();
 };
-extern int DAT_0106d7a0;
+extern int g_BSTFreeList_vftable; // src: EXE 0x0106d7a0 (old: DAT_0106d7a0)
 struct FUN_006ed010_Class
 {
     int* p;
@@ -351,30 +351,30 @@ struct FUN_006ed010_Class
     int b;
     int* __thiscall BSTFreeList_ActorPathingMessage_BSTFreeList_ActorPathingMessage();
 };
-struct FUN_006e0f90_Class
+struct NiTMap_View71 // src: XBOX_RETAIL_PDB 0x824c6798 (old: FUN_006e0f90_Class)
 {
-    void __thiscall FUN_006e0f90();
-    void* __thiscall FUN_006e0ef0(unsigned int flags);
+    void __thiscall NiTMap_Destructor_28();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl Deallocate(void*);
 void __cdecl _Deallocate(void*);
-struct FUN_006e11f0_Class
+struct NiTMapBase_View182 // src: XBOX_RETAIL_PDB 0x824c61c0 (old: FUN_006e11f0_Class)
 {
-    void* __thiscall FUN_006e11f0(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-struct S006e1220 : GlobalObject_00869f00
+struct BSSimpleArray_View494 : BSSimpleArray_View // src: XBOX_RETAIL_PDB 0x824c6990 (old: S006e1220)
 {
-    void* __thiscall FUN_006e1220(unsigned int);
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_62(unsigned int);
 };
-struct FUN_006e10a0_shell
+struct BSSimpleArray_View352 // src: XBOX_DEBUG_PDB 0x8296fee0 (old: FUN_006e10a0_shell)
 {
     void __thiscall BSSimpleArray_char_1024_dtor();
 };
 void __cdecl Deallocate(void*);
-struct FUN_006e1250_Class
+struct BSSimpleArray_View353 // src: XBOX_RETAIL_PDB 0x824c69f8 (old: FUN_006e1250_Class)
 {
-    void* __thiscall FUN_006e1250(unsigned int a1);
+    void* __thiscall ScalarDeletingDestructor(unsigned int a1);
 };
 void* __cdecl operator new(unsigned int, void*);
 struct FUN_006e1280_Class
@@ -393,37 +393,37 @@ struct FUN_006e20e0_Class
     FUN_006e20e0_Class(int a1);
 };
 void __cdecl Deallocate(void* p);
-struct FUN_006e21e0_Class
+struct NiTMapBase_View183 // src: XBOX_DEBUG_PDB 0x82972070 (old: FUN_006e21e0_Class)
 {
     void __thiscall ClearAndFreeStorage();
-    FUN_006e21e0_Class* __thiscall FUN_006e21e0(unsigned int flags);
+    NiTMapBase_View183* __thiscall FUN_006e21e0(unsigned int flags);
 };
-extern int DAT_0106d414;
-struct FUN_006e5fa0 : public PathingRequestClosePoint
+extern int PathingRequestSafeStraightLine_vftable; // src: EXE 0x0106d414 (old: DAT_0106d414)
+struct PathingRequestSafeStraightLine_View : public PathingRequestClosePoint // src: EXE 0x0106d414 (old: FUN_006e5fa0)
 {
     int m_B8;
-    FUN_006e5fa0();
+    PathingRequestSafeStraightLine_View();
 };
 struct _Mem_2064
 {
     ~_Mem_2064();
 };
-struct FUN_006e62b0_Class
+struct PathingSearchRayCast_View3 // src: EXE 0x0106d47c (old: FUN_006e62b0_Class)
 {
-    virtual ~FUN_006e62b0_Class();
+    virtual ~PathingSearchRayCast_View3();
     _Mem_2064 m1;
     char pad[0x27];
     _Mem_2064 m2;
 };
-struct S006e7620_R2
+struct hkStackMemory_View3 // src: XBOX_DEBUG_PDB 0x827a6070 (old: S006e7620_R2)
 {
     void __thiscall hkStackMemory_allocateStack();
 };
-struct S006e7620_R1
+struct NiPoint3_View240 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: S006e7620_R1)
 {
-    S006e7620_R2* __thiscall _ref_006815c0(int a1, const char* a2);
+    hkStackMemory_View3* __thiscall _ref_006815c0(int a1, const char* a2);
 };
-S006e7620_R1* __cdecl _FUN_00c85750();
+NiPoint3_View240* __cdecl hkMemoryRouter_getInstance_2();
 void __cdecl hkAllocateStack_char(int n, const char* what);
 struct FUN_006e9000_Class
 {
@@ -434,43 +434,43 @@ struct FUN_006e9000_Class
     float m_iWordAt04;
     float __thiscall ComputeWeightedSum(float* a1, float* a2, float* a3, float* a4);
 };
-struct FUN_006e9260
+struct BSSimpleArray_View361 // src: XBOX_RETAIL_PDB 0x824ce7a0 (old: FUN_006e9260)
 {
-    ~FUN_006e9260();
+    ~BSSimpleArray_View361();
 };
 void __cdecl Deallocate(void*);
-struct FUN_006e9500_Class : public FUN_006e9260
+struct BSSimpleArray_View366 : public BSSimpleArray_View361 // src: XBOX_RETAIL_PDB 0x824cea98 (old: FUN_006e9500_Class)
 {
-    void* __thiscall FUN_006e9500(unsigned int flags);
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_65(unsigned int flags);
 };
 struct HostA
 {
     bool __thiscall DispatchToInner(int, bool);
 };
-struct FUN_006ebbd0_Cls
+struct PathManager_View2 // src: XBOX_RETAIL_PDB 0x824cf768 (old: FUN_006ebbd0_Cls)
 {
     HostA* h;
     bool __thiscall PathManager_DrawPath(int, bool);
 };
-struct FUN_006ebbf0_Class
+struct PathManager_View // src: XBOX_RETAIL_PDB 0x824d1a18 (old: FUN_006ebbf0_Class)
 {
     void __thiscall CallVirtualObjectMethod(void* a1, void* a2, void* a3, void* a4, bool a5);
     void __thiscall PathManager_GetRayCastPathToNavmesh(void* a1, void* a2, void* a3, void* a4, bool a5);
 };
-struct FUN_006eb2b0_Callee
+struct PathManagerImpl_View10 // src: XBOX_DEBUG_PDB 0x8297fe90 (old: FUN_006eb2b0_Callee)
 {
     void __thiscall ProcessKeyedItem(int a1, int a2, int a3, int a4);
 };
-struct Host_006ebc20
+struct PathManager_View9 // src: XBOX_RETAIL_PDB 0x824d1a90 (old: Host_006ebc20)
 {
-    FUN_006eb2b0_Callee* m;
+    PathManagerImpl_View10* m;
     void __thiscall PathManager_GetRayCastPath(int apRequest, int aStartLocation, int aGoalLocation, int aRetPath);
 };
 struct SeqObj
 {
     void NiRefObject_DecRefCount();
 };
-struct G00559a40
+struct NiRefObject_View12 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: G00559a40)
 {
     void NiRefObject_IncRefCount();
 };
@@ -479,7 +479,7 @@ struct FUN_006ebfb0_Class
     int* m_p;
     int* __thiscall AssignPointer(int** other);
 };
-extern int DAT_0106d678;
+extern int BSTCommonLLMessageQueue_vftable; // src: EXE 0x0106d678 (old: DAT_0106d678)
 struct FUN_006ec090_Class
 {
     int f0;
@@ -490,20 +490,20 @@ struct FUN_006ec090_Class
     FUN_006ec090_Class* __thiscall BSTCommonLLMessageQueue_PathingMessage_BSTCommonLLMessageQueue(int a1);
 };
 void __cdecl Deallocate(void*);
-struct FUN_006ec200_Class
+struct BSTCommonMessageQueue_View2 // src: XBOX_DEBUG_PDB 0x82982190 (confidence: medium) (old: FUN_006ec200_Class)
 {
     void __thiscall UpdateFields_006ec1c0();
-    void* __thiscall FUN_006ec200(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct Call_6ecb70
+struct BSTCommonMessageQueue_View8 // src: XBOX_DEBUG_PDB 0x82984148 (old: Call_6ecb70)
 {
-    void __thiscall FUN_006ecb70();
+    void __thiscall BSTCommonMessageQueue_Constructor();
 };
-struct Holder_6ec340
+struct BSTCommonStaticMessageQueue_View2 // src: XBOX_DEBUG_PDB 0x82982360 (old: Holder_6ec340)
 {
-    Holder_6ec340* __thiscall BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor();
+    BSTCommonStaticMessageQueue_View2* __thiscall BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor();
 };
-struct FUN_006ec390_Class
+struct BSTCommonMessageQueue_View10 // src: XBOX_RETAIL_PDB 0x826736c8 (old: FUN_006ec390_Class)
 {
     bool __thiscall BSTCommonMessageQueue_MobileObjectMessage_TryPop(int aMessage);
 };
@@ -512,14 +512,14 @@ struct FUN_006ec410_Helper
 {
     void __thiscall SetVtableAndProcessState_006ec430();
 };
-struct FUN_006ec450_Class
+struct BSTCommonMessageQueue_View11 // src: XBOX_DEBUG_PDB 0x82982698 (confidence: medium) (old: FUN_006ec450_Class)
 {
-    void* __thiscall FUN_006ec450(unsigned int a1);
+    void* __thiscall ScalarDeletingDestructor(unsigned int a1);
 };
 void __cdecl Deallocate(void*);
-struct FUN_006ec480_Class : public FUN_006ec410_Class
+struct BSTMessageQueue_View5 : public FUN_006ec410_Class // src: XBOX_DEBUG_PDB 0x829826e0 (confidence: medium) (old: FUN_006ec480_Class)
 {
-    void* __thiscall FUN_006ec480(unsigned int flags);
+    void* __thiscall BSTMessageQueue_ScalarDeletingDestructor_2(unsigned int flags);
 };
 struct FUN_0044df00Class
 {
@@ -533,27 +533,27 @@ struct FUN_00529000_Class
 {
     void LockFreeMap_LockFreeMapInterface_ClearReferencedNodes();
 };
-struct FUN_006ec9b0_Class
+struct LockFreeMap_LockFreeMapInterface_View // src: XBOX_RETAIL_PDB 0x8229db10 (old: FUN_006ec9b0_Class)
 {
     bool ProcessNodeChain(int a1, int a2);
-    bool UpdateState_006ec9b0(int a1, int a2, int* a3);
+    bool LockFreeMap_LockFreeMapInterface_GetAt(int a1, int a2, int* a3);
 };
 void __cdecl Deallocate(void*);
-struct FUN_006ec130_Class
+struct BSTCommonLLMessageQueue_View2 // src: XBOX_RETAIL_PDB 0x824d0018 (old: FUN_006ec130_Class)
 {
-    void __thiscall FUN_006ec130();
-    void* __thiscall FUN_006eca80(unsigned int flags);
+    void __thiscall BSTCommonLLMessageQueue_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl _Deallocate(void*);
-struct FUN_006ecab0_Class
+struct BSTCommonStaticMessageQueue_View // src: XBOX_DEBUG_PDB 0x82983f58 (confidence: medium) (old: FUN_006ecab0_Class)
 {
-    void* __thiscall FUN_006ecab0(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl Deallocate(void* p);
-struct FUN_006ec870_Class
+struct LockFreeMap_View11 // src: XBOX_RETAIL_PDB 0x824d1f98 (old: FUN_006ec870_Class)
 {
-    void __thiscall FUN_006ec870();
-    void* __thiscall FUN_006ecae0(unsigned int flags);
+    void __thiscall LockFreeMap_Destructor_4();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 class QueuedMessage;
 #include "../../include/BSTStaticFreeList.h"
@@ -580,24 +580,24 @@ struct FUN_006ece00_Obj
     void __thiscall AssignFrom(int);
 };
 void __cdecl _Deallocate(void*);
-struct FUN_006ecf40_Class
+struct BSTFreeList_View6 // src: XBOX_DEBUG_PDB 0x82986940 (confidence: medium) (old: FUN_006ecf40_Class)
 {
-    void* __thiscall FUN_006ecf40(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
-struct ref_006815c0
+struct NiPoint3_View264 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: ref_006815c0)
 {
-    ref_006815c0();
+    NiPoint3_View264();
 };
 struct FUN_006ee100_Class
 {
     int a;
     int b;
-    ref_006815c0 m_08;
+    NiPoint3_View264 m_08;
     int c;
     int d;
     int e;
     int f;
-    ref_006815c0 m_14;
+    NiPoint3_View264 m_14;
     int g;
     int h;
     int i;
@@ -608,14 +608,14 @@ struct FUN_006ee100_Class
     int n;
     int o;
     int p;
-    ref_006815c0 m_20;
+    NiPoint3_View264 m_20;
     int q;
     int r;
     int s;
     int t;
     int u;
     int v;
-    ref_006815c0 m_2c;
+    NiPoint3_View264 m_2c;
     int w;
     int x;
     int y;
@@ -637,27 +637,27 @@ struct B006815c0
     char d[12];
     B006815c0();
 };
-struct FUN_006efd50
+struct NavMeshSearchEdge_View // src: XBOX_DEBUG_PDB 0x8298a028 (old: FUN_006efd50)
 {
     char _p[12];
     B006815c0 m[2];
-    FUN_006efd50();
+    NavMeshSearchEdge_View();
 };
-struct S006F1E90
+struct PathSmoother_View4 // src: XBOX_DEBUG_PDB 0x8298ccb8 (old: S006F1E90)
 {
     bool __thiscall PathSmoother_PointInShrunkPath(int);
     bool __thiscall PathSmoother_StraightLineTest(int, int);
     bool __thiscall PathSmoother_IsSegmentValid(int, int);
 };
-extern int DAT_0106d814;
-struct FUN_006f26d0_Class
+extern int BSScrapArray_vftable_6; // src: EXE 0x0106d814 (old: DAT_0106d814)
+struct BSSimpleArray_View370 // src: XBOX_DEBUG_PDB 0x8298e3b8 (old: FUN_006f26d0_Class)
 {
-    virtual ~FUN_006f26d0_Class();
+    virtual ~BSSimpleArray_View370();
 };
-struct FUN_006f26f0_Class : public FUN_006f26d0_Class
+struct BSScrapArray_View46 : public BSSimpleArray_View370 // src: XBOX_DEBUG_PDB 0x8298e370 (old: FUN_006f26f0_Class)
 {
     void __thiscall Clear(bool a1);
-    ~FUN_006f26f0_Class();
+    ~BSScrapArray_View46();
 };
 extern unsigned int DAT_010a2720;
 struct ScrapHeapHelper
@@ -675,74 +675,74 @@ struct BlkOffset08View
 {
     unsigned int GetFlags();
 };
-struct FUN_00aa54a0_s
+struct ScrapHeap_View // src: XBOX_RETAIL_PDB 0x822342a0 (old: FUN_00aa54a0_s)
 {
     void* Allocate(unsigned int, unsigned int);
     void Deallocate(void*);
 };
 void* __cdecl __memcpy(void* dst, const void* src, unsigned int n);
 extern unsigned int DAT_010a2720;
-struct AllocHelper_006f2ea0
+struct ScrapHeap_View2 // src: XBOX_RETAIL_PDB 0x822342a0 (old: AllocHelper_006f2ea0)
 {
     void* __thiscall Allocate(unsigned int, unsigned int);
 };
-struct FUN_006f25b0
+struct BSSimpleArray_View135 // src: XBOX_DEBUG_PDB 0x8298dbf0 (old: FUN_006f25b0)
 {
-    virtual ~FUN_006f25b0();
-    void* __thiscall FUN_006f2f30(unsigned int);
+    virtual ~BSSimpleArray_View135();
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_66(unsigned int);
 };
 void _Deallocate(void*);
-struct FUN_006f25d0
+struct BSScrapArray_View86 // src: XBOX_DEBUG_PDB 0x8298dba8 (old: FUN_006f25d0)
 {
-    ~FUN_006f25d0();
+    ~BSScrapArray_View86();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_006f2f60_shell : public FUN_006f25d0
+struct BSScrapArray_View95 : public BSScrapArray_View86 // src: XBOX_RETAIL_PDB 0x824d3ff0 (old: FUN_006f2f60_shell)
 {
-    void* __thiscall FUN_006f2f60(unsigned int);
+    void* __thiscall BSScrapArray_ScalarDeletingDestructor_17(unsigned int);
 };
 void __cdecl Deallocate(void* p);
-struct FUN_006f2810_Class
+struct BSScrapArray_View47 // src: XBOX_DEBUG_PDB 0x8298e9e8 (old: FUN_006f2810_Class)
 {
-    void __thiscall FUN_006f2810();
-    void* __thiscall FUN_006f3020(unsigned int flags);
+    void __thiscall BSScrapArray_Destructor_18();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_006f2e40_Class
+struct BSScrapArray_View50 // src: XBOX_RETAIL_PDB 0x824d42a8 (old: FUN_006f2e40_Class)
 {
-    void __thiscall FUN_006f2e40();
-    void* __thiscall FUN_006f30b0(unsigned int flags);
+    void __thiscall BSScrapArray_Destructor_20();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl Deallocate(void*);
 struct FUN_006f3170_Class
 {
     bool BSSimpleArray_HasSufficientCapacity();
 };
-struct _Base_006f3c80
+struct AStarSearch_View25 // src: XBOX_DEBUG_PDB 0x82991d88 (old: _Base_006f3c80)
 {
-    ~_Base_006f3c80();
+    ~AStarSearch_View25();
 };
-struct FUN_006f3f80_Class : public _Base_006f3c80
+struct AStarSearch_View20 : public AStarSearch_View25 // src: XBOX_RETAIL_PDB 0x824d8500 (old: FUN_006f3f80_Class)
 {
-    void* __thiscall FUN_006f3f80(unsigned int flags);
+    void* __thiscall AStarSearch_ScalarDeletingDestructor_5(unsigned int flags);
 };
-struct FUN_006f4690_Class
+struct BSScrapArray_View98 // src: XBOX_DEBUG_PDB 0x82993428 (old: FUN_006f4690_Class)
 {
-    void __thiscall FUN_006f4690();
+    void __thiscall BSScrapArray_Destructor_21();
 };
 void __cdecl Deallocate(void*);
-struct FUN_006f4850_Class
+struct BSScrapArray_View99 // src: XBOX_RETAIL_PDB 0x824d8640 (old: FUN_006f4850_Class)
 {
-    void* __thiscall FUN_006f4850(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_006f4b40
+struct BSSimpleArray_View142 // src: XBOX_DEBUG_PDB 0x82994278 (old: FUN_006f4b40)
 {
-    ~FUN_006f4b40();
-    void* __thiscall FUN_006f4be0(unsigned int);
+    ~BSSimpleArray_View142();
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_71(unsigned int);
 };
-struct FUN_006f4b90
+struct BSSimpleArray_View144 // src: XBOX_DEBUG_PDB 0x829943b0 (old: FUN_006f4b90)
 {
-    ~FUN_006f4b90();
-    void* __thiscall FUN_006f4c10(unsigned int);
+    ~BSSimpleArray_View144();
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_72(unsigned int);
 };
 void __cdecl _Deallocate(void*);
 struct FindTriangleForLocationFilter;
@@ -750,66 +750,66 @@ struct PathingLocationProxy
 {
     bool FindContainingTriangle(FindTriangleForLocationFilter*);
 };
-struct FUN_006f5020_Class
+struct VirtualPathingNode_View12 // src: XBOX_RETAIL_PDB 0x824d8ef8 (old: FUN_006f5020_Class)
 {
     int m_flags;
     PathingLocationProxy m_proxy;
     void __thiscall VirtualPathingNode_UpdateNode();
 };
-struct FUN_006f9710_Class
+struct BSMap_View8 // src: XBOX_RETAIL_PDB 0x824dbf68 (old: FUN_006f9710_Class)
 {
-    void __thiscall FUN_006f9b80();
-    void* __thiscall FUN_006f9710(unsigned int a1);
+    void __thiscall BSMap_Destructor_4();
+    void* __thiscall ScalarDeletingDestructor(unsigned int a1);
 };
-extern int DAT_0106dfa0;
+extern int BSMapBase_vftable_4; // src: EXE 0x0106dfa0 (old: DAT_0106dfa0)
 void __cdecl Deallocate(void*);
-struct FUN_006f99a0_Class
+struct BSMapBase_View5 // src: XBOX_DEBUG_PDB 0x8299cbb0 (old: FUN_006f99a0_Class)
 {
     int m_vtbl;
     int m_auiShapeKeys;
     int m_i;
-    void __thiscall ReleaseStorage_006f99a0();
+    void __thiscall BSMapBase_Destructor_2();
 };
-struct FUN_006f9b80_shell
+struct BSMapBase_View6 // src: XBOX_DEBUG_PDB 0x8299d128 (old: FUN_006f9b80_shell)
 {
     void __thiscall RemoveAll();
-    virtual ~FUN_006f9b80_shell();
+    virtual ~BSMapBase_View6();
 };
-struct FUN_006f9b80 : public FUN_006f9b80_shell
+struct BSMap_View17 : public BSMapBase_View6 // src: XBOX_DEBUG_PDB 0x8299d0e8 (old: FUN_006f9b80)
 {
-    virtual ~FUN_006f9b80();
+    virtual ~BSMap_View17();
 };
-extern int DAT_0106dfc0;
+extern int BSMapBase_vftable_5; // src: EXE 0x0106dfc0 (old: DAT_0106dfc0)
 void __cdecl Deallocate(void* p);
-struct FUN_006f9be0_Class
+struct BSMapBase_View16 // src: XBOX_DEBUG_PDB 0x8299d128 (old: FUN_006f9be0_Class)
 {
-    void __thiscall ReleaseStorage_006f9be0();
+    void __thiscall BSMapBase_Destructor_3();
 };
 void __cdecl Deallocate(void*);
-struct FUN_006f9770_Class
+struct BSSimpleArray_View145 // src: XBOX_RETAIL_PDB 0x824dbfd8 (old: FUN_006f9770_Class)
 {
     void __thiscall SetVtableAndProcessState_006f9770();
-    FUN_006f9770_Class* __thiscall FUN_006f9cd0(unsigned int flags);
+    BSSimpleArray_View145* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl Deallocate(void*);
-struct FUN_006f9d60_Class
+struct BSMapBase_View7 // src: XBOX_DEBUG_PDB 0x8299d128 (old: FUN_006f9d60_Class)
 {
-    void __thiscall ReleaseStorage_006f9be0();
-    void* __thiscall FUN_006f9d60(unsigned int flags);
+    void __thiscall BSMapBase_Destructor_3();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl Deallocate(void*);
-struct GlobalObject_006fa100
+struct BSSimpleArray_View43 // src: XBOX_RETAIL_PDB 0x824dd070 (old: GlobalObject_006fa100)
 {
     void __thiscall UpdateFields_006fa160();
-    ~GlobalObject_006fa100();
-    GlobalObject_006fa100* __thiscall FUN_006fa130(unsigned int flags);
+    ~BSSimpleArray_View43();
+    BSSimpleArray_View43* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 struct FUN_006fa670_Target;
 struct SoundListView
 {
     void __thiscall AddTail(FUN_006fa670_Target*&);
 };
-extern SoundListView g_011d8624;
+extern SoundListView BGSTerrainChunk_ChunksLoaded; // src: XBOX_RETAIL_PDB 0x830713c4 (old: g_011d8624)
 struct FUN_006fa670_Target
 {
     void __thiscall AddSelfToList();
@@ -818,20 +818,20 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_006fd750
+struct MagicItem_View4 // src: XBOX_RETAIL_PDB 0x8226b230 (old: FUN_006fd750)
 {
     void __thiscall Unload();
 };
 void __cdecl Deallocate(void*);
-struct FUN_006fca40_Class
+struct BGSTerrainNode_View13 // src: XBOX_DEBUG_PDB 0x829a2130 (old: FUN_006fca40_Class)
 {
-    void* __thiscall FUN_006fca40(unsigned int a1);
+    void* __thiscall ScalarDeletingDestructor(unsigned int a1);
 };
 struct FUN_00759d80_Class
 {
     unsigned char AnimatingText_IsDisplayFinished();
 };
-struct FUN_006fea10_Class
+struct BGSTerrainNode_View5 // src: XBOX_RETAIL_PDB 0x824e05b8 (old: FUN_006fea10_Class)
 {
     void* m_10;
     unsigned char __thiscall BGSTerrainNode_CheckMeshSolid(bool abCheckIfLoadedOnly);
@@ -840,9 +840,9 @@ struct FUN_006fea10_Class
 extern int DAT_011d8794;
 struct FUN_006ff660_Class
 {
-    int __thiscall FUN_006ff660(int a1);
+    int __thiscall SteamAPICallbacks_ScalarDeletingDestructor(int a1);
 };
-void __cdecl Object_ClearGlobalObjectPointer_006ff620();
+void __cdecl DeleteSteamAPICallbacks();
 struct FUN_006ffb20_Class
 {
     void __thiscall SetSourceAndTarget(int a1, int a2);
@@ -852,9 +852,9 @@ struct FUN_006ff920 : public FUN_006ff970_Class
     FUN_006ff920(int a1, int a2);
 };
 void* __cdecl FUN_00ec7230(char* dst, const char* src, unsigned int size);
-struct FUN_006e3e70_Class
+struct BSSimpleArray_View357 // src: XBOX_RETAIL_PDB 0x824c95e0 (old: FUN_006e3e70_Class)
 {
-    void __thiscall ProcessEntries_006e3e70(char* a, char* b, unsigned int c);
+    void __thiscall _MoveItems(char* a, char* b, unsigned int c);
 };
 struct SaveGameSizeState
 {
@@ -866,7 +866,7 @@ struct SaveGameSizeState
     void __thiscall BSSimpleArray_VirtualPathingNode_1024_ConstructItems(unsigned int, unsigned int);
     void __thiscall InitSizeState(unsigned int requested, unsigned int savedSize);
 };
-struct FUN_006e9700_Class
+struct BSSimpleArray_View132 // src: XBOX_DEBUG_PDB 0x8297d640 (old: FUN_006e9700_Class)
 {
     virtual void* __thiscall v0();
     virtual int __thiscall v1(unsigned int a1);
@@ -876,7 +876,7 @@ struct FUN_006e9700_Class
     int m_iThirdValue;
     void __thiscall BSSimpleArray_PathingNode_1024_InitialSetup(unsigned int a1, unsigned int a2);
 };
-struct FUN_006ec260_Class
+struct BSTCommonLLMessageQueue_View7 // src: XBOX_RETAIL_PDB 0x824d0dc0 (old: FUN_006ec260_Class)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -911,9 +911,9 @@ struct Arr
 {
     AStarNode* __thiscall GetAt(int);
 };
-struct FUN_006ed7d0_Class
+struct PathSmoother_View12 // src: XBOX_RETAIL_PDB 0x824d2860 (old: FUN_006ed7d0_Class)
 {
-    bool ProcessEntries_006ed7d0(unsigned int a1, unsigned int a2, const NiPoint3& a3, const NiPoint3& a4);
+    bool CheckLineOfSight(unsigned int a1, unsigned int a2, const NiPoint3& a3, const NiPoint3& a4);
 };
 struct S5460
 {
@@ -978,27 +978,27 @@ struct FakeArray
     int m_iThirdValue;
     void __thiscall ResizeAndFill(unsigned int a1, unsigned int a2);
 };
-extern SoundListView g_011d8624;
-extern unsigned char DAT_0119f154;
-struct FUN_006fb170_Class
+extern SoundListView BGSTerrainChunk_ChunksLoaded; // src: XBOX_RETAIL_PDB 0x830713c4 (old: g_011d8624)
+extern unsigned char BGSTerrainChunk_bLODWaterProcessing; // src: XBOX_RETAIL_PDB 0x830230f0 (old: DAT_0119f154)
+struct BGSTerrainChunk_View4 // src: XBOX_RETAIL_PDB 0x824ddcd0 (old: FUN_006fb170_Class)
 {
     void __thiscall UpdateWaterReferences(int a1);
 };
-struct FUN_006fb3d0_Class
+struct BGSTerrainChunk_View5 // src: XBOX_RETAIL_PDB 0x824dde98 (old: FUN_006fb3d0_Class)
 {
     void __thiscall BGSTerrainChunk_RemoveWaterFromSystem(int abForce);
 };
-struct ListNode_680910
+struct NiPoint3_View50 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: ListNode_680910)
 {
     int* _ref_006815c0();
-    ListNode_680910* GetNext();
+    NiPoint3_View50* GetNext();
 };
 void SetSoundListFlag(unsigned char a1);
-struct FUN_006f2510_Class
+struct BSScrapArray_View85 // src: XBOX_DEBUG_PDB 0x8298db20 (old: FUN_006f2510_Class)
 {
-    void* FUN_006f2510(int, int, int);
+    void* BSScrapArray_Constructor(int, int, int);
 };
-struct FUN_006edce0_Class
+struct PathSmoother_UniqueVert_View2 // src: XBOX_DEBUG_PDB 0x82987930 (old: FUN_006edce0_Class)
 {
     BSSimpleList<BGSPerk*> l0;
     int p0;
@@ -1007,8 +1007,8 @@ struct FUN_006edce0_Class
     BSSimpleList<BGSPerk*> l2;
     int p2;
     BSSimpleList<BGSPerk*> l3;
-    FUN_006f2510_Class f;
-    FUN_006edce0_Class* ProcessAndReturnValue_006edce0(int a1);
+    BSScrapArray_View85 f;
+    PathSmoother_UniqueVert_View2* PathSmoother_UniqueVert_Constructor(int a1);
 };
 struct FUN_006f46f0_Node
 {
@@ -1040,13 +1040,13 @@ struct SizeState
     int iDataLength;
     void __thiscall ResetAndWrite(unsigned int requested, unsigned int savedSize);
 };
-struct FUN_006f9a00
+struct BSMapBase_View14 // src: XBOX_DEBUG_PDB 0x8299ccc8 (old: FUN_006f9a00)
 {
     void* m_pVtbl;
     int m_uiLogicalSize;
     void* m_pData;
     int m_iPad;
-    FUN_006f9a00(int iSize);
+    BSMapBase_View14(int iSize);
 };
 struct FUN_006c8a30_Class
 {
@@ -1067,7 +1067,7 @@ struct FUN_006f9eb0_Class
     unsigned int key;
     void BSSimpleArray_Resize_0(unsigned int a, unsigned int b);
 };
-struct FUN_006fa180_StandIn
+struct BSSimpleArray_View147 // src: XBOX_DEBUG_PDB 0x8299eae8 (old: FUN_006fa180_StandIn)
 {
     virtual int v00();
     int m_iElementCount;
@@ -1075,9 +1075,9 @@ struct FUN_006fa180_StandIn
     int m_len;
     virtual int v04(unsigned int);
     void __thiscall ConstructElementsInPlace(int, unsigned int);
-    void __thiscall UpdateFields_006fa180(unsigned int requested, unsigned int savedSize);
+    void __thiscall BSSimpleArray__InitialSetup_9(unsigned int requested, unsigned int savedSize);
 };
-struct Unk006fec90
+struct BGSTerrainNode_View26 // src: XBOX_RETAIL_PDB 0x824e0780 (old: Unk006fec90)
 {
     int BGSTerrainNode_GetChunkForPoint(int aPoint);
 };
@@ -1085,7 +1085,7 @@ struct Unk006fec00
 {
     bool BGSTerrainNode_GetPointIsInNode(int a1);
 };
-struct Unk006fec90_Class
+struct BGSTerrainNode_View9 // src: XBOX_DEBUG_PDB 0x829a51d0 (old: Unk006fec90_Class)
 {
     int BGSTerrainNode_GetChunkForPoint(int aPoint);
     bool BGSTerrainNode_GetPointIsInNode(int a1);
@@ -1097,7 +1097,7 @@ struct Unk006fec90_Class
     int m_iWordAt04;
     int m_5;
     int m_6;
-    Unk006fec90* m_pItems[4];
+    BGSTerrainNode_View26* m_pItems[4];
 };
 // Steam SDK import (called through the IAT in the original)
 extern "C" __declspec(dllimport) void __cdecl SteamAPI_RunCallbacks();
@@ -1105,7 +1105,7 @@ struct FUN_006ff860_Class
 {
     void SteamAPI_RunCallbacks_();
 };
-struct FUN_006ffb90_Class
+struct ImageSpaceEffectCinematic_View2 // src: XBOX_RETAIL_PDB 0x82921130 (old: FUN_006ffb90_Class)
 {
     void __thiscall SetParams(int a1, int a2);
 };
@@ -1117,7 +1117,7 @@ struct FUN_006ff9f0 : FUN_006ff970_Class
 };
 struct FUN_006ffa70 : FUN_006ff970_Class
 {
-    int __thiscall ProcessAndReturnValue_006ffc20(int a1, int a2);
+    int __thiscall CCallback_Register(int a1, int a2);
     int m_i;
     int m_iUnknownValue;
     FUN_006ffa70(int a1, int a2);
@@ -1131,9 +1131,9 @@ struct FUN_006e22d0_Class
 struct Elem4
 {
     int m_uiFilterValue;
-    void __thiscall FUN_008228f0(int a1);
+    void __thiscall NiPointer_ScalarDeletingDestructor(int a1);
 };
-struct FUN_006ec5b0_Class
+struct BSTCommonStaticMessageQueue // src: XBOX_RETAIL_PDB 0x824d03e0 (old: FUN_006ec5b0_Class)
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1142,7 +1142,7 @@ struct FUN_006ec5b0_Class
     unsigned int m_40c;
     unsigned int m_uiEdgeIndex;
 
-    bool __thiscall UpdateState_006ec5b0(Helper62d0* aMessage);
+    bool __thiscall DoTryPop(Helper62d0* aMessage);
 };
 struct FUN_006ee050_Class
 {
@@ -1162,7 +1162,7 @@ struct FUN_006f02e0_Node
     unsigned int* p0;
     unsigned int* p1;
 };
-struct FUN_006f02e0_Class
+struct PathSmoother_View14 // src: XBOX_DEBUG_PDB 0x8298a9f0 (old: FUN_006f02e0_Class)
 {
     void PathSmoother_SetLeftRightShrunkLocations();
 };
@@ -1183,7 +1183,7 @@ struct FUN_006f23d0_Class
     unsigned int m_iElementCount;
     unsigned int m_pRayCursor;
 
-    void __thiscall FUN_006f23d0(unsigned int index, void*& value);
+    void __thiscall BSSimpleArray_Insert(unsigned int index, void*& value);
 };
 struct S006949d0
 {
@@ -1225,21 +1225,21 @@ struct EdgeArr
 };
 struct H2 : public EdgeArr
 {
-    void __thiscall UpdateState_006a8890(int, int);
+    void __thiscall BSSimpleArray_SetSize_6(int, int);
 };
-struct FUN_006f4230_Class
+struct AStarSearch_View21 // src: XBOX_RETAIL_PDB 0x8224de48 (old: FUN_006f4230_Class)
 {
     bool __thiscall CopyNodeListToArrays(FUN_006f4230_Node*, H2*, FUN_006f4480_Class*);
 };
 struct ScrapHeapBuffer;
 void* __cdecl Runtime_ForwardCall_006a1f90(unsigned int, ScrapHeapBuffer*);
-struct FUN_006f47f0_Class
+struct AStarNodeHeap_View3 // src: XBOX_RETAIL_PDB 0x824d85d0 (confidence: medium) (old: FUN_006f47f0_Class)
 {
     void* __thiscall Constructor();
 };
-struct FUN_006f4340_Class : public ScrapHeapBuffer
+struct AStarNodeHeap_View : public ScrapHeapBuffer // src: XBOX_RETAIL_PDB 0x824d85d0 (old: FUN_006f4340_Class)
 {
-    void* __thiscall ProcessAndReturnValue_006f4340();
+    void* __thiscall AllocateNode();
 };
 struct FUN_006f4430_Class
 {
@@ -1276,27 +1276,27 @@ struct TargetObject
     void __thiscall AssignValue(void* a1);
     void __thiscall BGSTerrainChunk_OnLoadFinished();
 };
-struct FUN_006fe920_Class
+struct BGSTerrainNode_View17 // src: XBOX_RETAIL_PDB 0x824e05b8 (old: FUN_006fe920_Class)
 {
     BGSTerrainManager* m_terrainManager;
     int m_iValueAtOffset04;
     unsigned char m_ucUnknownByte[0x18];
-    FUN_006fea10_Class* m_object20;
-    FUN_006fea10_Class* m_object24;
-    FUN_006fea10_Class* m_object28;
-    FUN_006fea10_Class* m_object2c;
+    BGSTerrainNode_View5* m_object20;
+    BGSTerrainNode_View5* m_object24;
+    BGSTerrainNode_View5* m_object28;
+    BGSTerrainNode_View5* m_object2c;
 
     bool __thiscall BGSTerrainNode_CheckMeshSolidUnderMe(bool abCheckIfLoadedOnly);
 };
-struct FUN_006fed30_Callee
+struct BGSTerrainNode_View19 // src: XBOX_RETAIL_PDB 0x824e0870 (old: FUN_006fed30_Callee)
 {
     int __thiscall BGSTerrainNode_GetTreeBlockForPoint(int aPoint);
 };
-struct FUN_006fed30_Class
+struct BGSTerrainNode_View20 // src: XBOX_RETAIL_PDB 0x824e0870 (old: FUN_006fed30_Class)
 {
     int __thiscall BGSTerrainNode_GetTreeBlockForPoint(int aPoint);
 };
-struct LocalUnk006fec90_Class
+struct BGSTerrainNode_View24 // src: XBOX_DEBUG_PDB 0x829a51d0 (old: LocalUnk006fec90_Class)
 {
     bool __thiscall BGSTerrainNode_GetPointIsInNode(int a1);
 };
@@ -1317,7 +1317,7 @@ struct FUN_006e0f20_Class
 
     FUN_006e0f20_Class* __thiscall ConstructHashTable(unsigned int hashSize);
 };
-struct FUN_006e12c0_Class
+struct BSSimpleArray_View34 // src: XBOX_RETAIL_PDB 0x824b8700 (confidence: medium) (old: FUN_006e12c0_Class)
 {
     virtual void v0();
     virtual int v1(int requested);
@@ -1326,33 +1326,33 @@ struct FUN_006e12c0_Class
     int currentData;
     int reserved08;
     int cachedKey;
-    void __thiscall ProcessEntries_006d07d0(int replacement, int previous, int previousKey);
+    void __thiscall _MoveItems(int replacement, int previous, int previousKey);
     void __thiscall FUN_006a8500();
     void __thiscall SetData(int newData, int searchKey);
 };
-struct FUN_004968b0
+struct NiRefObject_View5 // src: XBOX_DEBUG_PDB 0x825b1fb8 (old: FUN_004968b0)
 {
-    virtual ~FUN_004968b0();
+    virtual ~NiRefObject_View5();
     int referenceCount;
-    FUN_004968b0();
+    NiRefObject_View5();
 };
-struct FUN_006e2080
+struct NiTMap_View149 // src: XBOX_RETAIL_PDB 0x824c8378 (old: FUN_006e2080)
 {
     int data;
     int count;
     int capacity;
     int allocation;
     int flags;
-    FUN_006e2080(unsigned int size);
-    ~FUN_006e2080();
+    NiTMap_View149(unsigned int size);
+    ~NiTMap_View149();
 };
-struct FUN_0042f800
+struct BSSimpleArray_View12 // src: XBOX_DEBUG_PDB 0x824e31d0 (old: FUN_0042f800)
 {
     int x;
     int y;
     int z;
     int w;
-    FUN_0042f800();
+    BSSimpleArray_View12();
 };
 struct Position3
 {
@@ -1360,10 +1360,10 @@ struct Position3
     int y;
     int z;
 };
-struct FUN_006e1370 : FUN_004968b0
+struct PathingLOSMap_View : NiRefObject_View5 // src: EXE 0x0106cf5c (old: FUN_006e1370)
 {
-    FUN_006e2080 items;
-    FUN_0042f800 range;
+    NiTMap_View149 items;
+    BSSimpleArray_View12 range;
     int value2c;
     int value30;
     int value34;
@@ -1371,10 +1371,10 @@ struct FUN_006e1370 : FUN_004968b0
     bool option39;
     Position3 position;
     float size;
-    FUN_006e1370(Position3 coordinates, float dimension);
-    virtual ~FUN_006e1370();
+    PathingLOSMap_View(Position3 coordinates, float dimension);
+    virtual ~PathingLOSMap_View();
 };
-struct FUN_006dcbb0
+struct PathingLocation_View2 // src: XBOX_RETAIL_PDB 0x824c4820 (old: FUN_006dcbb0)
 {
     int unk00;
     int unk04;
@@ -1386,20 +1386,20 @@ struct FUN_006dcbb0
     int unk1C;
     int unk20;
     int unk24;
-    FUN_006dcbb0();
-    ~FUN_006dcbb0();
+    PathingLocation_View2();
+    ~PathingLocation_View2();
 };
 struct FUN_006e2210
 {
     int m_00;
-    FUN_006dcbb0 m_04;
-    ref_006815c0 m_2c;
+    PathingLocation_View2 m_04;
+    NiPoint3_View264 m_2c;
     int unk30;
     int unk34;
     int m_38;
     FUN_006e2210();
 };
-struct FUN_006e3d30_cls
+struct BSSimpleArray_View35 // src: XBOX_DEBUG_PDB 0x829748f8 (old: FUN_006e3d30_cls)
 {
     virtual void v0();
     virtual int v1(int a);
@@ -1409,7 +1409,7 @@ struct FUN_006e3d30_cls
     int m_08;
     int m_0c;
     void BSSimpleArray_PathingAvoidNode_1024_ReallocateBuffer(int aiNewSize, int aiCopyCount);
-    void ProcessEntries_006e3e70(int a, int b, int c);
+    void _MoveItems(int a, int b, int c);
     void FUN_006a8500();
 };
 struct TESObjectCELL_s
@@ -1556,7 +1556,7 @@ struct PathObj_s
     void Setup();
     bool PathingSearchRayCast_InitRayCasts();
 };
-class FUN_006e6db0_cls;
+class PathingSearchRayCast_View;
 class FUN_006e6db0_ObjectBase
 {
   public:
@@ -1564,7 +1564,7 @@ class FUN_006e6db0_ObjectBase
     virtual void Release(int flags);
 };
 void FreeObjectMemory(void* apPtr);
-class FUN_006e6db0_cls
+class PathingSearchRayCast_View // src: XBOX_DEBUG_PDB 0x82978648 (old: FUN_006e6db0_cls)
 {
   public:
     int unk00;
@@ -1605,11 +1605,11 @@ class FUN_006e6db0_cls
     void FlushChildren();
     void PathingSearchRayCast_CleanUpRayCasts();
 };
-struct FUN_006e7190_Helper30
+struct hkpWorldRayCastOutput_View4 // src: XBOX_DEBUG_PDB 0x82819d08 (old: FUN_006e7190_Helper30)
 {
     void Tick();
 };
-struct FUN_006e7190_Target
+struct bhkPickData_View6 // src: XBOX_DEBUG_PDB 0x825c5990 (old: FUN_006e7190_Target)
 {
     int unk00;
     int unk04;
@@ -1623,11 +1623,11 @@ struct FUN_006e7190_Target
     int unk24;
     int unk28;
     int unk2C;
-    FUN_006e7190_Helper30 m_30;
+    hkpWorldRayCastOutput_View4 m_30;
     void Foo(int a);
     void Bar(int a);
 };
-struct FUN_006e7190_Helper84
+struct hkpClosestRayHitCollector_View4 // src: XBOX_DEBUG_PDB 0x82819cd0 (old: FUN_006e7190_Helper84)
 {
     void Tick2();
 };
@@ -1683,9 +1683,9 @@ struct FUN_006e7190_Dispatch
     virtual void v047() = 0;
     virtual void v048() = 0;
     virtual void v049() = 0;
-    virtual unsigned char Check(FUN_006e7190_Target* p) = 0;
+    virtual unsigned char Check(bhkPickData_View6* p) = 0;
 };
-struct FUN_006e7190_cls
+struct PathingSearchRayCast_View5 // src: XBOX_RETAIL_PDB 0x824ccdb0 (old: FUN_006e7190_cls)
 {
     int unk00;
     int unk04;
@@ -1719,8 +1719,8 @@ struct FUN_006e7190_cls
     int unk74;
     int unk78;
     FUN_006e7190_Dispatch* m_7c;
-    FUN_006e7190_Target* m_80;
-    FUN_006e7190_Helper84* m_84;
+    bhkPickData_View6* m_80;
+    hkpClosestRayHitCollector_View4* m_84;
     int m_88;
     bool UpdateAndCheck(void* a1, void* a2);
 };
@@ -1758,7 +1758,7 @@ class FUN_006e9570_cls
 };
 void* __cdecl operator new(unsigned int, void*);
 void __cdecl operator delete(void*, void*);
-struct FUN_006f4cd0
+struct VirtualPathingNode_View4 // src: XBOX_RETAIL_PDB 0x824d8d88 (old: FUN_006f4cd0)
 {
     int unk00;
     int unk04;
@@ -1772,61 +1772,61 @@ struct FUN_006f4cd0
     int unk24;
     int unk28;
     int unk2c;
-    FUN_006f4cd0();
+    VirtualPathingNode_View4();
 };
-struct FUN_006e95d0_Class
+struct BSSimpleArray_View367 // src: XBOX_DEBUG_PDB 0x8297d4d8 (old: FUN_006e95d0_Class)
 {
-    void __thiscall BSSimpleArray_VirtualPathingNode_1024_ConstructItems(FUN_006f4cd0* apFirstAddr, unsigned int aiCount);
+    void __thiscall BSSimpleArray_VirtualPathingNode_1024_ConstructItems(VirtualPathingNode_View4* apFirstAddr, unsigned int aiCount);
 };
-class FUN_006ecc40
+class BSTFreeList_View4 // src: XBOX_DEBUG_PDB 0x82984ad0 (confidence: medium) (old: FUN_006ecc40)
 {
   public:
-    virtual ~FUN_006ecc40();
+    virtual ~BSTFreeList_View4();
     int value04;
     int value08;
-    FUN_006ecc40();
+    BSTFreeList_View4();
 };
-class FUN_006ed0e0
+class TutorialMenu_View2 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: FUN_006ed0e0)
 {
   public:
     int value00;
     int value04;
     int value08;
-    FUN_006ed0e0();
-    ~FUN_006ed0e0();
+    TutorialMenu_View2();
+    ~TutorialMenu_View2();
 };
-class FUN_006ec000 : public FUN_006ecc40
+class BSTStaticFreeList_View : public BSTFreeList_View4 // src: XBOX_DEBUG_PDB 0x82981db0 (old: FUN_006ec000)
 {
   public:
-    FUN_006ed0e0 nodes[256];
+    TutorialMenu_View2 nodes[256];
 
-    FUN_006ec000();
-    virtual ~FUN_006ec000();
-    void InitElementList(unsigned int count, FUN_006ed0e0* entries);
+    BSTStaticFreeList_View();
+    virtual ~BSTStaticFreeList_View();
+    void InitElementList(unsigned int count, TutorialMenu_View2* entries);
 };
-extern int DAT_0106d698;
-struct FUN_006ec2e0_Elem
+extern int BSTCommonMessageQueue_vftable; // src: EXE 0x0106d698 (old: DAT_0106d698)
+struct NiPoint3_View208 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: FUN_006ec2e0_Elem)
 {
     int unk00;
     int unk04;
-    FUN_006ec2e0_Elem* next;
+    NiPoint3_View208* next;
     int __thiscall FUN_006815c0();
 };
 struct FUN_006ec2e0_Free
 {
-    void __thiscall PrepareNodeAndPushFront(FUN_006ec2e0_Elem*& e);
+    void __thiscall PrepareNodeAndPushFront(NiPoint3_View208*& e);
 };
-struct FUN_006ec2e0_Out
+struct PathingMessage_View // src: XBOX_DEBUG_PDB 0x8297f148 (old: FUN_006ec2e0_Out)
 {
-    void __thiscall AssignFields_006eaa00(int value);
+    void __thiscall OperatorAssign(int value);
 };
-struct FUN_006ec2e0_Class
+struct BSTCommonLLMessageQueue_View8 // src: XBOX_RETAIL_PDB 0x824d0e58 (old: FUN_006ec2e0_Class)
 {
     int unk00;
     int unk04;
     FUN_006ec2e0_Free* freeList;
-    FUN_006ec2e0_Elem* head;
-    bool __thiscall PopHead(FUN_006ec2e0_Out* aMessage);
+    NiPoint3_View208* head;
+    bool __thiscall PopHead(PathingMessage_View* aMessage);
 };
 void* operator new(unsigned int size, void* where);
 void operator delete(void* p, void* where);
@@ -1866,9 +1866,9 @@ struct FUN_006ec900_Class
     RecursiveSpinLock lock;
     bool VisitUntilFound(int a1);
 };
-struct FUN_006ecce0_Class
+struct RaceSexMenu_MenuOption_View2 // src: XBOX_DEBUG_PDB 0x82a99810 (old: FUN_006ecce0_Class)
 {
-    void __thiscall FUN_007b3fa0(unsigned int);
+    void __thiscall RaceSexMenu_MenuOption_ScalarDeletingDestructor(unsigned int);
     void __thiscall ForwardCall_006ecce0();
 };
 struct SpawnedBase
@@ -1886,13 +1886,13 @@ struct SpawnedElem
     SpawnedElem();
     ~SpawnedElem();
 };
-class FUN_006ece90 : public SpawnedBase
+class BSTStaticFreeList_View2 : public SpawnedBase // src: XBOX_RETAIL_PDB 0x824cfef0 (old: FUN_006ece90)
 {
   public:
     SpawnedElem m_0c[0x100];
 
-    FUN_006ece90();
-    virtual ~FUN_006ece90();
+    BSTStaticFreeList_View2();
+    virtual ~BSTStaticFreeList_View2();
     void InitElementList(unsigned int count, SpawnedElem* arr);
 };
 struct FUN_006ed040_Elem
@@ -1932,18 +1932,18 @@ struct LocationContext_006edd30
     unsigned short flags;
     unsigned int formID;
 };
-struct ContextProvider_006edd30
+struct BSSimpleArray_View224 // src: XBOX_DEBUG_PDB 0x82948238 (confidence: medium) (old: ContextProvider_006edd30)
 {
     LocationContext_006edd30* BSSimpleArray_NiPoint3_1024_GetFirst();
 };
-struct PointerList_006edd30
+struct BSSimpleArray_View200 // src: XBOX_DEBUG_PDB 0x82948328 (confidence: medium) (old: PointerList_006edd30)
 {
     void* entries;
     unsigned int capacity;
     unsigned int size;
     unsigned int flags;
     unsigned int revision;
-    unsigned int* FUN_006f2270();
+    unsigned int* BSSimpleArray_GetLast();
     void FUN_007cb2e0(void**);
 };
 struct Location_006edd30
@@ -1958,7 +1958,7 @@ struct Location_006edd30
     unsigned int stamp;
     unsigned short index;
     unsigned short flags;
-    PointerList_006edd30 relatedPaths;
+    BSSimpleArray_View200 relatedPaths;
 };
 struct PathEdge_006edd30
 {
@@ -1998,7 +1998,7 @@ struct Path_006edd30
     PathEdge_006edd30* startEdge;
     PathEdge_006edd30* finishEdge;
 };
-struct FUN_006edd30_shell
+struct PathSmoother_View3 // src: XBOX_DEBUG_PDB 0x829878a8 (old: FUN_006edd30_shell)
 {
     unsigned int unknown00;
     unsigned int unknown04;
@@ -2009,22 +2009,22 @@ struct FUN_006edd30_shell
     unsigned int unknown18;
     unsigned int unknown1C;
     PositionCollection_006edd30* positions;
-    ContextProvider_006edd30* contexts;
+    BSSimpleArray_View224* contexts;
     unsigned int unknown28;
     unsigned int unknown2C;
     unsigned int unknown30;
     unsigned int unknown34;
     unsigned int unknown38;
     unsigned int unknown3C;
-    PointerList_006edd30 starts;
-    PointerList_006edd30 ends;
-    PointerList_006edd30 startEdges;
-    PointerList_006edd30 endEdges;
-    PointerList_006edd30 paths;
-    Location_006edd30* AllocateStorage_006edc40();
+    BSSimpleArray_View200 starts;
+    BSSimpleArray_View200 ends;
+    BSSimpleArray_View200 startEdges;
+    BSSimpleArray_View200 endEdges;
+    BSSimpleArray_View200 paths;
+    Location_006edd30* PathSmoother_CreateVert();
     PathEdge_006edd30* CreateSize28();
     Path_006edd30* CreateObject();
-    void UpdateState_006edd30(const Position_006edd30* start, const Position_006edd30* finish);
+    void AddFirstEdge(const Position_006edd30* start, const Position_006edd30* finish);
 };
 extern unsigned int DAT_010a2720;
 void* __cdecl operator new(unsigned int size, void* place);
@@ -2052,10 +2052,10 @@ struct FUN_006edfc0_Host
     int unk24;
     int unk28;
     int unk2c;
-    FUN_00aa54a0_s allocator;
+    ScrapHeap_View allocator;
     void* __thiscall CreateSize28();
 };
-struct Heap_006ee070
+struct ScrapHeap_View10 // src: XBOX_RETAIL_PDB 0x822342a0 (old: Heap_006ee070)
 {
     void* __thiscall Allocate(unsigned int size, unsigned int flags);
 };
@@ -2069,7 +2069,7 @@ struct FUN_006ee070_obj
 struct FUN_006ee070_cls
 {
     char unk00[0x30];
-    Heap_006ee070 m_pStreamAllocator;
+    ScrapHeap_View10 m_pStreamAllocator;
     void* __thiscall CreateObject();
 };
 struct S0069a690
@@ -2091,9 +2091,9 @@ template <class T> struct LocalArray
     unsigned FUN_0044ddc0();
     unsigned FUN_007cb2e0(T&);
     T& GetFirstForm();
-    T& FUN_006f2270();
-    void FUN_006f2290(unsigned, bool);
-    void FUN_006f23d0(unsigned, T&);
+    T& BSSimpleArray_GetLast();
+    void BSSimpleArray_SetSize_9(unsigned, bool);
+    void BSSimpleArray_Insert(unsigned, T&);
 };
 struct Node
 {
@@ -2115,12 +2115,12 @@ struct Edge
     Edge* right;
 };
 bool __cdecl NavMeshMath_Find2DIntersection(const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*);
-struct FUN_006ee740_Class
+struct PathSmoother_View2 // src: XBOX_DEBUG_PDB 0x829878a8 (old: FUN_006ee740_Class)
 {
     int unk0, unk4, unk8, unkC, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
     LocalArray<Node*> nodesA, nodesB;
     LocalArray<Edge*> edgesA, edgesB, edgesC;
-    Node* AllocateStorage_006edc40();
+    Node* PathSmoother_CreateVert();
     Edge* CreateSize28();
     Edge* CreateObject();
     void SetEntry(unsigned, Edge*, bool);
@@ -2139,7 +2139,7 @@ struct FUN_006eec00_Entry
 };
 struct FUN_006eec00_Array
 {
-    void FUN_006f23d0(unsigned int index, void*& value);
+    void BSSimpleArray_Insert(unsigned int index, void*& value);
     unsigned int FUN_0044ddc0();
     FUN_006eec00_Entry** FUN_00877a30(unsigned int index);
 };
@@ -2171,7 +2171,7 @@ struct IndexedRecord
 };
 struct IndexCollection
 {
-    void __thiscall FUN_006f23d0(unsigned int first, unsigned int* last);
+    void __thiscall BSSimpleArray_Insert(unsigned int first, unsigned int* last);
     unsigned int __thiscall FUN_0044ddc0();
     IndexedRecord** __thiscall FUN_00877a30(unsigned int index);
 };
@@ -2191,7 +2191,7 @@ struct A08
 {
     int unk00, unk04, unk08, unk0c, unk10;
     N08*& GetFirstForm();
-    N08*& FUN_006f2270();
+    N08*& BSSimpleArray_GetLast();
     unsigned int FUN_0044ddc0();
 };
 struct F08
@@ -2221,22 +2221,22 @@ struct Elem_6f03a0
     Pt_6f03a0 pos20;
     Pt_6f03a0 pos2c;
 };
-struct Arr_6f03a0
+struct ItemChange_View16 // src: XBOX_DEBUG_PDB 0x824b0950 (old: Arr_6f03a0)
 {
     unsigned int GetSize();
     Elem_6f03a0*& GetAt(unsigned int i);
 };
-struct Host_6f03a0
+struct PathSmoother_View16 // src: XBOX_DEBUG_PDB 0x8298aaf0 (old: Host_6f03a0)
 {
     int unk[36];
-    Arr_6f03a0 arr90;
+    ItemChange_View16 arr90;
     void PathSmoother_ComputeCenters();
 };
-struct S_00aa42e0_Mgr
+struct MemoryManager_View81 // src: XBOX_RETAIL_PDB 0x8220af80 (old: S_00aa42e0_Mgr)
 {
-    void* __thiscall FUN_00aa42e0();
+    void* __thiscall MemoryManager_GetThreadScrapHeap();
 };
-S_00aa42e0_Mgr* __cdecl MemoryManager_Instance();
+MemoryManager_View81* __cdecl MemoryManager_Instance();
 struct S_006f2510_Base
 {
     int unk04;
@@ -2246,37 +2246,37 @@ struct S_006f2510_Base
     virtual ~S_006f2510_Base();
     void __thiscall BSSimpleArray_float_1024_InitialSetup(unsigned int a, unsigned int b);
 };
-struct FUN_006f2510 : S_006f2510_Base
+struct BSScrapArray_View84 : S_006f2510_Base // src: XBOX_DEBUG_PDB 0x8298db20 (old: FUN_006f2510)
 {
     void* unk10;
-    FUN_006f2510(unsigned int a, unsigned int b, void* heap);
-    virtual ~FUN_006f2510();
+    BSScrapArray_View84(unsigned int a, unsigned int b, void* heap);
+    virtual ~BSScrapArray_View84();
 };
-class Base_6f33b0
+class AStarSearch_View9 // src: XBOX_DEBUG_PDB 0x82991d00 (old: Base_6f33b0)
 {
   public:
     virtual void v00();
     int unk04;
     int unk08;
     int unk0C;
-    Base_6f33b0();
-    ~Base_6f33b0();
+    AStarSearch_View9();
+    ~AStarSearch_View9();
 };
-class Member_6f33b0_2064
+class PathingLocation_View16 // src: XBOX_RETAIL_PDB 0x824c4820 (old: Member_6f33b0_2064)
 {
   public:
     int m_00;
-    Member_6f33b0_2064();
-    ~Member_6f33b0_2064();
+    PathingLocation_View16();
+    ~PathingLocation_View16();
 };
-class Member_6f33b0_20a4
+class BSSimpleArray_View492 // src: XBOX_DEBUG_PDB 0x827a3c98 (old: Member_6f33b0_20a4)
 {
   public:
     int m_00;
-    Member_6f33b0_20a4();
-    ~Member_6f33b0_20a4();
+    BSSimpleArray_View492();
+    ~BSSimpleArray_View492();
 };
-class FUN_006f33b0_cls : public Base_6f33b0
+class TeleportDoorSearch_View2 : public AStarSearch_View9 // src: EXE 0x0106d8fc (old: FUN_006f33b0_cls)
 {
   public:
     virtual void v00();
@@ -2539,14 +2539,14 @@ class FUN_006f33b0_cls : public Base_6f33b0
     int unk2010, unk2014, unk2018, unk201C, unk2020, unk2024, unk2028, unk202C, unk2030, unk2034, unk2038, unk203C,
         unk2040, unk2044, unk2048, unk204C;
     int unk2050, unk2054, unk2058, unk205C, unk2060;
-    Member_6f33b0_2064 m_2064;
+    PathingLocation_View16 m_2064;
     int unk2068, unk206C, unk2070, unk2074, unk2078, unk207C, unk2080, unk2084, unk2088, unk208C, unk2090, unk2094,
         unk2098, unk209C, unk20A0;
-    Member_6f33b0_20a4 m_20a4;
+    BSSimpleArray_View492 m_20a4;
 
-    FUN_006f33b0_cls();
+    TeleportDoorSearch_View2();
 };
-extern unsigned int DAT_0106d90c;
+extern unsigned int AStarSearch_vftable; // src: EXE 0x0106d90c (old: DAT_0106d90c)
 struct FUN_006f4320
 {
     unsigned int m_pTreeNode;
@@ -2556,28 +2556,28 @@ struct FUN_006f4320
     FUN_006f4320();
     ~FUN_006f4320();
 };
-struct FUN_006b3de0
+struct AStarQueue_View3 // src: XBOX_DEBUG_PDB 0x82913a68 (confidence: medium) (old: FUN_006b3de0)
 {
     unsigned int m_entries[2040];
-    FUN_006b3de0();
-    ~FUN_006b3de0();
+    AStarQueue_View3();
+    ~AStarQueue_View3();
 };
 struct FUN_006b9470
 {
     unsigned int m_auiBitFieldWords[21];
     FUN_006b9470();
 };
-struct FUN_006f3bd0
+struct AStarSearch_View18 // src: XBOX_DEBUG_PDB 0x82991d00 (old: FUN_006f3bd0)
 {
     unsigned int* m_ppVirtualMethodTable;
     FUN_006f4320 m_pStreamAllocator;
-    FUN_006b3de0 m_entries;
+    AStarQueue_View3 m_entries;
     FUN_006b9470 m_lookup;
     unsigned int m_uiItemCount;
     unsigned int m_pRayCursor;
     unsigned int m_uiEdgeIndex;
     unsigned char m_sState;
-    FUN_006f3bd0();
+    AStarSearch_View18();
 };
 struct S_006f3d00_Vec3
 {
@@ -2589,12 +2589,12 @@ struct S_006f3d00_Node
     float unk4;
     S_006f3d00_Vec3 unk8;
 };
-struct S_006f3d00_List
+struct AStarQueue_View7 // src: XBOX_DEBUG_PDB 0x82992aa8 (confidence: medium) (old: S_006f3d00_List)
 {
     int unk0;
     void InsertNode(S_006f3d00_Node* node);
 };
-struct S_006f3d00_Obj
+struct AStarSearch_View7 // src: XBOX_RETAIL_PDB 0x824d8758 (old: S_006f3d00_Obj)
 {
     int unk0, unk4, unk8, unkc, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
@@ -2848,7 +2848,7 @@ struct S_006f3d00_Obj
         unk1fb0, unk1fb4, unk1fb8, unk1fbc;
     int unk1fc0, unk1fc4, unk1fc8, unk1fcc, unk1fd0, unk1fd4, unk1fd8, unk1fdc, unk1fe0, unk1fe4, unk1fe8, unk1fec,
         unk1ff0;
-    S_006f3d00_List unk1ff4;
+    AStarQueue_View7 unk1ff4;
     int unk1ff8, unk1ffc, unk2000, unk2004, unk2008, unk200c, unk2010, unk2014, unk2018, unk201c, unk2020, unk2024,
         unk2028, unk202c, unk2030, unk2034;
     int unk2038, unk203c, unk2040, unk2044, unk2048, unk204c;
@@ -2936,8 +2936,8 @@ struct DTB_MemContext
     ~DTB_MemContext();
 };
 extern int DAT_011d859c;
-extern int DAT_011d8598;
-struct FUN_006f7540;
+extern int BGSDistantTreeBlock_uiBlockCount; // src: XBOX_RETAIL_PDB 0x830712b0 (old: DAT_011d8598)
+struct BGSDistantTreeBlock_View5;
 struct DTB_LoadTask : DTB_Task
 {
     int unk04;
@@ -2957,9 +2957,9 @@ struct DTB_LoadTask : DTB_Task
     int unk3C;
     int unk40;
     int unk44;
-    DTB_LoadTask(FUN_006f7540* block, DTB_Ref* ref, int x, int y, int lod, int flags);
+    DTB_LoadTask(BGSDistantTreeBlock_View5* block, DTB_Ref* ref, int x, int y, int lod, int flags);
 };
-struct FUN_006f7540
+struct BGSDistantTreeBlock_View5 // src: XBOX_RETAIL_PDB 0x824dc138 (old: FUN_006f7540)
 {
     DTB_TaskPtr m_spTask;
     DTB_List m_kNode;
@@ -2969,9 +2969,9 @@ struct FUN_006f7540
     DTB_Ref* m_pReference;
     bool m_bLoadComplete;
     bool m_bAttached;
-    FUN_006f7540(DTB_Ref* ref, int lod, short x, short y);
+    BGSDistantTreeBlock_View5(DTB_Ref* ref, int lod, short x, short y);
 };
-extern int DAT_011d8598;
+extern int BGSDistantTreeBlock_uiBlockCount; // src: XBOX_RETAIL_PDB 0x830712b0 (old: DAT_011d8598)
 struct Sub_b9266A
 {
     unsigned int m_00;
@@ -2980,54 +2980,54 @@ struct Sub_b9266A
     unsigned int m_0c;
     ~Sub_b9266A();
 };
-struct Sub_b9266B
+struct BSMap_View19 // src: XBOX_DEBUG_PDB 0x8299cb70 (old: Sub_b9266B)
 {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
     unsigned int m_0c;
-    ~Sub_b9266B();
+    ~BSMap_View19();
 };
-struct Sub_b9266C
+struct BSMap_View20 // src: XBOX_DEBUG_PDB 0x8299d0e8 (old: Sub_b9266C)
 {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
     unsigned int m_0c;
-    ~Sub_b9266C();
+    ~BSMap_View20();
 };
-struct Sub_b9266D
+struct BSSimpleArray_View511 // src: XBOX_DEBUG_PDB 0x824f3b68 (old: Sub_b9266D)
 {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
     unsigned int m_0c;
-    ~Sub_b9266D();
+    ~BSSimpleArray_View511();
 };
-struct Helper_b9266
+struct BSTaskManager_View11 // src: XBOX_RETAIL_PDB 0x82295188 (old: Helper_b9266)
 {
     int unk00;
     void Fn(unsigned int apTask, int apTaskOwner);
 };
-extern Helper_b9266* DAT_01202d98;
+extern BSTaskManager_View11* pIOManager; // src: XBOX_RETAIL_PDB 0x8308f788 (old: DAT_01202d98)
 class Base_b9266
 {
   public:
     unsigned int m_00;
     ~Base_b9266();
 };
-class FUN_006f76b0_cls : public Base_b9266
+class BGSDistantTreeBlock_View : public Base_b9266 // src: XBOX_RETAIL_PDB 0x824dd8f8 (old: FUN_006f76b0_cls)
 {
   public:
     Sub_b9266A m_04;
-    Sub_b9266B m_14;
-    Sub_b9266C m_24;
-    Sub_b9266D m_34;
+    BSMap_View19 m_14;
+    BSMap_View20 m_24;
+    BSSimpleArray_View511 m_34;
     void ClearEntries();
     void BGSDistantTreeBlock_ClearQueuedTrees();
     unsigned int Modelloader_GetReferencedThis();
     void AssignTaskReference(int aFlag);
-    ~FUN_006f76b0_cls();
+    ~BGSDistantTreeBlock_View();
 };
 struct S_006f9c20_Elem
 {
@@ -3039,9 +3039,9 @@ struct S_006f9c20_Elem
     float unk14;
     float unk18;
     float unk1c;
-    void FUN_006f9d90(const S_006f9c20_Elem* a1);
+    void BGSDistantTreeBlock_InstanceData_OperatorAssign(const S_006f9c20_Elem* a1);
 };
-struct S_006f9c20
+struct D3DXShader_CFragmentRegisterAllocator_View // src: XBOX_RETAIL_PDB 0x82c781e8 (old: S_006f9c20)
 {
     int unk00;
     S_006f9c20_Elem* unk04;
@@ -3069,7 +3069,7 @@ class FNVOwner_cls
   public:
     void ConstructElements(char* base, unsigned int count);
 };
-extern int DAT_011d8624;
+extern int BGSTerrainChunk_ChunksLoaded_View; // src: XBOX_RETAIL_PDB 0x830713c4 (old: DAT_011d8624)
 struct Pair3Pool
 {
     void Done();
@@ -3128,7 +3128,7 @@ class FE550List
   public:
     unsigned int GetCount();
 };
-class FE550Area
+class BGSTerrainNode_View2 // src: XBOX_RETAIL_PDB 0x824e1290 (old: FE550Area)
 {
   public:
     FE550List* m_pkList;
@@ -3159,8 +3159,8 @@ struct GameSettingRef
     float* GetFloat();
 };
 extern "C" double DAT_01017a10;
-extern GameSettingRef DAT_011d877c;
-struct FUN_006fe620_cls
+extern GameSettingRef fBlockLoadDistance; // src: XBOX_RETAIL_PDB 0x83023214 (old: DAT_011d877c)
+struct BGSTerrainNode_View4 // src: XBOX_RETAIL_PDB 0x824e1340 (old: FUN_006fe620_cls)
 {
     int unk00;
     unsigned int m_04;
@@ -3181,13 +3181,13 @@ struct FUN_006fe620_cls
     float Blend(NiPoint2 b, float f, NiPoint2 a);
     bool BGSTerrainNode_ShouldLoadBlock(NiPoint2* p);
 };
-struct S_006fe6d0_Gl
+struct Setting_View50 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: S_006fe6d0_Gl)
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
-extern S_006fe6d0_Gl DAT_011d8724;
+extern Setting_View50 DAT_011d8724;
 extern double DAT_01017a10;
-struct S_006fe6d0
+struct BGSTerrainNode_View7 // src: XBOX_RETAIL_PDB 0x824e13c8 (old: S_006fe6d0)
 {
     int unk0;
     unsigned int unk4;
@@ -3207,13 +3207,13 @@ struct S_006fe6d0
     float ComputeDistanceSquaredToRect(NiPoint2 a, float b, NiPoint2 c);
     bool BGSTerrainNode_ShouldLoadBlockLowPriority(const NiPoint2* p);
 };
-struct S_006fe780_Global
+struct Setting_View51 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: S_006fe780_Global)
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Setting_Float_2();
 };
-extern S_006fe780_Global DAT_011d8788;
+extern Setting_View51 DAT_011d8788;
 extern double DAT_01017a10;
-struct S_006fe780_Foo
+struct BGSTerrainNode_View8 // src: XBOX_RETAIL_PDB 0x824e1450 (old: S_006fe780_Foo)
 {
     int unk00;
     unsigned int unk04;
@@ -3244,7 +3244,7 @@ struct FUN_00974d90_Class
     bool __thiscall IsUnk28Set();
     void __thiscall SetNodeFloat(float value);
 };
-struct FUN_006fea70_Class
+struct BGSTerrainNode_View // src: XBOX_DEBUG_PDB 0x8299ff20 (old: FUN_006fea70_Class)
 {
     void* m_00;
     int m_04;
@@ -3255,7 +3255,7 @@ struct FUN_006fea70_Class
     int m_18;
     int m_1c;
 
-    FUN_006fea70_Class* m_20[4];
+    BGSTerrainNode_View* m_20[4];
 
     unsigned char m_30;
     unsigned char m_31;
@@ -3340,7 +3340,7 @@ struct FnvScaleNode
 };
 extern double DAT_01016968;
 float C6FEC00Abs(float fValue);
-class C6FEC00Cell
+class BGSTerrainNode_View10 // src: XBOX_DEBUG_PDB 0x829a51d0 (old: C6FEC00Cell)
 {
   public:
     int unk00;
@@ -3506,9 +3506,9 @@ class B6FFB20Request
     void UnregisterSteamCallback();
     void SetSourceAndTarget(void* pvSource, void* pvTarget);
 };
-struct FFB90Request;
-extern void(__cdecl* g_pfnFFB90Notify)(FFB90Request* request, int message);
-struct FFB90Request
+struct ImageSpaceEffectCinematic;
+extern void(__cdecl* g_pfnFFB90Notify)(ImageSpaceEffectCinematic* request, int message);
+struct ImageSpaceEffectCinematic // src: XBOX_RETAIL_PDB 0x82921130 (old: FFB90Request)
 {
     int unk00;
     unsigned char m_ucFlags;
@@ -3531,7 +3531,7 @@ struct FUN_006ffc20_shell : FUN_006ff970_Class
     {
         kGameServerCallback = 0
     };
-    void ProcessAndReturnValue_006ffc20(int object, int target);
+    void CCallback_Register(int object, int target);
 };
 struct FUN_006ffda0_cls
 {
@@ -3552,7 +3552,7 @@ struct FUN_006ffda0_cls
     int __thiscall Modelloader_GetReferencedThis();
     int __thiscall BSStringT_char_Length();
 };
-int __cdecl FormHeapFreeAndLog_00401030(int a);
+int __cdecl OperatorDelete(int a);
 int __cdecl ourCalloc(int a, int b);
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 struct LoadedRefPosition
@@ -3587,7 +3587,7 @@ class LoadedRefHolder
     void PathingNode_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 extern double DAT_010240c0;
-float __cdecl FUN_00408840(float value);
+float __cdecl crt_fabs(float value);
 class PathCheck
 {
   public:
@@ -3631,10 +3631,10 @@ struct TraceVector
     float y;
     float z;
     TraceVector ApplyScaled(float) const;
-    TraceVector FUN_00439e90(const TraceVector&) const;
+    TraceVector NiPoint3_OperatorAdd(const TraceVector&) const;
     TraceVector SubtractIntoVector(const TraceVector&) const;
 };
-extern TraceVector DAT_011a9484;
+extern TraceVector NiPoint3_UNIT_Z; // src: XBOX_RETAIL_PDB 0x83043ac8 (old: DAT_011a9484)
 struct TraceReset
 {
     void hkpWorldRayCastOutput_reset();
@@ -3790,33 +3790,33 @@ struct SAArray
     void Free();
     void BSSimpleArray_NavMeshEdgeLocation_1024_Remove(unsigned int auiIndex, bool abShrink);
 };
-struct S_006eaa00
+struct PathingMessage_View2 // src: XBOX_DEBUG_PDB 0x8297f148 (old: S_006eaa00)
 {
     int unk00;
     int unk04;
-    S_006eaa00(S_006eaa00* other);
+    PathingMessage_View2(PathingMessage_View2* other);
 };
-struct FUN_006ece00_Empty
+struct TutorialMenu_View18 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: FUN_006ece00_Empty)
 {
     void __thiscall Clear();
 };
-struct Elem_00483710
+struct TutorialMenu_View13 // src: XBOX_RETAIL_PDB 0x825a58c0 (old: Elem_00483710)
 {
     int unk00;
     int unk04;
     int unk08;
-    ~Elem_00483710();
+    ~TutorialMenu_View13();
 };
 struct Base_006ecf20
 {
     virtual ~Base_006ecf20();
 };
-struct FUN_006ecfa0 : Base_006ecf20
+struct BSTStaticFreeList_View9 : Base_006ecf20 // src: XBOX_DEBUG_PDB 0x829868d0 (old: FUN_006ecfa0)
 {
     int unk04;
     int unk08;
-    Elem_00483710 elements[256];
-    ~FUN_006ecfa0();
+    TutorialMenu_View13 elements[256];
+    ~BSTStaticFreeList_View9();
 };
 // Create a path entry at this position for the current navmesh triangle and register it in both lists.
 struct EDBC0Point3
@@ -3830,7 +3830,7 @@ struct EDBC0Location
     NavMesh* m_pkNavMesh;
     unsigned short m_usTriangle;
 };
-class EDBC0Source
+class BSSimpleArray_View229 // src: XBOX_DEBUG_PDB 0x82911828 (old: EDBC0Source)
 {
   public:
     EDBC0Location* GetLocation();
@@ -3858,7 +3858,7 @@ class EDBC0EntryArray
     int unk0C;
     int unk10;
 };
-class EDBC0Builder
+class PathSmoother_View5 // src: XBOX_RETAIL_PDB 0x824d4ca0 (old: EDBC0Builder)
 {
   public:
     int unk00;
@@ -3867,7 +3867,7 @@ class EDBC0Builder
     int unk14;
     int unk18;
     int unk1C;
-    EDBC0Source* m_pkSource;
+    BSSimpleArray_View229* m_pkSource;
     int unk24;
     int unk28;
     int unk2C;
@@ -4035,13 +4035,13 @@ struct ArrE
     int unk0, unk4, unk8, unkC, unk10;
     EdgeS*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
     EdgeS*& GetFirstForm();
-    EdgeS*& FUN_006f2270();
+    EdgeS*& BSSimpleArray_GetLast();
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
 };
 struct ArrN
 {
     int unk0, unk4, unk8, unkC, unk10;
-    void FUN_006f23d0(unsigned int, NodeS*&);
+    void BSSimpleArray_Insert(unsigned int, NodeS*&);
 };
 struct NodeS
 {
@@ -4068,7 +4068,7 @@ struct HostS
     int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
     ArrN nodesA, nodesB;
     ArrE edgesA, edgesB, edgesC;
-    NodeS* AllocateStorage_006edc40();
+    NodeS* PathSmoother_CreateVert();
     EdgeS* CreateSize28();
     EdgeS* CreateObject();
     void SetEntry(unsigned int, EdgeS*, bool);
@@ -4090,19 +4090,19 @@ struct FNV_006ef920_Temporary
     unsigned int handle;
     FNV_006ef920_Temporary()
     {
-        FUN_0042fb00();
+        NavMeshPtr_Constructor();
     }
     ~FNV_006ef920_Temporary()
     {
-        Object_ForwardCall_0042fa40();
+        NavMeshPtr_Destructor();
     }
-    void FUN_0042fb00();
-    void Object_ForwardCall_0042fa40();
+    void NavMeshPtr_Constructor();
+    void NavMeshPtr_Destructor();
     void* Modelloader_GetReferencedThis();
 };
-struct FNV_006ef920_Serializer
+struct NavMeshInfo_View // src: XBOX_DEBUG_PDB 0x828dec90 (old: FNV_006ef920_Serializer)
 {
-    bool FUN_0069ad00(FNV_006ef920_Temporary*);
+    bool NavMeshInfo_GetNavMesh(FNV_006ef920_Temporary*);
 };
 struct FNV_006ef920_Entry
 {
@@ -4121,7 +4121,7 @@ struct FNV_006ef920_Entry
     unsigned int unk30;
     unsigned int unk34;
     unsigned int unk38;
-    FNV_006ef920_Serializer* serializer;
+    NavMeshInfo_View* serializer;
     unsigned short identifier;
     unsigned short unk42;
     void* extra;
@@ -4129,7 +4129,7 @@ struct FNV_006ef920_Entry
     FNV_006ef920_Nodes* sideA;
     FNV_006ef920_Nodes* sideB;
 };
-struct FNV_006ef920_Record
+struct NavMeshSearchEdge // src: XBOX_DEBUG_PDB 0x8298a028 (old: FNV_006ef920_Record)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -4140,7 +4140,7 @@ struct FNV_006ef920_Record
     unsigned int unk18;
     unsigned int unk1c;
     unsigned int unk20;
-    void FUN_006efd50();
+    void NavMeshSearchEdge_Constructor();
 };
 struct FNV_006ef920_RecordFields
 {
@@ -4151,9 +4151,9 @@ struct FNV_006ef920_RecordFields
 };
 struct FNV_006ef920_Receiver
 {
-    void BSSimpleArray_ParentSpaceNode_1024_Add(FNV_006ef920_Record*);
+    void BSSimpleArray_ParentSpaceNode_1024_Add(NavMeshSearchEdge*);
 };
-struct FNV_006ef920
+struct PathSmoother_View6 // src: XBOX_DEBUG_PDB 0x82989c20 (old: FNV_006ef920)
 {
     FNV_006ef920_Receiver* receiver;
     unsigned int unk04;
@@ -4234,10 +4234,10 @@ struct TargetNavInfo
 };
 extern NiPoint3 DAT_011a946c;
 bool __cdecl Pathing_CheckLineOfSight(PathingLocation&, PathingLocation&, PathingLocation*, void*);
-bool __cdecl FUN_006d7490(PathingLocation&, PathingLocation&, void*, void*);
+bool __cdecl Pathing_CheckLineOfSight_2(PathingLocation&, PathingLocation&, void*, void*);
 struct TargetHost
 {
-    bool UpdateState_006f0050(const NiPoint3&, NiPoint3&, TargetNavInfo*, int, const NiPoint3&, PathingLocation&,
+    bool PathSmoother_PushPoint(const NiPoint3&, NiPoint3&, TargetNavInfo*, int, const NiPoint3&, PathingLocation&,
                       PathingLocation&);
 };
 struct HeightVec
@@ -4388,19 +4388,19 @@ struct PSSolution
     bool IsStraightPath(int aiFirst, int aiLast, PSPoint3& arFrom, PSPoint3& arTo);
     void BuildLocations();
 };
-struct FUN_006815c0
+struct NiPoint3_View // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: FUN_006815c0)
 {
     float x, y, z;
-    FUN_006815c0();
-    FUN_006815c0 SubtractIntoVector(const FUN_006815c0&) const;
-    float FUN_004a7290() const;
+    NiPoint3_View();
+    NiPoint3_View SubtractIntoVector(const NiPoint3_View&) const;
+    float NiPoint3_SqrLength() const;
 };
 struct AvoidObject
 {
     float x, y, z, radius;
     void* object;
     int unk14, unk18, unk1c, unk20;
-    const FUN_006815c0* FUN_006815c0();
+    const NiPoint3_View* FUN_006815c0();
     float FUN_004a7bd0();
 };
 struct AvoidObjects
@@ -4408,26 +4408,26 @@ struct AvoidObjects
     unsigned int FUN_0044ddc0();
     const AvoidObject& BSSimpleArray_PathingAvoidNode_1024_GetAt(unsigned int);
 };
-struct FUN_006240d0
+struct hkSphere_View // src: XBOX_DEBUG_PDB 0x82c09c08 (old: FUN_006240d0)
 {
-    FUN_006815c0 center;
+    NiPoint3_View center;
     float radius;
-    FUN_006240d0();
-    bool FUN_006f1bc0(const FUN_006815c0&);
+    hkSphere_View();
+    bool FUN_006f1bc0(const NiPoint3_View&);
 };
-struct FUN_006f2d80
+struct BSScrapArray_View4 // src: XBOX_DEBUG_PDB 0x8298f328 (old: FUN_006f2d80)
 {
     void* table;
-    FUN_006240d0* data;
+    hkSphere_View* data;
     unsigned int size, capacity;
     void* allocator;
-    FUN_006f2d80();
-    ~FUN_006f2d80();
+    BSScrapArray_View4();
+    ~BSScrapArray_View4();
     unsigned int FUN_0044ddc0();
-    FUN_006240d0* GetElementAddress16(unsigned int);
-    void AppendElement(const FUN_006240d0&);
+    hkSphere_View* GetElementAddress16(unsigned int);
+    void AppendElement(const hkSphere_View&);
 };
-struct FUN_006dd0d0
+struct PathingLocation_View4 // src: XBOX_DEBUG_PDB 0x82656368 (old: FUN_006dd0d0)
 {
     void* table;
     float x, y, z;
@@ -4437,16 +4437,16 @@ struct FUN_006dd0d0
     void* world;
     unsigned int cellKey;
     unsigned short triangle, flags;
-    FUN_006dd0d0(const FUN_006815c0&, const FUN_006dd0d0&);
-    ~FUN_006dd0d0();
-    FUN_006815c0 FUN_005c3420();
+    PathingLocation_View4(const NiPoint3_View&, const PathingLocation_View4&);
+    ~PathingLocation_View4();
+    NiPoint3_View PathingLocation_GetLocation();
 };
 struct AvoidPoints
 {
     unsigned int FUN_0044ddc0();
-    FUN_006dd0d0* FUN_00691750(unsigned int);
+    PathingLocation_View4* FUN_00691750(unsigned int);
     void RemoveRange(unsigned int, unsigned int, int);
-    void InsertPathingLocation(unsigned int, const FUN_006dd0d0&);
+    void InsertPathingLocation(unsigned int, const PathingLocation_View4&);
 };
 struct AvoidPath
 {
@@ -4492,11 +4492,11 @@ struct AvoidPath
     int unk9c;
     int unka0;
     AvoidPoints points;
-    bool PathSmoother_IsSegmentValid(const FUN_006815c0&, const FUN_006815c0&);
+    bool PathSmoother_IsSegmentValid(const NiPoint3_View&, const NiPoint3_View&);
     void ClipPathAgainstObstacles();
 };
-bool NavMeshMath_SegmentCircleIntersection(const FUN_006815c0&, const FUN_006815c0&, const FUN_006815c0&, float);
-bool ComputeCircleTangents(const FUN_006815c0&, float, const FUN_006815c0&, FUN_006815c0*, FUN_006815c0*);
+bool NavMeshMath_SegmentCircleIntersection(const NiPoint3_View&, const NiPoint3_View&, const NiPoint3_View&, float);
+bool ComputeCircleTangents(const NiPoint3_View&, float, const NiPoint3_View&, NiPoint3_View*, NiPoint3_View*);
 // Whether a point lies strictly inside the sphere.
 class C6F1BC0Vector : public NiPoint3
 {
@@ -4542,7 +4542,7 @@ struct PathSegmentArray
     unsigned int FUN_0044ddc0();
     PathSegment& FUN_00691750(unsigned int uiIndex);
 };
-struct FUN_006f1c10_Path
+struct PathSmoother_View7 // src: XBOX_DEBUG_PDB 0x82987250 (old: FUN_006f1c10_Path)
 {
     int unk00;
     int unk04;
@@ -4605,7 +4605,7 @@ struct F1ED0Edge
     F1ED0Vertex* m_pkStart;
     F1ED0Vertex* m_pkEnd;
 };
-class F1ED0EdgeArray
+class ItemChange_View23 // src: XBOX_DEBUG_PDB 0x824b0950 (old: F1ED0EdgeArray)
 {
   public:
     unsigned int GetSize();
@@ -4618,7 +4618,7 @@ class F1ED0EdgeArray
 };
 bool __cdecl F1ED0SegmentsIntersect(const F1ED0Point3& kA0, const F1ED0Point3& kA1, const F1ED0Point3& kB0,
                                     const F1ED0Point3& kB1);
-class F1ED0Area
+class PathSmoother_View8 // src: XBOX_RETAIL_PDB 0x824d3848 (old: F1ED0Area)
 {
   public:
     int unk00;
@@ -4647,8 +4647,8 @@ class F1ED0Area
     int unk5C;
     int unk60;
     int unk64;
-    F1ED0EdgeArray m_kOuterEdges;
-    F1ED0EdgeArray m_kInnerEdges;
+    ItemChange_View23 m_kOuterEdges;
+    ItemChange_View23 m_kInnerEdges;
 
     bool IsSegmentClear(const F1ED0Point3& kStart, const F1ED0Point3& kEnd);
 };
@@ -4675,7 +4675,7 @@ struct Arr1fc0
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
     Elem1fc0** FUN_00877a30(unsigned int);
     unsigned int FUN_0044ddc0();
-    Elem1fc0** FUN_006f2270();
+    Elem1fc0** BSSimpleArray_GetLast();
 };
 bool __cdecl NavMeshMath_IsPointInsideTriangle(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, float&, float, float);
 struct Host1fc0
@@ -4704,11 +4704,11 @@ class Base6F2
 
     void Initialize(unsigned int uiA, unsigned int uiB);
 };
-class FUN_006f2630 : public Base6F2
+class BSScrapArray_View88 : public Base6F2 // src: XBOX_RETAIL_PDB 0x824d3be8 (confidence: medium) (old: FUN_006f2630)
 {
   public:
-    FUN_006f2630(unsigned int uiA, unsigned int uiB, ScrapHeapBuffer* pkHeap);
-    virtual ~FUN_006f2630();
+    BSScrapArray_View88(unsigned int uiA, unsigned int uiB, ScrapHeapBuffer* pkHeap);
+    virtual ~BSScrapArray_View88();
 };
 inline void* __cdecl operator new(unsigned int, void* pvWhere)
 {
@@ -4938,16 +4938,16 @@ struct Search
     bool yielding;
     SearchNode* StepSearch();
 };
-struct FUN_006f4640
+struct BSSimpleArray_View140 // src: XBOX_DEBUG_PDB 0x82993470 (old: FUN_006f4640)
 {
-    virtual ~FUN_006f4640();
+    virtual ~BSSimpleArray_View140();
     void FUN_008454f0(bool);
 };
-struct FUN_006f4690 : FUN_006f4640
+struct BSScrapArray_View97 : BSSimpleArray_View140 // src: XBOX_DEBUG_PDB 0x82993428 (old: FUN_006f4690)
 {
-    virtual ~FUN_006f4690();
+    virtual ~BSScrapArray_View97();
 };
-FUN_006f4640::~FUN_006f4640()
+BSSimpleArray_View140::~BSSimpleArray_View140()
 {
     FUN_008454f0(true);
 }
@@ -4977,7 +4977,7 @@ struct MemScope
     MemScope(int, bool, const char*, int);
     ~MemScope();
 };
-struct FUN_006f5160;
+struct BGSDistantObjectBlock_View;
 struct LoadTask
 {
     virtual void v00();
@@ -5010,23 +5010,23 @@ struct LoadTask
     int unk4c;
     int unk50;
     int unk54;
-    LoadTask(FUN_006f5160*, ObjRef*, int, int, int, int, bool, int);
+    LoadTask(BGSDistantObjectBlock_View*, ObjRef*, int, int, int, int, bool, int);
 };
-struct NodePtr_d0045cec0 : NodePtr
+struct NiPointer_View72 : NodePtr // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: NodePtr_d0045cec0)
 {
-    NodePtr_d0045cec0(void* p = 0) : NodePtr(p)
+    NiPointer_View72(void* p = 0) : NodePtr(p)
     {}
-    ~NodePtr_d0045cec0();
+    ~NiPointer_View72();
     using NodePtr::operator=;
 };
-struct FUN_006f5160
+struct BGSDistantObjectBlock_View // src: XBOX_DEBUG_PDB 0x82995270 (old: FUN_006f5160)
 {
     ObjRef* owner;
-    NodePtr_d0045cec0 node04, node08, node0c, node10, node14;
+    NiPointer_View72 node04, node08, node0c, node10, node14;
     TaskPtr task18, task1c;
     bool flag20, flag21, flag22, flag23, flag24;
     int value28;
-    FUN_006f5160(ObjRef*, int, short, short, bool);
+    BGSDistantObjectBlock_View(ObjRef*, int, short, short, bool);
 };
 struct SceneRelease
 {
@@ -5117,16 +5117,16 @@ struct ReleaseGlobals
     bool TESRegionData_GetPriority();
 };
 extern ReleaseGlobals* g_osGlobals;
-extern int DAT_011d8514;
+extern int BGSDistantObjectBlock_iBlocksLoadedHigh; // src: XBOX_RETAIL_PDB 0x830711d4 (old: DAT_011d8514)
 void NiObjectGarbage_Add(void*);
 void ReleasePending();
-struct FUN_006f5370
+struct BGSDistantObjectBlock_View2 // src: XBOX_RETAIL_PDB 0x824da730 (confidence: medium) (old: FUN_006f5370)
 {
     OwnerHandle* owner;
     SceneHandle scene04, scene08, scene0c, scene10, scene14;
     QueueHandle queue18, queue1c;
     void RunLoop();
-    ~FUN_006f5370();
+    ~BGSDistantObjectBlock_View2();
 };
 struct FUN_006f9060
 {
@@ -5140,13 +5140,13 @@ struct FUN_006f9060
     int unk1c;
     FUN_006f9060();
 };
-struct GlobalObject_00633c90
+struct NiPointer_View // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: GlobalObject_00633c90)
 {
     void* object;
-    GlobalObject_00633c90(int value);
-    ~GlobalObject_00633c90();
-    GlobalObject_00633c90& operator=(void* value);
-    GlobalObject_00633c90& FUN_006e5cc0(const GlobalObject_00633c90& other);
+    NiPointer_View(int value);
+    ~NiPointer_View();
+    NiPointer_View& operator=(void* value);
+    NiPointer_View& FUN_006e5cc0(const NiPointer_View& other);
 };
 struct WorldData
 {
@@ -5159,7 +5159,7 @@ struct OwnerPointer
 {
     WorldPointer* Modelloader_GetReferencedThis();
 };
-struct FUN_006fa210;
+struct BGSTerrainChunk_View3;
 struct FUN_006fb980
 {
     virtual void v00();
@@ -5186,7 +5186,7 @@ struct FUN_006fb980
     int x34;
     int y38;
     int lod3c;
-    FUN_006fa210* owner40;
+    BGSTerrainChunk_View3* owner40;
     WorldData* world44;
     void* node48;
     void* node4c;
@@ -5194,32 +5194,32 @@ struct FUN_006fb980
     void* node54;
     bool flag58;
     int unk5c;
-    FUN_006fb980(FUN_006fa210*, WorldData*, int, int, int);
+    FUN_006fb980(BGSTerrainChunk_View3*, WorldData*, int, int, int);
 };
-struct GlobalObject_00528cb0
+struct BSStringT_View6 // src: XBOX_DEBUG_PDB 0x824a1420 (old: GlobalObject_00528cb0)
 {
     FUN_006fb980* object;
-    GlobalObject_00528cb0(int value);
-    ~GlobalObject_00528cb0();
+    BSStringT_View6(int value);
+    ~BSStringT_View6();
     void AssignTaskReference(FUN_006fb980* value);
     FUN_006fb980* Modelloader_GetReferencedThis();
 };
 extern const char DAT_0106e068[];
-struct FUN_006fa210
+struct BGSTerrainChunk_View3 // src: XBOX_RETAIL_PDB 0x824de7c8 (old: FUN_006fa210)
 {
     OwnerPointer* owner;
-    GlobalObject_00633c90 node04, node08, node0c, node10, node14, node18;
+    NiPointer_View node04, node08, node0c, node10, node14, node18;
     int state1c, state20;
-    GlobalObject_00528cb0 queued;
+    BSStringT_View6 queued;
     bool flag28, flag29, flag2a;
-    GlobalObject_00633c90 node2c;
-    FUN_006fa210(OwnerPointer* input, int lod, short x, short y);
+    NiPointer_View node2c;
+    BGSTerrainChunk_View3(OwnerPointer* input, int lod, short x, short y);
 };
-extern BSAudio* DAT_011dea0c;
-extern int DAT_011d85ec;
+extern BSAudio* appMain; // src: XBOX_RETAIL_PDB 0x83077ddc (old: DAT_011dea0c)
+extern int BGSTerrainChunk_iChunkCount; // src: XBOX_RETAIL_PDB 0x83071394 (old: DAT_011d85ec)
 void __cdecl BSTexturePalette_PurgeUnusedTextures();
 void __cdecl NiObjectGarbage_Add(NiNode* apObject);
-struct FUN_006fa420
+struct BGSTerrainChunk_View // src: XBOX_RETAIL_PDB 0x824df338 (old: FUN_006fa420)
 {
     NiPointer<NiNode>* owner;
     NiPointer<NiNode> root;
@@ -5235,7 +5235,7 @@ struct FUN_006fa420
     NiPointer<NiNode> node2C;
     void BGSTerrainChunk_RemoveFromTerrainChunksList();
     void BGSTerrainChunk_RemoveWaterFromSystem(int abForce);
-    ~FUN_006fa420();
+    ~BGSTerrainChunk_View();
 };
 struct FUN_006e5cc0_Class
 {
@@ -5258,7 +5258,7 @@ struct S006f4390_Node
 
     double __thiscall GetSum();
 };
-struct S006f4390_Map
+struct AStarQueue_View // src: XBOX_DEBUG_PDB 0x82992aa8 (confidence: medium) (old: S006f4390_Map)
 {
     int m_hashSize;
     S006f4390_Node* m_buckets[20];
@@ -5266,19 +5266,19 @@ struct S006f4390_Map
     int __thiscall GetScaledValue(S006f4390_Node* node);
     void __thiscall InsertNode(S006f4390_Node* node);
 };
-struct FUN_00438660
+struct BSSimpleArray_View236 // src: XBOX_DEBUG_PDB 0x824f3b20 (old: FUN_00438660)
 {
-    FUN_00438660();
-    ~FUN_00438660();
+    BSSimpleArray_View236();
+    ~BSSimpleArray_View236();
     int unk00[4];
 };
-struct FUN_0049f1c0
+struct BSSimpleArray_View2 // src: XBOX_DEBUG_PDB 0x825be7b0 (old: FUN_0049f1c0)
 {
-    FUN_0049f1c0();
+    BSSimpleArray_View2();
     int unk00[4];
 };
-extern FUN_006815c0 DAT_011f426c;
-struct FUN_006e4a50 : public PathingRequest
+extern NiPoint3_View DAT_011f426c;
+struct PathingRequestCoveredMove_View4 : public PathingRequest // src: EXE 0x0106d2d4 (old: FUN_006e4a50)
 {
     float m_fB0;
     float m_fB4;
@@ -5286,17 +5286,17 @@ struct FUN_006e4a50 : public PathingRequest
     float m_fBC;
     float m_fC0;
     int m_iC4;
-    FUN_006815c0 m_kPosC8;
-    FUN_006815c0 m_kPosD4;
+    NiPoint3_View m_kPosC8;
+    NiPoint3_View m_kPosD4;
     bool m_bE0;
     bool m_bE1;
-    FUN_00438660 m_kE4;
-    FUN_0049f1c0 m_kF4;
+    BSSimpleArray_View236 m_kE4;
+    BSSimpleArray_View2 m_kF4;
     int m_i104;
     int m_i108;
 
-    FUN_006e4a50();
-    virtual ~FUN_006e4a50();
+    PathingRequestCoveredMove_View4();
+    virtual ~PathingRequestCoveredMove_View4();
 };
 struct FUN_006ffcf0
 {
@@ -5359,7 +5359,7 @@ struct PathSmoother
     PointList m54;
 
     void AddLocationToOpenAndAllArrays();
-    void UpdateState_006edd30(NiPoint3& a, NiPoint3& b);
+    void AddFirstEdge(NiPoint3& a, NiPoint3& b);
     void AddPathFromEdge(NiPoint3& p, unsigned int i);
     void AddPathFromContext(NiPoint3& p, unsigned int i);
     void CreateNavMeshEdges();
@@ -5373,18 +5373,18 @@ struct Allocator_006edc40
     void* __thiscall Allocate(unsigned int size, unsigned int flags);
     int __thiscall FUN_006815c0();
 };
-struct Object_006edc40
+struct PathSmoother_UniqueVert_View3 // src: XBOX_DEBUG_PDB 0x82987930 (old: Object_006edc40)
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
-    Object_006edc40(int value);
+    PathSmoother_UniqueVert_View3(int value);
 };
-struct Host_006edc40
+struct PathSmoother_View15 // src: XBOX_DEBUG_PDB 0x829878a8 (old: Host_006edc40)
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14;
     int unk18, unk1C, unk20, unk24, unk28, unk2C;
     Allocator_006edc40 allocator;
-    void* __thiscall AllocateStorage_006edc40();
+    void* __thiscall PathSmoother_CreateVert();
 };
 class SMPPoint
 {
@@ -5402,8 +5402,8 @@ class SMPPoint
     float Length() const;
 };
 SMPPoint operator*(float fScalar, const SMPPoint& kPoint);
-SMPPoint NiPoint3_UpdateState_006ba550(const SMPPoint* aSegmentStart, const SMPPoint* aSegmentEnd, const SMPPoint* aLineStart, const SMPPoint* aLineEnd);
-float FUN_00408840(float fValue);
+SMPPoint NavMeshMath_ClosestPointOnSegmentToLine_2(const SMPPoint* aSegmentStart, const SMPPoint* aSegmentEnd, const SMPPoint* aLineStart, const SMPPoint* aLineEnd);
+float crt_fabs(float fValue);
 struct SMPNode
 {
     int unk00;
@@ -5445,11 +5445,11 @@ class FUN_006f3140
     int unk0C;
     void* m_pkHeap;
 };
-class FUN_006f2750 : public FUN_006f3140
+class BSScrapArray_View89 : public FUN_006f3140 // src: XBOX_RETAIL_PDB 0x824d3c90 (confidence: medium) (old: FUN_006f2750)
 {
   public:
-    FUN_006f2750(unsigned int uiA, unsigned int uiB, void* pkHeap);
-    virtual ~FUN_006f2750();
+    BSScrapArray_View89(unsigned int uiA, unsigned int uiB, void* pkHeap);
+    virtual ~BSScrapArray_View89();
 };
 class LoadMember6F51
 {
@@ -5501,40 +5501,40 @@ struct ThreadOwner
     virtual void v08();
     virtual bool IsOwnerThread(unsigned long id);
 };
-ThreadOwner* __cdecl FUN_00b00a00();
+ThreadOwner* __cdecl BSTaskletManager_QInstance();
 unsigned long __cdecl FUN_0040fc90();
 struct PathSearch : public Search
 {
     bool CopyNodeListToArrays(SearchNode* node, int a, int b);
     bool FindPath(int a, int b, bool useBest);
 };
-class FUN_006e0f90_base
+class NiTMapBase_View180 // src: XBOX_DEBUG_PDB 0x8296f8f0 (old: FUN_006e0f90_base)
 {
   public:
-    virtual ~FUN_006e0f90_base();
+    virtual ~NiTMapBase_View180();
     int unk04;
 };
-class FUN_006e0f90_cls : public FUN_006e0f90_base
+class NiTMap_View72 : public NiTMapBase_View180 // src: XBOX_DEBUG_PDB 0x8296f8b0 (old: FUN_006e0f90_cls)
 {
   public:
-    virtual ~FUN_006e0f90_cls();
+    virtual ~NiTMap_View72();
     void unk08();
 };
 // @fnv 0x006e20b0
 // pdb: NiTMap<unsigned int,unsigned int>::`scalar deleting destructor' | PathingLOSMap.obj | retail, vtable slot, high
-struct FUN_006e20b0 : NiTPointerMap<unsigned int, unsigned int>
+struct NiTMap_View150 : NiTPointerMap<unsigned int, unsigned int> // src: XBOX_DEBUG_PDB 0x82972030 (old: FUN_006e20b0)
 {
-    virtual ~FUN_006e20b0();
+    virtual ~NiTMap_View150();
 };
-FUN_006e20b0::~FUN_006e20b0()
+NiTMap_View150::~NiTMap_View150()
 {}
-struct FUN_006e3ab0
+struct BSSimpleArray_View354 // src: XBOX_DEBUG_PDB 0x82974448 (old: FUN_006e3ab0)
 {
-    ~FUN_006e3ab0();
+    ~BSSimpleArray_View354();
 };
-struct FUN_006e3c60 : public FUN_006e3ab0
+struct BSSimpleArray_View126 : public BSSimpleArray_View354 // src: XBOX_DEBUG_PDB 0x82974448 (old: FUN_006e3c60)
 {
-    virtual ~FUN_006e3c60();
+    virtual ~BSSimpleArray_View126();
 };
 // FUN_006e3f10 (0x006e3f10, 8 bytes): `sub ecx,0x10 ; jmp FUN_006e3a50`
 // This is a compiler-generated adjustor thunk: the second base of a multiply
@@ -5574,22 +5574,22 @@ struct FUN_006ec130_Base
     int m_unk04;
     virtual ~FUN_006ec130_Base();
 };
-struct FUN_006ec130 : FUN_006ec130_Base
+struct BSTCommonLLMessageQueue_View : FUN_006ec130_Base // src: XBOX_RETAIL_PDB 0x824d0018 (old: FUN_006ec130)
 {
     bool BSTCommonMessageQueue_MobileObjectMessage_TryPop(void* aMessage);
-    virtual ~FUN_006ec130();
+    virtual ~BSTCommonLLMessageQueue_View();
 };
-struct FUN_006eca20
+struct BSSimpleArray_View133 // src: XBOX_DEBUG_PDB 0x82981908 (old: FUN_006eca20)
 {
-    virtual ~FUN_006eca20();
+    virtual ~BSSimpleArray_View133();
 };
-struct Arr2_006e9e20
+struct BSSimpleArray_View48 // src: XBOX_DEBUG_PDB 0x82981ab0 (old: Arr2_006e9e20)
 {
-    ~Arr2_006e9e20();
+    ~BSSimpleArray_View48();
 };
-struct FUN_006eca50 : Arr2_006e9e20
+struct BSSimpleArray_View134 : BSSimpleArray_View48 // src: XBOX_DEBUG_PDB 0x82981ab0 (old: FUN_006eca50)
 {
-    virtual ~FUN_006eca50();
+    virtual ~BSSimpleArray_View134();
 };
 int __cdecl BSAtomicCompareExchange(long volatile* a1, long a2, long a3);
 void ProgramFlow();
@@ -5606,26 +5606,26 @@ struct QueueX
     NodeX* pHead;
     bool BSTFreeList_DoAllocate(NodeX** ppOut);
 };
-struct FUN_006ecf70
+struct BSTStaticFreeList_View3 // src: XBOX_DEBUG_PDB 0x82986888 (old: FUN_006ecf70)
 {
-    virtual ~FUN_006ecf70();
+    virtual ~BSTStaticFreeList_View3();
 };
-struct FUN_006f27f0_Class
+struct BSSimpleArray_View371 // src: XBOX_DEBUG_PDB 0x8298ea30 (old: FUN_006f27f0_Class)
 {
-    virtual ~FUN_006f27f0_Class();
+    virtual ~BSSimpleArray_View371();
 };
-struct FUN_006f2810 : FUN_006f27f0_Class
+struct BSScrapArray_View90 : BSSimpleArray_View371 // src: XBOX_DEBUG_PDB 0x8298e9e8 (old: FUN_006f2810)
 {
     const char* m_p;
-    ~FUN_006f2810();
+    ~BSScrapArray_View90();
 };
-struct Base006f2e00
+struct BSSimpleArray_View214 // src: XBOX_DEBUG_PDB 0x8298f3d0 (confidence: medium) (old: Base006f2e00)
 {
-    virtual ~Base006f2e00();
+    virtual ~BSSimpleArray_View214();
 };
-struct FUN_006f2e40 : Base006f2e00
+struct BSScrapArray_View49 : BSSimpleArray_View214 // src: XBOX_DEBUG_PDB 0x8298f388 (confidence: medium) (old: FUN_006f2e40)
 {
-    virtual ~FUN_006f2e40();
+    virtual ~BSScrapArray_View49();
     void FUN_008454f0(int value);
 };
 struct FUN_006f3320_Arr16Helper
@@ -5644,43 +5644,43 @@ struct FUN_006f3320_VTable
     virtual void* FUN_006f3320_Alloc(int a1);
 };
 // NiTMap destructor: remove all entries, then the base map destructor frees the hash table.
-class F9940MapBase
+class BSMapBase_View // src: XBOX_DEBUG_PDB 0x8299cbb0 (old: F9940MapBase)
 {
   public:
-    virtual ~F9940MapBase();
+    virtual ~BSMapBase_View();
     void RemoveAll();
 
     unsigned int m_uiHashSize;
     void** m_ppkHashTable;
     unsigned int m_uiCount;
 };
-class FUN_006f9940 : public F9940MapBase
+class BSMap_View16 : public BSMapBase_View // src: XBOX_DEBUG_PDB 0x8299cb70 (old: FUN_006f9940)
 {
   public:
-    virtual ~FUN_006f9940();
+    virtual ~BSMap_View16();
 };
 #include <stdio.h>
 // Unregisters this object's Steam callback (GalaxyWrp.dll import).
 extern "C" __declspec(dllimport) void __cdecl SteamAPI_UnregisterCallback(void* pCallback);
-struct PtB006815c0
+struct NiPoint3_View235 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: PtB006815c0)
 {
     float x, y, z;
-    PtB006815c0();
+    NiPoint3_View235();
 };
-struct FUN_006e4080 : PathingRequest
+struct PathingRequestCover_View4 : PathingRequest // src: EXE 0x0106d29c (old: FUN_006e4080)
 {
-    PtB006815c0 pointb0;
+    NiPoint3_View235 pointb0;
     float unkbc, unkc0, unkc4;
     int unkc8;
     bool unkcc, unkcd, unkce, unkcf, unkd0, unkd1;
-    PtB006815c0 pointd4, pointe0;
-    FUN_006e4080();
-    virtual ~FUN_006e4080();
+    NiPoint3_View235 pointd4, pointe0;
+    PathingRequestCover_View4();
+    virtual ~PathingRequestCover_View4();
 };
 extern const float DAT_0104e0e8, DAT_0101e704, DAT_0101e6ec, DAT_010236e0;
 struct QueueDeletingView : public FUN_006ec1e0_Class
 {
-    void* __thiscall FUN_006ec230(unsigned int flags);
+    void* __thiscall BSTMessageQueue_ScalarDeletingDestructor(unsigned int flags);
 };
 
 struct SteamUserObj

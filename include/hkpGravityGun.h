@@ -31,8 +31,8 @@ public:
     hkpGravityGun* DestroyAndFree(unsigned int) throw();
 
     hkpRigidBody* hkpGravityGun_dropObject(int);
-    hkpRigidBody* FindVisibleRigidBodyToGrab(int, int, int);
-    GGRigidBody* FindVisibleRigidBodyToGrab(const GGTransform&, const GGRigidBody*, const GGWorld*);
+    hkpRigidBody* pickBody(int, int, int);
+    GGRigidBody* pickBody(const GGTransform&, const GGRigidBody*, const GGWorld*);
     bool isGrabbed(const GGRigidBody*) const;
     void gravityGunPush(int viewTransform, int characterBody, int world);
     void gravityGunPush(GunTransform*, GunArg3*, hkpWorld*);

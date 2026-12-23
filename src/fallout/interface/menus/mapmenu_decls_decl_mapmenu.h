@@ -30,8 +30,8 @@
 #include "../../../../include/MapMenu.h"
 
 InterfaceManager* InterfaceManager_GetSingleton();
-extern MapMenu* DAT_011da368;
-extern bool DAT_011da36d;
-extern int DAT_011da348;
+extern MapMenu* MapMenu_pMe; // src: XBOX_RETAIL_PDB 0x83072e44 (old: DAT_011da368)
+extern bool MapMenu_bNotesChallengeMode; // src: XBOX_RETAIL_PDB 0x83072e49 (old: DAT_011da36d)
+extern int MapMenu_iUT_Selected; // src: XBOX_RETAIL_PDB 0x83072e24 (old: DAT_011da348)
 
 #endif

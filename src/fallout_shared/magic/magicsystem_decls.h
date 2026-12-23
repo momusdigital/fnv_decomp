@@ -59,8 +59,8 @@ extern TESSound* DAT_011c3570;
 extern TESSound* DAT_011c3574;
 extern TESSound* DAT_011c3578;
 extern TESSound* DAT_011c357c;
-extern TESEffectShader* DAT_011c3580;
-extern TESEffectShader* DAT_011c3584;
+extern TESEffectShader* MagicSystem_pAbsorbShaderEffect; // src: XBOX_RETAIL_PDB 0x83063b64 (confidence: medium) (old: DAT_011c3580)
+extern TESEffectShader* MagicSystem_pReflectShaderEffect; // src: XBOX_RETAIL_PDB 0x83063b68 (confidence: medium) (old: DAT_011c3584)
 extern TESEffectShader* DAT_011c3588;
 extern SpellItem* DAT_011c358c;
 #endif

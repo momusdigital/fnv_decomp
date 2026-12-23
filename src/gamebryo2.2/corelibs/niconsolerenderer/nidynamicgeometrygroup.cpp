@@ -68,7 +68,7 @@ void __stdcall NiDynamicGeometryGroup_ReleaseChip(NiGeometryBufferData* pkBuffDa
 
 
 extern NiGeometryGroup* DAT_0126fa34;
-extern void* DAT_010f1008;
+extern void* NiUnsharedGeometryGroup_vftable; // src: EXE 0x010f1008 (old: DAT_010f1008)
 
 // Returns the cached NiGeometryGroup singleton, constructing it with BSFadeNode::operator new and initialising it if DAT_0126fa34 is null.
 // @fnv 0x00e94d70
@@ -82,7 +82,7 @@ NiGeometryGroup* __cdecl GetGeometryGroup()
         if (pkGroup != 0)
         {
             pkGroup->NiGeometryGroup::NiGeometryGroup();
-            *reinterpret_cast<void**>(pkGroup) = &DAT_010f1008;
+            *reinterpret_cast<void**>(pkGroup) = &NiUnsharedGeometryGroup_vftable;
             DAT_0126fa34 = pkGroup;
         }
         else
@@ -210,7 +210,7 @@ extern const NiRTTI kRtti_TriStripsData;
 
 extern MemoryManager g_kMemoryManager;
 
-extern int DAT_011bf558;
+extern int NiD3DPass_ms_uiMaxTextureBlendStages; // src: XBOX_RETAIL_PDB 0x83030de8 (old: DAT_011bf558)
 
 // This overload is absent from NiGeometryData's shared declarations. Keep
 // its external entry point with the original thiscall ABI, without a class copy.
@@ -263,8 +263,8 @@ void __fastcall CreateBufferData(NiDynamicGeometryGroup* group, void*, NiGeometr
     bool bHasNormals = pkData->m_pkNormal != 0;
     bool bBinormals = bHasNormals && (pkData->m_usDataFlags & 0xf000);
     unsigned int uiT = pkData->m_usDataFlags & 1;
-    if (uiT > (unsigned int)DAT_011bf558)
-        uiT = DAT_011bf558;
+    if (uiT > (unsigned int)NiD3DPass_ms_uiMaxTextureBlendStages)
+        uiT = NiD3DPass_ms_uiMaxTextureBlendStages;
     unsigned int uiFlags = 0;
     if (bColors)
         uiFlags = 0x400000;
@@ -381,7 +381,7 @@ Chip* __fastcall GetOrCreateChip(NiDynamicGeometryGroup* group, void*, NiGeometr
     }
 }
 
-extern NiGeometryGroup* DAT_0126fa38;
+extern NiGeometryGroup* NiDynamicGeometryGroup_ms_pkGroup; // src: XBOX_RETAIL_PDB 0x8308d808 (old: DAT_0126fa38)
 
 // Creates the NiDynamicGeometryGroup singleton on first use and returns it.
 // @fnv 0x00e95b10
@@ -389,9 +389,9 @@ extern NiGeometryGroup* DAT_0126fa38;
 // pdb: NiDynamicGeometryGroup::Create | NiDynamicGeometryGroup.obj | retail, call graph, high
 NiGeometryGroup* __cdecl NiDynamicGeometryGroup_Create() throw()
 {
-    if (!DAT_0126fa38)
-        DAT_0126fa38 = ::new (NiMemObject::operator new(sizeof(NiDynamicGeometryGroup))) NiDynamicGeometryGroup;
-    return DAT_0126fa38;
+    if (!NiDynamicGeometryGroup_ms_pkGroup)
+        NiDynamicGeometryGroup_ms_pkGroup = ::new (NiMemObject::operator new(sizeof(NiDynamicGeometryGroup))) NiDynamicGeometryGroup;
+    return NiDynamicGeometryGroup_ms_pkGroup;
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
@@ -575,7 +575,7 @@ L_00b3:
     return *ppStream;
 }
 
-extern unsigned int DAT_010f10c4;
+extern unsigned int NiDynamicGeometryGroup_vftable; // src: EXE 0x010f10c4 (old: DAT_010f10c4)
 extern unsigned int DAT_010f0f7c;
 extern unsigned int DAT_010f109c;
 extern unsigned int DAT_010f105c;
@@ -667,7 +667,7 @@ inline void DestroyPointerMap(NiTPointerMap<TKEY, TVAL>& map, void* derivedVtabl
 // copy of the group.  The shared base destructor completes its destruction.
 void __fastcall NiDynamicGeometryGroup_dtor(NiDynamicGeometryGroup* group, void*)
 {
-    *reinterpret_cast<void**>(group) = &DAT_010f10c4;
+    *reinterpret_cast<void**>(group) = &NiDynamicGeometryGroup_vftable;
     unsigned int key;
     DynamicSetData* set;
     DynamicChipData* chip;
@@ -702,8 +702,8 @@ void __fastcall NiDynamicGeometryGroup_dtor(NiDynamicGeometryGroup* group, void*
         chip->buffer = 0;
         delete chip;
     }
-    if (group == (void*)DAT_0126fa38)
-        DAT_0126fa38 = 0;
+    if (group == (void*)NiDynamicGeometryGroup_ms_pkGroup)
+        NiDynamicGeometryGroup_ms_pkGroup = 0;
     *reinterpret_cast<void**>(&group->m_kMultiStreamChips) = &DAT_010f0f7c;
     _NiFree(reinterpret_cast<DynamicChipArray&>(group->m_kMultiStreamChips).m_pBase);
     *reinterpret_cast<void**>(&group->m_kMultiStreamSets) = &DAT_010f1034;

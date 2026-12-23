@@ -75,7 +75,7 @@ struct FUN_00a269f0_Class
 {
     void ReadTwoShorts(int);
 };
-struct FUN_00a257c0_Class
+struct Controls_View9 // src: XBOX_RETAIL_PDB 0x827e1ef8 (old: FUN_00a257c0_Class)
 {
     void Controls_Poll(float v);
 };
@@ -182,9 +182,9 @@ struct FUN_00a25da0_Class
     char nullsub_304();
 };
 void* _memmove(void* dst, const void* src, unsigned int count);
-struct FUN_00a25e20_Class
+struct XGamerProfile_View4 // src: XBOX_DEBUG_PDB 0x82f9b688 (old: FUN_00a25e20_Class)
 {
-    void UpdateFields_00a25e20(int* a, int* b, void* src);
+    void WriteSettingToBuffer(int* a, int* b, void* src);
 };
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 struct FUN_00a25e70_Class
@@ -201,10 +201,10 @@ struct FUN_00a25f10_Class
 {
     void CopyBytesToBuffer(int* a, int* b, void* src);
 };
-struct FUN_00a26220_Class
+struct BSSimpleList_View7 // src: XBOX_DEBUG_PDB 0x82f9be08 (confidence: medium) (old: FUN_00a26220_Class)
 {
     unsigned int ProcessAndReturnValue_00a26220();
-    unsigned int FUN_00a26240();
+    unsigned int BSSimpleList_Destructor();
 };
 extern "C" __declspec(dllimport) unsigned int __stdcall GetTickCount();
 struct FUN_00a262d0_Class
@@ -2056,7 +2056,7 @@ class A24080Property
 
     unsigned int GetFlagForType(int iType);
 };
-struct FUN_00a25180_cls
+struct Controls_View2 // src: XBOX_RETAIL_PDB 0x827e24c8 (old: FUN_00a25180_cls)
 {
     void Controls_RemoveDuplicateControls(int a, int b);
     void Controls_SetActionMapping(int a1, int a2, unsigned char a3);
@@ -3888,7 +3888,7 @@ struct InputPair
     int unk00;
     int unk04;
 };
-struct FUN_00a259b0
+struct XGamerProfile_View3 // src: XBOX_RETAIL_PDB 0x827e2fa8 (confidence: medium) (old: FUN_00a259b0)
 {
     unsigned char keys[4];
     unsigned char unk04;
@@ -3936,7 +3936,7 @@ struct FUN_00a259b0
     int unk3b4;
     unsigned char buf3b8[0x13ec0];
     int unk14278;
-    FUN_00a259b0();
+    XGamerProfile_View3();
 };
 struct FUN_00a25bc0_Class
 {
@@ -3952,10 +3952,10 @@ struct S
     void nullsub_311();
 };
 extern int* DAT_011f63a8;
-extern int DAT_011f3638;
+extern int uXenonPresenceUpdateInterval; // src: XBOX_RETAIL_PDB 0x83031f30 (old: DAT_011f3638)
 extern int DAT_011f363c;
 extern int DAT_01202800;
-struct S_00a25c80_Class
+struct XGamerProfile_View7 // src: XBOX_RETAIL_PDB 0x827e28a8 (confidence: medium) (old: S_00a25c80_Class)
 {
     int m_00;
     unsigned char m_04;
@@ -4015,7 +4015,7 @@ struct S_00a25c80_Class
     unsigned char m_85;
     unsigned char m_86;
     unsigned char m_87;
-    void ProcessAndReturnValue_00a25c80();
+    void UpdatePresence();
 };
 struct FUN_00a25d30_Class
 {
@@ -4062,7 +4062,7 @@ struct FUN_00a26410_arg
 };
 struct FUN_00a26a50_Class
 {
-    unsigned short UpdateState_00a26a50(FUN_00a26410_arg* a, unsigned int b);
+    unsigned short EvaluateSquareWave(FUN_00a26410_arg* a, unsigned int b);
 };
 struct FUN_00a26410_cls : FUN_00a26a50_Class
 {
@@ -4084,7 +4084,7 @@ extern const double DAT_01011590;
 double __cdecl FUN_00eca060(double v);
 struct FUN_00a26a50_cls
 {
-    unsigned short UpdateState_00a26a50(unsigned int* p, unsigned int angle);
+    unsigned short EvaluateSquareWave(unsigned int* p, unsigned int angle);
 };
 struct Scratch
 {
@@ -5934,7 +5934,7 @@ struct Controller
     void Controls_Rumble(float leftMotor, float rightMotor, int timeInMillis, int iWavelength, int aRumblePattern, unsigned char abAlternate, bool bOverride);
 };
 int __cdecl FUN_00ec68e4(const char* name, unsigned int a1);
-class FUN_00a261a0_cls
+class XGamerProfile_View5 // src: XBOX_RETAIL_PDB 0x827e2af0 (old: FUN_00a261a0_cls)
 {
   public:
     int XGamerProfile_GetContentBit(unsigned int cCode);
@@ -5965,10 +5965,10 @@ struct WaveController
     void UpdateWaveChannel(int channel, short* output, unsigned int delta);
 };
 
-struct FUN_00a26240
+struct BSSimpleList_View31 // src: XBOX_DEBUG_PDB 0x82f9be08 (confidence: medium) (old: FUN_00a26240)
 {
     int a, b;
-    ~FUN_00a26240();
+    ~BSSimpleList_View31();
 };
 struct PoolDelQ
 {
@@ -5978,17 +5978,18 @@ struct PoolDelQ
         DAT_011f6238.Deallocate(p);
     }
 };
-struct FUN_00a25b00 : PoolDelQ
+struct XGamerProfile : PoolDelQ // src: XBOX_DEBUG_PDB 0x82f9a778 (old: FUN_00a25b00)
 {
     char pad[0x3ac];
-    FUN_00a26240 kList;
-    ~FUN_00a25b00();
+    BSSimpleList_View31 kList;
+    ~XGamerProfile();
     void nullsub_302(int a);
 };
-extern FUN_00a25b00* DAT_011f3634Q;
+extern XGamerProfile* DAT_011f3634Q;
 // @fnv 0x00a25b00
+// src: XBOX_DEBUG_PDB 0x82f9a778
 // pdb: XGamerProfile::~XGamerProfile | XGamerProfile.obj | debug, object-file run extension, low
-FUN_00a25b00::~FUN_00a25b00()
+XGamerProfile::~XGamerProfile()
 {
     if (DAT_011f3634Q)
     {
@@ -6255,36 +6256,36 @@ Mgr* Mgr::Controls_Controls(int arg)
     return this;
 }
 
-struct S_00a25920_Obj
+struct XGamerProfile_View6 // src: XBOX_RETAIL_PDB 0x827e2fa8 (confidence: medium) (old: S_00a25920_Obj)
 {
     int unk00;
     static __forceinline void* operator new(unsigned int)
     {
         return DAT_011f6238.Allocate(0x14280);
     }
-    S_00a25920_Obj();
+    XGamerProfile_View6();
 };
-extern S_00a25920_Obj* DAT_011f3634;
+extern XGamerProfile_View6* XGamerProfile_m_pInstance; // src: XBOX_RETAIL_PDB 0x8308d8a0 (old: DAT_011f3634)
 // @fnv 0x00a25920
 // src: XBOX_PDB 0x00a25920
 // pdb: XGamerProfile::Instance | XGamerProfile.obj | retail, upstream name already matches, high
-S_00a25920_Obj* __cdecl XGamerProfile_Instance()
+XGamerProfile_View6* __cdecl XGamerProfile_Instance()
 {
-    if (DAT_011f3634 == 0)
+    if (XGamerProfile_m_pInstance == 0)
     {
-        DAT_011f3634 = new S_00a25920_Obj;
+        XGamerProfile_m_pInstance = new XGamerProfile_View6;
     }
-    return DAT_011f3634;
+    return XGamerProfile_m_pInstance;
 }
 
 // @fnv 0x00a25880
-// src: GUESS 0x00a25880 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x827e2ee8
 // pdb: XGamerProfile::Init | XGamerProfile.obj | retail, object-file run extension, low
-void Object_UpdateFields_00a25880()
+void XGamerProfile_Init()
 {
-    if (!DAT_011f3634)
-        DAT_011f3634 = new S_00a25920_Obj();
-    ((FUN_00a25de0_Class*)DAT_011f3634)->nullsub_301();
+    if (!XGamerProfile_m_pInstance)
+        XGamerProfile_m_pInstance = new XGamerProfile_View6();
+    ((FUN_00a25de0_Class*)XGamerProfile_m_pInstance)->nullsub_301();
 }
 
 __forceinline void __cdecl operator delete(void* memory)
@@ -6293,13 +6294,14 @@ __forceinline void __cdecl operator delete(void* memory)
 }
 
 // @fnv 0x00a26240
-FUN_00a26240::~FUN_00a26240()
+// src: XBOX_DEBUG_PDB 0x82f9be08 (confidence: medium)
+BSSimpleList_View31::~BSSimpleList_View31()
 {
     while (b)
     {
-        int next = ((FUN_00a26240*)b)->b;
-        ((FUN_00a26240*)b)->b = 0;
-        delete (FUN_00a26240*)b;
+        int next = ((BSSimpleList_View31*)b)->b;
+        ((BSSimpleList_View31*)b)->b = 0;
+        delete (BSSimpleList_View31*)b;
         b = next;
     }
     a = 0;

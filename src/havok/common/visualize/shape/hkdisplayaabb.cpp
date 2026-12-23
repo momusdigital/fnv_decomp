@@ -44,13 +44,14 @@ struct BoundsWriter
     float maxX;
     float maxY;
     float maxZ;
-    void WriteBoundsVertices(VertexBuffer* lines, unsigned int allocator);
+    void hkDisplayAABB_getWireframeGeometry(VertexBuffer* lines, unsigned int allocator);
 };
 // Expands output capacity to at least 24, then writes 24 SIMD vertex values from the bounds min/max into output->values.
 // @fnv 0x00de1260
+// src: XBOX_RETAIL_PDB 0x82ae5b98
 // pdb: hkDisplayAABB::getWireframeGeometry | hkDisplayAABB.obj | retail, vtable slot, high
 // pdb params: lines, a
-void BoundsWriter::WriteBoundsVertices(VertexBuffer* lines, unsigned int allocator)
+void BoundsWriter::hkDisplayAABB_getWireframeGeometry(VertexBuffer* lines, unsigned int allocator)
 {
     int oldCapacity = lines->capacityFlags & 0x3FFFFFFF;
     if (oldCapacity < 24)
@@ -88,7 +89,7 @@ void BoundsWriter::WriteBoundsVertices(VertexBuffer* lines, unsigned int allocat
 }
 
 namespace fnv_00de15c0 {
-// InitBoxMesh worker9 v1: __thiscall, no stack args, no frame in ORIG.
+// hkDisplayAABB_buildGeometry worker9 v1: __thiscall, no stack args, no frame in ORIG.
 // Allocates a 24B DisplayGeometry { VertArr verts; FaceArr faces; } via the singleton
 // allocator vtable slot +4, stores it at this->m_08, then pushes the 8 box
 // corners (this->m_60 / this->m_70) into verts and 12 index triples into faces.
@@ -182,13 +183,14 @@ struct ThisCls
     int m_58;
     int m_5c;
     hkAabb m_60;
-    void InitBoxMesh();
+    void hkDisplayAABB_buildGeometry();
 };
 
 // Allocates a DisplayGeometry at m_08, appends the eight corners of the m_60 bounds as vertices, then appends 12 faces of three indices plus -1.
 // @fnv 0x00de15c0
+// src: XBOX_RETAIL_PDB 0x82ae6070
 // pdb: hkDisplayAABB::buildGeometry | hkDisplayAABB.obj | retail, vtable slot, high
-void ThisCls::InitBoxMesh()
+void ThisCls::hkDisplayAABB_buildGeometry()
 {
     Singleton* s = hkMemoryRouter_getInstance();
     AllocObj* ao = s->m_10;

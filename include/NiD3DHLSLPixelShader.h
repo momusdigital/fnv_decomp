@@ -28,10 +28,10 @@ public:
     virtual ID3DXConstantTable* vf39();
     virtual void SetShaderInterface(ID3DXConstantTable* pkTable);
 
-    void __thiscall UpdateState_00e96c90();
-    void* __thiscall FUN_00e95cd0(unsigned int flags);
+    void __thiscall NiD3DHLSLPixelShader_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
     unsigned int GetVariableCount();
-    void SetEntryPoint_00e95cf0(const char* pcEntryPoint);
+    void NiD3DHLSLPixelShader_SetEntryPoint(const char* pcEntryPoint);
     unsigned int __thiscall NiD3DVertexShader_GetShaderHandle();
     void __thiscall SetShaderTarget(const char* pcShaderTarget);
     void __thiscall AssignTable(ID3DXConstantTable* pkTable);

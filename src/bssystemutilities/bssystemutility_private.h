@@ -49,13 +49,13 @@ class FNVVTableSlot8Args
 
 void BSAwardsSystemUtility_Destroy();
 void FUN_00af2360();
-void Runtime_EvaluateValue_00af2750();
+void BSDLCSystemUtility_Initialize();
 void BSDLCSystemUtility_Destroy();
 void Runtime_DoNothing();
 FNVVTableSlot8* BSSysInfoSystemUtility_GetSingleton();
 FNVVTableSlot8Args* GetStaticSlot();
 FNVVTableSlot8* BSSaveDataSystemUtility_GetSingleton();
-FNVVTableSlot8* GetVTableSlot8();
+FNVVTableSlot8* BSSystemUtilitiesStrings_QInstance();
 FNVVTableSlot8* BSGameDataSystemUtility_GetSingleton();
 FNVVTableSlot8* GetInitObj();
 

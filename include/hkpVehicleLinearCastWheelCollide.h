@@ -50,7 +50,7 @@ public:
     void UpdateWheelAabb(unsigned char vehicle);
     hkpVehicleLinearCastWheelCollide* CloneWithChassis(const hkpRigidBody& newChassis,
                                                       const hkArray<hkpPhantom*>& newPhantoms) const throw();
-    void addToWorld_00e36870(hkpWorld* world);
+    void hkpVehicleLinearCastWheelCollide_addToWorld(hkpWorld* world);
     void removeFromWorld();
     void SetTargetArg(void* arg);
     void centerWheelContactPoint(int vehicle, unsigned char wheelIndex, hkVector4* cdInfo);

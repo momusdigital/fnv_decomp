@@ -24,13 +24,13 @@ class FUN_0043c3b0_This
     int FUN_0043c3b0();
 };
 
-class FUN_0043e480_shell
+class QueuedKF_View7 // src: XBOX_DEBUG_PDB 0x824ff780 (old: FUN_0043e480_shell)
 {
   public:
     void QueuedKF_SetAlreadyInKFMap(bool);
 };
 
-class FUN_0043c3d0_shell
+class QueuedTexture_View10 // src: XBOX_DEBUG_PDB 0x824fceb0 (old: FUN_0043c3d0_shell)
 {
   public:
     bool QueuedTexture_GetLoadDegraded();
@@ -90,7 +90,7 @@ class MyFileEntry
     virtual const char* vfn_18();
 };
 
-extern int DAT_011a9598;
+extern int NiSourceTexture_ms_kDefaultPrefs; // src: XBOX_RETAIL_PDB 0x83043b68 (old: DAT_011a9598)
 void GetNodePointer(NiNode*, NiPointer<NiNode>&);
 bool fnv_NiStreamGetTexture(const char*, NiPointer<NiNode>&);
 int NiTexture_GetLoadMethod();
@@ -120,7 +120,7 @@ class CQueuedTexture
 
     void* GetArchiveFileEntry();
     const char* GetFilePath();
-    MyFileEntry* FUN_00c3cff0(int, int);
+    MyFileEntry* QueuedFileEntry_GetFile(int, int);
 
     void QueuedTexture_Run();
 };
@@ -145,32 +145,32 @@ void CQueuedTexture::QueuedTexture_Run()
 
     if (this->unk30)
     {
-        ((FUN_0043e480_shell*)(void*)this)->QueuedKF_SetAlreadyInKFMap(true);
+        ((QueuedKF_View7*)(void*)this)->QueuedKF_SetAlreadyInKFMap(true);
         if (((TextureNode*)(void*)(NiNode*)this->unk30)->NiTexture_GetTextureQualityLevel() == 3 &&
-            !((FUN_0043c3d0_shell*)(void*)this)->QueuedTexture_GetLoadDegraded())
+            !((QueuedTexture_View10*)(void*)this)->QueuedTexture_GetLoadDegraded())
         {
             ((TextureNode*)(void*)(NiNode*)this->unk30)->vfn_8c();
         }
         return;
     }
 
-    MyFileEntry* fileEntry = this->FUN_00c3cff0(1, 2);
+    MyFileEntry* fileEntry = this->QueuedFileEntry_GetFile(1, 2);
     if (fileEntry)
     {
         int tlsVal;
         const char* path = fileEntry->vfn_18();
         tlsVal = NiTexture_GetLoadMethod();
-        if (((FUN_0043c3d0_shell*)(void*)this)->QueuedTexture_GetLoadDegraded())
+        if (((QueuedTexture_View10*)(void*)this)->QueuedTexture_GetLoadDegraded())
         {
             NiTexture_SetLoadMethod(1);
         }
         if (strstr(path, "_e.dd"))
         {
-            this->unk30 = NiSourceCubeMap_Create(NiFixedString(path), fileEntry, NiXenonRenderer_GetRenderer(), &DAT_011a9598);
+            this->unk30 = NiSourceCubeMap_Create(NiFixedString(path), fileEntry, NiXenonRenderer_GetRenderer(), &NiSourceTexture_ms_kDefaultPrefs);
         }
         else
         {
-            this->unk30 = NiSourceTexture_CreateTexture(fileEntry, path, &DAT_011a9598, 1);
+            this->unk30 = NiSourceTexture_CreateTexture(fileEntry, path, &NiSourceTexture_ms_kDefaultPrefs, 1);
         }
         NiTexture_SetLoadMethod(tlsVal);
     }

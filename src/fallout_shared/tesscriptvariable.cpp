@@ -12,7 +12,7 @@ void ScriptVariableInfo::Load(TESFile* file)
     {
         file->GetChunkData(this, 24);
         if (file->IsEndianConversionRequired())
-            reinterpret_cast<ScriptVariableEndian*>(this)->ProcessState_005e2870();
+            reinterpret_cast<ScriptVariableEndian*>(this)->SCRIPT_LOCAL_Endian();
     }
 }
 
@@ -33,8 +33,8 @@ SL_standin* SL_standin::SCRIPT_LOCAL_SCRIPT_LOCAL(SL_standin* apCopy)
 
 // Zeroes the object's first field, sets the double at offset 0x8 to 0.0, clears the bool at 0x10, and returns the object.
 // @fnv 0x005e28e0
-// src: GUESS 0x005e28e0 (confidence: low)
-ScriptLocalVariable* __fastcall Object_ComputeValue_005e28e0(ScriptLocalVariable* apObject)
+// src: XBOX_DEBUG_PDB 0x827a95f8 (confidence: medium)
+ScriptLocalVariable* __fastcall SCRIPT_LOCAL_Constructor(ScriptLocalVariable* apObject)
 {
     *(unsigned int*)((char*)apObject + 0x0) = 0;
     *(double*)((char*)apObject + 0x8) = 0.0;
@@ -42,24 +42,24 @@ ScriptLocalVariable* __fastcall Object_ComputeValue_005e28e0(ScriptLocalVariable
     return apObject;
 }
 
-struct Dummy00501c30
+struct BSStringT_View39 // src: XBOX_DEBUG_PDB 0x82659260 (old: Dummy00501c30)
 {
-    bool FUN_00501c30(const char*);
+    bool BSStringT_OperatorNotEquals(const char*);
 };
 
-struct FUN_005e29a0_shell
+struct ScriptVariable_View // src: XBOX_RETAIL_PDB 0x823f9148 (old: FUN_005e29a0_shell)
 {
     void* m_p;
     double m_iFourthElementInteger;
     unsigned char m_kPointB;
     char m_pAuxiliaryObject[3];
-    Dummy00501c30 m_dum;
-    bool ProcessAndReturnValue_005e29a0(FUN_005e29a0_shell* other);
+    BSStringT_View39 m_dum;
+    bool Compare(ScriptVariable_View* other);
 };
 
 // @fnv 0x005e29a0
-// src: GUESS 0x005e29a0 (confidence: low)
-bool FUN_005e29a0_shell::ProcessAndReturnValue_005e29a0(FUN_005e29a0_shell* other)
+// src: XBOX_RETAIL_PDB 0x823f9148
+bool ScriptVariable_View::Compare(ScriptVariable_View* other)
 {
     if (!other)
         return true;
@@ -69,7 +69,7 @@ bool FUN_005e29a0_shell::ProcessAndReturnValue_005e29a0(FUN_005e29a0_shell* othe
         return true;
     if (m_iFourthElementInteger != other->m_iFourthElementInteger)
         return true;
-    if (((Dummy00501c30*)((char*)this + 0x18))->FUN_00501c30((const char*)other + 0x18))
+    if (((BSStringT_View39*)((char*)this + 0x18))->BSStringT_OperatorNotEquals((const char*)other + 0x18))
         return true;
     return false;
 }
@@ -83,7 +83,7 @@ void __cdecl BSEndian(unsigned char*, EndianSizeTag<0>);
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<1>);
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<10>);
 
-struct FUN_00414220_shell
+struct SCRIPT_HEADER // src: XBOX_DEBUG_PDB 0x827a94a8 (old: FUN_00414220_shell)
 {
     void SCRIPT_HEADER_Endian();
 };
@@ -91,7 +91,7 @@ struct FUN_00414220_shell
 // @fnv 0x00414220
 // src: XBOX_PDB 0x00414220
 // pdb: SCRIPT_HEADER::Endian | TESScriptShared.obj | debug, upstream name already matches, high
-void FUN_00414220_shell::SCRIPT_HEADER_Endian()
+void SCRIPT_HEADER::SCRIPT_HEADER_Endian()
 {
     BSEndian((unsigned char*)this, EndianSizeTag<0>());
     BSEndian((unsigned char*)this + 4, EndianSizeTag<1>());
@@ -100,25 +100,25 @@ void FUN_00414220_shell::SCRIPT_HEADER_Endian()
 }
 
 namespace fnv_005e2910 {
-struct FUN_005e28e0
+struct SCRIPT_LOCAL // src: XBOX_DEBUG_PDB 0x827a95f8 (confidence: medium) (old: FUN_005e28e0)
 {
     int v;
-    FUN_005e28e0();
+    SCRIPT_LOCAL();
 };
-struct FUN_004037b0
+struct BSStringT_View4 // src: XBOX_DEBUG_PDB 0x824a5118 (old: FUN_004037b0)
 {
     int a, b;
-    FUN_004037b0();
-    ~FUN_004037b0();
-    FUN_004037b0& CallAndReturnSelf(const FUN_004037b0&);
-    FUN_004037b0& operator=(const FUN_004037b0& o)
+    BSStringT_View4();
+    ~BSStringT_View4();
+    BSStringT_View4& CallAndReturnSelf(const BSStringT_View4&);
+    BSStringT_View4& operator=(const BSStringT_View4& o)
     {
         return CallAndReturnSelf(o);
     }
 };
 struct Rec
 {
-    FUN_005e28e0 m0;
+    SCRIPT_LOCAL m0;
     int unk04;
     double d8;
     char c10;
@@ -126,7 +126,7 @@ struct Rec
     char pad12;
     char pad13;
     int unk14;
-    FUN_004037b0 m18;
+    BSStringT_View4 m18;
     Rec(const Rec& o);
 };
 // Copy-constructs Rec by copying m0.v, d8, c10, and m18 from the source Rec.

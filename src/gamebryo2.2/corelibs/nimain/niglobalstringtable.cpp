@@ -22,12 +22,12 @@ char* NiGlobalStringTable::AddString(const char* s)
     if (!s)
         return 0;
     unsigned len = strlen(s);
-    EnterCriticalSection((char*)DAT_011f42c0 + 0x2080);
-    char* result = DAT_011f42c0->NiGlobalStringTable_FindString(s, len);
+    EnterCriticalSection((char*)NiGlobalStringTable_ms_pkTable + 0x2080);
+    char* result = NiGlobalStringTable_ms_pkTable->NiGlobalStringTable_FindString(s, len);
     if (result)
     {
         InterlockedIncrement((long*)(result - 8));
-        LeaveCriticalSection((char*)DAT_011f42c0 + 0x2080);
+        LeaveCriticalSection((char*)NiGlobalStringTable_ms_pkTable + 0x2080);
         return result;
     }
     unsigned tlsIndex = _tls_index;
@@ -45,8 +45,8 @@ char* NiGlobalStringTable::AddString(const char* s)
     allocation[1] = len;
     char* handle = result;
     fnv_zlib_memcpy(result, s, len + 1);
-    DAT_011f42c0->NiGlobalStringTable_InsertString(&handle, len);
-    LeaveCriticalSection((char*)DAT_011f42c0 + 0x2080);
+    NiGlobalStringTable_ms_pkTable->NiGlobalStringTable_InsertString(&handle, len);
+    LeaveCriticalSection((char*)NiGlobalStringTable_ms_pkTable + 0x2080);
     *(unsigned*)(pTlsData + 0x2b4) = uiOldTlsValue;
     return result;
 }
@@ -75,7 +75,7 @@ bool NiPlaybackFile::FindString(const char* name, bool silent, bool preload, boo
 
     if (!strlen(name))
         return false;
-    if (!DAT_0126fac4->GetNameByKey(name, acPath))
+    if (!pMoviePlayer->GetNameByKey(name, acPath))
     {
         strcpy(acPath, "Data\\Video\\");
         FUN_00ec6380(acPath, name);
@@ -86,19 +86,19 @@ bool NiPlaybackFile::FindString(const char* name, bool silent, bool preload, boo
         unsigned reserved;
         if (FUN_00ec923c(acPath, &local.kStat) != -1)
         {
-            local.piTimestamp = &DAT_0126fad4 ? &DAT_0126fad4.timestamp : &(DAT_01202800 = 0);
+            local.piTimestamp = &iPreloadSizeLimit ? &iPreloadSizeLimit.timestamp : &(DAT_01202800 = 0);
             if (local.kStat.fileSize <= *local.piTimestamp || force)
                 local.uiFlags |= 0x2000;
         }
     }
     local.bOtherThread = false;
     local.uiCurrentThreadID = GetCurrentThreadId();
-    if (local.uiCurrentThreadID != DAT_0126fac4->vfn_3c())
+    if (local.uiCurrentThreadID != pMoviePlayer->vfn_3c())
     {
         local.bOtherThread = true;
         local.uiFlags |= 0x08000000;
     }
-    DAT_0126fac4->vfn_14();
+    pMoviePlayer->vfn_14();
     handle = BinkOpen(acPath, local.uiFlags);
     local.bSuccess = true;
     if (!handle)
@@ -112,7 +112,7 @@ bool NiPlaybackFile::FindString(const char* name, bool silent, bool preload, boo
         }
     }
     if (local.bOtherThread)
-        DAT_0126fac4->MoviePlayer_SignalBinkOpen();
-    DAT_0126fac4->vfn_18();
+        pMoviePlayer->MoviePlayer_SignalBinkOpen();
+    pMoviePlayer->vfn_18();
     return local.bSuccess;
 }

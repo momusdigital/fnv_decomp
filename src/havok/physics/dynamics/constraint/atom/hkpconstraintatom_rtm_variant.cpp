@@ -30,7 +30,7 @@ extern "C" void _mm_store_ss(float*, LocalM128);
 #include "../../../../../../include/hkVector4q.h"
 #include "../../../../../../include/hkSimdRealq.h"
 #include "../../../../../../include/hkpModifierConstraintAtom.h"
-struct FUN_00d21ce0_cls
+struct hkpBridgeConstraintAtom_View3 // src: XBOX_RETAIL_PDB 0x82a06bc0 (confidence: medium) (old: FUN_00d21ce0_cls)
 {
     void* m_base;
     void* m_pBridge;
@@ -39,14 +39,14 @@ struct FUN_00d21ce0_cls
 };
 int __cdecl hkpModifierConstraintAtom_addAllModifierDataToConstraintInfo(void* modifier, void* cinfo, void* usedFlagsOut);
 void __stdcall nullsub_31(int, int, int, int, int, int);
-struct FUN_00d21de0_cls
+struct hkpSimpleContactConstraintAtom_View2 // src: XBOX_RETAIL_PDB 0x82a06be0 (confidence: medium) (old: FUN_00d21de0_cls)
 {
     int unk00;
     int unk04;
     unsigned char unk08;
     unsigned char unk09;
     unsigned char unk0A;
-    FUN_00d21de0_cls* __thiscall hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a);
+    hkpSimpleContactConstraintAtom_View2* __thiscall hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a);
 };
 #include "../../../../../../include/hkMatrix3.h"
 
@@ -131,14 +131,14 @@ struct ComChangerAtom
     Vec4 m_kDisplacementA;
     Vec4 m_kDisplacementB;
 
-    void UpdateFields_00d22160(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB, BodyVelocity& velB);
+    void hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseBeginCallback(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB, BodyVelocity& velB);
 };
 extern LocalM128 DAT_012689a0;
 extern LocalM128 DAT_012689b0;
 extern LocalM128 DAT_012689c0;
 extern LocalM128 DAT_012689d0;
 void __stdcall SetGlobalVectors(int, int, const LocalM128* source1, int, const LocalM128* source2);
-struct Cls_00d21fc0
+struct hkpMovingSurfaceModifierConstraintAtom_View // src: XBOX_RETAIL_PDB 0x82a06e00 (old: Cls_00d21fc0)
 {
     int unk00;
     int unk04;
@@ -149,7 +149,7 @@ struct Cls_00d21fc0
     int unk18;
     int unk1c;
     Vec4 m_uiValueCount;
-    void __thiscall CopyData_00d21fc0(LocalM128* a, int b, int c, int d, int e, int out);
+    void __thiscall hkpMovingSurfaceModifierConstraintAtom_collisionResponseEndCallback(LocalM128* a, int b, int c, int d, int e, int out);
 };
 
 extern LocalM128 DAT_010ec7f0;
@@ -174,11 +174,11 @@ struct SoftContactVelocityBlend
     int unk18;
     int unk1C;
     float m_fWeight;
-    void UpdateState_00d21d10(int a1, int a2, int a3, LocalM128* pkA, int a5, LocalM128* pkB);
+    void hkpSoftContactModifierConstraintAtom_collisionResponseEndCallback(int a1, int a2, int a3, LocalM128* pkA, int a5, LocalM128* pkB);
 };
 // @fnv 0x00d21d10
-// src: GUESS 0x00d21d10 (confidence: low)
-void SoftContactVelocityBlend::UpdateState_00d21d10(int a1, int a2, int a3, LocalM128* pkA, int a5, LocalM128* pkB)
+// src: XBOX_RETAIL_PDB 0x82a06d20
+void SoftContactVelocityBlend::hkpSoftContactModifierConstraintAtom_collisionResponseEndCallback(int a1, int a2, int a3, LocalM128* pkA, int a5, LocalM128* pkB)
 {
     float t = m_fWeight;
     pkA[0] = Blend_d21d10(pkA[0], DAT_012689a0, t);

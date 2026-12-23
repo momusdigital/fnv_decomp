@@ -9,10 +9,10 @@ void __cdecl operator delete[](void* pvMem);
 
 void* __cdecl C4E7770Malloc(unsigned int uiSize);
 
-struct C4E7770AutoMemHelper
+struct AutoMemContext_View // src: XBOX_DEBUG_PDB 0x824a7ff8 (old: C4E7770AutoMemHelper)
 {
-    C4E7770AutoMemHelper(int memContext, bool overridable, const char* pcFile, int aiLine);
-    ~C4E7770AutoMemHelper();
+    AutoMemContext_View(int memContext, bool overridable, const char* pcFile, int aiLine);
+    ~AutoMemContext_View();
 
     int m_uiLogicalSize;
 };
@@ -20,11 +20,11 @@ struct C4E7770AutoMemHelper
 extern const char g_ac4E7770SourceFile[];
 extern const char g_ac4E7770AlphaSetting[];
 
-class C4E7770Point3
+class NiPoint3_View73 // src: XBOX_DEBUG_PDB 0x824c1dd0 (old: C4E7770Point3)
 {
   public:
-    C4E7770Point3();
-    C4E7770Point3(float fX, float fY, float fZ);
+    NiPoint3_View73();
+    NiPoint3_View73(float fX, float fY, float fZ);
 
     float x;
     float y;
@@ -41,11 +41,11 @@ class C4E7770Point2
     float y;
 };
 
-class C4E7770ColorA
+class NiColorA_View // src: XBOX_DEBUG_PDB 0x824bfc88 (old: C4E7770ColorA)
 {
   public:
-    C4E7770ColorA();
-    C4E7770ColorA(float fR, float fG, float fB, float fA);
+    NiColorA_View();
+    NiColorA_View(float fR, float fG, float fB, float fA);
 
     float r;
     float g;
@@ -68,14 +68,14 @@ class C4E7770Setting
     int unk08;
 };
 
-class C4E7770TriShapeData
+class NiTriShapeData_View5 // src: XBOX_RETAIL_PDB 0x82c0eba8 (old: C4E7770TriShapeData)
 {
   public:
     static void* operator new(unsigned int uiSize);
     static void operator delete(void* pvMem, unsigned int);
 
-    C4E7770TriShapeData(unsigned short usVertices, C4E7770Point3* pkVertex, C4E7770Point3* pkNormal,
-                        C4E7770ColorA* pkColor, C4E7770Point2* pkTexture, unsigned short usNumTextureSets,
+    NiTriShapeData_View5(unsigned short usVertices, NiPoint3_View73* pkVertex, NiPoint3_View73* pkNormal,
+                        NiColorA_View* pkColor, C4E7770Point2* pkTexture, unsigned short usNumTextureSets,
                         unsigned int eNBTMethod, unsigned short usTriangles, unsigned short* pusTriList);
 
     int unk00;
@@ -102,10 +102,10 @@ class C4E7770TriShapeData
     int unk54;
 };
 
-class C4E7770QuadFactory
+class TESWaterSystem_View11 // src: XBOX_DEBUG_PDB 0x826275b0 (old: C4E7770QuadFactory)
 {
   public:
-    C4E7770TriShapeData* TESWaterSystem_CreateQuadData_0(float afMeshSizeWidth, float afMeshSizeHeight, int textureSize, unsigned int tile,
+    NiTriShapeData_View5* TESWaterSystem_CreateQuadData_0(float afMeshSizeWidth, float afMeshSizeHeight, int textureSize, unsigned int tile,
                                       bool bNormals, bool bColors);
 };
 
@@ -114,27 +114,27 @@ class C4E7770QuadFactory
 // pdb: TESWaterSystem::CreateQuadData | TESWater.obj | debug, unique string literal, high
 // pdb params: afMeshSizeWidth, afMeshSizeHeight, textureSize, tile, bNormals, bColors
 // pdb locals: normals, textures, data, vertices, tempMemContext, maxtexcoord, indices, pcolors
-C4E7770TriShapeData* C4E7770QuadFactory::TESWaterSystem_CreateQuadData_0(float afMeshSizeWidth, float afMeshSizeHeight, int textureSize, unsigned int tile,
+NiTriShapeData_View5* TESWaterSystem_View11::TESWaterSystem_CreateQuadData_0(float afMeshSizeWidth, float afMeshSizeHeight, int textureSize, unsigned int tile,
                                                       bool bNormals, bool bColors)
 {
-    C4E7770Point3* pkNormalsDir;
+    NiPoint3_View73* pkNormalsDir;
     C4E7770Point2* pkTexCoordsUV;
-    C4E7770TriShapeData* pkShapeData;
-    C4E7770Point3* pkVerticesQuad;
+    NiTriShapeData_View5* pkShapeData;
+    NiPoint3_View73* pkVerticesQuad;
     float fTilesTile;
     unsigned short* pusTriangles;
-    C4E7770ColorA* pkColors;
-    C4E7770AutoMemHelper kMemHelperMem(0x1d, true, g_ac4E7770SourceFile, 0xbac);
+    NiColorA_View* pkColors;
+    AutoMemContext_View kMemHelperMem(0x1d, true, g_ac4E7770SourceFile, 0xbac);
 
-    pkVerticesQuad = new C4E7770Point3[4];
+    pkVerticesQuad = new NiPoint3_View73[4];
     if (!pkVerticesQuad)
         return 0;
-    pkVerticesQuad[0] = C4E7770Point3(afMeshSizeWidth / 2.0, afMeshSizeHeight / 2.0, 0.0f);
-    pkVerticesQuad[1] = C4E7770Point3(-afMeshSizeWidth / 2.0, afMeshSizeHeight / 2.0, 0.0f);
-    pkVerticesQuad[2] = C4E7770Point3(-afMeshSizeWidth / 2.0, -afMeshSizeHeight / 2.0, 0.0f);
-    pkVerticesQuad[3] = C4E7770Point3(afMeshSizeWidth / 2.0, -afMeshSizeHeight / 2.0, 0.0f);
+    pkVerticesQuad[0] = NiPoint3_View73(afMeshSizeWidth / 2.0, afMeshSizeHeight / 2.0, 0.0f);
+    pkVerticesQuad[1] = NiPoint3_View73(-afMeshSizeWidth / 2.0, afMeshSizeHeight / 2.0, 0.0f);
+    pkVerticesQuad[2] = NiPoint3_View73(-afMeshSizeWidth / 2.0, -afMeshSizeHeight / 2.0, 0.0f);
+    pkVerticesQuad[3] = NiPoint3_View73(afMeshSizeWidth / 2.0, -afMeshSizeHeight / 2.0, 0.0f);
 
-    static C4E7770Point3 s_kNormal(0.0f, 0.0f, 1.0f);
+    static NiPoint3_View73 s_kNormal(0.0f, 0.0f, 1.0f);
 
     pkTexCoordsUV = new C4E7770Point2[4];
     if (!pkTexCoordsUV)
@@ -160,7 +160,7 @@ C4E7770TriShapeData* C4E7770QuadFactory::TESWaterSystem_CreateQuadData_0(float a
     pkNormalsDir = 0;
     if (bNormals)
     {
-        pkNormalsDir = new C4E7770Point3[4];
+        pkNormalsDir = new NiPoint3_View73[4];
         if (pkNormalsDir)
         {
             pkNormalsDir[0] = s_kNormal;
@@ -173,7 +173,7 @@ C4E7770TriShapeData* C4E7770QuadFactory::TESWaterSystem_CreateQuadData_0(float a
     pkColors = 0;
     if (bColors)
     {
-        pkColors = new C4E7770ColorA[4];
+        pkColors = new NiColorA_View[4];
         if (pkColors)
         {
             static C4E7770Setting s_kAlpha(g_ac4E7770AlphaSetting, 1.0f);
@@ -181,10 +181,10 @@ C4E7770TriShapeData* C4E7770QuadFactory::TESWaterSystem_CreateQuadData_0(float a
                 s_kAlpha.SetFloat(1.0f);
             else if (*s_kAlpha.Float() < 0.0)
                 s_kAlpha.SetFloat(0.0f);
-            pkColors[0] = C4E7770ColorA(1.0f, 1.0f, 1.0f, s_kAlpha.GetFloat());
-            pkColors[1] = C4E7770ColorA(1.0f, 1.0f, 1.0f, s_kAlpha.GetFloat());
-            pkColors[2] = C4E7770ColorA(1.0f, 1.0f, 1.0f, s_kAlpha.GetFloat());
-            pkColors[3] = C4E7770ColorA(1.0f, 1.0f, 1.0f, s_kAlpha.GetFloat());
+            pkColors[0] = NiColorA_View(1.0f, 1.0f, 1.0f, s_kAlpha.GetFloat());
+            pkColors[1] = NiColorA_View(1.0f, 1.0f, 1.0f, s_kAlpha.GetFloat());
+            pkColors[2] = NiColorA_View(1.0f, 1.0f, 1.0f, s_kAlpha.GetFloat());
+            pkColors[3] = NiColorA_View(1.0f, 1.0f, 1.0f, s_kAlpha.GetFloat());
         }
     }
 
@@ -197,7 +197,7 @@ C4E7770TriShapeData* C4E7770QuadFactory::TESWaterSystem_CreateQuadData_0(float a
     pkTexCoordsUV[3] = C4E7770Point2(fTilesTile, fTilesTile);
 
     pkShapeData =
-        new C4E7770TriShapeData(4, pkVerticesQuad, pkNormalsDir, pkColors, pkTexCoordsUV, 1, 0, 2, pusTriangles);
+        new NiTriShapeData_View5(4, pkVerticesQuad, pkNormalsDir, pkColors, pkTexCoordsUV, 1, 0, 2, pusTriangles);
     if (!pkShapeData)
     {
         delete[] pkVerticesQuad;

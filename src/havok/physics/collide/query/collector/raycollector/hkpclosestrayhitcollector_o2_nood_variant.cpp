@@ -29,7 +29,7 @@ struct FUN_00ca9440_src
     unsigned int m_1c;
 };
 
-struct FUN_00ca9440_cls
+struct hkpClosestRayHitCollector_View5 // src: XBOX_RETAIL_PDB 0x829865f8 (old: FUN_00ca9440_cls)
 {
     unsigned int unk00;
     float m_04;
@@ -59,7 +59,7 @@ struct FUN_00ca9440_cls
 // src: XBOX_PDB 0x00ca9440
 // pdb: hkpClosestRayHitCollector::addRayHit | hkpClosestRayHitCollector.obj | retail, upstream name already matches, high
 // pdb params: cdBody, hitInfo
-void FUN_00ca9440_cls::hkpClosestRayHitCollector_addRayHit(HKPCloseNode* cdBody, FUN_00ca9440_src* hitInfo)
+void hkpClosestRayHitCollector_View5::hkpClosestRayHitCollector_addRayHit(HKPCloseNode* cdBody, FUN_00ca9440_src* hitInfo)
 {
     if (hitInfo->m_10 < m_20)
     {

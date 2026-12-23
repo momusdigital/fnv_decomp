@@ -44,17 +44,17 @@ void AILinearTaskThread::StartTaskThread()
 }
 
 void __cdecl operator delete(void*);
-struct FUN_008c7830
+struct AILinearTaskThread_View // src: XBOX_DEBUG_PDB 0x82c39038 (old: FUN_008c7830)
 {
-    void FUN_008c7860();
-    FUN_008c7830* FUN_008c7830_(unsigned int aiFlags);
+    void AILinearTaskThread_Destructor();
+    AILinearTaskThread_View* FUN_008c7830_(unsigned int aiFlags);
 };
-// Calls FUN_008c7860, frees this with operator delete when aiFlags has bit 0 set, and returns this.
+// Calls AILinearTaskThread_Destructor, frees this with operator delete when aiFlags has bit 0 set, and returns this.
 // @fnv 0x008c7830
 // pdb: AILinearTaskThread::`scalar deleting destructor' | AILinearTaskThreadManager.obj | debug, vtable slot, medium
-FUN_008c7830* FUN_008c7830::FUN_008c7830_(unsigned int aiFlags)
+AILinearTaskThread_View* AILinearTaskThread_View::FUN_008c7830_(unsigned int aiFlags)
 {
-    FUN_008c7860();
+    AILinearTaskThread_Destructor();
     if (aiFlags & 1)
         operator delete(this);
     return this;
@@ -72,7 +72,7 @@ struct Fin
 };
 // 0x006815c0 returns this (folded identity, ReturnThis); here it is called on the thread's router with two
 // zero arguments.
-struct ReturnThis_6815c0
+struct NiPoint3_View237 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: ReturnThis_6815c0)
 {
     Fin* Next(int a, int b);
 };
@@ -100,5 +100,5 @@ void Thr::InitMemory()
     memoryRouter.heap().blockFree(memory, 0x32000);
     hkInit();
     hkGet()->v10(&memoryRouter, Flag(1));
-    reinterpret_cast<ReturnThis_6815c0*>(&memoryRouter)->Next(0, 0)->Done();
+    reinterpret_cast<NiPoint3_View237*>(&memoryRouter)->Next(0, 0)->Done();
 }

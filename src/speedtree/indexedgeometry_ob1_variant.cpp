@@ -83,13 +83,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -97,16 +97,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -116,28 +116,28 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 
 
 // src/speedtree/indexedgeometry_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/speedtree/indexedgeometry.cpp
-struct FUN_00b30060_shell
+struct CIndexedGeometry_View14 // src: XBOX_DEBUG_PDB 0x8307bc70 (old: FUN_00b30060_shell)
 {
-    int GetIndexedValue_00b30060(float* p);
+    int ColorFloatsToLong(float* p);
 };
 struct FloatVec
 {
     void PushBack(const float&);
 };
-struct FUN_00b30190_shell
+struct CIndexedGeometry_View16 // src: XBOX_RETAIL_PDB 0x82834fb8 (old: FUN_00b30190_shell)
 {
     char m_ucUnknownByte[0xb8];
     void CIndexedGeometry_AddVertexNormal(const float* pNormal);
@@ -177,7 +177,7 @@ struct SubB
 
     SubB();
 };
-struct FUN_00b10dc0
+struct CIdvBranch_View // src: XBOX_DEBUG_PDB 0x830885e8 (old: FUN_00b10dc0)
 {
     int unk00;
     float unk04;
@@ -190,9 +190,9 @@ struct FUN_00b10dc0
     float unk34;
     SubB unk38;
 
-    FUN_00b10dc0(int pParent);
+    CIdvBranch_View(int pParent);
 };
-struct FUN_00b300c0_cls
+struct CIndexedGeometry_View15 // src: XBOX_RETAIL_PDB 0x82834f00 (old: FUN_00b300c0_cls)
 {
     char m_pad00[8];
     unsigned char m_flag08;
@@ -203,13 +203,13 @@ struct FUN_00b300c0_cls
     char m_pad89[0x17];
     FloatVec m_veca0;
 
-    void UpdateFields_00b300c0(const float* p);
+    void CIndexedGeometry_AddVertexCoord(const float* p);
 };
 struct FrameBuf
 {
     unsigned char unk00[0x1d0];
 };
-struct FUN_00b304f0_cls
+struct CIndexedGeometry_View17 // src: XBOX_RETAIL_PDB 0x82835140 (old: FUN_00b304f0_cls)
 {
     int unk00;
     float m_04;
@@ -309,7 +309,7 @@ class FUN_00b32c60_cls
     int m_last;
     int m_kRayEnd;
     void DestroyRange(int first, int last);
-    void UpdateFields_00b32c60();
+    void std_vector__Tidy_18();
 };
 struct K
 {
@@ -317,12 +317,12 @@ struct K
     int fC;
     int f10;
     int f14;
-    int __thiscall ForwardCall_00b33110(int, int);
-    void __thiscall ReleaseStorage_00b331c0();
+    int __thiscall std_vector__Destroy_13(int, int);
+    void __thiscall std_vector__Tidy_19();
 };
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 unsigned int __cdecl FUN_00ec7c56(void);
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl OperatorDelete(void*);
 struct InnerVec
 {
     int unk00;
@@ -345,7 +345,7 @@ struct FUN_00b32350_shell
 {
     void std_vector_clear();
 };
-struct FUN_00b32120_shell
+struct std_vector_View125 // src: XBOX_DEBUG_PDB 0x8307df98 (old: FUN_00b32120_shell)
 {
     void m_vStrips_clear();
 };
@@ -418,7 +418,7 @@ struct TargetClass
     int unk50;
     int unk54;
     OuterVec m_outer;
-    void ClearOuter();
+    void CIndexedGeometry_DeleteIndexData();
 };
 
 // Based on another contributor's triangle-strip reconstruction supplied in packet.json.
@@ -600,7 +600,7 @@ struct Lengths : Vector_StripJoin<unsigned short>
 {
 
 // src: GUESS 0x00b32410 (confidence: low)
-    void UpdateState_00b32410(const unsigned short& value)
+    void std_vector_push_back_16(const unsigned short& value)
     {
         if (size() < capacitySize())
             last = fill(last, 1, value);
@@ -608,14 +608,14 @@ struct Lengths : Vector_StripJoin<unsigned short>
             insert(end(), value);
     }
 
-    void ProcessState_00b32540();
+    void std_vector_clear_8();
 };
 
 struct Strips : Vector_StripJoin<unsigned short*>
 {
 
 // src: GUESS 0x00b15390 (confidence: low)
-    void UpdateState_00b15390(unsigned short* const& value)
+    void std_vector_push_back_10(unsigned short* const& value)
     {
         if (size() < capacitySize())
             last = fill(last, 1, value);
@@ -671,12 +671,12 @@ struct FUN_00b31350 : ValueBase<Lengths>
 
     ~FUN_00b31350()
     {
-        UpdateFields_00b32c60();
+        std_vector__Tidy_18();
     }
 
-    void UpdateFields_00b32c60();
+    void std_vector__Tidy_18();
 
-    Lengths* ProcessAndReturnValue_00b319a0(unsigned int);
+    Lengths* std_vector_OperatorIndex_8(unsigned int);
     __forceinline Lengths& operator[](unsigned int index)
     {
         if (index >= (unsigned int)((Lengths*)unk10 - (Lengths*)unkc))
@@ -684,7 +684,7 @@ struct FUN_00b31350 : ValueBase<Lengths>
         return ((Lengths*)unkc)[index];
     }
 
-    void UpdateState_00b314f0(const FUN_00b31350&);
+    void std_vector_OperatorAssign_6(const FUN_00b31350&);
 };
 
 struct FUN_00b31ad0 : ValueBase<Strips>
@@ -732,12 +732,12 @@ struct FUN_00b31ad0 : ValueBase<Strips>
 
     ~FUN_00b31ad0()
     {
-        ReleaseStorage_00b331c0();
+        std_vector__Tidy_19();
     }
 
-    void ReleaseStorage_00b331c0();
+    void std_vector__Tidy_19();
 
-    Strips* ProcessAndReturnValue_00b319a0(unsigned int);
+    Strips* std_vector_OperatorIndex_8(unsigned int);
     __forceinline Strips& operator[](unsigned int index)
     {
         if (index >= (unsigned int)((Strips*)unk10 - (Strips*)unkc))
@@ -745,14 +745,14 @@ struct FUN_00b31ad0 : ValueBase<Strips>
         return ((Strips*)unkc)[index];
     }
 
-    void UpdateState_00b31c70(const FUN_00b31ad0&);
+    void std_vector_OperatorAssign_7(const FUN_00b31ad0&);
 };
 
-struct FUN_00b311b0 : ValueBase<unsigned int>
+struct std_vector_View11 : ValueBase<unsigned int> // src: XBOX_DEBUG_PDB 0x8307d418 (old: FUN_00b311b0)
 {
     unsigned int unkc, unk10, unk14;
 
-    FUN_00b311b0(unsigned int n)
+    std_vector_View11(unsigned int n)
     {
         construct(n, unsigned int());
     }
@@ -791,14 +791,14 @@ struct FUN_00b311b0 : ValueBase<unsigned int>
     unsigned int* fill(unsigned int*, unsigned int, const unsigned int&);
     void clear();
 
-    ~FUN_00b311b0()
+    ~std_vector_View11()
     {
-        UpdateState_00b17f50();
+        std_vector__Tidy_12();
     }
 
-    void UpdateState_00b17f50();
+    void std_vector__Tidy_12();
 
-    unsigned int* EvaluateValue_00b31230(unsigned int);
+    unsigned int* std_vector_OperatorIndex_7(unsigned int);
     __forceinline unsigned int& operator[](unsigned int index)
     {
         if (index >= (unsigned int)((unsigned int*)unk10 - (unsigned int*)unkc))
@@ -806,7 +806,7 @@ struct FUN_00b311b0 : ValueBase<unsigned int>
         return ((unsigned int*)unkc)[index];
     }
 
-    void UpdateState_00b36330(const FUN_00b311b0&);
+    void std_vector_OperatorAssign_8(const std_vector_View11&);
 };
 
 struct Mesh
@@ -818,7 +818,7 @@ struct Mesh
 
     unsigned int unk24;
 
-    FUN_00b311b0 counts;
+    std_vector_View11 counts;
 
     FUN_00b31350 lengths;
 
@@ -830,7 +830,7 @@ struct Mesh
 
     void CIndexedGeometry_CombineStrips(bool);
 
-    void ClearOuter();
+    void CIndexedGeometry_DeleteIndexData();
 };
 
 // @fnv 0x00b2ed70
@@ -844,13 +844,13 @@ void Mesh::CIndexedGeometry_CombineStrips(bool bToggleFaceOrdering)
     {
         FUN_00b31350 newLengths(count);
         FUN_00b31ad0 newStrips(count);
-        FUN_00b311b0 newCounts(count);
+        std_vector_View11 newCounts(count);
         for (unsigned short group = 0; group < count; ++group)
         {
             int combinedLength = 0;
             for (unsigned short index = 0;
                  index <
-                 ((short)group > -1 ? (unsigned short)strips.ProcessAndReturnValue_00b319a0((short)group)->size() : (unsigned short)0);
+                 ((short)group > -1 ? (unsigned short)strips.std_vector_OperatorIndex_8((short)group)->size() : (unsigned short)0);
                  ++index)
                 combinedLength += lengths[group][index];
             if (combinedLength > 0)
@@ -858,7 +858,7 @@ void Mesh::CIndexedGeometry_CombineStrips(bool bToggleFaceOrdering)
                 if (bToggleFaceOrdering)
                 {
                     for (unsigned short join = 0;
-                         join < ((short)group > -1 ? (unsigned short)strips.ProcessAndReturnValue_00b319a0((short)group)->size()
+                         join < ((short)group > -1 ? (unsigned short)strips.std_vector_OperatorIndex_8((short)group)->size()
                                                    : (unsigned short)0) -
                                     1;
                          ++join)
@@ -872,7 +872,7 @@ void Mesh::CIndexedGeometry_CombineStrips(bool bToggleFaceOrdering)
                 }
                 else
                 {
-                    int joins = ((short)group > -1 ? (unsigned short)strips.ProcessAndReturnValue_00b319a0((short)group)->size()
+                    int joins = ((short)group > -1 ? (unsigned short)strips.std_vector_OperatorIndex_8((short)group)->size()
                                                    : (unsigned short)0);
                     if (joins > 0)
                         joins--;
@@ -881,14 +881,14 @@ void Mesh::CIndexedGeometry_CombineStrips(bool bToggleFaceOrdering)
                 unsigned short* writer = new unsigned short[combinedLength];
                 unsigned short* joined = writer;
                 for (unsigned short strip = 0;
-                     strip < ((short)group > -1 ? (unsigned short)strips.ProcessAndReturnValue_00b319a0((short)group)->size()
+                     strip < ((short)group > -1 ? (unsigned short)strips.std_vector_OperatorIndex_8((short)group)->size()
                                                 : (unsigned short)0);
                      ++strip)
                 {
                     unsigned short copyLength = lengths[group][strip];
                     memcpy(joined, strips[group][strip], copyLength * sizeof(unsigned short));
                     joined += copyLength;
-                    if (strip < ((short)group > -1 ? (unsigned short)strips.ProcessAndReturnValue_00b319a0((short)group)->size()
+                    if (strip < ((short)group > -1 ? (unsigned short)strips.std_vector_OperatorIndex_8((short)group)->size()
                                                    : (unsigned short)0) -
                                     1)
                     {
@@ -916,21 +916,21 @@ void Mesh::CIndexedGeometry_CombineStrips(bool bToggleFaceOrdering)
                         }
                     }
                 }
-                newLengths[group].UpdateState_00b32410((unsigned short)combinedLength);
-                newStrips[group].UpdateState_00b15390(writer);
+                newLengths[group].std_vector_push_back_16((unsigned short)combinedLength);
+                newStrips[group].std_vector_push_back_10(writer);
                 newCounts[group] = combinedLength - 2;
             }
             else
             {
-                newLengths.ProcessAndReturnValue_00b319a0(group)->ProcessState_00b32540();
-                newStrips.ProcessAndReturnValue_00b319a0(group)->std_vector_clear();
-                *newCounts.EvaluateValue_00b31230(group) = 0;
+                newLengths.std_vector_OperatorIndex_8(group)->std_vector_clear_8();
+                newStrips.std_vector_OperatorIndex_8(group)->std_vector_clear();
+                *newCounts.std_vector_OperatorIndex_7(group) = 0;
             }
         }
-        ClearOuter();
-        lengths.UpdateState_00b314f0(newLengths);
-        strips.UpdateState_00b31c70(newStrips);
-        counts.UpdateState_00b36330(newCounts);
+        CIndexedGeometry_DeleteIndexData();
+        lengths.std_vector_OperatorAssign_6(newLengths);
+        strips.std_vector_OperatorAssign_7(newStrips);
+        counts.std_vector_OperatorAssign_8(newCounts);
     }
 }
 }
@@ -1058,7 +1058,7 @@ template <class T> struct VecIterator : VecConstIterator<T>
         return result += n;
     }
 };
-struct S_0060b3f0
+struct std_vector_View68 // src: XBOX_RETAIL_PDB 0x8281e580 (old: S_0060b3f0)
 {
     int owner, allocator, proxy;
     float *first, *last, *end;
@@ -1073,11 +1073,11 @@ struct S_0060b3f0
     }
     void insert_n(VecConstIterator<float> where, unsigned count, const float& value);
     iterator erase(VecConstIterator<float> first, VecConstIterator<float> last);
-    void std_vector_float_std_allocator_float_resize_0060b410(unsigned count, float value);
+    void std_vector_resize(unsigned count, float value);
 
     inline void resize(unsigned count)
     {
-        std_vector_float_std_allocator_float_resize_0060b410(count, float());
+        std_vector_resize(count, float());
     }
     __forceinline unsigned size() const
     {
@@ -1106,7 +1106,7 @@ struct AuxFloatArray
     void insert_n(VecConstIterator<float> where, unsigned count, const float& value);
     iterator erase(VecConstIterator<float> first, VecConstIterator<float> last);
 // src: COMMUNITY 0x0060b410
-    void std_vector_float_std_allocator_float_resize_0060b410(unsigned count, float value)
+    void std_vector_resize(unsigned count, float value)
     {
         if (size() < count)
             insert_n(finish(), count - size(), value);
@@ -1116,7 +1116,7 @@ struct AuxFloatArray
 
     inline void resize(unsigned count)
     {
-        std_vector_float_std_allocator_float_resize_0060b410(count, float());
+        std_vector_resize(count, float());
     }
     __forceinline unsigned size() const
     {
@@ -1144,11 +1144,11 @@ struct ByteArray
     }
     void insert_n(iterator where, unsigned count, const unsigned char& value);
     iterator erase(iterator first, iterator last);
-    void ProcessState_00b0e200(unsigned count, unsigned char value);
+    void std_vector_resize_17(unsigned count, unsigned char value);
 
     inline void resize(unsigned count)
     {
-        ProcessState_00b0e200(count, (unsigned char)0);
+        std_vector_resize_17(count, (unsigned char)0);
     }
     __forceinline unsigned size() const
     {
@@ -1252,7 +1252,7 @@ struct CoordinateWriter
     int unkf4;
     int unkf8;
     int unkfc;
-    S_0060b3f0 mainCoordinates;
+    std_vector_View68 mainCoordinates;
     AuxFloatArray auxiliaryCoordinates;
     ByteArray indices;
     void CIndexedGeometry_AddVertexTexCoord0(const float* pTexCoord, short sIndex);
@@ -1375,7 +1375,7 @@ template <class T> struct ConstIterT : RandomIterator<T>
 {
     unsigned int* ptr;
 // src: GUESS 0x00b2e330 (confidence: low)
-    ConstIterT<T>& UpdateState_00b2e330(int n)
+    ConstIterT<T>& std__Vector_const_iterator_OperatorAddAssign_23(int n)
     {
         if (!this->IsContainerSet())
             FUN_00ec7c56();
@@ -1396,7 +1396,7 @@ template <class T> struct ConstIterT : RandomIterator<T>
         return ptr == r.ptr;
     }
 // src: GUESS 0x00b16830 (confidence: medium)
-    bool AreValuesEqual_00b16830(const ConstIterT<T>& r) const
+    bool std__Vector_const_iterator_OperatorNotEquals_3(const ConstIterT<T>& r) const
     {
         return !Equal(r);
     }
@@ -1414,7 +1414,7 @@ template <class T> struct VecIterT : ConstIterT<T>
     {}
     VecIterT<T>& operator+=(int n)
     {
-        ((ConstIterT<T>*)this)->UpdateState_00b2e330(n);
+        ((ConstIterT<T>*)this)->std__Vector_const_iterator_OperatorAddAssign_23(n);
         return *this;
     }
     VecIterT<T> operator+(int n) const
@@ -1456,7 +1456,7 @@ template <class T> struct UIntVecT : VectorContainer
     unsigned int* Umove(unsigned int*, unsigned int*, unsigned int*);
     void MoveBackward(unsigned int*, unsigned int*, unsigned int*);
 // src: GUESS 0x00b16070 (confidence: low)
-    void UpdateState_00b16070(ConstIterT<T> where, unsigned int n, const unsigned int& val)
+    void std_vector__Insert_n_21(ConstIterT<T> where, unsigned int n, const unsigned int& val)
     {
         unsigned int cap = capacity();
         if (n == 0)
@@ -1532,11 +1532,11 @@ template <class T> struct UIntVecT : VectorContainer
         return VecIterT<T>(where.ptr, this);
     }
 // src: GUESS 0x00b335c0 (confidence: low)
-    VecIterT<T> ProcessAndReturnValue_00b335c0(ConstIterT<T> a, ConstIterT<T> b)
+    VecIterT<T> std_vector_erase_26(ConstIterT<T> a, ConstIterT<T> b)
     {
         VecIterT<T> f = MakeIter(a);
         VecIterT<T> l = MakeIter(b);
-        if (f.AreValuesEqual_00b16830(l))
+        if (f.std__Vector_const_iterator_OperatorNotEquals_3(l))
         {
             unsigned int* result = CopyUnchecked(l.ptr, last, f.ptr);
             Destroy(result, last);
@@ -1544,7 +1544,7 @@ template <class T> struct UIntVecT : VectorContainer
         }
         return f;
     }
-    void ProcessState_00b333e0(unsigned int n, unsigned int val);
+    void std_vector_resize_20(unsigned int n, unsigned int val);
 };
 
 template <class T> inline const UIntVecT<T>* ConstIterT<T>::GetContainer() const
@@ -1553,15 +1553,15 @@ template <class T> inline const UIntVecT<T>* ConstIterT<T>::GetContainer() const
 }
 
 // @fnv 0x00b333e0
-// src: GUESS 0x00b333e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82834800
 // pdb: std::vector<int,std::allocator<int> >::resize | IndexedGeometry.obj | retail, call graph (shared callers), medium
 // pdb params: _Newsize
-template <> void UIntVecT<unsigned int>::ProcessState_00b333e0(unsigned int n, unsigned int val)
+template <> void UIntVecT<unsigned int>::std_vector_resize_20(unsigned int n, unsigned int val)
 {
     if (size() < n)
-        UpdateState_00b16070(end(), n - size(), val);
+        std_vector__Insert_n_21(end(), n - size(), val);
     else if (n < size())
-        ProcessAndReturnValue_00b335c0(begin() + n, end());
+        std_vector_erase_26(begin() + n, end());
 }
 
 inline void Dead8_acad60()
@@ -1586,34 +1586,34 @@ inline CatQ_acad60 PtrCat_acad60(char*&, char*&)
     CatQ_acad60 c;
     return c;
 }
-void __cdecl Runtime_ProcessState_00b10cf0(char* _First, unsigned int _Count, const char& _Val);
+void __cdecl stdext_unchecked_fill_n(char* _First, unsigned int _Count, const char& _Val);
 inline void UFill2_acad60(char* _First, unsigned int _Count, const char& _Val, AlQ_acad60& _Al, CatQ_acad60,
                           TagQ_acad60)
 {
     Dead8_acad60();
-    Runtime_ProcessState_00b10cf0(_First, _Count, _Val);
+    stdext_unchecked_fill_n(_First, _Count, _Val);
 }
 inline void UFillN_acad60(char* _First, unsigned int _Count, const char& _Val, AlQ_acad60& _Al)
 {
     UFill2_acad60(_First, _Count, _Val, _Al, PtrCat_acad60(_First, _First), TagQ_acad60());
 }
-struct VecQ_acad60;
+struct std_vector_View2;
 struct CItQ_acad60
 {
     void* _Myaux;
     char* _Myptr;
     CItQ_acad60()
     {}
-    CItQ_acad60(char* _Ptr, const VecQ_acad60* _Pvector);
+    CItQ_acad60(char* _Ptr, const std_vector_View2* _Pvector);
 };
 struct ItQ_acad60 : CItQ_acad60
 {
     ItQ_acad60()
     {}
-    ItQ_acad60(char* _Ptr, const VecQ_acad60* _Pvector) : CItQ_acad60(_Ptr, _Pvector)
+    ItQ_acad60(char* _Ptr, const std_vector_View2* _Pvector) : CItQ_acad60(_Ptr, _Pvector)
     {}
 };
-struct VecQ_acad60
+struct std_vector_View2 // src: XBOX_RETAIL_PDB 0x82830fb0 (old: VecQ_acad60)
 {
     void* _Myownedaux;
     int m04;
@@ -1639,10 +1639,10 @@ struct VecQ_acad60
         UFillN_acad60(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_acad60 ProcessAndReturnValue_00b0e3e0(CItQ_acad60 _Where, const char& _Val);
-    void UpdateFields_00b0dae0(const char& _Val);
+    ItQ_acad60 std_vector_insert_7(CItQ_acad60 _Where, const char& _Val);
+    void std_vector_push_back_7(const char& _Val);
 };
-inline CItQ_acad60::CItQ_acad60(char* _Ptr, const VecQ_acad60* _Pvector) : _Myaux(0)
+inline CItQ_acad60::CItQ_acad60(char* _Ptr, const std_vector_View2* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
         FUN_00ec7c56();
@@ -1653,23 +1653,23 @@ inline CItQ_acad60::CItQ_acad60(char* _Ptr, const VecQ_acad60* _Pvector) : _Myau
     _Myptr = _Ptr;
 }
 // @fnv 0x00b0dae0
-// src: GUESS 0x00b0dae0 (confidence: low)
+// src: GUESS 0x00b0dae0 (confidence: high)
 // pdb: std::vector<SShape,std::allocator<SShape> >::push_back | SpeedTreeRT.obj | retail, object-file run extension, low
 // pdb note: debug build links it to std::basic_ostream<char,std::char_traits<char> >::operator<<
 // pdb params: _Val
 // pdb locals: _Idx
-void VecQ_acad60::UpdateFields_00b0dae0(const char& _Val)
+void std_vector_View2::std_vector_push_back_7(const char& _Val)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, _Val);
     else
     {
-        ProcessAndReturnValue_00b0e3e0(end(), _Val);
+        std_vector_insert_7(end(), _Val);
         Dead11_acad60();
     }
 }
 
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
+void __cdecl OperatorDelete(void* p);
 struct VB9
 {
     inline void*& PP()
@@ -1678,7 +1678,7 @@ struct VB9
     }
     inline void Dealloc(void* q)
     {
-        FormHeapFreeAndLog_00401030(q);
+        OperatorDelete(q);
     }
     ~VB9()
     {
@@ -1690,10 +1690,10 @@ struct FUN_0065f240
     int a[6];
     ~FUN_0065f240();
 };
-struct FUN_00657f60
+struct std_vector_View88 // src: XBOX_DEBUG_PDB 0x8286c090 (old: FUN_00657f60)
 {
     int a[6];
-    ~FUN_00657f60();
+    ~std_vector_View88();
 };
 struct FUN_00b331c0
 {
@@ -1744,7 +1744,7 @@ struct VA9 : VB9
 };
 struct VC9 : VB9
 {
-    FUN_00657f60 e;
+    std_vector_View88 e;
     ~VC9()
     {}
 };
@@ -1770,7 +1770,7 @@ struct VF9 : FUN_00b39460
         DeadF();
     }
 };
-struct FUN_00b2e9c0
+struct CIndexedGeometry_View // src: XBOX_RETAIL_PDB 0x82835e58 (old: FUN_00b2e9c0)
 {
     int i0, i4, i8;
     void* pBuf;
@@ -1784,18 +1784,19 @@ struct FUN_00b2e9c0
     VC9 v178;
     inline void Free(void* p)
     {
-        FormHeapFreeAndLog_00401030(p);
+        OperatorDelete(p);
     }
-    void ClearOuter();
-    ~FUN_00b2e9c0();
+    void CIndexedGeometry_DeleteIndexData();
+    ~CIndexedGeometry_View();
 };
 // @fnv 0x00b2e9c0
+// src: XBOX_RETAIL_PDB 0x82835e58
 // pdb: CIndexedGeometry::~CIndexedGeometry | IndexedGeometry.obj | retail, call graph, high
-FUN_00b2e9c0::~FUN_00b2e9c0()
+CIndexedGeometry_View::~CIndexedGeometry_View()
 {
     Free(pBuf);
     pBuf = 0;
-    ClearOuter();
+    CIndexedGeometry_DeleteIndexData();
 }
 
 struct Vec3f
@@ -1805,7 +1806,7 @@ struct Vec3f
     float z;
 };
 
-struct GlobalObject_00b3f100
+struct CIdvRandom_View2 // src: XBOX_RETAIL_PDB 0x82845380 (old: GlobalObject_00b3f100)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1813,13 +1814,13 @@ struct GlobalObject_00b3f100
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    ~GlobalObject_00b3f100();
+    ~CIdvRandom_View2();
 };
 
 struct BoundsBox
 {
-    GlobalObject_00b3f100 minObj;
-    GlobalObject_00b3f100 maxObj;
+    CIdvRandom_View2 minObj;
+    CIdvRandom_View2 maxObj;
     BoundsBox ComputeValue_00b3caa0(Vec3f* point);
 };
 
@@ -3112,11 +3113,11 @@ template <class T> struct CheckedVector
 };
 struct CheckedUnsignedShortVector : CheckedVector<unsigned short>
 {
-    void ProcessState_00b337f0(unsigned int count, unsigned short value);
+    void std_vector_resize_21(unsigned int count, unsigned short value);
 };
 struct IntVector : CheckedVector<unsigned int>
 {
-    void ProcessState_00b333e0(unsigned int count, unsigned int value);
+    void std_vector_resize_20(unsigned int count, unsigned int value);
 };
 struct Target
 {
@@ -3153,7 +3154,7 @@ void Target::CIndexedGeometry_AddStrip(unsigned short nLodLevel, unsigned int pS
             FUN_00ec7c56();
         unsigned int row = columns + 1;
         CheckedUnsignedShortVector* vector = &count->first[position];
-        vector->ProcessState_00b337f0(row, 0);
+        vector->std_vector_resize_21(row, 0);
     }
     {
         unsigned int position = nLodLevel;
@@ -3196,7 +3197,7 @@ void Target::CIndexedGeometry_AddStrip(unsigned short nLodLevel, unsigned int pS
             {
                 unsigned int row = columns + 1;
                 IntVector* vector = &count->first[position];
-                vector->ProcessState_00b333e0(row, 0);
+                vector->std_vector_resize_20(row, 0);
             }
         }
     }
@@ -3663,7 +3664,7 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Mylast;
     pointer _Myend;
 };
-class FUN_00b30730_Tree
+class CIndexedGeometry_View18 // src: XBOX_DEBUG_PDB 0x8307c568 (old: FUN_00b30730_Tree)
 {
   public:
     int* CIndexedGeometry_GetStripsPointer(unsigned short nLodLevel);
@@ -3696,7 +3697,7 @@ class FUN_00b30730_Tree
 // src: XBOX_PDB 0x00b30730
 // pdb: CIndexedGeometry::GetStripsPointer | IndexedGeometry.obj | debug, upstream name already matches, high
 // pdb params: nLodLevel
-int* FUN_00b30730_Tree::CIndexedGeometry_GetStripsPointer(unsigned short nLodLevel)
+int* CIndexedGeometry_View18::CIndexedGeometry_GetStripsPointer(unsigned short nLodLevel)
 {
     return m_kLists[nLodLevel].size() ? &m_kLists[nLodLevel][0] : 0;
 }
@@ -3909,7 +3910,7 @@ struct IntStdVector : VecVal
     int* fin;
     Iter begin();
     Iter end();
-    inline CIter UpdateState_00b33030(CIter a, CIter b);
+    inline CIter std_vector_erase_25(CIter a, CIter b);
     void m_vStrips_clear();
 };
 
@@ -3939,7 +3940,7 @@ inline Iter IntStdVector::end()
 }
 
 // src: GUESS 0x00b33030 (confidence: low)
-inline CIter IntStdVector::UpdateState_00b33030(CIter a, CIter b)
+inline CIter IntStdVector::std_vector_erase_25(CIter a, CIter b)
 {
     int s0, s1, s2, s3, s4, s5, s6, s7;
     int t0, t1, t2, t3, t4, t5, t6, t7;
@@ -3986,19 +3987,19 @@ inline CIter IntStdVector::UpdateState_00b33030(CIter a, CIter b)
 // pdb: std::vector<std::vector<unsigned short *,std::allocator<unsigned short *> >,std::allocator<std::vector<unsigned short *,std::allocator<unsigned short *> > > >::clear | IndexedGeometry.obj | debug, call graph (shared callers), high
 void IntStdVector::m_vStrips_clear()
 {
-    UpdateState_00b33030(begin(), end());
+    std_vector_erase_25(begin(), end());
 }
 
 struct ScalarAllocator
 {
     __forceinline void deallocate(unsigned int* _Ptr, unsigned int)
     {
-        FormHeapFreeAndLog_00401030(_Ptr);
+        OperatorDelete(_Ptr);
     }
 };
 
 unsigned int* __cdecl std__Move(unsigned int*, unsigned int*, unsigned int*);
-unsigned int* __cdecl Object_ProcessAndReturnValue_00b177e0(unsigned int*, unsigned int*, unsigned int*, ScalarAllocator&);
+unsigned int* __cdecl stdext_unchecked_uninitialized_copy_23(unsigned int*, unsigned int*, unsigned int*, ScalarAllocator&);
 __forceinline ScalarTag PtrCatQ(unsigned int*&, unsigned int*&)
 {
     ScalarTag _Cat;
@@ -4034,9 +4035,9 @@ struct VectorStorage
     }
     __forceinline unsigned int* UcopyQ(unsigned int* _First, unsigned int* _Last, unsigned int* _Ptr)
     {
-        return Object_ProcessAndReturnValue_00b177e0(_First, _Last, _Ptr, allocator);
+        return stdext_unchecked_uninitialized_copy_23(_First, _Last, _Ptr, allocator);
     }
-    VectorStorage& UpdateState_00b36330(const VectorStorage& _Right);
+    VectorStorage& std_vector_OperatorAssign_8(const VectorStorage& _Right);
 };
 __forceinline void HA()
 {
@@ -4127,11 +4128,11 @@ __forceinline void HD()
     int HD_33;
 }
 // @fnv 0x00b36330
-// src: GUESS 0x00b36330 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8283f738
 // pdb: std::vector<int,std::allocator<int> >::operator= | IndexedGeometry.obj | retail, call graph (shared callers), medium
 // pdb params: _Right
 // pdb locals: _Ptr
-VectorStorage& VectorStorage::UpdateState_00b36330(const VectorStorage& _Right)
+VectorStorage& VectorStorage::std_vector_OperatorAssign_8(const VectorStorage& _Right)
 {
     if (this != &_Right)
     {
@@ -4237,7 +4238,7 @@ struct RandomState
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     void Reseed(int);
-    float FUN_00b3f130(float, float);
+    float CIdvRandom_GetUniform(float, float);
 };
 struct RenderObject
 {
@@ -4270,15 +4271,15 @@ struct StateVector
         StateIterator it(last, this);
         return it;
     }
-    StateIterator ProcessAndReturnValue_00b335c0(StateIterator, StateIterator);
+    StateIterator std_vector_erase_26(StateIterator, StateIterator);
 // src: COMMUNITY 0x00b32350
     inline void std_vector_clear()
     {
         StateIterator stop = finish();
         StateIterator start = begin();
-        ProcessAndReturnValue_00b335c0(start, stop);
+        std_vector_erase_26(start, stop);
     }
-    void UpdateState_00b15390(const int&);
+    void std_vector_push_back_10(const int&);
 };
 inline StateIterator::StateIterator(int* p, StateVector* v) : owner(0)
 {
@@ -4290,7 +4291,7 @@ inline StateIterator::StateIterator(int* p, StateVector* v) : owner(0)
 extern unsigned char DAT_011ad148;
 extern int DAT_011ad14c;
 extern StateVector DAT_011f8c50;
-extern void* DAT_011f8bf4;
+extern void* CIdvBranch_m_pLeafInfo; // src: XBOX_RETAIL_PDB 0x8308f414 (old: DAT_011f8bf4)
 extern int DAT_011f8bfc;
 inline void SetEnabled(unsigned char enabled)
 {
@@ -4306,7 +4307,7 @@ inline void SetRandomSeed(int seed)
 }
 inline void AddValue(int item)
 {
-    DAT_011f8c50.UpdateState_00b15390(item);
+    DAT_011f8c50.std_vector_push_back_10(item);
 }
 inline int ShortCount(int count)
 {
@@ -4368,13 +4369,13 @@ void Target::CTreeEngine_Compute(float fLeafSizeIncreaseFactor)
         elements = new ArrayElement[capacity];
     SetMode(mode);
     DAT_011f8c50.std_vector_clear();
-    DAT_011f8bf4 = &unk94;
+    CIdvBranch_m_pLeafInfo = &unk94;
     for (unsigned i = 0; i < values.size(); ++i)
     {
         AddValue(values[i]);
     }
     random.Reseed(seed);
-    float value = random.FUN_00b3f130(center - range, center + range);
+    float value = random.CIdvRandom_GetUniform(center - range, center + range);
     srand(randomSeed);
     if (center > 0.0)
     {
@@ -4405,7 +4406,7 @@ namespace fnv_00b2c890 {
 #include <string.h>
 
 void* operator new(unsigned int);
-void FormHeapFreeAndLog_00401030(void*);
+void OperatorDelete(void*);
 namespace std {
 class exception
 {
@@ -4478,7 +4479,7 @@ template <class T> struct NativeAllocator
 {
     void deallocate(T* ptr, unsigned int)
     {
-        fnv_00b2c890::FormHeapFreeAndLog_00401030(ptr);
+        fnv_00b2c890::OperatorDelete(ptr);
     }
     T* allocate(unsigned int count)
     {
@@ -4565,13 +4566,13 @@ struct FloatIterator : ConstFloatIterator
     FloatIterator(float* ptr, const ContainerAux* owner) : ConstFloatIterator(ptr, owner)
     {}
 };
-struct FUN_00b355d0 : ContainerAux
+struct std_vector_View23 : ContainerAux // src: XBOX_RETAIL_PDB 0x8283f738 (old: FUN_00b355d0)
 {
     NativeAllocator<float> allocator;
     float* first;
     float* last;
     float* end;
-    FUN_00b355d0(const FUN_00b355d0&);
+    std_vector_View23(const std_vector_View23&);
     unsigned int size() const
     {
         return last - first;
@@ -4643,7 +4644,7 @@ struct FUN_00b355d0 : ContainerAux
         return UncheckedUninitCopy(start, finish, dest, allocator);
     }
 // src: GUESS 0x00b36330 (confidence: low)
-    FUN_00b355d0& UpdateState_00b36330(const FUN_00b355d0& src)
+    std_vector_View23& std_vector_OperatorAssign_8(const std_vector_View23& src)
     {
         if (this != &src)
         {
@@ -4675,7 +4676,7 @@ struct FUN_00b355d0 : ContainerAux
         return *this;
     }
 // src: GUESS 0x00b17f50 (confidence: low)
-    void UpdateState_00b17f50()
+    void std_vector__Tidy_12()
     {
         if (first != 0)
         {
@@ -4684,14 +4685,14 @@ struct FUN_00b355d0 : ContainerAux
         }
         first = 0, last = 0, end = 0;
     }
-    ~FUN_00b355d0()
+    ~std_vector_View23()
     {
-        UpdateState_00b17f50();
+        std_vector__Tidy_12();
     }
 };
 inline ConstFloatIterator::ConstFloatIterator(float* position, const ContainerAux* owner)
 {
-    const FUN_00b355d0* vector = static_cast<const FUN_00b355d0*>(owner);
+    const std_vector_View23* vector = static_cast<const std_vector_View23*>(owner);
     if (owner == 0 || position < vector->first || vector->last < position)
         FUN_00ec7c56();
     setContainer(owner);
@@ -4737,7 +4738,7 @@ struct Init : PairArray
     void* source;
     float stepFactor;
     Init(void*, float, float, float);
-    FUN_00b355d0 UpdateState_00b40b30(FUN_00b355d0);
+    std_vector_View23 CLeafLodEngine_ComputeNextLevel(std_vector_View23);
 };
 struct Record
 {
@@ -4815,7 +4816,7 @@ struct Target
     int unk70;
     int unk74;
     int unk78;
-    FUN_00b355d0 initial;
+    std_vector_View23 initial;
     int unk94;
     int unk98;
     int unk9c;
@@ -4833,7 +4834,7 @@ struct Target
     int unke0;
     int unke4;
     int unke8;
-    FUN_00b355d0* values;
+    std_vector_View23* values;
     int unkf0;
     int unkf4;
     int unkf8;
@@ -4865,12 +4866,12 @@ void Target::CTreeEngine_BuildLeafLods(float fLeafSizeIncreaseFactor)
             maximum = 10.0f;
         if (values)
         {
-            values[0].UpdateState_00b36330(initial);
+            values[0].std_vector_OperatorAssign_8(initial);
             for (iteration = 1; iteration < count; iteration++)
             {
                 stepFactor = 1.0f + iteration * fLeafSizeIncreaseFactor;
                 Init operation(&unk94, (float)(maximum * 10.0), parameter, stepFactor);
-                values[iteration].UpdateState_00b36330(operation.UpdateState_00b40b30(values[iteration - 1]));
+                values[iteration].std_vector_OperatorAssign_8(operation.CLeafLodEngine_ComputeNextLevel(values[iteration - 1]));
             }
         }
     }

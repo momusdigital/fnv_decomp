@@ -469,7 +469,7 @@ struct TrackMonitor
     char* limit;
 };
 extern unsigned int DAT_0126835c;
-extern unsigned int DAT_01269200;
+extern unsigned int hkOutOfMemoryState; // src: XBOX_RETAIL_PDB 0x830ff804 (old: DAT_01269200)
 __declspec(selectany) extern const float DAT_0104e148 = -3.40282e+38f;
 extern const char DAT_010cc9d0[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
@@ -612,11 +612,11 @@ again:
     }
 }
 // @fnv 0x00cff3c0
-// src: GUESS 0x00cff3c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829db798
 // pdb: hkAgentNnMachine_ProcessTrack | hkpAgentNnMachine.obj | retail, object-file run extension, low
 // pdb params: owner, agentTrack, input
 // pdb locals: processOutput, numTim, HKLOOP_sectorIndex, HKLOOP_endEntry
-void __cdecl hkpConstraintOwner_ProcessEntries_00cff3c0(hkpConstraintOwner* owner, hkpAgentNnTrack& track, const hkpProcessCollisionInput& context)
+void __cdecl hkAgentNnMachine_ProcessTrack(hkpConstraintOwner* owner, hkpAgentNnTrack& track, const hkpProcessCollisionInput& context)
 {
     int skipped = 0;
     hkpProcessCollisionOutput result(owner);
@@ -636,7 +636,7 @@ void __cdecl hkpConstraintOwner_ProcessEntries_00cff3c0(hkpConstraintOwner* owne
             _mm_prefetch((const char*)entry + 128, 0);
             _mm_prefetch((const char*)entry->m_contactMgr, 0);
             processEntry(entry, context, skipped, result);
-            if (DAT_01269200 == 1)
+            if (hkOutOfMemoryState == 1)
                 return;
             if (!result.isEmpty())
                 entry->m_contactMgr->processContact(*a, *b, context, result);

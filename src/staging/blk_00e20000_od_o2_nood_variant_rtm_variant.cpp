@@ -74,7 +74,7 @@ struct Hull {
     Vertex vertices[55];
     Face* freeFaces[100];
     Face faces[4];
-    void ProcessEntries_00e2d440();
+    void hkpWingedEdge_addTetrahedron();
 };
 struct E29Src { int idx[4]; int n; };
 struct E29SrcList { E29Src* data; int count; };
@@ -100,10 +100,10 @@ extern "C" LocalM128 _mm_load_ss(const float*);
 extern "C" LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
 extern "C" void _mm_store_ps(float*, LocalM128);
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
-extern int DAT_010dbacc, DAT_010dbad8, DAT_010dbae4, DAT_010dbaf8;
-extern int DAT_010ccfac, DAT_010ccfa0, DAT_010ccf8c, DAT_010c3bb8;
-extern void* DAT_011b3830[];
-void __cdecl Runtime_UpdateState_00d1bb50(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
+extern int hkCpuWorldRayCastCollector_vftable_c, hkCpuWorldRayCastCollector_vftable_8, hkCpuWorldRayCastCollector_vftable_4, hkCpuWorldRayCastCollector_vftable; // src: EXE 0x010dbacc (old: DAT_010dbacc)
+extern int DAT_010ccfac, DAT_010ccfa0, hkKdTreeCastCollector_vftable, hkpBroadPhaseCastCollector_vftable; // src: EXE 0x010ccf8c (old: DAT_010ccf8c)
+extern void* hkAabbTreeQueryUtilsData_s_numRaysToMask[]; // src: XBOX_RETAIL_PDB 0x83037e90 (old: DAT_011b3830)
+void __cdecl hkAabbTreeQueryUtilsData_bundleRays(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
 void __cdecl hkAabbTreeQueryUtils_ForwardCall_00d1d490(void*, void*, int, void*, void*, void*) throw();
 typedef LocalM128 FourFloatVector;
 __forceinline FourFloatVector packFractions(float x,float y,float z,float w) { FourFloatVector v; v.m128_f32[0]=x; v.m128_f32[1]=y; v.m128_f32[2]=z; v.m128_f32[3]=w; return v; }
@@ -156,7 +156,7 @@ struct Collector {
 ray.mode=m;         return r;
     }
     __forceinline void init() {
-        ray.fraction = 1.0f; vt0 = &DAT_010dbaf8; vt1 = &DAT_010dbae4; vt2 = &DAT_010dbad8; ray.vtable = &DAT_010dbacc;
+        ray.fraction = 1.0f; vt0 = &hkCpuWorldRayCastCollector_vftable; vt1 = &hkCpuWorldRayCastCollector_vftable_4; vt2 = &hkCpuWorldRayCastCollector_vftable_8; ray.vtable = &hkCpuWorldRayCastCollector_vftable_c;
         unk50 = 0; unk54 = 0; unk60 = 0; ray.hit = 0;
     }
 };
@@ -273,7 +273,7 @@ struct SplitResult
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
 };
-void __cdecl Object_ProcessEntries_00e29b80(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
+void __cdecl hkTreeBundleRayCastUtil_splitToOctant(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
 __forceinline void ProfMark(const char* pName)
 {
     hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
@@ -449,10 +449,10 @@ __forceinline void hkArrayBase<T>::pushBackUnchecked(const T& t)
 
 
 // @fnv 0x00e29b80
-// src: GUESS 0x00e29b80 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b39948
 // pdb: hkTreeBundleRayCastUtil::splitToOctant | hkTreeBundleRaycastUtil.obj | retail, object-file run extension, low
 // pdb params: rayFrom, rayTo, numRays, rayVectorNormalized, rayLength, dividedRayIdx, numRaysEachOctant
-void __cdecl Object_ProcessEntries_00e29b80(int a, int b, int numRays, void* p1, void* p2, void* p3, SplitResult* pOut)
+void __cdecl hkTreeBundleRayCastUtil_splitToOctant(int a, int b, int numRays, void* p1, void* p2, void* p3, SplitResult* pOut)
 {
     for (int i = 0; i < numRays; i++)
     {
@@ -553,7 +553,7 @@ public:
 };
 
 struct S2db70_Transform { S2db70_Vector4 m_kColumn0, m_kColumn1, m_kColumn2, m_vTranslation; };
-extern S2db70_Transform DAT_01268370;
+extern S2db70_Transform hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 
 struct S2db70_Shape
 {
@@ -644,7 +644,7 @@ extern "C" void Geometry_RefineClosestPointsByDirectionSampling(const S2db70_Sha
     S2db70_Sample sample;
     sample.getDistance() = DAT_0104e148;
 
-    const S2db70_Vector4* axis = &DAT_01268370.m_kColumn0;
+    const S2db70_Vector4* axis = &hkTransformIdentity.m_kColumn0;
     for (int i = 0; i < 3; i++)
     {
         S2db70_Vector4 dir = *axis;
@@ -699,8 +699,8 @@ extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_load_ps(const float*);
 
 // @fnv 0x00e31410
-// src: GUESS 0x00e31410 (confidence: low)
-LocalM128* Runtime_ProcessEntries_00e31410(LocalM128* out, AvgSrc* s)
+// src: XBOX_RETAIL_PDB 0x82b427d8
+LocalM128* hkaSplineCompressedAnimation_getMean(LocalM128* out, AvgSrc* s)
 {
     int m = s->count;
     LocalM128 sum = _mm_setzero_ps();
@@ -732,8 +732,8 @@ extern float DAT_01012068;
 extern float DAT_01011d78;
 static __forceinline LocalM128 inverseSpan(LocalM128 a, LocalM128 b) { return _mm_div_ss(_mm_load_ss(&DAT_01012068),_mm_add_ss(a,b)); }
 // @fnv 0x00e33670
-// src: GUESS 0x00e33670 (confidence: low)
-void Runtime_ComputeValues_00e33670(float t, int unused, const float* knots, const LocalM128* ctrl, LocalM128* out)
+// src: XBOX_RETAIL_PDB 0x82b45640
+void hkaSplineCompressedAnimation_evaluateSimple2(float t, int unused, const float* knots, const LocalM128* ctrl, LocalM128* out)
 {
     float f;
     f = t - knots[1];

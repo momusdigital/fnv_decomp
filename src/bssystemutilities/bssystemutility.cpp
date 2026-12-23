@@ -20,7 +20,7 @@ void BSSystemUtility::Destroy()
     BSSysInfoSystemUtility_GetSingleton()->vfn_08();
     GetStaticSlot()->vfn_08();
     BSSaveDataSystemUtility_GetSingleton()->vfn_08();
-    GetVTableSlot8()->vfn_08();
+    BSSystemUtilitiesStrings_QInstance()->vfn_08();
     BSGameDataSystemUtility_GetSingleton()->vfn_08();
     GetInitObj()->vfn_08();
 
@@ -55,7 +55,7 @@ void BSSystemUtility::Initialize(const char* apcTitle, const char* apcDefaultTit
     BSSysInfoSystemUtility_GetSingleton()->vfn_04();
     GetStaticSlot()->vfn_04(apcDefaultTitleID, auiDefaultParentalLevel);
     BSSaveDataSystemUtility_GetSingleton()->vfn_04();
-    GetVTableSlot8()->vfn_04();
+    BSSystemUtilitiesStrings_QInstance()->vfn_04();
     BSGameDataSystemUtility_GetSingleton()->vfn_04();
     GetInitObj()->vfn_04();
 
@@ -64,7 +64,7 @@ void BSSystemUtility::Initialize(const char* apcTitle, const char* apcDefaultTit
     NetworkSystemUtility::GetRandomGenerator();
     IdleSystem::Initialize();
     DownloadableContentManager::BSDLCSystemUtility_QInstance();
-    Runtime_EvaluateValue_00af2750();
+    BSDLCSystemUtility_Initialize();
 }
 
 // If the byte at offset 0x49 is set, clears the byte at 0x48 and signals the object at offset 0x30.
@@ -115,10 +115,10 @@ void* BSSystemUtility::DestroyIfFlagged(unsigned int flags)
     return this;
 }
 
-struct FUN_00af2ed0_T : FNVVTableSlot8
+struct BSSaveDataSystemUtility_View2 : FNVVTableSlot8 // src: XBOX_DEBUG_PDB 0x8303f640 (old: FUN_00af2ed0_T)
 {
-    FUN_00af2ed0_T();
-    ~FUN_00af2ed0_T();
+    BSSaveDataSystemUtility_View2();
+    ~BSSaveDataSystemUtility_View2();
 };
 // @fnv 0x00af2e50
 // src: COMMUNITY 0x00af2e50
@@ -126,7 +126,7 @@ struct FUN_00af2ed0_T : FNVVTableSlot8
 // pdb note: debug build links it to BSSaveDataSystemUtility::QInstance
 FNVVTableSlot8* BSSaveDataSystemUtility_GetSingleton()
 {
-    static FUN_00af2ed0_T s_instance;
+    static BSSaveDataSystemUtility_View2 s_instance;
     return &s_instance;
 }
 
@@ -146,10 +146,10 @@ FNVVTableSlot8* GetInitObj()
     return (FNVVTableSlot8*)&s_obj;
 }
 
-struct FUN_00af3980 : FNVVTableSlot8
+struct BSGameDataSystemUtility_View2 : FNVVTableSlot8 // src: XBOX_RETAIL_PDB 0x828263f8 (old: FUN_00af3980)
 {
-    FUN_00af3980();
-    ~FUN_00af3980();
+    BSGameDataSystemUtility_View2();
+    ~BSGameDataSystemUtility_View2();
 };
 
 // Returns the address of a function-local static object.
@@ -159,23 +159,24 @@ struct FUN_00af3980 : FNVVTableSlot8
 // pdb note: debug build links it to BSGameDataSystemUtility::QInstance
 FNVVTableSlot8* BSGameDataSystemUtility_GetSingleton()
 {
-    static FUN_00af3980 instance;
+    static BSGameDataSystemUtility_View2 instance;
     return &instance;
 }
 
-struct _obj_00af35e0
+struct BSSystemUtilitiesStrings_View2 // src: XBOX_DEBUG_PDB 0x83040368 (old: _obj_00af35e0)
 {
-    _obj_00af35e0();
-    ~_obj_00af35e0();
+    BSSystemUtilitiesStrings_View2();
+    ~BSSystemUtilitiesStrings_View2();
 };
 
-// Returns a pointer to a static _obj_00af35e0 instance cast to FNVVTableSlot8.
+// Returns a pointer to a static BSSystemUtilitiesStrings_View2 instance cast to FNVVTableSlot8.
 // @fnv 0x00af35e0
+// src: XBOX_RETAIL_PDB 0x82826178
 // pdb: BSSaveDataSystemUtility::QInstance | BSSaveDataSystemUtility_Xenon.obj | retail, call graph, low
 // pdb note: debug build links it to BSSystemUtilitiesStrings::QInstance
-FNVVTableSlot8* GetVTableSlot8()
+FNVVTableSlot8* BSSystemUtilitiesStrings_QInstance()
 {
-    static _obj_00af35e0 s_obj;
+    static BSSystemUtilitiesStrings_View2 s_obj;
     return (FNVVTableSlot8*)&s_obj;
 }
 
@@ -197,10 +198,10 @@ FNVVTableSlot8Args* GetStaticSlot()
 
 int _atexit(void(__cdecl*)());
 
-struct FUN_00af3850_Stat
+struct BSSysInfoSystemUtility_View // src: XBOX_DEBUG_PDB 0x83040740 (old: FUN_00af3850_Stat)
 {
-    FUN_00af3850_Stat();
-    ~FUN_00af3850_Stat();
+    BSSysInfoSystemUtility_View();
+    ~BSSysInfoSystemUtility_View();
 };
 
 // Returns a pointer to a function-local static object cast to FNVVTableSlot8.
@@ -212,6 +213,6 @@ struct FUN_00af3850_Stat
 // pdb locals: available, p, _Expr_val
 FNVVTableSlot8* BSSysInfoSystemUtility_GetSingleton(void)
 {
-    static FUN_00af3850_Stat s_obj;
+    static BSSysInfoSystemUtility_View s_obj;
     return reinterpret_cast<FNVVTableSlot8*>(&s_obj);
 }

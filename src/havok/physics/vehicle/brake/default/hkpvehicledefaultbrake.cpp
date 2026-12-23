@@ -69,17 +69,18 @@ struct Brk398_Output
     hkReal m_wheelsBlockingTimer;
 };
 
-struct Brake_e398c0 : hkpVehicleDefaultBrake
+struct hkpVehicleDefaultBrake_View : hkpVehicleDefaultBrake // src: XBOX_RETAIL_PDB 0x82b4d0e0 (old: Brake_e398c0)
 {
-    void UpdateBraking(const hkReal deltaTime, const Brk398_Instance* vehicle, const Brk398_Input& filteredDriverInfo,
+    void calcBreakingInfo(const hkReal deltaTime, const Brk398_Instance* vehicle, const Brk398_Input& filteredDriverInfo,
                        Brk398_Output& breakingInfo);
 };
 
 // @fnv 0x00e398c0
+// src: XBOX_RETAIL_PDB 0x82b4d0e0
 // pdb: hkpVehicleDefaultBrake::calcBreakingInfo | hkpVehicleDefaultBrake.obj | retail, vtable slot, high
 // pdb params: deltaTime, vehicle, filteredDriverInfo, breakingInfo
 // pdb locals: wheelsShouldBlock, assertBuf, ostr
-void Brake_e398c0::UpdateBraking(const hkReal deltaTime, const Brk398_Instance* vehicle, const Brk398_Input& filteredDriverInfo,
+void hkpVehicleDefaultBrake_View::calcBreakingInfo(const hkReal deltaTime, const Brk398_Instance* vehicle, const Brk398_Input& filteredDriverInfo,
                                  Brk398_Output& breakingInfo)
 {
     const hkReal brakingInput = filteredDriverInfo.m_fSecondaryValue;

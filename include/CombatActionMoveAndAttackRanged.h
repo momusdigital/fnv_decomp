@@ -10,6 +10,6 @@ class CombatActionMoveAndAttackRanged : public CombatActionAttackRanged
 public:
     CombatActionMoveAndAttackRanged(COMBAT_ACTION aeType);
 
-    void AddProcedureToController_0097c280(CombatController* apCombatController, int aiActionValue);
-    float GetCost_0097c310(CombatController* apCombatController, int aiActionValue);
+    void CombatActionMoveAndAttackRanged_Execute(CombatController* apCombatController, int aiActionValue);
+    float CombatActionMoveAndAttackRanged_GetCost(CombatController* apCombatController, int aiActionValue);
 };

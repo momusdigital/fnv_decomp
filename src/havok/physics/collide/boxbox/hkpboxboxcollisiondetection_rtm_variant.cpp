@@ -45,9 +45,9 @@ __forceinline const float& Vec4::operator()(int i) const
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/boxbox/hkpboxboxcollisiondetection.cpp
 // RemoveValueAt - drops slot <index> of the eight-slot table held by
-// FUN_00db0920: the last slot in use is moved into the hole and the used-slot
+// hkpBoxBoxManifold: the last slot in use is moved into the hole and the used-slot
 // counter goes down by one.
-struct FUN_00db0920
+struct hkpBoxBoxManifold // src: XBOX_RETAIL_PDB 0x82aa9ce0 (confidence: medium) (old: FUN_00db0920)
 {
     int values[8];        // +0x00: eight four-byte slots, low half holds the key
     unsigned char unk20;  // +0x20
@@ -138,7 +138,7 @@ struct BoxBoxCollisionDetection
     float m_fScalar;          // 0xb0
     float m_minNormalLength;  // 0xb4
 
-    hkBool TestEdgeEdgeContact(BoxBoxEdgeContact* contact);
+    hkBool hkpBoxBoxCollisionDetection_isValidEdgeEdge(BoxBoxEdgeContact* contact);
 };
 static __forceinline LocalM128 splat(const float& f)
 {
@@ -261,7 +261,7 @@ struct ThisCls
     LocalM128 m_100;
     LocalM128 m_110;
     LocalM128 m_120;
-    int ProcessAndReturnValue_00db0ec0(Vec4f* arg);
+    int hkpBoxBoxCollisionDetection_checkIntersection(Vec4f* arg);
 };
 static __forceinline float recipEps(float s)
 {
@@ -314,11 +314,11 @@ static __forceinline void rotatedVector(hkVector4& d, const AxisRows& rows, cons
 }
 
 // @fnv 0x00db0ec0
-// src: GUESS 0x00db0ec0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aaa450
 // pdb: hkpBoxBoxCollisionDetection::checkIntersection | hkpBoxBoxCollisionDetection.obj | retail, object-file run extension, low
 // pdb params: tolerance
 // pdb locals: aRb_, bRa, vdProj, vXprodLengthInv
-int ThisCls::ProcessAndReturnValue_00db0ec0(Vec4f* arg)
+int ThisCls::hkpBoxBoxCollisionDetection_checkIntersection(Vec4f* arg)
 {
 
     float* __restrict p70 = (float*)&m_70;
@@ -594,7 +594,7 @@ struct Owner
     float radius;
     float minimumNormalLength;
     unsigned char* Compute(unsigned char* flag, Blob* out);
-    void ProcessEntries_00db1990(ContactList* p0, Input* p1, float p2);
+    void hkpBoxBoxCollisionDetection_addAdditionalEdgeHelper(ContactList* p0, Input* p1, float p2);
 };
 
 __forceinline LocalM128 LdV(const unsigned int* p)
@@ -703,11 +703,11 @@ unsigned char* Owner::Compute(unsigned char* result, Blob* contact)
 }
 
 // @fnv 0x00db1990
-// src: GUESS 0x00db1990 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aaadc0 (confidence: medium)
 // pdb: hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper | hkpBoxBoxCollisionDetection.obj | retail, object-file run extension, low
 // pdb params: manifold, fcp, closestPointDist
 // pdb locals: fpp
-void Owner::ProcessEntries_00db1990(ContactList* p0, Input* p1, float p2)
+void Owner::hkpBoxBoxCollisionDetection_addAdditionalEdgeHelper(ContactList* p0, Input* p1, float p2)
 {
     unsigned char c;
     if (*p0->Lookup(&c, p1) != 0)
@@ -854,7 +854,7 @@ extern "C"
     LocalM128 __cdecl _mm_set_ps1(float);
 }
 
-struct __declspec(align(16)) MyDb0920
+struct __declspec(align(16)) hkpBoxBoxManifold_View2 // src: XBOX_RETAIL_PDB 0x82aa9ce0 (confidence: medium) (old: MyDb0920)
 {
     int unk00;
     int unk04;
@@ -1035,9 +1035,9 @@ struct BoxAgent
     int unk7C;
     int m_unk80;
 
-    void UpdateFields_00d40940();
-    int ProcessAndReturnValue_00db0ec0(void* pUnk80);
-    __declspec(noalias) int hkpBoxBoxCollisionDetection_findClosestPoint(MyDb0920* manifold, Local0c* fcp, Local10* fpp);
+    void hkpBoxBoxCollisionDetection_initWorkVariables();
+    int hkpBoxBoxCollisionDetection_checkIntersection(void* pUnk80);
+    __declspec(noalias) int hkpBoxBoxCollisionDetection_findClosestPoint(hkpBoxBoxManifold_View2* manifold, Local0c* fcp, Local10* fpp);
 
     hkBool& hkpBoxBoxCollisionDetection_calculateClosestPoint(hkBool& valid, hkContactPoint& outPoint);
 };
@@ -1050,12 +1050,12 @@ struct BoxAgent
 hkBool& BoxAgent::hkpBoxBoxCollisionDetection_calculateClosestPoint(hkBool& valid, hkContactPoint& outPoint)
 {
     valid = false;
-    MyDb0920 local_80;
+    hkpBoxBoxManifold_View2 local_80;
     local_80.InitializeEmptyEntries();
     Local0c local_0c;
     local_0c.m_flags = 0;
-    this->UpdateFields_00d40940();
-    if (this->ProcessAndReturnValue_00db0ec0(&this->m_unk80) == 0)
+    this->hkpBoxBoxCollisionDetection_initWorkVariables();
+    if (this->hkpBoxBoxCollisionDetection_checkIntersection(&this->m_unk80) == 0)
     {
         ResultWork work;
         Local10& local_10 = work.result;
@@ -1193,7 +1193,7 @@ struct ClosestPointDetector
     Vec4 u2;             // 0xd0
     mutable Vec4 pl[5];  // 0xe0..0x12f
     int hkpBoxBoxCollisionDetection_findClosestPoint(Arg0& manifold, KeyEntry& fcp, Out& fpp) const;
-    ClosestPointBool TestEdgeEdgeContact(Out* out) const;
+    ClosestPointBool hkpBoxBoxCollisionDetection_isValidEdgeEdge(Out* out) const;
 };
 static ClosestPointQuad load4(const Vec4& v)
 {
@@ -1205,7 +1205,7 @@ static ClosestPointQuad dot3scalar(ClosestPointQuad value)
     ClosestPointQuad z = (ClosestPointSimd::_mm_shuffle_ps)(value, value, 0xaa);
     return (ClosestPointSimd::_mm_add_ss)(z, (ClosestPointSimd::_mm_add_ss)(y, value));
 }
-ClosestPointBool ClosestPointDetector::TestEdgeEdgeContact(Out* out) const
+ClosestPointBool ClosestPointDetector::hkpBoxBoxCollisionDetection_isValidEdgeEdge(Out* out) const
 {
     unsigned axisA = out->i38 & 15;
     unsigned axisB = out->i3c & 15;
@@ -1697,7 +1697,7 @@ int ClosestPointDetector::hkpBoxBoxCollisionDetection_findClosestPoint(Arg0& man
             }
             if (found)
                 return 1;
-            ClosestPointBool callLocal = TestEdgeEdgeContact(out);
+            ClosestPointBool callLocal = hkpBoxBoxCollisionDetection_isValidEdgeEdge(out);
             if (callLocal.m_cBooleanValue != 0)
             {
                 return 2;
@@ -2081,10 +2081,10 @@ struct NDetector
     const float tolerance, boundaryTolerance;
     int unkB8, unkBC;
     NV dinA, dinB;
-    void UpdateFields_00d40940() const;
-    int ProcessAndReturnValue_00db0ec0(const NV&) const;
+    void hkpBoxBoxCollisionDetection_initWorkVariables() const;
+    int hkpBoxBoxCollisionDetection_checkIntersection(const NV&) const;
     __declspec(noalias) int hkpBoxBoxCollisionDetection_findClosestPoint(NManifold&, NFeature&, NCache&) const;
-    __declspec(noalias) NBool TestEdgeEdgeContact(NCache&) const;
+    __declspec(noalias) NBool hkpBoxBoxCollisionDetection_isValidEdgeEdge(NCache&) const;
     void CheckFeatureCacheCoverage(NManifold&, int, int) const;
     __forceinline void remove(NManifold&, int) const;
     __forceinline void fillA(NCache&, const NFeature&) const;
@@ -2253,7 +2253,7 @@ __forceinline void NDetector::refresh(NManifold& m) const
             NCache c;
             c.type = f.type;
             c.subtype = f.sub;
-            if (TestEdgeEdgeContact(c))
+            if (hkpBoxBoxCollisionDetection_isValidEdgeEdge(c))
             {
                 NRecord* out = output->reserve();
                 output->commit(1);
@@ -2577,7 +2577,7 @@ void NDetector::hkpBoxBoxCollisionDetection_calcManifold(NManifold& manifold) co
         float minimum;
         unsigned int keyBits;
     };
-    UpdateFields_00d40940();
+    hkpBoxBoxCollisionDetection_initWorkVariables();
     NRecord* saved = output->cursor;
     refresh(manifold);
     NBool request = query(manifold);
@@ -2592,10 +2592,10 @@ void NDetector::hkpBoxBoxCollisionDetection_calcManifold(NManifold& manifold) co
         minimum -= tolerance4(0) * DAT_0103c7c8;
         NV bound;
         bound.setAll3(minimum);
-        intersect = ProcessAndReturnValue_00db0ec0(bound);
+        intersect = hkpBoxBoxCollisionDetection_checkIntersection(bound);
     }
     else
-        intersect = ProcessAndReturnValue_00db0ec0(tolerance4);
+        intersect = hkpBoxBoxCollisionDetection_checkIntersection(tolerance4);
     if (intersect != 0)
         return;
     NFeature& feature = *new (&keyBits) NFeature;

@@ -5,7 +5,7 @@
 #include "../../../include/NiRTTI.h"
 #include "../../../include/BSDismemberSkinInstance.h"
 #include "../../../include/BSTempEffectGeometryDecal.h"
-extern const NiRTTI g_011d6b04;
+extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8306ea08 (old: g_011d6b04)
 extern unsigned char* DAT_011f5b04;
 unsigned char* NiParallelUpdateTaskManager_Get();
 extern "C" void __cdecl PowFloat(float, int);
@@ -13,34 +13,34 @@ void __cdecl ForwardFloatAndInt(float f, int i);
 struct NiFixedString;
 extern NiFixedString* DAT_011c6228;
 NiFixedString* __cdecl FixedStrings_GetDecal();
-extern const NiRTTI g_011f5b2c;
+extern const NiRTTI NiSkinInstance_ms_RTTI; // src: XBOX_RETAIL_PDB 0x831071a8 (old: g_011f5b2c)
 void* __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
-struct FUN_00685e60_shell
+struct NiSkinPartition_View3 // src: XBOX_DEBUG_PDB 0x83966168 (old: FUN_00685e60_shell)
 {
     void __thiscall NiSkinPartition_ReplacePartitions(unsigned int, unsigned int);
 };
 extern "C" void __cdecl _delete(void* p, unsigned int size);
 
 extern "C" void __cdecl _Call_a5d3a0();
-extern int DAT_0109e47c;
-struct FUN_00a81f90_class
+extern int NiSkinPartition_vftable; // src: EXE 0x0109e47c (old: DAT_0109e47c)
+struct NiSkinPartition_View4 // src: XBOX_RETAIL_PDB 0x82c17438 (old: FUN_00a81f90_class)
 {
     void* __thiscall NiSkinPartition_NiSkinPartition();
 };
 // @fnv 0x00a81f90
 // src: EXE 0x00a81f90
 // pdb: NiSkinPartition::NiSkinPartition | NiSkinPartition.obj | retail, upstream name already matches, high
-void* __thiscall FUN_00a81f90_class::NiSkinPartition_NiSkinPartition()
+void* __thiscall NiSkinPartition_View4::NiSkinPartition_NiSkinPartition()
 {
     _Call_a5d3a0();
-    *(int*)this = (int)&DAT_0109e47c;
+    *(int*)this = (int)&NiSkinPartition_vftable;
     *(int*)((char*)this + 0xc) = 0;
     return this;
 }
 
 #include <windows.h>
 #include "../../../include/NiSkinInstance.h"
-void __cdecl _NiFree_00aa10f0(void* p) throw();
+void __cdecl _NiFree_2(void* p) throw();
 struct S_00a85580_RefObject
 {
     virtual ~S_00a85580_RefObject() throw();
@@ -61,14 +61,14 @@ template <class T> struct S_00a85580_Pointer
             m_pObject->DecRefCount();
     }
 };
-struct S_00a85580_Object
+struct NiRefObject_View18 // src: XBOX_DEBUG_PDB 0x825b2058 (old: S_00a85580_Object)
 {
-    virtual ~S_00a85580_Object() throw();
+    virtual ~NiRefObject_View18() throw();
     int m_uiRefCount;
 };
 struct S_00a85580_Renderer;
-extern S_00a85580_Renderer* DAT_011f4748;
-struct FUN_00a85580;
+extern S_00a85580_Renderer* NiRenderer_ms_pkRenderer; // src: XBOX_RETAIL_PDB 0x83105cd8 (old: DAT_011f4748)
+struct NiSkinInstance_View2;
 struct S_00a85580_Renderer
 {
     virtual void vfn_000();
@@ -136,21 +136,22 @@ struct S_00a85580_Renderer
     virtual void vfn_0f8();
     virtual void vfn_0fc();
     virtual void vfn_100();
-    virtual void PurgeSkinInstance(FUN_00a85580* skin) throw();
+    virtual void PurgeSkinInstance(NiSkinInstance_View2* skin) throw();
 };
-struct FUN_00a85580 : S_00a85580_Object
+struct NiSkinInstance_View2 : NiRefObject_View18 // src: EXE 0x01069b14 (old: FUN_00a85580)
 {
     S_00a85580_Pointer<S_00a85580_RefObject> unk8;
     S_00a85580_Pointer<S_00a85580_RefObject> unkC;
     int unk10;
     void* unk14;
-    ~FUN_00a85580() throw();
+    ~NiSkinInstance_View2() throw();
 };
 // @fnv 0x00a85580
+// src: XBOX_DEBUG_PDB 0x8396ae40
 // pdb: NiSkinInstance::~NiSkinInstance | NiSkinInstance_Xenon.obj | debug, call graph, medium
-FUN_00a85580::~FUN_00a85580() throw()
+NiSkinInstance_View2::~NiSkinInstance_View2() throw()
 {
-    _NiFree_00aa10f0(unk14);
-    if (DAT_011f4748)
-        DAT_011f4748->PurgeSkinInstance(this);
+    _NiFree_2(unk14);
+    if (NiRenderer_ms_pkRenderer)
+        NiRenderer_ms_pkRenderer->PurgeSkinInstance(this);
 }

@@ -27,9 +27,9 @@ void Stars::Initialize(NiNode* apSkyRoot)
 
 
 // @fnv 0x0043fa80
-// src: XBOX_PDB 0x0043fa80
+// src: XBOX_DEBUG_PDB 0x825015d0 (was XBOX_PDB)
 // pdb: NiPointer<NiGeometryData>::~NiPointer<NiGeometryData> | ModelLoader.obj | debug, call graph, medium
-void NiAVObject::SetRotate_0043fa80(const NiMatrix3& kRot)
+void NiAVObject::NiAVObject_SetRotate(const NiMatrix3& kRot)
 {
     m_kLocal.m_Rotate = kRot;
 }
@@ -65,10 +65,10 @@ using ::SettingT;
 class GlobalObject_0040e0b0 : public SettingT<GameSettingCollection>
 {
 };
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting79;
-extern GlobalObject_0040e0b0 g_011ccdc4;
-extern GlobalObject_0040e0b0 g_011ccddc;
-extern GlobalObject_0040e0b0 g_011cce30;
+extern SettingT<GameSettingCollection> fStarsRotateDays; // src: XBOX_RETAIL_PDB 0x83014e50 (old: originalRuntimeFloatSetting79)
+extern GlobalObject_0040e0b0 fStarsRotateXAxis; // src: XBOX_RETAIL_PDB 0x83014e5c (old: g_011ccdc4)
+extern GlobalObject_0040e0b0 fStarsRotateZAxis; // src: XBOX_RETAIL_PDB 0x83014e74 (old: g_011ccddc)
+extern GlobalObject_0040e0b0 fStarsRotateYAxis; // src: XBOX_RETAIL_PDB 0x83014e68 (old: g_011cce30)
 class Calendar
 {
   public:
@@ -150,9 +150,9 @@ void Stars::Update(Sky* apSky, float afSecondsPassed)
             }
             lastColor = colorThisFrame;
             float felapsed = g_calendar.GetDaysPassed() + apSky->GetFieldEC() / 24.0;
-            float fangle = fmodf(felapsed, originalRuntimeFloatSetting79.Float()[0]) * 6.2831854820251465 /
-                           originalRuntimeFloatSetting79.Float()[0];
-            NiPoint3 axis(g_011ccdc4.Float()[0], g_011cce30.Float()[0], g_011ccddc.Float()[0]);
+            float fangle = fmodf(felapsed, fStarsRotateDays.Float()[0]) * 6.2831854820251465 /
+                           fStarsRotateDays.Float()[0];
+            NiPoint3 axis(fStarsRotateXAxis.Float()[0], fStarsRotateYAxis.Float()[0], fStarsRotateZAxis.Float()[0]);
             axis.ComputeMagnitude();
             if ((NiNode*)spStars)
                 ((NiNode*)spStars)->SetLocalRotation(fangle, axis.x, axis.y, axis.z);
@@ -181,7 +181,7 @@ class Model
     ~Model();
     NiNode* GetObject3D();
 };
-extern const char* const DAT_011f4428;
+extern const char* const NiNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105e80 (old: DAT_011f4428)
 bool __cdecl NiObject_IsKindOf(const void*, NiNode*);
 void __cdecl FNV_Warning(const char*);
 // @fnv 0x0063fdb0
@@ -201,7 +201,7 @@ void Stars::LoadGeometry(const char* apFilename)
     {
         BSStream stream;
         if (!stream.BSStream_Load(fileName, false) || stream.NiStream_GetObjectCount() != 1 ||
-            !NiObject_IsKindOf(&DAT_011f4428, stream.NiStream_GetObjectAt(0)))
+            !NiObject_IsKindOf(&NiNode_ms_RTTI, stream.NiStream_GetObjectAt(0)))
         {
             FNV_Warning("DEFAULT: Cannot load the stars.");
             spRoot->NiAVObject_SetDisplayObject(false);

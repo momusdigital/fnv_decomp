@@ -30,10 +30,10 @@ public:
     // TESForm vtable slot 8 (vftable 0x1024a94 slot 8 = 0x4fb0d0)
     bool LoadForm(TESFile* apFile);
     float __thiscall GetScaledValue();
-    ExplosionEffectSettings* GetData_004fadc0();
+    ExplosionEffectSettings* BGSExplosion_GetData();
     BGSImpactDataSet* BGSExplosion_GetImpactDataSet();
     void SetImpactDataSet_004fb0b0(BGSImpactDataSet* value);
-    void FUN_004febf0(TESSound* value);
+    void BGSTalkingActivator_SetVoiceType(TESSound* value);
     ExplosionEffectSettings* GetExplosionData();
     BGSImpactDataSet* GetImpactDataSet();
     void SetImpactDataSet(BGSImpactDataSet* value);

@@ -28,13 +28,13 @@ int __cdecl hkString_strLen(const char* text);
 bool* __cdecl EndsWith(bool* result, const char* text, const char* suffix);
 BSAudio* hkMemoryRouter_getInstance();
 void __cdecl hkString_strNdup(int a, int b, int c);
-void __cdecl hkString_strNdup_00cb13e0(int src, int maxlen);
+void __cdecl hkString_strNdup_2(int src, int maxlen);
 void __cdecl hkString_strCpy(char* dst, const char* src);
 int __cdecl hkString_memCmp(const unsigned char* a, const unsigned char* b, unsigned int n);
 const char* __cdecl hkString_strRchr(const char* str, int c);
 int __cdecl hkString_lastIndexOf(const char* str, char c);
 int __cdecl hkString_strDup(int a, int b);
-void __cdecl hkString_strDup_00cb1410(int a);
+void __cdecl hkString_strDup_2(int a);
 
 struct Cls;
 
@@ -47,14 +47,14 @@ struct BoolGuard
 struct Cls
 {
     void __thiscall Other(int value);
-    void UpdateFields_00626420(int e);
+    void hkArray_pushBack(int e);
 };
 
 // @fnv 0x00626420
-// src: GUESS 0x00626420 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x82812980
 // pdb: hkArray<HavokError::hkFileLine,hkContainerHeapAllocator>::pushBack | HavokStream.obj | debug, call graph, high
 // pdb params: e
-void Cls::UpdateFields_00626420(int e)
+void Cls::hkArray_pushBack(int e)
 {
     BoolGuard g = {};
     Other(g.Get(this, e));

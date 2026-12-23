@@ -35,25 +35,26 @@ struct StrArrP : StrArr
     {}
     virtual void V0();
 };
-struct FUN_00a6aa40 : NiProperty
+struct NiTexturingProperty_View : NiProperty // src: XBOX_DEBUG_PDB 0x8263acf0 (old: FUN_00a6aa40)
 {
     unsigned short m_uiObjectFlags;
     StrArrP m_kStringArray;
     int m_iArrayLength;
-    FUN_00a6aa40();
+    NiTexturingProperty_View();
     virtual void V0();
 };
 
 typedef ::__m128 LocalM128;
 extern "C" LocalM128 _mm_load_ss(float const* _A);
 
-struct FUN_005dbf20
+struct hkSimdReal_View // src: XBOX_DEBUG_PDB 0x8279d780 (confidence: medium) (old: FUN_005dbf20)
 {
     LocalM128 m_vValue;
-    FUN_005dbf20(float f);
+    hkSimdReal_View(float f);
 };
 // @fnv 0x005dbf20
-FUN_005dbf20::FUN_005dbf20(float f)
+// src: XBOX_DEBUG_PDB 0x8279d780 (confidence: medium)
+hkSimdReal_View::hkSimdReal_View(float f)
 {
     m_vValue = _mm_load_ss(&f);
 }
@@ -92,7 +93,7 @@ struct __declspec(align(16)) ObjA
     int m_a4;
     int m_a8;
     int m_ac;
-    void FUN_004a3c20();
+    void bhkPickData_Constructor();
     void bhkPickData_SetFilter(int);
     void bhkPickData_SetFrom(NiPoint3*);
     void bhkPickData_SetTo(NiPoint3*);
@@ -108,7 +109,7 @@ struct MatrixS
     float matrix[9];
     void FUN_006815c0();
     void FUN_005df510(unsigned int, NiPoint3*);
-    NiPoint3 FUN_004b4500(NiPoint3*);
+    NiPoint3 NiMatrix3_OperatorMultiply_2(NiPoint3*);
 };
 struct AnimS
 {
@@ -122,7 +123,7 @@ unsigned int Main_GetWorldSceneGraph();
 NiPoint3* __fastcall PlayerCharacter_GetCameraPosition(void*);
 struct StrSrc
 {
-    void* FUN_00931ed0(int*);
+    void* MobileObject_DeleteCurrentProcess(int*);
 };
 struct Src2
 {
@@ -414,7 +415,7 @@ struct ObjX
     virtual void w105();
     virtual void w106();
     virtual void Gate41c(float);
-    void FadeIn_008bcd20();
+    void Actor_FadeIn();
     void TESObjectREFR_SetHealth(float);
 };
 struct DataHandlerS
@@ -549,7 +550,7 @@ struct PlayerS
     virtual void v7b();
     virtual void v7c();
     virtual NiPoint3* GetPos1f4();
-    void* FUN_00430830();
+    void* TESObjectREFR_GetAngleOnReference();
     void* GetParentCell();
     void* TESObjectREFR_GetWorldSpace(int, int, int);
 };
@@ -572,7 +573,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
         return false;
     f14 = BSMIN(f14, 50000.0f);
     ObjA objA;
-    objA.FUN_004a3c20();
+    objA.bhkPickData_Constructor();
     NiPoint3 pt(0.0f, f14, 0.0f);
     // Use plain storage to preserve the original trivial point copies.
     float posStorage[3];
@@ -589,13 +590,13 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
     s36.GetRowFloats(2, &p140.y, &p140.z, &p140.x);
     p134.FUN_005df510(2, &p140);
     reinterpret_cast<NiPoint3&>(posStorage) = *PlayerCharacter_GetCameraPosition(g_thePlayer);
-    pt = p134.FUN_004b4500(&pt) + reinterpret_cast<NiPoint3&>(posStorage);
+    pt = p134.NiMatrix3_OperatorMultiply_2(&pt) + reinterpret_cast<NiPoint3&>(posStorage);
     int out15c;
-    ((StrSrc*)g_thePlayer)->FUN_00931ed0(&out15c);
+    ((StrSrc*)g_thePlayer)->MobileObject_DeleteCurrentProcess(&out15c);
     StrObj strObj(0);
     strObj.CFilter_SetLayer(6);
     int out164;
-    strObj.CFilter_SetGroup(((Src2*)((StrSrc*)g_thePlayer)->FUN_00931ed0(&out164))->CFilter_GetGroup());
+    strObj.CFilter_SetGroup(((Src2*)((StrSrc*)g_thePlayer)->MobileObject_DeleteCurrentProcess(&out164))->CFilter_GetGroup());
     objA.bhkPickData_SetFilter(strObj.m_00);
     objA.bhkPickData_SetFrom(&reinterpret_cast<NiPoint3&>(posStorage));
     objA.bhkPickData_SetTo(&pt);
@@ -614,7 +615,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
             reinterpret_cast<NiPoint3&>(pos180Storage) = pt174;
             result = 1.0;
             ObjX* objX =
-                g_dataHandler->PlaceObjectReference(form2, &reinterpret_cast<NiPoint3&>(pos180Storage), g_thePlayer->FUN_00430830(),
+                g_dataHandler->PlaceObjectReference(form2, &reinterpret_cast<NiPoint3&>(pos180Storage), g_thePlayer->TESObjectREFR_GetAngleOnReference(),
                                                     g_thePlayer->GetParentCell(), g_thePlayer->TESObjectREFR_GetWorldSpace(0, 0, 0));
             if (!objX)
                 return false;
@@ -622,7 +623,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
             {
                 ObjX* objX2 = objX;
                 objX2->Gate41c(0.0f);
-                objX2->FadeIn_008bcd20();
+                objX2->Actor_FadeIn();
             }
             if (hf)
             {
@@ -635,19 +636,19 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
     return true;
 }
 
-class S005dbe60_Vector
+class NiPoint3_View239 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: S005dbe60_Vector)
 {
   public:
-    S005dbe60_Vector();  // FUN_006815c0
+    NiPoint3_View239();  // FUN_006815c0
     LocalM128 m_vComponents;
 };
 
-void __cdecl FUN_00458620(NiPoint3* pTarget, const S005dbe60_Vector* pValue);
+void __cdecl HK2NI_2(NiPoint3* pTarget, const NiPoint3_View239* pValue);
 
-class S005dbe60_Object
+class bhkPickData_View8 // src: XBOX_RETAIL_PDB 0x823e4638 (old: S005dbe60_Object)
 {
   public:
-    void bhkPickData_CalcHitPoint(S005dbe60_Vector* pOut) const;
+    void bhkPickData_CalcHitPoint(NiPoint3_View239* pOut) const;
     void bhkPickData_NiCalcHitPoint(NiPoint3* pTarget) const;
 };
 
@@ -656,17 +657,17 @@ class S005dbe60_Object
 // pdb: bhkPickData::CalcHitPoint | TESScriptFunctions.obj | debug, call graph (shared callers), medium
 // pdb params: arPoint
 // pdb locals: hkv
-void S005dbe60_Object::bhkPickData_NiCalcHitPoint(NiPoint3* pTarget) const
+void bhkPickData_View8::bhkPickData_NiCalcHitPoint(NiPoint3* pTarget) const
 {
-    S005dbe60_Vector kValue;
+    NiPoint3_View239 kValue;
     bhkPickData_CalcHitPoint(&kValue);
-    FUN_00458620(pTarget, &kValue);
+    HK2NI_2(pTarget, &kValue);
 }
 
-class S005dbec0_SimdReal
+class hkSimdReal_View3 // src: XBOX_DEBUG_PDB 0x8279d780 (confidence: medium) (old: S005dbec0_SimdReal)
 {
   public:
-    S005dbec0_SimdReal(float f);  // FUN_005dbf20
+    hkSimdReal_View3(float f);  // hkSimdReal_View
     LocalM128 m_vValue;
 };
 
@@ -678,17 +679,17 @@ class S005dbec0_Vector
 
 class S005dbec0_Object;
 
-class S005dbec0_Result
+class hkVector4_View24 // src: XBOX_DEBUG_PDB 0x8279d7d8 (old: S005dbec0_Result)
 {
   public:
     void hkVector4_setInterpolate4(const S005dbec0_Object* pObject, const S005dbec0_Vector* pPoint,
-                      const S005dbec0_SimdReal* pScale);
+                      const hkSimdReal_View3* pScale);
 };
 
 class S005dbec0_Object
 {
   public:
-    void bhkPickData_CalcHitPoint(S005dbec0_Result* pOut) const;
+    void bhkPickData_CalcHitPoint(hkVector4_View24* pOut) const;
 
     LocalM128 unk00;
     S005dbec0_Vector m_kPoint;
@@ -699,9 +700,9 @@ class S005dbec0_Object
 
 // @fnv 0x005dbec0
 // src: COMMUNITY 0x005dbec0
-void S005dbec0_Object::bhkPickData_CalcHitPoint(S005dbec0_Result* pOut) const
+void S005dbec0_Object::bhkPickData_CalcHitPoint(hkVector4_View24* pOut) const
 {
-    S005dbec0_SimdReal kScale(m_fScale);
+    hkSimdReal_View3 kScale(m_fScale);
     pOut->hkVector4_setInterpolate4(this, &m_kPoint, &kScale);
 }
 
@@ -738,14 +739,15 @@ void BlendTarget::hkVector4_setInterpolate4(const N::LocalM128* pA, const N::Loc
     m_uiFilterValue = N::_mm_add_ps(N::_mm_mul_ps(delta, *pA), N::_mm_mul_ps(pos, *pB));
 }
 
-struct Q_FUN_005dbf20
+struct hkSimdReal_View2 // src: XBOX_DEBUG_PDB 0x8279d780 (confidence: medium) (old: Q_FUN_005dbf20)
 {
     LocalM128 m_vValue;
-    Q_FUN_005dbf20(float f);
+    hkSimdReal_View2(float f);
 };
 
 // @fnv 0x005dbf20
-Q_FUN_005dbf20::Q_FUN_005dbf20(float f)
+// src: XBOX_DEBUG_PDB 0x8279d780 (confidence: medium)
+hkSimdReal_View2::hkSimdReal_View2(float f)
 {
     m_vValue = _mm_load_ss(&f);
 }
@@ -765,7 +767,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
         return false;
     f14 = BSMIN(f14, 50000.0f);
     ObjA objA;
-    objA.FUN_004a3c20();
+    objA.bhkPickData_Constructor();
     NiPoint3 pt(0.0f, f14, 0.0f);
     // Use plain storage to preserve the original trivial point copies.
     float posStorage[3];
@@ -782,13 +784,13 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
     s36.GetRowFloats(2, &p140.y, &p140.z, &p140.x);
     p134.FUN_005df510(2, &p140);
     reinterpret_cast<NiPoint3&>(posStorage) = *PlayerCharacter_GetCameraPosition(g_thePlayer);
-    pt = p134.FUN_004b4500(&pt) + reinterpret_cast<NiPoint3&>(posStorage);
+    pt = p134.NiMatrix3_OperatorMultiply_2(&pt) + reinterpret_cast<NiPoint3&>(posStorage);
     int out15c;
-    ((StrSrc*)g_thePlayer)->FUN_00931ed0(&out15c);
+    ((StrSrc*)g_thePlayer)->MobileObject_DeleteCurrentProcess(&out15c);
     StrObj strObj(0);
     strObj.CFilter_SetLayer(6);
     int out164;
-    strObj.CFilter_SetGroup(((Src2*)((StrSrc*)g_thePlayer)->FUN_00931ed0(&out164))->CFilter_GetGroup());
+    strObj.CFilter_SetGroup(((Src2*)((StrSrc*)g_thePlayer)->MobileObject_DeleteCurrentProcess(&out164))->CFilter_GetGroup());
     objA.bhkPickData_SetFilter(strObj.m_00);
     objA.bhkPickData_SetFrom(&reinterpret_cast<NiPoint3&>(posStorage));
     objA.bhkPickData_SetTo(&pt);
@@ -807,7 +809,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
             reinterpret_cast<NiPoint3&>(pos180Storage) = pt174;
             result = 1.0;
             ObjX* objX =
-                g_dataHandler->PlaceObjectReference(form2, &reinterpret_cast<NiPoint3&>(pos180Storage), g_thePlayer->FUN_00430830(),
+                g_dataHandler->PlaceObjectReference(form2, &reinterpret_cast<NiPoint3&>(pos180Storage), g_thePlayer->TESObjectREFR_GetAngleOnReference(),
                                                     g_thePlayer->GetParentCell(), g_thePlayer->TESObjectREFR_GetWorldSpace(0, 0, 0));
             if (!objX)
                 return false;
@@ -815,7 +817,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
             {
                 ObjX* objX2 = objX;
                 objX2->Gate41c(0.0f);
-                objX2->FadeIn_008bcd20();
+                objX2->Actor_FadeIn();
             }
             if (hf)
             {

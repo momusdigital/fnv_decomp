@@ -34,11 +34,11 @@ unsigned char* ValueHolder::CopyValue(unsigned char* output)
     return output;
 }
 
-struct S_00df8990_Obj;
+struct hkpFixedBufferRayHitCollector_View2;
 
-extern void(__cdecl* DAT_0126ec04)(void* a, void* b, S_00df8990_Obj* obj);
+extern void(__cdecl* g_FixedBufferRayHitCollectorAddRayHitCallbackFunc)(void* a, void* b, hkpFixedBufferRayHitCollector_View2* obj);
 
-struct S_00df8990_Obj
+struct hkpFixedBufferRayHitCollector_View2 // src: XBOX_RETAIL_PDB 0x82afdd58 (old: S_00df8990_Obj)
 {
     void InvokeCallback(void* a, void* b);
 };
@@ -47,9 +47,9 @@ struct S_00df8990_Obj
 // pdb: hkpFixedBufferRayHitCollector::addRayHit | hkpCpuWorldRaycastJob.obj | debug, vtable slot, medium
 // pdb params: cdBody, hitInfo
 // pdb locals: assertBuf, ostr
-void S_00df8990_Obj::InvokeCallback(void* a, void* b)
+void hkpFixedBufferRayHitCollector_View2::InvokeCallback(void* a, void* b)
 {
-    DAT_0126ec04(a, b, this);
+    g_FixedBufferRayHitCollectorAddRayHitCallbackFunc(a, b, this);
 }
 
 struct S_00df8d60_Data
@@ -61,7 +61,7 @@ struct S_00df8d60_Data
     char unk4;
     signed char unk5;
 };
-struct S_00df8d60
+struct hkCpuWorldRayCastCollector_View2 // src: XBOX_RETAIL_PDB 0x82afdd78 (old: S_00df8d60)
 {
     int unk0;
     int unk4;
@@ -76,7 +76,7 @@ struct S_00df8d60
 // src: HAVOK_LIB 0x00df8d60
 // pdb: hkCpuWorldRayCastCollector::addBroadPhaseHandle | hkpCpuWorldRaycastJob.obj | retail, upstream name already matches, high
 // pdb params: broadPhaseHandle, castIndex
-float S_00df8d60::hkCpuWorldRayCastCollector_addBroadPhaseHandle(const S_00df8d60_Data* broadPhaseHandle, int castIndex)
+float hkCpuWorldRayCastCollector_View2::hkCpuWorldRayCastCollector_addBroadPhaseHandle(const S_00df8d60_Data* broadPhaseHandle, int castIndex)
 {
     CastBody_Thunk((const char*)broadPhaseHandle + broadPhaseHandle->unk5);
     return unk14;
@@ -100,7 +100,7 @@ struct Container
     void CastBody_Thunk(int* apOut, int aiValue);
 };
 
-struct FUN_00df8db0_cls
+struct hkCpuWorldRayCastCollector_View3 // src: XBOX_RETAIL_PDB 0x82afe230 (old: FUN_00df8db0_cls)
 {
     int unk00;
     int unk04;
@@ -113,7 +113,7 @@ struct FUN_00df8db0_cls
 // @fnv 0x00df8db0
 // pdb: hkCpuWorldRayCastCollector::addLeaf | hkpCpuWorldRaycastJob.obj | retail, vtable slot, high
 // pdb params: leaf
-float FUN_00df8db0_cls::GetResult(ParamBlock* leaf)
+float hkCpuWorldRayCastCollector_View3::GetResult(ParamBlock* leaf)
 {
     int iOut;
     Container* pContainer = (Container*)((char*)this - 8);
@@ -121,23 +121,24 @@ float FUN_00df8db0_cls::GetResult(ParamBlock* leaf)
     return m_fResult;
 }
 
-extern int DAT_0101e594;
+extern int hkpRayHitCollector_vftable; // src: EXE 0x0101e594 (old: DAT_0101e594)
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00df8960_cls
+struct hkpFixedBufferRayHitCollector_View // src: XBOX_RETAIL_PDB 0x82afdcf0 (old: FUN_00df8960_cls)
 {
     int m_vptr;
 
-    FUN_00df8960_cls* FUN_00df8960(unsigned char acFlags);
+    hkpFixedBufferRayHitCollector_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // Sets the vtable pointer and, when bit 0 of acFlags is set, frees this 0x1c-byte object through the allocator from FUN_00c85750.
 // @fnv 0x00df8960
+// src: XBOX_RETAIL_PDB 0x82afdcf0
 // pdb: hkpFixedBufferRayHitCollector::`scalar deleting destructor' | hkpCpuWorldRaycastJob.obj | retail, vtable slot, high
-FUN_00df8960_cls* FUN_00df8960_cls::FUN_00df8960(unsigned char acFlags)
+hkpFixedBufferRayHitCollector_View* hkpFixedBufferRayHitCollector_View::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    m_vptr = (int)&DAT_0101e594;
+    m_vptr = (int)&hkpRayHitCollector_vftable;
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
@@ -175,12 +176,12 @@ struct FUN_00df8dd0_Param
     unsigned int m_i0c;
 };
 
-struct FUN_00df8dd0_helper
+struct hkCpuWorldRayCastCollector_View5 // src: XBOX_RETAIL_PDB 0x82afdd78 (old: FUN_00df8dd0_helper)
 {
     void CastBody_Thunk(FUN_00df8dd0_Param** pp, unsigned int value);
 };
 
-struct FUN_00df8dd0_cls
+struct hkCpuWorldRayCastCollector_View4 // src: XBOX_RETAIL_PDB 0x82afe270 (old: FUN_00df8dd0_cls)
 {
     int unk00;
     int unk04;
@@ -193,9 +194,9 @@ struct FUN_00df8dd0_cls
 // src: HAVOK_LIB 0x00df8dd0
 // pdb: hkCpuWorldRayCastCollector::addLeaf | hkpCpuWorldRaycastJob.obj | retail, vtable slot, high
 // pdb params: leaf
-float FUN_00df8dd0_cls::hkCpuWorldRayCastCollector_addLeaf(FUN_00df8dd0_Param* leaf)
+float hkCpuWorldRayCastCollector_View4::hkCpuWorldRayCastCollector_addLeaf(FUN_00df8dd0_Param* leaf)
 {
-    ((FUN_00df8dd0_helper*)((char*)this - 12))->CastBody_Thunk(&leaf, leaf->m_i0c);
+    ((hkCpuWorldRayCastCollector_View5*)((char*)this - 12))->CastBody_Thunk(&leaf, leaf->m_i0c);
     return m_f08;
 }
 
@@ -229,13 +230,14 @@ struct BaseD
 class MultiBaseOwner : public BaseA, public BaseB, public BaseC, public BaseD
 {
   public:
-    MultiBaseOwner* FUN_00df9470(unsigned char acFlags);
+    MultiBaseOwner* hkCpuWorldRayCastCollector_ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // Destructs the object, then, if bit 0 of acFlags is set, frees it through the allocator obtained from FUN_00c85750, and returns this.
 // @fnv 0x00df9470
+// src: XBOX_RETAIL_PDB 0x82afe9a0
 // pdb: hkCpuWorldRayCastCollector::`scalar deleting destructor' | hkpCpuWorldRaycastJob.obj | retail, vtable slot, high
-MultiBaseOwner* MultiBaseOwner::FUN_00df9470(unsigned char acFlags)
+MultiBaseOwner* MultiBaseOwner::hkCpuWorldRayCastCollector_ScalarDeletingDestructor(unsigned char acFlags)
 {
     this->MultiBaseOwner::~MultiBaseOwner();
     if (acFlags & 1)
@@ -262,15 +264,15 @@ struct DF8930Secondary
     virtual void FUN_00df8930();
 };
 
-struct DF8930Object : DF8930Primary, DF8930Secondary
+struct hkCpuWorldRayCastCollector_View : DF8930Primary, DF8930Secondary // src: XBOX_RETAIL_PDB 0x82afe9a0 (old: DF8930Object)
 {
-    DF8930Object();
+    hkCpuWorldRayCastCollector_View();
 
 // @fnv 0x00df8930
     virtual void FUN_00df8930();
 };
 
-DF8930Object::DF8930Object()
+hkCpuWorldRayCastCollector_View::hkCpuWorldRayCastCollector_View()
 {}
 
 // Adjustor thunk for a secondary base of a multiply-inherited class.
@@ -317,10 +319,10 @@ Derived::Derived()
 {}
 
 #include <xmmintrin.h>
-extern char DAT_010dbb04[];
-extern void(__cdecl* DAT_0126ec04)(void* a, void* b, struct S_00df8990_Obj* obj);
-struct S_00df8990_Obj;
-void __cdecl Runtime_ProcessEntries_00e2b9b0(void* a, void* b, S_00df8990_Obj* obj);
+extern char hkpFixedBufferRayHitCollector_vftable[]; // src: EXE 0x010dbb04 (old: DAT_010dbb04)
+extern void(__cdecl* g_FixedBufferRayHitCollectorAddRayHitCallbackFunc)(void* a, void* b, struct hkpFixedBufferRayHitCollector_View2* obj);
+struct hkpFixedBufferRayHitCollector_View2;
+void __cdecl Runtime_ProcessEntries_00e2b9b0(void* a, void* b, hkpFixedBufferRayHitCollector_View2* obj);
 
 struct Source
 {
@@ -356,7 +358,7 @@ struct Spawned
         return p;
     }
     Spawned(unsigned int first, unsigned int last)
-        : m_00((unsigned int)DAT_010dbb04), m_04(1.0f), m_08(first), m_0c(first), m_10(last), m_14(0), m_18(0)
+        : m_00((unsigned int)hkpFixedBufferRayHitCollector_vftable), m_04(1.0f), m_08(first), m_0c(first), m_10(last), m_14(0), m_18(0)
     {}
 };
 
@@ -475,7 +477,7 @@ void __cdecl castRayBroadPhase(HkpcpuworldraycastjobInterfaceView* broadphase, S
     if (command->m_3c != 0)
     {
         collector->m_60 = new (fixedBufferHitCollector) Spawned(command->m_30, command->m_34);
-        DAT_0126ec04 = Runtime_ProcessEntries_00e2b9b0;
+        g_FixedBufferRayHitCollectorAddRayHitCallbackFunc = Runtime_ProcessEntries_00e2b9b0;
     }
     else
         collector->m_60 = 0;
@@ -643,7 +645,7 @@ struct HitList
 };
 
 __forceinline void memCpy16NonEmpty(void*, const void*, int);
-struct RayCaster_00df8aa0 : S_00df8d60
+struct hkCpuWorldRayCastCollector_View6 : hkCpuWorldRayCastCollector_View2 // src: XBOX_RETAIL_PDB 0x82afdd78 (old: RayCaster_00df8aa0)
 {
     hkBool CastBody_Thunk(const void* data);
     hkBool m_bHit;
@@ -665,7 +667,7 @@ struct RayCaster_00df8aa0 : S_00df8d60
     __forceinline hkBool castBody(const void* data)
     {
 
-        RayCaster_00df8aa0* self = this;
+        hkCpuWorldRayCastCollector_View6* self = this;
         const hkpCdBody* body = (const hkpCdBody*)data;
         const hkpShape* shape = body->m_shape;
 
@@ -783,7 +785,7 @@ __forceinline void memCpy16NonEmpty(void* dst, const void* src, int numQuads)
 // pdb: hkCpuWorldRayCastCollector::testCollidable | hkpCpuWorldRaycastJob.obj | retail, call graph (shared callers), medium
 // pdb params: collidable
 // pdb locals: output
-hkBool RayCaster_00df8aa0::CastBody_Thunk(const void* apBody)
+hkBool hkCpuWorldRayCastCollector_View6::CastBody_Thunk(const void* apBody)
 {
     return castBody(apBody);
 }

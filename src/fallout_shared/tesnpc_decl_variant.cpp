@@ -78,7 +78,7 @@ void TESNPC::InitDefaultWorn(TESObjectREFR* apRef, bool a3, bool a4, bool a5, bo
     }
     if (apRef->IsActor())
     {
-        apRef->FUN_00571b50();
+        apRef->TESObjectREFR_RemoveWeapon();
     }
     j = InventoryChanges::GetOrAddInventoryChanges(apRef);
     j->RemoveWornItems(true, apRef);

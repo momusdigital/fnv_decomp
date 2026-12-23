@@ -38,7 +38,7 @@ public:
         return x == point.x && y == point.y;
     }
 // src: GUESS 0x0051c330 (confidence: low)
-    __declspec(noinline) bool ForwardCall_0051c330(const NiPoint2& point) const
+    __declspec(noinline) bool NiPoint2_OperatorNotEquals(const NiPoint2& point) const
     {
         return !(*this == point);
     }

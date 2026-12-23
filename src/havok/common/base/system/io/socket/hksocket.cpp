@@ -10,7 +10,7 @@ struct S_00d2b790_Target
     virtual void v08();
     virtual void v0C(void* pArg);
 };
-struct S_00d2b790
+struct hkSocket_ReaderAdapter_View2 // src: XBOX_RETAIL_PDB 0x82a12a00 (old: S_00d2b790)
 {
     int unk00;
     int unk04;
@@ -19,7 +19,7 @@ struct S_00d2b790
 };
 // @fnv 0x00d2b790
 // pdb: hkSocket::ReaderAdapter::isOk | hkSocket.obj | retail, vtable slot, high
-void* S_00d2b790::DispatchToTarget(void* pArg)
+void* hkSocket_ReaderAdapter_View2::DispatchToTarget(void* pArg)
 {
     m_pFlagTarget->v0C(pArg);
     return pArg;
@@ -101,12 +101,12 @@ int __stdcall DllMain_12(int a, int b, int c)
 }
 
 namespace fnv_00d2b8c0 {
-struct FUN_00d2b8c0_Class;
+struct hkSocket_View2;
 struct RetPart
 {
     virtual void first();
     virtual void second();
-    virtual void Release(FUN_00d2b8c0_Class* owner, unsigned int count);
+    virtual void Release(hkSocket_View2* owner, unsigned int count);
 };
 struct UnkRet
 {
@@ -116,7 +116,7 @@ struct UnkRet
     int unk0c;
     RetPart* part10;
 };
-struct FUN_00d2b8c0_Class
+struct hkSocket_View2 // src: XBOX_RETAIL_PDB 0x82a12bd0 (old: FUN_00d2b8c0_Class)
 {
     void* vptr00;
     unsigned short refCount;
@@ -125,17 +125,18 @@ struct FUN_00d2b8c0_Class
     int unk0c;
     int unk10;
     void* vptr14;
-    FUN_00d2b8c0_Class* FUN_00d2b8c0(unsigned int flags);
+    hkSocket_View2* ScalarDeletingDestructor(unsigned int flags);
 };
-void* DAT_0102e388;
+void* hkBaseObject_vftable;
 UnkRet* hkMemoryRouter_getInstance();
 // @fnv 0x00d2b8c0
+// src: XBOX_RETAIL_PDB 0x82a12bd0
 // pdb: hkSocket::`scalar deleting destructor' | hkSocket.obj | retail, vtable slot, high
-FUN_00d2b8c0_Class* FUN_00d2b8c0_Class::FUN_00d2b8c0(unsigned int flags)
+hkSocket_View2* hkSocket_View2::ScalarDeletingDestructor(unsigned int flags)
 {
-    vptr14 = &DAT_0102e388;
-    vptr08 = &DAT_0102e388;
-    vptr00 = &DAT_0102e388;
+    vptr14 = &hkBaseObject_vftable;
+    vptr08 = &hkBaseObject_vftable;
+    vptr00 = &hkBaseObject_vftable;
     if (flags & 1)
     {
         UnkRet* object = hkMemoryRouter_getInstance();
@@ -157,7 +158,7 @@ struct StreamIface
     virtual int Read(char* buf, int size);
 };
 
-class FUN_00d2b740_cls
+class hkSocket_ReaderAdapter_View // src: XBOX_RETAIL_PDB 0x82a12990 (old: FUN_00d2b740_cls)
 {
   public:
     unsigned int unk00;
@@ -171,7 +172,7 @@ class FUN_00d2b740_cls
 // src: HAVOK_LIB 0x00d2b740
 // pdb: hkSocket::ReaderAdapter::read | hkSocket.obj | retail, upstream name already matches, high
 // pdb params: buf, nbytes
-int FUN_00d2b740_cls::hkSocket_ReaderAdapter_read(char* buf, int nbytes)
+int hkSocket_ReaderAdapter_View::hkSocket_ReaderAdapter_read(char* buf, int nbytes)
 {
     int total = 0;
     if (nbytes > 0)
@@ -189,7 +190,7 @@ int FUN_00d2b740_cls::hkSocket_ReaderAdapter_read(char* buf, int nbytes)
     return nbytes;
 }
 
-struct FUN_00d2b800_cls;
+struct hkSocket_WriterAdapter_View;
 
 struct NvdTarget
 {
@@ -199,7 +200,7 @@ struct NvdTarget
     virtual void v3(void* a);
 };
 
-struct FUN_00d2b800_cls
+struct hkSocket_WriterAdapter_View // src: XBOX_RETAIL_PDB 0x82a12ab0 (old: FUN_00d2b800_cls)
 {
     char unk00[8];
     NvdTarget* m_08;
@@ -209,19 +210,19 @@ struct FUN_00d2b800_cls
 
 // @fnv 0x00d2b800
 // pdb: hkSocket::WriterAdapter::isOk | hkSocket.obj | retail, vtable slot, high
-void* FUN_00d2b800_cls::ForwardToTarget(void* apArg)
+void* hkSocket_WriterAdapter_View::ForwardToTarget(void* apArg)
 {
     m_08->v3(apArg);
     return apArg;
 }
 
 typedef void(__cdecl* InitFuncD2B)();
-extern "C" bool DAT_01268a44;
-extern "C" InitFuncD2B DAT_011b3de8;
+extern "C" bool hkSocket_s_platformNetInitialized; // src: XBOX_RETAIL_PDB 0x830ff0c4 (old: DAT_01268a44)
+extern "C" InitFuncD2B hkSocket_s_platformNetInit; // src: XBOX_RETAIL_PDB 0x830385bc (old: DAT_011b3de8)
 
 
 
-class FUN_00d2b850;
+class hkSocket_View;
 
 class hkSocket_ReaderAdapter : public hkReferencedObject // src: EXE 0x010ce5fc (vtable; old: PartAD2B)
 {
@@ -230,7 +231,7 @@ class hkSocket_ReaderAdapter : public hkReferencedObject // src: EXE 0x010ce5fc 
     {}
     virtual ~hkSocket_ReaderAdapter() throw();
 
-    FUN_00d2b850* m_pOwnerObject;
+    hkSocket_View* m_pOwnerObject;
 };
 
 class hkSocket_WriterAdapter : public hkReferencedObject // src: EXE 0x010ce630 (vtable; old: PartBD2B)
@@ -240,28 +241,29 @@ class hkSocket_WriterAdapter : public hkReferencedObject // src: EXE 0x010ce630 
     {}
     virtual ~hkSocket_WriterAdapter() throw();
 
-    FUN_00d2b850* m_pOwnerObject;
+    hkSocket_View* m_pOwnerObject;
 };
 
-class FUN_00d2b850 : public hkReferencedObject
+class hkSocket_View : public hkReferencedObject // src: EXE 0x010ce658 (old: FUN_00d2b850)
 {
   public:
-    FUN_00d2b850() throw();
-    virtual ~FUN_00d2b850() throw();
+    hkSocket_View() throw();
+    virtual ~hkSocket_View() throw();
 
     hkSocket_ReaderAdapter m_partA;
     hkSocket_WriterAdapter m_partB;
 };
 
 // @fnv 0x00d2b850
+// src: XBOX_RETAIL_PDB 0x82a12b38 (confidence: medium)
 // pdb: hkSocket::hkSocket | hkSocket.obj | retail, object-file run extension, low
-FUN_00d2b850::FUN_00d2b850() throw()
+hkSocket_View::hkSocket_View() throw()
 {
     m_partA.m_pOwnerObject = this;
     m_partB.m_pOwnerObject = this;
-    if (!DAT_01268a44 && DAT_011b3de8)
+    if (!hkSocket_s_platformNetInitialized && hkSocket_s_platformNetInit)
     {
-        DAT_011b3de8();
-        DAT_01268a44 = true;
+        hkSocket_s_platformNetInit();
+        hkSocket_s_platformNetInitialized = true;
     }
 }

@@ -3,7 +3,7 @@
 void* __cdecl _NiMalloc(unsigned int);
 void __cdecl _NiFree(void*);
 
-struct FUN_00a311e0_s
+struct NiTSet_View7 // src: XBOX_RETAIL_PDB 0x827cd158 (confidence: medium) (old: FUN_00a311e0_s)
 {
     unsigned int* m_pBase;
     unsigned int m_uiElementCount;
@@ -15,7 +15,7 @@ struct FUN_00a311e0_s
 // src: XBOX_PDB 0x00a311e0
 // pdb: NiTSet<NiGeometryGroup *,NiTMallocInterface<NiGeometryGroup *> >::Add | NiD3DGeometryGroupManager.obj | retail, call graph, medium
 // pdb params: element
-void FUN_00a311e0_s::NiTSet_NiScreenGeometryData_ScreenElement_NiTMallocInterface_NiScreenGeometryData_ScreenElement_Add(unsigned int uiCapacity)
+void NiTSet_View7::NiTSet_NiScreenGeometryData_ScreenElement_NiTMallocInterface_NiScreenGeometryData_ScreenElement_Add(unsigned int uiCapacity)
 {
     if (uiCapacity != m_uiElementCount)
     {

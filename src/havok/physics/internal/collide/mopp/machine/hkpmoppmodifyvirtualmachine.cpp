@@ -62,7 +62,7 @@ struct Diagnostic {
 
 };
 
-extern Diagnostic* DAT_01268360;
+extern Diagnostic* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 extern const char str_010d5100[];
 extern const char str_010ed0ac[];
 
@@ -70,7 +70,7 @@ struct MessageStream {
 
     int unk00; int unk04; int unk08;
 
-    void FUN_00cb1600(char*, int);
+    void hkErrStream_Constructor(char*, int);
 
     void ProcessAndReturnValue_00cc01c0(const char*);
 
@@ -234,11 +234,11 @@ BranchWork work;
 
                 int buffer[128]; MessageStream message;
 
-                message.FUN_00cb1600((char*)buffer, 512);
+                message.hkErrStream_Constructor((char*)buffer, 512);
 
                 message.ProcessAndReturnValue_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
-                if (DAT_01268360->report(3, 0x1298fedd, (char*)buffer, ".\\Collide\\Mopp\\Machine\\hkpMoppModifyVirtualMachine.cpp", 0x125)) __debugbreak();
+                if (hkSingleton_s_instance_2->report(3, 0x1298fedd, (char*)buffer, ".\\Collide\\Mopp\\Machine\\hkpMoppModifyVirtualMachine.cpp", 0x125)) __debugbreak();
 
                 message.FUN_00cc00e0();
 
@@ -402,7 +402,7 @@ extern "C" void __cdecl FUN_00df22f0(BoolResult* flag);
 __forceinline int S00e67230_toIntMin(float r) { return fnv_FloatToInt(r) - 1; }
 __forceinline int S00e67230_toIntMax(float r) { return fnv_FloatToInt(r) + 1; }
 
-struct S00e67230_Machine {
+struct hkpMoppModifyVirtualMachine_View { // src: XBOX_RETAIL_PDB 0x82b848c0 (old: S00e67230_Machine)
     int primitives; int unk04; int unk08; int unk0c;
     int xHi; int yHi; int zHi; int unk1c;
     int xLo; int yLo; int zLo; int unk2c;
@@ -448,7 +448,7 @@ struct S00e67230_Machine {
 // pdb: hkpMoppModifyVirtualMachine::queryAabb | hkpMoppModifyVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: code, aabb, modifierOut
 // pdb locals: query, shouldRemove
-void S00e67230_Machine::hkpMoppModifyVirtualMachine_queryAabb(const S00e67230_Code* codeIn, const S00e67230_Aabb& aabb, Visitor* modifierOut)
+void hkpMoppModifyVirtualMachine_View::hkpMoppModifyVirtualMachine_queryAabb(const S00e67230_Code* codeIn, const S00e67230_Aabb& aabb, Visitor* modifierOut)
 {
     if (!DAT_0126efbc) {
         FUN_00df22f0(&DAT_0126efbc);

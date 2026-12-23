@@ -143,13 +143,13 @@ const NiRTTI* __fastcall GetColliderRTTI(const NiPSysCollider*, void*)
 }
 
 void __stdcall AppendCameraPathEntries(StrArr* pStrings);
-char* __cdecl _FUN_00a7d330(char const* value);
-char* __cdecl _FUN_00a7d370(char const* pcPrefix, bool bValue);
-char* __cdecl NiGetViewerString_00a7d550(char const* value, float number);
-char* __cdecl NiGetViewerString_00a7d5a0(char const* pcPrefix, void* pvValue);
-char* __cdecl NiGetViewerString_00a7d5e0(char const* pcPrefix, char const* pcValue);
+char* __cdecl NiGetViewerString_2(char const* value);
+char* __cdecl NiGetViewerString(char const* pcPrefix, bool bValue);
+char* __cdecl NiGetViewerString_9(char const* value, float number);
+char* __cdecl NiGetViewerString_10(char const* pcPrefix, void* pvValue);
+char* __cdecl NiGetViewerString_11(char const* pcPrefix, char const* pcValue);
 
-extern const char g_011d1f8c_arg1[];
+extern const char sNone_arg1[];
 
 // @fnv 0x00c329c0
 // pdb: NiPSysCollider::GetViewerStrings | NiPSysCollider.obj | retail, string-set bridge, high
@@ -165,28 +165,28 @@ void NiPSysCollider::GetViewerStrings(NiViewerStringsArray* pkStrings)
 
     AppendCameraPathEntries(arr);
 
-    value = _FUN_00a7d330(g_012026a0_arg1);
+    value = NiGetViewerString_2(g_012026a0_arg1);
     index = arr->m_usSize;
     capacity = arr->m_usMaxSize;
     if (index >= capacity)
         arr->SetSize(arr->m_usGrowBy + index);
     arr->SetAt(index, value);
 
-    value = NiGetViewerString_00a7d550("Bounce", m_fBounce);
+    value = NiGetViewerString_9("Bounce", m_fBounce);
     index = arr->m_usSize;
     capacity = arr->m_usMaxSize;
     if (index >= capacity)
         arr->SetSize(arr->m_usGrowBy + index);
     arr->SetAt(index, value);
 
-    value = _FUN_00a7d370("Spawn on Collide", m_bSpawnOnCollide);
+    value = NiGetViewerString("Spawn on Collide", m_bSpawnOnCollide);
     index = arr->m_usSize;
     capacity = arr->m_usMaxSize;
     if (index >= capacity)
         arr->SetSize(arr->m_usGrowBy + index);
     arr->SetAt(index, value);
 
-    value = _FUN_00a7d370("Die on Collide", m_bDieOnCollide);
+    value = NiGetViewerString("Die on Collide", m_bDieOnCollide);
     index = arr->m_usSize;
     capacity = arr->m_usMaxSize;
     if (index >= capacity)
@@ -194,8 +194,8 @@ void NiPSysCollider::GetViewerStrings(NiViewerStringsArray* pkStrings)
     arr->SetAt(index, value);
 
     {
-        const char* name = m_pkSpawnModifier ? m_pkSpawnModifier->m_kName.m_kHandle : g_011d1f8c_arg1;
-        value = NiGetViewerString_00a7d5e0("Spawn Modifier", name);
+        const char* name = m_pkSpawnModifier ? m_pkSpawnModifier->m_kName.m_kHandle : sNone_arg1;
+        value = NiGetViewerString_11("Spawn Modifier", name);
     }
     index = arr->m_usSize;
     capacity = arr->m_usMaxSize;
@@ -203,7 +203,7 @@ void NiPSysCollider::GetViewerStrings(NiViewerStringsArray* pkStrings)
         arr->SetSize(arr->m_usGrowBy + index);
     arr->SetAt(index, value);
 
-    value = NiGetViewerString_00a7d5a0("Manager", m_pkManager);
+    value = NiGetViewerString_10("Manager", m_pkManager);
     index = arr->m_usSize;
     capacity = arr->m_usMaxSize;
     if (index >= capacity)
@@ -276,10 +276,11 @@ bool __fastcall RegisterColliderStreamables(NiPSysCollider* collider, void*, NiS
 
 // NiPSysCollider's IsEqual override is not declared in the shared header.
 // @fnv 0x00c326b0
+// src: XBOX_RETAIL_PDB 0x828913c8
 // pdb: NiPSysCollider::IsEqual | NiPSysCollider.obj | retail, object-file gap fill, low
 // pdb params: pkObject
 // pdb locals: pkDest
-bool __fastcall IsColliderEqual(const NiPSysCollider* collider, void*, NiObject* pkObject)
+bool __fastcall NiPSysCollider_IsEqual(const NiPSysCollider* collider, void*, NiObject* pkObject)
 {
     if (!collider->NiObject::IsEqual(pkObject))
         return false;
@@ -343,9 +344,10 @@ template <class T> inline void SaveBinaryValue(NiStream& kStream, const T& value
 // NiPSysCollider's SaveBinary override is not declared in the shared header.
 // Save the bounce factor, collision flags and three object links.
 // @fnv 0x00c32900
+// src: XBOX_RETAIL_PDB 0x82891728
 // pdb: NiPSysCollider::SaveBinary | NiPSysCollider.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void __fastcall SaveColliderBinary(NiPSysCollider* collider, void*, NiStream& kStream)
+void __fastcall NiPSysCollider_SaveBinary(NiPSysCollider* collider, void*, NiStream& kStream)
 {
     collider->NiObject::SaveBinary(kStream);
     SaveBinaryValue(kStream, collider->m_fBounce);

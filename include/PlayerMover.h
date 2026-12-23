@@ -13,9 +13,9 @@ public:
 
     void SetMoveModePreference(unsigned int auiPreferredMoveMode);
     void ClearMoveModePreference(unsigned int auiPreferredMoveMode);
-    void* FUN_009e9e00(unsigned int auFlags);
+    void* PlayerMover_ScalarDeletingDestructor(unsigned int auFlags);
     void ResetVtableAndDestroyActorMover();
-    void SaveGame_009ea5a0(BGSSaveFormBuffer* apSaveGameBuffer);
+    void PlayerMover_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 
     void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);

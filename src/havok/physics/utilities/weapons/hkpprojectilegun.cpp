@@ -75,13 +75,13 @@ public:
     __declspec(noinline) void removeFromWorld_00e44cc0();
     __declspec(noinline) void ReleaseWorld();
     __declspec(noinline) void InitOnce();
-    __declspec(noinline) void update_00e44d20(float);
+    __declspec(noinline) void hkpGunProjectile_update(float);
     void setHitListening(bool);
     __declspec(noinline) void ResetVtables();
-    void ReleaseBody();
+    void onDestroy();
     void UpdateState_00e450b0(int);
-    hkpGunProjectile* FUN_00e450c0(unsigned int);
-    __declspec(noinline) void addToWorld_00e44c90(hkpWorld* scene) throw();
+    hkpGunProjectile* ScalarDeletingDestructor(unsigned int);
+    __declspec(noinline) void hkpGunProjectile_addToWorld(hkpWorld* scene) throw();
 };
 
 // No approved hkpProjectileGun.h is available yet.
@@ -108,9 +108,9 @@ class hkpProjectileGun : public hkpFirstPersonGun
     void clearProjectiles() throw();
     void removeDestroyedProjectiles();
     void onUpdate(float, int, int, int, int, int);
-    void GetCallResult(unsigned int);
+    void hkpProjectileGun_reset(unsigned int);
     void addProjectile(hkpGunProjectile*);
-    void* FUN_00e450f0(int);
+    void* hkpProjectileGun_ScalarDeletingDestructor(int);
 };
 
 // @fnv 0x00e44c70
@@ -175,7 +175,7 @@ void hkpProjectileGun::ApplyToAll(float value)
 {
     int count = m_projectiles.m_iElementCount;
     for (int i = 0; i < count; ++i)
-        m_projectiles[i]->update_00e44d20(value);
+        m_projectiles[i]->hkpGunProjectile_update(value);
 }
 
 // @fnv 0x00e44e40
@@ -192,21 +192,21 @@ hkpGunProjectile* hkpProjectileGun::FindFirstUnflaggedObject()
     return 0;
 }
 
-extern int DAT_010ebf74;
-extern int DAT_010ebf94;
-extern int _DAT_0102e388;
-extern int DAT_0104dd7c;
+extern int hkpGunProjectile_vftable_8; // src: EXE 0x010ebf74 (old: DAT_010ebf74)
+extern int hkpGunProjectile_vftable; // src: EXE 0x010ebf94 (old: DAT_010ebf94)
+extern int hkBaseObject_vftable_View; // src: EXE 0x0102e388 (old: _DAT_0102e388)
+extern int hkpContactListener_vftable; // src: EXE 0x0104dd7c (old: DAT_0104dd7c)
 
 // @fnv 0x00e44e70
 void hkpGunProjectile::ResetVtables()
 {
-    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&DAT_010ebf94);
-    *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 8) = reinterpret_cast<void*>(&DAT_010ebf74);
+    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&hkpGunProjectile_vftable);
+    *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 8) = reinterpret_cast<void*>(&hkpGunProjectile_vftable_8);
 
     ReleaseWorld();
 
-    *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 8) = reinterpret_cast<void*>(&DAT_0104dd7c);
-    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&_DAT_0102e388);
+    *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 8) = reinterpret_cast<void*>(&hkpContactListener_vftable);
+    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&hkBaseObject_vftable_View);
 }
 
 // Calls ApplyToAll with a, then ClearProjectileFlags, then FUN_00e44ef0; b through f are unused.
@@ -223,8 +223,9 @@ void hkpProjectileGun::onUpdate(float timeStep, int world, int characterBody, in
 
 // Calls FUN_00e45040, then if flags bit 0 is set deallocates this via the memory router's manager, and returns this.
 // @fnv 0x00e450f0
+// src: XBOX_RETAIL_PDB 0x82b5b118
 // pdb: hkpProjectileGun::`scalar deleting destructor' | hkpProjectileGun.obj | retail, vtable slot, high
-void* hkpProjectileGun::FUN_00e450f0(int flags)
+void* hkpProjectileGun::hkpProjectileGun_ScalarDeletingDestructor(int flags)
 {
     this->hkpProjectileGun::~hkpProjectileGun();
 
@@ -239,7 +240,8 @@ void* hkpProjectileGun::FUN_00e450f0(int flags)
 
 // Clears the projectiles; the callback argument is unused.
 // @fnv 0x00e44f50
-void hkpProjectileGun::GetCallResult(unsigned int auiUnused)
+// src: XBOX_RETAIL_PDB 0x82b5aea0
+void hkpProjectileGun::hkpProjectileGun_reset(unsigned int auiUnused)
 {
     clearProjectiles();
 }
@@ -302,8 +304,9 @@ void hkpProjectileGun::ClearProjectileFlags()
 }
 
 // @fnv 0x00e44ea0
+// src: XBOX_RETAIL_PDB 0x82b5acd0
 // pdb: hkpGunProjectile::onDestroy | hkpProjectileGun.obj | retail, vtable slot, high
-void hkpGunProjectile::ReleaseBody()
+void hkpGunProjectile::onDestroy()
 {
     ReleaseWorld();
 }
@@ -312,11 +315,11 @@ extern float DAT_01017870;
 
 // 0x00e46660 is hkpFirstPersonGun(); its default constructor is absent from the shared header.
 // This retained construction view also includes the derived projectile limit at +0x20.
-class FUN_00e46660
+class hkpFirstPersonGun_View3 // src: EXE 0x010ec0e4 (old: FUN_00e46660)
 {
   public:
-    FUN_00e46660() throw();
-    virtual ~FUN_00e46660() throw();
+    hkpFirstPersonGun_View3() throw();
+    virtual ~hkpFirstPersonGun_View3() throw();
     int unk04[7];
     int m_20;
 };
@@ -339,22 +342,23 @@ __forceinline void initializeProjectileArray(hkArray<T>& array)
     array.m_iCapacityState = 0x80000000;
 }
 
-class FUN_00e44fc0 : public FUN_00e46660, public hkRangeE44F
+class hkpProjectileGun_View2 : public hkpFirstPersonGun_View3, public hkRangeE44F // src: EXE 0x010ebfb0 (old: FUN_00e44fc0)
 {
   public:
     hkArray<int> m_items;
     int m_38;
     int m_3c;
 
-    FUN_00e44fc0(int world, int destructionWorld) throw();
-    virtual ~FUN_00e44fc0() throw();
+    hkpProjectileGun_View2(int world, int destructionWorld) throw();
+    virtual ~hkpProjectileGun_View2() throw();
 };
 
 // Initializes the object: sets m_20 to 5, inits m_items, and stores the two constructor arguments into m_38 and m_3c.
 // @fnv 0x00e44fc0
+// src: XBOX_RETAIL_PDB 0x82b5af48
 // pdb: hkpProjectileGun::hkpProjectileGun | hkpProjectileGun.obj | retail, object-file gap fill, high
 // pdb params: world, destructionWorld
-FUN_00e44fc0::FUN_00e44fc0(int world, int destructionWorld) throw() : m_items(FinishingFlag(0))
+hkpProjectileGun_View2::hkpProjectileGun_View2(int world, int destructionWorld) throw() : m_items(FinishingFlag(0))
 {
     m_20 = 5;
     initializeProjectileArray(m_items);
@@ -363,8 +367,9 @@ FUN_00e44fc0::FUN_00e44fc0(int world, int destructionWorld) throw() : m_items(Fi
 }
 
 // @fnv 0x00e450c0
+// src: XBOX_RETAIL_PDB 0x82b5b0b0
 // pdb: hkpGunProjectile::`scalar deleting destructor' | hkpProjectileGun.obj | retail, vtable slot, high
-hkpGunProjectile* hkpGunProjectile::FUN_00e450c0(unsigned int flags)
+hkpGunProjectile* hkpGunProjectile::ScalarDeletingDestructor(unsigned int flags)
 {
     ResetVtables();
     if (flags & 1)
@@ -377,7 +382,7 @@ hkpGunProjectile* hkpGunProjectile::FUN_00e450c0(unsigned int flags)
 
 // The shared vector overlay must retain the original no-op initialization.
 
-// Preserve the inlined SIMD operations used by ApplyTurnRate.
+// Preserve the inlined SIMD operations used by hkpGunProjectile_flyTrue.
 static __forceinline __m128 projectileDot3(const hkVector4q& a, const hkVector4q& b)
 {
     __m128 p = _mm_mul_ps(a.m_vComponents, b.m_vComponents);
@@ -445,7 +450,8 @@ class hkpRigidBodyq
 
 // If speed exceeds minSpeed, rotates the body's transform about the cross of its normalized velocity and rotation column 0, by an angle scaled by turnRate.
 // @fnv 0x00e44990
-void __cdecl ApplyTurnRate(hkpRigidBodyq* body, hkReal minSpeed, hkReal turnRate)
+// src: XBOX_RETAIL_PDB 0x82b5a8b0
+void __cdecl hkpGunProjectile_flyTrue(hkpRigidBodyq* body, hkReal minSpeed, hkReal turnRate)
 {
     hkTransformq t;
     t = body->getTransform();
@@ -528,7 +534,7 @@ void hkpProjectileGun::addProjectile(hkpGunProjectile* proj)
 {
     proj->addReference();
     m_projectiles.pushBack(proj);
-    proj->addToWorld_00e44c90(static_cast<hkpWorld*>(m_world));
+    proj->hkpGunProjectile_addToWorld(static_cast<hkpWorld*>(m_world));
 }
 
 // @fnv 0x00e45040
@@ -538,10 +544,10 @@ hkpProjectileGun::~hkpProjectileGun() throw()
     clearProjectiles();
 }
 
-class FUN_00e46e80
+class hkQueue_View2 // src: XBOX_RETAIL_PDB 0x82b5b610 (old: FUN_00e46e80)
 {
   public:
-    FUN_00e46e80() throw();
+    hkQueue_View2() throw();
     void hkQueue_hkpRigidBody_setCapacity(void* world) throw();
 
     static void* operator new(unsigned int n)
@@ -553,37 +559,38 @@ class FUN_00e46e80
     int unk00[5];
 };
 
-class FUN_00e466a0
+class hkpFirstPersonGun_View4 // src: XBOX_RETAIL_PDB 0x82b5cc38 (old: FUN_00e466a0)
 {
   public:
-    FUN_00e466a0(FinishingFlag flag) throw();
-    virtual ~FUN_00e466a0() throw();
+    hkpFirstPersonGun_View4(FinishingFlag flag) throw();
+    virtual ~hkpFirstPersonGun_View4() throw();
     int unk04;
     char unk08;
 };
 
-class FUN_00e46f20 : public FUN_00e466a0
+class hkpBallGun_View : public hkpFirstPersonGun_View4 // src: EXE 0x010ec174 (old: FUN_00e46f20)
 {
   public:
-    FUN_00e46f20(FinishingFlag flag) throw();
-    virtual ~FUN_00e46f20() throw();
+    hkpBallGun_View(FinishingFlag flag) throw();
+    virtual ~hkpBallGun_View() throw();
 
     int unk0C[9];
     void* m_pOwningWorld;
     int unk34[7];
-    FUN_00e46e80* m_helper;
+    hkQueue_View2* m_helper;
 };
 
 // Initializes the object and, when finishing, allocates a helper and binds it to the owning world.
 // @fnv 0x00e46f20
+// src: XBOX_RETAIL_PDB 0x82b5d8f0
 // pdb: hkpBallGun::hkpBallGun | hkpBallGun.obj | retail, object-file gap fill, high
 // pdb params: flag
-FUN_00e46f20::FUN_00e46f20(FinishingFlag flag) throw() : FUN_00e466a0(flag)
+hkpBallGun_View::hkpBallGun_View(FinishingFlag flag) throw() : hkpFirstPersonGun_View4(flag)
 {
     if (flag.m_bFinishing)
     {
         unk08 = 1;
-        m_helper = new FUN_00e46e80();
+        m_helper = new hkQueue_View2();
         m_helper->hkQueue_hkpRigidBody_setCapacity(m_pOwningWorld);
     }
 }
@@ -596,8 +603,8 @@ hkpProjectileGun::hkpProjectileGun(void* flag) : hkpFirstPersonGun(flag)
 
 // Registers the offset-8 contact listener when enabled, then adds the collision body to the world.
 // @fnv 0x00e44c90
-// src: HAVOK_LIB 0x00e44c90
-void hkpGunProjectile::addToWorld_00e44c90(hkpWorld* scene) throw()
+// src: XBOX_RETAIL_PDB 0x82b5a6a8 (was HAVOK_LIB)
+void hkpGunProjectile::hkpGunProjectile_addToWorld(hkpWorld* scene) throw()
 {
     if (m_flags.m_kStorage & 4)
         m_body->addContactListener(static_cast<hkpContactListener*>(this));
@@ -630,8 +637,8 @@ void __thiscall hkpProjectileGun::destroyAgedProjectiles(float time)
 
 // Adds elapsed time and invokes the update callback while the projectile is active.
 // @fnv 0x00e44d20
-// src: HAVOK_LIB 0x00e44d20
-void hkpGunProjectile::update_00e44d20(float value)
+// src: XBOX_RETAIL_PDB 0x82b5a7d0 (was HAVOK_LIB)
+void hkpGunProjectile::hkpGunProjectile_update(float value)
 {
     if ((m_flags.m_kStorage & 1) == 0)
     {

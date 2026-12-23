@@ -54,7 +54,7 @@ public:
     void MagicItemInitItem(TESForm* apForm);
 
     void FUN_00403600(MagicItem* source);
-    EffectSettingQ* FUN_0040a300(int iUnk);
+    EffectSettingQ* MagicItem_GetAVEffect(int iUnk);
     bool SpellItem_CompareMagicItemData(MagicItem* apCompare);
     const char* TESModel_GetModel();
     void FUN_0040b800(int);

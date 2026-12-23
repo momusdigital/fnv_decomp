@@ -10,7 +10,7 @@ void __stdcall hkStdioStreamWriter_seekTellSupported(char* p)
 
 extern "C" long __cdecl _fseek(void* stream, long offset, int whence);
 
-struct FUN_00d2bf00_class
+struct hkStdioStreamWriter_View2 // src: XBOX_RETAIL_PDB 0x82a12780 (old: FUN_00d2bf00_class)
 {
     char m0[8];
     void* m8;
@@ -20,13 +20,13 @@ struct FUN_00d2bf00_class
 // @fnv 0x00d2bf00
 // pdb: hkStdioStreamWriter::seek | hkStdioStreamWriter.obj | retail, vtable slot, high
 // pdb params: offset, whence
-bool FUN_00d2bf00_class::Seek(long offset, int whence)
+bool hkStdioStreamWriter_View2::Seek(long offset, int whence)
 {
     return _fseek(m8, offset, whence) != 0;
 }
 
-extern int DAT_010ce6f4;
-extern int DAT_0102e388;
+extern int hkStdioStreamWriter_vftable; // src: EXE 0x010ce6f4 (old: DAT_010ce6f4)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 
 struct FUN_00d2bfb0_class
 {
@@ -39,9 +39,9 @@ struct FUN_00d2bfb0_class
 // src: XBOX_PDB 0x00d2bfb0
 void __thiscall FUN_00d2bfb0_class::fclose_00d2bfb0()
 {
-    vtbl = &DAT_010ce6f4;
+    vtbl = &hkStdioStreamWriter_vftable;
     FUN_00d2be50();
-    vtbl = &DAT_0102e388;
+    vtbl = &hkBaseObject_vftable;
 }
 
 void __cdecl FUN_00ecda70(void*);
@@ -68,23 +68,24 @@ long FUN_00d2bf20_class::hkStdioStreamWriter_tell()
     return _ftell(m8);
 }
 
-struct FUN_00d2bf30
+struct hkStdioStreamWriter_View3 // src: XBOX_DEBUG_PDB 0x834beb28 (old: FUN_00d2bf30)
 {
     int* vtable;
     unsigned short unk04;
     unsigned short unk06;
     void* m8;
     unsigned char unk0c;
-    FUN_00d2bf30(int mode);
+    hkStdioStreamWriter_View3(int mode);
 };
 extern void* __cdecl FUN_00ecdf44();
 // Sets the vtable and flags, then stores a pointer into the block returned by FUN_00ecdf44, offset by 0x40 when mode is 2 and 0x20 otherwise.
 // @fnv 0x00d2bf30
+// src: XBOX_DEBUG_PDB 0x834beb28
 // pdb: hkStdioStreamWriter::~hkStdioStreamWriter | hkStdioStreamWriter.obj | debug, object-file run extension, low
-FUN_00d2bf30::FUN_00d2bf30(int mode)
+hkStdioStreamWriter_View3::hkStdioStreamWriter_View3(int mode)
 {
     unk06 = 1;
-    vtable = &DAT_010ce6f4;
+    vtable = &hkStdioStreamWriter_vftable;
     unk0c = 0;
     char* base = static_cast<char*>(FUN_00ecdf44());
     if (mode == 2)
@@ -120,7 +121,7 @@ struct Candidate : FUN_00d2be30
 void* Candidate::OpenFile(const char* fileName)
 {
     flags = 1;
-    vtable = &DAT_010ce6f4;
+    vtable = &hkStdioStreamWriter_vftable;
     file = 0;
     opened = 1;
     if (fileName != 0)
@@ -130,7 +131,7 @@ void* Candidate::OpenFile(const char* fileName)
 
 int __cdecl FUN_00ecb086(char* buf, int size, int count, void* stream);
 
-struct FUN_00d2be80_cls
+struct hkStdioStreamWriter // src: XBOX_RETAIL_PDB 0x82a126a8 (old: FUN_00d2be80_cls)
 {
     int* vtbl;
     unsigned int unk04;
@@ -143,7 +144,7 @@ struct FUN_00d2be80_cls
 // @fnv 0x00d2be80
 // pdb: hkStdioStreamWriter::write | hkStdioStreamWriter.obj | retail, vtable slot, high
 // pdb params: buf, nbytes
-int FUN_00d2be80_cls::ReadBytes(char* buf, int nbytes)
+int hkStdioStreamWriter::ReadBytes(char* buf, int nbytes)
 {
     void* stream = m8;
     if (stream != 0)
@@ -186,14 +187,14 @@ struct S_00d2bfd0_Heap
     virtual void v1();
     virtual void ReleaseBlock(void* p, int nbytes);
 };
-struct S_00d2bfd0_Router
+struct hkMemoryRouter_View6 // src: XBOX_RETAIL_PDB 0x82953860 (old: S_00d2bfd0_Router)
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
     S_00d2bfd0_Heap* m_pStreamAllocator;
-    static S_00d2bfd0_Router& GetMonitorStream();
+    static hkMemoryRouter_View6& GetMonitorStream();
     S_00d2bfd0_Heap& heap()
     {
         return *m_pStreamAllocator;
@@ -207,16 +208,17 @@ struct S_00d2bfd0_RefObj
     void operator delete(void* p)
     {
         S_00d2bfd0_RefObj* b = static_cast<S_00d2bfd0_RefObj*>(p);
-        S_00d2bfd0_Router::GetMonitorStream().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
+        hkMemoryRouter_View6::GetMonitorStream().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
-struct FUN_00d2bfd0 : S_00d2bfd0_RefObj
+struct hkStdioStreamWriter_View : S_00d2bfd0_RefObj // src: XBOX_RETAIL_PDB 0x82a128f0 (old: FUN_00d2bfd0)
 {
-    FUN_00d2bfd0();
-    virtual ~FUN_00d2bfd0();
+    hkStdioStreamWriter_View();
+    virtual ~hkStdioStreamWriter_View();
 };
-// Default constructor for FUN_00d2bfd0; its body is empty.
+// Default constructor for hkStdioStreamWriter_View; its body is empty.
 // @fnv 0x00d2bfd0
+// src: XBOX_RETAIL_PDB 0x82a128f0
 // pdb: hkStdioStreamWriter::`scalar deleting destructor' | hkStdioStreamWriter.obj | retail, vtable slot, high
-FUN_00d2bfd0::FUN_00d2bfd0()
+hkStdioStreamWriter_View::hkStdioStreamWriter_View()
 {}

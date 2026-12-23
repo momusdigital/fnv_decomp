@@ -89,7 +89,7 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* pkNew)
 BSShader* BoltShader::CreateShader()
 {
     BoltShader* shader = 0;
-    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create(DAT_011f9508, 5, 1);
+    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create(BSShaderManager_pRenderer, 5, 1);
     declaration->SetEntry((unsigned int)shader, (unsigned int)shader,
                           (NiShaderDeclaration::ShaderParameter)(unsigned int)shader,
                           NiShaderDeclaration::SPTYPE_FLOAT3, (unsigned int)shader);
@@ -132,17 +132,17 @@ bool __fastcall BoltShader_LoadStagesAndPasses(char* pThis)
 
 struct X
 {
-    void FUN_00bc0f80();
+    void BoltShader_Destructor();
     void* BoltShader_ScalarDtor(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00bc0f80, then if f has bit 1 set calls _delete on this with size 0x194, and returns this.
+// Calls BoltShader_Destructor, then if f has bit 1 set calls _delete on this with size 0x194, and returns this.
 // @fnv 0x00bc1540
 // src: XBOX_RETAIL_PDB 0x00bc1540
 // pdb: BoltShader::`scalar deleting destructor' | BoltShader.obj | retail, object-file gap fill, high
 void* X::BoltShader_ScalarDtor(unsigned int auiFlags)
 {
-    FUN_00bc0f80();
+    BoltShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x194);
     return this;
@@ -283,7 +283,7 @@ struct OMStagePtr
         return (BeamStage*)m_pObject;
     }
 };
-struct FUN_00bc1210_t
+struct BoltShader_View4 // src: XBOX_RETAIL_PDB 0x828e4eb0 (old: FUN_00bc1210_t)
 {
     void BoltShader_PresetStages();
 };
@@ -292,7 +292,7 @@ struct FUN_00bc1210_t
 // src: XBOX_RETAIL_PDB 0x00bc1210
 // pdb: BoltShader::PresetStages | BoltShader.obj | retail, object-file gap fill, high
 // pdb locals: sppass, spstage
-void FUN_00bc1210_t::BoltShader_PresetStages()
+void BoltShader_View4::BoltShader_PresetStages()
 {
     OMPassPtr spRenderPass;
     OMStagePtr spStage;
@@ -318,7 +318,7 @@ void FUN_00bc1210_t::BoltShader_PresetStages()
 }
 }  // namespace fnv_00bc1210
 
-struct FUN_00bc1950_shell : public BoltShader
+struct BoltShader_View5 : public BoltShader // src: XBOX_RETAIL_PDB 0x828e56d8 (old: FUN_00bc1950_shell)
 {
     void BoltShader_CreateConstantMaps();
 };
@@ -347,15 +347,15 @@ struct ConstMapPtr
         return m_pObject == p;
     }
 };
-extern unsigned int DAT_01201f50;
+extern unsigned int BoltShader_iMaxSegments; // src: XBOX_RETAIL_PDB 0x8309a750 (old: DAT_01201f50)
 extern int fnv_particle_shader_renderer_level;
 
-// Creates the vertex and pixel shader constant maps if missing and registers their entries, caching a bolt-data entry count in DAT_01201f50.
+// Creates the vertex and pixel shader constant maps if missing and registers their entries, caching a bolt-data entry count in BoltShader_iMaxSegments.
 // @fnv 0x00bc1950
 // src: XBOX_RETAIL_PDB 0x00bc1950
 // pdb: BoltShader::CreateConstantMaps | BoltShader.obj | retail, string-set bridge, high
 // pdb locals: uiDefinedMatrixFlags, uiConstantPoint4Flags, uiConstantMatrixFlags, isegmentCount
-void FUN_00bc1950_shell::BoltShader_CreateConstantMaps()
+void BoltShader_View5::BoltShader_CreateConstantMaps()
 {
     char* self = (char*)this;
     ConstMapPtr& spVS = *(ConstMapPtr*)(self + 0x34);
@@ -366,9 +366,9 @@ void FUN_00bc1950_shell::BoltShader_CreateConstantMaps()
         spVS->SetConstant("WorldViewProjTranspose", 0x20000009, 0, 0, 4, 0, 0, 0, 0, false);
         spVS->SetConstant("fVars", 0x10000009, 0, 4, 4, "", 0x40, 4, self + 0x128, false);
         spVS->SetConstant("EyePosition", 0x10000007, 0, 8, 1, "", 0x10, 4, self + 0x118, false);
-        if (DAT_01201f50 == 0)
-            DAT_01201f50 = (fnv_particle_shader_renderer_level >= 2) ? 0xeb : 0x4b;
-        spVS->SetConstant("bolt data", 0x10000009, 0, 0xe, DAT_01201f50, "", DAT_01201f50 * 16, 4, *(void**)(self + 0x70),
+        if (BoltShader_iMaxSegments == 0)
+            BoltShader_iMaxSegments = (fnv_particle_shader_renderer_level >= 2) ? 0xeb : 0x4b;
+        spVS->SetConstant("bolt data", 0x10000009, 0, 0xe, BoltShader_iMaxSegments, "", BoltShader_iMaxSegments * 16, 4, *(void**)(self + 0x70),
                        false);
     }
     if (spPS == 0)
@@ -379,7 +379,7 @@ void FUN_00bc1950_shell::BoltShader_CreateConstantMaps()
     }
 }
 
-extern int DAT_01201f54;
+extern int BoltShader_iLoadedCount; // src: XBOX_RETAIL_PDB 0x8309a754 (old: DAT_01201f54)
 
 struct Prop_bc18d0
 {
@@ -427,7 +427,7 @@ struct Prop_bc18d0
     int m_iType1c;
 };
 
-struct Obj_bc18d0
+struct NiAVObject_View16 // src: XBOX_RETAIL_PDB 0x82214a80 (old: Obj_bc18d0)
 {
     virtual void v0();
     virtual void v1();
@@ -484,27 +484,27 @@ struct Obj_bc18d0
     virtual void v52();
     virtual void v53();
     virtual void v54();
-    virtual void AttachChild55(Obj_bc18d0* pkChild, bool abFirstAvailableSlot);
-    Obj_bc18d0* Clone();
+    virtual void AttachChild55(NiAVObject_View16* pkChild, bool abFirstAvailableSlot);
+    NiAVObject_View16* Clone();
     Prop_bc18d0* GetProperty(int iType);
 };
 
-Obj_bc18d0* __cdecl BoltShader_GetBoltGeometry();
-void __cdecl FUN_00b57e30(Obj_bc18d0* apObject, int abFaceGenModel, int abSkipPreCache);
+NiAVObject_View16* __cdecl BoltShader_GetBoltGeometry();
+void __cdecl BSShaderManager_PrepareObject(NiAVObject_View16* apObject, int abFaceGenModel, int abSkipPreCache);
 
-// Clones a node from FUN_00bc15a0, attaches it to pkNode, gets property type 3, and if its m_iType1c is 0xf increments DAT_01201f54 and calls v39 on it.
+// Clones a node from FUN_00bc15a0, attaches it to pkNode, gets property type 3, and if its m_iType1c is 0xf increments BoltShader_iLoadedCount and calls v39 on it.
 // @fnv 0x00bc18d0
 // src: COMMUNITY 0x00bc18d0
 // pdb: BoltShader::Start | BoltShader.obj | retail, upstream name already matches, high
 // pdb params: apNode, abStartFromPoint
 // pdb locals: pboltGeometry, pclone, pboltProp, pprop
-Prop_bc18d0* __cdecl BoltShader_Start(Obj_bc18d0* pkNode)
+Prop_bc18d0* __cdecl BoltShader_Start(NiAVObject_View16* pkNode)
 {
     if (pkNode)
     {
-        Obj_bc18d0* pkClone = BoltShader_GetBoltGeometry()->Clone();
+        NiAVObject_View16* pkClone = BoltShader_GetBoltGeometry()->Clone();
         pkNode->AttachChild55(pkClone, true);
-        FUN_00b57e30(pkClone, 0, 0);
+        BSShaderManager_PrepareObject(pkClone, 0, 0);
         Prop_bc18d0* pkProp = pkClone->GetProperty(3);
         int bIsShaderType = 0;
         if (pkProp)
@@ -513,7 +513,7 @@ Prop_bc18d0* __cdecl BoltShader_Start(Obj_bc18d0* pkNode)
         if (pkShaderProp)
         {
             BoltShader_GetBoltGeometry();
-            ++DAT_01201f54;
+            ++BoltShader_iLoadedCount;
             pkShaderProp->v39(pkClone);
             return pkShaderProp;
         }
@@ -535,7 +535,7 @@ struct Fn1470Result
 
 struct Fn1470Item
 {
-    Fn1470Result* FUN_00a59d30(int value);
+    Fn1470Result* NiAVObject_GetProperty(int value);
 };
 
 struct Fn1470Ref
@@ -657,7 +657,7 @@ struct Fn1470Owner
     unsigned short m_a8;
 };
 
-extern int DAT_01201f54;
+extern int BoltShader_iLoadedCount; // src: XBOX_RETAIL_PDB 0x8309a754 (old: DAT_01201f54)
 extern Fn1470Ref* DAT_01201f58;
 
 // Calls Slot3c for each matching result; when the counter is nonpositive, releases and clears the global reference and resets the counter.
@@ -681,7 +681,7 @@ void __cdecl BoltShader_Stop(Fn1470Owner* apNode, Fn1470Result* apProp)
             Fn1470Result* r;
             if (item != 0)
             {
-                r = item->FUN_00a59d30(3);
+                r = item->NiAVObject_GetProperty(3);
             }
             else
             {
@@ -704,7 +704,7 @@ void __cdecl BoltShader_Stop(Fn1470Owner* apNode, Fn1470Result* apProp)
             i++;
         } while (i < apNode->m_a8);
     }
-    if (--DAT_01201f54 > 0)
+    if (--BoltShader_iLoadedCount > 0)
     {
         return;
     }
@@ -713,7 +713,7 @@ void __cdecl BoltShader_Stop(Fn1470Owner* apNode, Fn1470Result* apProp)
         DAT_01201f58->DecRefCount();
         DAT_01201f58 = 0;
     }
-    DAT_01201f54 = 0;
+    BoltShader_iLoadedCount = 0;
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
@@ -731,7 +731,7 @@ struct IndexU16
 
 void* __cdecl BoltShader_GetSegmentIndices();
 
-class FUN_00ba63e0 : public NiObject
+class NiAdditionalGeometryData_View2 : public NiObject // src: XBOX_RETAIL_PDB 0x82c048a0 (old: FUN_00ba63e0)
 {
   public:
     static void* operator new(unsigned int size);
@@ -745,13 +745,13 @@ class FUN_00ba63e0 : public NiObject
     int unk20;
     int unk24;
     int unk28;
-    FUN_00ba63e0(unsigned short, unsigned int);
+    NiAdditionalGeometryData_View2(unsigned short, unsigned int);
     void SetSize_Thunk(unsigned int);
     void NiAdditionalGeometryData_SetDataBlock(unsigned int, void*, unsigned int, unsigned int);
     void NiAdditionalGeometryData_SetDataStream(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 };
 
-class FUN_00a7b630 : public NiObject
+class NiTriShapeData_View2 : public NiObject // src: XBOX_RETAIL_PDB 0x82c0eba8 (old: FUN_00a7b630)
 {
   public:
     static void* operator new(unsigned int size);
@@ -773,11 +773,11 @@ class FUN_00a7b630 : public NiObject
     int unk4c;
     int unk50;
     int unk54;
-    FUN_00a7b630(unsigned short, NiPoint3*, void*, void*, void*, void*, int, unsigned short, unsigned short*);
-    void FUN_00a67260(FUN_00ba63e0*);
+    NiTriShapeData_View2(unsigned short, NiPoint3*, void*, void*, void*, void*, int, unsigned short, unsigned short*);
+    void NiGeometryData_SetAdditionalGeometryData(NiAdditionalGeometryData_View2*);
 };
 
-class FUN_00a74480 : public NiAVObject
+class NiTriShape_View3 : public NiAVObject // src: XBOX_RETAIL_PDB 0x82c06ed0 (old: FUN_00a74480)
 {
   public:
     static void* operator new(unsigned int size);
@@ -789,10 +789,10 @@ class FUN_00a74480 : public NiAVObject
     int unkac;
     int unkb0;
     int unkb4;
-    FUN_00a7b630* m_spGeometryData;
+    NiTriShapeData_View2* m_spGeometryData;
     int unkbc;
     int unkc0;
-    FUN_00a74480(FUN_00a7b630*);
+    NiTriShape_View3(NiTriShapeData_View2*);
     const NiBound& GetModelBound() const
     {
         return m_spGeometryData->m_kBound;
@@ -803,7 +803,7 @@ class FUN_00a74480 : public NiAVObject
     }
 };
 
-class FUN_00bc1d40 : public NiShadeProperty
+class BoltShaderProperty_View5 : public NiShadeProperty // src: XBOX_RETAIL_PDB 0x828e5ba8 (old: FUN_00bc1d40)
 {
   public:
     static void* operator new(unsigned int size);
@@ -900,28 +900,28 @@ class FUN_00bc1d40 : public NiShadeProperty
     int unk184;
     int unk188;
     int unk18c;
-    FUN_00bc1d40();
+    BoltShaderProperty_View5();
 };
 
-extern unsigned int DAT_01201f50;
-extern int DAT_011f91c0;
-extern int DAT_011ae61c;
+extern unsigned int BoltShader_iMaxSegments; // src: XBOX_RETAIL_PDB 0x8309a750 (old: DAT_01201f50)
+extern int BSShaderManager_eShaderLevel; // src: XBOX_RETAIL_PDB 0x83091f80 (old: DAT_011f91c0)
+extern int BoltShader_iSubSegments; // src: XBOX_RETAIL_PDB 0x83035920 (old: DAT_011ae61c)
 struct Fn1470Ref;
 extern Fn1470Ref* DAT_01201f58;
 
 // The file declares the cached shape as a raw pointer; it is used as a NiPointer here.
-static inline NiPointer<FUN_00a74480>& CachedShape()
+static inline NiPointer<NiTriShape_View3>& CachedShape()
 {
-    return reinterpret_cast<NiPointer<FUN_00a74480>&>(DAT_01201f58);
+    return reinterpret_cast<NiPointer<NiTriShape_View3>&>(DAT_01201f58);
 }
 
 inline unsigned int GetSegmentCount()
 {
-    if (!DAT_01201f50)
+    if (!BoltShader_iMaxSegments)
     {
-        DAT_01201f50 = (DAT_011f91c0 < 2 ? 0 : 0xa0) + 0x4b;
+        BoltShader_iMaxSegments = (BSShaderManager_eShaderLevel < 2 ? 0 : 0xa0) + 0x4b;
     }
-    return DAT_01201f50;
+    return BoltShader_iMaxSegments;
 }
 
 // Returns the cached object or creates one from repeated quad vertex and index data and stores it in the cache.
@@ -929,16 +929,16 @@ inline unsigned int GetSegmentCount()
 // src: XBOX_PDB 0x00bc15a0
 // pdb: BoltShader::GetBoltGeometry | BoltShader.obj | retail, upstream name already matches, high
 // pdb locals: usnumVertices, usnumTriangles, inumsegments, pnewGeometry, ptriangleIndices, pnewShapeData, pdata, pvertex, bound, inumQuads, pprop, i, ivert, itri
-Obj_bc18d0* BoltShader_GetBoltGeometry()
+NiAVObject_View16* BoltShader_GetBoltGeometry()
 {
     if (CachedShape())
-        return (Obj_bc18d0*)(FUN_00a74480*)CachedShape();
+        return (NiAVObject_View16*)(NiTriShape_View3*)CachedShape();
 
     unsigned int uSegments = GetSegmentCount();
     if (!uSegments)
-        return (Obj_bc18d0*)uSegments;
+        return (NiAVObject_View16*)uSegments;
 
-    unsigned int uTotal = DAT_011ae61c * uSegments;
+    unsigned int uTotal = BoltShader_iSubSegments * uSegments;
     unsigned int usNumTriangles = (unsigned short)(uTotal + uTotal);
     unsigned int usNumVertices = (unsigned short)(uTotal * 4);
 
@@ -972,23 +972,23 @@ Obj_bc18d0* BoltShader_GetBoltGeometry()
         }
     }
 
-    FUN_00a7b630* pkData = new FUN_00a7b630(usNumVertices, pVertices, 0, 0, 0, 0, 0, usNumTriangles, pIndices);
+    NiTriShapeData_View2* pkData = new NiTriShapeData_View2(usNumVertices, pVertices, 0, 0, 0, 0, 0, usNumTriangles, pIndices);
 
-    FUN_00ba63e0* pkExt = new FUN_00ba63e0(usNumVertices, 1);
+    NiAdditionalGeometryData_View2* pkExt = new NiAdditionalGeometryData_View2(usNumVertices, 1);
     pkExt->SetSize_Thunk(1);
     pkExt->NiAdditionalGeometryData_SetDataBlock(0, BoltShader_GetSegmentIndices(), (unsigned short)usNumVertices * 4, 1);
     pkExt->NiAdditionalGeometryData_SetDataStream(0, 0, 0, 1, usNumVertices, 4, 4);
 
-    pkData->FUN_00a67260(pkExt);
+    pkData->NiGeometryData_SetAdditionalGeometryData(pkExt);
 
-    FUN_00a74480* pkShape = new FUN_00a74480(pkData);
+    NiTriShape_View3* pkShape = new NiTriShape_View3(pkData);
 
     NiBound kBound;
     kBound = pkShape->GetModelBound();
     pkShape->m_spGeometryData->m_kBound.SetCenterAndRadius(kBound.m_kCenter, 2048.0f);
 
-    pkShape->AttachProperty(new FUN_00bc1d40());
+    pkShape->AttachProperty(new BoltShaderProperty_View5());
 
     CachedShape() = pkShape;
-    return (Obj_bc18d0*)(FUN_00a74480*)CachedShape();
+    return (NiAVObject_View16*)(NiTriShape_View3*)CachedShape();
 }

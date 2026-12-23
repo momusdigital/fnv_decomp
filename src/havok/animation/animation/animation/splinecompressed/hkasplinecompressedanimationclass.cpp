@@ -19,14 +19,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e345a0();
-    CpuObject* FUN_00dfb8e0(unsigned int flags);
+    void hkaSplineCompressedAnimation_Destructor();
+    CpuObject* hkaSplineCompressedAnimation_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfb8e0
+// src: XBOX_RETAIL_PDB 0x82b00da0
 // pdb: hkaSplineCompressedAnimation::`scalar deleting destructor' | hkaSplineCompressedAnimationClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfb8e0(unsigned int flags)
+CpuObject* CpuObject::hkaSplineCompressedAnimation_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e345a0();
+    hkaSplineCompressedAnimation_Destructor();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

@@ -8,7 +8,7 @@ int SpectatorPackage::IsComplete(const SpectatorPackage& other)
     if (&other != this)
     {
         Object_ReleaseMediaTypeData(this);
-        if (Runtime_CopyMemory_009f9bb0(this, &other) < 0)
+        if (CopyMediaType_2(this, &other) < 0)
             return 0x8007000e;
     }
     return 0;

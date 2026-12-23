@@ -9,7 +9,7 @@
 
 #include "nitlargearray.inl"
 
-struct FUN_005ff560_shell
+struct TESIdleForm_View4 // src: XBOX_DEBUG_PDB 0x827d5698 (old: FUN_005ff560_shell)
 {
     TESTopicInfo* GetChildByIndex(unsigned int index);
     void RemoveChildAndRelinkNeighbors(unsigned int index);
@@ -20,7 +20,7 @@ struct FUN_005ff560_shell
 // pdb: TESIdleForm::RemoveChildAtIndex | TESIdleForm.obj | debug, call graph, medium
 // pdb params: aiIndex
 // pdb locals: pnextidle, pprevidle
-void FUN_005ff560_shell::RemoveChildAndRelinkNeighbors(unsigned int index)
+void TESIdleForm_View4::RemoveChildAndRelinkNeighbors(unsigned int index)
 {
     if (*(void**)(this + 0x40))
     {

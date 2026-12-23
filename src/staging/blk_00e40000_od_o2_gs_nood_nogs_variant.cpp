@@ -38,8 +38,8 @@ static __forceinline float SafeAcos(float r)
 }
 
 // @fnv 0x00e52320
-// src: GUESS 0x00e52320 (confidence: low)
-void __cdecl Object_UpdateFields_00e52320(const RotationVector* rotation, unsigned int* packed)
+// src: XBOX_RETAIL_PDB 0x82b6ad28
+void __cdecl packSignedQuaternion32(const RotationVector* rotation, unsigned int* packed)
 {
     RotationVector value = *rotation;
     *packed = 0;
@@ -83,8 +83,8 @@ using ::_mm_and_ps;
 extern const LocalM128 DAT_01017d10;
 
 // @fnv 0x00e526f0
-// src: GUESS 0x00e526f0 (confidence: low)
-void __cdecl hkQuaternion_ComputeValues_00e526f0(const hkQuaternion* q, short* out)
+// src: XBOX_RETAIL_PDB 0x82b6b100
+void __cdecl packSignedQuaternion48(const hkQuaternion* q, short* out)
 {
     extern float packingScale;
     extern unsigned int scaleInitialized;
@@ -126,8 +126,8 @@ union __declspec(align(16)) PackedQuaternionOutput
     float components[4];
 };
 // @fnv 0x00e52920
-// src: GUESS 0x00e52920 (confidence: low)
-void Object_UpdateFields_00e52920(const unsigned char* p, PackedQuaternionOutput* output)
+// src: XBOX_RETAIL_PDB 0x82b6b3c0
+void unpackSignedQuaternion24(const unsigned char* p, PackedQuaternionOutput* output)
 {
     static float scale;
     extern unsigned int scaleInitialized;
@@ -168,8 +168,8 @@ union __declspec(align(16)) PackedQuaternionOutput
     float components[4];
 };
 // @fnv 0x00e52c30
-// src: GUESS 0x00e52c30 (confidence: low)
-void Runtime_ComputeValues_00e52c30(const unsigned char* p, PackedQuaternionOutput* output)
+// src: XBOX_RETAIL_PDB 0x82b6b700
+void unpackSignedQuaternion40(const unsigned char* p, PackedQuaternionOutput* output)
 {
     static float scale;
     extern unsigned int scaleInitialized;

@@ -61,7 +61,7 @@ void NiCapsuleBV::Copy(const NiBoundingVolume& kABV)
     UpdateCapsuleSegment(this);
 }
 
-extern int DAT_010f17d0;
+extern int NiCapsuleBV_vftable; // src: EXE 0x010f17d0 (old: DAT_010f17d0)
 
 // @fnv 0x00ea0640
 // pdb: NiCapsuleBV::NiCapsuleBV | NiCapsuleBV.obj | retail, object-file gap fill, medium
@@ -69,7 +69,7 @@ extern int DAT_010f17d0;
 // pdb params: fRadius, fExtent, kCenter, kAxis
 NiCapsuleBV* NiCapsuleBV::CopyConstruct(const NiCapsuleBV& source)
 {
-    *(void**)this = &DAT_010f17d0;
+    *(void**)this = &NiCapsuleBV_vftable;
     reinterpret_cast<unsigned int&>(m_kCenter.x) = reinterpret_cast<const unsigned int&>(source.m_kCenter.x);
     reinterpret_cast<unsigned int&>(m_kCenter.y) = reinterpret_cast<const unsigned int&>(source.m_kCenter.y);
     reinterpret_cast<unsigned int&>(m_kCenter.z) = reinterpret_cast<const unsigned int&>(source.m_kCenter.z);
@@ -166,7 +166,7 @@ struct S_00e9f400_P3
 {
     float x, y, z;
 };
-struct S_00e9f400_Obj
+struct NiCapsuleSphereIntersector // src: XBOX_RETAIL_PDB 0x82bd9948 (confidence: medium) (old: S_00e9f400_Obj)
 {
     int unk00;
     int unk04;
@@ -203,7 +203,7 @@ struct S_00e9f400_Obj
 bool __cdecl NiCapsuleBV_CapsuleSphereFindIntersect(float fTime, int kABV0, int kV0, int kABV1, int kV1, float* fIntrTime, S_00e9f400_P3* kIntrPt, bool bCalcNormals,
                           S_00e9f400_P3* kNormal0, S_00e9f400_P3* kNormal1)
 {
-    S_00e9f400_Obj obj;
+    NiCapsuleSphereIntersector obj;
     obj.InitFromParams(kABV0, kABV1, fTime, DAT_01017d00, DAT_010141cc, 0x20);
     obj.Solve(kV0, kV1);
     *fIntrTime = obj.NiIntersector_GetContactTime();
@@ -304,7 +304,7 @@ __forceinline void ConstructCapsule(NiCapsuleBV* p, NiPoint3 v1, NiPoint3 v2) th
 {
     p->m_fExtent = 1.0f;
     p->m_fBoundRadius = 1.0f;
-    *(void**)p = &DAT_010f17d0;
+    *(void**)p = &NiCapsuleBV_vftable;
     reinterpret_cast<NiPoint3&>(p->m_kCenter) = v2;
     reinterpret_cast<NiPoint3&>(p->m_kAxis) = v1;
     UpdateCapsuleSegment(p);
@@ -347,7 +347,7 @@ struct Holder
 
 struct SubA
 {
-    void FUN_00a59be0(unsigned int a1);
+    void NiColor_LoadBinary(unsigned int a1);
 };
 
 // The unused EDX argument preserves the original thiscall stack arguments.
@@ -355,14 +355,15 @@ void __cdecl LoadBoundingVolume();
 typedef void (__thiscall* LoadBoundingVolumeFn)(NiBoundingVolume*, unsigned int);
 
 // @fnv 0x00ea0540
+// src: XBOX_RETAIL_PDB 0x82bcd4a0
 // pdb: NiCapsuleBV::LoadBinary | NiCapsuleBV.obj | retail, object-file gap fill, high
 // pdb params: stream
-void __fastcall LoadCapsuleBinary(NiCapsuleBV* capsule, void*, unsigned int a1)
+void __fastcall NiCapsuleBV_LoadBinary(NiCapsuleBV* capsule, void*, unsigned int a1)
 {
     unsigned int obj = a1;
     reinterpret_cast<LoadBoundingVolumeFn>(&LoadBoundingVolume)(capsule, obj);
-    reinterpret_cast<SubA*>((char*)capsule + 0x4)->FUN_00a59be0(obj);
-    reinterpret_cast<SubA*>((char*)capsule + 0x10)->FUN_00a59be0(obj);
+    reinterpret_cast<SubA*>((char*)capsule + 0x4)->NiColor_LoadBinary(obj);
+    reinterpret_cast<SubA*>((char*)capsule + 0x10)->NiColor_LoadBinary(obj);
 
     {
         Holder* h = *(Holder**)((char*)obj + 0x24c);
@@ -417,9 +418,10 @@ typedef void (__thiscall* SaveBoundingVolumeFn)(NiBoundingVolume*, void*);
 
 // Saves the base bounding volume, two point helpers, half-length, and radius.
 // @fnv 0x00ea05c0
+// src: XBOX_RETAIL_PDB 0x82bcd550
 // pdb: NiCapsuleBV::SaveBinary | NiCapsuleBV.obj | retail, object-file gap fill, high
 // pdb params: stream
-void __fastcall SaveCapsuleBinary(NiCapsuleBV* capsule, void*, void* stream)
+void __fastcall NiCapsuleBV_SaveBinary(NiCapsuleBV* capsule, void*, void* stream)
 {
     reinterpret_cast<SaveBoundingVolumeFn>(&SaveBoundingVolume)(capsule, stream);
     reinterpret_cast<NiColorSaveHelper*>(&capsule->m_kCenter)->SaveBinary(stream);
@@ -454,7 +456,7 @@ NiCapsuleBV* __cdecl NiCapsuleBV_Create()
         S_P3 a = {DAT_011a946c, DAT_011a9470, DAT_011a9474};
         p->m_fExtent = 1.0f;
         p->m_fBoundRadius = 1.0f;
-        *(void**)p = &DAT_010f17d0;
+        *(void**)p = &NiCapsuleBV_vftable;
         reinterpret_cast<S_P3&>(p->m_kCenter) = c;
         reinterpret_cast<S_P3&>(p->m_kAxis) = a;
         UpdateCapsuleSegment(p);
@@ -536,7 +538,7 @@ struct TrianglePointSet
 
 extern const S_Vec3 NiPoint3_ZERO;
 
-float __cdecl NiSqrDistance_Compute_00eaff20(const S_Seg* pkSeg, const TrianglePointSet* pkPgm, float* pfSegParam, float* pfPgmParam0,
+float __cdecl NiSqrDistance_Compute_2(const S_Seg* pkSeg, const TrianglePointSet* pkPgm, float* pfSegParam, float* pfPgmParam0,
                            float* pfPgmParam1);
 
 inline S_Vec3 operator-(const S_Vec3& kA, const S_Vec3& kB)
@@ -579,7 +581,7 @@ bool __cdecl IsCapsuleSweptHit(float fTime, NiCapsuleBV* pkCapsule0, const S_Vec
         kSwept.m_kStartPoint = reinterpret_cast<const S_Seg*>(pkCapsule1->_pad)->p;
         kSwept.m_kPoint1 = reinterpret_cast<const S_Seg*>(pkCapsule1->_pad)->d;
         kSwept.m_kPoint2 = kRelVelocity * fTime;
-        fSqrDist = NiSqrDistance_Compute_00eaff20(reinterpret_cast<const S_Seg*>(pkCapsule0->_pad), &kSwept, &fSqrDist, &fParam0, &fParam1);
+        fSqrDist = NiSqrDistance_Compute_2(reinterpret_cast<const S_Seg*>(pkCapsule0->_pad), &kSwept, &fSqrDist, &fParam0, &fParam1);
     }
     else
     {
@@ -726,7 +728,7 @@ struct BigStruct
     NiPoint3 c2c;
     NiPoint3 prod;
 };
-float __cdecl NiSqrDistance_Compute_00eb1d20(NiPoint3* c20, Query* q, float* pf3c, float* p30, float* pftmp);
+float __cdecl NiSqrDistance_Compute_3(NiPoint3* c20, Query* q, float* pf3c, float* p30, float* pftmp);
 float __cdecl TriangleTriangleDistance(Query* q, BigStruct* bs, float* p30, float* pftmp, float* pR, float* pf3c);
 // Tests capsule proximity to the triangle formed by pOrg, pA, and pB, then compares the computed squared distance with the squared radius.
 // @fnv 0x00e9f8c0
@@ -786,7 +788,7 @@ bool __cdecl CapsuleTriangleIntersect(float afScale, NiCapsuleBV* apCapsule, NiP
         goto ftmp;
     if (vDir.z != DAT_011f4274)
         goto ftmp;
-    fResult = NiSqrDistance_Compute_00eb1d20(reinterpret_cast<NiPoint3*>(apCapsule->_pad), &s, &i, &fResult, &tr);
+    fResult = NiSqrDistance_Compute_3(reinterpret_cast<NiPoint3*>(apCapsule->_pad), &s, &i, &fResult, &tr);
     goto done;
 ftmp: {
     BigStruct bigStruct;
@@ -1075,9 +1077,9 @@ float __cdecl NiSqrDistance_Compute(const S_Seg& a, const S_Seg& b, float& s, fl
 }
 
 #include <string.h>
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
-int __cdecl FUN_00a305b0(char*, unsigned int, const char*, ...);
-struct S_00ea0730_Arr
+void* __cdecl _NiMalloc_2(unsigned int);
+int __cdecl NiSprintf_2(char*, unsigned int, const char*, ...);
+struct NiTArray_View49 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: S_00ea0730_Arr)
 {
     int unk00;
     int unk04;
@@ -1085,22 +1087,23 @@ struct S_00ea0730_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, char*&);
 };
 // Formats name as "name = CAPSULE_BV", grows the array if needed, and appends the buffer pointer to arr.
 // @fnv 0x00ea0730
+// src: XBOX_RETAIL_PDB 0x82bcd758
 // pdb: NiCapsuleBV::AddViewerStrings | NiCapsuleBV.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, pkStrings
 // pdb locals: pString, uiLen
-void __stdcall AddCapsuleBV(const char* pcPrefix, S_00ea0730_Arr* pkStrings)
+void __stdcall NiCapsuleBV_AddViewerStrings(const char* pcPrefix, NiTArray_View49* pkStrings)
 {
     unsigned int n = strlen(pcPrefix) + 14;
-    char* buf = (char*)_NiMalloc_00aa1070(n);
-    FUN_00a305b0(buf, n, "%s = CAPSULE_BV", pcPrefix);
+    char* buf = (char*)_NiMalloc_2(n);
+    NiSprintf_2(buf, n, "%s = CAPSULE_BV", pcPrefix);
     unsigned int i = pkStrings->esize;
     if (i >= pkStrings->size)
-        pkStrings->FUN_0096ad30(i + pkStrings->growBy);
+        pkStrings->NiTArray_SetSize_2(i + pkStrings->growBy);
     pkStrings->FUN_0096ae90(i, buf);
 }
 
@@ -1124,7 +1127,7 @@ struct CenterPoint
         float r = x * b.x + y * b.y + z * b.z;
         return r;
     }
-    NiPoint3 FUN_00439e90(const NiPoint3& b) const;
+    NiPoint3 NiPoint3_OperatorAdd(const NiPoint3& b) const;
     NiPoint3 SubtractIntoVector(const NiPoint3& b) const;
 };
 struct PtOp
@@ -1161,8 +1164,8 @@ struct CapsuleTriangleQuery
     const NiPoint3* NiIntersector_GetContactNormal();
     void SetVtbl();
 };
-__declspec(noalias) float __cdecl NiSqrDistance_Compute_00eb1d20(const CapsuleSegment*, const CollisionTriangle*, float*, float*, float*);
-NiPoint3 __cdecl FUN_004a3760(float s, const NiPoint3& v)
+__declspec(noalias) float __cdecl NiSqrDistance_Compute_3(const CapsuleSegment*, const CollisionTriangle*, float*, float*, float*);
+NiPoint3 __cdecl OperatorMultiply(float s, const NiPoint3& v)
 {
     return NiPoint3(s * v.x, s * v.y, s * v.z);
 }
@@ -1192,7 +1195,7 @@ bool __cdecl NiCapsuleBV_CapsuleTriFindIntersect(float fTime, NiCapsuleBV* kABV0
     CopyVector(collisionData.triangle.p, *kVert0);
     CopyVector(collisionData.triangle.u, *kVert1 - *kVert0);
     CopyVector(collisionData.triangle.v, *kVert2 - *kVert0);
-    float separation = NiSqrDistance_Compute_00eb1d20(&collisionData.segment, &collisionData.triangle, &collisionData.segmentParameter,
+    float separation = NiSqrDistance_Compute_3(&collisionData.segment, &collisionData.triangle, &collisionData.segmentParameter,
                                     &collisionData.triangleU, &collisionData.triangleV) -
                        collisionData.radiusSquared;
     if (separation <= 0.0f)
@@ -1227,21 +1230,21 @@ bool __cdecl NiCapsuleBV_CapsuleTriFindIntersect(float fTime, NiCapsuleBV* kABV0
             float speed = motion.Dot(normal);
             if (speed >= DAT_01011d78)
                 return false;
-            CopyVector(support, reinterpret_cast<const NiPoint3&>(kABV0->m_kCenter).SubtractIntoVector(FUN_004a3760(extent, normal)));
+            CopyVector(support, reinterpret_cast<const NiPoint3&>(kABV0->m_kCenter).SubtractIntoVector(OperatorMultiply(extent, normal)));
         }
         else
         {
             float speed = motion.Dot(normal);
             if (speed <= DAT_01011d78)
                 return false;
-            CopyVector(support, reinterpret_cast<const NiPoint3&>(kABV0->m_kCenter).FUN_00439e90(FUN_004a3760(extent, normal)));
+            CopyVector(support, reinterpret_cast<const NiPoint3&>(kABV0->m_kCenter).NiPoint3_OperatorAdd(OperatorMultiply(extent, normal)));
         }
         trianglePlane = normal.Dot(*kVert0);
         double planeLimit = trianglePlane + (double)0.001f;
         float supportPlane = normal.Dot(support);
         if (supportPlane > planeLimit)
         {
-            if (reinterpret_cast<CapsuleDotProductFn>(&CapsuleDotProduct)(&normal, AddCapsuleVectors(support, FUN_004a3760(fTime, collisionData.motion))) >
+            if (reinterpret_cast<CapsuleDotProductFn>(&CapsuleDotProduct)(&normal, AddCapsuleVectors(support, OperatorMultiply(fTime, collisionData.motion))) >
                 trianglePlane + (double)0.001f)
                 return false;
         }

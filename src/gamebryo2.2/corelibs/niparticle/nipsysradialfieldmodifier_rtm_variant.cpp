@@ -12,10 +12,10 @@
 
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysradialfieldmodifier.cpp
-extern "C" void* g_012026b0;
+extern "C" void* NiPSysRadialFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091da8 (old: g_012026b0)
 void* __cdecl NiPSysRadialFieldModifier_GetRTTI();
-extern int DAT_010c0b5c;
-struct FUN_00c31ff0 : NiPSysPositionModifier
+extern int NiPSysFieldModifier_vftable; // src: EXE 0x010c0b5c (old: DAT_010c0b5c)
+struct NiPSysFieldModifier_View3 : NiPSysPositionModifier // src: XBOX_RETAIL_PDB 0x82890aa8 (old: FUN_00c31ff0)
 {
     int _m18;
     float _m1c;
@@ -23,11 +23,11 @@ struct FUN_00c31ff0 : NiPSysPositionModifier
     bool _m24;
     float _m28;
     float _m2c;
-    FUN_00c31ff0();
+    NiPSysFieldModifier_View3();
 };
-extern "C" char __stdcall FUN_00c32060(void*);
+extern "C" char __stdcall NiPSysFieldModifier_IsEqual(void*);
 unsigned char __stdcall NiPSysRadialFieldModifier_IsEqual(void* pkObject);
-struct S_00c28a90_Arr
+struct NiTArray_View46 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: S_00c28a90_Arr)
 {
     int unk00;
     int unk04;
@@ -35,7 +35,7 @@ struct S_00c28a90_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
     void FUN_0096ae90(unsigned int, char*&);
 };
 struct S_00c28a90_Base
@@ -52,21 +52,21 @@ struct S_00c28a90_Base
     int unk24;
     int unk28;
     int unk2c;
-    void FUN_00c322b0(S_00c28a90_Arr* a);
+    void NiPSysFieldModifier_GetViewerStrings(NiTArray_View46* a);
 };
-extern const char* DAT_012026b0;
+extern const char* NiPSysRadialFieldModifier_ms_RTTI_View; // src: XBOX_RETAIL_PDB 0x83091da8 (old: DAT_012026b0)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* s);
-char* __cdecl NiGetViewerString_00a7d550(const char* name, float value);
-struct S_00c28a90 : S_00c28a90_Base
+char* __cdecl NiGetViewerString_9(const char* name, float value);
+struct NiPSysRadialFieldModifier_View2 : S_00c28a90_Base // src: XBOX_RETAIL_PDB 0x828859d0 (old: S_00c28a90)
 {
     float m30;
-    void WriteToArray(S_00c28a90_Arr* pkStrings);
+    void WriteToArray(NiTArray_View46* pkStrings);
 };
-__forceinline void S_00c28a90_Add(S_00c28a90_Arr* a, char* s)
+__forceinline void S_00c28a90_Add(NiTArray_View46* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
+        a->NiTArray_SetSize_2(i + a->growBy);
     a->FUN_0096ae90(i, s);
 }
 
@@ -93,10 +93,10 @@ struct FieldMod
     void Update(float fTime, NiPSysData* pkData);
 };
 
-extern int DAT_010be99c;
+extern int NiPSysRadialFieldModifier_vftable; // src: EXE 0x010be99c (old: DAT_010be99c)
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct RadialFieldObject_00c285d0 : FUN_00c31ff0
+struct RadialFieldObject_00c285d0 : NiPSysFieldModifier_View3
 {
     static void* operator new(unsigned int, void* where) throw()
     {
@@ -106,11 +106,11 @@ struct RadialFieldObject_00c285d0 : FUN_00c31ff0
     RadialFieldObject_00c285d0()
     {
         m30 = 0.0f;
-        *((int*)this) = (int)&DAT_010be99c;
+        *((int*)this) = (int)&NiPSysRadialFieldModifier_vftable;
     }
 };
 
-struct FUN_00c285d0_cls
+struct NiPSysRadialFieldModifier_View // src: XBOX_RETAIL_PDB 0x828854f8 (old: FUN_00c285d0_cls)
 {
     int unk0;
     void NiPSysFieldModifier_CopyMembers(void* pkDest, unsigned int kCloning);
@@ -122,7 +122,7 @@ struct FUN_00c285d0_cls
 // pdb: NiPSysRadialFieldModifier::CreateClone | NiPSysRadialFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-void* FUN_00c285d0_cls::NiPSysRadialFieldModifier_CreateClone(unsigned int kCloning)
+void* NiPSysRadialFieldModifier_View::NiPSysRadialFieldModifier_CreateClone(unsigned int kCloning)
 {
     RadialFieldObject_00c285d0* p = new (Object_DispatchCommandFour(0x34)) RadialFieldObject_00c285d0;
     NiPSysFieldModifier_CopyMembers(p, kCloning);

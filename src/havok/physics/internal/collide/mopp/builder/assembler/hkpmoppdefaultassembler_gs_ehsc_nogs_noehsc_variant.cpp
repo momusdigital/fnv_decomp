@@ -159,7 +159,7 @@ struct S_00e06aa0_Item
     void* m_p70;
     void* m_p74;
 };
-struct S_00e06aa0
+struct hkpMoppDefaultAssembler_View18 // src: XBOX_RETAIL_PDB 0x82b0f5a0 (old: S_00e06aa0)
 {
     int unk00;
     int unk04;
@@ -232,17 +232,17 @@ struct Limits
     unsigned int unk38;
 };
 void __stdcall AdjustLimits(Limits* first, Limits* second, Limits* third);
-struct E06C20Writer
+struct hkpMoppCodeGenerator_View9 // src: XBOX_RETAIL_PDB 0x82b0f3f8 (old: E06C20Writer)
 {
     void hkpMoppCodeGenerator_addCommand32(int code, void* param);
 };
-struct E06C20Object
+struct hkpMoppDefaultAssembler_View10 // src: XBOX_RETAIL_PDB 0x82b0f750 (old: E06C20Object)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    E06C20Writer* m_pStreamWriter;
+    hkpMoppCodeGenerator_View9* m_pStreamWriter;
 
     int hkpMoppDefaultAssembler_addJumpChunk(void* chunkId);
 };
@@ -300,7 +300,7 @@ struct E07510Input
     unsigned char unk39;
     unsigned char m_type;
 };
-struct E07510Solver
+struct hkpMoppDefaultAssembler_View3 // src: XBOX_RETAIL_PDB 0x82b0f690 (old: E07510Solver)
 {
     void hkpMoppDefaultAssembler_recalcRescale(void* parent, void* info, void* cmd);
     void AdjustLimits(E07510Input* a, void* b, void* c);
@@ -314,7 +314,7 @@ struct S_e07c50_Buf
     int m_iElementCount;
 };
 struct S_e07c50_Item;
-struct S_e07c50
+struct hkpMoppDefaultAssembler_View2 // src: XBOX_RETAIL_PDB 0x82b0fa48 (old: S_e07c50)
 {
     int unk0;
     int unk4;
@@ -363,14 +363,14 @@ struct S_e07c50_Item
     int m_kRayEnd;
 };
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00e09640_class
+struct hkpMoppDefaultAssembler_View6 // src: XBOX_RETAIL_PDB 0x82b12920 (old: FUN_00e09640_class)
 {
     virtual void unknownVirtual();
     unsigned short unk04;
     void __thiscall DestroyAudioBuffer();
-    FUN_00e09640_class* __thiscall FUN_00e09640(int flags);
+    hkpMoppDefaultAssembler_View6* __thiscall ScalarDeletingDestructor(int flags);
 };
-struct FUN_00e06800_cls
+struct hkpMoppCodeGenerator_View4 // src: XBOX_RETAIL_PDB 0x82b0ed38 (old: FUN_00e06800_cls)
 {
     int unk00;
     int unk04;
@@ -381,7 +381,7 @@ struct FUN_00e06800_cls
     void __thiscall Flush();
     void __thiscall hkpMoppCodeGenerator_addCommand16(char code, int param);
 };
-struct FUN_00e06880_cls
+struct hkpMoppCodeGenerator_View5 // src: XBOX_RETAIL_PDB 0x82b0ed38 (old: FUN_00e06880_cls)
 {
     int unk00;
     int unk04;
@@ -392,7 +392,7 @@ struct FUN_00e06880_cls
     void __thiscall Flush();
     void __thiscall hkpMoppCodeGenerator_addCommand24(char code, int param);
 };
-struct FUN_00e069a0_cls
+struct hkpMoppCodeGenerator_View6 // src: XBOX_RETAIL_PDB 0x82b0ed38 (old: FUN_00e069a0_cls)
 {
     int unk00;
     int unk04;
@@ -403,11 +403,11 @@ struct FUN_00e069a0_cls
     void __thiscall Flush();
     void __thiscall hkpMoppCodeGenerator_addCommand32(char code, unsigned int param);
 };
-struct FUN_00e06490_cls
+struct hkpMoppCodeGenerator_View10 // src: XBOX_RETAIL_PDB 0x82b0ed38 (old: FUN_00e06490_cls)
 {
     void __thiscall GrowBuffer();
 };
-struct FUN_00e06a60_cls
+struct hkpMoppCodeGenerator_View13 // src: XBOX_RETAIL_PDB 0x82b0f538 (old: FUN_00e06a60_cls)
 {
     int unk00;
     int unk04;
@@ -488,7 +488,7 @@ struct Stream
 
     void hkpMoppCodeGenerator_addCommand16(int code, int param);
 };
-struct FUN_00e06c40_class
+struct hkpMoppDefaultAssembler_View12 // src: XBOX_RETAIL_PDB 0x82b0f780 (old: FUN_00e06c40_class)
 {
     char pad[0x10];
     Stream* m_stream;
@@ -522,7 +522,7 @@ struct Pkt
     char unk0f;
     char m_b10;
 };
-class FUN_00e06cb0_cls
+class hkpMoppDefaultAssembler_View13 // src: XBOX_RETAIL_PDB 0x82b0f828 (old: FUN_00e06cb0_cls)
 {
   public:
     int unk00;
@@ -538,7 +538,7 @@ struct S_00e06e00_Item
 {
     int unk0;
 };
-struct S_00e06e00_Buf
+struct hkpMoppCodeGenerator_View2 // src: XBOX_RETAIL_PDB 0x82b0f0a8 (old: S_00e06e00_Buf)
 {
     int unk0;
     int unk4;
@@ -605,13 +605,13 @@ struct S_00e06e00_A2
     int unk30;
     unsigned int unk34;
 };
-struct S_00e06e00_Cls
+struct hkpMoppDefaultAssembler_View7 // src: XBOX_RETAIL_PDB 0x82b0f710 (old: S_00e06e00_Cls)
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00e06e00_Buf* unk10;
+    hkpMoppCodeGenerator_View2* unk10;
     int hkpMoppDefaultAssembler_addTerminals(S_00e06e00_A0* thisNode, S_00e06e00_A1* parentInfo, S_00e06e00_A2* currentInfo);
     void WriteOp(int idx, S_00e06e00_Item* item);
 };
@@ -640,7 +640,7 @@ struct S_00e07070_Result
 };
 extern "C" int __stdcall hkpMoppDefaultAssembler_calcRescaleBits(S_00e07070_Object* parentInfo, S_00e07070_Object* currentInfo);
 void __stdcall hkpMoppDefaultAssembler_recalcRescale(S_00e07070_Object* parent, S_00e07070_Object* info, S_00e07070_Result* cmd);
-struct S_00e07680_Writer
+struct hkpMoppCodeGenerator_View7 // src: XBOX_RETAIL_PDB 0x82b0ed38 (old: S_00e07680_Writer)
 {
     int unk0;
     int unk4;
@@ -657,13 +657,13 @@ struct S_00e07680_Writer
             GrowBuffer();
     }
 };
-struct S_00e07680
+struct hkpMoppDefaultAssembler_View8 // src: XBOX_RETAIL_PDB 0x82b0fbb0 (old: S_00e07680)
 {
     int unk0;
     int unk4;
     int unk8;
     int unkc;
-    S_00e07680_Writer* w;
+    hkpMoppCodeGenerator_View7* w;
     void WriteOffsetDelta(int);
     void hkpMoppDefaultAssembler_addSplit(int pright, int pleft, int directionCode, int lpos, int rpos);
 };
@@ -737,7 +737,7 @@ struct S_00e07da0_Bounds
 
     void AlignRanges();
 };
-struct S_00e07da0_Region : S_00e07da0_Bounds
+struct hkpMoppAssemblerNodeInfo_View : S_00e07da0_Bounds // src: XBOX_RETAIL_PDB 0x82b12998 (old: S_00e07da0_Region)
 {
     int lo48[3];
     int hi54[3];
@@ -789,7 +789,7 @@ struct S_00e07da0_Node
     S_00e07da0_Node* child70;
     S_00e07da0_Node* child74;
 };
-struct S_00e07da0_Tree
+struct hkpMoppDefaultAssembler_View // src: XBOX_RETAIL_PDB 0x82b10730 (old: S_00e07da0_Tree)
 {
     int unk0;
     int unk4;
@@ -814,16 +814,16 @@ struct S_00e07da0_Tree
     int unk50;
     float unk54;
 
-    void BuildRegion(S_00e07da0_Node* node, S_00e07da0_Region* parent, S_00e07da0_Region* region);
-    void hkpMoppDefaultAssembler_calcTermCut(S_00e07da0_Node* currentNode, S_00e07da0_Region* currentInfo);
-    void hkpMoppDefaultAssembler_recalcRescale(S_00e07da0_Region* parent, S_00e07da0_Region* info, S_00e07da0_Result* cmd);
+    void BuildRegion(S_00e07da0_Node* node, hkpMoppAssemblerNodeInfo_View* parent, hkpMoppAssemblerNodeInfo_View* region);
+    void hkpMoppDefaultAssembler_calcTermCut(S_00e07da0_Node* currentNode, hkpMoppAssemblerNodeInfo_View* currentInfo);
+    void hkpMoppDefaultAssembler_recalcRescale(hkpMoppAssemblerNodeInfo_View* parent, hkpMoppAssemblerNodeInfo_View* info, S_00e07da0_Result* cmd);
     int ClassifyVec3Region(void* p);
-    void hkpMoppDefaultAssembler_findPlanes(S_00e07da0_Node* node, S_00e07da0_Region* info, int* pleft, int* pright);
+    void hkpMoppDefaultAssembler_findPlanes(S_00e07da0_Node* node, hkpMoppAssemblerNodeInfo_View* info, int* pleft, int* pright);
 };
 struct BSAudio;
-extern int DAT_010ea5dc;
-extern int DAT_0102e388;
-struct FUN_00e09450_cls
+extern int hkpMoppDefaultAssembler_vftable; // src: EXE 0x010ea5dc (old: DAT_010ea5dc)
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+struct hkpMoppDefaultAssembler_View17 // src: XBOX_RETAIL_PDB 0x82b12920 (old: FUN_00e09450_cls)
 {
     int m_vptr00;
     int unk04;
@@ -865,7 +865,7 @@ struct FUN_00e094a0_floatset
     unsigned int unk08;
     FUN_00e094a0_floatpair pairs[3];
 };
-struct FUN_00e094a0_cls
+struct hkpMoppAssemblerNodeInfo_View2 // src: XBOX_RETAIL_PDB 0x82b12998 (old: FUN_00e094a0_cls)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -883,7 +883,7 @@ struct FUN_00e094a0_cls
 // The largest of the three axis extents is taken, the number of bits it
 // needs is counted and the level is derived from that; the result is
 // clamped to 0x18.
-struct FUN_00e09540_Self
+struct hkpMoppAssemblerNodeInfo_View3 // src: XBOX_DEBUG_PDB 0x836e4d68 (old: FUN_00e09540_Self)
 {
     void* unk00;
     int unk04;
@@ -896,7 +896,7 @@ struct FUN_00e09540_Self
     int unk20;  // z max
     void hkpMoppAssemblerNodeInfo_updateExtents();
 };
-class FUN_00e095d0_cls
+class hkpMoppAssemblerNodeInfo // src: XBOX_RETAIL_PDB 0x82b12998 (old: FUN_00e095d0_cls)
 {
   public:
     unsigned int m_00;
@@ -921,37 +921,37 @@ class FUN_00e095d0_cls
     unsigned int unk40;
     unsigned int unk44;
 
-    FUN_00e095d0_cls* __thiscall hkpMoppAssemblerNodeInfo_ctor(FUN_00e095d0_cls* parentInfo, unsigned int node, unsigned int codeInfo);
+    hkpMoppAssemblerNodeInfo* __thiscall hkpMoppAssemblerNodeInfo_ctor(hkpMoppAssemblerNodeInfo* parentInfo, unsigned int node, unsigned int codeInfo);
     void __thiscall CopyOffsets(unsigned int a);
     void __thiscall BuildScaledRanges(unsigned int a, unsigned int b);
     void __thiscall hkpMoppAssemblerNodeInfo_updateExtents();
 };
 // Emit an opcode with an immediate, choosing the byte, short or int form (and its opcode offset) by value range.
-class E6BC0Writer
+class hkpMoppCodeGenerator_View3 // src: XBOX_RETAIL_PDB 0x82b0f0a8 (old: E6BC0Writer)
 {
   public:
     void WriteByteOp(int code, int param);
     void WriteShortOp(int code, int param);
     void WriteIntOp(int code, int param);
 };
-class E6BC0Encoder
+class hkpMoppDefaultAssembler_View11 // src: XBOX_RETAIL_PDB 0x82b0f710 (old: E6BC0Encoder)
 {
   public:
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    E6BC0Writer* m_pkWriter;
+    hkpMoppCodeGenerator_View3* m_pkWriter;
 
     void WriteOp(int iOpcode, int iValue);
 };
-struct FUN_00e06ed0_Class
+struct hkpMoppDefaultAssembler_View14 // src: XBOX_RETAIL_PDB 0x82b0fbb0 (old: FUN_00e06ed0_Class)
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00e06e00_Buf* m_pStreamWriter;
+    hkpMoppCodeGenerator_View2* m_pStreamWriter;
     void WriteOffsetDelta(int iTarget);
 };
 extern int __cdecl hkMath_hkFloatToInt(float f);
@@ -996,7 +996,7 @@ template <class T> inline T Max07400(T a, T b)
 {
     return a > b ? a : b;
 }
-struct Tree07400
+struct hkpMoppDefaultAssembler_View20 // src: XBOX_RETAIL_PDB 0x82b10090 (old: Tree07400)
 {
     int unk00[15];
     float m_fScale;
@@ -1040,7 +1040,7 @@ inline void EmitByte(BufWriter* w, unsigned char v)
         w->Flush();
     }
 }
-struct FUN_00e07550_cls
+struct hkpMoppDefaultAssembler_View15 // src: XBOX_RETAIL_PDB 0x82b101b8 (old: FUN_00e07550_cls)
 {
     int unk00;
     int unk04;
@@ -1166,7 +1166,7 @@ struct S_00e07d60_Info
     int i;
     char b;
 };
-struct S_00e07d60
+struct hkpMoppDefaultAssembler_View19 // src: XBOX_RETAIL_PDB 0x82b10dd0 (old: S_00e07d60)
 {
     int unk00;
     int unk04;
@@ -1194,7 +1194,7 @@ struct S_00e07d60
     __m128 v;
     int i;
     char b;
-    void UpdateFields_00e07d60(const S_00e07d60_Info& info);
+    void updateParams(const S_00e07d60_Info& info);
 };
 namespace e083 {
 struct PairArray
@@ -1253,7 +1253,7 @@ struct BvFixup
     int offset;
     int value;
 };
-struct FUN_00e065f0
+struct hkpMoppCodeGenerator_View // src: EXE 0x010ea5b4 (old: FUN_00e065f0)
 {
     void* m_ppVirtualMethodTable;
     unsigned short m_usMemSizeAndFlags;
@@ -1265,18 +1265,18 @@ struct FUN_00e065f0
 
     void hkpMoppCodeGenerator_pad(int);
     void nullsub_26();
-    FUN_00e065f0(unsigned int size) throw();
+    hkpMoppCodeGenerator_View(unsigned int size) throw();
     void hkpMoppCodeGenerator_dtor();
     void* operator new(unsigned int n)
     {
-        FUN_00e065f0* p = static_cast<FUN_00e065f0*>(reinterpret_cast<hkMemoryAllocator*>(GetBvRouter()->m_heap)->blockAlloc(n));
+        hkpMoppCodeGenerator_View* p = static_cast<hkpMoppCodeGenerator_View*>(reinterpret_cast<hkMemoryAllocator*>(GetBvRouter()->m_heap)->blockAlloc(n));
         p->m_usMemSizeAndFlags = (unsigned short)n;
         return p;
     }
 };
 struct WriterEntry
 {
-    FUN_00e065f0* m_pStreamWriter;
+    hkpMoppCodeGenerator_View* m_pStreamWriter;
     unsigned int m_iOwnerObjectOffset;
 };
 struct BvReferenceConverter
@@ -1346,7 +1346,7 @@ struct BvRange
     int unk0c;
     int unk10;
 };
-void __stdcall hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(struct BvNode* currentNode, FUN_00e095d0_cls* parentInfo, FUN_00e095d0_cls* currentInfo);
+void __stdcall hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(struct BvNode* currentNode, hkpMoppAssemblerNodeInfo* parentInfo, hkpMoppAssemblerNodeInfo* currentInfo);
 void* __cdecl hkString_memCpy(void*, const void*, int);
 // src: HAVOK_LIB 0x00e08320
 static void copyJumpCommandInfo(hkArrayBase<BvFixup>* newCommands, hkArrayBase<BvFixup>* originalCommands, int offset)
@@ -1362,14 +1362,14 @@ static void copyJumpCommandInfo(hkArrayBase<BvFixup>* newCommands, hkArrayBase<B
         out->offset = originalCommands->m_data[i].offset + offset;
     }
 }
-static int copyCodeAndEmbedTerminals(BvTree* chunkInfo, FUN_00e065f0* codeWithTerminals, hkArrayBase<int>* codeWithoutTerminals, FUN_00e065f0* terminals);
+static int copyCodeAndEmbedTerminals(BvTree* chunkInfo, hkpMoppCodeGenerator_View* codeWithTerminals, hkArrayBase<int>* codeWithoutTerminals, hkpMoppCodeGenerator_View* terminals);
 struct BvBuilder
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00e065f0* m_pStreamWriter;
+    hkpMoppCodeGenerator_View* m_pStreamWriter;
     BvTree* m_iValueAt40;
     int unk18;
     int unk1c;
@@ -1381,9 +1381,9 @@ struct BvBuilder
 
     void hkpMoppDefaultAssembler_addDataOffset(int offset, int numTerminals);
     void hkpMoppDefaultAssembler_assembleJumpChunkCommand(BvNode* currentNode);
-    void hkpMoppDefaultAssembler_initTopDown(BvNode* currentNode, FUN_00e095d0_cls* parentInfo, FUN_00e095d0_cls* currentInfo, BvRange* rescaleCommandInfo);
-    void hkpMoppDefaultAssembler_assembleNonTerminalCommand(BvNode* currentNode, FUN_00e095d0_cls* parentInfo, FUN_00e095d0_cls* currentInfo, BvRange* rescaleCommandInfo);
-    void hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(BvNode* currentNode, FUN_00e095d0_cls* parentInfo, FUN_00e095d0_cls* currentInfo, int chunkId, hkArrayBase<int>* terminalsOut);
+    void hkpMoppDefaultAssembler_initTopDown(BvNode* currentNode, hkpMoppAssemblerNodeInfo* parentInfo, hkpMoppAssemblerNodeInfo* currentInfo, BvRange* rescaleCommandInfo);
+    void hkpMoppDefaultAssembler_assembleNonTerminalCommand(BvNode* currentNode, hkpMoppAssemblerNodeInfo* parentInfo, hkpMoppAssemblerNodeInfo* currentInfo, BvRange* rescaleCommandInfo);
+    void hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(BvNode* currentNode, hkpMoppAssemblerNodeInfo* parentInfo, hkpMoppAssemblerNodeInfo* currentInfo, int chunkId, hkArrayBase<int>* terminalsOut);
 };
 inline void* operator new(unsigned int, void* p)
 {
@@ -1673,11 +1673,11 @@ class hkpMoppAssembler : public hkReferencedObject
         hkBool m_bOptionEnabled;
     };
 };
-class FUN_00e090c0 : public hkpMoppAssembler
+class hkpMoppDefaultAssembler_View5 : public hkpMoppAssembler // src: EXE 0x010ea5dc (old: FUN_00e090c0)
 {
   public:
-    FUN_00e090c0(const MoppAssemblerSettings& ap, hkpMoppCodeGenerator* code, hkpMoppMediator* mediator);
-    ~FUN_00e090c0();
+    hkpMoppDefaultAssembler_View5(const MoppAssemblerSettings& ap, hkpMoppCodeGenerator* code, hkpMoppMediator* mediator);
+    ~hkpMoppDefaultAssembler_View5();
     void updateParams(const MoppAssemblerSettings& ap);
     hkpMoppMediator* m_pMoppMediator;
     hkpMoppNodeMgr* m_pNodeManager;
@@ -1691,9 +1691,10 @@ class FUN_00e090c0 : public hkpMoppAssembler
     MoppAssemblerSettings m_params;
 };
 // @fnv 0x00e090c0
+// src: XBOX_RETAIL_PDB 0x82b125c0
 // pdb: hkpMoppDefaultAssembler::hkpMoppDefaultAssembler | hkpMoppDefaultAssembler.obj | retail, object-file run extension, low
 // pdb params: ap, code, mediator
-FUN_00e090c0::FUN_00e090c0(const MoppAssemblerSettings& ap, hkpMoppCodeGenerator* code, hkpMoppMediator* mediator)
+hkpMoppDefaultAssembler_View5::hkpMoppDefaultAssembler_View5(const MoppAssemblerSettings& ap, hkpMoppCodeGenerator* code, hkpMoppMediator* mediator)
     : kMoppArray(13)
 {
     kMoppArray[0].m_direction.set(1.0f, 0.0f, 0.0f, 0.0f);

@@ -227,7 +227,7 @@ void ScriptEffect::LoadGame(Actor* apActor)
         }
         else
         {
-            g_TESSaveLoadGame->FUN_00857bd0(flag);
+            g_TESSaveLoadGame->TESSaveLoadGame_AdvanceBuffer(flag);
         }
     }
 }
@@ -242,7 +242,7 @@ void ScriptEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     ActiveEffect::SaveGame(apSaveGameBuffer);
 
     bool bValue = pEffectLocals;
-    apSaveGameBuffer->FUN_00865e50(&bValue, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bValue, 1, 0);
 
     if (bValue)
         pEffectLocals->SaveGame(apSaveGameBuffer);
@@ -253,7 +253,7 @@ struct Cell827b
     virtual void v00();
     virtual void* v01(ScriptLocals* apLocals);
 };
-struct FUN_005ac380_t
+struct Script_View6 // src: XBOX_RETAIL_PDB 0x823c1a00 (old: FUN_005ac380_t)
 {
     void Script_RunScriptEffectFinish(void*);
 };
@@ -261,10 +261,10 @@ struct FUN_005ac380_t
 // pdb: ScriptEffect::Finish | ScriptEffect.obj | retail, upstream name already matches, high
 void ScriptEffect::Finish()
 {
-    if (pScript && (!g_TESSaveLoadGame->FUN_0047c850() ||
-                    g_TESSaveLoadGame->FUN_0047c850()))
+    if (pScript && (!g_TESSaveLoadGame->TESActorBaseData_GetCanBeAllRaces() ||
+                    g_TESSaveLoadGame->TESActorBaseData_GetCanBeAllRaces()))
     {
-        ((FUN_005ac380_t*)pScript)->Script_RunScriptEffectFinish(((Cell827b*)FUN_0059bb30())->v01(pEffectLocals));
+        ((Script_View6*)pScript)->Script_RunScriptEffectFinish(((Cell827b*)FUN_0059bb30())->v01(pEffectLocals));
     }
     if (pEffectLocals)
     {

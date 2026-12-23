@@ -79,20 +79,20 @@ ActiveEffect* SunDamageEffect::Copy()
     return pkClone;
 }
 
-struct S_00829bb0_Cell
+struct TESObjectCELL_View125 // src: XBOX_DEBUG_PDB 0x8252ef40 (confidence: medium) (old: S_00829bb0_Cell)
 {
-    bool FUN_00454b10();
+    bool TESObjectCELL_GetFakeExterior();
 };
 
-struct S_00829bb0_Val
+struct TESWeather_View4 // src: XBOX_DEBUG_PDB 0x8262f1f8 (old: S_00829bb0_Val)
 {
     float TESWeather_GetWeatherData(int a, float b, float c);
 };
 
 struct S_00829bb0_Proc
 {
-    S_00829bb0_Val* TESMain_GetThread();
-    S_00829bb0_Val* FUN_00825c00();
+    TESWeather_View4* TESMain_GetThread();
+    TESWeather_View4* FUN_00825c00();
     float Sky_GetCurrentWeatherPct();
 };
 
@@ -305,9 +305,9 @@ struct S_00829bb0_Actor
     virtual void v330();
     virtual void v334();
     virtual void v338(float a, float b, int c);
-    S_00829bb0_Cell* FUN_008d6f30();
+    TESObjectCELL_View125* FUN_008d6f30();
     bool TESObjectREFR_GetInterior();
-    S_00829bb0_Proc* FUN_008d8520();
+    S_00829bb0_Proc* BSShaderNoLightingProperty_GetBaseTexture();
     void Actor_TriggerPain(int abVoice, int abBlur);
 };
 
@@ -317,18 +317,18 @@ struct S_00829bb0_Caster
     virtual S_00829bb0_Actor* GetActor();
 };
 
-struct S_00829bb0_Setting
+struct Setting_View53 // src: XBOX_DEBUG_PDB 0x824a60f0 (old: S_00829bb0_Setting)
 {
-    float* Setting_Float_00403e20();
+    float* Setting_Float_2();
 };
 
-extern S_00829bb0_Actor* DAT_011dea3c;
-extern S_00829bb0_Actor* DAT_011dea10;
-extern S_00829bb0_Setting DAT_011d1944;
-extern S_00829bb0_Setting DAT_011d18d8;
-extern float DAT_011a14f8;
+extern S_00829bb0_Actor* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern S_00829bb0_Actor* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
+extern Setting_View53 DAT_011d1944;
+extern Setting_View53 fMagicSunDamagePainTimer; // src: XBOX_RETAIL_PDB 0x83019a44 (old: DAT_011d18d8)
+extern float SunDamageEffect_fPlayerPainCountdown; // src: XBOX_RETAIL_PDB 0x83027830 (confidence: medium) (old: DAT_011a14f8)
 
-// Toggles the effect based on the caster's actor and cell, and when the actor is DAT_011dea3c updates DAT_011a14f8 and blends proc values.
+// Toggles the effect based on the caster's actor and cell, and when the actor is crt_pPlayer updates SunDamageEffect_fPlayerPainCountdown and blends proc values.
 // @fnv 0x00829bb0
 // pdb: SunDamageEffect::Update | SunDamageEffect.obj | retail, vtable slot, high
 // pdb params: afSecondsElapsed
@@ -342,35 +342,35 @@ void SunDamageEffect::UpdateEffect(float afSecondsElapsed)
     else if (FUN_0059bb30() && reinterpret_cast<S_00829bb0_Caster*>(FUN_0059bb30())->GetActor())
     {
         S_00829bb0_Actor* actor = reinterpret_cast<S_00829bb0_Caster*>(FUN_0059bb30())->GetActor();
-        S_00829bb0_Cell* cell = actor->FUN_008d6f30();
-        if (actor->TESObjectREFR_GetInterior() && (!cell || !cell->FUN_00454b10()))
+        TESObjectCELL_View125* cell = actor->FUN_008d6f30();
+        if (actor->TESObjectREFR_GetInterior() && (!cell || !cell->TESObjectCELL_GetFakeExterior()))
         {
             UpdateHitEffect(false);
-            if (actor == DAT_011dea3c)
-                DAT_011a14f8 = *DAT_011d1944.Setting_Float_00403e20();
+            if (actor == crt_pPlayer)
+                SunDamageEffect_fPlayerPainCountdown = *DAT_011d1944.Setting_Float_2();
         }
         else
         {
             S_00829bb0_Proc* proc;
             float f = GetDamageAmount();
             UpdateHitEffect(f > 0.01f);
-            if (actor == DAT_011dea3c)
+            if (actor == crt_pPlayer)
             {
                 if (f > 0.01f)
                 {
-                    DAT_011dea3c->v338(f * afSecondsElapsed, 0.0f, 0);
-                    if (DAT_011a14f8 < 0.0)
+                    crt_pPlayer->v338(f * afSecondsElapsed, 0.0f, 0);
+                    if (SunDamageEffect_fPlayerPainCountdown < 0.0)
                     {
-                        DAT_011dea3c->Actor_TriggerPain(1, 1);
-                        DAT_011a14f8 = *DAT_011d18d8.Setting_Float_00403e20();
+                        crt_pPlayer->Actor_TriggerPain(1, 1);
+                        SunDamageEffect_fPlayerPainCountdown = *fMagicSunDamagePainTimer.Setting_Float_2();
                     }
-                    else if (DAT_011a14f8 == 3.4028234663852886e+38)
+                    else if (SunDamageEffect_fPlayerPainCountdown == 3.4028234663852886e+38)
                     {
-                        DAT_011a14f8 = *DAT_011d1944.Setting_Float_00403e20();
+                        SunDamageEffect_fPlayerPainCountdown = *DAT_011d1944.Setting_Float_2();
                     }
-                    DAT_011a14f8 = DAT_011a14f8 - afSecondsElapsed;
+                    SunDamageEffect_fPlayerPainCountdown = SunDamageEffect_fPlayerPainCountdown - afSecondsElapsed;
                 }
-                proc = DAT_011dea10->FUN_008d8520();
+                proc = g_tes->BSShaderNoLightingProperty_GetBaseTexture();
                 float fValue = proc->TESMain_GetThread() ? proc->TESMain_GetThread()->TESWeather_GetWeatherData(5, 1.0f, 0.0f) : 0.0f;
                 if (proc->FUN_00825c00())
                 {
@@ -479,30 +479,30 @@ struct S_00829e00_HitEffect
     void FUN_00984f60(void* owner);
 };
 
-struct S_00829e00_Effect : S_00829e00_HitEffect
+struct MagicShaderHitEffect_View8 : S_00829e00_HitEffect // src: XBOX_RETAIL_PDB 0x825d5fd0 (old: S_00829e00_Effect)
 {
     static void* operator new(unsigned int size);
-    S_00829e00_Effect(S_00829e00_Target* target, void* apEffectData, float afTime);
+    MagicShaderHitEffect_View8(S_00829e00_Target* target, void* apEffectData, float afTime);
 };
 
-struct S_00829e00_List
+struct NiPoint3_View2 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: S_00829e00_List)
 {
     S_00829e00_HitEffect* m_item;
-    S_00829e00_List* m_next;
-    S_00829e00_List(S_00829e00_HitEffect* const& item);
-    ~S_00829e00_List();
+    NiPoint3_View2* m_next;
+    NiPoint3_View2(S_00829e00_HitEffect* const& item);
+    ~NiPoint3_View2();
     bool FUN_008256d0();
     void FUN_00470470();
     S_00829e00_HitEffect** FUN_006815c0();
-    S_00829e00_List* FUN_00726070();
+    NiPoint3_View2* FUN_00726070();
 };
 
-struct S_00829e00_Manager
+struct ProcessLists_View6 // src: XBOX_RETAIL_PDB 0x826f3fb0 (old: S_00829e00_Manager)
 {
     void ProcessLists_AddTempEffect(S_00829e00_HitEffect* apTempEffect);
     void ProcessLists_FinishMagicShaderHitEffect(S_00829e00_Target* target, void* form);
 };
-extern S_00829e00_Manager DAT_011e0e80;
+extern ProcessLists_View6 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 
 // @fnv 0x00829e00
 // src: XBOX_PDB 0x00829e00
@@ -511,24 +511,24 @@ extern S_00829e00_Manager DAT_011e0e80;
 // pdb locals: pEffectData, peffect, plist
 void SunDamageEffect::UpdateHitEffect(bool abDamaging)
 {
-    void* form = reinterpret_cast<S_00829e00_Setting*>(FUN_007df1d0())->GetEffectShader_00407820();
+    void* form = reinterpret_cast<S_00829e00_Setting*>(ActiveEffect_GetEffectSetting())->GetEffectShader_00407820();
     if (!form || !FUN_0059bb30() || FUN_0055b980() != 4)
         return;
     if (abDamaging)
     {
-        if (!reinterpret_cast<S_00829e00_List*&>(pHitEffectList) || reinterpret_cast<S_00829e00_List*&>(pHitEffectList)->FUN_008256d0())
+        if (!reinterpret_cast<NiPoint3_View2*&>(pHitEffectList) || reinterpret_cast<NiPoint3_View2*&>(pHitEffectList)->FUN_008256d0())
         {
-            if (reinterpret_cast<S_00829e00_List*&>(pHitEffectList))
+            if (reinterpret_cast<NiPoint3_View2*&>(pHitEffectList))
             {
-                reinterpret_cast<S_00829e00_List*&>(pHitEffectList)->FUN_00470470();
-                delete reinterpret_cast<S_00829e00_List*&>(pHitEffectList);
-                reinterpret_cast<S_00829e00_List*&>(pHitEffectList) = 0;
+                reinterpret_cast<NiPoint3_View2*&>(pHitEffectList)->FUN_00470470();
+                delete reinterpret_cast<NiPoint3_View2*&>(pHitEffectList);
+                reinterpret_cast<NiPoint3_View2*&>(pHitEffectList) = 0;
             }
-            S_00829e00_Effect* effect = new S_00829e00_Effect(reinterpret_cast<S_00829e00_Caster*>(FUN_0059bb30())->GetTarget(), form, -1.0f);
+            MagicShaderHitEffect_View8* effect = new MagicShaderHitEffect_View8(reinterpret_cast<S_00829e00_Caster*>(FUN_0059bb30())->GetTarget(), form, -1.0f);
             if (effect->vC4())
             {
-                DAT_011e0e80.ProcessLists_AddTempEffect(effect);
-                reinterpret_cast<S_00829e00_List*&>(pHitEffectList) = new S_00829e00_List(effect);
+                ReferenceProcessLists.ProcessLists_AddTempEffect(effect);
+                reinterpret_cast<NiPoint3_View2*&>(pHitEffectList) = new NiPoint3_View2(effect);
                 effect->FUN_00984f60(this);
             }
             else
@@ -538,9 +538,9 @@ void SunDamageEffect::UpdateHitEffect(bool abDamaging)
             }
         }
     }
-    else if (reinterpret_cast<S_00829e00_List*&>(pHitEffectList))
+    else if (reinterpret_cast<NiPoint3_View2*&>(pHitEffectList))
     {
-        S_00829e00_List* node = reinterpret_cast<S_00829e00_List*&>(pHitEffectList);
+        NiPoint3_View2* node = reinterpret_cast<NiPoint3_View2*&>(pHitEffectList);
         while (node && !node->FUN_008256d0())
         {
             S_00829e00_HitEffect* item = *node->FUN_006815c0();
@@ -548,10 +548,10 @@ void SunDamageEffect::UpdateHitEffect(bool abDamaging)
             item->FUN_00984f60(0);
             node = node->FUN_00726070();
         }
-        reinterpret_cast<S_00829e00_List*&>(pHitEffectList)->FUN_00470470();
-        delete reinterpret_cast<S_00829e00_List*&>(pHitEffectList);
-        reinterpret_cast<S_00829e00_List*&>(pHitEffectList) = 0;
-        DAT_011e0e80.ProcessLists_FinishMagicShaderHitEffect(reinterpret_cast<S_00829e00_Caster*>(FUN_0059bb30())->GetTarget(), form);
+        reinterpret_cast<NiPoint3_View2*&>(pHitEffectList)->FUN_00470470();
+        delete reinterpret_cast<NiPoint3_View2*&>(pHitEffectList);
+        reinterpret_cast<NiPoint3_View2*&>(pHitEffectList) = 0;
+        ReferenceProcessLists.ProcessLists_FinishMagicShaderHitEffect(reinterpret_cast<S_00829e00_Caster*>(FUN_0059bb30())->GetTarget(), form);
     }
 }
 
@@ -702,8 +702,8 @@ struct H_Calls
     H_Calls* FUN_0059bb30();
     H_Calls* FUN_008d6f30();
     bool TESObjectREFR_GetInterior();
-    bool FUN_00454b10();
-    H_Calls* FUN_008d8520();
+    bool TESObjectCELL_GetFakeExterior();
+    H_Calls* BSShaderNoLightingProperty_GetBaseTexture();
     float GetFieldEC();
     float Sky_GetSunriseBegin();
     float Sky_GetSunsetEnd();
@@ -711,13 +711,13 @@ struct H_Calls
     float TESWeather_GetWeatherData(int, float, float);
     H_Calls* FUN_00825c00();
     float Sky_GetCurrentWeatherPct();
-    bool FUN_004518e0();
+    bool TESObjectCELL_HasWater();
     double TESObjectREFR_GetRelevantWaterHeight();
     float GetFloatAtOffset1C();
 };
 float MagicFormulas_CalcSunDamage(float, float, float, float, bool, float, bool);
 
-// Calls FUN_00649390 with values read from this, DAT_011dea10, and p; returns 0.0 when the guard fails.
+// Calls FUN_00649390 with values read from this, g_tes, and p; returns 0.0 when the guard fails.
 // @fnv 0x0082a1b0
 // src: XBOX_PDB 0x0082a1b0
 // pdb: SunDamageEffect::GetDamageAmount | SunDamageEffect.obj | retail, upstream name already matches, high
@@ -728,7 +728,7 @@ double SunDamageEffect::GetDamageAmount()
     H_Calls* aQ;
     p = ((H_Calls*)FUN_0059bb30()) ? ((H_Calls*)FUN_0059bb30())->v1() : 0;
     aQ = p ? p->FUN_008d6f30() : 0;
-    if (p && (!p->TESObjectREFR_GetInterior() || (aQ && aQ->FUN_00454b10())))
+    if (p && (!p->TESObjectREFR_GetInterior() || (aQ && aQ->TESObjectCELL_GetFakeExterior())))
     {
         bool b9;
         float f4;
@@ -738,7 +738,7 @@ double SunDamageEffect::GetDamageAmount()
         H_Calls* obj;
         float vTmp;
         float v_;
-        obj = ((H_Calls*)DAT_011dea10)->FUN_008d8520();
+        obj = ((H_Calls*)g_tes)->BSShaderNoLightingProperty_GetBaseTexture();
         aF1c = obj->GetFieldEC();
         f4 = obj->Sky_GetSunriseBegin();
         f18 = obj->Sky_GetSunsetEnd();
@@ -751,7 +751,7 @@ double SunDamageEffect::GetDamageAmount()
             vTmp = (1.0 - v_) * obj->FUN_00825c00()->TESWeather_GetWeatherData(5, 1.0f, 0.0f) + vTmp;
         }
         b11 = false;
-        if (p->FUN_008d6f30()->FUN_004518e0())
+        if (p->FUN_008d6f30()->TESObjectCELL_HasWater())
         {
             if (p->TESObjectREFR_GetRelevantWaterHeight() >= p->v125()->f8)
                 b11 = true;

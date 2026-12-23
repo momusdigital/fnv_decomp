@@ -4,7 +4,7 @@ extern NiFixedString EmptyFS;
 extern void* kVtbl_NiExtraData[];
 void* _NiMalloc(unsigned int);
 template <class T> void ReadBinaryValue(NiStream&, T*, unsigned int);
-extern const char g_011c7820_arg1[];
+extern const char BSCustomSplatterExtraData_ms_RTTI_arg1[];
 
 inline bool IsExactKindOf(const void* type, NiObject* object)
 {

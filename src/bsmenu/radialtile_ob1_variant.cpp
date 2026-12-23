@@ -69,10 +69,10 @@ inline bool BSString::Set(const char* apString, unsigned int aiMaxLen)
     return length != 0;
 }
 
-extern float FUN_00706e40();
-extern Tile* FUN_00706cd0();
+extern float Interface_GetRealScreenWidth();
+extern Tile* Interface_GetMenusRoot();
 extern int BSStringT_char_SPrintF(BSString*, const char*, ...);
-extern void Warning_005b5e40(const char*);
+extern void crt_Warning(const char*);
 
 // @fnv 0x00a216b0
 // src: XBOX_PDB 0x00a216b0
@@ -88,13 +88,13 @@ bool Tile::RadialTile_SpecialBoundsCheck(float fx, float fy)
     float f = this->FUN_00a011b0(0x1008);
     float p = this->FUN_00a011b0(0x1009);
 
-    float scale = FUN_00706e40();
+    float scale = Interface_GetRealScreenWidth();
     if (scale == 0.0f)
     {
         scale = 1.0f;
     }
 
-    Tile* s = FUN_00706cd0();
+    Tile* s = Interface_GetMenusRoot();
     if (s)
     {
         Tile::Value* t34 = (Tile::Value*)s->Tile_GetValue(0xfb1);
@@ -151,7 +151,7 @@ bool Tile::RadialTile_SpecialBoundsCheck(float fx, float fy)
 
         BSString b(0);
         BSStringT_char_SPrintF(&b, "--- fx %f fy %f  --- Magnitude: %f ", fx, fy, mag5);
-        Warning_005b5e40(b.m_data);
+        crt_Warning(b.m_data);
 
         if (f <= mag5 && mag5 <= p)
         {

@@ -11,14 +11,14 @@
 
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/bookmenu.cpp
-extern unsigned int DAT_01070ecc;
+extern unsigned int BookMenu_vftable; // src: EXE 0x01070ecc (old: DAT_01070ecc)
 struct FUN_0073acb0 : Menu
 {
     void* m_pHighlightedTile;
     void* m_pObject;
     FUN_0073acb0();
 };
-struct FUN_0073af60_shell
+struct BookMenu_View2 // src: XBOX_DEBUG_PDB 0x829fdcc8 (confidence: medium) (old: FUN_0073af60_shell)
 {
     int m_0x00;
     int m_0x04;
@@ -37,7 +37,7 @@ struct FUN_0073af60_shell
 void __cdecl _Deallocate(void*);
 struct FUN_0073ad00_shell
 {
-    void __thiscall SetVtableAndProcessState_0073ad30();
+    void __thiscall BookMenu_Destructor();
     void* __thiscall FUN_0073ad00(unsigned int);
 };
 struct BSCullingProcess;
@@ -67,12 +67,12 @@ struct blob12
 };
 
 // Exe 0x00709fd0 allocates the full 0x580-byte shared InterfaceManager.
-struct FUN_0073b020_shell : public InterfaceManager
+struct InterfaceManager_View53 : public InterfaceManager // src: XBOX_RETAIL_PDB 0x825113f0 (old: FUN_0073b020_shell)
 {
     int InterfaceManager_GetCursorY();
 };
 float __cdecl InterfaceManager_GetScreenHeight();
-struct FUN_0073b460_shell
+struct TESObjectBOOK_View3 // src: XBOX_DEBUG_PDB 0x829fe398 (confidence: medium) (old: FUN_0073b460_shell)
 {
     bool __thiscall TESObjectBOOK_GetCantTake();
 };
@@ -95,15 +95,15 @@ struct Holder73b430
     Inner73b430 inner;
     void __thiscall CallInnerFoo();
 };
-extern unsigned int DAT_01077abc;
-struct FUN_007e7a80 : Menu
+extern unsigned int TraitSelectMenu_vftable; // src: EXE 0x01077abc (old: DAT_01077abc)
+struct TraitSelectMenu_View : Menu // src: EXE 0x01077abc (old: FUN_007e7a80)
 {
     char _pad[0x50];
     int m_78;
     int m_7c;
-    FUN_007e7a80();
+    TraitSelectMenu_View();
 };
-FUN_0073b020_shell* __cdecl _FUN_004b7210();
+InterfaceManager_View53* __cdecl InterfaceManager_Instance();
 int __cdecl __ftol2_sse(double);
 struct FUN_0073b050_shell : Menu
 {
@@ -119,13 +119,13 @@ struct FUN_00a1c520_shell
 {
     void __thiscall FUN_00a1c520();
 };
-struct Res_0073b0f0
+struct ExtraDataList_View405 // src: XBOX_RETAIL_PDB 0x82270888 (old: Res_0073b0f0)
 {
     short ExtraDataList_GetCount();
 };
-struct Obj30_0073b0f0
+struct BSFile_View17 // src: XBOX_DEBUG_PDB 0x83005080 (old: Obj30_0073b0f0)
 {
-    Res_0073b0f0* BSFile_GetDevice(int);
+    ExtraDataList_View405* BSFile_GetDevice(int);
 };
 struct VT_0073b0f0
 {
@@ -373,13 +373,13 @@ struct VT_0073b0f0
     virtual void v241();
     virtual void v242();
     virtual void v243();
-    virtual void vSlot(Obj30_0073b0f0*, int);
+    virtual void vSlot(BSFile_View17*, int);
 };
-extern VT_0073b0f0* DAT_011dea3c;
-struct FUN_0073b0f0_cls
+extern VT_0073b0f0* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+struct BookMenu_View // src: XBOX_RETAIL_PDB 0x82511968 (old: FUN_0073b0f0_cls)
 {
     char _pad[0x30];
-    Obj30_0073b0f0* m_0x30;
+    BSFile_View17* m_0x30;
     void __thiscall Close();
     void __thiscall HandleMessage(int, int);
 };
@@ -500,7 +500,7 @@ Tile* __cdecl BookMenu_Create(TESObjectBOOK* apBook, TESObjectREFR* apRef)
     {
         ((MenuH*)pmenu)->SetTileMenu(dynamic_cast<TileMenu*>((Tile*)ptile), false);
         BookMenu* g_pHudMainMenuInstance = dynamic_cast<BookMenu*>(pmenu);
-        if (!((FUN_0073af60_shell*)g_pHudMainMenuInstance)->IsWellFormedMenu())
+        if (!((BookMenu_View2*)g_pHudMainMenuInstance)->IsWellFormedMenu())
         {
             FNV_Warning("MENUS: Book Menu Creation Failed... Are your menu and art resources up to date?");
             return 0;

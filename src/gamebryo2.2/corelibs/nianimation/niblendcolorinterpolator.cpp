@@ -4,7 +4,7 @@
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/NiBlendColorInterpolator.h"
 
-struct FUN_00a37ec0_tgt
+struct NiBlendInterpolator_View10 // src: XBOX_RETAIL_PDB 0x82b9c268 (old: FUN_00a37ec0_tgt)
 {
     void NiBlendInterpolator_SaveBinary(NiStream& kStream);
 };
@@ -13,7 +13,7 @@ struct FUN_00a37ec0_tgt
 // src: XBOX_PDB 0x00a56040
 void NiBlendColorInterpolator::SaveBinary_00a56040(NiStream& kStream)
 {
-    ((FUN_00a37ec0_tgt*)this)->NiBlendInterpolator_SaveBinary(kStream);
+    ((NiBlendInterpolator_View10*)this)->NiBlendInterpolator_SaveBinary(kStream);
     m_kColorValue.SaveBinary(kStream);
 }
 
@@ -27,11 +27,11 @@ void* __cdecl NiBlendColorInterpolator_GetRTTI()
 }
 
 void __fastcall NiBlendInterpolator_NiBlendInterpolator(void*);
-extern NiColorA const DAT_011a9430;
+extern NiColorA const NiInterpolator_INVALID_COLORA; // src: XBOX_RETAIL_PDB 0x830439d8 (old: DAT_011a9430)
 extern int DAT_011a9434;
 extern int DAT_011a9438;
 extern int DAT_011a943c;
-extern int DAT_0109a58c;
+extern int NiBlendColorInterpolator_vftable; // src: EXE 0x0109a58c (old: DAT_0109a58c)
 
 // @fnv 0x00a55ff0
 NiBlendColorInterpolator* __cdecl CreateBlendColorInterpolator()
@@ -40,8 +40,8 @@ NiBlendColorInterpolator* __cdecl CreateBlendColorInterpolator()
     if (pInterpolator)
     {
         NiBlendInterpolator_NiBlendInterpolator(pInterpolator);
-        *(int*)pInterpolator = (int)&DAT_0109a58c;
-        *(int*)((char*)pInterpolator + 0x30) = *(int*)&DAT_011a9430;
+        *(int*)pInterpolator = (int)&NiBlendColorInterpolator_vftable;
+        *(int*)((char*)pInterpolator + 0x30) = *(int*)&NiInterpolator_INVALID_COLORA;
         *(int*)((char*)pInterpolator + 0x34) = DAT_011a9434;
         *(int*)((char*)pInterpolator + 0x38) = DAT_011a9438;
         *(int*)((char*)pInterpolator + 0x3c) = DAT_011a943c;
@@ -54,12 +54,12 @@ NiBlendColorInterpolator* __cdecl CreateBlendColorInterpolator()
     return pInterpolator;
 }
 
-// Constructs the object: installs the vtable, copies four ints from DAT_011a9430 into offset 0x30, and clears the flag at the end.
+// Constructs the object: installs the vtable, copies four ints from NiInterpolator_INVALID_COLORA into offset 0x30, and clears the flag at the end.
 // @fnv 0x00a55f80
 // pdb: NiBlendColorInterpolator::NiBlendColorInterpolator | NiBlendColorInterpolator.obj | retail, call graph, high
 // pdb params: bManagerControlled, fWeightThreshold, ucArraySize
 NiBlendColorInterpolator::NiBlendColorInterpolator(bool bManagerControlled, float fWeightThreshold, unsigned char ucArraySize)
-    : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize), m_kColorValue(DAT_011a9430)
+    : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize), m_kColorValue(NiInterpolator_INVALID_COLORA)
 {
     m_bValidValue = 0;
 }
@@ -81,7 +81,7 @@ void NiBlendColorInterpolator::LoadBinary_00a56460(NiStream& kStream)
 {
     NiBlendInterpolator::LoadBinary(kStream);
     m_kColorValue.LoadBinary(kStream);
-    if (m_kColorValue != DAT_011a9430)
+    if (m_kColorValue != NiInterpolator_INVALID_COLORA)
         m_bValidValue = true;
 }
 
@@ -103,17 +103,17 @@ struct CloneOwner
 {
     void NiBlendInterpolator_CopyMembers(void*, void*);
 };
-// Allocates a NiBlendColorInterpolator, initialises it from DAT_011a9430, copies color fields from this, and returns the clone.
+// Allocates a NiBlendColorInterpolator, initialises it from NiInterpolator_INVALID_COLORA, copies color fields from this, and returns the clone.
 // @fnv 0x00a56090
-// src: XBOX_PDB 0x00a56090
-void* NiBlendColorInterpolator::CreateClone_00a56090(CloningProcess& kCloning)
+// src: XBOX_RETAIL_PDB 0x82bc1f38 (was XBOX_PDB)
+void* NiBlendColorInterpolator::NiBlendColorInterpolator_CreateClone(CloningProcess& kCloning)
 {
     NiBlendColorInterpolator* pkObject = (NiBlendColorInterpolator*)BSFadeNode::operator new(0x44);
     if (pkObject)
     {
         NiBlendInterpolator_NiBlendInterpolator(pkObject);
-        *(void**)pkObject = &DAT_0109a58c;
-        *(int*)((char*)pkObject + 0x30) = *(int*)&DAT_011a9430;
+        *(void**)pkObject = &NiBlendColorInterpolator_vftable;
+        *(int*)((char*)pkObject + 0x30) = *(int*)&NiInterpolator_INVALID_COLORA;
         *(int*)((char*)pkObject + 0x34) = DAT_011a9434;
         *(int*)((char*)pkObject + 0x38) = DAT_011a9438;
         *(int*)((char*)pkObject + 0x3c) = DAT_011a943c;
@@ -172,7 +172,7 @@ bool NiBlendColorInterpolator::GetColorAtTime(float fTime, NiObjectNET* pkTarget
         *kOut = m_kColorValue;
         return true;
     }
-    const int* piDefaultColor = reinterpret_cast<const int*>(&DAT_011a9430);
+    const int* piDefaultColor = reinterpret_cast<const int*>(&NiInterpolator_INVALID_COLORA);
     reinterpret_cast<int*>(kOut)[0] = piDefaultColor[0];
     reinterpret_cast<int*>(kOut)[1] = piDefaultColor[1];
     reinterpret_cast<int*>(kOut)[2] = piDefaultColor[2];
@@ -184,8 +184,8 @@ bool NiBlendColorInterpolator::GetColorAtTime(float fTime, NiObjectNET* pkTarget
 bool __stdcall NiBlendInterpolator_IsEqual(void* pkObject);
 
 // @fnv 0x00a564a0
-// src: XBOX_PDB 0x00a564a0
-bool NiBlendColorInterpolator::IsEqual_00a564a0(void* pkOther)
+// src: XBOX_RETAIL_PDB 0x82bc24a0 (was XBOX_PDB)
+bool NiBlendColorInterpolator::NiBlendColorInterpolator_IsEqual(void* pkOther)
 {
     if (!NiBlendInterpolator_IsEqual(pkOther))
     {
@@ -208,7 +208,7 @@ struct ArraySource
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int newSize);
+    void NiTArray_SetSize_2(unsigned int newSize);
     void FUN_0096ae90(unsigned int index, void** result);
 };
 struct BlendViewerStrings
@@ -221,20 +221,21 @@ struct AssignmentMember
 };
 // Calls FUN_00a38080, then appends the result of FUN_00a7d330 and a member lookup from offset 0x30 into the array source, growing it as needed.
 // @fnv 0x00a564d0
+// src: XBOX_RETAIL_PDB 0x82bc2540
 // pdb: NiBlendColorInterpolator::GetViewerStrings | NiBlendColorInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void NiBlendColorInterpolator::AppendTwoEntries(ArraySource* pkStrings)
+void NiBlendColorInterpolator::NiBlendColorInterpolator_GetViewerStrings(ArraySource* pkStrings)
 {
     reinterpret_cast<BlendViewerStrings*>(this)->AppendInterpolatorStrings(pkStrings);
     void* result = NiViewerStrings_NiGetViewerString_Title(NiBlendColorInterpolator_ms_RTTI);
     unsigned int index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
-        pkStrings->FUN_0096ad30(index + pkStrings->m_usGrowBy);
+        pkStrings->NiTArray_SetSize_2(index + pkStrings->m_usGrowBy);
     pkStrings->FUN_0096ae90(index, &result);
     result = reinterpret_cast<AssignmentMember*>(reinterpret_cast<char*>(this) + 0x30)->ToString(&DAT_01096f1c);
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
-        pkStrings->FUN_0096ad30(index + pkStrings->m_usGrowBy);
+        pkStrings->NiTArray_SetSize_2(index + pkStrings->m_usGrowBy);
     pkStrings->FUN_0096ae90(index, &result);
 }
 
@@ -347,7 +348,7 @@ bool NiBlendColorInterpolator::UpdateBlend(float fTime, NiObjectNET* pkInterpTar
     }
     if (!m_bValidValue)
     {
-        m_kColorValue = DAT_011a9430;
+        m_kColorValue = NiInterpolator_INVALID_COLORA;
         kValue = m_kColorValue;
         return false;
     }

@@ -39,10 +39,10 @@ struct StrX
     unsigned std_string_rfind(const char* p, unsigned off, unsigned n) const;
     StrX Substr(unsigned off, unsigned n) const;
     StrX& AssignSubstring(const StrX& rR_igxcnj, unsigned off, unsigned n);
-    void fopen_0044a730(bool b, unsigned n);
+    void std_basic_string__Tidy(bool b, unsigned n);
     ~StrX()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
     StrX& assign(const StrX& rR_igxcnj)
     {
@@ -67,8 +67,8 @@ inline const unsigned& GetMaxX(const unsigned& a, const unsigned& b)
     return a < b ? b : a;
 }
 // @fnv 0x00ac6a30
-// src: GUESS 0x00ac6a30 (confidence: low)
-bool __cdecl TESObject_UpdateState_00ac6a30(StrX s, StrX* pA, StrX* pB, StrX* pC)
+// src: XBOX_DEBUG_PDB 0x8302b698
+bool __cdecl fr2FileNameSplit(StrX s, StrX* pA, StrX* pB, StrX* pC)
 {
     unsigned uiLen_da = s.size;
     unsigned i1 = s.rfind("\\");
@@ -134,21 +134,21 @@ void* FormHeap_Allocate(unsigned n);
 struct StrX
 {
     char buf[0x1c];
-    void fopen_0044a730(bool b, unsigned n);
+    void std_basic_string__Tidy(bool b, unsigned n);
     ~StrX()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
 };
 struct SrcX
 {
     StrX GetKName();
 };
-struct FUN_00ad3ca0
+struct std__Locinfo // src: XBOX_RETAIL_PDB 0x82823058 (old: FUN_00ad3ca0)
 {
     char buf[0x74];
-    FUN_00ad3ca0(const StrX& s);
-    ~FUN_00ad3ca0();
+    std__Locinfo(const StrX& s);
+    ~std__Locinfo();
 };
 struct B0
 {
@@ -208,20 +208,20 @@ struct ObjX : B1
     static void operator delete(void* p)
     {}
     virtual void V0();
-    ObjX(const FUN_00ad3ca0& a)
+    ObjX(const std__Locinfo& a)
     {
         G16 g = FUN_00ec38a9();
         m8 = g;
     }
 };
 // @fnv 0x00ad3aa0
-// src: GUESS 0x00ad3aa0 (confidence: low)
-int Object_ProcessAndReturnValue_00ad3aa0(B0** out, SrcX* src)
+// src: XBOX_RETAIL_PDB 0x82823180
+int std_ctype__Getcat(B0** out, SrcX* src)
 {
     if (out && !*out)
     {
         DeadA();
-        *out = new ObjX(FUN_00ad3ca0(src->GetKName()));
+        *out = new ObjX(std__Locinfo(src->GetKName()));
     }
     DeadB();
     return 2;
@@ -230,9 +230,9 @@ int Object_ProcessAndReturnValue_00ad3aa0(B0** out, SrcX* src)
 
 extern unsigned int DAT_010173f0;
 
-struct S00aaec10_Sub
+struct std_basic_string_View16 // src: XBOX_RETAIL_PDB 0x82337210 (old: S00aaec10_Sub)
 {
-    void fopen_0044a730(bool, unsigned int);
+    void std_basic_string__Tidy(bool, unsigned int);
     void AssignSubstring(const void*, int, unsigned int);
 };
 
@@ -246,7 +246,7 @@ struct S00aaec10_Guard
 
 struct S00aaec10_Obj
 {
-    void FUN_00658f30(const void*);
+    void FR2MatrixVTC_Constructor(const void*);
     int unk00;
     int unk04;
     int unk08;
@@ -255,13 +255,13 @@ struct S00aaec10_Obj
     int unk14;
     int unk18;
     int unk1c;
-    S00aaec10_Sub sub;
-    S00aaec10_Obj* UpdateState_00aaec10(const void* src);
+    std_basic_string_View16 sub;
+    S00aaec10_Obj* FanLinCtlS_Constructor(const void* src);
 };
 
 // @fnv 0x00aaec10
-// src: GUESS 0x00aaec10 (confidence: low)
-S00aaec10_Obj* S00aaec10_Obj::UpdateState_00aaec10(const void* src)
+// src: XBOX_DEBUG_PDB 0x83014170
+S00aaec10_Obj* S00aaec10_Obj::FanLinCtlS_Constructor(const void* src)
 {
     unsigned int u00;
     unsigned int u01;
@@ -291,11 +291,11 @@ S00aaec10_Obj* S00aaec10_Obj::UpdateState_00aaec10(const void* src)
     unsigned int u25;
     unsigned int u26;
     unsigned int u27;
-    FUN_00658f30(src);
+    FR2MatrixVTC_Constructor(src);
     {
         S00aaec10_Guard g;
-        S00aaec10_Sub* p5 = &sub;
-        p5->fopen_0044a730(false, 0);
+        std_basic_string_View16* p5 = &sub;
+        p5->std_basic_string__Tidy(false, 0);
         p5->AssignSubstring((const char*)src + 0x20, 0, DAT_010173f0);
     }
     return this;
@@ -323,13 +323,13 @@ struct FileString
     FileString(const FileString& other)
     {
         int aiD[23];
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         AssignSubstring(other, 0, DAT_010173f0);
     }
     void Tail()
     {}
     ~FileString();
-    void fopen_0044a730(bool, unsigned int);
+    void std_basic_string__Tidy(bool, unsigned int);
     FileString& AssignSubstring(const FileString&, unsigned int, unsigned int);
 };
 struct FileReader
@@ -343,11 +343,11 @@ struct FileReader
 };
 bool fffWriteTriFile(FileReader*, void*);
 // @fnv 0x00ab7e30
-// src: GUESS 0x00ab7e30 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x83018688
 // pdb: fffWriteTriFile | TriFileIO.obj | debug, object-file gap fill, medium
 // pdb params: fname, triData
 // pdb locals: file
-bool TESObject_WriteTriFile(const FileString& fileName, void* output)
+bool fffWriteTriFile_2(const FileString& fileName, void* output)
 {
     FileReader reader(FileString("FRTRI003"));
     if (!reader.FutBinaryFileC_openForOverwrite(fileName))
@@ -534,7 +534,7 @@ struct GameVector
     }
     void func_0x00abeb00(GameConstIterator, unsigned int, const GameRecord&);
     GameIterator func_0x00abb5f0(GameConstIterator, GameConstIterator);
-    void ProcessState_00abb3c0(unsigned int count, GameRecord value);
+    void std_vector_resize_13(unsigned int count, GameRecord value);
 };
 inline GameConstIterator& GameConstIterator::func_0x00ac0c40(int count)
 {
@@ -633,8 +633,8 @@ inline GameIterator GameVector::func_0x00abb5f0(GameConstIterator firstArg, Game
     return firstIt;
 }
 // @fnv 0x00abb3c0
-// src: GUESS 0x00abb3c0 (confidence: low)
-void GameVector::ProcessState_00abb3c0(unsigned int count, GameRecord value)
+// src: XBOX_RETAIL_PDB 0x8281fdf0
+void GameVector::std_vector_resize_13(unsigned int count, GameRecord value)
 {
     if (size() < count)
         func_0x00abeb00(end(), count - size(), value);
@@ -643,9 +643,9 @@ void GameVector::ProcessState_00abb3c0(unsigned int count, GameRecord value)
 }
 
 namespace fnv_00ac0530 {
-struct FUN_00ac0640_cls
+struct std_vector_View117 // src: XBOX_RETAIL_PDB 0x8281ea20 (confidence: medium) (old: FUN_00ac0640_cls)
 {
-    void FUN_00ac0640(int a);
+    void std_vector_Constructor_7(int a);
 };
 
 struct AcFrameGuard
@@ -679,7 +679,7 @@ struct AcFrameGuard
     {}
 };
 
-struct FUN_00ac0530_cls
+struct FffTriDiffMorphS // src: XBOX_DEBUG_PDB 0x830254d8 (old: FUN_00ac0530_cls)
 {
     int unk00;
     int unk04;
@@ -688,23 +688,23 @@ struct FUN_00ac0530_cls
     int unk10;
     int unk14;
     int unk18;
-    FUN_00ac0640_cls m_1c;
-    void fopen_0044a730(int a, int b);
+    std_vector_View117 m_1c;
+    void std_basic_string__Tidy(int a, int b);
     void AssignSubstring(int a, int b, int c);
-    FUN_00ac0530_cls* EvaluateValue_00ac0530(int a);
+    FffTriDiffMorphS* FffTriDiffMorphS_Constructor(int a);
 };
 
 extern int DAT_010173f0;
 
 // @fnv 0x00ac0530
-// src: GUESS 0x00ac0530 (confidence: low)
-FUN_00ac0530_cls* FUN_00ac0530_cls::EvaluateValue_00ac0530(int a)
+// src: XBOX_DEBUG_PDB 0x830254d8
+FffTriDiffMorphS* FffTriDiffMorphS::FffTriDiffMorphS_Constructor(int a)
 {
-    this->fopen_0044a730(0, 0);
+    this->std_basic_string__Tidy(0, 0);
     this->AssignSubstring(a, 0, DAT_010173f0);
     {
         AcFrameGuard guard;
-        m_1c.FUN_00ac0640(a + 0x1c);
+        m_1c.std_vector_Constructor_7(a + 0x1c);
     }
     return this;
 }
@@ -993,21 +993,21 @@ struct String : public StringVal
 extern unsigned int DAT_010173f0;
 const unsigned int String::npos = (unsigned int)(-1);
 
-struct S_00ac05b0_Sub
+struct std_vector_View145 // src: XBOX_RETAIL_PDB 0x8281ead8 (old: S_00ac05b0_Sub)
 {
-    S_00ac05b0_Sub(const S_00ac05b0_Sub& kOther);
+    std_vector_View145(const std_vector_View145& kOther);
 };
 
-class FUN_00ac05b0 : public String
+class FffTriStatMorphS_View : public String // src: XBOX_DEBUG_PDB 0x8287ad08 (confidence: medium) (old: FUN_00ac05b0)
 {
   public:
-    FUN_00ac05b0(const FUN_00ac05b0& kOther);
+    FffTriStatMorphS_View(const FffTriStatMorphS_View& kOther);
     int m_iValue;
-    S_00ac05b0_Sub m_kSub;
+    std_vector_View145 m_kSub;
 };
 
 // @fnv 0x00ac05b0
-FUN_00ac05b0::FUN_00ac05b0(const FUN_00ac05b0& kOther)
+FffTriStatMorphS_View::FffTriStatMorphS_View(const FffTriStatMorphS_View& kOther)
     : String(kOther), m_iValue(kOther.m_iValue), m_kSub(kOther.m_kSub)
 {}
 
@@ -1368,19 +1368,20 @@ void ReportAssertionViolation(const char* fname, int line);
 }
 using namespace binac3;
 
-struct FUN_00ac3df0
+struct FutBinaryFileC_View8 // src: XBOX_DEBUG_PDB 0x83028cd8 (old: FUN_00ac3df0)
 {
     BxString kPath;
     BxString kName;
     int unk3c;
-    FUN_00ac3df0(BxString a_fileId);
+    FutBinaryFileC_View8(BxString a_fileId);
     virtual void v00();
 };
 
 // @fnv 0x00ac3df0
+// src: XBOX_DEBUG_PDB 0x83028cd8
 // pdb: FutBinaryFileC::FutBinaryFileC | binaryFile.obj | debug, call graph, high
 // pdb params: a_fileId
-FUN_00ac3df0::FUN_00ac3df0(BxString a_fileId)
+FutBinaryFileC_View8::FutBinaryFileC_View8(BxString a_fileId)
 {
     kName = a_fileId;
     if (kName.size() == 8)
@@ -3114,21 +3115,21 @@ class StrFld
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
-    void fopen_0044a730(bool, unsigned int);
+    void std_basic_string__Tidy(bool, unsigned int);
     void AssignSubstring(const StrFld&, unsigned int, unsigned int);
     StrFld(const StrFld& r)
     {
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         AssignSubstring(r, 0, DAT_010173f0);
     }
     ~StrFld()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
 };
 
 // src: XBOX_PDB 0x0044a730
-void StrFld::fopen_0044a730(bool, unsigned int)
+void StrFld::std_basic_string__Tidy(bool, unsigned int)
 {}
 
 void StrFld::AssignSubstring(const StrFld&, unsigned int, unsigned int)
@@ -3252,11 +3253,11 @@ class _MutexDEB0
     void* _Mtx;
 };
 
-class basic_streambufDEB0
+class std_basic_streambuf_View4 // src: XBOX_RETAIL_PDB 0x828229f8 (old: basic_streambufDEB0)
 {
   public:
     typedef char _Elem;
-    virtual ~basic_streambufDEB0()
+    virtual ~std_basic_streambuf_View4()
     {
         delete _Plocale;
     }
@@ -3330,7 +3331,7 @@ class basic_streambufDEB0
     localeDEB0* _Plocale;
 };
 
-class basic_filebufDEB0 : public basic_streambufDEB0
+class basic_filebufDEB0 : public std_basic_streambuf_View4
 {
   public:
     virtual ~basic_filebufDEB0()
@@ -4045,15 +4046,15 @@ template <class T> inline void Swap_ad6bb0(T& _Left, T& _Right)
     _Left = _Right;
     _Right = _Tmp;
 }
-struct StrQ_ad6bb0
+struct std_basic_string_View7 // src: XBOX_RETAIL_PDB 0x82337210 (old: StrQ_ad6bb0)
 {
     AlQ_ad6bb0 _Alval;
     BxQ_ad6bb0 _Bx;
     unsigned int _Mysize;
     unsigned int _Myres;
     void _Tidy(bool _Built, unsigned int _Newsize);
-    StrQ_ad6bb0& assign(const StrQ_ad6bb0& _Right, unsigned int _Roff, unsigned int _Count);
-    StrQ_ad6bb0(const StrQ_ad6bb0& _Right)
+    std_basic_string_View7& assign(const std_basic_string_View7& _Right, unsigned int _Roff, unsigned int _Count);
+    std_basic_string_View7(const std_basic_string_View7& _Right)
     {
         int _D0;
         int _D1;
@@ -4086,19 +4087,19 @@ struct StrQ_ad6bb0
         _Tidy(false, 0);
         assign(_Right, 0, DAT_010173f0);
     }
-    StrQ_ad6bb0& operator=(const StrQ_ad6bb0& _Right)
+    std_basic_string_View7& operator=(const std_basic_string_View7& _Right)
     {
         return assign(_Right, 0, DAT_010173f0);
     }
-    ~StrQ_ad6bb0()
+    ~std_basic_string_View7()
     {
         _Tidy(true, 0);
     }
-    void UpdateState_00ad6bb0(StrQ_ad6bb0& _Right);
+    void std_basic_string_swap(std_basic_string_View7& _Right);
 };
 // @fnv 0x00ad6bb0
-// src: GUESS 0x00ad6bb0 (confidence: low)
-void StrQ_ad6bb0::UpdateState_00ad6bb0(StrQ_ad6bb0& _Right)
+// src: GUESS 0x00ad6bb0 (confidence: high)
+void std_basic_string_View7::std_basic_string_swap(std_basic_string_View7& _Right)
 {
     if (this == &_Right)
         ;
@@ -4113,7 +4114,7 @@ void StrQ_ad6bb0::UpdateState_00ad6bb0(StrQ_ad6bb0& _Right)
     }
     else
     {
-        StrQ_ad6bb0 _Tmp = *this;
+        std_basic_string_View7 _Tmp = *this;
         *this = _Right;
         _Right = _Tmp;
     }
@@ -4131,8 +4132,8 @@ struct IdName_ac34
     String m_kName;
 };
 // @fnv 0x00ac34c0
-// src: GUESS 0x00ac34c0 (confidence: low)
-void __cdecl Object_UpdateFields_00ac34c0(IdName_ac34* pPtr, const IdName_ac34& kVal)
+// src: GUESS 0x00ac34c0 (confidence: high)
+void __cdecl std__Construct(IdName_ac34* pPtr, const IdName_ac34& kVal)
 {
     void* pvPtr = pPtr;
     ::new (pvPtr) IdName_ac34(kVal);
@@ -4166,7 +4167,7 @@ FUN_00b2e740::FUN_00b2e740(const FUN_00b2e740& kOther)
 {}
 
 void* __cdecl Runtime_AllocateElementArray72Checked(int count, int flags);
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
+void __cdecl OperatorDelete(void* p);
 
 struct SubObj0C
 {
@@ -4215,7 +4216,7 @@ Entry48* Owner::CreateEntryInAllocatedStorage(int a, int b, int c, int d, bool e
     }
     catch (...)
     {
-        FormHeapFreeAndLog_00401030(mem);
+        OperatorDelete(mem);
         throw;
     }
     return (Entry48*)mem;
@@ -4232,7 +4233,7 @@ struct PadStr : StrFld
 void __cdecl futSetLastError(int err, PadStr txt);
 inline FileString::~FileString()
 {
-    fopen_0044a730(true, 0);
+    std_basic_string__Tidy(true, 0);
 }
 static inline const char* FsC(const FileString& s)
 {
@@ -4282,12 +4283,12 @@ struct CopyStr
     } bx;
     unsigned size;
     unsigned res;
-    void fopen_0044a730(bool b, unsigned n);
+    void std_basic_string__Tidy(bool b, unsigned n);
     CopyStr& AssignSubstring(const CopyStr& r, unsigned off, unsigned n);
     CopyStr(const CopyStr& r)
     {
         int aiD[26];
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         AssignSubstring(r, 0, DAT_010173f0);
     }
 };
@@ -4314,12 +4315,12 @@ struct InsertText : BxStringVal
     unsigned int length, capacity;
     InsertText(const InsertText& rhs) : BxStringVal(rhs)
     {
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         assign(rhs, 0, ~0u);
     }
     ~InsertText()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
     InsertText& operator=(const InsertText& rhs)
     {
@@ -4338,7 +4339,7 @@ struct InsertText : BxStringVal
         std::char_traits<char>::assign(data()[length = newSize], char());
     }
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool built, unsigned int newSize)
+    void std_basic_string__Tidy(bool built, unsigned int newSize)
     {
         if (!built)
             ;
@@ -4510,25 +4511,25 @@ inline void Object_FillRecordRange(InsertItem* first, InsertItem* last, const In
 {
     FillInsertRange(GvCheckedBase(first), GvCheckedBase(last), value);
 }
-extern InsertItem* __cdecl Object_ProcessAndReturnValue_00ac1e20(InsertItem*, InsertItem*, InsertItem*, GvAlloc<InsertItem>&);
-extern InsertItem* __cdecl Runtime_EvaluateValue_00ac3730(InsertItem*, InsertItem*, InsertItem*, GvAlloc<InsertItem>&);
+extern InsertItem* __cdecl stdext__Unchecked_uninitialized_move_9(InsertItem*, InsertItem*, InsertItem*, GvAlloc<InsertItem>&);
+extern InsertItem* __cdecl stdext_unchecked_uninitialized_copy_12(InsertItem*, InsertItem*, InsertItem*, GvAlloc<InsertItem>&);
 __forceinline InsertItem* DispatchInsertMove(InsertItem* f, InsertItem* l, InsertItem* d, GvAlloc<InsertItem>& a,
                                              InsertMoveTag, GvRangeCheckedTag)
 {
-    return Runtime_EvaluateValue_00ac3730(f, l, d, a);
+    return stdext_unchecked_uninitialized_copy_12(f, l, d, a);
 }
 __forceinline InsertItem* PrepareInsertMove(InsertItem* f, InsertItem* l, InsertItem* d, GvAlloc<InsertItem>& a)
 {
     return DispatchInsertMove(GvCheckedBase(f), GvCheckedBase(l), d, a, InsertMoveCat(d), GvRangeCheckedTag());
 }
-extern InsertItem* __cdecl Object_UpdateFields_00ac1ea0(InsertItem*, InsertItem*, InsertItem*, GvRandomTag, InsertMoveTag,
+extern InsertItem* __cdecl std__Move_backward_opt_8(InsertItem*, InsertItem*, InsertItem*, GvRandomTag, InsertMoveTag,
                                         GvRangeCheckedTag);
 struct TextAssignment
 {
     InsertText& AssignSubstring(const InsertText&, unsigned int, unsigned int);
 };
 // src: GUESS 0x00ac1ea0 (confidence: low)
-inline InsertItem* __cdecl Object_UpdateFields_00ac1ea0(InsertItem* f, InsertItem* l, InsertItem* d, GvRandomTag, InsertMoveTag,
+inline InsertItem* __cdecl std__Move_backward_opt_8(InsertItem* f, InsertItem* l, InsertItem* d, GvRandomTag, InsertMoveTag,
                                         GvRangeCheckedTag)
 {
     const int length = l - f;
@@ -4550,7 +4551,7 @@ inline InsertItem* __cdecl Object_UpdateFields_00ac1ea0(InsertItem* f, InsertIte
 }
 __forceinline InsertItem* InsertMoveBackward(InsertItem* f, InsertItem* l, InsertItem* d)
 {
-    return Object_UpdateFields_00ac1ea0(GvCheckedBase(f), GvCheckedBase(l), d, GvIterRandom(f, d), InsertMoveCat(d),
+    return std__Move_backward_opt_8(GvCheckedBase(f), GvCheckedBase(l), d, GvIterRandom(f, d), InsertMoveCat(d),
                         GvRangeCheckedTag());
 }
 struct ItemVector : GvVector<InsertItem>
@@ -4560,7 +4561,7 @@ struct ItemVector : GvVector<InsertItem>
     typedef unsigned int size_type;
     typedef GvConstIterator<InsertItem> const_iterator;
 // src: GUESS 0x0065dd90 (confidence: low)
-    void ForwardCall_0065dd90(pointer a, pointer b)
+    void std_vector__Destroy_5(pointer a, pointer b)
     {
         GvDestroyRange(a, b, this->_Alval);
     }
@@ -4570,13 +4571,13 @@ struct ItemVector : GvVector<InsertItem>
     }
     pointer MoveTail(pointer f, pointer l, pointer d)
     {
-        return Object_ProcessAndReturnValue_00ac1e20(f, l, d, this->_Alval);
+        return stdext__Unchecked_uninitialized_move_9(f, l, d, this->_Alval);
     }
-    void InsertFilledElements_00abeb00(const_iterator _Where, size_type _Count, InsertionSource _Val);
+    void std_vector__Insert_n_10(const_iterator _Where, size_type _Count, InsertionSource _Val);
 };
 // @fnv 0x00abeb00
-// src: GUESS 0x00abeb00 (confidence: medium)
-void ItemVector::InsertFilledElements_00abeb00(const_iterator _Where, size_type _Count, InsertionSource _Val)
+// src: GUESS 0x00abeb00 (confidence: high)
+void ItemVector::std_vector__Insert_n_10(const_iterator _Where, size_type _Count, InsertionSource _Val)
 {
     size_type _Capacity = capacity();
     if (_Count == 0)
@@ -4598,14 +4599,14 @@ void ItemVector::InsertFilledElements_00abeb00(const_iterator _Where, size_type 
         }
         catch (...)
         {
-            ForwardCall_0065dd90(_Newvec, _Ptr);
+            std_vector__Destroy_5(_Newvec, _Ptr);
             this->_Alval.deallocate(_Newvec, _Capacity);
             throw;
         }
         _Count += size();
         if (_Myfirst != 0)
         {
-            ForwardCall_0065dd90(_Myfirst, _Mylast);
+            std_vector__Destroy_5(_Myfirst, _Mylast);
             this->_Alval.deallocate(_Myfirst, _Myend - _Myfirst);
         }
         _Myend = _Newvec + _Capacity;
@@ -4622,7 +4623,7 @@ void ItemVector::InsertFilledElements_00abeb00(const_iterator _Where, size_type 
         }
         catch (...)
         {
-            ForwardCall_0065dd90(_Where._Myptr + _Count, _Mylast + _Count);
+            std_vector__Destroy_5(_Where._Myptr + _Count, _Mylast + _Count);
             throw;
         }
         _Mylast += _Count;
@@ -4642,7 +4643,7 @@ extern "C" int __cdecl sprintf(char* buffer, const char* format, ...);
 
 bool CanOpenFile(const String& path);
 String TESObject_ConcatenateStrings(const String&, const char*);
-String Object_ProcessAndReturnValue_00ad42e0(const String&, const String&);
+String std_OperatorAdd(const String&, const String&);
 
 inline String& updateCandidate(String& destination, const String& source)
 {
@@ -4650,42 +4651,42 @@ inline String& updateCandidate(String& destination, const String& source)
 }
 
 // @fnv 0x00ac6fa0
-// src: GUESS 0x00ac6fa0 (confidence: low)
-String Object_ProcessEntries_00ac6fa0(const String& directory, const String& baseName, const String& extension)
+// src: GUESS 0x00ac6fa0 (confidence: medium)
+String MakeUniqueFileName(const String& directory, const String& baseName, const String& extension)
 {
-    String candidateName = Object_ProcessAndReturnValue_00ad42e0(TESObject_ConcatenateStrings(baseName, "."), extension);
+    String candidateName = std_OperatorAdd(TESObject_ConcatenateStrings(baseName, "."), extension);
     int retryIndex = 0;
-    while (CanOpenFile(Object_ProcessAndReturnValue_00ad42e0(directory, candidateName)))
+    while (CanOpenFile(std_OperatorAdd(directory, candidateName)))
     {
         char number[12];
         sprintf(number, "%d", ++retryIndex);
-        updateCandidate(candidateName, Object_ProcessAndReturnValue_00ad42e0(TESObject_ConcatenateStrings(TESObject_ConcatenateStrings(baseName, number), "."), extension));
+        updateCandidate(candidateName, std_OperatorAdd(TESObject_ConcatenateStrings(TESObject_ConcatenateStrings(baseName, number), "."), extension));
     }
     return candidateName;
 }
 
-class FUN_0044a4c0 : public BxStringVal
+class CIdvFilename : public BxStringVal // src: XBOX_RETAIL_PDB 0x828288e8 (old: FUN_0044a4c0)
 {
   public:
     BxQ_ad6bb0 storage;
     unsigned int length, capacity;
-    FUN_0044a4c0() : BxStringVal()
+    CIdvFilename() : BxStringVal()
     {
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
     }
-    explicit FUN_0044a4c0(const char* s) : BxStringVal()
+    explicit CIdvFilename(const char* s) : BxStringVal()
     {
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         reinterpret_cast<BxString*>(this)->assign(s);
     }
-    FUN_0044a4c0(const FUN_0044a4c0& right) : BxStringVal(right)
+    CIdvFilename(const CIdvFilename& right) : BxStringVal(right)
     {
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         reinterpret_cast<BxString*>(this)->assign(reinterpret_cast<const BxString&>(right), 0, DAT_010173f0);
     }
-    ~FUN_0044a4c0()
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
     char* data()
     {
@@ -4696,7 +4697,7 @@ class FUN_0044a4c0 : public BxStringVal
         BxStrTraits::assign(data()[length = n], char());
     }
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool built, unsigned int n)
+    void std_basic_string__Tidy(bool built, unsigned int n)
     {
         if (!built)
             ;
@@ -4719,12 +4720,12 @@ class FUN_0044a4c0 : public BxStringVal
         return 16 <= capacity ? storage._Ptr : storage._Buf;
     }
 // src: GUESS 0x00ac9da0 (confidence: low)
-    int UpdateFields_00ac9da0(const FUN_0044a4c0& right) const
+    int std_basic_string_compare_2(const CIdvFilename& right) const
     {
-        return ProcessAndReturnValue_00ac6100(0, length, right.data(), right.size());
+        return std_basic_string_compare(0, length, right.data(), right.size());
     }
 // src: GUESS 0x00ac6100 (confidence: low)
-    int ProcessAndReturnValue_00ac6100(unsigned int off, unsigned int count, const char* text, unsigned int size) const
+    int std_basic_string_compare(unsigned int off, unsigned int count, const char* text, unsigned int size) const
     {
         if (length < off)
             StringBase::_Xran();
@@ -4735,18 +4736,18 @@ class FUN_0044a4c0 : public BxStringVal
     }
     int compare(const char* s) const
     {
-        return ProcessAndReturnValue_00ac6100(0, length, s, BxStrTraits::length(s));
+        return std_basic_string_compare(0, length, s, BxStrTraits::length(s));
     }
 };
-inline bool operator==(const FUN_0044a4c0& a, const FUN_0044a4c0& b)
+inline bool operator==(const CIdvFilename& a, const CIdvFilename& b)
 {
-    return a.UpdateFields_00ac9da0(b) == 0;
+    return a.std_basic_string_compare_2(b) == 0;
 }
-inline bool operator==(const FUN_0044a4c0& a, const char* b)
+inline bool operator==(const CIdvFilename& a, const char* b)
 {
     return a.compare(b) == 0;
 }
-inline bool operator!=(const FUN_0044a4c0& a, const char* b)
+inline bool operator!=(const CIdvFilename& a, const char* b)
 {
     return !(a == b);
 }
@@ -4783,7 +4784,7 @@ class ParserIos : public basic_iosDEB0
     }
     localeDEB0 GetLocale() const;
 // src: GUESS 0x00ad30c0 (confidence: low)
-    char ProcessAndReturnValue_00ad30c0(char ch) const
+    char std_basic_ios_widen(char ch) const
     {
         const ParserCtype& facet = ParserUseFacet(GetLocale());
         return facet.widen(ch);
@@ -4794,27 +4795,27 @@ class ParserStream : virtual public ParserIos
   public:
     virtual ~ParserStream();
     int count;
-    int ProcessAndReturnValue_00aca7a0();
-    int ProcessAndReturnValue_00aca560();
+    int std_basic_istream_peek();
+    int std_basic_istream_get();
 };
-extern ParserStream& __cdecl Object_ProcessEntries_00ad43a0(ParserStream&, FUN_0044a4c0&);
-extern ParserStream& __cdecl Runtime_ProcessEntries_00ad5770(ParserStream&, FUN_0044a4c0&, char);
-inline ParserStream& ReadParserLine(ParserStream& stream, FUN_0044a4c0& value)
+extern ParserStream& __cdecl Object_ProcessEntries_00ad43a0(ParserStream&, CIdvFilename&);
+extern ParserStream& __cdecl std_getline(ParserStream&, CIdvFilename&, char);
+inline ParserStream& ReadParserLine(ParserStream& stream, CIdvFilename& value)
 {
-    return Runtime_ProcessEntries_00ad5770(stream, value, stream.ProcessAndReturnValue_00ad30c0('\n'));
+    return std_getline(stream, value, stream.std_basic_ios_widen('\n'));
 }
 namespace pairparser {
 struct FUN_00acb310
 {
-    FUN_0044a4c0 first, second;
-    FUN_00acb310(const FUN_0044a4c0& a, const FUN_0044a4c0& b) : first(a), second(b)
+    CIdvFilename first, second;
+    FUN_00acb310(const CIdvFilename& a, const CIdvFilename& b) : first(a), second(b)
     {}
 };
 }
 struct ParserPairs : GvVector<pairparser::FUN_00acb310>
 {
 // src: GUESS 0x00acb3c0 (confidence: low)
-    void UpdateFields_00acb3c0(const pairparser::FUN_00acb310& value)
+    void std_vector_push_back_5(const pairparser::FUN_00acb310& value)
     {
         if (size() < capacity())
             _Mylast = _Ufill(_Mylast, 1, value);
@@ -4823,13 +4824,13 @@ struct ParserPairs : GvVector<pairparser::FUN_00acb310>
     }
 };
 // @fnv 0x00ac7f50
-// src: GUESS 0x00ac7f50 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8302c850
 // pdb: FutPairParser | algs.obj | debug, object-file gap fill, medium
 // pdb params: istr, pairs, commentID, numLines
 // pdb locals: lineCount, s1, s2, ch
-bool __cdecl TESObject_ProcessEntries_00ac7f50(ParserStream* stream, ParserPairs* result, const FUN_0044a4c0* excluded, int limit)
+bool __cdecl FutPairParser_2(ParserStream* stream, ParserPairs* result, const CIdvFilename* excluded, int limit)
 {
-    FUN_0044a4c0 key;
+    CIdvFilename key;
     int entries = 0;
     while (!stream->eof() && !stream->fail() && (!limit || entries < limit))
     {
@@ -4839,20 +4840,20 @@ bool __cdecl TESObject_ProcessEntries_00ac7f50(ParserStream* stream, ParserPairs
         char next;
         while (!stream->eof() && !stream->fail())
         {
-            next = stream->ProcessAndReturnValue_00aca7a0();
+            next = stream->std_basic_istream_peek();
             if (next == '\n' || stream->eof() || stream->fail())
                 break;
             else if (next == ' ' || next == '\t')
-                next = stream->ProcessAndReturnValue_00aca560();
+                next = stream->std_basic_istream_get();
             else
                 break;
         }
-        FUN_0044a4c0 value("");
+        CIdvFilename value("");
         if (!stream->eof() && !stream->fail())
             ReadParserLine(*stream, value);
         if (key == *excluded && *excluded != "")
             continue;
-        result->UpdateFields_00acb3c0(pairparser::FUN_00acb310(key, value));
+        result->std_vector_push_back_5(pairparser::FUN_00acb310(key, value));
         ++entries;
     }
     if (stream->fail() && !stream->eof())
@@ -4909,11 +4910,11 @@ template <class E, class T, class A> class basic_string : public _String_val<E, 
         E* ptr;
     } storage;
     unsigned len, res;
-    int UpdateFields_00ac9da0(const basic_string&) const;
+    int std_basic_string_compare_2(const basic_string&) const;
 
     basic_string(const E* p) : Base()
     {
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         assign(p);
     }
     basic_string& assign(const E* p)
@@ -4945,16 +4946,16 @@ template <class E, class T, class A> class basic_string : public _String_val<E, 
     }
     inline basic_string() : Base()
     {
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
     }
     inline basic_string(const basic_string& r) : Base(r)
     {
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         AssignSubstring(r, 0, DAT_010173f0);
     }
     inline ~basic_string()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
     const E* c_str() const
     {
@@ -4963,7 +4964,7 @@ template <class E, class T, class A> class basic_string : public _String_val<E, 
     basic_string& AssignSubstring(const basic_string&, unsigned, unsigned);
 
   protected:
-    void fopen_0044a730(bool, unsigned);
+    void std_basic_string__Tidy(bool, unsigned);
 };
 typedef basic_string<char, char_traits<char>, allocator<char> > string;
 }
@@ -4972,7 +4973,7 @@ namespace ac8parse {
 typedef string Str;
 inline bool operator==(const Str& a, const Str& b)
 {
-    return a.UpdateFields_00ac9da0(b) == 0;
+    return a.std_basic_string_compare_2(b) == 0;
 }
 inline bool operator!=(const Str& a, const Str& b)
 {
@@ -4994,10 +4995,10 @@ struct TokVector
     Tok* first;
     Tok* last;
     Tok* end;
-    void ProcessState_00acf580(unsigned, Tok);
+    void std_vector_resize_16(unsigned, Tok);
     inline void resize(unsigned n)
     {
-        ProcessState_00acf580(n, Tok());
+        std_vector_resize_16(n, Tok());
     }
     inline Tok& operator[](unsigned i)
     {
@@ -5023,7 +5024,7 @@ struct VB
         return (rdstate() & 6) != 0;
     }
     void FUN_00acc8c0();
-    void SetVtableAndProcessState_00aca4b0();
+    void std_basic_ios_Destructor();
 };
 struct FileBuf
 {
@@ -5055,16 +5056,16 @@ struct Big : Input
 };
 
 void futSetLastError(int, Str);  // -> 0x00ac6430  SetError(int, string)
-bool TESObject_ProcessEntries_00ac7f50(Big*, TokVector*, const Str&, int);
+bool FutPairParser_2(Big*, TokVector*, const Str&, int);
 
 }
 
 // @fnv 0x00ac8c50
-// src: GUESS 0x00ac8c50 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8302d108 (confidence: medium)
 // pdb: FutFilePairParser | algs.obj | debug, object-file gap fill, medium
 // pdb params: fname, fileID, m
 // pdb locals: tagData, ifs
-bool TESObject_EvaluateValue_00ac8c50(const Str& name, const Str& arg2, TokVector* pVec)
+bool FutFilePairParser_2(const Str& name, const Str& arg2, TokVector* pVec)
 {
     Str msg5;
     Big kObj(name.c_str(), 1, 0x40);
@@ -5074,7 +5075,7 @@ bool TESObject_EvaluateValue_00ac8c50(const Str& name, const Str& arg2, TokVecto
         return false;
     }
     pVec->resize(0);
-    if (!TESObject_ProcessEntries_00ac7f50(&kObj, pVec, "//", 1))
+    if (!FutPairParser_2(&kObj, pVec, "//", 1))
     {
         ac8parse::futSetLastError(4, name);
         return false;
@@ -5085,7 +5086,7 @@ bool TESObject_EvaluateValue_00ac8c50(const Str& name, const Str& arg2, TokVecto
         return false;
     }
     pVec->resize(0);
-    if (!TESObject_ProcessEntries_00ac7f50(&kObj, pVec, "//", 0))
+    if (!FutPairParser_2(&kObj, pVec, "//", 0))
     {
         ac8parse::futSetLastError(4, name);
         return false;
@@ -5149,20 +5150,20 @@ template <class E, class Tr> class basic_ios : public ios_base
     virtual ~basic_ios()
     {}
 // src: GUESS 0x00ad30c0 (confidence: low)
-    E ProcessAndReturnValue_00ad30c0(char c) const
+    E std_basic_ios_widen(char c) const
     {
         const CsvCtype<E>& facet = CsvUseFacet<E>(getloc());
         return facet.widen(c);
     }
-    void init(basic_streambufDEB0*, bool);
-    basic_streambufDEB0* streambuf;
+    void init(std_basic_streambuf_View4*, bool);
+    std_basic_streambuf_View4* streambuf;
     void* tied;
     E fill;
 };
 template <class E, class Tr> class basic_istream : virtual public basic_ios<E, Tr>
 {
   public:
-    explicit basic_istream(basic_streambufDEB0* sb, bool isstd = false) : count(0)
+    explicit basic_istream(std_basic_streambuf_View4* sb, bool isstd = false) : count(0)
     {
         this->init(sb, isstd);
     }
@@ -5185,18 +5186,18 @@ template <class E, class Tr> class basic_ifstream : public basic_istream<E, Tr>
     basic_filebufDEB0 filebuf;
 };
 typedef basic_ifstream<char, char_traits<char> > ifstream;
-basic_istream<char, char_traits<char> >& Runtime_ProcessEntries_00ad5770(basic_istream<char, char_traits<char> >&, BxString&, char);
+basic_istream<char, char_traits<char> >& std_getline(basic_istream<char, char_traits<char> >&, BxString&, char);
 inline basic_istream<char, char_traits<char> >& getline(basic_istream<char, char_traits<char> >& input, BxString& line)
 {
-    return Runtime_ProcessEntries_00ad5770(input, line, input.ProcessAndReturnValue_00ad30c0('\n'));
+    return std_getline(input, line, input.std_basic_ios_widen('\n'));
 }
 }
 // @fnv 0x00ac9120
-// src: GUESS 0x00ac9120 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8302d388
 // pdb: futReadCsvFile | algs.obj | debug, object-file gap fill, medium
 // pdb params: filename, csvData
 // pdb locals: csvLine, file, line, ch, allWhiteSpace, ptr, fieldStr, openQuoteExists
-bool __cdecl Object_ProcessEntries_00ac9120(const BxString& path, CsvArray<CsvRow>& table)
+bool __cdecl futReadCsvFile(const BxString& path, CsvArray<CsvRow>& table)
 {
 
     table.clear();
@@ -5287,20 +5288,20 @@ bool __cdecl Object_ProcessEntries_00ac9120(const BxString& path, CsvArray<CsvRo
 
 namespace fnv_00ac9ff0 {
 namespace std {
-class Str_ac9ff0 : public BxStringVal
+class std_basic_string_View10 : public BxStringVal // src: XBOX_RETAIL_PDB 0x82337688 (old: Str_ac9ff0)
 {
   public:
-    Str_ac9ff0(const char* s) : BxStringVal()
+    std_basic_string_View10(const char* s) : BxStringVal()
     {
         _Tidy(false, 0);
         reinterpret_cast<BxString*>(this)->assign(s);
     }
-    Str_ac9ff0(const Str_ac9ff0& right) : BxStringVal(right)
+    std_basic_string_View10(const std_basic_string_View10& right) : BxStringVal(right)
     {
         _Tidy(false, 0);
         reinterpret_cast<BxString*>(this)->assign(reinterpret_cast<const BxString&>(right), 0, DAT_010173f0);
     }
-    ~Str_ac9ff0()
+    ~std_basic_string_View10()
     {
         _Tidy(true, 0);
     }
@@ -5329,7 +5330,7 @@ class Str_ac9ff0 : public BxStringVal
     BxQ_ad6bb0 storage;
     unsigned int length, capacity;
 };
-typedef Str_ac9ff0 string;
+typedef std_basic_string_View10 string;
 
 class exception
 {
@@ -5362,7 +5363,7 @@ class ios_base
         virtual ~failure()
         {}
     };
-    void UpdateState_00ac9ff0(int _State, bool _Reraise);
+    void std_ios_base_clear(int _State, bool _Reraise);
     int unk00;
     int unk04;
     int _Mystate;
@@ -5370,10 +5371,10 @@ class ios_base
 };
 
 // @fnv 0x00ac9ff0
-// src: GUESS 0x00ac9ff0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82822830
 // pdb: std::ios_base::clear | algs.obj | retail, unique string literal, high
 // pdb params: _State, _Reraise
-void ios_base::UpdateState_00ac9ff0(int _State, bool _Reraise)
+void ios_base::std_ios_base_clear(int _State, bool _Reraise)
 {
     _Mystate = _State & 0x17;
     if ((_Mystate & _Except) == 0)
@@ -5401,12 +5402,12 @@ class InsertionText : public BxStringVal
     unsigned int length, capacity;
     InsertionText(const InsertionText& right) : BxStringVal(right)
     {
-        fopen_0044a730(false, 0);
+        std_basic_string__Tidy(false, 0);
         AssignSubstring(right, 0, DAT_010173f0);
     }
     ~InsertionText()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
     InsertionText& operator=(const InsertionText& right)
     {
@@ -5465,7 +5466,7 @@ class InsertionText : public BxStringVal
             }
             catch (...)
             {
-                fopen_0044a730(true);
+                std_basic_string__Tidy(true);
                 throw;
             }
         }
@@ -5473,7 +5474,7 @@ class InsertionText : public BxStringVal
         {
             std::_Traits_helper::copy_s<std::char_traits<char> >(_Ptr, _Newres + 1, data(), _Oldlen);
         }
-        fopen_0044a730(true);
+        std_basic_string__Tidy(true);
         storage._Ptr = _Ptr;
         capacity = _Newres;
         eos(_Oldlen);
@@ -5490,7 +5491,7 @@ class InsertionText : public BxStringVal
         }
         else if (_Trim && _Newsize < 16)
         {
-            fopen_0044a730(true, _Newsize < length ? _Newsize : length);
+            std_basic_string__Tidy(true, _Newsize < length ? _Newsize : length);
         }
         else if (_Newsize == 0)
         {
@@ -5550,7 +5551,7 @@ class InsertionText : public BxStringVal
         std::char_traits<char>::assign(data()[length = n], char());
     }
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool built = false, unsigned int n = 0)
+    void std_basic_string__Tidy(bool built = false, unsigned int n = 0)
     {
         if (!built)
             ;
@@ -5580,22 +5581,22 @@ struct InsertAlloc : BxAllocT<InsertionText>
         GvDestroyOne(p);
     }
 };
-void __cdecl Object_DestroyElementRange_00ad5b00(InsertionText*, unsigned int, const InsertionText&, InsertAlloc&, GvNonscalarTag,
+void __cdecl std__Uninit_fill_n_12(InsertionText*, unsigned int, const InsertionText&, InsertAlloc&, GvNonscalarTag,
                           GvRangeCheckedTag);
 namespace wrac52 {
 template <>
 inline void GvUncheckedFillN<InsertionText, InsertAlloc>(InsertionText* first, unsigned int count,
                                                          const InsertionText& value, InsertAlloc& al)
 {
-    Object_DestroyElementRange_00ad5b00(first, count, value, al, GvPtrCat(first, first), GvRangeCheckedTag());
+    std__Uninit_fill_n_12(first, count, value, al, GvPtrCat(first, first), GvRangeCheckedTag());
 }
 }
-InsertionText* __cdecl Object_DestroyElementRange_00ad66e0(InsertionText*, InsertionText*, InsertionText*, InsertAlloc&, InsertMoveTag,
+InsertionText* __cdecl std__Uninit_move(InsertionText*, InsertionText*, InsertionText*, InsertAlloc&, InsertMoveTag,
                                     GvRangeCheckedTag);
-InsertionText* __cdecl Runtime_UpdateState_00ad5dd0(InsertionText*, InsertionText*, InsertionText*, InsertAlloc&);
+InsertionText* __cdecl stdext__Unchecked_uninitialized_move_12(InsertionText*, InsertionText*, InsertionText*, InsertAlloc&);
 inline InsertionText* InsertMove(InsertionText* first, InsertionText* last, InsertionText* dest, InsertAlloc& al)
 {
-    return Object_DestroyElementRange_00ad66e0(GvCheckedBase(first), GvCheckedBase(last), dest, al, InsertMoveCat(dest), GvRangeCheckedTag());
+    return std__Uninit_move(GvCheckedBase(first), GvCheckedBase(last), dest, al, InsertMoveCat(dest), GvRangeCheckedTag());
 }
 inline void __cdecl InsertionSwap(InsertionText& left, InsertionText& right)
 {
@@ -5619,7 +5620,7 @@ inline O BackwardOpt(I first, I last, O dest, GvRandomTag, InsertMoveTag cat, Gv
     return result;
 }
 // src: GUESS 0x00ad5250 (confidence: low)
-inline InsertionText* __cdecl Runtime_EvaluateValue_00ad5250(InsertionText* first, InsertionText* last, InsertionText* dest)
+inline InsertionText* __cdecl stdext__Unchecked_move_backward_10(InsertionText* first, InsertionText* last, InsertionText* dest)
 {
     return BackwardOpt(GvCheckedBase(first), GvCheckedBase(last), dest, GvIterRandom(first, dest), InsertMoveCat(dest),
                        GvRangeCheckedTag());
@@ -5660,7 +5661,7 @@ struct InsertStrings : GvAuxBase<InsertAlloc>
     }
     pointer _MoveSuffix(pointer first, pointer last, pointer dest)
     {
-        return Runtime_UpdateState_00ad5dd0(first, last, dest, _Alval);
+        return stdext__Unchecked_uninitialized_move_12(first, last, dest, _Alval);
     }
     pointer _Umove(pointer first, pointer last, pointer dest)
     {
@@ -5676,11 +5677,11 @@ struct InsertStrings : GvAuxBase<InsertAlloc>
     {
         throw BxLengthError("vector<T> too long");
     }
-    void InsertFilledElements_00ad07c0(const_iterator, size_type, const InsertionText&);
+    void std_vector__Insert_n_13(const_iterator, size_type, const InsertionText&);
 };
 // @fnv 0x00ad07c0
-// src: GUESS 0x00ad07c0 (confidence: medium)
-void InsertStrings::InsertFilledElements_00ad07c0(const_iterator _Where, size_type _Count, const InsertionText& _Val)
+// src: GUESS 0x00ad07c0 (confidence: high)
+void InsertStrings::std_vector__Insert_n_13(const_iterator _Where, size_type _Count, const InsertionText& _Val)
 {
     size_type _Capacity = capacity();
     if (_Count == 0)
@@ -5737,7 +5738,7 @@ void InsertStrings::InsertFilledElements_00ad07c0(const_iterator _Where, size_ty
         value_type _Tmp = _Val;
         pointer _Oldend = _Mylast;
         _Mylast = _Umove(_Oldend - _Count, _Oldend, _Mylast);
-        Runtime_EvaluateValue_00ad5250(_Where._Myptr, _Oldend - _Count, _Oldend);
+        stdext__Unchecked_move_backward_10(_Where._Myptr, _Oldend - _Count, _Oldend);
         InsertFill(_Where._Myptr, _Where._Myptr + _Count, _Tmp);
     }
 }
@@ -5790,16 +5791,16 @@ template <class K, class V> struct PairRecord
 typedef PairRecord<unsigned int, BxString> PointPair;
 
 void ThrowVectorTooLong();
-extern "C" PointPair* __cdecl Runtime_UpdateState_0065e430(unsigned int, PointPair*);
+extern "C" PointPair* __cdecl std__Allocate_3(unsigned int, PointPair*);
 PointPair* CallWithIterators(PointPair*, PointPair*, PointPair*, GvAlloc<PointPair>&);
-PointPair* Object_ProcessAndReturnValue_00ac1da0(PointPair*, PointPair*, PointPair*, GvAlloc<PointPair>&);
-PointPair* Object_ProcessAndReturnValue_00ac1580(PointPair*, PointPair*, PointPair*);
+PointPair* stdext__Unchecked_uninitialized_move_8(PointPair*, PointPair*, PointPair*, GvAlloc<PointPair>&);
+PointPair* stdext__Unchecked_move_backward_9(PointPair*, PointPair*, PointPair*);
 
 template <class T> struct PairAllocator : GvAlloc<T>
 {
     T* allocate(unsigned int count)
     {
-        return Runtime_UpdateState_0065e430(count, (T*)0);
+        return std__Allocate_3(count, (T*)0);
     }
 };
 template <class T> struct PairVectorVal : GvAuxBase<PairAllocator<T> >
@@ -5856,7 +5857,7 @@ inline O PairMoveBackward(I first, I last, O dest, C cat, M, GvRangeCheckedTag)
     return PairCopyBackward(first, last, dest, cat, GvPtrCat(first, dest), GvRangeCheckedTag());
 }
 // src: GUESS 0x00ac1580 (confidence: low)
-inline PointPair* Object_ProcessAndReturnValue_00ac1580(PointPair* first, PointPair* last, PointPair* dest)
+inline PointPair* stdext__Unchecked_move_backward_9(PointPair* first, PointPair* last, PointPair* dest)
 {
     return PairMoveBackward(GvCheckedBase(first), GvCheckedBase(last), dest, GvIterRandom(first, dest),
                             PairMoveCategory(dest), GvRangeCheckedTag());
@@ -5901,28 +5902,29 @@ template <class T> struct PairInsertionVector : PairVectorVal<T>
         return p + n;
     }
 
-    void ForwardCall_0065dc60(T*, T*);
+    void std_vector__Destroy_4(T*, T*);
     template <class I> T* _Umove(I first, I last, T* dest)
     {
         return PairUncheckedMove(first, last, dest, this->_Alval);
     }
     T* _UmoveSuffix(T* first, T* last, T* dest)
     {
-        return Object_ProcessAndReturnValue_00ac1da0(first, last, dest, this->_Alval);
+        return stdext__Unchecked_uninitialized_move_8(first, last, dest, this->_Alval);
     }
-    void UpdateState_00abe310(GvConstIterator<T> _Where, unsigned int _Count, const T& _Val);
+    void std_vector__Insert_n_9(GvConstIterator<T> _Where, unsigned int _Count, const T& _Val);
 };
 
 // src: GUESS 0x0065dc60 (confidence: low)
-template <class T> inline void PairInsertionVector<T>::ForwardCall_0065dc60(T* first, T* last)
+template <class T> inline void PairInsertionVector<T>::std_vector__Destroy_4(T* first, T* last)
 {
     GvDestroyRange(first, last, this->_Alval);
 }
 
 // @fnv 0x00abe310
+// src: GUESS 0x00abe310 (confidence: high)
 template <class T>
 // src: GUESS 0x00abe310 (confidence: low)
-void PairInsertionVector<T>::UpdateState_00abe310(GvConstIterator<T> _Where, unsigned int _Count, const T& _Val)
+void PairInsertionVector<T>::std_vector__Insert_n_9(GvConstIterator<T> _Where, unsigned int _Count, const T& _Val)
 {
     unsigned int _Capacity = capacity();
     if (_Count == 0)
@@ -5947,14 +5949,14 @@ void PairInsertionVector<T>::UpdateState_00abe310(GvConstIterator<T> _Where, uns
         }
         catch (...)
         {
-            ForwardCall_0065dc60(_Newvec, _Ptr);
+            std_vector__Destroy_4(_Newvec, _Ptr);
             this->_Alval.deallocate(_Newvec, _Capacity);
             throw;
         }
         _Count += size();
         if (_Myfirst != 0)
         {
-            ForwardCall_0065dc60(_Myfirst, _Mylast);
+            std_vector__Destroy_4(_Myfirst, _Mylast);
             this->_Alval.deallocate(_Myfirst, _Myend - _Myfirst);
         }
         _Myend = _Newvec + _Capacity;
@@ -5971,7 +5973,7 @@ void PairInsertionVector<T>::UpdateState_00abe310(GvConstIterator<T> _Where, uns
         }
         catch (...)
         {
-            ForwardCall_0065dc60(_Where._Myptr + _Count, _Mylast + _Count);
+            std_vector__Destroy_4(_Where._Myptr + _Count, _Mylast + _Count);
             throw;
         }
         _Mylast += _Count;
@@ -5982,17 +5984,17 @@ void PairInsertionVector<T>::UpdateState_00abe310(GvConstIterator<T> _Where, uns
         T _Tmp = _Val;
         T* _Oldend = _Mylast;
         _Mylast = _Umove(_Oldend - _Count, _Oldend, _Mylast);
-        Object_ProcessAndReturnValue_00ac1580(_Where._Myptr, _Oldend - _Count, _Oldend);
+        stdext__Unchecked_move_backward_9(_Where._Myptr, _Oldend - _Count, _Oldend);
         LastFill(_Where._Myptr, _Where._Myptr + _Count, _Tmp);
     }
 }
 
-template void PairInsertionVector<PointPair>::UpdateState_00abe310(GvConstIterator<PointPair>, unsigned int, const PointPair&);
+template void PairInsertionVector<PointPair>::std_vector__Insert_n_9(GvConstIterator<PointPair>, unsigned int, const PointPair&);
 
-// inline copy of the unit's StrQ_ad6bb0::FUN_00ad6bb0 (string swap): the original inlined it here
-struct StrQSwap_ad6bb0 : StrQ_ad6bb0
+// inline copy of the unit's std_basic_string_View7::FUN_00ad6bb0 (string swap): the original inlined it here
+struct StrQSwap_ad6bb0 : std_basic_string_View7
 {
-    inline void Swap(StrQ_ad6bb0& other)
+    inline void Swap(std_basic_string_View7& other)
     {
         if (this == &other)
         {
@@ -6016,11 +6018,11 @@ struct StrQSwap_ad6bb0 : StrQ_ad6bb0
 };
 inline void swap(BxString& _Left, BxString& _Right)
 {
-    ((StrQSwap_ad6bb0*)&_Left)->Swap(*(StrQ_ad6bb0*)&_Right);
+    ((StrQSwap_ad6bb0*)&_Left)->Swap(*(std_basic_string_View7*)&_Right);
 }
 // @fnv 0x00ad66e0
-// src: GUESS 0x00ad66e0 (confidence: medium)
-BxString* __cdecl Object_DestroyElementRange_00ad66e0(BxString* _First, BxString* _Last, BxString* _Dest, GvAlloc<BxString>& _Al)
+// src: GUESS 0x00ad66e0 (confidence: high)
+BxString* __cdecl std__Uninit_move(BxString* _First, BxString* _Last, BxString* _Dest, GvAlloc<BxString>& _Al)
 {
     BxString* _Next = _Dest;
     BxString _Val;
@@ -6225,12 +6227,12 @@ struct ElementVector : InsertVectorVal<Element52>
     {
         ThrowVectorTooLong();
     }
-    void UpdateState_00abf210(const_iterator, size_type, const Element52&);
+    void std_vector__Insert_n_11(const_iterator, size_type, const Element52&);
 };
 
 // @fnv 0x00abf210
-// src: GUESS 0x00abf210 (confidence: low)
-void ElementVector::UpdateState_00abf210(const_iterator _Where, size_type _Count, const Element52& _Val)
+// src: GUESS 0x00abf210 (confidence: high)
+void ElementVector::std_vector__Insert_n_11(const_iterator _Where, size_type _Count, const Element52& _Val)
 {
     size_type _Capacity = capacity();
 
@@ -6315,7 +6317,7 @@ struct ResizeText : BxStringVal
     }
     ~ResizeText()
     {
-        fopen_0044a730(true, 0);
+        std_basic_string__Tidy(true, 0);
     }
     char* data()
     {
@@ -6326,7 +6328,7 @@ struct ResizeText : BxStringVal
         BxStrTraits::assign(data()[length = n], char());
     }
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool built, unsigned int n)
+    void std_basic_string__Tidy(bool built, unsigned int n)
     {
         if (!built)
             ;
@@ -6359,7 +6361,7 @@ struct ResizeConstIterator : GvIterBase
         _Set_container(container);
         _Myptr = ptr;
     }
-    ResizeConstIterator& ProcessAndReturnValue_00ac0b80(int offset);
+    ResizeConstIterator& std__Vector_const_iterator_OperatorAddAssign_5(int offset);
     bool operator==(const ResizeConstIterator& other) const
     {
         if (!(_Has_container() && _Same_container(other)))
@@ -6377,7 +6379,7 @@ struct ResizeIterator : ResizeConstIterator
     {}
     ResizeIterator& operator+=(int offset)
     {
-        static_cast<ResizeConstIterator&>(*this).ProcessAndReturnValue_00ac0b80(offset);
+        static_cast<ResizeConstIterator&>(*this).std__Vector_const_iterator_OperatorAddAssign_5(offset);
         return *this;
     }
     ResizeIterator operator+(int offset) const
@@ -6396,13 +6398,13 @@ struct ResizeEntries : GvVector<ResizeEntry>
     {
         return ResizeIterator(_Mylast, this);
     }
-    void UpdateState_00abe310(ResizeConstIterator, unsigned int, const ResizeEntry&);
+    void std_vector__Insert_n_9(ResizeConstIterator, unsigned int, const ResizeEntry&);
     ResizeIterator makeIterator(ResizeConstIterator where) const
     {
         return ResizeIterator(where._Myptr, this);
     }
 // src: GUESS 0x00abb280 (confidence: low)
-    ResizeIterator ProcessAndReturnValue_00abb280(ResizeConstIterator firstArg, ResizeConstIterator lastArg)
+    ResizeIterator std_vector_erase_9(ResizeConstIterator firstArg, ResizeConstIterator lastArg)
     {
         ResizeIterator first = makeIterator(firstArg);
         ResizeIterator last = makeIterator(lastArg);
@@ -6414,23 +6416,23 @@ struct ResizeEntries : GvVector<ResizeEntry>
         }
         return first;
     }
-    void ProcessState_00abb060(unsigned int count, ResizeEntry value);
+    void std_vector_resize_12(unsigned int count, ResizeEntry value);
 };
 
 // @fnv 0x00abb060
-// src: GUESS 0x00abb060 (confidence: low)
-void ResizeEntries::ProcessState_00abb060(unsigned int count, ResizeEntry value)
+// src: XBOX_RETAIL_PDB 0x8281fd10
+void ResizeEntries::std_vector_resize_12(unsigned int count, ResizeEntry value)
 {
     if (size() < count)
-        UpdateState_00abe310(end(), count - size(), value);
+        std_vector__Insert_n_9(end(), count - size(), value);
     else if (count < size())
-        ProcessAndReturnValue_00abb280(begin() + count, end());
+        std_vector_erase_9(begin() + count, end());
 }
 
 namespace fnv_00ad5500 {
-extern int DAT_010a31fc;
-extern int DAT_010a3228;
-extern int DAT_010a3204;
+extern int std_locale_facet_vftable; // src: EXE 0x010a31fc (old: DAT_010a31fc)
+extern int std_codecvt_base_vftable; // src: EXE 0x010a3228 (old: DAT_010a3228)
+extern int codecvt_vftable; // src: EXE 0x010a3204 (old: DAT_010a3204)
 
 namespace std {
 template <class _Elem> struct char_traits
@@ -6510,7 +6512,7 @@ class ObjBase
     int m_refs;
     ObjBase()
     {
-        m_vtbl = &DAT_010a31fc;
+        m_vtbl = &std_locale_facet_vftable;
         m_refs = 0;
     }
 };
@@ -6519,7 +6521,7 @@ class ObjMid : public ObjBase
   public:
     ObjMid()
     {
-        m_vtbl = &DAT_010a3228;
+        m_vtbl = &std_codecvt_base_vftable;
     }
 };
 class ObjNew : public ObjMid
@@ -6527,13 +6529,13 @@ class ObjNew : public ObjMid
   public:
     ObjNew(const TmpCls&)
     {
-        m_vtbl = &DAT_010a3204;
+        m_vtbl = &codecvt_vftable;
     }
 };
 
 // @fnv 0x00ad5500
-// src: GUESS 0x00ad5500 (confidence: low)
-int Object_ProcessAndReturnValue_00ad5500(ObjNew** output, SrcCls* source)
+// src: XBOX_RETAIL_PDB 0x828236c0
+int std_codecvt__Getcat(ObjNew** output, SrcCls* source)
 {
     if (output && !*output)
         *output = new ObjNew(TmpCls(source->GetKName()));
@@ -6820,7 +6822,7 @@ struct FaceBinaryReadReceiver
     virtual void v08();
     virtual void v0c();
     virtual bool v10(void* data, unsigned int size, unsigned int count);
-    void ClearHolders();
+    void BSFaceGenBinaryFile_close();
     bool BSFaceGenBinaryFile_readHeader(void* data, unsigned int size, unsigned int num);
 };
 
@@ -6837,7 +6839,7 @@ bool FaceBinaryReadReceiver::BSFaceGenBinaryFile_readHeader(void* data, unsigned
     if (!v10(data, 1, size * num))
     {
         rdac5e::futSetLastError(1, kPath);
-        ClearHolders();
+        BSFaceGenBinaryFile_close();
         return false;
     }
     return true;
@@ -10147,8 +10149,8 @@ template <class T> struct GvVector : GvVectorVal<T>
 }
 
 // @fnv 0x00ad42e0
-// src: GUESS 0x00ad42e0 (confidence: low)
-plus2ad4::BxString Object_ProcessAndReturnValue_00ad42e0(const plus2ad4::BxString& _Left, const plus2ad4::BxString& _Right)
+// src: GUESS 0x00ad42e0 (confidence: high)
+plus2ad4::BxString std_OperatorAdd(const plus2ad4::BxString& _Left, const plus2ad4::BxString& _Right)
 {
     return plus2ad4::BxString(_Left) += _Right;
 }
@@ -10195,12 +10197,12 @@ struct StateOperations
         width = 0;
         array = 0;
         callbacks = 0;
-        UpdateState_00ac9ff0(0, false);
+        std_ios_base_clear(0, false);
         locale = new localeDEB0;
     }
     static void addStandard(StateOperations*);
 // src: GUESS 0x00ac9ff0 (confidence: low)
-    void UpdateState_00ac9ff0(int value, bool reraise)
+    void std_ios_base_clear(int value, bool reraise)
     {
         state = value & 0x17;
         if ((state & exceptions) == 0)
@@ -10234,7 +10236,7 @@ struct InputIos : StateOperations
         return ParserUseFacet(getloc()).widen(value);
     }
 // src: GUESS 0x00ad0470 (confidence: low)
-    void UpdateState_00ad0470(InputStreambuf<char>* buffer, bool standard)
+    void std_basic_ios_init(InputStreambuf<char>* buffer, bool standard)
     {
         initializeBase();
         streambuf = buffer;
@@ -10249,7 +10251,7 @@ struct InputIos : StateOperations
     }
     void clear(int value = 0, bool reraise = false)
     {
-        StateOperations::UpdateState_00ac9ff0(streambuf == 0 ? value | 4 : value, reraise);
+        StateOperations::std_ios_base_clear(streambuf == 0 ? value | 4 : value, reraise);
     }
     void setstate(int value, bool reraise = false)
     {
@@ -10261,7 +10263,7 @@ struct VersionedDataBlock : virtual InputIos
 {
     VersionedDataBlock(InputStreambuf<char>* buffer, bool standard = false) : count(0)
     {
-        UpdateState_00ad0470(buffer, standard);
+        std_basic_ios_init(buffer, standard);
     }
     virtual ~VersionedDataBlock()
     {}
@@ -10381,7 +10383,7 @@ template <class C> struct InputFilebuf : InputStreambuf<C>
         }
     }
 // src: GUESS 0x00acfab0 (confidence: low)
-    InputFilebuf* UpdateState_00acfab0(const char* name, int mode, int prot)
+    InputFilebuf* std_basic_filebuf_open(const char* name, int mode, int prot)
     {
         _iobuf* opened;
         if (file != 0 || (opened = OpenStream(name, mode, prot)) == 0)
@@ -10392,18 +10394,19 @@ template <class C> struct InputFilebuf : InputStreambuf<C>
     }
 };
 }
-class FUN_00acc6c0 : public input_ctor::VersionedDataBlock
+class std_basic_ifstream : public input_ctor::VersionedDataBlock // src: XBOX_DEBUG_PDB 0x830304b8 (old: FUN_00acc6c0)
 {
   public:
-    FUN_00acc6c0(const char* filename, int mode, int protection);
-    virtual ~FUN_00acc6c0();
+    std_basic_ifstream(const char* filename, int mode, int protection);
+    virtual ~std_basic_ifstream();
     input_ctor::InputFilebuf<char> filebuf;
 };
 // @fnv 0x00acc6c0
+// src: XBOX_DEBUG_PDB 0x830304b8
 // pdb: std::basic_ifstream<char,std::char_traits<char> >::basic_ifstream<char,std::char_traits<char> > | algs.obj | debug, call graph, medium
 // pdb params: _Filename, _Mode, _Prot
-FUN_00acc6c0::FUN_00acc6c0(const char* filename, int mode, int protection) : input_ctor::VersionedDataBlock(&filebuf)
+std_basic_ifstream::std_basic_ifstream(const char* filename, int mode, int protection) : input_ctor::VersionedDataBlock(&filebuf)
 {
-    if (filebuf.UpdateState_00acfab0(filename, mode | 1, protection) == 0)
+    if (filebuf.std_basic_filebuf_open(filename, mode | 1, protection) == 0)
         setstate(2);
 }

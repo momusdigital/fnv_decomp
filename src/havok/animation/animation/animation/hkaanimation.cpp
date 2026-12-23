@@ -15,10 +15,10 @@ typedef unsigned int hkUint32;
 void __stdcall nullsub_85(int)
 {}
 
-struct FUN_00cb0c30_s
+struct hkStringPtr_View14 // src: XBOX_RETAIL_PDB 0x82984a28 (old: FUN_00cb0c30_s)
 {
     char* m_pcString;
-    void UpdateState_00cb0c30(const FUN_00cb0c30_s& kOther) throw();
+    void hkStringPtr_OperatorAssign_2(const hkStringPtr_View14& kOther) throw();
 };
 // pdb: class hkaAnnotationTrack, size 0x10, 2 members
 class hkaAnnotationTrack
@@ -27,12 +27,12 @@ class hkaAnnotationTrack
     struct Annotation
     {
         hkReal m_time; // src: XBOX_RETAIL_PDB +0x0 (old: m_uiCommandId)
-        FUN_00cb0c30_s m_text; // src: XBOX_RETAIL_PDB +0x4 (old: m_pText)
+        hkStringPtr_View14 m_text; // src: XBOX_RETAIL_PDB +0x4 (old: m_pText)
 
         Annotation& operator=(const Annotation& kOther)
         {
             m_time = kOther.m_time;
-            m_text.UpdateState_00cb0c30(kOther.m_text);
+            m_text.hkStringPtr_OperatorAssign_2(kOther.m_text);
             return *this;
         }
     };
@@ -40,7 +40,7 @@ class hkaAnnotationTrack
     ~hkaAnnotationTrack();
     hkaAnnotationTrack& operator=(const hkaAnnotationTrack& other);
 
-    FUN_00cb0c30_s m_trackName; // src: XBOX_RETAIL_PDB +0x0 (old: m_kTrackName)
+    hkStringPtr_View14 m_trackName; // src: XBOX_RETAIL_PDB +0x0 (old: m_kTrackName)
     hkArray<Annotation> m_annotations; // src: XBOX_RETAIL_PDB +0x4 (old: m_kAnnotations)
 };
 class hkaAnimatedReferenceFrame;
@@ -73,7 +73,7 @@ class LocalhkaAnimation : public hkReferencedObject
 
     virtual ~LocalhkaAnimation();
     LocalhkaAnimation(const LocalhkaAnimation& other) throw();
-    int CountAnnotationsInRange(float startTime, float deltaTime);
+    int hkaAnimation_getNumAnnotations(float startTime, float deltaTime);
     hkUint32 GetAnnotationsInRange(hkReal startTime, hkReal deltaTime,
                                   TrackAnnotation* annotations, hkUint32 maxNumAnnotations) const throw();
 
@@ -88,9 +88,10 @@ class LocalhkaAnimation : public hkReferencedObject
 static const double kNegOne = -3.402820018375656e+38;
 
 // @fnv 0x00e2f280
+// src: XBOX_RETAIL_PDB 0x82b3fc60
 // pdb: hkaAnimation::getNumAnnotations | hkaAnimation.obj | retail, vtable slot, high
 // pdb params: startTime, deltaTime
-int LocalhkaAnimation::CountAnnotationsInRange(float startTime, float deltaTime)
+int LocalhkaAnimation::hkaAnimation_getNumAnnotations(float startTime, float deltaTime)
 {
     float to = startTime + deltaTime;
     float wrapped = (to > m_fAnimationDuration) ? (to - m_fAnimationDuration) : kNegOne;

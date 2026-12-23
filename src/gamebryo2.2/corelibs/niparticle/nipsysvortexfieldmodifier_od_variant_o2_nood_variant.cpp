@@ -4,7 +4,7 @@
 
 // src/gamebryo2.2/corelibs/niparticle/nipsysvortexfieldmodifier_od_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysvortexfieldmodifier.cpp
-extern "C" void* g_01202688;
+extern "C" void* NiPSysVortexFieldModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091d80 (old: g_01202688)
 void* __cdecl NiPSysVortexFieldModifier_GetRTTI();
 
 // FUN_00c26de0: NiPSysFieldModifier-style Update with attenuation - per-particle
@@ -26,7 +26,7 @@ struct TPoint3
     }
     bool HasEqualComponents(const TPoint3& kPt) const;
     float FUN_00457990() const;
-    void Unitize_004a0c10();
+    void NiPoint3_Unitize_2();
     TPoint3& ScaleComponents(float fScalar);
     TPoint3& ComputeValue_0063c8a0(const TPoint3& kPt);
 };
@@ -144,7 +144,7 @@ struct TFieldModifier
     void NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pkData);
     void ApplyVortexVelocityWithinDistance(float fTime, TPSysData* pkData);
     void ApplyParticleForces(float fTime, TPSysData* pkData);
-    __declspec(noalias) TPoint3 Object_ProcessAndReturnValue_00c26820(const TPoint3& kFieldPos, const TPoint3& kFieldDir, const TPoint3& kPos);
+    __declspec(noalias) TPoint3 NiPSysVortexFieldModifier_VortexDirection(const TPoint3& kFieldPos, const TPoint3& kFieldDir, const TPoint3& kPos);
 };
 
 // @fnv 0x00c26de0
@@ -192,7 +192,7 @@ void TFieldModifier::NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pk
         NiPoint3 kRotatedDir = static_cast<const NiMatrix3&>(kFieldToPSys.m_Rotate).operator*(
             reinterpret_cast<const NiPoint3&>(m_kLightVector));
         TPoint3& kFieldDir = reinterpret_cast<TPoint3&>(kRotatedDir);
-        kFieldDir.Unitize_004a0c10();
+        kFieldDir.NiPoint3_Unitize_2();
 
         for (unsigned short i = 0; i < pkData->GetShaderParticleCount(); i++)
         {
@@ -207,7 +207,7 @@ void TFieldModifier::NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pk
                 {
                     if (!m_bEnableMaxDistance || fDist <= m_fDistanceLimit)
                     {
-                        TPoint3 kForce = Object_ProcessAndReturnValue_00c26820(kFieldPos, kFieldDir, kPos);
+                        TPoint3 kForce = NiPSysVortexFieldModifier_VortexDirection(kFieldPos, kFieldDir, kPos);
                         if (m_fFieldAttenuation == 0.0f)
                             kForce.ScaleComponents(fDeltaT * m_fInfluence);
                         else

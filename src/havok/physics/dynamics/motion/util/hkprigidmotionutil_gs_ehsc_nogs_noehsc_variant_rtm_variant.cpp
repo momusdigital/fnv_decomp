@@ -37,7 +37,7 @@ static __forceinline float StepReleaseFitscalarCopy(float f)
 
 extern const LocalM128 DAT_01017d10;
 extern const LocalM128 DAT_010cbf80;
-extern const LocalM128 DAT_01268370;
+extern const LocalM128 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 extern const float DAT_010c7948[256];
 extern const double DAT_01011588;
 extern const double DAT_010ce4b0;
@@ -200,8 +200,8 @@ extern "C" void __cdecl hkRigidMotionUtilStep(StepReleaseFitStepArgs args)
         StepReleaseFitMotionState& state = motion->state;
         if (!StepReleaseFitcheckVelocities(motion))
         {
-            motion->linearVelocity = DAT_01268370;
-            motion->angularVelocity = DAT_01268370;
+            motion->linearVelocity = hkTransformIdentity;
+            motion->angularVelocity = hkTransformIdentity;
         }
         LocalM128 center = state.center1;
         const StepReleaseFitStepInfo* info = args.info;

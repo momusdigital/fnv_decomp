@@ -14,7 +14,7 @@ class ExtraDecalRefs : public BSExtraData
 {
 public:
     ExtraDecalRefs();
-    void InitItem_00433db0(TESForm* apOwner);
+    void ExtraDecalRefs_InitItem(TESForm* apOwner);
 
     ReferenceIntersectionData* FindDecalReference(TESObjectREFR*);
     void Copy(BSExtraDataEx* apSource);

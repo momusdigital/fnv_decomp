@@ -12,10 +12,11 @@ struct THREADNAME_INFO
 };
 
 // @fnv 0x00aa2740
+// src: XBOX_RETAIL_PDB 0x82c5a6f0
 // pdb: SetThreadPriority | xthread.obj | retail, call graph, high
 // pdb params: hThread, nPriority
 // pdb locals: Thread
-void __cdecl SetDebuggerThreadName(unsigned long hThread, const char* nPriority)
+void __cdecl crt_SetThreadPriority(unsigned long hThread, const char* nPriority)
 {
     THREADNAME_INFO info;
     info.dwType = 0x1000;

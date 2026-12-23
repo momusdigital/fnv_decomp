@@ -23,7 +23,7 @@ public:
     virtual ~FORenderedMenu();
     virtual void vf1();
     virtual void* v2();
-    virtual void Render_007fba00(void*, void*, Target82*);
+    virtual void FORenderedMenu_Draw(void*, void*, Target82*);
     virtual void vf4();
     virtual bool UpdateScreenEffect();
     virtual bool Pick_007fb790(bool abDown, int a2, int a3);

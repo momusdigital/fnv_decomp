@@ -18,7 +18,7 @@ public:
     virtual void CastImpl(const hkpCdBody* bodyA, const hkpCdBody* bodyB,
                           const void* input, hkpSimpleClosestContactCollector* collector);
 
-    void ProcessEntries_00daf540(const hkpCdBody* bodyA, const hkpCdBody* bodyB,
+    void hkpIterativeLinearCastAgent_linearCast(const hkpCdBody* bodyA, const hkpCdBody* bodyB,
                       const ShapeSweepParameters* input,
                       hkpCdPointCollector* collector,
                       hkpCdPointCollector* startCollector);

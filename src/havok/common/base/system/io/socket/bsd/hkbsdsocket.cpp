@@ -22,28 +22,28 @@ __declspec(noinline) void hkBsdSocket::CloseSocket()
     }
 }
 
-extern int DAT_0102e388;
-extern int DAT_010d5030;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkBsdSocket_vftable; // src: EXE 0x010d5030 (old: DAT_010d5030)
 
 // @fnv 0x00da3080
 __declspec(noinline) void __thiscall hkBsdSocket::Destroy()
 {
-    *(int*)this = (int)&DAT_010d5030;
+    *(int*)this = (int)&hkBsdSocket_vftable;
     this->hkBsdSocket::CloseSocket();
-    *(int*)((char*)this + 0x14) = (int)&DAT_0102e388;
-    *(int*)((char*)this + 8) = (int)&DAT_0102e388;
-    *(int*)this = (int)&DAT_0102e388;
+    *(int*)((char*)this + 0x14) = (int)&hkBaseObject_vftable;
+    *(int*)((char*)this + 8) = (int)&hkBaseObject_vftable;
+    *(int*)this = (int)&hkBaseObject_vftable;
 }
 
-extern "C" void __cdecl FUN_00d2b850(void);
-extern int DAT_010d5030;
+extern "C" void __cdecl hkSocket_Constructor(void);
+extern int hkBsdSocket_vftable; // src: EXE 0x010d5030 (old: DAT_010d5030)
 
-// Calls FUN_00d2b850, sets the vtable to DAT_010d5030 and m_pSocket to param, calls FUN_00da2de0 if param is -1, and returns this.
+// Calls hkSocket_Constructor, sets the vtable to hkBsdSocket_vftable and m_pSocket to param, calls FUN_00da2de0 if param is -1, and returns this.
 // @fnv 0x00da30a0
 void* __thiscall hkBsdSocket::InitWithParam(int param)
 {
-    FUN_00d2b850();
-    *(void**)this = &DAT_010d5030;
+    hkSocket_Constructor();
+    *(void**)this = &hkBsdSocket_vftable;
     m_socket = param;
     if (param == -1)
         createSocket();
@@ -62,10 +62,10 @@ extern "C" int __stdcall FUN_00ee6d5c(int, int, int, int);
 extern "C" int __cdecl FUN_00ee6d50(void);
 
 // @fnv 0x00da2e60
-// src: HAVOK_SRC 0x00da2e60
+// src: XBOX_RETAIL_PDB 0x82a9ae10 (was HAVOK_SRC)
 // pdb: hkBsdSocket::write | hkBsdSocket.obj | retail, vtable slot, high
 // pdb params: buf, nbytes
-int hkBsdSocket::write_00da2e60(int buf, int nbytes)
+int hkBsdSocket::hkBsdSocket_write(int buf, int nbytes)
 {
     int r;
     if (m_socket != -1)
@@ -158,7 +158,7 @@ inline hkStringBuf::~hkStringBuf() throw()
 
 inline hkStringBuf& hkStringBuf::operator=(const char* s)
 {
-    FUN_00d61c10(s);
+    hkStringBuf_OperatorAssign_2(s);
     return *this;
 }
 
@@ -195,12 +195,12 @@ bool hkBsdSocket::SetNonBlocking(bool blocking)
     return !!result;
 }
 
-extern char DAT_01269acc;
+extern char g_defaultPlatformInitOnce; // src: XBOX_RETAIL_PDB 0x8310004c (old: DAT_01269acc)
 extern const char str_010d5004[];
 extern const char str_010d4fdc[];
 int __stdcall WSAStartup_0(unsigned short, void*);
 
-extern hkError* DAT_01268360;
+extern hkError* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
 
 // When the flag is clear, calls FUN_00ee6d86 with 0x202, reports failure, and sets the flag.
 // @fnv 0x00da2ff0
@@ -209,7 +209,7 @@ extern hkError* DAT_01268360;
 // pdb locals: xnsp, wsaData, assertBuf, ostr
 void hkBsdNetworkInit()
 {
-    if (DAT_01269acc == 0)
+    if (g_defaultPlatformInitOnce == 0)
     {
         struct
         {
@@ -220,13 +220,13 @@ void hkBsdNetworkInit()
         {
             unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
             hkOstream& ostr = *reinterpret_cast<hkOstream*>(streamStorage);
-            ostr.FUN_00cb1600(L.buf, 0x200);
+            ostr.hkErrStream_Constructor(L.buf, 0x200);
             ostr.ProcessAndReturnValue_00cc01c0(str_010d5004);
-            if (DAT_01268360->message(3, 0x321825f8, (const char*)L.buf, str_010d4fdc, 0x48))
+            if (hkSingleton_s_instance_2->message(3, 0x321825f8, (const char*)L.buf, str_010d4fdc, 0x48))
                 __debugbreak();
             ostr.FUN_00cc00e0();
         }
-        DAT_01269acc = 1;
+        g_defaultPlatformInitOnce = 1;
     }
 }
 
@@ -311,11 +311,11 @@ typedef hkOstream& (__thiscall *AppendSocketHostMethod)(hkOstream*, const hkStri
 
 // Binds the socket to the given port, sets it to listen with backlog 2, and logs the host name and port.
 // @fnv 0x00da30d0
-// src: HAVOK_LIB 0x00da30d0
+// src: XBOX_RETAIL_PDB 0x82a9b1c0 (was HAVOK_LIB)
 // pdb: hkBsdSocket::listen | hkBsdSocket.obj | retail, unique string literal, high
 // pdb params: port
 // pdb locals: xnHostAddr, local, addrString, option, assertBuf, ostr, reportBuf
-int hkBsdSocket::listen_00da30d0(int port) throw()
+int hkBsdSocket::listen(int port) throw()
 {
     if (createSocket() != 0)
         return 1;
@@ -350,7 +350,7 @@ int hkBsdSocket::listen_00da30d0(int port) throw()
         hkOstream kReportStream(auiReportBuf, sizeof(auiReportBuf));
         reinterpret_cast<AppendSocketHostMethod>(AppendSocketHost)(
             &kReportStream.ProcessAndReturnValue_00cc01c0(str_010d505c), kHost).ProcessAndReturnValue_00cc01c0(str_010d5070).WriteInt(port);
-        DAT_01268360->message(0, -1, (const char*)auiReportBuf, str_010d4fdc, 364);
+        hkSingleton_s_instance_2->message(0, -1, (const char*)auiReportBuf, str_010d4fdc, 364);
     }
     return 0;
 }

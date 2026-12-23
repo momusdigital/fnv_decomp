@@ -22,11 +22,11 @@ typedef void* (__stdcall *DashpotApplyTlsGetter)(unsigned long dwTlsIndex);
 static inline __m128 dashpotApplyBroadcast(float f) { __m128 t = _mm_load_ss(&f); return _mm_shuffle_ps(t,t,0); }
 
 // @fnv 0x00d4da60
-// src: HAVOK_SRC 0x00d4da60
+// src: XBOX_RETAIL_PDB 0x82a39838 (was HAVOK_SRC)
 // pdb: hkpDashpotAction::applyAction | hkpDashpotAction.obj | retail, string-set bridge, high
 // pdb params: stepInfo
 // pdb locals: pb, pa, assertBuf, ostr, negImpulse
-void hkpDashpotAction::applyAction_00d4da60(hkPadSpu<const hkStepInfo*> stepInfo)
+void hkpDashpotAction::applyAction(hkPadSpu<const hkStepInfo*> stepInfo)
 {
     DashpotApplyTlsGetter pfnTls = TlsGetValue;
 
@@ -52,8 +52,8 @@ void hkpDashpotAction::applyAction_00d4da60(hkPadSpu<const hkStepInfo*> stepInfo
     hkpEntity* entityB = m_entityB;
 
     struct DashpotScratch { hkVector4 points[2]; hkVector4 opposite; } scratch;
-    scratch.points[1].setTransformedPos_00c7f640(entityA->m_motion.m_kMotionState.m_transform, m_point[0]);
-    scratch.points[0].setTransformedPos_00c7f640(entityB->m_motion.m_kMotionState.m_transform, m_point[1]);
+    scratch.points[1].hkVector4_setTransformedPos(entityA->m_motion.m_kMotionState.m_transform, m_point[0]);
+    scratch.points[0].hkVector4_setTransformedPos(entityB->m_motion.m_kMotionState.m_transform, m_point[1]);
 
     __m128 relVel = _mm_sub_ps(entityA->m_motion.m_kTranslationalVelocity.m_vComponents, entityB->m_motion.m_kTranslationalVelocity.m_vComponents);
     __m128 dir = _mm_sub_ps(scratch.points[1].m_vComponents, scratch.points[0].m_vComponents);
@@ -67,9 +67,9 @@ void hkpDashpotAction::applyAction_00d4da60(hkPadSpu<const hkStepInfo*> stepInfo
     __m128 dampingVec = _mm_shuffle_ps(damping,damping,0);
     _mm_store_ps(&impulse->x, _mm_add_ps(_mm_mul_ps(dampingVec, relVel), impulse->m_vComponents));
     _mm_store_ps(&scratch.opposite.x, _mm_mul_ps(dashpotApplyBroadcast(DAT_01012054), impulse->m_vComponents));
-    entityA->activate_00c9c1d0();
+    entityA->hkpEntity_activate();
     entityA->m_motion.ApplyImpulseAtPoint(scratch.opposite, scratch.points[1]);
-    entityB->activate_00c9c1d0();
+    entityB->hkpEntity_activate();
     entityB->m_motion.ApplyImpulseAtPoint(*impulse, scratch.points[0]);
 
     {

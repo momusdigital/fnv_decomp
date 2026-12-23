@@ -58,36 +58,37 @@ inline void hkReferencedObject::operator delete(void* p)
 
 // Kept locally: include/hkArrayStreamWriter.h does not declare Reset or Seek.
 
-struct FUN_00d467c0
+struct hkMemoryTrack_View // src: XBOX_RETAIL_PDB 0x82a2f590 (old: FUN_00d467c0)
 {
     void write(const char* data, unsigned int numBytes);
 };
-struct FUN_00d468a0_obj
+struct hkMemoryTrackStreamWriter_View // src: XBOX_RETAIL_PDB 0x82a2f6a0 (old: FUN_00d468a0_obj)
 {
     unsigned int pad[2];
-    FUN_00d467c0* p;
+    hkMemoryTrack_View* p;
     unsigned int WriteToStream(unsigned int mem, unsigned int size);
 };
 // @fnv 0x00d468a0
 // pdb: hkMemoryTrackStreamWriter::write | hkArrayStreamWriter.obj | retail, vtable slot, high
 // pdb params: mem, size
-unsigned int FUN_00d468a0_obj::WriteToStream(unsigned int mem, unsigned int size)
+unsigned int hkMemoryTrackStreamWriter_View::WriteToStream(unsigned int mem, unsigned int size)
 {
     p->write((const char*)mem, size);
     return size;
 }
 
-struct FUN_00d469c0
+struct hkMemoryTrack_View2 // src: XBOX_RETAIL_PDB 0x82a2f7d0 (old: FUN_00d469c0)
 {
     int m0;
     int m1;
     int m2;
     int m3;
     int m4;
-    FUN_00d469c0(int v);
+    hkMemoryTrack_View2(int v);
 };
 // @fnv 0x00d469c0
-FUN_00d469c0::FUN_00d469c0(int v)
+// src: XBOX_RETAIL_PDB 0x82a2f7d0
+hkMemoryTrack_View2::hkMemoryTrack_View2(int v)
 {
     m2 = 0;
     m3 = 0;
@@ -96,22 +97,22 @@ FUN_00d469c0::FUN_00d469c0(int v)
     m0 = v;
 }
 
-struct FUN_00d46b20_inner
+struct hkMemoryTrack_View4 // src: XBOX_RETAIL_PDB 0x82a2f7f0 (old: FUN_00d46b20_inner)
 {
     void Run();
 };
 
-struct FUN_00d46b20_cls
+struct hkMemoryTrackStreamWriter_View2 // src: XBOX_RETAIL_PDB 0x82a2f9c0 (old: FUN_00d46b20_cls)
 {
     int unk00;
     int unk04;
-    FUN_00d46b20_inner* m_08;
+    hkMemoryTrack_View4* m_08;
     void hkMemoryTrackStreamWriter_clear();
 };
 
 // @fnv 0x00d46b20
 // src: HAVOK_SRC 0x00d46b20
-void FUN_00d46b20_cls::hkMemoryTrackStreamWriter_clear()
+void hkMemoryTrackStreamWriter_View2::hkMemoryTrackStreamWriter_clear()
 {
     m_08->Run();
 }
@@ -133,8 +134,8 @@ void FUN_00d46c80_cls::hkMemoryTrackStreamReader_skip(int aiDelta)
     m_0c += aiDelta;
 }
 
-extern int DAT_010cf734;
-struct FUN_00d466e0
+extern int hkMemoryTrackStreamReader_vftable; // src: EXE 0x010cf734 (old: DAT_010cf734)
+struct hkMemoryTrackStreamReader_View // src: XBOX_RETAIL_PDB 0x82a2f438 (old: FUN_00d466e0)
 {
     void* unk00;
     short unk04;
@@ -142,14 +143,15 @@ struct FUN_00d466e0
     int unk08;
     int unk0C;
     int unk10;
-    FUN_00d466e0(int a, int b);
+    hkMemoryTrackStreamReader_View(int a, int b);
 };
-// Initializes the object: sets unk06 to 1, points unk00 at DAT_010cf734, stores b in unk10 and a in unk08, and clears unk0C.
+// Initializes the object: sets unk06 to 1, points unk00 at hkMemoryTrackStreamReader_vftable, stores b in unk10 and a in unk08, and clears unk0C.
 // @fnv 0x00d466e0
-FUN_00d466e0::FUN_00d466e0(int a, int b)
+// src: XBOX_RETAIL_PDB 0x82a2f438
+hkMemoryTrackStreamReader_View::hkMemoryTrackStreamReader_View(int a, int b)
 {
     unk06 = 1;
-    unk00 = &DAT_010cf734;
+    unk00 = &hkMemoryTrackStreamReader_vftable;
     unk10 = b;
     unk08 = a;
     unk0C = 0;
@@ -170,18 +172,19 @@ struct FNVWriter
 };
 extern int DAT_010cc460;
 extern unsigned int __cdecl hkStatisticsCollector_getAllocatedSize(void*, unsigned int);
-struct FUN_00d46770_cls
+struct hkArrayStreamWriter_View4 // src: XBOX_RETAIL_PDB 0x82a2f500 (old: FUN_00d46770_cls)
 {
     int unk00;
     int unk04;
     hkArray<char>* buffer;
-    void WriteBufferToWriter(FNVWriter* collector, int cls);
+    void calcContentStatistics(FNVWriter* collector, int cls);
 };
 // If buffer is set and either unrestricted or the writer allows restricted data, passes its data, used size and computed limit to writer->method14.
 // @fnv 0x00d46770
+// src: XBOX_RETAIL_PDB 0x82a2f500
 // pdb: hkArrayStreamWriter::calcContentStatistics | hkArrayStreamWriter.obj | retail, vtable slot, high
 // pdb params: collector, cls
-void FUN_00d46770_cls::WriteBufferToWriter(FNVWriter* collector, int cls)
+void hkArrayStreamWriter_View4::calcContentStatistics(FNVWriter* collector, int cls)
 {
     hkArray<char>* b = buffer;
     if (b != 0)
@@ -208,12 +211,13 @@ class hkBlockPoolD469
     int m_pTileTemplate;
     hkArray<void*> m_kBlocks;
 
-    void FreeAllChunks();
+    void hkMemoryTrack_clear();
 };
 
 // @fnv 0x00d469e0
+// src: XBOX_RETAIL_PDB 0x82a2f7f0
 // pdb: hkMemoryTrack::clear | hkArrayStreamWriter.obj | retail, object-file run extension, low
-void hkBlockPoolD469::FreeAllChunks()
+void hkBlockPoolD469::hkMemoryTrack_clear()
 {
     for (int i = 0; i < m_kBlocks.m_iElementCount; i++)
         hkDeallocateChunkD469(m_kBlocks.m_data[i], m_iDofCount);
@@ -221,25 +225,25 @@ void hkBlockPoolD469::FreeAllChunks()
     m_pTileTemplate = m_iDofCount;
 }
 
-struct FUN_00d469e0_Obj
+struct hkMemoryTrack_View3 // src: XBOX_RETAIL_PDB 0x82a2f7f0 (old: FUN_00d469e0_Obj)
 {
-    void FreeAllChunks();
+    void hkMemoryTrack_clear();
 };
-struct FUN_00d46be0_Cls
+struct hkMemoryTrack_View5 // src: XBOX_RETAIL_PDB 0x82a2fab8 (old: FUN_00d46be0_Cls)
 {
     int m00;
     int m04;
     int* m08;
     int m0c;
     int m10;
-    void UpdateFields_00d46be0();
+    void hkMemoryTrack_Destructor();
 };
 // @fnv 0x00d46be0
-// src: GUESS 0x00d46be0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a2fab8
 // pdb: hkMemoryTrack::~hkMemoryTrack | hkArrayStreamWriter.obj | retail, object-file run extension, low
-void FUN_00d46be0_Cls::UpdateFields_00d46be0()
+void hkMemoryTrack_View5::hkMemoryTrack_Destructor()
 {
-    reinterpret_cast<FUN_00d469e0_Obj*>(this)->FreeAllChunks();
+    reinterpret_cast<hkMemoryTrack_View3*>(this)->hkMemoryTrack_clear();
     hkMemoryRouter* res = &HavokHeap::hkMemoryRouter_getInstance();
     hkMemoryAllocator* pInner = res->m_heap;
     int v = m10;
@@ -252,7 +256,7 @@ done:
     m10 = 0x80000000;
 }
 
-class FUN_00d46be0_class
+class hkMemoryTrack_View6 // src: XBOX_RETAIL_PDB 0x82a2fab8 (old: FUN_00d46be0_class)
 {
   public:
     int m_00;
@@ -261,31 +265,32 @@ class FUN_00d46be0_class
     int m_0c;
     int m_10;
 
-    void UpdateFields_00d46be0() throw();
-    ~FUN_00d46be0_class() throw()
+    void hkMemoryTrack_Destructor() throw();
+    ~hkMemoryTrack_View6() throw()
     {
-        UpdateFields_00d46be0();
+        hkMemoryTrack_Destructor();
     }
     static void operator delete(void* p) throw()
     {
-        HavokHeap::hkMemoryRouter_getInstance().heap().blockFree(p, sizeof(FUN_00d46be0_class));
+        HavokHeap::hkMemoryRouter_getInstance().heap().blockFree(p, sizeof(hkMemoryTrack_View6));
     }
 };
 
-class FUN_00d46c30 : public hkReferencedObject
+class hkMemoryTrackStreamReader_View2 : public hkReferencedObject // src: EXE 0x010cf734 (old: FUN_00d46c30)
 {
   public:
-    FUN_00d46be0_class* m_track; // src: XBOX_RETAIL_PDB +0x8 (old: m_stream)
+    hkMemoryTrack_View6* m_track; // src: XBOX_RETAIL_PDB +0x8 (old: m_stream)
     int m_offset; // src: XBOX_RETAIL_PDB +0xc (old: m_0c)
     int m_memType; // src: XBOX_RETAIL_PDB +0x10 (old: m_ownership)
 
-    virtual ~FUN_00d46c30() throw();
+    virtual ~hkMemoryTrackStreamReader_View2() throw();
 };
 
 // Destructor that deletes m_stream when m_ownership equals 1.
 // @fnv 0x00d46c30
+// src: XBOX_RETAIL_PDB 0x82a2fb38
 // pdb: hkMemoryTrackStreamReader::~hkMemoryTrackStreamReader | hkArrayStreamWriter.obj | retail, object-file run extension, low
-FUN_00d46c30::~FUN_00d46c30() throw()
+hkMemoryTrackStreamReader_View2::~hkMemoryTrackStreamReader_View2() throw()
 {
     if (m_memType == 1)
         delete m_track;
@@ -321,18 +326,18 @@ State FUN_00d46ca0_Class::hkMemoryTrackStreamReader_isOk()
 }
 
 namespace fnv_00d46cc0 {
-struct FnvCpu_FUN_00d46cc0_CpuObject
+struct hkMemoryTrackStreamReader // src: XBOX_RETAIL_PDB 0x82a2fb38 (old: FnvCpu_FUN_00d46cc0_CpuObject)
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00d46c30();
-    FnvCpu_FUN_00d46cc0_CpuObject* Destroy(unsigned int flags);
+    void hkMemoryTrackStreamReader_Destructor();
+    hkMemoryTrackStreamReader* Destroy(unsigned int flags);
 };
 // @fnv 0x00d46cc0
 // pdb: hkMemoryTrackStreamReader::`scalar deleting destructor' | hkArrayStreamWriter.obj | retail, vtable slot, high
-FnvCpu_FUN_00d46cc0_CpuObject* FnvCpu_FUN_00d46cc0_CpuObject::Destroy(unsigned int flags)
+hkMemoryTrackStreamReader* hkMemoryTrackStreamReader::Destroy(unsigned int flags)
 {
-    FUN_00d46c30();
+    hkMemoryTrackStreamReader_Destructor();
     if (flags & 1)
     {
         hkMemoryRouter* holder = &HavokHeap::hkMemoryRouter_getInstance();
@@ -563,19 +568,19 @@ namespace fnv_00d46a50 {
 struct V46a50Elem
 {
 };
-struct V46a50Owner
+struct hkMemoryTrack // src: XBOX_RETAIL_PDB 0x82a2f590 (old: V46a50Owner)
 {
     void doElem(V46a50Elem* data, int numBytes);
-    void hkMemoryTrack_appendByMove(struct V46a50List* other);
+    void hkMemoryTrack_appendByMove(struct hkMemoryTrack_View7* other);
 };
-struct V46a50List
+struct hkMemoryTrack_View7 // src: XBOX_RETAIL_PDB 0x82a2f7f0 (old: V46a50List)
 {
     int m0;
     int m4;
     V46a50Elem** m_data;
     int m_iElementCount;
     int m_capFlags;
-    void FreeAllChunks();
+    void hkMemoryTrack_clear();
 };
 
 // Processes each stored element with doElem and heap v08, then releases the array buffer and resets the list.
@@ -583,7 +588,7 @@ struct V46a50List
 // src: HAVOK_LIB 0x00d46a50
 // pdb: hkMemoryTrack::appendByMove | hkArrayStreamWriter.obj | retail, upstream name already matches, high
 // pdb params: other
-void V46a50Owner::hkMemoryTrack_appendByMove(V46a50List* other)
+void hkMemoryTrack::hkMemoryTrack_appendByMove(hkMemoryTrack_View7* other)
 {
     int n = other->m_iElementCount;
     for (int i = 0; i < n - 1; i++)
@@ -606,6 +611,6 @@ void V46a50Owner::hkMemoryTrack_appendByMove(V46a50List* other)
         a.bufFree(other->m_data, (other->m_capFlags & 0x3fffffff) * sizeof(V46a50Elem*));
     other->m_data = 0;
     other->m_capFlags = 0x80000000;
-    other->FreeAllChunks();
+    other->hkMemoryTrack_clear();
 }
 }  // namespace fnv_00d46a50

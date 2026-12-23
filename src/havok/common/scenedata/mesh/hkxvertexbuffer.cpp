@@ -102,7 +102,7 @@ public:
     hkUint32 m_uiUInt8DataStride;
     hkxVertexBufferVertexData(FinishingFlag flag)
         : m_kVectorData(flag), m_kFloatData(flag), m_kUInt32Data(flag), m_kUInt16Data(flag), m_kUInt8Data(flag) {}
-    void ResizeVertexData(int count) throw();
+    void hkxVertexBuffer_VertexData_setSize(int count) throw();
     void ClearFields();
     void DestroyArrays();
 };
@@ -142,9 +142,10 @@ __declspec(noinline) void hkxVertexBufferVertexData::ClearFields()
 }
 
 // @fnv 0x00e3e250
+// src: XBOX_RETAIL_PDB 0x82b52c38
 // pdb: hkxVertexBuffer::VertexData::setSize | hkxVertexBuffer.obj | retail, object-file run extension, low
 // pdb params: n
-void hkxVertexBufferVertexData::ResizeVertexData(int aiVertexCount) throw()
+void hkxVertexBufferVertexData::hkxVertexBuffer_VertexData_setSize(int aiVertexCount) throw()
 {
     m_uiVertexCount = aiVertexCount;
     m_kUInt8Data.setSize(m_uiUInt8DataStride * aiVertexCount);
@@ -198,7 +199,7 @@ void hkxVertexBuffer::CopyFrom(const hkxVertexBuffer& kOther, bool bResizeToMatc
     }
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 // @fnv 0x00e3e760
 void hkxVertexBuffer::Destroy()
 {
@@ -214,7 +215,7 @@ void hkxVertexBuffer::Destroy()
     a.m_data = 0;
     a.m_iCapacityState = 0x80000000;
     m_data.DestroyArrays();
-    *(int*)this = (int)(unsigned int)&DAT_0102e388;
+    *(int*)this = (int)(unsigned int)&hkBaseObject_vftable;
 }
 
 // @fnv 0x00e3e7b0

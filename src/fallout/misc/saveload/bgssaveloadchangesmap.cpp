@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define DestroyAndFree DestroyAndFree_fnv_00845580
+#define DestroyAndFree BGSSaveLoadChangesMap_ScalarDeletingDestructor
 
 // fallout/misc/saveload/bgssaveloadchangesmap.cpp: BGSSaveLoadChangesMap, CombatTargetMap, FormChangeRecord, DelStandIn (17 functions)
 
@@ -112,7 +112,7 @@ bool BGSSaveLoadChangesMap::RemoveChangeFlags(unsigned int aiFormID, FormChangeM
     FormChangeRecord* changes = FUN_009a4250(aiFormID);
     if (changes && !changes->flags.Modelloader_GetReferencedThis())
     {
-        changes->FUN_00562210(aiChangeFlags.Modelloader_GetReferencedThis());
+        changes->BGSChangeFlags_RemoveFlags(aiChangeFlags.Modelloader_GetReferencedThis());
         if (((FormChangeMask*)changes)->Modelloader_GetReferencedThis())
             return false;
         if (((TESDataHandlerAccess*)g_dataHandler)->FormIDExists(aiFormID))
@@ -172,21 +172,22 @@ int* __fastcall NiTPointerMap_unsigned_int_BGSFormChanges_NiTPointerMap(int* sel
 
 void __fastcall DeleteAllEntries(void*);
 
-struct FUN_009a5df0
+struct NiTMap_View4 // src: XBOX_DEBUG_PDB 0x82d6ff88 (old: FUN_009a5df0)
 {
     virtual void dummy();
-    ~FUN_009a5df0();
+    ~NiTMap_View4();
 };
 
-struct FUN_00845c00 : FUN_009a5df0
+struct NiTPointerMap_View56 : NiTMap_View4 // src: XBOX_DEBUG_PDB 0x82b75cf0 (old: FUN_00845c00)
 {
-    ~FUN_00845c00();
+    ~NiTPointerMap_View56();
 };
 
 // Destructor that calls DeleteAllEntries on this object.
 // @fnv 0x00845c00
+// src: XBOX_DEBUG_PDB 0x82b75cf0
 // pdb: NiTPointerMap<unsigned int,BGSFormChanges *>::~NiTPointerMap<unsigned int,BGSFormChanges *> | BGSSaveLoadChangesMap.obj | debug, call graph (shared callers), high
-FUN_00845c00::~FUN_00845c00()
+NiTPointerMap_View56::~NiTPointerMap_View56()
 {
     DeleteAllEntries(this);
 }
@@ -203,6 +204,7 @@ struct DelStandIn
 };
 // Runs the destructor, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x00845580
+// src: XBOX_RETAIL_PDB 0x825f4c38
 // pdb: BGSSaveLoadChangesMap::`scalar deleting destructor' | BGSSaveLoadChangesMap.obj | retail, vtable slot, high
 void* DelStandIn::DestroyAndFree(unsigned int flags)
 {
@@ -213,9 +215,9 @@ void* DelStandIn::DestroyAndFree(unsigned int flags)
 }
 }
 
-struct FUN_00845610_shell : public BGSSaveLoadChangesMap
+struct BGSSaveLoadChangesMap_View : public BGSSaveLoadChangesMap // src: XBOX_RETAIL_PDB 0x825f4510 (old: FUN_00845610_shell)
 {
-    void DeleteAllChanges();
+    void RemoveAllChanges();
 };
 
 struct NavMeshVertexMap
@@ -232,9 +234,10 @@ template <class K, class V> struct NiTPointerMapView
 }
 // Iterates the map's entries, deletes each stored change object, then clears the map.
 // @fnv 0x00845610
+// src: XBOX_RETAIL_PDB 0x825f4510
 // pdb: BGSSaveLoadChangesMap::RemoveAllChanges | BGSSaveLoadChangesMap.obj | debug, call graph, medium
 // pdb locals: it, iformID, pchanges
-void FUN_00845610_shell::DeleteAllChanges()
+void BGSSaveLoadChangesMap_View::RemoveAllChanges()
 {
     void* it = ((NavMeshVertexMap*)this)->GetFirstPos();
     while (it)
@@ -332,11 +335,12 @@ class BGSSaveLoadChangesMapBase
   public:
     unsigned int layout[4];
 };
-struct FUN_00845b60 : BGSSaveLoadChangesMapBase
+struct NiTPointerMap_View25 : BGSSaveLoadChangesMapBase // src: XBOX_RETAIL_PDB 0x825f4b48 (old: FUN_00845b60)
 {
-    virtual ~FUN_00845b60();
+    virtual ~NiTPointerMap_View25();
 };
 // @fnv 0x00845b60
+// src: XBOX_RETAIL_PDB 0x825f4b48
 // pdb: NiTPointerMap<unsigned int,BGSFormChanges *>::`scalar deleting destructor' | BGSSaveLoadChangesMap.obj | retail, vtable slot, high
-FUN_00845b60::~FUN_00845b60()
+NiTPointerMap_View25::~NiTPointerMap_View25()
 {}

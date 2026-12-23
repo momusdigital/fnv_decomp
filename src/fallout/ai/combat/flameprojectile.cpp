@@ -15,8 +15,9 @@ struct Flt
 };
 
 // @fnv 0x009b3cb0
+// src: XBOX_DEBUG_PDB 0x82d83280
 // pdb: Projectile::GetPickCache | FlameProjectile.obj | debug, object-file gap fill, medium
-unsigned int __fastcall FlameProjectileGetEffectValue(FlameProjectile* self)
+unsigned int __fastcall Projectile_GetPickCache(FlameProjectile* self)
 {
     return ((Flt*)((char*)self + 0x11c))->operator unsigned int();
 }
@@ -24,10 +25,10 @@ unsigned int __fastcall FlameProjectileGetEffectValue(FlameProjectile* self)
 
 // Loads the base BeamProjectile data, then reads two 4-byte values from the buffer into this+0x150 and this+0x154.
 // @fnv 0x009b3f00
-// src: XBOX_PDB 0x009b3f00
+// src: XBOX_RETAIL_PDB 0x82723968 (was XBOX_PDB)
 // pdb: FlameProjectile::LoadGame | FlameProjectile.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void FlameProjectile::LoadGame_009b3f00(BGSLoadFormBuffer* apLoadGameBuffer)
+void FlameProjectile::FlameProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<BeamProjectile*>(this)->BeamProjectile::LoadProjectile(apLoadGameBuffer);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x150, 4);
@@ -36,23 +37,23 @@ void FlameProjectile::LoadGame_009b3f00(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // Calls the base Projectile load routine, then zeroes the two floats at offsets 0x150 and 0x154.
 // @fnv 0x009b3f50
-// src: COMMUNITY 0x009b3f50
+// src: XBOX_RETAIL_PDB 0x827239c8 (was COMMUNITY)
 // pdb: FlameProjectile::Revert | FlameProjectile.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void FlameProjectile::RevertBGS_009b3f50(BGSLoadFormBuffer* apLoadGameBuffer)
+void FlameProjectile::FlameProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::RevertBGS_009c58e0(apLoadGameBuffer);
+    Projectile::Projectile_Revert(apLoadGameBuffer);
     *(float*)((char*)this + 0x150) = 0.0f;
     *(float*)((char*)this + 0x154) = 0.0f;
 }
 
 // placeholder declarations
-struct FUN_005de0a0_shell
+struct Projectile_View13 // src: XBOX_DEBUG_PDB 0x827a0c90 (old: FUN_005de0a0_shell)
 {
     void Projectile_SetFlag(int, int);
 };
 
-struct FUN_009bda10_shell
+struct Projectile_View24 // src: XBOX_RETAIL_PDB 0x82735020 (old: FUN_009bda10_shell)
 {
     void Projectile_Initialize();
 };
@@ -62,14 +63,14 @@ struct FUN_009bda10_shell
 // pdb: FlameProjectile::Initialize | FlameProjectile.obj | debug, object-file gap fill, medium
 void __fastcall FlameProjectileConfigureFlags(FlameProjectile* self)
 {
-    ((FUN_005de0a0_shell*)self)->Projectile_SetFlag(0x10, 0);
-    ((FUN_005de0a0_shell*)self)->Projectile_SetFlag(1, 0);
-    ((FUN_005de0a0_shell*)self)->Projectile_SetFlag(2, 0);
-    ((FUN_005de0a0_shell*)self)->Projectile_SetFlag(8, 1);
-    ((FUN_005de0a0_shell*)self)->Projectile_SetFlag(0x20, 0);
-    ((FUN_005de0a0_shell*)self)->Projectile_SetFlag(0x80, 1);
-    ((FUN_005de0a0_shell*)self)->Projectile_SetFlag(0x100, 1);
-    ((FUN_009bda10_shell*)self)->Projectile_Initialize();
+    ((Projectile_View13*)self)->Projectile_SetFlag(0x10, 0);
+    ((Projectile_View13*)self)->Projectile_SetFlag(1, 0);
+    ((Projectile_View13*)self)->Projectile_SetFlag(2, 0);
+    ((Projectile_View13*)self)->Projectile_SetFlag(8, 1);
+    ((Projectile_View13*)self)->Projectile_SetFlag(0x20, 0);
+    ((Projectile_View13*)self)->Projectile_SetFlag(0x80, 1);
+    ((Projectile_View13*)self)->Projectile_SetFlag(0x100, 1);
+    ((Projectile_View24*)self)->Projectile_Initialize();
 }
 
 // The shared header has no save declaration. A value argument keeps the
@@ -80,9 +81,10 @@ struct FlameProjectileSaveArgs
 };
 
 // @fnv 0x009b3eb0
+// src: XBOX_RETAIL_PDB 0x82723900
 // pdb: FlameProjectile::SaveGame | FlameProjectile.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
-void __fastcall FlameProjectileSave(FlameProjectile* self, FlameProjectileSaveArgs args)
+void __fastcall FlameProjectile_SaveGame(FlameProjectile* self, FlameProjectileSaveArgs args)
 {
     reinterpret_cast<BeamProjectile*>(self)->BeamProjectile::SaveProjectile(args.buffer);
     args.buffer->SaveData((char*)self + 0x150, 4, 0);
@@ -93,11 +95,11 @@ void __fastcall FlameProjectileSave(FlameProjectile* self, FlameProjectileSaveAr
 // pdb: GrenadeProjectile::~GrenadeProjectile | GrenadeProjectile.obj | debug, object-file run extension, low
 void __fastcall FlameProjectileReset(FlameProjectile* self)
 {
-    self->FUN_009bc470();
+    self->Projectile_Destructor();
 }
 
 namespace fnv_005de0a0 {
-struct FUN_005de0a0_shell
+struct Projectile_View13 // src: XBOX_DEBUG_PDB 0x827a0c90 (old: FUN_005de0a0_shell)
 {
     char _pad[0xc8];
     unsigned int m_flags;
@@ -107,7 +109,7 @@ struct FUN_005de0a0_shell
 // Sets or clears the given flag bits in m_flags depending on abSet.
 // @fnv 0x005de0a0
 // src: XBOX_PDB 0x005de0a0
-void FUN_005de0a0_shell::Projectile_SetFlag(unsigned int aFlags, bool abSet)
+void Projectile_View13::Projectile_SetFlag(unsigned int aFlags, bool abSet)
 {
     if (abSet)
         m_flags |= aFlags;
@@ -127,17 +129,18 @@ struct Particle
 
 bool __cdecl NiObject_IsKindOf(RTTI const* rtti, NiObject* object);
 
-extern void* g_01202560;
-extern int g_01202500_arg1;
+extern void* BSStripParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83091b80 (old: g_01202560)
+extern int NiPSysMeshEmitter_ms_RTTI_arg1;
 extern double _DAT_01012060;
 
-float GetMaxParticleGlobalValue(NiNode* apObject);
+float FlameProjectile_FindFlameConeAngle(NiNode* apObject);
 
 // @fnv 0x009b3da0
+// src: XBOX_RETAIL_PDB 0x82723d58
 // pdb: FlameProjectile::FindFlameConeAngle | FlameProjectile.obj | retail, object-file run extension, high
 // pdb params: apObject
 // pdb locals: fresult, pnode, pparticles, i, pmodifier, pemitter, fangle
-float GetMaxParticleGlobalValue(NiNode* apObject)
+float FlameProjectile_FindFlameConeAngle(NiNode* apObject)
 {
     float result = 0.0f;
 
@@ -145,7 +148,7 @@ float GetMaxParticleGlobalValue(NiNode* apObject)
     {
         NiNode* root;
 
-        if (NiObject_IsKindOf(reinterpret_cast<RTTI const*>(&g_01202560), apObject))
+        if (NiObject_IsKindOf(reinterpret_cast<RTTI const*>(&BSStripParticleSystem_ms_RTTI), apObject))
         {
             Particle* particle = reinterpret_cast<Particle*>(apObject);
 
@@ -153,7 +156,7 @@ float GetMaxParticleGlobalValue(NiNode* apObject)
             {
                 NiObject* object = particle->GetByIndex(i);
 
-                if (object && NiObject_IsKindOf(reinterpret_cast<RTTI const*>(&g_01202500_arg1), object))
+                if (object && NiObject_IsKindOf(reinterpret_cast<RTTI const*>(&NiPSysMeshEmitter_ms_RTTI_arg1), object))
                 {
                     TESGlobal* global = reinterpret_cast<TESGlobal*>(object);
                     result = global->GetValue();
@@ -167,7 +170,7 @@ float GetMaxParticleGlobalValue(NiNode* apObject)
         {
             for (unsigned int i = 0; i < root->GetNumChildren(); ++i)
             {
-                float childValue = GetMaxParticleGlobalValue(reinterpret_cast<NiNode*>(root->GetAt(i)));
+                float childValue = FlameProjectile_FindFlameConeAngle(reinterpret_cast<NiNode*>(root->GetAt(i)));
 
                 if (childValue > result)
                     result = childValue;
@@ -180,15 +183,15 @@ float GetMaxParticleGlobalValue(NiNode* apObject)
 
 } // namespace flame_particle
 
-using flame_particle::GetMaxParticleGlobalValue;
+using flame_particle::FlameProjectile_FindFlameConeAngle;
 
 struct FloatMatrix3
 {
     float xx, xy, xz;
     float yx, yy, yz;
     float zx, zy, zz;
-    int FUN_004b45b0();
-    FloatMatrix3* FUN_0043f8d0(int);
+    int NiMatrix3_Inverse();
+    FloatMatrix3* NiMatrix3_OperatorMultiply(int);
 };
 struct GameNode
 {
@@ -332,18 +335,19 @@ struct OtherNode
 typedef GameNode*(__thiscall* NodeGetter)(void*);
 typedef void(__thiscall* VectorSetter)(GameNode*, NiPoint3*);
 typedef GameNode*(__thiscall* SecondaryGetter)(void*);
-float GetMaxParticleGlobalValue(GameNode*);
+float FlameProjectile_FindFlameConeAngle(GameNode*);
 extern double _DAT_0106b9e8;
 struct ProjectileObject
 {
     OtherNode* Projectile_GetShooter();
-    void UpdateProjectileNode();
+    void FlameProjectile_Process3D();
 };
 // Gets the projectile's node and secondary node, sets a zero vector on the node, copies a matrix into this+0x94, and stores a scaled value at this+0x154.
 // @fnv 0x009b3320
+// src: XBOX_RETAIL_PDB 0x82723e90
 // pdb: FlameProjectile::Process3D | FlameProjectile.obj | retail, vtable slot, high
 // pdb locals: pav, pfireNode, UpdateData
-void ProjectileObject::UpdateProjectileNode()
+void ProjectileObject::FlameProjectile_Process3D()
 {
     GameNode* node = ((NodeGetter)(*reinterpret_cast<void***>(this))[0x1d0 / 4])(this);
     if (node)
@@ -353,20 +357,20 @@ void ProjectileObject::UpdateProjectileNode()
         {
             // Reserve storage without invoking NiPoint3's separate default constructor.
             float vec[sizeof(NiPoint3) / sizeof(float)];
-            reinterpret_cast<NiPoint3*>(vec)->FUN_0043d410(0.0f, 0, 0);
+            reinterpret_cast<NiPoint3*>(vec)->NiUpdateData_Constructor(0.0f, 0, 0);
             ((VectorSetter)(*reinterpret_cast<void***>(node))[0xb8 / 4])(node, reinterpret_cast<NiPoint3*>(vec));
             FloatMatrix3 firstMatrix;
             FloatMatrix3 second;
             *reinterpret_cast<FloatMatrix3*>(reinterpret_cast<char*>(this) + 0x94) = *(
-                ((NodeGetter)(*reinterpret_cast<void***>(this))[0x1d0 / 4])(this)->NiAVObject_GetWorldRotate(&second)->FUN_0043f8d0(
-                    secondary->NiAVObject_GetWorldRotate(&firstMatrix)->FUN_004b45b0()));
+                ((NodeGetter)(*reinterpret_cast<void***>(this))[0x1d0 / 4])(this)->NiAVObject_GetWorldRotate(&second)->NiMatrix3_OperatorMultiply(
+                    secondary->NiAVObject_GetWorldRotate(&firstMatrix)->NiMatrix3_Inverse()));
         }
         *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x154) =
-            GetMaxParticleGlobalValue(node) * _DAT_0106b9e8;
+            FlameProjectile_FindFlameConeAngle(node) * _DAT_0106b9e8;
     }
 }
 
-struct FUN_00717e50_shell;
+struct FOHUDEffectManager_View3;
 struct ProjMgr;
 struct ProjObj
 {
@@ -509,7 +513,7 @@ struct ProjObj
     virtual void v136();
     virtual unsigned char v137();
 };
-struct FUN_004181e0_shell
+struct Actor_View85 // src: XBOX_DEBUG_PDB 0x824c3c88 (old: FUN_004181e0_shell)
 {
     unsigned int FUN_004181e0();
 };
@@ -521,7 +525,7 @@ struct FUN_005be5c0_shell
 {
     unsigned int ProcessArray_GetProcessLevelTail();
 };
-struct FUN_00968670_shell
+struct ProcessArray_View3 // src: XBOX_DEBUG_PDB 0x82771ea8 (old: FUN_00968670_shell)
 {
     ProjObj* ProcessArray_GetItem();
 };
@@ -530,11 +534,11 @@ struct ProjMgr
     unsigned int ProcessArray_GetProcessLevelTail();
     ProjObj* ProcessArray_GetItem();
 };
-struct FUN_00717e50_shell
+struct FOHUDEffectManager_View3 // src: XBOX_DEBUG_PDB 0x829c5178 (old: FUN_00717e50_shell)
 {
-    ProjMgr* FUN_00717e50(unsigned int index);
+    ProjMgr* FOHUDEffectManager_GetPacker(unsigned int index);
 };
-extern FUN_00717e50_shell DAT_011e0e80;
+extern FOHUDEffectManager_View3 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 
 // Scans the project manager's objects for one whose v137 is set and whose FUN_004181e0 equals b and FUN_00874480 equals a, returning the first match or null.
 // @fnv 0x009bd780
@@ -545,15 +549,15 @@ extern FUN_00717e50_shell DAT_011e0e80;
 ProjObj* Projectile_FindExistingProjectile(unsigned int apShooter, unsigned int apBase)
 {
     ProjObj* result = 0;
-    for (unsigned int i = 0; result == 0 && i < DAT_011e0e80.FUN_00717e50(0)->ProcessArray_GetProcessLevelTail(); ++i)
+    for (unsigned int i = 0; result == 0 && i < ReferenceProcessLists.FOHUDEffectManager_GetPacker(0)->ProcessArray_GetProcessLevelTail(); ++i)
     {
-        ProjObj* pObj = DAT_011e0e80.FUN_00717e50(i)->ProcessArray_GetItem();
+        ProjObj* pObj = ReferenceProcessLists.FOHUDEffectManager_GetPacker(i)->ProcessArray_GetItem();
         if (pObj != 0)
         {
             if (pObj->v137() != 0)
             {
                 ProjObj* pCandidate = pObj;
-                if (((FUN_004181e0_shell*)pCandidate)->FUN_004181e0() == apBase)
+                if (((Actor_View85*)pCandidate)->FUN_004181e0() == apBase)
                 {
                     if (((FUN_00874480_shell*)pCandidate)->Projectile_GetShooter() == apShooter)
                     {
@@ -642,15 +646,15 @@ struct HitEntry9B3
     int m_iArrayLength;
 };
 
-class HitNode9B3
+class NiPoint3_View44 // src: XBOX_DEBUG_PDB 0x824bfbe0 (old: HitNode9B3)
 {
   public:
     bool IsEmpty();
     HitEntry9B3** GetItem();
-    HitNode9B3* GetNext();
+    NiPoint3_View44* GetNext();
 
     HitEntry9B3* m_pkItem;
-    HitNode9B3* m_pkNext;
+    NiPoint3_View44* m_pkNext;
 };
 
 class ProjectileBase9B3;
@@ -669,14 +673,15 @@ struct FlameProjectileHitArgs
 };
 
 // @fnv 0x009b3cd0
+// src: XBOX_RETAIL_PDB 0x82723c50
 // pdb: FlameProjectile::AddImpact | FlameProjectile.obj | retail, vtable slot, high
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial
 // pdb locals: plist
-bool __fastcall FlameProjectileCanProcessHit(FlameProjectile* self, FlameProjectileHitArgs args)
+bool __fastcall FlameProjectile_AddImpact(FlameProjectile* self, FlameProjectileHitArgs args)
 {
     if (Projectile_IsValidImpact(args.pkTarget, args.iPart, self, reinterpret_cast<ProjectileBase9B3*>(self->GetProjectileBase())))
     {
-        HitNode9B3* pkNode = reinterpret_cast<HitNode9B3*>(&self->kImpacts);
+        NiPoint3_View44* pkNode = reinterpret_cast<NiPoint3_View44*>(&self->kImpacts);
         while (pkNode && !pkNode->IsEmpty())
         {
             if (args.pkTarget == (*pkNode->GetItem())->m_pkRef)

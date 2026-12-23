@@ -154,7 +154,7 @@ TESObjectIMOD::TESObjectIMOD()
 void TESObjectIMOD::LoadGameLegacy(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     TESForm::LoadGameLegacy(aiFlags, aiCurrentFlags);
-    TESValueForm::LoadGame_0048ea10(aiFlags, aiCurrentFlags);
+    TESValueForm::TESValueForm_LoadGame(aiFlags, aiCurrentFlags);
 }
 
 // @fnv 0x0051a630
@@ -196,7 +196,7 @@ unsigned short TESObjectIMOD::GetSaveSizeLegacy(unsigned int aiFlags)
 void TESObjectIMOD::SaveGameLegacy(unsigned int aiFlags)
 {
     TESForm::SaveGameLegacy(aiFlags);
-    TESValueForm::SaveGame_0048e9e0(aiFlags);
+    TESValueForm::TESValueForm_SaveGame(aiFlags);
 }
 
 // @fnv 0x0051a600
@@ -205,7 +205,7 @@ void TESObjectIMOD::SaveGameLegacy(unsigned int aiFlags)
 void TESObjectIMOD::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESForm::SaveGame(apSaveGameBuffer);
-    TESValueForm::SaveGameBGS_0048ea40(apSaveGameBuffer);
+    TESValueForm::TESValueForm_SaveGame_2(apSaveGameBuffer);
 }
 
 // @fnv 0x0051a420
@@ -213,7 +213,7 @@ void TESObjectIMOD::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 void TESObjectIMOD::SaveRecord()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::TESFullName_Save();
     reinterpret_cast<TESModelRecordWriter*>(reinterpret_cast<char*>(this) + 0x3c)->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
     TESIcon::Save(0x4e4f4349);
     BGSMessageIcon::Save(0x4f43494d);
@@ -259,7 +259,7 @@ TESObjectIMOD::~TESObjectIMOD()
     Shutdown();
 }
 
-struct FUN_0051a840 : TESBoundObject,
+struct TESObjectMISC_View2 : TESBoundObject, // src: XBOX_RETAIL_PDB 0x82340e30 (old: FUN_0051a840)
                       TESFullName,
                       TESModelTextureSwap,
                       TESIcon,
@@ -270,12 +270,13 @@ struct FUN_0051a840 : TESBoundObject,
                       BGSMessageIcon,
                       BGSPickupPutdownSounds
 {
-    virtual ~FUN_0051a840();
+    virtual ~TESObjectMISC_View2();
     void FUN_00483710();
 };
 // @fnv 0x0051a840
+// src: XBOX_RETAIL_PDB 0x82340e30
 // pdb: TESObjectMISC::~TESObjectMISC | TESObjectMISC.obj | retail, call graph (shared callers), high
-FUN_0051a840::~FUN_0051a840()
+TESObjectMISC_View2::~TESObjectMISC_View2()
 {
     FUN_00483710();
 }

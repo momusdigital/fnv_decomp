@@ -155,13 +155,13 @@ TESSound* FUN_004fd3a0_shell::TESChallenge_GetFormOne()
     return *(TESSound**)((char*)this + 0x74);
 }
 
-extern int DAT_01029ee0;
+extern int BGSOpenCloseForm_vftable; // src: EXE 0x01029ee0 (old: DAT_01029ee0)
 
 // @fnv 0x00510620
 // src: EXE 0x00510620
 void* __fastcall BGSOpenCloseForm_BGSOpenCloseForm(void** pThis)
 {
-    *pThis = &DAT_01029ee0;
+    *pThis = &BGSOpenCloseForm_vftable;
     return pThis;
 }
 
@@ -193,14 +193,15 @@ const char* __fastcall TESSound_GetFilename(char* apObject)
 }
 
 void _Deallocate(void*);
-struct Holder005105F0 : TESObjectACTI
+struct TESObjectACTI_View9 : TESObjectACTI // src: XBOX_RETAIL_PDB 0x82338868 (old: Holder005105F0)
 {
-    void* FUN_005105f0(unsigned int);
+    void* TESObjectACTI_ScalarDeletingDestructor(unsigned int);
 };
 // Destructs the TESObjectACTI base and, when flags has bit 0 set, deallocates this object; returns this.
 // @fnv 0x005105f0
+// src: XBOX_RETAIL_PDB 0x82338868
 // pdb: TESObjectACTI::`scalar deleting destructor' | TESObjectACTI.obj | retail, vtable slot, high
-void* Holder005105F0::FUN_005105f0(unsigned int flags)
+void* TESObjectACTI_View9::TESObjectACTI_ScalarDeletingDestructor(unsigned int flags)
 {
     this->TESObjectACTI::~TESObjectACTI();
     if (flags & 1)
@@ -208,7 +209,7 @@ void* Holder005105F0::FUN_005105f0(unsigned int flags)
     return this;
 }
 
-struct FUN_00484d60_holder
+struct TESForm_View65 // src: XBOX_DEBUG_PDB 0x82594408 (confidence: medium) (old: FUN_00484d60_holder)
 {
     void SaveIfChanged(BGSSaveFormBuffer*);
 };
@@ -216,7 +217,7 @@ struct FNStub
 {
     const char* GetFullName() const;
 };
-struct FUN_00511860_holder
+struct TESObjectACTI_View7 // src: XBOX_RETAIL_PDB 0x82337e28 (old: FUN_00511860_holder)
 {
     void TESObjectACTI_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
@@ -225,9 +226,9 @@ struct FUN_00511860_holder
 // pdb: TESObjectACTI::SaveGame | TESObjectACTI.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: pfullname
-void FUN_00511860_holder::TESObjectACTI_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void TESObjectACTI_View7::TESObjectACTI_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    ((FUN_00484d60_holder*)this)->SaveIfChanged(apSaveGameBuffer);
+    ((TESForm_View65*)this)->SaveIfChanged(apSaveGameBuffer);
     if (((BGSLoadFormBuffer*)apSaveGameBuffer)->GetChangeFlags(4).operator bool())
     {
         const char* pfullname = ((FNStub*)((char*)this + 0x30))->GetFullName();
@@ -241,21 +242,22 @@ struct QBase
     char _pad[44];
     QBase(int);
 };
-struct FUN_00837250 : QBase
+struct RadioConvTask_View : QBase // src: EXE 0x0107cf18 (old: FUN_00837250)
 {
     int field_30;
-    FUN_00837250(unsigned int iflags);
+    RadioConvTask_View(unsigned int iflags);
 };
 // Calls the QBase constructor with 0 and stores the given flags in field_30.
 // @fnv 0x00837250
+// src: XBOX_DEBUG_PDB 0x82b5d4d0
 // pdb: RadioConvTask::RadioConvTask | FalloutRadio.obj | debug, object-file run extension, low
 // pdb params: apStation
-FUN_00837250::FUN_00837250(unsigned int auiFlags) : QBase(0)
+RadioConvTask_View::RadioConvTask_View(unsigned int auiFlags) : QBase(0)
 {
     field_30 = auiFlags;
 }
 
-struct FUN_005110e0_Holder
+struct TESObjectACTI_View6 // src: XBOX_DEBUG_PDB 0x826717f8 (old: FUN_005110e0_Holder)
 {
     char _pad[0x88];
     BSStringT<char> m_88;
@@ -264,12 +266,12 @@ struct FUN_005110e0_Holder
 // Returns the BSStringT<char> member at offset 0x88 of the holder.
 // @fnv 0x005110e0
 // pdb: TESObjectACTI::GetActivationString | TESObjectACTI.obj | debug, call graph, high
-BSStringT<char> FUN_005110e0_Holder::GetString()
+BSStringT<char> TESObjectACTI_View6::GetString()
 {
     return m_88;
 }
 
-struct FUN_00510770_shell : public TESObjectACTI
+struct TESObjectACTI_View5 : public TESObjectACTI // src: XBOX_RETAIL_PDB 0x823376f0 (old: FUN_00510770_shell)
 {
     void TESObjectACTI_InitItem();
 };
@@ -298,7 +300,7 @@ void TESModelTextureSwapInitItemProxy::InitItem(TESForm* apOwner)
 // src: XBOX_PDB 0x00510770
 // pdb: TESObjectACTI::InitItem | TESObjectACTI.obj | retail, string-set bridge, high
 // pdb locals: itempint
-void FUN_00510770_shell::TESObjectACTI_InitItem()
+void TESObjectACTI_View5::TESObjectACTI_InitItem()
 {
     if (IsFormInitialized())
         return;
@@ -411,16 +413,16 @@ bool ACTIView::TESObjectACTI_Compare(TESForm* apCompare)
 
 struct SoundId
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int TESForm_GetFormID();
 };
-struct Chunk487010
+struct TESFullName_View2 // src: XBOX_RETAIL_PDB 0x822ce0f0 (old: Chunk487010)
 {
     int unk00;
     int unk04;
     int unk08;
-    void Save_00487010();
+    void TESFullName_Save();
 };
-struct Chunk48a520
+struct TESModelTextureSwap_View2 // src: XBOX_RETAIL_PDB 0x822d1968 (old: Chunk48a520)
 {
     int unk00;
     int unk04;
@@ -432,21 +434,21 @@ struct Chunk48a520
     int unk1C;
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct Chunk48cca0
+struct TESScriptableForm_View // src: XBOX_RETAIL_PDB 0x822d39c0 (old: Chunk48cca0)
 {
     int unk00;
     int unk04;
     int unk08;
-    void Save_0048cca0();
+    void TESScriptableForm_Save();
 };
-struct Chunk477f20
+struct BGSDestructibleObjectForm_View2 // src: XBOX_RETAIL_PDB 0x822bebf8 (old: Chunk477f20)
 {
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void TESForm_AddChunk_4(unsigned int, unsigned int);
 void TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 
 struct ActiSave
@@ -463,10 +465,10 @@ struct ActiSave
     int unk24;
     int unk28;
     int unk2C;
-    Chunk487010 name30;
-    Chunk48a520 model3c;
-    Chunk48cca0 script5c;
-    Chunk477f20 destruct68;
+    TESFullName_View2 name30;
+    TESModelTextureSwap_View2 model3c;
+    TESScriptableForm_View script5c;
+    BGSDestructibleObjectForm_View2 destruct68;
     SoundId* m_pSoundEffect;
     SoundId* m_pLoopSound;
     SoundId* pRadioTemplate;
@@ -487,34 +489,34 @@ struct ActiSave
 void ActiSave::Save()
 {
     BeginFormRecord();
-    name30.Save_00487010();
+    name30.TESFullName_Save();
     model3c.ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    script5c.Save_0048cca0();
-    destruct68.FUN_00477f20();
+    script5c.TESScriptableForm_Save();
+    destruct68.BGSDestructibleObjectForm_Save();
     if (m_pSoundEffect)
     {
-        unsigned int uiSoundId = m_pSoundEffect->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e53, uiSoundId);
+        unsigned int uiSoundId = m_pSoundEffect->TESForm_GetFormID();
+        TESForm_AddChunk_4(0x4d414e53, uiSoundId);
     }
     if (m_pLoopSound)
     {
-        unsigned int uiSoundId = m_pLoopSound->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e56, uiSoundId);
+        unsigned int uiSoundId = m_pLoopSound->TESForm_GetFormID();
+        TESForm_AddChunk_4(0x4d414e56, uiSoundId);
     }
     if (pRadioTemplate)
     {
-        unsigned int uiSoundId = pRadioTemplate->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e49, uiSoundId);
+        unsigned int uiSoundId = pRadioTemplate->TESForm_GetFormID();
+        TESForm_AddChunk_4(0x4d414e49, uiSoundId);
     }
     if (m_pWaterForm)
     {
-        unsigned int uiSoundId = m_pWaterForm->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e57, uiSoundId);
+        unsigned int uiSoundId = m_pWaterForm->TESForm_GetFormID();
+        TESForm_AddChunk_4(0x4d414e57, uiSoundId);
     }
     if (m_pTalkingActivator)
     {
-        unsigned int uiSoundId = m_pTalkingActivator->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e52, uiSoundId);
+        unsigned int uiSoundId = m_pTalkingActivator->TESForm_GetFormID();
+        TESForm_AddChunk_4(0x4d414e52, uiSoundId);
     }
     if (m_kActivationPrompt.Length() > 0)
     {
@@ -523,11 +525,11 @@ void ActiSave::Save()
     FinishSave();
 }
 
-struct FUN_00489100_cls
+struct TESFullName_View4 // src: XBOX_DEBUG_PDB 0x824ade70 (old: FUN_00489100_cls)
 {
-    void FUN_00489100(const char* apFullName);
+    void TESFullName_SetFullName(const char* apFullName);
 };
-struct S_005118c0
+struct TESObjectACTI_View2 // src: XBOX_RETAIL_PDB 0x82337e90 (old: S_005118c0)
 {
     int unk00;
     int unk04;
@@ -541,8 +543,8 @@ struct S_005118c0
     int unk24;
     int unk28;
     int unk2c;
-    FUN_00489100_cls unk30;
-    void FUN_00484da0(BGSLoadFormBuffer* apLoadGameBuffer);
+    TESFullName_View4 unk30;
+    void TESForm_LoadGame_2(BGSLoadFormBuffer* apLoadGameBuffer);
     void TESObjectACTI_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 // Reads a flag from the stream, and if set reads a string into buf and stores it in unk30.
@@ -551,22 +553,22 @@ struct S_005118c0
 // pdb: TESObjectACTI::LoadGame | TESObjectACTI.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: pfullname
-void S_005118c0::TESObjectACTI_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESObjectACTI_View2::TESObjectACTI_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     char buf[260];
-    FUN_00484da0(apLoadGameBuffer);
+    TESForm_LoadGame_2(apLoadGameBuffer);
     if (apLoadGameBuffer->GetChangeFlags(4).operator bool())
     {
         apLoadGameBuffer->LoadString(buf);
-        unk30.FUN_00489100(buf);
+        unk30.TESFullName_SetFullName(buf);
     }
 }
 
 // TESObjectACTI destructor with natural TESBoundAnimObject, TESFullName,
 // TESModelTextureSwap, script/destructible/open-close bases and BSString member.
-struct FUN_0050f740
+struct TESBoundAnimObject_View5 // src: XBOX_DEBUG_PDB 0x8266e388 (old: FUN_0050f740)
 {
-    virtual ~FUN_0050f740();
+    virtual ~TESBoundAnimObject_View5();
     unsigned unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
 };
 struct FUN_00591300
@@ -575,9 +577,9 @@ struct FUN_00591300
     char* name;
     unsigned short length, capacity;
 };
-struct FUN_0048a490
+struct TESModelTextureSwap_View5 // src: XBOX_RETAIL_PDB 0x822d2340 (old: FUN_0048a490)
 {
-    virtual ~FUN_0048a490();
+    virtual ~TESModelTextureSwap_View5();
     char* model;
     unsigned short length, capacity;
     unsigned char textureCount;
@@ -592,16 +594,16 @@ struct Scriptable476
     void* script;
     bool initialized;
 };
-struct FUN_00475380
+struct BGSDestructibleObjectForm_View4 // src: XBOX_RETAIL_PDB 0x822c0940 (old: FUN_00475380)
 {
-    virtual ~FUN_00475380();
+    virtual ~BGSDestructibleObjectForm_View4();
     void* data;
 };
 struct OpenClose476
 {
     virtual void Method();
 };
-struct FUN_00510640 : FUN_0050f740, FUN_00591300, FUN_0048a490, Scriptable476, FUN_00475380, OpenClose476
+struct TESObjectACTI_View4 : TESBoundAnimObject_View5, FUN_00591300, TESModelTextureSwap_View5, Scriptable476, BGSDestructibleObjectForm_View4, OpenClose476 // src: XBOX_RETAIL_PDB 0x82337ef8 (old: FUN_00510640)
 {
     void* loopingSound;
     void* activationSound;
@@ -609,11 +611,12 @@ struct FUN_00510640 : FUN_0050f740, FUN_00591300, FUN_0048a490, Scriptable476, F
     void* water;
     void* radioStation;
     BSStringT<char> activationPrompt;
-    virtual ~FUN_00510640();
+    virtual ~TESObjectACTI_View4();
 };
 // @fnv 0x00510640
+// src: XBOX_RETAIL_PDB 0x82337ef8
 // pdb: TESObjectACTI::~TESObjectACTI | TESObjectACTI.obj | retail, call graph (shared callers), high
-FUN_00510640::~FUN_00510640()
+TESObjectACTI_View4::~TESObjectACTI_View4()
 {}
 
 class ActiV511
@@ -710,7 +713,7 @@ class ActiV511
     void FUN_004febb0(TESSound* pkSound);
     void FUN_004febd0(TESEffectShader* pkShader);
     void FUN_00442a80(TESSound* pkSound);
-    void SetWaterForm(TESWaterForm* pkWater);
+    void CombatController_SetCombatGroup(TESWaterForm* pkWater);
     void FUN_004fb090(TESSound* pkSound);
     void TESForm_CopyAllComponents(TESForm* pkForm);
 
@@ -731,7 +734,7 @@ void ActiV511::TESObjectACTI_Copy(TESForm* apCopy)
     FUN_004febb0(pkActi->TESChallenge_GetFormOne());
     FUN_004febd0(pkActi->FUN_00407840());
     FUN_00442a80(pkActi->GetEffectShader_00407820());
-    SetWaterForm(pkActi->GetWaterForm());
+    CombatController_SetCombatGroup(pkActi->GetWaterForm());
     FUN_004fb090(pkActi->BGSProjectile_GetExplosion());
     ((TESObjectACTI*)this)->SetActivationPrompt(pkActi->GetString());
     TESForm_CopyAllComponents(apCopy);

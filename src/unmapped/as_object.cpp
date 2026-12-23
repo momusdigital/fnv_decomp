@@ -10,7 +10,7 @@
 
 
 class NavMesh;
-struct S00561ef0
+struct TESObjectREFR_View244 // src: XBOX_RETAIL_PDB 0x8238f5f8 (old: S00561ef0)
 {
     bool TESObjectREFR_MoveToEditorLocation(TESObjectCELL*);
 };
@@ -18,11 +18,11 @@ struct P01ObjA
 {
     TESForm* GetNext();
 };
-struct FUN_00881d10
+struct Actor_View124 // src: XBOX_RETAIL_PDB 0x8261e818 (old: FUN_00881d10)
 {
-    void SetHoursPassed();
+    void Actor_SetLastSeenTime();
 };
-struct FUN_00452440_shell
+struct BGSPlaceableWater_View4 // src: XBOX_DEBUG_PDB 0x8252b5e0 (old: FUN_00452440_shell)
 {
     bool BGSPlaceableWater_IsAutomaticWater();
 };
@@ -40,7 +40,7 @@ struct CF845
     CF845(int);
     CF845(const CF845&);
 };
-struct Class_0084a700
+struct BGSSaveLoadGame_View3 // src: XBOX_DEBUG_PDB 0x82b7bda8 (old: Class_0084a700)
 {
     bool HasChangeForForm(TESObjectREFR*, CF845);
 };
@@ -52,7 +52,7 @@ int __fastcall GetReferenceFlags(void*);
 void GarbageCollector_Add_TESObjectREFR(TESObjectREFR*);
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern FUN_008d0370_shell* g_TESSaveLoadGame;
-extern BGSLoadedReferenceCollection* DAT_011c95c8;
+extern BGSLoadedReferenceCollection* pLoadedReferenceCollection; // src: XBOX_RETAIL_PDB 0x83069654 (old: DAT_011c95c8)
 extern TESObjectREFR* g_thePlayer;
 
 // @fnv 0x005508b0
@@ -88,23 +88,23 @@ void TESObjectCELL::RemoveNonPersistentRefs()
                     {
                         pNode->FUN_0063f7b0();
                     }
-                    DAT_011c95c8->RemoveReference_005270b0(pRef);
+                    pLoadedReferenceCollection->BGSLoadedReferenceCollection_RemoveReference(pRef);
                     if (pRef->IsActor())
                     {
                         MobileObject* pActor = (MobileObject*)pRef;
                         if (pActor->GetCurrentProcessLevel() == 0)
-                            ((FUN_00881d10*)pActor)->SetHoursPassed();
+                            ((Actor_View124*)pActor)->Actor_SetLastSeenTime();
                     }
                     g_TESSaveLoadGame->FUN_008d0370(pRef);
                     g_BGSSaveLoadGame->UnloadForm(pRef, 0);
                     bool bPrint = true;
                     if (g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading() &&
-                        ((Class_0084a700*)g_BGSSaveLoadGame)->HasChangeForForm(pRef, CF845(8)) &&
-                        ((S00561ef0*)pRef)->TESObjectREFR_MoveToEditorLocation(this))
+                        ((BGSSaveLoadGame_View3*)g_BGSSaveLoadGame)->HasChangeForForm(pRef, CF845(8)) &&
+                        ((TESObjectREFR_View244*)pRef)->TESObjectREFR_MoveToEditorLocation(this))
                         bPrint = false;
                     if (((P01ObjA*)pRef)->GetNext() && ((P01ObjA*)pRef)->GetNext()->FNV_GetFormType() == 0x23)
                     {
-                        FUN_00452440_shell* pBase = (FUN_00452440_shell*)((P01ObjA*)pRef)->GetNext();
+                        BGSPlaceableWater_View4* pBase = (BGSPlaceableWater_View4*)((P01ObjA*)pRef)->GetNext();
                         if (pBase->BGSPlaceableWater_IsAutomaticWater())
                             RemoveAutoWaterReferenceFromReferencesCurrentWater(pRef);
                     }

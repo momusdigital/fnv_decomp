@@ -18,7 +18,7 @@ __forceinline void hkVector4q::add4(const hkVector4q& v)
     m_vComponents = _mm_add_ps(m_vComponents, v.m_vComponents);
 }
 
-struct FUN_00d21ce0_cls
+struct hkpBridgeConstraintAtom_View3 // src: XBOX_RETAIL_PDB 0x82a06bc0 (confidence: medium) (old: FUN_00d21ce0_cls)
 {
     void* m_base;
     void* m_pBridge;
@@ -28,7 +28,7 @@ struct FUN_00d21ce0_cls
 
 // @fnv 0x00d21ce0
 // src: XBOX_PDB 0x00d21ce0
-void FUN_00d21ce0_cls::hkpBridgeConstraintAtom_init(void* data)
+void hkpBridgeConstraintAtom_View3::hkpBridgeConstraintAtom_init(void* data)
 {
     m_pConstraintData = data;
     m_pBridge = (void*)&sd21cc0::Object_Dispatch_Thunk;
@@ -70,19 +70,19 @@ int __cdecl hkpModifierConstraintAtom_addAllModifierDataToConstraintInfo(void* m
 void __stdcall nullsub_31(int, int, int, int, int, int)
 {}
 
-struct FUN_00d21de0_cls
+struct hkpSimpleContactConstraintAtom_View2 // src: XBOX_RETAIL_PDB 0x82a06be0 (confidence: medium) (old: FUN_00d21de0_cls)
 {
     int unk00;
     int unk04;
     unsigned char unk08;
     unsigned char unk09;
     unsigned char unk0A;
-    FUN_00d21de0_cls* __thiscall hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a);
+    hkpSimpleContactConstraintAtom_View2* __thiscall hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a);
 };
 
 // @fnv 0x00d21de0
 // src: HAVOK_LIB 0x00d21de0
-FUN_00d21de0_cls* FUN_00d21de0_cls::hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a)
+hkpSimpleContactConstraintAtom_View2* hkpSimpleContactConstraintAtom_View2::hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a)
 {
     if (a != 0)
     {
@@ -96,14 +96,14 @@ FUN_00d21de0_cls* FUN_00d21de0_cls::hkpSimpleContactConstraintAtom_hkpSimpleCont
 class hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom
 {
 public:
-    int getConstraintInfo_00d22030(GenericConstraintAtomScheme* info);
+    int hkpIgnoreModifierConstraintAtom_getConstraintInfo(GenericConstraintAtomScheme* info);
 };
 void __cdecl hkpConstraintData_getConstraintInfoUtil(const hkpModifierConstraintAtom* atom, unsigned int count, GenericConstraintAtomScheme* infoOut);
 
 // Walks the atom chain while type >= 23, then subtracts the partial solver temps, results and schema size from info unless the atom type is 22 or 1.
 // @fnv 0x00d22030
-// src: HAVOK_LIB 0x00d22030
-int hkpIgnoreModifierConstraintAtom::getConstraintInfo_00d22030(GenericConstraintAtomScheme* info)
+// src: XBOX_RETAIL_PDB 0x82a06e30 (was HAVOK_LIB)
+int hkpIgnoreModifierConstraintAtom::hkpIgnoreModifierConstraintAtom_getConstraintInfo(GenericConstraintAtomScheme* info)
 {
     hkpModifierConstraintAtom* atom = this;
     unsigned int count = 0;
@@ -245,15 +245,15 @@ void hkpMassChangerModifierConstraintAtomq::ScaleInverseInertia(const void* cp, 
 class hkpMovingSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
 {
   public:
-    void CopyMemory_00d21f50(const hkContactPoint& kCp, void* pvA, void* pvB, void* pvC, intptr_t kVelOut);
+    void hkpMovingSurfaceModifierConstraintAtom_collisionResponseBeginCallback(const hkContactPoint& kCp, void* pvA, void* pvB, void* pvC, intptr_t kVelOut);
 
     hkVector4 m_velocity; // src: XBOX_RETAIL_PDB +0x20 (old: m_fVelocity)
 };
 
 // Subtracts a copy of m_fVelocity scaled by its dot product with the separating normal from that copy, and adds the result to kVelOut.
 // @fnv 0x00d21f50
-// src: GUESS 0x00d21f50 (confidence: low)
-void hkpMovingSurfaceModifierConstraintAtom::CopyMemory_00d21f50(const hkContactPoint& kCp, void* pvA, void* pvB,
+// src: XBOX_RETAIL_PDB 0x82a06dd0
+void hkpMovingSurfaceModifierConstraintAtom::hkpMovingSurfaceModifierConstraintAtom_collisionResponseBeginCallback(const hkContactPoint& kCp, void* pvA, void* pvB,
                                                               void* pvC, intptr_t kVelOut)
 {
     using namespace constraint_atom_simd;
@@ -295,7 +295,7 @@ int hkpModifierConstraintAtom::addModifierDataToConstraintInfo(GenericConstraint
         ucUsedFlagsOut |= 4;
         break;
     case 0x1b:
-        iCallbackRequest = static_cast<hkpIgnoreModifierConstraintAtom*>(this)->getConstraintInfo_00d22030(&kInfo);
+        iCallbackRequest = static_cast<hkpIgnoreModifierConstraintAtom*>(this)->hkpIgnoreModifierConstraintAtom_getConstraintInfo(&kInfo);
         break;
     case 0x1c:
         kInfo.sizeOfSchemas += 0xd0;
@@ -360,15 +360,15 @@ struct ComChangerAtom
     hkVector4q m_kDisplacementA;
     hkVector4q m_kDisplacementB;
 
-    void UpdateFields_00d22160(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB, BodyVelocity& velB);
+    void hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseBeginCallback(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB, BodyVelocity& velB);
 };
 
 // @fnv 0x00d22160
-// src: GUESS 0x00d22160 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a07080 (confidence: medium)
 // pdb: hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseBeginCallback | hkpConstraintAtom.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkpMassChangerModifierConstraintAtom::collisionResponseBeginCallback
 // pdb params: cp, inA, velA, inB, velB
-void ComChangerAtom::UpdateFields_00d22160(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB,
+void ComChangerAtom::hkpCenterOfMassChangerModifierConstraintAtom_collisionResponseBeginCallback(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB,
                                   BodyVelocity& velB)
 {
     hkVector4q vRotatedDisplacementA;
@@ -400,7 +400,7 @@ void __stdcall SetGlobalVectors(int, int, const __m128* source1, int, const __m1
     DAT_012689d0 = source2[1];
 }
 
-struct Cls_00d21fc0
+struct hkpMovingSurfaceModifierConstraintAtom_View // src: XBOX_RETAIL_PDB 0x82a06e00 (old: Cls_00d21fc0)
 {
     int unk00;
     int unk04;
@@ -411,12 +411,12 @@ struct Cls_00d21fc0
     int unk18;
     int unk1c;
     hkVector4q m_uiValueCount;
-    void __thiscall CopyData_00d21fc0(__m128* a, int b, int c, int d, int e, int out);
+    void __thiscall hkpMovingSurfaceModifierConstraintAtom_collisionResponseEndCallback(__m128* a, int b, int c, int d, int e, int out);
 };
 // Computes d = dot3(quad(a.m_kColumn1), m_uiValueCount), then subtracts (m_uiValueCount - d * m_uiValueCount) from the vector at out.
 // @fnv 0x00d21fc0
-// src: GUESS 0x00d21fc0 (confidence: medium)
-void __thiscall Cls_00d21fc0::CopyData_00d21fc0(__m128* a, int b, int c, int d, int e, int out)
+// src: XBOX_RETAIL_PDB 0x82a06e00
+void __thiscall hkpMovingSurfaceModifierConstraintAtom_View::hkpMovingSurfaceModifierConstraintAtom_collisionResponseEndCallback(__m128* a, int b, int c, int d, int e, int out)
 {
     hkVector4q n;
     memcpy(&n, &m_uiValueCount, sizeof(n));

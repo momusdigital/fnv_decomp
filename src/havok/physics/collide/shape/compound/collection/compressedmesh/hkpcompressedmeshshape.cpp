@@ -82,9 +82,10 @@ using ::hkInt32;
 using ::hkReal;
 
 // @fnv 0x00e3cad0
+// src: XBOX_RETAIL_PDB 0x82b511b0
 // pdb: hkpCompressedMeshShape::getFirstKey | hkpCompressedMeshShape.obj | debug, vtable slot, medium
 // pdb locals: assertBuf, ostr
-unsigned int hkpCompressedMeshShape::GetShapeIndexMask()
+unsigned int hkpCompressedMeshShape::hkpCompressedMeshShape_getFirstKey()
 {
     // The game's entry receives the mesh's secondary hkpShapeContainer address.
     const hkpCompressedMeshShape& mesh = *reinterpret_cast<const hkpCompressedMeshShape*>(
@@ -101,14 +102,15 @@ unsigned int hkpCompressedMeshShape::GetShapeIndexMask()
 // Layout-free helpers retain methods absent from the shared mesh declaration.
 struct CompressedMeshDeleteCall : ::hkpCompressedMeshShape
 {
-    void* __thiscall FUN_00e3deb0(unsigned int uiFlags);
+    void* __thiscall hkpCompressedMeshShape_ScalarDeletingDestructor(unsigned int uiFlags);
 };
 
 hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 
 // @fnv 0x00e3deb0
+// src: XBOX_RETAIL_PDB 0x82b52808
 // pdb: hkpCompressedMeshShape::`scalar deleting destructor' | hkpCompressedMeshShape.obj | retail, vtable slot, high
-void* __thiscall CompressedMeshDeleteCall::FUN_00e3deb0(unsigned int uiFlags)
+void* __thiscall CompressedMeshDeleteCall::hkpCompressedMeshShape_ScalarDeletingDestructor(unsigned int uiFlags)
 {
     CompressedMeshDeleteCall* pShape = this;
 
@@ -137,14 +139,14 @@ void hkpCompressedMeshShape::SetWeldingType(unsigned char weldingType)
     m_weldingType = weldingType;
 }
 
-extern int DAT_01269198;
+extern int hkpShapeCollectionClass; // src: XBOX_RETAIL_PDB 0x831001c4 (old: DAT_01269198)
 int __cdecl hkpShapeCollection_calcContentStatistics(int first, int* second);
 
 // @fnv 0x00e3c9c0
 // src: XBOX_PDB 0x00e3c9c0
 int __cdecl hkpCompressedMeshShape_calcContentStatistics(int first, int unusedSecond)
 {
-    return hkpShapeCollection_calcContentStatistics(first, &DAT_01269198);
+    return hkpShapeCollection_calcContentStatistics(first, &hkpShapeCollectionClass);
 }
 
 // @fnv 0x00e3ca00
@@ -157,27 +159,27 @@ int __stdcall Object_ReturnZero_00e3ca00(int arg0)
 void __cdecl hkArray_ComputeScaledVertexBounds(void* pIndices, const ::hkVector4* pSrcVec, float fScale, ::hkVector4* pDstVec,
                           const ::hkVector4* pOtherVec);
 
-struct FUN_00e3cd20_Class : ::hkVector4
+struct hkpCompressedMeshShape_Chunk_View : ::hkVector4 // src: XBOX_RETAIL_PDB 0x82b51468 (old: FUN_00e3cd20_Class)
 {
     void* unk10;
     unsigned int unk14;
 
-    void ForwardCall_00e3cd20(float a1, ::hkVector4* a2, ::hkVector4* a3);
+    void hkpCompressedMeshShape_Chunk_calcAabb(float a1, ::hkVector4* a2, ::hkVector4* a3);
 };
 
 // Calls FUN_00e3cc20 with the object's unk10, this vector, a1, a2 and a3.
 // @fnv 0x00e3cd20
-// src: GUESS 0x00e3cd20 (confidence: low)
-void FUN_00e3cd20_Class::ForwardCall_00e3cd20(float afScale, ::hkVector4* a2, ::hkVector4* a3)
+// src: XBOX_RETAIL_PDB 0x82b51468
+void hkpCompressedMeshShape_Chunk_View::hkpCompressedMeshShape_Chunk_calcAabb(float afScale, ::hkVector4* a2, ::hkVector4* a3)
 {
     hkArray_ComputeScaledVertexBounds(&unk10, this, afScale, a2, a3);
 }
 
 extern "C" void _ReadWriteBarrier(void);
 
-const void* DAT_010d0fc4[];
+const void* hkpConvexVerticesShape_vftable[];
 
-struct FUN_00d59710
+struct hkpConvexVerticesShape_View3 // src: XBOX_RETAIL_PDB 0x82a47708 (old: FUN_00d59710)
 {
     const void** m_vtbl;
     unsigned short unk04;
@@ -205,13 +207,14 @@ struct FUN_00d59710
     unsigned int m_uiF58;
     unsigned int m_uiF5c;
     unsigned int m_uiF60;
-    FUN_00d59710(float fScale);
+    hkpConvexVerticesShape_View3(float fScale);
 };
 
 // @fnv 0x00d59710
+// src: XBOX_RETAIL_PDB 0x82a47708
 // pdb: hkpConvexVerticesShape::hkpConvexVerticesShape | hkpConvexVerticesShape.obj | debug, object-file run extension, low
 // pdb params: radius
-FUN_00d59710::FUN_00d59710(float fScale)
+hkpConvexVerticesShape_View3::hkpConvexVerticesShape_View3(float fScale)
 {
     unsigned short us = 1;
     unsigned int uiZero = 0;
@@ -219,7 +222,7 @@ FUN_00d59710::FUN_00d59710(float fScale)
     m_uiType = us;
     m_uiPad = uiZero;
     m_uiNumShapes = 6;
-    m_vtbl = DAT_010d0fc4;
+    m_vtbl = hkpConvexVerticesShape_vftable;
     m_uiF40 = uiZero;
     m_uiF44 = uiZero;
     _ReadWriteBarrier();
@@ -232,7 +235,7 @@ FUN_00d59710::FUN_00d59710(float fScale)
     m_uiF60 = uiZero;
 }
 
-struct FUN_00e3ca10_Class
+struct hkpCompressedMeshShape_Chunk // src: XBOX_RETAIL_PDB 0x82b510a8 (old: FUN_00e3ca10_Class)
 {
     int unk00;
     int unk04;
@@ -255,7 +258,7 @@ struct FUN_00e3ca10_Class
 // src: HAVOK_LIB 0x00e3ca10
 // pdb: hkpCompressedMeshShape::Chunk::getNextIndex | hkpCompressedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: index, winding
-int FUN_00e3ca10_Class::hkpCompressedMeshShape_Chunk_getNextIndex(int index, int* winding)
+int hkpCompressedMeshShape_Chunk::hkpCompressedMeshShape_Chunk_getNextIndex(int index, int* winding)
 {
     *winding = 0;
     if (index < 0)
@@ -388,8 +391,8 @@ __forceinline hkpShapeCollection::hkpShapeCollection(FinishingFlag flag) : ::hkp
 }
 
 
-extern int DAT_010eba5c;
-extern int DAT_010eba3c;
+extern int hkpCompressedMeshShape_vftable; // src: EXE 0x010eba5c (old: DAT_010eba5c)
+extern int hkpCompressedMeshShape_vftable_10; // src: EXE 0x010eba3c (old: DAT_010eba3c)
 
 // @fnv 0x00e3dbd0
 // pdb: hkpTriangleShape::getVertex | hkpCompressedMeshShape.obj | debug, object-file run extension, low
@@ -400,8 +403,8 @@ hkpCompressedMeshShape::hkpCompressedMeshShape(FinishingFlag flag) throw()
       m_materials8(flag), m_transforms(flag), m_bigVertices(flag),
       m_bigTriangles(flag), m_chunks(flag), m_convexPieces(flag), m_namedMaterials(flag)
 {
-    *reinterpret_cast<void**>(this) = &DAT_010eba5c;
-    *reinterpret_cast<void**>(static_cast<hkpShapeContainer*>(this)) = &DAT_010eba3c;
+    *reinterpret_cast<void**>(this) = &hkpCompressedMeshShape_vftable;
+    *reinterpret_cast<void**>(static_cast<hkpShapeContainer*>(this)) = &hkpCompressedMeshShape_vftable_10;
     if (flag.m_bFinishing)
     {
         *reinterpret_cast<int*>(&m_type) = 0x10;
@@ -552,7 +555,7 @@ void hkpConvexVerticesShapeq::hkpSimpleMeshShape_getAabb(const ::hkTransform& lo
     for (int i = 0; i < m_iStridedVertexCount; i++)
     {
         hkVector4q v;
-        v.setTransformedPos_00c7f640(reinterpret_cast<const ::hkTransform&>(localToWorld), m_kVertices[i]);
+        v.hkVector4_setTransformedPos(reinterpret_cast<const ::hkTransform&>(localToWorld), m_kVertices[i]);
         out.m_kMinimumCorner.setMin4(out.m_kMinimumCorner, v);
         out.m_kMaximumCorner.setMax4(out.m_kMaximumCorner, v);
     }
@@ -679,12 +682,12 @@ struct ChunkQ
     unsigned short m_iSectionVertexCount;
     unsigned int unk48, unk4c;
 
-    void ForwardCall_00e3cd20(float error, AabbQ* aabb, const ::hkVector4* scale);
+    void hkpCompressedMeshShape_Chunk_calcAabb(float error, AabbQ* aabb, const ::hkVector4* scale);
 };
 
 struct CompressedMeshChunkBounds : ::hkpCompressedMeshShape
 {
-    void ComputeValues_00e3d250(const ChunkQ* chunk, AabbQ* aabb);
+    void hkpCompressedMeshShape_Chunk_getTriangle_2(const ChunkQ* chunk, AabbQ* aabb);
 };
 
 union QuadVector
@@ -695,17 +698,17 @@ union QuadVector
 
 // Calls FUN_00e3cd20 with aabb on the chunk (or the chunk it references), then transforms aabb's corners by that chunk's transform scaled by m_vScale, if any.
 // @fnv 0x00e3d250
-// src: GUESS 0x00e3d250 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b519f0
 // pdb: hkpCompressedMeshShape::getChunkAabb | hkpCompressedMeshShape.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkpCompressedMeshShape::Chunk::getTriangle
 // pdb params: chunk, bounds
 // pdb locals: transform
-void CompressedMeshChunkBounds::ComputeValues_00e3d250(const ChunkQ* chunk, AabbQ* aabb)
+void CompressedMeshChunkBounds::hkpCompressedMeshShape_Chunk_getTriangle_2(const ChunkQ* chunk, AabbQ* aabb)
 {
     if (chunk->m_kSmartReference == 0xffff)
-        ((ChunkQ*)chunk)->ForwardCall_00e3cd20(m_error, aabb, &(*reinterpret_cast<const ::hkVector4*>(&padD4[0xC])));
+        ((ChunkQ*)chunk)->hkpCompressedMeshShape_Chunk_calcAabb(m_error, aabb, &(*reinterpret_cast<const ::hkVector4*>(&padD4[0xC])));
     else
-        reinterpret_cast<ChunkQ*>(m_chunks.m_data)[chunk->m_kSmartReference].ForwardCall_00e3cd20(m_error, aabb, &(*reinterpret_cast<const ::hkVector4*>(&padD4[0xC])));
+        reinterpret_cast<ChunkQ*>(m_chunks.m_data)[chunk->m_kSmartReference].hkpCompressedMeshShape_Chunk_calcAabb(m_error, aabb, &(*reinterpret_cast<const ::hkVector4*>(&padD4[0xC])));
 
     if (chunk->m_iSectionVertexCount != 0xffff)
     {
@@ -720,8 +723,8 @@ void CompressedMeshChunkBounds::ComputeValues_00e3d250(const ChunkQ* chunk, Aabb
         scaled.r[1] = c1.q;
         scaled.r[2] = c2.q;
         scaled.r[3] = _mm_mul_ps(tr.m_vComponents, (*reinterpret_cast<const ::hkVector4*>(&padD4[0xC])).m_vComponents);
-        aabb->m_kMaximumCorner.setTransformedPos_00c7f640(scaled, aabb->m_kMaximumCorner);
-        aabb->m_kMinimumCorner.setTransformedPos_00c7f640(scaled, aabb->m_kMinimumCorner);
+        aabb->m_kMaximumCorner.hkVector4_setTransformedPos(scaled, aabb->m_kMaximumCorner);
+        aabb->m_kMinimumCorner.hkVector4_setTransformedPos(scaled, aabb->m_kMinimumCorner);
     }
 }
 }  // namespace fnv_00e3d250
@@ -753,7 +756,7 @@ extern "C"
 
 extern LocalM128 DAT_010c71d0;
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(const ::hkTransform& localToWorld, const ::hkVector4& halfExtents, const ::hkVector4& center,
+void __cdecl hkAabbUtil_calcAabb_4(const ::hkTransform& localToWorld, const ::hkVector4& halfExtents, const ::hkVector4& center,
                           float tolerance, ::hkAabb& out);
 
 __forceinline LocalM128 LD(const ::hkVector4& v)
@@ -787,7 +790,7 @@ void hkpCompressedMeshShape::CalculateAabb(const ::hkTransform& localToWorld, fl
     fnv_00e3d380::getCenter(reinterpret_cast<const ::hkAabb&>(m_bounds), center);
     ::hkVector4 halfExtents;
     fnv_00e3d380::getHalfExtents(reinterpret_cast<const ::hkAabb&>(m_bounds), halfExtents);
-    fnv_00e3d380::hkAabbUtil_calcAabb_00d26230(reinterpret_cast<const ::hkTransform&>(localToWorld), halfExtents, center, tolerance, reinterpret_cast<::hkAabb&>(out));
+    fnv_00e3d380::hkAabbUtil_calcAabb_4(reinterpret_cast<const ::hkTransform&>(localToWorld), halfExtents, center, tolerance, reinterpret_cast<::hkAabb&>(out));
 }
 
 // Returns the next key of the shape: big triangles first (chunk id 0), then the compressed
@@ -931,16 +934,16 @@ class CompressedChunk
         vertex.m_vComponents = _mm_add_ps(_mm_mul_ps(quantized.m_vComponents, scale), m_offset.m_vComponents);
     }
 
-    void ProcessState_00e3cd50(unsigned int i0, unsigned int i1, unsigned int i2, hkReal error, hkVector4q& v0, hkVector4q& v1,
+    void hkpCompressedMeshShape_Chunk_getTriangle(unsigned int i0, unsigned int i1, unsigned int i2, hkReal error, hkVector4q& v0, hkVector4q& v1,
                       hkVector4q& v2) const;
 };
 
 // Calls getVertex for i0, i1 and i2 to write v0, v1 and v2, each uint16 triple scaled by error and offset by m_offset.
 // @fnv 0x00e3cd50
-// src: GUESS 0x00e3cd50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b51480
 // pdb: hkpCompressedMeshShape::Chunk::getTriangle | hkpCompressedMeshShape.obj | retail, object-file run extension, low
 // pdb params: a, b, c, error, v1, v2, v3
-void CompressedChunk::ProcessState_00e3cd50(unsigned int i0, unsigned int i1, unsigned int i2, hkReal error, hkVector4q& v0,
+void CompressedChunk::hkpCompressedMeshShape_Chunk_getTriangle(unsigned int i0, unsigned int i1, unsigned int i2, hkReal error, hkVector4q& v0,
                                    hkVector4q& v1, hkVector4q& v2) const
 {
     getVertex(i0, error, v0);
@@ -953,14 +956,14 @@ inline void* operator new(unsigned int, void* memory)
     return memory;
 }
 
-extern hkVector4 DAT_01268370;
+extern hkVector4 hkTransformIdentity; // src: XBOX_RETAIL_PDB 0x830feb30 (old: DAT_01268370)
 extern hkVector4 DAT_01268380;
 extern hkVector4 DAT_01268390;
 extern hkVector4 DAT_012683a0;
-extern float DAT_011b153c;
+extern float hkConvexShapeDefaultRadius; // src: XBOX_RETAIL_PDB 0x83036cac (old: DAT_011b153c)
 extern float DAT_0104da48, DAT_0104e148, DAT_01011d78;
 extern hkVector4 DAT_010c71d0;
-extern int DAT_010c749c;
+extern int hkpTriangleShape_vftable; // src: EXE 0x010c749c (old: DAT_010c749c)
 struct VertexBlock
 {
     hkVector4 x, y, z;
@@ -987,7 +990,7 @@ struct Chunk
     hkUint16 reference, transform;
     unsigned int material;
     unsigned int unk4c;
-    void ProcessState_00e3cd50(int a, int b, int c, float error, hkVector4& va, hkVector4& vb, hkVector4& vc);
+    void hkpCompressedMeshShape_Chunk_getTriangle(int a, int b, int c, float error, hkVector4& va, hkVector4& vb, hkVector4& vc);
 };
 struct BigTriangle
 {
@@ -1018,7 +1021,7 @@ struct Triangle
         userData = 0;
         type = 3;
         radius = r;
-        vtable = &DAT_010c749c;
+        vtable = &hkpTriangleShape_vftable;
         welding = 0;
         weldingType = 6;
         *(LocalM128*)&extrusion = _mm_setzero_ps();
@@ -1040,7 +1043,7 @@ struct ConvexShape
 };
 struct ShapeBuffer
 {
-    ConvexShape* FUN_00d59710(float radius);
+    ConvexShape* hkpConvexVerticesShape_Constructor(float radius);
 };
 struct BufferRef
 {
@@ -1057,16 +1060,16 @@ struct BufferRef
 // This query is entered through the mesh's secondary container base.
 struct CompressedMeshChildQuery : ::hkpShapeContainer
 {
-    Triangle* AllocateStorage_00e3d3f0(unsigned int key, BufferRef buffer);
+    Triangle* hkpCompressedMeshShape_getChildShape(unsigned int key, BufferRef buffer);
 };
 
 // Decodes key into a big triangle, chunk triangle or convex piece, applies its transform and scale, and returns a Triangle or ConvexShape built in buffer.
 // @fnv 0x00e3d3f0
-// src: GUESS 0x00e3d3f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b51bb0
 // pdb: hkpCompressedMeshShape::getChildShape | hkpCompressedMeshShape.obj | retail, vtable slot, high
 // pdb params: key, buffer
 // pdb locals: thisObj, transform, aabb, assertBuf, ostr, v, vertex, v2, v1, v3
-Triangle* CompressedMeshChildQuery::AllocateStorage_00e3d3f0(unsigned int key, BufferRef buffer)
+Triangle* CompressedMeshChildQuery::hkpCompressedMeshShape_getChildShape(unsigned int key, BufferRef buffer)
 {
     hkpCompressedMeshShape& mesh = *reinterpret_cast<hkpCompressedMeshShape*>(reinterpret_cast<char*>(this) - sizeof(hkpShape));
     int index;
@@ -1082,11 +1085,11 @@ Triangle* CompressedMeshChildQuery::AllocateStorage_00e3d3f0(unsigned int key, B
     Transform transform;
     if (chunkIndex == (1 << (32 - mesh.m_bitsPerWIndex)) - 1)
     {
-        _mm_store_ps(&transform.m_f00, _mm_load_ps(&DAT_01268370.x));
+        _mm_store_ps(&transform.m_f00, _mm_load_ps(&hkTransformIdentity.x));
         _mm_store_ps(&transform.m_f10, _mm_load_ps(&DAT_01268380.x));
         _mm_store_ps(&transform.m_f20, _mm_load_ps(&DAT_01268390.x));
         _mm_store_ps(&transform.m_f30, _mm_load_ps(&DAT_012683a0.x));
-        ConvexShape* shape = bufv ? bufv->FUN_00d59710(mesh.m_radius) : 0;
+        ConvexShape* shape = bufv ? bufv->hkpConvexVerticesShape_Constructor(mesh.m_radius) : 0;
         ConvexPiece* pieces = reinterpret_cast<ConvexPiece*>(mesh.m_convexPieces.m_data);
         if (pieces[index].transform != 0xffff)
         {
@@ -1127,7 +1130,7 @@ Triangle* CompressedMeshChildQuery::AllocateStorage_00e3d3f0(unsigned int key, B
                 _mm_store_ps(&source.x, _mm_add_ps(_mm_mul_ps(_mm_setr_ps(fx, fy, afDepth, DAT_01011d78),
                                                               _mm_shuffle_ps(tolerance, tolerance, 0)),
                                                    *(const LocalM128*)&piece->offset));
-                v[j].setTransformedPos_00c7f640(transform, source);
+                v[j].hkVector4_setTransformedPos(transform, source);
                 minimum = _mm_min_ps(minimum, _mm_load_ps(&source.x));
                 maximum = _mm_max_ps(maximum, _mm_load_ps(&source.x));
                 if (vertex < count - 1)
@@ -1166,7 +1169,7 @@ Triangle* CompressedMeshChildQuery::AllocateStorage_00e3d3f0(unsigned int key, B
         shape->center.m_vComponents = _mm_mul_ps(_mm_add_ps(maximum, minimum), _mm_load_ps(&DAT_010c71d0.x));
         return reinterpret_cast<Triangle*>(shape);
     }
-    Triangle* triangle = new (bufv.p) Triangle(DAT_011b153c);
+    Triangle* triangle = new (bufv.p) Triangle(hkConvexShapeDefaultRadius);
     {
         Triangle* __restrict tt = triangle;
         tt->radius = mesh.m_radius;
@@ -1214,10 +1217,10 @@ Triangle* CompressedMeshChildQuery::AllocateStorage_00e3d3f0(unsigned int key, B
     {
         hkVector4 a, b, c;
         const hkUint16* indices = chunk->indices.m_data;
-        chunk->ProcessState_00e3cd50(indices[index] * 3, indices[index + 1] * 3, indices[index + 2] * 3, mesh.m_error, a, b, c);
-        a.setTransformedPos_00c7f640(transform, a);
-        b.setTransformedPos_00c7f640(transform, b);
-        c.setTransformedPos_00c7f640(transform, c);
+        chunk->hkpCompressedMeshShape_Chunk_getTriangle(indices[index] * 3, indices[index + 1] * 3, indices[index + 2] * 3, mesh.m_error, a, b, c);
+        a.hkVector4_setTransformedPos(transform, a);
+        b.hkVector4_setTransformedPos(transform, b);
+        c.hkVector4_setTransformedPos(transform, c);
         Triangle* __restrict tc = triangle;
         hkVector4 scalev2;
         CopyReflectionQuad(&scalev2, &mesh.padD4[0xC]);
@@ -1269,7 +1272,7 @@ void ConvexVertexDecoder::hkpCompressedMeshShape_ConvexPiece_getVertices(hkReal 
         LocalM128 q = _mm_load_ss(&quantization);
         vertex.m_vComponents = _mm_mul_ps(vertex.m_vComponents, _mm_shuffle_ps(q, q, 0));
         vertex.add4(m_offset);
-        vertex.setTransformedPos_00c7f640(reinterpret_cast<const ::hkTransform&>(transform), vertex);
+        vertex.hkVector4_setTransformedPos(reinterpret_cast<const ::hkTransform&>(transform), vertex);
         vertices[i / 3].m_vComponents = vertex.m_vComponents;
     }
 }
@@ -1288,8 +1291,8 @@ hkpCompressedMeshShape::hkpCompressedMeshShape(float radius)
       m_chunks(FinishingFlag()), m_convexPieces(FinishingFlag()), m_namedMaterials(FinishingFlag())
 {
     m_radius = radius;
-    *reinterpret_cast<void**>(this) = &DAT_010eba5c;
-    *reinterpret_cast<void**>(static_cast<hkpShapeContainer*>(this)) = &DAT_010eba3c;
+    *reinterpret_cast<void**>(this) = &hkpCompressedMeshShape_vftable;
+    *reinterpret_cast<void**>(static_cast<hkpShapeContainer*>(this)) = &hkpCompressedMeshShape_vftable_10;
     m_bitsPerIndex = 0x11;
     m_bitsPerWIndex = 0x12;
     m_wIndexMask = 0x3FFFF;
@@ -1395,7 +1398,7 @@ void* CompressedMeshMaterialQuery::hkpCompressedMeshShape_getMaterial(unsigned k
 
 struct ChunkAabbCalls
 {
-    void ForwardCall_00e3cd20(float, ::hkVector4*, ::hkVector4*);
+    void hkpCompressedMeshShape_Chunk_calcAabb(float, ::hkVector4*, ::hkVector4*);
 };
 struct CompressedMeshContentBounds : ::hkpCompressedMeshShape
 {
@@ -1416,7 +1419,7 @@ void CompressedMeshContentBounds::GetChunkBounds(hkAabbq* out)
     {
         hkAabbq aabb;
         ((ChunkAabbCalls&)m_chunks.m_data[i])
-            .ForwardCall_00e3cd20(m_error, (::hkVector4*)&aabb, (::hkVector4*)&padD4[0xC]);
+            .hkpCompressedMeshShape_Chunk_calcAabb(m_error, (::hkVector4*)&aabb, (::hkVector4*)&padD4[0xC]);
         out->m_kMinimumCorner.setMin4(out->m_kMinimumCorner, aabb.m_kMinimumCorner);
         out->m_kMaximumCorner.setMax4(out->m_kMaximumCorner, aabb.m_kMaximumCorner);
     }

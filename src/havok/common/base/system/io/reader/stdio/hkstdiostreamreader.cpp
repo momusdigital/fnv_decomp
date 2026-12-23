@@ -3,7 +3,7 @@
 
 extern "C" size_t __cdecl fread(void* ptr, size_t size, size_t count, void* stream);
 
-struct FUN_00d2bcd0_class
+struct hkStdioStreamReader // src: XBOX_RETAIL_PDB 0x82a123c0 (old: FUN_00d2bcd0_class)
 {
     void* m_00;
     void* m_04;
@@ -18,15 +18,15 @@ struct FUN_00d2bcd0_class
 // pdb: hkStdioStreamReader::read | hkStdioStreamReader.obj | retail, vtable slot, high
 // pdb params: buf, nbytes
 // pdb locals: assertBuf, ostr
-void FUN_00d2bcd0_class::ReadOrMarkFailed(void* buf, unsigned int nbytes)
+void hkStdioStreamReader::ReadOrMarkFailed(void* buf, unsigned int nbytes)
 {
     if ((int)fread(buf, 1, nbytes, m_0c) > 0)
         return;
     m_10 = 0;
 }
 
-extern int DAT_0102e388;
-extern int DAT_010ce6c0;
+extern int hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
+extern int hkStdioStreamReader_vftable; // src: EXE 0x010ce6c0 (old: DAT_010ce6c0)
 extern int __cdecl _fclose(int);
 
 struct FUN_00d2bda0_cls
@@ -39,10 +39,10 @@ struct FUN_00d2bda0_cls
 void __thiscall FUN_00d2bda0_cls::DestroyFileHandle()
 {
     int file = *(int*)((char*)this + 0xc);
-    *(int*)this = (int)&DAT_010ce6c0;
+    *(int*)this = (int)&hkStdioStreamReader_vftable;
     if (file)
         _fclose(file);
-    *(int*)this = (int)&DAT_0102e388;
+    *(int*)this = (int)&hkBaseObject_vftable;
 }
 
 long __cdecl _ftell(void*);
@@ -109,12 +109,13 @@ struct ReaderWithPosition
     virtual int GetPosition() = 0;
     int unk04;
     int position;
-    int SetPositionFromReader(int markLimit);
+    int hkSeekableStreamReader_setMark(int markLimit);
 };
 // @fnv 0x00d2bdd0
+// src: XBOX_RETAIL_PDB 0x82a12530
 // pdb: hkSeekableStreamReader::setMark | hkStdioStreamReader.obj | retail, vtable slot, high
 // pdb params: markLimit
-int ReaderWithPosition::SetPositionFromReader(int markLimit)
+int ReaderWithPosition::hkSeekableStreamReader_setMark(int markLimit)
 {
     int value = GetPosition();
     int failed = value == -1;
@@ -149,7 +150,7 @@ void Owner::hkStdioStreamReader_rewindToMark()
     invoke(unk08, 0);
 }
 
-extern int DAT_010cc2fc;
+extern int hkpAction_vftable; // src: EXE 0x010cc2fc (old: DAT_010cc2fc)
 struct Prefix
 {
     int vtable;
@@ -173,7 +174,7 @@ struct FUN_00d2c7e0_class : Prefix
 // @fnv 0x00d2c7e0
 FUN_00d2c7e0_class::FUN_00d2c7e0_class(int value)
 {
-    vtable = (int)&DAT_010cc2fc;
+    vtable = (int)&hkpAction_vftable;
     sub.ReturnSelf(value);
 }
 
@@ -197,7 +198,7 @@ void FUN_00d2bd00_cls::hkStdioStreamReader_isOk(unsigned char* volatile out)
 
 extern "C" void _ReadWriteBarrier(void);
 extern "C" void* __cdecl FUN_00ec9a47(const char* name, const char* mode);
-extern int DAT_010ce6c0;
+extern int hkStdioStreamReader_vftable; // src: EXE 0x010ce6c0 (old: DAT_010ce6c0)
 extern const char kModeReadBinary[];
 
 struct StdioStreamReader
@@ -219,7 +220,7 @@ StdioStreamReader* StdioStreamReader::OpenFile(const char* fname)
 {
     refCount = 1;
     lastSeek = -1;
-    m_vptr = (int)&DAT_010ce6c0;
+    m_vptr = (int)&hkStdioStreamReader_vftable;
     *(volatile unsigned char*)&IsStreamValid = 1;
     handle = FUN_00ec9a47(fname, kModeReadBinary);
     IsStreamValid = handle != 0;
@@ -246,11 +247,12 @@ struct CpuObject
     unsigned int unk00;
     unsigned short size;
     void DestroyFileHandle();
-    CpuObject* FUN_00d2be00(unsigned int flags);
+    CpuObject* hkStdioStreamReader_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00d2be00
+// src: XBOX_RETAIL_PDB 0x82a12590
 // pdb: hkStdioStreamReader::`scalar deleting destructor' | hkStdioStreamReader.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00d2be00(unsigned int flags)
+CpuObject* CpuObject::hkStdioStreamReader_ScalarDeletingDestructor(unsigned int flags)
 {
     DestroyFileHandle();
     if (flags & 1)

@@ -23,24 +23,24 @@ bool __fastcall BGSProjectile_GetHasMuzzleFlash(const BGSProjectile* projectile)
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_009badc0_shell
+struct MuzzleFlash_View6 // src: XBOX_DEBUG_PDB 0x82c549e8 (old: FUN_009badc0_shell)
 {
-    void FUN_009badc0();
+    void MuzzleFlash_Destructor();
     void* MuzzleFlash_ScalarDtor(unsigned int flags);
 };
-// Calls FUN_009badc0, then if flags has bit 1 set calls Deallocate on this, and returns this.
+// Calls MuzzleFlash_Destructor, then if flags has bit 1 set calls Deallocate on this, and returns this.
 // @fnv 0x008d9f70
 // src: XBOX_DEBUG_PDB 0x008d9f70
 // pdb: MuzzleFlash::`scalar deleting destructor' | HighProcess.obj | debug, call graph, high
-void* FUN_009badc0_shell::MuzzleFlash_ScalarDtor(unsigned int flags)
+void* MuzzleFlash_View6::MuzzleFlash_ScalarDtor(unsigned int flags)
 {
-    FUN_009badc0();
+    MuzzleFlash_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_009baee0_owner
+struct MuzzleFlash_View7 // src: XBOX_DEBUG_PDB 0x82d8cb30 (old: FUN_009baee0_owner)
 {
     char _pad[0x14];
     BGSProjectile* pItem;
@@ -49,13 +49,13 @@ struct FUN_009baee0_owner
 // @fnv 0x009baee0
 // src: COMMUNITY 0x009baee0
 // pdb: MuzzleFlash::GetMuzzleFlashModel | MuzzleFlash.obj | debug, upstream name already matches, high
-void* FUN_009baee0_owner::MuzzleFlash_GetMuzzleFlashModel()
+void* MuzzleFlash_View7::MuzzleFlash_GetMuzzleFlashModel()
 {
     return (pItem && BGSProjectile_GetHasMuzzleFlash(pItem)) ? reinterpret_cast<BSMultiBoundRoom*>(pItem)->TESCombatStyle_GetAdvancedData() : 0;
 }
 
 extern double _gModifierZero;
-struct FUN_009bb690_shell
+struct MuzzleFlash_View8 // src: XBOX_DEBUG_PDB 0x82d8d528 (old: FUN_009bb690_shell)
 {
     unsigned char unk0;
     char pad1;
@@ -71,7 +71,7 @@ struct FUN_009bb690_shell
 // @fnv 0x009bb690
 // src: COMMUNITY 0x009bb690
 // pdb: MuzzleFlash::Enable | MuzzleFlash.obj | debug, upstream name already matches, high
-void FUN_009bb690_shell::MuzzleFlash_Enable()
+void MuzzleFlash_View8::MuzzleFlash_Enable()
 {
     if (unk4 <= _gModifierZero)
     {
@@ -85,7 +85,7 @@ struct ProjectileData
 {
     float BGSProjectile_GetMuzzleFlashDuration();
 };
-struct FUN_009bacb0
+struct MuzzleFlash_View4 // src: XBOX_RETAIL_PDB 0x8272b918 (old: FUN_009bacb0)
 {
     unsigned char flagsA, flagsB, flagsC, state;
     float elapsed, total;
@@ -93,12 +93,13 @@ struct FUN_009bacb0
     ProjectileData* data;
     unsigned int handle;
     void* context;
-    FUN_009bacb0(Projectile*, void*);
+    MuzzleFlash_View4(Projectile*, void*);
     void MuzzleFlash_Init(void*);
 };
 // @fnv 0x009bacb0
+// src: XBOX_RETAIL_PDB 0x8272b918
 // pdb: MuzzleFlash::MuzzleFlash | MuzzleFlash.obj | retail, call graph (shared callers), low
-FUN_009bacb0::FUN_009bacb0(Projectile* projectile, void* pContext) : first(0), second(0)
+MuzzleFlash_View4::MuzzleFlash_View4(Projectile* projectile, void* pContext) : first(0), second(0)
 {
     first = 0;
     second = 0;
@@ -123,39 +124,39 @@ struct S_009baf50_Item
     virtual unsigned int v5();
     int FUN_0048cee0();
 };
-struct S_009baf50_Obj
+struct NiObject_View22 // src: XBOX_RETAIL_PDB 0x82beb5f0 (old: S_009baf50_Obj)
 {
-    NiNode* FUN_00a5d680();
+    NiNode* NiObject_Clone_2();
 };
-struct S_009baf50_Mgr
+struct ModelLoader_View63 // src: XBOX_RETAIL_PDB 0x822983a8 (old: S_009baf50_Mgr)
 {
-    S_009baf50_Obj* ModelLoader_LoadFile(unsigned int, int, int, int, int, int);
+    NiObject_View22* ModelLoader_LoadFile(unsigned int, int, int, int, int, int);
 };
-extern S_009baf50_Mgr* DAT_011c3b3c;
-struct S_009baf50_Vec
+extern ModelLoader_View63* pModelLoader; // src: XBOX_RETAIL_PDB 0x83063f28 (old: DAT_011c3b3c)
+struct NiUpdateData_View17 // src: XBOX_DEBUG_PDB 0x824fe278 (old: S_009baf50_Vec)
 {
     float x, y, z;
-    S_009baf50_Vec(float, int, int);
+    NiUpdateData_View17(float, int, int);
 };
-struct S_009baf50_Node
+struct NiAVObject_View18 // src: XBOX_RETAIL_PDB 0x82be8f20 (old: S_009baf50_Node)
 {
     void UpdateProperties();
-    void NiAVObject_Update(const S_009baf50_Vec&);
+    void NiAVObject_Update(const NiUpdateData_View17&);
 };
-struct S_009baf50_Ptr
+struct BSStringT_View95 // src: XBOX_DEBUG_PDB 0x824a1420 (old: S_009baf50_Ptr)
 {
     NiNode* raw;
-    S_009baf50_Node* Modelloader_GetReferencedThis();
+    NiAVObject_View18* Modelloader_GetReferencedThis();
 };
-extern float DAT_011c3c08;
+extern float fCellAppTime; // src: XBOX_RETAIL_PDB 0x83063fd0 (old: DAT_011c3c08)
 extern double DAT_01090008;
-void __cdecl TESHavokUtilities_RemoveHavokFromSceneGraph(S_009baf50_Node*);
-void __cdecl NiTimeController_StartAnimations(S_009baf50_Node*);
-struct S_009baf50_Self : FUN_009bacb0
+void __cdecl TESHavokUtilities_RemoveHavokFromSceneGraph(NiAVObject_View18*);
+void __cdecl NiTimeController_StartAnimations(NiAVObject_View18*);
+struct MuzzleFlash_View : MuzzleFlash_View4 // src: XBOX_DEBUG_PDB 0x82d8cb30 (old: S_009baf50_Self)
 {
     void* MuzzleFlash_GetMuzzleFlashModel();
     void MuzzleFlash_Position3D(void*);
-    void UpdateLightFromChallenge();
+    void MuzzleFlash_AttachLight();
 };
 
 // @fnv 0x009baf50
@@ -163,31 +164,31 @@ struct S_009baf50_Self : FUN_009bacb0
 // pdb: MuzzleFlash::Init | MuzzleFlash.obj | retail, object-file run extension, high
 // pdb params: apParentRef
 // pdb locals: UpdateData, pmodel, part
-void FUN_009bacb0::MuzzleFlash_Init(void* apParentRef)
+void MuzzleFlash_View4::MuzzleFlash_Init(void* apParentRef)
 {
-    S_009baf50_Item* item = (S_009baf50_Item*)static_cast<S_009baf50_Self*>(this)->MuzzleFlash_GetMuzzleFlashModel();
+    S_009baf50_Item* item = (S_009baf50_Item*)static_cast<MuzzleFlash_View*>(this)->MuzzleFlash_GetMuzzleFlashModel();
     if (item)
     {
         if (item->FUN_0048cee0())
         {
-            S_009baf50_Obj* obj = DAT_011c3b3c->ModelLoader_LoadFile(item->v5(), 0, 1, 0, 0, 0);
+            NiObject_View22* obj = pModelLoader->ModelLoader_LoadFile(item->v5(), 0, 1, 0, 0, 0);
             if (obj)
             {
-                first = obj->FUN_00a5d680();
+                first = obj->NiObject_Clone_2();
             }
         }
     }
-    if (!((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis())
+    if (!((BSStringT_View95*)&first)->Modelloader_GetReferencedThis())
         return;
-    TESHavokUtilities_RemoveHavokFromSceneGraph(((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis());
-    static_cast<S_009baf50_Self*>(this)->MuzzleFlash_Position3D(apParentRef);
-    static_cast<S_009baf50_Self*>(this)->UpdateLightFromChallenge();
-    NiTimeController_StartAnimations(((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis());
-    ((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis()->UpdateProperties();
-    S_009baf50_Vec pos((float)(DAT_011c3c08 - DAT_01090008), 1, 0);
-    ((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis()->NiAVObject_Update(pos);
-    pos.x = DAT_011c3c08;
-    ((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis()->NiAVObject_Update(pos);
+    TESHavokUtilities_RemoveHavokFromSceneGraph(((BSStringT_View95*)&first)->Modelloader_GetReferencedThis());
+    static_cast<MuzzleFlash_View*>(this)->MuzzleFlash_Position3D(apParentRef);
+    static_cast<MuzzleFlash_View*>(this)->MuzzleFlash_AttachLight();
+    NiTimeController_StartAnimations(((BSStringT_View95*)&first)->Modelloader_GetReferencedThis());
+    ((BSStringT_View95*)&first)->Modelloader_GetReferencedThis()->UpdateProperties();
+    NiUpdateData_View17 pos((float)(fCellAppTime - DAT_01090008), 1, 0);
+    ((BSStringT_View95*)&first)->Modelloader_GetReferencedThis()->NiAVObject_Update(pos);
+    pos.x = fCellAppTime;
+    ((BSStringT_View95*)&first)->Modelloader_GetReferencedThis()->NiAVObject_Update(pos);
 }
 
 struct S_009bb080_Sub
@@ -305,34 +306,34 @@ struct S_009bb080_Base0
     int unka0;
     S_009bb080_Sub sub;
 };
-struct S_009bb080_Node
+struct NiAVObject_View75 // src: XBOX_DEBUG_PDB 0x82529488 (old: S_009bb080_Node)
 {
     virtual void vfn0();
     virtual void vfn4();
     virtual void vfn8();
     virtual void* FUN_vfnc();
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
 };
-struct S_009bb080_Ptr
+struct BSStringT_View96 // src: XBOX_DEBUG_PDB 0x824a1420 (old: S_009bb080_Ptr)
 {
-    S_009bb080_Node* node;
-    S_009bb080_Node* Modelloader_GetReferencedThis();
+    NiAVObject_View75* node;
+    NiAVObject_View75* Modelloader_GetReferencedThis();
 };
-struct S_009bb080_Global
+struct ItemChange_View74 // src: XBOX_DEBUG_PDB 0x824b0950 (old: S_009bb080_Global)
 {
     int FUN_0044ddc0();
 };
-extern S_009bb080_Global DAT_011f2250;
+extern ItemChange_View74 pVATS; // src: XBOX_RETAIL_PDB 0x8302dd30 (old: DAT_011f2250)
 extern double DAT_01012060;
 extern float DAT_0101e2bc;
-float FUN_00716440();
+float BSTimer_QGlobalTimeMultiplier();
 void __cdecl TESObjectREFR_AddMasterParticleAddonNodes(void*);
 void __cdecl TESObjectREFR_RemoveMasterParticleAddonNodes(void*);
-struct S_009bb080
+struct MuzzleFlash_View2 // src: XBOX_RETAIL_PDB 0x8272b770 (old: S_009bb080)
 {
     unsigned char unk0, unk1, unk2, unk3;
     float unk4, unk8;
-    S_009bb080_Ptr unkc;
+    BSStringT_View96 unkc;
     int unk10;
     PathingRequest* unk14;
     void MuzzleFlash_Position3D(S_009bb080_Base0*);
@@ -344,13 +345,13 @@ struct S_009bb080
 // pdb: MuzzleFlash::Update | MuzzleFlash.obj | retail, upstream name already matches, high
 // pdb params: afDelta, apParentRef
 // pdb locals: pActor
-void S_009bb080::MuzzleFlash_Update(float afDelta, S_009bb080_Base0* apParentRef)
+void MuzzleFlash_View2::MuzzleFlash_Update(float afDelta, S_009bb080_Base0* apParentRef)
 {
     S_009bb080_Base0* q;
     if (!unkc.Modelloader_GetReferencedThis())
         return;
     MuzzleFlash_Position3D(apParentRef);
-    unkc.Modelloader_GetReferencedThis()->FUN_00450f90(unk0 == 0);
+    unkc.Modelloader_GetReferencedThis()->NiAVObject_SetAppCulled(unk0 == 0);
     if (unk0 && !unk1)
     {
         TESObjectREFR_AddMasterParticleAddonNodes(unkc.Modelloader_GetReferencedThis()->FUN_vfnc());
@@ -363,15 +364,15 @@ void S_009bb080::MuzzleFlash_Update(float afDelta, S_009bb080_Base0* apParentRef
     }
     if (unk2)
         UpdateLightVisibility();
-    if (DAT_011f2250.FUN_0044ddc0() == 4 && FUN_00716440() > DAT_01012060)
+    if (pVATS.FUN_0044ddc0() == 4 && BSTimer_QGlobalTimeMultiplier() > DAT_01012060)
     {
-        afDelta = afDelta / FUN_00716440();
+        afDelta = afDelta / BSTimer_QGlobalTimeMultiplier();
     }
     else if (apParentRef->FUN_vfn100())
     {
         q = apParentRef;
         if (q->sub.FUN_vfn8(0x33) > 0)
-            afDelta = afDelta / FUN_00716440();
+            afDelta = afDelta / BSTimer_QGlobalTimeMultiplier();
     }
     unk4 = unk4 - afDelta;
     if (unk0)
@@ -598,8 +599,8 @@ struct ParamCls
 struct PlayerCls
 {
     bool PlayerCharacter_IsActually3rdPerson();
-    void* PlayerCharacter_Get3D_00950bb0(bool);
-    AnimCls* FUN_00950a60(bool);
+    void* PlayerCharacter_Get3D_2(bool);
+    AnimCls* PlayerCharacter_GetAnimation_2(bool);
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -733,18 +734,18 @@ struct NodeSrc
 };
 struct HolderCls
 {
-    ObjCls* FUN_005497a0();
+    ObjCls* TESObjectCELL_DynamicNode();
 };
 struct TaskQ
 {
     void TaskQueueInterface_QueueNodeAttach(NiAVObject*, ObjCls*, int, int);
 };
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
-TaskQ* FUN_004537b0();
+TaskQ* TaskQueueInterface_GetInstance();
 void RecursiveSetPropertyFadeAlpha(void*, float);
-void Warning_005b5e40(const char*);
-extern PlayerCls* DAT_011dea3c;
-extern unsigned char DAT_011a59bc;
+void crt_Warning(const char*);
+extern PlayerCls* crt_pPlayer; // src: XBOX_RETAIL_PDB 0x83077e10 (old: DAT_011dea3c)
+extern unsigned char bwarnOnce; // src: XBOX_RETAIL_PDB 0x8302dc20 (old: DAT_011a59bc)
 struct ThisCls
 {
     int m_00;
@@ -774,42 +775,42 @@ void ThisCls::MuzzleFlash_Position3D(ParamCls* apParentRef)
     {
         NiTransform A_2;
         ObjCls* target2;
-        if (apParentRef == (ParamCls*)DAT_011dea3c)
+        if (apParentRef == (ParamCls*)crt_pPlayer)
         {
-            if (!DAT_011dea3c->PlayerCharacter_IsActually3rdPerson())
+            if (!crt_pPlayer->PlayerCharacter_IsActually3rdPerson())
             {
-                target2 = (ObjCls*)DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(true);
+                target2 = (ObjCls*)crt_pPlayer->PlayerCharacter_Get3D_2(true);
             }
             else
             {
-                target2 = (ObjCls*)DAT_011dea3c->v116();
+                target2 = (ObjCls*)crt_pPlayer->v116();
             }
             NiTransform B;
             if (target2)
             {
-                B.m_Rotate = target2->NiAVObject_GetWorldRotate()->FUN_004768c0();
+                B.m_Rotate = target2->NiAVObject_GetWorldRotate()->NiMatrix3_Transpose();
                 B.m_fScale = 1.0f / target2->NiAVObject_GetWorldRotate()->m_fScale;
                 // Explicit copies preserve the original trivial-assignment code under /Od.
                 memcpy(&B.m_Translate, &target2->NiAVObject_GetWorldRotate()->m_Translate.GetNegatedVector(), sizeof(B.m_Translate));
-                memcpy(&B.m_Translate, &B.FUN_004b4500(&B.m_Translate), sizeof(B.m_Translate));
+                memcpy(&B.m_Translate, &B.NiMatrix3_OperatorMultiply_2(&B.m_Translate), sizeof(B.m_Translate));
                 B.m_Translate.ScaleComponents(B.m_fScale);
             }
             memcpy(&A_2, &B.FUN_0062c250(node2->NiAVObject_GetWorldRotate()), sizeof(A_2));
             _flag = true;
-            if (!DAT_011dea3c->PlayerCharacter_IsActually3rdPerson())
+            if (!crt_pPlayer->PlayerCharacter_IsActually3rdPerson())
             {
-                fResultTmp = DAT_011dea3c->FUN_00950a60(true) ? DAT_011dea3c->FUN_00950a60(true)->FUN_00453700() : 0.0f;
+                fResultTmp = crt_pPlayer->PlayerCharacter_GetAnimation_2(true) ? crt_pPlayer->PlayerCharacter_GetAnimation_2(true)->FUN_00453700() : 0.0f;
             }
             else
             {
-                fResultTmp = DAT_011dea3c->v121() ? ((AnimCls*)DAT_011dea3c->v121())->FUN_00453700() : 0.0f;
+                fResultTmp = crt_pPlayer->v121() ? ((AnimCls*)crt_pPlayer->v121())->FUN_00453700() : 0.0f;
             }
         }
         else
         {
             memcpy(&A_2, node2->NiAVObject_GetWorldRotate(), sizeof(A_2));
             HolderCls* holder6 = (HolderCls*)apParentRef->FUN_008d6f30();
-            target2 = holder6->FUN_005497a0();
+            target2 = holder6->TESObjectCELL_DynamicNode();
         }
         if (target2)
         {
@@ -821,13 +822,13 @@ void ThisCls::MuzzleFlash_Position3D(ParamCls* apParentRef)
                 }
                 else
                 {
-                    FUN_004537b0()->TaskQueueInterface_QueueNodeAttach(m_0c.Modelloader_GetReferencedThis(), target2, 1, 0);
+                    TaskQueueInterface_GetInstance()->TaskQueueInterface_QueueNodeAttach(m_0c.Modelloader_GetReferencedThis(), target2, 1, 0);
                 }
                 RecursiveSetPropertyFadeAlpha(m_0c.Modelloader_GetReferencedThis()->IsSceneNode(), 1.0f);
             }
         }
         m_0c.Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(&A_2.m_Translate);
-        m_0c.Modelloader_GetReferencedThis()->SetRotate_0043fa80(&A_2);
+        m_0c.Modelloader_GetReferencedThis()->NiAVObject_SetRotate(&A_2);
         m_0c.Modelloader_GetReferencedThis()->NiAVObject_SetScale(A_2.m_fScale);
         if (_flag)
         {
@@ -838,10 +839,10 @@ void ThisCls::MuzzleFlash_Position3D(ParamCls* apParentRef)
             }
             else
             {
-                if (DAT_011a59bc)
+                if (bwarnOnce)
                 {
-                    Warning_005b5e40("Trying to update a Muzzle Flash when not in the main thread");
-                    DAT_011a59bc = 0;
+                    crt_Warning("Trying to update a Muzzle Flash when not in the main thread");
+                    bwarnOnce = 0;
                 }
             }
         }
@@ -916,7 +917,7 @@ struct ProjTarget
     virtual void v0f8();
     virtual void v0fc();
     virtual bool v100();
-    SpawnedItem* FUN_008d8520();
+    SpawnedItem* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct SpawnedItem
 {
@@ -1363,11 +1364,11 @@ struct FUN_009611e0_cls
 {
     unsigned int NiAVObject_GetParent();
 };
-struct FUN_00978740_cls
+struct ProcessLists_View68 // src: XBOX_RETAIL_PDB 0x826f2900 (old: FUN_00978740_cls)
 {
     void ProcessLists_SpawnReferenceMuzzleFlash(Projectile* apProjectile, ProjTarget* apParentRef);
 };
-extern FUN_00978740_cls DAT_011e0e80;
+extern ProcessLists_View68 ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
 
 // @fnv 0x009bb6d0
 // src: XBOX_PDB 0x009bb6d0
@@ -1382,7 +1383,7 @@ void __cdecl MuzzleFlash_SpawnMuzzleFlash(ProjTarget* apParentRef, Projectile* a
         {
             SpawnedItem* item;
             ProjTarget* node = apParentRef;
-            item = node->FUN_008d8520();
+            item = node->BSShaderNoLightingProperty_GetBaseTexture();
             if (item != 0)
             {
                 if (!(item->v6b8() != 0 &&
@@ -1393,12 +1394,12 @@ void __cdecl MuzzleFlash_SpawnMuzzleFlash(ProjTarget* apParentRef, Projectile* a
                     item->v6b4(apProjectile, apParentRef);
                 }
                 if (item->v6b8() != 0)
-                    ((FUN_009bb690_shell*)item->v6b8())->MuzzleFlash_Enable();
+                    ((MuzzleFlash_View8*)item->v6b8())->MuzzleFlash_Enable();
             }
         }
         else
         {
-            DAT_011e0e80.ProcessLists_SpawnReferenceMuzzleFlash(apProjectile, apParentRef);
+            ReferenceProcessLists.ProcessLists_SpawnReferenceMuzzleFlash(apProjectile, apParentRef);
         }
     }
 }
@@ -1489,7 +1490,7 @@ struct NodeX
     virtual void Release3D(unsigned int);
 };
 
-struct FUN_009badc0
+struct MuzzleFlash_View5 // src: XBOX_RETAIL_PDB 0x8272af48 (old: FUN_009badc0)
 {
     bool bEnabled;
     unsigned char unk01;
@@ -1499,17 +1500,18 @@ struct FUN_009badc0
     float fFlashDuration;
     GO m_pController;
     GO spOther;
-    ~FUN_009badc0();
+    ~MuzzleFlash_View5();
     void MuzzleFlash_DetachLight();
 };
 
 // For nonzero model length, passes its path to the loader; conditionally calls Release3D or FUN_0087ac60, then clears m_pController.
 // @fnv 0x009badc0
+// src: XBOX_RETAIL_PDB 0x8272af48
 // pdb: MuzzleFlash::~MuzzleFlash | MuzzleFlash.obj | debug, object-file run extension, low
 // pdb locals: pmodel
-FUN_009badc0::~FUN_009badc0()
+MuzzleFlash_View5::~MuzzleFlash_View5()
 {
-    TESModel* m_kModelObjectsItem = (TESModel*)((FUN_009baee0_owner*)this)->MuzzleFlash_GetMuzzleFlashModel();
+    TESModel* m_kModelObjectsItem = (TESModel*)((MuzzleFlash_View7*)this)->MuzzleFlash_GetMuzzleFlashModel();
     if (m_kModelObjectsItem->GetModelLength())
         ((ModelLoader*)g_modelLoader)->ModelLoader_ReleaseFile(m_kModelObjectsItem->GetModelFilePath());
     if (*(Flt*)&m_pController && ((Calendar*)(unsigned int)*(Flt*)&m_pController)->GetDaysPassed())

@@ -79,7 +79,7 @@ struct DurationData
     PackedByteIntRecord m_kScheduleData;
 };
 typedef char _sizecheck_PackageSchedule[sizeof(DurationData) == 8 ? 1 : -1];
-struct FUN_0067fd40_shell : public DurationData
+struct PackageSchedule : public DurationData // src: XBOX_DEBUG_PDB 0x828ac248 (old: FUN_0067fd40_shell)
 {
     void PackageSchedule_Copy(DurationData*);
 };
@@ -89,7 +89,7 @@ struct FUN_0067fd40_shell : public DurationData
 // src: COMMUNITY 0x0067fd40
 // pdb: PackageSchedule::Copy | PackageSchedule.obj | debug, upstream name already matches, high
 // pdb params: apCopy
-void FUN_0067fd40_shell::PackageSchedule_Copy(DurationData* apCopy)
+void PackageSchedule::PackageSchedule_Copy(DurationData* apCopy)
 {
     if (apCopy)
     {
@@ -173,13 +173,13 @@ void FUN_0067fdb0_shell::PackageSchedule_SetStartDayOfWeek(bool abValue)
 extern "C" unsigned char __cdecl TESForm_QEndianSwapOnSave();
 extern "C" void __cdecl AppendChunk(int, void*, int);
 
-struct FUN_0067fec0_shell
+struct PackageSchedule_View // src: XBOX_RETAIL_PDB 0x8247fdf8 (old: FUN_0067fec0_shell)
 {
     void Save();
 };
 
 // @fnv 0x0067fec0
-void FUN_0067fec0_shell::Save()
+void PackageSchedule_View::Save()
 {
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<QuestData*>(this)->Endian();
@@ -237,12 +237,12 @@ struct DurationData : BoundHolder
     char Main_GameReset();
     char FUN_0086a460();
     int _ref_00726070();
-    char EvaluateValue_0067fe10(DurationData* other);
+    char PackageSchedule_Compare(DurationData* other);
 };
 // Returns 1 if other is null or any of five compared values differ, otherwise returns 0.
 // @fnv 0x0067fe10
-// src: GUESS 0x0067fe10 (confidence: low)
-char DurationData::EvaluateValue_0067fe10(DurationData* other)
+// src: XBOX_RETAIL_PDB 0x8247fd90
+char DurationData::PackageSchedule_Compare(DurationData* other)
 {
     if (!other)
         return 1;

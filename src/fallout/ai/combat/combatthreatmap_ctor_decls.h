@@ -29,11 +29,11 @@ class ReadWriteLock
     unsigned int m_uiWriterThreadId;
 };
 extern float DAT_0108d9b0;
-class FUN_00906f60
+class CombatTimer_View5 // src: XBOX_DEBUG_PDB 0x82c8e430 (confidence: medium) (old: FUN_00906f60)
 {
   public:
     unsigned int data[2];
-    FUN_00906f60();
+    CombatTimer_View5();
 };
 class NiAVObject;
 class FUN_00993960
@@ -50,7 +50,7 @@ class LocalCombatThreatMap : public FUN_00993960
 {
   public:
     CombatTargetTimestamp stamp;
-    FUN_00906f60 pair1, pair2;
+    CombatTimer_View5 pair1, pair2;
     unsigned int mode;
     NiPointer<NiAVObject> object;
     LocalCombatThreatMap();

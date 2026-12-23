@@ -188,12 +188,12 @@ struct PassManager
     void Finish();
     void Lighting30Shader_PresetStages();
 };
-extern float DAT_01200458;
-extern PassRef DAT_01200ec0;
+extern float BSShaderProperty_fDepthBiasUnit; // src: XBOX_RETAIL_PDB 0x83098d20 (old: DAT_01200458)
+extern PassRef Lighting30Shader_spPass; // src: XBOX_RETAIL_PDB 0x830996e0 (old: DAT_01200ec0)
 extern AtomicObject* DAT_01200e9c;
 extern AtomicObject* DAT_01200cf8;
-extern unsigned int DAT_01200a28;
-extern unsigned int DAT_01200868;
+extern unsigned int Lighting30Shader_ulVertexConstantFlags; // src: XBOX_RETAIL_PDB 0x83099310 (confidence: medium) (old: DAT_01200a28)
+extern unsigned int Lighting30Shader_ulPixelConstantFlags; // src: XBOX_RETAIL_PDB 0x83099150 (confidence: medium) (old: DAT_01200868)
 extern PassRef DAT_01200ec4;
 extern unsigned int DAT_01200a2c;
 extern unsigned int DAT_0120086c;
@@ -237,7 +237,7 @@ extern PassRef DAT_01201030;
 extern unsigned int DAT_01200b98;
 extern unsigned int DAT_012009d8;
 extern PassRef DAT_01200edc;
-extern AtomicObject* DAT_01200dd8;
+extern AtomicObject* Lighting30Shader_spVertexShader; // src: XBOX_RETAIL_PDB 0x830995f8 (confidence: medium) (old: DAT_01200dd8)
 extern AtomicObject* DAT_01200c48;
 extern unsigned int DAT_01200a44;
 extern unsigned int DAT_01200884;
@@ -642,15 +642,15 @@ void PassManager::Lighting30Shader_PresetStages()
     PassRef kIter;
     StageRef y;
     float r;
-    r = DAT_01200458;
-    kIter.Assign(DAT_01200ec0);
+    r = BSShaderProperty_fDepthBiasUnit;
+    kIter.Assign(Lighting30Shader_spPass);
     ConfigurePass(kIter, 0);
     kIter->vertex.Assign(DAT_01200e9c);
     kIter->pixel.Assign(DAT_01200cf8);
     kIter->SetState(0x16, 1, 1);
     kIter->SetState(0xa8, 0, 1);
-    DAT_01200a28 = 0x8a;
-    DAT_01200868 = 0;
+    Lighting30Shader_ulVertexConstantFlags = 0x8a;
+    Lighting30Shader_ulPixelConstantFlags = 0;
     kIter.Assign(DAT_01200ec4);
     ConfigurePass(kIter, 1);
     kIter->vertex.Assign(DAT_01200e9c);
@@ -733,7 +733,7 @@ void PassManager::Lighting30Shader_PresetStages()
     DAT_012009d8 = 0x12;
     kIter.Assign(DAT_01200edc);
     ConfigurePass(kIter, 3);
-    kIter->vertex.Assign(DAT_01200dd8);
+    kIter->vertex.Assign(Lighting30Shader_spVertexShader);
     kIter->pixel.Assign(DAT_01200c48);
     DAT_01200a44 = 0x10002;
     DAT_01200884 = 0x412;
@@ -751,7 +751,7 @@ void PassManager::Lighting30Shader_PresetStages()
     DAT_0120088c = 0x41e;
     kIter.Assign(DAT_01200ee8);
     ConfigurePass(kIter, 0x13);
-    kIter->vertex.Assign(DAT_01200dd8);
+    kIter->vertex.Assign(Lighting30Shader_spVertexShader);
     kIter->pixel.Assign(DAT_01200c58);
     DAT_01200a50 = 0x10002;
     DAT_01200890 = 0x416;
@@ -763,7 +763,7 @@ void PassManager::Lighting30Shader_PresetStages()
     DAT_01200894 = 0x496;
     kIter.Assign(DAT_01200ef0);
     ConfigurePass(kIter, 0x33);
-    kIter->vertex.Assign(DAT_01200dd8);
+    kIter->vertex.Assign(Lighting30Shader_spVertexShader);
     kIter->SetPixel(DAT_01200c68);
     DAT_01200a58 = 0x10002;
     DAT_01200898 = 0x416;
@@ -775,7 +775,7 @@ void PassManager::Lighting30Shader_PresetStages()
     DAT_0120089c = 0x416;
     kIter.Assign(DAT_01200ef8);
     ConfigurePass(kIter, 0x43);
-    kIter->SetVertex(DAT_01200dd8);
+    kIter->SetVertex(Lighting30Shader_spVertexShader);
     kIter->SetPixel(DAT_01200c70);
     DAT_01200a60 = 0x10002;
     DAT_012008a0 = 0x432;
@@ -823,7 +823,7 @@ void PassManager::Lighting30Shader_PresetStages()
     DAT_012008bc = 0x432;
     kIter.Assign(DAT_01200f18);
     ConfigurePass(kIter, 3);
-    kIter->SetVertex(DAT_01200dd8);
+    kIter->SetVertex(Lighting30Shader_spVertexShader);
     kIter->SetPixel(DAT_01200c4c);
     DAT_01200a80 = 0x10002;
     DAT_012008c0 = 0x416;
@@ -841,7 +841,7 @@ void PassManager::Lighting30Shader_PresetStages()
     DAT_012008c8 = 0x41e;
     kIter.Assign(DAT_01200f24);
     ConfigurePass(kIter, 0x13);
-    kIter->SetVertex(DAT_01200dd8);
+    kIter->SetVertex(Lighting30Shader_spVertexShader);
     kIter->SetPixel(DAT_01200c60);
     DAT_01200a8c = 0x10002;
     DAT_012008cc = 0x416;
@@ -853,7 +853,7 @@ void PassManager::Lighting30Shader_PresetStages()
     DAT_012008d0 = 0x496;
     kIter.Assign(DAT_01200f2c);
     ConfigurePass(kIter, 0x33);
-    kIter->SetVertex(DAT_01200dd8);
+    kIter->SetVertex(Lighting30Shader_spVertexShader);
     kIter->SetPixel(DAT_01200c6c);
     DAT_01200a94 = 0x10002;
     DAT_012008d4 = 0x416;
@@ -865,7 +865,7 @@ void PassManager::Lighting30Shader_PresetStages()
     DAT_012008d8 = 0x416;
     kIter.Assign(DAT_01200f34);
     ConfigurePass(kIter, 0x43);
-    kIter->SetVertex(DAT_01200dd8);
+    kIter->SetVertex(Lighting30Shader_spVertexShader);
     kIter->SetPixel(DAT_01200c74);
     DAT_01200a9c = 0x10002;
     DAT_012008dc = 0x436;
@@ -1327,7 +1327,7 @@ void PassManager::Lighting30Shader_PresetStages()
     DAT_012009c8 = 0;
     kIter = DAT_01200fcc;
     ConfigurePass(kIter, MakeFlags(1, 0, 0, 0, 0, 0, 0, 0));
-    kIter->SetVertex(DAT_01200dd8);
+    kIter->SetVertex(Lighting30Shader_spVertexShader);
     kIter->SetPixel(DAT_01200cdc);
     kIter->SetState(0xa8, 0xf, 1);
     DAT_01200b34 = 0x10002;

@@ -17,18 +17,18 @@
 #include "../../../../../../include/hkpDashpotAction.h"
 extern float DAT_0101e2bc;
 extern float DAT_01013ea4;
-extern int DAT_010d0994;
-// Calls FUN_00cf4d80, sets m_fSpringStrength and m_fMotorDamping from globals, sets the vtable pointer, zeroes both m_kPoint entries and returns this.
+extern int hkpDashpotAction_vftable; // src: EXE 0x010d0994 (old: DAT_010d0994)
+// Calls hkpBinaryAction_Constructor, sets m_fSpringStrength and m_fMotorDamping from globals, sets the vtable pointer, zeroes both m_kPoint entries and returns this.
 // @fnv 0x00d4d980
 // src: XBOX_RETAIL_PDB 0x00d4d980
 // pdb: hkpDashpotAction::hkpDashpotAction | hkpDashpotAction.obj | retail, call graph (shared callers), high
 // pdb params: flag
 hkpDashpotAction* hkpDashpotAction::hkpDashpotAction_ctor(int entityA, int entityB, int userData)
 {
-    FUN_00cf4d80(entityA, entityB, userData);
+    hkpBinaryAction_Constructor(entityA, entityB, userData);
     m_strength = DAT_0101e2bc;
     m_damping = DAT_01013ea4;
-    *reinterpret_cast<int**>(this) = &DAT_010d0994;
+    *reinterpret_cast<int**>(this) = &hkpDashpotAction_vftable;
     *reinterpret_cast<__m128*>(&m_point[0]) = _mm_setzero_ps();
     *reinterpret_cast<__m128*>(&m_point[1]) = _mm_setzero_ps();
     return this;
@@ -49,11 +49,11 @@ __declspec(noinline) void* hkMemoryRouter_getInstance()
 
 // Clones the dashpot action when exactly two entities are added and none removed, copying points, spring strength, damping, and contact impulse.
 // @fnv 0x00d4d9d0
-// src: HAVOK_SRC 0x00d4d9d0
+// src: XBOX_RETAIL_PDB 0x82a39778 (was HAVOK_SRC)
 // pdb: hkpDashpotAction::clone | hkpDashpotAction.obj | retail, vtable slot, high
 // pdb params: newEntities, newPhantoms
 // pdb locals: assertBuf, ostr
-hkpAction* hkpDashpotAction::clone_00d4d9d0(const hkArray<hkpEntity*>& newEntities,
+hkpAction* hkpDashpotAction::clone(const hkArray<hkpEntity*>& newEntities,
                                            const hkArray<hkpEntity*>& newPhantoms)
 {
     if (newEntities.m_iElementCount != 2)

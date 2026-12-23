@@ -23,5 +23,5 @@ public:
     float GetPointLength();
     void BSMultiBoundAABB_GetVertices(NiPoint3* apPoints);
     void GetNiBound(Vec4* aBound);
-    void* FUN_004a7060(unsigned int flags);
+    void* BSMultiBoundAABB_ScalarDeletingDestructor(unsigned int flags);
 };

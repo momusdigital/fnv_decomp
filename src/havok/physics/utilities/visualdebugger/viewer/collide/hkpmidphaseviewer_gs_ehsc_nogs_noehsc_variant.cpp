@@ -40,7 +40,7 @@ struct EventStorage {
 extern unsigned long DAT_0126835c;
 extern char DAT_010d233c[];
 extern char DAT_010c41f8[];
-extern void* DAT_01269024;
+extern void* hkpMidphaseViewer_m_tag; // src: XBOX_RETAIL_PDB 0x830ff694 (old: DAT_01269024)
 extern const float DAT_01011d78;
 extern const __m128 DAT_010c7170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -73,7 +73,7 @@ struct Elem80 {
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
     int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c;
-    void FUN_00de1210();
+    void hkDisplayAABB_Constructor();
     void hkDisplayAABB_setExtents(const Vec4& a, const Vec4& b);
 };
 struct ListEntry {
@@ -254,7 +254,7 @@ void Self::hkpMidphaseViewer_postSimulationCallback(Param* world)
                                         hkArrayUtil__reserve(&alloc, output, newSize, 0x80);
                                     }
                                     Elem80* elem = &output->m_data[output->m_iElementCount];
-                                    if (elem) elem->FUN_00de1210();
+                                    if (elem) elem->hkDisplayAABB_Constructor();
                                     output->m_iElementCount++;
                                     output->m_data[oldSize].hkDisplayAABB_setExtents(*reinterpret_cast<const Vec4*>(&bounds.m_kMinimumCorner.x),
                                                                       *reinterpret_cast<const Vec4*>(&bounds.m_kMaximumCorner.x));
@@ -296,7 +296,7 @@ void Self::hkpMidphaseViewer_postSimulationCallback(Param* world)
         indices.m_data[i] = &m_aiIndexedValues.m_data[i];
     }
     Dispatch* disp = static_cast<Viewer*>(this)->m_dispatch;
-    disp->FUN_dispatch(&indices, -0x5b00, 0, DAT_01269024);
+    disp->FUN_dispatch(&indices, -0x5b00, 0, hkpMidphaseViewer_m_tag);
     TimerMark(DAT_010c41f8);
     hkMemoryAllocator& cleanupAlloc = hkMemoryRouter_getInstance()->heap();
     indices.m_iElementCount = 0;

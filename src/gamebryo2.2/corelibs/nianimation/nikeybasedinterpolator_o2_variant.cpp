@@ -22,12 +22,12 @@ NiKeyBasedInterpolator::NiKeyBasedInterpolator() throw()
 }
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
-extern "C" void* DAT_01097054;
+extern "C" void* NiKeyBasedInterpolator_vftable; // src: EXE 0x01097054 (old: DAT_01097054)
 
 // @fnv 0x00a3ca50
 NiKeyBasedInterpolator* __fastcall DeleteKeyBasedInterpolator(NiKeyBasedInterpolator* self, void*, unsigned int flags)
 {
-    *reinterpret_cast<void**>(self) = &DAT_01097054;
+    *reinterpret_cast<void**>(self) = &NiKeyBasedInterpolator_vftable;
     self->NiInterpolator::~NiInterpolator();
     if (flags & 1)
         ::operator delete(self, 0xc);
@@ -48,18 +48,19 @@ NiAnimationKey* __fastcall GetInterpolatorKey(NiKeyBasedInterpolator* self, void
 
 namespace fnv_00a3cbf0 {
 extern "C" void NiInterpolator_GetViewerStrings();
-char* _FUN_00a7d330(const char*);
-extern const char* _DAT_011f3740;
+char* NiGetViewerString_2(const char*);
+extern const char* NiKeyBasedInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104cfc (old: _DAT_011f3740)
 
 // The StrArr viewer-string overload is not declared by the shared class.
 // @fnv 0x00a3cbf0
+// src: XBOX_RETAIL_PDB 0x82ba25f0
 // pdb: NiKeyBasedInterpolator::GetViewerStrings | NiKeyBasedInterpolator.obj | retail, call graph, high
 // pdb params: pkStrings
-void __fastcall GetKeyBasedViewerStrings(NiKeyBasedInterpolator* self, void*, StrArr* pkStrings)
+void __fastcall NiKeyBasedInterpolator_GetViewerStrings(NiKeyBasedInterpolator* self, void*, StrArr* pkStrings)
 {
     typedef void(__thiscall * GetBaseViewerStrings)(NiInterpolator*, StrArr*);
     reinterpret_cast<GetBaseViewerStrings>(NiInterpolator_GetViewerStrings)(self, pkStrings);
-    char* pcStr = _FUN_00a7d330(_DAT_011f3740);
+    char* pcStr = NiGetViewerString_2(NiKeyBasedInterpolator_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);

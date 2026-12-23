@@ -44,7 +44,7 @@ public:
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void SetMapName();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -60,7 +60,7 @@ public:
     virtual const char* GetShaderType();
     virtual bool LoadCacheFile();
     virtual bool CanCreateDirectory();
-    virtual bool vf28();
+    virtual bool NiGPUProgramCache_Clear();
     virtual char IsLoaded_00ee8aa0();
     virtual unsigned char IsLocked_00ee8ab0();
     virtual bool RemoveMissingKeys(void* keys, void* entries);
@@ -83,7 +83,7 @@ public:
 
     bool FUN_00ee8e70();
     char* GetShaderProfile();
-    bool Save_00ee9620();
+    bool Save();
     bool CanOpen();
     bool CanSave();
     void onStringChanged();

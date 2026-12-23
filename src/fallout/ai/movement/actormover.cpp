@@ -30,13 +30,13 @@ public:
     bool IsDone();
     NiPoint3 GetPosition();
     bool IsWithinProcThreshold();
-    bool FUN_008b3bb0();
+    bool Actor_IsPathingComplete();
     float TESObjectREFR_GetRelevantWaterHeight();
     void* TESObjectREFR_GetWorldSpace();
     void* FUN_008d6f30();
     void PathToLocation(PathingRequest*, PathPoint*, void*, void*, float, int);
     void SetPathingRequestAvoidNodes(PathingRequest*);
-    void StopMoving_008b3ab0();
+    void Actor_StopMoving();
     void UpdatePathing(PathActor_actormover* actor);
 };
 #include "../../../../include/PathingLocation.h"
@@ -278,9 +278,10 @@ struct FUN_009dc950_Arg
 
 // If pThis->m_pPathHandler is set, calls its vtable slot v5c with a1.val.
 // @fnv 0x009dc950
+// src: XBOX_RETAIL_PDB 0x827452e0
 // pdb: ActorMover::HandleDeletedReference | ActorMover.obj | debug, object-file gap fill, medium
 // pdb params: apRef
-void __fastcall ForwardValueToVtbl(ActorMover* pThis, FUN_009dc950_Arg aArg)
+void __fastcall ActorMover_HandleDeletedReference(ActorMover* pThis, FUN_009dc950_Arg aArg)
 {
     if (pThis->m_pPathHandler)
     {
@@ -333,8 +334,8 @@ bool ActorMover::IsPathingComplete()
 }
 
 // @fnv 0x009dd130
-// src: XBOX_PDB 0x009dd130
-unsigned int ActorMover::GetPreferredMoveModeType_009dd130()
+// src: XBOX_DEBUG_PDB 0x82db6c50 (was XBOX_PDB)
+unsigned int ActorMover::ActorMover_GetPreferredMoveModeType()
 {
     return uiPreferredMoveMode & 0xff00;
 }
@@ -359,7 +360,7 @@ void ActorMover::FinishMoving(bool abClearHandler)
     spCurrentPath.operator=(0);
 
     if (m_pPathHandler && abClearHandler)
-        m_pPathHandler->vf28();
+        m_pPathHandler->NiGPUProgramCache_Clear();
 
     if (bWaitingForPath)
     {
@@ -435,11 +436,11 @@ class PathManager
 } // namespace fnv_009dfa00
 
 // @fnv 0x009dfa00
-// src: XBOX_PDB 0x009dfa00
+// src: XBOX_RETAIL_PDB 0x82747a60 (was XBOX_PDB)
 // pdb: ActorMover::FinishLoadGame | ActorMover.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 // pdb locals: bforceFail, plosRequest
-void ActorMover::FinishLoadGame_009dfa00(BGSLoadFormBuffer* apLoadGameBuffer)
+void ActorMover::ActorMover_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     using namespace fnv_009dfa00;
     if (bWaitingForPath && *(NiPointer<PathingRequest>*)((char*)this + 0x1c))
@@ -483,7 +484,7 @@ void* ActorMover::DestroyIfFlagged(unsigned int flags)
 
 namespace p07 {
 
-float __cdecl GetDirectionAngle(const NiPoint3&);
+float __cdecl GetZAngleFromVector(const NiPoint3&);
 
 } // namespace p07
 
@@ -497,8 +498,8 @@ void* ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, bool abForceTurn)
     using namespace p07;
     NiPoint3 kDelta = aTargetPoint - *static_cast<const Actor*>(pActor)->GetPos();
     {
-        float fDistance = GetDirectionAngle(kDelta);
-        return (this->*reinterpret_cast<void* (ActorMover::*)(float, bool)>(&ActorMover::RequestRotateActor_009dce80))(fDistance, abForceTurn);
+        float fDistance = GetZAngleFromVector(kDelta);
+        return (this->*reinterpret_cast<void* (ActorMover::*)(float, bool)>(&ActorMover::ActorMover_RequestRotateActor))(fDistance, abForceTurn);
     }
 }
 
@@ -552,8 +553,8 @@ struct PathingRequestHelper
     virtual ~PathingRequestHelper();
 };
 
-void __cdecl SetupPathingRequest(void* actor, PathingRequestHelper* request, int a, int b, int c, float d, int e);
-// Builds a PathingRequestHelper via SetupPathingRequest from pActor and the given arguments, then returns the result of FUN_009dba30 on it.
+void __cdecl ActorMover_BuildRequest(void* actor, PathingRequestHelper* request, int a, int b, int c, float d, int e);
+// Builds a PathingRequestHelper via ActorMover_BuildRequest from pActor and the given arguments, then returns the result of FUN_009dba30 on it.
 // @fnv 0x009dba50
 // src: XBOX_PDB 0x009dba50
 // pdb: ActorMover::SetGoal | ActorMover.obj | debug, object-file run extension, low
@@ -562,7 +563,7 @@ void __cdecl SetupPathingRequest(void* actor, PathingRequestHelper* request, int
 bool ActorMover::SetGoal_009dba50(int aiArg1, int aiArg2, int aiArg3, float afArg4, int aiArg5)
 {
     PathingRequestHelper request;
-    SetupPathingRequest(pActor, &request, aiArg1, aiArg2, aiArg3, afArg4, aiArg5);
+    ActorMover_BuildRequest(pActor, &request, aiArg1, aiArg2, aiArg3, afArg4, aiArg5);
     return SetGoal((PathingRequest*)&request);
 }
 
@@ -575,7 +576,7 @@ struct PathingRequestHelper
     virtual ~PathingRequestHelper();
 };
 
-void __cdecl SetupPathingRequest(void* actor, PathingRequestHelper* request, int a, int b, int c, float e, int f);
+void __cdecl ActorMover_BuildRequest(void* actor, PathingRequestHelper* request, int a, int b, int c, float e, int f);
 } // namespace fnv_009dbb60
 
 // @fnv 0x009dbb60
@@ -587,7 +588,7 @@ bool ActorMover::SetGoalAndAngle(int aiArg1, int aiArg2, int aiArg3, float afVal
 {
     using namespace fnv_009dbb60;
     fnv_009dbb60::PathingRequestHelper request;
-    SetupPathingRequest(pActor, &request, aiArg1, aiArg2, aiArg3, afArg4, aiArg5);
+    ActorMover_BuildRequest(pActor, &request, aiArg1, aiArg2, aiArg3, afArg4, aiArg5);
     request.SetTargetAngle(afValue);
     return SetGoal((PathingRequest*)&request);
 }
@@ -600,7 +601,7 @@ struct ActormoverOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_00564db0_cls
+struct TESObjectREFR_View95 // src: XBOX_DEBUG_PDB 0x826efd48 (old: FUN_00564db0_cls)
 {
     void TESObjectREFR_SetTargeted(bool abVal);
 };
@@ -610,7 +611,7 @@ struct FUN_00564db0_cls
 // pdb: TESObjectREFR::SetTargeted | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: iflags
-void __thiscall FUN_00564db0_cls::TESObjectREFR_SetTargeted(bool abVal)
+void __thiscall TESObjectREFR_View95::TESObjectREFR_SetTargeted(bool abVal)
 {
     int iflags = ((ActormoverOffset08View*)this)->GetFlags();
     if (abVal)
@@ -628,9 +629,9 @@ struct TypeValueCount
     int iCount;
 };
 unsigned int __cdecl FUN_0042f5a0(unsigned int, unsigned int);
-struct FUN_00691c90_shell
+struct BSSimpleArray_View26 // src: XBOX_RETAIL_PDB 0x826fef10 (old: FUN_00691c90_shell)
 {
-    virtual ~FUN_00691c90_shell();
+    virtual ~BSSimpleArray_View26();
     TypeValueCount* pBuffer;
     unsigned int iSize;
     unsigned int iAllocSize;
@@ -643,7 +644,7 @@ struct FUN_00691c90_shell
 // pdb: BSSimpleArray<NavMeshEdgeHandle,1024>::RemoveFast | NavMeshObstacleManager.obj | debug, call graph, medium
 // pdb params: aiIndex, aiHowMany
 // pdb locals: iitemsToMove
-void FUN_00691c90_shell::BSSimpleArray_RemoveFast_0(unsigned int auiIndex, unsigned int auiCount)
+void BSSimpleArray_View26::BSSimpleArray_RemoveFast_0(unsigned int auiIndex, unsigned int auiCount)
 {
     unsigned int uiMoveCount = FUN_0042f5a0(iSize - auiIndex - auiCount, auiCount);
     FUN_0072ba80(&pBuffer[auiIndex], auiCount);
@@ -651,13 +652,13 @@ void FUN_00691c90_shell::BSSimpleArray_RemoveFast_0(unsigned int auiIndex, unsig
     iSize -= auiCount;
 }
 
-struct FUN_006d3ae0
+struct PathingRequest_View7 // src: XBOX_DEBUG_PDB 0x82950288 (confidence: medium) (old: FUN_006d3ae0)
 {
     void SetValue(float value);
 };
 
 // @fnv 0x006d3ae0
-void FUN_006d3ae0::SetValue(float value)
+void PathingRequest_View7::SetValue(float value)
 {
     *(float*)((char*)this + 0x68) = value;
 }
@@ -742,12 +743,12 @@ void ActorMover::SetMoveTarget(NiPoint3 aTarget)
     ((TESForm*)this)->TESForm::ClearData();
 }
 
-struct FUN_009deff0_Class
+struct PathingRequest_View19 // src: XBOX_DEBUG_PDB 0x82db9678 (old: FUN_009deff0_Class)
 {
     void SetFlagA3(bool b);
 };
 // @fnv 0x009deff0
-void FUN_009deff0_Class::SetFlagA3(bool abValue)
+void PathingRequest_View19::SetFlagA3(bool abValue)
 {
     ((char*)this)[0xa3] = abValue;
 }
@@ -816,10 +817,10 @@ void __thiscall ActorMover::PathingSolution_GetLastVirtualNode()
 }
 
 // @fnv 0x009dbb10
-// src: XBOX_PDB 0x009dbb10
+// src: XBOX_DEBUG_PDB 0x82db49b8 (was XBOX_PDB)
 // pdb: ActorMover::SetGoal | ActorMover.obj | debug, object-file run extension, low
 // pdb params: apReference, afTargetRadius, apAvoidNodes
-bool ActorMover::SetGoal_009dbb10(TESObjectREFR* apRef, float afValue, int aiValue)
+bool ActorMover::ActorMover_SetGoal(TESObjectREFR* apRef, float afValue, int aiValue)
 {
     return SetGoal_009dba50((int)((const TESObjectREFR*)apRef)->GetPos(), (int)((LowProcess*)apRef)->LowProcess::GetTarget(), (int)apRef->GetParentWorldSpace(),
                         afValue, aiValue);
@@ -986,7 +987,7 @@ struct _Mem_2064
     ~_Mem_2064();
 };
 
-struct FUN_006d3ae0
+struct PathingRequest_View7 // src: XBOX_DEBUG_PDB 0x82950288 (confidence: medium) (old: FUN_006d3ae0)
 {
     void SetValue(float v);
 };
@@ -1002,14 +1003,14 @@ struct FUN_006e2b90
 {
     void SetFlag(unsigned char f);
 };
-struct FUN_006e2bb0_shell
+struct PathingRequest_View14 // src: XBOX_DEBUG_PDB 0x82973380 (confidence: medium) (old: FUN_006e2bb0_shell)
 {
     void SetInitialPathHeading(float f);
 };
 // Actor.h does not yet declare the no-argument call at 0x008be280.
 float __fastcall Actor_GetWidth(Actor*);
 bool __fastcall Actor_DoesSwim(Actor* a);
-bool __fastcall DoesFly_0087f390(Actor* a);
+bool __fastcall Actor_DoesFly(Actor* a);
 extern const double DAT_010290b8;
 struct FUN_006e29f0_sub
 {
@@ -1025,7 +1026,7 @@ struct FUN_006e29f0_sub
     virtual void v9();
     virtual bool v10();
 };
-struct FUN_006e29f0_shell
+struct PathingRequest_View13 // src: XBOX_RETAIL_PDB 0x824c90e0 (old: FUN_006e29f0_shell)
 {
     void PathingRequest_SetOrigin(Actor* apActor);
 };
@@ -1035,19 +1036,19 @@ struct FUN_006e29f0_shell
 // src: XBOX_RETAIL_PDB 0x006e29f0
 // pdb: PathingRequest::SetOrigin | PathingRequest.obj | retail, call graph (shared callers), high
 // pdb params: apActor
-void FUN_006e29f0_shell::PathingRequest_SetOrigin(Actor* apActor)
+void PathingRequest_View13::PathingRequest_SetOrigin(Actor* apActor)
 {
     *(PathingLocation*)((char*)this + 0xc) = PathingLocation((TESObjectREFR*)apActor);
-    ((FUN_006d3ae0*)this)->SetValue((float)(Actor_GetWidth(apActor) * DAT_010290b8));
+    ((PathingRequest_View7*)this)->SetValue((float)(Actor_GetWidth(apActor) * DAT_010290b8));
     *(PathingActorData*)this = *(PathingActorData*)apActor;
     ((FUN_006e2b70_shell*)this)->SetCanSwim(Actor_DoesSwim(apActor));
-    ((FUN_006e2b90*)this)->SetFlag(DoesFly_0087f390(apActor));
+    ((FUN_006e2b90*)this)->SetFlag(Actor_DoesFly(apActor));
     if (apActor->IsCreature())
     {
         ((FUN_006e2b50_shell*)this)
             ->SetCantOpenDoors(((FUN_006e29f0_sub*)((char*)apActor->GetActorBase() + 0x30))->v10());
     }
-    ((FUN_006e2bb0_shell*)this)->SetInitialPathHeading(apActor->GetCurrentTargetDistance(false));
+    ((PathingRequest_View14*)this)->SetInitialPathHeading(apActor->GetCurrentTargetDistance(false));
 }
 }  // namespace fnv_006e29f0
 
@@ -1101,10 +1102,11 @@ struct ActorBaseComponent30
 };
 
 // @fnv 0x009dbc90
+// src: XBOX_RETAIL_PDB 0x82745710
 // pdb: ActorMover::BuildRequest | ActorMover.obj | debug, object-file run extension, low
 // pdb params: apActor, apRequest, aGoalLocation, apCell, apWorldSpace, afTargetRadius, apAvoidNodes
 // pdb locals: dest
-void __cdecl SetupPathingRequest(Actor* apActor, PathingRequest* apRequest, NiPoint3 const& aGoalLocation,
+void __cdecl ActorMover_BuildRequest(Actor* apActor, PathingRequest* apRequest, NiPoint3 const& aGoalLocation,
                                  TESObjectCELL* apCell, TESWorldSpace* apWorldSpace, float afTargetRadius,
                                  void* apAvoidNodes)
 {
@@ -1136,7 +1138,7 @@ extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 // Actor.h lacks TryMove(int) at 0x00881860 and the call at 0x0088d640.
 // Retain this local method view for those unsupported declarations.
-struct ActorStub_009dc7f0
+struct Actor_View29 // src: XBOX_DEBUG_PDB 0x82bdd150 (old: ActorStub_009dc7f0)
 {
     void Actor_GetOutofFurnitureQuick();
     void TryMove(int);
@@ -1154,13 +1156,13 @@ void ActorMover::UpdateTeleportPathState()
         return;
     else if (pActor->GetProcess()->GetSitSleepState())
     {
-        ((ActorStub_009dc7f0*)pActor)->Actor_GetOutofFurnitureQuick();
+        ((Actor_View29*)pActor)->Actor_GetOutofFurnitureQuick();
         return;
     }
     if (!m_pPathHandler || IsPathingComplete())
     {
         if (!g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
-            ((ActorStub_009dc7f0*)pActor)->TryMove(0);
+            ((Actor_View29*)pActor)->TryMove(0);
     }
     else if (bActorChangedProcessLevel && m_pPathHandler->vfn_34())
     {
@@ -1249,11 +1251,11 @@ struct SPathReq
 } // namespace fnv_009df8c0
 
 // @fnv 0x009df8c0
-// src: XBOX_PDB 0x009df8c0
+// src: XBOX_RETAIL_PDB 0x82746870 (was XBOX_PDB)
 // pdb: ActorMover::InitLoadGame | ActorMover.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 // pdb locals: pcombatController, plosRequest
-void ActorMover::InitLoadGame_009df8c0(BGSLoadFormBuffer* apLoadGameBuffer)
+void ActorMover::ActorMover_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     using namespace fnv_009df8c0;
     if (m_pPathHandler)
@@ -1276,10 +1278,10 @@ void ActorMover::InitLoadGame_009df8c0(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 }
 
-struct FUN_006d0b80
+struct PathBuilder_View2 // src: XBOX_RETAIL_PDB 0x821f50a0 (old: FUN_006d0b80)
 {
-    FUN_006d0b80(PathingRequest*, PathingSolution*);
-    ~FUN_006d0b80();
+    PathBuilder_View2(PathingRequest*, PathingSolution*);
+    ~PathBuilder_View2();
     int PathBuilder_UpdatePathMoveToLow();
     int f0;
     int f1;
@@ -1295,7 +1297,7 @@ struct FUN_006d0b80
     int f11;
     int f12;
 };
-// Constructs a FUN_006d0b80 from the request and solution, then returns the result of FUN_006c93d0 on it.
+// Constructs a PathBuilder_View2 from the request and solution, then returns the result of FUN_006c93d0 on it.
 // @fnv 0x006d53b0
 // src: COMMUNITY 0x006d53b0
 // pdb: Pathing::UpdateSolutionMoveToLow | Pathfind.obj | retail, upstream name already matches, high
@@ -1303,7 +1305,7 @@ struct FUN_006d0b80
 // pdb locals: builder
 int Pathing_UpdateSolutionMoveToLow(PathingRequest* apRequest, PathingSolution* apSolution)
 {
-    FUN_006d0b80 obj(apRequest, apSolution);
+    PathBuilder_View2 obj(apRequest, apSolution);
     return obj.PathBuilder_UpdatePathMoveToLow();
 }
 
@@ -1314,7 +1316,7 @@ struct Sol11
     bool PathingSolution_IsValid();
     int FUN_00441110();
     unsigned int PathingSolution_GetVirtualNodeCount();
-    void* GetVirtualNode_006e78b0(unsigned int);
+    void* PathingSolution_GetVirtualNode(unsigned int);
 };
 struct QueueVt11;
 struct Req11
@@ -1323,13 +1325,13 @@ struct Req11
 };
 struct Node11
 {
-    void* FUN_00717e50();
+    void* FOHUDEffectManager_GetPacker();
 };
 struct Loc11
 {
     int m_00;
     Loc11& operator=(const Loc11&);
-    void FUN_006ddbe0();
+    void PathingLocation_ClearTriangleData();
 };
 struct Msg11
 {
@@ -1804,11 +1806,11 @@ struct Proc11 : public ProcVt11
 };
 
 // @fnv 0x009dc120
-// src: XBOX_PDB 0x009dc120
+// src: XBOX_RETAIL_PDB 0x82749248 (was XBOX_PDB)
 // pdb: ActorMover::Update | ActorMover.obj | retail, vtable slot, high
 // pdb params: fdeltaT
 // pdb locals: pprocess, msg, ilastLoadedVirtualNodeIndex, plastLoadedVirtualNode
-void ActorMover::Update_009dc120(float fdeltaT)
+void ActorMover::ActorMover_Update(float fdeltaT)
 {
     if (bStopMovementNextUpdate)
     {
@@ -1820,7 +1822,7 @@ void ActorMover::Update_009dc120(float fdeltaT)
     {
         if (m_pPathHandler)
         {
-            m_pPathHandler->vf28();
+            m_pPathHandler->NiGPUProgramCache_Clear();
         }
         goto END;
     }
@@ -1852,7 +1854,7 @@ void ActorMover::Update_009dc120(float fdeltaT)
                 if ((Sol11*)(*(NiPointer<Sol11>*)&spCurrentPath) && ((Sol11*)(*(NiPointer<Sol11>*)&spCurrentPath))->PathingSolution_IsValid())
                 {
                     eState = 3;
-                    FUN_009dc590(fdeltaT);
+                    ActorMover_UpdateMovement(fdeltaT);
                     goto END;
                 }
             }
@@ -1887,11 +1889,11 @@ void ActorMover::Update_009dc120(float fdeltaT)
                             {
                                 if (((Sol11*)(*(NiPointer<Sol11>*)&spCurrentPath))->PathingSolution_GetVirtualNodeCount() > 0)
                                 {
-                                    void* node = ((Sol11*)(*(NiPointer<Sol11>*)&spCurrentPath))->GetVirtualNode_006e78b0(idx);
+                                    void* node = ((Sol11*)(*(NiPointer<Sol11>*)&spCurrentPath))->PathingSolution_GetVirtualNode(idx);
                                     if (node)
                                     {
-                                        (*(Loc11*)&FailedPathDestination) = *(Loc11*)((Node11*)node)->FUN_00717e50();
-                                        (*(Loc11*)&FailedPathDestination).FUN_006ddbe0();
+                                        (*(Loc11*)&FailedPathDestination) = *(Loc11*)((Node11*)node)->FOHUDEffectManager_GetPacker();
+                                        (*(Loc11*)&FailedPathDestination).PathingLocation_ClearTriangleData();
                                     }
                                 }
                             }
@@ -2012,11 +2014,11 @@ NiPoint3 ActorMoverVectorResults::ActorMover_GetNextNodeLocation()
 
 struct PathCoordinate
 {
-    NiPoint3* FUN_005c3420();
+    NiPoint3* PathingLocation_GetLocation();
 };
 struct PathQuery
 {
-    PathCoordinate* FUN_00717e50(NiPoint3*);
+    PathCoordinate* FOHUDEffectManager_GetPacker(NiPoint3*);
 };
 
 // @fnv 0x009de2b0
@@ -2032,7 +2034,7 @@ bool ActorMover::GetPathCoordinate(NiPoint3* apRetLocation)
         {
             // Raw output storage avoids an outlined call to the shared empty constructor.
             void* coordinateStorage[sizeof(NiPoint3) / sizeof(void*)];
-            memcpy(apRetLocation, query->FUN_00717e50((NiPoint3*)coordinateStorage)->FUN_005c3420(), sizeof(NiPoint3));
+            memcpy(apRetLocation, query->FOHUDEffectManager_GetPacker((NiPoint3*)coordinateStorage)->PathingLocation_GetLocation(), sizeof(NiPoint3));
             return true;
         }
     }
@@ -2086,7 +2088,7 @@ struct ActorMovementOperation : Actor
 int __fastcall GetPathingCurrentNodeIndex(PathingSolution* solution); // 0x009611e0
 unsigned int __fastcall GetPathingLastNodeIndex(PathingSolution* solution); // 0x00441110
 
-struct FUN_009e0190
+struct DetailedActorPathHandler_View2 // src: EXE 0x010923ec (old: FUN_009e0190)
 {
     void* member00;
     void* member04;
@@ -2145,10 +2147,10 @@ struct FUN_009e0190
     void* memberd8;
     void* memberdc;
     void* membere0;
-    FUN_009e0190(Actor* a, ActorMover* b, NiPointer<PathingSolution>& c, PathingRequest* d);
+    DetailedActorPathHandler_View2(Actor* a, ActorMover* b, NiPointer<PathingSolution>& c, PathingRequest* d);
 };
 
-struct FUN_009ea770
+struct VirtualActorPathHandler_View // src: XBOX_RETAIL_PDB 0x82752960 (old: FUN_009ea770)
 {
     void* member00;
     void* member04;
@@ -2158,10 +2160,10 @@ struct FUN_009ea770
     void* member14;
     void* member18;
     void* member1c;
-    FUN_009ea770(Actor* apActor, ActorMover* apActorMover, NiPointer<PathingSolution>& apPath, PathingRequest* apRequest);
+    VirtualActorPathHandler_View(Actor* apActor, ActorMover* apActorMover, NiPointer<PathingSolution>& apPath, PathingRequest* apRequest);
 };
 
-int QueryPathScope(PathingRequest* apRequest, PathingSolution* apSolution, int aiCurrentVirtualNodeIndex);
+int Pathing_UpdateSolutionMoveToHigh(PathingRequest* apRequest, PathingSolution* apSolution, int aiCurrentVirtualNodeIndex);
 
 // Checks the pathing request/solution state, swaps m_24 for a new handler, then calls vfn_04 and HandlePathResult with the result.
 // @fnv 0x009dbdc0
@@ -2174,10 +2176,10 @@ void ActorMover::UpdatePathingState(float a1)
     bool flag;
     if ((*(NiPointer<PathingSolution>*)&spCurrentPath).operator->()->GetObjectFlags() > 0)
     {
-        if (pActor->FUN_00931850())
+        if (pActor->MobileObject_GetProcessLevel())
         {
             flag = false;
-            spCurrentRequest.operator->()->FUN_006e2b20(pActor);
+            spCurrentRequest.operator->()->PathingRequest_SetActorLockData(pActor);
             switch (Pathing_UpdateSolutionMoveToLow(spCurrentRequest.operator->(), (PathingSolution*)(*(NiPointer<PathingSolution>*)&spCurrentPath).operator->()))
             {
                 break;
@@ -2195,11 +2197,11 @@ void ActorMover::UpdatePathingState(float a1)
     }
     else
     {
-        if (!pActor->FUN_00931850())
+        if (!pActor->MobileObject_GetProcessLevel())
         {
             flag = true;
-            spCurrentRequest.operator->()->FUN_006e2b20(pActor);
-            switch (QueryPathScope(spCurrentRequest.operator->(), (PathingSolution*)(*(NiPointer<PathingSolution>*)&spCurrentPath).operator->(), 0))
+            spCurrentRequest.operator->()->PathingRequest_SetActorLockData(pActor);
+            switch (Pathing_UpdateSolutionMoveToHigh(spCurrentRequest.operator->(), (PathingSolution*)(*(NiPointer<PathingSolution>*)&spCurrentPath).operator->(), 0))
             {
                 break;
             case -1:
@@ -2220,7 +2222,7 @@ void ActorMover::UpdatePathingState(float a1)
         iPreviousNode = GetPathingCurrentNodeIndex((*(NiPointer<PathingSolution>*)&spCurrentPath).operator->());
         iNextNode = GetPathingLastNodeIndex((*(NiPointer<PathingSolution>*)&spCurrentPath).operator->());
         ActorPathHandler* old = m_pPathHandler;
-        m_pPathHandler = (ActorPathHandler*)new FUN_009e0190(pActor, this, (*(NiPointer<PathingSolution>*)&spCurrentPath), spCurrentRequest.operator->());
+        m_pPathHandler = (ActorPathHandler*)new DetailedActorPathHandler_View2(pActor, this, (*(NiPointer<PathingSolution>*)&spCurrentPath), spCurrentRequest.operator->());
         m_pPathHandler->vf22(old);
         if (old)
         {
@@ -2235,7 +2237,7 @@ void ActorMover::UpdatePathingState(float a1)
         {
             delete m_pPathHandler;
         }
-        m_pPathHandler = (ActorPathHandler*)new FUN_009ea770(pActor, this, (*(NiPointer<PathingSolution>*)&spCurrentPath), spCurrentRequest.operator->());
+        m_pPathHandler = (ActorPathHandler*)new VirtualActorPathHandler_View(pActor, this, (*(NiPointer<PathingSolution>*)&spCurrentPath), spCurrentRequest.operator->());
     }
     int res = m_pPathHandler->vfn_04(0.0f, a1);
     HandlePathResult(res);
@@ -2276,9 +2278,9 @@ void ActorMover::HandlePathResult(int aiResult)
             if (((PathingSolution*)spCurrentPath.operator->())->GetNodeCount() > 0)
             {
                 NiPoint3 kDelta =
-                    reinterpret_cast<PathingGraphNode*>(((PathingSolution*)spCurrentPath.operator->())->GetVirtualNode(GetPathingLastNodeIndex((PathingSolution*)spCurrentPath.operator->())))->FUN_00717e50().GetPoint() -
+                    reinterpret_cast<PathingGraphNode*>(((PathingSolution*)spCurrentPath.operator->())->GetVirtualNode(GetPathingLastNodeIndex((PathingSolution*)spCurrentPath.operator->())))->FOHUDEffectManager_GetPacker().GetPoint() -
                     *static_cast<const Actor*>(pActor)->GetPos();
-                if (kDelta.GetSquaredXYLength() <= spCurrentRequest.operator->()->FUN_009b0bd0() * spCurrentRequest.operator->()->FUN_009b0bd0())
+                if (kDelta.GetSquaredXYLength() <= spCurrentRequest.operator->()->BGSExplosion_GetForce() * spCurrentRequest.operator->()->BGSExplosion_GetForce())
                 {
                     break;
                 }
@@ -2301,11 +2303,11 @@ struct MovementStatus
 bool __fastcall CanActorMove(Actor*);
 
 // @fnv 0x009dce80
-// src: XBOX_PDB 0x009dce80
+// src: XBOX_RETAIL_PDB 0x82747280 (was XBOX_PDB)
 // pdb: ActorMover::RequestRotateActor | ActorMover.obj | retail, call graph (shared callers), high
 // pdb params: aTargetPoint, abForceTurn
 // pdb locals: ftargetangle, movedir
-bool ActorMover::RequestRotateActor_009dce80(float afTargetAngle, bool abForceTurn)
+bool ActorMover::ActorMover_RequestRotateActor(float afTargetAngle, bool abForceTurn)
 {
     bool result = false;
     ClearDataForNewPathingRequest(1);
@@ -2518,7 +2520,7 @@ void ActorMover::UpdatePathMovement()
 namespace ActorMovement {
 struct Cell
 {
-    bool FUN_00425fd0();
+    bool TESObjectCELL_GetInterior();
 };
 struct World
 {
@@ -2533,14 +2535,14 @@ struct ActormoverMapView
     Area* TES_GetNavMeshInfoMap(World*, unsigned int);
     double GetCellHeightAtPosition(const NiPoint3&, Cell*);
 };
-extern ActormoverMapView* DAT_011dea10;
-unsigned int PackShortPair(unsigned short, unsigned short);
+extern ActormoverMapView* g_tes; // src: XBOX_RETAIL_PDB 0x83077de0 (old: DAT_011dea10)
+unsigned int TESWorldSpace_GetKeyForCellCoord_2(unsigned short, unsigned short);
 struct Reference
 {
     int FUN_00441110();
     int NiAVObject_GetParent();
-    NiPoint3 FUN_005c3420();
-    Cell* FUN_006dd4f0();
+    NiPoint3 PathingLocation_GetLocation();
+    Cell* PathingLocation_GetCell();
 };
 struct Request
 {
@@ -2550,13 +2552,13 @@ struct Request
 struct Queue
 {
     unsigned int value;
-    void FUN_006d2c00();
+    void PathingLocation_SetUnused();
 };
 struct Clock
 {
     unsigned int FUN_00825c00();
 };
-extern Clock DAT_011f6394;
+extern Clock appTimer; // src: XBOX_RETAIL_PDB 0x830910a8 (old: DAT_011f6394)
 extern float DAT_0109222c, DAT_01092230, DAT_01092234;
 extern double DAT_01016978;
 
@@ -2571,57 +2573,57 @@ void ActorMover::SetEnabled(bool abValue)
     using namespace ActorMovement;
     bPathingFailed = abValue;
     if (!abValue)
-        ((ActorMovement::Queue*)&FailedPathDestination)->FUN_006d2c00();
+        ((ActorMovement::Queue*)&FailedPathDestination)->PathingLocation_SetUnused();
     if (abValue)
     {
-        if (pActor->FUN_00931850() == 3 && (!pActor->FUN_008d6f30() || !reinterpret_cast<Cell*>(pActor->FUN_008d6f30())->FUN_00425fd0()))
+        if (pActor->MobileObject_GetProcessLevel() == 3 && (!pActor->FUN_008d6f30() || !reinterpret_cast<Cell*>(pActor->FUN_008d6f30())->TESObjectCELL_GetInterior()))
         {
             int xSlot14 = int(static_cast<const Actor*>(pActor)->GetPos()->x) >> 12;
             int y = int(static_cast<const Actor*>(pActor)->GetPos()->y) >> 12;
             if (!xSlot14 && !y &&
-                !DAT_011dea10
-                     ->TES_GetNavMeshInfoMap(reinterpret_cast<World*>(pActor->TESObjectREFR_GetWorldSpace()), PackShortPair((unsigned short)xSlot14, (unsigned short)y))
+                !g_tes
+                     ->TES_GetNavMeshInfoMap(reinterpret_cast<World*>(pActor->TESObjectREFR_GetWorldSpace()), TESWorldSpace_GetKeyForCellCoord_2((unsigned short)xSlot14, (unsigned short)y))
                      ->FindNavMeshInfoForCellKey())
-                pActor->Actor_MoveActorAndFollowers(((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->FUN_005c3420(), 0.0f,
+                pActor->Actor_MoveActorAndFollowers(((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->PathingLocation_GetLocation(), 0.0f,
                                     ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->NiAVObject_GetParent(),
                                     ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->FUN_00441110(), 0, 1);
         }
-        float intervalSlot1 = pActor->FUN_008b0190(7) ? DAT_0109222c : DAT_01092230;
+        float intervalSlot1 = pActor->Actor_IsVisible(7) ? DAT_0109222c : DAT_01092230;
         if (((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->())
         {
-            Cell* fromSlot12 = ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->GetOffsetC()->FUN_006dd4f0();
-            Cell* to = ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->FUN_006dd4f0();
+            Cell* fromSlot12 = ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->GetOffsetC()->PathingLocation_GetCell();
+            Cell* to = ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->PathingLocation_GetCell();
             if (fromSlot12 && to)
             {
-                bool fromAboveSlot13 = DAT_011dea10->GetCellHeightAtPosition(
-                                           ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->GetOffsetC()->FUN_005c3420(), fromSlot12) >
-                                       ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->GetOffsetC()->FUN_005c3420().z;
+                bool fromAboveSlot13 = g_tes->GetCellHeightAtPosition(
+                                           ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->GetOffsetC()->PathingLocation_GetLocation(), fromSlot12) >
+                                       ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->GetOffsetC()->PathingLocation_GetLocation().z;
                 bool toAboveSlot1 =
-                    DAT_011dea10->GetCellHeightAtPosition(((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->FUN_005c3420(), to) >
-                    ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->FUN_005c3420().z;
+                    g_tes->GetCellHeightAtPosition(((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->PathingLocation_GetLocation(), to) >
+                    ((NiPointer<ActorMovement::Request>*)&spCurrentRequest)->operator->()->NiAVObject_GetRotate_006a9540()->PathingLocation_GetLocation().z;
                 if (fromAboveSlot13 != toAboveSlot1)
                     intervalSlot1 = DAT_01092234;
             }
         }
-        float elapsedSlot0 = (DAT_011f6394.FUN_00825c00() - iLastFailureTimeStamp) * DAT_01016978;
-        float total = (DAT_011f6394.FUN_00825c00() - iFirstFailureTimeStamp) * DAT_01016978;
+        float elapsedSlot0 = (appTimer.FUN_00825c00() - iLastFailureTimeStamp) * DAT_01016978;
+        float total = (appTimer.FUN_00825c00() - iFirstFailureTimeStamp) * DAT_01016978;
         if (elapsedSlot0 >= intervalSlot1)
         {
             iContinuedFailureCount = 0;
-            iLastFailureTimeStamp = DAT_011f6394.FUN_00825c00();
-            iFirstFailureTimeStamp = DAT_011f6394.FUN_00825c00();
+            iLastFailureTimeStamp = appTimer.FUN_00825c00();
+            iFirstFailureTimeStamp = appTimer.FUN_00825c00();
         }
         else if (total >= intervalSlot1 && iContinuedFailureCount >= 2)
         {
             UpdateTargeting();
             iContinuedFailureCount = 0;
-            iLastFailureTimeStamp = DAT_011f6394.FUN_00825c00();
-            iFirstFailureTimeStamp = DAT_011f6394.FUN_00825c00();
+            iLastFailureTimeStamp = appTimer.FUN_00825c00();
+            iFirstFailureTimeStamp = appTimer.FUN_00825c00();
         }
         else
         {
             ++iContinuedFailureCount;
-            iLastFailureTimeStamp = DAT_011f6394.FUN_00825c00();
+            iLastFailureTimeStamp = appTimer.FUN_00825c00();
         }
         FUN_00483710();
     }
@@ -2644,16 +2646,16 @@ struct PLoc
     int m_24;
     PLoc(void* refr);
     ~PLoc();
-    unsigned int FUN_006dd4f0() const;
-    NiPoint3 FUN_005c3420();
-    void FUN_006dd6f0(int apFilter);
-    bool FUN_006dd6a0();
+    unsigned int PathingLocation_GetCell() const;
+    NiPoint3 PathingLocation_GetLocation();
+    void PathingLocation_ResolveNavMeshInfo(int apFilter);
+    bool PathingLocation_HasNavMeshData();
 };
 struct Req
 {
     PLoc* GetOffsetC();
     PLoc* NiAVObject_GetRotate_006a9540();
-    float FUN_009b0bd0();
+    float BGSExplosion_GetForce();
 };
 
 struct ProjBase
@@ -2839,9 +2841,9 @@ struct RefrV
 // and 0x008be280. Retain this local actor view until those are shared.
 struct Actor13 : public RefrV
 {
-    bool Actor_IsFollowing_008bc7f0(void* apLeader);
+    bool Actor_IsFollowing_2(void* apLeader);
     void Actor_InitiateMovementBlockedPackage();
-    int FUN_00931850();
+    int MobileObject_GetProcessLevel();
     ProjBase* FUN_004181e0();
     float Actor_GetWidth();
 };
@@ -2906,10 +2908,10 @@ struct Helper13
     Helper13();
     ~Helper13();
     void AssignPathingLocation(PLoc* aOrigin);
-    void FUN_006d1bc0(const PLoc& aDestination);
+    void PathingRequest_SetDestination(const PLoc& aDestination);
     void FUN_006d3b00(float f);
-    void FUN_006d3ae0(float f);
-    void FUN_006e2b20(void* actor);
+    void PathingRequest_SetActorRadius(float f);
+    void PathingRequest_SetActorLockData(void* actor);
     void SetByteAtOffset9B(int a);
     void SetFlagA3(bool b);
     void SetCantOpenDoors(bool b);
@@ -2917,12 +2919,12 @@ struct Helper13
     void FUN_006e2b90(bool b);
     void SetByteAtA1(int a);
 };
-struct S_FUN_006b05a0
+struct PathingSolution_View7 // src: XBOX_DEBUG_PDB 0x8290d108 (old: S_FUN_006b05a0)
 {
     void* PathingSolution_GetLastNode();
 };
 struct ContNode;
-ContNode* __fastcall FUN_00717e50(void* p);
+ContNode* __fastcall FOHUDEffectManager_GetPacker(void* p);
 struct Sol13
 {
     int m_00;
@@ -2949,7 +2951,7 @@ struct Sol13
     float GetTotalPathLength();
     NiPoint3 GetPointAtDistance(float a, float b);
 };
-bool __cdecl FUN_006d0900(Helper13* apRequest, Sol13* apSolution);
+bool __cdecl Pathing_BuildPath(Helper13* apRequest, Sol13* apSolution);
 
 } // namespace fnv_009de8b0
 
@@ -2976,7 +2978,7 @@ void ActorMover::UpdateTargeting()
     iAB = false;
     if ((PathingRequest*)spCurrentRequest == 0)
         return;
-    if (((Actor13*)pActor)->Actor_IsFollowing_008bc7f0(g_thePlayer))
+    if (((Actor13*)pActor)->Actor_IsFollowing_2(g_thePlayer))
     {
         if (m_pPathHandler != 0)
         {
@@ -2993,37 +2995,37 @@ void ActorMover::UpdateTargeting()
             }
         }
         if (((Actor13*)pActor)->GetPos()->SubtractIntoVector(g_thePlayer->GetPos()).NiPoint3_XYLength() >
-            ((Req*)(PathingRequest*)spCurrentRequest)->FUN_009b0bd0() * 2)
+            ((Req*)(PathingRequest*)spCurrentRequest)->BGSExplosion_GetForce() * 2)
             iAB = true;
     }
-    if (((Actor13*)pActor)->FUN_00931850() == 0)
+    if (((Actor13*)pActor)->MobileObject_GetProcessLevel() == 0)
     {
-        bA4 = ((Req*)(PathingRequest*)spCurrentRequest)->GetOffsetC()->FUN_006dd4f0();
-        zX = ((Req*)(PathingRequest*)spCurrentRequest)->NiAVObject_GetRotate_006a9540()->FUN_006dd4f0();
+        bA4 = ((Req*)(PathingRequest*)spCurrentRequest)->GetOffsetC()->PathingLocation_GetCell();
+        zX = ((Req*)(PathingRequest*)spCurrentRequest)->NiAVObject_GetRotate_006a9540()->PathingLocation_GetCell();
         if (0 != bA4 && 0 != zX)
         {
             bool resultB;
-            resultB = g_TES->GetCellHeightAtPosition(&((Req*)(PathingRequest*)spCurrentRequest)->GetOffsetC()->FUN_005c3420(), bA4) >
-                      ((Req*)(PathingRequest*)spCurrentRequest)->GetOffsetC()->FUN_005c3420().z;
+            resultB = g_TES->GetCellHeightAtPosition(&((Req*)(PathingRequest*)spCurrentRequest)->GetOffsetC()->PathingLocation_GetLocation(), bA4) >
+                      ((Req*)(PathingRequest*)spCurrentRequest)->GetOffsetC()->PathingLocation_GetLocation().z;
             bool y6;
-            y6 = g_TES->GetCellHeightAtPosition(&((Req*)(PathingRequest*)spCurrentRequest)->NiAVObject_GetRotate_006a9540()->FUN_005c3420(), zX) >
-                 ((Req*)(PathingRequest*)spCurrentRequest)->NiAVObject_GetRotate_006a9540()->FUN_005c3420().z;
+            y6 = g_TES->GetCellHeightAtPosition(&((Req*)(PathingRequest*)spCurrentRequest)->NiAVObject_GetRotate_006a9540()->PathingLocation_GetLocation(), zX) >
+                 ((Req*)(PathingRequest*)spCurrentRequest)->NiAVObject_GetRotate_006a9540()->PathingLocation_GetLocation().z;
             if (resultB != y6)
                 iAB = true;
         }
         PLoc aLoc4(((Actor13*)pActor));
-        aLoc4.FUN_006dd6f0(0);
-        if (!aLoc4.FUN_006dd6a0())
+        aLoc4.PathingLocation_ResolveNavMeshInfo(0);
+        if (!aLoc4.PathingLocation_HasNavMeshData())
             iAB = true;
     }
     if (iAB)
     {
         Helper13 solution4;
         solution4.AssignPathingLocation(((Req*)(PathingRequest*)spCurrentRequest)->NiAVObject_GetRotate_006a9540());
-        solution4.FUN_006d1bc0(((Actor13*)pActor));
+        solution4.PathingRequest_SetDestination(((Actor13*)pActor));
         solution4.FUN_006d3b00(10.0f);
-        solution4.FUN_006d3ae0((float)(((Actor13*)pActor)->Actor_GetWidth() * (double)0.6f));
-        solution4.FUN_006e2b20(((Actor13*)pActor));
+        solution4.PathingRequest_SetActorRadius((float)(((Actor13*)pActor)->Actor_GetWidth() * (double)0.6f));
+        solution4.PathingRequest_SetActorLockData(((Actor13*)pActor));
         solution4.SetByteAtOffset9B(1);
         solution4.SetFlagA3(true);
         solution4.SetCantOpenDoors(false);
@@ -3035,7 +3037,7 @@ void ActorMover::UpdateTargeting()
         _limitA = g_thePlayer->FUN_008d6f30();
         {
             Sol13 bB4;
-            if (FUN_006d0900(&solution4, &bB4))
+            if (Pathing_BuildPath(&solution4, &bB4))
             {
                 if (bB4.GetObjectFlags() >= 2)
                 {
@@ -3064,11 +3066,11 @@ void ActorMover::UpdateTargeting()
                 }
                 else
                 {
-                    memcpy(&idx, &((PLoc*)FUN_00717e50(((S_FUN_006b05a0*)&bB4)->PathingSolution_GetLastNode()))->FUN_005c3420(), sizeof(idx));
+                    memcpy(&idx, &((PLoc*)FOHUDEffectManager_GetPacker(((PathingSolution_View7*)&bB4)->PathingSolution_GetLastNode()))->PathingLocation_GetLocation(), sizeof(idx));
                 }
             }
             FUN_00483710();
-            if (((Actor13*)pActor)->Actor_IsFollowing_008bc7f0(g_thePlayer) &&
+            if (((Actor13*)pActor)->Actor_IsFollowing_2(g_thePlayer) &&
                 TESObjectREFR_GetWorldSpace((TESObjectREFR*)((Actor13*)pActor)) != TESObjectREFR_GetWorldSpace((TESObjectREFR*)g_thePlayer))
             {
                 TESObjectREFR_MoveRefToNewSpace(((Actor13*)pActor), g_thePlayer->FUN_008d6f30(), TESObjectREFR_GetWorldSpace((TESObjectREFR*)g_thePlayer));
@@ -3099,7 +3101,7 @@ struct SavedRequest
 };
 struct SavedSolution
 {
-    void FUN_006e8b10(BGSSaveFormBuffer*);
+    void PathingSolution_SaveGame(BGSSaveFormBuffer*);
 };
 struct SavedLocation
 {
@@ -3108,34 +3110,34 @@ struct SavedLocation
 
 // Writes movement, pathing, state and timing fields to the save buffer, then saves the location, reference, request, path and handler.
 // @fnv 0x009df100
-// src: XBOX_PDB 0x009df100
+// src: XBOX_RETAIL_PDB 0x82746548 (was XBOX_PDB)
 // pdb: ActorMover::SaveGame | ActorMover.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 // pdb locals: ioffset, cflags, ctype
-void ActorMover::SaveGame_009df100(BGSSaveFormBuffer* apSaveGameBuffer)
+void ActorMover::ActorMover_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    apSaveGameBuffer->FUN_00865e50(&iPreviousNode, 2, 0);
-    apSaveGameBuffer->FUN_00865e50(&iNextNode, 2, 0);
-    apSaveGameBuffer->FUN_00865e50(&bPathingFailed, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&uiPreferredMoveMode, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&bForceMoveMode, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&uiForcedMoveMode, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&bStopMovementNextUpdate, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bFaceTargetPoint, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&LookAtPoint, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&CachedMoveDelta, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&iCachedLastValidMoveMode, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&bWaitingForPath, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bActorChangedProcessLevel, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bHaveValidDeltaThisFrame, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bInDialog, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bStopCurrentMoveAnim, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&eState, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&iPreviousNode, 2, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&iNextNode, 2, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bPathingFailed, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&uiPreferredMoveMode, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bForceMoveMode, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&uiForcedMoveMode, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bStopMovementNextUpdate, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bFaceTargetPoint, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&LookAtPoint, 12, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&CachedMoveDelta, 12, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&iCachedLastValidMoveMode, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bWaitingForPath, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bActorChangedProcessLevel, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bHaveValidDeltaThisFrame, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bInDialog, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&bStopCurrentMoveAnim, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&eState, 4, 0);
     unsigned int elapsed = g_timeGlobal.GetTimeStamp() - iLastFailureTimeStamp;
-    apSaveGameBuffer->FUN_00865e50(&elapsed, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&iContinuedFailureCount, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&elapsed, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&iContinuedFailureCount, 4, 0);
     ((SavedLocation*)&FailedPathDestination)->Save(apSaveGameBuffer);
-    apSaveGameBuffer->FUN_00865db0(DetectionDoorID, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(DetectionDoorID, 0);
     unsigned char flags = 0;
     if (((NiPointer<SavedRequest>*)&spCurrentRequest)->operator->())
         flags |= 1;
@@ -3143,15 +3145,15 @@ void ActorMover::SaveGame_009df100(BGSSaveFormBuffer* apSaveGameBuffer)
         flags |= 2;
     if (m_pPathHandler)
         flags |= m_pPathHandler->vfn_34() ? 8 : 4;
-    apSaveGameBuffer->FUN_00865e50(&flags, 1, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&flags, 1, 0);
     if (((NiPointer<SavedRequest>*)&spCurrentRequest)->operator->())
     {
         unsigned char type = ((NiPointer<SavedRequest>*)&spCurrentRequest)->operator->()->GetType();
-        apSaveGameBuffer->FUN_00865e50(&type, 1, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveData(&type, 1, 0);
         ((NiPointer<SavedRequest>*)&spCurrentRequest)->operator->()->Save(apSaveGameBuffer);
     }
     if (((NiPointer<SavedSolution>*)&spCurrentPath)->operator->())
-        ((NiPointer<SavedSolution>*)&spCurrentPath)->operator->()->FUN_006e8b10(apSaveGameBuffer);
+        ((NiPointer<SavedSolution>*)&spCurrentPath)->operator->()->PathingSolution_SaveGame(apSaveGameBuffer);
     if (m_pPathHandler)
         m_pPathHandler->Save(apSaveGameBuffer);
 }
@@ -3199,9 +3201,9 @@ struct Solution
     int a38;
     int a3c;
     int a40;
-    void FUN_006e8d50(Buffer*);
+    void PathingSolution_LoadGame(Buffer*);
     unsigned int PathingSolution_GetVirtualNodeCount();
-    Node* GetVirtualNode_006e78b0(unsigned int);
+    Node* PathingSolution_GetVirtualNode(unsigned int);
 };
 struct Request
 {
@@ -3300,11 +3302,11 @@ void Warning(const char*, ...);
 } // namespace loadpath
 
 // @fnv 0x009df3d0
-// src: XBOX_PDB 0x009df3d0
+// src: XBOX_RETAIL_PDB 0x82747630 (was XBOX_PDB)
 // pdb: ActorMover::LoadGame | ActorMover.obj | retail, string-set bridge, high
 // pdb params: apLoadGameBuffer
 // pdb locals: cflags, clearStaleNavPath, ioffset, ctype, i
-void ActorMover::LoadGame_009df3d0(BGSLoadFormBuffer* apLoadGameBuffer)
+void ActorMover::ActorMover_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     using namespace loadpath;
     ((loadpath::Buffer*)apLoadGameBuffer)->Read(&iPreviousNode, 2);
@@ -3350,11 +3352,11 @@ void ActorMover::LoadGame_009df3d0(BGSLoadFormBuffer* apLoadGameBuffer)
     if (uiStaleFlags & 2)
     {
         ((NiPointer<loadpath::Solution>*)&spCurrentPath)->operator=(new Solution);
-        ((loadpath::Solution*)*(NiPointer<loadpath::Solution>*)&spCurrentPath)->FUN_006e8d50((loadpath::Buffer*)apLoadGameBuffer);
+        ((loadpath::Solution*)*(NiPointer<loadpath::Solution>*)&spCurrentPath)->PathingSolution_LoadGame((loadpath::Buffer*)apLoadGameBuffer);
         for (unsigned int index = 0; index < ((loadpath::Solution*)*(NiPointer<loadpath::Solution>*)&spCurrentPath)->PathingSolution_GetVirtualNodeCount(); ++index)
         {
-            if (((loadpath::Solution*)*(NiPointer<loadpath::Solution>*)&spCurrentPath)->GetVirtualNode_006e78b0(index)->Valid() &&
-                !((ObjectResolver*)((loadpath::Solution*)*(NiPointer<loadpath::Solution>*)&spCurrentPath)->GetVirtualNode_006e78b0(index)->Data())->Resolve())
+            if (((loadpath::Solution*)*(NiPointer<loadpath::Solution>*)&spCurrentPath)->PathingSolution_GetVirtualNode(index)->Valid() &&
+                !((ObjectResolver*)((loadpath::Solution*)*(NiPointer<loadpath::Solution>*)&spCurrentPath)->PathingSolution_GetVirtualNode(index)->Data())->Resolve())
             {
                 Warning("PATHFINDING: Actor %s (0x%08x) is using a stale path (the navmesh changed), forcing a failure",
                         pActor->GetName(), pActor->ID());
@@ -3674,8 +3676,9 @@ void __cdecl FUN_00fc8480();
 void __cdecl _atexit(void(__cdecl*)(void));
 // Returns a pointer to a function-local static PathManager.
 // @fnv 0x0047d0b0
+// src: XBOX_RETAIL_PDB 0x822c4fc8
 // pdb: PathManager::QInstance | TESActorBaseData.obj | retail, object-file run extension, high
-PathManager* __cdecl GetPathManager()
+PathManager* __cdecl PathManager_QInstance()
 {
     static PathManager pManager;
     return &pManager;
@@ -3693,16 +3696,16 @@ struct FrameMoveTimeView14
 struct TimeGlobal;
 extern TimeGlobal g_timeGlobal;
 
-class FUN_00491040_shell
+class Animation_View27 // src: XBOX_DEBUG_PDB 0x825a9dd0 (old: FUN_00491040_shell)
 {
   public:
     BSAnimGroupSequence* Animation_GetCurrentSequence(int section);
 };
 
-class AnimData : public FUN_00491040_shell
+class AnimData : public Animation_View27
 {
   public:
-    void GetMovement(NiPoint3* delta, Actor* apRef, int applyRot, int zeroZ);
+    void Animation_GetDelta(NiPoint3* delta, Actor* apRef, int applyRot, int zeroZ);
     bool Animation_ShouldBeMoving();
 };
 
@@ -3727,11 +3730,11 @@ void ActorMover::SetCurrentFrameMoveModeAndDelta()
         {
             if (HasActorMovementAnimation(this->pActor))
             {
-                anim->GetMovement((NiPoint3*)&moveDelta, this->pActor, 1, 0);
+                anim->Animation_GetDelta((NiPoint3*)&moveDelta, this->pActor, 1, 0);
             }
             else
             {
-                anim->GetMovement((NiPoint3*)&moveDelta, this->pActor, 0, 1);
+                anim->Animation_GetDelta((NiPoint3*)&moveDelta, this->pActor, 0, 1);
             }
         }
         else
@@ -3760,7 +3763,7 @@ void ActorMover::SetCurrentFrameMoveModeAndDelta()
                 mode &= ~0xF;
                 memcpy(&moveDelta, &NiPoint3_ZERO, sizeof(NiPoint3));
                 bHaveValidDelta = true;
-                switch (this->pActor->GetAnimAction_008a7570())
+                switch (this->pActor->Actor_GetAnimAction())
                 {
                 case 0xc:
                 case 0xd:
@@ -3803,7 +3806,7 @@ void ActorMover::SetCurrentFrameMoveModeAndDelta()
         if (!anim || (anim->Animation_GetCurrentSequence(0) && anim->Animation_GetCurrentSequence(0)->GetState() != 1) ||
             (anim->Animation_GetCurrentSequence(1) && anim->Animation_GetCurrentSequence(1)->GetState() != 1) ||
             (anim->Animation_GetCurrentSequence(4) && anim->Animation_GetCurrentSequence(4)->GetState() != 1) ||
-            this->pActor->GetAnimAction_008a7570() != -1)
+            this->pActor->Actor_GetAnimAction() != -1)
         {
             mode &= ~0x400;
             mode |= (this->iCachedLastValidMoveMode & 0x400);
@@ -3820,15 +3823,15 @@ class BackgroundPathLocation14
 {
   public:
     bool PathingLocation_QUnused();
-    unsigned int FUN_006dd4f0() const;
+    unsigned int PathingLocation_GetCell() const;
     void* FUN_00441110();
-    NiPoint3 FUN_005c3420() const;
-    void FUN_006ddbe0();
+    NiPoint3 PathingLocation_GetLocation() const;
+    void PathingLocation_ClearTriangleData();
 };
 
 struct Cell14
 {
-    bool FUN_00425fd0();
+    bool TESObjectCELL_GetInterior();
 };
 
 struct MobileObject_Helper
@@ -3853,21 +3856,21 @@ class BackgroundPathRequest14
     virtual unsigned int vfn_10();
     BackgroundPathLocation14& GetOffsetC();
     BackgroundPathLocation14* NiAVObject_GetRotate_006a9540();
-    float FUN_009b0bd0() const;
+    float BGSExplosion_GetForce() const;
     float GetSmoothingRandomness();
     bool TESCombatStyle_GetPowerAttackF();
     float BGSProjectile_GetMuzzleFlashDuration();
-    void FUN_006e2b20(void*);
-    void FUN_009db930(unsigned int);
+    void PathingRequest_SetActorLockData(void*);
+    void PathingRequest_SetRetryCount(unsigned int);
     void IncRefCount();
     void DecRefCount();
 };
 
 // Subclasses of BackgroundPathRequest14: size in bytes minus 4 (for BackgroundPathRequest14 vtable)
-// FUN_006e26a0: 0xb0 total -> 0xac
-struct FUN_006e26a0 : public NiMemObject, public BackgroundPathRequest14
+// PathingRequest_View10: 0xb0 total -> 0xac
+struct PathingRequest_View10 : public NiMemObject, public BackgroundPathRequest14 // src: EXE 0x0106d030 (old: FUN_006e26a0)
 {
-    FUN_006e26a0(const BackgroundPathRequest14*);
+    PathingRequest_View10(const BackgroundPathRequest14*);
     int pad0_00;
     int pad0_01;
     int pad0_02;
@@ -3913,10 +3916,10 @@ struct FUN_006e26a0 : public NiMemObject, public BackgroundPathRequest14
     int pad0_2a;
 };
 
-// FUN_006e5400: 0xb4 total -> 0xb0
-struct FUN_006e5400 : public NiMemObject, public BackgroundPathRequest14
+// PathingRequestFlee_View: 0xb4 total -> 0xb0
+struct PathingRequestFlee_View : public NiMemObject, public BackgroundPathRequest14 // src: XBOX_RETAIL_PDB 0x824cb6f8 (old: FUN_006e5400)
 {
-    FUN_006e5400(const BackgroundPathRequest14*);
+    PathingRequestFlee_View(const BackgroundPathRequest14*);
     int pad3_00;
     int pad3_01;
     int pad3_02;
@@ -3963,10 +3966,10 @@ struct FUN_006e5400 : public NiMemObject, public BackgroundPathRequest14
     int pad3_2b;
 };
 
-// FUN_006e5640: 0xdc total -> 0xd8
-struct FUN_006e5640 : public NiMemObject, public BackgroundPathRequest14
+// PathingRequestHide_View2: 0xdc total -> 0xd8
+struct PathingRequestHide_View2 : public NiMemObject, public BackgroundPathRequest14 // src: XBOX_DEBUG_PDB 0x82976a78 (old: FUN_006e5640)
 {
-    FUN_006e5640(const BackgroundPathRequest14*);
+    PathingRequestHide_View2(const BackgroundPathRequest14*);
     int pad4_00;
     int pad4_01;
     int pad4_02;
@@ -4025,9 +4028,9 @@ struct FUN_006e5640 : public NiMemObject, public BackgroundPathRequest14
 
 // PathingRequestLOS.h lacks the constructor taking const PathingRequest* at 0x006e5940.
 // Retain this construction view until that overload is available (0xd8 total).
-struct FUN_006e5940 : public NiMemObject, public BackgroundPathRequest14
+struct PathingRequestLOS_View : public NiMemObject, public BackgroundPathRequest14 // src: EXE 0x0106d38c (old: FUN_006e5940)
 {
-    FUN_006e5940(const BackgroundPathRequest14*);
+    PathingRequestLOS_View(const BackgroundPathRequest14*);
     int pad5_00;
     int pad5_01;
     int pad5_02;
@@ -4083,10 +4086,10 @@ struct FUN_006e5940 : public NiMemObject, public BackgroundPathRequest14
     int pad5_34;
 };
 
-// FUN_006e6010: 0xbc total -> 0xb8
-struct FUN_006e6010 : public NiMemObject, public BackgroundPathRequest14
+// PathingRequestSafeStraightLine_View2: 0xbc total -> 0xb8
+struct PathingRequestSafeStraightLine_View2 : public NiMemObject, public BackgroundPathRequest14 // src: EXE 0x0106d414 (old: FUN_006e6010)
 {
-    FUN_006e6010(const BackgroundPathRequest14*);
+    PathingRequestSafeStraightLine_View2(const BackgroundPathRequest14*);
     int pad6_00;
     int pad6_01;
     int pad6_02;
@@ -4135,10 +4138,10 @@ struct FUN_006e6010 : public NiMemObject, public BackgroundPathRequest14
     int pad6_2d;
 };
 
-// FUN_006e5db0: 0xc0 total -> 0xbc
-struct FUN_006e5db0 : public NiMemObject, public BackgroundPathRequest14
+// PathingRequestOptimalLocation_View: 0xc0 total -> 0xbc
+struct PathingRequestOptimalLocation_View : public NiMemObject, public BackgroundPathRequest14 // src: XBOX_RETAIL_PDB 0x824cbf30 (old: FUN_006e5db0)
 {
-    FUN_006e5db0(const BackgroundPathRequest14*);
+    PathingRequestOptimalLocation_View(const BackgroundPathRequest14*);
     int pad7_00;
     int pad7_01;
     int pad7_02;
@@ -4188,10 +4191,10 @@ struct FUN_006e5db0 : public NiMemObject, public BackgroundPathRequest14
     int pad7_2e;
 };
 
-// FUN_006e4d20: 0x10c total -> 0x108
-struct FUN_006e4d20 : public NiMemObject, public BackgroundPathRequest14
+// PathingRequestCoveredMove_View8: 0x10c total -> 0x108
+struct PathingRequestCoveredMove_View8 : public NiMemObject, public BackgroundPathRequest14 // src: EXE 0x0106d2d4 (old: FUN_006e4d20)
 {
-    FUN_006e4d20(const BackgroundPathRequest14*);
+    PathingRequestCoveredMove_View8(const BackgroundPathRequest14*);
     int pad8_00;
     int pad8_01;
     int pad8_02;
@@ -4266,7 +4269,7 @@ struct PathManager14
 };
 
 struct PathManager;
-PathManager* __cdecl GetPathManager();
+PathManager* __cdecl PathManager_QInstance();
 bool __fastcall TESObjectCELL_GetAttached(void*);
 void __cdecl DetailedActorPathHandler_UpdateAvoidNodesForPath(void*, BackgroundPathRequest14*, void*);
 void __fastcall ActorMover_ClearCurrentData(TESForm*);
@@ -4290,18 +4293,18 @@ bool ActorMover::BackGroundBuildPath(const PathingRequest* apRequest)
     {
         BackgroundPathLocation14* locA5 = &((BackgroundPathRequest14*)apRequest)->GetOffsetC();
         BackgroundPathLocation14* locB2 = ((BackgroundPathRequest14*)apRequest)->NiAVObject_GetRotate_006a9540();
-        unsigned int cell2 = locA5->FUN_006dd4f0();
-        bool bNotInterior2 = !(cell2 != 0 && ((Cell14*)cell2)->FUN_00425fd0());
+        unsigned int cell2 = locA5->PathingLocation_GetCell();
+        bool bNotInterior2 = !(cell2 != 0 && ((Cell14*)cell2)->TESObjectCELL_GetInterior());
         bool same3 =
-            bNotInterior2 ? (locA5->FUN_00441110() == locB2->FUN_00441110()) : (cell2 == locB2->FUN_006dd4f0());
-        bool zA3 = (locA5->FUN_005c3420().z < ((MobileObject_Helper*)pActor)->GetRelevantWaterHeight() + 50.0f);
-        bool zB9 = (locB2->FUN_005c3420().z < ((MobileObject_Helper*)pActor)->GetRelevantWaterHeight() + 50.0f);
+            bNotInterior2 ? (locA5->FUN_00441110() == locB2->FUN_00441110()) : (cell2 == locB2->PathingLocation_GetCell());
+        bool zA3 = (locA5->PathingLocation_GetLocation().z < ((MobileObject_Helper*)pActor)->GetRelevantWaterHeight() + 50.0f);
+        bool zB9 = (locB2->PathingLocation_GetLocation().z < ((MobileObject_Helper*)pActor)->GetRelevantWaterHeight() + 50.0f);
         if (same3 && !zA3 && !zB9)
         {
-            NiPoint3 diff8 = locA5->FUN_005c3420() - locB2->FUN_005c3420();
+            NiPoint3 diff8 = locA5->PathingLocation_GetLocation() - locB2->PathingLocation_GetLocation();
             if ((double)((const NiPoint3*)&diff8)->GetSquaredXYLength() <=
-                (double)((BackgroundPathRequest14*)apRequest)->FUN_009b0bd0() *
-                    (double)((BackgroundPathRequest14*)apRequest)->FUN_009b0bd0())
+                (double)((BackgroundPathRequest14*)apRequest)->BGSExplosion_GetForce() *
+                    (double)((BackgroundPathRequest14*)apRequest)->BGSExplosion_GetForce())
             {
                 if ((double)std::abs(diff8.z) <= (double)((BackgroundPathRequest14*)apRequest)->GetSmoothingRandomness())
                 {
@@ -4309,7 +4312,7 @@ bool ActorMover::BackGroundBuildPath(const PathingRequest* apRequest)
                     bool flag = true;
                     if (((BackgroundPathRequest14*)apRequest)->TESCombatStyle_GetPowerAttackF())
                     {
-                        flag = RequestRotateActor_009dce80(((BackgroundPathRequest14*)apRequest)->BGSProjectile_GetMuzzleFlashDuration(), true);
+                        flag = ActorMover_RequestRotateActor(((BackgroundPathRequest14*)apRequest)->BGSProjectile_GetMuzzleFlashDuration(), true);
                     }
                     return flag;
                 }
@@ -4319,39 +4322,39 @@ bool ActorMover::BackGroundBuildPath(const PathingRequest* apRequest)
     switch (((BackgroundPathRequest14*)apRequest)->vfn_10())
     {
     case 0: {
-        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new FUN_006e26a0((const BackgroundPathRequest14*)apRequest);
+        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new PathingRequest_View10((const BackgroundPathRequest14*)apRequest);
         break;
     }
     case 3: {
-        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new FUN_006e5400((const BackgroundPathRequest14*)apRequest);
+        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new PathingRequestFlee_View((const BackgroundPathRequest14*)apRequest);
         break;
     }
     case 4: {
-        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new FUN_006e5640((const BackgroundPathRequest14*)apRequest);
+        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new PathingRequestHide_View2((const BackgroundPathRequest14*)apRequest);
         break;
     }
     case 5: {
-        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new FUN_006e5940((const BackgroundPathRequest14*)apRequest);
+        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new PathingRequestLOS_View((const BackgroundPathRequest14*)apRequest);
         break;
     }
     case 6: {
-        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new FUN_006e6010((const BackgroundPathRequest14*)apRequest);
+        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new PathingRequestSafeStraightLine_View2((const BackgroundPathRequest14*)apRequest);
         break;
     }
     case 7: {
-        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new FUN_006e5db0((const BackgroundPathRequest14*)apRequest);
+        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new PathingRequestOptimalLocation_View((const BackgroundPathRequest14*)apRequest);
         break;
     }
     case 8: {
-        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new FUN_006e4d20((const BackgroundPathRequest14*)apRequest);
+        (*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest) = new PathingRequestCoveredMove_View8((const BackgroundPathRequest14*)apRequest);
         break;
     }
     }
-    ((BackgroundPathRequest14*)(*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest))->GetOffsetC().FUN_006ddbe0();
-    ((BackgroundPathRequest14*)(*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest))->NiAVObject_GetRotate_006a9540()->FUN_006ddbe0();
-    ((BackgroundPathRequest14*)(*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest))->FUN_006e2b20(((MobileObject_Helper*)pActor));
+    ((BackgroundPathRequest14*)(*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest))->GetOffsetC().PathingLocation_ClearTriangleData();
+    ((BackgroundPathRequest14*)(*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest))->NiAVObject_GetRotate_006a9540()->PathingLocation_ClearTriangleData();
+    ((BackgroundPathRequest14*)(*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest))->PathingRequest_SetActorLockData(((MobileObject_Helper*)pActor));
     DebugOnStopMoving();
-    ((BackgroundPathRequest14*)(*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest))->FUN_009db930(iContinuedFailureCount + 3);
+    ((BackgroundPathRequest14*)(*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest))->PathingRequest_SetRetryCount(iContinuedFailureCount + 3);
     if (!bPathingFailed && m_pPathHandler != 0)
     {
         m_pPathHandler->vfn_38((PathingRequest*)(BackgroundPathRequest14*)(*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest));
@@ -4376,7 +4379,7 @@ bool ActorMover::BackGroundBuildPath(const PathingRequest* apRequest)
         {
             spMessageQueue = new ActorPathingMessageQueue();
         }
-        if (!((PathManager14*)GetPathManager())->BuildPath((*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest), spMessageQueue, !sleeping))
+        if (!((PathManager14*)PathManager_QInstance())->BuildPath((*(NiPointer<BackgroundPathRequest14>*)&spCurrentRequest), spMessageQueue, !sleeping))
         {
             (::ActorMover_ClearCurrentData)((TESForm*)this);
             eState = 7;
@@ -4399,12 +4402,12 @@ struct TaskQueueInterface
     static TaskQueueInterface* GetInstance();
 };
 
-struct FUN_0087b650_shell
+struct TaskQueueInterface_View35 // src: XBOX_RETAIL_PDB 0x8261cee8 (old: FUN_0087b650_shell)
 {
-    void QueueActorLocationTask(Actor*, const NiPoint3*);
+    void TaskQueueInterface_QueueActorSetPosition(Actor*, const NiPoint3*);
 };
 
-struct FUN_0087b190_shell
+struct TaskQueueInterface_View27 // src: XBOX_RETAIL_PDB 0x8261c750 (old: FUN_0087b190_shell)
 {
     void TaskQueueInterface_QueueActorMoveCharController(Actor*);
 };
@@ -4437,8 +4440,8 @@ bool ActorMover::MoveActorToLocation(const NiPoint3& aNewLoc)
 {
     if (IsConditionMet())
     {
-        ((FUN_0087b650_shell*)TaskQueueInterface::GetInstance())->QueueActorLocationTask(pActor, &aNewLoc);
-        ((FUN_0087b190_shell*)TaskQueueInterface::GetInstance())->TaskQueueInterface_QueueActorMoveCharController(pActor);
+        ((TaskQueueInterface_View35*)TaskQueueInterface::GetInstance())->TaskQueueInterface_QueueActorSetPosition(pActor, &aNewLoc);
+        ((TaskQueueInterface_View27*)TaskQueueInterface::GetInstance())->TaskQueueInterface_QueueActorMoveCharController(pActor);
     }
     else
     {
@@ -4493,7 +4496,7 @@ int ActorMover::EndOfCurrentPathCheck()
     {
         eState = 7;
         SetEnabled(true);
-        FUN_009dd0a0();
+        ActorMover_StopMoving();
         return 2;
     }
     iPreviousNode = iNextNode;
@@ -4506,7 +4509,7 @@ int ActorMover::EndOfCurrentPathCheck()
             {
                 eState = 7;
                 SetEnabled(true);
-                FUN_009dd150();
+                DoStopMoving();
                 return 2;
             }
             else
@@ -4517,7 +4520,7 @@ int ActorMover::EndOfCurrentPathCheck()
         }
     }
     if (iPreviousNode >= ((NiPointer<PathEndCheck14::Solution>*)&m_pPathHandler->pCurrentPathingSolution)->operator->()->PathingSolution_GetVirtualNodeCount() - 1)
-        FUN_009dd150();
+        DoStopMoving();
     return 0;
 }
 

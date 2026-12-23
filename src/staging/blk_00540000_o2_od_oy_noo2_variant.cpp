@@ -9,7 +9,7 @@ class NiPoint3;
 
 hkVector4& NI2HK(hkVector4& arhkTran, const NiPoint3& arNiTran);
 
-class Obj554720
+class bhkWorldM_View2 // src: XBOX_RETAIL_PDB 0x82969050 (old: Obj554720)
 {
   public:
     void bhkWorldM_CheckForMove(const hkVector4& arPos);
@@ -23,7 +23,7 @@ class Obj554720
 // pdb: bhkWorldM::CheckForMove | TESObjectCELL.obj | debug, object-file gap fill, medium
 // pdb params: arPos
 // pdb locals: pos
-void Obj554720::bhkWorldM_NiCheckForMove(const NiPoint3& pt)
+void bhkWorldM_View2::bhkWorldM_NiCheckForMove(const NiPoint3& pt)
 {
     hkVector4 v;
     bhkWorldM_CheckForMove(NI2HK(v, pt));

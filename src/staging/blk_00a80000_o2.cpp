@@ -23,12 +23,12 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 #include "../../include/NiParticleMeshes.h"
 #include "../../include/NiProperty.h"
 #include "../../include/NiRefObject.h"
-// NiStreamLinkIDSet_blk_00a80000_o2: local type (was include/NiStreamLinkIDSet.h, which had no evidence of one real class); its methods are 0x00a311e0 NiTSet<NiScreenGeometryData::ScreenElement *,NiTMallocInterface<NiScreenGeometryData::ScreenElement *> >::Add, 0x00a543b0 NiTSet::Ptr::Add
+// NiTSet_View11: local type (was include/NiStreamLinkIDSet.h, which had no evidence of one real class); its methods are 0x00a311e0 NiTSet<NiScreenGeometryData::ScreenElement *,NiTMallocInterface<NiScreenGeometryData::ScreenElement *> >::Add, 0x00a543b0 NiTSet::Ptr::Add
 class Item;
 class NiGeomMorpherUpdateTask;
 class D3DRenderStateGroup;
 
-class NiStreamLinkIDSet_blk_00a80000_o2
+class NiTSet_View11 // src: XBOX_RETAIL_PDB 0x827cd158 (confidence: medium) (old: NiStreamLinkIDSet_blk_00a80000_o2)
 {
 public:
     void* m_kPointA;
@@ -85,8 +85,8 @@ int __cdecl NiSkinData_BoneVertData_Compare(const unsigned short* ausLeft, const
     return *ausLeft > *ausRight;
 }
 
-extern const void* DAT_0109e984;
-// Allocates a 0xc4-byte BSFadeNode, runs Init on it, sets its vtbl to DAT_0109e984 and returns it, or returns 0 on allocation failure.
+extern const void* NiScreenElements_vftable; // src: EXE 0x0109e984 (old: DAT_0109e984)
+// Allocates a 0xc4-byte BSFadeNode, runs Init on it, sets its vtbl to NiScreenElements_vftable and returns it, or returns 0 on allocation failure.
 // @fnv 0x00a877a0
 // src: EXE 0x00a877a0
 // pdb: NiScreenElements::CreateObject | NiScreenElements.obj | retail, upstream name already matches, high
@@ -95,21 +95,21 @@ BSFadeNode* NiScreenElements_CreateObject()
 {
     BSFadeNode* node = static_cast<BSFadeNode*>(BSFadeNode::operator new(0xc4));
     if (node) {
-        node->FUN_00a744a0();
-        *(const void**)node = &DAT_0109e984;
+        node->NiTriShape_Constructor();
+        *(const void**)node = &NiScreenElements_vftable;
         return node;
     }
     return 0;
 }
 
-struct FUN_00a87900_class {
+struct NiScreenElementsData_View { // src: XBOX_DEBUG_PDB 0x83975228 (old: FUN_00a87900_class)
     void NiScreenElementsData_UpdateBound();
 };
 
 // @fnv 0x00a87900
 // src: XBOX_PDB 0x00a87900
 // pdb: NiScreenElementsData::UpdateBound | NiScreenElementsData.obj | debug, upstream name already matches, high
-void FUN_00a87900_class::NiScreenElementsData_UpdateBound()
+void NiScreenElementsData_View::NiScreenElementsData_UpdateBound()
 {
     *(unsigned char*)((char*)this + 0x6e) = 0;
     if (*(unsigned short*)((char*)this + 8) > 0) {
@@ -121,13 +121,13 @@ extern int DAT_011f5b84;
 void __cdecl InitializeGameSystems();
 void __cdecl NiMainSDM_Shutdown();
 void __cdecl NiStaticDataManager_SetRootLibrary(void*, void*);
-struct FUN_00a8a5f0_class {
-    void* UpdateState_00a8a5f0();
+struct NiMainSDM { // src: XBOX_RETAIL_PDB 0x82c31910 (old: FUN_00a8a5f0_class)
+    void* NiMainSDM_Constructor();
 };
 // @fnv 0x00a8a5f0
-// src: GUESS 0x00a8a5f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c31910
 // pdb: NiMainSDM::NiMainSDM | NiMainSDM.obj | retail, object-file run extension, low
-void* FUN_00a8a5f0_class::UpdateState_00a8a5f0()
+void* NiMainSDM::NiMainSDM_Constructor()
 {
     void* old = (void*)DAT_011f5b84;
     ++DAT_011f5b84;
@@ -136,7 +136,7 @@ void* FUN_00a8a5f0_class::UpdateState_00a8a5f0()
     return this;
 }
 
-struct FUN_00a8f060_class {
+struct NiPixelData_View5 { // src: XBOX_RETAIL_PDB 0x82c356c0 (old: FUN_00a8f060_class)
     void NiPixelData_FreeData();
 };
 
@@ -145,7 +145,7 @@ extern "C" void NiFreeAlias(void*);
 // @fnv 0x00a8f060
 // src: GAMEBRYO_LIB 0x00a8f060
 // pdb: NiPixelData::FreeData | NiPixelData_Xenon.obj | retail, upstream name already matches, high
-void FUN_00a8f060_class::NiPixelData_FreeData()
+void NiPixelData_View5::NiPixelData_FreeData()
 {
     NiFreeAlias(*(void**)((char*)this + 0x50));
     *(int*)((char*)this + 0x5C) = 0;
@@ -187,18 +187,18 @@ int __cdecl GetGlobalDataPtr()
 }
 
 extern int DAT_011f5e44;
-extern int DAT_011f5e4c;
+extern int NiMaterialLibrary_ms_kMaterialLibraries; // src: XBOX_RETAIL_PDB 0x83107628 (old: DAT_011f5e4c)
 
 // @fnv 0x00a8ff30
 // src: XBOX_DEBUG_PDB 0x00a8ff30
 // pdb: NiMaterialLibrary::_SDMShutdown | NiMaterialLibrary.obj | debug, call graph, high
 void NiMaterialLibrary__SDMShutdown()
 {
-    DAT_011f5e4c = 0;
-    ((NiStreamLinkIDSet_blk_00a80000_o2*)&DAT_011f5e44)->Realloc(0);
+    NiMaterialLibrary_ms_kMaterialLibraries = 0;
+    ((NiTSet_View11*)&DAT_011f5e44)->Realloc(0);
 }
 
-extern int DAT_0109f814;
+extern int NiScreenGeometryData_ScreenElement_vftable; // src: EXE 0x0109f814 (old: DAT_0109f814)
 
 struct FUN_00a8ff50 {
     int m_p;
@@ -213,7 +213,7 @@ struct FUN_00a8ff50 {
 // @fnv 0x00a8ff50
 FUN_00a8ff50::FUN_00a8ff50()
 {
-    m_p = (int)&DAT_0109f814;
+    m_p = (int)&NiScreenGeometryData_ScreenElement_vftable;
     m_s1 = 0;
     m_s2 = 0;
     m_i1 = 0;
@@ -223,7 +223,7 @@ FUN_00a8ff50::FUN_00a8ff50()
 
 void __cdecl NiFreeAlias(void*);
 
-struct FUN_00a96440_class {
+struct NiParticlesData_View2 { // src: XBOX_RETAIL_PDB 0x82c2cf30 (old: FUN_00a96440_class)
     char m_auiShapeKeys[0x4c];
     void* m_pField;
     void NiParticlesData_ReplaceRadii(void* pfRadii);
@@ -233,14 +233,14 @@ struct FUN_00a96440_class {
 // src: XBOX_RETAIL_PDB 0x00a96440
 // pdb: NiParticlesData::ReplaceRadii | NiParticlesData.obj | retail, object-file gap fill, high
 // pdb params: pfRadii
-void FUN_00a96440_class::NiParticlesData_ReplaceRadii(void* pfRadii)
+void NiParticlesData_View2::NiParticlesData_ReplaceRadii(void* pfRadii)
 {
     NiFreeAlias(m_pField);
     m_pField = pfRadii;
 }
 
 void NiFree(void*);
-struct FUN_00a96460_class {
+struct NiParticlesData_View3 { // src: XBOX_RETAIL_PDB 0x82c2cf70 (old: FUN_00a96460_class)
     char pad[0x54];
     void* m_0x54;
     void NiParticlesData_ReplaceSizes(void* pfSizes);
@@ -249,7 +249,7 @@ struct FUN_00a96460_class {
 // src: COMMUNITY 0x00a96460
 // pdb: NiParticlesData::ReplaceSizes | NiParticlesData.obj | retail, upstream name already matches, high
 // pdb params: pfSizes
-void FUN_00a96460_class::NiParticlesData_ReplaceSizes(void* pfSizes)
+void NiParticlesData_View3::NiParticlesData_ReplaceSizes(void* pfSizes)
 {
     NiFree(m_0x54);
     m_0x54 = pfSizes;
@@ -257,7 +257,7 @@ void FUN_00a96460_class::NiParticlesData_ReplaceSizes(void* pfSizes)
 
 void NiFreeAlias(void*);
 
-struct FUN_00a96480_Class {
+struct NiParticlesData_View4 { // src: XBOX_RETAIL_PDB 0x82c2cfb0 (old: FUN_00a96480_Class)
     void* m_5c;
     void NiParticlesData_ReplaceRotationAngles(void* pfRotationAngles);
 };
@@ -266,7 +266,7 @@ struct FUN_00a96480_Class {
 // src: COMMUNITY 0x00a96480
 // pdb: NiParticlesData::ReplaceRotationAngles | NiParticlesData.obj | retail, upstream name already matches, high
 // pdb params: pfRotationAngles
-void FUN_00a96480_Class::NiParticlesData_ReplaceRotationAngles(void* pfRotationAngles)
+void NiParticlesData_View4::NiParticlesData_ReplaceRotationAngles(void* pfRotationAngles)
 {
     NiFreeAlias(*(void**)((char*)this + 0x5c));
     *(void**)((char*)this + 0x5c) = pfRotationAngles;
@@ -274,7 +274,7 @@ void FUN_00a96480_Class::NiParticlesData_ReplaceRotationAngles(void* pfRotationA
 
 extern "C" void __cdecl NiFreeAlias(void*);
 
-struct FUN_00a964a0_Class {
+struct NiParticlesData_View5 { // src: XBOX_RETAIL_PDB 0x82c2cff0 (old: FUN_00a964a0_Class)
     void* m_p;
     void NiParticlesData_ReplaceTextureIndices(void* pucTextureIndices);
 };
@@ -283,7 +283,7 @@ struct FUN_00a964a0_Class {
 // src: COMMUNITY 0x00a964a0
 // pdb: NiParticlesData::ReplaceTextureIndices | NiParticlesData.obj | retail, upstream name already matches, high
 // pdb params: pucTextureIndices
-void FUN_00a964a0_Class::NiParticlesData_ReplaceTextureIndices(void* pucTextureIndices) {
+void NiParticlesData_View5::NiParticlesData_ReplaceTextureIndices(void* pucTextureIndices) {
     NiFreeAlias(*(void**)((char*)this + 0x64));
     *(void**)((char*)this + 0x64) = pucTextureIndices;
 }
@@ -297,7 +297,7 @@ void* NiPersistentSrcTextureRendererData_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x94);
     if (p)
-        return ((BSFadeNode*)p)->FUN_00a981d0();
+        return ((BSFadeNode*)p)->NiPersistentSrcTextureRendererData_Constructor();
     return 0;
 }
 }  // namespace fnv_00a982d0
@@ -305,21 +305,21 @@ void* NiPersistentSrcTextureRendererData_CreateObject()
 struct CloningProcess;
 struct NiBinaryExtraData;
 struct NiFloatsExtraData;
-struct FUN_00a99c40_shell : public NiExtraData {
+struct NiIntegerExtraData_View : public NiExtraData { // src: XBOX_RETAIL_PDB 0x82c2c4b0 (old: FUN_00a99c40_shell)
     void NiIntegerExtraData_CopyMembers(NiBinaryExtraData* pDest, CloningProcess* kCloning);
 };
 // @fnv 0x00a99c40
 // src: GAMEBRYO_LIB 0x00a99c40
 // pdb: NiIntegerExtraData::CopyMembers | NiIntegerExtraData.obj | retail, upstream name already matches, high
 // pdb params: pDest, kCloning
-void FUN_00a99c40_shell::NiIntegerExtraData_CopyMembers(NiBinaryExtraData* pDest, CloningProcess* kCloning)
+void NiIntegerExtraData_View::NiIntegerExtraData_CopyMembers(NiBinaryExtraData* pDest, CloningProcess* kCloning)
 {
     CopyMembers_00a7b330(pDest, kCloning);
     *(void**)((char*)pDest + 0xc) = *(void**)((char*)this + 0xc);
 }
 
 
-extern const void* DAT_0109e47c;
+extern const void* NiSkinPartition_vftable; // src: EXE 0x0109e47c (old: DAT_0109e47c)
 // @fnv 0x00a81fb0
 // src: EXE 0x00a81fb0
 // pdb: NiSkinPartition::CreateObject | NiSkinPartition.obj | retail, upstream name already matches, high
@@ -329,7 +329,7 @@ BSFadeNode* NiSkinPartition_CreateObject()
     BSFadeNode* p = static_cast<BSFadeNode*>(BSFadeNode::operator new(0x10));
     if (p) {
         new (static_cast<void*>(p)) NiLODData;
-        *(const void**)p = &DAT_0109e47c;
+        *(const void**)p = &NiSkinPartition_vftable;
         *(int*)((char*)p + 0xc) = 0;
         return p;
     }
@@ -359,7 +359,7 @@ unsigned int __cdecl NiString_GetBestBufferSize(unsigned int auiValue)
     return auiValue + 1;
 }
 
-extern int DAT_0109fb94;
+extern int NiVectorExtraData_vftable; // src: EXE 0x0109fb94 (old: DAT_0109fb94)
 // @fnv 0x00a91fe0
 // src: EXE 0x00a91fe0
 // pdb: NiVectorExtraData::CreateObject | NiVectorExtraData.obj | retail, upstream name already matches, high
@@ -368,9 +368,9 @@ void* __cdecl NiVectorExtraData_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x1c);
     if (p) {
-        ((NiExtraData*)p)->FUN_00a7b2e0();
+        ((NiExtraData*)p)->NiExtraData_Constructor();
         *(float*)((char*)p + 0x18) = 0.0f;
-        *(int*)p = (int)&DAT_0109fb94;
+        *(int*)p = (int)&NiVectorExtraData_vftable;
         *(float*)((char*)p + 0x14) = 0.0f;
         *(float*)((char*)p + 0x10) = 0.0f;
         *(float*)((char*)p + 0xc) = 0.0f;
@@ -379,8 +379,8 @@ void* __cdecl NiVectorExtraData_CreateObject()
     return 0;
 }
 
-extern int DAT_010a02e4;
-// Allocates a 0x1c-byte NiProperty, constructs it, sets m_18 to 0 and its vtbl to DAT_010a02e4, returning the object or null on allocation failure.
+extern int NiSpecularProperty_vftable; // src: EXE 0x010a02e4 (old: DAT_010a02e4)
+// Allocates a 0x1c-byte NiProperty, constructs it, sets m_18 to 0 and its vtbl to NiSpecularProperty_vftable, returning the object or null on allocation failure.
 // @fnv 0x00a95160
 // src: EXE 0x00a95160
 // pdb: NiSpecularProperty::CreateObject | NiSpecularProperty.obj | retail, upstream name already matches, high
@@ -393,14 +393,14 @@ NiProperty* __cdecl NiSpecularProperty_CreateObject()
         p = (NiProperty*)mem;
         p->NiProperty::NiProperty();
         ((NiCullingProperty*)p)->m_uFlags = 0;
-        *(const void**)p = &DAT_010a02e4;
+        *(const void**)p = &NiSpecularProperty_vftable;
     }
     else
         return 0;
     return p;
 }
 
-extern const void* DAT_010a0a6c;
+extern const void* NiParticleMeshes_vftable; // src: EXE 0x010a0a6c (old: DAT_010a0a6c)
 // Allocates a 0xcc-byte NiParticleMeshes, calls Init, sets its vtable and m_flag to 1, and returns it (or null on allocation failure).
 // @fnv 0x00a98e70
 // src: EXE 0x00a98e70
@@ -410,7 +410,7 @@ NiParticleMeshes* __cdecl NiParticleMeshes_CreateObject() {
     NiParticleMeshes* p = (NiParticleMeshes*)BSFadeNode::operator new(0xcc);
     if (p) {
         p->Init();
-        *(const void**)p = &DAT_010a0a6c;
+        *(const void**)p = &NiParticleMeshes_vftable;
         *(char*)((char*)p + 0xc8) = 1;
         return p;
     }
@@ -443,9 +443,9 @@ void FUN_00a99800_shell::AssignPointerArray(unsigned int count, const void* src)
     }
 }
 
-extern const void* DAT_010a12cc;
+extern const void* NiAmbientLight_vftable; // src: EXE 0x010a12cc (old: DAT_010a12cc)
 
-void __fastcall FUN_00a71f60(void*);
+void __fastcall NiLight_Constructor(void*);
 
 // @fnv 0x00a9b330
 // src: EXE 0x00a9b330
@@ -455,8 +455,8 @@ void* __cdecl NiAmbientLight_CreateObject()
 {
     void* p = BSFadeNode::operator new(0xf0);
     if (p) {
-        FUN_00a71f60(p);
-        *(const void**)p = &DAT_010a12cc;
+        NiLight_Constructor(p);
+        *(const void**)p = &NiAmbientLight_vftable;
         ((unsigned char*)p)[0x9d] = 0;
         return p;
     }
@@ -480,22 +480,23 @@ NiAlphaAccumulator* CreateNiAlphaAccumulator()
     return 0;
 }
 
-struct FUN_00a9be80 {
+struct NiShaderConstantMap_View { // src: XBOX_RETAIL_PDB 0x821f6808 (old: FUN_00a9be80)
     const void* m_vft;
     int m_ref;
     int m_data;
-    FUN_00a9be80(int data);
+    NiShaderConstantMap_View(int data);
 };
-extern volatile long DAT_011f4400;
-extern const void* DAT_010a1478;
+extern volatile long NiRefObject_ms_uiObjects; // src: XBOX_RETAIL_PDB 0x83105a00 (old: DAT_011f4400)
+extern const void* NiShaderConstantMap_vftable; // src: EXE 0x010a1478 (old: DAT_010a1478)
 extern const void* vftable_NiRefObject;
 // @fnv 0x00a9be80
-FUN_00a9be80::FUN_00a9be80(int data) {
+// src: XBOX_RETAIL_PDB 0x821f6808
+NiShaderConstantMap_View::NiShaderConstantMap_View(int data) {
     m_vft = &vftable_NiRefObject;
     m_ref = 0;
-    InterlockedIncrement(&DAT_011f4400);
+    InterlockedIncrement(&NiRefObject_ms_uiObjects);
     m_data = data;
-    m_vft = &DAT_010a1478;
+    m_vft = &NiShaderConstantMap_vftable;
 }
 
 struct FUN_00a84c90_class {
@@ -513,7 +514,7 @@ FUN_00a84c90_class* FUN_00a84c90_class::ResetFields()
     return this;
 }
 
-extern unsigned char DAT_011f5fb4;
+extern unsigned char NiShaderConstantMapEntry_ms_aucAttribFlags; // src: XBOX_RETAIL_PDB 0x83107388 (confidence: medium) (old: DAT_011f5fb4)
 extern unsigned char DAT_011f5fb5;
 extern unsigned char DAT_011f5fb6;
 extern unsigned char DAT_011f5fb7;
@@ -527,7 +528,7 @@ extern unsigned char DAT_011f5fbe;
 extern unsigned char DAT_011f5fbf;
 extern unsigned char DAT_011f5fc0;
 extern unsigned char DAT_011f5fc1;
-extern int DAT_011f5fc4;
+extern int NiShaderConstantMapEntry_ms_aeAttribType; // src: XBOX_RETAIL_PDB 0x83107398 (old: DAT_011f5fc4)
 extern int DAT_011f5fc8;
 extern int DAT_011f5fcc;
 extern int DAT_011f5fd0;
@@ -550,7 +551,7 @@ void __cdecl NiShaderConstantMapEntry_InitializeAttribTable()
     int v = 1;
     int w = 12;
     int x = 13;
-    DAT_011f5fc4 = 0;
+    NiShaderConstantMapEntry_ms_aeAttribType = 0;
     DAT_011f5fc8 = v;
     DAT_011f5fcc = 2;
     DAT_011f5fd0 = 3;
@@ -564,7 +565,7 @@ void __cdecl NiShaderConstantMapEntry_InitializeAttribTable()
     DAT_011f5ff0 = 11;
     DAT_011f5ff4 = w;
     DAT_011f5ff8 = x;
-    DAT_011f5fb4 = 0;
+    NiShaderConstantMapEntry_ms_aucAttribFlags = 0;
     DAT_011f5fb5 = v;
     DAT_011f5fb6 = 2;
     DAT_011f5fb7 = 3;
@@ -581,8 +582,8 @@ void __cdecl NiShaderConstantMapEntry_InitializeAttribTable()
     DAT_011f6000 = v;
 }
 
-extern const void* DAT_0109e834;
-struct FUN_00a87140_class {
+extern const void* BSSegmentedTriShape_vftable; // src: EXE 0x0109e834 (old: DAT_0109e834)
+struct NiTriShape_View15 { // src: XBOX_RETAIL_PDB 0x82c06f10 (old: FUN_00a87140_class)
     void* vtbl;
     int m_iWordAt04;
     int m_8;
@@ -641,11 +642,11 @@ struct FUN_00a87140_class {
 // src: EXE 0x00a87140
 // pdb: BSSegmentedTriShape::CreateObject | BSSegmentedTriShape.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-FUN_00a87140_class* BSSegmentedTriShape_CreateObject() {
-    FUN_00a87140_class* p = (FUN_00a87140_class*)BSFadeNode::operator new(0xd0);
+NiTriShape_View15* BSSegmentedTriShape_CreateObject() {
+    NiTriShape_View15* p = (NiTriShape_View15*)BSFadeNode::operator new(0xd0);
     if (p) {
         p->FUN_00a87140_ctor();
-        p->vtbl = (void*)&DAT_0109e834;
+        p->vtbl = (void*)&BSSegmentedTriShape_vftable;
         p->m_c4 = 0;
         p->m_c8 = 0;
         p->m_cc = 0;
@@ -658,7 +659,7 @@ FUN_00a87140_class* BSSegmentedTriShape_CreateObject() {
 // This compatibility entry point is absent from the shared light declaration.
 extern "C" void __cdecl NiPointLight_CopyMembers();
 
-struct FUN_00a94c00_shell {
+struct NiSpotLight_View2 { // src: XBOX_DEBUG_PDB 0x8398ddb8 (old: FUN_00a94c00_shell)
     char m_iWordAt00[0xfc];
     int m_fc;
     int m_100;
@@ -672,10 +673,10 @@ struct FUN_00a94c00_shell {
 // src: XBOX_PDB 0x00a94c00
 // pdb: NiSpotLight::CopyMembers | NiSpotLight.obj | debug, upstream name already matches, high
 // pdb params: pDest, kCloning
-void FUN_00a94c00_shell::NiSpotLight_CopyMembers(NiDirectionalLight* pDest, CloningProcess& kCloning)
+void NiSpotLight_View2::NiSpotLight_CopyMembers(NiDirectionalLight* pDest, CloningProcess& kCloning)
 {
     reinterpret_cast<void (__thiscall*)(NiDirectionalLight*, NiDirectionalLight*, CloningProcess&)>(NiPointLight_CopyMembers)((NiDirectionalLight*)this, pDest, kCloning);
-    FUN_00a94c00_shell* d = (FUN_00a94c00_shell*)pDest;
+    NiSpotLight_View2* d = (NiSpotLight_View2*)pDest;
     d->m_fc = m_fc;
     d->m_100 = m_100;
     d->m_104 = m_104;
@@ -685,8 +686,8 @@ void FUN_00a94c00_shell::NiSpotLight_CopyMembers(NiDirectionalLight* pDest, Clon
 }
 
 extern MemoryManager g_memoryManager;
-extern char* DAT_010a05e4;
-struct FUN_00a96800_shell {
+extern char* NiParticlesData_vftable; // src: EXE 0x010a05e4 (old: DAT_010a05e4)
+struct NiParticlesData_View { // src: XBOX_RETAIL_PDB 0x82c2d280 (old: FUN_00a96800_shell)
     char m_auiShapeKeys[0x44];
     void* m_44;
     void* m_48;
@@ -698,16 +699,16 @@ struct FUN_00a96800_shell {
     void* m_60;
     void* m_64;
     void* m_68;
-    void ReleaseStorage_00a96800();
+    void NiParticlesData_Destructor();
     void NiGeometryData_dtor();
 };
 // @fnv 0x00a96800
-// src: GUESS 0x00a96800 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82c2d280
 // pdb: NiParticlesData::~NiParticlesData | NiParticlesData.obj | retail, call graph (shared callers), low
-void FUN_00a96800_shell::ReleaseStorage_00a96800()
+void NiParticlesData_View::NiParticlesData_Destructor()
 {
     void* pOld = m_4c;
-    *(void**)this = &DAT_010a05e4;
+    *(void**)this = &NiParticlesData_vftable;
     NiFree(pOld);
     NiFree(m_54);
     g_memoryManager.Deallocate(m_58);
@@ -720,10 +721,10 @@ void FUN_00a96800_shell::ReleaseStorage_00a96800()
     NiGeometryData_dtor();
 }
 
-extern int DAT_0109e470;
+extern int NiSkinPartition_Partition_vftable; // src: EXE 0x0109e470 (old: DAT_0109e470)
 void NiFree(void*);
 
-struct FUN_00a81bd0_class {
+struct NiSkinPartition_Partition_View3 { // src: XBOX_RETAIL_PDB 0x82c17340 (old: FUN_00a81bd0_class)
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
@@ -731,15 +732,15 @@ struct FUN_00a81bd0_class {
     void* m_10;
     void* m_14;
     void* m_18;
-    void UpdateState_00a81bd0();
+    void NiSkinPartition_Partition_Destructor();
 };
 
 // @fnv 0x00a81bd0
-// src: GUESS 0x00a81bd0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c17340
 // pdb: NiSkinPartition::Partition::~Partition | NiSkinPartition.obj | retail, object-file run extension, low
-void FUN_00a81bd0_class::UpdateState_00a81bd0()
+void NiSkinPartition_Partition_View3::NiSkinPartition_Partition_Destructor()
 {
-    m_iWordAt00 = &DAT_0109e470;
+    m_iWordAt00 = &NiSkinPartition_Partition_vftable;
     NiFree(m_iWordAt04);
     NiFree(m_8);
     NiFree(m_iThirdValue);
@@ -751,20 +752,20 @@ void FUN_00a81bd0_class::UpdateState_00a81bd0()
 struct Stub {
     void NiTStringPointerMap_NiAVObject_RemoveAt(void* p);
 };
-extern int DAT_0109f73c;
+extern int NiMaterial_vftable; // src: EXE 0x0109f73c (old: DAT_0109f73c)
 extern void* _EmptyFS;
 extern int (__stdcall* DAT_00fdf1c4)(void*);
 extern const void* vftable_NiRefObject;
 
-struct FUN_00a8f810_class {
-    void SetVtableAndProcessState_00a8f810();
+struct NiMaterial_View { // src: XBOX_RETAIL_PDB 0x82c1ed70 (confidence: medium) (old: FUN_00a8f810_class)
+    void NiMaterial_Destructor();
 };
 
 // @fnv 0x00a8f810
-// src: GUESS 0x00a8f810 (confidence: low)
-void FUN_00a8f810_class::SetVtableAndProcessState_00a8f810()
+// src: XBOX_RETAIL_PDB 0x82c1ed70 (confidence: medium)
+void NiMaterial_View::NiMaterial_Destructor()
 {
-    *(const void**)this = &DAT_0109f73c;
+    *(const void**)this = &NiMaterial_vftable;
     Stub* s = (Stub*)DAT_011f5e34;
     s->NiTStringPointerMap_NiAVObject_RemoveAt((char*)this + 8);
     void* p = *(void**)((char*)this + 8);
@@ -772,7 +773,7 @@ void FUN_00a8f810_class::SetVtableAndProcessState_00a8f810()
     if (p != _EmptyFS)
         fn((char*)p - 8);
     *(const void**)this = &vftable_NiRefObject;
-    fn((void*)&DAT_011f4400);
+    fn((void*)&NiRefObject_ms_uiObjects);
 }
 
 struct CloningProcess;
@@ -787,14 +788,14 @@ void NiCullingProperty::NiShadeProperty_CopyMembers(void* pDest, CloningProcess&
 }
 
 void __cdecl NiFree(void*);
-struct FUN_00a8a670_shell {
+struct NiObjectGroup_View2 { // src: XBOX_RETAIL_PDB 0x82c319d0 (old: FUN_00a8a670_shell)
     void* m_iWordAt00;
     void* m_iWordAt04;
-    void ForwardCall_00a8a670();
+    void NiObjectGroup_Destructor();
 };
 // @fnv 0x00a8a670
-// src: GUESS 0x00a8a670 (confidence: low)
-void FUN_00a8a670_shell::ForwardCall_00a8a670()
+// src: XBOX_RETAIL_PDB 0x82c319d0
+void NiObjectGroup_View2::NiObjectGroup_Destructor()
 {
     NiFree(m_iWordAt04);
 }
@@ -808,11 +809,12 @@ struct SdmDerived {
     void* m_vt;
     void* m_iWordAt04;
     void* m_8;
-    void* FUN_00a8fa10(char flag);
+    void* NiTFixedStringMap_ScalarDeletingDestructor(char flag);
 };
 
 // @fnv 0x00a8fa10
-void* SdmDerived::FUN_00a8fa10(char flag)
+// src: XBOX_RETAIL_PDB 0x82c1f198 (confidence: medium)
+void* SdmDerived::NiTFixedStringMap_ScalarDeletingDestructor(char flag)
 {
     m_vt = (void*)&vftable_SdmDerived;
     ((NiTFixedStringMap_NiAVObject___*)this)->RemoveAll();
@@ -825,7 +827,7 @@ void* SdmDerived::FUN_00a8fa10(char flag)
     return this;
 }
 
-extern char DAT_0109f9a4[];
+extern char NiTArray_vftable_39[]; // src: EXE 0x0109f9a4 (old: DAT_0109f9a4)
 extern void __cdecl _NiFree(void*);
 extern MemoryManager _g_memoryManager;
 
@@ -841,7 +843,7 @@ struct FUN_00a90260_class
 void* __thiscall FUN_00a90260_class::FUN_00a90260(int flags)
 {
     void* p = m_iWordAt04;
-    m_vft = DAT_0109f9a4;
+    m_vft = NiTArray_vftable_39;
     _NiFree(p);
 
     if (flags & 1)
@@ -850,14 +852,15 @@ void* __thiscall FUN_00a90260_class::FUN_00a90260(int flags)
     return this;
 }
 
-struct FUN_00a5a390_shell {
+struct NiAVObject_View5 { // src: XBOX_RETAIL_PDB 0x82205280 (old: FUN_00a5a390_shell)
     void DestroyFogProperty();
-    FUN_00a5a390_shell* FUN_00a950f0(bool bDel);
+    NiAVObject_View5* NiAlphaProperty_ScalarDeletingDestructor_2(bool bDel);
 };
 void __cdecl operator delete(void* p, unsigned int);
 // Calls DestroyFogProperty, then deletes this with size 0x1c if bDel is set, and returns this.
 // @fnv 0x00a950f0
-FUN_00a5a390_shell* FUN_00a5a390_shell::FUN_00a950f0(bool bDel)
+// src: XBOX_RETAIL_PDB 0x82c359e0 (confidence: medium)
+NiAVObject_View5* NiAVObject_View5::NiAlphaProperty_ScalarDeletingDestructor_2(bool bDel)
 {
     DestroyFogProperty();
     if (bDel & 1)
@@ -898,9 +901,9 @@ void __cdecl NiShaderConstantMapEntry__SDMInit()
     NiShaderConstantMapEntry_SDMInit_NiShaderConstantMapEntry_InitializeObjectTable();
 }
 
-extern int DAT_0109e04c;
+extern int NiGeometry_vftable; // src: EXE 0x0109e04c (old: DAT_0109e04c)
 
-struct FUN_00a80580_sub {
+struct NiPropertyState_View { // src: XBOX_RETAIL_PDB 0x82c1f868 (old: FUN_00a80580_sub)
     int unk00;
     int unk04;
     int unk08;
@@ -912,26 +915,26 @@ struct FUN_00a80580_sub {
     void NiPropertyState_dtor();
 };
 
-struct FUN_00a80580_cls {
+struct NiGeometry_View5 { // src: XBOX_RETAIL_PDB 0x82c13eb0 (old: FUN_00a80580_cls)
     void* m_vptr;
     int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
     int unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C;
     int unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C;
     int unk90, unk94, unk98;
-    FUN_00a80580_sub m_sub9c;
+    NiPropertyState_View m_sub9c;
     NiRefObject* m_b8;
     NiRefObject* m_bc;
 
     void BaseTeardown();
-    void UpdateFields_00a80580();
+    void NiGeometry_Destructor();
 };
 
 // Releases the two NiRefObject members via reference counting, cleans up m_sub9c, then calls BaseTeardown.
 // @fnv 0x00a80580
-// src: GUESS 0x00a80580 (confidence: low)
-void FUN_00a80580_cls::UpdateFields_00a80580()
+// src: XBOX_RETAIL_PDB 0x82c13eb0
+void NiGeometry_View5::NiGeometry_Destructor()
 {
-    *(void* volatile*)&m_vptr = (void*)&DAT_0109e04c;
+    *(void* volatile*)&m_vptr = (void*)&NiGeometry_vftable;
     NiRefObject* first = *(NiRefObject* volatile*)&m_b8;
     if (first != 0) {
         if (InterlockedDecrement((volatile long*)&first->m_uiRefCount) == 0) {
@@ -955,14 +958,14 @@ void FUN_00a80580_cls::UpdateFields_00a80580()
     BaseTeardown();
 }
 
-extern const void* DAT_0109e174;
+extern const void* g_NiCollisionObject_vftable; // src: EXE 0x0109e174 (old: DAT_0109e174)
 
-void FUN_00a5d3d0();
+void NiRefObject_Destructor();
 
 // @fnv 0x00a80fc0
 void __fastcall DestroyNiCollisionObject(NiCollisionObject* object, void*) {
-    *reinterpret_cast<void**>(object) = reinterpret_cast<void*>(&DAT_0109e174);
-    FUN_00a5d3d0();
+    *reinterpret_cast<void**>(object) = reinterpret_cast<void*>(&g_NiCollisionObject_vftable);
+    NiRefObject_Destructor();
 }
 
 extern float DAT_011ab3f8;
@@ -1017,9 +1020,9 @@ float __cdecl NiFastATan2(float fY, float fX)
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_0109e32c;
+extern int NiTriShapeDynamicData_vftable; // src: EXE 0x0109e32c (old: DAT_0109e32c)
 
-struct FUN_00a81760_obj
+struct NiTriShapeData_View7 // src: XBOX_RETAIL_PDB 0x82c0ec18 (old: FUN_00a81760_obj)
 {
     void* m_pVTable;
     char unk04[0x54];
@@ -1033,14 +1036,14 @@ struct FUN_00a81760_obj
 // src: EXE 0x00a81760
 // pdb: NiTriShapeDynamicData::CreateObject | NiTriShapeDynamicData.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-FUN_00a81760_obj* __cdecl NiTriShapeDynamicData_CreateObject()
+NiTriShapeData_View7* __cdecl NiTriShapeDynamicData_CreateObject()
 {
-    FUN_00a81760_obj* p = (FUN_00a81760_obj*)Object_DispatchCommandFour(0x5c);
+    NiTriShapeData_View7* p = (NiTriShapeData_View7*)Object_DispatchCommandFour(0x5c);
     if (p != 0)
     {
         p->NiTriShapeData_ctor();
         p->m_58 = 0;
-        p->m_pVTable = (void*)&DAT_0109e32c;
+        p->m_pVTable = (void*)&NiTriShapeDynamicData_vftable;
         p->m_5a = 0;
     }
     else
@@ -1107,9 +1110,9 @@ void NiParallelUpdateTaskManager_Shutdown() {
 // class vtable pointer. Clears the dword fields at +4..+0x18, a word at +0x22
 // and a dword at +0x28.
 
-extern int DAT_0109e470;
+extern int NiSkinPartition_Partition_vftable; // src: EXE 0x0109e470 (old: DAT_0109e470)
 
-struct FUN_00a81ba0_cls
+struct NiSkinPartition_Partition_View2 // src: XBOX_RETAIL_PDB 0x82c17308 (old: FUN_00a81ba0_cls)
 {
     void* m_pVTable;
     unsigned int m_04;
@@ -1124,13 +1127,14 @@ struct FUN_00a81ba0_cls
     unsigned int unk24;
     unsigned int m_28;
 
-    FUN_00a81ba0_cls();
+    NiSkinPartition_Partition_View2();
 };
 
 // @fnv 0x00a81ba0
-FUN_00a81ba0_cls::FUN_00a81ba0_cls()
+// src: XBOX_RETAIL_PDB 0x82c17308
+NiSkinPartition_Partition_View2::NiSkinPartition_Partition_View2()
 {
-    m_pVTable = (void*)&DAT_0109e470;
+    m_pVTable = (void*)&NiSkinPartition_Partition_vftable;
     m_04 = 0;
     m_08 = 0;
     m_0c = 0;
@@ -1266,7 +1270,7 @@ void CloneObject::CopyRefCountedPointers(CloneObject* destination, void* process
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size) throw();
-extern int DAT_01069b14;
+extern int NiSkinInstance_vftable; // src: EXE 0x01069b14 (old: DAT_01069b14)
 
 struct SpawnedObject
 {
@@ -1298,7 +1302,7 @@ SpawnedObject* __cdecl NiSkinInstance_CreateObject() throw()
     if (p != 0)
     {
         p->InitBase();
-        *(int volatile*)&p->m_pVTable = (int)&DAT_01069b14;
+        *(int volatile*)&p->m_pVTable = (int)&NiSkinInstance_vftable;
         *(int volatile*)&p->m08 = 0;
         *(int volatile*)&p->m0c = 0;
         *(int volatile*)&p->m10 = 0;
@@ -1318,7 +1322,7 @@ SpawnedObject* __cdecl NiSkinInstance_CreateObject() throw()
 // Loads the vtable pointer of this, reads the function pointer stored in
 // vtable slot 0xdc and tail-jumps to it, forwarding the single stack
 // argument of this method.
-struct FUN_00a87790_cls
+struct NiScreenElements_View4 // src: XBOX_DEBUG_PDB 0x83971160 (old: FUN_00a87790_cls)
 {
     virtual void v00();
     virtual void v04();
@@ -1383,24 +1387,24 @@ struct FUN_00a87790_cls
 // src: COMMUNITY 0x00a87790
 // pdb: NiScreenElements::Draw | NiScreenElements.obj | debug, upstream name already matches, high
 // pdb params: pkRenderer
-void FUN_00a87790_cls::NiScreenElements_Draw(int pkRenderer)
+void NiScreenElements_View4::NiScreenElements_Draw(int pkRenderer)
 {
     this->Tail(pkRenderer);
 }
 
-struct FUN_00a88c60_Point2 {
+struct NiPoint2_View4 { // src: XBOX_DEBUG_PDB 0x82680500 (old: FUN_00a88c60_Point2)
     float unk00;
     float unk04;
 
-    bool __thiscall ForwardCall_0051c330(const FUN_00a88c60_Point2* other);
+    bool __thiscall NiPoint2_OperatorNotEquals(const NiPoint2_View4* other);
 };
 
-struct FUN_00a88c60_Class {
+struct NiTextureTransform_View5 { // src: XBOX_RETAIL_PDB 0x82c2b868 (old: FUN_00a88c60_Class)
     float unk00;
     float unk04;
     float unk08;
-    FUN_00a88c60_Point2 unk0C;
-    FUN_00a88c60_Point2 unk14;
+    NiPoint2_View4 unk0C;
+    NiPoint2_View4 unk14;
     int unk1C;
     int unk20;
     int unk24;
@@ -1413,18 +1417,18 @@ struct FUN_00a88c60_Class {
     int unk40;
     int unk44;
 
-    int __thiscall ProcessAndReturnValue_00a88c60(FUN_00a88c60_Class* other);
+    int __thiscall OperatorNotEquals(NiTextureTransform_View5* other);
 };
 
 // @fnv 0x00a88c60
-// src: GUESS 0x00a88c60 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c2b868
 // pdb: NiString::ToInt | NiString.obj | debug, object-file run extension, low
 // pdb params: i
 // pdb locals: pcString
-int __thiscall FUN_00a88c60_Class::ProcessAndReturnValue_00a88c60(FUN_00a88c60_Class* other) {
+int __thiscall NiTextureTransform_View5::OperatorNotEquals(NiTextureTransform_View5* other) {
     if (unk08 == other->unk08 && unk00 == other->unk00 && unk04 == other->unk04) {
-        if (!unk0C.ForwardCall_0051c330(&other->unk0C) && unk44 == other->unk44) {
-            if (!unk14.ForwardCall_0051c330(&other->unk14)) {
+        if (!unk0C.NiPoint2_OperatorNotEquals(&other->unk0C) && unk44 == other->unk44) {
+            if (!unk14.NiPoint2_OperatorNotEquals(&other->unk14)) {
                 return 0;
             }
         }
@@ -1445,28 +1449,28 @@ void NiCompUtility_DecompressFloatArray(const short* psSrcArray, unsigned int ui
         pfDestArray[i] = (float)(psSrcArray[i] / 32767.0 * fHalfRange + fOffset);
 }
 
-struct FUN_00a89760_base {
-    virtual ~FUN_00a89760_base();
+struct NiGeometry_View13 { // src: XBOX_RETAIL_PDB 0x82c13eb0 (old: FUN_00a89760_base)
+    virtual ~NiGeometry_View13();
 };
 
-struct FUN_00a89760_cls : FUN_00a89760_base {
-    virtual ~FUN_00a89760_cls();
+struct NiTriBasedGeom_View : NiGeometry_View13 { // src: EXE 0x0109ed94 (old: FUN_00a89760_cls)
+    virtual ~NiTriBasedGeom_View();
 };
 
 // @fnv 0x00a89760
-FUN_00a89760_cls::~FUN_00a89760_cls()
+NiTriBasedGeom_View::~NiTriBasedGeom_View()
 {
 }
 
 struct BaseCls {
-    void __thiscall FUN_00a67b20(int, int, int, int, int, int, int);
+    void __thiscall NiGeometryData_Constructor(int, int, int, int, int, int, int);
 };
 
-extern "C" void* __cdecl _NiMalloc_00aa1070(int);
+extern "C" void* __cdecl _NiMalloc_2(int);
 
-extern int DAT_0109f23c;
+extern int NiLinesData_vftable; // src: EXE 0x0109f23c (old: DAT_0109f23c)
 
-struct FUN_00a8a680_cls {
+struct NiLinesData_View { // src: XBOX_RETAIL_PDB 0x82c319d8 (old: FUN_00a8a680_cls)
     void* m_vft;
     int m_iWordAt04;
     int m_8;
@@ -1492,15 +1496,15 @@ struct FUN_00a8a680_cls {
 // pdb: NiLinesData::NiLinesData | NiLinesData.obj | retail, call graph, high
 // pdb params: usVertices, pkVertex, pkColor, pkTexture, usNumTextureSets, eNBTMethod, pkFlags
 // pdb locals: i
-void* FUN_00a8a680_cls::NiLinesData_ctor(int usVertices, int pkVertex, int pkColor, int pkTexture, int usNumTextureSets, int eNBTMethod, int pkFlags)
+void* NiLinesData_View::NiLinesData_ctor(int usVertices, int pkVertex, int pkColor, int pkTexture, int usNumTextureSets, int eNBTMethod, int pkFlags)
 {
-    ((BaseCls*)this)->FUN_00a67b20(usVertices, pkVertex, 0, pkColor, pkTexture, usNumTextureSets, eNBTMethod);
-    m_vft = (void*)&DAT_0109f23c;
+    ((BaseCls*)this)->NiGeometryData_Constructor(usVertices, pkVertex, 0, pkColor, pkTexture, usNumTextureSets, eNBTMethod);
+    m_vft = (void*)&NiLinesData_vftable;
     if (pkFlags != 0) {
         m_40 = (void*)pkFlags;
     } else {
         unsigned short usLength = (unsigned short)usVertices;
-        m_40 = _NiMalloc_00aa1070(usLength);
+        m_40 = _NiMalloc_2(usLength);
         for (unsigned short i = 0; i < usLength; i++) {
             ((unsigned char*)m_40)[i] = (unsigned char)((~i) & 1);
         }
@@ -1586,7 +1590,7 @@ struct A8BD20Entry {
     unsigned char m_ucHigh;
 };
 
-class FUN_00a8bd20 {
+class NiTextureCodec { // src: XBOX_RETAIL_PDB 0x82c33788 (old: FUN_00a8bd20)
 public:
     int unk00;
     void (*m_pfnCallback)();
@@ -1594,12 +1598,13 @@ public:
     int unk0C;
     A8BD20Entry m_akTable[256];
 
-    FUN_00a8bd20();
+    NiTextureCodec();
 };
 
 // Initializes the object's fields, sets the callback to DecodeBlockColors, and fills a 256-entry table with scaled low/high nibble values.
 // @fnv 0x00a8bd20
-FUN_00a8bd20::FUN_00a8bd20() {
+// src: XBOX_RETAIL_PDB 0x82c33788
+NiTextureCodec::NiTextureCodec() {
     double dMax = runtimeInitializationDouble5;
     unk00 = 0;
     m_pfnCallback = DecodeBlockColors;
@@ -1665,20 +1670,20 @@ void Ni2DBuffer::SetRendererData(RendererData* pkRendererData)
     }
 }
 
-extern const void* DAT_0109f4dc;
+extern const void* Ni2DBuffer_vftable; // src: EXE 0x0109f4dc (old: DAT_0109f4dc)
 
 // Releases the renderer data and calls the shared base teardown at 0x00a5d3d0.
 // @fnv 0x00a8f1c0
 // pdb: Ni2DBuffer::~Ni2DBuffer | Ni2DBuffer.obj | debug, object-file run extension, low
 void __fastcall DestroyBufferMembers(Ni2DBuffer* self, int) {
-    *(void* volatile*)self = (void*)&DAT_0109f4dc;
+    *(void* volatile*)self = (void*)&Ni2DBuffer_vftable;
     NiRefObject* p = *(NiRefObject* volatile*)&self->m_spRendererData;
     if (p != 0) {
         if (InterlockedDecrement((volatile long*)&p->m_uiRefCount) == 0) {
             p->DeleteThis();
         }
     }
-    self->NiObject::FUN_00a5d3d0();
+    self->NiObject::NiRefObject_Destructor();
 }
 
 // This unit calls the out-of-line smart-pointer assignment at 0x00a5f860.
@@ -1697,7 +1702,7 @@ Ni2DBuffer* Ni2DBuffer::Create(unsigned int uiWidth, unsigned int uiHeight, Rend
     Ni2DBuffer* p = static_cast<Ni2DBuffer*>(Ni2DBuffer::operator new(sizeof(Ni2DBuffer)));
     if (p) {
         new (p) NiObject;
-        *(const void**)p = &DAT_0109f4dc;
+        *(const void**)p = &Ni2DBuffer_vftable;
         p->m_uiWidth = 0;
         p->m_uiHeight = 0;
         p->m_spRendererData = 0;
@@ -1718,10 +1723,10 @@ struct FUN_00a910f0_class {
     void* buffer;
     FUN_00a910f0_class* FUN_00a910f0(unsigned char flags);
 };
-struct FUN_00aa4060_class {
+struct MemoryManager_View35 { // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00aa4060_class)
     void MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00aa4060_class DAT_011f6238;
+extern MemoryManager_View35 DAT_011f6238;
 // @fnv 0x00a910f0
 FUN_00a910f0_class* FUN_00a910f0_class::FUN_00a910f0(unsigned char flags) {
     vft = &DAT_0109f9bc;
@@ -1733,7 +1738,7 @@ FUN_00a910f0_class* FUN_00a910f0_class::FUN_00a910f0(unsigned char flags) {
 namespace fnv_00a91120 {
 struct S_a91120_Alloc { void* Game_DoHeapAlloc(unsigned int size); };
 extern S_a91120_Alloc DAT_011f6238;
-void* __cdecl Runtime_GetIndexedValue_00a90290(unsigned int count);
+void* __cdecl NiTNewInterface_Allocate(unsigned int count);
 struct S_a91120_Blk {
     unsigned char* unk00;
     unsigned int unk04;
@@ -1742,7 +1747,7 @@ struct S_a91120_Blk {
     S_a91120_Blk(unsigned int n) throw() {
         unk04 = n;
         unk08 = 0;
-        if (n > 0) unk00 = (unsigned char*)Runtime_GetIndexedValue_00a90290(n);
+        if (n > 0) unk00 = (unsigned char*)NiTNewInterface_Allocate(n);
         else unk00 = 0;
     }
     unsigned char* GetAt(unsigned int i) {
@@ -1750,7 +1755,7 @@ struct S_a91120_Blk {
         return unk00 + i * 0x14;
     }
 };
-struct S_a91120 {
+struct NiTSet_View5 { // src: XBOX_RETAIL_PDB 0x827cd158 (confidence: medium) (old: S_a91120)
     void** unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -1764,7 +1769,7 @@ struct S_a91120 {
 // pdb note: debug build links it to NiScreenGeometryData::NiScreenGeometryData
 // pdb params: uiSize
 // pdb locals: pkNewContainer, i
-void S_a91120::AppendItems(unsigned int n) {
+void NiTSet_View5::AppendItems(unsigned int n) {
     S_a91120_Blk* pBlock = new S_a91120_Blk(n);
     for (unsigned int i = 0; i < n; i++) {
         unsigned char* item = pBlock->GetAt(i);
@@ -1780,8 +1785,8 @@ void S_a91120::AppendItems(unsigned int n) {
 
 namespace fnv_00a98240 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-extern "C" const void* DAT_010a08ac;
-extern "C" const void* DAT_010a080c;
+extern "C" const void* NiPersistentSrcTextureRendererData_vftable; // src: EXE 0x010a08ac (old: DAT_010a08ac)
+extern "C" const void* NiTexture_RendererData_vftable; // src: EXE 0x010a080c (old: DAT_010a080c)
 void __cdecl NiFree(void*);
 struct NiObjectShell {
     void* volatile vtable;
@@ -1821,14 +1826,14 @@ struct NiObjectShell {
     unsigned int unk88;
     unsigned int unk8c;
     NiRefObject* volatile reference;
-    void FUN_00a5d3d0();
-    void UpdateFields_00a98240();
+    void NiRefObject_Destructor();
+    void NiPersistentSrcTextureRendererData_Destructor();
 };
 // @fnv 0x00a98240
-// src: GUESS 0x00a98240 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c2a958
 // pdb: NiPersistentSrcTextureRendererData::~NiPersistentSrcTextureRendererData | NiPersistentSrcTextureRendererData.obj | retail, object-file gap fill, high
-void NiObjectShell::UpdateFields_00a98240() {
-    vtable = (void*)&DAT_010a08ac;
+void NiObjectShell::NiPersistentSrcTextureRendererData_Destructor() {
+    vtable = (void*)&NiPersistentSrcTextureRendererData_vftable;
     NiRefObject* oldReference = reference;
     if (oldReference) {
         if (InterlockedDecrement((volatile long*)&oldReference->m_uiRefCount) == 0)
@@ -1847,8 +1852,8 @@ void NiObjectShell::UpdateFields_00a98240() {
         if (InterlockedDecrement((volatile long*)&lastReference->m_uiRefCount) == 0)
             lastReference->DeleteThis();
     }
-    vtable = (void*)&DAT_010a080c;
-    FUN_00a5d3d0();
+    vtable = (void*)&NiTexture_RendererData_vftable;
+    NiRefObject_Destructor();
 }
 }  // namespace fnv_00a98240
 
@@ -1892,7 +1897,7 @@ struct NiParticleBase {
     unsigned int unknown90;
     unsigned int unknown94;
     unsigned int unknown98;
-    void __thiscall FUN_00a5ecb0(int);
+    void __thiscall NiNode_Constructor(int);
 };
 struct NiParticleBuffer {
     void* data;
@@ -1901,14 +1906,14 @@ struct NiParticleBuffer {
     unsigned short used;
     unsigned short growth;
     unsigned short flags;
-    void __thiscall FUN_0060bef0(int);
+    void __thiscall NiTArray_SetSize(int);
 };
 struct NiParticleSubobject {
     void* first;
     void* second;
     void* third;
     void* fourth;
-    void __thiscall FUN_00a69940();
+    void __thiscall NiPlane_Constructor();
 };
 struct NiParticleObject : NiParticleBase {
     NiParticleBuffer buffer;
@@ -1916,7 +1921,7 @@ struct NiParticleObject : NiParticleBase {
     NiParticleSubobject secondMember;
 };
 extern void* __cdecl Object_DispatchCommandFour(unsigned int);
-extern const char DAT_010a1024;
+extern const char NiBSPNode_vftable; // src: EXE 0x010a1024 (old: DAT_010a1024)
 // @fnv 0x00a9aea0
 // pdb: NiBSPNode::CreateObject | NiBSPNode.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiBSPNode::CopyMembers
@@ -1925,18 +1930,18 @@ NiParticleObject* __cdecl CreateNiParticleObject() {
     NiParticleObject* object =
         (NiParticleObject*)Object_DispatchCommandFour(0xcc);
     if (object) {
-        object->FUN_00a5ecb0(0);
-        object->vtable = (void*)&DAT_010a1024;
-        object->firstMember.FUN_00a69940();
-        object->secondMember.FUN_00a69940();
-        object->buffer.FUN_0060bef0(2);
+        object->NiNode_Constructor(0);
+        object->vtable = (void*)&NiBSPNode_vftable;
+        object->firstMember.NiPlane_Constructor();
+        object->secondMember.NiPlane_Constructor();
+        object->buffer.NiTArray_SetSize(2);
         object->buffer.flags = 0;
         return object;
     }
     return 0;
 }
 
-extern int DAT_010a13ac;
+extern int NiAlphaAccumulator_vftable; // src: EXE 0x010a13ac (old: DAT_010a13ac)
 
 void __declspec(noreturn) FUN_00aa0dc0();
 
@@ -1947,7 +1952,7 @@ struct FUN_00a9b4a0_Class {
 // @fnv 0x00a9b4a0
 // src: GUESS 0x00a9b4a0 (confidence: low)
 void __thiscall FUN_00a9b4a0_Class::UpdateFields_00a9b4a0() {
-    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&DAT_010a13ac);
+    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&NiAlphaAccumulator_vftable);
     FUN_00aa0dc0();
 }
 
@@ -2031,7 +2036,7 @@ RefCountedPair* RefCountedPair::Assign(const RefCountedPair* other)
 }
 
 namespace fnv_00a9fda0 {
-struct FUN_00a9fda0_holder {
+struct MemoryManager_View31 { // src: XBOX_RETAIL_PDB 0x82219368 (old: FUN_00a9fda0_holder)
     void MemoryManager_Deallocate(void* apMem);
 };
 
@@ -2040,17 +2045,17 @@ struct FUN_00a9fda0_pair {
     unsigned int m_uiFilterValue;
 };
 
-extern FUN_00a9fda0_pair* DAT_011f602c;
+extern FUN_00a9fda0_pair* NiShaderConstantMap_ms_pkObjectMappings; // src: XBOX_RETAIL_PDB 0x83107330 (old: DAT_011f602c)
 extern FUN_00a9fda0_pair* DAT_011f6024;
 extern unsigned int DAT_0109b220;
-extern FUN_00a9fda0_holder DAT_011f6238;
+extern MemoryManager_View31 DAT_011f6238;
 
 // @fnv 0x00a9fda0
 // pdb: NiShaderConstantMap::PredefinedMapping::`vector deleting destructor' | NiShaderConstantMap.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiShaderConstantMap::_SDMShutdown
 void DestroyPairArrays()
 {
-    FUN_00a9fda0_pair* arr = DAT_011f602c;
+    FUN_00a9fda0_pair* arr = NiShaderConstantMap_ms_pkObjectMappings;
     int (__stdcall* fp)(void*) = DAT_00fdf1c4;
     if (arr != 0) {
         int i = ((int*)arr)[-1];
@@ -2067,7 +2072,7 @@ void DestroyPairArrays()
         DAT_011f6238.MemoryManager_Deallocate((void*)((char*)arr - 4));
     }
     FUN_00a9fda0_pair* arr2 = DAT_011f6024;
-    DAT_011f602c = 0;
+    NiShaderConstantMap_ms_pkObjectMappings = 0;
     if (arr2 != 0) {
         int i = ((int*)arr2)[-1];
         FUN_00a9fda0_pair* p = arr2 + i;
@@ -2331,12 +2336,12 @@ void __cdecl NiParallelUpdateTaskManager_EndUpdate()
     ((FnvQueueState*)DAT_011f5b04)->m_1b0 = 0;
 }
 
-class BA87920Base {
+class NiTriShapeData_View4 { // src: XBOX_RETAIL_PDB 0x82c0ec18 (old: BA87920Base)
 public:
     static void* operator new(unsigned int uiSize);
 
-    BA87920Base() throw();
-    virtual ~BA87920Base();
+    NiTriShapeData_View4() throw();
+    virtual ~NiTriShapeData_View4();
 
     int unk04;
     int unk08;
@@ -2361,13 +2366,13 @@ public:
     int unk54;
 };
 
-class BA87920Object : public BA87920Base {
+class NiScreenElementsData_View3 : public NiTriShapeData_View4 { // src: EXE 0x0109ea94 (old: BA87920Object)
 public:
-    __forceinline BA87920Object()
+    __forceinline NiScreenElementsData_View3()
         : m_pkFirst(0), m_pkSecond(0), m_usA(0), m_usB(0), m_usC(0), m_usD(0), m_usE(0), m_usF(0), m_usG(0), m_bFlag(false)
     {
     }
-    virtual ~BA87920Object();
+    virtual ~NiScreenElementsData_View3();
 
     void* m_pkFirst;
     void* m_pkSecond;
@@ -2381,13 +2386,13 @@ public:
     bool m_bFlag;
 };
 
-// Allocates and default-constructs a new BA87920Object, returning the pointer.
+// Allocates and default-constructs a new NiScreenElementsData_View3, returning the pointer.
 // @fnv 0x00a87920
 // pdb: NiScreenElementsData::CreateObject | NiScreenElementsData.obj | retail, object-file run extension, low
 // pdb locals: pkObject
-BA87920Object* __cdecl CreateBA87920Object()
+NiScreenElementsData_View3* __cdecl CreateBA87920Object()
 {
-    return new BA87920Object;
+    return new NiScreenElementsData_View3;
 }
 
 extern float g_fRadiansPerRevolution;
@@ -2467,7 +2472,7 @@ void TexXform::UpdateMatrix()
     m_bTransform = false;
 }
 
-extern int DAT_0109f23c;
+extern int NiLinesData_vftable; // src: EXE 0x0109f23c (old: DAT_0109f23c)
 
 struct NiPairHolder {
     void* m_vt;
@@ -2487,7 +2492,7 @@ struct NiPairHolder {
     unsigned int unk38;
     unsigned int unk3C;
     unsigned int unk40;
-    void FUN_00a67c00();
+    void NiGeometryData_Constructor_2();
 };
 
 // @fnv 0x00a8a700
@@ -2497,8 +2502,8 @@ NiPairHolder* __cdecl CreateNiPairHolder(void)
 {
     NiPairHolder* obj = (NiPairHolder*)BSFadeNode::operator new(0x44);
     if (obj != 0) {
-        obj->FUN_00a67c00();
-        obj->m_vt = &DAT_0109f23c;
+        obj->NiGeometryData_Constructor_2();
+        obj->m_vt = &NiLinesData_vftable;
         obj->unk40 = 0;
         return obj;
     }
@@ -2588,7 +2593,7 @@ zero:
     return 0;
 }
 
-extern const void* DAT_0109f7f4;
+extern const void* NiMaterialLibrary_vftable; // src: EXE 0x0109f7f4 (old: DAT_0109f7f4)
 extern unsigned int DAT_011f5e48;
 struct FNVObj {
     const void* vft;
@@ -2604,20 +2609,20 @@ struct FNVObj {
 FNVObj* FNVObj::NiMaterialLibrary_NiMaterialLibrary(const ReferenceHandle& kName) {
     vft = &vftable_NiRefObject;
     references = 0;
-    InterlockedIncrement(&DAT_011f4400);
-    vft = &DAT_0109f7f4;
+    InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    vft = &NiMaterialLibrary_vftable;
     handle.value = (long*)DAT_0109b220;
     handle = kName;
     unsigned int capacity = DAT_011f5e48;
-    if (DAT_011f5e4c == capacity) {
+    if (NiMaterialLibrary_ms_kMaterialLibraries == capacity) {
         if (capacity > 0)
             capacity += capacity;
         else
             capacity = 1;
-        ((NiStreamLinkIDSet_blk_00a80000_o2*)&DAT_011f5e44)->Realloc(capacity);
+        ((NiTSet_View11*)&DAT_011f5e44)->Realloc(capacity);
     }
-    ((FNVObj**)DAT_011f5e44)[DAT_011f5e4c] = this;
-    ++DAT_011f5e4c;
+    ((FNVObj**)DAT_011f5e44)[NiMaterialLibrary_ms_kMaterialLibraries] = this;
+    ++NiMaterialLibrary_ms_kMaterialLibraries;
     return this;
 }
 
@@ -2642,17 +2647,18 @@ struct HandleSlot
     }
 };
 
-struct FUN_00a9bda0
+struct NiShaderConstantMap_PredefinedMapping // src: XBOX_RETAIL_PDB 0x82c20298 (old: FUN_00a9bda0)
 {
     unsigned int identifier;
     HandleSlot handle;
 
-    FUN_00a9bda0(unsigned int id, const ReferenceHandle* src);
+    NiShaderConstantMap_PredefinedMapping(unsigned int id, const ReferenceHandle* src);
 };
 
 // Initializes the slot with a default handle, stores the identifier, then copies the handle from src.
 // @fnv 0x00a9bda0
-FUN_00a9bda0::FUN_00a9bda0(unsigned int id, const ReferenceHandle* src)
+// src: XBOX_RETAIL_PDB 0x82c20298
+NiShaderConstantMap_PredefinedMapping::NiShaderConstantMap_PredefinedMapping(unsigned int id, const ReferenceHandle* src)
 {
     *(void* volatile*)&handle.value = DAT_0109b220;
     identifier = id;
@@ -2661,7 +2667,7 @@ FUN_00a9bda0::FUN_00a9bda0(unsigned int id, const ReferenceHandle* src)
 
 extern "C" void* DAT_0109b220;
 extern int (__stdcall* DAT_00fdf1c4)(void*);
-extern "C" void* __cdecl FUN_00a5b690(int);
+extern "C" void* __cdecl NiGlobalStringTable_AddString(int);
 
 // @fnv 0x00a9bdf0
 Pair::Pair() throw()
@@ -2670,7 +2676,7 @@ Pair::Pair() throw()
     *(volatile unsigned int*)&a = 0;
     volatile void* old = *(void* volatile*)&b;
     if (old) {
-        *(void* volatile*)&b = FUN_00a5b690(0);
+        *(void* volatile*)&b = NiGlobalStringTable_AddString(0);
         if (old != DAT_0109b220)
             DAT_00fdf1c4((void*)((char*)old - 8));
     }
@@ -3093,7 +3099,7 @@ void ImageConverter::ReadPixels(S_00a8d8b0* stream)
     if (inputCapacity < (unsigned int)pixelCount * 4) {
         inputCapacity = (unsigned int)pixelCount * 4;
         NiFree(inputBuffer);
-        inputBuffer = (unsigned char*)_NiMalloc_00aa1070(inputCapacity);
+        inputBuffer = (unsigned char*)_NiMalloc_2(inputCapacity);
     }
     unsigned char* out = (unsigned char*)outputBuffer;
     switch (bitsPerPixel) {
@@ -3150,7 +3156,7 @@ void ImageConverter::ReadPixels(S_00a8d8b0* stream)
 }
 
 inline NiRefObject::~NiRefObject() {
-    InterlockedDecrement(&DAT_011f4400);
+    InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 struct StringHandle_a8f {
     volatile long* value;
@@ -3159,17 +3165,18 @@ struct StringHandle_a8f {
             InterlockedDecrement(value - 2);
     }
 };
-class FUN_00a8f490 : public NiRefObject {
+class NiShader_View : public NiRefObject { // src: EXE 0x0109f584 (old: FUN_00a8f490)
 public:
-    virtual ~FUN_00a8f490();
+    virtual ~NiShader_View();
     StringHandle_a8f m_08;
 };
 // Destructor of a NiRefObject-derived class holding a StringHandle_a8f member; the member's destructor releases the string reference.
 // @fnv 0x00a8f490
+// src: XBOX_RETAIL_PDB 0x82c1fe30
 // pdb: NiXenonRenderer::ReleaseDevice | NiD3DShaderDeclaration.obj | retail, call graph (shared callers), low
 // pdb params: pkDevice
 // pdb locals: pkTask
-FUN_00a8f490::~FUN_00a8f490() {
+NiShader_View::~NiShader_View() {
 }
 
 struct FUN_00a923a0_class {
@@ -3208,7 +3215,7 @@ FUN_00a88970_q NiQuaternion_Exp(const FUN_00a88970_v& v)
     return q;
 }
 
-struct FUN_00a81a40_shell {
+struct NiTaskManager { // src: XBOX_DEBUG_PDB 0x83961c88 (old: FUN_00a81a40_shell)
     int __thiscall NiTaskManager_GetNumTasks(int ePriority);
 };
 
@@ -3217,7 +3224,7 @@ struct FUN_00a81a40_shell {
 // src: GAMEBRYO_LIB 0x00a81a40
 // pdb: NiTaskManager::GetNumTasks | NiParallelUpdateTaskManager.obj | debug, upstream name already matches, high
 // pdb params: ePriority
-int __thiscall FUN_00a81a40_shell::NiTaskManager_GetNumTasks(int ePriority)
+int __thiscall NiTaskManager::NiTaskManager_GetNumTasks(int ePriority)
 {
     char* pSlot = (char*)this + 8 + ePriority * 16;
     int value = *(int*)(pSlot + 8);
@@ -3229,19 +3236,20 @@ int __thiscall FUN_00a81a40_shell::NiTaskManager_GetNumTasks(int ePriority)
 
 void* NiMalloc(unsigned int uiSize);
 
-struct FUN_00a8a620 {
+struct NiObjectGroup_View { // src: XBOX_RETAIL_PDB 0x82c31968 (old: FUN_00a8a620)
     unsigned int m_uiSize;
     void* m_pBuffer;
     void* m_pCursor;
     int m_iUsed;
 
-    FUN_00a8a620(unsigned int uiBytes);
+    NiObjectGroup_View(unsigned int uiBytes);
 };
 // Initializes the buffer size, allocates m_pBuffer with NiMalloc if uiSize is non-zero, sets m_pCursor to m_pBuffer, and resets m_iUsed to 0.
 // @fnv 0x00a8a620
+// src: XBOX_RETAIL_PDB 0x82c31968
 // pdb: NiObjectGroup::NiObjectGroup | NiObjectGroup.obj | retail, call graph, high
 // pdb params: uiBytes
-FUN_00a8a620::FUN_00a8a620(unsigned int uiBytes)
+NiObjectGroup_View::NiObjectGroup_View(unsigned int uiBytes)
 {
     m_uiSize = uiBytes;
     if (uiBytes)
@@ -3429,8 +3437,8 @@ struct BitmapStreamVtable {
 };
 extern void (__stdcall* DAT_00fdf05c)(void*);
 extern void (__stdcall* DAT_00fdf100)(void*);
-extern const NiPixelFormat DAT_011aa210;
-extern const NiPixelFormat DAT_011aa2e8;
+extern const NiPixelFormat NiPixelFormat_PAL8; // src: XBOX_RETAIL_PDB 0x83043d20 (old: DAT_011aa210)
+extern const NiPixelFormat NiPixelFormat_RGB24; // src: XBOX_RETAIL_PDB 0x83043df8 (old: DAT_011aa2e8)
 extern const NiPixelFormat gNiPoint3StartupSrc;
 struct BitmapReader {
     unsigned int unk000;
@@ -3549,8 +3557,8 @@ bool BitmapReader::ReadBitmapHeader(NiBinaryStream& stream, unsigned int& outWid
     }
     switch (bitsPerPixel) {
     case 4:
-    case 8: format = DAT_011aa210; break;
-    case 24: format = DAT_011aa2e8; break;
+    case 8: format = NiPixelFormat_PAL8; break;
+    case 24: format = NiPixelFormat_RGB24; break;
     case 32: format = gNiPoint3StartupSrc; break;
     default:
         DAT_00fdf100(&unk080);
@@ -3879,7 +3887,7 @@ void SkinInstance::NiSkinInstance_Deform(const NiPoint3* positions, const NiPoin
 } // namespace skinning
 
 extern int DAT_011f5e44;
-extern int DAT_011f5e4c;
+extern int NiMaterialLibrary_ms_kMaterialLibraries; // src: XBOX_RETAIL_PDB 0x83107628 (old: DAT_011f5e4c)
 extern int (__stdcall* DAT_00fdf1c4)(void*);
 extern const void* vftable_NiRefObject;
 
@@ -3888,17 +3896,17 @@ struct MaterialLibraryView {
     void* vtbl;
     int m_iWordAt04;
     int m_8;
-    void ProcessEntries_00a8fdb0();
+    void NiMaterialLibrary_Destructor();
 };
 
 // Swap-removes this from the pointer array at DAT_011f5e44, releases m_8 via DAT_00fdf1c4 unless it is _EmptyFS, and sets the NiRefObject vtable.
 // @fnv 0x00a8fdb0
-// src: GUESS 0x00a8fdb0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c36fc0
 // pdb: NiMaterialLibrary::~NiMaterialLibrary | NiMaterialLibrary.obj | retail, object-file run extension, low
-void MaterialLibraryView::ProcessEntries_00a8fdb0()
+void MaterialLibraryView::NiMaterialLibrary_Destructor()
 {
-    vtbl = &DAT_0109f7f4;
-    unsigned int count = DAT_011f5e4c;
+    vtbl = &NiMaterialLibrary_vftable;
+    unsigned int count = NiMaterialLibrary_ms_kMaterialLibraries;
     unsigned int i = 0;
     if (count > 0) {
         int* arr = (int*)DAT_011f5e44;
@@ -3906,7 +3914,7 @@ void MaterialLibraryView::ProcessEntries_00a8fdb0()
             if (arr[i] == (int)this) {
                 if ((int)i >= 0) {
                     count--;
-                    DAT_011f5e4c = count;
+                    NiMaterialLibrary_ms_kMaterialLibraries = count;
                     arr[i] = arr[count];
                 }
                 break;
@@ -3920,5 +3928,5 @@ void MaterialLibraryView::ProcessEntries_00a8fdb0()
         fn((void*)(h - 8));
     }
     vtbl = (void*)&vftable_NiRefObject;
-    fn((void*)&DAT_011f4400);
+    fn((void*)&NiRefObject_ms_uiObjects);
 }

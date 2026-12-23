@@ -127,7 +127,7 @@ class NiD3DVertexDeclaration : public NiD3DShaderDeclaration
   public:
     static NiD3DVertexDeclaration* Create(NiRenderer*, unsigned int, unsigned int);
 };
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* BSShaderManager_pRenderer; // src: XBOX_RETAIL_PDB 0x8309228c (old: DAT_011f9508)
 
 struct WaterShaderThreadState
 {
@@ -183,12 +183,12 @@ extern float DAT_011ff628[4];
 extern float DAT_011ff638[8];
 extern float DAT_011ff658[68];
 
-extern WaterShader* DAT_011ff370;
-extern NiColorA DAT_011ff458;
+extern WaterShader* WaterShader_pInstance; // src: XBOX_RETAIL_PDB 0x830980a0 (confidence: medium) (old: DAT_011ff370)
+extern NiColorA WaterShader_pNormalOffset; // src: XBOX_RETAIL_PDB 0x83098188 (confidence: medium) (old: DAT_011ff458)
 extern bool DAT_011ff100;
-extern bool DAT_011ff102;
-extern bool DAT_011ff103;
-extern bool DAT_011ff104;
+extern bool WaterShader_bNoRefractions; // src: XBOX_RETAIL_PDB 0x83097e32 (confidence: medium) (old: DAT_011ff102)
+extern bool WaterShader_bNoReflections; // src: XBOX_RETAIL_PDB 0x83097e33 (confidence: medium) (old: DAT_011ff103)
+extern bool WaterShader_bUnderWater; // src: XBOX_RETAIL_PDB 0x83097e34 (old: DAT_011ff104)
 struct WaterShaderFrameState
 {
     unsigned int frame;

@@ -20,8 +20,8 @@ struct ModelLoader
     void ModelLoader_QueueReference(TESObjectREFR*, void*, int);
 };
 extern ModelLoader* g_pModelLoader;
-extern TESObjectSTAT* DAT_011ca238;
-extern TESObjectSTAT* DAT_011ca230;
+extern TESObjectSTAT* pRoomMarker; // src: XBOX_RETAIL_PDB 0x8306a31c (old: DAT_011ca238)
+extern TESObjectSTAT* pBoundMarker; // src: XBOX_RETAIL_PDB 0x8306a314 (old: DAT_011ca230)
 // @fnv 0x005571a0
 // src: XBOX_PDB 0x005571a0
 // pdb: TESObjectCELL::QueueReferences | TESObjectCELL.obj | retail, upstream name already matches, high
@@ -35,7 +35,7 @@ void TESObjectCELL::QueueReferences(bool abHighPriorityOnly)
     while (terrain)
     {
         TESObjectREFR* reference = terrain->GetItem();
-        if (reference && (reference->BGSSaveFormBuffer_GetForm() == DAT_011ca238 || reference->BGSSaveFormBuffer_GetForm() == DAT_011ca230))
+        if (reference && (reference->BGSSaveFormBuffer_GetForm() == pRoomMarker || reference->BGSSaveFormBuffer_GetForm() == pBoundMarker))
         {
             if (!reference->GetNiNode() || reference->TESObjectREFR_HasTemp3D())
             {
@@ -54,7 +54,7 @@ void TESObjectCELL::QueueReferences(bool abHighPriorityOnly)
     while (terrain)
     {
         TESObjectREFR* other = terrain->GetItem();
-        if (other && other->BGSSaveFormBuffer_GetForm() != DAT_011ca238 && other->BGSSaveFormBuffer_GetForm() != DAT_011ca230)
+        if (other && other->BGSSaveFormBuffer_GetForm() != pRoomMarker && other->BGSSaveFormBuffer_GetForm() != pBoundMarker)
         {
             if (!other->GetNiNode() || other->TESObjectREFR_HasTemp3D())
             {

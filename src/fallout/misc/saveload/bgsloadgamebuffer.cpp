@@ -7,7 +7,7 @@
 #include "../../../../include/IntSeenData.h"
 #include "../../../../include/NiQuaternion.h"
 
-struct FUN_00835f80_shell
+struct FalloutRadio_FORadioReceiver_View6 // src: XBOX_DEBUG_PDB 0x82b5bce0 (old: FUN_00835f80_shell)
 {
     char _0[0x1c];
     char _1c;
@@ -21,7 +21,7 @@ struct FUN_00835f80_shell
 // src: XBOX_DEBUG_PDB 0x00835f80 (was COMMUNITY)
 // pdb: FalloutRadio::FORadioReceiver::LoadGame | FalloutRadio.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
-void __thiscall FUN_00835f80_shell::FalloutRadio_FORadioReceiver_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void __thiscall FalloutRadio_FORadioReceiver_View6::FalloutRadio_FORadioReceiver_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->ReadFormIdentifier(this);
     apLoadGameBuffer->ReadTypedData(&this->_1c, 1u);
@@ -85,7 +85,7 @@ struct SandboxProcedureData
 typedef char _sizecheck_SandBoxChoiceListItem[sizeof(SandboxProcedureData) == 16 ? 1 : -1];
 #endif
 #line 85
-struct FUN_009f38b0_shell : public SandboxProcedureData
+struct SandBoxChoiceListItem_View3 : public SandboxProcedureData // src: XBOX_DEBUG_PDB 0x82dd8c78 (old: FUN_009f38b0_shell)
 {
     void SandBoxChoiceListItem_LoadGame(BGSLoadFormBuffer*);
 };
@@ -94,7 +94,7 @@ struct FUN_009f38b0_shell : public SandboxProcedureData
 // src: XBOX_PDB 0x009f38b0
 // pdb: SandBoxChoiceListItem::LoadGame | SandBoxPackage.obj | debug, upstream name already matches, high
 // pdb params: apLoadGameBuffer
-void FUN_009f38b0_shell::SandBoxChoiceListItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void SandBoxChoiceListItem_View3::SandBoxChoiceListItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->ReadTypedData(static_cast<void*>(&eProcedure), 4u);
     apLoadGameBuffer->ReadTypedData(static_cast<void*>(&m_iActivityState), 4u);
@@ -141,11 +141,11 @@ void BGSLoadGameBuffer::ReadTypedData(NiQuaternion* apData, unsigned int aiSize)
     iBufferPosition += 1;
 }
 
-struct FUN_00857bd0
+struct TESSaveLoadGame_View30 // src: XBOX_RETAIL_PDB 0x826026a8 (old: FUN_00857bd0)
 {
     void Init(unsigned int);
 };
-struct FUN_008579e0_shell
+struct TESSaveLoadGame_View28 // src: XBOX_RETAIL_PDB 0x82605c98 (old: FUN_008579e0_shell)
 {
     char _0[0x14];
     void* _14;
@@ -156,10 +156,10 @@ struct FUN_008579e0_shell
 // src: XBOX_PDB 0x008579e0
 // pdb: TESSaveLoadGame::LoadGameDataOLD | TESSaveLoadGame.obj | retail, upstream name already matches, high
 // pdb params: apData, aiSize
-void FUN_008579e0_shell::TESSaveLoadGame_LoadGameDataOLD(void* apData, unsigned int aiSize)
+void TESSaveLoadGame_View28::TESSaveLoadGame_LoadGameDataOLD(void* apData, unsigned int aiSize)
 {
     __memcpy(apData, _14, aiSize);
-    ((FUN_00857bd0*)this)->Init(aiSize);
+    ((TESSaveLoadGame_View30*)this)->Init(aiSize);
 }
 
 // Initializes pBuffer, iBufferSize and the third field to zero.
@@ -224,7 +224,7 @@ struct PackedFormID
 };
 typedef char _sizecheck_BGSNumericIDIndex[sizeof(PackedFormID) == 3 ? 1 : -1];
 
-struct Dummy84eaf0
+struct BGSNumericIDIndex // src: XBOX_DEBUG_PDB 0x82b83b40 (old: Dummy84eaf0)
 {
     void ClearNumericIDIndex();
 };
@@ -239,7 +239,7 @@ unsigned int BGSLoadGameBuffer::ReadFormIdentifier()
     using namespace fnv_008648a0;
     unsigned int iformID;
     PackedFormID formIDIndex;
-    ((Dummy84eaf0*)&formIDIndex)->ClearNumericIDIndex();
+    ((BGSNumericIDIndex*)&formIDIndex)->ClearNumericIDIndex();
     ReadTypedData(reinterpret_cast<NiQuaternion*>(&formIDIndex), 3);
     iformID = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     return iformID;
@@ -257,7 +257,7 @@ struct PackedFormID
 };
 typedef char _sizecheck_BGSNumericIDIndex[sizeof(PackedFormID) == 3 ? 1 : -1];
 
-struct Dummy84eaf0
+struct BGSNumericIDIndex // src: XBOX_DEBUG_PDB 0x82b83b40 (old: Dummy84eaf0)
 {
     void ClearNumericIDIndex();
 };
@@ -272,7 +272,7 @@ bool BGSLoadGameBuffer::ReadFormIdentifier(unsigned int* aiFormID)
 {
     using namespace fnv_008648e0;
     PackedFormID formIDIndex;
-    ((Dummy84eaf0*)&formIDIndex)->ClearNumericIDIndex();
+    ((BGSNumericIDIndex*)&formIDIndex)->ClearNumericIDIndex();
     ReadTypedData(reinterpret_cast<NiQuaternion*>(&formIDIndex), 3);
     *aiFormID = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     return !BGSNumericIDIndex_IsZero(&formIDIndex) && *aiFormID == 0;
@@ -322,7 +322,7 @@ char* BGSLoadGameBuffer::LoadString(char* apString)
 }
 
 namespace fnv_0043aaa0 {
-struct FUN_0043aaa0_shell
+struct DoorTeleportData_View11 // src: XBOX_DEBUG_PDB 0x824fa478 (old: FUN_0043aaa0_shell)
 {
     char pad1[4];
     char pad2[4];
@@ -344,7 +344,7 @@ struct FUN_0043aaa0_shell
 // src: XBOX_DEBUG_PDB 0x0043aaa0
 // pdb: DoorTeleportData::LoadGame | TeleportData.obj | debug, call graph, high; the overload LoadGame(BGSLoadGameBuffer*); 0x0043a9a0 is LoadGame()
 // pdb params: apLoadGameBuffer
-void FUN_0043aaa0_shell::DoorTeleportData_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void DoorTeleportData_View11::DoorTeleportData_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->ReadTypedData((char*)this + 4, 0xcu);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x10, 0xcu);
@@ -374,12 +374,12 @@ struct PackedFormID
     unsigned char m_ucIDByte2;
 };
 typedef char _sizecheck_BGSNumericIDIndex[sizeof(PackedFormID) == 3 ? 1 : -1];
-struct FUN_00853500_shell : public PackedFormID
+struct BGSNumericIDIndex_View : public PackedFormID // src: XBOX_DEBUG_PDB 0x82b8bdd8 (old: FUN_00853500_shell)
 {
     unsigned int BGSNumericIDIndex_GetNumericID();
 };
 
-struct FUN_00846d20_shell
+struct BGSSaveLoadFormIDMap_View2 // src: XBOX_RETAIL_PDB 0x825f5d40 (old: FUN_00846d20_shell)
 {
     unsigned int BGSSaveLoadFormIDMap_GetFormID(unsigned int);
 };
@@ -387,7 +387,7 @@ struct FUN_00846d20_shell
 // src: XBOX_PDB 0x00853500
 // pdb: BGSNumericIDIndex::GetNumericID | BGSSaveLoadStructs.obj | debug, upstream name already matches, high
 // pdb locals: iindex
-unsigned int FUN_00853500_shell::BGSNumericIDIndex_GetNumericID()
+unsigned int BGSNumericIDIndex_View::BGSNumericIDIndex_GetNumericID()
 {
     unsigned int uiValue = (unsigned int)((unsigned char)m_ucIDByte0 << 0x10) +
                            (unsigned int)((unsigned char)m_ucIDByte1 << 8) + (unsigned int)(unsigned char)m_ucIDByte2;
@@ -397,18 +397,18 @@ unsigned int FUN_00853500_shell::BGSNumericIDIndex_GetNumericID()
         uiValue |= 0xff000000;
         return uiValue;
     }
-    return ((FUN_00846d20_shell*)g_BGSSaveLoadGame->GetFormIDMap())->BGSSaveLoadFormIDMap_GetFormID(uiValue);
+    return ((BGSSaveLoadFormIDMap_View2*)g_BGSSaveLoadGame->GetFormIDMap())->BGSSaveLoadFormIDMap_GetFormID(uiValue);
 }
 
 void* __cdecl operator new(unsigned int);
 
-int DAT_011d60cc;
+int ActorCause_iActorCauseIDCounter;
 
-struct FUN_0066deb0
+struct ActorCause_View // src: XBOX_RETAIL_PDB 0x82470c80 (old: FUN_0066deb0)
 {
     char _pad[0x1c];
 
-    FUN_0066deb0();
+    ActorCause_View();
     void ActorCause_LoadGameBGS(BGSLoadGameBuffer*);
 };
 
@@ -422,12 +422,12 @@ void ActorCause_LoadActorCausesList(BGSLoadGameBuffer* apLoadGameBuffer)
     unsigned int iloop;
     unsigned int isaveGameCount;
 
-    apLoadGameBuffer->LoadData(&DAT_011d60cc, 4);
+    apLoadGameBuffer->LoadData(&ActorCause_iActorCauseIDCounter, 4);
     iloop = apLoadGameBuffer->ReadElementCount();
 
     for (isaveGameCount = 0; isaveGameCount < iloop; ++isaveGameCount)
     {
-        FUN_0066deb0* pactorCause = new FUN_0066deb0();
+        ActorCause_View* pactorCause = new ActorCause_View();
         pactorCause->ActorCause_LoadGameBGS(apLoadGameBuffer);
     }
 }
@@ -448,19 +448,19 @@ void BGSLoadGameBuffer::ReadTypedData(NiMatrix3* apData, unsigned int aiSize)
 
 void __cdecl operator delete(void* pointer);
 
-struct FUN_0081db60_shell
+struct BGSLoadFormBuffer_View // src: XBOX_DEBUG_PDB 0x82b3aa20 (old: FUN_0081db60_shell)
 {
-    void FUN_0081db90();
-    FUN_0081db60_shell* BGSLoadFormBuffer_ScalarDtor(unsigned int deletingFlags);
+    void BGSLoadFormBuffer_Destructor();
+    BGSLoadFormBuffer_View* BGSLoadFormBuffer_ScalarDtor(unsigned int deletingFlags);
 };
 
-// Calls FUN_0081db90, frees this with operator delete when deletingFlags has bit 0 set, and returns this.
+// Calls BGSLoadFormBuffer_Destructor, frees this with operator delete when deletingFlags has bit 0 set, and returns this.
 // @fnv 0x0081db60
 // src: XBOX_DEBUG_PDB 0x0081db60
 // pdb: BGSLoadFormBuffer::`scalar deleting destructor' | MagicModelHitEffect.obj | debug, call graph, high
-FUN_0081db60_shell* FUN_0081db60_shell::BGSLoadFormBuffer_ScalarDtor(unsigned int deletingFlags)
+BGSLoadFormBuffer_View* BGSLoadFormBuffer_View::BGSLoadFormBuffer_ScalarDtor(unsigned int deletingFlags)
 {
-    FUN_0081db90();
+    BGSLoadFormBuffer_Destructor();
     if (deletingFlags & 1)
     {
         ::operator delete(this);

@@ -13,6 +13,6 @@ class NiLines : public NiGeometry
     NiLines(unsigned short usVertices, stand::NiPoint3* vertices, NiColorA* colors,
             void* normals, void* textures, void* data, bool* pkFlags);
     void CopyMemberData(NiLines* source, CloningProcess& process);
-    bool FUN_00a80430(NiStream& stream);
+    bool NiGeometry_RegisterStreamables(NiStream& stream);
 
 };

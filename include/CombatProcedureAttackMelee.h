@@ -83,9 +83,9 @@ public:
     void StopIfSpeakerOutOfRange();
 
     Actor* CombatProcedure_GetAttacker();
-    Actor* GetTarget_00996e00();
-    void SetMoveMode_00996e20(int);
-    void ClearLookAtTarget_00996ea0();
+    Actor* CombatProcedure_GetTarget();
+    void CombatProcedure_SetMoveMode(int);
+    void CombatProcedure_ClearLookAtTarget();
     void SetLookAtPoint(NiPoint3*, int);
     void CombatProcedure_SetFailed(const char*);
     int FUN_00825c00();

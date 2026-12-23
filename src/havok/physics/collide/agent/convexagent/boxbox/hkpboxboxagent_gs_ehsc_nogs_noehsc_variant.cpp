@@ -65,14 +65,14 @@ struct RotatedDir_d409
     hkVector4 m_dirCopy;
     hkVector4 m_localDir;
 
-    void UpdateFields_00d40940();
+    void hkpBoxBoxCollisionDetection_initWorkVariables();
 };
 
 // @fnv 0x00d40940
-// src: GUESS 0x00d40940 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83524a28
 // pdb: hkpBoxBoxCollisionDetection::getPenetrations | hkpBoxBoxAgent.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkpBoxBoxAgent::`scalar deleting destructor'
-void RotatedDir_d409::UpdateFields_00d40940()
+void RotatedDir_d409::hkpBoxBoxCollisionDetection_initWorkVariables()
 {
     m_dirCopy.m_vComponents = m_dir.m_vComponents;
     setRotatedInverseDir_d409(m_localDir, m_rotation, m_dirCopy);
@@ -204,8 +204,8 @@ struct Query
     int unkB8;
     int unkBC;
     hkVector4 translationC0, translationD0, separationE0, separationF0, axis100, axis110, axis120;
-    void UpdateFields_00d40940();
-    int ProcessAndReturnValue_00db0ec0(hkVector4*);
+    void hkpBoxBoxCollisionDetection_initWorkVariables();
+    int hkpBoxBoxCollisionDetection_checkIntersection(hkVector4*);
     __forceinline void init(hkpCdBody* a, hkpCdBody* b, const hkTransform& t, const V4& minA, const V4& minB, float tolerance,
                             float epsilon)
     {
@@ -254,8 +254,8 @@ void __cdecl hkpBoxBoxAgent_staticGetPenetrations(hkpCdBody* bodyA, hkpCdBody* b
     Query* __restrict query = &work.query;
     transform->hkTransform_setMulInverseMul(bodyA->m_motion, bodyB->m_motion);
     query->init(bodyA, bodyB, *transform, *minA, *minB, input->offset08, 0.01f);
-    query->UpdateFields_00d40940();
-    if (!query->ProcessAndReturnValue_00db0ec0(&query->tolerance80))
+    query->hkpBoxBoxCollisionDetection_initWorkVariables();
+    if (!query->hkpBoxBoxCollisionDetection_checkIntersection(&query->tolerance80))
         collector->AddCdBodyPair(*bodyA, *bodyB);
     timer("Et");
 }

@@ -3,11 +3,11 @@
 
 class NavMesh;
 #include "../../../include/NavMeshPtr.h"
-class GlobalObject_00869f00
+class BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
   public:
     unsigned int GetSize();
     NavMesh*& GetAt(unsigned int);
 };
-NavMeshPtr MakeNavMeshPointer(NavMesh*);
+NavMeshPtr NavMeshPtr_MakeNavMeshPtr(NavMesh*);
 #endif

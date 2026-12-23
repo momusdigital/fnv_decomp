@@ -27,15 +27,16 @@ struct HKXEnvironmentStandIn
     char padding[4];
     unsigned short size;
     void hkxEnvironment_dtor();
-    HKXEnvironmentStandIn* FUN_00e3f8a0(unsigned char flags);
+    HKXEnvironmentStandIn* hkxEnvironment_ScalarDeletingDestructor(unsigned char flags);
 };
 
 HKXMemoryRouter* _D1A0E0GetMemoryRouter();
 
 // Calls DestroyEnvironment, then if bit 0 of flags is set frees this through the memory router's manager, and returns this.
 // @fnv 0x00e3f8a0
+// src: XBOX_RETAIL_PDB 0x82b54a88
 // pdb: hkxEnvironment::`scalar deleting destructor' | hkxEnvironment.obj | retail, vtable slot, high
-HKXEnvironmentStandIn* HKXEnvironmentStandIn::FUN_00e3f8a0(unsigned char flags)
+HKXEnvironmentStandIn* HKXEnvironmentStandIn::hkxEnvironment_ScalarDeletingDestructor(unsigned char flags)
 {
     hkxEnvironment_dtor();
 
@@ -48,20 +49,20 @@ HKXEnvironmentStandIn* HKXEnvironmentStandIn::FUN_00e3f8a0(unsigned char flags)
     return this;
 }
 
-extern int DAT_010ebab8;
+extern int hkxEnvironment_vftable; // src: EXE 0x010ebab8 (old: DAT_010ebab8)
 
 struct FnvVtObj
 {
     int m_vptr;
 
-    FnvVtObj* SetVptr_00e3f510(unsigned int unusedArg);
+    FnvVtObj* hkxEnvironment_Constructor(unsigned int unusedArg);
 };
 
 // @fnv 0x00e3f510
-// src: GUESS 0x00e3f510 (confidence: low)
-FnvVtObj* FnvVtObj::SetVptr_00e3f510(unsigned int unusedArg)
+// src: XBOX_RETAIL_PDB 0x82b54610
+FnvVtObj* FnvVtObj::hkxEnvironment_Constructor(unsigned int unusedArg)
 {
-    m_vptr = (int)&DAT_010ebab8;
+    m_vptr = (int)&hkxEnvironment_vftable;
     return this;
 }
 

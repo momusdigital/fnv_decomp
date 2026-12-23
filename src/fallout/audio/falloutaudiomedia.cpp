@@ -27,8 +27,8 @@ void FalloutAudioMedia::BeginMediaUpdate()
 void FalloutAudioMedia::EndMediaUpdate()
 {
     GetCurrentThreadId();
-    DAT_011dd310 &= ~2;
-    DAT_011dd311 &= ~2;
+    FalloutAudioMedia_cMediaAFlags &= ~2;
+    FalloutAudioMedia_cMediaBFlags &= ~2;
     FalloutAudioMedia_MediaAccessLeave();
 }
 
@@ -48,22 +48,22 @@ void FalloutAudioMedia::FadeOutMedia(int aiFadeTime, MEDIATYPE aeType)
 {
     GetCurrentThreadId();
     unsigned int currentTime = ((FORenderedMenu*)TESLandTexture::GetSoundSystem())->GetCurrentTimeMilliseconds();
-    if (DAT_011dd314 == aeType || aeType == 0)
+    if (FalloutAudioMedia_eMediaAType == aeType || aeType == 0)
     {
-        if ((DAT_011dd310 & 8) == 0)
+        if ((FalloutAudioMedia_cMediaAFlags & 8) == 0)
         {
-            DAT_011dd310 |= 0x18;
+            FalloutAudioMedia_cMediaAFlags |= 0x18;
             DAT_011dd304 = DAT_011dd300;
             DAT_011dd308 = 0.0f;
             DAT_011dd328 = aiFadeTime;
             DAT_011dd32c = currentTime + DAT_011dd328;
         }
     }
-    if (DAT_011dd348 == aeType || aeType == 0)
+    if (FalloutAudioMedia_eMediaBType == aeType || aeType == 0)
     {
-        if ((DAT_011dd311 & 8) == 0)
+        if ((FalloutAudioMedia_cMediaBFlags & 8) == 0)
         {
-            DAT_011dd311 |= 0x18;
+            FalloutAudioMedia_cMediaBFlags |= 0x18;
             DAT_011dd33c = DAT_011dd338;
             DAT_011dd340 = 0.0f;
             DAT_011dd35c = aiFadeTime;
@@ -77,6 +77,7 @@ namespace fnv_anon_falloutaudiomedia {}
 using namespace fnv_anon_falloutaudiomedia;
 namespace fnv_anon_falloutaudiomedia {
 // @fnv 0x0082f7b0
+// src: XBOX_RETAIL_PDB 0x825e3fc0
 // pdb: `anonymous namespace'::FAMThread::ThreadProc | FalloutAudioMedia.obj | retail, vtable slot, high
 unsigned int FAMThread::ThreadProc()
 {
@@ -110,7 +111,7 @@ char FalloutAudioMedia::IsRadioPlaying()
     } state;
 
     GetCurrentThreadId();
-    if (!((DAT_011dd334 != 0 && DAT_011dd314 == 7) || (DAT_011dd368 != 0 && DAT_011dd348 == 7) || DAT_011dd313 != 0))
+    if (!((FalloutAudioMedia_uiMediaAID != 0 && FalloutAudioMedia_eMediaAType == 7) || (FalloutAudioMedia_uiMediaBID != 0 && FalloutAudioMedia_eMediaBType == 7) || FalloutAudioMedia_bRadioOn != 0))
         state.isRadio = 0;
     else
         state.isRadio = 1;
@@ -134,9 +135,9 @@ void FAMThread::WaitForThread()
 }
 
 // @fnv 0x0082f7b0
-// src: GUESS 0x0082f7b0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x825e3fc0
 // pdb: `anonymous namespace'::FAMThread::ThreadProc | FalloutAudioMedia.obj | retail, vtable slot, high
-unsigned int __fastcall Falloutaudiomedia_ProcessEntries_0082f7b0(FAMThread* pThis)
+unsigned int __fastcall FAMThread_ThreadProc(FAMThread* pThis)
 {
     pThis->state |= 2;
     while (pThis->state & 1)
@@ -155,30 +156,31 @@ unsigned int __fastcall Falloutaudiomedia_ProcessEntries_0082f7b0(FAMThread* pTh
 #include "../../../include/SettingT_GameSettingCollection_.h"
 
 
-extern SettingT_GameSettingCollection_ g_011dd084;
+extern SettingT_GameSettingCollection_ FalloutAudio_fMainMenuMusicVolume; // src: XBOX_RETAIL_PDB 0x830279d4 (old: g_011dd084)
 extern double DAT_01073490;
 extern double g_d100;
 extern float DAT_0107cc20;
 extern double _gModifierZero;
 extern double DAT_01032980;
-extern float const g_011c5aa8_arg1;
+extern float const fMsTriangleCountBudgetCap_arg1;
 
 float __cdecl log_0082ffd0(float);
-float __cdecl pow_004dd130(float, float);
+float __cdecl crt_pow(float, float);
 
 // Computes a volume from the media type's setting or BSAudio value, applies attenuation and dB clamping, then scales by the BSAudio factor and clamps the result.
 // @fnv 0x0082fec0
+// src: XBOX_RETAIL_PDB 0x825e2078
 // pdb: FalloutAudioMedia::MediaVolume | FalloutAudioMedia.obj | debug, call graph, medium
 // pdb params: aeMediaType, attenuation
 // pdb locals: volmdb, vol
-float __cdecl ComputeAttenuatedVolume(int aeMediaType, float attenuation)
+float __cdecl FalloutAudioMedia_MediaVolume(int aeMediaType, float attenuation)
 {
     float vol = 0.0f;
     float fVolumeDb;
 
     if (aeMediaType == 8)
     {
-        vol = g_011dd084.Float()->f;
+        vol = FalloutAudio_fMainMenuMusicVolume.Float()->f;
     }
     else if (aeMediaType == 7)
     {
@@ -186,7 +188,7 @@ float __cdecl ComputeAttenuatedVolume(int aeMediaType, float attenuation)
     }
     else
     {
-        vol = ((BSAudio*)TESLandTexture::GetSoundSystem())->GetMusicVolume_00ad7ab0();
+        vol = ((BSAudio*)TESLandTexture::GetSoundSystem())->GetEffectVolume();
     }
 
     fVolumeDb = (float)(log_0082ffd0(vol) * DAT_01073490 + attenuation * g_d100);
@@ -195,11 +197,11 @@ float __cdecl ComputeAttenuatedVolume(int aeMediaType, float attenuation)
     else if (fVolumeDb > _gModifierZero)
         fVolumeDb = 0.0f;
 
-    vol = pow_004dd130(10.0f, (float)(fVolumeDb / DAT_01073490));
+    vol = crt_pow(10.0f, (float)(fVolumeDb / DAT_01073490));
     vol = ((BSAudio*)TESLandTexture::GetSoundSystem())->GetMasterVolume() * vol;
 
     if (vol < DAT_01032980)
-        vol = g_011c5aa8_arg1;
+        vol = fMsTriangleCountBudgetCap_arg1;
     else if (vol > g_d100)
         vol = 100.0f;
 
@@ -261,7 +263,7 @@ void FalloutAudioMedia_MediaAccessEnter()
     g_011dd3d8.QueryPerformanceCounter(0);
 }
 
-extern char DAT_011dd312;
+extern char FalloutAudioMedia_bMediaMenuPaused; // src: XBOX_RETAIL_PDB 0x8307655a (old: DAT_011dd312)
 
 // @fnv 0x00830660
 // src: XBOX_PDB 0x00830660
@@ -269,7 +271,7 @@ extern char DAT_011dd312;
 void FalloutAudioMedia_MediaMenuUnPause()
 {
     GetCurrentThreadId();
-    DAT_011dd312 = 0;
+    FalloutAudioMedia_bMediaMenuPaused = 0;
     FalloutAudioMedia_MediaAccessLeave();
 }
 
@@ -282,17 +284,17 @@ void __cdecl StartFade(int aiFadeTime, int aeType)
     GetCurrentThreadId();
     unsigned int ticks =
         reinterpret_cast<FORenderedMenu*>(TESLandTexture::GetSoundSystem())->GetCurrentTimeMilliseconds();
-    if ((DAT_011dd314 == aeType || aeType == 0) && !(DAT_011dd310 & 8))
+    if ((FalloutAudioMedia_eMediaAType == aeType || aeType == 0) && !(FalloutAudioMedia_cMediaAFlags & 8))
     {
-        DAT_011dd310 |= 0x18;
+        FalloutAudioMedia_cMediaAFlags |= 0x18;
         DAT_011dd304 = DAT_011dd300;
         DAT_011dd308 = 0.0f;
         DAT_011dd328 = aiFadeTime;
         DAT_011dd32c = ticks + DAT_011dd328;
     }
-    if ((DAT_011dd348 == aeType || aeType == 0) && !(DAT_011dd311 & 8))
+    if ((FalloutAudioMedia_eMediaBType == aeType || aeType == 0) && !(FalloutAudioMedia_cMediaBFlags & 8))
     {
-        DAT_011dd311 |= 0x18;
+        FalloutAudioMedia_cMediaBFlags |= 0x18;
         DAT_011dd33c = DAT_011dd338;
         DAT_011dd340 = 0.0f;
         DAT_011dd35c = aiFadeTime;
@@ -314,24 +316,24 @@ bool __cdecl FalloutAudioMedia_MediaIsPlaying(unsigned long aeType, bool abInclu
     {
         if (aeType == 0)
         {
-            ret = (DAT_011dd334 != 0 && (DAT_011dd310 & 2) == 0) || (DAT_011dd368 != 0 && (DAT_011dd311 & 2) == 0);
+            ret = (FalloutAudioMedia_uiMediaAID != 0 && (FalloutAudioMedia_cMediaAFlags & 2) == 0) || (FalloutAudioMedia_uiMediaBID != 0 && (FalloutAudioMedia_cMediaBFlags & 2) == 0);
         }
         else
         {
-            ret = (DAT_011dd334 != 0 && DAT_011dd314 == aeType && (DAT_011dd310 & 2) == 0) ||
-                  (DAT_011dd368 != 0 && DAT_011dd348 == aeType && (DAT_011dd311 & 2) == 0);
+            ret = (FalloutAudioMedia_uiMediaAID != 0 && FalloutAudioMedia_eMediaAType == aeType && (FalloutAudioMedia_cMediaAFlags & 2) == 0) ||
+                  (FalloutAudioMedia_uiMediaBID != 0 && FalloutAudioMedia_eMediaBType == aeType && (FalloutAudioMedia_cMediaBFlags & 2) == 0);
         }
     }
     else
     {
         if (aeType == 0)
         {
-            ret = (DAT_011dd334 != 0 && (DAT_011dd310 & 8) == 0) || (DAT_011dd368 != 0 && (DAT_011dd311 & 8) == 0);
+            ret = (FalloutAudioMedia_uiMediaAID != 0 && (FalloutAudioMedia_cMediaAFlags & 8) == 0) || (FalloutAudioMedia_uiMediaBID != 0 && (FalloutAudioMedia_cMediaBFlags & 8) == 0);
         }
         else
         {
-            ret = (DAT_011dd334 != 0 && DAT_011dd314 == aeType && (DAT_011dd310 & 8) == 0) ||
-                  (DAT_011dd368 != 0 && DAT_011dd348 == aeType && (DAT_011dd311 & 8) == 0);
+            ret = (FalloutAudioMedia_uiMediaAID != 0 && FalloutAudioMedia_eMediaAType == aeType && (FalloutAudioMedia_cMediaAFlags & 8) == 0) ||
+                  (FalloutAudioMedia_uiMediaBID != 0 && FalloutAudioMedia_eMediaBType == aeType && (FalloutAudioMedia_cMediaBFlags & 8) == 0);
         }
     }
     FalloutAudioMedia_MediaAccessLeave();
@@ -340,7 +342,7 @@ bool __cdecl FalloutAudioMedia_MediaIsPlaying(unsigned long aeType, bool abInclu
 
 extern int DAT_011dd324;
 extern int DAT_011dd358;
-extern int DAT_011dd36c;
+extern int FalloutAudioMedia_eMediaNextTrack; // src: XBOX_RETAIL_PDB 0x830765b4 (old: DAT_011dd36c)
 
 // @fnv 0x00830970
 // src: COMMUNITY 0x00830970
@@ -353,14 +355,14 @@ int __cdecl FalloutAudioMedia_MediaGetSubDuration(int aeType)
     int result = 0;
     if (aeType == 0)
     {
-        if (DAT_011dd36c == 1 && DAT_011dd334 != 0)
+        if (FalloutAudioMedia_eMediaNextTrack == 1 && FalloutAudioMedia_uiMediaAID != 0)
             result = DAT_011dd324;
-        else if (DAT_011dd36c == 0 && DAT_011dd368 != 0)
+        else if (FalloutAudioMedia_eMediaNextTrack == 0 && FalloutAudioMedia_uiMediaBID != 0)
             result = DAT_011dd358;
     }
-    if (DAT_011dd36c == 1 && DAT_011dd334 != 0 && DAT_011dd314 == (unsigned long)aeType)
+    if (FalloutAudioMedia_eMediaNextTrack == 1 && FalloutAudioMedia_uiMediaAID != 0 && FalloutAudioMedia_eMediaAType == (unsigned long)aeType)
         result = DAT_011dd324;
-    else if (DAT_011dd36c == 0 && DAT_011dd368 != 0 && DAT_011dd348 == (unsigned long)aeType)
+    else if (FalloutAudioMedia_eMediaNextTrack == 0 && FalloutAudioMedia_uiMediaBID != 0 && FalloutAudioMedia_eMediaBType == (unsigned long)aeType)
         result = DAT_011dd358;
     FalloutAudioMedia_MediaAccessLeave();
     return result;
@@ -369,7 +371,7 @@ int __cdecl FalloutAudioMedia_MediaGetSubDuration(int aeType)
 namespace fnv_00830a20 {
 extern unsigned long DAT_011dd31c;
 extern unsigned long DAT_011dd350;
-extern unsigned long DAT_011dd36c;
+extern unsigned long FalloutAudioMedia_eMediaNextTrack; // src: XBOX_RETAIL_PDB 0x830765b4 (old: DAT_011dd36c)
 
 // @fnv 0x00830a20
 // src: COMMUNITY 0x00830a20
@@ -382,20 +384,20 @@ unsigned long __cdecl FalloutAudioMedia_MediaGetPosition(unsigned long aeType)
     unsigned long result = 0;
     if (aeType == 0)
     {
-        if (DAT_011dd36c == 1 && DAT_011dd334 != 0)
+        if (FalloutAudioMedia_eMediaNextTrack == 1 && FalloutAudioMedia_uiMediaAID != 0)
         {
             result = DAT_011dd31c;
         }
-        else if (DAT_011dd36c == 0 && DAT_011dd368 != 0)
+        else if (FalloutAudioMedia_eMediaNextTrack == 0 && FalloutAudioMedia_uiMediaBID != 0)
         {
             result = DAT_011dd350;
         }
     }
-    if (DAT_011dd36c == 1 && DAT_011dd334 != 0 && DAT_011dd314 == aeType)
+    if (FalloutAudioMedia_eMediaNextTrack == 1 && FalloutAudioMedia_uiMediaAID != 0 && FalloutAudioMedia_eMediaAType == aeType)
     {
         result = DAT_011dd31c;
     }
-    else if (DAT_011dd36c == 0 && DAT_011dd368 != 0 && DAT_011dd348 == aeType)
+    else if (FalloutAudioMedia_eMediaNextTrack == 0 && FalloutAudioMedia_uiMediaBID != 0 && FalloutAudioMedia_eMediaBType == aeType)
     {
         result = DAT_011dd350;
     }
@@ -416,13 +418,13 @@ void __cdecl FalloutAudioMedia_MediaAccessLeave()
 }
 }  // namespace fnv_00830490
 
-float __cdecl ComputeAttenuatedVolume(int, float);
+float __cdecl FalloutAudioMedia_MediaVolume(int, float);
 extern float DAT_011dd30c;
 extern int DAT_011dd318;
 extern float DAT_011dd344;
 extern int DAT_011dd34c;
 extern int DAT_011dd350;
-extern int DAT_011dd36c;
+extern int FalloutAudioMedia_eMediaNextTrack; // src: XBOX_RETAIL_PDB 0x830765b4 (old: DAT_011dd36c)
 extern unsigned long DAT_011dd31c;
 
 // @fnv 0x008304f0
@@ -431,25 +433,25 @@ extern unsigned long DAT_011dd31c;
 void FalloutAudioMedia_MediaStop()
 {
     GetCurrentThreadId();
-    if (DAT_011dd36c == 0)
+    if (FalloutAudioMedia_eMediaNextTrack == 0)
     {
-        DAT_011dd311 |= 2;
-        DAT_011dd338 = ComputeAttenuatedVolume(DAT_011dd348, DAT_011dd344);
+        FalloutAudioMedia_cMediaBFlags |= 2;
+        DAT_011dd338 = FalloutAudioMedia_MediaVolume(FalloutAudioMedia_eMediaBType, DAT_011dd344);
         DAT_011dd34c = 0;
         DAT_011dd35c = 0;
         DAT_011dd360 = 0;
         DAT_011dd350 = 0;
-        DAT_011dd310 |= 1;
+        FalloutAudioMedia_cMediaAFlags |= 1;
     }
     else
     {
-        DAT_011dd310 |= 2;
-        DAT_011dd300 = ComputeAttenuatedVolume(DAT_011dd314, DAT_011dd30c);
+        FalloutAudioMedia_cMediaAFlags |= 2;
+        DAT_011dd300 = FalloutAudioMedia_MediaVolume(FalloutAudioMedia_eMediaAType, DAT_011dd30c);
         DAT_011dd318 = 0;
         DAT_011dd328 = 0;
         DAT_011dd32c = 0;
         DAT_011dd31c = 0;
-        DAT_011dd311 |= 1;
+        FalloutAudioMedia_cMediaBFlags |= 1;
     }
     FalloutAudioMedia_MediaAccessLeave();
 }
@@ -460,22 +462,23 @@ void FalloutAudioMedia_MediaStop()
 void FalloutAudioMedia_MediaPause()
 {
     GetCurrentThreadId();
-    DAT_011dd310 |= 4;
-    DAT_011dd311 |= 4;
+    FalloutAudioMedia_cMediaAFlags |= 4;
+    FalloutAudioMedia_cMediaBFlags |= 4;
     FalloutAudioMedia_MediaAccessLeave();
 }
 
 // @fnv 0x00830610
+// src: XBOX_RETAIL_PDB 0x825e2978
 // pdb: FalloutAudioMedia::MediaUnPause | FalloutAudioMedia.obj | retail, object-file run extension, high
-void ResetThreadFlags()
+void FalloutAudioMedia_MediaUnPause()
 {
     GetCurrentThreadId();
-    DAT_011dd310 &= -5;
-    DAT_011dd311 &= -5;
+    FalloutAudioMedia_cMediaAFlags &= -5;
+    FalloutAudioMedia_cMediaBFlags &= -5;
     FalloutAudioMedia_MediaAccessLeave();
 }
 
-extern char DAT_011dd312;
+extern char FalloutAudioMedia_bMediaMenuPaused; // src: XBOX_RETAIL_PDB 0x8307655a (old: DAT_011dd312)
 
 // @fnv 0x00830640
 // src: COMMUNITY 0x00830640
@@ -483,11 +486,11 @@ extern char DAT_011dd312;
 void __cdecl FalloutAudioMedia_MediaMenuPause()
 {
     GetCurrentThreadId();
-    DAT_011dd312 = 1;
+    FalloutAudioMedia_bMediaMenuPaused = 1;
     FalloutAudioMedia_MediaAccessLeave();
 }
 
-extern int DAT_011dd36c;
+extern int FalloutAudioMedia_eMediaNextTrack; // src: XBOX_RETAIL_PDB 0x830765b4 (old: DAT_011dd36c)
 extern int DAT_011dd320;
 extern int DAT_011dd354;
 
@@ -502,49 +505,49 @@ unsigned int FalloutAudioMedia_MediaGetDuration(unsigned long aeType)
     unsigned int ret = 0;
     if (!aeType)
     {
-        if (DAT_011dd36c == 1 && DAT_011dd334)
+        if (FalloutAudioMedia_eMediaNextTrack == 1 && FalloutAudioMedia_uiMediaAID)
             ret = DAT_011dd320;
-        else if (DAT_011dd36c == 0 && DAT_011dd368)
+        else if (FalloutAudioMedia_eMediaNextTrack == 0 && FalloutAudioMedia_uiMediaBID)
             ret = DAT_011dd354;
     }
-    if (DAT_011dd36c == 1 && DAT_011dd334 && DAT_011dd314 == aeType)
+    if (FalloutAudioMedia_eMediaNextTrack == 1 && FalloutAudioMedia_uiMediaAID && FalloutAudioMedia_eMediaAType == aeType)
         ret = DAT_011dd320;
-    else if (DAT_011dd36c == 0 && DAT_011dd368 && DAT_011dd348 == aeType)
+    else if (FalloutAudioMedia_eMediaNextTrack == 0 && FalloutAudioMedia_uiMediaBID && FalloutAudioMedia_eMediaBType == aeType)
         ret = DAT_011dd354;
     FalloutAudioMedia_MediaAccessLeave();
     return ret;
 }
 
-struct FUN_0082f950_shell
+struct FAMThread_View2 // src: XBOX_RETAIL_PDB 0x825e23c8 (old: FUN_0082f950_shell)
 {
-    void FUN_0082f6c0();
+    void FAMThread_Destructor();
     void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-extern void __stdcall FUN_00ec5fce(void*, unsigned int, unsigned int, void (FUN_0082f950_shell::*)());
-extern void __cdecl FormHeapFreeAndLog_00401030(void*);
+extern void __stdcall FUN_00ec5fce(void*, unsigned int, unsigned int, void (FAMThread_View2::*)());
+extern void __cdecl OperatorDelete(void*);
 
 // Destructor that runs cleanup, optionally frees the object (and its 4-byte header when flags bit 2 is set), and returns the object pointer.
 // @fnv 0x0082f950
 // pdb: `anonymous namespace'::FAMThread::`vector deleting destructor' | FalloutAudioMedia.obj | retail, vtable slot, high
-void* FUN_0082f950_shell::ScalarDeletingDestructor(unsigned int flags)
+void* FAMThread_View2::ScalarDeletingDestructor(unsigned int flags)
 {
     if ((flags & 2) != 0)
     {
-        FUN_00ec5fce(this, 0x4c, ((unsigned int*)this)[-1], &FUN_0082f950_shell::FUN_0082f6c0);
+        FUN_00ec5fce(this, 0x4c, ((unsigned int*)this)[-1], &FAMThread_View2::FAMThread_Destructor);
         if ((flags & 1) != 0)
-            FormHeapFreeAndLog_00401030((char*)this - 4);
+            OperatorDelete((char*)this - 4);
         return (char*)this - 4;
     }
 
-    FUN_0082f6c0();
+    FAMThread_Destructor();
     if ((flags & 1) != 0)
-        FormHeapFreeAndLog_00401030(this);
+        OperatorDelete(this);
     return this;
 }
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
-extern void* DAT_011dd3b0;
+extern void* FalloutAudioMedia_hUpdate; // src: XBOX_RETAIL_PDB 0x830765f4 (confidence: medium) (old: DAT_011dd3b0)
 class AudioClock
 {
   public:
@@ -554,7 +557,7 @@ AudioClock* BSAudio_QInstance();
 class WorldSpace
 {
   public:
-    bool UpdateCombatMusic();
+    bool CombatManager_ShouldPlayCombatMusic();
 };
 extern WorldSpace* BGSSaveLoadGlobalDataWorldlocationPtr;
 class MediaLocationRecord
@@ -590,7 +593,7 @@ class AcousticSpaceOwner
   public:
     AcousticSpace* FUN_006733e0();
 };
-extern AcousticSpaceOwner* DAT_011dcfb4;
+extern AcousticSpaceOwner* FalloutAudio_pCurrentSpace; // src: XBOX_RETAIL_PDB 0x8307604c (old: DAT_011dcfb4)
 class PlayerMedia
 {
   public:
@@ -737,64 +740,64 @@ class PlayerMedia
     MediaLocationController* GetMediaLocationController();
 };
 extern PlayerMedia* g_thePlayer;
-extern MediaLocationController* DAT_011dd374;
-extern MediaSet* DAT_011dd378;
+extern MediaLocationController* FalloutAudioMedia_pCurrentMediaController; // src: XBOX_RETAIL_PDB 0x830765bc (old: DAT_011dd374)
+extern MediaSet* FalloutAudioMedia_pCurrentBattleMediaSet; // src: XBOX_RETAIL_PDB 0x830765c0 (old: DAT_011dd378)
 extern MediaLocationRecord* DAT_011dd380;
 bool Menu_IsMenuVisible(int);
-bool FUN_00830ad0();
+bool FalloutAudioMedia_MediaIsRadio();
 // @fnv 0x0082fb70
 // src: XBOX_RETAIL_PDB 0x0082fb70
 // pdb: FalloutAudioMedia::Update | FalloutAudioMedia.obj | retail, call graph, high
 // pdb locals: bInCombat, latestType, ticks, pregion, pRSD
 void FalloutAudioMedia_Update()
 {
-    SetEvent(DAT_011dd3b0);
-    if (DAT_011dd313)
+    SetEvent(FalloutAudioMedia_hUpdate);
+    if (FalloutAudioMedia_bRadioOn)
         return;
     if (FalloutAudioMedia_MediaIsPlaying(6, true) || FalloutAudioMedia_MediaIsPlaying(8, true))
     {
-        if (DAT_011dd374)
-            DAT_011dd374 = 0;
+        if (FalloutAudioMedia_pCurrentMediaController)
+            FalloutAudioMedia_pCurrentMediaController = 0;
         return;
     }
     // Saved media category; mediaType below is the audio synchronization clock.
     unsigned long time;
-    if (DAT_011dd36c == 0)
-        time = DAT_011dd348;
+    if (FalloutAudioMedia_eMediaNextTrack == 0)
+        time = FalloutAudioMedia_eMediaBType;
     else
-        time = DAT_011dd314;
+        time = FalloutAudioMedia_eMediaAType;
     unsigned int mediaType = BSAudio_QInstance()->GetSynchTime();
     bool combat =
-        BGSSaveLoadGlobalDataWorldlocationPtr ? BGSSaveLoadGlobalDataWorldlocationPtr->UpdateCombatMusic() : false;
+        BGSSaveLoadGlobalDataWorldlocationPtr ? BGSSaveLoadGlobalDataWorldlocationPtr->CombatManager_ShouldPlayCombatMusic() : false;
     if (Menu_IsMenuVisible(1007))
         return;
-    if (!DAT_011dd378 || (DAT_011dd378 && !DAT_011dd378->Update(mediaType, combat, 0)))
+    if (!FalloutAudioMedia_pCurrentBattleMediaSet || (FalloutAudioMedia_pCurrentBattleMediaSet && !FalloutAudioMedia_pCurrentBattleMediaSet->Update(mediaType, combat, 0)))
     {
-        if (DAT_011dd378)
-            DAT_011dd378 = 0;
+        if (FalloutAudioMedia_pCurrentBattleMediaSet)
+            FalloutAudioMedia_pCurrentBattleMediaSet = 0;
         if (g_thePlayer &&
             (!g_thePlayer->GetMediaLocationController() || !g_thePlayer->GetMediaLocationController()->Update(combat)))
         {
-            DAT_011dd374 = 0;
-            if (DAT_011dcfb4 && DAT_011dcfb4->FUN_006733e0())
+            FalloutAudioMedia_pCurrentMediaController = 0;
+            if (FalloutAudio_pCurrentSpace && FalloutAudio_pCurrentSpace->FUN_006733e0())
             {
                 if (FalloutAudioMedia_MediaIsPlaying(2, true))
                     StartFade(1000, 2);
                 if (FalloutAudioMedia_MediaIsPlaying(3, true))
                     StartFade(1000, 3);
-                AcousticSpace* location = DAT_011dcfb4->FUN_006733e0();
+                AcousticSpace* location = FalloutAudio_pCurrentSpace->FUN_006733e0();
                 MediaLocationRecord* space = DAT_011dd380 ? DAT_011dd380 : location->NiAVObject_GetParent(7)->TESRegionDataList_Find();
                 if (space)
                 {
-                    if (combat && !DAT_011dd378)
+                    if (combat && !FalloutAudioMedia_pCurrentBattleMediaSet)
                     {
-                        DAT_011dd378 = space->GetCombatSet();
-                        if (DAT_011dd378)
-                            DAT_011dd378->Reset();
+                        FalloutAudioMedia_pCurrentBattleMediaSet = space->GetCombatSet();
+                        if (FalloutAudioMedia_pCurrentBattleMediaSet)
+                            FalloutAudioMedia_pCurrentBattleMediaSet->Reset();
                     }
-                    if (!DAT_011dd378 || (DAT_011dd378 && !DAT_011dd378->Update(mediaType, combat, 0)))
+                    if (!FalloutAudioMedia_pCurrentBattleMediaSet || (FalloutAudioMedia_pCurrentBattleMediaSet && !FalloutAudioMedia_pCurrentBattleMediaSet->Update(mediaType, combat, 0)))
                     {
-                        DAT_011dd378 = 0;
+                        FalloutAudioMedia_pCurrentBattleMediaSet = 0;
                         if (space->GetExploreSet() && time == 0)
                             space->GetExploreSet()->Update(mediaType, false, 0);
                     }
@@ -805,7 +808,7 @@ void FalloutAudioMedia_Update()
         {
             if (g_thePlayer->IsInCombat(false))
                 StartFade(1000, 0);
-            else if (FalloutAudioMedia_MediaIsPlaying(0, true) && !FUN_00830ad0() && !DAT_011dd374)
+            else if (FalloutAudioMedia_MediaIsPlaying(0, true) && !FalloutAudioMedia_MediaIsRadio() && !FalloutAudioMedia_pCurrentMediaController)
             {
                 StartFade(5000, 4);
                 StartFade(5000, 5);
@@ -833,23 +836,23 @@ struct FAMThread : BSThread
 
 extern const char DAT_0107cc08[];
 extern const char DAT_0107cbf0[];
-extern ::FAMThread* DAT_011dd1f4;
+extern ::FAMThread* s_thread; // src: XBOX_RETAIL_PDB 0x8307622c (confidence: medium) (old: DAT_011dd1f4)
 
-// Allocates two FAMThread objects, initializes each with a 0x4000 stack and name, sets priority 1, and calls FUN_00aa6550 with 0.
+// Allocates two FAMThread objects, initializes each with a 0x4000 stack and name, sets priority 1, and calls SetThreadProcessor with 0.
 // @fnv 0x0082f830
 // src: XBOX_PDB 0x0082f830
 // pdb: FalloutAudioMedia::Startup | FalloutAudioMedia.obj | retail, string-set bridge, high
 // pdb locals: processor
 void __cdecl FalloutAudioMedia_Startup()
 {
-    DAT_011dd1f4 = new ::FAMThread[2];
-    DAT_011dd1f4->Initialize(0x4000, DAT_0107cc08, false);
-    DAT_011dd1f4->SetThreadPriority(1);
-    (DAT_011dd1f4 + 1)->Initialize(0x4000, DAT_0107cbf0, false);
-    (DAT_011dd1f4 + 1)->SetThreadPriority(1);
+    s_thread = new ::FAMThread[2];
+    s_thread->Initialize(0x4000, DAT_0107cc08, false);
+    s_thread->SetThreadPriority(1);
+    (s_thread + 1)->Initialize(0x4000, DAT_0107cbf0, false);
+    (s_thread + 1)->SetThreadPriority(1);
     int zero = 0;
-    DAT_011dd1f4->FUN_00aa6550(zero);
-    (DAT_011dd1f4 + 1)->FUN_00aa6550(zero);
+    s_thread->SetThreadProcessor(zero);
+    (s_thread + 1)->SetThreadProcessor(zero);
 }
 
 namespace fnv_008300c0 {
@@ -876,28 +879,29 @@ struct GlobalObject_0096a2d0
 };
 
 void _FNV_Warning(char const*, ...);
-float __cdecl ComputeAttenuatedVolume(int, float);
+float __cdecl FalloutAudioMedia_MediaVolume(int, float);
 
 extern int DAT_011a163c;
 extern unsigned char DAT_011dcfa5;
 extern char DAT_011dd0f0[260];
 extern char DAT_011dd1f8[260];
-extern S2f760* DAT_011dd1f4;
+extern S2f760* s_thread; // src: XBOX_RETAIL_PDB 0x8307622c (confidence: medium) (old: DAT_011dd1f4)
 extern float DAT_011dd30c;
 extern int DAT_011dd318;
 extern float DAT_011dd344;
 extern int DAT_011dd330;
 extern int DAT_011dd34c;
 extern int DAT_011dd364;
-extern int DAT_011dd36c;
+extern int FalloutAudioMedia_eMediaNextTrack; // src: XBOX_RETAIL_PDB 0x830765b4 (old: DAT_011dd36c)
 extern int DAT_011dd3c8;
 extern GlobalObject_0096a2d0 g_011dd3c4;
 
 // Validates and queues an audio media file for playback, storing fade, loop, and attenuation settings into the active or standby media slot.
 // @fnv 0x008300c0
+// src: XBOX_RETAIL_PDB 0x825e2470
 // pdb: FalloutAudioMedia::MediaOpen | FalloutAudioMedia.obj | retail, call graph (shared callers), high
 // pdb params: aiMusicType
-void __cdecl PlayAudioMedia(int aeMediaType, char const* apFileName, unsigned int auiFadeTime, bool abLoop,
+void __cdecl FalloutAudioMedia_MediaOpen(int aeMediaType, char const* apFileName, unsigned int auiFadeTime, bool abLoop,
                             bool abForce, float afAttenuation, unsigned int auiSynchTime)
 {
     char const* pRealFilename;
@@ -924,8 +928,8 @@ void __cdecl PlayAudioMedia(int aeMediaType, char const* apFileName, unsigned in
         return;
     }
 
-    if (!abForce && ((aeMediaType < static_cast<int>(DAT_011dd314) && DAT_011dd36c == 1) ||
-                     (aeMediaType < static_cast<int>(DAT_011dd348) && DAT_011dd36c == 0)))
+    if (!abForce && ((aeMediaType < static_cast<int>(FalloutAudioMedia_eMediaAType) && FalloutAudioMedia_eMediaNextTrack == 1) ||
+                     (aeMediaType < static_cast<int>(FalloutAudioMedia_eMediaBType) && FalloutAudioMedia_eMediaNextTrack == 0)))
     {
         _FNV_Warning("FalloutAudioMedia: Trying to open media out of priority");
         FalloutAudioMedia_MediaAccessLeave();
@@ -946,28 +950,28 @@ void __cdecl PlayAudioMedia(int aeMediaType, char const* apFileName, unsigned in
     pTask = reinterpret_cast<EmptyType*>(
         reinterpret_cast<FORenderedMenu*>(TESLandTexture::GetSoundSystem())->GetCurrentTimeMilliseconds());
 
-    if (DAT_011dd36c == 0)
+    if (FalloutAudioMedia_eMediaNextTrack == 0)
     {
         DAT_011dd300 = 0.0f;
         DAT_011dd304 = 0.0f;
-        DAT_011dd308 = ComputeAttenuatedVolume(aeMediaType, afAttenuation);
+        DAT_011dd308 = FalloutAudioMedia_MediaVolume(aeMediaType, afAttenuation);
         DAT_011dd30c = afAttenuation;
-        DAT_011dd310 = static_cast<char>((abLoop ? 0x20 : 0) | 0x10);
+        FalloutAudioMedia_cMediaAFlags = static_cast<char>((abLoop ? 0x20 : 0) | 0x10);
 
         TaskQueueInterface::CopyStringToBuffer(DAT_011dd0f0, 0x104, apFileName);
 
-        DAT_011dd314 = static_cast<unsigned long>(aeMediaType);
+        FalloutAudioMedia_eMediaAType = static_cast<unsigned long>(aeMediaType);
         DAT_011dd318 = static_cast<int>(auiSynchTime);
         DAT_011dd328 = auiFadeTime;
         DAT_011dd32c = reinterpret_cast<unsigned int>(pTask) + DAT_011dd328;
         DAT_011dd330 = 0;
-        DAT_011dd334 = DAT_011a163c;
+        FalloutAudioMedia_uiMediaAID = DAT_011a163c;
         g_011dd3c4.value = DAT_011a163c;
         ++DAT_011a163c;
-        DAT_011dd3c8 = DAT_011dd36c;
-        DAT_011dd1f4[DAT_011dd36c].CopyAndSleep(&g_011dd3c4);
-        DAT_011dd36c = 1;
-        DAT_011dd311 = static_cast<char>(DAT_011dd311 | 0x18);
+        DAT_011dd3c8 = FalloutAudioMedia_eMediaNextTrack;
+        s_thread[FalloutAudioMedia_eMediaNextTrack].CopyAndSleep(&g_011dd3c4);
+        FalloutAudioMedia_eMediaNextTrack = 1;
+        FalloutAudioMedia_cMediaBFlags = static_cast<char>(FalloutAudioMedia_cMediaBFlags | 0x18);
         DAT_011dd33c = DAT_011dd338;
         DAT_011dd340 = 0.0f;
         DAT_011dd35c = DAT_011dd328;
@@ -977,24 +981,24 @@ void __cdecl PlayAudioMedia(int aeMediaType, char const* apFileName, unsigned in
     {
         DAT_011dd338 = 0.0f;
         DAT_011dd33c = 0.0f;
-        DAT_011dd340 = ComputeAttenuatedVolume(aeMediaType, afAttenuation);
+        DAT_011dd340 = FalloutAudioMedia_MediaVolume(aeMediaType, afAttenuation);
         DAT_011dd344 = afAttenuation;
-        DAT_011dd311 = static_cast<char>((abLoop ? 0x20 : 0) | 0x10);
+        FalloutAudioMedia_cMediaBFlags = static_cast<char>((abLoop ? 0x20 : 0) | 0x10);
 
         TaskQueueInterface::CopyStringToBuffer(DAT_011dd1f8, 0x104, apFileName);
 
-        DAT_011dd348 = static_cast<unsigned long>(aeMediaType);
+        FalloutAudioMedia_eMediaBType = static_cast<unsigned long>(aeMediaType);
         DAT_011dd34c = static_cast<int>(auiSynchTime);
         DAT_011dd35c = auiFadeTime;
         DAT_011dd360 = reinterpret_cast<unsigned int>(pTask) + DAT_011dd35c;
         DAT_011dd364 = 0;
-        DAT_011dd368 = DAT_011a163c;
+        FalloutAudioMedia_uiMediaBID = DAT_011a163c;
         g_011dd3c4.value = DAT_011a163c;
         ++DAT_011a163c;
-        DAT_011dd3c8 = DAT_011dd36c;
-        DAT_011dd1f4[DAT_011dd36c].CopyAndSleep(&g_011dd3c4);
-        DAT_011dd36c = 0;
-        DAT_011dd310 = static_cast<char>(DAT_011dd310 | 0x18);
+        DAT_011dd3c8 = FalloutAudioMedia_eMediaNextTrack;
+        s_thread[FalloutAudioMedia_eMediaNextTrack].CopyAndSleep(&g_011dd3c4);
+        FalloutAudioMedia_eMediaNextTrack = 0;
+        FalloutAudioMedia_cMediaAFlags = static_cast<char>(FalloutAudioMedia_cMediaAFlags | 0x18);
         DAT_011dd304 = DAT_011dd300;
         DAT_011dd308 = 0.0f;
         DAT_011dd328 = DAT_011dd35c;

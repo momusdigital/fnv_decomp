@@ -20,7 +20,7 @@ void AILinearTaskThread::ExecuteTask()
 // pdb: MTRenderingSystem::CreateThreads | MTRenderingSystem.obj | debug, unique string literal, high
 void TaskThreadManager::MTRenderingSystem_CreateThreads()
 {
-    if (DAT_011f94b4)
+    if (BSShaderManager_bMTRendering)
         LaunchWorkerThread(1, DAT_01200080, MTRenderingSystem_TaskThreadCallback, "Rendering Task Thread 2", 0x20000);
 }
 #pragma optimize("", off)

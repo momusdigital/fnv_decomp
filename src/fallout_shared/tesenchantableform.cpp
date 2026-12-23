@@ -60,8 +60,8 @@ void TESEnchantableForm::SetFormEnchantmentAmount(unsigned short amount)
     iAmountofEnchantment = amount;
 }
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int a, unsigned int b);
-void __cdecl TESForm_AddChunk_00485950(unsigned int aeChunkID, unsigned int aiData);
+void __cdecl TESForm_AddChunk_4(unsigned int a, unsigned int b);
+void __cdecl TESForm_AddChunk_5(unsigned int aeChunkID, unsigned int aiData);
 
 // @fnv 0x0047bd70
 // pdb: TESEnchantableForm::Save | TESEnchantableForm.obj | retail, upstream name already matches, high
@@ -72,11 +72,11 @@ void TESEnchantableForm::Save()
     if (pFormEnchanting != 0)
     {
         tempint = pFormEnchanting->GetFormID();
-        TESForm_AddChunk_00485910(0x4d544945, tempint);
+        TESForm_AddChunk_4(0x4d544945, tempint);
     }
     if (iAmountofEnchantment != 0)
     {
-        TESForm_AddChunk_00485950(0x544d4145, iAmountofEnchantment);
+        TESForm_AddChunk_5(0x544d4145, iAmountofEnchantment);
     }
 }
 

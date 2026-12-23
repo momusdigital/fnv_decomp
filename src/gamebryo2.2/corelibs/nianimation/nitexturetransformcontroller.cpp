@@ -79,7 +79,7 @@ class TextureMapTransform
         return p;
     }
     TextureMapTransform(const NiPoint2&, float, const NiPoint2&, const NiPoint2&, int) throw();
-    void UpdateFromPair(const NiPoint2&);
+    void NiTextureTransform_SetTranslate(const NiPoint2&);
     void SetValue(float);
     void NiTextureTransform_SetScale(const NiPoint2&);
 };
@@ -219,13 +219,13 @@ void NiTextureTransformController::Update(NiUpdateData& UpdateData)
     case NiTextureTransformController__TransformMember_TT_TRANSLATE_U: {
         NiPoint2 p = transform->translate;
         p.x = value;
-        transform->UpdateFromPair(p);
+        transform->NiTextureTransform_SetTranslate(p);
         break;
     }
     case NiTextureTransformController__TransformMember_TT_TRANSLATE_V: {
         NiPoint2 p = transform->translate;
         p.y = value;
-        transform->UpdateFromPair(p);
+        transform->NiTextureTransform_SetTranslate(p);
         break;
     }
     case NiTextureTransformController__TransformMember_TT_ROTATE:
@@ -251,8 +251,8 @@ struct FUN_00a46480_shell : public NiTextureTransformController
     void* NiTextureTransformController_GetRTTI();
 };
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiTextureTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3f20 (old: g_011f3f20)
+struct NiRTTI_View3;
+extern NiRTTI_View3 NiTextureTransformController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3f20 (old: g_011f3f20)
 
 // @fnv 0x00a46480
 // src: COMMUNITY 0x00a46480
@@ -277,7 +277,7 @@ unsigned int __thiscall FUN_00a46410_shell::UpdateState_00a46410()
     return *(unsigned short*)((char*)p + 0xa);
 }
 
-struct FUN_00a461a0_shell : public NiTimeController
+struct NiTextureTransformController_View : public NiTimeController // src: XBOX_DEBUG_PDB 0x8389cdc0 (old: FUN_00a461a0_shell)
 {
     void __thiscall NiTextureTransformController_SetTarget(NiObjectNET* pkTarget);
 };
@@ -286,52 +286,53 @@ struct FUN_00a461a0_shell : public NiTimeController
 // src: GAMEBRYO_LIB 0x00a461a0
 // pdb: NiTextureTransformController::SetTarget | NiTextureTransformController.obj | debug, upstream name already matches, high
 // pdb params: pkTarget
-void __thiscall FUN_00a461a0_shell::NiTextureTransformController_SetTarget(NiObjectNET* pkTarget)
+void __thiscall NiTextureTransformController_View::NiTextureTransformController_SetTarget(NiObjectNET* pkTarget)
 {
     if (*(NiObjectNET**)((char*)this + 0x2c) != pkTarget)
         *(int*)((char*)this + 0x3c) = 0;
     NiTimeController::SetTarget(pkTarget);
 }
 
-bool __stdcall FUN_00a57c10(NiObject*);
-struct FUN_00a461e0_shell : public NiTextureTransformController
+bool __stdcall NiBoolInterpController_IsEqual(NiObject*);
+struct NiTextureTransformController_View2 : public NiTextureTransformController // src: XBOX_RETAIL_PDB 0x82bb01f8 (old: FUN_00a461e0_shell)
 {
     bool NiTextureTransformController_IsEqual(NiObject* pkObject);
 };
-// Returns true if pkObject passes FUN_00a57c10 and its four fields match the expected values.
+// Returns true if pkObject passes NiBoolInterpController_IsEqual and its four fields match the expected values.
 // @fnv 0x00a461e0
 // src: GAMEBRYO_LIB 0x00a461e0
 // pdb: NiTextureTransformController::IsEqual | NiTextureTransformController.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkCtrl
-bool FUN_00a461e0_shell::NiTextureTransformController_IsEqual(NiObject* pkObject)
+bool NiTextureTransformController_View2::NiTextureTransformController_IsEqual(NiObject* pkObject)
 {
     NiTextureTransformController* pkCtrl = (NiTextureTransformController*)pkObject;
-    if (FUN_00a57c10(pkObject) && pkCtrl->m_uiLastIdx == m_uiLastIdx &&
+    if (NiBoolInterpController_IsEqual(pkObject) && pkCtrl->m_uiLastIdx == m_uiLastIdx &&
         pkCtrl->m_bShaderMap == m_bShaderMap && pkCtrl->m_uiMapIndex == m_uiMapIndex &&
         pkCtrl->m_eMember == m_eMember)
         return true;
     return false;
 }
 
-struct S00a46220
+struct NiTextureTransform_View8 // src: XBOX_RETAIL_PDB 0x82bb0288 (old: S00a46220)
 {
     float m_f0;
     float m_f1;
     char m_auiShapeKeys[20];
     bool m_flag;
-    void UpdateFromPair(float* p);
+    void NiTextureTransform_SetTranslate(float* p);
 };
 // Sets m_flag if it was already set or the two floats differ from p[0] and p[1], then copies both floats from p into m_f0 and m_f1.
 // @fnv 0x00a46220
-void S00a46220::UpdateFromPair(float* afPair)
+// src: XBOX_RETAIL_PDB 0x82bb0288
+void NiTextureTransform_View8::NiTextureTransform_SetTranslate(float* afPair)
 {
     m_flag = (m_flag || m_f0 != afPair[0] || m_f1 != afPair[1]);
     *(int*)&m_f0 = *(int*)afPair;
     *(int*)&m_f1 = *((int*)afPair + 1);
 }
 
-struct C462b0
+struct NiTextureTransform_View2 // src: XBOX_DEBUG_PDB 0x8389d588 (old: C462b0)
 {
     char _00[12];
     NiPoint2 m_0c;
@@ -344,7 +345,7 @@ struct C462b0
 // src: GAMEBRYO_LIB 0x00a462b0
 // pdb: NiTextureTransform::SetScale | NiTextureTransformController.obj | debug, upstream name already matches, high
 // pdb params: kScale
-void __thiscall C462b0::NiTextureTransform_SetScale(NiPoint2* kScale)
+void __thiscall NiTextureTransform_View2::NiTextureTransform_SetScale(NiPoint2* kScale)
 {
     m_1c = m_1c || m_0c.x != kScale->x || m_0c.y != kScale->y;
     m_0c = *kScale;
@@ -403,8 +404,8 @@ NiTextureTransformController* __thiscall FUN_00a468f0_shell::Clone(CloningProces
 }
 
 void __stdcall NiFloatInterpController_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
-// Ensures pkStrings has room, then stores the string returned by _FUN_00a7d330 at index m_0A.
+char* __cdecl NiGetViewerString_2(const char*);
+// Ensures pkStrings has room, then stores the string returned by NiGetViewerString_2 at index m_0A.
 // @fnv 0x00a46ac0
 // src: XBOX_PDB 0x00a46ac0
 // pdb: NiTextureTransformController::GetViewerStrings | NiTextureTransformController.obj | retail, upstream name already matches, high
@@ -412,7 +413,7 @@ char* __cdecl _FUN_00a7d330(const char*);
 void __stdcall NiTextureTransformController_GetViewerStrings(StrArr* pkStrings)
 {
     NiFloatInterpController_GetViewerStrings(pkStrings);
-    char* pszString = _FUN_00a7d330(*(const char**)&NiTextureTransformController_ms_RTTI);
+    char* pszString = NiGetViewerString_2(*(const char**)&NiTextureTransformController_ms_RTTI);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -487,7 +488,7 @@ void FUN_00a46660_shell::GetTextureTransformValue(float& value)
     }
 }
 
-class FUN_00a46270_cls
+class NiTextureTransform_View3 // src: XBOX_DEBUG_PDB 0x8389d508 (confidence: medium) (old: FUN_00a46270_cls)
 {
   public:
     unsigned int unk00;
@@ -502,7 +503,7 @@ class FUN_00a46270_cls
 };
 
 // @fnv 0x00a46270
-void FUN_00a46270_cls::SetValue(float afValue)
+void NiTextureTransform_View3::SetValue(float afValue)
 {
     int r;
     if (m_b1C == 0 && m_f08 == afValue)
@@ -562,8 +563,8 @@ void __thiscall FUN_00a46a30_Cls::WriteToStream(NiStreamStandInW_nitexturetransf
     kStream->m_pBackingStream->Write(&m_48);
 }
 
-void __cdecl _NiFree_00aa10f0(void* memory);
-void __cdecl FUN_00aa1460(void* memory, unsigned int size);
+void __cdecl _NiFree_2(void* memory);
+void __cdecl NiMemObject_OperatorDelete(void* memory, unsigned int size);
 
 struct InterpolationControllerBase
 {
@@ -579,23 +580,24 @@ struct TextureTransformOwner : InterpolationControllerBase
     char* controllerID;
     virtual ~TextureTransformOwner() throw()
     {
-        _NiFree_00aa10f0(controllerID);
+        _NiFree_2(controllerID);
         controllerID = 0;
     }
-    void* FUN_00a46890(unsigned int flags);
+    void* NiTextureTransformController_ScalarDeletingDestructor(unsigned int flags);
     static void operator delete(void* memory, unsigned int size)
     {
-        FUN_00aa1460(memory, size);
+        NiMemObject_OperatorDelete(memory, size);
     }
 };
 
-// Destroys the object and, if the first bit of flags is set, frees its memory with FUN_00aa1460.
+// Destroys the object and, if the first bit of flags is set, frees its memory with NiMemObject_OperatorDelete.
 // @fnv 0x00a46890
-void* TextureTransformOwner::FUN_00a46890(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82bb0598
+void* TextureTransformOwner::NiTextureTransformController_ScalarDeletingDestructor(unsigned int flags)
 {
     this->TextureTransformOwner::~TextureTransformOwner();
     if (flags & 1)
-        FUN_00aa1460(this, sizeof(TextureTransformOwner));
+        NiMemObject_OperatorDelete(this, sizeof(TextureTransformOwner));
     return this;
 }
 
@@ -794,15 +796,15 @@ template <class T> inline void S00a46970_StreamLoadBinary(S00a46970_Stream& kStr
 {
     S00a46970_BinaryStreamLoad(*kStream.m_pUnderlyingStream, &value, 1);
 }
-struct S00a46970_Base
+struct NiFloatInterpController_View4 // src: XBOX_DEBUG_PDB 0x83886940 (old: S00a46970_Base)
 {
-    void FUN_00a57c70(S00a46970_Stream& kStream);
+    void NiFloatInterpController_LoadBinary(S00a46970_Stream& kStream);
 };
-struct S00a46970_StreamFix
+struct NiStream_View28 // src: XBOX_RETAIL_PDB 0x82bf0a60 (old: S00a46970_StreamFix)
 {
     void ReadLinkID();
 };
-struct S00a46970_Ctlr : public NiTextureTransformController
+struct NiTextureTransformController_View3 : public NiTextureTransformController // src: XBOX_RETAIL_PDB 0x82bb0770 (old: S00a46970_Ctlr)
 {
     void NiTextureTransformController_LoadBinary(S00a46970_Stream& kStream);
 };
@@ -811,9 +813,9 @@ struct S00a46970_Ctlr : public NiTextureTransformController
 // pdb: NiTextureTransformController::LoadBinary | NiTextureTransformController.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: kTemp
-void S00a46970_Ctlr::NiTextureTransformController_LoadBinary(S00a46970_Stream& kStream)
+void NiTextureTransformController_View3::NiTextureTransformController_LoadBinary(S00a46970_Stream& kStream)
 {
-    reinterpret_cast<S00a46970_Base*>(this)->FUN_00a57c70(kStream);
+    reinterpret_cast<NiFloatInterpController_View4*>(this)->NiFloatInterpController_LoadBinary(kStream);
     bool bShaderMap;
     S00a46970_StreamLoadBinary(kStream, bShaderMap);
     m_bShaderMap = bShaderMap != 0;
@@ -822,7 +824,7 @@ void S00a46970_Ctlr::NiTextureTransformController_LoadBinary(S00a46970_Stream& k
     S00a46970_StreamLoadBinary(kStream, uiMember);
     m_eMember = (NiTextureTransformController__TransformMember)uiMember;
     if (kStream.m_uiNifVersion < 0x0a010068)
-        reinterpret_cast<S00a46970_StreamFix*>(&kStream)->ReadLinkID();
+        reinterpret_cast<NiStream_View28*>(&kStream)->ReadLinkID();
 }
 
 // @fnv 0x00a46950

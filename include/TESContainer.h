@@ -46,8 +46,8 @@ public:
     InventoryItemEntry* AddObject(TESObject* object, int count, ContainerItemExtra* extra);
     void AddObject(TESForm* form, int count, ContainerItemExtra* extra);
     void AddObject(InventoryItemEntry* object);
-    void FUN_004818e0(void* object, int count, int extra);
-    void FUN_004818e0(void* object, int count, void* extra);
+    void TESContainer_AddObject(void* object, int count, int extra);
+    void TESContainer_AddObject(void* object, int count, void* extra);
     void* AddContainerObject(void* apCOFile);
     InventoryItemEntry* AddContainerObject(ContainerItem* apCOFile);
     void AddDuplicateObject(InventoryItemEntry* object);
@@ -78,7 +78,7 @@ public:
     TESBoundObject* GetInventoryEntryData(int slot);
     BSSimpleList<InventoryStackRecord*>* GetObjectList();
     void* GetObjectListEnd();
-    ListShell* FUN_00717e50();
+    ListShell* FOHUDEffectManager_GetPacker();
 
     union
     {

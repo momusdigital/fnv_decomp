@@ -8,6 +8,6 @@ class AttachDistant3DTask : public IOTask
 public:
     virtual ~AttachDistant3DTask();
 
-    void* FUN_00440680(unsigned int flags);
-    void FUN_004406b0();
+    void* AttachDistant3DTask_ScalarDeletingDestructor(unsigned int flags);
+    void AttachDistant3DTask_Destructor();
 };

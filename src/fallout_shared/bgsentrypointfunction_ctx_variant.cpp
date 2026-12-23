@@ -14,23 +14,23 @@ extern "C" void* __cdecl memset(void* dest, int c, size_t count);
 
 extern ScriptVariableInfo* DAT_011cb0fc;
 
-class FUN_00500910
+class SCRIPT_REFERENCED_OBJECT // src: XBOX_DEBUG_PDB 0x82657760 (old: FUN_00500910)
 {
   public:
     BSStringT<char> name;
     unsigned int formID;
     unsigned int variableOrIndex;
 
-    FUN_00500910();
+    SCRIPT_REFERENCED_OBJECT();
 };
 
-class FUN_00472840_impl
+class TESFile_View2 // src: XBOX_DEBUG_PDB 0x824a0be0 (old: FUN_00472840_impl)
 {
   public:
     bool ReadChunkData(unsigned short*);
 };
 
-class FUN_005e6c60_shell
+class BGSEntryPointFunctionDataActivateChoice_View4 // src: XBOX_RETAIL_PDB 0x823fc780 (old: FUN_005e6c60_shell)
 {
   public:
     void SetLabel(void* apLabel);
@@ -53,9 +53,9 @@ bool ActivateChoice::BGSEntryPointFunctionDataActivateChoice_Load(TESFile* apFil
     unsigned int scdaSize4;
     void* scdaData;
     unsigned int scroRefID2;
-    FUN_00500910* scroObjVal;
+    SCRIPT_REFERENCED_OBJECT* scroObjVal;
     unsigned int scrvRefID3;
-    FUN_00500910* _scrvObj;
+    SCRIPT_REFERENCED_OBJECT* _scrvObj;
     void* epf2BufTmp;
 
     switch (static_cast<int>(apFile->GetChunkID()))
@@ -93,7 +93,7 @@ bool ActivateChoice::BGSEntryPointFunctionDataActivateChoice_Load(TESFile* apFil
         break;
 
     case 0x4f524353:  // 'SCRO'
-        scroObjVal = new FUN_00500910();
+        scroObjVal = new SCRIPT_REFERENCED_OBJECT();
         apFile->GetChunkData(&scroRefID2);
         scroObjVal->formID = scroRefID2;
         (&resultScript)->GetReferencedObjectList()
@@ -101,7 +101,7 @@ bool ActivateChoice::BGSEntryPointFunctionDataActivateChoice_Load(TESFile* apFil
         break;
 
     case 0x56524353:  // 'SCRV'
-        _scrvObj = new FUN_00500910();
+        _scrvObj = new SCRIPT_REFERENCED_OBJECT();
         apFile->GetChunkData(&scrvRefID3);
         _scrvObj->variableOrIndex = scrvRefID3;
         (&resultScript)->GetReferencedObjectList()
@@ -111,11 +111,11 @@ bool ActivateChoice::BGSEntryPointFunctionDataActivateChoice_Load(TESFile* apFil
     case 0x32465045:  // 'EPF2'
         epf2BufTmp = _alloca(apFile->GetChunkSize());
         apFile->GetChunkData(epf2BufTmp, 0);
-        reinterpret_cast<FUN_005e6c60_shell*>(this)->SetLabel(epf2BufTmp);
+        reinterpret_cast<BGSEntryPointFunctionDataActivateChoice_View4*>(this)->SetLabel(epf2BufTmp);
         break;
 
     case 0x33465045:  // 'EPF3'
-        reinterpret_cast<FUN_00472840_impl*>(apFile)->ReadChunkData(&cFlags);
+        reinterpret_cast<TESFile_View2*>(apFile)->ReadChunkData(&cFlags);
         break;
 
     default:

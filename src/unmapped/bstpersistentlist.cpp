@@ -1,6 +1,6 @@
 
 
-struct PoolLock_b1698
+struct BSSpinLock_View12 // src: XBOX_RETAIL_PDB 0x8221c6e0 (old: PoolLock_b1698)
 {
     void Lock(int wait);
 };
@@ -11,8 +11,8 @@ struct PoolNode_b1698
     unsigned int m_04;
 };
 
-extern "C" int DAT_011c5f80;
-extern "C" PoolNode_b1698* DAT_011c5f58;
+extern "C" int NiTAbstractPoolAllocator_ms_kSpinLock_View; // src: XBOX_RETAIL_PDB 0x8306350c (old: DAT_011c5f80)
+extern "C" PoolNode_b1698* NiTAbstractPoolAllocator_ms_pkFreeMem; // src: XBOX_RETAIL_PDB 0x83063518 (old: DAT_011c5f58)
 extern "C" int DAT_011c5f84;
 
 struct FUN_00b63e90_cls
@@ -34,25 +34,25 @@ void FUN_00b63e90_cls::ReleasePoolNodes()
     PoolNode_b1698* cur = m_0c;
     if (cur != 0)
     {
-        ((PoolLock_b1698*)&DAT_011c5f80)->Lock(0);
+        ((BSSpinLock_View12*)&NiTAbstractPoolAllocator_ms_kSpinLock_View)->Lock(0);
         do
         {
             PoolNode_b1698* node = cur;
             cur = cur->m_00;
-            ((PoolLock_b1698*)&DAT_011c5f80)->Lock(0);
+            ((BSSpinLock_View12*)&NiTAbstractPoolAllocator_ms_kSpinLock_View)->Lock(0);
             node->m_04 = 0;
-            node->m_00 = DAT_011c5f58;
+            node->m_00 = NiTAbstractPoolAllocator_ms_pkFreeMem;
             DAT_011c5f84 -= 1;
-            DAT_011c5f58 = node;
+            NiTAbstractPoolAllocator_ms_pkFreeMem = node;
             if (DAT_011c5f84 == 0)
             {
-                DAT_011c5f80 = 0;
+                NiTAbstractPoolAllocator_ms_kSpinLock_View = 0;
             }
         } while (cur != 0);
         DAT_011c5f84 -= 1;
         if (DAT_011c5f84 == 0)
         {
-            DAT_011c5f80 = 0;
+            NiTAbstractPoolAllocator_ms_kSpinLock_View = 0;
         }
     }
     unsigned int* p = m_08;
@@ -152,7 +152,7 @@ struct FUN_00b63f10_Arg
 typedef bool(__cdecl* FUN_00b63f10_Handler)(void* apThis, FUN_00b63f10_Arg* apArg, FUN_00b63f10_Sub9C* ap9c, int a8,
                                             int c0);
 
-extern FUN_00b63f10_Kind g_011f49d8;
+extern FUN_00b63f10_Kind BSDismemberSkinInstance_ms_RTTI; // src: XBOX_RETAIL_PDB 0x8310604c (old: g_011f49d8)
 extern FUN_00b63f10_Handler g_011f9f80[];
 
 struct FUN_00b63f10_CH
@@ -269,7 +269,7 @@ struct FUN_00b63f10_CH
 bool FUN_00b63f10_CH::DispatchHandler(FUN_00b63f10_Arg* apArg)
 {
     FUN_00b63f10_Target* p = apArg->m_9c.m_20;
-    if (p == 0 || p->GetKind() != &g_011f49d8 || p->m_3c != 0)
+    if (p == 0 || p->GetKind() != &BSDismemberSkinInstance_ms_RTTI || p->m_3c != 0)
     {
         FUN_00b63f10_Sub9C* p9c = &apArg->m_9c;
         int c0 = p9c->m_24;

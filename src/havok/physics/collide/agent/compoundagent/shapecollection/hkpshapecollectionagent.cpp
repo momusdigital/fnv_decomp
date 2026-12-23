@@ -47,14 +47,14 @@ struct hkpShapeCollectionAgent
     void* p1;
     void* p2;
     int count;
-    void cleanup_00d436f0(int info);
+    void hkpShapeCollectionAgent_cleanup(int info);
 };
 
 // @fnv 0x00d436f0
-// src: HAVOK_SRC 0x00d436f0
+// src: XBOX_RETAIL_PDB 0x82a2b9c0 (was HAVOK_SRC)
 // pdb: hkpShapeCollectionAgent::cleanup | hkpShapeCollectionAgent.obj | retail, vtable slot, high
 // pdb params: info
-void hkpShapeCollectionAgent::cleanup_00d436f0(int info)
+void hkpShapeCollectionAgent::hkpShapeCollectionAgent_cleanup(int info)
 {
     for (int i = 0; i < count; ++i)
     {
@@ -85,7 +85,7 @@ struct ShapeEntry
     ShapeItem* m_pInventoryEntryData;  // +0x4
 };
 
-class FUN_00d43730_cls
+class hkpShapeCollectionAgent_View3 // src: XBOX_RETAIL_PDB 0x82a2ba40 (old: FUN_00d43730_cls)
 {
   public:
     int unk00;
@@ -94,13 +94,14 @@ class FUN_00d43730_cls
     ShapeEntry* m_entries;  // +0xc
     int m_uiItemCount;      // +0x10
 
-    void CallShapeItems(int input);
+    void invalidateTim(int input);
 };
 
 // @fnv 0x00d43730
+// src: XBOX_RETAIL_PDB 0x82a2ba40
 // pdb: hkpShapeCollectionAgent::invalidateTim | hkpShapeCollectionAgent.obj | retail, vtable slot, high
 // pdb params: input
-void FUN_00d43730_cls::CallShapeItems(int input)
+void hkpShapeCollectionAgent_View3::invalidateTim(int input)
 {
     int i = 0;
     if (m_uiItemCount > 0)
@@ -135,7 +136,7 @@ struct ShapeEntry
     ShapeItem* m_pInventoryEntryData;  // +0x4
 };
 
-class FUN_00d43760_cls
+class hkpShapeCollectionAgent_View4 // src: XBOX_RETAIL_PDB 0x82a2baa8 (old: FUN_00d43760_cls)
 {
   public:
     int unk00;
@@ -144,13 +145,14 @@ class FUN_00d43760_cls
     ShapeEntry* m_entries;  // +0xc
     int m_uiItemCount;      // +0x10
 
-    void DispatchToEntries(float oldTime, float newTime, int input);
+    void warpTime(float oldTime, float newTime, int input);
 };
 
 // @fnv 0x00d43760
+// src: XBOX_RETAIL_PDB 0x82a2baa8
 // pdb: hkpShapeCollectionAgent::warpTime | hkpShapeCollectionAgent.obj | retail, vtable slot, high
 // pdb params: oldTime, newTime, input
-void FUN_00d43760_cls::DispatchToEntries(float oldTime, float newTime, int input)
+void hkpShapeCollectionAgent_View4::warpTime(float oldTime, float newTime, int input)
 {
     int i = 0;
     if (m_uiItemCount > 0)
@@ -265,15 +267,15 @@ void __cdecl Object_QueryClosestPoints_Thunk()
     QueryClosestPoints();
 }
 
-void hkCollectorD347_ProcessState_00d34790();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_3();
 // @fnv 0x00d36990
-// src: GUESS 0x00d36990 (confidence: low)
-void Hkpshapecollectionagent_ForwardCall_00d36990()
+// src: XBOX_RETAIL_PDB 0x82a1f850 (confidence: medium)
+void hkpListAgent_linearCast_2()
 {
-    hkCollectorD347_ProcessState_00d34790();
+    hkpSymmetricAgentLinearCast_staticGetPenetrations_3();
 }
 
-extern char DAT_010cf318[];
+extern char hkpShapeCollectionAgent_vftable[]; // src: EXE 0x010cf318 (old: DAT_010cf318)
 
 struct ContactMgrS;
 struct AgentS;
@@ -365,19 +367,20 @@ struct InplaceArrayS : AgentArray
         init();
     }
 };
-struct FUN_00d440f0 : CollisionAgentS
+struct hkpShapeCollectionAgent_View6 : CollisionAgentS // src: EXE 0x010cf318 (old: FUN_00d440f0)
 {
     InplaceArrayS m_agents2;
-    FUN_00d440f0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input, ContactMgrS* mgr);
+    hkpShapeCollectionAgent_View6(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input, ContactMgrS* mgr);
     virtual void a02();
 };
 
 // Reserves space for the shapes in bodyA's container and appends a key/agent pair for each shape accepted by the filter.
 // @fnv 0x00d440f0
+// src: XBOX_RETAIL_PDB 0x82a2c738
 // pdb: hkpShapeCollectionAgent::hkpShapeCollectionAgent | hkpShapeCollectionAgent.obj | retail, call graph (shared callers), high
 // pdb params: bodyA, bodyB, input, mgr
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
-FUN_00d440f0::FUN_00d440f0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
+hkpShapeCollectionAgent_View6::hkpShapeCollectionAgent_View6(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
                            ContactMgrS* mgr)
     : CollisionAgentS(mgr)
 {
@@ -719,7 +722,7 @@ struct S_00d43cd0_Entry
     S_00d43cd0_Agent* m_pCollisionAgent;
 };
 
-struct S_00d43cd0
+struct hkpShapeCollectionAgent_View8 // src: XBOX_RETAIL_PDB 0x82a2c1e0 (old: S_00d43cd0)
 {
     void* vtbl;
     int unk04;
@@ -735,7 +738,7 @@ struct S_00d43cd0
 // pdb: hkpShapeCollectionAgent::getPenetrations | hkpShapeCollectionAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
-void S_00d43cd0::ProcessCollisionEntries(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+void hkpShapeCollectionAgent_View8::ProcessCollisionEntries(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
                                          const S_00d43cd0_Input& input, S_00d43cd0_Collector& collector)
 {
     S_00d43cd0_Timer("TtShapeCollection");
@@ -894,7 +897,7 @@ class ShapeObject
     virtual void vtbl10(void* pKey, DWORD a1, DWORD a2, DWORD a3);
 };
 
-struct FUN_00d43880_cls : public hkpShapeCollectionAgent
+struct hkpShapeCollectionAgent_View5 : public hkpShapeCollectionAgent // src: XBOX_RETAIL_PDB 0x82a2bc50 (old: FUN_00d43880_cls)
 {
     void hkpShapeCollectionAgent_getClosestPoints(hkpCdBody* bodyA, DWORD bodyB, DWORD input, DWORD collector);
 };
@@ -905,7 +908,7 @@ struct FUN_00d43880_cls : public hkpShapeCollectionAgent
 // pdb: hkpShapeCollectionAgent::getClosestPoints | hkpShapeCollectionAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
-void FUN_00d43880_cls::hkpShapeCollectionAgent_getClosestPoints(hkpCdBody* bodyA, DWORD bodyB, DWORD input, DWORD collector)
+void hkpShapeCollectionAgent_View5::hkpShapeCollectionAgent_getClosestPoints(hkpCdBody* bodyA, DWORD bodyB, DWORD input, DWORD collector)
 {
     hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)

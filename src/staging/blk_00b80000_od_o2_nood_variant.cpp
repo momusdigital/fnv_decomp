@@ -151,7 +151,7 @@ struct FNVCuboid
         return v;
     }
 };
-struct FUN_00a693e0
+struct NiCullingProcess_View5 // src: XBOX_RETAIL_PDB 0x82246d20 (confidence: medium) (old: FUN_00a693e0)
 {
     unsigned vptr, flags;
     void* visible;
@@ -159,12 +159,12 @@ struct FUN_00a693e0
     float left, right, top, bottom, nearDist, farDist;
     unsigned ortho;
     FNVPlaneArray poly;
-    ~FUN_00a693e0();
+    ~NiCullingProcess_View5();
 };
-struct FUN_00a69400 : FUN_00a693e0
+struct NiCullingProcess_View2 : NiCullingProcess_View5 // src: EXE 0x0109c28c (old: FUN_00a69400)
 {
-    FUN_00a69400(void*);
-    ~FUN_00a69400()
+    NiCullingProcess_View2(void*);
+    ~NiCullingProcess_View2()
     {}
     void NiCullingProcess_SetFrustum(void*);
 };
@@ -198,7 +198,7 @@ unsigned char __stdcall ShadowSceneLight_FrustumFrustumIntersection(FNVCuboid* a
     vertsB[2] = pos + farDist * forward + farDist * up - farDist * right;
     vertsB[3] = pos + farDist * forward - farDist * up + farDist * right;
     vertsB[4] = pos + farDist * forward - farDist * up - farDist * right;
-    FUN_00a69400 scratch(0);
+    NiCullingProcess_View2 scratch(0);
     scratch.camera = apCamera1;
     scratch.NiCullingProcess_SetFrustum(&apCamera1->fdc);
     first = scratch.poly;

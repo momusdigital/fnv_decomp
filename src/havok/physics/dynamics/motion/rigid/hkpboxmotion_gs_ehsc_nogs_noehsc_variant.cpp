@@ -101,7 +101,7 @@ struct PairOutD1E850
 {
     void FUN_00cd5610(const RotationD1E850* pkRotation, const hkVector4* pkColumns);
 };
-struct ShapeD1E850 : hkpBoxMotion
+struct hkpBoxMotion_View3 : hkpBoxMotion // src: XBOX_RETAIL_PDB 0x82a03278 (old: ShapeD1E850)
 {
     void hkpBoxMotion_getInertiaInvWorld(int inertiaInv);
 };
@@ -116,7 +116,7 @@ static const __m128& QuadD1E850(const hkVector4& value)
 // pdb: hkpBoxMotion::getInertiaInvWorld | hkpBoxMotion.obj | retail, upstream name already matches, high
 // pdb params: inertiaInv
 // pdb locals: in
-void ShapeD1E850::hkpBoxMotion_getInertiaInvWorld(int inertiaInv)
+void hkpBoxMotion_View3::hkpBoxMotion_getInertiaInvWorld(int inertiaInv)
 {
     RotationD1E850 kScaled;
     kScaled.m_kColumn0.Vector4f() =

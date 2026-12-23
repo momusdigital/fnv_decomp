@@ -90,7 +90,7 @@ void TESBipedModelForm::AddToBiped(BipedAnim* apBiped, SEX aeSex, BIPED_OBJECT a
         NiPointer<BSFaceGenModelExtraData> extra(0);
         g_modelLoader->ModelLoader_FindModel(model, &extra);
         if (extra.operator->())
-            apBiped->FUN_0043f010(extra.operator->()->GetModelFilePath())->ApplyRDTNodeScales();
+            apBiped->BipedAnim_GetRequester(extra.operator->()->GetModelFilePath())->ApplyRDTNodeScales();
     }
 }
 
@@ -123,7 +123,7 @@ bool FUN_00480d30_shell::TESBipedModelForm_HasBackpack()
         return false;
 }
 
-struct FUN_00480d50_shell : public TESBipedModelForm
+struct TESBipedModelForm_View7 : public TESBipedModelForm // src: XBOX_RETAIL_PDB 0x822c8630 (confidence: medium) (old: FUN_00480d50_shell)
 {
     void TESBipedModelForm_SetAddOnModel(bool);
 };
@@ -131,7 +131,7 @@ struct FUN_00480d50_shell : public TESBipedModelForm
 // Sets or clears bit 0x10 in the byte at offset 8 of this TESBipedModelForm according to abVal.
 // @fnv 0x00480d50
 // src: XBOX_PDB 0x00480d50
-void FUN_00480d50_shell::TESBipedModelForm_SetAddOnModel(bool abVal)
+void TESBipedModelForm_View7::TESBipedModelForm_SetAddOnModel(bool abVal)
 {
     if (abVal)
         *((unsigned char*)this + 8) |= 0x10;
@@ -173,7 +173,7 @@ TESModelTextureSwap* FUN_00481110_shell::GetWorldModel(int aeSex)
     return &groundModel[aeSex];
 }
 
-struct FUN_00480ad0_shell
+struct TESBipedModelForm_View5 // src: XBOX_RETAIL_PDB 0x822c85f8 (old: FUN_00480ad0_shell)
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -181,12 +181,12 @@ struct FUN_00480ad0_shell
 };
 
 // @fnv 0x00480ad0
-bool FUN_00480ad0_shell::HasFlag(unsigned int arg)
+bool TESBipedModelForm_View5::HasFlag(unsigned int arg)
 {
     return (m_04 & ((unsigned int*)((char*)arg + 4))[0]) ? true : false;
 }
 
-struct FUN_00481150_shell
+struct TESBipedModelForm_View8 // src: XBOX_DEBUG_PDB 0x8258e060 (old: FUN_00481150_shell)
 {
     unsigned char layoutPadding0c[0xc];
     TESModelTextureSwap bipedModel[2];
@@ -197,7 +197,7 @@ struct FUN_00481150_shell
 // @fnv 0x00481150
 // pdb: TESBipedModelForm::GetBipedModel | TESBipedModelForm.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: aeSex
-TESModelTextureSwap* FUN_00481150_shell::GetBipedModel(SEX aeSex)
+TESModelTextureSwap* TESBipedModelForm_View8::GetBipedModel(SEX aeSex)
 {
     if (bipedModel[aeSex].GetModelLength() == 0 && aeSex == 1)
     {
@@ -242,22 +242,22 @@ struct DoorPart3c
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
 
-struct FUN_0047a240_shell
+struct BGSMessageIcon_View // src: XBOX_DEBUG_PDB 0x82582538 (old: FUN_0047a240_shell)
 {
-    void FUN_0047a240(unsigned int);
+    void BGSMessageIcon_Save(unsigned int);
 };
 
-struct FUN_004891d0_obj
+struct BSSendSceneGraphCommand_View2 // src: XBOX_DEBUG_PDB 0x8329ff50 (old: FUN_004891d0_obj)
 {
     void WriteToBuffer(unsigned int, unsigned int);
 };
 
-struct FUN_00489240_Class
+struct TESModel_View12 // src: XBOX_DEBUG_PDB 0x8259c528 (old: FUN_00489240_Class)
 {
     void TESModel_SaveFlags(unsigned int);
 };
 
-struct FUN_0048e370_obj
+struct TESTexture_View6 // src: XBOX_DEBUG_PDB 0x825a5ce0 (old: FUN_0048e370_obj)
 {
     void TESTexture_Save(unsigned int);
 };
@@ -272,10 +272,10 @@ struct BIPED_MODEL_ENDIAN : BipedModelForm
     }
 };
 
-bool _FUN_00401500();
-void _FUN_00485990(int, void*, int);
+bool TESForm_QEndianSwapOnSave_2();
+void TESForm___AddChunkData(int, void*, int);
 
-struct FUN_00480610_shell
+struct TESBipedModelForm_View4 // src: XBOX_RETAIL_PDB 0x822c8108 (old: FUN_00480610_shell)
 {
     void TESBipedModelForm_Save();
 };
@@ -283,51 +283,52 @@ struct FUN_00480610_shell
 // @fnv 0x00480610
 // src: XBOX_RETAIL_PDB 0x00480610
 // pdb: TESBipedModelForm::Save | TESBipedModelForm.obj | retail, call graph, high
-void FUN_00480610_shell::TESBipedModelForm_Save()
+void TESBipedModelForm_View4::TESBipedModelForm_Save()
 {
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
     {
         reinterpret_cast<BIPED_MODEL_ENDIAN*>(reinterpret_cast<char*>(this) + 4)->Endian();
     }
 
-    _FUN_00485990(0x54444d42, reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 4), 8);
+    TESForm___AddChunkData(0x54444d42, reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 4), 8);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
     {
         reinterpret_cast<BIPED_MODEL_ENDIAN*>(reinterpret_cast<char*>(this) + 4)->Endian();
     }
 
     reinterpret_cast<DoorPart3c*>(reinterpret_cast<char*>(this) + 0x0c)
         ->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    reinterpret_cast<FUN_00489240_Class*>(reinterpret_cast<char*>(this) + 0x0c)->TESModel_SaveFlags(0x44444f4d);
+    reinterpret_cast<TESModel_View12*>(reinterpret_cast<char*>(this) + 0x0c)->TESModel_SaveFlags(0x44444f4d);
 
     reinterpret_cast<DoorPart3c*>(reinterpret_cast<char*>(this) + 0x4c)
         ->ProcessAndFreeData(0x32444f4d, 0x54324f4d, 0x53324f4d);
 
-    reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x8c)->TESTexture_Save(0x4e4f4349);
-    reinterpret_cast<FUN_0047a240_shell*>(reinterpret_cast<char*>(this) + 0xa4)->FUN_0047a240(0x4f43494d);
+    reinterpret_cast<TESTexture_View6*>(reinterpret_cast<char*>(this) + 0x8c)->TESTexture_Save(0x4e4f4349);
+    reinterpret_cast<BGSMessageIcon_View*>(reinterpret_cast<char*>(this) + 0xa4)->BGSMessageIcon_Save(0x4f43494d);
 
     reinterpret_cast<DoorPart3c*>(reinterpret_cast<char*>(this) + 0x2c)
         ->ProcessAndFreeData(0x33444f4d, 0x54334f4d, 0x53334f4d);
-    reinterpret_cast<FUN_00489240_Class*>(reinterpret_cast<char*>(this) + 0x2c)->TESModel_SaveFlags(0x44534f4d);
+    reinterpret_cast<TESModel_View12*>(reinterpret_cast<char*>(this) + 0x2c)->TESModel_SaveFlags(0x44534f4d);
 
     reinterpret_cast<DoorPart3c*>(reinterpret_cast<char*>(this) + 0x6c)
         ->ProcessAndFreeData(0x34444f4d, 0x54344f4d, 0x53344f4d);
 
-    reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x98)->TESTexture_Save(0x324f4349);
-    reinterpret_cast<FUN_0047a240_shell*>(reinterpret_cast<char*>(this) + 0xb4)->FUN_0047a240(0x3243494d);
+    reinterpret_cast<TESTexture_View6*>(reinterpret_cast<char*>(this) + 0x98)->TESTexture_Save(0x324f4349);
+    reinterpret_cast<BGSMessageIcon_View*>(reinterpret_cast<char*>(this) + 0xb4)->BGSMessageIcon_Save(0x3243494d);
 
-    reinterpret_cast<FUN_004891d0_obj*>(reinterpret_cast<char*>(this) + 0xc4)->WriteToBuffer(0x54434d42, 0);
+    reinterpret_cast<BSSendSceneGraphCommand_View2*>(reinterpret_cast<char*>(this) + 0xc4)->WriteToBuffer(0x54434d42, 0);
 }
 
-struct FUN_00480570_cls : public TESBipedModelForm
+struct TESBipedModelForm_View3 : public TESBipedModelForm // src: XBOX_RETAIL_PDB 0x822c8050 (old: FUN_00480570_cls)
 {
-    void FreeModels();
+    void ClearDataComponent();
 };
 
 // @fnv 0x00480570
+// src: XBOX_RETAIL_PDB 0x822c8050
 // pdb: TESBipedModelForm::ClearDataComponent | TESBipedModelForm.obj | retail, vtable slot, high
-void FUN_00480570_cls::FreeModels()
+void TESBipedModelForm_View3::ClearDataComponent()
 {
     bipedModel[0].Free();
     groundModel[0].Free();
@@ -338,14 +339,14 @@ void FUN_00480570_cls::FreeModels()
     modelRDT.Free();
 }
 
-struct FUN_004804d0_shell;
+struct TESBipedModelForm_View2;
 
 struct FUN_004804d0_standin
 {
     virtual void Call();
 };
 
-struct FUN_004804d0_shell
+struct TESBipedModelForm_View2 // src: XBOX_RETAIL_PDB 0x822c7f90 (old: FUN_004804d0_shell)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -538,7 +539,7 @@ struct FUN_004804d0_shell
 // @fnv 0x004804d0
 // src: XBOX_PDB 0x004804d0
 // pdb: TESBipedModelForm::InitializeDataComponent | TESBipedModelForm.obj | retail, upstream name already matches, high
-void FUN_004804d0_shell::TESBipedModelForm_InitializeDataComponent()
+void TESBipedModelForm_View2::TESBipedModelForm_InitializeDataComponent()
 {
     unk04 = 0;
     unk08 = 0;

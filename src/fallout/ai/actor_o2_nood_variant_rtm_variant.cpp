@@ -312,7 +312,7 @@ struct BlendController {
 union __declspec(align(16)) PackedVector { LocalM128 vector; unsigned char lanes[16]; };
 struct InternedHeader { long references; unsigned int length; };
 // Interned names and intrusive scene-object references.
-char* __cdecl FUN_00a5b690(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 extern char* DAT_0109b220;
 __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
@@ -324,15 +324,15 @@ __forceinline void ReleaseString(char* text) {
     if (text != DAT_0109b220) InterlockedDecrement(&((InternedHeader*)text - 1)->references);
 }
 struct MatrixTransform;
-void __cdecl NI2HK_00c74dd0(void*, const MatrixTransform*);
+void __cdecl NI2HK_5(void*, const MatrixTransform*);
 struct BoneTransformData;
-struct FUN_00a5d3a0 {
+struct NiObject_View15 { // src: XBOX_DEBUG_PDB 0x83916698 (old: FUN_00a5d3a0)
     virtual void Reserved();
     virtual void Destroy();
     long references;
-    FUN_00a5d3a0();
+    NiObject_View15();
 };
-typedef FUN_00a5d3a0 RefBase;
+typedef NiObject_View15 RefBase;
 struct CachedScene : RefBase {
     __forceinline BoneTransformData* GetSkeleton() { return skeleton; }
     __forceinline void ApplyTransform(const MatrixTransform&);
@@ -367,10 +367,10 @@ __forceinline void AssignScene(CachedScene*& slot, CachedScene* created) {
     }
 }
 struct CacheManager {
-    void FUN_00e92760(char*, CachedScene**);
+    void NiTMapBase_GetAt_2(char*, CachedScene**);
     void InsertOrAssign(char*, SceneRef);
 };
-extern CacheManager DAT_011b0300;
+extern CacheManager bhkRagdollController_SkeletonMap; // src: XBOX_RETAIL_PDB 0x83035de0 (confidence: medium) (old: DAT_011b0300)
 struct Allocator {
     virtual void Reserved();
     virtual void* Allocate(unsigned int);
@@ -410,7 +410,7 @@ struct MatrixTransform {
     float rotation[3][3];
     float x, y, z;
     float scale;
-    void FUN_00a86bf0();
+    void NiTransform_MakeIdentity();
     void hkRotation_set(void*);
     MatrixTransform FUN_0062c250(const MatrixTransform&) const;
 };
@@ -425,10 +425,10 @@ struct __declspec(align(16)) PoseState {
     unsigned char localValid, active, reserved3a, reserved3b;
     int reserved3c, reserved40, reserved44, reserved48;
     float scale, inverseScale;
-    __forceinline PoseState() throw() { FUN_00c7bfd0(); }
-    __forceinline ~PoseState() { FUN_00c7c2b0(); }
-    void FUN_00c7bfd0() throw();
-    void FUN_00c7c2b0();
+    __forceinline PoseState() throw() { hkaSkeletonMapperUtils_Params_Constructor(); }
+    __forceinline ~PoseState() { hkaSkeletonMapperUtils_Params_Destructor(); }
+    void hkaSkeletonMapperUtils_Params_Constructor() throw();
+    void hkaSkeletonMapperUtils_Params_Destructor();
 };
 struct PoseBuffer {
     int reserved00, reserved04, reserved08, reserved0c;
@@ -439,11 +439,11 @@ struct PoseBuffer {
     unsigned char reserved61, reserved62, reserved63;
     int reserved64, reserved68, reserved6c;
     PoseBuffer() { hkaSkeletonMapperData_hkaSkeletonMapperData(); }
-    ~PoseBuffer() { UpdateState_00ce5370(); }
+    ~PoseBuffer() { hkaSkeletonMapperData_Destructor(); }
     void hkaSkeletonMapperData_hkaSkeletonMapperData();
-    void UpdateState_00ce5370();
+    void hkaSkeletonMapperData_Destructor();
 };
-struct FUN_00ce4a20 {
+struct hkaSkeletonMapper_View { // src: XBOX_RETAIL_PDB 0x829c0008 (old: FUN_00ce4a20)
     int reserved0;
     unsigned short allocationSize;
     unsigned short FunctionAtSlot6;
@@ -454,11 +454,11 @@ struct FUN_00ce4a20 {
     int reserved50, reserved54, reserved58, reserved5c;
     int reserved60, reserved64, reserved68, reserved6c;
     int reserved70, reserved74, reserved78, reserved7c;
-    FUN_00ce4a20(PoseBuffer* p);
-    __forceinline static void* operator new(unsigned int n) { FUN_00ce4a20* p = (FUN_00ce4a20*)GetRouter()->heap().blockAlloc(n); p->allocationSize = (unsigned short)n; return p; }
+    hkaSkeletonMapper_View(PoseBuffer* p);
+    __forceinline static void* operator new(unsigned int n) { hkaSkeletonMapper_View* p = (hkaSkeletonMapper_View*)GetRouter()->heap().blockAlloc(n); p->allocationSize = (unsigned short)n; return p; }
     static void operator delete(void*);
 };
-typedef FUN_00ce4a20 PoseSource;
+typedef hkaSkeletonMapper_View PoseSource;
 struct BoneLock { unsigned char value;
     __forceinline BoneLock& operator=(bool b) { value = b; return *this; }
 };
@@ -478,9 +478,9 @@ struct BoneTransformData {
     __forceinline BoneName& GetBone(int i) { BoneName* p = &bones[i]; return *p; }
     __forceinline MatrixTransform& GetLocalTransform() { return localTransform; }
 };
-__forceinline void CachedScene::ApplyTransform(const MatrixTransform& value) { NI2HK_00c74dd0(skeleton->transform, &value); }
-__forceinline void CachedScene::ApplyTransformPointer(const MatrixTransform* value) { NI2HK_00c74dd0(skeleton->transform, value); }
-__forceinline void CachedScene::ApplyFinalTransform(const MatrixTransform& value) { NI2HK_00c74dd0(GetSkeleton()->GetTransform(), &value); }
+__forceinline void CachedScene::ApplyTransform(const MatrixTransform& value) { NI2HK_5(skeleton->transform, &value); }
+__forceinline void CachedScene::ApplyTransformPointer(const MatrixTransform* value) { NI2HK_5(skeleton->transform, value); }
+__forceinline void CachedScene::ApplyFinalTransform(const MatrixTransform& value) { NI2HK_5(GetSkeleton()->GetTransform(), &value); }
 struct InputScene {
     int reserved0, FunctionAtSlot4;
     BoneTransformData* skeleton;
@@ -507,29 +507,29 @@ union TemporaryPoseWork {
     MatrixTransform result;
 };
 struct ExtraView { TransformSource* FUN_00653290(void*); };
-extern int DAT_012683c8;
-struct FUN_00cdb400 {
+extern int bhkRigidBodyT_ms_RTTI; // src: XBOX_RETAIL_PDB 0x830feb78 (old: DAT_012683c8)
+struct hkaRagdollRigidBodyController_View { // src: XBOX_RETAIL_PDB 0x829b58b8 (old: FUN_00cdb400)
     float* values;
     int reserved04, reserved08, reserved0c, VirtualFunction10, reserved14, reserved18, reserved1c;
     int reserved20, VirtualFunction24, VirtualFunction28, reserved2c, reserved30, reserved34, reserved38, reserved3c;
     int reserved40, reserved44;
-    FUN_00cdb400(void* p);
+    hkaRagdollRigidBodyController_View(void* p);
     __forceinline static void* operator new(unsigned int n) { return GetRouter()->heap().blockAlloc(n); }
     static void operator delete(void*);
 };
-typedef FUN_00cdb400 SkinState;
+typedef hkaRagdollRigidBodyController_View SkinState;
 int __cdecl ApplyToCollisionBodies(BoneTransformData*, ArrayStorage*, ArrayStorage*);
 int __cdecl hkaRagdollUtils_reorderForRagdoll(ArrayStorage*, ArrayStorage*);
 BoneTransformData* __cdecl hkaRagdollUtils_constructSkeletonForRagdoll(ArrayStorage*, ArrayStorage*);
-void __cdecl NI2HK_00c74dd0(void*, const MatrixTransform*);
-void __cdecl HK2NI_00624ad0(MatrixTransform*, const void*);
+void __cdecl NI2HK_5(void*, const MatrixTransform*);
+void __cdecl HK2NI_3(MatrixTransform*, const void*);
 void* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(BoneTransformData*, ArrayStorage*, ArrayStorage*);
 int __cdecl FUN_00ec7750(const char*, const char*);
 void __cdecl hkaSkeletonMapperUtils_createMapping(PoseState*, PoseBuffer*, PoseBuffer*);
 InputScene* __cdecl bhkUtilFunctions_FindNextCollisionObject(Argument*);
-extern float DAT_01267c7c, DAT_01267c88, DAT_01267c94, DAT_01267ca0;
-extern float DAT_01267cac, DAT_01267cb8, DAT_01267cc4, DAT_01267cd0;
-extern float DAT_01267cdc, DAT_01267ce8, DAT_01267cf4, DAT_01267d00;
+extern float bhkRagdollController_fHierarchyGain, bhkRagdollController_fVelocityDamping, bhkRagdollController_fAccelerationGain, bhkRagdollController_fVelocityGain; // src: XBOX_RETAIL_PDB 0x83035c20 (confidence: medium) (old: DAT_01267c7c)
+extern float bhkRagdollController_fPositionGain, bhkRagdollController_fPositionMaxLinearVelocity, bhkRagdollController_fPositionMaxAngularVelocity, bhkRagdollController_fSnapGain; // src: XBOX_RETAIL_PDB 0x83035c50 (confidence: medium) (old: DAT_01267cac)
+extern float bhkRagdollController_fSnapMaxLinearVelocity, bhkRagdollController_fSnapMaxAngularVelocity, bhkRagdollController_fSnapMaxLinearDistance, bhkRagdollController_fSnapMaxAngularDistance; // src: XBOX_RETAIL_PDB 0x83035c80 (confidence: medium) (old: DAT_01267cdc)
 struct SceneOwner {
     float rotation[3][3];
     float x, y, z;
@@ -739,8 +739,8 @@ template<class T> class PointerView {
 public:
     T* get() const { return value; }
 };
-extern float DAT_011b02e8;
-extern float DAT_011ac39c;
+extern float bhkRagdollController_fFeedbackTimeMS; // src: XBOX_RETAIL_PDB 0x83035bc4 (confidence: medium) (old: DAT_011b02e8)
+extern float BSPrecisionTimer_fFrequencyMS; // src: XBOX_RETAIL_PDB 0x83034980 (old: DAT_011ac39c)
 extern const float DAT_01017d00;
 extern __int64 BSPrecisionTimer_GetTimer();
 struct ScratchAllocator {
@@ -753,7 +753,7 @@ struct Clock {
     __int64 start;
     __int64 duration;
     void BSPrecisionTimer_Reset(float);
-    void begin(float f) { start=BSPrecisionTimer_GetTimer(); duration=(__int64)(DAT_011ac39c*f); }
+    void begin(float f) { start=BSPrecisionTimer_GetTimer(); duration=(__int64)(BSPrecisionTimer_fFrequencyMS*f); }
 };
 struct IndexArray {
     unsigned int unk000;
@@ -1006,7 +1006,7 @@ struct EntityView : WorldView {
     unsigned int unk214;
     unsigned int unk218;
     unsigned int unk21c;
-    void activate_00c9c1d0();
+    void hkpEntity_activate();
     MotionView* getMotion() { return &m_pMotionState; }
 };
 struct BodyView : EntityView {
@@ -1244,13 +1244,13 @@ struct Controller {
 };
 __forceinline void UpdateLinear(BodyView* body,const VectorValue& value) {
     if(!value.equal(body->getLinearVelocity())) {
-        body->activate_00c9c1d0();
+        body->hkpEntity_activate();
         body->getMotion()->SetTranslationalVelocity(value);
     }
 }
 __forceinline void UpdateAngular(BodyView* body,const VectorValue& value) {
     if(!value.equal(body->getAngularVelocity())) {
-        body->activate_00c9c1d0();
+        body->hkpEntity_activate();
         body->getMotion()->SetRotationalVelocity(value);
     }
 }
@@ -1260,12 +1260,12 @@ using ::_mm_setr_ps;
 struct Heap { virtual void Unused(); virtual void* Allocate(unsigned); };
 struct Context { int unk00, unk04, unk08, unk0c; Heap* heap; };
 extern void* __cdecl MemoryManager_AlignedAllocate16(unsigned);
-extern void __cdecl NI2HK_00c74dd0(void*, void*);
+extern void __cdecl NI2HK_5(void*, void*);
 extern float DAT_01050c98, DAT_01050c48, DAT_01011d78, DAT_01012068;
-extern void* UNK_010c4dec;
+extern void* hkaSkeleton_vftable; // src: EXE 0x010c4dec (old: UNK_010c4dec)
 static __forceinline void* AllocateBuffer(unsigned n) { Context* context=(Context*)(void*)(&hkMemoryRouter::getInstance()); Heap* heap=context->heap; return (heap->Allocate)(n); }
 static __forceinline int Maximum(int first,int second) { return first >= second ? first : second; }
-struct SmallMember { unsigned data; __forceinline SmallMember() { FUN_00cb0a60(); } __forceinline ~SmallMember() { Object_UpdateFields_00cb0c00(); } void FUN_00cb0a60(); void Object_UpdateFields_00cb0c00(); };
+struct SmallMember { unsigned data; __forceinline SmallMember() { hkStringPtr_Constructor(); } __forceinline ~SmallMember() { Object_UpdateFields_00cb0c00(); } void hkStringPtr_Constructor(); void Object_UpdateFields_00cb0c00(); };
 struct Entry { SmallMember member; unsigned char enabled; __forceinline Entry():enabled(0) {} };
 extern void __cdecl hkArrayUtil__reserve(Heap&, void*, int, unsigned);
 // Mesh data arrays use 0x30-byte records of three SIMD packets; these are not the shared 0x40-byte Transform.
@@ -1357,7 +1357,7 @@ struct Root {
 struct Owner { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18; Root* root; __forceinline void SetRoot(Root* p) { root=p; } };
 union Vec128 { LocalM128 value; char bytes[16]; };
 struct FramePoint { float x,y,z; };
-struct FrameState { FramePoint rotation[3]; FramePoint point; float scale; void FUN_00a86bf0(); };
+struct FrameState { FramePoint rotation[3]; FramePoint point; float scale; void NiTransform_MakeIdentity(); };
 struct __declspec(align(16)) LookBoneParams91 {
     CloneBuffer* pose;
     short bone,parent;
@@ -1538,7 +1538,7 @@ struct C74QsTransform {
     C74Vector4 m_vScale;
 };
 extern float DAT_01267c20;
-C74QsTransform* NI2HK_00c74dd0(C74QsTransform* out, const C74Transform* in);
+C74QsTransform* NI2HK_5(C74QsTransform* out, const C74Transform* in);
 namespace EntryHardware {
 typedef ::__m128 LocalM128;
 using ::_mm_setr_ps;
@@ -1548,13 +1548,13 @@ extern double DAT_010c4dd0;
 extern double DAT_010c4dc8;
 extern float DAT_01011d78;
 extern float DAT_01012068;
-extern float DAT_01267d90;
+extern float bhkRagdollController_fOriginalGroundHeightMS; // src: XBOX_RETAIL_PDB 0x83035d34 (confidence: medium) (old: DAT_01267d90)
 struct InputName { char* key; };
 struct FNVInput { int unk00; InputName* objects; unsigned count; InputName& at(unsigned i) { return objects[i]; } };
 struct StringHeader { long references; unsigned length; void release() { InterlockedDecrement(&references); } };
 struct ResourceName {
     char* key;
-    ResourceName(InputName const& raw) { if (!raw.key) key=DAT_0109b220; else key=FUN_00a5b690(raw.key); }
+    ResourceName(InputName const& raw) { if (!raw.key) key=DAT_0109b220; else key=NiGlobalStringTable_AddString(raw.key); }
     ~ResourceName() { if (key != DAT_0109b220) { StringHeader* header=reinterpret_cast<StringHeader*>(key)-1; header->release(); } }
 };
 struct __declspec(align(16)) Scratch {
@@ -1618,7 +1618,7 @@ struct GameForm {
 struct Material { int unk00,unk04; int name; };
 struct Resource { int unk00,unk04; Material* material; };
 struct Runtime { int unk00,unk04,unk08,unk0c; Allocator* allocator; Allocator& heap() { return *allocator; } };
-struct IndexedRecord { void __thiscall FUN_00c905b0(); };
+struct IndexedRecord { void __thiscall hkReferencedObject_removeReference(); };
 struct FUN_00cd8820 : IndexedRecord {
     int vtable;
     unsigned short size, references;
@@ -1917,7 +1917,7 @@ struct ParticleTable {
     bool __thiscall bhkRagdollController_ExtractBipedSetupData(Scratch*, FNVInput*);
     Geo* __thiscall bhkRagdollController_GetCapsuleBoneShapeInfo(GameForm*);
 };
-extern GameForm* __cdecl BSUtilities_GetObjectByName_00c4b470(void*, ResourceName const&, int);
+extern GameForm* __cdecl BSUtilities_GetObjectByName_5(void*, ResourceName const&, int);
 static __forceinline Runtime* GetEntryRuntime() { return reinterpret_cast<Runtime*>((&hkMemoryRouter::getInstance())); }
 extern "C" void __cdecl hkArrayUtil__reserve(Allocator*, EntryArray*, int, unsigned);
 extern "C" Resource* __cdecl bhkUtilFunctions_FindNextCollisionObject(GameForm*);
@@ -2186,7 +2186,7 @@ struct Processor {
 };
 struct PoseLookup { void** hkaPose_getSyncedPoseModelSpace(); };
 struct BlendData { int unk00,unk04,unk08,unk0c; void* data; };
-extern float DAT_011afe64;
+extern float bhkWorld_fDeltaTime; // src: XBOX_RETAIL_PDB 0x83035a34 (old: DAT_011afe64)
 extern float DAT_010c7948[];
 void bhkRagdollController_bhkRagdollPoweredConstraintController_stopMotors(Skeleton*);
 void bhkRagdollController_bhkRagdollPoweredConstraintController_startMotors(Skeleton*);
@@ -2352,7 +2352,7 @@ struct RagdollUpdateController {
 };
 using ::_mm_setzero_ps;
 namespace ControllerFloatHardware { extern "C" LocalM128 _mm_set_ps1(float); }
-extern void* DAT_010c4ddc;
+extern void* bhkRagdollController_vftable; // src: EXE 0x010c4ddc (old: DAT_010c4ddc)
 extern void* DAT_01071aec;
 extern void* DAT_010c4db8;
 extern char* DAT_0109b220;
@@ -2422,7 +2422,7 @@ struct ThirdArg { unsigned int value; };
 union NodeOrFlag { NodeArg* node; bool flag; };
 struct VecStore { LocalM128 value; VecStore& operator=(LocalM128 other) { value=other; return *this; } };
 union SimdVector { LocalM128 value; signed char lanes[16]; };
-class FUN_00c7f060 : public ConstructorBase {
+class bhkRagdollController_View3 : public ConstructorBase { // src: EXE 0x010c4ddc (old: FUN_00c7f060)
 public:
     bool unk04;
     unsigned char unk05;
@@ -2585,8 +2585,8 @@ public:
     RefSlot ref2a4;
     LastArray array2a8;
     unsigned int unk2b8;
-    virtual ~FUN_00c7f060();
-    FUN_00c7f060(NodeArg*,NodeOrFlag,void*);
+    virtual ~bhkRagdollController_View3();
+    bhkRagdollController_View3(NodeArg*,NodeOrFlag,void*);
     void bhkRagdollController_Init(NodeArg*,void*);
 };
 namespace InversePositionHardware {
@@ -2598,7 +2598,7 @@ using ::_mm_add_ss;
 using ::_mm_rcp_ps;
 extern const LocalM128 g_rotationOffset;
 struct InversePositionVector : Vec4 {
-    void hkVector4_setTransformedInversePos_00c7f840(const Vec4* t, const Vec4* p);
+    void hkVector4_setTransformedInversePos_2(const Vec4* t, const Vec4* p);
 };
 namespace FloatHardware { extern "C" ::LocalM128 _mm_sub_ps(::LocalM128,::LocalM128); }
 extern "C" {
@@ -2786,7 +2786,7 @@ public:
 };
 hkBool __cdecl WalkChainUntilLimit(const hkaSkeleton& skeleton, short start, short end, hkArray<short>& chain);
 extern "C" void __cdecl hkaSkeleton_RestoreLockedBoneTranslations(const hkaSkeleton& skeleton, hkQsTransform* pose);
-extern "C" void __cdecl hkQsTransform_ProcessEntries_00cde2d0(const hkaSkeleton& skeleton, const hkQsTransform* ref, hkQsTransform* pose);
+extern "C" void __cdecl hkaSkeletonUtils_enforcePoseConstraintsModelSpace(const hkaSkeleton& skeleton, const hkQsTransform* ref, hkQsTransform* pose);
 template <class T> class ReferenceCountedPointer {
 public:
     __forceinline T* val() const { return m_pRetainedObject; }
@@ -2809,7 +2809,7 @@ __forceinline void hkMonitorStream::TimerCommand::setTime() {
     m_time0 = ticks;
 }
 // src: GUESS 0x00ce2a50 (confidence: low)
-static void hkVector4_ComputeValues_00ce2a50(hkVector4& a, hkVector4& b) {
+static void _normalize3TwoAtOnce(hkVector4& a, hkVector4& b) {
     hkVector4 aLen; aLen.SetAllComponents(a.lengthSquared3());
     hkVector4 bLen; bLen.SetAllComponents(b.lengthSquared3());
     hkVector4 lens; lens.setXYZW(aLen, bLen);
@@ -2834,7 +2834,7 @@ namespace SkeletonBuild {
 
 // ---- Havok memory ----
 int __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem);
-const char* __cdecl hkString_strDup_00cb1410(int name);
+const char* __cdecl hkString_strDup_2(int name);
 
 inline hkMemoryAllocator* HeapAllocator()
 {
@@ -3142,7 +3142,7 @@ void AnimationOwner::bhkRagdollController_CreateSGSkeleton()
         View<hkQsTransform>(skeletonHolder->m_pSkeleton->m_referencePose).setSize(numBones);
         for (unsigned int i = 0; i < records.m_uiSize; ++i) {
             hkaBone& bone = View<hkaBone>(skeletonHolder->m_pSkeleton->m_bones)[i];
-            bone.m_name.Assign(hkString_strDup_00cb1410(records.m_pBase[i]->name));
+            bone.m_name.Assign(hkString_strDup_2(records.m_pBase[i]->name));
             View<hkaBone>(skeletonHolder->m_pSkeleton->m_bones)[i].m_bLockTranslation = true;
             View<hkQsTransform>(skeletonHolder->m_pSkeleton->m_referencePose)[i] = records.m_pBase[i]->transform;
             View<short>(skeletonHolder->m_pSkeleton->m_parentIndices)[i] = records.m_pBase[i]->parent;
@@ -3351,23 +3351,23 @@ struct PoseScale {
 };
 struct PoseCount { int unk00, unk04, unk08; PoseSkeleton* skeleton; };
 struct MatrixNine { float xx,xy,xz,yx,yy,yz,zx,zy,zz; };
-struct MatrixQuaternion { float w,x,y,z; void FUN_00a6df40(const MatrixNine*); };
-struct NormalizeView { void normalize_005611c0(); };
+struct MatrixQuaternion { float w,x,y,z; void NiQuaternion_FromRotation(const MatrixNine*); };
+struct NormalizeView { void hkQuaternion_normalize_2(); };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
 extern "C++" float DAT_01267c20;
 #else
 extern "C" float DAT_01267c20;
 #endif
 // src: COMMUNITY 0x00c74dd0
-PoseTransform* NI2HK_00c74dd0(void* ptr,NiTransform* source) {
+PoseTransform* NI2HK_5(void* ptr,NiTransform* source) {
  PoseTransform* output=static_cast<PoseTransform*>(ptr);
- MatrixQuaternion matrixQ; matrixQ.FUN_00a6df40((const MatrixNine*)&source->m_Rotate);
+ MatrixQuaternion matrixQ; matrixQ.NiQuaternion_FromRotation((const MatrixNine*)&source->m_Rotate);
  Quat q;
  q.m_vec.bits.quad.m128_f32[0]=matrixQ.x;
  q.m_vec.bits.quad.m128_f32[1]=matrixQ.y;
  q.m_vec.bits.quad.m128_f32[2]=matrixQ.z;
  q.m_vec.bits.quad.m128_f32[3]=matrixQ.w;
- ((NormalizeView*)&q)->normalize_005611c0();
+ ((NormalizeView*)&q)->hkQuaternion_normalize_2();
  output->rotation=q;
  V4 translation;
  translation.bits.quad.m128_f32[0]=source->m_Translate.x*DAT_01267c20;
@@ -3566,7 +3566,7 @@ void PoseOwner::bhkRagdollController_GetSGPoseLocalSpace() {
     int count = counts->skeleton->count;
     for (int index=0;index<count;++index) {
         PoseTransform transform;
-        NI2HK_00c74dd0(&transform,(NiTransform*)&nodes[index]->transform);
+        NI2HK_5(&transform,(NiTransform*)&nodes[index]->transform);
         transform.translation.quad=_mm_mul_ps(LoadScalar(&scale),transform.translation.quad);
         state->SetLocal(index,transform);
     }
@@ -3678,7 +3678,7 @@ struct ReviewedRecord {
         return allocation;
     }
 };
-void __cdecl NI2HK_00c74dd0(void*, const void*);
+void __cdecl NI2HK_5(void*, const void*);
 ReviewedNode* __cdecl bhkUtilFunctions_FindNextCollisionObject(ReviewedNode*);
 struct ReviewedArray {
     unsigned int unk00;
@@ -3788,7 +3788,7 @@ struct ReviewedContext {
 void ReviewedContext::bhkRagdollController_CreateSGSkeletonRec(ReviewedNode* apObj, ReviewedArray* arBoneA, ReviewedContext* arboneMap) {
     ReviewedRecord* record = new ReviewedRecord;
     record->value = apObj->value;
-    NI2HK_00c74dd0(&record->transform0, &apObj->transform00);
+    NI2HK_5(&record->transform0, &apObj->transform00);
     {
         unsigned int index = -1;
         arboneMap->NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_unsigned_short_bhkRigidBody_unsigned_short_GetAt(apObj->key, &index);
@@ -3919,7 +3919,7 @@ extern FNVHeap g_011f6238;
 extern const FNVVec3 DAT_011f426c;
 extern unsigned int DAT_011a9c10, DAT_011a9c14, DAT_011a9c18, DAT_011a9c1c;
 extern float DAT_01016264;
-extern __declspec(noalias) void __cdecl FUN_00458620(void*,const void*);
+extern __declspec(noalias) void __cdecl HK2NI_2(void*,const void*);
 extern char* __stdcall hkaRagdollInstance_getRigidBodyOfBone(unsigned int,char*);
 struct FNVString { char* hkpEntity_isFixedOrKeyframed(); };
 struct FNVSource {
@@ -4228,8 +4228,8 @@ void FNVAnimationController::bhkRagdollController_UpdateDebugLines(int aeSkeleto
         _mm_store_ps((float*)scaledA,ScalePrimaryLine(from,ratio));
         _mm_store_ps((float*)scaledB,ScaleSecondaryLine(to,ratio));
         FNVVec3 resultA, resultB;
-        FUN_00458620(&resultA, scaledA);
-        FUN_00458620(&resultB, scaledB);
+        HK2NI_2(&resultA, scaledA);
+        HK2NI_2(&resultB, scaledB);
         FNVExtra* extra = node->extra;
         FNVVec3* output = extra->positions;
         output[0] = resultA;

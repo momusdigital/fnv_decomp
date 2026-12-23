@@ -28,18 +28,18 @@ struct MessageQueueComparisonArray
 {
     MessageQueueEntryView** FUN_00877a30(int);
 };
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Remove(unsigned int, bool);
 };
 struct GlobalObject_007ab590;
-extern GlobalObject_007ab590 g_011da53c;
+extern GlobalObject_007ab590 MessageMenu_xEntryList; // src: XBOX_RETAIL_PDB 0x83025130 (old: g_011da53c)
 extern unsigned int DAT_011da4f4;
-struct FUN_007aa500
+struct MessageMenu_MessageMenuEntry_View4 // src: XBOX_DEBUG_PDB 0x82a8c808 (old: FUN_007aa500)
 {
-    ~FUN_007aa500();
+    ~MessageMenu_MessageMenuEntry_View4();
 };
-unsigned int __cdecl FUN_007a92a0();
+unsigned int __cdecl MessageMenu_GetQueueHead();
 void __cdecl MessageHandler_SetYesToAll(bool);
 
 // @fnv 0x007aa5c0
@@ -48,18 +48,18 @@ void __cdecl MessageHandler_SetYesToAll(bool);
 // pdb locals: disableContext, imessageCt, pEntry
 void MessageMenu_ProcessYesToAll()
 {
-    if (FUN_007a92a0())
+    if (MessageMenu_GetQueueHead())
     {
-        unsigned int uiID = ((MessageQueueEntryView*)FUN_007a92a0())->m_uiMessageFlags;
+        unsigned int uiID = ((MessageQueueEntryView*)MessageMenu_GetQueueHead())->m_uiMessageFlags;
         MessageHandler::pHandler->BSCoreMessage_DisableContextMessages(uiID);
         MessageHandler_SetYesToAll(true);
-        for (unsigned int i = DAT_011da4f4; i < ((MessagemenuOffset08View*)&g_011da53c)->GetFlags(); i++)
+        for (unsigned int i = DAT_011da4f4; i < ((MessagemenuOffset08View*)&MessageMenu_xEntryList)->GetFlags(); i++)
         {
-            if ((*((MessageQueueComparisonArray*)&g_011da53c)->FUN_00877a30(i))->m_uiMessageFlags == uiID)
+            if ((*((MessageQueueComparisonArray*)&MessageMenu_xEntryList)->FUN_00877a30(i))->m_uiMessageFlags == uiID)
             {
-                FUN_007aa500* pEntry = (FUN_007aa500*)((BSSimpleArray<unsigned int, 1024>*)&g_011da53c)->GetAt(static_cast<int>(i));
+                MessageMenu_MessageMenuEntry_View4* pEntry = (MessageMenu_MessageMenuEntry_View4*)((BSSimpleArray<unsigned int, 1024>*)&MessageMenu_xEntryList)->GetAt(static_cast<int>(i));
                 delete pEntry;
-                ((GlobalObject_00869f00*)&g_011da53c)->Remove(i--, true);
+                ((BSSimpleArray_View*)&MessageMenu_xEntryList)->Remove(i--, true);
             }
         }
     }
@@ -71,16 +71,16 @@ struct MessagemenuOffset08View
 {
     unsigned int GetFlags();
 };
-struct GlobalObject_00869f00
+struct BSSimpleArray_View // src: XBOX_DEBUG_PDB 0x824e6118 (old: GlobalObject_00869f00)
 {
     void Clear(bool);
 };
 struct GlobalObject_007ab610;
 struct PC7d;
-extern GlobalObject_007ab610 g_011da524;
+extern GlobalObject_007ab610 MessageMenu_xPerkActivations; // src: XBOX_RETAIL_PDB 0x83025140 (old: g_011da524)
 extern PC7d* g_thePlayer;
-char __cdecl FUN_00703fa0();
-int __fastcall FUN_00778930(const TESObjectREFR*);
+char __cdecl Interface_GetMessageMenuResult();
+int __fastcall TESObjectREFR_GetCount(const TESObjectREFR*);
 
 struct PerkActivationEntry
 {
@@ -90,29 +90,29 @@ struct PerkActivationEntry
 };
 
 // @fnv 0x007aae70
-// src: GUESS 0x007aae70 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x8256d7b0
 // pdb: MessageMenu::HandlePerkActivationResults | MessageMenu.obj | debug, object-file gap fill, medium
 // pdb locals: ibuttonClicked, icount
-void BSSimpleArray_UpdateState_007aae70()
+void MessageMenu_HandlePerkActivationResults()
 {
     unsigned int ibuttonClicked;
     int icount;
-    ibuttonClicked = FUN_00703fa0();
-    if (ibuttonClicked != ((MessagemenuOffset08View*)&g_011da524)->GetFlags() - 1)
+    ibuttonClicked = Interface_GetMessageMenuResult();
+    if (ibuttonClicked != ((MessagemenuOffset08View*)&MessageMenu_xPerkActivations)->GetFlags() - 1)
     {
-        ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&g_011da524)->GetAt(static_cast<int>(ibuttonClicked)))
+        ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&MessageMenu_xPerkActivations)->GetAt(static_cast<int>(ibuttonClicked)))
             ->pScript->Run(
-                ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&g_011da524)->GetAt(static_cast<int>(ibuttonClicked)))->pRef,
+                ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&MessageMenu_xPerkActivations)->GetAt(static_cast<int>(ibuttonClicked)))->pRef,
                 (ScriptLocals*)0, (TESObjectREFR*)0, false);
     }
     else
     {
-        icount = FUN_00778930(
-            ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&g_011da524)->GetAt(static_cast<int>(ibuttonClicked)))->pRef);
-        ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&g_011da524)
+        icount = TESObjectREFR_GetCount(
+            ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&MessageMenu_xPerkActivations)->GetAt(static_cast<int>(ibuttonClicked)))->pRef);
+        ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&MessageMenu_xPerkActivations)
                                   ->GetAt(static_cast<int>(ibuttonClicked)))
             ->pRef->Activate((TESObjectREFR*)g_thePlayer, false, (TESBoundObject*)0, icount);
     }
-    ((GlobalObject_00869f00*)&g_011da524)->Clear(true);
+    ((BSSimpleArray_View*)&MessageMenu_xPerkActivations)->Clear(true);
 }
 }  // namespace fnv_007aae70

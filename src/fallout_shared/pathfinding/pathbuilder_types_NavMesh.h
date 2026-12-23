@@ -43,7 +43,7 @@ class NavMeshTriangle
   public:
     bool NavMeshTriangle_IsWater();
     bool IsNoLargeCreature();
-    bool FUN_00691140(unsigned int);
+    bool NavMeshTriangle_GetFlag(unsigned int);
     unsigned short Vertices[3];      // +0x0, 6 bytes
     unsigned short Triangles[3];     // +0x6, 6 bytes
     unsigned int m_uiTriangleFlags;  // +0xC, 4 bytes

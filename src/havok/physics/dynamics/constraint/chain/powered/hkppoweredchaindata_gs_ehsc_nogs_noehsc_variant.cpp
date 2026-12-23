@@ -21,7 +21,7 @@ struct FUN_00e3b720_s
     int m_iElementCount;  // +0xc
     int pad1[3];
     int m_uiItemCount;  // +0x1c
-    void getConstraintInfo_00e3b720(int* info) const;
+    void getConstraintInfo(int* info) const;
 };
 struct FUN_00e3b7d0_first
 {
@@ -60,23 +60,23 @@ class hkBaseE3B8 : public hkRefObjE3B8
     hkBaseE3B8() throw() : m_pOwnerObject(0)
     {}
 };
-struct FUN_00d21ce0_cls
+struct hkpBridgeConstraintAtom_View3 // src: XBOX_RETAIL_PDB 0x82a06bc0 (confidence: medium) (old: FUN_00d21ce0_cls)
 {
     unsigned short m_type;
     unsigned short unk02;
     int unk04;
     int unk08;
 
-    FUN_00d21ce0_cls() throw()
+    hkpBridgeConstraintAtom_View3() throw()
     {
         m_type = 1;
     }
     void hkpBridgeConstraintAtom_init(void* owner) throw();
 };
-class FUN_00e3b8f0 : public hkBaseE3B8
+class hkpPoweredChainData_View : public hkBaseE3B8 // src: EXE 0x010eb9d4 (old: FUN_00e3b8f0)
 {
   public:
-    FUN_00d21ce0_cls m_link;
+    hkpBridgeConstraintAtom_View3 m_link;
     hkArray<void*> m_items;
     float m_24;
     float m_28;
@@ -86,8 +86,8 @@ class FUN_00e3b8f0 : public hkBaseE3B8
     float m_38;
     float m_3c;
 
-    FUN_00e3b8f0() throw();
-    virtual ~FUN_00e3b8f0() throw();
+    hkpPoweredChainData_View() throw();
+    virtual ~hkpPoweredChainData_View() throw();
 };
 class FUN_00e3b9a0
 {
@@ -101,15 +101,15 @@ class hkMemoryAllocatorXe3c210
     virtual void* AllocateMemoryBlock(int iNumBytes) throw();
     virtual void ReleaseBlock(void* p, int iNumBytes) throw();
 };
-class hkObje3c210 : public FUN_00e3b9a0
+class hkpPoweredChainData_View4 : public FUN_00e3b9a0 // src: XBOX_RETAIL_PDB 0x82b50718 (old: hkObje3c210)
 {
   public:
-    hkObje3c210* DestroyObject(unsigned int uiFlags) throw();
+    hkpPoweredChainData_View4* DestroyObject(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
     {
         reinterpret_cast<hkMemoryAllocatorXe3c210*>((&hkMemoryRouter::getInstance())->m_heap)
-            ->ReleaseBlock(p, static_cast<hkObje3c210*>(p)->GetAllocationSize());
+            ->ReleaseBlock(p, static_cast<hkpPoweredChainData_View4*>(p)->GetAllocationSize());
     }
     int GetAllocationSize() const
     {
@@ -121,8 +121,8 @@ class hkObje3c210 : public FUN_00e3b9a0
 __declspec(align(16)) extern const float DAT_010c44d0[4];
 
 // @fnv 0x00e3b680
-// src: GUESS 0x00e3b680 (confidence: low)
-static void Object_UpdateFields_00e3b680(const Vec4& b, const Vec4& a, Vec4& r)
+// src: XBOX_RETAIL_PDB 0x82b4fa38 (confidence: medium)
+static void estimateAngleToLs(const Vec4& b, const Vec4& a, Vec4& r)
 {
     {
         __m128 v1 = reinterpret_cast<const __m128&>(a);
@@ -152,7 +152,7 @@ static void Object_UpdateFields_00e3b680(const Vec4& b, const Vec4& a, Vec4& r)
 extern volatile int g_a, g_b, g_r;
 void caller_e3b680()
 {
-    Object_UpdateFields_00e3b680(*(Vec4*)g_b, *(Vec4*)g_a, *(Vec4*)g_r);
+    estimateAngleToLs(*(Vec4*)g_b, *(Vec4*)g_a, *(Vec4*)g_r);
 }
 
 inline void* operator new(unsigned int, void* p)
@@ -410,11 +410,11 @@ static __forceinline void* motorStep(hkpPoweredChainData* chain, char* solverRes
     return reinterpret_cast<RuntimeAccessor>((*reinterpret_cast<void***>(chain))[10])(chain, solverResults);
 }
 // @fnv 0x00e3ba40
-// src: XBOX_PDB 0x00e3ba40
+// src: XBOX_RETAIL_PDB 0x82b4ff30 (was XBOX_PDB)
 // pdb: hkpPoweredChainData::buildJacobian | hkpPoweredChainData.obj | retail, vtable slot, high
 // pdb params: inNotValid, out
 // pdb locals: newIn, accumulators, angularJacobiansBase, numConstraints, linearJacobians, motorsState, baseAccum, chainInstance, assertBuf, ostr, posA, posB, positionError, target_wTnb, constraintSpace, rotB, deltaTarget, rotA, target_wTob, constrainedDofW, motorIn, motorOut, params
-void hkpPoweredChainData::buildJacobian_00e3ba40(const QueryInput& inNotValid, QueryOutput& out)
+void hkpPoweredChainData::buildJacobian(const QueryInput& inNotValid, QueryOutput& out)
 {
     AppendEventRecord(&inNotValid, &out, inNotValid.runtime, 8);
     QueryInput query = inNotValid;
@@ -487,9 +487,9 @@ void hkpPoweredChainData::buildJacobian_00e3ba40(const QueryInput& inNotValid, Q
         previous->z = target.z;
         previous->w = target.w;
         hkVector4 error, oldError;
-        Object_UpdateFields_00e3b680(reinterpret_cast<const Vec4&>(rotationB), reinterpret_cast<const Vec4&>(targetWorld),
+        estimateAngleToLs(reinterpret_cast<const Vec4&>(rotationB), reinterpret_cast<const Vec4&>(targetWorld),
                      reinterpret_cast<Vec4&>(error));
-        Object_UpdateFields_00e3b680(reinterpret_cast<const Vec4&>(rotationB), reinterpret_cast<const Vec4&>(oldTargetWorld),
+        estimateAngleToLs(reinterpret_cast<const Vec4&>(rotationB), reinterpret_cast<const Vec4&>(oldTargetWorld),
                      reinterpret_cast<Vec4&>(oldError));
         error.m_vComponents = _mm_sub_ps(error.m_vComponents, oldError.m_vComponents);
         if (getInfo(*this, i).switched)

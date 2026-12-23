@@ -179,7 +179,7 @@ struct S_00df7010_Input
     int m_numQueries;
 };
 
-struct S_00df7010_VirtualMachine
+struct hkpMoppObbVirtualMachine_View3 // src: XBOX_RETAIL_PDB 0x82ad2e98 (old: S_00df7010_VirtualMachine)
 {
     int unk00;
     int unk04;
@@ -200,7 +200,7 @@ struct S_00df7010_VirtualMachine
     void hkpMoppObbVirtualMachine_queryAabb(const S_00df7010_MoppCode* code, const S_00df7010_Aabb& aabb, hkArray<unsigned int, S_00df7010_HitArrayPolicy>* primitives_out) throw();
 };
 
-struct S_00df7010_Output
+struct hkJobQueue_View21 // src: XBOX_RETAIL_PDB 0x829e2870 (old: S_00df7010_Output)
 {
     void ProcessCallback(const S_00df7010_Input* oldJob, const S_00df7010_Input* jobOut, int waitStatus) throw();
 };
@@ -211,7 +211,7 @@ struct S_00df7010_Output
 // pdb: hkCpuMoppAabbQueryJob | hkpCpuMoppAabbJob.obj | retail, string-set bridge, high
 // pdb params: jobQueue, nextJobOut
 // pdb locals: rootCodePtrBuffer, query
-void __cdecl hkCpuMoppAabbQueryJob(S_00df7010_Output* jobQueue, const S_00df7010_Input* nextJobOut) throw()
+void __cdecl hkCpuMoppAabbQueryJob(hkJobQueue_View21* jobQueue, const S_00df7010_Input* nextJobOut) throw()
 {
     S_00df7010_MonitorStream::GetMonitorStream().timer("TtCollQueryMoppAabbQuery");
 
@@ -226,7 +226,7 @@ void __cdecl hkCpuMoppAabbQueryJob(S_00df7010_Output* jobQueue, const S_00df7010
     {
         S_00df7010_Query& query = nextJobOut->m_queries[i];
         hkArray<unsigned int, S_00df7010_HitArrayPolicy> hits(query.m_pResultBuffer, 0, 0x1000);
-        S_00df7010_VirtualMachine vm;
+        hkpMoppObbVirtualMachine_View3 vm;
         vm.hkpMoppObbVirtualMachine_queryAabb(code, query.m_kBounds, &hits);
         S_00df7010_HitArray_AddBack(hits, 0xffffffff);
     }

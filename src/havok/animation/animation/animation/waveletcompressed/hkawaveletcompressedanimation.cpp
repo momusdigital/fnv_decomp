@@ -64,7 +64,7 @@ void __stdcall hkaWaveletCompressedAnimation_sampleIndividualFloatTracks(int tim
     }
 }
 
-struct FUN_00e2f7c0_Class : hkaWaveletCompressedAnimation {
+struct hkaAnimation_View4 : hkaWaveletCompressedAnimation { // src: XBOX_RETAIL_PDB 0x82b401b8 (old: FUN_00e2f7c0_Class)
     virtual void v1();
     virtual void v2();
     virtual void v3();
@@ -80,7 +80,7 @@ struct FUN_00e2f7c0_Class : hkaWaveletCompressedAnimation {
 // src: HAVOK_LIB 0x00e2f7c0
 // pdb: hkaAnimation::getFrameAndDelta | hkaWaveletCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: time, frameOut, deltaOut
-void FUN_00e2f7c0_Class::hkaAnimation_getFrameAndDelta(float afTime, unsigned int* frameOut, float* deltaOut)
+void hkaAnimation_View4::hkaAnimation_getFrameAndDelta(float afTime, unsigned int* frameOut, float* deltaOut)
 {
     unsigned int uiLastIndex = vf08() - 1;
     float x = afTime / m_duration * (float)uiLastIndex;
@@ -117,7 +117,7 @@ int FUN_00e2f8b0_Obj::GetUnk28()
     return unk28;
 }
 
-class FUN_00e2f860 {
+class hkaWaveletCompressedAnimation_CompressionParams { // src: XBOX_RETAIL_PDB 0x82b40270 (old: FUN_00e2f860)
 public:
     hkUint16 m_maxIterations;
     hkUint16 m_firstFreeIndex;
@@ -131,14 +131,15 @@ public:
     hkReal m_linearLimit;
     hkReal m_fAngularLimit;
 
-    FUN_00e2f860();
+    hkaWaveletCompressedAnimation_CompressionParams();
 };
 
 // Initializes solver parameters such as m_maxIterations, m_fScalar, and tolerance values to their default values.
 // @fnv 0x00e2f860
+// src: XBOX_RETAIL_PDB 0x82b40270
 // pdb: releaseToCache | hkaWaveletCompressedAnimation.obj | debug, object-file run extension, low
 // pdb params: animation, poseIdx, numD, cache
-FUN_00e2f860::FUN_00e2f860()
+hkaWaveletCompressedAnimation_CompressionParams::hkaWaveletCompressedAnimation_CompressionParams()
 {
     m_maxIterations = 8;
     m_firstFreeIndex = 0xffff;
@@ -185,11 +186,11 @@ struct e2f910_Cls
     virtual void vf1C(void* dest, int value, int count);
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2C();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3C();
     virtual int vf40(int value);
 
@@ -876,7 +877,7 @@ struct hkJobDescE2FA {
     hkSlotE2FA m_nextSlot;
 };
 
-class hkQueueE2FA {
+class hkaWaveletCompressedAnimation_View { // src: XBOX_RETAIL_PDB 0x82b40508 (old: hkQueueE2FA)
 public:
     int unk00;
     int unk04;
@@ -915,7 +916,7 @@ public:
 // pdb: hkaWaveletCompressedAnimation::getDataChunks | hkaWaveletCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: frame, delta, dataChunks, numDataChunks
 // pdb locals: assertBuf, ostr
-void hkQueueE2FA::hkaWaveletCompressedAnimation_getDataChunks(unsigned int frame, int delta, hkDmaRefE2FA* dataChunks, int numDataChunks) const
+void hkaWaveletCompressedAnimation_View::hkaWaveletCompressedAnimation_getDataChunks(unsigned int frame, int delta, hkDmaRefE2FA* dataChunks, int numDataChunks) const
 {
 
     dataChunks[0].m_ptr = this;
@@ -1128,7 +1129,7 @@ struct RecomposeParameters {
 
 };
 
-void __cdecl FUN_00e4e610(const hkUint16*,const hkUint16*,unsigned int,unsigned int,TrackStatistics*);
+void __cdecl hkaTrackAnalysis_calcDynamicStats(const hkUint16*,const hkUint16*,unsigned int,unsigned int,TrackStatistics*);
 
 void __cdecl hkaTrackAnalysis_recompose(const RecomposeParameters*,hkQsTransform*,float*);
 
@@ -1191,9 +1192,9 @@ void __cdecl hkaWaveletCompressedAnimation_samplePartialWithDataChunks(unsigned 
 
   TrackStatistics statistics;statistics.Reset();
 
-  if(maxNumFloatTracks==0){FUN_00e4e610(masks,masks+transformTracks,maxNumTransformTracks,0,&statistics);count=statistics.selectedTranslations+statistics.selectedRotations+statistics.selectedScales;}
+  if(maxNumFloatTracks==0){hkaTrackAnalysis_calcDynamicStats(masks,masks+transformTracks,maxNumTransformTracks,0,&statistics);count=statistics.selectedTranslations+statistics.selectedRotations+statistics.selectedScales;}
 
-  else {FUN_00e4e610(masks,masks+transformTracks,transformTracks,maxNumFloatTracks,&statistics);count=statistics.selectedScales+statistics.selectedFloats+statistics.selectedRotations+statistics.selectedTranslations;}
+  else {hkaTrackAnalysis_calcDynamicStats(masks,masks+transformTracks,transformTracks,maxNumFloatTracks,&statistics);count=statistics.selectedScales+statistics.selectedFloats+statistics.selectedRotations+statistics.selectedTranslations;}
 
  }
 
@@ -1293,7 +1294,7 @@ public:
     virtual void vf1C();
     virtual hkBool vf20(int key, int size);
     virtual hkBool vf24(int key, int size);
-    virtual hkBool vf28(int key, int size);
+    virtual hkBool NiGPUProgramCache_Clear(int key, int size);
     virtual void lock();
     virtual void unlock();
 };
@@ -1307,7 +1308,7 @@ static float* retrieveFromCache(CacheCtrlE30** cache, e2f910_Cls* poseIdx, unsig
     size *= 2;
     size *= 2;
     (*cache)->lock();
-    if ((*cache)->vf28(key, size).m_cBooleanValue) {
+    if ((*cache)->NiGPUProgramCache_Clear(key, size).m_cBooleanValue) {
         (*cache)->unlock();
         MonSplitE30(DAT_010c41f8);
         return 0;
@@ -1367,10 +1368,10 @@ struct TrackAnalysisE30 {
         tolerance = 0.0f;
     }
 };
-void __cdecl FUN_00e4e610(const unsigned short*, const unsigned short*, int, int, TrackAnalysisE30*);
+void __cdecl hkaTrackAnalysis_calcDynamicStats(const unsigned short*, const unsigned short*, int, int, TrackAnalysisE30*);
 
 
-struct WaveletSamplerE30 : FUN_00e2f7c0_Class {
+struct WaveletSamplerE30 : hkaAnimation_View4 {
     void hkaWaveletCompressedAnimation_samplePartialTracks(float time, unsigned int transformCount, hkQsTransform* transformTracksOut,
                       unsigned int floatCount, float* floatTracksOut, CacheCtrlE30* cache);
 };
@@ -1393,10 +1394,10 @@ void WaveletSamplerE30::hkaWaveletCompressedAnimation_samplePartialTracks(float 
         TrackAnalysisE30& analysis = u.analysis;
         analysis.clear();
         if (floatCount == 0) {
-            FUN_00e4e610(masks, masks + numTT, transformCount, 0, &analysis);
+            hkaTrackAnalysis_calcDynamicStats(masks, masks + numTT, transformCount, 0, &analysis);
             dynamicDOFs = analysis.rotationDOFs + analysis.scaleDOFs + analysis.translationDOFs;
         } else {
-            FUN_00e4e610(masks, masks + numTT, numTT, floatCount, &analysis);
+            hkaTrackAnalysis_calcDynamicStats(masks, masks + numTT, numTT, floatCount, &analysis);
             dynamicDOFs = analysis.scaleDOFs + analysis.floatDOFs + analysis.rotationDOFs + analysis.translationDOFs;
         }
     }

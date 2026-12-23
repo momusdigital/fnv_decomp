@@ -5,7 +5,7 @@
 #include "../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../include/hkMemoryRouter.h"
 #include "../../../../../include/Pair.h"
-// LocalVec3: unit-local copy of the former shared stand-in Vec3. Havok visualizer code: uses the stand-in's uint aliases (xb/yb/zb) and expand/FUN_00ddc870/FUN_00e0f6e0 members, which NiPoint3 does not have.
+// LocalVec3: unit-local copy of the former shared stand-in Vec3. Havok visualizer code: uses the stand-in's uint aliases (xb/yb/zb) and expand/FUN_00ddc870/hkMonitorStreamStringMap_Constructor members, which NiPoint3 does not have.
 #include "../../../../../include/NiPoint3.h"
 class Allocator;
 class Elem16;
@@ -89,13 +89,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool NiPoint3_OperatorNotEquals(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other);
+    LocalVec3 NiPoint3_OperatorAdd(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -103,16 +103,16 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
+    void NiUpdateData_Constructor(float x, int y, int z);
+    void NiUpdateData_Constructor(float x, unsigned int y, unsigned int z);
     float FUN_00457910();
     float FUN_00457990();
     float FUN_00457990() const;
-    void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    void NiPoint3_Unitize_2();
+    float NiPoint3_SqrLength();
+    float NiPoint3_SqrLength() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 NiPoint3_OperatorDivide(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
     void ComputeValue_0063c8a0(const LocalVec3* other);
@@ -122,13 +122,13 @@ public:
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
+    void CVec3_Normalize();
+    LocalVec3 CVec3_OperatorSubtract(void* other);
+    LocalVec3 CVec3_OperatorSubtract(const LocalVec3& other) const;
     float FUN_00b2a180(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void hkMonitorStreamStringMap_Destructor();
+    void hkMonitorStreamStringMap_Constructor();
 };
 #include "../../../../../include/Vec4.h"
 
@@ -226,8 +226,8 @@ hkStatisticsProcess::~hkStatisticsProcess() throw()
 extern int hkStatisticsProcess_m_tag; // src: XBOX_RETAIL_PDB 0x01269cd8 (old: DAT_01269cd8)
 
 // @fnv 0x00ddc820
-// src: GUESS 0x00ddc820 (confidence: low)
-int Object_GetDAT_01269cd8_00ddc820()
+// src: XBOX_RETAIL_PDB 0x82ae0280
+int hkStatisticsProcess_getProcessTag()
 {
     return hkStatisticsProcess_m_tag;
 }
@@ -312,7 +312,7 @@ struct Sub8
 {
     int m_00;
     int m_04;
-    void UpdateState_00cb0c10(int a);
+    void hkStringPtr_OperatorAssign(int a);
 };
 struct Elem16
 {
@@ -334,8 +334,8 @@ __forceinline Elem16& LocalVec3::expand(Allocator& allocator)
     return data[length++];
 }
 
-extern char DAT_010c9368;
-extern char DAT_0102e388;
+extern char hkArrayStreamWriter_vftable; // src: EXE 0x010c9368 (old: DAT_010c9368)
+extern char hkBaseObject_vftable; // src: EXE 0x0102e388 (old: DAT_0102e388)
 extern char DAT_010d6ae8;
 extern char hkMonitorStreamStringMapClass; // src: XBOX_RETAIL_PDB 0x0126c830 (old: DAT_0126c830/g_0126c830/g_unk0126c830)
 struct CharVec
@@ -365,7 +365,7 @@ struct Elem12
 struct MiniStr
 {
     char* m_00;
-    void FUN_00dc1680(void* p);
+    void hkStructureLayout_Constructor(void* p);
 };
 struct SObj
 {
@@ -506,7 +506,7 @@ void ThisCls::WriteToStream(int frameTimeInMs)
     objRecords.EnsureCapacity(reinterpret_cast<Allocator*>(pSingleton4->m_heap), 0);
     int vecProcessedStorage[sizeof(LocalVec3) / sizeof(int)];
     LocalVec3& vecProcessed = *reinterpret_cast<LocalVec3*>(vecProcessedStorage);
-    vecProcessed.FUN_00e0f6e0();
+    vecProcessed.hkMonitorStreamStringMap_Constructor();
     for (int i = 0; i < vecStarts.m_iArrayLength; i++)
     {
         ProcessRecords(vecStarts.m_pData[i], vecEnds.m_pData[i], &objRecords);
@@ -518,14 +518,14 @@ void ThisCls::WriteToStream(int frameTimeInMs)
         {
             Elem16* pElem = &vecProcessed.expand(*reinterpret_cast<Allocator*>(GetSingleton()->m_heap));
             pElem->m_00 = (long long)objRecords.m_pData[iRecordIdx].a;
-            pElem->m_08.UpdateState_00cb0c10(objRecords.m_pData[iRecordIdx].b);
+            pElem->m_08.hkStringPtr_OperatorAssign(objRecords.m_pData[iRecordIdx].b);
             iRecordIdx = objRecords.next(iRecordIdx);
         }
     }
     int iTextLen = pOutText->m_iArrayLength;
     SObj objStr;
     objStr.m_06 = 1;
-    objStr.m_00 = &DAT_010c9368;
+    objStr.m_00 = &hkArrayStreamWriter_vftable;
     objStr.m_08 = pOutText;
     objStr.m_0c = iTextLen;
     objStr.m_10 = 1;
@@ -533,9 +533,9 @@ void ThisCls::WriteToStream(int frameTimeInMs)
     ReserveChars(*reinterpret_cast<Allocator*>(GetSingleton()->m_heap), pOutText, need);
     objStr.m_08->m_pData[objStr.m_08->m_iArrayLength] = 0;
     MiniStr ms;
-    ms.FUN_00dc1680(&DAT_010d6ae8);
+    ms.hkStructureLayout_Constructor(&DAT_010d6ae8);
     hkObjectSerialize_writeObject(&objStr, &ms, 1, 0, &vecProcessed, &hkMonitorStreamStringMapClass, &vec4);
-    objStr.m_00 = &DAT_010c9368;
+    objStr.m_00 = &hkArrayStreamWriter_vftable;
     if (objStr.m_10 == 0)
     {
         CharVec* pCharVec = objStr.m_08;
@@ -553,8 +553,8 @@ void ThisCls::WriteToStream(int frameTimeInMs)
             pSingleton7b->m_heap->blockFree(pCharVec, 12);
         }
     }
-    objStr.m_00 = &DAT_0102e388;
-    vecProcessed.ProcessEntries_00ddc870();
+    objStr.m_00 = &hkBaseObject_vftable;
+    vecProcessed.hkMonitorStreamStringMap_Destructor();
     {
         hkMemoryRouter* pSingleton8 = GetSingleton();
         objRecords.ProcessArgument(reinterpret_cast<Allocator*>(pSingleton8->m_heap));
@@ -639,7 +639,7 @@ void ThisCls::WriteToStream(int frameTimeInMs)
     (void)vecProcessed;
 }
 
-// sub ecx,8; jmp FUN_00ddc840 == MSVC adjustor thunk for the secondary base's slot.
+// sub ecx,8; jmp hkStatisticsProcess_View == MSVC adjustor thunk for the secondary base's slot.
 struct PrimaryBase
 {
     virtual void FUN_00ddc830();
@@ -664,16 +664,16 @@ AdjustDerived::AdjustDerived()
 namespace fnv_00ddc840 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00ddc840
+struct hkStatisticsProcess_View // src: XBOX_RETAIL_PDB 0x82adf958 (old: FUN_00ddc840)
 {
     unsigned short m_u04;
     unsigned short m_u06;
-    FUN_00ddc840();
-    virtual ~FUN_00ddc840();
+    hkStatisticsProcess_View();
+    virtual ~hkStatisticsProcess_View();
     static void operator delete(void* apMemory)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
-        unsigned int uiSize = ((FUN_00ddc840*)apMemory)->m_u04;
+        unsigned int uiSize = ((hkStatisticsProcess_View*)apMemory)->m_u04;
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         FreeAudioBlock(pAllocator, apMemory, uiSize);
     }
@@ -681,8 +681,9 @@ struct FUN_00ddc840
 
 // Initialises m_u04 and m_u06 to zero.
 // @fnv 0x00ddc840
+// src: XBOX_RETAIL_PDB 0x82ae0298
 // pdb: hkStatisticsProcess::`scalar deleting destructor' | hkStatisticsProcess.obj | retail, vtable slot, high
-FUN_00ddc840::FUN_00ddc840()
+hkStatisticsProcess_View::hkStatisticsProcess_View()
 {
     m_u04 = 0;
     m_u06 = 0;
@@ -710,14 +711,14 @@ struct Sbf00_Ctx
     int unk2c;
     int unk30;
     int unk34;
-    void FUN_00cc06f0(ArrayMember* apArr, int a2);
-    void FUN_00cc0780();
+    void hkArrayStreamWriter_nullTerminate(ArrayMember* apArr, int a2);
+    void hkArray_ScalarDeletingDestructor();
 };
 struct Sbf00_Name
 {
     int unk00;
     int unk04;
-    void FUN_00dc1680(void* apStr);
+    void hkStructureLayout_Constructor(void* apStr);
 };
 struct Sbf00_Arr24
 {
@@ -739,9 +740,9 @@ struct Sbf00_B2
     void* m_pVtbl;
     unsigned char m_bFlag;
 };
-extern int DAT_010d1508;
-extern int DAT_010d7e48;
-extern int DAT_010d7e28;
+extern int hkProcess_vftable; // src: EXE 0x010d1508 (old: DAT_010d1508)
+extern int hkStatisticsProcess_vftable; // src: EXE 0x010d7e48 (old: DAT_010d7e48)
+extern int hkStatisticsProcess_vftable_8; // src: EXE 0x010d7e28 (old: DAT_010d7e28)
 extern int hkMonitorStreamFrameInfoClass; // src: XBOX_RETAIL_PDB 0x0126c860 (old: DAT_0126c860/g_0126c860)
 extern double DAT_01017b70;
 unsigned __int64 __cdecl hkStopwatch_getTicksPerSecond();
@@ -762,15 +763,15 @@ struct SbfProc
     int unk14;
     int unk18;
     int unk1c;
-    SbfProc() : m_pVtbl(&DAT_010d1508), m_bFlag(1)
+    SbfProc() : m_pVtbl(&hkProcess_vftable), m_bFlag(1)
     {}
 };
 struct SbfBases : SbfRef, SbfProc
 {
     SbfBases()
     {
-        SbfRef::m_pVtbl = &DAT_010d7e48;
-        SbfProc::m_pVtbl = &DAT_010d7e28;
+        SbfRef::m_pVtbl = &hkStatisticsProcess_vftable;
+        SbfProc::m_pVtbl = &hkStatisticsProcess_vftable_8;
     }
 };
 struct SbfPtrs
@@ -789,21 +790,22 @@ struct SbfBytes
     SbfBytes() : m_pData(0), m_iArrayLength(0), m_uCapacity(0x80000000)
     {}
 };
-struct FUN_00ddbf00 : SbfBases
+struct hkStatisticsProcess_View3 : SbfBases // src: XBOX_RETAIL_PDB 0x82adf708 (confidence: medium) (old: FUN_00ddbf00)
 {
     SbfPtrs m_kFirst;
     SbfBytes m_kSecond;
     SbfBytes m_kThird;
-    FUN_00ddbf00(PtrArrayMember* pSource);
+    hkStatisticsProcess_View3(PtrArrayMember* pSource);
 };
 // Copies pointer elements from pSource into m_kFirst, growing its backing array when the source count exceeds capacity.
 // @fnv 0x00ddbf00
+// src: XBOX_RETAIL_PDB 0x82adf708 (confidence: medium)
 // pdb: hkStatisticsProcess::hkStatisticsProcess | hkStatisticsProcess.obj | retail, object-file run extension, low
 // pdb params: contexts
 // pdb locals: frameInfo, infoWriter, globalFixups, assertBuf, ostr
-FUN_00ddbf00::FUN_00ddbf00(PtrArrayMember* pSource)
+hkStatisticsProcess_View3::hkStatisticsProcess_View3(PtrArrayMember* pSource)
 {
-    FUN_00ddbf00* pThis = this;
+    hkStatisticsProcess_View3* pThis = this;
     ArrayMember* pSecond = (ArrayMember*)&m_kSecond;
     Sbf00_Ctx kCtx;
     kCtx.m_kSub.hkMonitorStreamAnalyzer_captureFrameDetails();
@@ -819,13 +821,13 @@ FUN_00ddbf00::FUN_00ddbf00(PtrArrayMember* pSource)
     kArr.m_pData = 0;
     kArr.m_iArrayLength = 0;
     kArr.m_uCapacity = 0x80000000;
-    kCtx.FUN_00cc06f0(pSecond, 1);
+    kCtx.hkArrayStreamWriter_nullTerminate(pSecond, 1);
     {
         Sbf00_Name kName;
-        kName.FUN_00dc1680(&DAT_010d6ae8);
+        kName.hkStructureLayout_Constructor(&DAT_010d6ae8);
         hkObjectSerialize_writeObject(&kCtx, &kName, 1, 0, &kCtx.m_kSub, &hkMonitorStreamFrameInfoClass, &kArr);
     }
-    kCtx.FUN_00cc0780();
+    kCtx.hkArray_ScalarDeletingDestructor();
     kArr.Free();
     Allocator* pAlloc = reinterpret_cast<Allocator*>(hkMemoryRouter_getInstance()->m_heap);
     unsigned int uCap = pThis->m_kFirst.m_uCapacity;
@@ -875,9 +877,9 @@ struct Elem
 }  // namespace fnv_00ddc870
 
 // @fnv 0x00ddc870
-// src: GUESS 0x00ddc870 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82ae0300 (confidence: medium)
 // pdb: hkMonitorStreamStringMap::~hkMonitorStreamStringMap | hkStatisticsProcess.obj | retail, object-file run extension, low
-void LocalVec3::ProcessEntries_00ddc870()
+void LocalVec3::hkMonitorStreamStringMap_Destructor()
 {
     using namespace fnv_00ddc870;
     hkMemoryRouter* holder = fnv_00ddc870::hkMemoryRouter_getInstance();

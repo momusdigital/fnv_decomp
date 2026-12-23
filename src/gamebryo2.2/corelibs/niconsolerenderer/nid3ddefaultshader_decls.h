@@ -6,5 +6,5 @@ extern "C" void _ReadWriteBarrier();
 #include "../../../../include/NiFixedString.h"
 
 extern NiFixedString EmptyFS;
-extern void* const DAT_010eecac[];
+extern void* const NiD3DDefaultShader_vftable[]; // src: EXE 0x010eecac (old: DAT_010eecac)
 #endif

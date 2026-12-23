@@ -112,7 +112,7 @@ template <class T> struct TreeBuildScratchArray : public hkArray<T>
     }
 };
 
-struct S00d09020_Builder
+struct hkAabbTree_View13 // src: XBOX_RETAIL_PDB 0x82a8fcb0 (old: S00d09020_Builder)
 {
     void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_build(S00d09020_Aabb* aabbs, hkpCollidable** elems, int n, hkArray<unsigned short>* out);
 };
@@ -156,12 +156,12 @@ __forceinline void S00d09020_set(S00d09020_Vec& v, float x, float y, float z, fl
     v.m_vComponents = _mm_setr_ps(x, y, z, w);
 }
 
-struct S00d09020_This
+struct hkpAabbTreeWorldManager_View16 // src: XBOX_RETAIL_PDB 0x829e8298 (old: S00d09020_This)
 {
     int unk00;
     int unk04;
     int unk08;
-    S00d09020_Builder* m_builder;
+    hkAabbTree_View13* m_builder;
     int unk10;
     int unk14;
     int unk18;
@@ -177,11 +177,11 @@ struct S00d09020_This
 // pdb: hkpAabbTreeWorldManager::buildInactiveTree | hkpAabbTreeWorldManager.obj | retail, upstream name already matches, high
 // pdb params: collidables, jobQueue, jobThreadPool
 // pdb locals: leaves, tree, aabbs, userDatas
-void S00d09020_This::hkpAabbTreeWorldManager_buildInactiveTree(hkArray<hkpCollidable*>* collidables, int jobQueue, int jobThreadPool)
+void hkpAabbTreeWorldManager_View16::hkpAabbTreeWorldManager_buildInactiveTree(hkArray<hkpCollidable*>* collidables, int jobQueue, int jobThreadPool)
 {
     union BuilderTime
     {
-        S00d09020_Builder* ptr;
+        hkAabbTree_View13* ptr;
         volatile unsigned int tick;
     } builder;
     builder.ptr = m_builder;

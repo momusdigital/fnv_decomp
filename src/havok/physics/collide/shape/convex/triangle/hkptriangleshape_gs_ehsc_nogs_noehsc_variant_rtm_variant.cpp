@@ -4,7 +4,7 @@
 // src/havok/physics/collide/shape/convex/triangle/hkptriangleshape_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/triangle/hkptriangleshape.cpp
 #include "havok/hkpTriangleShape.h"
-extern char const* const g_01268970_arg1;
+extern char const* const hkpConvexTransformShapeBaseClass_arg1;
 void __cdecl hkReferencedObject_calcContentStatistics(char const*, char const* const*);
 void __cdecl hkpTriangleShape_calcContentStatistics(char const* arg1, char const* const* arg2);
 class FUN_00d1ff10_cls : public hkpTriangleShape

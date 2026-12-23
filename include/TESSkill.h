@@ -20,7 +20,7 @@ public:
     void* DeleteThis(unsigned int flags);
     void ClearSourceFiles();
     void ResetData();
-    void InitializeData_00617e80();
+    void TESSkill_InitializeData();
 
     unsigned char data[0x34]; // src: XBOX_RETAIL_PDB +0x2c (old: formData)
 };

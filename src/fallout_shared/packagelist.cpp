@@ -81,21 +81,21 @@ TESPackage* PackageList::FindCurrentPackage(Actor* apActor)
                             yesterday = 30;
                         if (selection.schedule->Main_GameReset() == yesterday)
                             bDayOfMonth = true;
-                        int lastMonth = g_calendar.GetCurrentMonth() - 1;
+                        int lastMonth = g_calendar.GetMonth() - 1;
                         if (lastMonth < 0)
                             lastMonth = 12;
                         if (selection.schedule->PackageLocation_GetLocType() == lastMonth)
                             bCalendarMonth = true;
                     }
                     if ((selection.schedule->PackageLocation_GetLocType() == -1 ||
-                         selection.schedule->PackageLocation_GetLocType() == g_calendar.GetCurrentMonth() || bCalendarMonth) &&
+                         selection.schedule->PackageLocation_GetLocType() == g_calendar.GetMonth() || bCalendarMonth) &&
                         (selection.schedule->Main_GameReset() == 0 ||
                          selection.schedule->Main_GameReset() == g_calendar.GetGameHour() || bDayOfMonth) &&
                         (selection.schedule->GetSecondByte() == -1 || selection.package->IsScheduledForDay(false) ||
                          bDayOfWeek) &&
                         (selection.schedule->FUN_0086a460() == -1 ||
-                         IsHourInRange(selection.schedule->FUN_0086a460(), selection.schedule->FUN_00726070(),
-                                       g_calendar.GetGameTime())))
+                         TestHour(selection.schedule->FUN_0086a460(), selection.schedule->FUN_00726070(),
+                                       g_calendar.Calendar_GetHour())))
                     {
                         struct PackageTargetState
                         {
@@ -172,7 +172,7 @@ void PackageList::CollectEligiblePackages(Actor* actor, BSSimpleList<TESPackage*
     scan.year = actor->GetProcess()->GetPackedStateBits13To26();
     scan.hour = startHour;
     sortCtx.today = g_calendar.GetGameHour();
-    scan.currentMonth = g_calendar.GetCurrentMonth();
+    scan.currentMonth = g_calendar.GetMonth();
     while (scan.day)
     {
         BSSimpleList<TESPackage*>* pList = GetListOfPackages();
@@ -190,7 +190,7 @@ void PackageList::CollectEligiblePackages(Actor* actor, BSSimpleList<TESPackage*
                     if (pSchedule && (pSchedule->PackageLocation_GetLocType() == -1 || pSchedule->PackageLocation_GetLocType() <= scan.month) &&
                         (pSchedule->Main_GameReset() == 0 || pSchedule->Main_GameReset() <= scan.day) &&
                         (pSchedule->GetSecondByte() == -1 ||
-                         pSchedule->GetSecondByte() <= g_calendar.GetGameDayOfWeek()) &&
+                         pSchedule->GetSecondByte() <= g_calendar.GetDayOfTheWeek()) &&
                         (pSchedule->FUN_0086a460() == -1 || pSchedule->FUN_0086a460() < scan.hour) &&
                         pPackage != sortCtx.current && !pMissedList->IsInList(pPackage))
                     {
@@ -206,7 +206,7 @@ void PackageList::CollectEligiblePackages(Actor* actor, BSSimpleList<TESPackage*
             {
                 ++scan.day;
                 scan.hour = 0;
-                unsigned short usDaysInMonth = GetShortFromTable((signed char)scan.month);
+                unsigned short usDaysInMonth = Date_GetDaysInMonth((signed char)scan.month);
                 if (scan.day > usDaysInMonth)
                 {
                     scan.day -= usDaysInMonth;
@@ -219,7 +219,7 @@ void PackageList::CollectEligiblePackages(Actor* actor, BSSimpleList<TESPackage*
                 }
             }
             if (scan.day == sortCtx.today && scan.month == scan.currentMonth &&
-                (int)scan.hour >= (int)g_calendar.GetGameTime())
+                (int)scan.hour >= (int)g_calendar.Calendar_GetHour())
                 scan.day = 0;
         }
         else
@@ -308,7 +308,8 @@ void PackageList::InitItem(TESForm* apOwner)
 
 // Checks whether the integer hour falls within the range from start to start+duration, handling wrap-around past 23.
 // @fnv 0x0067e700
-bool IsHourInRange(int start, int duration, float hour)
+// src: XBOX_RETAIL_PDB 0x8247e4a8
+bool TestHour(int start, int duration, float hour)
 {
     struct TimeRange
     {

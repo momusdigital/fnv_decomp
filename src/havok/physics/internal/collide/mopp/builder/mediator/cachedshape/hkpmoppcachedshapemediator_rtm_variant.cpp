@@ -13,22 +13,22 @@ struct S_00d54cd0_Base
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 };
-struct S_00d54cd0_All : S_00d54cd0_Base
+struct hkpMoppCachedShapeMediator_View2 : S_00d54cd0_Base // src: XBOX_RETAIL_PDB 0x82ad6fd8 (old: S_00d54cd0_All)
 {
     void* m_data;
     int m_iElementCount;
     int m_cap;
     void* unk14;
     int unk18;
-    S_00d54cd0_All(void* shapeArray) throw();
-    ~S_00d54cd0_All() throw();
+    hkpMoppCachedShapeMediator_View2(void* shapeArray) throw();
+    ~hkpMoppCachedShapeMediator_View2() throw();
 };
-struct S_00d54cd0_Closest : S_00d54cd0_Base
+struct hkpMoppShapeMediator : S_00d54cd0_Base // src: XBOX_RETAIL_PDB 0x82ad6698 (old: S_00d54cd0_Closest)
 {
     void* unk8;
     int unkC;
-    S_00d54cd0_Closest(void* shapeArray) throw();
-    ~S_00d54cd0_Closest() throw();
+    hkpMoppShapeMediator(void* shapeArray) throw();
+    ~hkpMoppShapeMediator() throw();
 };
 struct S_00d54cd0_Input
 {
@@ -119,12 +119,12 @@ struct RecordBase
     virtual ~RecordBase() throw()
     {}
 };
-struct FUN_00dd5d90 : RecordBase
+struct hkpMoppCachedShapeMediator_View5 : RecordBase // src: EXE 0x010d7be4 (old: FUN_00dd5d90)
 {
     RecordArray m_kArray;
     int m_iExtra;
 
-    virtual ~FUN_00dd5d90() throw();
+    virtual ~hkpMoppCachedShapeMediator_View5() throw();
 };
 struct Item
 {
@@ -144,7 +144,7 @@ struct Mgr
     virtual void v10();
     virtual Item* v14(int, int*);
 };
-class FUN_00dd5cd0_cls
+class hkpMoppCachedShapeMediator // src: XBOX_RETAIL_PDB 0x82ad6d80 (old: FUN_00dd5cd0_cls)
 {
   public:
     int unk00;
@@ -181,17 +181,17 @@ struct DD5D50Source
     virtual void unk00();
     virtual int getCount();
 };
-class FUN_00dd5d50 : public DD5D50ReferencedObject
+class hkpMoppCachedShapeMediator_View4 : public DD5D50ReferencedObject // src: EXE 0x010d7be4 (old: FUN_00dd5d50)
 {
   public:
-    FUN_00dd5d50(DD5D50Source* shapeArray);
+    hkpMoppCachedShapeMediator_View4(DD5D50Source* shapeArray);
     virtual void unk00();
 
     DD5D50Array m_items;
     DD5D50Source* m_pObservedSource;
     int m_uiItemCount;
 };
-struct FUN_00dd5660_cls
+struct hkpMoppCachedShapeMediator_View3 // src: XBOX_RETAIL_PDB 0x82ad6a70 (confidence: medium) (old: FUN_00dd5660_cls)
 {
     int unk00;
     int unk04;
@@ -200,7 +200,7 @@ struct FUN_00dd5660_cls
     int unk10;
     int unk14;
     int unk18;
-    int GetUnk18_00dd5660();
+    int getNumPrimitives();
 };
 void __cdecl ResizeAudioStream(hkMemoryAllocator* mem, void* array, int sizeElem);
 struct Src_00dd5b00
@@ -240,7 +240,7 @@ struct Vec_00dd5b00
     int m_iArrayLength;
     unsigned int m_uCapFlags;
 };
-struct Obj_00dd5b00
+struct hkpMoppCachedShapeMediator_View6 // src: XBOX_RETAIL_PDB 0x82ad6d80 (old: Obj_00dd5b00)
 {
     int unk00;
     int unk04;
@@ -259,17 +259,17 @@ inline float Dot3_00dd5b00(const __m128& a, const __m128& b)
     _mm_store_ss(&f, s);
     return f;
 }
-struct FUN_00dd5de0
+struct hkpMoppCachedShapeMediator_View // src: XBOX_RETAIL_PDB 0x82ad7048 (old: FUN_00dd5de0)
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00dd5de0();
-    virtual ~FUN_00dd5de0();
+    hkpMoppCachedShapeMediator_View();
+    virtual ~hkpMoppCachedShapeMediator_View();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00dd5de0* b = static_cast<FUN_00dd5de0*>(p);
+        hkpMoppCachedShapeMediator_View* b = static_cast<hkpMoppCachedShapeMediator_View*>(p);
         reinterpret_cast<hkMemoryAllocator*>(hkMemoryRouter_getInstance()->m_heap)->bufFree(p, static_cast<int>(b->m_usMemSizeAndFlags));
     }
 };
@@ -302,7 +302,7 @@ struct Entry
     int unk10;
 };
 
-struct IntervalSet : Obj_00dd5b00
+struct IntervalSet : hkpMoppCachedShapeMediator_View6
 {
 
     void GetRange(const Entry& e, int axis, float& lo, float& hi) const
@@ -348,7 +348,7 @@ struct Lst
     int a;
     Ent e[1];
 };
-struct CachedRangeMediator : Obj_00dd5b00
+struct CachedRangeMediator : hkpMoppCachedShapeMediator_View6
 {
     void __thiscall hkpMoppCachedShapeMediator_findExtents(int direction, int directionIndex, Lst* primitives, int numPrimitives, float* absMinOut, float* absMaxOut);
 };

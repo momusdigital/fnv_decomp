@@ -26,7 +26,7 @@ class CombatGoal
 {
   public:
     bool FUN_009843b0(class CombatStateValues* values);
-    BSSimpleList<UnsignedIdHandle*>* FUN_00717e50();  // declared for the original code
+    BSSimpleList<UnsignedIdHandle*>* FOHUDEffectManager_GetPacker();  // declared for the original code
 
   public:
     enum COMBAT_GOAL

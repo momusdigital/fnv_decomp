@@ -52,12 +52,12 @@ public:
     void Destroy();
     void CopyBookData(TESForm* apCopy);
     BookData* Sky_GetSunLightSpecularColor();
-    bool Compare_00514f50(TESForm* apCompare);
-    unsigned short GetSaveSize_00515220(unsigned int flags);
-    void SaveGame_00515290(unsigned int flags);
-    void LoadGame_005152e0(unsigned int flags, unsigned int currentFlags);
-    void SaveGame_00515340(BGSSaveFormBuffer* apSaveGameBuffer);
-    void LoadGame_005153a0(BGSLoadFormBuffer* apLoadGameBuffer);
+    bool TESObjectBOOK_Compare(TESForm* apCompare);
+    unsigned short TESObjectBOOK_GetSaveSize(unsigned int flags);
+    void TESObjectBOOK_SaveGame(unsigned int flags);
+    void TESObjectBOOK_LoadGame(unsigned int flags, unsigned int currentFlags);
+    void TESObjectBOOK_SaveGame_2(BGSSaveFormBuffer* apSaveGameBuffer);
+    void TESObjectBOOK_LoadGame_2(BGSLoadFormBuffer* apLoadGameBuffer);
     bool TESObjectBOOK_GetScroll();
 
     BookData Data;

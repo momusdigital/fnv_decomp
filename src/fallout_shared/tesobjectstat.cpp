@@ -85,38 +85,38 @@ bool TESObjectSTAT::Load(TESFile* apFile)
 void _Deallocate(void*);
 struct Standin
 {
-    void FUN_0051b200();
+    void TESObjectSTAT_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_0051b200, then deallocates this when flags has bit 0 set, and returns this.
+// Calls TESObjectSTAT_Destructor, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0051b1d0
 // pdb: TESObjectSTAT::`scalar deleting destructor' | TESObjectSTAT.obj | retail, vtable slot, high
 void* Standin::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_0051b200();
+    TESObjectSTAT_Destructor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_004855a0_shell
+struct TESForm_View7 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0_shell)
 {
     void M();
     void BeginFormRecord();
 };
-struct FUN_00485680_shell
+struct TESForm_View72 // src: XBOX_RETAIL_PDB 0x822cbea8 (old: FUN_00485680_shell)
 {
     void M();
     void FinishFormRecord();
 };
-struct S_0048a520_shell
+struct TESModelTextureSwap_View8 // src: XBOX_RETAIL_PDB 0x822d1968 (old: S_0048a520_shell)
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_4(unsigned int, unsigned int);
 
-struct FUN_0051b4b0_shell : public FUN_004855a0_shell
+struct TESObjectSTAT_View2 : public TESForm_View7 // src: XBOX_RETAIL_PDB 0x823413b0 (old: FUN_0051b4b0_shell)
 {
     void TESObjectSTAT_SaveAlt();
 };
@@ -125,17 +125,17 @@ struct FUN_0051b4b0_shell : public FUN_004855a0_shell
 // src: COMMUNITY 0x0051b4b0
 // pdb: TESObjectSTAT::Save | TESObjectSTAT.obj | retail, vtable slot, high
 // pdb locals: itempint
-void FUN_0051b4b0_shell::TESObjectSTAT_SaveAlt()
+void TESObjectSTAT_View2::TESObjectSTAT_SaveAlt()
 {
-    ((FUN_004855a0_shell*)this)->M();
-    ((S_0048a520_shell*)((char*)this + 0x30))->ProcessAndFreeData(0x4C444F4D, 0x54444F4D, 0x53444F4D);
+    ((TESForm_View7*)this)->M();
+    ((TESModelTextureSwap_View8*)((char*)this + 0x30))->ProcessAndFreeData(0x4C444F4D, 0x54444F4D, 0x53444F4D);
     TESForm_AddChunk_3(0x53555242, *(unsigned char*)((char*)this + 0x50));
     if (*(unsigned int*)((char*)this + 0x54))
     {
         unsigned int id = ((TESForm*)(*(unsigned int*)((char*)this + 0x54)))->GetFormID();
-        TESForm_AddChunk_00485910(0x4D414E52, id);
+        TESForm_AddChunk_4(0x4D414E52, id);
     }
-    ((FUN_00485680_shell*)this)->M();
+    ((TESForm_View72*)this)->M();
 }
 
 struct FUN_005e79a0_t
@@ -172,7 +172,7 @@ void __cdecl _FNV_Warning(char*, unsigned int, char*, unsigned int);
 struct TESObjectSTAT_shell : public TESForm
 {
     void TESObjectSTAT_InitItem();
-    void FUN_0048aa80(TESForm*);
+    void TESModelTextureSwap_InitItem(TESForm*);
 };
 
 // @fnv 0x0051b530
@@ -186,7 +186,7 @@ void TESObjectSTAT_shell::TESObjectSTAT_InitItem()
     if (IsFormInitialized())
         return;
 
-    reinterpret_cast<TESObjectSTAT_shell*>(reinterpret_cast<unsigned char*>(this) + 0x30)->FUN_0048aa80(this);
+    reinterpret_cast<TESObjectSTAT_shell*>(reinterpret_cast<unsigned char*>(this) + 0x30)->TESModelTextureSwap_InitItem(this);
 
     itempint =
         reinterpret_cast<unsigned int>(*reinterpret_cast<TESSound**>(reinterpret_cast<unsigned char*>(this) + 0x54));
@@ -217,14 +217,15 @@ struct ModelTextureBase
 {
     virtual ~ModelTextureBase();
 };
-struct FUN_0051b200 : ObjectFormBase, ModelTextureBase
+struct TESObjectSTAT_View : ObjectFormBase, ModelTextureBase // src: XBOX_RETAIL_PDB 0x82341138 (old: FUN_0051b200)
 {
-    virtual ~FUN_0051b200();
+    virtual ~TESObjectSTAT_View();
     void FUN_00483710();
 };
 // @fnv 0x0051b200
+// src: XBOX_RETAIL_PDB 0x82341138
 // pdb: TESObjectSTAT::~TESObjectSTAT | TESObjectSTAT.obj | retail, object-file run extension, high
-FUN_0051b200::~FUN_0051b200()
+TESObjectSTAT_View::~TESObjectSTAT_View()
 {
     FUN_00483710();
 }

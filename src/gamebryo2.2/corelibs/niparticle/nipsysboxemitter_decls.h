@@ -1,6 +1,6 @@
 
 #include "../../../../include/NiColorA.h"
-extern NiColorA DAT_011a9be0;
+extern NiColorA NiColorA_WHITE; // src: XBOX_RETAIL_PDB 0x83043c1c (old: DAT_011a9be0)
 class NiPSysPositionModifier
 {
   public:

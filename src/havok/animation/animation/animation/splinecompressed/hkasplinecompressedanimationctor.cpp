@@ -16,10 +16,10 @@ typedef ::__m128 LocalM128;
 extern "C" LocalM128 _mm_load_ps(float const* p);
 extern "C" void _mm_store_ps(float* p, LocalM128 a);
 
-struct __declspec(align(16)) FUN_005611c0_t
+struct __declspec(align(16)) hkQuaternion_View5 // src: XBOX_DEBUG_PDB 0x826eb200 (old: FUN_005611c0_t)
 {
     float x, y, z, w;
-    FUN_005611c0_t(const FUN_005611c0_t& o)
+    hkQuaternion_View5(const hkQuaternion_View5& o)
     {
         *(LocalM128*)&x = *(const LocalM128*)&o.x;
     }
@@ -39,7 +39,7 @@ extern int DAT_010eb3d0[];
 
 struct VecArray
 {
-    FUN_005611c0_t* m_data;
+    hkQuaternion_View5* m_data;
 };
 
 // pdb: structure Writer, size 0x74 (here 0x7c), 8 members
@@ -48,15 +48,15 @@ struct Writer
     char pad[0x74];
     Buffer m_buf;
 
-    void ProcessEntries_00e319e0(unsigned char flags, int type, const FUN_005611c0_t* v, int last, const VecArray* arr);
+    void hkaSplineCompressedAnimation_writeRotation(unsigned char flags, int type, const hkQuaternion_View5* v, int last, const VecArray* arr);
 };
 
 // @fnv 0x00e319e0
-// src: GUESS 0x00e319e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b43300
 // pdb: hkaSplineCompressedAnimation::writeRotation | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb params: mask, type, mean, n, P
 // pdb locals: assertBuf, ostr, q
-void Writer::ProcessEntries_00e319e0(unsigned char flags, int type, const FUN_005611c0_t* apVec, int last,
+void Writer::hkaSplineCompressedAnimation_writeRotation(unsigned char flags, int type, const hkQuaternion_View5* apVec, int last,
                           const VecArray* apVecArray)
 {
     if (flags & 0xf0)
@@ -65,7 +65,7 @@ void Writer::ProcessEntries_00e319e0(unsigned char flags, int type, const FUN_00
         int size = DAT_010eb3d0[type];
         for (int i = 0; i <= last; i++)
         {
-            FUN_005611c0_t t = apVecArray->m_data[i];
+            hkQuaternion_View5 t = apVecArray->m_data[i];
             t.hkQuaternion_normalize();
             hkaSplineCompressedAnimation_writeZeros(size, &m_buf);
             CallHandlerByIndex(type, (int)&t, (int)(m_buf.m_data + m_buf.m_iElementCount - size));
@@ -75,7 +75,7 @@ void Writer::ProcessEntries_00e319e0(unsigned char flags, int type, const FUN_00
     {
         hkaSplineCompressedAnimation_writeAlignQuaternion(type, &m_buf);
         int size = DAT_010eb3d0[type];
-        FUN_005611c0_t t = *apVec;
+        hkQuaternion_View5 t = *apVec;
         t.hkQuaternion_normalize();
         hkaSplineCompressedAnimation_writeZeros(size, &m_buf);
         CallHandlerByIndex(type, (int)&t, (int)(m_buf.m_data + m_buf.m_iElementCount - size));
@@ -124,7 +124,7 @@ hkMemory& alloc = reinterpret_cast<hkMemory&>(sharedAlloc);
 typedef hkArrayBase<float> S_00e31ca0_FloatArray;
 void WriteUInt16ToBuffer(int v, S_00e31ca0_ByteArray& out);
 void AppendChar(int v, S_00e31ca0_ByteArray& out);
-struct S_00e31ca0
+struct hkaSplineCompressedAnimation_View4 // src: XBOX_RETAIL_PDB 0x82b43798 (confidence: medium) (old: S_00e31ca0)
 {
     int unk0;
     int unk4;
@@ -162,7 +162,7 @@ struct S_00e31ca0
 // pdb: hkaSplineCompressedAnimation::writeKnots | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb params: n, p, U
 // pdb locals: assertBuf, ostr
-void S_00e31ca0::AppendScaledValues(int aiFirst, int aiSecond, S_00e31ca0_FloatArray& arValues)
+void hkaSplineCompressedAnimation_View4::AppendScaledValues(int aiFirst, int aiSecond, S_00e31ca0_FloatArray& arValues)
 {
     int last = aiFirst + aiSecond + 1;
     WriteUInt16ToBuffer(aiFirst, m_out);
@@ -252,10 +252,10 @@ class E32C80Base
     int unk40;
 };
 
-class FUN_00e32c80 : public E32C80Base
+class hkaSplineCompressedAnimation_View3 : public E32C80Base // src: EXE 0x010de0ec (old: FUN_00e32c80)
 {
   public:
-    FUN_00e32c80(void* info, void* arg1, void* arg2);
+    hkaSplineCompressedAnimation_View3(void* info, void* arg1, void* arg2);
     virtual void unk00();
 
     void init(void* info, void* arg1, void* arg2);
@@ -269,10 +269,11 @@ class FUN_00e32c80 : public E32C80Base
 
 // Constructs the object by forwarding info, arg1 and arg2 to init after initializing the E32C80Base base with info.
 // @fnv 0x00e32c80
+// src: XBOX_RETAIL_PDB 0x82b44968
 // pdb: hkaSplineCompressedAnimation::hkaSplineCompressedAnimation | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb params: raw, trackParams, animationParams
 // pdb locals: ptcp
-FUN_00e32c80::FUN_00e32c80(void* info, void* arg1, void* arg2) : E32C80Base(info)
+hkaSplineCompressedAnimation_View3::hkaSplineCompressedAnimation_View3(void* info, void* arg1, void* arg2) : E32C80Base(info)
 {
     init(info, arg1, arg2);
 }
@@ -305,24 +306,25 @@ struct Struct28
     char data[28];
 };
 
-struct FUN_00e32cf0_Class
+struct hkaSplineCompressedAnimation_PerTrackCompressionParams // src: XBOX_RETAIL_PDB 0x82b449f8 (old: FUN_00e32cf0_Class)
 {
     hkArray<Struct28> arr1;
     hkArray<int> arr2;
     hkArray<int> arr3;
 
-    ~FUN_00e32cf0_Class() throw();
+    ~hkaSplineCompressedAnimation_PerTrackCompressionParams() throw();
 };
 
 // Destructor for a container holding three hkArray members; the arrays are destroyed by their own destructors.
 // @fnv 0x00e32cf0
+// src: XBOX_RETAIL_PDB 0x82b449f8
 // pdb: hkaSplineCompressedAnimation::PerTrackCompressionParams::~PerTrackCompressionParams | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkaSplineCompressedAnimation::readAlignQuaternion
-FUN_00e32cf0_Class::~FUN_00e32cf0_Class() throw()
+hkaSplineCompressedAnimation_PerTrackCompressionParams::~hkaSplineCompressedAnimation_PerTrackCompressionParams() throw()
 {}
 
-void __cdecl Object_UpdateFields_00e31740(unsigned char a, unsigned int b, char** pp);
-void __cdecl Object_UpdateFields_00e31780(unsigned char a, unsigned int b, char** pp);
+void __cdecl hkaSplineCompressedAnimation_handleEndianScalar(unsigned char a, unsigned int b, char** pp);
+void __cdecl hkaSplineCompressedAnimation_handleEndianRotation(unsigned char a, unsigned int b, char** pp);
 
 union e319Rec
 {
@@ -346,7 +348,7 @@ union e319Tail
     } f;
 };
 
-struct e319Cls
+struct hkaSplineCompressedAnimation_View5 // src: XBOX_RETAIL_PDB 0x82b430d0 (old: e319Cls)
 {
     char pad[0x10];
     int m_10;
@@ -368,7 +370,7 @@ struct e319Cls
 // src: HAVOK_LIB 0x00e31900
 // pdb: hkaSplineCompressedAnimation::handleEndian | hkaSplineCompressedAnimationCtor.obj | retail, upstream name already matches, high
 // pdb locals: data, rotq, scaq, posq, fltq, fltm
-void e319Cls::hkaSplineCompressedAnimation_handleEndian()
+void hkaSplineCompressedAnimation_View5::hkaSplineCompressedAnimation_handleEndian()
 {
     if (m_80 == 0)
         return;
@@ -380,14 +382,14 @@ void e319Cls::hkaSplineCompressedAnimation_handleEndian()
         {
             e319Rec rec;
             rec.raw = *pSrc++;
-            Object_UpdateFields_00e31740(*pSrc++, rec.f.lo, &p);
-            Object_UpdateFields_00e31780(*pSrc++, rec.f.mid, &p);
-            Object_UpdateFields_00e31740(*pSrc++, rec.f.hi, &p);
+            hkaSplineCompressedAnimation_handleEndianScalar(*pSrc++, rec.f.lo, &p);
+            hkaSplineCompressedAnimation_handleEndianRotation(*pSrc++, rec.f.mid, &p);
+            hkaSplineCompressedAnimation_handleEndianScalar(*pSrc++, rec.f.hi, &p);
         }
         for (int iTail = 0; iTail < m_14; iTail++)
         {
             unsigned char ucTail = *pSrc++;
-            Object_UpdateFields_00e31740((unsigned char)(ucTail & 0xf9), (ucTail >> 1) & 3, &p);
+            hkaSplineCompressedAnimation_handleEndianScalar((unsigned char)(ucTail & 0xf9), (ucTail >> 1) & 3, &p);
         }
     }
 }
@@ -476,23 +478,24 @@ struct BaseL
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     int unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40;
 };
-struct FUN_00e32af0 : BaseL
+struct hkaSplineCompressedAnimation_View2 : BaseL // src: EXE 0x010de0ec (old: FUN_00e32af0)
 {
     ArrLLocalForm<int> m_arr44;
     ArrLLocalForm<int> m_arr50;
     ArrLLocalForm<int> m_arr5c;
     ArrLLocalForm<int> m_arr68;
     ArrLLocalForm<int> m_arr74;
-    FUN_00e32af0(SrcL* src, const Elem28L* elem, void* arg3) throw();
+    hkaSplineCompressedAnimation_View2(SrcL* src, const Elem28L* elem, void* arg3) throw();
     void InitL(SrcL* src, LocalArraysL* arrays, void* arg3) throw();
 };
 
 // Builds temporary arrays from src counts and elem, zero-fills them, then calls InitL to initialize the object.
 // @fnv 0x00e32af0
+// src: XBOX_RETAIL_PDB 0x82b44768
 // pdb: hkaSplineCompressedAnimation::hkaSplineCompressedAnimation | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb params: raw, trackParams, animationParams
 // pdb locals: ptcp
-FUN_00e32af0::FUN_00e32af0(SrcL* pSource, const Elem28L* elem, void* arg3) throw() : BaseL(pSource)
+hkaSplineCompressedAnimation_View2::hkaSplineCompressedAnimation_View2(SrcL* pSource, const Elem28L* elem, void* arg3) throw() : BaseL(pSource)
 {
     LocalArraysL arrays;
     arrays.m_pElements.pushBack(*elem);

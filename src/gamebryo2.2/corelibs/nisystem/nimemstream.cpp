@@ -154,7 +154,7 @@ struct NiAlloc
     void __thiscall MemoryManager_Deallocate(void* apMem);
 };
 extern NiAlloc DAT_011f6238;
-void __cdecl _NiFree_00aa10f0(void* ptr);
+void __cdecl _NiFree_2(void* ptr);
 
 extern void* NiMemStream_vftable[];
 
@@ -168,7 +168,7 @@ void* __fastcall DestroyNiMemStream(NiMemStream* stream, void*, unsigned int fla
     *(void***)stream = NiMemStream_vftable;
     if (!stream->m_bFlag20 && !stream->m_bFlag21)
     {
-        _NiFree_00aa10f0(stream->m_pBuffer);
+        _NiFree_2(stream->m_pBuffer);
     }
     stream->NiBinaryStream::~NiBinaryStream();
     if (flags & 1)

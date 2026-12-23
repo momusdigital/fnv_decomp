@@ -12,8 +12,8 @@ class hkpDashpotAction : public hkpBinaryAction
 {
 public:
     __declspec(noinline) hkpDashpotAction* hkpDashpotAction_ctor(int entityA, int entityB, int userData);
-    hkpAction* clone_00d4d9d0(const hkArray<hkpEntity*>& newEntities, const hkArray<hkpEntity*>& newPhantoms);
-    void applyAction_00d4da60(hkPadSpu<const hkStepInfo*> stepInfo);
+    hkpAction* clone(const hkArray<hkpEntity*>& newEntities, const hkArray<hkpEntity*>& newPhantoms);
+    void applyAction(hkPadSpu<const hkStepInfo*> stepInfo);
 
     hkVector4 m_point[2]; // src: XBOX_RETAIL_PDB +0x20 (old: m_kPoint)
     hkReal m_strength; // src: XBOX_RETAIL_PDB +0x40 (old: m_fSpringStrength)

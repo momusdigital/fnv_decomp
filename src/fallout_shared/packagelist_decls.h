@@ -19,16 +19,16 @@ class DurationData
 class Calendar
 {
   public:
-    int GetCurrentMonth();
+    int GetMonth();
     char GetGameHour();
-    float GetGameTime();
-    int GetGameDayOfWeek();
+    float Calendar_GetHour();
+    int GetDayOfTheWeek();
 };
 extern Calendar g_calendar;
 extern const char* g_packageTypeNames[];
 Actor* Interface_GetTargetREFR();
-bool IsHourInRange(int, int, float);
-unsigned short GetShortFromTable(int);
+bool TestHour(int, int, float);
+unsigned short Date_GetDaysInMonth(int);
 const char* PrepareScriptMessage(const char*, bool);
 void DebugLog(const char*, ...);
 extern "C" int __cdecl sprintf(char*, const char*, ...);

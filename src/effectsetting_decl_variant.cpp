@@ -25,7 +25,7 @@ enum
 };
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_4(unsigned int, unsigned int);
 
 // @fnv 0x00407300
 // src: COMMUNITY 0x00407300
@@ -34,8 +34,8 @@ void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
 void EffectSetting::SaveAlt()
 {
     BeginFormRecord();
-    TESFullName::Save_00487010();
-    TESDescription::Save_00482cb0();
+    TESFullName::TESFullName_Save();
+    TESDescription::TESDescription_Save();
     TESIcon::Save(CHUNK_ICON);
     TESModel::WriteToBuffer(CHUNK_MODL, CHUNK_MODT);
 
@@ -75,7 +75,7 @@ void EffectSetting::SaveAlt()
     EffectSetting* savedPkEffect;
     for (BSSimpleList<EffectSetting*>* pkIter = &counterEffects; pkIter && (savedPkEffect = pkIter->GetItem()) != 0;
          pkIter = pkIter->GetNext())
-        TESForm_AddChunk_00485910(CHUNK_ESCE, static_cast<const TESForm*>(savedPkEffect)->GetFormID());
+        TESForm_AddChunk_4(CHUNK_ESCE, static_cast<const TESForm*>(savedPkEffect)->GetFormID());
 
     FinishFormRecord();
 }

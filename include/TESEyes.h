@@ -35,5 +35,5 @@ public:
     void SaveEyes();
     void Destroy();
     void* ReleaseIfFlagged(unsigned int flags);
-    void InitializeData_005fc1b0();
+    void TESEyes_InitializeData();
 };

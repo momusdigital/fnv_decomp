@@ -63,7 +63,7 @@ struct Callback
     virtual void unk04();
     virtual void update(void* entries, int bytes);
 };
-struct FUN_00dc3b60_class
+struct hkMapBase_View8 // src: XBOX_RETAIL_PDB 0x82ac06f0 (confidence: medium) (old: FUN_00dc3b60_class)
 {
     void** entries;
     unsigned int flags;
@@ -73,7 +73,7 @@ struct FUN_00dc3b60_class
 };
 // Calls ResetEntries, then if the high flag bit is clear, invokes callback->update with entries and (count + 1) * 12 bytes.
 // @fnv 0x00dc3b60
-void FUN_00dc3b60_class::NotifyCallback(Callback* callback)
+void hkMapBase_View8::NotifyCallback(Callback* callback)
 {
     ResetEntries();
     if ((flags & 0x80000000) == 0)
@@ -86,7 +86,7 @@ struct S_00dc3b90_Pair
     unsigned __int64 val;
 };
 
-struct S_00dc3b90
+struct hkMapBase_View11 // src: XBOX_RETAIL_PDB 0x82ac0760 (old: S_00dc3b90)
 {
     S_00dc3b90_Pair* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -99,7 +99,7 @@ struct S_00dc3b90
 // @fnv 0x00dc3b90
 // pdb: hkMapBase<hkDataObject::Handle,hkDataObject::Handle,Copier::HandleOps>::get | hkDataObjectUtil.obj | retail, call graph, medium
 // pdb params: key, out
-int S_00dc3b90::LookupValue(unsigned __int64 key, unsigned __int64* out)
+int hkMapBase_View11::LookupValue(unsigned __int64 key, unsigned __int64* out)
 {
     int i = FindEntry(key);
     if (i <= m_iPairCount)
@@ -185,7 +185,7 @@ struct S_00dc3ce0_ArrayLocalForm
     }
 };
 
-struct S_00dc3ce0
+struct hkPackfileData_View12 // src: XBOX_RETAIL_PDB 0x82ac09b0 (old: S_00dc3ce0)
 {
     int unk0;
     int unk4;
@@ -211,7 +211,7 @@ struct S_00dc3ce0
 // @fnv 0x00dc3ce0
 // pdb: hkPackfileData::addChunk | hkDataObjectUtil.obj | retail, object-file run extension, low
 // pdb params: p, n, c
-void S_00dc3ce0::AddEntry(int aiFirst, int aiSecond, int aiThird)
+void hkPackfileData_View12::AddEntry(int aiFirst, int aiSecond, int aiThird)
 {
     m_entries.pushBack(S_00dc3ce0_Entry(aiFirst, aiSecond, aiThird));
 }
@@ -243,24 +243,24 @@ struct GlobalObj_cls
     virtual int v10();
 };
 
-extern GlobalObj_cls* DAT_01268b08;
+extern GlobalObj_cls* hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
 
 extern "C" int __cdecl hkDataObjectUtil_toObjectWithRegistry(int a1, int classReg, int typeReg);
 
-// Calls v0c on DAT_01268b08, then passes a1, obj->v10() and that result to FUN_00dc32c0 and returns its result.
+// Calls v0c on hkSingleton_s_instance_5, then passes a1, obj->v10() and that result to FUN_00dc32c0 and returns its result.
 // @fnv 0x00dc3500
-// src: GUESS 0x00dc3500 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83698f90
 // pdb: hkDataObjectUtil::toObject | hkDataObjectUtil.obj | debug, object-file run extension, low
 // pdb params: src
-int __cdecl Object_ProcessAndReturnValue_00dc3500(int a1)
+int __cdecl hkDataObjectUtil_toObject(int a1)
 {
-    GlobalObj_cls* obj = DAT_01268b08;
-    int r1 = DAT_01268b08->v0c();
+    GlobalObj_cls* obj = hkSingleton_s_instance_5;
+    int r1 = hkSingleton_s_instance_5->v0c();
     return hkDataObjectUtil_toObjectWithRegistry(a1, obj->v10(), r1);
 }
 
 namespace fnv_00dc3530 {
-extern int DAT_01268b08;
+extern int hkSingleton_s_instance_5; // src: XBOX_RETAIL_PDB 0x830ff1a0 (old: DAT_01268b08)
 
 int __cdecl hkDataObjectUtil_toResourceWithRegistry(int a1, int classReg);
 
@@ -277,7 +277,7 @@ struct SvcHolder_b0466
 // src: GUESS 0x00dc3530 (confidence: low)
 int __cdecl hkDataObjectUtil_toResourceWithRegistry_UpdateState_00dc3530(int a1)
 {
-    SvcHolder_b0466* svc = (SvcHolder_b0466*)DAT_01268b08;
+    SvcHolder_b0466* svc = (SvcHolder_b0466*)hkSingleton_s_instance_5;
     int r = svc->unk10();
     return hkDataObjectUtil_toResourceWithRegistry(a1, r);
 }
@@ -327,8 +327,8 @@ struct CT
 void* __cdecl hkMemoryRouter_getInstance();
 
 // @fnv 0x00dc3550
-// src: GUESS 0x00dc3550 (confidence: low)
-int hkMemoryRouter_getInstance_UpdateState_00dc3550(CT ct)
+// src: XBOX_RETAIL_PDB 0x82ac0008
+int hkDataObjectUtil_deepCopyWorld(CT ct)
 {
     Rec home;
     home.f1 = ct.f1;
@@ -416,7 +416,7 @@ int DC3600Map::InsertKeyValue(DC3600Allocator& alloc, DC3600Key key, int val)
     return isNewKey;
 }
 
-struct FUN_00dc36b0_cls
+struct hkMapBase_View28 // src: XBOX_RETAIL_PDB 0x82ac0190 (old: FUN_00dc36b0_cls)
 {
     struct HashEntry
     {
@@ -434,7 +434,7 @@ struct FUN_00dc36b0_cls
 
 // Probes the hash table for the entry matching aKey0 and aKey1, returning its value or aDefault when not found.
 // @fnv 0x00dc36b0
-unsigned int FUN_00dc36b0_cls::Lookup(unsigned int aKey0, unsigned int aKey1, unsigned int aDefault)
+unsigned int hkMapBase_View28::Lookup(unsigned int aKey0, unsigned int aKey1, unsigned int aDefault)
 {
     unsigned int mask = m_uMask;
     if ((int)mask > 0)
@@ -463,7 +463,7 @@ unsigned int FUN_00dc36b0_cls::Lookup(unsigned int aKey0, unsigned int aKey1, un
 struct Wrapper
 {
     void __thiscall ProcessEntries_00dc3bd0(int first, int count);
-    void __thiscall ProcessEntries_00dc39b0(int, int);
+    void __thiscall hkMapBase_resizeTable(int, int);
 };
 // @fnv 0x00dc3bd0
 // src: GUESS 0x00dc3bd0 (confidence: low)
@@ -473,7 +473,7 @@ void __thiscall Wrapper::ProcessEntries_00dc3bd0(int first, int count)
     int capacity = 8;
     while (capacity < needed)
         capacity += capacity;
-    ProcessEntries_00dc39b0(first, capacity);
+    hkMapBase_resizeTable(first, capacity);
 }
 
 struct DC3BF0Allocator
@@ -548,7 +548,7 @@ inline DC43A0Allocator& GetHeap(hkMemoryRouter& holder)
 
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-struct DC43A0ReferencedObject
+struct hkReferencedObject_View18 // src: XBOX_RETAIL_PDB 0x8295f080 (old: DC43A0ReferencedObject)
 {
     void removeReference() const;
 };
@@ -565,27 +565,27 @@ template <typename T> struct DC43A0RefPtr
     }
 };
 
-struct DC43A0MapA
+struct hkMapBase_View20 // src: XBOX_RETAIL_PDB 0x82ac06f0 (confidence: medium) (old: DC43A0MapA)
 {
     void* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
     void ClearAndRelease(DC43A0Allocator& alloc);
-    ~DC43A0MapA()
+    ~hkMapBase_View20()
     {
         ClearAndRelease(GetHeap(hkMemoryRouter_getInstance()));
     }
 };
 
-struct DC43A0MapB
+struct hkMapBase_View21 // src: XBOX_RETAIL_PDB 0x829853a8 (confidence: medium) (old: DC43A0MapB)
 {
     void* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
     void ClearAndRelease(DC43A0Allocator& alloc);
-    ~DC43A0MapB()
+    ~hkMapBase_View21()
     {
         ClearAndRelease(GetHeap(hkMemoryRouter_getInstance()));
     }
@@ -614,22 +614,23 @@ template<> __forceinline hkArray<fnv_00dc43a0::DC43A0Pair>::~hkArray()
 namespace fnv_00dc43a0 {
 
 
-struct FUN_00dc43a0
+struct Copier_View5 // src: XBOX_RETAIL_PDB 0x82ac1148 (old: FUN_00dc43a0)
 {
-    DC43A0RefPtr<DC43A0ReferencedObject> m_pHeadNode;
-    DC43A0RefPtr<DC43A0ReferencedObject> m_iSecondInteger;
+    DC43A0RefPtr<hkReferencedObject_View18> m_pHeadNode;
+    DC43A0RefPtr<hkReferencedObject_View18> m_iSecondInteger;
     int unk08;
-    DC43A0MapB m_mapB;
-    DC43A0MapA m_mapA;
+    hkMapBase_View21 m_mapB;
+    hkMapBase_View20 m_mapA;
     DC43A0PairArray m_pairs;
 
-    ~FUN_00dc43a0() throw();
+    ~Copier_View5() throw();
 };
 
 // Destructor that destroys the two reference pointers, both maps and the pair array in reverse declaration order.
 // @fnv 0x00dc43a0
+// src: XBOX_RETAIL_PDB 0x82ac1148
 // pdb: Copier::~Copier | hkDataObjectUtil.obj | retail, call graph, high
-FUN_00dc43a0::~FUN_00dc43a0() throw()
+Copier_View5::~Copier_View5() throw()
 {}
 }  // namespace fnv_00dc43a0
 
@@ -639,7 +640,7 @@ hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
 struct ObjectRef
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
 struct SubRecord
@@ -652,7 +653,7 @@ struct SubRecord
     void hkMapBase_hkDataObject_Handle_void_Copier_HandleOps_resizeTable(int aiValue, int aiZero);
 };
 
-struct FUN_00dc4f20_cls
+struct Copier_View6 // src: XBOX_RETAIL_PDB 0x82ac1e28 (old: FUN_00dc4f20_cls)
 {
     ObjectRef* m_pReference;
     int m_i04;
@@ -663,18 +664,18 @@ struct FUN_00dc4f20_cls
     int unk28;
     unsigned int m_uFlags2c;
 
-    FUN_00dc4f20_cls* Copier_ctor(ObjectRef* creg, int allocatedOnHeap);
+    Copier_View6* Copier_ctor(ObjectRef* creg, int allocatedOnHeap);
 };
 
 // @fnv 0x00dc4f20
 // src: XBOX_RETAIL_PDB 0x00dc4f20
 // pdb: Copier::Copier | hkDataObjectUtil.obj | retail, call graph, high
 // pdb params: creg, allocatedOnHeap
-FUN_00dc4f20_cls* FUN_00dc4f20_cls::Copier_ctor(ObjectRef* creg, int allocatedOnHeap)
+Copier_View6* Copier_View6::Copier_ctor(ObjectRef* creg, int allocatedOnHeap)
 {
     if (creg != 0)
     {
-        creg->FUN_00c90510();
+        creg->hkReferencedObject_addReference();
     }
 
     m_pReference = creg;
@@ -718,14 +719,14 @@ inline S_00dc58a0_Alloc& GetBufferAllocator(hkMemoryRouter& holder)
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
-struct S_00dc58a0_Obj
+struct hkDataClass_View12 // src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium) (old: S_00dc58a0_Obj)
 {
     int unk0;
-    ~S_00dc58a0_Obj() throw();
+    ~hkDataClass_View12() throw();
 };
-struct S_00dc58a0_Src
+struct hkDataObject_View13 // src: XBOX_RETAIL_PDB 0x82ab4810 (old: S_00dc58a0_Src)
 {
-    S_00dc58a0_Obj GetObjectValue();
+    hkDataClass_View12 GetObjectValue();
 };
 struct S_00dc58a0_Item
 {
@@ -750,11 +751,11 @@ struct S_00dc58a0_Arr
     }
 };
 
-struct FUN_00dc58a0_cls
+struct Cloner_View // src: XBOX_RETAIL_PDB 0x82ac0fb8 (old: FUN_00dc58a0_cls)
 {
-    void Cloner_getClassMemberInfos(S_00dc58a0_Arr& out, const S_00dc58a0_Obj& a, const S_00dc58a0_Obj& b) throw();
-    void Cloner_copyValue(S_00dc58a0_Src* a, S_00dc58a0_Src* b, S_00dc58a0_Item* item) throw();
-    void Cloner_copyObjectMembers(S_00dc58a0_Src* dstObject, S_00dc58a0_Src* srcObject) throw();
+    void Cloner_getClassMemberInfos(S_00dc58a0_Arr& out, const hkDataClass_View12& a, const hkDataClass_View12& b) throw();
+    void Cloner_copyValue(hkDataObject_View13* a, hkDataObject_View13* b, S_00dc58a0_Item* item) throw();
+    void Cloner_copyObjectMembers(hkDataObject_View13* dstObject, hkDataObject_View13* srcObject) throw();
 };
 
 // Builds an item array from two sources, applies FUN_00dc4210 to each item, then frees the array via the router's allocator.
@@ -763,9 +764,9 @@ struct FUN_00dc58a0_cls
 // pdb: Cloner::copyObjectMembers | hkDataObjectUtil.obj | retail, object-file gap fill, high
 // pdb params: dstObject, srcObject
 // pdb locals: dstClass, minfos
-void FUN_00dc58a0_cls::Cloner_copyObjectMembers(S_00dc58a0_Src* dstObject, S_00dc58a0_Src* srcObject) throw()
+void Cloner_View::Cloner_copyObjectMembers(hkDataObject_View13* dstObject, hkDataObject_View13* srcObject) throw()
 {
-    S_00dc58a0_Obj ha = dstObject->GetObjectValue();
+    hkDataClass_View12 ha = dstObject->GetObjectValue();
     S_00dc58a0_Arr arr;
     arr.m_data = 0;
     arr.m_iElementCount = 0;
@@ -794,25 +795,25 @@ struct S_00dc5970_Handle
     void* p1;
 };
 
-struct S_00dc5970_Class
+struct hkDataClass_View5 // src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium) (old: S_00dc5970_Class)
 {
     S_00dc5970_ClassImpl* m_pClassImpl;
 
-    S_00dc5970_Class(S_00dc5970_ClassImpl* impl) throw();     // FUN_00dba650
-    ~S_00dc5970_Class() throw();                              // FUN_00dba660
+    hkDataClass_View5(S_00dc5970_ClassImpl* impl) throw();     // FUN_00dba650
+    ~hkDataClass_View5() throw();                              // hkDataClass_View8
     S_00dc5970_ClassImpl* getImplementation() const throw();  // FUN_00dba680
 };
 
-struct S_00dc5970_Object
+struct hkDataObject // src: XBOX_RETAIL_PDB 0x82ab4658 (old: S_00dc5970_Object)
 {
     S_00dc5970_ObjectImpl* m_pClassImpl;
 
-    S_00dc5970_Object(S_00dc5970_ObjectImpl* impl) throw();  // FUN_00dba760
-    S_00dc5970_Object(const S_00dc5970_Object& o) throw();   // AssignRef
-    ~S_00dc5970_Object() throw();                            // FUN_00dba7f0
+    hkDataObject(S_00dc5970_ObjectImpl* impl) throw();  // FUN_00dba760
+    hkDataObject(const hkDataObject& o) throw();   // AssignRef
+    ~hkDataObject() throw();                            // FUN_00dba7f0
     int GetObjectKind() const throw();                       // FUN_00dba980
     S_00dc5970_Handle GetObjectHandle() const throw();       // GetSourcePair
-    S_00dc5970_Class GetVariantValue() const throw();        // GetObjectValue
+    hkDataClass_View5 GetVariantValue() const throw();        // GetObjectValue
 };
 
 struct S_00dc5970_World
@@ -821,16 +822,16 @@ struct S_00dc5970_World
     virtual void vf1() throw();
     virtual void vf2() throw();
     virtual void vf3() throw();
-    virtual S_00dc5970_ObjectImpl* GetObject(const S_00dc5970_Class& pClassInfo) throw();
+    virtual S_00dc5970_ObjectImpl* GetObject(const hkDataClass_View5& pClassInfo) throw();
     virtual void vf5() throw();
     virtual void vf6() throw();
     virtual void vf7() throw();
     virtual void vf8() throw();
     virtual void vf9() throw();
-    virtual S_00dc5970_Object GetSelectionItem(const S_00dc5970_Handle& handle) throw();
+    virtual hkDataObject GetSelectionItem(const S_00dc5970_Handle& handle) throw();
 };
 
-struct S_00dc5970_Map
+struct hkMapBase_View12 // src: XBOX_RETAIL_PDB 0x82ac0760 (old: S_00dc5970_Map)
 {
     int LookupValue(S_00dc5970_Handle key, S_00dc5970_Handle* out) throw();                          // get
     void Insert(S_00dc5970_Allocator& alloc, S_00dc5970_Handle key, S_00dc5970_Handle val) throw();  // insert
@@ -855,14 +856,14 @@ struct Cloner
 {
     S_00dc5970_World& m_kSourceWorld;
     int unk4;
-    S_00dc5970_Map m_kHandleMap;
+    hkMapBase_View12 m_kHandleMap;
 
     S_00dc5970_ClassImpl* findDestClass(S_00dc5970_ClassImpl* classname) throw();  // copyClass
-    void copyObjectMembers(S_00dc5970_Object& dstObject, const S_00dc5970_Object& srcObject) throw();
-    S_00dc5970_Object copyObject(const S_00dc5970_Object& srcObject) throw();
+    void copyObjectMembers(hkDataObject& dstObject, const hkDataObject& srcObject) throw();
+    hkDataObject copyObject(const hkDataObject& srcObject) throw();
     void CopyValue(ValueQ dst, const ValueQ& src) throw();
     Object copyObject(const Object& srcObject) throw();
-    void CopyValueByType(Element dst, const Element& src);
+    void Cloner_copySimpleValue(Element dst, const Element& src);
 };
 
 // Looks up srcObj's handle in the map; if absent, clones its class, creates a destination object, records the handle mapping, copies the object and returns it.
@@ -871,7 +872,7 @@ struct Cloner
 // pdb: Cloner::copyObject | hkDataObjectUtil.obj | retail, call graph (shared callers), high
 // pdb params: srcObject
 // pdb locals: dstHandle, dstClass, dstObject
-S_00dc5970_Object Cloner::copyObject(const S_00dc5970_Object& srcObject) throw()
+hkDataObject Cloner::copyObject(const hkDataObject& srcObject) throw()
 {
     if (!srcObject.GetObjectKind())
     {
@@ -879,13 +880,13 @@ S_00dc5970_Object Cloner::copyObject(const S_00dc5970_Object& srcObject) throw()
         if (m_kHandleMap.get(srcObject.GetObjectHandle(), &dstHandle) == 0)
             return m_kSourceWorld.GetSelectionItem(dstHandle);
 
-        S_00dc5970_Class dstClass(findDestClass(srcObject.GetVariantValue().getImplementation()));
-        S_00dc5970_Object dstObj(m_kSourceWorld.GetObject(dstClass));
+        hkDataClass_View5 dstClass(findDestClass(srcObject.GetVariantValue().getImplementation()));
+        hkDataObject dstObj(m_kSourceWorld.GetObject(dstClass));
         m_kHandleMap.insert(srcObject.GetObjectHandle(), dstObj.GetObjectHandle());
         copyObjectMembers(dstObj, srcObject);
         return dstObj;
     }
-    return S_00dc5970_Object(0);
+    return hkDataObject(0);
 }
 
 struct FUN_00dc38f0_cls
@@ -943,15 +944,15 @@ struct HashTable_cls
     unsigned int m_08;
 
     void Insert(Allocator_cls* alloc, DataObjectHandleKey key, DataObjectHandleKey val);
-    void ProcessEntries_00dc39b0(Allocator_cls* alloc, int newSize);
+    void hkMapBase_resizeTable(Allocator_cls* alloc, int newSize);
 };
 
 // @fnv 0x00dc39b0
-// src: GUESS 0x00dc39b0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82ac04c0
 // pdb: hkMapBase<hkDataObject::Handle,hkDataObject::Handle,Copier::HandleOps>::resizeTable | hkDataObjectUtil.obj | retail, object-file run extension, low
 // pdb params: alloc, newcap
 // pdb locals: assertBuf, ostr
-void HashTable_cls::ProcessEntries_00dc39b0(Allocator_cls* alloc, int newSize)
+void HashTable_cls::hkMapBase_resizeTable(Allocator_cls* alloc, int newSize)
 {
     int n = newSize;
     if (n <= 8)
@@ -989,9 +990,9 @@ struct DC1C50Shape
     int unk08;
     unsigned char m_type;
 };
-struct DC1C50Collection
+struct hkClass_View4 // src: XBOX_DEBUG_PDB 0x833f29a8 (old: DC1C50Collection)
 {
-    int FUN_00d46f00();
+    int hkClass_getNumMembers();
     DC1C50Shape* getMember(int memberIndex);
 };
 
@@ -1000,7 +1001,7 @@ struct DC1C50Collection
 // src: XBOX_RETAIL_PDB 0x00dc1c50
 // pdb: hkDataObjectUtil::getTypeFromMemberType | hkDataObjectUtil.obj | retail, call graph (shared callers), high
 // pdb params: mtype, stype, klass, count
-int __cdecl hkDataObjectUtil_getTypeFromMemberType(int mtype, int stype, DC1C50Collection* klass, int count)
+int __cdecl hkDataObjectUtil_getTypeFromMemberType(int mtype, int stype, hkClass_View4* klass, int count)
 {
     if (mtype == 0x18 || mtype == 0x1f)
     {
@@ -1051,7 +1052,7 @@ int __cdecl hkDataObjectUtil_getTypeFromMemberType(int mtype, int stype, DC1C50C
             break;
         case 0x19: {
             int bValid = 1;
-            for (int i = 0; i < klass->FUN_00d46f00(); i++)
+            for (int i = 0; i < klass->hkClass_getNumMembers(); i++)
             {
                 int iChildType = klass->getMember(i)->m_type;
                 if (iChildType == 0x16 || (iChildType > 0x19 && iChildType <= 0x1b))
@@ -1078,12 +1079,12 @@ struct ValueQ
     int ForwardCall_00dba990() const throw();
     float InvokeVirtualMethod_00dbaa00() const throw();
     const float* DispatchToInterface(int n) const throw();
-    S_00dc5970_Object GetWrappedDataObject() const throw();
+    hkDataObject GetWrappedDataObject() const throw();
     const char* hkDataObject_Value_asString() const throw();
     void ForwardCall_00dbaa30(int i) throw();
     void DispatchFloatToVtbl(float r) throw();
     void Apply_Thunk(const float* v, int n) throw();
-    void DispatchToObject(const S_00dc5970_Object& o) throw();
+    void DispatchToObject(const hkDataObject& o) throw();
     void ForwardCall_00dbab30(const char* s) throw();
 };
 
@@ -1151,7 +1152,7 @@ class hkPairMapDC37
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    void ProcessEntries_00dc39b0(hkMemoryAllocatorDC37& alloc, int iNewCap);
+    void hkMapBase_resizeTable(hkMemoryAllocatorDC37& alloc, int iNewCap);
     int Insert(hkMemoryAllocatorDC37& alloc, hkPairKeyDC37 key, hkPairValueDC37 value);
 };
 
@@ -1163,7 +1164,7 @@ class hkPairMapDC37
 int hkPairMapDC37::Insert(hkMemoryAllocatorDC37& alloc, hkPairKeyDC37 key, hkPairValueDC37 value)
 {
     if ((m_iCapacityFlags & 0x7fffffff) * 2 > m_iPairCount)
-        ProcessEntries_00dc39b0(alloc, m_iPairCount * 2 + 2);
+        hkMapBase_resizeTable(alloc, m_iPairCount * 2 + 2);
 
     unsigned int i = ((key.m_k1 >> 4) * 0x9e3779b1) & m_iPairCount;
     int isNewKey = 1;
@@ -1245,7 +1246,7 @@ struct Mat4b
 
 struct DKlass
 {
-    int FUN_00d470d0() throw();
+    int hkClass_getObjectSize() throw();
 };
 
 struct DObj
@@ -1589,14 +1590,14 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
         if (pClassInfo)
         {
             address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
-            int totalBytes = pClassInfo->FUN_00d470d0() * address->unk04;
+            int totalBytes = pClassInfo->hkClass_getObjectSize() * address->unk04;
             hkMemoryRouter* mem = (hkMemoryRouter*)hkMemoryRouter_getInstance();
             {
                 int numBytes = totalBytes;
                 address->unk00 = CopyClassBytes(*(DAllocator*)mem->m_heap, numBytes);
             }
-            elemSize = pClassInfo->FUN_00d470d0();
-            hkString_memSet(address->unk00, 0, pClassInfo->FUN_00d470d0() * srcArray->InvokeVirtualMethod_00dbac00());
+            elemSize = pClassInfo->hkClass_getObjectSize();
+            hkString_memSet(address->unk00, 0, pClassInfo->hkClass_getObjectSize() * srcArray->InvokeVirtualMethod_00dbac00());
             for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
             {
                 if (result != 0)
@@ -1605,7 +1606,7 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
                 }
                 void* p;
                 {
-                    int offset = pClassInfo->FUN_00d470d0() * i;
+                    int offset = pClassInfo->hkClass_getObjectSize() * i;
                     p = (char*)address->unk00 + offset;
                 }
                 result = Copier_fillNativeMembers(p, srcArray->CreateResultPair(i).CreateValueInto());
@@ -1739,13 +1740,13 @@ void DC3710Transform::InitializeFields_00dc3710(const DC3710Transform& akSource)
     m_vTranslation = akSource.m_vTranslation;
 }
 
-struct S_00dc4a80_Reader
+struct hkDataArray_Value // src: XBOX_DEBUG_PDB 0x8367ca50 (confidence: medium) (old: S_00dc4a80_Reader)
 {
     void* __thiscall DispatchToVTableSlot8(int count) throw();
     const char* __thiscall ForwardCall_00dbac70() throw();
     float __thiscall ApplyValue() throw();
     int __thiscall CallVirtualWithArg() throw();
-    S_00dc5970_Object __thiscall CreateValueInto() throw();
+    hkDataObject __thiscall CreateValueInto() throw();
 };
 
 struct S_00dc4a80_M3
@@ -1818,18 +1819,18 @@ struct StringHolder
     StringArray m_pStringFunctions;
 };
 
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char*) throw();
+extern "C" char* __cdecl hkString_strDup_2(const char*) throw();
 
-struct S_00dc4a80
+struct Copier // src: XBOX_RETAIL_PDB 0x82abf640 (old: S_00dc4a80)
 {
     int unk00;
     StringHolder* unk04;
     int unk08;
 
-    void __thiscall Copier_findOrCopy(S_00dc5970_Handle* obj, const S_00dc5970_Object& owningReference, int arg4) throw();
-    int __thiscall Copier_fillNativeMembers(void* dstObject, const S_00dc5970_Object& srcObj) throw();
+    void __thiscall Copier_findOrCopy(S_00dc5970_Handle* obj, const hkDataObject& owningReference, int arg4) throw();
+    int __thiscall Copier_fillNativeMembers(void* dstObject, const hkDataObject& srcObj) throw();
 
-    int __thiscall ReadValue(void* address, int mtype, S_00dc4a80_Reader* value, int structClass, int owningReference) throw();
+    int __thiscall ReadValue(void* address, int mtype, hkDataArray_Value* value, int structClass, int owningReference) throw();
 };
 
 // Reads a value of the given type from reader into out, returning 1 on failure.
@@ -1837,7 +1838,7 @@ struct S_00dc4a80
 // pdb: Copier::fillNativeSimpleMember<hkDataArray::Value> | hkDataObjectUtil.obj | retail, object-file gap fill, high
 // pdb params: address, mtype, value, structClass, owningReference
 // pdb locals: o, v, assertBuf, ostr
-int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader* value, int structClass, int owningReference) throw()
+int __thiscall Copier::ReadValue(void* address, int mtype, hkDataArray_Value* value, int structClass, int owningReference) throw()
 {
     switch (mtype)
     {
@@ -1885,7 +1886,7 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
     case 20:
         if (structClass)
         {
-            S_00dc5970_Object obj = value->CreateValueInto();
+            hkDataObject obj = value->CreateValueInto();
             if (!obj.GetObjectKind())
             {
                 __declspec(align(8)) S_00dc5970_Handle h;
@@ -1937,7 +1938,7 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
         char* copy;
         if (value->ForwardCall_00dbac70())
         {
-            copy = hkString_strDup_00cb1410(value->ForwardCall_00dbac70());
+            copy = hkString_strDup_2(value->ForwardCall_00dbac70());
             unk04->m_pStringFunctions.pushBack(copy);
         }
         else
@@ -1951,7 +1952,7 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
         int val;
         if (value->ForwardCall_00dbac70())
         {
-            char* copy = hkString_strDup_00cb1410(value->ForwardCall_00dbac70());
+            char* copy = hkString_strDup_2(value->ForwardCall_00dbac70());
             unk04->m_pStringFunctions.pushBack(copy);
             val = (int)copy;
         }
@@ -1973,7 +1974,7 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
             return 1;
         }
         {
-            S_00dc5970_Object obj = value->CreateValueInto();
+            hkDataObject obj = value->CreateValueInto();
             if (!obj.GetObjectKind())
             {
                 __declspec(align(8)) S_00dc5970_Handle h;
@@ -1995,13 +1996,13 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
 namespace fnv_00dc4fa0 {
 typedef ::__m128 LocalM128;
 
-struct S_00dc4fa0_Reader
+struct hkDataObject_Value // src: XBOX_DEBUG_PDB 0x8367c788 (old: S_00dc4fa0_Reader)
 {
     void* __thiscall DispatchToInterface(int count) throw();
     const char* __thiscall hkDataObject_Value_asString() throw();
     float __thiscall InvokeVirtualMethod_00dbaa00() throw();
     int __thiscall ForwardCall_00dba990() throw();
-    S_00dc5970_Object __thiscall GetWrappedDataObject() throw();
+    hkDataObject __thiscall GetWrappedDataObject() throw();
 };
 
 struct S_00dc4fa0_M3
@@ -2049,27 +2050,27 @@ struct StringHolder
     StringArray m_pStringFunctions;
 };
 
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char*) throw();
+extern "C" char* __cdecl hkString_strDup_2(const char*) throw();
 
-struct S_00dc4fa0
+struct Copier_View // src: XBOX_RETAIL_PDB 0x82abf640 (old: S_00dc4fa0)
 {
     int unk00;
     StringHolder* unk04;
     int unk08;
 
-    void __thiscall Copier_findOrCopy(S_00dc5970_Handle* obj, const S_00dc5970_Object& owningReference, int arg4) throw();
-    int __thiscall Copier_fillNativeMembers(void* dstObject, const S_00dc5970_Object& srcObj) throw();
+    void __thiscall Copier_findOrCopy(S_00dc5970_Handle* obj, const hkDataObject& owningReference, int arg4) throw();
+    int __thiscall Copier_fillNativeMembers(void* dstObject, const hkDataObject& srcObj) throw();
 
-    int __thiscall ReadTypedValue(void* address, int mtype, S_00dc4fa0_Reader* value, int structClass, int owningReference) throw();
+    int __thiscall Copier_fillNativeSimpleMember(void* address, int mtype, hkDataObject_Value* value, int structClass, int owningReference) throw();
 };
 
 // Reads a typed value from reader into out based on type, returning 1 on error or unsupported type.
 // @fnv 0x00dc4fa0
-// src: GUESS 0x00dc4fa0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82ac1ed0
 // pdb: Copier::fillNativeSimpleMember<hkDataObject::Value> | hkDataObjectUtil.obj | retail, object-file gap fill, high
 // pdb params: address, mtype, value, structClass, owningReference
 // pdb locals: o, v, assertBuf, ostr
-int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_Reader* value, int structClass, int owningReference) throw()
+int __thiscall Copier_View::Copier_fillNativeSimpleMember(void* address, int mtype, hkDataObject_Value* value, int structClass, int owningReference) throw()
 {
     switch (mtype)
     {
@@ -2117,7 +2118,7 @@ int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_R
     case 20:
         if (structClass)
         {
-            S_00dc5970_Object obj = value->GetWrappedDataObject();
+            hkDataObject obj = value->GetWrappedDataObject();
             if (!obj.GetObjectKind())
             {
                 __declspec(align(8)) S_00dc5970_Handle h;
@@ -2169,7 +2170,7 @@ int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_R
         char* copy;
         if (value->hkDataObject_Value_asString())
         {
-            copy = hkString_strDup_00cb1410(value->hkDataObject_Value_asString());
+            copy = hkString_strDup_2(value->hkDataObject_Value_asString());
             unk04->m_pStringFunctions.pushBack(copy);
         }
         else
@@ -2183,7 +2184,7 @@ int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_R
         int val;
         if (value->hkDataObject_Value_asString())
         {
-            char* copy = hkString_strDup_00cb1410(value->hkDataObject_Value_asString());
+            char* copy = hkString_strDup_2(value->hkDataObject_Value_asString());
             unk04->m_pStringFunctions.pushBack(copy);
             val = (int)copy;
         }
@@ -2205,7 +2206,7 @@ int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_R
             return 1;
         }
         {
-            S_00dc5970_Object obj = value->GetWrappedDataObject();
+            hkDataObject obj = value->GetWrappedDataObject();
             if (!obj.GetObjectKind())
             {
                 __declspec(align(8)) S_00dc5970_Handle h;
@@ -2560,21 +2561,21 @@ struct Member355
         return name;
     }
     int getCstyleArraySize() throw();
-    int FUN_00d86980() throw();
+    int hkClassMember_getSizeInBytes() throw();
     void* getClass() throw();
 };
 struct Class355
 {
-    int FUN_00d46f70() throw();
-    Member355* FUN_00d46f80(int index) throw();
-    Class355* FUN_00d46d50() throw();
-    int FUN_00d470d0() throw();
+    int hkClass_getNumDeclaredMembers() throw();
+    Member355* hkClass_getDeclaredMember(int index) throw();
+    Class355* CellMopp_GetParent() throw();
+    int hkClass_getObjectSize() throw();
 };
 struct ClassHandle355
 {
     void* impl;
     void* hkDataClass_getName() throw();
-    void Object_DoNothing_00dba660() throw();
+    void hkDataClass_Destructor() throw();
 };
 struct Object355;
 struct Value355;
@@ -2597,8 +2598,8 @@ struct Object355
 {
     void* impl;
     ClassHandle355* GetObjectValue(ClassHandle355* out) throw();
-    int ForwardCall_00dba910(const char* name) throw();
-    Value355 UpdateState_00dba870(const char* name) throw();
+    int hkDataObject_hasMember(const char* name) throw();
+    Value355 hkDataObject_OperatorIndex(const char* name) throw();
     ~Object355() throw();
 };
 struct Registry355
@@ -2627,13 +2628,13 @@ struct Sequence355
 struct NativeObjectCopier
 {
     Registry355* registry;
-    S_00dc3ce0* tracker;
+    hkPackfileData_View12* tracker;
     int restricted;
     int Copier_fillNativeMembers(char* dstObject, Object355* srcObj) throw();
-    int ReadTypedValue(char* address, int mtype, Value355* value, void* structClass, int owningReference) throw();
+    int Copier_fillNativeSimpleMember(char* address, int mtype, Value355* value, void* structClass, int owningReference) throw();
     int ReadValue(char* address, int mtype, Value355* value, void* structClass, int owningReference) throw();
     int Copier_copyIntoNativeArray(char* address, Member355* member, Array355* srcArray) throw();
-    int hkClassMember_UpdateState_00dc1bf0(char* destination, Member355* member, Value355* value, Class355* type) throw();
+    int Copier_fillNativeEnumMember(char* destination, Member355* member, Value355* value, Class355* type) throw();
     Class355* Copier_getMemberClassAndCheck(Member355* member, Object355* object) throw();
 };
 // Deserializes an Object355 into destination by iterating class members and dispatching on member type, returning 1 on failure.
@@ -2647,27 +2648,27 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
     int result = 0;
     ClassHandle355 classHandle;
     void* name = srcObj->GetObjectValue(&classHandle)->hkDataClass_getName();
-    classHandle.Object_DoNothing_00dba660();
+    classHandle.hkDataClass_Destructor();
     Class355* type = registry->find(name);
     if (!type)
         goto finished;
     do
     {
-        for (int memberIndex = 0; memberIndex < type->FUN_00d46f70(); ++memberIndex)
+        for (int memberIndex = 0; memberIndex < type->hkClass_getNumDeclaredMembers(); ++memberIndex)
         {
-            Member355* member = type->FUN_00d46f80(memberIndex);
+            Member355* member = type->hkClass_getDeclaredMember(memberIndex);
             char* output = dstObject + member->offset;
-            if (!srcObj->ForwardCall_00dba910(member->getName()))
+            if (!srcObj->hkDataObject_hasMember(member->getName()))
             {
                 if (member->type == 22)
                     ((Sequence355*)output)->count = 0x80000000;
                 continue;
             }
-            Value355 value = srcObj->UpdateState_00dba870(member->getName());
+            Value355 value = srcObj->hkDataObject_OperatorIndex(member->getName());
             int count = member->getCstyleArraySize();
             if (!count)
                 count = 1;
-            int stride = member->FUN_00d86980() / count;
+            int stride = member->hkClassMember_getSizeInBytes() / count;
             unsigned char kind = member->type;
             int owned = ((unsigned short)~member->flags >> 9) & 1;
             switch (kind)
@@ -2698,7 +2699,7 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
             case 33:
                 if (count == 1)
                 {
-                    result = ReadTypedValue(output, kind, &value, member->getClass(), owned);
+                    result = Copier_fillNativeSimpleMember(output, kind, &value, member->getClass(), owned);
                 }
                 else
                 {
@@ -2721,7 +2722,7 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
                 if (member->subtype == 2)
                 {
                     if (count == 1)
-                        result = ReadTypedValue(output, 29, &value, 0, owned);
+                        result = Copier_fillNativeSimpleMember(output, 29, &value, 0, owned);
                     else
                     {
                         Array355 array = value.GetResult();
@@ -2738,7 +2739,7 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
                     if (count == 1)
                     {
 
-                        result = ReadTypedValue(output, kind, &value, Copier_getMemberClassAndCheck(member, &value.GetWrappedDataObject()), owned);
+                        result = Copier_fillNativeSimpleMember(output, kind, &value, Copier_getMemberClassAndCheck(member, &value.GetWrappedDataObject()), owned);
                     }
                     else
                     {
@@ -2754,7 +2755,7 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
                 break;
             case 24:
             case 31:
-                result = hkClassMember_UpdateState_00dc1bf0(output, member, &value, type);
+                result = Copier_fillNativeEnumMember(output, member, &value, type);
                 break;
             case 27: {
                 if (restricted)
@@ -2765,7 +2766,7 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
                 sequence->elementClass = Copier_getMemberClassAndCheck(member, &array.UpdateState_00dbab90(0).CreateValueInto());
 
                 sequence->count = array.InvokeVirtualMethod_00dbac00();
-                int elementSize = sequence->elementClass->FUN_00d470d0();
+                int elementSize = sequence->elementClass->hkClass_getObjectSize();
                 {
                     int bytes = sequence->count * elementSize;
                     sequence->data = AllocElems<char>(bytes);
@@ -2791,7 +2792,7 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
             if (result == 1)
                 goto failed;
         }
-        type = type->FUN_00d46d50();
+        type = type->CellMopp_GetParent();
     } while (type);
     goto finished;
 failed:
@@ -2822,7 +2823,7 @@ struct S_Blk
 };
 struct S_Str
 {
-    const char* FUN_00d46d40();
+    const char* hkClass_getName();
 };
 struct S_Key
 {
@@ -2873,8 +2874,8 @@ struct S_Obj
     S_Map m10;
     S_Obj* hkPackfileData_hkPackfileData();
     void SetValue08(int a, const char* b) throw();
-    void FUN_00c90510() throw();
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_addReference() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 struct S_PH;
 struct S_X
@@ -2898,7 +2899,7 @@ struct S_PH
     S_PH* GetObjectValue(S_PH* out);
     S_X* hkDataClass_getWorld();
     const char* hkDataClass_getName();
-    void Object_DoNothing_00dba660() throw();
+    void hkDataClass_Destructor() throw();
     void ReleaseStorage_00dba7f0() throw();
 };
 struct S_Dom
@@ -2928,7 +2929,7 @@ struct S_Owner
     void operator=(S_Obj* n)
     {
         if (p && p != n)
-            p->FUN_00c905b0();
+            p->hkReferencedObject_removeReference();
         p = n;
     }
 };
@@ -2947,10 +2948,10 @@ struct S_Ctx
     S_Ctx* Copier_ctor(S_Dom* creg, int allocatedOnHeap) throw();
     ~S_Ctx() throw()
     {
-        FUN_00dc43a0();
+        Copier_Destructor();
     }
     __declspec(noalias) void Copier_findOrCopy(S_T2* obj, S_PH* owningReference, int f) throw();
-    void FUN_00dc43a0() throw();
+    void Copier_Destructor() throw();
 };
 
 __forceinline S_Obj* S_toResource(S_Ctx* context, S_PH* object) throw()
@@ -2968,7 +2969,7 @@ __forceinline S_Obj* S_toResource(S_Ctx* context, S_PH* object) throw()
         {
             S_PH temporary;
             S_X* x = object->GetObjectValue(&temporary)->hkDataClass_getWorld();
-            temporary.Object_DoNothing_00dba660();
+            temporary.hkDataClass_Destructor();
             int index = context->m18.ProcessEntries_00dc35e0();
             while (index <= context->m18.m8)
             {
@@ -2977,21 +2978,21 @@ __forceinline S_Obj* S_toResource(S_Ctx* context, S_PH* object) throw()
                 x->v10(&value, &key);
                 S_PH text;
                 const char* name = value.GetObjectValue(&text)->hkDataClass_getName();
-                text.Object_DoNothing_00dba660();
+                text.hkDataClass_Destructor();
                 S_Str* string = context->m0->v4(name);
                 int number = context->m18.getValue(index);
                 S_Obj* owner = context->m4;
-                const char* keyName = string->FUN_00d46d40();
+                const char* keyName = string->hkClass_getName();
                 S_Heap& heap = S_heap();
                 owner->m10.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(&heap, number, keyName);
                 value.ReleaseStorage_00dba7f0();
                 index = context->m18.next(index);
             }
             S_Obj* owner = context->m4;
-            const char* name = target.f4->FUN_00d46d40();
+            const char* name = target.f4->hkClass_getName();
             owner->SetValue08(target.f0, name);
             result = context->m4;
-            result->FUN_00c90510();
+            result->hkReferencedObject_addReference();
             context->m4 = 0;
             return result;
         }
@@ -3041,10 +3042,10 @@ struct Element
 };
 // Dispatches on the value returned by src.FUN_00dbac40() and invokes the corresponding destination method for handled cases.
 // @fnv 0x00dc37f0
-// src: GUESS 0x00dc37f0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x82ac0308
 // pdb: Cloner::copySimpleValue<hkDataArray::Value> | hkDataObjectUtil.obj | retail, object-file run extension, low
 // pdb params: dst, src
-void Cloner::CopyValueByType(Element dst, const Element& src)
+void Cloner::Cloner_copySimpleValue(Element dst, const Element& src)
 {
 
     switch (src.InvokeVirtualMethod_00dbac40())
@@ -3086,22 +3087,22 @@ inline S_00dc4710_Alloc& GetReferenceAllocator(hkMemoryRouter& holder)
     return *(S_00dc4710_Alloc*)holder.m_heap;
 }
 
-struct S_00dc4710_Ref
+struct hkReferencedObject_View59 // src: XBOX_RETAIL_PDB 0x8295f080 (old: S_00dc4710_Ref)
 {
     virtual void v0();
     short m_iElementCount;
     short m_iObjectReferenceCount;
-    void removeReference() throw();  // FUN_00c905b0
+    void removeReference() throw();  // hkReferencedObject_removeReference
     static void* operator new(unsigned int n)
     {
         void* p = GetReferenceAllocator(*(hkMemoryRouter*)hkMemoryRouter_getInstance()).AllocateMemoryBlock(n);
-        ((S_00dc4710_Ref*)p)->m_iElementCount = (short)n;
+        ((hkReferencedObject_View59*)p)->m_iElementCount = (short)n;
         return p;
     }
     static void operator delete(void*)
     {}
 };
-struct S_00dc4710_Thing : S_00dc4710_Ref
+struct hkPackfileData_View13 : hkReferencedObject_View59 // src: XBOX_RETAIL_PDB 0x82b0da80 (old: S_00dc4710_Thing)
 {
     int unk08;
     int unk0c;
@@ -3126,7 +3127,7 @@ struct S_00dc4710_Thing : S_00dc4710_Ref
     int unk58;
     int unk5c;
     int unk60;
-    S_00dc4710_Thing() throw();  // FUN_00e05700
+    hkPackfileData_View13() throw();  // FUN_00e05700
 };
 struct S_00dc4710_Key
 {
@@ -3213,10 +3214,10 @@ template <typename K, typename V> struct hkMap_dc4710
         return getPair(i).val;
     }
 };
-struct S_00dc4710_ClassC
+struct hkClass_View2 // src: XBOX_RETAIL_PDB 0x82a2fd00 (confidence: medium) (old: S_00dc4710_ClassC)
 {
-    int FUN_00d470d0() throw();
-    const char* FUN_00d46d40() throw();
+    int hkClass_getObjectSize() throw();
+    const char* hkClass_getName() throw();
     S_00dc4710_Bool GetLastNodeFlag() throw();
 };
 struct S_00dc4710_Owner
@@ -3225,23 +3226,23 @@ struct S_00dc4710_Owner
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual S_00dc4710_ClassC* vf10(void* impl) throw();
+    virtual hkClass_View2* vf10(void* impl) throw();
 };
 struct S_00dc4710_ClassImpl;
-struct S_00dc4710_Obj;
-struct S_00dc4710_Class
+struct hkDataObject_View4;
+struct hkDataClass_View4 // src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium) (old: S_00dc4710_Class)
 {
     S_00dc4710_ClassImpl* m_pClassImpl;
-    ~S_00dc4710_Class() throw();                        // FUN_00dba660
+    ~hkDataClass_View4() throw();                        // hkDataClass_View8
     S_00dc4710_ClassImpl* getImplementation() throw();  // FUN_00dba680
     struct S_00dc4710_World* hkDataClass_getWorld() throw();
 };
 struct S_00dc4710_ObjImpl;
-struct S_00dc4710_Obj
+struct hkDataObject_View4 // src: XBOX_RETAIL_PDB 0x82ab4810 (old: S_00dc4710_Obj)
 {
     S_00dc4710_ObjImpl* m_pClassImpl;
-    ~S_00dc4710_Obj() throw();  // FUN_00dba7f0
-    S_00dc4710_Class GetObjectValue() throw();
+    ~hkDataObject_View4() throw();  // FUN_00dba7f0
+    hkDataClass_View4 GetObjectValue() throw();
 };
 struct S_00dc4710_World
 {
@@ -3255,7 +3256,7 @@ struct S_00dc4710_World
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual S_00dc4710_Obj vf28(const S_00dc4710_Key& k) throw();
+    virtual hkDataObject_View4 NiGPUProgramCache_Clear(const S_00dc4710_Key& k) throw();
 };
 struct S_00dc4710_Entry
 {
@@ -3277,23 +3278,23 @@ struct S_00dc4710_Err
     virtual void v2();
     virtual void vc(int a, int id, const char* msg, const char* file, int line) throw();
 };
-extern S_00dc4710_Err* DAT_01268360;
-struct S_00dc4710_Stream
+extern S_00dc4710_Err* hkSingleton_s_instance_2; // src: XBOX_RETAIL_PDB 0x830feb14 (old: DAT_01268360)
+struct hkErrStream_View18 // src: XBOX_RETAIL_PDB 0x82984d30 (old: S_00dc4710_Stream)
 {
     int unk0;
     int unk4;
     int unk8;
-    S_00dc4710_Stream(char* buf, int bufSize) throw();  // FUN_00cb1600
-    ~S_00dc4710_Stream() throw();               // FUN_00cc00e0
-    S_00dc4710_Stream& ProcessAndReturnValue_00cc01c0(const char* s) throw();
+    hkErrStream_View18(char* buf, int bufSize) throw();  // FUN_00cb1600
+    ~hkErrStream_View18() throw();               // FUN_00cc00e0
+    hkErrStream_View18& ProcessAndReturnValue_00cc01c0(const char* s) throw();
 };
-struct S_00dc4710_Result : S_00dc4710_Ref
+struct hkObjectResource : hkReferencedObject_View59 // src: XBOX_RETAIL_PDB 0x82b0cea8 (old: S_00dc4710_Result)
 {
     int unk08;
     int unk0c;
     int unk10;
     int unk14;
-    S_00dc4710_Result(const S_00dc4710_Ret& r) throw();  // Initialize
+    hkObjectResource(const S_00dc4710_Ret& r) throw();  // Initialize
     void hkObjectResource_setClassNameRegistry(S_00dc4710_Owner* classReg) throw();
     void hkObjectResource_setTypeInfoRegistry(S_00dc4710_Sink* typeReg) throw();
 };
@@ -3304,26 +3305,26 @@ struct S_00dc4710_Map
     int unk8;
     unsigned short LookupHashEntry(unsigned short* item, int z) throw();
 };
-struct S_00dc4710_Cls
+struct Copier_View3 // src: XBOX_RETAIL_PDB 0x82ac1218 (old: S_00dc4710_Cls)
 {
     S_00dc4710_Owner* m_pOwnerObject;
-    S_00dc4710_Thing* m_thing;
+    hkPackfileData_View13* m_thing;
     int unk08;
     S_00dc4710_Map m_map;
     hkMap_dc4710<S_00dc4710_Key, unsigned short*> m_entries;
-    S_00dc4710_Ret Copier_findOrCopy(S_00dc4710_Obj* obj, int owningReference) throw();
-    S_00dc4710_Result* Copier_toObject(S_00dc4710_Obj* a1, S_00dc4710_Sink* typeReg) throw();
+    S_00dc4710_Ret Copier_findOrCopy(hkDataObject_View4* obj, int owningReference) throw();
+    hkObjectResource* Copier_toObject(hkDataObject_View4* a1, S_00dc4710_Sink* typeReg) throw();
 };
 
-// Creates a Result from a1, updates m_entries via m_map and m_pOwnerObject, and reports unregistered classes through DAT_01268360.
+// Creates a Result from a1, updates m_entries via m_map and m_pOwnerObject, and reports unregistered classes through hkSingleton_s_instance_2.
 // @fnv 0x00dc4710
 // src: XBOX_PDB 0x00dc4710
 // pdb: Copier::toObject | hkDataObjectUtil.obj | retail, string-set bridge, high
 // pdb params: obj, typeReg
 // pdb locals: ret, world, objHandle, foundObj, assertBuf, ostr
-S_00dc4710_Result* S_00dc4710_Cls::Copier_toObject(S_00dc4710_Obj* apObj, S_00dc4710_Sink* typeReg) throw()
+hkObjectResource* Copier_View3::Copier_toObject(hkDataObject_View4* apObj, S_00dc4710_Sink* typeReg) throw()
 {
-    S_00dc4710_Thing* t = new S_00dc4710_Thing;
+    hkPackfileData_View13* t = new hkPackfileData_View13;
     if (m_thing && m_thing != t)
         m_thing->removeReference();
     m_thing = t;
@@ -3339,38 +3340,38 @@ S_00dc4710_Result* S_00dc4710_Cls::Copier_toObject(S_00dc4710_Obj* apObj, S_00dc
     }
     for (int i = m_entries.GetFirstIterator(); m_entries.isValid(i); i = m_entries.getNext(i))
     {
-        S_00dc4710_Obj obj = world->vf28(m_entries.GetIteratorKey(i));
+        hkDataObject_View4 obj = world->NiGPUProgramCache_Clear(m_entries.GetIteratorKey(i));
         S_00dc4710_ClassImpl* impl = obj.GetObjectValue().getImplementation();
-        S_00dc4710_ClassC* c = m_pOwnerObject->vf10(impl);
+        hkClass_View2* c = m_pOwnerObject->vf10(impl);
         unsigned short* item = m_entries.getValue(i);
         unsigned short n = m_map.LookupHashEntry(item, 0);
         if ((short)n > 0)
         {
-            item[2] = (unsigned short)c->FUN_00d470d0();
+            item[2] = (unsigned short)c->hkClass_getObjectSize();
             item[3] = n;
         }
     }
     for (int i = m_entries.GetFirstIterator(); m_entries.isValid(i); i = m_entries.getNext(i))
     {
-        S_00dc4710_Obj obj = world->vf28(m_entries.GetIteratorKey(i));
+        hkDataObject_View4 obj = world->NiGPUProgramCache_Clear(m_entries.GetIteratorKey(i));
         S_00dc4710_ClassImpl* impl = obj.GetObjectValue().getImplementation();
-        S_00dc4710_ClassC* c = m_pOwnerObject->vf10(impl);
+        hkClass_View2* c = m_pOwnerObject->vf10(impl);
         unsigned short* item = m_entries.getValue(i);
-        void* r = typeReg->vf10(item, c->FUN_00d46d40());
+        void* r = typeReg->vf10(item, c->hkClass_getName());
         if (c->GetLastNodeFlag().b != 0 && r == 0)
         {
             unsigned int buf[128];
-            S_00dc4710_Stream s((char*)buf, 512);
+            hkErrStream_View18 s((char*)buf, 512);
             s.ProcessAndReturnValue_00cc01c0("Cannot finish virtual object of class ")
-                .ProcessAndReturnValue_00cc01c0(c->FUN_00d46d40())
+                .ProcessAndReturnValue_00cc01c0(c->hkClass_getName())
                 .ProcessAndReturnValue_00cc01c0(". Please make sure the class is registered.");
-            DAT_01268360->vc(1, 0x7c303834, (const char*)buf, ".\\Data\\Util\\hkDataObjectUtil.cpp", 0x133);
+            hkSingleton_s_instance_2->vc(1, 0x7c303834, (const char*)buf, ".\\Data\\Util\\hkDataObjectUtil.cpp", 0x133);
         }
     }
-    S_00dc4710_Result* pResult = new S_00dc4710_Result(ret);
+    hkObjectResource* pResult = new hkObjectResource(ret);
     pResult->hkObjectResource_setClassNameRegistry(m_pOwnerObject);
     pResult->hkObjectResource_setTypeInfoRegistry(typeReg);
-    S_00dc4710_Thing* pThing = m_thing;
+    hkPackfileData_View13* pThing = m_thing;
     pThing->unk30 = 0;
     pThing->unk38 = 0;
     pThing->unk44 = 0;
@@ -3488,10 +3489,10 @@ struct DClass
     int impl;
     int ForwardCall_00dba730() throw();
     void hkDataClass_getAllMemberInfo(DMembers& minfos) throw();
-    void Object_DoNothing_00dba660() throw();
+    void hkDataClass_Destructor() throw();
     __forceinline ~DClass() throw()
     {
-        Object_DoNothing_00dba660();
+        hkDataClass_Destructor();
     }
 };
 struct DArray
@@ -3513,7 +3514,7 @@ struct DArray
 struct DCloner
 {
     DObj copyObject(const DObj& srcObject) throw();
-    void CopyValueByType(DValue dst, const DValue& src) throw();
+    void Cloner_copySimpleValue(DValue dst, const DValue& src) throw();
     void Cloner_copyArray(DArray& dst, const DArray& src, int arraySize) throw();
 };
 // Copies n elements from source array to destination array, dispatching on element type to clone scalars, vectors, objects, classes, or strings.
@@ -3578,7 +3579,7 @@ void DCloner::Cloner_copyArray(DArray& dst, const DArray& source, int arraySize)
                 {
                     for (int i = 0; i < arraySize; ++i)
                     {
-                        CopyValueByType(dstMember.UpdateState_00dbab90(i), srcMember.UpdateState_00dbab90(i));
+                        Cloner_copySimpleValue(dstMember.UpdateState_00dbab90(i), srcMember.UpdateState_00dbab90(i));
                     }
                 }
             }
@@ -3625,10 +3626,10 @@ struct DataWorld
     virtual ArrayImpl* m_ppNewArray(DataObject& obj, const MemberInfo& minfo) throw();
 };
 
-struct FUN_00dba660
+struct hkDataClass_View8 // src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium) (old: FUN_00dba660)
 {
     void* m_pClassImpl;
-    ~FUN_00dba660() throw();
+    ~hkDataClass_View8() throw();
     DataWorld* hkDataClass_getWorld() const throw();
 };
 
@@ -3642,8 +3643,8 @@ struct DataValue
 struct DataObject
 {
     void* m_pClassImpl;
-    FUN_00dba660 GetObjectValue() const throw();
-    DataValue* UpdateState_00dba870(DataValue* out, const char* name) throw();
+    hkDataClass_View8 GetObjectValue() const throw();
+    DataValue* hkDataObject_OperatorIndex(DataValue* out, const char* name) throw();
     DataValue* Get_Thunk(DataValue* out, const char* name) const throw();
     DataValue Get_Thunk(const char* name) const throw();
 };
@@ -3699,7 +3700,7 @@ void ValueCloner::Cloner_copyValue(DataObject& dstObj, const DataObject& srcObj,
     }
     else
     {
-        dstObj.UpdateState_00dba870(&v, minfo.m_name);
+        dstObj.hkDataObject_OperatorIndex(&v, minfo.m_name);
         CopyValue(v, srcObj.Get_Thunk(minfo.m_name));
     }
 }
@@ -3755,8 +3756,8 @@ struct DObjWrap
 
 struct ObjB
 {
-    int FUN_00d47120() throw();
-    int FUN_00d470d0() throw();
+    int hkClass_getDescribedVersion() throw();
+    int hkClass_getObjectSize() throw();
     FlagBool GetLastNodeFlag() throw();
 };
 
@@ -3842,15 +3843,15 @@ struct Map0C
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    int InsertKeyIfAbsent(S_00dc3ce0_Allocator& alloc, void* key, int defVal) throw();
+    int hkMapBase_findOrInsertKey(S_00dc3ce0_Allocator& alloc, void* key, int defVal) throw();
 };
 
-class GlobalObjectO2_00d472a0
+class hkClass_View7 // src: XBOX_RETAIL_PDB 0x82a2fd40 (old: GlobalObjectO2_00d472a0)
 {
   public:
     FlagBool hkClass_isSuperClass(ObjB* k) throw();
 };
-extern GlobalObjectO2_00d472a0 g_01268748;
+extern hkClass_View7 hkReferencedObjectClass; // src: XBOX_RETAIL_PDB 0x830fedf0 (old: g_01268748)
 
 extern "C" void* __cdecl _FUN_00cb1280(void*, int, unsigned int) throw();
 
@@ -3866,10 +3867,10 @@ struct RetDC4430
     ObjB* second;
 };
 
-struct DC4430_Class
+struct Copier_View2 // src: XBOX_RETAIL_PDB 0x82abf640 (old: DC4430_Class)
 {
     ObjA* m_obj00;
-    S_00dc3ce0* m_obj04;
+    hkPackfileData_View12* m_obj04;
     int m_unk08;
     Map0C m_map0c;
     Map18 m_map18;
@@ -3885,7 +3886,7 @@ struct DC4430_Class
 // pdb: Copier::findOrCopy | hkDataObjectUtil.obj | retail, call graph, high
 // pdb params: obj, owningReference
 // pdb locals: v, assertBuf, ostr
-RetDC4430 DC4430_Class::Copier_findOrCopy(Arg1* obj, int owningReference) throw()
+RetDC4430 Copier_View2::Copier_findOrCopy(Arg1* obj, int owningReference) throw()
 {
     RetDC4430 result;
     result.first = 0;
@@ -3934,13 +3935,13 @@ RetDC4430 DC4430_Class::Copier_findOrCopy(Arg1* obj, int owningReference) throw(
         result.first = m_map18.Lookup(obj->GetSourcePair(&key)->val, 0);
         if (result.first == 0)
         {
-            (obj->GetObjectValue().ForwardCall_00dba690(), pClassInfo->FUN_00d47120());
-            int mem = pClassInfo->FUN_00d470d0();
+            (obj->GetObjectValue().ForwardCall_00dba690(), pClassInfo->hkClass_getDescribedVersion());
+            int mem = pClassInfo->hkClass_getObjectSize();
             hkMemoryRouter* memory = (hkMemoryRouter*)hkMemoryRouter_getInstance();
             AllocatorVtbl* heap = (AllocatorVtbl*)memory->m_heap;
             result.first = heap->allocate(mem);
             m_obj04->AddEntry((int)result.first, mem, 6);
-            _FUN_00cb1280(result.first, 0, pClassInfo->FUN_00d470d0());
+            _FUN_00cb1280(result.first, 0, pClassInfo->hkClass_getObjectSize());
 
             Key64 temp;
             Key64* __restrict pReturnedKey = obj->GetSourcePair(&temp);
@@ -3960,9 +3961,9 @@ RetDC4430 DC4430_Class::Copier_findOrCopy(Arg1* obj, int owningReference) throw(
             if (ret)
             {
 
-                if (pClassInfo->GetLastNodeFlag() && g_01268748.hkClass_isSuperClass(pClassInfo))
+                if (pClassInfo->GetLastNodeFlag() && hkReferencedObjectClass.hkClass_isSuperClass(pClassInfo))
                 {
-                    int b = m_map0c.InsertKeyIfAbsent(GetMapAllocator(*(hkMemoryRouter*)hkMemoryRouter_getInstance()), result.first, 0);
+                    int b = m_map0c.hkMapBase_findOrInsertKey(GetMapAllocator(*(hkMemoryRouter*)hkMemoryRouter_getInstance()), result.first, 0);
                     m_map0c.m_kPrimitiveElement[b].val++;
                 }
             }
@@ -3986,32 +3987,32 @@ struct DBool_dc3a80
         return m_cBooleanValue != 0;
     }
 };
-struct DKlass_dc3a80
+struct hkClass_View5 // src: XBOX_RETAIL_PDB 0x82a2fd40 (old: DKlass_dc3a80)
 {
-    const char* FUN_00d46d40() throw();
-    DBool_dc3a80 hkClass_isSuperClass(const DKlass_dc3a80* k) throw();
+    const char* hkClass_getName() throw();
+    DBool_dc3a80 hkClass_isSuperClass(const hkClass_View5* k) throw();
 };
-struct DClass_dc3a80
+struct hkDataClass_View7 // src: XBOX_RETAIL_PDB 0x82ab44c8 (confidence: medium) (old: DClass_dc3a80)
 {
     void* m_pClassImpl;
     const char* hkDataClass_getName() const throw();
-    void Object_DoNothing_00dba660() throw();
-    __forceinline ~DClass_dc3a80() throw()
+    void hkDataClass_Destructor() throw();
+    __forceinline ~hkDataClass_View7() throw()
     {
-        Object_DoNothing_00dba660();
+        hkDataClass_Destructor();
     }
 };
-struct DObj_dc3a80
+struct hkDataObject_View2 // src: XBOX_RETAIL_PDB 0x82ab4810 (old: DObj_dc3a80)
 {
     int unk00;
     int hkDataObject_isNull() const throw();
-    DClass_dc3a80 GetObjectValue() const throw();
+    hkDataClass_View7 GetObjectValue() const throw();
 };
 struct DAttribute_dc3a80
 {
     void** unk00;
 };
-struct DMember_dc3a80
+struct hkClassMember_View2 // src: XBOX_RETAIL_PDB 0x82a78920 (old: DMember_dc3a80)
 {
     int unk00;
     int unk04;
@@ -4020,8 +4021,8 @@ struct DMember_dc3a80
     unsigned char unk0D;
     unsigned short unk0E;
     unsigned short unk10;
-    DKlass_dc3a80* getClass() const throw();
-    DAttribute_dc3a80* getAttribute_00d86960(const char* name) const throw();
+    hkClass_View5* getClass() const throw();
+    DAttribute_dc3a80* getAttribute(const char* name) const throw();
 };
 struct DWorld_dc3a80
 {
@@ -4029,15 +4030,15 @@ struct DWorld_dc3a80
     virtual void v04() throw();
     virtual void v08() throw();
     virtual void v0c() throw();
-    virtual DKlass_dc3a80* GetClassFromName(const char* name) throw();
+    virtual hkClass_View5* GetClassFromName(const char* name) throw();
 };
 extern "C" int __cdecl hkString_strCmp(const char* a, const char* b) throw();
-struct DReader_dc3a80
+struct Copier_View4 // src: XBOX_RETAIL_PDB 0x82ac05b0 (old: DReader_dc3a80)
 {
     DWorld_dc3a80* unk00;
     void* unk04;
     int unk08;
-    DKlass_dc3a80* Copier_getMemberClassAndCheck(const DMember_dc3a80* member, const DObj_dc3a80& obj) throw();
+    hkClass_View5* Copier_getMemberClassAndCheck(const hkClassMember_View2* member, const hkDataObject_View2& obj) throw();
 };
 // Resolves the DKlass for a DMember by comparing the object's class name against the expected class and the hk.DataObjectType attribute.
 // @fnv 0x00dc3a80
@@ -4045,22 +4046,22 @@ struct DReader_dc3a80
 // pdb: Copier::getMemberClassAndCheck | hkDataObjectUtil.obj | retail, string-set bridge, high
 // pdb params: member, obj
 // pdb locals: assertBuf, ostr
-DKlass_dc3a80* DReader_dc3a80::Copier_getMemberClassAndCheck(const DMember_dc3a80* member, const DObj_dc3a80& obj) throw()
+hkClass_View5* Copier_View4::Copier_getMemberClassAndCheck(const hkClassMember_View2* member, const hkDataObject_View2& obj) throw()
 {
     if (obj.hkDataObject_isNull())
         return 0;
-    DKlass_dc3a80* pExpectedClass = member->getClass();
+    hkClass_View5* pExpectedClass = member->getClass();
     const char* name = obj.GetObjectValue().hkDataClass_getName();
-    DKlass_dc3a80* pActualClass = name ? unk00->GetClassFromName(name) : 0;
+    hkClass_View5* pActualClass = name ? unk00->GetClassFromName(name) : 0;
     if (!pExpectedClass)
         return pActualClass;
     if (!pActualClass)
         return 0;
-    if (!hkString_strCmp(pExpectedClass->FUN_00d46d40(), name))
+    if (!hkString_strCmp(pExpectedClass->hkClass_getName(), name))
         return pExpectedClass;
     if (pExpectedClass->hkClass_isSuperClass(pActualClass))
         return pActualClass;
-    DAttribute_dc3a80* pAttribute = member->getAttribute_00d86960("hk.DataObjectType");
+    DAttribute_dc3a80* pAttribute = member->getAttribute("hk.DataObjectType");
     if (pAttribute)
     {
         const char* pcTypeName = (const char*)*pAttribute->unk00;

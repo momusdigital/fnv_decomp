@@ -9,7 +9,7 @@ __if_not_exists(__m128) { union __m128; }
 class Src;
 class ValidationResult;
 class hkVector4;
-class DisplayVectorCallLocal_00ddfd10;
+class hkVector4_View10;
 class NiPoint3;
 class NiPoint3;
 struct NiPoint3;
@@ -29,10 +29,10 @@ public:
 
         void DecomposeToEulerAngles(float& x, float& y, float& z);
         void NiMatrix3_GetCol(unsigned int axis, NiPoint3& out);
-        void FUN_004769c0(int axis, const NiPoint3& value);
-        Mat FUN_004768c0();
-        Mat FUN_0043f8d0(const Mat& other);
-        NiPoint3 FUN_004b4500(const NiPoint3& value);
+        void NiMatrix3_SetCol(int axis, const NiPoint3& value);
+        Mat NiMatrix3_Transpose();
+        Mat NiMatrix3_OperatorMultiply(const Mat& other);
+        NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3& value);
     };
 
     struct PlainVec
@@ -117,7 +117,7 @@ public:
     Transform& operator=(const Transform& rhs);
     Transform operator*(const Transform& rhs) const;
     Transform& Relative(Transform& out, const Transform& other);
-    Matrix FUN_004b45b0() const;
+    Matrix NiMatrix3_Inverse() const;
 
     __forceinline operator const Matrix&() const
     {
@@ -136,15 +136,15 @@ public:
     void setInverseFinal(const Transform& source);
     void setMulFinal(const Transform& a, const Transform& b);
     void setTranslation(const hkVector4& p);
-    void setTranslation(const DisplayVectorCallLocal_00ddfd10& p);
+    void setTranslation(const hkVector4_View10& p);
     ValidationResult IsTransformValid(float tolerance);
 
     Transform* NiTransform_NiTransform();
     void FUN_004b4880(Transform* out);
     void FUN_004b4880(Transform& out);
     Transform* FUN_004b4880(Transform* out) const;
-    NiPoint3* ComputeValue_00524c40(NiPoint3* out, const NiPoint3* point);
-    NiPoint3* ComputeValue_00524c40(NiPoint3* out, const NiPoint3* point) const;
+    NiPoint3* NiTransform_OperatorMultiply(NiPoint3* out, const NiPoint3* point);
+    NiPoint3* NiTransform_OperatorMultiply(NiPoint3* out, const NiPoint3* point) const;
     void bhkTransform_setIdentity();
     Transform* FUN_0062c250(Transform* out, const Transform* other) const;
     Transform FUN_0062c250(const Transform& rhs) const;

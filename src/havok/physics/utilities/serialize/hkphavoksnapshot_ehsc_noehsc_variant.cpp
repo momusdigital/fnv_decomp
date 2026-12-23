@@ -42,7 +42,7 @@ public:
     __forceinline void set(const char* name, const void* object, const hkClass* pClassInfo)
     {
         m_name = name;
-        m_pReferencedResource.FUN_00d47770(object, pClassInfo);
+        m_pReferencedResource.hkRefVariant_set(object, pClassInfo);
         m_pClassName = m_pReferencedResource.hkRefVariant_getClass() ? m_pReferencedResource.hkRefVariant_getClass()->getName() : 0;
     }
 };

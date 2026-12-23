@@ -5,32 +5,32 @@
 #include "../../../../../../include/hkVector4q.h"
 
 
-struct CB2FC0Object;
+struct hkRotation_View;
 
-struct __declspec(align(16)) CB2FC0Snapshot
+struct __declspec(align(16)) hkQuaternion_View12 // src: XBOX_RETAIL_PDB 0x82986a90 (old: CB2FC0Snapshot)
 {
     float unk00;
     float unk04;
     float unk08;
     float unk0C;
 
-    CB2FC0Snapshot(const CB2FC0Object* r);
+    hkQuaternion_View12(const hkRotation_View* r);
 };
 
-struct CB2FC0Object
+struct hkRotation_View // src: XBOX_RETAIL_PDB 0x82987010 (old: CB2FC0Object)
 {
     void hkRotation_set(void* snapshot);
     void hkRotation_renormalize();
 };
 
-// Builds a CB2FC0Snapshot from this object and passes it to FUN_00cb2d90.
+// Builds a hkQuaternion_View12 from this object and passes it to FUN_00cb2d90.
 // @fnv 0x00cb2fc0
 // src: HAVOK_LIB 0x00cb2fc0
 // pdb: hkRotation::renormalize | hkRotation.obj | retail, upstream name already matches, high
 // pdb locals: q
-void CB2FC0Object::hkRotation_renormalize()
+void hkRotation_View::hkRotation_renormalize()
 {
-    CB2FC0Snapshot snapshot(this);
+    hkQuaternion_View12 snapshot(this);
     hkRotation_set(&snapshot);
 }
 
@@ -44,7 +44,7 @@ struct __declspec(align(16)) SpawnedSnap
     SpawnedSnap(int axis, float angle);
 };
 
-class FUN_00cb2e30_cls
+class hkRotation_View5 // src: XBOX_DEBUG_PDB 0x83357640 (old: FUN_00cb2e30_cls)
 {
   public:
     void hkRotation_setAxisAngle(int axis, float angle);
@@ -56,35 +56,36 @@ class FUN_00cb2e30_cls
 // pdb: hkRotation::setAxisAngle | hkRotation.obj | debug, call graph (shared callers), high
 // pdb params: axis, angle
 // pdb locals: q
-void FUN_00cb2e30_cls::hkRotation_setAxisAngle(int axis, float angle)
+void hkRotation_View5::hkRotation_setAxisAngle(int axis, float angle)
 {
     SpawnedSnap snap(axis, angle);
-    ((CB2FC0Object*)this)->hkRotation_set(&snap);
+    ((hkRotation_View*)this)->hkRotation_set(&snap);
 }
 
-extern int DAT_012683c0;
+extern int bhkRigidBodyT_iCount; // src: XBOX_RETAIL_PDB 0x830feb70 (confidence: medium) (old: DAT_012683c0)
 
-class FUN_00cb2ff0_base
+class bhkRigidBody_View34 // src: XBOX_RETAIL_PDB 0x8295d5d8 (old: FUN_00cb2ff0_base)
 {
   public:
     virtual void unk00();
-    ~FUN_00cb2ff0_base();
+    ~bhkRigidBody_View34();
     int unk04;
 };
 
-class FUN_00cb2ff0 : public FUN_00cb2ff0_base
+class bhkRigidBodyT_View2 : public bhkRigidBody_View34 // src: EXE 0x010c879c (old: FUN_00cb2ff0)
 {
   public:
-    virtual ~FUN_00cb2ff0();
+    virtual ~bhkRigidBodyT_View2();
     void unk08();
 };
 
-// Calls unk08 on this object, then decrements the global counter DAT_012683c0.
+// Calls unk08 on this object, then decrements the global counter bhkRigidBodyT_iCount.
 // @fnv 0x00cb2ff0
-FUN_00cb2ff0::~FUN_00cb2ff0()
+// src: XBOX_DEBUG_PDB 0x833577c8 (confidence: medium)
+bhkRigidBodyT_View2::~bhkRigidBodyT_View2()
 {
     this->unk08();
-    DAT_012683c0--;
+    bhkRigidBodyT_iCount--;
 }
 
 #include <xmmintrin.h>

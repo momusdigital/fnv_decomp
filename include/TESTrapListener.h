@@ -10,6 +10,6 @@ public:
     virtual void* __thiscall Destroy(unsigned int flags);
 
     void DestroyContents();
-    void FUN_0062d8a0();
-    void* FUN_0062d870(unsigned int flags);
+    void TESTrapListener_Destructor();
+    void* TESTrapListener_ScalarDeletingDestructor(unsigned int flags);
 };

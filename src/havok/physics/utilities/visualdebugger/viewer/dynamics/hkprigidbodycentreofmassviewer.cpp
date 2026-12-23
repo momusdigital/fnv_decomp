@@ -36,7 +36,7 @@ struct Entries
 };
 struct Owner
 {
-    void ProcessEntries_00d69c10(void* item);
+    void hkpRigidBodyCentreOfMassViewer_addWorld(void* item);
 };
 struct View
 {
@@ -48,24 +48,24 @@ struct View
     int unk14;
     int unk18;
     Entries* entries;
-    void ProcessEntries_00d69f60();
+    void hkpRigidBodyCentreOfMassViewer_init();
 };
 // Iterates entries and calls FUN_00d69c10 on each item via the owner at this-8.
 // @fnv 0x00d69f60
-// src: GUESS 0x00d69f60 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a5bf48
 // pdb: hkpRigidBodyCentreOfMassViewer::init | hkpRigidBodyCentreOfMassViewer.obj | retail, vtable slot, high
-void View::ProcessEntries_00d69f60()
+void View::hkpRigidBodyCentreOfMassViewer_init()
 {
     if (entries)
     {
         for (int i = 0; i < entries->count; ++i)
-            reinterpret_cast<Owner*>(reinterpret_cast<char*>(this) - 8)->ProcessEntries_00d69c10(entries->items[i]);
+            reinterpret_cast<Owner*>(reinterpret_cast<char*>(this) - 8)->hkpRigidBodyCentreOfMassViewer_addWorld(entries->items[i]);
     }
 }
 
 struct Target
 {
-    void ProcessEntries_00d69c10();
+    void hkpRigidBodyCentreOfMassViewer_addWorld();
 };
 struct FUN_00d69fb0_cls
 {
@@ -75,14 +75,14 @@ struct FUN_00d69fb0_cls
 // @fnv 0x00d69fb0
 void FUN_00d69fb0_cls::CallTargetMethod()
 {
-    ((Target*)((char*)this - 0x20))->ProcessEntries_00d69c10();
+    ((Target*)((char*)this - 0x20))->hkpRigidBodyCentreOfMassViewer_addWorld();
 }
 
 
 
 struct S_00d69fc0_Item;
 
-struct S_00d69fc0
+struct hkpRigidBodyCentreOfMassViewer_View5 // src: XBOX_RETAIL_PDB 0x82a5bfc0 (old: S_00d69fc0)
 {
     int unk00;
     int unk04;
@@ -94,7 +94,7 @@ struct S_00d69fc0
 // @fnv 0x00d69fc0
 // pdb: hkpRigidBodyCentreOfMassViewer::entityRemovedCallback | hkpRigidBodyCentreOfMassViewer.obj | debug, vtable slot, medium
 // pdb params: entity
-void S_00d69fc0::RemoveItem(S_00d69fc0_Item* item)
+void hkpRigidBodyCentreOfMassViewer_View5::RemoveItem(S_00d69fc0_Item* item)
 {
     int index = m_items.indexOf(item);
     if (index >= 0)
@@ -147,28 +147,28 @@ class D6A140Interface
     virtual ~D6A140Interface();
 };
 
-class D6A140Object : public D6A140ReferencedObject, public D6A140Interface
+class hkpRigidBodyCentreOfMassViewer_View : public D6A140ReferencedObject, public D6A140Interface // src: XBOX_RETAIL_PDB 0x82a5c0a8 (old: D6A140Object)
 {
   public:
-    __declspec(nothrow) D6A140Object(const void* contexts);
+    __declspec(nothrow) hkpRigidBodyCentreOfMassViewer_View(const void* contexts);
 
     int unk0C[12];
 };
 
-// Allocates a D6A140Object with the given info and returns it as a D6A140Interface pointer.
+// Allocates a hkpRigidBodyCentreOfMassViewer_View with the given info and returns it as a D6A140Interface pointer.
 // @fnv 0x00d6a140
 // src: XBOX_RETAIL_PDB 0x00d6a140 (was COMMUNITY)
 // pdb: hkpRigidBodyCentreOfMassViewer::create | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
 D6A140Interface* __cdecl hkpRigidBodyCentreOfMassViewer_create(const void* contexts)
 {
-    return new D6A140Object(contexts);
+    return new hkpRigidBodyCentreOfMassViewer_View(contexts);
 }
 
 extern void* hkpRigidBodyCentreOfMassViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01269020 (old: DAT_01269020)
 // @fnv 0x00d6a1a0
-// src: GUESS 0x00d6a1a0 (confidence: low)
-void* __cdecl Object_GetDAT_01269020_00d6a1a0()
+// src: XBOX_RETAIL_PDB 0x82a5c2f0
+void* __cdecl hkpRigidBodyCentreOfMassViewer_getProcessTag()
 {
     return hkpRigidBodyCentreOfMassViewer_m_tag;
 }
@@ -213,7 +213,7 @@ void* Owner::DestroyOwner(unsigned int flags)
 Owner force_vtable;
 }  // namespace fnv_00d6a1f0
 
-// AttachAndDispatch: thiscall, one stack parameter (ArgOwner*).
+// removeWorld: thiscall, one stack parameter (ArgOwner*).
 
 struct SubList
 {
@@ -273,7 +273,7 @@ struct ArgOwner
     void Detach(void* p);
 };
 
-struct FUN_00d69b20_cls
+struct hkpRigidBodyCentreOfMassViewer_View2 // src: XBOX_RETAIL_PDB 0x82a5b978 (old: FUN_00d69b20_cls)
 {
     int unk00;
     int unk04;
@@ -288,14 +288,15 @@ struct FUN_00d69b20_cls
     Fn_SlotObj m_28;
     int m_2c;
 
-    void AttachAndDispatch(ArgOwner* a1);
+    void removeWorld(ArgOwner* a1);
 };
 
 // Attaches and detaches this object's slots on a1, then dispatches every element of a1's three lists through m_28.v08.
 // @fnv 0x00d69b20
+// src: XBOX_RETAIL_PDB 0x82a5b978
 // pdb: hkpRigidBodyCentreOfMassViewer::removeWorld | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file run extension, low
 // pdb params: world
-void FUN_00d69b20_cls::AttachAndDispatch(ArgOwner* apOwner)
+void hkpRigidBodyCentreOfMassViewer_View2::removeWorld(ArgOwner* apOwner)
 {
     apOwner->Attach(this != 0 ? (void*)&m_28 : 0);
     apOwner->Detach(this != 0 ? (void*)&m_2c : 0);
@@ -331,7 +332,7 @@ void FUN_00d69b20_cls::AttachAndDispatch(ArgOwner* apOwner)
 namespace fnv_00d69fa0 {
 class SpawnedObject;
 
-class FUN_00d69b20_cls
+class hkpRigidBodyCentreOfMassViewer_View2 // src: XBOX_RETAIL_PDB 0x82a5b978 (old: FUN_00d69b20_cls)
 {
   public:
     void FUN_00d69b20_target();
@@ -347,23 +348,23 @@ class FUN_00d69fa0_cls
 // src: GUESS 0x00d69fa0 (confidence: low)
 void FUN_00d69fa0_cls::ForwardCall_00d69fa0()
 {
-    ((FUN_00d69b20_cls*)((char*)this - 0x20))->FUN_00d69b20_target();
+    ((hkpRigidBodyCentreOfMassViewer_View2*)((char*)this - 0x20))->FUN_00d69b20_target();
 }
 }  // namespace fnv_00d69fa0
 
-extern const char str_0102f13c[];
-extern const char DAT_010ccf7c[];
-extern const char DAT_010d22a8[];
-extern const char DAT_010d2288[];
-extern const char DAT_010d2278[];
-extern const char DAT_010d225c[];
-extern const char DAT_010d224c[];
-struct FUN_00ddccb0
+extern const char hkpEntityListener_vftable[]; // src: EXE 0x0102f13c (old: str_0102f13c)
+extern const char hkpWorldPostSimulationListener_vftable[]; // src: EXE 0x010ccf7c (old: DAT_010ccf7c)
+extern const char hkpRigidBodyCentreOfMassViewer_vftable[]; // src: EXE 0x010d22a8 (old: DAT_010d22a8)
+extern const char hkpRigidBodyCentreOfMassViewer_vftable_8[]; // src: EXE 0x010d2288 (old: DAT_010d2288)
+extern const char hkpRigidBodyCentreOfMassViewer_vftable_20[]; // src: EXE 0x010d2278 (old: DAT_010d2278)
+extern const char hkpRigidBodyCentreOfMassViewer_vftable_28[]; // src: EXE 0x010d225c (old: DAT_010d225c)
+extern const char hkpRigidBodyCentreOfMassViewer_vftable_2c[]; // src: EXE 0x010d224c (old: DAT_010d224c)
+struct hkpWorldViewerBase_View6 // src: XBOX_RETAIL_PDB 0x82ae08e0 (old: FUN_00ddccb0)
 {
     void* unk00;
-    FUN_00ddccb0(void* contexts);
+    hkpWorldViewerBase_View6(void* contexts);
 };
-struct FUN_00d6a040 : FUN_00ddccb0
+struct hkpRigidBodyCentreOfMassViewer_View4 : hkpWorldViewerBase_View6 // src: XBOX_RETAIL_PDB 0x82a5c0a8 (old: FUN_00d6a040)
 {
     void* unk04;
     void* unk08;
@@ -379,20 +380,21 @@ struct FUN_00d6a040 : FUN_00ddccb0
     volatile unsigned int unk30;
     volatile unsigned int unk34;
     volatile unsigned int unk38;
-    FUN_00d6a040(void* contexts);
+    hkpRigidBodyCentreOfMassViewer_View4(void* contexts);
 };
 // @fnv 0x00d6a040
+// src: XBOX_RETAIL_PDB 0x82a5c0a8
 // pdb: hkpRigidBodyCentreOfMassViewer::hkpRigidBodyCentreOfMassViewer | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
-FUN_00d6a040::FUN_00d6a040(void* contexts) : FUN_00ddccb0(contexts)
+hkpRigidBodyCentreOfMassViewer_View4::hkpRigidBodyCentreOfMassViewer_View4(void* contexts) : hkpWorldViewerBase_View6(contexts)
 {
-    unk28 = (void*)str_0102f13c;
-    unk2c = (void*)DAT_010ccf7c;
-    unk00 = (void*)DAT_010d22a8;
-    unk08 = (void*)DAT_010d2288;
-    unk20 = (void*)DAT_010d2278;
-    unk28 = (void*)DAT_010d225c;
-    unk2c = (void*)DAT_010d224c;
+    unk28 = (void*)hkpEntityListener_vftable;
+    unk2c = (void*)hkpWorldPostSimulationListener_vftable;
+    unk00 = (void*)hkpRigidBodyCentreOfMassViewer_vftable;
+    unk08 = (void*)hkpRigidBodyCentreOfMassViewer_vftable_8;
+    unk20 = (void*)hkpRigidBodyCentreOfMassViewer_vftable_20;
+    unk28 = (void*)hkpRigidBodyCentreOfMassViewer_vftable_28;
+    unk2c = (void*)hkpRigidBodyCentreOfMassViewer_vftable_2c;
     unk30 = 0;
     unk34 = 0;
     unk38 = 0x80000000u;
@@ -404,7 +406,7 @@ class RegistryOwner
     void* Register(const char* viewerName, void (*creationFunction)());
 };
 
-extern RegistryOwner* DAT_01269cd0;
+extern RegistryOwner* hkSingleton_s_instance_12; // src: XBOX_RETAIL_PDB 0x831002b0 (old: DAT_01269cd0)
 extern void* hkpRigidBodyCentreOfMassViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01269020 (old: DAT_01269020)
 
 extern void hkpRigidBodyCentreOfMassViewer_create();
@@ -414,7 +416,7 @@ extern void hkpRigidBodyCentreOfMassViewer_create();
 // pdb: hkpRigidBodyCentreOfMassViewer::registerViewer | hkpRigidBodyCentreOfMassViewer.obj | retail, string-set bridge, high
 void hkpRigidBodyCentreOfMassViewer_registerViewer()
 {
-    hkpRigidBodyCentreOfMassViewer_m_tag = DAT_01269cd0->Register("Center of Mass", hkpRigidBodyCentreOfMassViewer_create);
+    hkpRigidBodyCentreOfMassViewer_m_tag = hkSingleton_s_instance_12->Register("Center of Mass", hkpRigidBodyCentreOfMassViewer_create);
 }
 
 struct DwordList
@@ -439,21 +441,22 @@ GlobalHolder* __cdecl hkMemoryRouter_getInstance();
 extern "C" void _ReadWriteBarrier(void);
 void __cdecl ResizeAudioStream(void* mem, void* array, unsigned int sizeElem);
 
-struct FUN_00d6a000_cls
+struct hkpRigidBodyCentreOfMassViewer_View3 // src: XBOX_RETAIL_PDB 0x82a5c030 (old: FUN_00d6a000_cls)
 {
     int unk00;
     int unk04;
     DwordList m_kNode;
 
-    void AppendDword(unsigned int entity);
+    void entityAddedCallback(unsigned int entity);
 };
 
 // Appends aValue to the DwordList, growing it via ResizeAudioStream when full, then increments the element count.
 // @fnv 0x00d6a000
+// src: XBOX_RETAIL_PDB 0x82a5c030
 // pdb: hkpRigidBodyCentreOfMassViewer::entityAddedCallback | hkpRigidBodyCentreOfMassViewer.obj | retail, vtable slot, high
 // pdb params: entity
 // pdb locals: rigidBody
-void FUN_00d6a000_cls::AppendDword(unsigned int entity)
+void hkpRigidBodyCentreOfMassViewer_View3::entityAddedCallback(unsigned int entity)
 {
     DwordList* list = &m_kNode;
     GlobalHolder* pAllocHolder = fnvc_adapt::hkMemoryRouter_getInstance();
@@ -576,22 +579,23 @@ struct Base2C
     {}
 };
 
-struct FUN_00d6a0a0 : Base00, Base08, Base20, Base28, Base2C
+struct hkpRigidBodyCentreOfMassViewer : Base00, Base08, Base20, Base28, Base2C // src: XBOX_RETAIL_PDB 0x82a5b978 (old: FUN_00d6a0a0)
 {
     Array unk30;
-    virtual ~FUN_00d6a0a0();
-    void AttachAndDispatch(void* item) throw();
+    virtual ~hkpRigidBodyCentreOfMassViewer();
+    void removeWorld(void* item) throw();
 };
 
-// Destructor: iterates the Source's unk70 entries and calls AttachAndDispatch on each pointer in unk6C when unk24 is set.
+// Destructor: iterates the Source's unk70 entries and calls removeWorld on each pointer in unk6C when unk24 is set.
 // @fnv 0x00d6a0a0
+// src: XBOX_RETAIL_PDB 0x82a5c140
 // pdb: hkpRigidBodyCentreOfMassViewer::~hkpRigidBodyCentreOfMassViewer | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file gap fill, high
-FUN_00d6a0a0::~FUN_00d6a0a0()
+hkpRigidBodyCentreOfMassViewer::~hkpRigidBodyCentreOfMassViewer()
 {
     if (unk24)
     {
         for (int i = 0; i < unk24->unk70; i++)
-            AttachAndDispatch(unk24->unk6C[i]);
+            removeWorld(unk24->unk6C[i]);
     }
 }
 }  // namespace fnv_00d6a0a0
@@ -615,7 +619,7 @@ extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void*(__stdcall* DAT_00fdf044)(unsigned long);
 
 extern unsigned int DAT_0126835c;
-extern float DAT_011b6194;
+extern float hkpRigidBodyCentreOfMassViewer_m_scale; // src: XBOX_RETAIL_PDB 0x8303a970 (old: DAT_011b6194)
 extern char DAT_010d2224[];
 extern char DAT_010d2210[];
 extern char DAT_010d2200[];
@@ -685,7 +689,7 @@ struct Motion
     LocalM128 axisZ;
     int m40, m44, m48, m4c, m50, m54, m58, m5c;
     LocalM128 pos;
-    float FUN_00c86430();
+    float hkpMotion_getMass();
 };
 
 struct Body
@@ -740,7 +744,7 @@ struct COMViewer : HandlerOwner, COMViewerPart
 {
 };
 
-// For each body whose motion.FUN_00c86430() is nonzero, draws red, green and blue lines from its position along its three axes through the display handler.
+// For each body whose motion.hkpMotion_getMass() is nonzero, draws red, green and blue lines from its position along its three axes through the display handler.
 // @fnv 0x00d69d00
 // src: XBOX_PDB 0x00d69d00
 // pdb: hkpRigidBodyCentreOfMassViewer::postSimulationCallback | hkpRigidBodyCentreOfMassViewer.obj | retail, string-set bridge, high
@@ -760,10 +764,10 @@ void COMViewerPart::hkpRigidBodyCentreOfMassViewer_postSimulationCallback(void* 
         do
         {
             Body* body = items[i];
-            if (body->motion.FUN_00c86430() != 0.0f)
+            if (body->motion.hkpMotion_getMass() != 0.0f)
             {
                 monBegin(DAT_010d2210, &timers.begin);
-                const float& scale = DAT_011b6194;
+                const float& scale = hkpRigidBodyCentreOfMassViewer_m_scale;
                 struct Lines
                 {
                     LocalM128 pos, endZ, endX, endY;
@@ -1016,14 +1020,14 @@ struct CenterOfMassRemovalDispatcher
     int unk24;
     Callback callback28;
     int data2c;
-    void ProcessEntries_00d69c10(Context* context);
+    void hkpRigidBodyCentreOfMassViewer_addWorld(Context* context);
 };
 // Passes callback28 and data2c to context, then calls callback28.deliver for each entry in the data48 lists of list28, list34 and special20.
 // @fnv 0x00d69c10
-// src: GUESS 0x00d69c10 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82a5bb20
 // pdb: hkpRigidBodyCentreOfMassViewer::addWorld | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file run extension, low
 // pdb params: world
-void CenterOfMassRemovalDispatcher::ProcessEntries_00d69c10(Context* context)
+void CenterOfMassRemovalDispatcher::hkpRigidBodyCentreOfMassViewer_addWorld(Context* context)
 {
     context->hkpWorld_addEntityListener(this ? &callback28 : 0);
     context->hkpWorld_addWorldPostSimulationListener(this ? &data2c : 0);

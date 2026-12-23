@@ -66,11 +66,11 @@ template <class T>
         void SetSelectedTile(Tile* apTile, bool abSelected);
         void ClearSelection(bool abClear);
         void BSSimpleArray_BSStringT_char_1024_BSSimpleArray();
-        void FUN_007a1c90();
+        void ListBox_Constructor();
         void FUN_007a27f0();
         void FUN_007a36e0();
-        void FUN_007a43a0();
-        void FUN_007a50f0();
+        void ListBox_Constructor_2();
+        void ListBox_Constructor_3();
         void ListBox_TESQuest_SetEnabled(bool a);
         void SetEnabledTrait(bool a);
         void ListBox_BGSNote_SetEnabled(bool a);

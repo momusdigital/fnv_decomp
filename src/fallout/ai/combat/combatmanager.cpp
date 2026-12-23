@@ -48,12 +48,12 @@ extern "C" void CombatController_UpdateLowMovement();
 
 // These entry points are not yet declared with these signatures in the shared headers.
 // Their bindings are the original Actor/ActorCombatGroup methods, with this passed in ecx.
-extern "C" void Actor_FUN_009670f0();             // 0x009670f0
+extern "C" void PlayerCharacter_IsActorDetected();             // 0x009670f0
 extern "C" void ActorCombatGroup_RebuildDebugVisuals();    // 0x009878b0
 extern "C" void ActorCombatGroup_FUN_0097ef30();             // 0x0097ef30
-extern "C" void ActorCombatGroup_FUN_0098a2e0();              // 0x0098a2e0
-int __fastcall ActorCombatGroup_HasPlayerThreat(ActorCombatGroup*); // 0x009931a0
-extern "C" void ActorCombatGroup_FUN_00989880();        // 0x00989880
+extern "C" void CombatGroup_IsFleeing();              // 0x0098a2e0
+int __fastcall CombatGroup_ShouldPlayCombatMusic(ActorCombatGroup*); // 0x009931a0
+extern "C" void CombatGroup_FindMemberNearActor();        // 0x00989880
 extern "C" void ActorCombatGroup_GetTimestampResult();    // 0x00989090 (explicit result buffer)
 extern "C" void CombatGroup_GetMemberCombatStrength();         // 0x0098cb30
 extern "C" void ActorCombatGroup_AddActor();               // 0x009867d0
@@ -61,13 +61,13 @@ extern "C" void ActorCombatGroup_ClearMembers();           // 0x00986bd0
 extern "C" void CombatGroup_MergeGroup();            // 0x00987530
 extern "C" void ActorCombatGroup_AddTarget();              // 0x00986410 (bool result)
 
-extern "C" void Actor_FUN_008b0970();                    // 0x008b0970
+extern "C" void Actor_GetShouldHelp();                    // 0x008b0970
 extern "C" void Actor_FUN_00566950();                    // 0x00566950
-extern "C" void Actor_FUN_00474cb0();                    // 0x00474cb0
+extern "C" void TESForm_GetFormEditorIDLength();                    // 0x00474cb0
 extern "C" void ActorCombatGroup_RemoveActor();           // 0x009869a0 (Actor argument)
 extern "C" void ActorCombatGroup_GetIndex();              // 0x00559450
-extern "C" void ActorCombatGroup_FUN_00986c40();          // 0x00986c40
-extern "C" void ActorCombatGroup_FUN_00987820();          // 0x00987820
+extern "C" void CombatGroup_IsEmpty();          // 0x00986c40
+extern "C" void CombatGroup_ClearReferencePointers();          // 0x00987820
 extern "C" void ActorCombatGroup_LoadGame();              // 0x0098e3d0
 extern "C" void ActorCombatGroup_SaveGame();              // 0x0098de90
 
@@ -101,11 +101,11 @@ void* __cdecl operator new(unsigned int);
 
 extern TESWorldSpace* BGSSaveLoadGlobalDataWorldspacePtr;
 
-void __cdecl InitCombatActions();
-void __cdecl InitCombatGoalTable();
+void __cdecl CombatAction_InitActions();
+void __cdecl CombatGoal_InitGoals();
 void __cdecl CombatGroupStrategy_InitGroupStrategies();
-void __cdecl NegateCharacterControllerValue();
-void __cdecl EnsureGlobalAllocated();
+void __cdecl CombatUtilities_Init();
+void __cdecl CombatDialogueManager_Create();
 
 // @fnv 0x00990f20
 // src: COMMUNITY 0x00990f20
@@ -119,14 +119,14 @@ void __cdecl CombatManager_Create()
     AutoMemContext context(static_cast<MEM_CONTEXT>(0x2b), true,
                            "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\Combat\\CombatManager.cpp", 0x43);
     BGSSaveLoadGlobalDataWorldspacePtr = reinterpret_cast<TESWorldSpace*>(new CombatThreatMap());
-    InitCombatActions();
-    InitCombatGoalTable();
+    CombatAction_InitActions();
+    CombatGoal_InitGoals();
     CombatGroupStrategy_InitGroupStrategies();
-    NegateCharacterControllerValue();
-    EnsureGlobalAllocated();
+    CombatUtilities_Init();
+    CombatDialogueManager_Create();
 }
 
-struct FUN_00991dc0_shell : public CombatManager
+struct CombatManager_View16 : public CombatManager // src: XBOX_RETAIL_PDB 0x822018e8 (old: FUN_00991dc0_shell)
 {
     void CombatManager_UpdateCombatants();
 };
@@ -137,7 +137,7 @@ typedef void(__thiscall* ActorVFn)(Actor*);
 // src: XBOX_PDB 0x00991dc0
 // pdb: CombatManager::UpdateCombatants | CombatManager.obj | retail, upstream name already matches, high
 // pdb locals: i, pgroup, imemberCount, j, inewMemberCount, pactor
-void FUN_00991dc0_shell::CombatManager_UpdateCombatants()
+void CombatManager_View16::CombatManager_UpdateCombatants()
 {
     for (unsigned int i = 0; i < ((NiTPrimitiveArray<ActorCombatGroup*>*)this)->GetSize(); i++)
     {
@@ -191,7 +191,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00991770_shell : public CombatManager
+struct CombatManager_View15 : public CombatManager // src: XBOX_DEBUG_PDB 0x82d4e8b0 (old: FUN_00991770_shell)
 {
     void CombatManager_UpdateDebugGeometry();
 };
@@ -207,9 +207,9 @@ struct Calendar
     unsigned int GetDaysPassed();
 };
 
-struct NP_0081c630
+struct NiPointer_View69 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: NP_0081c630)
 {
-    NP_0081c630& operator=(void*);
+    NiPointer_View69& operator=(void*);
 };
 
 // ProcessListsView: unit-local view (declares only what 0x00991770 calls), not the shared ProcessLists; renamed so no local type keeps the shared name
@@ -240,18 +240,18 @@ NiAVObject* __cdecl BSTestObjects_CreateSphere(float, int, int, NiColorA const&)
 NiAVObject* __cdecl BSTestObjects_Create3DArrow(NiPoint3 const&, NiPoint3 const&, float, float, NiColorA const&, NiColorA const&);
 void __cdecl AddNoLightingPropertyRecurse(unsigned int);
 
-extern float const g_011d86e0_arg1;
+extern float const fSplitDistanceMult_arg1;
 extern float _DAT_010162c0;
 extern float DAT_0108aff0;
 extern float DAT_0108da38;
-extern TeleportableReference DAT_011e0e80;
-extern ProcessListsView g_011f197c;
+extern TeleportableReference ReferenceProcessLists; // src: XBOX_RETAIL_PDB 0x83079b50 (old: DAT_011e0e80)
+extern ProcessListsView bDebugCombatDetectionEvents; // src: XBOX_RETAIL_PDB 0x8302ceac (old: g_011f197c)
 
 // @fnv 0x00991770
 // src: XBOX_DEBUG_PDB 0x00991770
 // pdb: CombatManager::UpdateDebugGeometry | CombatManager.obj | debug, call graph, high
 // pdb locals: i, pgroup, imemberCount, j, pactor, pcombatController, inumHighActors, pmob, pdetectionEvent, actorLoc, sphereColor, fradius, psphere, parrow, color, arrowColor, UpdateData, palpha
-void FUN_00991770_shell::CombatManager_UpdateDebugGeometry()
+void CombatManager_View15::CombatManager_UpdateDebugGeometry()
 {
     (*reinterpret_cast<TESForm**>(reinterpret_cast<char*>(this) + 0x14))->TESForm::ClearData();
     (*reinterpret_cast<TESForm**>(reinterpret_cast<char*>(this) + 0x18))->TESForm::ClearData();
@@ -287,26 +287,26 @@ void FUN_00991770_shell::CombatManager_UpdateDebugGeometry()
                                            ->GetDaysPassed())
             ->RemoveObject(reinterpret_cast<NiAVObject*>(static_cast<unsigned int>(*reinterpret_cast<Flt*>(reinterpret_cast<char*>(this) + 0x38))));
     }
-    *reinterpret_cast<NP_0081c630*>(reinterpret_cast<char*>(this) + 0x38) = 0;
+    *reinterpret_cast<NiPointer_View69*>(reinterpret_cast<char*>(this) + 0x38) = 0;
     if (!reinterpret_cast<TESObjectREFR*>(g_thePlayer)->GetParentCell() ||
         !TESObjectCELL_GetMarkerNode(reinterpret_cast<TESObjectREFR*>(g_thePlayer)->GetParentCell()))
     {
         return;
     }
-    if (*g_011f197c.GetLifeStateControlFlag())
+    if (*bDebugCombatDetectionEvents.GetLifeStateControlFlag())
     {
         if (!*reinterpret_cast<Flt*>(reinterpret_cast<char*>(this) + 0x38))
         {
-            *reinterpret_cast<NP_0081c630*>(reinterpret_cast<char*>(this) + 0x38) = new NiNode(0);
+            *reinterpret_cast<NiPointer_View69*>(reinterpret_cast<char*>(this) + 0x38) = new NiNode(0);
         }
         unsigned int iHighActorCount =
-            reinterpret_cast<TopicInfoArray*>(const_cast<NiPoint3*>(&DAT_011e0e80.GetPosition()))->ProcessArray_GetProcessLevelTail(0);
+            reinterpret_cast<TopicInfoArray*>(const_cast<NiPoint3*>(&ReferenceProcessLists.GetPosition()))->ProcessArray_GetProcessLevelTail(0);
         for (unsigned int i = 0; i < iHighActorCount + 1; ++i)
         {
             MobileObject* pMobileObject =
                 (i == iHighActorCount)
                     ? reinterpret_cast<MobileObject*>(g_thePlayer)
-                    : reinterpret_cast<const MobileObjectProcessArray*>(&DAT_011e0e80.GetPosition())->GetItem(i);
+                    : reinterpret_cast<const MobileObjectProcessArray*>(&ReferenceProcessLists.GetPosition())->GetItem(i);
             if (pMobileObject && reinterpret_cast<TESForm*>(pMobileObject)->IsActor())
             {
                 Actor* pactor = reinterpret_cast<Actor*>(pMobileObject);
@@ -316,7 +316,7 @@ void FUN_00991770_shell::CombatManager_UpdateDebugGeometry()
                 if (pdetectionEvent)
                 {
                     NiColorA arrowColor(0.0f, 0.25f, 0.25f, 0.5f);
-                    NiColorA sphereColor(0.0f, g_011d86e0_arg1, g_011d86e0_arg1, 0.5f);
+                    NiColorA sphereColor(0.0f, fSplitDistanceMult_arg1, fSplitDistanceMult_arg1, 0.5f);
                     NiColorA color(1.0f, DAT_0108da38, DAT_0108aff0, 0.5f);
                     float fradius = pdetectionEvent->soundLevel + 32.0;
                     NiAVObject* psphere = BSTestObjects_CreateSphere(fradius, 10, 10, sphereColor);
@@ -392,9 +392,9 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00992d90_shell : public CombatManager
+struct CombatManager_View26 : public CombatManager // src: XBOX_RETAIL_PDB 0x8270a588 (old: FUN_00992d90_shell)
 {
-    bool UpdateCombatMusic();
+    bool CombatManager_ShouldPlayCombatMusic();
 };
 
 
@@ -409,29 +409,30 @@ struct Animation
 };
 
 
-struct FUN_00435de0_ctor
+struct CombatTimeStamp_View2 // src: XBOX_DEBUG_PDB 0x824f06f0 (old: FUN_00435de0_ctor)
 {
     float fTimeStamp;
-    void* FUN_00435de0(float);
+    void* CombatTimeStamp_Constructor(float);
 };
 
 float __cdecl CombatTimer_GetTimer();
 
 extern double _gModifierZero;
 extern float DAT_0108d9b0;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting486;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting485;
-extern SettingT_GameSettingCollection_ g_011ce72c;
-extern SettingT_GameSettingCollection_ g_011ceec0;
+extern SettingT_GameSettingCollection_ fCombatMusicPlayerTargetedThreatRatio; // src: XBOX_RETAIL_PDB 0x830169d0 (old: originalRuntimeFloatSetting486)
+extern SettingT_GameSettingCollection_ fCombatMusicNearCombatOuterRadius; // src: XBOX_RETAIL_PDB 0x830169c4 (old: originalRuntimeFloatSetting485)
+extern SettingT_GameSettingCollection_ fCombatMusicPlayerNearStrengthMult; // src: XBOX_RETAIL_PDB 0x83016a00 (old: g_011ce72c)
+extern SettingT_GameSettingCollection_ fCombatMusicUpdateTime; // src: XBOX_RETAIL_PDB 0x830169a0 (old: g_011ceec0)
 extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting483;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting484;
+extern SettingT_GameSettingCollection_ fCombatMusicNearCombatInnerRadius; // src: XBOX_RETAIL_PDB 0x830169b8 (old: originalRuntimeFloatSetting484)
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 // Checks combat groups against the player to decide whether combat music should play, updating the music timer and timestamp fields accordingly.
 // @fnv 0x00992d90
+// src: XBOX_RETAIL_PDB 0x8270a588
 // pdb: CombatManager::ShouldPlayCombatMusic | CombatManager.obj | debug, object-file run extension, low
 // pdb locals: fplayerCombatStrength, bplayCombatMusic, fnearbyGroupCombatStrength, bnearbyGroupDetected, bplayingMusic, i, pgroup, flastDetectedTimeSTamp, fgroupCombatStrength, imemberCount, pmember, pcombatController, fthreatRatio
-bool FUN_00992d90_shell::UpdateCombatMusic()
+bool CombatManager_View26::CombatManager_ShouldPlayCombatMusic()
 {
     bool bplayingMusic =
         (reinterpret_cast<RegionPoint*>(reinterpret_cast<char*>(this) + 0x20)->GetX() != -DAT_0108d9b0) ? true : false;
@@ -441,7 +442,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
         return bplayingMusic;
     }
     reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x2c)
-        ->Start(g_011ceec0.Float()->f);
+        ->Start(fCombatMusicUpdateTime.Float()->f);
     bool bplayCombatMusic = false;
     float fnearbyGroupCombatStrength = 0.0f;
     bool bnearbyGroupDetected = false;
@@ -453,7 +454,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
         {
             if (reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*)>(&ActorCombatGroup_FUN_0097ef30)(pgroup) ||
                 !reinterpret_cast<PathingSolution*>(pgroup)->GetVirtualNodeCount() ||
-                reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*)>(&ActorCombatGroup_FUN_0098a2e0)(pgroup))
+                reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*)>(&CombatGroup_IsFleeing)(pgroup))
             {
                 continue;
             }
@@ -477,7 +478,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
                         for (unsigned int i = 0; i < imemberCount; ++i)
                         {
                             Actor* pmember = pgroup->GetIntAt(static_cast<int>(i));
-                            if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_FUN_009670f0)(g_thePlayer, pmember))
+                            if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&PlayerCharacter_IsActorDetected)(g_thePlayer, pmember))
                             {
                                 CombatController* pcombatController = pmember->GetCombatController();
                                 if (pcombatController)
@@ -490,7 +491,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
                         if (fgroupCombatStrength > _gModifierZero)
                         {
                             float fthreatRatio = fplayerCombatStrength / fgroupCombatStrength;
-                            if (fthreatRatio < originalRuntimeFloatSetting486.Float()->f)
+                            if (fthreatRatio < fCombatMusicPlayerTargetedThreatRatio.Float()->f)
                             {
                                 bplayCombatMusic = true;
                             }
@@ -498,22 +499,22 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
                     }
                 }
             }
-            else if (reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*)>(&ActorCombatGroup_HasPlayerThreat)(pgroup))
+            else if (reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*)>(&CombatGroup_ShouldPlayCombatMusic)(pgroup))
             {
                 if (bplayingMusic)
                 {
-                    if (reinterpret_cast<int (__thiscall*)(ActorCombatGroup*, Actor*, float)>(&ActorCombatGroup_FUN_00989880)(pgroup, 
+                    if (reinterpret_cast<int (__thiscall*)(ActorCombatGroup*, Actor*, float)>(&CombatGroup_FindMemberNearActor)(pgroup, 
                             reinterpret_cast<Actor*>(g_thePlayer),
-                            originalRuntimeFloatSetting485.Float()->f))
+                            fCombatMusicNearCombatOuterRadius.Float()->f))
                     {
                         bplayCombatMusic = true;
                     }
                 }
                 else
                 {
-                    if (reinterpret_cast<int (__thiscall*)(ActorCombatGroup*, Actor*, float)>(&ActorCombatGroup_FUN_00989880)(pgroup, 
+                    if (reinterpret_cast<int (__thiscall*)(ActorCombatGroup*, Actor*, float)>(&CombatGroup_FindMemberNearActor)(pgroup, 
                             reinterpret_cast<Actor*>(g_thePlayer),
-                            originalRuntimeFloatSetting484.Float()->f))
+                            fCombatMusicNearCombatInnerRadius.Float()->f))
                     {
                         if (!bnearbyGroupDetected)
                         {
@@ -521,7 +522,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
                             for (unsigned int i = 0; i < imemberCount; ++i)
                             {
                                 Actor* pmember = pgroup->GetIntAt(static_cast<int>(i));
-                                if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_FUN_009670f0)(g_thePlayer, pmember))
+                                if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&PlayerCharacter_IsActorDetected)(g_thePlayer, pmember))
                                 {
                                     bnearbyGroupDetected = true;
                                     break;
@@ -530,7 +531,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
                         }
                         fnearbyGroupCombatStrength += reinterpret_cast<float (__thiscall*)(ActorCombatGroup*, int)>(&CombatGroup_GetMemberCombatStrength)(pgroup,0);
                         if (bnearbyGroupDetected &&
-                            fplayerCombatStrength * g_011ce72c.Float()->f <
+                            fplayerCombatStrength * fCombatMusicPlayerNearStrengthMult.Float()->f <
                                 fnearbyGroupCombatStrength)
                         {
                             bplayCombatMusic = true;
@@ -549,9 +550,9 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
         if (bplayCombatMusic)
         {
             reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x24)->TESWeightForm_InitializeDataComponent();
-            FUN_00435de0_ctor ts1;
-            ts1.FUN_00435de0(CombatTimer_GetTimer());
-            *reinterpret_cast<FUN_00435de0_ctor*>(reinterpret_cast<char*>(this) + 0x20) = ts1;
+            CombatTimeStamp_View2 ts1;
+            ts1.CombatTimeStamp_Constructor(CombatTimer_GetTimer());
+            *reinterpret_cast<CombatTimeStamp_View2*>(reinterpret_cast<char*>(this) + 0x20) = ts1;
         }
         else if (!reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x24)->IsRunning())
         {
@@ -560,9 +561,9 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
         }
         else if (reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x24)->CheckTimer())
         {
-            FUN_00435de0_ctor ts2;
-            ts2.FUN_00435de0(-DAT_0108d9b0);
-            *reinterpret_cast<FUN_00435de0_ctor*>(reinterpret_cast<char*>(this) + 0x20) = ts2;
+            CombatTimeStamp_View2 ts2;
+            ts2.CombatTimeStamp_Constructor(-DAT_0108d9b0);
+            *reinterpret_cast<CombatTimeStamp_View2*>(reinterpret_cast<char*>(this) + 0x20) = ts2;
             reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x24)->TESWeightForm_InitializeDataComponent();
         }
     }
@@ -588,7 +589,7 @@ ActorCombatGroup* CombatManager::FindByKey(unsigned int aiGroupID)
 }
 
 
-struct FUN_00992530_shell : public CombatManager
+struct CombatManager_View21 : public CombatManager // src: XBOX_RETAIL_PDB 0x82709f78 (old: FUN_00992530_shell)
 {
     bool CombatManager_GetWanttoHelpGroup(Actor* apActor, Actor* apActorToHelp);
 };
@@ -598,10 +599,10 @@ struct FUN_00992530_shell : public CombatManager
 // pdb: CombatManager::GetWanttoHelpGroup | CombatManager.obj | retail, upstream name already matches, high
 // pdb params: apActor, apActorToHelp
 // pdb locals: ihelpreaction, pgroup, imemberCount, itargetCount, i, ptarget, pmember, ereaction
-bool FUN_00992530_shell::CombatManager_GetWanttoHelpGroup(Actor* apActor, Actor* apActorToHelp)
+bool CombatManager_View21::CombatManager_GetWanttoHelpGroup(Actor* apActor, Actor* apActorToHelp)
 {
     unsigned int kIresult = 0;
-    if (!reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_FUN_008b0970)(apActor, apActorToHelp))
+    if (!reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_GetShouldHelp)(apActor, apActorToHelp))
         return false;
     if (apActor && apActorToHelp)
     {
@@ -613,7 +614,7 @@ bool FUN_00992530_shell::CombatManager_GetWanttoHelpGroup(Actor* apActor, Actor*
             for (unsigned int i5 = 0; i5 < ihelperCount4; i5++)
             {
                 Actor* phelper2 = reinterpret_cast<Actor*>(pgroup2->CombatGroup_GetTarget(i5));
-                if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_FUN_008b0970)(apActor, phelper2))
+                if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_GetShouldHelp)(apActor, phelper2))
                     return false;
             }
             imemberCount5 = pgroup2->GetCount();
@@ -646,7 +647,7 @@ void CombatBox::CombatManager_NotifyCombatGroupAddedTarget(unsigned int apGroup,
 namespace fnv_009926e0 {
 struct CombatBox
 {
-    void ClearFlagIfSet(unsigned int a, unsigned int b);
+    void CombatManager_UntargetLocalActor(unsigned int a, unsigned int b);
     void CombatManager_NotifyCombatGroupRemovedTarget(unsigned int apGroup, unsigned int apTarget);
 };
 // @fnv 0x009926e0
@@ -655,7 +656,7 @@ struct CombatBox
 // pdb params: apGroup, apTarget
 void CombatBox::CombatManager_NotifyCombatGroupRemovedTarget(unsigned int apGroup, unsigned int apTarget)
 {
-    ClearFlagIfSet(apTarget, apGroup);
+    CombatManager_UntargetLocalActor(apTarget, apGroup);
 }
 }  // namespace fnv_009926e0
 
@@ -759,7 +760,7 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct CPStandIn00992a50
+struct CombatManager_View5 // src: XBOX_RETAIL_PDB 0x82709318 (old: CPStandIn00992a50)
 {
     int f0, f4, f8, fc;
     NiTMap<Actor*, unsigned __int64>* pHelper;
@@ -772,7 +773,7 @@ struct CPStandIn00992a50
 // pdb: CombatManager::TargetLocalActor | CombatManager.obj | retail, upstream name already matches, high
 // pdb params: apActor, apGroup
 // pdb locals: itargetingBitfield, igrouptargetBit
-void CPStandIn00992a50::CombatManager_TargetLocalActor(Actor* apActor, Flt& apGroup)
+void CombatManager_View5::CombatManager_TargetLocalActor(Actor* apActor, Flt& apGroup)
 {
     __int64 ullBit;
     unsigned __int64 ullMask = 0;
@@ -791,19 +792,20 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct CPStandIn00992b00
+struct CombatManager_View6 // src: XBOX_DEBUG_PDB 0x82d50fc0 (old: CPStandIn00992b00)
 {
     int f0, f4, f8, fc;
     NiTMap<Actor*, unsigned __int64>* pHelper;
-    void ClearFlagIfSet(Actor* pactor, Flt& flt);
+    void CombatManager_UntargetLocalActor(Actor* pactor, Flt& flt);
 };
 
 // Queries the actor's mask via the helper; if the bit for flt is set, clears it and writes the updated mask back.
 // @fnv 0x00992b00
+// src: XBOX_DEBUG_PDB 0x82d50fc0
 // pdb: CombatManager::UntargetLocalActor | CombatManager.obj | debug, object-file run extension, low
 // pdb params: apActor, apGroup
 // pdb locals: itargetingBitfield, igrouptargetBit
-void CPStandIn00992b00::ClearFlagIfSet(Actor* apActor, Flt& flt)
+void CombatManager_View6::CombatManager_UntargetLocalActor(Actor* apActor, Flt& flt)
 {
     __int64 ullBit;
     unsigned __int64 ullMask = 0;
@@ -819,7 +821,8 @@ void CPStandIn00992b00::ClearFlagIfSet(Actor* apActor, Flt& flt)
 }  // namespace fnv_00992b00
 
 // @fnv 0x009931a0
-int __fastcall ActorCombatGroup_HasPlayerThreat(ActorCombatGroup* group)
+// src: XBOX_DEBUG_PDB 0x82d51848
+int __fastcall CombatGroup_ShouldPlayCombatMusic(ActorCombatGroup* group)
 {
     return *(char*)((char*)group + 0x154) == 1;
 }
@@ -901,19 +904,19 @@ void _FNV_Warning(const char*, ...);
 
 
 // Retained allocation definition: ActorCombatGroup.h lacks the 0x15C layout and unsigned-id constructor (0x00985d10).
-struct FUN_00985d10
+struct CombatGroup_View9 // src: XBOX_RETAIL_PDB 0x82702bf0 (old: FUN_00985d10)
 {
     char pad[0x15c];
     void* operator new(size_t size);
-    FUN_00985d10(unsigned int);
+    CombatGroup_View9(unsigned int);
 };
 
-struct FUN_00991e80_shell
+struct CombatManager_View17 // src: XBOX_RETAIL_PDB 0x82709ae0 (old: FUN_00991e80_shell)
 {
     char pad_00[0x34];
     unsigned int m_uiDebugFlags;
 
-    FUN_00985d10* CombatManager_CreateCombatGroup();
+    CombatGroup_View9* CombatManager_CreateCombatGroup();
 };
 
 // Allocates a combat group with the next id, adds it to the manager, warns if the returned position exceeds 0x40, and sets that position as its quantity.
@@ -921,10 +924,10 @@ struct FUN_00991e80_shell
 // src: XBOX_PDB 0x00991e80
 // pdb: CombatManager::CreateCombatGroup | CombatManager.obj | retail, upstream name already matches, high
 // pdb locals: pgroup, ipos, tempMemContext
-FUN_00985d10* FUN_00991e80_shell::CombatManager_CreateCombatGroup()
+CombatGroup_View9* CombatManager_View17::CombatManager_CreateCombatGroup()
 {
     AutoMemHelper tempMemContext(0x2b, true, $SG8126, 0x161);
-    FUN_00985d10* pgroup = new FUN_00985d10(m_uiDebugFlags++);
+    CombatGroup_View9* pgroup = new CombatGroup_View9(m_uiDebugFlags++);
     unsigned int ipos = reinterpret_cast<NiTPrimitiveArray<ActorCombatGroup*>*>(this)->Add(
         reinterpret_cast<ActorCombatGroup* const&>(pgroup));
     if (ipos > 0x40)
@@ -937,15 +940,16 @@ FUN_00985d10* FUN_00991e80_shell::CombatManager_CreateCombatGroup()
     return pgroup;
 }
 
-struct FUN_009922b0_shell : public CombatManager
+struct CombatManager_View20 : public CombatManager // src: XBOX_RETAIL_PDB 0x827091c8 (old: FUN_009922b0_shell)
 {
-    CombatController* GetOrCreateCombatController(Actor* apActor, ActorCombatGroup* apGroup);
+    CombatController* CombatManager_AddGroupMember(Actor* apActor, ActorCombatGroup* apGroup);
 };
 // @fnv 0x009922b0
+// src: XBOX_RETAIL_PDB 0x827091c8
 // pdb: CombatManager::AddGroupMember | CombatManager.obj | debug, object-file gap fill, medium
 // pdb params: apActor, apGroup
 // pdb locals: pcombatController, tempMemContext, pcurrentGroup
-CombatController* FUN_009922b0_shell::GetOrCreateCombatController(Actor* apActor, ActorCombatGroup* apGroup)
+CombatController* CombatManager_View20::CombatManager_AddGroupMember(Actor* apActor, ActorCombatGroup* apGroup)
 {
     CombatController* pcombatController;
     AutoMemContext tempMemContext((MEM_CONTEXT)0x2b, true,
@@ -968,19 +972,20 @@ CombatController* FUN_009922b0_shell::GetOrCreateCombatController(Actor* apActor
 namespace fnv_009923d0 {
 
 
-struct FUN_009923d0_shell
+struct CombatManager_View3 // src: XBOX_RETAIL_PDB 0x82709ae0 (old: FUN_009923d0_shell)
 {
     ActorCombatGroup* CombatManager_CreateCombatGroup();
 
-    CombatController* CreateCombatController(void* arg1, void* arg2);
+    CombatController* CombatManager_AddPretendCombatant(void* arg1, void* arg2);
 };
 
 // Gets a group via FUN_00991e80, initializes it with arg1, then allocates and returns a CombatController built from arg1, the group and arg2.
 // @fnv 0x009923d0
+// src: XBOX_RETAIL_PDB 0x82709e70
 // pdb: CombatManager::AddPretendCombatant | CombatManager.obj | debug, object-file gap fill, medium
 // pdb params: apActor, apPackage
 // pdb locals: pgroup, pcombatController
-CombatController* FUN_009923d0_shell::CreateCombatController(void* arg1, void* arg2)
+CombatController* CombatManager_View3::CombatManager_AddPretendCombatant(void* arg1, void* arg2)
 {
     ActorCombatGroup* m_pCombatData = CombatManager_CreateCombatGroup();
     m_pCombatData = m_pCombatData;
@@ -1079,22 +1084,23 @@ struct TargetObj
     virtual bool IsActor();
 };
 
-struct FUN_00992920_shell : CombatMapOwner
+struct CombatManager_View25 : CombatMapOwner // src: XBOX_RETAIL_PDB 0x8270a4c0 (old: FUN_00992920_shell)
 {
     char pad_00[0x14];
     Member14* member_14;
     char pad_18[4];
     Member1C* member_1c;
 
-    void ProcessCombatTarget(TargetObj* arg1);
+    void CombatManager_ClearReferencePointers(TargetObj* arg1);
 };
 
 // @fnv 0x00992920
+// src: XBOX_RETAIL_PDB 0x8270a4c0
 // pdb: CombatManager::AddGroupMember | CombatManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CombatManager::ClearReferencePointers
 // pdb params: apActor, apGroup
 // pdb locals: pcombatController, tempMemContext, pcurrentGroup
-void FUN_00992920_shell::ProcessCombatTarget(TargetObj* pTarget)
+void CombatManager_View25::CombatManager_ClearReferencePointers(TargetObj* pTarget)
 {
     if (g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
         return;
@@ -1107,7 +1113,7 @@ void FUN_00992920_shell::ProcessCombatTarget(TargetObj* pTarget)
     {
         ActorCombatGroup* pGroup = reinterpret_cast<NiTPrimitiveArray<ActorCombatGroup*>*>(this)->GetAt(i);
         if (pGroup)
-            reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, void*)>(&ActorCombatGroup_FUN_00987820)(pGroup, pTarget);
+            reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, void*)>(&CombatGroup_ClearReferencePointers)(pGroup, pTarget);
     }
 
     if (pActor)
@@ -1151,13 +1157,13 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00991600_shell : public CombatManager
+struct CombatManager_View12 : public CombatManager // src: XBOX_RETAIL_PDB 0x8270b378 (old: FUN_00991600_shell)
 {
     void CombatManager_UpdateMainThread(bool);
 };
 
 
-struct FUN_00991770_obj
+struct CombatManager_View14 // src: XBOX_DEBUG_PDB 0x82d4e8b0 (old: FUN_00991770_obj)
 {
     void CombatManager_UpdateDebugGeometry();
 };
@@ -1167,7 +1173,7 @@ int __fastcall NiTArray_char_NiTMallocInterface_char_GetEffectiveSize(void*);
 // pdb: CombatManager::UpdateMainThread | CombatManager.obj | retail, upstream name already matches, high
 // pdb params: abTimeStopped
 // pdb locals: igroupCount, i, pgroup, imemberCount, j, pcombatController, pactor
-void FUN_00991600_shell::CombatManager_UpdateMainThread(bool abTimeStopped)
+void CombatManager_View12::CombatManager_UpdateMainThread(bool abTimeStopped)
 {
     unsigned int igroupCount = ((NiTPrimitiveArray<ActorCombatGroup*>*)this)->GetSize();
     if (igroupCount)
@@ -1175,7 +1181,7 @@ void FUN_00991600_shell::CombatManager_UpdateMainThread(bool abTimeStopped)
         for (unsigned int i = 0; i < igroupCount; i++)
         {
             ActorCombatGroup* pgroup = ((NiTPrimitiveArray<ActorCombatGroup*>*)this)->GetAt(i);
-            if (pgroup && reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*)>(&ActorCombatGroup_FUN_00986c40)(pgroup))
+            if (pgroup && reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*)>(&CombatGroup_IsEmpty)(pgroup))
             {
                 delete pgroup;
                 CombatGroups.SetAt(i, static_cast<ActorCombatGroup*>(0));
@@ -1206,14 +1212,14 @@ void FUN_00991600_shell::CombatManager_UpdateMainThread(bool abTimeStopped)
             }
         }
     }
-    ((FUN_00991770_obj*)this)->CombatManager_UpdateDebugGeometry();
+    ((CombatManager_View14*)this)->CombatManager_UpdateDebugGeometry();
 }
 }  // namespace fnv_00991600
 
 namespace fnv_00992640 {
 
 
-struct FUN_00992640_shell : TESWorldSpace
+struct CombatManager_View23 : TESWorldSpace // src: XBOX_RETAIL_PDB 0x8270a080 (old: FUN_00992640_shell)
 {
     bool CombatManager_GetWantToHelpTarget(Actor*, Actor*);
 };
@@ -1223,7 +1229,7 @@ struct FUN_00992640_shell : TESWorldSpace
 // pdb: CombatManager::GetWantToHelpTarget | CombatManager.obj | retail, upstream name already matches, high
 // pdb params: apActor, apAttacker
 // pdb locals: pgroup, itargetCount, i, ptarget
-bool FUN_00992640_shell::CombatManager_GetWantToHelpTarget(Actor* apActor, Actor* apAttacker)
+bool CombatManager_View23::CombatManager_GetWantToHelpTarget(Actor* apActor, Actor* apAttacker)
 {
     ActorCombatGroup* pgroup = apAttacker->GetCombatGroup();
     if (pgroup == 0)
@@ -1244,7 +1250,7 @@ bool FUN_00992640_shell::CombatManager_GetWantToHelpTarget(Actor* apActor, Actor
 }  // namespace fnv_00992640
 
 namespace fnv_009931c0 {
-struct FUN_009931c0_shell : public CombatManager
+struct CombatManager_View27 : public CombatManager // src: XBOX_RETAIL_PDB 0x827095d0 (old: FUN_009931c0_shell)
 {
     unsigned int CombatManager_GetCombatantCount(Actor*, unsigned int*);
 };
@@ -1255,7 +1261,7 @@ extern Actor* _g_thePlayer;
 // pdb: CombatManager::GetCombatantCount | CombatManager.obj | retail, call graph, high
 // pdb params: apActor, apNumLost
 // pdb locals: icount, i, pgroup, igroupCount, flastDetectedTimeStamp
-unsigned int FUN_009931c0_shell::CombatManager_GetCombatantCount(Actor* apActor, unsigned int* apNumLost)
+unsigned int CombatManager_View27::CombatManager_GetCombatantCount(Actor* apActor, unsigned int* apNumLost)
 {
     unsigned int icount = 0;
     if (apNumLost)
@@ -1291,16 +1297,16 @@ struct SaveLoadFile;
 typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
 #endif
 #line 1290
-struct FUN_00993440_shell : public CombatManager
+struct CombatManager_View29 : public CombatManager // src: XBOX_RETAIL_PDB 0x8270a950 (old: FUN_00993440_shell)
 {
     void CombatManager_LoadGame(BGSLoadGameBuffer*);
 };
 
 
 // Retained allocation definition: ActorCombatGroup.h lacks the 0x15C layout and unsigned-id constructor (0x00985d10).
-struct FUN_00985d10
+struct CombatGroup_View9 // src: XBOX_RETAIL_PDB 0x82702bf0 (old: FUN_00985d10)
 {
-    FUN_00985d10(unsigned int);
+    CombatGroup_View9(unsigned int);
     char pad[0x15c];
 };
 struct ThreatShim
@@ -1309,7 +1315,7 @@ struct ThreatShim
 };
 struct StampShim
 {
-    void FUN_009a5ff0(BGSLoadGameBuffer*);
+    void CombatTimeStamp_LoadGame(BGSLoadGameBuffer*);
 };
 struct CMView
 {
@@ -1322,7 +1328,7 @@ struct CMView
 // pdb: CombatManager::LoadGame | CombatManager.obj | retail, call graph, high
 // pdb params: apLoadGameBuffer
 // pdb locals: icount, inumCombatGroups, i, pgroup, igroupNum, igroupID, itargetingBitfield, pactor
-void FUN_00993440_shell::CombatManager_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+void CombatManager_View29::CombatManager_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     ((BGSLoadFormBuffer*)apLoadGameBuffer)->ReadTypedData((void*)((char*)this + 0x34), 4u);
     unsigned int icount;
@@ -1334,7 +1340,7 @@ void FUN_00993440_shell::CombatManager_LoadGame(BGSLoadGameBuffer* apLoadGameBuf
         ((BGSLoadFormBuffer*)apLoadGameBuffer)->ReadTypedData((void*)&igroupNum, 4u);
         unsigned int igroupID = 0;
         ((BGSLoadFormBuffer*)apLoadGameBuffer)->ReadTypedData((void*)&igroupID, 4u);
-        pgroup = (ActorCombatGroup*)new FUN_00985d10(0);
+        pgroup = (ActorCombatGroup*)new CombatGroup_View9(0);
         reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, unsigned int)>(&ActorCombatGroup_SetQuantity)(pgroup, igroupNum);
         ((TESRaceForm*)pgroup)->Initialize(igroupID);
         reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, BGSLoadGameBuffer*)>(&ActorCombatGroup_LoadGame)(pgroup, apLoadGameBuffer);
@@ -1352,7 +1358,7 @@ void FUN_00993440_shell::CombatManager_LoadGame(BGSLoadGameBuffer* apLoadGameBuf
         ((CMView*)this)
             ->m_pActorCombatGroupMap->SetAt(pactor, *reinterpret_cast<unsigned __int64*>(&itargetingBitfield));
     }
-    ((StampShim*)((char*)this + 0x20))->FUN_009a5ff0(apLoadGameBuffer);
+    ((StampShim*)((char*)this + 0x20))->CombatTimeStamp_LoadGame(apLoadGameBuffer);
     reinterpret_cast<TimeoutTimer*>((char*)this + 0x24)->LoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
     reinterpret_cast<TimeoutTimer*>((char*)this + 0x2c)->LoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
 }
@@ -1363,16 +1369,16 @@ struct Flt
 {
     operator unsigned int();
 };
-struct S009a59e0
+struct CombatThreatMap_View7 // src: XBOX_RETAIL_PDB 0x82717960 (old: S009a59e0)
 {
     void SaveGame(BGSSaveFormBuffer*);
 };
-struct S009a5f90
+struct CombatTimeStamp_View8 // src: XBOX_RETAIL_PDB 0x82718940 (old: S009a5f90)
 {
     void SaveTimeStamp(void*);
 };
 
-struct FUN_009932d0_shell
+struct CombatManager_View28 // src: XBOX_RETAIL_PDB 0x827096e0 (old: FUN_009932d0_shell)
 {
     void CombatManager_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
@@ -1382,7 +1388,7 @@ struct FUN_009932d0_shell
 // pdb: CombatManager::SaveGame | CombatManager.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: icount, isavePosition, inumCombatGroups, icountPosition, i, pgroup, igroupNum, igroupID, it, itargetingBitfield, pactor
-void FUN_009932d0_shell::CombatManager_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void CombatManager_View28::CombatManager_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData((char*)this + 0x34, 4, 0);
     unsigned int uiSavedCount = 0;
@@ -1406,8 +1412,8 @@ void FUN_009932d0_shell::CombatManager_SaveGame(BGSSaveFormBuffer* apSaveGameBuf
                 uiSavedCount++;
             }
         }
-        apSaveGameBuffer->SaveVariableSizedValue_00865ff0(uiSavedCount, uiPos);
-        ((S009a59e0*)*(void**)((char*)this + 0x14))->SaveGame(apSaveGameBuffer);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(uiSavedCount, uiPos);
+        ((CombatThreatMap_View7*)*(void**)((char*)this + 0x14))->SaveGame(apSaveGameBuffer);
         uiMapCount = 0;
         uiPos2 = apSaveGameBuffer->StartVariableSizedValue();
         for (void* pMapPos = (*(NiTMap<Actor*, unsigned __int64>**)((char*)this + 0x10))->GetFirstPos();
@@ -1419,9 +1425,9 @@ void FUN_009932d0_shell::CombatManager_SaveGame(BGSSaveFormBuffer* apSaveGameBuf
             apSaveGameBuffer->SerializeFormData((void*)uiKey, 0);
             uiMapCount++;
         }
-        apSaveGameBuffer->SaveVariableSizedValue_00865ff0(uiMapCount, uiPos2);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(uiMapCount, uiPos2);
     }
-    ((S009a5f90*)((char*)this + 0x20))->SaveTimeStamp(apSaveGameBuffer);
+    ((CombatTimeStamp_View8*)((char*)this + 0x20))->SaveTimeStamp(apSaveGameBuffer);
     reinterpret_cast<TimeoutTimer*>((char*)this + 0x24)->SaveGame(apSaveGameBuffer);
     reinterpret_cast<TimeoutTimer*>((char*)this + 0x2c)->SaveGame(apSaveGameBuffer);
 }
@@ -1431,17 +1437,18 @@ struct Manager496
 {
     int unk00, unk04, unk08, unk0c;
     NiTMap<Actor*, unsigned __int64>* map;
-    int CountNearbyActors(NiPoint3, float, float, Actor*, int*, int*, int*, int*);
+    int CombatManager_FindLocalActorsInRadius(NiPoint3, float, float, Actor*, int*, int*, int*, int*);
 };
 // Actor.h does not yet declare slot 0x136 with its aggregate return signature.
 typedef void(__thiscall* PredictActorPosition)(Actor*, NiPoint3*, float);
 // The inherited slot 0x8B takes the original bool argument.
 typedef bool(__thiscall* IsActorDead)(Actor*, bool);
 // @fnv 0x00992ba0
+// src: XBOX_RETAIL_PDB 0x82709390
 // pdb: CombatManager::FindLocalActorsInRadius | CombatManager.obj | debug, object-file run extension, low
 // pdb params: aLocation, afRadius, afTime, apAttackingActor, apOutNumSelf, apOutNumGroupMembers, apOutNumTargets, apOutNumNonTargets
 // pdb locals: inumNonTargetsInRadius, inumGroupMembersInRadius, pcombatGroup, inumSelfInRadius, fsquaredRadius, igrouptargetBit, inumActorsInRadius, inumTargetsInRadius, it, itargetingBitfield, actorLoc, pactor, vec
-int Manager496::CountNearbyActors(NiPoint3 origin, float range, float time, Actor* source, int* outSelf,
+int Manager496::CombatManager_FindLocalActorsInRadius(NiPoint3 origin, float range, float time, Actor* source, int* outSelf,
                                   int* outGroup, int* outAllied, int* outEnemy)
 {
     int i = 0;
@@ -1465,7 +1472,7 @@ int Manager496::CountNearbyActors(NiPoint3 origin, float range, float time, Acto
         fnv_00991770::DetectionVisualPosition A;
         reinterpret_cast<PredictActorPosition>((*reinterpret_cast<void***>(F))[0x136])(F, reinterpret_cast<NiPoint3*>(&A), time);
         NiPoint3 H = origin - reinterpret_cast<const NiPoint3&>(A);
-        if (g > H.FUN_004a7290())
+        if (g > H.NiPoint3_SqrLength())
         {
             i++;
             if (F == source)
@@ -1492,17 +1499,17 @@ int Manager496::CountNearbyActors(NiPoint3 origin, float range, float time, Acto
 typedef void(__thiscall* SetCombatGroupProc_00991f80)(Actor*, ActorCombatGroup*);
 typedef unsigned int(__thiscall* GetActorValueProc_00991f80)(Actor*);
 extern const char UNK_0108dab0[];
-void __cdecl Warning_005b5e40(const char*, unsigned int, unsigned int);
-struct FUN_00991f80_shell : CombatManager
+void __cdecl crt_Warning(const char*, unsigned int, unsigned int);
+struct CombatManager_View18 : CombatManager // src: XBOX_RETAIL_PDB 0x82709b60 (old: FUN_00991f80_shell)
 {
-    FUN_00985d10* CombatManager_SplitPlayerCombatGroup(Actor* apMember);
+    CombatGroup_View9* CombatManager_SplitPlayerCombatGroup(Actor* apMember);
 };
 // @fnv 0x00991f80
 // src: EXE 0x00991f80
 // pdb: CombatManager::SplitPlayerCombatGroup | CombatManager.obj | retail, upstream name already matches, high
 // pdb params: apMember
 // pdb locals: pnewMemberGroup, pplayerGroup, poldPlayerGroup, i, pmember
-FUN_00985d10* FUN_00991f80_shell::CombatManager_SplitPlayerCombatGroup(Actor* apMember)
+CombatGroup_View9* CombatManager_View18::CombatManager_SplitPlayerCombatGroup(Actor* apMember)
 {
     ActorCombatGroup* pGroup = g_thePlayer->GetCombatGroup();
     reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, Actor*)>(&ActorCombatGroup_RemoveActor)(pGroup, apMember);
@@ -1510,7 +1517,7 @@ FUN_00985d10* FUN_00991f80_shell::CombatManager_SplitPlayerCombatGroup(Actor* ap
     {
         ActorCombatGroup* pOldGroup = pGroup;
         reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, Actor*)>(&ActorCombatGroup_RemoveActor)(pOldGroup, (Actor*)g_thePlayer);
-        pGroup = (ActorCombatGroup*)((FUN_00991e80_shell*)this)->CombatManager_CreateCombatGroup();
+        pGroup = (ActorCombatGroup*)((CombatManager_View17*)this)->CombatManager_CreateCombatGroup();
         reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*, Actor*)>(&ActorCombatGroup_AddActor)(pGroup, (Actor*)g_thePlayer);
         ((SetCombatGroupProc_00991f80)(*(void***)g_thePlayer)[0xff])((Actor*)g_thePlayer, pGroup);
         pGroup->CombatGroup_CopyTargets(pOldGroup);
@@ -1527,22 +1534,22 @@ FUN_00985d10* FUN_00991f80_shell::CombatManager_SplitPlayerCombatGroup(Actor* ap
                 }
                 else
                 {
-                    Warning_005b5e40(UNK_0108dab0,
-                                 reinterpret_cast<int (__thiscall*)(Actor*)>(&Actor_FUN_00474cb0)(piVar5)
+                    crt_Warning(UNK_0108dab0,
+                                 reinterpret_cast<int (__thiscall*)(Actor*)>(&TESForm_GetFormEditorIDLength)(piVar5)
                                      ? ((GetActorValueProc_00991f80)(*(void***)piVar5)[0x130 / 4])(piVar5)
                                      : reinterpret_cast<unsigned int>(piVar5->TESObjectREFR_GetFullName()),
-                                 static_cast<unsigned int>(piVar5->GetHavokWorldObjectCountInSceneGraph_0084e3a0()));
+                                 static_cast<unsigned int>(piVar5->TESForm_GetFormID()));
                 }
             }
         }
     }
     pGroup->CombatGroup_AddTarget(apMember);
-    FUN_00985d10* pResult = ((FUN_00991e80_shell*)this)->CombatManager_CreateCombatGroup();
+    CombatGroup_View9* pResult = ((CombatManager_View17*)this)->CombatManager_CreateCombatGroup();
     reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*, Actor*)>(&ActorCombatGroup_AddActor)(reinterpret_cast<ActorCombatGroup*>(pResult), apMember);
     return pResult;
 }
 
-struct FUN_00992110_shell : public FUN_00991e80_shell
+struct CombatManager_View19 : public CombatManager_View17 // src: XBOX_RETAIL_PDB 0x82709d60 (old: FUN_00992110_shell)
 {
     CombatController* CombatManager_AddCombatant(Actor* apActor, Actor* apTarget, int aiPriority, int abHighPriority);
 };
@@ -1552,7 +1559,7 @@ struct FUN_00992110_shell : public FUN_00991e80_shell
 // pdb: CombatManager::AddCombatant | CombatManager.obj | retail, upstream name already matches, high
 // pdb params: apActor, apTarget, aiPriority, abHighPriority
 // pdb locals: pgroup, pcombatController, tempMemContext
-CombatController* FUN_00992110_shell::CombatManager_AddCombatant(Actor* apActor, Actor* apTarget, int aiPriority, int abHighPriority)
+CombatController* CombatManager_View19::CombatManager_AddCombatant(Actor* apActor, Actor* apTarget, int aiPriority, int abHighPriority)
 {
     AutoMemHelper kMem(0x2b, true, $SG8126, 0x1a7);
     CombatController* pController = apActor->GetCombatController();
@@ -1579,8 +1586,8 @@ CombatController* FUN_00992110_shell::CombatManager_AddCombatant(Actor* apActor,
 }
 
 extern SettingT_GameSettingCollection_ DAT_011cf3f0;
-extern SettingT_GameSettingCollection_ DAT_011cea74;
-extern SettingT_GameSettingCollection_ DAT_011ce3cc;
+extern SettingT_GameSettingCollection_ fDangerousProjectileExplosionRadius; // src: XBOX_RETAIL_PDB 0x830162e0 (old: DAT_011cea74)
+extern SettingT_GameSettingCollection_ iAvoidHurtingNonTargetsResponsibility; // src: XBOX_RETAIL_PDB 0x830162c8 (old: DAT_011ce3cc)
 struct ThreatState
 {
     bool TESCombatStyle_GetExplosiveWeaponsIgnoreSelf();
@@ -1637,7 +1644,7 @@ struct ThreatActor
     int unk9c;
     int unka0;
     ThreatValueOwner values;
-    float FUN_00477900();
+    float BGSExplosion_GetRadiusBSUnits();
     float FUN_006a78f0();
     ThreatState* Actor_GetCombatStyle();
 };
@@ -1648,36 +1655,37 @@ struct ThreatPosition
 float CombatFormulas_CalcExplosionDamageDistance(float, float, float);
 struct ThreatManager
 {
-    int CountNearbyActors(ThreatPosition, float, float, ThreatActor*, int*, int*, int*, int*);
-    bool IsThreatWithinLimits(ThreatActor*, ThreatActor*, const ThreatPosition&, float);
+    int CombatManager_FindLocalActorsInRadius(ThreatPosition, float, float, ThreatActor*, int*, int*, int*, int*);
+    bool CombatManager_CheckExplosionAttack(ThreatActor*, ThreatActor*, const ThreatPosition&, float);
 };
 // @fnv 0x00992720
+// src: XBOX_RETAIL_PDB 0x8270a340
 // pdb: CombatManager::CheckExplosionAttack | CombatManager.obj | retail, call graph (shared callers), high
 // pdb params: apAttacker, apExplosion, arTargetedPoint, afTime
 // pdb locals: inumNonTargetsInRadius, pcombatStyle, inumGroupMembersInRadius, fdamage, fradius, inumSelfInRadius, inumActorsInRadius, inumTargetsInRadius
-bool ThreatManager::IsThreatWithinLimits(ThreatActor* apAttacker, ThreatActor* apExplosion, const ThreatPosition& arTargetedPoint,
+bool ThreatManager::CombatManager_CheckExplosionAttack(ThreatActor* apAttacker, ThreatActor* apExplosion, const ThreatPosition& arTargetedPoint,
                                          float afTime)
 {
     if (!apExplosion)
         return true;
-    float strength = apExplosion->FUN_00477900();
+    float strength = apExplosion->BGSExplosion_GetRadiusBSUnits();
     float distance = apExplosion->FUN_006a78f0();
     if (distance < DAT_011cf3f0.Float()->f)
         return true;
     strength = CombatFormulas_CalcExplosionDamageDistance(strength, distance, DAT_011cf3f0.Float()->f);
-    if (strength < DAT_011cea74.Float()->f)
+    if (strength < fDangerousProjectileExplosionRadius.Float()->f)
         return true;
     int firstB = 0;
     int second_ = 0;
     int third8 = 0;
     int fourth_2 = 0;
-    int result2 = CountNearbyActors(arTargetedPoint, strength, afTime, apAttacker, &firstB, &second_, &third8, &fourth_2);
+    int result2 = CombatManager_FindLocalActorsInRadius(arTargetedPoint, strength, afTime, apAttacker, &firstB, &second_, &third8, &fourth_2);
     ThreatState* state = apAttacker->Actor_GetCombatStyle();
     if (firstB && !state->TESCombatStyle_GetExplosiveWeaponsIgnoreSelf())
         return false;
     if (second_ && !state->HasCombatFlag40())
         return false;
-    if (fourth_2 && apAttacker->values.Value(3) >= *DAT_011ce3cc.Setting_Int() && !state->HasCombatFlag80())
+    if (fourth_2 && apAttacker->values.Value(3) >= *iAvoidHurtingNonTargetsResponsibility.Setting_Int() && !state->HasCombatFlag80())
         return false;
     return true;
 }
@@ -1687,10 +1695,10 @@ extern "C" void* __cdecl memset(void* dest, int c, unsigned int count);
 extern int g_iCombatControllerCount;
 
 
-class SubClass_997600
+class CombatState_View72 // src: XBOX_RETAIL_PDB 0x82713078 (old: SubClass_997600)
 {
   public:
-    SubClass_997600(CombatController* apCombatController, float afTimerDelay);
+    CombatState_View72(CombatController* apCombatController, float afTimerDelay);
     int s000;
     int s001;
     int s002;
@@ -1833,7 +1841,7 @@ class SubClass_997600
 };
 
 
-// Initializes the process fields, creates a SubClass_997600, and if an actor is set, resolves the package and calls SetupPackageTarget.
+// Initializes the process fields, creates a CombatState_View72, and if an actor is set, resolves the package and calls SetupPackageTarget.
 // @fnv 0x0097d3a0
 // pdb: CombatController::CombatController | CombatController.obj | retail, upstream name already matches, high
 // pdb params: apAttacker, apCombatGroup, apCurrentPackage
@@ -1846,7 +1854,7 @@ CombatController::CombatController(Actor* apAttacker, int apCombatGroup, TESPack
     this->unk80 = reinterpret_cast<ActorCombatGroup*>(apCombatGroup);
     this->unk84 = 0;
     this->unk88 = 0;
-    this->unk9C = reinterpret_cast<CombatState*>(new SubClass_997600(this, val));
+    this->unk9C = reinterpret_cast<CombatState*>(new CombatState_View72(this, val));
     this->unkA0 = 0;
     this->pCombatPlannerData = 0;
     this->unkA8 = 0;
@@ -1854,7 +1862,7 @@ CombatController::CombatController(Actor* apAttacker, int apCombatGroup, TESPack
     this->unkB0 = 0;
     this->pCurrentWeapon = 0;
     this->pCurrentCombatStyle = 0;
-    this->unkB4.FUN_008d7f40(0.1f);
+    this->unkB4.CombatTimer_Reset(0.1f);
     this->unk148 = 0.0f;
     memset(&this->unk14C, 0, sizeof(this->unk14C));
     this->actor = apAttacker;

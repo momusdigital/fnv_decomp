@@ -1,7 +1,7 @@
 
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/magic/commandhumanoideffect.cpp
 
-struct S_0080bac0_Obj
+struct CommandHumanoidEffect_View3 // src: XBOX_DEBUG_PDB 0x82b23cb0 (old: S_0080bac0_Obj)
 {
     int unk0;
     int unk4;
@@ -21,9 +21,9 @@ struct S_0080bac0_Obj
     int unk3C;
     int unk40;
     int unk44;
-    S_0080bac0_Obj(int a, int b, int c);
+    CommandHumanoidEffect_View3(int a, int b, int c);
 };
-struct S_0080bac0
+struct CommandHumanoidEffect_View2 // src: XBOX_RETAIL_PDB 0x825c2b70 (old: S_0080bac0)
 {
     virtual void vfn00();
     virtual void vfn04();
@@ -42,7 +42,7 @@ struct S_0080bac0
     virtual void vfn38();
     virtual void vfn3C();
     virtual void vfn40();
-    virtual void vfn44(S_0080bac0_Obj* p);
+    virtual void vfn44(CommandHumanoidEffect_View3* p);
     int unk4;
     int unk8;
     int unkC;
@@ -53,16 +53,17 @@ struct S_0080bac0
     int unk20;
     int unk24;
     int unk28;
-    S_0080bac0_Obj* CreateAndDispatchObject();
+    CommandHumanoidEffect_View3* Copy();
 };
 
-// Allocates an S_0080bac0_Obj from unk28, unk8 and unkC, passes it to vfn44, and returns it.
+// Allocates an CommandHumanoidEffect_View3 from unk28, unk8 and unkC, passes it to vfn44, and returns it.
 // @fnv 0x0080bac0
+// src: XBOX_RETAIL_PDB 0x825c2b70
 // pdb: CommandHumanoidEffect::Copy | CommandHumanoidEffect.obj | retail, vtable slot, high
 // pdb locals: presult
-S_0080bac0_Obj* S_0080bac0::CreateAndDispatchObject()
+CommandHumanoidEffect_View3* CommandHumanoidEffect_View2::Copy()
 {
-    S_0080bac0_Obj* p = new S_0080bac0_Obj(unk28, unk8, unkC);
+    CommandHumanoidEffect_View3* p = new CommandHumanoidEffect_View3(unk28, unk8, unkC);
     vfn44(p);
     return p;
 }
@@ -294,10 +295,10 @@ struct CastTarget
     virtual void v35c();
     virtual bool IsBlocked();
 
-    unsigned short GetLevel_0087f9f0();
+    unsigned short Actor_GetLevel();
 };
 
-struct FUN_0080bb70_cls
+struct CommandHumanoidEffect // src: XBOX_RETAIL_PDB 0x825c2ac8 (old: FUN_0080bb70_cls)
 {
     float GetFloatAtOffset1C();
     bool CanCastOn(void* apTarget);
@@ -308,7 +309,7 @@ struct FUN_0080bb70_cls
 // pdb: CommandHumanoidEffect::CheckTarget | CommandHumanoidEffect.obj | retail, vtable slot, high
 // pdb params: apTarget
 // pdb locals: ptargetActor
-bool FUN_0080bb70_cls::CanCastOn(void* apTarget)
+bool CommandHumanoidEffect::CanCastOn(void* apTarget)
 {
     CastTarget* pTarget = (CastTarget*)FUN_00ec43fb(apTarget, 0, &DAT_011a0ef8, &DAT_011a0f14, 0);
     if (pTarget == 0)
@@ -317,5 +318,5 @@ bool FUN_0080bb70_cls::CanCastOn(void* apTarget)
     if (pTarget->IsBlocked())
         return false;
 
-    return MagicFormulas_CheckTargetLevelMagnitude(pTarget->GetLevel_0087f9f0(), GetFloatAtOffset1C());
+    return MagicFormulas_CheckTargetLevelMagnitude(pTarget->Actor_GetLevel(), GetFloatAtOffset1C());
 }

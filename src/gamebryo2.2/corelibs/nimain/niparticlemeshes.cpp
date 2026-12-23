@@ -20,7 +20,7 @@ const NiRTTI* NiParticleMeshes::GetRTTI() const
     return reinterpret_cast<const NiRTTI*>(&NiParticleMeshes_ms_RTTI);
 }
 
-extern void __cdecl UpdateFields_00a80580();
+extern void __cdecl NiGeometry_Destructor();
 extern "C" void __cdecl _delete(void*, unsigned int);
 
 // Calls FUN_00a80580, then deletes this with _delete when flags has bit 1 set, and returns this.
@@ -28,7 +28,7 @@ extern "C" void __cdecl _delete(void*, unsigned int);
 void* NiParticleMeshes::Delete(unsigned int flags)
 {
     NiParticleMeshes* p = this;
-    UpdateFields_00a80580();
+    NiGeometry_Destructor();
     if (flags & 1)
         _delete(p, 0xcc);
     return p;
@@ -64,9 +64,9 @@ struct StrArr2
     void SetSize(unsigned int);
     void SetAt(unsigned int, char*&);
 };
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_2(const char*);
 extern const char* const g_011f5f14_arg1;
-// Appends the string returned by _FUN_00a7d330(g_011f5f14_arg1) to pkStrings, growing the array if it is full.
+// Appends the string returned by NiGetViewerString_2(g_011f5f14_arg1) to pkStrings, growing the array if it is full.
 // @fnv 0x00a990c0
 // pdb: NiParticleMeshes::GetViewerStrings | NiParticleMeshes.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiParticleMeshes::CreateClone
@@ -74,7 +74,7 @@ extern const char* const g_011f5f14_arg1;
 void NiParticleMeshes::AppendString(StrArr2* pkStrings)
 {
     NiParticles_GetViewerStrings(pkStrings);
-    char* psz = _FUN_00a7d330(g_011f5f14_arg1);
+    char* psz = NiGetViewerString_2(g_011f5f14_arg1);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMax;
     if (uiSize >= uiMax)
@@ -113,7 +113,7 @@ void NiParticleMeshes::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int
 {
     m_fLastTime = UpdateData.fTime;
     m_bUpdate = *reinterpret_cast<bool*>(&UpdateData.pad1);
-    FUN_00a59f90(&UpdateData, uFlags);
+    NiAVObject_UpdateDownwardPass(&UpdateData, uFlags);
 }
 
 // Stores kData.fTime into m_fLastTime, then forwards kData to the base UpdateDownwardPassIfSelective.
@@ -138,7 +138,7 @@ void NiParticleMeshes::RenderTarget(NiRenderer* pkRenderer)
 }
 
 extern void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern const char DAT_010a0a6c;
+extern const char NiParticleMeshes_vftable; // src: EXE 0x010a0a6c (old: DAT_010a0a6c)
 
 
 
@@ -154,7 +154,7 @@ NiParticleMeshes* NiParticleMeshes::CreateAndInitObj(void* pArg)
     if (pObj != 0)
     {
         pObj->Init();
-        *(const char**)pObj = &DAT_010a0a6c;
+        *(const char**)pObj = &NiParticleMeshes_vftable;
         pObj->m_bUpdate = true;
     }
     else
@@ -172,7 +172,7 @@ inline float A98F60Abs(float f)
     return (float)fabs(f);
 }
 
-struct A98F60Renderer
+struct NiParticleMeshesData_View // src: XBOX_RETAIL_PDB 0x82c361d8 (confidence: medium) (old: A98F60Renderer)
 {
     int unk00;
     int unk04;
@@ -216,7 +216,7 @@ struct A98F60Renderer
 void NiParticleMeshes::UpdateWorldData(NiUpdateData& UpdateData)
 {
     NiAVObject::UpdateWorldData(UpdateData);
-    A98F60Renderer* pkRenderer = (A98F60Renderer*)m_spModelData.m_pObject;
+    NiParticleMeshesData_View* pkRenderer = (NiParticleMeshesData_View*)m_spModelData.m_pObject;
     NiNode* pkMeshes = pkRenderer->m_pkMeshes;
     pkRenderer->UpdateParticleMeshes();
     pkMeshes->m_kLocal.m_Rotate = m_kWorld.m_Rotate;

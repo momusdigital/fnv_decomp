@@ -13,8 +13,8 @@ NiAVObject* TESMain_GetWeatherRoot();
 
 #include "../../include/NavMeshCollection.h"
 int __fastcall GetReferenceFlags(void*);
-NavMeshPtr __cdecl MakeNavMeshPointer(NavMesh*);
-struct S004867a0
+NavMeshPtr __cdecl NavMeshPtr_MakeNavMeshPtr(NavMesh*);
+struct TESForm_View113 // src: XBOX_RETAIL_PDB 0x822cdc78 (old: S004867a0)
 {
     TESForm* TESForm_CreateDuplicateForm(bool, void*);
 };
@@ -52,7 +52,7 @@ struct LNode
     LNode* GetNext();
 };
 
-struct FUN_005436e0_shell : TESObjectCELL
+struct TESObjectCELL_View54 : TESObjectCELL // src: XBOX_RETAIL_PDB 0x8237a8f8 (old: FUN_005436e0_shell)
 {
     TESForm* TESObjectCELL_CreateDuplicateForm(bool abCreateEditorID, void* apCopyMap);
 };
@@ -62,7 +62,7 @@ struct FUN_005436e0_shell : TESObjectCELL
 // pdb: TESObjectCELL::CreateDuplicateForm | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb params: abCreateEditorID, apCopyMap
 // pdb locals: pdupcell, plist, templist, pland, pdupland, spmesh, i, pmesh, pdupMesh, pref, pdupref
-TESForm* FUN_005436e0_shell::TESObjectCELL_CreateDuplicateForm(bool abCreateEditorID, void* apCopyMap)
+TESForm* TESObjectCELL_View54::TESObjectCELL_CreateDuplicateForm(bool abCreateEditorID, void* apCopyMap)
 {
     TESObjectCELL* pdupcell = 0;
     if (IsCellInterior())
@@ -71,7 +71,7 @@ TESForm* FUN_005436e0_shell::TESObjectCELL_CreateDuplicateForm(bool abCreateEdit
     else
     {
         BSSimpleList<TESObjectREFR*>* pCurrentElementNext;
-        pdupcell = dynamic_cast<TESObjectCELL*>(((S004867a0*)this)->TESForm_CreateDuplicateForm(false, apCopyMap));
+        pdupcell = dynamic_cast<TESObjectCELL*>(((TESForm_View113*)this)->TESForm_CreateDuplicateForm(false, apCopyMap));
         TESObjectLAND* pland;
         pland = *(TESObjectLAND**)((char*)this + 0x4c);
         if (pland)
@@ -97,7 +97,7 @@ TESForm* FUN_005436e0_shell::TESObjectCELL_CreateDuplicateForm(bool abCreateEdit
                     if (pdupMesh)
                     {
                         pdupMesh->pParentCell = pdupcell;
-                        spmesh = MakeNavMeshPointer(pdupMesh);
+                        spmesh = NavMeshPtr_MakeNavMeshPtr(pdupMesh);
                         (*(NavMeshCollection**)((char*)pdupcell + 0x64))->AppendNavMesh(reinterpret_cast<const NiPointer<NavMesh>&>(spmesh));
                     }
                 }

@@ -9,7 +9,7 @@ struct DisintegrateWeaponEffect : ActiveEffect
     DisintegrateWeaponEffect(MagicCaster*, MagicItem*, EffectItem*);
     ~DisintegrateWeaponEffect();
     virtual ActiveEffect* Copy();
-    void ApplyDisintegrateWeaponDamage();
+    void DisintegrateWeaponEffect_Start();
 };
 // Allocates a new effect, copies this object's data into it, and returns the new object.
 // @fnv 0x0080d710
@@ -443,13 +443,13 @@ struct Effect
     virtual void w3c4();
     virtual void ApplyDamage(TargetObject* apTarget, float afAmount, int aiFlag);
 
-    TargetSource* FUN_008d8520();
+    TargetSource* BSShaderNoLightingProperty_GetBaseTexture();
     const char* TESObjectREFR_GetFullName();
 };
 
 struct EffectOwner
 {
-    Effect* FUN_00822b40();
+    Effect* MagicTarget_GetTargetAsActor();
 };
 
 bool __cdecl CombatController_GetShowVerboseMessages();
@@ -457,15 +457,16 @@ void __cdecl Interface_PrintLine(const char* apFormat, ...);
 
 // Gets the effect's target and applies disintegrate weapon damage to it, then logs the damage if FUN_005b6f70 is true.
 // @fnv 0x0080d7b0
+// src: XBOX_RETAIL_PDB 0x825c44e0
 // pdb: DisintegrateWeaponEffect::Start | DisintegrateWeaponEffect.obj | retail, string-set bridge, high
 // pdb locals: pweapon, pactor
-void DisintegrateWeaponEffect::ApplyDisintegrateWeaponDamage()
+void DisintegrateWeaponEffect::DisintegrateWeaponEffect_Start()
 {
-    Effect* pEffect = FUN_0059bb30() ? reinterpret_cast<EffectOwner*>(FUN_0059bb30())->FUN_00822b40() : 0;
+    Effect* pEffect = FUN_0059bb30() ? reinterpret_cast<EffectOwner*>(FUN_0059bb30())->MagicTarget_GetTargetAsActor() : 0;
     if (pEffect == 0)
         return;
 
-    TargetObject* pTarget = pEffect->FUN_008d8520()->GetTarget();
+    TargetObject* pTarget = pEffect->BSShaderNoLightingProperty_GetBaseTexture()->GetTarget();
     if (pTarget != 0)
         pEffect->ApplyDamage(pTarget, GetFloatAtOffset1C(), 0);
 

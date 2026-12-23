@@ -32,7 +32,7 @@ public:
     bool HasNonDetrimentalEffectWithFlag(unsigned int flag);
     bool HasDetrimentalEffect();
     EffectItem* GetEffectItemByIndex(unsigned char index);
-    bool IsHostile_00405d80();
+    bool EffectItemList_IsHostile();
     bool CanBePoison();
     bool HasTouchEffect();
     bool HasSelfEffect();

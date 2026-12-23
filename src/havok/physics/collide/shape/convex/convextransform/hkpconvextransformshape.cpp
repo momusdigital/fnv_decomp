@@ -76,9 +76,9 @@ extern "C" void _mm_store_ss(float*, LocalM128);
 }
 typedef fnv_simd::LocalM128 ShapeQuad;
 
-extern const char* const g_01268970_arg1;
+extern const char* const hkpConvexTransformShapeBaseClass_arg1;
 
-struct FUN_00d5d730_class
+struct hkpConvexTransformShape_View2 // src: XBOX_RETAIL_PDB 0x82a4b588 (old: FUN_00d5d730_class)
 {
     virtual void v0();
     virtual void v1();
@@ -90,26 +90,26 @@ struct FUN_00d5d730_class
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    void hkpConvexTransformShape_calcContentStatistics(FUN_00d5d730_class* collector, const char* cls);
+    void hkpConvexTransformShape_calcContentStatistics(hkpConvexTransformShape_View2* collector, const char* cls);
 };
 
-struct FUN_00c90360_helper
+struct hkReferencedObject_View29 // src: XBOX_RETAIL_PDB 0x8295ed80 (old: FUN_00c90360_helper)
 {
-    void hkReferencedObject_calcContentStatistics(FUN_00d5d730_class* collector, const char* const* cls);
+    void hkReferencedObject_calcContentStatistics(hkpConvexTransformShape_View2* collector, const char* const* cls);
 };
 
-// Calls pChild->v3 with "Child" and this+0x18, then FUN_00c90360 with pChild and g_01268970_arg1.
+// Calls pChild->v3 with "Child" and this+0x18, then FUN_00c90360 with pChild and hkpConvexTransformShapeBaseClass_arg1.
 // @fnv 0x00d5d730
 // src: HAVOK_SRC 0x00d5d730
 // pdb: hkpConvexTransformShape::calcContentStatistics | hkpConvexTransformShape.obj | retail, upstream name already matches, high
 // pdb params: collector, cls
-void FUN_00d5d730_class::hkpConvexTransformShape_calcContentStatistics(FUN_00d5d730_class* collector, const char* cls)
+void hkpConvexTransformShape_View2::hkpConvexTransformShape_calcContentStatistics(hkpConvexTransformShape_View2* collector, const char* cls)
 {
     collector->v3("Child", *(const char**)((char*)this + 0x18), 0);
-    ((FUN_00c90360_helper*)this)->hkReferencedObject_calcContentStatistics(collector, &g_01268970_arg1);
+    ((hkReferencedObject_View29*)this)->hkReferencedObject_calcContentStatistics(collector, &hkpConvexTransformShapeBaseClass_arg1);
 }
 
-struct FUN_00d5e020_standin
+struct hkpConvexTransformShape_View4 // src: XBOX_RETAIL_PDB 0x82a4be60 (old: FUN_00d5e020_standin)
 {
     int hkpConvexTransformShape_calcSizeForSpu(int input, int spuBufferSizeLeft);
 };
@@ -119,7 +119,7 @@ struct FUN_00d5e020_standin
 // pdb: hkpConvexTransformShape::calcSizeForSpu | hkpConvexTransformShape.obj | retail, upstream name already matches, high
 // pdb params: input, spuBufferSizeLeft
 // pdb locals: assertBuf, ostr
-int FUN_00d5e020_standin::hkpConvexTransformShape_calcSizeForSpu(int input, int spuBufferSizeLeft)
+int hkpConvexTransformShape_View4::hkpConvexTransformShape_calcSizeForSpu(int input, int spuBufferSizeLeft)
 {
     char* p = (char*)this;
     int iLimit = spuBufferSizeLeft - 0x60;
@@ -199,7 +199,7 @@ struct Shape_00d5d800
     virtual void getAabb(const hkTransform& t, float tol, Aabb_00d5d800& out) = 0;
 };
 
-struct Cls_00d5d800
+struct hkpConvexTransformShape_View // src: XBOX_RETAIL_PDB 0x82a4b6c0 (old: Cls_00d5d800)
 {
     int unk00;
     int unk04;
@@ -218,7 +218,7 @@ struct Cls_00d5d800
 // pdb: hkpConvexTransformShape::getAabbImpl | hkpConvexTransformShape.obj | retail, vtable slot, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: worldTshape
-void Cls_00d5d800::GetAabb(const hkTransform& localToWorld, float tolerance, Aabb_00d5d800& out)
+void hkpConvexTransformShape_View::GetAabb(const hkTransform& localToWorld, float tolerance, Aabb_00d5d800& out)
 {
     __declspec(align(16)) ShapeQuad storage[4];
     hkTransform& tmp = reinterpret_cast<hkTransform&>(storage);
@@ -485,11 +485,11 @@ struct FUN_00d5de40_Child
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3c();
     virtual void vf40();
     virtual void vf44(hkVector4* value)
@@ -497,7 +497,7 @@ struct FUN_00d5de40_Child
 };
 
 // An explicit vtable word keeps this layout at +0x18/+0x20 with the aligned shared vectors.
-struct FUN_00d5de40_Obj
+struct hkpConvexTransformShape_View3 // src: XBOX_RETAIL_PDB 0x82a4bc80 (old: FUN_00d5de40_Obj)
 {
     const void* m_vtable;
     int unk04;
@@ -519,7 +519,7 @@ struct FUN_00d5de40_Obj
 // src: HAVOK_SRC 0x00d5de40
 // pdb: hkpConvexTransformShape::getCentreImpl | hkpConvexTransformShape.obj | retail, upstream name already matches, high
 // pdb params: centreOut
-void FUN_00d5de40_Obj::hkpConvexTransformShape_getCentreImpl(hkVector4* centreOut)
+void hkpConvexTransformShape_View3::hkpConvexTransformShape_getCentreImpl(hkVector4* centreOut)
 {
     unk18->vf44(centreOut);
 
@@ -539,10 +539,11 @@ void FUN_00d5de40_Obj::hkpConvexTransformShape_getCentreImpl(hkVector4* centreOu
 // The child call at vtable +0x34 is GetFirstVertex; the transform at +0x20 identifies the convex transform shape.
 // The shared host header omits this override; unused EDX preserves its thiscall ABI without a local class copy.
 // @fnv 0x00d5dea0
+// src: XBOX_RETAIL_PDB 0x82a4bd10
 // pdb: hkpConvexTransformShape::getFirstVertex | hkpConvexTransformShape.obj | retail, vtable slot, high
 // pdb params: v
 // pdb locals: localVertex
-void __fastcall GetConvexTransformFirstVertex(const hkpConvexTransformShape* self, void*, hkVector4q& vertexOut)
+void __fastcall hkpConvexTransformShape_getFirstVertex(const hkpConvexTransformShape* self, void*, hkVector4q& vertexOut)
 {
     __declspec(align(16)) hkVector4 childVertex;
     static_cast<const hkpConvexShape*>(self->m_childShape.m_childShape)->GetFirstVertex(childVertex);
@@ -550,7 +551,7 @@ void __fastcall GetConvexTransformFirstVertex(const hkpConvexTransformShape* sel
                                  reinterpret_cast<const hkVector4q&>(childVertex));
 }
 
-struct FnvCpu_FUN_00d5d770_CpuObject
+struct hkpConvexTransformShape_View5 // src: XBOX_RETAIL_PDB 0x82a4b600 (old: FnvCpu_FUN_00d5d770_CpuObject)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -564,11 +565,12 @@ struct FnvCpu_FUN_00d5d770_CpuObject
     ShapeQuad field30;
     ShapeQuad field40;
     ShapeQuad field50;
-    void CopyFromCpuData(hkTransform* input0);
+    void setTransform(hkTransform* input0);
 };
 // Copies the transform columns into the object's field20 through field50.
 // @fnv 0x00d5d770
-void FnvCpu_FUN_00d5d770_CpuObject::CopyFromCpuData(hkTransform* apCpuData)
+// src: XBOX_RETAIL_PDB 0x82a4b600
+void hkpConvexTransformShape_View5::setTransform(hkTransform* apCpuData)
 {
     this->field20 = reinterpret_cast<const ShapeQuad&>(apCpuData->m_kColumn0);
     this->field30 = reinterpret_cast<const ShapeQuad&>(apCpuData->m_kColumn1);
@@ -576,11 +578,11 @@ void FnvCpu_FUN_00d5d770_CpuObject::CopyFromCpuData(hkTransform* apCpuData)
     this->field50 = reinterpret_cast<const ShapeQuad&>(apCpuData->m_vTranslation);
 }
 
-extern int DAT_010d102c;
+extern int hkpConvexTransformShape_vftable; // src: EXE 0x010d102c (old: DAT_010d102c)
 
 struct BaseHelper
 {
-    void* FUN_00c9e340(int a, float r, const hkpConvexShape* child, int refPolicy);
+    void* hkpConvexTransformShapeBase_Constructor(int a, float r, const hkpConvexShape* child, int refPolicy);
 };
 
 struct Standin
@@ -598,15 +600,15 @@ struct Standin
     Standin* hkpConvexTransformShape_hkpConvexTransformShape(const hkpConvexShape* childShape, const hkTransform& transform, int ref);
 };
 
-// Calls FUN_00c9e340 with childShape and its m_fSphereRadius, sets the vtable, copies the four rows of transform into m_kMotionTransform, and returns this.
+// Calls hkpConvexTransformShapeBase_Constructor with childShape and its m_fSphereRadius, sets the vtable, copies the four rows of transform into m_kMotionTransform, and returns this.
 // @fnv 0x00d5d7a0
 // src: EXE 0x00d5d7a0
 // pdb: hkpConvexTransformShape::hkpConvexTransformShape | hkpConvexTransformShape.obj | retail, upstream name already matches, high
 // pdb params: childShape, transform, ref
 Standin* Standin::hkpConvexTransformShape_hkpConvexTransformShape(const hkpConvexShape* childShape, const hkTransform& transform, int ref)
 {
-    ((BaseHelper*)this)->FUN_00c9e340(0xc, childShape->m_radius, childShape, ref);
-    this->vtable = &DAT_010d102c;
+    ((BaseHelper*)this)->hkpConvexTransformShapeBase_Constructor(0xc, childShape->m_radius, childShape, ref);
+    this->vtable = &hkpConvexTransformShape_vftable;
     reinterpret_cast<ShapeQuad&>(this->m_kMotionTransform.m_kColumn0) = reinterpret_cast<const ShapeQuad&>(transform.m_kColumn0);
     reinterpret_cast<ShapeQuad&>(this->m_kMotionTransform.m_kColumn1) = reinterpret_cast<const ShapeQuad&>(transform.m_kColumn1);
     reinterpret_cast<ShapeQuad&>(this->m_kMotionTransform.m_kColumn2) = reinterpret_cast<const ShapeQuad&>(transform.m_kColumn2);
@@ -627,11 +629,11 @@ struct TransformChild
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual void vf38();
+    virtual void PrintInfo();
     virtual void vf3c(int a, int b, int c);
 };
 

@@ -9,14 +9,14 @@ extern "C" int __cdecl FUN_00ec43fb(int, int, int*, int*, int);
 extern int DAT_0119bdec;
 extern int DAT_0119be3c;
 
-struct FUN_0067f030
+struct PackageLocation // src: XBOX_DEBUG_PDB 0x82898160 (old: FUN_0067f030)
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_0067f030();
-    ~FUN_0067f030();
-    void __thiscall FUN_0067f4d0(void* location, int flags);
+    PackageLocation();
+    ~PackageLocation();
+    void __thiscall PackageLocation_Copy(void* location, int flags);
 };
 
 struct FUN_0067ba40_Result
@@ -26,24 +26,24 @@ struct FUN_0067ba40_Result
 };
 
 // @fnv 0x0067ba40
-// src: XBOX_PDB 0x0067ba40
+// src: XBOX_RETAIL_PDB 0x8247c000 (was XBOX_PDB)
 // pdb: TESEatPackageData::Copy | PackageDataEat.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void __thiscall TESEatPackageData::Copy_0067ba40(int apCopy)
+void __thiscall TESEatPackageData::TESEatPackageData_Copy(int apCopy)
 {
     FUN_0067ba40_Result* result = (FUN_0067ba40_Result*)FUN_00ec43fb(apCopy, 0, &DAT_0119bdec, &DAT_0119be3c, 0);
     if (result)
     {
         if (pSearchLocation)
         {
-            delete (FUN_0067f030*)pSearchLocation;
+            delete (PackageLocation*)pSearchLocation;
             pSearchLocation = 0;
         }
         if (result->location)
         {
-            pSearchLocation = (LocationDescriptor*)new FUN_0067f030;
-            ((FUN_0067f030*)pSearchLocation)->FUN_0067f4d0(result->location, 0);
+            pSearchLocation = (LocationDescriptor*)new PackageLocation;
+            ((PackageLocation*)pSearchLocation)->PackageLocation_Copy(result->location, 0);
         }
     }
 }

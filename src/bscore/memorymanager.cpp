@@ -218,13 +218,13 @@ namespace memorymanager_imports {
 __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
 }
-extern _RTL_CRITICAL_SECTION DAT_011f6234;
+extern _RTL_CRITICAL_SECTION MemoryManager_iDelayFreeBlocksEnabled; // src: XBOX_RETAIL_PDB 0x83090f4c (old: DAT_011f6234)
 // @fnv 0x00aa4460
 // src: COMMUNITY 0x00aa4460
 // pdb: MemoryManager::EnableDelayedFree | MemoryManager.obj | debug, upstream name already matches, high
 void MemoryManager_EnableDelayedFree()
 {
-    memorymanager_imports::EnterCriticalSection(&DAT_011f6234);
+    memorymanager_imports::EnterCriticalSection(&MemoryManager_iDelayFreeBlocksEnabled);
 }
 
 // @fnv 0x00aa4470
@@ -232,7 +232,7 @@ void MemoryManager_EnableDelayedFree()
 // pdb: MemoryManager::DisableDelayedFree | MemoryManager.obj | debug, upstream name already matches, high
 void MemoryManager_DisableDelayedFree()
 {
-    memorymanager_imports::LeaveCriticalSection(&DAT_011f6234);
+    memorymanager_imports::LeaveCriticalSection(&MemoryManager_iDelayFreeBlocksEnabled);
 }
 
 extern char DAT_011f6230;
@@ -247,13 +247,13 @@ void MemoryManager_SetCheckMemOnFree(unsigned char abVal)
 }
 
 namespace fnv_00aa4490 {
-extern unsigned int DAT_011f6234;
+extern unsigned int MemoryManager_iDelayFreeBlocksEnabled; // src: XBOX_RETAIL_PDB 0x83090f4c (old: DAT_011f6234)
 
 // @fnv 0x00aa4490
 // src: COMMUNITY 0x00aa4490
 bool MemoryManager_GetDelayedFreeEnabled()
 {
-    if (DAT_011f6234 > 0)
+    if (MemoryManager_iDelayFreeBlocksEnabled > 0)
         return true;
     return false;
 }
@@ -295,14 +295,14 @@ struct FUN_00aa39c0_tls
 };
 extern __declspec(thread) FUN_00aa39c0_tls g_tls;
 
-void ClearMemoryPoolTables();
+void MemoryPool_InitPools();
 
-// Calls ClearMemoryPoolTables, InitializeHeaps, FUN_00866770 and FUN_00483710, sets m_00 to 1 and clears g_tls.m_2b4.
+// Calls MemoryPool_InitPools, InitializeHeaps, FUN_00866770 and FUN_00483710, sets m_00 to 1 and clears g_tls.m_2b4.
 // @fnv 0x00aa39c0
 // pdb: MemoryManager::Initialize | MemoryManager.obj | debug, upstream name already matches, high
 void MemoryManager::Initialize()
 {
-    ClearMemoryPoolTables();
+    MemoryPool_InitPools();
     SpecifyMemoryLayout();
     bInitialized = true;
     SpecifyPools();
@@ -413,28 +413,28 @@ inline void FreeArray(void* p)
 {
     g_memoryManager.Deallocate(p);
 }
-struct FUN_00aa5950_s
+struct ScrapHeapManager_View4 // src: XBOX_DEBUG_PDB 0x830f32f0 (old: FUN_00aa5950_s)
 {
-    ~FUN_00aa5950_s();
+    ~ScrapHeapManager_View4();
     static __forceinline void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
     }
 };
-extern FUN_00aa5950_s* DAT_011f63b4;
+extern ScrapHeapManager_View4* ScrapHeapManager_spInstance; // src: XBOX_RETAIL_PDB 0x830910c8 (old: DAT_011f63b4)
 // src: COMMUNITY 0x00aa5950
 inline void ScrapHeapManager_Shutdown()
 {
-    delete DAT_011f63b4;
-    DAT_011f63b4 = 0;
+    delete ScrapHeapManager_spInstance;
+    ScrapHeapManager_spInstance = 0;
 }
-extern MemoryPool* DAT_011f67b8[256];
+extern MemoryPool* MemoryPool_pMemoryPoolsBySize[256]; // src: XBOX_RETAIL_PDB 0x830914d0 (old: DAT_011f67b8)
 inline void DestroyMemoryPools()
 {
     for (unsigned int i = 0; i < 256; ++i)
     {
-        delete DAT_011f67b8[i];
-        DAT_011f67b8[i] = 0;
+        delete MemoryPool_pMemoryPoolsBySize[i];
+        MemoryPool_pMemoryPoolsBySize[i] = 0;
     }
 }
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
@@ -495,11 +495,11 @@ class ItemAA43
 
 // Calls FUN_00aa7370, then iterates over all entries and calls Update on each ItemAA43.
 // @fnv 0x00aa43a0
-// src: COMMUNITY 0x00aa43a0
+// src: XBOX_DEBUG_PDB 0x830ed820 (was COMMUNITY)
 // pdb: MemoryManager::CheckMemoryIntegrity | MemoryManager.obj | debug, object-file gap fill, medium
 // pdb params: abThreaded
 // pdb locals: pheap, inumHeaps, i
-void MemoryManager::CheckMemoryIntegrity_00aa43a0(int unused)
+void MemoryManager::MemoryManager_CheckMemoryIntegrity(int unused)
 {
     fnv_00aa43a0::MemoryPool_CheckPools();
     fnv_00aa43a0::ItemAA43* pkItem;

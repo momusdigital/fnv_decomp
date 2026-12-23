@@ -202,7 +202,8 @@ void hkpCharacterMotion::ApplyImpulseAtPoint(const hkVector4& imp, const hkVecto
 }
 
 // @fnv 0x00d1ef80
-void hkpCharacterMotion::vf5c(float afTimestep, const hkVector4& force)
+// src: XBOX_RETAIL_PDB 0x82a03878
+void hkpCharacterMotion::hkpCharacterMotion_applyForce(float afTimestep, const hkVector4& force)
 {
     LocalM128 timestep = _mm_load_ps1(&afTimestep);
     hkVector4 impulse;

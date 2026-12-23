@@ -45,15 +45,15 @@ public:
     float GetFloatAtOffsetB0();
     bool IsFlag200Set() const;
     SoundObj* FUN_004fd3e0();
-    bool FUN_00975300();
+    bool BGSProjectile_GetHasExplosionAltTrigger();
     float FUN_0045cd80();
-    bool GetHasExplosionDetonates_005de080();
+    bool BGSProjectile_GetHasExplosionDetonates();
     bool GetCanTurnOff() const;
     bool GetHasRotation();
     bool GetSupersonic();
     bool GetCanPickup();
     bool GetHitScan() const;
-    float GetGravity_00966980();
+    float BGSProjectile_GetGravity();
     float FUN_009a7c40();
     BGSProjectile* _FNV_GetObjectReference();
     int _FNV_GetFormType();

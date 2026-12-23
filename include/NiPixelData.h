@@ -56,7 +56,7 @@ public:
     }
     void AddString();
     void NiPixelData_SetPalette(NiPalette* palette);
-    NiPixelData* NiPixelData_00a7c030(const NiPixelData& source);
+    NiPixelData* NiPixelData_Constructor(const NiPixelData& source);
     unsigned char* NiPixelData_GetPixels(unsigned int level, unsigned int face);
     unsigned char* NiPixelData_GetPixels(int level, int face);
     void* NiPixelData_GetPixels(int level, int face, unsigned int size);

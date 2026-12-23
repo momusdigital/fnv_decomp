@@ -64,8 +64,8 @@ static __forceinline float distanceSquared(LocalM128 a, LocalM128 b)
 }
 
 // @fnv 0x00dd68d0
-// src: GUESS 0x00dd68d0 (confidence: low)
-void __cdecl hkMemoryRouter_getInstance_ProcessEntries_00dd68d0(float tol, VecArray* arr, int* outCount)
+// src: GUESS 0x00dd68d0 (confidence: medium)
+void __cdecl removeDuplicatePoints(float tol, VecArray* arr, int* outCount)
 {
     LocalM128* cur = arr->m_data;
     int rem = arr->m_iElementCount - 1;
@@ -231,9 +231,9 @@ typedef Arr_00dd6a10<Plane> PlaneArray;
 typedef Arr_00dd6a10<Triangle> TriangleArray;
 typedef Arr_00dd6a10<Edge> EdgeArray;
 
-char* __cdecl hkBool_ProcessEntries_00dd66d0(char* flag, Plane* plane, PlaneArray* vertices, int a, int b, Triangle* tri,
+char* __cdecl hkPlaneEquationUtil_isNextIntersectionPoint(char* flag, Plane* plane, PlaneArray* vertices, int a, int b, Triangle* tri,
                            TriangleArray* out);
-void __cdecl Object_UpdateFields_00dd62e0(PlaneArray* vertices, int i1, int i2, int i3, Plane* out);
+void __cdecl calcPlaneIntersectionDirection(PlaneArray* vertices, int i1, int i2, int i3, Plane* out);
 
 // @fnv 0x00dd6a10
 // src: GUESS 0x00dd6a10 (confidence: low)
@@ -250,7 +250,7 @@ void __cdecl Runtime_ProcessEntries_00dd6a10(Edge* edgeIn, PlaneArray* vertices,
     neighbours.size = 0;
     neighbours.capacity = 0x80000000;
     char flag;
-    if (*hkBool_ProcessEntries_00dd66d0(&flag, &edge->plane, vertices, edge->a, edge->b, edge->tri, &neighbours))
+    if (*hkPlaneEquationUtil_isNextIntersectionPoint(&flag, &edge->plane, vertices, edge->a, edge->b, edge->tri, &neighbours))
     {
         planes->pushBackPlain(neighbours.data[0].plane);
 
@@ -260,13 +260,13 @@ void __cdecl Runtime_ProcessEntries_00dd6a10(Edge* edgeIn, PlaneArray* vertices,
             e1.a = neighbours.data[i].v0;
             e1.b = neighbours.data[i].v2;
             e1.tri = &neighbours.data[i];
-            Object_UpdateFields_00dd62e0(vertices, e1.tri->v0, e1.tri->v2, e1.tri->v1, &e1.plane);
+            calcPlaneIntersectionDirection(vertices, e1.tri->v0, e1.tri->v2, e1.tri->v1, &e1.plane);
             Runtime_ProcessEntries_00dd6a10(&e1, vertices, vr, planes);
             Edge e2;
             e2.a = neighbours.data[i].v1;
             e2.b = neighbours.data[i].v2;
             e2.tri = &neighbours.data[i];
-            Object_UpdateFields_00dd62e0(vertices, e2.tri->v1, e2.tri->v2, e2.tri->v0, &e2.plane);
+            calcPlaneIntersectionDirection(vertices, e2.tri->v1, e2.tri->v2, e2.tri->v0, &e2.plane);
             Runtime_ProcessEntries_00dd6a10(&e2, vertices, vr, planes);
         }
     }
@@ -302,18 +302,19 @@ const void* __cdecl Runtime_GetVtableFromTemporary_00dced70()
     return kObject.m_ppVirtualMethodTable;
 }
 
-struct __declspec(align(16)) FUN_00dd1f00
+struct __declspec(align(16)) hkpMoppLongRayVirtualMachine_QueryInt // src: XBOX_DEBUG_PDB 0x8360be60 (old: FUN_00dd1f00)
 {
     LocalM128 unk00;
     int unk10;
     float unk14;
     int unk18;
     int unk1c;
-    FUN_00dd1f00(const FUN_00dd1f00& o);
+    hkpMoppLongRayVirtualMachine_QueryInt(const hkpMoppLongRayVirtualMachine_QueryInt& o);
 };
 
 // @fnv 0x00dd1f00
-FUN_00dd1f00::FUN_00dd1f00(const FUN_00dd1f00& o)
+// src: XBOX_DEBUG_PDB 0x8360be60
+hkpMoppLongRayVirtualMachine_QueryInt::hkpMoppLongRayVirtualMachine_QueryInt(const hkpMoppLongRayVirtualMachine_QueryInt& o)
 {
     unk00 = o.unk00;
     unk10 = o.unk10;
@@ -354,8 +355,8 @@ struct VectorArray
 };
 
 // @fnv 0x00dd62e0
-// src: GUESS 0x00dd62e0 (confidence: low)
-void __cdecl Object_UpdateFields_00dd62e0(VectorArray* self, int a, int b, int c, LocalM128* out)
+// src: GUESS 0x00dd62e0 (confidence: medium)
+void __cdecl calcPlaneIntersectionDirection(VectorArray* self, int a, int b, int c, LocalM128* out)
 {
     const LocalM128& x = self->field_00[b];
     const LocalM128& y = self->field_00[a];
@@ -524,9 +525,9 @@ struct PlanePoint
         plane2 = other.plane2;
     }
 };
-int __cdecl Object_ProcessAndReturnValue_00dd6380(VecArr_00dd6c10* vectors, int first, int second, int third, PlanePoint* point);
+int __cdecl hkPlaneEquationUtil_findTriPlaneIntersectionPoint(VecArr_00dd6c10* vectors, int first, int second, int third, PlanePoint* point);
 // src: GUESS 0x00dd6510 (confidence: low)
-int __cdecl hkVector4_ProcessEntries_00dd6510(const LocalM128* normal, VecArr_00dd6c10* vectors, int first, int second,
+int __cdecl hkPlaneEquationUtil_findPlanarIntersections(const LocalM128* normal, VecArr_00dd6c10* vectors, int first, int second,
                                               PlanePoint* lower, PlanePoint* upper)
 {
     lower->plane0 = lower->plane1 = lower->plane2 = -1;
@@ -537,7 +538,7 @@ int __cdecl hkVector4_ProcessEntries_00dd6510(const LocalM128* normal, VecArr_00
         if (i == first || i == second)
             continue;
         PlanePoint point;
-        if (Object_ProcessAndReturnValue_00dd6380(vectors, first, second, i, &point) != 0)
+        if (hkPlaneEquationUtil_findTriPlaneIntersectionPoint(vectors, first, second, i, &point) != 0)
             continue;
         if (!initialized)
         {
@@ -576,8 +577,8 @@ int __cdecl hkVector4_ProcessEntries_00dd6510(const LocalM128* normal, VecArr_00
 }
 
 // @fnv 0x00dd6c10
-// src: GUESS 0x00dd6c10 (confidence: low)
-int __cdecl hkVector4q_ProcessEntries_00dd6c10(VecArr_00dd6c10* vectors, int* first, int* second, PlanePoint* q, PlanePoint* p)
+// src: XBOX_RETAIL_PDB 0x82ad8268
+int __cdecl hkPlaneEquationUtil_getStartingPoint(VecArr_00dd6c10* vectors, int* first, int* second, PlanePoint* q, PlanePoint* p)
 {
     PairList_00dd6c10 visited;
     visited.init();
@@ -608,7 +609,7 @@ int __cdecl hkVector4q_ProcessEntries_00dd6c10(VecArr_00dd6c10* vectors, int* fi
         visited.add(bestPair);
         normal.setCross(reinterpret_cast<const hkVector4q&>(vectors->data[*first]),
                         reinterpret_cast<const hkVector4q&>(vectors->data[*second]));
-        if (hkVector4_ProcessEntries_00dd6510(&normal.m_vComponents, vectors, *first, *second, p, q) == 1)
+        if (hkPlaneEquationUtil_findPlanarIntersections(&normal.m_vComponents, vectors, *first, *second, p, q) == 1)
         {
             visited.clearAndFree();
             return 1;

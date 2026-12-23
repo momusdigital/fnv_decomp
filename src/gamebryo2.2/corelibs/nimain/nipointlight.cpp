@@ -7,11 +7,11 @@
 #include "../../../../include/NiUpdateData.h"
 
 // @fnv 0x00a7d730
-// src: XBOX_PDB 0x00a7d730
+// src: XBOX_RETAIL_PDB 0x82c11938 (was XBOX_PDB)
 // pdb: NiPointLight::IsEqual | NiPointLight.obj | retail, object-file run extension, low
 // pdb params: pObject
 // pdb locals: pLight
-bool NiPointLight::IsEqual_00a7d730(NiObject* pObject)
+bool NiPointLight::NiPointLight_IsEqual(NiObject* pObject)
 {
     NiPointLight* pOtherLight = static_cast<NiPointLight*>(pObject);
     if (IsEqual(pOtherLight))
@@ -34,29 +34,29 @@ const char* const* __cdecl NiPointLight_GetRTTI()
 }
 
 // @fnv 0x00a7d7a0
-// src: XBOX_PDB 0x00a7d7a0
-void NiPointLight::UpdateWorldData_00a7d7a0(NiUpdateData& update)
+// src: XBOX_RETAIL_PDB 0x822413b8 (was XBOX_PDB)
+void NiPointLight::NiPointLight_UpdateWorldData(NiUpdateData& update)
 {
     NiAVObject::UpdateWorldData(update);
     ++revID;
 }
 
-extern const void* g_011f5f6c;
+extern const void* NiAmbientLight_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83107400 (old: g_011f5f6c)
 
 // @fnv 0x00a9b390
 // src: COMMUNITY 0x00a9b390
 const void* __cdecl NiAmbientLight_GetRTTI()
 {
-    return &g_011f5f6c;
+    return &NiAmbientLight_ms_RTTI;
 }
 
 #include "../../../../include/NiMemObject.h"
-extern void __fastcall FUN_00a71f60(void* object);
-struct FUN_00a71ec0_helper
+extern void __fastcall NiLight_Constructor(void* object);
+struct NiLight_View4 // src: XBOX_RETAIL_PDB 0x82c03df8 (old: FUN_00a71ec0_helper)
 {
-    void FUN_00a71ec0(void* clone, void* process);
+    void NiLight_CopyMembers(void* clone, void* process);
 };
-extern const unsigned int DAT_0109dd0c;
+extern const unsigned int NiPointLight_vftable; // src: EXE 0x0109dd0c (old: DAT_0109dd0c)
 // @fnv 0x00a7d7c0
 // pdb: NiPointLight::CreateClone | NiPointLight.obj | retail, object-file run extension, low
 // pdb params: kCloning
@@ -68,10 +68,10 @@ NiObject* NiPointLight::MakeClone(CloningProcess& process)
     if (allocation)
     {
         clone = (NiPointLight*)allocation;
-        FUN_00a71f60(clone);
+        NiLight_Constructor(clone);
         float zero = 0.0f;
         reinterpret_cast<float*>(clone->storage)[0] = zero;
-        *(unsigned int*)clone = (unsigned int)&DAT_0109dd0c;
+        *(unsigned int*)clone = (unsigned int)&NiPointLight_vftable;
         clone->effectType = 2;
         float one = 1.0f;
         reinterpret_cast<float*>(clone->storage)[1] = one;
@@ -81,7 +81,7 @@ NiObject* NiPointLight::MakeClone(CloningProcess& process)
     {
         clone = 0;
     }
-    ((FUN_00a71ec0_helper*)this)->FUN_00a71ec0(clone, &process);
+    ((NiLight_View4*)this)->NiLight_CopyMembers(clone, &process);
     reinterpret_cast<float*>(clone->storage)[0] = reinterpret_cast<float*>(storage)[0];
     reinterpret_cast<float*>(clone->storage)[1] = reinterpret_cast<float*>(storage)[1];
     reinterpret_cast<float*>(clone->storage)[2] = reinterpret_cast<float*>(storage)[2];
@@ -163,7 +163,7 @@ void NiPointLight::LoadBinary(NiStream& stream)
     }
 }
 
-// Calls FUN_00a720f0 then writes the three 4-byte values at unkF0, unkF4 and unkF8 to the output stream at offset 0x250, accumulating the byte counts into its unk04.
+// Calls NiLight_SaveBinary then writes the three 4-byte values at unkF0, unkF4 and unkF8 to the output stream at offset 0x250, accumulating the byte counts into its unk04.
 // @fnv 0x00a7d8d0
 // pdb: NiPointLight::SaveBinary | NiPointLight.obj | retail, upstream name already matches, high
 // pdb params: stream
@@ -199,7 +199,7 @@ void NiPointLight::SaveBinary(NiStream& stream)
     }
 }
 
-struct S_00a7d960_arg
+struct NiTArray_View44 // src: XBOX_DEBUG_PDB 0x826ded28 (confidence: medium) (old: S_00a7d960_arg)
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -207,23 +207,23 @@ struct S_00a7d960_arg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
+    void NiTArray_SetSize_2(unsigned int n);
     void FUN_0096ae90(unsigned int idx, char* const& v);
 };
 
-extern unsigned int DAT_011f4a98;
+extern unsigned int NiPointLight_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83106104 (old: DAT_011f4a98)
 extern const char str_0109de00[];
 extern const char str_0109ddf4[];
 extern const char str_0109dde8[];
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
-char* __cdecl NiGetViewerString_00a7d550(const char* fmt, float v);
+char* __cdecl NiGetViewerString_9(const char* fmt, float v);
 
-inline void S_Push(S_00a7d960_arg* p, char* s)
+inline void S_Push(NiTArray_View44* p, char* s)
 {
     unsigned int n = p->m_0a;
     if (n >= p->m_08)
     {
-        p->FUN_0096ad30(n + p->m_0e);
+        p->NiTArray_SetSize_2(n + p->m_0e);
     }
     p->FUN_0096ae90(n, s);
 }
@@ -233,15 +233,15 @@ inline void S_Push(S_00a7d960_arg* p, char* s)
 // pdb params: pStrings
 void NiPointLight::GetViewerStrings(NiViewerStringsArray* pStrings)
 {
-    S_00a7d960_arg* pBuffer = reinterpret_cast<S_00a7d960_arg*>(pStrings);
+    NiTArray_View44* pBuffer = reinterpret_cast<NiTArray_View44*>(pStrings);
     reinterpret_cast<NiLightBaseOperations*>(this)->GetViewerStrings(pStrings);
-    S_Push(pBuffer, NiViewerStrings_NiGetViewerString_Title(DAT_011f4a98));
-    S_Push(pBuffer, NiGetViewerString_00a7d550(str_0109de00, reinterpret_cast<float*>(storage)[0]));
-    S_Push(pBuffer, NiGetViewerString_00a7d550(str_0109ddf4, reinterpret_cast<float*>(storage)[1]));
-    S_Push(pBuffer, NiGetViewerString_00a7d550(str_0109dde8, reinterpret_cast<float*>(storage)[2]));
+    S_Push(pBuffer, NiViewerStrings_NiGetViewerString_Title(NiPointLight_ms_RTTI));
+    S_Push(pBuffer, NiGetViewerString_9(str_0109de00, reinterpret_cast<float*>(storage)[0]));
+    S_Push(pBuffer, NiGetViewerString_9(str_0109ddf4, reinterpret_cast<float*>(storage)[1]));
+    S_Push(pBuffer, NiGetViewerString_9(str_0109dde8, reinterpret_cast<float*>(storage)[2]));
 }
 
-void __cdecl FUN_00a71f50();
+void __cdecl NiLight_LinkObject();
 
 // @fnv 0x00a9b360
 // src: XBOX_PDB 0x00a9b360
@@ -249,10 +249,10 @@ void __cdecl FUN_00a71f50();
 // pdb params: stream
 void __cdecl NiAmbientLight_LinkObject()
 {
-    FUN_00a71f50();
+    NiLight_LinkObject();
 }
 
-void __cdecl FUN_00a720f0(int param1, int param2);
+void __cdecl NiLight_SaveBinary(int param1, int param2);
 
 // @fnv 0x00a9b370
 // src: XBOX_PDB 0x00a9b370
@@ -260,10 +260,10 @@ void __cdecl FUN_00a720f0(int param1, int param2);
 // pdb params: stream
 void __cdecl NiAmbientLight_SaveBinary(int param1, int param2)
 {
-    FUN_00a720f0(param1, param2);
+    NiLight_SaveBinary(param1, param2);
 }
 
-extern void __cdecl FUN_00a72160();
+extern void __cdecl NiLight_IsEqual();
 
 // @fnv 0x00a9b380
 // src: XBOX_PDB 0x00a9b380
@@ -271,5 +271,5 @@ extern void __cdecl FUN_00a72160();
 // pdb params: pObject
 void __cdecl NiAmbientLight_IsEqual()
 {
-    FUN_00a72160();
+    NiLight_IsEqual();
 }

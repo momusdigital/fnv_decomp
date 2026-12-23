@@ -4,11 +4,11 @@
 #include "bgsplaceablewater_decls.h"
 #include "bgsplaceablewater_types_BGSPlaceableWater.h"
 #include <malloc.h>
-struct FUN_004fc380_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View10 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651c10 (old: FUN_004fc380_shell)
 {
     void BGSPlaceableWater_SetReflectsLand(bool);
 };
-struct FUN_004fc990_t
+struct BGSPlaceableWater_View3 // src: XBOX_DEBUG_PDB 0x826525f0 (old: FUN_004fc990_t)
 {
     void __thiscall BGSPlaceableWater_SetFlag(int, bool);
 };
@@ -18,7 +18,7 @@ struct FUN_004fc790_shell
     unsigned int m4;
     FUN_004fc790_shell* Reset();
 };
-struct FUN_004fc420_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View15 : public BGSPlaceableWater // src: XBOX_DEBUG_PDB 0x82651d28 (old: FUN_004fc420_shell)
 {
     void BGSPlaceableWater_SetUnderwaterFog(bool);
 };
@@ -27,7 +27,7 @@ struct FUN_005e78f0_t
     void __thiscall TESForm_CopyAllComponents(TESForm*);
 };
 void* __cdecl __memcpy(void*, const void*, unsigned int);
-struct FUN_004fc860_shell : public BGSPlaceableWater
+struct BGSPlaceableWater_View19 : public BGSPlaceableWater // src: XBOX_RETAIL_PDB 0x82326178 (old: FUN_004fc860_shell)
 {
     void BGSPlaceableWater_Copy(TESForm* apCopy);
 };

@@ -191,14 +191,14 @@ typedef NiTLargeObjectArray<NiFixedString> NiStreamFixedStrings;
 template <> void NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject> > >::SetAt(unsigned int, const NiPointer<NiObject>&) throw();
 template <> void NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject> > >::SetSize(unsigned int);
 
-// DAT_011f4788 is NiStream's post-process list, a NiTPrimitiveArray<void(*)(NiStream&,NiObject*)> (RTTI vftable
+// NiStream_ms_pkPostProcessFunctions is NiStream's post-process list, a NiTPrimitiveArray<void(*)(NiStream&,NiObject*)> (RTTI vftable
 // 0x0109bd88, built by 0x00A660A0); 0x00A64330 is its AddFirstEmpty (returns -1 for a null function).
 typedef void(__cdecl* NiStreamPostProcess)(NiStream&, NiObject*);
 typedef NiTPrimitiveArray<NiStreamPostProcess> NiStreamPostProcessArray;
-extern NiStreamPostProcessArray* DAT_011f4788;
+extern NiStreamPostProcessArray* NiStream_ms_pkPostProcessFunctions; // src: XBOX_RETAIL_PDB 0x83105d88 (old: DAT_011f4788)
 class NiShader;
-extern NiTStringTemplateMap<NiTPointerMap<const char*, NiShader*>, NiShader*>* DAT_011f4784;
-extern bool DAT_011f4780;
+extern NiTStringTemplateMap<NiTPointerMap<const char*, NiShader*>, NiShader*>* NiStream_ms_pkLoaders; // src: XBOX_RETAIL_PDB 0x83105d84 (old: DAT_011f4784)
+extern bool NiStream_bUseDefaultPath; // src: XBOX_RETAIL_PDB 0x83105d80 (old: DAT_011f4780)
 
 inline void NiStreamReadUInt(NiBinaryStream* stream, unsigned int& value)
 {
@@ -337,7 +337,7 @@ void NiStream::ClearTopLevelObjects()
 // pdb locals: ui, pfnExistingFunc
 void NiStream::RegisterPostProcess(NiStreamPostProcess function)
 {
-    DAT_011f4788->AddFirstEmpty(function);
+    NiStream_ms_pkPostProcessFunctions->AddFirstEmpty(function);
 }
 
 // @fnv 0x00A64900
@@ -347,7 +347,7 @@ void NiStream::RegisterPostProcess(NiStreamPostProcess function)
 // Physics bootstrap calls the original out-of-line registration function.
 __declspec(noinline) int NiStream::RegisterObjectLoader(const char* pcName, NiObject*(__cdecl* pfnFunc)())
 {
-    DAT_011f4784->SetAt(pcName, (NiShader*)pfnFunc);
+    NiStream_ms_pkLoaders->SetAt(pcName, (NiShader*)pfnFunc);
     return 0;
 }
 
@@ -357,10 +357,10 @@ __declspec(noinline) int NiStream::RegisterObjectLoader(const char* pcName, NiOb
 // pdb params: pcPath, uiStringLen
 bool NiStream::GetNextSearchPath(char* pcPath, unsigned int uiStringLen)
 {
-    if (DAT_011f4780)
+    if (NiStream_bUseDefaultPath)
     {
         fnv_CopyFilePath(pcPath, 0x104, m_acFilePath, 0x103);
-        DAT_011f4780 = false;
+        NiStream_bUseDefaultPath = false;
         return true;
     }
     return false;
@@ -375,7 +375,7 @@ bool NiStream::Load(char* pcBuffer, int iBufferSize)
     // The explicit initialization and teardown below own the stream lifetime.
     unsigned int streamStorage[sizeof(NiMemStream) / sizeof(unsigned int)];
     NiMemStream& stream = *reinterpret_cast<NiMemStream*>(streamStorage);
-    stream.FUN_00aa2fb0(pcBuffer, iBufferSize);
+    stream.NiMemStream_Constructor(pcBuffer, iBufferSize);
     bool result = Load(reinterpret_cast<NiBinaryStream*>(&stream));
     stream.NiMemStreamDestructor();
     return result;
@@ -672,9 +672,10 @@ extern char g_acStackBufferC68[0x60000];
 
 // Initializes the Havok physics system, sets up memory router and stack, registers Havok object loaders, and creates the world listener and singleton.
 // @fnv 0x00c68230
+// src: XBOX_RETAIL_PDB 0x82937fa0
 // pdb: bhkWorld::InitSystem | bhkWorld.obj | retail, string-set bridge, high
 // pdb locals: tempMemContext, pmemoryRouter, isize, pstack, idif, pfreeListSystem, frameInfo
-void InitHavokPhysics()
+void bhkWorld_InitSystem()
 {
     AutoMemContext kContext(0x10);
     bool bNeedsInit = !hkBaseSystemC68::isInitialized();
@@ -796,7 +797,7 @@ void __cdecl ClearGlobalStrings()
     }
 }
 
-struct S_00a48070_Obj
+struct NiStream_View // src: XBOX_RETAIL_PDB 0x82beff10 (old: S_00a48070_Obj)
 {
     int unk0;
     int unk4;
@@ -975,22 +976,23 @@ struct S_00a48070_Obj
     unsigned int m_uiNativeThreadId;
     char m_acSecondPathBuffer[0x104];
     char m_acLastPath[0x104];
-    void FUN_00a66150();
-    void Object_ReleaseStorage_00a65300();
+    void NiStream_Constructor();
+    void NiStream_Destructor();
     bool OpenFile(const char* pcFileName);
 };
 
-void NiSequence_CreateFromKFFile(S_00a48070_Obj* kStream, int uiIndex, NiObject** aspSequence, void* pcSequenceName);
+void NiSequence_CreateFromKFFile(NiStream_View* kStream, int uiIndex, NiObject** aspSequence, void* pcSequenceName);
 // Initializes obj, releases and clears p3 when OpenFile returns false, otherwise calls FUN_00a47f40, then finalizes obj.
 // @fnv 0x00a48070
+// src: XBOX_RETAIL_PDB 0x82bb23e8
 // pdb: NiSequence::CreateFromKFFile | NiSequence.obj | retail, call graph, medium
 // pdb note: debug build links it to NiRotData::GetSequenceData
 // pdb params: pcSequenceFile, uiIndex, aspSequence, pcSequenceName
 // pdb locals: kStream
-void CreateOrReleaseRef(const char* apPath, int p2, NiObject** ppRef, void* p4)
+void NiSequence_CreateFromKFFile_2(const char* apPath, int p2, NiObject** ppRef, void* p4)
 {
-    S_00a48070_Obj obj;
-    obj.FUN_00a66150();
+    NiStream_View obj;
+    obj.NiStream_Constructor();
     if (!obj.OpenFile(apPath))
     {
         NiObject* pOldRef = *ppRef;
@@ -1005,11 +1007,11 @@ void CreateOrReleaseRef(const char* apPath, int p2, NiObject** ppRef, void* p4)
     {
         NiSequence_CreateFromKFFile(&obj, p2, ppRef, p4);
     }
-    obj.Object_ReleaseStorage_00a65300();
+    obj.NiStream_Destructor();
 }
 
 void __fastcall _Call_a5d3a0(void*);
-extern int DAT_010984ec;
+extern int NiRotData_vftable; // src: EXE 0x010984ec (old: DAT_010984ec)
 struct Obj
 {
     void* vtable;
@@ -1033,19 +1035,19 @@ void* NiRotData_CreateObject()
         p->f0C = 0;
         p->f10 = 0;
         p->f14 = 0;
-        p->vtable = &DAT_010984ec;
+        p->vtable = &NiRotData_vftable;
         return p;
     }
     return 0;
 }
 
-void __cdecl FUN_00a61c50(NiObject* apTex, void* apEntry);
+void __cdecl BSTexturePalette_SetTexture(NiObject* apTex, void* apEntry);
 
 // @fnv 0x00a633b0
 // src: COMMUNITY 0x00a633b0
 void __stdcall NiTexture_SetTexture(const NiObject* pkObject)
 {
-    FUN_00a61c50((NiObject*)pkObject, 0);
+    BSTexturePalette_SetTexture((NiObject*)pkObject, 0);
 }
 
 namespace fnv_00a633f0 {
@@ -1106,13 +1108,14 @@ unsigned int __fastcall NiStream_GetLinkIDFromObject(FUN_00a63480_holder* self, 
 namespace fnv_00a634b0 {
 struct ShaderBufferRecord;
 typedef void(__cdecl* NamedFunction)();
-extern NiTStringPointerMap<NamedFunction>* DAT_011f4784;
-// Looks up a function pointer in DAT_011f4784 by name and calls it, returning the result or 0 if not found.
+extern NiTStringPointerMap<NamedFunction>* NiStream_ms_pkLoaders; // src: XBOX_RETAIL_PDB 0x83105d84 (old: DAT_011f4784)
+// Looks up a function pointer in NiStream_ms_pkLoaders by name and calls it, returning the result or 0 if not found.
 // @fnv 0x00a634b0
-void* InvokeNamedFunction(const char* name)
+// src: XBOX_RETAIL_PDB 0x82bef748
+void* NiStream_CreateObjectByRTTI(const char* name)
 {
     void*(__cdecl * fn)();
-    if (!DAT_011f4784->GetAt(name, (void(__cdecl*&)())fn))
+    if (!NiStream_ms_pkLoaders->GetAt(name, (void(__cdecl*&)())fn))
         return 0;
     return fn();
 }
@@ -1136,7 +1139,7 @@ unsigned int __fastcall NiStream_GetIDFromGroup(char* pThis, int, int aiValue)
 }
 
 namespace fnv_00a63520 {
-extern void* DAT_011f4784;
+extern void* NiStream_ms_pkLoaders; // src: XBOX_RETAIL_PDB 0x83105d84 (old: DAT_011f4784)
 
 // @fnv 0x00a63520
 // src: COMMUNITY 0x00a63520
@@ -1145,7 +1148,7 @@ extern void* DAT_011f4784;
 void __cdecl NiStream_UnregisterLoader(const char* pcClassName)
 {
     NiTPointerMap<const char*, NiObject*(__cdecl*)()>* map =
-        reinterpret_cast<NiTPointerMap<const char*, NiObject*(__cdecl*)()>*>(DAT_011f4784);
+        reinterpret_cast<NiTPointerMap<const char*, NiObject*(__cdecl*)()>*>(NiStream_ms_pkLoaders);
     map->RemoveAt(pcClassName);
 }
 }  // namespace fnv_00a63520
@@ -1172,20 +1175,21 @@ template <class T, class TAlloc> inline T& NiTArray<T, TAlloc>::GetAt(unsigned i
 }
 namespace fnv_00a63540 {
 typedef void (*S_00a63540_PostProcess)(void*);
-extern NiTPrimitiveArray<S_00a63540_PostProcess>* DAT_011f4788;
+extern NiTPrimitiveArray<S_00a63540_PostProcess>* NiStream_ms_pkPostProcessFunctions; // src: XBOX_RETAIL_PDB 0x83105d88 (old: DAT_011f4788)
 // Removes the given post-process callback from the global post-process array by finding and removing the matching entry.
 // @fnv 0x00a63540
+// src: XBOX_RETAIL_PDB 0x82bef810
 // pdb: NiStream::CreateObjectByRTTI | NiStream.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiStream::RegisterPostProcessFunction
 // pdb params: pcRTTI
 // pdb locals: bFound, pfnCreate
-void RemovePostProcess(S_00a63540_PostProcess apPostProcess)
+void NiStream_UnregisterPostProcessFunction(S_00a63540_PostProcess apPostProcess)
 {
-    for (unsigned int ui = 0; ui < DAT_011f4788->GetSize(); ui++)
+    for (unsigned int ui = 0; ui < NiStream_ms_pkPostProcessFunctions->GetSize(); ui++)
     {
-        if (DAT_011f4788->GetAt(ui) == apPostProcess)
+        if (NiStream_ms_pkPostProcessFunctions->GetAt(ui) == apPostProcess)
         {
-            DAT_011f4788->RemoveAt(ui);
+            NiStream_ms_pkPostProcessFunctions->RemoveAt(ui);
             break;
         }
     }
@@ -1279,18 +1283,19 @@ struct S_00a63910_Map : S_00a63910_MapBase
     }
 };
 
-struct FUN_00a63910 : S_00a63910_Map
+struct NiTStringTemplateMap_View22 : S_00a63910_Map // src: XBOX_RETAIL_PDB 0x82befc68 (old: FUN_00a63910)
 {
     bool m_bCopy;
 
-    virtual ~FUN_00a63910() throw();
+    virtual ~NiTStringTemplateMap_View22() throw();
 };
 
 // Frees the m_key strings of all hash table items when m_bCopy is set, then defers to the base class destructor.
 // @fnv 0x00a63910
+// src: XBOX_RETAIL_PDB 0x82befc68
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,unsigned short>,unsigned short>::~NiTStringTemplateMap<NiTPointerMap<char const *,unsigned short>,unsigned short> | NiStream.obj | retail, call graph, medium
 // pdb locals: i, pkItem, pkSave
-FUN_00a63910::~FUN_00a63910() throw()
+NiTStringTemplateMap_View22::~NiTStringTemplateMap_View22() throw()
 {
     if (m_bCopy)
     {
@@ -1388,8 +1393,8 @@ struct Link
     int unk00;
     Link* unk04;
 };
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f4280;
+class NiRTTI_View3;
+extern NiRTTI_View3 NiAVObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105878 (old: g_011f4280)
 struct Item
 {
     virtual void* First();
@@ -1534,7 +1539,7 @@ struct Receiver
     void NiStream_SetSelectiveUpdateFlagsTTTFRecursive(Item* pkAVObject);
     void __thiscall NiStream_SetSelectiveUpdateFlagsForOldVersions();
 };
-// Iterates the Item array and calls SetFlagsRecursively on items whose Query() chain reaches g_011f4280 and whose unk18 is zero.
+// Iterates the Item array and calls SetFlagsRecursively on items whose Query() chain reaches NiAVObject_ms_RTTI and whose unk18 is zero.
 // @fnv 0x00a63d10
 // src: XBOX_PDB 0x00a63d10
 // pdb: NiStream::SetSelectiveUpdateFlagsForOldVersions | NiStream.obj | retail, upstream name already matches, high
@@ -1556,7 +1561,7 @@ void __thiscall Receiver::NiStream_SetSelectiveUpdateFlagsForOldVersions()
             {
                 do
                 {
-                    if (value == (Link*)&g_011f4280)
+                    if (value == (Link*)&NiAVObject_ms_RTTI)
                     {
                         if (item->unk18 == 0)
                             NiStream_SetSelectiveUpdateFlagsTTTFRecursive(item);
@@ -1630,7 +1635,7 @@ typedef char _sizecheck_NiFixedString[sizeof(NiFixedString) == 4 ? 1 : -1];
 #endif
 #line 1628
 // NiStream.h does not declare the fixed-string table writer at 0x00a63ee0.
-struct FUN_00a63ee0_shell : public NiStream
+struct NiStream_View17 : public NiStream // src: XBOX_RETAIL_PDB 0x82bf0338 (old: FUN_00a63ee0_shell)
 {
     void NiStream_SaveFixedStringTable();
 };
@@ -1653,7 +1658,7 @@ inline unsigned int GetSize_a63ee0(const char* self)
 // src: XBOX_PDB 0x00a63ee0
 // pdb: NiStream::SaveFixedStringTable | NiStream.obj | retail, upstream name already matches, high
 // pdb locals: stMaxLength, uiMaxLength, us, stLength, kString, uiLength, pcString
-void FUN_00a63ee0_shell::NiStream_SaveFixedStringTable()
+void NiStream_View17::NiStream_SaveFixedStringTable()
 {
     char* self = (char*)this;
     SaveBinary_a63ee0(**(NiBinaryStream**)(self + 0x250), GetSize_a63ee0(self));
@@ -1765,7 +1770,7 @@ typedef unsigned int(__cdecl* StreamWriteFn)(NiStreamW* s, const void* buf, unsi
 extern unsigned int DAT_0109bc30;
 
 // NiStream.h does not declare the fixed-string ID writer at 0x00a641f0.
-struct FUN_00a641f0_cls
+struct NiStream_View3 // src: XBOX_RETAIL_PDB 0x82bf0760 (old: FUN_00a641f0_cls)
 {
     int unk00;
     int unk04;
@@ -1922,7 +1927,7 @@ struct FUN_00a641f0_cls
 
 // Writes four bytes: DAT_0109bc30 if the argument's first pointer matches NiGlobalStringTable::ms_pcEmptyString, otherwise its object link ID.
 // @fnv 0x00a641f0
-void FUN_00a641f0_cls::WriteObjectLink(void* apObject)
+void NiStream_View3::WriteObjectLink(void* apObject)
 {
     unsigned int id;
     if (*(void**)apObject == NiGlobalStringTable::ms_pcEmptyString)
@@ -1983,7 +1988,7 @@ struct S_00a64670_Ctx
     S_00a64670_Callback unk08;
 };
 
-struct S_00a64670_Array
+struct NiTSet_View13 // src: XBOX_RETAIL_PDB 0x827cd158 (confidence: medium) (old: S_00a64670_Array)
 {
     unsigned int* data;
     unsigned int capacity;
@@ -2187,7 +2192,7 @@ struct S_00a64670_Base : S_00a64670_B0,
     int unk248;
 };
 
-struct S_00a64670_Foo : S_00a64670_Base
+struct NiStream_View4 : S_00a64670_Base // src: XBOX_RETAIL_PDB 0x82bf0a60 (old: S_00a64670_Foo)
 {
     S_00a64670_Ctx* unk24c;
     int unk250;
@@ -2195,7 +2200,7 @@ struct S_00a64670_Foo : S_00a64670_Base
     int unk258;
     int unk25c;
     int unk260;
-    S_00a64670_Array unk264;
+    NiTSet_View13 unk264;
 
     void ReadLinkID();
     void NiStream_ReadMultipleLinkIDs();
@@ -2210,12 +2215,12 @@ inline void ReadStreamCount(S_00a64670_Ctx* ctx, int* output, int size)
 // src: XBOX_PDB 0x00a64670
 // pdb: NiStream::ReadMultipleLinkIDs | NiStream.obj | retail, upstream name already matches, high
 // pdb locals: uiNum, ui
-void S_00a64670_Foo::NiStream_ReadMultipleLinkIDs()
+void NiStream_View4::NiStream_ReadMultipleLinkIDs()
 {
     unsigned int count;
     S_00a64670_Ctx* ctx = unk24c;
     ReadStreamCount(ctx, (int*)&count, 4);
-    S_00a64670_Array& array = unk264;
+    NiTSet_View13& array = unk264;
     if (array.count == array.capacity)
         array.NiTSet_NiScreenGeometryData_ScreenElement_NiTMallocInterface_NiScreenGeometryData_ScreenElement_Add(array.capacity > 0 ? array.capacity * 2 : 1);
     array.data[array.count] = count;
@@ -2310,8 +2315,8 @@ void NiStream::LoadObjectGroups()
 
 extern "C" size_t __cdecl strlen(const char* pcStr);
 
-extern unsigned int g_uiNifMaxVersion_011a9b0c;
-extern unsigned int g_uiNifMaxUserVersion_011a9b10;
+extern unsigned int NiStream_ms_uiNifMaxVersion_View; // src: XBOX_RETAIL_PDB 0x83043b50 (old: g_uiNifMaxVersion_011a9b0c)
+extern unsigned int NiStream_ms_uiNifMaxUserDefinedVersion_View; // src: XBOX_RETAIL_PDB 0x83043b54 (old: g_uiNifMaxUserVersion_011a9b10)
 
 // Writes the NIF header (version, endianness, object count, and optional creator/export info) to the backing stream.
 // @fnv 0x00a64940
@@ -2321,14 +2326,14 @@ void NiStream::SaveHeader()
 {
     m_pkOstr->SetEndianSwap(false);
     m_pkOstr->Write(static_cast<const void*>("Gamebryo File Format, Version 20.2.0.7\n"));
-    WriteStreamValues(m_pkOstr, &g_uiNifMaxVersion_011a9b0c);
+    WriteStreamValues(m_pkOstr, &NiStream_ms_uiNifMaxVersion_View);
     WriteStreamValues(m_pkOstr, &m_bSaveLittleEndian);
-    WriteStreamValues(m_pkOstr, &g_uiNifMaxUserVersion_011a9b10);
+    WriteStreamValues(m_pkOstr, &NiStream_ms_uiNifMaxUserDefinedVersion_View);
     {
         unsigned int uiObjects = m_kObjects.m_uiSize;
         WriteStreamValues(m_pkOstr, &uiObjects);
     }
-    if (g_uiNifMaxUserVersion_011a9b10)
+    if (NiStream_ms_uiNifMaxUserDefinedVersion_View)
     {
         WriteStreamValues(m_pkOstr, &m_BSStreamHeader.uiVersion);
         unsigned char ucLength = (unsigned char)(strlen(m_BSStreamHeader.pAuthor) + 1);
@@ -2717,13 +2722,13 @@ static __forceinline void ReadStream(NiBinaryStream* s, char* buf, unsigned int 
     BinaryRead(s, buf, bytes, &comp, 1);
 }
 
-char* __cdecl FUN_00a5b690(char* p);
-char* __cdecl _NiMalloc_00aa1070(unsigned int size);
-void __cdecl _NiFree_00aa10f0(char* p);
+char* __cdecl NiGlobalStringTable_AddString(char* p);
+char* __cdecl _NiMalloc_2(unsigned int size);
+void __cdecl _NiFree_2(char* p);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
 // NiStream.h lacks the char** string-table reader used at 0x00a64ea0.
-class Cls_a64ea0
+class NiStream_View14 // src: XBOX_RETAIL_PDB 0x82bf1618 (old: Cls_a64ea0)
 {
   public:
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
@@ -2755,24 +2760,24 @@ class Cls_a64ea0
 // pdb: NiStream::LoadCStringAsFixedString | NiStream.obj | retail, upstream name already matches, high
 // pdb params: kString
 // pdb locals: iLength, pcString, acString
-void Cls_a64ea0::NiStream_LoadCStringAsFixedString(char** kString)
+void NiStream_View14::NiStream_LoadCStringAsFixedString(char** kString)
 {
     unsigned int len;
     char buf[0x400];
     ReadStream(m_stream, len);
     if ((int)len >= 0x400)
     {
-        char* tmp = _NiMalloc_00aa1070(len + 1);
+        char* tmp = _NiMalloc_2(len + 1);
         ReadStream(m_stream, tmp, len);
         tmp[len] = 0;
         char* old = *kString;
         if (old != tmp)
         {
-            *kString = FUN_00a5b690(tmp);
+            *kString = NiGlobalStringTable_AddString(tmp);
             if (old != NiGlobalStringTable::ms_pcEmptyString)
                 InterlockedDecrement((long*)(old - 8));
         }
-        _NiFree_00aa10f0(tmp);
+        _NiFree_2(tmp);
     }
     else if ((int)len > 0)
     {
@@ -2781,7 +2786,7 @@ void Cls_a64ea0::NiStream_LoadCStringAsFixedString(char** kString)
         char* old = *kString;
         if (old != buf)
         {
-            *kString = FUN_00a5b690(buf);
+            *kString = NiGlobalStringTable_AddString(buf);
             if (old != NiGlobalStringTable::ms_pcEmptyString)
                 InterlockedDecrement((long*)(old - 8));
         }
@@ -2791,7 +2796,7 @@ void Cls_a64ea0::NiStream_LoadCStringAsFixedString(char** kString)
         char* old = *kString;
         if (old != 0)
         {
-            *kString = FUN_00a5b690(0);
+            *kString = NiGlobalStringTable_AddString(0);
             if (old != NiGlobalStringTable::ms_pcEmptyString)
                 InterlockedDecrement((long*)(old - 8));
         }
@@ -2851,10 +2856,10 @@ template <> void NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<Ni
     FUN_00a47600(pSaveBase);
 }
 
-extern int DAT_0109bdcc, DAT_0109bd54, DAT_0109bc64, DAT_0109bd4c, DAT_0109bd98, DAT_01081fc8, DAT_0109bc3c;
+extern int NiStream_vftable, NiTPointerMap_vftable_22, DAT_0109bc64, NiTLargeArray_vftable_4, NiTLargeArray_vftable_5, NiTLargeArray_vftable_3, NiTArray_vftable_36; // src: EXE 0x0109bdcc (old: DAT_0109bdcc)
 void __cdecl FUN_00a47600(void*);
 void _NiFreeAlias(void*);
-void Object_ProcessEntries_00a644a0(void*);
+void NiTNewInterface_Deallocate_2(void*);
 struct VObj
 {
     virtual void* Del(int);
@@ -2865,7 +2870,7 @@ struct Bk
 {
     void* vt;
 };
-struct FUN_00a65300_holder
+struct NiStream_View20 // src: XBOX_RETAIL_PDB 0x82bf0910 (old: FUN_00a65300_holder)
 {
     void* vt;
     char p0[0xc4];
@@ -2897,11 +2902,11 @@ struct FUN_00a65300_holder
 };
 // Calls Del(1) on three members, clears top-level objects and the map, and passes stored pointers to cleanup routines.
 // @fnv 0x00a65300
-// src: GUESS 0x00a65300 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82bf1a98
 // pdb: NiStream::~NiStream | NiStream.obj | retail, call graph, high
-void __fastcall Object_ReleaseStorage_00a65300(FUN_00a65300_holder* s)
+void __fastcall NiStream_Destructor(NiStream_View20* s)
 {
-    s->vt = &DAT_0109bdcc;
+    s->vt = &NiStream_vftable;
     if (s->istr)
         s->istr->Del(1);
     if (s->ostr)
@@ -2910,22 +2915,22 @@ void __fastcall Object_ReleaseStorage_00a65300(FUN_00a65300_holder* s)
     if (s->bg)
         s->bg->Del(1);
     NiStreamRegisterMap* m = &s->map;
-    *reinterpret_cast<void**>(m) = &DAT_0109bd54;
+    *reinterpret_cast<void**>(m) = &NiTPointerMap_vftable_22;
     m->RemoveAll();
     *reinterpret_cast<void**>(m) = &DAT_0109bc64;
     m->RemoveAll();
     _NiFreeAlias(m->m_ppkHashTable);
     _NiFreeAlias(s->l264);
     _NiFreeAlias(s->l254);
-    s->vt_234 = &DAT_0109bd4c;
-    Object_ProcessEntries_00a644a0(s->a238);
-    s->vt_21c = &DAT_0109bd98;
+    s->vt_234 = &NiTLargeArray_vftable_4;
+    NiTNewInterface_Deallocate_2(s->a238);
+    s->vt_21c = &NiTLargeArray_vftable_5;
     FUN_00a47600(s->a220);
-    s->vt_204 = &DAT_01081fc8;
+    s->vt_204 = &NiTLargeArray_vftable_3;
     _NiFreeAlias(s->a208);
-    s->vt_1ec = &DAT_0109bd98;
+    s->vt_1ec = &NiTLargeArray_vftable_5;
     FUN_00a47600(s->a1f0);
-    s->vt_c8 = &DAT_0109bc3c;
+    s->vt_c8 = &NiTArray_vftable_36;
     _NiFreeAlias(s->c_cc);
 }
 
@@ -2936,9 +2941,9 @@ int __cdecl FUN_00404d80(char* pDest, unsigned int uiSize, const char* pSrc);
 
 bool __cdecl NiBinaryStream_GetEndianMatchHint();
 extern unsigned int g_uiNifMinVersion_011a9b08;
-extern unsigned int g_uiNifMaxVersion_011a9b0c;
+extern unsigned int NiStream_ms_uiNifMaxVersion_View; // src: XBOX_RETAIL_PDB 0x83043b50 (old: g_uiNifMaxVersion_011a9b0c)
 extern unsigned int g_uiNifMinUserVersion_011f478c;
-extern unsigned int g_uiNifMaxUserVersion_011a9b10;
+extern unsigned int NiStream_ms_uiNifMaxUserDefinedVersion_View; // src: XBOX_RETAIL_PDB 0x83043b54 (old: g_uiNifMaxUserVersion_011a9b10)
 
 void __cdecl NiStreamLoadBinary_char_00a643b0(NiStream& kStream, unsigned char& ucValue);
 void __cdecl NiStreamLoadBinary_float(NiStream& kStream, unsigned int& uiValue);
@@ -2968,7 +2973,7 @@ bool NiStream::LoadHeader()
         fnv_00a65400::strcpy_s(m_acLastErrorMessage, 0x104, "NIF version is too old.");
         return false;
     }
-    if (m_uiNifFileVersion > fnv_00a65400::g_uiNifMaxVersion_011a9b0c)
+    if (m_uiNifFileVersion > fnv_00a65400::NiStream_ms_uiNifMaxVersion_View)
     {
         m_uiLastError = 4;
         fnv_00a65400::strcpy_s(m_acLastErrorMessage, 0x104, "Unknown NIF version.");
@@ -2995,7 +3000,7 @@ bool NiStream::LoadHeader()
         fnv_00a65400::strcpy_s(m_acLastErrorMessage, 0x104, "NIF user defined version is too old.");
         return false;
     }
-    if (m_uiNifFileUserDefinedVersion > fnv_00a65400::g_uiNifMaxUserVersion_011a9b10)
+    if (m_uiNifFileUserDefinedVersion > fnv_00a65400::NiStream_ms_uiNifMaxUserDefinedVersion_View)
     {
         m_uiLastError = 4;
         fnv_00a65400::FUN_00404d80(m_acLastErrorMessage, 0x104, "Unknown NIF user defined version.");
@@ -3076,8 +3081,8 @@ extern "C" int __cdecl strcat_s(char* pDest, size_t uiSize, const char* pSrc);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 
-__declspec(nothrow) void* __cdecl _NiMalloc_00aa1070(unsigned int uiSize);
-__declspec(nothrow) void __cdecl _NiFree_00aa10f0(void* pvMem);
+__declspec(nothrow) void* __cdecl _NiMalloc_2(unsigned int uiSize);
+__declspec(nothrow) void __cdecl _NiFree_2(void* pvMem);
 
 typedef NiObject*(__cdecl* CreateFunction)();
 
@@ -3085,7 +3090,7 @@ struct LoaderMap
 {
     __declspec(nothrow) bool FUN_00a53c30(const char* pcKey, CreateFunction& pfnValue);
 };
-extern LoaderMap* g_pkLoaders_011f4784;
+extern LoaderMap* NiStream_ms_pkLoaders_View; // src: XBOX_RETAIL_PDB 0x83105d84 (old: g_pkLoaders_011f4784)
 
 
 // Reads RTTI class names and object indices from m_pUnderlyingStream, resolves create functions, and instantiates objects into m_kThirdFollowingStreamField.
@@ -3098,7 +3103,7 @@ bool NiStream::LoadRTTIAndObjects()
     NiStreamTopObjects& objects = reinterpret_cast<NiStreamTopObjects&>(m_kObjects);
     unsigned short usNumRTTI;
     m_pkIstr->BinaryRead(&usNumRTTI);
-    fnv_00a65800::CreateFunction* ppkCreate = (fnv_00a65800::CreateFunction*)fnv_00a65800::_NiMalloc_00aa1070(usNumRTTI * sizeof(fnv_00a65800::CreateFunction));
+    fnv_00a65800::CreateFunction* ppkCreate = (fnv_00a65800::CreateFunction*)fnv_00a65800::_NiMalloc_2(usNumRTTI * sizeof(fnv_00a65800::CreateFunction));
     for (unsigned int i = 0; i < usNumRTTI; i++)
     {
         char acClassName[256];
@@ -3112,7 +3117,7 @@ bool NiStream::LoadRTTIAndObjects()
             fnv_00a65800::strcpy_s(m_acLastErrorMessage, 0x104, "Older files may not contain animation data. Reexport required.");
             return false;
         }
-        if (!fnv_00a65800::g_pkLoaders_011f4784->FUN_00a53c30(acClassName, ppkCreate[i]))
+        if (!fnv_00a65800::NiStream_ms_pkLoaders_View->FUN_00a53c30(acClassName, ppkCreate[i]))
         {
             m_uiLastError = 5;
             fnv_00a65800::strcpy_s(m_acLastErrorMessage, 0x104, acClassName);
@@ -3139,7 +3144,7 @@ bool NiStream::LoadRTTIAndObjects()
         {
             if (!bFailed)
             {
-                fnv_00a65800::_NiFree_00aa10f0(ppkCreate);
+                fnv_00a65800::_NiFree_2(ppkCreate);
                 return false;
             }
             objects.SetAt(j, 0);
@@ -3150,13 +3155,13 @@ bool NiStream::LoadRTTIAndObjects()
             objects.SetAt(j, spRetainedObject);
         }
     }
-    fnv_00a65800::_NiFree_00aa10f0(ppkCreate);
+    fnv_00a65800::_NiFree_2(ppkCreate);
     return true;
 }
 
 namespace fnv_00a65b00 {
-void* __cdecl _NiMalloc_00aa1070(unsigned int size) throw();
-void __cdecl _NiFree_00aa10f0(void* apMemory) throw();
+void* __cdecl _NiMalloc_2(unsigned int size) throw();
+void __cdecl _NiFree_2(void* apMemory) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*) throw();
 
 template <class T> __forceinline void NiStreamLoad(NiBinaryStream& kStream, T& value)
@@ -3171,11 +3176,11 @@ __forceinline void NiStreamLoad(NiBinaryStream& kStream, char* pcBuffer, unsigne
     kStream.BinaryRead(pcBuffer, uiTotalBytes, &uiComponentSize, 1);
 }
 
-// NiStream.h does not declare LoadFixedStrings (0x00a65b00).
+// NiStream.h does not declare NiStream_LoadFixedStringTable (0x00a65b00).
 class StreamEx
 {
   public:
-    bool LoadFixedStrings();
+    bool NiStream_LoadFixedStringTable();
 
     int unk000;
     int unk004;
@@ -3324,9 +3329,10 @@ class StreamEx
 
 // Reads a count and string lengths from m_spIStream, allocates a buffer, loads each string into m_kFixedStringTable via FUN_00a63730, and frees the buffer.
 // @fnv 0x00a65b00
+// src: XBOX_RETAIL_PDB 0x82bf23d8
 // pdb: NiStream::LoadFixedStringTable | NiStream.obj | retail, call graph, high
 // pdb locals: uiStringCount, uiMaxStringSize, pcString, us, uiLength
-bool StreamEx::LoadFixedStrings()
+bool StreamEx::NiStream_LoadFixedStringTable()
 {
     unsigned int ItemUpdateArray;
     NiStreamLoad(*m_spIStream, ItemUpdateArray);
@@ -3334,7 +3340,7 @@ bool StreamEx::LoadFixedStrings()
 
     unsigned int uiMaxLen;
     NiStreamLoad(*m_spIStream, uiMaxLen);
-    char* pcBuffer = (char*)_NiMalloc_00aa1070(uiMaxLen + 1);
+    char* pcBuffer = (char*)_NiMalloc_2(uiMaxLen + 1);
 
     for (unsigned short ui = 0; ui < ItemUpdateArray; ui++)
     {
@@ -3346,7 +3352,7 @@ bool StreamEx::LoadFixedStrings()
         m_kFixedStringTable.SetAt(ui, kString);
     }
 
-    _NiFree_00aa10f0(pcBuffer);
+    _NiFree_2(pcBuffer);
     return true;
 }
 }  // namespace fnv_00a65b00
@@ -3363,10 +3369,10 @@ struct NiSemaphoreLs
 
 typedef void(__cdecl* PostProcessFunction)(NiStreamLs& kStream, NiObject* pkObject);
 
-extern NiTPrimitiveArray<PostProcessFunction>* g_pkPostProcessFunctions_011f4788;
-extern char g_kCleanupCriticalSection_011f4800[];
+extern NiTPrimitiveArray<PostProcessFunction>* NiStream_ms_pkPostProcessFunctions_View; // src: XBOX_RETAIL_PDB 0x83105d88 (old: g_pkPostProcessFunctions_011f4788)
+extern char NiStream_ms_kCleanupCriticalSection[]; // src: XBOX_RETAIL_PDB 0x83105e00 (old: g_kCleanupCriticalSection_011f4800)
 
-// NiStream.h lacks LoadFixedStrings and the post-load pass at 0x00a63d10.
+// NiStream.h lacks NiStream_LoadFixedStringTable and the post-load pass at 0x00a63d10.
 struct NiStreamLs
 {
     virtual void v00();
@@ -3420,9 +3426,9 @@ struct NiStreamLs
     unsigned int BackgroundLoadThreadInfo;
     NiSemaphoreLs* m_pkSemaphore;
 
-    void FUN_00a644f0();
+    void NiStream_RemoveAllObjects();
     bool LoadRTTIAndObjects();
-    bool LoadFixedStrings();
+    bool NiStream_LoadFixedStringTable();
     void LoadObjectGroups();
     void Clear();
     void NiStream_SetSelectiveUpdateFlagsForOldVersions();
@@ -3441,13 +3447,13 @@ bool NiStreamLs::NiStream_LoadStream()
     BackgroundLoadThreadInfo = 0;
     m_uiBackgroundLoadState = 0;
     StreamThreadContext = 0;
-    FUN_00a644f0();
+    NiStream_RemoveAllObjects();
     bool bRTTI = m_uiNifVersion >= 0x05000001;
     if (bRTTI && !LoadRTTIAndObjects())
         return false;
     if (m_uiNifVersion >= 0x14020005 && !LoadObjectSizeTable())
         return false;
-    if (m_uiNifVersion >= 0x14010001 && !LoadFixedStrings())
+    if (m_uiNifVersion >= 0x14010001 && !NiStream_LoadFixedStringTable())
         return false;
     if (m_uiNifVersion >= 0x05000006)
         LoadObjectGroups();
@@ -3511,16 +3517,16 @@ bool NiStreamLs::NiStream_LoadStream()
         m_eStreamThreadStatus = 4;
         m_pkSemaphore->NiThread_Suspend();
     }
-    if (g_pkPostProcessFunctions_011f4788->m_usESize > 0)
+    if (NiStream_ms_pkPostProcessFunctions_View->m_usESize > 0)
     {
         for (unsigned int i = 0; i < m_uiTopObjects; i++)
         {
             NiObject* pkObject = m_ppkTopObjects[i];
             if (pkObject)
             {
-                for (unsigned int j = 0; j < g_pkPostProcessFunctions_011f4788->m_usSize; j++)
+                for (unsigned int j = 0; j < NiStream_ms_pkPostProcessFunctions_View->m_usSize; j++)
                 {
-                    PostProcessFunction pfnFunc = g_pkPostProcessFunctions_011f4788->m_pBase[j];
+                    PostProcessFunction pfnFunc = NiStream_ms_pkPostProcessFunctions_View->m_pBase[j];
                     if (pfnFunc)
                         pfnFunc(*this, pkObject);
                 }
@@ -3530,23 +3536,23 @@ bool NiStreamLs::NiStream_LoadStream()
     if (m_eStreamThreadStatus == 2)
     {
     abort:
-        EnterCriticalSection(g_kCleanupCriticalSection_011f4800);
+        EnterCriticalSection(NiStream_ms_kCleanupCriticalSection);
         m_kThirdFollowingStreamField.RemoveAll();
         unk25c = 0;
         unk26c = 0;
         unk260 = 0;
         unk270 = 0;
-        LeaveCriticalSection(g_kCleanupCriticalSection_011f4800);
+        LeaveCriticalSection(NiStream_ms_kCleanupCriticalSection);
         return false;
     }
     NiStream_SetSelectiveUpdateFlagsForOldVersions();
-    EnterCriticalSection(g_kCleanupCriticalSection_011f4800);
+    EnterCriticalSection(NiStream_ms_kCleanupCriticalSection);
     m_kThirdFollowingStreamField.RemoveAll();
     unk25c = 0;
     unk26c = 0;
     unk260 = 0;
     unk270 = 0;
-    LeaveCriticalSection(g_kCleanupCriticalSection_011f4800);
+    LeaveCriticalSection(NiStream_ms_kCleanupCriticalSection);
     return true;
 }
 
@@ -3591,38 +3597,40 @@ FUN_00a66030_obj* __fastcall NiTStringTemplateMap_NiTPointerMap_char_const_NiObj
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00a66050_obj
+struct NiTStringTemplateMap_View23 // src: XBOX_RETAIL_PDB 0x82befc68 (old: FUN_00a66050_obj)
 {
-    void FUN_00a63910();
+    void NiTStringTemplateMap_Destructor_8();
 };
-// Calls FUN_00a63910 and deallocates self through g_memoryManager when flags bit 0 is set.
+// Calls NiTStringTemplateMap_View22 and deallocates self through g_memoryManager when flags bit 0 is set.
 // @fnv 0x00a66050
-FUN_00a66050_obj* __fastcall FUN_00a66050(FUN_00a66050_obj* apObject, int, unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82befeb8 (confidence: medium)
+NiTStringTemplateMap_View23* __fastcall NiTStringTemplateMap_ScalarDeletingDestructor_8(NiTStringTemplateMap_View23* apObject, int, unsigned int flags)
 {
-    apObject->FUN_00a63910();
+    apObject->NiTStringTemplateMap_Destructor_8();
     if (flags & 1)
         g_memoryManager.Deallocate(apObject);
     return apObject;
 }
 
 namespace fnv_00a66070 {
-void __cdecl Object_ProcessEntries_00a644a0(void*);
+void __cdecl NiTNewInterface_Deallocate_2(void*);
 
 extern MemoryManager g_memoryManager;
-extern int DAT_0109bd4c;
-struct Holder66070
+extern int NiTLargeArray_vftable_4; // src: EXE 0x0109bd4c (old: DAT_0109bd4c)
+struct NiTLargeArray_View12 // src: XBOX_RETAIL_PDB 0x82bf1a20 (confidence: medium) (old: Holder66070)
 {
     void* vf;
     void* mem;
-    void* FUN_00a66070(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Saves mem, sets vf to DAT_0109bd4c, calls FUN_00a644a0 with the saved pointer, and conditionally calls _DeallocateAlias on this.
+// Saves mem, sets vf to NiTLargeArray_vftable_4, calls FUN_00a644a0 with the saved pointer, and conditionally calls _DeallocateAlias on this.
 // @fnv 0x00a66070
-void* Holder66070::FUN_00a66070(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x82bf1a20 (confidence: medium)
+void* NiTLargeArray_View12::ScalarDeletingDestructor(unsigned int flags)
 {
     void* tmp = mem;
-    vf = (void*)&DAT_0109bd4c;
-    Object_ProcessEntries_00a644a0(tmp);
+    vf = (void*)&NiTLargeArray_vftable_4;
+    NiTNewInterface_Deallocate_2(tmp);
     if (flags & 1)
         g_memoryManager._DeallocateAlias(this);
     return this;
@@ -3696,32 +3704,32 @@ class A660A0Map : public A660A0MapBase
     virtual ~A660A0Map();
 };
 
-extern A660A0Map* DAT_011f4784;
-extern NiStreamPostProcessArray* DAT_011f4788;
-extern bool DAT_011f4780;
+extern A660A0Map* NiStream_ms_pkLoaders; // src: XBOX_RETAIL_PDB 0x83105d84 (old: DAT_011f4784)
+extern NiStreamPostProcessArray* NiStream_ms_pkPostProcessFunctions; // src: XBOX_RETAIL_PDB 0x83105d88 (old: DAT_011f4788)
+extern bool NiStream_bUseDefaultPath; // src: XBOX_RETAIL_PDB 0x83105d80 (old: DAT_011f4780)
 
-// Allocates a global A660A0Map and the post-process function array, and sets the DAT_011f4780 flag to true.
+// Allocates a global A660A0Map and the post-process function array, and sets the NiStream_bUseDefaultPath flag to true.
 // @fnv 0x00a660a0
 // src: COMMUNITY 0x00a660a0
 // pdb: NiStream::_SDMInit | NiStream.obj | retail, upstream name already matches, high
 void __cdecl NiStream__SDMInit()
 {
-    DAT_011f4784 = new A660A0Map;
-    DAT_011f4788 = new NiTPrimitiveArray<NiStreamPostProcess>(0, 3);
-    DAT_011f4780 = true;
+    NiStream_ms_pkLoaders = new A660A0Map;
+    NiStream_ms_pkPostProcessFunctions = new NiTPrimitiveArray<NiStreamPostProcess>(0, 3);
+    NiStream_bUseDefaultPath = true;
 }
 }  // namespace fnv_00a660a0
 
-extern int DAT_01081ef0;
+extern int NiTLargePrimitiveArray_vftable_2; // src: EXE 0x01081ef0 (old: DAT_01081ef0)
 extern int DAT_0109bc64;
-extern int DAT_0109bd54;
-extern int DAT_0109bd90;
-extern int DAT_0109bdcc;
-extern int DAT_0109bf6c;
-extern int DAT_0109bf74;
-extern unsigned int DAT_011a9b0c;
-extern unsigned int DAT_011a9b10;
-extern bool DAT_011f4780;
+extern int NiTPointerMap_vftable_22; // src: EXE 0x0109bd54 (old: DAT_0109bd54)
+extern int NiTPrimitiveArray_vftable_21; // src: EXE 0x0109bd90 (old: DAT_0109bd90)
+extern int NiStream_vftable; // src: EXE 0x0109bdcc (old: DAT_0109bdcc)
+extern int NiTLargeObjectArray_vftable; // src: EXE 0x0109bf6c (old: DAT_0109bf6c)
+extern int g_NiTLargeObjectArray_vftable; // src: EXE 0x0109bf74 (old: DAT_0109bf74)
+extern unsigned int NiStream_ms_uiNifMaxVersion; // src: XBOX_RETAIL_PDB 0x83043b50 (old: DAT_011a9b0c)
+extern unsigned int NiStream_ms_uiNifMaxUserDefinedVersion; // src: XBOX_RETAIL_PDB 0x83043b54 (old: DAT_011a9b10)
+extern bool NiStream_bUseDefaultPath; // src: XBOX_RETAIL_PDB 0x83105d80 (old: DAT_011f4780)
 void* __cdecl _NiMalloc(unsigned int uiSize);
 void* __cdecl _fnv_zlib_memset(void* pDst, int iValue, unsigned int uiSize);
 
@@ -3848,7 +3856,7 @@ struct ErrorInfo_a66150
     }
 };
 
-struct FUN_00a66150 : VPtr_a66150
+struct NiStream_View21 : VPtr_a66150 // src: XBOX_RETAIL_PDB 0x82bf2c58 (old: FUN_00a66150)
 {
     StreamHeader_a66150 m_kHeader;                   // +0x04
     NiStreamConstructorSmallArray m_kObjectGroups;   // +0xc8
@@ -3883,43 +3891,44 @@ struct FUN_00a66150 : VPtr_a66150
     Affinity_a66150 m_kBackgroundLoadSemaphore;  // +0x2ac
     char m_acLoadPath[260];                      // +0x2b4
     ErrorInfo_a66150 m_kError;                   // +0x3b8
-    FUN_00a66150();
+    NiStream_View21();
 };
 
 // Initializes the NifStream object, its stream arrays, maps, thread state, and error fields.
 // @fnv 0x00a66150
+// src: XBOX_RETAIL_PDB 0x82bf2c58
 // pdb: NiStream::NiStream | NiStream.obj | retail, call graph, high
-FUN_00a66150::FUN_00a66150()
-    : VPtr_a66150(&DAT_0109bdcc), m_kObjectGroups(&DAT_0109bd90, 0, 1),
-      m_kThirdFollowingStreamField(&DAT_0109bf6c, 0, 1024), ObjectSerializationStream(&DAT_01081ef0, 0, 1),
-      m_kTopLevelObjects(&DAT_0109bf6c, 0, 1), m_kStringTable(&DAT_0109bf74, 0, 128), m_kSecondFollowingStreamField(0),
+NiStream_View21::NiStream_View21()
+    : VPtr_a66150(&NiStream_vftable), m_kObjectGroups(&NiTPrimitiveArray_vftable_21, 0, 1),
+      m_kThirdFollowingStreamField(&NiTLargeObjectArray_vftable, 0, 1024), ObjectSerializationStream(&NiTLargePrimitiveArray_vftable_2, 0, 1),
+      m_kTopLevelObjects(&NiTLargeObjectArray_vftable, 0, 1), m_kStringTable(&g_NiTLargeObjectArray_vftable, 0, 128), m_kSecondFollowingStreamField(0),
       m_kSecondUnsignedIntSet(0), m_kObjectToIndexMap(37), m_pBackgroundLoadThread(0), BackgroundLoadTask(0),
       m_eThreadPriority(2)
 {
     m_pUnderlyingStream = 0;
     m_pBackingStream = 0;
-    m_uiNifVersion = DAT_011a9b0c;
-    StreamFileInfo = DAT_011a9b10;
+    m_uiNifVersion = NiStream_ms_uiNifMaxVersion;
+    StreamFileInfo = NiStream_ms_uiNifMaxUserDefinedVersion;
     m_bFirstStreamFlag = true;
     m_acInputFilePath[0] = 0;
     StreamObjectIndex = 0;
     m_uiObjectIndexCount = 0;
     m_bSecondStreamFlag = true;
-    DAT_011f4780 = true;
+    NiStream_bUseDefaultPath = true;
     m_eStreamThreadStatus = 0;
     m_kError.m_uiNativeThreadId = 0;
     m_kError.m_acSecondPathBuffer[0] = 0;
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00a66350_obj
+struct NiStream_View22 // src: XBOX_RETAIL_PDB 0x82bf1a98 (old: FUN_00a66350_obj)
 {
     void _NiStreamDtorAlias();
 };
 // Calls the NiStream destructor alias and deallocates the object via g_memoryManager when the low bit of flags is set.
 // @fnv 0x00a66350
 // pdb: NiStream::`scalar deleting destructor' | NiStream.obj | retail, object-file gap fill, high
-FUN_00a66350_obj* __fastcall NiStreamDtor(FUN_00a66350_obj* apStream, int, unsigned int flags)
+NiStream_View22* __fastcall NiStreamDtor(NiStream_View22* apStream, int, unsigned int flags)
 {
     apStream->_NiStreamDtorAlias();
     if (flags & 1)
@@ -4018,7 +4027,7 @@ template <class T, class TAlloc> inline unsigned int NiTLargeArray<T, TAlloc>::A
 namespace fnv_00a664e0 {
 
 typedef NiObject*(__cdecl* ObjectFactory)();
-extern NiTStringPointerMap<ObjectFactory>* DAT_011f4784;
+extern NiTStringPointerMap<ObjectFactory>* NiStream_ms_pkLoaders; // src: XBOX_RETAIL_PDB 0x83105d84 (old: DAT_011f4784)
 
 // Looks up a class factory by name, creates and ref-counts a NiObject, adds it to topObjects, and calls load on it.
 // @fnv 0x00a664e0
@@ -4034,7 +4043,7 @@ bool NiStream::LoadObject()
         NiObject* instance;
     } creation;
     LoadRTTIString(reinterpret_cast<unsigned int>(className));
-    if (!fnv_00a664e0::DAT_011f4784->GetAt(className, creation.factory))
+    if (!fnv_00a664e0::NiStream_ms_pkLoaders->GetAt(className, creation.factory))
     {
         m_uiLastError = 5;
         strcpy_s(m_acLastErrorMessage, 260, className);
@@ -4054,8 +4063,8 @@ bool NiStream::LoadObject()
 
 namespace fnv_00a665f0 {
 void* __cdecl FUN_00ec61c0(void* pvDest, int iValue, unsigned int uiSize);
-void* __cdecl _NiMalloc_00aa1070(unsigned int uiSize);
-void __cdecl _NiFree_00aa10f0(void* pvMem);
+void* __cdecl _NiMalloc_2(unsigned int uiSize);
+void __cdecl _NiFree_2(void* pvMem);
 
 struct RtNiRTTI
 {
@@ -4073,7 +4082,7 @@ class RtMapBase
         m_uiHashSize = uiHashSize;
         m_uiCount = 0;
         unsigned int uiSize = sizeof(NiTMapItem<const char*, unsigned short>*) * m_uiHashSize;
-        m_ppkHashTable = (NiTMapItem<const char*, unsigned short>**)_NiMalloc_00aa1070(uiSize);
+        m_ppkHashTable = (NiTMapItem<const char*, unsigned short>**)_NiMalloc_2(uiSize);
         FUN_00ec61c0(m_ppkHashTable, 0, m_uiHashSize * sizeof(NiTMapItem<const char*, unsigned short>*));
     }
     virtual void v00();
@@ -4131,8 +4140,8 @@ class RtMapBase
         return false;
     }
     bool NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_unsigned_short_bhkRigidBody_unsigned_short_GetAt(const char* key, unsigned short& val) const;
-    void FUN_00a643e0(const char* key, unsigned short val);
-    void FUN_00a63910();
+    void NiTStringTemplateMap_SetAt(const char* key, unsigned short val);
+    void NiTStringTemplateMap_Destructor_8();
 
     unsigned int m_uiHashSize;
     NiTMapItem<const char*, unsigned short>** m_ppkHashTable;
@@ -4190,11 +4199,11 @@ void RtStream::NiStream_SaveRTTI()
         const char* pcName = m_ppkObjects[i]->GetStreamableRTTI()->m_pcName;
         unsigned short usID;
         if (!kRTTIMap.NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_unsigned_short_bhkRigidBody_unsigned_short_GetAt(pcName, usID))
-            kRTTIMap.FUN_00a643e0(pcName, (unsigned short)kRTTIMap.GetCount());
+            kRTTIMap.NiTStringTemplateMap_SetAt(pcName, (unsigned short)kRTTIMap.GetCount());
     }
 
     unsigned short usNumRTTI = (unsigned short)kRTTIMap.GetCount();
-    const char** ppcRTTINames = (const char**)_NiMalloc_00aa1070(usNumRTTI * sizeof(const char*));
+    const char** ppcRTTINames = (const char**)_NiMalloc_2(usNumRTTI * sizeof(const char*));
     NiTMapItem<const char*, unsigned short>* pkPos = kRTTIMap.GetFirstPos();
     while (pkPos)
     {
@@ -4207,7 +4216,7 @@ void RtStream::NiStream_SaveRTTI()
     WriteStreamValues(m_pBackingStream, &usNumRTTI);
     for (i = 0; i < usNumRTTI; i++)
         SaveCString(ppcRTTINames[i]);
-    _NiFree_00aa10f0(ppcRTTINames);
+    _NiFree_2(ppcRTTINames);
 
     for (i = 0; i < m_uiNumObjects; i++)
     {
@@ -4219,13 +4228,13 @@ void RtStream::NiStream_SaveRTTI()
         WriteStreamValues(m_pBackingStream, &usID);
     }
 
-    kRTTIMap.FUN_00a63910();
+    kRTTIMap.NiTStringTemplateMap_Destructor_8();
 }
 }  // namespace fnv_00a665f0
 
 namespace fnv_00a66850 {
 // NiStream.h lacks the save passes called by 0x00a66850, including 0x00a63ee0.
-struct FUN_00a66850_shell : public NiStream
+struct NiStream_View23 : public NiStream // src: XBOX_RETAIL_PDB 0x82bf3428 (old: FUN_00a66850_shell)
 {
     bool NiStream_SaveStream();
 };
@@ -4295,7 +4304,7 @@ struct VStream
 // src: XBOX_PDB 0x00a66850
 // pdb: NiStream::SaveStream | NiStream.obj | retail, upstream name already matches, high
 // pdb locals: uiStartingOffset, i, uiStartInBytes, uiSizeInBytes, pkObject
-bool FUN_00a66850_shell::NiStream_SaveStream()
+bool NiStream_View23::NiStream_SaveStream()
 {
     VStream* pkThis = (VStream*)this;
     pkThis->RegisterSaveObjects();
@@ -4323,7 +4332,7 @@ bool FUN_00a66850_shell::NiStream_SaveStream()
 }
 }  // namespace fnv_00a66850
 
-extern int DAT_010a256c;
+extern int NiMemStream_vftable; // src: EXE 0x010a256c (old: DAT_010a256c)
 
 void NiFreeAlias(void*);
 
@@ -4332,7 +4341,7 @@ void NiFreeAlias(void*);
 // pdb: NiMemStream::~NiMemStream | NiMemStream.obj | retail, call graph (shared callers), medium
 __declspec(noinline) void NiMemStream::NiMemStreamDestructor()
 {
-    *(void**)this = &DAT_010a256c;
+    *(void**)this = &NiMemStream_vftable;
     if (!m_bFlag20 && !m_bFlag21)
         NiFreeAlias(m_pBuffer);
     NiBinaryStream::~NiBinaryStream();
@@ -4410,14 +4419,14 @@ void TaskManager::bhkTaskletManagerCallback_bhkThreadState_CreateThreadMemory()
 }
 }  // namespace fnv_00c68050
 
-struct GlobalObjectO2_00c67fe0
+struct bhkTaskletManagerCallback_bhkThreadState // src: XBOX_RETAIL_PDB 0x82937de8 (old: GlobalObjectO2_00c67fe0)
 {
     void bhkTaskletManagerCallback_bhkThreadState_CreateThreadMemory();
 };
-extern GlobalObjectO2_00c67fe0 g_01267830;
+extern bhkTaskletManagerCallback_bhkThreadState g_01267830;
 // @fnv 0x00c681b0
-// src: GUESS 0x00c681b0 (confidence: medium)
-void NiStream_RegisterThread_Thunk()
+// src: XBOX_RETAIL_PDB 0x82937ed8
+void bhkOnStartupCallback_OperatorCall()
 {
     g_01267830.bhkTaskletManagerCallback_bhkThreadState_CreateThreadMemory();
 }
@@ -4436,9 +4445,9 @@ void NiStream_RegisterThread_Thunk()
 //  their loads to the top of the constructor (exactly like the original).
 // ---------------------------------------------------------------------------
 
-extern int FNV_vtbl_010c3c44;         // bhkWorldCinfo's type table
+extern int bhkWorldCinfo_vftable;         // bhkWorldCinfo's type table
 extern unsigned char FNV_b_011afe5c;  // 3
-extern float FNV_f_01267b38;          // runtime initialised (.bss)
+extern float bhkWorld_fMaxStepTime;          // runtime initialised (.bss)
 
 union FNV_const_bits
 {
@@ -4447,7 +4456,7 @@ union FNV_const_bits
 };
 
 static const FNV_const_bits FNV_k_01011d78 = {0x00000000u};  // 0.0f
-static const FNV_const_bits FNV_k_011afed4 = {0xC2C43334u};
+static const FNV_const_bits bhkWorldCinfo_eDefaultSimType = {0xC2C43334u};
 static const FNV_const_bits FNV_k_0101e2bc = {0x3DCCCCCDu};  // 0.1f
 static const FNV_const_bits FNV_k_0104da48 = {0x7F7FFFEEu};
 static const FNV_const_bits FNV_k_unused = {0x00000000u};
@@ -4513,24 +4522,25 @@ struct FNV_bhkBaseCinfo
     FNV_bhkBaseCinfo();
 };
 
-struct FUN_00c681c0_bhkWorldCinfo : public FNV_bhkBaseCinfo
+struct bhkWorldCinfo_View2 : public FNV_bhkBaseCinfo // src: XBOX_RETAIL_PDB 0x82937ee8 (old: FUN_00c681c0_bhkWorldCinfo)
 {
-    FUN_00c681c0_bhkWorldCinfo();
+    bhkWorldCinfo_View2();
 };
 
 // Constructs a bhkWorldCinfo by initializing the vtable, scalar fields, and a vector with constant values.
 // @fnv 0x00c681c0
-FUN_00c681c0_bhkWorldCinfo::FUN_00c681c0_bhkWorldCinfo() : FNV_bhkBaseCinfo()
+// src: XBOX_RETAIL_PDB 0x82937ee8
+bhkWorldCinfo_View2::bhkWorldCinfo_View2() : FNV_bhkBaseCinfo()
 {
-    m_vtbl = &FNV_vtbl_010c3c44;
+    m_vtbl = &bhkWorldCinfo_vftable;
     m_b29 = 0;
     m_f54 = FNV_k_0101e2bc.f;
     m_f24 = FNV_k_0104da48.f;
-    m_vec = _mm_setr_ps(FNV_k_01011d78.f, FNV_k_011afed4.f, FNV_k_01011d78.f, FNV_k_01011d78.f);
+    m_vec = _mm_setr_ps(FNV_k_01011d78.f, bhkWorldCinfo_eDefaultSimType.f, FNV_k_01011d78.f, FNV_k_01011d78.f);
     m_bd1 = FNV_b_011afe5c;
     m_ba7 = 0;
     m_b28 = 3;
-    m_f68 = FNV_f_01267b38;
+    m_f68 = bhkWorld_fMaxStepTime;
 }
 
 struct Thing
@@ -4543,7 +4553,7 @@ struct Thing
 struct Stream
 {
     void FUN_00a63460();
-    Thing* FUN_00a63430();
+    Thing* NiStream_GetObjectFromLinkID();
 };
 
 struct FirstPart
@@ -4563,7 +4573,7 @@ struct Derived : FirstPart, ObjBase
     int m_iSecond;
 };
 
-struct FUN_00c89860_cls
+struct bhkConstraint_View4 // src: XBOX_RETAIL_PDB 0x829945d8 (old: FUN_00c89860_cls)
 {
     virtual void v00();
     virtual void v04();
@@ -4622,11 +4632,11 @@ struct FUN_00c89860_cls
 // pdb: bhkConstraint::LinkObject | bhkConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pentb, penta, cinfo
-void FUN_00c89860_cls::bhkConstraint_LinkObject(Stream* arStream)
+void bhkConstraint_View4::bhkConstraint_LinkObject(Stream* arStream)
 {
     arStream->FUN_00a63460();
-    Thing* pFirst = arStream->FUN_00a63430();
-    Thing* pSecond = arStream->FUN_00a63430();
+    Thing* pFirst = arStream->NiStream_GetObjectFromLinkID();
+    Thing* pSecond = arStream->NiStream_GetObjectFromLinkID();
 
     int iOut;
     Derived* pObject = static_cast<Derived*>(Resolve(&iOut));
@@ -4640,7 +4650,7 @@ void FUN_00c89860_cls::bhkConstraint_LinkObject(Stream* arStream)
     bhkSerializable_LinkObject(arStream);
 }
 
-struct S_00ca76b0_Obj
+struct NiGeometryData_View19 // src: XBOX_RETAIL_PDB 0x82bf7d78 (old: S_00ca76b0_Obj)
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -4653,12 +4663,12 @@ struct S_00ca76b0_Obj
     int unk1c;
     int unk20;
     int unk24;
-    void FUN_00a67000();
+    void ClearNormals();
 };
 
 struct S_00ca76b0_Elem
 {
-    S_00ca76b0_Obj* p;
+    NiGeometryData_View19* p;
     int x;
     S_00ca76b0_Elem()
     {
@@ -4702,15 +4712,15 @@ struct S_00ca76b0_Holder
     NiTLargeObjectArray<S_00ca76b0_Elem> arr;
 };
 
-struct S_00ca76b0_Stream
+struct NiStream_View5 // src: XBOX_RETAIL_PDB 0x82bef6a0 (old: S_00ca76b0_Stream)
 {
     int unk00;
     unsigned int unk04;
     unsigned int FUN_00a63460();
-    S_00ca76b0_Obj* FUN_00a63430();
+    NiGeometryData_View19* NiStream_GetObjectFromLinkID();
 };
 
-struct S_00ca76b0_Cls
+struct bhkNiTriStripsShape_View2 // src: XBOX_RETAIL_PDB 0x82975be8 (old: S_00ca76b0_Cls)
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -4758,8 +4768,8 @@ struct S_00ca76b0_Cls
     virtual void vfn_ac();
     virtual void vfn_b0();
     virtual S_00ca76b0_Holder* vfn_b4(char* flag);
-    void bhkShape_LinkObject(S_00ca76b0_Stream* s);
-    void bhkNiTriStripsShape_LinkObject(S_00ca76b0_Stream* arStream);
+    void bhkShape_LinkObject(NiStream_View5* s);
+    void bhkNiTriStripsShape_LinkObject(NiStream_View5* arStream);
 };
 
 // Reads a count and objects from s, conditionally prepares the holder array, fills entries, and calls FUN_00c84cc0.
@@ -4768,7 +4778,7 @@ struct S_00ca76b0_Cls
 // pdb: bhkNiTriStripsShape::LinkObject | bhkNiTriStripsShape.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: ilinks, cinfo, I, data, ui, pdata
-void S_00ca76b0_Cls::bhkNiTriStripsShape_LinkObject(S_00ca76b0_Stream* arStream)
+void bhkNiTriStripsShape_View2::bhkNiTriStripsShape_LinkObject(NiStream_View5* arStream)
 {
     char flag;
     S_00ca76b0_Holder* h = vfn_b4(&flag);
@@ -4785,10 +4795,10 @@ void S_00ca76b0_Cls::bhkNiTriStripsShape_LinkObject(S_00ca76b0_Stream* arStream)
     }
     for (unsigned int i = 0; i < count; i++)
     {
-        S_00ca76b0_Obj* o = arStream->FUN_00a63430();
-        o->FUN_00a67000();
-        S_00ca76b0_Obj*& slot = h->arr.m_pBase[i].p;
-        S_00ca76b0_Obj* old = slot;
+        NiGeometryData_View19* o = arStream->NiStream_GetObjectFromLinkID();
+        o->ClearNormals();
+        NiGeometryData_View19*& slot = h->arr.m_pBase[i].p;
+        NiGeometryData_View19* old = slot;
         if (old != o)
         {
             if (old && !InterlockedDecrement(&old->m_rc))
@@ -4828,12 +4838,12 @@ void LinkedHolder::LinkObjects(NiStream& stream)
     }
 }
 
-struct S_00cc4870_Stream
+struct NiStream_View6 // src: XBOX_RETAIL_PDB 0x82bef6a0 (old: S_00cc4870_Stream)
 {
     int FUN_00a63460();
-    int FUN_00a63430();
+    int NiStream_GetObjectFromLinkID();
 };
-struct S_00cc4870
+struct bhkBreakableConstraint_View4 // src: XBOX_RETAIL_PDB 0x8299cf28 (old: S_00cc4870)
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -4881,23 +4891,23 @@ struct S_00cc4870
     virtual void vfn_ac();
     virtual void vfn_b0();
     virtual void vfn_b4(char* out);
-    void bhkConstraint_LinkObject(S_00cc4870_Stream* arStream);
-    void bhkBreakableConstraint_LinkObject(S_00cc4870_Stream* arStream);
+    void bhkConstraint_LinkObject(NiStream_View6* arStream);
+    void bhkBreakableConstraint_LinkObject(NiStream_View6* arStream);
 };
-// Calls vfn_b4 and FUN_00c89860, then calls FUN_00a63460 once and FUN_00a63430 twice.
+// Calls vfn_b4 and FUN_00c89860, then calls FUN_00a63460 once and NiStream_GetObjectFromLinkID twice.
 // @fnv 0x00cc4870
 // src: XBOX_PDB 0x00cc4870
 // pdb: bhkBreakableConstraint::LinkObject | bhkBreakableConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pc, bcreated
-void S_00cc4870::bhkBreakableConstraint_LinkObject(S_00cc4870_Stream* arStream)
+void bhkBreakableConstraint_View4::bhkBreakableConstraint_LinkObject(NiStream_View6* arStream)
 {
     char tmp;
     vfn_b4(&tmp);
     bhkConstraint_LinkObject(arStream);
     arStream->FUN_00a63460();
-    arStream->FUN_00a63430();
-    arStream->FUN_00a63430();
+    arStream->NiStream_GetObjectFromLinkID();
+    arStream->NiStream_GetObjectFromLinkID();
 }
 
 namespace fnv_00a64df0 {

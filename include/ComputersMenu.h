@@ -91,7 +91,7 @@ public:
     void DisplayNoteText(int);
     void PlayNoteSound(BGSNote*);
     void DoClick(int, Tile*);
-    void DoIdle_00758470();
+    void ComputersMenu_DoIdle();
     void DisplayTerminal(int);
     void DisplayTerminal(bool);
     void DisplayPreviousTerminal();

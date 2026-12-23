@@ -70,7 +70,7 @@ class TextureCacheMap
   public:
     BSTexMapItem* pElement[713];
     unsigned int iCount;
-    BSTexMapItem* FindOrInsertTexture(NiTexture*);
+    BSTexMapItem* BSTexMap_SetAt(NiTexture*);
 };
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 71
@@ -84,6 +84,6 @@ class BSFileEntryMap
 };
 extern RecursiveSpinLock g_spinLock;
 extern TextureCacheMap* BSTexturePalette_pTexMapA; // src: XBOX_RETAIL_PDB 0x011f4464 (old: DAT_011f4464)
-extern BSFileEntryMap* DAT_011f4468;
+extern BSFileEntryMap* BSTexturePalette_pEntryMap; // src: XBOX_RETAIL_PDB 0x83105bcc (old: DAT_011f4468)
 unsigned int __cdecl GetTextureSizeLevel(NiTexture*);
 #endif

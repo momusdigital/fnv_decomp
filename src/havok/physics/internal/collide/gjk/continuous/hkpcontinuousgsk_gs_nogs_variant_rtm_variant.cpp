@@ -41,7 +41,7 @@ struct Out
     float u[3];
     __m128 pos;
 };
-void hkTransform_setMulInverseMul_UpdateState_00db4b50(void* a, float t, Sample* out);
+void hk4dGskCollideInitMatrices(void* a, float t, Sample* out);
 extern const double DAT_010290b0;
 // 0.5
 extern const double DAT_0101ffa0;
@@ -51,7 +51,7 @@ extern const float DAT_0101e2bc;
 extern const double DAT_0106b9e8;
 // 0.9
 extern const float DAT_010177e8;
-float Object_ProcessEntries_00db4ca0(void* a, const float* target, const __m128* origin, float A, float B, float C, float D, int unused,
+float hk4dGskCollidePointWithPlaneFinal_2(void* a, const float* target, const __m128* origin, float A, float B, float C, float D, int unused,
                    Out* res);
 
 // Preserve the original forced-inline wrapper used by this unit. The shared
@@ -292,7 +292,7 @@ __forceinline int hkVector4::getInt24W() const
 
 __forceinline void hkVector4::SetTransformedPoint(const hkTransform& a, const hkVector4& b)
 {
-    setTransformedPos_00c7f640(a, b);
+    hkVector4_setTransformedPos(a, b);
 }
 
 __forceinline void hkVector4::SetRotatedDirection(const hkRotation& quat, const hkVector4& direction)
@@ -744,12 +744,12 @@ class ConvexShapePairCache
     GskValue<int> m_lastFeature;
 };
 
-void Object_ComputeContactPointAndNormal(const hkVector4* verticesA, const hkVector4* verticesB, int dimA, int dimB,
+void hkGskRecalcContactInternal(const hkVector4* verticesA, const hkVector4* verticesB, int dimA, int dimB,
                   const hkVector4& separatingNormal, hkVector4& pointOnA, hkVector4& normalOut);
 __forceinline void hkGskRecalcContact(const ConvexShapePairCache& gsk, const hkVector4& separatingNormal,
                                       hkVector4& pointOnA, hkVector4& normalOut)
 {
-    Object_ComputeContactPointAndNormal(gsk.m_akPackedVerticesA, gsk.m_akCachedVectors, gsk.m_ucDimensionA, gsk.m_ucDimensionB,
+    hkGskRecalcContactInternal(gsk.m_akPackedVerticesA, gsk.m_akCachedVectors, gsk.m_ucDimensionA, gsk.m_ucDimensionB,
                  separatingNormal, pointOnA, normalOut);
 }
 
@@ -865,7 +865,7 @@ struct CollisionSolverInput
     hkVector4 m_massCenterA;
     hkVector4 m_vMassCenterB;
 };
-void hkTransform_setMulInverseMul_UpdateState_00db4b50(const ConvexCollisionQueryData& input, hkReal Rt, CollisionSolverInput& mat);
+void hk4dGskCollideInitMatrices(const ConvexCollisionQueryData& input, hkReal Rt, CollisionSolverInput& mat);
 
 static hkReal hk4dGskCollidePointWithPlaneFinal(const ConvexCollisionQueryData& input,
                                                 const ContactPointWeldingParameters& tol, const hkVector4& vertex, hkReal startRt,
@@ -890,7 +890,7 @@ static hkReal hk4dGskCollidePointWithPlaneFinal(const ConvexCollisionQueryData& 
             rel = MathUtilities::min2(rel, 0.9f);
         }
         Rt = (1.0f - rel) * startRt + endRt * rel;
-        hkTransform_setMulInverseMul_UpdateState_00db4b50(input, Rt, mat);
+        hk4dGskCollideInitMatrices(input, Rt, mat);
         hkVector4 diff;
         diff.setSub4(vertex, mat.m_pointOnPlaneA);
         distance = diff.dot4xyz1(mat.m_vPointOnPlaneB);
@@ -916,7 +916,7 @@ static hkReal hk4dGskCollidePointWithPlaneFinal(const ConvexCollisionQueryData& 
 }
 
 // src: GUESS 0x00db4e40 (confidence: low)
-void __cdecl Object_ProcessEntries_00db4e40(const ConvexCollisionQueryData& input, const ContactPointWeldingParameters& tol,
+void __cdecl hk4dGskCollidePointsWithPlane_2(const ConvexCollisionQueryData& input, const ContactPointWeldingParameters& tol,
                           ScalarVectorData& out)
 {
     hkReal maxRt = 1.0f;
@@ -926,7 +926,7 @@ void __cdecl Object_ProcessEntries_00db4e40(const ConvexCollisionQueryData& inpu
     while (numVertices)
     {
         CollisionSolverInput mat;
-        hkTransform_setMulInverseMul_UpdateState_00db4b50(input, currentRt, mat);
+        hk4dGskCollideInitMatrices(input, currentRt, mat);
         hkVector4* vertex = input.m_akPackedVerticesA;
         hkVector4* insert = vertex;
         const hkReal restRt = 1.0f - currentRt;
@@ -1101,7 +1101,7 @@ static __forceinline hkReal hk4dGskCalcPointVelocity(const hkMotionState* msA, c
 }
 
 // src: GUESS 0x00db49b0 (confidence: low)
-static hkReal HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(const hkMotionState* msA, const hkMotionState* msB,
+static hkReal hk4dGskCalcPointVelocityAssumingAngularVelError(const hkMotionState* msA, const hkMotionState* msB,
                                                 const hkVector4& separatingPoint, const hkVector4& separatingNormal,
                                                 const hkVector4& linearTimInfo, const hkVector4* deltaAngles, hkTime t)
 {
@@ -1311,7 +1311,7 @@ static __forceinline void UpdateConvexShapePairCache(const AgentSubtypeMarker& i
                 if (collPInput.m_akPackedVerticesA.val())
                 {
                     ScalarVectorData collidePointsOut;
-                    Object_ProcessEntries_00db4e40(collPInput, tol, collidePointsOut);
+                    hk4dGskCollidePointsWithPlane_2(collPInput, tol, collidePointsOut);
                     hkDeallocateStack(collPInput.m_akPackedVerticesA.val());
                     if (collidePointsOut.m_Rt < 1.0f)
                     {
@@ -1330,7 +1330,7 @@ static __forceinline void UpdateConvexShapePairCache(const AgentSubtypeMarker& i
                 else
                 {
                     separatingVelocity =
-                        HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(in3.m_bodyA->GetMotionState(), in3.m_bodyB->GetMotionState(), cp.getPosition(),
+                        hk4dGskCalcPointVelocityAssumingAngularVelError(in3.m_bodyA->GetMotionState(), in3.m_bodyB->GetMotionState(), cp.getPosition(),
                                      cp.getNormal(), in3.m_vSubtypePosition, deltaAngles, toi);
                     separatingVelocity = MathUtilities::min2(0.0f, separatingVelocity);
                 }
@@ -1443,7 +1443,7 @@ void __cdecl hk4dGskCollideCalcToi(const AgentSubtypeMarker& in3, const hkReal a
                 collPInput.m_fFinalQueryParameter = Rt;
                 collPInput.m_fStepTimeParameter = worstCaseApproachingDelta;
                 ScalarVectorData collidePointsOut;
-                Object_ProcessEntries_00db4e40(collPInput, tol, collidePointsOut);
+                hk4dGskCollidePointsWithPlane_2(collPInput, tol, collidePointsOut);
                 const hkReal newSafeTimeStep = collidePointsOut.m_Rt - Rt;
                 if (newSafeTimeStep < safeTimeStep * 2.0)
                 {

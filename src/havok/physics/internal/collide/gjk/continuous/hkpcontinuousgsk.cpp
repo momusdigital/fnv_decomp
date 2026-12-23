@@ -149,8 +149,8 @@ __forceinline void S_rotInv(const __m128* r, const __m128* in, int n, __m128* ou
 
 // Calls FUN_00cf1710 twice using a's two pointers and b's values, fills out via sub-object calls and S_rotInv, and sets out->unkcc to -a->unk14.
 // @fnv 0x00db4b50
-// src: GUESS 0x00db4b50 (confidence: low)
-void hkTransform_setMulInverseMul_UpdateState_00db4b50(S_00db4b50_A* a, float f, S_00db4b50_Out* out)
+// src: XBOX_RETAIL_PDB 0x82aae2e0
+void hk4dGskCollideInitMatrices(S_00db4b50_A* a, float f, S_00db4b50_Out* out)
 {
     S_00db4b50_B* b = a->unk40;
     float t = b->unk08 * f;
@@ -159,11 +159,11 @@ void hkTransform_setMulInverseMul_UpdateState_00db4b50(S_00db4b50_A* a, float f,
     void* m = &out->unk80;
     ((Transform*)m)->hkTransform_setMulInverseMul(out, &out->unk40);
     ((Vec4*)&out->unkc0)->hkVector4_setRotatedDir(m, *(const Vec4*)&a->unk20);
-    ((Vec4*)&out->unkd0)->setTransformedPos_00c7f640((const Buf40*)m, &a->unk30);
+    ((Vec4*)&out->unkd0)->hkVector4_setTransformedPos((const Buf40*)m, &a->unk30);
     out->unkcc = -a->unk14;
     *(__m128*)&out->unk110 = *(__m128*)(a->unk00 + 0x80);
     S_rotInv((const __m128*)&out->unk00, (const __m128*)&a->unk60, 2, (__m128*)&out->unkf0);
-    ((Vec4*)&out->unk120)->setTransformedPos_00c7f640((const Buf40*)m, a->unk04 + 0x80);
+    ((Vec4*)&out->unk120)->hkVector4_setTransformedPos((const Buf40*)m, a->unk04 + 0x80);
     ((Vec4*)&out->unke0)->hkVector4_setRotatedInverseDir(*(const Rot*)out, *(const Vec4*)&a->unk50);
 }
 
@@ -313,11 +313,11 @@ static __forceinline void calculate(Vec4& output, const Transform& frame, LocalM
     reinterpret_cast<LocalM128&>(output) = x2;
 }
 // @fnv 0x00db52c0
-// src: GUESS 0x00db52c0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aae858
 // pdb: hk4dGskCalcSeparatingNormal | hkpContinuousGsk.obj | retail, object-file run extension, low
 // pdb params: tA, tB, shapeA, shapeB, gsk, separatingNormalOut, pointOnBInB
 // pdb locals: separatingNormalA, aTb
-static void Object_UpdateFields_00db52c0(Shape* obj, const Transform* mat, const Transform* other, GskConvexShape* apPairA,
+static void hk4dGskCalcSeparatingNormal_2(Shape* obj, const Transform* mat, const Transform* other, GskConvexShape* apPairA,
                                               GskConvexShape* apPairB, OutArg a3, Vec4* apResult)
 {
     Vec4* out = a3.p;
@@ -366,7 +366,7 @@ void emit_function()
 {
     PairArg p1 = {inputPair1}, p2 = {inputPair2};
     OutArg o1 = {inputOut1}, o2 = {inputOut2};
-    Object_UpdateFields_00db52c0(inputObj, inputMat, inputOther, p1.p, p2.p, o1, o2.p);
+    hk4dGskCalcSeparatingNormal_2(inputObj, inputMat, inputOther, p1.p, p2.p, o1, o2.p);
 }
 }  // namespace fnv_00db52c0
 
@@ -554,10 +554,10 @@ struct Out
 };
 // Fills out from in: stores both p8 pointers and the f10 sum, reserves v*16 bytes (rounded to 128) from FUN_00c85750's cursor, and computes f18 and f1c.
 // @fnv 0x00db53f0
-// src: GUESS 0x00db53f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82aae988
 // pdb: hk4dGskCollPInputInitialize | hkpContinuousGsk.obj | retail, object-file run extension, low
 // pdb params: in3, collPInput
-static void hkMemoryRouter_getInstance_UpdateState_00db53f0(In* in, Out* out)
+static void hk4dGskCollPInputInitialize_2(In* in, Out* out)
 {
     ObjA* a = in->a;
     ObjB* b = in->b;
@@ -592,5 +592,5 @@ extern In* volatile inputIn;
 extern Out* volatile inputOut;
 void emit_function()
 {
-    hkMemoryRouter_getInstance_UpdateState_00db53f0(inputIn, inputOut);
+    hk4dGskCollPInputInitialize_2(inputIn, inputOut);
 }

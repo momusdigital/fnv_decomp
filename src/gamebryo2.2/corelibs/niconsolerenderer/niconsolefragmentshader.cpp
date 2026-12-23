@@ -56,21 +56,22 @@ char const* const* __cdecl NiShader_NiShaderInstanceDescriptor_GetRTTI()
     return &g_01270918_arg1;
 }
 
-extern int DAT_010efeb4;
+extern int NiShader_NiShaderInstanceDescriptor_vftable; // src: EXE 0x010efeb4 (old: DAT_010efeb4)
 
 extern MemoryManager g_memoryManager;
 
 struct NiShaderInstanceDescriptor
 {
     void* m_p;
-    void* __thiscall FUN_00e8d370(unsigned int mode);
+    void* __thiscall ScalarDeletingDestructor(unsigned int mode);
 };
 
-// Sets m_p to the address of DAT_010efeb4 and, when mode has bit 0 set, deallocates this via g_memoryManager, then returns this.
+// Sets m_p to the address of NiShader_NiShaderInstanceDescriptor_vftable and, when mode has bit 0 set, deallocates this via g_memoryManager, then returns this.
 // @fnv 0x00e8d370
-void* __thiscall NiShaderInstanceDescriptor::FUN_00e8d370(unsigned int mode)
+// src: GUESS 0x00e8d370 (confidence: medium)
+void* __thiscall NiShaderInstanceDescriptor::ScalarDeletingDestructor(unsigned int mode)
 {
-    m_p = &DAT_010efeb4;
+    m_p = &NiShader_NiShaderInstanceDescriptor_vftable;
     if (mode & 1)
         g_memoryManager._DeallocateAlias(this);
     return this;
@@ -85,14 +86,14 @@ void* __cdecl NiFragmentShaderInstanceDescriptor_GetRTTI()
     return &NiFragmentShaderInstanceDescriptor_ms_RTTI;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
 };
-extern GlobalObjectO2_00a7b610 g_0126f9d8;
+extern NiRTTI_View3 g_0126f9d8;
 
 // @fnv 0x00e8d580
 // src: COMMUNITY 0x00e8d580
-GlobalObjectO2_00a7b610* __cdecl NiDX9FragmentShader_GetRTTI()
+NiRTTI_View3* __cdecl NiDX9FragmentShader_GetRTTI()
 {
     return &g_0126f9d8;
 }
@@ -149,41 +150,42 @@ NiD3DVertexDeclaration* __thiscall NiConsoleShaderDeclaration_shellEx::NiDX9Frag
 }
 
 typedef void(__cdecl* DAT_0126f738_fn_t)(void*, void*, unsigned int, unsigned int, unsigned int);
-extern DAT_0126f738_fn_t DAT_0126f738[];
-// Calls the function pointer at DAT_0126f738 indexed by the int at a1+0x134, passing a1+0xF4, a1+0x118, a2, a3 and a4.
+extern DAT_0126f738_fn_t NiD3DShader_ms_apfnDynEffectPackers[]; // src: XBOX_RETAIL_PDB 0x8308d5a8 (old: DAT_0126f738)
+// Calls the function pointer at NiD3DShader_ms_apfnDynEffectPackers indexed by the int at a1+0x134, passing a1+0xF4, a1+0x118, a2, a3 and a4.
 // @fnv 0x00e8d3d0
 void __cdecl DispatchByIndex(void* a1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
-    DAT_0126f738[*(int*)((char*)a1 + 0x134)]((char*)a1 + 0xF4, (char*)a1 + 0x118, auiArg2, auiArg3, auiArg4);
+    NiD3DShader_ms_apfnDynEffectPackers[*(int*)((char*)a1 + 0x134)]((char*)a1 + 0xF4, (char*)a1 + 0x118, auiArg2, auiArg3, auiArg4);
 }
 
 extern int EmptyFS;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 // @fnv 0x00e8d540
-void* __thiscall NiFragmentShaderInstanceDescriptor::FUN_00e8d540(unsigned int flags)
+// src: XBOX_RETAIL_PDB 0x827bfc08 (confidence: medium)
+void* __thiscall NiFragmentShaderInstanceDescriptor::NiFragmentShaderInstanceDescriptor_ScalarDeletingDestructor(unsigned int flags)
 {
     if ((int)m_pDescriptorData != EmptyFS)
         InterlockedDecrement((long*)((int)m_pDescriptorData - 8));
-    *(int*)this = (int)&DAT_010efeb4;
+    *(int*)this = (int)&NiShader_NiShaderInstanceDescriptor_vftable;
     if (flags & 1)
         g_memoryManager._DeallocateAlias(this);
     return this;
 }
 
-extern BSShaderBloodSplatter* DAT_0126f74c;
+extern BSShaderBloodSplatter* NiD3DShader_m_spCurrentPass; // src: XBOX_RETAIL_PDB 0x8308d5bc (old: DAT_0126f74c)
 int __fastcall NiD3DPass_SetVertexShader(char*, int, NiRefObject*);
 struct FUN_00e8d5f0_Param
 {
     char _0[8];
     int m8;
 };
-// Rejects a1 >= 1 or a null DAT_0126f74c; for a2->m8 of 0 calls FUN_00b79950, for 2 calls FUN_00b80600, and returns true.
+// Rejects a1 >= 1 or a null NiD3DShader_m_spCurrentPass; for a2->m8 of 0 calls FUN_00b79950, for 2 calls FUN_00b80600, and returns true.
 // @fnv 0x00e8d5f0
 bool __stdcall ProcessShaderParam(unsigned int a1, FUN_00e8d5f0_Param* pParam, void* pUnused)
 {
     if (a1 >= 1)
         return false;
-    BSShaderBloodSplatter* p = DAT_0126f74c;
+    BSShaderBloodSplatter* p = NiD3DShader_m_spCurrentPass;
     if (!p)
         return false;
     switch (pParam->m8)
@@ -234,7 +236,7 @@ struct FragHost
     char pad1[0x18];
     int m38;
 
-    int FUN_00e807d0(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f,
+    int NiD3DShader_SetupTransformations(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f,
                      unsigned int g, unsigned int h);
     int NiDX9FragmentShader_SetupTransformations(unsigned int p1, unsigned int p2, Rec24* p3, unsigned int p4, unsigned int p5, unsigned int p6,
                      unsigned int p7, unsigned int p8);
@@ -255,7 +257,7 @@ int FragHost::NiDX9FragmentShader_SetupTransformations(unsigned int p1, unsigned
         m18->NiDX9Renderer_SetModelTransform(p7, 0);
         return 0;
     }
-    return FUN_00e807d0(p1, p2, 0, p4, p5, p6, p7, p8);
+    return NiD3DShader_SetupTransformations(p1, p2, 0, p4, p5, p6, p7, p8);
 }
 
 struct FUN_00e8d3a0_sub
@@ -280,7 +282,7 @@ unsigned char FUN_00e8d3a0_cls::QueryFlagB()
     return result;
 }
 
-struct S_00e8d590_Obj
+struct NiD3DPass_View11 // src: XBOX_RETAIL_PDB 0x827c12e0 (old: S_00e8d590_Obj)
 {
     int unk00;
     int unk04;
@@ -308,25 +310,25 @@ struct S_00e8d590_Obj
     int unk5C;
     int unk60;
     int m64;
-    void FUN_00e80190(void);
+    void NiD3DPass_ReturnPassToPool(void);
 };
-void __cdecl FUN_00e804d0(S_00e8d590_Obj** out);
+void __cdecl NiD3DPass_CreateNewPass(NiD3DPass_View11** out);
 // @fnv 0x00e8d590
 // src: COMMUNITY 0x00e8d590
 bool __stdcall NiDX9FragmentShader_AppendRenderPass(int* out)
 {
-    S_00e8d590_Obj* obj = 0;
-    if (DAT_0126f74c == 0)
+    NiD3DPass_View11* obj = 0;
+    if (NiD3DShader_m_spCurrentPass == 0)
     {
-        FUN_00e804d0(&obj);
-        DAT_0126f74c = (BSShaderBloodSplatter*)obj;
+        NiD3DPass_CreateNewPass(&obj);
+        NiD3DShader_m_spCurrentPass = (BSShaderBloodSplatter*)obj;
         *out = 0;
         if (obj)
         {
-            S_00e8d590_Obj* p = obj;
+            NiD3DPass_View11* p = obj;
             p->m64--;
             if (p->m64 == 0)
-                p->FUN_00e80190();
+                p->NiD3DPass_ReturnPassToPool();
         }
         return true;
     }
@@ -339,17 +341,17 @@ struct Inner_e8db90
     void* __thiscall FUN_00ee8a10(unsigned int a);
 };
 
-struct SubObj_e8db90
+struct NiFragmentShaderInstanceDescriptor_View // src: EXE 0x010efefc (old: SubObj_e8db90)
 {
     virtual void unk00();
     Inner_e8db90 m_inner;
-    SubObj_e8db90() : m_inner()
+    NiFragmentShaderInstanceDescriptor_View() : m_inner()
     {}
 };
 
-struct BaseObj_e8db90
+struct NiD3DShaderInterface_View // src: XBOX_RETAIL_PDB 0x827ce438 (old: BaseObj_e8db90)
 {
-    BaseObj_e8db90();
+    NiD3DShaderInterface_View();
     virtual void unk00();
     unsigned int m_04;
     unsigned int m_08;
@@ -384,10 +386,10 @@ struct FieldsMid_e8db90
     }
 };
 
-struct NiDX9FragmentShader : BaseObj_e8db90, FieldsMid_e8db90 // src: EXE 0x010eff44 (vtable; old: FUN_00e8db90)
+struct NiDX9FragmentShader : NiD3DShaderInterface_View, FieldsMid_e8db90 // src: EXE 0x010eff44 (vtable; old: FUN_00e8db90)
 {
     virtual void unk00();
-    SubObj_e8db90 m_3c;
+    NiFragmentShaderInstanceDescriptor_View m_3c;
     NiDX9FragmentShader(unsigned int a);
 };
 
@@ -431,13 +433,13 @@ void __cdecl j_retn0_1()
     ThisCall_Ret0_8Args();
 }
 
-__declspec(noreturn) void __cdecl FUN_00e805f0();
+__declspec(noreturn) void __cdecl NiD3DShader_PostProcessPipeline();
 
 // @fnv 0x00e8d310
 // src: XBOX_PDB 0x00e8d310
 void __cdecl NiDX9FragmentShader_PostProcessPipeline()
 {
-    FUN_00e805f0();
+    NiD3DShader_PostProcessPipeline();
 }
 
 void __cdecl FUN_00e80580();
@@ -448,13 +450,13 @@ void __cdecl NiDX9FragmentShader_FirstPass()
     FUN_00e80580();
 }
 
-void __cdecl FUN_00e80590();
+void __cdecl NiD3DShader_PreProcessPipeline();
 
 // @fnv 0x00e8d330
 // src: COMMUNITY 0x00e8d330
 void __cdecl NiDX9FragmentShader_NextPass()
 {
-    FUN_00e80590();
+    NiD3DShader_PreProcessPipeline();
 }
 
 
@@ -559,7 +561,7 @@ struct BloodSplatterView
     void NiD3DPass_SetRenderState(unsigned int uiRenderState, int uiValue, int abSave);
 };
 
-BloodMap* __stdcall FUN_00e7f5d0(void);
+BloodMap* __stdcall NiD3DRenderStateGroup_GetFreeRenderStateGroup(void);
 
 // Sets blood splatter node values and passes indexed array values to the view; returns false for an unsupported type or missing view.
 // @fnv 0x00e8d450
@@ -569,14 +571,14 @@ bool __stdcall SetBloodSplatter(unsigned int auiShaderType, bool abEnabled, bool
     if (auiShaderType >= 1)
         return false;
 
-    BloodSplatterView* pkSplat = (BloodSplatterView*)DAT_0126f74c;
+    BloodSplatterView* pkSplat = (BloodSplatterView*)NiD3DShader_m_spCurrentPass;
     if (!pkSplat)
         return false;
 
     if (abEnabled)
     {
         if (!pkSplat->unk30)
-            pkSplat->unk30 = FUN_00e7f5d0();
+            pkSplat->unk30 = NiD3DRenderStateGroup_GetFreeRenderStateGroup();
         pkSplat->unk30->SetNodeValue(0x1b, 1, 1);
 
         BloodArrView* pkArr = pkSplat->NiD3DPass_GetD3DRenderState();
@@ -606,14 +608,14 @@ bool __stdcall SetBloodSplatter(unsigned int auiShaderType, bool abEnabled, bool
     else
     {
         if (!pkSplat->unk30)
-            pkSplat->unk30 = FUN_00e7f5d0();
+            pkSplat->unk30 = NiD3DRenderStateGroup_GetFreeRenderStateGroup();
         pkSplat->unk30->SetNodeValue(0x1b, 0, 1);
     }
 
     return true;
 }
 
-extern unsigned int DAT_010eff44;
+extern unsigned int NiDX9FragmentShader_vftable; // src: EXE 0x010eff44 (old: DAT_010eff44)
 extern void* DAT_0109b220;
 void operator delete(void* pvObject, unsigned int uiSize);
 
@@ -641,20 +643,20 @@ struct ShaderObj
     unsigned int unk4c;
     unsigned int unk50;
 
-    void FUN_00e806c0();
+    void NiD3DShader_Destructor();
     ShaderObj* Release(unsigned int uiFlags);
 };
 
-// Releases the device reference, calls FUN_00e806c0, and optionally deletes this when uiFlags has bit 0 set.
+// Releases the device reference, calls NiD3DShader_Destructor, and optionally deletes this when uiFlags has bit 0 set.
 // @fnv 0x00e8dbe0
 ShaderObj* ShaderObj::Release(unsigned int uiFlags)
 {
-    m_vft0 = (unsigned int)&DAT_010eff44;
+    m_vft0 = (unsigned int)&NiDX9FragmentShader_vftable;
     void* pvDevice = m_40;
     if (pvDevice != DAT_0109b220)
         InterlockedDecrement((volatile long*)pvDevice - 2);
-    m_vft3c = (unsigned int)&DAT_010efeb4;
-    FUN_00e806c0();
+    m_vft3c = (unsigned int)&NiShader_NiShaderInstanceDescriptor_vftable;
+    NiD3DShader_Destructor();
     if (uiFlags & 1)
         operator delete(this, sizeof(ShaderObj));
     return this;
@@ -852,7 +854,7 @@ struct ShaderView : ShaderBaseView
 // src: COMMUNITY 0x00e8dc30
 void ShaderView::NiDX9FragmentShader_UpdatePipeline(void* a, void* b, void* c, ShaderGeometry* geometry, void* e, void* f, void* g)
 {
-    ShaderConstantList* pConstantList = reinterpret_cast<ShaderConstantList*>(DAT_0126f74c);
+    ShaderConstantList* pConstantList = reinterpret_cast<ShaderConstantList*>(NiD3DShader_m_spCurrentPass);
     if (pConstantList)
     {
         for (unsigned int i = 0; i < pConstantList->count; ++i)

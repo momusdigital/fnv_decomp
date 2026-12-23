@@ -32,7 +32,7 @@ public:
     static float __cdecl RoundToNearestStep(float value, float maximum);
     TESBoundObject* GetObject();
     void* Destroy(unsigned int flags);
-    void* FUN_004459e0(unsigned int flags);
+    void* ItemChange_ScalarDeletingDestructor(unsigned int flags);
     unsigned char GetWeaponCategory();
     int GetIndex();
     WeaponObjStub* GetWeaponObj();

@@ -65,7 +65,7 @@ public:
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual void NiGPUProgramCache_Clear();
     virtual bool vf29();
     virtual void Save(BGSSaveFormBuffer*);
     virtual void Load(BGSLoadFormBuffer*);
@@ -76,7 +76,7 @@ public:
 
     PATH_HANDLER_RESULT CompleteNoPathUpdate(float fSeconds);
     void FUN_009dfe40(void*, void*, void*, void*);
-    void* FUN_009dfe10(unsigned int flags);
+    void* ActorPathHandler_ScalarDeletingDestructor(unsigned int flags);
 
     Actor* pActor;
     ActorMover* pActorMover; // src: XBOX_RETAIL_PDB +0x8 (old: m_pActorMover)

@@ -4,7 +4,7 @@
 // src/fallout/ai/playercharacter_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "PlayerCharacter.h"
 #include "../../../include/NiPoint3.h"
-struct FUN_00c6fd20_class
+struct bhkCharacterController_View48 // src: XBOX_DEBUG_PDB 0x832bad98 (old: FUN_00c6fd20_class)
 {
     void* m_60c;
     int bhkCharacterController_GetSupportBody();
@@ -513,7 +513,7 @@ struct __declspec(align(16)) Particle
         ++impulseCount;
     }
     const ParticleVectorLocal_00c6f500* bhkCharacterProxy_GethkPosition() const;
-    void UpdateMaxVelocity(NiPoint3* direction, float timeStep);
+    void bhkCharacterController_SetVelocityModifier(NiPoint3* direction, float timeStep);
     void UpdateLargestAbsoluteThreshold(float angle, float impactStrength);
 };
 struct Source
@@ -567,13 +567,13 @@ struct Source
     unsigned int unk_0b8;
     unsigned int unk_0bc;
     Particle* particle;
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
     const ParticleVectorLocal_00c6f500* hkpCharacterProxy_getLinearVelocity();
 };
-extern void __cdecl FUN_00458620(NiPoint3* result, const ParticleVectorLocal_00c6f500* value);
+extern void __cdecl HK2NI_2(NiPoint3* result, const ParticleVectorLocal_00c6f500* value);
 extern float __cdecl BSMIN(float fTargetUpperBound, float value);
-extern float __cdecl BSMAX_00404010(float fTargetUpperBound, float value);
+extern float __cdecl BSMAX_2(float fTargetUpperBound, float value);
 struct ParticleController
 {
     unsigned int unk_000;
@@ -984,7 +984,7 @@ struct ControllerOwner : ControllerPrefix, ParticleController
     const ParticleVectorLocal_00c6f500* bhkCharacterProxy_GethkLinearVelocity() const;
 };
 extern const float DAT_01267bcc;
-void Particle::UpdateMaxVelocity(NiPoint3* direction, float timeStep)
+void Particle::bhkCharacterController_SetVelocityModifier(NiPoint3* direction, float timeStep)
 {
     ParticleVectorLocal_00c6f500 proposed;
     proposed.At(0) = direction->x * DAT_01267bcc;
@@ -999,7 +999,7 @@ void Particle::UpdateMaxVelocity(NiPoint3* direction, float timeStep)
     }
 }
 float __cdecl HK2NI(float);
-void __cdecl FUN_00458620(NiPoint3* result, const ParticleVectorLocal_00c6f500* value)
+void __cdecl HK2NI_2(NiPoint3* result, const ParticleVectorLocal_00c6f500* value)
 {
     result->x = HK2NI(float(ScalarValue((_mm_load_ss)(&value->At(0)))));
     result->y = HK2NI(float(ScalarValue((_mm_load_ss)(&value->At(1)))));
@@ -1015,9 +1015,9 @@ void __fastcall bhkCharacterListener_characterInteractionCallback_0(ParticleCont
 {
     ControllerOwner* owner;
     Particle* particle = source->particle;
-    source->FUN_00c90510();
+    source->hkReferencedObject_addReference();
     if (self->previousParticle)
-        self->previousParticle->FUN_00c905b0();
+        self->previousParticle->hkReferencedObject_removeReference();
     self->previousParticle = source;
     if (!particle)
         return;
@@ -1040,9 +1040,9 @@ void __fastcall bhkCharacterListener_characterInteractionCallback_0(ParticleCont
             speed += DAT_0102fc70;
         speed *= DAT_0109c9e0;
         normal.Mul(speed);
-        FUN_00458620(&adjusted, &normal);
+        HK2NI_2(&adjusted, &normal);
         particle->AddPush(normal);
-        particle->UpdateMaxVelocity(&adjusted, 0.01f);
+        particle->bhkCharacterController_SetVelocityModifier(&adjusted, 0.01f);
     }
     if (!(particle->flags & 1u))
         return;
@@ -1064,7 +1064,7 @@ void __fastcall bhkCharacterListener_characterInteractionCallback_0(ParticleCont
     if (current.NormalizeNonzero())
         angle = -otherNormal.Dot(current);
     scale *= angle;
-    scale = BSMAX_00404010(0.0f, BSMIN(1.0f, scale));
+    scale = BSMAX_2(0.0f, BSMIN(1.0f, scale));
     if (scale > 0.0f)
     {
         ParticleVectorLocal_00c6f500 side;

@@ -32,7 +32,7 @@ class RagDollData
   public:
     unsigned char count;
     TransformEntry* bones;
-    bool FindBoneIndex(NiNode*, unsigned int&);
+    bool UpdateNodeFromRagDollData(NiNode*, unsigned int&);
     void ReadFromActor(TESObjectREFR* apRef);
     void ReadFromRef(TESObjectREFR* apRef);
     bool ApplyToAnimationData(NiNode* apNode, unsigned int& auiIndex, unsigned int auiDepth);
@@ -50,10 +50,11 @@ bool NiMatrix3::operator!=(const NiMatrix3& matrix) const
 
 // Recursively applies stored bone translation and rotation to node and its children, advancing index while bones remain.
 // @fnv 0x004d9dc0
+// src: XBOX_DEBUG_PDB 0x82618648
 // pdb: RagDollData::UpdateNodeFromRagDollData | RagDollData.obj | debug, call graph, high
 // pdb params: apNode, aiBoneIndex
 // pdb locals: bretval, icount, UpdateData, pcol, iboneID, rot, i, pav, pnode
-bool RagDollData::FindBoneIndex(NiNode* apNode, unsigned int& aiBoneIndex)
+bool RagDollData::UpdateNodeFromRagDollData(NiNode* apNode, unsigned int& aiBoneIndex)
 {
     bool result = true;
     if (apNode && aiBoneIndex < count)
@@ -69,22 +70,22 @@ bool RagDollData::FindBoneIndex(NiNode* apNode, unsigned int& aiBoneIndex)
             apNode->NiAVObject_SetTranslate(bones[aiBoneIndex].translate);
             NiMatrix3 rotation;
             rotation.FromEulerAnglesXYZ(bones[aiBoneIndex].rotate.x, bones[aiBoneIndex].rotate.y, bones[aiBoneIndex].rotate.z);
-            apNode->SetRotate_0043fa80(&rotation);
+            apNode->NiAVObject_SetRotate(&rotation);
             collision->bhkNiCollisionObject_SetReset(true);
             reinterpret_cast<RagdollCollisionUpdate>((*reinterpret_cast<void***>(collision))[0xb0 / 4])(collision, 1, 0, 0);
             ++aiBoneIndex;
         }
         NiUpdateData update(0.0f, false, false);
         apNode->UpdateWorldData(update);
-        unsigned int children = apNode->FUN_0043b480();
+        unsigned int children = apNode->NiNode_GetArrayCount();
         for (unsigned int i = 0; i < children; ++i)
         {
             NiNode* childNode;
             {
-                NiAVObject* child = apNode->FUN_0043b4a0(i);
+                NiAVObject* child = apNode->NiNode_GetAt(i);
                 childNode = child ? child->IsSceneNode() : 0;
             }
-            if (childNode && !FindBoneIndex(childNode, aiBoneIndex))
+            if (childNode && !UpdateNodeFromRagDollData(childNode, aiBoneIndex))
                 result = false;
             if (aiBoneIndex >= count)
                 break;
@@ -117,14 +118,14 @@ struct CFilter
     unsigned int iFilter;
 };
 typedef char _sizecheck_CFilter[sizeof(CFilter) == 4 ? 1 : -1];
-struct FUN_004d9da0_shell : public CFilter
+struct CFilter_View11 : public CFilter // src: XBOX_DEBUG_PDB 0x82618630 (confidence: medium) (old: FUN_004d9da0_shell)
 {
     unsigned int CFilter_GetPart();
 };
 
 // @fnv 0x004d9da0
 // src: XBOX_PDB 0x004d9da0
-unsigned int FUN_004d9da0_shell::CFilter_GetPart()
+unsigned int CFilter_View11::CFilter_GetPart()
 {
     return (iFilter >> 8) & 0x1f;
 }
@@ -185,10 +186,10 @@ unsigned char RagDollData_CountRagDollBones(NiNode* apNode)
     {
         if (bhkNiCollisionObject_GetbhkNiCollisionObject(apNode))
             ++count;
-        unsigned int total = apNode->FUN_0043b480();
+        unsigned int total = apNode->NiNode_GetArrayCount();
         for (unsigned int i = 0; i < total; ++i)
         {
-            NiAVObject* object = apNode->FUN_0043b4a0(i);
+            NiAVObject* object = apNode->NiNode_GetAt(i);
             NiNode* child = object ? object->IsSceneNode() : 0;
             if (child)
                 count += RagDollData_CountRagDollBones(child);
@@ -204,7 +205,7 @@ public:
     bool GetChunkData();
 };
 namespace fnv_004d94a0 {
-struct FUN_004d94a0_shell : public RagDollData
+struct RagDollData_View6 : public RagDollData // src: XBOX_RETAIL_PDB 0x8230e410 (old: FUN_004d94a0_shell)
 {
     bool LoadRagdollChunk(TESFile*);
 };
@@ -218,30 +219,30 @@ struct FUN_004d9280
 {
     void EndianSwap();
 };
-struct FUN_0055a400 : FUN_004d9280
+struct OBJ_REFR : FUN_004d9280 // src: XBOX_DEBUG_PDB 0x826e22c8 (old: FUN_0055a400)
 {
     char pad[0x1c];
-    FUN_0055a400();
+    OBJ_REFR();
 };
 // @fnv 0x004d94a0
 // pdb: RagDollData::Load | RagDollData.obj | debug, object-file run extension, low
 // pdb params: apFile
 // pdb locals: bretval, isize, I
-bool FUN_004d94a0_shell::LoadRagdollChunk(TESFile* apFile)
+bool RagDollData_View6::LoadRagdollChunk(TESFile* apFile)
 {
     bool bretval = false;
     if (apFile->GetChunkID() == 0x44475258)
     {
         unsigned int isize = apFile->GetChunkSize();
-        *(unsigned char*)this = isize / sizeof(FUN_0055a400);
+        *(unsigned char*)this = isize / sizeof(OBJ_REFR);
         if (isize % *(unsigned char*)this == 0)
         {
-            *(FUN_0055a400**)((char*)this + 4) = new FUN_0055a400[*(unsigned char*)this];
-            apFile->GetChunkData(*(FUN_0055a400**)((char*)this + 4), isize);
+            *(OBJ_REFR**)((char*)this + 4) = new OBJ_REFR[*(unsigned char*)this];
+            apFile->GetChunkData(*(OBJ_REFR**)((char*)this + 4), isize);
             if (((TESFileAccessor_ragdolldata*)apFile)->GetChunkData())
             {
                 for (unsigned int I = 0; I < *(unsigned char*)this; I++)
-                    (*(FUN_0055a400**)((char*)this + 4))[I].EndianSwap();
+                    (*(OBJ_REFR**)((char*)this + 4))[I].EndianSwap();
             }
             bretval = true;
         }
@@ -263,31 +264,31 @@ bool FUN_004d94a0_shell::LoadRagdollChunk(TESFile* apFile)
 }
 }  // namespace fnv_004d94a0
 
-struct Call_439090
+struct NiPoint3_View179 // src: XBOX_DEBUG_PDB 0x824f79f0 (old: Call_439090)
 {
-    bool operator==(const Call_439090& a) const;
+    bool operator==(const NiPoint3_View179& a) const;
 };
 
 int _memcmp(const void*, const void*, unsigned int);
 
-struct FUN_004d9780_shell
+struct RagDollData_View8 // src: XBOX_DEBUG_PDB 0x82617d68 (old: FUN_004d9780_shell)
 {
     unsigned char m_ucValue;
     TransformEntry* m_pTransformEntry;
-    bool RagDollData_Compare(FUN_004d9780_shell* apCompare);
+    bool RagDollData_Compare(RagDollData_View8* apCompare);
 };
 
 // @fnv 0x004d9780
 // src: XBOX_PDB 0x004d9780
 // pdb: RagDollData::Compare | RagDollData.obj | debug, upstream name already matches, high
 // pdb params: apCompare
-bool FUN_004d9780_shell::RagDollData_Compare(FUN_004d9780_shell* apCompare)
+bool RagDollData_View8::RagDollData_Compare(RagDollData_View8* apCompare)
 {
     if (!apCompare)
         return true;
     if (m_ucValue != apCompare->m_ucValue)
         return true;
-    if (*(Call_439090*)((char*)this + 8) == *(Call_439090*)((char*)apCompare + 8))
+    if (*(NiPoint3_View179*)((char*)this + 8) == *(NiPoint3_View179*)((char*)apCompare + 8))
         return true;
     if (m_ucValue && _memcmp(m_pTransformEntry, apCompare->m_pTransformEntry, m_ucValue * 0x1c))
         return true;
@@ -305,7 +306,7 @@ struct DoorTeleportLoadData
     DoorTeleportLoadData();
 };
 
-struct FUN_004d9670_shell
+struct RagDollData_View7 // src: XBOX_RETAIL_PDB 0x8230e0c8 (old: FUN_004d9670_shell)
 {
     // 12-byte block at +0x08 that FUN_004d9670 copies by value (3 dword moves); identity unknown
     struct Payload0C
@@ -319,7 +320,7 @@ struct FUN_004d9670_shell
     DoorTeleportLoadData* items;
     Payload0C data;
 
-    void RagDollData_Copy(const FUN_004d9670_shell* apCopy);
+    void RagDollData_Copy(const RagDollData_View7* apCopy);
 };
 
 // Copies count, data and the items array from source into this object, reallocating the items buffer.
@@ -327,7 +328,7 @@ struct FUN_004d9670_shell
 // src: COMMUNITY 0x004d9670
 // pdb: RagDollData::Copy | RagDollData.obj | retail, upstream name already matches, high
 // pdb params: apCopy
-void FUN_004d9670_shell::RagDollData_Copy(const FUN_004d9670_shell* apCopy)
+void RagDollData_View7::RagDollData_Copy(const RagDollData_View7* apCopy)
 {
     if (apCopy)
     {
@@ -351,31 +352,31 @@ struct FUN_004d93c0_bone
     void EndianSwap();
 };
 
-struct FUN_004d93c0_name
+struct NiPoint3_View197 // src: XBOX_DEBUG_PDB 0x824f79f0 (old: FUN_004d93c0_name)
 {
     unsigned int m_00;
     unsigned int m_04;
     bool Matches(const char* name);
 };
 
-struct FUN_004d93c0_cls
+struct RagDollData_View5 // src: XBOX_RETAIL_PDB 0x8230e258 (old: FUN_004d93c0_cls)
 {
     unsigned char m_uiItemCount;
     FUN_004d93c0_bone* m_kBones;
-    FUN_004d93c0_name m_name;
+    NiPoint3_View197 m_name;
     void RagDollData_Save();
 };
 
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(unsigned int tag, void* p, unsigned int size);
-void __cdecl TESForm_AddChunkArray_00485710(unsigned int aeChunkID, void* apData, unsigned int aiCount);
+void __cdecl TESForm_AddChunkArray_2(unsigned int aeChunkID, void* apData, unsigned int aiCount);
 extern char DAT_011f426c[];
 
 // @fnv 0x004d93c0
 // src: COMMUNITY 0x004d93c0
 // pdb: RagDollData::Save | RagDollData.obj | retail, upstream name already matches, high
 // pdb locals: i
-void FUN_004d93c0_cls::RagDollData_Save()
+void RagDollData_View5::RagDollData_Save()
 {
     if (m_uiItemCount != 0)
     {
@@ -397,7 +398,7 @@ void FUN_004d93c0_cls::RagDollData_Save()
     }
     if (m_name.Matches(DAT_011f426c))
     {
-        TESForm_AddChunkArray_00485710(0x42475258, &m_name, 3);
+        TESForm_AddChunkArray_2(0x42475258, &m_name, 3);
     }
 }
 
@@ -470,7 +471,7 @@ bool RagDollRefUpdater::RagDollData_UpdateReferenceFromData(TESObjectREFR* apRef
                 ((NiMatrix3Cmp&)p3D2->NiAVObject_GetRotate_006a9540()).NotEqual(apRef->GetRotation()))
             {
                 p3D2->NiAVObject_SetTranslate(*static_cast<const TESObjectREFR*>(apRef)->GetPos());
-                p3D2->SetRotate_0043fa80(apRef->GetRotation());
+                p3D2->NiAVObject_SetRotate(apRef->GetRotation());
                 bhkNiCollisionObject_ResetSim(p3D2, true);
                 NiUpdateData kData6(0.0f, false, false);
                 p3D2->Update(kData6);
@@ -487,14 +488,15 @@ struct RagDollWalker
 {
     unsigned char count;
     TransformEntry* bones;
-    bool CollectBoneTransforms(NiNode* apNode, unsigned int& arIndex, bool abSet);
+    bool RagDollData_UpdateRagDollDataFromNode(NiNode* apNode, unsigned int& arIndex, bool abSet);
 };
 
 // @fnv 0x004d9bd0
+// src: XBOX_RETAIL_PDB 0x8230e668
 // pdb: RagDollData::UpdateRagDollDataFromNode | RagDollData.obj | retail, call graph, medium
 // pdb params: apNode, aiBoneIndex, abInit
 // pdb locals: bsuccess, icount, pcol, i, pav, pnode
-bool RagDollWalker::CollectBoneTransforms(NiNode* apNode, unsigned int& arIndex, bool abSet)
+bool RagDollWalker::RagDollData_UpdateRagDollDataFromNode(NiNode* apNode, unsigned int& arIndex, bool abSet)
 {
     bool bResult2 = true;
     if (apNode && arIndex < count)
@@ -515,14 +517,14 @@ bool RagDollWalker::CollectBoneTransforms(NiNode* apNode, unsigned int& arIndex,
                 bones[arIndex].rotate.x, bones[arIndex].rotate.y, bones[arIndex].rotate.z);
             arIndex++;
         }
-        unsigned int uiCount5 = apNode->FUN_0043b480();
+        unsigned int uiCount5 = apNode->NiNode_GetArrayCount();
         for (unsigned int i3 = 0; i3 < uiCount5; i3++)
         {
-            NiAVObject* pChild2 = apNode->FUN_0043b4a0(i3);
+            NiAVObject* pChild2 = apNode->NiNode_GetAt(i3);
             NiNode* pChildNode = pChild2 ? pChild2->IsSceneNode() : 0;
             if (pChildNode)
             {
-                if (!CollectBoneTransforms(pChildNode, arIndex, abSet))
+                if (!RagDollData_UpdateRagDollDataFromNode(pChildNode, arIndex, abSet))
                 {
                     bResult2 = false;
                 }
@@ -569,21 +571,22 @@ extern NiPoint3 _NiPoint3_ZERO;
 
 
 
-struct FUN_004da230_shell
+struct RagDollData_View9 // src: XBOX_RETAIL_PDB 0x8230eb00 (old: FUN_004da230_shell)
 {
     unsigned int unk00;
     unsigned int unk04;
     NiPoint3 position;
-    void UpdateNodeFromPosition(TESObjectREFR* apRef);
+    void UpdateBip01NodeFromRagdollData(TESObjectREFR* apRef);
 };
 
 // @fnv 0x004da230
+// src: XBOX_RETAIL_PDB 0x8230eb00
 // pdb: RagDollData::UpdateBip01NodeFromRagdollData | RagDollData.obj | retail, object-file run extension, high
 // pdb params: apRef
 // pdb locals: pnode, p3d, pbip, UpdateData, rot
-void FUN_004da230_shell::UpdateNodeFromPosition(TESObjectREFR* apRef)
+void RagDollData_View9::UpdateBip01NodeFromRagdollData(TESObjectREFR* apRef)
 {
-    if (reinterpret_cast<Call_439090&>(position) == reinterpret_cast<Call_439090&>(_NiPoint3_ZERO))
+    if (reinterpret_cast<NiPoint3_View179&>(position) == reinterpret_cast<NiPoint3_View179&>(_NiPoint3_ZERO))
     {
         NiAVObject* pContainer;
         NiNode* pNode;
@@ -598,7 +601,7 @@ void FUN_004da230_shell::UpdateNodeFromPosition(TESObjectREFR* apRef)
             {
                 NiMatrix3 rotation;
                 rotation.FromEulerAnglesXYZ(position.x, position.y, position.z);
-                node->SetRotate_0043fa80(&rotation);
+                node->NiAVObject_SetRotate(&rotation);
                 NiUpdateData update(0.0f, false, false);
                 node->UpdateWorldData(update);
             }
@@ -617,15 +620,16 @@ struct RagDollBoneInit : public TransformEntry
 class RagDollDataInit : public RagDollData
 {
   public:
-    void InitFromRef(TESObjectREFR* apRef);
+    void RagDollData_CreateRagDollBoneArray(TESObjectREFR* apRef);
 };
 
 // Initializes ragdoll bone data from a reference's 3D node, collecting bone transforms and warning on failure.
 // @fnv 0x004da010
+// src: XBOX_RETAIL_PDB 0x8230ef98
 // pdb: RagDollData::CreateRagDollBoneArray | RagDollData.obj | retail, call graph, high
 // pdb params: apRef
 // pdb locals: pav, pnode, ibone
-void RagDollDataInit::InitFromRef(TESObjectREFR* apRef)
+void RagDollDataInit::RagDollData_CreateRagDollBoneArray(TESObjectREFR* apRef)
 {
     count = 0;
     delete[] bones;
@@ -638,7 +642,7 @@ void RagDollDataInit::InitFromRef(TESObjectREFR* apRef)
         {
             bones = new RagDollBoneInit[count];
             unsigned int uiIndex = 0;
-            if (!((RagDollWalker*)this)->CollectBoneTransforms(pNode, uiIndex, true))
+            if (!((RagDollWalker*)this)->RagDollData_UpdateRagDollDataFromNode(pNode, uiIndex, true))
                 FNV_Warning("HAVOK: Failed to initialize RagDollData.");
         }
     }

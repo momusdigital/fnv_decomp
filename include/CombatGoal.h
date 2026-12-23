@@ -38,8 +38,8 @@ public:
     CombatGoal(int eType);
     ~CombatGoal();
 
-    void FUN_0097ade0(int state, int value);
-    void FUN_00984390(int state, int value);
+    void CombatAction_AddExecutionCondition(int state, int value);
+    void CombatAction_AddPrecondition(int state, int value);
     void SetProcedureType(int type);
     void* DestroyIfFlagged(unsigned int flags);
     int DestroyIfFlagged(int flags);

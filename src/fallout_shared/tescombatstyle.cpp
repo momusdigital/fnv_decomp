@@ -58,17 +58,17 @@ bool TESCombatStyle::Load(TESFile* apFile)
             break;
         case 0x44545343:
             apFile->GetChunkData(&Data, 0x5c);
-            if (((TESFileExtra*)apFile)->FUN_00401680())
+            if (((TESFileExtra*)apFile)->TESFile_QEndian())
                 Data.SwapEndianFields();
             break;
         case 0x44415343:
             apFile->GetChunkData(&AdvancedData, 0x54);
-            if (((TESFileExtra*)apFile)->FUN_00401680())
+            if (((TESFileExtra*)apFile)->TESFile_QEndian())
                 SwapUInt32ChunkData(&AdvancedData);
             break;
         case 0x44535343:
             apFile->GetChunkData(&m_kUnsignedIntArray16, 0x40);
-            if (((TESFileExtra*)apFile)->FUN_00401680())
+            if (((TESFileExtra*)apFile)->TESFile_QEndian())
             {
                 UnsignedIntArray16 saved;
                 unsigned int size = apFile->GetChunkSize();
@@ -103,10 +103,11 @@ struct CombatStyleFormArgument
 bool __fastcall CompareCombatStyleBase(TESCombatStyle* apCompare, void*, TESCombatStyle* other);
 
 // @fnv 0x00505550
+// src: XBOX_RETAIL_PDB 0x8232e020
 // pdb: TESCombatStyle::Compare | TESCombatStyle.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool __fastcall IsCombatStyleDifferent(TESCombatStyle* self, CombatStyleFormArgument apCompare)
+bool __fastcall TESCombatStyle_Compare(TESCombatStyle* self, CombatStyleFormArgument apCompare)
 {
     TESCombatStyle* pcomp = dynamic_cast<TESCombatStyle*>(apCompare.form);
     if (!pcomp)

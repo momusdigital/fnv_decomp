@@ -41,10 +41,11 @@ void __cdecl hkpSimpleContactConstraintAtomUtil_copyContents(D92740Block* dst, D
 int __cdecl RoundUpToBucketSize(int sizeClass);
 
 // @fnv 0x00d92740
+// src: XBOX_RETAIL_PDB 0x82a83860
 // pdb: hkpSimpleContactConstraintAtomUtil::optimizeCapacity | hkpConstraintAtomUtil.obj | retail, object-file run extension, low
 // pdb params: oldAtom_mightGetDeallocated, numFreeElemsLeft, atomReallocated
 // pdb locals: assertBuf, ostr
-D92740Block* __cdecl ShrinkBlockIfSparse(D92740Block* block, int numToAdd, bool* pbResized)
+D92740Block* __cdecl hkpSimpleContactConstraintAtomUtil_optimizeCapacity(D92740Block* block, int numToAdd, bool* pbResized)
 {
     if ((block->m_iAllocatedCount + numToAdd) * 2 <= block->m_pRayCursor)
     {

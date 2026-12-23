@@ -13,9 +13,9 @@ class SaveLoadChangeHistory
     BSSimpleArray<char*, 1024> Notes;  // +0x0, 16 bytes
     void BGSSaveLoadHistory_Load(SaveLoadFile* apFile);
     void Init();
-    bool MatchesHistory(SaveLoadChangeHistory* history);
+    bool BGSSaveLoadGame_IsFormIDInUse(SaveLoadChangeHistory* history);
     void AddNote(const char* format, ...);
-    void AddNoteWithArguments(const char* format, char* arguments);
+    void BGSSaveLoadHistory_AddNoteVarArgs(const char* format, char* arguments);
     // SaveLoadChangeHistory
     // void __cdecl SaveLoadChangeHistory::*()
     // void __cdecl SaveLoadChangeHistory::*()

@@ -476,7 +476,7 @@ unsigned short ArmorSaveGame::GetSaveSize(unsigned int aiFlags)
 void ArmorSaveGame::SaveGame(unsigned int aiFlags)
 {
     reinterpret_cast<FormSaveGame*>(this)->SaveGame(aiFlags);
-    reinterpret_cast<TESValueForm*>((char*)this + 0x58)->SaveGame_0048e9e0(aiFlags);
+    reinterpret_cast<TESValueForm*>((char*)this + 0x58)->TESValueForm_SaveGame(aiFlags);
 }
 
 // @fnv 0x00516070
@@ -485,7 +485,7 @@ void ArmorSaveGame::SaveGame(unsigned int aiFlags)
 void ArmorSaveGame::LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     reinterpret_cast<FormSaveGame*>(this)->LoadGame(aiFlags, aiCurrentFlags);
-    reinterpret_cast<TESValueForm*>((char*)this + 0x58)->LoadGame_0048ea10(aiFlags, aiCurrentFlags);
+    reinterpret_cast<TESValueForm*>((char*)this + 0x58)->TESValueForm_LoadGame(aiFlags, aiCurrentFlags);
 }
 
 // @fnv 0x005129f0
@@ -503,8 +503,8 @@ TESObjectARMO::~TESObjectARMO()
 
 bool TESForm_QEndianSwapOnSave();
 void AppendChunk(unsigned int, void*, unsigned int);
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
-struct FUN_004855a0_shell
+void TESForm_AddChunk_4(unsigned int, unsigned int);
+struct TESForm_View7 // src: XBOX_RETAIL_PDB 0x822cbdd8 (old: FUN_004855a0_shell)
 {
     void BeginFormRecord();
     void FinishFormRecord();
@@ -539,12 +539,12 @@ struct FoleyNode : BSSimpleList<SoundDescriptor*>
     SoundDescriptor*& FUN_006815c0();
     FoleyNode* FUN_00726070();
 };
-struct FUN_00513d60
+struct TutorialMenu_View // src: XBOX_RETAIL_PDB 0x825a58c0 (old: FUN_00513d60)
 {
     unsigned int formID;
     unsigned char soundType;
     int value;
-    FUN_00513d60();
+    TutorialMenu_View();
     void FUN_00483710();
 };
 struct ArmorSerializer : TESObjectARMO
@@ -557,8 +557,8 @@ struct ArmorSerializer : TESObjectARMO
 // pdb locals: tint, tList, fsnd, tsnd
 void ArmorSerializer::Save()
 {
-    ((FUN_004855a0_shell*)this)->BeginFormRecord();
-    TESFullName::Save_00487010();
+    ((TESForm_View7*)this)->BeginFormRecord();
+    TESFullName::TESFullName_Save();
     TESScriptableForm::Save();
     TESEnchantableForm::Save();
     reinterpret_cast<BipedModelSerialization*>(((char*)this + 0x70))->TESBipedModelForm_Save();
@@ -567,19 +567,19 @@ void ArmorSerializer::Save()
     reinterpret_cast<BipedModelListSerialization*>(((char*)this + 0x164))->BGSBipedModelList_Save();
     BGSEquipType::Save();
     reinterpret_cast<PickupPutdownSerialization*>(((char*)this + 0x16C))->BGSPickupPutdownSounds_Save();
-    ((FUN_004855a0_shell*)this)->TESForm_SaveData();
+    ((TESForm_View7*)this)->TESForm_SaveData();
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<ArmorDataEndian*>(&data)->OBJ_WEAP_CRITICAL_Endian();
     AppendChunk(0x4d414e44, &data, sizeof(data));
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<ArmorDataEndian*>(&data)->OBJ_WEAP_CRITICAL_Endian();
-    TESForm_AddChunk_00485910(0x4d414e42, m_bUsesSoundList ? 1 : 0);
+    TESForm_AddChunk_4(0x4d414e42, m_bUsesSoundList ? 1 : 0);
     if (!m_bUsesSoundList)
     {
         if (m_pSoundSourceArmor)
         {
             unsigned int formID = ((RefObj*)m_pSoundSourceArmor)->_ref_0084e3a0();
-            TESForm_AddChunk_00485910(0x4d414e54, formID);
+            TESForm_AddChunk_4(0x4d414e54, formID);
         }
     }
     else if (m_pPickupPutdownSoundList)
@@ -591,7 +591,7 @@ void ArmorSerializer::Save()
             node = node->FUN_00726070();
             if (sound && sound->SoundAssetTmp)
             {
-                FUN_00513d60 saved;
+                TutorialMenu_View saved;
                 saved.formID = ((RefObj*)sound->SoundAssetTmp)->_ref_0084e3a0();
                 saved.soundType = sound->layoutPadding4[0];
                 saved.value = sound->eType;
@@ -603,7 +603,7 @@ void ArmorSerializer::Save()
             }
         }
     }
-    ((FUN_004855a0_shell*)this)->FinishFormRecord();
+    ((TESForm_View7*)this)->FinishFormRecord();
 }
 
 void* __cdecl operator new(unsigned int);

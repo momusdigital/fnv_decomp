@@ -47,7 +47,7 @@ class ImageSpaceTexture
     void CreateRenderTargetTexture(BSTextureManager::RenderTargetType aeType); // 0x00ba3840
     void ImageSpaceTexture_BorrowRenderedTexture(unsigned int aeType);                  // 0x00ba3840
     void ImageSpaceTexture_ClearTexture();                                   // 0x00ba38b0 release texture, clear fields
-    void InitializeFields_00ba3940(ImageSpaceTexture* other);           // 0x00ba3940 copy (operator=)
+    void ImageSpaceTexture_OperatorAssign(ImageSpaceTexture* other);           // 0x00ba3940 copy (operator=)
     void AddRenderedTexture();                             // 0x00ba39a0 hand the rendered texture back
     void ImageSpaceTexture_ReturnRenderedTexture();                                   // 0x00ba39a0
 };

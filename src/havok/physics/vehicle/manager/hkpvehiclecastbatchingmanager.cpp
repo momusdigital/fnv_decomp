@@ -3,15 +3,15 @@
 
 #include "havok/hkpVehicleCastBatchingManager.h"
 
-struct FUN_00e37940_Item
+struct hkpVehicleInstance_View4 // src: XBOX_RETAIL_PDB 0x82b4a908 (old: FUN_00e37940_Item)
 {
     void hkpVehicleInstance_updateBeforeCollisionDetection();
 };
-struct FUN_00e42910_List
+struct hkpVehicleCastBatchingManager_View3 // src: XBOX_RETAIL_PDB 0x82b58248 (old: FUN_00e42910_List)
 {
     unsigned int unk00;
     unsigned int unk04;
-    FUN_00e37940_Item** items;
+    hkpVehicleInstance_View4** items;
     int count;
     void hkpVehicleCastBatchingManager_updateBeforeCollisionDetection();
 };
@@ -19,7 +19,7 @@ struct FUN_00e42910_List
 // @fnv 0x00e42910
 // src: HAVOK_LIB 0x00e42910
 // pdb: hkpVehicleCastBatchingManager::updateBeforeCollisionDetection | hkpVehicleCastBatchingManager.obj | retail, upstream name already matches, high
-void FUN_00e42910_List::hkpVehicleCastBatchingManager_updateBeforeCollisionDetection()
+void hkpVehicleCastBatchingManager_View3::hkpVehicleCastBatchingManager_updateBeforeCollisionDetection()
 {
     int countSnapshot = count;
     for (int index = 0; index < countSnapshot; ++index)

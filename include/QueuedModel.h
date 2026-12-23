@@ -9,5 +9,5 @@ public:
     virtual void GenerateKey() override;
     virtual void DispatchToManager() override;
     virtual void OnChildCompletion() override;
-    virtual void vf12();
+    virtual void SetMapName();
 };

@@ -48,6 +48,6 @@ extern PlayerCharacter* g_thePlayer;
 #include "../../include/DEFAULT_OBJECT.h"
 #include "../../include/BGSDefaultObjectManager.h"
 #include "../../include/BSAudio.h"
-extern MediaLocationController* DAT_011dd374;
-extern MediaLocationController* DAT_011dd378;
+extern MediaLocationController* FalloutAudioMedia_pCurrentMediaController; // src: XBOX_RETAIL_PDB 0x830765bc (old: DAT_011dd374)
+extern MediaLocationController* FalloutAudioMedia_pCurrentBattleMediaSet; // src: XBOX_RETAIL_PDB 0x830765c0 (old: DAT_011dd378)
 #endif

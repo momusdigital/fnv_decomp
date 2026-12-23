@@ -116,10 +116,10 @@ extern void* DAT_011f38cc;
 
 void __cdecl CreateVertexRecords();
 void __cdecl Runtime_ApplyAnimationsToTarget();
-void __cdecl Runtime_UpdateState_00a2a7b0();
+void __cdecl NiLinFloatKey_Copy();
 void __cdecl AllocateTempArray();
 void __cdecl NiStepPosKey_DeleteArray();
-void __cdecl NiStepPosKey_InterpolateD1_RegisterSevenKeyHandlers(int, int);
+void __cdecl NiStepPosKey_RegisterSupportedFunctions(int, int);
 
 // If not already initialized, marks it initialized, stores five function pointers into globals, sets a byte to 0x10, calls FUN_00a2d5b0(1, 5), and returns 1.
 // @fnv 0x00a2d610
@@ -132,17 +132,17 @@ int __cdecl NiStepPosKey_RegisterLoader()
     DAT_011f369b = true;
     DAT_011f3ddc = (void*)&CreateVertexRecords;
     DAT_011f3a7c = (void*)&Runtime_ApplyAnimationsToTarget;
-    DAT_011f39ec = (void*)&Runtime_UpdateState_00a2a7b0;
+    DAT_011f39ec = (void*)&NiLinFloatKey_Copy;
     DAT_011f395c = (void*)&AllocateTempArray;
     DAT_011f38cc = (void*)&NiStepPosKey_DeleteArray;
     DAT_011f3763 = 0x10;
-    NiStepPosKey_InterpolateD1_RegisterSevenKeyHandlers(1, 5);
+    NiStepPosKey_RegisterSupportedFunctions(1, 5);
     return 1;
 }
 
-extern int DAT_01096114;
-extern int DAT_0109618c;
-extern int DAT_01096284;
+extern int NiTFixedStringMapBase_vftable; // src: EXE 0x01096114 (old: DAT_01096114)
+extern int NiTFixedStringMap_vftable; // src: EXE 0x0109618c (old: DAT_0109618c)
+extern int NiDefaultAVObjectPalette_vftable; // src: EXE 0x01096284 (old: DAT_01096284)
 
 void __fastcall _Call_a5d3a0(void*);
 void* __cdecl _NiMalloc(unsigned int);
@@ -151,13 +151,13 @@ void __fastcall ResetAndFillFromScenegraph(void*);
 
 __forceinline void init_map(int* map, int size)
 {
-    map[0] = reinterpret_cast<int>(&DAT_01096114);
+    map[0] = reinterpret_cast<int>(&NiTFixedStringMapBase_vftable);
     map[1] = size;
     map[3] = 0;
     void* mem = _NiMalloc(size * 4);
     map[2] = reinterpret_cast<int>(mem);
     _fnv_zlib_memset(mem, 0, map[1] * 4);
-    map[0] = reinterpret_cast<int>(&DAT_0109618c);
+    map[0] = reinterpret_cast<int>(&NiTFixedStringMap_vftable);
 }
 
 // @fnv 0x00a2ed80
@@ -167,7 +167,7 @@ __forceinline void init_map(int* map, int size)
 int* __fastcall NiDefaultAVObjectPalette_NiDefaultAVObjectPalette(int* this_ptr, int, int arg1, int arg2)
 {
     _Call_a5d3a0(this_ptr);
-    this_ptr[0] = reinterpret_cast<int>(&DAT_01096284);
+    this_ptr[0] = reinterpret_cast<int>(&NiDefaultAVObjectPalette_vftable);
     init_map(this_ptr + 2, arg2);
     this_ptr[6] = arg1;
     ResetAndFillFromScenegraph(this_ptr);
@@ -210,51 +210,53 @@ void* __fastcall NiDefaultAVObjectPalette_GetAVObject(HashObj* pThis, int, const
     return 0;
 }
 
-extern int DAT_0109607c;
-extern int DAT_01096114;
-extern int DAT_0109618c;
-extern int DAT_01096284;
+extern int NiAVObjectPalette_vftable; // src: EXE 0x0109607c (old: DAT_0109607c)
+extern int NiTFixedStringMapBase_vftable; // src: EXE 0x01096114 (old: DAT_01096114)
+extern int NiTFixedStringMap_vftable; // src: EXE 0x0109618c (old: DAT_0109618c)
+extern int NiDefaultAVObjectPalette_vftable; // src: EXE 0x01096284 (old: DAT_01096284)
 
 __declspec(nothrow) void __cdecl _NiFreeAlias(void*);
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 
 
 struct NiObject_Helper
 {
-    void FUN_00a5d3d0();
+    void NiRefObject_Destructor();
 };
 
 // @fnv 0x00a2ee70
+// src: XBOX_RETAIL_PDB 0x82b90be0
 // pdb: NiDefaultAVObjectPalette::`scalar deleting destructor' | NiControllerManager.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a2ee70(int* pThis, int, unsigned int flags)
+void* __fastcall NiDefaultAVObjectPalette_ScalarDeletingDestructor(int* pThis, int, unsigned int flags)
 {
     int* pMap = pThis + 2;
-    *pThis = (int)&DAT_01096284;
-    *pMap = (int)&DAT_0109618c;
+    *pThis = (int)&NiDefaultAVObjectPalette_vftable;
+    *pMap = (int)&NiTFixedStringMap_vftable;
     reinterpret_cast<NiTFixedStringMap_NiAVObject___*>(pMap)->RemoveAll();
-    *pMap = (int)&DAT_01096114;
+    *pMap = (int)&NiTFixedStringMapBase_vftable;
     reinterpret_cast<NiTFixedStringMap_NiAVObject___*>(pMap)->RemoveAll();
     _NiFreeAlias(reinterpret_cast<void*>(pMap[2]));
-    *pThis = (int)&DAT_0109607c;
-    reinterpret_cast<NiObject_Helper*>(pThis)->FUN_00a5d3d0();
+    *pThis = (int)&NiAVObjectPalette_vftable;
+    reinterpret_cast<NiObject_Helper*>(pThis)->NiRefObject_Destructor();
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x1c);
+        NiMemObject_OperatorDelete(pThis, 0x1c);
     }
     return pThis;
 }
 
-void __fastcall NiTObjectArray_UpdateReferenceState_00a2ebb0(void* pThis);
-void __cdecl FUN_00aa1460(void* p, size_t size);
+void __fastcall NiControllerManager_Destructor(void* pThis);
+void __cdecl NiMemObject_OperatorDelete(void* p, size_t size);
 
 // @fnv 0x00a2ef80
+// src: XBOX_RETAIL_PDB 0x82b90cf8
 // pdb: NiControllerManager::`scalar deleting destructor' | NiControllerManager.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a2ef80(void* pThis, int, unsigned int flags)
+void* __fastcall NiControllerManager_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
-    NiTObjectArray_UpdateReferenceState_00a2ebb0(pThis);
+    NiControllerManager_Destructor(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x7c);
+        NiMemObject_OperatorDelete(pThis, 0x7c);
     }
     return pThis;
 }
@@ -300,8 +302,8 @@ struct CloneableObj
     virtual CloneableObj* MakeClone(CloningProcess* kCloning);
     long m_uiRefCount;
 
-    void FUN_00a6cfe0(NiControllerManager* pkDest, CloningProcess* kCloning);
-    bool AttachSeqToOwner(void* pkSequence, void* kName, int bStoreTargets);
+    void NiTimeController_CopyMembers(NiControllerManager* pkDest, CloningProcess* kCloning);
+    bool NiControllerManager_AddSequence(void* pkSequence, void* kName, int bStoreTargets);
 };
 
 // Clones the controller manager into pkDest: copies the flag at 0x68, clones each sequence and the palette, and updates reference counts.
@@ -312,7 +314,7 @@ struct CloneableObj
 // pdb locals: ui, pkSequence, pkNewSequence, bSuccess
 void NiControllerManager::CopyMembers(NiControllerManager* pkDest, CloningProcess* kCloning)
 {
-    ((CloneableObj*)this)->FUN_00a6cfe0(pkDest, kCloning);
+    ((CloneableObj*)this)->NiTimeController_CopyMembers(pkDest, kCloning);
     *(bool*)((char*)pkDest + 0x68) = *(bool*)((char*)this + 0x68);
 
     for (unsigned int ui = 0; ui < *(unsigned short*)((char*)this + 0x3e); ui++)
@@ -321,7 +323,7 @@ void NiControllerManager::CopyMembers(NiControllerManager* pkDest, CloningProces
         if (pkSequence)
         {
             CloneableObj* pkNewSequence = pkSequence->MakeClone(kCloning);
-            ((CloneableObj*)pkDest)->AttachSeqToOwner(pkNewSequence, &DAT_011f49e0, 0);
+            ((CloneableObj*)pkDest)->NiControllerManager_AddSequence(pkNewSequence, &DAT_011f49e0, 0);
         }
     }
 
@@ -438,8 +440,8 @@ inline NiTStringPointerMap<TVAL>::~NiTStringPointerMap()
 {}
 
 namespace fnv_00a2ebb0 {
-extern int DAT_0109619c;
-extern int DAT_01096184;
+extern int NiControllerManager_vftable; // src: EXE 0x0109619c (old: DAT_0109619c)
+extern int NiTArray_vftable_29; // src: EXE 0x01096184 (old: DAT_01096184)
 void __cdecl NiFree(void*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RC
@@ -456,16 +458,16 @@ struct S450
 };
 struct S290
 {
-    void FUN_00a6d290();
+    void NiTimeController_Destructor();
 };
 
 // @fnv 0x00a2ebb0
-// src: GUESS 0x00a2ebb0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b907c8
 // pdb: NiControllerManager::~NiControllerManager | NiControllerManager.obj | debug, call graph, medium
-void __fastcall NiTObjectArray_UpdateReferenceState_00a2ebb0(char* self)
+void __fastcall NiControllerManager_Destructor(char* self)
 {
     char* b = self + 0x34;
-    *(void**)self = &DAT_0109619c;
+    *(void**)self = &NiControllerManager_vftable;
     reinterpret_cast<NiTObjectArray<NiPointer<NiControllerSequence> >*>(b)->RemoveAll();
     S450* p = *(S450**)(self + 0x64);
     *(int*)(self + 0x74) = 0;
@@ -481,28 +483,28 @@ void __fastcall NiTObjectArray_UpdateReferenceState_00a2ebb0(char* self)
     ReleaseObjectArray(*(void**)(self + 0x6c));
     ((SequenceStringMap*)(self + 0x50))->SequenceStringMap::~NiTStringTemplateMap();
     NiFree(*(void**)(self + 0x44));
-    *(void**)b = &DAT_01096184;
+    *(void**)b = &NiTArray_vftable_29;
     ReleaseObjectArray(*(void**)(b + 4));
-    ((S290*)self)->FUN_00a6d290();
+    ((S290*)self)->NiTimeController_Destructor();
 }
 }  // namespace fnv_00a2ebb0
 
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI NiControllerManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83104c3c (old: DAT_011f36ac)
 // @fnv 0x00a2ec40
 // src: COMMUNITY 0x00a2ec40
 const NiRTTI* __cdecl NiControllerManager_GetRTTI()
 {
-    return &DAT_011f36ac;
+    return &NiControllerManager_ms_RTTI;
 }
 
-struct GlobalObjectO2_00a7b610
+struct NiRTTI_View3 // src: XBOX_DEBUG_PDB 0x83953860 (old: GlobalObjectO2_00a7b610)
 {
     int x;
 };
-extern GlobalObjectO2_00a7b610 NiDefaultAVObjectPalette_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a04 (old: DAT_011f4a04/g_011f4a04/resetPaletteRTTI)
+extern NiRTTI_View3 NiDefaultAVObjectPalette_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a04 (old: DAT_011f4a04/g_011f4a04/resetPaletteRTTI)
 // @fnv 0x00a2ede0
 // src: COMMUNITY 0x00a2ede0
-GlobalObjectO2_00a7b610* __cdecl NiDefaultAVObjectPalette_GetRTTI()
+NiRTTI_View3* __cdecl NiDefaultAVObjectPalette_GetRTTI()
 {
     return &NiDefaultAVObjectPalette_ms_RTTI;
 }
@@ -539,7 +541,8 @@ __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern int EmptyFS;
 
 // @fnv 0x00a2f0c0
-bool __fastcall AttachSeqToOwner(NiControllerManager* pOwner, int edx, NiControllerSequence* s, int* name, NiControllerSequence* flag)
+// src: XBOX_RETAIL_PDB 0x82b90e48
+bool __fastcall NiControllerManager_AddSequence(NiControllerManager* pOwner, int edx, NiControllerSequence* s, int* name, NiControllerSequence* flag)
 {
     if (pOwner && s->m_pkOwnerManager)
         return false;
@@ -605,7 +608,7 @@ NiObject* __fastcall NiControllerManager_CreateClone(NiControllerManager* self, 
     NiObject* pkObject;
     if (mem)
     {
-        pkObject = (NiObject*)mem->FUN_00a2eed0();
+        pkObject = (NiObject*)mem->NiControllerManager_Constructor();
     }
     else
     {
@@ -647,23 +650,23 @@ void* __cdecl NiControllerManager_CreateObject()
 {
     BSFadeNode* p = (BSFadeNode*)BSFadeNode::operator new(0x7c);
     if (p)
-        return p->FUN_00a2eed0();
+        return p->NiControllerManager_Constructor();
     return 0;
 }
 
 namespace fnv_00a2eb40 {
 void _NiFreeAlias(void*);
 extern MemoryManager g_memoryManager;
-extern int DAT_01096114;
-extern int DAT_0109618c;
+extern int NiTFixedStringMapBase_vftable; // src: EXE 0x01096114 (old: DAT_01096114)
+extern int NiTFixedStringMap_vftable; // src: EXE 0x0109618c (old: DAT_0109618c)
 }  // namespace fnv_00a2eb40
 
 // @fnv 0x00a2eb40
 void* NiTFixedStringMap_NiAVObject___::Destroy(int auiFlags)
 {
-    *(void**)this = &fnv_00a2eb40::DAT_0109618c;
+    *(void**)this = &fnv_00a2eb40::NiTFixedStringMap_vftable;
     RemoveAll();
-    *(void**)this = &fnv_00a2eb40::DAT_01096114;
+    *(void**)this = &fnv_00a2eb40::NiTFixedStringMapBase_vftable;
     RemoveAll();
     fnv_00a2eb40::_NiFreeAlias(*(void**)((char*)this + 8));
     if (auiFlags & 1)
@@ -676,11 +679,11 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
-void __fastcall FUN_00a6d220(void*);
-extern void* DAT_0109619c;
-extern void* DAT_01096258;
+void __fastcall NiTimeController_Constructor(void*);
+extern void* NiControllerManager_vftable; // src: EXE 0x0109619c (old: DAT_0109619c)
+extern void* NiTObjectArray_vftable_5; // src: EXE 0x01096258 (old: DAT_01096258)
 extern void* DAT_01096124;
-extern void* DAT_01096260;
+extern void* NiTStringPointerMap_vftable; // src: EXE 0x01096260 (old: DAT_01096260)
 struct P03MM
 {
     void* Allocate(unsigned int);
@@ -732,7 +735,7 @@ inline void InitializeSequenceArray(NiTObjectArray<NiPointer<NiControllerSequenc
         array.m_pBase = (NiPointer<NiControllerSequence>*)_NiMalloc(array.m_usMaxSize * 4);
     else
         array.m_pBase = 0;
-    *(void***)&array = (void**)&DAT_01096258;
+    *(void***)&array = (void**)&NiTObjectArray_vftable_5;
 }
 inline void InitializeSequenceMap(NiTStringPointerMap<NiControllerSequence*>* map, unsigned int uiHashSize)
 {
@@ -742,7 +745,7 @@ inline void InitializeSequenceMap(NiTStringPointerMap<NiControllerSequence*>* ma
     map->m_ppkHashTable = (SequenceMapBase::EntryType**)_NiMalloc(uiHashSize * 4);
     fnv_zlib_memset(map->m_ppkHashTable, 0, map->m_uiHashSize * 4);
     map->m_bCopy = false;
-    *(void***)map = (void**)&DAT_01096260;
+    *(void***)map = (void**)&NiTStringPointerMap_vftable;
 }
 struct NiListStandin
 {
@@ -762,8 +765,8 @@ struct NiListStandin
 // pdb: NiControllerManager::NiControllerManager | NiControllerManager.obj | retail, object-file gap fill, high
 NiControllerManager* __fastcall NiControllerManager_NiControllerManager(NiControllerManager* self, int, NiObjectNET* pkTarget, bool bCumulative)
 {
-    FUN_00a6d220(self);
-    *(void***)self = (void**)&DAT_0109619c;
+    NiTimeController_Constructor(self);
+    *(void***)self = (void**)&NiControllerManager_vftable;
     InitializeSequenceArray(self->m_kSequenceArray, 0, 10);
     self->m_kPlayingSequences.m_pBase = 0;
     self->m_kPlayingSequences.m_uiAlloced = 0;
@@ -840,11 +843,11 @@ void __fastcall NiControllerManager_LinkObject(NiControllerManager* self, int, N
 }
 }  // namespace fnv_00a2f6e0
 
-extern int DAT_01096164;
-extern int DAT_01096144;
+extern int NiTStringTemplateMap_vftable_4; // src: EXE 0x01096164 (old: DAT_01096164)
+extern int NiTPointerMap_vftable_19; // src: EXE 0x01096144 (old: DAT_01096144)
 extern int DAT_01096124;
 
-void __cdecl _NiFree_00aa10f0(void* p);
+void __cdecl _NiFree_2(void* p);
 void __fastcall NiTPointerMap_RemoveAll_00b601a0(void* self);
 
 struct ItemBinding
@@ -856,7 +859,8 @@ struct ItemBinding
 };
 
 // @fnv 0x00a2e570
-NiControllerSequence* __fastcall FindItemByBindingId(NiControllerManager* self, int, int aiBindingId, bool abRequireFlag)
+// src: XBOX_RETAIL_PDB 0x82b90010
+NiControllerSequence* __fastcall NiControllerManager_FindControllerSequence(NiControllerManager* self, int, int aiBindingId, bool abRequireFlag)
 {
     unsigned int uiIndex = 0;
 
@@ -928,7 +932,7 @@ template <class T> inline void SerializeValue(NiStream& stream, const T& value)
     WriteStreamValue(stream.GetBinaryStream(), &value);
 }
 
-extern "C" void SaveTimeController();
+extern "C" void NiTimeController_SaveBinary();
 
 // Calls FUN_00a6d730, writes m_bFlag and m_usArraySize, saves link IDs for each non-null m_ppArray entry and for m_pkLast.
 // @fnv 0x00a2e9f0
@@ -938,7 +942,7 @@ extern "C" void SaveTimeController();
 // pdb locals: uiNumSequences, bCumulative, ui, pkSequence
 void __fastcall NiControllerManager_SaveBinary(NiControllerManager* self, int, NiStream& stream)
 {
-    ((void (__thiscall*)(NiTimeController*, NiStream&))&SaveTimeController)(self, stream);
+    ((void (__thiscall*)(NiTimeController*, NiStream&))&NiTimeController_SaveBinary)(self, stream);
     bool bFlag = self->m_bCumulative;
     SerializeValue(stream, bFlag);
     unsigned int uiSize = self->m_kSequenceArray.m_usSize;
@@ -952,7 +956,7 @@ void __fastcall NiControllerManager_SaveBinary(NiControllerManager* self, int, N
     stream.SaveLinkID(reinterpret_cast<const NiObject*>(self->m_spControllerManager.m_pObject));
 }
 
-void __stdcall FUN_00a6d5e0(NiAVObject*);
+void __stdcall NiTimeController_LoadBinary(NiAVObject*);
 struct SequenceNotifier
 {
     void* unk00;
@@ -966,7 +970,7 @@ struct SequenceNotifier
 // pdb locals: bCumulative
 void __fastcall NiControllerManager_LoadBinary(NiControllerManager* self, int, NiAVObject* source)
 {
-    FUN_00a6d5e0(source);
+    NiTimeController_LoadBinary(source);
     SequenceNotifier* notifier = *reinterpret_cast<SequenceNotifier**>(reinterpret_cast<char*>(source) + 0x24c);
     {
         int isActive = 1;
@@ -977,7 +981,7 @@ void __fastcall NiControllerManager_LoadBinary(NiControllerManager* self, int, N
     source->NiStream_ReadMultipleLinkIDs();
     if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(source) + 0xd8) >= 0x0a010068u)
     {
-        NiAVObjectPalette* replacement = source->FUN_00a64620();
+        NiAVObjectPalette* replacement = source->NiStream_ResolveLinkID();
         NiAVObjectPalette* old = self->m_spControllerManager.m_pObject;
         if (old != replacement)
         {
@@ -1516,7 +1520,7 @@ inline void NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<
 }
 
 namespace fnv_00a2f170 {
-extern const char* __cdecl FUN_00a5b690(const char*);
+extern const char* __cdecl NiGlobalStringTable_AddString(const char*);
 void* __cdecl AllocateSequence(unsigned int size) throw();
 // This constructor call must retain the fixed-string reference aliasing of the original.
 // The shared char-handle constructor has a noalias annotation that changes stack reuse here.
@@ -1532,7 +1536,7 @@ class S00a2f170_FS
     {}
     S00a2f170_FS& Make(const char* text) throw()
     {
-        m_pString = FUN_00a5b690(text);
+        m_pString = NiGlobalStringTable_AddString(text);
         return *this;
     }
     S00a2f170_FS(const S00a2f170_FS&) throw();
@@ -1712,14 +1716,14 @@ bool __stdcall NiControllerManager_BlendFromPose(NiControllerSequence* pkSequenc
     return pTarget->StartBlend(pkSequence, fDuration, fDestFrame, iPriority, 1.0f, 1.0f, 0);
 }
 
-struct FUN_00a2e1f0 : NiRefObject
+struct NiAVObjectPalette_View : NiRefObject // src: EXE 0x0109607c (old: FUN_00a2e1f0)
 {
-    virtual ~FUN_00a2e1f0();
+    virtual ~NiAVObjectPalette_View();
     static void operator delete(void*, unsigned int);
 };
 // The destructor body is empty.
 // @fnv 0x00a2e1f0
-FUN_00a2e1f0::~FUN_00a2e1f0()
+NiAVObjectPalette_View::~NiAVObjectPalette_View()
 {}
 
 namespace fnv_00a2eb80 {
@@ -1734,7 +1738,7 @@ inline NiTArray<T, TAlloc>::~NiTArray()
 template class NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence> > >;
 
 extern "C" void _ReadWriteBarrier(void);
-void* __cdecl _NiMalloc_00aa1070(unsigned int size) throw();
+void* __cdecl _NiMalloc_2(unsigned int size) throw();
 void* __cdecl FUN_00ec61c0(void* p, int value, unsigned int size) throw();
 
 struct MgrPoolStub
@@ -1774,30 +1778,30 @@ inline void InitializeSequenceMap(NiTStringPointerMap<NiControllerSequence*>* ma
 {
     map->m_uiHashSize = 0x25;
     map->m_kItemCount.m_uiCount = 0;
-    map->m_ppkHashTable = (SequenceMapBase::EntryType**)_NiMalloc_00aa1070(map->m_uiHashSize * 4);
+    map->m_ppkHashTable = (SequenceMapBase::EntryType**)_NiMalloc_2(map->m_uiHashSize * 4);
     FUN_00ec61c0(map->m_ppkHashTable, 0, map->m_uiHashSize * 4);
     map->m_bCopy = false;
 }
 
-extern int DAT_0109619c;
+extern int NiControllerManager_vftable; // src: EXE 0x0109619c (old: DAT_0109619c)
 
 // Constructs the controller manager and its sequence containers, then allocates its listener.
 // @fnv 0x00a2eed0
 // pdb: NiControllerManager::NiControllerManager | NiControllerManager.obj | retail, call graph, high
 NiControllerManager* __fastcall ConstructControllerManager(NiControllerManager* self) throw()
 {
-    fnv_00a2efa0::FUN_00a6d220(self);
-    *(void**)self = &DAT_0109619c;
+    fnv_00a2efa0::NiTimeController_Constructor(self);
+    *(void**)self = &NiControllerManager_vftable;
     _ReadWriteBarrier();
     NiTObjectArray<NiPointer<NiControllerSequence> >* array = &self->m_kSequenceArray;
     ClearSequenceArrayStorage(*array);
     _ReadWriteBarrier();
-    *(void**)array = &fnv_00a2efa0::DAT_01096258;
+    *(void**)array = &fnv_00a2efa0::NiTObjectArray_vftable_5;
     InitializeSequenceArrayTail(self);
     NiTStringPointerMap<NiControllerSequence*>* map = &self->m_kStringMap;
     *(void**)map = &fnv_00a2efa0::DAT_01096124;
     InitializeSequenceMap(map);
-    *(void**)map = &fnv_00a2efa0::DAT_01096260;
+    *(void**)map = &fnv_00a2efa0::NiTStringPointerMap_vftable;
     *(volatile bool*)&self->m_bCumulative = false;
     _ReadWriteBarrier();
     volatile MgrBlendSet& sequences = *(volatile MgrBlendSet*)&self->m_kSequenceSet;

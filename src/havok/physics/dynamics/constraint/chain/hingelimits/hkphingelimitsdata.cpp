@@ -30,8 +30,8 @@ void __stdcall InitHingeLimitsData(const char* a, hkHingeLimitsData* pHingeLimit
 }
 
 // @fnv 0x00d52fb0
-// src: GUESS 0x00d52fb0 (confidence: high)
-int __cdecl hkpHingeLimitsData_ReturnConstant_18()
+// src: XBOX_RETAIL_PDB 0x82a3f7a0
+int __cdecl hkpHingeLimitsData_getType()
 {
     return 18;
 }

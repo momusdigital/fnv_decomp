@@ -22,7 +22,7 @@ void* __cdecl BSFrustumFOVController_GetRTTI()
     return &BSFrustumFOVController_ms_RTTI;
 }
 
-extern int DAT_0109780c;
+extern int BSFrustumFOVController_vftable; // src: EXE 0x0109780c (old: DAT_0109780c)
 
 // @fnv 0x00a42ee0
 // src: EXE 0x00a42ee0
@@ -35,7 +35,7 @@ void* __cdecl BSFrustumFOVController_CreateObject()
     {
         NiFloatInterpController* pController = static_cast<NiFloatInterpController*>(p);
         pController->Init();
-        *reinterpret_cast<int**>(pController) = &DAT_0109780c;
+        *reinterpret_cast<int**>(pController) = &BSFrustumFOVController_vftable;
         return pController;
     }
     return 0;
@@ -64,7 +64,7 @@ bool __stdcall BSFrustumFOVController_InterpTargetIsCorrectType(NiObjectNET* pkT
 }
 
 void __stdcall NiFloatInterpController_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_2(void*);
 
 // @fnv 0x00a42f10
 // src: XBOX_PDB 0x00a42f10
@@ -73,7 +73,7 @@ char* __cdecl _FUN_00a7d330(void*);
 void __stdcall BSFrustumFOVController_GetViewerStrings(StrArr* pkStrings)
 {
     NiFloatInterpController_GetViewerStrings(pkStrings);
-    char* pcString = _FUN_00a7d330(BSFrustumFOVController_ms_RTTI);
+    char* pcString = NiGetViewerString_2(BSFrustumFOVController_ms_RTTI);
     unsigned int uiIndex = pkStrings->m_usSize;
     unsigned int uiSize = pkStrings->m_usMaxSize;
     if (uiIndex >= uiSize)
@@ -166,7 +166,7 @@ void BSFrustumFOVController::Update(NiUpdateData& UpdateData)
             kFrustum.m_fRightBound = fValue;
             kFrustum.m_fTopBound = fValue * 0.75;
             kFrustum.m_fBottomBound = fValue * -0.75;
-            pkCamera->FUN_00a6faf0(kFrustum);
+            pkCamera->NiCamera_SetViewFrustum(kFrustum);
         }
     }
 }
@@ -174,7 +174,7 @@ void BSFrustumFOVController::Update(NiUpdateData& UpdateData)
 // Allocates a controller, copies the base controller members, and returns it.
 // 0x00a42e90 BSFrustumFOVController::MakeClone is in src/staging/blk_00a40000_o2_noehsc_variant.cpp (built without /EHsc).
 
-extern void FUN_00a57c10();
+extern void NiBoolInterpController_IsEqual();
 
 // @fnv 0x00a44cf0
 // src: XBOX_PDB 0x00a44cf0
@@ -182,7 +182,7 @@ extern void FUN_00a57c10();
 // pdb params: pkObject
 void BSFrustumFOVController_IsEqual()
 {
-    FUN_00a57c10();
+    NiBoolInterpController_IsEqual();
 }
 
 // Reads the camera's field-of-view angle and writes its arctangent doubled into fValue.

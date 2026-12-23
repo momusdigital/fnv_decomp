@@ -50,7 +50,7 @@ template <class T> static __forceinline void AddBack(hkArray<T>* a, const T& t)
     a->m_iElementCount++;
 }
 
-extern int __cdecl Object_ProcessAndReturnValue_00dd6380(hkArray<hkVector4>* planes, int skip1, int skip2, int plane, hkContactPoint* contact);
+extern int __cdecl hkPlaneEquationUtil_findTriPlaneIntersectionPoint(hkArray<hkVector4>* planes, int skip1, int skip2, int plane, hkContactPoint* contact);
 
 extern float DAT_0104da48;
 extern float DAT_0109afc4;
@@ -58,8 +58,8 @@ extern double DAT_01032980;
 extern __m128 DAT_010c7160;
 
 // @fnv 0x00dd66d0
-// src: GUESS 0x00dd66d0 (confidence: low)
-hkBool __cdecl hkBool_ProcessEntries_00dd66d0(const hkVector4* direction, hkArray<hkVector4>* planes, int skip1, int skip2,
+// src: XBOX_RETAIL_PDB 0x82ad7ba0
+hkBool __cdecl hkPlaneEquationUtil_isNextIntersectionPoint(const hkVector4* direction, hkArray<hkVector4>* planes, int skip1, int skip2,
                             hkVector4* position, hkArray<hkContactPoint>* contacts)
 {
     float best = DAT_0104da48;
@@ -84,7 +84,7 @@ hkBool __cdecl hkBool_ProcessEntries_00dd66d0(const hkVector4* direction, hkArra
             if (dist < best + DAT_01032980)
             {
                 hkContactPoint contact;
-                if (Object_ProcessAndReturnValue_00dd6380(planes, skip1, skip2, i, &contact) == 0)
+                if (hkPlaneEquationUtil_findTriPlaneIntersectionPoint(planes, skip1, skip2, i, &contact) == 0)
                 {
                     found = true;
                     float diff = dist - best;
@@ -131,8 +131,8 @@ void __cdecl hkpMeshWeldingUtility_calcAngleForEdge(const float* edgeNormal, con
 extern __m128 DAT_010c44d0;
 
 // @fnv 0x00dd2fd0
-// src: GUESS 0x00dd2fd0 (confidence: low)
-static void hkSimdReal_ComputeValues_00dd2fd0(hkSimdReal* self, __m128* out, __m128* a1, __m128* a2)
+// src: XBOX_RETAIL_PDB 0x82ad43b0
+static void setRatio(hkSimdReal* self, __m128* out, __m128* a1, __m128* a2)
 {
     __m128 d = _mm_sub_ps(*a1, self->m_vValue);
     __m128 r = _mm_rcp_ps(d);
@@ -145,5 +145,5 @@ static void hkSimdReal_ComputeValues_00dd2fd0(hkSimdReal* self, __m128* out, __m
 
 void S00dd2fd0_wrap(hkSimdReal* self, __m128* out, __m128* a1, __m128* a2)
 {
-    hkSimdReal_ComputeValues_00dd2fd0(self, out, a1, a2);
+    setRatio(self, out, a1, a2);
 }

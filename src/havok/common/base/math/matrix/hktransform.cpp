@@ -21,14 +21,14 @@ struct __declspec(align(16)) Matrix43
     float m20, m21, m22, m23;
     float m30, m31, m32, m33;
     void hkTransform_setMul(Matrix43* aTb, Matrix43* bTc);
-    void hkTransform_setMul_00cb22c0(Transform* a, Matrix43* b);
+    void hkTransform_setMul_2(Transform* a, Matrix43* b);
 };
 // @fnv 0x00cb22c0
-// src: HAVOK_LIB 0x00cb22c0
+// src: XBOX_DEBUG_PDB 0x83355af8 (was HAVOK_LIB)
 // pdb: hkTransform::setMul | hkTransform.obj | debug, object-file gap fill, medium
 // pdb params: aTb, bTc
 // pdb locals: temp
-void Matrix43::hkTransform_setMul_00cb22c0(Transform* apTransform, Matrix43* apMatrix)
+void Matrix43::hkTransform_setMul_2(Transform* apTransform, Matrix43* apMatrix)
 {
     Matrix43 temp;
     apTransform->Object_ForwardCall_00ce5300(&temp);
@@ -36,11 +36,11 @@ void Matrix43::hkTransform_setMul_00cb22c0(Transform* apTransform, Matrix43* apM
 }
 
 struct Matrix44;
-struct FUN_00cb21e0_shell
+struct hkTransform_View6 // src: XBOX_RETAIL_PDB 0x829874e0 (old: FUN_00cb21e0_shell)
 {
     void __thiscall hkTransform_setInverse(const Matrix44* t);
 };
-struct FUN_00cb2240_shell
+struct hkTransform_View7 // src: XBOX_RETAIL_PDB 0x829875c8 (old: FUN_00cb2240_shell)
 {
     void __thiscall hkTransform_setMul(const Matrix44* aTb, const Matrix44* bTc);
 };
@@ -61,8 +61,8 @@ void Matrix44::hkTransform_setMulMulInverse(const Matrix44* wTa, const Matrix44*
 {
     __m128 tempStorage[4];
     Matrix44& tempMatrix = *reinterpret_cast<Matrix44*>(tempStorage);
-    ((FUN_00cb21e0_shell*)&tempMatrix)->hkTransform_setInverse(wTb);
-    ((FUN_00cb2240_shell*)this)->hkTransform_setMul(wTa, &tempMatrix);
+    ((hkTransform_View6*)&tempMatrix)->hkTransform_setInverse(wTb);
+    ((hkTransform_View7*)this)->hkTransform_setMul(wTa, &tempMatrix);
 }
 
 // The shared vector does not yet declare this method; retain only its call interface.
@@ -226,16 +226,16 @@ struct Matrix
 struct Obj : Matrix
 {
     void __thiscall hkTransform_setMul(Matrix* aTb, int bTc);
-    void __thiscall ProcessTransformedMatrixCopy_00cb23e0(int a);
+    void __thiscall hkTransform_setMulEq(int a);
 };
 
 // Copies the matrix into a local, applies FUN_00cb2240 to that copy with a, leaving the original matrix unchanged.
 // @fnv 0x00cb23e0
-// src: GUESS 0x00cb23e0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x829876b0
 // pdb: hkTransform::setMulEq | hkTransform.obj | debug, object-file gap fill, medium
 // pdb params: b
 // pdb locals: at
-void __thiscall Obj::ProcessTransformedMatrixCopy_00cb23e0(int a)
+void __thiscall Obj::hkTransform_setMulEq(int a)
 {
     Matrix localMatrix;
     localMatrix.r0.v = r0.v;
@@ -280,7 +280,7 @@ extern "C" __m128 _mm_and_ps(__m128 a, __m128 b);
 extern __declspec(align(16)) const float g_absMask[4];
 extern __declspec(align(16)) const float g_rowMask[4];
 
-struct FUN_00cb20b0_shell
+struct hkTransform_View5 // src: XBOX_DEBUG_PDB 0x83355810 (old: FUN_00cb20b0_shell)
 {
     hkVector4 row0;
     hkVector4 row1;
@@ -296,7 +296,7 @@ struct FUN_00cb20b0_shell
 // pdb: hkTransform::set4x4ColumnMajor | hkTransform.obj | debug, upstream name already matches, high
 // pdb params: p
 // pdb locals: dv, assertBuf, ostr
-const Matrix44* FUN_00cb20b0_shell::hkTransform_set4x4ColumnMajor(const Matrix44* p)
+const Matrix44* hkTransform_View5::hkTransform_set4x4ColumnMajor(const Matrix44* p)
 {
     _mm_store_ps(&row0.x, _mm_and_ps(_mm_load_ps(&p->row0.x), _mm_load_ps(g_absMask)));
     _mm_store_ps(&row1.x, _mm_and_ps(_mm_load_ps(&p->row1.x), _mm_load_ps(g_absMask)));
@@ -343,7 +343,7 @@ __forceinline void S_00cb21e0_Transform::Body(const S_00cb21e0_Transform& t)
 // src: XBOX_PDB 0x00cb21e0
 // pdb: hkTransform::setInverse | hkTransform.obj | retail, upstream name already matches, high
 // pdb params: t
-void FUN_00cb21e0_shell::hkTransform_setInverse(const Matrix44* t)
+void hkTransform_View6::hkTransform_setInverse(const Matrix44* t)
 {
     ((S_00cb21e0_Transform*)this)->Body(*(const S_00cb21e0_Transform*)t);
 }

@@ -26,7 +26,7 @@ extern __m128 DAT_010c44d0;
 extern __m128 DAT_010c4c00;
 extern __m128 DAT_010c4c10;
 
-class S00e384e0_hkQuaternionE38;
+class hkQuaternion_View9;
 
 class S00e384e0_hkVector4E38
 {
@@ -83,11 +83,11 @@ class S00e384e0_hkVector4E38
         __m128 rr = _mm_mul_ps(_mm_mul_ps(r, v.m_vComponents), r);
         m_vComponents = _mm_sub_ps(_mm_add_ps(r, r), rr);
     }
-    void SetRotatedDirection(const S00e384e0_hkQuaternionE38& q, const S00e384e0_hkVector4E38& dir);
-    void setRotatedInverseDir(const S00e384e0_hkQuaternionE38& q, const S00e384e0_hkVector4E38& dir);
+    void SetRotatedDirection(const hkQuaternion_View9& q, const S00e384e0_hkVector4E38& dir);
+    void setRotatedInverseDir(const hkQuaternion_View9& q, const S00e384e0_hkVector4E38& dir);
 };
 
-class S00e384e0_hkQuaternionE38
+class hkQuaternion_View9 // src: XBOX_DEBUG_PDB 0x832ae350 (old: S00e384e0_hkQuaternionE38)
 {
   public:
     S00e384e0_hkVector4E38 m_vec;
@@ -100,11 +100,11 @@ class S00e384e0_hkQuaternionE38
         m_vec.m_vComponents.m128_f32[3] = (float)cos(fHalf);
     }
 
-    __forceinline void SetConjugate(const S00e384e0_hkQuaternionE38& q)
+    __forceinline void SetConjugate(const hkQuaternion_View9& q)
     {
         m_vec.m_vComponents = _mm_xor_ps(DAT_010c4c00, q.m_vec.m_vComponents);
     }
-    void SetProduct(const S00e384e0_hkQuaternionE38& q0, const S00e384e0_hkQuaternionE38& q1)
+    void SetProduct(const hkQuaternion_View9& q0, const hkQuaternion_View9& q1)
     {
         __m128 a = q0.m_vec.m_vComponents;
         __m128 b = q1.m_vec.m_vComponents;
@@ -120,7 +120,7 @@ class S00e384e0_hkQuaternionE38
     }
 };
 
-__forceinline void S00e384e0_hkVector4E38::SetRotatedDirection(const S00e384e0_hkQuaternionE38& quat,
+__forceinline void S00e384e0_hkVector4E38::SetRotatedDirection(const hkQuaternion_View9& quat,
                                                                const S00e384e0_hkVector4E38& direction)
 {
     S00e384e0_hkVector4E38 qreal;
@@ -138,7 +138,7 @@ __forceinline void S00e384e0_hkVector4E38::SetRotatedDirection(const S00e384e0_h
     setAdd4(ret, ret);
 }
 
-__forceinline void S00e384e0_hkVector4E38::setRotatedInverseDir(const S00e384e0_hkQuaternionE38& quat,
+__forceinline void S00e384e0_hkVector4E38::setRotatedInverseDir(const hkQuaternion_View9& quat,
                                                                 const S00e384e0_hkVector4E38& direction)
 {
     S00e384e0_hkVector4E38 qreal;
@@ -253,7 +253,7 @@ struct S00e384e0_ChassisE38
     unsigned int unk154;
     unsigned int unk158;
     unsigned int unk15c;
-    S00e384e0_hkQuaternionE38 m_rotation;
+    hkQuaternion_View9 m_rotation;
 };
 
 struct S00e384e0_HardPointE38
@@ -307,7 +307,7 @@ struct S00e384e0_WheelInfoE38
     S00e384e0_hkVector4E38 m_suspensionDirection;
     S00e384e0_hkVector4E38 m_spinAxis;
     S00e384e0_hkVector4E38 unka0;
-    S00e384e0_hkQuaternionE38 m_steeringOrientation;
+    hkQuaternion_View9 m_steeringOrientation;
     unsigned int unkc0;
     float m_fSpinAngle;
     unsigned int unkc8;
@@ -318,7 +318,7 @@ struct S00e384e0_WheelInfoE38
     unsigned int unkdc;
 };
 
-class S00e384e0_WheelCollectorE38
+class hkpVehicleInstance_View8 // src: XBOX_RETAIL_PDB 0x82b4b6d8 (old: S00e384e0_WheelCollectorE38)
 {
   public:
     unsigned int unk00;
@@ -342,7 +342,7 @@ class S00e384e0_WheelCollectorE38
     S00e384e0_WheelInfoE38* m_kWheelInfoArray;
 
     void hkpVehicleInstance_calcCurrentPositionAndRotation(const S00e384e0_ChassisE38* chassis, const S00e384e0_VehicleDataE38* suspension, int wheelNo,
-                      S00e384e0_hkVector4E38& posOut, S00e384e0_hkQuaternionE38& rotOut);
+                      S00e384e0_hkVector4E38& posOut, hkQuaternion_View9& rotOut);
 };
 
 // @fnv 0x00e384e0
@@ -350,15 +350,15 @@ class S00e384e0_WheelCollectorE38
 // pdb: hkpVehicleInstance::calcCurrentPositionAndRotation | hkpVehicleInstance.obj | retail, upstream name already matches, high
 // pdb params: chassis, suspension, wheelNo, posOut, rotOut
 // pdb locals: suspLen, spin_rotation
-void S00e384e0_WheelCollectorE38::hkpVehicleInstance_calcCurrentPositionAndRotation(const S00e384e0_ChassisE38* chassis,
+void hkpVehicleInstance_View8::hkpVehicleInstance_calcCurrentPositionAndRotation(const S00e384e0_ChassisE38* chassis,
                                                const S00e384e0_VehicleDataE38* suspension, int wheelNo,
-                                               S00e384e0_hkVector4E38& posOut, S00e384e0_hkQuaternionE38& rotOut)
+                                               S00e384e0_hkVector4E38& posOut, hkQuaternion_View9& rotOut)
 {
     const S00e384e0_WheelInfoE38& kWheel = m_kWheelInfoArray[wheelNo];
 
-    S00e384e0_hkQuaternionE38 kSpin;
+    hkQuaternion_View9 kSpin;
     kSpin.SetAxisAngle(kWheel.m_spinAxis, -kWheel.m_fSpinAngle);
-    S00e384e0_hkQuaternionE38 kSteer;
+    hkQuaternion_View9 kSteer;
     kSteer.SetProduct(chassis->m_rotation, kWheel.m_steeringOrientation);
     rotOut.SetProduct(kSteer, kSpin);
 

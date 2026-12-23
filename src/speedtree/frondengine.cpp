@@ -74,20 +74,20 @@ FUN_0065d6e0_class::~FUN_0065d6e0_class()
 }
 
 unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_00b1db00_class
+struct std_vector_View120 // src: XBOX_DEBUG_PDB 0x8305cf48 (old: FUN_00b1db00_class)
 {
     int i0;
     int i4;
     int i8;
     int ic;
     int i10;
-    unsigned int __thiscall GetElementAddress38_00b1db00(unsigned int a);
+    unsigned int __thiscall std_vector_OperatorIndex_5(unsigned int a);
 };
 // Bounds-checks index a against (i10 - ic) / 56, calls FUN_00ec7c56 if out of range, and returns ic + a * 56.
 // @fnv 0x00b1db00
-// src: GUESS 0x00b1db00 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x8305cf48
 // pdb: std::vector<SFrondGuide,std::allocator<SFrondGuide> >::end | FrondEngine.obj | debug, object-file run extension, low
-unsigned int __thiscall FUN_00b1db00_class::GetElementAddress38_00b1db00(unsigned int uiIndex)
+unsigned int __thiscall std_vector_View120::std_vector_OperatorIndex_5(unsigned int uiIndex)
 {
     if (uiIndex >= (unsigned int)((i10 - ic) / 56))
         FUN_00ec7c56();
@@ -117,17 +117,17 @@ int FUN_00b1ff00_class::GetIteratorDistance38(FUN_00b1ff00_class* other)
 
 unsigned int __cdecl FUN_00ec7c56(void);
 
-struct FUN_00b30fd0_class
+struct CIndexedGeometry_View19 // src: XBOX_DEBUG_PDB 0x8307cd90 (old: FUN_00b30fd0_class)
 {
-    unsigned int GetDoubledIndexElementChecked(unsigned int n);
+    unsigned int CIndexedGeometry_GetVertexTexCoord0(unsigned int n);
 };
 
 // Doubles n, bounds-checks it against the element count in the array at this+0x100, and returns the address of the element at that index.
 // @fnv 0x00b30fd0
-// src: GUESS 0x00b30fd0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x8307cd90
 // pdb: CIndexedGeometry::GetVertexTexCoord0 | IndexedGeometry.obj | debug, object-file gap fill, medium
 // pdb params: nVertexIndex
-unsigned int FUN_00b30fd0_class::GetDoubledIndexElementChecked(unsigned int uiIndex)
+unsigned int CIndexedGeometry_View19::CIndexedGeometry_GetVertexTexCoord0(unsigned int uiIndex)
 {
     unsigned int count = uiIndex << 1;
     char* p = (char*)this + 0x100;
@@ -143,12 +143,12 @@ struct FUN_00b319a0_class
     int m_8;
     int m_iThirdValue;
     int m_10;
-    int __thiscall ProcessAndReturnValue_00b319a0(int n);
+    int __thiscall std_vector_OperatorIndex_8(int n);
 };
 unsigned int __cdecl FUN_00ec7c56();
 // @fnv 0x00b319a0
-// src: GUESS 0x00b319a0 (confidence: low)
-int __thiscall FUN_00b319a0_class::ProcessAndReturnValue_00b319a0(int uiIndex)
+// src: GUESS 0x00b319a0 (confidence: high)
+int __thiscall FUN_00b319a0_class::std_vector_OperatorIndex_8(int uiIndex)
 {
     if (uiIndex >= (unsigned int)((m_10 - m_iThirdValue) / 24))
         FUN_00ec7c56();
@@ -156,7 +156,7 @@ int __thiscall FUN_00b319a0_class::ProcessAndReturnValue_00b319a0(int uiIndex)
 }
 
 void __cdecl operator delete(void*);
-struct FUN_00b1ec70_class
+struct std_vector_View63 // src: XBOX_RETAIL_PDB 0x8283dae8 (confidence: medium) (old: FUN_00b1ec70_class)
 {
     int i0;
     int i4;
@@ -165,12 +165,12 @@ struct FUN_00b1ec70_class
     int* q;
     int* r;
     void __thiscall FUN_00b1ebc0(int* a, int* b);
-    void __thiscall ReleaseStorage_00b1ec70();
+    void __thiscall std_vector_Destructor_12();
 };
 // Frees the buffer at p after calling FUN_00b1ebc0 on p and q, then resets p, q and r to null.
 // @fnv 0x00b1ec70
-// src: GUESS 0x00b1ec70 (confidence: low)
-void __thiscall FUN_00b1ec70_class::ReleaseStorage_00b1ec70()
+// src: XBOX_RETAIL_PDB 0x8283dae8 (confidence: medium)
+void __thiscall std_vector_View63::std_vector_Destructor_12()
 {
     int a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12;
     if (p)
@@ -185,7 +185,7 @@ void __thiscall FUN_00b1ec70_class::ReleaseStorage_00b1ec70()
     r = 0;
 }
 
-struct FUN_00b1ff50
+struct SFrondGuide // src: XBOX_RETAIL_PDB 0x82839570 (old: FUN_00b1ff50)
 {
     char b0[0x18];
     float f18;
@@ -196,15 +196,16 @@ struct FUN_00b1ff50
     float f2c;
     int i30;
     int i34;
-    FUN_00b1ff50();
-    void FUN_00b200f0(FUN_00b1ff50*);
-    FUN_00b1ff50(const FUN_00b1ff50&);
+    SFrondGuide();
+    void std_vector_Constructor_8(SFrondGuide*);
+    SFrondGuide(const SFrondGuide&);
 };
 
 // @fnv 0x00b1ff50
-FUN_00b1ff50::FUN_00b1ff50(const FUN_00b1ff50& src)
+// src: XBOX_RETAIL_PDB 0x82839570
+SFrondGuide::SFrondGuide(const SFrondGuide& src)
 {
-    FUN_00b200f0(const_cast<FUN_00b1ff50*>(&src));
+    std_vector_Constructor_8(const_cast<SFrondGuide*>(&src));
     f18 = src.f18;
     f1c = src.f1c;
     c20 = src.c20;
@@ -249,12 +250,12 @@ struct FUN_00b1fe80_helper
     int* m10;
     int* m14;
     void __thiscall FUN_00b22650(int* a, int* b);
-    void __thiscall UpdateFields_00b1fe80();
+    void __thiscall std_vector__Tidy_17();
 };
 // Frees the array at mC after calling FUN_00b22650 on it, then nulls mC, m10 and m14.
 // @fnv 0x00b1fe80
-// src: GUESS 0x00b1fe80 (confidence: low)
-void FUN_00b1fe80_helper::UpdateFields_00b1fe80()
+// src: GUESS 0x00b1fe80 (confidence: high)
+void FUN_00b1fe80_helper::std_vector__Tidy_17()
 {
     int a0;
     int a1;
@@ -295,13 +296,13 @@ struct FUN_00b1f650_class
     void* pc;
     void* pe;
     void* pp;
-    void __thiscall ReleaseStorage_00b1f650();
+    void __thiscall std_vector__Tidy_14();
 };
 
 // Frees the pc buffer via FUN_00b20c30 and operator delete, then resets pc, pe and pp to null.
 // @fnv 0x00b1f650
-// src: GUESS 0x00b1f650 (confidence: low)
-void FUN_00b1f650_class::ReleaseStorage_00b1f650()
+// src: GUESS 0x00b1f650 (confidence: high)
+void FUN_00b1f650_class::std_vector__Tidy_14()
 {
     char buf[0x50];
     {
@@ -379,7 +380,7 @@ struct CopyableStateBlock
     int i30;
     int i34;
 
-    void __thiscall AssignVectorElements_00b24ae0(const CopyableStateBlock* that);
+    void __thiscall std_vector_OperatorAssign_4(const CopyableStateBlock* that);
     CopyableStateBlock* __thiscall CopyFrom(const CopyableStateBlock& that);
 };
 
@@ -388,7 +389,7 @@ CopyableStateBlock* __thiscall CopyableStateBlock::CopyFrom(const CopyableStateB
 {
     FUN_00b249d0_local local;
 
-    AssignVectorElements_00b24ae0(&aOther);
+    std_vector_OperatorAssign_4(&aOther);
 
     f18 = aOther.f18;
     f1c = aOther.f1c;
@@ -405,8 +406,8 @@ CopyableStateBlock* __thiscall CopyableStateBlock::CopyFrom(const CopyableStateB
 void __cdecl Frondengine_SortThreeByField2C(char* a, char* b, char* c, bool d);
 
 // @fnv 0x00b26160
-// src: GUESS 0x00b26160 (confidence: low)
-void __cdecl Object_UpdateFields_00b26160(char* pBegin, char* pMiddle, char* pEnd, bool bFlag)
+// src: XBOX_RETAIL_PDB 0x8283b3c0
+void __cdecl std__Median_2(char* pBegin, char* pMiddle, char* pEnd, bool bFlag)
 {
     int i;
     int j;
@@ -429,14 +430,14 @@ void __cdecl Object_UpdateFields_00b26160(char* pBegin, char* pMiddle, char* pEn
 
 extern int* __cdecl std_Move_float_float(int*, int*, int*);
 extern int* __cdecl UninitCopyChecked(int*, int*, int*, void*);
-extern void __cdecl FormHeapFreeAndLog_00401030(void*);
-struct C00b1d5d0
+extern void __cdecl OperatorDelete(void*);
+struct std_vector_View17 // src: XBOX_DEBUG_PDB 0x8250ef38 (old: C00b1d5d0)
 {
     int a, b, alloc;
     int *first, *last, *limit;
     void std_vector_float_std_allocator_float_clear();
     bool InitializeElementStorage(unsigned);
-    C00b1d5d0& AssignVectorContents(const C00b1d5d0& rhs);
+    std_vector_View17& AssignVectorContents(const std_vector_View17& rhs);
 };
 struct Frame00b1d5d0
 {
@@ -476,7 +477,7 @@ struct Frame00b1d5d0
 // pdb: std::vector<float,std::allocator<float> >::operator= | FrondEngine.obj | debug, call graph, medium
 // pdb params: _Right
 // pdb locals: _Ptr
-C00b1d5d0& C00b1d5d0::AssignVectorContents(const C00b1d5d0& rhs)
+std_vector_View17& std_vector_View17::AssignVectorContents(const std_vector_View17& rhs)
 {
     Frame00b1d5d0 f;
     if (this != &rhs)
@@ -519,7 +520,7 @@ C00b1d5d0& C00b1d5d0::AssignVectorContents(const C00b1d5d0& rhs)
                         f.bbd = f.bbe;
                         f.pd8 = (int*)(limit - first);
                         f.pd4 = first;
-                        FormHeapFreeAndLog_00401030(f.pd4);
+                        OperatorDelete(f.pd4);
                     }
                     f.ndc = rhs.last - rhs.first;
                     if (InitializeElementStorage(f.ndc))
@@ -555,12 +556,12 @@ struct SpawnEntry : StringLike
     float f24;
     float f28;
     int __thiscall Init(SpawnEntry*, int, int);
-    SpawnEntry* __thiscall AssignFields_00b22f80(SpawnEntry* that);
+    SpawnEntry* __thiscall SFrondTexture_Constructor(SpawnEntry* that);
 };
 // Clears the entry, initialises it with g_010173f0, copies the f1c/f20/f24/f28 fields from the passed entry, and returns this.
 // @fnv 0x00b22f80
-// src: GUESS 0x00b22f80 (confidence: low)
-SpawnEntry* SpawnEntry::AssignFields_00b22f80(SpawnEntry* apSource)
+// src: XBOX_RETAIL_PDB 0x82839260
+SpawnEntry* SpawnEntry::SFrondTexture_Constructor(SpawnEntry* apSource)
 {
     char buf[0x60];
     Clear(false, 0);
@@ -580,13 +581,13 @@ struct FUN_00ec78f1_t
 };
 void __stdcall FUN_00ec7894(FUN_00ec78f1_t* info, const char* fmt);
 void* __cdecl operator new(unsigned int);
-extern int DAT_010176f8;
+extern int std_bad_alloc_vftable; // src: EXE 0x010176f8 (old: DAT_010176f8)
 extern int DAT_01140ef8;
 
 // Clamps n to 0 when not positive, reports an error if n exceeds the max element count, then allocates n*0x38 bytes.
 // @fnv 0x00b23980
-// src: GUESS 0x00b23980 (confidence: medium)
-void* __cdecl Object_AllocateElementStorage_00b23980(unsigned int n)
+// src: GUESS 0x00b23980 (confidence: high)
+void* __cdecl std__Allocate_11(unsigned int n)
 {
     int pad;
     if (!(n > 0))
@@ -600,7 +601,7 @@ void* __cdecl Object_AllocateElementStorage_00b23980(unsigned int n)
                 int zero = 0;
                 o.FUN_00ec78f1(&zero);
             }
-            o.m0 = (unsigned int)&DAT_010176f8;
+            o.m0 = (unsigned int)&std_bad_alloc_vftable;
             FUN_00ec7894(&o, (const char*)&DAT_01140ef8);
         }
     }
@@ -711,9 +712,9 @@ struct FmtCtx
     unsigned flags;
 };
 
-struct FUN_0044a4c0_Str
+struct std_basic_string_View23 // src: XBOX_RETAIL_PDB 0x82337688 (confidence: medium) (old: FUN_0044a4c0_Str)
 {
-    void FUN_0044a4c0(char const* s);
+    void std_basic_string_Constructor(char const* s);
 };
 
 // Formats variadic arguments into a local buffer using fmt, then assigns the result to out and returns out.
@@ -722,7 +723,7 @@ struct FUN_0044a4c0_Str
 // pdb: IdvFormatString | FrondEngine.obj | retail, upstream name already matches, high
 // pdb params: pField, szBuffer
 // pdb locals: vlArgs
-FUN_0044a4c0_Str* __cdecl IdvFormatString(FUN_0044a4c0_Str* pField, char const* szBuffer, ...)
+std_basic_string_View23* __cdecl IdvFormatString(std_basic_string_View23* pField, char const* szBuffer, ...)
 {
     FmtCtx ctx;
     char buf2[0x400];
@@ -730,7 +731,7 @@ FUN_0044a4c0_Str* __cdecl IdvFormatString(FUN_0044a4c0_Str* pField, char const* 
     ctx.flags = 0;
     ap4 = reinterpret_cast<char*>(&szBuffer) + sizeof(szBuffer);
     FUN_00ec6cc4(buf2, szBuffer, ap4);
-    pField->FUN_0044a4c0(buf2);
+    pField->std_basic_string_Constructor(buf2);
     ctx.flags |= 1;
     return pField;
 }
@@ -749,7 +750,7 @@ struct Vec_00b1c6d0
     }
 };
 
-struct Geo_00b1c6d0
+struct CIndexedGeometry_View21 // src: XBOX_RETAIL_PDB 0x828352f8 (old: Geo_00b1c6d0)
 {
     char pad00[0x22];
     unsigned short m_usTriCount;
@@ -759,9 +760,9 @@ struct Geo_00b1c6d0
     void CIndexedGeometry_ChangeTexCoord(char chChangedMapIndex, const float* pNewTexCoords);
 };
 
-struct Class_00b1c6d0
+struct CFrondEngine_View // src: XBOX_RETAIL_PDB 0x828388c0 (old: Class_00b1c6d0)
 {
-    void CFrondEngine_SetTextureCoords(Geo_00b1c6d0* pGeometry, char nFrondMapIndex, const float* pTexCoords, bool bFlip);
+    void CFrondEngine_SetTextureCoords(CIndexedGeometry_View21* pGeometry, char nFrondMapIndex, const float* pTexCoords, bool bFlip);
 };
 
 // Copies pTexCoords into afCoords, negates odd-indexed values when bFlip is set, then calls FUN_00b31070 once per triangle in m_ppIndices.
@@ -770,7 +771,7 @@ struct Class_00b1c6d0
 // pdb: CFrondEngine::SetTextureCoords | FrondEngine.obj | retail, upstream name already matches, high
 // pdb params: pGeometry, nFrondMapIndex, pTexCoords, bFlip
 // pdb locals: chIndex, afCoords, i
-void Class_00b1c6d0::CFrondEngine_SetTextureCoords(Geo_00b1c6d0* pGeometry, char nFrondMapIndex, const float* pTexCoords, bool bFlip)
+void CFrondEngine_View::CFrondEngine_SetTextureCoords(CIndexedGeometry_View21* pGeometry, char nFrondMapIndex, const float* pTexCoords, bool bFlip)
 {
     float afCoords[8];
     _memmove(afCoords, pTexCoords, 32);
@@ -833,7 +834,7 @@ StringHolder* __thiscall StringHolder::ReleaseStringBuffer()
     return this;
 }
 
-void __cdecl Object_ProcessAndReturnValue_00b23760(unsigned int a, unsigned int b, unsigned int c);
+void __cdecl stdext_unchecked_copy_14(unsigned int a, unsigned int b, unsigned int c);
 
 struct S00b1dd80_Obj
 {
@@ -880,7 +881,7 @@ int* __thiscall S00b1dd80_Obj::EraseElement38(int* out, int* p, unsigned int q)
     int u23;
     int u24;
 
-    Object_ProcessAndReturnValue_00b23760(q + 0x38, p10, q);
+    stdext_unchecked_copy_14(q + 0x38, p10, q);
     FUN_00b1ebc0((int*)(p10 - 0x38), (int*)p10);
     p10 -= 0x38;
 
@@ -908,7 +909,7 @@ struct Big_00b1f920
     char b[0x84];
 };
 
-struct Pool_00b1f920
+struct std_vector_View134 // src: XBOX_DEBUG_PDB 0x8305f4b0 (old: Pool_00b1f920)
 {
     int a0;
     int a4;
@@ -917,16 +918,16 @@ struct Pool_00b1f920
     E44_00b1f920* m_last;       // 0x10
     E44_00b1f920* m_pFreeList;  // 0x14
 
-    bool AllocateElementStorage_00b1f920(unsigned int n);
+    bool _Buy(unsigned int n);
 };
 
 void __cdecl BxLengthError_Thunk();
-void* __cdecl Frondengine_UpdateState_00b23b50(unsigned int n, int b);
+void* __cdecl std__Allocate_13(unsigned int n, int b);
 
 // Clears the three pointers; returns false if n is 0, else allocates n E44_00b1f920 nodes into them (or calls FUN_00b0fb80 if n is too large) and returns true.
 // @fnv 0x00b1f920
-// src: GUESS 0x00b1f920 (confidence: medium)
-bool Pool_00b1f920::AllocateElementStorage_00b1f920(unsigned int aiNodeCount)
+// src: XBOX_DEBUG_PDB 0x8305f4b0
+bool std_vector_View134::_Buy(unsigned int aiNodeCount)
 {
     m_pHeadNode = 0;
     m_last = 0;
@@ -941,7 +942,7 @@ bool Pool_00b1f920::AllocateElementStorage_00b1f920(unsigned int aiNodeCount)
             BxLengthError_Thunk();
         else
         {
-            m_pHeadNode = (E44_00b1f920*)Frondengine_UpdateState_00b23b50(aiNodeCount, 0);
+            m_pHeadNode = (E44_00b1f920*)std__Allocate_13(aiNodeCount, 0);
             m_last = m_pHeadNode;
             m_pFreeList = m_pHeadNode + aiNodeCount;
         }
@@ -961,8 +962,8 @@ struct FUN_0044d6c0_class
 };
 // Returns operator new(n * 0x18), throwing if n * 0x18 would overflow; n of 0 allocates 0 bytes.
 // @fnv 0x00b23aa0
-// src: GUESS 0x00b23aa0 (confidence: medium)
-void* __cdecl Object_AllocateElementStorage_00b23aa0(unsigned int n)
+// src: GUESS 0x00b23aa0 (confidence: high)
+void* __cdecl std__Allocate_12(unsigned int n)
 {
     if (n <= 0)
         n = 0;
@@ -974,7 +975,7 @@ void* __cdecl Object_AllocateElementStorage_00b23aa0(unsigned int n)
             FUN_0044d6c0_class e2;
             z0 = 0;
             e2.FUN_00ec78f1(&z0);
-            e2.m_iWordAt00 = &DAT_010176f8;
+            e2.m_iWordAt00 = &std_bad_alloc_vftable;
             __CxxThrowException(&e2, (unsigned int)&DAT_01140ef8);
         }
     }
@@ -1015,14 +1016,14 @@ CopyableStateBlock* Frondengine_CopyRangeBackward(CopyableStateBlock* first, Cop
 
 extern unsigned long DAT_010173f0;
 
-struct S00b24a80_Obj;
+struct SFrondTexture_View2;
 
 struct S00b24a80_Spawn
 {
-    void __thiscall AssignSubstring(S00b24a80_Obj* a, int b, unsigned int c);
+    void __thiscall AssignSubstring(SFrondTexture_View2* a, int b, unsigned int c);
 };
 
-struct S00b24a80_Obj
+struct SFrondTexture_View2 // src: XBOX_DEBUG_PDB 0x830649a0 (old: S00b24a80_Obj)
 {
     int unk00;
     int unk04;
@@ -1035,16 +1036,16 @@ struct S00b24a80_Obj
     float f20;
     float f24;
     float f28;
-    S00b24a80_Obj* __thiscall CopyFields_00b24a80(S00b24a80_Obj* src);
+    SFrondTexture_View2* __thiscall SFrondTexture_OperatorAssign(SFrondTexture_View2* src);
 };
 
-void S00b24a80_Spawn::AssignSubstring(S00b24a80_Obj* a, int b, unsigned int c)
+void S00b24a80_Spawn::AssignSubstring(SFrondTexture_View2* a, int b, unsigned int c)
 {}
 
 // Copies the substring reference and the four float fields from src into this object, then returns this.
 // @fnv 0x00b24a80
-// src: GUESS 0x00b24a80 (confidence: medium)
-S00b24a80_Obj* S00b24a80_Obj::CopyFields_00b24a80(S00b24a80_Obj* src)
+// src: XBOX_DEBUG_PDB 0x830649a0
+SFrondTexture_View2* SFrondTexture_View2::SFrondTexture_OperatorAssign(SFrondTexture_View2* src)
 {
     int u1;
     int u2;
@@ -1075,7 +1076,7 @@ S00b24a80_Obj* S00b24a80_Obj::CopyFields_00b24a80(S00b24a80_Obj* src)
     return this;
 }
 
-void __cdecl Frondengine_UpdateState_00b26ab0(CopyableStateBlock* a, CopyableStateBlock* b);
+void __cdecl std_swap(CopyableStateBlock* a, CopyableStateBlock* b);
 struct PairQ
 {
     CopyableStateBlock* first;
@@ -1109,7 +1110,7 @@ PairQ* __cdecl Object_PartitionByPivotField(PairQ* pRet, CopyableStateBlock* _Fi
     int p_kqlvt[14];
     int pMid_yn;
     CopyableStateBlock* iD_roiodc = _First + (_Last - _First) / 2;
-    Object_UpdateFields_00b26160((char*)_First, (char*)iD_roiodc, (char*)(_Last - 1), _Pred);
+    std__Median_2((char*)_First, (char*)iD_roiodc, (char*)(_Last - 1), _Pred);
     CopyableStateBlock* pPf_zm = iD_roiodc;
     CopyableStateBlock* pPl_mxtma = pPf_zm + 1;
     while (_First < pPf_zm && !((unsigned char)((pPf_zm[-1]).f2c > (*pPf_zm).f2c ? 1 : 0)) &&
@@ -1130,7 +1131,7 @@ PairQ* __cdecl Object_PartitionByPivotField(PairQ* pRet, CopyableStateBlock* _Fi
             else
             {
                 t_kvalxz.s1 = pPl_mxtma++;
-                Frondengine_UpdateState_00b26ab0(t_kvalxz.s1, pGf_rbjuzd);
+                std_swap(t_kvalxz.s1, pGf_rbjuzd);
             }
         for (; _First < pGl_sm; --pGl_sm)
             if (((unsigned char)((pGl_sm[-1]).f2c > (*pPf_zm).f2c ? 1 : 0)))
@@ -1140,7 +1141,7 @@ PairQ* __cdecl Object_PartitionByPivotField(PairQ* pRet, CopyableStateBlock* _Fi
             else
             {
                 t_kvalxz.s2 = --pPf_zm;
-                Frondengine_UpdateState_00b26ab0(t_kvalxz.s2, pGl_sm - 1);
+                std_swap(t_kvalxz.s2, pGl_sm - 1);
             }
         if (pGl_sm == _First && pGf_rbjuzd == _Last)
         {
@@ -1154,31 +1155,31 @@ PairQ* __cdecl Object_PartitionByPivotField(PairQ* pRet, CopyableStateBlock* _Fi
             {
                 t_kvalxz.s3r = pPl_mxtma;
                 t_kvalxz.s3l = pPf_zm;
-                Frondengine_UpdateState_00b26ab0(t_kvalxz.s3l, t_kvalxz.s3r);
+                std_swap(t_kvalxz.s3l, t_kvalxz.s3r);
             }
             ++pPl_mxtma;
             t_kvalxz.s4r = pGf_rbjuzd;
             t_kvalxz.s4l = pPf_zm++;
             pGf_rbjuzd++;
-            Frondengine_UpdateState_00b26ab0(t_kvalxz.s4l, t_kvalxz.s4r);
+            std_swap(t_kvalxz.s4l, t_kvalxz.s4r);
         }
         else if (pGf_rbjuzd == _Last)
         {
             if (--pGl_sm != --pPf_zm)
             {
                 t_kvalxz.s5 = pPf_zm;
-                Frondengine_UpdateState_00b26ab0(pGl_sm, t_kvalxz.s5);
+                std_swap(pGl_sm, t_kvalxz.s5);
             }
             --pPl_mxtma;
             t_kvalxz.s6r = pPl_mxtma;
             t_kvalxz.s6l = pPf_zm;
-            Frondengine_UpdateState_00b26ab0(t_kvalxz.s6l, t_kvalxz.s6r);
+            std_swap(t_kvalxz.s6l, t_kvalxz.s6r);
         }
         else
         {
             --pGl_sm;
             s_v = pGf_rbjuzd;
-            Frondengine_UpdateState_00b26ab0(s_v, pGl_sm);
+            std_swap(s_v, pGl_sm);
             ++pGf_rbjuzd;
         }
     }
@@ -1193,12 +1194,12 @@ struct RangePtr
     int entry;
     int scratch;
 };
-extern "C" void __cdecl Object_ProcessEntries_00b25fa0(int first, int last, int dest, int count, TagByte mode, TagByte zero);
+extern "C" void __cdecl std__Uninit_copy_15(int first, int last, int dest, int count, TagByte mode, TagByte zero);
 
 // Calls FUN_00b25fa0(a, b, c, d) with two one-byte tag arguments.
 // @fnv 0x00b26450
-// src: GUESS 0x00b26450 (confidence: low)
-void __cdecl Range_ForwardWithTagBytes_00b26450(int a, int b, int aiDest, int d)
+// src: GUESS 0x00b26450 (confidence: high)
+void __cdecl stdext_unchecked_uninitialized_copy_26(int a, int b, int aiDest, int d)
 {
     TagByte tag = {};
     TagByte end;
@@ -1206,7 +1207,7 @@ void __cdecl Range_ForwardWithTagBytes_00b26450(int a, int b, int aiDest, int d)
     int t = b;
     RangePtr pos;
     pos.entry = a;
-    Object_ProcessEntries_00b25fa0(pos.entry, t, aiDest, d, flags, tag);
+    std__Uninit_copy_15(pos.entry, t, aiDest, d, flags, tag);
 }
 
 namespace fnv_00b264f0 {
@@ -1233,7 +1234,7 @@ CopyableStateBlock* Frondengine_CopyStateBlockRange(CopyableStateBlock* first, C
 }
 }  // namespace fnv_00b264f0
 
-extern "C" void __cdecl Frondengine_UpdateState_00b26ab0(char* a, char* b);
+extern "C" void __cdecl std_swap(char* a, char* b);
 
 // Calls FUN_00b26ab0 on (b, a), (c, b), then (b, a) whenever the float at offset 0x2C of the first exceeds that of the second.
 // @fnv 0x00b269d0
@@ -1293,15 +1294,15 @@ void __cdecl Frondengine_SortThreeByField2C(char* a, char* b, char* c)
     int pad51;
     if ((bool)((*(float*)(b + 0x2C) > *(float*)(a + 0x2C)) ? 1 : 0))
     {
-        Frondengine_UpdateState_00b26ab0(b, a);
+        std_swap(b, a);
     }
     if ((bool)((*(float*)(c + 0x2C) > *(float*)(b + 0x2C)) ? 1 : 0))
     {
-        Frondengine_UpdateState_00b26ab0(c, b);
+        std_swap(c, b);
     }
     if ((bool)((*(float*)(b + 0x2C) > *(float*)(a + 0x2C)) ? 1 : 0))
     {
-        Frondengine_UpdateState_00b26ab0(b, a);
+        std_swap(b, a);
     }
 }
 
@@ -1387,7 +1388,7 @@ struct FUN_00b18970_local
     double f18;
 };
 
-struct FUN_00b18970 : Base
+struct SFrondVertex : Base // src: XBOX_DEBUG_PDB 0x83058c78 (old: FUN_00b18970)
 {
     float f18;
     float f1c;
@@ -1398,13 +1399,14 @@ struct FUN_00b18970 : Base
     int i30;
     int i34;
 
-    FUN_00b18970();
+    SFrondVertex();
 };
 
 // Default constructor: zeroes f18, f1c, c20, f24, f28, f2c, i30 and i34 after the Base constructor.
 // @fnv 0x00b18970
+// src: XBOX_DEBUG_PDB 0x83058c78
 // pdb: SFrondVertex::SFrondVertex | FrondEngine.obj | debug, call graph, high
-FUN_00b18970::FUN_00b18970()
+SFrondVertex::SFrondVertex()
 {
     FUN_00b18970_local local;
     f18 = 0.0f;
@@ -1426,7 +1428,7 @@ struct AllocationException
     unsigned int reserved2;
     void __thiscall FUN_00ec78f1(unsigned int* value);
 };
-extern unsigned int DAT_010176f8;
+extern unsigned int std_bad_alloc_vftable; // src: EXE 0x010176f8 (old: DAT_010176f8)
 extern unsigned int DAT_01140ef8;
 void __stdcall FUN_00ec7894(void* exception, void* info);
 void* __cdecl FormHeap_Allocate(unsigned int bytes);
@@ -1443,7 +1445,7 @@ void* __cdecl Frondengine_AllocateElementArray12Checked(unsigned int count)
         unsigned int empty = 0;
         AllocationException exception;
         exception.FUN_00ec78f1(&empty);
-        exception.vtable = (unsigned int)&DAT_010176f8;
+        exception.vtable = (unsigned int)&std_bad_alloc_vftable;
         FUN_00ec7894(&exception, &DAT_01140ef8);
     }
     return FormHeap_Allocate(count * 12);

@@ -4,7 +4,7 @@
 // Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/niflipcontroller.cpp
 #include "../../../../include/BSFadeNode.h"
 
-extern "C" const void* g_011f3fd4;
+extern "C" const void* NiFlipController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x83105434 (old: g_011f3fd4)
 const void* __cdecl NiFlipController_GetRTTI();
 void* __cdecl CreateNiFlipController();
 
@@ -23,7 +23,7 @@ struct SlotTarget
     void FUN_006e5cc0(SlotTarget* a);
 };
 
-class FUN_0060c120_cls
+class NiTArray_View89 // src: XBOX_RETAIL_PDB 0x82416be0 (confidence: medium) (old: FUN_0060c120_cls)
 {
   public:
     unsigned int unk00;
@@ -38,7 +38,7 @@ class FUN_0060c120_cls
 // src: COMMUNITY 0x0060c120
 // pdb: NiTArray<NiPointer<NiTexture>,NiTNewInterface<NiPointer<NiTexture> > >::SetAt | TESNPC.obj | retail, call graph, medium
 // pdb params: uiIndex, element
-void FUN_0060c120_cls::NiTObjectArray_NiPointer_NiTexture_SetAt(unsigned int idx, SlotTarget* a2)
+void NiTArray_View89::NiTObjectArray_NiPointer_NiTexture_SetAt(unsigned int idx, SlotTarget* a2)
 {
     static StaticKey key(0);
     if (idx >= m_0a)

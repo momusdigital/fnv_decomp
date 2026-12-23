@@ -341,8 +341,8 @@ TESWeather::~TESWeather()
 }
 
 void TESForm_AddChunkArray(unsigned int, void*, unsigned int);
-void TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
-void TESForm_AddChunk_00485910(unsigned int, int);
+void TESForm_AddChunkArray_2(unsigned int, unsigned int*, unsigned int);
+void TESForm_AddChunk_4(unsigned int, int);
 void AppendChunk(unsigned int, void*, unsigned int);
 bool TESForm_QEndianSwapOnSave();
 class WeatherSave : public TESWeather
@@ -363,11 +363,11 @@ void WeatherSave::TESWeather_Save()
     for (int i = 0; i < iNumCloudLayers; ++i)
         cloudTexture[i].Save(auiChunkIds[i]);
     precipNIF.WriteToBuffer(0x4c444f4d, 0x54444f4d);
-    TESForm_AddChunk_00485910(0x4d414e4c, iNumCloudLayers);
+    TESForm_AddChunk_4(0x4d414e4c, iNumCloudLayers);
     TESForm_AddChunkArray(0x4d414e4f, ucCloudLayerSpeed, 4);
-    TESForm_AddChunkArray_00485710(0x4d414e50, &uiCloudColorData[0][0], 24);
-    TESForm_AddChunkArray_00485710(0x304d414e, &uiColorData[0][0], 60);
-    TESForm_AddChunkArray_00485710(0x4d414e46, reinterpret_cast<unsigned int*>(fFogData), 6);
+    TESForm_AddChunkArray_2(0x4d414e50, &uiCloudColorData[0][0], 24);
+    TESForm_AddChunkArray_2(0x304d414e, &uiColorData[0][0], 60);
+    TESForm_AddChunkArray_2(0x4d414e46, reinterpret_cast<unsigned int*>(fFogData), 6);
     if (TESForm_QEndianSwapOnSave())
     {
         for (unsigned int j = 0; j < 2; ++j)
@@ -456,11 +456,11 @@ bool WeatherEq::IsDifferentFrom(TESForm* apCompare)
 }
 
 #include <string.h>
-struct FUN_004b0680
+struct BSAnimNoteReceiver_BSAnimNoteReceiverType_View // src: XBOX_DEBUG_PDB 0x825dcf80 (confidence: medium) (old: FUN_004b0680)
 {
     unsigned int formID;
     unsigned int type;
-    FUN_004b0680(unsigned int formID, unsigned int type);
+    BSAnimNoteReceiver_BSAnimNoteReceiverType_View(unsigned int formID, unsigned int type);
 };
 
 class WeatherCopy : public TESWeather
@@ -497,7 +497,7 @@ void WeatherCopy::TESWeather_Copy(TESForm* apCopy)
          node = node->GetNext())
     {
         TESWeather__WeatherSound* sound = reinterpret_cast<TESWeather__WeatherSound*>(
-            new FUN_004b0680(node->GetItem()->formID, node->GetItem()->type));
+            new BSAnimNoteReceiver_BSAnimNoteReceiverType_View(node->GetItem()->formID, node->GetItem()->type));
         soundList.AddTail(sound);
     }
 }

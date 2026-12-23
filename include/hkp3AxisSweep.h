@@ -89,7 +89,7 @@ public:
 
     int getNumObjects();
     int getAabbCacheSize();
-    void getAabb_00d119c0(UnkHandle* handle);
+    void hkp3AxisSweep_getAabb(UnkHandle* handle);
     void getAabbFromNode(const Node& node, hkAabb& aabb) const;
     void _fixDeterministicOrderAfterNodeIdWasDecreased(unsigned int nodeIndex);
     void _fixDeterministicOrderAfterNodeIdWasDecreased(int nodeIndex);
@@ -107,8 +107,8 @@ public:
     void removeObject(unsigned int* object, SweepPairsX* delPairsOut);
     void calcAabbCache(ItemList* overlappingCollidables, unsigned int AabbCacheOut);
     __declspec(noinline) void calcAabbCacheInternal(Blk* overlaps, unsigned int AabbCacheOut);
-    __declspec(noinline) void Hkp3axissweepGsEhscNogsNoehsc_ProcessEntries_00d10b30(Node16* buf, int index, Node16* node);
-    void addObject_00d142b0(int* object, Input* aabbIn, PairArr* newPairs);
+    __declspec(noinline) void hkp3AxisSweep_updateNodesAfterInsert(Node16* buf, int index, Node16* node);
+    void hkp3AxisSweep_addObject_2(int* object, Input* aabbIn, PairArr* newPairs);
     void removeObjectBatch(RemovedHandleList* removeObjectList, int delPairsOut);
 
     unsigned char unk10[0x10];

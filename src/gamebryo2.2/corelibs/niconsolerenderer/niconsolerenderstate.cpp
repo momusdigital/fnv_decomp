@@ -20,14 +20,14 @@ unsigned int ShaderPassRenderer::NiXenonRenderer_CreateDirect3D9(unsigned int us
             DAT_0126f0e0(32, &device);
             if (!device)
             {
-                NiD3DDefaultShader::SetShaderName("Create D3D9Ex instance...FAILED\n");
+                NiD3DDefaultShader_View::SetShaderName("Create D3D9Ex instance...FAILED\n");
                 result = ~0u;
             }
             else
             {
                 DAT_0126f0d0 = true;
                 DAT_0126f0d8 = device;
-                NiD3DDefaultShader::SetShaderName("Create D3D9Ex instance...SUCCESSFUL\n");
+                NiD3DDefaultShader_View::SetShaderName("Create D3D9Ex instance...SUCCESSFUL\n");
             }
         }
         if (!DAT_0126f0d8)
@@ -36,10 +36,10 @@ unsigned int ShaderPassRenderer::NiXenonRenderer_CreateDirect3D9(unsigned int us
             if (!DAT_0126f0d8)
             {
             failure:
-                NiD3DDefaultShader::SetShaderName("Create D3D9 instance...FAILED\n");
+                NiD3DDefaultShader_View::SetShaderName("Create D3D9 instance...FAILED\n");
                 return ~0u;
             }
-            NiD3DDefaultShader::SetShaderName("Create D3D9 instance...SUCCESSFUL\n");
+            NiD3DDefaultShader_View::SetShaderName("Create D3D9 instance...SUCCESSFUL\n");
         }
     }
     return result;

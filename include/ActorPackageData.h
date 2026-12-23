@@ -20,7 +20,7 @@ public:
     ActorPackageData* FUN_0067d920();
     void FUN_006ecd40(void*);
     TESObjectREFR* FUN_00726070();   // 0x00726070: returns +0x4
-    void FUN_009f41c0();             // 0x009f41c0 (HighProcess::Update 0x008eeec0)
+    void SandBoxActorPackageData_HandleSubprocessFinished();             // 0x009f41c0 (HighProcess::Update 0x008eeec0)
 
     static ActorPackageData* CreateActorPackageData(PTYPE aPackageType);
 };

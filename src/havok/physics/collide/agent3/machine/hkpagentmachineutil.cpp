@@ -2,7 +2,7 @@
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/hkpagentmachineutil.cpp
 
-struct FUN_00c91180_Class
+struct hkpWorld_View10 // src: XBOX_RETAIL_PDB 0x8295fb08 (old: FUN_00c91180_Class)
 {
     void __thiscall IncrementCounter();
     void __thiscall hkpWorld_unlock();
@@ -11,7 +11,7 @@ struct FUN_00c91180_Class
 };
 
 void __cdecl hkpWorldMemoryUtil_watchHeapMemory(void* p);
-struct FUN_00d022b0_Class
+struct hkpMultiThreadedSimulation // src: XBOX_RETAIL_PDB 0x829df340 (old: FUN_00d022b0_Class)
 {
     void __thiscall hkpMultiThreadedSimulation_stepBeginSt(void* jobQueue, float physicsDeltaTime);
 };
@@ -22,7 +22,7 @@ struct FUN_00d022b0_Class
 // pdb: hkpWorld::initMtStep | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: jobQueue, physicsDeltaTime
 // pdb locals: assertBuf, ostr
-void __fastcall hkpWorld_initMtStep(FUN_00c91180_Class* self, int, void* apArg, float afValue)
+void __fastcall hkpWorld_initMtStep(hkpWorld_View10* self, int, void* apArg, float afValue)
 {
     if (*(int*)((char*)self + 0x50))
     {
@@ -30,7 +30,7 @@ void __fastcall hkpWorld_initMtStep(FUN_00c91180_Class* self, int, void* apArg, 
         hkpWorldMemoryUtil_watchHeapMemory(self);
         self->hkpWorld_unlock();
     }
-    ((FUN_00d022b0_Class*)*(void**)((char*)self + 8))->hkpMultiThreadedSimulation_stepBeginSt(apArg, afValue);
+    ((hkpMultiThreadedSimulation*)*(void**)((char*)self + 8))->hkpMultiThreadedSimulation_stepBeginSt(apArg, afValue);
 }
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
@@ -123,7 +123,7 @@ void __cdecl hkpAgentMachineUtil_calcNnStatisticsContactMgrsOnly(S_00d97360_Trac
 
 namespace fnv_00d97130 {
 // hkAgentNnMachine_CalcStatistics: reports agent track sectors and per-entry agent data to a statistics collector.
-struct S_00d97130_Collector
+struct hkStatisticsCollector_View7 // src: XBOX_RETAIL_PDB 0x829e51a0 (old: S_00d97130_Collector)
 {
     virtual void v00();
     virtual void v04();
@@ -144,7 +144,7 @@ struct S_00d97130_Entry
 
 struct S_00d97130_Input;
 typedef void(__cdecl* S_00d97130_CalcStatsFunc)(S_00d97130_Entry* entry, void* agentData, const S_00d97130_Input* input,
-                                                S_00d97130_Collector* collector);
+                                                hkStatisticsCollector_View7* collector);
 
 struct S_00d97130_Agent3Funcs
 {
@@ -1657,7 +1657,7 @@ template <typename T> inline T* hkAddByteOffset(T* base, int offset)
     return (T*)((char*)base + offset);
 }
 // src: HAVOK_LIB 0x00d97130
-void __cdecl hkpAgentMachineUtil_calcNnStatistics(S_00d97130_Track& track, const S_00d97130_Input* input, S_00d97130_Collector* collector)
+void __cdecl hkpAgentMachineUtil_calcNnStatistics(S_00d97130_Track& track, const S_00d97130_Input* input, hkStatisticsCollector_View7* collector)
 {
     for (int i = 0; i < track.m_kSectors.GetLogicalSize(); i++)
     {

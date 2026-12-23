@@ -48,11 +48,11 @@ struct ImageSpaceEffect
 
     void SetEffectAt(int, ImageSpaceEffect*, ImageSpaceEffectParam*, int);
     void SetArrayEntry(int, int, int, int, int);
-    void SetThreeInputs(unsigned int, int, int, int, int, int, int);
+    void SetEffectInputs(unsigned int, int, int, int, int, int, int);
     void SetEntryRanges(unsigned int, int, int, int, int, int, int, int, int);
     void SetAccumulatorAt(unsigned int, NiAccumulator*, NiCamera const*);
     void ProcessItems(int, int, int, int);
-    void SetTextureArraySize(int aiCount);
+    void ImageSpaceEffect_SetEffectCount(int aiCount);
     void SetEffectParams(unsigned int uiIndex);
 };
 
@@ -88,9 +88,10 @@ void ImageSpaceEffect::SetArrayEntry(int uiIndex, int a2, int a3, int a4, int a5
 
 // Sets the child-effect, parameter, input and output array capacities to count.
 // @fnv 0x00ba3f90
+// src: XBOX_RETAIL_PDB 0x828c9f20
 // pdb: ImageSpaceEffect::SetEffectCount | ImageSpaceEffect.obj | retail, call graph, high
 // pdb params: aiCount
-void ImageSpaceEffect::SetTextureArraySize(int aiCount)
+void ImageSpaceEffect::ImageSpaceEffect_SetEffectCount(int aiCount)
 {
     reinterpret_cast<NiTPrimitiveArray<ImageSpaceTexture*>*>(&pEffectList)->SetSize(aiCount);
     reinterpret_cast<NiTPrimitiveArray<ImageSpaceTexture*>*>(&pEffectParamList)->SetSize(aiCount);
@@ -99,10 +100,11 @@ void ImageSpaceEffect::SetTextureArraySize(int aiCount)
 }
 
 // @fnv 0x00ba3ba0
+// src: XBOX_RETAIL_PDB 0x828c9b90
 // pdb: ImageSpaceEffect::SetEffectInputs | ImageSpaceEffect.obj | retail, object-file run extension, low
 // pdb params: aiEffectIndex, aiInput1, aiFilterMode1
 // pdb locals: piinputtex
-void ImageSpaceEffect::SetThreeInputs(unsigned int auiIndex, int aiValue0, int aiValue1, int aiValue2, int aiValue3, int aiValue4,
+void ImageSpaceEffect::SetEffectInputs(unsigned int auiIndex, int aiValue0, int aiValue1, int aiValue2, int aiValue3, int aiValue4,
                           int aiValue5)
 {
     int* p = (int*)g_memoryManager.Game_DoHeapAlloc(24);

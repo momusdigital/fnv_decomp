@@ -38,10 +38,10 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 }  // namespace fnv_0048e9e0
 
 // @fnv 0x0048e9e0
-// src: XBOX_PDB 0x0048e9e0
+// src: XBOX_DEBUG_PDB 0x825a6b20 (was XBOX_PDB)
 // pdb: TESValueForm::SaveGame | TESValueForm.obj | debug, vtable slot, medium
 // pdb params: aiFlags
-void TESValueForm::SaveGame_0048e9e0(unsigned int flags)
+void TESValueForm::TESValueForm_SaveGame(unsigned int flags)
 {
     if (flags & 2)
         fnv_0048e9e0::g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&iValue, 4);
@@ -54,10 +54,10 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 }  // namespace fnv_0048ea10
 
 // @fnv 0x0048ea10
-// src: XBOX_PDB 0x0048ea10
+// src: XBOX_DEBUG_PDB 0x825a6b70 (was XBOX_PDB)
 // pdb: TESValueForm::LoadGame | TESValueForm.obj | debug, vtable slot, medium
 // pdb params: aiFlags, aiCurrentFlags
-void TESValueForm::LoadGame_0048ea10(unsigned int a, unsigned int b)
+void TESValueForm::TESValueForm_LoadGame(unsigned int a, unsigned int b)
 {
     if (a & 2)
         fnv_0048ea10::g_TESSaveLoadGame->ReadTypedData(&iValue, 4);
@@ -65,10 +65,10 @@ void TESValueForm::LoadGame_0048ea10(unsigned int a, unsigned int b)
 
 
 // @fnv 0x0048ea40
-// src: COMMUNITY 0x0048ea40
+// src: XBOX_DEBUG_PDB 0x825a6bc0 (was COMMUNITY)
 // pdb: TESValueForm::SaveGame | TESValueForm.obj | debug, call graph, medium
 // pdb params: apSaveGameBuffer
-void TESValueForm::SaveGameBGS_0048ea40(BGSSaveFormBuffer* aBuffer)
+void TESValueForm::TESValueForm_SaveGame_2(BGSSaveFormBuffer* aBuffer)
 {
     if (reinterpret_cast<BGSLoadFormBuffer*>(aBuffer)->GetChangeFlags(2).operator bool())
         aBuffer->SaveData(&iValue, 4, 0);

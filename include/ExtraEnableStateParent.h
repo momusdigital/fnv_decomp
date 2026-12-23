@@ -11,7 +11,7 @@ public:
     ExtraEnableStateParent();
 
     bool Compare(BSExtraData* apCompare) override;
-    bool Compare_00433340(BSExtraData* apCompare);
+    bool ExtraEnableStateParent_Compare(BSExtraData* apCompare);
 
     TESObjectREFR* pParent;
     unsigned char cFlags;

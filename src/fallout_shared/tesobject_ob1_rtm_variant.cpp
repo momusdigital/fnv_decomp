@@ -431,15 +431,15 @@ struct SeekBinaryFile
     skac53::GvFileHandle* pFile;
     virtual void v00();
     void FutBinaryFileC_close();
-    bool ProcessAndReturnValue_00ac53a0(long offset);
+    bool FutBinaryFileC_seek(long offset);
 };
 
 // @fnv 0x00ac53a0
-// src: GUESS 0x00ac53a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x83029978
 // pdb: FutBinaryFileC::FutBinaryFileC | binaryFile.obj | retail, object-file run extension, low
 // pdb note: debug build links it to FutBinaryFileC::seek
 // pdb params: a_fileId
-bool SeekBinaryFile::ProcessAndReturnValue_00ac53a0(long offset)
+bool SeekBinaryFile::FutBinaryFileC_seek(long offset)
 {
     if (pFile == 0)
     {

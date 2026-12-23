@@ -27,14 +27,14 @@ struct E01D40MemoryRouter
 
 extern "C" E01D40MemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-struct E01D40ReferencedObject
+struct hkReferencedObject_View20 // src: XBOX_RETAIL_PDB 0x8295f080 (old: E01D40ReferencedObject)
 {
     void removeReference();
 };
 
 struct E01D40RefPtr
 {
-    E01D40ReferencedObject* m_pRetainedObject;
+    hkReferencedObject_View20* m_pRetainedObject;
 
     __forceinline void release()
     {
@@ -72,7 +72,7 @@ struct E01D40StringPtr
     void release();
 };
 
-struct E01D40Base
+struct hkxAttributeHolder_View4 // src: XBOX_RETAIL_PDB 0x82b53718 (old: E01D40Base)
 {
     int unk00;
     int unk04;
@@ -83,23 +83,23 @@ struct E01D40Base
     void release();
 };
 
-struct E01D40Object : E01D40Base
+struct hkxNodeSelectionSet_View : hkxAttributeHolder_View4 // src: XBOX_RETAIL_PDB 0x82b08f58 (old: E01D40Object)
 {
     E01D40RefPtrArray m_kTrackedObjects;
     E01D40StringPtr m_name;
 
-    void ProcessState_00e01d40();
+    void hkxNodeSelectionSet_Destructor();
 };
 
-// Releases m_name, clears the reference array through the global allocator's heap, then calls E01D40Base::release.
+// Releases m_name, clears the reference array through the global allocator's heap, then calls hkxAttributeHolder_View4::release.
 // @fnv 0x00e01d40
-// src: GUESS 0x00e01d40 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82b08f58
 // pdb: hkxNodeSelectionSet::~hkxNodeSelectionSet | hkxNodeSelectionSetClass.obj | retail, object-file run extension, low
-void E01D40Object::ProcessState_00e01d40()
+void hkxNodeSelectionSet_View::hkxNodeSelectionSet_Destructor()
 {
     m_name.release();
     m_kTrackedObjects._clearAndDeallocate(reinterpret_cast<hkMemoryAllocator&>(hkMemoryRouter_getInstance().heap()));
-    E01D40Base::release();
+    hkxAttributeHolder_View4::release();
 }
 
 namespace fnv_00e01dd0 {
@@ -123,15 +123,16 @@ struct CpuObject
 {
     int unk00;
     unsigned short unk04;
-    void ProcessState_00e01d40();
-    CpuObject* FUN_00e01dd0(bool enabled);
+    void hkxNodeSelectionSet_Destructor();
+    CpuObject* hkxNodeSelectionSet_ScalarDeletingDestructor(bool enabled);
 };
 // Calls FUN_00e01d40, and if enabled dispatches this object with unk04 through the audio system's interface, then returns this.
 // @fnv 0x00e01dd0
+// src: XBOX_RETAIL_PDB 0x82b09000
 // pdb: hkxNodeSelectionSet::`scalar deleting destructor' | hkxNodeSelectionSetClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00e01dd0(bool enabled)
+CpuObject* CpuObject::hkxNodeSelectionSet_ScalarDeletingDestructor(bool enabled)
 {
-    ProcessState_00e01d40();
+    hkxNodeSelectionSet_Destructor();
     if (enabled & 1)
     {
         AudioSystem* system = static_cast<AudioSystem*>(hkMemoryRouter_getInstance());

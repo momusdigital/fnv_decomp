@@ -37,7 +37,7 @@ public:
     bool LoadForm(TESFile* apFile);
     unsigned char GetByteAtOffsetB0();
     unsigned char GetFlag() const;
-    const char* FUN_00772820();
+    const char* GetAbbrev();
 
     AmmoCharacteristics data;
     AmmoProjectileData NVdata; // src: XBOX_RETAIL_PDB +0xb0 (old: m_kProjectileData)

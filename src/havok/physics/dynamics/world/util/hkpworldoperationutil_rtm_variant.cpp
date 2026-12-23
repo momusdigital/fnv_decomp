@@ -9,7 +9,7 @@
 
 
 // Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp
-struct FUN_00cb7460_class
+struct hkpAgentNnTrack_View // src: XBOX_RETAIL_PDB 0x8298cc30 (old: FUN_00cb7460_class)
 {
     int __thiscall hkpAgentNnTrack_getSectorSize(int value);
 };
@@ -17,7 +17,7 @@ void ClearSlotReference(int* thisPtr, int* p);
 void hkpWorldConstraintUtil_addConstraint(int first, int second);
 void hkpWorldCallbackUtil_fireConstraintAdded(int first, int constraint);
 void hkpWorldOperationUtil_addConstraintToCriticalLockedIsland(int first, int constraint);
-struct FUN_00cb3ca0_object
+struct hkpWorld_View20 // src: XBOX_RETAIL_PDB 0x8295fa90 (old: FUN_00cb3ca0_object)
 {
     int unk00;
     int unk04;
@@ -64,12 +64,12 @@ struct FUN_00cb3ca0_object
     unsigned char unk9f;
     int unkA0;
     int unkA4;
-    void __thiscall FUN_00c91120();
-    void __thiscall UpdateFields_00c91140();
+    void __thiscall hkpWorld_internal_executePendingOperations();
+    void __thiscall hkpWorld_internal_executePendingBodyOperations();
 };
-void __cdecl hkpWorldConstraintUtil_addConstraint(FUN_00cb3ca0_object* object, int* value);
-void __cdecl hkpWorldCallbackUtil_fireConstraintAdded(FUN_00cb3ca0_object* object, int* value);
-int* __cdecl hkpWorldOperationUtil_addConstraintImmediately(FUN_00cb3ca0_object* object, int* value, int shouldNotify);
+void __cdecl hkpWorldConstraintUtil_addConstraint(hkpWorld_View20* object, int* value);
+void __cdecl hkpWorldCallbackUtil_fireConstraintAdded(hkpWorld_View20* object, int* value);
+int* __cdecl hkpWorldOperationUtil_addConstraintImmediately(hkpWorld_View20* object, int* value, int shouldNotify);
 struct S_00cb3da0_Ctx
 {
     int unk0;
@@ -344,11 +344,11 @@ struct S_00cb5d00_Stack
         m_next = (char*)p;
     }
 };
-struct S_00cb5d00_Router
+struct hkMemoryRouter_View2 // src: XBOX_RETAIL_PDB 0x82953860 (old: S_00cb5d00_Router)
 {
     S_00cb5d00_Stack m_aiEntries;
     S_00cb5d00_Heap* m_pStreamAllocator;
-    static S_00cb5d00_Router& hkMemoryRouter_getInstance() throw();
+    static hkMemoryRouter_View2& hkMemoryRouter_getInstance() throw();
     S_00cb5d00_Stack& stack() throw()
     {
         return m_aiEntries;
@@ -372,7 +372,7 @@ template <class T> struct S_00cb5d00_Array
     {}
     __forceinline ~S_00cb5d00_Array() throw()
     {
-        _clearAndDeallocate(*S_00cb5d00_Router::hkMemoryRouter_getInstance().m_pStreamAllocator);
+        _clearAndDeallocate(*hkMemoryRouter_View2::hkMemoryRouter_getInstance().m_pStreamAllocator);
     }
     void _clearAndDeallocate(S_00cb5d00_Heap& alloc) throw()
     {
@@ -388,7 +388,7 @@ template <class T> struct S_00cb5d00_LocalArray : S_00cb5d00_Array<T>
     T* m_pStackAllocation;
     __forceinline S_00cb5d00_LocalArray(int capacity) throw()
     {
-        this->m_data = (T*)S_00cb5d00_Router::hkMemoryRouter_getInstance().stack().allocateStack(capacity * sizeof(T));
+        this->m_data = (T*)hkMemoryRouter_View2::hkMemoryRouter_getInstance().stack().allocateStack(capacity * sizeof(T));
         this->m_iCapacityState = capacity | 0x80000000;
         m_pStackAllocation = this->m_data;
     }
@@ -397,7 +397,7 @@ template <class T> struct S_00cb5d00_LocalArray : S_00cb5d00_Array<T>
         T* mem = m_pStackAllocation;
         if (mem == this->m_data)
             this->m_iElementCount = 0;
-        S_00cb5d00_Router::hkMemoryRouter_getInstance().stack().deallocateStack(mem);
+        hkMemoryRouter_View2::hkMemoryRouter_getInstance().stack().deallocateStack(mem);
     }
 };
 struct S_00cb5d00_Source
@@ -415,7 +415,7 @@ struct S_00cb5d00_Source
         unk1C(key, out);
     }
 };
-struct S_00cb5d00_Sink
+struct hkpTypedBroadPhaseDispatcher_View8 // src: XBOX_RETAIL_PDB 0x829d1ed0 (old: S_00cb5d00_Sink)
 {
     void DispatchPairs(S_00cb5d00_Elem* deletedPairs, int numDeletedPairs) throw();
 };
@@ -446,7 +446,7 @@ struct S_00cb5d00_Owner
     S_00cb5d00_Source* unk58;
     int unk5C;
     int unk60;
-    S_00cb5d00_Sink* unk64;
+    hkpTypedBroadPhaseDispatcher_View8* unk64;
     int unk68;
     int unk6C;
     int unk70;
@@ -1004,22 +1004,22 @@ struct S_00c6aca0_Cont
     ~S_00c6aca0_Cont();
     void DeleteListNodesAndReleaseOwner();
 };
-struct S_00c6aca0_Mm
+struct MemoryManager_View85 // src: XBOX_RETAIL_PDB 0x82219368 (old: S_00c6aca0_Mm)
 {
     void MemoryManager_Deallocate(int apMem);
 };
-extern S_00c6aca0_Mm DAT_011f6238;
-extern int DAT_012677a4;
-struct S_00c6aca0_Ref
+extern MemoryManager_View85 DAT_011f6238;
+extern int bhkWorld_iCount; // src: XBOX_RETAIL_PDB 0x830fe274 (confidence: medium) (old: DAT_012677a4)
+struct hkReferencedObject_View53 // src: XBOX_RETAIL_PDB 0x8295f080 (old: S_00c6aca0_Ref)
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-struct S_00c6aca0_Base
+struct bhkSerializable_View3 // src: XBOX_RETAIL_PDB 0x82957f38 (old: S_00c6aca0_Base)
 {
     int unk04;
     int unk08;
     int unk0c;
-    virtual ~S_00c6aca0_Base();
+    virtual ~bhkSerializable_View3();
     void bhkSerializable_Kill();
     virtual void vfn_04();
     virtual void vfn_08();
@@ -1063,9 +1063,9 @@ struct S_00c6aca0_Base
         vfn_94();
     }
 };
-struct FUN_00c6aca0 : S_00c6aca0_Base
+struct bhkWorld_View42 : bhkSerializable_View3 // src: EXE 0x010c40b4 (old: FUN_00c6aca0)
 {
-    S_00c6aca0_Ref* unk10;
+    hkReferencedObject_View53* unk10;
     int unk14;
     int unk18;
     int unk1c;
@@ -1094,7 +1094,7 @@ struct FUN_00c6aca0 : S_00c6aca0_Base
     int unk88;
     int unk8c;
     S_00c6aca0_Cont unk90;
-    ~FUN_00c6aca0();
+    ~bhkWorld_View42();
 };
 struct S_00cb3f90_Bool
 {
@@ -1828,9 +1828,9 @@ struct S00cb5310_Owner
     int unk1CC;
     float m_1d0;
 };
-extern int DAT_01267e30;
+extern int hkVector4Zero; // src: XBOX_RETAIL_PDB 0x8309aec0 (old: DAT_01267e30)
 void ResizeAudioStream(void* mem, S00cb5310_List* array, int sizeElem);
-bool Object_ProcessEntries_00d28560(float* p, S00cb5310_Piece** arr, int n, int size);
+bool hkRigidMotionUtilCanDeactivateFinal(float* p, S00cb5310_Piece** arr, int n, int size);
 void hkSweptTransformUtil_freezeMotionState(float f, void* motionState);
 void hkpWorldCallbackUtil_fireIslandDeactivated(S00cb5310_Owner* a1, hkpSimulationIsland* a2);
 void __cdecl hkpWorldOperationUtil_internalDeactivateIsland(S00cb5310_Owner* a1, hkpSimulationIsland* a2);
@@ -1953,7 +1953,7 @@ struct Cb5750_Source
     virtual void v2c(Cb5750_Nav** key, Cb5750_Aabb* aabb, int count, Cb5750_Array<S_00cb5d00_Elem>* a,
                      Cb5750_Array<S_00cb5d00_Elem>* b) throw();
 };
-struct Cb5750_Sink
+struct hkpTypedBroadPhaseDispatcher_View // src: XBOX_RETAIL_PDB 0x829d1e18 (old: Cb5750_Sink)
 {
     void addSecond(S_00cb5d00_Elem* deletedPairs, int numDeletedPairs) throw();
     void addFirst(S_00cb5d00_Elem* newPairs, int numNewPairs, void* extra) throw();
@@ -1988,7 +1988,7 @@ struct Cb5750_Owner
     Cb5750_Source* unk58;
     int unk5C;
     int unk60;
-    Cb5750_Sink* unk64;
+    hkpTypedBroadPhaseDispatcher_View* unk64;
     int unk68;
     int unk6C;
     int unk70;
@@ -2717,7 +2717,7 @@ struct Cb4890_Owner
     unsigned char m_305;
     unsigned char m_306;
 };
-struct Cb4890_RemapTable
+struct hkUnionFind_View2 // src: XBOX_RETAIL_PDB 0x82a0dbd8 (old: Cb4890_RemapTable)
 {
     Cb4890_IntArray* m_entries;
     int m_iElementCount;
@@ -2739,7 +2739,7 @@ __forceinline int RemapOne(Cb4890_LocalBuffer<int>& used, int* mapped, Cb4890_Ch
     }
     return count;
 }
-static void identifyDeactivatedSubgroups(const Cb4890_ElemArray& checker, Cb4890_RemapTable* entities, Cb4890_Owner* owner,
+static void identifyDeactivatedSubgroups(const Cb4890_ElemArray& checker, hkUnionFind_View2* entities, Cb4890_Owner* owner,
                           Cb4890_IntArray* groupsSizes, Cb4890_CharArray* groupSparse);
 extern volatile int g_cb4890[5];
 void Cb4890_caller();
@@ -2831,8 +2831,8 @@ struct S00cb5100_Ent
     };
     unsigned short unkee;
     int unkf0;
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
     void setFilter(int a0, int a1, int a2)
     {
         if ((unsigned int)(a2 & 3) < (unsigned int)(be9 & 3))
@@ -3220,8 +3220,8 @@ struct C6A870_World
 };
 void __cdecl hkpWorldOperationUtil_cleanupDirtyIslands(C6A870_World* world);
 void __cdecl AddItemToContainer(C6A870_World* world, C6A870_Item* item);
-struct C6A870_Self;
-typedef C6A870_World*(__thiscall* C6A870_Query)(C6A870_Self*);
+struct bhkWorld_View18;
+typedef C6A870_World*(__thiscall* C6A870_Query)(bhkWorld_View18*);
 struct C6A870_QueryTable
 {
     void* f00;
@@ -3267,7 +3267,7 @@ struct C6A870_View
 {
     C6A870_QueryTable* table;
 };
-struct C6A870_Self
+struct bhkWorld_View18 // src: XBOX_RETAIL_PDB 0x8293b7e0 (old: C6A870_Self)
 {
     virtual void v00();
     virtual void v04();
@@ -3757,18 +3757,18 @@ typedef void(__thiscall* FnFree)(void* self, void* p, int bytes);
 typedef void(__thiscall* Fn20)(void* self, void* p, int a, void* b, int c);
 struct RemRef
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct CallB
 {
     void hkpEntity_sortConstraintsSlavesDeterministically();
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 struct CallInner
 {
     void hkpWorld_updateCollisionFilterOnEntity(void* p, void* updateMode, int updateShapeCollectionFilter);
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_internal_executePendingOperations();
+    void hkpWorld_internal_executePendingBodyOperations();
 };
 void hkpSimulation_collideEntitiesBroadPhaseDiscrete(void* entities, int numEntities, void* b);
 void hkpWorldOperationUtil_removeAttachedConstraints(MotionObj* entity, void* removedConstraints);
@@ -4102,11 +4102,11 @@ struct MotionBase : RefHeader31
     MotionState* m_118;
     short m_11c;
     S00cb4230_Half m_fGravityFactor;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
     void hkpKeyframedRigidMotion_dtor();
     void SetFlagBits(int a, int b, int c);
     void getMotionStateAndVelocitiesAndDeactivationType(MotionBase* motionOut);
-    float FUN_00c86430();
+    float hkpMotion_getMass();
     __forceinline static void* operator new(unsigned int nbytes)
     {
         S_00c6aca0_Heap& h = hkMemoryRouter_getInstance()->heap();
@@ -4119,17 +4119,17 @@ struct MotionBase : RefHeader31
         return p;
     }
 };
-struct S00cb4230_Keyframed : MotionBase
+struct hkpKeyframedRigidMotion_View2 : MotionBase // src: XBOX_RETAIL_PDB 0x82a02a48 (old: S00cb4230_Keyframed)
 {
-    S00cb4230_Keyframed() : MotionBase(S00cb4230_FinishFlag())
+    hkpKeyframedRigidMotion_View2() : MotionBase(S00cb4230_FinishFlag())
     {
         m_118 = 0;
     }
-    S00cb4230_Keyframed(const S00cb4230_Vec4& position, const S00cb4230_Quat& rotation);
+    hkpKeyframedRigidMotion_View2(const S00cb4230_Vec4& position, const S00cb4230_Quat& rotation);
 };
-struct MotionState : S00cb4230_Keyframed
+struct MotionState : hkpKeyframedRigidMotion_View2
 {
-    MotionState() : S00cb4230_Keyframed()
+    MotionState() : hkpKeyframedRigidMotion_View2()
     {}
 };
 struct BoxMotion : MotionBase
@@ -4699,7 +4699,7 @@ union MergeListArg
 {
     Cb4890_ElemArray* value;
 };
-static __forceinline void tallyActive(Cb4890_RemapTable* remap_, Cb4890_ElemArray*& list, int n,
+static __forceinline void tallyActive(hkUnionFind_View2* remap_, Cb4890_ElemArray*& list, int n,
                                       Cb4890_LocalBuffer<int>& map, Cb4890_LocalBuffer<int>& cnt, MergeWorld* owner,
                                       Cb4890_ElemArray* const volatile& home) throw()
 {
@@ -4720,7 +4720,7 @@ static __forceinline void tallyActive(Cb4890_RemapTable* remap_, Cb4890_ElemArra
         cnt[idx] += w;
     }
 }
-static __forceinline void tallyAll(Cb4890_RemapTable* remap_, Cb4890_ElemArray* list, int n,
+static __forceinline void tallyAll(hkUnionFind_View2* remap_, Cb4890_ElemArray* list, int n,
                                    Cb4890_LocalBuffer<int>& map, Cb4890_LocalBuffer<int>& cnt) throw()
 {
     for (int i = 0; i < list->m_iElementCount; i++)
@@ -4745,9 +4745,9 @@ struct S00cb3ee0_Holder
     S00cb3ee0_Entry* entries;
     int count;
 };
-struct S00cb3ee0_Sub
+struct hkpLinkedCollidable_View4 // src: XBOX_RETAIL_PDB 0x829e6cc8 (old: S00cb3ee0_Sub)
 {
-    S00cb3ee0_Holder* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_00d081e0();
+    S00cb3ee0_Holder* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_2();
 };
 int PickIslandByValue(int a, int b, int c);
 void hkAgentNnMachine_CopyAndRelinkAgentEntry(int destTrack, int entry);
@@ -5020,7 +5020,7 @@ struct SplitIsland_Obj38
 {
     int** f00;
     int unk04;
-    void FUN_00d27f70(int* p, int n);
+    void hkUnionFind_Constructor(int* p, int n);
     void RemapIndices(struct SplitIsland_L60* p);
     int MoveLargestToFirst(struct SplitIsland_L60* p);
     void hkUnionFind_reindex(int* rindex, int numNewGroups, struct SplitIsland_L60* elementsPerGroup);
@@ -5710,7 +5710,7 @@ void hkpWorldOperationUtil_splitSimulationIsland(hkpSimulationIsland* currentIsl
     SplitIsland_L60 groups;
     SplitIsland_Obj38 sel;
     SplitIsland_CountedBuffer<int> cand((*(SplitIsland_Vec48*)&currentIsland->entities).cnt);
-    sel.FUN_00d27f70((int*)&cand.data, (*(SplitIsland_Vec48*)&currentIsland->entities).cnt);
+    sel.hkUnionFind_Constructor((int*)&cand.data, (*(SplitIsland_Vec48*)&currentIsland->entities).cnt);
     if (currentIsland->CheckIslandConnectivity((IncompleteClassType&)sel))
     {
         currentIsland->flags25 &= 0xf3;
@@ -5915,7 +5915,7 @@ void hkpWorldOperationUtil_splitSimulationIsland(hkpSimulationIsland* currentIsl
                     {
                         char* elem = (char*)ox->vec.data[saved38B];
                         char* len;
-                        len = elem + ((FUN_00cb7460_class*)ox)->hkpAgentNnTrack_getSectorSize(saved38B);
+                        len = elem + ((hkpAgentNnTrack_View*)ox)->hkpAgentNnTrack_getSectorSize(saved38B);
                         char* s = elem;
                         while (s < len)
                         {
@@ -5938,7 +5938,7 @@ void hkpWorldOperationUtil_splitSimulationIsland(hkpSimulationIsland* currentIsl
                                 elem = (char*)ox->vec.data[saved38B];
                                 s = elem + b;
                             }
-                            len = elem + ((FUN_00cb7460_class*)ox)->hkpAgentNnTrack_getSectorSize(saved38B);
+                            len = elem + ((hkpAgentNnTrack_View*)ox)->hkpAgentNnTrack_getSectorSize(saved38B);
                         }
                     }
                 }

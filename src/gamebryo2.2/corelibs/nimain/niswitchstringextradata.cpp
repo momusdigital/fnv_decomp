@@ -15,7 +15,7 @@ NiRTTI* __cdecl NiSwitchStringExtraData_GetRTTI()
     return &NiSwitchStringExtraData_ms_RTTI;
 }
 
-extern int DAT_0109ff64;
+extern int NiSwitchStringExtraData_vftable; // src: EXE 0x0109ff64 (old: DAT_0109ff64)
 
 // @fnv 0x00a93870
 // src: EXE 0x00a93870
@@ -27,8 +27,8 @@ void* __cdecl NiSwitchStringExtraData_CreateObject()
     if (p)
     {
         NiExtraData* pExtra = static_cast<NiExtraData*>(p);
-        pExtra->FUN_00a7b2e0();
-        *reinterpret_cast<int**>(p) = &DAT_0109ff64;
+        pExtra->NiExtraData_Constructor();
+        *reinterpret_cast<int**>(p) = &NiSwitchStringExtraData_vftable;
         reinterpret_cast<int*>(p)[4] = 0;
         reinterpret_cast<int*>(p)[3] = 0;
         reinterpret_cast<int*>(p)[5] = -1;
@@ -39,27 +39,27 @@ void* __cdecl NiSwitchStringExtraData_CreateObject()
 
 void __cdecl NiFreeAlias(void*);
 struct NiFile;
-struct FUN_00a93750_shell
+struct NiSwitchStringExtraData_View // src: XBOX_RETAIL_PDB 0x82c3b320 (old: FUN_00a93750_shell)
 {
     void* m_pData;
     NiRTTI* m_pRTTI;
     NiFile* m_pFile;
     unsigned int m_nCount;
     void** m_pEntryData;
-    void ProcessEntries_00a93750();
+    void NiSwitchStringExtraData_Destructor();
 };
 // @fnv 0x00a93750
-// src: GUESS 0x00a93750 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x82c3b320
 // pdb: NiSwitchStringExtraData::~NiSwitchStringExtraData | NiSwitchStringExtraData.obj | retail, object-file run extension, low
 // pdb locals: i
-void FUN_00a93750_shell::ProcessEntries_00a93750()
+void NiSwitchStringExtraData_View::NiSwitchStringExtraData_Destructor()
 {
-    m_pData = &DAT_0109ff64;
+    m_pData = &NiSwitchStringExtraData_vftable;
     for (unsigned int i = 0; i < m_nCount; ++i)
         NiFreeAlias(m_pEntryData[i]);
     NiFreeAlias(m_pEntryData);
     m_pEntryData = 0;
-    reinterpret_cast<NiExtraData*>(this)->DestroyFields_00a7b300();
+    reinterpret_cast<NiExtraData*>(this)->NiExtraData_Destructor();
 }
 
 void __cdecl _delete(void* p, unsigned int);
@@ -67,17 +67,18 @@ void __cdecl _delete(void* p, unsigned int);
 // pdb: class NiSwitchStringExtraData, size 0x18 (here 0x1), bases: NiExtraData, 3 members
 struct NiSwitchStringExtraData
 {
-    void* __thiscall FUN_00a938b0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-void __cdecl ProcessEntries_00a93750();
+void __cdecl NiSwitchStringExtraData_Destructor();
 
 // Calls FUN_00a93750, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a938b0
+// src: XBOX_RETAIL_PDB 0x82c3b520
 // pdb: NiSwitchStringExtraData::`scalar deleting destructor' | NiSwitchStringExtraData.obj | retail, object-file gap fill, high
-void* __thiscall NiSwitchStringExtraData::FUN_00a938b0(unsigned int flags)
+void* __thiscall NiSwitchStringExtraData::ScalarDeletingDestructor(unsigned int flags)
 {
-    ProcessEntries_00a93750();
+    NiSwitchStringExtraData_Destructor();
     if (flags & 1)
         _delete(this, 24);
     return this;
@@ -108,14 +109,14 @@ void* __thiscall S_00a918e0::FUN_00a918e0(unsigned int auiFlags)
 }
 
 // NiExtraData viewer strings are not yet declared by the shared header.
-void __cdecl FUN_00a7b580();
+void __cdecl NiExtraData_GetViewerStrings();
 
-char* __cdecl _FUN_00a7d330(void* object);
-char* __cdecl NiGetViewerString_00a7d510(char const* name, char const* value);
-char* __cdecl NiGetViewerString_00a7d5e0(char const* pcPrefix, char const* pcValue);
-char* __cdecl NiGetViewerString_00a7d4d0(char const* pcPrefix, int iValue);
+char* __cdecl NiGetViewerString_2(void* object);
+char* __cdecl NiGetViewerString_8(char const* name, char const* value);
+char* __cdecl NiGetViewerString_11(char const* pcPrefix, char const* pcValue);
+char* __cdecl NiGetViewerString_7(char const* pcPrefix, int iValue);
 
-struct FUN_00a93a60_shell
+struct NiSwitchStringExtraData_View2 // src: XBOX_RETAIL_PDB 0x82c3b7a0 (old: FUN_00a93a60_shell)
 {
     void* m_pUnknown0;
     void* m_pUnknown1;
@@ -133,13 +134,13 @@ struct FUN_00a93a60_shell
 // pdb: NiSwitchStringExtraData::GetViewerStrings | NiSwitchStringExtraData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 // pdb locals: i
-void FUN_00a93a60_shell::NiSwitchStringExtraData_GetViewerStrings(StrArr* pStrings)
+void NiSwitchStringExtraData_View2::NiSwitchStringExtraData_GetViewerStrings(StrArr* pStrings)
 {
-    reinterpret_cast<void (__thiscall*)(NiExtraData*, StrArr*)>(FUN_00a7b580)(
+    reinterpret_cast<void (__thiscall*)(NiExtraData*, StrArr*)>(NiExtraData_GetViewerStrings)(
         reinterpret_cast<NiExtraData*>(this), pStrings);
 
     {
-        char* value = _FUN_00a7d330(*(void**)&NiSwitchStringExtraData_ms_RTTI);
+        char* value = NiGetViewerString_2(*(void**)&NiSwitchStringExtraData_ms_RTTI);
         unsigned int index = pStrings->m_usSize;
         if (index >= pStrings->m_usMaxSize)
         {
@@ -147,7 +148,7 @@ void FUN_00a93a60_shell::NiSwitchStringExtraData_GetViewerStrings(StrArr* pStrin
         }
         pStrings->SetAt(index, value);
 
-        value = NiGetViewerString_00a7d510("m_uiSize", reinterpret_cast<char const*>(m_uiSize));
+        value = NiGetViewerString_8("m_uiSize", reinterpret_cast<char const*>(m_uiSize));
         index = pStrings->m_usSize;
         if (index >= pStrings->m_usMaxSize)
         {
@@ -157,7 +158,7 @@ void FUN_00a93a60_shell::NiSwitchStringExtraData_GetViewerStrings(StrArr* pStrin
 
         for (unsigned int i = 0; i < m_uiSize; ++i)
         {
-            value = NiGetViewerString_00a7d5e0("m_ppcValue[i]", m_ppcValue[i]);
+            value = NiGetViewerString_11("m_ppcValue[i]", m_ppcValue[i]);
             index = pStrings->m_usSize;
             if (index >= pStrings->m_usMaxSize)
             {
@@ -194,7 +195,7 @@ void FUN_00a93a60_shell::NiSwitchStringExtraData_GetViewerStrings(StrArr* pStrin
     }
 
     {
-        char* value = NiGetViewerString_00a7d4d0("m_iIndex", m_iIndex);
+        char* value = NiGetViewerString_7("m_iIndex", m_iIndex);
         unsigned int index = pStrings->m_usSize;
         if (index >= pStrings->m_usMaxSize)
         {
@@ -281,7 +282,7 @@ struct StrListObj
     void NiSwitchStringExtraData_CopyMembers(StrListObj* pDest, void* kCloning);
 };
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl _NiMalloc_2(unsigned int size);
 void __cdecl FUN_00ec65a6(void* dst, unsigned int size, void* src);
 
 // @fnv 0x00a937a0
@@ -307,7 +308,7 @@ void StrListObj::NiSwitchStringExtraData_CopyMembers(StrListObj* pDest, void* kC
     {
         pDest->m_iIndex = -1;
     }
-    pDest->m_ppStrings = (char**)_NiMalloc_00aa1070(m_uiCount * 4);
+    pDest->m_ppStrings = (char**)_NiMalloc_2(m_uiCount * 4);
     for (unsigned int i = 0; i < m_uiCount; i++)
     {
         if (m_ppStrings[i] != 0)
@@ -321,7 +322,7 @@ void StrListObj::NiSwitchStringExtraData_CopyMembers(StrListObj* pDest, void* kC
                 p++;
             } while (cChar != 0);
             unsigned int uiLen = (unsigned int)(p - base);
-            pDest->m_ppStrings[i] = (char*)_NiMalloc_00aa1070(uiLen + 1);
+            pDest->m_ppStrings[i] = (char*)_NiMalloc_2(uiLen + 1);
             FUN_00ec65a6(pDest->m_ppStrings[i], uiLen + 1, m_ppStrings[i]);
         }
         else
@@ -381,7 +382,7 @@ void SwitchStringSaveState::SaveToStream(NiStream& kStream)
 }
 
 // Uses insights from unverified 2026-10-23 contributor attempt.
-extern int DAT_0109ff64;
+extern int NiSwitchStringExtraData_vftable; // src: EXE 0x0109ff64 (old: DAT_0109ff64)
 struct SSE_Node
 {
     // Initialize the shared base through its original helper, without calling its default constructor.
@@ -394,8 +395,8 @@ struct SSE_Node
     }
     SSE_Node() throw()
     {
-        reinterpret_cast<NiExtraData*>(this)->FUN_00a7b2e0();
-        *reinterpret_cast<void**>(this) = &DAT_0109ff64;
+        reinterpret_cast<NiExtraData*>(this)->NiExtraData_Constructor();
+        *reinterpret_cast<void**>(this) = &NiSwitchStringExtraData_vftable;
         unk10 = 0;
         unk0C = 0;
         unk14 = -1;

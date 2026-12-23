@@ -375,8 +375,8 @@ void* __fastcall RagdollFeedbackData_ctor(char* pThis)
     return pThis;
 }
 
-extern float const g_011c3bb8_arg1;
-extern float const g_011d8aa4_arg1;
+extern float const fLODFadeOutPercent_arg1;
+extern float const fXenonMenuDpadRepeatSpeed_arg1;
 extern float DAT_010231a8;
 
 // Fills the 15-element float/int block at pThis with constant values and returns pThis.
@@ -384,7 +384,7 @@ extern float DAT_010231a8;
 // src: XBOX_PDB 0x005ed790
 void* __fastcall RagdollFeedbackData_RagdollFeedbackSystemData_RagdollFeedbackSystemData(float* pThis)
 {
-    pThis[0] = g_011c3bb8_arg1;
+    pThis[0] = fLODFadeOutPercent_arg1;
     pThis[1] = 0.8f;
     pThis[2] = DAT_010231a8;
     pThis[3] = 0.2f;
@@ -393,8 +393,8 @@ void* __fastcall RagdollFeedbackData_RagdollFeedbackSystemData_RagdollFeedbackSy
     pThis[6] = 0.0f;
     pThis[7] = 50.0f;
     pThis[8] = 50.0f;
-    pThis[9] = g_011d8aa4_arg1;
-    pThis[10] = g_011d8aa4_arg1;
+    pThis[9] = fXenonMenuDpadRepeatSpeed_arg1;
+    pThis[10] = fXenonMenuDpadRepeatSpeed_arg1;
     pThis[11] = 50.0f;
     pThis[12] = 50.0f;
     ((int*)pThis)[13] = 10000;
@@ -423,8 +423,8 @@ FootIKConstruction::FootIKConstruction() : bEnabled(false)
 
 // Sets the first seven floats of pThis to 0.0f and returns pThis.
 // @fnv 0x005ed8c0
-// src: GUESS 0x005ed8c0 (confidence: low)
-float* __fastcall Object_ComputeValue_005ed8c0(float* pThis)
+// src: XBOX_DEBUG_PDB 0x827bb4e0
+float* __fastcall FootIK_DATA_FootIKSystem_DATA_Constructor(float* pThis)
 {
     pThis[0] = 0.0f;
     pThis[1] = 0.0f;
@@ -568,9 +568,10 @@ namespace fnv_005edfb0 {
 
 // Frees each element of three arrays at offsets 0xb0, 0xd4 and 0xf8, then clears those arrays and the objects at 0x80, 0xc0, 0xe4 and 0x108.
 // @fnv 0x005edfb0
+// src: XBOX_RETAIL_PDB 0x82403378
 // pdb: BGSRagdoll::ClearData | BGSRagdoll.obj | retail, vtable slot, high
 // pdb locals: ui
-void __fastcall ClearRagdollData(BGSRagdoll* ragdoll)
+void __fastcall BGSRagdoll_ClearData(BGSRagdoll* ragdoll)
 {
     ((BSSimpleArray<SandboxProcedureData, 1024>*)((char*)ragdoll + 0x80))->Clear(true);
 
@@ -684,7 +685,7 @@ bool RagdollOperations::Differs(TESForm* apCompare)
 }
 
 
-extern int DAT_010472d0;
+extern int BSSimpleArray_vftable_9; // src: EXE 0x010472d0 (old: DAT_010472d0)
 
 // The constructor and destructor store the BSSimpleArray<char const *,1024> vftable 0x010472d0.
 // @fnv 0x005eede0
@@ -729,7 +730,7 @@ struct FootIKArrayResize
     unsigned int uiSize;
     unsigned int uiAllocSize;
     void ConstructSpawnItems(FootIK_DATA__FootIK_Leg_DATA* p, unsigned int n);
-    void FUN_005ef860(unsigned int newAlloc, unsigned int copy);
+    void BSSimpleArray__ReallocateBuffer_2(unsigned int newAlloc, unsigned int copy);
     void BSSimpleArray_FootIK_DATA_FootIK_Leg_DATA_1024_SetLength(unsigned int aiNewSize, bool abFreeMemory);
 };
 
@@ -752,7 +753,7 @@ void FootIKArrayResize::BSSimpleArray_FootIK_DATA_FootIK_Leg_DATA_1024_SetLength
         }
         else
         {
-            FUN_005ef860(aiNewSize, uiSize);
+            BSSimpleArray__ReallocateBuffer_2(aiNewSize, uiSize);
             uiAllocSize = aiNewSize;
         }
         ConstructSpawnItems(pBuffer + uiSize, aiNewSize - uiSize);
@@ -764,7 +765,7 @@ void FootIKArrayResize::BSSimpleArray_FootIK_DATA_FootIK_Leg_DATA_1024_SetLength
         uiSize = aiNewSize;
         if (abFreeMemory && aiNewSize <= uiAllocSize >> 2)
         {
-            FUN_005ef860(aiNewSize, aiNewSize);
+            BSSimpleArray__ReallocateBuffer_2(aiNewSize, aiNewSize);
             uiAllocSize = aiNewSize;
         }
     }
@@ -895,10 +896,10 @@ void GrabIKArrayResize::BSSimpleArray_GrabIK_DATA_GrabIK_Arm_DATA_1024_SetLength
 namespace fnv_005ee110 {
 
 
-bool __cdecl _FUN_00401500();
+bool __cdecl TESForm_QEndianSwapOnSave_2();
 void __cdecl _FUN_00485910(unsigned int, unsigned int);
-void __cdecl _FUN_00485990(unsigned int, void*, unsigned int);
-void __cdecl TESForm_AddChunkArray16_ForwardCall_00485730(void*, void*, void*);
+void __cdecl TESForm___AddChunkData(unsigned int, void*, unsigned int);
+void __cdecl TESForm_AddChunkArray_3(void*, void*, void*);
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 
 // @fnv 0x005ee110
@@ -942,12 +943,12 @@ void __fastcall SaveRagdoll(BGSRagdoll* ragdoll)
     *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(&saveData) + 0x0c) =
         *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x118);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         saveData.SwapEndianFourShorts();
 
-    _FUN_00485990(0x41544144, &saveData, 0x0e);
+    TESForm___AddChunkData(0x41544144, &saveData, 0x0e);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         saveData.SwapEndianFourShorts();
 
     if (*reinterpret_cast<TESActorBase**>(reinterpret_cast<unsigned char*>(ragdoll) + 0x144))
@@ -964,28 +965,28 @@ void __fastcall SaveRagdoll(BGSRagdoll* ragdoll)
         _FUN_00485910(0x4d414e54, itempint);
     }
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         SwapRagdollFeedbackEndian(reinterpret_cast<RagdollFeedbackData__RagdollFeedbackSystemData*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x44));
 
-    _FUN_00485990(0x44464152, reinterpret_cast<unsigned char*>(ragdoll) + 0x44, 0x3c);
+    TESForm___AddChunkData(0x44464152, reinterpret_cast<unsigned char*>(ragdoll) + 0x44, 0x3c);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         SwapRagdollFeedbackEndian(reinterpret_cast<RagdollFeedbackData__RagdollFeedbackSystemData*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x44));
 
     if (reinterpret_cast<BSSimpleArray<SandboxProcedureData, 1024>*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x80)->GetSize() > 0)
     {
-        TESForm_AddChunkArray16_ForwardCall_00485730(reinterpret_cast<void*>(0x42464152),
+        TESForm_AddChunkArray_3(reinterpret_cast<void*>(0x42464152),
                      &reinterpret_cast<BSSimpleArray<unsigned short, 1024>*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x80)->GetAt(0),
                      reinterpret_cast<void*>(
                          reinterpret_cast<BSSimpleArray<SandboxProcedureData, 1024>*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x80)->GetSize()));
     }
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         SwapPoseMatchingEndian(reinterpret_cast<PoseMatching_DATA__PoseMatching_System_DATA*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x124));
 
-    _FUN_00485990(0x53504152, reinterpret_cast<unsigned char*>(ragdoll) + 0x124, 0x18);
+    TESForm___AddChunkData(0x53504152, reinterpret_cast<unsigned char*>(ragdoll) + 0x124, 0x18);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_2())
         SwapPoseMatchingEndian(reinterpret_cast<PoseMatching_DATA__PoseMatching_System_DATA*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x124));
 
     if (reinterpret_cast<BSStringT<char>*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x11c)->Length())
@@ -1011,5 +1012,5 @@ RagdollAnimationData::~RagdollAnimationData()
 // pdb: BGSRagdoll::~BGSRagdoll | BGSRagdoll.obj | retail, upstream name already matches, high
 BGSRagdoll::~BGSRagdoll()
 {
-    fnv_005edfb0::ClearRagdollData(this);
+    fnv_005edfb0::BGSRagdoll_ClearData(this);
 }

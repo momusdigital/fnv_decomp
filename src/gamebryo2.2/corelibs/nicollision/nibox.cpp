@@ -58,7 +58,7 @@ struct Buf
     StreamWrite write;
 };
 
-struct FUN_00eae5d0_cls : ColorContainer
+struct NiBox : ColorContainer // src: XBOX_RETAIL_PDB 0x82bd94b8 (old: FUN_00eae5d0_cls)
 {
     void WriteToStream(NiStream* stream);
 };
@@ -67,7 +67,7 @@ struct FUN_00eae5d0_cls : ColorContainer
 // pdb: NiBox::LoadBinary | NiBox.obj | retail, object-file run extension, low
 // pdb params: stream
 // pdb locals: i
-void FUN_00eae5d0_cls::WriteToStream(NiStream* stream)
+void NiBox::WriteToStream(NiStream* stream)
 {
     firstColor.LoadBinary(*stream);
     NiColor* p = &secondColor;

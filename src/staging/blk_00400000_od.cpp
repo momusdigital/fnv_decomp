@@ -32,32 +32,32 @@ int* __thiscall FUN_00401280_Class::retn_empty_string()
     return &$SG3295;
 }
 
-struct FUN_00401660_Class
+struct TESFile_View4 // src: XBOX_DEBUG_PDB 0x824a0bd0 (old: FUN_00401660_Class)
 {
     unsigned int __thiscall GetField25C();
 };
 
 // @fnv 0x00401660
-unsigned int __thiscall FUN_00401660_Class::GetField25C()
+unsigned int __thiscall TESFile_View4::GetField25C()
 {
     return *(unsigned int*)((char*)this + 0x25c);
 }
 
-struct FUN_004036b0_Class
+struct AlchemyItem_View15 // src: XBOX_DEBUG_PDB 0x824a4fa0 (old: FUN_004036b0_Class)
 {
     unsigned int __thiscall TES_QPlaceableWaterCount();
 };
 
 // @fnv 0x004036b0
 // src: XBOX_PDB 0x004036b0
-unsigned int __thiscall FUN_004036b0_Class::TES_QPlaceableWaterCount()
+unsigned int __thiscall AlchemyItem_View15::TES_QPlaceableWaterCount()
 {
     return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xb8);
 }
 
 struct Dummy
 {
-    void FUN_00404c00();
+    void SettingCollectionMap_Destructor();
 };
 
 struct FUN_00404b70 : Dummy
@@ -70,27 +70,27 @@ struct FUN_00404b70 : Dummy
 // pdb: GameSettingCollection::~GameSettingCollection | EffectItem.obj | debug, object-file gap fill, medium
 void FUN_00404b70::ForwardCall_00404b70()
 {
-    FUN_00404c00();
+    SettingCollectionMap_Destructor();
 }
 
-extern "C" void* DAT_01012188;
+extern "C" void* SettingCollection_vftable; // src: EXE 0x01012188 (old: DAT_01012188)
 
-struct Twin_008d0360
+struct SettingCollection_View4 // src: XBOX_DEBUG_PDB 0x824a7958 (old: Twin_008d0360)
 {
     bool GetBooleanValue();
-    void UpdateFields_00404c80();
+    void SettingCollection_Destructor();
 };
 
 // @fnv 0x00404c80
-// src: GUESS 0x00404c80 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x824a7958
 // pdb: SettingCollection<Setting>::~SettingCollection<Setting> | EffectItem.obj | debug, object-file gap fill, medium
-void Twin_008d0360::UpdateFields_00404c80()
+void SettingCollection_View4::SettingCollection_Destructor()
 {
-    *reinterpret_cast<void**>(this) = &DAT_01012188;
+    *reinterpret_cast<void**>(this) = &SettingCollection_vftable;
     GetBooleanValue();
 }
 
-extern "C" void* __cdecl DAT_010121b4;
+extern "C" void* __cdecl BSTCaseInsensitiveStringMap_vftable; // src: EXE 0x010121b4 (old: DAT_010121b4)
 
 struct FUN_00405570_struct
 {
@@ -106,46 +106,46 @@ struct FUN_00404d50_class
 void* __thiscall FUN_00404d50_class::ConstructWithVTable(int aiArg, char acArg)
 {
     ((FUN_00405570_struct*)this)->InitFromGlobal(aiArg, acArg);
-    *(void**)this = &DAT_010121b4;
+    *(void**)this = &BSTCaseInsensitiveStringMap_vftable;
     return this;
 }
 
-struct FUN_00405230_Class
+struct NiTStringTemplateMap_View // src: XBOX_RETAIL_PDB 0x82265c38 (old: FUN_00405230_Class)
 {
-    void __thiscall FUN_00405250();
+    void __thiscall NiTStringTemplateMap_Destructor();
     void __thiscall ForwardCall_00405230();
 };
 
 // @fnv 0x00405230
 // src: GUESS 0x00405230 (confidence: low)
 // pdb: NiTStringMap<Setting *>::~NiTStringMap<Setting *> | EffectItem.obj | debug, object-file run extension, low
-void __thiscall FUN_00405230_Class::ForwardCall_00405230()
+void __thiscall NiTStringTemplateMap_View::ForwardCall_00405230()
 {
-    FUN_00405250();
+    NiTStringTemplateMap_Destructor();
 }
 
-extern int DAT_01012298;
-void __cdecl FUN_004055d0(int, char);
+extern int NiTStringMap_vftable; // src: EXE 0x01012298 (old: DAT_01012298)
+void __cdecl NiTStringTemplateMap_Constructor(int, char);
 
-struct FUN_00405570_cls
+struct NiTStringTemplateMap_View2 // src: XBOX_DEBUG_PDB 0x824a8f50 (old: FUN_00405570_cls)
 {
-    void __thiscall FUN_004055d0(int, char);
-    FUN_00405570_cls* __thiscall InitFromGlobal(int, char);
+    void __thiscall NiTStringTemplateMap_Constructor(int, char);
+    NiTStringTemplateMap_View2* __thiscall InitFromGlobal(int, char);
 };
 
-// Calls FUN_004055d0 with the arguments, stores the address of DAT_01012298 into this, and returns this.
+// Calls NiTStringTemplateMap_Constructor with the arguments, stores the address of NiTStringMap_vftable into this, and returns this.
 // @fnv 0x00405570
 // pdb: NiTStringMap<Setting *>::NiTStringMap<Setting *> | EffectItem.obj | debug, object-file run extension, low
 // pdb params: uiHashSize, bCopy
-FUN_00405570_cls* __thiscall FUN_00405570_cls::InitFromGlobal(int a, char b)
+NiTStringTemplateMap_View2* __thiscall NiTStringTemplateMap_View2::InitFromGlobal(int a, char b)
 {
-    FUN_004055d0(a, b);
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_01012298);
+    NiTStringTemplateMap_Constructor(a, b);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&NiTStringMap_vftable);
     return this;
 }
 
 extern "C" void __cdecl Init(int);
-extern int DAT_01012258;
+extern int NiTMap_vftable; // src: EXE 0x01012258 (old: DAT_01012258)
 
 struct FUN_00405600_class
 {
@@ -153,7 +153,7 @@ struct FUN_00405600_class
     void* __thiscall NiTMap_char_const_Setting_NiTMap(int param_2);
 };
 
-// Calls Init with param_2, stores the address of DAT_01012258 into this, and returns this.
+// Calls Init with param_2, stores the address of NiTMap_vftable into this, and returns this.
 // @fnv 0x00405600
 // src: EXE 0x00405600
 // pdb: NiTMap<char const *,Setting *>::NiTMap<char const *,Setting *> | EffectItem.obj | debug, object-file run extension, low
@@ -161,7 +161,7 @@ struct FUN_00405600_class
 void* __thiscall FUN_00405600_class::NiTMap_char_const_Setting_NiTMap(int param_2)
 {
     Init(param_2);
-    *(int*)this = (int)&DAT_01012258;
+    *(int*)this = (int)&NiTMap_vftable;
     return this;
 }
 
@@ -248,7 +248,7 @@ void FUN_004098d0_class::EnchantmentItem_Endian_0()
 
 int __cdecl FinishScriptRunLock(void*);
 
-struct FUN_0040c130_Class
+struct Model_View3 // src: XBOX_DEBUG_PDB 0x824b44d8 (old: FUN_0040c130_Class)
 {
     int Model_DecRefCount();
 };
@@ -256,7 +256,7 @@ struct FUN_0040c130_Class
 // @fnv 0x0040c130
 // src: XBOX_PDB 0x0040c130
 // pdb: Model::DecRefCount | MagicItem.obj | debug, upstream name already matches, high
-int FUN_0040c130_Class::Model_DecRefCount()
+int Model_View3::Model_DecRefCount()
 {
     return FinishScriptRunLock((char*)this + 4);
 }
@@ -287,23 +287,24 @@ float BSMIN(float a, float b)
     return result;
 }
 
-struct FUN_0040f6b0 : BSExtraData
+struct ExtraDetachTime : BSExtraData // src: EXE 0x010142ac (old: FUN_0040f6b0)
 {
     int* pBound;
-    FUN_0040f6b0();
+    ExtraDetachTime();
 };
 
 // Initializes the extra-data base with type 0x0b and clears pBound.
 // @fnv 0x0040f6b0
+// src: XBOX_RETAIL_PDB 0x8226ea00
 // pdb: ExtraDetachTime::ExtraDetachTime | ExtraDataCell.obj | debug, call graph, medium
-FUN_0040f6b0::FUN_0040f6b0() : BSExtraData(0x0b)
+ExtraDetachTime::ExtraDetachTime() : BSExtraData(0x0b)
 {
     pBound = 0;
 }
 
 int __cdecl InitScriptRunLock(void*);
 
-struct FUN_0040f6e0_class
+struct NiRefObject_View4 // src: XBOX_DEBUG_PDB 0x824b9a20 (old: FUN_0040f6e0_class)
 {
     int __thiscall NiRefObject_IncRefCount();
 };
@@ -312,7 +313,7 @@ struct FUN_0040f6e0_class
 // src: XBOX_PDB 0x0040f6e0
 // pdb: NiRefObject::IncRefCount | ExtraDataCell.obj | debug, upstream name already matches, high
 // pdb locals: pmessage
-int __thiscall FUN_0040f6e0_class::NiRefObject_IncRefCount()
+int __thiscall NiRefObject_View4::NiRefObject_IncRefCount()
 {
     return InitScriptRunLock((char*)this + 4);
 }
@@ -362,12 +363,13 @@ void __fastcall ExtraDataList_RemovePoison(BaseExtraList* extras)
 struct GlobalObject_0040c150
 {
     ~GlobalObject_0040c150();
-    GlobalObject_0040c150* __thiscall FUN_004049d0(unsigned int flags);
+    GlobalObject_0040c150* __thiscall SettingT_ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor and, when flags has bit 0 set, frees the object with operator delete; returns this.
 // @fnv 0x004049d0
+// src: XBOX_RETAIL_PDB 0x82266978
 // pdb: SettingT<GameSettingCollection>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-GlobalObject_0040c150* __thiscall GlobalObject_0040c150::FUN_004049d0(unsigned int flags)
+GlobalObject_0040c150* __thiscall GlobalObject_0040c150::SettingT_ScalarDeletingDestructor(unsigned int flags)
 {
     GlobalObject_0040c150::~GlobalObject_0040c150();
     if (flags & 1)
@@ -375,15 +377,16 @@ GlobalObject_0040c150* __thiscall GlobalObject_0040c150::FUN_004049d0(unsigned i
     return this;
 }
 
-struct FUN_00404da0_class
+struct BSTCaseInsensitiveStringMap_View // src: XBOX_RETAIL_PDB 0x822662f8 (old: FUN_00404da0_class)
 {
     void __thiscall FUN_00404da0();
-    void* __thiscall FUN_00405200(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00405200
+// src: XBOX_RETAIL_PDB 0x822662f8
 // pdb: BSTCaseInsensitiveStringMap<Setting *>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-void* __thiscall FUN_00404da0_class::FUN_00405200(unsigned int flags)
+void* __thiscall BSTCaseInsensitiveStringMap_View::ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00404da0();
     if (flags & 1)
@@ -393,35 +396,37 @@ void* __thiscall FUN_00404da0_class::FUN_00405200(unsigned int flags)
 
 void __cdecl Deallocate(void*);
 
-struct FUN_00405370_Class
+struct NiTMapBase_View14 // src: XBOX_DEBUG_PDB 0x824a8548 (old: FUN_00405370_Class)
 {
-    void __thiscall SetVtableAndProcessState_00405370();
-    void* __thiscall FUN_004053a0(unsigned int flags);
+    void __thiscall NiTMapBase_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00405370, frees this with Deallocate when flags has bit 0 set, and returns this.
+// Calls NiTMapBase_View94, frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x004053a0
+// src: XBOX_RETAIL_PDB 0x82265ce8
 // pdb: NiTMapBase<DFALL<NiTMapItem<char const *,Setting *> >,char const *,Setting *>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-void* __thiscall FUN_00405370_Class::FUN_004053a0(unsigned int flags)
+void* __thiscall NiTMapBase_View14::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_00405370();
+    NiTMapBase_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl operator delete(void*);
-void FUN_00405310();
-struct FUN_004053d0_class
+void NiTMap_Destructor();
+struct NiTMap_View10 // src: XBOX_DEBUG_PDB 0x824a8508 (old: FUN_004053d0_class)
 {
-    void FUN_00405310();
-    void* FUN_004053d0(unsigned int flags);
+    void NiTMap_Destructor();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x004053d0
+// src: XBOX_RETAIL_PDB 0x82265d58
 // pdb: NiTMap<char const *,Setting *>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-void* FUN_004053d0_class::FUN_004053d0(unsigned int flags)
+void* NiTMap_View10::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00405310();
+    NiTMap_Destructor();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -429,6 +434,7 @@ void* FUN_004053d0_class::FUN_004053d0(unsigned int flags)
 
 // Calls the BSExtraData destructor and, when flags has bit 0 set, frees this; returns this.
 // @fnv 0x0040ecd0
+// src: XBOX_DEBUG_PDB 0x824b86d8
 // pdb: BSExtraData::`scalar deleting destructor' | ExtraDataCell.obj | debug, vtable slot, medium
 void* BSExtraData::FUN_0040ecd0(unsigned int flags)
 {
@@ -464,14 +470,15 @@ struct Base5a
 {
     virtual ~Base5a();
 };
-struct FUN_00401ac0 : Base5a
+struct BGSHungerStage_View : Base5a // src: EXE 0x010115b4 (old: FUN_00401ac0)
 {
     void ClearData();
-    ~FUN_00401ac0();
+    ~BGSHungerStage_View();
 };
 // @fnv 0x00401ac0
+// src: XBOX_DEBUG_PDB 0x824a1a88
 // pdb: BGSHungerStage::~BGSHungerStage | BGSHunger.obj | debug, object-file gap fill, medium
-FUN_00401ac0::~FUN_00401ac0()
+BGSHungerStage_View::~BGSHungerStage_View()
 {
     ClearData();
 }
@@ -496,7 +503,7 @@ void* __cdecl Object_GetGlobalArrayElement(unsigned int index)
     return index >= 0 && index < (unsigned int)_DAT_011c31b0 ? ((void**)_DAT_011c31b4)[index] : 0;
 }
 
-struct FUN_00402a20_class
+struct AlchemyItem_View7 // src: XBOX_DEBUG_PDB 0x824a3ea8 (old: FUN_00402a20_class)
 {
     void __thiscall AlchemyItem_SetFlag(unsigned int flags, bool set);
 };
@@ -504,7 +511,7 @@ struct FUN_00402a20_class
 // Sets or clears the given flag bits in the byte at offset 0xbc of this object.
 // @fnv 0x00402a20
 // src: COMMUNITY 0x00402a20
-void __thiscall FUN_00402a20_class::AlchemyItem_SetFlag(unsigned int flags, bool set)
+void __thiscall AlchemyItem_View7::AlchemyItem_SetFlag(unsigned int flags, bool set)
 {
     set ? ((unsigned char*)(this))[0xbc] |= flags : ((unsigned char*)(this))[0xbc] &= ~flags;
 }
@@ -523,40 +530,42 @@ bool __cdecl SetSlotValueIfEmpty(int aiIndex, int aiValue)
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_004055a0_Class
+struct NiTStringMap_View5 // src: XBOX_DEBUG_PDB 0x824a8f08 (old: FUN_004055a0_Class)
 {
-    void* __thiscall FUN_004055a0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00405230 on this, frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x004055a0
+// src: XBOX_DEBUG_PDB 0x824a8f08
 // pdb: NiTStringMap<Setting *>::`scalar deleting destructor' | EffectItem.obj | debug, vtable slot, medium
-void* __thiscall FUN_004055a0_Class::FUN_004055a0(unsigned int flags)
+void* __thiscall NiTStringMap_View5::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00405230_Class*)this)->ForwardCall_00405230();
+    ((NiTStringTemplateMap_View*)this)->ForwardCall_00405230();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_01012238;
-struct FUN_004055d0 : public FUN_00405600_class
+extern int NiTStringTemplateMap_vftable; // src: EXE 0x01012238 (old: DAT_01012238)
+struct NiTStringTemplateMap_View8 : public FUN_00405600_class // src: XBOX_DEBUG_PDB 0x824a8f50 (old: FUN_004055d0)
 {
-    FUN_004055d0(int, char);
+    NiTStringTemplateMap_View8(int, char);
 };
-// Calls the base constructor with a, installs the vtable from DAT_01012238, and stores b at offset 0x10.
+// Calls the base constructor with a, installs the vtable from NiTStringTemplateMap_vftable, and stores b at offset 0x10.
 // @fnv 0x004055d0
+// src: XBOX_DEBUG_PDB 0x824a8f50
 // pdb: NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *>::NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *> | EffectItem.obj | debug, object-file run extension, low
 // pdb params: uiHashSize, bCopy
-FUN_004055d0::FUN_004055d0(int a, char b)
+NiTStringTemplateMap_View8::NiTStringTemplateMap_View8(int a, char b)
 {
     NiTMap_char_const_Setting_NiTMap(a);
-    *(int**)this = &DAT_01012238;
+    *(int**)this = &NiTStringTemplateMap_vftable;
     *(char*)((char*)this + 0x10) = b;
 }
 
 void* __cdecl NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
-extern "C" void* DAT_01012278;
+extern "C" void* NiTMapBase_vftable; // src: EXE 0x01012278 (old: DAT_01012278)
 struct FUN_00405630_s
 {
     void* vtbl;
@@ -572,7 +581,7 @@ struct FUN_00405630_s
 // pdb locals: uiSize
 FUN_00405630_s* __thiscall FUN_00405630_s::Init(int count)
 {
-    vtbl = &DAT_01012278;
+    vtbl = &NiTMapBase_vftable;
     this->count = count;
     pad = 0;
     unsigned int size = this->count << 2;
@@ -589,16 +598,17 @@ EffectItemList::EffectItemList()
 }
 
 namespace fnv_00406db0 {
-struct FUN_00406db0
+struct StatsMenu_StatusDataList_View4 // src: XBOX_DEBUG_PDB 0x824ab7c0 (old: FUN_00406db0)
 {
     const char* f0;
     SL f4;
-    FUN_00406db0();
+    StatsMenu_StatusDataList_View4();
 };
 // Initializes the object's f0 pointer to the string literal "@n@".
 // @fnv 0x00406db0
+// src: XBOX_DEBUG_PDB 0x824ab7c0
 // pdb: StatsMenu::StatusDataList::StatusDataList | EffectItemList.obj | debug, call graph (shared callers), high
-FUN_00406db0::FUN_00406db0()
+StatsMenu_StatusDataList_View4::StatsMenu_StatusDataList_View4()
 {
     f0 = "@n@";
 }
@@ -608,7 +618,7 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_00408da0_Class
+struct TESModel_View6 // src: XBOX_RETAIL_PDB 0x822d0070 (old: FUN_00408da0_Class)
 {
     int* __thiscall TESModel_GetModel();
 };
@@ -618,7 +628,7 @@ struct FUN_00408da0_Class
 // pdb: TESModel::GetModel | TESModel.obj | retail, upstream name already matches, high
 // pdb params: apObj
 // pdb locals: pmodel
-int* __thiscall FUN_00408da0_Class::TESModel_GetModel()
+int* __thiscall TESModel_View6::TESModel_GetModel()
 {
     return ((Flt*)((char*)this + 4))->operator unsigned int() ? (int*)((Flt*)((char*)this + 4))->operator unsigned int()
                                                               : (int*)&$SG3295;
@@ -628,7 +638,7 @@ struct Inner0040e230
 {
     void __thiscall SpellItem_SetFlag(int, bool);
 };
-struct Outer00409100
+struct EnchantmentItem_View5 // src: XBOX_DEBUG_PDB 0x824afd00 (old: Outer00409100)
 {
     void __thiscall EnchantmentItem_SetAutoCalc(bool);
 };
@@ -637,7 +647,7 @@ struct Outer00409100
 // src: COMMUNITY 0x00409100
 // pdb: EnchantmentItem::SetAutoCalc | EnchantmentItem.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void __thiscall Outer00409100::EnchantmentItem_SetAutoCalc(bool abValue)
+void __thiscall EnchantmentItem_View5::EnchantmentItem_SetAutoCalc(bool abValue)
 {
     ((Inner0040e230*)((char*)this - 0x18))->SpellItem_SetFlag(1, !abValue);
 }
@@ -672,21 +682,21 @@ TESSound* __cdecl GetSoundByIndex(int aiIndex)
     }
 }
 
-struct SettingBase_01012120
+struct Setting_View60 // src: EXE 0x01012120 (old: SettingBase_01012120)
 {
     float _04;
     const char* _08;
-    virtual ~SettingBase_01012120();
-    SettingBase_01012120* __thiscall InitializeFloatSetting(const char* a, float b);
+    virtual ~Setting_View60();
+    Setting_View60* __thiscall InitializeFloatSetting(const char* a, float b);
 };
-extern int vftable_SettingBase_01012120;
+extern int Setting_vftable; // src: EXE 0x01012120 (old: vftable_SettingBase_01012120)
 // Sets the vtable pointer, stores the string in _08 and the float in _04, then returns this.
 // @fnv 0x0040e130
 // src: GUESS 0x0040e130 (confidence: medium)
 // pdb: SpellItem::`scalar deleting destructor' | SpellItem.obj | retail, object-file run extension, low
-SettingBase_01012120* __thiscall SettingBase_01012120::InitializeFloatSetting(const char* a, float afValue)
+Setting_View60* __thiscall Setting_View60::InitializeFloatSetting(const char* a, float afValue)
 {
-    *(void**)this = (void*)&vftable_SettingBase_01012120;
+    *(void**)this = (void*)&Setting_vftable;
     _08 = a;
     _04 = afValue;
     return this;
@@ -764,26 +774,27 @@ template <int N> struct EndianSizeTag
 };
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<0>);
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<10>);
-struct FUN_004141e0_class
+struct CHUNK_View // src: XBOX_DEBUG_PDB 0x8256e760 (old: FUN_004141e0_class)
 {
     void __thiscall CHUNK_Endian();
 };
 // @fnv 0x004141e0
 // src: XBOX_PDB 0x004141e0
 // pdb: CHUNK::Endian | TESFile.obj | debug, upstream name already matches, high
-void __thiscall FUN_004141e0_class::CHUNK_Endian()
+void __thiscall CHUNK_View::CHUNK_Endian()
 {
     BSEndian((unsigned char*)this, EndianSizeTag<0>());
     BSEndian((unsigned char*)this + 4, EndianSizeTag<10>());
 }
 
-struct FUN_0041fcd0 : BSExtraData
+struct ExtraPatrolRefData_View2 : BSExtraData // src: EXE 0x010151c0 (old: FUN_0041fcd0)
 {
-    FUN_0041fcd0();
+    ExtraPatrolRefData_View2();
 };
 // @fnv 0x0041fcd0
+// src: XBOX_DEBUG_PDB 0x824cddf0
 // pdb: ExtraPatrolRefData::ExtraPatrolRefData | ExtraDataList.obj | debug, object-file run extension, low
-FUN_0041fcd0::FUN_0041fcd0() : BSExtraData(0x6f)
+ExtraPatrolRefData_View2::ExtraPatrolRefData_View2() : BSExtraData(0x6f)
 {
 }
 
@@ -843,26 +854,28 @@ struct ListX
     int m1;
     ~ListX();
 };
-struct FUN_0040a1c0_Class
+struct EffectItemList_View3 // src: XBOX_DEBUG_PDB 0x824b1868 (old: FUN_0040a1c0_Class)
 {
     int m0;
     ListX m1;
-    ~FUN_0040a1c0_Class();
+    ~EffectItemList_View3();
 };
 // @fnv 0x0040a1c0
+// src: XBOX_DEBUG_PDB 0x824b1868
 // pdb: EffectItemList::~EffectItemList | MagicItem.obj | debug, call graph, medium
-FUN_0040a1c0_Class::~FUN_0040a1c0_Class()
+EffectItemList_View3::~EffectItemList_View3()
 {}
 
 namespace fnv_00411ea0 {
-int DAT_01014458;
-struct FUN_00411ea0 : BSExtraData
+int ExtraSpecialRenderFlags_vftable;
+struct ExtraSpecialRenderFlags_View3 : BSExtraData // src: XBOX_DEBUG_PDB 0x824bccd0 (old: FUN_00411ea0)
 {
-    ~FUN_00411ea0();
+    ~ExtraSpecialRenderFlags_View3();
 };
 // @fnv 0x00411ea0
+// src: XBOX_DEBUG_PDB 0x824bccd0
 // pdb: ExtraSpecialRenderFlags::~ExtraSpecialRenderFlags | ExtraDataList.obj | debug, object-file gap fill, medium
-FUN_00411ea0::~FUN_00411ea0()
+ExtraSpecialRenderFlags_View3::~ExtraSpecialRenderFlags_View3()
 {}
 }  // namespace fnv_00411ea0
 
@@ -875,12 +888,12 @@ void __fastcall ExtraDataList_RemoveScript(BaseExtraList* extras)
 }
 
 // FUN_00408b50 : a one-line function - globalvalue
-extern int g_value_00408b50;
+extern int pUsageMonitorEffectSetting; // src: XBOX_RETAIL_PDB 0x83063898 (old: g_value_00408b50)
 // @fnv 0x00408b50
 // src: XBOX_PDB 0x00408b50
 int EffectSettingCollection_GetUsageMonitorEffectSetting()
 {
-    return g_value_00408b50;
+    return pUsageMonitorEffectSetting;
 }
 
 // @fnv 0x0040df90
@@ -890,30 +903,31 @@ int __cdecl MagicSystem_CheckEffectFlares()
     return 0;
 }
 
-extern int DAT_01012238;
-void __cdecl _NiFree_00aa10f0(void* p);
+extern int NiTStringTemplateMap_vftable; // src: EXE 0x01012238 (old: DAT_01012238)
+void __cdecl _NiFree_2(void* p);
 
 struct C405250Node
 {
     C405250Node* next;
     void* payload;
 };
-struct FUN_00405310
+struct NiTMap_View113 // src: XBOX_DEBUG_PDB 0x824a8508 (old: FUN_00405310)
 {
-    virtual ~FUN_00405310();
+    virtual ~NiTMap_View113();
 };
-struct FUN_00405250 : public FUN_00405310
+struct NiTStringTemplateMap_View7 : public NiTMap_View113 // src: XBOX_RETAIL_PDB 0x82265c38 (old: FUN_00405250)
 {
     unsigned int count;
     C405250Node** buckets;
     int reserved;
     unsigned char ownsData;
-    virtual ~FUN_00405250();
+    virtual ~NiTStringTemplateMap_View7();
 };
 // @fnv 0x00405250
+// src: XBOX_RETAIL_PDB 0x82265c38
 // pdb: NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *>::~NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *> | EffectItem.obj | debug, object-file run extension, low
 // pdb locals: i, pkItem, pkSave
-FUN_00405250::~FUN_00405250()
+NiTStringTemplateMap_View7::~NiTStringTemplateMap_View7()
 {
     if (ownsData)
     {
@@ -924,7 +938,7 @@ FUN_00405250::~FUN_00405250()
             {
                 C405250Node* current = node;
                 node = node->next;
-                _NiFree_00aa10f0(current->payload);
+                _NiFree_2(current->payload);
             }
         }
     }
@@ -933,11 +947,12 @@ FUN_00405250::~FUN_00405250()
 // The shared list lacks this filtered magnitude/duration total (0x00405c00).
 struct EffectListMagnitudeQuery : EffectItemList
 {
-    float GetTotalMagnitude(int iArchetype, int m_eRange, int m_eAssociatedActorValue);
+    float EffectItemList_GetEffectScore(int iArchetype, int m_eRange, int m_eAssociatedActorValue);
 };
 
 // @fnv 0x00405c00
-float EffectListMagnitudeQuery::GetTotalMagnitude(int iArchetype, int m_eRange, int m_eAssociatedActorValue)
+// src: XBOX_RETAIL_PDB 0x82266bb0
+float EffectListMagnitudeQuery::EffectItemList_GetEffectScore(int iArchetype, int m_eRange, int m_eAssociatedActorValue)
 {
     float fTotal = 0.0f;
     EffectListMagnitudeQuery* pkList = this;
@@ -953,7 +968,7 @@ float EffectListMagnitudeQuery::GetTotalMagnitude(int iArchetype, int m_eRange, 
             {
                 float m_fElapsedTime =
                     pkItem->GetMagnitude() * (pkItem->GetDuration() > 0 ? pkItem->GetDuration() : 1);
-                if (!pkSetting->IsFlagSet_00403e60(4))
+                if (!pkSetting->EffectSetting_IsFlagSet(4))
                     fTotal += m_fElapsedTime;
                 else
                     fTotal -= m_fElapsedTime;
@@ -975,11 +990,11 @@ class FormListConstruction_004010b0
     void FUN_004019f0();
 };
 
-class FUN_00483370
+class TESForm_View // src: XBOX_RETAIL_PDB 0x822cdf20 (old: FUN_00483370)
 {
   public:
-    FUN_00483370();
-    virtual ~FUN_00483370();
+    TESForm_View();
+    virtual ~TESForm_View();
 
     int unk04;
     int unk08;
@@ -988,25 +1003,26 @@ class FUN_00483370
     int unk14;
 };
 
-class FUN_004010b0 : public FUN_00483370
+class BGSDehydrationStage_View : public TESForm_View // src: EXE 0x0101144c (old: FUN_004010b0)
 {
   public:
-    FUN_004010b0();
-    virtual ~FUN_004010b0();
+    BGSDehydrationStage_View();
+    virtual ~BGSDehydrationStage_View();
 
-    void FUN_00401b20();
+    void BGSHungerStage_InitializeData();
 
     FormListConstruction_004010b0 m_kList;
 };
 
-// Constructor that initializes m_kList, sets the form type to ENUM_FORM_ID_DEHY_ID, and calls FUN_00401b20.
+// Constructor that initializes m_kList, sets the form type to ENUM_FORM_ID_DEHY_ID, and calls BGSHungerStage_InitializeData.
 // @fnv 0x004010b0
+// src: XBOX_RETAIL_PDB 0x82263368
 // pdb: BGSDehydrationStage::BGSDehydrationStage | BGSDehydration.obj | retail, call graph, high
-FUN_004010b0::FUN_004010b0()
+BGSDehydrationStage_View::BGSDehydrationStage_View()
 {
     m_kList.FUN_004019f0();
     reinterpret_cast<TESForm*>(this)->SetFormType(ENUM_FORM_ID_DEHY_ID);
-    FUN_00401b20();
+    BGSHungerStage_InitializeData();
 }
 
 template <class T> class SettingCollection
@@ -1028,16 +1044,17 @@ class SettingPointerMap
     void RemoveAll();
 };
 // Native SettingCollectionMap<Setting> destructor.
-class FUN_00404c00 : public SettingCollection<Setting>
+class SettingCollectionMap_View5 : public SettingCollection<Setting> // src: XBOX_DEBUG_PDB 0x824a7908 (old: FUN_00404c00)
 {
   public:
     SettingPointerMap settings;
-    virtual ~FUN_00404c00();
+    virtual ~SettingCollectionMap_View5();
 };
 // Destructor that calls RemoveAll on the settings map.
 // @fnv 0x00404c00
+// src: XBOX_DEBUG_PDB 0x824a7908
 // pdb: SettingCollectionMap<Setting>::~SettingCollectionMap<Setting> | EffectItem.obj | debug, object-file gap fill, medium
-FUN_00404c00::~FUN_00404c00()
+SettingCollectionMap_View5::~SettingCollectionMap_View5()
 {
     settings.RemoveAll();
 }
@@ -1045,21 +1062,22 @@ FUN_00404c00::~FUN_00404c00()
 namespace fnv_00405310 {
 void __fastcall DeleteAllEntries(void* pkMap);
 
-class FUN_00405370
+class NiTMapBase_View94 // src: XBOX_DEBUG_PDB 0x824a8548 (old: FUN_00405370)
 {
   public:
-    virtual ~FUN_00405370();
+    virtual ~NiTMapBase_View94();
 };
 
-class FUN_00405310 : public FUN_00405370
+class NiTMap_View113 : public NiTMapBase_View94 // src: XBOX_DEBUG_PDB 0x824a8508 (old: FUN_00405310)
 {
   public:
-    virtual ~FUN_00405310();
+    virtual ~NiTMap_View113();
 };
 
 // Destructor that calls DeleteAllEntries with this.
 // @fnv 0x00405310
-FUN_00405310::~FUN_00405310()
+// src: XBOX_DEBUG_PDB 0x824a8508
+NiTMap_View113::~NiTMap_View113()
 {
     DeleteAllEntries(this);
 }
@@ -1071,7 +1089,7 @@ struct EffectSaveOperation : EffectItem
     void Save();
 };
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int uiType, unsigned int auiFormId);
+void __cdecl TESForm_AddChunk_4(unsigned int uiType, unsigned int auiFormId);
 
 // Save (0x004056d0) is absent from the shared header; no local layout or vtable copy.
 struct EffectListSaveOperation : EffectItemList
@@ -1092,8 +1110,8 @@ void EffectListSaveOperation::Save()
         EffectItem* pkItem = pkList->GetItem();
         if (pkItem)
         {
-            unsigned int auiFormId = pkItem->GetEffectSetting()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910(0x44494645, auiFormId);
+            unsigned int auiFormId = pkItem->GetEffectSetting()->TESForm_GetFormID();
+            TESForm_AddChunk_4(0x44494645, auiFormId);
             static_cast<EffectSaveOperation*>(pkItem)->Save();
         }
         pkList = static_cast<EffectListSaveOperation*>(pkList->GetNext());
@@ -1136,26 +1154,27 @@ template <> NiPointer<NiRefObject>::~NiPointer() FNV64_NIPOINTER_EXCEPTION_SPEC;
 template <> NiPointer<NiRefObject>& NiPointer<NiRefObject>::operator=(NiRefObject*) FNV64_NIPOINTER_EXCEPTION_SPEC;
 
 
-class FUN_00633c90
+class NiPointer_View3 // src: XBOX_DEBUG_PDB 0x828e5360 (confidence: medium) (old: FUN_00633c90)
 {
   public:
     int unk00;
-    FUN_00633c90(int flag);
-    ~FUN_00633c90();
+    NiPointer_View3(int flag);
+    ~NiPointer_View3();
 };
 
-class FUN_0040ec00 : public BSExtraData
+class ExtraCell3D_View : public BSExtraData // src: EXE 0x01014204 (old: FUN_0040ec00)
 {
   public:
-    FUN_00633c90 m_ref;
+    NiPointer_View3 m_ref;
 
-    FUN_0040ec00();
-    virtual ~FUN_0040ec00();
+    ExtraCell3D_View();
+    virtual ~ExtraCell3D_View();
 };
 
 // Constructs the base with 2 and m_ref with 0, then calls Reset(0) on m_ref viewed as NiPointer<NiRefObject>.
 // @fnv 0x0040ec00
-FUN_0040ec00::FUN_0040ec00() : BSExtraData(2), m_ref(0)
+// src: XBOX_RETAIL_PDB 0x8226ea28
+ExtraCell3D_View::ExtraCell3D_View() : BSExtraData(2), m_ref(0)
 {
     reinterpret_cast<NiPointer<NiRefObject>*>(&m_ref)->operator=(static_cast<NiRefObject*>(0));
 }
@@ -1207,7 +1226,7 @@ bool __cdecl EnchantmentItem_IsValidEffectForEnchantment(TESBoundObject* apEncha
             TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(apEnchantableItem);
             if (!biped)
                 return false;
-            if (!biped->FUN_0047c850() && abFromMenus->IsFlagSet(0x20000))
+            if (!biped->TESActorBaseData_GetCanBeAllRaces() && abFromMenus->IsFlagSet(0x20000))
                 return false;
         }
         break;
@@ -1215,26 +1234,27 @@ bool __cdecl EnchantmentItem_IsValidEffectForEnchantment(TESBoundObject* apEncha
     return true;
 }
 
-// Stores &DAT_01012278 in a field of the map, calls RemoveAll, then calls FUN_00aa10f0 on m_ppkHashTable.
+// Stores &NiTMapBase_vftable in a field of the map, calls RemoveAll, then calls FUN_00aa10f0 on m_ppkHashTable.
 // @fnv 0x00405370
-// src: GUESS 0x00405370 (confidence: low)
-void __thiscall FUN_00405370_Class::SetVtableAndProcessState_00405370()
+// src: XBOX_DEBUG_PDB 0x824a8548
+void __thiscall NiTMapBase_View14::NiTMapBase_Destructor()
 {
-    *reinterpret_cast<void**>(this) = &DAT_01012278;  // the vftable pointer
+    *reinterpret_cast<void**>(this) = &NiTMapBase_vftable;  // the vftable pointer
     reinterpret_cast<NiTPointerMap<const char*, Setting*>*>(this)->RemoveAll();
-    _NiFree_00aa10f0(reinterpret_cast<NiTPointerMap<const char*, Setting*>*>(this)->m_ppkHashTable);
+    _NiFree_2(reinterpret_cast<NiTPointerMap<const char*, Setting*>*>(this)->m_ppkHashTable);
 }
 
-struct StringMapDeletingEntry : FUN_00405230_Class
+struct StringMapDeletingEntry : NiTStringTemplateMap_View
 {
-    void* __thiscall FUN_00405400(unsigned int flags);
+    void* __thiscall NiTStringTemplateMap_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00405250, frees this if bit 0 of flags is set, and returns this.
+// Calls NiTStringTemplateMap_View7, frees this if bit 0 of flags is set, and returns this.
 // @fnv 0x00405400
+// src: XBOX_RETAIL_PDB 0x82265dd8
 // pdb: NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-void* StringMapDeletingEntry::FUN_00405400(unsigned int flags)
+void* StringMapDeletingEntry::NiTStringTemplateMap_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00405250();
+    NiTStringTemplateMap_Destructor();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1243,7 +1263,7 @@ void* StringMapDeletingEntry::FUN_00405400(unsigned int flags)
 // The shared effect class does not yet declare its associated-form accessor.
 TESForm* __fastcall GetEffectAssociatedForm(EffectSetting* effect);
 
-struct FUN_00480ad0_shell
+struct TESBipedModelForm_View5 // src: XBOX_RETAIL_PDB 0x822c85f8 (old: FUN_00480ad0_shell)
 {
     bool __thiscall HasFlag(unsigned int);
 };
@@ -1258,7 +1278,7 @@ bool __cdecl MagicSystem_CheckBoundItemEffects(EffectItem* apEffectToAdd, Effect
     if (apEffectToAdd == 0 || apEffectToCheck == 0)
         return false;
 
-    if (apEffectToAdd->GetEffectSetting()->IsFlagSet_00403e60(0x20000) && apEffectToCheck->GetEffectSetting()->IsFlagSet_00403e60(0x20000))
+    if (apEffectToAdd->GetEffectSetting()->EffectSetting_IsFlagSet(0x20000) && apEffectToCheck->GetEffectSetting()->EffectSetting_IsFlagSet(0x20000))
     {
         TESForm* interval1 = GetEffectAssociatedForm(apEffectToAdd->GetEffectSetting());
         TESForm* interval2 = GetEffectAssociatedForm(apEffectToCheck->GetEffectSetting());
@@ -1268,12 +1288,12 @@ bool __cdecl MagicSystem_CheckBoundItemEffects(EffectItem* apEffectToAdd, Effect
 
         if (result2 != 0 && result1 != 0)
         {
-            return reinterpret_cast<FUN_00480ad0_shell*>(result2)->HasFlag(
+            return reinterpret_cast<TESBipedModelForm_View5*>(result2)->HasFlag(
                 reinterpret_cast<unsigned int>(result1));
         }
     }
 
-    if (apEffectToAdd->GetEffectSetting()->IsFlagSet_00403e60(0x10000) && apEffectToCheck->GetEffectSetting()->IsFlagSet_00403e60(0x10000))
+    if (apEffectToAdd->GetEffectSetting()->EffectSetting_IsFlagSet(0x10000) && apEffectToCheck->GetEffectSetting()->EffectSetting_IsFlagSet(0x10000))
         return true;
 
     return false;

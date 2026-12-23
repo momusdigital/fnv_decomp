@@ -42,13 +42,13 @@ NiCollisionObject::NiCollisionObject(NiAVObject* apSceneObject) : m_pkSceneObjec
         AssignCollisionObject(apSceneObject, this);
 }
 
-extern char const* const g_01267b70_arg1;
+extern char const* const bhkNiCollisionObject_ms_RTTI_arg1;
 
 // @fnv 0x00a810a0
 // src: COMMUNITY 0x00a810a0
 char const* const* __cdecl NiCollisionObject_GetRTTI()
 {
-    return &g_01267b70_arg1;
+    return &bhkNiCollisionObject_ms_RTTI_arg1;
 }
 
 // @fnv 0x00a81010
@@ -103,7 +103,7 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(co
 
 extern const char* g_pcA81100Name;
 const char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
-const char* __cdecl NiGetViewerString_00a7d5a0(char const* pcPrefix, void* pvValue);
+const char* __cdecl NiGetViewerString_10(char const* pcPrefix, void* pvValue);
 
 // @fnv 0x00a81100
 // pdb: NiCollisionObject::GetViewerStrings | NiCollisionObject.obj | retail, upstream name already matches, high
@@ -131,7 +131,7 @@ void NiCollisionObject::AddViewerStrings(NiViewerStringsArray* pkStrings)
         pkStrings->SetAt(uiPos, p);
     }
     {
-        const char* q = NiGetViewerString_00a7d5a0("m_pkSceneObject", m_pkSceneObject);
+        const char* q = NiGetViewerString_10("m_pkSceneObject", m_pkSceneObject);
         unsigned int uiPos = pkStrings->m_usSize;
         unsigned int uiSize = pkStrings->m_usMaxSize;
         if (uiPos >= uiSize)

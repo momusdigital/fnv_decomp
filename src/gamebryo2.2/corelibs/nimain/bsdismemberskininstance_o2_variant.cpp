@@ -14,14 +14,14 @@ struct OutputStream;
 // Method-only adapter for declarations absent from the shared header; all object storage comes from BSDismemberSkinInstance.
 struct DismemberOperations : BSDismemberSkinInstance
 {
-    void CopyPartitions(BSDismemberSkinInstance* dest, CloningProcess& cloning);
+    void BSDismemberSkinInstance_CopyMembers(BSDismemberSkinInstance* dest, CloningProcess& cloning);
     BSDismemberSkinInstance* Clone(CloningProcess& cloning);
-    void LoadPartitions(A6C900Stream& stream);
-    void SavePartitions(OutputStream& kStream);
+    void BSDismemberSkinInstance_LoadBinary(A6C900Stream& stream);
+    void BSDismemberSkinInstance_SaveBinary(OutputStream& kStream);
     void AppendViewerStrings(NiTPrimitiveArray<char*>* strings);
 };
 
-extern int DAT_01069a84;
+extern int BSDismemberSkinInstance_vftable; // src: EXE 0x01069a84 (old: DAT_01069a84)
 inline void* __cdecl operator new(unsigned int, void* p)
 {
     return p;
@@ -48,7 +48,7 @@ BSDismemberSkinInstance* BSDismemberSkinInstance_CreateObject()
         p->uiPartitionDataArraySize = 0;
         p->pPartitionDataArray = 0;
         p->unk18 = -1;
-        *(void**)p = (void*)&DAT_01069a84;
+        *(void**)p = (void*)&BSDismemberSkinInstance_vftable;
         return p;
     }
     return 0;
@@ -67,11 +67,12 @@ inline void* __cdecl operator new[](unsigned int size)
 }
 
 // @fnv 0x00a6c720
+// src: XBOX_RETAIL_PDB 0x82bfe310
 // pdb: BSDismemberSkinInstance::CopyMembers | BSDismemberSkinInstance.obj | retail, call graph, low
 // pdb note: debug build links it to BSDismemberSkinInstance::SetPartitionDataArray
 // pdb params: pkDest, kCloning
 // pdb locals: ui
-void DismemberOperations::CopyPartitions(BSDismemberSkinInstance* pkDest, CloningProcess& kCloning)
+void DismemberOperations::BSDismemberSkinInstance_CopyMembers(BSDismemberSkinInstance* pkDest, CloningProcess& kCloning)
 {
     NiSkinInstance::CopyMemberData(pkDest, kCloning);
 
@@ -121,7 +122,7 @@ static inline BSDismemberSkinInstance* InitializeDismember(BSDismemberSkinInstan
     p->unk24 = 0;
     p->unk28 = 0;
     p->unk30 = 0;
-    *(void**)p = &DAT_01069a84;
+    *(void**)p = &BSDismemberSkinInstance_vftable;
     p->uiPartitionDataArraySize = 0;
     p->pPartitionDataArray = 0;
     return p;
@@ -135,7 +136,7 @@ BSDismemberSkinInstance* DismemberOperations::Clone(CloningProcess& kCloning)
 {
     BSDismemberSkinInstance* allocated = (BSDismemberSkinInstance*)BSFadeNode::operator new(sizeof(BSDismemberSkinInstance));
     BSDismemberSkinInstance* pkSkinInstance = allocated ? InitializeDismember(allocated) : 0;
-    CopyPartitions(pkSkinInstance, kCloning);
+    BSDismemberSkinInstance_CopyMembers(pkSkinInstance, kCloning);
 
     void* pkClone = 0;
     pkSkinInstance->m_pRootParent = (NiObject*)(kCloning.m_pCloneMap->GetAt(m_pRootParent, pkClone) ? pkClone : m_pRootParent);
@@ -338,10 +339,11 @@ inline void A6C900BinaryStreamLoad(A6C900BinaryStream& kIstr, T* pValue, unsigne
 }
 
 // @fnv 0x00a6c900
+// src: XBOX_RETAIL_PDB 0x82bfe620
 // pdb: BSDismemberSkinInstance::LoadBinary | BSDismemberSkinInstance.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: uicomponentSizes, ui
-void DismemberOperations::LoadPartitions(A6C900Stream& kStream)
+void DismemberOperations::BSDismemberSkinInstance_LoadBinary(A6C900Stream& kStream)
 {
     NiSkinInstance::LoadBinary((NiStream&)kStream);
     A6C900LoadBinary(kStream, uiPartitionDataArraySize);
@@ -603,10 +605,11 @@ static inline void Swap32(BSDismemberSkinInstance::Partition& value)
     *p = _byteswap_ulong(in);
 }
 // @fnv 0x00a6c9c0
+// src: XBOX_RETAIL_PDB 0x82bfe718
 // pdb: BSDismemberSkinInstance::SaveBinary | BSDismemberSkinInstance.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: i, pto, pfrom
-void DismemberOperations::SavePartitions(OutputStream& kStream)
+void DismemberOperations::BSDismemberSkinInstance_SaveBinary(OutputStream& kStream)
 {
     NiSkinInstance::SaveBinary((NiStream&)kStream);
     {

@@ -97,7 +97,7 @@ TESLoadScreenType::~TESLoadScreenType()
 struct EndianTag
 {
 };
-void __cdecl BSEndian_00401080(int* apValue, EndianTag aTag);
+void __cdecl BSEndian_2(int* apValue, EndianTag aTag);
 struct LoadScreenTypeData_FUN
 {
     int unk00;
@@ -129,26 +129,26 @@ struct LoadScreenTypeData_FUN
 // pdb: LoadScreenType_Data::Endian | TESLoadScreenType.obj | retail, call graph, high
 void LoadScreenTypeData_FUN::SwapEndianFields()
 {
-    BSEndian_00401080(&unk28, EndianTag());
-    BSEndian_00401080(&unk10, EndianTag());
-    BSEndian_00401080(&unk04, EndianTag());
-    BSEndian_00401080(&unk08, EndianTag());
-    BSEndian_00401080(&unk14, EndianTag());
-    BSEndian_00401080(&unk0C, EndianTag());
-    BSEndian_00401080(&unk1C, EndianTag());
-    BSEndian_00401080(&unk20, EndianTag());
-    BSEndian_00401080(&unk24, EndianTag());
-    BSEndian_00401080(&unk38, EndianTag());
-    BSEndian_00401080(&unk2C, EndianTag());
-    BSEndian_00401080(&unk30, EndianTag());
-    BSEndian_00401080(&unk3C, EndianTag());
-    BSEndian_00401080(&unk34, EndianTag());
-    BSEndian_00401080(&unk44, EndianTag());
-    BSEndian_00401080(&unk48, EndianTag());
-    BSEndian_00401080(&unk4C, EndianTag());
-    BSEndian_00401080(&unk50, EndianTag());
-    BSEndian_00401080(&unk00, EndianTag());
-    BSEndian_00401080(&unk18, EndianTag());
-    BSEndian_00401080(&unk40, EndianTag());
-    BSEndian_00401080(&unk54, EndianTag());
+    BSEndian_2(&unk28, EndianTag());
+    BSEndian_2(&unk10, EndianTag());
+    BSEndian_2(&unk04, EndianTag());
+    BSEndian_2(&unk08, EndianTag());
+    BSEndian_2(&unk14, EndianTag());
+    BSEndian_2(&unk0C, EndianTag());
+    BSEndian_2(&unk1C, EndianTag());
+    BSEndian_2(&unk20, EndianTag());
+    BSEndian_2(&unk24, EndianTag());
+    BSEndian_2(&unk38, EndianTag());
+    BSEndian_2(&unk2C, EndianTag());
+    BSEndian_2(&unk30, EndianTag());
+    BSEndian_2(&unk3C, EndianTag());
+    BSEndian_2(&unk34, EndianTag());
+    BSEndian_2(&unk44, EndianTag());
+    BSEndian_2(&unk48, EndianTag());
+    BSEndian_2(&unk4C, EndianTag());
+    BSEndian_2(&unk50, EndianTag());
+    BSEndian_2(&unk00, EndianTag());
+    BSEndian_2(&unk18, EndianTag());
+    BSEndian_2(&unk40, EndianTag());
+    BSEndian_2(&unk54, EndianTag());
 }

@@ -140,7 +140,7 @@ public:
     void rotInvDir(const Rot& rotation, const Vec4& value);
     void xformPos(const Xform& transform, const Vec4& value);
     void convert(Matrix* matrix);
-    void __thiscall setTransformedPos_00c7f640(const Buf40*, const void*);
+    void __thiscall hkVector4_setTransformedPos(const Buf40*, const void*);
     void __thiscall hkVector4_setRotatedDir(const RotationColumns& quat, const Vec4& direction);
     void hkVector4_setRotatedDir(const Rot& quat, const Vec4& direction);
     void hkVector4_setRotatedDir(const void* quat, const Vec4& direction);

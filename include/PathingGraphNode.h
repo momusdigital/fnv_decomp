@@ -43,8 +43,8 @@ class PathingGraphNode
     void SetDirection(const NiPoint3& tangent);      // 0x006b0570
     bool PathingNode_IsTeleportDoorNode();                             // 0x006e2330 (iFlags & 3) == 3
     bool PathingNode_IsTeleportDoorNode() const;
-    PathingLocation& FUN_00717e50();                 // 0x00717e50 folded: returns this+4 (Location)
-    const PathingLocation& FUN_00717e50() const;
+    PathingLocation& FOHUDEffectManager_GetPacker();                 // 0x00717e50 folded: returns this+4 (Location)
+    const PathingLocation& FOHUDEffectManager_GetPacker() const;
     PathingLocation* GetLocationPointer();           // 0x00717e50
     TESObjectREFR* GetField38() const;               // m_pDoorRef
 };

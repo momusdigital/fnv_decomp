@@ -32,9 +32,9 @@ public:
     NavMesh* GetPtr();
     NavMesh* GetPtr() const;
 
-    NavMeshPtr& AssignRetainedObject_0042fdc0(const NavMeshPtr& other);
-    void __thiscall Object_ForwardCall_0042fa40();
-    void* __thiscall FUN_0042ffa0(unsigned int flags);
+    NavMeshPtr& NiPointer_OperatorAssign(const NavMeshPtr& other);
+    void __thiscall NavMeshPtr_Destructor();
+    void* __thiscall NavMeshPtr_ScalarDeletingDestructor(unsigned int flags);
     NavMesh* AnimatingText_GetFullText();
     NavMesh* Modelloader_GetReferencedThis();
     Ret559* Modelloader_GetReferencedThis(unsigned int, NiPoint3*, float*, float, float);
